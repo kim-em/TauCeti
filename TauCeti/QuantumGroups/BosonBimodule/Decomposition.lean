@@ -140,6 +140,55 @@ theorem IsAdNilpotent.adString_eq_zero (h : M.IsAdNilpotent) (hp : IsGenericQuan
   rw [removeRight_adString_succ hc hp]
   simp
 
+/-- If `x` has weight `w`, then `R x` has weight `w + 2`. -/
+private theorem scale_removeRight (h0 : p ≠ 0) {x : V} {w : ℤ} (hx : M.scale x = p ^ w • x) :
+    M.scale (M.removeRight x) = p ^ (w + 2) • M.removeRight x := by
+  have h1 := M.removeRight_scale x
+  rw [hx, map_smul] at h1
+  rw [← one_smul K (M.scale _), ← zpow_zero p, show (0 : ℤ) = 2 + -2 by ring, zpow_add₀ h0,
+    mul_smul, ← h1, smul_smul, ← zpow_add₀ h0, add_comm]
+
+/-- The factor in `R κ_(s+1) = u κ_s` for a primitive vector of weight `w + 2(s + 1)`. -/
+private def removalFactor (p : K) (w : ℤ) (s : ℕ) : K :=
+  p ^ (-s : ℤ) * (1 - p ^ (2 * (w + 2 + 2 * s - s)))
+
+private theorem eq_of_removalFactor_eq_zero (hp : IsGenericQuantumParameter p) {w : ℤ} {s : ℕ}
+    (hs : removalFactor p w s = 0) : w + 2 + 2 * s = s := by
+  by_contra hne
+  exact mul_ne_zero (zpow_ne_zero _ hp.ne_zero) (one_sub_zpow_ne_zero hp (by omega)) hs
+
+open Classical in
+/-- Let `R x = ∑ κ_s (d s)` with `d s` primitive. The vector `x - ∑ κ_(s+1) (u_s⁻¹ d s)` is in the
+kernel of `L`, has the weight of `x`, and `R` maps it to the sum of the `κ_s (d s)` with
+`u_s = 0`. -/
+private theorem sub_sum_adString (hp : IsGenericQuantumParameter p) {j : ℕ} {x : V} {w : ℤ}
+    (hL : M.removeLeft x = 0) (hx : M.scale x = p ^ w • x) {d : ℕ → V}
+    (hprim : ∀ s : ℕ,
+      M.IsPrimitive (w + 2 * (s + 1 : ℕ)) ((removalFactor p w s)⁻¹ • d s))
+    (hsum : M.removeRight x = ∑ s ∈ range j, M.adString (d s) s) {y : V}
+    (hy : y = x - ∑ s ∈ range j, M.adString ((removalFactor p w s)⁻¹ • d s) (s + 1)) :
+    M.removeLeft y = 0 ∧ M.scale y = p ^ w • y ∧ M.removeRight y =
+      ∑ s ∈ range j, if removalFactor p w s = 0 then M.adString (d s) s else 0 := by
+  subst hy
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [map_sub, map_sum, hL, zero_sub, neg_eq_zero]
+    exact sum_eq_zero fun s _ => removeLeft_adString (hprim s).removeLeft_eq_zero _
+  · simp only [map_sub, map_sum, hx, smul_sub, smul_sum]
+    congr 1
+    refine sum_congr rfl fun s _ => ?_
+    rw [scale_adString hp (hprim s).scale_eq]
+    congr 2; push_cast; ring
+  · simp only [map_sub, map_sum]
+    rw [hsum, ← sum_sub_distrib]
+    refine sum_congr rfl fun s _ => ?_
+    have e : p ^ (-s : ℤ) * (1 - p ^ (2 * (w + 2 * ((s + 1 : ℕ) : ℤ) - s))) =
+        removalFactor p w s := by
+      simp only [removalFactor]; congr 4; push_cast; ring
+    rw [removeRight_adString_succ (hprim s) hp, e, adString_smul, smul_smul]
+    split_ifs with hs
+    · simp [hs]
+    · rw [mul_inv_cancel₀ hs, one_smul, sub_self]
+
 /-- **The kernel of `L` is the sum of the strings `κ_s`.** A vector of weight `w` in the kernel of
 `L`, killed by `Rʲ`, is `∑ κ_s (c s)` with `c s` primitive of weight `w + 2s`, and zero if
 `w + 2s < s`. -/
@@ -149,57 +198,30 @@ theorem IsAdNilpotent.exists_eq_sum_adString (h : M.IsAdNilpotent)
     ∃ c : ℕ → V, (∀ s : ℕ, M.IsPrimitive (w + 2 * s) (c s)) ∧ (∀ s : ℕ, w + 2 * s < s → c s = 0) ∧
       x = ∑ s ∈ range j, M.adString (c s) s := by
   classical
-  have h0 := hp.ne_zero
   induction j generalizing x w with
   | zero =>
     exact ⟨fun _ => 0, fun s => ⟨map_zero _, map_zero _, by simp⟩, fun _ _ => rfl,
       by simpa using hR⟩
   | succ j ih =>
-    have hS : M.scale (M.removeRight x) = p ^ (w + 2) • M.removeRight x := by
-      have h1 := M.removeRight_scale x
-      rw [hx, map_smul] at h1
-      rw [← one_smul K (M.scale _), ← zpow_zero p, show (0 : ℤ) = 2 + -2 by ring, zpow_add₀ h0,
-        mul_smul, ← h1, smul_smul, ← zpow_add₀ h0, add_comm]
     obtain ⟨d, hd, hd0, hsum⟩ := ih (x := M.removeRight x) (w := w + 2)
-      (by rw [M.removeLeft_removeRight, hL, map_zero]) hS
+      (by rw [M.removeLeft_removeRight, hL, map_zero]) (scale_removeRight hp.ne_zero hx)
       (by rwa [pow_succ, mul_apply_eq_comp] at hR)
-    let u : ℕ → K := fun s => p ^ (-s : ℤ) * (1 - p ^ (2 * (w + 2 + 2 * s - s)))
-    have hu : ∀ s : ℕ, u s = 0 → w + 2 + 2 * s = s := by
-      intro s hs
-      by_contra hne
-      exact mul_ne_zero (zpow_ne_zero _ h0) (one_sub_zpow_ne_zero hp (by omega)) hs
-    have hprim : ∀ s, M.IsPrimitive (w + 2 * (s + 1 : ℕ)) ((u s)⁻¹ • d s) := by
+    have hprim : ∀ s : ℕ,
+        M.IsPrimitive (w + 2 * (s + 1 : ℕ)) ((removalFactor p w s)⁻¹ • d s) := by
       intro s
-      have e : w + 2 * ((s + 1 : ℕ) : ℤ) = w + 2 + 2 * s := by push_cast; ring
-      rw [e]
+      rw [show w + 2 * ((s + 1 : ℕ) : ℤ) = w + 2 + 2 * s by push_cast; ring]
       exact ⟨by rw [map_smul, (hd s).removeLeft_eq_zero, smul_zero],
         by rw [map_smul, (hd s).removeRight_eq_zero, smul_zero],
         by rw [map_smul, (hd s).scale_eq, smul_comm]⟩
-    let y := x - ∑ s ∈ range j, M.adString ((u s)⁻¹ • d s) (s + 1)
-    have hyL : M.removeLeft y = 0 := by
-      simp only [y, map_sub, map_sum, hL, zero_sub, neg_eq_zero]
-      exact sum_eq_zero fun s _ => removeLeft_adString (hprim s).removeLeft_eq_zero _
-    have hyS : M.scale y = p ^ w • y := by
-      simp only [y, map_sub, map_sum, hx, smul_sub, smul_sum]
-      congr 1
-      refine sum_congr rfl fun s _ => ?_
-      rw [scale_adString hp (hprim s).scale_eq]
-      congr 2; push_cast; ring
-    have hyR : M.removeRight y = ∑ s ∈ range j, if u s = 0 then M.adString (d s) s else 0 := by
-      simp only [y, map_sub, map_sum]
-      rw [hsum, ← sum_sub_distrib]
-      refine sum_congr rfl fun s _ => ?_
-      have e : p ^ (-s : ℤ) * (1 - p ^ (2 * (w + 2 * ((s + 1 : ℕ) : ℤ) - s))) = u s := by
-        simp only [u]; congr 4; push_cast; ring
-      rw [removeRight_adString_succ (hprim s) hp, e, adString_smul, smul_smul]
-      split_ifs with hs
-      · simp [hs]
-      · rw [mul_inv_cancel₀ hs, one_smul, sub_self]
+    obtain ⟨y, hy⟩ : ∃ y, y = x - ∑ s ∈ range j,
+      M.adString ((removalFactor p w s)⁻¹ • d s) (s + 1) := ⟨_, rfl⟩
+    obtain ⟨hyL, hyS, hyR⟩ := sub_sum_adString hp hL hx hprim hsum hy
     have hyA : M.ad (M.removeRight y) = 0 := by
       rw [hyR, map_sum]
       refine sum_eq_zero fun s _ => ?_
       split_ifs with hs
-      · have hm : M.IsPrimitive (s : ℤ) (d s) := by have := hd s; rwa [hu s hs] at this
+      · have hm := hd s
+        rw [eq_of_removalFactor_eq_zero hp hs] at hm
         rw [ad_adString hp, h.adString_eq_zero hp hm, smul_zero]
       · rw [map_zero]
     have hyw : w < 0 → y = 0 := fun hw => h.eq_zero_of_neg hp hw hyL hyS hyA
@@ -208,24 +230,20 @@ theorem IsAdNilpotent.exists_eq_sum_adString (h : M.IsAdNilpotent)
       · rw [hyw hw, map_zero]
       · rw [hyR]
         refine sum_eq_zero fun s _ => ite_eq_right fun hs => ?_
-        have := hu s hs
+        have := eq_of_removalFactor_eq_zero hp hs
         omega
-    refine ⟨fun s => Nat.casesOn s y fun s => (u s)⁻¹ • d s, ?_, ?_, ?_⟩
+    refine ⟨fun s => Nat.casesOn s y fun s => (removalFactor p w s)⁻¹ • d s, ?_, ?_, ?_⟩
     · rintro (_ | s)
-      · exact ⟨hyL, hyR0, by simpa using hyS⟩
-      · exact hprim s
+      exacts [⟨hyL, hyR0, by simpa using hyS⟩, hprim s]
     · rintro (_ | s) hs
       · exact hyw (by simpa using hs)
-      · change (u s)⁻¹ • d s = 0
-        by_cases hs0 : u s = 0
+      · change (removalFactor p w s)⁻¹ • d s = 0
+        by_cases hs0 : removalFactor p w s = 0
         · rw [hs0, inv_zero, zero_smul]
-        · have : w + 2 + 2 * s ≠ s := fun e => hs0 (by simp [u, e])
+        · have : w + 2 + 2 * s ≠ s := fun e => hs0 (by simp [removalFactor, e])
           rw [hd0 s (by push_cast at hs; omega), smul_zero]
     · rw [sum_range_succ']
-      change x = ∑ s ∈ range j, M.adString ((u s)⁻¹ • d s) (s + 1) +
-        M.adString y 0
-      rw [adString_zero]
-      simp [y]
+      simp [hy]
 
 end BosonBimodule
 
