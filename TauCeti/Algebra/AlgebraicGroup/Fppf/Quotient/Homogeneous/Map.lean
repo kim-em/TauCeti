@@ -8,27 +8,30 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 
+set_option doc.verso true
+
 /-!
 # Projections between fppf homogeneous quotients
 
-An inclusion of closed subgroups `P ⊆ Q` induces the projection `G/P ⟶ G/Q`.
-On defining Hopf ideals the inclusion is reversed: `J ≤ I` induces a map from the
-quotient by `I` to the quotient by `J`. We construct these maps both for the coset
+An inclusion of closed subgroups $`P \subseteq Q` induces the projection $`G/P \longrightarrow G/Q`.
+On defining Hopf ideals the inclusion is reversed: $`J \le I` induces a map from the
+quotient by $`I` to the quotient by $`J`. We construct these maps both for the coset
 presheaves and for their fppf sheafifications, with identity and composition laws.
 Both maps commute with left translation by ground-ring-valued points.
 
-The sheaf projection is characterized by its composite with `G ⟶ G/P` and is fppf
+The sheaf projection is characterized by its composite with $`G \longrightarrow G/P` and is fppf
 locally surjective, hence an epimorphism. This does not assert surjectivity on
 sections over every algebra: representatives of sections of the sheaf quotient
 need only exist locally. No normality, smoothness, finite type or representability
 hypothesis is required.
 
-Both maps are the case of the identity of `G` of the maps induced by a morphism of group
-presheaves, `TauCeti.CategoryTheory.cosetPresheaf.map` and `TauCeti.CategoryTheory.cosetSheaf.map`.
+Both maps are the case of the identity of $`G` of the maps induced by a morphism of group
+presheaves, {name}`TauCeti.CategoryTheory.cosetPresheaf.map` and
+{name}`TauCeti.CategoryTheory.cosetSheaf.map`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, quotient sheaves and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, quotient sheaves and homogeneous spaces.
 -/
 
 public section
@@ -93,8 +96,8 @@ theorem homogeneousQuotientPresheafMap_surjective (hJI : J ≤ I)
   induction q using homogeneousQuotientPresheaf_induction_on H J with
   | h g => exact ⟨homogeneousQuotientPresheafMk H I A g, by simp⟩
 
-/-- The projection `G/P ⟶ G/Q` for `P ⊆ Q`, as a morphism of fppf sheaves.
-Here `I` defines `P` and `J` defines `Q`, so its hypothesis is `J ≤ I`. -/
+/-- The projection $`G/P \longrightarrow G/Q` for $`P \subseteq Q`, as a morphism of fppf sheaves.
+Here {lean}`I` defines $`P` and {lean}`J` defines $`Q`, so its hypothesis is $`J \le I`. -/
 def fppfHomogeneousQuotientMap (hJI : J ≤ I) :
     fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J :=
   cosetSheaf.map _ (𝟙 _) fun A _ hn ↦ quotientPointsSubgroup_le_of_le H hJI A.unop.unop hn

@@ -9,43 +9,47 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Diagonalizable
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Smooth
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.LieAlgebra
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint weights detect the dynamic subgroups of a smooth connected group
 
-Let `G` be a smooth geometrically connected affine group of finite type over a field `k` of any
-characteristic, and let `λ : 𝔾ₘ → G` be a cocharacter, with dynamic parabolic `P(λ)` and dynamic
-Levi subgroup `Z(λ)`. This file proves that
+Let $`G` be a smooth geometrically connected affine group of finite type over a field $`k` of any
+characteristic, and let $`\lambda : \mathbb{G}_m \to G` be a cocharacter, with dynamic parabolic
+$`P(\lambda)` and dynamic Levi subgroup $`Z(\lambda)`. This file proves that
 
-* `P(λ) = G` exactly when `λ` has no negative adjoint weights, and
-* `Z(λ) = G`, that is, `λ` is central, exactly when `λ` has no nontrivial adjoint weights.
+* $`P(\lambda) = G` exactly when $`\lambda` has no negative adjoint weights, and
+* $`Z(\lambda) = G`, that is, $`\lambda` is central, exactly when $`\lambda` has no nontrivial
+  adjoint weights.
 
-Both subgroups are smooth because `G` is, their Lie algebras are the sums of the nonnegative
-weight spaces and the zero weight space, and a smooth closed subgroup of a geometrically connected
-group with the full Lie algebra is the whole group. No hypothesis on the characteristic or on the
-field is needed. In characteristic zero every affine group of finite type is smooth by Cartier's
-theorem (`TauCeti.smoothCommHopfAlgProperty_of_charZero`), so there the smoothness hypothesis is
-automatic.
+Both subgroups are smooth because $`G` is, their Lie algebras are the sums of the nonnegative weight
+spaces and the zero weight space, and a smooth closed subgroup of a geometrically connected group
+with the full Lie algebra is the whole group. No hypothesis on the characteristic or on the field is
+needed. In characteristic zero every affine group of finite type is smooth by Cartier's theorem
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero")}`TauCeti.smoothCommHopfAlgProperty_of_charZero`),
+so there the smoothness hypothesis is automatic.
 
-When `λ` is the cocharacter of a homomorphism `ψ` through a diagonalizable subgroup `D(X) → G`,
-for instance a split maximal torus, the two criteria read: `P(λ) = G` exactly when `⟨χ, ψ⟩ ≥ 0` for
-every nontrivial adjoint weight `χ` of `D(X)`, and `Z(λ) = G` exactly when `⟨χ, ψ⟩ = 0` for every
-such `χ`.
+When $`\lambda` is the cocharacter of a homomorphism $`\psi` through a diagonalizable subgroup
+$`D(X) \to G`, for instance a split maximal torus, the two criteria read: $`P(\lambda) = G` exactly
+when $`\langle\chi, \psi\rangle \ge 0` for every nontrivial adjoint weight $`\chi` of $`D(X)`, and
+$`Z(\lambda) = G` exactly when $`\langle\chi, \psi\rangle = 0` for every such $`\chi`.
 
 ## Main declarations
 
-* `BialgHom.parabolicDefiningHopfIdeal_eq_bot_iff_forall_neg_adjointWeightSpace_eq_bot`: `P(λ) = G`
-  if and only if `λ` has no negative adjoint weights.
-* `BialgHom.leviDefiningHopfIdeal_eq_bot_iff_nontrivialAdjointWeights_eq_empty`: `Z(λ) = G` if and
-  only if `λ` has no nontrivial adjoint weights.
-* `BialgHom.parabolicDefiningHopfIdeal_cocharacter_eq_bot_iff` and
-  `BialgHom.leviDefiningHopfIdeal_cocharacter_eq_bot_iff`: the same criteria for a cocharacter
-  of a diagonalizable subgroup, in terms of the pairing with its adjoint weights.
+* {forward}`BialgHom.parabolicDefiningHopfIdeal_eq_bot_iff_forall_neg_adjointWeightSpace_eq_bot`:
+  $`P(\lambda) = G` if and only if $`\lambda` has no negative adjoint weights.
+* {forward}`BialgHom.leviDefiningHopfIdeal_eq_bot_iff_nontrivialAdjointWeights_eq_empty`:
+  $`Z(\lambda) = G` if and only if $`\lambda` has no nontrivial adjoint weights.
+* {forward}`BialgHom.parabolicDefiningHopfIdeal_cocharacter_eq_bot_iff` and
+  {forward}`BialgHom.leviDefiningHopfIdeal_cocharacter_eq_bot_iff`: the same criteria for a
+  cocharacter of a diagonalizable subgroup, in terms of the pairing with its adjoint weights.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -58,9 +62,9 @@ universe u w
 
 variable {k : Type u} [Field k] {H : FiniteTypeCommHopfAlgCat.{u, u} k} [Algebra.Smooth k H]
 
-/-- **The dynamic parabolic of a cocharacter of a smooth geometrically connected affine group of
+/-- *The dynamic parabolic of a cocharacter of a smooth geometrically connected affine group of
 finite type over a field is the whole group exactly when the cocharacter has no negative adjoint
-weights.** The field and its characteristic are arbitrary. -/
+weights.* The field and its characteristic are arbitrary. -/
 theorem parabolicDefiningHopfIdeal_eq_bot_iff_forall_neg_adjointWeightSpace_eq_bot
     (hH : geometricallyConnectedCommHopfAlgProperty k H.obj)
     (l : H →ₐc[k] LaurentPolynomial k) :
@@ -75,8 +79,8 @@ theorem parabolicDefiningHopfIdeal_eq_bot_iff_forall_neg_adjointWeightSpace_eq_b
   exact ⟨fun h ↦ by rw [h, HopfIdeal.lieSubalgebra_bot],
     HopfIdeal.eq_bot_of_lieSubalgebra_eq_top hH _⟩
 
-/-- **A cocharacter of a smooth geometrically connected affine group of finite type over a field
-is central exactly when it acts trivially on the Lie algebra**: its dynamic Levi subgroup is the
+/-- *A cocharacter of a smooth geometrically connected affine group of finite type over a field
+is central exactly when it acts trivially on the Lie algebra*: its dynamic Levi subgroup is the
 whole group if and only if it has no nontrivial adjoint weights. The field and its characteristic
 are arbitrary. -/
 theorem leviDefiningHopfIdeal_eq_bot_iff_nontrivialAdjointWeights_eq_empty
@@ -93,9 +97,9 @@ theorem leviDefiningHopfIdeal_eq_bot_iff_nontrivialAdjointWeights_eq_empty
 
 variable {X : Type w} [CommGroup X]
 
-/-- The dynamic parabolic of a cocharacter `ψ` of a diagonalizable subgroup `D(X)` of a smooth
-geometrically connected affine group of finite type over a field is the whole group exactly when
-`ψ` pairs nonnegatively with every nontrivial adjoint weight of `D(X)`. -/
+/-- The dynamic parabolic of a cocharacter {lean}`ψ` of a diagonalizable subgroup $`D(X)` of a
+smooth geometrically connected affine group of finite type over a field is the whole group exactly
+when {lean}`ψ` pairs nonnegatively with every nontrivial adjoint weight of $`D(X)`. -/
 theorem parabolicDefiningHopfIdeal_cocharacter_eq_bot_iff
     (hH : geometricallyConnectedCommHopfAlgProperty k H.obj) (π : H →ₐc[k] MonoidAlgebra k X)
     (ψ : X →* Multiplicative ℤ) :
@@ -107,9 +111,9 @@ theorem parabolicDefiningHopfIdeal_cocharacter_eq_bot_iff
   · exact (π.adjointWeightSpace_cocharacter_eq_bot_iff ψ hn.ne).mpr
       fun χ hχ hpair ↦ (hpair ▸ h χ hχ).not_gt hn
 
-/-- A cocharacter `ψ` of a diagonalizable subgroup `D(X)` of a smooth geometrically connected
-affine group of finite type over a field is central exactly when `ψ` pairs to zero with every
-nontrivial adjoint weight of `D(X)`. -/
+/-- A cocharacter {lean}`ψ` of a diagonalizable subgroup $`D(X)` of a smooth geometrically connected
+affine group of finite type over a field is central exactly when {lean}`ψ` pairs to zero with every
+nontrivial adjoint weight of $`D(X)`. -/
 theorem leviDefiningHopfIdeal_cocharacter_eq_bot_iff
     (hH : geometricallyConnectedCommHopfAlgProperty k H.obj) (π : H →ₐc[k] MonoidAlgebra k X)
     (ψ : X →* Multiplicative ℤ) :

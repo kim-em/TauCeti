@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint comodule of the general linear group
 
-This file identifies the fixed-module adjoint comodule of `GLₙ` with conjugation on matrices.
-It is the comodule-level adapter between the scheme-theoretic representation API and explicit
-matrix subspaces.
+This file identifies the fixed-module adjoint comodule of $`\operatorname{GL}_n` with conjugation on
+matrices. It is the comodule-level adapter between the scheme-theoretic representation API and
+explicit matrix subspaces.
 
 ## Main declaration
 
-* `TauCeti.GeneralLinear.tangentMatrix_adjointComodule_endOfPoint`: the action induced by the
-  adjoint comodule becomes `X ↦ g X g⁻¹` under the tangent-matrix equivalence.
+* {forward}`TauCeti.GeneralLinear.tangentMatrix_adjointComodule_endOfPoint`: the action induced by
+  the adjoint comodule becomes $`X \mapsto g X g^{-1}` under the tangent-matrix equivalence.
 -/
 
 public section
@@ -136,7 +139,7 @@ private theorem tangentScalarExtensionEquiv_adjointComodule_endOfPoint
             (1 ⊗ₜ[k] v))).symm
 
 /-- Under the tangent-matrix equivalence, the point action induced by the adjoint comodule of
-`GLₙ` is conjugation on matrices. -/
+$`\operatorname{GL}_n` is conjugation on matrices. -/
 @[simp] theorem tangentMatrix_adjointComodule_endOfPoint
     (g : HopfAlgebra.points (H := coordinateHopfAlgebra k n) (CommAlgCat.of k A))
     (x : A ⊗[k]

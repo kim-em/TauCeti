@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Limit
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dynamic Levi as an fppf quotient
 
-For a cocharacter `λ` of an affine group scheme, the limit morphism on the dynamic
-parabolic factors through the dynamic Levi. Its section is the Levi inclusion and its
-scheme-theoretic kernel is the dynamic unipotent subgroup. Consequently the fppf
-quotient `P(λ)/U(λ)` is represented by `Z(λ)`, compatibly with the limit projection.
-On coordinate rings, the constant Laurent coefficient of the conjugation family of a function
-vanishing on `Z(λ)` vanishes on `P(λ)`
-(`TauCeti.Cocharacter.coeff_zero_conjugationAlgHom_mem_parabolicDefiningHopfIdeal`).
+For a cocharacter $`\lambda` of an affine group scheme, the limit morphism on the dynamic parabolic
+factors through the dynamic Levi. Its section is the Levi inclusion and its scheme-theoretic kernel
+is the dynamic unipotent subgroup. Consequently the fppf quotient $`P(\lambda)/U(\lambda)` is
+represented by $`Z(\lambda)`, compatibly with the limit projection. On coordinate rings, the
+constant Laurent coefficient of the conjugation family of a function vanishing on $`Z(\lambda)`
+vanishes on $`P(\lambda)`
+({forward}`TauCeti.Cocharacter.coeff_zero_conjugationAlgHom_mem_parabolicDefiningHopfIdeal`).
 
 These statements hold over an arbitrary commutative base ring, without smoothness,
 reductivity or finite-type hypotheses, and retain the full subgroup scheme structures.
 They supply the quotient interpretation of the dynamic Levi decomposition.
 
-The construction uses the represented limit in `Dynamic.Limit` and the fppf first
-isomorphism theorem `CommHopfAlgCat.isIso_kernelFppfQuotientHom_of_exists_lift`.
+The construction uses the represented limit in
+{module}`TauCeti.Algebra.AlgebraicGroup.Dynamic.Limit` and the fppf first isomorphism theorem
+{name (full := TauCeti.CommHopfAlgCat.isIso_kernelFppfQuotientHom_of_exists_lift)}`CommHopfAlgCat.isIso_kernelFppfQuotientHom_of_exists_lift`.
 The Levi section provides global lifts over every value algebra.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -61,7 +65,7 @@ private theorem leviDefiningHopfIdeal_le_ker_parabolicLimitCoordinateMap
   exact h
 
 /-- The coordinate morphism of the dynamic limit with codomain the Levi subgroup:
-contravariantly, `O(Z(λ)) → O(P(λ))`. -/
+contravariantly, $`O(Z(\lambda)) \to O(P(\lambda))`. -/
 noncomputable def parabolicLimitToLeviCoordinateMap (l : H →ₐc[R] LaurentPolynomial R) :
     CommHopfAlgCat.quotient (_root_.CommHopfAlgCat.of R H) (leviDefiningHopfIdeal l) ⟶
       CommHopfAlgCat.quotient (_root_.CommHopfAlgCat.of R H)
@@ -104,7 +108,8 @@ theorem parabolicLimitToLeviCoordinateMap_comp_quotientMapOfLe
     parabolicLimitCoordinateMap_comp_quotientMapOfLe, Category.comp_id]
 
 /-- Restricting to the dynamic Levi a function pulled back along the limit morphism
-`P(λ) → Z(λ)` gives the function back: the Levi inclusion is a section of the limit morphism. -/
+$`P(\lambda) \to Z(\lambda)` gives the function back: the Levi inclusion is a section of the limit
+morphism. -/
 @[simp↓]
 theorem quotientMapOfLe_parabolicLimitToLeviCoordinateMap_apply
     (l : H →ₐc[R] LaurentPolynomial R)
@@ -115,8 +120,8 @@ theorem quotientMapOfLe_parabolicLimitToLeviCoordinateMap_apply
   rw [← _root_.CommHopfAlgCat.comp_apply, parabolicLimitToLeviCoordinateMap_comp_quotientMapOfLe,
     _root_.CommHopfAlgCat.id_apply]
 
-/-- The coordinate map `O(Z(λ)) → O(P(λ))` of the limit morphism of the dynamic parabolic is
-injective: the limit morphism has the Levi inclusion as a section. -/
+/-- The coordinate map $`O(Z(\lambda)) \to O(P(\lambda))` of the limit morphism of the dynamic
+parabolic is injective: the limit morphism has the Levi inclusion as a section. -/
 theorem parabolicLimitToLeviCoordinateMap_injective (l : H →ₐc[R] LaurentPolynomial R) :
     Function.Injective (parabolicLimitToLeviCoordinateMap l).hom :=
   Function.LeftInverse.injective (quotientMapOfLe_parabolicLimitToLeviCoordinateMap_apply l)
@@ -191,8 +196,8 @@ private theorem parabolicUnipotentKernel_eq (l : H →ₐc[R] LaurentPolynomial 
         CommHopfAlgCat.isNormal_kernelHopfIdeal _⟩ :=
   Subtype.ext (kernelHopfIdeal_parabolicLimitToLeviCoordinateMap l).symm
 
-/-- **The fppf quotient `P(λ)/U(λ)` is the dynamic Levi `Z(λ)`.** The subgroup in the
-quotient is given by its actual defining ideal inside the parabolic coordinate ring. -/
+/-- *The fppf quotient $`P(\lambda)/U(\lambda)` is the dynamic Levi $`Z(\lambda)`.* The subgroup in
+the quotient is given by its actual defining ideal inside the parabolic coordinate ring. -/
 noncomputable def parabolicLeviFppfQuotientIso (l : H →ₐc[R] LaurentPolynomial R) :
     CommHopfAlgCat.fppfQuotientSheaf
         (CommHopfAlgCat.quotient (_root_.CommHopfAlgCat.of R H)
@@ -208,7 +213,7 @@ noncomputable def parabolicLeviFppfQuotientIso (l : H →ₐc[R] LaurentPolynomi
     (parabolicUnipotentKernel_eq l)) ≪≫
     asIso (CommHopfAlgCat.kernelFppfQuotientHom (parabolicLimitToLeviCoordinateMap l))
 
-/-- The quotient identification carries the projection onto `P(λ)/U(λ)` to the
+/-- The quotient identification carries the projection onto $`P(\lambda)/U(\lambda)` to the
 dynamic limit with values in the Levi. -/
 @[simp↓, reassoc (attr := simp↓)]
 theorem fppfQuotientProjection_comp_parabolicLeviFppfQuotientIso_hom
@@ -241,9 +246,9 @@ universe u
 
 variable {R H : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H]
 
-/-- **The limit of a point of the dynamic parabolic lies in the dynamic Levi.** If a function `h`
-vanishes on the dynamic Levi `Z(λ)`, the constant Laurent coefficient of its conjugation family
-vanishes on the dynamic parabolic `P(λ)`. -/
+/-- *The limit of a point of the dynamic parabolic lies in the dynamic Levi.* If a function
+{lean}`h` vanishes on the dynamic Levi $`Z(\lambda)`, the constant Laurent coefficient of its
+conjugation family vanishes on the dynamic parabolic $`P(\lambda)`. -/
 theorem coeff_zero_conjugationAlgHom_mem_parabolicDefiningHopfIdeal
     (l : H →ₐc[R] LaurentPolynomial R) {h : H} (hh : h ∈ leviDefiningHopfIdeal l) :
     (conjugationAlgHom l h).coeff 0 ∈ parabolicDefiningHopfIdeal l := by

@@ -7,45 +7,50 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Map
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right multiplication between fppf homogeneous quotients
 
-Let `G` be an affine group over a commutative ring `R`, let `P` and `Q` be closed subgroups cut
-out by Hopf ideals `I` and `J`, and let `g` be an `R`-point of `G`. The map `x ↦ xgQ` from `G` to
-the fppf homogeneous quotient `G/Q` descends to a morphism of sheaves
+Let $`G` be an affine group over a commutative ring $`R`, let $`P` and $`Q` be closed subgroups cut
+out by Hopf ideals $`I` and $`J`, and let $`g` be an $`R`-point of $`G`. The map $`x \mapsto xgQ`
+from $`G` to the fppf homogeneous quotient $`G/Q` descends to a morphism of sheaves
 
-```text
+```
 G/P ⟶ G/Q,    xP ↦ xgQ,
 ```
 
-exactly when `g⁻¹Pg ⊆ Q`, that is, when `P` lies in the conjugate `gQg⁻¹` cut out by
-`J.conjugate g`. Equivalently, the `R`-point `gQ` of `G/Q` is fixed by every point of `P` over
-every algebra. The descended morphism sends the base point `eP` to `gQ`, commutes with left
-translation by `R`-points, depends on `g` only through the coset `gQ`, and composes by
-multiplying the points. For `g = 1` it is the projection `G/P ⟶ G/Q` induced by `P ⊆ Q`.
+exactly when $`g^{-1}Pg \subseteq Q`, that is, when $`P` lies in the conjugate $`gQg^{-1}` cut out
+by $`\operatorname{conjugate}(J, g)`. Equivalently, the $`R`-point $`gQ` of $`G/Q` is fixed by every
+point of $`P` over every algebra. The descended morphism sends the base point $`eP` to $`gQ`,
+commutes with left translation by $`R`-points, depends on $`g` only through the coset $`gQ`, and
+composes by multiplying the points. For $`g = 1` it is the projection $`G/P \longrightarrow G/Q`
+induced by $`P \subseteq Q`.
 
 The fixed-point criterion is scheme-theoretic: it quantifies over points with values in every
 algebra, and no reducedness, smoothness or finiteness hypothesis is imposed. It rests on the fact
-that `G(A) → (G/Q)(A)` identifies exactly the left cosets of `Q(A)`, for every algebra `A`.
+that $`G(A) \to (G/Q)(A)` identifies exactly the left cosets of $`Q(A)`, for every algebra $`A`.
 
 ## Main declarations
 
-* `CommHopfAlgCat.fppfHomogeneousQuotientRightMul`: the morphism `G/P ⟶ G/Q`, `xP ↦ xgQ`.
-* `CommHopfAlgCat.fppfHomogeneousQuotientRightMul_eq_iff`: its characterization by the
-  projection from `G`.
-* `CommHopfAlgCat.fppfHomogeneousQuotientRightMul_eq_fppfHomogeneousQuotientRightMul_iff`: it
-  depends exactly on the coset `gQ`.
-* `CommHopfAlgCat.isIso_fppfHomogeneousQuotientRightMul_iff`: it is an isomorphism exactly when
-  `g⁻¹Pg = Q`.
-* `CommHopfAlgCat.conjugate_le_iff_forall_fppfHomogeneousQuotientProjection_app_mul_eq`: the point
-  `gQ` is fixed by `P` exactly when `g⁻¹Pg ⊆ Q`.
-* `CommHopfAlgCat.exists_fppfHomogeneousQuotientProjection_comp_eq_pointsRightMul_comp_iff`:
-  `x ↦ xgQ` descends to `G/P` exactly when `g⁻¹Pg ⊆ Q`.
+* {forward}`CommHopfAlgCat.fppfHomogeneousQuotientRightMul`: the morphism
+  $`G/P \longrightarrow G/Q`, $`xP \mapsto xgQ`.
+* {forward}`CommHopfAlgCat.fppfHomogeneousQuotientRightMul_eq_iff`: its characterization by the
+  projection from $`G`.
+* {forward}`CommHopfAlgCat.fppfHomogeneousQuotientRightMul_eq_fppfHomogeneousQuotientRightMul_iff`:
+  it depends exactly on the coset $`gQ`.
+* {forward}`CommHopfAlgCat.isIso_fppfHomogeneousQuotientRightMul_iff`: it is an isomorphism exactly
+  when $`g^{-1}Pg = Q`.
+* {forward}`CommHopfAlgCat.conjugate_le_iff_forall_fppfHomogeneousQuotientProjection_app_mul_eq`:
+  the point $`gQ` is fixed by $`P` exactly when $`g^{-1}Pg \subseteq Q`.
+* {forward}`CommHopfAlgCat.exists_fppfHomogeneousQuotientProjection_comp_eq_pointsRightMul_comp_iff`:
+  $`x \mapsto xgQ` descends to $`G/P` exactly when $`g^{-1}Pg \subseteq Q`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, quotient sheaves and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, quotient sheaves and homogeneous spaces.
 -/
 
 public section
@@ -64,7 +69,8 @@ variable {R : Type u} [CommRing R] (H : _root_.CommHopfAlgCat.{u} R)
 
 variable {I J K : HopfIdeal R H}
 
-/-- Multiplying on the right by `g` and then projecting to `G/Q` sends `x` to `xgQ`. -/
+/-- Multiplying on the right by {lean}`g` and then projecting to $`G/Q` sends {lean}`x` to $`xgQ`.
+-/
 private theorem pointsRightMul_comp_projection_app_apply
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
     (x : HopfAlgebra.points (R := R) (H := H) A.unop.unop) :
@@ -88,9 +94,10 @@ private theorem pointsRightMul_comp_projection_invariant
       (quotientPointsSubgroup_le_of_le H h _ (inv_mem n.property))
   simpa only [mul_inv_rev, mul_assoc, inv_mul_cancel_left] using hn
 
-/-- For closed subgroups `P` and `Q` cut out by `I` and `J`, and a ground-ring point `g` with
-`g⁻¹Pg ⊆ Q`, the morphism `G/P ⟶ G/Q` of fppf homogeneous quotients sending `xP` to `xgQ`.
-The hypothesis says that the conjugate `gQg⁻¹`, cut out by `J.conjugate g`, contains `P`. -/
+/-- For closed subgroups $`P` and $`Q` cut out by {lean}`I` and {lean}`J`, and a ground-ring point
+{lean}`g` with $`g^{-1}Pg \subseteq Q`, the morphism $`G/P \longrightarrow G/Q` of fppf homogeneous
+quotients sending $`xP` to $`xgQ`. The hypothesis says that the conjugate $`gQg^{-1}`, cut out by
+{lean}`J.conjugate g`, contains $`P`. -/
 def fppfHomogeneousQuotientRightMul
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) (h : J.conjugate g ≤ I) :
     fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J :=
@@ -98,8 +105,8 @@ def fppfHomogeneousQuotientRightMul
     ⟨pointsRightMul H g ≫ fppfHomogeneousQuotientProjection H J,
       pointsRightMul_comp_projection_invariant H g h⟩
 
-/-- The morphism `xP ↦ xgQ` commutes with the projections from `G`: projecting `x` to `G/P` and
-applying it gives the projection of `xg` to `G/Q`. -/
+/-- The morphism $`xP \mapsto xgQ` commutes with the projections from $`G`: projecting $`x` to
+$`G/P` and applying it gives the projection of $`xg` to $`G/Q`. -/
 @[reassoc (attr := simp)]
 theorem fppfHomogeneousQuotientProjection_comp_rightMul
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) (h : J.conjugate g ≤ I) :
@@ -107,8 +114,8 @@ theorem fppfHomogeneousQuotientProjection_comp_rightMul
       pointsRightMul H g ≫ fppfHomogeneousQuotientProjection H J :=
   fppfHomogeneousQuotientHomEquiv_symm_apply H I _ _ _
 
-/-- On projected group points, the morphism `xP ↦ xgQ` is right multiplication by the
-extension of `g`. -/
+/-- On projected group points, the morphism $`xP \mapsto xgQ` is right multiplication by the
+extension of {lean}`g`. -/
 @[simp]
 theorem fppfHomogeneousQuotientRightMul_app_projection
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) (h : J.conjugate g ≤ I)
@@ -120,8 +127,8 @@ theorem fppfHomogeneousQuotientRightMul_app_projection
   rw [← pointsRightMul_comp_projection_app_apply, ← fppfHomogeneousQuotientProjection_comp_rightMul,
     NatTrans.comp_app, ConcreteCategory.comp_apply]
 
-/-- **Evaluation at the base point.** The morphism `xP ↦ xgQ` sends the base point `eP` to
-the rational point `gQ`. -/
+/-- *Evaluation at the base point.* The morphism $`xP \mapsto xgQ` sends the base point $`eP` to
+the rational point $`gQ`. -/
 theorem fppfHomogeneousQuotientRightMul_app_projection_one
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) (h : J.conjugate g ≤ I) :
     (fppfHomogeneousQuotientRightMul H g h).hom.app (op (op (CommAlgCat.of R R)))
@@ -132,7 +139,9 @@ theorem fppfHomogeneousQuotientRightMul_app_projection_one
     (congrArg (fun y ↦ (fppfHomogeneousQuotientProjection H J).app _ (ULift.up y))
       (by rw [one_mul, HopfAlgebra.extendPoint_self]))
 
-/-- For the identity point, `xP ↦ xQ` is the projection induced by the inclusion `P ⊆ Q`. -/
+/-- For the identity point, $`xP \mapsto xQ` is the projection induced by the inclusion
+$`P \subseteq Q`.
+-/
 @[simp]
 theorem fppfHomogeneousQuotientRightMul_one (h : J.conjugate 1 ≤ I) :
     fppfHomogeneousQuotientRightMul H 1 h =
@@ -141,7 +150,8 @@ theorem fppfHomogeneousQuotientRightMul_one (h : J.conjugate 1 ≤ I) :
   rw [fppfHomogeneousQuotientProjection_comp_rightMul, pointsRightMul_one, Category.id_comp,
     fppfHomogeneousQuotientProjection_comp_map]
 
-/-- Projecting `G/P ⟶ G/Q` for `P ⊆ Q` and then applying `yQ ↦ ygS` gives `xP ↦ xgS`. -/
+/-- Projecting $`G/P \longrightarrow G/Q` for $`P \subseteq Q` and then applying $`yQ \mapsto ygS`
+gives $`xP \mapsto xgS`. -/
 @[reassoc (attr := simp)]
 theorem fppfHomogeneousQuotientMap_comp_rightMul
     {g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)}
@@ -153,7 +163,8 @@ theorem fppfHomogeneousQuotientMap_comp_rightMul
     fppfHomogeneousQuotientProjection_comp_map_assoc,
     fppfHomogeneousQuotientProjection_comp_rightMul]
 
-/-- Applying `xP ↦ xgQ` and then projecting `G/Q ⟶ G/S` for `Q ⊆ S` gives `xP ↦ xgS`. -/
+/-- Applying $`xP \mapsto xgQ` and then projecting $`G/Q \longrightarrow G/S` for $`Q \subseteq S`
+gives $`xP \mapsto xgS`. -/
 @[reassoc (attr := simp)]
 theorem fppfHomogeneousQuotientRightMul_comp_map
     {g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)}
@@ -165,7 +176,7 @@ theorem fppfHomogeneousQuotientRightMul_comp_map
     fppfHomogeneousQuotientProjection_comp_rightMul_assoc,
     fppfHomogeneousQuotientProjection_comp_map, fppfHomogeneousQuotientProjection_comp_rightMul]
 
-/-- The morphisms `xP ↦ xgQ` and `yQ ↦ yg'S` compose to `xP ↦ xgg'S`. -/
+/-- The morphisms $`xP \mapsto xgQ` and $`yQ \mapsto yg'S` compose to $`xP \mapsto xgg'S`. -/
 @[reassoc (attr := simp)]
 theorem fppfHomogeneousQuotientRightMul_comp
     {g g' : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)}
@@ -178,8 +189,8 @@ theorem fppfHomogeneousQuotientRightMul_comp
     fppfHomogeneousQuotientProjection_comp_rightMul_assoc,
     fppfHomogeneousQuotientProjection_comp_rightMul, pointsRightMul_comp_pointsRightMul_assoc]
 
-/-- The morphism `xP ↦ xgQ` is the unique sheaf morphism `G/P ⟶ G/Q` whose composite with
-the projection from `G` is `x ↦ xgQ`. -/
+/-- The morphism $`xP \mapsto xgQ` is the unique sheaf morphism $`G/P \longrightarrow G/Q` whose
+composite with the projection from $`G` is $`x \mapsto xgQ`. -/
 theorem fppfHomogeneousQuotientRightMul_eq_iff
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) (h : J.conjugate g ≤ I)
     (f : fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J) :
@@ -193,8 +204,8 @@ theorem fppfHomogeneousQuotientRightMul_eq_iff
     apply fppfHomogeneousQuotient_hom_ext
     rw [hf, fppfHomogeneousQuotientProjection_comp_rightMul]
 
-/-- **Independence of the representative.** The morphisms `xP ↦ xg₁Q` and `xP ↦ xg₂Q` agree
-exactly when `g₁Q = g₂Q`, that is, when `g₁⁻¹g₂` is a ground-ring point of `Q`. -/
+/-- *Independence of the representative.* The morphisms $`xP \mapsto xg_1Q` and $`xP \mapsto xg_2Q`
+agree exactly when $`g_1Q = g_2Q`, that is, when $`g_1^{-1}g_2` is a ground-ring point of $`Q`. -/
 theorem fppfHomogeneousQuotientRightMul_eq_fppfHomogeneousQuotientRightMul_iff
     {g₁ g₂ : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)}
     (h₁ : J.conjugate g₁ ≤ I) (h₂ : J.conjugate g₂ ≤ I) :
@@ -218,8 +229,8 @@ theorem fppfHomogeneousQuotientRightMul_eq_fppfHomogeneousQuotientRightMul_iff
       exact mapValue_mem_quotientPointsSubgroup H J _ hg
     simpa only [mul_inv_rev, map_mul, map_inv, mul_assoc, inv_mul_cancel_left] using hgA
 
-/-- Replacing `g` by `gq` for a ground-ring point `q` of `Q` does not change the morphism
-`xP ↦ xgQ`. -/
+/-- Replacing {lean}`g` by $`gq` for a ground-ring point {lean}`q` of $`Q` does not change the
+morphism $`xP \mapsto xgQ`. -/
 theorem fppfHomogeneousQuotientRightMul_mul_of_mem
     {g q : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)}
     (h : J.conjugate g ≤ I) (h' : J.conjugate (g * q) ≤ I)
@@ -228,8 +239,8 @@ theorem fppfHomogeneousQuotientRightMul_mul_of_mem
   (fppfHomogeneousQuotientRightMul_eq_fppfHomogeneousQuotientRightMul_iff H h' h).mpr
     (by simpa only [mul_inv_rev, inv_mul_cancel_right] using inv_mem hq)
 
-/-- Right multiplication by a ground-ring point `q` induces the identity of `G/P` exactly when
-`q` is a point of `P`. -/
+/-- Right multiplication by a ground-ring point {lean}`q` induces the identity of $`G/P` exactly
+when {lean}`q` is a point of $`P`. -/
 theorem fppfHomogeneousQuotientRightMul_eq_id_iff
     {q : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)} (h : I.conjugate q ≤ I) :
     fppfHomogeneousQuotientRightMul H q h = 𝟙 _ ↔
@@ -239,7 +250,8 @@ theorem fppfHomogeneousQuotientRightMul_eq_id_iff
     fppfHomogeneousQuotientRightMul_eq_fppfHomogeneousQuotientRightMul_iff, mul_one,
     inv_mem_iff]
 
-/-- The morphism `xP ↦ xgQ` is locally surjective, as the projection `G ⟶ G/Q` is. -/
+/-- The morphism $`xP \mapsto xgQ` is locally surjective, as the projection $`G \longrightarrow G/Q`
+is. -/
 instance fppfHomogeneousQuotientRightMul_isLocallySurjective
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) (h : J.conjugate g ≤ I) :
     Presheaf.IsLocallySurjective (CommAlgCat.fppfTopology R)
@@ -247,7 +259,7 @@ instance fppfHomogeneousQuotientRightMul_isLocallySurjective
   Presheaf.isLocallySurjective_of_isLocallySurjective_fac
     (CommAlgCat.fppfTopology R) (fppfHomogeneousQuotientProjection_comp_rightMul H g h)
 
-/-- The morphisms `xP ↦ xgQ` commute with left translation by ground-ring points. -/
+/-- The morphisms $`xP \mapsto xgQ` commute with left translation by ground-ring points. -/
 @[reassoc]
 theorem fppfHomogeneousQuotientTranslation_hom_comp_rightMul
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) (h : J.conjugate g ≤ I)
@@ -265,10 +277,10 @@ theorem fppfHomogeneousQuotientTranslation_hom_comp_rightMul
   rw [mul_assoc]
   exact (fppfHomogeneousQuotientTranslation_hom_app_projection H J t A _).symm
 
-/-- **Fixed points of `P` on `G/Q`.** The ground-ring point `gQ` of `G/Q` is fixed by the
-closed subgroup `P`, in the sense that `pgQ = gQ` for every point `p` of `P` over every
-algebra, exactly when `g⁻¹Pg ⊆ Q`, that is, when `P` lies in the conjugate cut out by
-`J.conjugate g`. -/
+/-- *Fixed points of $`P` on $`G/Q`.* The ground-ring point $`gQ` of $`G/Q` is fixed by the
+closed subgroup $`P`, in the sense that $`pgQ = gQ` for every point $`p` of $`P` over every
+algebra, exactly when $`g^{-1}Pg \subseteq Q`, that is, when $`P` lies in the conjugate cut out by
+{lean}`J.conjugate g`. -/
 theorem conjugate_le_iff_forall_fppfHomogeneousQuotientProjection_app_mul_eq
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) :
     J.conjugate g ≤ I ↔
@@ -289,9 +301,10 @@ theorem conjugate_le_iff_forall_fppfHomogeneousQuotientProjection_app_mul_eq
       (hfix (op (op A)) p⁻¹ (inv_mem hp))
     simpa only [mul_inv_rev, inv_inv, mul_assoc] using hp'
 
-/-- **Descent of `x ↦ xgQ`.** The map `x ↦ xgQ` from `G` to `G/Q` descends along the projection
-`G ⟶ G/P` exactly when `g⁻¹Pg ⊆ Q`; by `fppfHomogeneousQuotientRightMul_eq_iff`, the descended
-morphism is then `fppfHomogeneousQuotientRightMul`. -/
+/-- *Descent of $`x \mapsto xgQ`.* The map $`x \mapsto xgQ` from $`G` to $`G/Q` descends along the
+projection $`G \longrightarrow G/P` exactly when $`g^{-1}Pg \subseteq Q`; by
+{name}`fppfHomogeneousQuotientRightMul_eq_iff`, the descended morphism is then
+{name}`fppfHomogeneousQuotientRightMul`. -/
 theorem exists_fppfHomogeneousQuotientProjection_comp_eq_pointsRightMul_comp_iff
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) :
     (∃ f : fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J,
@@ -306,8 +319,8 @@ theorem exists_fppfHomogeneousQuotientProjection_comp_eq_pointsRightMul_comp_iff
   simpa only [fppfHomogeneousQuotientHomEquiv_apply, hf, pointsRightMul_comp_projection_app_apply,
     one_mul] using (fppfHomogeneousQuotientHomEquiv H I _ f).property A 1 ⟨p, hp⟩
 
-/-- The morphism `xP ↦ xgQ` is an isomorphism exactly when `g⁻¹Pg = Q`, that is, when `P` is
-the conjugate cut out by `J.conjugate g`. -/
+/-- The morphism $`xP \mapsto xgQ` is an isomorphism exactly when $`g^{-1}Pg = Q`, that is, when
+$`P` is the conjugate cut out by {lean}`J.conjugate g`. -/
 theorem isIso_fppfHomogeneousQuotientRightMul_iff
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) (h : J.conjugate g ≤ I) :
     IsIso (fppfHomogeneousQuotientRightMul H g h) ↔ J.conjugate g = I := by

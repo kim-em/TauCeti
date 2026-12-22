@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.ClosedImmersion.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Levi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Levis of closed subgroups of a general linear group
 
-Let a closed subgroup of `GL_N` carry a cocharacter whose composite with the inclusion is the
-weight cocharacter `t ↦ diag(t ^ w i)`. The dynamic Levi of the subgroup is represented by the
-image, in its coordinate Hopf algebra, of the weight-Levi ideal of `GL_N`. Its points over every
-commutative algebra are precisely the subgroup's points that preserve the weight spaces.
+Let a closed subgroup of $`\operatorname{GL}_N` carry a cocharacter whose composite with the
+inclusion is the weight cocharacter $`t \mapsto \operatorname{diag}(t^{w(i)})`. The dynamic Levi of
+the subgroup is represented by the image, in its coordinate Hopf algebra, of the weight-Levi ideal
+of $`\operatorname{GL}_N`. Its points over every commutative algebra are precisely the subgroup's
+points that preserve the weight spaces.
 
 This includes nonreduced closed subgroups and nonreduced value algebras. It supplies a concrete
 closed-subgroup step for constructing dynamic Levis from faithful representations.
 
 ## Main result
 
-* `TauCeti.GeneralLinear.Dynamic.mem_weightLeviImagePointsSubgroup_iff`: the image ideal cuts
-  out the dynamic Levi of the closed subgroup.
-* `TauCeti.GeneralLinear.Dynamic.weightLeviClosedSubgroupPointsIso`: the resulting natural
+* {forward}`TauCeti.GeneralLinear.Dynamic.mem_weightLeviImagePointsSubgroup_iff`: the image ideal
+  cuts out the dynamic Levi of the closed subgroup.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightLeviClosedSubgroupPointsIso`: the resulting natural
   representing isomorphism.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
 -/
 
 public section
@@ -42,8 +46,8 @@ universe u v
 variable {R : Type u} [CommRing R] {N : ℕ}
 variable {K : _root_.CommHopfAlgCat.{u} R}
 
-/-- A closed subgroup of `GL_N` with a weight cocharacter has dynamic Levi cut out by the
-image of the weight-Levi ideal. -/
+/-- A closed subgroup of $`\operatorname{GL}_N` with a weight cocharacter has dynamic Levi cut out
+by the image of the weight-Levi ideal. -/
 theorem mem_weightLeviImagePointsSubgroup_iff (w : Fin N → ℤ)
     (φ : coordinateHopfAlgebra R N ⟶ K) (hφ : Function.Surjective φ.hom)
     (l : K →ₐc[R] LaurentPolynomial R)

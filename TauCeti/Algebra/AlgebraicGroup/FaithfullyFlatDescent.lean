@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
 public import Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfully flat descent for the functor of points
 
-Let `A → B` be a faithfully flat extension of commutative `R`-algebras. The two maps
-`B ⇉ B ⊗[A] B` give two restriction maps on the `B`-points represented by a Hopf algebra `H`.
-This file proves that the `A`-points are exactly the `B`-points on which those restrictions agree,
-as an equivalence of groups. The coordinate algebra need not be commutative for this algebraic
-descent statement; the affine-group-scheme application specializes to commutative `H`.
+Let $`A \to B` be a faithfully flat extension of commutative $`R`-algebras. The two maps
+$`B \rightrightarrows B \otimes_A B` give two restriction maps on the $`B`-points represented by a
+Hopf algebra $`H`. This file proves that the $`A`-points are exactly the $`B`-points on which those
+restrictions agree, as an equivalence of groups. The coordinate algebra need not be commutative for
+this algebraic descent statement; the affine-group-scheme application specializes to commutative
+$`H`.
 
-The proof uses Mathlib's effective-descent theorem
-`Algebra.IsEffective.of_faithfullyFlat`: the equalizer of
-`B ⇉ B ⊗[A] B` is the image of `A`. A compatible point therefore factors through that
-image, and `AlgEquiv.ofInjective` identifies the image with `A`. The resulting equivalence
-respects convolution because its forward map is induced by postcomposition in the value algebra.
+The proof uses Mathlib's effective-descent theorem {name}`Algebra.IsEffective.of_faithfullyFlat`:
+the equalizer of $`B \rightrightarrows B \otimes_A B` is the image of $`A`. A compatible point
+therefore factors through that image, and {name}`AlgEquiv.ofInjective` identifies the image with
+$`A`. The resulting equivalence respects convolution because its forward map is induced by
+postcomposition in the value algebra.
 
 This is the affine, group-valued faithfully flat descent statement. The finite-presentation part of
 an fppf cover is not needed for descent itself, so the result is stated at the natural faithfully
@@ -29,16 +33,16 @@ flat level.
 
 ## Main declarations
 
-* `TauCeti.AlgHom.descentSubgroup`: the subgroup of `B`-points satisfying the
-  equalizer condition over `B ⊗[A] B`.
-* `TauCeti.AlgHom.faithfullyFlatDescentMulEquiv`: `A`-points are equivalent to that descent
-  subgroup.
+* {forward}`TauCeti.AlgHom.descentSubgroup`: the subgroup of $`B`-points satisfying the
+  equalizer condition over $`B \otimes_{A} B`.
+* {forward}`TauCeti.AlgHom.faithfullyFlatDescentMulEquiv`: $`A`-points are equivalent to that
+  descent subgroup.
 
 ## References
 
 This is the affine representable case of faithfully flat descent. The algebraic input is
-Mathlib's `Algebra.IsEffective.of_faithfullyFlat`, following the standard Amitsur equalizer
-`A → B ⇉ B ⊗[A] B`.
+Mathlib's {name}`Algebra.IsEffective.of_faithfullyFlat`, following the standard Amitsur equalizer
+$`A \to B \rightrightarrows B \otimes_A B`.
 -/
 
 public section
@@ -73,11 +77,11 @@ section CommSemiring
 variable [CommSemiring A] [CommSemiring B] [Algebra R A] [Algebra R B] [Algebra A B]
 variable [IsScalarTower R A B]
 
-/-- The subgroup of `B`-points satisfying the descent equalizer condition along `A → B`.
+/-- The subgroup of {lean}`B`-points satisfying the descent equalizer condition along $`A \to B`.
 
-A point `f : H →ₐ[R] B` belongs to this subgroup exactly when its two postcompositions
-`H →ₐ[R] B ⇉ B ⊗[A] B` agree. The subgroup structure comes from functoriality of
-convolution in the value algebra. -/
+A point $`f` of type {lean}`H →ₐ[R] B` belongs to this subgroup exactly when its two
+postcompositions from $`H` to $`B` followed by the two maps $`B \rightrightarrows B \otimes_A B`
+agree. The subgroup structure comes from functoriality of convolution in the value algebra. -/
 noncomputable def descentSubgroup :
     Subgroup (WithConv (H →ₐ[R] B)) :=
   MonoidHom.eqLocus (AlgHom.mapValue (H := H) (faithfullyFlatDescentLeft (R := R) A (B := B)))
@@ -137,15 +141,16 @@ private theorem faithfullyFlatDescentHom_bijective :
         exact (AlgHom.mem_range _).mpr ⟨y, by rw [IsScalarTower.coe_toAlgHom', hy]⟩
     exact ⟨g, Subtype.ext (by rw [faithfullyFlatDescentHom_apply, hg])⟩
 
-/-- **Faithfully flat descent for affine group-valued points.** If `B` is faithfully flat over
-`A`, base change identifies the convolution group of `A`-points of `H` with the subgroup of
-`B`-points whose two restrictions to `B ⊗[A] B` agree. -/
+/-- *Faithfully flat descent for affine group-valued points.* If {lean}`B` is faithfully flat over
+{lean}`A`, base change identifies the convolution group of {lean}`A`-points of {lean}`H` with the
+subgroup of {lean}`B`-points whose two restrictions to $`B \otimes_{A} B` agree. -/
 noncomputable def faithfullyFlatDescentMulEquiv :
     WithConv (H →ₐ[R] A) ≃* descentSubgroup (R := R) (H := H) A B :=
   MulEquiv.ofBijective (faithfullyFlatDescentHom (R := R) (H := H) A B)
     (faithfullyFlatDescentHom_bijective (R := R) (H := H) A B)
 
-/-- The faithfully flat descent equivalence sends an `A`-point to its base change to `B`. -/
+/-- The faithfully flat descent equivalence sends an {lean}`A`-point to its base change to
+{lean}`B`. -/
 @[simp]
 theorem faithfullyFlatDescentMulEquiv_apply (f : WithConv (H →ₐ[R] A)) :
     (faithfullyFlatDescentMulEquiv (R := R) (H := H) A B f : WithConv (H →ₐ[R] B)) =
@@ -153,7 +158,7 @@ theorem faithfullyFlatDescentMulEquiv_apply (f : WithConv (H →ₐ[R] A)) :
   rw [faithfullyFlatDescentMulEquiv, MulEquiv.ofBijective_apply]
   exact faithfullyFlatDescentHom_apply (R := R) A B f
 
-/-- Descending a compatible `B`-point and extending it back to `B` recovers the original
+/-- Descending a compatible {lean}`B`-point and extending it back to {lean}`B` recovers the original
 point. -/
 @[simp]
 theorem mapValue_faithfullyFlatDescentMulEquiv_symm_apply

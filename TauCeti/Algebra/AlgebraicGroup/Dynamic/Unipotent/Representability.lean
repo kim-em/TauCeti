@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Representability
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representability of dynamic unipotent subgroups
 
-For a cocharacter `l` of an affine group, the dynamic unipotent subgroup consists of
+For a cocharacter $`l` of an affine group, the dynamic unipotent subgroup consists of
 points whose conjugation family extends over the origin with value the identity. It is
 cut out by the negative coefficients of universal conjugation, together with the
 differences between its constant coefficients and the counit. These equations represent
@@ -22,18 +25,18 @@ particular it is a closed affine subgroup of the ambient group, without finite-t
 smoothness, field, or reductivity assumptions. This is the unipotent factor in the dynamic
 Levi decomposition; no identification with the unipotent radical is asserted.
 
-The construction uses the universal conjugation coefficients and parabolic representing
-ideal from `Dynamic.Representability`, and the pointwise Hopf-ideal criterion and natural
-quotient-points isomorphism from `HopfIdeal.Points`.
+The construction uses the universal conjugation coefficients and parabolic representing ideal from
+{module}`TauCeti.Algebra.AlgebraicGroup.Dynamic.Representability`, and the pointwise Hopf-ideal
+criterion and natural quotient-points isomorphism from the Hopf-ideal points file.
 
-The main constructions are `BialgHom.unipotentDefiningHopfIdeal` and
-`BialgHom.unipotentPointsIso`. Their coefficient and evaluation lemmas characterize both
+The main constructions are {forward}`BialgHom.unipotentDefiningHopfIdeal` and
+{forward}`BialgHom.unipotentPointsIso`. Their coefficient and evaluation lemmas characterize both
 the defining equations and the representing isomorphism.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section

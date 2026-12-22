@@ -10,14 +10,17 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Unipotent.Basi
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Unipotent.Representability
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representability of dynamic weight-unipotent subgroups
 
-The weight-unipotent subgroup scheme of `GL_N` represents the dynamic unipotent subgroup attached
-to the cocharacter `t ↦ diag(t ^ w i)`. On points, both descriptions say that the matrix is block
-triangular for the weight filtration and acts as the identity on every associated-graded weight
-space.
+The weight-unipotent subgroup scheme of $`\operatorname{GL}_N` represents the dynamic unipotent
+subgroup attached to the cocharacter $`t \mapsto \operatorname{diag}(t^{w(i)})`. On points, both
+descriptions say that the matrix is block triangular for the weight filtration and acts as the
+identity on every associated-graded weight space.
 
 Together with the weight-parabolic and weight-Levi representing isomorphisms, this supplies all
 three scheme-level pieces attached to an arbitrary diagonal weight cocharacter.
@@ -27,15 +30,15 @@ also identifies the infinitesimal subgroup structure.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.mem_weightUnipotentDefiningPointsSubgroup_iff`: membership in
-  the Hopf-ideal cut-out agrees with dynamic-unipotent membership.
-* `TauCeti.GeneralLinear.Dynamic.weightUnipotentPointsIso`: the natural representing
+* {forward}`TauCeti.GeneralLinear.Dynamic.mem_weightUnipotentDefiningPointsSubgroup_iff`: membership
+  in the Hopf-ideal cut-out agrees with dynamic-unipotent membership.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightUnipotentPointsIso`: the natural representing
   isomorphism.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section

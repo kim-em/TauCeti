@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.Algebra.Category.Grp.Ulift
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group objects on the affine fppf site
@@ -18,7 +21,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Fppf.Basic
 This file relates group-valued presheaves and sheaves on the affine fppf site to group objects in
 type-valued presheaves and sheaves. In particular, it presents the convolution-points sheaf of a
 commutative Hopf algebra as a group object, functorially in the Hopf algebra through
-`pointsFppfGroupObjectMap`, and exposes the group-object sheafification adjunction.
+{forward (full := TauCeti.CommHopfAlgCat.pointsFppfGroupObjectMap)}`pointsFppfGroupObjectMap`, and
+exposes the group-object sheafification adjunction.
 -/
 
 @[expose] public section
@@ -166,7 +170,7 @@ noncomputable def pointsPresheafGrpXIsoSchemePointsPresheaf
 
 This form is canonically the sheafification of the group-valued points presheaf. Since that
 presheaf is already an fppf sheaf, its underlying type-valued sheaf is canonically isomorphic to
-`HopfAlgebra.pointsFppfSheaf H` after forgetting the group structure. -/
+{lean}`HopfAlgebra.pointsFppfSheaf H` after forgetting the group structure. -/
 noncomputable def pointsFppfGroupObject (H : _root_.CommHopfAlgCat.{u} R) :
     Grp (Sheaf (CommAlgCat.fppfTopology R) (Type (u + 1))) := by
   let _ : (presheafToSheaf (CommAlgCat.fppfTopology R) (Type (u + 1))).Monoidal :=
@@ -198,8 +202,8 @@ noncomputable def pointsFppfGroupObjectXIsoSchemePointsFppfSheaf
     (presheafToSheaf (CommAlgCat.fppfTopology R) (Type (u + 1))).mapIso
       (pointsPresheafGrpXIsoSchemePointsPresheaf H)
 
-/-- The underlying sheaf of `pointsFppfGroupObject` is canonically the universe lift of the
-existing group-valued points sheaf `HopfAlgebra.pointsFppfSheaf`. -/
+/-- The underlying sheaf of {name}`pointsFppfGroupObject` is canonically the universe lift of the
+existing group-valued points sheaf {name}`HopfAlgebra.pointsFppfSheaf`. -/
 noncomputable def pointsFppfGroupObjectIso (H : _root_.CommHopfAlgCat.{u} R) :
     (pointsFppfGroupObject H).X ≅
       (sheafCompose (CommAlgCat.fppfTopology R)
@@ -224,8 +228,8 @@ noncomputable def pointsFppfGroupObjectIso (H : _root_.CommHopfAlgCat.{u} R) :
   exact (presheafToSheaf (CommAlgCat.fppfTopology R) (Type (u + 1))).mapIso e ≪≫
     (sheafificationIso F).symm
 
-/-- Precomposition with a morphism `f : H ⟶ K` of commutative Hopf algebras, as a morphism of the
-points presheaves regarded as group objects in type-valued presheaves. -/
+/-- Precomposition with a morphism $`f : H \longrightarrow K` of commutative Hopf algebras, as a
+morphism of the points presheaves regarded as group objects in type-valued presheaves. -/
 noncomputable def pointsPresheafGrpMap {H K : _root_.CommHopfAlgCat.{u} R} (f : H ⟶ K) :
     pointsPresheafGrp K ⟶ pointsPresheafGrp H :=
   groupFunctorGrpMap <| Functor.whiskerRight
@@ -247,8 +251,8 @@ theorem pointsPresheafGrpMap_comp {H K L : _root_.CommHopfAlgCat.{u} R} (f : H �
   rw [pointsPresheafGrpMap, CommHopfAlgCat.Hom.mapPointsFunctor_comp]
   rfl
 
-/-- The morphism of fppf points group objects induced by a morphism `f : H ⟶ K` of commutative
-Hopf algebras: the sheafification of precomposition with `f` on points. -/
+/-- The morphism of fppf points group objects induced by a morphism $`f : H \longrightarrow K` of
+commutative Hopf algebras: the sheafification of precomposition with {lean}`f` on points. -/
 noncomputable def pointsFppfGroupObjectMap {H K : _root_.CommHopfAlgCat.{u} R} (f : H ⟶ K) :
     pointsFppfGroupObject K ⟶ pointsFppfGroupObject H := by
   let _ : (presheafToSheaf (CommAlgCat.fppfTopology R) (Type (u + 1))).Monoidal :=

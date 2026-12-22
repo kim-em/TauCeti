@@ -9,44 +9,48 @@ public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Eq
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Stabilizer
 public import TauCeti.AlgebraicGeometry.GroupAction.Orbit.Transitive
 public import TauCeti.AlgebraicGeometry.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous varieties are quotients by stabilizers
 
-Let `G = Spec H` be an affine group scheme of finite type over an algebraically closed field `k`,
-acting on a reduced scheme `X` of finite type over `k`, and let `x` be a rational point of `X`.
-Suppose that `G(k)` acts transitively on the rational points of `X`. Then the orbit map
-`G ⟶ X`, `g ↦ g • x`, exhibits `X` as representing the fppf homogeneous quotient `G/N`, where
-`N` is the scheme-theoretic stabilizer of `x`, cut out by
-`TauCeti.SchemeAction.stabilizerHopfIdeal H x`
-(`TauCeti.SchemeAction.fppfHomogeneousQuotientStabilizerIso`). Under this identification the
-quotient projection is the orbit map, and the given action of `G` on `X` is the action of `G` on
-the quotient `G/N`, so the identification is `G`-equivariant.
+Let $`G = \operatorname{Spec} H` be an affine group scheme of finite type over an algebraically
+closed field $`k`, acting on a reduced scheme $`X` of finite type over $`k`, and let $`x` be a
+rational point of $`X`. Suppose that $`G(k)` acts transitively on the rational points of $`X`. Then
+the orbit map $`G \longrightarrow X`, $`g \mapsto g \cdot x`, exhibits $`X` as representing the fppf
+homogeneous quotient $`G/N`, where $`N` is the scheme-theoretic stabilizer of $`x`, cut out by
+{name}`TauCeti.SchemeAction.stabilizerHopfIdeal` applied to $`H` and $`x`
+({forward}`TauCeti.SchemeAction.fppfHomogeneousQuotientStabilizerIso`). Under this identification
+the quotient projection is the orbit map, and the given action of $`G` on $`X` is the action of $`G`
+on the quotient $`G/N`, so the identification is $`G`-equivariant.
 
 The proof applies the recognition criterion
-`CommHopfAlgCat.fppfHomogeneousQuotientIsoPointsSheaf`. The fibres of the orbit map on points
-with values in every `k`-algebra are the left cosets of `N`, by the definition of the
+{name}`CommHopfAlgCat.fppfHomogeneousQuotientIsoPointsSheaf`. The fibres of the orbit map on points
+with values in every $`k`-algebra are the left cosets of $`N`, by the definition of the
 scheme-theoretic stabilizer. The orbit map is an fppf cover, so its map of sheaves of points is
-locally surjective (`TauCeti.SchemeAction.isLocallySurjective_pointsSheafFunctor_map_orbitMap`).
-The isomorphism is constructed from the universal property of the quotient, not by upgrading a
-bijection on rational points.
+locally surjective
+({name}`TauCeti.SchemeAction.isLocallySurjective_pointsSheafFunctor_map_orbitMap`). The isomorphism
+is constructed from the universal property of the quotient, not by upgrading a bijection on rational
+points.
 
-Neither `G` nor `N` need be reduced: no smoothness hypothesis on the stabilizer is needed.
-Smoothness of `X`, as for a homogeneous variety, in particular supplies its reducedness.
+Neither $`G` nor $`N` need be reduced: no smoothness hypothesis on the stabilizer is needed.
+Smoothness of $`X`, as for a homogeneous variety, in particular supplies its reducedness.
 
 ## Main declarations
 
-* `TauCeti.SchemeAction.fppfHomogeneousQuotientStabilizerIso`: **`X` represents `G/N`**.
-* `TauCeti.SchemeAction.fppfHomogeneousQuotientStabilizerIso_hom`: it is the recognition
+* {forward}`TauCeti.SchemeAction.fppfHomogeneousQuotientStabilizerIso`: *$`X` represents $`G/N`*.
+* {forward}`TauCeti.SchemeAction.fppfHomogeneousQuotientStabilizerIso_hom`: it is the recognition
   isomorphism for the orbit map.
-* `TauCeti.SchemeAction.representedQuotientProjection_fppfHomogeneousQuotientStabilizerIso`: the
-  quotient projection `G ⟶ X` is the orbit map.
-* `TauCeti.SchemeAction.modObj_eq_representedQuotientModObj`: the action of `G` on `X` is the
-  action on the quotient `G/N`.
+* {forward}`TauCeti.SchemeAction.representedQuotientProjection_fppfHomogeneousQuotientStabilizerIso`:
+  the quotient projection $`G \longrightarrow X` is the orbit map.
+* {forward}`TauCeti.SchemeAction.modObj_eq_representedQuotientModObj`: the action of $`G` on $`X` is
+  the action on the quotient $`G/N`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §7.e, Propositions 7.11 and 7.15, and Proposition 5.22.
+* J. S. Milne, _Algebraic Groups_ (2017), §7.e, Propositions 7.11 and 7.15, and Proposition 5.22.
 -/
 
 public section
@@ -69,10 +73,11 @@ variable {X : Over (Spec (CommRingCat.of k))}
     ∃ g : 𝟙_ (Over (Spec (CommRingCat.of k))) ⟶
       (Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of k)), g • x = y)
 
-/-- **Homogeneous orbit comparison.** For a finite-type group `G = Spec H` acting transitively on
-the rational points of a reduced finite-type scheme `X` over an algebraically closed field, the
-orbit map of a rational point `x` identifies the fppf homogeneous quotient `G/N` by the
-scheme-theoretic stabilizer `N` of `x` with the sheaf of points of `X`. -/
+/-- *Homogeneous orbit comparison.* For a finite-type group $`G = \operatorname{Spec} H` acting
+transitively on the rational points of a reduced finite-type scheme {lean}`X` over an algebraically
+closed field, the orbit map of a rational point {lean}`x` identifies the fppf homogeneous quotient
+$`G/N` by the scheme-theoretic stabilizer $`N` of {lean}`x` with the sheaf of points of {lean}`X`.
+-/
 noncomputable def fppfHomogeneousQuotientStabilizerIso :
     _root_.CommHopfAlgCat.fppfHomogeneousQuotient H (stabilizerHopfIdeal H x) ≅
       CommAlgCat.pointsSheaf X :=
@@ -82,8 +87,9 @@ noncomputable def fppfHomogeneousQuotientStabilizerIso :
     (isLocallySurjective_pointsSheafFunctor_map_orbitMap _ x htrans)
     fun A g g' h ↦ (inv_mul_mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff H x A g g').mpr h
 
-/-- The forward map of `fppfHomogeneousQuotientStabilizerIso` is that of the recognition
-isomorphism `CommHopfAlgCat.fppfHomogeneousQuotientIsoPointsSheaf` for the orbit map of `x`. -/
+/-- The forward map of {name}`fppfHomogeneousQuotientStabilizerIso` is that of the recognition
+isomorphism {name}`CommHopfAlgCat.fppfHomogeneousQuotientIsoPointsSheaf` for the orbit map of
+{lean}`x`. -/
 @[simp]
 theorem fppfHomogeneousQuotientStabilizerIso_hom :
     (fppfHomogeneousQuotientStabilizerIso H x htrans).hom =
@@ -95,8 +101,8 @@ theorem fppfHomogeneousQuotientStabilizerIso_hom :
           (inv_mul_mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff H x A g g').mpr h).hom :=
   (rfl)
 
-/-- Under `fppfHomogeneousQuotientStabilizerIso`, the projection from `G` onto the quotient is
-the orbit map of `x`. -/
+/-- Under {name}`fppfHomogeneousQuotientStabilizerIso`, the projection from $`G` onto the quotient
+is the orbit map of {lean}`x`. -/
 @[simp]
 theorem representedQuotientProjection_fppfHomogeneousQuotientStabilizerIso :
     _root_.CommHopfAlgCat.representedQuotientProjection H _
@@ -106,8 +112,8 @@ theorem representedQuotientProjection_fppfHomogeneousQuotientStabilizerIso :
   exact _root_.CommHopfAlgCat.representedQuotientProjection_fppfHomogeneousQuotientIsoPointsSheaf ..
 
 attribute [local instance] ModObj.regular in
-/-- **The identification is equivariant.** The given action of `G` on `X` is the action of `G` on
-the quotient `G/N` transported along `fppfHomogeneousQuotientStabilizerIso`. -/
+/-- *The identification is equivariant.* The given action of $`G` on {lean}`X` is the action of $`G`
+on the quotient $`G/N` transported along {name}`fppfHomogeneousQuotientStabilizerIso`. -/
 theorem modObj_eq_representedQuotientModObj :
     ‹ModObj ((Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of k))) X› =
       _root_.CommHopfAlgCat.representedQuotientModObj H _

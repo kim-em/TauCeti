@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial coordinates inside the general linear coordinate algebra
@@ -15,25 +18,27 @@ The inclusion of polynomial matrix coordinates in determinant-localized coordina
 preserves comultiplication and counit. It therefore restricts rational matrix-monoid
 actions to rational general-linear actions, including over finite fields.
 
-This bundles `TauCeti.GeneralLinear.coordinateRingMap` using the matrix-multiplication
-bialgebra of `TauCeti.MatrixMonoid.coordinateBialgebra`. See J. A. Green,
-*Polynomial Representations of GLₙ*, §1, for the coefficient-algebra viewpoint.
+This bundles {name}`TauCeti.GeneralLinear.coordinateRingMap` using the matrix-multiplication
+bialgebra of {name}`TauCeti.MatrixMonoid.coordinateBialgebra`. See J. A. Green,
+_Polynomial Representations of GLₙ_, §1, for the coefficient-algebra viewpoint.
 
-The comultiplication and the counit of the function of a polynomial `p` are its values at a
-product of two generic matrices and at the identity matrix
-(`TauCeti.GeneralLinear.map_comul_coordinateRingMap` and
-`TauCeti.GeneralLinear.counit_coordinateHopfAlgebraAlgEquiv_coordinateRingMap`), the restrictions
-of the matrix-monoid formulas `TauCeti.MatrixMonoid.map_comul_apply` and
-`TauCeti.MatrixMonoid.counit_apply`. The image of the function of `p` under an algebra map is the
-value of `p` at the image of the generic matrix (`TauCeti.GeneralLinear.aeval_map_genericMatrix`).
+The comultiplication and the counit of the function of a polynomial $`p` are its values at a product
+of two generic matrices and at the identity matrix
+({forward}`TauCeti.GeneralLinear.map_comul_coordinateRingMap` and
+{forward}`TauCeti.GeneralLinear.counit_coordinateHopfAlgebraAlgEquiv_coordinateRingMap`), the
+restrictions of the matrix-monoid formulas {name}`TauCeti.MatrixMonoid.map_comul_apply` and
+{name}`TauCeti.MatrixMonoid.counit_apply`. The image of the function of $`p` under an algebra map is
+the value of $`p` at the image of the generic matrix
+({forward}`TauCeti.GeneralLinear.aeval_map_genericMatrix`).
 
-Conversely, every coordinate function on `GLₙ` becomes polynomial after multiplication by a power
-of the determinant (`TauCeti.GeneralLinear.exists_mul_det_genericMatrix_pow_eq`).
+Conversely, every coordinate function on $`\operatorname{GL}_n` becomes polynomial after
+multiplication by a power of the determinant
+({forward}`TauCeti.GeneralLinear.exists_mul_det_genericMatrix_pow_eq`).
 
-For this inclusion the bundled coordinate algebra of `GLₙ` is an algebra over the bundled
-polynomial coordinates (`TauCeti.GeneralLinear.polynomialCoordinateAlgebra`), and it is their
-localization away from the determinant
-(`TauCeti.GeneralLinear.isLocalization_away_polynomialCoordinateAlgebra`).
+For this inclusion the bundled coordinate algebra of $`\operatorname{GL}_n` is an algebra over the
+bundled polynomial coordinates ({forward}`TauCeti.GeneralLinear.polynomialCoordinateAlgebra`), and
+it is their localization away from the determinant
+({forward}`TauCeti.GeneralLinear.isLocalization_away_polynomialCoordinateAlgebra`).
 -/
 
 public section
@@ -76,8 +81,9 @@ private theorem polynomialCoordinateAlgHom_tensorSquare :
           (Algebra.TensorProduct.map (coordinateRingMap R n) (coordinateRingMap R n)) := by
   ext p <;> simp
 
-/-- Polynomial matrix coordinates included in the coordinate Hopf algebra of `GLₙ`.
-This is the coordinate morphism of the open inclusion `GLₙ → Matₙ`. -/
+/-- Polynomial matrix coordinates included in the coordinate Hopf algebra of $`\operatorname{GL}_n`.
+This is the coordinate morphism of the open inclusion
+$`\operatorname{GL}_n \to \operatorname{Mat}_n`. -/
 noncomputable def polynomialCoordinateBialgHom :
     MatrixMonoid.coordinateBialgebra R (Fin n) →ₐc[R] coordinateHopfAlgebra R n :=
   BialgHom.ofAlgHom (polynomialCoordinateAlgHom R n)
@@ -116,8 +122,8 @@ theorem polynomialCoordinateBialgHom_injective :
   exact congrArg (MatrixMonoid.coordinateBialgebraAlgEquiv R (Fin n))
     (coordinateRingMap_injective R n ((coordinateHopfAlgebraAlgEquiv R n).injective h))
 
-/-- The polynomial function of a polynomial `p` in the matrix coordinates is the value of `p` at
-the generic matrix of `GLₙ`. -/
+/-- The polynomial function of a polynomial {lean}`p` in the matrix coordinates is the value of
+{lean}`p` at the generic matrix of $`\operatorname{GL}_n`. -/
 theorem aeval_genericMatrix (p : MatrixMonoid.CoordinateRing R (Fin n)) :
     MvPolynomial.aeval (fun ij : Fin n × Fin n ↦ genericMatrix R n ij.1 ij.2) p =
       coordinateHopfAlgebraAlgEquiv R n (coordinateRingMap R n p) := by
@@ -126,8 +132,9 @@ theorem aeval_genericMatrix (p : MatrixMonoid.CoordinateRing R (Fin n)) :
     MvPolynomial.algHom_ext fun ij ↦ by simp [genericMatrix_apply]
   exact congr($h p)
 
-/-- The image under an algebra map `f` of the polynomial function of a polynomial `p` in the
-matrix coordinates is the value of `p` at the image of the generic matrix of `GLₙ` under `f`. -/
+/-- The image under an algebra map {lean}`f` of the polynomial function of a polynomial {lean}`p` in
+the matrix coordinates is the value of {lean}`p` at the image of the generic matrix of
+$`\operatorname{GL}_n` under {lean}`f`. -/
 theorem aeval_map_genericMatrix {A : Type*} [CommSemiring A] [Algebra R A]
     (f : coordinateHopfAlgebra R n →ₐ[R] A) (p : MatrixMonoid.CoordinateRing R (Fin n)) :
     MvPolynomial.aeval (fun ij : Fin n × Fin n ↦ (genericMatrix R n).map f ij.1 ij.2) p =
@@ -135,10 +142,11 @@ theorem aeval_map_genericMatrix {A : Type*} [CommSemiring A] [Algebra R A]
   rw [← aeval_genericMatrix, MvPolynomial.comp_aeval_apply]
   simp only [Matrix.map_apply]
 
-/-- **The comultiplication of a polynomial function.** For algebra maps `f` and `g` out of the
-coordinate algebra of `GLₙ`, the image under `f ⊗ g` of the comultiplication of the function of a
-polynomial `p` in the matrix coordinates is the value of `p` at the product of the images of the
-generic matrix under `f` and `g`: on points, `(Δ p) (x, y) = p (x y)`. -/
+/-- *The comultiplication of a polynomial function.* For algebra maps {lean}`f` and {lean}`g` out of
+the coordinate algebra of $`\operatorname{GL}_n`, the image under $`f \otimes g` of the
+comultiplication of the function of a polynomial {lean}`p` in the matrix coordinates is the value of
+{lean}`p` at the product of the images of the generic matrix under {lean}`f` and {lean}`g`: on
+points, $`(\Delta p)(x, y) = p(x y)`. -/
 theorem map_comul_coordinateRingMap {A B : Type*} [CommSemiring A] [Algebra R A]
     [CommSemiring B] [Algebra R B] (f : coordinateHopfAlgebra R n →ₐ[R] A)
     (g : coordinateHopfAlgebra R n →ₐ[R] B) (p : MatrixMonoid.CoordinateRing R (Fin n)) :
@@ -164,9 +172,9 @@ theorem map_comul_coordinateRingMap {A B : Type*} [CommSemiring A] [Algebra R A]
     ← AlgHom.comp_apply, ← Algebra.TensorProduct.map_comp, ← Algebra.TensorProduct.map_comp,
     MatrixMonoid.map_comul_apply, hf, hg]
 
-/-- **The counit of a polynomial function.** The counit of the coordinate algebra of `GLₙ` sends
-the function of a polynomial `p` in the matrix coordinates to the value of `p` at the identity
-matrix. -/
+/-- *The counit of a polynomial function.* The counit of the coordinate algebra of
+$`\operatorname{GL}_n` sends the function of a polynomial {lean}`p` in the matrix coordinates to the
+value of {lean}`p` at the identity matrix. -/
 theorem counit_coordinateHopfAlgebraAlgEquiv_coordinateRingMap
     (p : MatrixMonoid.CoordinateRing R (Fin n)) :
     Coalgebra.counit (R := R) (coordinateHopfAlgebraAlgEquiv R n (coordinateRingMap R n p)) =
@@ -174,7 +182,7 @@ theorem counit_coordinateHopfAlgebraAlgEquiv_coordinateRingMap
   rw [coordinateHopfAlgebra_counit_apply, counit_coordinateRingMap, MatrixMonoid.counit_apply]
 
 /-- The polynomial function of the determinant of the matrix of variables is the determinant of
-the generic matrix of `GLₙ`. -/
+the generic matrix of $`\operatorname{GL}_n`. -/
 theorem coordinateRingMap_det_mvPolynomialX :
     coordinateHopfAlgebraAlgEquiv R n
         (coordinateRingMap R n (Matrix.det (Matrix.mvPolynomialX (Fin n) (Fin n) R))) =
@@ -187,9 +195,9 @@ theorem coordinateRingMap_det_mvPolynomialX :
   rw [hgen, ← AlgHom.map_det]
   rfl
 
-/-- **Every coordinate function on `GLₙ` is polynomial up to a power of the determinant.**
-Multiplying an element of the coordinate Hopf algebra by a suitable power of the generic
-determinant lands in the polynomial matrix coordinates. -/
+/-- *Every coordinate function on $`\operatorname{GL}_n` is polynomial up to a power of the
+determinant.* Multiplying an element of the coordinate Hopf algebra by a suitable power of the
+generic determinant lands in the polynomial matrix coordinates. -/
 theorem exists_mul_det_genericMatrix_pow_eq (f : coordinateHopfAlgebra R n) :
     ∃ (m : ℕ) (p : MatrixMonoid.CoordinateRing R (Fin n)),
       f * (genericMatrix R n).det ^ m =
@@ -201,11 +209,13 @@ theorem exists_mul_det_genericMatrix_pow_eq (f : coordinateHopfAlgebra R n) :
   rw [← coordinateRingMap_det_mvPolynomialX]
   simpa using congr(coordinateHopfAlgebraAlgEquiv R n $hmp)
 
-/-! ### The coordinate algebra of `GLₙ` as an algebra over the polynomial coordinates -/
+/-! ## The coordinate algebra of $`\operatorname{GL}_n` as an algebra over the polynomial
+coordinates -/
 
-/-- The algebra structure of the coordinate Hopf algebra of `GLₙ` over the coordinate bialgebra
-of the matrix monoid, given by the inclusion of polynomial coordinates. It is a definition and
-not an instance: use it as a local instance where `O(GLₙ)` is studied as an `O(Matₙ)`-algebra. -/
+/-- The algebra structure of the coordinate Hopf algebra of $`\operatorname{GL}_n` over the
+coordinate bialgebra of the matrix monoid, given by the inclusion of polynomial coordinates. It is a
+definition and not an instance: use it as a local instance where $`O(\operatorname{GL}_n)` is
+studied as an $`O(\operatorname{Mat}_n)`-algebra. -/
 @[implicit_reducible]
 noncomputable def polynomialCoordinateAlgebra :
     Algebra (MatrixMonoid.coordinateBialgebra R (Fin n)) (coordinateHopfAlgebra R n) :=
@@ -214,22 +224,23 @@ noncomputable def polynomialCoordinateAlgebra :
 
 attribute [local instance] polynomialCoordinateAlgebra
 
-/-- The structure map of `TauCeti.GeneralLinear.polynomialCoordinateAlgebra` is the inclusion of
-polynomial coordinates. -/
+/-- The structure map of {name}`TauCeti.GeneralLinear.polynomialCoordinateAlgebra` is the inclusion
+of polynomial coordinates. -/
 @[simp]
 theorem algebraMap_polynomialCoordinateAlgebra (a : MatrixMonoid.coordinateBialgebra R (Fin n)) :
     algebraMap (MatrixMonoid.coordinateBialgebra R (Fin n)) (coordinateHopfAlgebra R n) a =
       polynomialCoordinateBialgHom R n a :=
   (rfl)
 
-/-- The structure maps of `R → O(Matₙ) → O(GLₙ)` are compatible. -/
+/-- The structure maps of $`R \to O(\operatorname{Mat}_n) \to O(\operatorname{GL}_n)` are
+compatible. -/
 theorem isScalarTower_polynomialCoordinateAlgebra :
     IsScalarTower R (MatrixMonoid.coordinateBialgebra R (Fin n)) (coordinateHopfAlgebra R n) :=
   IsScalarTower.of_algHom (polynomialCoordinateBialgHom R n :
     MatrixMonoid.coordinateBialgebra R (Fin n) →ₐ[R] coordinateHopfAlgebra R n)
 
-/-- **`O(GLₙ)` is the localization of `O(Matₙ)` away from the determinant**, for the bundled
-coordinate algebras and the inclusion of polynomial coordinates. -/
+/-- *$`O(\operatorname{GL}_n)` is the localization of $`O(\operatorname{Mat}_n)` away from the
+determinant*, for the bundled coordinate algebras and the inclusion of polynomial coordinates. -/
 theorem isLocalization_away_polynomialCoordinateAlgebra :
     IsLocalization.Away
       (MatrixMonoid.coordinateBialgebraAlgEquiv R (Fin n)

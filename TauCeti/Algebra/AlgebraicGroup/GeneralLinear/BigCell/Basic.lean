@@ -10,36 +10,42 @@ public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.Algebra.MvPolynomial.CommRing
 import TauCeti.RingTheory.MvPolynomial.DeterminantalIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of the block big cell
 
-For a ranking `b` of a finite matrix index type, the block big cell is the principal open
-subset of matrix space on which all leading block minors are invertible. Its coordinate
-algebra is the polynomial ring in the matrix entries localized at the product of those
-minors. The largest leading block is the whole matrix, so this open lies in the general
-linear group, including over arbitrary commutative rings. The product of the minors is a
-non-zero-divisor (`TauCeti.GeneralLinear.blockBigCellDenominator_mem_nonZeroDivisors`), so the
-polynomial ring injects into the coordinate algebra.
+For a ranking $`b` of a finite matrix index type, the block big cell is the principal open subset of
+matrix space on which all leading block minors are invertible. Its coordinate algebra is the
+polynomial ring in the matrix entries localized at the product of those minors. The largest leading
+block is the whole matrix, so this open lies in the general linear group, including over arbitrary
+commutative rings. The product of the minors is a non-zero-divisor
+({forward}`TauCeti.GeneralLinear.blockBigCellDenominator_mem_nonZeroDivisors`), so the polynomial
+ring injects into the coordinate algebra.
 
-`TauCeti.GeneralLinear.blockBigCellPointsEquiv` identifies algebra maps from this coordinate
-algebra with matrices having unit leading block minors. The universal matrix admits a block
-`LDU` factorization **in the coordinate algebra itself**. Consequently its factors have
-entries regular on this principal open, not merely pointwise factorizations over fields.
-`TauCeti.GeneralLinear.blockBigCellLower`, `TauCeti.GeneralLinear.blockBigCellDiag`, and
-`TauCeti.GeneralLinear.blockBigCellUpper` name these factors. Their `map_blockBigCellLower`,
-`map_blockBigCellDiag`, and `map_blockBigCellUpper` lemmas show that evaluation recovers the
-unique factors of every point, over every coefficient algebra. No assertion about a Chevalley
-subgroup's intersection with this open is made here.
+{forward}`TauCeti.GeneralLinear.blockBigCellPointsEquiv` identifies algebra maps from this
+coordinate algebra with matrices having unit leading block minors. The universal matrix admits a
+block $`LDU` factorization *in the coordinate algebra itself*. Consequently its factors have entries
+regular on this principal open, not merely pointwise factorizations over fields.
+{forward}`TauCeti.GeneralLinear.blockBigCellLower`,
+{forward}`TauCeti.GeneralLinear.blockBigCellDiag`, and
+{forward}`TauCeti.GeneralLinear.blockBigCellUpper` name these factors. Their
+{forward (full := TauCeti.GeneralLinear.map_blockBigCellLower)}`map_blockBigCellLower`,
+{forward (full := TauCeti.GeneralLinear.map_blockBigCellDiag)}`map_blockBigCellDiag`, and
+{forward (full := TauCeti.GeneralLinear.map_blockBigCellUpper)}`map_blockBigCellUpper` lemmas show
+that evaluation recovers the unique factors of every point, over every coefficient algebra. No
+assertion about a Chevalley subgroup's intersection with this open is made here.
 
-The factorization input is `Matrix.exists_blockLDU_iff` and its uniqueness theorem
-`Matrix.eq_of_blockLDU_eq`.
+The factorization input is {name}`Matrix.exists_blockLDU_iff` and its uniqueness theorem
+{name}`Matrix.eq_of_blockLDU_eq`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 5, Theorem 7.
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition, II.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition, II.1.
 -/
 
 public section
@@ -272,7 +278,7 @@ theorem blockBigCellMatrix_eq_blockBigCellLower_mul_blockBigCellDiag_mul_blockBi
 
 variable {R b}
 
-/-- Evaluating the regular factors recovers all three factors of any block `LDU`
+/-- Evaluating the regular factors recovers all three factors of any block $`LDU`
 factorization of the represented point. -/
 theorem map_blockBigCell_factors (M : Matrix n n S)
     (hM : ∀ i, IsUnit (M.toBlock (fun j => b j ≤ b i) (fun j => b j ≤ b i)).det)
@@ -293,7 +299,7 @@ theorem map_blockBigCell_factors (M : Matrix n n S)
       ← blockBigCellMatrix_eq_blockBigCellLower_mul_blockBigCellDiag_mul_blockBigCellUpper,
       map_blockBigCellMatrix, h]
 
-/-- Evaluating the regular lower factor gives the lower factor of any block `LDU`
+/-- Evaluating the regular lower factor gives the lower factor of any block $`LDU`
 factorization of the represented point. -/
 theorem map_blockBigCellLower (M : Matrix n n S)
     (hM : ∀ i, IsUnit (M.toBlock (fun j => b j ≤ b i) (fun j => b j ≤ b i)).det)
@@ -303,7 +309,7 @@ theorem map_blockBigCellLower (M : Matrix n n S)
     (blockBigCellLower R b).map (blockBigCellEval M hM) = L :=
   (map_blockBigCell_factors M hM hL hD hD₁ hU h).1
 
-/-- Evaluating the regular diagonal factor gives the diagonal factor of any block `LDU`
+/-- Evaluating the regular diagonal factor gives the diagonal factor of any block $`LDU`
 factorization of the represented point. -/
 theorem map_blockBigCellDiag (M : Matrix n n S)
     (hM : ∀ i, IsUnit (M.toBlock (fun j => b j ≤ b i) (fun j => b j ≤ b i)).det)
@@ -313,7 +319,7 @@ theorem map_blockBigCellDiag (M : Matrix n n S)
     (blockBigCellDiag R b).map (blockBigCellEval M hM) = D :=
   (map_blockBigCell_factors M hM hL hD hD₁ hU h).2.1
 
-/-- Evaluating the regular upper factor gives the upper factor of any block `LDU`
+/-- Evaluating the regular upper factor gives the upper factor of any block $`LDU`
 factorization of the represented point. -/
 theorem map_blockBigCellUpper (M : Matrix n n S)
     (hM : ∀ i, IsUnit (M.toBlock (fun j => b j ≤ b i) (fun j => b j ≤ b i)).det)

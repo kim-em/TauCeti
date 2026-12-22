@@ -12,19 +12,21 @@ import TauCeti.CategoryTheory.Monoidal.Cartesian.Mod
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
 
+set_option doc.verso true
+
 /-!
 # Universal closedness in stages for homogeneous quotients
 
-For closed subgroups `B ⊆ P' ⊆ P ⊆ G`, if `P' ⟶ P` is surjective and `P'/B` is universally
-closed over the base, then `G/B ⟶ G/P` is universally closed provided the projection
-`G ⟶ G/P` is faithfully flat and quasi-compact. This allows `P'` to be the reduction of `P`
-over a perfect field. After pullback to `G`, the surjection from `G × P'/B` is induced by
-`(g, pB) ↦ (g, gpB)`.
+For closed subgroups $`B \subseteq P' \subseteq P \subseteq G`, if $`P' \longrightarrow P` is
+surjective and $`P'/B` is universally closed over the base, then $`G/B \longrightarrow G/P` is
+universally closed provided the projection $`G \longrightarrow G/P` is faithfully flat and
+quasi-compact. This allows $`P'` to be the reduction of $`P` over a perfect field. After pullback to
+$`G`, the surjection from $`G \times P'/B` is induced by $`(g, pB) \mapsto (g, gpB)`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §§10.4 and 11.1.
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 5.22 and Theorem 17.9.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §§10.4 and 11.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 5.22 and Theorem 17.9.
 -/
 
 public section
@@ -109,9 +111,10 @@ private theorem exists_lift_to_quotient_pullback
       TauCeti.ModObj.smul_toUnit_comp_one_comp]
   exact ⟨pullback.lift _ _ h, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
 
-/-- After pullback to `G`, the map `G × P'/B ⟶ G ×_{G/P} G/B` is surjective. In the proof, after
-rewriting with `quotientSpecι_hom_hom`, two `exact` steps identify the object `(quotientSpec H L).X`
-with `(Spec (H ⧸ L)).asOver _`; these agree by the definition of `hopfSpec`. -/
+/-- After pullback to $`G`, the map $`G \times P'/B \longrightarrow G \times_{G/P} G/B` is
+surjective. In the proof, after rewriting with {name}`quotientSpecι_hom_hom`, two {tactic}`exact`
+steps identify the object {lean}`fun L => (quotientSpec H L).X` with $`\operatorname{Spec}(H / L)`
+viewed as an object over the base; these agree by the definition of {name}`hopfSpec`. -/
 private theorem exists_surjective_quotient_pullback
     (hJK : J ≤ K) (hKI : K ≤ I)
     (eI : fppfHomogeneousQuotient H I ≅ CommAlgCat.pointsSheaf X)
@@ -174,9 +177,10 @@ private theorem exists_surjective_quotient_pullback
       (Over.isPullback_whiskerLeft G i) ‹Surjective i.left›).surj⟩
   exact ⟨w, Surjective.of_comp (G ◁ qZ).left w.left, hwfst⟩
 
-/-- Universal closedness of the map `G/B ⟶ G/P` can be checked on `P'/B` when
-`B ⊆ P' ⊆ P`, the inclusion `P' ⟶ P` is surjective, and the projection `G ⟶ G/P`
-is flat and quasi-compact. Here `I`, `K`, and `J` define `B`, `P'`, and `P`, respectively. -/
+/-- Universal closedness of the map $`G/B \longrightarrow G/P` can be checked on $`P'/B` when
+$`B \subseteq P' \subseteq P`, the inclusion $`P' \longrightarrow P` is surjective, and the
+projection $`G \longrightarrow G/P` is flat and quasi-compact. Here {lean}`I`, {lean}`K`, and
+{lean}`J` define $`B`, $`P'`, and $`P`, respectively. -/
 theorem universallyClosed_fppfHomogeneousQuotientSchemeMap_of_universallyClosed_hom
     (hJK : J ≤ K) (hKI : K ≤ I)
     (eI : fppfHomogeneousQuotient H I ≅ CommAlgCat.pointsSheaf X)

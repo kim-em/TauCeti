@@ -12,65 +12,80 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.SubgroupWeigh
 public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.Scheme
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Induced
 import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Highest weight vectors of `GLₙ` are semi-invariants, and highest weights are dominant
+# Highest weight vectors of $`\operatorname{GL}_n` are semi-invariants, and highest weights are
+dominant
 
-Let `B⁺ = T ⋉ U⁺` be the subgroup of invertible upper triangular matrices of `GLₙ` over a
-commutative ring `R`, with `T` the diagonal torus and `U⁺` the upper unitriangular subgroup. A
-*highest weight vector* of weight `x = (x₁, …, xₙ)` in a representation `V` of `GLₙ` is a vector
-which has weight `x` for `T` and is fixed by `U⁺`. This file proves two facts about such vectors.
+Let $`B^+ = T \ltimes U^+` be the subgroup of invertible upper triangular matrices of
+$`\operatorname{GL}_n` over a commutative ring $`R`, with $`T` the diagonal torus and $`U^+` the
+upper unitriangular subgroup. A _highest weight vector_ of weight $`x = (x_1, \ldots, x_n)` in a
+representation $`V` of $`\operatorname{GL}_n` is a vector which has weight $`x` for $`T` and is
+fixed by $`U^+`. This file proves two facts about such vectors.
 
-First, they are exactly the vectors on which `B⁺` acts through the character
-`χ_x : b ↦ ∏ᵢ bᵢᵢ ^ xᵢ` (`UpperTriangular.mem_weightSpace_weightGroupLike_iff`). On points this is
-the factorization `b = u δ` of an upper triangular matrix into a unitriangular matrix and its
-diagonal part: `δ` multiplies a weight vector by `∏ᵢ δᵢᵢ ^ xᵢ`
-(`endOfPoint_diagonalPoint_tmul_of_mem_weightSpace`) and `u` fixes a `U⁺`-fixed vector
-(`endOfPoint_upperUnitriangular_tmul`). Conversely the universal points of `T` and of `U⁺` are
-upper triangular matrices, on which `χ_x` takes the values `x` and `1`.
+First, they are exactly the vectors on which $`B^+` acts through the character
+$`\chi_x : b \mapsto \prod_i b_{ii}^{x_i}`
+({forward (full := TauCeti.GeneralLinear.UpperTriangular.mem_weightSpace_weightGroupLike_iff)}`UpperTriangular.mem_weightSpace_weightGroupLike_iff`).
+On points this is the factorization $`b = u \delta` of an upper triangular matrix into a
+unitriangular matrix and its diagonal part: $`\delta` multiplies a weight vector by
+$`\prod_i \delta_{ii}^{x_i}`
+({forward (full := TauCeti.GeneralLinear.endOfPoint_diagonalPoint_tmul_of_mem_weightSpace)}`endOfPoint_diagonalPoint_tmul_of_mem_weightSpace`)
+and $`u` fixes a $`U^+`-fixed vector
+({forward (full := TauCeti.GeneralLinear.endOfPoint_upperUnitriangular_tmul)}`endOfPoint_upperUnitriangular_tmul`).
+Conversely the universal points of $`T` and of $`U^+` are upper triangular matrices, on which
+$`\chi_x` takes the values $`x` and $`1`.
 
-Second, the weight of a nonzero highest weight vector of a flat representation is *dominant*:
-`x₁ ≥ x₂ ≥ ⋯ ≥ xₙ` (`toAdd_antitone_of_mem_weightSpace`). Indeed, the matrix coefficients
-`g ↦ φ(g v)` of a vector `v` on which `B⁺` acts through `χ` are functions `f` on `GLₙ` with
-`f(g b) = χ(b) f(g)`, and for `χ = χ_d` there is no such nonzero function unless `d` is weakly
-decreasing. So a flat representation has no nonzero vector on which `B⁺` acts through `χ_d` for
-`d` not weakly decreasing (`UpperTriangular.weightSpace_weightGroupLike_eq_bot_of_not_antitone`);
-the general statement behind this is `GroupLike.eq_zero_of_rightWeightSubcomodule_eq_bot`. Over a
-field every representation is flat, so the highest weight of a simple representation of `GLₙ` is
-dominant: this is the necessity half of the classification of the simple representations by
-dominant weights. The condition is sharp: over a nonzero ring the regular representation has a
-nonzero vector on which `B⁺` acts through `χ_d` exactly when `d` is weakly decreasing
-(`UpperTriangular.weightSpace_self_weightGroupLike_ne_bot_iff`).
+Second, the weight of a nonzero highest weight vector of a flat representation is _dominant_:
+$`x_1 \ge x_2 \ge \cdots \ge x_n`
+({forward (full := TauCeti.GeneralLinear.toAdd_antitone_of_mem_weightSpace)}`toAdd_antitone_of_mem_weightSpace`).
+Indeed, the matrix coefficients $`g \mapsto \varphi(g v)` of a vector $`v` on which $`B^+` acts
+through $`\chi` are functions $`f` on $`\operatorname{GL}_n` with $`f(g b) = \chi(b) f(g)`, and for
+$`\chi = \chi_d` there is no such nonzero function unless $`d` is weakly decreasing. So a flat
+representation has no nonzero vector on which $`B^+` acts through $`\chi_d` for $`d` not weakly
+decreasing
+({forward (full := TauCeti.GeneralLinear.UpperTriangular.weightSpace_weightGroupLike_eq_bot_of_not_antitone)}`UpperTriangular.weightSpace_weightGroupLike_eq_bot_of_not_antitone`);
+the general statement behind this is {name}`GroupLike.eq_zero_of_rightWeightSubcomodule_eq_bot`.
+Over a field every representation is flat, so the highest weight of a simple representation of
+$`\operatorname{GL}_n` is dominant: this is the necessity half of the classification of the simple
+representations by dominant weights. The condition is sharp: over a nonzero ring the regular
+representation has a nonzero vector on which $`B^+` acts through $`\chi_d` exactly when $`d` is
+weakly decreasing
+({forward (full := TauCeti.GeneralLinear.UpperTriangular.weightSpace_self_weightGroupLike_ne_bot_iff)}`UpperTriangular.weightSpace_self_weightGroupLike_ne_bot_iff`).
 
-The actions are computed on points with values in a commutative `R`-algebra, through
-`TauCeti.Comodule.endOfPoint`; membership in a weight space is detected by the universal point,
-so no hypothesis on `R` is needed.
+The actions are computed on points with values in a commutative $`R`-algebra, through
+{name}`TauCeti.Comodule.endOfPoint`; membership in a weight space is detected by the universal
+point, so no hypothesis on $`R` is needed.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.ofConv_single_one_eq_prod_diagonalTorusCoordinates`: a point of the
-  diagonal torus with coordinates `t` takes the value `∏ᵢ tᵢ ^ xᵢ` at the character `x`.
-* `TauCeti.GeneralLinear.endOfPoint_diagonalPoint_tmul_of_mem_weightSpace`: a diagonal matrix
-  multiplies a weight vector of weight `x` by `∏ᵢ tᵢ ^ xᵢ`.
-* `TauCeti.GeneralLinear.endOfPoint_upperUnitriangular_tmul`: an upper unitriangular matrix fixes a
-  vector fixed by the upper unitriangular subgroup.
-* `TauCeti.GeneralLinear.UpperTriangular.endOfPoint_tmul_of_mem_weightSpace`: an upper triangular
-  matrix `b` multiplies a vector on which `B⁺` acts through `χ_d` by `∏ᵢ bᵢᵢ ^ dᵢ`.
-* `TauCeti.GeneralLinear.UpperTriangular.mem_weightSpace_weightGroupLike_iff`: the highest weight
-  vectors of weight `x` are the vectors on which `B⁺` acts through `χ_x`.
-* `TauCeti.GeneralLinear.UpperTriangular.weightSpace_weightGroupLike_eq_bot_of_not_antitone`: a
-  flat representation has no nonzero vector on which `B⁺` acts through `χ_d`, unless `d` is weakly
-  decreasing.
-* `TauCeti.GeneralLinear.UpperTriangular.weightSpace_self_weightGroupLike_ne_bot_iff`: the
-  regular representation has a nonzero vector on which `B⁺` acts through `χ_d` exactly when `d`
-  is weakly decreasing.
-* `TauCeti.GeneralLinear.toAdd_antitone_of_mem_weightSpace`: the weight of a nonzero highest
-  weight vector of a flat representation is weakly decreasing.
+* {forward}`TauCeti.GeneralLinear.ofConv_single_one_eq_prod_diagonalTorusCoordinates`: a point of
+  the diagonal torus with coordinates $`t` takes the value $`\prod_i t_i^{x_i}` at the character
+  $`x`.
+* {forward}`TauCeti.GeneralLinear.endOfPoint_diagonalPoint_tmul_of_mem_weightSpace`: a diagonal
+  matrix multiplies a weight vector of weight $`x` by $`\prod_i t_i^{x_i}`.
+* {forward}`TauCeti.GeneralLinear.endOfPoint_upperUnitriangular_tmul`: an upper unitriangular matrix
+  fixes a vector fixed by the upper unitriangular subgroup.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.endOfPoint_tmul_of_mem_weightSpace`: an upper
+  triangular matrix $`b` multiplies a vector on which $`B^+` acts through $`\chi_d` by
+  $`\prod_i b_{ii}^{d_i}`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.mem_weightSpace_weightGroupLike_iff`: the highest
+  weight vectors of weight $`x` are the vectors on which $`B^+` acts through $`\chi_x`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.weightSpace_weightGroupLike_eq_bot_of_not_antitone`:
+  a flat representation has no nonzero vector on which $`B^+` acts through $`\chi_d`, unless $`d` is
+  weakly decreasing.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.weightSpace_self_weightGroupLike_ne_bot_iff`: the
+  regular representation has a nonzero vector on which $`B^+` acts through $`\chi_d` exactly when
+  $`d` is weakly decreasing.
+* {forward}`TauCeti.GeneralLinear.toAdd_antitone_of_mem_weightSpace`: the weight of a nonzero
+  highest weight vector of a flat representation is weakly decreasing.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.2.1–II.2.6.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 22.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.2.1–II.2.6.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 22.2.
 -/
 
 public section
@@ -90,9 +105,9 @@ section Points
 variable {V : Type*} [AddCommMonoid V] [Module R V]
   [Comodule R (GeneralLinear.coordinateHopfAlgebra R n) V]
 
-/-- **The value of a point of the diagonal torus at a weight.** A point `q` of the diagonal torus
-of `GLₙ` with diagonal coordinates `t₁, …, tₙ` takes the value `∏ᵢ tᵢ ^ xᵢ` at the character
-`x`. -/
+/-- *The value of a point of the diagonal torus at a weight.* A point {lean}`q` of the diagonal
+torus of $`\operatorname{GL}_n` with diagonal coordinates $`t_1, \ldots, t_n` takes the value
+$`\prod_i t_i^{x_i}` at the character {lean}`x`. -/
 theorem ofConv_single_one_eq_prod_diagonalTorusCoordinates
     (q : WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin n) →₀ ℤ)) →ₐ[R] A))
     (x : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)) :
@@ -105,9 +120,10 @@ theorem ofConv_single_one_eq_prod_diagonalTorusCoordinates
   exact congrArg Units.val (Fintype.prod_equiv Equiv.ulift _ _ fun i ↦ by
     rw [diagonalTorusCoordinates_apply, Equiv.ulift_apply, ULift.up_down])
 
-/-- **Diagonal matrices act on weight vectors by monomials.** If `v` has weight `x` for the
-diagonal torus of `GLₙ`, then the invertible diagonal matrix with entries `t₁, …, tₙ` in a
-commutative `R`-algebra `A` multiplies `v` by `∏ᵢ tᵢ ^ xᵢ`. -/
+/-- *Diagonal matrices act on weight vectors by monomials.* If {lean}`v` has weight {lean}`x` for
+the diagonal torus of $`\operatorname{GL}_n`, then the invertible diagonal matrix with entries
+$`t_1, \ldots, t_n` in a commutative {lean}`R`-algebra {lean}`A` multiplies {lean}`v` by
+$`\prod_i t_i^{x_i}`. -/
 theorem endOfPoint_diagonalPoint_tmul_of_mem_weightSpace
     {x : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)} {v : V}
     (hv : v ∈ weightSpace V (diagonalTorusCoordinateMap (R := R) (N := n)).hom.toCoalgHom x)
@@ -127,9 +143,10 @@ theorem endOfPoint_diagonalPoint_tmul_of_mem_weightSpace
   rw [← h, ofConv_toConv, endOfPoint_tmul_of_mem_weightSpace V _ _ a hv,
     ofConv_single_one_eq_prod_diagonalTorusCoordinates, hq]
 
-/-- **Unitriangular matrices fix the vectors fixed by the upper unitriangular subgroup.** If the
-coaction of `v`, restricted to the upper unitriangular subgroup of `GLₙ`, is `v ⊗ 1`, then every
-upper unitriangular matrix with entries in a commutative `R`-algebra fixes `v`. -/
+/-- *Unitriangular matrices fix the vectors fixed by the upper unitriangular subgroup.* If the
+coaction of {lean}`v`, restricted to the upper unitriangular subgroup of $`\operatorname{GL}_n`, is
+$`v \otimes 1`, then every upper unitriangular matrix with entries in a commutative
+{lean}`R`-algebra fixes {lean}`v`. -/
 theorem endOfPoint_upperUnitriangular_tmul {v : V}
     (hu : ((UpperUnitriangular.coordinateMap R n).hom.toCoalgHom :
           coordinateHopfAlgebra R n →ₗ[R]
@@ -149,8 +166,9 @@ theorem endOfPoint_upperUnitriangular_tmul {v : V}
 
 namespace UpperTriangular
 
-/-- The upper triangular subgroup of `GLₙ` acts on `v` through the character `χ` exactly when the
-coaction of `v`, restricted along the coordinate morphism of the subgroup, is `v ⊗ χ`. -/
+/-- The upper triangular subgroup of $`\operatorname{GL}_n` acts on {lean}`v` through the character
+{lean}`χ` exactly when the coaction of {lean}`v`, restricted along the coordinate morphism of the
+subgroup, is $`v \otimes \chi`. -/
 theorem mem_weightSpace_iff_lTensor_coact {χ : GroupLike R (coordinateHopfAlgebra R n)} {v : V} :
     v ∈ (definingHopfIdeal R n).weightSpace V χ ↔
       ((coordinateMap R n).hom.toCoalgHom : GeneralLinear.coordinateHopfAlgebra R n →ₗ[R]
@@ -162,8 +180,9 @@ theorem mem_weightSpace_iff_lTensor_coact {χ : GroupLike R (coordinateHopfAlgeb
     exact CommHopfAlgCat.mkQuotient_toLinearMap _ _
   rw [HopfIdeal.mem_weightSpace, hq, LinearMap.lTensor_def]
 
-/-- In the regular representation of `GLₙ`, the vectors on which the upper triangular subgroup
-acts through the character `χ` are the functions `f` with `f(g b) = χ(b) f(g)`. -/
+/-- In the regular representation of $`\operatorname{GL}_n`, the vectors on which the upper
+triangular subgroup acts through the character {lean}`χ` are the functions {lean}`f` with
+$`f(g b) = \chi(b) f(g)`. -/
 theorem mem_weightSpace_self_iff {χ : GroupLike R (coordinateHopfAlgebra R n)}
     {f : GeneralLinear.coordinateHopfAlgebra R n} :
     f ∈ (definingHopfIdeal R n).weightSpace (GeneralLinear.coordinateHopfAlgebra R n) χ ↔
@@ -171,10 +190,10 @@ theorem mem_weightSpace_self_iff {χ : GroupLike R (coordinateHopfAlgebra R n)}
   rw [mem_weightSpace_iff_lTensor_coact, GroupLike.mem_rightWeightSubcomodule,
     Comodule.instSelf_coact]
 
-/-- **Upper triangular matrices act on semi-invariant vectors through the character.** If the
-upper triangular subgroup of `GLₙ` acts on `v` through the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ`, then an
-invertible upper triangular matrix `b` with entries in a commutative `R`-algebra multiplies `v` by
-`∏ᵢ bᵢᵢ ^ dᵢ`. -/
+/-- *Upper triangular matrices act on semi-invariant vectors through the character.* If the upper
+triangular subgroup of $`\operatorname{GL}_n` acts on {lean}`v` through the character
+$`b \mapsto \prod_i b_{ii}^{d_i}`, then an invertible upper triangular matrix {lean}`b` with entries
+in a commutative {lean}`R`-algebra multiplies {lean}`v` by $`\prod_i b_{ii}^{d_i}`. -/
 theorem endOfPoint_tmul_of_mem_weightSpace {d : Fin n → ℤ} {v : V}
     (hv : v ∈ (definingHopfIdeal R n).weightSpace V (weightGroupLike R n d))
     (b : upperTriangularGroup (Fin n) A) (a : A) :
@@ -190,10 +209,10 @@ theorem endOfPoint_tmul_of_mem_weightSpace {d : Fin n → ℤ} {v : V}
   rw [hb, HopfIdeal.endOfPoint_comp_mkₐ_tmul_of_mem_weightSpace _ a hv,
     ← GroupLike.val_characterValue, characterValue_weightGroupLike, MulEquiv.apply_symm_apply]
 
-/-- **Highest weight vectors are semi-invariant under the upper triangular subgroup.** A vector
-`v` of weight `x` for the diagonal torus of `GLₙ` which is fixed by the upper unitriangular
-subgroup is acted on by the upper triangular subgroup through the character
-`b ↦ ∏ᵢ bᵢᵢ ^ xᵢ`. -/
+/-- *Highest weight vectors are semi-invariant under the upper triangular subgroup.* A vector
+{lean}`v` of weight {lean}`x` for the diagonal torus of $`\operatorname{GL}_n` which is fixed by the
+upper unitriangular subgroup is acted on by the upper triangular subgroup through the character
+$`b \mapsto \prod_i b_{ii}^{x_i}`. -/
 theorem mem_weightSpace_weightGroupLike
     {x : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)} {v : V}
     (hv : v ∈ weightSpace V
@@ -236,9 +255,9 @@ theorem mem_weightSpace_weightGroupLike
     LinearMap.comp_apply, endOfPoint_diagonalPoint_tmul_of_mem_weightSpace hv, one_mul]
   exact endOfPoint_upperUnitriangular_tmul hu ⟨_, hmem⟩ _
 
-/-- **Semi-invariant vectors are weight vectors.** A vector `v` on which the upper triangular
-subgroup of `GLₙ` acts through the character `b ↦ ∏ᵢ bᵢᵢ ^ xᵢ` has weight `x` for the diagonal
-torus. -/
+/-- *Semi-invariant vectors are weight vectors.* A vector {lean}`v` on which the upper triangular
+subgroup of $`\operatorname{GL}_n` acts through the character $`b \mapsto \prod_i b_{ii}^{x_i}` has
+weight {lean}`x` for the diagonal torus. -/
 theorem mem_weightSpace_of_mem_weightSpace_weightGroupLike
     {x : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)} {v : V}
     (hv : v ∈ (definingHopfIdeal R n).weightSpace V
@@ -260,9 +279,10 @@ theorem mem_weightSpace_of_mem_weightSpace_weightGroupLike
   rw [mem_weightSpace_iff_endOfPoint]
   exact key
 
-/-- **Semi-invariant vectors are fixed by the unipotent radical.** A vector `v` on which the upper
-triangular subgroup of `GLₙ` acts through a character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` is fixed by the upper
-unitriangular subgroup: its coaction, restricted to that subgroup, is `v ⊗ 1`. -/
+/-- *Semi-invariant vectors are fixed by the unipotent radical.* A vector {lean}`v` on which the
+upper triangular subgroup of $`\operatorname{GL}_n` acts through a character
+$`b \mapsto \prod_i b_{ii}^{d_i}` is fixed by the upper unitriangular subgroup: its coaction,
+restricted to that subgroup, is $`v \otimes 1`. -/
 theorem lTensor_coact_eq_tmul_one_of_mem_weightSpace {d : Fin n → ℤ} {v : V}
     (hv : v ∈ (definingHopfIdeal R n).weightSpace V (weightGroupLike R n d)) :
     ((UpperUnitriangular.coordinateMap R n).hom.toCoalgHom :
@@ -290,10 +310,10 @@ theorem lTensor_coact_eq_tmul_one_of_mem_weightSpace {d : Fin n → ℤ} {v : V}
     ← AlgHom.toLinearMap_eq_coe]
   exact (Comodule.endOfPoint_one_tmul_eq_iff _ v).mp key
 
-/-- **Highest weight vectors are the semi-invariants of the upper triangular subgroup.** The
-upper triangular subgroup of `GLₙ` acts on `v` through the character `b ↦ ∏ᵢ bᵢᵢ ^ xᵢ` exactly
-when `v` has weight `x` for the diagonal torus and is fixed by the upper unitriangular
-subgroup. -/
+/-- *Highest weight vectors are the semi-invariants of the upper triangular subgroup.* The upper
+triangular subgroup of $`\operatorname{GL}_n` acts on {lean}`v` through the character
+$`b \mapsto \prod_i b_{ii}^{x_i}` exactly when {lean}`v` has weight {lean}`x` for the diagonal torus
+and is fixed by the upper unitriangular subgroup. -/
 theorem mem_weightSpace_weightGroupLike_iff
     {x : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)} {v : V} :
     v ∈ (definingHopfIdeal R n).weightSpace V
@@ -317,9 +337,10 @@ section Dominant
 variable {V : Type*} [AddCommGroup V] [Module R V]
   [Comodule R (GeneralLinear.coordinateHopfAlgebra R n) V] [Module.Flat R V]
 
-/-- **No semi-invariant vectors for a weight which is not weakly decreasing.** If the integers
-`d₁, …, dₙ` are not weakly decreasing, a flat representation of `GLₙ` has no nonzero vector on
-which the upper triangular subgroup acts through the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ`. -/
+/-- *No semi-invariant vectors for a weight which is not weakly decreasing.* If the integers
+$`d_1, \ldots, d_n` are not weakly decreasing, a flat representation of $`\operatorname{GL}_n` has
+no nonzero vector on which the upper triangular subgroup acts through the character
+$`b \mapsto \prod_i b_{ii}^{d_i}`. -/
 theorem UpperTriangular.weightSpace_weightGroupLike_eq_bot_of_not_antitone {d : Fin n → ℤ}
     (hd : ¬Antitone d) :
     (UpperTriangular.definingHopfIdeal R n).weightSpace V (UpperTriangular.weightGroupLike R n d) =
@@ -330,10 +351,11 @@ theorem UpperTriangular.weightSpace_weightGroupLike_eq_bot_of_not_antitone {d : 
       (rightWeightSubcomodule_weightGroupLike_eq_bot_of_not_antitone (R := R) hd)
       (mem_weightSpace_iff_lTensor_coact.mp hv))
 
-/-- **The dominance criterion in the regular representation.** Over a nonzero ring, the regular
-representation of `GLₙ` has a nonzero vector on which the upper triangular subgroup acts through
-the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` exactly when `d` is weakly decreasing. So every dominant weight is
-the weight of a nonzero highest weight vector of a flat representation. -/
+/-- *The dominance criterion in the regular representation.* Over a nonzero ring, the regular
+representation of $`\operatorname{GL}_n` has a nonzero vector on which the upper triangular subgroup
+acts through the character $`b \mapsto \prod_i b_{ii}^{d_i}` exactly when {lean}`d` is weakly
+decreasing. So every dominant weight is the weight of a nonzero highest weight vector of a flat
+representation. -/
 theorem UpperTriangular.weightSpace_self_weightGroupLike_ne_bot_iff [Nontrivial R]
     {d : Fin n → ℤ} :
     (UpperTriangular.definingHopfIdeal R n).weightSpace (GeneralLinear.coordinateHopfAlgebra R n)
@@ -345,9 +367,9 @@ theorem UpperTriangular.weightSpace_self_weightGroupLike_ne_bot_iff [Nontrivial 
     (rightWeightSubcomodule_weightGroupLike_ne_bot (R := R) hd)
   exact (Submodule.ne_bot_iff _).mpr ⟨f, mem_weightSpace_self_iff.mpr hf, hf0⟩
 
-/-- **The highest weight is dominant.** If a flat representation of `GLₙ` has a nonzero vector `v`
-of weight `x = (x₁, …, xₙ)` for the diagonal torus which is fixed by the upper unitriangular
-subgroup, then `x₁ ≥ x₂ ≥ ⋯ ≥ xₙ`. -/
+/-- *The highest weight is dominant.* If a flat representation of $`\operatorname{GL}_n` has a
+nonzero vector {lean}`v` of weight $`x = (x_1, \ldots, x_n)` for the diagonal torus which is fixed
+by the upper unitriangular subgroup, then $`x_1 \ge x_2 \ge \cdots \ge x_n`. -/
 theorem toAdd_antitone_of_mem_weightSpace
     {x : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)} {v : V} (hv0 : v ≠ 0)
     (hv : v ∈ weightSpace V (diagonalTorusCoordinateMap (R := R) (N := n)).hom.toCoalgHom x)

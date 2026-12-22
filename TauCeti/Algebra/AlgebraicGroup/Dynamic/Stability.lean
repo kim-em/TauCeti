@@ -6,44 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Unipotent.Representability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subgroups stable under conjugation by a cocharacter
 
-Let `λ : 𝔾ₘ → G` be a cocharacter of an affine group `G = Spec H`. A closed subgroup `K ⊆ G`, cut
-out by a Hopf ideal `I`, is stable under conjugation by `λ` when `I` is stable under the
-coefficients of universal conjugation `h ↦ ∑ₙ hₙ Tⁿ` (`TauCeti.HopfIdeal.IsCocharacterStable`):
-equivalently, `I` is homogeneous for the grading of `H` by `λ`-weights. On points this says that
-conjugation by `λ(t)` preserves `K` for every unit `t`, over every value algebra.
+Let $`\lambda : \mathbb{G}_m \to G` be a cocharacter of an affine group
+$`G = \operatorname{Spec} H`. A closed subgroup $`K \subseteq G`, cut out by a Hopf ideal $`I`, is
+stable under conjugation by $`\lambda` when $`I` is stable under the coefficients of universal
+conjugation $`h \mapsto \sum_n h_n T^n` ({forward}`TauCeti.HopfIdeal.IsCocharacterStable`):
+equivalently, $`I` is homogeneous for the grading of $`H` by $`\lambda`-weights. On points this says
+that conjugation by $`\lambda(t)` preserves $`K` for every unit $`t`, over every value algebra.
 
-The dynamic unipotent subgroup `U(λ)` is `λ`-stable, and if `λ` factors through the dynamic
-parabolic `P(μ)` of a second cocharacter `μ`, for instance when `λ` and `μ` are cocharacters of a
-common torus, then `U(μ)` is `λ`-stable too. For a point `g` of a stable closed subgroup that lies
-in `P(λ)`, the extension of the conjugation family `t ↦ λ(t) g λ(t)⁻¹` over the origin stays inside
-the subgroup, because a polynomial whose Laurent image vanishes is zero.
+The dynamic unipotent subgroup $`U(\lambda)` is $`\lambda`-stable, and if $`\lambda` factors through
+the dynamic parabolic $`P(\mu)` of a second cocharacter $`\mu`, for instance when $`\lambda` and
+$`\mu` are cocharacters of a common torus, then $`U(\mu)` is $`\lambda`-stable too. For a point $`g`
+of a stable closed subgroup that lies in $`P(\lambda)`, the extension of the conjugation family
+$`t \mapsto \lambda(t) g \lambda(t)^{-1}` over the origin stays inside the subgroup, because a
+polynomial whose Laurent image vanishes is zero.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsCocharacterStable`: stability of a closed subgroup under conjugation by a
-  cocharacter.
-* `TauCeti.HopfIdeal.isCocharacterStable_iff_coeff_mem`: the defining coefficient condition.
-* `TauCeti.HopfIdeal.isCocharacterStable_iff_forall_conjugate_mem`: stability means that generic
-  conjugation preserves the points of the subgroup.
-* `TauCeti.HopfIdeal.IsCocharacterStable.pointsHom_mul_mul_inv_mem`: a stable subgroup is
-  normalized by the points `λ(t)`.
-* `TauCeti.HopfIdeal.IsCocharacterStable.sup`: intersections of stable subgroups are stable.
-* `TauCeti.HopfIdeal.isCocharacterStable_of_le_ker`: a closed subgroup through which `λ` factors
-  is `λ`-stable.
-* `TauCeti.HopfIdeal.isCocharacterStable_unipotentDefiningHopfIdeal` and
-  `TauCeti.HopfIdeal.isCocharacterStable_unipotentDefiningHopfIdeal_of_le_ker`: `U(λ)` is
-  `λ`-stable, and `U(μ)` is `λ`-stable when `λ` factors through `P(μ)`.
-* `TauCeti.Cocharacter.extend_mem_quotientPointsSubgroup`: the extended conjugation family of a
-  point of a stable closed subgroup stays inside it.
+* {forward}`TauCeti.HopfIdeal.IsCocharacterStable`: stability of a closed subgroup under conjugation
+  by a cocharacter.
+* {forward}`TauCeti.HopfIdeal.isCocharacterStable_iff_coeff_mem`: the defining coefficient
+  condition.
+* {forward}`TauCeti.HopfIdeal.isCocharacterStable_iff_forall_conjugate_mem`: stability means that
+  generic conjugation preserves the points of the subgroup.
+* {forward}`TauCeti.HopfIdeal.IsCocharacterStable.pointsHom_mul_mul_inv_mem`: a stable subgroup is
+  normalized by the points $`\lambda(t)`.
+* {forward}`TauCeti.HopfIdeal.IsCocharacterStable.sup`: intersections of stable subgroups are
+  stable.
+* {forward}`TauCeti.HopfIdeal.isCocharacterStable_of_le_ker`: a closed subgroup through which
+  $`\lambda` factors is $`\lambda`-stable.
+* {forward}`TauCeti.HopfIdeal.isCocharacterStable_unipotentDefiningHopfIdeal` and
+  {forward}`TauCeti.HopfIdeal.isCocharacterStable_unipotentDefiningHopfIdeal_of_le_ker`:
+  $`U(\lambda)` is $`\lambda`-stable, and $`U(\mu)` is $`\lambda`-stable when $`\lambda` factors
+  through $`P(\mu)`.
+* {forward}`TauCeti.Cocharacter.extend_mem_quotientPointsSubgroup`: the extended conjugation family
+  of a point of a stable closed subgroup stays inside it.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -65,11 +73,11 @@ section Ring
 variable {R : Type u} {H : Type v} {A : Type w}
 variable [CommRing R] [CommRing H] [HopfAlgebra R H] [CommRing A] [Algebra R A]
 
-/-- A closed subgroup, cut out by the Hopf ideal `I`, is **stable under conjugation by the
-cocharacter `l`** when every coefficient of the universal conjugation `l(T) h l(T)⁻¹` of an element
-`h ∈ I` again lies in `I`. Equivalently, `I` is homogeneous for the grading of the coordinate
-algebra by `l`-weights; on points, conjugation by `l(t)` preserves the subgroup
-(`TauCeti.HopfIdeal.IsCocharacterStable.pointsHom_mul_mul_inv_mem`). -/
+/-- A closed subgroup, cut out by the Hopf ideal {lean}`I`, is *stable under conjugation by the
+cocharacter {lean}`l`* when every coefficient of the universal conjugation $`l(T) h l(T)^{-1}` of an
+element $`h \in I` again lies in {lean}`I`. Equivalently, {lean}`I` is homogeneous for the grading
+of the coordinate algebra by {lean}`l`-weights; on points, conjugation by $`l(t)` preserves the
+subgroup ({forward}`TauCeti.HopfIdeal.IsCocharacterStable.pointsHom_mul_mul_inv_mem`). -/
 def IsCocharacterStable (I : HopfIdeal R H) (l : H →ₐc[R] LaurentPolynomial R) : Prop :=
   ∀ x ∈ I, ∀ n : ℤ, (conjugationAlgHom l x).coeff n ∈ I
 
@@ -93,10 +101,10 @@ theorem IsCocharacterStable.conjugate_mem (hI : I.IsCocharacterStable l)
   rw [coeff_conjugate, hg _ (hI x hx n)]
   simp
 
-/-- **Stability is preservation of points by generic conjugation.** A closed subgroup is stable
-under conjugation by `l` exactly when generic conjugation `g ↦ l(T) g l(T)⁻¹` carries its
-`A`-points to its `A[T;T⁻¹]`-points for every value algebra `A`. Testing on the universal point
-of the subgroup suffices. -/
+/-- *Stability is preservation of points by generic conjugation.* A closed subgroup is stable under
+conjugation by {lean}`l` exactly when generic conjugation $`g \mapsto l(T) g l(T)^{-1}` carries its
+$`A`-points to its $`A[T;T^{-1}]`-points for every value algebra $`A`. Testing on the universal
+point of the subgroup suffices. -/
 theorem isCocharacterStable_iff_forall_conjugate_mem :
     I.IsCocharacterStable l ↔ ∀ (A : Type v) [CommRing A] [Algebra R A]
       (g : WithConv (H →ₐ[R] A)),
@@ -118,8 +126,8 @@ theorem isCocharacterStable_iff_forall_conjugate_mem :
   simp only [coeff_conjugate] at hn
   exact HopfIdeal.mem_toIdeal.mp (Ideal.Quotient.eq_zero_iff_mem.mp hn)
 
-/-- **A stable closed subgroup is normalized by the points of the cocharacter**: conjugation by
-`l(t)`, for a unit `t` of the value algebra, preserves its points. -/
+/-- *A stable closed subgroup is normalized by the points of the cocharacter*: conjugation by
+$`l(t)`, for a unit {lean}`t` of the value algebra, preserves its points. -/
 theorem IsCocharacterStable.pointsHom_mul_mul_inv_mem (hI : I.IsCocharacterStable l) (t : Aˣ)
     {g : WithConv (H →ₐ[R] A)}
     (hg : g ∈ CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of R H) I
@@ -133,7 +141,7 @@ theorem IsCocharacterStable.pointsHom_mul_mul_inv_mem (hI : I.IsCocharacterStabl
   exact CommHopfAlgCat.mapValue_mem_quotientPointsSubgroup (_root_.CommHopfAlgCat.of R H) I e
     (hI.conjugate_mem hg)
 
-/-- **Intersections of stable closed subgroups are stable.** -/
+/-- *Intersections of stable closed subgroups are stable.* -/
 theorem IsCocharacterStable.sup (hI : I.IsCocharacterStable l) (hJ : J.IsCocharacterStable l) :
     (I ⊔ J).IsCocharacterStable l := by
   rw [isCocharacterStable_iff_forall_conjugate_mem] at hI hJ ⊢
@@ -141,8 +149,8 @@ theorem IsCocharacterStable.sup (hI : I.IsCocharacterStable l) (hJ : J.IsCochara
   rw [CommHopfAlgCat.quotientPointsSubgroup_sup] at hg ⊢
   exact ⟨hI A g hg.1, hJ A g hg.2⟩
 
-/-- If the cocharacter `l` factors through the closed subgroup cut out by `J`, its generic point
-`l(T)` is a point of that subgroup. -/
+/-- If the cocharacter {lean}`l` factors through the closed subgroup cut out by {lean}`J`, its
+generic point $`l(T)` is a point of that subgroup. -/
 theorem genericPoint_mem_quotientPointsSubgroup_of_le_ker
     (hJ : J.toIdeal ≤ RingHom.ker l.toAlgHom.toRingHom) :
     genericPoint A l ∈ CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of R H) J
@@ -153,7 +161,7 @@ theorem genericPoint_mem_quotientPointsSubgroup_of_le_ker
   rw [genericPoint_ofConv, AlgHom.comp_apply]
   simp [hl]
 
-/-- **A closed subgroup through which the cocharacter factors is stable under it**: conjugation
+/-- *A closed subgroup through which the cocharacter factors is stable under it*: conjugation
 by points of the subgroup preserves the subgroup. -/
 theorem isCocharacterStable_of_le_ker (hJ : J.toIdeal ≤ RingHom.ker l.toAlgHom.toRingHom) :
     J.IsCocharacterStable l := by
@@ -168,7 +176,7 @@ theorem isCocharacterStable_of_le_ker (hJ : J.toIdeal ≤ RingHom.ker l.toAlgHom
   rw [conjugate_apply]
   exact mul_mem (mul_mem hl hc) (inv_mem hl)
 
-/-- **The dynamic unipotent subgroup `U(l)` is stable under conjugation by `l`.** -/
+/-- *The dynamic unipotent subgroup $`U(l)` is stable under conjugation by {lean}`l`.* -/
 theorem isCocharacterStable_unipotentDefiningHopfIdeal :
     l.unipotentDefiningHopfIdeal.IsCocharacterStable l := by
   rw [isCocharacterStable_iff_forall_conjugate_mem]
@@ -176,9 +184,10 @@ theorem isCocharacterStable_unipotentDefiningHopfIdeal :
   rw [BialgHom.quotientPointsSubgroup_unipotentDefiningHopfIdeal] at hg ⊢
   exact conjugate_mem_unipotent hg
 
-/-- **`U(m)` is stable under conjugation by `l` when `l` factors through `P(m)`**, because `U(m)`
-is normal in `P(m)`. This applies in particular when `l` factors through the Levi subgroup `Z(m)`,
-for instance when `l` and `m` are cocharacters of a common torus. -/
+/-- *$`U(m)` is stable under conjugation by {lean}`l` when {lean}`l` factors through $`P(m)`*,
+because $`U(m)` is normal in $`P(m)`. This applies in particular when {lean}`l` factors through the
+Levi subgroup $`Z(m)`, for instance when {lean}`l` and {lean}`m` are cocharacters of a common torus.
+-/
 theorem isCocharacterStable_unipotentDefiningHopfIdeal_of_le_ker
     {m : H →ₐc[R] LaurentPolynomial R}
     (hlm : (parabolicDefiningHopfIdeal m).toIdeal ≤ RingHom.ker l.toAlgHom.toRingHom) :
@@ -203,9 +212,10 @@ variable {R : Type u} {H : Type v} {A : Type w}
 variable [CommRing R] [CommRing H] [HopfAlgebra R H] [CommRing A] [Algebra R A]
 variable {l : H →ₐc[R] LaurentPolynomial R}
 
-/-- **The extended conjugation family stays in a stable closed subgroup.** For a point `g` of the
-dynamic parabolic lying in a closed subgroup stable under `l`, the polynomial extension of
-`t ↦ l(t) g l(t)⁻¹` over the origin is a point of that subgroup, including at the origin. -/
+/-- *The extended conjugation family stays in a stable closed subgroup.* For a point {lean}`g` of
+the dynamic parabolic lying in a closed subgroup stable under {lean}`l`, the polynomial extension of
+$`t \mapsto l(t) g l(t)^{-1}` over the origin is a point of that subgroup, including at the origin.
+-/
 theorem extend_mem_quotientPointsSubgroup {I : HopfIdeal R H} (hI : I.IsCocharacterStable l)
     (g : parabolic A l)
     (hg : (g : WithConv (H →ₐ[R] A)) ∈

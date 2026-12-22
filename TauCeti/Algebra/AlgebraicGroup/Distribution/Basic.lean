@@ -19,11 +19,11 @@ set_option doc.verso true
 # The algebra of distributions of an affine monoid scheme
 
 Let $`A` be a commutative bialgebra over $`R`, the coordinate ring of an affine monoid scheme $`G`
-over $`R`, and let $`I` be its augmentation ideal, the ideal of functions vanishing at the
-identity. A _distribution on $`G` of order at most $`n`_, supported at the identity, is a linear
-functional on $`A` vanishing on $`I^{n + 1}`; equivalently, a linear functional on the algebra
-$`A / I^{n + 1}` of jets of order $`n` at the identity. The distributions of order at most $`n`
-form an increasing chain of submodules $`\operatorname{Dist}_n(G)` of the dual of $`A`, with union $`\operatorname{Dist}(G)`.
+over $`R`, and let $`I` be its augmentation ideal, the ideal of functions vanishing at the identity.
+A _distribution on $`G` of order at most $`n`_, supported at the identity, is a linear functional on
+$`A` vanishing on $`I^{n + 1}`; equivalently, a linear functional on the algebra $`A / I^{n + 1}` of
+jets of order $`n` at the identity. The distributions of order at most $`n` form an increasing chain
+of submodules $`\operatorname{Dist}_n(G)` of the dual of $`A`, with union $`\operatorname{Dist}(G)`.
 
 The dual of the coalgebra $`A` is an algebra under convolution,
 $`\mu \cdot \nu = (\mu \otimes \nu) \circ \Delta`, whose unit is the counit, the evaluation at the
@@ -32,23 +32,23 @@ $`I^{n + 1} \otimes A + A \otimes I^{m + 1}`, so
 
   $`\operatorname{Dist}_n(G) \cdot \operatorname{Dist}_m(G) \subseteq \operatorname{Dist}_{n + m}(G)`,
 
-and $`\operatorname{Dist}(G)` is a subalgebra of the convolution dual, filtered by the order: the *algebra of
-distributions* of $`G`, also called its hyperalgebra. The distributions of order $`0` are the
-multiples of the counit, and those of order at most one are described in
+and $`\operatorname{Dist}(G)` is a subalgebra of the convolution dual, filtered by the order: the
+*algebra of distributions* of $`G`, also called its hyperalgebra. The distributions of order $`0`
+are the multiples of the counit, and those of order at most one are described in
 {module -checked}`TauCeti.Algebra.AlgebraicGroup.Distribution.FirstOrder`: they are the sum of the
 scalars and the tangent space at the identity.
 
 For an algebraic group over a field of characteristic zero the algebra of distributions is the
 universal enveloping algebra of the Lie algebra. In positive characteristic the image of the
-enveloping algebra can be strictly smaller: for the additive group the algebra of distributions
-has the basis of divided powers of the invariant derivation, which the powers of that derivation
-do not span. A rational representation of $`G` induces a module over $`\operatorname{Dist}(G)`, and this action
-extends the action of the Lie algebra. For an infinitesimal group, such as a Frobenius kernel,
-some power of $`I` vanishes and $`\operatorname{Dist}(G)` is the whole dual of $`A`.
+enveloping algebra can be strictly smaller: for the additive group the algebra of distributions has
+the basis of divided powers of the invariant derivation, which the powers of that derivation do not
+span. A rational representation of $`G` induces a module over $`\operatorname{Dist}(G)`, and this
+action extends the action of the Lie algebra. For an infinitesimal group, such as a Frobenius
+kernel, some power of $`I` vanishes and $`\operatorname{Dist}(G)` is the whole dual of $`A`.
 
-A morphism of bialgebras $`f` from $`A` to $`B` over $`R` (a {name}`BialgHom`), that is, a morphism of monoid schemes from the
-spectrum of $`B` to the spectrum of $`A`, pushes distributions forward by precomposition, and
-this is a morphism of filtered algebras.
+A morphism of bialgebras $`f` from $`A` to $`B` over $`R` (a {name}`BialgHom`), that is, a morphism
+of monoid schemes from the spectrum of $`B` to the spectrum of $`A`, pushes distributions forward by
+precomposition, and this is a morphism of filtered algebras.
 
 ## Main declarations
 

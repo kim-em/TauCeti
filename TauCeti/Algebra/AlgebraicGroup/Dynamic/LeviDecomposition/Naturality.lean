@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Functor
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.LeviDecomposition.Basic
 public import TauCeti.Algebra.Category.Grp.SemidirectProduct
 public import TauCeti.GroupTheory.GroupExtension.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the dynamic Levi decomposition
@@ -17,40 +20,40 @@ The dynamic Levi decomposition identifies the parabolic subgroup attached to a c
 the semidirect product of its unipotent and Levi subgroups. This file proves that the
 identification commutes with extension of the commutative value algebra.
 
-For a cocharacter `l`, extension along `A ⟶ B` preserves the conjugation action of `Z(l)` on
-`U(l)`. Hence the maps on the two factors combine to a homomorphism between their semidirect
-products. These homomorphisms form a group-valued functor, and the pointwise Levi decompositions
-assemble into a natural isomorphism
+For a cocharacter $`l`, extension along $`A \longrightarrow B` preserves the conjugation action of
+$`Z(l)` on $`U(l)`. Hence the maps on the two factors combine to a homomorphism between their
+semidirect products. These homomorphisms form a group-valued functor, and the pointwise Levi
+decompositions assemble into a natural isomorphism
 
-```text
+```
 U(l)(-) ⋊ Z(l)(-) ≅ P(l)(-).
 ```
 
 This is the functorial bridge between the pointwise decomposition and the represented weight
-parabolic, Levi, and unipotent subgroups of `GLₙ`.
+parabolic, Levi, and unipotent subgroups of $`\operatorname{GL}_n`.
 
 ## Main declarations
 
-* `TauCeti.Cocharacter.leviSemidirectFunctor`: the dynamic semidirect product as a group-valued
-  functor, the semidirect product of the unipotent and Levi functors, with
-  `TauCeti.Cocharacter.leviSemidirectFunctor_map_apply`: extension of the value algebra on the
-  semidirect product acts coordinatewise.
-* `TauCeti.Cocharacter.limitToLeviNatTrans`: the dynamic limit as a natural transformation from
-  the parabolic functor to the Levi functor.
-* `TauCeti.Cocharacter.leviToParabolicNatTrans`: the Levi inclusions as a natural transformation
-  splitting the dynamic limit.
-* `TauCeti.Cocharacter.leviDecompositionNatIso`: the dynamic Levi decomposition as a natural
-  isomorphism of group-valued functors.
-* `TauCeti.Cocharacter.leviGroupExtension_inl_comp_mapUnipotent`,
-  `TauCeti.Cocharacter.leviGroupExtension_rightHom_comp_mapParabolic` and
-  `TauCeti.Cocharacter.leviGroupExtensionSplitting_comp_mapLevi`: extension of the value algebra
-  commutes with the inclusion, projection and splitting of the dynamic Levi group extension.
+* {forward}`TauCeti.Cocharacter.leviSemidirectFunctor`: the dynamic semidirect product as a
+  group-valued functor, the semidirect product of the unipotent and Levi functors, with
+  {forward}`TauCeti.Cocharacter.leviSemidirectFunctor_map_apply`: extension of the value algebra on
+  the semidirect product acts coordinatewise.
+* {forward}`TauCeti.Cocharacter.limitToLeviNatTrans`: the dynamic limit as a natural transformation
+  from the parabolic functor to the Levi functor.
+* {forward}`TauCeti.Cocharacter.leviToParabolicNatTrans`: the Levi inclusions as a natural
+  transformation splitting the dynamic limit.
+* {forward}`TauCeti.Cocharacter.leviDecompositionNatIso`: the dynamic Levi decomposition as a
+  natural isomorphism of group-valued functors.
+* {forward}`TauCeti.Cocharacter.leviGroupExtension_inl_comp_mapUnipotent`,
+  {forward}`TauCeti.Cocharacter.leviGroupExtension_rightHom_comp_mapParabolic` and
+  {forward}`TauCeti.Cocharacter.leviGroupExtensionSplitting_comp_mapLevi`: extension of the value
+  algebra commutes with the inclusion, projection and splitting of the dynamic Levi group extension.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -79,8 +82,8 @@ theorem mapLevi_limitToLevi {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
   apply Subtype.ext
   exact (coe_mapParabolic_apply l φ g).symm
 
-/-- The dynamic limit homomorphisms `P(l)(A) → Z(l)(A)` form a natural transformation in the
-commutative value algebra `A`. -/
+/-- The dynamic limit homomorphisms $`P(l)(A) \to Z(l)(A)` form a natural transformation in the
+commutative value algebra $`A`. -/
 noncomputable def limitToLeviNatTrans : parabolicFunctor l ⟶ leviFunctor l where
   app A := GrpCat.ofHom (limitToLevi A l)
   naturality {A B} φ := by
@@ -117,8 +120,8 @@ theorem mapParabolic_leviToParabolic {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
   rw [coe_mapParabolic_apply, coe_leviToParabolic_apply,
     coe_leviToParabolic_apply, coe_mapLevi_apply]
 
-/-- The inclusions `Z(l)(A) → P(l)(A)` form a natural transformation in the commutative value
-algebra `A`. -/
+/-- The inclusions $`Z(l)(A) \to P(l)(A)` form a natural transformation in the commutative value
+algebra $`A`. -/
 noncomputable def leviToParabolicNatTrans : leviFunctor l ⟶ parabolicFunctor l where
   app A := GrpCat.ofHom (leviToParabolic A l)
   naturality {A B} φ := by
@@ -179,8 +182,8 @@ theorem leviGroupExtensionSplitting_comp_mapLevi {A B : CommAlgCat.{w} R} (φ : 
       GroupExtension.Splitting.toMonoidHom_apply, leviGroupExtensionSplitting_apply,
       leviGroupExtensionSplitting_apply, mapParabolic_leviToParabolic]
 
-/-- The semidirect product `U(l)(A) ⋊ Z(l)(A)` in the dynamic Levi decomposition, functorial in
-the commutative value algebra `A`: the semidirect product of the unipotent and Levi functors. -/
+/-- The semidirect product $`U(l)(A) \rtimes Z(l)(A)` in the dynamic Levi decomposition, functorial
+in the commutative value algebra $`A`: the semidirect product of the unipotent and Levi functors. -/
 -- The object carrier must unfold when constructing the natural decomposition isomorphism.
 @[expose] noncomputable def leviSemidirectFunctor :
     Functor (CommAlgCat.{w} R) GrpCat.{max v w} :=
@@ -208,7 +211,7 @@ theorem mapParabolic_leviDecompositionMulEquiv_apply
       leviDecompositionMulEquiv B l ((leviSemidirectFunctor l).map φ g) := by
   simp
 
-/-- **The functorial dynamic Levi decomposition.** The semidirect product of the dynamic
+/-- *The functorial dynamic Levi decomposition.* The semidirect product of the dynamic
 unipotent and Levi subgroup functors is naturally isomorphic to the dynamic parabolic functor. -/
 noncomputable def leviDecompositionNatIso :
     leviSemidirectFunctor l ≅ parabolicFunctor l :=

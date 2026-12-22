@@ -6,12 +6,15 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal torus as a closed subgroup of the general linear group
 
-The diagonal morphism from the rank-`n` split torus to `GL_n` is a closed immersion over every
-commutative base ring. This file packages its image as a closed subgroup scheme.
+The diagonal morphism from the rank-$`n` split torus to $`\operatorname{GL}_n` is a closed immersion
+over every commutative base ring. This file packages its image as a closed subgroup scheme.
 
 The proof identifies the diagonal morphism with the general diagonal representation whose
 weights are the standard basis of the character lattice. Those weights span, so the general
@@ -19,30 +22,31 @@ closed-immersion criterion for diagonalizable-group representations applies. Thi
 second coordinate-by-coordinate proof that the restriction map on coordinate rings is
 surjective.
 
-The resulting closed subgroup is the torus in the split root datum of `GL_n`. Its maximality among
-tori over a field is proved in `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Maximal`.
+The resulting closed subgroup is the torus in the split root datum of $`\operatorname{GL}_n`. Its
+maximality among tori over a field is proved in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Maximal`.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.diagonalTorus_eq_weightTorus`: the diagonal torus is the weight torus
-  for the standard basis of its character lattice.
-* `TauCeti.GeneralLinear.diagonalTorus_eq_diagonalGroupSchemeHom`: its equivalent description as
-  a diagonalizable-group representation.
-* `TauCeti.GeneralLinear.diagonalTorusCoordinateMap_surjective`: the restriction map from the
-  coordinate ring of `GL_n` onto that of the diagonal torus is surjective.
-* `TauCeti.GeneralLinear.isClosedImmersion_diagonalTorus`: the diagonal torus morphism is a
+* {forward}`TauCeti.GeneralLinear.diagonalTorus_eq_weightTorus`: the diagonal torus is the weight
+  torus for the standard basis of its character lattice.
+* {forward}`TauCeti.GeneralLinear.diagonalTorus_eq_diagonalGroupSchemeHom`: its equivalent
+  description as a diagonalizable-group representation.
+* {forward}`TauCeti.GeneralLinear.diagonalTorusCoordinateMap_surjective`: the restriction map from
+  the coordinate ring of $`\operatorname{GL}_n` onto that of the diagonal torus is surjective.
+* {forward}`TauCeti.GeneralLinear.isClosedImmersion_diagonalTorus`: the diagonal torus morphism is a
   closed immersion.
-* `TauCeti.GeneralLinear.diagonalTorusClosedSubgroup`: the diagonal torus as a closed subgroup
-  scheme of `GL_n`.
+* {forward}`TauCeti.GeneralLinear.diagonalTorusClosedSubgroup`: the diagonal torus as a closed
+  subgroup scheme of $`\operatorname{GL}_n`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§12 and 21.
-* `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Torus` and
-  `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Torus`, whose
-  weight-torus closedness constructions supplied the internal template.
-* `TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.GeneralLinear`, in particular
-  `DiagonalizableGroup.isClosedImmersion_diagonalGroupSchemeHom`.
+* J. S. Milne, _Algebraic Groups_ (2017), §§12 and 21.
+* {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Torus` and
+  {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Torus`,
+  whose weight-torus closedness constructions supplied the internal template.
+* {module}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.GeneralLinear`, in particular
+  {name (full := TauCeti.DiagonalizableGroup.isClosedImmersion_diagonalGroupSchemeHom)}`DiagonalizableGroup.isClosedImmersion_diagonalGroupSchemeHom`.
 -/
 
 public section
@@ -95,7 +99,7 @@ theorem diagonalTorus_eq_diagonalGroupSchemeHom :
             (Pi.basisFun ℤ (ULift.{u} (Fin N)) (ULift.up i)) := by
   rw [diagonalTorus_eq_weightTorus, weightTorus_eq_diagonalGroupSchemeHom]
 
-/-- The coordinate morphism restricting functions on `GL_n` to the diagonal torus is
+/-- The coordinate morphism restricting functions on $`\operatorname{GL}_n` to the diagonal torus is
 surjective. -/
 theorem diagonalTorusCoordinateMap_surjective :
     Function.Surjective (diagonalTorusCoordinateMap (R := R) (N := N)).hom := by
@@ -104,8 +108,8 @@ theorem diagonalTorusCoordinateMap_surjective :
   rw [Set.range_comp', ULift.up_surjective.range_eq, Set.image_univ,
     (Pi.basisFun ℤ (ULift.{u} (Fin N))).span_eq]
 
-/-- **The diagonal split torus is a closed subgroup scheme of `GL_n` over every commutative
-base ring.** -/
+/-- *The diagonal split torus is a closed subgroup scheme of $`\operatorname{GL}_n` over every
+commutative base ring.* -/
 instance isClosedImmersion_diagonalTorus :
     IsClosedImmersion (diagonalTorus (R := R) (N := N)).hom.hom.left := by
   rw [diagonalTorus_eq_weightTorus]
@@ -113,7 +117,7 @@ instance isClosedImmersion_diagonalTorus :
   rw [Set.range_comp', ULift.up_surjective.range_eq, Set.image_univ,
     (Pi.basisFun ℤ (ULift.{u} (Fin N))).span_eq]
 
-/-- The diagonal split torus as a closed subgroup scheme of `GL_n`. -/
+/-- The diagonal split torus as a closed subgroup scheme of $`\operatorname{GL}_n`. -/
 noncomputable def diagonalTorusClosedSubgroup :
     ClosedSubgroupScheme (groupScheme R N) :=
   ClosedSubgroupScheme.mk (diagonalTorus (R := R) (N := N))

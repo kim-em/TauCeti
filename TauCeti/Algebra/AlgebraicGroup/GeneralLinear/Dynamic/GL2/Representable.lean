@@ -8,39 +8,43 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.GL2.Subgroups
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Parabolic.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Levi.DiagonalTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Representability of the dynamic subgroups of `GL₂`
+# Representability of the dynamic subgroups of $`\operatorname{GL}_2`
 
-For the cocharacter `t ↦ diag(t, 1)`, the dynamic parabolic, Levi, and unipotent subgroup
-functors are represented by the standard upper-triangular Borel, diagonal torus, and positive
-root subgroup. This upgrades the pointwise calculations in
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.GL2.Subgroups` to natural isomorphisms of
-group-valued functors.
+For the cocharacter $`t \mapsto \operatorname{diag}(t, 1)`, the dynamic parabolic, Levi, and
+unipotent subgroup functors are represented by the standard upper-triangular Borel, diagonal torus,
+and positive root subgroup. This upgrades the pointwise calculations in
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.GL2.Subgroups` to natural isomorphisms
+of group-valued functors.
 
 Concretely, the three representing coordinate Hopf algebras are
 
-* `UpperTriangular.coordinateHopfAlgebra R 2` for the dynamic parabolic;
+* {name (full := TauCeti.GeneralLinear.UpperTriangular.coordinateHopfAlgebra)}`UpperTriangular.coordinateHopfAlgebra`
+  of $`R` in size $`2` for the dynamic parabolic;
 * the rank-two split-torus group algebra for the dynamic Levi;
-* `AdditiveGroup.coordinateHopfAlgebra R` for the dynamic unipotent subgroup.
+* {name}`TauCeti.AdditiveGroup.coordinateHopfAlgebra` of $`R` for the dynamic unipotent subgroup.
 
-The natural isomorphisms commute with the inclusions into `GL₂`: on every value algebra their
-components are the existing Borel point equivalence, diagonal-torus point map, and positive
-root-subgroup point map.
+The natural isomorphisms commute with the inclusions into $`\operatorname{GL}_2`: on every value
+algebra their components are the existing Borel point equivalence, diagonal-torus point map, and
+positive root-subgroup point map.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.GL2.borelPointsIsoParabolicFunctor` represents the dynamic
+* {forward}`TauCeti.GeneralLinear.Dynamic.GL2.borelPointsIsoParabolicFunctor` represents the dynamic
   parabolic functor by the Borel coordinate Hopf algebra.
-* `TauCeti.GeneralLinear.Dynamic.GL2.splitTorusPointsIsoLeviFunctor` represents the dynamic
+* {forward}`TauCeti.GeneralLinear.Dynamic.GL2.splitTorusPointsIsoLeviFunctor` represents the dynamic
   Levi functor by the rank-two split torus.
-* `TauCeti.GeneralLinear.Dynamic.GL2.additivePointsIsoUnipotentFunctor` represents the dynamic
-  unipotent functor by the additive group.
+* {forward}`TauCeti.GeneralLinear.Dynamic.GL2.additivePointsIsoUnipotentFunctor` represents the
+  dynamic unipotent functor by the additive group.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -54,7 +58,7 @@ universe u w
 variable {R : Type u} [CommRing R]
 
 /-- The Borel coordinate Hopf algebra represents the dynamic parabolic functor for
-`t ↦ diag(t, 1)`. -/
+$`t \mapsto \operatorname{diag}(t, 1)`. -/
 noncomputable def borelPointsIsoParabolicFunctor :
     HopfAlgebra.pointsFunctor (R := R) (H := UpperTriangular.coordinateHopfAlgebra R 2) ≅
       Cocharacter.parabolicFunctor (dynamicCocharacter (R := R)) := by
@@ -101,9 +105,9 @@ theorem coe_borelPointsIsoParabolicFunctor_hom_app_apply
 /-! ## The dynamic Levi -/
 
 /-- The rank-two split-torus coordinate Hopf algebra represents the dynamic Levi functor for
-`t ↦ diag(t, 1)`: the general weight-Levi isomorphism for the injective weights
-`UpperTriangular.weights 2`, read through the identification of the weight-Levi coordinate algebra
-with the split-torus one. -/
+$`t \mapsto \operatorname{diag}(t, 1)`: the general weight-Levi isomorphism for the injective
+weights {lean}`UpperTriangular.weights 2`, read through the identification of the weight-Levi
+coordinate algebra with the split-torus one. -/
 noncomputable def splitTorusPointsIsoLeviFunctor :
     HopfAlgebra.pointsFunctor
         (R := R)
@@ -123,7 +127,7 @@ noncomputable def splitTorusLeviMulEquiv (A : CommAlgCat.{w} R) :
       Cocharacter.levi A (dynamicCocharacter (R := R)) :=
   ((splitTorusPointsIsoLeviFunctor (R := R)).app A).groupIsoToMulEquiv
 
-/-- The forward component of `splitTorusPointsIsoLeviFunctor` is the pointwise split-torus
+/-- The forward component of {name}`splitTorusPointsIsoLeviFunctor` is the pointwise split-torus
 equivalence. -/
 @[simp]
 theorem splitTorusPointsIsoLeviFunctor_hom_app_apply (A : CommAlgCat.{w} R)
@@ -135,7 +139,7 @@ theorem splitTorusPointsIsoLeviFunctor_hom_app_apply (A : CommAlgCat.{w} R)
   unfold splitTorusLeviMulEquiv
   rfl
 
-/-- The inverse component of `splitTorusPointsIsoLeviFunctor` is the inverse pointwise
+/-- The inverse component of {name}`splitTorusPointsIsoLeviFunctor` is the inverse pointwise
 split-torus equivalence. -/
 @[simp]
 theorem splitTorusPointsIsoLeviFunctor_inv_app_apply (A : CommAlgCat.{w} R)
@@ -207,7 +211,7 @@ theorem coe_splitTorusLeviMulEquiv_apply (A : CommAlgCat.{w} R)
   rfl
 
 /-- The diagonal-torus point of the image of a dynamic-Levi point under the inverse of
-`splitTorusLeviMulEquiv` is the underlying ambient point. -/
+{name}`splitTorusLeviMulEquiv` is the underlying ambient point. -/
 @[simp]
 theorem diagonalTorusPoints_splitTorusLeviMulEquiv_symm (A : CommAlgCat.{w} R)
     (g : Cocharacter.levi A (dynamicCocharacter (R := R))) :
@@ -250,7 +254,7 @@ theorem coe_additiveUnipotentMulEquiv_apply (A : CommAlgCat.{w} R)
   rfl
 
 /-- The positive root-subgroup point of the image of a dynamic unipotent point under the inverse of
-`additiveUnipotentMulEquiv` is the underlying ambient point. -/
+{name}`additiveUnipotentMulEquiv` is the underlying ambient point. -/
 @[simp]
 theorem rootSubgroupPoints_additiveUnipotentMulEquiv_symm (A : CommAlgCat.{w} R)
     (g : Cocharacter.unipotent A (dynamicCocharacter (R := R))) :
@@ -260,7 +264,7 @@ theorem rootSubgroupPoints_additiveUnipotentMulEquiv_symm (A : CommAlgCat.{w} R)
   exact congrArg Subtype.val ((additiveUnipotentMulEquiv A).apply_symm_apply g)
 
 /-- The additive-group coordinate Hopf algebra represents the dynamic unipotent functor for
-`t ↦ diag(t, 1)`. -/
+$`t \mapsto \operatorname{diag}(t, 1)`. -/
 noncomputable def additivePointsIsoUnipotentFunctor :
     HopfAlgebra.pointsFunctor (R := R) (H := AdditiveGroup.coordinateHopfAlgebra R) ≅
       Cocharacter.unipotentFunctor (dynamicCocharacter (R := R)) :=
@@ -288,7 +292,7 @@ noncomputable def additivePointsIsoUnipotentFunctor :
         coe_additiveUnipotentMulEquiv_apply]
       exact (mapValue_rootSubgroupPoints φ.hom (by decide) f).symm)
 
-/-- The forward component of `additivePointsIsoUnipotentFunctor` is the pointwise additive
+/-- The forward component of {name}`additivePointsIsoUnipotentFunctor` is the pointwise additive
 equivalence. -/
 @[simp]
 theorem additivePointsIsoUnipotentFunctor_hom_app_apply (A : CommAlgCat.{w} R)
@@ -298,7 +302,7 @@ theorem additivePointsIsoUnipotentFunctor_hom_app_apply (A : CommAlgCat.{w} R)
   unfold additivePointsIsoUnipotentFunctor
   rfl
 
-/-- The inverse component of `additivePointsIsoUnipotentFunctor` is the inverse pointwise
+/-- The inverse component of {name}`additivePointsIsoUnipotentFunctor` is the inverse pointwise
 additive equivalence. -/
 @[simp]
 theorem additivePointsIsoUnipotentFunctor_inv_app_apply (A : CommAlgCat.{w} R)

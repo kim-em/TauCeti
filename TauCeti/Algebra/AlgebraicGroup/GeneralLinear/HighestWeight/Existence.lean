@@ -9,41 +9,45 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.HighestWeight
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.WeightUnipotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Existence of highest weight vectors of representations of `GLₙ`
+# Existence of highest weight vectors of representations of $`\operatorname{GL}_n`
 
-Let `T` be the diagonal torus of `GLₙ` and `U⁺` the group of upper unitriangular matrices. A
-**highest weight vector** of a representation `V` of `GLₙ`, a comodule over the coordinate Hopf
-algebra, is a nonzero vector of some weight for `T` that is fixed by `U⁺`: its coaction
-`∑ v₀ ⊗ v₁` restricts to `v ⊗ 1` on `U⁺`.
+Let $`T` be the diagonal torus of $`\operatorname{GL}_n` and $`U^+` the group of upper unitriangular
+matrices. A *highest weight vector* of a representation $`V` of $`\operatorname{GL}_n`, a comodule
+over the coordinate Hopf algebra, is a nonzero vector of some weight for $`T` that is fixed by
+$`U^+`: its coaction $`\sum v_0 \otimes v_1` restricts to $`v \otimes 1` on $`U^+`.
 
-The main result is that **every nonzero representation of `GLₙ` over a field has a highest weight
-vector** (`TauCeti.GeneralLinear.exists_mem_weightSpace_diagonalTorus_lTensor_coact_eq_tmul_one`).
-The representation may be infinite-dimensional, and the field may be replaced by a commutative
-ring over which the coordinate Hopf algebra is a projective module. For a simple representation
-this is the existence of its highest weight, the first step of the classification of the simple
-representations of `GLₙ` by their highest weights.
+The main result is that *every nonzero representation of $`\operatorname{GL}_n` over a field has a
+highest weight vector*
+({forward}`TauCeti.GeneralLinear.exists_mem_weightSpace_diagonalTorus_lTensor_coact_eq_tmul_one`).
+The representation may be infinite-dimensional, and the field may be replaced by a commutative ring
+over which the coordinate Hopf algebra is a projective module. For a simple representation this is
+the existence of its highest weight, the first step of the classification of the simple
+representations of $`\operatorname{GL}_n` by their highest weights.
 
 The argument is the one for a general group with a cocharacter, in
-`TauCeti.Algebra.AlgebraicGroup.Dynamic.HighestWeight`. Let `ψ` be a cocharacter
-`t ↦ diag(t ^ ψ₀, …, t ^ ψₙ₋₁)` of `T` with strictly decreasing exponents, such as
-`t ↦ diag(1, t⁻¹, …, t ^ (1 - n))`. Conjugation by `ψ(t)` multiplies the entry `(i, j)` of a
-matrix by `t ^ (ψᵢ - ψⱼ)`, a positive power of `t` when `i < j`, so `U⁺` lies in the dynamic
-unipotent subgroup of `ψ`
-(`TauCeti.UpperUnitriangular.coordinateMap_eq_zero_of_mem_unipotentDefiningHopfIdeal`). That
-subgroup fixes the vectors of each weight `x` of `V` whose pairing with `ψ` is the greatest among
-the weights of `V`
-(`TauCeti.GeneralLinear.lTensor_upperUnitriangular_coact_eq_tmul_one_of_forall_pairing_le`), and
-such a weight exists in a subrepresentation with finitely many weights. For
-`ψ : t ↦ diag(1, t⁻¹, …, t ^ (1 - n))` the pairing of `x = (x₀, …, xₙ₋₁)` with `ψ` is
-`-(0 x₀ + 1 x₁ + ⋯ + (n - 1) xₙ₋₁)`.
+{module}`TauCeti.Algebra.AlgebraicGroup.Dynamic.HighestWeight`. Let $`\psi` be a cocharacter
+$`t \mapsto \operatorname{diag}(t^{\psi_0}, \ldots, t^{\psi_{n-1}})` of $`T` with strictly
+decreasing exponents, such as $`t \mapsto \operatorname{diag}(1, t^{-1}, \ldots, t^{1 - n})`.
+Conjugation by $`\psi(t)` multiplies the entry $`(i, j)` of a matrix by $`t^{\psi_i - \psi_j}`, a
+positive power of $`t` when $`i < j`, so $`U^+` lies in the dynamic unipotent subgroup of $`\psi`
+({name}`TauCeti.UpperUnitriangular.coordinateMap_eq_zero_of_mem_unipotentDefiningHopfIdeal`). That
+subgroup fixes the vectors of each weight $`x` of $`V` whose pairing with $`\psi` is the greatest
+among the weights of $`V`
+({forward}`TauCeti.GeneralLinear.lTensor_upperUnitriangular_coact_eq_tmul_one_of_forall_pairing_le`),
+and such a weight exists in a subrepresentation with finitely many weights. For
+$`\psi : t \mapsto \operatorname{diag}(1, t^{-1}, \ldots, t^{1 - n})` the pairing of
+$`x = (x_0, \ldots, x_{n-1})` with $`\psi` is $`-(0 x_0 + 1 x_1 + \cdots + (n - 1) x_{n-1})`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, §§1.19, 2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 22.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §31.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, §§1.19, 2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 22.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §31.2.
 -/
 
 public section
@@ -62,12 +66,13 @@ namespace GeneralLinear
 variable (R : Type u) [CommRing R] {n : ℕ} {V : Type*} [AddCommMonoid V] [Module R V]
   [Comodule R (coordinateHopfAlgebra R n) V]
 
-/-- **The upper unitriangular group fixes the vectors of highest weight.** Let `ψ` be a
-cocharacter `t ↦ diag(t ^ ψ₀, …, t ^ ψₙ₋₁)` of the diagonal torus of `GLₙ` with
-`ψ₀ > ⋯ > ψₙ₋₁`, and let `x` be a character of the diagonal torus whose pairing with `ψ` is the
-greatest among the characters with a nonzero weight space in the representation `V`. Then every
-vector `v` of weight `x` is fixed by the upper unitriangular group: its coaction `∑ v₀ ⊗ v₁`
-restricts to `v ⊗ 1` on that group. -/
+/-- *The upper unitriangular group fixes the vectors of highest weight.* Let {lean}`ψ` be a
+cocharacter $`t \mapsto \operatorname{diag}(t^{\psi_0}, \ldots, t^{\psi_{n-1}})` of the diagonal
+torus of $`\operatorname{GL}_n` with $`\psi_0 > \cdots > \psi_{n-1}`, and let {lean}`x` be a
+character of the diagonal torus whose pairing with {lean}`ψ` is the greatest among the characters
+with a nonzero weight space in the representation {lean}`V`. Then every vector {lean}`v` of weight
+{lean}`x` is fixed by the upper unitriangular group: its coaction $`\sum v_0 \otimes v_1` restricts
+to $`v \otimes 1` on that group. -/
 theorem lTensor_upperUnitriangular_coact_eq_tmul_one_of_forall_pairing_le
     {ψ : Multiplicative (ULift.{u} (Fin n) →₀ ℤ) →* Multiplicative ℤ}
     (hψ : StrictAnti fun a : Fin n ↦ SplitTorus.cocharEquiv ψ (ULift.up a))
@@ -86,11 +91,12 @@ theorem lTensor_upperUnitriangular_coact_eq_tmul_one_of_forall_pairing_le
     hv hx
   rwa [LinearMap.coe_ofClass, BialgHom.coe_toCoalgHom, map_one] at h
 
-/-- **Every nonzero representation of `GLₙ` has a highest weight vector.** Let `V` be a nonzero
-representation of `GLₙ` over a field, or over a commutative ring over which the coordinate Hopf
-algebra is a projective module. Then `V` has a nonzero vector `v` of some weight `x` for the
-diagonal torus that is fixed by the upper unitriangular group: its coaction `∑ v₀ ⊗ v₁` restricts
-to `v ⊗ 1` on that group. The representation may be infinite-dimensional. -/
+/-- *Every nonzero representation of $`\operatorname{GL}_n` has a highest weight vector.* Let
+{lean}`V` be a nonzero representation of $`\operatorname{GL}_n` over a field, or over a commutative
+ring over which the coordinate Hopf algebra is a projective module. Then {lean}`V` has a nonzero
+vector $`v` of some weight $`x` for the diagonal torus that is fixed by the upper unitriangular
+group: its coaction $`\sum v_0 \otimes v_1` restricts to $`v \otimes 1` on that group. The
+representation may be infinite-dimensional. -/
 theorem exists_mem_weightSpace_diagonalTorus_lTensor_coact_eq_tmul_one
     [Module.Projective R (coordinateHopfAlgebra R n)] [Nontrivial V] :
     ∃ x, ∃ v ∈ weightSpace V (diagonalTorusCoordinateMap (R := R) (N := n)).hom.toCoalgHom x,

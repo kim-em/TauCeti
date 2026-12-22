@@ -8,27 +8,35 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.FiniteType
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Takeuchi.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representing normal fppf quotients by coinvariants
 
-Let `G` be an affine group of finite type over a field, and let `N` be a normal closed
-subgroup. The fppf quotient `G/N` is represented by the affine group whose coordinate Hopf
-algebra consists of the `N`-coinvariant functions on `G`. Neither `G` nor `N` needs to be
+Let $`G` be an affine group of finite type over a field, and let $`N` be a normal closed
+subgroup. The fppf quotient $`G/N` is represented by the affine group whose coordinate Hopf
+algebra consists of the $`N`-coinvariant functions on $`G`. Neither $`G` nor $`N` needs to be
 reduced, and the field need not be perfect.
 
-The isomorphism `coinvariantsFppfQuotientIso` identifies the sheaf quotient projection
-with the morphism induced by the inclusion of coinvariants.
+The isomorphism
+{forward (full := TauCeti.CommHopfAlgCat.coinvariantsFppfQuotientIso)}`coinvariantsFppfQuotientIso`
+identifies the sheaf quotient projection with the morphism induced by the inclusion of coinvariants.
 
-This combines `faithfullyFlat_coinvariantsι`, `finitePresentation_coinvariantsι`,
-`kernelHopfIdeal_coinvariantsι`, and the fppf first isomorphism theorem `kernelFppfQuotientIso`.
+This combines
+{name (full := TauCeti.CommHopfAlgCat.faithfullyFlat_coinvariantsι)}`faithfullyFlat_coinvariantsι`,
+{name (full := TauCeti.CommHopfAlgCat.finitePresentation_coinvariantsι)}`finitePresentation_coinvariantsι`,
+{name (full := TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι)}`kernelHopfIdeal_coinvariantsι`,
+and the fppf first isomorphism theorem
+{name (full := TauCeti.CommHopfAlgCat.kernelFppfQuotientIso)}`kernelFppfQuotientIso`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
-* J. S. Milne, *Algebraic Groups* (2017), §5.c.
-* M. Takeuchi, *A correspondence between Hopf ideals and sub-Hopf algebras*, Manuscripta Math.
-  **7** (1972), 251–270, Theorem 4.3.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c.
+* M. Takeuchi, _A correspondence between Hopf ideals and sub-Hopf algebras_, Manuscripta Math.
+  *7* (1972), 251–270, Theorem 4.3.
 -/
 
 public section

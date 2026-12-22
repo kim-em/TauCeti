@@ -9,45 +9,51 @@ public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Presheaf
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.RingHom.FinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fppf first isomorphism theorem for affine groups
 
-Let `f : H ⟶ K` be a morphism of commutative Hopf algebras over `R`. Contravariantly it
-represents a homomorphism `Spec K ⟶ Spec H` of affine groups whose scheme-theoretic kernel is cut
-out by `kernelHopfIdeal f`. The pointwise comparison `K(A) / ker(f)(A) ⟶ H(A)` is injective for
-every value algebra `A`, but it is surjective only when `f` is surjective on `A`-points.
+Let $`f : H \longrightarrow K` be a morphism of commutative Hopf algebras over $`R`. Contravariantly
+it represents a homomorphism $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H` of
+affine groups whose scheme-theoretic kernel is cut out by $`\operatorname{kernelHopfIdeal}(f)`. The
+pointwise comparison $`K(A) / \ker(f)(A) \longrightarrow H(A)` is injective for every value algebra
+$`A`, but it is surjective only when $`f` is surjective on $`A`-points.
 
-This file sheafifies that comparison. If the coordinate map `f` is faithfully flat and of finite
-presentation, every `A`-point `y` of `Spec H` lifts to a point of `Spec K` after the fppf cover
-`A ⟶ A ⊗[H] K`, so the comparison is locally surjective as well as injective. Its
-sheafification is therefore an isomorphism
+This file sheafifies that comparison. If the coordinate map $`f` is faithfully flat and of finite
+presentation, every $`A`-point $`y` of $`\operatorname{Spec} H` lifts to a point of
+$`\operatorname{Spec} K` after the fppf cover $`A \longrightarrow A \otimes_{H} K`, so the
+comparison is locally surjective as well as injective. Its sheafification is therefore an
+isomorphism
 
-```text
+```
 Spec K / ker(f) ≅ Spec H
 ```
 
 of group objects in fppf sheaves. In other words, a faithfully flat finitely presented
 homomorphism of affine groups exhibits its target as the fppf quotient of its source by its
 kernel, and that quotient is representable. Under this isomorphism the quotient projection is the
-morphism of fppf points induced by `f`.
+morphism of fppf points induced by $`f`.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.kernelFppfQuotientHom`: the comparison from the fppf quotient by the
-  kernel to the fppf points of the target.
-* `TauCeti.CommHopfAlgCat.fppfQuotientProjection_comp_kernelFppfQuotientHom`: the comparison
-  carries the quotient projection to the morphism `pointsFppfGroupObjectMap f` induced by `f`.
-* `TauCeti.CommHopfAlgCat.isIso_kernelFppfQuotientHom_of_exists_lift`: the comparison is an
-  isomorphism when points of `Spec H` lift to `Spec K` fppf-locally.
-* `TauCeti.CommHopfAlgCat.isIso_kernelFppfQuotientHom`: in particular, it is an isomorphism when
-  `f` is faithfully flat and of finite presentation.
-* `TauCeti.CommHopfAlgCat.kernelFppfQuotientIso`: **the fppf first isomorphism theorem**.
+* {forward}`TauCeti.CommHopfAlgCat.kernelFppfQuotientHom`: the comparison from the fppf quotient by
+  the kernel to the fppf points of the target.
+* {forward}`TauCeti.CommHopfAlgCat.fppfQuotientProjection_comp_kernelFppfQuotientHom`: the
+  comparison carries the quotient projection to the morphism
+  $`\operatorname{pointsFppfGroupObjectMap}(f)` induced by $`f`.
+* {forward}`TauCeti.CommHopfAlgCat.isIso_kernelFppfQuotientHom_of_exists_lift`: the comparison is an
+  isomorphism when points of $`\operatorname{Spec} H` lift to $`\operatorname{Spec} K` fppf-locally.
+* {forward}`TauCeti.CommHopfAlgCat.isIso_kernelFppfQuotientHom`: in particular, it is an isomorphism
+  when $`f` is faithfully flat and of finite presentation.
+* {forward}`TauCeti.CommHopfAlgCat.kernelFppfQuotientIso`: *the fppf first isomorphism theorem*.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 14--15.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 14--15.
 -/
 
 public section
@@ -61,8 +67,9 @@ universe u
 variable {R : Type u} [CommRing R]
 variable {H K : _root_.CommHopfAlgCat.{u} R}
 
-/-- The universe-lifted pointwise kernel-quotient comparison `K(A) / ker(f)(A) ⟶ H(A)`, as a
-natural transformation of group-valued presheaves on the affine fppf site. -/
+/-- The universe-lifted pointwise kernel-quotient comparison
+$`K(A) / \ker(f)(A) \longrightarrow H(A)`, as a natural transformation of group-valued presheaves on
+the affine fppf site. -/
 private noncomputable abbrev kernelPointwiseQuotientPresheafNatTrans (f : H ⟶ K) :
     pointwiseQuotientPresheaf K (kernelHopfIdeal f) (isNormal_kernelHopfIdeal f) ⋙
         GrpCat.uliftFunctor.{u + 1, u} ⟶
@@ -72,15 +79,16 @@ private noncomputable abbrev kernelPointwiseQuotientPresheafNatTrans (f : H ⟶ 
     GrpCat.uliftFunctor.{u + 1, u}
 
 /-- The pointwise kernel-quotient comparison as a morphism of group objects in type-valued
-presheaves, with source presented as `pointwiseQuotientPresheafGrp`. -/
+presheaves, with source presented as {name}`pointwiseQuotientPresheafGrp`. -/
 private noncomputable def kernelPointwiseQuotientPresheafGrpHom (f : H ⟶ K) :
     pointwiseQuotientPresheafGrp K (kernelHopfIdeal f) (isNormal_kernelHopfIdeal f) ⟶
       pointsPresheafGrp H :=
   eqToHom (pointwiseQuotientPresheafGrp_def K _ _) ≫
     groupFunctorGrpMap (kernelPointwiseQuotientPresheafNatTrans f)
 
-/-- The comparison from the fppf quotient of `Spec K` by the kernel of `f` to the fppf points of
-`Spec H`, obtained by sheafifying the pointwise kernel-quotient comparison. -/
+/-- The comparison from the fppf quotient of $`\operatorname{Spec} K` by the kernel of {lean}`f` to
+the fppf points of $`\operatorname{Spec} H`, obtained by sheafifying the pointwise kernel-quotient
+comparison. -/
 noncomputable def kernelFppfQuotientHom (f : H ⟶ K) :
     fppfQuotientSheaf K (kernelHopfIdeal f) (isNormal_kernelHopfIdeal f) ⟶
       pointsFppfGroupObject H := by
@@ -111,8 +119,9 @@ private theorem pointwiseQuotientPresheafGrpProjection_comp_kernelPointwiseQuoti
   -- componentwise, where it is composition of functions.
   rfl
 
-/-- The fppf kernel-quotient comparison carries the quotient projection `Spec K ⟶ Spec K / ker f`
-to the morphism of fppf points induced by `f`. -/
+/-- The fppf kernel-quotient comparison carries the quotient projection
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} K / \ker f` to the morphism of fppf
+points induced by {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem fppfQuotientProjection_comp_kernelFppfQuotientHom (f : H ⟶ K) :
     fppfQuotientProjection K (kernelHopfIdeal f) (isNormal_kernelHopfIdeal f) ≫
@@ -127,13 +136,16 @@ theorem fppfQuotientProjection_comp_kernelFppfQuotientHom (f : H ⟶ K) :
   exact congrArg F.mapGrp.map
     (pointwiseQuotientPresheafGrpProjection_comp_kernelPointwiseQuotientPresheafGrpHom f)
 
-/-- If every point of `Spec H` lifts to a point of `Spec K` after a faithfully flat, finitely
-presented extension of its value algebra, the comparison from the fppf quotient of `Spec K` by the
-kernel of `f` to the fppf points of `Spec H` is an isomorphism of group objects in fppf sheaves.
+/-- If every point of $`\operatorname{Spec} H` lifts to a point of $`\operatorname{Spec} K` after a
+faithfully flat, finitely presented extension of its value algebra, the comparison from the fppf
+quotient of $`\operatorname{Spec} K` by the kernel of {lean}`f` to the fppf points of
+$`\operatorname{Spec} H` is an isomorphism of group objects in fppf sheaves.
 
-The hypothesis says that the homomorphism `Spec K ⟶ Spec H` is fppf-locally surjective on points;
-it holds when `f` is faithfully flat and of finite presentation (`isIso_kernelFppfQuotientHom`),
-but also, for example, when points lift only Zariski-locally. -/
+The hypothesis says that the homomorphism
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H` is fppf-locally surjective on points;
+it holds when {lean}`f` is faithfully flat and of finite presentation
+({forward}`isIso_kernelFppfQuotientHom`), but also, for example, when points lift only
+Zariski-locally. -/
 theorem isIso_kernelFppfQuotientHom_of_exists_lift (f : H ⟶ K)
     (hlift : ∀ (A : CommAlgCat.{u} R) (y : H →ₐ[R] A), ∃ (B : CommAlgCat.{u} R) (φ : A ⟶ B)
       (z : K →ₐ[R] B), φ.hom.toRingHom.FaithfullyFlat ∧ φ.hom.toRingHom.FinitePresentation ∧
@@ -188,9 +200,9 @@ theorem isIso_kernelFppfQuotientHom_of_exists_lift (f : H ⟶ K)
       F.mapGrp.map (kernelPointwiseQuotientPresheafGrpHom f)) := inferInstance
   exact this
 
-/-- If `f` is faithfully flat and of finite presentation, the comparison from the fppf quotient
-of `Spec K` by the kernel of `f` to the fppf points of `Spec H` is an isomorphism of group objects
-in fppf sheaves. -/
+/-- If {lean}`f` is faithfully flat and of finite presentation, the comparison from the fppf
+quotient of $`\operatorname{Spec} K` by the kernel of {lean}`f` to the fppf points of
+$`\operatorname{Spec} H` is an isomorphism of group objects in fppf sheaves. -/
 theorem isIso_kernelFppfQuotientHom (f : H ⟶ K)
     (hflat : f.hom.toAlgHom.toRingHom.FaithfullyFlat)
     (hfp : f.hom.toAlgHom.toRingHom.FinitePresentation) :
@@ -198,9 +210,11 @@ theorem isIso_kernelFppfQuotientHom (f : H ⟶ K)
   isIso_kernelFppfQuotientHom_of_exists_lift f fun _ ↦
     f.hom.toAlgHom.exists_faithfullyFlat_lift hflat hfp
 
-/-- **The fppf first isomorphism theorem for affine groups.** If `f : H ⟶ K` is faithfully flat
-and of finite presentation, then the fppf quotient of `Spec K` by the kernel of the represented
-homomorphism `Spec K ⟶ Spec H` is represented by `Spec H`. -/
+/-- *The fppf first isomorphism theorem for affine groups.* If $`f : H \longrightarrow K` is
+faithfully flat and of finite presentation, then the fppf quotient of $`\operatorname{Spec} K` by
+the kernel of the represented homomorphism
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H` is represented by
+$`\operatorname{Spec} H`. -/
 noncomputable def kernelFppfQuotientIso (f : H ⟶ K)
     (hflat : f.hom.toAlgHom.toRingHom.FaithfullyFlat)
     (hfp : f.hom.toAlgHom.toRingHom.FinitePresentation) :

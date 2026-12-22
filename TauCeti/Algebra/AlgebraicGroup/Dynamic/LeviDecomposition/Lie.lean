@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.LeviDecomposition.Differential
 public import TauCeti.Algebra.Lie.SemiDirect.Basic
 
+set_option doc.verso true
+
 /-!
 # The Lie algebra of a dynamic parabolic as a semidirect sum
 
@@ -22,13 +24,13 @@ Levi tangent subalgebra. Their membership lemmas identify these descriptions wit
 on the respective defining Hopf ideals. All constructions work over arbitrary commutative
 base rings and coefficient algebras, including nonreduced ones.
 
-This combines the differential and tangent decompositions in `Dynamic.LeviDecomposition`
-with the internal semidirect-sum recognition theorem `LieIdeal.semiDirectSumEquiv`.
+This combines the differential and tangent decompositions in the module Dynamic.LeviDecomposition
+with the internal semidirect-sum recognition theorem {name}`LieIdeal.semiDirectSumEquiv`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 13.
 -/
 
 public section
@@ -49,7 +51,7 @@ noncomputable def unipotentLieIdeal (l : H →ₐc[R] LaurentPolynomial R) :
   (parabolicLimitLieHom (B := B) l).ker
 
 /-- Membership in the unipotent Lie ideal is membership of the ambient tangent vector in
-`Lie U(λ)`. -/
+$`\operatorname{Lie} U(\lambda)`. -/
 @[simp]
 theorem mem_unipotentLieIdeal (l : H →ₐc[R] LaurentPolynomial R)
     (d : (parabolicDefiningHopfIdeal l).lieSubalgebra (B := B)) :
@@ -63,14 +65,15 @@ noncomputable def leviLieSubalgebra (l : H →ₐc[R] LaurentPolynomial R) :
     ((parabolicDefiningHopfIdeal l).lieSubalgebra (B := B)).incl
 
 /-- Membership in the Levi Lie subalgebra is membership of the ambient tangent vector in
-`Lie Z(λ)`. -/
+$`\operatorname{Lie} Z(\lambda)`. -/
 @[simp]
 theorem mem_leviLieSubalgebra (l : H →ₐc[R] LaurentPolynomial R)
     (d : (parabolicDefiningHopfIdeal l).lieSubalgebra (B := B)) :
     d ∈ leviLieSubalgebra l ↔ d.val ∈ (leviDefiningHopfIdeal l).lieSubalgebra := by
   rfl
 
-/-- The unipotent ideal and Levi subalgebra are complementary as submodules of `Lie P(λ)`. -/
+/-- The unipotent ideal and Levi subalgebra are complementary as submodules of
+$`\operatorname{Lie} P(\lambda)`. -/
 theorem isCompl_unipotentLieIdeal_leviLieSubalgebra
     (l : H →ₐc[R] LaurentPolynomial R) :
     IsCompl (unipotentLieIdeal (B := B) l).toSubmodule

@@ -9,49 +9,54 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Unipotent.Representability
 import TauCeti.Algebra.Bialgebra.MonoidAlgebra.Equiv
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynamic subgroups and the weight filtration of a representation
 
-Let `l : 𝔾ₘ → G` be a cocharacter of an affine group `G = Spec H` and `V` a representation of
-`G`, a right `H`-comodule with coaction `v ↦ ∑ v₀ ⊗ v₁`. Restricting along `l` grades `V` by the
-weight spaces `V_n`, on which `l(t)` acts by `tⁿ`; write `pₙ` for the projection onto `V_n`.
+Let $`l : \mathbb{G}_m \to G` be a cocharacter of an affine group $`G = \operatorname{Spec} H` and
+$`V` a representation of $`G`, a right $`H`-comodule with coaction
+$`v \mapsto \sum v_0 \otimes v_1`. Restricting along $`l` grades $`V` by the weight spaces $`V_n`,
+on which $`l(t)` acts by $`t^n`; write $`p_n` for the projection onto $`V_n`.
 
-For a point `g` of `G` and a vector `v` of weight `n`, the conjugate `l(t) g l(t)⁻¹` sends `v` to
-`∑ₘ t^(m - n) pₘ(g v)`. Reading off the coefficient of `tʲ` for the universal point gives the
-identity `∑ v₀ ⊗ cⱼ(v₁) = ∑ p₍ₙ₊ⱼ₎(v₀) ⊗ v₁`, where `cⱼ(h)` is the `j`-th coefficient of the
-universal conjugation `H → H[T, T⁻¹]`, the linear map `TauCeti.Cocharacter.conjugationCoeff`
-(`BialgHom.lTensor_conjugationCoeff_coact_of_mem_weightSpace`).
+For a point $`g` of $`G` and a vector $`v` of weight $`n`, the conjugate $`l(t) g l(t)^{-1}` sends
+$`v` to $`\sum_m t^{m - n} p_m(g v)`. Reading off the coefficient of $`t^j` for the universal point
+gives the identity $`\sum v_0 \otimes c_j(v_1) = \sum p_{n+j}(v_0) \otimes v_1`, where $`c_j(h)` is
+the $`j`-th coefficient of the universal conjugation $`H \to H[T, T^{-1}]`, the linear map
+{name}`TauCeti.Cocharacter.conjugationCoeff`
+({forward}`BialgHom.lTensor_conjugationCoeff_coact_of_mem_weightSpace`).
 
-The dynamic parabolic `P(l)` is cut out by the coefficients `cⱼ` with `j < 0`, and the dynamic
-unipotent subgroup `U(l)` by these together with `c₀ - ε`. Hence:
+The dynamic parabolic $`P(l)` is cut out by the coefficients $`c_j` with $`j < 0`, and the dynamic
+unipotent subgroup $`U(l)` by these together with $`c_0 - \varepsilon`. Hence:
 
-* `P(l)` preserves the filtration of `V` by the submodules `⨁_{m ≥ n} V_m`: for `v` of weight `n`
-  and `m < n`, the weight `m` component of `g v` vanishes for `g` in `P(l)`
-  (`BialgHom.map_convolutionAction_coact_eq_zero_of_lt`).
-* `U(l)` acts trivially on the graded pieces of this filtration: for `v` of weight `n`, the
-  weight `n` component of `g v` is `v` for `g` in `U(l)`
-  (`BialgHom.map_convolutionAction_coact_eq_tmul_one`).
-* `U(l)` fixes the vectors of highest weight: if `v` has weight `n` and no weight of `V` is above
-  `n`, then `g v = v` for `g` in `U(l)`
-  (`BialgHom.lTensor_coact_eq_tmul_one_of_forall_weightSpace_eq_bot`).
+* $`P(l)` preserves the filtration of $`V` by the submodules $`\bigoplus_{m \ge n} V_m`: for $`v` of
+  weight $`n` and $`m < n`, the weight $`m` component of $`g v` vanishes for $`g` in $`P(l)`
+  ({forward}`BialgHom.map_convolutionAction_coact_eq_zero_of_lt`).
+* $`U(l)` acts trivially on the graded pieces of this filtration: for $`v` of weight $`n`, the
+  weight $`n` component of $`g v` is $`v` for $`g` in $`U(l)`
+  ({forward}`BialgHom.map_convolutionAction_coact_eq_tmul_one`).
+* $`U(l)` fixes the vectors of highest weight: if $`v` has weight $`n` and no weight of $`V` is
+  above $`n`, then $`g v = v` for $`g` in $`U(l)`
+  ({forward}`BialgHom.lTensor_coact_eq_tmul_one_of_forall_weightSpace_eq_bot`).
 
-A subgroup of `P(l)` or of `U(l)` is represented by a linear map `q` out of `H` vanishing on the
-defining ideal of `P(l)` or of `U(l)`, such as the quotient map by a larger Hopf ideal. For an
-arbitrary linear map `q`, `BialgHom.map_convolutionAction_coact_of_mem_weightSpace` is the
-identity `∑ p₍ₙ₊ⱼ₎(v₀) ⊗ q(v₁) = ∑ v₀ ⊗ q(cⱼ(v₁))`.
+A subgroup of $`P(l)` or of $`U(l)` is represented by a linear map $`q` out of $`H` vanishing on the
+defining ideal of $`P(l)` or of $`U(l)`, such as the quotient map by a larger Hopf ideal. For an
+arbitrary linear map $`q`, {forward}`BialgHom.map_convolutionAction_coact_of_mem_weightSpace` is the
+identity $`\sum p_{n+j}(v_0) \otimes q(v_1) = \sum v_0 \otimes q(c_j(v_1))`.
 
-The weight spaces are those of `TauCeti.DiagonalizableGroup.weightSpace` for `l` composed with the
-identification of the Laurent polynomials with the group algebra of `Multiplicative ℤ`, and the
-projection onto the weight space of weight `n` is the convolution action of the `n`-th coefficient
-functional pulled back along `l`.
+The weight spaces are those of {name}`TauCeti.DiagonalizableGroup.weightSpace` for $`l` composed
+with the identification of the Laurent polynomials with the group algebra of
+{lean}`Multiplicative ℤ`, and the projection onto the weight space of weight $`n` is the convolution
+action of the $`n`-th coefficient functional pulled back along $`l`.
 
-There is no hypothesis on the base ring, on `G` or on `V`.
+There is no hypothesis on the base ring, on $`G` or on $`V`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, §1.19.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, §1.19.
 -/
 
 public section
@@ -64,8 +69,8 @@ namespace BialgHom
 variable {R H V : Type*} [CommRing R] [CommRing H] [HopfAlgebra R H]
   [AddCommMonoid V] [Module R V] [Comodule R H V]
 
-/-- **The generic point of a cocharacter acts on a weight vector by a power of the parameter.**
-The point `l(T)` with values in `A[T, T⁻¹]` multiplies a vector of weight `n` by `Tⁿ`. -/
+/-- *The generic point of a cocharacter acts on a weight vector by a power of the parameter.* The
+point $`l(T)` with values in $`A[T, T^{-1}]` multiplies a vector of weight {lean}`n` by $`T^n`. -/
 theorem endOfPoint_genericPoint_tmul_of_mem_weightSpace (l : H →ₐc[R] LaurentPolynomial R)
     {A : Type*} [CommRing A] [Algebra R A] (a : LaurentPolynomial A) {n : ℤ} {v : V}
     (hv : v ∈ weightSpace V
@@ -87,9 +92,9 @@ theorem endOfPoint_genericPoint_tmul_of_mem_weightSpace (l : H →ₐc[R] Lauren
   have ha := endOfPoint_tmul_of_mem_weightSpace V (e.toBialgHom.comp l) f a hv
   rwa [hp, ht] at ha
 
-/-- **The coefficients of the action of the generic point.** For a vector `v`, the coefficient of
-`Tʲ` in `l(T) · (a Tᵏ ⊗ v)` is `a ⊗ p(v)`, with `p` the projection onto the weight space of weight
-`j - k`. -/
+/-- *The coefficients of the action of the generic point.* For a vector {lean}`v`, the coefficient
+of $`T^j` in $`l(T) \cdot (a T^k \otimes v)` is $`a \otimes p(v)`, with $`p` the projection onto the
+weight space of weight $`j - k`. -/
 theorem rTensor_coeff_endOfPoint_genericPoint_tmul (l : H →ₐc[R] LaurentPolynomial R)
     {A : Type*} [CommRing A] [Algebra R A] (a : A) (k j : ℤ) (v : V) :
     (FunLike.evalLinearMap R (ℤ →₀ A) j ∘ₗ
@@ -121,8 +126,8 @@ theorem rTensor_coeff_endOfPoint_genericPoint_tmul (l : H →ₐc[R] LaurentPoly
   | zero => simp
   | add v w _ _ hv hw => simp only [TensorProduct.tmul_add, map_add, hv, hw]
 
-/-- **The conjugate of a point by the generic point, on a weight vector.** On a vector `v` of
-weight `n`, the point `l(T) g l(T)⁻¹` acts as `l(T) g` on `T⁻ⁿ v`. -/
+/-- *The conjugate of a point by the generic point, on a weight vector.* On a vector {lean}`v` of
+weight {lean}`n`, the point $`l(T) g l(T)^{-1}` acts as $`l(T) g` on $`T^{-n} v`. -/
 theorem endOfPoint_conjugate_one_tmul_of_mem_weightSpace (l : H →ₐc[R] LaurentPolynomial R)
     {A : Type*} [CommRing A] [Algebra R A] (g : WithConv (H →ₐ[R] A)) {n : ℤ} {v : V}
     (hv : v ∈ weightSpace V
@@ -142,13 +147,14 @@ theorem endOfPoint_conjugate_one_tmul_of_mem_weightSpace (l : H →ₐc[R] Laure
   rw [conjugate_apply, Comodule.endOfPoint_convMul, Comodule.endOfPoint_convMul,
     LinearMap.comp_apply, LinearMap.comp_apply, hinv]
 
-/-- **Conjugation by a cocharacter and the weight grading.** Let `v` be a vector of weight `n`
-for the cocharacter `l`, with coaction `∑ v₀ ⊗ v₁`. For every `j`, applying the `j`-th coefficient
-of universal conjugation to the coefficients `v₁` is the same as projecting the vectors `v₀` onto
-the weight space of weight `n + j`: `∑ v₀ ⊗ cⱼ(v₁) = ∑ p₍ₙ₊ⱼ₎(v₀) ⊗ v₁`.
+/-- *Conjugation by a cocharacter and the weight grading.* Let {lean}`v` be a vector of weight
+{lean}`n` for the cocharacter {lean}`l`, with coaction $`\sum v_0 \otimes v_1`. For every {lean}`j`,
+applying the {lean}`j`-th coefficient of universal conjugation to the coefficients $`v_1` is the
+same as projecting the vectors $`v_0` onto the weight space of weight $`n + j`:
+$`\sum v_0 \otimes c_j(v_1) = \sum p_{n+j}(v_0) \otimes v_1`.
 
-On points: the coefficient of `tʲ` in `l(t) g l(t)⁻¹ · v` is the component of `g · v` of weight
-`n + j`. -/
+On points: the coefficient of $`t^j` in $`l(t) g l(t)^{-1} \cdot v` is the component of $`g \cdot v`
+of weight $`n + j`. -/
 theorem lTensor_conjugationCoeff_coact_of_mem_weightSpace (l : H →ₐc[R] LaurentPolynomial R)
     {n : ℤ} {v : V}
     (hv : v ∈ weightSpace V
@@ -199,9 +205,9 @@ theorem lTensor_conjugationCoeff_coact_of_mem_weightSpace (l : H →ₐc[R] Laur
 
 variable {N : Type*} [AddCommMonoid N] [Module R N]
 
-/-- **Conjugation by a cocharacter and the weight grading**, after a linear map `q` on the
-coefficients: for a vector `v` of weight `n` with coaction `∑ v₀ ⊗ v₁`,
-`∑ p₍ₙ₊ⱼ₎(v₀) ⊗ q(v₁) = ∑ v₀ ⊗ q(cⱼ(v₁))`. -/
+/-- *Conjugation by a cocharacter and the weight grading*, after a linear map {lean}`q` on the
+coefficients: for a vector {lean}`v` of weight {lean}`n` with coaction $`\sum v_0 \otimes v_1`,
+$`\sum p_{n+j}(v_0) \otimes q(v_1) = \sum v_0 \otimes q(c_j(v_1))`. -/
 theorem map_convolutionAction_coact_of_mem_weightSpace (l : H →ₐc[R] LaurentPolynomial R)
     (q : H →ₗ[R] N) {n : ℤ} {v : V}
     (hv : v ∈ weightSpace V
@@ -215,12 +221,12 @@ theorem map_convolutionAction_coact_of_mem_weightSpace (l : H →ₐc[R] Laurent
   rw [← LinearMap.lTensor_comp_rTensor, LinearMap.comp_apply,
     ← lTensor_conjugationCoeff_coact_of_mem_weightSpace l hv, ← LinearMap.lTensor_comp_apply]
 
-/-- **The dynamic parabolic preserves the weight filtration.** Let `v` be a vector of weight `n`
-for the cocharacter `l` and `q` a linear map vanishing on the defining ideal of the dynamic
-parabolic `P(l)`, such as the restriction of functions to a subgroup of `P(l)`. For `m < n`,
-projecting the coaction `∑ v₀ ⊗ v₁` of `v` onto the weight space of weight `m` and applying `q`
-gives zero: the points of `P(l)` map `v` into the sum of the weight spaces of weights at least
-`n`. -/
+/-- *The dynamic parabolic preserves the weight filtration.* Let {lean}`v` be a vector of weight
+{lean}`n` for the cocharacter {lean}`l` and {lean}`q` a linear map vanishing on the defining ideal
+of the dynamic parabolic $`P(l)`, such as the restriction of functions to a subgroup of $`P(l)`. For
+$`m < n`, projecting the coaction $`\sum v_0 \otimes v_1` of {lean}`v` onto the weight space of
+weight {lean}`m` and applying {lean}`q` gives zero: the points of $`P(l)` map {lean}`v` into the sum
+of the weight spaces of weights at least {lean}`n`. -/
 theorem map_convolutionAction_coact_eq_zero_of_lt (l : H →ₐc[R] LaurentPolynomial R)
     {q : H →ₗ[R] N} (hq : ∀ h ∈ parabolicDefiningHopfIdeal l, q h = 0) {m n : ℤ} (hmn : m < n)
     {v : V}
@@ -236,11 +242,12 @@ theorem map_convolutionAction_coact_eq_zero_of_lt (l : H →ₐc[R] LaurentPolyn
   have h := map_convolutionAction_coact_of_mem_weightSpace l q hv (m - n)
   rwa [add_sub_cancel, hq', LinearMap.lTensor_zero, LinearMap.zero_apply] at h
 
-/-- **The limit of a point of the dynamic unipotent subgroup acts trivially.** Let `q` be a
-linear map vanishing on the defining ideal of the dynamic unipotent subgroup `U(l)`, such as the
-restriction of functions to a subgroup of `U(l)`. Applying `q` after the constant coefficient of
-universal conjugation to the coaction `∑ v₀ ⊗ v₁` of any vector `v` gives `v ⊗ q(1)`: the limit
-of `l(t) g l(t)⁻¹` at `t = 0` is the identity for `g` in `U(l)`. -/
+/-- *The limit of a point of the dynamic unipotent subgroup acts trivially.* Let {lean}`q` be a
+linear map vanishing on the defining ideal of the dynamic unipotent subgroup $`U(l)`, such as the
+restriction of functions to a subgroup of $`U(l)`. Applying {lean}`q` after the constant coefficient
+of universal conjugation to the coaction $`\sum v_0 \otimes v_1` of any vector {lean}`v` gives
+$`v \otimes q(1)`: the limit of $`l(t) g l(t)^{-1}` at $`t = 0` is the identity for $`g` in $`U(l)`.
+-/
 theorem lTensor_comp_conjugationCoeff_zero_coact (l : H →ₐc[R] LaurentPolynomial R)
     {q : H →ₗ[R] N} (hq : ∀ h ∈ l.unipotentDefiningHopfIdeal, q h = 0) (v : V) :
     (q ∘ₗ conjugationCoeff l 0).lTensor V (Comodule.coact v) = v ⊗ₜ[R] q 1 := by
@@ -256,12 +263,13 @@ theorem lTensor_comp_conjugationCoeff_zero_coact (l : H →ₐc[R] LaurentPolyno
     Comodule.lTensor_counit_coact, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul,
     Algebra.linearMap_apply, map_one]
 
-/-- **The dynamic unipotent subgroup acts trivially on the graded pieces of the weight
-filtration.** Let `v` be a vector of weight `n` for the cocharacter `l` and `q` a linear map
-vanishing on the defining ideal of the dynamic unipotent subgroup `U(l)`, such as the restriction
-of functions to a subgroup of `U(l)`. Projecting the coaction `∑ v₀ ⊗ v₁` of `v` onto the weight
-space of weight `n` and applying `q` gives `v ⊗ q(1)`: for a point `g` of `U(l)`, the component
-of weight `n` of `g · v` is `v`. -/
+/-- *The dynamic unipotent subgroup acts trivially on the graded pieces of the weight filtration.*
+Let {lean}`v` be a vector of weight {lean}`n` for the cocharacter {lean}`l` and {lean}`q` a linear
+map vanishing on the defining ideal of the dynamic unipotent subgroup $`U(l)`, such as the
+restriction of functions to a subgroup of $`U(l)`. Projecting the coaction $`\sum v_0 \otimes v_1`
+of {lean}`v` onto the weight space of weight {lean}`n` and applying {lean}`q` gives
+$`v \otimes q(1)`: for a point $`g` of $`U(l)`, the component of weight {lean}`n` of $`g \cdot v` is
+{lean}`v`. -/
 theorem map_convolutionAction_coact_eq_tmul_one (l : H →ₐc[R] LaurentPolynomial R)
     {q : H →ₗ[R] N} (hq : ∀ h ∈ l.unipotentDefiningHopfIdeal, q h = 0) {n : ℤ} {v : V}
     (hv : v ∈ weightSpace V
@@ -274,11 +282,12 @@ theorem map_convolutionAction_coact_eq_tmul_one (l : H →ₐc[R] LaurentPolynom
   have h := map_convolutionAction_coact_of_mem_weightSpace l q hv 0
   rwa [add_zero, lTensor_comp_conjugationCoeff_zero_coact l hq] at h
 
-/-- **The dynamic unipotent subgroup fixes the vectors of highest weight.** Let `v` be a vector of
-weight `n` for the cocharacter `l`, where the weight spaces of all weights above `n` are zero, and
-let `q` be a linear map vanishing on the defining ideal of the dynamic unipotent subgroup `U(l)`,
-such as the restriction of functions to a subgroup of `U(l)`. Applying `q` to the coaction
-`∑ v₀ ⊗ v₁` of `v` gives `v ⊗ q(1)`: the points of `U(l)` fix `v`. -/
+/-- *The dynamic unipotent subgroup fixes the vectors of highest weight.* Let {lean}`v` be a vector
+of weight {lean}`n` for the cocharacter {lean}`l`, where the weight spaces of all weights above
+{lean}`n` are zero, and let {lean}`q` be a linear map vanishing on the defining ideal of the dynamic
+unipotent subgroup $`U(l)`, such as the restriction of functions to a subgroup of $`U(l)`. Applying
+{lean}`q` to the coaction $`\sum v_0 \otimes v_1` of {lean}`v` gives $`v \otimes q(1)`: the points
+of $`U(l)` fix {lean}`v`. -/
 theorem lTensor_coact_eq_tmul_one_of_forall_weightSpace_eq_bot
     (l : H →ₐc[R] LaurentPolynomial R) {q : H →ₗ[R] N}
     (hq : ∀ h ∈ l.unipotentDefiningHopfIdeal, q h = 0) {n : ℤ} {v : V}

@@ -13,26 +13,31 @@ public import TauCeti.Algebra.AlgebraicGroup.Product
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of finite-type commutative Hopf algebras
 
-This file packages the tensor product of two finite-type commutative Hopf algebras as another
-object of `FiniteTypeCommHopfAlgCat`. On affine group schemes this is the coordinate algebra
-of the direct product. The Hopf-algebra structure is Mathlib's tensor-product Hopf algebra;
-the finite-type input is Mathlib's stability of finite type under base change, followed by
-transitivity of finite type along `R → H₁ → H₁ ⊗[R] H₂`.
+This file packages the tensor product of two finite-type commutative Hopf algebras as another object
+of {forward_lean (ns := TauCeti.FiniteTypeCommHopfAlgCat)}`FiniteTypeCommHopfAlgCat`. On affine
+group schemes this is the coordinate algebra of the direct product. The Hopf-algebra structure is
+Mathlib's tensor-product Hopf algebra; the finite-type input is Mathlib's stability of finite type
+under base change, followed by transitivity of finite type along
+$`R \to H_1 \to H_1 \otimes_{R} H_2`.
 
-The coordinate inclusions `H₁ → H₁ ⊗[R] H₂` and `H₂ → H₁ ⊗[R] H₂` are also bundled as
-morphisms in `FiniteTypeCommHopfAlgCat`. The points of the finite-type product are identified
-with pairs of points by the existing product-points equivalence from
-`TauCeti.Algebra.AlgebraicGroup.Product`.
+The coordinate inclusions $`H_1 \to H_1 \otimes_{R} H_2` and $`H_2 \to H_1 \otimes_{R} H_2` are also
+bundled as morphisms in
+{forward_lean (ns := TauCeti.FiniteTypeCommHopfAlgCat)}`FiniteTypeCommHopfAlgCat`. The points of the
+finite-type product are identified with pairs of points by the existing product-points equivalence
+from {module}`TauCeti.Algebra.AlgebraicGroup.Product`.
 
-The coordinate inclusions are injective over any commutative base ring, since the counit
-projections retract them. Over a field,
-`HopfIdeal.eq_augmentation_of_comap_includeLeft_of_comap_includeRight` shows that a closed
-subgroup of a product is trivial when both projection images are trivial, by identifying its
-Hopf ideal with the augmentation ideal.
+The coordinate inclusions are injective over any commutative base ring, since the counit projections
+retract them. Over a field,
+{forward (full := TauCeti.HopfIdeal.eq_augmentation_of_comap_includeLeft_of_comap_includeRight)}`HopfIdeal.eq_augmentation_of_comap_includeLeft_of_comap_includeRight`
+shows that a closed subgroup of a product is trivial when both projection images are trivial, by
+identifying its Hopf ideal with the augmentation ideal.
 
 Affine group schemes of finite type remain finite type under products.
 
@@ -69,15 +74,15 @@ noncomputable abbrev tensorProduct (H K : FiniteTypeCommHopfAlgCat.{u, v} R) :
 
 /-- Tensor products preserve isomorphisms of finite-type commutative Hopf algebras: the
 isomorphism and its inverse are the tensor products of the maps of the two factors. This is the
-lift of `CommHopfAlgCat.tensorProductCongr` to the full subcategory. -/
+lift of {name}`CommHopfAlgCat.tensorProductCongr` to the full subcategory. -/
 noncomputable def tensorProductCongr
     {H H' K K' : FiniteTypeCommHopfAlgCat.{u, v} R} (e : H ≅ H') (f : K ≅ K') :
     tensorProduct H K ≅ tensorProduct H' K' :=
   ObjectProperty.isoMk _ <| _root_.CommHopfAlgCat.tensorProductCongr
     ((finiteTypeCommHopfAlgProperty R).ι.mapIso e) ((finiteTypeCommHopfAlgProperty R).ι.mapIso f)
 
-/-- Forgetting the finite-type condition sends `tensorProductCongr e f` to the tensor product
-`CommHopfAlgCat.tensorProductCongr` of the underlying isomorphisms. -/
+/-- Forgetting the finite-type condition sends {lean}`tensorProductCongr e f` to the tensor product
+{name}`CommHopfAlgCat.tensorProductCongr` of the underlying isomorphisms. -/
 @[simp]
 theorem ι_mapIso_tensorProductCongr
     {H H' K K' : FiniteTypeCommHopfAlgCat.{u, v} R} (e : H ≅ H') (f : K ≅ K') :
@@ -86,8 +91,8 @@ theorem ι_mapIso_tensorProductCongr
         ((finiteTypeCommHopfAlgProperty R).ι.mapIso f) :=
   (rfl)
 
-/-- The bialgebra map underlying `tensorProductCongr e f` is the tensor product of the bialgebra
-maps underlying `e` and `f`. -/
+/-- The bialgebra map underlying {lean}`tensorProductCongr e f` is the tensor product of the
+bialgebra maps underlying {lean}`e` and {lean}`f`. -/
 @[simp]
 theorem toBialgHom_tensorProductCongr_hom
     {H H' K K' : FiniteTypeCommHopfAlgCat.{u, v} R} (e : H ≅ H') (f : K ≅ K') :
@@ -95,8 +100,8 @@ theorem toBialgHom_tensorProductCongr_hom
       Bialgebra.TensorProduct.map (toBialgHom e.hom) (toBialgHom f.hom) :=
   _root_.CommHopfAlgCat.tensorProductCongr_hom_hom _ _
 
-/-- The bialgebra map underlying the inverse of `tensorProductCongr e f` is the tensor product of
-the bialgebra maps underlying the inverses of `e` and `f`. -/
+/-- The bialgebra map underlying the inverse of {lean}`tensorProductCongr e f` is the tensor product
+of the bialgebra maps underlying the inverses of {lean}`e` and {lean}`f`. -/
 @[simp]
 theorem toBialgHom_tensorProductCongr_inv
     {H H' K K' : FiniteTypeCommHopfAlgCat.{u, v} R} (e : H ≅ H') (f : K ≅ K') :
@@ -132,27 +137,27 @@ theorem tensorProductCongr_trans
     simp only [Functor.mapIso_trans, ι_mapIso_tensorProductCongr,
       _root_.CommHopfAlgCat.tensorProductCongr_trans]
 
-/-- The left coordinate inclusion `H → H ⊗[R] K`, bundled in the finite-type commutative
+/-- The left coordinate inclusion $`H \to H \otimes_{R} K`, bundled in the finite-type commutative
 Hopf-algebra category. On points this is the first projection from product points. -/
 noncomputable abbrev includeLeft (H K : FiniteTypeCommHopfAlgCat.{u, v} R) :
     H ⟶ tensorProduct H K :=
   letI : Algebra.FiniteType R (H ⊗[R] K) := tensorProduct_finiteType (R := R) H K
   ofHom (Bialgebra.TensorProduct.includeLeft (R := R) (H₁ := H) (H₂ := K))
 
-/-- The right coordinate inclusion `K → H ⊗[R] K`, bundled in the finite-type commutative
+/-- The right coordinate inclusion $`K \to H \otimes_{R} K`, bundled in the finite-type commutative
 Hopf-algebra category. On points this is the second projection from product points. -/
 noncomputable abbrev includeRight (H K : FiniteTypeCommHopfAlgCat.{u, v} R) :
     K ⟶ tensorProduct H K :=
   letI : Algebra.FiniteType R (H ⊗[R] K) := tensorProduct_finiteType (R := R) H K
   ofHom (Bialgebra.TensorProduct.includeRight (R := R) (H₁ := H) (H₂ := K))
 
-/-- The left coordinate inclusion sends `h` to `h ⊗ 1`. -/
+/-- The left coordinate inclusion sends {lean}`h` to $`h \otimes 1`. -/
 @[simp]
 theorem includeLeft_apply (H K : FiniteTypeCommHopfAlgCat.{u, v} R) (h : H) :
     toBialgHom (includeLeft H K) h = h ⊗ₜ[R] (1 : K) :=
   Bialgebra.TensorProduct.includeLeft_apply h
 
-/-- The right coordinate inclusion sends `k` to `1 ⊗ k`. -/
+/-- The right coordinate inclusion sends {lean}`k` to $`1 \otimes k`. -/
 @[simp]
 theorem includeRight_apply (H K : FiniteTypeCommHopfAlgCat.{u, v} R) (k : K) :
     toBialgHom (includeRight H K) k = (1 : H) ⊗ₜ[R] k :=
@@ -226,7 +231,7 @@ noncomputable def pointsMulEquiv (H K : FiniteTypeCommHopfAlgCat.{u, v} R) :
       HopfAlgebra.points (R := R) (H := H) A × HopfAlgebra.points (R := R) (H := K) A :=
   AffineGroup.Product.pointsMulEquiv (R := R) (H₁ := H) (H₂ := K) (A := A)
 
-/-- The first component of `pointsMulEquiv` is induced by the left coordinate inclusion. -/
+/-- The first component of {name}`pointsMulEquiv` is induced by the left coordinate inclusion. -/
 @[simp]
 theorem pointsMulEquiv_fst
     (H K : FiniteTypeCommHopfAlgCat.{u, v} R)
@@ -239,7 +244,7 @@ theorem pointsMulEquiv_fst
     BialgHom.mapDomain_apply_apply]
   exact (pointsFunctor_map_app_apply_apply (R := R) (φ := (includeLeft H K).op) A f h).symm
 
-/-- The second component of `pointsMulEquiv` is induced by the right coordinate inclusion. -/
+/-- The second component of {name}`pointsMulEquiv` is induced by the right coordinate inclusion. -/
 @[simp]
 theorem pointsMulEquiv_snd
     (H K : FiniteTypeCommHopfAlgCat.{u, v} R)
@@ -252,7 +257,7 @@ theorem pointsMulEquiv_snd
     BialgHom.mapDomain_apply_apply]
   exact (pointsFunctor_map_app_apply_apply (R := R) (φ := (includeRight H K).op) A f k).symm
 
-/-- The inverse of `pointsMulEquiv` is Mathlib's tensor-product product map. -/
+/-- The inverse of {name}`pointsMulEquiv` is Mathlib's tensor-product product map. -/
 @[simp]
 theorem pointsMulEquiv_symm_apply (H K : FiniteTypeCommHopfAlgCat.{u, v} R)
     (p : HopfAlgebra.points (R := R) (H := H) A × HopfAlgebra.points (R := R) (H := K) A) :
@@ -263,8 +268,8 @@ theorem pointsMulEquiv_symm_apply (H K : FiniteTypeCommHopfAlgCat.{u, v} R)
 variable {B : CommAlgCat.{w} R}
 
 /-- The product-points equivalence is natural in the value algebra: post-composing a point of
-the product by `φ`, then splitting it into its two factor points, agrees with splitting first
-and then post-composing each factor point by `φ`. -/
+the product by {lean}`φ`, then splitting it into its two factor points, agrees with splitting first
+and then post-composing each factor point by {lean}`φ`. -/
 theorem pointsMulEquiv_mapValue (H K : FiniteTypeCommHopfAlgCat.{u, v} R) (φ : A →ₐ[R] B)
     (f : HopfAlgebra.points (R := R) (H := tensorProduct H K) A) :
     pointsMulEquiv B H K (AlgHom.mapValue (H := tensorProduct H K) φ f) =
@@ -272,23 +277,24 @@ theorem pointsMulEquiv_mapValue (H K : FiniteTypeCommHopfAlgCat.{u, v} R) (φ : 
         AlgHom.mapValue (H := K) φ (pointsMulEquiv A H K f).2) :=
   AffineGroup.Product.pointsMulEquiv_mapValue (R := R) (H₁ := H) (H₂ := K) φ f
 
-/-- First-component form of `pointsMulEquiv_mapValue`. -/
+/-- First-component form of {name}`pointsMulEquiv_mapValue`. -/
 theorem pointsMulEquiv_mapValue_fst (H K : FiniteTypeCommHopfAlgCat.{u, v} R) (φ : A →ₐ[R] B)
     (f : HopfAlgebra.points (R := R) (H := tensorProduct H K) A) :
     (pointsMulEquiv B H K (AlgHom.mapValue (H := tensorProduct H K) φ f)).1 =
       AlgHom.mapValue (H := H) φ (pointsMulEquiv A H K f).1 :=
   AffineGroup.Product.pointsMulEquiv_mapValue_fst (R := R) (H₁ := H) (H₂ := K) φ f
 
-/-- Second-component form of `pointsMulEquiv_mapValue`. -/
+/-- Second-component form of {name}`pointsMulEquiv_mapValue`. -/
 theorem pointsMulEquiv_mapValue_snd (H K : FiniteTypeCommHopfAlgCat.{u, v} R) (φ : A →ₐ[R] B)
     (f : HopfAlgebra.points (R := R) (H := tensorProduct H K) A) :
     (pointsMulEquiv B H K (AlgHom.mapValue (H := tensorProduct H K) φ f)).2 =
       AlgHom.mapValue (H := K) φ (pointsMulEquiv A H K f).2 :=
   AffineGroup.Product.pointsMulEquiv_mapValue_snd (R := R) (H₁ := H) (H₂ := K) φ f
 
-/-- The inverse product-points map is natural in the value algebra: assembling an `A`-valued
-product point from a pair of factor points and post-composing by `φ` is the same as
-post-composing both factor points by `φ` and then assembling the resulting `B`-valued point. -/
+/-- The inverse product-points map is natural in the value algebra: assembling an {lean}`A`-valued
+product point from a pair of factor points and post-composing by {lean}`φ` is the same as
+post-composing both factor points by {lean}`φ` and then assembling the resulting {lean}`B`-valued
+point. -/
 theorem mapValue_pointsMulEquiv_symm_apply (H K : FiniteTypeCommHopfAlgCat.{u, v} R)
     (φ : A →ₐ[R] B)
     (p : HopfAlgebra.points (R := R) (H := H) A × HopfAlgebra.points (R := R) (H := K) A) :

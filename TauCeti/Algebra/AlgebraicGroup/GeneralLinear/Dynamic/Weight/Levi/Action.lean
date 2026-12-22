@@ -7,34 +7,37 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Normal
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The represented conjugation action in a weight parabolic
 
-Let `P(w)`, `U(w)`, and `L(w)` be the represented weight parabolic, unipotent subgroup, and
-Levi subgroup of `GL_N`. Normality of `U(w)` in `P(w)` supplies a categorical conjugation action
-of `L(w)` on `U(w)`. This file transports that action through the coordinate identifications of
-the two relative quotient subgroups and proves that it is exactly the dynamic conjugation action
-used in the pointwise Levi decomposition.
+Let $`P(w)`, $`U(w)`, and $`L(w)` be the represented weight parabolic, unipotent subgroup, and Levi
+subgroup of $`\operatorname{GL}_N`. Normality of $`U(w)` in $`P(w)` supplies a categorical
+conjugation action of $`L(w)` on $`U(w)`. This file transports that action through the coordinate
+identifications of the two relative quotient subgroups and proves that it is exactly the dynamic
+conjugation action used in the pointwise Levi decomposition.
 
 Thus the categorical semidirect product constructed from the two closed subgroup schemes has
 the same multiplication law on algebra-valued points as the dynamic semidirect product.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.weightLeviInParabolicPointsMulEquiv`: relative Levi quotient
-  points are dynamic Levi points.
-* `TauCeti.GeneralLinear.Dynamic.weightUnipotentInParabolicPointsMulEquiv`: relative unipotent
-  quotient points are dynamic unipotent points.
-* `TauCeti.GeneralLinear.Dynamic.representedWeightLeviConjugation`: categorical conjugation,
-  evaluated after transport to dynamic points.
-* `TauCeti.GeneralLinear.Dynamic.representedWeightLeviConjugation_eq_dynamic`: transported
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightLeviInParabolicPointsMulEquiv`: relative Levi
+  quotient points are dynamic Levi points.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightUnipotentInParabolicPointsMulEquiv`: relative
+  unipotent quotient points are dynamic unipotent points.
+* {forward}`TauCeti.GeneralLinear.Dynamic.representedWeightLeviConjugation`: categorical
+  conjugation, evaluated after transport to dynamic points.
+* {forward}`TauCeti.GeneralLinear.Dynamic.representedWeightLeviConjugation_eq_dynamic`: transported
   categorical conjugation is the dynamic Levi action.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 
 This supplies the action comparison needed to identify the represented categorical semidirect
 product with the pointwise dynamic one.

@@ -10,28 +10,31 @@ public import TauCeti.Algebra.AlgebraicGroup.Derived.Abelianization
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Coinvariants
 
+set_option doc.verso true
+
 /-!
-# The determinant quotient and the abelianization of `GLₙ`
+# The determinant quotient and the abelianization of $`\operatorname{GL}_n`
 
 In positive rank, the determinant exhibits the multiplicative group as the quotient of
-`GLₙ` by `SLₙ`, both on every algebra of points and as an fppf sheaf. Over an arbitrary
-commutative base ring, the functions invariant under `SLₙ` are exactly the functions of
-the determinant. Over a field, where the scheme-theoretic derived subgroup is `SLₙ`, this
-identifies the affine abelianization of `GLₙ` with the multiplicative group.
+$`\operatorname{GL}_n` by $`\operatorname{SL}_n`, both on every algebra of points and as an fppf
+sheaf. Over an arbitrary commutative base ring, the functions invariant under $`\operatorname{SL}_n`
+are exactly the functions of the determinant. Over a field, where the scheme-theoretic derived
+subgroup is $`\operatorname{SL}_n`, this identifies the affine abelianization of
+$`\operatorname{GL}_n` with the multiplicative group.
 
 The rank hypothesis is essential: the determinant of the rank-zero group is constant.
 The assertions about abelianization concern group schemes, rather than abelianization of
 the group of rational points, which can behave differently over small finite fields.
 
-The proof reuses Mathlib's `Matrix.GeneralLinearGroup.det_surjective`, the determinant
+The proof reuses Mathlib's {name}`Matrix.GeneralLinearGroup.det_surjective`, the determinant
 comparison on convolution points, the kernel-quotient comparison, and
-`CommHopfAlgCat.Hom.coinvariants_kernelHopfIdeal_eq_range_of_leftInverse` for descent of
+{name}`CommHopfAlgCat.Hom.coinvariants_kernelHopfIdeal_eq_range_of_leftInverse` for descent of
 invariant functions along a coordinate map with a retraction.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§5 and 6d.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §§5 and 6d.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
 -/
 
 public section
@@ -44,9 +47,9 @@ universe u v
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-/-- The natural comparison `GLₙ(A) / SLₙ(A) → 𝔾ₘ(A)` is an isomorphism for every
-commutative value algebra. Its value on a quotient class is given by the existing
-`CommHopfAlgCat.kernelPointwiseQuotientMap_mk`. -/
+/-- The natural comparison $`\operatorname{GL}_n(A) / \operatorname{SL}_n(A) \to \mathbb{G}_m(A)` is
+an isomorphism for every commutative value algebra. Its value on a quotient class is given by the
+existing {name}`CommHopfAlgCat.kernelPointwiseQuotientMap_mk`. -/
 theorem isIso_kernelPointwiseQuotientNatTrans_determinant (hn : 0 < n) :
     IsIso (CommHopfAlgCat.kernelPointwiseQuotientNatTrans.{u, u, v}
       (determinantCoordinateMap R n)) := by
@@ -69,9 +72,9 @@ theorem isIso_kernelPointwiseQuotientNatTrans_determinant (hn : 0 < n) :
     infer_instance
   exact NatIso.isIso_of_isIso_app _
 
-/-- The determinant represents the fppf quotient of `GLₙ` by `SLₙ` in positive rank.
-The comparison is compatible with the quotient projection by
-`CommHopfAlgCat.fppfQuotientProjection_comp_kernelFppfQuotientHom`. -/
+/-- The determinant represents the fppf quotient of $`\operatorname{GL}_n` by $`\operatorname{SL}_n`
+in positive rank. The comparison is compatible with the quotient projection by
+{name}`CommHopfAlgCat.fppfQuotientProjection_comp_kernelFppfQuotientHom`. -/
 theorem isIso_kernelFppfQuotientHom_determinant (hn : 0 < n) :
     IsIso (CommHopfAlgCat.kernelFppfQuotientHom (determinantCoordinateMap R n)) := by
   apply CommHopfAlgCat.isIso_kernelFppfQuotientHom_of_exists_lift
@@ -85,8 +88,9 @@ theorem isIso_kernelFppfQuotientHom_determinant (hn : 0 < n) :
     exact (determinantPoints_apply_apply R n g x).symm.trans
       (congrArg (fun p ↦ p.ofConv x) hg)
 
-/-- Over any commutative base ring, a regular function on `GLₙ` is invariant under `SLₙ`
-exactly when it is pulled back from the multiplicative group by the determinant. -/
+/-- Over any commutative base ring, a regular function on $`\operatorname{GL}_n` is invariant under
+$`\operatorname{SL}_n` exactly when it is pulled back from the multiplicative group by the
+determinant. -/
 theorem coinvariants_specialLinear_eq_range_determinant (hn : 0 < n) :
     (SpecialLinear.definingHopfIdeal R n).coinvariants =
       (determinantCoordinateMap R n).hom.toAlgHom.range := by
@@ -98,8 +102,9 @@ section Field
 
 variable {k : Type u} [Field k]
 
-/-- The coordinate algebra of the affine abelianization of `GLₙ` is the group algebra of
-`ℤ`, with its inclusion into `O(GLₙ)` given by the determinant coordinate map. -/
+/-- The coordinate algebra of the affine abelianization of $`\operatorname{GL}_n` is the group
+algebra of $`\mathbb{Z}`, with its inclusion into $`O(\operatorname{GL}_n)` given by the determinant
+coordinate map. -/
 noncomputable def abelianizationIso (hn : 0 < n) :
     _root_.CommHopfAlgCat.of k (MonoidAlgebra k (Multiplicative ℤ)) ≅
       CommHopfAlgCat.coinvariants
@@ -151,8 +156,8 @@ theorem abelianizationIso_inv_comp_determinantCoordinateMap (hn : 0 < n) :
   rw [Iso.inv_comp_eq]
   exact (abelianizationIso_hom_comp_coinvariantsι hn).symm
 
-/-- Every homomorphism from `GLₙ` to a commutative affine group factors uniquely through
-the determinant, over every field and in positive rank. Coordinate arrows are reversed. -/
+/-- Every homomorphism from $`\operatorname{GL}_n` to a commutative affine group factors uniquely
+through the determinant, over every field and in positive rank. Coordinate arrows are reversed. -/
 theorem _root_.CommHopfAlgCat.Hom.existsUnique_comp_determinantCoordinateMap
     {Q : _root_.CommHopfAlgCat.{u} k} [Coalgebra.IsCocomm k Q]
     (f : Q ⟶ coordinateHopfAlgebra k n) (hn : 0 < n) :

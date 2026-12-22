@@ -9,40 +9,45 @@ public import TauCeti.Algebra.Algebra.Tower
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Parabolic
 public import TauCeti.RingTheory.PiTensorProduct.Map
 
+set_option doc.verso true
+
 /-!
 # Limits of tuples along a cocharacter and orbit closures
 
-Let `k` be an integral domain with infinitely many units, for example an infinite field. Let `G` be
-an affine group over `k`, with coordinate Hopf algebra `H`, and let `x = (x i)` be a finite family
-of points of `G(k)`. Let `λ` be a cocharacter of `G` such that each `x i` lies in the dynamic
-parabolic `P(λ)`. Then the family of the limits `lim_{t → 0} λ(t) * x i * λ(t)⁻¹` lies in the
-closure of the set of the conjugates `λ(u) * x * λ(u)⁻¹` for units `u`. So it lies in the closure of
-the orbit of `x` under simultaneous conjugation by each subgroup of `G(k)` that contains the points
-`λ(u)`, for example `G(k)` itself or the points of the identity component.
+Let $`k` be an integral domain with infinitely many units, for example an infinite field. Let
+$`G` be an affine group over $`k`, with coordinate Hopf algebra $`H`, and let $`x = (x_i)` be a
+finite family of points of $`G(k)`. Let $`\lambda` be a cocharacter of $`G` such that each $`x_i`
+lies in the dynamic parabolic $`P(\lambda)`. Then the family of the limits
+$`\lim_{t \to 0} \lambda(t)\, x_i\, \lambda(t)^{-1}` lies in the closure of the set of the
+conjugates $`\lambda(u)\, x\, \lambda(u)^{-1}` for units $`u`. So it lies in the closure of the
+orbit of $`x` under simultaneous conjugation by each subgroup of $`G(k)` that contains the points
+$`\lambda(u)`, for example $`G(k)` itself or the points of the identity component.
 
-The regular functions on the power `G ^ ι` are the elements of the tensor power of `H`. The value of
-such a function at `x` is its image under `PiTensorProduct.productMap fun i ↦ (x i).ofConv`. The
-statement about the closure says that a regular function which vanishes at the conjugates by `λ(u)`
-vanishes at the limit. So a regular function which is constant on these conjugates, for example an
-invariant function, has the same value at `x` and at the limit. If the orbit of `x` under a subgroup
-as above is closed, then the limit is conjugate to `x` by an element of this subgroup.
+The regular functions on the power $`G^\iota` are the elements of the tensor power of $`H`. The
+value of such a function at $`x` is its image under {name}`PiTensorProduct.productMap` applied to
+the family of the algebra maps $`x_i : H \to k` (each {name}`WithConv.ofConv` of $`x_i`). The
+statement about the closure says that a regular function which vanishes at the conjugates by
+$`\lambda(u)` vanishes at the limit. So a regular function which is constant on these conjugates,
+for example an invariant function, has the same value at $`x` and at the limit. If the orbit of
+$`x` under a subgroup as above is closed, then the limit is conjugate to $`x` by an element of this
+subgroup.
 
 ## Main results
 
-* `TauCeti.Cocharacter.productMap_limit_eq_zero`: the limit lies in the closure of the set of
-  conjugates by `λ(u)`.
-* `TauCeti.Cocharacter.productMap_limit_eq`: a function which is constant on these conjugates does
-  not separate `x` from the limit.
-* `TauCeti.Cocharacter.exists_limit_eq_conj`: if the orbit under a subgroup that contains each
-  `λ(u)` is closed, then the limit lies in it.
+* {forward}`TauCeti.Cocharacter.productMap_limit_eq_zero`: the limit lies in the closure of the set
+  of conjugates by $`\lambda(u)`.
+* {forward}`TauCeti.Cocharacter.productMap_limit_eq`: a function which is constant on these
+  conjugates does not separate $`x` from the limit.
+* {forward}`TauCeti.Cocharacter.exists_limit_eq_conj`: if the orbit under a subgroup that contains
+  each $`\lambda(u)` is closed, then the limit lies in it.
 
 ## References
 
-* R. W. Richardson, *Conjugacy classes of n-tuples in Lie algebras and algebraic groups*, Duke Math.
+* R. W. Richardson, _Conjugacy classes of n-tuples in Lie algebras and algebraic groups_, Duke Math.
   J. 57 (1988), 1-35.
-* [G. Böckle, M. Harris, C. Khare, J. Thorne, *$\widehat{G}$-local systems on smooth projective
-  curves are potentially automorphic*, §3.1](https://arxiv.org/abs/1609.03491)
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* [G. Böckle, M. Harris, C. Khare, J. Thorne, _$`\widehat{G}`-local systems on smooth projective
+  curves are potentially automorphic_, §3.1](https://arxiv.org/abs/1609.03491)
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   Proposition VIII.3.2](https://arxiv.org/abs/2102.13459)
 -/
 
@@ -72,10 +77,10 @@ private theorem eval_productMap_extend (f : ⨂[k] _ : ι, H) (u : kˣ) :
 
 variable [IsDomain k] [Infinite kˣ]
 
-/-- **The limit lies in the closure of the conjugates along `λ`.** A regular function on `G ^ ι`
-which vanishes at `λ(u) * x * λ(u)⁻¹` for each unit `u` vanishes at the limit of `x` along `λ`. In
-particular this holds if the function vanishes on the orbit of `x` under simultaneous conjugation by
-a subgroup that contains each `λ(u)`. -/
+/-- *The limit lies in the closure of the conjugates along $`\lambda`.* A regular function on
+$`G^{\iota}` which vanishes at $`\lambda(u) x \lambda(u)^{-1}` for each unit $`u` vanishes at the
+limit of {lean}`x` along $`\lambda`. In particular this holds if the function vanishes on the orbit
+of {lean}`x` under simultaneous conjugation by a subgroup that contains each $`\lambda(u)`. -/
 theorem productMap_limit_eq_zero (f : ⨂[k] _ : ι, H)
     (hf : ∀ u : kˣ, PiTensorProduct.productMap
       (fun i ↦ (pointsHom k l u * x i * (pointsHom k l u)⁻¹).ofConv) f = 0) :
@@ -90,8 +95,9 @@ theorem productMap_limit_eq_zero (f : ⨂[k] _ : ι, H)
   simp only [h2]
   rw [← PiTensorProduct.comp_productMap, AlgHom.comp_apply, h0, map_zero]
 
-/-- A regular function on `G ^ ι` which has the same value at `x` and at `λ(u) * x * λ(u)⁻¹` for
-each unit `u` has the same value at `x` and at the limit of `x` along `λ`. -/
+/-- A regular function on $`G^{\iota}` which has the same value at {lean}`x` and at
+$`\lambda(u) x \lambda(u)^{-1}` for each unit $`u` has the same value at {lean}`x` and at the limit
+of {lean}`x` along $`\lambda`. -/
 theorem productMap_limit_eq (f : ⨂[k] _ : ι, H)
     (hf : ∀ u : kˣ, PiTensorProduct.productMap
       (fun i ↦ (pointsHom k l u * x i * (pointsHom k l u)⁻¹).ofConv) f =
@@ -103,10 +109,10 @@ theorem productMap_limit_eq (f : ⨂[k] _ : ι, H)
     rw [map_sub, hf u, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply, sub_self]
   rwa [map_sub, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply, sub_eq_zero] at h
 
-/-- Let `K` be a subgroup of `G(k)` that contains each `λ(u)`. If the orbit of `x` under
-simultaneous conjugation by `K` is closed, then the limit of `x` along `λ` is conjugate to `x` by an
-element of `K`. Closed means that the orbit is the set of zeros of a set `S` of regular functions
-on `G ^ ι`. -/
+/-- Let {lean}`K` be a subgroup of $`G(k)` that contains each $`\lambda(u)`. If the orbit of
+{lean}`x` under simultaneous conjugation by {lean}`K` is closed, then the limit of {lean}`x` along
+$`\lambda` is conjugate to {lean}`x` by an element of {lean}`K`. Closed means that the orbit is the
+set of zeros of a set {lean}`S` of regular functions on $`G^{\iota}`. -/
 theorem exists_limit_eq_conj {K : Subgroup (WithConv (H →ₐ[k] k))}
     (hK : ∀ u : kˣ, pointsHom k l u ∈ K) (S : Set (⨂[k] _ : ι, H))
     (hS : ∀ y : ι → WithConv (H →ₐ[k] k),

@@ -13,34 +13,38 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
 import TauCeti.RepresentationTheory.Semisimple.Graded
 
+set_option doc.verso true
+
 /-!
-# Semisimple limits along a cocharacter of `GL_n`
+# Semisimple limits along a cocharacter of $`\mathrm{GL}_n`
 
-Let `k` be a field and let `ρ : G → GL_n(k)` be a homomorphism from an abstract monoid. This file
-proves that there is a cocharacter `λ` of `GL_n` over `k` such that the dynamic parabolic `P(λ)`
-contains the image of `ρ`, and such that the limit `g ↦ lim_{t → 0} λ(t) * ρ g * λ(t)⁻¹` is a
-semisimple representation. The limit is a projection of `ρ` to a Levi subgroup of a parabolic
-subgroup that contains the image. Mathematically, it is the semisimplification of `ρ`, but this file
-does not identify it with `ρ.semisimplification`.
+Let $`k` be a field and let $`\rho : G \to \mathrm{GL}_n(k)` be a homomorphism from an abstract
+monoid. This file proves that there is a cocharacter $`\lambda` of $`\mathrm{GL}_n` over $`k` such
+that the dynamic parabolic $`P(\lambda)` contains the image of $`\rho`, and such that the limit
+$`g \mapsto \lim_{t \to 0} \lambda(t)\, \rho(g)\, \lambda(t)^{-1}` is a semisimple representation.
+The limit is a projection of $`\rho` to a Levi subgroup of a parabolic subgroup that contains the
+image. Mathematically, it is the semisimplification of $`\rho`, but this file does not identify it
+with a semisimplification of $`\rho`.
 
-The proof chooses a basis of `k ^ n` that is adapted to a filtration by stable subspaces with
+The proof chooses a basis of $`k^n` that is adapted to a filtration by stable subspaces with
 semisimple graded pieces, and an integral weight for each basis vector. The limit keeps the diagonal
-blocks of the matrices of `ρ`, so it is the sum of the graded pieces.
+blocks of the matrices of $`\rho`, so it is the sum of the graded pieces.
 
-The computation uses the limit along a conjugate cocharacter, `BialgHom.limit_conjCocharacter`:
-`lim_{pλp⁻¹}(g) = p * lim_λ(p⁻¹ * g * p) * p⁻¹`.
+The computation uses the limit along a conjugate cocharacter,
+{name}`BialgHom.limit_conjCocharacter`:
+$`\lim_{p \lambda p^{-1}}(g) = p \lim_{\lambda}(p^{-1} g p)\, p^{-1}`.
 
 ## Main results
 
-* `MonoidHom.exists_isSemisimpleRepresentation_limit`: each representation has a semisimple limit
-  along a cocharacter.
+* {name}`MonoidHom.exists_isSemisimpleRepresentation_limit`: each representation has a semisimple
+  limit along a cocharacter.
 
 ## References
 
-* J.-P. Serre, *Complète réductibilité*, Séminaire Bourbaki 932 (2003-2004), §3.2.
-* [G. Böckle, M. Harris, C. Khare, J. Thorne, *`\hat G`-local systems on smooth projective curves
-  are potentially automorphic*, §3.1](https://arxiv.org/abs/1609.03491)
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* J.-P. Serre, _Complète réductibilité_, Séminaire Bourbaki 932 (2003-2004), §3.2.
+* [G. Böckle, M. Harris, C. Khare, J. Thorne, _$`\hat G`-local systems on smooth projective
+  curves are potentially automorphic_, §3.1](https://arxiv.org/abs/1609.03491)
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   §VIII.3.1](https://arxiv.org/abs/2102.13459)
 -/
 
@@ -54,9 +58,10 @@ universe u
 
 variable {k : Type u} {G : Type*} [Field k] [Monoid G] {n : ℕ}
 
-/-- **Existence of a semisimple limit.** For each homomorphism `ρ : G → GL_n(k)` there is a
-cocharacter `λ` of `GL_n` such that `P(λ)` contains the image of `ρ` and the limit of `ρ` along `λ`
-is a semisimple representation `σ`. -/
+/-- *Existence of a semisimple limit.* For each homomorphism $`\rho : G \to \operatorname{GL}_n(k)`
+there is a cocharacter $`\lambda` of $`\operatorname{GL}_n` such that $`P(\lambda)` contains the
+image of {lean}`ρ` and the limit of {lean}`ρ` along $`\lambda` is a semisimple representation
+$`\sigma`. -/
 theorem _root_.MonoidHom.exists_isSemisimpleRepresentation_limit (ρ : G →* GL (Fin n) k) :
     ∃ (l : coordinateHopfAlgebra k n →ₐc[k] LaurentPolynomial k)
       (hl : ∀ g, (pointsMulEquiv n).symm (ρ g) ∈ parabolic k l) (σ : G →* GL (Fin n) k),

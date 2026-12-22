@@ -7,49 +7,56 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Coinvariants
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Torsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of the invariants as a quotient scheme
 
-Let `G = Spec H` be an affine group scheme over a commutative ring `R`, let `N` be the closed
-subgroup cut out by a Hopf ideal `I`, and let `B = H^{co H/I}` be the algebra of functions on `G`
-invariant under right translation by `N`. The inclusion `B ⟶ H` gives a morphism
-`q : Spec H ⟶ Spec B` of schemes over `Spec R`, which is constant on the left cosets of `N`.
+Let $`G = \operatorname{Spec} H` be an affine group scheme over a commutative ring $`R`, let $`N` be
+the closed subgroup cut out by a Hopf ideal $`I`, and let $`B = H^{co H/I}` be the algebra of
+functions on $`G` invariant under right translation by $`N`. The inclusion $`B \longrightarrow H`
+gives a morphism $`q : \operatorname{Spec} H \longrightarrow \operatorname{Spec} B` of schemes over
+$`\operatorname{Spec} R`, which is constant on the left cosets of $`N`.
 
-When restriction to `B` identifies the fppf homogeneous quotient `G/N` with the sheaf represented
-by `B` (`TauCeti.HopfIdeal.fppfHomogeneousQuotientToCoinvariantsPoints` is an isomorphism), the
-scheme `Spec B` represents `G/N` and the quotient projection onto it is `q`. This file records
-that identification, so that the results on schemes representing a homogeneous quotient apply to
-`Spec B` with its explicit projection:
+When restriction to $`B` identifies the fppf homogeneous quotient $`G/N` with the sheaf represented
+by $`B` ({name}`TauCeti.HopfIdeal.fppfHomogeneousQuotientToCoinvariantsPoints` is an isomorphism),
+the scheme $`\operatorname{Spec} B` represents $`G/N` and the quotient projection onto it is $`q`.
+This file records that identification, so that the results on schemes representing a homogeneous
+quotient apply to $`\operatorname{Spec} B` with its explicit projection:
 
-* `q` is the quotient of `G` by `N` among all schemes over `Spec R`, affine or not: a morphism
-  `Spec H ⟶ Y` invariant under right multiplication by `N` factors uniquely through `q`;
-* the kernel pair of `q` is `G × N`, through `(g, n) ↦ (g, gn)`;
-* `q` is surjective.
+* $`q` is the quotient of $`G` by $`N` among all schemes over $`\operatorname{Spec} R`, affine or
+  not: a morphism $`\operatorname{Spec} H \longrightarrow Y` invariant under right multiplication by
+  $`N` factors uniquely through $`q`;
+* the kernel pair of $`q` is $`G \times N`, through $`(g, n) \mapsto (g, gn)`;
+* $`q` is surjective.
 
 The hypothesis holds for a linearly reductive closed subgroup of a geometrically reduced affine
 group of finite type over a field
-(`TauCeti.HopfIdeal.isIso_fppfHomogeneousQuotientToCoinvariantsPoints_of_isLinearlyReductive`),
+({name}`TauCeti.HopfIdeal.isIso_fppfHomogeneousQuotientToCoinvariantsPoints_of_isLinearlyReductive`),
 in particular for a reductive closed subgroup in characteristic zero, where it is the affine
-direction of Matsushima's criterion. There `H` is moreover faithfully flat over `B`
-(`TauCeti.HopfIdeal.faithfullyFlat_coinvariants_of_isLinearlyReductive`).
+direction of Matsushima's criterion. There $`H` is moreover faithfully flat over $`B`
+({name}`TauCeti.HopfIdeal.faithfullyFlat_coinvariants_of_isLinearlyReductive`).
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.mapMulEquiv_mul_comp_specMap_coinvariants`: `q` is invariant under right
-  multiplication by `N`, with no hypothesis on `I`.
-* `TauCeti.HopfIdeal.fppfHomogeneousQuotientIsoPointsSheafCoinvariants`: `Spec B` represents the
-  fppf homogeneous quotient, and the quotient projection onto it is `q`
-  (`representedQuotientProjection_fppfHomogeneousQuotientIsoPointsSheafCoinvariants`).
-* `TauCeti.HopfIdeal.existsUnique_specMap_coinvariants_comp_eq`: the universal property of `q`
-  for morphisms to an arbitrary scheme over `Spec R`.
-* `TauCeti.HopfIdeal.isPullback_specMap_coinvariants`: the kernel pair of `q` is `G × N`.
-* `TauCeti.HopfIdeal.surjective_specMap_coinvariants`: `q` is surjective.
+* {forward}`TauCeti.HopfIdeal.mapMulEquiv_mul_comp_specMap_coinvariants`: $`q` is invariant under
+  right multiplication by $`N`, with no hypothesis on $`I`.
+* {forward}`TauCeti.HopfIdeal.fppfHomogeneousQuotientIsoPointsSheafCoinvariants`:
+  $`\operatorname{Spec} B` represents the fppf homogeneous quotient, and the quotient projection
+  onto it is $`q`
+  ({forward (full := TauCeti.HopfIdeal.representedQuotientProjection_fppfHomogeneousQuotientIsoPointsSheafCoinvariants)}`representedQuotientProjection_fppfHomogeneousQuotientIsoPointsSheafCoinvariants`).
+* {forward}`TauCeti.HopfIdeal.existsUnique_specMap_coinvariants_comp_eq`: the universal property of
+  $`q` for morphisms to an arbitrary scheme over $`\operatorname{Spec} R`.
+* {forward}`TauCeti.HopfIdeal.isPullback_specMap_coinvariants`: the kernel pair of $`q` is
+  $`G \times N`.
+* {forward}`TauCeti.HopfIdeal.surjective_specMap_coinvariants`: $`q` is surjective.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.c and Appendix B (quotients).
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15--16.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c and Appendix B (quotients).
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15--16.
 -/
 
 public section
@@ -63,8 +70,9 @@ universe u
 
 variable {R : Type u} [CommRing R] {H : _root_.CommHopfAlgCat.{u} R} (I : HopfIdeal R H)
 
-/-- The image of a point `g` of `G = Spec H` under `Spec H ⟶ Spec H^{co H/I}` is the point of
-`Spec H^{co H/I}` given by the restriction of `g` to the coinvariants. -/
+/-- The image of a point {lean}`g` of $`G = \operatorname{Spec} H` under
+$`\operatorname{Spec} H \longrightarrow \operatorname{Spec} H^{co H/I}` is the point of
+$`\operatorname{Spec} H^{co H/I}` given by the restriction of {lean}`g` to the coinvariants. -/
 theorem mapMulEquiv_comp_specMap_coinvariants {A : CommAlgCat.{u} R}
     (g : HopfAlgebra.points (R := R) (H := H) A) :
     Spec.mapMulEquiv g ≫
@@ -86,8 +94,9 @@ theorem mapMulEquiv_comp_specMap_coinvariants {A : CommAlgCat.{u} R}
   -- identification of objects that the statement already uses.
   rfl
 
-/-- The morphism `Spec H ⟶ Spec H^{co H/I}` is invariant under right multiplication by the
-closed subgroup cut out by `I`, on points with values in every algebra. -/
+/-- The morphism $`\operatorname{Spec} H \longrightarrow \operatorname{Spec} H^{co H/I}` is
+invariant under right multiplication by the closed subgroup cut out by {lean}`I`, on points with
+values in every algebra. -/
 theorem mapMulEquiv_mul_comp_specMap_coinvariants {A : CommAlgCat.{u} R}
     (g : HopfAlgebra.points (R := R) (H := H) A)
     (n : CommHopfAlgCat.quotientPointsSubgroup H I A) :
@@ -101,9 +110,10 @@ theorem mapMulEquiv_mul_comp_specMap_coinvariants {A : CommAlgCat.{u} R}
   exact congrArg (fun f ↦ (algSpec (CommRingCat.of R)).map (CommAlgCat.ofHom f).op)
     (AlgHom.ext fun x ↦ ofConv_mul_apply_of_mem_coinvariants x.property g n.property)
 
-/-- On points, the morphism `Spec H ⟶ Spec H^{co H/I}` is restriction to the coinvariants,
-`TauCeti.HopfIdeal.toCoinvariantsPoints`, read through the identification of the sheaf represented
-by `H^{co H/I}` with the sheaf of points of its spectrum. -/
+/-- On points, the morphism $`\operatorname{Spec} H \longrightarrow \operatorname{Spec} H^{co H/I}`
+is restriction to the coinvariants, {name}`TauCeti.HopfIdeal.toCoinvariantsPoints`, read through the
+identification of the sheaf represented by $`H^{co H/I}` with the sheaf of points of its spectrum.
+-/
 theorem specPointsHomEquiv_specMap_coinvariants :
     _root_.CommHopfAlgCat.specPointsHomEquiv H _
         ((Spec.map (CommRingCat.ofHom I.coinvariants.val.toRingHom)).asOver
@@ -120,10 +130,10 @@ section Represented
 
 variable [IsIso I.fppfHomogeneousQuotientToCoinvariantsPoints]
 
-/-- **The spectrum of the invariants represents the homogeneous quotient.** When restriction to
-the coinvariants identifies the fppf homogeneous quotient `G/N` with the sheaf represented by
-`H^{co H/I}`, the quotient is the fppf sheaf of points of the scheme `Spec H^{co H/I}` over
-`Spec R`. -/
+/-- *The spectrum of the invariants represents the homogeneous quotient.* When restriction to the
+coinvariants identifies the fppf homogeneous quotient $`G/N` with the sheaf represented by
+$`H^{co H/I}`, the quotient is the fppf sheaf of points of the scheme
+$`\operatorname{Spec} H^{co H/I}` over $`\operatorname{Spec} R`. -/
 noncomputable def fppfHomogeneousQuotientIsoPointsSheafCoinvariants :
     CommHopfAlgCat.fppfHomogeneousQuotient H I ≅
       CommAlgCat.pointsSheaf
@@ -132,7 +142,7 @@ noncomputable def fppfHomogeneousQuotientIsoPointsSheafCoinvariants :
     CommAlgCat.uliftYonedaIsoPointsSheaf (CommAlgCat.of R I.coinvariants)
 
 /-- The representing isomorphism is restriction to the coinvariants followed by the passage from
-algebra maps out of `H^{co H/I}` to points of its spectrum. -/
+algebra maps out of $`H^{co H/I}` to points of its spectrum. -/
 @[simp]
 theorem fppfHomogeneousQuotientIsoPointsSheafCoinvariants_hom :
     I.fppfHomogeneousQuotientIsoPointsSheafCoinvariants.hom =
@@ -140,8 +150,8 @@ theorem fppfHomogeneousQuotientIsoPointsSheafCoinvariants_hom :
         (CommAlgCat.uliftYonedaIsoPointsSheaf (CommAlgCat.of R I.coinvariants)).hom :=
   (rfl)
 
-/-- **The quotient projection onto `Spec H^{co H/I}` is induced by the inclusion of the
-coinvariants.** -/
+/-- *The quotient projection onto $`\operatorname{Spec} H^{co H/I}` is induced by the inclusion of
+the coinvariants.* -/
 @[simp]
 theorem representedQuotientProjection_fppfHomogeneousQuotientIsoPointsSheafCoinvariants :
     _root_.CommHopfAlgCat.representedQuotientProjection H I
@@ -155,12 +165,14 @@ theorem representedQuotientProjection_fppfHomogeneousQuotientIsoPointsSheafCoinv
     ObjectProperty.FullSubcategory.comp_hom,
     fppfHomogeneousQuotientProjection_comp_toCoinvariantsPoints_assoc]
 
-/-- **Universal property of `Spec H^{co H/I}` among schemes.** Suppose that `Spec H^{co H/I}`
-represents the homogeneous quotient `G/N`, and let `Y` be a scheme over `Spec R`, not necessarily
-affine. Every morphism `Spec H ⟶ Y` over `Spec R` that is invariant under right multiplication by
-`N` factors uniquely through the morphism `Spec H ⟶ Spec H^{co H/I}` induced by the inclusion of
+/-- *Universal property of $`\operatorname{Spec} H^{co H/I}` among schemes.* Suppose that
+$`\operatorname{Spec} H^{co H/I}` represents the homogeneous quotient $`G/N`, and let {lean}`Y` be a
+scheme over $`\operatorname{Spec} R`, not necessarily affine. Every morphism
+$`\operatorname{Spec} H \longrightarrow Y` over $`\operatorname{Spec} R` that is invariant under
+right multiplication by $`N` factors uniquely through the morphism
+$`\operatorname{Spec} H \longrightarrow \operatorname{Spec} H^{co H/I}` induced by the inclusion of
 the coinvariants. Conversely every morphism that factors is invariant, by
-`TauCeti.HopfIdeal.mapMulEquiv_mul_comp_specMap_coinvariants`. -/
+{name}`TauCeti.HopfIdeal.mapMulEquiv_mul_comp_specMap_coinvariants`. -/
 theorem existsUnique_specMap_coinvariants_comp_eq {Y : Over (Spec (CommRingCat.of R))}
     (q : (Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of R)) ⟶ Y)
     (hq : ∀ (A : CommAlgCat.{u} R) (g : HopfAlgebra.points (R := R) (H := H) A)
@@ -176,11 +188,12 @@ theorem existsUnique_specMap_coinvariants_comp_eq {Y : Over (Spec (CommRingCat.o
   · exact (_root_.CommHopfAlgCat.eq_representedQuotientDesc_iff H I
       I.fppfHomogeneousQuotientIsoPointsSheafCoinvariants q hq f).mpr (by simpa using hf)
 
-/-- **The kernel pair of `Spec H ⟶ Spec H^{co H/I}` is `G × N`.** When `Spec H^{co H/I}`
-represents the homogeneous quotient `G/N`, the square formed by the projection `(g, n) ↦ g`, the
-right action `(g, n) ↦ gn` and two copies of the morphism induced by the inclusion of the
-coinvariants is a pullback of schemes over `Spec R`: `(g, n) ↦ (g, gn)` identifies `G × N` with
-`G ×_{G/N} G`. -/
+/-- *The kernel pair of $`\operatorname{Spec} H \longrightarrow \operatorname{Spec} H^{co H/I}` is
+$`G \times N`.* When $`\operatorname{Spec} H^{co H/I}` represents the homogeneous quotient $`G/N`,
+the square formed by the projection $`(g, n) \mapsto g`, the right action $`(g, n) \mapsto gn` and
+two copies of the morphism induced by the inclusion of the coinvariants is a pullback of schemes
+over $`\operatorname{Spec} R`: $`(g, n) \mapsto (g, gn)` identifies $`G \times N` with
+$`G \times_{G/N} G`. -/
 theorem isPullback_specMap_coinvariants :
     IsPullback (fst _ _) (_root_.CommHopfAlgCat.representedQuotientRightAction H I)
       ((Spec.map (CommRingCat.ofHom I.coinvariants.val.toRingHom)).asOver
@@ -190,9 +203,10 @@ theorem isPullback_specMap_coinvariants :
   simpa using _root_.CommHopfAlgCat.isPullback_representedQuotientTorsor H I
     I.fppfHomogeneousQuotientIsoPointsSheafCoinvariants
 
-/-- When `Spec H^{co H/I}` represents the homogeneous quotient `G/N`, the morphism
-`Spec H ⟶ Spec H^{co H/I}` induced by the inclusion of the coinvariants is surjective: every
-prime of the coinvariants is the contraction of a prime of `H`. -/
+/-- When $`\operatorname{Spec} H^{co H/I}` represents the homogeneous quotient $`G/N`, the morphism
+$`\operatorname{Spec} H \longrightarrow \operatorname{Spec} H^{co H/I}` induced by the inclusion of
+the coinvariants is surjective: every prime of the coinvariants is the contraction of a prime of
+{lean}`H`. -/
 instance surjective_specMap_coinvariants :
     Surjective (Spec.map (CommRingCat.ofHom I.coinvariants.val.toRingHom)) := by
   have h := _root_.CommHopfAlgCat.instSurjectiveRepresentedQuotientProjectionLeft H I

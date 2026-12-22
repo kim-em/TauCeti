@@ -19,36 +19,38 @@ set_option doc.verso true
 Let $`A` and $`B` be commutative bialgebras over $`R`, the coordinate rings of affine monoid schemes
 $`G` and $`H` over $`R`, so that $`A \otimes_{R} B` is the coordinate ring of $`G \times H`. The
 _exterior product_ of a functional $`\mu` on $`A` and a functional $`\nu` on $`B` is the functional
-`a ⊗ b ↦ μ a * ν b` on $`A \otimes_{R} B`. It is the convolution of the push-forward of $`\mu` along
-$`g \mapsto (g, 1)` with the push-forward of $`\nu` along $`h \mapsto (1, h)`, in either order, so
-the exterior product of a distribution of order at most $`n` with one of order at most $`m` is a
-distribution of order at most $`n + m`, and the exterior product is a morphism of algebras
+$`a \otimes b \mapsto \mu(a) \cdot \nu(b)` on $`A \otimes_{R} B`. It is the convolution of the
+push-forward of $`\mu` along $`g \mapsto (g, 1)` with the push-forward of $`\nu` along
+$`h \mapsto (1, h)`, in either order, so the exterior product of a distribution of order at most
+$`n` with one of order at most $`m` is a distribution of order at most $`n + m`, and the exterior
+product is a morphism of algebras
 
-  `Dist(G) ⊗ Dist(H) → Dist(G × H)`.
+  $`\operatorname{Dist}(G) \otimes \operatorname{Dist}(H) \to \operatorname{Dist}(G \times H)`.
 
 Conversely, a distribution $`\xi` of order at most $`n` on $`G \times H` vanishes on
 $`I^{n + 1} \otimes B + A \otimes J^{n + 1}`, where $`I` and $`J` are the augmentation ideals. When
 the jets $`A / I^{n + 1}` of $`G` form a finite projective $`R`-module, choose $`a_1, \ldots, a_k`
 in $`A` and distributions $`\beta_1, \ldots, \beta_k` of order at most $`n` on $`G` with
-`a ≡ ∑ i, β i a • a i` modulo $`I^{n + 1}`. Then
+$`a \equiv \sum_i \beta_i(a) \cdot a_i` modulo $`I^{n + 1}`. Then
 
-  `ξ = ∑ i, β i ⊗ ξ (a i ⊗ ·)`,
+  $`\xi = \sum_i \beta_i \otimes \xi(a_i \otimes \cdot)`,
 
 a sum of exterior products of distributions of order at most $`n`. The same coordinates show
 that the exterior product is injective. So, when all jets of $`G` are finite projective,
 
-  `Dist(G) ⊗ Dist(H) ≃ Dist(G × H)`
+  $`\operatorname{Dist}(G) \otimes \operatorname{Dist}(H) \simeq \operatorname{Dist}(G \times H)`
 
 as algebras. Over a field this is the case as soon as the augmentation ideal of $`A` is finitely
-generated, for instance for an algebraic group. This identification is what turns the
-push-forward of distributions along the diagonal of $`G` into a comultiplication on `Dist(G)`.
+generated, for instance for an algebraic group. This identification is what turns the push-forward
+of distributions along the diagonal of $`G` into a comultiplication on $`\operatorname{Dist}(G)`.
 
 ## Main declarations
 
 * {forward}`TauCeti.Bialgebra.mulTensor_mem_distributions`: the exterior product adds orders.
 * {forward}`TauCeti.Bialgebra.distributionAlgebraTensor`: the exterior product as a morphism of
-  algebras `Dist(G) ⊗ Dist(H) → Dist(G × H)`. Its restrictions to the two factors are the
-  push-forwards along the inclusions of the factors
+  algebras
+  $`\operatorname{Dist}(G) \otimes \operatorname{Dist}(H) \to \operatorname{Dist}(G \times H)`. Its
+  restrictions to the two factors are the push-forwards along the inclusions of the factors
   ({forward}`TauCeti.Bialgebra.distributionAlgebraTensor_tmul_one`,
   {forward}`TauCeti.Bialgebra.distributionAlgebraTensor_one_tmul`), and it is natural
   ({forward}`TauCeti.Bialgebra.distributionAlgebraMap_map_comp_distributionAlgebraTensor`).
@@ -106,7 +108,7 @@ theorem mulTensor_mem_distributions {n m : ℕ} {μ : ConvolutionDual R A}
 variable (R A B) in
 /-- The exterior product of distributions, as a morphism of algebras from the tensor product of
 the algebras of distributions of $`G` and $`H` to the algebra of distributions of $`G \times H`: it
-takes $`\mu \otimes \nu` to the functional `a ⊗ b ↦ μ a * ν b`. -/
+takes $`\mu \otimes \nu` to the functional $`a \otimes b \mapsto \mu(a) \cdot \nu(b)`. -/
 noncomputable def distributionAlgebraTensor :
     distributionAlgebra R A ⊗[R] distributionAlgebra R B →ₐ[R]
       distributionAlgebra R (A ⊗[R] B) :=
@@ -215,9 +217,9 @@ theorem toConv_comp_mk_mem_distributions {n : ℕ} {ξ : ConvolutionDual R (A �
 /-! ### Finite projective jets -/
 
 /-- Coordinates on the distributions of order at most {lean}`n` when the jets of order {lean}`n` are
-finite projective: there are finitely many functions `a i` and distributions $`\beta i` of order at
+finite projective: there are finitely many functions $`a i` and distributions $`\beta i` of order at
 most {lean}`n` such that every distribution $`\mu` of order at most {lean}`n` is
-`∑ i, μ (a i) • β i`. -/
+$`\sum_i \mu(a i) \cdot \beta i`. -/
 private theorem exists_forall_eq_sum_ofConv_smul (n : ℕ)
     [Module.Finite R (A ⧸ AugmentationIdeal R A ^ (n + 1))]
     [Module.Projective R (A ⧸ AugmentationIdeal R A ^ (n + 1))] :
@@ -257,10 +259,10 @@ theorem exists_sum_mulTensor_eq_of_mem_distributions {n : ℕ}
     (h _ (toConv_comp_flip_mk_mem_distributions hξ y))
   simpa [mul_comm] using hxy
 
-/-- In coordinates `a i`, $`\beta i` on the distributions of order at most {lean}`n` on $`G`, a sum
+/-- In coordinates $`a i`, $`\beta i` on the distributions of order at most {lean}`n` on $`G`, a sum
 of pure tensors whose first factors have order at most {lean}`n` is the sum of the
 $`\beta i \otimes \nu i`, where $`\nu i` collects the second factors with coefficients the values of
-the first factors at `a i`. -/
+the first factors at $`a i`. -/
 private theorem sum_tmul_eq_sum_tmul_sum_ofConv_smul {n k : ℕ} {a : Fin k → A}
     {β : Fin k → ConvolutionDual R A} (hβ : ∀ i, β i ∈ distributions R A n)
     (h : ∀ μ ∈ distributions R A n, μ = ∑ i, μ.ofConv (a i) • β i)
@@ -275,8 +277,9 @@ private theorem sum_tmul_eq_sum_tmul_sum_ofConv_smul {n k : ℕ} {a : Fin k → 
   rw [← sum_tmul]
   exact congrArg (· ⊗ₜ[R] p.2) (Subtype.ext <| by simpa using h _ (hS p hp))
 
-/-- The exterior product `Dist(G) ⊗ Dist(H) → Dist(G × H)` is injective when the jets of $`G` of
-every order are finite projective. -/
+/-- The exterior product
+$`\operatorname{Dist}(G) \otimes \operatorname{Dist}(H) \to \operatorname{Dist}(G \times H)` is
+injective when the jets of $`G` of every order are finite projective. -/
 theorem distributionAlgebraTensor_injective
     [∀ n, Module.Finite R (A ⧸ AugmentationIdeal R A ^ (n + 1))]
     [∀ n, Module.Projective R (A ⧸ AugmentationIdeal R A ^ (n + 1))] :
@@ -298,8 +301,9 @@ theorem distributionAlgebraTensor_injective
   simpa using congrArg (fun ξ : distributionAlgebra R (A ⊗[R] B) ↦
     (ξ : ConvolutionDual R (A ⊗[R] B)).ofConv (a i ⊗ₜ[R] b)) ht
 
-/-- The exterior product `Dist(G) ⊗ Dist(H) → Dist(G × H)` is surjective when the jets of $`G`
-of every order are finite projective. -/
+/-- The exterior product
+$`\operatorname{Dist}(G) \otimes \operatorname{Dist}(H) \to \operatorname{Dist}(G \times H)` is
+surjective when the jets of $`G` of every order are finite projective. -/
 theorem distributionAlgebraTensor_surjective
     [∀ n, Module.Finite R (A ⧸ AugmentationIdeal R A ^ (n + 1))]
     [∀ n, Module.Projective R (A ⧸ AugmentationIdeal R A ^ (n + 1))] :
@@ -322,7 +326,8 @@ noncomputable def distributionAlgebraTensorEquiv
   AlgEquiv.ofBijective (distributionAlgebraTensor R A B)
     ⟨distributionAlgebraTensor_injective, distributionAlgebraTensor_surjective⟩
 
-/-- The identification of `Dist(G) ⊗ Dist(H)` with `Dist(G × H)` is the exterior product. -/
+/-- The identification of $`\operatorname{Dist}(G) \otimes \operatorname{Dist}(H)` with
+$`\operatorname{Dist}(G \times H)` is the exterior product. -/
 @[simp]
 theorem distributionAlgebraTensorEquiv_apply
     [∀ n, Module.Finite R (A ⧸ AugmentationIdeal R A ^ (n + 1))]
@@ -331,8 +336,8 @@ theorem distributionAlgebraTensorEquiv_apply
     distributionAlgebraTensorEquiv R A B t = distributionAlgebraTensor R A B t :=
   AlgEquiv.ofBijective_apply _ _ t
 
-/-- The inverse of the identification of `Dist(G) ⊗ Dist(H)` with `Dist(G × H)` recovers a
-tensor from its exterior product. -/
+/-- The inverse of the identification of $`\operatorname{Dist}(G) \otimes \operatorname{Dist}(H)`
+with $`\operatorname{Dist}(G \times H)` recovers a tensor from its exterior product. -/
 @[simp]
 theorem distributionAlgebraTensorEquiv_symm_apply_distributionAlgebraTensor
     [∀ n, Module.Finite R (A ⧸ AugmentationIdeal R A ^ (n + 1))]
@@ -342,7 +347,8 @@ theorem distributionAlgebraTensorEquiv_symm_apply_distributionAlgebraTensor
   (distributionAlgebraTensorEquiv R A B).symm_apply_apply t
 
 /-- The exterior product of the tensor corresponding to a distribution on $`G \times H` under the
-identification of `Dist(G) ⊗ Dist(H)` with `Dist(G × H)` is that distribution. -/
+identification of $`\operatorname{Dist}(G) \otimes \operatorname{Dist}(H)` with
+$`\operatorname{Dist}(G \times H)` is that distribution. -/
 @[simp]
 theorem distributionAlgebraTensor_distributionAlgebraTensorEquiv_symm_apply
     [∀ n, Module.Finite R (A ⧸ AugmentationIdeal R A ^ (n + 1))]
@@ -352,9 +358,11 @@ theorem distributionAlgebraTensor_distributionAlgebraTensorEquiv_symm_apply
   (distributionAlgebraTensorEquiv_apply _).symm.trans
     ((distributionAlgebraTensorEquiv R A B).apply_symm_apply ξ)
 
-/-- The exterior product `Dist(G) ⊗ Dist(H) → Dist(G × H)` is bijective when the augmentation
-ideal of $`G` is finitely generated and the jets of $`G` are projective. Over a field the second
-condition always holds, so this is the case of an algebraic monoid $`G` over a field. -/
+/-- The exterior product
+$`\operatorname{Dist}(G) \otimes \operatorname{Dist}(H) \to \operatorname{Dist}(G \times H)` is
+bijective when the augmentation ideal of $`G` is finitely generated and the jets of $`G` are
+projective. Over a field the second condition always holds, so this is the case of an algebraic
+monoid $`G` over a field. -/
 theorem distributionAlgebraTensor_bijective_of_fg
     [∀ n, Module.Projective R (A ⧸ AugmentationIdeal R A ^ (n + 1))]
     (h : (AugmentationIdeal R A).FG) : Function.Bijective (distributionAlgebraTensor R A B) :=

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Points
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 
+set_option doc.verso true
+
 /-!
 # Polynomial point maps for the general linear group
 
@@ -27,7 +29,7 @@ universe u v
 variable {R : Type u} [CommRing R] {N : ℕ}
 variable {A : Type v} [CommRing A] [Algebra R A]
 
-/-- Applying the inclusion `A[X] → A[T;T⁻¹]` to a general-linear point applies that
+/-- Applying the inclusion $`A[X] \to A[T;T^{-1}]` to a general-linear point applies that
 inclusion entrywise to its matrix. -/
 theorem pointsMulEquiv_ofPolyPoint
     (F : WithConv (coordinateHopfAlgebra R N →ₐ[R] Polynomial A)) :

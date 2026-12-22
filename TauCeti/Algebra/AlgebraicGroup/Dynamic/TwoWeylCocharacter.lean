@@ -7,51 +7,58 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Diagonalizable
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.RootDatum.TwoWeylCocharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dynamic subgroups of the cocharacter `2ρ^∨`
+# Dynamic subgroups of the cocharacter $`2\rho^\vee`
 
-Let `P` be a root datum with character lattice `M` and a base `b`, and let
-`π : H →ₐc[R] R[Multiplicative M]` present a homomorphism `T → G = Spec H` from the split torus
-`T = D(M)` with character lattice `M`, for instance a chosen split maximal torus. Through `π`, the
-sum of the positive coroots `RootPairing.twoWeylCocharacter P b` becomes the cocharacter
-`λ = 2ρ^∨` of `G`.
+Let $`P` be a root datum with character lattice $`M` and a base $`b`, and let an $`R`-bialgebra
+homomorphism $`\pi` from $`H` to the group algebra $`R[\operatorname{Multiplicative}(M)]` present a
+homomorphism $`T \to G = \operatorname{Spec} H` from the split torus $`T = D(M)` with character
+lattice $`M`, for instance a chosen split maximal torus. Through $`\pi`, the sum of the positive
+coroots {name}`RootPairing.twoWeylCocharacter` of $`P` and $`b` becomes the cocharacter
+$`\lambda = 2\rho^\vee` of $`G`.
 
-Its adjoint weights are read off from the `T`-weights, `⟨α, 2ρ^∨⟩ = 2 ht(α)` on the roots: the
-root space `𝔤_α` has weight `2 ht(α)` for `2ρ^∨`, so `Ad(2ρ^∨(u))` multiplies a root vector of `α`
-by `u ^ (2 ht(α))`. In particular the root space of every positive root lies in the Lie algebra of
-the dynamic unipotent subgroup `U_G(λ)`, with no further hypothesis. If moreover every nontrivial
-`T`-weight of the adjoint representation is a root of `P`, as for the diagonal torus of `GL_n` with
-its diagonal root datum, then `2ρ^∨` grades the Lie algebra by twice the height, and the three
-dynamic Lie algebras are determined by the base:
+Its adjoint weights are read off from the $`T`-weights,
+$`\langle \alpha, 2\rho^\vee \rangle = 2 \operatorname{ht}(\alpha)` on the roots: the root space
+$`\mathfrak{g}_{\alpha}` has weight $`2 ht(\alpha)` for $`2\rho^\vee`, so
+$`\operatorname{Ad}(2\rho^\vee(u))` multiplies a root vector of $`\alpha` by $`u^{2 ht(\alpha)}`. In
+particular the root space of every positive root lies in the Lie algebra of the dynamic unipotent
+subgroup $`U_G(\lambda)`, with no further hypothesis. If moreover every nontrivial $`T`-weight of
+the adjoint representation is a root of $`P`, as for the diagonal torus of $`\operatorname{GL}_n`
+with its diagonal root datum, then $`2\rho^\vee` grades the Lie algebra by twice the height, and the
+three dynamic Lie algebras are determined by the base:
 
-```text
+```
 Lie U_G(2ρ^∨) = ⊕_{α > 0} 𝔤_α,   Lie Z_G(2ρ^∨) = 𝔤_0,   Lie P_G(2ρ^∨) = 𝔤_0 ⊕ ⊕_{α > 0} 𝔤_α.
 ```
 
-Here `𝔤_0` is the trivial weight space, the weight space `Derivation.adjointWeightSpace π 1` of the
-trivial character. These are statements about Lie algebras only: no comparison of `P_G(2ρ^∨)` with a
-Borel subgroup is made here. None of them needs a field, smoothness or reductivity.
+Here $`\mathfrak{g}_0` is the trivial weight space, the weight space
+$`\operatorname{adjointWeightSpace}(\pi, 1)` of the trivial character. These are statements about
+Lie algebras only: no comparison of $`P_G(2\rho^\vee)` with a Borel subgroup is made here. None of
+them needs a field, smoothness or reductivity.
 
 ## Main declarations
 
-* `BialgHom.adjointWeightSpace_root_le_adjointWeightSpace_cocharacter_twoWeylCocharacter`: the root
-  space `𝔤_α` has weight `2 ht(α)` for `2ρ^∨`.
-* `BialgHom.adjointWeightSpace_cocharacter_twoWeylCocharacter`: the weight spaces of `2ρ^∨` are
-  sums of root spaces of a fixed height.
-* `BialgHom.map_adjointWeightSpace_root_le_lieSubalgebra_unipotent_twoWeylCocharacter`: a
-  positive root space lies in `Lie U_G(2ρ^∨)`.
-* `BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_cocharacter_twoWeylCocharacter_toSubmodule`:
-  `Lie U_G(2ρ^∨)` is the sum of the positive root spaces.
-* `BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_cocharacter_twoWeylCocharacter_toSubmodule`:
-  `Lie P_G(2ρ^∨)` is the trivial weight space plus the positive root spaces.
-* `BialgHom.lieSubalgebra_leviDefiningHopfIdeal_cocharacter_twoWeylCocharacter_toSubmodule`:
-  `Lie Z_G(2ρ^∨)` is the trivial weight space.
+* {forward}`BialgHom.adjointWeightSpace_root_le_adjointWeightSpace_cocharacter_twoWeylCocharacter`:
+  the root space $`\mathfrak{g}_{\alpha}` has weight $`2 ht(\alpha)` for $`2\rho^\vee`.
+* {forward}`BialgHom.adjointWeightSpace_cocharacter_twoWeylCocharacter`: the weight spaces of
+  $`2\rho^\vee` are sums of root spaces of a fixed height.
+* {forward}`BialgHom.map_adjointWeightSpace_root_le_lieSubalgebra_unipotent_twoWeylCocharacter`: a
+  positive root space lies in $`\operatorname{Lie} U_G(2\rho^\vee)`.
+* {forward}`BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_cocharacter_twoWeylCocharacter_toSubmodule`:
+  $`\operatorname{Lie} U_G(2\rho^\vee)` is the sum of the positive root spaces.
+* {forward}`BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_cocharacter_twoWeylCocharacter_toSubmodule`:
+  $`\operatorname{Lie} P_G(2\rho^\vee)` is the trivial weight space plus the positive root spaces.
+* {forward}`BialgHom.lieSubalgebra_leviDefiningHopfIdeal_cocharacter_twoWeylCocharacter_toSubmodule`:
+  $`\operatorname{Lie} Z_G(2\rho^\vee)` is the trivial weight space.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 13 and 21.
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 13 and 21.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
 -/
 
 public section
@@ -71,9 +78,10 @@ variable {R : Type u} {H : Type u} {ι : Type v} {M : Type w} {N : Type x} [Comm
   (π : H →ₐc[R] MonoidAlgebra R (Multiplicative M))
   [Finite ι] {P : RootDatum ι M N} [P.IsReduced] (b : P.Base)
 
-/-- **The cocharacter `2ρ^∨` acts on a root space with weight twice the height of the root.** The
-root space `𝔤_α` lies in the weight space of `2ρ^∨` of weight `2 ht(α)`; on points, `Ad(2ρ^∨(u))`
-multiplies a root vector of `α` by `u ^ (2 ht(α))`. -/
+/-- *The cocharacter $`2\rho^\vee` acts on a root space with weight twice the height of the root.*
+The root space $`\mathfrak{g}_{\alpha}` lies in the weight space of $`2\rho^\vee` of weight
+$`2 ht(\alpha)`; on points, $`\operatorname{Ad}(2\rho^\vee(u))` multiplies a root vector of
+$`\alpha` by $`u^{2 ht(\alpha)}`. -/
 theorem adjointWeightSpace_root_le_adjointWeightSpace_cocharacter_twoWeylCocharacter (i : ι) :
     Derivation.adjointWeightSpace π (Multiplicative.ofAdd (P.root i)) ≤
       Derivation.adjointWeightSpace
@@ -86,8 +94,8 @@ theorem adjointWeightSpace_root_le_adjointWeightSpace_cocharacter_twoWeylCochara
       2 * b.height i) ↦ Derivation.adjointWeightSpace π χ) _
     (P.pairing_ofAdd_root_twoWeylCocharacter b i) le_rfl
 
-/-- **A positive root space lies in the Lie algebra of the dynamic unipotent subgroup of
-`2ρ^∨`.** The root `α` pairs to `2 ht(α) > 0` with `2ρ^∨`. -/
+/-- *A positive root space lies in the Lie algebra of the dynamic unipotent subgroup of
+$`2\rho^\vee`.* The root $`\alpha` pairs to $`2 ht(\alpha) > 0` with $`2\rho^\vee`. -/
 theorem map_adjointWeightSpace_root_le_lieSubalgebra_unipotent_twoWeylCocharacter {i : ι}
     (hi : i ∈ posRoots P b) :
     (Derivation.adjointWeightSpace π (Multiplicative.ofAdd (P.root i))).map
@@ -105,10 +113,10 @@ variable (hroots : Derivation.nontrivialAdjointWeights π ⊆
   Set.range fun i ↦ Multiplicative.ofAdd (P.root i))
 include hroots
 
-/-- **The cocharacter `2ρ^∨` grades the Lie algebra by twice the height**, when every nontrivial
-adjoint weight is a root: its weight space of weight `n` is the sum of the root spaces of the roots
-`i` with `2 * b.height i = n`, together with the trivial weight space when `n = 0`. In particular
-it vanishes for odd `n`. -/
+/-- *The cocharacter $`2\rho^\vee` grades the Lie algebra by twice the height*, when every
+nontrivial adjoint weight is a root: its weight space of weight {lean}`n` is the sum of the root
+spaces of the roots $`i` with {lean}`fun (i : ι) ↦ 2 * b.height i = n`, together with the trivial
+weight space when $`n = 0`. In particular it vanishes for odd {lean}`n`. -/
 theorem adjointWeightSpace_cocharacter_twoWeylCocharacter (n : ℤ) :
     Derivation.adjointWeightSpace
         ((AddMonoidAlgebra.toMultiplicativeBialgEquiv R R ℤ).toBialgHom.comp
@@ -121,8 +129,8 @@ theorem adjointWeightSpace_cocharacter_twoWeylCocharacter (n : ℤ) :
     DiagonalizableGroup.pairing_one_left]
   simp_rw [P.pairing_ofAdd_root_twoWeylCocharacter b, eq_comm (a := (0 : ℤ))]
 
-/-- **The Lie algebra of the dynamic unipotent subgroup of `2ρ^∨` is the sum of the positive root
-spaces**, when every nontrivial adjoint weight is a root. -/
+/-- *The Lie algebra of the dynamic unipotent subgroup of $`2\rho^\vee` is the sum of the positive
+root spaces*, when every nontrivial adjoint weight is a root. -/
 theorem lieSubalgebra_unipotentDefiningHopfIdeal_cocharacter_twoWeylCocharacter_toSubmodule :
     ((π.cocharacter (P.twoWeylCocharacter b)).unipotentDefiningHopfIdeal.lieSubalgebra
         (B := R)).toSubmodule =
@@ -133,8 +141,8 @@ theorem lieSubalgebra_unipotentDefiningHopfIdeal_cocharacter_twoWeylCocharacter_
   simp_rw [P.pairing_ofAdd_root_twoWeylCocharacter_pos_iff b, lt_irrefl, iSup_false,
     bot_sup_eq]
 
-/-- **The Lie algebra of the dynamic parabolic subgroup of `2ρ^∨` is the trivial weight space plus
-the positive root spaces**, when every nontrivial adjoint weight is a root. -/
+/-- *The Lie algebra of the dynamic parabolic subgroup of $`2\rho^\vee` is the trivial weight space
+plus the positive root spaces*, when every nontrivial adjoint weight is a root. -/
 theorem lieSubalgebra_parabolicDefiningHopfIdeal_cocharacter_twoWeylCocharacter_toSubmodule :
     ((Cocharacter.parabolicDefiningHopfIdeal
         (π.cocharacter (P.twoWeylCocharacter b))).lieSubalgebra (B := R)).toSubmodule =
@@ -155,8 +163,8 @@ variable {R H M : Type u} {ι : Type v} {N : Type x} [CommRing R] [CommRing H] [
   {π : H →ₐc[R] MonoidAlgebra R (Multiplicative M)}
   [Finite ι] {P : RootDatum ι M N} [P.IsReduced] (b : P.Base)
 
-/-- **The Lie algebra of the dynamic Levi subgroup of `2ρ^∨` is the trivial weight space**, when
-every nontrivial adjoint weight is a root: no root pairs to `0` with `2ρ^∨`. -/
+/-- *The Lie algebra of the dynamic Levi subgroup of $`2\rho^\vee` is the trivial weight space*,
+when every nontrivial adjoint weight is a root: no root pairs to $`0` with $`2\rho^\vee`. -/
 theorem lieSubalgebra_leviDefiningHopfIdeal_cocharacter_twoWeylCocharacter_toSubmodule
     (hroots : Derivation.nontrivialAdjointWeights π ⊆
       Set.range fun i ↦ Multiplicative.ofAdd (P.root i)) :

@@ -11,32 +11,38 @@ import TauCeti.Algebra.Polynomial.Laurent.Basic
 import TauCeti.Algebra.Polynomial.Laurent.Detection
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nontrivial entrywise field endomorphisms with infinitely many fixed points are not algebraic
 
-A field endomorphism `σ : K →+* K` acts entrywise on `GL_n(K)`. This file shows that, as soon as
-`σ` fixes infinitely many elements, this map on `K`-points is not regular unless `σ` is the
-identity or `n = 0`. Regular functions on `GL_n` are the elements of the coordinate Hopf algebra
-`K[Xᵢⱼ][det(X)⁻¹]`, evaluated at `K`-points through `TauCeti.GeneralLinear.generalLinearToPoint`.
-No matrix entry `g ↦ σ (g i j)` is such a function, and consequently no `K`-algebra endomorphism
-of the coordinate algebra (that is, no endomorphism of the variety `GL_n`, and in particular no
-algebraic representation `GL_n → GL_n`) induces the entrywise map on `K`-points.
+A field endomorphism $`\sigma` of $`K` (a ring homomorphism from $`K` to itself) acts entrywise on
+$`\operatorname{GL}_n(K)`. This file shows that, as soon as $`\sigma` fixes infinitely many
+elements, this map on $`K`-points is not regular unless $`\sigma` is the identity or $`n = 0`.
+Regular functions on $`\operatorname{GL}_n` are the elements of the coordinate Hopf algebra
+$`K[X_{ij}][\det(X)^{-1}]`, evaluated at $`K`-points through
+{name}`TauCeti.GeneralLinear.generalLinearToPoint`. No matrix entry $`g \mapsto \sigma(g(i, j))` is
+such a function, and consequently no $`K`-algebra endomorphism of the coordinate algebra (that is,
+no endomorphism of the variety $`\operatorname{GL}_n`, and in particular no algebraic representation
+$`\operatorname{GL}_n \to \operatorname{GL}_n`) induces the entrywise map on $`K`-points.
 
-The main example is complex conjugation on `GL_n(ℂ)`: it is an automorphism of the abstract group
-`GL_n(ℂ)`, but for `n > 0` it is not a complex algebraic representation. For `n = 0` the group is
-trivial and conjugation is induced by the identity.
+The main example is complex conjugation on $`\operatorname{GL}_n(\mathbb{C})`: it is an automorphism
+of the abstract group $`\operatorname{GL}_n(\mathbb{C})`, but for $`n > 0` it is not a complex
+algebraic representation. For $`n = 0` the group is trivial and conjugation is induced by the
+identity.
 
 ## Main results
 
-* `RingHom.eq_id_of_forall_generalLinearToPoint_eq`: a regular function on `GL_n` whose value at
-  every `g` is `σ (g i j)` forces `σ = id`.
-* `RingHom.exists_algHom_pointToGeneralLinear_comp_eq_map_iff`: the entrywise map induced by `σ`
-  on `K`-points comes from a `K`-algebra endomorphism of the coordinate algebra if and only if
-  `n = 0` or `σ = id`.
-* `TauCeti.GeneralLinear.exists_algHom_pointToGeneralLinear_comp_eq_map_starRingEnd_iff`:
-  entrywise complex conjugation on `GL_n(ℂ)` is induced by an endomorphism of the coordinate
-  algebra if and only if `n = 0`.
+* {forward}`RingHom.eq_id_of_forall_generalLinearToPoint_eq`: a regular function on
+  $`\operatorname{GL}_n` whose value at every $`g` is $`\sigma(g(i, j))` forces $`\sigma = id`.
+* {forward}`RingHom.exists_algHom_pointToGeneralLinear_comp_eq_map_iff`: the entrywise map induced
+  by $`\sigma` on $`K`-points comes from a $`K`-algebra endomorphism of the coordinate algebra if
+  and only if $`n = 0` or $`\sigma = id`.
+* {forward}`TauCeti.GeneralLinear.exists_algHom_pointToGeneralLinear_comp_eq_map_starRingEnd_iff`:
+  entrywise complex conjugation on $`\operatorname{GL}_n(\mathbb{C})` is induced by an endomorphism
+  of the coordinate algebra if and only if $`n = 0`.
 -/
 
 public section
@@ -50,10 +56,10 @@ variable {K : Type*} [Field K] {n : ℕ}
 
 open TauCeti.GeneralLinear
 
-/-- **No matrix entry twisted by a nontrivial field endomorphism with infinitely many fixed points
-is a regular function on `GL_n`.** Let `σ` be an endomorphism of `K` fixing infinitely many
-elements. If a regular function `f` on `GL_n` takes the value `σ (g i j)` at every
-`g ∈ GL_n(K)`, then `σ` is the identity. -/
+/-- *No matrix entry twisted by a nontrivial field endomorphism with infinitely many fixed points is
+a regular function on $`\operatorname{GL}_n`.* Let {lean}`σ` be an endomorphism of {lean}`K` fixing
+infinitely many elements. If a regular function {lean}`f` on $`\operatorname{GL}_n` takes the value
+$`\sigma(g(i, j))` at every $`g \in \operatorname{GL}_n(K)`, then {lean}`σ` is the identity. -/
 theorem eq_id_of_forall_generalLinearToPoint_eq (σ : K →+* K)
     (hσ : {x : K | σ x = x}.Infinite) {i j : Fin n} (f : coordinateHopfAlgebra K n)
     (h : ∀ g : GL (Fin n) K, (generalLinearToPoint (R := K) n g).ofConv f = σ (g i j)) :
@@ -73,12 +79,12 @@ theorem eq_id_of_forall_generalLinearToPoint_eq (σ : K →+* K)
     (toConv_comp_generalLinearToPoint_ofConv n (TauCeti.laurentEval (R := K) u) γ)
   simpa [h, hγ, TauCeti.laurentEval_eq_eval₂] using hu
 
-/-- **Nontrivial entrywise field endomorphisms with infinitely many fixed points are not
-algebraic on `GL_n`.** Let `σ` be an endomorphism of `K` fixing infinitely many elements. The
-map `g ↦ σ g` on `K`-points of `GL_n` is induced by a `K`-algebra endomorphism `φ` of the
-coordinate algebra, acting on points by precomposition, if and only if `n = 0` or `σ` is the
-identity. Bialgebra endomorphisms, which are the endomorphisms of the algebraic group `GL_n`, are
-a special case. -/
+/-- *Nontrivial entrywise field endomorphisms with infinitely many fixed points are not algebraic on
+$`\operatorname{GL}_n`.* Let {lean}`σ` be an endomorphism of {lean}`K` fixing infinitely many
+elements. The map $`g \mapsto \sigma g` on {lean}`K`-points of $`\operatorname{GL}_n` is induced by
+a {lean}`K`-algebra endomorphism $`\varphi` of the coordinate algebra, acting on points by
+precomposition, if and only if $`n = 0` or {lean}`σ` is the identity. Bialgebra endomorphisms, which
+are the endomorphisms of the algebraic group $`\operatorname{GL}_n`, are a special case. -/
 theorem exists_algHom_pointToGeneralLinear_comp_eq_map_iff (σ : K →+* K)
     (hσ : {x : K | σ x = x}.Infinite) :
     (∃ φ : coordinateHopfAlgebra K n →ₐ[K] coordinateHopfAlgebra K n,
@@ -104,9 +110,10 @@ namespace TauCeti.GeneralLinear
 
 variable {n : ℕ}
 
-/-- **Complex conjugation on `GL_n(ℂ)` is not a complex algebraic representation.** Entrywise
-conjugation on the complex points of `GL_n` is induced by a `ℂ`-algebra endomorphism of the
-coordinate algebra, acting on points by precomposition, if and only if `n = 0`. -/
+/-- *Complex conjugation on $`\operatorname{GL}_n(\mathbb{C})` is not a complex algebraic
+representation.* Entrywise conjugation on the complex points of $`\operatorname{GL}_n` is induced by
+a $`\mathbb{C}`-algebra endomorphism of the coordinate algebra, acting on points by precomposition,
+if and only if $`n = 0`. -/
 theorem exists_algHom_pointToGeneralLinear_comp_eq_map_starRingEnd_iff :
     (∃ φ : coordinateHopfAlgebra ℂ n →ₐ[ℂ] coordinateHopfAlgebra ℂ n,
       ∀ x : WithConv (coordinateHopfAlgebra ℂ n →ₐ[ℂ] ℂ),

@@ -8,35 +8,38 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Levi.Decomposition
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the represented weight-parabolic limit
 
-Let `w : Fin N → ℤ`. The dynamic limit from the weight parabolic `P(w)` to its Levi
-subgroup `L(w)` is already represented by a morphism of affine group schemes. This file
-identifies its scheme-theoretic kernel with the represented weight-unipotent subgroup `U(w)`.
-Thus the pointwise identity
+Let $`w \colon \operatorname{Fin}(N) \to \mathbb{Z}`. The dynamic limit from the weight parabolic
+$`P(w)` to its Levi subgroup $`L(w)` is already represented by a morphism of affine group schemes.
+This file identifies its scheme-theoretic kernel with the represented weight-unipotent subgroup
+$`U(w)`. Thus the pointwise identity
 
-```text
+```
 U(w)(A) = ker (P(w)(A) → L(w)(A))
 ```
 
-holds at the level of defining Hopf ideals, not only after choosing a value algebra `A`.
+holds at the level of defining Hopf ideals, not only after choosing a value algebra $`A`.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.mem_weightUnipotentInParabolicPointsSubgroup_iff_limit_eq_one`:
+* {forward}`TauCeti.GeneralLinear.Dynamic.mem_weightUnipotentInParabolicPointsSubgroup_iff_limit_eq_one`:
   a represented parabolic point belongs to the relative unipotent subgroup exactly when its
   represented dynamic limit is the identity.
-* `TauCeti.GeneralLinear.Dynamic.kernelHopfIdeal_weightParabolicLimitCoordinateMap`: the kernel
-  Hopf ideal of the represented limit is the relative weight-unipotent Hopf ideal.
-* `TauCeti.GeneralLinear.Dynamic.weightParabolicLimitKernelIso`: the resulting canonical
+* {forward}`TauCeti.GeneralLinear.Dynamic.kernelHopfIdeal_weightParabolicLimitCoordinateMap`: the
+  kernel Hopf ideal of the represented limit is the relative weight-unipotent Hopf ideal.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightParabolicLimitKernelIso`: the resulting canonical
   isomorphism from the scheme-theoretic kernel to the weight-unipotent group scheme.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 
 The kernel identification is the normal-factor input for identifying the represented weight
 parabolic with the semidirect product of its weight-unipotent and weight-Levi subgroups.

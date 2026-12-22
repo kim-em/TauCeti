@@ -10,35 +10,40 @@ public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Centralizer.Basic
 import TauCeti.Algebra.AlgebraicGroup.Dynamic.Tangent.Weights
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynamic Levi subgroups and centralizers of cocharacter differentials
 
-Let `l : H →ₐc[R] R[T;T⁻¹]` be a cocharacter of an affine group scheme `G = Spec H`. Differentiating
-`l` at a tangent vector `b` of `𝔾ₘ` yields a tangent vector of `G` whose associated dual-number
-point is `l(1 + ε b)`
-(`BialgHom.derivationMulEquivTangentKer_derivationComp_tangentLinearEquiv_symm` in
-`MultiplicativeGroup.Tangent`).
+Let $`l`, an $`R`-bialgebra homomorphism from $`H` to $`R[T;T^{-1}]`, be a cocharacter of an affine
+group scheme $`G = \operatorname{Spec} H`. Differentiating $`l` at a tangent vector $`b` of
+$`\mathbb{G}_m` yields a tangent vector of $`G` whose associated dual-number point is
+$`l(1 + \varepsilon b)`
+({name}`BialgHom.derivationMulEquivTangentKer_derivationComp_tangentLinearEquiv_symm` in
+{module}`TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Tangent`).
 
-Over a field `k` where `H` has finite-dimensional augmentation cotangent space, this tangent-point
-compatibility shows that every algebra-valued point of the dynamic Levi subgroup `Z_G(l)` commutes
-with the dual-number point of the unit tangent differential `h = dl(1)`, so `Z_G(l)` is a closed
-subgroup scheme of the centralizer `C_G(h)`
-(`BialgHom.centralizerHopfIdeal_le_leviDefiningHopfIdeal`), without requiring characteristic zero.
-In characteristic zero, both closed subgroup schemes have the same Lie algebra `ker (ad h)`
-(`BialgHom.lieSubalgebra_leviDefiningHopfIdeal_eq_centralizerHopfIdeal`).
+Over a field $`k` where $`H` has finite-dimensional augmentation cotangent space, this tangent-point
+compatibility shows that every algebra-valued point of the dynamic Levi subgroup $`Z_G(l)` commutes
+with the dual-number point of the unit tangent differential $`h = \operatorname{dl}(1)`, so
+$`Z_G(l)` is a closed subgroup scheme of the centralizer $`C_G(h)`
+({forward}`BialgHom.centralizerHopfIdeal_le_leviDefiningHopfIdeal`), without requiring
+characteristic zero. In characteristic zero, both closed subgroup schemes have the same Lie algebra
+$`\ker(\operatorname{ad}(h))`
+({forward}`BialgHom.lieSubalgebra_leviDefiningHopfIdeal_eq_centralizerHopfIdeal`).
 
 ## Main declarations
 
-* `BialgHom.centralizerHopfIdeal_le_leviDefiningHopfIdeal`: the dynamic Levi subgroup `Z_G(l)` is a
-  closed subgroup scheme of the centralizer `C_G(dl(1))`.
-* `BialgHom.lieSubalgebra_leviDefiningHopfIdeal_eq_centralizerHopfIdeal`: in characteristic zero,
-  `Z_G(l)` and `C_G(dl(1))` have the same tangent Lie algebra.
+* {forward}`BialgHom.centralizerHopfIdeal_le_leviDefiningHopfIdeal`: the dynamic Levi subgroup
+  $`Z_G(l)` is a closed subgroup scheme of the centralizer $`C_G(dl(1))`.
+* {forward}`BialgHom.lieSubalgebra_leviDefiningHopfIdeal_eq_centralizerHopfIdeal`: in characteristic
+  zero, $`Z_G(l)` and $`C_G(dl(1))` have the same tangent Lie algebra.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 13.
 -/
 
 public section
@@ -54,8 +59,8 @@ universe u
 variable {k H : Type u} [Field k] [CommRing H] [HopfAlgebra k H]
   [Module.Finite k (Bialgebra.CotangentSpace k H)]
 
-/-- **In characteristic zero, the dynamic Levi subgroup `Z_G(l)` of a cocharacter `l` and the
-centralizer `C_G(dl(1))` of its unit tangent differential have the same tangent Lie algebra.** -/
+/-- *In characteristic zero, the dynamic Levi subgroup $`Z_G(l)` of a cocharacter {lean}`l` and the
+centralizer $`C_G(dl(1))` of its unit tangent differential have the same tangent Lie algebra.* -/
 theorem lieSubalgebra_leviDefiningHopfIdeal_eq_centralizerHopfIdeal [CharZero k]
     (l : H →ₐc[k] LaurentPolynomial k) : (leviDefiningHopfIdeal l).lieSubalgebra (B := k) =
       (TauCeti.centralizerHopfIdeal H
@@ -66,9 +71,9 @@ theorem lieSubalgebra_leviDefiningHopfIdeal_eq_centralizerHopfIdeal [CharZero k]
   rw [l.lieSubalgebra_leviDefiningHopfIdeal_eq_eigenspace, Module.End.eigenspace_zero,
     TauCeti.lieSubalgebra_centralizerHopfIdeal, LieEquiv.apply_symm_apply]
 
-/-- **The dynamic Levi subgroup `Z_G(l)` of a cocharacter `l` is a closed subgroup scheme of the
-centralizer `C_G(dl(1))` of its unit tangent differential** (contravariantly, the centralizer ideal
-lies in the Levi ideal). This holds in arbitrary characteristic. -/
+/-- *The dynamic Levi subgroup $`Z_G(l)` of a cocharacter {lean}`l` is a closed subgroup scheme of
+the centralizer $`C_G(dl(1))` of its unit tangent differential* (contravariantly, the centralizer
+ideal lies in the Levi ideal). This holds in arbitrary characteristic. -/
 theorem centralizerHopfIdeal_le_leviDefiningHopfIdeal (l : H →ₐc[k] LaurentPolynomial k) :
     TauCeti.centralizerHopfIdeal H ((Derivation.cotangentDualLieEquiv (R := k) (H := H)).symm
         (derivationComp (B := k) l

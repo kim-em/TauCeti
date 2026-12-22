@@ -10,30 +10,34 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Levi.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Functor
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Levi.Representability
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representability of dynamic weight Levis
 
-The weight-Levi subgroup scheme of `GL_N` represents the dynamic Levi attached to the
-cocharacter `t ↦ diag(t ^ w i)`. On points, both descriptions say exactly that the `(i,j)`
-entry vanishes whenever `w i ≠ w j`.
+The weight-Levi subgroup scheme of $`\operatorname{GL}_N` represents the dynamic Levi attached to
+the cocharacter $`t \mapsto \operatorname{diag}(t^{w(i)})`. On points, both descriptions say exactly
+that the $`(i,j)` entry vanishes whenever $`w i \ne w j`.
 
-The construction and its naturality follow the representing interface for the weight parabolic
-in `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Parabolic.Basic`, with the Levi
-cut out as the intersection of the two opposite weight parabolics.
+The construction and its naturality follow the representing interface for the weight parabolic in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Parabolic.Basic`, with
+the Levi cut out as the intersection of the two opposite weight parabolics.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.mem_weightLeviDefiningPointsSubgroup_iff`: membership in the
-  Hopf-ideal cut-out agrees with dynamic-Levi membership.
-* `TauCeti.GeneralLinear.Dynamic.weightLeviPointsIso`: the natural representing isomorphism.
-* `TauCeti.GeneralLinear.Dynamic.leviDefiningHopfIdeal_weightCocharacter`: the defining Hopf ideal
-  of the dynamic Levi is the weight-Levi Hopf ideal.
+* {forward}`TauCeti.GeneralLinear.Dynamic.mem_weightLeviDefiningPointsSubgroup_iff`: membership in
+  the Hopf-ideal cut-out agrees with dynamic-Levi membership.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightLeviPointsIso`: the natural representing
+  isomorphism.
+* {forward}`TauCeti.GeneralLinear.Dynamic.leviDefiningHopfIdeal_weightCocharacter`: the defining
+  Hopf ideal of the dynamic Levi is the weight-Levi Hopf ideal.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section

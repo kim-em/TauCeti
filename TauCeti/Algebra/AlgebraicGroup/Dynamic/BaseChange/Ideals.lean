@@ -20,10 +20,10 @@ The defining Hopf ideals of the dynamic parabolic, Levi, and unipotent subgroup 
 with arbitrary extension of the base ring. Thus formation of these closed subgroup
 schemes commutes with base change, including passage to geometric fibres.
 
-The proof compares points over every commutative value algebra using `Dynamic.BaseChange.Points`,
-then recovers the defining ideals by their universal quotient points. No reducedness or flatness
-assumption is needed; in particular the result retains infinitesimal subgroup structure. The
-existing
+The proof compares points over every commutative value algebra using
+{module}`TauCeti.Algebra.AlgebraicGroup.Dynamic.BaseChange.Points`, then recovers the defining
+ideals by their universal quotient points. No reducedness or flatness assumption is needed; in
+particular the result retains infinitesimal subgroup structure. The existing
 {name (full := TauCeti.CommHopfAlgCat.quotientBaseChangeIso)}`CommHopfAlgCat.quotientBaseChangeIso`
 turns these ideal identities into the corresponding coordinate-algebra isomorphisms.
 

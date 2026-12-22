@@ -7,39 +7,44 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Levi.Representability
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Unipotent.Representability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynamic subgroups of a power of a cocharacter
 
-For a cocharacter `λ : 𝔾ₘ → G` and an integer `n`, the power `λⁿ : t ↦ λ(tⁿ)` is again a
-cocharacter. On coordinates it is `λ` followed by the substitution `T ↦ Tⁿ` of the Laurent
-variable, so conjugation by the generic point of `λⁿ` is conjugation by the generic point of `λ`
-followed by that substitution. For `n > 0` the substitution matches the negative coefficients
-of the two conjugation families and preserves the constant coefficient. Hence
+For a cocharacter $`\lambda : \mathbb{G}_m \to G` and an integer $`n`, the power
+$`\lambda^n : t \mapsto \lambda(t^n)` is again a cocharacter. On coordinates it is $`\lambda`
+followed by the substitution $`T \mapsto T^n` of the Laurent variable, so conjugation by the generic
+point of $`\lambda^n` is conjugation by the generic point of $`\lambda` followed by that
+substitution. For $`n > 0` the substitution matches the negative coefficients of the two conjugation
+families and preserves the constant coefficient. Hence
 
-* `P(λⁿ) = P(λ)` and `U(λⁿ) = U(λ)` for `n > 0`, and the two limit homomorphisms agree;
-* `Z(λⁿ) = Z(λ)` for `n ≠ 0`, because the substitution is injective.
+* $`P(\lambda^n) = P(\lambda)` and $`U(\lambda^n) = U(\lambda)` for $`n > 0`, and the two limit
+  homomorphisms agree;
+* $`Z(\lambda^n) = Z(\lambda)` for $`n \ne 0`, because the substitution is injective.
 
 These hold on points over every commutative value semiring, and for the defining Hopf ideals
 over a commutative ring, with no field, smoothness or finite-type hypothesis. The power
-`BialgHom.powCocharacter` and its point formula are in
-`TauCeti.Algebra.AlgebraicGroup.Dynamic.Points`.
+{name}`BialgHom.powCocharacter` and its point formula are in
+{module}`TauCeti.Algebra.AlgebraicGroup.Dynamic.Points`.
 
 ## Main declarations
 
-* `BialgHom.conjugate_powCocharacter`: generic conjugation by `λⁿ` is generic conjugation by
-  `λ` followed by `T ↦ Tⁿ`; `BialgHom.coeff_conjugate_powCocharacter` is its coefficientwise
-  form.
-* `BialgHom.parabolic_powCocharacter`, `BialgHom.levi_powCocharacter`,
-  `BialgHom.unipotent_powCocharacter` and `BialgHom.limit_powCocharacter`: the dynamic subgroups
-  and the limit homomorphism of `λⁿ`.
-* `BialgHom.parabolicDefiningHopfIdeal_powCocharacter`,
-  `BialgHom.leviDefiningHopfIdeal_powCocharacter` and
-  `BialgHom.unipotentDefiningHopfIdeal_powCocharacter`: the same closed subgroup schemes.
+* {forward}`BialgHom.conjugate_powCocharacter`: generic conjugation by $`\lambda^n` is generic
+  conjugation by $`\lambda` followed by $`T \mapsto T^n`;
+  {forward}`BialgHom.coeff_conjugate_powCocharacter` is its coefficientwise form.
+* {forward}`BialgHom.parabolic_powCocharacter`, {forward}`BialgHom.levi_powCocharacter`,
+  {forward}`BialgHom.unipotent_powCocharacter` and {forward}`BialgHom.limit_powCocharacter`: the
+  dynamic subgroups and the limit homomorphism of $`\lambda^n`.
+* {forward}`BialgHom.parabolicDefiningHopfIdeal_powCocharacter`,
+  {forward}`BialgHom.leviDefiningHopfIdeal_powCocharacter` and
+  {forward}`BialgHom.unipotentDefiningHopfIdeal_powCocharacter`: the same closed subgroup schemes.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
 -/
 
 public section
@@ -53,8 +58,9 @@ section HopfAlgebra
 variable {R H A : Type*} [CommSemiring R] [Semiring H] [HopfAlgebra R H]
 variable [CommSemiring A] [Algebra R A]
 
-/-- **Generic conjugation by a power of a cocharacter**: conjugation by the generic point of
-`λⁿ` is conjugation by the generic point of `λ` followed by the substitution `T ↦ Tⁿ`. -/
+/-- *Generic conjugation by a power of a cocharacter*: conjugation by the generic point of
+$`\lambda^n` is conjugation by the generic point of $`\lambda` followed by the substitution
+$`T \mapsto T^n`. -/
 theorem conjugate_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) (n : ℤ)
     (g : WithConv (H →ₐ[R] A)) :
     conjugate A (l.powCocharacter n) g =
@@ -73,8 +79,8 @@ theorem conjugate_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) (n : ℤ
     conjugate_apply,
     genericPoint_eq_pointsHom, pointsHom_powCocharacter, constPoint_apply, AlgHom.mapValue_apply]
 
-/-- The Laurent coefficients of generic conjugation by `λⁿ` are those of generic conjugation by
-`λ`, moved along the substitution `T ↦ Tⁿ` of exponents. -/
+/-- The Laurent coefficients of generic conjugation by $`\lambda^n` are those of generic conjugation
+by $`\lambda`, moved along the substitution $`T \mapsto T^n` of exponents. -/
 theorem coeff_conjugate_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) (n : ℤ)
     (g : WithConv (H →ₐ[R] A)) (h : H) (k : ℤ) :
     ((conjugate A (l.powCocharacter n) g).ofConv h).coeff k =
@@ -84,7 +90,7 @@ theorem coeff_conjugate_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) (n
     AddMonoidAlgebra.mapDomainAlgHom_apply, AddMonoidHom.coe_mulRight,
     AddMonoidAlgebra.coeff_mapDomain]
 
-/-- **The dynamic parabolic of a positive power**: `P(λⁿ) = P(λ)` for `n > 0`. -/
+/-- *The dynamic parabolic of a positive power*: $`P(\lambda^n) = P(\lambda)` for $`n > 0`. -/
 @[simp]
 theorem parabolic_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) {n : ℤ} (hn : 0 < n) :
     parabolic A (l.powCocharacter n) = parabolic A l := by
@@ -105,8 +111,8 @@ theorem parabolic_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) {n : ℤ
       exact hc j (neg_of_mul_neg_left hk hn.le)
     · exact Finsupp.mapDomain_of_notMem_range _ _ hk'
 
-/-- **The limit homomorphism of a power**: for `n ≠ 0`, a point in the dynamic parabolics of
-both `λⁿ` and `λ` has the same limit for both cocharacters. -/
+/-- *The limit homomorphism of a power*: for $`n \ne 0`, a point in the dynamic parabolics of
+both $`\lambda^n` and $`\lambda` has the same limit for both cocharacters. -/
 theorem limit_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) {n : ℤ} (hn : n ≠ 0)
     {g : WithConv (H →ₐ[R] A)} (hgn : g ∈ parabolic A (l.powCocharacter n))
     (hg : g ∈ parabolic A l) :
@@ -117,7 +123,8 @@ theorem limit_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) {n : ℤ} (h
   simpa only [zero_mul] using
     Finsupp.mapDomain_apply_of_injective (mul_left_injective₀ hn) _ (0 : ℤ)
 
-/-- **The dynamic unipotent subgroup of a positive power**: `U(λⁿ) = U(λ)` for `n > 0`. -/
+/-- *The dynamic unipotent subgroup of a positive power*: $`U(\lambda^n) = U(\lambda)` for $`n > 0`.
+-/
 @[simp]
 theorem unipotent_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) {n : ℤ} (hn : 0 < n) :
     unipotent A (l.powCocharacter n) = unipotent A l := by
@@ -131,7 +138,7 @@ theorem unipotent_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) {n : ℤ
     have hgn : g ∈ parabolic A (l.powCocharacter n) := by rwa [parabolic_powCocharacter l hn]
     exact ⟨hgn, by rwa [limit_powCocharacter l hn.ne' hgn hg]⟩
 
-/-- **The dynamic Levi subgroup of a nonzero power**: `Z(λⁿ) = Z(λ)` for `n ≠ 0`. -/
+/-- *The dynamic Levi subgroup of a nonzero power*: $`Z(\lambda^n) = Z(\lambda)` for $`n \ne 0`. -/
 @[simp]
 theorem levi_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) {n : ℤ} (hn : n ≠ 0) :
     levi A (l.powCocharacter n) = levi A l := by
@@ -156,7 +163,8 @@ section HopfIdeal
 
 variable {R H : Type*} [CommRing R] [CommRing H] [HopfAlgebra R H]
 
-/-- The defining Hopf ideal of the dynamic parabolic of `λⁿ` is that of `λ`, for `n > 0`. -/
+/-- The defining Hopf ideal of the dynamic parabolic of $`\lambda^n` is that of $`\lambda`, for
+$`n > 0`. -/
 @[simp]
 theorem parabolicDefiningHopfIdeal_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) {n : ℤ}
     (hn : 0 < n) : parabolicDefiningHopfIdeal (l.powCocharacter n) =
@@ -166,7 +174,8 @@ theorem parabolicDefiningHopfIdeal_powCocharacter (l : H →ₐc[R] LaurentPolyn
   rw [quotientPointsSubgroup_parabolicDefiningHopfIdeal,
     quotientPointsSubgroup_parabolicDefiningHopfIdeal, parabolic_powCocharacter l hn]
 
-/-- The defining Hopf ideal of the dynamic Levi of `λⁿ` is that of `λ`, for `n ≠ 0`. -/
+/-- The defining Hopf ideal of the dynamic Levi of $`\lambda^n` is that of $`\lambda`, for
+$`n \ne 0`. -/
 @[simp]
 theorem leviDefiningHopfIdeal_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) {n : ℤ}
     (hn : n ≠ 0) : leviDefiningHopfIdeal (l.powCocharacter n) = leviDefiningHopfIdeal l := by
@@ -175,8 +184,8 @@ theorem leviDefiningHopfIdeal_powCocharacter (l : H →ₐc[R] LaurentPolynomial
   rw [quotientPointsSubgroup_leviDefiningHopfIdeal, quotientPointsSubgroup_leviDefiningHopfIdeal,
     levi_powCocharacter l hn]
 
-/-- The defining Hopf ideal of the dynamic unipotent subgroup of `λⁿ` is that of `λ`, for
-`n > 0`. -/
+/-- The defining Hopf ideal of the dynamic unipotent subgroup of $`\lambda^n` is that of $`\lambda`,
+for $`n > 0`. -/
 @[simp]
 theorem unipotentDefiningHopfIdeal_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) {n : ℤ}
     (hn : 0 < n) :

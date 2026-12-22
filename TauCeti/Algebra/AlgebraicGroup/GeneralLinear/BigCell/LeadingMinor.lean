@@ -8,66 +8,70 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.BigCell.InducedSocle
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.LeadingMinor
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.GeometricPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Leading minors as highest weight vectors of the modules induced to `GLₙ`
+# Leading minors as highest weight vectors of the modules induced to $`\operatorname{GL}_n`
 
-Let `B⁻` be the Borel subgroup of lower triangular matrices of `GLₙ`, the weight parabolic of a
-strictly increasing ranking `w` of the indices, let `B⁺` be the subgroup of upper triangular
-matrices and `U⁺` its subgroup of upper unitriangular matrices. An integer vector `d` gives the
-character `χ_d : b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of `B⁻` and of `B⁺`. The module induced from `χ_d` is
+Let $`B^-` be the Borel subgroup of lower triangular matrices of $`\operatorname{GL}_n`, the weight
+parabolic of a strictly increasing ranking $`w` of the indices, let $`B^+` be the subgroup of upper
+triangular matrices and $`U^+` its subgroup of upper unitriangular matrices. An integer vector $`d`
+gives the character $`\chi_d : b \mapsto \prod_i b_{ii}^{d_i}` of $`B^-` and of $`B^+`. The module
+induced from $`\chi_d` is
 
-```text
+```
 ∇(d) = {F ∈ O(GLₙ) | F(b g) = χ_d(b) F(g) for b in B⁻},
 ```
 
-on which `GLₙ` acts by right translation (`GroupLike.leftWeightSubcomodule`); the antipode
-identifies it with the functions `f(g b) = χ_d(b)⁻¹ f(g)` under left translation. This condition
-and the point formulas below are identities of functions on products of the groups involved,
-that is, identities of coactions: they hold for points with coefficients in every commutative
-algebra over the base ring, not only for points with coefficients in the base ring.
+on which $`\operatorname{GL}_n` acts by right translation ({name}`GroupLike.leftWeightSubcomodule`);
+the antipode identifies it with the functions $`f(g b) = \chi_d(b)^{-1} f(g)` under left
+translation. This condition and the point formulas below are identities of functions on products of
+the groups involved, that is, identities of coactions: they hold for points with coefficients in
+every commutative algebra over the base ring, not only for points with coefficients in the base
+ring.
 
-For a weakly decreasing `d`, write `d = c + e` with `e` a constant and `c` a partition, and let
-`Δ_c = ∏ₐ Δₐ ^ (cₐ - cₐ₊₁)` be the product of the leading principal minors `Δₐ` of the generic
-matrix with weight `c` (`TauCeti.leadingMinorProd`), the highest weight vector of Eischen, Harris,
-Li and Skinner, Lemma 4.4.8. Its twist by a power of the determinant,
+For a weakly decreasing $`d`, write $`d = c + e` with $`e` a constant and $`c` a partition, and let
+$`\Delta_c = \prod_a \Delta_a^{c_a - c_{a+1}}` be the product of the leading principal minors
+$`\Delta_a` of the generic matrix with weight $`c` ({name}`TauCeti.leadingMinorProd`), the highest
+weight vector of Eischen, Harris, Li and Skinner, Lemma 4.4.8. Its twist by a power of the
+determinant,
 
-```text
-F_d = Δ_c · det ^ e
-```
+$$`F_d = \Delta_c \cdot \det{}^{e}`
 
-(`TauCeti.GeneralLinear.leadingMinorFunction`), extends that construction from partitions to
-integer weights. Over every commutative ring it satisfies
-`F_d(b g u) = χ_d(b) F_d(g) χ_d(u)` for `b` in `B⁻` and `u` in `B⁺`, and `F_d(1) = 1`: it lies
-in `∇(d)`, it has weight `d` for `B⁺`, and it is fixed by `U⁺`
-(`TauCeti.GeneralLinear.leadingMinorFunction_mem_leftWeightSubcomodule` and its companions). Over
-a nonzero ring it is nonzero, so it is a highest weight vector of `∇(d)`, of weight `d`.
+({name}`TauCeti.GeneralLinear.leadingMinorFunction`), extends that construction from partitions to
+integer weights. Over every commutative ring it satisfies $`F_d(b g u) = \chi_d(b) F_d(g) \chi_d(u)`
+for $`b` in $`B^-` and $`u` in $`B^+`, and $`F_d(1) = 1`: it lies in $`\nabla(d)`, it has weight
+$`d` for $`B^+`, and it is fixed by $`U^+`
+({name}`TauCeti.GeneralLinear.leadingMinorFunction_mem_leftWeightSubcomodule` and its companions).
+Over a nonzero ring it is nonzero, so it is a highest weight vector of $`\nabla(d)`, of weight $`d`.
 
-This file deduces the highest weight theory of `∇(d)` for a dominant weight `d`. Over every
-commutative ring, a `U⁺`-fixed vector `v` of `∇(d)` is the multiple `v(1) • F_d`. Over a field,
-`∇(d)` is nonzero, its `U⁺`-fixed vectors form a line, and it has a unique simple
-subrepresentation, which contains `F_d` and lies in every nonzero subrepresentation. In
-particular every dominant weight is the highest weight of a simple `GLₙ`-module.
+This file deduces the highest weight theory of $`\nabla(d)` for a dominant weight $`d`. Over every
+commutative ring, a $`U^+`-fixed vector $`v` of $`\nabla(d)` is the multiple $`v(1) \cdot F_d`. Over
+a field, $`\nabla(d)` is nonzero, its $`U^+`-fixed vectors form a line, and it has a unique simple
+subrepresentation, which contains $`F_d` and lies in every nonzero subrepresentation. In particular
+every dominant weight is the highest weight of a simple $`\operatorname{GL}_n`-module.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.eq_counit_smul_leadingMinorFunction`: every `U⁺`-fixed vector `v` of
-  `∇(d)` is the multiple `v(1) • F_d`.
-* `TauCeti.GeneralLinear.finrank_fixedSubcomodule_leftWeightSubcomodule_eq_one_of_antitone`:
-  over a field, the `U⁺`-fixed vectors of `∇(d)` form a line.
-* `TauCeti.GeneralLinear.existsUnique_isAtom_le_leftWeightSubcomodule_of_antitone` and
-  `TauCeti.GeneralLinear.leadingMinorFunction_mem_of_le_leftWeightSubcomodule_of_ne_bot`: over a
-  field, `∇(d)` has a unique simple subrepresentation, and `F_d` lies in every nonzero
+* {forward}`TauCeti.GeneralLinear.eq_counit_smul_leadingMinorFunction`: every $`U^+`-fixed vector
+  $`v` of $`\nabla(d)` is the multiple $`v(1) \cdot F_d`.
+* {forward}`TauCeti.GeneralLinear.finrank_fixedSubcomodule_leftWeightSubcomodule_eq_one_of_antitone`:
+  over a field, the $`U^+`-fixed vectors of $`\nabla(d)` form a line.
+* {forward}`TauCeti.GeneralLinear.existsUnique_isAtom_le_leftWeightSubcomodule_of_antitone` and
+  {forward}`TauCeti.GeneralLinear.leadingMinorFunction_mem_of_le_leftWeightSubcomodule_of_ne_bot`:
+  over a field, $`\nabla(d)` has a unique simple subrepresentation, and $`F_d` lies in every nonzero
   subrepresentation.
-* `TauCeti.GeneralLinear.exists_isAtom_with_highestWeight_of_antitone`: over a field, every
-  dominant weight is the highest weight of a simple `GLₙ`-module.
+* {forward}`TauCeti.GeneralLinear.exists_isAtom_with_highestWeight_of_antitone`: over a field, every
+  dominant weight is the highest weight of a simple $`\operatorname{GL}_n`-module.
 
 ## References
 
-* E. Eischen, M. Harris, J.-S. Li and C. Skinner, *p-adic L-functions for unitary groups*,
-  Forum Math. Pi 8 (2020), Lemma 4.4.8, for the highest weight vectors `Δ_c`.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.2.2 to II.2.6.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 22.2, Definition 22.21 and Proposition 22.27.
+* E. Eischen, M. Harris, J.-S. Li and C. Skinner, _p-adic L-functions for unitary groups_,
+  Forum Math. Pi 8 (2020), Lemma 4.4.8, for the highest weight vectors $`\Delta_c`.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.2.2 to II.2.6.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 22.2, Definition 22.21 and Proposition 22.27.
 -/
 
 public section
@@ -80,11 +84,11 @@ universe u
 
 variable (R : Type u) [CommRing R] {n : ℕ} {α : Type*} [LinearOrder α] {w : Fin n → α}
 
-/-- **Fixed vectors of the induced module are multiples of the leading minors.** Let `B⁻` be
-the Borel subgroup of lower triangular matrices of `GLₙ`, the weight parabolic of a strictly
-increasing ranking `w`, and let `d = c + e`. Every vector `v` of the module induced from the
-character `χ_d` of `B⁻` that is fixed by the upper unitriangular subgroup `U⁺` is the multiple
-`v(1) • F` of the function `F = Δ_c · det ^ e`. -/
+/-- *Fixed vectors of the induced module are multiples of the leading minors.* Let $`B^-` be the
+Borel subgroup of lower triangular matrices of $`\operatorname{GL}_n`, the weight parabolic of a
+strictly increasing ranking {lean}`w`, and let $`d = c + e`. Every vector {lean}`v` of the module
+induced from the character $`\chi_d` of $`B^-` that is fixed by the upper unitriangular subgroup
+$`U^+` is the multiple $`v(1) \cdot F` of the function $`F = \Delta_c \cdot \det^e`. -/
 theorem eq_counit_smul_leadingMinorFunction (hw : StrictMono w) (m : Fin n → ℕ) (e : ℤ)
     {v : coordinateHopfAlgebra R n}
     (hv : v ∈ (weightParabolicWeightGroupLike R hw.injective
@@ -106,10 +110,11 @@ section Field
 variable (k : Type u) [Field k] (hw : StrictMono w)
 include hw
 
-/-- **Every nonzero subrepresentation of the induced module contains the leading minors.** Over a
-field, let `B⁻` be the Borel subgroup of lower triangular matrices of `GLₙ`, the weight parabolic
-of a strictly increasing ranking `w`, and let `d = c + e`. The function `F = Δ_c · det ^ e` lies
-in every nonzero subrepresentation `W` of the module induced from the character `χ_d` of `B⁻`. -/
+/-- *Every nonzero subrepresentation of the induced module contains the leading minors.* Over a
+field, let $`B^-` be the Borel subgroup of lower triangular matrices of $`\operatorname{GL}_n`, the
+weight parabolic of a strictly increasing ranking {lean}`w`, and let $`d = c + e`. The function
+$`F = \Delta_c \cdot \det^e` lies in every nonzero subrepresentation {lean}`W` of the module induced
+from the character $`\chi_d` of $`B^-`. -/
 theorem leadingMinorFunction_mem_of_le_leftWeightSubcomodule_of_ne_bot (m : Fin n → ℕ) (e : ℤ)
     {W : Subcomodule k (coordinateHopfAlgebra k n) (coordinateHopfAlgebra k n)}
     (hW : W ≤ (weightParabolicWeightGroupLike k hw.injective
@@ -127,11 +132,11 @@ theorem leadingMinorFunction_mem_of_le_leftWeightSubcomodule_of_ne_bot (m : Fin 
 variable {d : Fin n → ℤ} (hd : Antitone d)
 include hd
 
-/-- **The fixed vectors of a dominant induced module form a line.** Over a field, let `B⁻` be the
-Borel subgroup of lower triangular matrices of `GLₙ`, the weight parabolic of a strictly
-increasing ranking `w`. For a weakly decreasing integer vector `d`, the vectors of the module
-induced from the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of `B⁻` that are fixed by the upper unitriangular
-subgroup `U⁺` have dimension one. -/
+/-- *The fixed vectors of a dominant induced module form a line.* Over a field, let $`B^-` be the
+Borel subgroup of lower triangular matrices of $`\operatorname{GL}_n`, the weight parabolic of a
+strictly increasing ranking {lean}`w`. For a weakly decreasing integer vector {lean}`d`, the vectors
+of the module induced from the character $`b \mapsto \prod_i b_{ii}^{d_i}` of $`B^-` that are fixed
+by the upper unitriangular subgroup $`U^+` have dimension one. -/
 theorem finrank_fixedSubcomodule_leftWeightSubcomodule_eq_one_of_antitone :
     letI : Comodule k (UpperUnitriangular.coordinateHopfAlgebra k (Fin n))
         ((weightParabolicWeightGroupLike k hw.injective d).leftWeightSubcomodule
@@ -146,12 +151,13 @@ theorem finrank_fixedSubcomodule_leftWeightSubcomodule_eq_one_of_antitone :
     (injective_map_weightParabolic_upperUnitriangular_comp_comul k hw.monotone)
     (leftWeightSubcomodule_weightParabolicWeightGroupLike_ne_bot k hw hd)
 
-/-- **A dominant induced module has a unique simple subrepresentation.** Over a field, let `B⁻`
-be the Borel subgroup of lower triangular matrices of `GLₙ`, the weight parabolic of a strictly
-increasing ranking `w`. For a weakly decreasing integer vector `d`, the module induced from the
-character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of `B⁻` has exactly one simple subrepresentation. It contains the
-function `Δ_c · det ^ e` of every decomposition `d = c + e`, by
-`TauCeti.GeneralLinear.leadingMinorFunction_mem_of_le_leftWeightSubcomodule_of_ne_bot`. -/
+/-- *A dominant induced module has a unique simple subrepresentation.* Over a field, let $`B^-` be
+the Borel subgroup of lower triangular matrices of $`\operatorname{GL}_n`, the weight parabolic of a
+strictly increasing ranking {lean}`w`. For a weakly decreasing integer vector {lean}`d`, the module
+induced from the character $`b \mapsto \prod_i b_{ii}^{d_i}` of $`B^-` has exactly one simple
+subrepresentation. It contains the function $`\Delta_c \cdot \det^e` of every decomposition
+$`d = c + e`, by
+{name}`TauCeti.GeneralLinear.leadingMinorFunction_mem_of_le_leftWeightSubcomodule_of_ne_bot`. -/
 theorem existsUnique_isAtom_le_leftWeightSubcomodule_of_antitone :
     ∃! S : Subcomodule k (coordinateHopfAlgebra k n) (coordinateHopfAlgebra k n),
       IsAtom S ∧ S ≤ (weightParabolicWeightGroupLike k hw.injective d).leftWeightSubcomodule
@@ -161,15 +167,15 @@ theorem existsUnique_isAtom_le_leftWeightSubcomodule_of_antitone :
 
 end Field
 
-/-- **A simple `GLₙ`-module of each dominant highest weight.** Over a field, for every weakly
-decreasing integer vector `d` there is a simple subrepresentation `S` of the regular
-representation of `GLₙ` containing a nonzero vector `v` that is fixed by the upper unitriangular
-subgroup and has weight `d` for the upper triangular Borel subgroup: `v(g b) = v(g) ∏ᵢ bᵢᵢ ^ dᵢ`.
-The statement records only the existence of `S` and `v`. Witnesses are the simple
-subrepresentation of the module induced from the lower triangular Borel subgroup
-(`TauCeti.GeneralLinear.existsUnique_isAtom_le_leftWeightSubcomodule_of_antitone`) and the
-function `Δ_c · det ^ e` of a decomposition `d = c + e`
-(`TauCeti.GeneralLinear.leadingMinorFunction_mem_of_le_leftWeightSubcomodule_of_ne_bot`). -/
+/-- *A simple $`\operatorname{GL}_n`-module of each dominant highest weight.* Over a field, for
+every weakly decreasing integer vector {lean}`d` there is a simple subrepresentation $`S` of the
+regular representation of $`\operatorname{GL}_n` containing a nonzero vector $`v` that is fixed by
+the upper unitriangular subgroup and has weight {lean}`d` for the upper triangular Borel subgroup:
+$`v(g b) = v(g) \prod_i b_{ii}^{d_i}`. The statement records only the existence of $`S` and $`v`.
+Witnesses are the simple subrepresentation of the module induced from the lower triangular Borel
+subgroup ({name}`TauCeti.GeneralLinear.existsUnique_isAtom_le_leftWeightSubcomodule_of_antitone`)
+and the function $`\Delta_c \cdot \det^e` of a decomposition $`d = c + e`
+({name}`TauCeti.GeneralLinear.leadingMinorFunction_mem_of_le_leftWeightSubcomodule_of_ne_bot`). -/
 theorem exists_isAtom_with_highestWeight_of_antitone (k : Type u) [Field k] {d : Fin n → ℤ}
     (hd : Antitone d) :
     ∃ S : Subcomodule k (coordinateHopfAlgebra k n) (coordinateHopfAlgebra k n), IsAtom S ∧

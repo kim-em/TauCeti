@@ -9,21 +9,23 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Centralizer.B
 public import TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.Centralizer
 public import TauCeti.RingTheory.Localization.Away.Quotient
 
+set_option doc.verso true
+
 /-!
 # The determinant open locus of a matrix centralizer
 
-The scheme-theoretic centralizer of a matrix in `GLₙ` is the determinant open subscheme
-of the affine scheme cut out by the linear commuting-matrix equations. We identify its
-defining ideal with the extension of those equations to the general linear coordinate ring,
-and its coordinate algebra with their quotient localized at the determinant.
+The scheme-theoretic centralizer of a matrix in $`\operatorname{GL}_n` is the determinant open
+subscheme of the affine scheme cut out by the linear commuting-matrix equations. We identify its
+defining ideal with the extension of those equations to the general linear coordinate ring, and its
+coordinate algebra with their quotient localized at the determinant.
 
 The ideal comparison uses points over arbitrary commutative algebras, rather than only
 field-valued points, so retains the full scheme structure.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   §6.1.
 -/
 
@@ -60,8 +62,8 @@ private theorem map_centralizerIdeal_le_ker_iff
     simp [Matrix.mvPolynomialX, pointToGeneralLinear_apply]
   rw [hM]
 
-/-- The scheme centralizer in `GLₙ` is defined by extending the linear commuting-matrix
-equations along the determinant localization. -/
+/-- The scheme centralizer in $`\operatorname{GL}_n` is defined by extending the linear
+commuting-matrix equations along the determinant localization. -/
 theorem centralizerHopfIdeal_toIdeal_eq_map_centralizerIdeal
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n))) :
     (centralizerHopfIdeal (coordinateHopfAlgebra k n) x).toIdeal =
@@ -80,8 +82,8 @@ theorem centralizerHopfIdeal_toIdeal_eq_map_centralizerIdeal
           (centralizerHopfIdeal (coordinateHopfAlgebra k n) x).toIdeal)).mpr
     simpa only [Ideal.Quotient.mkₐ_ker] using h (by rw [Ideal.Quotient.mkₐ_ker])
 
-/-- Each entry of the generic commutator `YA - AY` lies in the Hopf ideal of the centralizer
-of `A` in `GLₙ`, where `Y` is the generic matrix of `GLₙ`. -/
+/-- Each entry of the generic commutator $`YA - AY` lies in the Hopf ideal of the centralizer of
+{lean}`A` in $`\operatorname{GL}_n`, where $`Y` is the generic matrix of $`\operatorname{GL}_n`. -/
 theorem commutator_entry_mem_centralizerHopfIdeal (A : Matrix (Fin n) (Fin n) k)
     (i j : Fin n) :
     (genericMatrix k n * A.map (algebraMap k _) - A.map (algebraMap k _) * genericMatrix k n :
@@ -92,8 +94,8 @@ theorem commutator_entry_mem_centralizerHopfIdeal (A : Matrix (Fin n) (Fin n) k)
   convert Ideal.mem_map_of_mem _ (Matrix.commutator_entry_mem_centralizerIdeal A i j) using 1
   simp [Matrix.mul_apply, genericMatrix_apply]
 
-/-- The generic point of the centralizer of `A` in `GLₙ`, the quotient map by its Hopf ideal,
-commutes with `A`. -/
+/-- The generic point of the centralizer of {lean}`A` in $`\operatorname{GL}_n`, the quotient map by
+its Hopf ideal, commutes with {lean}`A`. -/
 theorem commute_map_mkₐ_genericMatrix_centralizerHopfIdeal (A : Matrix (Fin n) (Fin n) k) :
     Commute
       (A.map (algebraMap k (coordinateHopfAlgebra k n ⧸

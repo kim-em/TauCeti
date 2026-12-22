@@ -9,32 +9,36 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.Funct
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Topology
 import TauCeti.Topology.Algebra.PointTopology.HopfIdeal
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The point topology of a closed subgroup scheme of `GL_n`
+# The point topology of a closed subgroup scheme of $`\operatorname{GL}_n`
 
-Let `I` be a Hopf ideal of the coordinate Hopf algebra of `GL_n` over `k`, cutting out a closed
-subgroup scheme. Over a T1 topological ring `R`, its points
-`TauCeti.GeneralLinear.hopfIdealPointsSubgroup n I R` form a closed subgroup of
-`GL (Fin n) R`. The homeomorphism `TauCeti.GeneralLinear.pointsContinuousMulEquiv` carries the
-points vanishing on `I` onto this matrix subgroup. The vanishing locus is closed in the point
-topology (`TauCeti.PointTopology.isClosed_quotientPointsSubgroup`).
+Let $`I` be a Hopf ideal of the coordinate Hopf algebra of $`\operatorname{GL}_n` over $`k`, cutting
+out a closed subgroup scheme. Over a T1 topological ring $`R`, its points
+`TauCeti.GeneralLinear.hopfIdealPointsSubgroup n I R` form a closed subgroup of `GL (Fin n) R`. The
+homeomorphism {name}`TauCeti.GeneralLinear.pointsContinuousMulEquiv` carries the points vanishing on
+$`I` onto this matrix subgroup. The vanishing locus is closed in the point topology
+({name}`TauCeti.PointTopology.isClosed_quotientPointsSubgroup`).
 
 The identification of the points of the quotient coordinate ring with this matrix subgroup is a
-homeomorphism for the subspace topology and transfers finiteness of connected components.
-For real points, importing `TauCeti.Topology.Algebra.PointTopology.RealComponents` supplies
+homeomorphism for the subspace topology and transfers finiteness of connected components. For real
+points, importing {module -checked}`TauCeti.Topology.Algebra.PointTopology.RealComponents` supplies
 finiteness on the quotient coordinate algebra, which is of finite type. This gives the component
-assertion of Platonov, Rapinchuk and Rapinchuk, *Algebraic Groups and Number Theory*, vol. 1,
-second edition, Theorem 3.12.
+assertion of Platonov, Rapinchuk and Rapinchuk, _Algebraic Groups and Number Theory_, vol. 1, second
+edition, Theorem 3.12.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.isHomeomorph_hopfIdealPointsSubgroupMulEquiv`: the intrinsic point
+* {forward}`TauCeti.GeneralLinear.isHomeomorph_hopfIdealPointsSubgroupMulEquiv`: the intrinsic point
   topology agrees with that induced from the matrix group.
-* `TauCeti.GeneralLinear.instFiniteConnectedComponentsHopfIdealPointsSubgroup`: component
+* {forward}`TauCeti.GeneralLinear.instFiniteConnectedComponentsHopfIdealPointsSubgroup`: component
   finiteness transfers from the quotient point space to the matrix subgroup.
-* `TauCeti.GeneralLinear.isClosed_hopfIdealPointsSubgroup`: over a T1 topological ring, the
-  points of a closed subgroup scheme of `GL_n` form a closed subgroup of `GL (Fin n) R`.
+* {forward}`TauCeti.GeneralLinear.isClosed_hopfIdealPointsSubgroup`: over a T1 topological ring, the
+  points of a closed subgroup scheme of $`\operatorname{GL}_n` form a closed subgroup of
+  `GL (Fin n) R`.
 -/
 
 public section
@@ -45,8 +49,8 @@ variable {k : Type*} [CommRing k] (n : ℕ) {R : Type*} [CommRing R] [Algebra k 
   [TopologicalSpace R] [IsTopologicalRing R]
 
 open Topology PointTopology in
-/-- Evaluating a point of a quotient of the coordinate Hopf algebra of `GLₙ` gives a
-homeomorphism onto the corresponding matrix subgroup, with its subspace topology. -/
+/-- Evaluating a point of a quotient of the coordinate Hopf algebra of $`\operatorname{GL}_n` gives
+a homeomorphism onto the corresponding matrix subgroup, with its subspace topology. -/
 theorem isHomeomorph_hopfIdealPointsSubgroupMulEquiv
     (I : HopfIdeal k (coordinateHopfAlgebra k n)) :
     IsHomeomorph (hopfIdealPointsSubgroupMulEquiv n I (CommAlgCat.of k R)) := by
@@ -70,11 +74,11 @@ instance instFiniteConnectedComponentsHopfIdealPointsSubgroup
   have h := isHomeomorph_hopfIdealPointsSubgroupMulEquiv (R := R) n I
   exact h.continuous.finite_connectedComponents_of_surjective h.surjective
 
-/-- **The points of a closed subgroup scheme of `GL_n` form a closed subgroup.** Over a T1
-topological ring `R`, the invertible matrices cut out by a Hopf ideal `I` of the coordinate Hopf
-algebra are a closed subset of `GL (Fin n) R`: they are the image under the homeomorphism
-`pointsContinuousMulEquiv` of the points vanishing on `I`, an intersection of zero sets of
-continuous evaluations. -/
+/-- *The points of a closed subgroup scheme of $`\operatorname{GL}_n` form a closed subgroup.* Over
+a T1 topological ring {lean}`R`, the invertible matrices cut out by a Hopf ideal {lean}`I` of the
+coordinate Hopf algebra are a closed subset of {lean}`GL (Fin n) R`: they are the image under the
+homeomorphism {name}`pointsContinuousMulEquiv` of the points vanishing on {lean}`I`, an intersection
+of zero sets of continuous evaluations. -/
 theorem isClosed_hopfIdealPointsSubgroup [T1Space R] (I : HopfIdeal k (coordinateHopfAlgebra k n)) :
     IsClosed (hopfIdealPointsSubgroup n I R : Set (Matrix.GeneralLinearGroup (Fin n) R)) := by
   -- The definition of `hopfIdealPointsSubgroup` is not exposed outside its module, so the

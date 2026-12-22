@@ -11,51 +11,56 @@ public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.Scheme
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.BigCell.Open
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.LinearlyReductive.Basic
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.GeometricPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The big cell of `GLₙ` and the simple socle of its induced modules
+# The big cell of $`\operatorname{GL}_n` and the simple socle of its induced modules
 
-Let `w` be a monotone ranking of the indices `Fin n`, and let `P⁻` be the closed subgroup of
-`GLₙ` of the matrices that are block lower triangular for `w`
-(`TauCeti.GeneralLinear.weightParabolicCoordinateHopfAlgebra`); for a strictly monotone `w` it is
-the Borel subgroup `B⁻` of lower triangular matrices. Let `U⁺` be the group of upper unitriangular
-matrices. The product map `P⁻ × U⁺ → GLₙ` is dominant: its image contains the block big cell, the
-open subscheme of the matrices whose leading block minors are invertible, on which every matrix
-is a product `(L D) U` of a block lower triangular and an upper unitriangular matrix.
+Let $`w` be a monotone ranking of the indices {forward_lean}`Fin n`, and let $`P^-` be the closed
+subgroup of $`\operatorname{GL}_n` of the matrices that are block lower triangular for $`w`
+({name}`TauCeti.GeneralLinear.weightParabolicCoordinateHopfAlgebra`); for a strictly monotone $`w`
+it is the Borel subgroup $`B^-` of lower triangular matrices. Let $`U^+` be the group of upper
+unitriangular matrices. The product map $`P^- \times U^+ \to \operatorname{GL}_n` is dominant: its
+image contains the block big cell, the open subscheme of the matrices whose leading block minors are
+invertible, on which every matrix is a product $`(L D) U` of a block lower triangular and an upper
+unitriangular matrix.
 
 This file proves the dominance over every commutative ring, as the injectivity of the comorphism
-`(f ⊗ g) ∘ Δ` of the product map, and deduces the highest weight theory of the modules induced
-from `P⁻` to `GLₙ` over a field: for a character `χ` of `P⁻`, the induced module `Ind_{P⁻}^{GLₙ} χ`
-has at most a line of `U⁺`-fixed vectors, and, when it is nonzero, a unique simple
-subrepresentation, which is contained in every nonzero subrepresentation. For the Borel subgroup
-`B⁻` these are the highest weight line and the simple socle of the induced module of highest
-weight `χ`. In characteristic zero, where `GLₙ` is linearly reductive, a nonzero induced module is
-simple, so it equals its socle.
+$`(f \otimes g) \circ \Delta` of the product map, and deduces the highest weight theory of the
+modules induced from $`P^-` to $`\operatorname{GL}_n` over a field: for a character $`\chi` of
+$`P^-`, the induced module $`\operatorname{Ind}_{P^-}^{\operatorname{GL}_n} \chi` has at most a line
+of $`U^+`-fixed vectors, and, when it is nonzero, a unique simple subrepresentation, which is
+contained in every nonzero subrepresentation. For the Borel subgroup $`B^-` these are the highest
+weight line and the simple socle of the induced module of highest weight $`\chi`. In characteristic
+zero, where $`\operatorname{GL}_n` is linearly reductive, a nonzero induced module is simple, so it
+equals its socle.
 
-The universal point of the block big cell is the coordinate map `O(GLₙ) → O(big cell)` of its
-inclusion, which is injective
-(`TauCeti.GeneralLinear.blockBigCellCoordinateMap_injective`). Its matrix has the regular
-factorization `(L D) U` into the factors `TauCeti.GeneralLinear.blockBigCellLower`,
-`TauCeti.GeneralLinear.blockBigCellDiag` and `TauCeti.GeneralLinear.blockBigCellUpper`, so the
-universal point is a product of a point of `P⁻` and a point of `U⁺`, and
-`LinearMap.injective_map_comp_comul_of_injective_convMul` applies.
+The universal point of the block big cell is the coordinate map
+$`\mathcal{O}(\operatorname{GL}_n) \to \mathcal{O}(\text{big cell})` of its inclusion, which is
+injective ({name}`TauCeti.GeneralLinear.blockBigCellCoordinateMap_injective`). Its matrix has the
+regular factorization $`(L D) U` into the factors {name}`TauCeti.GeneralLinear.blockBigCellLower`,
+{name}`TauCeti.GeneralLinear.blockBigCellDiag` and {name}`TauCeti.GeneralLinear.blockBigCellUpper`,
+so the universal point is a product of a point of $`P^-` and a point of $`U^+`, and
+{name}`LinearMap.injective_map_comp_comul_of_injective_convMul` applies.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.injective_map_weightParabolic_upperUnitriangular_comp_comul`: the
-  product map `P⁻ × U⁺ → GLₙ` is dominant, over every commutative ring.
-* `TauCeti.GeneralLinear.finrank_fixedSubcomodule_leftWeightSubcomodule_weightParabolic_le_one`:
-  the `U⁺`-fixed vectors of a module induced from `P⁻` form at most a line.
-* `TauCeti.GeneralLinear.existsUnique_isAtom_le_leftWeightSubcomodule_weightParabolic` and
-  `TauCeti.GeneralLinear.le_of_isAtom_of_le_leftWeightSubcomodule_weightParabolic`: a nonzero
-  module induced from `P⁻` has a unique simple subrepresentation, contained in every nonzero
-  subrepresentation.
-* `TauCeti.GeneralLinear.isAtom_leftWeightSubcomodule_weightParabolic_of_charZero`: in
-  characteristic zero a nonzero module induced from `P⁻` is simple.
+* {forward}`TauCeti.GeneralLinear.injective_map_weightParabolic_upperUnitriangular_comp_comul`: the
+  product map $`P^- \times U^+ \to \operatorname{GL}_n` is dominant, over every commutative ring.
+* {forward}`TauCeti.GeneralLinear.finrank_fixedSubcomodule_leftWeightSubcomodule_weightParabolic_le_one`:
+  the $`U^+`-fixed vectors of a module induced from $`P^-` form at most a line.
+* {forward}`TauCeti.GeneralLinear.existsUnique_isAtom_le_leftWeightSubcomodule_weightParabolic` and
+  {forward}`TauCeti.GeneralLinear.le_of_isAtom_of_le_leftWeightSubcomodule_weightParabolic`: a
+  nonzero module induced from $`P^-` has a unique simple subrepresentation, contained in every
+  nonzero subrepresentation.
+* {forward}`TauCeti.GeneralLinear.isAtom_leftWeightSubcomodule_weightParabolic_of_charZero`: in
+  characteristic zero a nonzero module induced from $`P^-` is simple.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.1.9, II.2.2 and II.2.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.1.9, II.2.2 and II.2.3.
 -/
 
 public section
@@ -69,7 +74,7 @@ universe u
 
 variable (R : Type u) [CommRing R] {n : ℕ} {α : Type*} [LinearOrder α] {w : Fin n → α}
 
-/-- For a monotone ranking `w`, the universal point of the block big cell is the product of a
+/-- For a monotone ranking {lean}`w`, the universal point of the block big cell is the product of a
 point of the block lower triangular subgroup and a point of the upper unitriangular group. -/
 private theorem exists_mul_eq_blockBigCellCoordinateMap (hw : Monotone w) :
     ∃ (x : WithConv (weightParabolicCoordinateHopfAlgebra R w →ₐ[R]
@@ -122,10 +127,11 @@ private theorem exists_mul_eq_blockBigCellCoordinateMap (hw : Monotone w) :
     (blockBigCellMatrix_eq_blockBigCellLower_mul_blockBigCellDiag_mul_blockBigCellUpper R w) i) j
   simpa [Matrix.GeneralLinearGroup.val_mk''] using hM.symm
 
-/-- **The product map `P⁻ × U⁺ → GLₙ` is dominant** over every commutative ring, for the subgroup
-`P⁻` of the matrices that are block lower triangular for a monotone ranking `w` of the indices and
-the group `U⁺` of upper unitriangular matrices: the comorphism `(f ⊗ g) ∘ Δ` of the product map
-is injective, where `f` and `g` are the restrictions of functions to `P⁻` and to `U⁺`. -/
+/-- *The product map $`P^- \times U^+ \to \operatorname{GL}_n` is dominant* over every commutative
+ring, for the subgroup $`P^-` of the matrices that are block lower triangular for a monotone ranking
+{lean}`w` of the indices and the group $`U^+` of upper unitriangular matrices: the comorphism
+$`(f \otimes g) \circ \Delta` of the product map is injective, where $`f` and $`g` are the
+restrictions of functions to $`P^-` and to $`U^+`. -/
 theorem injective_map_weightParabolic_upperUnitriangular_comp_comul (hw : Monotone w) :
     Function.Injective
       (TensorProduct.map
@@ -163,12 +169,13 @@ variable (k : Type u) [Field k] (hw : Monotone w)
   {χ : GroupLike k (weightParabolicCoordinateHopfAlgebra k w)}
 include hw
 
-/-- **The highest weight line of a module induced to `GLₙ`.** Over a field, let `P⁻` be the
-subgroup of `GLₙ` of the matrices that are block lower triangular for a monotone ranking `w` of
-the indices, and `χ` a character of `P⁻`. The vectors of the induced module `Ind_{P⁻}^{GLₙ} χ`
-fixed by the group `U⁺` of upper unitriangular matrices have dimension at most one. They have
-dimension one when the induced module is nonzero, by
-`GroupLike.finrank_fixedSubcomodule_leftWeightSubcomodule_eq_one_of_ne_bot`. -/
+/-- *The highest weight line of a module induced to $`\operatorname{GL}_n`.* Over a field, let
+$`P^-` be the subgroup of $`\operatorname{GL}_n` of the matrices that are block lower triangular for
+a monotone ranking {lean}`w` of the indices, and {lean}`χ` a character of $`P^-`. The vectors of the
+induced module $`\operatorname{Ind}_{P^-}^{\operatorname{GL}_n} \chi` fixed by the group $`U^+` of
+upper unitriangular matrices have dimension at most one. They have dimension one when the induced
+module is nonzero, by
+{name}`GroupLike.finrank_fixedSubcomodule_leftWeightSubcomodule_eq_one_of_ne_bot`. -/
 theorem finrank_fixedSubcomodule_leftWeightSubcomodule_weightParabolic_le_one :
     letI : Comodule k (UpperUnitriangular.coordinateHopfAlgebra k (Fin n))
         (χ.leftWeightSubcomodule (weightParabolicCoordinateMap k w).hom.toCoalgHom) :=
@@ -179,11 +186,12 @@ theorem finrank_fixedSubcomodule_leftWeightSubcomodule_weightParabolic_le_one :
   GroupLike.finrank_fixedSubcomodule_leftWeightSubcomodule_le_one
     (injective_map_weightParabolic_upperUnitriangular_comp_comul k hw)
 
-/-- **A simple subrepresentation of a module induced to `GLₙ` lies in every nonzero
-subrepresentation.** Over a field, let `P⁻` be the subgroup of `GLₙ` of the matrices that are
-block lower triangular for a monotone ranking `w` of the indices, and `χ` a character of `P⁻`. A
-simple subrepresentation `S` of the induced module `Ind_{P⁻}^{GLₙ} χ` is contained in every
-nonzero subrepresentation `W` of it. -/
+/-- *A simple subrepresentation of a module induced to $`\operatorname{GL}_n` lies in every nonzero
+subrepresentation.* Over a field, let $`P^-` be the subgroup of $`\operatorname{GL}_n` of the
+matrices that are block lower triangular for a monotone ranking {lean}`w` of the indices, and
+{lean}`χ` a character of $`P^-`. A simple subrepresentation {lean}`S` of the induced module
+$`\operatorname{Ind}_{P^-}^{\operatorname{GL}_n} \chi` is contained in every nonzero
+subrepresentation {lean}`W` of it. -/
 theorem le_of_isAtom_of_le_leftWeightSubcomodule_weightParabolic
     {S W : Subcomodule k (coordinateHopfAlgebra k n) (coordinateHopfAlgebra k n)} (hS : IsAtom S)
     (hSχ : S ≤ χ.leftWeightSubcomodule (weightParabolicCoordinateMap k w).hom.toCoalgHom)
@@ -193,11 +201,12 @@ theorem le_of_isAtom_of_le_leftWeightSubcomodule_weightParabolic
     (UpperUnitriangular.unipotentCommHopfAlgProperty_coordinateHopfAlgebra n k)
     (injective_map_weightParabolic_upperUnitriangular_comp_comul k hw) hS hSχ hW hW₀
 
-/-- **The simple socle of a module induced to `GLₙ`.** Over a field, let `P⁻` be the subgroup of
-`GLₙ` of the matrices that are block lower triangular for a monotone ranking `w` of the indices,
-and `χ` a character of `P⁻`. A nonzero induced module `Ind_{P⁻}^{GLₙ} χ` has exactly one simple
-subrepresentation. For a strictly monotone `w`, where `P⁻` is the Borel subgroup of lower
-triangular matrices, this is the simple module of highest weight `χ`. -/
+/-- *The simple socle of a module induced to $`\operatorname{GL}_n`.* Over a field, let $`P^-` be
+the subgroup of $`\operatorname{GL}_n` of the matrices that are block lower triangular for a
+monotone ranking {lean}`w` of the indices, and {lean}`χ` a character of $`P^-`. A nonzero induced
+module $`\operatorname{Ind}_{P^-}^{\operatorname{GL}_n} \chi` has exactly one simple
+subrepresentation. For a strictly monotone {lean}`w`, where $`P^-` is the Borel subgroup of lower
+triangular matrices, this is the simple module of highest weight {lean}`χ`. -/
 theorem existsUnique_isAtom_le_leftWeightSubcomodule_weightParabolic
     (hχ : χ.leftWeightSubcomodule (weightParabolicCoordinateMap k w).hom.toCoalgHom ≠ ⊥) :
     ∃! S : Subcomodule k (coordinateHopfAlgebra k n) (coordinateHopfAlgebra k n),
@@ -206,12 +215,13 @@ theorem existsUnique_isAtom_le_leftWeightSubcomodule_weightParabolic
     (UpperUnitriangular.unipotentCommHopfAlgProperty_coordinateHopfAlgebra n k)
     (injective_map_weightParabolic_upperUnitriangular_comp_comul k hw) hχ
 
-/-- **Modules induced to `GLₙ` are simple in characteristic zero.** Over a field of
-characteristic zero, let `P⁻` be the subgroup of `GLₙ` of the matrices that are block lower
-triangular for a monotone ranking `w` of the indices, and `χ` a character of `P⁻`. A nonzero induced
-module `Ind_{P⁻}^{GLₙ} χ` is simple, because `GLₙ` is linearly reductive. For a strictly monotone
-`w` it is the simple module of highest weight `χ`: the induced module, its simple socle and the
-simple module coincide. -/
+/-- *Modules induced to $`\operatorname{GL}_n` are simple in characteristic zero.* Over a field of
+characteristic zero, let $`P^-` be the subgroup of $`\operatorname{GL}_n` of the matrices that are
+block lower triangular for a monotone ranking {lean}`w` of the indices, and {lean}`χ` a character of
+$`P^-`. A nonzero induced module $`\operatorname{Ind}_{P^-}^{\operatorname{GL}_n} \chi` is simple,
+because $`\operatorname{GL}_n` is linearly reductive. For a strictly monotone {lean}`w` it is the
+simple module of highest weight {lean}`χ`: the induced module, its simple socle and the simple
+module coincide. -/
 theorem isAtom_leftWeightSubcomodule_weightParabolic_of_charZero [CharZero k]
     (hχ : χ.leftWeightSubcomodule (weightParabolicCoordinateMap k w).hom.toCoalgHom ≠ ⊥) :
     IsAtom (χ.leftWeightSubcomodule (weightParabolicCoordinateMap k w).hom.toCoalgHom) :=

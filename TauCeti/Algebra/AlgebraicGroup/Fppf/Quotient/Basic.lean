@@ -7,38 +7,43 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.GroupObject
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Presheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fppf quotient sheaves of affine groups
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, and let `I` be a normal Hopf
-ideal. The pointwise quotient `A ↦ G(A) / V(I)(A)` need not satisfy fppf descent. Its
-sheafification is the fppf quotient sheaf of `G` by the closed normal subgroup cut out by `I`.
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, and let $`I` be a normal Hopf
+ideal. The pointwise quotient $`A \mapsto G(A) / V(I)(A)` need not satisfy fppf descent. Its
+sheafification is the fppf quotient sheaf of $`G` by the closed normal subgroup cut out by $`I`.
 
 Nonabelian groups are handled as group objects in type-valued presheaves and sheaves. This is the
 natural construction because type-valued sheafification is left exact, hence preserves the finite
-products used by a group object. It also avoids requiring colimits in `GrpCat`.
+products used by a group object. It also avoids requiring colimits in {name}`GrpCat`.
 
 No representability is asserted. Representability of an fppf quotient requires additional
 hypotheses and is a separate downstream theorem.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.pointwiseQuotientPresheaf`: the pointwise quotient on the affine fppf
-  site.
-* `TauCeti.CommHopfAlgCat.fppfQuotientSheaf`: its sheafification as a group object.
-* `TauCeti.CommHopfAlgCat.fppfQuotientProjection`: the sheafified quotient projection.
-* `TauCeti.CommHopfAlgCat.fppfQuotientHomEquiv`: the quotient sheaf's universal property.
+* {forward}`TauCeti.CommHopfAlgCat.pointwiseQuotientPresheaf`: the pointwise quotient on the affine
+  fppf site.
+* {forward}`TauCeti.CommHopfAlgCat.fppfQuotientSheaf`: its sheafification as a group object.
+* {forward}`TauCeti.CommHopfAlgCat.fppfQuotientProjection`: the sheafified quotient projection.
+* {forward}`TauCeti.CommHopfAlgCat.fppfQuotientHomEquiv`: the quotient sheaf's universal property.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 14.
 
 ## Implementation notes
 
-The construction uses Mathlib's `sheafificationAdjunction`, its lift `Adjunction.mapGrp` to group
-objects, and the finite-product-preserving monoidal structure on type-valued sheafification.
+The construction uses Mathlib's
+{name (full := CategoryTheory.sheafificationAdjunction)}`sheafificationAdjunction`, its lift
+{name (full := CategoryTheory.Adjunction.mapGrp)}`Adjunction.mapGrp` to group objects, and the
+finite-product-preserving monoidal structure on type-valued sheafification.
 -/
 
 public section
@@ -66,8 +71,8 @@ noncomputable abbrev pointwiseQuotientPresheafProjection
     (pointwiseQuotientProjection H I hI)
 
 /-- The pointwise quotient presheaf as a group object in type-valued presheaves. Values are
-lifted by one universe because the category of commutative `R`-algebras itself lives in
-`Type (u + 1)`, the universe in which type-valued sheafification is available. -/
+lifted by one universe because the category of commutative {lean}`R`-algebras itself lives in
+{lean}`Type (u + 1)`, the universe in which type-valued sheafification is available. -/
 noncomputable def pointwiseQuotientPresheafGrp
     (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H) (hI : I.IsNormal) :
     Grp (((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ ⥤ Type (u + 1)) :=
@@ -126,7 +131,7 @@ theorem pointwiseQuotientPresheafProjection_ulift_app_apply
   rfl
 
 /-- The pointwise quotient projection, transported along the presentation
-`pointwiseQuotientPresheafGrp_def`, is the group-object map of the group-valued projection. -/
+{name}`pointwiseQuotientPresheafGrp_def`, is the group-object map of the group-valued projection. -/
 theorem pointwiseQuotientPresheafGrpProjection_comp_eqToHom
     (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H) (hI : I.IsNormal) :
     pointwiseQuotientPresheafGrpProjection H I hI ≫
@@ -146,7 +151,7 @@ theorem pointwiseQuotientPresheafGrpProjection_comp_eqToHom
 /-- The fppf quotient sheaf associated to a normal Hopf ideal, as a group object in type-valued
 fppf sheaves.
 
-Its underlying sheaf is the sheafification of `A ↦ G(A) / V(I)(A)`. This definition makes no
+Its underlying sheaf is the sheafification of $`A \mapsto G(A) / V(I)(A)`. This definition makes no
 representability claim. -/
 noncomputable def fppfQuotientSheaf (H : _root_.CommHopfAlgCat.{u} R)
     (I : HopfIdeal R H) (hI : I.IsNormal) :
@@ -166,8 +171,8 @@ theorem fppfQuotientSheaf_def (H : _root_.CommHopfAlgCat.{u} R)
       F.mapGrp.obj (pointwiseQuotientPresheafGrp H I hI) := by
   rw [fppfQuotientSheaf.eq_1]
 
-/-- The canonical morphism from the fppf sheaf of points of `G` to the fppf quotient sheaf
-`G / V(I)`. -/
+/-- The canonical morphism from the fppf sheaf of points of $`G` to the fppf quotient sheaf
+$`G / V(I)`. -/
 noncomputable def fppfQuotientProjection (H : _root_.CommHopfAlgCat.{u} R)
     (I : HopfIdeal R H) (hI : I.IsNormal) :
     pointsFppfGroupObject H ⟶ fppfQuotientSheaf H I hI := by
@@ -198,8 +203,8 @@ theorem fppfQuotientProjection_hom
   rw [fppfQuotientProjection.eq_1]
   rfl
 
-/-- The fppf quotient projection, transported along the presentation `fppfQuotientSheaf_def`, is
-the sheafification of the pointwise quotient projection as a group-object morphism. -/
+/-- The fppf quotient projection, transported along the presentation {name}`fppfQuotientSheaf_def`,
+is the sheafification of the pointwise quotient projection as a group-object morphism. -/
 theorem fppfQuotientProjection_comp_eqToHom
     (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H) (hI : I.IsNormal) :
     let F := presheafToSheaf (CommAlgCat.fppfTopology R) (Type (u + 1))

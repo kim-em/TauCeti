@@ -8,16 +8,19 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Levi.Action
 public import TauCeti.Algebra.AlgebraicGroup.Connected.Product
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The represented weight-parabolic Levi decomposition
 
-Let `w : Fin N → ℤ`. The weight-unipotent subgroup `U(w)` is normal in the weight parabolic
-`P(w)`, and the weight Levi subgroup `L(w)` acts on it by conjugation. The resulting represented
-semidirect product maps to `P(w)` by multiplication. This file proves that multiplication is an
-isomorphism:
+Let $`w : \operatorname{Fin}(N) \to \mathbb{Z}`. The weight-unipotent subgroup $`U(w)` is normal in
+the weight parabolic $`P(w)`, and the weight Levi subgroup $`L(w)` acts on it by conjugation. The
+resulting represented semidirect product maps to $`P(w)` by multiplication. This file proves that
+multiplication is an isomorphism:
 
-```text
+```
 U(w) ⋊ L(w) ≅ P(w).
 ```
 
@@ -27,26 +30,25 @@ comparison of the two conjugation actions, and then applies the pointwise decomp
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.weightParabolicSemidirectProductCoordinateHopfAlgebra`: the
-  coordinate Hopf algebra of the represented unipotent-by-Levi semidirect product.
-* `TauCeti.GeneralLinear.Dynamic.weightParabolicSemidirectProductCoordinateMap`: the coordinate
-  morphism dual to multiplication into the parabolic.
-* `TauCeti.GeneralLinear.Dynamic.weightParabolicSemidirectProductPointsMulEquiv`: the represented
-  semidirect-product points are equivalent to the represented parabolic points.
-* `TauCeti.GeneralLinear.Dynamic.weightParabolicSemidirectProductCoordinateIso`: multiplication
-  identifies the coordinate Hopf algebra of `U(w) ⋊ L(w)` with that of `P(w)`.
-* `TauCeti.GeneralLinear.Dynamic.
-  smoothCommHopfAlgProperty_weightParabolicSemidirectProductCoordinateHopfAlgebra`:
-  smoothness transfers from `U(w)` and `L(w)` to their represented semidirect product.
-* `TauCeti.GeneralLinear.Dynamic.
-  geometricallyConnectedCommHopfAlgProperty_weightParabolicSemidirectProductCoordinateHopfAlgebra`:
-  geometric connectedness transfers from `U(w)` and `L(w)` to their represented semidirect
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightParabolicSemidirectProductCoordinateHopfAlgebra`:
+  the coordinate Hopf algebra of the represented unipotent-by-Levi semidirect product.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightParabolicSemidirectProductCoordinateMap`: the
+  coordinate morphism dual to multiplication into the parabolic.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightParabolicSemidirectProductPointsMulEquiv`: the
+  represented semidirect-product points are equivalent to the represented parabolic points.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightParabolicSemidirectProductCoordinateIso`:
+  multiplication identifies the coordinate Hopf algebra of $`U(w) \rtimes L(w)` with that of
+  $`P(w)`.
+* {forward}`TauCeti.GeneralLinear.Dynamic.smoothCommHopfAlgProperty_weightParabolicSemidirectProductCoordinateHopfAlgebra`:
+  smoothness transfers from $`U(w)` and $`L(w)` to their represented semidirect product.
+* {forward}`TauCeti.GeneralLinear.Dynamic.geometricallyConnectedCommHopfAlgProperty_weightParabolicSemidirectProductCoordinateHopfAlgebra`:
+  geometric connectedness transfers from $`U(w)` and $`L(w)` to their represented semidirect
   product.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -63,7 +65,7 @@ noncomputable section
 
 variable (R : Type u) [CommRing R] {N : ℕ}
 
-/-- The coordinate Hopf algebra of the represented semidirect product `U(w) ⋊ L(w)`. -/
+/-- The coordinate Hopf algebra of the represented semidirect product $`U(w) \rtimes L(w)`. -/
 noncomputable def weightParabolicSemidirectProductCoordinateHopfAlgebra
     (w : Fin N → ℤ) :
     _root_.CommHopfAlgCat.{u} R :=
@@ -74,7 +76,7 @@ noncomputable def weightParabolicSemidirectProductCoordinateHopfAlgebra
     (isNormal_weightUnipotentInParabolicHopfIdeal R w)).coordinateHopfAlgebra
 
 /-- The coordinate Hopf-algebra morphism dual to multiplication
-`U(w) ⋊ L(w) → P(w)`. -/
+$`U(w) \rtimes L(w) \to P(w)`. -/
 noncomputable def weightParabolicSemidirectProductCoordinateMap (w : Fin N → ℤ) :
     weightParabolicCoordinateHopfAlgebra R w ⟶
       weightParabolicSemidirectProductCoordinateHopfAlgebra R w :=
@@ -242,8 +244,8 @@ private theorem coe_weightParabolicDynamicPointsMulEquiv_apply
   exact coe_weightParabolicPointsIso_hom_app_apply R w g
 
 /-- Points of the represented weight-unipotent-by-Levi semidirect product are canonically
-equivalent to represented weight-parabolic points. Under this equivalence, a pair `(u, z)` maps
-to the product `u * z` of its two subgroup inclusions. -/
+equivalent to represented weight-parabolic points. Under this equivalence, a pair $`(u, z)` maps
+to the product $`u \cdot z` of its two subgroup inclusions. -/
 noncomputable def weightParabolicSemidirectProductPointsMulEquiv
     (w : Fin N → ℤ) (A : CommAlgCat.{u} R) :
     HopfAlgebra.points (R := R)

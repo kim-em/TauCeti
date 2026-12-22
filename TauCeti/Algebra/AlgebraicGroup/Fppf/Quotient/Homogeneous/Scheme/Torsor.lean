@@ -8,22 +8,24 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic
 
+set_option doc.verso true
+
 /-!
 # The kernel pair of a represented homogeneous quotient
 
-For an affine group scheme `G` and a closed subgroup `N`, a scheme representing the
-fppf quotient `G/N` has quotient projection with kernel pair `G × N`. The isomorphism
-sends `(g, n)` to `(g, gn)`. This gives the scheme-level torsor identity, retaining
+For an affine group scheme $`G` and a closed subgroup $`N`, a scheme representing the
+fppf quotient $`G/N` has quotient projection with kernel pair $`G \times N`. The isomorphism
+sends $`(g, n)` to $`(g, gn)`. This gives the scheme-level torsor identity, retaining
 all equations on arbitrary test algebras, without smoothness or reducedness assumptions.
 
 The coset-fibre criterion is supplied by
-`CommHopfAlgCat.mapMulEquiv_comp_representedQuotientProjection_eq_iff`; full faithfulness
+{name}`CommHopfAlgCat.mapMulEquiv_comp_representedQuotientProjection_eq_iff`; full faithfulness
 of the affine fppf functor of points turns it into a categorical pullback square.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, quotient sheaves and homogeneous spaces.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, quotient sheaves and homogeneous spaces.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §14.
 -/
 
 public section
@@ -45,10 +47,10 @@ variable {R : Type u} [CommRing R] (H : CommHopfAlgCat.{u} R) (I : HopfIdeal R H
 variable {X : Over (Spec (CommRingCat.of R))}
   (e : fppfHomogeneousQuotient H I ≅ CommAlgCat.pointsSheaf X)
 
-/-- The morphism `(g, n) ↦ gn` in the right action of the closed subgroup on `G`.
+/-- The morphism $`(g, n) \mapsto gn` in the right action of the closed subgroup on $`G`.
 The subgroup inclusion is the underlying morphism of
-`TauCeti.CommHopfAlgCat.quotientSpecι`, expressed on ordinary spectra by
-`CommHopfAlgCat.quotientSpecι_hom_hom`. -/
+{name}`TauCeti.CommHopfAlgCat.quotientSpecι`, expressed on ordinary spectra by
+{name}`CommHopfAlgCat.quotientSpecι_hom_hom`. -/
 def representedQuotientRightAction :
     (Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of R)) ⊗
       (Spec (CommRingCat.of (quotient H I))).asOver (Spec (CommRingCat.of R)) ⟶
@@ -95,8 +97,8 @@ theorem representedQuotientRightAction_comp_representedQuotientProjection :
   exact mapMulEquiv_mul_comp_representedQuotientProjection H I e g
     ⟨quotientPointsHom H I A n, quotientPointsHom_mem_quotientPointsSubgroup H I A n⟩
 
-/-- The closed subgroup `Spec(H ⧸ I) ⟶ G` maps to the base point of `G/I`: followed by the
-represented quotient projection, it factors through the unit of `G`. -/
+/-- The closed subgroup $`\operatorname{Spec}(H / I) \longrightarrow G` maps to the base point of
+$`G/I`: followed by the represented quotient projection, it factors through the unit of $`G`. -/
 @[reassoc]
 theorem quotientSpecι_hom_hom_comp_representedQuotientProjection :
     (quotientSpecι H I).hom.hom ≫ representedQuotientProjection H I e =
@@ -131,8 +133,8 @@ private theorem rightAction_hom_ext {T : Over (Spec (CommRingCat.of R))}
   rw [hfst] at hact
   exact mul_left_cancel hact
 
-/-- The kernel pair of the quotient projection is `G × N`, with maps `(g,n) ↦ g` and
-`(g,n) ↦ gn`. This is a pullback in schemes over the ground ring. -/
+/-- The kernel pair of the quotient projection is $`G \times N`, with maps $`(g,n) \mapsto g` and
+$`(g,n) \mapsto gn`. This is a pullback in schemes over the ground ring. -/
 theorem isPullback_representedQuotientTorsor :
     IsPullback (fst _ _) (representedQuotientRightAction H I)
       (representedQuotientProjection H I e) (representedQuotientProjection H I e) := by
@@ -181,7 +183,7 @@ theorem isPullback_representedQuotientTorsor :
         exact Spec.mapMulEquiv.apply_symm_apply _
       exact hh
 
-/-- The torsor isomorphism `G × N ≅ G ×_(G/N) G`, sending `(g,n)` to `(g,gn)`. -/
+/-- The torsor isomorphism $`G \times N \cong G \times_{G/N} G`, sending $`(g,n)` to $`(g,gn)`. -/
 def representedQuotientTorsorIso :
     (Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of R)) ⊗
       (Spec (CommRingCat.of (quotient H I))).asOver (Spec (CommRingCat.of R)) ≅

@@ -8,22 +8,26 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Basic
 public import Mathlib.CategoryTheory.Sites.CartesianMonoidal
 import Mathlib.CategoryTheory.Sites.RegularEpi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductions of the trivial torsor
 
-For an affine group `G`, a closed subgroup `N` and a test sheaf `S`, a reduction of the
-trivial right `G`-torsor is an `N`-subtorsor of `S × G`. Its sections above a point of
-`S` form a left coset whenever there is a lift, and lifts exist fppf locally.
+For an affine group $`G`, a closed subgroup $`N` and a test sheaf $`S`, a reduction of the
+trivial right $`G`-torsor is an $`N`-subtorsor of $`S \times G`. Its sections above a point of
+$`S` form a left coset whenever there is a lift, and lifts exist fppf locally.
 
-`CommHopfAlgCat.fppfHomogeneousQuotientReductionEquiv` identifies maps `S ⟶ G/N`
-with these embedded torsors. The map corresponding to a reduction sends each local
-lift to its coset. The fibre criterion `fppfHomogeneousQuotientProjection_app_eq_iff`
-makes the coset constant along the fibres of the subtorsor projection, so it descends
-by `CategoryTheory.EffectiveEpi.desc`. The classification applies to the sheaf of points
-of a test scheme without any choice of global representative.
-For a representing scheme, `CommHopfAlgCat.representedQuotientReductionEquiv` expresses
-membership by equality of two scheme morphisms into the quotient.
+{forward}`CommHopfAlgCat.fppfHomogeneousQuotientReductionEquiv` identifies maps
+$`S \longrightarrow G/N` with these embedded torsors. The map corresponding to a reduction sends
+each local lift to its coset. The fibre criterion
+{name (full := CommHopfAlgCat.fppfHomogeneousQuotientProjection_app_eq_iff)}`fppfHomogeneousQuotientProjection_app_eq_iff`
+makes the coset constant along the fibres of the subtorsor projection, so it descends by
+{name}`CategoryTheory.EffectiveEpi.desc`. The classification applies to the sheaf of points of a
+test scheme without any choice of global representative. For a representing scheme,
+{forward}`CommHopfAlgCat.representedQuotientReductionEquiv` expresses membership by equality of two
+scheme morphisms into the quotient.
 -/
 
 public section
@@ -39,9 +43,9 @@ universe u
 variable {R : Type u} [CommRing R] (H : CommHopfAlgCat.{u} R) (I : HopfIdeal R H)
   (S : Sheaf (CommAlgCat.fppfTopology R) (Type (u + 1)))
 
-/-- A reduction of the trivial right torsor over `S` to the closed subgroup defined by `I`.
-The carrier is a subsheaf of `S × G`. Its projection has local sections and each nonempty
-fibre is a left coset of the subgroup of points. -/
+/-- A reduction of the trivial right torsor over {lean}`S` to the closed subgroup defined by
+{lean}`I`. The carrier is a subsheaf of $`S \times G`. Its projection has local sections and each
+nonempty fibre is a left coset of the subgroup of points. -/
 @[ext]
 structure FppfTorsorReduction where
   /-- Pairs consisting of a base point and a group point in the subtorsor. -/
@@ -51,7 +55,7 @@ structure FppfTorsorReduction where
   /-- Every base point has a lift fppf locally. -/
   locallySurjective : Presheaf.IsLocallySurjective (CommAlgCat.fppfTopology R)
     (carrier.ι ≫ fst _ _)
-  /-- The fibre through `g` consists of exactly its right translates by subgroup points. -/
+  /-- The fibre through {lean}`g` consists of exactly its right translates by subgroup points. -/
   mem_iff {A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ} {s : S.obj.obj A}
     {g : HopfAlgebra.points (R := R) (H := H) A.unop.unop}
     (hg : (s, ULift.up g) ∈ carrier.obj A)
@@ -69,7 +73,7 @@ private theorem isSheaf_torsorProduct :
 variable {S}
 
 /-- Pull back the quotient projection along a map to the homogeneous quotient. A pair
-`(s, g)` belongs to the resulting reduction precisely when `g` lifts the image of `s`. -/
+$`(s, g)` belongs to the resulting reduction precisely when $`g` lifts the image of $`s`. -/
 private noncomputable def fppfTorsorReductionOfHom (f : S ⟶ fppfHomogeneousQuotient H I) :
     FppfTorsorReduction H I S := by
   let q := fppfHomogeneousQuotientProjection H I
@@ -144,8 +148,8 @@ private theorem existsUnique_hom :
 
 end FppfTorsorReduction
 
-/-- Maps `S ⟶ G/N` classify reductions of the trivial `G`-torsor over `S` to `N`.
-The equivalence takes a map to its sheaf of lifts to `G`. -/
+/-- Maps $`S \longrightarrow G/N` classify reductions of the trivial $`G`-torsor over {lean}`S` to
+$`N`. The equivalence takes a map to its sheaf of lifts to $`G`. -/
 noncomputable def fppfHomogeneousQuotientReductionEquiv :
     (S ⟶ fppfHomogeneousQuotient H I) ≃ FppfTorsorReduction H I S :=
   Equiv.ofBijective (fppfTorsorReductionOfHom H I) <| by
@@ -160,8 +164,8 @@ noncomputable def fppfHomogeneousQuotientReductionEquiv :
       obtain ⟨f, hf, -⟩ := P.existsUnique_hom
       exact ⟨f, (P.eq_of_le fun A p hp ↦ hf A ⟨p, hp⟩).symm⟩
 
-/-- The reduction classified by a map consists of the pairs `(s, g)` with image of `g`
-equal to the value of the map at `s`. -/
+/-- The reduction classified by a map consists of the pairs $`(s, g)` with image of {lean}`g`
+equal to the value of the map at {lean}`s`. -/
 @[simp]
 theorem mem_fppfHomogeneousQuotientReductionEquiv_iff (f : S ⟶ fppfHomogeneousQuotient H I)
     {A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ} (s : S.obj.obj A)
@@ -170,8 +174,8 @@ theorem mem_fppfHomogeneousQuotientReductionEquiv_iff (f : S ⟶ fppfHomogeneous
       (fppfHomogeneousQuotientProjection H I).app A (ULift.up g) = f.hom.app A s :=
   Iff.rfl
 
-/-- A group point represents the value of the classifying map at `s` exactly when it
-belongs to the given reduction above `s`. -/
+/-- A group point represents the value of the classifying map at {lean}`s` exactly when it
+belongs to the given reduction above {lean}`s`. -/
 @[simp]
 theorem projection_eq_fppfHomogeneousQuotientReductionEquiv_symm_app_iff
     (P : FppfTorsorReduction H I S) {A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ} (s : S.obj.obj A)
@@ -186,15 +190,16 @@ open AlgebraicGeometry
 variable {X : Over (Spec (CommRingCat.of R))}
   (e : fppfHomogeneousQuotient H I ≅ CommAlgCat.pointsSheaf X)
 
-/-- Points of a represented homogeneous quotient with values in any test scheme `Y` are
+/-- Points of a represented homogeneous quotient with values in any test scheme {lean}`Y` are
 reductions of its trivial torsor. -/
 noncomputable def representedQuotientReductionEquiv (Y : Over (Spec (CommRingCat.of R))) :
     (Y ⟶ X) ≃ FppfTorsorReduction H I (CommAlgCat.pointsSheaf Y) :=
   (CommAlgCat.fullyFaithfulPointsSheafFunctor R).homEquiv.trans
     (e.homToEquiv.symm.trans (fppfHomogeneousQuotientReductionEquiv H I))
 
-/-- Over an affine point `s` of the test scheme, a group point `g` belongs to the reduction
-of `f` exactly when its quotient projection is the composite of `s` with `f`. -/
+/-- Over an affine point {lean}`s` of the test scheme, a group point {lean}`g` belongs to the
+reduction of {lean}`f` exactly when its quotient projection is the composite of {lean}`s` with
+{lean}`f`. -/
 @[simp]
 theorem mem_representedQuotientReductionEquiv_iff {Y : Over (Spec (CommRingCat.of R))}
     (f : Y ⟶ X) {A : CommAlgCat.{u} R} (s : (algSpec (CommRingCat.of R)).obj (op A) ⟶ Y)

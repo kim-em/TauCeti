@@ -8,27 +8,32 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.BigCell.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme
 import Mathlib.AlgebraicGeometry.OpenImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block big cell as an open subscheme of the general linear group
 
-The regular block LDU coordinates give an open immersion into the actual general linear
-scheme, not just into matrix space. Its coordinate map sends each generic entry to the
-corresponding entry of the universal block-big-cell matrix. Over every coefficient algebra,
-an algebra map out of the determinant localization `CoordinateRing` factors uniquely through
-`blockBigCellCoordinateMap` exactly when its matrix's leading block minors are units. The
-coordinate map is injective (`blockBigCellCoordinateMap_injective`): the block big cell is
-schematically dense in the general linear group, over every commutative ring.
+The regular block LDU coordinates give an open immersion into the actual general linear scheme, not
+just into matrix space. Its coordinate map sends each generic entry to the corresponding entry of
+the universal block-big-cell matrix. Over every coefficient algebra, an algebra map out of the
+determinant localization {forward_lean (ns := TauCeti.GeneralLinear)}`CoordinateRing` factors
+uniquely through
+{forward (full := TauCeti.GeneralLinear.blockBigCellCoordinateMap)}`blockBigCellCoordinateMap`
+exactly when its matrix's leading block minors are units. The coordinate map is injective
+({forward (full := TauCeti.GeneralLinear.blockBigCellCoordinateMap_injective)}`blockBigCellCoordinateMap_injective`):
+the block big cell is schematically dense in the general linear group, over every commutative ring.
 
 This realizes the ambient matrix open used to intersect a represented group scheme with the
 block LDU locus. It does not assert that the LDU factors of such an intersection belong to
 that group scheme. The coordinate algebra and regular factors are those of
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.BigCell.Basic`.
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.BigCell.Basic`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 5, Theorem 7.
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 5, Theorem 7.
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition, II.1.
 -/
 
 public section
@@ -56,8 +61,8 @@ private theorem isUnit_det_coordinateMap :
   rw [AlgHom.map_det, AlgHom.mapMatrix_apply, IsScalarTower.coe_toAlgHom', hmatrix]
   exact isUnit_det_blockBigCellMatrix
 
-/-- The coordinate map of the block-big-cell inclusion into `GLₙ`, extending the polynomial
-coordinate map across inversion of the determinant. -/
+/-- The coordinate map of the block-big-cell inclusion into $`\operatorname{GL}_n`, extending the
+polynomial coordinate map across inversion of the determinant. -/
 def blockBigCellCoordinateMap :
     CoordinateRing R n →ₐ[R] BlockBigCellCoordinateAlgebra R b :=
   IsLocalization.Away.liftAlgHom
@@ -81,9 +86,9 @@ theorem map_localizedGenericMatrix_blockBigCellCoordinateMap :
   ext i j
   simp [blockBigCellMatrix_apply]
 
-/-- **The block big cell is schematically dense in `GLₙ`** over every commutative ring: the
-coordinate map of its inclusion is injective. Both coordinate algebras are localizations of the
-polynomial ring in the matrix entries at non-zero-divisors. -/
+/-- *The block big cell is schematically dense in $`\operatorname{GL}_n`* over every commutative
+ring: the coordinate map of its inclusion is injective. Both coordinate algebras are localizations
+of the polynomial ring in the matrix entries at non-zero-divisors. -/
 theorem blockBigCellCoordinateMap_injective :
     Function.Injective (blockBigCellCoordinateMap R n b) := by
   have hinj : Function.Injective (algebraMap (MvPolynomial (Fin n × Fin n) R)
@@ -206,9 +211,9 @@ theorem blockBigCellEval_blockBigCellCoordinateMap (f : CoordinateRing R n →�
       (blockBigCellCoordinateMap R n b p) = f p :=
   DFunLike.congr_fun (blockBigCellEval_comp_blockBigCellCoordinateMap R n b f hf) p
 
-/-- An `R`-algebra map out of `CoordinateRing R n` factors uniquely through
-`blockBigCellCoordinateMap R n b` if and only if every leading block minor of
-`(localizedGenericMatrix R n).map f` is a unit. This includes nonreduced value rings. -/
+/-- An {lean}`R`-algebra map out of {lean}`CoordinateRing R n` factors uniquely through
+{lean}`blockBigCellCoordinateMap R n b` if and only if every leading block minor of
+{lean}`(localizedGenericMatrix R n).map f` is a unit. This includes nonreduced value rings. -/
 theorem existsUnique_comp_blockBigCellCoordinateMap_iff (f : CoordinateRing R n →ₐ[R] S) :
     (∃! g : BlockBigCellCoordinateAlgebra R b →ₐ[R] S,
       g.comp (blockBigCellCoordinateMap R n b) = f) ↔

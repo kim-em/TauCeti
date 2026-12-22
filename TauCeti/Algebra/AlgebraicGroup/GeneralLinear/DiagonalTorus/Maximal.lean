@@ -9,15 +9,18 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.ClosedI
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
 import TauCeti.Algebra.GroupWithZero.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximality of the diagonal torus in the general linear group
 
-Over any field, the diagonal torus of `GL_n` is maximal among reduced commutative closed
-subgroup schemes, and hence is a maximal torus. The defining ideal and its quotient presentation
-work over every commutative ring and commute with arbitrary base change. In Hopf coordinates,
-the defining ideal is the kernel of the surjective restriction morphism from `O(GL_n)` to the
-Laurent coordinate ring of the split torus.
+Over any field, the diagonal torus of $`\operatorname{GL}_n` is maximal among reduced commutative
+closed subgroup schemes, and hence is a maximal torus. The defining ideal and its quotient
+presentation work over every commutative ring and commute with arbitrary base change. In Hopf
+coordinates, the defining ideal is the kernel of the surjective restriction morphism from
+$`O(\operatorname{GL}_n)` to the Laurent coordinate ring of the split torus.
 
 The proof compares points over an algebraic closure of the base field. A reduced commutative
 closed subgroup containing the diagonal torus gives a commutative matrix subgroup containing all
@@ -28,33 +31,35 @@ subgroups to equality of their defining Hopf ideals.
 This statement is stronger than maximality among tori: every torus is reduced and commutative,
 whereas the competing subgroup below need not itself be a torus or connected.
 
-This is the standard maximal-torus example for `GL_n`. It is the torus whose coordinate roots and
-Weyl group are described in `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Datum` and
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.WeylGroup`.
+This is the standard maximal-torus example for $`\operatorname{GL}_n`. It is the torus whose
+coordinate roots and Weyl group are described in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Datum` and
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.WeylGroup`.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.diagonalTorusDefiningIdeal`: the Hopf ideal cutting out the diagonal
-  torus in `GL_n`.
-* `TauCeti.GeneralLinear.diagonalTorusCoordinateIso`: its coordinate quotient is the standard
-  Laurent Hopf algebra.
-* `TauCeti.GeneralLinear.splitTorusCommHopfAlgProperty_quotient_diagonalTorusDefiningIdeal`:
+* {forward}`TauCeti.GeneralLinear.diagonalTorusDefiningIdeal`: the Hopf ideal cutting out the
+  diagonal torus in $`\operatorname{GL}_n`.
+* {forward}`TauCeti.GeneralLinear.diagonalTorusCoordinateIso`: its coordinate quotient is the
+  standard Laurent Hopf algebra.
+* {forward}`TauCeti.GeneralLinear.splitTorusCommHopfAlgProperty_quotient_diagonalTorusDefiningIdeal`:
   its quotient coordinate Hopf algebra is a split torus.
-* `TauCeti.GeneralLinear.quotientPointsSubgroup_diagonalTorusDefiningIdeal`: its points are the
-  range of the diagonal-torus point morphism.
-* `TauCeti.GeneralLinear.mem_quotientPointsSubgroup_diagonalTorusDefiningIdeal_iff`: over every
-  value algebra, its points are the diagonal invertible matrices.
-* `TauCeti.GeneralLinear.map_quotientPointsSubgroup_diagonalTorusDefiningIdeal`: over every
-  value algebra, `pointsMulEquiv` carries its points onto the matrix diagonal torus.
-* `TauCeti.GeneralLinear.eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm`: no larger reduced
-  commutative closed subgroup contains the diagonal torus.
-* `TauCeti.GeneralLinear.isMaximalTorus_diagonalTorusDefiningIdeal`: the diagonal torus is a
-  maximal torus in the Hopf-ideal API.
+* {forward}`TauCeti.GeneralLinear.quotientPointsSubgroup_diagonalTorusDefiningIdeal`: its points are
+  the range of the diagonal-torus point morphism.
+* {forward}`TauCeti.GeneralLinear.mem_quotientPointsSubgroup_diagonalTorusDefiningIdeal_iff`: over
+  every value algebra, its points are the diagonal invertible matrices.
+* {forward}`TauCeti.GeneralLinear.map_quotientPointsSubgroup_diagonalTorusDefiningIdeal`: over every
+  value algebra, {name}`TauCeti.GeneralLinear.pointsMulEquiv` carries its points onto the matrix
+  diagonal torus.
+* {forward}`TauCeti.GeneralLinear.eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm`: no larger
+  reduced commutative closed subgroup contains the diagonal torus.
+* {forward}`TauCeti.GeneralLinear.isMaximalTorus_diagonalTorusDefiningIdeal`: the diagonal torus is
+  a maximal torus in the Hopf-ideal API.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 12.6 and Section 21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Sections 15.3 and 16.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 12.6 and Section 21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Sections 15.3 and 16.1.
 -/
 
 public section
@@ -71,7 +76,8 @@ section Ring
 
 variable (k : Type u) [CommRing k] (n : ℕ)
 
-/-- The Hopf ideal defining the diagonal torus inside the coordinate Hopf algebra of `GL_n`.
+/-- The Hopf ideal defining the diagonal torus inside the coordinate Hopf algebra of
+$`\operatorname{GL}_n`.
 
 It is the ordinary kernel of the surjective restriction morphism to the split-torus coordinate
 ring, packaged as a Hopf ideal. This construction works over every commutative base ring. -/
@@ -118,8 +124,8 @@ theorem mkQuotient_comp_diagonalTorusCoordinateIso_hom :
       ObjectProperty.homMk (diagonalTorusCoordinateMap (R := k) (N := n)) :=
   ObjectProperty.hom_ext _ (CommHopfAlgCat.Hom.mkQuotient_comp_quotientKerOfSurjectiveIso_hom _ _)
 
-/-- The base-change isomorphism of `GL_n` coordinate Hopf algebras carries the base-changed
-diagonal-torus ideal onto the diagonal-torus ideal over the extended base. -/
+/-- The base-change isomorphism of $`\operatorname{GL}_n` coordinate Hopf algebras carries the
+base-changed diagonal-torus ideal onto the diagonal-torus ideal over the extended base. -/
 @[simp]
 theorem map_baseChangeHopfIdeal_diagonalTorusDefiningIdeal
     (K : Type u) [CommRing K] [Algebra k K] :
@@ -133,7 +139,8 @@ theorem map_baseChangeHopfIdeal_diagonalTorusDefiningIdeal
     (diagonalTorusCoordinateMap_surjective k n) (diagonalTorusCoordinateMap_surjective K n)
     (diagonalTorusCoordinateMap_baseChange (N := n) k K)
 
-/-- The quotient coordinate Hopf algebra of the diagonal torus is a split torus of rank `n`. -/
+/-- The quotient coordinate Hopf algebra of the diagonal torus is a split torus of rank {lean}`n`.
+-/
 theorem splitTorusCommHopfAlgProperty_quotient_diagonalTorusDefiningIdeal :
     splitTorusCommHopfAlgProperty k
       (FiniteTypeCommHopfAlgCat.quotient
@@ -146,7 +153,8 @@ theorem splitTorusCommHopfAlgProperty_quotient_diagonalTorusDefiningIdeal :
 grind_pattern splitTorusCommHopfAlgProperty_quotient_diagonalTorusDefiningIdeal =>
   diagonalTorusDefiningIdeal k n
 
-/-- The points cut out by `diagonalTorusDefiningIdeal` are exactly the diagonal-torus points. -/
+/-- The points cut out by {name}`diagonalTorusDefiningIdeal` are exactly the diagonal-torus points.
+-/
 theorem quotientPointsSubgroup_diagonalTorusDefiningIdeal (A : CommAlgCat.{u} k) :
     CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra k n)
         (diagonalTorusDefiningIdeal k n) A =
@@ -154,8 +162,9 @@ theorem quotientPointsSubgroup_diagonalTorusDefiningIdeal (A : CommAlgCat.{u} k)
         (diagonalTorusCoordinateMap (R := k) (N := n))).app A).hom.range :=
   HopfIdeal.quotientPointsSubgroup_kerOfSurjective_eq_range_mapPointsFunctor _ _ A
 
-/-- **The points of the diagonal torus are the diagonal matrices.** Over every value algebra, a
-point of `GL_n` kills `diagonalTorusDefiningIdeal` exactly when its matrix is diagonal. -/
+/-- *The points of the diagonal torus are the diagonal matrices.* Over every value algebra, a point
+of $`\operatorname{GL}_n` kills {name}`diagonalTorusDefiningIdeal` exactly when its matrix is
+diagonal. -/
 @[simp↓]
 theorem mem_quotientPointsSubgroup_diagonalTorusDefiningIdeal_iff
     (A : Type w) [CommRing A] [Algebra k A]
@@ -182,8 +191,8 @@ theorem mem_quotientPointsSubgroup_diagonalTorusDefiningIdeal_iff
     funext i
     rw [diagonalTorusCoordinates_apply, MulEquiv.apply_symm_apply]
 
-/-- Under `pointsMulEquiv`, the points cut out by `diagonalTorusDefiningIdeal` over any value
-algebra `A` are the diagonal torus of `GL n A`. -/
+/-- Under {name}`pointsMulEquiv`, the points cut out by {name}`diagonalTorusDefiningIdeal` over any
+value algebra {lean}`A` are the diagonal torus of $`\operatorname{GL}(n, A)`. -/
 theorem map_quotientPointsSubgroup_diagonalTorusDefiningIdeal
     (A : Type w) [CommRing A] [Algebra k A] :
     (CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra k n)
@@ -210,13 +219,14 @@ theorem torusCommHopfAlgProperty_quotient_diagonalTorusDefiningIdeal :
 grind_pattern torusCommHopfAlgProperty_quotient_diagonalTorusDefiningIdeal =>
   diagonalTorusDefiningIdeal k n
 
-/-- **The diagonal torus of `GL_n` is maximal among reduced commutative closed subgroup
-schemes over every field.**
+/-- *The diagonal torus of $`\operatorname{GL}_n` is maximal among reduced commutative closed
+subgroup schemes over every field.*
 
-If `I` cuts out a reduced commutative closed subgroup containing the diagonal torus, then `I` is
-the diagonal-torus defining ideal. Containment is written contravariantly as
-`I ≤ diagonalTorusDefiningIdeal k n`; commutativity is the cocommutativity of the quotient
-coordinate Hopf algebra. Reducedness over `k` suffices; geometric reducedness is not required. -/
+If {lean}`I` cuts out a reduced commutative closed subgroup containing the diagonal torus, then
+{lean}`I` is the diagonal-torus defining ideal. Containment is written contravariantly as
+{lean}`I ≤ diagonalTorusDefiningIdeal k n`; commutativity is the cocommutativity of the quotient
+coordinate Hopf algebra. Reducedness over {lean}`k` suffices; geometric reducedness is not required.
+-/
 theorem eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm
     (I : HopfIdeal k (coordinateHopfAlgebra k n))
     [IsReduced (CommHopfAlgCat.quotient (coordinateHopfAlgebra k n) I)]
@@ -229,7 +239,7 @@ theorem eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm
     (map_quotientPointsSubgroup_diagonalTorusDefiningIdeal k n (AlgebraicClosure k))
     (fun P _ hP ↦ TauCeti.eq_diagonalTorus_of_le_of_isMulCommutative P hP) I hI
 
-/-- **The diagonal torus of `GL_n` is a maximal torus over every field.** -/
+/-- *The diagonal torus of $`\operatorname{GL}_n` is a maximal torus over every field.* -/
 @[grind =>]
 theorem isMaximalTorus_diagonalTorusDefiningIdeal :
     HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k n)

@@ -7,36 +7,40 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Centralizer
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Maximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centralizer of the diagonal torus in the general linear group
 
-Over every commutative ring `R`, the scheme-theoretic centralizer of the diagonal torus `T` of
-`GL_n` is `T` itself. In Hopf coordinates, the centralizer ideal
-`BialgHom.centralizerHopfIdeal` of the diagonal-torus coordinate morphism is the diagonal-torus
-defining ideal.
+Over every commutative ring $`R`, the scheme-theoretic centralizer of the diagonal torus $`T` of
+$`\operatorname{GL}_n` is $`T` itself. In Hopf coordinates, the centralizer ideal
+{name}`BialgHom.centralizerHopfIdeal` of the diagonal-torus coordinate morphism is the
+diagonal-torus defining ideal.
 
-The statement is about the closed subgroup scheme, not only about its points over a field. It
-holds over every base ring, including `𝔽₂`, where the group of rational diagonal matrices is
-trivial and its centralizer in `GL_n(𝔽₂)` is everything.
+The statement is about the closed subgroup scheme, not only about its points over a field. It holds
+over every base ring, including $`\mathbb{F}_2`, where the group of rational diagonal matrices is
+trivial and its centralizer in $`\operatorname{GL}_n(\mathbb{F}_2)` is everything.
 
 The generic quotient of the normalizer of a diagonalizable subgroup by its centralizer, in
-`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Normalizer.Quotient`, is therefore the
-quotient of the normalizer of the diagonal torus of `GL_n` by the torus itself.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Normalizer.Quotient`, is
+therefore the quotient of the normalizer of the diagonal torus of $`\operatorname{GL}_n` by the
+torus itself.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.centralizerHopfIdeal_diagonalTorusCoordinateMap`: **the centralizer of
-  the diagonal torus of `GL_n` is the diagonal torus.**
-* `TauCeti.GeneralLinear.centralizerPointsSubgroup_diagonalTorusCoordinateMap`: the same
+* {forward}`TauCeti.GeneralLinear.centralizerHopfIdeal_diagonalTorusCoordinateMap`: *the centralizer
+  of the diagonal torus of $`\operatorname{GL}_n` is the diagonal torus.*
+* {forward}`TauCeti.GeneralLinear.centralizerPointsSubgroup_diagonalTorusCoordinateMap`: the same
   statement for the subgroups of points over every value algebra.
-* `TauCeti.GeneralLinear.normal_quotientPointsSubgroup_diagonalTorusDefiningIdeal_subgroupOf`:
+* {forward}`TauCeti.GeneralLinear.normal_quotientPointsSubgroup_diagonalTorusDefiningIdeal_subgroupOf`:
   the rational points of the torus are normal in the rational points of its normalizer.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §16.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §16.1.
 * SGA 3, Exposé XI, on centralizers of diagonalizable subgroups.
 -/
 
@@ -50,9 +54,9 @@ universe u w
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-/-- A point of `GL_n` killing the centralizer ideal of the diagonal torus is a diagonal matrix,
-over every base ring and every value algebra. The public form of this statement is
-`centralizerHopfIdeal_diagonalTorusCoordinateMap`. -/
+/-- A point of $`\operatorname{GL}_n` killing the centralizer ideal of the diagonal torus is a
+diagonal matrix, over every base ring and every value algebra. The public form of this statement is
+{forward}`centralizerHopfIdeal_diagonalTorusCoordinateMap`. -/
 private theorem isDiag_pointsMulEquiv_of_centralizerHopfIdeal_le_ker
     {A : Type w} [CommRing A] [Algebra R A]
     {g : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)}
@@ -68,9 +72,9 @@ private theorem isDiag_pointsMulEquiv_of_centralizerHopfIdeal_le_ker
       (Finsupp.single_left_injective one_ne_zero (Multiplicative.ofAdd.injective h)))
     (diagonalTorusCoordinateMap_X (R := R)) g).mp hg
 
-/-- **The centralizer of the diagonal torus of `GL_n` is the diagonal torus**, as closed subgroup
-schemes over an arbitrary commutative ring. In coordinates, the centralizer ideal of the
-diagonal-torus coordinate morphism equals the diagonal-torus defining ideal. -/
+/-- *The centralizer of the diagonal torus of $`\operatorname{GL}_n` is the diagonal torus*, as
+closed subgroup schemes over an arbitrary commutative ring. In coordinates, the centralizer ideal of
+the diagonal-torus coordinate morphism equals the diagonal-torus defining ideal. -/
 theorem centralizerHopfIdeal_diagonalTorusCoordinateMap :
     BialgHom.centralizerHopfIdeal (diagonalTorusCoordinateMap (R := R) (N := n)).hom =
       diagonalTorusDefiningIdeal R n := by
@@ -98,8 +102,8 @@ theorem centralizerHopfIdeal_diagonalTorusCoordinateMap :
   rw [ofConv_toConv, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem] at hx0
   exact HopfIdeal.mem_toIdeal.mp hx0
 
-/-- **The points of the centralizer of the diagonal torus of `GL_n` are the points of the
-torus**, over every value algebra. -/
+/-- *The points of the centralizer of the diagonal torus of $`\operatorname{GL}_n` are the points of
+the torus*, over every value algebra. -/
 theorem centralizerPointsSubgroup_diagonalTorusCoordinateMap (A : CommAlgCat.{w} R) :
     BialgHom.centralizerPointsSubgroup (diagonalTorusCoordinateMap (R := R) (N := n)).hom A =
       CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra R n)
@@ -107,8 +111,9 @@ theorem centralizerPointsSubgroup_diagonalTorusCoordinateMap (A : CommAlgCat.{w}
   congrArg (CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra R n) · A)
     centralizerHopfIdeal_diagonalTorusCoordinateMap
 
-/-- The rational points of the diagonal torus of `GL_n` form a normal subgroup of the group of
-rational points normalizing the torus scheme-theoretically, over every commutative ring. -/
+/-- The rational points of the diagonal torus of $`\operatorname{GL}_n` form a normal subgroup of
+the group of rational points normalizing the torus scheme-theoretically, over every commutative
+ring. -/
 instance normal_quotientPointsSubgroup_diagonalTorusDefiningIdeal_subgroupOf :
     ((CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra R n)
         (diagonalTorusDefiningIdeal R n) (CommAlgCat.of R R)).subgroupOf

@@ -9,14 +9,17 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GraphAutomorphism
 
+set_option doc.verso true
+
 /-!
 # The type-A graph automorphism on the general linear group scheme
 
 This file transports signed reverse-inverse-transpose from general-linear matrix points to the
 coordinate Hopf algebra. Its characteristic theorem identifies precomposition by the recovered
-coordinate automorphism with `TauCeti.typeAGraphAutomorphism` under the standard point equivalence.
+coordinate automorphism with {name}`TauCeti.typeAGraphAutomorphism` under the standard point
+equivalence.
 
-This is the ambient general-linear input for descending the graph automorphism to the type-`A`
+This is the ambient general-linear input for descending the graph automorphism to the type-$`A`
 standard carrier.
 -/
 
@@ -105,7 +108,7 @@ noncomputable def typeAGraphCoordinateIso :
   ((CommHopfAlgCat.pointsFunctor (R := ℤ)).preimageIso
     (typeAGraphPointsNatIso r)).unop
 
-/-- Mapping a general-linear coordinate point along `typeAGraphCoordinateIso` realizes the
+/-- Mapping a general-linear coordinate point along {name}`typeAGraphCoordinateIso` realizes the
 matrix graph automorphism. -/
 theorem pointsMulEquiv_mapPointsFunctor_typeAGraphCoordinateIso
     (A : CommAlgCat.{0} ℤ)
@@ -131,7 +134,7 @@ theorem pointsMulEquiv_mapPointsFunctor_typeAGraphCoordinateIso
   change pointsMulEquiv (r + 1) (typeAGraphPointsMulEquiv r A f) = _
   exact pointsMulEquiv_typeAGraphPointsMulEquiv r A f
 
-/-- Explicit precomposition form of the action of `typeAGraphCoordinateIso`. -/
+/-- Explicit precomposition form of the action of {name}`typeAGraphCoordinateIso`. -/
 theorem pointsMulEquiv_comp_typeAGraphCoordinateIso
     (A : CommAlgCat.{0} ℤ)
     (f : HopfAlgebra.points (R := ℤ) (H := coordinateHopfAlgebra ℤ (r + 1)) A) :

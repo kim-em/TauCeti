@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Equivariant
 
+set_option doc.verso true
+
 /-!
 # Equivariant isomorphisms of homogeneous quotient schemes
 
@@ -16,13 +18,13 @@ This is a scheme-theoretic conjugacy criterion, without reducedness or smoothnes
 on either subgroup. It allows a classification of stabilizers up to conjugacy to classify
 homogeneous schemes with their given actions.
 
-The right-multiplication morphism `xP ↦ xgQ` is invertible exactly when `gQg⁻¹ = P`.
-The criterion is transported from the native fppf quotient to its representing schemes via
-`CommAlgCat.fullyFaithfulPointsSheafFunctor`.
+The right-multiplication morphism $`xP \mapsto xgQ` is invertible exactly when $`gQg^{-1} = P`. The
+criterion is transported from the native fppf quotient to its representing schemes via
+{name (full := TauCeti.CommAlgCat.fullyFaithfulPointsSheafFunctor)}`CommAlgCat.fullyFaithfulPointsSheafFunctor`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §7.e and Proposition 5.22.
+* J. S. Milne, _Algebraic Groups_ (2017), §7.e and Proposition 5.22.
 -/
 
 public section
@@ -42,8 +44,8 @@ variable {R : Type u} [CommRing R] {H : _root_.CommHopfAlgCat.{u} R}
   (eI : fppfHomogeneousQuotient H I ≅ CommAlgCat.pointsSheaf X)
   (eJ : fppfHomogeneousQuotient H J ≅ CommAlgCat.pointsSheaf Y)
 
-/-- The morphism `xP ↦ xgQ` of representing schemes is invertible exactly when the subgroup
-scheme `gQg⁻¹` equals `P`. The orientation in Hopf ideals is `J.conjugate g = I`. -/
+/-- The morphism $`xP \mapsto xgQ` of representing schemes is invertible exactly when the subgroup
+scheme $`gQg^{-1}` equals $`P`. The orientation in Hopf ideals is {lean}`J.conjugate g = I`. -/
 theorem isIso_representedQuotientRightMul_iff
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R))
     (h : J.conjugate g ≤ I) :
@@ -71,9 +73,9 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {H : _root_.CommHopfAlgCat.{u} k
     (representedQuotientProjection H J eJ)]
 
 include eI eJ in
-/-- **Equivariant isomorphism is conjugacy of subgroup schemes.** For schemes representing
-`G/P` and `G/Q` with their quotient actions, a `G`-equivariant isomorphism exists exactly when
-`P = gQg⁻¹` for some rational point `g`. This includes non-smooth subgroup schemes. -/
+/-- *Equivariant isomorphism is conjugacy of subgroup schemes.* For schemes representing
+$`G/P` and $`G/Q` with their quotient actions, a $`G`-equivariant isomorphism exists exactly when
+$`P = gQg^{-1}` for some rational point $`g`. This includes non-smooth subgroup schemes. -/
 theorem exists_iso_isModHom_iff_exists_conjugate_eq :
     (∃ e : X ≅ Y, IsModHom ((Spec (CommRingCat.of H)).asOver
         (Spec (CommRingCat.of k))) e.hom) ↔

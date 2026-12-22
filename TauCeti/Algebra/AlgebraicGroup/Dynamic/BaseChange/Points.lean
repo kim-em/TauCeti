@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Parabolic
 public import TauCeti.Algebra.AlgebraicGroup.BaseChange.Naturality
 public import TauCeti.Algebra.Bialgebra.MonoidAlgebra.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Base change of dynamic subgroups on points
 
@@ -20,13 +22,13 @@ of a conjugation family and its value at the origin are unchanged as well.
 All value algebras are allowed, including nonreduced ones. No flatness, smoothness,
 finite-type, or field hypothesis is needed.
 
-The constructions use `TauCeti.AlgHom.baseChangePointsMulEquiv` and the scalar-extension
+The constructions use {name}`TauCeti.AlgHom.baseChangePointsMulEquiv` and the scalar-extension
 comparison for additive monoid bialgebras.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section

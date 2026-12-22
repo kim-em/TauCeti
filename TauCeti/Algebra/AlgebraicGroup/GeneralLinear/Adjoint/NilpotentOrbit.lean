@@ -10,45 +10,50 @@ public import TauCeti.LinearAlgebra.End.Nilpotent.Centralizer
 import TauCeti.Algebra.Lie.AdjointAction.Regular
 import TauCeti.Algebra.Lie.GeneralLinear.NilpotentOrbit
 import TauCeti.Combinatorics.Enumerative.Partition.ColumnSquares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers and adjoint orbits of nilpotent matrices in the general linear group
 
-Let `X` be a nilpotent `n × n` matrix over a field `k`, viewed as an element `x` of the Lie
-algebra of `GLₙ` through `TauCeti.GeneralLinear.cotangentDualMatrixEquiv`. Write `λ` for the
-Jordan partition of `X` and `λ'` for its conjugate. This file computes the dimensions of the
-scheme-theoretic centralizer `C_GL(X)` and of the adjoint orbit of `X` from `λ`:
+Let $`X` be a nilpotent $`n \times n` matrix over a field $`k`, viewed as an element $`x` of the Lie
+algebra of $`\operatorname{GL}_n` through {name}`TauCeti.GeneralLinear.cotangentDualMatrixEquiv`.
+Write $`\lambda` for the Jordan partition of $`X` and $`\lambda'` for its conjugate. This file
+computes the dimensions of the scheme-theoretic centralizer $`C_{\operatorname{GL}}(X)` and of the
+adjoint orbit of $`X` from $`\lambda`:
 
-* the tangent space `[𝔤𝔩ₙ, x]` has dimension `n² - ∑ⱼ (λ'ⱼ)²`, over any field;
-* in characteristic zero, `dim C_GL(X) = ∑ⱼ (λ'ⱼ)²`;
-* over an algebraically closed field of characteristic zero, the adjoint orbit of `X` has
-  dimension `n² - ∑ⱼ (λ'ⱼ)²`.
+* the tangent space $`[\mathfrak{gl}_n, x]` has dimension $`n^2 - \sum_j (\lambda'_j)^2`, over any
+  field;
+* in characteristic zero, $`\dim C_{\operatorname{GL}}(X) = \sum_j (\lambda'_j)^2`;
+* over an algebraically closed field of characteristic zero, the adjoint orbit of $`X` has
+  dimension $`n^2 - \sum_j (\lambda'_j)^2`.
 
-The adjoint orbit has maximal dimension `n² - n` exactly for the regular type `(n)`.
-For `n ≥ 2`, the next largest dimension is `n² - n - 2`, attained exactly for the subregular
-type `(n - 1, 1)`. At sizes zero and one the only nilpotent orbit is the zero orbit.
-These are the group-level counterparts of the tangent-space calculations for `gl n` and `sl n`
-in `TauCeti.Algebra.Lie.GeneralLinear.NilpotentOrbit`.
+The adjoint orbit has maximal dimension $`n^2 - n` exactly for the regular type $`(n)`. For
+$`n \ge 2`, the next largest dimension is $`n^2 - n - 2`, attained exactly for the subregular type
+$`(n - 1, 1)`. At sizes zero and one the only nilpotent orbit is the zero orbit. These are the
+group-level counterparts of the tangent-space calculations for $`\operatorname{gl}(n)` and
+$`\operatorname{sl}(n)` in {module}`TauCeti.Algebra.Lie.GeneralLinear.NilpotentOrbit`.
 
-All statements are written additively, so no truncated subtraction occurs. The Jordan partition
-is that of the endomorphism `Matrix.toLinAlgEquiv' X` of `Fin n → k`.
+All statements are written additively, so no truncated subtraction occurs. The Jordan partition is
+that of the endomorphism {name}`Matrix.toLinAlgEquiv'` applied to $`X` of {forward_lean}`Fin n → k`.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.finrank_range_ad_add_sum_sq_conjugate_parts`: the dimension of
-  `[𝔤𝔩ₙ, x]`.
-* `TauCeti.GeneralLinear.ringKrullDim_quotient_centralizerHopfIdeal_eq_sum_sq_conjugate_parts`:
-  the dimension of `C_GL(X)`.
-* `TauCeti.GeneralLinear.topologicalKrullDim_range_projectiveOrbitMap_add_sum_sq_conjugate_parts`:
-  the dimension of the adjoint orbit of `X`.
-* `TauCeti.GeneralLinear.topologicalKrullDim_range_projectiveOrbitMap_add_eq_iff`: the regular
-  nilpotent orbit.
-* `TauCeti.GeneralLinear.topologicalKrullDim_range_projectiveOrbitMap_add_add_two_eq_iff`: the
-  subregular nilpotent orbit.
+* {forward}`TauCeti.GeneralLinear.finrank_range_ad_add_sum_sq_conjugate_parts`: the dimension of
+  $`[\mathfrak{gl}_n, x]`.
+* {forward}`TauCeti.GeneralLinear.ringKrullDim_quotient_centralizerHopfIdeal_eq_sum_sq_conjugate_parts`:
+  the dimension of $`C_{\operatorname{GL}}(X)`.
+* {forward}`TauCeti.GeneralLinear.topologicalKrullDim_range_projectiveOrbitMap_add_sum_sq_conjugate_parts`:
+  the dimension of the adjoint orbit of $`X`.
+* {forward}`TauCeti.GeneralLinear.topologicalKrullDim_range_projectiveOrbitMap_add_eq_iff`: the
+  regular nilpotent orbit.
+* {forward}`TauCeti.GeneralLinear.topologicalKrullDim_range_projectiveOrbitMap_add_add_two_eq_iff`:
+  the subregular nilpotent orbit.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, §6.1, for centralizers and orbit dimensions of nilpotent matrices.
 -/
 
@@ -62,9 +67,9 @@ universe u
 
 variable {k : Type u} [Field k] {n : ℕ}
 
-/-- **The tangent space of a nilpotent orbit in `𝔤𝔩ₙ`.** For a nilpotent matrix `X` with Jordan
-partition `λ`, the image `[𝔤𝔩ₙ, x]` of `ad x` has dimension `n² - ∑ⱼ (λ'ⱼ)²`, where `λ'` is the
-conjugate partition. -/
+/-- *The tangent space of a nilpotent orbit in $`\mathfrak{gl}_n`.* For a nilpotent matrix $`X` with
+Jordan partition $`\lambda`, the image $`[\mathfrak{gl}_n, x]` of $`\operatorname{ad}(x)` has
+dimension $`n^2 - \sum_j (\lambda'_j)^2`, where $`\lambda'` is the conjugate partition. -/
 theorem finrank_range_ad_add_sum_sq_conjugate_parts
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv' (cotangentDualMatrixEquiv x))) :
@@ -86,9 +91,10 @@ section CharZero
 
 variable [CharZero k]
 
-/-- **The centralizer of a nilpotent matrix in `GLₙ`.** Over a field of characteristic zero, the
-centralizer of a nilpotent matrix `X` in `GLₙ` has dimension `∑ⱼ (λ'ⱼ)²`, where `λ'` is the
-conjugate of the Jordan partition of `X`. -/
+/-- *The centralizer of a nilpotent matrix in $`\operatorname{GL}_n`.* Over a field of
+characteristic zero, the centralizer of a nilpotent matrix $`X` in $`\operatorname{GL}_n` has
+dimension $`\sum_j (\lambda'_j)^2`, where $`\lambda'` is the conjugate of the Jordan partition of
+$`X`. -/
 theorem ringKrullDim_quotient_centralizerHopfIdeal_eq_sum_sq_conjugate_parts
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv' (cotangentDualMatrixEquiv x))) :
@@ -103,9 +109,10 @@ attribute [local instance] Derivation.adjointComodule Comodule.prodTrivial
 
 variable [IsAlgClosed k]
 
-/-- **The dimension of a nilpotent orbit in `GLₙ`.** Over an algebraically closed field of
-characteristic zero, the adjoint orbit of a nilpotent matrix `X` has dimension
-`n² - ∑ⱼ (λ'ⱼ)²`, where `λ'` is the conjugate of the Jordan partition of `X`. -/
+/-- *The dimension of a nilpotent orbit in $`\operatorname{GL}_n`.* Over an algebraically closed
+field of characteristic zero, the adjoint orbit of a nilpotent matrix $`X` has dimension
+$`n^2 - \sum_j (\lambda'_j)^2`, where $`\lambda'` is the conjugate of the Jordan partition of $`X`.
+-/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_sum_sq_conjugate_parts
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv' (cotangentDualMatrixEquiv x))) :
@@ -119,7 +126,7 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_add_sum_sq_conjugate_parts
   exact_mod_cast finrank_range_ad_add_sum_sq_conjugate_parts x hx
 
 /-- Over an algebraically closed field of characteristic zero, the adjoint orbit of a nilpotent
-matrix in `GLₙ` has dimension at most `n² - n`. -/
+matrix in $`\operatorname{GL}_n` has dimension at most $`n^2 - n`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_le
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv' (cotangentDualMatrixEquiv x))) :
@@ -134,9 +141,9 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_add_le
   norm_cast
   omega
 
-/-- **The regular nilpotent orbit in `GLₙ`.** Over an algebraically closed field of
-characteristic zero, the adjoint orbit of a nilpotent matrix has the maximal dimension `n² - n`
-exactly when its Jordan partition is the one-row partition `(n)`. -/
+/-- *The regular nilpotent orbit in $`\operatorname{GL}_n`.* Over an algebraically closed field of
+characteristic zero, the adjoint orbit of a nilpotent matrix has the maximal dimension $`n^2 - n`
+exactly when its Jordan partition is the one-row partition $`(n)`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_eq_iff
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv' (cotangentDualMatrixEquiv x))) :
@@ -154,7 +161,8 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_add_eq_iff
   omega
 
 /-- Over an algebraically closed field of characteristic zero, the adjoint orbit of a nilpotent
-matrix in `GLₙ` whose Jordan type is not regular has dimension at most `n² - n - 2`. -/
+matrix in $`\operatorname{GL}_n` whose Jordan type is not regular has dimension at most
+$`n^2 - n - 2`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_add_two_le
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv' (cotangentDualMatrixEquiv x)))
@@ -171,10 +179,10 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_add_add_two_le
   norm_cast
   omega
 
-/-- **The subregular nilpotent orbit in `GLₙ`.** Over an algebraically closed field of
-characteristic zero, the adjoint orbit of a nilpotent matrix has dimension two less than the
-regular orbit exactly when its Jordan partition is `(n - 1, 1)`. Neither condition holds for
-`n < 2`. -/
+/-- *The subregular nilpotent orbit in $`\operatorname{GL}_n`.* Over an algebraically closed field
+of characteristic zero, the adjoint orbit of a nilpotent matrix has dimension two less than the
+regular orbit exactly when its Jordan partition is $`(n - 1, 1)`. Neither condition holds for
+$`n < 2`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_add_two_eq_iff
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv' (cotangentDualMatrixEquiv x))) :

@@ -9,49 +9,57 @@ public import Mathlib.Algebra.Group.Submonoid.Units
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Comodule
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers of matrices in the general linear group
 
-Let `X` be an `n × n` matrix over a field `k`, viewed as an element `x` of the Lie algebra of
-`GLₙ` through `TauCeti.GeneralLinear.cotangentDualMatrixEquiv`, so `X = cotangentDualMatrixEquiv x`.
-Its centralizer `C_GL(X)` is the closed subgroup `TauCeti.centralizerHopfIdeal` of `GLₙ` fixing
-`X` under the adjoint action. This file identifies it with the unit group of the matrix
-centralizer algebra `Z(X) = {Y | X Y = Y X}`:
+Let $`X` be an $`n \times n` matrix over a field $`k`, viewed as an element $`x` of the Lie algebra
+of $`\operatorname{GL}_n` through {name}`TauCeti.GeneralLinear.cotangentDualMatrixEquiv`, so
+$`X = \operatorname{cotangentDualMatrixEquiv}(x)`. Its centralizer $`C_{\operatorname{GL}}(X)` is
+the closed subgroup {name}`TauCeti.centralizerHopfIdeal` of $`\operatorname{GL}_n` fixing $`X` under
+the adjoint action. This file identifies it with the unit group of the matrix centralizer algebra
+$`Z(X) = \{Y \mid X Y = Y X\}`:
 
-* over every commutative `k`-algebra `A`, including nonreduced ones, a point of `GLₙ` lies in
-  `C_GL(X)` exactly when its matrix commutes with `X`, and the `A`-points of `C_GL(X)` form the
-  unit group of the centralizer of `X` in `Matrix (Fin n) (Fin n) A`;
-* in characteristic zero, `dim C_GL(X) = dim_k Z(X)`;
-* over an algebraically closed field of characteristic zero, the adjoint orbit of `X` has
-  dimension `n² - dim_k Z(X)`.
+* over every commutative $`k`-algebra $`A`, including nonreduced ones, a point of
+  $`\operatorname{GL}_n` lies in $`C_{\operatorname{GL}}(X)` exactly when its matrix commutes with
+  $`X`, and the $`A`-points of $`C_{\operatorname{GL}}(X)` form the unit group of the centralizer of
+  $`X` in {forward_lean}`Matrix (Fin n) (Fin n) A`;
+* in characteristic zero, $`\dim C_{\operatorname{GL}}(X) = \dim_k Z(X)`;
+* over an algebraically closed field of characteristic zero, the adjoint orbit of $`X` has
+  dimension $`n^2 - \dim_k Z(X)`.
 
-The dimension statements specialize the general centralizer and orbit dimension formulas to `GLₙ`,
-through the identification of its Lie algebra with matrices and of `ker (ad X)` with `Z(X)`.
-For a nilpotent `X`, the dimension of `Z(X)` is computed from the kernels of the powers of `X`,
-that is from its Jordan type, by `Module.End.finrank_centralizer_eq_sum_sq_ker`.
+The dimension statements specialize the general centralizer and orbit dimension formulas to
+$`\operatorname{GL}_n`, through the identification of its Lie algebra with matrices and of
+$`\ker(\operatorname{ad}(X))` with $`Z(X)`. For a nilpotent $`X`, the dimension of $`Z(X)` is
+computed from the kernels of the powers of $`X`, that is from its Jordan type, by
+{name (scope := "TauCeti.LinearAlgebra.End.Nilpotent.Centralizer")}`Module.End.finrank_centralizer_eq_sum_sq_ker`.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.map_cotangentDualMatrixEquiv_ker_ad`: `ker (ad X)` is the matrix
-  centralizer of `X`.
-* `TauCeti.GeneralLinear.centralizerHopfIdeal_le_ker_iff_commute` and
-  `TauCeti.GeneralLinear.mem_quotientPointsSubgroup_centralizerHopfIdeal_iff`: the points of
-  `C_GL(X)` are the invertible matrices commuting with `X`;
-  `TauCeti.GeneralLinear.centralizerHopfIdeal_le_ker_iff_commute_map_genericMatrix` states this
-  for an algebra map out of the coordinate ring, through the generic matrix.
-* `TauCeti.GeneralLinear.centralizerPointsMulEquivUnits`: the `A`-points of `C_GL(X)` are the
-  units of the centralizer of `X` in `Matrix (Fin n) (Fin n) A`.
-* `TauCeti.GeneralLinear.ringKrullDim_quotient_centralizerHopfIdeal_eq_finrank_centralizer`:
-  in characteristic zero, `dim C_GL(X) = dim_k Z(X)`.
-* `TauCeti.GeneralLinear.topologicalKrullDim_range_projectiveOrbitMap_add_finrank_centralizer`:
-  over an algebraically closed field of characteristic zero, `dim (GLₙ • X) + dim_k Z(X) = n²`.
+* {forward}`TauCeti.GeneralLinear.map_cotangentDualMatrixEquiv_ker_ad`:
+  $`\ker(\operatorname{ad}(X))` is the matrix centralizer of $`X`.
+* {forward}`TauCeti.GeneralLinear.centralizerHopfIdeal_le_ker_iff_commute` and
+  {forward}`TauCeti.GeneralLinear.mem_quotientPointsSubgroup_centralizerHopfIdeal_iff`: the points
+  of $`C_{\operatorname{GL}}(X)` are the invertible matrices commuting with $`X`;
+  {forward}`TauCeti.GeneralLinear.centralizerHopfIdeal_le_ker_iff_commute_map_genericMatrix` states
+  this for an algebra map out of the coordinate ring, through the generic matrix.
+* {forward}`TauCeti.GeneralLinear.centralizerPointsMulEquivUnits`: the $`A`-points of
+  $`C_{\operatorname{GL}}(X)` are the units of the centralizer of $`X` in
+  {forward_lean}`Matrix (Fin n) (Fin n) A`.
+* {forward}`TauCeti.GeneralLinear.ringKrullDim_quotient_centralizerHopfIdeal_eq_finrank_centralizer`:
+  in characteristic zero, $`\dim C_{\operatorname{GL}}(X) = \dim_k Z(X)`.
+* {forward}`TauCeti.GeneralLinear.topologicalKrullDim_range_projectiveOrbitMap_add_finrank_centralizer`:
+  over an algebraically closed field of characteristic zero,
+  $`\dim (\operatorname{GL}_n \cdot X) + \dim_k Z(X) = n^2`.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, §6.1, for centralizers and orbit dimensions of nilpotent matrices.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10, for centralizers as stabilizers under the
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10, for centralizers as stabilizers under the
   adjoint representation.
 -/
 
@@ -65,7 +73,8 @@ section Lie
 
 variable {k : Type u} [CommRing k] {n : ℕ}
 
-/-- The kernel of `ad x` in the Lie algebra of `GLₙ` is the centralizer of the matrix of `x`. -/
+/-- The kernel of $`\operatorname{ad}(x)` in the Lie algebra of $`\operatorname{GL}_n` is the
+centralizer of the matrix of {lean}`x`. -/
 theorem map_cotangentDualMatrixEquiv_ker_ad
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n))) :
     (LinearMap.ker (LieAlgebra.ad k _ x)).map
@@ -84,9 +93,9 @@ section Points
 
 variable {k : Type u} [Field k] {n : ℕ} {A : Type w} [CommRing A] [Algebra k A]
 
-/-- **The points of the centralizer of a matrix.** A point of `GLₙ` with values in any commutative
-`k`-algebra lies in the centralizer of `x` exactly when its matrix commutes with the matrix of
-`x`. The value algebra may be nonreduced. -/
+/-- *The points of the centralizer of a matrix.* A point of $`\operatorname{GL}_n` with values in
+any commutative {lean}`k`-algebra lies in the centralizer of {lean}`x` exactly when its matrix
+commutes with the matrix of {lean}`x`. The value algebra may be nonreduced. -/
 theorem centralizerHopfIdeal_le_ker_iff_commute
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (g : HopfAlgebra.points (H := coordinateHopfAlgebra k n) (CommAlgCat.of k A)) :
@@ -103,9 +112,9 @@ theorem centralizerHopfIdeal_le_ker_iff_commute
     tangentMatrix_adjointComodule_endOfPoint, tangentMatrix_tangentScalarExtensionEquiv_one_tmul,
     Units.mul_inv_eq_iff_eq_mul, commute_iff_eq]
 
-/-- **The points of the centralizer of a matrix**, for a point given as an algebra map `ψ` out of
-the coordinate ring of `GLₙ`: `ψ` kills the centralizer of `M` exactly when `M` commutes with the
-image of the generic matrix under `ψ`. -/
+/-- *The points of the centralizer of a matrix*, for a point given as an algebra map {lean}`ψ` out
+of the coordinate ring of $`\operatorname{GL}_n`: {lean}`ψ` kills the centralizer of {lean}`M`
+exactly when {lean}`M` commutes with the image of the generic matrix under {lean}`ψ`. -/
 theorem centralizerHopfIdeal_le_ker_iff_commute_map_genericMatrix (M : Matrix (Fin n) (Fin n) k)
     (ψ : coordinateHopfAlgebra k n →ₐ[k] A) :
     (centralizerHopfIdeal (coordinateHopfAlgebra k n) (cotangentDualMatrixEquiv.symm M)).toIdeal ≤
@@ -115,8 +124,9 @@ theorem centralizerHopfIdeal_le_ker_iff_commute_map_genericMatrix (M : Matrix (F
     LinearEquiv.apply_symm_apply, pointsMulEquiv_apply,
     ← map_genericMatrix_eq_coe_pointToGeneralLinear, Commute.symm_iff]
 
-/-- **The points of the centralizer of a matrix.** A point of `GLₙ` lies in the subgroup cut out
-by the centralizer of `x` exactly when its matrix lies in the centralizer of the matrix of `x`. -/
+/-- *The points of the centralizer of a matrix.* A point of $`\operatorname{GL}_n` lies in the
+subgroup cut out by the centralizer of {lean}`x` exactly when its matrix lies in the centralizer of
+the matrix of {lean}`x`. -/
 @[simp]
 theorem mem_quotientPointsSubgroup_centralizerHopfIdeal_iff
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
@@ -130,8 +140,8 @@ theorem mem_quotientPointsSubgroup_centralizerHopfIdeal_iff
     ← centralizerHopfIdeal_le_ker_iff_commute, IsMemLE.le_iff_mem_imp_mem]
   simp only [HopfIdeal.mem_toIdeal, RingHom.mem_ker, RingHom.coe_coe]
 
-/-- Under `pointsMulEquiv`, the points of the centralizer of `x` are the invertible matrices
-whose matrix and inverse lie in the centralizer of the matrix of `x`. -/
+/-- Under {name}`pointsMulEquiv`, the points of the centralizer of {lean}`x` are the invertible
+matrices whose matrix and inverse lie in the centralizer of the matrix of {lean}`x`. -/
 theorem map_quotientPointsSubgroup_centralizerHopfIdeal
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n))) :
     (CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra k n)
@@ -148,10 +158,10 @@ theorem map_quotientPointsSubgroup_centralizerHopfIdeal
   exact (Subalgebra.mem_centralizer_iff A).mpr <| Set.forall_mem_singleton.mpr
     ((commute_iff_eq _ _).mpr h).units_inv_right.eq
 
-/-- **The points of the centralizer of a matrix are the units of its centralizer algebra.** Over
-every commutative `k`-algebra `A`, the `A`-points of the centralizer of `x` in `GLₙ` are
-identified, through their matrices, with the unit group of the centralizer of the matrix of `x`
-in `Matrix (Fin n) (Fin n) A`. -/
+/-- *The points of the centralizer of a matrix are the units of its centralizer algebra.* Over every
+commutative {lean}`k`-algebra {lean}`A`, the {lean}`A`-points of the centralizer of {lean}`x` in
+$`\operatorname{GL}_n` are identified, through their matrices, with the unit group of the
+centralizer of the matrix of {lean}`x` in {lean}`Matrix (Fin n) (Fin n) A`. -/
 noncomputable def centralizerPointsMulEquivUnits
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (A : Type w) [CommRing A] [Algebra k A] :
@@ -162,7 +172,7 @@ noncomputable def centralizerPointsMulEquivUnits
     (MulEquiv.subgroupCongr (map_quotientPointsSubgroup_centralizerHopfIdeal x)).trans
       (Submonoid.unitsEquivUnitsType _)
 
-/-- The unit of the centralizer algebra attached to a point of the centralizer of `x` is the
+/-- The unit of the centralizer algebra attached to a point of the centralizer of {lean}`x` is the
 matrix of that point. -/
 @[simp]
 theorem coe_coe_centralizerPointsMulEquivUnits_apply
@@ -180,8 +190,9 @@ section Dimension
 
 variable {k : Type u} [Field k] [CharZero k] {n : ℕ}
 
-/-- **The dimension of the centralizer of a matrix.** Over a field of characteristic zero, the
-centralizer of `x` in `GLₙ` has the dimension of the centralizer algebra of the matrix of `x`. -/
+/-- *The dimension of the centralizer of a matrix.* Over a field of characteristic zero, the
+centralizer of {lean}`x` in $`\operatorname{GL}_n` has the dimension of the centralizer algebra of
+the matrix of {lean}`x`. -/
 theorem ringKrullDim_quotient_centralizerHopfIdeal_eq_finrank_centralizer
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n))) :
     ringKrullDim (coordinateHopfAlgebra k n ⧸
@@ -192,9 +203,10 @@ theorem ringKrullDim_quotient_centralizerHopfIdeal_eq_finrank_centralizer
 
 attribute [local instance] Derivation.adjointComodule Comodule.prodTrivial
 
-/-- **The dimension of the adjoint orbit of a matrix.** Over an algebraically closed field of
-characteristic zero, the orbit of `x` under the adjoint action of `GLₙ` has dimension
-`n² - dim Z(X)`, where `Z(X)` is the centralizer algebra of the matrix `X` of `x`. -/
+/-- *The dimension of the adjoint orbit of a matrix.* Over an algebraically closed field of
+characteristic zero, the orbit of {lean}`x` under the adjoint action of $`\operatorname{GL}_n` has
+dimension $`n^2 - \dim Z(X)`, where $`Z(X)` is the centralizer algebra of the matrix $`X` of
+{lean}`x`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_finrank_centralizer [IsAlgClosed k]
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n))) :
     topologicalKrullDim (Set.range (Comodule.projectiveOrbitMap

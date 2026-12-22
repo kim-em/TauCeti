@@ -13,20 +13,23 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Order
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight Levi and unipotent subgroups inside weight parabolics
 
-For an integer weight `w` on the standard representation, the weight-unipotent subgroup is a
+For an integer weight $`w` on the standard representation, the weight-unipotent subgroup is a
 closed normal subgroup of the corresponding weight parabolic. On coordinate rings, the
 parabolic defining Hopf ideal is contained in the unipotent defining Hopf ideal. Mapping the
 latter into the parabolic coordinate Hopf algebra therefore cuts out the same unipotent group
 scheme, now regarded as a closed subgroup of the parabolic.
 
-The weight Levi is likewise a closed subgroup of the weight parabolic. Its relative defining
-Hopf ideal is the image of the ambient weight-Levi ideal in the parabolic coordinate algebra.
-The resulting quotient spectrum is canonically the already-defined weight-Levi group scheme,
-and its inclusion through the parabolic agrees with the direct inclusion into `GL_N`.
+The weight Levi is likewise a closed subgroup of the weight parabolic. Its relative defining Hopf
+ideal is the image of the ambient weight-Levi ideal in the parabolic coordinate algebra. The
+resulting quotient spectrum is canonically the already-defined weight-Levi group scheme, and its
+inclusion through the parabolic agrees with the direct inclusion into $`\operatorname{GL}_N`.
 
 Normality is proved honestly at the scheme level. The functor-of-points criterion for a normal
 Hopf ideal reduces it to conjugation over every commutative value algebra, where it is precisely
@@ -34,29 +37,29 @@ the existing dynamic statement that the weight parabolic normalizes its unipoten
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.weightParabolicDefiningHopfIdeal_le_weightUnipotent`: the
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightParabolicDefiningHopfIdeal_le_weightUnipotent`: the
   inclusion between the ambient defining Hopf ideals.
-* `TauCeti.GeneralLinear.Dynamic.weightUnipotentInParabolicHopfIdeal`: the Hopf ideal in the
-  parabolic coordinate algebra cutting out the unipotent subgroup.
-* `TauCeti.GeneralLinear.Dynamic.isNormal_weightUnipotentInParabolicHopfIdeal`: scheme-level
-  normality of the weight-unipotent subgroup in the weight parabolic.
-* `TauCeti.GeneralLinear.Dynamic.weightUnipotentInParabolicGroupSchemeIso`: the canonical
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightUnipotentInParabolicHopfIdeal`: the Hopf ideal in
+  the parabolic coordinate algebra cutting out the unipotent subgroup.
+* {forward}`TauCeti.GeneralLinear.Dynamic.isNormal_weightUnipotentInParabolicHopfIdeal`:
+  scheme-level normality of the weight-unipotent subgroup in the weight parabolic.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightUnipotentInParabolicGroupSchemeIso`: the canonical
   identification of the relative quotient spectrum with the weight-unipotent group scheme.
-* `TauCeti.GeneralLinear.Dynamic.weightUnipotentToParabolic`: the resulting closed immersion of
-  group schemes.
-* `TauCeti.GeneralLinear.Dynamic.weightLeviInParabolicHopfIdeal`: the relative Hopf ideal cutting
-  out the weight Levi inside the weight parabolic.
-* `TauCeti.GeneralLinear.Dynamic.weightLeviInParabolicGroupSchemeIso`: its quotient spectrum is
-  canonically the weight-Levi group scheme.
-* `TauCeti.GeneralLinear.Dynamic.weightLeviToParabolicCoordinateMap`: the quotient coordinate
-  map representing the weight-Levi inclusion.
-* `TauCeti.GeneralLinear.Dynamic.weightLeviToParabolic`: the compatible closed immersion of the
-  weight Levi into the weight parabolic.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightUnipotentToParabolic`: the resulting closed
+  immersion of group schemes.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightLeviInParabolicHopfIdeal`: the relative Hopf ideal
+  cutting out the weight Levi inside the weight parabolic.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightLeviInParabolicGroupSchemeIso`: its quotient
+  spectrum is canonically the weight-Levi group scheme.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightLeviToParabolicCoordinateMap`: the quotient
+  coordinate map representing the weight-Levi inclusion.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightLeviToParabolic`: the compatible closed immersion of
+  the weight Levi into the weight parabolic.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 
 This supplies both represented factors inside the weight parabolic. The relative Levi is the acting
 factor required by the scheme-level semidirect-product decomposition.
@@ -229,8 +232,8 @@ noncomputable def weightLeviInParabolicGroupSchemeIso (w : Fin N → ℤ) :
   (weightParabolicCoordinateMap R w).quotientSpecQuotientIsoQuotientSpec
     (weightParabolicCoordinateMap_def R w) (weightParabolicDefiningHopfIdeal_le_weightLevi R w)
 
-/-- `weightLeviInParabolicGroupSchemeIso` is the image under `hopfSpec` of the opposite of the
-coordinate isomorphism `weightLeviInParabolicCoordinateIso`. -/
+/-- {name}`weightLeviInParabolicGroupSchemeIso` is the image under {name}`hopfSpec` of the opposite
+of the coordinate isomorphism {name}`weightLeviInParabolicCoordinateIso`. -/
 theorem weightLeviInParabolicGroupSchemeIso_def (w : Fin N → ℤ) :
     weightLeviInParabolicGroupSchemeIso R w =
       (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).mapIso
@@ -241,7 +244,7 @@ theorem weightLeviInParabolicGroupSchemeIso_def (w : Fin N → ℤ) :
   -- `weightLeviInParabolicHopfIdeal R w` is by definition the image of the ambient one.
   rfl
 
-/-- The coordinate morphism representing the inclusion `L(w) → P(w)`. It is the canonical
+/-- The coordinate morphism representing the inclusion $`L(w) \to P(w)`. It is the canonical
 map between the two quotient coordinate Hopf algebras induced by containment of their defining
 Hopf ideals. -/
 noncomputable def weightLeviToParabolicCoordinateMap (w : Fin N → ℤ) :
@@ -322,7 +325,7 @@ theorem weightLeviToParabolic_comp_inclusion (w : Fin N → ℤ) :
     CommHopfAlgCat.quotientSpecMapOfLe_comp_quotientSpecι]
 
 /-- Under the canonical identification with the weight-Levi group scheme, the relative
-quotient-spectrum inclusion is `weightLeviToParabolic`. -/
+quotient-spectrum inclusion is {name}`weightLeviToParabolic`. -/
 @[simp]
 theorem weightLeviInParabolicGroupSchemeIso_hom_comp_weightLeviToParabolic
     (w : Fin N → ℤ) :
@@ -364,8 +367,8 @@ noncomputable def weightUnipotentInParabolicGroupSchemeIso (w : Fin N → ℤ) :
   (weightParabolicCoordinateMap R w).quotientSpecQuotientIsoQuotientSpec
     (weightParabolicCoordinateMap_def R w) (weightParabolicDefiningHopfIdeal_le_weightUnipotent R w)
 
-/-- `weightUnipotentInParabolicGroupSchemeIso` is the image under `hopfSpec` of the opposite of the
-coordinate isomorphism `weightUnipotentInParabolicCoordinateIso`. -/
+/-- {name}`weightUnipotentInParabolicGroupSchemeIso` is the image under {name}`hopfSpec` of the
+opposite of the coordinate isomorphism {name}`weightUnipotentInParabolicCoordinateIso`. -/
 theorem weightUnipotentInParabolicGroupSchemeIso_def (w : Fin N → ℤ) :
     weightUnipotentInParabolicGroupSchemeIso R w =
       (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).mapIso
@@ -401,7 +404,7 @@ theorem weightUnipotentToParabolic_comp_inclusion (w : Fin N → ℤ) :
     CommHopfAlgCat.quotientSpecMapOfLe_comp_quotientSpecι]
 
 /-- Under the canonical identification with the weight-unipotent group scheme, the relative
-quotient-spectrum inclusion is `weightUnipotentToParabolic`. -/
+quotient-spectrum inclusion is {name}`weightUnipotentToParabolic`. -/
 @[simp]
 theorem weightUnipotentInParabolicGroupSchemeIso_hom_comp_weightUnipotentToParabolic
     (w : Fin N → ℤ) :

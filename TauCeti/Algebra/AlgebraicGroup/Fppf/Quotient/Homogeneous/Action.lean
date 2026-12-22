@@ -8,48 +8,53 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Basic
 public import TauCeti.CategoryTheory.Sites.CosetSheaf.Action
 public import Mathlib.CategoryTheory.Monoidal.Closed.Types
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left action of an affine group on its fppf homogeneous quotients
 
-Let `G` be an affine group over a commutative ring `R` and `N` a closed subgroup cut out by a
-Hopf ideal `I`. Left multiplication of `G` on itself descends to an action morphism of
+Let $`G` be an affine group over a commutative ring $`R` and $`N` a closed subgroup cut out by a
+Hopf ideal $`I`. Left multiplication of $`G` on itself descends to an action morphism of
 presheaves on the affine fppf site
 
-```text
+```
 G × G/N ⟶ G/N,    (x, gN) ↦ xgN,
 ```
 
-where `G/N` is the fppf homogeneous quotient. On the presheaf of left cosets this is the usual
-left action of `G(A)` on `G(A)/N(A)`. Sheafification commutes with taking the product with `G`,
-in the sense that `G × (cosets) ⟶ G × G/N` becomes an isomorphism after sheafification, so the
-coset action extends uniquely to the sheaf `G/N`. Over every value algebra `A` this makes the
-`A`-points of `G/N` a `G(A)`-set, naturally in `A`; unlike the translations of
-`CommHopfAlgCat.fppfHomogeneousQuotientTranslation`, the acting points need not come from the
-base ring.
+where $`G/N` is the fppf homogeneous quotient. On the presheaf of left cosets this is the usual left
+action of $`G(A)` on $`G(A)/N(A)`. Sheafification commutes with taking the product with $`G`, in the
+sense that $`G \times (\text{cosets}) \longrightarrow G \times G/N` becomes an isomorphism after
+sheafification, so the coset action extends uniquely to the sheaf $`G/N`. Over every value algebra
+$`A` this makes the $`A`-points of $`G/N` a $`G(A)`-set, naturally in $`A`; unlike the translations
+of {name}`CommHopfAlgCat.fppfHomogeneousQuotientTranslation`, the acting points need not come from
+the base ring.
 
-Every section of `G/N` is fppf locally a coset, and `G/N` is a sheaf, so identities between
+Every section of $`G/N` is fppf locally a coset, and $`G/N` is a sheaf, so identities between
 sections that hold on cosets hold everywhere
-(`CommHopfAlgCat.eq_of_forall_fppfHomogeneousQuotient_map_eq_projection`). This gives the action
-laws and shows that translation by a base-ring point is the action of that point.
+({name}`CommHopfAlgCat.eq_of_forall_fppfHomogeneousQuotient_map_eq_projection`). This gives the
+action laws and shows that translation by a base-ring point is the action of that point.
 
-No finiteness, smoothness, reducedness or normality hypothesis is imposed on `R`, `G` or `N`.
+No finiteness, smoothness, reducedness or normality hypothesis is imposed on $`R`, $`G` or $`N`.
 
 ## Main declarations
 
-* `CommHopfAlgCat.fppfHomogeneousQuotientAction`: the action morphism `G × G/N ⟶ G/N`.
-* `CommHopfAlgCat.instMulActionPointsFppfHomogeneousQuotient`: the resulting action of `G(A)`
-  on the `A`-points of `G/N`, with `x • gN = xgN`
-  (`CommHopfAlgCat.smul_fppfHomogeneousQuotientProjection_app`). At the base object it is
-  `CommHopfAlgCat.instMulActionPointsBaseFppfHomogeneousQuotient`.
-* `CommHopfAlgCat.map_smul_fppfHomogeneousQuotient`: the action is natural in the value algebra.
-* `CommHopfAlgCat.fppfHomogeneousQuotientTranslation_hom_app`: translation by a base-ring point is
-  the action of its extension.
+* {forward}`CommHopfAlgCat.fppfHomogeneousQuotientAction`: the action morphism
+  $`G \times G/N \longrightarrow G/N`.
+* {forward}`CommHopfAlgCat.instMulActionPointsFppfHomogeneousQuotient`: the resulting action of
+  $`G(A)` on the $`A`-points of $`G/N`, with $`x \cdot gN = xgN`
+  ({forward}`CommHopfAlgCat.smul_fppfHomogeneousQuotientProjection_app`). At the base object it is
+  {forward}`CommHopfAlgCat.instMulActionPointsBaseFppfHomogeneousQuotient`.
+* {forward}`CommHopfAlgCat.map_smul_fppfHomogeneousQuotient`: the action is natural in the value
+  algebra.
+* {forward}`CommHopfAlgCat.fppfHomogeneousQuotientTranslation_hom_app`: translation by a base-ring
+  point is the action of its extension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.c, homogeneous spaces and quotient sheaves.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§14–15.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c, homogeneous spaces and quotient sheaves.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§14–15.
 -/
 
 public section
@@ -66,16 +71,16 @@ noncomputable section
 
 variable {R : Type u} [CommRing R] (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H)
 
-/-- The left action `G × G/N ⟶ G/N` of an affine group on its fppf homogeneous quotient by the
-closed subgroup cut out by `I`. It is the unique extension of left multiplication on cosets,
-`(x, gN) ↦ xgN`, along the sheafification of the coset presheaf. -/
+/-- The left action $`G \times G/N \longrightarrow G/N` of an affine group on its fppf homogeneous
+quotient by the closed subgroup cut out by {lean}`I`. It is the unique extension of left
+multiplication on cosets, $`(x, gN) \mapsto xgN`, along the sheafification of the coset presheaf. -/
 abbrev fppfHomogeneousQuotientAction :
     (HopfAlgebra.pointsPresheaf H ⋙ uliftFunctor.{u + 1, u}) ⊗
         (fppfHomogeneousQuotient H I).obj ⟶
       (fppfHomogeneousQuotient H I).obj :=
   cosetSheaf.action.{u + 1} (CommAlgCat.fppfTopology R) (quotientPointsGroupPresheafHom H I)
 
-/-- The action of an `A`-point of `G` on the `A`-points of `G/N`. -/
+/-- The action of an {lean}`A`-point of $`G` on the {lean}`A`-points of $`G/N`. -/
 instance instSMulPointsFppfHomogeneousQuotient (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ) :
     SMul (HopfAlgebra.points (R := R) (H := H) A.unop.unop)
       ((fppfHomogeneousQuotient H I).obj.obj A) where
@@ -89,8 +94,8 @@ theorem fppfHomogeneousQuotientAction_app (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
     dsimp% (fppfHomogeneousQuotientAction H I).app A (ULift.up x, z) = x • z :=
   (rfl)
 
-/-- **The action on cosets.** An `A`-point `x` of `G` sends the image of `g` in `G/N` to the
-image of `xg`. -/
+/-- *The action on cosets.* An {lean}`A`-point {lean}`x` of $`G` sends the image of {lean}`g` in
+$`G/N` to the image of $`xg`. -/
 @[simp]
 theorem smul_fppfHomogeneousQuotientProjection_app (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
     (x g : HopfAlgebra.points (R := R) (H := H) A.unop.unop) :
@@ -99,8 +104,8 @@ theorem smul_fppfHomogeneousQuotientProjection_app (A : ((CommAlgCat.{u} R)ᵒ�
   cosetSheaf.smul_π_app.{u + 1} (CommAlgCat.fppfTopology R)
     (quotientPointsGroupPresheafHom H I) A x g
 
-/-- **Naturality of the action.** Changing the value algebra along `f` commutes with the action,
-the acting point being mapped along `f` as well. -/
+/-- *Naturality of the action.* Changing the value algebra along {lean}`f` commutes with the action,
+the acting point being mapped along {lean}`f` as well. -/
 @[simp]
 theorem map_smul_fppfHomogeneousQuotient {A B : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ} (f : A ⟶ B)
     (x : HopfAlgebra.points (R := R) (H := H) A.unop.unop)
@@ -109,7 +114,7 @@ theorem map_smul_fppfHomogeneousQuotient {A B : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ
       HopfAlgebra.mapPoints (H := H) f.unop.unop x • (fppfHomogeneousQuotient H I).obj.map f z :=
   cosetSheaf.map_smul.{u + 1} (CommAlgCat.fppfTopology R) (quotientPointsGroupPresheafHom H I) f x z
 
-/-- **The action laws.** The `A`-points of `G` act on the `A`-points of `G/N`. -/
+/-- *The action laws.* The {lean}`A`-points of $`G` act on the {lean}`A`-points of $`G/N`. -/
 instance instMulActionPointsFppfHomogeneousQuotient (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ) :
     MulAction (HopfAlgebra.points (R := R) (H := H) A.unop.unop)
       ((fppfHomogeneousQuotient H I).obj.obj A) where
@@ -119,17 +124,18 @@ instance instMulActionPointsFppfHomogeneousQuotient (A : ((CommAlgCat.{u} R)ᵒ�
   mul_smul := by exact (cosetSheaf.instMulAction.{u + 1} (CommAlgCat.fppfTopology R)
     (quotientPointsGroupPresheafHom H I) A).mul_smul
 
-/-- The action of the `R`-points of `G` on the `R`-points of `G/N`, at the base object where fixed
-points live. Instance search does not find `instMulActionPointsFppfHomogeneousQuotient` here: it
-indexes the acting group by the carrier of `A.unop.unop`, which reduces to `R` at the base object
+/-- The action of the {lean}`R`-points of $`G` on the {lean}`R`-points of $`G/N`, at the base object
+where fixed points live. Instance search does not find
+{name}`instMulActionPointsFppfHomogeneousQuotient` here: it indexes the acting group by the carrier
+of $`A` unwrapped twice through the opposite category, which reduces to {lean}`R` at the base object
 and so no longer matches. -/
 instance instMulActionPointsBaseFppfHomogeneousQuotient :
     MulAction (HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R))
       ((fppfHomogeneousQuotient H I).obj.obj (op (op (CommAlgCat.of R R)))) :=
   instMulActionPointsFppfHomogeneousQuotient H I (op (op (CommAlgCat.of R R)))
 
-/-- **Translation is the action of a base-ring point.** Left translation of `G/N` by a point
-`t ∈ G(R)` acts on `A`-points as the extension of `t` to `A`. -/
+/-- *Translation is the action of a base-ring point.* Left translation of $`G/N` by a point
+$`t \in G(R)` acts on {lean}`A`-points as the extension of {lean}`t` to {lean}`A`. -/
 theorem fppfHomogeneousQuotientTranslation_hom_app
     (t : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R))
     (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ) (z : (fppfHomogeneousQuotient H I).obj.obj A) :

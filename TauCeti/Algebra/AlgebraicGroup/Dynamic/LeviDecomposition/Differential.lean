@@ -11,29 +11,31 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Levi.Centralizer
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Tangent
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Tangent
 
+set_option doc.verso true
+
 /-!
 # The differential of the dynamic limit
 
-The represented limit `P(λ) → G` differentiates to the Levi projection on `Lie P(λ)`.
-Its value on a tangent derivation is obtained by applying that derivation to the constant
-Laurent coefficient of universal conjugation. Its kernel is exactly `Lie U(λ)`, and it
-is the identity on `Lie Z(λ)`. It recovers the Levi coordinate of the canonical tangent
-Levi decomposition.
+The represented limit $`P(\lambda) \to G` differentiates to the Levi projection on
+$`\operatorname{Lie} P(\lambda)`. Its value on a tangent derivation is obtained by applying that
+derivation to the constant Laurent coefficient of universal conjugation. Its kernel is exactly
+$`\operatorname{Lie} U(\lambda)`, and it is the identity on $`\operatorname{Lie} Z(\lambda)`. It
+recovers the Levi coordinate of the canonical tangent Levi decomposition.
 
 These formulas relate the represented dynamic subgroups to the infinitesimal conjugation
 action, for use in their dimension and smoothness comparisons. They hold over any commutative
 base ring and with coefficients in any commutative base algebra; no smoothness, reducedness,
 finite-type or field assumption is needed. When the ambient augmentation cotangent module is
-finite projective, the image is also identified with the zero adjoint weight space for `λ`.
+finite projective, the image is also identified with the zero adjoint weight space for $`\lambda`.
 
-The construction uses `BialgHom.parabolicLimitCoordinateMap` and
-`BialgHom.leviDecompositionTangentEquiv`. The kernel computation uses
-`TauCeti.CommHopfAlgCat.lieSubalgebra_kernelHopfIdeal`.
+The construction uses {name}`BialgHom.parabolicLimitCoordinateMap` and
+{name}`BialgHom.leviDecompositionTangentEquiv`. The kernel computation uses
+{name}`TauCeti.CommHopfAlgCat.lieSubalgebra_kernelHopfIdeal`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 13.
 -/
 
 public section
@@ -48,7 +50,7 @@ variable {R H : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable {B : Type v} [CommRing B] [Algebra R B]
 
 /-- The differential of the represented dynamic limit, with its domain identified with
-its image `Lie P(λ)` in the ambient Lie algebra. -/
+its image $`\operatorname{Lie} P(\lambda)` in the ambient Lie algebra. -/
 noncomputable def parabolicLimitLieHom (l : H →ₐc[R] LaurentPolynomial R) :
     (parabolicDefiningHopfIdeal l).lieSubalgebra (B := B) →ₗ⁅B⁆
       Derivation R H (Bialgebra.CounitAlgebra R H B) :=

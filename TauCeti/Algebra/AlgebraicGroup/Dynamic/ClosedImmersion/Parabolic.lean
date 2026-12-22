@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.ClosedImmersion.Basic
 import TauCeti.Algebra.Polynomial.Laurent.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Dynamic parabolics under closed immersions
 
@@ -20,15 +22,16 @@ The dynamic limit commutes with every homomorphism of affine groups. For a close
 the polynomial extension of an ambient conjugation family factors through the closed subgroup:
 its defining equations vanish after passage to Laurent polynomials, hence already vanish as
 polynomials. The factorization uses the negative-coefficient extension criterion from
-`TauCeti.Algebra.Polynomial.Laurent.Polynomial`.
+{module}`TauCeti.Algebra.Polynomial.Laurent.Polynomial`.
 
-This extends the Levi compatibility in `Dynamic.ClosedImmersion.Basic`. No smoothness,
-reductivity, finite-type, or field hypothesis is needed.
+This extends the Levi compatibility in
+{module}`TauCeti.Algebra.AlgebraicGroup.Dynamic.ClosedImmersion.Basic`. No smoothness, reductivity,
+finite-type, or field hypothesis is needed.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section

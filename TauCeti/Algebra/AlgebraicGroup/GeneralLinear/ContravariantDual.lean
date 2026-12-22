@@ -11,61 +11,65 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Transpose
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.ContravariantDual
 import TauCeti.Algebra.Coalgebra.Subcomodule.Dual
 import TauCeti.LinearAlgebra.BilinearForm.BasisToDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The contravariant dual of a representation of `GLₙ`
+# The contravariant dual of a representation of $`\operatorname{GL}_n`
 
-Let `M` be a finite projective representation of `GLₙ` over a commutative ring `R`, that is, a
-finite projective comodule over the coordinate Hopf algebra. Its *contravariant dual* is the dual
-module `Hom(M, R)` with the action
+Let $`M` be a finite projective representation of $`\operatorname{GL}_n` over a commutative ring
+$`R`, that is, a finite projective comodule over the coordinate Hopf algebra. Its _contravariant
+dual_ is the dual module $`\operatorname{Hom}(M, R)` with the action
 
-```text
+```
 (g · φ)(m) = φ(gᵀ m).
 ```
 
-It is the contravariant dual `TauCeti.Comodule.contravariantDual` for the transpose
-anti-involution `τ(g) = gᵀ` of `GLₙ`, whose coordinate map is
-`TauCeti.GeneralLinear.transposeCoordinateAlgEquiv`. As the transpose fixes the diagonal torus
-pointwise, the contravariant dual has the same weights as `M`, and over a field the same weight
-multiplicities, whereas the weights of the ordinary dual `(g · φ)(m) = φ(g⁻¹ m)` are the inverses
-of the weights of `M`. As the transpose is an involution, evaluation identifies `M` with its
-double contravariant dual.
+It is the contravariant dual {name}`TauCeti.Comodule.contravariantDual` for the transpose
+anti-involution $`\tau(g) = g^T` of $`\operatorname{GL}_n`, whose coordinate map is
+{name}`TauCeti.GeneralLinear.transposeCoordinateAlgEquiv`. As the transpose fixes the diagonal torus
+pointwise, the contravariant dual has the same weights as $`M`, and over a field the same weight
+multiplicities, whereas the weights of the ordinary dual $`(g \cdot \varphi)(m) = \varphi(g^{-1} m)`
+are the inverses of the weights of $`M`. As the transpose is an involution, evaluation identifies
+$`M` with its double contravariant dual.
 
-The standard representation `Rⁿ` is its own contravariant dual: the dot product satisfies
-`⟨g v, w⟩ = ⟨v, gᵀ w⟩`, so `v ↦ ⟨v, ·⟩` is an isomorphism of representations from `Rⁿ` to its
-contravariant dual.
+The standard representation $`R^n` is its own contravariant dual: the dot product satisfies
+$`\langle g v, w\rangle = \langle v, g^T w\rangle`, so $`v \mapsto \langle v, \cdot\rangle` is an
+isomorphism of representations from $`R^n` to its contravariant dual.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.contravariantDual`: the contravariant dual of a representation of `GLₙ`
-  with respect to the transpose, an explicit and non-global comodule structure.
-* `TauCeti.GeneralLinear.contravariantDualEval`: evaluation, as a morphism from a representation
-  to its double contravariant dual.
-* `TauCeti.GeneralLinear.standardComoduleToContravariantDual`: the dot product, as a morphism
-  from the standard representation to its contravariant dual.
+* {forward}`TauCeti.GeneralLinear.contravariantDual`: the contravariant dual of a representation of
+  $`\operatorname{GL}_n` with respect to the transpose, an explicit and non-global comodule
+  structure.
+* {forward}`TauCeti.GeneralLinear.contravariantDualEval`: evaluation, as a morphism from a
+  representation to its double contravariant dual.
+* {forward}`TauCeti.GeneralLinear.standardComoduleToContravariantDual`: the dot product, as a
+  morphism from the standard representation to its contravariant dual.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.dualTensorHom_contravariantDual_coact_apply`: the coaction of the
-  contravariant dual is characterized by `Σ φ₀(m) φ₁ = τ(c(φ, m))`, where `c(φ, m)` is the matrix
-  coefficient.
-* `TauCeti.GeneralLinear.baseChangeEvaluation_contravariantDual_endOfPoint`: a point `g` acts on
-  the contravariant dual by the adjoint of the action of `gᵀ`.
-* `TauCeti.GeneralLinear.mem_weightSpace_diagonalTorus_contravariantDual_iff`: a functional has
-  weight `x` for the diagonal torus in the contravariant dual if and only if it vanishes on the
-  weight spaces of `M` of all other weights.
-* `TauCeti.GeneralLinear.finrank_weightSpace_diagonalTorus_contravariantDual`: over a field, a
-  representation and its contravariant dual have the same weight multiplicities.
-* `TauCeti.GeneralLinear.isSimpleOrder_contravariantDual_iff`: over a field, the contravariant
-  dual of a finite-dimensional representation of `GLₙ` is simple if and only if the
-  representation is.
-* `TauCeti.GeneralLinear.contravariantDualEval_bijective`: biduality.
-* `TauCeti.GeneralLinear.standardComoduleToContravariantDual_bijective`: the standard
+* {forward}`TauCeti.GeneralLinear.dualTensorHom_contravariantDual_coact_apply`: the coaction of the
+  contravariant dual is characterized by $`\Sigma \varphi_0(m) \varphi_1 = \tau(c(\varphi, m))`,
+  where $`c(\varphi, m)` is the matrix coefficient.
+* {forward}`TauCeti.GeneralLinear.baseChangeEvaluation_contravariantDual_endOfPoint`: a point $`g`
+  acts on the contravariant dual by the adjoint of the action of $`g^T`.
+* {forward}`TauCeti.GeneralLinear.mem_weightSpace_diagonalTorus_contravariantDual_iff`: a functional
+  has weight $`x` for the diagonal torus in the contravariant dual if and only if it vanishes on the
+  weight spaces of $`M` of all other weights.
+* {forward}`TauCeti.GeneralLinear.finrank_weightSpace_diagonalTorus_contravariantDual`: over a
+  field, a representation and its contravariant dual have the same weight multiplicities.
+* {forward}`TauCeti.GeneralLinear.isSimpleOrder_contravariantDual_iff`: over a field, the
+  contravariant dual of a finite-dimensional representation of $`\operatorname{GL}_n` is simple if
+  and only if the representation is.
+* {forward}`TauCeti.GeneralLinear.contravariantDualEval_bijective`: biduality.
+* {forward}`TauCeti.GeneralLinear.standardComoduleToContravariantDual_bijective`: the standard
   representation is isomorphic to its contravariant dual.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, §§1.16 and
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, §§1.16 and
   2.12-2.13.
 -/
 
@@ -85,26 +89,26 @@ section Dual
 variable (M : Type*) [AddCommMonoid M] [Module R M] [Comodule R (coordinateHopfAlgebra R n) M]
   [Module.Finite R M] [Module.Projective R M]
 
-/-- **The contravariant dual of a representation of `GLₙ`**, with respect to the transpose: the
-dual module with the action `(g · φ)(m) = φ(gᵀ m)`. It is the dual comodule corestricted along the
-coordinate map of inverse transpose, and it is deliberately not a global instance, as
-`Module.Dual R M` carries several coactions. -/
+/-- *The contravariant dual of a representation of $`\operatorname{GL}_n`*, with respect to the
+transpose: the dual module with the action $`(g \cdot \varphi)(m) = \varphi(g^T m)`. It is the dual
+comodule corestricted along the coordinate map of inverse transpose, and it is deliberately not a
+global instance, as {lean}`Module.Dual R M` carries several coactions. -/
 @[instance_reducible]
 noncomputable def contravariantDual : Comodule R (coordinateHopfAlgebra R n) (Module.Dual R M) :=
   Comodule.contravariantDual M (inverseTransposeCoordinateIso R n).hom.hom.toCoalgHom
 
 variable {M}
 
-/-- The contravariant dual of a representation of `GLₙ` is the contravariant dual comodule with
-respect to the coordinate map of inverse transpose. -/
+/-- The contravariant dual of a representation of $`\operatorname{GL}_n` is the contravariant dual
+comodule with respect to the coordinate map of inverse transpose. -/
 theorem contravariantDual_def :
     contravariantDual (n := n) M =
       Comodule.contravariantDual M (inverseTransposeCoordinateIso R n).hom.hom.toCoalgHom :=
   (rfl)
 
 /-- Characteristic equation for the coaction of the contravariant dual of a representation of
-`GLₙ`: `Σ φ₀(m) φ₁ = τ(c(φ, m))`, where `c(φ, m)` is the matrix coefficient and `τ` the
-coordinate map of the transpose. -/
+$`\operatorname{GL}_n`: $`\Sigma \varphi_0(m) \varphi_1 = \tau(c(\varphi, m))`, where
+$`c(\varphi, m)` is the matrix coefficient and $`\tau` the coordinate map of the transpose. -/
 theorem dualTensorHom_contravariantDual_coact_apply (φ : Module.Dual R M) (m : M) :
     dualTensorHom R M (coordinateHopfAlgebra R n) ((contravariantDual (n := n) M).coact φ) m =
       transposeCoordinateAlgEquiv R n
@@ -112,9 +116,9 @@ theorem dualTensorHom_contravariantDual_coact_apply (φ : Module.Dual R M) (m : 
   rw [transposeCoordinateAlgEquiv_apply]
   exact Comodule.dualTensorHom_contravariantDual_coact_apply _ φ m
 
-/-- In the dual basis of a basis `b` of a finite free representation of `GLₙ`, the coefficient
-matrix of the contravariant dual is the transpose of the coefficient matrix of `b` with the
-coordinate map of the transpose applied to every entry. -/
+/-- In the dual basis of a basis {lean}`b` of a finite free representation of
+$`\operatorname{GL}_n`, the coefficient matrix of the contravariant dual is the transpose of the
+coefficient matrix of {lean}`b` with the coordinate map of the transpose applied to every entry. -/
 theorem coefficientMatrix_contravariantDual_dualBasis {ι : Type*} [Finite ι] [DecidableEq ι]
     (b : Module.Basis ι R M) :
     (letI : Comodule R (coordinateHopfAlgebra R n) (Module.Dual R M) := contravariantDual M
@@ -124,11 +128,11 @@ theorem coefficientMatrix_contravariantDual_dualBasis {ι : Type*} [Finite ι] [
   refine (Comodule.coefficientMatrix_contravariantDual_dualBasis _ b).trans ?_
   simp only [BialgHom.coe_toCoalgHom, ← transposeCoordinateAlgEquiv_apply]
 
-/-- **The action of a point of `GLₙ` on the contravariant dual.** Acting by a point `g` on the
-contravariant dual is adjoint, under the scalar-extended evaluation pairing, to acting on `M` by
-the point `g ∘ τ`, whose matrix is the transpose of the matrix of `g`
-(`TauCeti.GeneralLinear.pointsMulEquiv_toConv_comp_transposeCoordinateAlgEquiv`): this is the
-formula `(g · φ)(m) = φ(gᵀ m)`. -/
+/-- *The action of a point of $`\operatorname{GL}_n` on the contravariant dual.* Acting by a point
+{lean}`g` on the contravariant dual is adjoint, under the scalar-extended evaluation pairing, to
+acting on {lean}`M` by the point $`g \circ \tau`, whose matrix is the transpose of the matrix of
+{lean}`g` ({name}`TauCeti.GeneralLinear.pointsMulEquiv_toConv_comp_transposeCoordinateAlgEquiv`):
+this is the formula $`(g \cdot \varphi)(m) = \varphi(g^T m)`. -/
 theorem baseChangeEvaluation_contravariantDual_endOfPoint {A : Type*} [CommSemiring A]
     [Algebra R A] (g : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) (ξ : A ⊗[R] Module.Dual R M)
     (z : A ⊗[R] M) :
@@ -149,9 +153,9 @@ theorem baseChangeEvaluation_contravariantDual_endOfPoint {A : Type*} [CommSemir
 /-- The transpose fixes the diagonal torus, in the form used by the weight theory of contravariant
 duals: the coordinate map of the diagonal torus is unchanged by precomposition with the antipode
 followed by the coordinate map of inverse transpose. This is the hypothesis of the results of
-`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight.ContravariantDual`, for instance of
-`TauCeti.DiagonalizableGroup.weightSpaceContravariantDualEquiv`, which identifies each weight
-space of the contravariant dual with the dual of the weight space of the same weight. -/
+{module}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight.ContravariantDual`, for instance
+of {name}`TauCeti.DiagonalizableGroup.weightSpaceContravariantDualEquiv`, which identifies each
+weight space of the contravariant dual with the dual of the weight space of the same weight. -/
 theorem diagonalTorusCoordinateMap_inverseTransposeCoordinateIso_hom_antipode
     (a : coordinateHopfAlgebra R n) :
     (diagonalTorusCoordinateMap (R := R) (N := n)).hom.toCoalgHom
@@ -160,9 +164,9 @@ theorem diagonalTorusCoordinateMap_inverseTransposeCoordinateIso_hom_antipode
   rw [BialgHom.coe_toCoalgHom, BialgHom.coe_toCoalgHom, ← transposeCoordinateAlgEquiv_apply,
     diagonalTorusCoordinateMap_transposeCoordinateAlgEquiv]
 
-/-- **The contravariant dual of a representation of `GLₙ` has the same weights.** A functional has
-weight `x` for the diagonal torus in the contravariant dual of `M` if and only if it vanishes on
-every vector of `M` whose weight is different from `x`. -/
+/-- *The contravariant dual of a representation of $`\operatorname{GL}_n` has the same weights.* A
+functional has weight {lean}`x` for the diagonal torus in the contravariant dual of {lean}`M` if and
+only if it vanishes on every vector of {lean}`M` whose weight is different from {lean}`x`. -/
 theorem mem_weightSpace_diagonalTorus_contravariantDual_iff
     {x : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)}
     {φ : Module.Dual R M} :
@@ -176,18 +180,20 @@ theorem mem_weightSpace_diagonalTorus_contravariantDual_iff
 
 /-! ### Biduality -/
 
-/-- The transpose is an involution of `GLₙ`, in the form used by biduality and by the transpose
-of a pairing: the antipode followed by the coordinate map of inverse transpose is an involution
-of the coordinate Hopf algebra. This is the hypothesis of
-`TauCeti.Comodule.contravariantDualEval` and of `TauCeti.Comodule.Hom.contravariantDualFlip`. -/
+/-- The transpose is an involution of $`\operatorname{GL}_n`, in the form used by biduality and by
+the transpose of a pairing: the antipode followed by the coordinate map of inverse transpose is an
+involution of the coordinate Hopf algebra. This is the hypothesis of
+{name}`TauCeti.Comodule.contravariantDualEval` and of
+{name}`TauCeti.Comodule.Hom.contravariantDualFlip`. -/
 theorem inverseTransposeCoordinateIso_hom_antipode_apply_apply (a : coordinateHopfAlgebra R n) :
     (inverseTransposeCoordinateIso R n).hom.hom.toCoalgHom (HopfAlgebra.antipode R
       ((inverseTransposeCoordinateIso R n).hom.hom.toCoalgHom (HopfAlgebra.antipode R a))) = a := by
   simp only [BialgHom.coe_toCoalgHom, ← transposeCoordinateAlgEquiv_apply,
     transposeCoordinateAlgEquiv_apply_apply]
 
-/-- **Biduality for the contravariant dual of a representation of `GLₙ`.** As the transpose is an
-involution, evaluation is a morphism of comodules from `M` to its double contravariant dual. -/
+/-- *Biduality for the contravariant dual of a representation of $`\operatorname{GL}_n`.* As the
+transpose is an involution, evaluation is a morphism of comodules from {lean}`M` to its double
+contravariant dual. -/
 noncomputable def contravariantDualEval :
     letI : Comodule R (coordinateHopfAlgebra R n) (Module.Dual R M) := contravariantDual M
     letI : Comodule R (coordinateHopfAlgebra R n) (Module.Dual R (Module.Dual R M)) :=
@@ -196,14 +202,15 @@ noncomputable def contravariantDualEval :
   Comodule.contravariantDualEval (inverseTransposeCoordinateIso R n).hom.hom.toCoalgHom
     inverseTransposeCoordinateIso_hom_antipode_apply_apply
 
-/-- The biduality morphism of the contravariant dual of a representation of `GLₙ` is
-evaluation. -/
+/-- The biduality morphism of the contravariant dual of a representation of $`\operatorname{GL}_n`
+is evaluation. -/
 @[simp]
 theorem contravariantDualEval_apply (m : M) (φ : Module.Dual R M) :
     contravariantDualEval (n := n) m φ = φ m :=
   Comodule.contravariantDualEval_apply _ _ m φ
 
-/-- The biduality morphism of the contravariant dual of a representation of `GLₙ` is bijective. -/
+/-- The biduality morphism of the contravariant dual of a representation of $`\operatorname{GL}_n`
+is bijective. -/
 theorem contravariantDualEval_bijective :
     Function.Bijective (contravariantDualEval (R := R) (n := n) (M := M)) :=
   Comodule.contravariantDualEval_bijective _ _
@@ -216,9 +223,9 @@ variable {k : Type u} [Field k]
 variable {M : Type*} [AddCommGroup M] [Module k M] [Comodule k (coordinateHopfAlgebra k n) M]
   [FiniteDimensional k M]
 
-/-- **The contravariant dual of a representation of `GLₙ` has the same weight multiplicities.**
-Over a field, the weight spaces for the diagonal torus of a finite-dimensional representation of
-`GLₙ` and of its contravariant dual have the same dimension. -/
+/-- *The contravariant dual of a representation of $`\operatorname{GL}_n` has the same weight
+multiplicities.* Over a field, the weight spaces for the diagonal torus of a finite-dimensional
+representation of $`\operatorname{GL}_n` and of its contravariant dual have the same dimension. -/
 theorem finrank_weightSpace_diagonalTorus_contravariantDual
     (x : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)) :
     (letI : Comodule k (coordinateHopfAlgebra k n) (Module.Dual k M) := contravariantDual M
@@ -233,9 +240,9 @@ end Field
 
 /-! ### Simplicity -/
 
-/-- **Contravariant duality of representations of `GLₙ` preserves simplicity.** The contravariant
-dual of a finite-dimensional representation `M` of `GLₙ` over a field is simple if and only if
-`M` is simple. -/
+/-- *Contravariant duality of representations of $`\operatorname{GL}_n` preserves simplicity.* The
+contravariant dual of a finite-dimensional representation {lean}`M` of $`\operatorname{GL}_n` over a
+field is simple if and only if {lean}`M` is simple. -/
 theorem isSimpleOrder_contravariantDual_iff (k : Type u) [Field k] (n : ℕ) (M : Type*)
     [AddCommGroup M] [Module k M] [Comodule k (coordinateHopfAlgebra k n) M]
     [FiniteDimensional k M] :
@@ -255,9 +262,10 @@ attribute [local instance] standardComodule
 
 variable (R n)
 
-/-- **The standard representation of `GLₙ` is its own contravariant dual.** The dot product
-`v ↦ ⟨v, ·⟩` is a morphism of comodules from the standard representation `Rⁿ` to its
-contravariant dual: `⟨g v, w⟩ = ⟨v, gᵀ w⟩`. -/
+/-- *The standard representation of $`\operatorname{GL}_n` is its own contravariant dual.* The dot
+product $`v \mapsto \langle v, \cdot\rangle` is a morphism of comodules from the standard
+representation $`R^n` to its contravariant dual: $`\langle g v, w\rangle = \langle v, g^T w\rangle`.
+-/
 noncomputable def standardComoduleToContravariantDual :
     letI : Comodule R (coordinateHopfAlgebra R n) (Module.Dual R (Fin n → R)) :=
       contravariantDual (Fin n → R)
@@ -269,8 +277,8 @@ noncomputable def standardComoduleToContravariantDual :
 
 variable {R n}
 
-/-- The morphism from the standard representation of `GLₙ` to its contravariant dual is the dot
-product. -/
+/-- The morphism from the standard representation of $`\operatorname{GL}_n` to its contravariant
+dual is the dot product. -/
 @[simp]
 theorem standardComoduleToContravariantDual_apply (v w : Fin n → R) :
     standardComoduleToContravariantDual R n v w = v ⬝ᵥ w := by
@@ -279,8 +287,8 @@ theorem standardComoduleToContravariantDual_apply (v w : Fin n → R) :
   simp only [Pi.basisFun_repr, dotProduct]
 
 variable (R n) in
-/-- **The standard representation of `GLₙ` is isomorphic to its contravariant dual**: the
-morphism given by the dot product is bijective. -/
+/-- *The standard representation of $`\operatorname{GL}_n` is isomorphic to its contravariant dual*:
+the morphism given by the dot product is bijective. -/
 theorem standardComoduleToContravariantDual_bijective :
     Function.Bijective (standardComoduleToContravariantDual R n) :=
   Module.Basis.toContravariantDual_bijective _ _ _

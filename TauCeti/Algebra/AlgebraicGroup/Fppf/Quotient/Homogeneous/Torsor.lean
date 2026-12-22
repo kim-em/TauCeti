@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Torsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous quotient projections are torsors
 
-For an affine group `G` and any closed subgroup `N`, the fppf homogeneous quotient
-projection has kernel pair `G × N`, with maps `(g, n) ↦ g` and `(g, n) ↦ gn`.
-Together with local surjectivity, this says that `G → G/N` is an `N`-torsor.
+For an affine group $`G` and any closed subgroup $`N`, the fppf homogeneous quotient
+projection has kernel pair $`G \times N`, with maps $`(g, n) \mapsto g` and $`(g, n) \mapsto gn`.
+Together with local surjectivity, this says that $`G \to G/N` is an $`N`-torsor.
 Normality is unnecessary: the quotient is a sheaf of sets, and need not be a group.
 
-This identifies the fibers needed when realizing a homogeneous quotient as the orbit
-of a line with stabilizer `N`. It does not assert representability of that orbit.
-The base ring, ambient group, subgroup, and value algebras may all be nonreduced.
-Evaluating the pullback square on sections identifies the fibres of
-`fppfHomogeneousQuotientProjection` with left cosets (`fppfHomogeneousQuotientProjection_eq_iff`).
+This identifies the fibers needed when realizing a homogeneous quotient as the orbit of a line with
+stabilizer $`N`. It does not assert representability of that orbit. The base ring, ambient group,
+subgroup, and value algebras may all be nonreduced. Evaluating the pullback square on sections
+identifies the fibres of
+{forward (full := CommHopfAlgCat.fppfHomogeneousQuotientProjection)}`fppfHomogeneousQuotientProjection`
+with left cosets
+({forward (full := CommHopfAlgCat.fppfHomogeneousQuotientProjection_eq_iff)}`fppfHomogeneousQuotientProjection_eq_iff`).
 
 The action and product comparisons are those of
-`TauCeti.CommHopfAlgCat.pointwiseQuotientTorsorAction` and
-`TauCeti.CommHopfAlgCat.fppfQuotientTorsorProductIso`.
+{name}`TauCeti.CommHopfAlgCat.pointwiseQuotientTorsorAction` and
+{name}`TauCeti.CommHopfAlgCat.fppfQuotientTorsorProductIso`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, homogeneous spaces and quotient sheaves.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, homogeneous spaces and quotient sheaves.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §14.
 -/
 
 public section
@@ -62,7 +67,7 @@ private theorem homogeneousQuotientTorsorProjection_app
     homogeneousQuotientPresheafMk H I A g.down
   exact homogeneousQuotientPresheafProjection_app_apply H I A g.down
 
-/-- The coset projection has kernel pair `G × N`, even for a nonnormal subgroup. -/
+/-- The coset projection has kernel pair $`G \times N`, even for a nonnormal subgroup. -/
 theorem isPullback_homogeneousQuotientPresheafTorsor :
     IsPullback
       (CartesianMonoidalCategory.fst _ _)
@@ -151,13 +156,13 @@ instance epi_fppfHomogeneousQuotientSheafProjection :
   unfold fppfHomogeneousQuotientSheafProjection
   infer_instance
 
-/-- Every section of `G/N` lifts fppf locally to a section of the ambient group sheaf. -/
+/-- Every section of $`G/N` lifts fppf locally to a section of the ambient group sheaf. -/
 theorem isLocallySurjective_fppfHomogeneousQuotientSheafProjection :
     Sheaf.IsLocallySurjective (fppfHomogeneousQuotientSheafProjection H I) := by
   rw [Sheaf.isLocallySurjective_iff_epi']
   infer_instance
 
-/-- The homogeneous quotient projection has torsor kernel pair `G × N` in fppf sheaves. -/
+/-- The homogeneous quotient projection has torsor kernel pair $`G \times N` in fppf sheaves. -/
 theorem isPullback_fppfHomogeneousQuotientTorsor :
     IsPullback
       (CartesianMonoidalCategory.fst _ _)
@@ -213,8 +218,9 @@ private theorem isPullback_fppfHomogeneousQuotientProjection :
       Category.assoc, ObjectProperty.ι_obj, ObjectProperty.ι_map] using
       toSheafify_comp_fppfHomogeneousQuotientSheafProjection H I
 
-/-- **Fibres of `fppfHomogeneousQuotientProjection` on `A`-valued points.** Two `A`-valued points
-of `G` have the same image in `G/N` if and only if they lie in the same left coset of `N(A)`. -/
+/-- *Fibres of {name}`fppfHomogeneousQuotientProjection` on {lean}`A`-valued points.* Two
+{lean}`A`-valued points of $`G` have the same image in $`G/N` if and only if they lie in the same
+left coset of $`N(A)`. -/
 theorem fppfHomogeneousQuotientProjection_eq_iff (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
     (g g' : HopfAlgebra.points (R := R) (H := H) A.unop.unop) :
     (fppfHomogeneousQuotientProjection H I).app A (ULift.up g) =

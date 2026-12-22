@@ -11,30 +11,33 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.ClosedSubgroup
 import TauCeti.Algebra.Coalgebra.Comodule.Character
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Laurent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotence of the dynamic unipotent subgroup
 
-For a cocharacter `l : 𝔾ₘ → G`, the dynamic subgroup `U(l)` consists of the points whose
-conjugates by `l(t)` extend to `t = 0` with limit one. This file proves that these points are
-unipotent in the representation-theoretic sense: they act unipotently in every finite-dimensional
-comodule.
+For a cocharacter $`l : \mathbb{G}_m \to G`, the dynamic subgroup $`U(l)` consists of the points
+whose conjugates by $`l(t)` extend to $`t = 0` with limit one. This file proves that these points
+are unipotent in the representation-theoretic sense: they act unipotently in every
+finite-dimensional comodule.
 
 The proof applies a representation to the extending polynomial family. Over the Laurent
 polynomials the family is conjugate to the original action, so its characteristic polynomial is
-constant. At the origin the family is the identity, hence that constant is `(X - 1) ^ n`.
+constant. At the origin the family is the identity, hence that constant is $`(X - 1)^n`.
 
 ## Main declarations
 
-* `TauCeti.Cocharacter.isUnipotentPoint_of_mem_unipotent`: every point of the dynamic unipotent
-  subgroup is a unipotent point.
-* `TauCeti.Cocharacter.isUnipotentPoint_quotient_of_le_unipotent`: every point of a Hopf-ideal
-  quotient whose cut-out subgroup lies in a dynamic unipotent subgroup is unipotent.
+* {forward}`TauCeti.Cocharacter.isUnipotentPoint_of_mem_unipotent`: every point of the dynamic
+  unipotent subgroup is a unipotent point.
+* {forward}`TauCeti.Cocharacter.isUnipotentPoint_quotient_of_le_unipotent`: every point of a
+  Hopf-ideal quotient whose cut-out subgroup lies in a dynamic unipotent subgroup is unipotent.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
 
 This proves the pointwise unipotence assertion implicit in the dynamic route to parabolic and Levi
 subgroups, using the representation-theoretic definition of unipotence.
@@ -55,8 +58,8 @@ variable {R : Type u} {H : Type v} {A : Type w}
 variable [Field R] [Semiring H] [_root_.HopfAlgebra R H]
 variable [CommRing A] [Algebra R A]
 
-/-- Over the Laurent polynomials, the coefficient matrix of the extension of the conjugate of `g`
-has the same characteristic polynomial as that of the constant matrix of `g`. -/
+/-- Over the Laurent polynomials, the coefficient matrix of the extension of the conjugate of
+{lean}`g` has the same characteristic polynomial as that of the constant matrix of {lean}`g`. -/
 private theorem charpoly_map_toLaurent_extend_coefficientMatrix
     (l : H →ₐc[R] LaurentPolynomial R) {g : WithConv (H →ₐ[R] A)} (hgP : g ∈ parabolic A l)
     (M : FGComoduleCat.{u, v, u} R H) :

@@ -11,27 +11,31 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 public import Mathlib.LinearAlgebra.Prod
 import TauCeti.LinearAlgebra.Projection.ProdEquiv
 
+set_option doc.verso true
+
 /-!
 # Tangent spaces of the dynamic Levi decomposition
 
-For a cocharacter `λ` of an affine group scheme, the tangent space of its dynamic parabolic
-is the direct sum of the tangent spaces of its dynamic unipotent subgroup and its Levi.
-The summands are regarded as submodules of the ambient counit-valued derivations. Addition
-therefore gives a canonical linear equivalence `Lie U(λ) × Lie Z(λ) ≃ Lie P(λ)`.
+For a cocharacter $`\lambda` of an affine group scheme, the tangent space of its dynamic parabolic
+is the direct sum of the tangent spaces of its dynamic unipotent subgroup and its Levi. The summands
+are regarded as submodules of the ambient counit-valued derivations. Addition therefore gives a
+canonical linear equivalence
+$`\operatorname{Lie} U(\lambda) \times \operatorname{Lie} Z(\lambda) \simeq \operatorname{Lie} P(\lambda)`.
 
 This infinitesimal decomposition supplies the tangent-space calculation for dimension and
 smoothness arguments involving dynamic subgroups. It works over arbitrary commutative base
 rings and coefficient algebras, without finite-type, reducedness or smoothness assumptions.
 It is a linear decomposition; the Lie bracket generally has nonzero mixed terms.
 
-The proof uses the pointwise dynamic Levi factorization from `Dynamic.Parabolic` and its
-naturality under reduction of dual numbers. The passage between subgroup tangent vectors and
-dual-number points is `HopfIdeal.mem_quotientPointsSubgroup_derivationMulEquivTangentKer_iff`.
+The proof uses the pointwise dynamic Levi factorization from
+{module}`TauCeti.Algebra.AlgebraicGroup.Dynamic.Parabolic` and its naturality under reduction of
+dual numbers. The passage between subgroup tangent vectors and dual-number points is
+{name (full := TauCeti.HopfIdeal.mem_quotientPointsSubgroup_derivationMulEquivTangentKer_iff)}`HopfIdeal.mem_quotientPointsSubgroup_derivationMulEquivTangentKer_iff`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 13.
 -/
 
 public section

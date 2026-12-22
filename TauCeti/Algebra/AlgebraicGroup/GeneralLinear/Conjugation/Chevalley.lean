@@ -18,63 +18,72 @@ import TauCeti.RingTheory.MvPolynomial.Localization.AwayProdX.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Vieta
 import TauCeti.RingTheory.Polynomial.Vieta
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Chevalley restriction for `GLₙ` and the characteristic polynomial on `Conj_{GLₙ}`
+# Chevalley restriction for $`\operatorname{GL}_n` and the characteristic polynomial on
+$`\operatorname{Conj}_{\operatorname{GL}_n}`
 
-Let `R` be an integral domain. A regular class function of `GLₙ` over `R` is determined by its
-restriction to the diagonal torus
-(`TauCeti.GeneralLinear.eq_zero_of_mem_classFunctions_of_diagonalTorusCoordinateMap_eq_zero`), so
-the Chevalley restriction map from the class functions to the Weyl-invariant functions on the
+Let $`R` be an integral domain. A regular class function of $`\operatorname{GL}_n` over $`R` is
+determined by its restriction to the diagonal torus
+({forward}`TauCeti.GeneralLinear.eq_zero_of_mem_classFunctions_of_diagonalTorusCoordinateMap_eq_zero`),
+so the Chevalley restriction map from the class functions to the Weyl-invariant functions on the
 torus is injective
-(`TauCeti.GeneralLinear.classFunctionsRestrict_diagonalTorusCoordinateMap_injective`). The proof
-evaluates a class function at the generic point of `GLₙ`, with values in an algebraic closure `L`
-of the fraction field of `O(GLₙ)`. The generic matrix has nonzero discriminant, since it
-specializes to a diagonal matrix with distinct entries, so over `L` its characteristic polynomial
-is separable and the generic point is conjugate to a diagonal point
-(`TauCeti.GeneralLinear.exists_eq_mul_diagonalPoint_mul_inv_of_separable`). A class function
-takes the same value at conjugate points, and the generic point determines the function.
+({forward}`TauCeti.GeneralLinear.classFunctionsRestrict_diagonalTorusCoordinateMap_injective`). The
+proof evaluates a class function at the generic point of $`\operatorname{GL}_n`, with values in an
+algebraic closure $`L` of the fraction field of $`O(\operatorname{GL}_n)`. The generic matrix has
+nonzero discriminant, since it specializes to a diagonal matrix with distinct entries, so over $`L`
+its characteristic polynomial is separable and the generic point is conjugate to a diagonal point
+({forward}`TauCeti.GeneralLinear.exists_eq_mul_diagonalPoint_mul_inv_of_separable`). A class
+function takes the same value at conjugate points, and the generic point determines the function.
 
-From this the conjugation invariants of `GLₙ` are computed, for `n ≥ 1`: the coefficients
-`c₀, …, c_{n-1}` of the characteristic polynomial of the generic matrix, with `c₀ = (-1)ⁿ det`
-inverted, are algebraically independent over every commutative ring
-(`TauCeti.GeneralLinear.charpolyCoeffAlgHom_injective`) and, over a domain, generate the
-invariants (`TauCeti.GeneralLinear.charpolyCoeffAlgHom_surjective`), so
+From this the conjugation invariants of $`\operatorname{GL}_n` are computed, for $`n \ge 1`: the
+coefficients $`c_0, \ldots, c_{n-1}` of the characteristic polynomial of the generic matrix, with
+$`c_0 = (-1)^n \det` inverted, are algebraically independent over every commutative ring
+({forward}`TauCeti.GeneralLinear.charpolyCoeffAlgHom_injective`) and, over a domain, generate the
+invariants ({forward}`TauCeti.GeneralLinear.charpolyCoeffAlgHom_surjective`), so
 
-`O(GLₙ)^{GLₙ} ≅ R[c₀^{±1}, c₁, …, c_{n-1}]`
+$`O(\operatorname{GL}_n)^{\operatorname{GL}_n} \cong R[c_0^{\pm1}, c_1, \ldots, c_{n-1}]`
 
-(`TauCeti.GeneralLinear.charpolyCoeffAlgEquiv`), and the characteristic polynomial
-`Conj_{GLₙ} ⟶ 𝔸^{n-1} × 𝔾ₘ` is an isomorphism of schemes
-(`TauCeti.GeneralLinear.isIso_charpolyQuotientMap`). Both halves are read at the generic
-diagonal point, with values in `R[t₁^{±1}, …, tₙ^{±1}]`: there the characteristic polynomial
-coefficients become the coefficients of `∏ⱼ (T - tⱼ)`, which are algebraically independent; and
-the value of a class function, cleared of a power of `t₁ ⋯ tₙ`, is a symmetric polynomial, hence a
-polynomial in those coefficients (`MvPolynomial.range_vietaAlgHom`).
+({forward}`TauCeti.GeneralLinear.charpolyCoeffAlgEquiv`), and the characteristic polynomial
+$`\operatorname{Conj}_{\operatorname{GL}_n} \longrightarrow \mathbb{A}^{n-1} \times \mathbb{G}_m` is
+an isomorphism of schemes ({forward}`TauCeti.GeneralLinear.isIso_charpolyQuotientMap`). Both halves
+are read at the generic diagonal point, with values in $`R[t_1^{\pm1}, \ldots, t_n^{\pm1}]`: there
+the characteristic polynomial coefficients become the coefficients of $`\prod_j (T - t_j)`, which
+are algebraically independent; and the value of a class function, cleared of a power of
+$`t_1 \cdots t_n`, is a symmetric polynomial, hence a polynomial in those coefficients
+({name}`MvPolynomial.range_vietaAlgHom`).
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.exists_eq_mul_diagonalPoint_mul_inv_of_separable`: a point with values
-  in a field, whose characteristic polynomial splits and is separable, is conjugate to a diagonal
-  point.
-* `TauCeti.GeneralLinear.discr_genericMatrix_ne_zero`: over a domain, the generic matrix of `GLₙ`
-  has nonzero discriminant.
-* `TauCeti.GeneralLinear.classFunctionsRestrict_diagonalTorusCoordinateMap_injective`: the
-  Chevalley restriction map of `GLₙ` over a domain is injective.
-* `TauCeti.GeneralLinear.charpolyCoeffAlgEquiv`: `R[c₀^{±1}, c₁, …, c_{n-1}] ≃ O(GLₙ)^{GLₙ}`.
-* `TauCeti.GeneralLinear.instIsNoetherianRingClassFunctions`: over a noetherian domain, the class
-  functions of `GLₙ` form a noetherian ring.
-* `TauCeti.GeneralLinear.isIso_charpolyQuotientMap`: `Conj_{GLₙ} ≅ 𝔸^{n-1} × 𝔾ₘ`.
-* `TauCeti.GeneralLinear.algHom_ext_conjugationInvariants`: over a domain, algebra maps out of the
-  conjugation invariants are determined by their values on `c₀, …, c_{n-1}`.
-* `TauCeti.GeneralLinear.comp_val_eq_iff_charpoly_eq`: on points with values in any algebra over a
-  domain, the quotient map `χ : GLₙ ⟶ Conj_{GLₙ}` is the characteristic polynomial: two points have
-  the same image exactly when their matrices have the same characteristic polynomial, also stated
-  for the invertible matrices as `comp_val_eq_iff_charpoly_pointToGeneralLinear_eq`.
+* {forward}`TauCeti.GeneralLinear.exists_eq_mul_diagonalPoint_mul_inv_of_separable`: a point with
+  values in a field, whose characteristic polynomial splits and is separable, is conjugate to a
+  diagonal point.
+* {forward}`TauCeti.GeneralLinear.discr_genericMatrix_ne_zero`: over a domain, the generic matrix of
+  $`\operatorname{GL}_n` has nonzero discriminant.
+* {forward}`TauCeti.GeneralLinear.classFunctionsRestrict_diagonalTorusCoordinateMap_injective`: the
+  Chevalley restriction map of $`\operatorname{GL}_n` over a domain is injective.
+* {forward}`TauCeti.GeneralLinear.charpolyCoeffAlgEquiv`:
+  $`R[c_0^{\pm1}, c_1, \ldots, c_{n-1}] \simeq O(\operatorname{GL}_n)^{\operatorname{GL}_n}`.
+* {forward}`TauCeti.GeneralLinear.instIsNoetherianRingClassFunctions`: over a noetherian domain, the
+  class functions of $`\operatorname{GL}_n` form a noetherian ring.
+* {forward}`TauCeti.GeneralLinear.isIso_charpolyQuotientMap`:
+  $`\operatorname{Conj}_{\operatorname{GL}_n} \cong \mathbb{A}^{n-1} \times \mathbb{G}_m`.
+* {forward}`TauCeti.GeneralLinear.algHom_ext_conjugationInvariants`: over a domain, algebra maps out
+  of the conjugation invariants are determined by their values on $`c_0, \ldots, c_{n-1}`.
+* {forward}`TauCeti.GeneralLinear.comp_val_eq_iff_charpoly_eq`: on points with values in any algebra
+  over a domain, the quotient map
+  $`\chi : \operatorname{GL}_n \longrightarrow \operatorname{Conj}_{\operatorname{GL}_n}` is the
+  characteristic polynomial: two points have the same image exactly when their matrices have the
+  same characteristic polynomial, also stated for the invertible matrices as
+  {forward (full := TauCeti.GeneralLinear.comp_val_eq_iff_charpoly_pointToGeneralLinear_eq)}`comp_val_eq_iff_charpoly_pointToGeneralLinear_eq`.
 
 ## References
 
 * G. Böckle, M. Harris, C. Khare, J. A. Thorne, arXiv:1609.03491v2, §3.
-* R. Steinberg, *Regular elements of semisimple algebraic groups*, Publ. Math. IHÉS **25** (1965),
+* R. Steinberg, _Regular elements of semisimple algebraic groups_, Publ. Math. IHÉS *25* (1965),
   §6.
 -/
 
@@ -90,8 +99,8 @@ section Ring
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-/-- At `diagonalPoint t`, the coefficients of the characteristic polynomial are those of
-`∏ⱼ (T - tⱼ)`. -/
+/-- At $`\operatorname{diagonalPoint}(t)`, the coefficients of the characteristic polynomial are
+those of $`\prod_j (T - t_j)`. -/
 theorem diagonalPoint_apply_coeff_charpoly {A : Type*} [CommRing A] [Algebra R A]
     (t : Fin n → Aˣ) (k : ℕ) :
     (diagonalPoint (R := R) t).ofConv ((genericMatrix R n).charpoly.coeff k) =
@@ -99,8 +108,8 @@ theorem diagonalPoint_apply_coeff_charpoly {A : Type*} [CommRing A] [Algebra R A
   rw [ofConv_charpoly_coeff_genericMatrix, map_genericMatrix_diagonalPoint,
     Matrix.charpoly_diagonal]
 
-/-- **A point of `GLₙ` with split separable characteristic polynomial is conjugate to a diagonal
-point.** -/
+/-- *A point of $`\operatorname{GL}_n` with split separable characteristic polynomial is conjugate
+to a diagonal point.* -/
 theorem exists_eq_mul_diagonalPoint_mul_inv_of_separable {L : Type*} [Field L] [Algebra R L]
     (x : WithConv (coordinateHopfAlgebra R n →ₐ[R] L))
     (hs : ((genericMatrix R n).map x.ofConv).charpoly.Splits)
@@ -126,8 +135,9 @@ section Domain
 
 variable {R : Type u} [CommRing R] [IsDomain R] {n : ℕ}
 
-/-- **The generic matrix of `GLₙ` has nonzero discriminant**: it specializes to a diagonal matrix
-with distinct entries over an algebraic closure of the fraction field of `R`. -/
+/-- *The generic matrix of $`\operatorname{GL}_n` has nonzero discriminant*: it specializes to a
+diagonal matrix with distinct entries over an algebraic closure of the fraction field of {lean}`R`.
+-/
 theorem discr_genericMatrix_ne_zero : (genericMatrix R n).discr ≠ 0 := by
   let L := AlgebraicClosure (FractionRing R)
   let e := Infinite.natEmbedding L
@@ -142,8 +152,8 @@ theorem discr_genericMatrix_ne_zero : (genericMatrix R n).discr ≠ 0 := by
     simpa [Fin.val_inj] using e.injective (sub_left_injective hij)
   · simpa [map_genericMatrix_diagonalPoint] using h
 
-/-- A class function of `GLₙ` over a domain vanishing at every diagonal point with values in an
-algebraic closure of the fraction field of `O(GLₙ)` vanishes. -/
+/-- A class function of $`\operatorname{GL}_n` over a domain vanishing at every diagonal point with
+values in an algebraic closure of the fraction field of $`O(\operatorname{GL}_n)` vanishes. -/
 private theorem eq_zero_of_forall_diagonalPoint {f : coordinateHopfAlgebra R n}
     (hf : f ∈ HopfAlgebra.classFunctions R (coordinateHopfAlgebra R n))
     (h : ∀ t : Fin n → (AlgebraicClosure (FractionRing (coordinateHopfAlgebra R n)))ˣ,
@@ -167,8 +177,8 @@ private theorem eq_zero_of_forall_diagonalPoint {f : coordinateHopfAlgebra R n}
   rw [← hconj, ofConv_toConv, h s] at hval
   exact hx₀ (hval.trans (map_zero x₀).symm)
 
-/-- **A class function of `GLₙ` over a domain is determined by its restriction to the diagonal
-torus**: if the restriction vanishes, so does the class function. -/
+/-- *A class function of $`\operatorname{GL}_n` over a domain is determined by its restriction to
+the diagonal torus*: if the restriction vanishes, so does the class function. -/
 theorem eq_zero_of_mem_classFunctions_of_diagonalTorusCoordinateMap_eq_zero
     {f : coordinateHopfAlgebra R n}
     (hf : f ∈ HopfAlgebra.classFunctions R (coordinateHopfAlgebra R n))
@@ -186,8 +196,9 @@ theorem eq_zero_of_mem_classFunctions_of_diagonalTorusCoordinateMap_eq_zero
     (CommAlgCat.of R L) t'
   rw [← ht, ← h', CommHopfAlgCat.Hom.mapPointsFunctor_app_apply_apply, h, map_zero]
 
-/-- **Chevalley restriction for `GLₙ` over a domain is injective**: restriction from the class
-functions of `GLₙ` to the Weyl-invariant functions on the diagonal torus is injective. -/
+/-- *Chevalley restriction for $`\operatorname{GL}_n` over a domain is injective*: restriction from
+the class functions of $`\operatorname{GL}_n` to the Weyl-invariant functions on the diagonal torus
+is injective. -/
 theorem classFunctionsRestrict_diagonalTorusCoordinateMap_injective :
     Function.Injective (BialgHom.classFunctionsRestrict
       (diagonalTorusCoordinateMap (R := R) (N := n)).hom
@@ -206,17 +217,18 @@ section GenericDiagonal
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-/-- The ring `R[t₁^{±1}, …, tₙ^{±1}]`, the localization of the polynomial ring at `t₁ ⋯ tₙ`. -/
+/-- The ring $`R[t_1^{\pm1}, \ldots, t_n^{\pm1}]`, the localization of the polynomial ring at
+$`t_1 \cdots t_n`. -/
 private abbrev DiagRing (R : Type u) [CommRing R] (n : ℕ) :=
   Localization.Away (∏ i : Fin n, MvPolynomial.X i : MvPolynomial (Fin n) R)
 
-/-- The diagonal entries `tᵢ` of the generic diagonal point. -/
+/-- The diagonal entries $`t_i` of the generic diagonal point. -/
 private noncomputable def genericUnit (i : Fin n) : (DiagRing R n)ˣ :=
   (IsLocalization.Away.isUnit_of_dvd (S := DiagRing R n)
     (∏ i : Fin n, MvPolynomial.X i : MvPolynomial (Fin n) R)
     (Finset.dvd_prod_of_mem MvPolynomial.X (Finset.mem_univ i))).unit
 
-/-- Specializing the generic diagonal entries to units `t` of `A`. -/
+/-- Specializing the generic diagonal entries to units {lean}`t` of {lean}`A`. -/
 private noncomputable def specialize {A : Type*} [CommRing A] [Algebra R A] (t : Fin n → Aˣ) :
     DiagRing R n →ₐ[R] A :=
   IsLocalization.Away.liftAlgHom (∏ i : Fin n, MvPolynomial.X i)
@@ -280,8 +292,10 @@ private theorem specialize_algebraMap_rename (σ : Equiv.Perm (Fin n))
     MvPolynomial.algHom_ext fun i ↦ by simp [genericUnit]
   rw [specialize_algebraMap, h, AlgHom.comp_apply, IsScalarTower.toAlgHom_apply]
 
-/-- At the generic diagonal point, `charpolyCoeffAlgHom` reads a polynomial `p` in the
-characteristic polynomial coefficients as `p` evaluated at the coefficients of `∏ⱼ (T - tⱼ)`. -/
+/-- At the generic diagonal point, {name}`charpolyCoeffAlgHom` reads a polynomial {lean}`p` in the
+characteristic polynomial coefficients as {lean}`p` evaluated at the coefficients of
+$`\prod_j (T - t_j)`.
+-/
 private theorem genericDiagonal_charpolyCoeffAlgHom_algebraMap [NeZero n]
     (p : MvPolynomial (Fin n) R) :
     (diagonalPoint (R := R) (genericUnit (R := R) (n := n))).ofConv
@@ -312,10 +326,10 @@ private theorem mem_symmetricSubalgebra_of_genericDiagonal {f : coordinateHopfAl
   exact (MvPolynomial.algebraMap_injective_of_isLocalizationAway_prod_X (DiagRing R n)
     Finset.univ h).symm
 
-/-! ### The conjugation invariants of `GLₙ` -/
+/-! ### The conjugation invariants of $`\operatorname{GL}_n` -/
 
-/-- **The characteristic polynomial coefficients are algebraically independent on `GLₙ`** over
-every commutative ring. -/
+/-- *The characteristic polynomial coefficients are algebraically independent on
+$`\operatorname{GL}_n`* over every commutative ring. -/
 theorem charpolyCoeffAlgHom_injective [NeZero n] :
     Function.Injective (charpolyCoeffAlgHom R n) := by
   rw [injective_iff_map_eq_zero]
@@ -338,8 +352,8 @@ section Domain
 
 variable {R : Type u} [CommRing R] [IsDomain R] {n : ℕ}
 
-/-- **A class function of `GLₙ` over a domain is determined by its value at the generic diagonal
-point.** -/
+/-- *A class function of $`\operatorname{GL}_n` over a domain is determined by its value at the
+generic diagonal point.* -/
 private theorem eq_of_genericDiagonal {f g : coordinateHopfAlgebra R n}
     (hf : f ∈ HopfAlgebra.classFunctions R (coordinateHopfAlgebra R n))
     (hg : g ∈ HopfAlgebra.classFunctions R (coordinateHopfAlgebra R n))
@@ -351,7 +365,8 @@ private theorem eq_of_genericDiagonal {f g : coordinateHopfAlgebra R n}
 
 variable [NeZero n]
 
-/-- **The characteristic polynomial coefficients generate the class functions of `GLₙ`.** -/
+/-- *The characteristic polynomial coefficients generate the class functions of
+$`\operatorname{GL}_n`.* -/
 theorem charpolyCoeffAlgHom_surjective : Function.Surjective (charpolyCoeffAlgHom R n) := by
   rintro ⟨f, hf₀⟩
   have hf : f ∈ HopfAlgebra.classFunctions R (coordinateHopfAlgebra R n) :=
@@ -401,16 +416,17 @@ theorem charpolyCoeffAlgHom_surjective : Function.Surjective (charpolyCoeffAlgHo
     (isUnit_one.neg.pow _).mul ((IsLocalization.Away.algebraMap_isUnit _).pow m)
   exact sub_eq_zero.1 (hu.mul_left_eq_zero.1 key)
 
-/-- **The conjugation invariants of `GLₙ` over a domain are `R[c₀^{±1}, c₁, …, c_{n-1}]`**: the
-polynomial ring in the coefficients `c₀, …, c_{n-1}` of the characteristic polynomial with only the
-constant coefficient `c₀ = (-1)ⁿ det` inverted. -/
+/-- *The conjugation invariants of $`\operatorname{GL}_n` over a domain are
+$`R[c_0^{\pm1}, c_1, \ldots, c_{n-1}]`*: the polynomial ring in the coefficients
+$`c_0, \ldots, c_{n-1}` of the characteristic polynomial with only the constant coefficient
+$`c_0 = (-1)^n \det` inverted. -/
 noncomputable def charpolyCoeffAlgEquiv :
     Localization.Away (MvPolynomial.X (0 : Fin n) : MvPolynomial (Fin n) R) ≃ₐ[R]
       HopfAlgebra.conjugationInvariants R (coordinateHopfAlgebra R n) :=
   AlgEquiv.ofBijective (charpolyCoeffAlgHom R n)
     ⟨charpolyCoeffAlgHom_injective, charpolyCoeffAlgHom_surjective⟩
 
-/-- `charpolyCoeffAlgEquiv` is `charpolyCoeffAlgHom`. -/
+/-- {name}`charpolyCoeffAlgEquiv` is {name}`charpolyCoeffAlgHom`. -/
 @[simp]
 theorem charpolyCoeffAlgEquiv_apply
     (x : Localization.Away (MvPolynomial.X (0 : Fin n) : MvPolynomial (Fin n) R)) :
@@ -418,8 +434,8 @@ theorem charpolyCoeffAlgEquiv_apply
   AlgEquiv.ofBijective_apply _ _ x
 
 open _root_.AlgebraicGeometry _root_.CategoryTheory in
-/-- **`Conj_{GLₙ} ≅ 𝔸^{n-1} × 𝔾ₘ` over a domain**: the characteristic polynomial on the
-conjugation quotient is an isomorphism of schemes. -/
+/-- *$`\operatorname{Conj}_{\operatorname{GL}_n} \cong \mathbb{A}^{n-1} \times \mathbb{G}_m` over a
+domain*: the characteristic polynomial on the conjugation quotient is an isomorphism of schemes. -/
 instance isIso_charpolyQuotientMap : IsIso (charpolyQuotientMap R n) := by
   rw [charpolyQuotientMap_eq]
   have : IsIso (CommRingCat.ofHom (charpolyCoeffAlgHom R n).toRingHom) :=
@@ -432,9 +448,9 @@ section Noetherian
 
 variable {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] {n : ℕ}
 
-/-- Over a noetherian domain, the class functions of `GLₙ` form a noetherian ring: for `n ≥ 1`
-they are the Laurent polynomial ring `R[c₀^{±1}, c₁, …, c_{n-1}]` in the coefficients of the
-characteristic polynomial, and for `n = 0` they are the scalars. -/
+/-- Over a noetherian domain, the class functions of $`\operatorname{GL}_n` form a noetherian ring:
+for $`n \ge 1` they are the Laurent polynomial ring $`R[c_0^{\pm1}, c_1, \ldots, c_{n-1}]` in the
+coefficients of the characteristic polynomial, and for $`n = 0` they are the scalars. -/
 instance instIsNoetherianRingClassFunctions :
     IsNoetherianRing (HopfAlgebra.classFunctions R (coordinateHopfAlgebra R n)) := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -449,15 +465,15 @@ instance instIsNoetherianRingClassFunctions :
 
 end Noetherian
 
-/-! ### Points of `Conj_{GLₙ}` -/
+/-! ### Points of $`\operatorname{Conj}_{\operatorname{GL}_n}` -/
 
 section Points
 
 variable {R : Type u} [CommRing R] {n : ℕ} {A : Type*} [CommRing A] [Algebra R A]
 
-/-- Over a domain, two algebra maps out of the conjugation invariants of `GLₙ` agree as soon as they
-agree on the characteristic polynomial coefficients `c₀, …, c_{n-1}`, which generate the
-invariants. -/
+/-- Over a domain, two algebra maps out of the conjugation invariants of $`\operatorname{GL}_n`
+agree as soon as they agree on the characteristic polynomial coefficients $`c_0, \ldots, c_{n-1}`,
+which generate the invariants. -/
 @[ext]
 theorem algHom_ext_conjugationInvariants [IsDomain R]
     {φ ψ : HopfAlgebra.conjugationInvariants R (coordinateHopfAlgebra R n) →ₐ[R] A}
@@ -474,10 +490,12 @@ theorem algHom_ext_conjugationInvariants [IsDomain R]
     exact (congrArg φ (charpolyCoeffAlgHom_X R n i)).trans
       ((h i).trans (congrArg ψ (charpolyCoeffAlgHom_X R n i)).symm)
 
-/-- **The quotient map `χ : GLₙ ⟶ Conj_{GLₙ}` on points is the characteristic polynomial**, over a
-domain: two points of `GLₙ` with values in any `R`-algebra have the same image in
-`Conj_{GLₙ}`, that is, agree on the conjugation invariants, exactly when their matrices have the
-same characteristic polynomial. -/
+/-- *The quotient map
+$`\chi : \operatorname{GL}_n \longrightarrow \operatorname{Conj}_{\operatorname{GL}_n}` on points is
+the characteristic polynomial*, over a domain: two points of $`\operatorname{GL}_n` with values in
+any {lean}`R`-algebra have the same image in $`\operatorname{Conj}_{\operatorname{GL}_n}`, that is,
+agree on the conjugation invariants, exactly when their matrices have the same characteristic
+polynomial. -/
 theorem comp_val_eq_iff_charpoly_eq [IsDomain R]
     {x y : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)} :
     x.ofConv.comp (HopfAlgebra.conjugationInvariants R (coordinateHopfAlgebra R n)).val =
@@ -486,9 +504,10 @@ theorem comp_val_eq_iff_charpoly_eq [IsDomain R]
         ((genericMatrix R n).map y.ofConv).charpoly :=
   ⟨charpoly_eq_of_comp_val_eq, fun h ↦ algHom_ext_conjugationInvariants fun i ↦ by simp [h]⟩
 
-/-- `TauCeti.GeneralLinear.comp_val_eq_iff_charpoly_eq` for the invertible matrices of the points:
-two points of `GLₙ` over a domain have the same image in `Conj_{GLₙ}` exactly when their invertible
-matrices have the same characteristic polynomial. -/
+/-- {name}`TauCeti.GeneralLinear.comp_val_eq_iff_charpoly_eq` for the invertible matrices of the
+points: two points of $`\operatorname{GL}_n` over a domain have the same image in
+$`\operatorname{Conj}_{\operatorname{GL}_n}` exactly when their invertible matrices have the same
+characteristic polynomial. -/
 theorem comp_val_eq_iff_charpoly_pointToGeneralLinear_eq [IsDomain R]
     {x y : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)} :
     x.ofConv.comp (HopfAlgebra.conjugationInvariants R (coordinateHopfAlgebra R n)).val =

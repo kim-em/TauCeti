@@ -11,45 +11,51 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Basic
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 import TauCeti.Algebra.Coalgebra.Comodule.Weight.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugating diagonalizable subgroups of `GLₙ` into the diagonal torus
+# Conjugating diagonalizable subgroups of $`\operatorname{GL}_n` into the diagonal torus
 
-Over a field `k`, every diagonalizable closed subgroup of `GLₙ` is conjugate, by a rational point,
-into the diagonal torus. In Hopf coordinates, a closed subgroup is diagonalizable when the
-group-like elements span its quotient coordinate Hopf algebra, and containment is reversed: the
-conclusion reads `(diagonalTorusDefiningIdeal k n).conjugate g ≤ I`.
+Over a field $`k`, every diagonalizable closed subgroup of $`\operatorname{GL}_n` is conjugate, by a
+rational point, into the diagonal torus. In Hopf coordinates, a closed subgroup is diagonalizable
+when the group-like elements span its quotient coordinate Hopf algebra, and containment is reversed:
+the conclusion reads
+{forward_lean (ns := TauCeti.GeneralLinear)}`(diagonalTorusDefiningIdeal k n).conjugate g ≤ I`.
 
-The proof restricts the standard representation of `GLₙ` to the subgroup. The restricted
-comodule is spanned by weight vectors, so `kⁿ` has a basis `w` of weight vectors with weights
-`χⱼ`. If `P` is the matrix with columns `wⱼ` and `M` is the generic point of the subgroup, the
-weight equations say `M P = P diag(χ)`. Hence conjugating the generic point by `P⁻¹` lands in the
-diagonal torus, which is the inclusion of closed subgroups to be proved.
+The proof restricts the standard representation of $`\operatorname{GL}_n` to the subgroup. The
+restricted comodule is spanned by weight vectors, so $`k^n` has a basis $`w` of weight vectors with
+weights $`\chi_j`. If $`P` is the matrix with columns $`w_j` and $`M` is the generic point of the
+subgroup, the weight equations say $`M P = P \operatorname{diag}(\chi)`. Hence conjugating the
+generic point by $`P^{-1}` lands in the diagonal torus, which is the inclusion of closed subgroups
+to be proved.
 
-As a consequence, every split maximal torus of `GLₙ` is conjugate to the diagonal torus,
-and any two split maximal tori are conjugate over the base field.
-Over an algebraically closed field every torus is split, so the maximal tori are exactly the
-conjugates of the diagonal torus, and any two maximal tori are conjugate.
+As a consequence, every split maximal torus of $`\operatorname{GL}_n` is conjugate to the diagonal
+torus, and any two split maximal tori are conjugate over the base field. Over an algebraically
+closed field every torus is split, so the maximal tori are exactly the conjugates of the diagonal
+torus, and any two maximal tori are conjugate.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.exists_mul_map_eq_map_mul_diagGL`: a point of `GLₙ` with values in a
-  Hopf algebra spanned by its group-like elements is diagonalized by a rational matrix.
-* `TauCeti.GeneralLinear.exists_conjugate_diagonalTorusDefiningIdeal_le`: a diagonalizable closed
-  subgroup of `GLₙ` is contained in a conjugate of the diagonal torus.
-* `TauCeti.GeneralLinear.exists_eq_conjugate_diagonalTorusDefiningIdeal_of_isMaximalTorus`: a
-  split maximal torus of `GLₙ` is a conjugate of the diagonal torus.
-* `TauCeti.GeneralLinear.exists_conjugate_eq_of_isMaximalTorus_of_split`: any two split maximal
-  tori of `GLₙ` over a field are conjugate.
-* `TauCeti.GeneralLinear.isMaximalTorus_iff_exists_eq_conjugate_diagonalTorusDefiningIdeal`:
+* {forward}`TauCeti.GeneralLinear.exists_mul_map_eq_map_mul_diagGL`: a point of
+  $`\operatorname{GL}_n` with values in a Hopf algebra spanned by its group-like elements is
+  diagonalized by a rational matrix.
+* {forward}`TauCeti.GeneralLinear.exists_conjugate_diagonalTorusDefiningIdeal_le`: a diagonalizable
+  closed subgroup of $`\operatorname{GL}_n` is contained in a conjugate of the diagonal torus.
+* {forward}`TauCeti.GeneralLinear.exists_eq_conjugate_diagonalTorusDefiningIdeal_of_isMaximalTorus`:
+  a split maximal torus of $`\operatorname{GL}_n` is a conjugate of the diagonal torus.
+* {forward}`TauCeti.GeneralLinear.exists_conjugate_eq_of_isMaximalTorus_of_split`: any two split
+  maximal tori of $`\operatorname{GL}_n` over a field are conjugate.
+* {forward}`TauCeti.GeneralLinear.isMaximalTorus_iff_exists_eq_conjugate_diagonalTorusDefiningIdeal`:
   over an algebraically closed field, the maximal tori are exactly those conjugates.
-* `TauCeti.GeneralLinear.exists_conjugate_eq_of_isMaximalTorus`: any two maximal tori of `GLₙ`
-  over an algebraically closed field are conjugate.
+* {forward}`TauCeti.GeneralLinear.exists_conjugate_eq_of_isMaximalTorus`: any two maximal tori of
+  $`\operatorname{GL}_n` over an algebraically closed field are conjugate.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12 and Section 17.a.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Proposition 8.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12 and Section 17.a.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Proposition 8.4.
 -/
 
 public section
@@ -68,7 +74,8 @@ variable {k : Type u} [Field k] {n : ℕ}
 attribute [local instance] standardComodule
 
 /-- A weight vector of the standard comodule corestricted along a coalgebra morphism
-`π : O(GLₙ) → Q` is an eigenvector of the matrix `π(X)` with eigenvalue its weight. -/
+$`\pi : O(\operatorname{GL}_n) \to Q` is an eigenvector of the matrix $`\pi(X)` with eigenvalue its
+weight. -/
 private theorem sum_mul_algebraMap_eq_of_coact_eq {Q : Type u} [CommRing Q] [Bialgebra k Q]
     (π : coordinateHopfAlgebra k n →ₗc[k] Q) (v : Fin n → k) (χ : Q)
     (hv : TensorProduct.map LinearMap.id (π : coordinateHopfAlgebra k n →ₗ[k] Q)
@@ -95,8 +102,8 @@ private theorem sum_mul_algebraMap_eq_of_coact_eq {Q : Type u} [CommRing Q] [Bia
     simp [T, Algebra.smul_def]
   rw [← hL, ← hR, hv]
 
-/-- If the group-like elements of `Q` span it, the standard comodule corestricted along a
-coalgebra morphism `π : O(GLₙ) → Q` has a basis of weight vectors. -/
+/-- If the group-like elements of {lean}`Q` span it, the standard comodule corestricted along a
+coalgebra morphism $`\pi : O(\operatorname{GL}_n) \to Q` has a basis of weight vectors. -/
 private theorem exists_basis_coact_eq_tmul {Q : Type u} [AddCommGroup Q] [Module k Q]
     [Coalgebra k Q] (hQ : Subcoalgebra.groupLikeSetSpan (R := k) (C := Q) Set.univ = ⊤)
     (π : coordinateHopfAlgebra k n →ₗc[k] Q) :
@@ -123,12 +130,12 @@ private theorem exists_basis_coact_eq_tmul {Q : Type u} [AddCommGroup Q] [Module
   rwa [Comodule.corestrict_coact_apply, standardComodule_coact,
     CoalgHom.toLinearMap_eq_ofClass] at h
 
-/-- **Simultaneous diagonalization over a diagonalizable Hopf algebra.**
+/-- *Simultaneous diagonalization over a diagonalizable Hopf algebra.*
 
-If the group-like elements of `Q` span it, then for every bialgebra morphism
-`π : O(GLₙ) → Q` some rational matrix `P` diagonalizes the `Q`-valued point `π`:
-`π P = P diag(t)`. The columns of `P` are weight vectors of the standard comodule corestricted
-along `π`, and the entries of `t` are their weights. -/
+If the group-like elements of {lean}`Q` span it, then for every bialgebra morphism
+$`\pi : O(\operatorname{GL}_n) \to Q` some rational matrix $`P` diagonalizes the {lean}`Q`-valued
+point {lean}`π`: $`\pi P = P \operatorname{diag}(t)`. The columns of $`P` are weight vectors of the
+standard comodule corestricted along {lean}`π`, and the entries of $`t` are their weights. -/
 theorem exists_mul_map_eq_map_mul_diagGL {Q : Type u} [CommRing Q] [HopfAlgebra k Q]
     (hQ : Subcoalgebra.groupLikeSetSpan (R := k) (C := Q) Set.univ = ⊤)
     (π : coordinateHopfAlgebra k n →ₐc[k] Q) :
@@ -153,11 +160,12 @@ theorem exists_mul_map_eq_map_mul_diagGL {Q : Type u} [CommRing Q] [HopfAlgebra 
     (w j) (χ j) (hw j) i
   rwa [BialgHom.coe_toCoalgHom] at h
 
-/-- **A diagonalizable closed subgroup of `GLₙ` is conjugate into the diagonal torus.**
+/-- *A diagonalizable closed subgroup of $`\operatorname{GL}_n` is conjugate into the diagonal
+torus.*
 
-If the quotient coordinate Hopf algebra of `I` is spanned by its group-like elements, then some
-rational point `g` conjugates the diagonal torus to a closed subgroup containing the one cut out
-by `I`. Containment of closed subgroups is the reversed inequality of Hopf ideals. -/
+If the quotient coordinate Hopf algebra of {lean}`I` is spanned by its group-like elements, then
+some rational point $`g` conjugates the diagonal torus to a closed subgroup containing the one cut
+out by {lean}`I`. Containment of closed subgroups is the reversed inequality of Hopf ideals. -/
 theorem exists_conjugate_diagonalTorusDefiningIdeal_le
     (I : HopfIdeal k (coordinateHopfAlgebra k n))
     (hI : DiagonalizableGroup.groupLikeSpannedProperty k
@@ -193,8 +201,9 @@ theorem exists_conjugate_diagonalTorusDefiningIdeal_le
       CommHopfAlgCat.Hom.mapPointsFunctor_app_apply_apply, hx, map_zero]
   simpa using HopfIdeal.conjugate_mono g⁻¹ hle
 
-/-- **Split maximal tori of `GLₙ` are conjugate to the diagonal torus.** A maximal torus of `GLₙ`
-over `k` which is split over `k` is the conjugate of the diagonal torus by a rational point. -/
+/-- *Split maximal tori of $`\operatorname{GL}_n` are conjugate to the diagonal torus.* A maximal
+torus of $`\operatorname{GL}_n` over {lean}`k` which is split over {lean}`k` is the conjugate of the
+diagonal torus by a rational point. -/
 theorem exists_eq_conjugate_diagonalTorusDefiningIdeal_of_isMaximalTorus
     {I : HopfIdeal k (coordinateHopfAlgebra k n)}
     (hI : HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k n) I)
@@ -207,8 +216,8 @@ theorem exists_eq_conjugate_diagonalTorusDefiningIdeal_of_isMaximalTorus
     (diagonalTorusDefiningIdeal k n) (isMaximalTorus_diagonalTorusDefiningIdeal k n)
     (exists_conjugate_diagonalTorusDefiningIdeal_le I) hI hsplit
 
-/-- **Any two split maximal tori of `GLₙ` over a field are conjugate** by a rational point
-of `GLₙ`. -/
+/-- *Any two split maximal tori of $`\operatorname{GL}_n` over a field are conjugate* by a rational
+point of $`\operatorname{GL}_n`. -/
 theorem exists_conjugate_eq_of_isMaximalTorus_of_split
     {I J : HopfIdeal k (coordinateHopfAlgebra k n)}
     (hI : HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k n) I)
@@ -225,9 +234,9 @@ theorem exists_conjugate_eq_of_isMaximalTorus_of_split
     (exists_conjugate_diagonalTorusDefiningIdeal_le I)
     (exists_conjugate_diagonalTorusDefiningIdeal_le J) hI hJ hsplitI hsplitJ
 
-/-- **Maximal tori of `GLₙ` over an algebraically closed field are exactly the conjugates of the
-diagonal torus.** The equality is an equality of defining Hopf ideals, hence of closed subgroup
-schemes, rather than only of their rational points. -/
+/-- *Maximal tori of $`\operatorname{GL}_n` over an algebraically closed field are exactly the
+conjugates of the diagonal torus.* The equality is an equality of defining Hopf ideals, hence of
+closed subgroup schemes, rather than only of their rational points. -/
 theorem isMaximalTorus_iff_exists_eq_conjugate_diagonalTorusDefiningIdeal [IsAlgClosed k]
     (I : HopfIdeal k (coordinateHopfAlgebra k n)) :
     HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k n) I ↔
@@ -237,8 +246,8 @@ theorem isMaximalTorus_iff_exists_eq_conjugate_diagonalTorusDefiningIdeal [IsAlg
     (diagonalTorusDefiningIdeal k n) (isMaximalTorus_diagonalTorusDefiningIdeal k n)
     I (exists_conjugate_diagonalTorusDefiningIdeal_le I)
 
-/-- **Any two maximal tori of `GLₙ` over an algebraically closed field are conjugate** by a
-rational point of `GLₙ`. -/
+/-- *Any two maximal tori of $`\operatorname{GL}_n` over an algebraically closed field are
+conjugate* by a rational point of $`\operatorname{GL}_n`. -/
 theorem exists_conjugate_eq_of_isMaximalTorus [IsAlgClosed k]
     {I J : HopfIdeal k (coordinateHopfAlgebra k n)}
     (hI : HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k n) I)

@@ -13,14 +13,17 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebr
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Determinant
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 import TauCeti.Algebra.HopfAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the general linear coordinate Hopf algebra
 
-For a morphism of commutative rings `R → K`, this file identifies scalar extension of the
-coordinate ring of `GLₙ` with the coordinate ring constructed directly over `K`:
+For a morphism of commutative rings $`R \to K`, this file identifies scalar extension of the
+coordinate ring of $`\operatorname{GL}_n` with the coordinate ring constructed directly over $`K`:
 
-```text
+```
 K ⊗[R] R[Xᵢⱼ, det(X)⁻¹] ≃ K[Xᵢⱼ, det(X)⁻¹].
 ```
 
@@ -35,38 +38,40 @@ Chevalley--Demazure construction.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.coordinateRingBaseChangeAlgEquiv`: the coordinate-ring equivalence.
-* `TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeBialgEquiv`: the bialgebra equivalence.
-* `TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeIso`: its bundled
+* {forward}`TauCeti.GeneralLinear.coordinateRingBaseChangeAlgEquiv`: the coordinate-ring
+  equivalence.
+* {forward}`TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeBialgEquiv`: the bialgebra
+  equivalence.
+* {forward}`TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeIso`: its bundled
   commutative-Hopf-algebra form, when the extension ring's universe contains the base ring's.
-* `TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeIso_hom_determinantGroupLike`: scalar
-  extension carries the generic determinant to the generic determinant.
-* `TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeIso_hom_one_tmul_genericMatrix`: scalar
-  extension carries each generic matrix entry to the corresponding entry.
-* `TauCeti.GeneralLinear.finiteTypeCoordinateHopfAlgebraBaseChangeIso`: the corresponding
+* {forward}`TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeIso_hom_determinantGroupLike`:
+  scalar extension carries the generic determinant to the generic determinant.
+* {forward}`TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeIso_hom_one_tmul_genericMatrix`:
+  scalar extension carries each generic matrix entry to the corresponding entry.
+* {forward}`TauCeti.GeneralLinear.finiteTypeCoordinateHopfAlgebraBaseChangeIso`: the corresponding
   isomorphism of finite-type commutative Hopf algebras.
-* `TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeMap_X`: the value on a generic matrix
-  entry after transporting the base change of any coordinate morphism.
-* `TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeIso_inv_comp_baseChangeMap_tower`:
-  transporting base change along a tower `R → A → B` in two steps agrees with transporting it in
-  one step.
-* `TauCeti.GeneralLinear.pointToGeneralLinear_baseChangeMap`: scalar extension of a coordinate
-  morphism preserves the matrix read from a point.
-* `TauCeti.GeneralLinear.pointToGeneralLinear_pointsBaseChange`: base change of a base-valued
-  point maps its matrix along `R → K`.
-* `TauCeti.GeneralLinear.generalLinearToPoint_coordinateHopfAlgebraBaseChangeIso_hom_one_tmul`:
-  evaluating the scalar extension of a coordinate function at an invertible matrix is evaluating
-  the function.
+* {forward}`TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeMap_X`: the value on a generic
+  matrix entry after transporting the base change of any coordinate morphism.
+* {forward}`TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeIso_inv_comp_baseChangeMap_tower`:
+  transporting base change along a tower $`R \to A \to B` in two steps agrees with transporting it
+  in one step.
+* {forward}`TauCeti.GeneralLinear.pointToGeneralLinear_baseChangeMap`: scalar extension of a
+  coordinate morphism preserves the matrix read from a point.
+* {forward}`TauCeti.GeneralLinear.pointToGeneralLinear_pointsBaseChange`: base change of a
+  base-valued point maps its matrix along $`R \to K`.
+* {forward}`TauCeti.GeneralLinear.generalLinearToPoint_coordinateHopfAlgebraBaseChangeIso_hom_one_tmul`:
+  evaluating the scalar extension of a coordinate function at an invertible matrix is evaluating the
+  function.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter IV, §1.8.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter IV, §1.8.
 * The Stacks Project, Tags [01JO](https://stacks.math.columbia.edu/tag/01JO) and
   [022W](https://stacks.math.columbia.edu/tag/022W).
 * The underlying formal equivalences are Mathlib's
-  `IsLocalization.Away.tensorProductEquivTMulRight` and
-  `MvPolynomial.algebraTensorAlgEquiv`; the bundled base-changed Hopf structure is
-  Tau Ceti's `CommHopfAlgCat.baseChange`.
+  {name}`IsLocalization.Away.tensorProductEquivTMulRight` and
+  {name}`MvPolynomial.algebraTensorAlgEquiv`; the bundled base-changed Hopf structure is
+  Tau Ceti's {name (full := TauCeti.CommHopfAlgCat.baseChange)}`CommHopfAlgCat.baseChange`.
 -/
 
 public section
@@ -81,7 +86,7 @@ universe u v w
 variable (R : Type u) (K : Type v) [CommRing R] [CommRing K] [Algebra R K]
 variable (n : ℕ)
 
-/-- The determinant of the generic `n × n` matrix over a commutative ring. -/
+/-- The determinant of the generic $`n \times n` matrix over a commutative ring. -/
 private noncomputable abbrev genericDeterminant (S : Type*) [CommRing S] :=
   Matrix.det (Matrix.mvPolynomialX (Fin n) (Fin n) S)
 
@@ -163,8 +168,8 @@ private theorem bundledCoordinateBaseChangeAlgEquiv_tmul
           (s ⊗ₜ[R] (coordinateHopfAlgebraAlgEquiv R n).symm x)) :=
   by simp [bundledCoordinateBaseChangeAlgEquiv]
 
-/-- Two `K`-algebra maps out of the base-changed coordinate Hopf algebra of `GLₙ` are equal if
-they agree on the pure tensors of localized generic entries. -/
+/-- Two {lean}`K`-algebra maps out of the base-changed coordinate Hopf algebra of
+$`\operatorname{GL}_n` are equal if they agree on the pure tensors of localized generic entries. -/
 theorem coordinateHopfAlgebra_baseChange_algHom_ext
     {C : Type*} [Semiring C] [Algebra K C]
     {f g : K ⊗[R] coordinateHopfAlgebra R n →ₐ[K] C}
@@ -209,7 +214,7 @@ private theorem bundledCoordinateBaseChangeAlgEquiv_map_comp_comul :
   rw [TensorProduct.tmul_sum, map_sum]
   simp
 
-/-- **The coordinate Hopf algebra of `GLₙ` commutes with base change.** -/
+/-- *The coordinate Hopf algebra of $`\operatorname{GL}_n` commutes with base change.* -/
 noncomputable def coordinateHopfAlgebraBaseChangeBialgEquiv :
     CommHopfAlgCat.baseChange (K := K) (coordinateHopfAlgebra R n) ≃ₐc[K]
       coordinateHopfAlgebra K n :=
@@ -309,9 +314,10 @@ theorem coordinateHopfAlgebraBaseChangeBialgEquiv_one_tmul_localizedGenericMatri
       rw [coordinateHopfAlgebraBaseChangeBialgEquiv_one_tmul_X]
 
 /-- Base change of the bundled general-linear coordinate Hopf algebra is canonically the
-general-linear coordinate Hopf algebra over the new base. The extension ring's carrier universe
-must contain the base ring's carrier universe; in particular, this covers `ℤ → K` for `K` in any
-universe. The unbundled algebra and bialgebra equivalences have no such restriction. -/
+general-linear coordinate Hopf algebra over the new base. The extension ring's carrier universe must
+contain the base ring's carrier universe; in particular, this covers $`\mathbb{Z} \to K` for
+{lean}`K` in any universe. The unbundled algebra and bialgebra equivalences have no such
+restriction. -/
 noncomputable def coordinateHopfAlgebraBaseChangeIso
     (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K] (n : ℕ) :
     CommHopfAlgCat.baseChange (K := K) (coordinateHopfAlgebra R n) ≅
@@ -394,8 +400,8 @@ theorem coordinateHopfAlgebraBaseChangeIso_hom_genericMatrix
 
 /-- The general-linear base-change isomorphism sends the scalar extension of each entry of the
 bundled generic matrix to the corresponding entry over the new base. Unlike
-`coordinateHopfAlgebraBaseChangeIso_hom_genericMatrix`, the statement needs no `R`-algebra
-structure on the coordinate algebra over `K`. -/
+{name}`coordinateHopfAlgebraBaseChangeIso_hom_genericMatrix`, the statement needs no
+{lean}`R`-algebra structure on the coordinate algebra over {lean}`K`. -/
 theorem coordinateHopfAlgebraBaseChangeIso_hom_one_tmul_genericMatrix
     (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K]
     (n : ℕ) (i j : Fin n) :
@@ -443,9 +449,10 @@ theorem coordinateHopfAlgebraBaseChangeIso_inv_X
   simpa only [one_smul] using h
 
 /-- The inverse base-change isomorphism sends a generic matrix entry to the corresponding scalar
-pure tensor, stated for the underlying bialgebra morphism `.inv.hom`. This is the form produced by
-`BialgHom.coe_toAlgHom`, which `rw` cannot match against `coordinateHopfAlgebraBaseChangeIso_inv_X`
-(stated for the categorical coercion). -/
+pure tensor, stated for the underlying bialgebra morphism
+{lean}`(coordinateHopfAlgebraBaseChangeIso R K n).inv.hom`. This is the form produced by
+{name}`BialgHom.coe_toAlgHom`, which {tactic}`rw` cannot match against
+{name}`coordinateHopfAlgebraBaseChangeIso_inv_X` (stated for the categorical coercion). -/
 @[simp]
 theorem coordinateHopfAlgebraBaseChangeIso_inv_hom_X
     (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K]
@@ -476,14 +483,16 @@ theorem coordinateHopfAlgebraBaseChangeMap_X
     Function.comp_apply, BialgHom.coe_comp, Function.comp_apply,
     coordinateHopfAlgebraBaseChangeIso_inv_X, CommHopfAlgCat.baseChangeMap_apply_tmul]
 
-/-- **Transported base change composes in stages.** Let `f : O(GLₙ/R) ⟶ H` be a coordinate
-morphism, and let `dA`, `dB` and `c` be morphisms out of the scalar extensions of `H` to `A` and
-`B`, and of the target `HA` of `dA` to `B`. If `c ∘ (B ⊗ dA)` and `dB` agree on the elements
-`1 ⊗ y` coming from `H`, then transporting `f` to `GLₙ` over `A` and then over `B` agrees with
-transporting it to `GLₙ` over `B` in one step.
+/-- *Transported base change composes in stages.* Let
+$`f : O(\operatorname{GL}_n/R) \longrightarrow H` be a coordinate morphism, and let {lean}`dA`,
+{lean}`dB` and {lean}`c` be morphisms out of the scalar extensions of {lean}`H` to {lean}`A` and
+{lean}`B`, and of the target {lean}`HA` of {lean}`dA` to {lean}`B`. If
+$`c \circ (B \otimes \mathit{dA})` and {lean}`dB` agree on the elements $`1 \otimes y` coming from
+{lean}`H`, then transporting {lean}`f` to $`\operatorname{GL}_n` over {lean}`A` and then over
+{lean}`B` agrees with transporting it to $`\operatorname{GL}_n` over {lean}`B` in one step.
 
-This is how a coordinate morphism defined over every ring by base change from `R`, such as a
-root subgroup of an explicit Chevalley carrier, is compared across a ring extension `A → B`. -/
+This is how a coordinate morphism defined over every ring by base change from {lean}`R`, such as a
+root subgroup of an explicit Chevalley carrier, is compared across a ring extension $`A \to B`. -/
 theorem coordinateHopfAlgebraBaseChangeIso_inv_comp_baseChangeMap_tower
     (R : Type u) (A : Type max u v) (B : Type max u v w) [CommRing R] [CommRing A]
     [CommRing B] [Algebra R A] [Algebra A B] [Algebra R B] (n : ℕ)
@@ -513,8 +522,8 @@ theorem coordinateHopfAlgebraBaseChangeIso_inv_comp_baseChangeMap_tower
   simp only [_root_.CommHopfAlgCat.hom_comp, BialgHom.coe_comp, Function.comp_apply]
   rw [coordinateHopfAlgebraBaseChangeIso_inv_X, CommHopfAlgCat.baseChangeMap_apply_tmul, hc]
 
-/-- Transporting a scalar-extended coordinate morphism to `O(GLₙ/K)` and reading its matrix
-agrees with reading the matrix of the original morphism on the restricted point. -/
+/-- Transporting a scalar-extended coordinate morphism to $`O(\operatorname{GL}_n/K)` and reading
+its matrix agrees with reading the matrix of the original morphism on the restricted point. -/
 theorem pointToGeneralLinear_baseChangeMap
     (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K]
     (n : ℕ) (H : CommHopfAlgCat.{u} R)
@@ -536,9 +545,10 @@ theorem pointToGeneralLinear_baseChangeMap
     AlgHom.baseChangePointsMulEquiv_symm_apply, _root_.CommHopfAlgCat.hom_comp]
   rw [coordinateHopfAlgebraBaseChangeIso_inv_X, CommHopfAlgCat.baseChangeMap_apply_tmul]
 
-/-- **Base change of a base-valued point maps its matrix along `R → K`.** Reading the base change
-`AlgHom.pointsBaseChange K f` of an `R`-point `f` of `O(GLₙ/R)` as a matrix through
-`K ⊗[R] O(GLₙ/R) ≅ O(GLₙ/K)` gives the matrix of `f` with entries mapped along `R → K`. -/
+/-- *Base change of a base-valued point maps its matrix along $`R \to K`.* Reading the base change
+{lean}`AlgHom.pointsBaseChange K f` of an {lean}`R`-point {lean}`f` of $`O(\operatorname{GL}_n/R)`
+as a matrix through $`K \otimes_{R} O(\operatorname{GL}_n/R) \cong O(\operatorname{GL}_n/K)` gives
+the matrix of {lean}`f` with entries mapped along $`R \to K`. -/
 theorem pointToGeneralLinear_pointsBaseChange
     (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K]
     (n : ℕ) (f : WithConv (coordinateHopfAlgebra R n →ₐ[R] R)) :
@@ -551,8 +561,9 @@ theorem pointToGeneralLinear_pointsBaseChange
     BialgHom.coe_toAlgHom]
   rw [coordinateHopfAlgebraBaseChangeIso_inv_hom_X, AlgHom.pointsBaseChange_apply_tmul, one_mul]
 
-/-- Evaluating the scalar extension `1 ⊗ x` of a coordinate function of `GLₙ/R`, read in
-`O(GLₙ/K)`, at an invertible matrix is evaluating `x` at that matrix. -/
+/-- Evaluating the scalar extension $`1 \otimes x` of a coordinate function of
+$`\operatorname{GL}_n/R`, read in $`O(\operatorname{GL}_n/K)`, at an invertible matrix is evaluating
+{lean}`x` at that matrix. -/
 theorem generalLinearToPoint_coordinateHopfAlgebraBaseChangeIso_hom_one_tmul
     {R : Type u} {K : Type max u v} [CommRing R] [CommRing K] [Algebra R K] (n : ℕ)
     {A : Type w} [CommRing A] [Algebra K A] [Algebra R A] [IsScalarTower R K A]
@@ -574,8 +585,8 @@ theorem generalLinearToPoint_coordinateHopfAlgebraBaseChangeIso_hom_one_tmul
   exact DFunLike.congr_fun h x
 
 /-- The canonical isomorphism
-`baseChange K (finiteTypeCoordinateHopfAlgebra R n) ≅ finiteTypeCoordinateHopfAlgebra K n`
-induced by `coordinateHopfAlgebraBaseChangeIso`. -/
+$`\operatorname{baseChange}(K, \operatorname{finiteTypeCoordinateHopfAlgebra}(R, n)) \cong \operatorname{finiteTypeCoordinateHopfAlgebra}(K, n)`
+induced by {name}`coordinateHopfAlgebraBaseChangeIso`. -/
 noncomputable def finiteTypeCoordinateHopfAlgebraBaseChangeIso
     (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K] (n : Nat) :
     FiniteTypeCommHopfAlgCat.baseChange (K := K) (finiteTypeCoordinateHopfAlgebra R n) ≅

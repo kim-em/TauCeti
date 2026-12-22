@@ -12,30 +12,33 @@ public import TauCeti.RepresentationTheory.OfGL
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.PointMaps
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Basic
 
+set_option doc.verso true
+
 /-!
 # The semisimplification is the only semisimple limit
 
-Let `λ` be a cocharacter of `GL_n`. This file proves that a point of the dynamic parabolic `P(λ)`
-and its limit `lim_{t → 0} λ(t) * g * λ(t)⁻¹` have the same characteristic polynomial, over an
-arbitrary commutative ring.
+Let $`\lambda` be a cocharacter of $`\mathrm{GL}_n`. This file proves that a point $`g` of the
+dynamic parabolic $`P(\lambda)` and its limit $`\lim_{t \to 0} \lambda(t)\, g\, \lambda(t)^{-1}`
+have the same characteristic polynomial, over an arbitrary commutative ring.
 
-Let `k` be a field and let `ρ : G → GL_n(k)` be a homomorphism whose image is in `P(λ)`. By the
-Brauer–Nesbitt theorem, `ρ` and its limit along `λ` have equivalent semisimplifications. So two
-semisimple limits of `ρ`, along two cocharacters, are conjugate by a rational point of `GL_n`.
+Let $`k` be a field and let $`\rho : G \to \mathrm{GL}_n(k)` be a homomorphism whose image is in
+$`P(\lambda)`. By the Brauer–Nesbitt theorem, $`\rho` and its limit along $`\lambda` have equivalent
+semisimplifications. So two semisimple limits of $`\rho`, along two cocharacters, are conjugate by a
+rational point of $`\mathrm{GL}_n`.
 
 ## Main results
 
-* `BialgHom.charpoly_limit`: the limit keeps the characteristic polynomial.
-* `TauCeti.GeneralLinear.nonempty_equiv_semisimplification_of_limit`: a representation and its limit
-  have equivalent semisimplifications.
-* `TauCeti.GeneralLinear.exists_conj_eq_of_limit`: two semisimple limits are conjugate.
+* {forward}`BialgHom.charpoly_limit`: the limit keeps the characteristic polynomial.
+* {forward}`TauCeti.GeneralLinear.nonempty_equiv_semisimplification_of_limit`: a representation and
+  its limit have equivalent semisimplifications.
+* {forward}`TauCeti.GeneralLinear.exists_conj_eq_of_limit`: two semisimple limits are conjugate.
 
 ## References
 
-* J.-P. Serre, *Complète réductibilité*, Séminaire Bourbaki 932 (2003-2004), §3.2.
-* [G. Böckle, M. Harris, C. Khare, J. Thorne, *$\widehat{G}$-local systems on smooth projective
-  curves are potentially automorphic*, §3.1](https://arxiv.org/abs/1609.03491)
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* J.-P. Serre, _Complète réductibilité_, Séminaire Bourbaki 932 (2003-2004), §3.2.
+* [G. Böckle, M. Harris, C. Khare, J. Thorne, _$`\widehat{G}`-local systems on smooth projective
+  curves are potentially automorphic_, §3.1](https://arxiv.org/abs/1609.03491)
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   §VIII.3.1](https://arxiv.org/abs/2102.13459)
 -/
 
@@ -51,7 +54,7 @@ section Charpoly
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A] {n : ℕ}
 
-/-- **The limit keeps the characteristic polynomial.** -/
+/-- *The limit keeps the characteristic polynomial.* -/
 @[simp↓]
 theorem _root_.BialgHom.charpoly_limit (l : coordinateHopfAlgebra R n →ₐc[R] LaurentPolynomial R)
     (g : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) (hg : g ∈ parabolic A l) :
@@ -94,9 +97,9 @@ theorem nonempty_equiv_semisimplification_of_limit {ρ σ : G →* GL (Fin n) k}
   rw [h, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply] at h1
   simp only [Representation.ofGL_apply, Matrix.toLin'_apply', Matrix.charpoly_mulVecLin, h1]
 
-/-- **The semisimple limit is unique up to conjugation.** If the limits `σ` and `σ'` of `ρ` along
-two cocharacters are semisimple representations, then a point of `GL_n(k)` conjugates `σ` to
-`σ'`. -/
+/-- *The semisimple limit is unique up to conjugation.* If the limits {lean}`σ` and {lean}`σ'` of
+{lean}`ρ` along two cocharacters are semisimple representations, then a point of
+$`\operatorname{GL}_n(k)` conjugates {lean}`σ` to {lean}`σ'`. -/
 theorem exists_conj_eq_of_limit {ρ σ σ' : G →* GL (Fin n) k}
     {l l' : coordinateHopfAlgebra k n →ₐc[k] LaurentPolynomial k}
     (hl : ∀ g, (pointsMulEquiv n).symm (ρ g) ∈ parabolic k l)

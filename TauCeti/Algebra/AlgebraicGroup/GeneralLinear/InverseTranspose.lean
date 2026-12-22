@@ -9,40 +9,45 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Orthogonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse transpose on the general linear group scheme
 
-Inverse transpose `g ↦ (g⁻¹)ᵀ` is an automorphism of `GL_n(A)` for every commutative algebra `A`
-over the base ring `R`, natural in `A`. It is therefore an automorphism of the affine group scheme
-`GLₙ` over `R`, and so an automorphism of the coordinate Hopf algebra `O(GLₙ/R)`. This file names
-that coordinate automorphism, records what it does on algebra-valued points, and shows that it is
-an involution whose fixed points are the orthogonal group.
+Inverse transpose $`g \mapsto (g^{-1})^T` is an automorphism of $`\operatorname{GL}_n(A)` for every
+commutative algebra $`A` over the base ring $`R`, natural in $`A`. It is therefore an automorphism
+of the affine group scheme $`\operatorname{GL}_n` over $`R`, and so an automorphism of the
+coordinate Hopf algebra $`O(\operatorname{GL}_n/R)`. This file names that coordinate automorphism,
+records what it does on algebra-valued points, and shows that it is an involution whose fixed points
+are the orthogonal group.
 
-Over `ℝ`, this is the standard Cartan involution of `GLₙ`: its real fixed points form the
-orthogonal group, and its twisted real form is the unitary group.
+Over $`\mathbb{R}`, this is the standard Cartan involution of $`\operatorname{GL}_n`: its real fixed
+points form the orthogonal group, and its twisted real form is the unitary group.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.inverseTransposeCoordinateIso`: the coordinate Hopf-algebra automorphism
-  of `GLₙ` induced by inverse transpose.
+* {forward}`TauCeti.GeneralLinear.inverseTransposeCoordinateIso`: the coordinate Hopf-algebra
+  automorphism of $`\operatorname{GL}_n` induced by inverse transpose.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.pointsMulEquiv_toConv_comp_inverseTransposeCoordinateIso`: precomposing a
-  point with it applies inverse transpose to the corresponding invertible matrix.
-* `TauCeti.GeneralLinear.inverseTransposeCoordinateIso_hom_comp_self`: it is an involution.
-* `TauCeti.GeneralLinear.toConv_comp_inverseTransposeCoordinateIso_eq_self_iff`: its fixed
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_toConv_comp_inverseTransposeCoordinateIso`:
+  precomposing a point with it applies inverse transpose to the corresponding invertible matrix.
+* {forward}`TauCeti.GeneralLinear.inverseTransposeCoordinateIso_hom_comp_self`: it is an involution.
+* {forward}`TauCeti.GeneralLinear.toConv_comp_inverseTransposeCoordinateIso_eq_self_iff`: its fixed
   points are the orthogonal matrices.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, notes, version of 16 September 2017, §1,
+* J. S. Milne, _Introduction to Shimura varieties_, notes, version of 16 September 2017, §1,
   Example 1.17(b), p. 15.
 
 The passage from a natural automorphism of the functor of points to a coordinate automorphism
 follows `TauCeti.GeneralLinear.typeAGraphCoordinateIso` and
-`TauCeti.HopfAlgebra.innerConjugationPointNatIso`, through `TauCeti.CommHopfAlgCat.homOfPointsMap`.
+`TauCeti.HopfAlgebra.innerConjugationPointNatIso`, through
+{name}`TauCeti.CommHopfAlgCat.homOfPointsMap`.
 -/
 
 public section
@@ -55,7 +60,7 @@ universe u v
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- Inverse transpose on the points of `GLₙ` with values in a fixed algebra. -/
+/-- Inverse transpose on the points of $`\operatorname{GL}_n` with values in a fixed algebra. -/
 private noncomputable def inverseTransposePointsMulEquiv (A : CommAlgCat.{u} R) :
     HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) A ≃*
       HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) A :=
@@ -69,7 +74,7 @@ private theorem pointsMulEquiv_inverseTransposePointsMulEquiv (A : CommAlgCat.{u
   rw [inverseTransposePointsMulEquiv, MulEquiv.trans_apply, MulEquiv.trans_apply]
   exact (pointsMulEquiv (R := R) (A := A) n).apply_symm_apply _
 
-/-- Inverse transpose on the points of `GLₙ` is an involution. -/
+/-- Inverse transpose on the points of $`\operatorname{GL}_n` is an involution. -/
 private theorem inverseTransposePointsMulEquiv_apply_apply (A : CommAlgCat.{u} R)
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) A) :
     inverseTransposePointsMulEquiv R n A (inverseTransposePointsMulEquiv R n A f) = f := by
@@ -77,7 +82,7 @@ private theorem inverseTransposePointsMulEquiv_apply_apply (A : CommAlgCat.{u} R
   rw [pointsMulEquiv_inverseTransposePointsMulEquiv, pointsMulEquiv_inverseTransposePointsMulEquiv,
     Matrix.GeneralLinearGroup.inverseTranspose_inverseTranspose]
 
-/-- Inverse transpose, naturally on the functor of points of `GLₙ`. -/
+/-- Inverse transpose, naturally on the functor of points of $`\operatorname{GL}_n`. -/
 private noncomputable def inverseTransposePointsNatIso :
     HopfAlgebra.pointsFunctor.{u, u, u} (R := R) (H := coordinateHopfAlgebra R n) ≅
       HopfAlgebra.pointsFunctor (R := R) (H := coordinateHopfAlgebra R n) :=
@@ -99,15 +104,17 @@ private noncomputable def inverseTransposePointsNatIso :
       pointsMulEquiv_inverseTransposePointsMulEquiv, pointsMulEquiv_mapValue]
     exact (Matrix.GeneralLinearGroup.map_inverseTranspose (φ.hom : A →+* B) _).symm
 
-/-- The component of `inverseTransposePointsNatIso` at `A` is `inverseTransposePointsMulEquiv`. -/
+/-- The component of {name}`inverseTransposePointsNatIso` at {lean}`A` is
+{name}`inverseTransposePointsMulEquiv`. -/
 @[simp]
 private theorem inverseTransposePointsNatIso_hom_app_apply (A : CommAlgCat.{u} R)
     (x : (HopfAlgebra.pointsFunctor (R := R) (H := coordinateHopfAlgebra R n)).obj A) :
     (inverseTransposePointsNatIso R n).hom.app A x = inverseTransposePointsMulEquiv R n A x :=
   rfl
 
-/-- **Inverse transpose on `GLₙ`, in coordinates.** The coordinate Hopf-algebra automorphism of
-`GLₙ` over `R` corresponding to the group-scheme automorphism `g ↦ (g⁻¹)ᵀ`. -/
+/-- *Inverse transpose on $`\operatorname{GL}_n`, in coordinates.* The coordinate Hopf-algebra
+automorphism of $`\operatorname{GL}_n` over {lean}`R` corresponding to the group-scheme automorphism
+$`g \mapsto (g^{-1})^T`. -/
 noncomputable def inverseTransposeCoordinateIso :
     coordinateHopfAlgebra R n ≅ coordinateHopfAlgebra R n where
   hom := CommHopfAlgCat.homOfPointsMap (inverseTransposePointsNatIso R n).hom
@@ -132,8 +139,8 @@ private theorem pointsMulEquiv_toConv_comp_inverseTransposeCoordinateIso_of_univ
     inverseTransposePointsNatIso_hom_app_apply R n (CommAlgCat.of R A) f]
   exact pointsMulEquiv_inverseTransposePointsMulEquiv R n (CommAlgCat.of R A) f
 
-/-- **Precomposing a point of `GLₙ` with the inverse-transpose coordinate automorphism applies
-inverse transpose to its matrix**, over a value algebra in any universe. -/
+/-- *Precomposing a point of $`\operatorname{GL}_n` with the inverse-transpose coordinate
+automorphism applies inverse transpose to its matrix*, over a value algebra in any universe. -/
 theorem pointsMulEquiv_toConv_comp_inverseTransposeCoordinateIso (A : Type v)
     [CommRing A] [Algebra R A] (f : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) :
     pointsMulEquiv n
@@ -155,7 +162,7 @@ theorem pointsMulEquiv_toConv_comp_inverseTransposeCoordinateIso (A : Type v)
   exact Matrix.GeneralLinearGroup.map_inverseTranspose (n := Fin n)
     (f.ofConv : coordinateHopfAlgebra R n →+* A) _
 
-/-- Inverse transpose on the functor of points of `GLₙ` is an involution. -/
+/-- Inverse transpose on the functor of points of $`\operatorname{GL}_n` is an involution. -/
 private theorem inverseTransposePointsNatIso_hom_comp_self :
     (inverseTransposePointsNatIso R n).hom ≫ (inverseTransposePointsNatIso R n).hom = 𝟙 _ := by
   apply NatTrans.ext
@@ -166,7 +173,7 @@ private theorem inverseTransposePointsNatIso_hom_comp_self :
     inverseTransposePointsNatIso_hom_app_apply, inverseTransposePointsNatIso_hom_app_apply]
   exact inverseTransposePointsMulEquiv_apply_apply R n A x
 
-/-- **Inverse transpose is an involution of `GLₙ`**, in coordinates. -/
+/-- *Inverse transpose is an involution of $`\operatorname{GL}_n`*, in coordinates. -/
 @[reassoc (attr := simp)]
 theorem inverseTransposeCoordinateIso_hom_comp_self :
     (inverseTransposeCoordinateIso R n).hom ≫ (inverseTransposeCoordinateIso R n).hom =
@@ -174,8 +181,8 @@ theorem inverseTransposeCoordinateIso_hom_comp_self :
   rw [inverseTransposeCoordinateIso, ← CommHopfAlgCat.homOfPointsMap_comp,
     inverseTransposePointsNatIso_hom_comp_self, CommHopfAlgCat.homOfPointsMap_id]
 
-/-- Inverse transpose is an involution of `GLₙ`, pointwise on coordinate functions: applying the
-inverse-transpose coordinate automorphism twice returns the original function. -/
+/-- Inverse transpose is an involution of $`\operatorname{GL}_n`, pointwise on coordinate functions:
+applying the inverse-transpose coordinate automorphism twice returns the original function. -/
 @[simp]
 theorem inverseTransposeCoordinateIso_hom_hom_apply_apply (x : coordinateHopfAlgebra R n) :
     (inverseTransposeCoordinateIso R n).hom.hom ((inverseTransposeCoordinateIso R n).hom.hom x) =
@@ -190,9 +197,9 @@ theorem inverseTransposeCoordinateIso_symm :
     rw [Iso.symm_hom, ← cancel_epi (inverseTransposeCoordinateIso R n).hom, Iso.hom_inv_id,
       inverseTransposeCoordinateIso_hom_comp_self]
 
-/-- **The fixed points of inverse transpose are the orthogonal matrices.** A point of `GLₙ` is
-fixed by the inverse-transpose coordinate automorphism exactly when its matrix is orthogonal; over
-`ℝ` these are the real points of `O(n)`. -/
+/-- *The fixed points of inverse transpose are the orthogonal matrices.* A point of
+$`\operatorname{GL}_n` is fixed by the inverse-transpose coordinate automorphism exactly when its
+matrix is orthogonal; over $`\mathbb{R}` these are the real points of $`O(n)`. -/
 theorem toConv_comp_inverseTransposeCoordinateIso_eq_self_iff (A : Type v)
     [CommRing A] [Algebra R A] (f : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) :
     toConv (f.ofConv.comp ((inverseTransposeCoordinateIso R n).hom.hom :

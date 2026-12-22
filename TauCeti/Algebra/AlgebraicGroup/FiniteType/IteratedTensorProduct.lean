@@ -8,19 +8,26 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.Product
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.IteratedTensorProduct
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite tensor coproducts of finite-type commutative Hopf algebras
 
 Finite generation is preserved by finite tensor products over any commutative ring.
 The full subcategory therefore inherits the coproduct, coordinate inclusions, and point formulas
-from `CommHopfAlgCat.iteratedTensorProduct`.
+from {name}`CommHopfAlgCat.iteratedTensorProduct`.
 
-For a finite family of affine groups of finite type, `iteratedTensorProduct` is the coordinate Hopf
-algebra of their product. A morphism from this algebra is uniquely determined by its restrictions
-to the factors. Over every coefficient algebra, product points are tuples of factor points.
-Restriction along `includeFactor` reads the corresponding coordinate in either direction of
-`iteratedTensorProductPointsMulEquiv`. The empty family represents the trivial group.
+For a finite family of affine groups of finite type,
+{forward (full := TauCeti.FiniteTypeCommHopfAlgCat.iteratedTensorProduct)}`iteratedTensorProduct` is
+the coordinate Hopf algebra of their product. A morphism from this algebra is uniquely determined by
+its restrictions to the factors. Over every coefficient algebra, product points are tuples of factor
+points. Restriction along
+{forward (full := TauCeti.FiniteTypeCommHopfAlgCat.includeFactor)}`includeFactor` reads the
+corresponding coordinate in either direction of
+{forward (full := TauCeti.FiniteTypeCommHopfAlgCat.iteratedTensorProductPointsMulEquiv)}`iteratedTensorProductPointsMulEquiv`.
+The empty family represents the trivial group.
 -/
 
 public section
@@ -99,7 +106,7 @@ noncomputable def iteratedTensorProductDesc (H : ι → FiniteTypeCommHopfAlgCat
     (fun i => congrArg InducedCategory.Hom.hom (h i))
 
 /-- For any finite family, the maps from its factors form a coproduct cocone.
-For an empty family this exhibits the group algebra of `PUnit` as an initial object. -/
+For an empty family this exhibits the group algebra of {name}`PUnit` as an initial object. -/
 noncomputable def iteratedTensorProductIsColimit
     (H : ι → FiniteTypeCommHopfAlgCat.{u, max u w} R) :
     Limits.IsColimit (Limits.Cofan.mk (iteratedTensorProduct R H) (includeFactor R H)) :=

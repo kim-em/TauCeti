@@ -10,32 +10,36 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.InverseTranspose
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Topology
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.Topology.Algebra.UnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan involution of the real general linear group
 
-Inverse transpose `θ(g) = (g⁻¹)ᵀ` is a Cartan involution of `GLₙ` over `ℝ`. A complex point `g`
-satisfies `g = θ(conj g)` exactly when `g⁻¹ = (conj g)ᵀ`, that is when `g` is unitary, so the
-twisted real form of `θ` is the compact unitary group `U(n)`. Its real fixed points are the
-orthogonal group `O(n)`
-(`TauCeti.GeneralLinear.toConv_comp_inverseTransposeCoordinateIso_eq_self_iff`), the maximal
-compact subgroup of `GLₙ(ℝ)` that the symmetric space `GLₙ(ℝ)/O(n)` is built from.
+Inverse transpose $`\theta(g) = (g^{-1})^T` is a Cartan involution of $`\operatorname{GL}_n` over
+$`\mathbb{R}`. A complex point $`g` satisfies $`g = \theta(\operatorname{conj}(g))` exactly when
+$`g^{-1} = (\operatorname{conj}(g))^T`, that is when $`g` is unitary, so the twisted real form of
+$`\theta` is the compact unitary group $`U(n)`. Its real fixed points are the orthogonal group
+$`O(n)` ({name}`TauCeti.GeneralLinear.toConv_comp_inverseTransposeCoordinateIso_eq_self_iff`), the
+maximal compact subgroup of $`\operatorname{GL}_n(\mathbb{R})` that the symmetric space
+$`\operatorname{GL}_n(\mathbb{R})/O(n)` is built from.
 
-The identity is not a Cartan involution of `GLₙ` for `n ≠ 0`: its twisted real form is `GLₙ`
-itself, and `GLₙ(ℝ)` is not compact.
+The identity is not a Cartan involution of $`\operatorname{GL}_n` for $`n \ne 0`: its twisted real
+form is $`\operatorname{GL}_n` itself, and $`\operatorname{GL}_n(\mathbb{R})` is not compact.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.mem_twistedRealPoints_inverseTransposeCoordinateIso_iff`: the twisted
-  real points of inverse transpose are the unitary matrices.
-* `TauCeti.GeneralLinear.isCartanInvolution_inverseTransposeCoordinateIso`: inverse transpose is a
-  Cartan involution of `GLₙ` over `ℝ`.
-* `TauCeti.GeneralLinear.not_isCartanInvolution_refl`: the identity of `GLₙ` over `ℝ` is not a
-  Cartan involution when `n ≠ 0`.
+* {forward}`TauCeti.GeneralLinear.mem_twistedRealPoints_inverseTransposeCoordinateIso_iff`: the
+  twisted real points of inverse transpose are the unitary matrices.
+* {forward}`TauCeti.GeneralLinear.isCartanInvolution_inverseTransposeCoordinateIso`: inverse
+  transpose is a Cartan involution of $`\operatorname{GL}_n` over $`\mathbb{R}`.
+* {forward}`TauCeti.GeneralLinear.not_isCartanInvolution_refl`: the identity of
+  $`\operatorname{GL}_n` over $`\mathbb{R}` is not a Cartan involution when $`n \ne 0`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, notes, version of 16 September 2017, §1,
+* J. S. Milne, _Introduction to Shimura varieties_, notes, version of 16 September 2017, §1,
   Example 1.17(b), p. 15.
 -/
 
@@ -47,8 +51,9 @@ namespace TauCeti.GeneralLinear
 
 variable {n : ℕ}
 
-/-- **The twisted real points of inverse transpose are the unitary matrices.** A complex point of
-`GLₙ` satisfies `g = θ(conj g)` for inverse transpose `θ` exactly when its matrix is unitary. -/
+/-- *The twisted real points of inverse transpose are the unitary matrices.* A complex point of
+$`\operatorname{GL}_n` satisfies $`g = \theta(\operatorname{conj}(g))` for inverse transpose
+$`\theta` exactly when its matrix is unitary. -/
 theorem mem_twistedRealPoints_inverseTransposeCoordinateIso_iff
     (p : coordinateHopfAlgebra ℝ n →ₐ[ℝ] ℂ) :
     p ∈ twistedRealPoints (inverseTransposeCoordinateIso ℝ n) ↔
@@ -63,8 +68,8 @@ theorem mem_twistedRealPoints_inverseTransposeCoordinateIso_iff
   rw [mem_twistedRealPoints_iff_comp_eq, mem_unitarySubgroup_GL_iff_inverseTranspose_eq, ← hθ,
     hconj', (pointsMulEquiv n).injective.eq_iff, toConv_injective.eq_iff]
 
-/-- **Inverse transpose is a Cartan involution of `GLₙ` over `ℝ`**: its twisted real form is the
-compact unitary group `U(n)`. -/
+/-- *Inverse transpose is a Cartan involution of $`\operatorname{GL}_n` over $`\mathbb{R}`*: its
+twisted real form is the compact unitary group $`U(n)`. -/
 theorem isCartanInvolution_inverseTransposeCoordinateIso :
     IsCartanInvolution (inverseTransposeCoordinateIso ℝ n) where
   hom_comp_self := inverseTransposeCoordinateIso_hom_comp_self
@@ -84,8 +89,9 @@ theorem isCartanInvolution_inverseTransposeCoordinateIso :
     · rintro ⟨g, hg, rfl⟩
       exact ⟨((pointsMulEquiv n).symm g).ofConv, by simpa using hg, rfl⟩
 
-/-- **The identity is not a Cartan involution of `GLₙ` over `ℝ` when `n ≠ 0`**: its twisted real
-form is `GLₙ` itself, and `GLₙ(ℝ)` is not compact, since the scalar matrices `t • 1` have
+/-- *The identity is not a Cartan involution of $`\operatorname{GL}_n` over $`\mathbb{R}` when
+$`n \ne 0`*: its twisted real form is $`\operatorname{GL}_n` itself, and
+$`\operatorname{GL}_n(\mathbb{R})` is not compact, since the scalar matrices $`t \cdot 1` have
 unbounded entries. -/
 theorem not_isCartanInvolution_refl (hn : n ≠ 0) :
     ¬ IsCartanInvolution (Iso.refl (coordinateHopfAlgebra ℝ n)) := by

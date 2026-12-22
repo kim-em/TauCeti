@@ -8,16 +8,19 @@ module
 public import Mathlib.Algebra.Category.Grp.EpiMono
 public import Mathlib.CategoryTheory.Sites.EpiMono
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local surjectivity of fppf quotient projections
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, and let `I` be a normal Hopf
-ideal. The fppf quotient sheaf of `G = Spec H` by the closed normal subgroup cut out by `I` was
-constructed by sheafifying the pointwise quotient presheaf. This file proves that its canonical
-projection
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, and let $`I` be a normal Hopf
+ideal. The fppf quotient sheaf of $`G = \operatorname{Spec} H` by the closed normal subgroup cut out
+by $`I` was constructed by sheafifying the pointwise quotient presheaf. This file proves that its
+canonical projection
 
-```text
+```
 G ⟶ G / V(I)
 ```
 
@@ -33,15 +36,15 @@ characterization of epimorphisms of type-valued sheaves.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.instEpiFppfQuotientProjection`: the quotient projection is an
+* {forward}`TauCeti.CommHopfAlgCat.instEpiFppfQuotientProjection`: the quotient projection is an
   epimorphism of group objects in fppf sheaves.
-* `TauCeti.CommHopfAlgCat.isLocallySurjective_fppfQuotientProjection`: its underlying sheaf map
-  is locally surjective.
+* {forward}`TauCeti.CommHopfAlgCat.isLocallySurjective_fppfQuotientProjection`: its underlying sheaf
+  map is locally surjective.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 14.
 
 This is the local-surjectivity part of the quotient and torsor interface.
 -/

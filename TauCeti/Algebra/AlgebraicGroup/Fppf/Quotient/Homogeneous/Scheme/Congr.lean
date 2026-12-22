@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Congr
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representing schemes along an isomorphism of affine groups
 
-Let `e : H' ≅ H` be the coordinate map of an isomorphism `φ : G ≅ G'` of affine groups over a
-commutative ring `R` carrying a closed subgroup `N` of `G` onto a closed subgroup `N'` of `G'`.
-If `X` and `Y` are schemes over `Spec R` representing the fppf homogeneous quotients `G/N` and
-`G'/N'`, the isomorphism `G/N ≅ G'/N'` of `CommHopfAlgCat.fppfHomogeneousQuotientCongr` is induced
-by a unique isomorphism `X ≅ Y` over `Spec R`, because schemes are determined by their fppf
-sheaves of affine points. On `A`-valued points it sends the image of `g ∈ G(A)` in `X` to the
-image of `φ(g)` in `Y`.
+Let $`e : H' \cong H` be the coordinate map of an isomorphism $`\varphi : G \cong G'` of affine
+groups over a commutative ring $`R` carrying a closed subgroup $`N` of $`G` onto a closed subgroup
+$`N'` of $`G'`. If $`X` and $`Y` are schemes over $`\operatorname{Spec} R` representing the fppf
+homogeneous quotients $`G/N` and $`G'/N'`, the isomorphism $`G/N \cong G'/N'` of
+{name}`CommHopfAlgCat.fppfHomogeneousQuotientCongr` is induced by a unique isomorphism $`X \cong Y`
+over $`\operatorname{Spec} R`, because schemes are determined by their fppf sheaves of affine
+points. On $`A`-valued points it sends the image of $`g \in G(A)` in $`X` to the image of
+$`\varphi(g)` in $`Y`.
 
-The isomorphism need not be equivariant: it intertwines left translation by `g` on `X` with left
-translation by `φ(g)` on `Y`. It is the tool for exhibiting isomorphisms of homogeneous varieties
-that are not isomorphisms of homogeneous spaces, such as the two projective planes of `GL₃`.
+The isomorphism need not be equivariant: it intertwines left translation by $`g` on $`X` with left
+translation by $`\varphi(g)` on $`Y`. It is the tool for exhibiting isomorphisms of homogeneous
+varieties that are not isomorphisms of homogeneous spaces, such as the two projective planes of
+$`\operatorname{GL}_3`.
 
 ## Main declarations
 
-* `CommHopfAlgCat.representedQuotientCongr`: the isomorphism `X ≅ Y`.
-* `CommHopfAlgCat.comp_representedQuotientCongr_hom` and
-  `CommHopfAlgCat.comp_representedQuotientCongr_inv`: its value and that of its inverse on
+* {forward}`CommHopfAlgCat.representedQuotientCongr`: the isomorphism $`X \cong Y`.
+* {forward}`CommHopfAlgCat.comp_representedQuotientCongr_hom` and
+  {forward}`CommHopfAlgCat.comp_representedQuotientCongr_inv`: its value and that of its inverse on
   points.
-* `CommHopfAlgCat.representedQuotientTranslation_hom_comp_representedQuotientCongr_hom`: it turns
-  translation by `g` into translation by `φ(g)`.
+* {forward}`CommHopfAlgCat.representedQuotientTranslation_hom_comp_representedQuotientCongr_hom`: it
+  turns translation by $`g` into translation by $`\varphi(g)`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 5.22 (the quotient universal property).
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 5.22 (the quotient universal property).
 -/
 
 public section
@@ -56,18 +61,18 @@ variable {R : Type u} [CommRing R] {H H' : _root_.CommHopfAlgCat.{u} R}
   (eX : fppfHomogeneousQuotient H I ≅ CommAlgCat.pointsSheaf X)
   (eY : fppfHomogeneousQuotient H' I' ≅ CommAlgCat.pointsSheaf Y)
 
-/-- **Representing schemes along an isomorphism of groups.** If `X` represents `G/N`, `Y`
-represents `G'/N'`, and the coordinate isomorphism `e` carries `N` onto `N'`, this is the
-isomorphism `X ≅ Y` over `Spec R` inducing `gN ↦ φ(g)N'` on points. Through
-`CommHopfAlgCat.fppfHomogeneousQuotientCongr`, `X` also represents `G'/N'`, so this is the
-canonical isomorphism `CommHopfAlgCat.representedQuotientIso` of two schemes representing
-`G'/N'`. -/
+/-- *Representing schemes along an isomorphism of groups.* If {lean}`X` represents $`G/N`, {lean}`Y`
+represents $`G'/N'`, and the coordinate isomorphism {lean}`e` carries $`N` onto $`N'`, this is the
+isomorphism $`X \cong Y` over $`\operatorname{Spec} R` inducing $`gN \mapsto \varphi(g)N'` on
+points. Through {name}`CommHopfAlgCat.fppfHomogeneousQuotientCongr`, {lean}`X` also represents
+$`G'/N'`, so this is the canonical isomorphism {name}`CommHopfAlgCat.representedQuotientIso` of two
+schemes representing $`G'/N'`. -/
 def representedQuotientCongr : X ≅ Y :=
   representedQuotientIso H' I' ((fppfHomogeneousQuotientCongr e I I' h).symm ≪≫ eX) eY
 
-/-- **The isomorphism of representing schemes on points.** For every value algebra `A` and every
-`g ∈ G(A)`, it sends the `A`-point of `X` representing `gN` to the `A`-point of `Y` representing
-`φ(g)N'`, where `φ(g) = g ∘ e`. -/
+/-- *The isomorphism of representing schemes on points.* For every value algebra {lean}`A` and every
+$`g \in G(A)`, it sends the {lean}`A`-point of {lean}`X` representing $`gN` to the {lean}`A`-point
+of {lean}`Y` representing $`\varphi(g)N'`, where $`\varphi(g) = g \circ e`. -/
 @[reassoc (attr := simp)]
 theorem comp_representedQuotientCongr_hom (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
     (g : HopfAlgebra.points (R := R) (H := H) A.unop.unop) :
@@ -84,9 +89,10 @@ theorem comp_representedQuotientCongr_hom (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
       ((fppfHomogeneousQuotientCongr e I I' h).symm ≪≫ eX) eY]
   simp [hg]
 
-/-- **The inverse isomorphism of representing schemes on points.** For every value algebra `A`
-and every `g' ∈ G'(A)`, it sends the `A`-point of `Y` representing `g'N'` to the `A`-point of `X`
-representing `φ⁻¹(g')N`, where `φ⁻¹(g') = g' ∘ e⁻¹`. -/
+/-- *The inverse isomorphism of representing schemes on points.* For every value algebra {lean}`A`
+and every $`g' \in G'(A)`, it sends the {lean}`A`-point of {lean}`Y` representing $`g'N'` to the
+{lean}`A`-point of {lean}`X` representing $`\varphi^{-1}(g')N`, where
+$`\varphi^{-1}(g') = g' \circ e^{-1}`. -/
 @[reassoc (attr := simp)]
 theorem comp_representedQuotientCongr_inv (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
     (g : HopfAlgebra.points (R := R) (H := H') A.unop.unop) :
@@ -99,8 +105,9 @@ theorem comp_representedQuotientCongr_inv (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
       ((fppfHomogeneousQuotientCongr e I I' h).symm ≪≫ eX)]
   simp
 
-/-- **Translation along an isomorphism of groups.** The isomorphism `X ≅ Y` turns left translation
-by an `R`-point `g` of `G` on `X` into left translation by `φ(g) = g ∘ e` on `Y`. -/
+/-- *Translation along an isomorphism of groups.* The isomorphism $`X \cong Y` turns left
+translation by an {lean}`R`-point {lean}`g` of $`G` on {lean}`X` into left translation by
+$`\varphi(g) = g \circ e` on {lean}`Y`. -/
 @[reassoc]
 theorem representedQuotientTranslation_hom_comp_representedQuotientCongr_hom
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) :

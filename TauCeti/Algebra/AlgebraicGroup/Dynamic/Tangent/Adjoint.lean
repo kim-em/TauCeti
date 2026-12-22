@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Tangent.Coefficients
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Representation
 
+set_option doc.verso true
+
 /-!
 # Infinitesimal conjugation by a cocharacter
 
@@ -19,12 +21,12 @@ defining equations to the infinitesimal conjugation action, without choosing mat
 or imposing smoothness or finite projectivity on the cotangent module.
 
 The argument uses the tensor contraction formula for the differential of universal
-conjugation in `Tangent.Conjugation`.
+conjugation in {module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Conjugation`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 13.
 -/
 
 public section

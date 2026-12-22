@@ -7,38 +7,43 @@ module
 
 public import Mathlib.Algebra.Category.CommAlgCat.FiniteType
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-type commutative Hopf algebras
 
-This file packages finite-type commutative Hopf algebras over a commutative ring `R`. These are the
+This file packages finite-type commutative Hopf algebras over a commutative ring $`R`. These are the
 coordinate Hopf algebras of affine group schemes of finite type: the Hopf algebra structure carries
-the group law, while `Algebra.FiniteType R H` records the finite-type coordinate-ring hypothesis
-separately.
+the group law, while {name}`Algebra.FiniteType` for the $`R`-algebra $`H` records the finite-type
+coordinate-ring hypothesis separately.
 
 ## Main declarations
 
-* `TauCeti.finiteTypeCommHopfAlgProperty`: the object property on `CommHopfAlgCat R`
-  selecting objects whose underlying `R`-algebra is of finite type.
-* `TauCeti.FiniteTypeCommHopfAlgCat`: the full subcategory of finite-type commutative
+* {forward}`TauCeti.finiteTypeCommHopfAlgProperty`: the object property on {name}`CommHopfAlgCat`
+  over $`R` selecting objects whose underlying $`R`-algebra is of finite type.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat`: the full subcategory of finite-type commutative
   Hopf algebras.
-* `TauCeti.FiniteTypeCommHopfAlgCat.of`: construct a bundled finite-type commutative
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.of`: construct a bundled finite-type commutative
   Hopf algebra from unbundled typeclasses.
-* `TauCeti.FiniteTypeCommHopfAlgCat.isNoetherianRing`: the coordinate ring underlying a
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.isNoetherianRing`: the coordinate ring underlying a
   finite-type commutative Hopf algebra over a Noetherian ring is Noetherian.
-* `forget₂ (FiniteTypeCommHopfAlgCat R) (FGAlgCat R)`: the forgetful functor to Mathlib's
-  finitely generated commutative `R`-algebras.
-* `TauCeti.FiniteTypeCommHopfAlgCat.pointsFunctor`: the inherited contravariant functor
+* {name (full := CategoryTheory.forget₂)}`forget₂` from {forward}`TauCeti.FiniteTypeCommHopfAlgCat`
+  over $`R` to {name}`FGAlgCat` over $`R`: the forgetful functor to Mathlib's finitely generated
+  commutative $`R`-algebras.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.pointsFunctor`: the inherited contravariant functor
   of points.
-* `TauCeti.FiniteTypeCommHopfAlgCat.autToAlgEquiv`: the group homomorphism
-  `Aut H →* (H.obj ≃ₐ[R] H.obj)`.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.autToAlgEquiv`: the group homomorphism from the
+  automorphism group of $`H` to the group of $`R`-algebra automorphisms of the underlying algebra of
+  $`H`.
 
 ## References
 
-An affine group scheme of finite type over `k` is modeled by a commutative Hopf `k`-algebra finitely
-generated as a `k`-algebra. The finite-type algebra infrastructure is Mathlib's `FGAlgCat` and
-`Algebra.FiniteType`; the Hopf algebra category is Mathlib's bundled `CommHopfAlgCat`, on top of
-which Tau Ceti adds the points functor.
+An affine group scheme of finite type over $`k` is modeled by a commutative Hopf $`k`-algebra
+finitely generated as a $`k`-algebra. The finite-type algebra infrastructure is Mathlib's
+{name}`FGAlgCat` and {name}`Algebra.FiniteType`; the Hopf algebra category is Mathlib's bundled
+{name}`CommHopfAlgCat`, on top of which Tau Ceti adds the points functor.
 -/
 
 public section
@@ -62,10 +67,10 @@ lemma finiteTypeCommHopfAlgProperty_iff {R : Type u} [CommRing R]
     finiteTypeCommHopfAlgProperty R H ↔ Algebra.FiniteType R H :=
   Iff.rfl
 
-/-- The category of finite-type commutative Hopf algebras over a commutative ring `R`.
+/-- The category of finite-type commutative Hopf algebras over a commutative ring {lean}`R`.
 
-This is the full subcategory of `CommHopfAlgCat R` on objects whose underlying commutative
-`R`-algebra is finitely generated. The finite-type hypothesis is deliberately a separate
+This is the full subcategory of {lean}`CommHopfAlgCat R` on objects whose underlying commutative
+{lean}`R`-algebra is finitely generated. The finite-type hypothesis is deliberately a separate
 object property, not part of the Hopf algebra typeclass. -/
 abbrev FiniteTypeCommHopfAlgCat (R : Type u) [CommRing R] : Type _ :=
   (finiteTypeCommHopfAlgProperty (R := R)).FullSubcategory
@@ -101,13 +106,13 @@ abbrev of (H : Type v) [CommRing H] [_root_.HopfAlgebra R H]
   ⟨_root_.CommHopfAlgCat.of R H,
     inferInstanceAs (Algebra.FiniteType R (_root_.CommHopfAlgCat.of R H))⟩
 
-/-- Turn a morphism in `FiniteTypeCommHopfAlgCat` back into a bialgebra morphism. -/
+/-- Turn a morphism in {name}`FiniteTypeCommHopfAlgCat` back into a bialgebra morphism. -/
 abbrev toBialgHom {H K : FiniteTypeCommHopfAlgCat.{u, v} R} (φ : H ⟶ K) :
     H →ₐc[R] K :=
   φ.hom.hom
 
 /-- Typecheck a bialgebra morphism between finite-type commutative Hopf algebras as a
-morphism in `FiniteTypeCommHopfAlgCat`. -/
+morphism in {name}`FiniteTypeCommHopfAlgCat`. -/
 abbrev ofHom {H K : Type v} [CommRing H] [CommRing K]
     [_root_.HopfAlgebra R H] [_root_.HopfAlgebra R K]
     [Algebra.FiniteType R H] [Algebra.FiniteType R K] (φ : H →ₐc[R] K) :
@@ -133,9 +138,9 @@ lemma toBialgHom_comp {H K L : FiniteTypeCommHopfAlgCat.{u, v} R}
     toBialgHom (φ ≫ ψ) = (toBialgHom ψ).comp (toBialgHom φ) :=
   rfl
 
-/-- The inverse of an isomorphism of finite-type commutative Hopf algebras undoes it on
-elements. This is Mathlib's `Iso.hom_inv_id_apply`, restated with `toBialgHom` so that it
-rewrites terms written with `toBialgHom`, which the `ConcreteCategory.hom` form does not match
+/-- The inverse of an isomorphism of finite-type commutative Hopf algebras undoes it on elements.
+This is Mathlib's {name}`Iso.hom_inv_id_apply`, restated with {name}`toBialgHom` so that it rewrites
+terms written with {name}`toBialgHom`, which the {name}`ConcreteCategory.hom` form does not match
 syntactically. -/
 @[simp]
 lemma toBialgHom_inv_hom_apply {H K : FiniteTypeCommHopfAlgCat.{u, v} R} (e : H ≅ K)
@@ -160,8 +165,8 @@ lemma toBialgHom_ofHom {H K : Type v} [CommRing H] [CommRing K]
     toBialgHom (ofHom (R := R) φ) = φ :=
   rfl
 
-/-- The bialgebra equivalence `CommHopfAlgCat.ofIso` of an isomorphism `e` of finite-type
-commutative Hopf algebras has underlying bialgebra morphism `toBialgHom e.hom`. -/
+/-- The bialgebra equivalence {name}`CommHopfAlgCat.ofIso` of an isomorphism {lean}`e` of
+finite-type commutative Hopf algebras has underlying bialgebra morphism {lean}`toBialgHom e.hom`. -/
 lemma toBialgHom_ofIso_ι_mapIso {H K : FiniteTypeCommHopfAlgCat.{u, v} R} (e : H ≅ K) :
     (_root_.CommHopfAlgCat.ofIso ((ObjectProperty.ι _).mapIso e)).toBialgHom =
       toBialgHom e.hom :=
@@ -208,21 +213,22 @@ algebra. -/
       (forget₂ (FiniteTypeCommHopfAlgCat.{u, v} R) (_root_.CommHopfAlgCat.{v} R)) ⋙
     CommHopfAlgCat.pointsFunctor (R := R)
 
-/-- The object part of `pointsFunctor` is the points functor of the underlying commutative
+/-- The object part of {name}`pointsFunctor` is the points functor of the underlying commutative
 Hopf algebra. -/
 lemma pointsFunctor_obj (H : (FiniteTypeCommHopfAlgCat.{u, v} R)ᵒᵖ) :
     (pointsFunctor (R := R)).obj H =
       HopfAlgebra.pointsFunctor (R := R) (H := H.unop) :=
   rfl
 
-/-- The morphism part of `pointsFunctor` is pre-composition in the coordinate commutative
+/-- The morphism part of {name}`pointsFunctor` is pre-composition in the coordinate commutative
 Hopf algebra. -/
 lemma pointsFunctor_map {H K : (FiniteTypeCommHopfAlgCat.{u, v} R)ᵒᵖ} (φ : H ⟶ K) :
     (pointsFunctor (R := R)).map φ = CommHopfAlgCat.Hom.mapPointsFunctor φ.unop.hom :=
   rfl
 
-/-- Pointwise form of the morphism part of `pointsFunctor`: the image of a point `f` under `φ`
-sends `h` to the value of `f` at the image of `h` under `φ`. -/
+/-- Pointwise form of the morphism part of {name}`pointsFunctor`: the image of a point {lean}`f`
+under {lean}`φ` sends {lean}`h` to the value of {lean}`f` at the image of {lean}`h` under {lean}`φ`.
+-/
 -- The point is ascribed to its algebra-map type by `show … from`, so that the application to `h`
 -- elaborates through the `WithConv` synonym that `HopfAlgebra.points` carries.
 @[simp]
@@ -244,14 +250,14 @@ theorem mapDomain_eq_pointsFunctor_map {H K : FiniteTypeCommHopfAlgCat.{u, v} R}
   exact (BialgHom.mapDomain_apply (A := A) (toBialgHom f) p).trans
     (CommHopfAlgCat.Hom.mapPointsFunctor_app_apply f.hom A p).symm
 
-/-- Viewing an automorphism `e : Aut H` in `FiniteTypeCommHopfAlgCat R` as an `R`-algebra
-equivalence `H.obj ≃ₐ[R] H.obj` is a group homomorphism. -/
+/-- Viewing an automorphism $`e : \operatorname{Aut} H` in {lean}`FiniteTypeCommHopfAlgCat R` as an
+{lean}`R`-algebra equivalence {lean}`H.obj ≃ₐ[R] H.obj` is a group homomorphism. -/
 noncomputable def autToAlgEquiv (H : FiniteTypeCommHopfAlgCat.{u, v} R) :
     Aut H →* (H.obj ≃ₐ[R] H.obj) :=
   (_root_.CommHopfAlgCat.autToAlgEquiv H.obj).comp
     ((forget₂ (FiniteTypeCommHopfAlgCat.{u, v} R) (_root_.CommHopfAlgCat.{v} R)).mapAut H)
 
-/-- `autToAlgEquiv H e` acts on elements by `toBialgHom e.asIso.hom`. -/
+/-- {lean}`autToAlgEquiv H e` acts on elements by {lean}`toBialgHom e.asIso.hom`. -/
 @[simp]
 theorem autToAlgEquiv_apply (H : FiniteTypeCommHopfAlgCat.{u, v} R) (e : Aut H) (x : H.obj) :
     autToAlgEquiv H e x = toBialgHom e.asIso.hom x := by

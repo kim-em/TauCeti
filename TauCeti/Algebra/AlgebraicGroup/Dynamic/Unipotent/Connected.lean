@@ -9,48 +9,55 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Stability
 public import TauCeti.Algebra.AlgebraicGroup.Connected.AlgebraicallyClosed
 import TauCeti.Algebra.AlgebraicGroup.BaseChange.Naturality
 import Mathlib.RingTheory.FiniteStability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness of cocharacter-stable subgroups of dynamic unipotent subgroups
 
-Let `λ : 𝔾ₘ → G` be a cocharacter of an affine group `G = Spec H` over a field. A closed subgroup
-`K ⊆ G` is stable under conjugation by `λ` when its Hopf ideal is stable under the coefficients of
-universal conjugation (`TauCeti.HopfIdeal.IsCocharacterStable`, from `Dynamic.Stability`).
+Let $`\lambda : \mathbb{G}_m \to G` be a cocharacter of an affine group $`G = \operatorname{Spec} H`
+over a field. A closed subgroup $`K \subseteq G` is stable under conjugation by $`\lambda` when its
+Hopf ideal is stable under the coefficients of universal conjugation
+({name}`TauCeti.HopfIdeal.IsCocharacterStable`, from
+{module}`TauCeti.Algebra.AlgebraicGroup.Dynamic.Stability`).
 
-Every closed subgroup of finite type of the dynamic unipotent subgroup `U(λ)` that is stable under
-conjugation by `λ` is geometrically connected, without smoothness or reducedness assumptions.
-This is the contraction argument: the conjugation family `t ↦ λ(t) g λ(t)⁻¹` of a point `g` of
-such a subgroup `K` extends over the origin, where its value is the identity, and it stays inside
-`K` there too (`TauCeti.Cocharacter.extend_mem_quotientPointsSubgroup`). It therefore gives a
-polynomial path from the identity to `g` inside `K`. After any algebraically closed field extension,
-these paths make every idempotent invariant under all point translations; finite-type point
-separation then proves connectedness.
+Every closed subgroup of finite type of the dynamic unipotent subgroup $`U(\lambda)` that is stable
+under conjugation by $`\lambda` is geometrically connected, without smoothness or reducedness
+assumptions. This is the contraction argument: the conjugation family
+$`t \mapsto \lambda(t) g \lambda(t)^{-1}` of a point $`g` of such a subgroup $`K` extends over the
+origin, where its value is the identity, and it stays inside $`K` there too
+({name}`TauCeti.Cocharacter.extend_mem_quotientPointsSubgroup`). It therefore gives a polynomial
+path from the identity to $`g` inside $`K`. After any algebraically closed field extension, these
+paths make every idempotent invariant under all point translations; finite-type point separation
+then proves connectedness.
 
-When `G` is of finite type, the dynamic unipotent subgroup itself is `λ`-stable and of finite type,
-so it is geometrically connected. More generally, if `λ` factors through the dynamic parabolic
-`P(μ)` of a second cocharacter `μ`, for instance when `λ` and `μ` are cocharacters of a common
-torus, then `U(μ)` is `λ`-stable, and for `G` of finite type the intersection `U(λ) ∩ U(μ)` is
-geometrically connected. Classically, for a regular cocharacter `λ` of a maximal torus `T` of a
-connected reductive group, `U(λ)` is the unipotent radical `U⁺` of a Borel subgroup containing `T`,
-and for `n` in the normalizer of `T` the subgroups `U⁺ ∩ n U⁺ n⁻¹` and `U⁺ ∩ n U⁻ n⁻¹` are the
-intersections `U(λ) ∩ U(μ)` for the cocharacters `μ = n λ^{±1} n⁻¹` of `T`; these identifications
-are not proved here.
+When $`G` is of finite type, the dynamic unipotent subgroup itself is $`\lambda`-stable and of
+finite type, so it is geometrically connected. More generally, if $`\lambda` factors through the
+dynamic parabolic $`P(\mu)` of a second cocharacter $`\mu`, for instance when $`\lambda` and $`\mu`
+are cocharacters of a common torus, then $`U(\mu)` is $`\lambda`-stable, and for $`G` of finite type
+the intersection $`U(\lambda) \cap U(\mu)` is geometrically connected. Classically, for a regular
+cocharacter $`\lambda` of a maximal torus $`T` of a connected reductive group, $`U(\lambda)` is the
+unipotent radical $`U^+` of a Borel subgroup containing $`T`, and for $`n` in the normalizer of $`T`
+the subgroups $`U^+ \cap n U^+ n^{-1}` and $`U^+ \cap n U^- n^{-1}` are the intersections
+$`U(\lambda) \cap U(\mu)` for the cocharacters $`\mu = n \lambda^{\pm 1} n^{-1}` of $`T`; these
+identifications are not proved here.
 
 ## Main declarations
 
-* `TauCeti.Cocharacter.exists_polynomial_path_of_isCocharacterStable`: every point of a stable
-  closed subgroup of `U(λ)` is joined to the identity by a polynomial path inside it.
-* `TauCeti.Cocharacter.geometricallyConnectedCommHopfAlgProperty_quotient_of_isCocharacterStable`:
-  a stable closed subgroup of finite type of `U(λ)` is geometrically connected.
-* `geometricallyConnectedCommHopfAlgProperty_quotient_unipotentDefiningHopfIdeal`:
-  `U(λ)` is geometrically connected when `G` is of finite type.
-* `geometricallyConnectedCommHopfAlgProperty_quotient_unipotentDefiningHopfIdeal_sup`: so is
-  `U(λ) ∩ U(μ)` when `λ` factors through `P(μ)`.
+* {forward}`TauCeti.Cocharacter.exists_polynomial_path_of_isCocharacterStable`: every point of a
+  stable closed subgroup of $`U(\lambda)` is joined to the identity by a polynomial path inside it.
+* {forward}`TauCeti.Cocharacter.geometricallyConnectedCommHopfAlgProperty_quotient_of_isCocharacterStable`:
+  a stable closed subgroup of finite type of $`U(\lambda)` is geometrically connected.
+* {forward (full := TauCeti.Cocharacter.geometricallyConnectedCommHopfAlgProperty_quotient_unipotentDefiningHopfIdeal)}`geometricallyConnectedCommHopfAlgProperty_quotient_unipotentDefiningHopfIdeal`:
+  $`U(\lambda)` is geometrically connected when $`G` is of finite type.
+* {forward (full := TauCeti.Cocharacter.geometricallyConnectedCommHopfAlgProperty_quotient_unipotentDefiningHopfIdeal_sup)}`geometricallyConnectedCommHopfAlgProperty_quotient_unipotentDefiningHopfIdeal_sup`:
+  so is $`U(\lambda) \cap U(\mu)` when $`\lambda` factors through $`P(\mu)`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 2 and 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 2 and 13.
 -/
 
 public section
@@ -72,10 +79,10 @@ variable {R : Type u} {H : Type v} {A : Type w}
 variable [CommRing R] [CommRing H] [HopfAlgebra R H] [CommRing A] [Algebra R A]
 variable {l : H →ₐc[R] LaurentPolynomial R}
 
-/-- **Contraction to the identity.** Every point of a closed subgroup of the dynamic unipotent
-subgroup `U(l)` that is stable under conjugation by `l` is joined to the identity by a polynomial
-path inside that subgroup: the extended conjugation family `t ↦ l(t) g l(t)⁻¹`, which is `g` at
-one and the identity at zero. -/
+/-- *Contraction to the identity.* Every point of a closed subgroup of the dynamic unipotent
+subgroup $`U(l)` that is stable under conjugation by {lean}`l` is joined to the identity by a
+polynomial path inside that subgroup: the extended conjugation family $`t \mapsto l(t) g l(t)^{-1}`,
+which is {lean}`g` at one and the identity at zero. -/
 theorem exists_polynomial_path_of_isCocharacterStable {I : HopfIdeal R H}
     (hU : l.unipotentDefiningHopfIdeal ≤ I) (hI : I.IsCocharacterStable l)
     (g : WithConv (CommHopfAlgCat.quotient (_root_.CommHopfAlgCat.of R H) I →ₐ[R] A)) :
@@ -112,9 +119,10 @@ section Field
 variable {k H : Type u} [Field k] [CommRing H] [HopfAlgebra k H]
 variable {l : H →ₐc[k] LaurentPolynomial k}
 
-/-- **A cocharacter-stable closed subgroup of `U(l)` is geometrically connected.** Over a field,
+/-- *A cocharacter-stable closed subgroup of $`U(l)` is geometrically connected.* Over a field,
 every closed subgroup of finite type of the dynamic unipotent subgroup that is stable under
-conjugation by `l` is geometrically connected, without smoothness or reducedness assumptions. -/
+conjugation by {lean}`l` is geometrically connected, without smoothness or reducedness assumptions.
+-/
 theorem geometricallyConnectedCommHopfAlgProperty_quotient_of_isCocharacterStable
     {I : HopfIdeal k H} [Algebra.FiniteType k (H ⧸ I.toIdeal)]
     (hU : l.unipotentDefiningHopfIdeal ≤ I) (hI : I.IsCocharacterStable l) :
@@ -148,9 +156,9 @@ theorem geometricallyConnectedCommHopfAlgProperty_quotient_unipotentDefiningHopf
   geometricallyConnectedCommHopfAlgProperty_quotient_of_isCocharacterStable le_rfl
     HopfIdeal.isCocharacterStable_unipotentDefiningHopfIdeal
 
-/-- **`U(l) ∩ U(m)` is geometrically connected when `l` factors through `P(m)`**, for instance
-when `l` and `m` are cocharacters of a common torus. The intersection is a closed subgroup of
-`U(l)` stable under conjugation by `l`. -/
+/-- *$`U(l) \cap U(m)` is geometrically connected when {lean}`l` factors through $`P(m)`*, for
+instance when {lean}`l` and {lean}`m` are cocharacters of a common torus. The intersection is a
+closed subgroup of $`U(l)` stable under conjugation by {lean}`l`. -/
 theorem geometricallyConnectedCommHopfAlgProperty_quotient_unipotentDefiningHopfIdeal_sup
     {m : H →ₐc[k] LaurentPolynomial k}
     (hlm : (parabolicDefiningHopfIdeal m).toIdeal ≤ RingHom.ker l.toAlgHom.toRingHom) :

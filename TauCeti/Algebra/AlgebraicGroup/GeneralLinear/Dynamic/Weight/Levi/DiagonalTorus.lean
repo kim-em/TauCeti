@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.ClosedImmersion
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Levi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective-weight Levis and the diagonal torus
 
-For a weight `w : Fin N → ℤ`, the weight Levi consists of the invertible matrices whose
-`(i,j)` entry vanishes when `w i ≠ w j`. If `w` is injective, these are precisely the diagonal
-matrices. This file identifies the corresponding coordinate Hopf algebra with that of the
+For a weight {forward_lean}`(w : Fin N → ℤ)`, the weight Levi consists of the invertible matrices
+whose $`(i,j)` entry vanishes when $`w i \ne w j`. If $`w` is injective, these are precisely the
+diagonal matrices. This file identifies the corresponding coordinate Hopf algebra with that of the
 diagonal split torus.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.weightLeviDiagonalCoordinateIso`: the coordinate Hopf algebra of an
-  injective-weight Levi is that of the diagonal split torus.
+* {forward}`TauCeti.GeneralLinear.weightLeviDiagonalCoordinateIso`: the coordinate Hopf algebra of
+  an injective-weight Levi is that of the diagonal split torus.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12--13.
-* T. A. Springer, *Linear Algebraic Groups*, Sections 6.2--6.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12--13.
+* T. A. Springer, _Linear Algebraic Groups_, Sections 6.2--6.3.
 -/
 
 public section

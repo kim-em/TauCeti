@@ -9,45 +9,49 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Coadjoint.Bas
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Coadjoint.NilpotentCone
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import TauCeti.Algebra.Polynomial.Degree.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coadjoint nilpotent cone of the general linear group
 
-Let `𝔤 = 𝔤𝔩ₙ` be the Lie algebra of `GLₙ` over a field `k`. Through the trace pairing
-`TauCeti.GeneralLinear.traceCovector`, covectors on `𝔤` with values in a `k`-algebra `A` are the
-matrices with entries in `A`, and the coadjoint action of a point `G ∈ GLₙ(A)` is conjugation,
-`Y ↦ G⁻¹ Y G`.
+Let $`\mathfrak{g} = \mathfrak{gl}_n` be the Lie algebra of $`\operatorname{GL}_n` over a field
+$`k`. Through the trace pairing {name}`TauCeti.GeneralLinear.traceCovector`, covectors on
+$`\mathfrak{g}` with values in a $`k`-algebra $`A` are the matrices with entries in $`A`, and the
+coadjoint action of a point $`G \in \operatorname{GL}_n(A)` is conjugation, $`Y \mapsto G^{-1} Y G`.
 
 The coefficients of the characteristic polynomial of the generic matrix
-`TauCeti.GeneralLinear.coadjointGenericMatrix` are invariant polynomial functions on `𝔤*`, and all
-but the leading one vanish at the origin. So every point of the coadjoint nilpotent cone, with
-values in any commutative `k`-algebra, has characteristic polynomial `Xⁿ`. Conversely, a covector
-scaled by a cocharacter lies on the cone, and so does a first-order covector vanishing on the
-centre of `𝔤`.
+{name}`TauCeti.GeneralLinear.coadjointGenericMatrix` are invariant polynomial functions on
+$`\mathfrak{g}^*`, and all but the leading one vanish at the origin. So every point of the coadjoint
+nilpotent cone, with values in any commutative $`k`-algebra, has characteristic polynomial $`X^n`.
+Conversely, a covector scaled by a cocharacter lies on the cone, and so does a first-order covector
+vanishing on the centre of $`\mathfrak{g}`.
 
-For `GL₂` this gives the following checks: `E₁₂` lies on the cone; `diag(1, -1)` does not, although
-its trace, the invariant of degree one, vanishes, so that the trace alone gives the wrong zero
-fibre; the identity matrix does not; and over the dual numbers `diag(ε, -ε)`, whose trace and
-determinant vanish, does.
+For $`\operatorname{GL}_2` this gives the following checks: $`E_{12}` lies on the cone;
+$`\operatorname{diag}(1, -1)` does not, although its trace, the invariant of degree one, vanishes,
+so that the trace alone gives the wrong zero fibre; the identity matrix does not; and over the dual
+numbers $`\operatorname{diag}(\varepsilon, -\varepsilon)`, whose trace and determinant vanish, does.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.lift_traceCovector_conj_of_mem_coadjointInvariantPolynomials`: invariant
-  polynomial functions are conjugation invariant.
-* `TauCeti.GeneralLinear.charpoly_coeff_coadjointGenericMatrix_mem_coadjointInvariantPolynomials`:
+* {forward}`TauCeti.GeneralLinear.lift_traceCovector_conj_of_mem_coadjointInvariantPolynomials`:
+  invariant polynomial functions are conjugation invariant.
+* {forward}`TauCeti.GeneralLinear.charpoly_coeff_coadjointGenericMatrix_mem_coadjointInvariantPolynomials`:
   the characteristic coefficients of the generic matrix are invariant.
-* `TauCeti.GeneralLinear.charpoly_eq_X_pow_of_coadjointNilpotentConeIdeal_le_ker` and
-  `TauCeti.GeneralLinear.pow_eq_zero_of_coadjointNilpotentConeIdeal_le_ker`: points of the cone
-  have characteristic polynomial `Xⁿ`, so they are nilpotent matrices.
-* `TauCeti.GeneralLinear.coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_single_zero_one`,
-  `TauCeti.GeneralLinear.not_coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_diagonal`,
-  `TauCeti.GeneralLinear.not_coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_one`, and
-  `TauCeti.GeneralLinear.coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_diagonal_eps`: the
-  checks for `GL₂`.
+* {forward}`TauCeti.GeneralLinear.charpoly_eq_X_pow_of_coadjointNilpotentConeIdeal_le_ker` and
+  {forward}`TauCeti.GeneralLinear.pow_eq_zero_of_coadjointNilpotentConeIdeal_le_ker`: points of the
+  cone have characteristic polynomial $`X^n`, so they are nilpotent matrices.
+* {forward}`TauCeti.GeneralLinear.coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_single_zero_one`,
+  {forward}`TauCeti.GeneralLinear.not_coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_diagonal`,
+  {forward}`TauCeti.GeneralLinear.not_coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_one`,
+  and
+  {forward}`TauCeti.GeneralLinear.coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_diagonal_eps`:
+  the checks for $`\operatorname{GL}_2`.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*, proof of
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_, proof of
   Proposition VIII.2.11.
 -/
 
@@ -67,8 +71,9 @@ section Invariants
 
 variable {A : Type*} [CommRing A] [Algebra k A]
 
-/-- **Invariant functions are conjugation invariant.** An invariant polynomial function on `𝔤𝔩ₙ*`
-takes the same value at the trace covectors of `Y` and of `G⁻¹ Y G`, for every `G ∈ GLₙ(A)`. -/
+/-- *Invariant functions are conjugation invariant.* An invariant polynomial function on
+$`\mathfrak{gl}_n^*` takes the same value at the trace covectors of {lean}`Y` and of $`G^{-1} Y G`,
+for every $`G \in \operatorname{GL}_n(A)`. -/
 theorem lift_traceCovector_conj_of_mem_coadjointInvariantPolynomials {p : SymmetricAlgebra k 𝔤}
     (hp : p ∈ coadjointInvariantPolynomials k (coordinateHopfAlgebra k n))
     (G : Matrix.GeneralLinearGroup (Fin n) A) (Y : Matrix (Fin n) (Fin n) A) :
@@ -78,8 +83,8 @@ theorem lift_traceCovector_conj_of_mem_coadjointInvariantPolynomials {p : Symmet
   rw [← translate_traceCovector]
   exact lift_liftBaseChange_endOfPoint_of_mem_coadjointInvariantPolynomials hp _ _
 
-/-- **The characteristic coefficients are invariant.** The coefficients of the characteristic
-polynomial of the generic matrix are invariant polynomial functions on `𝔤𝔩ₙ*`. -/
+/-- *The characteristic coefficients are invariant.* The coefficients of the characteristic
+polynomial of the generic matrix are invariant polynomial functions on $`\mathfrak{gl}_n^*`. -/
 theorem charpoly_coeff_coadjointGenericMatrix_mem_coadjointInvariantPolynomials (i : ℕ) :
     (coadjointGenericMatrix k n).charpoly.coeff i ∈
       coadjointInvariantPolynomials k (coordinateHopfAlgebra k n) := by
@@ -94,10 +99,10 @@ theorem charpoly_coeff_coadjointGenericMatrix_mem_coadjointInvariantPolynomials 
     lift_traceCovector_charpoly_coeff_coadjointGenericMatrix, Matrix.charpoly_mul_comm,
     ← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul]
 
-/-- **Points of the coadjoint nilpotent cone of `GLₙ` have characteristic polynomial `Xⁿ`.** If
-the trace covector of a matrix `Y` with entries in a commutative `k`-algebra `A` lies on the
-coadjoint nilpotent cone, then the characteristic polynomial of `Y` is `Xⁿ`, since its other
-coefficients are invariant polynomial functions vanishing at the origin. -/
+/-- *Points of the coadjoint nilpotent cone of $`\operatorname{GL}_n` have characteristic polynomial
+$`X^n`.* If the trace covector of a matrix {lean}`Y` with entries in a commutative {lean}`k`-algebra
+{lean}`A` lies on the coadjoint nilpotent cone, then the characteristic polynomial of {lean}`Y` is
+$`X^n`, since its other coefficients are invariant polynomial functions vanishing at the origin. -/
 theorem charpoly_eq_X_pow_of_coadjointNilpotentConeIdeal_le_ker {Y : Matrix (Fin n) (Fin n) A}
     (h : coadjointNilpotentConeIdeal k (coordinateHopfAlgebra k n) ≤
       RingHom.ker (SymmetricAlgebra.lift (traceCovector k Y) : _ →+* A)) :
@@ -113,9 +118,9 @@ theorem charpoly_eq_X_pow_of_coadjointNilpotentConeIdeal_le_ker {Y : Matrix (Fin
         (algebraMapInv_charpoly_coeff_coadjointGenericMatrix (hn ▸ hi))
   rwa [hn] at key
 
-/-- **Points of the coadjoint nilpotent cone of `GLₙ` are nilpotent.** If the trace covector of a
-matrix `Y` with entries in a commutative `k`-algebra lies on the coadjoint nilpotent cone, then
-`Yⁿ = 0`, by the Cayley–Hamilton theorem. -/
+/-- *Points of the coadjoint nilpotent cone of $`\operatorname{GL}_n` are nilpotent.* If the trace
+covector of a matrix {lean}`Y` with entries in a commutative {lean}`k`-algebra lies on the coadjoint
+nilpotent cone, then $`Y^n = 0`, by the Cayley–Hamilton theorem. -/
 theorem pow_eq_zero_of_coadjointNilpotentConeIdeal_le_ker {Y : Matrix (Fin n) (Fin n) A}
     (h : coadjointNilpotentConeIdeal k (coordinateHopfAlgebra k n) ≤
       RingHom.ker (SymmetricAlgebra.lift (traceCovector k Y) : _ →+* A)) :
@@ -123,7 +128,8 @@ theorem pow_eq_zero_of_coadjointNilpotentConeIdeal_le_ker {Y : Matrix (Fin n) (F
   simpa [charpoly_eq_X_pow_of_coadjointNilpotentConeIdeal_le_ker h] using
     Matrix.aeval_self_charpoly Y
 
-/-- Points of the coadjoint nilpotent cone of `GLₙ`, for `n ≠ 0`, have determinant zero. -/
+/-- Points of the coadjoint nilpotent cone of $`\operatorname{GL}_n`, for $`n \ne 0`, have
+determinant zero. -/
 theorem det_eq_zero_of_coadjointNilpotentConeIdeal_le_ker (hn : n ≠ 0)
     {Y : Matrix (Fin n) (Fin n) A}
     (h : coadjointNilpotentConeIdeal k (coordinateHopfAlgebra k n) ≤
@@ -137,11 +143,12 @@ end Invariants
 
 section GL₂
 
-/-! ### The checks for `GL₂` -/
+/-! ### The checks for $`\operatorname{GL}_2` -/
 
 open LaurentPolynomial in
-/-- **`E₁₂` lies on the coadjoint nilpotent cone of `GL₂`.** The cocharacter `t ↦ diag(1, t)`
-scales the covector `X ↦ tr (E₁₂ X)` by `t`. -/
+/-- *$`E_{12}` lies on the coadjoint nilpotent cone of $`\operatorname{GL}_2`.* The cocharacter
+$`t \mapsto \operatorname{diag}(1, t)` scales the covector $`X \mapsto \operatorname{tr}(E_{12} X)`
+by $`t`. -/
 theorem coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_single_zero_one :
     coadjointNilpotentConeIdeal k (coordinateHopfAlgebra k 2) ≤ RingHom.ker
       (SymmetricAlgebra.lift
@@ -171,26 +178,28 @@ theorem coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_single_zero_one :
     traceCovector_smul, LinearMap.smul_apply, smul_eq_mul, ← hmap, LinearMap.comp_apply,
     Algebra.linearMap_apply]
 
-/-- **`diag(1, -1)` does not lie on the coadjoint nilpotent cone of `GL₂`**, although its trace,
-the value of the invariant of degree one, vanishes: its determinant is `-1`. So the trace alone
-cuts out the wrong zero fibre. -/
+/-- *$`\operatorname{diag}(1, -1)` does not lie on the coadjoint nilpotent cone of
+$`\operatorname{GL}_2`*, although its trace, the value of the invariant of degree one, vanishes: its
+determinant is $`-1`. So the trace alone cuts out the wrong zero fibre. -/
 theorem not_coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_diagonal :
     ¬ coadjointNilpotentConeIdeal k (coordinateHopfAlgebra k 2) ≤
       RingHom.ker
         (SymmetricAlgebra.lift (traceCovector k (Matrix.diagonal ![(1 : k), -1])) : _ →+* k) :=
   fun h ↦ by simpa using det_eq_zero_of_coadjointNilpotentConeIdeal_le_ker two_ne_zero h
 
-/-- **The identity matrix does not lie on the coadjoint nilpotent cone of `GL₂`**: its
-determinant is `1`. -/
+/-- *The identity matrix does not lie on the coadjoint nilpotent cone of $`\operatorname{GL}_2`*:
+its determinant is $`1`. -/
 theorem not_coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_one :
     ¬ coadjointNilpotentConeIdeal k (coordinateHopfAlgebra k 2) ≤
       RingHom.ker
         (SymmetricAlgebra.lift (traceCovector k (1 : Matrix (Fin 2) (Fin 2) k)) : _ →+* k) :=
   fun h ↦ by simpa using det_eq_zero_of_coadjointNilpotentConeIdeal_le_ker two_ne_zero h
 
-/-- **`diag(ε, -ε)` lies on the coadjoint nilpotent cone of `GL₂` over the dual numbers.** It is
-the first-order covector `ε • ψ` for the covector `ψ` of `diag(1, -1) = ⁅E₁₂, E₂₁⁆`, which vanishes
-on the centre of `𝔤𝔩₂` since the trace form is invariant. -/
+/-- *$`\operatorname{diag}(\varepsilon, -\varepsilon)` lies on the coadjoint nilpotent cone of
+$`\operatorname{GL}_2` over the dual numbers.* It is the first-order covector
+$`\varepsilon \cdot \psi` for the covector $`\psi` of
+$`\operatorname{diag}(1, -1) = [E_{12}, E_{21}]`, which vanishes on the centre of $`\mathfrak{gl}_2`
+since the trace form is invariant. -/
 theorem coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_diagonal_eps :
     coadjointNilpotentConeIdeal k (coordinateHopfAlgebra k 2) ≤
       RingHom.ker (SymmetricAlgebra.lift

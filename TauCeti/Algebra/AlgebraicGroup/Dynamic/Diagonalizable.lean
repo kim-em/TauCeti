@@ -10,44 +10,56 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Levi.Centralizer
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Tangent.Weights
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Maximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynamic subgroups of cocharacters through a diagonalizable subgroup
 
-Let `π : H →ₐc[R] R[X]` present a group morphism `D(X) → G = Spec H` from the diagonalizable
-group of a commutative group `X`, for instance a chosen split maximal torus `T`. A cocharacter
-`ψ : X →* Multiplicative ℤ` of `D(X)` gives the cocharacter `λ = π.cocharacter ψ` of `G`.
+Let $`\pi`, a bialgebra homomorphism from $`H` to $`R[X]` over $`R`, present a group morphism
+$`D(X) \to G = \operatorname{Spec} H` from the diagonalizable group of a commutative group $`X`, for
+instance a chosen split maximal torus $`T`. A cocharacter $`\psi`, a monoid homomorphism from $`X`
+to {name}`Multiplicative` $`\mathbb{Z}`, of $`D(X)` gives the cocharacter $`\lambda`, given by
+{name}`BialgHom.cocharacter` applied to $`\pi` and $`\psi`, of $`G`.
 
-The `λ`-weights of the adjoint representation are read off from the `D(X)`-weights through the
-pairing: the `λ`-weight space of weight `n` is the sum of the `D(X)`-weight spaces `𝔤_χ` with
-`⟨χ, ψ⟩ = n`. Consequently, with finite projective cotangent module,
+The $`\lambda`-weights of the adjoint representation are read off from the $`D(X)`-weights through
+the pairing: the $`\lambda`-weight space of weight $`n` is the sum of the $`D(X)`-weight spaces
+$`\mathfrak{g}_{\chi}` with $`\langle\chi, \psi\rangle = n`. Consequently, with finite projective
+cotangent module,
 
-* `Lie P_G(λ)` is the sum of the `𝔤_χ` with `⟨χ, ψ⟩ ≥ 0`;
-* `Lie U_G(λ)` is the sum of the `𝔤_χ` with `⟨χ, ψ⟩ > 0`;
-* `Lie Z_G(λ)` is the sum of the `𝔤_χ` with `⟨χ, ψ⟩ = 0`.
+* $`\operatorname{Lie} P_G(\lambda)` is the sum of the $`\mathfrak{g}_{\chi}` with
+  $`\langle\chi, \psi\rangle \ge 0`;
+* $`\operatorname{Lie} U_G(\lambda)` is the sum of the $`\mathfrak{g}_{\chi}` with
+  $`\langle\chi, \psi\rangle > 0`;
+* $`\operatorname{Lie} Z_G(\lambda)` is the sum of the $`\mathfrak{g}_{\chi}` with
+  $`\langle\chi, \psi\rangle = 0`.
 
-When `π` is surjective, so that `D(X)` is a closed subgroup of `G`, it is contained in the
-dynamic Levi `Z_G(λ)`. None of these statements needs a field, smoothness, reductivity or
+When $`\pi` is surjective, so that $`D(X)` is a closed subgroup of $`G`, it is contained in the
+dynamic Levi $`Z_G(\lambda)`. None of these statements needs a field, smoothness, reductivity or
 maximality of the diagonalizable subgroup.
 
 ## Main declarations
 
-* `BialgHom.adjointWeightSpace_cocharacter` and `BialgHom.iSup_adjointWeightSpace_cocharacter`:
-  the `λ`-weight spaces and their sums in terms of the `D(X)`-weight spaces.
-* `BialgHom.adjointWeightSpace_cocharacter_eq_bot_iff`: a nonzero integer `n` is not a `λ`-weight
-  exactly when no nontrivial adjoint weight `χ` of `D(X)` has `⟨χ, ψ⟩ = n`.
-* `BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_cocharacter_toSubmodule`,
-  `BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_cocharacter_toSubmodule` and
-  `BialgHom.lieSubalgebra_leviDefiningHopfIdeal_cocharacter_toSubmodule`: the Lie algebras of
-  `P_G(λ)`, `U_G(λ)` and `Z_G(λ)` in `D(X)`-weight spaces.
-* `BialgHom.leviDefiningHopfIdeal_cocharacter_le_kerOfSurjective`: a closed diagonalizable
-  subgroup lies in `Z_G(λ)`.
-* `TauCeti.SplitMaximalTorus.leviDefiningHopfIdeal_cocharacter_le_definingIdeal`: the case of a
-  chosen split maximal torus `T`, with `π = T.coordinateMap.hom`.
+* {forward}`BialgHom.adjointWeightSpace_cocharacter` and
+  {forward}`BialgHom.iSup_adjointWeightSpace_cocharacter`: the $`\lambda`-weight spaces and their
+  sums in terms of the $`D(X)`-weight spaces.
+* {forward}`BialgHom.adjointWeightSpace_cocharacter_eq_bot_iff`: a nonzero integer $`n` is not a
+  $`\lambda`-weight exactly when no nontrivial adjoint weight $`\chi` of $`D(X)` has
+  $`\langle\chi, \psi\rangle = n`.
+* {forward}`BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_cocharacter_toSubmodule`,
+  {forward}`BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_cocharacter_toSubmodule` and
+  {forward}`BialgHom.lieSubalgebra_leviDefiningHopfIdeal_cocharacter_toSubmodule`: the Lie algebras
+  of $`P_G(\lambda)`, $`U_G(\lambda)` and $`Z_G(\lambda)` in $`D(X)`-weight spaces.
+* {forward}`BialgHom.leviDefiningHopfIdeal_cocharacter_le_kerOfSurjective`: a closed diagonalizable
+  subgroup lies in $`Z_G(\lambda)`.
+* {forward}`TauCeti.SplitMaximalTorus.leviDefiningHopfIdeal_cocharacter_le_definingIdeal`: the case
+  of a chosen split maximal torus $`T`, with $`\pi` the underlying morphism of
+  {name}`TauCeti.SplitMaximalTorus.coordinateMap` of $`T`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
 -/
 
 public section
@@ -82,8 +94,8 @@ variable {R H : Type u} {X : Type w} [CommRing R] [CommRing H] [HopfAlgebra R H]
   [Module.Finite R (Bialgebra.CotangentSpace R H)]
   [Module.Projective R (Bialgebra.CotangentSpace R H)] (π : H →ₐc[R] MonoidAlgebra R X)
 
-/-- The weight-`n` space of the adjoint action of the cocharacter of `ψ` is the sum of the
-`D(X)`-weight spaces of the characters `χ` with `⟨χ, ψ⟩ = n`. -/
+/-- The weight-{lean}`n` space of the adjoint action of the cocharacter of {lean}`ψ` is the sum of
+the $`D(X)`-weight spaces of the characters $`\chi` with $`\langle\chi, \psi\rangle = n`. -/
 theorem adjointWeightSpace_cocharacter (ψ : X →* Multiplicative ℤ) (n : ℤ) :
     Derivation.adjointWeightSpace
         ((AddMonoidAlgebra.toMultiplicativeBialgEquiv R R ℤ).toBialgHom.comp (π.cocharacter ψ))
@@ -95,8 +107,8 @@ theorem adjointWeightSpace_cocharacter (ψ : X →* Multiplicative ℤ) (n : ℤ
   rw [Set.mem_preimage, Set.mem_singleton_iff, DiagonalizableGroup.pairing_def]
   exact ⟨fun h ↦ by rw [h, toAdd_ofAdd], fun h ↦ by rw [← h, ofAdd_toAdd]⟩
 
-/-- For `n ≠ 0`, the cocharacter of `ψ` has no adjoint weight `n` exactly when no nontrivial
-adjoint weight `χ` of `D(X)` has `⟨χ, ψ⟩ = n`. -/
+/-- For $`n \ne 0`, the cocharacter of {lean}`ψ` has no adjoint weight {lean}`n` exactly when no
+nontrivial adjoint weight $`\chi` of $`D(X)` has $`\langle\chi, \psi\rangle = n`. -/
 theorem adjointWeightSpace_cocharacter_eq_bot_iff (ψ : X →* Multiplicative ℤ) {n : ℤ}
     (hn : n ≠ 0) :
     Derivation.adjointWeightSpace
@@ -110,8 +122,9 @@ theorem adjointWeightSpace_cocharacter_eq_bot_iff (ψ : X →* Multiplicative �
   rintro rfl
   exact hn (by rw [← hpair, DiagonalizableGroup.pairing_one_left])
 
-/-- The sum of the adjoint weight spaces of the cocharacter of `ψ` over the weights satisfying
-`p` is the sum of the `D(X)`-weight spaces of the characters `χ` with `p ⟨χ, ψ⟩`. -/
+/-- The sum of the adjoint weight spaces of the cocharacter of {lean}`ψ` over the weights satisfying
+{lean}`p` is the sum of the $`D(X)`-weight spaces of the characters $`\chi` with
+$`p \langle\chi, \psi\rangle`. -/
 theorem iSup_adjointWeightSpace_cocharacter (ψ : X →* Multiplicative ℤ) (p : ℤ → Prop) :
     ⨆ (n : ℤ) (_ : p n), Derivation.adjointWeightSpace
         ((AddMonoidAlgebra.toMultiplicativeBialgEquiv R R ℤ).toBialgHom.comp (π.cocharacter ψ))
@@ -124,8 +137,8 @@ theorem iSup_adjointWeightSpace_cocharacter (ψ : X →* Multiplicative ℤ) (p 
       Derivation.adjointWeightSpace π χ) χ (hχ ▸ hn) le_rfl
   · exact le_iSup₂_of_le (DiagonalizableGroup.pairing χ ψ) hχ (le_iSup₂_of_le χ rfl le_rfl)
 
-/-- The Lie algebra of the dynamic parabolic subgroup of the cocharacter of `ψ` is the sum of the
-`D(X)`-weight spaces of the characters `χ` with `⟨χ, ψ⟩ ≥ 0`. -/
+/-- The Lie algebra of the dynamic parabolic subgroup of the cocharacter of {lean}`ψ` is the sum of
+the $`D(X)`-weight spaces of the characters $`\chi` with $`\langle\chi, \psi\rangle \ge 0`. -/
 theorem lieSubalgebra_parabolicDefiningHopfIdeal_cocharacter_toSubmodule
     (ψ : X →* Multiplicative ℤ) :
     ((Cocharacter.parabolicDefiningHopfIdeal (π.cocharacter ψ)).lieSubalgebra
@@ -135,8 +148,8 @@ theorem lieSubalgebra_parabolicDefiningHopfIdeal_cocharacter_toSubmodule
   rw [BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_toSubmodule,
     iSup_adjointWeightSpace_cocharacter π ψ (0 ≤ ·)]
 
-/-- The Lie algebra of the dynamic unipotent subgroup of the cocharacter of `ψ` is the sum of the
-`D(X)`-weight spaces of the characters `χ` with `⟨χ, ψ⟩ > 0`. -/
+/-- The Lie algebra of the dynamic unipotent subgroup of the cocharacter of {lean}`ψ` is the sum of
+the $`D(X)`-weight spaces of the characters $`\chi` with $`\langle\chi, \psi\rangle > 0`. -/
 theorem lieSubalgebra_unipotentDefiningHopfIdeal_cocharacter_toSubmodule
     (ψ : X →* Multiplicative ℤ) :
     ((π.cocharacter ψ).unipotentDefiningHopfIdeal.lieSubalgebra (B := R)).toSubmodule =
@@ -153,8 +166,8 @@ variable {R H X : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H] [CommGroup
   [Module.Finite R (Bialgebra.CotangentSpace R H)]
   [Module.Projective R (Bialgebra.CotangentSpace R H)] (π : H →ₐc[R] MonoidAlgebra R X)
 
-/-- The Lie algebra of the dynamic Levi subgroup of the cocharacter of `ψ` is the sum of the
-`D(X)`-weight spaces of the characters `χ` with `⟨χ, ψ⟩ = 0`. -/
+/-- The Lie algebra of the dynamic Levi subgroup of the cocharacter of {lean}`ψ` is the sum of the
+$`D(X)`-weight spaces of the characters $`\chi` with $`\langle\chi, \psi\rangle = 0`. -/
 theorem lieSubalgebra_leviDefiningHopfIdeal_cocharacter_toSubmodule
     (ψ : X →* Multiplicative ℤ) :
     ((Cocharacter.leviDefiningHopfIdeal (π.cocharacter ψ)).lieSubalgebra (B := R)).toSubmodule =

@@ -20,14 +20,15 @@ over $`R`, whose jets $`A / I^{n + 1}` at the identity are finite projective $`R
 $`I` is the augmentation ideal. This holds for an algebraic group over a field, and for a smooth
 group scheme over $`\mathbb{Z}`, whose jets are finite free.
 
-The algebra of distributions `Dist(G)` is then a cocommutative bialgebra, and a Hopf algebra when
-$`G` is a group scheme. The comultiplication is the push-forward of distributions along the diagonal
-$`G \to G \times G`, the morphism of schemes given by the multiplication $`A \otimes A \to A`,
-followed by the identification `Dist(G × G) ≃ Dist(G) ⊗ Dist(G)` of
+The algebra of distributions $`\operatorname{Dist}(G)` is then a cocommutative bialgebra, and a Hopf
+algebra when $`G` is a group scheme. The comultiplication is the push-forward of distributions along
+the diagonal $`G \to G \times G`, the morphism of schemes given by the multiplication
+$`A \otimes A \to A`, followed by the identification
+$`\operatorname{Dist}(G \times G) \simeq \operatorname{Dist}(G) \otimes \operatorname{Dist}(G)` of
 {name}`TauCeti.Bialgebra.distributionAlgebraTensorEquiv`. Concretely, the comultiplication of $`\mu`
-is the unique tensor `∑ μᵢ' ⊗ μᵢ''` with
+is the unique tensor $`\sum \mu_i' \otimes \mu_i''` with
 
-  `μ (a * b) = ∑ μᵢ' a * μᵢ'' b`   for all `a b : A`,
+  $`\mu(a \cdot b) = \sum \mu_i'(a) \cdot \mu_i''(b)`   for all $`a, b \in A`,
 
 the counit is evaluation at the constant function $`1 : A`, and the antipode is precomposition with
 the antipode of $`A`, the push-forward along the inversion of $`G`. Each axiom is checked after the
@@ -35,14 +36,16 @@ injective exterior product into functionals on $`A \otimes A` (or $`A \otimes (A
 coassociativity), where it is transposed from the associativity, unit, commutativity or antipode
 laws of $`A`. The comultiplication is a morphism of algebras because the multiplication
 $`A \otimes A \to A` of a commutative bialgebra is a morphism of bialgebras
-({name}`Bialgebra.mulBialgHom`). Cocommutativity of `Dist(G)` comes from the commutativity of $`A`.
+({name}`Bialgebra.mulBialgHom`). Cocommutativity of $`\operatorname{Dist}(G)` comes from the
+commutativity of $`A`.
 
 The push-forward of distributions along a morphism of monoid schemes is a morphism of bialgebras
 ({forward}`BialgHom.distributionAlgebraBialgHom`).
 
 Over a field, the coalgebra structure of a subspace of the finite dual can also be obtained from
-`TauCeti.ConvolutionDual.IsSubcoalgebra.coalgebra`; the construction here works over every
-commutative base ring, as is needed for the integral form `Dist_ℤ(G)` of a Chevalley group.
+{name (scope := "TauCeti.Algebra.HopfAlgebra.FiniteDual.Subcoalgebra")}`TauCeti.ConvolutionDual.IsSubcoalgebra.coalgebra`;
+the construction here works over every commutative base ring, as is needed for the integral form
+$`\operatorname{Dist}_{\mathbb{Z}}(G)` of a Chevalley group.
 
 ## Main declarations
 
@@ -51,11 +54,11 @@ commutative base ring, as is needed for the integral form `Dist_ℤ(G)` of a Che
 * {forward}`TauCeti.Bialgebra.distributionAlgebraCounit`: the counit, evaluation at the constant
   function $`1`.
 * {forward}`TauCeti.Bialgebra.instBialgebraDistributionAlgebra` and
-  {forward}`TauCeti.Bialgebra.instIsCocommDistributionAlgebra`: `Dist(G)` is a cocommutative
-  bialgebra.
+  {forward}`TauCeti.Bialgebra.instIsCocommDistributionAlgebra`: $`\operatorname{Dist}(G)` is a
+  cocommutative bialgebra.
 * {forward}`TauCeti.Bialgebra.distributionAlgebraAntipode` and
-  {forward}`TauCeti.Bialgebra.instHopfAlgebraDistributionAlgebra`: `Dist(G)` is a Hopf algebra for
-  an affine group scheme $`G`.
+  {forward}`TauCeti.Bialgebra.instHopfAlgebraDistributionAlgebra`: $`\operatorname{Dist}(G)` is a
+  Hopf algebra for an affine group scheme $`G`.
 * {forward}`BialgHom.distributionAlgebraBialgHom`: the push-forward of distributions as a morphism
   of bialgebras.
 
@@ -135,8 +138,9 @@ variable [∀ n, Module.Finite R (A ⧸ AugmentationIdeal R A ^ (n + 1))]
 variable (R A) in
 /-- The comultiplication of the algebra of distributions: the push-forward of distributions along
 the diagonal of the monoid scheme, given by the multiplication $`A \otimes A \to A`, followed by the
-identification of the distributions on $`G \times G` with `Dist(G) ⊗ Dist(G)`. It sends $`\mu` to
-the unique tensor `∑ μᵢ' ⊗ μᵢ''` with `μ (a * b) = ∑ μᵢ' a * μᵢ'' b`
+identification of the distributions on $`G \times G` with
+$`\operatorname{Dist}(G) \otimes \operatorname{Dist}(G)`. It sends $`\mu` to the unique tensor
+$`\sum \mu_i' \otimes \mu_i''` with $`\mu(a \cdot b) = \sum \mu_i'(a) \cdot \mu_i''(b)`
 ({forward}`TauCeti.Bialgebra.distributionAlgebraComul_eq_iff`). -/
 noncomputable def distributionAlgebraComul :
     distributionAlgebra R A →ₐ[R] distributionAlgebra R A ⊗[R] distributionAlgebra R A :=
@@ -152,8 +156,8 @@ theorem distributionAlgebraTensor_distributionAlgebraComul (μ : distributionAlg
   simp [distributionAlgebraComul]
 
 /-- *The comultiplication of distributions.* The comultiplication of {lean}`μ` is the tensor
-{lean}`t` of `Dist(G) ⊗ Dist(G)` exactly when the exterior product of {lean}`t` takes $`a \otimes b`
-to $`\mu(a \cdot b)` for all `a b : A`. -/
+{lean}`t` of $`\operatorname{Dist}(G) \otimes \operatorname{Dist}(G)` exactly when the exterior
+product of {lean}`t` takes $`a \otimes b` to $`\mu(a \cdot b)` for all $`a, b \in A`. -/
 theorem distributionAlgebraComul_eq_iff {μ : distributionAlgebra R A}
     {t : distributionAlgebra R A ⊗[R] distributionAlgebra R A} :
     distributionAlgebraComul R A μ = t ↔
@@ -165,7 +169,8 @@ theorem distributionAlgebraComul_eq_iff {μ : distributionAlgebra R A}
 
 variable (R A) in
 /-- The exterior product on triple tensors of distributions, the injective map
-`Dist(G) ⊗ (Dist(G) ⊗ Dist(G)) → Dist(G × (G × G))` used to check coassociativity. -/
+$`\operatorname{Dist}(G) \otimes (\operatorname{Dist}(G) \otimes \operatorname{Dist}(G)) \to \operatorname{Dist}(G \times (G \times G))`
+used to check coassociativity. -/
 private noncomputable def tripleDistributionAlgebraTensor :
     distributionAlgebra R A ⊗[R] (distributionAlgebra R A ⊗[R] distributionAlgebra R A) →ₐ[R]
       distributionAlgebra R (A ⊗[R] (A ⊗[R] A)) :=

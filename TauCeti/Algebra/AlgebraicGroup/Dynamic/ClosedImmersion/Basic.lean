@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Functor
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynamic Levi subgroups under closed immersions
 
 A morphism of affine group schemes carries the Levi subgroup of a cocharacter into the Levi
-subgroup of the induced cocharacter. If the morphism is injective on `R[T;T⁻¹] ⊗ A`-valued
+subgroup of the induced cocharacter. If the morphism is injective on $`R[T;T^{-1}] \otimes A`-valued
 points, Levi membership is detected by the ambient group, so the Levi subgroup is the inverse
 image of an ambient Levi subgroup. This injectivity holds for every closed immersion: in
 coordinates a closed immersion is a surjective bialgebra homomorphism, and pre-composition by
-one is injective on points (`BialgHom.mapDomain_injective_of_surjective`).
+one is injective on points ({name}`BialgHom.mapDomain_injective_of_surjective`).
 
 Consequently, a Hopf ideal cutting out the ambient Levi has image cutting out the Levi of the
 closed subgroup, which gives a representing closed subgroup scheme.
@@ -27,21 +30,21 @@ smoothness or finite-type assumption is needed.
 
 ## Main results
 
-* `TauCeti.Cocharacter.mapDomain_conjugate`: a group-scheme morphism commutes with generic
+* {forward}`TauCeti.Cocharacter.mapDomain_conjugate`: a group-scheme morphism commutes with generic
   cocharacter conjugation.
-* `TauCeti.Cocharacter.mem_levi_iff_of_injective`: an injective map on Laurent-valued points
-  detects Levi membership in the ambient group.
-* `TauCeti.Cocharacter.levi_eq_comap_of_injective`: under the same hypothesis, the Levi is the
-  inverse image of the ambient Levi.
-* `TauCeti.Cocharacter.mem_levi_iff_of_surjective` and
-  `TauCeti.Cocharacter.levi_eq_comap_of_surjective`: the closed-immersion specializations.
-* `TauCeti.Cocharacter.mem_quotientPointsSubgroup_map_iff_mem_levi` and
-  `TauCeti.Cocharacter.leviClosedSubgroupPointsIso`: the image of a Hopf ideal cutting out the
-  ambient Levi represents the Levi of the closed subgroup.
+* {forward}`TauCeti.Cocharacter.mem_levi_iff_of_injective`: an injective map on Laurent-valued
+  points detects Levi membership in the ambient group.
+* {forward}`TauCeti.Cocharacter.levi_eq_comap_of_injective`: under the same hypothesis, the Levi is
+  the inverse image of the ambient Levi.
+* {forward}`TauCeti.Cocharacter.mem_levi_iff_of_surjective` and
+  {forward}`TauCeti.Cocharacter.levi_eq_comap_of_surjective`: the closed-immersion specializations.
+* {forward}`TauCeti.Cocharacter.mem_quotientPointsSubgroup_map_iff_mem_levi` and
+  {forward}`TauCeti.Cocharacter.leviClosedSubgroupPointsIso`: the image of a Hopf ideal cutting out
+  the ambient Levi represents the Levi of the closed subgroup.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
 -/
 
 public section
@@ -91,9 +94,9 @@ theorem mapDomain_mem_levi (φ : H →ₐc[R] K)
   rw [mem_levi_iff, ← mapDomain_conjugate, ← mapDomain_constPoint,
     mem_levi_iff.mp hg]
 
-/-- If pre-composition by `φ` is injective on `LaurentPolynomial A`-valued points, a point is in
-the dynamic Levi exactly when its image lies in the ambient dynamic Levi. This applies to closed
-immersions, see `mem_levi_iff_of_surjective`. -/
+/-- If pre-composition by {lean}`φ` is injective on {lean}`LaurentPolynomial A`-valued points, a
+point is in the dynamic Levi exactly when its image lies in the ambient dynamic Levi. This applies
+to closed immersions, see {forward}`mem_levi_iff_of_surjective`. -/
 theorem mem_levi_iff_of_injective (φ : H →ₐc[R] K)
     (hφ : Function.Injective (BialgHom.mapDomain (A := LaurentPolynomial A) φ))
     (l : K →ₐc[R] LaurentPolynomial R)
@@ -105,8 +108,8 @@ theorem mem_levi_iff_of_injective (φ : H →ₐc[R] K)
   rw [mapDomain_conjugate, mapDomain_constPoint]
   exact mem_levi_iff.mp hg
 
-/-- If pre-composition by `φ` is injective on `LaurentPolynomial A`-valued points, the dynamic
-Levi is the inverse image of the ambient dynamic Levi. -/
+/-- If pre-composition by {lean}`φ` is injective on {lean}`LaurentPolynomial A`-valued points, the
+dynamic Levi is the inverse image of the ambient dynamic Levi. -/
 theorem levi_eq_comap_of_injective (φ : H →ₐc[R] K)
     (hφ : Function.Injective (BialgHom.mapDomain (A := LaurentPolynomial A) φ))
     (l : K →ₐc[R] LaurentPolynomial R) :
@@ -138,9 +141,9 @@ universe u v w
 
 variable {R : Type u} [CommRing R] {H K : _root_.CommHopfAlgCat.{v} R}
 
-/-- Let `φ` be a closed immersion and `J` a Hopf ideal cutting out the Levi of the induced
-cocharacter in the ambient group. Then the image of `J` cuts out the Levi of the closed
-subgroup. -/
+/-- Let {lean}`φ` be a closed immersion and {lean}`J` a Hopf ideal cutting out the Levi of the
+induced cocharacter in the ambient group. Then the image of {lean}`J` cuts out the Levi of the
+closed subgroup. -/
 theorem mem_quotientPointsSubgroup_map_iff_mem_levi (φ : H ⟶ K)
     (hφ : Function.Surjective φ.hom) (l : K →ₐc[R] LaurentPolynomial R) (J : HopfIdeal R H)
     (A : CommAlgCat.{w} R)

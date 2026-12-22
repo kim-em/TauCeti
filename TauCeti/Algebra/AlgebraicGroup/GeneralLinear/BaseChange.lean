@@ -8,21 +8,25 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Coordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the general linear group scheme
 
-The scheme-theoretic base change of `GL_n` along a morphism of commutative rings is canonically
-isomorphic to the general linear group scheme constructed directly over the target ring. This is
-the scheme-side form of `GeneralLinear.coordinateHopfAlgebraBaseChangeIso`.
+The scheme-theoretic base change of $`\operatorname{GL}_n` along a morphism of commutative rings is
+canonically isomorphic to the general linear group scheme constructed directly over the target ring.
+This is the scheme-side form of
+{name (full := TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeIso)}`GeneralLinear.coordinateHopfAlgebraBaseChangeIso`.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.groupSchemeBaseChangeIso`: the canonical base-change isomorphism for
-  general linear group schemes.
-* `TauCeti.GeneralLinear.hopfIdealBaseChangeIso`: the corresponding comparison for a closed
+* {forward}`TauCeti.GeneralLinear.groupSchemeBaseChangeIso`: the canonical base-change isomorphism
+  for general linear group schemes.
+* {forward}`TauCeti.GeneralLinear.hopfIdealBaseChangeIso`: the corresponding comparison for a closed
   subgroup presented by compatible Hopf ideals before and after base change, unfolded by
-  `TauCeti.GeneralLinear.hopfIdealBaseChangeIso_def`.
+  {forward}`TauCeti.GeneralLinear.hopfIdealBaseChangeIso_def`.
 -/
 
 public section
@@ -36,7 +40,8 @@ universe u
 variable (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
 variable (n : ℕ)
 
-/-- The canonical identification of the base change of `GL_n/R` with `GL_n/S`. -/
+/-- The canonical identification of the base change of $`\operatorname{GL}_n/R` with
+$`\operatorname{GL}_n/S`. -/
 noncomputable def groupSchemeBaseChangeIso :
     (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R S)))).mapGrp.obj
         (groupScheme R n) ≅ groupScheme S n :=
@@ -50,8 +55,8 @@ noncomputable def groupSchemeBaseChangeIso :
 
 /-! ## Closed subgroups under base change -/
 
-/-- The base change of the Hopf spectrum of the coordinate algebra of `GL_n/R`, expressed as the
-Hopf spectrum of the coordinate algebra constructed directly over `S`. -/
+/-- The base change of the Hopf spectrum of the coordinate algebra of $`\operatorname{GL}_n/R`,
+expressed as the Hopf spectrum of the coordinate algebra constructed directly over {lean}`S`. -/
 noncomputable def coordinateGroupSchemeBaseChangeIso :
     (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R S)))).mapGrp.obj
         ((AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj
@@ -129,8 +134,8 @@ theorem map_quotientSpecι_comp_coordinateGroupSchemeBaseChangeIso
   simp only [Iso.op_hom, Iso.symm_hom]
   rw [← op_comp, ← op_comp, he]
 
-/-- Base change carries a Hopf-ideal closed immersion into `GL_n/R` to the compatible
-Hopf-ideal closed immersion into `GL_n/S`. -/
+/-- Base change carries a Hopf-ideal closed immersion into $`\operatorname{GL}_n/R` to the
+compatible Hopf-ideal closed immersion into $`\operatorname{GL}_n/S`. -/
 theorem map_hopfIdealInclusion_comp_groupSchemeBaseChangeIso
     (I : HopfIdeal R (coordinateHopfAlgebra R n))
     (I' : HopfIdeal S (coordinateHopfAlgebra S n))

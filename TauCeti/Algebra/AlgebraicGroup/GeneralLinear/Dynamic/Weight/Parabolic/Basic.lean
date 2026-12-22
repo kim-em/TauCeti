@@ -10,28 +10,31 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Basi
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Representability
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representability of dynamic weight parabolics
 
-The weight-parabolic subgroup scheme of `GL_N` represents the dynamic parabolic attached to the
-cocharacter `t ↦ diag(t ^ w i)`. On points, both descriptions say exactly that the `(i,j)` entry
-vanishes whenever `w i < w j`.
+The weight-parabolic subgroup scheme of $`\operatorname{GL}_N` represents the dynamic parabolic
+attached to the cocharacter $`t \mapsto \operatorname{diag}(t^{w(i)})`. On points, both descriptions
+say exactly that the $`(i,j)` entry vanishes whenever $`w(i) < w(j)`.
 
 The dynamic defining Hopf ideal equals the explicit matrix ideal, so the comparison
 also identifies the infinitesimal subgroup structure.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.mem_weightParabolicDefiningPointsSubgroup_iff`: membership in
-  the Hopf-ideal cut-out agrees with dynamic-parabolic membership.
-* `TauCeti.GeneralLinear.Dynamic.weightParabolicPointsIso`: the natural representing
+* {forward}`TauCeti.GeneralLinear.Dynamic.mem_weightParabolicDefiningPointsSubgroup_iff`: membership
+  in the Hopf-ideal cut-out agrees with dynamic-parabolic membership.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightParabolicPointsIso`: the natural representing
   isomorphism.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section

@@ -7,12 +7,15 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Parabolic
 public import TauCeti.Algebra.AlgebraicGroup.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynamic subgroup functors
 
 The dynamic parabolic, Levi, and unipotent subgroups attached to a cocharacter are defined on
-points in `TauCeti.Algebra.AlgebraicGroup.Dynamic.Parabolic`. Their change-of-value-algebra
+points in {module}`TauCeti.Algebra.AlgebraicGroup.Dynamic.Parabolic`. Their change-of-value-algebra
 theorems make these families into group-valued functors. This file packages those functors and
 their natural inclusions into the ambient functor of points.
 
@@ -22,17 +25,19 @@ isomorphic to the functor of points of a commutative Hopf algebra.
 
 ## Main declarations
 
-* `TauCeti.Cocharacter.parabolicFunctor`: the dynamic parabolic as a group-valued functor.
-* `TauCeti.Cocharacter.leviFunctor`: the dynamic Levi as a group-valued functor.
-* `TauCeti.Cocharacter.unipotentFunctor`: the dynamic unipotent subgroup as a group-valued
+* {forward}`TauCeti.Cocharacter.parabolicFunctor`: the dynamic parabolic as a group-valued functor.
+* {forward}`TauCeti.Cocharacter.leviFunctor`: the dynamic Levi as a group-valued functor.
+* {forward}`TauCeti.Cocharacter.unipotentFunctor`: the dynamic unipotent subgroup as a group-valued
   functor.
-* `TauCeti.Cocharacter.parabolicFunctorIncl`, `leviFunctorIncl`, and `unipotentFunctorIncl`:
-  their natural inclusions into the ambient functor of points.
+* {forward}`TauCeti.Cocharacter.parabolicFunctorIncl`,
+  {forward (full := TauCeti.Cocharacter.leviFunctorIncl)}`leviFunctorIncl`, and
+  {forward (full := TauCeti.Cocharacter.unipotentFunctorIncl)}`unipotentFunctorIncl`: their natural
+  inclusions into the ambient functor of points.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 
 This is the functorial interface for the dynamic approach to parabolic, Levi, and unipotent
 subgroups.

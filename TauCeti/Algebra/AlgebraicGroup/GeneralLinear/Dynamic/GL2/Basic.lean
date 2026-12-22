@@ -8,40 +8,44 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Borel
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Borel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The upper-triangular Borel as a dynamic parabolic of `GL₂`
+# The upper-triangular Borel as a dynamic parabolic of $`\operatorname{GL}_2`
 
 For the cocharacter
 
-```text
+```
 lambda(t) = diag(t, 1)
 ```
 
-of `GL₂`, conjugation sends a matrix `!![a, b; c, d]` to
-`!![a, tb; t⁻¹c, d]`. Consequently the conjugate extends from the punctured affine line across
-the origin exactly when `c = 0`: the dynamic parabolic `P(lambda)` is the upper-triangular Borel.
-For such a matrix the limit at the origin is its diagonal part.
+of $`\operatorname{GL}_2`, conjugation sends a matrix {forward_lean}`!![a, b; c, d]` to
+$`\begin{pmatrix} a & tb \\ t^{-1}c & d \end{pmatrix}`. Consequently the conjugate extends from the
+punctured affine line across the origin exactly when $`c = 0`: the dynamic parabolic $`P(\lambda)`
+is the upper-triangular Borel. For such a matrix the limit at the origin is its diagonal part.
 
-The file specializes `TauCeti.GeneralLinear.weightCocharacter` at the weights `(1, 0)`. Thus the
-result holds over every commutative base ring and every commutative value algebra, including rings
-with zero divisors.
+The file specializes {name}`TauCeti.GeneralLinear.weightCocharacter` at the weights $`(1, 0)`. Thus
+the result holds over every commutative base ring and every commutative value algebra, including
+rings with zero divisors.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.GL2.dynamicCocharacter`: the coordinate bialgebra morphism of
-  `t ↦ diag(t, 1)`.
-* `TauCeti.GeneralLinear.Dynamic.GL2.mem_dynamicParabolic_iff`: its dynamic parabolic consists
-  exactly of upper-triangular invertible matrices.
-* `TauCeti.GeneralLinear.Dynamic.GL2.pointsMulEquiv_limit_dynamicCocharacter`: its dynamic limit is
-  the diagonal part of an upper-triangular matrix.
+* {forward}`TauCeti.GeneralLinear.Dynamic.GL2.dynamicCocharacter`: the coordinate bialgebra morphism
+  of $`t \mapsto \operatorname{diag}(t, 1)`.
+* {forward}`TauCeti.GeneralLinear.Dynamic.GL2.mem_dynamicParabolic_iff`: its dynamic parabolic
+  consists exactly of upper-triangular invertible matrices.
+* {forward}`TauCeti.GeneralLinear.Dynamic.GL2.pointsMulEquiv_limit_dynamicCocharacter`: its dynamic
+  limit is the diagonal part of an upper-triangular matrix.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 
-This supplies the explicit `GL₂` check for the dynamic approach to parabolic subgroups.
+This supplies the explicit $`\operatorname{GL}_2` check for the dynamic approach to parabolic
+subgroups.
 -/
 
 public section
@@ -58,12 +62,13 @@ namespace GL2
 
 section Coordinate
 
-/-- The bialgebra morphism representing the standard cocharacter `t ↦ diag(t, 1)`. -/
+/-- The bialgebra morphism representing the standard cocharacter
+$`t \mapsto \operatorname{diag}(t, 1)`. -/
 noncomputable def dynamicCocharacter :
     coordinateHopfAlgebra R 2 →ₐc[R] LaurentPolynomial R :=
   weightCocharacter (R := R) (UpperTriangular.weights 2)
 
-/-- The standard dynamic cocharacter is the weight cocharacter for weights `(1, 0)`. -/
+/-- The standard dynamic cocharacter is the weight cocharacter for weights $`(1, 0)`. -/
 theorem dynamicCocharacter_eq_weightCocharacter :
     dynamicCocharacter (R := R) = weightCocharacter (R := R) (UpperTriangular.weights 2) := by
   rfl
@@ -74,7 +79,8 @@ section Dynamic
 
 variable {A : Type v} [CommRing A] [Algebra R A]
 
-/-- Membership in the dynamic parabolic for `t ↦ diag(t, 1)` is exactly upper triangularity. -/
+/-- Membership in the dynamic parabolic for $`t \mapsto \operatorname{diag}(t, 1)` is exactly upper
+triangularity. -/
 @[simp]
 theorem mem_dynamicParabolic_iff
     (g : WithConv (coordinateHopfAlgebra R 2 →ₐ[R] A)) :
@@ -134,8 +140,9 @@ theorem pointsMulEquiv_limit_dynamicCocharacter
     exact hnormalized
   exact hdynamic hg
 
-/-- As subgroups of convolution points, the dynamic parabolic for `t ↦ diag(t, 1)` is the
-preimage of the upper-triangular Borel under the general-linear point equivalence. -/
+/-- As subgroups of convolution points, the dynamic parabolic for
+$`t \mapsto \operatorname{diag}(t, 1)` is the preimage of the upper-triangular Borel under the
+general-linear point equivalence. -/
 theorem dynamicParabolic_eq_borelComap :
     Cocharacter.parabolic A (dynamicCocharacter (R := R)) =
       (GL2Borel A).comap (pointsMulEquiv (R := R) (A := A) 2).toMonoidHom := by

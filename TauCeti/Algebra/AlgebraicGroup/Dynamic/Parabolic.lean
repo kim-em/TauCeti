@@ -11,73 +11,83 @@ import Mathlib.Algebra.Group.End
 import Mathlib.Tactic.Group
 import TauCeti.Algebra.Algebra.Tower
 import TauCeti.Algebra.Polynomial.Laurent.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dynamic parabolic, unipotent and Levi subgroups of a cocharacter
 
-Let `H` be a commutative Hopf algebra over `R`, so that `Spec H` is an affine group scheme `G`,
-and let `l : H →ₐc[R] R[T;T⁻¹]` be a **cocharacter**, that is, a homomorphism of group schemes
-`𝔾ₘ → G` written contravariantly on coordinate rings. The *dynamic method* attaches to `l`
-three subgroups
-of the convolution group `G(A) = H →ₐ[R] A` of `A`-points, for every commutative `R`-algebra `A`,
-using only limits of one-parameter conjugation and no root data:
+Let $`H` be a commutative Hopf algebra over $`R`, so that $`\operatorname{Spec} H` is an affine
+group scheme $`G`, and let $`l`, a bialgebra homomorphism from $`H` to $`R[T;T^{-1}]`, be a
+*cocharacter*, that is, a homomorphism of group schemes $`\mathbb{G}_m \to G` written
+contravariantly on coordinate rings. The _dynamic method_ attaches to $`l` three subgroups of the
+convolution group $`G(A)` (the $`R`-algebra homomorphisms from $`H` to $`A`) of $`A`-points, for
+every commutative $`R`-algebra $`A`, using only limits of one-parameter conjugation and no root
+data:
 
-* the **parabolic** `P(l)(A)`: the points `g` for which `t ↦ l(t) · g · l(t)⁻¹` extends over
-  `t = 0`;
-* the **Levi** `Z(l)(A)`: the points centralized by `l`;
-* the **unipotent** subgroup `U(l)(A)`: the points whose limit at `t = 0` is the identity.
+* the *parabolic* $`P(l)(A)`: the points $`g` for which $`t \mapsto l(t) \cdot g \cdot l(t)^{-1}`
+  extends over $`t = 0`;
+* the *Levi* $`Z(l)(A)`: the points centralized by $`l`;
+* the *unipotent* subgroup $`U(l)(A)`: the points whose limit at $`t = 0` is the identity.
 
 Everything is phrased on the functor of points, which is where these conditions are honest: the
-conjugate of `g` by the *generic* point `l(T)` is a point of `G` with values in the Laurent
-polynomial ring `A[T;T⁻¹]`, and `g` lies in `P(l)(A)` exactly when that conjugate lies in the
-image of the points with values in `A[X]`. Since `A[X] → A[T;T⁻¹]` is injective the extension is
-unique, so extending and then evaluating at `X = 0` is a group homomorphism
-`limit : P(l)(A) → G(A)`, whose kernel is `U(l)(A)`.
+conjugate of $`g` by the _generic_ point $`l(T)` is a point of $`G` with values in the Laurent
+polynomial ring $`A[T;T^{-1}]`, and $`g` lies in $`P(l)(A)` exactly when that conjugate lies in the
+image of the points with values in $`A[X]`. Since $`A[X] \to A[T;T^{-1}]` is injective the extension
+is unique, so extending and then evaluating at $`X = 0` is a group homomorphism
+{forward (full := TauCeti.Cocharacter.limit)}`limit` $`: P(l)(A) \to G(A)`, whose kernel is
+$`U(l)(A)`.
 
-The main theorem is the **Levi decomposition on points**: `limit` takes values in `Z(l)(A)` and
-restricts to the identity there, so it is a retraction of `P(l)(A)` onto `Z(l)(A)`. Consequently
-`U(l)(A)` and `Z(l)(A)` generate `P(l)(A)`, meet trivially, and the resulting factorization is
-unique; `U(l)(A)` is moreover normalized by `P(l)(A)`. That `limit g` is centralized by `l` is
-the generic identity `l(T) · F(X) · l(T)⁻¹ = F(T · X)` over `A[X][T;T⁻¹]`, proved by comparing
-two substitutions inside `A[T;T⁻¹][T';T'⁻¹]`, where the cocycle relation
-`l(T · T') = l(T) · l(T')` is available; specializing that identity at `X = 0` gives the
+The main theorem is the *Levi decomposition on points*:
+{forward (full := TauCeti.Cocharacter.limit)}`limit` takes values in $`Z(l)(A)` and restricts to the
+identity there, so it is a retraction of $`P(l)(A)` onto $`Z(l)(A)`. Consequently $`U(l)(A)` and
+$`Z(l)(A)` generate $`P(l)(A)`, meet trivially, and the resulting factorization is unique;
+$`U(l)(A)` is moreover normalized by $`P(l)(A)`. That
+{forward (full := TauCeti.Cocharacter.limit)}`limit` of $`g` is centralized by $`l` is the generic
+identity $`l(T) \cdot F(X) \cdot l(T)^{-1} = F(T \cdot X)` over $`A[X][T;T^{-1}]`, proved by
+comparing two substitutions inside $`A[T;T^{-1}][T';T'^{-1}]`, where the cocycle relation
+$`l(T \cdot T') = l(T) \cdot l(T')` is available; specializing that identity at $`X = 0` gives the
 statement.
 
-All three subgroups are preserved by change of value algebra, so they are subgroup functors of
-the functor of points, and `limit` is natural. Representability of these subfunctors by closed
-subschemes is not addressed here. For a commutative affine group the whole construction
-degenerates: `P(l)` and `Z(l)` are everything and `U(l)` is trivial.
+All three subgroups are preserved by change of value algebra, so they are subgroup functors of the
+functor of points, and {forward (full := TauCeti.Cocharacter.limit)}`limit` is natural.
+Representability of these subfunctors by closed subschemes is not addressed here. For a commutative
+affine group the whole construction degenerates: $`P(l)` and $`Z(l)` are everything and $`U(l)` is
+trivial.
 
 ## Main declarations
 
-* `TauCeti.Cocharacter.conjugate`: conjugation by the generic point `l(T)`.
-* `TauCeti.Cocharacter.parabolic`, `TauCeti.Cocharacter.levi` and
-  `TauCeti.Cocharacter.unipotent`: the three dynamic subgroups.
-* `TauCeti.Cocharacter.limit`: the limit homomorphism `P(l)(A) → G(A)`.
-* `TauCeti.Cocharacter.toConv_aeval_unit_comp_extend`: the extension over `t = 0` of the conjugates
-  of a point has the value `l(u) · g · l(u)⁻¹` at each unit `u`.
-* `TauCeti.Cocharacter.limit_of_mem_levi` and `TauCeti.Cocharacter.limit_mem_levi`: the limit is
-  a retraction of the dynamic parabolic onto its Levi subgroup.
-* `TauCeti.Cocharacter.coeff_coeff_conjugate_conjugate`: the cocycle identity for conjugation by
-  the generic point, on coefficients.
-* `TauCeti.Cocharacter.unipotent_sup_levi`, `TauCeti.Cocharacter.unipotent_inf_levi`,
-  `TauCeti.Cocharacter.conj_mem_unipotent` and
-  `TauCeti.Cocharacter.eq_of_unipotent_mul_levi_eq`: the Levi decomposition.
-* `TauCeti.Cocharacter.parabolic_le_comap`, `TauCeti.Cocharacter.levi_le_comap` and
-  `TauCeti.Cocharacter.unipotent_le_comap`: the three subgroups are subgroup functors.
+* {forward}`TauCeti.Cocharacter.conjugate`: conjugation by the generic point $`l(T)`.
+* {forward}`TauCeti.Cocharacter.parabolic`, {forward}`TauCeti.Cocharacter.levi` and
+  {forward}`TauCeti.Cocharacter.unipotent`: the three dynamic subgroups.
+* {forward}`TauCeti.Cocharacter.limit`: the limit homomorphism $`P(l)(A) \to G(A)`.
+* {forward}`TauCeti.Cocharacter.toConv_aeval_unit_comp_extend`: the extension over $`t = 0` of the
+  conjugates of a point has the value $`l(u) \cdot g \cdot l(u)^{-1}` at each unit $`u`.
+* {forward}`TauCeti.Cocharacter.limit_of_mem_levi` and
+  {forward}`TauCeti.Cocharacter.limit_mem_levi`: the limit is a retraction of the dynamic parabolic
+  onto its Levi subgroup.
+* {forward}`TauCeti.Cocharacter.coeff_coeff_conjugate_conjugate`: the cocycle identity for
+  conjugation by the generic point, on coefficients.
+* {forward}`TauCeti.Cocharacter.unipotent_sup_levi`,
+  {forward}`TauCeti.Cocharacter.unipotent_inf_levi`,
+  {forward}`TauCeti.Cocharacter.conj_mem_unipotent` and
+  {forward}`TauCeti.Cocharacter.eq_of_unipotent_mul_levi_eq`: the Levi decomposition.
+* {forward}`TauCeti.Cocharacter.parabolic_le_comap`, {forward}`TauCeti.Cocharacter.levi_le_comap`
+  and {forward}`TauCeti.Cocharacter.unipotent_le_comap`: the three subgroups are subgroup functors.
 
-* `BialgHom.conj_genericPoint_mem_levi_iff`: a point of `P(l)` conjugates the generic point
-  `l(T)` into `Z(l)` exactly when it lies in `Z(l)`.
+* {forward}`BialgHom.conj_genericPoint_mem_levi_iff`: a point of $`P(l)` conjugates the generic
+  point $`l(T)` into $`Z(l)` exactly when it lies in $`Z(l)`.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 
 The polynomial and Laurent point maps are developed for bialgebras in
-`TauCeti.Algebra.AlgebraicGroup.Dynamic.Points`. The subgroup constructions here additionally
-use the antipode, and are formulated for possibly noncommutative Hopf algebras as well.
+{module}`TauCeti.Algebra.AlgebraicGroup.Dynamic.Points`. The subgroup constructions here
+additionally use the antipode, and are formulated for possibly noncommutative Hopf algebras as well.
 -/
 
 public section
@@ -96,13 +106,13 @@ variable [_root_.HopfAlgebra R H]
 /-! ### Conjugation by the generic point -/
 
 variable (A) in
-/-- **Conjugation by the generic point of a cocharacter**: the group homomorphism
-`G(A) → G(A[T;T⁻¹])` sending an `A`-point `g` to `l(T) · g · l(T)⁻¹`. -/
+/-- *Conjugation by the generic point of a cocharacter*: the group homomorphism
+$`G(A) \to G(A[T;T^{-1}])` sending an {lean}`A`-point $`g` to $`l(T) \cdot g \cdot l(T)^{-1}`. -/
 noncomputable def conjugate (l : H →ₐc[R] LaurentPolynomial R) :
     WithConv (H →ₐ[R] A) →* WithConv (H →ₐ[R] LaurentPolynomial A) :=
   (MulAut.conj (genericPoint A l)).toMonoidHom.comp (constPoint A)
 
-/-- Conjugation by the generic point acts as `g ↦ l(T) · g · l(T)⁻¹`. -/
+/-- Conjugation by the generic point acts as $`g \mapsto l(T) \cdot g \cdot l(T)^{-1}`. -/
 @[simp]
 theorem conjugate_apply (l : H →ₐc[R] LaurentPolynomial R) (g : WithConv (H →ₐ[R] A)) :
     conjugate A l g = genericPoint A l * constPoint A g * (genericPoint A l)⁻¹ := by
@@ -112,8 +122,8 @@ section Naturality
 
 variable (φ : A →ₐ[R] B) (l : H →ₐc[R] LaurentPolynomial R)
 
-/-- **Conjugation by the generic point, pushed forward along an arbitrary homomorphism `ψ` out of
-`A[T;T⁻¹]`**: it becomes conjugation by the value of the cocharacter at the image of `T`. -/
+/-- *Conjugation by the generic point, pushed forward along an arbitrary homomorphism {lean}`ψ` out
+of $`A[T;T^{-1}]`*: it becomes conjugation by the value of the cocharacter at the image of $`T`. -/
 theorem mapValue_conjugate {C : Type*} [CommSemiring C] [Algebra R C]
     (ψ : LaurentPolynomial A →ₐ[R] C) (g : WithConv (H →ₐ[R] A)) :
     AlgHom.mapValue ψ (conjugate A l g) =
@@ -124,8 +134,8 @@ theorem mapValue_conjugate {C : Type*} [CommSemiring C] [Algebra R C]
     mapValue_pointsHom, constPoint_apply, ← AlgHom.mapValue_apply, AlgHom.mapValue_comp,
     MonoidHom.comp_apply]
 
-/-- Evaluating generic conjugation at a unit `u` is conjugation by the value of the cocharacter
-at `u`. -/
+/-- Evaluating generic conjugation at a unit {lean}`u` is conjugation by the value of the
+cocharacter at {lean}`u`. -/
 theorem _root_.BialgHom.mapValue_laurentEval_conjugate (u : Aˣ) (g : WithConv (H →ₐ[R] A)) :
     AlgHom.mapValue ((laurentEval (R := A) u).restrictScalars R) (conjugate A l g) =
       pointsHom A l u * g * (pointsHom A l u)⁻¹ := by
@@ -146,7 +156,7 @@ theorem mapValue_laurentEval_one_conjugate (g : WithConv (H →ₐ[R] A)) :
       (conjugate A l g) = g := by
   simpa using l.mapValue_laurentEval_conjugate 1 g
 
-/-- **Conjugation by the generic point is natural in the value algebra.** -/
+/-- *Conjugation by the generic point is natural in the value algebra.* -/
 theorem mapValue_conjugate_mapAlgHom (g : WithConv (H →ₐ[R] A)) :
     AlgHom.mapValue (AddMonoidAlgebra.mapAlgHom ℤ φ) (conjugate A l g) =
       conjugate B l (AlgHom.mapValue φ g) := by
@@ -157,10 +167,10 @@ end Naturality
 /-! ### The dynamic parabolic and its limit homomorphism -/
 
 variable (A) in
-/-- **The dynamic parabolic subgroup `P(l)(A)`**: the `A`-points `g` of the affine group such
-that the conjugate `l(T) · g · l(T)⁻¹` extends over the origin, that is, lies in the image of
-the `A[X]`-points. Geometrically, these are the points for which `lim_{t → 0} l(t) g l(t)⁻¹`
-exists. -/
+/-- *The dynamic parabolic subgroup $`P(l)(A)`*: the {lean}`A`-points $`g` of the affine group such
+that the conjugate $`l(T) \cdot g \cdot l(T)^{-1}` extends over the origin, that is, lies in the
+image of the $`A[X]`-points. Geometrically, these are the points for which
+$`\lim_{t \to 0} l(t) g l(t)^{-1}` exists. -/
 noncomputable def parabolic (l : H →ₐc[R] LaurentPolynomial R) :
     Subgroup (WithConv (H →ₐ[R] A)) :=
   (ofPolyPoint (R := R) (H := H) A).range.comap (conjugate A l)
@@ -193,7 +203,7 @@ theorem mem_parabolic_iff_forall_coeff_conjugate_eq_zero {g : WithConv (H →ₐ
     exact congrArg toConv hF
 
 variable (A l) in
-/-- The unique `A[X]`-point extending the conjugate of a point of the dynamic parabolic. -/
+/-- The unique $`A[X]`-point extending the conjugate of a point of the dynamic parabolic. -/
 noncomputable def extend : parabolic A l →* WithConv (H →ₐ[R] Polynomial A) :=
   (MonoidHom.ofInjective (ofPolyPoint_injective (R := R) (H := H) A)).symm.toMonoidHom.comp
     (MonoidHom.codRestrict ((conjugate A l).comp (parabolic A l).subtype) _ fun g => g.property)
@@ -213,9 +223,9 @@ theorem extend_unique {g : parabolic A l} {F : WithConv (H →ₐ[R] Polynomial 
   ofPolyPoint_injective A (by rw [ofPolyPoint_extend, hF])
 
 variable (A l) in
-/-- **The limit homomorphism** `P(l)(A) → G(A)`, `g ↦ lim_{t → 0} l(t) g l(t)⁻¹`. It is a group
-homomorphism because it is the composite of two group homomorphisms: extension over the origin
-and evaluation there. -/
+/-- *The limit homomorphism* $`P(l)(A) \to G(A)`, $`g \mapsto \lim_{t \to 0} l(t) g l(t)^{-1}`. It
+is a group homomorphism because it is the composite of two group homomorphisms: extension over the
+origin and evaluation there. -/
 noncomputable def limit : parabolic A l →* WithConv (H →ₐ[R] A) :=
   (evalZeroPoint A).comp (extend A l)
 
@@ -233,8 +243,8 @@ theorem limit_apply_eq_coeff_conjugate (g : parabolic A l) (h : H) :
   exact (Finsupp.mapDomain_apply_of_injective
     (Nat.castEmbedding (R := ℤ)).injective _ 0).symm
 
-/-- Evaluating the extending conjugation family at a unit `u` gives the conjugate of the original
-point by the value of the cocharacter at `u`. -/
+/-- Evaluating the extending conjugation family at a unit {lean}`u` gives the conjugate of the
+original point by the value of the cocharacter at {lean}`u`. -/
 theorem toConv_aeval_unit_comp_extend (g : parabolic A l) (u : Aˣ) :
     toConv (((Polynomial.aeval (u : A)).restrictScalars R).comp (extend A l g).ofConv) =
       pointsHom A l u * g.val * (pointsHom A l u)⁻¹ := by
@@ -260,13 +270,13 @@ theorem toConv_aeval_one_comp_extend (g : parabolic A l) :
 /-! ### The Levi and unipotent parts -/
 
 variable (A) in
-/-- **The dynamic Levi subgroup `Z(l)(A)`**: the `A`-points centralized by the cocharacter, that
-is, those fixed by conjugation by the generic point `l(T)`. -/
+/-- *The dynamic Levi subgroup $`Z(l)(A)`*: the {lean}`A`-points centralized by the cocharacter,
+that is, those fixed by conjugation by the generic point $`l(T)`. -/
 noncomputable def levi (l : H →ₐc[R] LaurentPolynomial R) :
     Subgroup (WithConv (H →ₐ[R] A)) :=
   MonoidHom.eqLocus (conjugate A l) (constPoint A)
 
-/-- Membership in the Levi subgroup means being fixed by conjugation by `l(T)`. -/
+/-- Membership in the Levi subgroup means being fixed by conjugation by $`l(T)`. -/
 theorem mem_levi_iff {g : WithConv (H →ₐ[R] A)} :
     g ∈ levi A l ↔ conjugate A l g = constPoint A g :=
   Iff.rfl
@@ -292,8 +302,8 @@ theorem limit_of_mem_levi {g : WithConv (H →ₐ[R] A)} (hg : g ∈ levi A l) :
   rw [limit_apply, extend_of_mem_levi hg, evalZeroPoint_constPolyPoint]
 
 variable (A l) in
-/-- **The dynamic unipotent subgroup `U(l)(A)`**: the points of the dynamic parabolic whose limit
-is the identity. It is the kernel of the limit homomorphism, hence normal in `P(l)(A)`. -/
+/-- *The dynamic unipotent subgroup $`U(l)(A)`*: the points of the dynamic parabolic whose limit
+is the identity. It is the kernel of the limit homomorphism, hence normal in $`P(l)(A)`. -/
 noncomputable def unipotent : Subgroup (WithConv (H →ₐ[R] A)) :=
   (limit A l).ker.map (parabolic A l).subtype
 
@@ -325,7 +335,7 @@ theorem eq_one_of_mem_unipotent_of_mem_levi {g : WithConv (H →ₐ[R] A)} (hu :
 
 /-! ### Cocharacter values, and the commutative case -/
 
-/-- **The values of the cocharacter lie in its own Levi subgroup.** They commute with the generic
+/-- *The values of the cocharacter lie in its own Levi subgroup.* They commute with the generic
 point because the multiplicative group is commutative. -/
 theorem pointsHom_mem_levi (u : Aˣ) : pointsHom A l u ∈ levi A l := by
   set v := Units.map (IsScalarTower.toAlgHom R A (LaurentPolynomial A)).toMonoidHom u
@@ -338,7 +348,7 @@ theorem pointsHom_mem_levi (u : Aˣ) : pointsHom A l u ∈ levi A l := by
     mul_inv_cancel, mul_one]
 
 variable (l) in
-/-- The generic point `λ(T)` of a cocharacter lies in its own Levi subgroup. -/
+/-- The generic point $`\lambda(T)` of a cocharacter lies in its own Levi subgroup. -/
 theorem genericPoint_mem_levi : genericPoint A l ∈ levi (LaurentPolynomial A) l := by
   rw [genericPoint_eq_pointsHom]
   exact pointsHom_mem_levi _
@@ -367,7 +377,7 @@ section Functoriality
 
 variable (φ : A →ₐ[R] B)
 
-/-- **The dynamic parabolic is a subgroup functor**: it is preserved by change of value
+/-- *The dynamic parabolic is a subgroup functor*: it is preserved by change of value
 algebra. -/
 theorem parabolic_le_comap : parabolic A l ≤ (parabolic B l).comap (AlgHom.mapValue φ) := by
   intro g hg
@@ -422,21 +432,25 @@ theorem constPoint_mem_unipotent {g : WithConv (H →ₐ[R] A)} (hg : g ∈ unip
 section LeviRetraction
 
 variable (R A) in
-/-- The substitution `T ↦ T · T'`, as an `R`-algebra homomorphism
-`A[T;T⁻¹] → A[T;T⁻¹][T';T'⁻¹]`: the Laurent comultiplication `LaurentPolynomial.comulRingHom`. -/
+/-- The substitution $`T \mapsto T \cdot T'`, as an {lean}`R`-algebra homomorphism
+$`A[T;T^{-1}] \to A[T;T^{-1}][T';T'^{-1}]`: the Laurent comultiplication
+{name}`LaurentPolynomial.comulRingHom`.
+-/
 private noncomputable def prodSubst :
     LaurentPolynomial A →ₐ[R] LaurentPolynomial (LaurentPolynomial A) :=
   { LaurentPolynomial.comulRingHom A with
     commutes' r := by
       simp [LaurentPolynomial.algebraMap_apply] }
 
-/-- The substitution `T ↦ T · T'` agrees pointwise with `LaurentPolynomial.comulRingHom`. -/
+/-- The substitution $`T \mapsto T \cdot T'` agrees pointwise with
+{name}`LaurentPolynomial.comulRingHom`. -/
 private theorem prodSubst_apply (p : LaurentPolynomial A) :
     prodSubst R A p = LaurentPolynomial.comulRingHom A p :=
   rfl
 
 variable (R A) in
-/-- The substitution `X ↦ T · X`, as an `R`-algebra homomorphism `A[X] → A[X][T;T⁻¹]`. -/
+/-- The substitution $`X \mapsto T \cdot X`, as an {lean}`R`-algebra homomorphism
+$`A[X] \to A[X][T;T^{-1}]`. -/
 private noncomputable def scaleSubst :
     Polynomial A →ₐ[R] LaurentPolynomial (Polynomial A) :=
   (Polynomial.aeval (R := A)
@@ -480,8 +494,8 @@ private theorem mapAlgHom_evalZero_comp_scaleSubst :
         ((Polynomial.aeval (0 : A)).restrictScalars R) := by
   ext a <;> simp [scaleSubst_C, scaleSubst_X]
 
-/-- **The cocycle identity for generic conjugation**: conjugating by `l(T)` and then by `l(T')`
-is conjugating by `l(T · T')`. -/
+/-- *The cocycle identity for generic conjugation*: conjugating by $`l(T)` and then by $`l(T')`
+is conjugating by $`l(T \cdot T')`. -/
 private theorem conjugate_conjugate (g : WithConv (H →ₐ[R] A)) :
     conjugate (LaurentPolynomial A) l (conjugate A l g) =
       AlgHom.mapValue (prodSubst R A) (conjugate A l g) := by
@@ -496,24 +510,26 @@ private theorem conjugate_conjugate (g : WithConv (H →ₐ[R] A)) :
   rw [← hconj, ← map_mul, mapValue_conjugate, map_prodSubst_genericUnit,
     prodSubst_comp_const]
 
-/-- The coefficients of the substitution `T ↦ T · T'` are concentrated on the diagonal. -/
+/-- The coefficients of the substitution $`T \mapsto T \cdot T'` are concentrated on the diagonal.
+-/
 private theorem coeff_coeff_prodSubst (p : LaurentPolynomial A) (m n : ℤ) :
     ((prodSubst R A p).coeff n).coeff m = if m = n then p.coeff n else 0 := by
   rw [prodSubst_apply, LaurentPolynomial.coeff_comulRingHom,
     ← LaurentPolynomial.single_eq_C_mul_T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
 
-/-- **The cocycle identity for generic conjugation, on coefficients.** Conjugating
-`l(T) · g · l(T)⁻¹` once more by `l(T')` only produces monomials in `T · T'`: the coefficient of
-`T'ⁿ Tᵐ` is the coefficient of `Tⁿ` in `l(T) · g · l(T)⁻¹` when `m = n`, and zero otherwise. -/
+/-- *The cocycle identity for generic conjugation, on coefficients.* Conjugating
+$`l(T) \cdot g \cdot l(T)^{-1}` once more by $`l(T')` only produces monomials in $`T \cdot T'`: the
+coefficient of $`T'^n T^m` is the coefficient of $`T^n` in $`l(T) \cdot g \cdot l(T)^{-1}` when
+$`m = n`, and zero otherwise. -/
 theorem coeff_coeff_conjugate_conjugate (g : WithConv (H →ₐ[R] A)) (h : H) (m n : ℤ) :
     (((conjugate (LaurentPolynomial A) l (conjugate A l g)).ofConv h).coeff n).coeff m =
       if m = n then ((conjugate A l g).ofConv h).coeff n else 0 := by
   rw [conjugate_conjugate, AlgHom.mapValue_apply, ofConv_toConv, AlgHom.comp_apply,
     coeff_coeff_prodSubst]
 
-/-- **The limit of a point of the dynamic parabolic lies in the Levi subgroup.** Together with
-`limit_of_mem_levi` this exhibits the limit homomorphism as a retraction of the dynamic parabolic
-onto its Levi subgroup. -/
+/-- *The limit of a point of the dynamic parabolic lies in the Levi subgroup.* Together with
+{name}`limit_of_mem_levi` this exhibits the limit homomorphism as a retraction of the dynamic
+parabolic onto its Levi subgroup. -/
 theorem limit_mem_levi (g : parabolic A l) : limit A l g ∈ levi A l := by
   have hF : AlgHom.mapValue (Polynomial.toLaurentAlg.restrictScalars R) (extend A l g) =
       conjugate A l (g : WithConv (H →ₐ[R] A)) := by
@@ -560,7 +576,7 @@ theorem mul_limit_inv_mem_unipotent {g : WithConv (H →ₐ[R] A)} (hg : g ∈ p
       ⟨g, hg⟩ * (⟨limit A l ⟨g, hg⟩, levi_le_parabolic hz⟩ : parabolic A l)⁻¹ := rfl
   rw [hsplit, map_mul, map_inv, limit_of_mem_levi hz, mul_inv_cancel]
 
-/-- **The dynamic Levi decomposition, on points**: every point of the dynamic parabolic is a
+/-- *The dynamic Levi decomposition, on points*: every point of the dynamic parabolic is a
 point of its unipotent part times a point of its Levi part. -/
 theorem exists_mem_unipotent_mem_levi {g : WithConv (H →ₐ[R] A)} (hg : g ∈ parabolic A l) :
     ∃ u ∈ unipotent A l, ∃ z ∈ levi A l, g = u * z :=
@@ -633,8 +649,9 @@ theorem commute_pointsHom_of_mem_levi (l : H →ₐc[R] LaurentPolynomial R)
   rw [l.mapValue_laurentEval_conjugate t g, heval] at h
   exact ((mul_inv_eq_iff_eq_mul).mp h).symm
 
-/-- **The normalizer of the dynamic Levi in the dynamic parabolic, on points.** A point `p` of
-`P(λ)` conjugates the generic point `λ(T)` into `Z(λ)` exactly when `p` lies in `Z(λ)`. -/
+/-- *The normalizer of the dynamic Levi in the dynamic parabolic, on points.* A point {lean}`p` of
+$`P(\lambda)` conjugates the generic point $`\lambda(T)` into $`Z(\lambda)` exactly when {lean}`p`
+lies in $`Z(\lambda)`. -/
 theorem conj_genericPoint_mem_levi_iff (l : H →ₐc[R] LaurentPolynomial R)
     {p : WithConv (H →ₐ[R] A)} (hp : p ∈ parabolic A l) :
     constPoint A p * genericPoint A l * (constPoint A p)⁻¹ ∈ levi (LaurentPolynomial A) l ↔

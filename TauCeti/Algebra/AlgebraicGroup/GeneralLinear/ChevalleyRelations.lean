@@ -6,45 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley relations for the root subgroups of the general linear group
 
-For distinct indices, `TauCeti.GeneralLinear.rootSubgroupPoints` identifies an additive-group
-point of parameter `c` with the elementary matrix
+For distinct indices, {name}`TauCeti.GeneralLinear.rootSubgroupPoints` identifies an additive-group
+point of parameter $`c` with the elementary matrix
 
-```text
+```
 xᵢⱼ(c) = 1 + c Eᵢⱼ.
 ```
 
 This file transports the type-A Chevalley commutator relations from elementary matrices to the
-functor of points of `GLₙ`. If two index pairs do not chain, their root-subgroup values commute.
-For three distinct indices, the chaining relation is
+functor of points of $`\operatorname{GL}_n`. If two index pairs do not chain, their root-subgroup
+values commute. For three distinct indices, the chaining relation is
 
-```text
+```
 ⁅xᵢⱼ(c), xⱼₗ(d)⁆ = xᵢₗ(cd).
 ```
 
-The product `cd` is multiplication in the value algebra, not the convolution product on
-`𝔾ₐ(A)`, which corresponds to addition. The additive-group operation
-`TauCeti.AdditiveGroup.gaPointParamMul` packages this distinction and is natural in the value
+The product $`cd` is multiplication in the value algebra, not the convolution product on
+$`\mathbb{G}_a(A)`, which corresponds to addition. The additive-group operation
+{name}`TauCeti.AdditiveGroup.gaPointParamMul` packages this distinction and is natural in the value
 algebra.
 
-This file supplies, for the worked example `GLₙ` over an arbitrary commutative base ring, the
-commutator relations required of a pinned Chevalley--Demazure group scheme. The pinning equations
-and the general Chevalley--Demazure construction are not covered here.
+This file supplies, for the worked example $`\operatorname{GL}_n` over an arbitrary commutative base
+ring, the commutator relations required of a pinned Chevalley--Demazure group scheme. The pinning
+equations and the general Chevalley--Demazure construction are not covered here.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.commute_rootSubgroupPoints`: root subgroups at non-chaining index pairs
-  commute.
-* `TauCeti.GeneralLinear.commutatorElement_rootSubgroupPoints`: the type-A Chevalley commutator
-  relation on algebra-valued points.
+* {forward}`TauCeti.GeneralLinear.commute_rootSubgroupPoints`: root subgroups at non-chaining index
+  pairs commute.
+* {forward}`TauCeti.GeneralLinear.commutatorElement_rootSubgroupPoints`: the type-A Chevalley
+  commutator relation on algebra-valued points.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §11.3.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §11.3.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
 -/
 
 public section
@@ -62,8 +65,8 @@ variable {N : ℕ} {i j k l : Fin N}
 
 /-- Root-subgroup values at two non-chaining index pairs commute.
 
-The hypotheses `j ≠ k` and `l ≠ i` say that the sum of the corresponding roots is neither a root
-nor zero; the remaining hypotheses ensure that both elementary matrices are root-subgroup
+The hypotheses $`j \ne k` and $`l \ne i` say that the sum of the corresponding roots is neither a
+root nor zero; the remaining hypotheses ensure that both elementary matrices are root-subgroup
 values. -/
 theorem commute_rootSubgroupPoints (hij : i ≠ j) (hkl : k ≠ l)
     (hjk : j ≠ k) (hli : l ≠ i)
@@ -75,15 +78,15 @@ theorem commute_rootSubgroupPoints (hij : i ≠ j) (hkl : k ≠ l)
     (Multiplicative.toAdd (AdditiveGroup.gaPointsMulEquiv f))
     (Multiplicative.toAdd (AdditiveGroup.gaPointsMulEquiv g))
 
-/-- **The type-A Chevalley commutator relation on algebra-valued points.** For three distinct
+/-- *The type-A Chevalley commutator relation on algebra-valued points.* For three distinct
 indices,
 
-```text
+```
 ⁅xᵢⱼ(c), xⱼₗ(d)⁆ = xᵢₗ(cd).
 ```
 
-The point on the right has parameter `cd` in the value algebra, as recorded by
-`AdditiveGroup.gaPointParamMul`. -/
+The point on the right has parameter $`cd` in the value algebra, as recorded by
+{name}`AdditiveGroup.gaPointParamMul`. -/
 theorem commutatorElement_rootSubgroupPoints (hij : i ≠ j) (hjl : j ≠ l)
     (hil : i ≠ l)
     (f g : WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A)) :

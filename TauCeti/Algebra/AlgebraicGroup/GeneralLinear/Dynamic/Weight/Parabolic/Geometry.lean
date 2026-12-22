@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Levi.S
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Levi.Geometry
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Unipotent.Geometry
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometry of general-linear weight parabolics
@@ -17,7 +20,7 @@ Every weight Levi has a localized block-coordinate presentation that makes it sm
 geometrically connected. Combining these facts with the represented weight-parabolic Levi
 decomposition
 
-```text
+```
 U(w) ⋊ L(w) ≅ P(w)
 ```
 
@@ -26,18 +29,17 @@ over a field. In particular, its coordinate Hopf algebra is reduced over a reduc
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.smoothCommHopfAlgProperty_weightParabolicCoordinateHopfAlgebra`:
+* {forward}`TauCeti.GeneralLinear.smoothCommHopfAlgProperty_weightParabolicCoordinateHopfAlgebra`:
   smoothness of a weight parabolic.
-* `TauCeti.GeneralLinear.isReduced_weightParabolicCoordinateHopfAlgebra`: reducedness of a
+* {forward}`TauCeti.GeneralLinear.isReduced_weightParabolicCoordinateHopfAlgebra`: reducedness of a
   weight parabolic over a reduced ring.
-* `TauCeti.GeneralLinear.
-  geometricallyConnectedCommHopfAlgProperty_weightParabolicCoordinateHopfAlgebra`:
+* {forward}`TauCeti.GeneralLinear.geometricallyConnectedCommHopfAlgProperty_weightParabolicCoordinateHopfAlgebra`:
   geometric connectedness of a weight parabolic.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12--13 and 17.
-* T. A. Springer, *Linear Algebraic Groups*, Sections 6.2--6.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12--13 and 17.
+* T. A. Springer, _Linear Algebraic Groups_, Sections 6.2--6.3.
 -/
 
 public section

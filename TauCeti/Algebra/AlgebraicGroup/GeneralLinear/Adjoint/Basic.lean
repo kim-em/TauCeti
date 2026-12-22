@@ -15,51 +15,58 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.CounitPoints
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Basic
 -- Non-public: the diagonal-matrix-unit product law is used only in a proof below.
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint representation of the general linear group is matrix conjugation
 
-The tangent space at the identity of `GLₙ` is the full matrix algebra
-(`TauCeti.GeneralLinear.tangentLinearEquivMatrix`), and a point of `GLₙ` acts on it by the
-convolution conjugation `Ad g d = g ⋆ d ⋆ g⁻¹` (`Derivation.adDerivation`). This file computes
-that action: it is conjugation of the tangent matrix by the invertible matrix of the point,
+The tangent space at the identity of $`\operatorname{GL}_n` is the full matrix algebra
+({name}`TauCeti.GeneralLinear.tangentLinearEquivMatrix`), and a point of $`\operatorname{GL}_n` acts
+on it by the convolution conjugation $`\operatorname{Ad}(g, d) = g \star d \star g^{-1}`
+({name}`Derivation.adDerivation`). This file computes that action: it is conjugation of the tangent
+matrix by the invertible matrix of the point,
 
-```text
+```
 Ad(g) X = g X g⁻¹.
 ```
 
 The proof is the two-fold comultiplication of a generic matrix entry. Evaluating the convolution
-product `g ⋆ d ⋆ g⁻¹` on `Xᵢⱼ` runs over `comul Xᵢⱼ = ∑ₖ Xᵢₖ ⊗ Xₖⱼ` twice, so the `(i, j)` entry
-of the conjugated tangent matrix is the double sum `∑ₖ ∑ₗ gᵢₗ dₗₖ (g⁻¹)ₖⱼ`, which is the
-`(i, j)` entry of the matrix product.
+product $`g \star d \star g^{-1}` on $`X_{ij}` runs over
+$`\operatorname{comul}(X_{ij}) = \sum_k X_{ik} \otimes X_{kj}` twice, so the $`(i, j)` entry of the
+conjugated tangent matrix is the double sum $`\sum_k \sum_l g_{il} d_{lk} (g^{-1})_{kj}`, which is
+the $`(i, j)` entry of the matrix product.
 
 Specializing to the diagonal torus computes the expected eigenvalues of the adjoint representation:
-conjugation by `diag(t)` multiplies the `(i, j)` entry by `tᵢ tⱼ⁻¹`. Thus the matrix units have the
-eigenvalue formulas used for the adjoint weight decomposition in
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.RootSpace`, and the diagonal matrices — the
-tangent space of the torus itself — are fixed.
+conjugation by $`\operatorname{diag}(t)` multiplies the $`(i, j)` entry by $`t_i t_j^{-1}`. Thus the
+matrix units have the eigenvalue formulas used for the adjoint weight decomposition in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.RootSpace`, and the diagonal
+matrices — the tangent space of the torus itself — are fixed.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.counitPointsMulEquiv`: the invertible matrix of a point of `GLₙ` valued
-  in the counit algebra of the coordinate ring, where the tangent vectors live.
-* `TauCeti.GeneralLinear.tangentMatrix_adDerivation`: **the adjoint action of `GLₙ` on its
-  tangent space is conjugation of matrices.**
-* `TauCeti.GeneralLinear.tangentMatrix_adDerivation_apply_of_diagGL` and
-  `TauCeti.GeneralLinear.tangentMatrix_adDerivation_apply_symm_diagGL`: conjugation by a diagonal
-  point scales the `(i, j)` entry by `tᵢ tⱼ⁻¹`.
-* `TauCeti.GeneralLinear.tangentMatrix_adDerivation_single`: the corresponding eigenvalue
-  computation for a matrix unit `Eᵢⱼ`.
-* `TauCeti.GeneralLinear.tangentMatrix_adDerivation_diagonal`: the tangent space of the diagonal
-  torus is fixed by the adjoint action of the torus.
-* `TauCeti.GeneralLinear.tangentMatrix_adDerivation_apply_diagonalTorusPoints`: the same
-  computation for a point of the diagonal torus of `GLₙ`, indexed by its split-torus coordinates.
+* {forward}`TauCeti.GeneralLinear.counitPointsMulEquiv`: the invertible matrix of a point of
+  $`\operatorname{GL}_n` valued in the counit algebra of the coordinate ring, where the tangent
+  vectors live.
+* {forward}`TauCeti.GeneralLinear.tangentMatrix_adDerivation`: *the adjoint action of
+  $`\operatorname{GL}_n` on its tangent space is conjugation of matrices.*
+* {forward}`TauCeti.GeneralLinear.tangentMatrix_adDerivation_apply_of_diagGL` and
+  {forward}`TauCeti.GeneralLinear.tangentMatrix_adDerivation_apply_symm_diagGL`: conjugation by a
+  diagonal point scales the $`(i, j)` entry by $`t_i t_j^{-1}`.
+* {forward}`TauCeti.GeneralLinear.tangentMatrix_adDerivation_single`: the corresponding eigenvalue
+  computation for a matrix unit $`E_{ij}`.
+* {forward}`TauCeti.GeneralLinear.tangentMatrix_adDerivation_diagonal`: the tangent space of the
+  diagonal torus is fixed by the adjoint action of the torus.
+* {forward}`TauCeti.GeneralLinear.tangentMatrix_adDerivation_apply_diagonalTorusPoints`: the same
+  computation for a point of the diagonal torus of $`\operatorname{GL}_n`, indexed by its
+  split-torus coordinates.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.24 and 21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.7.18.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.24 and 21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.7.18.
 -/
 
 public section
@@ -75,7 +82,8 @@ noncomputable section
 variable {R : Type u} [CommRing R] {B : Type w} [CommRing B] [Algebra R B]
 variable (n : ℕ)
 
-/-- The invertible matrix of a point of `GLₙ` valued in the counit algebra of `O(GLₙ)`.
+/-- The invertible matrix of a point of $`\operatorname{GL}_n` valued in the counit algebra of
+$`O(\operatorname{GL}_n)`.
 
 Tangent vectors at the identity are derivations valued in that counit algebra, so this is the
 form in which a point conjugating a tangent vector presents itself. -/
@@ -86,8 +94,10 @@ def counitPointsMulEquiv :
   (Bialgebra.CounitAlgebra.pointsMulEquiv R (coordinateHopfAlgebra R n) B).trans
     (pointsMulEquiv (R := R) (A := B) n)
 
-/-- A convolution product of linear maps on `O(GLₙ)`, evaluated on a generic matrix entry, is the
-matrix product of their values: the comultiplication of `Xᵢⱼ` is `∑ₖ Xᵢₖ ⊗ Xₖⱼ`. -/
+/-- A convolution product of linear maps on $`O(\operatorname{GL}_n)`, evaluated on a generic matrix
+entry, is the matrix product of their values: the comultiplication of $`X_{ij}` is
+$`\sum_k X_{ik} \otimes X_{kj}`.
+-/
 theorem ofConv_convMul_apply_X {A : Type*} [Semiring A] [Algebra R A]
     (f h : WithConv (coordinateHopfAlgebra R n →ₗ[R] A)) (i j : Fin n) :
     (f * h).ofConv (coordinateHopfAlgebraAlgEquiv R n
@@ -134,11 +144,11 @@ theorem counitPointsMulEquiv_inv_apply (i j : Fin n) :
           (coordinateRingMap R n (MvPolynomial.X (i, j))))) := by
   rw [← map_inv (counitPointsMulEquiv n) g, counitPointsMulEquiv_apply]
 
-/-- **The adjoint action of `GLₙ` on its tangent space is conjugation of matrices.**
+/-- *The adjoint action of $`\operatorname{GL}_n` on its tangent space is conjugation of matrices.*
 
-The tangent vector `Ad g d = g ⋆ d ⋆ g⁻¹` has tangent matrix `g X g⁻¹`, where `X` is the tangent
-matrix of `d` and `g` is read as an invertible matrix through
-`TauCeti.GeneralLinear.counitPointsMulEquiv`. -/
+The tangent vector $`\operatorname{Ad}(g, d) = g \star d \star g^{-1}` has tangent matrix
+$`g X g^{-1}`, where $`X` is the tangent matrix of {lean}`d` and {lean}`g` is read as an invertible
+matrix through {name}`TauCeti.GeneralLinear.counitPointsMulEquiv`. -/
 @[simp]
 theorem tangentMatrix_adDerivation :
     tangentMatrix n (Derivation.adDerivation B g d) =
@@ -154,8 +164,8 @@ theorem tangentMatrix_adDerivation :
   rw [map_mul, counitPointsMulEquiv_apply, tangentMatrix_apply]
   rfl
 
-/-- The adjoint action of `GLₙ`, entrywise: conjugation by `g` sends the tangent matrix `X` to
-`g X g⁻¹`. -/
+/-- The adjoint action of $`\operatorname{GL}_n`, entrywise: conjugation by {lean}`g` sends the
+tangent matrix $`X` to $`g X g^{-1}`. -/
 theorem tangentMatrix_adDerivation_apply (i j : Fin n) :
     tangentMatrix n (Derivation.adDerivation B g d) i j =
       ∑ k : Fin n, ∑ l : Fin n,
@@ -168,8 +178,8 @@ theorem tangentMatrix_adDerivation_apply (i j : Fin n) :
 variable {n g d}
 variable {t : Fin n → Bˣ}
 
-/-- Conjugation by a diagonal point of `GLₙ` scales the `(i, j)` entry of a tangent matrix by
-the character `tᵢ tⱼ⁻¹` of the diagonal torus. -/
+/-- Conjugation by a diagonal point of $`\operatorname{GL}_n` scales the $`(i, j)` entry of a
+tangent matrix by the character $`t_i t_j^{-1}` of the diagonal torus. -/
 theorem tangentMatrix_adDerivation_apply_of_diagGL (hg : counitPointsMulEquiv n g =
     Matrix.GeneralLinearGroup.diagonal t)
     (i j : Fin n) :
@@ -180,7 +190,7 @@ theorem tangentMatrix_adDerivation_apply_of_diagGL (hg : counitPointsMulEquiv n 
     Matrix.mul_assoc, Matrix.diagonal_mul, Matrix.mul_diagonal]
   exact (mul_assoc _ _ _).symm
 
-/-- Conjugation by the diagonal point with coordinates `t`, with no hypothesis to discharge:
+/-- Conjugation by the diagonal point with coordinates {lean}`t`, with no hypothesis to discharge:
 every invertible matrix, in particular every diagonal one, is the matrix of a unique point. -/
 theorem tangentMatrix_adDerivation_apply_symm_diagGL (i j : Fin n) :
     tangentMatrix n
@@ -191,8 +201,8 @@ theorem tangentMatrix_adDerivation_apply_symm_diagGL (i j : Fin n) :
   tangentMatrix_adDerivation_apply_of_diagGL
     ((counitPointsMulEquiv (R := R) (B := B) n).apply_symm_apply _) i j
 
-/-- The matrix-unit eigenvalue computation for the adjoint action: conjugation by `diag(t)`
-rescales `Eᵢⱼ` by `tᵢ tⱼ⁻¹`. -/
+/-- The matrix-unit eigenvalue computation for the adjoint action: conjugation by
+$`\operatorname{diag}(t)` rescales $`E_{ij}` by $`t_i t_j^{-1}`. -/
 theorem tangentMatrix_adDerivation_single (hg : counitPointsMulEquiv n g =
     Matrix.GeneralLinearGroup.diagonal t)
     {i j : Fin n} {c : B} (hd : tangentMatrix n d = Matrix.single i j c) :
@@ -216,9 +226,9 @@ theorem tangentMatrix_adDerivation_diagonal (hg : counitPointsMulEquiv n g =
     rw [Matrix.diagonal_apply_eq, mul_comm ((t a : B)) (x a), mul_assoc, Units.mul_inv, mul_one]
   · rw [Matrix.diagonal_apply_ne _ hab, mul_zero, zero_mul]
 
-/-- The adjoint action of a point of the diagonal torus of `GLₙ`: it multiplies the `(i, j)`
-entry of a tangent matrix by the character `tᵢ tⱼ⁻¹` read off the split-torus coordinates of
-the point. -/
+/-- The adjoint action of a point of the diagonal torus of $`\operatorname{GL}_n`: it multiplies the
+$`(i, j)` entry of a tangent matrix by the character $`t_i t_j^{-1}` read off the split-torus
+coordinates of the point. -/
 theorem tangentMatrix_adDerivation_apply_diagonalTorusPoints
     (s : WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin n) →₀ ℤ)) →ₐ[R] B))
     (i j : Fin n) :

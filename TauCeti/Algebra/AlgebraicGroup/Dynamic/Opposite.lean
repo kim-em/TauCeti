@@ -7,23 +7,25 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Parabolic
 
+set_option doc.verso true
+
 /-!
 # Opposite dynamic parabolics
 
-The cocharacter opposite to `λ` is `t ↦ λ(t⁻¹)`. The intersection of the dynamic parabolics
-of these two cocharacters is their common Levi subgroup. This holds over every commutative
-value semiring: a Laurent-valued conjugation family that extends over both ends has only
-its constant coefficient, so it centralizes the cocharacter. In particular, the dynamic
-unipotent subgroup meets the opposite dynamic parabolic trivially.
+The cocharacter opposite to $`\lambda` is $`t \mapsto \lambda(t^{-1})`. The intersection of the
+dynamic parabolics of these two cocharacters is their common Levi subgroup. This holds over every
+commutative value semiring: a Laurent-valued conjugation family that extends over both ends has only
+its constant coefficient, so it centralizes the cocharacter. In particular, the dynamic unipotent
+subgroup meets the opposite dynamic parabolic trivially.
 
 This identifies the Levi as an intersection of closed subgroups, without reductivity or
 smoothness assumptions. The negative-coefficient criterion is
-`TauCeti.Cocharacter.mem_parabolic_iff_forall_coeff_conjugate_eq_zero`.
+{name}`TauCeti.Cocharacter.mem_parabolic_iff_forall_coeff_conjugate_eq_zero`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section

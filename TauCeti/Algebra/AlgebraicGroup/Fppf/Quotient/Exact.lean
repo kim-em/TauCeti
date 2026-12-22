@@ -8,22 +8,25 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Torsor
 public import TauCeti.CategoryTheory.Monoidal.Grp.Kernel
 
+set_option doc.verso true
+
 /-!
 # The kernel of the fppf quotient projection
 
-For a normal closed subgroup `N = Spec (H / I)` of `G = Spec H`, the sequence
-`1 ⟶ N ⟶ G ⟶ G/N ⟶ 1` is exact as a sequence of fppf group sheaves:
-the subgroup inclusion is the categorical kernel of the quotient projection, and
-the projection is locally surjective by `isLocallySurjective_fppfQuotientProjection`.
+For a normal closed subgroup $`N = \operatorname{Spec} (H / I)` of $`G = \operatorname{Spec} H`, the
+sequence $`1 \longrightarrow N \longrightarrow G \longrightarrow G/N \longrightarrow 1` is exact as
+a sequence of fppf group sheaves: the subgroup inclusion is the categorical kernel of the quotient
+projection, and the projection is locally surjective by
+{name (full := TauCeti.CommHopfAlgCat.isLocallySurjective_fppfQuotientProjection)}`isLocallySurjective_fppfQuotientProjection`.
 
 The kernel universal property supplies unique factorizations of group-sheaf morphisms
-annihilated by the quotient projection. It needs neither representability of `G/N`
+annihilated by the quotient projection. It needs neither representability of $`G/N`
 nor smoothness, finiteness, or field assumptions.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §14.
-* J. S. Milne, *Algebraic Groups* (2017), §5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.
 -/
 
 public section

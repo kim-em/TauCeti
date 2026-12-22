@@ -10,17 +10,19 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.LeftTranslation
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.MulLeft
 
+set_option doc.verso true
+
 /-!
 # Left translation of polynomial matrix coordinates
 
-The inclusion of polynomials in matrix entries into the coordinate algebra of `GLₙ`
-intertwines row substitution by a matrix `g` with pullback along left translation by `g`.
+The inclusion of polynomials in matrix entries into the coordinate algebra of $`\operatorname{GL}_n`
+intertwines row substitution by a matrix $`g` with pullback along left translation by $`g`.
 This identifies polynomial row actions with the regular action on coordinate functions,
 over arbitrary commutative rings.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, Chapter 1.
+* J. A. Green, _Polynomial Representations of GLₙ_, Chapter 1.
 -/
 
 public section
@@ -43,8 +45,8 @@ theorem leftTranslationAlgEquiv_genericMatrix
     coordinateHopfAlgebra_comul_X]
   simp [Matrix.mul_apply, pointToGeneralLinear_apply, Algebra.smul_def]
 
-/-- Restricting the row substitution `p(X) ↦ p(gX)` to `GLₙ` is pullback by left
-translation by `g`. -/
+/-- Restricting the row substitution $`p(X) \mapsto p(gX)` to $`\operatorname{GL}_n` is pullback by
+left translation by {lean}`g`. -/
 theorem leftTranslationAlgEquiv_coordinateRingMap
     (g : WithConv (coordinateHopfAlgebra R n →ₐ[R] R))
     (p : MvPolynomial (Fin n × Fin n) R) :

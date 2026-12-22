@@ -11,20 +11,24 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The center of the general linear group
 
-For a field `k` and a positive integer `n`, this file identifies the center of the general
-linear group scheme `GLₙ` with the multiplicative group `𝔾ₘ`. On points, a unit acts by its
-scalar matrix. Mathlib's theorem `Matrix.GeneralLinearGroup.center_eq_range_scalar` supplies
-the matrix-theoretic classification of the center; universal centrality then upgrades the
-classification from each individual group of points to the represented center.
+For a field $`k` and a positive integer $`n`, this file identifies the center of the general linear
+group scheme $`\operatorname{GL}_n` with the multiplicative group $`\mathbb{G}_m`. On points, a unit
+acts by its scalar matrix. Mathlib's theorem
+{name}`Matrix.GeneralLinearGroup.center_eq_range_scalar` supplies the matrix-theoretic
+classification of the center; universal centrality then upgrades the classification from each
+individual group of points to the represented center.
 
 The natural pointwise equivalence and full faithfulness of the Hopf-algebra functor of points
 give an isomorphism
 
-```text
+```
   k[GLₙ] / I(Z(GLₙ)) ≅ k[T, T⁻¹]
 ```
 
@@ -33,18 +37,18 @@ coordinate algebra in the basic reductive example.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.scalarTorusPoints`: the scalar-matrix map from `𝔾ₘ`-points to
-  `GLₙ`-points.
-* `TauCeti.GeneralLinear.scalarTorusCenterNatIso`: the natural isomorphism from `𝔾ₘ`-points
-  to the represented center of `GLₙ`.
-* `TauCeti.GeneralLinear.map_centerPointsSubgroup_pointsMulEquiv_eq_center`: the represented
-  center maps onto the ordinary center of the point group.
-* `TauCeti.GeneralLinear.centerCoordinateLaurentIso`: the center coordinate Hopf algebra of
-  `GLₙ` is the Laurent-polynomial Hopf algebra.
+* {forward}`TauCeti.GeneralLinear.scalarTorusPoints`: the scalar-matrix map from
+  $`\mathbb{G}_m`-points to $`\operatorname{GL}_n`-points.
+* {forward}`TauCeti.GeneralLinear.scalarTorusCenterNatIso`: the natural isomorphism from
+  $`\mathbb{G}_m`-points to the represented center of $`\operatorname{GL}_n`.
+* {forward}`TauCeti.GeneralLinear.map_centerPointsSubgroup_pointsMulEquiv_eq_center`: the
+  represented center maps onto the ordinary center of the point group.
+* {forward}`TauCeti.GeneralLinear.centerCoordinateLaurentIso`: the center coordinate Hopf algebra of
+  $`\operatorname{GL}_n` is the Laurent-polynomial Hopf algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 2.4 and §21.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 2.4 and §21.
 -/
 
 public section
@@ -69,7 +73,7 @@ noncomputable def scalarTorusPoints {A : Type w} [CommRing A] [Algebra R A] :
     ((Matrix.GeneralLinearGroup.scalar (Fin n)).comp
       (MultiplicativeGroup.pointsMulEquiv (R := R) (A := A)).toMonoidHom)
 
-/-- Under the standard point equivalences, `scalarTorusPoints` is the usual scalar-matrix
+/-- Under the standard point equivalences, {name}`scalarTorusPoints` is the usual scalar-matrix
 homomorphism. -/
 @[simp]
 theorem pointToGeneralLinear_scalarTorusPoints {A : Type w} [CommRing A] [Algebra R A]
@@ -139,7 +143,7 @@ section Center
 
 variable {k : Type u} [Field k]
 
-/-- Every scalar point is a point of the represented center of `GLₙ`. -/
+/-- Every scalar point is a point of the represented center of $`\operatorname{GL}_n`. -/
 theorem scalarTorusPoints_mem_centerPointsSubgroup {A : Type u} [CommRing A] [Algebra k A]
     (f : WithConv (k[T;T⁻¹] →ₐ[k] A)) :
     scalarTorusPoints n f ∈ CommHopfAlgCat.centerPointsSubgroup
@@ -155,7 +159,7 @@ noncomputable def scalarTorusCenterHom (A : CommAlgCat.{u} k) :
     (CommHopfAlgCat.centerPointsSubgroup (coordinateHopfAlgebra k n) A)
     (scalarTorusPoints_mem_centerPointsSubgroup n)
 
-/-- The underlying value of `scalarTorusCenterHom` is the scalar-matrix point. -/
+/-- The underlying value of {name}`scalarTorusCenterHom` is the scalar-matrix point. -/
 @[simp]
 theorem coe_scalarTorusCenterHom_apply (A : CommAlgCat.{u} k)
     (f : HopfAlgebra.points (R := k) (H := k[T;T⁻¹]) A) :
@@ -164,7 +168,7 @@ theorem coe_scalarTorusCenterHom_apply (A : CommAlgCat.{u} k)
       scalarTorusPoints n f := by
   rfl
 
-/-- Every universally central point of `GLₙ` is a scalar-matrix point. -/
+/-- Every universally central point of $`\operatorname{GL}_n` is a scalar-matrix point. -/
 theorem scalarTorusCenterHom_surjective (A : CommAlgCat.{u} k) :
     Function.Surjective (scalarTorusCenterHom n A) := by
   intro g
@@ -188,7 +192,8 @@ theorem scalarTorusCenterHom_surjective (A : CommAlgCat.{u} k) :
   rw [pointsMulEquiv_scalarTorusPoints, MulEquiv.apply_symm_apply]
   exact ha
 
-/-- In positive rank, scalar matrices give every universally central point of `GLₙ`. -/
+/-- In positive rank, scalar matrices give every universally central point of
+$`\operatorname{GL}_n`. -/
 theorem scalarTorusCenterHom_bijective (hn : 0 < n) (A : CommAlgCat.{u} k) :
     Function.Bijective (scalarTorusCenterHom n A) := by
   refine ⟨fun f g hfg ↦ ?_, scalarTorusCenterHom_surjective n A⟩
@@ -214,8 +219,8 @@ theorem mem_centerPointsSubgroup_iff_exists_scalarTorusPoints (A : CommAlgCat.{u
   · rintro ⟨f, rfl⟩
     exact scalarTorusPoints_mem_centerPointsSubgroup n f
 
-/-- Under the standard equivalence between `GLₙ`-points and invertible matrices, the represented
-center maps onto the ordinary group-theoretic center. -/
+/-- Under the standard equivalence between $`\operatorname{GL}_n`-points and invertible matrices,
+the represented center maps onto the ordinary group-theoretic center. -/
 theorem map_centerPointsSubgroup_pointsMulEquiv_eq_center (A : CommAlgCat.{u} k) :
     (CommHopfAlgCat.centerPointsSubgroup (coordinateHopfAlgebra k n) A).map
         (pointsMulEquiv (R := k) (A := A) n) =
@@ -237,14 +242,14 @@ theorem map_centerPointsSubgroup_pointsMulEquiv_eq_center (A : CommAlgCat.{u} k)
         ((MultiplicativeGroup.pointsMulEquiv (R := k) (A := A)).apply_symm_apply a)).trans ha)
 
 /-- For every value algebra, scalar matrices identify the multiplicative group with the
-represented center of `GLₙ`. -/
+represented center of $`\operatorname{GL}_n`. -/
 noncomputable def scalarTorusCenterIso (hn : 0 < n) (A : CommAlgCat.{u} k) :
     HopfAlgebra.points (R := k) (H := k[T;T⁻¹]) A ≅
       GrpCat.of (CommHopfAlgCat.centerPointsSubgroup (coordinateHopfAlgebra k n) A) :=
   (MulEquiv.ofBijective (scalarTorusCenterHom n A)
     (scalarTorusCenterHom_bijective n hn A)).toGrpIso
 
-/-- The forward component of `scalarTorusCenterIso` is the scalar-matrix homomorphism. -/
+/-- The forward component of {name}`scalarTorusCenterIso` is the scalar-matrix homomorphism. -/
 @[simp]
 theorem scalarTorusCenterIso_hom_apply (hn : 0 < n) (A : CommAlgCat.{u} k)
     (f : HopfAlgebra.points (R := k) (H := k[T;T⁻¹]) A) :
@@ -264,7 +269,7 @@ private theorem scalarTorusCenterHom_natural {A B : CommAlgCat.{u} k} (φ : A �
   exact mapValue_scalarTorusPoints n φ.hom f
 
 /-- Scalar matrices identify the multiplicative-group functor with the represented center
-subfunctor of `GLₙ`. -/
+subfunctor of $`\operatorname{GL}_n`. -/
 noncomputable def scalarTorusCenterNatIso (hn : 0 < n) :
     HopfAlgebra.pointsFunctor (R := k) (H := k[T;T⁻¹]) ≅
       CommHopfAlgCat.quotientPointsSubgroupFunctor
@@ -287,8 +292,8 @@ theorem scalarTorusCenterNatIso_hom_app_apply (hn : 0 < n) (A : CommAlgCat.{u} k
       scalarTorusCenterHom n A f := by
   rfl
 
-/-- The point functor of `𝔾ₘ` is naturally isomorphic to the point functor represented by the
-center coordinate Hopf algebra of `GLₙ`. -/
+/-- The point functor of $`\mathbb{G}_m` is naturally isomorphic to the point functor represented by
+the center coordinate Hopf algebra of $`\operatorname{GL}_n`. -/
 noncomputable def scalarTorusCenterCoordinatePointsNatIso (hn : 0 < n) :
     (CommHopfAlgCat.pointsFunctor (R := k)).obj
         (Opposite.op (CommHopfAlgCat.of k k[T;T⁻¹])) ≅
@@ -300,8 +305,8 @@ noncomputable def scalarTorusCenterCoordinatePointsNatIso (hn : 0 < n) :
       (coordinateHopfAlgebra k n)
       (CommHopfAlgCat.centerDefiningIdeal (coordinateHopfAlgebra k n))).symm
 
-/-- The coordinate Hopf algebra of the center of positive-rank `GLₙ` is the Laurent-polynomial
-Hopf algebra of `𝔾ₘ`. -/
+/-- The coordinate Hopf algebra of the center of positive-rank $`\operatorname{GL}_n` is the
+Laurent-polynomial Hopf algebra of $`\mathbb{G}_m`. -/
 noncomputable def centerCoordinateLaurentIso (hn : 0 < n) :
     CommHopfAlgCat.quotient (coordinateHopfAlgebra k n)
         (CommHopfAlgCat.centerDefiningIdeal (coordinateHopfAlgebra k n)) ≅
@@ -310,7 +315,7 @@ noncomputable def centerCoordinateLaurentIso (hn : 0 < n) :
     (CommHopfAlgCat.pointsFunctor (R := k))).preimageIso
       (scalarTorusCenterCoordinatePointsNatIso n hn)
 
-/-- Applying the functor of points to `centerCoordinateLaurentIso` recovers the scalar-matrix
+/-- Applying the functor of points to {name}`centerCoordinateLaurentIso` recovers the scalar-matrix
 natural isomorphism used to construct it. -/
 theorem pointsFunctor_mapIso_centerCoordinateLaurentIso (hn : 0 < n) :
     (CommHopfAlgCat.pointsFunctor (R := k)).mapIso (centerCoordinateLaurentIso n hn).op =

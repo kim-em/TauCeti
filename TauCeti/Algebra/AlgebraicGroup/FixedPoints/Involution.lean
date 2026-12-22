@@ -10,22 +10,29 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Product
 public import TauCeti.Algebra.AlgebraicGroup.FixedPoints.Basic
 public import TauCeti.Algebra.Bialgebra.TensorProduct
 public import TauCeti.CategoryTheory.Aut.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-point closed subgroup schemes of involutions
 
-Specializes `TauCeti.CommHopfAlgCat.fixedPoints` to `ℤ/2`-actions induced by involutions
-(`TauCeti.involutionAction`), including the factor swap on `H ⊗[R] H` (diagonal `H`) and inversion
-on cocommutative `H : CommHopfAlgCat R` (`[Coalgebra.IsCocomm R H]`).
+Specializes {name}`TauCeti.CommHopfAlgCat.fixedPoints` to $`\mathbb{Z}/2`-actions induced by
+involutions ({name}`TauCeti.involutionAction`), including the factor swap on $`H \otimes_{R} H`
+(diagonal $`H`) and inversion on cocommutative $`H` in {name}`CommHopfAlgCat` over $`R`
+({name}`Coalgebra.IsCocomm` for $`R` and $`H`).
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.range_mapDomain_mkFixedPoints_involutionAction`: `A`-points of
-  `involutionAction f hf` are `{ g | BialgHom.mapDomain f.hom g = g }`.
-* `CommHopfAlgCat.fixedPointsOfSwapIso`, `CommHopfAlgCat.swapAction`,
-  `CommHopfAlgCat.fixedPointsSwapActionIso`: swap fixed points on `H ⊗[R] H` are isomorphic to `H`.
-* `CommHopfAlgCat.antipodeAction`, `CommHopfAlgCat.range_mapDomain_mkFixedPoints_antipodeAction`:
-  for `[Coalgebra.IsCocomm R H]`, inversion fixed `A`-points are `{ g | g⁻¹ = g }`.
+* {forward}`TauCeti.CommHopfAlgCat.range_mapDomain_mkFixedPoints_involutionAction`: $`A`-points of
+  the action {name}`TauCeti.involutionAction` built from $`f` and its involutivity proof hf are the
+  set of $`g` fixed by {name}`BialgHom.mapDomain` of the underlying morphism of $`f`.
+* {forward}`CommHopfAlgCat.fixedPointsOfSwapIso`, {forward}`CommHopfAlgCat.swapAction`,
+  {forward}`CommHopfAlgCat.fixedPointsSwapActionIso`: swap fixed points on $`H \otimes_{R} H` are
+  isomorphic to $`H`.
+* {forward}`CommHopfAlgCat.antipodeAction`,
+  {forward}`CommHopfAlgCat.range_mapDomain_mkFixedPoints_antipodeAction`: for
+  cocommutativity of $`H` over $`R`, inversion fixed $`A`-points are $`\{ g \mid g^{-1} = g \}`.
 -/
 
 public section
@@ -38,7 +45,8 @@ namespace TauCeti.CommHopfAlgCat
 
 variable {R : Type u} [CommRing R] {H : _root_.CommHopfAlgCat.{v} R}
 
-/-- On `A`-points, the fixed points of `involutionAction f hf` are the points fixed by `f`. -/
+/-- On {lean}`A`-points, the fixed points of {lean}`involutionAction f hf` are the points fixed by
+{lean}`f`. -/
 theorem range_mapDomain_mkFixedPoints_involutionAction (f : H ⟶ H) (hf : f ≫ f = 𝟙 H)
     (A : Type w') [CommRing A] [Algebra R A] :
     Set.range (BialgHom.mapDomain (A := A)
@@ -63,7 +71,7 @@ private theorem comp_mulBialgHom_of_eq_id_or_swapEnd (H : CommHopfAlgCat.{v} R) 
       CommHopfAlgCat.ofHom (Bialgebra.mulBialgHom R H) := by
   rcases hf i with hi | hi <;> simp [hi]
 
-/-- **Fixed points of the factor swap on `G × G` are the diagonal `G`.** -/
+/-- *Fixed points of the factor swap on $`G \times G` are the diagonal $`G`.* -/
 noncomputable def fixedPointsOfSwapIso (H : CommHopfAlgCat.{v} R) {ι : Type w}
     {f : ι → (CommHopfAlgCat.of R (H ⊗[R] H) ⟶ CommHopfAlgCat.of R (H ⊗[R] H))}
     (hswap : ∃ i, f i = swapEnd H)
@@ -98,7 +106,8 @@ noncomputable def fixedPointsOfSwapIso (H : CommHopfAlgCat.{v} R) {ι : Type w}
     rw [Category.assoc, mkFixedPoints_comp_liftFixedPoints]
     exact CommHopfAlgCat.hom_ext (by ext x; simp)
 
-/-- Composing `mkFixedPoints f` with `(fixedPointsOfSwapIso H hswap hf).hom` is `mulBialgHom`. -/
+/-- Composing {lean}`mkFixedPoints f` with {lean}`(fixedPointsOfSwapIso H hswap hf).hom` is
+{name}`Bialgebra.mulBialgHom`. -/
 @[reassoc (attr := simp)]
 theorem mkFixedPoints_comp_fixedPointsOfSwapIso_hom (H : CommHopfAlgCat.{v} R) {ι : Type w}
     {f : ι → (CommHopfAlgCat.of R (H ⊗[R] H) ⟶ CommHopfAlgCat.of R (H ⊗[R] H))}
@@ -108,7 +117,9 @@ theorem mkFixedPoints_comp_fixedPointsOfSwapIso_hom (H : CommHopfAlgCat.{v} R) {
       CommHopfAlgCat.ofHom (Bialgebra.mulBialgHom R H) := by
   rw [fixedPointsOfSwapIso, mkFixedPoints_comp_liftFixedPoints]
 
-/-- The inverse of `fixedPointsOfSwapIso H hswap hf` is `includeLeft ≫ mkFixedPoints f`. -/
+/-- The inverse of {lean}`fixedPointsOfSwapIso H hswap hf` is
+{lean}`CommHopfAlgCat.ofHom (TauCeti.Bialgebra.TensorProduct.includeLeft (R := R) (H₁ := H) (H₂ := H)) ≫ mkFixedPoints f`.
+-/
 @[simp]
 theorem fixedPointsOfSwapIso_inv (H : CommHopfAlgCat.{v} R) {ι : Type w}
     {f : ι → (CommHopfAlgCat.of R (H ⊗[R] H) ⟶ CommHopfAlgCat.of R (H ⊗[R] H))}
@@ -119,31 +130,35 @@ theorem fixedPointsOfSwapIso_inv (H : CommHopfAlgCat.{v} R) {ι : Type w}
         (TauCeti.Bialgebra.TensorProduct.includeLeft (R := R) (H₁ := H) (H₂ := H)) ≫
         mkFixedPoints f := by rfl
 
-/-- The `ℤ/2`-action on `H ⊗[R] H` swapping the two tensor factors. -/
+/-- The $`\mathbb{Z}/2`-action on $`H \otimes_{R} H` swapping the two tensor factors. -/
 noncomputable def swapAction (H : CommHopfAlgCat.{v} R) :
     Multiplicative (ZMod 2) →* Aut (CommHopfAlgCat.of R (H ⊗[R] H)) :=
   involutionAction (swapEnd H) (swapEnd_comp_swapEnd H)
 
-/-- The generator `ofAdd 1` acts under `swapAction H` as `swapEnd H`. -/
+/-- The generator $`\operatorname{ofAdd}(1)` acts under {lean}`swapAction H` as {lean}`swapEnd H`.
+-/
 @[simp]
 theorem swapAction_ofAdd_one (H : CommHopfAlgCat.{v} R) :
     (swapAction H (.ofAdd 1)).asIso.hom = swapEnd H := by
   rw [swapAction, involutionAction_ofAdd_one]
 
-/-- The fixed-point Hopf algebra of `swapAction H` on `H ⊗[R] H` is isomorphic to `H`. -/
+/-- The fixed-point Hopf algebra of {lean}`swapAction H` on $`H \otimes_{R} H` is isomorphic to
+{lean}`H`. -/
 noncomputable def fixedPointsSwapActionIso (H : CommHopfAlgCat.{v} R) :
     fixedPoints (fun θ ↦ (swapAction H θ).asIso.hom) ≅ H :=
   fixedPointsOfSwapIso H ⟨.ofAdd 1, swapAction_ofAdd_one H⟩ fun θ ↦ by
     rw [swapAction]; exact involutionAction_hom_eq_id_or _ _ θ
 
-/-- Precomposing `(fixedPointsSwapActionIso H).hom` with `mkFixedPoints` gives `mulBialgHom R H`. -/
+/-- Precomposing {lean}`(fixedPointsSwapActionIso H).hom` with {name}`mkFixedPoints` gives
+$`\operatorname{mulBialgHom}(R, H)`. -/
 @[reassoc (attr := simp)]
 theorem mkFixedPoints_comp_fixedPointsSwapActionIso_hom (H : CommHopfAlgCat.{v} R) :
     mkFixedPoints (fun θ ↦ (swapAction H θ).asIso.hom) ≫ (fixedPointsSwapActionIso H).hom =
       CommHopfAlgCat.ofHom (Bialgebra.mulBialgHom R H) := by
   rw [fixedPointsSwapActionIso, mkFixedPoints_comp_fixedPointsOfSwapIso_hom]
 
-/-- The inverse of `fixedPointsSwapActionIso H` is `includeLeft ≫ mkFixedPoints`. -/
+/-- The inverse of {lean}`fixedPointsSwapActionIso H` is
+{name}`TauCeti.Bialgebra.TensorProduct.includeLeft` followed by {name}`mkFixedPoints`. -/
 @[simp]
 theorem fixedPointsSwapActionIso_inv (H : CommHopfAlgCat.{v} R) :
     (fixedPointsSwapActionIso H).inv =
@@ -152,19 +167,22 @@ theorem fixedPointsSwapActionIso_inv (H : CommHopfAlgCat.{v} R) :
         mkFixedPoints (fun θ ↦ (swapAction H θ).asIso.hom) := by
   rw [fixedPointsSwapActionIso, fixedPointsOfSwapIso_inv]
 
-/-- The `ℤ/2`-action by group-scheme inversion on cocommutative `H : CommHopfAlgCat R`
-(`[Coalgebra.IsCocomm R H]`). -/
+/-- The $`\mathbb{Z}/2`-action by group-scheme inversion on cocommutative
+{lean}`H : CommHopfAlgCat R` ({lean}`[Coalgebra.IsCocomm R H]`). -/
 noncomputable def antipodeAction (H : CommHopfAlgCat.{v} R) [Coalgebra.IsCocomm R H] :
     Multiplicative (ZMod 2) →* Aut H :=
   involutionAction (antipodeEnd H) (antipodeEnd_comp_antipodeEnd H)
 
-/-- The generator `ofAdd 1` acts under `antipodeAction H` as `antipodeEnd H`. -/
+/-- The generator $`\operatorname{ofAdd}(1)` acts under {lean}`antipodeAction H` as
+{lean}`antipodeEnd H`. -/
 @[simp]
 theorem antipodeAction_ofAdd_one (H : CommHopfAlgCat.{v} R) [Coalgebra.IsCocomm R H] :
     (antipodeAction H (.ofAdd 1)).asIso.hom = antipodeEnd H := by
   rw [antipodeAction, involutionAction_ofAdd_one]
 
-/-- On `A`-points of cocommutative `H`, `antipodeAction H` fixes `{g | g⁻¹ = g}`. -/
+/-- On {lean}`A`-points of cocommutative {lean}`H`, {lean}`antipodeAction H` fixes
+$`\{g \mid g^{-1} = g\}`.
+-/
 theorem range_mapDomain_mkFixedPoints_antipodeAction (H : CommHopfAlgCat.{v} R)
     [Coalgebra.IsCocomm R H] (A : Type w') [CommRing A] [Algebra R A] :
     Set.range (BialgHom.mapDomain (A := A)

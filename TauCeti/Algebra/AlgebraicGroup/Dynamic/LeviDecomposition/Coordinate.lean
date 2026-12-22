@@ -12,12 +12,14 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.Product
 public import TauCeti.RingTheory.Smooth.Retract
 
+set_option doc.verso true
+
 /-!
 # The coordinate algebra of the dynamic Levi decomposition
 
 Multiplication identifies the underlying affine scheme of a dynamic parabolic with the
 product of its dynamic unipotent subgroup and its Levi subgroup. Contravariantly this gives
-an algebra equivalence `O(P) ≃ O(U) ⊗ O(Z)`. It holds over any commutative base ring,
+an algebra equivalence $`O(P) \simeq O(U) \otimes O(Z)`. It holds over any commutative base ring,
 without smoothness, finite type or reductivity hypotheses, and includes nonreduced groups.
 
 This is an equivalence of algebras: the direct-product Hopf structure on the tensor product
@@ -27,8 +29,8 @@ specifies that map without unfolding its construction.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -168,7 +170,7 @@ private theorem decompositionCoordinateIso_hom (l : H →ₐc[R] LaurentPolynomi
   -- Coyoneda corepresents the natural point bijection by its value at the identity.
   rfl
 
-/-- Multiplication `U(l) × Z(l) → P(l)` is an isomorphism of underlying affine schemes,
+/-- Multiplication $`U(l) \times Z(l) \to P(l)` is an isomorphism of underlying affine schemes,
 expressed contravariantly as an equivalence of coordinate algebras. The tensor product is
 not equipped with the semidirect-product Hopf structure here. -/
 noncomputable def parabolicCoordinateAlgEquiv (l : H →ₐc[R] LaurentPolynomial R) :

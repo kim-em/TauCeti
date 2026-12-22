@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Unipotent.Representability
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 
+set_option doc.verso true
+
 /-!
 # Coefficient criteria for dynamic tangent spaces
 
@@ -20,12 +22,12 @@ They express the infinitesimal extension and zero-limit conditions without choos
 faithful matrix representation.
 
 The proofs use the coefficient presentations of the dynamic defining ideals and
-`TauCeti.HopfIdeal.mem_lieSubalgebra_iff_of_toIdeal_eq_span`.
+{name}`TauCeti.HopfIdeal.mem_lieSubalgebra_iff_of_toIdeal_eq_span`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 13.
 -/
 
 public section
@@ -41,7 +43,7 @@ variable [CommRing R] [CommRing H] [HopfAlgebra R H] [CommRing B] [Algebra R B]
 
 /-- A tangent vector belongs to the dynamic parabolic exactly when it kills every negative
 Laurent coefficient of universal conjugation. Use this as an explicit rewrite: the general
-`TauCeti.HopfIdeal.mem_lieSubalgebra_iff` already simplifies tangent membership. -/
+{name}`TauCeti.HopfIdeal.mem_lieSubalgebra_iff` already simplifies tangent membership. -/
 theorem mem_lieSubalgebra_parabolicDefiningHopfIdeal_iff
     (l : H →ₐc[R] LaurentPolynomial R)
     (d : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
@@ -58,7 +60,7 @@ theorem mem_lieSubalgebra_parabolicDefiningHopfIdeal_iff
 /-- A tangent vector belongs to the dynamic unipotent subgroup exactly when it kills every
 nonpositive Laurent coefficient of universal conjugation. Use this as an explicit rewrite: the
 general
-`TauCeti.HopfIdeal.mem_lieSubalgebra_iff` already simplifies tangent membership. -/
+{name}`TauCeti.HopfIdeal.mem_lieSubalgebra_iff` already simplifies tangent membership. -/
 theorem mem_lieSubalgebra_unipotentDefiningHopfIdeal_iff
     (l : H →ₐc[R] LaurentPolynomial R)
     (d : Derivation R H (Bialgebra.CounitAlgebra R H B)) :

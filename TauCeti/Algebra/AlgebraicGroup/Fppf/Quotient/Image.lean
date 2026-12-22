@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.FaithfullyFlat
 
+set_option doc.verso true
+
 /-!
 # Scheme-theoretic images as fppf quotients
 
@@ -21,8 +23,8 @@ original subgroup, including its possibly nonreduced scheme structure.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.a--c and Theorem 5.34.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§14--16.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.a--c and Theorem 5.34.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§14--16.
 -/
 
 public section
@@ -38,7 +40,7 @@ variable {k : Type u} [Field k] {H K : _root_.CommHopfAlgCat.{u} k}
 
 /-- The scheme-theoretic image of a homomorphism of finite-type affine groups over a field is
 represented by the fppf quotient of the source by the kernel. The image factor's kernel is the
-original kernel, by `kernelHopfIdeal_imageι`. -/
+original kernel, by {name}`kernelHopfIdeal_imageι`. -/
 theorem isIso_kernelFppfQuotientHom_imageι (f : H ⟶ K) :
     IsIso (kernelFppfQuotientHom (imageι f)) := by
   have : IsNoetherianRing (image f) := Algebra.FiniteType.isNoetherianRing k (image f)

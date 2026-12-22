@@ -11,6 +11,8 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 public import TauCeti.Algebra.Polynomial.Laurent.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Representability of dynamic parabolic subgroups
 
@@ -27,7 +29,7 @@ space, nor that the dynamic unipotent subgroup is the unipotent radical.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
 -/
 
 public section
@@ -57,22 +59,23 @@ theorem coeff_conjugate (l : H →ₐc[R] LaurentPolynomial R)
     (p.ofConv h).coeff n) heq
   simpa only [AddMonoidAlgebra.coeff_mapAlgHom, AlgHom.comp_apply, conjugationAlgHom] using hc.symm
 
-/-- The `j`-th coefficient of universal conjugation by a cocharacter, as a linear map: the
-function `g ↦ cⱼ(h)(g)` on the group is the coefficient of `tʲ` in `h(l(t) g l(t)⁻¹)`. -/
+/-- The {lean}`j`-th coefficient of universal conjugation by a cocharacter, as a linear map: the
+function $`g \mapsto c_j(h)(g)` on the group is the coefficient of $`t^j` in $`h(l(t) g l(t)^{-1})`.
+-/
 noncomputable def conjugationCoeff (l : H →ₐc[R] LaurentPolynomial R) (j : ℤ) : H →ₗ[R] H :=
   FunLike.evalLinearMap R (ℤ →₀ H) j ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv R).toLinearMap ∘ₗ
     (conjugationAlgHom l).toLinearMap
 
-/-- The linear map `conjugationCoeff l j` takes the `j`-th coefficient of universal
+/-- The linear map {lean}`conjugationCoeff l j` takes the {lean}`j`-th coefficient of universal
 conjugation. -/
 @[simp]
 theorem conjugationCoeff_apply (l : H →ₐc[R] LaurentPolynomial R) (j : ℤ) (h : H) :
     conjugationCoeff l j h = (conjugationAlgHom l h).coeff j :=
   (rfl)
 
-/-- **The coefficients of universal conjugation are weight vectors.** Conjugating the `n`-th
-coefficient of `h` produces only the monomial of degree `n`, whose coefficient is that same
-coefficient. -/
+/-- *The coefficients of universal conjugation are weight vectors.* Conjugating the {lean}`n`-th
+coefficient of {lean}`h` produces only the monomial of degree {lean}`n`, whose coefficient is that
+same coefficient. -/
 @[simp]
 theorem coeff_conjugationAlgHom_coeff (l : H →ₐc[R] LaurentPolynomial R) (h : H) (m n : ℤ) :
     (conjugationAlgHom l ((conjugationAlgHom l h).coeff n)).coeff m =
@@ -80,8 +83,8 @@ theorem coeff_conjugationAlgHom_coeff (l : H →ₐc[R] LaurentPolynomial R) (h 
   have h' := coeff_coeff_conjugate_conjugate (l := l) (toConv (AlgHom.id R H)) h m n
   rwa [coeff_conjugate] at h'
 
-/-- Conjugation by the generic point sends the `n`-th coefficient of universal conjugation to a
-monomial of degree `n`. -/
+/-- Conjugation by the generic point sends the {lean}`n`-th coefficient of universal conjugation to
+a monomial of degree {lean}`n`. -/
 theorem conjugate_ofConv_coeff_conjugationAlgHom (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] A)) (h : H) (n : ℤ) :
     (conjugate A l g).ofConv ((conjugationAlgHom l h).coeff n) =

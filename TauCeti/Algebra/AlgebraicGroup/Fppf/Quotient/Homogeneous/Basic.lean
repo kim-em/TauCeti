@@ -9,23 +9,25 @@ public import TauCeti.Algebra.AlgebraicGroup.Fppf.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
 public import TauCeti.CategoryTheory.Sites.CosetSheaf.Basic
 
+set_option doc.verso true
+
 /-!
 # Fppf homogeneous quotients
 
-For an affine group `G` and a closed subgroup `N`, the fppf homogeneous quotient `G/N`
-is the sheafification of the presheaf of left cosets `A ↦ G(A)/N(A)`. No normality is
-required. Maps from this sheaf to an fppf sheaf are exactly natural maps from `G`
-that are invariant under right multiplication by `N`. Such a map descends to an isomorphism
-`G/N ≅ F` when it is locally surjective and its fibres are exactly the left cosets of `N`.
+For an affine group $`G` and a closed subgroup $`N`, the fppf homogeneous quotient $`G/N`
+is the sheafification of the presheaf of left cosets $`A \mapsto G(A)/N(A)`. No normality is
+required. Maps from this sheaf to an fppf sheaf are exactly natural maps from $`G`
+that are invariant under right multiplication by $`N`. Such a map descends to an isomorphism
+$`G/N \cong F` when it is locally surjective and its fibres are exactly the left cosets of $`N`.
 
 The construction admits nonreduced groups and value algebras, over any commutative base
 ring. It supplies the quotient sheaf whose representability as a homogeneous space can
-subsequently be proved. Sheafification is essential: a section of `G/N` need only lift
-to `G` locally in the fppf topology, so identities between sections of an fppf sheaf can be
+subsequently be proved. Sheafification is essential: a section of $`G/N` need only lift
+to $`G` locally in the fppf topology, so identities between sections of an fppf sheaf can be
 checked after the changes of value algebra along which a section becomes a coset. It does not
-identify distinct cosets, however: membership in `N` is fppf local, so the coset presheaf is
-separated, and two `A`-points of `G` have the same image in `(G/N)(A)` exactly when they differ
-by an `A`-point of `N`.
+identify distinct cosets, however: membership in $`N` is fppf local, so the coset presheaf is
+separated, and two $`A`-points of $`G` have the same image in $`(G/N)(A)` exactly when they differ
+by an $`A`-point of $`N`.
 
 Ground-ring-valued group points give natural left-translation automorphisms of both the
 coset presheaf and its sheafification. The quotient projection intertwines left multiplication
@@ -33,17 +35,18 @@ with these automorphisms. Translation by a product first translates by the right
 This constructs translations by global points, not an internal action morphism of sheaves.
 
 The cosets, the sheafified quotient and their universal properties are the case of
-`quotientPointsGroupPresheafHom H I`, the inclusion of `N` into `G`, of the general construction
-for a morphism of presheaves of groups on a site: `TauCeti.CategoryTheory.cosetPresheaf` and
-`TauCeti.CategoryTheory.cosetSheaf`. Special to the affine fppf site is that the coset presheaf
-is separated. Global points are extended along value-algebra structure maps with
-`HopfAlgebra.extendPoint`. Values are lifted by one universe so that type-valued sheafification is
-available on the affine site.
+{forward_lean (ns := CommHopfAlgCat)}`quotientPointsGroupPresheafHom H I`, the inclusion of $`N`
+into $`G`, of the general construction for a morphism of presheaves of groups on a site:
+{name}`TauCeti.CategoryTheory.cosetPresheaf` and
+{name}`TauCeti.CategoryTheory.cosetSheaf`. Special to the affine fppf site is that the coset
+presheaf is separated. Global points are extended along value-algebra structure maps with
+{name (full := TauCeti.HopfAlgebra.extendPoint)}`HopfAlgebra.extendPoint`. Values are lifted by one
+universe so that type-valued sheafification is available on the affine site.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, homogeneous spaces and quotient sheaves.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, homogeneous spaces and quotient sheaves.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §14.
 -/
 
 public section
@@ -60,15 +63,15 @@ noncomputable section
 
 variable {R : Type u} [CommRing R] (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H)
 
-/-- The inclusion of the closed subgroup cut out by `I` into the ambient affine group, as a
-morphism of presheaves of groups on the affine site. Its image at `A` is
-`quotientPointsSubgroup H I A`. -/
+/-- The inclusion of the closed subgroup cut out by {lean}`I` into the ambient affine group, as a
+morphism of presheaves of groups on the affine site. Its image at $`A` is
+$`\operatorname{quotientPointsSubgroup}(H, I, A)`. -/
 abbrev quotientPointsGroupPresheafHom :
     HopfAlgebra.pointsGroupPresheaf (quotient H I) ⟶ HopfAlgebra.pointsGroupPresheaf H :=
   Functor.whiskerLeft (unopUnop (CommAlgCat.{u} R))
     (CommHopfAlgCat.Hom.mapPointsFunctor (mkQuotient H I))
 
-/-- The image of the subgroup inclusion on points is the subgroup cut out by `I`. -/
+/-- The image of the subgroup inclusion on points is the subgroup cut out by {lean}`I`. -/
 @[simp]
 theorem range_quotientPointsGroupPresheafHom_app (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ) :
     dsimp% ((quotientPointsGroupPresheafHom H I).app A).hom.range =
@@ -176,7 +179,7 @@ theorem homogeneousQuotientPresheaf_hom_ext
       homogeneousQuotientPresheafProjection H I ≫ g) : f = g :=
   cosetPresheaf.hom_ext (quotientPointsGroupPresheafHom H I) h
 
-/-- The fppf homogeneous quotient by the closed subgroup cut out by `I`.
+/-- The fppf homogeneous quotient by the closed subgroup cut out by {lean}`I`.
 Normality and representability are not required for this construction. -/
 abbrev fppfHomogeneousQuotient : Sheaf (CommAlgCat.fppfTopology R) (Type (u + 1)) :=
   cosetSheaf.{u + 1} (CommAlgCat.fppfTopology R) (quotientPointsGroupPresheafHom H I)
@@ -245,8 +248,8 @@ instance fppfHomogeneousQuotientProjection_isLocallySurjective :
   cosetSheaf.isLocallySurjective_π.{u + 1} (CommAlgCat.fppfTopology R)
     (quotientPointsGroupPresheafHom H I)
 
-/-- Moving the image of a ground-ring point `g` of `G` along a change of value algebra out of the
-base object gives the image of the extension of `g`. -/
+/-- Moving the image of a ground-ring point {lean}`g` of $`G` along a change of value algebra out of
+the base object gives the image of the extension of {lean}`g`. -/
 theorem fppfHomogeneousQuotient_map_projection_app_of_base {A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ}
     (f : op (op (CommAlgCat.of R R)) ⟶ A)
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) :
@@ -259,10 +262,11 @@ theorem fppfHomogeneousQuotient_map_projection_app_of_base {A : ((CommAlgCat.{u}
   exact (congrArg (fun t ↦ t (ULift.up g))
     ((fppfHomogeneousQuotientProjection H I).naturality f)).symm
 
-/-- **Sections are determined on cosets.** Let `z` be an `A`-point of `G/N`. Two `A`-points of
-an fppf sheaf `F` are equal as soon as they agree after every change of value algebra `A ⟶ B`
-along which `z` becomes the image of a `B`-point of `G`. Such changes of algebra cover `A`,
-because `G ⟶ G/N` is locally surjective. -/
+/-- *Sections are determined on cosets.* Let {lean}`z` be an {lean}`A`-point of $`G/N`. Two
+{lean}`A`-points of an fppf sheaf {lean}`F` are equal as soon as they agree after every change of
+value algebra $`A \longrightarrow B` along which {lean}`z` becomes the image of a $`B`-point of
+$`G`. Such changes of algebra cover {lean}`A`, because $`G \longrightarrow G/N` is locally
+surjective. -/
 theorem eq_of_forall_fppfHomogeneousQuotient_map_eq_projection
     (F : Sheaf (CommAlgCat.fppfTopology R) (Type (u + 1))) {A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ}
     (z : (fppfHomogeneousQuotient H I).obj.obj A) {t₁ t₂ : F.obj.obj A}
@@ -283,8 +287,9 @@ theorem homogeneousQuotientPresheaf_isSeparated :
     (quotientPointsGroupPresheafHom H I)).mpr fun _ S hS g hg ↦
       mem_quotientPointsSubgroup_of_mem_fppfTopology H I S hS g hg
 
-/-- **Fibres of the quotient projection.** Over every value algebra `A`, two `A`-points of `G`
-have the same image in `G/N` exactly when they differ on the right by an `A`-point of `N`. -/
+/-- *Fibres of the quotient projection.* Over every value algebra {lean}`A`, two {lean}`A`-points of
+$`G` have the same image in $`G/N` exactly when they differ on the right by an {lean}`A`-point of
+$`N`. -/
 theorem fppfHomogeneousQuotientProjection_app_eq_iff
     (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
     (g g' : HopfAlgebra.points (R := R) (H := H) A.unop.unop) :
@@ -294,8 +299,8 @@ theorem fppfHomogeneousQuotientProjection_app_eq_iff
   cosetSheaf.π_app_eq_iff (CommAlgCat.fppfTopology R) (quotientPointsGroupPresheafHom H I)
     (homogeneousQuotientPresheaf_isSeparated H I) A g g'
 
-/-- Maps from `G/N` to any fppf sheaf are exactly natural maps from `G` invariant under
-right multiplication by the closed subgroup `N`, over all value algebras. -/
+/-- Maps from $`G/N` to any fppf sheaf are exactly natural maps from $`G` invariant under
+right multiplication by the closed subgroup $`N`, over all value algebras. -/
 def fppfHomogeneousQuotientHomEquiv
     (F : Sheaf (CommAlgCat.fppfTopology R) (Type (u + 1))) :
     (fppfHomogeneousQuotient H I ⟶ F) ≃
@@ -339,9 +344,9 @@ theorem fppfHomogeneousQuotientHomEquiv_symm_apply
   cosetSheaf.π_homEquiv_symm (CommAlgCat.fppfTopology R) (quotientPointsGroupPresheafHom H I) F
     ⟨f, hf⟩
 
-/-- **Recognising a homogeneous quotient.** A natural map from `G` to an fppf sheaf `F` which is
-invariant under right multiplication by `N`, locally surjective, and whose fibres are exactly the
-left cosets of `N`, descends to an isomorphism `G/N ≅ F`. -/
+/-- *Recognising a homogeneous quotient.* A natural map from $`G` to an fppf sheaf {lean}`F` which
+is invariant under right multiplication by $`N`, locally surjective, and whose fibres are exactly
+the left cosets of $`N`, descends to an isomorphism $`G/N \cong F`. -/
 theorem isIso_fppfHomogeneousQuotientHomEquiv_symm
     (F : Sheaf (CommAlgCat.fppfTopology R) (Type (u + 1)))
     (f : HopfAlgebra.pointsPresheaf H ⋙ uliftFunctor.{u + 1, u} ⟶ F.obj)
@@ -402,8 +407,8 @@ def homogeneousQuotientPresheafTranslation
   inv_hom_id := by
     simpa only [inv_inv] using homogeneousQuotientPresheafTranslationHom_comp_inv H I g⁻¹
 
-/-- Translation carries the coset of `x` to the coset of `g * x`, with `g` extended to the
-value algebra. -/
+/-- Translation carries the coset of {lean}`x` to the coset of $`g \cdot x`, with {lean}`g` extended
+to the value algebra. -/
 @[simp]
 theorem homogeneousQuotientPresheafTranslation_hom_app_mk
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R))
@@ -414,7 +419,7 @@ theorem homogeneousQuotientPresheafTranslation_hom_app_mk
       homogeneousQuotientPresheafMk H I A (HopfAlgebra.extendPoint H A.unop.unop g * x) :=
   homogeneousQuotientPresheafTranslationHom_app_mk H I g A x
 
-/-- Inverse translation carries the coset of `x` to the coset of `g⁻¹ * x`, with the
+/-- Inverse translation carries the coset of {lean}`x` to the coset of $`g^{-1} \cdot x`, with the
 inverse point extended to the value algebra. -/
 @[simp]
 theorem homogeneousQuotientPresheafTranslation_inv_app_mk

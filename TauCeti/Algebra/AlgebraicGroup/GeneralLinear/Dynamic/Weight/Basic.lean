@@ -9,19 +9,22 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Parabolic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.PointMaps
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Points
 public import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynamic subgroups of the general linear group from weights
 
-An integer weight `w i` on each coordinate of `GL_N` defines the cocharacter
+An integer weight $`w(i)` on each coordinate of $`\operatorname{GL}_N` defines the cocharacter
 
-```text
+```
 lambda_w(t) = diag(t ^ w(0), ..., t ^ w(N - 1)).
 ```
 
-Conjugation multiplies the `(i,j)` matrix entry by `t ^ (w i - w j)`. Consequently its
+Conjugation multiplies the $`(i,j)` matrix entry by $`t^{w i - w j}`. Consequently its
 dynamic parabolic consists exactly of matrices that are block triangular for the weight
-filtration: an entry vanishes whenever `w i < w j`. The dynamic limit deletes the entries
+filtration: an entry vanishes whenever $`w(i) < w(j)`. The dynamic limit deletes the entries
 between distinct weight spaces. This also identifies the Levi subgroup with the block diagonal
 matrices and the dynamic unipotent subgroup with the block-triangular matrices acting as the
 identity on every associated-graded weight space.
@@ -32,19 +35,20 @@ the coefficient is read directly, so zero divisors cause no problem.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.weightCocharacter`: the cocharacter attached to integer weights.
-* `TauCeti.GeneralLinear.Dynamic.mem_parabolic_weightCocharacter_iff`: its dynamic parabolic is
-  the block-triangular subgroup for the weight filtration.
-* `TauCeti.GeneralLinear.Dynamic.pointsMulEquiv_limit_weightCocharacter_apply`: its limit keeps
-  exactly the entries between equal-weight coordinates.
-* `TauCeti.GeneralLinear.Dynamic.mem_levi_weightCocharacter_iff`: its Levi is block diagonal.
-* `TauCeti.GeneralLinear.Dynamic.mem_unipotent_weightCocharacter_iff`: its unipotent subgroup
-  consists of block-triangular matrices acting as the identity on the associated graded.
+* {name}`TauCeti.GeneralLinear.weightCocharacter`: the cocharacter attached to integer weights.
+* {forward}`TauCeti.GeneralLinear.Dynamic.mem_parabolic_weightCocharacter_iff`: its dynamic
+  parabolic is the block-triangular subgroup for the weight filtration.
+* {forward}`TauCeti.GeneralLinear.Dynamic.pointsMulEquiv_limit_weightCocharacter_apply`: its limit
+  keeps exactly the entries between equal-weight coordinates.
+* {forward}`TauCeti.GeneralLinear.Dynamic.mem_levi_weightCocharacter_iff`: its Levi is block
+  diagonal.
+* {forward}`TauCeti.GeneralLinear.Dynamic.mem_unipotent_weightCocharacter_iff`: its unipotent
+  subgroup consists of block-triangular matrices acting as the identity on the associated graded.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 
 This supplies the higher-rank block-cocharacter calculation for the dynamic approach to parabolic
 subgroups.
@@ -65,7 +69,7 @@ section Points
 variable {A : Type v} [CommRing A] [Algebra R A]
 
 /-- Conjugation by the weight cocharacter is conjugation by the diagonal matrix
-`diag(T ^ w i)`. -/
+$`\operatorname{diag}(T^{w(i)})`. -/
 theorem pointsMulEquiv_conjugate_weightCocharacter (w : Fin N → ℤ)
     (g : WithConv (coordinateHopfAlgebra R N →ₐ[R] A)) :
     pointsMulEquiv N (Cocharacter.conjugate A (weightCocharacter (R := R) w) g) =
@@ -80,8 +84,8 @@ theorem pointsMulEquiv_conjugate_weightCocharacter (w : Fin N → ℤ)
     pointsMulEquiv_pointsHom_weightCocharacter, Cocharacter.constPoint_apply,
     ← AlgHom.mapValue_apply, pointsMulEquiv_mapValue]
 
-/-- The `(i,j)` entry of conjugation by the weight cocharacter is
-`g_ij * T ^ (w i - w j)`. -/
+/-- The $`(i,j)` entry of conjugation by the weight cocharacter is
+$`g_{ij} \cdot T^{w i - w j}`. -/
 theorem pointsMulEquiv_conjugate_weightCocharacter_apply (w : Fin N → ℤ)
     (g : WithConv (coordinateHopfAlgebra R N →ₐ[R] A)) (i j : Fin N) :
     (pointsMulEquiv N (Cocharacter.conjugate A (weightCocharacter (R := R) w) g) :
@@ -107,7 +111,7 @@ theorem pointsMulEquiv_conjugate_weightCocharacter_apply (w : Fin N → ℤ)
   rw [hinv, LaurentPolynomial.T_mul, LaurentPolynomial.mul_T_assoc, ← sub_eq_add_neg]
 
 /-- The polynomial matrix obtained by removing the forbidden negative-weight entries and
-replacing a nonnegative weight difference by the corresponding power of `X`. -/
+replacing a nonnegative weight difference by the corresponding power of $`X`. -/
 private noncomputable def weightPolynomialMatrix (w : Fin N → ℤ)
     (g : WithConv (coordinateHopfAlgebra R N →ₐ[R] A)) :
     Matrix (Fin N) (Fin N) (Polynomial A) := fun i j ↦
@@ -199,8 +203,8 @@ private theorem ofPolyPoint_weightPolynomialExtension (w : Fin N → ℤ)
   exact congrFun (congrFun (map_weightPolynomialMatrix w g hg) i) j
 
 /-- Membership in the dynamic parabolic for the weight cocharacter is exactly block
-triangularity for the decreasing weight filtration. Equivalently, `g_ij = 0` whenever
-`w i < w j`. -/
+triangularity for the decreasing weight filtration. Equivalently, $`g_{ij} = 0` whenever
+$`w(i) < w(j)`. -/
 @[simp]
 theorem mem_parabolic_weightCocharacter_iff (w : Fin N → ℤ)
     (g : WithConv (coordinateHopfAlgebra R N →ₐ[R] A)) :

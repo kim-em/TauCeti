@@ -10,23 +10,25 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Levi.Representability
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Unipotent.Representability
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 
+set_option doc.verso true
+
 /-!
 # Defining ideals of dynamic subgroups under closed immersions
 
 A closed immersion identifies the dynamic parabolic, Levi and unipotent subgroup with the
-scheme-theoretic inverse images of the corresponding ambient subgroups. This file expresses
-that compatibility as equality of defining Hopf ideals. In particular, differentiating these
-equalities allows a faithful matrix representation to compute dynamic tangent spaces.
-Read in the ambient group, the dynamic parabolic and unipotent subgroups of a closed subgroup `Z`
-are the intersections `Z ∩ P_G(λ)` and `Z ∩ U_G(λ)`, and its dynamic Levi subgroup is
-`Z ∩ Z_G(λ)`.
+scheme-theoretic inverse images of the corresponding ambient subgroups. This file expresses that
+compatibility as equality of defining Hopf ideals. In particular, differentiating these equalities
+allows a faithful matrix representation to compute dynamic tangent spaces. Read in the ambient
+group, the dynamic parabolic and unipotent subgroups of a closed subgroup $`Z` are the intersections
+$`Z \cap P_G(\lambda)` and $`Z \cap U_G(\lambda)`, and its dynamic Levi subgroup is
+$`Z \cap Z_G(\lambda)`.
 
 The comparison retains the infinitesimal structure; no reducedness or smoothness
 assumption is required.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
 -/
 
 public section
@@ -90,9 +92,9 @@ theorem unipotentDefiningHopfIdeal_eq_map_of_surjective
   simp only [HopfIdeal.mem_map_iff_of_surjective hφ, BialgHom.mapDomain_apply_apply,
     forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
 
-/-- Pulling back the defining ideal of the dynamic parabolic of a closed subgroup `Z` along
-`H → O(Z)` gives the ideal of `Z ∩ P_G(λ)`: the image of that parabolic under `Z ↪ G` is the
-intersection of `Z` with the ambient dynamic parabolic. -/
+/-- Pulling back the defining ideal of the dynamic parabolic of a closed subgroup $`Z` along
+$`H \to O(Z)` gives the ideal of $`Z \cap P_G(\lambda)`: the image of that parabolic under
+$`Z \hookrightarrow G` is the intersection of $`Z` with the ambient dynamic parabolic. -/
 theorem comapOfSurjective_parabolicDefiningHopfIdeal
     (φ : H →ₐc[R] K) (hφ : Function.Surjective φ)
     (l : K →ₐc[R] LaurentPolynomial R) :
@@ -100,9 +102,9 @@ theorem comapOfSurjective_parabolicDefiningHopfIdeal
       parabolicDefiningHopfIdeal (l.comp φ) ⊔ HopfIdeal.kerOfSurjective φ hφ := by
   rw [parabolicDefiningHopfIdeal_eq_map_of_surjective φ hφ l, HopfIdeal.comapOfSurjective_map]
 
-/-- Pulling back the defining ideal of the dynamic unipotent subgroup of a closed subgroup `Z`
-along `H → O(Z)` gives the ideal of `Z ∩ U_G(λ)`: the image of that subgroup under `Z ↪ G` is the
-intersection of `Z` with the ambient dynamic unipotent subgroup. -/
+/-- Pulling back the defining ideal of the dynamic unipotent subgroup of a closed subgroup $`Z`
+along $`H \to O(Z)` gives the ideal of $`Z \cap U_G(\lambda)`: the image of that subgroup under
+$`Z \hookrightarrow G` is the intersection of $`Z` with the ambient dynamic unipotent subgroup. -/
 theorem comapOfSurjective_unipotentDefiningHopfIdeal
     (φ : H →ₐc[R] K) (hφ : Function.Surjective φ)
     (l : K →ₐc[R] LaurentPolynomial R) :

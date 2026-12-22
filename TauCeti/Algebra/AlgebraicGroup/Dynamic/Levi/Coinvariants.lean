@@ -8,41 +8,46 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Levi.Quotient
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Complement
 import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dynamic Levi as the affine quotient of the dynamic parabolic
 
-Let `λ : 𝔾ₘ → G` be a cocharacter of an affine group scheme, with dynamic parabolic `P(λ)`,
-dynamic unipotent subgroup `U(λ)` and dynamic Levi subgroup `Z(λ)`. The limit morphism
-`P(λ) → Z(λ)` has kernel `U(λ)` and the inclusion `Z(λ) ↪ P(λ)` as a section. This file reads that
-split extension on coordinate algebras.
+Let $`\lambda : \mathbb{G}_m \to G` be a cocharacter of an affine group scheme, with dynamic
+parabolic $`P(\lambda)`, dynamic unipotent subgroup $`U(\lambda)` and dynamic Levi subgroup
+$`Z(\lambda)`. The limit morphism $`P(\lambda) \to Z(\lambda)` has kernel $`U(\lambda)` and the
+inclusion $`Z(\lambda) \hookrightarrow P(\lambda)` as a section. This file reads that split
+extension on coordinate algebras.
 
-The functions on `P(λ)` invariant under translation by `U(λ)` are exactly the pullbacks of
-functions on `Z(λ)` along the limit morphism, and restriction to `Z(λ)` maps the algebra of
-invariants `O(P(λ))^{U(λ)}` isomorphically onto `O(Z(λ))`. So `Z(λ)` is a complement of `U(λ)` in
-`P(λ)` in the sense of `TauCeti.HopfIdeal.IsComplement`, the coordinate form used for Levi
-complements: the composite `O(P)^U → O(P) → O(P) ⧸ J` is bijective, where `J` cuts out `Z(λ)` in
-`P(λ)`.
+The functions on $`P(\lambda)` invariant under translation by $`U(\lambda)` are exactly the
+pullbacks of functions on $`Z(\lambda)` along the limit morphism, and restriction to $`Z(\lambda)`
+maps the algebra of invariants $`O(P(\lambda))^{U(\lambda)}` isomorphically onto $`O(Z(\lambda))`.
+So $`Z(\lambda)` is a complement of $`U(\lambda)` in $`P(\lambda)` in the sense of
+{name}`TauCeti.HopfIdeal.IsComplement`, the coordinate form used for Levi complements: the composite
+$`O(P)^U \to O(P) \to O(P) / J` is bijective, where $`J` cuts out $`Z(\lambda)` in $`P(\lambda)`.
 
 These statements hold over every commutative base ring, with no smoothness, flatness or
 finite-type hypothesis: the section makes the coordinate map of the limit morphism an effective
 monomorphism of rings. They are the affine-quotient counterpart of the fppf quotient
-`BialgHom.parabolicLeviFppfQuotientIso`.
+{name}`BialgHom.parabolicLeviFppfQuotientIso`.
 
 ## Main declarations
 
-* `BialgHom.coinvariants_unipotentDefiningHopfIdeal_map_parabolic`: the `U(λ)`-invariant functions
-  on `P(λ)` are the pullbacks of functions on `Z(λ)`.
-* `BialgHom.isComplement_unipotentDefiningHopfIdeal_map_leviDefiningHopfIdeal_map_parabolic`:
-  `Z(λ)` is a complement of `U(λ)` in `P(λ)`, that is, restriction to `Z(λ)` is bijective on the
-  `U(λ)`-invariant functions on `P(λ)`.
-* `BialgHom.faithfullyFlat_parabolicLimitToLeviCoordinateMap`: over a field, the coordinate map
-  of the limit morphism is faithfully flat.
+* {forward}`BialgHom.coinvariants_unipotentDefiningHopfIdeal_map_parabolic`: the
+  $`U(\lambda)`-invariant functions on $`P(\lambda)` are the pullbacks of functions on
+  $`Z(\lambda)`.
+* {forward}`BialgHom.isComplement_unipotentDefiningHopfIdeal_map_leviDefiningHopfIdeal_map_parabolic`:
+  $`Z(\lambda)` is a complement of $`U(\lambda)` in $`P(\lambda)`, that is, restriction to
+  $`Z(\lambda)` is bijective on the $`U(\lambda)`-invariant functions on $`P(\lambda)`.
+* {forward}`BialgHom.faithfullyFlat_parabolicLimitToLeviCoordinateMap`: over a field, the coordinate
+  map of the limit morphism is faithfully flat.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -55,8 +60,8 @@ universe u
 
 variable {R H : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H]
 
-/-- **The functions on `P(λ)` invariant under `U(λ)` are the pullbacks of functions on `Z(λ)`
-along the limit morphism**, over every commutative base ring. -/
+/-- *The functions on $`P(\lambda)` invariant under $`U(\lambda)` are the pullbacks of functions on
+$`Z(\lambda)` along the limit morphism*, over every commutative base ring. -/
 theorem coinvariants_unipotentDefiningHopfIdeal_map_parabolic
     (l : H →ₐc[R] LaurentPolynomial R) :
     (l.unipotentDefiningHopfIdeal.map
@@ -69,10 +74,11 @@ theorem coinvariants_unipotentDefiningHopfIdeal_map_parabolic
       (parabolicDefiningHopfIdeal_le_leviDefiningHopfIdeal l)).hom.toAlgHom.toRingHom
     (quotientMapOfLe_parabolicLimitToLeviCoordinateMap_apply l)
 
-/-- **The dynamic Levi is a complement of the dynamic unipotent subgroup in the dynamic
-parabolic.** Restriction to `Z(λ)` maps the `U(λ)`-invariant functions on `P(λ)` bijectively onto
-the functions on `Z(λ)`: with `J` the Hopf ideal of `Z(λ)` in `O(P(λ))`, the composite
-`O(P(λ))^{U(λ)} → O(P(λ)) → O(P(λ)) ⧸ J` is bijective, over every commutative base ring. -/
+/-- *The dynamic Levi is a complement of the dynamic unipotent subgroup in the dynamic parabolic.*
+Restriction to $`Z(\lambda)` maps the $`U(\lambda)`-invariant functions on $`P(\lambda)` bijectively
+onto the functions on $`Z(\lambda)`: with $`J` the Hopf ideal of $`Z(\lambda)` in $`O(P(\lambda))`,
+the composite $`O(P(\lambda))^{U(\lambda)} \to O(P(\lambda)) \to O(P(\lambda)) / J` is bijective,
+over every commutative base ring. -/
 theorem isComplement_unipotentDefiningHopfIdeal_map_leviDefiningHopfIdeal_map_parabolic
     (l : H →ₐc[R] LaurentPolynomial R) :
     (l.unipotentDefiningHopfIdeal.map
@@ -91,8 +97,8 @@ theorem isComplement_unipotentDefiningHopfIdeal_map_leviDefiningHopfIdeal_map_pa
     (CommHopfAlgCat.quotientMapOfLe_ker (_root_.CommHopfAlgCat.of R H)
       (parabolicDefiningHopfIdeal_le_leviDefiningHopfIdeal l))
 
-/-- Over a field, the coordinate map `O(Z(λ)) → O(P(λ))` of the limit morphism of the dynamic
-parabolic is faithfully flat. -/
+/-- Over a field, the coordinate map $`O(Z(\lambda)) \to O(P(\lambda))` of the limit morphism of the
+dynamic parabolic is faithfully flat. -/
 theorem faithfullyFlat_parabolicLimitToLeviCoordinateMap {k H : Type u} [Field k] [CommRing H]
     [HopfAlgebra k H] (l : H →ₐc[k] LaurentPolynomial k) :
     (parabolicLimitToLeviCoordinateMap l).hom.toAlgHom.toRingHom.FaithfullyFlat :=

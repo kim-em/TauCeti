@@ -23,8 +23,8 @@ Leibniz rule at the identity
 When $`\mu 1 = 0` this says that $`\mu` is a point derivation at the identity, a tangent vector. In
 general $`\mu` is the sum of the multiple $`\mu 1 \cdot \varepsilon` of the counit and a tangent
 vector: writing $`da` for the class of $`a - \varepsilon a` in the cotangent space $`I / I^2`, every
-distribution of order at most one is $`a \mapsto r \cdot \varepsilon(a) + f(da)` for a unique scalar $`r` and a unique
-functional $`f` on the cotangent space. So
+distribution of order at most one is $`a \mapsto r \cdot \varepsilon(a) + f(da)` for a unique scalar
+$`r` and a unique functional $`f` on the cotangent space. So
 
   $`\operatorname{Dist}_1(G) \simeq R \times (I / I^2)^*`,
 
@@ -36,7 +36,8 @@ identity, the Lie algebra of $`G` when $`G` is a group
 
 * {forward}`TauCeti.Bialgebra.mem_distributions_one_iff`: the Leibniz rule characterizes the
   distributions of order at most one.
-* {forward}`TauCeti.Bialgebra.firstOrderDistribution`: the distribution $`a \mapsto r \cdot \varepsilon(a) + f(da)`.
+* {forward}`TauCeti.Bialgebra.firstOrderDistribution`: the distribution
+  $`a \mapsto r \cdot \varepsilon(a) + f(da)`.
 * {forward}`TauCeti.Bialgebra.distributionsOneEquiv`: the distributions of order at most one are the
   sum of the scalars and the dual of the cotangent space, with
   {forward}`TauCeti.Bialgebra.fst_distributionsOneEquiv` and
@@ -61,8 +62,8 @@ namespace Bialgebra
 variable (R A : Type*) [CommRing R] [CommRing A] [Bialgebra R A]
 
 /-- A tangent vector at the identity, a functional {lean}`f` on the cotangent space, defines the
-distribution $`a \mapsto f (da)` of order at most one, where $`da` is the first-order displacement of
-$`a` from the identity. -/
+distribution $`a \mapsto f (da)` of order at most one, where $`da` is the first-order displacement
+of $`a` from the identity. -/
 @[simp]
 theorem toConv_comp_cotangentMap_mem_distributions_one (f : Module.Dual R (CotangentSpace R A)) :
     toConv (f ∘ₗ cotangentMap R A) ∈ distributions R A 1 :=
@@ -72,8 +73,8 @@ theorem toConv_comp_cotangentMap_mem_distributions_one (f : Module.Dual R (Cotan
       (Ideal.toCotangent_eq_zero _ _).2 hx, map_zero]
 
 /-- The distribution of order at most one with value $`r` at $`1` and tangent vector $`f`: the
-functional $`a \mapsto r \cdot \varepsilon(a) + f(da)`, where $`\varepsilon` is the counit and $`da` is the first-order
-displacement of $`a` from the identity. -/
+functional $`a \mapsto r \cdot \varepsilon(a) + f(da)`, where $`\varepsilon` is the counit and $`da`
+is the first-order displacement of $`a` from the identity. -/
 noncomputable def firstOrderDistribution :
     R × Module.Dual R (CotangentSpace R A) →ₗ[R] distributions R A 1 where
   toFun p := ⟨p.fst • 1 + toConv (p.snd ∘ₗ cotangentMap R A),

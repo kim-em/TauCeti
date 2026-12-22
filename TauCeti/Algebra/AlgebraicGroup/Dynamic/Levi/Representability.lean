@@ -9,14 +9,16 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Opposite
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Representability
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 
+set_option doc.verso true
+
 /-!
 # Representability of dynamic Levi subgroups
 
-For a cocharacter `λ` of an affine group scheme, its dynamic Levi `Z(λ)` is represented by
-the quotient by the sum of the defining Hopf ideals of `P(λ)` and `P(−λ)`. Thus it is the
-scheme-theoretic intersection of the two opposite dynamic parabolics. The natural representing
-isomorphism identifies quotient points with their ambient points, over every commutative value
-algebra, including nonreduced ones.
+For a cocharacter $`\lambda` of an affine group scheme, its dynamic Levi $`Z(\lambda)` is
+represented by the quotient by the sum of the defining Hopf ideals of $`P(\lambda)` and
+$`P(-\lambda)`. Thus it is the scheme-theoretic intersection of the two opposite dynamic parabolics.
+The natural representing isomorphism identifies quotient points with their ambient points, over
+every commutative value algebra, including nonreduced ones.
 
 No field, smoothness, reductivity, or finite-type hypothesis is needed. When the ambient
 coordinate algebra is of finite type, its Levi quotient is of finite type by the existing
@@ -25,11 +27,11 @@ Levi decomposition; it makes no claim that a dynamic parabolic has proper homoge
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 
 The representing isomorphism uses the same quotient-points construction as
-`TauCeti.Cocharacter.parabolicPointsIso`.
+{name}`TauCeti.Cocharacter.parabolicPointsIso`.
 -/
 
 public section

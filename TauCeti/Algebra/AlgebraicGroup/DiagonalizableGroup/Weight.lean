@@ -25,8 +25,9 @@ $`\pi` makes $`V` an $`R[X]`-comodule. The resulting comodule decomposes into th
 of {module}`TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic`. This file names that
 decomposition:
 
-`TauCeti.DiagonalizableGroup.weightSpace V π x` is the $`x`-weight submodule of the corestricted
-comodule, and $`V` is the internal direct sum of these submodules.
+{forward}`TauCeti.DiagonalizableGroup.weightSpace`, applied to $`V`, $`\pi` and $`x`, is the
+$`x`-weight submodule of the corestricted comodule, and $`V` is the internal direct sum of these
+submodules.
 
 Pulling the coefficient functional of $`x` on $`R[X]` back along $`\pi` gives an element of the
 convolution algebra of $`C`; it acts on $`V` as the projection onto the $`x`-weight submodule.

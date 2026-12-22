@@ -11,12 +11,15 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Unipotent.Geom
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Unipotent.Pointwise
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Quotient
 
+set_option doc.verso true
+
 /-!
 # Unipotent radicals of weight parabolics
 
-For any weight `w : Fin N → ℤ`, the dynamic parabolic `P(w)` has block-diagonal
-Levi quotient and weight-unipotent kernel `U(w)`. This file identifies that kernel with the
-unipotent radical of `P(w)`, including repeated weights, rank zero, and every characteristic.
+For any weight $`w : \operatorname{Fin}(N) \to \mathbb{Z}`, the dynamic parabolic $`P(w)` has
+block-diagonal Levi quotient and weight-unipotent kernel $`U(w)`. This file identifies that kernel
+with the unipotent radical of $`P(w)`, including repeated weights, rank zero, and every
+characteristic.
 
 The identification describes unipotent radicals for block parabolics with arbitrary weight
 multiplicities. Specializing to the standard upper-triangular group identifies its unipotent
@@ -24,14 +27,13 @@ radical with the upper-unitriangular subgroup.
 
 ## Main declaration
 
-* `TauCeti.GeneralLinear.
-    unipotentRadicalDefiningIdeal_weightParabolicFiniteTypeCoordinateHopfAlgebra`:
+* {forward}`TauCeti.GeneralLinear.unipotentRadicalDefiningIdeal_weightParabolicFiniteTypeCoordinateHopfAlgebra`:
   the unipotent radical of the weight parabolic is its weight-unipotent kernel.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 13 and 17.
-* T. A. Springer, *Linear Algebraic Groups*, Sections 6.2--6.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 13 and 17.
+* T. A. Springer, _Linear Algebraic Groups_, Sections 6.2--6.3.
 -/
 
 public section
@@ -46,7 +48,7 @@ noncomputable section
 
 variable {N : ℕ}
 
-/-- **The unipotent radical of any weight parabolic is its weight-unipotent subgroup.**
+/-- *The unipotent radical of any weight parabolic is its weight-unipotent subgroup.*
 The finite-type package's object is the weight-parabolic coordinate algebra, where the canonical
 weight-unipotent ideal is defined. -/
 @[simp] theorem unipotentRadicalDefiningIdeal_weightParabolicFiniteTypeCoordinateHopfAlgebra

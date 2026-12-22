@@ -8,42 +8,45 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint root spaces of the general linear group
 
-For `GL_n` over a commutative ring, restrict the adjoint representation to its diagonal split
-torus. The matrix unit `E_ij` is a weight vector of character `e_i - e_j`: conjugation by
-`diag(t_0, ..., t_{n-1})` multiplies it by `t_i t_j⁻¹`.  This file turns the pointwise matrix
-calculation in `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Basic` into membership in the
-actual comodule weight space `Derivation.adjointWeightSpace`.
+For $`\operatorname{GL}_n` over a commutative ring, restrict the adjoint representation to its
+diagonal split torus. The matrix unit $`E_{ij}` is a weight vector of character $`e_i - e_j`:
+conjugation by $`\operatorname{diag}(t_0, \ldots, t_{n-1})` multiplies it by $`t_i t_j^{-1}`. This
+file turns the pointwise matrix calculation in
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Basic` into membership in the actual
+comodule weight space {name}`Derivation.adjointWeightSpace`.
 
-The character is written multiplicatively because the coordinate algebra of the split torus is
-the group algebra on `Multiplicative (ULift (Fin n) →₀ ℤ)`.  Off the diagonal it is nontrivial,
-so over a nontrivial base ring every ordered pair `i ≠ j` gives an element of
-`Derivation.nontrivialAdjointWeights`.  On the diagonal the matrix units have trivial weight,
-identifying the diagonal tangent directions as torus-fixed vectors.
-Geometric scalar extension preserves all these normalized matrix-unit tangent vectors,
-including their scalar parameters.
+The character is written multiplicatively because the coordinate algebra of the split torus is the
+group algebra on {forward_lean}`Multiplicative (ULift (Fin n) →₀ ℤ)`. Off the diagonal it is
+nontrivial, so over a nontrivial base ring every ordered pair $`i \ne j` gives an element of
+{name}`Derivation.nontrivialAdjointWeights`. On the diagonal the matrix units have trivial weight,
+identifying the diagonal tangent directions as torus-fixed vectors. Geometric scalar extension
+preserves all these normalized matrix-unit tangent vectors, including their scalar parameters.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.matrixUnitWeight`: the weight `e_i - e_j`.
-* `TauCeti.GeneralLinear.matrixUnitTangent`: the tangent vector corresponding to `E_ij`.
-* `tangentMatrix_tangentScalarExtensionEquiv_adjointAction_diagonalTorus_apply`:
+* {forward}`TauCeti.GeneralLinear.matrixUnitWeight`: the weight $`e_i - e_j`.
+* {forward}`TauCeti.GeneralLinear.matrixUnitTangent`: the tangent vector corresponding to $`E_{ij}`.
+* {forward (full := TauCeti.GeneralLinear.tangentMatrix_tangentScalarExtensionEquiv_adjointAction_diagonalTorus_apply)}`tangentMatrix_tangentScalarExtensionEquiv_adjointAction_diagonalTorus_apply`:
   the universal diagonal adjoint action on an arbitrary matrix entry.
-* `TauCeti.GeneralLinear.matrixUnitTangent_mem_adjointWeightSpace`: `E_ij` has weight
-  `e_i - e_j` under the diagonal torus.
-* `TauCeti.GeneralLinear.matrixUnitWeight_mem_nontrivialAdjointWeights`: every off-diagonal
-  character `e_i - e_j` is a root read from the adjoint representation over a nontrivial base ring.
+* {forward}`TauCeti.GeneralLinear.matrixUnitTangent_mem_adjointWeightSpace`: $`E_{ij}` has weight
+  $`e_i - e_j` under the diagonal torus.
+* {forward}`TauCeti.GeneralLinear.matrixUnitWeight_mem_nontrivialAdjointWeights`: every off-diagonal
+  character $`e_i - e_j` is a root read from the adjoint representation over a nontrivial base ring.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
 
-This connects the diagonal torus of `GL_n` to the abstract adjoint weight-space API from which the
-root set of a split pair is read.
+This connects the diagonal torus of $`\operatorname{GL}_n` to the abstract adjoint weight-space API
+from which the root set of a split pair is read.
 -/
 
 public section
@@ -58,14 +61,14 @@ noncomputable section
 
 variable {k : Type u} [CommRing k] {n : ℕ}
 
-/-- The diagonal-torus weight `e_i - e_j` of the matrix unit `E_ij`, written as an element of
-the multiplicative character group of the rank-`n` split torus. -/
+/-- The diagonal-torus weight $`e_i - e_j` of the matrix unit $`E_{ij}`, written as an element of
+the multiplicative character group of the rank-{lean}`n` split torus. -/
 def matrixUnitWeight (i j : Fin n) :
     Multiplicative (ULift.{u} (Fin n) →₀ ℤ) :=
   Multiplicative.ofAdd
     (Finsupp.single (ULift.up i) 1 - Finsupp.single (ULift.up j) 1)
 
-/-- The exponent of `e_i - e_j` at a torus coordinate. -/
+/-- The exponent of $`e_i - e_j` at a torus coordinate. -/
 @[simp]
 theorem toAdd_matrixUnitWeight_apply (i j : Fin n) (a : ULift.{u} (Fin n)) :
     Multiplicative.toAdd (matrixUnitWeight i j) a =
@@ -78,13 +81,13 @@ theorem toAdd_matrixUnitWeight_apply (i j : Fin n) (a : ULift.{u} (Fin n)) :
   classical
   simp [Finsupp.single_apply]
 
-/-- The diagonal character `e_i - e_i` is trivial. -/
+/-- The diagonal character $`e_i - e_i` is trivial. -/
 @[simp]
 theorem matrixUnitWeight_self (i : Fin n) : matrixUnitWeight i i = 1 := by
   apply Multiplicative.toAdd.injective
   simp [matrixUnitWeight]
 
-/-- The matrix-unit weight `e_i - e_j` is trivial exactly on the diagonal. -/
+/-- The matrix-unit weight $`e_i - e_j` is trivial exactly on the diagonal. -/
 @[simp]
 theorem matrixUnitWeight_eq_one_iff (i j : Fin n) :
     matrixUnitWeight i j =
@@ -99,15 +102,15 @@ theorem matrixUnitWeight_eq_one_iff (i j : Fin n) :
   · rintro rfl
     exact matrixUnitWeight_self i
 
-/-- An off-diagonal root character `e_i - e_j` is nontrivial. -/
+/-- An off-diagonal root character $`e_i - e_j` is nontrivial. -/
 theorem matrixUnitWeight_ne_one {i j : Fin n} (hij : i ≠ j) :
     matrixUnitWeight i j ≠
       (1 : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)) := by
   intro h
   exact hij ((matrixUnitWeight_eq_one_iff i j).mp h)
 
-/-- Off the diagonal, the character `e_i - e_j` determines the ordered pair `(i, j)`.  This
-follows in the torsion-free character lattice `ULift (Fin n) →₀ ℤ`, independently of the base
+/-- Off the diagonal, the character $`e_i - e_j` determines the ordered pair $`(i, j)`.  This
+follows in the torsion-free character lattice {lean}`ULift (Fin n) →₀ ℤ`, independently of the base
 ring. -/
 @[simp]
 theorem matrixUnitWeight_eq_matrixUnitWeight_iff {i j : Fin n} (hij : i ≠ j) (a b : Fin n) :
@@ -222,12 +225,13 @@ private theorem pointInCounitAlgebra_universalPoint_diagonalTorus :
       (R := k) (A := coordinateHopfAlgebra k n)
       (B := MonoidAlgebra k (Multiplicative (ULift.{u} (Fin n) →₀ ℤ))) _).symm
 
-/-- The cotangent-dual tangent vector of `GL_n` corresponding to the matrix unit `E_ij`. -/
+/-- The cotangent-dual tangent vector of $`\operatorname{GL}_n` corresponding to the matrix unit
+$`E_{ij}`. -/
 def matrixUnitTangent (i j : Fin n) :
     Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)) :=
   cotangentDualMatrixEquiv.symm (Matrix.single i j 1)
 
-/-- The matrix of `matrixUnitTangent i j` is the matrix unit `E_ij`. -/
+/-- The matrix of {lean}`matrixUnitTangent (k := k) i j` is the matrix unit $`E_{ij}`. -/
 @[simp]
 theorem cotangentDualMatrixEquiv_matrixUnitTangent (i j : Fin n) :
     cotangentDualMatrixEquiv (matrixUnitTangent (k := k) i j) = Matrix.single i j 1 := by
@@ -247,10 +251,10 @@ theorem cotangentDualBaseChangeEquiv_tmul_matrixUnitTangent
     cotangentDualMatrixEquiv_matrixUnitTangent]
   simp only [Matrix.map_single, map_one]
 
-/-- The universal diagonal-torus adjoint action multiplies the `(i, j)` matrix entry by the
-character `e_i - e_j`.  Unlike the matrix-unit specialization below, this formula applies to an
+/-- The universal diagonal-torus adjoint action multiplies the $`(i, j)` matrix entry by the
+character $`e_i - e_j`.  Unlike the matrix-unit specialization below, this formula applies to an
 arbitrary tangent vector and is the coefficient calculation used to classify all nontrivial
-adjoint weight spaces of `GL_n`. -/
+adjoint weight spaces of $`\operatorname{GL}_n`. -/
 theorem tangentMatrix_tangentScalarExtensionEquiv_adjointAction_diagonalTorus_apply
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (i j : Fin n) :
@@ -283,9 +287,9 @@ theorem tangentMatrix_tangentScalarExtensionEquiv_adjointAction_diagonalTorus_ap
   rw [mul_comm (MonoidAlgebra.single (matrixUnitWeight i j) (1 : k)),
     ← MonoidAlgebra.of_apply, ← MonoidAlgebra.single_eq_algebraMap_mul_of]
 
-/-- The matrix unit `E_ij` belongs to the adjoint weight space of the diagonal-torus character
-`e_i - e_j`.  This is the formal root-space version of diagonal conjugation scaling the
-`(i, j)` matrix entry by `t_i t_j⁻¹`. -/
+/-- The matrix unit $`E_{ij}` belongs to the adjoint weight space of the diagonal-torus character
+$`e_i - e_j`.  This is the formal root-space version of diagonal conjugation scaling the
+$`(i, j)` matrix entry by $`t_i t_j^{-1}`. -/
 theorem matrixUnitTangent_mem_adjointWeightSpace (i j : Fin n) :
     matrixUnitTangent (k := k) i j ∈
       Derivation.adjointWeightSpace
@@ -327,8 +331,8 @@ theorem matrixUnitTangent_ne_zero [Nontrivial k] (i j : Fin n) :
   have hentry := congrArg (fun X : Matrix (Fin n) (Fin n) k ↦ X i j) hmatrix
   simp at hentry
 
-/-- Every off-diagonal character `e_i - e_j` occurs as a nontrivial adjoint weight of `GL_n`
-relative to its diagonal torus. -/
+/-- Every off-diagonal character $`e_i - e_j` occurs as a nontrivial adjoint weight of
+$`\operatorname{GL}_n` relative to its diagonal torus. -/
 theorem matrixUnitWeight_mem_nontrivialAdjointWeights [Nontrivial k] {i j : Fin n} (hij : i ≠ j) :
     matrixUnitWeight i j ∈
       Derivation.nontrivialAdjointWeights

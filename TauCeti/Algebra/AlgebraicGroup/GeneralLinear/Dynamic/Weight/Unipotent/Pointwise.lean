@@ -8,14 +8,19 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Unipotent.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Unipotent.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotence of represented weight-cocharacter subgroups
 
-Let `w : Fin N → ℤ` and let `λ_w` be the corresponding diagonal cocharacter of `GL_N`.
-The dynamic subgroup `U(λ_w)(A)` consists of the matrices which are block triangular for the
-weight filtration and induce the identity on its associated graded. The coordinate Hopf algebra
-`GeneralLinear.weightUnipotentCoordinateHopfAlgebra k w` represents this subgroup.
+Let $`w : \operatorname{Fin}(N) \to \mathbb{Z}` and let $`\lambda_w` be the corresponding diagonal
+cocharacter of $`\operatorname{GL}_N`. The dynamic subgroup $`U(\lambda_w)(A)` consists of the
+matrices which are block triangular for the weight filtration and induce the identity on its
+associated graded. The coordinate Hopf algebra
+{forward}`GeneralLinear.weightUnipotentCoordinateHopfAlgebra` of $`k` and $`w` represents this
+subgroup.
 
 This file proves that every point of that coordinate Hopf algebra over a same-universe
 extension field is unipotent in the representation-theoretic sense. The defining Hopf ideal cuts
@@ -26,15 +31,15 @@ description of its coordinate ring and are not asserted here.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.isUnipotentPoint_weightUnipotentCoordinateHopfAlgebra`: every
-  extension-field-valued point of a represented weight-unipotent subgroup is unipotent.
-* `geometricallyUnipotentPointsCommHopfAlgProperty_weightUnipotentCoordinateHopfAlgebra`: the
-  represented subgroup has geometrically unipotent points.
+* {forward}`TauCeti.GeneralLinear.Dynamic.isUnipotentPoint_weightUnipotentCoordinateHopfAlgebra`:
+  every extension-field-valued point of a represented weight-unipotent subgroup is unipotent.
+* {forward (full := TauCeti.GeneralLinear.Dynamic.geometricallyUnipotentPointsCommHopfAlgProperty_weightUnipotentCoordinateHopfAlgebra)}`geometricallyUnipotentPointsCommHopfAlgProperty_weightUnipotentCoordinateHopfAlgebra`:
+  the represented subgroup has geometrically unipotent points.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 
 This proves the unipotence property of the represented unipotent factor.
 -/

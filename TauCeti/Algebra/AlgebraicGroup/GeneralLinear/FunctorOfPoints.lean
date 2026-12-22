@@ -9,14 +9,17 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra
 public import TauCeti.Algebra.AlgebraicGroup.PointsFunctor
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor of points of the general linear group
 
-For a commutative ring `R` and `n : ℕ`, this file identifies the convolution group of
+For a commutative ring $`R` and $`n : \mathbb{N}`, this file identifies the convolution group of
 algebra-valued points of the coordinate Hopf algebra
 
-`R[Xᵢⱼ][det(X)⁻¹]`
+$`R[X_{ij}][\det(X)^{-1}]`
 
 with Mathlib's general linear group. A point is sent to the matrix of its values on the
 localized generic entries. Conversely, an invertible matrix defines polynomial evaluation,
@@ -25,44 +28,48 @@ comultiplication makes this equivalence multiplicative in the ordinary, rather t
 order.
 
 The equivalences are natural in the commutative value algebra. They therefore assemble into a
-natural isomorphism from `HopfAlgebra.pointsFunctor` for `coordinateHopfAlgebra` to the functor
-of invertible matrices. The construction includes rank zero and zero rings, without a
-nontriviality or positive-rank assumption.
+natural isomorphism from
+{name (full := TauCeti.HopfAlgebra.pointsFunctor)}`HopfAlgebra.pointsFunctor` for
+{forward_lean (ns := TauCeti.GeneralLinear)}`coordinateHopfAlgebra` to the functor of invertible
+matrices. The construction includes rank zero and zero rings, without a nontriviality or
+positive-rank assumption.
 
-Along a map of value algebras `A → B`, a matrix over `B` comes from a point with values in `A`
-exactly when it is the image of a matrix over `A` whose determinant is a unit of `A`. For the
-valuation ring `O` of a nonarchimedean local field `E`, a diagonal matrix with entries in `O`
-comes from such a point exactly when its entries are units of `O`, so `diag(ϖ, 1)` for a
-uniformizer `ϖ` does not, although its entries are integral and its determinant is nonzero.
+Along a map of value algebras $`A \to B`, a matrix over $`B` comes from a point with values in $`A`
+exactly when it is the image of a matrix over $`A` whose determinant is a unit of $`A`. For the
+valuation ring $`O` of a nonarchimedean local field $`E`, a diagonal matrix with entries in $`O`
+comes from such a point exactly when its entries are units of $`O`, so
+$`\operatorname{diag}(\varpi, 1)` for a uniformizer $`\varpi` does not, although its entries are
+integral and its determinant is nonzero.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.pointToGeneralLinear`: the invertible matrix read from a point, with
-  `TauCeti.GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear` identifying it with the
-  transported generic matrix.
-* `TauCeti.GeneralLinear.generalLinearToPoint`: the point obtained by matrix evaluation;
-  `TauCeti.GeneralLinear.map_genericMatrix_generalLinearToPoint` recovers the matrix from it, and
-  `TauCeti.GeneralLinear.generalLinearToPoint_one` identifies the identity point.
-* `TauCeti.GeneralLinear.pointsMulEquiv`: the group equivalence between convolution points and
-  invertible matrices.
-* `TauCeti.GeneralLinear.pointToGeneralLinear_mapValue` and
-  `TauCeti.GeneralLinear.pointsMulEquiv_mapValue`: the point identification and the bundled
+* {forward}`TauCeti.GeneralLinear.pointToGeneralLinear`: the invertible matrix read from a point,
+  with {forward}`TauCeti.GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear` identifying it
+  with the transported generic matrix.
+* {forward}`TauCeti.GeneralLinear.generalLinearToPoint`: the point obtained by matrix evaluation;
+  {forward}`TauCeti.GeneralLinear.map_genericMatrix_generalLinearToPoint` recovers the matrix from
+  it, and {forward}`TauCeti.GeneralLinear.generalLinearToPoint_one` identifies the identity point.
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv`: the group equivalence between convolution points
+  and invertible matrices.
+* {forward}`TauCeti.GeneralLinear.pointToGeneralLinear_mapValue` and
+  {forward}`TauCeti.GeneralLinear.pointsMulEquiv_mapValue`: the point identification and the bundled
   equivalence are natural in the value algebra.
-* `TauCeti.GeneralLinear.coe_inv_pointsMulEquiv_apply`: the entries of the inverse matrix of a
-  point are its values on the antipodes of the generic entries.
-* `TauCeti.GeneralLinear.generalLinearToPoint_apply_mem`: a point of `GLₙ` whose matrix and
-  inverse determinant lie in a subalgebra takes values in that subalgebra.
-* `TauCeti.GeneralLinear.range_coe_pointsMulEquiv_mapValue`: the matrices coming from points with
-  values in `A` are the images of the matrices over `A` with unit determinant.
-* `TauCeti.GeneralLinear.diagonal_mem_range_coe_pointsMulEquiv_mapValue_iff`: along an injective
-  map, a diagonal matrix comes from a point exactly when its entries are units.
-* `TauCeti.GeneralLinear.generalLinearFunctor`: the group-valued functor of invertible matrices.
-* `TauCeti.GeneralLinear.pointsNatIso`: the natural isomorphism between the two functors.
+* {forward}`TauCeti.GeneralLinear.coe_inv_pointsMulEquiv_apply`: the entries of the inverse matrix
+  of a point are its values on the antipodes of the generic entries.
+* {forward}`TauCeti.GeneralLinear.generalLinearToPoint_apply_mem`: a point of $`\operatorname{GL}_n`
+  whose matrix and inverse determinant lie in a subalgebra takes values in that subalgebra.
+* {forward}`TauCeti.GeneralLinear.range_coe_pointsMulEquiv_mapValue`: the matrices coming from
+  points with values in $`A` are the images of the matrices over $`A` with unit determinant.
+* {forward}`TauCeti.GeneralLinear.diagonal_mem_range_coe_pointsMulEquiv_mapValue_iff`: along an
+  injective map, a diagonal matrix comes from a point exactly when its entries are units.
+* {forward}`TauCeti.GeneralLinear.generalLinearFunctor`: the group-valued functor of invertible
+  matrices.
+* {forward}`TauCeti.GeneralLinear.pointsNatIso`: the natural isomorphism between the two functors.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.8 and §§3.2--3.6.
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* J. S. Milne, _Algebraic Groups_ (2017), §2.8 and §§3.2--3.6.
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   Ex. 2.3, p. 3.
 * The Stacks Project, Tags
   [022W](https://stacks.math.columbia.edu/tag/022W) and
@@ -103,8 +110,8 @@ theorem pointToGeneralLinear_apply
         (coordinateRingMap R n (MvPolynomial.X (i, j)))) := by
   simp [pointToGeneralLinear]
 
-/-- **The generic matrix transported along an algebra morphism out of the coordinate Hopf algebra
-is the matrix of the point that morphism is.** -/
+/-- *The generic matrix transported along an algebra morphism out of the coordinate Hopf algebra
+is the matrix of the point that morphism is.* -/
 theorem map_genericMatrix_eq_coe_pointToGeneralLinear
     (ψ : coordinateHopfAlgebra R n →ₐ[R] A) :
     (genericMatrix R n).map ψ =
@@ -240,14 +247,14 @@ noncomputable def pointsMulEquiv :
   right_inv := pointToGeneralLinear_generalLinearToPoint n
   map_mul' := pointToGeneralLinear_mul n
 
-/-- The forward map of `pointsMulEquiv` is evaluation on the localized generic matrix. -/
+/-- The forward map of {name}`pointsMulEquiv` is evaluation on the localized generic matrix. -/
 @[simp]
 theorem pointsMulEquiv_apply
     (f : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) :
     pointsMulEquiv n f = pointToGeneralLinear n f :=
   (rfl)
 
-/-- The inverse map of `pointsMulEquiv` is the extension of matrix evaluation across the
+/-- The inverse map of {name}`pointsMulEquiv` is the extension of matrix evaluation across the
 determinant localization. -/
 @[simp]
 theorem pointsMulEquiv_symm_apply (g : Matrix.GeneralLinearGroup (Fin n) A) :
@@ -310,8 +317,8 @@ theorem pointToGeneralLinear_mapValue (phi : A →ₐ[R] B)
   simp
 
 /-- Reading a point as an invertible matrix commutes with post-composition by a map of value
-algebras. This is `pointToGeneralLinear_mapValue` in the form `simp` reaches: `simp` rewrites
-`AlgHom.mapValue phi f` to `toConv (phi.comp f.ofConv)`. -/
+algebras. This is {name}`pointToGeneralLinear_mapValue` in the form {tactic}`simp` reaches:
+{tactic}`simp` rewrites {lean}`AlgHom.mapValue phi f` to {lean}`toConv (phi.comp f.ofConv)`. -/
 @[simp]
 theorem pointToGeneralLinear_toConv_comp (phi : A →ₐ[R] B)
     (f : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) :
@@ -337,9 +344,9 @@ theorem mapValue_pointsMulEquiv_symm_apply (phi : A →ₐ[R] B)
   rw [pointsMulEquiv_mapValue]
   simp
 
-/-- Post-composing the point of an invertible matrix with a map of value algebras gives the point
-of the entrywise image matrix. This is `mapValue_pointsMulEquiv_symm_apply` in the form `simp`
-reaches. -/
+/-- Post-composing the point of an invertible matrix with a map of value algebras gives the point of
+the entrywise image matrix. This is {name}`mapValue_pointsMulEquiv_symm_apply` in the form
+{tactic}`simp` reaches. -/
 @[simp]
 theorem toConv_comp_generalLinearToPoint_ofConv (phi : A →ₐ[R] B)
     (g : Matrix.GeneralLinearGroup (Fin n) A) :
@@ -349,11 +356,11 @@ theorem toConv_comp_generalLinearToPoint_ofConv (phi : A →ₐ[R] B)
   simpa only [AlgHom.mapValue_apply, pointsMulEquiv_symm_apply] using
     mapValue_pointsMulEquiv_symm_apply n phi g
 
-/-- **A point of `GLₙ` defined over a subalgebra takes its values there.** If the entries of an
-invertible matrix `g` and the inverse of its determinant lie in a subalgebra `S`, then the point
-of `GLₙ` attached to `g` sends every coordinate function into `S`: the matrix comes from an
-invertible matrix over `S`, and its point is the point of that matrix followed by the inclusion
-of `S`. -/
+/-- *A point of $`\operatorname{GL}_n` defined over a subalgebra takes its values there.* If the
+entries of an invertible matrix {lean}`g` and the inverse of its determinant lie in a subalgebra
+{lean}`S`, then the point of $`\operatorname{GL}_n` attached to {lean}`g` sends every coordinate
+function into {lean}`S`: the matrix comes from an invertible matrix over {lean}`S`, and its point is
+the point of that matrix followed by the inclusion of {lean}`S`. -/
 theorem generalLinearToPoint_apply_mem (S : Subalgebra R A)
     {g : Matrix.GeneralLinearGroup (Fin n) A} (hg : ∀ i j, g.val i j ∈ S)
     (hdet : (↑(Matrix.GeneralLinearGroup.det g)⁻¹ : A) ∈ S) (f : coordinateHopfAlgebra R n) :
@@ -363,10 +370,11 @@ theorem generalLinearToPoint_apply_mem (S : Subalgebra R A)
   rw [← toConv_comp_generalLinearToPoint_ofConv]
   exact ((generalLinearToPoint (R := R) n h).ofConv f).property
 
-/-- The matrices over `B` that come from points of `GL_n` with values in `A`, along a map
-`phi : A → B`, are the images of the matrices over `A` whose determinant is a unit of `A`. For the
-valuation ring `O` of a local field `E` and `phi : O → E`, these are the matrices with integral
-entries whose determinant is a unit of `O`. -/
+/-- The matrices over {lean}`B` that come from points of $`\operatorname{GL}_n` with values in
+{lean}`A`, along a map {lean}`phi : A → B`, are the images of the matrices over {lean}`A` whose
+determinant is a unit of {lean}`A`. For the valuation ring $`O` of a local field $`E` and
+$`\operatorname{phi} : O \to E`, these are the matrices with integral entries whose determinant is a
+unit of $`O`. -/
 theorem range_coe_pointsMulEquiv_mapValue (phi : A →ₐ[R] B) :
     Set.range (fun f : WithConv (coordinateHopfAlgebra R n →ₐ[R] A) ↦
         (pointsMulEquiv n (AlgHom.mapValue phi f) : Matrix (Fin n) (Fin n) B)) =
@@ -380,10 +388,11 @@ theorem range_coe_pointsMulEquiv_mapValue (phi : A →ₐ[R] B) :
     obtain ⟨u, rfl⟩ := (Matrix.isUnit_iff_isUnit_det N).2 hN
     exact ⟨(pointsMulEquiv n).symm u, by simp [Matrix.GeneralLinearGroup.map]⟩
 
-/-- Along an injective map `phi : A → B`, the diagonal matrix with entries `phi (d i)` comes from a
-point of `GL_n` with values in `A` exactly when every `d i` is a unit of `A`. For the valuation
-ring `O` of a local field and a uniformizer `ϖ`, the matrix `diag(ϖ, 1)` has integral entries and
-nonzero determinant, but does not come from a point of `GL_2` over `O`. -/
+/-- Along an injective map {lean}`phi : A → B`, the diagonal matrix with entries
+$`\operatorname{phi}(d(i))` comes from a point of $`\operatorname{GL}_n` with values in {lean}`A`
+exactly when every $`d(i)` is a unit of {lean}`A`. For the valuation ring $`O` of a local field and
+a uniformizer $`\varpi`, the matrix $`\operatorname{diag}(\varpi, 1)` has integral entries and
+nonzero determinant, but does not come from a point of $`\operatorname{GL}_2` over $`O`. -/
 theorem diagonal_mem_range_coe_pointsMulEquiv_mapValue_iff {phi : A →ₐ[R] B}
     (hphi : Function.Injective phi) (d : Fin n → A) :
     Matrix.diagonal (fun i ↦ phi (d i)) ∈ Set.range
@@ -405,8 +414,8 @@ end Naturality
 
 section Functor
 
-/-- The group-valued functor sending a commutative `R`-algebra to its general linear group, before
-the universe lift used by `generalLinearFunctor`. -/
+/-- The group-valued functor sending a commutative {lean}`R`-algebra to its general linear group,
+before the universe lift used by {forward}`generalLinearFunctor`. -/
 private abbrev generalLinearFunctorUnlifted :
     CommAlgCat.{w} R ⥤ GrpCat.{w} where
   obj A := GrpCat.of (Matrix.GeneralLinearGroup (Fin n) (A : Type w))
@@ -414,22 +423,22 @@ private abbrev generalLinearFunctorUnlifted :
   map_id _ := rfl
   map_comp _ _ := rfl
 
-/-- The group-valued functor sending a commutative `R`-algebra to its general linear group and
+/-- The group-valued functor sending a commutative {lean}`R`-algebra to its general linear group and
 a value-algebra morphism to entrywise application. Its values are universe-lifted so that its
 codomain agrees with the generic Hopf-algebra points functor. -/
 def generalLinearFunctor :
     CommAlgCat.{w} R ⥤ GrpCat.{max u w} :=
   generalLinearFunctorUnlifted (R := R) n ⋙ GrpCat.uliftFunctor.{u, w}
 
-/-- The object part of `generalLinearFunctor` is the universe lift of the ordinary general
+/-- The object part of {name}`generalLinearFunctor` is the universe lift of the ordinary general
 linear group. -/
 theorem generalLinearFunctor_obj (A : CommAlgCat.{w} R) :
     (generalLinearFunctor (R := R) n).obj A =
       GrpCat.of (ULift.{u, w} (Matrix.GeneralLinearGroup (Fin n) A)) :=
   (rfl)
 
-/-- The morphism part of `generalLinearFunctor` applies the value-algebra map entrywise. The
-equality transports along `generalLinearFunctor_obj` because the functor's implementation is
+/-- The morphism part of {name}`generalLinearFunctor` applies the value-algebra map entrywise. The
+equality transports along {name}`generalLinearFunctor_obj` because the functor's implementation is
 opaque. -/
 theorem generalLinearFunctor_map {A B : CommAlgCat.{w} R} (phi : A ⟶ B) :
     (generalLinearFunctor (R := R) n).map phi =
@@ -465,8 +474,8 @@ noncomputable def pointsNatIso :
       apply ULift.ext
       exact pointsMulEquiv_mapValue n phi.hom f)
 
-/-- After transport along `generalLinearFunctor_obj`, the forward component of `pointsNatIso` is
-the pointwise general-linear equivalence. -/
+/-- After transport along {name}`generalLinearFunctor_obj`, the forward component of
+{name}`pointsNatIso` is the pointwise general-linear equivalence. -/
 -- Not `@[simp]`: `simp` never matches the `eqToHom` applied to an element; use `rw`.
 theorem pointsNatIso_hom_app_apply (A : CommAlgCat.{w} R)
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) A) :
@@ -474,8 +483,8 @@ theorem pointsNatIso_hom_app_apply (A : CommAlgCat.{w} R)
       ((pointsNatIso (R := R) n).hom.app A f)).down = pointsMulEquiv n f :=
   (rfl)
 
-/-- After transport back along `generalLinearFunctor_obj`, the inverse component of `pointsNatIso`
-is evaluation at an invertible matrix. -/
+/-- After transport back along {name}`generalLinearFunctor_obj`, the inverse component of
+{name}`pointsNatIso` is evaluation at an invertible matrix. -/
 -- Not `@[simp]`: `simp` never matches the `eqToHom` applied to an element; use `rw`.
 theorem pointsNatIso_inv_app_apply (A : CommAlgCat.{w} R)
     (g : ULift.{u, w} (Matrix.GeneralLinearGroup (Fin n) A)) :

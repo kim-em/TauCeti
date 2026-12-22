@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Levi.Representability
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 
+set_option doc.verso true
+
 /-!
 # Dynamic Levi subgroups are cocharacter centralizers
 
@@ -23,14 +25,14 @@ therefore be used for the represented dynamic Levi without comparing their defin
 again.
 
 The Laurent and group-algebra presentations of the multiplicative group are identified by
-Mathlib's `AddMonoidAlgebra.toMultiplicativeBialgEquiv`. The two central inputs are the
+Mathlib's {name}`AddMonoidAlgebra.toMultiplicativeBialgEquiv`. The two central inputs are the
 universal-point criterion for the centralizer and the generic-conjugation definition of
 the dynamic Levi.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -83,7 +85,7 @@ theorem centralizerHopfIdeal_toMultiplicative_comp_le_ker_iff
     rw [hvalue]
     exact commute_pointsHom_of_mem_levi l (levi_le_comap φ hg) _
 
-/-- **Dynamic Levi subgroups are scheme-theoretic centralizers.** The intersection of the
+/-- *Dynamic Levi subgroups are scheme-theoretic centralizers.* The intersection of the
 opposite dynamic parabolics is cut out by the centralizer ideal of the cocharacter.
 No injectivity, finite-type or smoothness hypothesis on the cocharacter or group is needed. -/
 theorem leviDefiningHopfIdeal_eq_centralizerHopfIdeal

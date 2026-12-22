@@ -8,44 +8,47 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Parabolic
 public import Mathlib.GroupTheory.GroupExtension.Basic
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dynamic Levi decomposition as a semidirect product
 
-Let `l : 𝔾ₘ → G` be a cocharacter of an affine group. The dynamic parabolic `P(l)` has a
-limit homomorphism onto its Levi subgroup `Z(l)`, whose kernel is the dynamic unipotent subgroup
-`U(l)`. The inclusion of `Z(l)` in `P(l)` splits this homomorphism.
+Let $`l : \mathbb{G}_m \to G` be a cocharacter of an affine group. The dynamic parabolic $`P(l)` has
+a limit homomorphism onto its Levi subgroup $`Z(l)`, whose kernel is the dynamic unipotent subgroup
+$`U(l)`. The inclusion of $`Z(l)` in $`P(l)` splits this homomorphism.
 
 This file packages those facts as a split group extension and applies Mathlib's general theorem
-for split extensions. For every commutative value algebra `A` this gives the canonical
+for split extensions. For every commutative value algebra $`A` this gives the canonical
 semidirect-product equivalence
 
-```text
+```
 U(l)(A) ⋊ Z(l)(A) ≃* P(l)(A).
 ```
 
-The action is conjugation through the two subgroup inclusions. Characteristic lemmas identify
-the equivalence with multiplication, its Levi coordinate with the limit, and its unipotent
-coordinate with `g · limit(g)⁻¹`. Thus downstream representability arguments can use the bundled
-equivalence without reopening the existence-and-uniqueness proof of the pointwise Levi
+The action is conjugation through the two subgroup inclusions. Characteristic lemmas identify the
+equivalence with multiplication, its Levi coordinate with the limit, and its unipotent coordinate
+with $`g \cdot \operatorname{limit}(g)^{-1}`. Thus downstream representability arguments can use the
+bundled equivalence without reopening the existence-and-uniqueness proof of the pointwise Levi
 factorization.
 
 ## Main declarations
 
-* `TauCeti.Cocharacter.limitToLevi`: the limit homomorphism with codomain restricted to the Levi
-  subgroup.
-* `TauCeti.Cocharacter.leviGroupExtension`: the exact sequence
-  `1 → U(l)(A) → P(l)(A) → Z(l)(A) → 1`.
-* `TauCeti.Cocharacter.leviGroupExtensionSplitting`: its canonical splitting.
-* `TauCeti.Cocharacter.leviConjugation`: the resulting action of `Z(l)(A)` on `U(l)(A)`.
-* `TauCeti.Cocharacter.leviDecompositionMulEquiv`: the dynamic Levi decomposition as a
+* {forward}`TauCeti.Cocharacter.limitToLevi`: the limit homomorphism with codomain restricted to the
+  Levi subgroup.
+* {forward}`TauCeti.Cocharacter.leviGroupExtension`: the exact sequence
+  $`1 \to U(l)(A) \to P(l)(A) \to Z(l)(A) \to 1`.
+* {forward}`TauCeti.Cocharacter.leviGroupExtensionSplitting`: its canonical splitting.
+* {forward}`TauCeti.Cocharacter.leviConjugation`: the resulting action of $`Z(l)(A)` on $`U(l)(A)`.
+* {forward}`TauCeti.Cocharacter.leviDecompositionMulEquiv`: the dynamic Levi decomposition as a
   multiplicative equivalence.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -186,13 +189,13 @@ theorem coe_leviConjugation_apply (z : levi A l) (u : unipotent A l) :
     leviConjugation_apply, coe_unipotentToParabolic_apply, coe_leviToParabolic_apply,
     Subgroup.coe_mul, Subgroup.coe_inv] using h'
 
-/-- **The dynamic Levi decomposition.** The semidirect product of the dynamic unipotent and Levi
+/-- *The dynamic Levi decomposition.* The semidirect product of the dynamic unipotent and Levi
 subgroups is canonically equivalent to the dynamic parabolic. -/
 noncomputable def leviDecompositionMulEquiv :
     (unipotent A l) ⋊[leviConjugation A l] (levi A l) ≃* parabolic A l :=
   (leviGroupExtensionSplitting A l).semidirectProductMulEquiv
 
-/-- The dynamic Levi decomposition equivalence sends `(u, z)` to the product of the two subgroup
+/-- The dynamic Levi decomposition equivalence sends $`(u, z)` to the product of the two subgroup
 inclusions. -/
 @[simp]
 theorem leviDecompositionMulEquiv_apply
@@ -205,7 +208,8 @@ theorem leviDecompositionMulEquiv_apply
 theorem leviDecompositionMulEquiv_symm_apply_right (g : parabolic A l) :
     ((leviDecompositionMulEquiv A l).symm g).right = limitToLevi A l g := (rfl)
 
-/-- The unipotent coordinate of the inverse decomposition is `g * limit(g)⁻¹`. -/
+/-- The unipotent coordinate of the inverse decomposition is
+$`g \cdot \operatorname{limit}(g)^{-1}`. -/
 @[simp]
 theorem coe_leviDecompositionMulEquiv_symm_apply_left (g : parabolic A l) :
     (((leviDecompositionMulEquiv A l).symm g).left : WithConv (H →ₐ[R] A)) =

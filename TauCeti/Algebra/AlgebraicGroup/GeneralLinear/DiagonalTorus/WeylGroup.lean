@@ -10,54 +10,59 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.ClosedImmersion
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Relabel
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The scheme-theoretic Weyl group of the diagonal torus of `GL_N`
+# The scheme-theoretic Weyl group of the diagonal torus of $`\operatorname{GL}_N`
 
-Let `T ⊆ GL_N` be the diagonal split torus over a commutative ring `R`, with character group
-`X = ℤ^N` (written `Multiplicative (ULift (Fin N) →₀ ℤ)`). Its Weyl group
-`BialgHom.weylGroup` consists of the automorphisms of `X` induced by inverse conjugation by
-rational points normalizing the closed subgroup scheme `T`.
+Let $`T \subseteq \operatorname{GL}_N` be the diagonal split torus over a commutative ring $`R`,
+with character group $`X = \mathbb{Z}^N` (written
+{forward_lean}`Multiplicative (ULift (Fin N) →₀ ℤ)`). Its Weyl group {name}`BialgHom.weylGroup`
+consists of the automorphisms of $`X` induced by inverse conjugation by rational points normalizing
+the closed subgroup scheme $`T`.
 
-Conjugation by a permutation matrix permutes the diagonal entries of the generic point of `T`,
-so it normalizes `T` scheme-theoretically and acts on `X` by relabelling the coordinates
-(`TauCeti.SplitTorus.characterRelabel`). Over a domain these are the only elements of the Weyl
-group: if the inverse conjugate of the generic diagonal matrix `diag(t₁, …, t_N)` over `R[X]` is
-again diagonal, then, since its entries are distinct, the conjugating matrix is monomial, and its
-permutation part determines the character automorphism. So the Weyl group of the diagonal torus
-of `GL_N` is the symmetric group on the coordinates, over every domain. This includes `𝔽₂`, where
-the group of rational diagonal matrices is trivial, so that the Weyl group is not visible on the
-rational points of the torus alone.
+Conjugation by a permutation matrix permutes the diagonal entries of the generic point of $`T`, so
+it normalizes $`T` scheme-theoretically and acts on $`X` by relabelling the coordinates
+({name}`TauCeti.SplitTorus.characterRelabel`). Over a domain these are the only elements of the Weyl
+group: if the inverse conjugate of the generic diagonal matrix
+$`\operatorname{diag}(t_1, \ldots, t_N)` over $`R[X]` is again diagonal, then, since its entries are
+distinct, the conjugating matrix is monomial, and its permutation part determines the character
+automorphism. So the Weyl group of the diagonal torus of $`\operatorname{GL}_N` is the symmetric
+group on the coordinates, over every domain. This includes $`\mathbb{F}_2`, where the group of
+rational diagonal matrices is trivial, so that the Weyl group is not visible on the rational points
+of the torus alone.
 
-Consequently the formal character of every finite-dimensional rational representation of `GL_N`
-over a field, restricted to the diagonal torus, is a symmetric Laurent polynomial: it is invariant
-under every permutation of the coordinates.
+Consequently the formal character of every finite-dimensional rational representation of
+$`\operatorname{GL}_N` over a field, restricted to the diagonal torus, is a symmetric Laurent
+polynomial: it is invariant under every permutation of the coordinates.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.diagonalTorusCoordinateMap_comp_pointConjugationAlgHom_permutationGL`:
+* {forward}`TauCeti.GeneralLinear.diagonalTorusCoordinateMap_comp_pointConjugationAlgHom_permutationGL`:
   inverse conjugation by a permutation matrix restricts to the diagonal torus as the coordinate
   relabelling.
-* `TauCeti.GeneralLinear.generalLinearToPoint_permutationGL_mem_normalizerPoints` and
-  `TauCeti.GeneralLinear.normalizerCharacterHom_generalLinearToPoint_permutationGL`: permutation
-  matrices are rational points of the scheme normalizer of the diagonal torus, and act on its
-  characters by the coordinate relabelling.
-* `TauCeti.GeneralLinear.characterRelabel_mem_weylGroup_diagonalTorusCoordinateMap`: coordinate
-  relabellings lie in the Weyl group of the diagonal torus.
-* `TauCeti.GeneralLinear.mem_weylGroup_diagonalTorusCoordinateMap_iff`: over a domain, the Weyl
-  group of the diagonal torus consists exactly of the coordinate relabellings.
-* `TauCeti.GeneralLinear.permMulEquivDiagonalTorusWeylGroup`: over a domain, the Weyl group of the
-  diagonal torus is isomorphic to the symmetric group on the coordinates.
-* `TauCeti.GeneralLinear.mem_weylInvariants_diagonalTorusCoordinateMap_iff`: over a domain, the
-  Weyl-invariant functions on the diagonal torus are the symmetric Laurent polynomials.
-* `TauCeti.GeneralLinear.mapDomain_characterRelabel_formalCharacter`: the formal character of a
-  finite-dimensional rational representation of `GL_N` is invariant under permutations of the
-  coordinates.
+* {forward}`TauCeti.GeneralLinear.generalLinearToPoint_permutationGL_mem_normalizerPoints` and
+  {forward}`TauCeti.GeneralLinear.normalizerCharacterHom_generalLinearToPoint_permutationGL`:
+  permutation matrices are rational points of the scheme normalizer of the diagonal torus, and act
+  on its characters by the coordinate relabelling.
+* {forward}`TauCeti.GeneralLinear.characterRelabel_mem_weylGroup_diagonalTorusCoordinateMap`:
+  coordinate relabellings lie in the Weyl group of the diagonal torus.
+* {forward}`TauCeti.GeneralLinear.mem_weylGroup_diagonalTorusCoordinateMap_iff`: over a domain, the
+  Weyl group of the diagonal torus consists exactly of the coordinate relabellings.
+* {forward}`TauCeti.GeneralLinear.permMulEquivDiagonalTorusWeylGroup`: over a domain, the Weyl group
+  of the diagonal torus is isomorphic to the symmetric group on the coordinates.
+* {forward}`TauCeti.GeneralLinear.mem_weylInvariants_diagonalTorusCoordinateMap_iff`: over a domain,
+  the Weyl-invariant functions on the diagonal torus are the symmetric Laurent polynomials.
+* {forward}`TauCeti.GeneralLinear.mapDomain_characterRelabel_formalCharacter`: the formal character
+  of a finite-dimensional rational representation of $`\operatorname{GL}_N` is invariant under
+  permutations of the coordinates.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 19.7 and §21.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, §1.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 19.7 and §21.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, §1.4.
 -/
 
 public section
@@ -93,7 +98,7 @@ private theorem genericDiagonal_injective [Nontrivial R] :
   simpa using Finsupp.single_left_injective one_ne_zero (Multiplicative.ofAdd.injective this)
 
 /-- The diagonal entries of the generic point of the diagonal torus, mapped along the coordinate
-map of a character automorphism `w`. -/
+map of a character automorphism {lean}`w`. -/
 private noncomputable def mapGenericDiagonal
     (w : Multiplicative (ULift.{u} (Fin N) →₀ ℤ) ≃* Multiplicative (ULift.{u} (Fin N) →₀ ℤ)) :
     Fin N → (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin N) →₀ ℤ)))ˣ := fun i ↦
@@ -124,8 +129,8 @@ private theorem pointsMulEquiv_toConv_diagonalTorusCoordinateMap :
   funext i
   exact diagonalTorusCoordinates_apply _ i
 
-/-- The generic point of the diagonal torus, followed by the coordinate map of `w`, is the
-diagonal matrix of the `w`-images of the coordinate characters. -/
+/-- The generic point of the diagonal torus, followed by the coordinate map of {lean}`w`, is the
+diagonal matrix of the {lean}`w`-images of the coordinate characters. -/
 private theorem pointsMulEquiv_toConv_domCongr_comp_diagonalTorusCoordinateMap
     (w : Multiplicative (ULift.{u} (Fin N) →₀ ℤ) ≃* Multiplicative (ULift.{u} (Fin N) →₀ ℤ)) :
     pointsMulEquiv N (toConv ((MonoidAlgebra.domCongr R R w).toAlgHom.comp
@@ -139,8 +144,9 @@ private theorem pointsMulEquiv_toConv_domCongr_comp_diagonalTorusCoordinateMap
   refine congrArg Matrix.GeneralLinearGroup.diagonal (funext fun i ↦ Units.ext ?_)
   simp [coe_genericDiagonal, coe_mapGenericDiagonal]
 
-/-- Inverse conjugation by a rational point `g`, evaluated at the generic point of the diagonal
-torus, is the generic diagonal matrix conjugated by the inverse of the matrix of `g`. -/
+/-- Inverse conjugation by a rational point {lean}`g`, evaluated at the generic point of the
+diagonal torus, is the generic diagonal matrix conjugated by the inverse of the matrix of {lean}`g`.
+-/
 private theorem pointsMulEquiv_toConv_diagonalTorusCoordinateMap_comp_pointConjugationAlgHom
     (g : WithConv (coordinateHopfAlgebra R N →ₐ[R] R)) :
     pointsMulEquiv N (toConv ((diagonalTorusCoordinateMap (R := R) (N := N)).hom.toAlgHom.comp
@@ -158,10 +164,10 @@ private theorem pointsMulEquiv_toConv_diagonalTorusCoordinateMap_comp_pointConju
   rw [hg, pointsMulEquiv_toConv_comp_pointConjugationAlgHom,
     pointsMulEquiv_toConv_diagonalTorusCoordinateMap]
 
-/-- **The normalization equation on the generic point.** If inverse conjugation by a rational
-point `g` restricts to the diagonal torus as the coordinate map of `w`, then conjugating the
-generic diagonal matrix by the inverse of the matrix of `g` gives the diagonal matrix of the
-`w`-images of the coordinate characters. -/
+/-- *The normalization equation on the generic point.* If inverse conjugation by a rational point
+{lean}`g` restricts to the diagonal torus as the coordinate map of {lean}`w`, then conjugating the
+generic diagonal matrix by the inverse of the matrix of {lean}`g` gives the diagonal matrix of the
+{lean}`w`-images of the coordinate characters. -/
 private theorem map_inv_mul_diagGL_genericDiagonal_mul_of_comp_eq
     (g : WithConv (coordinateHopfAlgebra R N →ₐ[R] R))
     (w : Multiplicative (ULift.{u} (Fin N) →₀ ℤ) ≃* Multiplicative (ULift.{u} (Fin N) →₀ ℤ))
@@ -180,8 +186,8 @@ private theorem map_inv_mul_diagGL_genericDiagonal_mul_of_comp_eq
   rw [← pointsMulEquiv_toConv_diagonalTorusCoordinateMap_comp_pointConjugationAlgHom, hg,
     pointsMulEquiv_toConv_domCongr_comp_diagonalTorusCoordinateMap]
 
-/-- Relabelling the characters of the diagonal torus along a permutation `σ` of `Fin N` sends
-the coordinate character of `i` to that of `σ i`. -/
+/-- Relabelling the characters of the diagonal torus along a permutation {lean}`σ` of {lean}`Fin N`
+sends the coordinate character of {lean}`i` to that of {lean}`σ i`. -/
 private theorem characterRelabel_permCongr_single (σ : Equiv.Perm (Fin N)) (i : Fin N) :
     SplitTorus.characterRelabel (Equiv.ulift.{u}.symm.permCongr σ)
         (Multiplicative.ofAdd (Finsupp.single (ULift.up i) 1)) =
@@ -189,10 +195,10 @@ private theorem characterRelabel_permCongr_single (σ : Equiv.Perm (Fin N)) (i :
   rw [SplitTorus.characterRelabel_ofAdd_single, Equiv.permCongr_apply]
   simp
 
-/-- **Inverse conjugation by a permutation matrix restricts to the diagonal torus as the
-coordinate relabelling.** This is the normalization equation, over every commutative ring, for
-the permutation matrix of `σ` and the relabelling of the characters of the diagonal torus
-along `σ`. -/
+/-- *Inverse conjugation by a permutation matrix restricts to the diagonal torus as the
+coordinate relabelling.* This is the normalization equation, over every commutative ring, for
+the permutation matrix of {lean}`σ` and the relabelling of the characters of the diagonal torus
+along {lean}`σ`. -/
 theorem diagonalTorusCoordinateMap_comp_pointConjugationAlgHom_permutationGL
     (σ : Equiv.Perm (Fin N)) :
     (diagonalTorusCoordinateMap (R := R) (N := N)).hom.toAlgHom.comp
@@ -215,9 +221,9 @@ theorem diagonalTorusCoordinateMap_comp_pointConjugationAlgHom_permutationGL
   apply Units.ext
   simp [coe_genericDiagonal, coe_mapGenericDiagonal]
 
-/-- **Permutation matrices normalize the diagonal torus of `GL_N` scheme-theoretically**: over
-every commutative ring, the rational point of a permutation matrix lies in the rational
-normalizer of the closed subgroup scheme of diagonal matrices. -/
+/-- *Permutation matrices normalize the diagonal torus of $`\operatorname{GL}_N`
+scheme-theoretically*: over every commutative ring, the rational point of a permutation matrix lies
+in the rational normalizer of the closed subgroup scheme of diagonal matrices. -/
 theorem generalLinearToPoint_permutationGL_mem_normalizerPoints (σ : Equiv.Perm (Fin N)) :
     generalLinearToPoint (R := R) N (permutationGL σ) ∈
       BialgHom.normalizerPoints (diagonalTorusCoordinateMap (R := R) (N := N)).hom
@@ -230,8 +236,8 @@ section WeylGroup
 
 variable [ConnectedSpace (PrimeSpectrum R)]
 
-/-- The permutation matrix of `σ` acts on the characters of the diagonal torus of `GL_N` by
-relabelling the coordinates along `σ`. -/
+/-- The permutation matrix of {lean}`σ` acts on the characters of the diagonal torus of
+$`\operatorname{GL}_N` by relabelling the coordinates along {lean}`σ`. -/
 @[simp]
 theorem normalizerCharacterHom_generalLinearToPoint_permutationGL (σ : Equiv.Perm (Fin N)) :
     BialgHom.normalizerCharacterHom (diagonalTorusCoordinateMap (R := R) (N := N)).hom
@@ -242,9 +248,9 @@ theorem normalizerCharacterHom_generalLinearToPoint_permutationGL (σ : Equiv.Pe
     rw [← pointsMulEquiv_symm_apply]
     exact diagonalTorusCoordinateMap_comp_pointConjugationAlgHom_permutationGL σ
 
-/-- **Coordinate permutations lie in the Weyl group of the diagonal torus of `GL_N`**: the
-permutation matrix of `σ` normalizes the diagonal torus scheme-theoretically and acts on its
-characters by relabelling the coordinates along `σ`. -/
+/-- *Coordinate permutations lie in the Weyl group of the diagonal torus of $`\operatorname{GL}_N`*:
+the permutation matrix of {lean}`σ` normalizes the diagonal torus scheme-theoretically and acts on
+its characters by relabelling the coordinates along {lean}`σ`. -/
 theorem characterRelabel_mem_weylGroup_diagonalTorusCoordinateMap (σ : Equiv.Perm (Fin N)) :
     SplitTorus.characterRelabel (Equiv.ulift.{u}.symm.permCongr σ) ∈
       BialgHom.weylGroup (diagonalTorusCoordinateMap (R := R) (N := N)).hom
@@ -253,7 +259,7 @@ theorem characterRelabel_mem_weylGroup_diagonalTorusCoordinateMap (σ : Equiv.Pe
     ⟨_, diagonalTorusCoordinateMap_comp_pointConjugationAlgHom_permutationGL σ⟩
 
 /-- The coordinate relabellings, as a homomorphism from the symmetric group on the coordinates
-into the Weyl group of the diagonal torus of `GL_N`. -/
+into the Weyl group of the diagonal torus of $`\operatorname{GL}_N`. -/
 noncomputable def permToDiagonalTorusWeylGroup :
     Equiv.Perm (Fin N) →* BialgHom.weylGroup (diagonalTorusCoordinateMap (R := R) (N := N)).hom
       (diagonalTorusCoordinateMap_surjective R N) where
@@ -266,7 +272,7 @@ noncomputable def permToDiagonalTorusWeylGroup :
     simp only [Equiv.permCongr_mul]
     exact (DFunLike.congr_fun (SplitTorus.characterRelabel_comp _ _) x).symm
 
-/-- The relabelling attached to `σ` is the character relabelling along `σ`. -/
+/-- The relabelling attached to {lean}`σ` is the character relabelling along {lean}`σ`. -/
 @[simp]
 theorem coe_permToDiagonalTorusWeylGroup_apply (σ : Equiv.Perm (Fin N)) :
     (permToDiagonalTorusWeylGroup (R := R) σ :
@@ -291,9 +297,9 @@ section Domain
 
 variable [IsDomain R]
 
-/-- Over a domain, **every element of the Weyl group of the diagonal torus of `GL_N` is a
-coordinate relabelling**: it is the relabelling of the characters along some permutation of
-`Fin N`. -/
+/-- Over a domain, *every element of the Weyl group of the diagonal torus of $`\operatorname{GL}_N`
+is a coordinate relabelling*: it is the relabelling of the characters along some permutation of
+{lean}`Fin N`. -/
 theorem exists_characterRelabel_eq_of_mem_weylGroup_diagonalTorusCoordinateMap
     {w : MulAut (Multiplicative (ULift.{u} (Fin N) →₀ ℤ))}
     (hw : w ∈ BialgHom.weylGroup (diagonalTorusCoordinateMap (R := R) (N := N)).hom
@@ -334,8 +340,8 @@ theorem exists_characterRelabel_eq_of_mem_weylGroup_diagonalTorusCoordinateMap
     rw [← Finsupp.smul_single_one, ofAdd_zsmul, map_zpow, map_zpow,
       characterRelabel_permCongr_single, hent]
 
-/-- Over a domain, **the Weyl group of the diagonal torus of `GL_N` consists exactly of the
-coordinate relabellings.** -/
+/-- Over a domain, *the Weyl group of the diagonal torus of $`\operatorname{GL}_N` consists exactly
+of the coordinate relabellings.* -/
 theorem mem_weylGroup_diagonalTorusCoordinateMap_iff
     {w : MulAut (Multiplicative (ULift.{u} (Fin N) →₀ ℤ))} :
     w ∈ BialgHom.weylGroup (diagonalTorusCoordinateMap (R := R) (N := N)).hom
@@ -346,9 +352,9 @@ theorem mem_weylGroup_diagonalTorusCoordinateMap_iff
   rintro ⟨σ, rfl⟩
   exact characterRelabel_mem_weylGroup_diagonalTorusCoordinateMap σ
 
-/-- Over a domain, **the Weyl group of the diagonal torus of `GL_N` is the symmetric group**
-on the coordinates: a permutation `σ` of `Fin N` corresponds to the relabelling of the characters
-along `σ`, induced by the permutation matrix of `σ`. -/
+/-- Over a domain, *the Weyl group of the diagonal torus of $`\operatorname{GL}_N` is the symmetric
+group* on the coordinates: a permutation $`\sigma` of {lean}`Fin N` corresponds to the relabelling
+of the characters along $`\sigma`, induced by the permutation matrix of $`\sigma`. -/
 noncomputable def permMulEquivDiagonalTorusWeylGroup :
     Equiv.Perm (Fin N) ≃* BialgHom.weylGroup (diagonalTorusCoordinateMap (R := R) (N := N)).hom
       (diagonalTorusCoordinateMap_surjective R N) :=
@@ -358,14 +364,14 @@ noncomputable def permMulEquivDiagonalTorusWeylGroup :
         exists_characterRelabel_eq_of_mem_weylGroup_diagonalTorusCoordinateMap w.property
       exact ⟨σ, Subtype.ext hσ⟩⟩
 
-/-- The isomorphism with the symmetric group sends `σ` to the relabelling along `σ`. -/
+/-- The isomorphism with the symmetric group sends {lean}`σ` to the relabelling along {lean}`σ`. -/
 @[simp]
 theorem permMulEquivDiagonalTorusWeylGroup_apply (σ : Equiv.Perm (Fin N)) :
     permMulEquivDiagonalTorusWeylGroup (R := R) σ = permToDiagonalTorusWeylGroup σ :=
   MulEquiv.ofBijective_apply _ _ σ
 
-/-- Over a domain, **the Weyl-invariant functions on the diagonal torus of `GL_N` are the
-symmetric Laurent polynomials**: those fixed by the relabelling of the characters along every
+/-- Over a domain, *the Weyl-invariant functions on the diagonal torus of $`\operatorname{GL}_N` are
+the symmetric Laurent polynomials*: those fixed by the relabelling of the characters along every
 permutation of the coordinates. -/
 theorem mem_weylInvariants_diagonalTorusCoordinateMap_iff
     {p : MonoidAlgebra R (Multiplicative (ULift.{u} (Fin N) →₀ ℤ))} :
@@ -386,9 +392,10 @@ section FormalCharacter
 variable {k : Type u} [Field k] (V : Type v) [AddCommGroup V] [Module k V]
   [Comodule k (coordinateHopfAlgebra k N) V] [FiniteDimensional k V]
 
-/-- **Formal characters of rational representations of `GL_N` are symmetric.** Restricted to the
-diagonal torus, the formal character of a finite-dimensional rational representation of `GL_N`
-over a field is invariant under every permutation of the coordinates of the character lattice. -/
+/-- *Formal characters of rational representations of $`\operatorname{GL}_N` are symmetric.*
+Restricted to the diagonal torus, the formal character of a finite-dimensional rational
+representation of $`\operatorname{GL}_N` over a field is invariant under every permutation of the
+coordinates of the character lattice. -/
 theorem mapDomain_characterRelabel_formalCharacter (σ : Equiv.Perm (Fin N)) :
     letI : Comodule k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin N) →₀ ℤ))) V :=
       Comodule.Corestrict (M := V) (diagonalTorusCoordinateMap (R := k) (N := N)).hom.toCoalgHom

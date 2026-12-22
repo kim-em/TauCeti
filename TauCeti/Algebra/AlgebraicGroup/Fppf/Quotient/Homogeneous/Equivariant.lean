@@ -8,47 +8,53 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Action
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.RightMul
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.RationalPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant morphisms between homogeneous quotients
 
-Let `G` be an affine group over a commutative ring `R`, and let `P` and `Q` be closed subgroups
-cut out by Hopf ideals `I` and `J`. A morphism `f : G/P ⟶ G/Q` of fppf homogeneous quotients is
-`G`-equivariant when it commutes with the left action of `G`
-(`CommHopfAlgCat.fppfHomogeneousQuotientAction`) on points with values in every algebra.
+Let $`G` be an affine group over a commutative ring $`R`, and let $`P` and $`Q` be closed subgroups
+cut out by Hopf ideals $`I` and $`J`. A morphism $`f : G/P \longrightarrow G/Q` of fppf homogeneous
+quotients is $`G`-equivariant when it commutes with the left action of $`G`
+({name}`CommHopfAlgCat.fppfHomogeneousQuotientAction`) on points with values in every algebra.
 
-**Evaluation at the base point** identifies the `G`-equivariant morphisms `G/P ⟶ G/Q` with the
-`R`-points `y` of `G/Q` fixed by `P`, meaning that `p • y = y` for every point `p` of `P` with
-values in any algebra. The morphism attached to `y` is the descent of the orbit map `x ↦ x • y`,
-which is right `P`-invariant because `y` is fixed by `P`. Here `y` need not lift to an `R`-point
-of `G`. When it does, `y = gQ`, the point is fixed exactly when `g⁻¹Pg ⊆ Q`, and the morphism is
-`xP ↦ xgQ`, `CommHopfAlgCat.fppfHomogeneousQuotientRightMul`. Over an algebraically closed field
-every rational point of `G/Q` lifts, so every `G`-equivariant morphism `G/P ⟶ G/Q` is of this
-form, for a `g` unique up to right multiplication by `Q(k)`.
+*Evaluation at the base point* identifies the $`G`-equivariant morphisms $`G/P \longrightarrow G/Q`
+with the $`R`-points $`y` of $`G/Q` fixed by $`P`, meaning that $`p \cdot y = y` for every point
+$`p` of $`P` with values in any algebra. The morphism attached to $`y` is the descent of the orbit
+map $`x \mapsto x \cdot y`, which is right $`P`-invariant because $`y` is fixed by $`P`. Here $`y`
+need not lift to an $`R`-point of $`G`. When it does, $`y = gQ`, the point is fixed exactly when
+$`g^{-1}Pg \subseteq Q`, and the morphism is $`xP \mapsto xgQ`,
+{name}`CommHopfAlgCat.fppfHomogeneousQuotientRightMul`. Over an algebraically closed field every
+rational point of $`G/Q` lifts, so every $`G`-equivariant morphism $`G/P \longrightarrow G/Q` is of
+this form, for a $`g` unique up to right multiplication by $`Q(k)`.
 
 The fixed-point condition is scheme-theoretic: it quantifies over points with values in every
 algebra, and no finiteness, smoothness or reducedness hypothesis is imposed.
 
 ## Main declarations
 
-* `CommHopfAlgCat.IsFppfHomogeneousQuotientEquivariant`: `G`-equivariance of `G/P ⟶ G/Q`.
-* `CommHopfAlgCat.fppfHomogeneousQuotientFixedPoints`: the `R`-points of `G/Q` fixed by `P`.
-* `CommHopfAlgCat.fppfHomogeneousQuotientEquivariantEquiv`: evaluation at the base point is a
-  bijection from equivariant morphisms to fixed points.
-* `CommHopfAlgCat.projection_mem_fppfHomogeneousQuotientFixedPoints_iff`: `gQ` is fixed by `P`
-  exactly when `g⁻¹Pg ⊆ Q`.
-* `CommHopfAlgCat.isFppfHomogeneousQuotientEquivariant_of_app_projection_mul`: a morphism is
-  equivariant as soon as it commutes with left multiplication on cosets.
-* `CommHopfAlgCat.isFppfHomogeneousQuotientEquivariant_map`,
-  `CommHopfAlgCat.isFppfHomogeneousQuotientEquivariant_rightMul`: the projections `G/P ⟶ G/Q`
-  and the morphisms `xP ↦ xgQ` are equivariant.
-* `CommHopfAlgCat.isFppfHomogeneousQuotientEquivariant_iff_exists_eq_rightMul`: over an
-  algebraically closed field, the equivariant morphisms are the morphisms `xP ↦ xgQ` with
-  `g⁻¹Pg ⊆ Q`.
+* {forward}`CommHopfAlgCat.IsFppfHomogeneousQuotientEquivariant`: $`G`-equivariance of
+  $`G/P \longrightarrow G/Q`.
+* {forward}`CommHopfAlgCat.fppfHomogeneousQuotientFixedPoints`: the $`R`-points of $`G/Q` fixed by
+  $`P`.
+* {forward}`CommHopfAlgCat.fppfHomogeneousQuotientEquivariantEquiv`: evaluation at the base point is
+  a bijection from equivariant morphisms to fixed points.
+* {forward}`CommHopfAlgCat.projection_mem_fppfHomogeneousQuotientFixedPoints_iff`: $`gQ` is fixed by
+  $`P` exactly when $`g^{-1}Pg \subseteq Q`.
+* {forward}`CommHopfAlgCat.isFppfHomogeneousQuotientEquivariant_of_app_projection_mul`: a morphism
+  is equivariant as soon as it commutes with left multiplication on cosets.
+* {forward}`CommHopfAlgCat.isFppfHomogeneousQuotientEquivariant_map`,
+  {forward}`CommHopfAlgCat.isFppfHomogeneousQuotientEquivariant_rightMul`: the projections
+  $`G/P \longrightarrow G/Q` and the morphisms $`xP \mapsto xgQ` are equivariant.
+* {forward}`CommHopfAlgCat.isFppfHomogeneousQuotientEquivariant_iff_exists_eq_rightMul`: over an
+  algebraically closed field, the equivariant morphisms are the morphisms $`xP \mapsto xgQ` with
+  $`g^{-1}Pg \subseteq Q`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 5.22 (the quotient universal property).
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 5.22 (the quotient universal property).
 -/
 
 public section
@@ -65,17 +71,17 @@ noncomputable section
 
 variable {R : Type u} [CommRing R] {H : _root_.CommHopfAlgCat.{u} R} {I J : HopfIdeal R H}
 
-/-- A morphism `G/P ⟶ G/Q` of fppf homogeneous quotients is `G`-equivariant when it commutes with
-the left action of points of `G` with values in every algebra. -/
+/-- A morphism $`G/P \longrightarrow G/Q` of fppf homogeneous quotients is $`G`-equivariant when it
+commutes with the left action of points of $`G` with values in every algebra. -/
 def IsFppfHomogeneousQuotientEquivariant
     (f : fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J) : Prop :=
   ∀ (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ) (x : HopfAlgebra.points (R := R) (H := H) A.unop.unop)
     (z : (fppfHomogeneousQuotient H I).obj.obj A), f.hom.app A (x • z) = x • f.hom.app A z
 
 variable (H I J) in
-/-- The `R`-points of `G/Q` fixed by the closed subgroup `P` cut out by `I`: the points `y` with
-`p • y = y` for every point `p` of `P` with values in any algebra `A`, where `y` is extended to
-`A` along its structure map. -/
+/-- The {lean}`R`-points of $`G/Q` fixed by the closed subgroup $`P` cut out by {lean}`I`: the
+points $`y` with $`p \cdot y = y` for every point $`p` of $`P` with values in any algebra $`A`,
+where $`y` is extended to $`A` along its structure map. -/
 def fppfHomogeneousQuotientFixedPoints :
     Set ((fppfHomogeneousQuotient H J).obj.obj (op (op (CommAlgCat.of R R)))) :=
   {y | ∀ (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ) (p : HopfAlgebra.points (R := R) (H := H) A.unop.unop),
@@ -95,8 +101,8 @@ theorem mem_fppfHomogeneousQuotientFixedPoints_iff
             (fppfHomogeneousQuotient H J).obj.map (CommAlgCat.isInitialSelf.op.op.to A) y :=
   Iff.rfl
 
-/-- **Equivariance from cosets.** A morphism `G/P ⟶ G/Q` is equivariant as soon as it commutes
-with left multiplication on the images of points of `G`. -/
+/-- *Equivariance from cosets.* A morphism $`G/P \longrightarrow G/Q` is equivariant as soon as it
+commutes with left multiplication on the images of points of $`G`. -/
 theorem isFppfHomogeneousQuotientEquivariant_of_app_projection_mul
     {f : fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J}
     (hf : ∀ (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ) (x g : HopfAlgebra.points (R := R) (H := H) A.unop.unop),
@@ -111,8 +117,8 @@ theorem isFppfHomogeneousQuotientEquivariant_of_app_projection_mul
     ← NatTrans.naturality_apply, hg]
 
 variable (H) in
-/-- **The projections are equivariant.** For closed subgroups `P ⊆ Q`, the projection
-`G/P ⟶ G/Q` commutes with the action of `G`. -/
+/-- *The projections are equivariant.* For closed subgroups $`P \subseteq Q`, the projection
+$`G/P \longrightarrow G/Q` commutes with the action of $`G`. -/
 theorem isFppfHomogeneousQuotientEquivariant_map (hJI : J ≤ I) :
     IsFppfHomogeneousQuotientEquivariant (fppfHomogeneousQuotientMap H hJI) :=
   isFppfHomogeneousQuotientEquivariant_of_app_projection_mul fun A x g ↦ by
@@ -121,8 +127,8 @@ theorem isFppfHomogeneousQuotientEquivariant_map (hJI : J ≤ I) :
     simp only [NatTrans.comp_app, ConcreteCategory.comp_apply] at hπ
     rw [hπ, hπ, smul_fppfHomogeneousQuotientProjection_app]
 
-/-- An equivariant morphism sends the image of `x` to `x` acting on the image of the base point
-`eP`, extended to the value algebra of `x`. -/
+/-- An equivariant morphism sends the image of {lean}`x` to {lean}`x` acting on the image of the
+base point $`eP`, extended to the value algebra of {lean}`x`. -/
 theorem IsFppfHomogeneousQuotientEquivariant.app_projection
     {f : fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J}
     (hf : IsFppfHomogeneousQuotientEquivariant f) (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
@@ -136,7 +142,7 @@ theorem IsFppfHomogeneousQuotientEquivariant.app_projection
   rw [← NatTrans.naturality_apply, fppfHomogeneousQuotient_map_projection_app_of_base, map_one,
     ← hf, smul_fppfHomogeneousQuotientProjection_app, mul_one]
 
-/-- The base point of an equivariant morphism is fixed by `P`. -/
+/-- The base point of an equivariant morphism is fixed by $`P`. -/
 theorem IsFppfHomogeneousQuotientEquivariant.app_projection_one_mem
     {f : fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J}
     (hf : IsFppfHomogeneousQuotientEquivariant f) :
@@ -150,8 +156,8 @@ theorem IsFppfHomogeneousQuotientEquivariant.app_projection_one_mem
   rw [← hf.app_projection, ← h₁,
     (fppfHomogeneousQuotientProjection_app_eq_iff H I A p 1).mpr (by simpa using hp)]
 
-/-- The orbit map `x ↦ x • y` of an `R`-point `y` of `G/Q`, with `y` extended to the value
-algebra of `x`. -/
+/-- The orbit map $`x \mapsto x \cdot y` of an {lean}`R`-point {lean}`y` of $`G/Q`, with {lean}`y`
+extended to the value algebra of $`x`. -/
 private def orbitMap (y : (fppfHomogeneousQuotient H J).obj.obj (op (op (CommAlgCat.of R R)))) :
     HopfAlgebra.pointsPresheaf H ⋙ uliftFunctor.{u + 1, u} ⟶ (fppfHomogeneousQuotient H J).obj where
   app A := ↾fun x ↦ HSMul.hSMul (α := HopfAlgebra.points (R := R) (H := H) A.unop.unop) x.down
@@ -171,7 +177,7 @@ private theorem orbitMap_app
       x • (fppfHomogeneousQuotient H J).obj.map (CommAlgCat.isInitialSelf.op.op.to A) y :=
   (rfl)
 
-/-- The orbit map of a point fixed by `P` descends to `G/P`. -/
+/-- The orbit map of a point fixed by $`P` descends to $`G/P`. -/
 private def fixedPointHom (y : fppfHomogeneousQuotientFixedPoints H I J) :
     fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J :=
   (fppfHomogeneousQuotientHomEquiv H I _).symm ⟨orbitMap y.val, fun A g n ↦ by
@@ -193,9 +199,9 @@ private theorem isFppfHomogeneousQuotientEquivariant_fixedPointHom
     rw [fixedPointHom_app_projection, fixedPointHom_app_projection, mul_smul]
 
 variable (I J) in
-/-- **Evaluation at the base point.** The `G`-equivariant morphisms `G/P ⟶ G/Q` correspond to the
-`R`-points of `G/Q` fixed by `P`, by evaluating at the base point `eP`. The inverse sends a fixed
-point `y` to the morphism `xP ↦ x • y`. -/
+/-- *Evaluation at the base point.* The $`G`-equivariant morphisms $`G/P \longrightarrow G/Q`
+correspond to the {lean}`R`-points of $`G/Q` fixed by $`P`, by evaluating at the base point $`eP`.
+The inverse sends a fixed point $`y` to the morphism $`xP \mapsto x \cdot y`. -/
 def fppfHomogeneousQuotientEquivariantEquiv :
     {f : fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J //
         IsFppfHomogeneousQuotientEquivariant f} ≃
@@ -212,7 +218,7 @@ def fppfHomogeneousQuotientEquivariantEquiv :
     rw [IsInitial.to_self, CategoryTheory.Functor.map_id]
     exact one_smul (HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) y.val
 
-/-- Evaluation at the base point applies the morphism to `eP`. -/
+/-- Evaluation at the base point applies the morphism to $`eP`. -/
 @[simp]
 theorem fppfHomogeneousQuotientEquivariantEquiv_apply
     (f : {f : fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J //
@@ -223,8 +229,8 @@ theorem fppfHomogeneousQuotientEquivariantEquiv_apply
           (ULift.up (1 : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)))) :=
   (rfl)
 
-/-- The equivariant morphism attached to a fixed point `y` sends the image of `x` to `x • y`, with
-`y` extended to the value algebra of `x`. -/
+/-- The equivariant morphism attached to a fixed point {lean}`y` sends the image of {lean}`x` to
+$`x \cdot y`, with {lean}`y` extended to the value algebra of {lean}`x`. -/
 @[simp]
 theorem fppfHomogeneousQuotientEquivariantEquiv_symm_app_projection
     (y : fppfHomogeneousQuotientFixedPoints H I J) (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
@@ -235,8 +241,8 @@ theorem fppfHomogeneousQuotientEquivariantEquiv_symm_app_projection
         (CommAlgCat.isInitialSelf.op.op.to A) y.val :=
   fixedPointHom_app_projection y A x
 
-/-- **Uniqueness.** Two equivariant morphisms `G/P ⟶ G/Q` that agree at the base point `eP` are
-equal. -/
+/-- *Uniqueness.* Two equivariant morphisms $`G/P \longrightarrow G/Q` that agree at the base point
+$`eP` are equal. -/
 theorem IsFppfHomogeneousQuotientEquivariant.ext
     {f₁ f₂ : fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J}
     (hf₁ : IsFppfHomogeneousQuotientEquivariant f₁)
@@ -254,8 +260,9 @@ theorem IsFppfHomogeneousQuotientEquivariant.ext
   exact congrArg Subtype.val ((fppfHomogeneousQuotientEquivariantEquiv I J).injective h')
 
 variable (H) in
-/-- **Fixed cosets.** The image `gQ` of an `R`-point `g` of `G` is fixed by `P` exactly when
-`g⁻¹Pg ⊆ Q`, that is, when `P` lies in the conjugate cut out by `J.conjugate g`. -/
+/-- *Fixed cosets.* The image $`gQ` of an {lean}`R`-point {lean}`g` of $`G` is fixed by $`P` exactly
+when $`g^{-1}Pg \subseteq Q`, that is, when $`P` lies in the conjugate cut out by
+{lean}`J.conjugate g`. -/
 theorem projection_mem_fppfHomogeneousQuotientFixedPoints_iff
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) :
     (fppfHomogeneousQuotientProjection H J).app (op (op (CommAlgCat.of R R))) (ULift.up g) ∈
@@ -267,7 +274,7 @@ theorem projection_mem_fppfHomogeneousQuotientFixedPoints_iff
     smul_fppfHomogeneousQuotientProjection_app]
 
 variable (H) in
-/-- The morphism `xP ↦ xgQ` is `G`-equivariant. -/
+/-- The morphism $`xP \mapsto xgQ` is $`G`-equivariant. -/
 theorem isFppfHomogeneousQuotientEquivariant_rightMul
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) (h : J.conjugate g ≤ I) :
     IsFppfHomogeneousQuotientEquivariant (fppfHomogeneousQuotientRightMul H g h) :=
@@ -276,11 +283,11 @@ theorem isFppfHomogeneousQuotientEquivariant_rightMul
       fppfHomogeneousQuotientRightMul_app_projection, smul_fppfHomogeneousQuotientProjection_app,
       mul_assoc]
 
-/-- **Equivariant morphisms over an algebraically closed field.** Over an algebraically closed
-field `k`, the `G`-equivariant morphisms `G/P ⟶ G/Q` are exactly the morphisms `xP ↦ xgQ` for the
-`k`-points `g` of `G` with `g⁻¹Pg ⊆ Q`. By
-`fppfHomogeneousQuotientRightMul_eq_fppfHomogeneousQuotientRightMul_iff` the coset `gQ(k)` is
-determined by the morphism. -/
+/-- *Equivariant morphisms over an algebraically closed field.* Over an algebraically closed field
+{lean}`k`, the $`G`-equivariant morphisms $`G/P \longrightarrow G/Q` are exactly the morphisms
+$`xP \mapsto xgQ` for the {lean}`k`-points $`g` of $`G` with $`g^{-1}Pg \subseteq Q`. By
+{name}`fppfHomogeneousQuotientRightMul_eq_fppfHomogeneousQuotientRightMul_iff` the coset
+$`\operatorname{gQ}(k)` is determined by the morphism. -/
 theorem isFppfHomogeneousQuotientEquivariant_iff_exists_eq_rightMul {k : Type u} [Field k]
     [IsAlgClosed k] {H : _root_.CommHopfAlgCat.{u} k} {I J : HopfIdeal k H}
     {f : fppfHomogeneousQuotient H I ⟶ fppfHomogeneousQuotient H J} :

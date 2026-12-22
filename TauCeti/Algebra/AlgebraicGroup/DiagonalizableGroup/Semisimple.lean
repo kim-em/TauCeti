@@ -22,8 +22,8 @@ endomorphism diagonalizable and therefore semisimple.
 
 This file proves that *every point of a diagonalizable group is semisimple*: for any commutative
 semiring $`R`, any commutative group $`G`, and any field $`K` equipped with an $`R`-algebra
-structure, every point `{lean}`(g : WithConv (R[G] →ₐ[R] K))`` acts on every finitely generated comodule by a
-semisimple linear automorphism.
+structure, every point $`g`, an $`R`-algebra homomorphism $`R[G] \to K` viewed in
+{name}`WithConv`, acts on every finitely generated comodule by a semisimple linear automorphism.
 
 As a consequence, over a perfect field $`K`, the multiplicative Jordan decomposition of every point
 $`g` of a diagonalizable group is trivial: $`g_s = g` and $`g_u = 1`.

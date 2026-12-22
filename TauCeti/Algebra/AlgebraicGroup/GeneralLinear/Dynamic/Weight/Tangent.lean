@@ -11,22 +11,24 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Unipot
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Unipotent.Tangent
 
+set_option doc.verso true
+
 /-!
 # Dynamic tangent spaces in a faithful matrix representation
 
-Let a closed subgroup `G` of `GL_N` carry a cocharacter that acts diagonally with integer
-weights `w i` on the ambient representation. Its dynamic parabolic tangent space consists
+Let a closed subgroup $`G` of $`\operatorname{GL}_N` carry a cocharacter that acts diagonally with
+integer weights $`w(i)` on the ambient representation. Its dynamic parabolic tangent space consists
 exactly of the tangent vectors whose matrix entries have nonnegative weight difference
-`w i - w j`; its dynamic unipotent tangent space consists exactly of those with strictly
-positive weight difference. These are equations on the differential of the given closed
-immersion, with no smoothness, field, or finite-type assumptions.
+$`w(i) - w(j)`; its dynamic unipotent tangent space consists exactly of those with strictly positive
+weight difference. These are equations on the differential of the given closed immersion, with no
+smoothness, field, or finite-type assumptions.
 
 These criteria also apply to nonreduced subgroups and coefficient algebras.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 13.
 -/
 
 public section

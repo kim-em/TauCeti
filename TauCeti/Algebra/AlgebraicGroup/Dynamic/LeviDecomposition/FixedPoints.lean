@@ -10,73 +10,80 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.LeviDecomposition.Naturalit
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Unipotent.Representability
 public import TauCeti.Algebra.AlgebraicGroup.Frobenius.FiniteField
 public import TauCeti.GroupTheory.GroupExtension.FixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of the dynamic Levi decomposition
 
-Let `l` be a cocharacter of an affine group `G` over `R`, with dynamic parabolic `P(l)`, Levi
-subgroup `Z(l)` and unipotent subgroup `U(l)`, so that `P(l)(A) = U(l)(A) ⋊ Z(l)(A)` for every
-value algebra `A`. An endomorphism `φ` of the `R`-algebra `A` acts on the `A`-points of `G` by
-change of value algebra, and this action `F` preserves the three subgroups and commutes with the
-limit `P(l)(A) → Z(l)(A)`. This file proves that the Levi decomposition restricts to the fixed
-points:
+Let $`l` be a cocharacter of an affine group $`G` over $`R`, with dynamic parabolic $`P(l)`, Levi
+subgroup $`Z(l)` and unipotent subgroup $`U(l)`, so that $`P(l)(A) = U(l)(A) \rtimes Z(l)(A)` for
+every value algebra $`A`. An endomorphism $`\varphi` of the $`R`-algebra $`A` acts on the
+$`A`-points of $`G` by change of value algebra, and this action $`F` preserves the three subgroups
+and commutes with the limit $`P(l)(A) \to Z(l)(A)`. This file proves that the Levi decomposition
+restricts to the fixed points:
 
-```text
+```
 P(l)(A)^F = U(l)(A)^F ⋊ Z(l)(A)^F.
 ```
 
-Inside the group of `A`-points this says that a product `u * z` of a unipotent and a Levi point
-is fixed exactly when both factors are (`TauCeti.Cocharacter.mul_mem_fixedSubgroup_mapValue_iff`),
-that the limit of a fixed point is fixed, and that the fixed points of `U(l)` and `Z(l)` generate
-those of `P(l)` (`TauCeti.Cocharacter.unipotent_inf_sup_levi_inf_fixedSubgroup_mapValue`). On the
-level of the groups themselves, the fixed points form a split group extension
-`TauCeti.Cocharacter.fixedLeviGroupExtension`
+Inside the group of $`A`-points this says that a product $`u \cdot z` of a unipotent and a Levi
+point is fixed exactly when both factors are
+({forward}`TauCeti.Cocharacter.mul_mem_fixedSubgroup_mapValue_iff`), that the limit of a fixed point
+is fixed, and that the fixed points of $`U(l)` and $`Z(l)` generate those of $`P(l)`
+({forward}`TauCeti.Cocharacter.unipotent_inf_sup_levi_inf_fixedSubgroup_mapValue`). On the level of
+the groups themselves, the fixed points form a split group extension
+{forward}`TauCeti.Cocharacter.fixedLeviGroupExtension`
 
-```text
+```
 1 → U(l)(A)^F → P(l)(A)^F → Z(l)(A)^F → 1,
 ```
 
 whose projection is the restricted limit and whose splitting is the restricted Levi inclusion. The
-resulting isomorphism `TauCeti.Cocharacter.fixedLeviDecompositionMulEquiv` has the coordinates of
-the decomposition of `P(l)(A)`: the Levi coordinate of `g` is its limit, and the unipotent
-coordinate is `g * (limit g)⁻¹`.
+resulting isomorphism {forward}`TauCeti.Cocharacter.fixedLeviDecompositionMulEquiv` has the
+coordinates of the decomposition of $`P(l)(A)`: the Levi coordinate of $`g` is its limit, and the
+unipotent coordinate is $`g \cdot \operatorname{limit}(g)^{-1}`.
 
-Over a finite field `K` with `q` elements, the `q ^ n`-Frobenius on points
-`TauCeti.FiniteField.frobeniusPoints K n` is change of value algebra along the `n`-th iterate of
-the Frobenius endomorphism of `A` (`TauCeti.FiniteField.frobeniusPoints_eq_mapValue`), so all of
-this applies to it. The three subgroups are represented by closed subgroup schemes, so the
-description of the Frobenius-fixed points of the closed subgroup cut out by a Hopf ideal
-(`TauCeti.FiniteField.quotientPointsSubgroup_inf_fixedSubgroup_frobeniusPoints`) applies to them:
-the Frobenius-fixed points of `P(l)`, `Z(l)` and `U(l)` are their points over the Frobenius-fixed
-subalgebra, and over a domain the points fixed by the `q`-Frobenius are their `K`-rational
-points. For `A` an algebraic closure of `K` this is the decomposition `P^F = U^F ⋊ L^F` of the
-group of rational points of a parabolic subgroup `P = U ⋊ L` defined over `K`, for the
-parabolic, Levi and unipotent subgroups attached to a cocharacter defined over `K`. No finiteness
-is assumed or proved here: this group of rational points is finite when `G` is of finite type
-over `K`, which is the setting of the references.
+Over a finite field $`K` with $`q` elements, the $`q^n`-Frobenius on points
+{name}`TauCeti.FiniteField.frobeniusPoints` applied to $`K` and $`n` is change of value algebra
+along the $`n`-th iterate of the Frobenius endomorphism of $`A`
+({name}`TauCeti.FiniteField.frobeniusPoints_eq_mapValue`), so all of this applies to it. The three
+subgroups are represented by closed subgroup schemes, so the description of the Frobenius-fixed
+points of the closed subgroup cut out by a Hopf ideal
+({name}`TauCeti.FiniteField.quotientPointsSubgroup_inf_fixedSubgroup_frobeniusPoints`) applies to
+them: the Frobenius-fixed points of $`P(l)`, $`Z(l)` and $`U(l)` are their points over the
+Frobenius-fixed subalgebra, and over a domain the points fixed by the $`q`-Frobenius are their
+$`K`-rational points. For $`A` an algebraic closure of $`K` this is the decomposition
+$`P^F = U^F \rtimes L^F` of the group of rational points of a parabolic subgroup $`P = U \rtimes L`
+defined over $`K`, for the parabolic, Levi and unipotent subgroups attached to a cocharacter defined
+over $`K`. No finiteness is assumed or proved here: this group of rational points is finite when
+$`G` is of finite type over $`K`, which is the setting of the references.
 
 ## Main definitions and results
 
-* `TauCeti.Cocharacter.limit_mem_fixedSubgroup_mapValue`: the limit of a fixed point is fixed.
-* `TauCeti.Cocharacter.mul_mem_fixedSubgroup_mapValue_iff`: fixedness of `u * z` is tested on the
-  two factors.
-* `TauCeti.Cocharacter.unipotent_inf_sup_levi_inf_fixedSubgroup_mapValue`: the fixed points of the
-  parabolic are generated by those of the unipotent and Levi subgroups.
-* `TauCeti.Cocharacter.fixedLeviGroupExtension` and
-  `TauCeti.Cocharacter.fixedLeviGroupExtensionSplitting`: the split extension of fixed points.
-* `TauCeti.Cocharacter.fixedLeviDecompositionMulEquiv`: the Levi decomposition of the fixed
+* {forward}`TauCeti.Cocharacter.limit_mem_fixedSubgroup_mapValue`: the limit of a fixed point is
+  fixed.
+* {forward}`TauCeti.Cocharacter.mul_mem_fixedSubgroup_mapValue_iff`: fixedness of $`u \cdot z` is
+  tested on the two factors.
+* {forward}`TauCeti.Cocharacter.unipotent_inf_sup_levi_inf_fixedSubgroup_mapValue`: the fixed points
+  of the parabolic are generated by those of the unipotent and Levi subgroups.
+* {forward}`TauCeti.Cocharacter.fixedLeviGroupExtension` and
+  {forward}`TauCeti.Cocharacter.fixedLeviGroupExtensionSplitting`: the split extension of fixed
   points.
-* `TauCeti.Cocharacter.parabolic_inf_fixedSubgroup_frobeniusPoints` and its analogues for the
-  Levi and unipotent subgroups: Frobenius-fixed points are points over the Frobenius-fixed
+* {forward}`TauCeti.Cocharacter.fixedLeviDecompositionMulEquiv`: the Levi decomposition of the fixed
+  points.
+* {forward}`TauCeti.Cocharacter.parabolic_inf_fixedSubgroup_frobeniusPoints` and its analogues for
+  the Levi and unipotent subgroups: Frobenius-fixed points are points over the Frobenius-fixed
   subalgebra.
-* `TauCeti.Cocharacter.parabolic_inf_fixedSubgroup_frobeniusPoints_one` and its analogues: over a
-  domain, the points fixed by the `q`-Frobenius are the `K`-rational points.
+* {forward}`TauCeti.Cocharacter.parabolic_inf_fixedSubgroup_frobeniusPoints_one` and its analogues:
+  over a domain, the points fixed by the $`q`-Frobenius are the $`K`-rational points.
 
 ## References
 
-* O. Dudas and J. Michel, *Lectures on finite reductive groups and their representations*
+* O. Dudas and J. Michel, _Lectures on finite reductive groups and their representations_
   (2015), Propositions 8.7 and 8.9.
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
 -/
 
 public section
@@ -101,7 +108,7 @@ theorem limit_mem_fixedSubgroup_mapValue {g : parabolic A l}
   rw [mem_fixedSubgroup, mapValue_limit φ g]
   exact congrArg (limit A l) (Subtype.ext hg)
 
-/-- **Fixedness is tested on the Levi coordinates.** A product of a point of the dynamic unipotent
+/-- *Fixedness is tested on the Levi coordinates.* A product of a point of the dynamic unipotent
 subgroup and a point of the dynamic Levi subgroup is fixed by an endomorphism of the value algebra
 exactly when both factors are. -/
 theorem mul_mem_fixedSubgroup_mapValue_iff {u z : WithConv (H →ₐ[R] A)}
@@ -112,8 +119,8 @@ theorem mul_mem_fixedSubgroup_mapValue_iff {u z : WithConv (H →ₐ[R] A)}
   rw [mem_fixedSubgroup, map_mul] at h
   exact eq_of_unipotent_mul_levi_eq (unipotent_le_comap φ hu) hu (levi_le_comap φ hz) hz h
 
-/-- **The fixed points of the parabolic are generated by those of the unipotent and Levi
-subgroups.** The points of the dynamic parabolic fixed by an endomorphism of the value algebra
+/-- *The fixed points of the parabolic are generated by those of the unipotent and Levi
+subgroups.* The points of the dynamic parabolic fixed by an endomorphism of the value algebra
 form the join of the fixed points of the dynamic unipotent subgroup and those of the dynamic Levi
 subgroup. -/
 theorem unipotent_inf_sup_levi_inf_fixedSubgroup_mapValue :
@@ -173,8 +180,8 @@ theorem unipotentToParabolic_mul_leviToParabolic_mem_fixedSubgroup_iff {u : unip
       (leviGroupExtension_inl_comp_mapUnipotent l φ)
       (leviGroupExtensionSplitting_comp_mapLevi l φ) (n := u) (g := z)
 
-/-- **The fixed points of the dynamic parabolic are an extension of the fixed points of its Levi
-subgroup by the fixed points of its unipotent subgroup**, for the action of an endomorphism of
+/-- *The fixed points of the dynamic parabolic are an extension of the fixed points of its Levi
+subgroup by the fixed points of its unipotent subgroup*, for the action of an endomorphism of
 the value algebra. -/
 noncomputable def fixedLeviGroupExtension :
     GroupExtension ↥(fixedSubgroup (mapUnipotent l φ)) ↥(fixedSubgroup (mapParabolic l φ))
@@ -227,7 +234,7 @@ theorem coe_fixedLeviConjugation_apply (z : ↥(fixedSubgroup (mapLevi l φ)))
     rw [leviConjugation_apply, GroupExtension.Splitting.conjAct_apply,
       leviGroupExtensionSplitting_apply]
 
-/-- **The Levi decomposition of the fixed points of the dynamic parabolic**, for the action of an
+/-- *The Levi decomposition of the fixed points of the dynamic parabolic*, for the action of an
 endomorphism of the value algebra: they are the semidirect product of the fixed points of the
 dynamic unipotent subgroup and those of the dynamic Levi subgroup. -/
 noncomputable def fixedLeviDecompositionMulEquiv :
@@ -235,7 +242,7 @@ noncomputable def fixedLeviDecompositionMulEquiv :
       ↥(fixedSubgroup (mapLevi l φ)) ≃* ↥(fixedSubgroup (mapParabolic l φ)) :=
   (fixedLeviGroupExtensionSplitting l φ).semidirectProductMulEquiv
 
-/-- The decomposition of the fixed points sends `(u, z)` to the product of the two inclusions. -/
+/-- The decomposition of the fixed points sends $`(u, z)` to the product of the two inclusions. -/
 @[simp]
 theorem coe_fixedLeviDecompositionMulEquiv_apply
     (x : ↥(fixedSubgroup (mapUnipotent l φ)) ⋊[fixedLeviConjugation l φ]
@@ -258,7 +265,8 @@ theorem coe_fixedLeviDecompositionMulEquiv_symm_apply_right
     (fixedLeviGroupExtensionSplitting l φ).semidirectProductMulEquiv_symm_right g
   rw [h, coe_fixedLeviGroupExtension_rightHom_apply]
 
-/-- The unipotent coordinate of a fixed point `g` of the dynamic parabolic is `g * limit(g)⁻¹`. -/
+/-- The unipotent coordinate of a fixed point {lean}`g` of the dynamic parabolic is
+$`g \cdot \operatorname{limit}(g)^{-1}`. -/
 @[simp]
 theorem coe_fixedLeviDecompositionMulEquiv_symm_apply_left
     (g : ↥(fixedSubgroup (mapParabolic l φ))) :
@@ -285,8 +293,8 @@ open TauCeti.FiniteField
 
 variable {K : Type*} [Field K] [Fintype K]
 
-/-- **The Frobenius-fixed points of the parabolic are generated by those of the unipotent and
-Levi subgroups.** The Frobenius-fixed points of the dynamic parabolic form the join of those of
+/-- *The Frobenius-fixed points of the parabolic are generated by those of the unipotent and
+Levi subgroups.* The Frobenius-fixed points of the dynamic parabolic form the join of those of
 the dynamic unipotent subgroup and those of the dynamic Levi subgroup. -/
 theorem unipotent_inf_sup_levi_inf_fixedSubgroup_frobeniusPoints {H : Type*} [Semiring H]
     [HopfAlgebra K H] (l : H →ₐc[K] LaurentPolynomial K) (A : Type*) [CommRing A] [Algebra K A]
@@ -303,8 +311,8 @@ section FixedSubalgebra
 
 variable (A : Type*) [CommRing A] [Algebra K A] (n : ℕ)
 
-/-- **The Frobenius-fixed points of the dynamic parabolic are its points over the Frobenius-fixed
-subalgebra.** -/
+/-- *The Frobenius-fixed points of the dynamic parabolic are its points over the Frobenius-fixed
+subalgebra.* -/
 theorem parabolic_inf_fixedSubgroup_frobeniusPoints :
     parabolic A l ⊓ fixedSubgroup (frobeniusPoints K n) =
       (parabolic (frobeniusFixedSubalgebra K A n) l).map
@@ -314,8 +322,8 @@ theorem parabolic_inf_fixedSubgroup_frobeniusPoints :
   exact quotientPointsSubgroup_inf_fixedSubgroup_frobeniusPoints (_root_.CommHopfAlgCat.of K H)
     (parabolicDefiningHopfIdeal l) A n
 
-/-- **The Frobenius-fixed points of the dynamic Levi subgroup are its points over the
-Frobenius-fixed subalgebra.** -/
+/-- *The Frobenius-fixed points of the dynamic Levi subgroup are its points over the
+Frobenius-fixed subalgebra.* -/
 theorem levi_inf_fixedSubgroup_frobeniusPoints :
     levi A l ⊓ fixedSubgroup (frobeniusPoints K n) =
       (levi (frobeniusFixedSubalgebra K A n) l).map
@@ -326,8 +334,8 @@ theorem levi_inf_fixedSubgroup_frobeniusPoints :
   exact quotientPointsSubgroup_inf_fixedSubgroup_frobeniusPoints (_root_.CommHopfAlgCat.of K H)
     (leviDefiningHopfIdeal l) A n
 
-/-- **The Frobenius-fixed points of the dynamic unipotent subgroup are its points over the
-Frobenius-fixed subalgebra.** -/
+/-- *The Frobenius-fixed points of the dynamic unipotent subgroup are its points over the
+Frobenius-fixed subalgebra.* -/
 theorem unipotent_inf_fixedSubgroup_frobeniusPoints :
     unipotent A l ⊓ fixedSubgroup (frobeniusPoints K n) =
       (unipotent (frobeniusFixedSubalgebra K A n) l).map
@@ -343,8 +351,8 @@ section Domain
 
 variable (L : Type*) [CommRing L] [IsDomain L] [Algebra K L]
 
-/-- **Over a domain, the points of the dynamic parabolic fixed by the `q`-Frobenius are its
-`K`-rational points.** -/
+/-- *Over a domain, the points of the dynamic parabolic fixed by the $`q`-Frobenius are its
+{lean}`K`-rational points.* -/
 theorem parabolic_inf_fixedSubgroup_frobeniusPoints_one :
     parabolic L l ⊓ fixedSubgroup (frobeniusPoints K 1) =
       (parabolic K l).map (AlgHom.mapValue (R := K) (H := H) (Algebra.ofId K L)) := by
@@ -353,8 +361,8 @@ theorem parabolic_inf_fixedSubgroup_frobeniusPoints_one :
   exact quotientPointsSubgroup_inf_fixedSubgroup_frobeniusPoints_one
     (_root_.CommHopfAlgCat.of K H) (parabolicDefiningHopfIdeal l) L
 
-/-- **Over a domain, the points of the dynamic Levi subgroup fixed by the `q`-Frobenius are its
-`K`-rational points.** -/
+/-- *Over a domain, the points of the dynamic Levi subgroup fixed by the $`q`-Frobenius are its
+{lean}`K`-rational points.* -/
 theorem levi_inf_fixedSubgroup_frobeniusPoints_one :
     levi L l ⊓ fixedSubgroup (frobeniusPoints K 1) =
       (levi K l).map (AlgHom.mapValue (R := K) (H := H) (Algebra.ofId K L)) := by
@@ -363,8 +371,8 @@ theorem levi_inf_fixedSubgroup_frobeniusPoints_one :
   exact quotientPointsSubgroup_inf_fixedSubgroup_frobeniusPoints_one
     (_root_.CommHopfAlgCat.of K H) (leviDefiningHopfIdeal l) L
 
-/-- **Over a domain, the points of the dynamic unipotent subgroup fixed by the `q`-Frobenius are
-its `K`-rational points.** -/
+/-- *Over a domain, the points of the dynamic unipotent subgroup fixed by the $`q`-Frobenius are
+its {lean}`K`-rational points.* -/
 theorem unipotent_inf_fixedSubgroup_frobeniusPoints_one :
     unipotent L l ⊓ fixedSubgroup (frobeniusPoints K 1) =
       (unipotent K l).map (AlgHom.mapValue (R := K) (H := H) (Algebra.ofId K L)) := by

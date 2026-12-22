@@ -13,6 +13,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace
 import Mathlib.Algebra.DirectSum.Decomposition
 import TauCeti.Algebra.Bialgebra.MonoidAlgebra.Equiv
 import TauCeti.Order.SupIndep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint weights of dynamic tangent spaces
@@ -24,30 +27,33 @@ zero adjoint weight space. The coefficient of infinitesimal conjugation extracts
 corresponding weight component.
 
 Consequently the dynamic parabolic has the full Lie algebra exactly when the cocharacter has no
-negative adjoint weights (`BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_eq_top_iff`), and
-the dynamic Levi subgroup has the full Lie algebra exactly when the cocharacter has no nontrivial
-adjoint weights (`BialgHom.lieSubalgebra_leviDefiningHopfIdeal_eq_top_iff`). Dually, the dynamic
-unipotent subgroup has zero Lie algebra exactly when the cocharacter has no positive adjoint weights
-(`BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_eq_bot_iff`). The opposite
-cocharacter has the opposite adjoint weights (`BialgHom.adjointWeightSpace_oppositeCocharacter`),
-so the Lie algebras of the dynamic unipotent subgroup and the opposite dynamic parabolic are
-complementary (`BialgHom.isCompl_lieSubalgebra_unipotent_parabolic_oppositeCocharacter`).
+negative adjoint weights ({forward}`BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_eq_top_iff`),
+and the dynamic Levi subgroup has the full Lie algebra exactly when the cocharacter has no
+nontrivial adjoint weights ({forward}`BialgHom.lieSubalgebra_leviDefiningHopfIdeal_eq_top_iff`).
+Dually, the dynamic unipotent subgroup has zero Lie algebra exactly when the cocharacter has no
+positive adjoint weights ({forward}`BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_eq_bot_iff`).
+The opposite cocharacter has the opposite adjoint weights
+({forward}`BialgHom.adjointWeightSpace_oppositeCocharacter`), so the Lie algebras of the dynamic
+unipotent subgroup and the opposite dynamic parabolic are complementary
+({forward}`BialgHom.isCompl_lieSubalgebra_unipotent_parabolic_oppositeCocharacter`).
 
-These statements use the existing adjoint comodule and its internal weight decomposition.
-They assume finite projectivity of the augmentation cotangent module, but impose no field,
-characteristic, reducedness or smoothness assumption. Over a characteristic-zero domain `R`,
-characters of `𝔾ₘ` are separated by the unit tangent vector
-(`BialgHom.weightSpace_cocharacter_eq_eigenspace` in `MultiplicativeGroup.Differential`),
-identifying each `m`-adjoint weight space on `Lie(G)` with the `(m : R)`-eigenspace of the
-cocharacter's unit tangent differential (`BialgHom.adjointWeightSpace_cocharacter_eq_eigenspace`,
-`BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_eq_iSup_eigenspace`,
-`BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_eq_iSup_eigenspace`,
-`BialgHom.lieSubalgebra_leviDefiningHopfIdeal_eq_eigenspace`).
+These statements use the existing adjoint comodule and its internal weight decomposition. They
+assume finite projectivity of the augmentation cotangent module, but impose no field,
+characteristic, reducedness or smoothness assumption. Over a characteristic-zero domain $`R`,
+characters of $`\mathbb{G}_m` are separated by the unit tangent vector
+({name}`BialgHom.weightSpace_cocharacter_eq_eigenspace` in
+{module}`TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Differential`), identifying each
+$`m`-adjoint weight space on $`\operatorname{Lie}(G)` with the $`(m : R)`-eigenspace of the
+cocharacter's unit tangent differential
+({forward}`BialgHom.adjointWeightSpace_cocharacter_eq_eigenspace`,
+{forward}`BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_eq_iSup_eigenspace`,
+{forward}`BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_eq_iSup_eigenspace`,
+{forward}`BialgHom.lieSubalgebra_leviDefiningHopfIdeal_eq_eigenspace`).
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 13.
 -/
 
 public section
@@ -102,8 +108,8 @@ private theorem adDerivation_genericPoint_of_mem_adjointWeightSpace
     Derivation.tangentScalarExtensionEquiv_tmul, one_smul] at hd
   exact hd
 
-/-- On an adjoint weight vector of weight `m`, differentiation of the `n`th universal
-conjugation coefficient is zero unless `n = m`, when it recovers the vector. -/
+/-- On an adjoint weight vector of weight {lean}`m`, differentiation of the {lean}`n`th universal
+conjugation coefficient is zero unless $`n = m`, when it recovers the vector. -/
 theorem cotangentLinearEquiv_coeff_conjugationAlgHom_of_mem_adjointWeightSpace
     (l : H →ₐc[R] LaurentPolynomial R) {m : ℤ}
     {x : Module.Dual R (Bialgebra.CotangentSpace R H)}
@@ -288,8 +294,8 @@ theorem lieSubalgebra_leviDefiningHopfIdeal_toSubmodule
     rw [hopp]
     exact h a (-n) (neg_pos.mpr hn).ne'
 
-/-- **The dynamic parabolic has the full Lie algebra exactly when the cocharacter has no negative
-adjoint weights.** -/
+/-- *The dynamic parabolic has the full Lie algebra exactly when the cocharacter has no negative
+adjoint weights.* -/
 theorem lieSubalgebra_parabolicDefiningHopfIdeal_eq_top_iff (l : H →ₐc[R] LaurentPolynomial R) :
     (parabolicDefiningHopfIdeal l).lieSubalgebra (B := R) = ⊤ ↔
       ∀ n : ℤ, n < 0 → Derivation.adjointWeightSpace
@@ -308,8 +314,8 @@ theorem lieSubalgebra_parabolicDefiningHopfIdeal_eq_top_iff (l : H →ₐc[R] La
   exact ⟨fun h n hn ↦ h (Multiplicative.ofAdd n) (not_le.mpr hn),
     fun h α hα ↦ h α.toAdd (not_le.mp hα)⟩
 
-/-- **The dynamic Levi subgroup has the full Lie algebra exactly when the cocharacter has no
-nontrivial adjoint weights**, that is, when it acts trivially on the Lie algebra. -/
+/-- *The dynamic Levi subgroup has the full Lie algebra exactly when the cocharacter has no
+nontrivial adjoint weights*, that is, when it acts trivially on the Lie algebra. -/
 theorem lieSubalgebra_leviDefiningHopfIdeal_eq_top_iff (l : H →ₐc[R] LaurentPolynomial R) :
     (leviDefiningHopfIdeal l).lieSubalgebra (B := R) = ⊤ ↔
       Derivation.nontrivialAdjointWeights
@@ -318,8 +324,8 @@ theorem lieSubalgebra_leviDefiningHopfIdeal_eq_top_iff (l : H →ₐc[R] Laurent
     LieSubalgebra.top_toSubmodule, Submodule.map_eq_top_iff, ofAdd_zero,
     Derivation.nontrivialAdjointWeights_eq_empty_iff]
 
-/-- **The dynamic unipotent subgroup has zero Lie algebra exactly when the cocharacter has no
-positive adjoint weights.** -/
+/-- *The dynamic unipotent subgroup has zero Lie algebra exactly when the cocharacter has no
+positive adjoint weights.* -/
 theorem lieSubalgebra_unipotentDefiningHopfIdeal_eq_bot_iff (l : H →ₐc[R] LaurentPolynomial R) :
     l.unipotentDefiningHopfIdeal.lieSubalgebra (B := R) = ⊥ ↔
       ∀ n : ℤ, 0 < n → Derivation.adjointWeightSpace
@@ -328,7 +334,7 @@ theorem lieSubalgebra_unipotentDefiningHopfIdeal_eq_bot_iff (l : H →ₐc[R] La
   rw [← LieSubalgebra.toSubmodule_eq_bot, lieSubalgebra_unipotentDefiningHopfIdeal_toSubmodule,
     Submodule.map_eq_bot_iff, iSup₂_eq_bot]
 
-/-- **The opposite cocharacter has the opposite adjoint weights.** -/
+/-- *The opposite cocharacter has the opposite adjoint weights.* -/
 @[simp]
 theorem adjointWeightSpace_oppositeCocharacter (l : H →ₐc[R] LaurentPolynomial R) (n : ℤ) :
     Derivation.adjointWeightSpace
@@ -363,9 +369,9 @@ theorem isCompl_lieSubalgebra_unipotent_parabolic_oppositeCocharacter
   · exact Multiplicative.ofAdd.iSup_congr fun n ↦ rfl
   · exact ((Equiv.neg ℤ).trans Multiplicative.ofAdd).iSup_congr fun n ↦ by simp
 
-/-- Over a characteristic-zero domain `R`, the `m`-adjoint weight space of a cocharacter
-`l : H →ₐc[R] R[T;T⁻¹]` coincides with the `(m : R)`-eigenspace of `ad` of its unit tangent
-differential in the cotangent-dual Lie algebra. -/
+/-- Over a characteristic-zero domain {lean}`R`, the {lean}`m`-adjoint weight space of a cocharacter
+{lean}`l : H →ₐc[R] R[T;T⁻¹]` coincides with the $`(m : R)`-eigenspace of {name}`ad` of its unit
+tangent differential in the cotangent-dual Lie algebra. -/
 theorem adjointWeightSpace_cocharacter_eq_eigenspace [IsDomain R] [CharZero R]
     (l : H →ₐc[R] LaurentPolynomial R) (m : ℤ) :
     Derivation.adjointWeightSpace
@@ -379,9 +385,9 @@ theorem adjointWeightSpace_cocharacter_eq_eigenspace [IsDomain R] [CharZero R]
   exact congrArg (Module.End.eigenspace · (m : R))
     (LinearMap.ext fun x ↦ Derivation.differential_adjointComodule _ x)
 
-/-- Transporting the `n`-adjoint weight space of `l : H →ₐc[R] R[T;T⁻¹]` across
-`Derivation.cotangentLinearEquiv` yields the `(n : R)`-eigenspace of `ad` of its unit tangent
-differential on `Der_R(H, R)`. -/
+/-- Transporting the {lean}`n`-adjoint weight space of {lean}`l : H →ₐc[R] R[T;T⁻¹]` across
+{name}`Derivation.cotangentLinearEquiv` yields the $`(n : R)`-eigenspace of {name}`ad` of its unit
+tangent differential on $`\operatorname{Der}_R(H, R)`. -/
 theorem map_cotangentLinearEquiv_adjointWeightSpace_cocharacter [IsDomain R] [CharZero R]
     (l : H →ₐc[R] LaurentPolynomial R) (n : ℤ) :
     Submodule.map (Derivation.cotangentLinearEquiv (R := R) (A := H) (B := R) : _ →ₗ[R] _)
@@ -401,8 +407,9 @@ theorem map_cotangentLinearEquiv_adjointWeightSpace_cocharacter [IsDomain R] [Ch
   rw [map_smul]
   exact Iff.rfl
 
-/-- Over a characteristic-zero domain `R`, the underlying submodule of `Lie(P_G(l))` is the
-supremum of the `(n : R)`-eigenspaces of `ad` of its unit tangent differential for `0 ≤ n`. -/
+/-- Over a characteristic-zero domain {lean}`R`, the underlying submodule of
+$`\operatorname{Lie}(P_G(l))` is the supremum of the $`(n : R)`-eigenspaces of {name}`ad` of its
+unit tangent differential for $`0 \le n`. -/
 theorem lieSubalgebra_parabolicDefiningHopfIdeal_eq_iSup_eigenspace [IsDomain R] [CharZero R]
     (l : H →ₐc[R] LaurentPolynomial R) :
     ((parabolicDefiningHopfIdeal l).lieSubalgebra (B := R)).toSubmodule =
@@ -412,8 +419,9 @@ theorem lieSubalgebra_parabolicDefiningHopfIdeal_eq_iSup_eigenspace [IsDomain R]
   rw [l.lieSubalgebra_parabolicDefiningHopfIdeal_toSubmodule]
   simp_rw [Submodule.map_iSup, l.map_cotangentLinearEquiv_adjointWeightSpace_cocharacter]
 
-/-- Over a characteristic-zero domain `R`, the underlying submodule of `Lie(U_G(l))` is the
-supremum of the `(n : R)`-eigenspaces of `ad` of its unit tangent differential for `0 < n`. -/
+/-- Over a characteristic-zero domain {lean}`R`, the underlying submodule of
+$`\operatorname{Lie}(U_G(l))` is the supremum of the $`(n : R)`-eigenspaces of {name}`ad` of its
+unit tangent differential for $`0 < n`. -/
 theorem lieSubalgebra_unipotentDefiningHopfIdeal_eq_iSup_eigenspace [IsDomain R] [CharZero R]
     (l : H →ₐc[R] LaurentPolynomial R) :
     (l.unipotentDefiningHopfIdeal.lieSubalgebra (B := R)).toSubmodule =
@@ -423,8 +431,9 @@ theorem lieSubalgebra_unipotentDefiningHopfIdeal_eq_iSup_eigenspace [IsDomain R]
   rw [l.lieSubalgebra_unipotentDefiningHopfIdeal_toSubmodule]
   simp_rw [Submodule.map_iSup, l.map_cotangentLinearEquiv_adjointWeightSpace_cocharacter]
 
-/-- Over a characteristic-zero domain `R`, the underlying submodule of `Lie(Z_G(l))` is the
-zero eigenspace of `ad` of its unit tangent differential. -/
+/-- Over a characteristic-zero domain {lean}`R`, the underlying submodule of
+$`\operatorname{Lie}(Z_G(l))` is the zero eigenspace of {name}`ad` of its unit tangent differential.
+-/
 theorem lieSubalgebra_leviDefiningHopfIdeal_eq_eigenspace [IsDomain R] [CharZero R]
     (l : H →ₐc[R] LaurentPolynomial R) :
     ((leviDefiningHopfIdeal l).lieSubalgebra (B := R)).toSubmodule =

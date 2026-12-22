@@ -11,32 +11,37 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Commutator
 import TauCeti.RingTheory.FiniteType.PointSeparation
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived subgroup of the general linear group
 
-Over every field, the scheme-theoretic derived subgroup of `GLₙ` is `SLₙ`. This is an equality
-of the defining Hopf ideals in `O(GLₙ)`, so it identifies the actual closed subgroup schemes,
-including all their algebra-valued points.
+Over every field, the scheme-theoretic derived subgroup of $`\operatorname{GL}_n` is
+$`\operatorname{SL}_n`. This is an equality of the defining Hopf ideals in
+$`O(\operatorname{GL}_n)`, so it identifies the actual closed subgroup schemes, including all their
+algebra-valued points.
 
-The determinant gives containment in `SLₙ` over any commutative ring. For the reverse inclusion
-over a field, every algebraic-closure-valued point of `SLₙ` is in the abstract commutator subgroup
-of `GLₙ` over that closure. These points separate the reduced finite-type coordinate algebra of
-`SLₙ`. Thus a function vanishing on the scheme-theoretic derived subgroup already vanishes on
-`SLₙ`. In particular the result holds over the field with two elements, even though the analogous
-claim about its rational-point groups fails in dimension two.
+The determinant gives containment in $`\operatorname{SL}_n` over any commutative ring. For the
+reverse inclusion over a field, every algebraic-closure-valued point of $`\operatorname{SL}_n` is in
+the abstract commutator subgroup of $`\operatorname{GL}_n` over that closure. These points separate
+the reduced finite-type coordinate algebra of $`\operatorname{SL}_n`. Thus a function vanishing on
+the scheme-theoretic derived subgroup already vanishes on $`\operatorname{SL}_n`. In particular the
+result holds over the field with two elements, even though the analogous claim about its
+rational-point groups fails in dimension two.
 
 ## Main declaration
 
-* `TauCeti.GeneralLinear.derivedDefiningIdeal_eq_specialLinear_definingHopfIdeal`: the equality of
-  defining ideals.
+* {forward}`TauCeti.GeneralLinear.derivedDefiningIdeal_eq_specialLinear_definingHopfIdeal`: the
+  equality of defining ideals.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d, for the scheme-theoretic derived subgroup.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d, for the scheme-theoretic derived subgroup.
 
 The argument uses the existing derived-subgroup universal property, the transvection generation
-of special linear groups, and `TauCeti.eq_of_forall_algHom_apply_eq` for point separation.
+of special linear groups, and {name}`TauCeti.eq_of_forall_algHom_apply_eq` for point separation.
 -/
 
 public section
@@ -62,10 +67,10 @@ end SpecialLinear
 
 namespace GeneralLinear
 
-/-- **The scheme-theoretic derived subgroup of `GLₙ` over every field is `SLₙ`.**
-The equality is in the ambient coordinate Hopf algebra and therefore identifies the closed
-subgroup schemes, rather than just their rational points. No perfection or characteristic
-assumption is required. -/
+/-- *The scheme-theoretic derived subgroup of $`\operatorname{GL}_n` over every field is
+$`\operatorname{SL}_n`.* The equality is in the ambient coordinate Hopf algebra and therefore
+identifies the closed subgroup schemes, rather than just their rational points. No perfection or
+characteristic assumption is required. -/
 @[simp]
 theorem derivedDefiningIdeal_eq_specialLinear_definingHopfIdeal (k : Type u) [Field k] (n : ℕ) :
     CommHopfAlgCat.derivedDefiningIdeal (coordinateHopfAlgebra k n) =

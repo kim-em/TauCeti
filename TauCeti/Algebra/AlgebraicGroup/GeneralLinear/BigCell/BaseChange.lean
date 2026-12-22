@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.BigCell.Basic
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
+set_option doc.verso true
+
 /-!
 # Base change of the block big cell
 
@@ -18,14 +20,15 @@ regular inverse to block LDU multiplication is compatible with base change, incl
 specialization to finite fields and nonreduced rings. No assertion that these ambient
 matrix factors belong to a specified Chevalley subgroup is made here.
 
-The algebra comparison follows `GeneralLinear.coordinateRingBaseChangeAlgEquiv`: use
-Mathlib's localization and multivariate-polynomial scalar-extension equivalences. Factor
+The algebra comparison follows
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange")}`GeneralLinear.coordinateRingBaseChangeAlgEquiv`:
+use Mathlib's localization and multivariate-polynomial scalar-extension equivalences. Factor
 compatibility uses the existing uniqueness of regular block LDU factors.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 5, Theorem 7.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 5, Theorem 7.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section

@@ -10,11 +10,14 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Levi.Representability
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.LeviDecomposition.Naturality
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The represented dynamic limit
 
-For a cocharacter `l` of an affine group, the dynamic limit on its parabolic subgroup
+For a cocharacter $`l` of an affine group, the dynamic limit on its parabolic subgroup
 is a morphism of affine groups. Its coordinate morphism sends a function to the constant
 Laurent coefficient of universal conjugation, restricted to the parabolic. Its
 scheme-theoretic kernel is the dynamic unipotent subgroup, including on nonreduced value
@@ -24,13 +27,13 @@ The coordinate formula computes the limit of any parabolic point over a commutat
 algebra in an arbitrary universe. The kernel identity identifies the quotient of the
 parabolic coordinate algebra defining the fibre over the identity with the coordinate
 algebra of the dynamic unipotent subgroup.
-The isomorphism `BialgHom.parabolicLimitKernelIso` realizes this identification as an
+The isomorphism {forward}`BialgHom.parabolicLimitKernelIso` realizes this identification as an
 isomorphism of group schemes over the base, compatible with their inclusions into the parabolic.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -43,8 +46,8 @@ universe u w
 
 variable {R H : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H]
 
-/-- The coordinate morphism of the dynamic limit `P(l) → G`. Its direction is
-`O(G) → O(P(l))`, opposite to the morphism of affine groups. -/
+/-- The coordinate morphism of the dynamic limit $`P(l) \to G`. Its direction is
+$`O(G) \to O(P(l))`, opposite to the morphism of affine groups. -/
 noncomputable def parabolicLimitCoordinateMap (l : H →ₐc[R] LaurentPolynomial R) :
     _root_.CommHopfAlgCat.of R H ⟶
       CommHopfAlgCat.quotient (_root_.CommHopfAlgCat.of R H)

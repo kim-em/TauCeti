@@ -19,8 +19,8 @@ Let $`H` be a Hopf algebra with antipode $`S`, let $`\pi : H \to R[X]` be a coal
 the monoid algebra of a type $`X`, and let $`\theta` be a coalgebra endomorphism of $`H`.
 Corestriction along $`\pi` makes a comodule $`M` over $`H` into a comodule over $`R[X]`, that is, an
 $`X`-graded module, whose graded pieces are the weight spaces of $`M`. The contravariant dual
-`TauCeti.Comodule.contravariantDual M θ` of a finite projective comodule $`M` is its dual comodule
-corestricted along $`\theta`.
+{name}`TauCeti.Comodule.contravariantDual` of a finite projective comodule $`M` is its dual
+comodule corestricted along $`\theta`.
 
 This file shows that if $`\pi \circ \theta \circ S = \pi`, then contravariant duality preserves
 weights: the $`x`-weight space of the contravariant dual of $`M` is the dual of the $`x`-weight

@@ -7,24 +7,29 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.Functor
 import TauCeti.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presented matrix points over the integers
 
-A subgroup of `GLₙ(A)` presented by a fixed integral Hopf ideal inherits entrywise maps of
-value rings and a representing equivalence with points of the quotient coordinate algebra.
-`IntegralPointsPresentation` records the subgroup and its presentation. Its API supplies these
-constructions uniformly, including their functoriality and naturality. An equivalence of value
-rings induces an equivalence of presented point groups, using the identity and composition laws
-of `IntegralPointsPresentation.map`.
+A subgroup of $`\operatorname{GL}_n(A)` presented by a fixed integral Hopf ideal inherits entrywise
+maps of value rings and a representing equivalence with points of the quotient coordinate algebra.
+{forward (full := TauCeti.GeneralLinear.IntegralPointsPresentation)}`IntegralPointsPresentation`
+records the subgroup and its presentation. Its API supplies these constructions uniformly, including
+their functoriality and naturality. An equivalence of value rings induces an equivalence of
+presented point groups, using the identity and composition laws of
+{forward (full := TauCeti.GeneralLinear.IntegralPointsPresentation.map)}`IntegralPointsPresentation.map`.
 
 A family of presentations over commutative rings determines a group-valued functor on
-commutative `ℤ`-algebras. The quotient coordinate Hopf algebra represents this functor.
+commutative $`\mathbb{Z}`-algebras. The quotient coordinate Hopf algebra represents this functor.
 Presentations over different universes can be used together in the induced maps of points.
 
 The constructions transport the API of
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.Functor` along the presentation
-equalities. The specialization to `ℤ` allows arbitrary ring homomorphisms as value-ring maps.
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.Functor` along the
+presentation equalities. The specialization to $`\mathbb{Z}` allows arbitrary ring homomorphisms as
+value-ring maps.
 
 ## Formal provenance
 
@@ -99,8 +104,8 @@ theorem map_id (P : IntegralPointsPresentation n I A) :
 
 /-- Maps of presented points compose through any presentation of the intermediate point group.
 
-The intermediate presentation `Q` occurs only on the right, so `simp` cannot infer it. Use
-this theorem explicitly, supplying `Q`, rather than as a simplification rule. -/
+The intermediate presentation {lean}`Q` occurs only on the right, so {tactic}`simp` cannot infer it.
+Use this theorem explicitly, supplying {lean}`Q`, rather than as a simplification rule. -/
 theorem map_comp (P : IntegralPointsPresentation n I A)
     (Q : IntegralPointsPresentation n I B) (S : IntegralPointsPresentation n I C)
     (f : A →+* B) (g : B →+* C) :
@@ -109,8 +114,8 @@ theorem map_comp (P : IntegralPointsPresentation n I A)
   exact mapHopfIdealPointsSubgroupCongr_comp n I
     P.property Q.property S.property f.toIntAlgHom g.toIntAlgHom
 
-/-- If two ring homomorphisms agree after composition with `f`, their induced point maps
-agree on every point in the image of the map induced by `f`. -/
+/-- If two ring homomorphisms agree after composition with {lean}`f`, their induced point maps
+agree on every point in the image of the map induced by {lean}`f`. -/
 theorem map_map_eq_of_comp_eq (P : IntegralPointsPresentation n I A)
     (Q : IntegralPointsPresentation n I B) (S : IntegralPointsPresentation n I C)
     {f : A →+* B} {i j : B →+* C} (h : i.comp f = j.comp f) (x : P.val) :

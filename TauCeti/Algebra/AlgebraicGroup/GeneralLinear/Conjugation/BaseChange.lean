@@ -7,19 +7,24 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugation on `GLₙ` and base change
+# Conjugation on $`\operatorname{GL}_n` and base change
 
-For `P ∈ GLₙ(R)`, the coordinate automorphism `TauCeti.GeneralLinear.conjCoordinateIso P` of
-`O(GLₙ)` is conjugation by `P`: it sends the generic matrix `X` to `P X P⁻¹`
-(`TauCeti.GeneralLinear.genericMatrix_map_conjCoordinateIso_hom`). Since the base-change
-isomorphism `K ⊗[R] O(GLₙ, R) ≅ O(GLₙ, K)` sends `1 ⊗ X` to the generic matrix over `K`, it
-intertwines the scalar extension of conjugation by `P` with conjugation by the image of `P`
-over `K` (`TauCeti.GeneralLinear.baseChangeMap_conjCoordinateIso_hom_comp`). This is the
-`GLₙ`-level ingredient from which the naturality in the base ring of the coordinate isomorphisms
-of subgroups of `GLₙ` given by conjugation by a constant matrix follows; naturality of the
-corresponding group-scheme isomorphisms is not proved here.
+For $`P \in \operatorname{GL}_n(R)`, the coordinate automorphism
+{name}`TauCeti.GeneralLinear.conjCoordinateIso` $`P` of $`O(\operatorname{GL}_n)` is conjugation by
+$`P`: it sends the generic matrix $`X` to $`P X P^{-1}`
+({forward}`TauCeti.GeneralLinear.genericMatrix_map_conjCoordinateIso_hom`). Since the base-change
+isomorphism $`K \otimes_{R} O(\operatorname{GL}_n, R) \cong O(\operatorname{GL}_n, K)` sends
+$`1 \otimes X` to the generic matrix over $`K`, it intertwines the scalar extension of conjugation
+by $`P` with conjugation by the image of $`P` over $`K`
+({forward}`TauCeti.GeneralLinear.baseChangeMap_conjCoordinateIso_hom_comp`). This is the
+$`\operatorname{GL}_n`-level ingredient from which the naturality in the base ring of the coordinate
+isomorphisms of subgroups of $`\operatorname{GL}_n` given by conjugation by a constant matrix
+follows; naturality of the corresponding group-scheme isomorphisms is not proved here.
 -/
 
 public section
@@ -33,8 +38,8 @@ universe u v
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-/-- **Conjugation by `P` on the generic matrix.** The coordinate automorphism of conjugation by `P`
-sends the generic matrix `X` of `GLₙ` to `P X P⁻¹`. -/
+/-- *Conjugation by {lean}`P` on the generic matrix.* The coordinate automorphism of conjugation by
+{lean}`P` sends the generic matrix $`X` of $`\operatorname{GL}_n` to $`P X P^{-1}`. -/
 theorem genericMatrix_map_conjCoordinateIso_hom (P : GL (Fin n) R) :
     (genericMatrix R n).map (conjCoordinateIso P).hom.hom =
       (GeneralLinearGroup.map (algebraMap R (coordinateHopfAlgebra R n)) P :
@@ -51,9 +56,10 @@ theorem genericMatrix_map_conjCoordinateIso_hom (P : GL (Fin n) R) :
   rw [← BialgHom.coe_toAlgHom, map_genericMatrix_eq_coe_pointToGeneralLinear,
     ← pointsMulEquiv_apply, h, Units.val_mul, Units.val_mul, ← hG]
 
-/-- **Conjugation commutes with base change.** Along the base-change isomorphism
-`K ⊗[R] O(GLₙ, R) ≅ O(GLₙ, K)`, the scalar extension of the coordinate automorphism of conjugation
-by `P` is the coordinate automorphism of conjugation by the image of `P` over `K`. -/
+/-- *Conjugation commutes with base change.* Along the base-change isomorphism
+$`K \otimes_{R} O(\operatorname{GL}_n, R) \cong O(\operatorname{GL}_n, K)`, the scalar extension of
+the coordinate automorphism of conjugation by {lean}`P` is the coordinate automorphism of
+conjugation by the image of {lean}`P` over {lean}`K`. -/
 @[reassoc]
 theorem baseChangeMap_conjCoordinateIso_hom_comp (K : Type max u v) [CommRing K] [Algebra R K]
     (P : GL (Fin n) R) :

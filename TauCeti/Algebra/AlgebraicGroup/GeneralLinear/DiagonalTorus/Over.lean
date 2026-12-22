@@ -9,24 +9,27 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Maximal
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Maximal
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.DiagonalTorus
 
+set_option doc.verso true
+
 /-!
 # The standard torus and Borel of the general linear group over a ring
 
-The diagonal matrices give a chosen split maximal torus of `GLₙ` over every commutative
-ring. It has rank `n`, is maximal on every geometric fiber, and lies in the
-upper-triangular Borel subgroup over the base. Both subgroups commute with arbitrary
-base change. These are the torus and Borel data used to pin the general linear group;
-no choice of simple-root vectors is included here.
+The diagonal matrices give a chosen split maximal torus of $`\operatorname{GL}_n` over every
+commutative ring. It has rank $`n`, is maximal on every geometric fiber, and lies in the
+upper-triangular Borel subgroup over the base. Both subgroups commute with arbitrary base change.
+These are the torus and Borel data used to pin the general linear group; no choice of simple-root
+vectors is included here.
 
-The construction uses the surjective diagonal coordinate map, the field-valued maximality
-in `GeneralLinear.DiagonalTorus.Maximal`, and the Borel recognition in
-`GeneralLinear.UpperTriangular.Borel`. Its organization follows the special-linear
-construction in `SpecialLinear.Reductive.Over`.
+The construction uses the surjective diagonal coordinate map, the field-valued maximality in
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Maximal`, and the Borel
+recognition in the module on the general-linear upper-triangular Borel subgroup. Its organization
+follows the special-linear construction in the module constructing the special-linear reductive
+group over a base ring.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definitions 3.2.1 and 5.2.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), Definitions 3.2.1 and 5.2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
 -/
 
 public section
@@ -39,8 +42,8 @@ universe u
 
 variable (R : Type u) [CommRing R]
 
-/-- The diagonal torus is a chosen rank-`n` split maximal torus of `GLₙ` over any
-commutative ring, maximal on every geometric fiber. -/
+/-- The diagonal torus is a chosen rank-{lean}`n` split maximal torus of $`\operatorname{GL}_n` over
+any commutative ring, maximal on every geometric fiber. -/
 noncomputable def splitMaximalTorus (n : ℕ) :
     SplitMaximalTorus R (coordinateHopfAlgebra R n) n where
   coordinateMap := diagonalTorusCoordinateMap (R := R) (N := n)

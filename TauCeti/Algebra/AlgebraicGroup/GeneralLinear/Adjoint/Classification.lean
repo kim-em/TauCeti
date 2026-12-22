@@ -6,37 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.RootSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of the adjoint roots of the general linear group
 
-For `GL_n` with its diagonal split torus, this file proves the converse to the matrix-unit weight
-calculation: every nontrivial adjoint weight is uniquely `e_i - e_j` for an ordered pair `i ≠ j`,
-and its weight space is the line spanned by `E_ij`. The classification works over every
-nontrivial commutative ring, including rings with zero divisors. Over a field, every such
-root space has dimension one.
+For $`\operatorname{GL}_n` with its diagonal split torus, this file proves the converse to the
+matrix-unit weight calculation: every nontrivial adjoint weight is uniquely $`e_i - e_j` for an
+ordered pair $`i \ne j`, and its weight space is the line spanned by $`E_{ij}`. The classification
+works over every nontrivial commutative ring, including rings with zero divisors. Over a field,
+every such root space has dimension one.
 
 The proof reads an arbitrary weight vector entrywise.  The universal diagonal adjoint action
-multiplies its `(i, j)` entry by the group-algebra basis element for `e_i - e_j`; comparing this
+multiplies its $`(i, j)` entry by the group-algebra basis element for $`e_i - e_j`; comparing this
 with the defining action of its weight shows that every nonzero entry determines the weight.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.matrixUnitWeight_eq_of_mem_adjointWeightSpace_of_apply_ne_zero`: a
+* {forward}`TauCeti.GeneralLinear.matrixUnitWeight_eq_of_mem_adjointWeightSpace_of_apply_ne_zero`: a
   nonzero entry of a weight vector determines its weight.
-* `TauCeti.GeneralLinear.cotangentDualMatrixEquiv_apply_eq_zero_of_mem_adjointWeightSpace_one`:
+* {forward}`TauCeti.GeneralLinear.cotangentDualMatrixEquiv_apply_eq_zero_of_mem_adjointWeightSpace_one`:
   a vector of the trivial weight space is a diagonal matrix.
-* `TauCeti.GeneralLinear.mem_nontrivialAdjointWeights_diagonalTorus_iff`: the nontrivial adjoint
-  weights are exactly the characters `e_i - e_j` with `i ≠ j`.
-* `TauCeti.GeneralLinear.adjointWeightSpace_matrixUnitWeight_eq_span_singleton`: the `e_i - e_j`
-  weight space is the line spanned by `E_ij`.
-* `TauCeti.GeneralLinear.finrank_adjointWeightSpace_eq_one_of_mem_nontrivialAdjointWeights`:
+* {forward}`TauCeti.GeneralLinear.mem_nontrivialAdjointWeights_diagonalTorus_iff`: the nontrivial
+  adjoint weights are exactly the characters $`e_i - e_j` with $`i \ne j`.
+* {forward}`TauCeti.GeneralLinear.adjointWeightSpace_matrixUnitWeight_eq_span_singleton`: the
+  $`e_i - e_j` weight space is the line spanned by $`E_{ij}`.
+* {forward}`TauCeti.GeneralLinear.finrank_adjointWeightSpace_eq_one_of_mem_nontrivialAdjointWeights`:
   every root space has dimension one.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
 -/
 
 public section
@@ -51,8 +54,8 @@ noncomputable section
 
 variable {k : Type u} [CommRing k] {n : ℕ}
 
-/-- If the `(i, j)` entry of an adjoint weight vector is nonzero, then its weight is
-`e_i - e_j`. -/
+/-- If the $`(i, j)` entry of an adjoint weight vector is nonzero, then its weight is
+$`e_i - e_j`. -/
 theorem matrixUnitWeight_eq_of_mem_adjointWeightSpace_of_apply_ne_zero
     {alpha : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)}
     {x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n))}
@@ -79,9 +82,9 @@ theorem matrixUnitWeight_eq_of_mem_adjointWeightSpace_of_apply_ne_zero
     ← MonoidAlgebra.single_eq_algebraMap_mul_of] at hentryAction
   exact MonoidAlgebra.single_left_injective hentry hentryAction
 
-/-- **A tangent vector of `GL_n` fixed by the diagonal torus is a diagonal matrix**: a nonzero
-`(i, j)` entry of a weight vector forces its weight to be `e_i - e_j`, which is trivial only when
-`i = j`. -/
+/-- *A tangent vector of $`\operatorname{GL}_n` fixed by the diagonal torus is a diagonal matrix*: a
+nonzero $`(i, j)` entry of a weight vector forces its weight to be $`e_i - e_j`, which is trivial
+only when $`i = j`. -/
 theorem cotangentDualMatrixEquiv_apply_eq_zero_of_mem_adjointWeightSpace_one
     {x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n))}
     (hx : x ∈ Derivation.adjointWeightSpace (diagonalTorusCoordinateMap (R := k) (N := n)).hom 1)
@@ -90,8 +93,8 @@ theorem cotangentDualMatrixEquiv_apply_eq_zero_of_mem_adjointWeightSpace_one
   exact hij ((matrixUnitWeight_eq_one_iff i j).mp
     (matrixUnitWeight_eq_of_mem_adjointWeightSpace_of_apply_ne_zero hx h))
 
-/-- The nontrivial adjoint weights of `GL_n` relative to its diagonal torus are exactly the
-characters `e_i - e_j` for ordered pairs `i ≠ j`. -/
+/-- The nontrivial adjoint weights of $`\operatorname{GL}_n` relative to its diagonal torus are
+exactly the characters $`e_i - e_j` for ordered pairs $`i \ne j`. -/
 theorem mem_nontrivialAdjointWeights_diagonalTorus_iff [Nontrivial k]
     (alpha : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)) :
     alpha ∈ Derivation.nontrivialAdjointWeights
@@ -117,8 +120,8 @@ theorem mem_nontrivialAdjointWeights_diagonalTorus_iff [Nontrivial k]
   · rintro ⟨i, j, hij, rfl⟩
     exact matrixUnitWeight_mem_nontrivialAdjointWeights (k := k) hij
 
-/-- The adjoint weight space for an off-diagonal character `e_i - e_j` is exactly the line
-spanned by the matrix-unit tangent vector `E_ij`. -/
+/-- The adjoint weight space for an off-diagonal character $`e_i - e_j` is exactly the line
+spanned by the matrix-unit tangent vector $`E_{ij}`. -/
 @[simp]
 theorem adjointWeightSpace_matrixUnitWeight_eq_span_singleton {i j : Fin n} (hij : i ≠ j) :
     Derivation.adjointWeightSpace
@@ -149,7 +152,8 @@ section Field
 
 variable {k : Type u} [Field k] {n : ℕ}
 
-/-- Every nontrivial matrix-unit adjoint weight space of `GL_n` is one-dimensional. -/
+/-- Every nontrivial matrix-unit adjoint weight space of $`\operatorname{GL}_n` is one-dimensional.
+-/
 @[simp]
 theorem finrank_adjointWeightSpace_matrixUnitWeight_eq_one {i j : Fin n} (hij : i ≠ j) :
     Module.finrank k
@@ -158,8 +162,8 @@ theorem finrank_adjointWeightSpace_matrixUnitWeight_eq_one {i j : Fin n} (hij : 
   rw [adjointWeightSpace_matrixUnitWeight_eq_span_singleton hij]
   exact finrank_span_singleton (matrixUnitTangent_ne_zero (k := k) i j)
 
-/-- Every nontrivial adjoint weight space of `GL_n` relative to its diagonal torus is
-one-dimensional. -/
+/-- Every nontrivial adjoint weight space of $`\operatorname{GL}_n` relative to its diagonal torus
+is one-dimensional. -/
 theorem finrank_adjointWeightSpace_eq_one_of_mem_nontrivialAdjointWeights
     {alpha : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)}
     (halpha : alpha ∈ Derivation.nontrivialAdjointWeights

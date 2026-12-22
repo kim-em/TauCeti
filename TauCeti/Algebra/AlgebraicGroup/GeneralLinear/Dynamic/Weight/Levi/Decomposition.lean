@@ -8,42 +8,45 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.LeviDecomposition.Naturality
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit morphism from a weight parabolic to its Levi subgroup
 
-Let `w : Fin N → ℤ` and let `P(w)` and `L(w)` be the represented weight parabolic and Levi
-subgroups of `GL_N`. The dynamic limit
+Let $`w` : {forward_lean}`Fin N → ℤ` and let $`P(w)` and $`L(w)` be the represented weight parabolic
+and Levi subgroups of $`\operatorname{GL}_N`. The dynamic limit
 
-```text
+```
 g ↦ lim_{t → 0} diag(t ^ w) g diag(t ^ (-w))
 ```
 
 is natural in the commutative value algebra. Yoneda therefore represents it by a morphism of
-coordinate Hopf algebras `O(L(w)) → O(P(w))`, and hence by a group-scheme morphism
-`P(w) → L(w)`. Its effect on points is exactly the dynamic limit, not merely an abstract
+coordinate Hopf algebras $`O(L(w)) \to O(P(w))`, and hence by a group-scheme morphism
+$`P(w) \to L(w)`. Its effect on points is exactly the dynamic limit, not merely an abstract
 existence statement.
 
 This is the retraction needed to extract the Levi coordinate in the represented semidirect-product
-decomposition of `P(w)`.
+decomposition of $`P(w)`.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.weightParabolicLimitPointsMap`: the natural limit map on
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightParabolicLimitPointsMap`: the natural limit map on
   represented points.
-* `TauCeti.GeneralLinear.Dynamic.weightParabolicLimitCoordinateMap`: its representing coordinate
-  Hopf-algebra morphism.
-* `TauCeti.GeneralLinear.Dynamic.weightParabolicLimit`: the corresponding group-scheme morphism
-  from the weight parabolic to the weight Levi.
-* `TauCeti.GeneralLinear.Dynamic.schemePointsAlgΓMulEquiv_weightParabolicLimit`: its dynamic
-  formula on points valued in an arbitrary scheme over the base.
-* `TauCeti.GeneralLinear.Dynamic.weightLeviToParabolic_comp_weightParabolicLimit`: the
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightParabolicLimitCoordinateMap`: its representing
+  coordinate Hopf-algebra morphism.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightParabolicLimit`: the corresponding group-scheme
+  morphism from the weight parabolic to the weight Levi.
+* {forward}`TauCeti.GeneralLinear.Dynamic.schemePointsAlgΓMulEquiv_weightParabolicLimit`: its
+  dynamic formula on points valued in an arbitrary scheme over the base.
+* {forward}`TauCeti.GeneralLinear.Dynamic.weightLeviToParabolic_comp_weightParabolicLimit`: the
   group-scheme retraction identity.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -180,8 +183,8 @@ theorem mapPointsFunctor_weightLeviToParabolicCoordinateMap_comp_weightParabolic
   rw [Cocharacter.leviToParabolicNatTrans_comp_limitToLeviNatTrans,
     Category.id_comp, Iso.hom_inv_id]
 
-/-- The coordinate morphism representing the limit `P(w) → L(w)`. Its direction is
-`O(L(w)) → O(P(w))`, opposite to the group-scheme morphism. -/
+/-- The coordinate morphism representing the limit $`P(w) \to L(w)`. Its direction is
+$`O(L(w)) \to O(P(w))`, opposite to the group-scheme morphism. -/
 noncomputable def weightParabolicLimitCoordinateMap (w : Fin N → ℤ) :
     weightLeviCoordinateHopfAlgebra R w ⟶ weightParabolicCoordinateHopfAlgebra R w :=
   CommHopfAlgCat.homOfPointsMap (weightParabolicLimitPointsMap R w)
@@ -276,7 +279,7 @@ private theorem mapValue_weightParabolicGenericPoint (w : Fin N → ℤ)
     _ = _ := (coe_weightParabolicPointsIso_hom_app_apply R w g).symm
 
 /-- The limit coordinate morphism is a section of the coordinate morphism representing the
-Levi inclusion. This is the coordinate-ring form of the retraction `P(w) → L(w)`. -/
+Levi inclusion. This is the coordinate-ring form of the retraction $`P(w) \to L(w)`. -/
 @[simp]
 theorem weightParabolicLimitCoordinateMap_comp_weightLeviToParabolicCoordinateMap
     (w : Fin N → ℤ) :
@@ -293,10 +296,11 @@ theorem weightParabolicLimitCoordinateMap_comp_weightLeviToParabolicCoordinateMa
   rw [mapPointsFunctor_weightParabolicLimitCoordinateMap_sameUniverse,
     mapPointsFunctor_weightLeviToParabolicCoordinateMap_comp_weightParabolicLimitPointsMap]
 
-/-- The generic-point computation for `mapPointsFunctor_weightParabolicLimitCoordinateMap_app`:
-if the limit of the generic point has the displayed quotient image and `g` carries the generic
-dynamic-parabolic point `gP` to `gA`, then the quotient image of the represented map at `g` is
-the limit of `gA`. -/
+/-- The generic-point computation for
+{forward}`mapPointsFunctor_weightParabolicLimitCoordinateMap_app`: if the limit of the generic point
+has the displayed quotient image and {lean}`g` carries the generic dynamic-parabolic point
+{lean}`gP` to {lean}`gA`, then the quotient image of the represented map at {lean}`g` is the limit
+of {lean}`gA`. -/
 private theorem quotientPointsHom_mapPointsFunctor_weightParabolicLimitCoordinateMap_app
     (w : Fin N → ℤ) {A : Type v} [CommRing A] [Algebra R A]
     (g : HopfAlgebra.points (R := R) (H := weightParabolicCoordinateHopfAlgebra R w)
@@ -424,7 +428,7 @@ theorem mapPointsFunctor_weightParabolicLimitCoordinateMap_app (w : Fin N → �
   exact quotientPointsHom_mapPointsFunctor_weightParabolicLimitCoordinateMap_app R w g gP gA
     hambient hgP
 
-/-- The group-scheme morphism `P(w) → L(w)` represented by the dynamic limit. -/
+/-- The group-scheme morphism $`P(w) \to L(w)` represented by the dynamic limit. -/
 noncomputable def weightParabolicLimit (w : Fin N → ℤ) :
     weightParabolicGroupScheme R w ⟶ weightLeviGroupScheme R w :=
   (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).map
@@ -437,8 +441,8 @@ theorem weightParabolicLimit_def (w : Fin N → ℤ) :
       (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).map
         (weightParabolicLimitCoordinateMap R w).op := (rfl)
 
-/-- On points valued in an arbitrary scheme over `Spec R`, the group-scheme limit is the
-dynamic limit over the relative global sections of that scheme. -/
+/-- On points valued in an arbitrary scheme over $`\operatorname{Spec} R`, the group-scheme limit is
+the dynamic limit over the relative global sections of that scheme. -/
 @[simp]
 theorem schemePointsAlgΓMulEquiv_weightParabolicLimit (w : Fin N → ℤ)
     (T : Over (Spec (CommRingCat.of R)))

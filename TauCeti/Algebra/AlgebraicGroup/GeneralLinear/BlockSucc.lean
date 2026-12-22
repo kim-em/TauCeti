@@ -11,33 +11,40 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.Lie.GeneralLinear.Embedding
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Succ
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The block inclusion `GLₙ → GLₙ₊₁` as a morphism of group schemes
+# The block inclusion $`\operatorname{GL}_n \to \operatorname{GL}_{n+1}` as a morphism of group
+schemes
 
-The block inclusion `TauCeti.glBlockSucc` sends an invertible matrix `g` to `diag(g, 1)`. Its
-coordinate morphism `O(GLₙ₊₁) → O(GLₙ)` sends the generic matrix of `GLₙ₊₁` to
-`diag(X, 1)` for the generic matrix `X` of `GLₙ`; that matrix is multiplicative, because the
-generic matrix is and `Matrix.blockSucc` is multiplicative, so the morphism is the one attached to
-it by `TauCeti.GeneralLinear.coordinateBialgHomOfMultiplicative`.
+The block inclusion {name}`TauCeti.glBlockSucc` sends an invertible matrix $`g` to
+$`\operatorname{diag}(g, 1)`. Its coordinate morphism
+$`O(\operatorname{GL}_{n+1}) \to O(\operatorname{GL}_n)` sends the generic matrix of
+$`\operatorname{GL}_{n+1}` to $`\operatorname{diag}(X, 1)` for the generic matrix $`X` of
+$`\operatorname{GL}_n`; that matrix is multiplicative, because the generic matrix is and
+{name}`Matrix.blockSucc` is multiplicative, so the morphism is the one attached to it by
+{name}`TauCeti.GeneralLinear.coordinateBialgHomOfMultiplicative`.
 
 On points it is the block inclusion, and on tangent vectors it is the corner embedding
-`X ↦ diag(X, 0)` of the matrix Lie algebras, `TauCeti.glEmbedding` along `Fin.castSuccEmb`. This
-is what identifies the differential of a representation restricted along the block inclusion
-with the restriction of its differential.
+$`X \mapsto \operatorname{diag}(X, 0)` of the matrix Lie algebras, {name}`TauCeti.glEmbedding` along
+{name}`Fin.castSuccEmb`. This is what identifies the differential of a representation restricted
+along the block inclusion with the restriction of its differential.
 
 ## Main definitions
 
-* `TauCeti.GeneralLinear.blockSuccCoordinateMap`: the coordinate morphism of the block inclusion.
+* {forward}`TauCeti.GeneralLinear.blockSuccCoordinateMap`: the coordinate morphism of the block
+  inclusion.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.map_genericMatrix_blockSuccCoordinateMap`: it sends the generic matrix
-  of `GLₙ₊₁` to `diag(X, 1)`.
-* `TauCeti.GeneralLinear.mapDomain_blockSuccCoordinateMap_generalLinearToPoint`: on points it is
-  the block inclusion.
-* `TauCeti.GeneralLinear.tangentMatrix_derivationComp_blockSuccCoordinateMap`: on tangent vectors
-  it is the corner embedding of matrices.
+* {forward}`TauCeti.GeneralLinear.map_genericMatrix_blockSuccCoordinateMap`: it sends the generic
+  matrix of $`\operatorname{GL}_{n+1}` to $`\operatorname{diag}(X, 1)`.
+* {forward}`TauCeti.GeneralLinear.mapDomain_blockSuccCoordinateMap_generalLinearToPoint`: on points
+  it is the block inclusion.
+* {forward}`TauCeti.GeneralLinear.tangentMatrix_derivationComp_blockSuccCoordinateMap`: on tangent
+  vectors it is the corner embedding of matrices.
 -/
 
 public section
@@ -50,7 +57,8 @@ universe u w
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- The matrix `diag(X, 1)` built from the generic matrix of `GLₙ` is multiplicative. -/
+/-- The matrix $`\operatorname{diag}(X, 1)` built from the generic matrix of $`\operatorname{GL}_n`
+is multiplicative. -/
 private theorem map_comul_blockSucc_genericMatrix :
     (blockSucc (genericMatrix R n)).map
         (Bialgebra.comulAlgHom R (coordinateHopfAlgebra R n)) =
@@ -58,22 +66,25 @@ private theorem map_comul_blockSucc_genericMatrix :
         (blockSucc (genericMatrix R n)).map (Algebra.TensorProduct.includeRight (R := R)) := by
   rw [map_blockSucc, map_blockSucc, map_blockSucc, map_comul_genericMatrix, blockSucc_mul]
 
-/-- The matrix `diag(X, 1)` built from the generic matrix of `GLₙ` is unital. -/
+/-- The matrix $`\operatorname{diag}(X, 1)` built from the generic matrix of $`\operatorname{GL}_n`
+is unital. -/
 private theorem map_counit_blockSucc_genericMatrix :
     (blockSucc (genericMatrix R n)).map
       (Bialgebra.counitAlgHom R (coordinateHopfAlgebra R n)) = 1 := by
   rw [map_blockSucc, map_counit_genericMatrix, blockSucc_one]
 
-/-- **The coordinate morphism of the block inclusion** `GLₙ → GLₙ₊₁`, `g ↦ diag(g, 1)`: the
-morphism of coordinate Hopf algebras `O(GLₙ₊₁) → O(GLₙ)` sending the generic matrix of `GLₙ₊₁` to
-`diag(X, 1)` for the generic matrix `X` of `GLₙ`. -/
+/-- *The coordinate morphism of the block inclusion*
+$`\operatorname{GL}_n \to \operatorname{GL}_{n+1}`, $`g \mapsto \operatorname{diag}(g, 1)`: the
+morphism of coordinate Hopf algebras $`O(\operatorname{GL}_{n+1}) \to O(\operatorname{GL}_n)`
+sending the generic matrix of $`\operatorname{GL}_{n+1}` to $`\operatorname{diag}(X, 1)` for the
+generic matrix $`X` of $`\operatorname{GL}_n`. -/
 noncomputable def blockSuccCoordinateMap :
     coordinateHopfAlgebra R (n + 1) →ₐc[R] coordinateHopfAlgebra R n :=
   coordinateBialgHomOfMultiplicative R (n + 1) (blockSucc (genericMatrix R n))
     (map_comul_blockSucc_genericMatrix R n) (map_counit_blockSucc_genericMatrix R n)
 
-/-- The coordinate morphism of the block inclusion sends the generic matrix of `GLₙ₊₁` to
-`diag(X, 1)`. -/
+/-- The coordinate morphism of the block inclusion sends the generic matrix of
+$`\operatorname{GL}_{n+1}` to $`\operatorname{diag}(X, 1)`. -/
 @[simp]
 theorem map_genericMatrix_blockSuccCoordinateMap :
     (genericMatrix R (n + 1)).map (blockSuccCoordinateMap R n) =
@@ -91,9 +102,9 @@ theorem blockSuccCoordinateMap_X (i j : Fin (n + 1)) :
 
 variable {R n}
 
-/-- **On points, the coordinate morphism of the block inclusion is the block inclusion**: it
-carries the point of `GLₙ` attached to an invertible matrix `g` to the point of `GLₙ₊₁` attached
-to `diag(g, 1)`. -/
+/-- *On points, the coordinate morphism of the block inclusion is the block inclusion*: it carries
+the point of $`\operatorname{GL}_n` attached to an invertible matrix {lean}`g` to the point of
+$`\operatorname{GL}_{n+1}` attached to $`\operatorname{diag}(g, 1)`. -/
 theorem mapDomain_blockSuccCoordinateMap_generalLinearToPoint {A : Type w} [CommRing A]
     [Algebra R A] (g : GL (Fin n) A) :
     BialgHom.mapDomain (blockSuccCoordinateMap R n) (generalLinearToPoint (R := R) n g) =
@@ -113,10 +124,11 @@ theorem mapDomain_blockSuccCoordinateMap_generalLinearToPoint {A : Type w} [Comm
     | last => simp
     | cast j => simp [genericMatrix_apply]
 
-/-- **On tangent vectors, the coordinate morphism of the block inclusion is the corner
-embedding**: the matrix of the image in the Lie algebra of `GLₙ₊₁` of a tangent vector `d` to `GLₙ`
-is `diag(tangentMatrix d, 0)`, the image of the matrix of `d` under `TauCeti.glEmbedding` along
-`Fin.castSuccEmb`. -/
+/-- *On tangent vectors, the coordinate morphism of the block inclusion is the corner embedding*:
+the matrix of the image in the Lie algebra of $`\operatorname{GL}_{n+1}` of a tangent vector
+{lean}`d` to $`\operatorname{GL}_n` is $`\operatorname{diag}(\operatorname{tangentMatrix}(d), 0)`,
+the image of the matrix of {lean}`d` under {name}`TauCeti.glEmbedding` along
+{name}`Fin.castSuccEmb`. -/
 theorem tangentMatrix_derivationComp_blockSuccCoordinateMap {B : Type w} [CommRing B]
     [Algebra R B]
     (d : Derivation R (coordinateHopfAlgebra R n)

@@ -8,60 +8,63 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Frobenius.Points
 public import TauCeti.Algebra.CharP.Frobenius.Fixed
 public import TauCeti.GroupTheory.FixedSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius-fixed points are the points over the fixed subring
 
-Let `H` be a Hopf algebra over `ℤ` and let `A` be a commutative ring of exponential
-characteristic `p`. The `p ^ n`-power Frobenius acts on the convolution group of `A`-valued
-points of `H` by `TauCeti.Bialgebra.iterateFrobeniusPoints`, and a point is fixed by it exactly
-when each of its values is fixed in `A`. Since those values form the subring
-`TauCeti.frobeniusFixedSubring A p n`, the fixed points of the Frobenius are precisely the points
-of `H` valued in that subring:
+Let $`H` be a Hopf algebra over $`\mathbb{Z}` and let $`A` be a commutative ring of exponential
+characteristic $`p`. The $`p^n`-power Frobenius acts on the convolution group of $`A`-valued points
+of $`H` by {name}`TauCeti.Bialgebra.iterateFrobeniusPoints`, and a point is fixed by it exactly when
+each of its values is fixed in $`A`. Since those values form the subring
+{name}`TauCeti.frobeniusFixedSubring` of $`A`, $`p` and $`n`, the fixed points of the Frobenius are
+precisely the points of $`H` valued in that subring:
 
-```text
-WithConv (H →ₐ[ℤ] frobeniusFixedSubring A p n) ≃* fixedSubgroup (iterateFrobeniusPoints p n).
-```
+$$`\operatorname{WithConv}(H \to_{\mathbb{Z}\text{-alg}}
+\operatorname{frobeniusFixedSubring}(A, p, n)) \simeq_{*}
+\operatorname{fixedSubgroup}(\operatorname{iterateFrobeniusPoints}(p, n)).`
 
 This is what makes the fixed-point construction of the finite groups of Lie type a construction of
-`𝔽_q`-rational points: for `p` prime, `0 < n`, `A` an algebraic closure of `ZMod p` and `q = p ^ n`
-the fixed subring is the field of `q` elements inside `A`, so the fixed subgroup is the group of
-`𝔽_q`-points of `H` — and, when `H` is moreover commutative, of the affine group scheme `Spec H`.
-At `n = 0` the Frobenius iterate is the identity and the fixed subgroup is all of the `A`-valued
-points. Nothing here needs `A` to be a field, algebraically closed, or of finite type, and no
-finiteness is asserted.
+$`\mathbb{F}_q`-rational points: for $`p` prime, $`0 < n`, $`A` an algebraic closure of
+{forward_lean}`ZMod p` and $`q = p^n` the fixed subring is the field of $`q` elements inside $`A`,
+so the fixed subgroup is the group of $`\mathbb{F}_q`-points of $`H` — and, when $`H` is moreover
+commutative, of the affine group scheme $`\operatorname{Spec} H`. At $`n = 0` the Frobenius iterate
+is the identity and the fixed subgroup is all of the $`A`-valued points. Nothing here needs $`A` to
+be a field, algebraically closed, or of finite type, and no finiteness is asserted.
 
 ## Main definitions
 
-* `TauCeti.Bialgebra.frobeniusFixedInclusion`: the inclusion of the points valued in the
-  Frobenius-fixed subring into the points valued in `A`.
-* `TauCeti.Bialgebra.frobeniusFixedPointsMulEquiv`: the resulting isomorphism onto the fixed
-  subgroup of the Frobenius.
+* {forward}`TauCeti.Bialgebra.frobeniusFixedInclusion`: the inclusion of the points valued in the
+  Frobenius-fixed subring into the points valued in $`A`.
+* {forward}`TauCeti.Bialgebra.frobeniusFixedPointsMulEquiv`: the resulting isomorphism onto the
+  fixed subgroup of the Frobenius.
 
 ## Main results
 
-* `TauCeti.Bialgebra.iterateFrobeniusPoints_eq_self_iff`: a point is Frobenius-fixed exactly when
-  all of its values are.
-* `TauCeti.Bialgebra.range_frobeniusFixedInclusion`: the inclusion has the fixed subgroup as its
-  range.
-* `TauCeti.Bialgebra.frobeniusFixedInclusion_frobeniusFixedPointsMulEquiv_symm_apply` and
-  `TauCeti.Bialgebra.coe_frobeniusFixedPointsMulEquiv_symm_apply_apply`: the inverse of that
-  isomorphism reads a fixed point as a point over the fixed subring, with the same values.
-* `TauCeti.Bialgebra.fixedSubgroup_iterateFrobeniusPoints_le_of_dvd`: the fixed subgroups grow
-  along divisibility of the exponent, the inclusion `G(𝔽_{p ^ m}) ⊆ G(𝔽_{p ^ k})` in the
-  motivating case.
-* `TauCeti.Bialgebra.fixedSubgroup_iterateFrobeniusPoints_inf`: fixed subgroups at exponents
-  `m` and `n` intersect in the fixed subgroup at `m.gcd n`.
-* `TauCeti.Bialgebra.map_fixedSubgroup_iterateFrobeniusPoints_le` and
-  `TauCeti.Bialgebra.mapValue_mem_fixedSubgroup_iterateFrobeniusPoints`: a homomorphism of value
-  algebras carries Frobenius-fixed points to Frobenius-fixed points.
-* `TauCeti.Bialgebra.map_fixedSubgroup_iterateFrobeniusPoints_of_injective`: for an injective
-  homomorphism, those images are exactly the Frobenius-fixed points in its range.
+* {forward}`TauCeti.Bialgebra.iterateFrobeniusPoints_eq_self_iff`: a point is Frobenius-fixed
+  exactly when all of its values are.
+* {forward}`TauCeti.Bialgebra.range_frobeniusFixedInclusion`: the inclusion has the fixed subgroup
+  as its range.
+* {forward}`TauCeti.Bialgebra.frobeniusFixedInclusion_frobeniusFixedPointsMulEquiv_symm_apply` and
+  {forward}`TauCeti.Bialgebra.coe_frobeniusFixedPointsMulEquiv_symm_apply_apply`: the inverse of
+  that isomorphism reads a fixed point as a point over the fixed subring, with the same values.
+* {forward}`TauCeti.Bialgebra.fixedSubgroup_iterateFrobeniusPoints_le_of_dvd`: the fixed subgroups
+  grow along divisibility of the exponent, the inclusion
+  $`G(\mathbb{F}_{p^m}) \subseteq G(\mathbb{F}_{p^k})` in the motivating case.
+* {forward}`TauCeti.Bialgebra.fixedSubgroup_iterateFrobeniusPoints_inf`: fixed subgroups at
+  exponents $`m` and $`n` intersect in the fixed subgroup at {forward_lean}`(m : ℕ).gcd n`.
+* {forward}`TauCeti.Bialgebra.map_fixedSubgroup_iterateFrobeniusPoints_le` and
+  {forward}`TauCeti.Bialgebra.mapValue_mem_fixedSubgroup_iterateFrobeniusPoints`: a homomorphism of
+  value algebras carries Frobenius-fixed points to Frobenius-fixed points.
+* {forward}`TauCeti.Bialgebra.map_fixedSubgroup_iterateFrobeniusPoints_of_injective`: for an
+  injective homomorphism, those images are exactly the Frobenius-fixed points in its range.
 
 ## References
 
 For the fixed-point construction of finite groups of Lie type, see R. W. Carter,
-*Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+_Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 -/
 
 public section
@@ -81,7 +84,7 @@ section Bialgebra
 variable {H : Type u} [Semiring H] [_root_.Bialgebra ℤ H]
 variable {A : Type v} [CommRing A] [ExpChar A p]
 
-/-- A point is fixed by the `p ^ n`-power Frobenius exactly when every one of its values lies in
+/-- A point is fixed by the $`p^n`-power Frobenius exactly when every one of its values lies in
 the Frobenius-fixed subring of the value algebra. -/
 @[simp]
 theorem iterateFrobeniusPoints_eq_self_iff {f : WithConv (H →ₐ[ℤ] A)} :
@@ -94,9 +97,9 @@ theorem iterateFrobeniusPoints_eq_self_iff {f : WithConv (H →ₐ[ℤ] A)} :
     rw [iterateFrobeniusPoints_apply_apply]
     exact hf h
 
-/-- The homomorphism of convolution monoids that reads a point valued in the Frobenius-fixed
-subring of `A` as a point valued in `A`. It is post-composition with the inclusion of the subring,
-so it needs only the bialgebra structure; for a Hopf algebra it is a homomorphism of the
+/-- The homomorphism of convolution monoids that reads a point valued in the Frobenius-fixed subring
+of {lean}`A` as a point valued in {lean}`A`. It is post-composition with the inclusion of the
+subring, so it needs only the bialgebra structure; for a Hopf algebra it is a homomorphism of the
 convolution groups. -/
 noncomputable def frobeniusFixedInclusion :
     WithConv (H →ₐ[ℤ] ↥(frobeniusFixedSubring A p n)) →* WithConv (H →ₐ[ℤ] A) :=
@@ -111,7 +114,7 @@ theorem frobeniusFixedInclusion_apply_apply
   rw [frobeniusFixedInclusion, AlgHom.mapValue_apply, ofConv_toConv, AlgHom.comp_apply,
     RingHom.toIntAlgHom_apply, Subring.coe_subtype]
 
-/-- Reading a point valued in the Frobenius-fixed subring as a point valued in `A` loses no
+/-- Reading a point valued in the Frobenius-fixed subring as a point valued in {lean}`A` loses no
 information. -/
 theorem frobeniusFixedInclusion_injective :
     Function.Injective (frobeniusFixedInclusion p n (H := H) (A := A)) :=
@@ -144,13 +147,13 @@ theorem range_frobeniusFixedInclusion :
     rw [frobeniusFixedInclusion_apply_apply, ofConv_toConv]
     exact AlgHom.coe_codRestrict _ _ _ h
 
-/-- The fixed points of the `p ^ n`-power Frobenius on the `A`-valued points of `H` are the points
-of `H` valued in the Frobenius-fixed subring of `A`. When `H` is moreover commutative these are
-the points of the affine group scheme `Spec H`.
+/-- The fixed points of the $`p^n`-power Frobenius on the {lean}`A`-valued points of {lean}`H` are
+the points of {lean}`H` valued in the Frobenius-fixed subring of {lean}`A`. When {lean}`H` is
+moreover commutative these are the points of the affine group scheme $`\operatorname{Spec} H`.
 
-For `p` prime, `0 < n`, `A` an algebraic closure of `ZMod p` and `q = p ^ n` the right-hand side is
-the group of `𝔽_q`-points, which is why the finite groups of Lie type are defined as fixed points
-of a Steinberg endomorphism. -/
+For {lean}`p` prime, $`0 < n`, {lean}`A` an algebraic closure of {lean}`ZMod p` and $`q = p^n` the
+right-hand side is the group of $`\mathbb{F}_q`-points, which is why the finite groups of Lie type
+are defined as fixed points of a Steinberg endomorphism. -/
 noncomputable def frobeniusFixedPointsMulEquiv :
     WithConv (H →ₐ[ℤ] ↥(frobeniusFixedSubring A p n)) ≃*
       ↥(fixedSubgroup (iterateFrobeniusPoints p n (H := H) (A := A))) :=
@@ -158,7 +161,7 @@ noncomputable def frobeniusFixedPointsMulEquiv :
     (MulEquiv.subgroupCongr (range_frobeniusFixedInclusion p n))
 
 /-- The isomorphism onto the fixed subgroup is the inclusion of the points valued in the
-Frobenius-fixed subring, read in the ambient group of `A`-valued points. -/
+Frobenius-fixed subring, read in the ambient group of {lean}`A`-valued points. -/
 @[simp]
 theorem coe_frobeniusFixedPointsMulEquiv
     (f : WithConv (H →ₐ[ℤ] ↥(frobeniusFixedSubring A p n))) :
@@ -168,7 +171,7 @@ theorem coe_frobeniusFixedPointsMulEquiv
     MulEquiv.subgroupCongr_apply, MonoidHom.ofInjective_apply]
 
 /-- The inverse of the isomorphism reads a Frobenius-fixed point as a point valued in the
-Frobenius-fixed subring: including it back into the `A`-valued points returns the point one
+Frobenius-fixed subring: including it back into the {lean}`A`-valued points returns the point one
 started from. -/
 @[simp]
 theorem frobeniusFixedInclusion_frobeniusFixedPointsMulEquiv_symm_apply
@@ -197,7 +200,7 @@ theorem fixedSubgroup_iterateFrobeniusPoints_zero :
   fixedSubgroup_eq_top_iff.mpr (iterateFrobeniusPoints_zero p)
 
 /-- Fixed subgroups grow along divisibility of the exponent. In the motivating case this is the
-inclusion `G(𝔽_{p ^ m}) ⊆ G(𝔽_{p ^ k})` of groups of rational points. -/
+inclusion $`G(\mathbb{F}_{p^m}) \subseteq G(\mathbb{F}_{p^k})` of groups of rational points. -/
 theorem fixedSubgroup_iterateFrobeniusPoints_le_of_dvd {m k : ℕ} (hmk : m ∣ k) :
     fixedSubgroup (iterateFrobeniusPoints p m (H := H) (A := A)) ≤
       fixedSubgroup (iterateFrobeniusPoints p k) := fun _ hf =>
@@ -229,9 +232,9 @@ variable {B : Type w} [CommRing B] [ExpChar B p]
 Frobenius-fixed subgroup: the functoriality of the points in the value algebra restricts to the
 rational points.
 
-Frobenius on points is natural in the value algebra (`mapValue_comp_iterateFrobeniusPoints`), so
-this is an instance of `TauCeti.map_fixedSubgroup_le`: an intertwiner carries fixed points to
-fixed points. -/
+Frobenius on points is natural in the value algebra ({name}`mapValue_comp_iterateFrobeniusPoints`),
+so this is an instance of {name}`TauCeti.map_fixedSubgroup_le`: an intertwiner carries fixed points
+to fixed points. -/
 theorem map_fixedSubgroup_iterateFrobeniusPoints_le (φ : A →ₐ[ℤ] B) :
     Subgroup.map (AlgHom.mapValue (H := H) φ)
         (fixedSubgroup (iterateFrobeniusPoints p n)) ≤
@@ -249,8 +252,8 @@ theorem map_fixedSubgroup_iterateFrobeniusPoints_of_injective (φ : A →ₐ[ℤ
     (mapValue_comp_iterateFrobeniusPoints p n φ)
     (AlgHom.mapValue_injective hφ)
 
-/-- The pointwise form of `map_fixedSubgroup_iterateFrobeniusPoints_le`: a homomorphism of value
-algebras carries Frobenius-fixed points to Frobenius-fixed points. -/
+/-- The pointwise form of {name}`map_fixedSubgroup_iterateFrobeniusPoints_le`: a homomorphism of
+value algebras carries Frobenius-fixed points to Frobenius-fixed points. -/
 theorem mapValue_mem_fixedSubgroup_iterateFrobeniusPoints (φ : A →ₐ[ℤ] B)
     {f : WithConv (H →ₐ[ℤ] A)} (hf : f ∈ fixedSubgroup (iterateFrobeniusPoints p n)) :
     AlgHom.mapValue (H := H) φ f ∈ fixedSubgroup (iterateFrobeniusPoints p n) :=

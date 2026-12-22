@@ -7,17 +7,22 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.FixedPoints.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness of swap fixed-point subgroup schemes
 
-Over a field `k`, the fixed-point closed subgroup scheme of `CommHopfAlgCat.swapAction H` on
-`H ⊗[k] H` is isomorphic to `H` and hence geometrically connected whenever `H` is.
+Over a field $`k`, the fixed-point closed subgroup scheme of $`\operatorname{swapAction}(H)` on
+$`H \otimes_{k} H` is isomorphic to $`H` and hence geometrically connected whenever $`H` is.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.geometricallyConnected_fixedPoints_swapAction`: geometric connectedness
-  of `fixedPoints (fun θ ↦ (swapAction H θ).asIso.hom)` when `H` is geometrically connected.
+* {forward}`TauCeti.CommHopfAlgCat.geometricallyConnected_fixedPoints_swapAction`: geometric
+  connectedness of
+  $`\operatorname{fixedPoints}(\theta \mapsto \operatorname{swapAction}(H, \theta))` when $`H` is
+  geometrically connected.
 -/
 
 public section
@@ -28,7 +33,8 @@ namespace TauCeti.CommHopfAlgCat
 
 universe u v
 
-/-- Over a field `k`, swap fixed points on `H ⊗[k] H` inherit geometric connectedness from `H`. -/
+/-- Over a field {lean}`k`, swap fixed points on $`H \otimes_{k} H` inherit geometric connectedness
+from {lean}`H`. -/
 theorem geometricallyConnected_fixedPoints_swapAction {k : Type u} [Field k]
     {H : _root_.CommHopfAlgCat.{v} k} (hH : geometricallyConnectedCommHopfAlgProperty k H) :
     geometricallyConnectedCommHopfAlgProperty k (fixedPoints fun θ ↦ (swapAction H θ).asIso.hom) :=

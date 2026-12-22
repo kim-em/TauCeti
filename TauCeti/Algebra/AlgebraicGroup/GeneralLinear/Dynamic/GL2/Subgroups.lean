@@ -7,41 +7,45 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.GL2.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dynamic Levi and unipotent subgroups of `GL₂`
+# The dynamic Levi and unipotent subgroups of $`\operatorname{GL}_2`
 
-For the cocharacter `t ↦ diag(t, 1)` of `GL₂`, the dynamic parabolic is the upper-triangular
-Borel subgroup. This file identifies the other two pieces of its dynamic Levi decomposition:
+For the cocharacter $`t \mapsto \operatorname{diag}(t, 1)` of $`\operatorname{GL}_2`, the dynamic
+parabolic is the upper-triangular Borel subgroup. This file identifies the other two pieces of its
+dynamic Levi decomposition:
 
 * the dynamic Levi subgroup is the diagonal torus;
-* the dynamic unipotent subgroup is the positive root subgroup `x₀₁`.
+* the dynamic unipotent subgroup is the positive root subgroup $`x_{01}`.
 
 The statements hold on points over every commutative algebra over the base ring. They are first
 expressed as concrete matrix membership criteria and then as equalities with the preimages of the
 standard matrix subgroups. They also show that every such point comes from the existing diagonal
 torus or root-subgroup point homomorphism. Thus the abstract dynamic decomposition agrees with
-the standard `B = T U` decomposition of `GL₂`.
+the standard $`B = T U` decomposition of $`\operatorname{GL}_2`.
 
 The proofs specialize the general weight-cocharacter criteria for Levi and unipotent membership
-to the weights `(1, 0)`, then identify the resulting matrix conditions with the standard diagonal
+to the weights $`(1, 0)`, then identify the resulting matrix conditions with the standard diagonal
 torus and positive root subgroup.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.Dynamic.mem_dynamicLevi_iff`: the dynamic Levi points are exactly the
-  diagonal matrices.
-* `TauCeti.GeneralLinear.Dynamic.dynamicLevi_eq_diagonalTorus_comap`: the dynamic Levi is the
-  preimage of the diagonal torus under the matrix-point equivalence.
-* `TauCeti.GeneralLinear.Dynamic.mem_dynamicUnipotent_iff`: the dynamic unipotent points are
-  exactly the matrices `!![1, b; 0, 1]`.
-* `TauCeti.GeneralLinear.Dynamic.dynamicUnipotent_eq_upperUnitriangularGroup_comap`: the dynamic
-  unipotent subgroup is the preimage of `U₂` under the matrix-point equivalence.
+* {forward}`TauCeti.GeneralLinear.Dynamic.mem_dynamicLevi_iff`: the dynamic Levi points are exactly
+  the diagonal matrices.
+* {forward}`TauCeti.GeneralLinear.Dynamic.dynamicLevi_eq_diagonalTorus_comap`: the dynamic Levi is
+  the preimage of the diagonal torus under the matrix-point equivalence.
+* {forward}`TauCeti.GeneralLinear.Dynamic.mem_dynamicUnipotent_iff`: the dynamic unipotent points
+  are exactly the matrices {forward_lean}`!![1, b; 0, 1]`.
+* {forward}`TauCeti.GeneralLinear.Dynamic.dynamicUnipotent_eq_upperUnitriangularGroup_comap`: the
+  dynamic unipotent subgroup is the preimage of $`U_2` under the matrix-point equivalence.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 
 This is the concrete rank-one example of the dynamic approach to parabolic and Levi subgroups.
 -/
@@ -57,8 +61,8 @@ universe u v
 variable {R : Type u} [CommRing R]
 variable {A : Type v} [CommRing A] [Algebra R A]
 
-/-- A point belongs to the dynamic Levi subgroup for `t ↦ diag(t, 1)` exactly when its matrix is
-diagonal. -/
+/-- A point belongs to the dynamic Levi subgroup for $`t \mapsto \operatorname{diag}(t, 1)` exactly
+when its matrix is diagonal. -/
 @[simp]
 theorem mem_dynamicLevi_iff
     (g : WithConv (coordinateHopfAlgebra R 2 →ₐ[R] A)) :
@@ -76,8 +80,8 @@ theorem mem_dynamicLevi_iff
     subst j
     exact hij rfl
 
-/-- The dynamic Levi subgroup for `t ↦ diag(t, 1)` is the preimage of the diagonal torus under
-the general-linear point equivalence. -/
+/-- The dynamic Levi subgroup for $`t \mapsto \operatorname{diag}(t, 1)` is the preimage of the
+diagonal torus under the general-linear point equivalence. -/
 theorem dynamicLevi_eq_diagonalTorus_comap :
     Cocharacter.levi A (GL2.dynamicCocharacter (R := R)) =
       (TauCeti.diagonalTorus A 2).comap
@@ -113,8 +117,8 @@ theorem mem_dynamicLevi_iff_exists_diagonalTorusPoint
     exact mem_diagonalTorus_iff_exists_diagGL.mpr
       ⟨diagonalTorusCoordinates (SplitTorus.pointsMulEquiv q), rfl⟩
 
-/-- A point belongs to the dynamic unipotent subgroup for `t ↦ diag(t, 1)` exactly when its
-matrix is `!![1, b; 0, 1]` for some `b`. -/
+/-- A point belongs to the dynamic unipotent subgroup for $`t \mapsto \operatorname{diag}(t, 1)`
+exactly when its matrix is {forward_lean}`!![1, b; 0, 1]` for some $`b`. -/
 @[simp]
 theorem mem_dynamicUnipotent_iff
     (g : WithConv (coordinateHopfAlgebra R 2 →ₐ[R] A)) :
@@ -144,8 +148,8 @@ theorem mem_dynamicUnipotent_iff
       fin_cases i <;> fin_cases j <;>
         simp_all [Matrix.GeneralLinearGroup.upperRightHom]
 
-/-- The dynamic unipotent subgroup for `t ↦ diag(t, 1)` is the preimage of the standard
-upper-unitriangular subgroup `U₂` under the general-linear point equivalence. -/
+/-- The dynamic unipotent subgroup for $`t \mapsto \operatorname{diag}(t, 1)` is the preimage of the
+standard upper-unitriangular subgroup $`U_2` under the general-linear point equivalence. -/
 theorem dynamicUnipotent_eq_upperUnitriangularGroup_comap :
     Cocharacter.unipotent A (GL2.dynamicCocharacter (R := R)) =
       (upperUnitriangularGroup (Fin 2) A).comap
@@ -174,7 +178,7 @@ theorem dynamicUnipotent_eq_upperUnitriangularGroup_comap :
     · simpa [Matrix.GeneralLinearGroup.upperRightHom] using hg.apply_diag 1
 
 /-- A point belongs to the dynamic unipotent subgroup exactly when it comes from the positive
-simple-root point homomorphism `x₀₁`. -/
+simple-root point homomorphism $`x_{01}`. -/
 theorem mem_dynamicUnipotent_iff_exists_rootSubgroupPoint
     (g : WithConv (coordinateHopfAlgebra R 2 →ₐ[R] A)) :
     g ∈ Cocharacter.unipotent A (GL2.dynamicCocharacter (R := R)) ↔

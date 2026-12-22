@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.Isogeny.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Fppf quotients by kernels of finite dominant homomorphisms
 
@@ -16,14 +18,14 @@ any field presents the target as the fppf quotient by its scheme-theoretic kerne
 flatness nor reducedness of the source is assumed. In particular, inseparable maps and
 nonreduced kernels are allowed.
 
-The comparison is the existing `kernelFppfQuotientHom`; its invertibility follows from the
-finite dominant isogeny criterion and the fppf first isomorphism theorem. Finiteness over
-the noetherian target coordinate algebra supplies finite presentation.
+The comparison is the existing {name}`TauCeti.CommHopfAlgCat.kernelFppfQuotientHom`; its
+invertibility follows from the finite dominant isogeny criterion and the fppf first isomorphism
+theorem. Finiteness over the noetherian target coordinate algebra supplies finite presentation.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.c.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §15.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §15.
 -/
 
 public section

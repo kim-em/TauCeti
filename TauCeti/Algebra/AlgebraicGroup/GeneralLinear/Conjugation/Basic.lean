@@ -12,49 +12,54 @@ public import TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Equalizer
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Equalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugation of `GLₙ` by a constant matrix, in coordinates
+# Conjugation of $`\operatorname{GL}_n` by a constant matrix, in coordinates
 
-An invertible matrix `P` over the base ring `R` is an `R`-valued point of `GLₙ`, so inner
-conjugation by it is an automorphism of the affine group scheme `GLₙ` over `R`, and hence an
-automorphism of the coordinate Hopf algebra `O(GLₙ/R)`. This file names that coordinate
-automorphism and records what it does on algebra-valued points: precomposing a point with it
-conjugates the corresponding invertible matrix by the image of `P`,
+An invertible matrix $`P` over the base ring $`R` is an $`R`-valued point of $`\operatorname{GL}_n`,
+so inner conjugation by it is an automorphism of the affine group scheme $`\operatorname{GL}_n` over
+$`R`, and hence an automorphism of the coordinate Hopf algebra $`O(\operatorname{GL}_n/R)`. This
+file names that coordinate automorphism and records what it does on algebra-valued points:
+precomposing a point with it conjugates the corresponding invertible matrix by the image of $`P`,
 
-```text
+```
 g ↦ P g P⁻¹.
 ```
 
-This is the form in which a comparison of two closed subgroup schemes of `GLₙ` related by a
-change of basis is stated: a Hopf ideal is carried to another one exactly when the coordinate
-automorphism carries it there, and on points that is conjugation by the change-of-basis matrix.
+This is the form in which a comparison of two closed subgroup schemes of $`\operatorname{GL}_n`
+related by a change of basis is stated: a Hopf ideal is carried to another one exactly when the
+coordinate automorphism carries it there, and on points that is conjugation by the change-of-basis
+matrix.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.conjCoordinateIso`: the coordinate Hopf-algebra automorphism of `GLₙ`
-  induced by conjugation by a constant invertible matrix.
+* {forward}`TauCeti.GeneralLinear.conjCoordinateIso`: the coordinate Hopf-algebra automorphism of
+  $`\operatorname{GL}_n` induced by conjugation by a constant invertible matrix.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.conjCoordinateIso_hom_toAlgHom`: the coordinate automorphism is the
-  point-conjugation algebra map at the point of `P`.
-* `TauCeti.GeneralLinear.comapOfSurjective_conjCoordinateIso_eq_conjugate`: pulling a Hopf ideal
-  back along the coordinate automorphism is conjugating it by the point of `P`.
-* `TauCeti.GeneralLinear.conjCoordinateIso_eq_innerConjugationIso`: the coordinate automorphism
-  is inner conjugation by the rational point of `P`.
-* `TauCeti.GeneralLinear.pointsMulEquiv_mapPointsFunctor_conjCoordinateIso` and
-  `TauCeti.GeneralLinear.pointsMulEquiv_toConv_comp_conjCoordinateIso`: on algebra-valued points
-  the coordinate automorphism is conjugation by the base-changed matrix.
-* `TauCeti.GeneralLinear.pointsMulEquiv_toConv_comp_pointConjugationAlgHom`: on algebra-valued
-  points, `HopfAlgebra.pointConjugationAlgHom` at the point of `P` is likewise conjugation by the
-  base-changed matrix.
-* `TauCeti.GeneralLinear.conjCoordinateIso_inv`: conjugation by the inverse matrix is the inverse
-  coordinate automorphism.
+* {forward}`TauCeti.GeneralLinear.conjCoordinateIso_hom_toAlgHom`: the coordinate automorphism is
+  the point-conjugation algebra map at the point of $`P`.
+* {forward}`TauCeti.GeneralLinear.comapOfSurjective_conjCoordinateIso_eq_conjugate`: pulling a Hopf
+  ideal back along the coordinate automorphism is conjugating it by the point of $`P`.
+* {forward}`TauCeti.GeneralLinear.conjCoordinateIso_eq_innerConjugationIso`: the coordinate
+  automorphism is inner conjugation by the rational point of $`P`.
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_mapPointsFunctor_conjCoordinateIso` and
+  {forward}`TauCeti.GeneralLinear.pointsMulEquiv_toConv_comp_conjCoordinateIso`: on algebra-valued
+  points the coordinate automorphism is conjugation by the base-changed matrix.
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_toConv_comp_pointConjugationAlgHom`: on
+  algebra-valued points,
+  {name (full := TauCeti.HopfAlgebra.pointConjugationAlgHom)}`HopfAlgebra.pointConjugationAlgHom` at
+  the point of $`P` is likewise conjugation by the base-changed matrix.
+* {forward}`TauCeti.GeneralLinear.conjCoordinateIso_inv`: conjugation by the inverse matrix is the
+  inverse coordinate automorphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§3.5 and 10.20.
+* J. S. Milne, _Algebraic Groups_ (2017), §§3.5 and 10.20.
 -/
 
 public section
@@ -67,24 +72,25 @@ universe u v
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-/-- The coordinate Hopf-algebra automorphism of `GLₙ` over `R` induced by conjugation by a
-constant invertible matrix `P`. -/
+/-- The coordinate Hopf-algebra automorphism of $`\operatorname{GL}_n` over {lean}`R` induced by
+conjugation by a constant invertible matrix {lean}`P`. -/
 noncomputable def conjCoordinateIso (P : Matrix.GeneralLinearGroup (Fin n) R) :
     coordinateHopfAlgebra R n ≅ coordinateHopfAlgebra R n :=
   (coordinateHopfAlgebra R n).innerConjugationIso
     ((pointsMulEquiv (R := R) (A := R) n).symm P)
 
-/-- The coordinate algebra map of conjugation by `P` is the point-conjugation algebra map at the
-`R`-valued point of `P`. -/
+/-- The coordinate algebra map of conjugation by {lean}`P` is the point-conjugation algebra map at
+the {lean}`R`-valued point of {lean}`P`. -/
 @[simp]
 theorem conjCoordinateIso_hom_toAlgHom (P : Matrix.GeneralLinearGroup (Fin n) R) :
     (conjCoordinateIso P).hom.hom.toAlgHom =
       HopfAlgebra.pointConjugationAlgHom ((pointsMulEquiv (R := R) (A := R) n).symm P) := by
   rw [conjCoordinateIso, _root_.CommHopfAlgCat.innerConjugationIso_hom_toAlgHom]
 
-/-- **Pulling back along conjugation by `P` is conjugating by the point of `P`.** The inverse
-image of a Hopf ideal of `O(GLₙ)` under the coordinate automorphism of conjugation by `P` is its
-conjugate `TauCeti.HopfIdeal.conjugate` by the `R`-valued point of `P`. -/
+/-- *Pulling back along conjugation by {lean}`P` is conjugating by the point of {lean}`P`.* The
+inverse image of a Hopf ideal of $`O(\operatorname{GL}_n)` under the coordinate automorphism of
+conjugation by {lean}`P` is its conjugate {name}`TauCeti.HopfIdeal.conjugate` by the
+{lean}`R`-valued point of {lean}`P`. -/
 theorem comapOfSurjective_conjCoordinateIso_eq_conjugate (P : Matrix.GeneralLinearGroup (Fin n) R)
     (I : HopfIdeal R (coordinateHopfAlgebra R n)) :
     I.comapOfSurjective (conjCoordinateIso P).hom.hom
@@ -94,16 +100,16 @@ theorem comapOfSurjective_conjCoordinateIso_eq_conjugate (P : Matrix.GeneralLine
   rw [HopfIdeal.mem_conjugate, HopfIdeal.mem_comapOfSurjective,
     ← conjCoordinateIso_hom_toAlgHom, BialgHom.coe_toAlgHom]
 
-/-- The coordinate automorphism of conjugation by `P` is inner conjugation by the `R`-valued
-point of `GLₙ` given by `P`. -/
+/-- The coordinate automorphism of conjugation by {lean}`P` is inner conjugation by the
+{lean}`R`-valued point of $`\operatorname{GL}_n` given by {lean}`P`. -/
 theorem conjCoordinateIso_eq_innerConjugationIso (P : Matrix.GeneralLinearGroup (Fin n) R) :
     conjCoordinateIso P =
       (coordinateHopfAlgebra R n).innerConjugationIso
         ((pointsMulEquiv (R := R) (A := R) n).symm P) := by
   rw [conjCoordinateIso]
 
-/-- The `R`-valued point underlying a constant matrix, extended to an `R`-algebra `A`, is the
-image of that matrix over `A`. -/
+/-- The {lean}`R`-valued point underlying a constant matrix, extended to an {lean}`R`-algebra
+{lean}`A`, is the image of that matrix over {lean}`A`. -/
 private theorem pointsMulEquiv_extendPoint_symm (P : Matrix.GeneralLinearGroup (Fin n) R)
     (A : CommAlgCat.{v} R) :
     pointsMulEquiv n
@@ -114,8 +120,8 @@ private theorem pointsMulEquiv_extendPoint_symm (P : Matrix.GeneralLinearGroup (
     HopfAlgebra.extendPoint_self, pointsMulEquiv_mapValue, MulEquiv.apply_symm_apply,
     Algebra.toRingHom_ofId]
 
-/-- **On algebra-valued points, the coordinate automorphism of conjugation by `P` is conjugation
-by the image of `P`.** -/
+/-- *On algebra-valued points, the coordinate automorphism of conjugation by {lean}`P` is
+conjugation by the image of {lean}`P`.* -/
 theorem pointsMulEquiv_mapPointsFunctor_conjCoordinateIso
     (P : Matrix.GeneralLinearGroup (Fin n) R) (A : CommAlgCat.{v} R)
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) A) :
@@ -127,8 +133,8 @@ theorem pointsMulEquiv_mapPointsFunctor_conjCoordinateIso
     HopfAlgebra.innerConjugationPointNatIso_hom_app_apply, map_mul, map_mul, map_inv,
     pointsMulEquiv_extendPoint_symm]
 
-/-- **Precomposing a point with the coordinate automorphism of conjugation by `P` conjugates its
-matrix by the image of `P`**, over a value ring in any universe. -/
+/-- *Precomposing a point with the coordinate automorphism of conjugation by {lean}`P` conjugates
+its matrix by the image of {lean}`P`*, over a value ring in any universe. -/
 theorem pointsMulEquiv_toConv_comp_conjCoordinateIso
     (P : Matrix.GeneralLinearGroup (Fin n) R) (A : Type v) [CommRing A] [Algebra R A]
     (f : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) :
@@ -141,8 +147,8 @@ theorem pointsMulEquiv_toConv_comp_conjCoordinateIso
   simpa only [CommHopfAlgCat.Hom.mapPointsFunctor_app_apply] using
     pointsMulEquiv_mapPointsFunctor_conjCoordinateIso P (CommAlgCat.of R A) f
 
-/-- **Precomposing a point with `HopfAlgebra.pointConjugationAlgHom` at the point of `P`
-conjugates its matrix by the image of `P`**, over a value ring in any universe. -/
+/-- *Precomposing a point with {name}`HopfAlgebra.pointConjugationAlgHom` at the point of {lean}`P`
+conjugates its matrix by the image of {lean}`P`*, over a value ring in any universe. -/
 theorem pointsMulEquiv_toConv_comp_pointConjugationAlgHom
     (P : Matrix.GeneralLinearGroup (Fin n) R) (A : Type v) [CommRing A] [Algebra R A]
     (f : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) :
@@ -162,8 +168,9 @@ theorem conjCoordinateIso_inv (P : Matrix.GeneralLinearGroup (Fin n) R) :
     _root_.CommHopfAlgCat.innerConjugationIso_inv_point]
 
 -- Not `@[simp]`: `mem_hopfIdealPointsSubgroup_iff` already simplifies the left-hand side.
-/-- A matrix `M : GLₙ(A)` lies in the subgroup cut out by the equalizer Hopf ideal of conjugation
-by `P : GLₙ(R)` and the identity iff the base change of `P` centralizes `M`. -/
+/-- A matrix $`M : \operatorname{GL}_n(A)` lies in the subgroup cut out by the equalizer Hopf ideal
+of conjugation by $`P : \operatorname{GL}_n(R)` and the identity iff the base change of {lean}`P`
+centralizes {lean}`M`. -/
 theorem mem_hopfIdealPointsSubgroup_equalizer_conjCoordinateIso_iff
     (P : Matrix.GeneralLinearGroup (Fin n) R) (A : Type v) [CommRing A] [Algebra R A]
     (M : Matrix.GeneralLinearGroup (Fin n) A) :

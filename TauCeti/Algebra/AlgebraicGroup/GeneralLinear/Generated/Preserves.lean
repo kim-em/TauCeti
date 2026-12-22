@@ -8,50 +8,58 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Basic
 public import TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Generated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A generated subgroup scheme of `GLₙ` inside a constant-multiplication or constant-form subgroup
+# A generated subgroup scheme of $`\operatorname{GL}_n` inside a constant-multiplication or
+constant-form subgroup
 
-Fix a commutative ring `R`, a family of coordinate morphisms `f i : O(GLₙ/R) ⟶ K i`, and the
-closed subgroup scheme of `GLₙ` they generate. Two closed conditions on `GLₙ` are cut out by an
-explicit Hopf ideal: preserving a bilinear multiplication with constant structure matrices
-`C : Fin n → Matrix (Fin n) (Fin n) R`, and fixing a constant matrix `C` by the congruence
-`M C Mᵀ = C`.
+Fix a commutative ring $`R`, a family of coordinate morphisms
+$`f i : O(\operatorname{GL}_n/R) \longrightarrow K i`, and the closed subgroup scheme of
+$`\operatorname{GL}_n` they generate. Two closed conditions on $`\operatorname{GL}_n` are cut out by
+an explicit Hopf ideal: preserving a bilinear multiplication with constant structure matrices
+$`C : \operatorname{Fin}(n) \to \operatorname{Matrix}(\operatorname{Fin}(n), \operatorname{Fin}(n), R)`,
+and fixing a constant matrix $`C` by the congruence $`M C M^T = C`.
 
 Because the defining ideal of the generated subgroup scheme is the largest Hopf ideal killed by
-all the `f i`, each containment is tested on the generators alone: it suffices that the generic
-matrix of every `f i` satisfies the relation. On matrix-valued points the containment says that
-every point of the generated subgroup scheme satisfies the relation, over every `R`-algebra.
+all the $`f(i)`, each containment is tested on the generators alone: it suffices that the generic
+matrix of every $`f(i)` satisfies the relation. On matrix-valued points the containment says that
+every point of the generated subgroup scheme satisfies the relation, over every $`R`-algebra.
 Differentiating the multiplication containment makes every tangent matrix a derivation of the
-multiplication, with coefficients in any commutative `R`-algebra.
+multiplication, with coefficients in any commutative $`R`-algebra.
 
 Only the containments are proved. Nothing here asserts that the generated subgroup scheme
 exhausts the points of the ambient constant-multiplication or constant-form subgroup scheme, nor
-is any relation asserted between the congruence `M C Mᵀ = C` and the transposed congruence
-`Mᵀ C M = C`, which is a different closed condition.
+is any relation asserted between the congruence $`M C M^T = C` and the transposed congruence
+$`M^T C M = C`, which is a different closed condition.
 
 ## Main results
 
-In the namespace `TauCeti.GeneralLinear`:
+In the namespace TauCeti.GeneralLinear:
 
-* `constantMultiplicationDefiningHopfIdeal_le_commonKernelHopfIdeal` and
-  `preserves_of_mem_generatedPointsSubgroup`: the containment of Hopf ideals for a constant
-  multiplication and its consequence on matrix points.
-* `constantFormDefiningHopfIdeal_le_commonKernelHopfIdeal` and
-  `mul_mul_transpose_of_mem_generatedPointsSubgroup`: the same pair for a constant form.
-* `tangentMatrix_mul_of_constantMultiplicationDefiningHopfIdeal_le`: tangent matrices of the
-  generated subgroup scheme are derivations of the constant multiplication.
+* {forward (full := TauCeti.GeneralLinear.constantMultiplicationDefiningHopfIdeal_le_commonKernelHopfIdeal)}`constantMultiplicationDefiningHopfIdeal_le_commonKernelHopfIdeal`
+  and
+  {forward (full := TauCeti.GeneralLinear.preserves_of_mem_generatedPointsSubgroup)}`preserves_of_mem_generatedPointsSubgroup`:
+  the containment of Hopf ideals for a constant multiplication and its consequence on matrix points.
+* {forward (full := TauCeti.GeneralLinear.constantFormDefiningHopfIdeal_le_commonKernelHopfIdeal)}`constantFormDefiningHopfIdeal_le_commonKernelHopfIdeal`
+  and
+  {forward (full := TauCeti.GeneralLinear.mul_mul_transpose_of_mem_generatedPointsSubgroup)}`mul_mul_transpose_of_mem_generatedPointsSubgroup`:
+  the same pair for a constant form.
+* {forward (full := TauCeti.GeneralLinear.tangentMatrix_mul_of_constantMultiplicationDefiningHopfIdeal_le)}`tangentMatrix_mul_of_constantMultiplicationDefiningHopfIdeal_le`:
+  tangent matrices of the generated subgroup scheme are derivations of the constant multiplication.
 
 The multiplication tangent argument is factored from
-`TauCeti.G2ShortRoot.PrimeField.tangentMatrix_mul_crossOperatorPrime` in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`.
+{name (scope := "TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space")}`TauCeti.G2ShortRoot.PrimeField.tangentMatrix_mul_crossOperatorPrime`
+in {module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes* (1979), §15.1, for a subgroup scheme
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_ (1979), §15.1, for a subgroup scheme
   generated by a family of homomorphisms.
-* J. S. Milne, *Algebraic Groups* (2017), §2.3, for subgroups of `GLₙ` cut out by matrix
-  relations.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.3, for subgroups of $`\operatorname{GL}_n` cut out by
+  matrix relations.
 -/
 
 public section
@@ -72,9 +80,9 @@ section ConstantMultiplication
 
 variable (C : Fin n → Matrix (Fin n) (Fin n) R)
 
-/-- **The generators of a generated subgroup scheme cut out a multiplication they preserve.** If
+/-- *The generators of a generated subgroup scheme cut out a multiplication they preserve.* If
 the generic matrix of every generating coordinate morphism preserves the multiplication with
-structure matrices `C`, then the Hopf ideal cutting out the subgroup scheme preserving that
+structure matrices {lean}`C`, then the Hopf ideal cutting out the subgroup scheme preserving that
 multiplication is contained in the defining ideal of the generated subgroup scheme. -/
 theorem constantMultiplicationDefiningHopfIdeal_le_commonKernelHopfIdeal
     (hf : ∀ i, ConstantMultiplication.Preserves R n C
@@ -86,8 +94,8 @@ theorem constantMultiplicationDefiningHopfIdeal_le_commonKernelHopfIdeal
     ConstantMultiplication.definingHopfIdeal_toIdeal_le_ker_of_preserves_map_genericMatrix
       R n C _ (hf i)
 
-/-- **Every matrix point of a generated subgroup scheme preserves a multiplication preserved by
-the generic matrices of its generators.** -/
+/-- *Every matrix point of a generated subgroup scheme preserves a multiplication preserved by
+the generic matrices of its generators.* -/
 theorem preserves_of_mem_generatedPointsSubgroup
     (hf : ∀ i, ConstantMultiplication.Preserves R n C
       ((genericMatrix R n).map (f i).hom.toAlgHom))
@@ -141,9 +149,9 @@ section ConstantForm
 
 variable (C : Matrix (Fin n) (Fin n) R)
 
-/-- **The generators of a generated subgroup scheme cut out a form they fix.** If the generic
-matrix `X` of every generating coordinate morphism satisfies `X C Xᵀ = C`, then the Hopf ideal
-cutting out the subgroup scheme fixing `C` by congruence is contained in the defining ideal of
+/-- *The generators of a generated subgroup scheme cut out a form they fix.* If the generic
+matrix $`X` of every generating coordinate morphism satisfies $`X C X^T = C`, then the Hopf ideal
+cutting out the subgroup scheme fixing {lean}`C` by congruence is contained in the defining ideal of
 the generated subgroup scheme. -/
 theorem constantFormDefiningHopfIdeal_le_commonKernelHopfIdeal
     (hf : ∀ i, (genericMatrix R n).map (f i).hom.toAlgHom *
@@ -154,8 +162,8 @@ theorem constantFormDefiningHopfIdeal_le_commonKernelHopfIdeal
   rw [CommHopfAlgCat.le_commonKernelHopfIdeal_iff]
   exact fun i => (ConstantForm.definingHopfIdeal_toIdeal_le_ker_iff R n C _).2 (hf i)
 
-/-- **Every matrix point of a generated subgroup scheme fixes by congruence a form fixed by the
-generic matrices of its generators.** -/
+/-- *Every matrix point of a generated subgroup scheme fixes by congruence a form fixed by the
+generic matrices of its generators.* -/
 theorem mul_mul_transpose_of_mem_generatedPointsSubgroup
     (hf : ∀ i, (genericMatrix R n).map (f i).hom.toAlgHom *
           C.map (algebraMap R (K i)) *

@@ -8,43 +8,46 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Map
 public import TauCeti.AlgebraicGeometry.Sites.FppfAlgClosed
 import TauCeti.CategoryTheory.Sites.LocallyBijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational points of homogeneous quotients over an algebraically closed field
 
-Let `G` be an affine group over an algebraically closed field `k` and `N` a closed subgroup.
-The fppf homogeneous quotient `G/N` is the sheafification of the presheaf of left cosets
-`A ↦ G(A)/N(A)`, so in general its `A`-points are not cosets. Over `k` itself they are:
+Let $`G` be an affine group over an algebraically closed field $`k` and $`N` a closed subgroup.
+The fppf homogeneous quotient $`G/N` is the sheafification of the presheaf of left cosets
+$`A \mapsto G(A)/N(A)`, so in general its $`A`-points are not cosets. Over $`k` itself they are:
 sheafification never identifies distinct cosets
-(`CommHopfAlgCat.fppfHomogeneousQuotientProjection_app_eq_iff`), and every fppf covering of
-`Spec k` splits, so every section over `k` already comes from a coset. Thus
+({name}`CommHopfAlgCat.fppfHomogeneousQuotientProjection_app_eq_iff`), and every fppf covering of
+$`\operatorname{Spec} k` splits, so every section over $`k` already comes from a coset. Thus
 
-```text
+```
 (G/N)(k) = G(k)/N(k).
 ```
 
-No finiteness, reducedness, smoothness or normality is assumed of `G` or `N`. The comparison is
-compatible with the quotient projection from `G` and with the projections `G/P ⟶ G/Q` induced by
-inclusions `P ⊆ Q` of closed subgroups. It also intertwines the actual sheaf translation
-by `k`-points with the usual left action on cosets; this is not an internal action morphism
-of sheaves.
+No finiteness, reducedness, smoothness or normality is assumed of $`G` or $`N`. The comparison is
+compatible with the quotient projection from $`G` and with the projections
+$`G/P \longrightarrow G/Q` induced by inclusions $`P \subseteq Q` of closed subgroups. It also
+intertwines the actual sheaf translation by $`k`-points with the usual left action on cosets; this
+is not an internal action morphism of sheaves.
 
-In particular every `k`-point of `G/N` lifts to a `k`-point of `G`.
+In particular every $`k`-point of $`G/N` lifts to a $`k`-point of $`G`.
 
 ## Main declarations
 
-* `CommHopfAlgCat.fppfHomogeneousQuotientRationalPointsEquiv`: the bijection
-  `G(k)/N(k) ≃ (G/N)(k)`.
-* `CommHopfAlgCat.fppfHomogeneousQuotientProjection_app_surjective`: rational points of `G/N`
-  lift to rational points of `G`.
-* `CommHopfAlgCat.fppfHomogeneousQuotientMap_app_rationalPointsEquiv`: the comparison commutes
-  with the projections induced by inclusions of closed subgroups.
-* `CommHopfAlgCat.fppfHomogeneousQuotientTranslation_hom_app_rationalPointsEquiv`: the comparison
-  intertwines left translation with the usual left action on cosets.
+* {forward}`CommHopfAlgCat.fppfHomogeneousQuotientRationalPointsEquiv`: the bijection
+  $`G(k)/N(k) \simeq (G/N)(k)`.
+* {forward}`CommHopfAlgCat.fppfHomogeneousQuotientProjection_app_surjective`: rational points of
+  $`G/N` lift to rational points of $`G`.
+* {forward}`CommHopfAlgCat.fppfHomogeneousQuotientMap_app_rationalPointsEquiv`: the comparison
+  commutes with the projections induced by inclusions of closed subgroups.
+* {forward}`CommHopfAlgCat.fppfHomogeneousQuotientTranslation_hom_app_rationalPointsEquiv`: the
+  comparison intertwines left translation with the usual left action on cosets.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 5, quotient sheaves of affine groups and
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 5, quotient sheaves of affine groups and
   their rational points.
 -/
 
@@ -63,16 +66,16 @@ noncomputable section
 variable {k : Type u} [Field k] [IsAlgClosed k] (H : _root_.CommHopfAlgCat.{u} k)
 variable (I : HopfIdeal k H)
 
-/-- **Rational points of `G/N` lift to `G`.** Over an algebraically closed field, every
-`k`-point of the fppf homogeneous quotient is the image of a `k`-point of the group. -/
+/-- *Rational points of $`G/N` lift to $`G`.* Over an algebraically closed field, every
+{lean}`k`-point of the fppf homogeneous quotient is the image of a {lean}`k`-point of the group. -/
 theorem fppfHomogeneousQuotientProjection_app_surjective :
     Function.Surjective
       ((fppfHomogeneousQuotientProjection H I).app (op (op (CommAlgCat.of k k)))) :=
   Presheaf.surjective_app_of_isLocallySurjective _ _
     (CommAlgCat.eq_top_of_mem_fppfTopology_of_isAlgClosed k)
 
-/-- **Rational points of a homogeneous quotient.** Over an algebraically closed field `k`, the
-`k`-points of the fppf homogeneous quotient `G/N` are the left cosets `G(k)/N(k)`. -/
+/-- *Rational points of a homogeneous quotient.* Over an algebraically closed field {lean}`k`, the
+{lean}`k`-points of the fppf homogeneous quotient $`G/N` are the left cosets $`G(k)/N(k)`. -/
 def fppfHomogeneousQuotientRationalPointsEquiv :
     HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k) ⧸
         quotientPointsSubgroup H I (CommAlgCat.of k k) ≃
@@ -90,8 +93,8 @@ def fppfHomogeneousQuotientRationalPointsEquiv :
       obtain ⟨⟨g⟩, rfl⟩ := fppfHomogeneousQuotientProjection_app_surjective H I x
       exact ⟨QuotientGroup.mk g, rfl⟩⟩
 
-/-- The identification of rational points sends the coset of `g` to the image of `g` under
-the quotient projection `G ⟶ G/N`. -/
+/-- The identification of rational points sends the coset of {lean}`g` to the image of {lean}`g`
+under the quotient projection $`G \longrightarrow G/N`. -/
 @[simp]
 theorem fppfHomogeneousQuotientRationalPointsEquiv_mk
     (g : HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k)) :
@@ -99,8 +102,8 @@ theorem fppfHomogeneousQuotientRationalPointsEquiv_mk
       (fppfHomogeneousQuotientProjection H I).app (op (op (CommAlgCat.of k k))) (ULift.up g) :=
   (rfl)
 
-/-- The inverse identification sends the image of `g` under the quotient projection to the
-coset of `g`. -/
+/-- The inverse identification sends the image of {lean}`g` under the quotient projection to the
+coset of {lean}`g`. -/
 theorem fppfHomogeneousQuotientRationalPointsEquiv_symm_projection_app
     (g : HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k)) :
     (fppfHomogeneousQuotientRationalPointsEquiv H I).symm
@@ -109,9 +112,9 @@ theorem fppfHomogeneousQuotientRationalPointsEquiv_symm_projection_app
       QuotientGroup.mk g := by
   rw [Equiv.symm_apply_eq, fppfHomogeneousQuotientRationalPointsEquiv_mk]
 
-/-- **Compatibility with subgroup projections.** For closed subgroups `P ⊆ Q`, defined by
-`I` and `J` with `J ≤ I`, the projection `G/P ⟶ G/Q` on `k`-points is the map of coset spaces
-`G(k)/P(k) → G(k)/Q(k)`. -/
+/-- *Compatibility with subgroup projections.* For closed subgroups $`P \subseteq Q`, defined by
+{lean}`I` and {lean}`J` with $`J \le I`, the projection $`G/P \longrightarrow G/Q` on
+{lean}`k`-points is the map of coset spaces $`G(k)/P(k) \to G(k)/Q(k)`. -/
 theorem fppfHomogeneousQuotientMap_app_rationalPointsEquiv {J : HopfIdeal k H} (hJI : J ≤ I)
     (q : HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k) ⧸
       quotientPointsSubgroup H I (CommAlgCat.of k k)) :

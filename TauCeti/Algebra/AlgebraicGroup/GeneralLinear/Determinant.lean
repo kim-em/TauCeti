@@ -11,56 +11,61 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.Bialgebra.GroupLike.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant morphism of the general linear group
 
-For a commutative ring `R`, this file constructs the determinant coordinate morphism
+For a commutative ring $`R`, this file constructs the determinant coordinate morphism
 
-`R[Multiplicative ℤ] ⟶ R[Xᵢⱼ][det(X)⁻¹]`.
+$`R[\operatorname{Multiplicative}\ \mathbb{Z}] \longrightarrow R[X_{ij}][\det(X)^{-1}]`.
 
-The determinant of the localized generic matrix is group-like in the bundled coordinate Hopf
-algebra of `GLₙ`. The free-group property of `Multiplicative ℤ` therefore sends an integer to
-the corresponding integral power of this group-like element. Extending that homomorphism to the
-group algebra and evaluating group-like elements gives the coordinate morphism. Its direction is
-opposite to the represented group morphism `det : GLₙ ⟶ 𝔾ₘ`.
+The determinant of the localized generic matrix is group-like in the bundled coordinate Hopf algebra
+of $`\operatorname{GL}_n`. The free-group property of {lean}`Multiplicative ℤ` therefore sends an
+integer to the corresponding integral power of this group-like element. Extending that homomorphism
+to the group algebra and evaluating group-like elements gives the coordinate morphism. Its direction
+is opposite to the represented group morphism
+$`\det : \operatorname{GL}_n \longrightarrow \mathbb{G}_m`.
 
-The antipode of a generic entry is the inverse determinant `S(det)` times an entry of the
-adjugate, so the generic entries and `S(det)` generate the coordinate algebra. A property of its
+The antipode of a generic entry is the inverse determinant $`S(\det)` times an entry of the
+adjugate, so the generic entries and $`S(\det)` generate the coordinate algebra. A property of its
 elements which passes to generated subalgebras and to inverses of units is therefore checked on
 the generic entries.
 
-On algebra-valued convolution points, precomposition with this coordinate morphism agrees with
-the ordinary unit-valued determinant of an invertible matrix. This comparison is compatible with
-both the group-algebra presentation `D(Multiplicative ℤ)` and Tau Ceti's Laurent-polynomial
-multiplicative-group points API. The construction includes rank zero and the zero ring.
-In positive rank, Mathlib's
-`Matrix.GeneralLinearGroup.det_surjective` gives surjectivity on points, an algebra retraction
-of the coordinate morphism, and hence injectivity of that morphism.
+On algebra-valued convolution points, precomposition with this coordinate morphism agrees with the
+ordinary unit-valued determinant of an invertible matrix. This comparison is compatible with both
+the group-algebra presentation $`D(\operatorname{Multiplicative}(\mathbb{Z}))` and Tau Ceti's
+Laurent-polynomial multiplicative-group points API. The construction includes rank zero and the zero
+ring. In positive rank, Mathlib's {name}`Matrix.GeneralLinearGroup.det_surjective` gives
+surjectivity on points, an algebra retraction of the coordinate morphism, and hence injectivity of
+that morphism.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.determinantGroupLike`: the localized generic determinant as a
+* {forward}`TauCeti.GeneralLinear.determinantGroupLike`: the localized generic determinant as a
   group-like element.
-* `TauCeti.GeneralLinear.det_genericMatrix`: the determinant of the generic matrix is that
+* {forward}`TauCeti.GeneralLinear.det_genericMatrix`: the determinant of the generic matrix is that
   group-like element.
-* `TauCeti.GeneralLinear.val_mapGroupLike_determinantGroupLike`: the restriction of the
+* {forward}`TauCeti.GeneralLinear.val_mapGroupLike_determinantGroupLike`: the restriction of the
   determinant character along a bialgebra map is the determinant of the image of the generic
   matrix.
-* `TauCeti.GeneralLinear.ringInverse_det_genericMatrix`: the inverse of the generic determinant
-  is the antipode of the determinant.
-* `TauCeti.GeneralLinear.antipode_genericMatrix`: the antipode of a generic entry is the inverse
-  determinant times an adjugate entry.
-* `TauCeti.GeneralLinear.adjoin_genericMatrix_union_antipode_determinant`: the generic entries
-  and the inverse determinant generate the coordinate algebra.
-* `TauCeti.GeneralLinear.coordinateHopfAlgebra_induction`: the resulting induction principle,
-  checking a property on the generic entries.
-* `TauCeti.GeneralLinear.determinantCoordinateMap`: the coordinate Hopf-algebra morphism from
-  `D(Multiplicative ℤ)` to `GLₙ`.
-* `TauCeti.GeneralLinear.determinantCoordinateMap_single`: its value on every group-algebra
+* {forward}`TauCeti.GeneralLinear.ringInverse_det_genericMatrix`: the inverse of the generic
+  determinant is the antipode of the determinant.
+* {forward}`TauCeti.GeneralLinear.antipode_genericMatrix`: the antipode of a generic entry is the
+  inverse determinant times an adjugate entry.
+* {forward}`TauCeti.GeneralLinear.adjoin_genericMatrix_union_antipode_determinant`: the generic
+  entries and the inverse determinant generate the coordinate algebra.
+* {forward}`TauCeti.GeneralLinear.coordinateHopfAlgebra_induction`: the resulting induction
+  principle, checking a property on the generic entries.
+* {forward}`TauCeti.GeneralLinear.determinantCoordinateMap`: the coordinate Hopf-algebra morphism
+  from $`D(\operatorname{Multiplicative}(\mathbb{Z}))` to $`\operatorname{GL}_n`.
+* {forward}`TauCeti.GeneralLinear.determinantCoordinateMap_single`: its value on every group-algebra
   basis element.
-* `TauCeti.GeneralLinear.determinantPoints`: the induced homomorphism on convolution points.
-* `TauCeti.GeneralLinear.pointsMulEquiv_determinantPoints`: under the standard point
+* {forward}`TauCeti.GeneralLinear.determinantPoints`: the induced homomorphism on convolution
+  points.
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_determinantPoints`: under the standard point
   equivalences, the induced homomorphism is matrix determinant.
 -/
 
@@ -77,7 +82,7 @@ universe u w
 variable (R : Type u) [CommRing R] (n : ℕ)
 
 /-- The determinant of the localized generic matrix, transported to the bundled coordinate
-Hopf algebra of `GLₙ`, as a group-like element. -/
+Hopf algebra of $`\operatorname{GL}_n`, as a group-like element. -/
 noncomputable def determinantGroupLike :
     _root_.GroupLike R (coordinateHopfAlgebra R n) where
   val := coordinateHopfAlgebraAlgEquiv R n
@@ -90,7 +95,7 @@ noncomputable def determinantGroupLike :
         comul_det_localizedGenericMatrix]
       simp
 
-/-- The value of `determinantGroupLike` is the transported localized generic determinant. -/
+/-- The value of {name}`determinantGroupLike` is the transported localized generic determinant. -/
 @[simp]
 theorem determinantGroupLike_val :
     (determinantGroupLike R n : coordinateHopfAlgebra R n) =
@@ -98,7 +103,8 @@ theorem determinantGroupLike_val :
         (Matrix.det (localizedGenericMatrix R n)) :=
   by rw [determinantGroupLike]
 
-/-- The determinant of the generic matrix of `GLₙ` is the determinant group-like element. -/
+/-- The determinant of the generic matrix of $`\operatorname{GL}_n` is the determinant group-like
+element. -/
 theorem det_genericMatrix :
     (genericMatrix R n).det = (determinantGroupLike R n : coordinateHopfAlgebra R n) := by
   have hmap : genericMatrix R n =
@@ -107,24 +113,25 @@ theorem det_genericMatrix :
     simp [localizedGenericMatrix_apply]
   rw [hmap, ← AlgEquiv.map_det, determinantGroupLike_val]
 
-/-- The restriction of the determinant character along a bialgebra map `f` out of the coordinate
-algebra of `GLₙ` is the determinant of the image of the generic matrix under `f`. -/
+/-- The restriction of the determinant character along a bialgebra map {lean}`f` out of the
+coordinate algebra of $`\operatorname{GL}_n` is the determinant of the image of the generic matrix
+under {lean}`f`. -/
 theorem val_mapGroupLike_determinantGroupLike {D : Type*} [CommRing D] [Bialgebra R D]
     (f : coordinateHopfAlgebra R n →ₐc[R] D) :
     (f.mapGroupLike (determinantGroupLike R n) : D) = ((genericMatrix R n).map f).det := by
   rw [BialgHom.val_mapGroupLike, ← det_genericMatrix, ← BialgHom.coe_toAlgHom, AlgHom.map_det,
     AlgHom.mapMatrix_apply]
 
-/-- The inverse of the generic determinant of `GLₙ` is the antipode `S(det)` of the determinant
-group-like element. -/
+/-- The inverse of the generic determinant of $`\operatorname{GL}_n` is the antipode $`S(\det)` of
+the determinant group-like element. -/
 theorem ringInverse_det_genericMatrix :
     Ring.inverse (genericMatrix R n).det =
       HopfAlgebra.antipode R (determinantGroupLike R n : coordinateHopfAlgebra R n) := by
   rw [det_genericMatrix]
   exact Ring.inverse_unit (GroupLike.toUnits R (determinantGroupLike R n))
 
-/-- The antipode of a generic entry of `GLₙ`, an entry of the inverse generic matrix, is the
-inverse determinant `S(det)` times the corresponding entry of the adjugate. -/
+/-- The antipode of a generic entry of $`\operatorname{GL}_n`, an entry of the inverse generic
+matrix, is the inverse determinant $`S(\det)` times the corresponding entry of the adjugate. -/
 theorem antipode_genericMatrix (i j : Fin n) :
     HopfAlgebra.antipode R (genericMatrix R n i j) =
       HopfAlgebra.antipode R (determinantGroupLike R n : coordinateHopfAlgebra R n) *
@@ -132,7 +139,8 @@ theorem antipode_genericMatrix (i j : Fin n) :
   rw [genericMatrix_apply, coordinateHopfAlgebra_antipode_X, ← genericMatrix_inv_apply,
     Matrix.inv_def, ringInverse_det_genericMatrix, Matrix.smul_apply, smul_eq_mul]
 
-/-- The generic entries and the inverse determinant generate the coordinate algebra of `GLₙ`. -/
+/-- The generic entries and the inverse determinant generate the coordinate algebra of
+$`\operatorname{GL}_n`. -/
 theorem adjoin_genericMatrix_union_antipode_determinant :
     Algebra.adjoin R (Set.range (fun ij : Fin n × Fin n => genericMatrix R n ij.1 ij.2) ∪
         {HopfAlgebra.antipode R (determinantGroupLike R n : coordinateHopfAlgebra R n)}) = ⊤ := by
@@ -153,10 +161,10 @@ theorem adjoin_genericMatrix_union_antipode_determinant :
   · rw [antipode_genericMatrix]
     exact mul_mem (Algebra.subset_adjoin (Or.inr rfl)) (hadj i j)
 
-/-- **Properties of the coordinate algebra of `GLₙ` are checked on the entries.** A property of
-the elements of the coordinate Hopf algebra which holds on the generic entries, passes from a set
-to the subalgebra it generates, and passes from a unit to its inverse, holds everywhere: the
-generic entries and the inverse determinant generate the coordinate algebra. -/
+/-- *Properties of the coordinate algebra of $`\operatorname{GL}_n` are checked on the entries.* A
+property of the elements of the coordinate Hopf algebra which holds on the generic entries, passes
+from a set to the subalgebra it generates, and passes from a unit to its inverse, holds everywhere:
+the generic entries and the inverse determinant generate the coordinate algebra. -/
 @[elab_as_elim]
 theorem coordinateHopfAlgebra_induction {motive : coordinateHopfAlgebra R n → Prop}
     (hadjoin : ∀ s : Set (coordinateHopfAlgebra R n), (∀ a ∈ s, motive a) →
@@ -183,9 +191,10 @@ theorem coordinateHopfAlgebra_induction {motive : coordinateHopfAlgebra R n → 
     exact Algebra.mem_top
 
 /-- The determinant coordinate morphism
-`O(𝔾ₘ) = R[Multiplicative ℤ] ⟶ O(GLₙ)`, packaged between the underlying commutative
-Hopf algebras of the existing finite-type coordinate objects. Relative spectrum reverses this
-arrow to the represented morphism `det : GLₙ ⟶ 𝔾ₘ`. -/
+$`O(\mathbb{G}_m) = R[\operatorname{Multiplicative}(\mathbb{Z})] \longrightarrow O(\operatorname{GL}_n)`,
+packaged between the underlying commutative Hopf algebras of the existing finite-type coordinate
+objects. Relative spectrum reverses this arrow to the represented morphism
+$`\det : \operatorname{GL}_n \longrightarrow \mathbb{G}_m`. -/
 noncomputable def determinantCoordinateMap :
     _root_.CommHopfAlgCat.of R (MonoidAlgebra R (Multiplicative ℤ)) ⟶
       coordinateHopfAlgebra R n :=
@@ -195,8 +204,8 @@ noncomputable def determinantCoordinateMap :
       (zpowersHom (_root_.GroupLike R (coordinateHopfAlgebra R n))
         (determinantGroupLike R n))))
 
-/-- The determinant coordinate morphism sends the basis element indexed by `m` to the scalar
-multiple of the `m`-th integral power of the group-like generic determinant. -/
+/-- The determinant coordinate morphism sends the basis element indexed by {lean}`m` to the scalar
+multiple of the {lean}`m`-th integral power of the group-like generic determinant. -/
 theorem determinantCoordinateMap_single (m : ℤ) (r : R) :
     (determinantCoordinateMap R n).hom
         (MonoidAlgebra.single (Multiplicative.ofAdd m) r) =
@@ -221,8 +230,9 @@ section Points
 
 variable {A : Type w} [CommSemiring A] [Algebra R A]
 
-/-- Precomposition with the determinant coordinate morphism, as a homomorphism from `GLₙ`
-convolution points to points of the group-algebra presentation of `𝔾ₘ`. -/
+/-- Precomposition with the determinant coordinate morphism, as a homomorphism from
+$`\operatorname{GL}_n` convolution points to points of the group-algebra presentation of
+$`\mathbb{G}_m`. -/
 noncomputable def determinantPoints :
     WithConv (coordinateHopfAlgebra R n →ₐ[R] A) →*
       WithConv (MonoidAlgebra R (Multiplicative ℤ) →ₐ[R] A) :=

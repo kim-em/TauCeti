@@ -8,42 +8,49 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Basic
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial and Laurent-valued points of a bialgebra
 
-For an `R`-bialgebra `H`, write `M(A) = WithConv (H →ₐ[R] A)` for its convolution-points
-monoid over a commutative `R`-algebra `A`. If `H` is commutative, this is the functor of points
-of the affine monoid scheme `M = Spec H`.
+For an $`R`-bialgebra $`H`, write $`M(A)` = {name}`WithConv` of the type of $`R`-algebra
+homomorphisms from $`H` to $`A` for its convolution-points monoid over a commutative $`R`-algebra
+$`A`. If $`H` is commutative, this is the functor of points of the affine monoid scheme
+$`M = \operatorname{Spec} H`.
 
 The structure maps of the affine line and the punctured affine line induce constant-point
-inclusions, the injective map `M(A[X]) → M(A[T;T⁻¹])`, and evaluation at the origin. These maps
-are natural in `A`. A bialgebra morphism `l : H →ₐc[R] R[T;T⁻¹]` also induces the map
-`Aˣ → M(A)` on multiplicative-group points and its generic value `l(T)`.
+inclusions, the injective map $`M(A[X]) \to M(A[T;T^{-1}])`, and evaluation at the origin. These
+maps are natural in $`A`. A bialgebra morphism $`l` from $`H` to $`R[T;T^{-1}]` over $`R` also
+induces the map $`A^x \to M(A)` on multiplicative-group points and its generic value $`l(T)`.
 
-These constructions use no antipode. For a commutative Hopf algebra `H`, `M` is an affine
-group scheme and `l` is a cocharacter. The polynomial and Laurent point maps then provide the
+These constructions use no antipode. For a commutative Hopf algebra $`H`, $`M` is an affine
+group scheme and $`l` is a cocharacter. The polynomial and Laurent point maps then provide the
 extension and evaluation operations used to define dynamic parabolic subgroups and their limits.
 
 ## Main declarations
 
-* `TauCeti.Cocharacter.constPoint` and `TauCeti.Cocharacter.constPolyPoint`: constant points.
-* `TauCeti.Cocharacter.ofPolyPoint`: inclusion of polynomial-valued points into Laurent-valued
-  points, with injectivity given by `TauCeti.Cocharacter.ofPolyPoint_injective`.
-* `TauCeti.Cocharacter.evalZeroPoint`: evaluation of polynomial-valued points at the origin.
-* `TauCeti.Cocharacter.pointsHom` and `TauCeti.Cocharacter.genericPoint`: the map from
-  multiplicative-group points and its generic value, which determines the cocharacter
-  (`TauCeti.Cocharacter.genericPoint_injective`).
-* `BialgHom.oppositeCocharacter`: the opposite cocharacter, with its point formulas
-  `TauCeti.Cocharacter.pointsHom_oppositeCocharacter` and
-  `TauCeti.Cocharacter.genericPoint_oppositeCocharacter`.
-* `BialgHom.powCocharacter`: the power `t ↦ λ(tⁿ)` of a cocharacter, with
-  `BialgHom.powCocharacter_one`, `BialgHom.powCocharacter_powCocharacter`,
-  `BialgHom.powCocharacter_neg_one` (the power `λ⁻¹` is the opposite cocharacter),
-  `BialgHom.powCocharacter_apply_eq_zero_iff` (nonzero powers have the same kernel) and the
-  point formula `BialgHom.pointsHom_powCocharacter`.
-* `TauCeti.Cocharacter.mapValue_ofPolyPoint` and `TauCeti.Cocharacter.mapValue_evalZeroPoint`:
-  naturality of inclusion and evaluation.
+* {forward}`TauCeti.Cocharacter.constPoint` and {forward}`TauCeti.Cocharacter.constPolyPoint`:
+  constant points.
+* {forward}`TauCeti.Cocharacter.ofPolyPoint`: inclusion of polynomial-valued points into
+  Laurent-valued points, with injectivity given by
+  {forward}`TauCeti.Cocharacter.ofPolyPoint_injective`.
+* {forward}`TauCeti.Cocharacter.evalZeroPoint`: evaluation of polynomial-valued points at the
+  origin.
+* {forward}`TauCeti.Cocharacter.pointsHom` and {forward}`TauCeti.Cocharacter.genericPoint`: the map
+  from multiplicative-group points and its generic value, which determines the cocharacter
+  ({forward}`TauCeti.Cocharacter.genericPoint_injective`).
+* {forward}`BialgHom.oppositeCocharacter`: the opposite cocharacter, with its point formulas
+  {forward}`TauCeti.Cocharacter.pointsHom_oppositeCocharacter` and
+  {forward}`TauCeti.Cocharacter.genericPoint_oppositeCocharacter`.
+* {forward}`BialgHom.powCocharacter`: the power $`t \mapsto \lambda(t^n)` of a cocharacter, with
+  {forward}`BialgHom.powCocharacter_one`, {forward}`BialgHom.powCocharacter_powCocharacter`,
+  {forward}`BialgHom.powCocharacter_neg_one` (the power $`\lambda^{-1}` is the opposite
+  cocharacter), {forward}`BialgHom.powCocharacter_apply_eq_zero_iff` (nonzero powers have the same
+  kernel) and the point formula {forward}`BialgHom.pointsHom_powCocharacter`.
+* {forward}`TauCeti.Cocharacter.mapValue_ofPolyPoint` and
+  {forward}`TauCeti.Cocharacter.mapValue_evalZeroPoint`: naturality of inclusion and evaluation.
 -/
 
 public section
@@ -54,12 +61,13 @@ namespace BialgHom
 
 variable {R H : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
 
-/-- The opposite cocharacter, obtained by precomposing the group morphism with `t ↦ t⁻¹`. -/
+/-- The opposite cocharacter, obtained by precomposing the group morphism with $`t \mapsto t^{-1}`.
+-/
 noncomputable def oppositeCocharacter (l : H →ₐc[R] LaurentPolynomial R) :
     H →ₐc[R] LaurentPolynomial R :=
   (AddMonoidAlgebra.domCongrBialgEquiv R R (AddEquiv.neg ℤ)).toBialgHom.comp l
 
-/-- The opposite cocharacter is precomposition with negation on `ℤ`. -/
+/-- The opposite cocharacter is precomposition with negation on $`\mathbb{Z}`. -/
 theorem oppositeCocharacter_eq_comp_domCongrBialgEquiv_neg
     (l : H →ₐc[R] LaurentPolynomial R) :
     l.oppositeCocharacter =
@@ -78,13 +86,13 @@ theorem oppositeCocharacter_oppositeCocharacter (l : H →ₐc[R] LaurentPolynom
   ext h : 1
   simpa only [oppositeCocharacter_apply] using LaurentPolynomial.involutive_invert (l h)
 
-/-- The `n`-th power `t ↦ λ(tⁿ)` of a cocharacter `λ`: its composite with the `n`-th power
-map of the multiplicative group. -/
+/-- The {lean}`n`-th power $`t \mapsto \lambda(t^n)` of a cocharacter $`\lambda`: its composite with
+the {lean}`n`-th power map of the multiplicative group. -/
 noncomputable def powCocharacter (l : H →ₐc[R] LaurentPolynomial R) (n : ℤ) :
     H →ₐc[R] LaurentPolynomial R :=
   (AddMonoidAlgebra.mapDomainBialgHom R (AddMonoidHom.mulRight n)).comp l
 
-/-- On coordinates the `n`-th power of a cocharacter substitutes `Tⁿ` for the Laurent
+/-- On coordinates the {lean}`n`-th power of a cocharacter substitutes $`T^n` for the Laurent
 variable. -/
 @[simp]
 theorem powCocharacter_apply (l : H →ₐc[R] LaurentPolynomial R) (n : ℤ) (h : H) :
@@ -96,7 +104,8 @@ theorem powCocharacter_one (l : H →ₐc[R] LaurentPolynomial R) : l.powCochara
   ext h k : 2
   simp
 
-/-- Powers of a cocharacter compose by multiplying the exponents: `(λᵐ)ⁿ = λ^{mn}`. -/
+/-- Powers of a cocharacter compose by multiplying the exponents: $`(\lambda^m)^n = \lambda^{mn}`.
+-/
 @[simp]
 theorem powCocharacter_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) (m n : ℤ) :
     (l.powCocharacter m).powCocharacter n = l.powCocharacter (m * n) := by
@@ -104,15 +113,15 @@ theorem powCocharacter_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) (m 
   simp only [powCocharacter_apply, AddMonoidAlgebra.coeff_mapDomain, ← Finsupp.mapDomain_comp,
     Function.comp_def, mul_assoc]
 
-/-- The power `λ⁻¹` of a cocharacter is its opposite cocharacter. -/
+/-- The power $`\lambda^{-1}` of a cocharacter is its opposite cocharacter. -/
 @[simp]
 theorem powCocharacter_neg_one (l : H →ₐc[R] LaurentPolynomial R) :
     l.powCocharacter (-1) = l.oppositeCocharacter := by
   ext h k : 2
   simpa using Finsupp.mapDomain_apply_of_injective neg_injective (l h).coeff (-k)
 
-/-- A nonzero power of a cocharacter has the same kernel as the cocharacter: substituting `Tⁿ`
-for the Laurent variable is injective for `n ≠ 0`. -/
+/-- A nonzero power of a cocharacter has the same kernel as the cocharacter: substituting $`T^n`
+for the Laurent variable is injective for $`n \ne 0`. -/
 theorem powCocharacter_apply_eq_zero_iff (l : H →ₐc[R] LaurentPolynomial R) {n : ℤ} (hn : n ≠ 0)
     (h : H) : l.powCocharacter n h = 0 ↔ l h = 0 := by
   rw [powCocharacter_apply]
@@ -133,40 +142,41 @@ variable [_root_.Bialgebra R H]
 /-! ### Points over the line and the punctured line -/
 
 variable (A) in
-/-- The constant-point inclusion `M(A) → M(A[T;T⁻¹])`, pullback of points along the structure
-map `A → A[T;T⁻¹]`. -/
+/-- The constant-point inclusion $`M(A) \to M(A[T;T^{-1}])`, pullback of points along the structure
+map $`A \to A[T;T^{-1}]`. -/
 noncomputable def constPoint :
     WithConv (H →ₐ[R] A) →* WithConv (H →ₐ[R] LaurentPolynomial A) :=
   AlgHom.mapValue (IsScalarTower.toAlgHom R A (LaurentPolynomial A))
 
 variable (A) in
-/-- The constant-point inclusion `M(A) → M(A[X])`, pullback of points along `A → A[X]`. -/
+/-- The constant-point inclusion $`M(A) \to M(A[X])`, pullback of points along $`A \to A[X]`. -/
 noncomputable def constPolyPoint :
     WithConv (H →ₐ[R] A) →* WithConv (H →ₐ[R] Polynomial A) :=
   AlgHom.mapValue (IsScalarTower.toAlgHom R A (Polynomial A))
 
 variable (A) in
-/-- The inclusion `M(A[X]) → M(A[T;T⁻¹])` of points over the affine line into points over the
-punctured affine line, pullback along `Polynomial.toLaurent`. -/
+/-- The inclusion $`M(A[X]) \to M(A[T;T^{-1}])` of points over the affine line into points over the
+punctured affine line, pullback along {name}`Polynomial.toLaurent`. -/
 noncomputable def ofPolyPoint :
     WithConv (H →ₐ[R] Polynomial A) →* WithConv (H →ₐ[R] LaurentPolynomial A) :=
   AlgHom.mapValue (Polynomial.toLaurentAlg.restrictScalars R)
 
 variable (A) in
-/-- Evaluation at the origin, `M(A[X]) → M(A)`. -/
+/-- Evaluation at the origin, $`M(A[X]) \to M(A)`. -/
 noncomputable def evalZeroPoint :
     WithConv (H →ₐ[R] Polynomial A) →* WithConv (H →ₐ[R] A) :=
   AlgHom.mapValue ((Polynomial.aeval (0 : A)).restrictScalars R)
 
 variable (A) in
-/-- The constant-point inclusion post-composes a point with the structure map `A → A[T;T⁻¹]`. -/
+/-- The constant-point inclusion post-composes a point with the structure map $`A \to A[T;T^{-1}]`.
+-/
 theorem constPoint_apply (g : WithConv (H →ₐ[R] A)) :
     constPoint A g = toConv ((IsScalarTower.toAlgHom R A (LaurentPolynomial A)).comp g.ofConv) := by
   rw [constPoint, AlgHom.mapValue_apply]
 
 variable (A) in
 /-- On a rational point, the constant-point inclusion agrees with pullback along the structure
-map `R → A[T;T⁻¹]`. -/
+map $`R \to A[T;T^{-1}]`. -/
 theorem constPoint_mapValue_ofId (g : WithConv (H →ₐ[R] R)) :
     constPoint A (AlgHom.mapValue (Algebra.ofId R A) g) =
       AlgHom.mapValue (Algebra.ofId R (LaurentPolynomial A)) g := by
@@ -174,14 +184,14 @@ theorem constPoint_mapValue_ofId (g : WithConv (H →ₐ[R] R)) :
     ← AlgHom.comp_assoc, Algebra.comp_ofId]
 
 variable (A) in
-/-- The constant-point inclusion post-composes a point with the structure map `A → A[X]`. -/
+/-- The constant-point inclusion post-composes a point with the structure map $`A \to A[X]`. -/
 theorem constPolyPoint_apply (g : WithConv (H →ₐ[R] A)) :
     constPolyPoint A g = toConv ((IsScalarTower.toAlgHom R A (Polynomial A)).comp g.ofConv) := by
   rw [constPolyPoint, AlgHom.mapValue_apply]
 
 variable (A) in
-/-- The constant-point inclusion `M(A) → M(A[X])` is the map of points induced by the structure
-map `A → A[X]`. -/
+/-- The constant-point inclusion $`M(A) \to M(A[X])` is the map of points induced by the structure
+map $`A \to A[X]`. -/
 theorem constPolyPoint_def :
     constPolyPoint (R := R) (H := H) A =
       AlgHom.mapValue (IsScalarTower.toAlgHom R A (Polynomial A)) :=
@@ -189,38 +199,38 @@ theorem constPolyPoint_def :
 
 variable (A) in
 /-- The inclusion of points over the affine line is the map of points induced by
-`Polynomial.toLaurent`. -/
+{name}`Polynomial.toLaurent`. -/
 theorem ofPolyPoint_def :
     ofPolyPoint (R := R) (H := H) A = AlgHom.mapValue (Polynomial.toLaurentAlg.restrictScalars R) :=
   (rfl)
 
 variable (A) in
-/-- The inclusion of points over the affine line post-composes with `Polynomial.toLaurent`. -/
+/-- The inclusion of points over the affine line post-composes with {name}`Polynomial.toLaurent`. -/
 theorem ofPolyPoint_apply (F : WithConv (H →ₐ[R] Polynomial A)) :
     ofPolyPoint A F = toConv ((Polynomial.toLaurentAlg.restrictScalars R).comp F.ofConv) := by
   rw [ofPolyPoint, AlgHom.mapValue_apply]
 
 variable (A) in
-/-- Evaluation at the origin is the map of points induced by `X ↦ 0`. -/
+/-- Evaluation at the origin is the map of points induced by $`X \mapsto 0`. -/
 theorem evalZeroPoint_def :
     evalZeroPoint (R := R) (H := H) A =
       AlgHom.mapValue ((Polynomial.aeval (0 : A)).restrictScalars R) :=
   (rfl)
 
 variable (A) in
-/-- Evaluation at the origin post-composes a point over `A[X]` with `X ↦ 0`. -/
+/-- Evaluation at the origin post-composes a point over $`A[X]` with $`X \mapsto 0`. -/
 theorem evalZeroPoint_apply (F : WithConv (H →ₐ[R] Polynomial A)) :
     evalZeroPoint A F = toConv (((Polynomial.aeval (0 : A)).restrictScalars R).comp F.ofConv) := by
   rw [evalZeroPoint, AlgHom.mapValue_apply]
 
 variable (A) in
-/-- A point over `A[X]` is determined by the point over `A[T;T⁻¹]` that it induces. -/
+/-- A point over $`A[X]` is determined by the point over $`A[T;T^{-1}]` that it induces. -/
 theorem ofPolyPoint_injective :
     Function.Injective (ofPolyPoint (R := R) (H := H) A) :=
   AlgHom.mapValue_injective Polynomial.toLaurent_injective
 
 variable (A) in
-/-- A constant point over `A[X]` induces the constant point over `A[T;T⁻¹]`. -/
+/-- A constant point over $`A[X]` induces the constant point over $`A[T;T^{-1}]`. -/
 @[simp]
 theorem ofPolyPoint_constPolyPoint (g : WithConv (H →ₐ[R] A)) :
     ofPolyPoint A (constPolyPoint A g) = constPoint A g := by
@@ -228,7 +238,7 @@ theorem ofPolyPoint_constPolyPoint (g : WithConv (H →ₐ[R] A)) :
   simp [ofPolyPoint_apply, constPolyPoint_apply, constPoint_apply]
 
 variable (A) in
-/-- A constant point over `A[X]` evaluates at the origin to the point it came from. -/
+/-- A constant point over $`A[X]` evaluates at the origin to the point it came from. -/
 @[simp]
 theorem evalZeroPoint_constPolyPoint (g : WithConv (H →ₐ[R] A)) :
     evalZeroPoint A (constPolyPoint A g) = g := by
@@ -238,16 +248,17 @@ theorem evalZeroPoint_constPolyPoint (g : WithConv (H →ₐ[R] A)) :
 /-! ### Multiplicative-group morphisms on points -/
 
 variable (A) in
-/-- The map `𝔾ₘ(A) = Aˣ → M(A)` induced by a multiplicative-group morphism into the
-convolution-points monoid, presented contravariantly as a bialgebra homomorphism
-`H →ₐc[R] R[T;T⁻¹]`. For commutative `H`, this is the map on points of the monoid-scheme
-morphism `𝔾ₘ → Spec H`. -/
+/-- The map $`\mathbb{G}_m(A) = A^x \to M(A)` induced by a multiplicative-group morphism into the
+convolution-points monoid, presented contravariantly as a bialgebra homomorphism from $`H` to
+$`R[T;T^{-1}]` over $`R`. For commutative {lean}`H`, this is the map on points of the monoid-scheme
+morphism $`\mathbb{G}_m \to \operatorname{Spec} H`. -/
 noncomputable def pointsHom (l : H →ₐc[R] LaurentPolynomial R) :
     Aˣ →* WithConv (H →ₐ[R] A) :=
   (BialgHom.mapDomain l).comp
     (MultiplicativeGroup.pointsMulEquiv (R := R) (A := A)).symm.toMonoidHom
 
-/-- A multiplicative-group morphism sends a unit to the `𝔾ₘ`-point precomposed with `l`. -/
+/-- A multiplicative-group morphism sends a unit to the $`\mathbb{G}_m`-point precomposed with
+{lean}`l`. -/
 theorem pointsHom_apply (l : H →ₐc[R] LaurentPolynomial R) (u : Aˣ) :
     pointsHom A l u = BialgHom.mapDomain l (toConv (laurentEval (R := R) u)) := by
   rw [pointsHom, MonoidHom.comp_apply]
@@ -261,7 +272,7 @@ theorem pointsHom_oppositeCocharacter (l : H →ₐc[R] LaurentPolynomial R) (u 
   ext h
   simp [pointsHom_apply, BialgHom.mapDomain_apply, laurentEval_invert]
 
-/-- The `n`-th power of a cocharacter evaluates at the `n`-th power of a unit. -/
+/-- The {lean}`n`-th power of a cocharacter evaluates at the {lean}`n`-th power of a unit. -/
 @[simp]
 theorem _root_.BialgHom.pointsHom_powCocharacter (l : H →ₐc[R] LaurentPolynomial R) (n : ℤ)
     (u : Aˣ) :
@@ -273,20 +284,20 @@ theorem _root_.BialgHom.pointsHom_powCocharacter (l : H →ₐc[R] LaurentPolyno
     AddMonoidHom.coe_mulRight]
 
 /-- Images of multiplicative-group points commute: they lie in the image of the commutative
-group `𝔾ₘ(A)`. -/
+group $`\mathbb{G}_m(A)`. -/
 theorem pointsHom_commute (l : H →ₐc[R] LaurentPolynomial R) (u v : Aˣ) :
     Commute (pointsHom A l u) (pointsHom A l v) :=
   (Commute.all u v).map (pointsHom A l)
 
 variable (A) in
-/-- The point `l(T)` with values in `A[T;T⁻¹]`, obtained by evaluating the multiplicative-group
-morphism `l` at the tautological unit `T`. For commutative `H`, it is a point of the affine
-monoid scheme `Spec H`. -/
+/-- The point $`l(T)` with values in $`A[T;T^{-1}]`, obtained by evaluating the multiplicative-group
+morphism {lean}`l` at the tautological unit $`T`. For commutative {lean}`H`, it is a point of the
+affine monoid scheme $`\operatorname{Spec} H`. -/
 noncomputable def genericPoint (l : H →ₐc[R] LaurentPolynomial R) :
     WithConv (H →ₐ[R] LaurentPolynomial A) :=
   pointsHom (LaurentPolynomial A) l (LaurentPolynomial.genericUnit A)
 
-/-- The generic point is the image of the generic unit `T`. -/
+/-- The generic point is the image of the generic unit $`T`. -/
 theorem genericPoint_eq_pointsHom (l : H →ₐc[R] LaurentPolynomial R) :
     genericPoint A l =
       pointsHom (LaurentPolynomial A) l (LaurentPolynomial.genericUnit A) := by
@@ -305,7 +316,7 @@ theorem genericPoint_ofConv (l : H →ₐc[R] LaurentPolynomial R) :
   rw [genericPoint_eq_pointsHom, pointsHom_apply, BialgHom.mapDomain_apply,
     ofConv_toConv, he]
 
-/-- A cocharacter is determined by its generic point `l(T)` with values in `R[T;T⁻¹]`. -/
+/-- A cocharacter is determined by its generic point $`l(T)` with values in $`R[T;T^{-1}]`. -/
 theorem genericPoint_injective :
     Function.Injective (genericPoint (R := R) (H := H) R) := by
   intro l l' hll'

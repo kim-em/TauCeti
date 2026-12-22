@@ -12,6 +12,8 @@ import Mathlib.CategoryTheory.Sites.CartesianClosed
 import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
 
+set_option doc.verso true
+
 /-!
 # The cokernel property of fppf quotient projections
 
@@ -24,8 +26,8 @@ It does not require the source to be of finite type or smooth.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §14.
-* J. S. Milne, *Algebraic Groups* (2017), §5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.
 -/
 
 public section

@@ -9,20 +9,26 @@ public import TauCeti.Algebra.AlgebraicGroup.CongruenceSubgroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence subgroups of the general linear group
 
-Under the identification `TauCeti.GeneralLinear.pointsMulEquiv` of the points of `GL_n` with
-invertible matrices, the congruence subgroup of level `I` is the classical principal congruence
-subgroup `{g ∈ GL_n(A) : g ≡ 1 mod I}`, the kernel of reduction of matrix entries modulo `I`.
+Under the identification {name}`TauCeti.GeneralLinear.pointsMulEquiv` of the points of
+$`\operatorname{GL}_n` with invertible matrices, the congruence subgroup of level $`I` is the
+classical principal congruence subgroup $`\{g \in \operatorname{GL}_n(A) : g \equiv 1 \bmod I\}`,
+the kernel of reduction of matrix entries modulo $`I`.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.map_congruenceSubgroup`: the image of the congruence subgroup of level
-  `I` is the kernel of `Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk I)`.
-* `TauCeti.GeneralLinear.mem_congruenceSubgroup_iff`: a point lies in the congruence subgroup of
-  level `I` exactly when its matrix is congruent to the identity matrix entrywise modulo `I`.
+* {forward}`TauCeti.GeneralLinear.map_congruenceSubgroup`: the image of the congruence subgroup of
+  level $`I` is the kernel of {name}`Matrix.GeneralLinearGroup.map` applied to
+  {name}`Ideal.Quotient.mk` $`I`.
+* {forward}`TauCeti.GeneralLinear.mem_congruenceSubgroup_iff`: a point lies in the congruence
+  subgroup of level $`I` exactly when its matrix is congruent to the identity matrix entrywise
+  modulo $`I`.
 -/
 
 public section
@@ -33,8 +39,9 @@ namespace GeneralLinear
 
 variable {R : Type*} [CommRing R] (n : ℕ) {A : Type*} [CommRing A] [Algebra R A]
 
-/-- Under `pointsMulEquiv`, the congruence subgroup of level `I` of `GL_n` is the kernel of the
-reduction map `GL_n(A) → GL_n(A ⧸ I)`. -/
+/-- Under {name}`pointsMulEquiv`, the congruence subgroup of level {lean}`I` of
+$`\operatorname{GL}_n` is the kernel of the reduction map
+$`\operatorname{GL}_n(A) \to \operatorname{GL}_n(A / I)`. -/
 theorem map_congruenceSubgroup (I : Ideal A) :
     (HopfAlgebra.congruenceSubgroup R (coordinateHopfAlgebra R n) I).map
         (pointsMulEquiv (R := R) (A := A) n).toMonoidHom =
@@ -45,8 +52,8 @@ theorem map_congruenceSubgroup (I : Ideal A) :
     pointsMulEquiv_mapValue, MulEquiv.apply_symm_apply, ← AlgHom.toRingHom_eq_coe,
     Ideal.Quotient.mkₐ_toRingHom]
 
-/-- A point of `GL_n` lies in the congruence subgroup of level `I` exactly when its matrix is
-congruent to the identity matrix entrywise modulo `I`. -/
+/-- A point of $`\operatorname{GL}_n` lies in the congruence subgroup of level {lean}`I` exactly
+when its matrix is congruent to the identity matrix entrywise modulo {lean}`I`. -/
 theorem mem_congruenceSubgroup_iff {I : Ideal A}
     {x : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)} :
     x ∈ HopfAlgebra.congruenceSubgroup R (coordinateHopfAlgebra R n) I ↔

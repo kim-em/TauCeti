@@ -9,55 +9,60 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Scheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal torus of the general linear group scheme
 
-The rank-`N` split torus has `A`-points `Fin N → Aˣ`, while the general linear group has
-`A`-points `GL (Fin N) A`.  The diagonal embedding
+The rank-$`N` split torus has $`A`-points $`\operatorname{Fin}(N) \to A^\times`, while the general
+linear group has $`A`-points $`\operatorname{GL}(\operatorname{Fin}(N), A)`. The diagonal embedding
 
-```text
+```
 (t₀, …, tₙ₋₁) ↦ diag(t₀, …, tₙ₋₁)
 ```
 
-is natural in the commutative `R`-algebra `A`.  This file uses full faithfulness of the functor of
+is natural in the commutative $`R`-algebra $`A`.  This file uses full faithfulness of the functor of
 points to recover its coordinate Hopf-algebra morphism, then applies relative spectrum to obtain
-the group-scheme morphism `TauCeti.GeneralLinear.diagonalTorus`.
+the group-scheme morphism {forward}`TauCeti.GeneralLinear.diagonalTorus`.
 
-The diagonal torus acts on the root subgroup for `εᵢ - εⱼ` with that character.  On
-algebra-valued points the pinning equation is
+The diagonal torus acts on the root subgroup for $`\varepsilon_i - \varepsilon_j` with that
+character. On algebra-valued points the pinning equation is
 
-```text
+```
 t xᵢⱼ(c) t⁻¹ = xᵢⱼ(tᵢ c tⱼ⁻¹).
 ```
 
-Thus the split maximal torus and the root subgroups of the worked `GLₙ` construction are linked
-by the same equation required of a pinned Chevalley--Demazure group scheme.
+Thus the split maximal torus and the root subgroups of the worked $`\operatorname{GL}_n`
+construction are linked by the same equation required of a pinned Chevalley--Demazure group scheme.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.diagonalTorusPoints`: the diagonal embedding on algebra-valued points.
-* `TauCeti.GeneralLinear.diagonalTorusCoordinateMap`: its coordinate Hopf-algebra morphism.
-* `TauCeti.GeneralLinear.diagonalTorusCoordinateMap_X`: its value on each generic matrix entry.
-* `TauCeti.GeneralLinear.diagonalTorusCoordinateMap_baseChange`: compatibility with scalar
+* {forward}`TauCeti.GeneralLinear.diagonalTorusPoints`: the diagonal embedding on algebra-valued
+  points.
+* {forward}`TauCeti.GeneralLinear.diagonalTorusCoordinateMap`: its coordinate Hopf-algebra morphism.
+* {forward}`TauCeti.GeneralLinear.diagonalTorusCoordinateMap_X`: its value on each generic matrix
+  entry.
+* {forward}`TauCeti.GeneralLinear.diagonalTorusCoordinateMap_baseChange`: compatibility with scalar
   extension and the canonical coordinate Hopf-algebra base-change isomorphisms.
-* `TauCeti.GeneralLinear.diagonalTorus`: the corresponding group-scheme morphism.
-* `TauCeti.GeneralLinear.diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv`: the root-character
-  conjugation equation.
-* `TauCeti.GeneralLinear.diagonalPoint`: the point of `GL_N` given by a diagonal matrix of units,
-  without the universe lift of the torus coordinates.
-* `TauCeti.GeneralLinear.diagonalTorusPoints_eq_diagonalPoint`: diagonal-torus points are the
-  diagonal points of their coordinates.
-* `TauCeti.GeneralLinear.schemePointsMulEquiv_diagonalTorus`: on scheme-valued points, composing
-  with the diagonal torus morphism is the diagonal matrix of the coordinates.
+* {forward}`TauCeti.GeneralLinear.diagonalTorus`: the corresponding group-scheme morphism.
+* {forward}`TauCeti.GeneralLinear.diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv`: the
+  root-character conjugation equation.
+* {forward}`TauCeti.GeneralLinear.diagonalPoint`: the point of $`\operatorname{GL}_N` given by a
+  diagonal matrix of units, without the universe lift of the torus coordinates.
+* {forward}`TauCeti.GeneralLinear.diagonalTorusPoints_eq_diagonalPoint`: diagonal-torus points are
+  the diagonal points of their coordinates.
+* {forward}`TauCeti.GeneralLinear.schemePointsMulEquiv_diagonalTorus`: on scheme-valued points,
+  composing with the diagonal torus morphism is the diagonal matrix of the coordinates.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
 * The points-map, natural-transformation, coordinate-morphism, and relative-spectrum
   constructions are adapted from the formal template in
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup`.
+  {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup`.
 -/
 
 public section
@@ -71,8 +76,8 @@ universe u w w'
 
 variable {R : Type u} [CommRing R] {N : ℕ}
 
-/-- Restrict a same-universe coordinate family on `ULift (Fin N)` to the canonical copy of
-`Fin N`.  The universe lift is required only by the current same-universe group-scheme API. -/
+/-- Restrict a same-universe coordinate family on {lean}`ULift (Fin N)` to the canonical copy of
+{lean}`Fin N`.  The universe lift is required only by the current same-universe group-scheme API. -/
 def diagonalTorusCoordinates {A : Type w} [Monoid A] :
     (ULift.{u} (Fin N) → Aˣ) →* (Fin N → Aˣ) where
   toFun t i := t (ULift.up i)
@@ -90,9 +95,9 @@ section Points
 
 variable {A : Type w} [CommRing A] [Algebra R A]
 
-/-- The diagonal-torus homomorphism on `A`-points.  Under the split-torus and general-linear
+/-- The diagonal-torus homomorphism on {lean}`A`-points.  Under the split-torus and general-linear
 points equivalences it is the diagonal embedding
-`Matrix.GeneralLinearGroup.diagonal : (Fin N → Aˣ) →* GL (Fin N) A`. -/
+{lean}`Matrix.GeneralLinearGroup.diagonal : (Fin N → Aˣ) →* GL (Fin N) A`. -/
 noncomputable def diagonalTorusPoints :
     WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin N) →₀ ℤ)) →ₐ[R] A) →*
       WithConv (coordinateHopfAlgebra R N →ₐ[R] A) :=
@@ -146,33 +151,35 @@ theorem mapValue_diagonalTorusPoints (phi : A →ₐ[R] B)
   exact congrArg Matrix.GeneralLinearGroup.diagonal
     (funext fun i ↦ (SplitTorus.pointsMulEquiv_mapValue phi f (ULift.up i)).symm)
 
-/-- The point of `GL_N` with values in `A` given by the invertible diagonal matrix with entries
-`t`. -/
+/-- The point of $`\operatorname{GL}_N` with values in {lean}`A` given by the invertible diagonal
+matrix with entries {lean}`t`. -/
 noncomputable def diagonalPoint (t : Fin N → Aˣ) :
     WithConv (coordinateHopfAlgebra R N →ₐ[R] A) :=
   (pointsMulEquiv N).symm (Matrix.GeneralLinearGroup.diagonal t)
 
-/-- `diagonalPoint t` is the point of the invertible diagonal matrix
-`Matrix.GeneralLinearGroup.diagonal t`. -/
+/-- {lean}`diagonalPoint (R := R) t` is the point of the invertible diagonal matrix
+{lean}`Matrix.GeneralLinearGroup.diagonal t`. -/
 theorem diagonalPoint_def (t : Fin N → Aˣ) :
     diagonalPoint (R := R) t = (pointsMulEquiv N).symm (Matrix.GeneralLinearGroup.diagonal t) :=
   (rfl)
 
-/-- Read as an invertible matrix through `pointsMulEquiv`, `diagonalPoint t` is
-`Matrix.GeneralLinearGroup.diagonal t`. -/
+/-- Read as an invertible matrix through {name}`pointsMulEquiv`, {lean}`diagonalPoint (R := R) t` is
+{lean}`Matrix.GeneralLinearGroup.diagonal t`. -/
 -- Not `@[simp]`: `pointsMulEquiv_apply` already simplifies the left-hand side, and
 -- `pointToGeneralLinear_diagonalPoint` is the `simp` form.
 theorem pointsMulEquiv_diagonalPoint (t : Fin N → Aˣ) :
     pointsMulEquiv N (diagonalPoint (R := R) t) = Matrix.GeneralLinearGroup.diagonal t :=
   MulEquiv.apply_symm_apply _ _
 
-/-- Read as an invertible matrix, `diagonalPoint t` is `Matrix.GeneralLinearGroup.diagonal t`. -/
+/-- Read as an invertible matrix, {lean}`diagonalPoint (R := R) t` is
+{lean}`Matrix.GeneralLinearGroup.diagonal t`.
+-/
 @[simp]
 theorem pointToGeneralLinear_diagonalPoint (t : Fin N → Aˣ) :
     pointToGeneralLinear N (diagonalPoint (R := R) t) = Matrix.GeneralLinearGroup.diagonal t := by
   rw [← pointsMulEquiv_apply, pointsMulEquiv_diagonalPoint]
 
-/-- The diagonal point of the constant family `1` is the identity point. -/
+/-- The diagonal point of the constant family $`1` is the identity point. -/
 @[simp]
 theorem diagonalPoint_one : diagonalPoint (R := R) (1 : Fin N → Aˣ) = 1 := by
   rw [diagonalPoint_def, map_one, map_one]
@@ -194,8 +201,8 @@ theorem diagonalPoint_injective :
     Function.Injective (diagonalPoint (R := R) (N := N) (A := A)) :=
   (pointsMulEquiv N).symm.injective.comp Matrix.GeneralLinearGroup.diagonal_injective
 
-/-- The diagonal-torus point of a split-torus point `f` is the diagonal point of the coordinates
-of `f`. -/
+/-- The diagonal-torus point of a split-torus point {lean}`f` is the diagonal point of the
+coordinates of {lean}`f`. -/
 theorem diagonalTorusPoints_eq_diagonalPoint
     (f : WithConv
       (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin N) →₀ ℤ)) →ₐ[R] A)) :
@@ -204,7 +211,9 @@ theorem diagonalTorusPoints_eq_diagonalPoint
   apply (pointsMulEquiv (R := R) (A := A) N).injective
   rw [pointsMulEquiv_diagonalTorusPoints, pointsMulEquiv_diagonalPoint]
 
-/-- The generic matrix evaluated at `diagonalPoint t` is the diagonal matrix with entries `t`. -/
+/-- The generic matrix evaluated at {lean}`diagonalPoint (R := R) t` is the diagonal matrix with
+entries {lean}`t`.
+-/
 @[simp]
 theorem map_genericMatrix_diagonalPoint (t : Fin N → Aˣ) :
     (genericMatrix R N).map (diagonalPoint (R := R) t).ofConv =
@@ -220,8 +229,8 @@ theorem mapValue_diagonalPoint (phi : A →ₐ[R] B) (t : Fin N → Aˣ) :
       diagonalPoint fun i ↦ Units.map (phi : A →+* B) (t i) := by
   rw [diagonalPoint_def, diagonalPoint_def, mapValue_pointsMulEquiv_symm_apply, map_diagGL]
 
-/-- Conjugation by a diagonal-torus point acts on the root subgroup for `εᵢ - εⱼ` by
-the corresponding character `t ↦ tᵢ tⱼ⁻¹`. -/
+/-- Conjugation by a diagonal-torus point acts on the root subgroup for
+$`\varepsilon_i - \varepsilon_j` by the corresponding character $`t \mapsto t_i t_j^{-1}`. -/
 theorem diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv {i j : Fin N} (hij : i ≠ j)
     (t : WithConv
       (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin N) →₀ ℤ)) →ₐ[R] A))
@@ -260,7 +269,7 @@ noncomputable def diagonalTorusPointsMap :
     exact (mapValue_diagonalTorusPoints phi.hom f).symm
 
 /-- The component of the natural diagonal-torus map at a value algebra is
-`diagonalTorusPoints`. -/
+{name}`diagonalTorusPoints`. -/
 @[simp]
 theorem diagonalTorusPointsMap_app (A : CommAlgCat.{w} R) :
     (diagonalTorusPointsMap (R := R) (N := N)).app A =
@@ -300,7 +309,7 @@ theorem mapPointsFunctor_diagonalTorusCoordinateMap :
   CommHopfAlgCat.mapPointsFunctor_homOfPointsMap _
 
 /-- On every value algebra, the map induced by the diagonal-torus coordinate morphism is
-`diagonalTorusPoints`. -/
+{name}`diagonalTorusPoints`. -/
 @[simp]
 theorem mapPointsFunctor_diagonalTorusCoordinateMap_app
     (A : CommAlgCat.{w} R)
@@ -365,7 +374,7 @@ theorem diagonalTorusCoordinateMap_X (i j : Fin N) :
   dsimp only [p, WithConv.toConv_ofConv, AlgHom.id_apply] at h
   exact h
 
-/-- **The diagonal-torus coordinate morphism commutes with base change.** After identifying the
+/-- *The diagonal-torus coordinate morphism commutes with base change.* After identifying the
 base changes of the general-linear and split-torus coordinate Hopf algebras with their direct
 constructions over the new base, scalar extension of the diagonal embedding is the diagonal
 embedding over the new base. -/
@@ -384,7 +393,8 @@ theorem diagonalTorusCoordinateMap_baseChange
     diagonalTorusCoordinateMap_X, diagonalTorusCoordinateMap_X]
   split_ifs <;> simp
 
-/-- The diagonal torus of `GLₙ`, as a morphism from the rank-`N` split torus group scheme. -/
+/-- The diagonal torus of $`\operatorname{GL}_n`, as a morphism from the rank-{lean}`N` split torus
+group scheme. -/
 noncomputable def diagonalTorus :
     SplitTorus.groupScheme R (ULift.{u} (Fin N)) ⟶ groupScheme R N :=
   eqToHom
@@ -475,7 +485,7 @@ private lemma groupSchemePointsMulEquiv_comp_diagonalTorus
         (diagonalTorusCoordinateMap (R := R) (N := N)).hom.toAlgHom.toRingHom) at hmapLeft
   rw [← Category.assoc, ← hmapLeft]
 
-/-- **The diagonal torus on scheme-valued points**: composing an `A`-point of the split torus
+/-- *The diagonal torus on scheme-valued points*: composing an {lean}`A`-point of the split torus
 with the diagonal torus morphism gives the diagonal invertible matrix whose diagonal entries are
 the coordinates of that point. -/
 @[simp]

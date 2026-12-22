@@ -22,6 +22,8 @@ import TauCeti.RingTheory.Spectrum.Prime.Topology
 import TauCeti.Topology.Constructible.Basic
 import TauCeti.Topology.Irreducible
 
+set_option doc.verso true
+
 /-!
 # The dynamic big cell
 
@@ -35,7 +37,7 @@ connectedness of the parabolic and, by the limit morphism onto the Levi, of the 
 
 ## References
 
-* B. Conrad, O. Gabber and G. Prasad, *Pseudo-reductive Groups*, Proposition 2.1.8.
+* B. Conrad, O. Gabber and G. Prasad, _Pseudo-reductive Groups_, Proposition 2.1.8.
 -/
 
 public section

@@ -9,43 +9,58 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.Product
 public import Mathlib.RingTheory.FiniteStability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of finite-type commutative Hopf algebras
 
-This file packages the scalar extension `K ⊗[k] H` of a finite-type commutative Hopf
-`k`-algebra as a finite-type commutative Hopf `K`-algebra. The generic bundled commutative
-Hopf-algebra base-change API is in `CommHopfAlgCatBaseChange`; this file restricts it to the
-finite-type full subcategory, using Mathlib's finite-type base-change instance.
+This file packages the scalar extension $`K \otimes_{k} H` of a finite-type commutative Hopf
+$`k`-algebra as a finite-type commutative Hopf $`K`-algebra. The generic bundled commutative
+Hopf-algebra base-change API is in the corresponding commutative Hopf-algebra base-change module;
+this file restricts it to the finite-type full subcategory, using Mathlib's finite-type base-change
+instance.
 
 It is the finite-type coordinate-Hopf-algebra wrapper for base change: geometric notions are studied
-after replacing the coordinate Hopf algebra `H` by `K ⊗[k] H`, and the functor of points of this
-base-changed object is identified with the original points evaluated on `K`-algebras.
+after replacing the coordinate Hopf algebra $`H` by $`K \otimes_{k} H`, and the functor of points of
+this base-changed object is identified with the original points evaluated on $`K`-algebras.
 
 ## Main declarations
 
-* `FiniteTypeCommHopfAlgCat.baseChange`: the bundled finite-type Hopf `K`-algebra
-  `K ⊗[k] H`.
-* `FiniteTypeCommHopfAlgCat.baseChangeMap`: scalar extension of a coordinate morphism.
-* `FiniteTypeCommHopfAlgCat.baseChangeFunctor`: functorial base change.
-* `FiniteTypeCommHopfAlgCat.baseChangeTensorProductIso`: the canonical comparison between the
-  base change of a tensor product and the tensor product of the base changes.
-* `FiniteTypeCommHopfAlgCat.baseChangeMap_includeLeft_injective` and
-  `FiniteTypeCommHopfAlgCat.baseChangeMap_includeRight_injective`: the base-changed coordinate
-  inclusions into a product are injective.
-* `FiniteTypeCommHopfAlgCat.baseChangeTowerIso`: base change along a tower `k → E → K` agrees
-  with base change along the composite; `baseChangeTowerIso_hom_apply` and
-  `baseChangeTowerIso_inv_apply` give its action on pure tensors.
-* `FiniteTypeCommHopfAlgCat.baseChangeIsoOfObjIso`: lift an isomorphism between specified
-  underlying base-changed objects to the finite-type full subcategory.
-* `FiniteTypeCommHopfAlgCat.baseChangePointsMulEquiv`: the inherited point equivalence
-  `(K ⊗[k] H →ₐ[K] A) ≃* (H →ₐ[k] A)`.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChange)}`FiniteTypeCommHopfAlgCat.baseChange`:
+  the bundled finite-type Hopf $`K`-algebra $`K \otimes_{k} H`.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChangeMap)}`FiniteTypeCommHopfAlgCat.baseChangeMap`:
+  scalar extension of a coordinate morphism.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChangeFunctor)}`FiniteTypeCommHopfAlgCat.baseChangeFunctor`:
+  functorial base change.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChangeTensorProductIso)}`FiniteTypeCommHopfAlgCat.baseChangeTensorProductIso`:
+  the canonical comparison between the base change of a tensor product and the tensor product of the
+  base changes.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChangeMap_includeLeft_injective)}`FiniteTypeCommHopfAlgCat.baseChangeMap_includeLeft_injective`
+  and
+  {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChangeMap_includeRight_injective)}`FiniteTypeCommHopfAlgCat.baseChangeMap_includeRight_injective`:
+  the base-changed coordinate inclusions into a product are injective.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChangeTowerIso)}`FiniteTypeCommHopfAlgCat.baseChangeTowerIso`:
+  base change along a tower $`k \to E \to K` agrees with base change along the composite;
+  {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChangeTowerIso_hom_apply)}`baseChangeTowerIso_hom_apply`
+  and
+  {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChangeTowerIso_inv_apply)}`baseChangeTowerIso_inv_apply`
+  give its action on pure tensors.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChangeIsoOfObjIso)}`FiniteTypeCommHopfAlgCat.baseChangeIsoOfObjIso`:
+  lift an isomorphism between specified underlying base-changed objects to the finite-type full
+  subcategory.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChangePointsMulEquiv)}`FiniteTypeCommHopfAlgCat.baseChangePointsMulEquiv`:
+  the inherited multiplicative equivalence of points
+  $`(K \otimes_k H \to_{K\text{-alg}} A) \simeq_{*} (H \to_{k\text{-alg}} A)`.
 
 ## References
 
-This builds on `CommHopfAlgCat.baseChange` and `CommHopfAlgCat.baseChangeFunctor`, whose
+This builds on {name (full := TauCeti.CommHopfAlgCat.baseChange)}`CommHopfAlgCat.baseChange` and
+{name (full := TauCeti.CommHopfAlgCat.baseChangeFunctor)}`CommHopfAlgCat.baseChangeFunctor`, whose
 point equivalence ultimately comes from Tau Ceti's unbundled
-`AlgHom.baseChangePointsMulEquiv`, plus Mathlib's `Algebra.FiniteType.baseChange`.
+{name (full := TauCeti.AlgHom.baseChangePointsMulEquiv)}`AlgHom.baseChangePointsMulEquiv`, plus
+Mathlib's {name}`Algebra.FiniteType.baseChange`.
 -/
 
 public section
@@ -60,10 +75,10 @@ namespace FiniteTypeCommHopfAlgCat
 
 variable {k : Type u} {K : Type w} [CommRing k] [CommRing K] [Algebra k K]
 
-/-- Base change of a finite-type commutative Hopf algebra along `k → K`.
+/-- Base change of a finite-type commutative Hopf algebra along $`k \to K`.
 
-The underlying coordinate Hopf algebra is `K ⊗[k] H`, with the tensor-product Hopf algebra
-structure over `K`. -/
+The underlying coordinate Hopf algebra is $`K \otimes_{k} H`, with the tensor-product Hopf algebra
+structure over {lean}`K`. -/
 noncomputable abbrev baseChange (H : FiniteTypeCommHopfAlgCat.{u, v} k) :
     FiniteTypeCommHopfAlgCat.{w, max w v} K :=
   ⟨CommHopfAlgCat.baseChange (K := K) H.obj,
@@ -74,7 +89,7 @@ noncomputable abbrev baseChangeMap {H L : FiniteTypeCommHopfAlgCat.{u, v} k}
     (φ : H ⟶ L) : baseChange (K := K) H ⟶ baseChange (K := K) L :=
   ObjectProperty.homMk (CommHopfAlgCat.baseChangeMap (K := K) φ.hom)
 
-/-- The underlying bialgebra hom of `baseChangeMap` is tensoring the morphism with
+/-- The underlying bialgebra hom of {name}`baseChangeMap` is tensoring the morphism with
 the identity on the new base. -/
 @[simp]
 lemma toBialgHom_baseChangeMap {H L : FiniteTypeCommHopfAlgCat.{u, v} k}
@@ -83,7 +98,7 @@ lemma toBialgHom_baseChangeMap {H L : FiniteTypeCommHopfAlgCat.{u, v} k}
       _root_.Bialgebra.TensorProduct.map (_root_.BialgHom.id K K) (toBialgHom φ) :=
   rfl
 
-/-- On pure tensors, `baseChangeMap` applies the original morphism to the second factor. -/
+/-- On pure tensors, {name}`baseChangeMap` applies the original morphism to the second factor. -/
 lemma baseChangeMap_apply_tmul {H L : FiniteTypeCommHopfAlgCat.{u, v} k}
     (φ : H ⟶ L) (s : K) (h : H) :
     toBialgHom (baseChangeMap (K := K) φ) (s ⊗ₜ[k] h) = s ⊗ₜ[k] toBialgHom φ h :=
@@ -103,21 +118,21 @@ noncomputable abbrev baseChangeFunctor :
     exact congrArg _root_.CommHopfAlgCat.Hom.hom
       ((CommHopfAlgCat.baseChangeFunctor (K := K)).map_comp φ.hom ψ.hom)
 
-/-- The object part of `baseChangeFunctor` is the bundled base-change object. -/
+/-- The object part of {name}`baseChangeFunctor` is the bundled base-change object. -/
 @[simp]
 lemma baseChangeFunctor_obj (H : FiniteTypeCommHopfAlgCat.{u, v} k) :
     (baseChangeFunctor (K := K)).obj H = baseChange (K := K) H :=
   (rfl)
 
-/-- The morphism part of `baseChangeFunctor` is scalar extension of coordinate morphisms. -/
+/-- The morphism part of {name}`baseChangeFunctor` is scalar extension of coordinate morphisms. -/
 @[simp]
 lemma baseChangeFunctor_map {H L : FiniteTypeCommHopfAlgCat.{u, v} k} (φ : H ⟶ L) :
     (baseChangeFunctor (K := K)).map φ = baseChangeMap (K := K) φ :=
   (rfl)
 
-/-- **Base change commutes with finite-type affine-group products.**
+/-- *Base change commutes with finite-type affine-group products.*
 
-This is `Bialgebra.TensorProduct.baseChangeTensorBialgEquiv` bundled as an isomorphism in the
+This is {name}`Bialgebra.TensorProduct.baseChangeTensorBialgEquiv` bundled as an isomorphism in the
 finite-type commutative Hopf-algebra category. -/
 noncomputable def baseChangeTensorProductIso
     (K : Type w) [CommRing K] [Algebra k K]
@@ -236,7 +251,7 @@ noncomputable def baseChangeIsoOfObjIso
   ObjectProperty.isoMk _ <|
     eqToIso (congrArg (CommHopfAlgCat.baseChange (K := K)) hH) ≪≫ e ≪≫ eqToIso hH'.symm
 
-/-- The underlying morphism of `baseChangeIsoOfObjIso` is the supplied isomorphism, conjugated
+/-- The underlying morphism of {name}`baseChangeIsoOfObjIso` is the supplied isomorphism, conjugated
 by the specified object equalities. -/
 @[simp]
 theorem baseChangeIsoOfObjIso_hom
@@ -254,23 +269,23 @@ section Tower
 
 variable (k K) {E : Type v} [CommRing E] [Algebra k E] [Algebra E K] [IsScalarTower k E K]
 
-/-- **Base change of finite-type commutative Hopf algebras composes in stages.** For a tower
-`k → E → K`, extending a finite-type coordinate Hopf algebra to `E` and then to `K` agrees with
-extending it to `K` in one step. This is `CommHopfAlgCat.baseChangeTowerIso` in the finite-type
-full subcategory. -/
+/-- *Base change of finite-type commutative Hopf algebras composes in stages.* For a tower
+$`k \to E \to K`, extending a finite-type coordinate Hopf algebra to {lean}`E` and then to {lean}`K`
+agrees with extending it to {lean}`K` in one step. This is {name}`CommHopfAlgCat.baseChangeTowerIso`
+in the finite-type full subcategory. -/
 noncomputable def baseChangeTowerIso (H : FiniteTypeCommHopfAlgCat.{u, v} k) :
     baseChange (K := K) (baseChange (K := E) H) ≅ baseChange (K := K) H :=
   ObjectProperty.isoMk _ (CommHopfAlgCat.baseChangeTowerIso k K H.obj)
 
 /-- The underlying morphism of the finite-type tower comparison is the bundled tower
-comparison `CommHopfAlgCat.baseChangeTowerIso`. -/
+comparison {name}`CommHopfAlgCat.baseChangeTowerIso`. -/
 theorem baseChangeTowerIso_hom_hom (H : FiniteTypeCommHopfAlgCat.{u, v} k) :
     (baseChangeTowerIso (E := E) k K H).hom.hom =
       (CommHopfAlgCat.baseChangeTowerIso (E := E) k K H.obj).hom := by
   simp only [baseChangeTowerIso, ObjectProperty.isoMk_hom, ObjectProperty.homMk_hom]
 
 /-- The underlying morphism of the inverse finite-type tower comparison is the inverse bundled
-tower comparison `CommHopfAlgCat.baseChangeTowerIso`. -/
+tower comparison {name}`CommHopfAlgCat.baseChangeTowerIso`. -/
 theorem baseChangeTowerIso_inv_hom (H : FiniteTypeCommHopfAlgCat.{u, v} k) :
     (baseChangeTowerIso (E := E) k K H).inv.hom =
       (CommHopfAlgCat.baseChangeTowerIso (E := E) k K H.obj).inv := by
@@ -296,14 +311,15 @@ end Tower
 variable (A : CommAlgCat.{x} K)
 
 /-- The points of the base-changed finite-type Hopf algebra are the original points evaluated
-on the same algebra, with scalars restricted from `K` to `k`. -/
+on the same algebra, with scalars restricted from {lean}`K` to {lean}`k`. -/
 noncomputable def baseChangePointsMulEquiv (H : FiniteTypeCommHopfAlgCat.{u, v} k) :
     HopfAlgebra.points (R := K) (H := baseChange (K := K) H) A ≃*
       HopfAlgebra.points (R := k) (H := H)
         (CommAlgCat.restrictScalarsObj (algebraMap k K) A) :=
   CommHopfAlgCat.baseChangePointsMulEquiv (K := K) A H.obj
 
-/-- Applying the base-change points equivalence restricts a `K`-point along `h ↦ 1 ⊗ h`. -/
+/-- Applying the base-change points equivalence restricts a {lean}`K`-point along
+$`h \mapsto 1 \otimes h`. -/
 @[simp]
 lemma baseChangePointsMulEquiv_apply_apply (H : FiniteTypeCommHopfAlgCat.{u, v} k)
     (f : HopfAlgebra.points (R := K) (H := baseChange (K := K) H) A) (h : H) :
@@ -311,7 +327,7 @@ lemma baseChangePointsMulEquiv_apply_apply (H : FiniteTypeCommHopfAlgCat.{u, v} 
   CommHopfAlgCat.baseChangePointsMulEquiv_apply_apply (K := K) A H.obj f h
 
 /-- The inverse base-change points equivalence sends a restricted point to
-`s ⊗ h ↦ s • f h`. -/
+$`s \otimes h \mapsto s \cdot f h`. -/
 @[simp]
 lemma baseChangePointsMulEquiv_symm_apply_tmul
     (H : FiniteTypeCommHopfAlgCat.{u, v} k)

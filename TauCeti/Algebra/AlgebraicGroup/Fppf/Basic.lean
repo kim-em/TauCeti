@@ -9,22 +9,26 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import TauCeti.Algebra.Category.CommAlgCat.Fppf
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine-group points on the affine fppf site
 
-For a commutative ring `R`, the category `(CommAlgCat R)ᵒᵖ` is the category of affine schemes
-over `Spec R`. The imported generic affine-site module equips it with the fppf topology induced by
-Mathlib's fppf topology on schemes over `Spec R`. Thus a presheaf on this site has the expected
-variance
+For a commutative ring $`R`, the category $`(\operatorname{CommAlgCat} R)^{\mathrm{op}}` is the
+category of affine schemes over $`\operatorname{Spec} R`. The imported generic affine-site module
+equips it with the fppf topology induced by Mathlib's fppf topology on schemes over
+$`\operatorname{Spec} R`. Thus a presheaf on this site has the expected variance
 
-```text
+```
 CommAlgCat R ⥤ Type.
 ```
 
-For a commutative Hopf algebra `H`, the imported Yoneda module registers the underlying type-valued
-presheaf of convolution points `A ↦ WithConv (H →ₐ[R] A)` as representable. Its representability
-and subcanonicity imply that affine-group points form an fppf sheaf.
+For a commutative Hopf algebra $`H`, the imported Yoneda module registers the underlying type-valued
+presheaf of convolution points $`A \mapsto` {name}`WithConv` of the type of $`R`-algebra
+homomorphisms from $`H` to $`A` as representable. Its representability and subcanonicity imply that
+affine-group points form an fppf sheaf.
 
 The points of a closed subgroup, cut out by a Hopf ideal, form an fppf sheaf as well. Hence
 membership of a point in a closed subgroup is fppf local: a point lies in the subgroup as soon as
@@ -35,15 +39,15 @@ assert that such a quotient sheaf is representable; representability requires se
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.pointsPresheaf_isSheaf`: affine-group points satisfy fppf descent.
-* `TauCeti.HopfAlgebra.pointsFppfSheaf`: affine-group points bundled as an fppf sheaf.
-* `CommHopfAlgCat.mem_quotientPointsSubgroup_of_mem_fppfTopology`: membership in a closed
+* {forward}`TauCeti.HopfAlgebra.pointsPresheaf_isSheaf`: affine-group points satisfy fppf descent.
+* {forward}`TauCeti.HopfAlgebra.pointsFppfSheaf`: affine-group points bundled as an fppf sheaf.
+* {forward}`CommHopfAlgCat.mem_quotientPointsSubgroup_of_mem_fppfTopology`: membership in a closed
   subgroup is fppf local.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 2 and 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 1 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 2 and 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 1 and 14.
 -/
 
 public section
@@ -59,7 +63,7 @@ namespace HopfAlgebra
 
 variable {R : Type u} [CommRing R]
 
-/-- **Affine-group points form an fppf sheaf.** The type-valued convolution-points presheaf is
+/-- *Affine-group points form an fppf sheaf.* The type-valued convolution-points presheaf is
 representable on the opposite site because the original covariant points functor is
 corepresentable. -/
 theorem pointsPresheaf_isSheaf (H : _root_.CommHopfAlgCat.{u} R) :
@@ -67,8 +71,8 @@ theorem pointsPresheaf_isSheaf (H : _root_.CommHopfAlgCat.{u} R) :
   exact (isSheaf_iff_isSheaf_of_type _ _).mpr <|
     GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable (pointsPresheaf H)
 
-/-- **The group-valued convolution-points presheaf is an fppf sheaf.** This is the group-valued
-form of `pointsPresheaf_isSheaf`; the forgetful functor from groups preserves limits and reflects
+/-- *The group-valued convolution-points presheaf is an fppf sheaf.* This is the group-valued form
+of {name}`pointsPresheaf_isSheaf`; the forgetful functor from groups preserves limits and reflects
 isomorphisms. -/
 theorem pointsGroupPresheaf_isSheaf (H : _root_.CommHopfAlgCat.{u} R) :
     Presheaf.IsSheaf (CommAlgCat.fppfTopology R) (pointsGroupPresheaf H) := by
@@ -81,7 +85,7 @@ noncomputable def pointsFppfSheaf (H : _root_.CommHopfAlgCat.{u} R) :
     Sheaf (CommAlgCat.fppfTopology R) GrpCat.{u} :=
   ⟨pointsGroupPresheaf H, pointsGroupPresheaf_isSheaf H⟩
 
-/-- The presheaf underlying `pointsFppfSheaf` is the convolution-points presheaf. -/
+/-- The presheaf underlying {name}`pointsFppfSheaf` is the convolution-points presheaf. -/
 @[simp]
 theorem pointsFppfSheaf_obj (H : _root_.CommHopfAlgCat.{u} R) :
     (pointsFppfSheaf H).obj = pointsGroupPresheaf H :=
@@ -99,9 +103,9 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- **Membership in a closed subgroup is fppf local.** If the restrictions of a point `g` of the
-affine group represented by `H` along every arrow of an fppf covering sieve lie in the closed
-subgroup cut out by `I`, then `g` itself lies in it. -/
+/-- *Membership in a closed subgroup is fppf local.* If the restrictions of a point {lean}`g` of the
+affine group represented by {lean}`H` along every arrow of an fppf covering sieve lie in the closed
+subgroup cut out by {lean}`I`, then {lean}`g` itself lies in it. -/
 theorem mem_quotientPointsSubgroup_of_mem_fppfTopology (H : _root_.CommHopfAlgCat.{u} R)
     (I : HopfIdeal R H) {X : (CommAlgCat.{u} R)ᵒᵖ} (S : Sieve X)
     (hS : S ∈ CommAlgCat.fppfTopology R X) (g : HopfAlgebra.points (R := R) (H := H) X.unop)

@@ -11,65 +11,78 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.KernelCentralizer
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Smooth
 import TauCeti.Order.CompactlyGenerated
 import TauCeti.Order.CompleteLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracted subgroups of the centralizer of a character kernel
 
-Let `T = D(X)` be a chosen split maximal torus of an affine group `G = Spec H` over a commutative
-ring `R`, with character lattice `X = ℤ^r` written additively. For a character `α ∈ X` and a
-cocharacter `ψ` of `T`, with image `λ` in `G`, this file defines the closed subgroup
+Let $`T = D(X)` be a chosen split maximal torus of an affine group $`G = \operatorname{Spec} H` over
+a commutative ring $`R`, with character lattice $`X = \mathbb{Z}^r` written additively. For a
+character $`\alpha \in X` and a cocharacter $`\psi` of $`T`, with image $`\lambda` in $`G`, this
+file defines the closed subgroup
 
-`U_G(λ) ∩ Z_G(ker α)`
+$`U_G(\lambda) \cap Z_G(\ker \alpha)`
 
-of points of the centralizer of `ker α` which are contracted to the identity by conjugation with
-`λ(t)` as `t → 0`. Since `Z_G(ker α)` is closed and contains the image of `λ`, this is the dynamic
-unipotent subgroup `U_{Z_G(ker α)}(λ)` of the centralizer itself
-(`BialgHom.quotientSupUnipotentDefiningHopfIdealIso`). Consequently it is geometrically connected
-whenever `G` is of finite type over a field, and smooth whenever `G` is smooth of finite type over a
-Noetherian ring, because the centralizer `Z_G(ker α)` then is. Classically, when `G` is connected
-reductive over a field, `α` is a root and `⟨α, ψ⟩ > 0`, this is the root group `U_α`, and
-replacing `ψ` by `ψ⁻¹` gives `U_{-α}`; that identification is not proved here.
+of points of the centralizer of $`\ker \alpha` which are contracted to the identity by conjugation
+with $`\lambda(t)` as $`t \to 0`. Since $`Z_G(\ker \alpha)` is closed and contains the image of
+$`\lambda`, this is the dynamic unipotent subgroup $`U_{Z_G(\ker \alpha)}(\lambda)` of the
+centralizer itself ({name}`BialgHom.quotientSupUnipotentDefiningHopfIdealIso`). Consequently it is
+geometrically connected whenever $`G` is of finite type over a field, and smooth whenever $`G` is
+smooth of finite type over a Noetherian ring, because the centralizer $`Z_G(\ker \alpha)` then is.
+Classically, when $`G` is connected reductive over a field, $`\alpha` is a root and
+$`\langle\alpha, \psi\rangle > 0`, this is the root group $`U_{\alpha}`, and replacing $`\psi` by
+$`\psi^{-1}` gives $`U_{-\alpha}`; that identification is not proved here.
 
-Its Lie algebra is computed from the weight decomposition `𝔤 = ⨁ χ, 𝔤_χ` of `Lie G` under `T`.
-The Lie algebra of `Z_G(ker α)` is `⨆ n : ℤ, 𝔤_{nα}` and that of `U_G(λ)` is the sum of the
-`𝔤_χ` with `⟨χ, ψ⟩ > 0`. Since the weight spaces are independent, the two meet in
+Its Lie algebra is computed from the weight decomposition
+$`\mathfrak{g} = \bigoplus \chi, \mathfrak{g}_{\chi}` of $`\operatorname{Lie} G` under $`T`. The Lie
+algebra of $`Z_G(\ker \alpha)` is $`\bigsqcup_{n \in \mathbb{Z}} \mathfrak{g}_{n\alpha}` and that of
+$`U_G(\lambda)` is the sum of the $`\mathfrak{g}_{\chi}` with $`\langle\chi, \psi\rangle > 0`. Since
+the weight spaces are independent, the two meet in
 
-`Lie (U_G(λ) ∩ Z_G(ker α)) = ⨆ (n : ℤ) (_ : 0 < n * ⟨α, ψ⟩), 𝔤_{nα}`.
+$`\operatorname{Lie}(U_G(\lambda) \cap Z_G(\ker \alpha)) = \bigsqcup_{n \in \mathbb{Z},\ 0 < n \cdot \langle\alpha, \psi\rangle} \mathfrak{g}_{n\alpha}`.
 
-In particular this is `⨆ n > 0, 𝔤_{nα}` whenever `⟨α, ψ⟩ > 0`, independently of `ψ`, and it is
-zero when `⟨α, ψ⟩ = 0`. For `⟨α, ψ⟩ ≠ 0` the weights `nα` split by the sign of `n * ⟨α, ψ⟩`, so
-the Lie algebras of `U_G(λ) ∩ Z_G(ker α)`, of `Z_G(T)` and of `U_G(λ⁻¹) ∩ Z_G(ker α)` span the Lie
-algebra of `Z_G(ker α)`: this is the tangent form of the open cell `U_{-α} × Z_G(T) × U_α` in the
-rank-one centralizer. Apart from the smoothness and connectedness statements, nothing here
-assumes a field, smoothness, reductivity, or that `α` is a root; the Lie-algebra statements
-assume only that the augmentation cotangent module of `H` is finite projective.
+In particular this is $`\bigsqcup_{n > 0} \mathfrak{g}_{n\alpha}` whenever
+$`\langle\alpha, \psi\rangle > 0`, independently of $`\psi`, and it is zero when
+$`\langle\alpha, \psi\rangle = 0`. For $`\langle\alpha, \psi\rangle \ne 0` the weights $`n\alpha`
+split by the sign of $`n \cdot \langle\alpha, \psi\rangle`, so the Lie algebras of
+$`U_G(\lambda) \cap Z_G(\ker \alpha)`, of $`Z_G(T)` and of
+$`U_G(\lambda^{-1}) \cap Z_G(\ker \alpha)` span the Lie algebra of $`Z_G(\ker \alpha)`: this is the
+tangent form of the open cell $`U_{-\alpha} \times Z_G(T) \times U_{\alpha}` in the rank-one
+centralizer. Apart from the smoothness and connectedness statements, nothing here assumes a field,
+smoothness, reductivity, or that $`\alpha` is a root; the Lie-algebra statements assume only that
+the augmentation cotangent module of $`H` is finite projective.
 
 ## Main declarations
 
-* `TauCeti.SplitMaximalTorus.unipotentCentralizerKerHopfIdeal`: the closed subgroup
-  `U_G(λ) ∩ Z_G(ker α)`.
-* `TauCeti.SplitMaximalTorus.centralizerKerHopfIdeal_le_unipotentCentralizerKerHopfIdeal` and
-  `TauCeti.SplitMaximalTorus.unipotentDefiningHopfIdeal_le_unipotentCentralizerKerHopfIdeal`: it
-  lies in `Z_G(ker α)` and in `U_G(λ)`.
-* `SplitMaximalTorus.smoothCommHopfAlgProperty_quotient_unipotentCentralizerKerHopfIdeal`: it is
-  smooth when `G` is.
-* `geometricallyConnectedCommHopfAlgProperty_quotient_unipotentCentralizerKerHopfIdeal`: it is
-  geometrically connected when `G` is of finite type over a field.
-* `TauCeti.SplitMaximalTorus.lieSubalgebra_unipotentCentralizerKerHopfIdeal_toSubmodule`: its Lie
-  algebra is `⨆ (n : ℤ) (_ : 0 < n * ⟨α, ψ⟩), 𝔤_{nα}`.
-* `SplitMaximalTorus.lieSubalgebra_unipotentCentralizerKerHopfIdeal_toSubmodule_of_pairing_pos`:
-  for `⟨α, ψ⟩ > 0` its Lie algebra is `⨆ n > 0, 𝔤_{nα}`.
-* `SplitMaximalTorus.lieSubalgebra_unipotentCentralizerKerHopfIdeal_eq_bot_of_pairing_eq_zero`:
-  for `⟨α, ψ⟩ = 0` its Lie algebra is zero.
-* `TauCeti.SplitMaximalTorus.lieSubalgebra_centralizerKerHopfIdeal_toSubmodule_eq_sup`: for
-  `⟨α, ψ⟩ ≠ 0` the Lie algebras of `U_G(λ) ∩ Z_G(ker α)`, `Z_G(T)` and `U_G(λ⁻¹) ∩ Z_G(ker α)`
-  span that of `Z_G(ker α)`.
+* {forward}`TauCeti.SplitMaximalTorus.unipotentCentralizerKerHopfIdeal`: the closed subgroup
+  $`U_G(\lambda) \cap Z_G(\ker \alpha)`.
+* {forward}`TauCeti.SplitMaximalTorus.centralizerKerHopfIdeal_le_unipotentCentralizerKerHopfIdeal`
+  and
+  {forward}`TauCeti.SplitMaximalTorus.unipotentDefiningHopfIdeal_le_unipotentCentralizerKerHopfIdeal`:
+  it lies in $`Z_G(\ker \alpha)` and in $`U_G(\lambda)`.
+* {forward (full := TauCeti.SplitMaximalTorus.smoothCommHopfAlgProperty_quotient_unipotentCentralizerKerHopfIdeal)}`SplitMaximalTorus.smoothCommHopfAlgProperty_quotient_unipotentCentralizerKerHopfIdeal`:
+  it is smooth when $`G` is.
+* {forward (full := TauCeti.SplitMaximalTorus.geometricallyConnectedCommHopfAlgProperty_quotient_unipotentCentralizerKerHopfIdeal)}`geometricallyConnectedCommHopfAlgProperty_quotient_unipotentCentralizerKerHopfIdeal`:
+  it is geometrically connected when $`G` is of finite type over a field.
+* {forward}`TauCeti.SplitMaximalTorus.lieSubalgebra_unipotentCentralizerKerHopfIdeal_toSubmodule`:
+  its Lie algebra is
+  $`\bigsqcup_{n \in \mathbb{Z},\ 0 < n \cdot \langle\alpha, \psi\rangle} \mathfrak{g}_{n\alpha}`.
+* {forward (full := TauCeti.SplitMaximalTorus.lieSubalgebra_unipotentCentralizerKerHopfIdeal_toSubmodule_of_pairing_pos)}`SplitMaximalTorus.lieSubalgebra_unipotentCentralizerKerHopfIdeal_toSubmodule_of_pairing_pos`:
+  for $`\langle\alpha, \psi\rangle > 0` its Lie algebra is
+  $`\bigsqcup_{n > 0} \mathfrak{g}_{n\alpha}`.
+* {forward (full := TauCeti.SplitMaximalTorus.lieSubalgebra_unipotentCentralizerKerHopfIdeal_eq_bot_of_pairing_eq_zero)}`SplitMaximalTorus.lieSubalgebra_unipotentCentralizerKerHopfIdeal_eq_bot_of_pairing_eq_zero`:
+  for $`\langle\alpha, \psi\rangle = 0` its Lie algebra is zero.
+* {forward}`TauCeti.SplitMaximalTorus.lieSubalgebra_centralizerKerHopfIdeal_toSubmodule_eq_sup`: for
+  $`\langle\alpha, \psi\rangle \ne 0` the Lie algebras of $`U_G(\lambda) \cap Z_G(\ker \alpha)`,
+  $`Z_G(T)` and $`U_G(\lambda^{-1}) \cap Z_G(\ker \alpha)` span that of $`Z_G(\ker \alpha)`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* T. A. Springer, *Linear Algebraic Groups*, 2nd ed. (1998), §§7.1 and 8.1.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §13.18.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* T. A. Springer, _Linear Algebraic Groups_, 2nd ed. (1998), §§7.1 and 8.1.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §13.18.
 -/
 
 public section
@@ -80,15 +93,15 @@ universe u
 
 variable {R : Type u} [CommRing R] {H : CommHopfAlgCat.{u} R} [Algebra.FiniteType R H] {r : ℕ}
 
-/-- **The subgroup `U_G(λ) ∩ Z_G(ker α)`** of points of the centralizer of the kernel of the
-character `α` contracted to the identity by the cocharacter `λ` of `G` given by the cocharacter
-`ψ` of the split maximal torus. -/
+/-- *The subgroup $`U_G(\lambda) \cap Z_G(\ker \alpha)`* of points of the centralizer of the kernel
+of the character {lean}`α` contracted to the identity by the cocharacter $`\lambda` of $`G` given by
+the cocharacter {lean}`ψ` of the split maximal torus. -/
 noncomputable def unipotentCentralizerKerHopfIdeal (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ)
     (ψ : Multiplicative (ULift.{u} (Fin r) →₀ ℤ) →* Multiplicative ℤ) : HopfIdeal R H :=
   T.centralizerKerHopfIdeal α ⊔ (T.coordinateMap.hom.cocharacter ψ).unipotentDefiningHopfIdeal
 
-/-- `U_G(λ) ∩ Z_G(ker α)` is cut out by the equations of both subgroups. -/
+/-- $`U_G(\lambda) \cap Z_G(\ker \alpha)` is cut out by the equations of both subgroups. -/
 theorem unipotentCentralizerKerHopfIdeal_def (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ)
     (ψ : Multiplicative (ULift.{u} (Fin r) →₀ ℤ) →* Multiplicative ℤ) :
@@ -97,14 +110,14 @@ theorem unipotentCentralizerKerHopfIdeal_def (T : SplitMaximalTorus R H r)
         (T.coordinateMap.hom.cocharacter ψ).unipotentDefiningHopfIdeal :=
   (rfl)
 
-/-- **`U_G(λ) ∩ Z_G(ker α) ⊆ Z_G(ker α)`**. -/
+/-- *$`U_G(\lambda) \cap Z_G(\ker \alpha) \subseteq Z_G(\ker \alpha)`*. -/
 theorem centralizerKerHopfIdeal_le_unipotentCentralizerKerHopfIdeal
     (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ)
     (ψ : Multiplicative (ULift.{u} (Fin r) →₀ ℤ) →* Multiplicative ℤ) :
     T.centralizerKerHopfIdeal α ≤ T.unipotentCentralizerKerHopfIdeal α ψ :=
   le_sup_left
 
-/-- **`U_G(λ) ∩ Z_G(ker α) ⊆ U_G(λ)`**. -/
+/-- *$`U_G(\lambda) \cap Z_G(\ker \alpha) \subseteq U_G(\lambda)`*. -/
 theorem unipotentDefiningHopfIdeal_le_unipotentCentralizerKerHopfIdeal
     (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ)
     (ψ : Multiplicative (ULift.{u} (Fin r) →₀ ℤ) →* Multiplicative ℤ) :
@@ -112,8 +125,8 @@ theorem unipotentDefiningHopfIdeal_le_unipotentCentralizerKerHopfIdeal
       T.unipotentCentralizerKerHopfIdeal α ψ :=
   le_sup_right
 
-/-- The kernel of `-α` is the kernel of `α`, so the subgroup only depends on `α` up to sign; the
-opposite subgroup is obtained by inverting the cocharacter instead. -/
+/-- The kernel of $`-\alpha` is the kernel of {lean}`α`, so the subgroup only depends on {lean}`α`
+up to sign; the opposite subgroup is obtained by inverting the cocharacter instead. -/
 @[simp]
 theorem unipotentCentralizerKerHopfIdeal_neg (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ)
@@ -124,8 +137,9 @@ theorem unipotentCentralizerKerHopfIdeal_neg (T : SplitMaximalTorus R H r)
 
 /-! ### Smoothness and connectedness -/
 
-/-- **`U_G(λ) ∩ Z_G(ker α)` is smooth** when `G` is smooth of finite type over a Noetherian ring:
-it is the dynamic unipotent subgroup of the centralizer `Z_G(ker α)`, which is then smooth. -/
+/-- *$`U_G(\lambda) \cap Z_G(\ker \alpha)` is smooth* when $`G` is smooth of finite type over a
+Noetherian ring: it is the dynamic unipotent subgroup of the centralizer $`Z_G(\ker \alpha)`, which
+is then smooth. -/
 theorem smoothCommHopfAlgProperty_quotient_unipotentCentralizerKerHopfIdeal [IsNoetherianRing R]
     [Algebra.Smooth R H] (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ)
     (ψ : Multiplicative (ULift.{u} (Fin r) →₀ ℤ) →* Multiplicative ℤ) :
@@ -140,9 +154,9 @@ theorem smoothCommHopfAlgProperty_quotient_unipotentCentralizerKerHopfIdeal [IsN
   exact BialgHom.smoothCommHopfAlgProperty_quotient_sup_unipotentDefiningHopfIdeal
     (T.centralizerKerHopfIdeal_toIdeal_le_ker_cocharacter α ψ) hZ
 
-/-- **`U_G(λ) ∩ Z_G(ker α)` is geometrically connected** when `G` is of finite type over a field,
-with no smoothness assumption on `G`: it is the dynamic unipotent subgroup of the centralizer
-`Z_G(ker α)`. -/
+/-- *$`U_G(\lambda) \cap Z_G(\ker \alpha)` is geometrically connected* when $`G` is of finite type
+over a field, with no smoothness assumption on $`G`: it is the dynamic unipotent subgroup of the
+centralizer $`Z_G(\ker \alpha)`. -/
 theorem geometricallyConnectedCommHopfAlgProperty_quotient_unipotentCentralizerKerHopfIdeal
     {k : Type u} [Field k] {H : CommHopfAlgCat.{u} k} [Algebra.FiniteType k H]
     (T : SplitMaximalTorus k H r) (α : ULift.{u} (Fin r) →₀ ℤ)
@@ -160,8 +174,9 @@ section Lie
 variable [Module.Finite R (Bialgebra.CotangentSpace R H)]
   [Module.Projective R (Bialgebra.CotangentSpace R H)]
 
-/-- A tangent vector lies in the Lie algebra of `U_G(λ) ∩ Z_G(ker α)` exactly when it is a sum of
-weight vectors of `T` whose weights are the multiples `n • α` with `0 < n * ⟨α, ψ⟩`. -/
+/-- A tangent vector lies in the Lie algebra of $`U_G(\lambda) \cap Z_G(\ker \alpha)` exactly when
+it is a sum of weight vectors of {lean}`T` whose weights are the multiples $`n \cdot \alpha` with
+$`0 < n \cdot \langle\alpha, \psi\rangle`. -/
 theorem cotangentLinearEquiv_mem_lieSubalgebra_unipotentCentralizerKerHopfIdeal_iff
     (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ)
     (ψ : Multiplicative (ULift.{u} (Fin r) →₀ ℤ) →* Multiplicative ℤ)
@@ -201,7 +216,8 @@ theorem cotangentLinearEquiv_mem_lieSubalgebra_unipotentCentralizerKerHopfIdeal_
   -- `Multiplicative (ULift (Fin r) →₀ ℤ)` by definition.
   rfl
 
-/-- **The Lie algebra of `U_G(λ) ∩ Z_G(ker α)` is `⨆ (n : ℤ) (_ : 0 < n * ⟨α, ψ⟩), 𝔤_{nα}`**,
+/-- *The Lie algebra of $`U_G(\lambda) \cap Z_G(\ker \alpha)` is
+$`\bigsqcup_{n \in \mathbb{Z},\ 0 < n \cdot \langle\alpha, \psi\rangle} \mathfrak{g}_{n\alpha}`*,
 transported along cotangent duality. -/
 theorem lieSubalgebra_unipotentCentralizerKerHopfIdeal_toSubmodule
     (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ)
@@ -217,9 +233,10 @@ theorem lieSubalgebra_unipotentCentralizerKerHopfIdeal_toSubmodule
     ← cotangentLinearEquiv_mem_lieSubalgebra_unipotentCentralizerKerHopfIdeal_iff,
     LinearEquiv.apply_symm_apply]
 
-/-- **For `⟨α, ψ⟩ > 0` the Lie algebra of `U_G(λ) ∩ Z_G(ker α)` is `⨆ n > 0, 𝔤_{nα}`**, the sum
-of the weight spaces of `T` on the positive multiples of `α`; in particular it does not depend on
-the choice of such a `ψ`. -/
+/-- *For $`\langle\alpha, \psi\rangle > 0` the Lie algebra of $`U_G(\lambda) \cap Z_G(\ker \alpha)`
+is $`\bigsqcup_{n > 0} \mathfrak{g}_{n\alpha}`*, the sum of the weight spaces of {lean}`T` on the
+positive multiples of {lean}`α`; in particular it does not depend on the choice of such a {lean}`ψ`.
+-/
 theorem lieSubalgebra_unipotentCentralizerKerHopfIdeal_toSubmodule_of_pairing_pos
     (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ)
     (ψ : Multiplicative (ULift.{u} (Fin r) →₀ ℤ) →* Multiplicative ℤ)
@@ -233,7 +250,8 @@ theorem lieSubalgebra_unipotentCentralizerKerHopfIdeal_toSubmodule_of_pairing_po
   rw [lieSubalgebra_unipotentCentralizerKerHopfIdeal_toSubmodule]
   simp only [mul_pos_iff_of_pos_right hψ]
 
-/-- **For `⟨α, ψ⟩ = 0` the Lie algebra of `U_G(λ) ∩ Z_G(ker α)` is zero.** -/
+/-- *For $`\langle\alpha, \psi\rangle = 0` the Lie algebra of $`U_G(\lambda) \cap Z_G(\ker \alpha)`
+is zero.* -/
 @[simp]
 theorem lieSubalgebra_unipotentCentralizerKerHopfIdeal_eq_bot_of_pairing_eq_zero
     (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ)
@@ -244,10 +262,11 @@ theorem lieSubalgebra_unipotentCentralizerKerHopfIdeal_eq_bot_of_pairing_eq_zero
     lieSubalgebra_unipotentCentralizerKerHopfIdeal_toSubmodule]
   simp [hψ]
 
-/-- **The Lie algebra of `Z_G(ker α)` is spanned by those of `U_G(λ) ∩ Z_G(ker α)`, `Z_G(T)` and
-`U_G(λ⁻¹) ∩ Z_G(ker α)`** whenever `⟨α, ψ⟩ ≠ 0`: the weight spaces `𝔤_{nα}` split into those with
-`n * ⟨α, ψ⟩` positive, zero and negative. This is the tangent form of the open cell
-`U_{-α} × Z_G(T) × U_α` of the rank-one centralizer. -/
+/-- *The Lie algebra of $`Z_G(\ker \alpha)` is spanned by those of
+$`U_G(\lambda) \cap Z_G(\ker \alpha)`, $`Z_G(T)` and $`U_G(\lambda^{-1}) \cap Z_G(\ker \alpha)`*
+whenever $`\langle\alpha, \psi\rangle \ne 0`: the weight spaces $`\mathfrak{g}_{n\alpha}` split into
+those with $`n \cdot \langle\alpha, \psi\rangle` positive, zero and negative. This is the tangent
+form of the open cell $`U_{-\alpha} \times Z_G(T) \times U_{\alpha}` of the rank-one centralizer. -/
 theorem lieSubalgebra_centralizerKerHopfIdeal_toSubmodule_eq_sup (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ)
     (ψ : Multiplicative (ULift.{u} (Fin r) →₀ ℤ) →* Multiplicative ℤ)

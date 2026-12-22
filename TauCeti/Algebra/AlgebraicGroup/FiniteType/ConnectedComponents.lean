@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 public import TauCeti.Topology.NoetherianSpace.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of finite-type affine groups
@@ -20,16 +23,17 @@ components.
 
 ## Main declaration
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.instFiniteConnectedComponents`: the connected components of
-  the spectrum of a finite-type commutative Hopf algebra form a finite type.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.instFiniteConnectedComponents`: the connected
+  components of the spectrum of a finite-type commutative Hopf algebra form a finite type.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 2.a.
-* The Stacks Project, Tag 0052, *Noetherian topological spaces*.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 2.a.
+* The Stacks Project, Tag 0052, _Noetherian topological spaces_.
 
-The component-group construction in `TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Basic`
-uses this finiteness and clopen decomposition.
+The component-group construction in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Basic` uses this
+finiteness and clopen decomposition.
 -/
 
 public section

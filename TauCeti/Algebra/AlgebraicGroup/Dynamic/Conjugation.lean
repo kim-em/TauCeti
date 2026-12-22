@@ -10,27 +10,35 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Levi.Representability
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Unipotent.Representability
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate cocharacters and the Levi subgroups of a dynamic parabolic
 
-Let `λ : 𝔾ₘ → G` be a cocharacter of an affine group `G = Spec H`, with dynamic parabolic
-`P(λ)`, dynamic unipotent subgroup `U(λ)` and dynamic Levi subgroup `Z(λ)`. A rational point
-`g` of `G` conjugates `λ` to the cocharacter `gλg⁻¹ : t ↦ g λ(t) g⁻¹`
-(`BialgHom.conjCocharacter`), and the dynamic subgroups of `gλg⁻¹` are the `g`-conjugates of
-those of `λ`, on points over every value algebra and as closed subgroup schemes.
+Let $`\lambda : \mathbb{G}_m \to G` be a cocharacter of an affine group
+$`G = \operatorname{Spec} H`, with dynamic parabolic $`P(\lambda)`, dynamic unipotent subgroup
+$`U(\lambda)` and dynamic Levi subgroup $`Z(\lambda)`. A rational point $`g` of $`G` conjugates
+$`\lambda` to the cocharacter $`g\lambda g^{-1} : t \mapsto g \lambda(t) g^{-1}`
+({forward}`BialgHom.conjCocharacter`), and the dynamic subgroups of $`g\lambda g^{-1}` are the
+$`g`-conjugates of those of $`\lambda`, on points over every value algebra and as closed subgroup
+schemes.
 
-If `p` is a rational point of `P(λ)`, conjugation by `p` preserves `P(λ)` and `U(λ)`. Hence
-`P(pλp⁻¹) = P(λ)` and `U(pλp⁻¹) = U(λ)`, and `Z(pλp⁻¹) = pZ(λ)p⁻¹` is another Levi factor of
-the same parabolic, complementary to the same unipotent subgroup. The main theorem says that the
-normalizer of `Z(λ)` in `P(λ)` is `Z(λ)` itself: a rational point of `P(λ)` conjugating `Z(λ)`
-to itself lies in `Z(λ)`. Consequently `U(λ)` acts freely by conjugation on the Levi factors
-`Z(uλu⁻¹)`: distinct rational points of `U(λ)` give distinct Levi subgroups.
+If $`p` is a rational point of $`P(\lambda)`, conjugation by $`p` preserves $`P(\lambda)` and
+$`U(\lambda)`. Hence $`P(p\lambda p^{-1}) = P(\lambda)` and $`U(p\lambda p^{-1}) = U(\lambda)`, and
+$`Z(p\lambda p^{-1}) = pZ(\lambda)p^{-1}` is another Levi factor of the same parabolic,
+complementary to the same unipotent subgroup. The main theorem says that the normalizer of
+$`Z(\lambda)` in $`P(\lambda)` is $`Z(\lambda)` itself: a rational point of $`P(\lambda)`
+conjugating $`Z(\lambda)` to itself lies in $`Z(\lambda)`. Consequently $`U(\lambda)` acts freely by
+conjugation on the Levi factors $`Z(u\lambda u^{-1})`: distinct rational points of $`U(\lambda)`
+give distinct Levi subgroups.
 
-The pointwise heart of the argument is the following. Write `p = uz` with `u ∈ U(λ)` and
-`z ∈ Z(λ)`. If `p` conjugates the generic point `λ(T)` into `Z(λ)`, so does `u`, and then the
-commutator `u λ(T) u⁻¹ λ(T)⁻¹` lies both in `Z(λ)` and, since `λ(T)` normalizes `U(λ)`, in
-`U(λ)`. These meet trivially, so `u` commutes with `λ(T)`, that is `u ∈ Z(λ) ∩ U(λ) = 1`.
+The pointwise heart of the argument is the following. Write $`p = uz` with $`u \in U(\lambda)` and
+$`z \in Z(\lambda)`. If $`p` conjugates the generic point $`\lambda(T)` into $`Z(\lambda)`, so does
+$`u`, and then the commutator $`u \lambda(T) u^{-1} \lambda(T)^{-1}` lies both in $`Z(\lambda)` and,
+since $`\lambda(T)` normalizes $`U(\lambda)`, in $`U(\lambda)`. These meet trivially, so $`u`
+commutes with $`\lambda(T)`, that is $`u \in Z(\lambda) \cap U(\lambda) = 1`.
 
 No field, smoothness, connectedness or reductivity hypothesis is needed. The statements about
 points hold over every commutative value semiring; those about closed subgroup schemes hold
@@ -38,33 +46,35 @@ over a commutative base ring.
 
 ## Main declarations
 
-* `BialgHom.conjCocharacter`: the conjugate of a cocharacter by a rational point.
-* `BialgHom.conj_mem_parabolic_conjCocharacter_iff`,
-  `BialgHom.conj_mem_levi_conjCocharacter_iff` and
-  `BialgHom.conj_mem_unipotent_conjCocharacter_iff`: the dynamic subgroups of a conjugate
-  cocharacter are the conjugate subgroups, with `BialgHom.mem_parabolic_conjCocharacter_iff`,
-  `BialgHom.mem_levi_conjCocharacter_iff` and `BialgHom.mem_unipotent_conjCocharacter_iff`
-  testing membership by conjugating back.
-* `BialgHom.limit_conjCocharacter`: the limit along a conjugate cocharacter.
-* `BialgHom.parabolicDefiningHopfIdeal_conjCocharacter`,
-  `BialgHom.leviDefiningHopfIdeal_conjCocharacter` and
-  `BialgHom.unipotentDefiningHopfIdeal_conjCocharacter`: the same for the closed subgroup
+* {forward}`BialgHom.conjCocharacter`: the conjugate of a cocharacter by a rational point.
+* {forward}`BialgHom.conj_mem_parabolic_conjCocharacter_iff`,
+  {forward}`BialgHom.conj_mem_levi_conjCocharacter_iff` and
+  {forward}`BialgHom.conj_mem_unipotent_conjCocharacter_iff`: the dynamic subgroups of a conjugate
+  cocharacter are the conjugate subgroups, with
+  {forward}`BialgHom.mem_parabolic_conjCocharacter_iff`,
+  {forward}`BialgHom.mem_levi_conjCocharacter_iff` and
+  {forward}`BialgHom.mem_unipotent_conjCocharacter_iff` testing membership by conjugating back.
+* {forward}`BialgHom.limit_conjCocharacter`: the limit along a conjugate cocharacter.
+* {forward}`BialgHom.parabolicDefiningHopfIdeal_conjCocharacter`,
+  {forward}`BialgHom.leviDefiningHopfIdeal_conjCocharacter` and
+  {forward}`BialgHom.unipotentDefiningHopfIdeal_conjCocharacter`: the same for the closed subgroup
   schemes.
-* `BialgHom.parabolicDefiningHopfIdeal_conjCocharacter_of_mem_parabolic` and
-  `BialgHom.unipotentDefiningHopfIdeal_conjCocharacter_of_mem_parabolic`: conjugating by a
-  rational point of `P(λ)` does not change `P(λ)` or `U(λ)`.
-* `BialgHom.conjugate_leviDefiningHopfIdeal_eq_self_iff` and
-  `BialgHom.stabilizer_leviDefiningHopfIdeal_inf_parabolic`: the normalizer of `Z(λ)` in
-  `P(λ)` is `Z(λ)`, on rational points.
-* `BialgHom.exists_subset_levi_conjCocharacter_iff`: a set of rational points of `P(λ)` lies in some
-  `Z(pλp⁻¹)` exactly when the limit map agrees on it with conjugation by a point of `P(λ)`.
-* `BialgHom.injOn_conjugate_leviDefiningHopfIdeal`: rational points of `U(λ)` act freely by
-  conjugation on the Levi factors of `P(λ)` conjugate to `Z(λ)`.
+* {forward}`BialgHom.parabolicDefiningHopfIdeal_conjCocharacter_of_mem_parabolic` and
+  {forward}`BialgHom.unipotentDefiningHopfIdeal_conjCocharacter_of_mem_parabolic`: conjugating by a
+  rational point of $`P(\lambda)` does not change $`P(\lambda)` or $`U(\lambda)`.
+* {forward}`BialgHom.conjugate_leviDefiningHopfIdeal_eq_self_iff` and
+  {forward}`BialgHom.stabilizer_leviDefiningHopfIdeal_inf_parabolic`: the normalizer of
+  $`Z(\lambda)` in $`P(\lambda)` is $`Z(\lambda)`, on rational points.
+* {forward}`BialgHom.exists_subset_levi_conjCocharacter_iff`: a set of rational points of
+  $`P(\lambda)` lies in some $`Z(p\lambda p^{-1})` exactly when the limit map agrees on it with
+  conjugation by a point of $`P(\lambda)`.
+* {forward}`BialgHom.injOn_conjugate_leviDefiningHopfIdeal`: rational points of $`U(\lambda)` act
+  freely by conjugation on the Levi factors of $`P(\lambda)` conjugate to $`Z(\lambda)`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -80,8 +90,10 @@ section Points
 variable {R H A : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
 variable [CommSemiring A] [Algebra R A]
 
-/-- The **conjugate** `t ↦ g λ(t) g⁻¹` of a cocharacter `λ` by a rational point `g`. On
-coordinate rings it is `λ` precomposed with the coordinate automorphism of `x ↦ g x g⁻¹`. -/
+/-- The *conjugate* $`t \mapsto g \lambda(t) g^{-1}` of a cocharacter $`\lambda` by a rational point
+{lean}`g`. On coordinate rings it is $`\lambda` precomposed with the coordinate automorphism of
+$`x \mapsto g x g^{-1}`.
+-/
 noncomputable def conjCocharacter (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) : H →ₐc[R] LaurentPolynomial R :=
   l.comp (HopfAlgebra.pointConjugationBialgEquiv g).toBialgHom
@@ -99,7 +111,7 @@ theorem conjCocharacter_one (l : H →ₐc[R] LaurentPolynomial R) : l.conjCocha
   ext h : 1
   rw [conjCocharacter_apply, HopfAlgebra.pointConjugationAlgHom_one, AlgHom.id_apply]
 
-/-- Conjugating by `g` and then by `g'` is conjugating by `g' * g`. -/
+/-- Conjugating by {lean}`g` and then by {lean}`g'` is conjugating by $`g' \cdot g`. -/
 @[simp]
 theorem conjCocharacter_conjCocharacter (l : H →ₐc[R] LaurentPolynomial R)
     (g g' : WithConv (H →ₐ[R] R)) :
@@ -108,7 +120,7 @@ theorem conjCocharacter_conjCocharacter (l : H →ₐc[R] LaurentPolynomial R)
   rw [conjCocharacter_apply, conjCocharacter_apply, conjCocharacter_apply,
     HopfAlgebra.pointConjugationAlgHom_mul, AlgHom.comp_apply]
 
-/-- The conjugate cocharacter sends a unit `t` to `g λ(t) g⁻¹`. -/
+/-- The conjugate cocharacter sends a unit {lean}`t` to $`g \lambda(t) g^{-1}`. -/
 theorem pointsHom_conjCocharacter (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) (t : Aˣ) :
     pointsHom A (l.conjCocharacter g) t =
@@ -117,7 +129,7 @@ theorem pointsHom_conjCocharacter (l : H →ₐc[R] LaurentPolynomial R)
   rw [pointsHom_apply, pointsHom_apply, conjCocharacter, mapDomain_comp, MonoidHom.comp_apply,
     HopfAlgebra.mapDomain_pointConjugationBialgEquiv]
 
-/-- The generic point of the conjugate cocharacter is `g λ(T) g⁻¹`. -/
+/-- The generic point of the conjugate cocharacter is $`g \lambda(T) g^{-1}`. -/
 theorem genericPoint_conjCocharacter (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) :
     genericPoint A (l.conjCocharacter g) =
@@ -125,8 +137,8 @@ theorem genericPoint_conjCocharacter (l : H →ₐc[R] LaurentPolynomial R)
         (AlgHom.mapValue (H := H) (Algebra.ofId R (LaurentPolynomial A)) g)⁻¹ := by
   rw [genericPoint_eq_pointsHom, genericPoint_eq_pointsHom, pointsHom_conjCocharacter]
 
-/-- **The dynamic parabolic of a conjugate cocharacter** is the conjugate parabolic:
-`P(gλg⁻¹) = gP(λ)g⁻¹`. -/
+/-- *The dynamic parabolic of a conjugate cocharacter* is the conjugate parabolic:
+$`P(g\lambda g^{-1}) = gP(\lambda)g^{-1}`. -/
 theorem conj_mem_parabolic_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) (x : WithConv (H →ₐ[R] A)) :
     AlgHom.mapValue (H := H) (Algebra.ofId R A) g * x *
@@ -136,8 +148,8 @@ theorem conj_mem_parabolic_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomi
   exact (mem_parabolic_iff_of_surjective _
     (HopfAlgebra.pointConjugationBialgEquiv_surjective g) l x).symm
 
-/-- **The dynamic Levi of a conjugate cocharacter** is the conjugate Levi:
-`Z(gλg⁻¹) = gZ(λ)g⁻¹`. -/
+/-- *The dynamic Levi of a conjugate cocharacter* is the conjugate Levi:
+$`Z(g\lambda g^{-1}) = gZ(\lambda)g^{-1}`. -/
 theorem conj_mem_levi_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) (x : WithConv (H →ₐ[R] A)) :
     AlgHom.mapValue (H := H) (Algebra.ofId R A) g * x *
@@ -147,8 +159,8 @@ theorem conj_mem_levi_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomial R)
   exact (mem_levi_iff_of_surjective _
     (HopfAlgebra.pointConjugationBialgEquiv_surjective g) l x).symm
 
-/-- **The dynamic unipotent subgroup of a conjugate cocharacter** is the conjugate subgroup:
-`U(gλg⁻¹) = gU(λ)g⁻¹`. -/
+/-- *The dynamic unipotent subgroup of a conjugate cocharacter* is the conjugate subgroup:
+$`U(g\lambda g^{-1}) = gU(\lambda)g^{-1}`. -/
 theorem conj_mem_unipotent_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) (x : WithConv (H →ₐ[R] A)) :
     AlgHom.mapValue (H := H) (Algebra.ofId R A) g * x *
@@ -158,7 +170,8 @@ theorem conj_mem_unipotent_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomi
   exact (mem_unipotent_iff_of_surjective _
     (HopfAlgebra.pointConjugationBialgEquiv_surjective g) l x).symm
 
-/-- A point lies in `P(gλg⁻¹)` exactly when its conjugate by `g⁻¹` lies in `P(λ)`. -/
+/-- A point lies in $`P(g\lambda g^{-1})` exactly when its conjugate by $`g^{-1}` lies in
+$`P(\lambda)`. -/
 theorem mem_parabolic_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) (x : WithConv (H →ₐ[R] A)) :
     x ∈ parabolic A (l.conjCocharacter g) ↔
@@ -167,8 +180,8 @@ theorem mem_parabolic_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomial R)
   rw [← conj_mem_parabolic_conjCocharacter_iff l g, mul_assoc, mul_inv_cancel_right,
     mul_inv_cancel_left]
 
-/-- **The limit along a conjugate cocharacter** is the conjugate of the limit along the cocharacter
-at the point conjugated back: `lim_{gλg⁻¹}(x) = g * lim_λ(g⁻¹ * x * g) * g⁻¹`. -/
+/-- *The limit along a conjugate cocharacter* is the conjugate of the limit along the cocharacter
+at the point conjugated back: $`\lim_{g\lambda g^{-1}}(x) = g \lim_{\lambda}(g^{-1} x g) g^{-1}`. -/
 theorem limit_conjCocharacter (l : H →ₐc[R] LaurentPolynomial R) (g : WithConv (H →ₐ[R] R))
     {x : WithConv (H →ₐ[R] A)} (hx : x ∈ parabolic A (l.conjCocharacter g)) :
     limit A (l.conjCocharacter g) ⟨x, hx⟩ =
@@ -183,7 +196,8 @@ theorem limit_conjCocharacter (l : H →ₐc[R] LaurentPolynomial R) (g : WithCo
   simp only [HopfAlgebra.mapDomain_pointConjugationBialgEquiv]
   group
 
-/-- A point lies in `Z(gλg⁻¹)` exactly when its conjugate by `g⁻¹` lies in `Z(λ)`. -/
+/-- A point lies in $`Z(g\lambda g^{-1})` exactly when its conjugate by $`g^{-1}` lies in
+$`Z(\lambda)`. -/
 theorem mem_levi_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) (x : WithConv (H →ₐ[R] A)) :
     x ∈ levi A (l.conjCocharacter g) ↔
@@ -192,7 +206,8 @@ theorem mem_levi_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomial R)
   rw [← conj_mem_levi_conjCocharacter_iff l g, mul_assoc, mul_inv_cancel_right,
     mul_inv_cancel_left]
 
-/-- A point lies in `U(gλg⁻¹)` exactly when its conjugate by `g⁻¹` lies in `U(λ)`. -/
+/-- A point lies in $`U(g\lambda g^{-1})` exactly when its conjugate by $`g^{-1}` lies in
+$`U(\lambda)`. -/
 theorem mem_unipotent_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) (x : WithConv (H →ₐ[R] A)) :
     x ∈ unipotent A (l.conjCocharacter g) ↔
@@ -201,8 +216,8 @@ theorem mem_unipotent_conjCocharacter_iff (l : H →ₐc[R] LaurentPolynomial R)
   rw [← conj_mem_unipotent_conjCocharacter_iff l g, mul_assoc, mul_inv_cancel_right,
     mul_inv_cancel_left]
 
-/-- Conjugating by a point of the dynamic parabolic does not change it: `P(pλp⁻¹) = P(λ)` for a
-rational point `p` of `P(λ)`. -/
+/-- Conjugating by a point of the dynamic parabolic does not change it:
+$`P(p\lambda p^{-1}) = P(\lambda)` for a rational point {lean}`p` of $`P(\lambda)`. -/
 @[simp]
 theorem parabolic_conjCocharacter_of_mem_parabolic (l : H →ₐc[R] LaurentPolynomial R)
     {p : WithConv (H →ₐ[R] R)} (hp : p ∈ parabolic R l) :
@@ -214,7 +229,7 @@ theorem parabolic_conjCocharacter_of_mem_parabolic (l : H →ₐc[R] LaurentPoly
     Subgroup.mul_mem_cancel_left _ (inv_mem hq)]
 
 /-- Conjugating by a point of the dynamic parabolic does not change the dynamic unipotent
-subgroup: `U(pλp⁻¹) = U(λ)` for a rational point `p` of `P(λ)`. -/
+subgroup: $`U(p\lambda p^{-1}) = U(\lambda)` for a rational point {lean}`p` of $`P(\lambda)`. -/
 @[simp]
 theorem unipotent_conjCocharacter_of_mem_parabolic (l : H →ₐc[R] LaurentPolynomial R)
     {p : WithConv (H →ₐ[R] R)} (hp : p ∈ parabolic R l) :
@@ -229,23 +244,23 @@ theorem unipotent_conjCocharacter_of_mem_parabolic (l : H →ₐc[R] LaurentPoly
     fun h => (mem_unipotent_conjCocharacter_iff l p x).mpr ?_⟩
   simpa only [inv_inv] using conj_mem_unipotent (inv_mem hq) h
 
-/-- The rational points of `P(gλg⁻¹)`, for a rational point `g`, are the `x` with `g⁻¹ x g` in
-`P(λ)`. -/
+/-- The rational points of $`P(g\lambda g^{-1})`, for a rational point {lean}`g`, are the {lean}`x`
+with $`g^{-1} x g` in $`P(\lambda)`. -/
 theorem mem_parabolic_conjCocharacter_iff_inv_mul_mul_mem {l : H →ₐc[R] LaurentPolynomial R}
     {g x : WithConv (H →ₐ[R] R)} :
     x ∈ parabolic R (l.conjCocharacter g) ↔ g⁻¹ * x * g ∈ parabolic R l := by
   rw [mem_parabolic_conjCocharacter_iff, Algebra.ofId_self, AlgHom.mapValue_id, MonoidHom.id_apply]
 
-/-- The rational points of `Z(gλg⁻¹)`, for a rational point `g`, are the `x` with `g⁻¹ x g` in
-`Z(λ)`. -/
+/-- The rational points of $`Z(g\lambda g^{-1})`, for a rational point {lean}`g`, are the {lean}`x`
+with $`g^{-1} x g` in $`Z(\lambda)`. -/
 theorem mem_levi_conjCocharacter_iff_inv_mul_mul_mem {l : H →ₐc[R] LaurentPolynomial R}
     {g x : WithConv (H →ₐ[R] R)} :
     x ∈ levi R (l.conjCocharacter g) ↔ g⁻¹ * x * g ∈ levi R l := by
   rw [mem_levi_conjCocharacter_iff, Algebra.ofId_self, AlgHom.mapValue_id, MonoidHom.id_apply]
 
-/-- A set of rational points of `P(λ)` lies in a Levi subgroup `Z(pλp⁻¹)`, for a rational point `p`
-of `P(λ)`, exactly when the limit map of `P(λ)` agrees on it with conjugation by a rational point of
-`P(λ)`. -/
+/-- A set of rational points of $`P(\lambda)` lies in a Levi subgroup $`Z(p\lambda p^{-1})`, for a
+rational point $`p` of $`P(\lambda)`, exactly when the limit map of $`P(\lambda)` agrees on it with
+conjugation by a rational point of $`P(\lambda)`. -/
 theorem exists_subset_levi_conjCocharacter_iff {l : H →ₐc[R] LaurentPolynomial R}
     {S : Set (WithConv (H →ₐ[R] R))} (hS : S ⊆ parabolic R l) :
     (∃ p ∈ parabolic R l, S ⊆ levi R (l.conjCocharacter p)) ↔
@@ -275,7 +290,8 @@ universe u v
 
 variable {R : Type u} {H : Type v} [CommRing R] [CommRing H] [HopfAlgebra R H]
 
-/-- The defining Hopf ideal of `P(gλg⁻¹)` is the `g`-conjugate of that of `P(λ)`. -/
+/-- The defining Hopf ideal of $`P(g\lambda g^{-1})` is the {lean}`g`-conjugate of that of
+$`P(\lambda)`. -/
 theorem parabolicDefiningHopfIdeal_conjCocharacter (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) :
     parabolicDefiningHopfIdeal (l.conjCocharacter g) = (parabolicDefiningHopfIdeal l).conjugate g :=
@@ -285,7 +301,8 @@ theorem parabolicDefiningHopfIdeal_conjCocharacter (l : H →ₐc[R] LaurentPoly
       quotientPointsSubgroup_parabolicDefiningHopfIdeal]
     exact conj_mem_parabolic_conjCocharacter_iff l g x
 
-/-- The defining Hopf ideal of `Z(gλg⁻¹)` is the `g`-conjugate of that of `Z(λ)`. -/
+/-- The defining Hopf ideal of $`Z(g\lambda g^{-1})` is the {lean}`g`-conjugate of that of
+$`Z(\lambda)`. -/
 theorem leviDefiningHopfIdeal_conjCocharacter (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) :
     leviDefiningHopfIdeal (l.conjCocharacter g) = (leviDefiningHopfIdeal l).conjugate g :=
@@ -293,7 +310,8 @@ theorem leviDefiningHopfIdeal_conjCocharacter (l : H →ₐc[R] LaurentPolynomia
     rw [quotientPointsSubgroup_leviDefiningHopfIdeal, quotientPointsSubgroup_leviDefiningHopfIdeal]
     exact conj_mem_levi_conjCocharacter_iff l g x
 
-/-- The defining Hopf ideal of `U(gλg⁻¹)` is the `g`-conjugate of that of `U(λ)`. -/
+/-- The defining Hopf ideal of $`U(g\lambda g^{-1})` is the {lean}`g`-conjugate of that of
+$`U(\lambda)`. -/
 theorem unipotentDefiningHopfIdeal_conjCocharacter (l : H →ₐc[R] LaurentPolynomial R)
     (g : WithConv (H →ₐ[R] R)) :
     (l.conjCocharacter g).unipotentDefiningHopfIdeal = l.unipotentDefiningHopfIdeal.conjugate g :=
@@ -303,8 +321,8 @@ theorem unipotentDefiningHopfIdeal_conjCocharacter (l : H →ₐc[R] LaurentPoly
       quotientPointsSubgroup_unipotentDefiningHopfIdeal]
     exact conj_mem_unipotent_conjCocharacter_iff l g x
 
-/-- For a rational point `p` of `P(λ)`, the closed subgroup schemes `P(pλp⁻¹)` and `P(λ)`
-coincide. -/
+/-- For a rational point {lean}`p` of $`P(\lambda)`, the closed subgroup schemes
+$`P(p\lambda p^{-1})` and $`P(\lambda)` coincide. -/
 @[simp]
 theorem parabolicDefiningHopfIdeal_conjCocharacter_of_mem_parabolic
     (l : H →ₐc[R] LaurentPolynomial R) {p : WithConv (H →ₐ[R] R)} (hp : p ∈ parabolic R l) :
@@ -315,8 +333,8 @@ theorem parabolicDefiningHopfIdeal_conjCocharacter_of_mem_parabolic
     quotientPointsSubgroup_parabolicDefiningHopfIdeal,
     parabolic_conjCocharacter_of_mem_parabolic l hp]
 
-/-- For a rational point `p` of `P(λ)`, the closed subgroup schemes `U(pλp⁻¹)` and `U(λ)`
-coincide. -/
+/-- For a rational point {lean}`p` of $`P(\lambda)`, the closed subgroup schemes
+$`U(p\lambda p^{-1})` and $`U(\lambda)` coincide. -/
 @[simp]
 theorem unipotentDefiningHopfIdeal_conjCocharacter_of_mem_parabolic
     (l : H →ₐc[R] LaurentPolynomial R) {p : WithConv (H →ₐ[R] R)} (hp : p ∈ parabolic R l) :
@@ -327,23 +345,23 @@ theorem unipotentDefiningHopfIdeal_conjCocharacter_of_mem_parabolic
     quotientPointsSubgroup_unipotentDefiningHopfIdeal,
     unipotent_conjCocharacter_of_mem_parabolic l hp]
 
-/-- A rational point of `P(λ)` normalizes `P(λ)`. -/
+/-- A rational point of $`P(\lambda)` normalizes $`P(\lambda)`. -/
 theorem conjugate_parabolicDefiningHopfIdeal_eq_self_of_mem_parabolic
     (l : H →ₐc[R] LaurentPolynomial R) {p : WithConv (H →ₐ[R] R)} (hp : p ∈ parabolic R l) :
     (parabolicDefiningHopfIdeal l).conjugate p = parabolicDefiningHopfIdeal l := by
   rw [← parabolicDefiningHopfIdeal_conjCocharacter,
     parabolicDefiningHopfIdeal_conjCocharacter_of_mem_parabolic l hp]
 
-/-- A rational point of `P(λ)` normalizes `U(λ)`. -/
+/-- A rational point of $`P(\lambda)` normalizes $`U(\lambda)`. -/
 theorem conjugate_unipotentDefiningHopfIdeal_eq_self_of_mem_parabolic
     (l : H →ₐc[R] LaurentPolynomial R) {p : WithConv (H →ₐ[R] R)} (hp : p ∈ parabolic R l) :
     l.unipotentDefiningHopfIdeal.conjugate p = l.unipotentDefiningHopfIdeal := by
   rw [← unipotentDefiningHopfIdeal_conjCocharacter,
     unipotentDefiningHopfIdeal_conjCocharacter_of_mem_parabolic l hp]
 
-/-- **The normalizer of the dynamic Levi in the dynamic parabolic is the Levi.** A rational
-point `p` of `P(λ)` conjugates the closed subgroup `Z(λ)` to itself exactly when `p` lies in
-`Z(λ)`. -/
+/-- *The normalizer of the dynamic Levi in the dynamic parabolic is the Levi.* A rational point
+{lean}`p` of $`P(\lambda)` conjugates the closed subgroup $`Z(\lambda)` to itself exactly when
+{lean}`p` lies in $`Z(\lambda)`. -/
 theorem conjugate_leviDefiningHopfIdeal_eq_self_iff (l : H →ₐc[R] LaurentPolynomial R)
     {p : WithConv (H →ₐ[R] R)} (hp : p ∈ parabolic R l) :
     (leviDefiningHopfIdeal l).conjugate p = leviDefiningHopfIdeal l ↔ p ∈ levi R l := by
@@ -365,9 +383,9 @@ theorem conjugate_leviDefiningHopfIdeal_eq_self_iff (l : H →ₐc[R] LaurentPol
     rw [quotientPointsSubgroup_leviDefiningHopfIdeal,
       Subgroup.mul_mem_cancel_right _ (inv_mem hq), Subgroup.mul_mem_cancel_left _ hq]
 
-/-- **The normalizer of the dynamic Levi in the dynamic parabolic**, as a stabilizer: the
-rational points of `P(λ)` whose conjugation action fixes `Z(λ)` are the rational points of
-`Z(λ)`. -/
+/-- *The normalizer of the dynamic Levi in the dynamic parabolic*, as a stabilizer: the rational
+points of $`P(\lambda)` whose conjugation action fixes $`Z(\lambda)` are the rational points of
+$`Z(\lambda)`. -/
 theorem stabilizer_leviDefiningHopfIdeal_inf_parabolic (l : H →ₐc[R] LaurentPolynomial R) :
     MulAction.stabilizer (WithConv (H →ₐ[R] R)) (leviDefiningHopfIdeal l) ⊓ parabolic R l =
       levi R l := by
@@ -377,15 +395,17 @@ theorem stabilizer_leviDefiningHopfIdeal_inf_parabolic (l : H →ₐc[R] Laurent
     fun h => ⟨(conjugate_leviDefiningHopfIdeal_eq_self_iff l (levi_le_parabolic h)).mpr h,
       levi_le_parabolic h⟩⟩
 
-/-- A rational point of `U(λ)` fixes `Z(λ)` under conjugation only if it is the identity. -/
+/-- A rational point of $`U(\lambda)` fixes $`Z(\lambda)` under conjugation only if it is the
+identity. -/
 theorem conjugate_leviDefiningHopfIdeal_eq_self_iff_of_mem_unipotent
     (l : H →ₐc[R] LaurentPolynomial R) {u : WithConv (H →ₐ[R] R)} (hu : u ∈ unipotent R l) :
     (leviDefiningHopfIdeal l).conjugate u = leviDefiningHopfIdeal l ↔ u = 1 := by
   rw [conjugate_leviDefiningHopfIdeal_eq_self_iff l (unipotent_le_parabolic hu)]
   exact ⟨eq_one_of_mem_unipotent_of_mem_levi hu, fun h => h ▸ one_mem _⟩
 
-/-- **The unipotent subgroup acts freely on the conjugates of the Levi.** Distinct rational
-points `u` of `U(λ)` give distinct Levi factors `uZ(λ)u⁻¹ = Z(uλu⁻¹)` of `P(λ)`. -/
+/-- *The unipotent subgroup acts freely on the conjugates of the Levi.* Distinct rational points
+$`u` of $`U(\lambda)` give distinct Levi factors $`uZ(\lambda)u^{-1} = Z(u\lambda u^{-1})` of
+$`P(\lambda)`. -/
 theorem injOn_conjugate_leviDefiningHopfIdeal (l : H →ₐc[R] LaurentPolynomial R) :
     Set.InjOn (leviDefiningHopfIdeal l).conjugate (unipotent R l) := by
   intro u₁ hu₁ u₂ hu₂ h

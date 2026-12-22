@@ -10,13 +10,17 @@ public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.Bialgebra
 public import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The general linear coordinate Hopf algebra
 
-For a commutative ring `R`, this file constructs the coordinate Hopf algebra of `GLₙ` as
+For a commutative ring $`R`, this file constructs the coordinate Hopf algebra of
+$`\operatorname{GL}_n` as
 
-`R[Xᵢⱼ][det(X)⁻¹]`.
+$`R[X_{ij}][\det(X)^{-1}]`.
 
 The matrix-monoid comultiplication and counit extend across the localization because the generic
 determinant is group-like. The antipode evaluates the polynomial generators at the nonsingular
@@ -25,29 +29,31 @@ extensionality and polynomial-generator calculations; in particular, the constru
 assumes that the localization map is injective.
 
 The raw structure dictionaries are named values rather than global instances. The bundled
-`coordinateHopfAlgebra` is the coherence boundary for the chosen matrix-coordinate structure,
-and `finiteTypeCoordinateHopfAlgebra` records that this localization is of finite type. The
-construction includes rank zero and the zero ring, with no nontriviality or positive-rank
-hypothesis.
+{forward (full := TauCeti.GeneralLinear.coordinateHopfAlgebra)}`coordinateHopfAlgebra` is the
+coherence boundary for the chosen matrix-coordinate structure, and
+{forward (full := TauCeti.GeneralLinear.finiteTypeCoordinateHopfAlgebra)}`finiteTypeCoordinateHopfAlgebra`
+records that this localization is of finite type. The construction includes rank zero and the zero
+ring, with no nontriviality or positive-rank hypothesis.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.CoordinateRing`: the determinant localization.
-* `TauCeti.GeneralLinear.comul`, `TauCeti.GeneralLinear.counit`: the localized coalgebra maps.
-* `TauCeti.GeneralLinear.antipode`: the inverse-matrix antipode.
-* `TauCeti.GeneralLinear.hopfAlgebra`: the selected Hopf-algebra dictionary.
-* `TauCeti.GeneralLinear.coordinateHopfAlgebra`: the bundled commutative Hopf algebra.
-* `TauCeti.GeneralLinear.adjoin_coordinateHopfAlgebra_X_union_antipode_X`: its generic entries
-  and their antipode images generate its carrier as an algebra.
-* `TauCeti.GeneralLinear.algebraMap_coordinateHopfAlgebra_zero_surjective`: `O(GL₀)` is the
-  base ring.
-* `TauCeti.GeneralLinear.adjoin_range_map_genericMatrix`: the images of the generic entries
+* {forward}`TauCeti.GeneralLinear.CoordinateRing`: the determinant localization.
+* {forward}`TauCeti.GeneralLinear.comul`, {forward}`TauCeti.GeneralLinear.counit`: the localized
+  coalgebra maps.
+* {forward}`TauCeti.GeneralLinear.antipode`: the inverse-matrix antipode.
+* {forward}`TauCeti.GeneralLinear.hopfAlgebra`: the selected Hopf-algebra dictionary.
+* {forward}`TauCeti.GeneralLinear.coordinateHopfAlgebra`: the bundled commutative Hopf algebra.
+* {forward}`TauCeti.GeneralLinear.adjoin_coordinateHopfAlgebra_X_union_antipode_X`: its generic
+  entries and their antipode images generate its carrier as an algebra.
+* {forward}`TauCeti.GeneralLinear.algebraMap_coordinateHopfAlgebra_zero_surjective`:
+  $`O(\operatorname{GL}_0)` is the base ring.
+* {forward}`TauCeti.GeneralLinear.adjoin_range_map_genericMatrix`: the images of the generic entries
   generate the target of a surjective morphism once they generate the inverse image matrix.
-* `TauCeti.GeneralLinear.finiteTypeCoordinateHopfAlgebra`: its finite-type package.
+* {forward}`TauCeti.GeneralLinear.finiteTypeCoordinateHopfAlgebra`: its finite-type package.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter IV, §1.8.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter IV, §1.8.
 * The Stacks Project, Tags
   [022W](https://stacks.math.columbia.edu/tag/022W),
   [022X](https://stacks.math.columbia.edu/tag/022X), and
@@ -68,8 +74,8 @@ universe u
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- The coordinate ring of `GLₙ`, obtained by inverting the determinant of Mathlib's generic
-matrix in the matrix-monoid coordinate ring. -/
+/-- The coordinate ring of $`\operatorname{GL}_n`, obtained by inverting the determinant of
+Mathlib's generic matrix in the matrix-monoid coordinate ring. -/
 abbrev CoordinateRing :=
   Localization.Away
     (Matrix.det (Matrix.mvPolynomialX (Fin n) (Fin n) R))
@@ -417,16 +423,17 @@ private theorem mul_antipode_lTensor_comul :
 /-- The Hopf-algebra structure on the determinant localization whose antipode is inverse-matrix
 evaluation.
 
-This is intentionally a named value rather than a global instance. Use `coordinateHopfAlgebra`
-as the bundled coherence boundary. -/
+This is intentionally a named value rather than a global instance. Use
+{forward}`coordinateHopfAlgebra` as the bundled coherence boundary. -/
 @[instance_reducible]
 noncomputable def hopfAlgebra : HopfAlgebra R (CoordinateRing R n) := by
   letI : Bialgebra R (CoordinateRing R n) := bialgebra R n
   exact HopfAlgebra.ofAlgHom (antipode R n)
     (mul_antipode_rTensor_comul R n) (mul_antipode_lTensor_comul R n)
 
-/-- Selecting `hopfAlgebra R n` makes its comultiplication the explicit localized map `comul R n`.
-The equality is heterogeneous because opacity hides the stored module structure. -/
+/-- Selecting {lean}`hopfAlgebra R n` makes its comultiplication the explicit localized map
+{lean}`comul R n`. The equality is heterogeneous because opacity hides the stored module structure.
+-/
 theorem hopfAlgebra_comul :
     HEq (letI : Module R (CoordinateRing R n) :=
         (hopfAlgebra R n).toAlgebra.toModule
@@ -434,8 +441,9 @@ theorem hopfAlgebra_comul :
       Coalgebra.comul (R := R) (A := CoordinateRing R n)) (comul R n).toLinearMap :=
   heq_of_eq rfl
 
-/-- Selecting `hopfAlgebra R n` makes its counit the explicit localized map `counit R n`.
-The equality is heterogeneous because opacity hides the stored module structure. -/
+/-- Selecting {lean}`hopfAlgebra R n` makes its counit the explicit localized map
+{lean}`counit R n`. The equality is heterogeneous because opacity hides the stored module structure.
+-/
 theorem hopfAlgebra_counit :
     HEq (letI : Module R (CoordinateRing R n) :=
         (hopfAlgebra R n).toAlgebra.toModule
@@ -443,8 +451,9 @@ theorem hopfAlgebra_counit :
       Coalgebra.counit (R := R) (A := CoordinateRing R n)) (counit R n).toLinearMap :=
   heq_of_eq rfl
 
-/-- Selecting `hopfAlgebra R n` makes its antipode the explicit inverse-matrix map `antipode R n`.
-The equality is heterogeneous because opacity hides the stored module structure. -/
+/-- Selecting {lean}`hopfAlgebra R n` makes its antipode the explicit inverse-matrix map
+{lean}`antipode R n`. The equality is heterogeneous because opacity hides the stored module
+structure. -/
 theorem hopfAlgebra_antipode :
     HEq (letI : Module R (CoordinateRing R n) :=
         (hopfAlgebra R n).toAlgebra.toModule
@@ -465,7 +474,8 @@ noncomputable def coordinateHopfAlgebraAlgEquiv :
   letI : HopfAlgebra R (CoordinateRing R n) := hopfAlgebra R n
   exact AlgEquiv.refl
 
-/-- The localized generic matrix, read in the bundled coordinate Hopf algebra of `GLₙ`. -/
+/-- The localized generic matrix, read in the bundled coordinate Hopf algebra of
+$`\operatorname{GL}_n`. -/
 noncomputable def genericMatrix :
     Matrix (Fin n) (Fin n) (coordinateHopfAlgebra R n) :=
   (localizedGenericMatrix R n).map (coordinateHopfAlgebraAlgEquiv R n)
@@ -493,7 +503,7 @@ theorem genericMatrix_inv_apply (i j : Fin n) :
     (congrFun (congrFun (Matrix.map_nonsing_inv
       (coordinateHopfAlgebraAlgEquiv R n).toAlgHom (localizedGenericMatrix R n)) i) j).symm
 
-/-- Algebra morphisms out of `O(GLₙ)` commute with inverting the generic matrix. -/
+/-- Algebra morphisms out of $`O(\operatorname{GL}_n)` commute with inverting the generic matrix. -/
 theorem map_inv_genericMatrix {T : Type*} [CommRing T] [Algebra R T]
     (φ : coordinateHopfAlgebra R n →ₐ[R] T) :
     ((genericMatrix R n)⁻¹).map φ = ((genericMatrix R n).map φ)⁻¹ := by
@@ -501,11 +511,12 @@ theorem map_inv_genericMatrix {T : Type*} [CommRing T] [Algebra R T]
     ((genericMatrix R n).isUnit_iff_isUnit_det.mpr
       (isUnit_det_genericMatrix R n)).map_ringInverse φ.mapMatrix
 
-/-- Mathlib has no `CommHopfAlgCat.of_comul` lemma exposing the comultiplication stored by
-`CommHopfAlgCat.of`. This bridge locally crosses the two definitional wrappers:
-`coordinateHopfAlgebra` stores `(hopfAlgebra R n).toCoalgebra` on the raw coordinate ring, and
-`coordinateHopfAlgebraAlgEquiv` is the identity algebra equivalence on that carrier. After those
-reductions, transporting the stored comultiplication is `Algebra.TensorProduct.map_id`. -/
+/-- Mathlib has no lemma exposing the comultiplication stored by
+{name}`CommHopfAlgCat.of`. This bridge locally crosses the two definitional wrappers:
+{name}`coordinateHopfAlgebra` stores {lean}`(hopfAlgebra R n).toCoalgebra` on the raw coordinate
+ring, and {name}`coordinateHopfAlgebraAlgEquiv` is the identity algebra equivalence on that carrier.
+After those reductions, transporting the stored comultiplication is
+{name}`Algebra.TensorProduct.map_id`. -/
 private theorem coordinateHopfAlgebra_comul_transport (x : CoordinateRing R n) :
     Coalgebra.comul (R := R) (A := coordinateHopfAlgebra R n)
         (coordinateHopfAlgebraAlgEquiv R n x) =
@@ -525,9 +536,9 @@ private theorem coordinateHopfAlgebra_counit_transport (x : CoordinateRing R n) 
       (hopfAlgebra R n).toCoalgebra.toCoalgebraStruct.counit x := by
   rfl
 
-/-- Mathlib has no lemma exposing the antipode stored by `CommHopfAlgCat.of`. This bridge locally
-crosses the bundled carrier and its identity algebra equivalence, while selecting exactly the
-module and Hopf-algebra dictionaries stored by `coordinateHopfAlgebra`. -/
+/-- Mathlib has no lemma exposing the antipode stored by {name}`CommHopfAlgCat.of`. This bridge
+locally crosses the bundled carrier and its identity algebra equivalence, while selecting exactly
+the module and Hopf-algebra dictionaries stored by {name}`coordinateHopfAlgebra`. -/
 private theorem coordinateHopfAlgebra_antipode_transport (x : CoordinateRing R n) :
     HopfAlgebra.antipode R (A := coordinateHopfAlgebra R n)
         (coordinateHopfAlgebraAlgEquiv R n x) =
@@ -539,7 +550,7 @@ private theorem coordinateHopfAlgebra_antipode_transport (x : CoordinateRing R n
   rfl
 
 /-- Comultiplication on the bundled coordinate Hopf algebra agrees with the explicit localized
-comultiplication after transport through `coordinateHopfAlgebraAlgEquiv`. -/
+comultiplication after transport through {name}`coordinateHopfAlgebraAlgEquiv`. -/
 @[simp low]
 theorem coordinateHopfAlgebra_comul_apply (x : CoordinateRing R n) :
     Coalgebra.comul (R := R) (A := coordinateHopfAlgebra R n)
@@ -550,7 +561,7 @@ theorem coordinateHopfAlgebra_comul_apply (x : CoordinateRing R n) :
     AlgHom.toLinearMap_apply]
 
 /-- The counit on the bundled coordinate Hopf algebra agrees with the explicit localized
-counit after transport through `coordinateHopfAlgebraAlgEquiv`. -/
+counit after transport through {name}`coordinateHopfAlgebraAlgEquiv`. -/
 @[simp low]
 theorem coordinateHopfAlgebra_counit_apply (x : CoordinateRing R n) :
     Coalgebra.counit (R := R) (A := coordinateHopfAlgebra R n)
@@ -559,7 +570,7 @@ theorem coordinateHopfAlgebra_counit_apply (x : CoordinateRing R n) :
     AlgHom.toLinearMap_apply]
 
 /-- The antipode on the bundled coordinate Hopf algebra agrees with inverse-matrix evaluation
-after transport through `coordinateHopfAlgebraAlgEquiv`. -/
+after transport through {name}`coordinateHopfAlgebraAlgEquiv`. -/
 @[simp low]
 theorem coordinateHopfAlgebra_antipode_apply (x : CoordinateRing R n) :
     HopfAlgebra.antipode R (A := coordinateHopfAlgebra R n)
@@ -614,7 +625,7 @@ theorem map_counit_genericMatrix :
     coordinateHopfAlgebra_counit_X, Matrix.one_apply]
 
 /-- The comultiplication sends the bundled generic matrix to the product of its two tensor
-inclusions: `Δ X = (X ⊗ 1)(1 ⊗ X)`. -/
+inclusions: $`\Delta X = (X \otimes 1)(1 \otimes X)`. -/
 @[simp]
 theorem map_comul_genericMatrix :
     (genericMatrix R n).map (Bialgebra.comulAlgHom R (coordinateHopfAlgebra R n)) =
@@ -638,9 +649,9 @@ theorem map_antipode_genericMatrix :
   rw [Matrix.map_apply, genericMatrix_apply, HopfAlgebra.antipodeAlgHom_apply,
     coordinateHopfAlgebra_antipode_X, genericMatrix_inv_apply]
 
-/-- Two algebra homomorphisms out of the bundled coordinate Hopf algebra of `GLₙ` are equal if
-they agree on the localized generic entries. This is the bundled counterpart of
-`algHom_ext_away`. -/
+/-- Two algebra homomorphisms out of the bundled coordinate Hopf algebra of $`\operatorname{GL}_n`
+are equal if they agree on the localized generic entries. This is the bundled counterpart of
+{name}`algHom_ext_away`. -/
 theorem coordinateHopfAlgebra_algHom_ext {T : Type*} [Semiring T] [Algebra R T]
     {f g : coordinateHopfAlgebra R n →ₐ[R] T}
     (h : ∀ i j, f (coordinateHopfAlgebraAlgEquiv R n
@@ -656,8 +667,8 @@ theorem coordinateHopfAlgebra_algHom_ext {T : Type*} [Semiring T] [Algebra R T]
     simpa only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom] using h i j
   exact (AlgHom.cancel_right (coordinateHopfAlgebraAlgEquiv R n).surjective).mp hcomp
 
-/-- Two bialgebra homomorphisms out of the bundled coordinate Hopf algebra of `GLₙ` are equal
-if they agree on the localized generic entries. -/
+/-- Two bialgebra homomorphisms out of the bundled coordinate Hopf algebra of $`\operatorname{GL}_n`
+are equal if they agree on the localized generic entries. -/
 theorem coordinateHopfAlgebra_bialgHom_ext {T : Type*} [Semiring T] [Algebra R T]
     [CoalgebraStruct R T]
     {f g : coordinateHopfAlgebra R n →ₐc[R] T}
@@ -703,17 +714,17 @@ theorem adjoin_coordinateHopfAlgebra_X_union_antipode_X :
     AlgHom.range_eq_top]
   exact (coordinateHopfAlgebraAlgEquiv R n).surjective
 
-/-- `O(GL₀)` is the base ring: the generic matrix of `GL₀` is empty, so the algebra map from the
-scalars is surjective. -/
+/-- $`O(\operatorname{GL}_0)` is the base ring: the generic matrix of $`\operatorname{GL}_0` is
+empty, so the algebra map from the scalars is surjective. -/
 theorem algebraMap_coordinateHopfAlgebra_zero_surjective :
     Function.Surjective (algebraMap R (coordinateHopfAlgebra R 0)) := fun f ↦ by
   have hf : f ∈ (⊤ : Subalgebra R (coordinateHopfAlgebra R 0)) := Algebra.mem_top
   rwa [← adjoin_coordinateHopfAlgebra_X_union_antipode_X R 0, Set.range_eq_empty,
     Set.range_eq_empty, Set.union_empty, Algebra.adjoin_empty, Algebra.mem_bot] at hf
 
-/-- Under a surjective algebra morphism `q` out of `O(GLₙ)`, the images of the generic entries
-generate the target as soon as the entries of the inverse of the image matrix lie in the
-subalgebra they generate. -/
+/-- Under a surjective algebra morphism {lean}`q` out of $`O(\operatorname{GL}_n)`, the images of
+the generic entries generate the target as soon as the entries of the inverse of the image matrix
+lie in the subalgebra they generate. -/
 theorem adjoin_range_map_genericMatrix {T : Type*} [CommRing T] [Algebra R T]
     {q : coordinateHopfAlgebra R n →ₐ[R] T} (hq : Function.Surjective q)
     (hinv : ∀ i j, ((genericMatrix R n).map q)⁻¹ i j ∈
@@ -742,15 +753,15 @@ noncomputable def finiteTypeCoordinateHopfAlgebra : FiniteTypeCommHopfAlgCat R :
     Algebra.FiniteType.equiv (inferInstance : Algebra.FiniteType R (CoordinateRing R n))
       (coordinateHopfAlgebraAlgEquiv R n)⟩
 
-/-- The underlying commutative Hopf algebra of `finiteTypeCoordinateHopfAlgebra` is
-`coordinateHopfAlgebra`. -/
+/-- The underlying commutative Hopf algebra of {name}`finiteTypeCoordinateHopfAlgebra` is
+{name}`coordinateHopfAlgebra`. -/
 @[simp]
 theorem finiteTypeCoordinateHopfAlgebra_obj :
     (finiteTypeCoordinateHopfAlgebra R n).obj = coordinateHopfAlgebra R n :=
   (rfl)
 
-/-- The coordinate Hopf algebra of `GL_n` carries the finite-type instance recorded by its
-bundled finite-type coordinate algebra. -/
+/-- The coordinate Hopf algebra of $`\operatorname{GL}_n` carries the finite-type instance recorded
+by its bundled finite-type coordinate algebra. -/
 instance instAlgebraFiniteTypeCoordinateHopfAlgebra :
     Algebra.FiniteType R (coordinateHopfAlgebra R n) := by
   rw [← finiteTypeCoordinateHopfAlgebra_obj R n]

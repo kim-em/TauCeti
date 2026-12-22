@@ -7,22 +7,25 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fppf quotient projection as a torsor
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, and let `I` be a normal Hopf
-ideal. The quotient Hopf algebra `H / I` represents the closed normal subgroup `V(I)` of the
-affine group represented by `H`. This file proves the kernel-pair formulation of the statement
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, and let $`I` be a normal Hopf
+ideal. The quotient Hopf algebra $`H / I` represents the closed normal subgroup $`V(I)` of the
+affine group represented by $`H`. This file proves the kernel-pair formulation of the statement
 that
 
-```text
+```
 G ⟶ G / V(I)
 ```
 
-is a `V(I)`-torsor: the square
+is a $`V(I)`-torsor: the square
 
-```text
+```
 G × V(I)  --(g,n) ↦ g-->    G
     |                         |
  (g,n) ↦ gn               | quotient
@@ -35,19 +38,19 @@ is a pullback. It is first proved for the pointwise quotient presheaf. Applying 
 sheafification and its canonical finite-product comparison gives the corresponding pullback square
 on the product of the fppf sheaves.
 
-No representability of `G / V(I)` is asserted.
+No representability of $`G / V(I)` is asserted.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.isPullback_pointwiseQuotientTorsor`: the pointwise quotient has the
-  expected torsor kernel pair.
-* `TauCeti.CommHopfAlgCat.isPullback_fppfQuotientTorsor`: the same square after fppf
+* {forward}`TauCeti.CommHopfAlgCat.isPullback_pointwiseQuotientTorsor`: the pointwise quotient has
+  the expected torsor kernel pair.
+* {forward}`TauCeti.CommHopfAlgCat.isPullback_fppfQuotientTorsor`: the same square after fppf
   sheafification.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 14.
 -/
 
 public section
@@ -180,7 +183,7 @@ private noncomputable def quotientSubgroupPointsPresheafGrpInclusion
       (CommHopfAlgCat.Hom.mapPointsFunctor (mkQuotient H I)))
     GrpCat.uliftFunctor.{u + 1, u}
 
-/-- The action map in the pointwise torsor square, `(g, n) ↦ gn`. -/
+/-- The action map in the pointwise torsor square, $`(g, n) \mapsto gn`. -/
 noncomputable def pointwiseQuotientTorsorAction
     (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H) :
     (pointsPresheafGrp H).X ⊗ (pointsPresheafGrp (quotient H I)).X ⟶
@@ -203,7 +206,7 @@ theorem pointwiseQuotientTorsorAction_app
 
 /-- The pointwise quotient projection has the expected torsor kernel pair: two ambient points
 have the same quotient class exactly when they differ by a unique point of the closed subgroup
-represented by `H / I`. -/
+represented by $`H / I`. -/
 theorem isPullback_pointwiseQuotientTorsor
     (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H) (hI : I.IsNormal) :
     IsPullback
@@ -250,7 +253,7 @@ private noncomputable def pointsFppfGroupObjectMapIso
     F.mapGrp.obj (pointsPresheafGrp H) ≅ pointsFppfGroupObject H :=
   Iso.refl _
 
-/-- The carrier-level identification induced by `pointsFppfGroupObjectMapIso`. -/
+/-- The carrier-level identification induced by {name}`pointsFppfGroupObjectMapIso`. -/
 private noncomputable def pointsFppfGroupObjectCarrierIso
     (H : _root_.CommHopfAlgCat.{u} R) :
     (presheafToSheaf (CommAlgCat.fppfTopology R) (Type (u + 1))).obj
@@ -282,7 +285,7 @@ noncomputable def fppfQuotientTorsorProductIso
       (presheafToSheaf (CommAlgCat.fppfTopology R) (Type (u + 1)))
       (pointsPresheafGrp H).X (pointsPresheafGrp (quotient H I)).X).symm
 
-/-- The inclusion of the closed subgroup represented by `H / I` into the ambient fppf group. -/
+/-- The inclusion of the closed subgroup represented by $`H / I` into the ambient fppf group. -/
 noncomputable def quotientSubgroupPointsFppfGrpInclusion
     (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H) :
     pointsFppfGroupObject (quotient H I) ⟶ pointsFppfGroupObject H := by
@@ -400,9 +403,9 @@ namespace TauCeti.CommHopfAlgCat
 
 variable {R : Type u} [CommRing R]
 
-/-- The kernel pair of the fppf quotient projection `G ⟶ G / V(I)` is `G × V(I)` via
-`(g,n) ↦ (g,gn)`. Together with
-`isLocallySurjective_fppfQuotientProjection`, this gives the two torsor conditions. -/
+/-- The kernel pair of the fppf quotient projection $`G \longrightarrow G / V(I)` is
+$`G \times V(I)` via $`(g,n) \mapsto (g,gn)`. Together with
+{name}`isLocallySurjective_fppfQuotientProjection`, this gives the two torsor conditions. -/
 theorem isPullback_fppfQuotientTorsor
     (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H) (hI : I.IsNormal) :
     IsPullback
