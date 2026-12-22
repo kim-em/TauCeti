@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Ext.Finite
 public import TauCeti.Algebra.Category.GradedModuleCat.SimpleFamily
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Poincare.PowerSeries
 
+set_option doc.verso true
+
 /-!
 # Unbounded Ext Poincaré series detect linear resolutions
 
@@ -27,7 +29,7 @@ algebra hypotheses, giving a criterion without preselected resolutions.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for the diagonal Ext criterion and linear resolutions.
 -/
 

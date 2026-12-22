@@ -8,49 +8,54 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Matrix
 public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.ProjectiveCover
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.LinearResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Cartan matrix and the diagonal Ext Poincaré matrix
 
-Let `A` be a finite-dimensional graded algebra over a field `k`, let the `Sᵢ` be concentrated
-in internal degree zero, and let `C` be the graded Cartan matrix in a projective basis of classes
-`[A eᵢ]` and a module basis `[Sⱼ]`. The **diagonal Ext Poincaré matrix** `P(t)` has `(i, j)` entry
-`∑ n, dim_k Extⁿ(Sᵢ, Sⱼ{n}) tⁿ` (`TauCeti.diagonalExtPoincareMatrix`, truncated below a
-cohomological vanishing bound).
+Let $`A` be a finite-dimensional graded algebra over a field $`k`, let the $`S_i` be concentrated in
+internal degree zero, and let $`C` be the graded Cartan matrix in a projective basis of classes
+$`[A e_i]` and a module basis $`[S_j]`. The *diagonal Ext Poincaré matrix* $`P(t)` has $`(i, j)`
+entry $`\sum_n \dim_k \operatorname{Ext}^n(S_i, S_j\{n\})\, t^n`
+({name}`TauCeti.diagonalExtPoincareMatrix`, truncated below a cohomological vanishing bound).
 
-If every pair of finite graded modules is graded Euler-admissible, every `Sᵢ` has a linear
-graded projective resolution, and `gdim(eᵢ • Sⱼ) = 0` for `i ≠ j`, then
-`Cᵀ · P(-q) = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`. When `Aeᵢ` covers the simple `Sᵢ`, the
-corresponding diagonal entry is the constant `dim_k End_A(Sᵢ)`. This retains the division-algebra
-factor over a general field. If all these dimensions are one, the identity says that `P(-q)` is
-the inverse of `Cᵀ`.
+If every pair of finite graded modules is graded Euler-admissible, every $`S_i` has a linear graded
+projective resolution, and $`\operatorname{gdim}(e_i \cdot S_j) = 0` for $`i \ne j`, then
+$`C^T \cdot P(-q) = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`. When
+$`A e_i` covers the simple $`S_i`, the corresponding diagonal entry is the constant
+$`\dim_k \operatorname{End}_A(S_i)`. This retains the division-algebra factor over a general field.
+If all these dimensions are one, the identity says that $`P(-q)` is the inverse of $`C^T`.
 
 The identity follows from the conjugate-transpose relation between the graded Cartan and q-Euler
 matrices. For a linearly resolved source and a degree-zero target,
-`invert χ_q(Sᵢ, Sⱼ) = Pᵢⱼ(-q)`
-(`TauCeti.GradedProjectiveResolution.IsLinear.invert_gradedExtEuler_eq_eval₂`). The constant
+$`\operatorname{invert}(\chi_q(S_i, S_j)) = P_{ij}(-q)`
+({name}`TauCeti.GradedProjectiveResolution.IsLinear.invert_gradedExtEuler_eq_eval₂`). The constant
 diagonal is fixed by the Laurent involution.
 
 ## Main results
 
-* `TauCeti.gradedCartanMatrix_transpose_mul_gradedExtEulerMatrix_map_invert_eq_diagonal`:
-  `Cᵀ · Ē = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))` for the inverted q-Euler matrix `Ē`.
-* `TauCeti.gradedCartanMatrix_transpose_mul_diagonalExtPoincareMatrix_map_eq_diagonal`:
-  `Cᵀ · P(-q) = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`.
-* `TauCeti.gradedCartanMatrix_transpose_mul_diagonalExtPoincareMatrix_map_eq_diagonal_finrank_end`:
-  for actual projective covers of simples, the diagonal entries are `dim_k End_A(Sᵢ)`.
-* `TauCeti.diagonalExtPoincareMatrix_map_eq_inv_gradedCartanMatrix_transpose`:
-  `P(-q) = (Cᵀ)⁻¹` when all diagonal idempotent dimensions are one.
+* {forward}`TauCeti.gradedCartanMatrix_transpose_mul_gradedExtEulerMatrix_map_invert_eq_diagonal`:
+  $`C^T \cdot \bar{E} = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))` for
+  the inverted q-Euler matrix {forward_lean}`Ē`.
+* {forward}`TauCeti.gradedCartanMatrix_transpose_mul_diagonalExtPoincareMatrix_map_eq_diagonal`:
+  $`C^T \cdot P(-q) = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`.
+* {forward}`TauCeti.gradedCartanMatrix_transpose_mul_diagonalExtPoincareMatrix_map_eq_diagonal_finrank_end`:
+  for actual projective covers of simples, the diagonal entries are
+  $`\dim_k \operatorname{End}_A(S_i)`.
+* {forward}`TauCeti.diagonalExtPoincareMatrix_map_eq_inv_gradedCartanMatrix_transpose`:
+  $`P(-q) = (C^T)^{-1}` when all diagonal idempotent dimensions are one.
 
 A common truncation degree for finitely many simples exists by
-`TauCeti.exists_forall_isGradedExtBoundedBy`, and the truncated matrix does not depend on its
-choice (`TauCeti.diagonalExtPoincareMatrix_eq_of_le`).
+{name}`TauCeti.exists_forall_isGradedExtBoundedBy`, and the truncated matrix does not depend on its
+choice ({name}`TauCeti.diagonalExtPoincareMatrix_eq_of_le`).
 
 ## References
 
 * A. Beilinson, V. Ginzburg and W. Soergel, "Koszul duality patterns in representation theory",
-  *Journal of the AMS* **9** (1996), Section 2.11, for the identity between the
-  Hilbert matrix of a Koszul ring and the Poincaré matrix of its Ext algebra at `-t`.
+  _Journal of the AMS_ *9* (1996), Section 2.11, for the identity between the
+  Hilbert matrix of a Koszul ring and the Poincaré matrix of its Ext algebra at $`-t`.
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
   Combinatorial Theory, Series A* 185 (2022), Section 2.2, for the q-Euler convention and the
   graded Cartan matrix.
@@ -85,10 +90,11 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   (hbM : ∀ i, bM i = LaurentK0.of.{uA} (gradedFiniteModulesExactStructure 𝒜) (S i))
 
 include he₀ hne hbP hbM in
-/-- **The graded Cartan matrix against the inverted q-Euler matrix.** If every `Sᵢ` is
-concentrated in internal degree zero, then `Cᵀ · Ē = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`, where `Ē`
-is the q-Euler matrix of the `Sᵢ` with `q ↦ q⁻¹` applied to every entry. Concentration makes the
-diagonal entries constant, hence fixed by the involution. -/
+/-- *The graded Cartan matrix against the inverted q-Euler matrix.* If every $`S_i` is concentrated
+in internal degree zero, then
+$`C^T \cdot \bar{E} = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`, where
+{forward_lean}`Ē` is the q-Euler matrix of the $`S_i` with $`q \mapsto q^{-1}` applied to every
+entry. Concentration makes the diagonal entries constant, hence fixed by the involution. -/
 theorem gradedCartanMatrix_transpose_mul_gradedExtEulerMatrix_map_invert_eq_diagonal
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)
       (gradedFiniteModules 𝒜) (gradedFiniteModules 𝒜))
@@ -114,14 +120,15 @@ theorem gradedCartanMatrix_transpose_mul_gradedExtEulerMatrix_map_invert_eq_diag
     Matrix.map_id, hdiag] at key
 
 include he₀ hne hbP hbM in
-/-- **The general-field Cartan--Poincaré identity.** Let `C` be the
-graded Cartan matrix in a projective basis of classes `[A eᵢ]` and the module basis
-`[Sⱼ]`, with `gdim(eᵢ • Sⱼ) = 0` for `i ≠ j`. Suppose every pair of finite graded modules is
-graded Euler-admissible, that every `Sᵢ` is concentrated in internal degree zero and has a linear
-graded projective resolution, and that `b` bounds the cohomological support of Ext between any two
-`Sᵢ`.
-Then `Cᵀ · P(-q) = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`, where `P` is the diagonal Ext
-Poincaré matrix truncated below `b`. Concentration makes these diagonal entries constant. -/
+/-- *The general-field Cartan--Poincaré identity.* Let {name}`C` be the graded Cartan matrix in a
+projective basis of classes $`[A e_i]` and the module basis $`[S_j]`, with
+$`\operatorname{gdim}(e_i \cdot S_j) = 0` for $`i \ne j`. Suppose every pair of finite graded
+modules is graded Euler-admissible, that every $`S_i` is concentrated in internal degree zero and
+has a linear graded projective resolution, and that {lean}`b` bounds the cohomological support of
+Ext between any two $`S_i`. Then
+$`C^T \cdot P(-q) = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`, where
+$`P` is the diagonal Ext Poincaré matrix truncated below {lean}`b`. Concentration makes these
+diagonal entries constant. -/
 theorem gradedCartanMatrix_transpose_mul_diagonalExtPoincareMatrix_map_eq_diagonal
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)
       (gradedFiniteModules 𝒜) (gradedFiniteModules 𝒜))
@@ -144,9 +151,9 @@ theorem gradedCartanMatrix_transpose_mul_diagonalExtPoincareMatrix_map_eq_diagon
     hr.invert_gradedExtEuler_eq_eval₂ (hconc j) _ (hb i j), Polynomial.coe_eval₂RingHom]
 
 include he₀ hne hbP hbM in
-/-- **The division-endomorphism correction to the Cartan--Poincaré identity.** If the `Aeᵢ`
-cover the degree-zero simples `Sᵢ`, the diagonal is `dim_k End_A(Sᵢ)`, without a splitting-field
-hypothesis. -/
+/-- *The division-endomorphism correction to the Cartan--Poincaré identity.* If the $`A e_i` cover
+the degree-zero simples $`S_i`, the diagonal is $`\dim_k \operatorname{End}_A(S_i)`, without a
+splitting-field hypothesis. -/
 theorem gradedCartanMatrix_transpose_mul_diagonalExtPoincareMatrix_map_eq_diagonal_finrank_end
     [∀ i, IsSimpleModule A (S i).obj]
     {f : ∀ i, (Ideal.span {e i} : Ideal A) →ₗ[A] (S i).obj}
@@ -172,9 +179,9 @@ variable (hself : ∀ i, (S i).obj.smulGradedDimension (e i) = 1)
   (hS : IsExhaustiveGradedSimpleFamily S)
 
 include hbP in
-/-- **The diagonal Ext Poincaré matrix at `-q` is the inverse of the transposed graded Cartan
-matrix**: `P(-q) = (Cᵀ)⁻¹`, under the hypotheses of
-`TauCeti.gradedCartanMatrix_transpose_mul_diagonalExtPoincareMatrix_map_eq_diagonal`,
+/-- *The diagonal Ext Poincaré matrix at $`-q` is the inverse of the transposed graded Cartan
+matrix*: $`P(-q) = (C^T)^{-1}`, under the hypotheses of
+{name}`TauCeti.gradedCartanMatrix_transpose_mul_diagonalExtPoincareMatrix_map_eq_diagonal`,
 when all the idempotent diagonal dimensions are one. -/
 theorem diagonalExtPoincareMatrix_map_eq_inv_gradedCartanMatrix_transpose
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)

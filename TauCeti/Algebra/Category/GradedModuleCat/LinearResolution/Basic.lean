@@ -9,25 +9,27 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Resolution
 public import TauCeti.Algebra.Homology.Ext.Projective.Resolution
 import TauCeti.Algebra.Category.GradedModuleCat.Concentrated
 
+set_option doc.verso true
+
 /-!
 # Diagonal Ext from linear graded resolutions
 
-A linear graded projective resolution has its term in homological degree `n` generated in
-internal degree `n`. Against a graded module concentrated in degree `j`, that term has no
-nonzero degree-zero map unless `n = j`. Consequently `Extⁿ(M,N)` vanishes off the diagonal.
-In positive diagonal degrees it is naturally the module of graded maps from the corresponding
-resolution term to `N`: both adjacent differentials of the Hom complex vanish.
+A linear graded projective resolution has its term in homological degree $`n` generated in internal
+degree $`n`. Against a graded module concentrated in degree $`j`, that term has no nonzero
+degree-zero map unless $`n = j`. Consequently $`\operatorname{Ext}^n(M,N)` vanishes off the
+diagonal. In positive diagonal degrees it is naturally the module of graded maps from the
+corresponding resolution term to $`N`: both adjacent differentials of the Hom complex vanish.
 
-For a target concentrated in degree zero, its shift `N{j}` is concentrated in degree `j`.
-Thus the convention here is `Extⁿ(M,N{j}) = 0` for `n ≠ j`. These results require neither a
-field nor a nonnegative algebra grading, and do not assert the converse existence of a linear
-resolution from diagonal Ext vanishing.
+For a target concentrated in degree zero, its shift $`N\{j\}` is concentrated in degree $`j`. Thus
+the convention here is $`\operatorname{Ext}^n(M, N\{j\}) = 0` for $`n \ne j`. These results require
+neither a field nor a nonnegative algebra grading, and do not assert the converse existence of a
+linear resolution from diagonal Ext vanishing.
 
 ## References
 
 * A. Beilinson, V. Ginzburg and W. Soergel, "Koszul duality patterns in representation theory",
   Section 1.2, for linear resolutions and the diagonal Ext criterion.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 2.4, for computation of
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 2.4, for computation of
   Ext by projective resolutions.
 -/
 
@@ -56,8 +58,8 @@ theorem IsLinear.hom_eq_zero (hr : r.IsLinear) (n : ℕ)
 
 variable [HasExt.{w} (GradedModuleCat.{v} 𝒜)]
 
-/-- The `n`th Ext group vanishes if the target piece in degree `n` vanishes and the source
-has a linear resolution. -/
+/-- The {lean}`n`th Ext group vanishes if the target piece in degree {lean}`n` vanishes and the
+source has a linear resolution. -/
 theorem IsLinear.subsingleton_ext_of_piece_eq_bot (hr : r.IsLinear) (n : ℕ)
     (hN : N.grading.piece n = ⊥) : Subsingleton (Ext.{w} M N n) := by
   let : Subsingleton (r.termObj n ⟶ N) :=
@@ -66,15 +68,15 @@ theorem IsLinear.subsingleton_ext_of_piece_eq_bot (hr : r.IsLinear) (n : ℕ)
     (r.toProjectiveResolutionXIso n).homCongr (Iso.refl N) |>.injective.subsingleton
   exact r.toProjectiveResolution.subsingleton_ext_of_subsingleton_hom n
 
-/-- A linear resolution forces Ext against a target concentrated in degree `j` to vanish
-outside cohomological degree `j`. -/
+/-- A linear resolution forces Ext against a target concentrated in degree {lean}`j` to vanish
+outside cohomological degree {lean}`j`. -/
 theorem IsLinear.subsingleton_ext_of_ne (hr : r.IsLinear) (j : ℤ)
     (hN : ∀ p, p ≠ j → N.grading.piece p = ⊥) (n : ℕ) (hn : (n : ℤ) ≠ j) :
     Subsingleton (Ext.{w} M N n) :=
   hr.subsingleton_ext_of_piece_eq_bot n (hN n hn)
 
-/-- With the convention `(N{j})ₚ = Nₚ₋ⱼ`, a target concentrated in degree zero satisfies
-`Extⁿ(M,N{j}) = 0` whenever `n ≠ j` and `M` has a linear resolution. -/
+/-- With the convention $`(N\{j\})_p = N_{p-j}`, a target concentrated in degree zero satisfies
+$`\operatorname{Ext}^n(M, N\{j\}) = 0` whenever $`n \ne j` and {lean}`M` has a linear resolution. -/
 theorem IsLinear.subsingleton_ext_shiftObj_of_ne (hr : r.IsLinear)
     (hN : ∀ p, p ≠ 0 → N.grading.piece p = ⊥) (n : ℕ) (j : ℤ)
     (hn : (n : ℤ) ≠ j) : Subsingleton (Ext.{w} M (N.shiftObj j) n) := by

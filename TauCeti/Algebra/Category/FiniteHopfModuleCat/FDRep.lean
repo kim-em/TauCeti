@@ -11,48 +11,66 @@ public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal
 public import TauCeti.RepresentationTheory.FDRep.Basic
 public import TauCeti.RepresentationTheory.OfModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional modules over a monoid algebra are finite-dimensional representations
 
-For a field `k` and a monoid `G`, this file identifies the category
-`FiniteHopfModuleCat k k[G]` of finite-dimensional modules over the monoid algebra with Mathlib's
-category `FDRep k G` of finite-dimensional representations, as monoidal categories.
+For a field $`k` and a monoid $`G`, this file identifies the category
+{name (full := TauCeti.FiniteHopfModuleCat)}`FiniteHopfModuleCat` over $`k` and $`k[G]` of
+finite-dimensional modules over the monoid algebra with Mathlib's category
+$`\operatorname{FDRep}(k, G)` of finite-dimensional representations, as monoidal categories.
 
-The equivalence `equivalenceFDRep k G` is the restriction to finite-dimensional objects of
-Mathlib's `Rep.equivalenceModuleMonoidAlgebra`: its functor `ofFDRep k G` sends a representation
-`V` to the `k[G]`-module `Representation.asModule V.ρ`, and after the inclusion into all
-`k[G]`-modules it agrees with the native functor (`ofFDRepCompInclIso`). The inverse
-`toFDRep k G` reads a module as the representation `Representation.ofModule'` on the same
-carrier. Both functors are the identity on underlying vector spaces; `FDRep.ofFDRepLinearEquiv`
-records this identification as a `k`-linear equivalence, and `ofFDRepCompForgetIso` packages it as
-a natural isomorphism of forgetful functors to `ModuleCat k`. Declarations whose first explicit
-argument is a representation live in the `FDRep` namespace, so that they support dot notation.
+The equivalence {forward}`TauCeti.FiniteHopfModuleCat.equivalenceFDRep` for $`k` and $`G` is the
+restriction to finite-dimensional objects of Mathlib's {name}`Rep.equivalenceModuleMonoidAlgebra`:
+its functor {forward}`TauCeti.FiniteHopfModuleCat.ofFDRep` for $`k` and $`G` sends a representation
+$`V` to the $`k[G]`-module {name}`Representation.asModule` of the representation {name}`FDRep.ρ` of
+$`V`, and after the inclusion into all $`k[G]`-modules it agrees with the native functor
+({forward (full := TauCeti.FiniteHopfModuleCat.ofFDRepCompInclIso)}`ofFDRepCompInclIso`). The
+inverse {forward}`TauCeti.FiniteHopfModuleCat.toFDRep` for $`k` and $`G` reads a module as the
+representation {name}`Representation.ofModule'` on the same carrier. Both functors are the identity
+on underlying vector spaces; {forward}`FDRep.ofFDRepLinearEquiv` records this identification as a
+$`k`-linear equivalence, and
+{forward (full := TauCeti.FiniteHopfModuleCat.ofFDRepCompForgetIso)}`ofFDRepCompForgetIso` packages
+it as a natural isomorphism of forgetful functors to {name}`ModuleCat` over $`k`. Declarations whose
+first explicit argument is a representation live in the {name}`FDRep` namespace, so that they
+support dot notation.
 
-The monoidal structure of `FiniteHopfModuleCat k k[G]` is the tensor product over `k`, on which
-`k[G]` acts through its coproduct `single g 1 ↦ single g 1 ⊗ single g 1`; this is the diagonal
-action used by the tensor product of `FDRep k G`. Accordingly `ofFDRep k G` is a monoidal functor,
-with tensor and unit comparisons given by the identity maps of underlying vector spaces
-(`FDRep.ofFDRepTensorEquiv` and `ofFDRepUnitEquiv`). The monoidal structure of the inverse is the
-one induced by the equivalence, so that `equivalenceFDRep k G` is a monoidal equivalence. This is
-a statement about the tensor product over `k`: when `G` is commutative, `ModuleCat k[G]` also has
-a tensor product over `k[G]`, which is not the one used here.
+The monoidal structure of {name (full := TauCeti.FiniteHopfModuleCat)}`FiniteHopfModuleCat` over
+$`k` and $`k[G]` is the tensor product over $`k`, on which $`k[G]` acts through its coproduct
+$`\operatorname{single}(g, 1) \mapsto \operatorname{single}(g, 1) \otimes \operatorname{single}(g, 1)`;
+this is the diagonal action used by the tensor product of $`\operatorname{FDRep}(k, G)`. Accordingly
+{forward}`TauCeti.FiniteHopfModuleCat.ofFDRep` for $`k` and $`G` is a monoidal functor, with tensor
+and unit comparisons given by the identity maps of underlying vector spaces
+({forward}`FDRep.ofFDRepTensorEquiv` and
+{forward (full := TauCeti.FiniteHopfModuleCat.ofFDRepUnitEquiv)}`ofFDRepUnitEquiv`). The monoidal
+structure of the inverse is the one induced by the equivalence, so that
+{forward}`TauCeti.FiniteHopfModuleCat.equivalenceFDRep` for $`k` and $`G` is a monoidal equivalence.
+This is a statement about the tensor product over $`k`: when $`G` is commutative, {name}`ModuleCat`
+over $`k[G]` also has a tensor product over $`k[G]`, which is not the one used here.
 
-For a finite monoid, `TauCeti.fdRepEquivalence` identifies `FDRep k G` with the finitely generated
-`k[G]`-modules instead, for its exact structure. Here `G` is an arbitrary monoid, and finiteness
-is measured over `k`, as the monoidal structure requires.
+For a finite monoid,
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Equivalence")}`TauCeti.fdRepEquivalence`
+identifies {name}`FDRep` of $`k` and $`G` with the finitely generated $`k[G]`-modules instead, for
+its exact structure. Here $`G` is an arbitrary monoid, and finiteness is measured over $`k`, as the
+monoidal structure requires.
 
 ## Main declarations
 
-* `TauCeti.FiniteHopfModuleCat.ofFDRep`, `TauCeti.FiniteHopfModuleCat.toFDRep`: the two functors.
-* `TauCeti.FiniteHopfModuleCat.equivalenceFDRep`: the equivalence
-  `FDRep k G ≌ FiniteHopfModuleCat k k[G]`.
-* `TauCeti.FiniteHopfModuleCat.ofFDRepCompInclIso`: the equivalence restricts Mathlib's
-  `Rep.equivalenceModuleMonoidAlgebra`.
-* `TauCeti.FiniteHopfModuleCat.ofFDRepCompForgetIso`: the equivalence commutes with the forgetful
-  functors to `ModuleCat k`.
-* `(TauCeti.FiniteHopfModuleCat.ofFDRep k G).Monoidal`: the functor is monoidal; with the induced
-  structure on its inverse, instance search finds `(equivalenceFDRep k G).IsMonoidal`.
+* {forward}`TauCeti.FiniteHopfModuleCat.ofFDRep`, {forward}`TauCeti.FiniteHopfModuleCat.toFDRep`:
+  the two functors.
+* {forward}`TauCeti.FiniteHopfModuleCat.equivalenceFDRep`: the equivalence of categories
+  $`\mathrm{FDRep}(k, G) \simeq \mathrm{FiniteHopfModuleCat}(k, k[G])`.
+* {forward}`TauCeti.FiniteHopfModuleCat.ofFDRepCompInclIso`: the equivalence restricts Mathlib's
+  {name}`Rep.equivalenceModuleMonoidAlgebra`.
+* {forward}`TauCeti.FiniteHopfModuleCat.ofFDRepCompForgetIso`: the equivalence commutes with the
+  forgetful functors to {name}`ModuleCat` over $`k`.
+* {name}`CategoryTheory.Functor.Monoidal` for {forward}`TauCeti.FiniteHopfModuleCat.ofFDRep` with
+  $`k` and $`G`: the functor is monoidal; with the induced structure on its inverse, instance search
+  finds {name}`CategoryTheory.Equivalence.IsMonoidal` for
+  {forward}`TauCeti.FiniteHopfModuleCat.equivalenceFDRep` with $`k` and $`G`.
 -/
 
 public noncomputable section
@@ -70,8 +88,8 @@ namespace TauCeti.FiniteHopfModuleCat
 
 variable (k G)
 
-/-- A finite-dimensional representation of `G`, regarded as a finite-dimensional module over the
-monoid algebra `k[G]`. An equivariant map is the same map, now `k[G]`-linear. -/
+/-- A finite-dimensional representation of {lean}`G`, regarded as a finite-dimensional module over
+the monoid algebra $`k[G]`. An equivariant map is the same map, now $`k[G]`-linear. -/
 -- The body is exposed so that the carrier of `(ofFDRep k G).obj V` is definitionally
 -- `Representation.asModule V.ρ`, as for Mathlib's `Rep.toModuleMonoidAlgebra`.
 @[expose] def ofFDRep : FDRep k G ⥤ FiniteHopfModuleCat k k[G] where
@@ -79,8 +97,8 @@ monoid algebra `k[G]`. An equivariant map is the same map, now `k[G]`-linear. -/
   map {V W} f := ofHom <| Representation.IntertwiningMap.equivLinearMapAsModule V.ρ W.ρ
     ⟨f.hom.hom.hom, fun g => congrArg (fun φ => φ.hom.hom) (f.comm g)⟩
 
-/-- A finite-dimensional `k[G]`-module, regarded as a finite-dimensional representation of `G`
-on the same carrier, with `g` acting as `MonoidAlgebra.single g 1`. -/
+/-- A finite-dimensional $`k[G]`-module, regarded as a finite-dimensional representation of
+{lean}`G` on the same carrier, with $`g` acting as {forward_lean}`MonoidAlgebra.single g 1`. -/
 -- The body is exposed so that the carrier of `(toFDRep k G).obj M` is definitionally `M`.
 @[expose] def toFDRep : FiniteHopfModuleCat k k[G] ⥤ FDRep k G where
   obj M := FDRep.of (Representation.ofModule' (k := k) (G := G) M)
@@ -105,27 +123,27 @@ def ofFDRepLinearEquiv (V : FDRep k G) : (ofFDRep k G).obj V ≃ₗ[k] V :=
       exact (Representation.asModuleEquiv_symm_map_smul V.ρ r x).symm }
 
 /-- The monoid algebra acts on the module attached to a representation through the extension of
-the representation to `k[G]`. -/
+the representation to $`k[G]`. -/
 @[simp]
 theorem ofFDRepLinearEquiv_smul (V : FDRep k G) (r : k[G]) (x : (ofFDRep k G).obj V) :
     ofFDRepLinearEquiv V (r • x) =
       Representation.asAlgebraHom V.ρ r (ofFDRepLinearEquiv V x) := (rfl)
 
-/-- The basis element `single g 1` of the monoid algebra acts on the module attached to a
-representation as `g` does. -/
+/-- The basis element {lean}`MonoidAlgebra.single g (1 : k)` of the monoid algebra acts on the
+module attached to a representation as {lean}`g` does. -/
 theorem ofFDRepLinearEquiv_single_smul (V : FDRep k G) (g : G) (x : (ofFDRep k G).obj V) :
     ofFDRepLinearEquiv V (MonoidAlgebra.single g (1 : k) • x) =
       V.ρ g (ofFDRepLinearEquiv V x) :=
   (Representation.single_smul V.ρ 1 g x).trans (one_smul k _)
 
-/-- Read back in the `k[G]`-module attached to a representation, the action of `g` is
-multiplication by the basis element `single g 1`. -/
+/-- Read back in the $`k[G]`-module attached to a representation, the action of {lean}`g` is
+multiplication by the basis element {lean}`MonoidAlgebra.single g (1 : k)`. -/
 theorem ofFDRepLinearEquiv_symm_ρ_apply (V : FDRep k G) (g : G) (x : V) :
     (ofFDRepLinearEquiv V).symm (V.ρ g x) =
       MonoidAlgebra.single g (1 : k) • (ofFDRepLinearEquiv V).symm x := by
   rw [LinearEquiv.symm_apply_eq, ofFDRepLinearEquiv_single_smul, LinearEquiv.apply_symm_apply]
 
-/-- A representation is isomorphic to the representation attached to its `k[G]`-module, by the
+/-- A representation is isomorphic to the representation attached to its $`k[G]`-module, by the
 identity map of the underlying vector space. -/
 def ofFDRepUnitIso (V : FDRep k G) : V ≅ (toFDRep k G).obj ((ofFDRep k G).obj V) :=
   Action.mkIso (ofFDRepLinearEquiv V).symm.toFGModuleCatIso fun g => by
@@ -155,25 +173,26 @@ namespace TauCeti.FiniteHopfModuleCat
 
 open FDRep (ofFDRepLinearEquiv)
 
-/-- The `k[G]`-linear map attached to an equivariant map is the same map. -/
+/-- The $`k[G]`-linear map attached to an equivariant map is the same map. -/
 @[simp]
 theorem ofFDRepLinearEquiv_ofFDRep_map_apply {V W : FDRep k G} (f : V ⟶ W)
     (x : (ofFDRep k G).obj V) :
     ofFDRepLinearEquiv W (((ofFDRep k G).map f).hom.hom x) =
       f.hom.hom.hom (ofFDRepLinearEquiv V x) := (rfl)
 
-/-- An element `g` acts on the representation attached to a `k[G]`-module as `single g 1`. -/
+/-- An element {lean}`g` acts on the representation attached to a $`k[G]`-module as
+{lean}`MonoidAlgebra.single g (1 : k)`. -/
 @[simp]
 theorem toFDRep_obj_ρ_apply (M : FiniteHopfModuleCat k k[G]) (g : G) (x : M) :
     ((toFDRep k G).obj M).ρ g x = MonoidAlgebra.single g (1 : k) • x := (rfl)
 
-/-- The equivariant map attached to a `k[G]`-linear map is the same map. -/
+/-- The equivariant map attached to a $`k[G]`-linear map is the same map. -/
 @[simp]
 theorem toFDRep_map_hom_hom_hom_apply {M N : FiniteHopfModuleCat k k[G]} (f : M ⟶ N)
     (x : (toFDRep k G).obj M) :
     ((toFDRep k G).map f).hom.hom.hom x = f.hom.hom x := (rfl)
 
-/-- A `k[G]`-module is isomorphic to the module attached to its representation, by the identity
+/-- A $`k[G]`-module is isomorphic to the module attached to its representation, by the identity
 map of the carrier. -/
 def fdRepCounitIso (M : FiniteHopfModuleCat k k[G]) :
     (ofFDRep k G).obj ((toFDRep k G).obj M) ≅ M :=
@@ -225,8 +244,8 @@ open FDRep (ofFDRepLinearEquiv ofFDRepLinearEquiv_symm_ρ_apply)
 
 variable (k G)
 
-/-- **Finite-dimensional representations of `G` are finite-dimensional `k[G]`-modules.** The
-functor is `ofFDRep k G` and the inverse is `toFDRep k G`. -/
+/-- *Finite-dimensional representations of {lean}`G` are finite-dimensional $`k[G]`-modules.* The
+functor is {lean}`ofFDRep k G` and the inverse is {lean}`toFDRep k G`. -/
 -- The body is exposed so that the functor and inverse are definitionally `ofFDRep k G` and
 -- `toFDRep k G`, which carry the monoidal structures below.
 @[expose] def equivalenceFDRep : FDRep k G ≌ FiniteHopfModuleCat k k[G] where
@@ -236,60 +255,60 @@ functor is `ofFDRep k G` and the inverse is `toFDRep k G`. -/
   counitIso := NatIso.ofComponents fdRepCounitIso fdRepCounitIso_hom_naturality
   functor_unitIso_comp := FDRep.ofFDRep_map_ofFDRepUnitIso_hom_comp_fdRepCounitIso_hom
 
-/-- The components of the unit of `equivalenceFDRep` are `FDRep.ofFDRepUnitIso`. -/
+/-- The components of the unit of {name}`equivalenceFDRep` are {name}`FDRep.ofFDRepUnitIso`. -/
 @[simp]
 theorem equivalenceFDRep_unitIso_hom_app (V : FDRep k G) :
     (equivalenceFDRep k G).unitIso.hom.app V = (FDRep.ofFDRepUnitIso V).hom := (rfl)
 
-/-- The components of the inverse unit of `equivalenceFDRep` are the inverses of
-`FDRep.ofFDRepUnitIso`. -/
+/-- The components of the inverse unit of {name}`equivalenceFDRep` are the inverses of
+{name}`FDRep.ofFDRepUnitIso`. -/
 @[simp]
 theorem equivalenceFDRep_unitIso_inv_app (V : FDRep k G) :
     (equivalenceFDRep k G).unitIso.inv.app V = (FDRep.ofFDRepUnitIso V).inv := (rfl)
 
-/-- The components of the counit of `equivalenceFDRep` are `fdRepCounitIso`. -/
+/-- The components of the counit of {name}`equivalenceFDRep` are {name}`fdRepCounitIso`. -/
 @[simp]
 theorem equivalenceFDRep_counitIso_hom_app (M : FiniteHopfModuleCat k k[G]) :
     (equivalenceFDRep k G).counitIso.hom.app M = (fdRepCounitIso M).hom := (rfl)
 
-/-- The components of the inverse counit of `equivalenceFDRep` are the inverses of
-`fdRepCounitIso`. -/
+/-- The components of the inverse counit of {name}`equivalenceFDRep` are the inverses of
+{name}`fdRepCounitIso`. -/
 @[simp]
 theorem equivalenceFDRep_counitIso_inv_app (M : FiniteHopfModuleCat k k[G]) :
     (equivalenceFDRep k G).counitIso.inv.app M = (fdRepCounitIso M).inv := (rfl)
 
-/-- The equivalence restricts Mathlib's equivalence `Rep.equivalenceModuleMonoidAlgebra` between
-all representations and all `k[G]`-modules: both send a representation `V` to
-`Representation.asModule V.ρ`. -/
+/-- The equivalence restricts Mathlib's equivalence {name}`Rep.equivalenceModuleMonoidAlgebra`
+between all representations and all $`k[G]`-modules: both send a representation $`V` to
+{name}`Representation.asModule` of the representation {name}`FDRep.ρ` of $`V`. -/
 def ofFDRepCompInclIso :
     ofFDRep k G ⋙ (toHopfModuleCat k k[G] : FiniteHopfModuleCat k k[G] ⥤ ModuleCat k[G]) ≅
       forget₂ (FDRep k G) (Rep k G) ⋙ Rep.toModuleMonoidAlgebra :=
   NatIso.ofComponents (fun _ => Iso.refl _) fun _ => by ext; rfl
 
-/-- The components of `ofFDRepCompInclIso` are identities. -/
+/-- The components of {name}`ofFDRepCompInclIso` are identities. -/
 @[simp]
 theorem ofFDRepCompInclIso_hom_app (V : FDRep k G) :
     (ofFDRepCompInclIso k G).hom.app V = 𝟙 _ := (rfl)
 
-/-- The components of the inverse of `ofFDRepCompInclIso` are identities. -/
+/-- The components of the inverse of {name}`ofFDRepCompInclIso` are identities. -/
 @[simp]
 theorem ofFDRepCompInclIso_inv_app (V : FDRep k G) :
     (ofFDRepCompInclIso k G).inv.app V = 𝟙 _ := (rfl)
 
-/-- The underlying vector space of the `k[G]`-module attached to a representation is the
+/-- The underlying vector space of the $`k[G]`-module attached to a representation is the
 underlying vector space of the representation. -/
 def ofFDRepCompForgetIso :
     ofFDRep k G ⋙ forgetToModule k k[G] ≅
       Action.forget (FGModuleCat k) G ⋙ forget₂ (FGModuleCat k) (ModuleCat k) :=
   NatIso.ofComponents (fun V => (ofFDRepLinearEquiv V).toModuleIso) fun _ => by ext; rfl
 
-/-- The forward map of `ofFDRepCompForgetIso` is `ofFDRepLinearEquiv`. -/
+/-- The forward map of {name}`ofFDRepCompForgetIso` is {name}`ofFDRepLinearEquiv`. -/
 @[simp]
 theorem ofFDRepCompForgetIso_hom_app (V : FDRep k G) :
     (ofFDRepCompForgetIso k G).hom.app V = ModuleCat.ofHom (ofFDRepLinearEquiv V).toLinearMap :=
   (rfl)
 
-/-- The inverse map of `ofFDRepCompForgetIso` is the inverse of `ofFDRepLinearEquiv`. -/
+/-- The inverse map of {name}`ofFDRepCompForgetIso` is the inverse of {name}`ofFDRepLinearEquiv`. -/
 @[simp]
 theorem ofFDRepCompForgetIso_inv_app (V : FDRep k G) :
     (ofFDRepCompForgetIso k G).inv.app V =
@@ -307,9 +326,9 @@ private theorem ofFDRepUnitEquiv_aux (g : G)
   rw [← ofFDRepLinearEquiv_symm_ρ_apply, FDRep.tensorUnit_ρ, LinearMap.id_apply, trivialEquiv_smul,
     (MonoidAlgebra.isGroupLikeElem_single_one g).counit_eq_one, one_mul]
 
-/-- The unit comparison of `ofFDRep k G`: the trivial module, on which `k[G]` acts through its
-counit, is the module attached to the trivial representation. On underlying vector spaces this
-is the identity of `k`. -/
+/-- The unit comparison of {lean}`ofFDRep k G`: the trivial module, on which $`k[G]` acts through
+its counit, is the module attached to the trivial representation. On underlying vector spaces this
+is the identity of {lean}`k`. -/
 def ofFDRepUnitEquiv :
     (𝟙_ (FiniteHopfModuleCat k k[G]) : FiniteHopfModuleCat k k[G]) ≃ₗ[k[G]]
       (ofFDRep k G).obj (𝟙_ (FDRep k G)) :=
@@ -321,19 +340,19 @@ def ofFDRepUnitEquiv :
     left_inv := e.left_inv
     right_inv := e.right_inv }
 
-/-- On underlying vector spaces, the unit comparison is the identity of `k`. -/
+/-- On underlying vector spaces, the unit comparison is the identity of {lean}`k`. -/
 theorem ofFDRepUnitEquiv_apply
     (r : (𝟙_ (FiniteHopfModuleCat k k[G]) : FiniteHopfModuleCat k k[G])) :
     ofFDRepUnitEquiv r = (ofFDRepLinearEquiv (𝟙_ (FDRep k G))).symm (trivialEquiv k k[G] r) :=
   (rfl)
 
-/-- On underlying vector spaces, the inverse unit comparison is the identity of `k`. -/
+/-- On underlying vector spaces, the inverse unit comparison is the identity of {lean}`k`. -/
 theorem ofFDRepUnitEquiv_symm_apply (x : (ofFDRep k G).obj (𝟙_ (FDRep k G))) :
     ofFDRepUnitEquiv.symm x =
       (trivialEquiv k k[G]).symm (ofFDRepLinearEquiv (𝟙_ (FDRep k G)) x) :=
   (rfl)
 
-/-- The unit comparison sends `r` to `r`. -/
+/-- The unit comparison sends {lean}`r` to {lean}`r`. -/
 -- Not a `simp` lemma: `simp` rewrites the carrier `(𝟙_ (FDRep k G)).V` in the type of its
 -- left-hand side.
 theorem ofFDRepLinearEquiv_ofFDRepUnitEquiv
@@ -364,9 +383,9 @@ private theorem ofFDRepTensorEquiv_aux (V W : FDRep k G) (g : G)
     exact (TensorProduct.map_tmul _ _ _ _).symm
   | add y z hy hz => simp only [map_add, hy, hz]
 
-/-- The tensor comparison of `ofFDRep k G`: the coproduct tensor product of the modules attached
-to two representations is the module attached to their tensor product. On underlying vector
-spaces this is the identity of `V ⊗[k] W`. -/
+/-- The tensor comparison of {lean}`ofFDRep k G`: the coproduct tensor product of the modules
+attached to two representations is the module attached to their tensor product. On underlying vector
+spaces this is the identity of $`V \otimes_{k} W`. -/
 def ofFDRepTensorEquiv (V W : FDRep k G) :
     ((ofFDRep k G).obj V ⊗ (ofFDRep k G).obj W : FiniteHopfModuleCat k k[G]) ≃ₗ[k[G]]
       (ofFDRep k G).obj (V ⊗ W) :=
@@ -380,14 +399,15 @@ def ofFDRepTensorEquiv (V W : FDRep k G) :
     left_inv := e.left_inv
     right_inv := e.right_inv }
 
-/-- On underlying vector spaces, the tensor comparison is the identity of `V ⊗[k] W`. -/
+/-- On underlying vector spaces, the tensor comparison is the identity of $`V \otimes_{k} W`. -/
 theorem ofFDRepTensorEquiv_apply (V W : FDRep k G)
     (x : ((ofFDRep k G).obj V ⊗ (ofFDRep k G).obj W : FiniteHopfModuleCat k k[G])) :
     ofFDRepTensorEquiv V W x = (ofFDRepLinearEquiv (V ⊗ W)).symm
       (TensorProduct.congr (ofFDRepLinearEquiv V) (ofFDRepLinearEquiv W)
         (tensorEquiv k k[G] _ _ x)) := (rfl)
 
-/-- On underlying vector spaces, the inverse tensor comparison is the identity of `V ⊗[k] W`. -/
+/-- On underlying vector spaces, the inverse tensor comparison is the identity of
+$`V \otimes_{k} W`. -/
 theorem ofFDRepTensorEquiv_symm_apply (V W : FDRep k G) (x : (ofFDRep k G).obj (V ⊗ W)) :
     (ofFDRepTensorEquiv V W).symm x = (tensorEquiv k k[G] _ _).symm
       ((TensorProduct.congr (ofFDRepLinearEquiv V) (ofFDRepLinearEquiv W)).symm
@@ -426,8 +446,9 @@ namespace TauCeti.FiniteHopfModuleCat
 
 open FDRep (ofFDRepLinearEquiv ofFDRepTensorEquiv ofFDRepLinearEquiv_ofFDRepTensorEquiv_tmul)
 
-/-- The functor from finite-dimensional representations to finite-dimensional `k[G]`-modules is
-monoidal, with tensor comparison `ofFDRepTensorEquiv` and unit comparison `ofFDRepUnitEquiv`. -/
+/-- The functor from finite-dimensional representations to finite-dimensional $`k[G]`-modules is
+monoidal, with tensor comparison {name}`ofFDRepTensorEquiv` and unit comparison
+{name}`ofFDRepUnitEquiv`. -/
 instance : (ofFDRep k G).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := ofFDRepUnitEquiv.toFiniteHopfModuleCatIso
@@ -475,13 +496,14 @@ instance : (ofFDRep k G).Monoidal :=
           ofFDRepLinearEquiv_ofFDRepUnitEquiv, LinearEquiv.map_smul]
         exact (ModuleCat.MonoidalCategory.rightUnitor_hom_apply _ _).symm }
 
-/-- The unit comparison of `ofFDRep k G` is `ofFDRepUnitEquiv`. -/
+/-- The unit comparison of {lean}`ofFDRep k G` is {name}`ofFDRepUnitEquiv`. -/
 @[simp]
 theorem ofFDRep_ε_hom_hom :
     (Functor.LaxMonoidal.ε (ofFDRep k G)).hom.hom = (ofFDRepUnitEquiv (G := G)).toLinearMap :=
   LinearEquiv.toFiniteHopfModuleCatIso_hom_hom _
 
-/-- The inverse unit comparison of `ofFDRep k G` is the inverse of `ofFDRepUnitEquiv`. -/
+/-- The inverse unit comparison of {lean}`ofFDRep k G` is the inverse of {name}`ofFDRepUnitEquiv`.
+-/
 @[simp]
 theorem ofFDRep_η_hom_hom :
     (Functor.OplaxMonoidal.η (ofFDRep k G)).hom.hom =
@@ -490,8 +512,8 @@ theorem ofFDRep_η_hom_hom :
 
 instance : (equivalenceFDRep k G).functor.Monoidal := inferInstanceAs (ofFDRep k G).Monoidal
 
-/-- The functor from finite-dimensional `k[G]`-modules to finite-dimensional representations is
-monoidal, with the structure induced by the monoidal equivalence `equivalenceFDRep k G`. -/
+/-- The functor from finite-dimensional $`k[G]`-modules to finite-dimensional representations is
+monoidal, with the structure induced by the monoidal equivalence {lean}`equivalenceFDRep k G`. -/
 instance : (toFDRep k G).Monoidal := (equivalenceFDRep k G).inverseMonoidal
 
 instance : (equivalenceFDRep k G).inverse.Monoidal := inferInstanceAs (toFDRep k G).Monoidal
@@ -503,13 +525,14 @@ namespace FDRep
 open TauCeti (FiniteHopfModuleCat)
 open TauCeti.FiniteHopfModuleCat (ofFDRep)
 
-/-- The tensor comparison of `ofFDRep k G` is `ofFDRepTensorEquiv`. -/
+/-- The tensor comparison of {lean}`ofFDRep k G` is {name}`ofFDRepTensorEquiv`. -/
 @[simp]
 theorem ofFDRep_μ_hom_hom (V W : FDRep k G) :
     (Functor.LaxMonoidal.μ (ofFDRep k G) V W).hom.hom = (ofFDRepTensorEquiv V W).toLinearMap :=
   LinearEquiv.toFiniteHopfModuleCatIso_hom_hom _
 
-/-- The inverse tensor comparison of `ofFDRep k G` is the inverse of `ofFDRepTensorEquiv`. -/
+/-- The inverse tensor comparison of {lean}`ofFDRep k G` is the inverse of
+{name}`ofFDRepTensorEquiv`. -/
 @[simp]
 theorem ofFDRep_δ_hom_hom (V W : FDRep k G) :
     (Functor.OplaxMonoidal.δ (ofFDRep k G) V W).hom.hom =

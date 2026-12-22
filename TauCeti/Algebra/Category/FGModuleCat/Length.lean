@@ -33,7 +33,8 @@ $`A`.
 
 A monomorphism of {name}`FGModuleCat` $`A` is injective
 ({name}`FGModuleCat.preservesMonomorphisms_ι`), so the subobjects of $`X` in {name}`FGModuleCat`
-$`A` embed into the submodules of `X.obj`
+$`A` embed into the submodules of the underlying module
+{name}`CategoryTheory.ObjectProperty.FullSubcategory.obj` of $`X`
 ({name}`CategoryTheory.ObjectProperty.subobjectOrderEmbedding`), giving that the length of $`X` is
 at most its {name}`Module.length` over $`A` as a module, and every finitely generated submodule is
 in the image. If the underlying module of $`X` is Noetherian, all its submodules are finitely

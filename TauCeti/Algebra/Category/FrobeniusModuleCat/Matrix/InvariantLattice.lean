@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.InvariantLattice
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Matrix.Category
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Matrix.Operations
 
+set_option doc.verso true
+
 /-!
 # The matrix criterion for invariant lattices
 
@@ -18,7 +20,7 @@ are integral. Conversely, an invertible integral system matrix preserves the int
 of its basis. The matrix criterion gives preservation under direct sums, tensor products and
 duals.
 
-We use `Module.Basis.extendOfIsFullLattice` to pass from a lattice basis to a basis over
+We use {name}`Module.Basis.extendOfIsFullLattice` to pass from a lattice basis to a basis over
 the fraction field.
 -/
 
@@ -85,7 +87,7 @@ private theorem repr_frobenius_of_systemMatrix_eq_map (hρ : Semiconj (algebraMa
   exact funext fun i ↦ (RingHom.map_mulVec (algebraMap R K) (B⁻¹).val (ρ ∘ v) i).symm
 
 include hρ in
-/-- When the system matrix is invertible over `R`, the `R`-span of the ambient basis
+/-- When the system matrix is invertible over {lean}`R`, the {lean}`R`-span of the ambient basis
 is preserved by the forward and inverse Frobenius. -/
 theorem invariant_span_of_systemMatrix_eq_map [FaithfulSMul R K]
     (b : Basis ι K M.carrier) (B : GL ι R)
@@ -113,8 +115,8 @@ theorem invariant_span_of_systemMatrix_eq_map [FaithfulSMul R K]
     exact (b.mem_span_iff_repr_mem R y).mpr fun i ↦ ⟨_, (congrFun hy i).symm⟩
 
 include hρ in
-/-- A system matrix in a finite basis that is invertible over `R` gives a full invariant
-lattice. Both the matrix and its inverse have coefficients in `R`. -/
+/-- A system matrix in a finite basis that is invertible over {lean}`R` gives a full invariant
+lattice. Both the matrix and its inverse have coefficients in {lean}`R`. -/
 theorem hasInvariantLattice_of_systemMatrix_eq_map [FaithfulSMul R K]
     (b : Basis ι K M.carrier) (B : GL ι R)
     (hB : M.systemMatrix b = GeneralLinearGroup.map (algebraMap R K) B) :

@@ -9,56 +9,60 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Head
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Projective.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Specialization
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Cartan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting a nonnegative grading with split or semisimple degree-zero part
 
-Let `A` be a finite-dimensional nonnegatively graded algebra over a field. Suppose that its
+Let $`A` be a finite-dimensional nonnegatively graded algebra over a field. Suppose that its
 degree-zero part is spanned by a complete family of nonzero orthogonal idempotents. Forgetting
-the grading identifies graded `G₀` specialized at `q = 1` with ordinary `G₀`.
+the grading identifies graded $`G_0` specialized at $`q = 1` with ordinary $`G_0`.
 
-The heads `Sᵢ = A eᵢ / A₊ eᵢ` provide the comparison: their underlying modules are pairwise
+The heads $`S_i = A e_i / A_+ e_i` provide the comparison: their underlying modules are pairwise
 nonisomorphic simples and exhaust the ordinary simples. Their graded classes are already a
 Laurent basis, so the forgetful map carries the specialized basis to the ordinary simple-class
 basis. The inverse sends an ordinary simple class to the corresponding specialized head class.
 No finite-global-dimension assumption is needed, and arbitrary ordinary modules need not admit
 a grading.
 
-The same holds over a field that does not split the simple modules. Let the degree-zero part
-instead be a semisimple ring, and let the `eᵢ` be a complete family of orthogonal primitive
-idempotents of degree zero whose left ideals `A eᵢ` are pairwise nonisomorphic. The heads `Sᵢ`
-are again simple, they are pairwise nonisomorphic as ungraded modules, and their graded classes
-form a Laurent basis (`TauCeti.gradedIdempotentHeadBasisOfPrimitive`); only the diagonal
-idempotent coordinates change, from `1` to `dim_k End_A(Sᵢ)`. Together with the projective
-comparison `TauCeti.gradedIdempotentProjectiveForgetK0Equiv`, this identifies the ordinary Cartan
-matrix in the projectives `A eᵢ` and the simples `Sᵢ` with the graded Cartan matrix evaluated at
-`q = 1`.
+The same holds over a field that does not split the simple modules. Let the degree-zero part instead
+be a semisimple ring, and let the $`e_i` be a complete family of orthogonal primitive idempotents of
+degree zero whose left ideals $`A e_i` are pairwise nonisomorphic. The heads $`S_i` are again
+simple, they are pairwise nonisomorphic as ungraded modules, and their graded classes form a Laurent
+basis ({name}`TauCeti.gradedIdempotentHeadBasisOfPrimitive`); only the diagonal idempotent
+coordinates change, from $`1` to $`\dim_k \operatorname{End}_A(S_i)`. Together with the projective
+comparison
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Specialization")}`TauCeti.gradedIdempotentProjectiveForgetK0Equiv`,
+this identifies the ordinary Cartan matrix in the projectives $`A e_i` and the simples $`S_i` with
+the graded Cartan matrix evaluated at $`q = 1`.
 
 ## Main definitions
 
-* `TauCeti.gradedIdempotentHeadForgetK0Equiv`: forgetting the grading identifies `G₀^gr` at
-  `q = 1` with ordinary `G₀`, for a split degree-zero part.
-* `TauCeti.gradedIdempotentHeadForgetK0EquivOfPrimitive`: the same for primitive idempotents
-  over a semisimple degree-zero part.
+* {forward}`TauCeti.gradedIdempotentHeadForgetK0Equiv`: forgetting the grading identifies
+  $`G_0^{\mathrm{gr}}` at $`q = 1` with ordinary $`G_0`, for a split degree-zero part.
+* {forward}`TauCeti.gradedIdempotentHeadForgetK0EquivOfPrimitive`: the same for primitive
+  idempotents over a semisimple degree-zero part.
 
 ## Main results
 
-* `TauCeti.isExhaustiveSimpleFamily_gradedIdempotentHead` and
-  `TauCeti.isExhaustiveSimpleFamily_gradedPositiveMulQuotient_of_isPrimitiveIdempotent`: the
-  underlying heads exhaust the ordinary simple modules.
-* `TauCeti.gradedFiniteProjectiveModulesForgetK0_basis_gradedIdempotentProjectiveBasisOfPrimitive`
-  and `TauCeti.gradedFiniteModulesForgetK0_basis_gradedIdempotentHeadBasisOfPrimitive`: at
-  `q = 1`, the primitive idempotent projective and head bases forget to the ordinary bases.
-* `TauCeti.cartanMatrix_span_singleton_eq_map_gradedCartanMatrix`: in the primitive idempotent
-  bases, the ordinary Cartan matrix is the graded Cartan matrix at `q = 1`.
+* {forward}`TauCeti.isExhaustiveSimpleFamily_gradedIdempotentHead` and
+  {forward}`TauCeti.isExhaustiveSimpleFamily_gradedPositiveMulQuotient_of_isPrimitiveIdempotent`:
+  the underlying heads exhaust the ordinary simple modules.
+* {forward}`TauCeti.gradedFiniteProjectiveModulesForgetK0_basis_gradedIdempotentProjectiveBasisOfPrimitive`
+  and {forward}`TauCeti.gradedFiniteModulesForgetK0_basis_gradedIdempotentHeadBasisOfPrimitive`: at
+  $`q = 1`, the primitive idempotent projective and head bases forget to the ordinary bases.
+* {forward}`TauCeti.cartanMatrix_span_singleton_eq_map_gradedCartanMatrix`: in the primitive
+  idempotent bases, the ordinary Cartan matrix is the graded Cartan matrix at $`q = 1`.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Sections 2.3--2.4, for graded
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Sections 2.3--2.4, for graded
   simple modules and the passage to underlying modules.
-* Z. Dancso and A. Licata, *Koszul algebras and flow lattices*, Section 2.2, for specialization
-  of the graded Grothendieck group at `q = 1`.
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* Z. Dancso and A. Licata, _Koszul algebras and flow lattices_, Section 2.2, for specialization
+  of the graded Grothendieck group at $`q = 1`.
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for positively graded rings with semisimple degree-zero part.
 -/
 
@@ -96,7 +100,7 @@ theorem isExhaustiveSimpleFamily_gradedIdempotentHead : IsExhaustiveSimpleFamily
     (fun _ ↦ ⟨Iso.refl _⟩)
 
 include hneg he hspan hne in
-/-- **Forgetting grading identifies `G₀^gr` at `q = 1` with ordinary `G₀`** for a
+/-- *Forgetting grading identifies $`G_0^{\mathrm{gr}}` at $`q = 1` with ordinary $`G_0`* for a
 finite-dimensional nonnegatively graded algebra whose degree-zero part is spanned by nonzero
 complete orthogonal idempotents. -/
 def gradedIdempotentHeadForgetK0Equiv :
@@ -138,7 +142,7 @@ theorem gradedIdempotentHeadForgetK0Equiv_mk_of (M : (gradedFiniteModules 𝒜).
   rw [← LinearEquiv.coe_toLinearMap, gradedIdempotentHeadForgetK0Equiv_toLinearMap]
   exact gradedFiniteModulesForgetK0_mk_of 𝒜 M
 
-/-- The inverse sends the class of an ordinary idempotent head to its graded class at `q = 1`. -/
+/-- The inverse sends the class of an ordinary idempotent head to its graded class at $`q = 1`. -/
 -- As above, avoid rewriting inside generic equivalence inverse laws automatically.
 theorem gradedIdempotentHeadForgetK0Equiv_symm_head (i : I) :
     (gradedIdempotentHeadForgetK0Equiv hneg he he₀ hspan hne).symm (ExactK0.of.{uA} (T i)) =
@@ -170,10 +174,10 @@ theorem isExhaustiveSimpleFamily_gradedPositiveMulQuotient_of_isPrimitiveIdempot
     (fun _ ↦ ⟨Iso.refl _⟩)
 
 include hneg he hprim hnoniso in
-/-- **Forgetting grading identifies `G₀^gr` at `q = 1` with ordinary `G₀`** for a
+/-- *Forgetting grading identifies $`G_0^{\mathrm{gr}}` at $`q = 1` with ordinary $`G_0`* for a
 finite-dimensional nonnegatively graded algebra whose degree-zero part is a semisimple ring,
-given a complete family of orthogonal primitive idempotents `eᵢ` of degree zero whose left ideals
-`A eᵢ` are pairwise nonisomorphic. The field need not split the simple modules. -/
+given a complete family of orthogonal primitive idempotents $`e_i` of degree zero whose left ideals
+$`A e_i` are pairwise nonisomorphic. The field need not split the simple modules. -/
 def gradedIdempotentHeadForgetK0EquivOfPrimitive :
     LaurentSpecialization (1 : ℤˣ)
         (LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜)) ≃ₗ[ℤ]
@@ -211,7 +215,7 @@ theorem gradedIdempotentHeadForgetK0EquivOfPrimitive_mk_of
   rw [← LinearEquiv.coe_toLinearMap, gradedIdempotentHeadForgetK0EquivOfPrimitive_toLinearMap]
   exact gradedFiniteModulesForgetK0_mk_of 𝒜 M
 
-/-- The inverse sends the class of an ordinary head to its graded class at `q = 1`. -/
+/-- The inverse sends the class of an ordinary head to its graded class at $`q = 1`. -/
 -- As above, avoid rewriting inside generic equivalence inverse laws automatically.
 theorem gradedIdempotentHeadForgetK0EquivOfPrimitive_symm_head (i : I) :
     (gradedIdempotentHeadForgetK0EquivOfPrimitive hneg he he₀ hprim hnoniso).symm
@@ -223,8 +227,8 @@ theorem gradedIdempotentHeadForgetK0EquivOfPrimitive_symm_head (i : I) :
   exact gradedFiniteModulesForgetK0EquivOfSimpleFamilies_symm_simple ..
 
 omit [IsSemisimpleRing (𝒜 0)] in
-/-- At `q = 1`, the graded projective basis `[A eᵢ]` forgets to the ordinary projective basis
-`[A eᵢ]`. -/
+/-- At $`q = 1`, the graded projective basis $`[A e_i]` forgets to the ordinary projective basis
+$`[A e_i]`. -/
 theorem gradedFiniteProjectiveModulesForgetK0_basis_gradedIdempotentProjectiveBasisOfPrimitive
     [IsArtinianRing A] (i : I) :
     gradedFiniteProjectiveModulesForgetK0 𝒜 (LaurentSpecialization.basis (1 : ℤˣ)
@@ -242,7 +246,7 @@ theorem gradedFiniteProjectiveModulesForgetK0_basis_gradedIdempotentProjectiveBa
     gradedIdempotentProjectiveBasisOfPrimitive_apply, gradedFiniteProjectiveModulesForgetK0_mk_of,
     gradedFiniteProjectiveModulesForget_obj]
 
-/-- At `q = 1`, the graded head basis `[Sᵢ]` forgets to the ordinary simple-class basis of the
+/-- At $`q = 1`, the graded head basis $`[S_i]` forgets to the ordinary simple-class basis of the
 underlying heads. -/
 theorem gradedFiniteModulesForgetK0_basis_gradedIdempotentHeadBasisOfPrimitive
     [IsArtinianRing A]
@@ -259,11 +263,11 @@ theorem gradedFiniteModulesForgetK0_basis_gradedIdempotentHeadBasisOfPrimitive
     gradedFiniteModulesForget_obj]
 
 include hneg he hprim hnoniso in
-/-- **The Cartan matrix is the graded Cartan matrix at `q = 1`** in the bases given by a complete
-family of orthogonal primitive idempotents `eᵢ` of degree zero with pairwise nonisomorphic left
-ideals, over a semisimple degree-zero part: the ungraded matrix in the projectives `A eᵢ` and the
-underlying heads `Sᵢ` is the evaluation at one of the graded matrix in the graded projectives
-`A eᵢ` and the graded heads `Sᵢ`. -/
+/-- *The Cartan matrix is the graded Cartan matrix at $`q = 1`* in the bases given by a complete
+family of orthogonal primitive idempotents $`e_i` of degree zero with pairwise nonisomorphic left
+ideals, over a semisimple degree-zero part: the ungraded matrix in the projectives $`A e_i` and the
+underlying heads $`S_i` is the evaluation at one of the graded matrix in the graded projectives
+$`A e_i` and the graded heads $`S_i`. -/
 theorem cartanMatrix_span_singleton_eq_map_gradedCartanMatrix :
     letI : IsArtinianRing A := IsArtinianRing.of_finite k A
     letI : ∀ i, IsSimpleModule A (T i) := fun i ↦

@@ -13,22 +13,26 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.Subcategory
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
 import Mathlib.LinearAlgebra.Dimension.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for difference modules
 
-An equivariant ring map between commutative rings with automorphisms induces
-restriction of scalars on difference modules. The operator stays the same on elements,
-and the equivariance of the ring map gives semilinearity for the restricted action.
-Restriction is exact and preserves finite projectivity when the target ring is finite
-projective over the source. Over fields, the restricted dimension is given by the tower law.
-Extension of scalars is left adjoint to restriction (`extendRestrictScalarsAdj`), and
-restriction satisfies the projection formula
-`restrictScalars N ⊗ M ≅ restrictScalars (N ⊗ extendScalars M)` (`restrictScalarsTensorIso`).
+An equivariant ring map between commutative rings with automorphisms induces restriction of scalars
+on difference modules. The operator stays the same on elements, and the equivariance of the ring map
+gives semilinearity for the restricted action. Restriction is exact and preserves finite
+projectivity when the target ring is finite projective over the source. Over fields, the restricted
+dimension is given by the tower law. Extension of scalars is left adjoint to restriction
+({forward (full := TauCeti.FrobeniusModuleCat.extendRestrictScalarsAdj)}`extendRestrictScalarsAdj`),
+and restriction satisfies the projection formula
+$`\operatorname{restrictScalars}(N) \otimes M \cong \operatorname{restrictScalars}(N \otimes \operatorname{extendScalars}(M))`
+({forward (full := TauCeti.FrobeniusModuleCat.restrictScalarsTensorIso)}`restrictScalarsTensorIso`).
 
 This construction applies to the restriction of local systems through ramification, for
 example in Ramis, Sauloy and Zhang, *Local analytic classification of q-difference
-equations*, §2.2.2, and van der Put and Reversat, *Galois theory of q-difference equations*,
+equations*, §2.2.2, and van der Put and Reversat, _Galois theory of q-difference equations_,
 §1.4.
 -/
 
@@ -280,7 +284,7 @@ private theorem extendRestrictScalarsAdj_homEquiv_hom_f
   exact homMkOfFrobenius_hom_f (M := M) (N := (restrictScalars f h).obj N)
     ((ModuleCat.extendRestrictScalarsAdj f).homEquiv M.carrier N.carrier φ.hom.f) _
 
-/-- The adjunction equivalence evaluates a map out of an extended module at `1 ⊗ m`. -/
+/-- The adjunction equivalence evaluates a map out of an extended module at $`1 \otimes m`. -/
 theorem extendRestrictScalarsAdj_homEquiv_apply
     (M : FrobeniusModuleCat (σ : R →+* R)) (N : FrobeniusModuleCat (τ : S →+* S))
     (φ : (extendScalars f h).obj M ⟶ N) (m : M.carrier) :
@@ -291,7 +295,8 @@ theorem extendRestrictScalarsAdj_homEquiv_apply
   rw [restrictScalarsCompForgetIso_hom_app_apply, extendRestrictScalarsAdj_homEquiv_hom_f]
   exact ModuleCat.extendRestrictScalarsAdj_homEquiv_apply φ.hom.f m
 
-/-- The inverse adjunction equivalence sends `1 ⊗ m` to the value of the original map at `m`. -/
+/-- The inverse adjunction equivalence sends $`1 \otimes m` to the value of the original map at
+{lean}`m`. -/
 @[simp]
 theorem extendRestrictScalarsAdj_homEquiv_symm_apply_one_tmul
     (M : FrobeniusModuleCat (σ : R →+* R)) (N : FrobeniusModuleCat (τ : S →+* S))
@@ -305,8 +310,10 @@ theorem extendRestrictScalarsAdj_homEquiv_symm_apply_one_tmul
   rw [Equiv.apply_symm_apply] at h1
   exact h1.symm
 
-/-- **Projection formula for difference modules.** Restriction of scalars commutes with tensoring
-against an extended module: `(restrictScalars N) ⊗ M ≅ restrictScalars (N ⊗ extendScalars M)`. -/
+/-- *Projection formula for difference modules.* Restriction of scalars commutes with tensoring
+against an extended module:
+$`(\operatorname{restrictScalars}(N)) \otimes M \cong \operatorname{restrictScalars}(N \otimes \operatorname{extendScalars}(M))`.
+-/
 def restrictScalarsTensorIso (N : FrobeniusModuleCat (τ : S →+* S))
     (M : FrobeniusModuleCat (σ : R →+* R)) :
     (restrictScalars f h).obj N ⊗ M ≅
@@ -345,7 +352,7 @@ def restrictScalarsTensorIso (N : FrobeniusModuleCat (τ : S →+* S))
     exact (congrArg _ hl).trans <| (hinv (N.frobenius n) (M.frobenius m)).trans <|
       hr.symm.trans (congrArg _ (hinv n m).symm)
 
-/-- The forward projection formula map sends `n ⊗ m` to `n ⊗ (1 ⊗ m)`. -/
+/-- The forward projection formula map sends $`n \otimes m` to $`n \otimes (1 \otimes m)`. -/
 @[simp]
 theorem restrictScalarsTensorIso_hom_apply_tmul (N : FrobeniusModuleCat (τ : S →+* S))
     (M : FrobeniusModuleCat (σ : R →+* R)) (n : ((restrictScalars f h).obj N).carrier)
@@ -359,7 +366,8 @@ theorem restrictScalarsTensorIso_hom_apply_tmul (N : FrobeniusModuleCat (τ : S 
     restrictScalarsCompForgetIso_inv_app_apply f h, restrictScalarsTensorIso, isoMk_hom_hom_f]
   exact ModuleCat.extendScalarsCompTensorLeftIso_inv_app_tmul f N.carrier M.carrier n m
 
-/-- The inverse projection formula map sends `n ⊗ (s ⊗ m)` to `(s • n) ⊗ m`. -/
+/-- The inverse projection formula map sends $`n \otimes (s \otimes m)` to $`(s \cdot n) \otimes m`.
+-/
 @[simp]
 theorem restrictScalarsTensorIso_inv_apply_tmul (N : FrobeniusModuleCat (τ : S →+* S))
     (M : FrobeniusModuleCat (σ : R →+* R)) (n : N.carrier) (s : S) (m : M.carrier) :

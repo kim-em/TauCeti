@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.MatlisDuality.ArtinAlgebra
 
 import TauCeti.Algebra.Category.ModuleCat.Algebra
 
+set_option doc.verso true
+
 /-!
 # Enough injectives for finitely generated modules over an Artin algebra
 

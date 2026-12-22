@@ -12,35 +12,37 @@ public import TauCeti.RingTheory.MatlisDuality.Nakayama.Basic
 
 import TauCeti.Algebra.Category.FGModuleCat.Projective
 import TauCeti.CategoryTheory.Linear.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Nakayama equivalence for Artin algebras
 
-For an Artin algebra `A` over a commutative Artinian ring `R`, fix an injective hull `E`
-of `R ⧸ J(R)`. The Nakayama functor `ν = Hom_R(Hom_A(-, A), E)` is an `R`-linear
-equivalence from the finitely generated projective left `A`-modules to the finitely
-generated injective left `A`-modules. Its action on maps is precomposition through
-both duals.
+For an Artin algebra $`A` over a commutative Artinian ring $`R`, fix an injective hull $`E` of
+$`R / J(R)`. The Nakayama functor $`\nu = \operatorname{Hom}_R(\operatorname{Hom}_A(-, A), E)` is an
+$`R`-linear equivalence from the finitely generated projective left $`A`-modules to the finitely
+generated injective left $`A`-modules. Its action on maps is precomposition through both duals.
 
-The functor is the composite of the regular dual `ModuleCat.regularDual` (from
-`TauCeti/Algebra/Category/ModuleCat/RegularDual.lean`) and the right Matlis dual
-`ModuleCat.matlisDualOp`, restricted to the two full subcategories. Full faithfulness is
-`TauCeti.IsInjectiveEnvelope.bijective_mapOp_lcomp`. Essential surjectivity is
-`TauCeti.IsInjectiveEnvelope.moduleInjective_iff_exists_linearEquiv`, which rests on
-`TauCeti.IsInjectiveEnvelope.nakayamaEquiv`.
+The functor is the composite of the regular dual {name}`ModuleCat.regularDual` (from
+{module}`TauCeti.Algebra.Category.ModuleCat.RegularDual`) and the right Matlis dual
+{name}`ModuleCat.matlisDualOp`, restricted to the two full subcategories. Full faithfulness is
+{name}`TauCeti.IsInjectiveEnvelope.bijective_mapOp_lcomp`. Essential surjectivity is
+{name}`TauCeti.IsInjectiveEnvelope.moduleInjective_iff_exists_linearEquiv`, which rests on
+{name}`TauCeti.IsInjectiveEnvelope.nakayamaEquiv`.
 
 ## Main definitions
 
-* `TauCeti.IsInjectiveEnvelope.nakayamaFunctor`: the Nakayama functor `ν`.
-* `TauCeti.IsInjectiveEnvelope.nakayamaFunctorObjIso`: the underlying module of `ν P` is
-  `D_R (Hom_A(P, A))`.
-* `TauCeti.IsInjectiveEnvelope.nakayamaEquivalence`: `ν` as an equivalence.
+* {forward}`TauCeti.IsInjectiveEnvelope.nakayamaFunctor`: the Nakayama functor $`\nu`.
+* {forward}`TauCeti.IsInjectiveEnvelope.nakayamaFunctorObjIso`: the underlying module of $`\nu P` is
+  $`D_R (\operatorname{Hom}_A(P, A))`.
+* {forward}`TauCeti.IsInjectiveEnvelope.nakayamaEquivalence`: $`\nu` as an equivalence.
 
-The modules live in any universe `max v w z` containing the universes of `A` and `E`.
+The modules live in any universe $`\max(v, w, z)` containing the universes of $`A` and $`E`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Theorem II.3.3 and Proposition II.4.3.
 -/
 
@@ -72,8 +74,8 @@ private instance : (nakayamaAux.{u, v, w, z} R A E).Additive := by
   unfold nakayamaAux
   infer_instance
 
-/-- The value of `nakayamaAux` at `P` is `D_R (Hom_A(P, A))`, where `R` acts on the regular dual
-through its action on linear maps. -/
+/-- The value of {name}`nakayamaAux` at {lean}`P` is $`D_R (\operatorname{Hom}_A(P, A))`, where
+{lean}`R` acts on the regular dual through its action on linear maps. -/
 private def nakayamaAuxObjEquiv
     (P : (isProjective (FGModuleCat.{max v w z} A)).FullSubcategory) :
     (nakayamaAux.{u, v, w, z} R A E).obj P ≃ₗ[A] MatlisDual R E (Module.Dual A P.obj) :=
@@ -98,8 +100,8 @@ private theorem injective_nakayamaAux_obj
   have : Injective M := FGModuleCat.injective_of_moduleInjective M
   exact Injective.of_iso ((ModuleCat.isFG A).isoMk (nakayamaAuxObjEquiv P).symm.toModuleIso) this
 
-/-- The Nakayama functor takes a finitely generated projective left module `P` to the
-finitely generated injective left module `D_R (Hom_A(P, A))`. It is the regular dual followed
+/-- The Nakayama functor takes a finitely generated projective left module $`P` to the finitely
+generated injective left module $`D_R (\operatorname{Hom}_A(P, A))`. It is the regular dual followed
 by the right Matlis dual. -/
 def nakayamaFunctor :
     (isProjective (FGModuleCat.{max v w z} A)).FullSubcategory ⥤
@@ -213,7 +215,7 @@ instance : (hi.nakayamaFunctor.{u, v, w, z} (A := A)).EssSurj where
 instance : (hi.nakayamaFunctor.{u, v, w, z} (A := A)).IsEquivalence where
 
 /-- The Nakayama equivalence from finitely generated projective to finitely generated injective
-left modules over an Artin algebra. Its forward functor is `nakayamaFunctor`. -/
+left modules over an Artin algebra. Its forward functor is {name}`nakayamaFunctor`. -/
 def nakayamaEquivalence :
     (isProjective (FGModuleCat.{max v w z} A)).FullSubcategory ≌
       (isInjective (FGModuleCat.{max v w z} A)).FullSubcategory :=

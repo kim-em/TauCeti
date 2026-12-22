@@ -14,15 +14,17 @@ import TauCeti.Algebra.Module.Submodule.Finite
 import TauCeti.CategoryTheory.Exact.ExtOrthogonal.AdditiveClosure
 import TauCeti.CategoryTheory.Preadditive.Projectivization.Basic
 
+set_option doc.verso true
+
 /-!
 # Generation by a tilting module
 
 Over a left Noetherian ring, every finitely generated module in the positive right
-Ext orthogonal of a classical tilting module `T` is a quotient of a finite sum of
-copies of `T`. The reverse implication holds when the projective dimension is at
+Ext orthogonal of a classical tilting module $`T` is a quotient of a finite sum of
+copies of $`T`. The reverse implication holds when the projective dimension is at
 most one, even for a finitely generated quotient of an arbitrary product. In that
-case the trace of `T` in any finitely generated module is the part in the Ext
-orthogonal and the quotient receives only zero maps from `T`.
+case the trace of $`T` in any finitely generated module is the part in the Ext
+orthogonal and the quotient receives only zero maps from $`T`.
 
 The generation argument only needs a finite coresolution of a separator. The
 quotient and trace results only require vanishing of the first self-extension
@@ -32,7 +34,7 @@ group and projective dimension at most one.
 
 * S. Brenner and M. C. R. Butler, *Generalizations of the Bernstein–Gelfand–Ponomarev
   reflection functors*, Lecture Notes in Mathematics 832 (1980), 103–169.
-* Y. Miyashita, *Tilting modules of finite projective dimension*, Mathematische
+* Y. Miyashita, _Tilting modules of finite projective dimension_, Mathematische
   Zeitschrift 193 (1986), 113–146, Section 1.
 -/
 
@@ -51,8 +53,8 @@ section Orthogonal
 
 variable [HasExt.{w} (FGModuleCat.{v} A)] (T : FGModuleCat.{v} A) {M : FGModuleCat.{v} A}
 
-/-- If a separator has a finite coresolution by `add T`, then `T` has full trace
-in every object of its positive right Ext orthogonal. -/
+/-- If a separator has a finite coresolution by $`\operatorname{add}(T)`, then {lean}`T` has full
+trace in every object of its positive right Ext orthogonal. -/
 theorem trace_eq_top_of_positiveExtRightOrthogonal {G : FGModuleCat.{v} A}
     (hG : IsSeparator G) (hc : (additiveClosure T).op.hasFiniteResolution (op G))
     (hM : (additiveClosure T).positiveExtRightOrthogonal.{w} M) :
@@ -129,9 +131,9 @@ theorem positiveExtRightOrthogonal_of_surjective_pi
     rw [Ext.mk₀_comp_mk₀, ← hb, ← Ext.mk₀_comp_mk₀]
     exact hS.extClass_comp_assoc (Ext.mk₀ b)
 
-/-- If `T` has projective dimension at most one and no self-extensions, its trace in any
-`M` belongs to the positive right Ext orthogonal of `T`. The quotient receives only
-zero maps from `T`. -/
+/-- If {lean}`T` has projective dimension at most one and no self-extensions, its trace in any
+{lean}`M` belongs to the positive right Ext orthogonal of {lean}`T`. The quotient receives only
+zero maps from {lean}`T`. -/
 theorem trace_decomposition (T M : FGModuleCat.{v} A)
     (hT : Subsingleton (Ext.{w} T T 1)) (hd : HasProjectiveDimensionLE T 1) :
     let S := quotientShortComplex M (Module.trace A T M)

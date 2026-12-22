@@ -25,6 +25,8 @@ import TauCeti.Algebra.Homology.ShortComplex.FunctorCategory
 import TauCeti.GroupTheory.Divisible.Rat
 import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed.Units
 
+set_option doc.verso true
+
 /-!
 # The Kummer sequence and Tate module of a functor to abelian groups
 
@@ -67,7 +69,7 @@ exact sequence defines the Kummer/Tate extension class
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean (commit
+* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean (commit
   `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
   `src/Lib/Cohomology/ProjectiveLine/ChernClass.lean` (declarations `New.Variety.kummerSeq`,
   `New.Variety.tateModule`, `New.Variety.shortExact_kummerSeq`,
@@ -90,7 +92,8 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The functor sending `c : C` to the abelian group of additive homomorphisms `ℚ →+ G.obj c`. -/
+/-- The functor sending $`c : C` to the abelian group of additive homomorphisms
+$`\operatorname{Hom}(\mathbb{Q}, G(c))`. -/
 @[expose] def homRatFunctor (G : C ⥤ AddCommGrpCat.{w}) : C ⥤ AddCommGrpCat.{w} where
   obj c := AddCommGrpCat.of (ℚ →+ G.obj c)
   map f := AddCommGrpCat.ofHom (AddMonoidHom.compHom (G.map f).hom)
@@ -108,7 +111,8 @@ theorem homRatFunctor_map_apply (G : C ⥤ AddCommGrpCat.{w}) {c₁ c₂ : C} (f
     G.homRatFunctor.map f χ = (G.map f).hom.comp χ :=
   rfl
 
-/-- Evaluation `χ ↦ χ q` at `q : ℚ`, as a natural transformation `G.homRatFunctor ⟶ G`. -/
+/-- Evaluation $`\chi \mapsto \chi q` at $`q : \mathbb{Q}`, as a natural transformation
+{lean}`G.homRatFunctor ⟶ G`. -/
 def evalRatNatTrans (G : C ⥤ AddCommGrpCat.{w}) (q : ℚ) : G.homRatFunctor ⟶ G where
   app _ := AddCommGrpCat.ofHom (AddMonoidHom.eval q)
   -- Both sides send `χ` to `G.map f (χ q)` (`homRatFunctor_map_apply`).
@@ -120,14 +124,14 @@ theorem evalRatNatTrans_app (G : C ⥤ AddCommGrpCat.{w}) (q : ℚ) (c : C) :
       AddCommGrpCat.ofHom (AddMonoidHom.eval q : (ℚ →+ G.obj c) →+ G.obj c) :=
   (rfl)
 
-/-- `G.evalRatNatTrans q` sends `χ` to `χ q`. -/
+/-- {lean}`G.evalRatNatTrans q` sends {lean}`χ` to {lean}`χ q`. -/
 theorem evalRatNatTrans_app_apply (G : C ⥤ AddCommGrpCat.{w}) (q : ℚ) (c : C)
     (χ : ℚ →+ G.obj c) :
     (G.evalRatNatTrans q).app c χ = χ q :=
   (rfl)
 
-/-- For `n ≠ 0`, evaluation at `(n : ℚ)⁻¹` followed by multiplication by `n` is evaluation at `1`:
-`n • χ (n : ℚ)⁻¹ = χ 1`. -/
+/-- For $`n \ne 0`, evaluation at $`(n : \mathbb{Q})^{-1}` followed by multiplication by {lean}`n`
+is evaluation at $`1`: $`n \cdot \chi (n : \mathbb{Q})^{-1} = \chi 1`. -/
 theorem evalRatNatTrans_inv_comp_nsmul_id (G : C ⥤ AddCommGrpCat.{w}) {n : ℕ} (hn : n ≠ 0) :
     G.evalRatNatTrans (n : ℚ)⁻¹ ≫ (n • 𝟙 G) = G.evalRatNatTrans 1 := by
   ext c (χ : ℚ →+ G.obj c)
@@ -138,8 +142,9 @@ theorem evalRatNatTrans_inv_comp_nsmul_id (G : C ⥤ AddCommGrpCat.{w}) {n : ℕ
   -- The two sides are now `n • χ (n : ℚ)⁻¹` and `χ 1`.
   exact h
 
-/-- The integral Tate module functor of `G : C ⥤ AddCommGrpCat`: its value at `c` is the kernel
-of evaluation at `1 : ℚ` on `ℚ →+ G.obj c` (identifying `Hom(ℚ/ℤ, G.obj c)`). -/
+/-- The integral Tate module functor of {lean}`G : C ⥤ AddCommGrpCat`: its value at $`c` is the
+kernel of evaluation at $`1 : \mathbb{Q}` on $`\operatorname{Hom}(\mathbb{Q}, G(c))` (identifying
+$`\operatorname{Hom}(\mathbb{Q}/\mathbb{Z}, G(c))`). -/
 @[expose] def tateFunctor (G : C ⥤ AddCommGrpCat.{w}) : C ⥤ AddCommGrpCat.{w} where
   obj c := AddCommGrpCat.of (AddMonoidHom.eval (1 : ℚ) : (ℚ →+ G.obj c) →+ G.obj c).ker
   map f := AddCommGrpCat.ofHom
@@ -165,8 +170,8 @@ theorem tateFunctor_map_apply_val (G : C ⥤ AddCommGrpCat.{w}) {c₁ c₂ : C} 
   rfl
 
 /-- Equivalence identifying elements of the Tate module functor
-`(ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c` with compatible systems of units
-`Multiplicative ℚ →* (ι.obj c)ˣ` sending `ofAdd 1` to `1`. -/
+{lean}`(ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c` with compatible systems of units
+{lean}`Multiplicative ℚ →* (ι.obj c)ˣ` sending $`\operatorname{ofAdd}(1)` to $`1`. -/
 def tateFunctorAdditiveUnitsEquiv (ι : C ⥤ CommRingCat.{w}) (c : C) :
     (ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c ≃+
       _root_.Additive (MonoidHom.eval (Multiplicative.ofAdd (1 : ℚ)) :
@@ -187,8 +192,8 @@ def tateFunctorAdditiveUnitsEquiv (ι : C ⥤ CommRingCat.{w}) (c : C) :
     (AddMonoidHom.toMultiplicativeLeft (β := (ι.obj c)ˣ).apply_symm_apply χ.toMul.val)
   map_add' _ _ := rfl
 
-/-- The underlying homomorphism of `ι.tateFunctorAdditiveUnitsEquiv c χ` is
-`AddMonoidHom.toMultiplicativeLeft χ.val`. -/
+/-- The underlying homomorphism of {lean}`ι.tateFunctorAdditiveUnitsEquiv c χ` is
+{lean}`AddMonoidHom.toMultiplicativeLeft (β := (ι.obj c)ˣ) χ.val`. -/
 @[simp]
 theorem tateFunctorAdditiveUnitsEquiv_apply_val (ι : C ⥤ CommRingCat.{w}) (c : C)
     (χ : (ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c) :
@@ -196,8 +201,8 @@ theorem tateFunctorAdditiveUnitsEquiv_apply_val (ι : C ⥤ CommRingCat.{w}) (c 
       AddMonoidHom.toMultiplicativeLeft (β := (ι.obj c)ˣ) χ.val :=
   (rfl)
 
-/-- The underlying homomorphism of `(ι.tateFunctorAdditiveUnitsEquiv c).symm χ` is
-`χ.toMul.val.toAdditiveRight`. -/
+/-- The underlying homomorphism of {lean}`(ι.tateFunctorAdditiveUnitsEquiv c).symm χ` is
+{lean}`χ.toMul.val.toAdditiveRight`. -/
 @[simp]
 theorem tateFunctorAdditiveUnitsEquiv_symm_apply_val (ι : C ⥤ CommRingCat.{w}) (c : C)
     (χ : _root_.Additive (MonoidHom.eval (Multiplicative.ofAdd (1 : ℚ)) :
@@ -205,7 +210,7 @@ theorem tateFunctorAdditiveUnitsEquiv_symm_apply_val (ι : C ⥤ CommRingCat.{w}
     ((ι.tateFunctorAdditiveUnitsEquiv c).symm χ).val = χ.toMul.val.toAdditiveRight :=
   (rfl)
 
-/-- Applying `ι.tateFunctorAdditiveUnitsEquiv c` to its inverse recovers the underlying
+/-- Applying {lean}`ι.tateFunctorAdditiveUnitsEquiv c` to its inverse recovers the underlying
 homomorphism. -/
 theorem tateFunctorAdditiveUnitsEquiv_apply_symm_val (ι : C ⥤ CommRingCat.{w}) (c : C)
     (χ : _root_.Additive (MonoidHom.eval (Multiplicative.ofAdd (1 : ℚ)) :
@@ -214,7 +219,7 @@ theorem tateFunctorAdditiveUnitsEquiv_apply_symm_val (ι : C ⥤ CommRingCat.{w}
       χ.toMul.val :=
   congrArg (fun x ↦ x.toMul.val) ((ι.tateFunctorAdditiveUnitsEquiv c).apply_symm_apply χ)
 
-/-- `ι.tateFunctorAdditiveUnitsEquiv c` sends addition in the Tate module to pointwise
+/-- {lean}`ι.tateFunctorAdditiveUnitsEquiv c` sends addition in the Tate module to pointwise
 multiplication of unit homomorphisms. -/
 theorem tateFunctorAdditiveUnitsEquiv_add_val (ι : C ⥤ CommRingCat.{w}) (c : C)
     (χ₁ χ₂ : (ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c) :
@@ -223,24 +228,24 @@ theorem tateFunctorAdditiveUnitsEquiv_add_val (ι : C ⥤ CommRingCat.{w}) (c : 
         (ι.tateFunctorAdditiveUnitsEquiv c χ₂).toMul.val := by
   rw [_root_.map_add, toMul_add, Subgroup.coe_mul]
 
-/-- `ι.tateFunctorAdditiveUnitsEquiv c` sends `ℕ`-scalar multiplication in the Tate module to
-powers of unit homomorphisms. -/
+/-- {lean}`ι.tateFunctorAdditiveUnitsEquiv c` sends $`\mathbb{N}`-scalar multiplication in the Tate
+module to powers of unit homomorphisms. -/
 theorem tateFunctorAdditiveUnitsEquiv_nsmul_val (ι : C ⥤ CommRingCat.{w}) (c : C) (n : ℕ)
     (χ : (ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c) :
     (ι.tateFunctorAdditiveUnitsEquiv c (n • χ)).toMul.val =
       (ι.tateFunctorAdditiveUnitsEquiv c χ).toMul.val ^ n := by
   rw [_root_.map_nsmul, toMul_nsmul, Subgroup.coe_pow]
 
-/-- `ι.tateFunctorAdditiveUnitsEquiv c` sends `ℤ`-scalar multiplication in the Tate module to
-integer powers of unit homomorphisms. -/
+/-- {lean}`ι.tateFunctorAdditiveUnitsEquiv c` sends $`\mathbb{Z}`-scalar multiplication in the Tate
+module to integer powers of unit homomorphisms. -/
 theorem tateFunctorAdditiveUnitsEquiv_zsmul_val (ι : C ⥤ CommRingCat.{w}) (c : C) (k : ℤ)
     (χ : (ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c) :
     (ι.tateFunctorAdditiveUnitsEquiv c (k • χ)).toMul.val =
       (ι.tateFunctorAdditiveUnitsEquiv c χ).toMul.val ^ k := by
   rw [_root_.map_zsmul, toMul_zsmul, Subgroup.coe_zpow]
 
-/-- Two elements of `(ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c` are equal if their
-images under `tateFunctorAdditiveUnitsEquiv` have the same underlying unit homomorphism. -/
+/-- Two elements of {lean}`(ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c` are equal if their
+images under {name}`tateFunctorAdditiveUnitsEquiv` have the same underlying unit homomorphism. -/
 theorem tateFunctorAdditiveUnitsEquiv_ext (ι : C ⥤ CommRingCat.{w}) {c : C}
     {χ₁ χ₂ : (ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c}
     (h : (ι.tateFunctorAdditiveUnitsEquiv c χ₁).toMul.val =
@@ -248,7 +253,8 @@ theorem tateFunctorAdditiveUnitsEquiv_ext (ι : C ⥤ CommRingCat.{w}) {c : C}
     χ₁ = χ₂ :=
   (ι.tateFunctorAdditiveUnitsEquiv c).injective <| _root_.Additive.toMul.injective <| Subtype.ext h
 
-/-- Naturality of `tateFunctorAdditiveUnitsEquiv` along morphisms `f : c ⟶ d`. -/
+/-- Naturality of {name}`tateFunctorAdditiveUnitsEquiv` along morphisms $`f : c \longrightarrow d`.
+-/
 theorem tateFunctorAdditiveUnitsEquiv_map_val (ι : C ⥤ CommRingCat.{w}) {c d : C} (f : c ⟶ d)
     (χ : (ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c) :
     (ι.tateFunctorAdditiveUnitsEquiv d
@@ -274,8 +280,8 @@ theorem tateFunctorAdditiveUnitsEquiv_map_val (ι : C ⥤ CommRingCat.{w}) {c d 
           (AddMonoidHom.toMultiplicativeLeft (β := (ι.obj c)ˣ) χ.val q) :=
         congrArg _ (AddMonoidHom.toMultiplicativeLeft_apply_apply (β := (ι.obj c)ˣ) χ.val q).symm
 
-/-- The Tate short complex `0 → G.tateFunctor → G.homRatFunctor → G → 0`, with the second map
-given by evaluation at `1 : ℚ`. -/
+/-- The Tate short complex $`0 \to` {lean}`G.tateFunctor` $`\to` {lean}`G.homRatFunctor` $`\to`
+{lean}`G` $`\to 0`, with the second map given by evaluation at $`1 : \mathbb{Q}`. -/
 def tateShortComplex (G : C ⥤ AddCommGrpCat.{w}) :
     ShortComplex (C ⥤ AddCommGrpCat.{w}) where
   X₁ := G.tateFunctor
@@ -321,8 +327,8 @@ theorem tateShortComplex_g (G : C ⥤ AddCommGrpCat.{w}) :
         eqToHom (tateShortComplex_X₃ G).symm :=
   (rfl)
 
-/-- `G.tateFunctor` is unconditionally the kernel of
-`G.evalRatNatTrans 1 : G.homRatFunctor ⟶ G`. -/
+/-- {lean}`G.tateFunctor` is unconditionally the kernel of
+{lean}`G.evalRatNatTrans 1 : G.homRatFunctor ⟶ G`. -/
 noncomputable def tateShortComplexIsLimitKernelFork (G : C ⥤ AddCommGrpCat.{w}) :
     Limits.IsLimit (Limits.KernelFork.ofι G.tateShortComplex.f G.tateShortComplex.zero) :=
   Limits.evaluationJointlyReflectsLimits _ fun c ↦
@@ -330,8 +336,9 @@ noncomputable def tateShortComplexIsLimitKernelFork (G : C ⥤ AddCommGrpCat.{w}
       Limits.IsLimit.ofIsoLimit (AddCommGrpCat.kernelIsLimit ((G.evalRatNatTrans 1).app c))
         (Limits.Fork.ext (Iso.refl _) (by ext; rfl))
 
-/-- Every Tate module functor has flat values over `ℤ`, because `ℚ →+ G.obj c` is a
-`ℚ`-vector space and hence torsion-free over `ℤ`. -/
+/-- Every Tate module functor has flat values over $`\mathbb{Z}`, because
+$`\operatorname{Hom}(\mathbb{Q}, G(c))` is a $`\mathbb{Q}`-vector space and hence torsion-free over
+$`\mathbb{Z}`. -/
 instance tateFunctor_hasFlatValues (G : C ⥤ AddCommGrpCat.{w}) :
     G.tateFunctor.HasFlatValues where
   flat c := by
@@ -340,16 +347,16 @@ instance tateFunctor_hasFlatValues (G : C ⥤ AddCommGrpCat.{w}) :
     let φ : (ℚ →+ G.obj c) →+ G.obj c := AddMonoidHom.eval 1
     exact inferInstanceAs (Module.Flat ℤ φ.ker)
 
-/-- Evaluating an element `χ` of `G.tateFunctor.obj c` at `(n : ℚ)⁻¹` produces an
-`n`-torsion element of `G.obj c`. -/
+/-- Evaluating an element {lean}`χ` of {lean}`G.tateFunctor.obj c` at $`(n : \mathbb{Q})^{-1}`
+produces an {lean}`n`-torsion element of {lean}`G.obj c`. -/
 @[simp]
 theorem tateFunctor_apply_inv_nsmul (G : C ⥤ AddCommGrpCat.{w}) {c : C}
     (χ : G.tateFunctor.obj c) (n : ℕ) :
     n • χ.val (n : ℚ)⁻¹ = 0 :=
   TauCeti.nsmul_apply_inv_natCast_eq_zero (AddMonoidHom.mem_ker.mp χ.property) n
 
-/-- The Tate short complex `0 → G.tateFunctor → G.homRatFunctor → G → 0` is short exact
-if and only if every value `G.obj c` is `ℕ`-divisible. -/
+/-- The Tate short complex $`0 \to` {lean}`G.tateFunctor` $`\to` {lean}`G.homRatFunctor` $`\to`
+{lean}`G` $`\to 0` is short exact if and only if every value $`G(c)` is $`\mathbb{N}`-divisible. -/
 theorem tateShortComplex_shortExact_iff (G : C ⥤ AddCommGrpCat.{w}) :
     G.tateShortComplex.ShortExact ↔
       ∀ (c : C) (n : ℕ), n ≠ 0 → Function.Surjective fun x : G.obj c ↦ n • x := by
@@ -381,8 +388,9 @@ theorem tateShortComplex_shortExact_iff (G : C ⥤ AddCommGrpCat.{w}) :
       (TauCeti.forall_exists_monoidHom_rat_apply_ofAdd_one_iff.mpr hmul) (Multiplicative.ofAdd x)
     exact ⟨r.toAdditiveLeft, congrArg Multiplicative.toAdd hr⟩
 
-/-- **Tate short exact sequence for `ℕ`-divisible functors.** If every `G.obj c` is `ℕ`-divisible,
-then `0 → 𝕋(G) → Hom(ℚ, G) → G → 0` is short exact. -/
+/-- *Tate short exact sequence for $`\mathbb{N}`-divisible functors.* If every $`G(c)` is
+$`\mathbb{N}`-divisible, then
+$`0 \to \mathbb{T}(G) \to \operatorname{Hom}(\mathbb{Q}, G) \to G \to 0` is short exact. -/
 theorem tateShortComplex_shortExact_of_isDivisibleBy (G : C ⥤ AddCommGrpCat.{w})
     [∀ c, IsDivisibleBy (G.obj c) ℕ] :
     G.tateShortComplex.ShortExact :=
@@ -390,42 +398,46 @@ theorem tateShortComplex_shortExact_of_isDivisibleBy (G : C ⥤ AddCommGrpCat.{w
 
 variable {C' : Type*} [Category* C']
 
-/-- If `G.obj (φ.obj c)` is `ℕ`-divisible, then so is `(φ ⋙ G).obj c`. -/
+/-- If {lean}`G.obj (φ.obj c)` is $`\mathbb{N}`-divisible, then so is {lean}`(φ ⋙ G).obj c`. -/
 instance instIsDivisibleByNatCompObj (φ : C' ⥤ C) (G : C ⥤ AddCommGrpCat.{w}) (c : C')
     [h : IsDivisibleBy (G.obj (φ.obj c)) ℕ] : IsDivisibleBy ((φ ⋙ G).obj c) ℕ :=
   h
 
-/-- **Kummer sequence for functors to absolutely integrally closed rings.** For any functor
-`g : C ⥤ CommRingCat.{w}` taking values in absolutely integrally closed rings, the sequence
-`0 → 𝕋 → Hom(ℚ, G_m) → G_m → 0` is short exact. -/
+/-- *Kummer sequence for functors to absolutely integrally closed rings.* For any functor
+{lean}`g : C ⥤ CommRingCat.{w}` taking values in absolutely integrally closed rings, the sequence
+$`0 \to \mathbb{T} \to \operatorname{Hom}(\mathbb{Q}, G_m) \to G_m \to 0` is short exact. -/
 theorem kummerShortComplex_shortExact (g : C ⥤ CommRingCat.{w})
     [∀ c, TauCeti.IsAbsolutelyIntegrallyClosed (g.obj c)] :
     (g ⋙ CommRingCat.additiveUnits).tateShortComplex.ShortExact :=
   tateShortComplex_shortExact_of_isDivisibleBy _
 
-/-- Composing `G.tateFunctor` on the left with `φ` equals `(φ ⋙ G).tateFunctor`. -/
+/-- Composing {lean}`G.tateFunctor` on the left with {lean}`φ` equals {lean}`(φ ⋙ G).tateFunctor`.
+-/
 @[simp]
 theorem comp_tateFunctor (φ : C' ⥤ C)
     (G : C ⥤ AddCommGrpCat.{w}) :
     φ ⋙ G.tateFunctor = (φ ⋙ G).tateFunctor :=
   rfl
 
-/-- Composing `G.homRatFunctor` on the left with `φ` equals `(φ ⋙ G).homRatFunctor`. -/
+/-- Composing {lean}`G.homRatFunctor` on the left with {lean}`φ` equals
+{lean}`(φ ⋙ G).homRatFunctor`. -/
 @[simp]
 theorem comp_homRatFunctor (φ : C' ⥤ C)
     (G : C ⥤ AddCommGrpCat.{w}) :
     φ ⋙ G.homRatFunctor = (φ ⋙ G).homRatFunctor :=
   rfl
 
-/-- Whiskering `G.evalRatNatTrans q` on the left by `φ` equals `(φ ⋙ G).evalRatNatTrans q`. -/
+/-- Whiskering {lean}`G.evalRatNatTrans q` on the left by {lean}`φ` equals
+{lean}`(φ ⋙ G).evalRatNatTrans q`. -/
 @[simp]
 theorem whiskerLeft_evalRatNatTrans (φ : C' ⥤ C)
     (G : C ⥤ AddCommGrpCat.{w}) (q : ℚ) :
     Functor.whiskerLeft φ (G.evalRatNatTrans q) = (φ ⋙ G).evalRatNatTrans q :=
   NatTrans.ext <| funext fun _ ↦ rfl
 
-/-- Applying `whiskeringLeft.obj φ` to `G.tateShortComplex` gives `(φ ⋙ G).tateShortComplex`.
-Not `@[simp]`: `simp` first rewrites the left side by `Functor.mapShortComplex_obj`. -/
+/-- Applying {lean}`(Functor.whiskeringLeft C' C AddCommGrpCat.{w}).obj φ` to
+{lean}`G.tateShortComplex` gives {lean}`(φ ⋙ G).tateShortComplex`. Not {attr}`@[simp]`:
+{tactic}`simp` first rewrites the left side by {name}`Functor.mapShortComplex_obj`. -/
 theorem mapShortComplex_whiskeringLeft_tateShortComplex (φ : C' ⥤ C) (G : C ⥤ AddCommGrpCat.{w}) :
     (((Functor.whiskeringLeft C' C AddCommGrpCat.{w}).obj φ).mapShortComplex).obj
         G.tateShortComplex =
@@ -436,9 +448,9 @@ section TateExtClass
 
 open CategoryTheory.Abelian
 
-/-- The Tate extension class `k ∈ Ext¹(G, 𝕋(G))` of the Tate short exact sequence
-`0 → 𝕋(G) → Hom(ℚ, G) → G → 0` for a functor `G : C ⥤ AddCommGrpCat` taking values in
-`ℕ`-divisible abelian groups. -/
+/-- The Tate extension class $`k \in \operatorname{Ext}^1(G, \mathbb{T}(G))` of the Tate short exact
+sequence $`0 \to \mathbb{T}(G) \to \operatorname{Hom}(\mathbb{Q}, G) \to G \to 0` for a functor
+{lean}`G : C ⥤ AddCommGrpCat` taking values in $`\mathbb{N}`-divisible abelian groups. -/
 noncomputable def tateExtClass (G : C ⥤ AddCommGrpCat.{w})
     [∀ c, IsDivisibleBy (G.obj c) ℕ] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] :
     Ext.{t} G G.tateFunctor 1 :=
@@ -448,7 +460,7 @@ noncomputable def tateExtClass (G : C ⥤ AddCommGrpCat.{w})
       (add_zero 1))
     (zero_add 1)
 
-/-- Defining equation of `CategoryTheory.Functor.tateExtClass`. -/
+/-- Defining equation of {name}`CategoryTheory.Functor.tateExtClass`. -/
 theorem tateExtClass_def (G : C ⥤ AddCommGrpCat.{w})
     [∀ c, IsDivisibleBy (G.obj c) ℕ] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] :
     tateExtClass.{t} G =
@@ -459,15 +471,15 @@ theorem tateExtClass_def (G : C ⥤ AddCommGrpCat.{w})
         (zero_add 1) := by
   unfold tateExtClass; rfl
 
-/-- `CategoryTheory.Functor.tateExtClass` is independent of the choice of `IsDivisibleBy`
-instances. -/
+/-- {name}`CategoryTheory.Functor.tateExtClass` is independent of the choice of
+{name}`IsDivisibleBy` instances. -/
 theorem tateExtClass_congr_divisibleBy (G : C ⥤ AddCommGrpCat.{w})
     (h₁ h₂ : ∀ c, IsDivisibleBy (G.obj c) ℕ) [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] :
     @tateExtClass.{t} _ _ G h₁ _ = @tateExtClass.{t} _ _ G h₂ _ := by
   rfl
 
-/-- Restricting `Functor.tateExtClass G` along `φ : C' ⥤ C` yields
-`Functor.tateExtClass (φ ⋙ G)`. -/
+/-- Restricting {lean}`Functor.tateExtClass G` along {lean}`φ : C' ⥤ C` yields
+{lean}`Functor.tateExtClass (φ ⋙ G)`. -/
 theorem mapExactFunctor_tateExtClass_whiskeringLeft (φ : C' ⥤ C) (G : C ⥤ AddCommGrpCat.{w})
     [∀ c, IsDivisibleBy (G.obj c) ℕ] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
     [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w})] :

@@ -8,47 +8,59 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Rigid.OfEquivalence
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Basic
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Dualizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of finite projective linearized Frobenius modules
 
-Let `M` be a linearized Frobenius module over `(S, σ)`, with linearization
-`L : S ⊗_{S,σ} M ≅ M` and Frobenius `F m = L (1 ⊗ m)`. Its *dual Frobenius* is the
-`σ`-semilinear map `F^∨` on the linear forms `Module.Dual S M` with
-`F^∨ f (L (s ⊗ m)) = s * σ (f m)`, equivalently `F^∨ f (F m) = σ (f m)`. It is defined for every
-`M`, as the linear form `s ⊗ m ↦ s * σ (f m)` precomposed with `L⁻¹`, and is determined by the
-second formula because the image of `F` spans `M`. No inverse of `σ` is used.
+Let $`M` be a linearized Frobenius module over $`(S, \sigma)`, with linearization
+$`L : S \otimes_{S,\sigma} M \cong M` and Frobenius $`F m = L (1 \otimes m)`. Its _dual Frobenius_
+is the $`\sigma`-semilinear map $`F^\vee` on the linear forms {name}`Module.Dual` applied to $`S`
+and $`M` with $`F^\vee(f)(L(s \otimes m)) = s \cdot \sigma(f(m))`, equivalently
+$`F^\vee(f)(F(m)) = \sigma(f(m))`. It is defined for every $`M`, as the linear form
+$`s \otimes m \mapsto s \cdot \sigma(f(m))` precomposed with $`L^{-1}`, and is determined by the
+second formula because the image of $`F` spans $`M`. No inverse of $`\sigma` is used.
 
-When `M` is finite projective, the linearization `s ⊗ f ↦ s • F^∨ f` of `F^∨` is an isomorphism, so
-the linear forms with `F^∨` form a linearized Frobenius module `M.dual`. The inverse is written with
-a finite dual basis `(eᵢ, cᵢ)` of `M` as `g ↦ ∑ᵢ g (F eᵢ) • (1 ⊗ cᵢ)`. The evaluation
-`f ⊗ m ↦ f m` and the coevaluation `1 ↦ ∑ᵢ eᵢ ⊗ cᵢ` of the underlying modules are morphisms of
-linearized Frobenius modules. For the evaluation this is the formula `F^∨ f (F m) = σ (f m)`.
-For the coevaluation, `M ⊗ M^∨` is identified with `End M`, under which `F ⊗ F^∨` becomes
-conjugation by `F`, and the identity agrees with its conjugate on the image of `F`. Hence `M.dual`
-is a right dual of `M` in the monoidal category `TauCeti.FrobeniusModuleCat σ`. Since the
-category is symmetric monoidal, `M.dual` is also a left dual of `M`.
+When $`M` is finite projective, the linearization $`s \otimes f \mapsto s \cdot F^\vee(f)` of
+$`F^\vee` is an isomorphism, so the linear forms with $`F^\vee` form a linearized Frobenius module
+{forward}`TauCeti.FrobeniusModuleCat.dual` of $`M`. The inverse is written with a finite dual basis
+$`(e_i, c_i)` of $`M` as $`g \mapsto \sum_i g(F(e_i)) \cdot (1 \otimes c_i)`. The evaluation
+$`f \otimes m \mapsto f m` and the coevaluation $`1 \mapsto \sum_i e_i \otimes c_i` of the
+underlying modules are morphisms of linearized Frobenius modules. For the evaluation this is the
+formula $`F^\vee(f)(F(m)) = \sigma(f(m))`. For the coevaluation, $`M \otimes M^\vee` is identified
+with $`\operatorname{End} M`, under which $`F \otimes F^\vee` becomes conjugation by $`F`, and the
+identity agrees with its conjugate on the image of $`F`. Hence
+{forward}`TauCeti.FrobeniusModuleCat.dual` of $`M` is a right dual of $`M` in the monoidal category
+{name}`TauCeti.FrobeniusModuleCat` for $`\sigma`. Since the category is symmetric monoidal,
+{forward}`TauCeti.FrobeniusModuleCat.dual` of $`M` is also a left dual of $`M`.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusModuleCat.dualFrobenius`: the dual Frobenius `F^∨` on linear forms.
-* `TauCeti.FrobeniusModuleCat.dual`: the dual of a finite projective linearized Frobenius module.
-* `TauCeti.FrobeniusModuleCat.exactPairingDual`: the exact pairing of `M` with `M.dual`, and the
-  resulting `HasRightDual` instance.
-* `TauCeti.FrobeniusModuleCat.hasLeftDual` gives `M.dual` as a left dual of `M` via the braiding
-  (`TauCeti.FrobeniusModuleCat.leftDual_eq`).
+* {forward}`TauCeti.FrobeniusModuleCat.dualFrobenius`: the dual Frobenius $`F^\vee` on linear forms.
+* {forward}`TauCeti.FrobeniusModuleCat.dual`: the dual of a finite projective linearized Frobenius
+  module.
+* {forward}`TauCeti.FrobeniusModuleCat.exactPairingDual`: the exact pairing of $`M` with
+  {forward}`TauCeti.FrobeniusModuleCat.dual` of $`M`, and the resulting
+  {name}`CategoryTheory.HasRightDual` instance.
+* {forward}`TauCeti.FrobeniusModuleCat.hasLeftDual` gives {forward}`TauCeti.FrobeniusModuleCat.dual`
+  of $`M` as a left dual of $`M` via the braiding
+  ({forward}`TauCeti.FrobeniusModuleCat.leftDual_eq`).
 
 ## Main results
 
-* `TauCeti.FrobeniusModuleCat.dualFrobenius_apply_frobenius`: `F^∨ f (F m) = σ (f m)`.
-* `TauCeti.FrobeniusModuleCat.eq_dualFrobenius_iff`: this formula characterizes `F^∨ f`.
-* `TauCeti.FrobeniusModuleCat.evaluation_hom_f` and
-  `TauCeti.FrobeniusModuleCat.coevaluation_hom_f`: the evaluation and coevaluation of the dual are
-  those of the underlying modules.
+* {forward}`TauCeti.FrobeniusModuleCat.dualFrobenius_apply_frobenius`:
+  $`F^\vee(f)(F(m)) = \sigma(f(m))`.
+* {forward}`TauCeti.FrobeniusModuleCat.eq_dualFrobenius_iff`: this formula characterizes
+  $`F^\vee(f)`.
+* {forward}`TauCeti.FrobeniusModuleCat.evaluation_hom_f` and
+  {forward}`TauCeti.FrobeniusModuleCat.coevaluation_hom_f`: the evaluation and coevaluation of the
+  dual are those of the underlying modules.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Convention 1.5.1.
 -/
 
@@ -62,7 +74,7 @@ namespace TauCeti.FrobeniusModuleCat
 
 variable {S : Type u} [CommRing S] {σ : S →+* S} (M : FrobeniusModuleCat σ)
 
-/-- The linear form `L (s ⊗ m) ↦ s * σ (f m)` underlying the dual Frobenius. -/
+/-- The linear form $`L(s \otimes m) \mapsto s \cdot \sigma(f(m))` underlying the dual Frobenius. -/
 private noncomputable def dualFrobeniusAux (f : Module.Dual S M.carrier) :
     Module.Dual S M.carrier :=
   (M.linearization.inv ≫ (ModuleCat.extendScalarsHomEquivSemilinearMap σ M.carrier
@@ -74,9 +86,10 @@ private theorem dualFrobeniusAux_apply_frobenius (f : Module.Dual S M.carrier) (
   rw [linearization_inv_frobenius]
   exact ModuleCat.extendScalarsHomEquivSemilinearMap_symm_apply_one_tmul σ _ m
 
-/-- The *dual Frobenius* of a linearized Frobenius module: the `σ`-semilinear map on linear forms
-with `F^∨ f (L (s ⊗ m)) = s * σ (f m)`, that is `F^∨ f (F m) = σ (f m)`
-(`TauCeti.FrobeniusModuleCat.dualFrobenius_apply_frobenius`). -/
+/-- The _dual Frobenius_ of a linearized Frobenius module: the {lean}`σ`-semilinear map on linear
+forms with $`F^\vee(f)(L(s \otimes m)) = s \cdot \sigma(f(m))`, that is
+$`F^\vee(f)(F(m)) = \sigma(f(m))`
+({forward}`TauCeti.FrobeniusModuleCat.dualFrobenius_apply_frobenius`). -/
 noncomputable def dualFrobenius : Module.Dual S M.carrier →ₛₗ[σ] Module.Dual S M.carrier where
   toFun := dualFrobeniusAux M
   map_add' f g := LinearMap.ext_on_range M.span_range_frobenius fun m ↦ by
@@ -84,7 +97,8 @@ noncomputable def dualFrobenius : Module.Dual S M.carrier →ₛₗ[σ] Module.D
   map_smul' s f := LinearMap.ext_on_range M.span_range_frobenius fun m ↦ by
     simp [dualFrobeniusAux_apply_frobenius]
 
-/-- The dual Frobenius pairs with the Frobenius through `σ`: `F^∨ f (F m) = σ (f m)`. -/
+/-- The dual Frobenius pairs with the Frobenius through {lean}`σ`:
+$`F^\vee(f)(F(m)) = \sigma(f(m))`. -/
 @[simp]
 theorem dualFrobenius_apply_frobenius (f : Module.Dual S M.carrier) (m : M.carrier) :
     M.dualFrobenius f (M.frobenius m) = σ (f m) :=
@@ -98,8 +112,9 @@ theorem eq_dualFrobenius_iff {f g : Module.Dual S M.carrier} :
     LinearMap.ext_on_range M.span_range_frobenius fun m ↦ (h m).trans
       (M.dualFrobenius_apply_frobenius f m).symm⟩
 
-/-- Under the identification of `M ⊗ M^∨` with `End M`, the map `F ⊗ F^∨` is conjugation by `F`:
-if `x` corresponds to `φ`, then `(F ⊗ F^∨) x` sends `F y` to `F (φ y)`. -/
+/-- Under the identification of $`M \otimes M^\vee` with {lean}`End M`, the map $`F \otimes F^\vee`
+is conjugation by $`F`: if {lean}`x` corresponds to $`\varphi`, then $`(F \otimes F^\vee)(x)` sends
+$`F(y)` to $`F(\varphi(y))`. -/
 private theorem dualTensorHom_comm_map_frobenius_apply_frobenius
     (x : M.carrier ⊗[S] Module.Dual S M.carrier) (y : M.carrier) :
     dualTensorHom S M.carrier M.carrier (TensorProduct.comm S M.carrier (Module.Dual S M.carrier)
@@ -110,8 +125,8 @@ private theorem dualTensorHom_comm_map_frobenius_apply_frobenius
   | tmul m f => simp
   | add x x' hx hx' => simp_all
 
-/-- The map `S → S ⊗_{S,σ} N`, `r ↦ r • (1 ⊗ x)`, as the inverse linearization of the unit followed
-by the scalar extension of `r ↦ r • x`. -/
+/-- The map $`S \to S \otimes_{S,\sigma} N`, $`r \mapsto r \cdot (1 \otimes x)`, as the inverse
+linearization of the unit followed by the scalar extension of $`r \mapsto r \cdot x`. -/
 private noncomputable def smulOneTmul {N : ModuleCat.{u} S} (x : N) :
     𝟙_ (ModuleCat.{u} S) ⟶ (ModuleCat.extendScalars σ).obj N :=
   (𝟙_ (FrobeniusModuleCat σ)).linearization.inv ≫
@@ -138,7 +153,7 @@ private theorem smulOneTmul_apply {N : ModuleCat.{u} S} (x : N) (r : S) :
 variable [Module.Finite S M.carrier] [Module.Projective S M.carrier]
 
 /-- For a finite projective linearized Frobenius module, the linearization
-`s ⊗ f ↦ s • F^∨ f` of the dual Frobenius is an isomorphism. -/
+$`s \otimes f \mapsto s \cdot F^\vee(f)` of the dual Frobenius is an isomorphism. -/
 instance isIso_linearization_dualFrobenius :
     IsIso ((ModuleCat.extendScalarsHomEquivSemilinearMap σ
       (ModuleCat.of S (Module.Dual S M.carrier)) (ModuleCat.of S (Module.Dual S M.carrier))).symm
@@ -188,8 +203,8 @@ instance isIso_linearization_dualFrobenius :
     conv_rhs => rw [← hx y]
     simp [mul_comm]
 
-/-- The *dual* of a finite projective linearized Frobenius module: the dual module
-`Module.Dual S M` with the dual Frobenius `F^∨`. -/
+/-- The _dual_ of a finite projective linearized Frobenius module: the dual module
+{name}`Module.Dual` applied to $`S` and $`M` with the dual Frobenius $`F^\vee`. -/
 @[expose] noncomputable def dual : FrobeniusModuleCat σ :=
   ofFrobenius (ModuleCat.of S (Module.Dual S M.carrier)) M.dualFrobenius
 
@@ -210,7 +225,8 @@ instance instModuleProjectiveDual (M : FrobeniusModuleCat σ)
 @[simp] theorem frobenius_dual : M.dual.frobenius = M.dualFrobenius :=
   frobenius_ofFrobenius _ _
 
-/-- The Frobenius of `M ⊗ M^∨` is `F ⊗ F^∨`, and that of `M^∨ ⊗ M` is `F^∨ ⊗ F`. -/
+/-- The Frobenius of $`M \otimes M^\vee` is $`F \otimes F^\vee`, and that of $`M^\vee \otimes M` is
+$`F^\vee \otimes F`. -/
 private theorem tensor_dual_frobenius :
     (∀ x : M.carrier ⊗[S] Module.Dual S M.carrier,
       (M ⊗ M.dual).frobenius x = TensorProduct.map M.frobenius M.dualFrobenius x) ∧
@@ -222,7 +238,8 @@ private theorem tensor_dual_frobenius :
   -- structure and `dual_carrier`, which `rfl` does.
   refine ⟨fun x ↦ ?_, fun x ↦ ?_⟩ <;> rw [tensor_frobenius, frobenius_dual] <;> rfl
 
-/-- The canonical element `∑ eᵢ ⊗ eᵢ^∨` of `M ⊗ M^∨` is fixed by the Frobenius `F ⊗ F^∨`. -/
+/-- The canonical element $`\sum e_i \otimes e_i^\vee` of $`M \otimes M^\vee` is fixed by the
+Frobenius $`F \otimes F^\vee`. -/
 private theorem map_frobenius_coevaluation_one :
     TensorProduct.map M.frobenius M.dualFrobenius
         ((η_ M.carrier (ModuleCat.of S (Module.Dual S M.carrier))).hom 1) =
@@ -236,7 +253,9 @@ private theorem map_frobenius_coevaluation_one :
   rw [ModuleCat.dualTensorHom_comm_coevaluation_dual]
   rfl
 
-/-- The evaluation `M^∨ ⊗ M → S`, `f ⊗ m ↦ f m`, intertwines `F^∨ ⊗ F` with `σ`. -/
+/-- The evaluation $`M^\vee \otimes M \to S`, $`f \otimes m \mapsto f m`, intertwines
+$`F^\vee \otimes F` with {lean}`σ`.
+-/
 private theorem evaluation_frobenius (x : Module.Dual S M.carrier ⊗[S] M.carrier) :
     (ε_ M.carrier (ModuleCat.of S (Module.Dual S M.carrier))).hom ((M.dual ⊗ M).frobenius x) =
       (𝟙_ (FrobeniusModuleCat σ)).frobenius
@@ -248,7 +267,8 @@ private theorem evaluation_frobenius (x : Module.Dual S M.carrier ⊗[S] M.carri
       dualFrobenius_apply_frobenius]
   | add x x' hx hx' => simp only [map_add, hx, hx']
 
-/-- The coevaluation `S → M ⊗ M^∨`, `1 ↦ ∑ eᵢ ⊗ eᵢ^∨`, intertwines `σ` with `F ⊗ F^∨`. -/
+/-- The coevaluation $`S \to M \otimes M^\vee`, $`1 \mapsto \sum e_i \otimes e_i^\vee`, intertwines
+{lean}`σ` with $`F \otimes F^\vee`. -/
 private theorem coevaluation_frobenius (r : S) :
     (η_ M.carrier (ModuleCat.of S (Module.Dual S M.carrier))).hom
         ((𝟙_ (FrobeniusModuleCat σ)).frobenius r) =
@@ -284,30 +304,31 @@ dual Frobenius. -/
 noncomputable instance hasRightDual : HasRightDual M where
   rightDual := M.dual
 
-/-- The chosen right dual is `M.dual`. -/
+/-- The chosen right dual is {lean}`M.dual`. -/
 @[simp] theorem rightDual_eq : Mᘁ = M.dual := (rfl)
 
-/-- Through the symmetric braiding, `M.dual` is also a left dual of `M`. -/
+/-- Through the symmetric braiding, {lean}`M.dual` is also a left dual of {lean}`M`. -/
 noncomputable instance hasLeftDual : HasLeftDual M :=
   BraidedCategory.hasLeftDualOfHasRightDual
 
-/-- The chosen left dual is `M.dual`. -/
+/-- The chosen left dual is {lean}`M.dual`. -/
 @[simp] theorem leftDual_eq : (ᘁM : FrobeniusModuleCat σ) = M.dual := (rfl)
 
-/-- The evaluation of the dual is the evaluation `f ⊗ m ↦ f m` of the underlying modules. -/
+/-- The evaluation of the dual is the evaluation $`f \otimes m \mapsto f m` of the underlying
+modules. -/
 @[simp]
 theorem evaluation_hom_f :
     (ε_ M M.dual).hom.f = ε_ M.carrier (ModuleCat.of S (Module.Dual S M.carrier)) :=
   homMkOfFrobenius_hom_f _ _
 
-/-- The evaluation of the dual sends `f ⊗ m` to `f m`. -/
+/-- The evaluation of the dual sends $`f \otimes m` to {lean}`f m`. -/
 theorem evaluation_hom_f_tmul (f : Module.Dual S M.carrier) (m : M.carrier) :
     (ε_ M M.dual).hom.f.hom (f ⊗ₜ m) = f m := by
   rw [evaluation_hom_f]
   exact ModuleCat.evaluation_dual_tmul M.carrier f m
 
-/-- The coevaluation of the dual is the coevaluation `1 ↦ ∑ eᵢ ⊗ eᵢ^∨` of the underlying
-modules. -/
+/-- The coevaluation of the dual is the coevaluation $`1 \mapsto \sum e_i \otimes e_i^\vee` of the
+underlying modules. -/
 @[simp]
 theorem coevaluation_hom_f :
     (η_ M M.dual).hom.f = η_ M.carrier (ModuleCat.of S (Module.Dual S M.carrier)) :=

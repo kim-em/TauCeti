@@ -10,15 +10,18 @@ public import TauCeti.Algebra.TensorProduct.Module
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Actions
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 import TauCeti.RingTheory.GradedAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced tensor composition of graded bimodules
 
-For graded algebras `A`, `B`, and `C`, this file constructs the composition
+For graded algebras $`A`, $`B`, and $`C`, this file constructs the composition
 
-`(A,B)-bimodules × (B,C)-bimodules → (A,C)-bimodules`,
+$`(A,B)\text{-bimodules} \times (B,C)\text{-bimodules} \to (A,C)\text{-bimodules}`,
 
-balanced over `B`. Each bimodule is an object of `GradedModuleCat` over its
+balanced over $`B`. Each bimodule is an object of {name}`TauCeti.GradedModuleCat` over its
 enveloping algebra, with the tensor-product internal grading. Restricting the
 enveloping action supplies the actions used to balance. The quotient has the sum
 internal grading and the two outer actions.
@@ -29,17 +32,18 @@ Taking all three algebras and gradings equal gives tensor composition of
 endobimodules; heterogeneous composition also supplies the tensors needed for
 transfer through a supplied Morita equivalence.
 
-`bimoduleModuleTensor` gives the corresponding action on graded left modules:
-an `(A,B)`-bimodule tensored over `B` with a left `B`-module is a left `A`-module.
-Both constructions are linear in each variable.
+{forward (full := TauCeti.GradedModuleCat.bimoduleModuleTensor)}`bimoduleModuleTensor` gives the
+corresponding action on graded left modules: an $`(A,B)`-bimodule tensored over $`B` with a left
+$`B`-module is a left $`A`-module. Both constructions are linear in each variable.
 
-`GradedBimoduleCat` is the category of graded bimodules of a graded algebra with an
-internal grading, and `GradedModuleCat.bimoduleTensor` is the balanced bimodule tensor of
-that setting.
+{forward (full := TauCeti.GradedBimoduleCat)}`GradedBimoduleCat` is the category of graded bimodules
+of a graded algebra with an internal grading, and
+{forward (full := TauCeti.GradedModuleCat.bimoduleTensor)}`GradedModuleCat.bimoduleTensor` is the
+balanced bimodule tensor of that setting.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -117,8 +121,8 @@ noncomputable def bimoduleModuleTensorMk :
     M →ₗ[k] N →ₗ[k] bimoduleModuleTensorObj Γ Δ M N :=
   BalancedTensorProduct.mk k B
 
-/-- The balanced pairing `bimoduleModuleTensorMk` of `m` and `n` is the pure tensor
-`bimoduleModuleTensorTmul Γ Δ M N m n`. -/
+/-- The balanced pairing {name}`bimoduleModuleTensorMk` of {lean}`m` and {lean}`n` is the pure
+tensor {lean}`bimoduleModuleTensorTmul Γ Δ M N m n`. -/
 @[simp]
 theorem bimoduleModuleTensorMk_apply (m : M) (n : N) :
     bimoduleModuleTensorMk Γ Δ M N m n = bimoduleModuleTensorTmul Γ Δ M N m n :=
@@ -130,15 +134,15 @@ noncomputable def bimoduleModuleTensorUnderlyingEquiv :
     bimoduleModuleTensorObj Γ Δ M N ≃ₗ[k] BalancedTensorProduct k B M N :=
   LinearEquiv.refl k T
 
-/-- The underlying-module identification sends the pure tensor of `m` and `n` to the balanced
-pure tensor `BalancedTensorProduct.tmul k B m n`. -/
+/-- The underlying-module identification sends the pure tensor of {lean}`m` and {lean}`n` to the
+balanced pure tensor {name}`BalancedTensorProduct.tmul` of $`k`, $`B`, $`m` and $`n`. -/
 @[simp]
 theorem bimoduleModuleTensorUnderlyingEquiv_tmul (m : M) (n : N) :
     bimoduleModuleTensorUnderlyingEquiv Γ Δ M N (bimoduleModuleTensorTmul Γ Δ M N m n) =
       BalancedTensorProduct.tmul k B m n := (rfl)
 
-/-- The inverse of the underlying-module identification sends the balanced pure tensor of `m`
-and `n` to the pure tensor `bimoduleModuleTensorTmul Γ Δ M N m n`. -/
+/-- The inverse of the underlying-module identification sends the balanced pure tensor of {lean}`m`
+and {lean}`n` to the pure tensor {lean}`bimoduleModuleTensorTmul Γ Δ M N m n`. -/
 @[simp]
 theorem bimoduleModuleTensorUnderlyingEquiv_symm_tmul (m : M) (n : N) :
     (bimoduleModuleTensorUnderlyingEquiv Γ Δ M N).symm (BalancedTensorProduct.tmul k B m n) =
@@ -200,13 +204,13 @@ theorem bimoduleModuleTensorTmul_add_right (m : M) (n n' : N) :
       bimoduleModuleTensorTmul Γ Δ M N m n + bimoduleModuleTensorTmul Γ Δ M N m n' :=
   BalancedTensorProduct.tmul_add k B m n n'
 
-/-- The pure left-module tensor is homogeneous in the first slot for the scalars `k`. -/
+/-- The pure left-module tensor is homogeneous in the first slot for the scalars {lean}`k`. -/
 @[simp]
 theorem bimoduleModuleTensorTmul_smul_left (r : k) (m : M) (n : N) :
     bimoduleModuleTensorTmul Γ Δ M N (r • m) n = r • bimoduleModuleTensorTmul Γ Δ M N m n :=
   BalancedTensorProduct.smul_tmul k B r m n
 
-/-- The pure left-module tensor is homogeneous in the second slot for the scalars `k`. -/
+/-- The pure left-module tensor is homogeneous in the second slot for the scalars {lean}`k`. -/
 @[simp]
 theorem bimoduleModuleTensorTmul_smul_right (r : k) (m : M) (n : N) :
     bimoduleModuleTensorTmul Γ Δ M N m (r • n) = r • bimoduleModuleTensorTmul Γ Δ M N m n :=
@@ -216,8 +220,8 @@ theorem bimoduleModuleTensorTmul_smul_right (r : k) (m : M) (n : N) :
 noncomputable def bimoduleModuleTensorMkQ : M ⊗[k] N →ₗ[k] bimoduleModuleTensorObj Γ Δ M N :=
   BalancedTensorProduct.mkQ k B
 
-/-- The quotient map of the left-module tensor sends `m ⊗ₜ[k] n` to the pure tensor
-`bimoduleModuleTensorTmul Γ Δ M N m n`. -/
+/-- The quotient map of the left-module tensor sends {lean}`m ⊗ₜ[k] n` to the pure tensor
+{lean}`bimoduleModuleTensorTmul Γ Δ M N m n`. -/
 @[simp]
 theorem bimoduleModuleTensorMkQ_tmul (m : M) (n : N) :
     bimoduleModuleTensorMkQ Γ Δ M N (m ⊗ₜ[k] n) =
@@ -385,7 +389,8 @@ theorem bimoduleModuleTensorMap_add_right (f : M ⟶ M') (g g' : N ⟶ N') :
   intro m n
   simp
 
-/-- The left-module tensor of morphisms is homogeneous in the first morphism for the scalars `k`. -/
+/-- The left-module tensor of morphisms is homogeneous in the first morphism for the scalars
+{lean}`k`. -/
 @[simp]
 theorem bimoduleModuleTensorMap_smul_left (c : k) (f : M ⟶ M') (g : N ⟶ N') :
     bimoduleModuleTensorMap Γ Δ (c • f) g = c • bimoduleModuleTensorMap Γ Δ f g := by
@@ -394,7 +399,7 @@ theorem bimoduleModuleTensorMap_smul_left (c : k) (f : M ⟶ M') (g : N ⟶ N') 
   simp
 
 /-- The left-module tensor of morphisms is homogeneous in the second morphism for the scalars
-`k`. -/
+{lean}`k`. -/
 @[simp]
 theorem bimoduleModuleTensorMap_smul_right (c : k) (f : M ⟶ M') (g : N ⟶ N') :
     bimoduleModuleTensorMap Γ Δ f (c • g) = c • bimoduleModuleTensorMap Γ Δ f g := by
@@ -428,7 +433,7 @@ noncomputable def bimoduleModuleTensor :
     simp only [NatTrans.comp_app]
     rw [← bimoduleModuleTensorMap_comp, Category.id_comp]
 
-/-- On objects, the left-module tensor bifunctor is `bimoduleModuleTensorObj`. -/
+/-- On objects, the left-module tensor bifunctor is {name}`bimoduleModuleTensorObj`. -/
 @[simp]
 theorem bimoduleModuleTensor_obj_obj : ((bimoduleModuleTensor Γ Δ).obj M).obj N =
     bimoduleModuleTensorObj Γ Δ M N := (rfl)
@@ -439,8 +444,8 @@ tensor of the identity of the first variable with it. -/
 theorem bimoduleModuleTensor_obj_map (g : N ⟶ N') :
     ((bimoduleModuleTensor Γ Δ).obj M).map g = bimoduleModuleTensorMap Γ Δ (𝟙 M) g := (rfl)
 
-/-- The component at `N` of the left-module tensor of a morphism in the first variable is the tensor
-of that morphism with the identity of `N`. -/
+/-- The component at {lean}`N` of the left-module tensor of a morphism in the first variable is the
+tensor of that morphism with the identity of {lean}`N`. -/
 @[simp, reassoc]
 theorem bimoduleModuleTensor_map_app (f : M ⟶ M') :
     ((bimoduleModuleTensor Γ Δ).map f).app N = bimoduleModuleTensorMap Γ Δ f (𝟙 N) := (rfl)
@@ -552,7 +557,7 @@ local instance : SetLike.GradedSMul (InternalGrading.ofDecomposition Θ.piece).o
   BalancedTensorProduct.gradedSMul_right (𝒜 := Δ.piece) M.grading N.grading Cᵐᵒᵖ
     (InternalGrading.ofDecomposition Θ.piece).opposite.piece
 
-/-- The graded `(A,C)`-bimodule obtained by balancing over `B`. -/
+/-- The graded $`(A,C)`-bimodule obtained by balancing over {lean}`B`. -/
 noncomputable def bimoduleTensorObj :
     GradedModuleCat.{max vM vN} (Γ.tensorProduct Θ.opposite).piece where
   carrier := T
@@ -583,15 +588,15 @@ noncomputable def bimoduleTensorUnderlyingEquiv :
     bimoduleTensorObj Γ Δ Θ M N ≃ₗ[k] BalancedTensorProduct k B M N :=
   LinearEquiv.refl k T
 
-/-- The underlying-module identification sends the pure bimodule tensor of `m` and `n` to the
-balanced pure tensor `BalancedTensorProduct.tmul k B m n`. -/
+/-- The underlying-module identification sends the pure bimodule tensor of {lean}`m` and {lean}`n`
+to the balanced pure tensor {name}`BalancedTensorProduct.tmul` of $`k`, $`B`, $`m` and $`n`. -/
 @[simp]
 theorem bimoduleTensorUnderlyingEquiv_tmul (m : M) (n : N) :
     bimoduleTensorUnderlyingEquiv Γ Δ Θ M N (bimoduleTensorTmul Γ Δ Θ M N m n) =
       BalancedTensorProduct.tmul k B m n := (rfl)
 
-/-- The inverse of the underlying-module identification sends the balanced pure tensor of `m`
-and `n` to the pure bimodule tensor `bimoduleTensorTmul Γ Δ Θ M N m n`. -/
+/-- The inverse of the underlying-module identification sends the balanced pure tensor of {lean}`m`
+and {lean}`n` to the pure bimodule tensor {lean}`bimoduleTensorTmul Γ Δ Θ M N m n`. -/
 @[simp]
 theorem bimoduleTensorUnderlyingEquiv_symm_tmul (m : M) (n : N) :
     (bimoduleTensorUnderlyingEquiv Γ Δ Θ M N).symm (BalancedTensorProduct.tmul k B m n) =
@@ -639,13 +644,13 @@ theorem bimoduleTensorTmul_add_right (m : M) (n n' : N) :
       bimoduleTensorTmul Γ Δ Θ M N m n + bimoduleTensorTmul Γ Δ Θ M N m n' :=
   BalancedTensorProduct.tmul_add k B m n n'
 
-/-- The pure bimodule tensor is homogeneous in the first slot for the scalars `k`. -/
+/-- The pure bimodule tensor is homogeneous in the first slot for the scalars {lean}`k`. -/
 @[simp]
 theorem bimoduleTensorTmul_smul_left (r : k) (m : M) (n : N) :
     bimoduleTensorTmul Γ Δ Θ M N (r • m) n = r • bimoduleTensorTmul Γ Δ Θ M N m n :=
   BalancedTensorProduct.smul_tmul k B r m n
 
-/-- The pure bimodule tensor is homogeneous in the second slot for the scalars `k`. -/
+/-- The pure bimodule tensor is homogeneous in the second slot for the scalars {lean}`k`. -/
 @[simp]
 theorem bimoduleTensorTmul_smul_right (r : k) (m : M) (n : N) :
     bimoduleTensorTmul Γ Δ Θ M N m (r • n) = r • bimoduleTensorTmul Γ Δ Θ M N m n :=
@@ -669,8 +674,8 @@ theorem bimoduleTensor_induction_on {P : bimoduleTensorObj Γ Δ Θ M N → Prop
 noncomputable def bimoduleTensorMkQ : M ⊗[k] N →ₗ[k] bimoduleTensorObj Γ Δ Θ M N :=
   BalancedTensorProduct.mkQ k B
 
-/-- The quotient map of the bimodule tensor sends `m ⊗ₜ[k] n` to the pure bimodule tensor
-`bimoduleTensorTmul Γ Δ Θ M N m n`. -/
+/-- The quotient map of the bimodule tensor sends {lean}`m ⊗ₜ[k] n` to the pure bimodule tensor
+{lean}`bimoduleTensorTmul Γ Δ Θ M N m n`. -/
 @[simp]
 theorem bimoduleTensorMkQ_tmul (m : M) (n : N) :
     bimoduleTensorMkQ Γ Δ Θ M N (m ⊗ₜ[k] n) = bimoduleTensorTmul Γ Δ Θ M N m n :=
@@ -698,7 +703,7 @@ theorem bimoduleTensorObj_map_mem_of_tmul {Q : Type*} [AddCommGroup Q] [Module k
     (hz : z ∈ (bimoduleTensorObj Γ Δ Θ M N).grading.piece p) : f z ∈ H.piece (p + s) :=
   BalancedTensorProduct.map_mem_of_tmul (𝒜 := Δ.piece) M.grading N.grading H.piece f s hf hz
 
-/-- Balancing moves the right `B`-action to the left `B`-action. -/
+/-- Balancing moves the right {lean}`B`-action to the left {lean}`B`-action. -/
 theorem bimoduleTensorTmul_balance (b : B) (m : M) (n : N) :
     bimoduleTensorTmul Γ Δ Θ M N (((1 : A) ⊗ₜ[k] op b) • m) n =
       bimoduleTensorTmul Γ Δ Θ M N m ((b ⊗ₜ[k] (1 : Cᵐᵒᵖ)) • n) :=
@@ -935,7 +940,8 @@ theorem bimoduleTensorMap_add_right (f : M ⟶ M') (g g' : N ⟶ N') :
   intro m n
   simp
 
-/-- The bimodule tensor of morphisms is homogeneous in the first morphism for the scalars `k`. -/
+/-- The bimodule tensor of morphisms is homogeneous in the first morphism for the scalars {lean}`k`.
+-/
 @[simp]
 theorem bimoduleTensorMap_smul_left (c : k) (f : M ⟶ M') (g : N ⟶ N') :
     bimoduleTensorMap Γ Δ Θ (c • f) g = c • bimoduleTensorMap Γ Δ Θ f g := by
@@ -943,7 +949,8 @@ theorem bimoduleTensorMap_smul_left (c : k) (f : M ⟶ M') (g : N ⟶ N') :
   intro m n
   simp
 
-/-- The bimodule tensor of morphisms is homogeneous in the second morphism for the scalars `k`. -/
+/-- The bimodule tensor of morphisms is homogeneous in the second morphism for the scalars
+{lean}`k`. -/
 @[simp]
 theorem bimoduleTensorMap_smul_right (c : k) (f : M ⟶ M') (g : N ⟶ N') :
     bimoduleTensorMap Γ Δ Θ f (c • g) = c • bimoduleTensorMap Γ Δ Θ f g := by
@@ -983,7 +990,7 @@ noncomputable def bimoduleTensor :
       bimoduleTensorMap Γ Δ Θ f (𝟙 N) ≫ bimoduleTensorMap Γ Δ Θ f' (𝟙 N)
     rw [← bimoduleTensorMap_comp, Category.id_comp]
 
-/-- On objects, the bimodule tensor bifunctor is `bimoduleTensorObj`. -/
+/-- On objects, the bimodule tensor bifunctor is {name}`bimoduleTensorObj`. -/
 @[simp]
 theorem bimoduleTensor_obj_obj : ((bimoduleTensor Γ Δ Θ).obj M).obj N =
     bimoduleTensorObj Γ Δ Θ M N := rfl
@@ -994,8 +1001,8 @@ tensor of the identity of the first variable with it. -/
 theorem bimoduleTensor_obj_map (g : N ⟶ N') :
     ((bimoduleTensor Γ Δ Θ).obj M).map g = bimoduleTensorMap Γ Δ Θ (𝟙 M) g := rfl
 
-/-- The component at `N` of the bimodule tensor of a morphism in the first variable is the tensor
-of that morphism with the identity of `N`. -/
+/-- The component at {lean}`N` of the bimodule tensor of a morphism in the first variable is the
+tensor of that morphism with the identity of {lean}`N`. -/
 @[simp]
 theorem bimoduleTensor_map_app (f : M ⟶ M') :
     ((bimoduleTensor Γ Δ Θ).map f).app N = bimoduleTensorMap Γ Δ Θ f (𝟙 N) := rfl
@@ -1044,8 +1051,8 @@ namespace TauCeti
 
 universe w uA
 
-/-- The category of graded bimodules over the graded algebra `A` with internal grading `Ξ`:
-the graded modules over the enveloping grading `Ξ.tensorProduct Ξ.opposite`. -/
+/-- The category of graded bimodules over the graded algebra {lean}`A` with internal grading
+{lean}`Ξ`: the graded modules over the enveloping grading {lean}`Ξ.tensorProduct Ξ.opposite`. -/
 abbrev GradedBimoduleCat (k : Type w) [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
     (Ξ : InternalGrading k A ℤ) :=
   GradedModuleCat.{max uA w} (Ξ.tensorProduct Ξ.opposite).piece

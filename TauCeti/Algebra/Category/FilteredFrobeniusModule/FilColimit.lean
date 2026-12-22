@@ -8,72 +8,89 @@ module
 public import TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
 public import TauCeti.LinearAlgebra.DFinsupp
 public import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The total divided Frobenius map of a filtered Frobenius module
 
-Let `M` be a filtered Frobenius module over `(W, σ, ϖ)`, with filtration `Fil^i M` and divided
-Frobenius maps `φ^i : Fil^i M → M` satisfying `φ^i x = ϖ • φ^(i + 1) x` on `Fil^(i + 1) M`.
-Fontaine and Laffaille package all the `φ^i` into a single map: let `M~` (their M-tilde) be the
-colimit of the diagram formed by the steps `Fil^i M`, the inclusions `Fil^(i + 1) M → Fil^i M`
-and the multiplications by `ϖ` on `Fil^(i + 1) M`. Concretely `M~` is the quotient of
-`⊕ᵢ Fil^i M` by the relations identifying the copy of `x ∈ Fil^(i + 1) M` in degree `i` with the
-copy of `ϖ • x` in degree `i + 1` (`TauCeti.FilteredFrobeniusModule.FilColimit`). When `σ`
-fixes `ϖ`, as the Witt vector Frobenius fixes `p`, the maps `φ^i` are compatible with these
-relations, so they induce one `σ`-semilinear map `φ_M : M~ → M`
-(`TauCeti.FilteredFrobeniusModule.totalPhi`). When `σ` is surjective, the image of `φ_M` is the
-submodule spanned by the images of the `φ^i`, so `M` is generating exactly when `φ_M` is
-surjective.
+Let $`M` be a filtered Frobenius module over $`(W, \sigma, \varpi)`, with filtration
+$`\operatorname{Fil}^i M` and divided Frobenius maps $`\varphi^i : \operatorname{Fil}^i M \to M`
+satisfying $`\varphi^i x = \varpi \cdot \varphi^{i + 1} x` on $`\operatorname{Fil}^{i + 1} M`.
+Fontaine and Laffaille package all the $`\varphi^i` into a single map: let $`\tilde{M}` (their
+M-tilde) be the colimit of the diagram formed by the steps $`\operatorname{Fil}^i M`, the inclusions
+$`\operatorname{Fil}^{i + 1} M \to \operatorname{Fil}^i M` and the multiplications by $`\varpi` on
+$`\operatorname{Fil}^{i + 1} M`. Concretely $`\tilde{M}` is the quotient of
+$`\bigoplus_i \operatorname{Fil}^i M` by the relations identifying the copy of
+$`x \in \operatorname{Fil}^{i + 1} M` in degree $`i` with the copy of $`\varpi \cdot x` in degree
+$`i + 1` ({forward}`TauCeti.FilteredFrobeniusModule.FilColimit`). When $`\sigma` fixes $`\varpi`, as
+the Witt vector Frobenius fixes $`p`, the maps $`\varphi^i` are compatible with these relations, so
+they induce one $`\sigma`-semilinear map $`\varphi_M : \tilde{M} \to M`
+({forward}`TauCeti.FilteredFrobeniusModule.totalPhi`). When $`\sigma` is surjective, the image of
+$`\varphi_M` is the submodule spanned by the images of the $`\varphi^i`, so $`M` is generating
+exactly when $`\varphi_M` is surjective.
 
-If the filtration of `M` has support `[a, b]`, then `M~` has the same length as `M`. Indeed the
-images `M~_j` of `⊕_{i ≥ j} Fil^i M` form a filtration of `M~` with `M~_a = M~` and `M~_(b+1) = 0`,
-and its graded pieces are those of the filtration of `M`: the map `M~ → M ⧸ Fil^(j+1) M` sending
-the copy of `x ∈ Fil^i M` to `ϖ ^ (j - i) • x` for `i ≤ j`, and to `0` for `i > j`, is well
-defined, and on `M~_j` its image is `Fil^j M ⧸ Fil^(j+1) M` and its kernel is `M~_(j+1)`. Since
-`φ_M` is semilinear for a surjective `σ`, it follows that for an object of finite length,
-generation, surjectivity, injectivity and bijectivity of `φ_M` are all equivalent
+If the filtration of $`M` has support $`[a, b]`, then $`\tilde{M}` has the same length as $`M`.
+Indeed the images $`\tilde{M}_j` of $`\bigoplus_{i \ge j} \operatorname{Fil}^i M` form a filtration
+of $`\tilde{M}` with $`\tilde{M}_a = \tilde{M}` and $`\tilde{M}_{b+1} = 0`, and its graded pieces
+are those of the filtration of $`M`: the map $`\tilde{M} \to M / \operatorname{Fil}^{j+1} M` sending
+the copy of $`x \in \operatorname{Fil}^i M` to $`\varpi^{j - i} \cdot x` for $`i \le j`, and to $`0`
+for $`i > j`, is well defined, and on $`\tilde{M}_j` its image is
+$`\operatorname{Fil}^j M / \operatorname{Fil}^{j+1} M` and its kernel is $`\tilde{M}_{j+1}`. Since
+$`\varphi_M` is semilinear for a surjective $`\sigma`, it follows that for an object of finite
+length, generation, surjectivity, injectivity and bijectivity of $`\varphi_M` are all equivalent
 (Fontaine–Laffaille, Proposition 1.6). This is the input from which Fontaine and Laffaille deduce
-that their torsion category `MF_tor` is abelian, with strict morphisms.
+that their torsion category $`\mathrm{MF}_{\mathrm{tor}}` is abelian, with strict morphisms.
 
 ## Main definitions
 
-* `TauCeti.FilteredFrobeniusModule.FilColimit M`: the module `M~`, the quotient of
-  `Π₀ i, Fil^i M` by `TauCeti.FilteredFrobeniusModule.filColimitRelations M`.
-* `TauCeti.FilteredFrobeniusModule.filColimitMk M i`: the map `Fil^i M → M~` from degree `i`.
-* `TauCeti.FilteredFrobeniusModule.filColimitLift g hg`: the semilinear map out of `M~` induced by
-  semilinear maps `g i` out of the steps `Fil^i M` compatible with the relations.
-* `TauCeti.FilteredFrobeniusModule.totalPhi M`: the total divided Frobenius map `φ_M : M~ → M`.
-* `TauCeti.FilteredFrobeniusModule.filColimitMapOfLE g hg`: the map `M~ → Ñ` induced by a linear
-  map `g` preserving the filtrations.
-* `TauCeti.FilteredFrobeniusModule.filColimitMap f`: the map `M~ → Ñ` induced by a morphism
-  `f : M ⟶ N`.
+* {forward}`TauCeti.FilteredFrobeniusModule.FilColimit` of $`M`: the module $`\tilde{M}`, the
+  quotient of $`\Pi_0\, i, \operatorname{Fil}^i M` by
+  {forward}`TauCeti.FilteredFrobeniusModule.filColimitRelations` of $`M`.
+* {forward}`TauCeti.FilteredFrobeniusModule.filColimitMk` applied to $`M` and $`i`: the map
+  $`\operatorname{Fil}^i M \to \tilde{M}` from degree $`i`.
+* {forward}`TauCeti.FilteredFrobeniusModule.filColimitLift` applied to $`g` and $`hg`: the
+  semilinear map out of $`\tilde{M}` induced by semilinear maps $`g(i)` out of the steps
+  $`\operatorname{Fil}^i M` compatible with the relations.
+* {forward}`TauCeti.FilteredFrobeniusModule.totalPhi` of $`M`: the total divided Frobenius map
+  $`\varphi_M : \tilde{M} \to M`.
+* {forward}`TauCeti.FilteredFrobeniusModule.filColimitMapOfLE` applied to $`g` and $`hg`: the map
+  $`\tilde{M} \to \tilde{N}` induced by a linear map $`g` preserving the filtrations.
+* {forward}`TauCeti.FilteredFrobeniusModule.filColimitMap` of $`f`: the map
+  $`\tilde{M} \to \tilde{N}` induced by a morphism $`f : M \longrightarrow N`.
 
 ## Main results
 
-* `TauCeti.FilteredFrobeniusModule.filColimitMk_succ`: the copy of `x ∈ Fil^(i + 1) M` in
-  degree `i` is the copy of `ϖ • x` in degree `i + 1`.
-* `TauCeti.FilteredFrobeniusModule.filColimit_hom_ext`: semilinear maps out of `M~` are determined
-  by their compositions with the maps `filColimitMk M i`.
-* `TauCeti.FilteredFrobeniusModule.filColimitLift_filColimitMk`: `filColimitLift g hg` restricts
-  to `g i` in degree `i`.
-* `TauCeti.FilteredFrobeniusModule.totalPhi_filColimitMk`: `φ_M` restricts to `φ^i` in degree
-  `i`.
-* `TauCeti.FilteredFrobeniusModule.totalPhi_filColimitMap`: `φ_M` is natural in `M`.
-* `TauCeti.FilteredFrobeniusModule.range_totalPhi`,
-  `TauCeti.FilteredFrobeniusModule.isGenerating_iff_surjective_totalPhi`: for surjective `σ`, the
-  image of `φ_M` is the span of the images of the `φ^i`, and `M` is generating iff `φ_M` is
-  surjective.
-* `TauCeti.FilteredFrobeniusModule.length_filColimit`: if the filtration of `M` has support
-  `[a, b]`, then `M~` and `M` have the same length.
-* `TauCeti.FilteredFrobeniusModule.isGenerating_iff_injective_totalPhi`,
-  `TauCeti.FilteredFrobeniusModule.isGenerating_iff_bijective_totalPhi`: for surjective `σ` and `M`
-  of finite length, `M` is generating iff `φ_M` is injective, iff it is bijective.
+* {forward}`TauCeti.FilteredFrobeniusModule.filColimitMk_succ`: the copy of
+  $`x \in \operatorname{Fil}^{i + 1} M` in degree $`i` is the copy of $`\varpi \cdot x` in degree
+  $`i + 1`.
+* {forward}`TauCeti.FilteredFrobeniusModule.filColimit_hom_ext`: semilinear maps out of $`\tilde{M}`
+  are determined by their compositions with the maps
+  {forward}`TauCeti.FilteredFrobeniusModule.filColimitMk` applied to $`M` and $`i`.
+* {forward}`TauCeti.FilteredFrobeniusModule.filColimitLift_filColimitMk`:
+  {forward}`TauCeti.FilteredFrobeniusModule.filColimitLift` applied to $`g` and $`hg` restricts to
+  $`g(i)` in degree $`i`.
+* {forward}`TauCeti.FilteredFrobeniusModule.totalPhi_filColimitMk`: $`\varphi_M` restricts to
+  $`\varphi^i` in degree $`i`.
+* {forward}`TauCeti.FilteredFrobeniusModule.totalPhi_filColimitMap`: $`\varphi_M` is natural in
+  $`M`.
+* {forward}`TauCeti.FilteredFrobeniusModule.range_totalPhi`,
+  {forward}`TauCeti.FilteredFrobeniusModule.isGenerating_iff_surjective_totalPhi`: for surjective
+  $`\sigma`, the image of $`\varphi_M` is the span of the images of the $`\varphi^i`, and $`M` is
+  generating iff $`\varphi_M` is surjective.
+* {forward}`TauCeti.FilteredFrobeniusModule.length_filColimit`: if the filtration of $`M` has
+  support $`[a, b]`, then $`\tilde{M}` and $`M` have the same length.
+* {forward}`TauCeti.FilteredFrobeniusModule.isGenerating_iff_injective_totalPhi`,
+  {forward}`TauCeti.FilteredFrobeniusModule.isGenerating_iff_bijective_totalPhi`: for surjective
+  $`\sigma` and $`M` of finite length, $`M` is generating iff $`\varphi_M` is injective, iff it is
+  bijective.
 
 ## References
 
-* J.-M. Fontaine and G. Laffaille, *Construction de représentations p-adiques*, Ann. Sci. École
-  Norm. Sup. (4) 15 (1982), §1.4 (the module `M~` and the map `φ_M`), Proposition 1.6 and
-  Lemma 1.7.
+* J.-M. Fontaine and G. Laffaille, _Construction de représentations p-adiques_, Ann. Sci. École
+  Norm. Sup. (4) 15 (1982), §1.4 (the module $`\tilde{M}` and the map $`\varphi_M`), Proposition 1.6
+  and Lemma 1.7.
 -/
 
 public section
@@ -92,20 +109,21 @@ section FilColimit
 
 variable (M : FilteredFrobeniusModule.{v} σ ϖ)
 
-/-- The relations defining `M~`: for `x ∈ Fil^(i + 1) M`, the copy of `x` in degree `i` minus the
-copy of `ϖ • x` in degree `i + 1`. -/
+/-- The relations defining $`\tilde{M}`: for $`x \in \operatorname{Fil}^{i + 1} M`, the copy of $`x`
+in degree $`i` minus the copy of $`\varpi \cdot x` in degree $`i + 1`. -/
 def filColimitRelations : Submodule W (Π₀ i : ℤ, M.fil i) :=
   Submodule.span W (⋃ i : ℤ, Set.range fun x : M.fil (i + 1) =>
     DFinsupp.single i ⟨x, M.fil_antitone (lt_add_one i).le x.property⟩ -
       DFinsupp.single (i + 1) (ϖ • x))
 
-/-- Fontaine and Laffaille's module `M~`: the colimit of the diagram formed by the steps
-`Fil^i M`, the inclusions `Fil^(i + 1) M → Fil^i M` and the multiplications by `ϖ` on
-`Fil^(i + 1) M`, realised as a quotient of `Π₀ i, Fil^i M`. -/
+/-- Fontaine and Laffaille's module $`\tilde{M}`: the colimit of the diagram formed by the steps
+$`\operatorname{Fil}^i M`, the inclusions $`\operatorname{Fil}^{i + 1} M \to \operatorname{Fil}^i M`
+and the multiplications by {lean}`ϖ` on $`\operatorname{Fil}^{i + 1} M`, realised as a quotient of
+$`\Pi_0\, i, \operatorname{Fil}^i M`. -/
 abbrev FilColimit : Type v :=
   (Π₀ i : ℤ, M.fil i) ⧸ M.filColimitRelations
 
-/-- The map `Fil^i M → M~` from degree `i`. -/
+/-- The map $`\operatorname{Fil}^i M \to \tilde{M}` from degree {lean}`i`. -/
 def filColimitMk (i : ℤ) : M.fil i →ₗ[W] M.FilColimit :=
   M.filColimitRelations.mkQ ∘ₗ DFinsupp.lsingle (R := W) (M := fun i : ℤ => M.fil i) i
 
@@ -119,7 +137,8 @@ theorem filColimitMk_apply (i : ℤ) (x : M.fil i) :
 
 variable {M}
 
-/-- The copy of `x ∈ Fil^(i + 1) M` in degree `i` is the copy of `ϖ • x` in degree `i + 1`. -/
+/-- The copy of $`x \in \operatorname{Fil}^{i + 1} M` in degree {lean}`i` is the copy of
+$`\varpi \cdot x` in degree $`i + 1`. -/
 theorem filColimitMk_succ {i : ℤ} {x : M} (hx : x ∈ M.fil i) (hx' : x ∈ M.fil (i + 1)) :
     M.filColimitMk i ⟨x, hx⟩ = M.filColimitMk (i + 1) ⟨ϖ • x, Submodule.smul_mem _ _ hx'⟩ := by
   rw [filColimitMk_apply, filColimitMk_apply, Submodule.Quotient.eq]
@@ -131,8 +150,8 @@ theorem filColimitMk_congr {i j : ℤ} (h : i = j) {x y : M} (hxy : x = y) (hx :
   subst h hxy
   rfl
 
-/-- The copy of `x ∈ Fil^(i + n) M` in degree `i` is the copy of `ϖ ^ n • x` in degree
-`i + n`. -/
+/-- The copy of $`x \in \operatorname{Fil}^{i + n} M` in degree {lean}`i` is the copy of
+$`\varpi^n \cdot x` in degree $`i + n`. -/
 theorem filColimitMk_eq_pow_smul (i : ℤ) (n : ℕ) {x : M} (hx : x ∈ M.fil i)
     (hx' : x ∈ M.fil (i + n)) :
     M.filColimitMk i ⟨x, hx⟩ = M.filColimitMk (i + n) ⟨ϖ ^ n • x, Submodule.smul_mem _ _ hx'⟩ := by
@@ -144,12 +163,12 @@ theorem filColimitMk_eq_pow_smul (i : ℤ) (n : ℕ) {x : M} (hx : x ∈ M.fil i
       filColimitMk_succ _ (Submodule.smul_mem _ _ hx'')]
     exact filColimitMk_congr (by push_cast; ring) (by rw [pow_succ', mul_smul]) _ _
 
-/-- The degree-`i` copies of the steps `Fil^i M` span `M~`. -/
+/-- The degree-$`i` copies of the steps $`\operatorname{Fil}^i M` span $`\tilde{M}`. -/
 theorem iSup_range_filColimitMk : ⨆ i, LinearMap.range (M.filColimitMk i) = ⊤ := by
   simp only [filColimitMk_def, LinearMap.range_comp, ← Submodule.map_iSup,
     DFinsupp.iSup_range_lsingle, Submodule.map_top, Submodule.range_mkQ]
 
-/-- **Semilinear maps out of `M~` are determined on each degree.** -/
+/-- *Semilinear maps out of $`\tilde{M}` are determined on each degree.* -/
 @[ext (high + 1)] -- Above `Submodule.linearMap_qext`, so `ext` reduces to the degrees `Fil^i M`
 theorem filColimit_hom_ext {R : Type*} [Ring R] {τ : W →+* R} {P : Type*} [AddCommGroup P]
     [Module R P] ⦃f g : M.FilColimit →ₛₗ[τ] P⦄
@@ -163,9 +182,10 @@ section Lift
 
 variable {R : Type*} [Ring R] {τ : W →+* R} {P : Type*} [AddCommGroup P] [Module R P]
 
-/-- **The universal property of `M~`.** The `τ`-semilinear map `M~ → P` induced by `τ`-semilinear
-maps `g i : Fil^i M → P` compatible with the relations of `M~`: `g i x = g (i + 1) (ϖ • x)` for
-`x ∈ Fil^(i + 1) M`. -/
+/-- *The universal property of $`\tilde{M}`.* The {lean}`τ`-semilinear map $`\tilde{M} \to P`
+induced by {lean}`τ`-semilinear maps $`g(i) : \operatorname{Fil}^i M \to P` compatible with the
+relations of $`\tilde{M}`: $`g i x = g (i + 1) (\varpi \cdot x)` for
+$`x \in \operatorname{Fil}^{i + 1} M`. -/
 def filColimitLift (g : ∀ i, M.fil i →ₛₗ[τ] P)
     (hg : ∀ i (x : M) (hx : x ∈ M.fil (i + 1)),
       g i ⟨x, M.fil_antitone (lt_add_one i).le hx⟩ =
@@ -177,7 +197,8 @@ def filColimitLift (g : ∀ i, M.fil i →ₛₗ[τ] P)
     rw [SetLike.mem_coe, LinearMap.mem_ker, map_sub, DFinsupp.lsumₛₗ_single,
       DFinsupp.lsumₛₗ_single, SetLike.mk_smul_mk, hg i x hx, sub_self]
 
-/-- On the copy of `Fil^i M` in degree `i`, the map `filColimitLift g hg` is `g i`. -/
+/-- On the copy of $`\operatorname{Fil}^i M` in degree {lean}`i`, the map
+{lean}`filColimitLift g hg` is {lean}`g i`. -/
 @[simp]
 theorem filColimitLift_filColimitMk (g : ∀ i, M.fil i →ₛₗ[τ] P)
     (hg : ∀ i (x : M) (hx : x ∈ M.fil (i + 1)),
@@ -204,16 +225,19 @@ section TotalPhi
 
 variable (M : FilteredFrobeniusModule.{v} σ ϖ)
 
-/-- **The total divided Frobenius map** `φ_M : M~ → M`, the `σ`-semilinear map restricting to
-`φ^i` on the copy of `Fil^i M` in degree `i`. It is well defined because `φ^i x = ϖ • φ^(i + 1) x`
-on `Fil^(i + 1) M`, provided `σ` fixes `ϖ`, as the Witt vector Frobenius fixes `p`. -/
+/-- *The total divided Frobenius map* $`\varphi_M : \tilde{M} \to M`, the {lean}`σ`-semilinear map
+restricting to $`\varphi^i` on the copy of $`\operatorname{Fil}^i M` in degree $`i`. It is well
+defined because $`\varphi^i x = \varpi \cdot \varphi^{i + 1} x` on $`\operatorname{Fil}^{i + 1} M`,
+provided {lean}`σ` fixes {lean}`ϖ`, as the Witt vector Frobenius fixes $`p`. -/
 def totalPhi (hϖ : σ ϖ = ϖ) : M.FilColimit →ₛₗ[σ] M :=
   M.filColimitLift M.phi fun i x hx => by
     rw [M.phi_succ i x hx, ← SetLike.mk_smul_mk, (M.phi (i + 1)).map_smulₛₗ, hϖ]
 
 variable {M}
 
-/-- On the copy of `Fil^i M` in degree `i`, the total divided Frobenius map is `φ^i`. -/
+/-- On the copy of $`\operatorname{Fil}^i M` in degree {lean}`i`, the total divided Frobenius map is
+$`\varphi^i`.
+-/
 @[simp]
 theorem totalPhi_filColimitMk (hϖ : σ ϖ = ϖ) (i : ℤ) (x : M.fil i) :
     M.totalPhi hϖ (M.filColimitMk i x) = M.phi i x :=
@@ -224,14 +248,14 @@ theorem totalPhi_comp_filColimitMk (hϖ : σ ϖ = ϖ) (i : ℤ) :
     M.totalPhi hϖ ∘ₛₗ M.filColimitMk i = M.phi i :=
   LinearMap.ext (totalPhi_filColimitMk hϖ i)
 
-/-- The image of the total divided Frobenius map is the sum of the images of the `φ^i`. -/
+/-- The image of the total divided Frobenius map is the sum of the images of the $`\varphi^i`. -/
 theorem range_totalPhi [RingHomSurjective σ] (hϖ : σ ϖ = ϖ) :
     LinearMap.range (M.totalPhi hϖ) = ⨆ i, LinearMap.range (M.phi i) := by
   rw [LinearMap.range_eq_map, ← iSup_range_filColimitMk, Submodule.map_iSup]
   refine iSup_congr fun i => ?_
   rw [← LinearMap.range_comp, totalPhi_comp_filColimitMk]
 
-/-- If `σ` is surjective, `M` is generating iff its total divided Frobenius map is
+/-- If {lean}`σ` is surjective, {lean}`M` is generating iff its total divided Frobenius map is
 surjective. -/
 theorem isGenerating_iff_surjective_totalPhi [RingHomSurjective σ] (hϖ : σ ϖ = ϖ) :
     M.IsGenerating ↔ Function.Surjective (M.totalPhi hϖ) := by
@@ -245,9 +269,10 @@ section Map
 
 variable {M N P : FilteredFrobeniusModule.{v} σ ϖ}
 
-/-- The map `M~ → Ñ` induced by a linear map `g : M → N` carrying each `Fil^i M` into `Fil^i N`,
-applying `g` in each degree. The module `M~` only depends on the filtration of `M`, so `g` need
-not commute with the divided Frobenius maps. -/
+/-- The map $`\tilde{M} \to \tilde{N}` induced by a linear map $`g : M \to N` carrying each
+$`\operatorname{Fil}^i M` into $`\operatorname{Fil}^i N`, applying {lean}`g` in each degree. The
+module $`\tilde{M}` only depends on the filtration of {lean}`M`, so {lean}`g` need not commute with
+the divided Frobenius maps. -/
 def filColimitMapOfLE (g : M →ₗ[W] N) (hg : ∀ i, M.fil i ≤ (N.fil i).comap g) :
     M.FilColimit →ₗ[W] N.FilColimit :=
   M.filColimitLift (fun i => N.filColimitMk i ∘ₗ g.restrict fun _ hx => hg i hx)
@@ -270,7 +295,8 @@ theorem filColimitMapOfLE_comp (g₁ : M →ₗ[W] N) (hg₁ : ∀ i, M.fil i �
   ext
   simp
 
-/-- The map `M~ → Ñ` induced by a morphism `f : M ⟶ N`, applying `f` in each degree. -/
+/-- The map $`\tilde{M} \to \tilde{N}` induced by a morphism $`f : M \longrightarrow N`, applying
+{lean}`f` in each degree. -/
 def filColimitMap (f : M ⟶ N) : M.FilColimit →ₗ[W] N.FilColimit :=
   filColimitMapOfLE f.hom f.map_fil
 
@@ -289,7 +315,8 @@ theorem filColimitMap_comp (f : M ⟶ N) (g : N ⟶ P) :
   ext
   simp
 
-/-- **Naturality of the total divided Frobenius map**: `φ_N ∘ f~ = f ∘ φ_M`. -/
+/-- *Naturality of the total divided Frobenius map*:
+$`\varphi_N \circ \tilde{f} = f \circ \varphi_M`. -/
 theorem totalPhi_filColimitMap (hϖ : σ ϖ = ϖ) (f : M ⟶ N) (z : M.FilColimit) :
     N.totalPhi hϖ (filColimitMap f z) = f.hom (M.totalPhi hϖ z) := by
   have : N.totalPhi hϖ ∘ₛₗ filColimitMap f = f.hom ∘ₛₗ M.totalPhi hϖ := by
@@ -299,13 +326,13 @@ theorem totalPhi_filColimitMap (hϖ : σ ϖ = ϖ) (f : M ⟶ N) (z : M.FilColimi
 
 end Map
 
-/-! ### The length of `M~` -/
+/-! ### The length of $`\tilde{M}` -/
 
 section Length
 
 variable {M : FilteredFrobeniusModule.{v} σ ϖ}
 
-/-- The image `M~_j` of `⊕_{i ≥ j} Fil^i M` in `M~`. -/
+/-- The image $`\tilde{M}_j` of $`\bigoplus_{i \ge j} \operatorname{Fil}^i M` in $`\tilde{M}`. -/
 private def colimFil (j : ℤ) : Submodule W M.FilColimit :=
   ⨆ (i : ℤ) (_ : j ≤ i), LinearMap.range (M.filColimitMk i)
 
@@ -355,8 +382,9 @@ private theorem colimFil_eq_top {a : ℤ} (ha : M.fil a = ⊤) : colimFil (M := 
     rw [filColimitMk_eq_pow_smul i _ hx hxa]
     exact filColimitMk_mem_colimFil (by omega) _
 
-/-- The degree-`i` component of the map `M~ → M ⧸ Fil^(j + 1) M` sending the copy of `x` in degree
-`i` to `ϖ ^ (j - i) • x` for `i ≤ j` and to `0` for `i > j`. -/
+/-- The degree-{lean}`i` component of the map $`\tilde{M} \to M / \operatorname{Fil}^{j + 1} M`
+sending the copy of $`x` in degree {lean}`i` to $`\varpi^{j - i} \cdot x` for $`i \le j` and to $`0`
+for $`i > j`. -/
 private def evalComponent (j i : ℤ) : M.fil i →ₗ[W] M ⧸ M.fil (j + 1) :=
   if i ≤ j then ϖ ^ (j - i).toNat • ((M.fil (j + 1)).mkQ ∘ₗ (M.fil i).subtype) else 0
 
@@ -368,8 +396,9 @@ private theorem evalComponent_of_lt {j i : ℤ} (h : j < i) (x : M.fil i) :
     evalComponent j i x = 0 := by
   simp [evalComponent, not_le.2 h]
 
-/-- The map `M~ → M ⧸ Fil^(j + 1) M` with components `evalComponent j i`; its restriction to
-`M~_j` has image `Fil^j M ⧸ Fil^(j + 1) M` and kernel `M~_(j+1)`. -/
+/-- The map $`\tilde{M} \to M / \operatorname{Fil}^{j + 1} M` with components {name}`evalComponent`
+applied to $`j` and $`i`; its restriction to $`\tilde{M}_j` has image
+$`\operatorname{Fil}^j M / \operatorname{Fil}^{j + 1} M` and kernel $`\tilde{M}_{j+1}`. -/
 private def colimEval (j : ℤ) : M.FilColimit →ₗ[W] M ⧸ M.fil (j + 1) :=
   M.filColimitLift (evalComponent j) fun i x hx => by
     rcases lt_trichotomy i j with hij | rfl | hij
@@ -391,8 +420,8 @@ private theorem colimFil_succ_le_ker (j : ℤ) :
     rintro _ ⟨x, rfl⟩
     rw [LinearMap.mem_ker, colimEval_filColimitMk, evalComponent_of_lt (by omega)]
 
-/-- An element of `M~_j` is the copy of some `x ∈ Fil^j M` in degree `j` plus an element of
-`M~_(j+1)`. -/
+/-- An element of $`\tilde{M}_j` is the copy of some $`x \in \operatorname{Fil}^j M` in degree
+{lean}`j` plus an element of $`\tilde{M}_{j+1}`. -/
 private theorem exists_eq_filColimitMk_add {j : ℤ} {z : M.FilColimit} (hz : z ∈ colimFil j) :
     ∃ x : M.fil j, ∃ w ∈ colimFil (M := M) (j + 1), M.filColimitMk j x + w = z := by
   rw [colimFil_eq_sup, Submodule.mem_sup] at hz
@@ -405,8 +434,8 @@ private theorem colimEval_of_eq_add {j : ℤ} {x : M.fil j} {w : M.FilColimit}
   rw [map_add, colimFil_succ_le_ker j hw, add_zero, colimEval_filColimitMk,
     evalComponent_of_le le_rfl, sub_self, Int.toNat_zero, pow_zero, one_smul]
 
-/-- The quotient map `Fil^j M → M ⧸ Fil^(j + 1) M`, whose image is the graded piece
-`Fil^j M ⧸ Fil^(j + 1) M`. -/
+/-- The quotient map $`\operatorname{Fil}^j M \to M / \operatorname{Fil}^{j + 1} M`, whose image is
+the graded piece $`\operatorname{Fil}^j M / \operatorname{Fil}^{j + 1} M`. -/
 private def gradedMap (j : ℤ) : M.fil j →ₗ[W] M ⧸ M.fil (j + 1) :=
   (M.fil (j + 1)).mkQ ∘ₗ (M.fil j).subtype
 
@@ -469,9 +498,10 @@ private theorem length_colimFil_eq_length_fil {b : ℤ} (hb : M.fil (b + 1) = �
     rw [hj]
     exact ih
 
-/-- **The length of `M~`.** If the filtration of `M` has support `[a, b]`, then `M~` has the same
-length as `M`: the image of `⊕_{i ≥ j} Fil^i M` in `M~` is a filtration whose graded pieces are
-the `Fil^j M ⧸ Fil^(j + 1) M`. -/
+/-- *The length of $`\tilde{M}`.* If the filtration of {lean}`M` has support $`[a, b]`, then
+$`\tilde{M}` has the same length as {lean}`M`: the image of
+$`\bigoplus_{i \ge j} \operatorname{Fil}^i M` in $`\tilde{M}` is a filtration whose graded pieces
+are the $`\operatorname{Fil}^j M / \operatorname{Fil}^{j + 1} M`. -/
 theorem length_filColimit {a b : ℤ} (h : M.IsSupportedIn a b) :
     Module.length W M.FilColimit = Module.length W M := by
   have h' := h.mono (min_le_left a (b + 1)) le_rfl
@@ -481,8 +511,9 @@ theorem length_filColimit {a b : ℤ} (h : M.IsSupportedIn a b) :
     Module.length_top] at this
   exact this
 
-/-- **Fontaine–Laffaille, Proposition 1.6.** For surjective `σ` fixing `ϖ` and `M` of finite
-length, `M` is generating iff its total divided Frobenius map `φ_M : M~ → M` is injective. -/
+/-- *Fontaine–Laffaille, Proposition 1.6.* For surjective {lean}`σ` fixing {lean}`ϖ` and {lean}`M`
+of finite length, {lean}`M` is generating iff its total divided Frobenius map
+$`\varphi_M : \tilde{M} \to M` is injective. -/
 theorem isGenerating_iff_injective_totalPhi [RingHomSurjective σ] [IsArtinian W M]
     [IsNoetherian W M] (hϖ : σ ϖ = ϖ) :
     M.IsGenerating ↔ Function.Injective (M.totalPhi hϖ) := by
@@ -490,8 +521,8 @@ theorem isGenerating_iff_injective_totalPhi [RingHomSurjective σ] [IsArtinian W
   rw [isGenerating_iff_surjective_totalPhi hϖ, (M.totalPhi hϖ).injective_iff_surjective_of_length_eq
     (by rw [length_filColimit h]; exact Module.length_ne_top) (length_filColimit h)]
 
-/-- For surjective `σ` fixing `ϖ` and `M` of finite length, `M` is generating iff its total
-divided Frobenius map `φ_M : M~ → M` is bijective. -/
+/-- For surjective {lean}`σ` fixing {lean}`ϖ` and {lean}`M` of finite length, {lean}`M` is
+generating iff its total divided Frobenius map $`\varphi_M : \tilde{M} \to M` is bijective. -/
 theorem isGenerating_iff_bijective_totalPhi [RingHomSurjective σ] [IsArtinian W M]
     [IsNoetherian W M] (hϖ : σ ϖ = ϖ) :
     M.IsGenerating ↔ Function.Bijective (M.totalPhi hϖ) :=

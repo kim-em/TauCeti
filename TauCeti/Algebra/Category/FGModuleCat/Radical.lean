@@ -8,13 +8,17 @@ module
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import TauCeti.Algebra.Category.FGModuleCat.KrullSchmidt
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radical endomorphisms of the regular module over a local ring
 
-Over a commutative local ring `R`, a radical endomorphism `f` of `R` in `FGModuleCat R` sends `1`
-into the maximal ideal (`FGModuleCat.hom_one_mem_maximalIdeal_of_mem_jacobsonRadical`): if `f 1`
-were a unit `u`, then `u⁻¹ • f = 𝟙`, which is not radical.
+Over a commutative local ring $`R`, a radical endomorphism $`f` of $`R` in
+$`\operatorname{FGModuleCat}(R)` sends $`1` into the maximal ideal
+({forward}`FGModuleCat.hom_one_mem_maximalIdeal_of_mem_jacobsonRadical`): if $`f(1)` were a unit
+$`u`, then $`u^{-1} \cdot f = 𝟙`, which is not radical.
 -/
 
 public section
@@ -27,8 +31,9 @@ universe u
 
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 
-/-- Over a local ring `R`, a radical endomorphism `f` of `R` in `mod R` sends `1` into the maximal
-ideal: if `f 1` were a unit `u`, then `f ≫ u⁻¹ = 𝟙`, which is not radical. -/
+/-- Over a local ring {lean}`R`, a radical endomorphism {lean}`f` of {lean}`R` in
+$`\operatorname{mod}(R)` sends $`1` into the maximal ideal: if {lean}`f 1` were a unit $`u`, then
+$`f \gg u^{-1} = 𝟙`, which is not radical. -/
 theorem hom_one_mem_maximalIdeal_of_mem_jacobsonRadical
     {f : FGModuleCat.of R R ⟶ FGModuleCat.of R R} (hf : f ∈ jacobsonRadical _ _) :
     f.hom.hom 1 ∈ _root_.IsLocalRing.maximalIdeal R := by

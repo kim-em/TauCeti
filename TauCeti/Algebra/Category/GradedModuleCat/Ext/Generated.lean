@@ -10,19 +10,21 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Concentrated
 public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Basic
 
+set_option doc.verso true
+
 /-!
 # Projective Euler values from a single generating degree
 
-A graded projective generated in degree `d` has maps into a shift of a degree-zero module
-only for shift `d`. Its q-Euler value is therefore a single Laurent monomial of exponent
-`-d`. This computes projective multiplicities from maps to degree-zero simples, without
+A graded projective generated in degree $`d` has maps into a shift of a degree-zero module
+only for shift $`d`. Its q-Euler value is therefore a single Laurent monomial of exponent
+$`-d`. This computes projective multiplicities from maps to degree-zero simples, without
 requiring a cohomological bound on resolutions of those simples.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for generating degrees and maps to shifted simples.
-* Z. Dancso and A. Licata, *Koszul algebras and flow lattices*, Section 2.2, for the
+* Z. Dancso and A. Licata, _Koszul algebras and flow lattices_, Section 2.2, for the
   q-antilinear convention in the first variable.
 -/
 
@@ -37,8 +39,9 @@ universe w v uk uA
 variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} [HasExt.{w} (GradedModuleCat.{v} 𝒜)]
 
-/-- A projective generated in degree `d` pairs with a degree-zero target by the monomial
-`dim Hom(P,N{d}) q⁻ᵈ`. The admissibility witness concerns only this projective pair. -/
+/-- A projective generated in degree {lean}`d` pairs with a degree-zero target by the monomial
+$`\dim \operatorname{Hom}(P, N\{d\})\, q^{-d}`. The admissibility witness concerns only this
+projective pair. -/
 theorem gradedExtEuler_eq_C_mul_T_of_isGeneratedInDegree
     (P N : GradedModuleCat.{v} 𝒜) [Projective P] {d : ℤ}
     (hP : P.grading.IsGeneratedInDegree A d)

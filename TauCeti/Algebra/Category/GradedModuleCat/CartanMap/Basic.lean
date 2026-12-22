@@ -15,116 +15,127 @@ public import TauCeti.Algebra.Category.ModuleCat.Projective.Basic
 public import TauCeti.CategoryTheory.GrothendieckGroup.Laurent.FullSubcategory
 import Mathlib.LinearAlgebra.DirectSum.Finite
 import TauCeti.Algebra.Category.GradedModuleCat.Coproducts.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Cartan map
 
-Let `A` be a `k`-algebra with homogeneous pieces `𝒜 : ℤ → Submodule k A`. The finitely generated
-graded `A`-modules and the finitely generated graded modules whose underlying `A`-modules are
-projective are shift-stable full subcategories of `TauCeti.GradedModuleCat 𝒜`. This file equips
-them with their induced graded exact structures and constructs the Laurent-linear Cartan map
+Let $`A` be a $`k`-algebra with homogeneous pieces
+$`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)`. The finitely generated graded
+$`A`-modules and the finitely generated graded modules whose underlying $`A`-modules are projective
+are shift-stable full subcategories of {name}`TauCeti.GradedModuleCat` 𝒜. This file equips them with
+their induced graded exact structures and constructs the Laurent-linear Cartan map
 
-```text
+```
 c_A^gr : K₀^gr(proj A) ⟶ G₀^gr(mod A).
 ```
 
-Here `K₀^gr(proj A)` and `G₀^gr(mod A)` name the Laurent Grothendieck groups of the finite graded
-modules with projective underlying module and of all finite graded modules. For a graded algebra
-(`GradedAlgebra 𝒜`), the first is the textbook group of finite graded projectives; the second is
-the textbook `G₀^gr(mod A)` when `A` is moreover noetherian.
+Here $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` and $`G_0^{\mathrm{gr}}(\operatorname{mod} A)` name
+the Laurent Grothendieck groups of the finite graded modules with projective underlying module and
+of all finite graded modules. For a graded algebra ({name}`GradedAlgebra` 𝒜), the first is the
+textbook group of finite graded projectives; the second is the textbook
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)` when $`A` is moreover noetherian.
 
 Both subcategories are extension closed for any grading data: finite generation passes to
-extensions, and a short exact sequence with projective quotient splits on underlying modules.
-Finite graded modules with projective underlying module are also extension closed inside finite
-graded modules and closed under kernels of epimorphisms onto modules with projective underlying
-module, without a decomposition hypothesis.
-When `𝒜` is a decomposition of `A`, the exact structure on the graded projectives is moreover
-split: a conflation with projective quotient splits in the graded module category. The inclusion
-into the finite graded modules is compatible with the grading shift, so its map on Grothendieck
-groups is linear over `ℤ[q,q⁻¹]`.
+extensions, and a short exact sequence with projective quotient splits on underlying modules. Finite
+graded modules with projective underlying module are also extension closed inside finite graded
+modules and closed under kernels of epimorphisms onto modules with projective underlying module,
+without a decomposition hypothesis. When $`\mathcal{A}` is a decomposition of $`A`, the exact
+structure on the graded projectives is moreover split: a conflation with projective quotient splits
+in the graded module category. The inclusion into the finite graded modules is compatible with the
+grading shift, so its map on Grothendieck groups is linear over $`\mathbb{Z}[q,q^{-1}]`.
 
 The map is constructed for arbitrary grading data, since its construction uses only extension
-closure and shift stability. When `𝒜` is a decomposition of `A`, finite graded modules with
-projective underlying module are projective objects of the graded module category
-(`TauCeti.GradedModuleCat.projective_of_module_projective`), and their induced exact structure is
-the split one (`TauCeti.gradedFiniteProjectiveModulesExactStructure_eq_split`).
+closure and shift stability. When $`\mathcal{A}` is a decomposition of $`A`, finite graded modules
+with projective underlying module are projective objects of the graded module category
+({name}`TauCeti.GradedModuleCat.projective_of_module_projective`), and their induced exact structure
+is the split one ({forward}`TauCeti.gradedFiniteProjectiveModulesExactStructure_eq_split`).
 
 The smallness argument uses an explicit small model. A finite graded module is transported to a
-quotient of a finite-rank free `A`-module using Mathlib's `FGModuleRepr`; the grading and its
-compatibility with `𝒜` transport across the resulting linear equivalence. Thus both graded
-Grothendieck groups live in the same universe as the coefficient data.
+quotient of a finite-rank free $`A`-module using Mathlib's {name}`FGModuleRepr`; the grading and its
+compatibility with $`\mathcal{A}` transport across the resulting linear equivalence. Thus both
+graded Grothendieck groups live in the same universe as the coefficient data.
 
-A third shift-stable full subcategory consists of the graded modules that are finite over the
-base ring `k`: the finite-dimensional graded modules when `k` is a field, which are the graded
-modules whose graded dimension is a Laurent polynomial. It lies inside the finitely generated
-graded modules, equals them when `A` is finite over `k`, and is smaller otherwise. It is closed
-under quotients and extensions, and is a Serre class when `k` is noetherian. It carries the
-induced graded exact structure, whose Laurent Grothendieck group is `G₀^gr(fdmod A)`.
+A third shift-stable full subcategory consists of the graded modules that are finite over the base
+ring $`k`: the finite-dimensional graded modules when $`k` is a field, which are the graded modules
+whose graded dimension is a Laurent polynomial. It lies inside the finitely generated graded
+modules, equals them when $`A` is finite over $`k`, and is smaller otherwise. It is closed under
+quotients and extensions, and is a Serre class when $`k` is noetherian. It carries the induced
+graded exact structure, whose Laurent Grothendieck group is
+$`G_0^{\mathrm{gr}}(\operatorname{fdmod} A)`.
 
 ## Main definitions
 
-* `TauCeti.gradedFiniteModules` and `TauCeti.gradedFiniteProjectiveModules`: the two object
-  properties.
-* `TauCeti.gradedFiniteModulesExactStructure` and
-  `TauCeti.gradedFiniteProjectiveModulesExactStructure`: their induced graded exact structures.
-* `TauCeti.gradedCartanMap`: the Laurent-linear graded Cartan map.
-* `TauCeti.gradedBaseFiniteModules`: the object property of being finite over the base ring.
-* `TauCeti.gradedBaseFiniteModulesExactStructure`: its induced graded exact structure.
+* {forward}`TauCeti.gradedFiniteModules` and {forward}`TauCeti.gradedFiniteProjectiveModules`: the
+  two object properties.
+* {forward}`TauCeti.gradedFiniteModulesExactStructure` and
+  {forward}`TauCeti.gradedFiniteProjectiveModulesExactStructure`: their induced graded exact
+  structures.
+* {forward}`TauCeti.gradedCartanMap`: the Laurent-linear graded Cartan map.
+* {forward}`TauCeti.gradedBaseFiniteModules`: the object property of being finite over the base
+  ring.
+* {forward}`TauCeti.gradedBaseFiniteModulesExactStructure`: its induced graded exact structure.
 
 ## Main results
 
-* `TauCeti.isExtensionClosed_gradedFiniteModules` and
-  `TauCeti.isExtensionClosed_gradedFiniteProjectiveModules`: both properties are extension closed
-  in the abelian category of graded modules.
-* `TauCeti.isExtensionClosed_gradedFiniteProjectiveModules_in_finiteModules`: extension closure
-  inside the exact category of finite graded modules.
-* `TauCeti.gradedFiniteProjectiveModules_in_finiteModules_prop_X₁`: kernel closure inside the
-  exact category of finite graded modules.
-* `TauCeti.gradedFiniteProjectiveModules_prop_X₁`: kernel closure when the middle term has finite
-  projective underlying module and the quotient has projective underlying module.
-* `TauCeti.gradedFiniteModules_shift` and `TauCeti.gradedFiniteProjectiveModules_shift`: both
-  properties are stable under the grading shift.
-* `TauCeti.gradedFiniteModulesExactStructure_conflation_iff` and
-  `TauCeti.gradedFiniteProjectiveModulesExactStructure_conflation_iff`: the conflations of the two
-  structures are the short exact sequences of graded modules with terms in the subcategory.
-* `TauCeti.gradedFiniteModulesExactStructureShiftFunctorCompιIso` and
-  `TauCeti.gradedFiniteProjectiveModulesExactStructureShiftFunctorCompιIso`: the restricted shifts
-  agree with the ambient grading shift after inclusion.
-* `TauCeti.laurentK0_of_shiftObj`: `[M{d}] = qᵈ [M]` in the graded Grothendieck group of finite
-  graded modules.
-* `TauCeti.laurentK0_projective_of_shiftObj`: `[P{d}] = qᵈ [P]` in the graded Grothendieck group
-  of finite graded projectives.
-* `TauCeti.laurentK0_of_directSumObj` and `TauCeti.laurentK0_projective_of_directSumObj`:
-  additivity of graded `K₀` classes on finite degreewise direct sums.
-* `TauCeti.gradedFiniteProjectiveModulesExactStructure_eq_split`: the underlying exact structure
-  on finite graded projectives is split when `𝒜` is a decomposition of `A`.
-* `TauCeti.gradedCartanMap_of`: the graded Cartan map sends the class of a projective to the class
-  of the same graded module in the finite-module category.
-* `TauCeti.gradedBaseFiniteModules_le_finiteModules` and
-  `TauCeti.gradedBaseFiniteModules_eq_finiteModules`: modules finite over the base ring are
-  finitely generated, and conversely when `A` is finite over `k`.
-* The instance `(TauCeti.gradedBaseFiniteModules 𝒜).IsSerreClass` for noetherian `k`: closure
-  under graded submodules, quotients and extensions. Closure under quotients and extensions
+* {forward}`TauCeti.isExtensionClosed_gradedFiniteModules` and
+  {forward}`TauCeti.isExtensionClosed_gradedFiniteProjectiveModules`: both properties are extension
+  closed in the abelian category of graded modules.
+* {forward}`TauCeti.isExtensionClosed_gradedFiniteProjectiveModules_in_finiteModules`: extension
+  closure inside the exact category of finite graded modules.
+* {forward}`TauCeti.gradedFiniteProjectiveModules_in_finiteModules_prop_X₁`: kernel closure inside
+  the exact category of finite graded modules.
+* {forward}`TauCeti.gradedFiniteProjectiveModules_prop_X₁`: kernel closure when the middle term has
+  finite projective underlying module and the quotient has projective underlying module.
+* {forward}`TauCeti.gradedFiniteModules_shift` and
+  {forward}`TauCeti.gradedFiniteProjectiveModules_shift`: both properties are stable under the
+  grading shift.
+* {forward}`TauCeti.gradedFiniteModulesExactStructure_conflation_iff` and
+  {forward}`TauCeti.gradedFiniteProjectiveModulesExactStructure_conflation_iff`: the conflations of
+  the two structures are the short exact sequences of graded modules with terms in the subcategory.
+* {forward}`TauCeti.gradedFiniteModulesExactStructureShiftFunctorCompιIso` and
+  {forward}`TauCeti.gradedFiniteProjectiveModulesExactStructureShiftFunctorCompιIso`: the restricted
+  shifts agree with the ambient grading shift after inclusion.
+* {forward}`TauCeti.laurentK0_of_shiftObj`: $`[M\{d\}] = q^d [M]` in the graded Grothendieck group
+  of finite graded modules.
+* {forward}`TauCeti.laurentK0_projective_of_shiftObj`: $`[P\{d\}] = q^d [P]` in the graded
+  Grothendieck group of finite graded projectives.
+* {forward}`TauCeti.laurentK0_of_directSumObj` and
+  {forward}`TauCeti.laurentK0_projective_of_directSumObj`: additivity of graded $`K_0` classes on
+  finite degreewise direct sums.
+* {forward}`TauCeti.gradedFiniteProjectiveModulesExactStructure_eq_split`: the underlying exact
+  structure on finite graded projectives is split when $`\mathcal{A}` is a decomposition of $`A`.
+* {forward}`TauCeti.gradedCartanMap_of`: the graded Cartan map sends the class of a projective to
+  the class of the same graded module in the finite-module category.
+* {forward}`TauCeti.gradedBaseFiniteModules_le_finiteModules` and
+  {forward}`TauCeti.gradedBaseFiniteModules_eq_finiteModules`: modules finite over the base ring are
+  finitely generated, and conversely when $`A` is finite over $`k`.
+* The {name}`CategoryTheory.ObjectProperty.IsSerreClass` instance on
+  {forward}`TauCeti.gradedBaseFiniteModules` for noetherian $`k`: closure under graded submodules,
+  quotients and extensions. Closure under quotients and extensions
   holds over every commutative ring.
-* `TauCeti.gradedBaseFiniteModulesExactStructure_conflation_iff`: the conflations are the short
-  exact sequences of graded modules with terms finite over the base ring.
-* `TauCeti.laurentK0_baseFinite_of_shiftObj` and `TauCeti.laurentK0_baseFinite_of_directSumObj`:
-  `[M{d}] = qᵈ [M]` and additivity on finite direct sums in the graded Grothendieck group of
-  graded modules finite over the base ring.
+* {forward}`TauCeti.gradedBaseFiniteModulesExactStructure_conflation_iff`: the conflations are the
+  short exact sequences of graded modules with terms finite over the base ring.
+* {forward}`TauCeti.laurentK0_baseFinite_of_shiftObj` and
+  {forward}`TauCeti.laurentK0_baseFinite_of_directSumObj`: $`[M\{d\}] = q^d [M]` and additivity on
+  finite direct sums in the graded Grothendieck group of graded modules finite over the base ring.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded
   projective modules and grading shifts.
 * Z. Dancso and A. Licata, "Koszul algebras and flow lattices", Section 2.2, for the graded
   Cartan map over the Laurent coefficient ring.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
-  Represent. Theory 13 (2009), for the category `R(ν)-fmod` of finite-dimensional graded modules
-  and its Grothendieck group.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
+  Represent. Theory 13 (2009), for the category $`R(\nu)\text{-}\mathrm{fmod}` of finite-dimensional
+  graded modules and its Grothendieck group.
 
 The construction adapts the ungraded Cartan map of
-`TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic` (`TauCeti.cartanMap`) to graded modules and
-the Laurent-linear Grothendieck group.
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic`
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic")}`TauCeti.cartanMap`) to
+graded modules and the Laurent-linear Grothendieck group.
 -/
 
 public section
@@ -213,7 +224,8 @@ namespace GradedFGModuleRepr
 private noncomputable instance moduleBase (M : FGModuleRepr A) : Module k M :=
   Module.compHom _ (algebraMap k A)
 
-/-- Scalar restriction along `k → A` is compatible with the original `A`-module structure. -/
+/-- Scalar restriction along $`k \to A` is compatible with the original {lean}`A`-module structure.
+-/
 private instance scalarTower (M : FGModuleRepr A) : IsScalarTower k A M :=
   IsScalarTower.of_algebraMap_smul fun _ _ => rfl
 
@@ -367,10 +379,10 @@ theorem isExtensionClosed_gradedFiniteProjectiveModules :
     exact Module.Projective.of_equiv (hex.splitSurjectiveEquiv hf ⟨l, hl⟩).val.symm
 
 /-- In a short exact sequence of graded modules whose middle term has a finitely generated
-projective underlying `A`-module and whose quotient has a projective underlying `A`-module,
-the kernel has a finitely generated projective underlying `A`-module. No decomposition of `𝒜`
-is needed. See also `TauCeti.isExtensionClosed_gradedFiniteProjectiveModules` for extension
-closure. -/
+projective underlying {lean}`A`-module and whose quotient has a projective underlying
+{lean}`A`-module, the kernel has a finitely generated projective underlying {lean}`A`-module. No
+decomposition of {lean}`𝒜` is needed. See also
+{name}`TauCeti.isExtensionClosed_gradedFiniteProjectiveModules` for extension closure. -/
 theorem gradedFiniteProjectiveModules_prop_X₁ {S : ShortComplex (GradedModuleCat.{uA} 𝒜)}
     (hS : S.ShortExact) (h₂ : gradedFiniteProjectiveModules 𝒜 S.X₂)
     (h₃ : Module.Projective A S.X₃) : gradedFiniteProjectiveModules 𝒜 S.X₁ := by
@@ -396,7 +408,7 @@ instance : (gradedFiniteProjectiveModules 𝒜).IsClosedUnderBinaryProducts :=
 
 /-- The canonical exact structure on graded modules, graded by the internal shift. It exists in
 every module universe, like the abelian structure and the shift it is built from; the finite
-subcategories below live in the universe `uA` of the ring. -/
+subcategories below live in the universe {lean}`Type uA` of the ring. -/
 noncomputable abbrev gradedModuleCanonicalExactStructure (𝒜 : ℤ → Submodule k A) :
     GradedExactStructure (GradedModuleCat.{v} 𝒜) :=
   GradedExactStructure.abelian _ (GradedModuleCat.shift 𝒜)
@@ -452,7 +464,7 @@ theorem gradedFiniteProjectiveModules_gradedAbelian_shift :
 /-- The induced graded exact structure on finite graded modules: the full-subcategory exact
 structure of the graded abelian exact structure for the grading shift. Its Laurent Grothendieck
 group is the graded Grothendieck group of finite graded modules, which is the usual
-`G₀^gr(mod A)` when `A` is noetherian. -/
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)` when {lean}`A` is noetherian. -/
 @[expose] noncomputable def gradedFiniteModulesExactStructure (𝒜 : ℤ → Submodule k A) :
     GradedExactStructure (gradedFiniteModules 𝒜).FullSubcategory :=
   (GradedExactStructure.abelian _ (GradedModuleCat.shift 𝒜)).fullSubcategory _
@@ -460,8 +472,8 @@ group is the graded Grothendieck group of finite graded modules, which is the us
       gradedFiniteModules_gradedAbelian_shift
 
 /-- The induced graded exact structure on finite graded modules with projective underlying
-module. When `𝒜` is a decomposition of `A`, it is the split exact structure, by
-`TauCeti.gradedFiniteProjectiveModulesExactStructure_eq_split`. -/
+module. When {lean}`𝒜` is a decomposition of {lean}`A`, it is the split exact structure, by
+{forward}`TauCeti.gradedFiniteProjectiveModulesExactStructure_eq_split`. -/
 @[expose] noncomputable def gradedFiniteProjectiveModulesExactStructure (𝒜 : ℤ → Submodule k A) :
     GradedExactStructure (gradedFiniteProjectiveModules 𝒜).FullSubcategory :=
   (GradedExactStructure.abelian _ (GradedModuleCat.shift 𝒜)).fullSubcategory _
@@ -470,8 +482,10 @@ module. When `𝒜` is a decomposition of `A`, it is the split exact structure, 
 
 /-- The shift of a full-subcategory graded exact structure induced from the graded abelian exact
 structure of the grading shift agrees with the ambient grading shift after applying the
-full-subcategory inclusion. This is the shared construction behind the three
-`ExactStructureShiftFunctorCompιIso` definitions below. -/
+full-subcategory inclusion. This is the shared construction behind the three definitions
+{forward}`TauCeti.gradedFiniteModulesExactStructureShiftFunctorCompιIso`,
+{forward}`TauCeti.gradedFiniteProjectiveModulesExactStructureShiftFunctorCompιIso` and
+{forward}`TauCeti.gradedBaseFiniteModulesExactStructureShiftFunctorCompιIso` below. -/
 private noncomputable def fullSubcategoryShiftFunctorCompιIsoAux
     (P : ObjectProperty (GradedModuleCat.{uA} 𝒜)) [P.IsClosedUnderIsomorphisms] [P.ContainsZero]
     [P.IsClosedUnderBinaryProducts]
@@ -574,15 +588,17 @@ theorem gradedFiniteModules_shiftObj {M : GradedModuleCat.{uA} 𝒜} (hM : grade
     (d : ℤ) : gradedFiniteModules 𝒜 (M.shiftObj d) :=
   gradedFiniteModules_iff.2 (gradedFiniteModules_iff.1 hM)
 
-/-- Any integer power of `GradedModuleCat.shift 𝒜` preserves `gradedFiniteModules 𝒜`. -/
+/-- Any integer power of {lean}`GradedModuleCat.shift 𝒜` preserves {lean}`gradedFiniteModules 𝒜`. -/
 theorem gradedFiniteModules_shiftPow {M : GradedModuleCat.{uA} 𝒜}
     (hM : gradedFiniteModules 𝒜 M) (j : ℤ) :
     gradedFiniteModules 𝒜 (((GradedModuleCat.shift 𝒜) ^ j).functor.obj M) :=
   (gradedFiniteModules 𝒜).prop_of_iso (((GradedModuleCat.shiftPowIso 𝒜 j).app M).symm)
     (gradedFiniteModules_shiftObj hM j)
 
-/-- In a full subcategory stable under internal shifts, whose exact-structure shift agrees with
-the ambient grading shift, the class of the explicit `d`-shift is `T d` times the original class. -/
+/-- In a full subcategory stable under internal shifts, whose exact-structure shift agrees with the
+ambient grading shift, the class of the explicit {lean}`d`-shift is
+{lean}`(LaurentPolynomial.T d : LaurentPolynomial ℤ)` times the original class.
+-/
 private theorem laurentK0_of_shiftObj_aux {P : ObjectProperty (GradedModuleCat.{uA} 𝒜)}
     [HasZeroObject P.FullSubcategory] [HasBinaryBiproducts P.FullSubcategory]
     [ObjectProperty.EssentiallySmall.{uA} P]
@@ -628,8 +644,8 @@ private theorem laurentK0_of_shiftObj_aux {P : ObjectProperty (GradedModuleCat.{
             one_smul]
       _ = _ := by rw [← h, smul_smul, ← LaurentPolynomial.T_add, neg_add_eq_sub]
 
-/-- **`[M{d}] = qᵈ [M]`** in the graded Grothendieck group of finite graded modules, for the
-explicit internal shift `M{d}` with `(M{d})ₚ = M_{p-d}`. -/
+/-- *$`[M\{d\}] = q^d [M]`* in the graded Grothendieck group of finite graded modules, for the
+explicit internal shift $`M\{d\}` with $`(M\{d\})_p = M_{p-d}`. -/
 theorem laurentK0_of_shiftObj (M : (gradedFiniteModules 𝒜).FullSubcategory) (d : ℤ) :
     LaurentK0.of.{uA} (gradedFiniteModulesExactStructure 𝒜)
         ⟨M.obj.shiftObj d, gradedFiniteModules_shiftObj M.property d⟩ =
@@ -646,8 +662,8 @@ theorem gradedFiniteProjectiveModules_shiftObj {M : GradedModuleCat.{uA} 𝒜}
     gradedFiniteProjectiveModules 𝒜 (M.shiftObj d) :=
   gradedFiniteProjectiveModules_iff.2 (gradedFiniteProjectiveModules_iff.1 hM)
 
-/-- **`[P{d}] = qᵈ [P]`** in the Laurent Grothendieck group of finite graded projectives, for the
-explicit internal shift with `(P{d})ₚ = P_{p-d}`. -/
+/-- *$`[P\{d\}] = q^d [P]`* in the Laurent Grothendieck group of finite graded projectives, for the
+explicit internal shift with $`(P\{d\})_p = P_{p-d}`. -/
 theorem laurentK0_projective_of_shiftObj
     (P : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) (d : ℤ) :
     LaurentK0.of.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)
@@ -691,7 +707,7 @@ theorem gradedFiniteProjectiveModules_directSumObj
 
 omit A in
 /-- In a full subcategory closed under extensions, internal shifts, and finite degreewise direct
-sums, the class of a finite degreewise direct sum in graded `K₀` is the sum of the classes of its
+sums, the class of a finite degreewise direct sum in graded $`K_0` is the sum of the classes of its
 summands. -/
 private theorem laurentK0_of_directSumObj_aux
     {A : Type (max uJ v)} [Ring A] [Algebra k A] {𝒜 : ℤ → Submodule k A}
@@ -723,8 +739,8 @@ private theorem laurentK0_of_directSumObj_aux
   exact LaurentK0.of_biproduct_fullSubcategory.{max uJ v} hPext hPshift M hM hsum
 
 omit A in
-/-- **`[⨁ Mⱼ] = ∑ [Mⱼ]`** in the graded Grothendieck group of finite graded modules, for any
-finite degreewise direct sum. -/
+/-- *$`[\bigoplus M_j] = \sum [M_j]`* in the graded Grothendieck group of finite graded modules, for
+any finite degreewise direct sum. -/
 theorem laurentK0_of_directSumObj
     {A : Type (max uJ v)} [Ring A] [Algebra k A] {𝒜 : ℤ → Submodule k A}
     {J : Type uJ} [Fintype J] (M : J → GradedModuleCat.{max uJ v} 𝒜)
@@ -737,8 +753,8 @@ theorem laurentK0_of_directSumObj
     hM
 
 omit A in
-/-- **`[⨁ Pⱼ] = ∑ [Pⱼ]`** in the Laurent Grothendieck group of finite graded projectives, for any
-finite degreewise direct sum. -/
+/-- *$`[\bigoplus P_j] = \sum [P_j]`* in the Laurent Grothendieck group of finite graded
+projectives, for any finite degreewise direct sum. -/
 theorem laurentK0_projective_of_directSumObj
     {A : Type (max uJ v)} [Ring A] [Algebra k A] {𝒜 : ℤ → Submodule k A}
     {J : Type uJ} [Fintype J] (M : J → GradedModuleCat.{max uJ v} 𝒜)
@@ -755,13 +771,13 @@ end DirectSum
 
 /-! ### The graded Cartan map -/
 
-/-- **The graded Cartan map** `c_A^gr`, induced by inclusion of finite graded modules with
+/-- *The graded Cartan map* $`c_A^{\mathrm{gr}}`, induced by inclusion of finite graded modules with
 projective underlying module into all finite graded modules.
 
 It is defined for arbitrary grading data. Its source is the Grothendieck group of the induced
-exact structure on finite graded modules with projective underlying module; when `𝒜` is a
-decomposition of `A`, these are projective objects of the graded module category and that
-structure is split (`TauCeti.gradedFiniteProjectiveModulesExactStructure_eq_split`). -/
+exact structure on finite graded modules with projective underlying module; when {lean}`𝒜` is a
+decomposition of {lean}`A`, these are projective objects of the graded module category and that
+structure is split ({forward}`TauCeti.gradedFiniteProjectiveModulesExactStructure_eq_split`). -/
 noncomputable def gradedCartanMap (𝒜 : ℤ → Submodule k A) :
     LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜) →ₗ[LaurentPolynomial ℤ]
       LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜) := by
@@ -794,14 +810,14 @@ theorem gradedCartanMap_of {M : GradedModuleCat.{uA} 𝒜}
 
 /-! ### Graded modules finite over the base ring -/
 
-/-- The object property of having an underlying module that is finite over the base ring `k`:
-the finite-dimensional graded modules when `k` is a field.
+/-- The object property of having an underlying module that is finite over the base ring {lean}`k`:
+the finite-dimensional graded modules when {lean}`k` is a field.
 
-It is contained in `gradedFiniteModules 𝒜`, with equality when `A` is finite over `k`. When `A`
-is not finite over `k` it is smaller: for `A = k[y]` over a field, the regular module is finitely
-generated but not finite-dimensional. Over a field these are the graded modules whose graded
-dimension is a Laurent polynomial. For a quiver Hecke algebra `R(ν)` this is the category
-`R(ν)-fmod` of Khovanov and Lauda. -/
+It is contained in {lean}`gradedFiniteModules 𝒜`, with equality when {lean}`A` is finite over
+{lean}`k`. When {lean}`A` is not finite over {lean}`k` it is smaller: for $`A = k[y]` over a field,
+the regular module is finitely generated but not finite-dimensional. Over a field these are the
+graded modules whose graded dimension is a Laurent polynomial. For a quiver Hecke algebra $`R(\nu)`
+this is the category $`R(\nu)\text{-}\mathrm{fmod}` of Khovanov and Lauda. -/
 def gradedBaseFiniteModules (𝒜 : ℤ → Submodule k A) : ObjectProperty (GradedModuleCat.{uA} 𝒜) :=
   fun M => Module.Finite k M
 
@@ -903,10 +919,11 @@ theorem gradedBaseFiniteModules_gradedAbelian_shift :
   exact gradedBaseFiniteModules_shift
 
 /-- The induced graded exact structure on graded modules finite over the base ring: the
-full-subcategory exact structure of the graded abelian exact structure for the grading shift.
-Over a field its Laurent Grothendieck group is the graded Grothendieck group `G₀^gr(fdmod A)` of
-finite-dimensional graded modules, a module over `ℤ[q, q⁻¹]` with `[M{d}] = qᵈ [M]`
-(`TauCeti.laurentK0_baseFinite_of_shiftObj`). -/
+full-subcategory exact structure of the graded abelian exact structure for the grading shift. Over a
+field its Laurent Grothendieck group is the graded Grothendieck group
+$`G_0^{\mathrm{gr}}(\operatorname{fdmod} A)` of finite-dimensional graded modules, a module over
+$`\mathbb{Z}[q, q^{-1}]` with $`[M\{d\}] = q^d [M]`
+({forward}`TauCeti.laurentK0_baseFinite_of_shiftObj`). -/
 noncomputable def gradedBaseFiniteModulesExactStructure (𝒜 : ℤ → Submodule k A) :
     GradedExactStructure (gradedBaseFiniteModules 𝒜).FullSubcategory :=
   (GradedExactStructure.abelian _ (GradedModuleCat.shift 𝒜)).fullSubcategory _
@@ -947,8 +964,8 @@ theorem gradedBaseFiniteModules_shiftObj {M : GradedModuleCat.{uA} 𝒜}
     (hM : gradedBaseFiniteModules 𝒜 M) (d : ℤ) : gradedBaseFiniteModules 𝒜 (M.shiftObj d) :=
   gradedBaseFiniteModules_iff.2 (gradedBaseFiniteModules_iff.1 hM)
 
-/-- **`[M{d}] = qᵈ [M]`** in the graded Grothendieck group of graded modules finite over the base
-ring, for the explicit internal shift `M{d}` with `(M{d})ₚ = M_{p-d}`. -/
+/-- *$`[M\{d\}] = q^d [M]`* in the graded Grothendieck group of graded modules finite over the base
+ring, for the explicit internal shift $`M\{d\}` with $`(M\{d\})_p = M_{p-d}`. -/
 theorem laurentK0_baseFinite_of_shiftObj (M : (gradedBaseFiniteModules 𝒜).FullSubcategory)
     (d : ℤ) :
     LaurentK0.of.{uA} (gradedBaseFiniteModulesExactStructure 𝒜)
@@ -976,8 +993,8 @@ theorem gradedBaseFiniteModules_directSumObj
   exact gradedBaseFiniteModules_iff.mpr inferInstance
 
 omit A in
-/-- **`[⨁ Mⱼ] = ∑ [Mⱼ]`** in the graded Grothendieck group of graded modules finite over the base
-ring, for any finite degreewise direct sum. -/
+/-- *$`[\bigoplus M_j] = \sum [M_j]`* in the graded Grothendieck group of graded modules finite over
+the base ring, for any finite degreewise direct sum. -/
 theorem laurentK0_baseFinite_of_directSumObj
     {A : Type (max uJ v)} [Ring A] [Algebra k A] {𝒜 : ℤ → Submodule k A}
     {J : Type uJ} [Fintype J] (M : J → GradedModuleCat.{max uJ v} 𝒜)

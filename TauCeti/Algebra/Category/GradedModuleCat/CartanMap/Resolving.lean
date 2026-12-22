@@ -9,38 +9,42 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Basic
 public import TauCeti.CategoryTheory.Exact.Resolution.FullSubcategory
 public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import TauCeti.CategoryTheory.GrothendieckGroup.Laurent.Resolving.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolving graded modules with projective underlying module
 
-Let `A` be a `k`-algebra and let `𝒜 : ℤ → Submodule k A` be grading data. A graded
-module admitting a finite resolution by modules with finite projective underlying module is
-itself finite. Such resolutions can be computed either in all graded modules or in the exact
-category of finitely generated graded modules.
+Let $`A` be a $`k`-algebra and let $`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)` be
+grading data. A graded module admitting a finite resolution by modules with finite projective
+underlying module is itself finite. Such resolutions can be computed either in all graded modules or
+in the exact category of finitely generated graded modules.
 
 Consequently, if every finite graded module has such a resolution, these objects form a
 resolving subcategory, using the extension and kernel closure results from
-`TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Basic`. This supplies the resolving
+{module}`TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Basic`. This supplies the resolving
 hypotheses for the resolution theorem without a decomposition hypothesis on the algebra grading.
 
-The graded resolution theorem for this resolving subcategory then shows that the graded Cartan
-map `K₀^gr(proj A) → G₀^gr(mod A)` is bijective, for arbitrary grading data and with no
-finiteness hypothesis on `A`. Its source is identified with the resolving subcategory by
-restricting the inclusion of finitely generated graded modules. When `𝒜` is a decomposition of
-`A`, `TauCeti.gradedCartanEquiv` packages the same map as a linear equivalence and computes its
-inverse by finite resolutions.
+The graded resolution theorem for this resolving subcategory then shows that the graded Cartan map
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A) \to G_0^{\mathrm{gr}}(\operatorname{mod} A)` is
+bijective, for arbitrary grading data and with no finiteness hypothesis on $`A`. Its source is
+identified with the resolving subcategory by restricting the inclusion of finitely generated graded
+modules. When $`\mathcal{A}` is a decomposition of $`A`,
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Resolution")}`TauCeti.gradedCartanEquiv`
+packages the same map as a linear equivalence and computes its inverse by finite resolutions.
 
 ## Main results
 
-* `TauCeti.isResolving_gradedFiniteProjectiveModules_in_finiteModules`: the finite graded modules
-  with projective underlying module are resolving among finite graded modules, once every finite
-  graded module has a finite resolution by them.
-* `TauCeti.gradedCartanMap_bijective`: the graded Cartan map is bijective under the same
+* {forward}`TauCeti.isResolving_gradedFiniteProjectiveModules_in_finiteModules`: the finite graded
+  modules with projective underlying module are resolving among finite graded modules, once every
+  finite graded module has a finite resolution by them.
+* {forward}`TauCeti.gradedCartanMap_bijective`: the graded Cartan map is bijective under the same
   resolution hypothesis, for arbitrary grading data.
 
 ## References
 
-* Charles A. Weibel, *The K-book*, Chapter V, Theorem 3.1, for resolving subcategories and the
+* Charles A. Weibel, _The K-book_, Chapter V, Theorem 3.1, for resolving subcategories and the
   resolution theorem.
 -/
 
@@ -128,13 +132,16 @@ private noncomputable def resolvingToGradedFiniteProjectiveModules :
     gradedFiniteProjectiveModules_gradedAbelian_shift
     (fun M => M.property)
 
-/-- **The graded Cartan map is bijective for arbitrary grading data.** If every finitely generated
+/-- *The graded Cartan map is bijective for arbitrary grading data.* If every finitely generated
 graded module admits a finite resolution by finitely generated graded modules with projective
-underlying module, then `K₀^gr(proj A) → G₀^gr(mod A)` is an isomorphism. Neither finiteness of
-`A` nor a decomposition hypothesis on `𝒜` is needed: the resolving subcategory of
-`TauCeti.isResolving_gradedFiniteProjectiveModules_in_finiteModules` feeds the graded resolution
-theorem `TauCeti.GradedExactStructure.IsResolving.laurentResolutionEquiv`, whose source is
-identified with `K₀^gr(proj A)` by restricting the inclusion of finite graded modules. -/
+underlying module, then
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A) \to G_0^{\mathrm{gr}}(\operatorname{mod} A)` is an
+isomorphism. Neither finiteness of {lean}`A` nor a decomposition hypothesis on {lean}`𝒜` is needed:
+the resolving subcategory of
+{name}`TauCeti.isResolving_gradedFiniteProjectiveModules_in_finiteModules` feeds the graded
+resolution theorem {name}`TauCeti.GradedExactStructure.IsResolving.laurentResolutionEquiv`, whose
+source is identified with $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` by restricting the inclusion
+of finite graded modules. -/
 theorem gradedCartanMap_bijective
     (h : gradedFiniteModules 𝒜 ≤
       (gradedModuleCanonicalExactStructure 𝒜).admitsFiniteResolution

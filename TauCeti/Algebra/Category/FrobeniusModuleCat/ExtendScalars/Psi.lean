@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.ExtendScalars.Basic
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Psi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The operator `ψ` of a base change
+# The operator $`\psi` of a base change
 
-Let `f : S →+* S'` intertwine endomorphisms `σ` of `S` and `σ'` of `S'`, and let `r` and `r'` be
-scalar `ψ` operators on `S` and `S'` (additive maps with `r (σ a * s) = a * r s`, and likewise for
-`r'`) compatible with `f`, in the sense that `r' (f s) = f (r s)`. For a linearized Frobenius
-module `M` over `(S, σ)`, the operator `ψ` of the base change `S' ⊗_{S,f} M` along `r'` then
-extends the operator `ψ` of `M` along `r`:
+Let $`f`, a ring homomorphism from $`S` to $`S'`, intertwine endomorphisms $`\sigma` of $`S` and
+$`\sigma'` of $`S'`, and let $`r` and $`r'` be scalar $`\psi` operators on $`S` and $`S'` (additive
+maps with $`r(\sigma(a) \cdot s) = a \cdot r(s)`, and likewise for $`r'`) compatible with $`f`, in
+the sense that $`r'(f(s)) = f(r(s))`. For a linearized Frobenius module $`M` over $`(S, \sigma)`,
+the operator $`\psi` of the base change $`S' \otimes_{S,f} M` along $`r'` then extends the operator
+$`\psi` of $`M` along $`r`:
 
-`ψ (1 ⊗ m) = 1 ⊗ ψ m`.
+$`\psi (1 \otimes m) = 1 \otimes \psi m`.
 
-Since `ψ (σ' t • x) = t • ψ x`, this determines `ψ` on the `σ' (S')`-span of the elements
-`1 ⊗ m`, but not on all of `S' ⊗_{S,f} M`. The compatibility of `r` and `r'` cannot be dropped:
-for the unit module `S`, whose base change is the unit module `S'` and whose `ψ` is `r`, the
-conclusion is exactly this compatibility.
+Since $`\psi (\sigma' t \cdot x) = t \cdot \psi x`, this determines $`\psi` on the
+$`\sigma' (S')`-span of the elements $`1 \otimes m`, but not on all of $`S' \otimes_{S,f} M`. The
+compatibility of $`r` and $`r'` cannot be dropped: for the unit module $`S`, whose base change is
+the unit module $`S'` and whose $`\psi` is $`r`, the conclusion is exactly this compatibility.
 
 ## Main results
 
-* `TauCeti.FrobeniusModuleCat.extendScalars_psi_one_tmul`: `ψ (1 ⊗ m) = 1 ⊗ ψ m`.
+* {forward}`TauCeti.FrobeniusModuleCat.extendScalars_psi_one_tmul`:
+  $`\psi (1 \otimes m) = 1 \otimes \psi m`.
 
 ## References
 
 * K. S. Kedlaya, J. Pottharst and L. Xiao, *Cohomology of arithmetic families of
-  `(φ, Γ)`-modules*, J. Amer. Math. Soc. 27 (2014), Definition 2.2.6.
+  $`(\varphi, \Gamma)`-modules*, J. Amer. Math. Soc. 27 (2014), Definition 2.2.6.
 -/
 
 public section
@@ -48,8 +53,9 @@ variable {S S' : Type u} [CommRing S] [CommRing S'] {σ : S →+* S} {σ' : S' �
   {r : (ModuleCat.restrictScalars σ).obj (ModuleCat.of S S) →ₗ[S] S}
   {r' : (ModuleCat.restrictScalars σ').obj (ModuleCat.of S' S') →ₗ[S'] S'}
 
-/-- **`ψ` commutes with base change.** If the scalar `ψ` operators satisfy `r' (f s) = f (r s)`,
-then the operator `ψ` of the base change along `f` sends `1 ⊗ m` to `1 ⊗ ψ m`. -/
+/-- *$`\psi` commutes with base change.* If the scalar $`\psi` operators satisfy
+$`r'(f(s)) = f(r(s))`, then the operator $`\psi` of the base change along {lean}`f` sends
+$`1 \otimes m` to $`1 \otimes \psi m`. -/
 theorem extendScalars_psi_one_tmul (hr : ∀ s : S, r' (f s) = f (r s)) (M : FrobeniusModuleCat σ)
     (m : M.carrier) :
     ((extendScalars f h).obj M).psi r' ((1 : S') ⊗ₜ[S,f] m) = (1 : S') ⊗ₜ[S,f] M.psi r m := by

@@ -14,15 +14,17 @@ import TauCeti.CategoryTheory.Abelian.Injective.Dimension.Detection
 import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Detection
 import TauCeti.CategoryTheory.Exact.ExtOrthogonal.AdditiveClosure
 
+set_option doc.verso true
+
 /-!
 # Classical tilting and cotilting modules
 
-A classical tilting module `T` has finite projective dimension, vanishing positive
+A classical tilting module $`T` has finite projective dimension, vanishing positive
 self-Ext, and a finite coresolution of the regular left module by summands of finite
-sums of `T`. These conditions depend only on the additive closure of `T`.
+sums of $`T`. These conditions depend only on the additive closure of $`T`.
 
-For each natural number `n`, the regular module admits such a coresolution of length
-`n` exactly when the projective dimension of `T` is at most `n`. To deduce the dimension
+For each natural number $`n`, the regular module admits such a coresolution of length
+$`n` exactly when the projective dimension of $`T` is at most $`n`. To deduce the dimension
 bound from a coresolution, we use that every finitely generated projective belongs to
 the additive closure of the regular module. Over an Artin algebra the dual statements
 for cotilting use the Matlis dual of the regular right module as injective cogenerator.
@@ -31,9 +33,9 @@ The cotilting condition is independent of the injective envelope used to form th
 
 ## References
 
-* Y. Miyashita, *Tilting modules of finite projective dimension*, Mathematische
+* Y. Miyashita, _Tilting modules of finite projective dimension_, Mathematische
   Zeitschrift 193 (1986), 113–146, p. 113, conditions (1)–(3).
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Section 5.
 -/
 
@@ -59,7 +61,7 @@ structure IsClassicalTilting (T : FGModuleCat.{u} A) : Prop where
   projectiveDimension_lt_top : projectiveDimension T < ⊤
   /-- All positive self-extensions vanish. -/
   selfExt : ∀ i : ℕ, Subsingleton (Ext.{u} T T (i + 1))
-  /-- The regular left module has a finite coresolution by `add T`. -/
+  /-- The regular left module has a finite coresolution by $`\operatorname{add}(T)`. -/
   coresolution : (additiveClosure T).op.hasFiniteResolution (op (of A A))
 
 /-- A classical tilting module has a natural number bound on its projective dimension. -/
@@ -86,8 +88,8 @@ theorem IsClassicalTilting.of_additiveClosure_eq (hT : T.IsClassicalTilting)
   · rw [← h]
     exact hT.coresolution
 
-/-- The length bounds for an `add T`-coresolution of the regular module are exactly the
-projective dimension bounds for the tilting module `T`. -/
+/-- The length bounds for an $`\operatorname{add}(T)`-coresolution of the regular module are exactly
+the projective dimension bounds for the tilting module {lean}`T`. -/
 theorem IsClassicalTilting.hasFiniteCoresolutionOfLength_iff (hT : T.IsClassicalTilting)
     (n : ℕ) :
     (additiveClosure T).op.hasFiniteResolutionOfLength n (op (of A A)) ↔
@@ -121,10 +123,10 @@ structure IsClassicalCotilting (T : FGModuleCat.{u} A) (hf : IsInjectiveEnvelope
   /-- All positive self-extensions vanish. -/
   selfExt : letI := IsArtinianRing.of_finite R A
             ∀ i : ℕ, Subsingleton (Ext.{u} T T (i + 1))
-  /-- The dual of the regular right module has a finite resolution by `add T`. -/
+  /-- The dual of the regular right module has a finite resolution by $`\operatorname{add}(T)`. -/
   resolution : (additiveClosure T).hasFiniteResolution hf.fgModuleCatMatlisDualRegular
 
-/-- Changing the injective envelope of `R ⧸ Ring.jacobson R` preserves cotilting.
+/-- Changing the injective envelope of {lean}`R ⧸ Ring.jacobson R` preserves cotilting.
 An isomorphism of the envelopes induces an isomorphism of the dual regular modules. -/
 theorem IsClassicalCotilting.iff_of_isInjectiveEnvelope
     {E' : Type u} [AddCommGroup E'] [Module R E'] {f' : R ⧸ Ring.jacobson R →ₗ[R] E'}
@@ -167,8 +169,8 @@ theorem IsClassicalCotilting.of_additiveClosure_eq (hT : T.IsClassicalCotilting 
   · rw [← h]
     exact hT.resolution
 
-/-- The length bounds for an `add T`-resolution of the dual regular module are exactly
-the injective dimension bounds for the cotilting module `T`. -/
+/-- The length bounds for an $`\operatorname{add}(T)`-resolution of the dual regular module are
+exactly the injective dimension bounds for the cotilting module {lean}`T`. -/
 theorem IsClassicalCotilting.hasFiniteResolutionOfLength_iff
     (hT : T.IsClassicalCotilting hf) (n : ℕ) :
     letI := IsArtinianRing.of_finite R A

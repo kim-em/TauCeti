@@ -13,20 +13,23 @@ public import TauCeti.Algebra.SkewMonoidAlgebra.Laurent.Basic
 import TauCeti.Algebra.Group.Action.Pow
 import Mathlib.Algebra.GroupWithZero.Action.Prod
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Difference modules as modules over skew Laurent operators
 
-For a commutative ring with automorphism `σ`, a difference module with semilinear
-operator `Φ` has a left action of `R[Φ, Φ⁻¹; σ]`. The monomial with coefficient `a`
-and exponent `j` acts by the `j`-th power of the operator followed by scaling by `a`.
-Conversely, restriction to the coefficients recovers the underlying module and the
-action of the shift unit recovers the semilinear equivalence.
+For a commutative ring with automorphism $`\sigma`, a difference module with semilinear operator
+$`\Phi` has a left action of $`R[\Phi, \Phi^{-1}; \sigma]`. The monomial with coefficient $`a` and
+exponent $`j` acts by the $`j`-th power of the operator followed by scaling by $`a`. Conversely,
+restriction to the coefficients recovers the underlying module and the action of the shift unit
+recovers the semilinear equivalence.
 
-The comparison uses `TauCeti.EquivariantModuleCat.adjunctionModuleSkewMonoidAlgebra`
-for the action of the infinite cyclic group. Restricting the skew Laurent module back to the
-coefficients gives `TauCeti.FrobeniusModuleCat.skewLaurentRestrictScalarsIso`, an isomorphism of
-`R`-modules with the underlying module, natural in the difference module.
+The comparison uses {name}`TauCeti.EquivariantModuleCat.adjunctionModuleSkewMonoidAlgebra` for the
+action of the infinite cyclic group. Restricting the skew Laurent module back to the coefficients
+gives {forward}`TauCeti.FrobeniusModuleCat.skewLaurentRestrictScalarsIso`, an isomorphism of
+$`R`-modules with the underlying module, natural in the difference module.
 
 ## References
 
@@ -215,11 +218,11 @@ private abbrev skewLaurentAdjunction :=
     (EquivariantModuleCat.adjunctionModuleSkewMonoidAlgebra R (Multiplicative ℤ))
 
 variable (R) in
-/-- Difference modules for the automorphism acting by the generator of `Multiplicative ℤ`
+/-- Difference modules for the automorphism acting by the generator of {lean}`Multiplicative ℤ`
 are equivalent to left modules over the corresponding skew Laurent operator ring.
 
-For a specified automorphism `σ`, equip the coefficient ring with the action
-`MulSemiringAction.compHom R (zpowersHom (RingAut R) σ)`. -/
+For a specified automorphism $`\sigma`, equip the coefficient ring with the action
+{name}`MulSemiringAction.compHom` along {lean}`zpowersHom (RingAut R)` applied to $`\sigma`. -/
 def skewLaurentEquivalence : Diff ≌ ModuleCat.{u} Operators :=
   -- The adjunction carries the forward and inverse functors in its type.
   have : (toEquivariant (R := R)).IsEquivalence := equivariantEquivalence.isEquivalence_functor
@@ -398,8 +401,8 @@ instance skewLaurentEquivalence_functor_additive : (skewLaurentEquivalence R).fu
 
 section RestrictScalars
 
-/-- Isomorphism of `R`-modules between `M.carrier` and the `R`-module underlying
-`(skewLaurentEquivalence R).functor.obj M`. -/
+/-- Isomorphism of {lean}`R`-modules between {lean}`M.carrier` and the {lean}`R`-module underlying
+{lean}`(skewLaurentEquivalence R).functor.obj M`. -/
 def skewLaurentRestrictScalarsIso (M : Diff) :
     M.carrier ≅ (ModuleCat.restrictScalars (singleOneRingHom : R →+* Operators)).obj
       ((skewLaurentEquivalence R).functor.obj M) :=
@@ -419,7 +422,7 @@ theorem skewLaurentRestrictScalarsIso_inv_apply (M : Diff)
     (skewLaurentRestrictScalarsIso M).inv x = M.skewLaurentObjAddEquiv.symm x :=
   RingHom.restrictScalarsIsoOfAddEquiv_hom_apply _ _ _ x
 
-/-- `skewLaurentRestrictScalarsIso` is natural in morphisms of difference modules. -/
+/-- {name}`skewLaurentRestrictScalarsIso` is natural in morphisms of difference modules. -/
 theorem skewLaurentRestrictScalarsIso_naturality {M N : Diff} (f : M ⟶ N) :
     f.hom.f ≫ (skewLaurentRestrictScalarsIso N).hom =
       (skewLaurentRestrictScalarsIso M).hom ≫
@@ -430,8 +433,8 @@ theorem skewLaurentRestrictScalarsIso_naturality {M N : Diff} (f : M ⟶ N) :
     ModuleCat.hom_comp, LinearMap.comp_apply, skewLaurentRestrictScalarsIso_hom_apply]
   exact (M.skewLaurentObjAddEquiv_map f m).symm
 
-/-- If `M.carrier` is projective over `R`, so is the `R`-module underlying
-`(skewLaurentEquivalence R).functor.obj M`. -/
+/-- If {lean}`M.carrier` is projective over {lean}`R`, so is the {lean}`R`-module underlying
+{lean}`(skewLaurentEquivalence R).functor.obj M`. -/
 instance projective_restrictScalars_skewLaurent (M : Diff) [Module.Projective R M.carrier] :
     Module.Projective R
       ((ModuleCat.restrictScalars (singleOneRingHom : R →+* Operators)).obj

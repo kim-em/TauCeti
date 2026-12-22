@@ -8,18 +8,22 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.HomLaurentSupport
 public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite internal support of Ext over a Noetherian graded algebra
 
-Let `A` be a left Noetherian graded algebra over a field `k`. For a finitely generated graded
-module `X` and a finite-dimensional graded module `Y`, the groups `Extⁿ(X,Y{j})` are
-finite-dimensional and vanish outside a finite set of internal degrees `j`, for each fixed `n`.
-Neither a nonnegative algebra grading nor finite-dimensionality of `A` is required; when `A` is
-finite-dimensional over `k`, `TauCeti.GradedModuleCat.isGradedExtInternallyFinite_of_moduleFinite`
-supplies left Noetherianity automatically.
+Let $`A` be a left Noetherian graded algebra over a field $`k`. For a finitely generated graded
+module $`X` and a finite-dimensional graded module $`Y`, the groups
+$`\operatorname{Ext}^n(X, Y\{j\})` are finite-dimensional and vanish outside a finite set of
+internal degrees $`j`, for each fixed $`n`. Neither a nonnegative algebra grading nor
+finite-dimensionality of $`A` is required; when $`A` is finite-dimensional over $`k`,
+{forward}`TauCeti.GradedModuleCat.isGradedExtInternallyFinite_of_moduleFinite` supplies left
+Noetherianity automatically.
 
-The internal support may depend on `n`. In particular, this theorem asserts no eventual
+The internal support may depend on $`n`. In particular, this theorem asserts no eventual
 cohomological vanishing: Euler-admissibility of these pairs is equivalent to a separate uniform
 cohomological bound. This distinction allows finite internal support to be used even for
 algebras of infinite global dimension.
@@ -29,11 +33,12 @@ free presentations. Left Noetherianity ensures that each successive kernel is fi
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.4, for graded Ext over
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.4, for graded Ext over
   Noetherian graded rings.
-* Mathlib's `ModuleCat.finite_ext` proves the ungraded finite-generation result for commutative
-  Noetherian rings by the same dimension-shifting argument. Here `A` may be noncommutative and
-  the conclusion also controls internal support.
+* Mathlib's {name (scope := "Mathlib.Algebra.Category.ModuleCat.Ext.Finite")}`ModuleCat.finite_ext`
+  proves the ungraded finite-generation result for commutative Noetherian rings by the same
+  dimension-shifting argument. Here $`A` may be noncommutative and the conclusion also controls
+  internal support.
 -/
 
 public section
@@ -50,7 +55,7 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} [GradedAlgebra 𝒜] [IsNoetherianRing A]
   [HasExt.{w} (GradedModuleCat.{max uA v} 𝒜)]
 
-/-- **Finite generation bounds the internal support of every Ext degree.** Over a left
+/-- *Finite generation bounds the internal support of every Ext degree.* Over a left
 Noetherian graded algebra, Ext from a finitely generated graded module to the shifts of a
 finite-dimensional graded module has finite Laurent support in each cohomological degree.
 No eventual cohomological vanishing is asserted. -/
@@ -90,7 +95,7 @@ theorem isGradedEulerAdmissible_iff_isGradedExtBounded
   ⟨fun h ↦ h.bounded, fun h ↦ ⟨isGradedExtInternallyFinite_of_finite X Y, h⟩⟩
 
 omit [IsNoetherianRing A] in
-/-- Over a finite-dimensional graded `k`-algebra, every finitely generated graded source and
+/-- Over a finite-dimensional graded {lean}`k`-algebra, every finitely generated graded source and
 finite-dimensional graded target have internally finite bigraded Ext. -/
 theorem isGradedExtInternallyFinite_of_moduleFinite [Module.Finite k A]
     (X Y : GradedModuleCat.{max uA v} 𝒜) [Module.Finite A X] [Module.Finite k Y] :

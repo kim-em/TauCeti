@@ -8,17 +8,19 @@ module
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Basic
 public import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.SemilinearEquiv
 
+set_option doc.verso true
+
 /-!
 # Invertible Frobenius operators
 
-Over a commutative ring with an automorphism `σ`, a linearized Frobenius module is a
+Over a commutative ring with an automorphism $`\sigma`, a linearized Frobenius module is a
 difference module. Its Frobenius is a semilinear equivalence with inverse semilinear over
-`σ⁻¹`. Conversely, any such operator on a module defines a linearization on that same
+$`\sigma^{-1}`. Conversely, any such operator on a module defines a linearization on that same
 module. A horizontal map commutes with both the forward and the inverse operators.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Convention 1.5.1.
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Convention 1.5.1.
 * J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference
   equations*, §2.1.1.
 -/

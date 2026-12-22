@@ -8,32 +8,34 @@ module
 public import TauCeti.Algebra.Category.FGModuleCat.Frobenius
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 
+set_option doc.verso true
+
 /-!
 # Stable categories of finitely generated modules
 
-For a right Noetherian ring `A`, this file defines the stable category of finitely generated
-right `A`-modules as the additive quotient by maps factoring through projective modules. When `A` is
-a finite-dimensional algebra over a field and is self-injective on both sides, the canonical
-exact structure on `FGModuleCat Aᵐᵒᵖ` is Frobenius. In that case this is the usual stable module
-category: projective and injective modules coincide, and precisely they become zero in the
-quotient.
+For a right Noetherian ring $`A`, this file defines the stable category of finitely generated right
+$`A`-modules as the additive quotient by maps factoring through projective modules. When $`A` is a
+finite-dimensional algebra over a field and is self-injective on both sides, the canonical exact
+structure on $`\operatorname{FGModuleCat}(A^{\mathrm{op}})` is Frobenius. In that case this is the
+usual stable module category: projective and injective modules coincide, and precisely they become
+zero in the quotient.
 
 The construction is stated first for a right Noetherian ring because the quotient itself does not
 use self-injectivity. The finite-dimensional self-injective hypotheses enter only in the results
-identifying the killed objects with injectives.  This is the `stmod-A` carrier used by stable
-module and hypersurface comparison theorems.
+identifying the killed objects with injectives. This is the $`\operatorname{stmod}\text{-}A` carrier
+used by stable module and hypersurface comparison theorems.
 
 ## Main definitions
 
-* `FGModuleCat.stableModuleCategory A` is the stable category of finitely generated
-  right `A`-modules.
-* `FGModuleCat.stableModuleFunctor A` is the quotient functor.
+* {forward}`TauCeti.FGModuleCat.stableModuleCategory` $`A` is the stable category of finitely
+  generated right $`A`-modules.
+* {forward}`TauCeti.FGModuleCat.stableModuleFunctor` $`A` is the quotient functor.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* Ragnar-Olaf Buchweitz, *Maximal Cohen--Macaulay Modules and Tate Cohomology*, Section 4.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen--Macaulay Modules and Tate Cohomology_, Section 4.
 -/
 
 public section
@@ -48,13 +50,14 @@ namespace FGModuleCat
 
 variable (A : Type u) [Ring A] [IsNoetherianRing Aᵐᵒᵖ]
 
-/-- The **stable module category** of finitely generated right `A`-modules: maps factoring through a
-projective module are killed.  For a finite-dimensional self-injective algebra, this is the
-usual category `stmod-A`. -/
+/-- The *stable module category* of finitely generated right {lean}`A`-modules: maps factoring
+through a projective module are killed. For a finite-dimensional self-injective algebra, this is the
+usual category $`\operatorname{stmod}\text{-}A`. -/
 noncomputable abbrev stableModuleCategory : Type (u + 1) :=
   (ExactStructure.abelian (FGModuleCat.{u} Aᵐᵒᵖ)).ProjectiveStableCategory
 
-/-- The quotient functor from finitely generated right `A`-modules to their stable category. -/
+/-- The quotient functor from finitely generated right {lean}`A`-modules to their stable category.
+-/
 noncomputable abbrev stableModuleFunctor : FGModuleCat.{u} Aᵐᵒᵖ ⥤ stableModuleCategory A :=
   (ExactStructure.abelian (FGModuleCat.{u} Aᵐᵒᵖ)).projectiveStableFunctor
 
@@ -84,8 +87,8 @@ theorem stableModuleFunctor_map_eq_zero_iff {X Y : FGModuleCat.{u} Aᵐᵒᵖ} (
       (ExactStructure.abelian (FGModuleCat.{u} Aᵐᵒᵖ)).isProjective _).mpr
       ⟨P, (ExactStructure.abelian_isProjective_iff P).mpr hP, i, p, rfl⟩
 
-/-- A map into `Y` vanishes in the stable module category exactly when it lifts along a given
-epimorphism `π : P ⟶ Y` from a projective module. -/
+/-- A map into {lean}`Y` vanishes in the stable module category exactly when it lifts along a given
+epimorphism $`\pi : P \longrightarrow Y` from a projective module. -/
 theorem stableModuleFunctor_map_eq_zero_iff_exists_lift {X Y P : FGModuleCat.{u} Aᵐᵒᵖ}
     [Projective P] (π : P ⟶ Y) [Epi π] (f : X ⟶ Y) :
     (stableModuleFunctor A).map f = 0 ↔ ∃ g : X ⟶ P, g ≫ π = f := by
@@ -107,8 +110,8 @@ theorem stableModuleFunctor_map_eq_iff {X Y : FGModuleCat.{u} Aᵐᵒᵖ} (f g :
 variable (k : Type w) [Field k] [Algebra k A] [FiniteDimensional k A]
 
 include k in
-/-- For a finite-dimensional algebra self-injective on both sides, an object is zero in `stmod-A`
-exactly when it is injective. -/
+/-- For a finite-dimensional algebra self-injective on both sides, an object is zero in
+$`\operatorname{stmod}\text{-}A` exactly when it is injective. -/
 theorem _root_.FGModuleCat.isZero_stableModuleFunctor_obj_iff_injective
     (hr : Module.Injective Aᵐᵒᵖ Aᵐᵒᵖ)
     (hl : Module.Injective (Aᵐᵒᵖ)ᵐᵒᵖ Aᵐᵒᵖ) (X : FGModuleCat.{u} Aᵐᵒᵖ) :
@@ -117,8 +120,8 @@ theorem _root_.FGModuleCat.isZero_stableModuleFunctor_obj_iff_injective
     FGModuleCat.projective_iff_injective_of_moduleInjective_self k hr hl]
 
 include k in
-/-- Under the self-injectivity hypotheses, a map is zero in `stmod-A` exactly when it factors
-through an injective module. -/
+/-- Under the self-injectivity hypotheses, a map is zero in $`\operatorname{stmod}\text{-}A` exactly
+when it factors through an injective module. -/
 theorem stableModuleFunctor_map_eq_zero_iff_injective
     (hr : Module.Injective Aᵐᵒᵖ Aᵐᵒᵖ)
     (hl : Module.Injective (Aᵐᵒᵖ)ᵐᵒᵖ Aᵐᵒᵖ)

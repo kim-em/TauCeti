@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.Abelian
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.ExtendScalars.Basic
 import TauCeti.LinearAlgebra.LinearMap.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Exactness and faithfully flat descent properties of scalar extension
 
@@ -47,7 +49,7 @@ noncomputable instance preservesFiniteColimits_extendScalars :
   exact preservesFiniteColimits_of_reflects_of_preserves (extendScalars f h) (forget τ)
 
 /-- Scalar extension on linearized Frobenius modules preserves finite limits when the module
-scalar-extension functors along `σ`, `τ`, and `f` preserve finite limits. -/
+scalar-extension functors along {lean}`σ`, {lean}`τ`, and {lean}`f` preserve finite limits. -/
 noncomputable instance preservesFiniteLimits_extendScalars
     [PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} σ)]
     [PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} τ)]
@@ -91,7 +93,7 @@ theorem faithful_extendScalars_of_faithfullyFlat (hf : f.FaithfullyFlat) :
     simpa only [ModuleCat.hom_ofHom] using congrArg ModuleCat.Hom.hom hbc
 
 /-- Scalar extension along a faithfully flat ring map preserves and reflects short exact
-sequences of linearized Frobenius modules when module scalar extension along `σ` and `τ`
+sequences of linearized Frobenius modules when module scalar extension along {lean}`σ` and {lean}`τ`
 preserves finite limits. -/
 theorem shortExact_map_extendScalars_iff
     [PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} σ)]

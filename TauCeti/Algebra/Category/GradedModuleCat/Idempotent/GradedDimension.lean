@@ -7,46 +7,51 @@ module
 
 public import TauCeti.Algebra.Category.GradedModuleCat.Abelian
 public import TauCeti.Algebra.Homology.EulerCharacteristic.GradedDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotent graded dimensions of graded modules
 
-Let `A` be a `k`-algebra with homogeneous pieces `𝒜 : ℤ → Submodule k A`, and let `e ∈ 𝒜 0` be
-an idempotent of degree zero. For a graded `A`-module `M`, a morphism restricts degreewise to the
-subspaces `e • Mₚ`. These restrictions preserve exactness, and hence the Laurent-polynomial-valued
-graded dimension
+Let $`A` be a $`k`-algebra with homogeneous pieces
+$`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)`, and let $`e \in \mathcal{A} 0` be an
+idempotent of degree zero. For a graded $`A`-module $`M`, a morphism restricts degreewise to the
+subspaces $`e \cdot M_p`. These restrictions preserve exactness, and hence the
+Laurent-polynomial-valued graded dimension
 
-```text
+```
 gdim_e(M) = ∑ₚ dim_k(e • Mₚ) qᵖ
 ```
 
 is additive on short exact sequences of finite-dimensional graded modules. Shifting the grading
-by `n` multiplies this dimension by `qⁿ`.
+by $`n` multiplies this dimension by $`q^n`.
 
 ## Main definitions
 
-* `TauCeti.GradedModuleCat.smulPieceMap e f p`: the restriction `e • Mₚ ⟶ e • Nₚ` of a morphism of
-  graded modules.
-* `TauCeti.GradedModuleCat.smulGradedDimension e M`: the graded dimension
-  `∑ₚ dim_k(e • Mₚ) qᵖ`.
+* {forward}`TauCeti.GradedModuleCat.smulPieceMap` applied to $`e`, $`f` and $`p`: the restriction
+  $`e \cdot M_p \longrightarrow e \cdot N_p` of a morphism of graded modules.
+* {forward}`TauCeti.GradedModuleCat.smulGradedDimension` applied to $`e` and $`M`: the graded
+  dimension $`\sum_p \dim_k(e \cdot M_p)\, q^p`.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.exact_smulPieceMap`: restriction to `e • Mₚ` preserves exactness when
-  `e` is an idempotent of degree zero.
-* `TauCeti.GradedModuleCat.smulGradedDimension_regular_ne_zero`: every nonzero element has
+* {forward}`TauCeti.GradedModuleCat.exact_smulPieceMap`: restriction to $`e \cdot M_p` preserves
+  exactness when $`e` is an idempotent of degree zero.
+* {forward}`TauCeti.GradedModuleCat.smulGradedDimension_regular_ne_zero`: every nonzero element has
   nonzero graded dimension on the regular module.
-* `TauCeti.GradedModuleCat.smulGradedDimension_shortExact`: `gdim_e` is additive on short exact
-  sequences.
-* `TauCeti.GradedModuleCat.smulGradedDimension_shiftObj`: `gdim_e(M{n}) = qⁿ gdim_e(M)`.
-* `TauCeti.GradedModuleCat.laurentEval_one_smulGradedDimension`: at `q = 1`, `gdim_e(M)` is the
-  dimension of `e • M`.
-* `TauCeti.GradedModuleCat.eq_zero_of_iso_shiftObj`: a nonzero finite-dimensional graded module
-  is isomorphic to no nontrivial shift of itself.
+* {forward}`TauCeti.GradedModuleCat.smulGradedDimension_shortExact`: $`\operatorname{gdim}_e` is
+  additive on short exact sequences.
+* {forward}`TauCeti.GradedModuleCat.smulGradedDimension_shiftObj`:
+  $`\operatorname{gdim}_e(M\{n\}) = q^n \operatorname{gdim}_e(M)`.
+* {forward}`TauCeti.GradedModuleCat.laurentEval_one_smulGradedDimension`: at $`q = 1`,
+  $`\operatorname{gdim}_e(M)` is the dimension of $`e \cdot M`.
+* {forward}`TauCeti.GradedModuleCat.eq_zero_of_iso_shiftObj`: a nonzero finite-dimensional graded
+  module is isomorphic to no nontrivial shift of itself.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded modules
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded modules
   and their degree shifts.
 * Z. Dancso and A. Licata, "Koszul algebras and flow lattices", Section 2.2, for graded dimensions.
 -/
@@ -62,14 +67,15 @@ open scoped Pointwise
 
 universe v uk uA
 
-/-! ### The subspaces `e • Mₚ` -/
+/-! ### The subspaces $`e \cdot M_p` -/
 
 section SMulPiece
 
 variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} (e : A) {M N P : GradedModuleCat.{v} 𝒜}
 
-/-- A morphism of graded modules restricts to the subspaces `e • Mₚ ⟶ e • Nₚ`. -/
+/-- A morphism of graded modules restricts to the subspaces
+$`e \cdot M_p \longrightarrow e \cdot N_p`. -/
 def smulPieceMap (f : M ⟶ N) (p : ℤ) :
     ↥(e • M.grading.piece p) →ₗ[k] ↥(e • N.grading.piece p) :=
   (f.hom.restrictScalars k).restrict fun x hx => by
@@ -94,12 +100,13 @@ theorem smulPieceMap_comp (f : M ⟶ N) (g : N ⟶ P) (p : ℤ) :
 
 variable {e}
 
-/-- Restriction to `e • Mₚ` preserves injectivity. -/
+/-- Restriction to $`e \cdot M_p` preserves injectivity. -/
 theorem smulPieceMap_injective {f : M ⟶ N} (hf : Function.Injective f.hom) (p : ℤ) :
     Function.Injective (smulPieceMap e f p) := fun _ _ hxy =>
   Subtype.ext (hf (congrArg Subtype.val hxy))
 
-/-- Restriction to `e • Mₚ` preserves surjectivity: a preimage can be chosen of degree `p`. -/
+/-- Restriction to $`e \cdot M_p` preserves surjectivity: a preimage can be chosen of degree
+{lean}`p`. -/
 theorem smulPieceMap_surjective {g : N ⟶ P} (hg : Function.Surjective g.hom) (p : ℤ) :
     Function.Surjective (smulPieceMap e g p) := by
   rintro ⟨z, hz⟩
@@ -113,15 +120,15 @@ theorem smulPieceMap_surjective {g : N ⟶ P} (hg : Function.Surjective g.hom) (
   ext
   simp [hxp]
 
-/-- An element of degree zero carries `Mₚ` into itself. -/
+/-- An element of degree zero carries $`M_p` into itself. -/
 theorem smul_grading_piece_le (he₀ : e ∈ 𝒜 0) (M : GradedModuleCat.{v} 𝒜) (p : ℤ) :
     e • M.grading.piece p ≤ M.grading.piece p := by
   intro x hx
   obtain ⟨y, hy, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hx
   simpa using SetLike.GradedSMul.smul_mem (B := M.grading.piece) he₀ hy
 
-/-- For an idempotent `e` of degree zero, `e • Mₚ` consists of the elements of `Mₚ` fixed by
-`e`. -/
+/-- For an idempotent {lean}`e` of degree zero, $`e \cdot M_p` consists of the elements of $`M_p`
+fixed by {lean}`e`. -/
 theorem mem_smul_grading_piece_iff (he : IsIdempotentElem e) (he₀ : e ∈ 𝒜 0)
     {M : GradedModuleCat.{v} 𝒜} {p : ℤ} {x : M} :
     x ∈ e • M.grading.piece p ↔ x ∈ M.grading.piece p ∧ e • x = x := by
@@ -130,7 +137,8 @@ theorem mem_smul_grading_piece_iff (he : IsIdempotentElem e) (he₀ : e ∈ 𝒜
   obtain ⟨y, -, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hx
   rw [smul_smul, he.eq]
 
-/-- **Restriction to `e • Mₚ` preserves exactness** when `e` is an idempotent of degree zero. -/
+/-- *Restriction to $`e \cdot M_p` preserves exactness* when {lean}`e` is an idempotent of degree
+zero. -/
 theorem exact_smulPieceMap (he : IsIdempotentElem e) (he₀ : e ∈ 𝒜 0) {f : M ⟶ N} {g : N ⟶ P}
     (hfg : Function.Exact f.hom g.hom) (p : ℤ) :
     Function.Exact (smulPieceMap e f p) (smulPieceMap e g p) := by
@@ -156,22 +164,22 @@ theorem exact_smulPieceMap (he : IsIdempotentElem e) (he₀ : e ∈ 𝒜 0) {f :
 
 end SMulPiece
 
-/-! ### The graded dimension of `e • M` -/
+/-! ### The graded dimension of $`e \cdot M` -/
 
 section SMulGradedDimension
 
 variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} (e : A) (M : GradedModuleCat.{v} 𝒜)
 
-/-- A graded module that is finite-dimensional over `k` has finitely many nonzero subspaces
-`e • Mₚ`, all finite-dimensional. -/
+/-- A graded module that is finite-dimensional over {lean}`k` has finitely many nonzero subspaces
+$`e \cdot M_p`, all finite-dimensional. -/
 theorem hasFiniteLaurentSupport_smul_grading_piece [Module.Finite k M] :
     HasFiniteLaurentSupport k fun p => ↥(e • M.grading.piece p) := by
   refine ⟨fun p => inferInstance, M.grading.finite_piece_ne_bot.subset fun p hp hbot => hp ?_⟩
   simp [hbot]
 
-/-- The **graded dimension of `e • M`**, `∑ₚ dim_k(e • Mₚ) qᵖ`, for a graded module that is
-finite-dimensional over `k`. -/
+/-- The *graded dimension of $`e \cdot M`*, $`\sum_p \dim_k(e \cdot M_p)\, q^p`, for a graded module
+that is finite-dimensional over {lean}`k`. -/
 def smulGradedDimension [Module.Finite k M] : LaurentPolynomial ℤ :=
   gradedDimension k (fun p => ↥(e • M.grading.piece p))
     (M.hasFiniteLaurentSupport_smul_grading_piece e)
@@ -181,7 +189,7 @@ theorem coeff_smulGradedDimension [Module.Finite k M] (p : ℤ) :
     (M.smulGradedDimension e).coeff p = Module.finrank k ↥(e • M.grading.piece p) :=
   coeff_gradedDimension _ p
 
-/-- Acting by `0` has vanishing graded dimension. -/
+/-- Acting by $`0` has vanishing graded dimension. -/
 @[simp]
 theorem smulGradedDimension_zero [Module.Finite k M] :
     M.smulGradedDimension (0 : A) = 0 := by
@@ -210,8 +218,8 @@ theorem smulGradedDimension_regular_ne_zero [DirectSum.Decomposition 𝒜] [SetL
       simpa only [hz, Submodule.mem_bot] using hx
   exact hf (by simpa only [mul_one] using hmul 1)
 
-/-- If a graded module is concentrated in degree zero, the graded dimension of `e • M` is
-constant. No idempotence assumption on `e` is needed. -/
+/-- If a graded module is concentrated in degree zero, the graded dimension of $`e \cdot M` is
+constant. No idempotence assumption on {lean}`e` is needed. -/
 theorem smulGradedDimension_eq_C_of_concentrated [Module.Finite k M]
     (hM : ∀ p, p ≠ 0 → M.grading.piece p = ⊥) :
     M.smulGradedDimension e =
@@ -222,14 +230,14 @@ theorem smulGradedDimension_eq_C_of_concentrated [Module.Finite k M]
     simp
   · simp [coeff_smulGradedDimension, hM p hp, hp]
 
-/-- Laurent inversion fixes the graded dimension of `e • M` for a degree-zero module. -/
+/-- Laurent inversion fixes the graded dimension of $`e \cdot M` for a degree-zero module. -/
 theorem invert_smulGradedDimension_of_concentrated [Module.Finite k M]
     (hM : ∀ p, p ≠ 0 → M.grading.piece p = ⊥) :
     invert (M.smulGradedDimension e) = M.smulGradedDimension e := by
   rw [smulGradedDimension_eq_C_of_concentrated e M hM, invert_C]
 
 /-- A nonzero idempotent graded dimension of a degree-zero module has positive
-degree-zero dimension. No idempotence assumption on `e` is needed. -/
+degree-zero dimension. No idempotence assumption on {lean}`e` is needed. -/
 theorem finrank_smul_piece_zero_pos_of_concentrated [Module.Finite k M]
     (hM : ∀ p, p ≠ 0 → M.grading.piece p = ⊥) (h : M.smulGradedDimension e ≠ 0) :
     0 < Module.finrank k ↥(e • M.grading.piece 0) := by
@@ -240,7 +248,7 @@ theorem finrank_smul_piece_zero_pos_of_concentrated [Module.Finite k M]
 
 variable {M}
 
-/-- Isomorphic graded modules have the same graded dimension of `e • M`. -/
+/-- Isomorphic graded modules have the same graded dimension of $`e \cdot M`. -/
 theorem smulGradedDimension_congr {N : GradedModuleCat.{v} 𝒜} [Module.Finite k M]
     [Module.Finite k N] (i : M ≅ N) : M.smulGradedDimension e = N.smulGradedDimension e :=
   gradedDimension_congr _ _ fun p => LinearEquiv.finrank_eq <|
@@ -250,8 +258,8 @@ theorem smulGradedDimension_congr {N : GradedModuleCat.{v} 𝒜} [Module.Finite 
 
 variable (M)
 
-/-- Shifting the grading multiplies the graded dimension of `e • M` by a power of `q`:
-`gdim_e(M{n}) = qⁿ gdim_e(M)`. -/
+/-- Shifting the grading multiplies the graded dimension of $`e \cdot M` by a power of $`q`:
+$`\operatorname{gdim}_e(M\{n\}) = q^n \operatorname{gdim}_e(M)`. -/
 @[simp]
 theorem smulGradedDimension_shiftObj [Module.Finite k M] (n : ℤ) :
     (M.shiftObj n).smulGradedDimension e = T n * M.smulGradedDimension e := by
@@ -260,8 +268,8 @@ theorem smulGradedDimension_shiftObj [Module.Finite k M] (n : ℤ) :
   rw [smulGradedDimension, smulGradedDimension, ← h]
   exact gradedDimension_congr _ _ fun p => by rw [InternalGrading.shift_piece]
 
-/-- **A nonzero finite-dimensional graded module has nonzero graded dimension**, the case `e = 1`:
-some homogeneous piece of `M` is nonzero. -/
+/-- *A nonzero finite-dimensional graded module has nonzero graded dimension*, the case $`e = 1`:
+some homogeneous piece of {lean}`M` is nonzero. -/
 theorem smulGradedDimension_one_ne_zero [Module.Finite k M] [Nontrivial M] :
     M.smulGradedDimension (1 : A) ≠ 0 := by
   rw [smulGradedDimension, Ne, gradedDimension_eq_zero_iff]
@@ -274,9 +282,9 @@ theorem smulGradedDimension_one_ne_zero [Module.Finite k M] [Nontrivial M] :
   exact not_subsingleton M ((Submodule.subsingleton_iff k).1 (subsingleton_iff_bot_eq_top.1 hbot))
 
 variable {e} in
-/-- **At `q = 1` the graded dimension of `e • M` is the dimension of `e • M`**, for `e` of degree
-zero: the subspaces `e • Mₚ` form an internal direct sum decomposition of `e • M`. No idempotence
-is needed. -/
+/-- *At $`q = 1` the graded dimension of $`e \cdot M` is the dimension of $`e \cdot M`*, for
+{lean}`e` of degree zero: the subspaces $`e \cdot M_p` form an internal direct sum decomposition of
+$`e \cdot M`. No idempotence is needed. -/
 @[simp]
 theorem laurentEval_one_smulGradedDimension (he₀ : e ∈ 𝒜 0) [Module.Finite k M] :
     laurentEval (1 : ℤˣ) (M.smulGradedDimension e) =
@@ -289,8 +297,8 @@ theorem laurentEval_one_smulGradedDimension (he₀ : e ∈ 𝒜 0) [Module.Finit
     ← DirectSum.range_coeLinearMap,
     LinearMap.finrank_range_of_inj (f := DirectSum.coeLinearMap _) hind.dfinsupp_lsum_injective]
 
-/-- **A nonzero finite-dimensional graded module is isomorphic to no nontrivial shift of
-itself**: shifting by `n` multiplies its nonzero graded dimension by `qⁿ`. -/
+/-- *A nonzero finite-dimensional graded module is isomorphic to no nontrivial shift of
+itself*: shifting by {lean}`n` multiplies its nonzero graded dimension by $`q^n`. -/
 theorem eq_zero_of_iso_shiftObj [Module.Finite k M] [Nontrivial M] {n : ℤ}
     (i : M ≅ M.shiftObj n) : n = 0 := by
   have h := smulGradedDimension_congr (1 : A) i
@@ -304,8 +312,8 @@ theorem eq_zero_of_iso_shiftObj [Module.Finite k M] [Nontrivial M] {n : ℤ}
 
 variable {M e}
 
-/-- **The graded dimension of `e • M` is additive on short exact sequences** of graded modules
-when `e` is an idempotent of degree zero. -/
+/-- *The graded dimension of $`e \cdot M` is additive on short exact sequences* of graded modules
+when {lean}`e` is an idempotent of degree zero. -/
 theorem smulGradedDimension_shortExact (he : IsIdempotentElem e) (he₀ : e ∈ 𝒜 0)
     {S : ShortComplex (GradedModuleCat.{v} 𝒜)} (hS : S.ShortExact) [Module.Finite k S.X₁]
     [Module.Finite k S.X₂] [Module.Finite k S.X₃] :

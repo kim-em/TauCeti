@@ -9,71 +9,80 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.RingTheory.Artinian.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered modules with divided Frobenius maps
 
-Let `W` be a commutative ring with a ring endomorphism `σ` and an element `ϖ`. A *filtered
-Frobenius module* over `(W, σ, ϖ)` is a `W`-module `M` with a decreasing, exhaustive and
-separated filtration `(Fil^i M)_{i ∈ ℤ}` by submodules, together with `σ`-semilinear maps
-`φ^i : Fil^i M → M`, the *divided Frobenius maps*, such that `φ^i x = ϖ • φ^(i + 1) x` for
-`x ∈ Fil^(i + 1) M`. When `W = W(k)` is the ring of Witt vectors of a perfect field `k` of
-characteristic `p`, `σ` is its Frobenius and `ϖ = p`, these are the filtered modules of
-Fontaine and Laffaille: on `Fil^i M` the map `φ^i` plays the role of `p ^ (-i) φ`, which
-need not make sense on `M` itself. Fontaine and Laffaille work with a general base
-`(A, τ, π)`, which is why the element `ϖ` is not required to be `p`.
+Let $`W` be a commutative ring with a ring endomorphism $`\sigma` and an element $`\varpi`. A
+*filtered Frobenius module* over $`(W, \sigma, \varpi)` is a $`W`-module $`M` with a decreasing,
+exhaustive and separated filtration $`(\operatorname{Fil}^i M)_{i \in \mathbb{Z}}` by submodules,
+together with $`\sigma`-semilinear maps $`\varphi^i : \operatorname{Fil}^i M \to M`, the _divided
+Frobenius maps_, such that $`\varphi^i x = \varpi \cdot \varphi^{i + 1} x` for
+$`x \in \operatorname{Fil}^{i + 1} M`. When $`W = W(k)` is the ring of Witt vectors of a perfect
+field $`k` of characteristic $`p`, $`\sigma` is its Frobenius and $`\varpi = p`, these are the
+filtered modules of Fontaine and Laffaille: on $`\operatorname{Fil}^i M` the map $`\varphi^i` plays
+the role of $`p^{-i} \varphi`, which need not make sense on $`M` itself. Fontaine and Laffaille work
+with a general base $`(A, \tau, \pi)`, which is why the element $`\varpi` is not required to be
+$`p`.
 
-The finite-length objects that are *generating*, in the sense that the images of the `φ^i`
-span `M`, form Fontaine and Laffaille's torsion category `MF_tor`, and those with filtration
-support `[a, b]`, that is `Fil^a M = M` and `Fil^(b + 1) M = 0`, form `MF_tor^[a,b]`. Over
-`W(k)` with `p > 2` the subcategory with support `[0, 1]` classifies finite flat group schemes
-over `W(k)`, and the subcategories of small width are the source of the Fontaine–Laffaille
-realization functors. Here neither generation nor finiteness is part of the structure, so
-`TauCeti.FilteredFrobeniusModule σ ϖ` is the enlarged category of all filtered modules; the
-torsion categories are its full subcategories cut out by finite length of the underlying module
-together with the predicates below.
+The finite-length objects that are _generating_, in the sense that the images of the $`\varphi^i`
+span $`M`, form Fontaine and Laffaille's torsion category $`\operatorname{MF}_{\mathrm{tor}}`, and
+those with filtration support $`[a, b]`, that is $`\operatorname{Fil}^a M = M` and
+$`\operatorname{Fil}^{b + 1} M = 0`, form $`\operatorname{MF}_{\mathrm{tor}}^{[a,b]}`. Over $`W(k)`
+with $`p > 2` the subcategory with support $`[0, 1]` classifies finite flat group schemes over
+$`W(k)`, and the subcategories of small width are the source of the Fontaine–Laffaille realization
+functors. Here neither generation nor finiteness is part of the structure, so
+$`\operatorname{FilteredFrobeniusModule}(\sigma, \varpi)` is the enlarged category of all filtered
+modules; the torsion categories are its full subcategories cut out by finite length of the
+underlying module together with the predicates below.
 
-The divided Frobenius maps satisfy `φ^i x = ϖ ^ n • φ^(i + n) x` for `x ∈ Fil^(i + n) M`. So
-on an object with support `[a, b]` the maps `φ^i` with `i < a` are determined by `φ^a`, those
-with `i > b` vanish, and generation only involves `φ^a, …, φ^b`.
+The divided Frobenius maps satisfy $`\varphi^i x = \varpi^n \cdot \varphi^{i + n} x` for
+$`x \in \operatorname{Fil}^{i + n} M`. So on an object with support $`[a, b]` the maps $`\varphi^i`
+with $`i < a` are determined by $`\varphi^a`, those with $`i > b` vanish, and generation only
+involves $`\varphi^a, \ldots, \varphi^b`.
 
 ## Main definitions
 
-* `TauCeti.FilteredFrobeniusModule σ ϖ`: the category of filtered Frobenius modules over
-  `(W, σ, ϖ)`, whose morphisms are the linear maps preserving the filtrations and commuting
-  with every divided Frobenius map. It is preadditive.
-* `TauCeti.FilteredFrobeniusModule.homAddSubgroup M N`: the underlying linear maps of the
-  morphisms `M ⟶ N`, as an additive subgroup; the preadditive structure is built from it.
-* `TauCeti.FilteredFrobeniusModule.isoMk`: an isomorphism from a linear equivalence carrying
-  each filtration step onto the corresponding step and commuting with the divided Frobenius
+* $`\operatorname{FilteredFrobeniusModule}(\sigma, \varpi)`: the category of filtered Frobenius
+  modules over $`(W, \sigma, \varpi)`, whose morphisms are the linear maps preserving the
+  filtrations and commuting with every divided Frobenius map. It is preadditive.
+* {forward}`TauCeti.FilteredFrobeniusModule.homAddSubgroup` M N: the underlying linear maps of the
+  morphisms $`M \longrightarrow N`, as an additive subgroup; the preadditive structure is built from
+  it.
+* {forward}`TauCeti.FilteredFrobeniusModule.isoMk`: an isomorphism from a linear equivalence
+  carrying each filtration step onto the corresponding step and commuting with the divided Frobenius
   maps.
-* `TauCeti.FilteredFrobeniusModule.IsSupportedIn M a b`: the filtration of `M` has support
-  `[a, b]`.
-* `TauCeti.FilteredFrobeniusModule.IsGenerating M`: the images of the divided Frobenius maps of
-  `M` span `M`.
+* {forward}`TauCeti.FilteredFrobeniusModule.IsSupportedIn` M a b: the filtration of $`M` has support
+  $`[a, b]`.
+* {forward}`TauCeti.FilteredFrobeniusModule.IsGenerating` M: the images of the divided Frobenius
+  maps of $`M` span $`M`.
 
 ## Main results
 
-* `TauCeti.FilteredFrobeniusModule.phi_eq_pow_smul`: `φ^i x = ϖ ^ n • φ^(i + n) x` on
-  `Fil^(i + n) M`.
-* `TauCeti.FilteredFrobeniusModule.isIso_iff_bijective_and_map_fil_eq`: a morphism is an
+* {forward}`TauCeti.FilteredFrobeniusModule.phi_eq_pow_smul`:
+  $`\varphi^i x = \varpi^n \cdot \varphi^{i + n} x` on $`\operatorname{Fil}^{i + n} M`.
+* {forward}`TauCeti.FilteredFrobeniusModule.isIso_iff_bijective_and_map_fil_eq`: a morphism is an
   isomorphism iff it is bijective and strict, that is it maps each filtration step onto the
   corresponding step.
   Bijectivity alone does not suffice.
-* `TauCeti.FilteredFrobeniusModule.exists_isSupportedIn`: a filtered Frobenius module whose
-  underlying module has finite length has a filtration support `[a, b]`.
-* `TauCeti.FilteredFrobeniusModule.IsSupportedIn.le`: a nonzero module supported in `[a, b]`
-  has `a ≤ b`.
-* `TauCeti.FilteredFrobeniusModule.isGenerating_iff_of_isSupportedIn`: on an object supported
-  in `[a, b]`, generation only involves `φ^a, …, φ^b`.
-* `TauCeti.FilteredFrobeniusModule.isGenerating_iff_iSup_range`: if `σ` is surjective,
-  generation says that `M` is the sum of the images `φ^i (Fil^i M)`.
-* `TauCeti.FilteredFrobeniusModule.IsGenerating.of_surjective`: generation passes to the target
-  of a surjective morphism.
+* {forward}`TauCeti.FilteredFrobeniusModule.exists_isSupportedIn`: a filtered Frobenius module whose
+  underlying module has finite length has a filtration support $`[a, b]`.
+* {forward}`TauCeti.FilteredFrobeniusModule.IsSupportedIn.le`: a nonzero module supported in
+  $`[a, b]` has $`a \le b`.
+* {forward}`TauCeti.FilteredFrobeniusModule.isGenerating_iff_of_isSupportedIn`: on an object
+  supported in $`[a, b]`, generation only involves $`\varphi^a, \ldots, \varphi^b`.
+* {forward}`TauCeti.FilteredFrobeniusModule.isGenerating_iff_iSup_range`: if $`\sigma` is
+  surjective, generation says that $`M` is the sum of the images
+  $`\varphi^i(\operatorname{Fil}^i M)`.
+* {forward}`TauCeti.FilteredFrobeniusModule.IsGenerating.of_surjective`: generation passes to the
+  target of a surjective morphism.
 
 ## References
 
-* J.-M. Fontaine and G. Laffaille, *Construction de représentations p-adiques*, Ann. Sci. École
+* J.-M. Fontaine and G. Laffaille, _Construction de représentations p-adiques_, Ann. Sci. École
   Norm. Sup. (4) 15 (1982), §§0.4, 1.2, 1.5 and 3.2.
 -/
 
@@ -87,14 +96,15 @@ namespace TauCeti
 
 variable {W : Type u} [CommRing W]
 
-/-- A filtered Frobenius module over a commutative ring `W` with a ring endomorphism `σ` and an
-element `ϖ`: a `W`-module with a decreasing, exhaustive and separated filtration indexed by `ℤ`
-and `σ`-semilinear divided Frobenius maps `φ^i : Fil^i M → M` with `φ^i = ϖ • φ^(i + 1)` on
-`Fil^(i + 1) M`. -/
+/-- A filtered Frobenius module over a commutative ring {lean}`W` with a ring endomorphism {lean}`σ`
+and an element {lean}`ϖ`: a {lean}`W`-module with a decreasing, exhaustive and separated filtration
+indexed by $`\mathbb{Z}` and {lean}`σ`-semilinear divided Frobenius maps
+$`\varphi^i : \operatorname{Fil}^i M \to M` with $`\varphi^i = \varpi \cdot \varphi^{i + 1}` on
+$`\operatorname{Fil}^{i + 1} M`. -/
 structure FilteredFrobeniusModule (σ : W →+* W) (ϖ : W) where
-  /-- The underlying `W`-module. -/
+  /-- The underlying {lean}`W`-module. -/
   toModuleCat : ModuleCat.{v} W
-  /-- The filtration `Fil^i M`. -/
+  /-- The filtration $`\operatorname{Fil}^i M`. -/
   fil : ℤ → Submodule W toModuleCat
   /-- The filtration is decreasing. -/
   fil_antitone : Antitone fil
@@ -102,9 +112,11 @@ structure FilteredFrobeniusModule (σ : W →+* W) (ϖ : W) where
   iSup_fil : ⨆ i, fil i = ⊤
   /-- The filtration is separated. -/
   iInf_fil : ⨅ i, fil i = ⊥
-  /-- The divided Frobenius map `φ^i : Fil^i M → M`. -/
+  /-- The divided Frobenius map $`\varphi^i : \operatorname{Fil}^i M \to M`. -/
   phi (i : ℤ) : fil i →ₛₗ[σ] toModuleCat
-  /-- On `Fil^(i + 1) M`, the divided Frobenius map `φ^i` is `ϖ • φ^(i + 1)`. -/
+  /-- On $`\operatorname{Fil}^{i + 1} M`, the divided Frobenius map $`\varphi^i` is
+  $`\varpi \cdot \varphi^{i + 1}`.
+-/
   phi_succ (i : ℤ) (x : toModuleCat) (hx : x ∈ fil (i + 1)) :
     phi i ⟨x, fil_antitone (lt_add_one i).le hx⟩ = ϖ • phi (i + 1) ⟨x, hx⟩
 
@@ -118,14 +130,14 @@ section Phi
 
 variable (M : FilteredFrobeniusModule.{v} σ ϖ)
 
-/-- The divided Frobenius maps of equal index agree: `φ^i x = φ^j x` when `i = j`, for the two
-membership proofs `x ∈ Fil^i M` and `x ∈ Fil^j M`. -/
+/-- The divided Frobenius maps of equal index agree: $`\varphi^i x = \varphi^j x` when $`i = j`, for
+the two membership proofs $`x \in \operatorname{Fil}^i M` and $`x \in \operatorname{Fil}^j M`. -/
 theorem phi_congr {i j : ℤ} (h : i = j) {x : M} (hi : x ∈ M.fil i) (hj : x ∈ M.fil j) :
     M.phi i ⟨x, hi⟩ = M.phi j ⟨x, hj⟩ := by
   subst h
   rfl
 
-/-- `φ^i x = ϖ ^ n • φ^(i + n) x` for `x ∈ Fil^(i + n) M`. -/
+/-- $`\varphi^i x = \varpi^n \cdot \varphi^{i + n} x` for $`x \in \operatorname{Fil}^{i + n} M`. -/
 theorem phi_eq_pow_smul (i : ℤ) (n : ℕ) {x : M} (hx : x ∈ M.fil (i + n)) :
     M.phi i ⟨x, M.fil_antitone (by omega) hx⟩ = ϖ ^ n • M.phi (i + n) ⟨x, hx⟩ := by
   induction n with
@@ -135,14 +147,16 @@ theorem phi_eq_pow_smul (i : ℤ) (n : ℕ) {x : M} (hx : x ∈ M.fil (i + n)) :
     rw [ih (M.fil_antitone (by omega) hx), M.phi_succ (i + n) x hx', pow_succ, mul_smul,
       M.phi_congr (by push_cast; ring) hx' hx]
 
-/-- `φ^i x = ϖ ^ (j - i) • φ^j x` for `i ≤ j` and `x ∈ Fil^j M`. -/
+/-- $`\varphi^i x = \varpi^{j - i} \cdot \varphi^j x` for $`i \le j` and
+$`x \in \operatorname{Fil}^j M`. -/
 theorem phi_eq_pow_toNat_smul {i j : ℤ} (hij : i ≤ j) {x : M} (hx : x ∈ M.fil j) :
     M.phi i ⟨x, M.fil_antitone hij hx⟩ = ϖ ^ (j - i).toNat • M.phi j ⟨x, hx⟩ := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, j = i + n := ⟨(j - i).toNat, by omega⟩
   rw [show (i + n - i).toNat = n by omega]
   exact M.phi_eq_pow_smul i n hx
 
-/-- The image of `φ^i` lies in the span of the image of `φ^j` for `i ≤ j`, on `Fil^j M`. -/
+/-- The image of $`\varphi^i` lies in the span of the image of $`\varphi^j` for $`i \le j`, on
+$`\operatorname{Fil}^j M`. -/
 theorem phi_mem_span_range {i j : ℤ} (hij : i ≤ j) {x : M} (hx : x ∈ M.fil j) :
     M.phi i ⟨x, M.fil_antitone hij hx⟩ ∈ Submodule.span W (Set.range (M.phi j)) := by
   rw [M.phi_eq_pow_toNat_smul hij hx]
@@ -183,7 +197,7 @@ variable {M N P : FilteredFrobeniusModule.{v} σ ϖ}
 @[simp]
 theorem Hom.coe_hom_apply (f : M ⟶ N) (x : M) : f x = f.hom x := (rfl)
 
-/-- A morphism maps `Fil^i M` into `Fil^i N`. -/
+/-- A morphism maps $`\operatorname{Fil}^i M` into $`\operatorname{Fil}^i N`. -/
 theorem Hom.hom_mem_fil (f : M ⟶ N) {i : ℤ} {x : M} (hx : x ∈ M.fil i) : f.hom x ∈ N.fil i :=
   f.map_fil i hx
 
@@ -200,7 +214,7 @@ theorem hom_id (M : FilteredFrobeniusModule.{v} σ ϖ) : (𝟙 M : M ⟶ M).hom 
 @[simp]
 theorem hom_comp (f : M ⟶ N) (g : N ⟶ P) : (f ≫ g).hom = g.hom.comp f.hom := (rfl)
 
-/-- The forgetful functor to `W`-modules. -/
+/-- The forgetful functor to {lean}`W`-modules. -/
 instance : HasForget₂ (FilteredFrobeniusModule.{v} σ ϖ) (ModuleCat.{v} W) where
   forget₂ :=
     { obj M := M.toModuleCat
@@ -256,7 +270,7 @@ theorem map_fil_hom_eq (e : M ≅ N) (i : ℤ) : (M.fil i).map e.hom.hom = N.fil
     congrArg (fun f : N ⟶ N => f.hom y) e.inv_hom_id
 
 /-- A morphism of filtered Frobenius modules is an isomorphism iff its underlying linear map
-is bijective and *strict*: it maps each filtration step onto the corresponding step. -/
+is bijective and _strict_: it maps each filtration step onto the corresponding step. -/
 theorem isIso_iff_bijective_and_map_fil_eq (f : M ⟶ N) :
     IsIso f ↔ Function.Bijective f.hom ∧ ∀ i, (M.fil i).map f.hom = N.fil i := by
   refine ⟨fun _ => ⟨ConcreteCategory.bijective_of_isIso f, map_fil_hom_eq (asIso f)⟩,
@@ -265,8 +279,9 @@ theorem isIso_iff_bijective_and_map_fil_eq (f : M ⟶ N) :
 
 /-! ### The preadditive structure -/
 
-/-- The underlying linear maps of the morphisms `M ⟶ N` form an additive subgroup: these are
-the linear maps preserving the filtrations and commuting with the divided Frobenius maps. -/
+/-- The underlying linear maps of the morphisms $`M \longrightarrow N` form an additive subgroup:
+these are the linear maps preserving the filtrations and commuting with the divided Frobenius maps.
+-/
 def homAddSubgroup (M N : FilteredFrobeniusModule.{v} σ ϖ) :
     AddSubgroup (M →ₗ[W] N) where
   carrier := {g | ∀ i (x : M) (hx : x ∈ M.fil i), ∃ hgx : g x ∈ N.fil i,
@@ -284,17 +299,17 @@ def homAddSubgroup (M N : FilteredFrobeniusModule.{v} σ ϖ) :
     rw [LinearMap.neg_apply, hf₂, ← map_neg]
     exact congrArg _ (Subtype.ext (by simp))
 
-/-- A linear map lies in `homAddSubgroup M N` iff it maps each `Fil^i M` into `Fil^i N` and
-commutes with `φ^i`. -/
+/-- A linear map lies in {lean}`homAddSubgroup M N` iff it maps each $`\operatorname{Fil}^i M` into
+$`\operatorname{Fil}^i N` and commutes with $`\varphi^i`. -/
 theorem mem_homAddSubgroup {g : M →ₗ[W] N} :
     g ∈ homAddSubgroup M N ↔ ∀ i (x : M) (hx : x ∈ M.fil i), ∃ hgx : g x ∈ N.fil i,
       g (M.phi i ⟨x, hx⟩) = N.phi i ⟨g x, hgx⟩ := Iff.rfl
 
-/-- The underlying linear map of a morphism lies in `homAddSubgroup M N`. -/
+/-- The underlying linear map of a morphism lies in {lean}`homAddSubgroup M N`. -/
 theorem Hom.hom_mem_homAddSubgroup (f : M ⟶ N) : f.hom ∈ homAddSubgroup M N :=
   fun i x hx => ⟨f.map_fil i hx, f.hom_phi i x hx⟩
 
-/-- The morphism with a given underlying linear map in `homAddSubgroup M N`. -/
+/-- The morphism with a given underlying linear map in {lean}`homAddSubgroup M N`. -/
 def homOfMem {g : M →ₗ[W] N} (hg : g ∈ homAddSubgroup M N) : M ⟶ N :=
   ⟨g, fun i _ hx => (mem_homAddSubgroup.1 hg i _ hx).1,
     fun i x hx => (mem_homAddSubgroup.1 hg i x hx).2⟩
@@ -342,8 +357,9 @@ instance : (forget₂ (FilteredFrobeniusModule.{v} σ ϖ) (ModuleCat.{v} W)).Add
 
 /-! ### Filtration support -/
 
-/-- The filtration of `M` has support in `[a, b]`: `Fil^a M = M` and `Fil^(b + 1) M = 0`.
-These are the filtration jumps of Fontaine–Laffaille's categories `MF^[a,b]`. -/
+/-- The filtration of {lean}`M` has support in $`[a, b]`: $`\operatorname{Fil}^a M = M` and
+$`\operatorname{Fil}^{b + 1} M = 0`. These are the filtration jumps of Fontaine–Laffaille's
+categories $`\operatorname{MF}^{[a,b]}`. -/
 def IsSupportedIn (M : FilteredFrobeniusModule.{v} σ ϖ) (a b : ℤ) : Prop :=
   M.fil a = ⊤ ∧ M.fil (b + 1) = ⊥
 
@@ -399,7 +415,7 @@ theorem exists_fil_eq_bot [IsArtinian W M] : ∃ b, M.fil b = ⊥ := by
   have hle : M.fil (max b i) ≤ M.fil b := M.fil_antitone (le_max_left b i)
   exact (eq_of_le_of_not_lt hle (hb _ ⟨_, rfl⟩)) ▸ M.fil_antitone (le_max_right b i)
 
-/-- A filtered Frobenius module of finite length has a filtration support `[a, b]`. -/
+/-- A filtered Frobenius module of finite length has a filtration support $`[a, b]`. -/
 theorem exists_isSupportedIn [IsNoetherian W M] [IsArtinian W M] :
     ∃ a b, M.IsSupportedIn a b := by
   obtain ⟨a, ha⟩ := M.exists_fil_eq_top
@@ -408,8 +424,9 @@ theorem exists_isSupportedIn [IsNoetherian W M] [IsArtinian W M] :
 
 /-! ### Generation -/
 
-/-- The divided Frobenius maps of `M` are *generating*: their images span `M` over `W`. When
-`σ` is surjective this says that `M` is the sum of the submodules `φ^i (Fil^i M)`. -/
+/-- The divided Frobenius maps of {lean}`M` are _generating_: their images span {lean}`M` over
+{lean}`W`. When {lean}`σ` is surjective this says that {lean}`M` is the sum of the submodules
+$`\varphi^i(\operatorname{Fil}^i M)`. -/
 def IsGenerating (M : FilteredFrobeniusModule.{v} σ ϖ) : Prop :=
   Submodule.span W (⋃ i, Set.range (M.phi i)) = ⊤
 
@@ -420,14 +437,15 @@ theorem isGenerating_iff_iSup_span (M : FilteredFrobeniusModule.{v} σ ϖ) :
     M.IsGenerating ↔ ⨆ i, Submodule.span W (Set.range (M.phi i)) = ⊤ := by
   rw [isGenerating_iff, Submodule.span_iUnion]
 
-/-- If `σ` is surjective, the divided Frobenius maps are generating iff `M` is the sum of the
-images `φ^i (Fil^i M)`. -/
+/-- If {lean}`σ` is surjective, the divided Frobenius maps are generating iff {lean}`M` is the sum
+of the images $`\varphi^i(\operatorname{Fil}^i M)`. -/
 theorem isGenerating_iff_iSup_range [RingHomSurjective σ] (M : FilteredFrobeniusModule.{v} σ ϖ) :
     M.IsGenerating ↔ ⨆ i, LinearMap.range (M.phi i) = ⊤ := by
   simp only [isGenerating_iff_iSup_span, ← LinearMap.coe_range, Submodule.span_eq]
 
-/-- On an object supported in `[a, b]`, the divided Frobenius maps are generating iff
-`φ^a, …, φ^b` are: below `a` they are multiples of `φ^a`, and above `b` they vanish. -/
+/-- On an object supported in $`[a, b]`, the divided Frobenius maps are generating iff
+$`\varphi^a, \ldots, \varphi^b` are: below {lean}`a` they are multiples of $`\varphi^a`, and above
+{lean}`b` they vanish. -/
 theorem isGenerating_iff_of_isSupportedIn {a b : ℤ} (h : M.IsSupportedIn a b) :
     M.IsGenerating ↔ ⨆ i ∈ Set.Icc a b, Submodule.span W (Set.range (M.phi i)) = ⊤ := by
   rw [isGenerating_iff_iSup_span]

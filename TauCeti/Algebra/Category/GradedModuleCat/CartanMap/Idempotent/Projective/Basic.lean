@@ -14,6 +14,9 @@ import TauCeti.CategoryTheory.ObjectProperty.Retract
 import TauCeti.RingTheory.GradedAlgebra.Basic
 import TauCeti.RingTheory.Idempotents.Hom
 import Mathlib.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exhausting graded projectives with homogeneous idempotents
@@ -29,51 +32,53 @@ maps through shifted idempotent ideals. Its local endomorphism ring makes one su
 invertible, and indecomposability of that ideal turns the resulting retract into an isomorphism.
 This argument needs no positivity assumption on the grading.
 
-If the `eᵢ` are moreover primitive idempotents of `A` whose ungraded left ideals `A eᵢ` are
-pairwise nonisomorphic, then the classes `[A eᵢ]` form a basis of `K₀^gr(proj A)` over
-`ℤ[q,q⁻¹]`. A graded endomorphism or isomorphism is in particular an `A`-linear one, so
-indecomposability of the ungraded module `A eᵢ` makes the graded module `A eᵢ` indecomposable,
-and nonisomorphic ungraded modules `A eᵢ`, `A eⱼ` are not isomorphic up to any internal shift.
-These hypotheses involve no grading positivity and no splitting: the degree-zero corners
-`eᵢ A eᵢ ∩ 𝒜 0` need not be the lines `k eᵢ`, so the field need not split the simple modules.
+If the $`e_i` are moreover primitive idempotents of $`A` whose ungraded left ideals $`A e_i` are
+pairwise nonisomorphic, then the classes $`[A e_i]` form a basis of
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A)` over $`\mathbb{Z}[q,q^{-1}]`. A graded endomorphism or
+isomorphism is in particular an $`A`-linear one, so indecomposability of the ungraded module
+$`A e_i` makes the graded module $`A e_i` indecomposable, and nonisomorphic ungraded modules
+$`A e_i`, $`A e_j` are not isomorphic up to any internal shift. These hypotheses involve no grading
+positivity and no splitting: the degree-zero corners $`e_i A e_i \cap \mathcal{A} 0` need not be the
+lines $`k e_i`, so the field need not split the simple modules.
 
-If `A` is nonnegatively graded and its degree-zero piece is spanned by the nonzero
-idempotents `eᵢ`, both hypotheses hold. The degree-zero part of the corner `eᵢ A eᵢ` is `k eᵢ`,
-and an idempotent of `A` without degree-zero component vanishes
-(`TauCeti.GradedAlgebra.eq_zero_of_isIdempotentElem_of_decompose_zero`), so each `eᵢ` is
-primitive. An isomorphism `A eᵢ ≃ A eⱼ` with `i ≠ j` would write `eᵢ = x y` with `x ∈ eᵢ A eⱼ`,
-while off-diagonal corners live in positive degrees, so the degree-zero component of `x y`
-vanishes. This is the projective counterpart of the basis of graded heads.
+If $`A` is nonnegatively graded and its degree-zero piece is spanned by the nonzero idempotents
+$`e_i`, both hypotheses hold. The degree-zero part of the corner $`e_i A e_i` is $`k e_i`, and an
+idempotent of $`A` without degree-zero component vanishes
+({name}`TauCeti.GradedAlgebra.eq_zero_of_isIdempotentElem_of_decompose_zero`), so each $`e_i` is
+primitive. An isomorphism $`A e_i \simeq A e_j` with $`i \ne j` would write $`e_i = x y` with
+$`x \in e_i A e_j`, while off-diagonal corners live in positive degrees, so the degree-zero
+component of $`x y` vanishes. This is the projective counterpart of the basis of graded heads.
 
 ## Main definitions
 
-* `TauCeti.gradedIdempotentProjectiveBasisOfPrimitive`: the basis `[A eᵢ]` of `K₀^gr(proj A)` for
-  primitive idempotents with pairwise nonisomorphic left ideals.
-* `TauCeti.gradedIdempotentProjectiveBasis`: the same basis when the degree-zero piece of a
-  nonnegatively graded algebra is spanned by the `eᵢ`.
+* {forward}`TauCeti.gradedIdempotentProjectiveBasisOfPrimitive`: the basis $`[A e_i]` of
+  $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` for primitive idempotents with pairwise nonisomorphic
+  left ideals.
+* {forward}`TauCeti.gradedIdempotentProjectiveBasis`: the same basis when the degree-zero piece of a
+  nonnegatively graded algebra is spanned by the $`e_i`.
 
 ## Main results
 
-* `TauCeti.isExhaustiveGradedIndecomposableProjectiveFamily_of_completeOrthogonalIdempotents`:
-  indecomposable idempotent ideals `A eᵢ` exhaust the finite graded indecomposable projectives.
-* `TauCeti.indecomposable_ofIdeal_span_singleton`: the graded projective `A f` of a primitive
-  idempotent `f` is indecomposable.
-* `TauCeti.cornerSubmodule_inf_zero_eq_span_singleton` and
-  `TauCeti.pos_of_mem_cornerSubmodule_inf`: if the degree-zero piece of a nonnegatively graded
-  algebra is spanned by orthogonal idempotents, its diagonal corners are `k eᵢ` in degree zero
-  and its off-diagonal corners live in positive degrees.
-* `TauCeti.coe_decompose_mem_cornerSubmodule`: the homogeneous components of an element of a
-  corner `aAb` cut out by elements of degree zero lie in that corner.
-* `TauCeti.isPrimitiveIdempotent_of_gradeZero_le_span`: each `eᵢ` is a primitive idempotent of
-  `A`.
-* `TauCeti.isEmpty_linearEquiv_span_singleton_of_gradeZero_le_span`: the ungraded modules `A eᵢ`
-  are pairwise nonisomorphic.
+* {forward}`TauCeti.isExhaustiveGradedIndecomposableProjectiveFamily_of_completeOrthogonalIdempotents`:
+  indecomposable idempotent ideals $`A e_i` exhaust the finite graded indecomposable projectives.
+* {forward}`TauCeti.indecomposable_ofIdeal_span_singleton`: the graded projective $`A f` of a
+  primitive idempotent $`f` is indecomposable.
+* {forward}`TauCeti.cornerSubmodule_inf_zero_eq_span_singleton` and
+  {forward}`TauCeti.pos_of_mem_cornerSubmodule_inf`: if the degree-zero piece of a nonnegatively
+  graded algebra is spanned by orthogonal idempotents, its diagonal corners are $`k e_i` in degree
+  zero and its off-diagonal corners live in positive degrees.
+* {forward}`TauCeti.coe_decompose_mem_cornerSubmodule`: the homogeneous components of an element of
+  a corner $`aAb` cut out by elements of degree zero lie in that corner.
+* {forward}`TauCeti.isPrimitiveIdempotent_of_gradeZero_le_span`: each $`e_i` is a primitive
+  idempotent of $`A`.
+* {forward}`TauCeti.isEmpty_linearEquiv_span_singleton_of_gradeZero_le_span`: the ungraded modules
+  $`A e_i` are pairwise nonisomorphic.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
-* H. Krause, "Krull–Schmidt categories and projective covers", *Expositiones Mathematicae*
-  **33** (2015), 535–549.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
+* H. Krause, "Krull–Schmidt categories and projective covers", _Expositiones Mathematicae_
+  *33* (2015), 535–549.
 -/
 
 public section
@@ -94,7 +99,7 @@ section CornerComponents
 variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} [GradedAlgebra 𝒜]
 
-/-- The homogeneous components of an element of the corner `aAb` cut out by two elements of
+/-- The homogeneous components of an element of the corner $`aAb` cut out by two elements of
 degree zero lie in the same corner. -/
 theorem coe_decompose_mem_cornerSubmodule {a b x : A} (ha₀ : a ∈ 𝒜 0) (hb₀ : b ∈ 𝒜 0)
     (hx : x ∈ cornerSubmodule k a b) (p : ℤ) :
@@ -190,18 +195,18 @@ variable (ho : OrthogonalIdempotents e) (hneg : ∀ p < 0, 𝒜 p = ⊥)
 
 omit [GradedAlgebra 𝒜] in
 include hneg in
-/-- The element-wise form of `hneg` taken by
-`TauCeti.GradedAlgebra.coe_decompose_mul_zero_of_nonneg` and
-`TauCeti.GradedAlgebra.eq_zero_of_isIdempotentElem_of_decompose_zero`: every element of a degree
-`p` with `¬0 ≤ p` vanishes. -/
+/-- The element-wise form of {lean}`hneg` taken by
+{name}`TauCeti.GradedAlgebra.coe_decompose_mul_zero_of_nonneg` and
+{name}`TauCeti.GradedAlgebra.eq_zero_of_isIdempotentElem_of_decompose_zero`: every element of a
+degree {lean}`p` with $`\neg0 \le p` vanishes. -/
 private theorem eq_zero_of_not_nonneg (p : ℤ) (hp : ¬0 ≤ p) (a : A) (ha : a ∈ 𝒜 p) : a = 0 := by
   rwa [hneg p (not_le.mp hp), Submodule.mem_bot] at ha
 
 omit [GradedAlgebra 𝒜] [Fintype I] in
 include ho he₀ hspan in
-/-- **The degree-zero part of a diagonal corner is the line through the idempotent**: if the
-degree-zero piece of `A` is spanned by the orthogonal idempotents `eᵢ`, then
-`eᵢ A eᵢ ∩ 𝒜 0 = k eᵢ`. -/
+/-- *The degree-zero part of a diagonal corner is the line through the idempotent*: if the
+degree-zero piece of {lean}`A` is spanned by the orthogonal idempotents $`e_i`, then
+$`e_i A e_i \cap \mathcal{A} 0 = k e_i`. -/
 theorem cornerSubmodule_inf_zero_eq_span_singleton (i : I) :
     cornerSubmodule k (e i) (e i) ⊓ 𝒜 0 = Submodule.span k {e i} := by
   ext x
@@ -220,9 +225,9 @@ theorem cornerSubmodule_inf_zero_eq_span_singleton (i : I) :
 
 omit [GradedAlgebra 𝒜] [Fintype I] in
 include hneg ho hspan in
-/-- **Off-diagonal corners live in positive degrees**: in a nonnegatively graded algebra whose
-degree-zero piece is spanned by the orthogonal idempotents `eᵢ`, a nonzero homogeneous element
-of `eᵢ A eⱼ` with `i ≠ j` has positive degree. -/
+/-- *Off-diagonal corners live in positive degrees*: in a nonnegatively graded algebra whose
+degree-zero piece is spanned by the orthogonal idempotents $`e_i`, a nonzero homogeneous element
+of $`e_i A e_j` with $`i \ne j` has positive degree. -/
 theorem pos_of_mem_cornerSubmodule_inf {i j : I} (hij : i ≠ j) {p : ℤ} {x : A}
     (hx : x ∈ cornerSubmodule k (e i) (e j) ⊓ 𝒜 p) (hx₀ : x ≠ 0) : 0 < p := by
   rw [Submodule.mem_inf, mem_cornerSubmodule_iff k (ho.idem i) (ho.idem j)] at hx
@@ -240,8 +245,8 @@ theorem pos_of_mem_cornerSubmodule_inf {i j : I} (hij : i ≠ j) {p : ℤ} {x : 
 omit [Fintype I] in
 include ho he₀ hneg hspan in
 open _root_.DirectSum in
-/-- **Each `eᵢ` is a primitive idempotent of `A`** when `A` is nonnegatively graded and its
-degree-zero piece is spanned by the orthogonal idempotents `eᵢ`. -/
+/-- *Each $`e_i` is a primitive idempotent of {lean}`A`* when {lean}`A` is nonnegatively graded and
+its degree-zero piece is spanned by the orthogonal idempotents $`e_i`. -/
 theorem isPrimitiveIdempotent_of_gradeZero_le_span (i : I) (hne : e i ≠ 0) :
     IsPrimitiveIdempotent (e i) := by
   have hei := ho.idem i
@@ -270,8 +275,8 @@ theorem isPrimitiveIdempotent_of_gradeZero_le_span (i : I) (hne : e i ≠ 0) :
 omit [Fintype I] in
 include ho he₀ hneg hspan in
 open _root_.DirectSum in
-/-- **The ungraded modules `A eᵢ` are pairwise nonisomorphic** when `A` is nonnegatively graded
-and its degree-zero piece is spanned by the orthogonal idempotents `eᵢ`. -/
+/-- *The ungraded modules $`A e_i` are pairwise nonisomorphic* when {lean}`A` is nonnegatively
+graded and its degree-zero piece is spanned by the orthogonal idempotents $`e_i`. -/
 theorem isEmpty_linearEquiv_span_singleton_of_gradeZero_le_span {i j : I} (hij : i ≠ j)
     (hi : e i ≠ 0) :
     IsEmpty ((Ideal.span {e i} : Ideal A) ≃ₗ[A] (Ideal.span {e j} : Ideal A)) := by
@@ -363,10 +368,11 @@ theorem isExhaustiveGradedIndecomposableProjectiveFamily_of_completeOrthogonalId
 section Basis
 
 omit [Module.Finite k A] in
-/-- **The graded projective `A f` of a primitive idempotent `f` is indecomposable.** A graded
-endomorphism of `A f` is in particular an `A`-linear endomorphism, and `A f` is an indecomposable
-module (`TauCeti.IsPrimitiveIdempotent.isIndecomposableModule`), so its only idempotent graded
-endomorphisms are `0` and the identity. No hypothesis on the grading is needed. -/
+/-- *The graded projective $`A f` of a primitive idempotent {lean}`f` is indecomposable.* A graded
+endomorphism of $`A f` is in particular an {lean}`A`-linear endomorphism, and $`A f` is an
+indecomposable module ({name}`TauCeti.IsPrimitiveIdempotent.isIndecomposableModule`), so its only
+idempotent graded endomorphisms are $`0` and the identity. No hypothesis on the grading is needed.
+-/
 theorem indecomposable_ofIdeal_span_singleton {f : A} (hf : IsPrimitiveIdempotent f)
     (hfI : (Ideal.span {f} : Ideal A).IsHomogeneous 𝒜) :
     Indecomposable (⟨GradedModuleCat.ofIdeal 𝒜 (Ideal.span {f}) hfI,
@@ -388,13 +394,15 @@ variable (hprim : ∀ i, IsPrimitiveIdempotent (e i))
     IsEmpty ((Ideal.span {e i} : Ideal A) ≃ₗ[A] (Ideal.span {e j} : Ideal A)))
 
 include hprim hnoniso in
-/-- **The graded projectives `A eᵢ` of primitive idempotents form a basis of `K₀^gr(proj A)`**
-over `ℤ[q,q⁻¹]`, for a finite-dimensional graded algebra with a complete family of orthogonal
-primitive idempotents `eᵢ` whose left ideals `A eᵢ` are homogeneous (so the `eᵢ` have degree
-zero) and, as ungraded modules, pairwise nonisomorphic. Its basis vector at `i` is the class
-`[A eᵢ]`. The degree-zero corners `eᵢ A eᵢ ∩ 𝒜 0` need not be the lines `k eᵢ`, so the field need
-not split the simple modules. This is the graded counterpart of
-`TauCeti.idempotentProjectiveBasis`. -/
+/-- *The graded projectives $`A e_i` of primitive idempotents form a basis of
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A)`* over $`\mathbb{Z}[q,q^{-1}]`, for a finite-dimensional
+graded algebra with a complete family of orthogonal primitive idempotents $`e_i` whose left ideals
+$`A e_i` are homogeneous (so the $`e_i` have degree zero) and, as ungraded modules, pairwise
+nonisomorphic. Its basis vector at $`i` is the class $`[A e_i]`. The degree-zero corners
+$`e_i A e_i \cap \mathcal{A} 0` need not be the lines $`k e_i`, so the field need not split the
+simple modules. This is the graded counterpart of
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.ProjectiveBasis")}`TauCeti.idempotentProjectiveBasis`.
+-/
 def gradedIdempotentProjectiveBasisOfPrimitive :
     Module.Basis I (LaurentPolynomial ℤ)
       (LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) :=
@@ -407,8 +415,8 @@ def gradedIdempotentProjectiveBasisOfPrimitive :
     (isExhaustiveGradedIndecomposableProjectiveFamily_of_completeOrthogonalIdempotents he hI
       fun i => indecomposable_ofIdeal_span_singleton (hprim i) (hI i))
 
-/-- The basis vector of `TauCeti.gradedIdempotentProjectiveBasisOfPrimitive` at `i` is the class
-`[A eᵢ]`. -/
+/-- The basis vector of {name}`TauCeti.gradedIdempotentProjectiveBasisOfPrimitive` at {lean}`i` is
+the class $`[A e_i]`. -/
 @[simp]
 theorem gradedIdempotentProjectiveBasisOfPrimitive_apply (i : I) :
     gradedIdempotentProjectiveBasisOfPrimitive he hI hprim hnoniso i =
@@ -421,13 +429,15 @@ variable (hneg : ∀ p < 0, 𝒜 p = ⊥) (hspan : 𝒜 0 ≤ Submodule.span k (
   (hne : ∀ i, e i ≠ 0)
 
 include hneg hspan hne in
-/-- **The graded projectives `A eᵢ` form a basis of `K₀^gr(proj A)`** over `ℤ[q,q⁻¹]`, for a
-nonnegatively graded finite-dimensional algebra whose degree-zero piece is spanned by a complete
-family of orthogonal nonzero idempotents `eᵢ`. Its basis vector at `i` is the class `[A eᵢ]`. This
-is the projective counterpart of the head basis `TauCeti.gradedIdempotentHeadBasis`, and the case of
-`TauCeti.gradedIdempotentProjectiveBasisOfPrimitive` where each `eᵢ` is primitive by
-`TauCeti.isPrimitiveIdempotent_of_gradeZero_le_span` and the `A eᵢ` are pairwise nonisomorphic by
-`TauCeti.isEmpty_linearEquiv_span_singleton_of_gradeZero_le_span`. -/
+/-- *The graded projectives $`A e_i` form a basis of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)`*
+over $`\mathbb{Z}[q,q^{-1}]`, for a nonnegatively graded finite-dimensional algebra whose
+degree-zero piece is spanned by a complete family of orthogonal nonzero idempotents $`e_i`. Its
+basis vector at $`i` is the class $`[A e_i]`. This is the projective counterpart of the head basis
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Head")}`TauCeti.gradedIdempotentHeadBasis`,
+and the case of {name}`TauCeti.gradedIdempotentProjectiveBasisOfPrimitive` where each $`e_i` is
+primitive by {name}`TauCeti.isPrimitiveIdempotent_of_gradeZero_le_span` and the $`A e_i` are
+pairwise nonisomorphic by {name}`TauCeti.isEmpty_linearEquiv_span_singleton_of_gradeZero_le_span`.
+-/
 def gradedIdempotentProjectiveBasis :
     Module.Basis I (LaurentPolynomial ℤ)
       (LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) :=
@@ -439,7 +449,8 @@ def gradedIdempotentProjectiveBasis :
       (he.mem_zero_of_isHomogeneous_span 𝒜 hI)
       he.toOrthogonalIdempotents hneg hspan hij (hne i))
 
-/-- The basis vector of `TauCeti.gradedIdempotentProjectiveBasis` at `i` is the class `[A eᵢ]`. -/
+/-- The basis vector of {name}`TauCeti.gradedIdempotentProjectiveBasis` at {lean}`i` is the class
+$`[A e_i]`. -/
 @[simp]
 theorem gradedIdempotentProjectiveBasis_apply (i : I) :
     gradedIdempotentProjectiveBasis he hI hneg hspan hne i =

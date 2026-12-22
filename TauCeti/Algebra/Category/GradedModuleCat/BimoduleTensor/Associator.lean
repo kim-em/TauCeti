@@ -9,11 +9,13 @@ public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Associator
 public import Mathlib.CategoryTheory.Functor.Trifunctor
 
+set_option doc.verso true
+
 /-!
 # Associativity of graded bimodule tensor composition
 
 For graded algebras A, B, C, and D, tensor composition identifies
-`(M tensor_B N) tensor_C P` with `M tensor_B (N tensor_C P)` as graded
+$`(M \otimes_B N) \otimes_C P` with $`M \otimes_B (N \otimes_C P)` as graded
 (A,D)-bimodules. The construction transports the balanced carrier associator
 through the public underlying equivalences. Transport is equivariant for the
 middle actions, and the output map respects both outer actions and the sum

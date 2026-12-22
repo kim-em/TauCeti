@@ -8,47 +8,59 @@ module
 public import TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal
 public import TauCeti.Algebra.HopfAlgebra.Module.Dual
 import TauCeti.CategoryTheory.Monoidal.Rigid.DualFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right duals of finite-dimensional Hopf algebra modules
 
-Let `H` be a Hopf algebra over a field `k`. This file equips the monoidal category
-`FiniteHopfModuleCat k H` of finite-dimensional `H`-modules with right duals. The right dual of
-`M` is its contragredient `dual M`, the linear dual on which `H` acts by
-`(a φ)(m) = φ(S(a) m)`. Evaluation `φ ⊗ m ↦ φ m` and coevaluation `1 ↦ ∑ i, b i ⊗ b^i` are the
-ordinary finite-dimensional linear maps `BialgebraModule.dualEval` and
-`BialgebraModule.dualCoeval`, which are `H`-linear by the two antipode identities. The zigzag
-identities are their module-level zigzag identities, transported along the identification of
-the monoidal structure with `BialgebraModule.assoc`, `lid` and `rid`.
+Let $`H` be a Hopf algebra over a field $`k`. This file equips the monoidal category
+{name (full := TauCeti.FiniteHopfModuleCat)}`FiniteHopfModuleCat` $`k` $`H` of finite-dimensional
+$`H`-modules with right duals. The right dual of $`M` is its contragredient
+{forward}`TauCeti.FiniteHopfModuleCat.dual` $`M`, the linear dual on which $`H` acts by
+$`(a \varphi)(m) = \varphi(S(a) m)`. Evaluation $`\varphi \otimes m \mapsto \varphi m` and
+coevaluation $`1 \mapsto \sum_i b_i \otimes b^i` are the ordinary finite-dimensional linear maps
+{name (full := TauCeti.BialgebraModule.dualEval)}`BialgebraModule.dualEval` and
+{name (full := TauCeti.BialgebraModule.dualCoeval)}`BialgebraModule.dualCoeval`, which are
+$`H`-linear by the two antipode identities. The zigzag identities are their module-level zigzag
+identities, transported along the identification of the monoidal structure with
+{name (full := TauCeti.BialgebraModule.assoc)}`BialgebraModule.assoc`,
+{name (full := TauCeti.BialgebraModule.lid)}`lid` and
+{name (full := TauCeti.BialgebraModule.rid)}`rid`.
 
-No commutativity or finite-dimensionality hypothesis is imposed on `H`, and the antipode need not
+No commutativity or finite-dimensionality hypothesis is imposed on $`H`, and the antipode need not
 be bijective. Left duals, which use the inverse of the antipode, are not constructed here.
 
 ## Main declarations
 
-* `TauCeti.FiniteHopfModuleCat.dual`: the contragredient of a finite-dimensional module.
-* `TauCeti.FiniteHopfModuleCat.dualEvaluation`: evaluation `dual M ⊗ M ⟶ 𝟙_`.
-* `TauCeti.FiniteHopfModuleCat.dualCoevaluation`: coevaluation `𝟙_ ⟶ M ⊗ dual M`.
-* `TauCeti.FiniteHopfModuleCat.coevaluation_eq_dualCoevaluation`: identifies the chosen
-  right-dual coevaluation with `dualCoevaluation`.
-* `TauCeti.FiniteHopfModuleCat.instRightRigidCategory`: finite-dimensional modules over a Hopf
-  algebra form a right rigid monoidal category.
-* `TauCeti.FiniteHopfModuleCat.evaluation_tmul`,
-  `TauCeti.FiniteHopfModuleCat.dualEquiv_rightAdjointMate_apply` and
-  `TauCeti.FiniteHopfModuleCat.tensor_evaluation_tmul`: on elements, evaluation applies a
-  functional, the right adjoint mate of a morphism is its transpose, and the tensor product
-  pairing of `(X₁, X₁ᘁ)` and `(X₂, X₂ᘁ)` multiplies the two evaluations. These reduce identities
-  between morphisms out of tensor products with duals to computations with linear functionals.
-* `TauCeti.FiniteHopfModuleCat.dualEquiv_rightDualTensorIso_inv_tmul`: the canonical
-  comparison `Yᘁ ⊗ Xᘁ ⟶ (X ⊗ Y)ᘁ` sends `β ⊗ α` to the functional
-  `x ⊗ y ↦ α(x) β(y)`. This identifies the rigid tensor comparison with the usual
-  tensor pairing on functionals, without unfolding its construction by adjoint mates.
+* {forward}`TauCeti.FiniteHopfModuleCat.dual`: the contragredient of a finite-dimensional module.
+* {forward}`TauCeti.FiniteHopfModuleCat.dualEvaluation`: evaluation
+  $`\operatorname{dual}(M) \otimes M \to \mathbb{1}`.
+* {forward}`TauCeti.FiniteHopfModuleCat.dualCoevaluation`: coevaluation
+  $`\mathbb{1} \to M \otimes \operatorname{dual}(M)`.
+* {forward}`TauCeti.FiniteHopfModuleCat.coevaluation_eq_dualCoevaluation`: identifies the chosen
+  right-dual coevaluation with
+  {forward (full := TauCeti.FiniteHopfModuleCat.dualCoevaluation)}`dualCoevaluation`.
+* {forward}`TauCeti.FiniteHopfModuleCat.instRightRigidCategory`: finite-dimensional modules over a
+  Hopf algebra form a right rigid monoidal category.
+* {forward}`TauCeti.FiniteHopfModuleCat.evaluation_tmul`,
+  {forward}`TauCeti.FiniteHopfModuleCat.dualEquiv_rightAdjointMate_apply` and
+  {forward}`TauCeti.FiniteHopfModuleCat.tensor_evaluation_tmul`: on elements, evaluation applies a
+  functional, the right adjoint mate of a morphism is its transpose, and the tensor product pairing
+  of $`(X_1, X_1^\vee)` and $`(X_2, X_2^\vee)` multiplies the two evaluations. These reduce
+  identities between morphisms out of tensor products with duals to computations with linear
+  functionals.
+* {forward}`TauCeti.FiniteHopfModuleCat.dualEquiv_rightDualTensorIso_inv_tmul`: the canonical
+  comparison $`Y^\vee \otimes X^\vee \to (X \otimes Y)^\vee` sends $`\beta \otimes \alpha` to the
+  functional $`x \otimes y \mapsto \alpha(x) \beta(y)`. This identifies the rigid tensor comparison
+  with the usual tensor pairing on functionals, without unfolding its construction by adjoint mates.
 
 ## References
 
-See C. Kassel, *Quantum Groups*, Chapter XIV, and Etingof--Gelaki--Nikshych--Ostrik,
-*Tensor Categories*, Section 2.10, for duals of modules over a Hopf algebra. The construction
-parallels Mathlib's right duals in `FGModuleCat` and Tau Ceti's right duals of
+See C. Kassel, _Quantum Groups_, Chapter XIV, and Etingof--Gelaki--Nikshych--Ostrik,
+_Tensor Categories_, Section 2.10, for duals of modules over a Hopf algebra. The construction
+parallels Mathlib's right duals in {name}`FGModuleCat` and Tau Ceti's right duals of
 finite-dimensional comodules.
 -/
 
@@ -64,7 +76,7 @@ universe u v
 
 variable {k : Type u} [Field k] {H : Type v} [Ring H] [HopfAlgebra k H]
 
-/-- The contragredient of a finite-dimensional module: its linear dual, on which `H` acts
+/-- The contragredient of a finite-dimensional module: its linear dual, on which {lean}`H` acts
 through the antipode. -/
 -- Expose the body so that the carrier is definitionally the contragredient carrier, while the
 -- semireducible definition keeps instance search on the category's own module instances.
@@ -77,7 +89,7 @@ def dualEvaluation (M : FiniteHopfModuleCat k H) :
     dual M ⊗ M ⟶ 𝟙_ (FiniteHopfModuleCat k H) :=
   ofHom (dualEval k H M)
 
-/-- The underlying map of evaluation is the module-level evaluation `dualEval`. -/
+/-- The underlying map of evaluation is the module-level evaluation {name}`dualEval`. -/
 @[simp]
 theorem dualEvaluation_hom_hom (M : FiniteHopfModuleCat k H) :
     (dualEvaluation M).hom.hom = dualEval k H M := (rfl)
@@ -93,7 +105,7 @@ def dualCoevaluation (M : FiniteHopfModuleCat k H) :
     𝟙_ (FiniteHopfModuleCat k H) ⟶ M ⊗ dual M :=
   ofHom (dualCoeval k H M)
 
-/-- The underlying map of coevaluation is the module-level coevaluation `dualCoeval`. -/
+/-- The underlying map of coevaluation is the module-level coevaluation {name}`dualCoeval`. -/
 @[simp]
 theorem dualCoevaluation_hom_hom (M : FiniteHopfModuleCat k H) :
     (dualCoevaluation M).hom.hom = dualCoeval k H M := (rfl)
@@ -168,8 +180,8 @@ private theorem dualEval_tensorMap_assoc_tmul [HopfAlgebra k H] {V W : Type*} [A
       (trivialEquiv k H).symm (dualEquiv k H V α v * dualEquiv k H W β w) := by
   simp [← LinearEquiv.map_smul]
 
-/-- The evaluation of the tensor product pairing of `(X₁, X₁ᘁ)` and `(X₂, X₂ᘁ)` sends
-`(β ⊗ α) ⊗ (x₁ ⊗ x₂)` to `α(x₁) β(x₂)`. -/
+/-- The evaluation of the tensor product pairing of {lean}`(X₁, X₁ᘁ)` and {lean}`(X₂, X₂ᘁ)` sends
+$`(\beta \otimes \alpha) \otimes (x_1 \otimes x_2)` to $`\alpha(x_1) \beta(x_2)`. -/
 @[simp]
 theorem tensor_evaluation_tmul (X₁ X₂ : FiniteHopfModuleCat k H)
     (β : (X₂ᘁ : FiniteHopfModuleCat k H)) (α : (X₁ᘁ : FiniteHopfModuleCat k H))

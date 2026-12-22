@@ -10,61 +10,72 @@ public import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Comp
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
 public import TauCeti.Algebra.Ring.Hom
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars of linearized Frobenius modules
 
-Let `f : S →+* S'` be a morphism of commutative rings intertwining Frobenius endomorphisms
-`σ` of `S` and `σ'` of `S'`, that is `f ∘ σ = σ' ∘ f`. A linearized Frobenius module `M` over
-`(S, σ)` then extends to a linearized Frobenius module over `(S', σ')` with underlying module
-`S' ⊗_{S,f} M` and Frobenius `s ⊗ m ↦ σ' s ⊗ F m`. Its linearization is
+Let $`f`, a ring homomorphism from $`S` to $`S'`, be a morphism of commutative rings intertwining
+Frobenius endomorphisms $`\sigma` of $`S` and $`\sigma'` of $`S'`, that is
+$`f \circ \sigma = \sigma' \circ f`. A linearized Frobenius module $`M` over $`(S, \sigma)` then
+extends to a linearized Frobenius module over $`(S', \sigma')` with underlying module
+$`S' \otimes_{S,f} M` and Frobenius $`s \otimes m \mapsto \sigma' s \otimes F m`. Its linearization
+is
 
-`S' ⊗_{S',σ'} (S' ⊗_{S,f} M) ≅ S' ⊗_{S,σ' ∘ f} M = S' ⊗_{S,f ∘ σ} M ≅ S' ⊗_{S,f} (S ⊗_{S,σ} M)
-  ≅ S' ⊗_{S,f} M`,
+$`S' \otimes_{S',\sigma'} (S' \otimes_{S,f} M) \cong S' \otimes_{S,\sigma' \circ f} M = S' \otimes_{S,f \circ \sigma} M \cong S' \otimes_{S,f} (S \otimes_{S,\sigma} M) \cong S' \otimes_{S,f} M`,
 
-the last isomorphism being the extension of scalars of the linearization of `M`. So base change
-needs no inverse of `σ` or `σ'`, and no hypothesis on `f`. The usual case is a morphism of
-`𝔽_p`-algebras with their `p`-power Frobenii, such as a cover `R → R'` along which a Frobenius
-module is trivialized or descended, or the map of truncated Witt vectors induced by such a
-morphism of perfect rings.
+the last isomorphism being the extension of scalars of the linearization of $`M`. So base change
+needs no inverse of $`\sigma` or $`\sigma'`, and no hypothesis on $`f`. The usual case is a morphism
+of $`\mathbb{F}_p`-algebras with their $`p`-power Frobenii, such as a cover $`R \to R'` along which
+a Frobenius module is trivialized or descended, or the map of truncated Witt vectors induced by such
+a morphism of perfect rings.
 
-Base change is a functor lifting extension of scalars `ModuleCat.extendScalars f` along the
-forgetful functors. It is pseudofunctorial in `f`, through the identity and composition
+Base change is a functor lifting extension of scalars {name}`ModuleCat.extendScalars` of $`f` along
+the forgetful functors. It is pseudofunctorial in $`f`, through the identity and composition
 isomorphisms of extension of scalars, and strong monoidal with the comparison isomorphisms of
-extension of scalars: the Frobenius of a tensor product and of the unit are again `F ⊗ F` and
-`σ'`. Being strong monoidal, it carries the dual of a finite projective linearized Frobenius
+extension of scalars: the Frobenius of a tensor product and of the unit are again $`F \otimes F` and
+$`\sigma'`. Being strong monoidal, it carries the dual of a finite projective linearized Frobenius
 module, with its evaluation, to the dual of the base change.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusModuleCat.extendScalars f h`: base change along `f` with `h : f ∘ σ = σ' ∘ f`,
-  a functor `FrobeniusModuleCat σ ⥤ FrobeniusModuleCat σ'`, with a `Functor.Braided` instance.
-* `TauCeti.FrobeniusModuleCat.extendScalarsCompForgetIso`: base change lifts extension of scalars.
-* `TauCeti.FrobeniusModuleCat.extendScalarsId` and `TauCeti.FrobeniusModuleCat.extendScalarsComp`:
-  base change along the identity and along a composite.
-* `TauCeti.FrobeniusModuleCat.extendScalarsεIso` and `TauCeti.FrobeniusModuleCat.extendScalarsμIso`:
-  the unit and tensor comparisons of base change.
-* `TauCeti.FrobeniusModuleCat.extendScalarsEquivalence`: base change along an intertwining ring
-  isomorphism is an equivalence of categories.
+* {forward}`TauCeti.FrobeniusModuleCat.extendScalars` applied to $`f` and $`h`: base change along
+  $`f` with $`h : f \circ \sigma = \sigma' \circ f`, a functor from
+  {name}`TauCeti.FrobeniusModuleCat` over $`\sigma` to {name}`TauCeti.FrobeniusModuleCat` over
+  $`\sigma'`, with a {name (full := CategoryTheory.Functor.Braided)}`Functor.Braided` instance.
+* {forward}`TauCeti.FrobeniusModuleCat.extendScalarsCompForgetIso`: base change lifts extension of
+  scalars.
+* {forward}`TauCeti.FrobeniusModuleCat.extendScalarsId` and
+  {forward}`TauCeti.FrobeniusModuleCat.extendScalarsComp`: base change along the identity and along
+  a composite.
+* {forward}`TauCeti.FrobeniusModuleCat.extendScalarsεIso` and
+  {forward}`TauCeti.FrobeniusModuleCat.extendScalarsμIso`: the unit and tensor comparisons of base
+  change.
+* {forward}`TauCeti.FrobeniusModuleCat.extendScalarsEquivalence`: base change along an intertwining
+  ring isomorphism is an equivalence of categories.
 
 ## Main results
 
-* `TauCeti.FrobeniusModuleCat.extendScalars_frobenius_tmul`: the Frobenius of the base change sends
-  `s ⊗ m` to `σ' s ⊗ F m`. In particular `1 ⊗ m` is fixed when `m` is.
-* `TauCeti.FrobeniusModuleCat.map_extendScalars_frobenius`: a module map out of a base change
-  commutes with the Frobenii as soon as it does on the elements `1 ⊗ m`.
-* `TauCeti.FrobeniusModuleCat.extendScalars_μ_hom_f` and
-  `TauCeti.FrobeniusModuleCat.extendScalars_ε_hom_f`: the monoidal comparisons of base change are
-  those of extension of scalars.
-* The base change of a finite projective module is finite projective, so that the base change of
-  its dual is the dual of its base change by the generic comparison
-  `CategoryTheory.Functor.mapRightDualIso` of the monoidal functor `extendScalars f h`, through
-  which the evaluation of the base change is the base change of the evaluation
-  (`CategoryTheory.Functor.mapRightDualIso_hom_whiskerRight_evaluation`).
+* {forward}`TauCeti.FrobeniusModuleCat.extendScalars_frobenius_tmul`: the Frobenius of the base
+  change sends $`s \otimes m` to $`\sigma' s \otimes F m`. In particular $`1 \otimes m` is fixed
+  when $`m` is.
+* {forward}`TauCeti.FrobeniusModuleCat.map_extendScalars_frobenius`: a module map out of a base
+  change commutes with the Frobenii as soon as it does on the elements $`1 \otimes m`.
+* {forward}`TauCeti.FrobeniusModuleCat.extendScalars_μ_hom_f` and
+  {forward}`TauCeti.FrobeniusModuleCat.extendScalars_ε_hom_f`: the monoidal comparisons of base
+  change are those of extension of scalars.
+* The base change of a finite projective module is finite projective, so that the base change of its
+  dual is the dual of its base change by the generic comparison
+  {name}`CategoryTheory.Functor.mapRightDualIso` of the monoidal functor
+  {forward}`TauCeti.FrobeniusModuleCat.extendScalars` applied to $`f` and $`h`, through which the
+  evaluation of the base change is the base change of the evaluation
+  ({name}`CategoryTheory.Functor.mapRightDualIso_hom_whiskerRight_evaluation`).
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Convention 1.5.1.
 -/
 
@@ -79,11 +90,11 @@ namespace TauCeti.FrobeniusModuleCat
 variable {S S' : Type u} [CommRing S] [CommRing S'] {σ : S →+* S} {σ' : S' →+* S'}
   (f : S →+* S') (h : f.comp σ = σ'.comp f)
 
-/-- The base change of a linearized Frobenius module along `f` with `f ∘ σ = σ' ∘ f`: the module
-`S' ⊗_{S,f} M`, with linearization
-`S' ⊗_{S',σ'} (S' ⊗_{S,f} M) ≅ S' ⊗_{S,f ∘ σ} M ≅ S' ⊗_{S,f} (S ⊗_{S,σ} M) ≅ S' ⊗_{S,f} M`.
-Its Frobenius is `s ⊗ m ↦ σ' s ⊗ F m`
-(`TauCeti.FrobeniusModuleCat.extendScalars_frobenius_tmul`). -/
+/-- The base change of a linearized Frobenius module along {lean}`f` with
+$`f \circ \sigma = \sigma' \circ f`: the module $`S' \otimes_{S,f} M`, with linearization
+$`S' \otimes_{S',\sigma'} (S' \otimes_{S,f} M) \cong S' \otimes_{S,f \circ \sigma} M \cong S' \otimes_{S,f} (S \otimes_{S,\sigma} M) \cong S' \otimes_{S,f} M`.
+Its Frobenius is $`s \otimes m \mapsto \sigma' s \otimes F m`
+({forward}`TauCeti.FrobeniusModuleCat.extendScalars_frobenius_tmul`). -/
 @[expose] noncomputable def extendScalarsObj (M : FrobeniusModuleCat σ) :
     FrobeniusModuleCat σ' where
   carrier := (ModuleCat.extendScalars f).obj M.carrier
@@ -92,7 +103,7 @@ Its Frobenius is `s ⊗ m ↦ σ' s ⊗ F m`
       (ModuleCat.extendScalarsComp σ f).app M.carrier ≪≫
         (ModuleCat.extendScalars f).mapIso M.linearization
 
-/-- The Frobenius of the base change sends `1 ⊗ m` to `1 ⊗ F m`. -/
+/-- The Frobenius of the base change sends $`1 \otimes m` to $`1 \otimes F m`. -/
 private theorem extendScalarsObj_frobenius_one_tmul (M : FrobeniusModuleCat σ) (m : M.carrier) :
     (extendScalarsObj f h M).frobenius ((1 : S') ⊗ₜ[S,f] m) = (1 : S') ⊗ₜ[S,f] M.frobenius m := by
   -- The linearization sends `1 ⊗ (1 ⊗ m)` to `1 ⊗ m`, to `1 ⊗ (1 ⊗ m)` and finally to `1 ⊗ F m`.
@@ -107,7 +118,7 @@ private theorem extendScalarsObj_frobenius_one_tmul (M : FrobeniusModuleCat σ) 
   exact (ModuleCat.ExtendScalars.map_tmul f M.linearization.hom 1 _).trans
     (congrArg _ (frobenius_apply M m).symm)
 
-/-- The Frobenius of the base change sends `s ⊗ m` to `σ' s ⊗ F m`. -/
+/-- The Frobenius of the base change sends $`s \otimes m` to $`\sigma' s \otimes F m`. -/
 private theorem extendScalarsObj_frobenius_tmul (M : FrobeniusModuleCat σ) (s : S')
     (m : M.carrier) :
     (extendScalarsObj f h M).frobenius (s ⊗ₜ[S,f] m) = σ' s ⊗ₜ[S,f] M.frobenius m := by
@@ -119,8 +130,9 @@ private theorem extendScalarsObj_frobenius_tmul (M : FrobeniusModuleCat σ) (s :
   refine (congrArg _ (extendScalarsObj_frobenius_one_tmul f h M m)).trans ?_
   exact ModuleCat.ExtendScalars.smul_one_tmul f _ _
 
-/-- **Base change of linearized Frobenius modules** along a ring morphism `f : S →+* S'` with
-`f ∘ σ = σ' ∘ f`: the extension of scalars `S' ⊗_{S,f} M`, with Frobenius `s ⊗ m ↦ σ' s ⊗ F m`. -/
+/-- *Base change of linearized Frobenius modules* along a ring morphism {lean}`f : S →+* S'` with
+$`f \circ \sigma = \sigma' \circ f`: the extension of scalars $`S' \otimes_{S,f} M`, with Frobenius
+$`s \otimes m \mapsto \sigma' s \otimes F m`. -/
 @[expose] noncomputable def extendScalars : FrobeniusModuleCat σ ⥤ FrobeniusModuleCat σ' where
   obj := extendScalarsObj f h
   map {M N} φ := homMk ((ModuleCat.extendScalars f).map φ.hom.f) <| by
@@ -141,7 +153,7 @@ private theorem extendScalarsObj_frobenius_tmul (M : FrobeniusModuleCat σ) (s :
       ((congrArg₂ (· ≫ ·) (homMk_hom_f _ _).symm (homMk_hom_f _ _).symm).trans
         (comp_hom_f _ _).symm)
 
-/-- The underlying module of the base change is the extension of scalars `S' ⊗_{S,f} M`. -/
+/-- The underlying module of the base change is the extension of scalars $`S' \otimes_{S,f} M`. -/
 @[simp]
 theorem extendScalars_obj_carrier (M : FrobeniusModuleCat σ) :
     ((extendScalars f h).obj M).carrier = (ModuleCat.extendScalars f).obj M.carrier := (rfl)
@@ -152,14 +164,14 @@ theorem extendScalars_map_hom_f {M N : FrobeniusModuleCat σ} (φ : M ⟶ N) :
     ((extendScalars f h).map φ).hom.f = (ModuleCat.extendScalars f).map φ.hom.f :=
   homMk_hom_f _ _
 
-/-- The Frobenius of the base change sends `s ⊗ m` to `σ' s ⊗ F m`. -/
+/-- The Frobenius of the base change sends $`s \otimes m` to $`\sigma' s \otimes F m`. -/
 @[simp]
 theorem extendScalars_frobenius_tmul (M : FrobeniusModuleCat σ) (s : S') (m : M.carrier) :
     ((extendScalars f h).obj M).frobenius (s ⊗ₜ[S,f] m) = σ' s ⊗ₜ[S,f] M.frobenius m :=
   extendScalarsObj_frobenius_tmul f h M s m
 
 /-- A module map out of a base change commutes with the Frobenii as soon as it does on the
-elements `1 ⊗ m`, which span the base change. -/
+elements $`1 \otimes m`, which span the base change. -/
 theorem map_extendScalars_frobenius {M : FrobeniusModuleCat σ} {N : FrobeniusModuleCat σ'}
     (e : ((extendScalars f h).obj M).carrier ⟶ N.carrier)
     (he : ∀ m : M.carrier,
@@ -192,13 +204,13 @@ noncomputable def extendScalarsCompForgetIso :
     fun φ ↦ (Category.comp_id _).trans
       ((extendScalars_map_hom_f f h φ).trans (Category.id_comp _).symm)
 
-/-- The components of `extendScalarsCompForgetIso` are identities. -/
+/-- The components of {name}`extendScalarsCompForgetIso` are identities. -/
 @[simp]
 theorem extendScalarsCompForgetIso_hom_app (M : FrobeniusModuleCat σ) :
     (extendScalarsCompForgetIso f h).hom.app M = 𝟙 ((ModuleCat.extendScalars f).obj M.carrier) :=
   (rfl)
 
-/-- The inverse components of `extendScalarsCompForgetIso` are identities. -/
+/-- The inverse components of {name}`extendScalarsCompForgetIso` are identities. -/
 @[simp]
 theorem extendScalarsCompForgetIso_inv_app (M : FrobeniusModuleCat σ) :
     (extendScalarsCompForgetIso f h).inv.app M = 𝟙 ((ModuleCat.extendScalars f).obj M.carrier) :=
@@ -206,7 +218,7 @@ theorem extendScalarsCompForgetIso_inv_app (M : FrobeniusModuleCat σ) :
 
 section Functoriality
 
-/-- Base change along the identity is the identity: `S ⊗_{S} M ≅ M`. -/
+/-- Base change along the identity is the identity: $`S \otimes_{S} M \cong M`. -/
 noncomputable def extendScalarsId (h : (RingHom.id S).comp σ = σ.comp (RingHom.id S)) :
     extendScalars (RingHom.id S) h ≅ 𝟭 (FrobeniusModuleCat σ) :=
   NatIso.ofComponents
@@ -218,14 +230,15 @@ noncomputable def extendScalarsId (h : (RingHom.id S).comp σ = σ.comp (RingHom
       rw [extendScalars_map_hom_f]
       exact (ModuleCat.extendScalarsId S).hom.naturality φ.hom.f
 
-/-- The components of `extendScalarsId` are those of `ModuleCat.extendScalarsId`. -/
+/-- The components of {name}`extendScalarsId` are those of {name}`ModuleCat.extendScalarsId`. -/
 @[simp]
 theorem extendScalarsId_hom_app_hom_f (h : (RingHom.id S).comp σ = σ.comp (RingHom.id S))
     (M : FrobeniusModuleCat σ) :
     ((extendScalarsId h).hom.app M).hom.f = (ModuleCat.extendScalarsId S).hom.app M.carrier :=
   isoMkOfFrobenius_hom_hom_f _ _
 
-/-- The inverse components of `extendScalarsId` are those of `ModuleCat.extendScalarsId`. -/
+/-- The inverse components of {name}`extendScalarsId` are those of
+{name}`ModuleCat.extendScalarsId`. -/
 @[simp]
 theorem extendScalarsId_inv_app_hom_f (h : (RingHom.id S).comp σ = σ.comp (RingHom.id S))
     (M : FrobeniusModuleCat σ) :
@@ -236,7 +249,7 @@ variable {S'' : Type u} [CommRing S''] {σ'' : S'' →+* S''} (g : S' →+* S'')
   (h' : g.comp σ' = σ''.comp g)
 
 /-- Base change along a composite is the composite of the base changes:
-`S'' ⊗_{S} M ≅ S'' ⊗_{S'} (S' ⊗_{S} M)`. -/
+$`S'' \otimes_{S} M \cong S'' \otimes_{S'} (S' \otimes_{S} M)`. -/
 noncomputable def extendScalarsComp (h'' : (g.comp f).comp σ = σ''.comp (g.comp f)) :
     extendScalars (g.comp f) h'' ≅ extendScalars f h ⋙ extendScalars g h' :=
   NatIso.ofComponents
@@ -256,7 +269,7 @@ noncomputable def extendScalarsComp (h'' : (g.comp f).comp σ = σ''.comp (g.com
         extendScalars_map_hom_f]
       exact (ModuleCat.extendScalarsComp f g).hom.naturality φ.hom.f
 
-/-- The components of `extendScalarsComp` are those of `ModuleCat.extendScalarsComp`. -/
+/-- The components of {name}`extendScalarsComp` are those of {name}`ModuleCat.extendScalarsComp`. -/
 @[simp]
 theorem extendScalarsComp_hom_app_hom_f (h'' : (g.comp f).comp σ = σ''.comp (g.comp f))
     (M : FrobeniusModuleCat σ) :
@@ -264,7 +277,8 @@ theorem extendScalarsComp_hom_app_hom_f (h'' : (g.comp f).comp σ = σ''.comp (g
       (ModuleCat.extendScalarsComp f g).hom.app M.carrier :=
   isoMkOfFrobenius_hom_hom_f _ _
 
-/-- The inverse components of `extendScalarsComp` are those of `ModuleCat.extendScalarsComp`. -/
+/-- The inverse components of {name}`extendScalarsComp` are those of
+{name}`ModuleCat.extendScalarsComp`. -/
 @[simp]
 theorem extendScalarsComp_inv_app_hom_f (h'' : (g.comp f).comp σ = σ''.comp (g.comp f))
     (M : FrobeniusModuleCat σ) :
@@ -399,15 +413,16 @@ private theorem extendScalars_ε_frobenius (r : S') :
   refine Eq.trans ?_ (extendScalars_frobenius_tmul f h (𝟙_ (FrobeniusModuleCat σ)) r _).symm
   exact congrArg _ ((map_one σ).symm.trans (tensorUnit_frobenius_apply 1).symm)
 
-/-- The unit comparison of base change: the unit comparison `S' ≅ S' ⊗_{S,f} S` of extension of
-scalars, `r ↦ r ⊗ 1`. -/
+/-- The unit comparison of base change: the unit comparison $`S' \cong S' \otimes_{S,f} S` of
+extension of scalars, $`r \mapsto r \otimes 1`. -/
 noncomputable def extendScalarsεIso :
     𝟙_ (FrobeniusModuleCat σ') ≅ (extendScalars f h).obj (𝟙_ (FrobeniusModuleCat σ)) :=
   isoMkOfFrobenius (Functor.Monoidal.εIso (ModuleCat.extendScalars f))
     (extendScalars_ε_frobenius f h)
 
 /-- The tensor comparison of base change: the tensor comparison
-`(S' ⊗_{S,f} M) ⊗ (S' ⊗_{S,f} N) ≅ S' ⊗_{S,f} (M ⊗ N)` of extension of scalars. -/
+$`(S' \otimes_{S,f} M) \otimes (S' \otimes_{S,f} N) \cong S' \otimes_{S,f} (M \otimes N)` of
+extension of scalars. -/
 noncomputable def extendScalarsμIso :
     (extendScalars f h).obj M ⊗ (extendScalars f h).obj N ≅ (extendScalars f h).obj (M ⊗ N) :=
   isoMkOfFrobenius (Functor.Monoidal.μIso (ModuleCat.extendScalars f) M.carrier N.carrier)
@@ -473,7 +488,7 @@ noncomputable def extendScalarsCoreMonoidal : (extendScalars f h).CoreMonoidal w
 noncomputable instance : (extendScalars f h).Monoidal :=
   (extendScalarsCoreMonoidal f h).toMonoidal
 
-/-- The unit morphism of the monoidal functor `extendScalars f h` is that of extension of
+/-- The unit morphism of the monoidal functor {lean}`extendScalars f h` is that of extension of
 scalars. -/
 @[simp]
 theorem extendScalars_ε_hom_f :
@@ -481,14 +496,15 @@ theorem extendScalars_ε_hom_f :
       Functor.LaxMonoidal.ε (ModuleCat.extendScalars f) :=
   extendScalarsεIso_hom_hom_f f h
 
-/-- The tensorator of the monoidal functor `extendScalars f h` is that of extension of scalars. -/
+/-- The tensorator of the monoidal functor {lean}`extendScalars f h` is that of extension of
+scalars. -/
 @[simp]
 theorem extendScalars_μ_hom_f :
     (Functor.LaxMonoidal.μ (extendScalars f h) M N).hom.f =
       Functor.LaxMonoidal.μ (ModuleCat.extendScalars f) M.carrier N.carrier :=
   extendScalarsμIso_hom_hom_f f h M N
 
-/-- The counit morphism of the monoidal functor `extendScalars f h` is that of extension of
+/-- The counit morphism of the monoidal functor {lean}`extendScalars f h` is that of extension of
 scalars. -/
 @[simp]
 theorem extendScalars_η_hom_f :
@@ -496,7 +512,7 @@ theorem extendScalars_η_hom_f :
       Functor.OplaxMonoidal.η (ModuleCat.extendScalars f) :=
   isoMkOfFrobenius_inv_hom_f _ _
 
-/-- The inverse tensorator of the monoidal functor `extendScalars f h` is that of extension of
+/-- The inverse tensorator of the monoidal functor {lean}`extendScalars f h` is that of extension of
 scalars. -/
 @[simp]
 theorem extendScalars_δ_hom_f :
@@ -541,7 +557,7 @@ theorem extendScalars_map_hom_f_tmul {X Y : FrobeniusModuleCat σ}
   rw [extendScalars_map_hom_f]
   exact ModuleCat.ExtendScalars.map_tmul f φ.hom.f a x
 
-/-- The unit comparison of scalar extension sends `a` to `a ⊗ 1`. -/
+/-- The unit comparison of scalar extension sends {lean}`a` to $`a \otimes 1`. -/
 theorem extendScalarsεIso_hom_hom_f_apply
     (a : (𝟙_ (FrobeniusModuleCat σ')).carrier) :
     (extendScalarsεIso f h).hom.hom.f a = a ⊗ₜ[S, f] (1 : S) := by
@@ -583,14 +599,15 @@ linearized Frobenius modules. -/
         (hf := RingHom.comp_intertwines h' h) (hg := rfl) e.comp_symm) ≪≫
       extendScalarsId (σ := τ) rfl)
 
-/-- The forward functor of `extendScalarsEquivalence` is scalar extension along `e`. -/
+/-- The forward functor of {name}`extendScalarsEquivalence` is scalar extension along {lean}`e`. -/
 @[simp]
 theorem extendScalarsEquivalence_functor (e : R ≃+* S)
     (h : e.toRingHom.comp σ = τ.comp e.toRingHom) :
     (extendScalarsEquivalence e h).functor = extendScalars e.toRingHom h :=
   (rfl)
 
-/-- The inverse functor of `extendScalarsEquivalence` is scalar extension along `e.symm`. -/
+/-- The inverse functor of {name}`extendScalarsEquivalence` is scalar extension along
+{lean}`e.symm`. -/
 @[simp]
 theorem extendScalarsEquivalence_inverse (e : R ≃+* S)
     (h : e.toRingHom.comp σ = τ.comp e.toRingHom) :
@@ -608,12 +625,13 @@ namespace TauCeti.FrobeniusModuleCat
 section ExtendScalarsCarriers
 
 /-! The carrier of a scalar extension of difference modules is the module scalar extension
-`L ⊗[K] X` only after unfolding `extendScalars`. -/
+$`L \otimes_{K} X` only after unfolding {forward}`extendScalars`. -/
 
 variable {K L : Type u} [CommRing K] [CommRing L] [Algebra K L] {σ : K →+* K} {τ : L →+* L}
   (h : (algebraMap K L).comp σ = τ.comp (algebraMap K L))
 
-/-- The comparison between `L ⊗[K] X` and the carrier of the scalar extension of `X`. -/
+/-- The comparison between $`L \otimes_{K} X` and the carrier of the scalar extension of {lean}`X`.
+-/
 noncomputable def extendScalarsCarrierIso (X : FrobeniusModuleCat σ) :
     ModuleCat.of L (L ⊗[K] X.carrier) ≅ ((extendScalars (algebraMap K L) h).obj X).carrier :=
   (ModuleCat.extendScalarsAlgebraMapIso (S := L) X.carrier).symm ≪≫

@@ -8,58 +8,68 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Coordinate
 public import TauCeti.Algebra.Category.GradedModuleCat.SimpleFamily
 public import TauCeti.Algebra.Category.GradedModuleCat.FiniteLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple classes in the graded Grothendieck group of finite graded modules
 
-Let `A` be a finite-dimensional algebra over a field `k`, with homogeneous pieces
-`𝒜 : ℤ → Submodule k A`. A finite graded `A`-module is finite-dimensional over `k`, so it has a
-filtration by graded submodules whose successive quotients are simple objects of the graded
-module category. If every simple finite graded module is an internal shift `Sᵢ{d}` of a member of
-a family `S`, the relation `[M{d}] = qᵈ [M]` turns such a filtration into an expression of `[M]` as
-a `ℤ[q,q⁻¹]`-linear combination of the classes `[Sᵢ]`. Thus these classes span the graded
-Grothendieck group `G₀^gr(mod A)` over the Laurent ring.
+Let $`A` be a finite-dimensional algebra over a field $`k`, with homogeneous pieces
+$`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)`. A finite graded $`A`-module is
+finite-dimensional over $`k`, so it has a filtration by graded submodules whose successive quotients
+are simple objects of the graded module category. If every simple finite graded module is an
+internal shift $`S_i\{d\}` of a member of a family $`S`, the relation $`[M\{d\}] = q^d [M]` turns
+such a filtration into an expression of $`[M]` as a $`\mathbb{Z}[q,q^{-1}]`-linear combination of
+the classes $`[S_i]`. Thus these classes span the graded Grothendieck group
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)` over the Laurent ring.
 
-This is the spanning half of the simple-class basis of `G₀^gr(mod A)`. Linear independence is
-read off from the idempotent coordinates `TauCeti.gradedIdempotentCoordinate`: if degree-zero
-idempotents `eᵢ` satisfy `gdim(eᵢ • Sⱼ) = 0` for `i ≠ j` and `gdim(eᵢ • Sᵢ) ≠ 0`, the classes
-`[Sᵢ]` form a `ℤ[q,q⁻¹]`-basis, and the `eᵢ`-coordinate is `gdim(eᵢ • Sᵢ)` times the `i`th basis
-coordinate. Over a general field, if `Sᵢ` is the simple head of `A eᵢ` (for instance, `eᵢ` a
-primitive idempotent of a finite-dimensional algebra) and is concentrated in degree zero, then
-`gdim(eᵢ • Sᵢ)` is the constant `dim_k End_A(Sᵢ)`, the dimension of a division algebra by Schur.
-When `gdim(eᵢ • Sⱼ) = δᵢⱼ`, as for the vertex idempotents and vertex simples of a basic
-algebra whose simple modules are one-dimensional, the basis coordinates are exactly the
-idempotent coordinates. This basis is the module-side basis of the graded Cartan matrix
-`TauCeti.gradedCartanMatrix`.
+This is the spanning half of the simple-class basis of $`G_0^{\mathrm{gr}}(\operatorname{mod} A)`.
+Linear independence is read off from the idempotent coordinates
+{name}`TauCeti.gradedIdempotentCoordinate`: if degree-zero idempotents $`e_i` satisfy
+$`\operatorname{gdim}(e_i \cdot S_j) = 0` for $`i \ne j` and
+$`\operatorname{gdim}(e_i \cdot S_i) \ne 0`, the classes $`[S_i]` form a
+$`\mathbb{Z}[q,q^{-1}]`-basis, and the $`e_i`-coordinate is $`\operatorname{gdim}(e_i \cdot S_i)`
+times the $`i`th basis coordinate. Over a general field, if $`S_i` is the simple head of $`A e_i`
+(for instance, $`e_i` a primitive idempotent of a finite-dimensional algebra) and is concentrated in
+degree zero, then $`\operatorname{gdim}(e_i \cdot S_i)` is the constant
+$`\dim_k \operatorname{End}_A(S_i)`, the dimension of a division algebra by Schur. When
+$`\operatorname{gdim}(e_i \cdot S_j) = \delta_{ij}`, as for the vertex idempotents and vertex
+simples of a basic algebra whose simple modules are one-dimensional, the basis coordinates are
+exactly the idempotent coordinates. This basis is the module-side basis of the graded Cartan matrix
+{name}`TauCeti.gradedCartanMatrix`.
 
 ## Main definitions
 
-* `TauCeti.IsExhaustiveGradedSimpleFamily`: every simple finite graded module is isomorphic to an
-  internal shift of a member of the family.
-* `TauCeti.gradedSimpleClassBasisOfNeZero`: the `ℤ[q,q⁻¹]`-basis of `G₀^gr(mod A)` given by an
-  exhaustive family with diagonal idempotent coordinates, nonzero on the diagonal.
-* `TauCeti.gradedSimpleClassBasis`: the same basis when the idempotent coordinates are
+* {name}`TauCeti.IsExhaustiveGradedSimpleFamily`: every simple finite graded module is isomorphic to
+  an internal shift of a member of the family.
+* {forward}`TauCeti.gradedSimpleClassBasisOfNeZero`: the $`\mathbb{Z}[q,q^{-1}]`-basis of
+  $`G_0^{\mathrm{gr}}(\operatorname{mod} A)` given by an exhaustive family with diagonal idempotent
+  coordinates, nonzero on the diagonal.
+* {forward}`TauCeti.gradedSimpleClassBasis`: the same basis when the idempotent coordinates are
   Kronecker deltas.
 
 ## Main results
 
-* `TauCeti.span_range_laurentK0_of_eq_top`: the classes of an exhaustive family span
-  `G₀^gr(mod A)` over `ℤ[q,q⁻¹]`.
-* `TauCeti.gradedIdempotentCoordinate_eq_mul_gradedSimpleClassBasisOfNeZero_repr`: the
-  `eᵢ`-coordinate is `gdim(eᵢ • Sᵢ)` times the `i`th coordinate in the simple-class basis.
-* `TauCeti.gradedSimpleClassBasis_repr_apply`: for Kronecker-delta idempotent coordinates, the
-  coordinates in the simple-class basis are the idempotent coordinates.
+* {forward}`TauCeti.span_range_laurentK0_of_eq_top`: the classes of an exhaustive family span
+  $`G_0^{\mathrm{gr}}(\operatorname{mod} A)` over $`\mathbb{Z}[q,q^{-1}]`.
+* {forward}`TauCeti.gradedIdempotentCoordinate_eq_mul_gradedSimpleClassBasisOfNeZero_repr`: the
+  $`e_i`-coordinate is $`\operatorname{gdim}(e_i \cdot S_i)` times the $`i`th coordinate in the
+  simple-class basis.
+* {forward}`TauCeti.gradedSimpleClassBasis_repr_apply`: for Kronecker-delta idempotent coordinates,
+  the coordinates in the simple-class basis are the idempotent coordinates.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded modules
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded modules
   and their degree shifts.
 * Z. Dancso and A. Licata, "Koszul algebras and flow lattices", Section 2.2, for the graded
-  Grothendieck group as a `ℤ[q,q⁻¹]`-module.
+  Grothendieck group as a $`\mathbb{Z}[q,q^{-1}]`-module.
 
 The argument adapts the ungraded simple-class basis of
-`TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis` (`TauCeti.simpleClassBasis`) to graded
-modules and the Laurent-linear Grothendieck group.
+{module -checked}`TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis`
+({name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis")}`TauCeti.simpleClassBasis`)
+to graded modules and the Laurent-linear Grothendieck group.
 -/
 
 public section
@@ -80,7 +90,8 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A] [Module.Fi
   {𝒜 : ℤ → Submodule k A} {I : Type uI} (S : I → (gradedFiniteModules 𝒜).FullSubcategory)
 
 /-- A finite graded module which is neither zero nor simple has a nonzero proper graded submodule
-`Y` with quotient `C`, so `[M] = [Y] + [C]` with both `Y` and `C` of smaller dimension. -/
+$`Y` with quotient {name}`C`, so $`[M] = [Y] + [C]` with both $`Y` and {name}`C` of smaller
+dimension. -/
 private theorem exists_laurentK0_of_eq_add (M : (gradedFiniteModules 𝒜).FullSubcategory)
     [Nontrivial M.obj] (hs : ¬Simple M.obj) :
     ∃ Y C : (gradedFiniteModules 𝒜).FullSubcategory,
@@ -140,10 +151,10 @@ private theorem laurentK0_of_mem_span (hS : IsExhaustiveGradedSimpleFamily S)
   rw [h]
   exact G.add_mem (ih _ (hn ▸ hY) Y rfl) (ih _ (hn ▸ hC) C rfl)
 
-/-- **The classes of an exhaustive family of graded simples span `G₀^gr(mod A)` over
-`ℤ[q,q⁻¹]`.** A finite graded module has a filtration by graded submodules with simple
-subquotients, each of which is a shift `Sᵢ{d}` of a member of the family, with class
-`qᵈ [Sᵢ]`. -/
+/-- *The classes of an exhaustive family of graded simples span
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)` over $`\mathbb{Z}[q,q^{-1}]`.* A finite graded module has
+a filtration by graded submodules with simple subquotients, each of which is a shift $`S_i\{d\}` of
+a member of the family, with class $`q^d [S_i]`. -/
 theorem span_range_laurentK0_of_eq_top (hS : IsExhaustiveGradedSimpleFamily S) :
     Submodule.span (LaurentPolynomial ℤ)
         (Set.range fun i => LaurentK0.of.{uA} (gradedFiniteModulesExactStructure 𝒜) (S i)) =
@@ -173,28 +184,29 @@ section NeZero
 variable (hself : ∀ i, (S i).obj.smulGradedDimension (e i) ≠ 0)
   (hS : IsExhaustiveGradedSimpleFamily S)
 
-/-- **The simple-class basis of `G₀^gr(mod A)`** over `ℤ[q,q⁻¹]`, for idempotent coordinates
-which are diagonal but not necessarily `1` on the diagonal. Its basis vector at `i` is the class
-`[Sᵢ]`. The hypotheses say that the degree-zero idempotents `eᵢ` have graded dimensions
-`gdim(eᵢ • Sⱼ) = 0` for `i ≠ j` and `gdim(eᵢ • Sᵢ) ≠ 0`, and that every simple finite graded
-module is a shift of some `Sᵢ`. If `Sᵢ` is the simple head of `A eᵢ` (for instance, `eᵢ` a
+/-- *The simple-class basis of $`G_0^{\mathrm{gr}}(\operatorname{mod} A)`* over
+$`\mathbb{Z}[q,q^{-1}]`, for idempotent coordinates which are diagonal but not necessarily $`1` on
+the diagonal. Its basis vector at $`i` is the class $`[S_i]`. The hypotheses say that the
+degree-zero idempotents $`e_i` have graded dimensions $`\operatorname{gdim}(e_i \cdot S_j) = 0` for
+$`i \ne j` and $`\operatorname{gdim}(e_i \cdot S_i) \ne 0`, and that every simple finite graded
+module is a shift of some $`S_i`. If $`S_i` is the simple head of $`A e_i` (for instance, $`e_i` a
 primitive idempotent of a finite-dimensional algebra) and is concentrated in degree zero, then
-`gdim(eᵢ • Sᵢ)` is the constant `dim_k End_A(Sᵢ)`, which need not be `1` over a field that does not
-split the simples. -/
+$`\operatorname{gdim}(e_i \cdot S_i)` is the constant $`\dim_k \operatorname{End}_A(S_i)`, which
+need not be $`1` over a field that does not split the simples. -/
 def gradedSimpleClassBasisOfNeZero :
     Module.Basis I (LaurentPolynomial ℤ) (LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜)) :=
   Module.Basis.mk (linearIndependent_laurentK0_of_smulGradedDimension he he₀ S hne hself)
     (span_range_laurentK0_of_eq_top S hS).ge
 
-/-- The basis vector indexed by `i` is the class `[Sᵢ]`. -/
+/-- The basis vector indexed by {lean}`i` is the class $`[S_i]`. -/
 @[simp]
 theorem gradedSimpleClassBasisOfNeZero_apply (i : I) :
     gradedSimpleClassBasisOfNeZero S he he₀ hne hself hS i =
       LaurentK0.of.{uA} (gradedFiniteModulesExactStructure 𝒜) (S i) :=
   Module.Basis.mk_apply _ _ i
 
-/-- The idempotent coordinate of `eᵢ` is the `i`th coordinate in the simple-class basis, scaled by
-the diagonal graded dimension `gdim(eᵢ • Sᵢ)`. -/
+/-- The idempotent coordinate of $`e_i` is the {lean}`i`th coordinate in the simple-class basis,
+scaled by the diagonal graded dimension $`\operatorname{gdim}(e_i \cdot S_i)`. -/
 theorem gradedIdempotentCoordinate_eq_mul_gradedSimpleClassBasisOfNeZero_repr
     (x : LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜)) (i : I) :
     gradedIdempotentCoordinate (he i) (he₀ i) x =
@@ -237,24 +249,25 @@ end NeZero
 variable (hself : ∀ i, (S i).obj.smulGradedDimension (e i) = 1)
   (hS : IsExhaustiveGradedSimpleFamily S)
 
-/-- **The simple-class basis of `G₀^gr(mod A)`** over `ℤ[q,q⁻¹]`. Its basis vector at `i` is the
-class `[Sᵢ]`. The hypotheses say that the degree-zero idempotents `eᵢ` have graded dimensions
-`gdim(eᵢ • Sⱼ) = δᵢⱼ`, and that every simple finite graded module is a shift of some `Sᵢ`. This is
-the case of `TauCeti.gradedSimpleClassBasisOfNeZero` whose coordinates are exactly the idempotent
-coordinates. -/
+/-- *The simple-class basis of $`G_0^{\mathrm{gr}}(\operatorname{mod} A)`* over
+$`\mathbb{Z}[q,q^{-1}]`. Its basis vector at $`i` is the class $`[S_i]`. The hypotheses say that the
+degree-zero idempotents $`e_i` have graded dimensions
+$`\operatorname{gdim}(e_i \cdot S_j) = \delta_{ij}`, and that every simple finite graded module is a
+shift of some $`S_i`. This is the case of {name}`TauCeti.gradedSimpleClassBasisOfNeZero` whose
+coordinates are exactly the idempotent coordinates. -/
 def gradedSimpleClassBasis :
     Module.Basis I (LaurentPolynomial ℤ) (LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜)) :=
   gradedSimpleClassBasisOfNeZero S he he₀ hne (fun i => (hself i).symm ▸ one_ne_zero) hS
 
-/-- The basis vector indexed by `i` is the class `[Sᵢ]`. -/
+/-- The basis vector indexed by {lean}`i` is the class $`[S_i]`. -/
 @[simp]
 theorem gradedSimpleClassBasis_apply (i : I) :
     gradedSimpleClassBasis S he he₀ hne hself hS i =
       LaurentK0.of.{uA} (gradedFiniteModulesExactStructure 𝒜) (S i) :=
   gradedSimpleClassBasisOfNeZero_apply _ _ _ _ _ _ i
 
-/-- The `i`th coordinate in the simple-class basis is the idempotent coordinate of `eᵢ`, the graded
-dimension of `eᵢ • M` on the class of `M`. -/
+/-- The {lean}`i`th coordinate in the simple-class basis is the idempotent coordinate of $`e_i`, the
+graded dimension of $`e_i \cdot M` on the class of $`M`. -/
 @[simp]
 theorem gradedSimpleClassBasis_repr_apply
     (x : LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜)) (i : I) :

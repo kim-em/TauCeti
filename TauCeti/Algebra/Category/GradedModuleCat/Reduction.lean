@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Abelian
 import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.Algebra.Module.GradedModule.Nakayama.Map
 import TauCeti.Algebra.Module.Submodule.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting graded isomorphisms modulo positive-degree scalars
@@ -22,19 +25,20 @@ projective graded module: after choosing homogeneous lifts of the fibre, it suff
 check the comparison on that fibre. In particular it is the isomorphism step in extending
 a projective graded deformation from its homogeneous specialization.
 
-On a bounded-below graded module, `isIso_of_sub_id_mem_positive_smul_top` shows that an
-endomorphism congruent to the identity modulo positive-degree scalars is an isomorphism,
-without any projectivity assumption. This criterion is used in the uniqueness of minimal
-resolutions.
+On a bounded-below graded module,
+{forward (full := TauCeti.GradedModuleCat.isIso_of_sub_id_mem_positive_smul_top)}`isIso_of_sub_id_mem_positive_smul_top`
+shows that an endomorphism congruent to the identity modulo positive-degree scalars is an
+isomorphism, without any projectivity assumption. This criterion is used in the uniqueness of
+minimal resolutions.
 
 The reduction is a map of modules over the base ring. No assumption that the positive-degree
 part is an ideal, or that the scalar grading vanishes in negative degrees, is needed.
 
 ## References
 
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Section 20
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, Section 20
   (Theorem 20.2 and Lemma 20.3), for the projective Nakayama argument.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
 -/
 
 public section

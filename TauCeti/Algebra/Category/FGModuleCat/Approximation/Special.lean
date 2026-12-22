@@ -13,6 +13,8 @@ public import TauCeti.CategoryTheory.ObjectProperty.Approximation.Wakamatsu
 import TauCeti.CategoryTheory.ObjectProperty.Approximation.Salce
 import TauCeti.RingTheory.Artinian.FiniteLength
 
+set_option doc.verso true
+
 /-!
 # Special minimal approximations of finitely generated modules
 
@@ -29,18 +31,19 @@ with cokernel in the resolving subcategory. When the category has enough project
 module is a quotient of an object of the positive left orthogonal with kernel in the coresolving
 subcategory. The first embedding and the second quotient map are approximations.
 
-The statements work in any universe in which `Ext` is available. `HasExt.standard` always
-supplies such a universe. For an Artin algebra, `IsArtinianRing.of_finite` supplies the left
-Artinian ring hypothesis from the base ring. Matlis duality supplies enough injectives in a
-module universe containing both rings. If the ring is `Small` in the module universe, the
-instance `FGModuleCat.enoughProjectives` in `TauCeti.Algebra.Category.FGModuleCat.Projective`
-supplies enough projectives.
+The statements work in any universe in which $`\operatorname{Ext}` is available.
+{name (full := CategoryTheory.HasExt.standard)}`HasExt.standard` always supplies such a universe.
+For an Artin algebra, {name}`IsArtinianRing.of_finite` supplies the left Artinian ring hypothesis
+from the base ring. Matlis duality supplies enough injectives in a module universe containing both
+rings. If the ring is {name}`Small` in the module universe, the instance
+{name (scope := "TauCeti.Algebra.Category.FGModuleCat.Projective")}`FGModuleCat.enoughProjectives`
+in {module -checked}`TauCeti.Algebra.Category.FGModuleCat.Projective` supplies enough projectives.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Sections 1 and 3.
-* Henning Krause, *Homological Theory of Representations* (2021), Lemma 7.1.14 and
+* Henning Krause, _Homological Theory of Representations_ (2021), Lemma 7.1.14 and
   Corollaries 7.1.15–7.1.16.
 -/
 

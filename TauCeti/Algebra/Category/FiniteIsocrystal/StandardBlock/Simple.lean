@@ -10,59 +10,65 @@ public import TauCeti.Algebra.Category.FiniteIsocrystal.StandardBlock
 public import TauCeti.RingTheory.Isocrystal.DecentBasis
 import TauCeti.Algebra.Module.LinearMap.Iterate
 import TauCeti.LinearAlgebra.Pi.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simplicity of the standard blocks `D(s, r)`
+# Simplicity of the standard blocks $`D(s, r)`
 
-Let `L` be a field with an automorphism `σ`, and let `π ∈ L` be nonzero and fixed by `σ`. This
-file decides when the standard block `D(s, r)` of `TauCeti.FiniteIsocrystal.standardBlock` is a
-simple finite isocrystal: if `σ` preserves a discrete valuation of rank one of which `π` is a
-uniformizer, then for `r > 0` the block `D(s, r)` is simple exactly when `s` and `r` are coprime.
+Let $`L` be a field with an automorphism $`\sigma`, and let $`\pi \in L` be nonzero and fixed by
+$`\sigma`. This file decides when the standard block $`D(s, r)` of
+{name}`TauCeti.FiniteIsocrystal.standardBlock` is a simple finite isocrystal: if $`\sigma` preserves
+a discrete valuation of rank one of which $`\pi` is a uniformizer, then for $`r > 0` the block
+$`D(s, r)` is simple exactly when $`s` and $`r` are coprime.
 
-The argument for coprime `(s, r)` goes through sub-isocrystals. On `D(s, r)` the iterate `Φ ^ r`
-is `π ^ s` times the coordinatewise action of `σ ^ r`, so a Frobenius-stable subspace `W` is
-stable under coordinatewise `σ ^ r`. Coordinatewise descent
-(`LinearMap.exists_basis_forall_apply_eq`) gives a basis of `W` whose coordinates are fixed by
-`σ ^ r`, on which `Φ ^ r` acts as `π ^ s`.
-So `W` is isoclinic of slope `s / r`, and the denominator of a Newton slope divides its
-multiplicity (`LinearMap.HasNewtonSlopes.den_dvd_card_filter`): the denominator of `s / r`
-divides `dim W`. For coprime `(s, r)` that denominator is `r = dim D(s, r)`, so `W` is `0` or
+The argument for coprime $`(s, r)` goes through sub-isocrystals. On $`D(s, r)` the iterate $`\Phi^r`
+is $`\pi^s` times the coordinatewise action of $`\sigma^r`, so a Frobenius-stable subspace $`W` is
+stable under coordinatewise $`\sigma^r`. Coordinatewise descent
+({name}`LinearMap.exists_basis_forall_apply_eq`) gives a basis of $`W` whose coordinates are fixed
+by $`\sigma^r`, on which $`\Phi^r` acts as $`\pi^s`. So $`W` is isoclinic of slope $`s / r`, and the
+denominator of a Newton slope divides its multiplicity
+({name}`LinearMap.HasNewtonSlopes.den_dvd_card_filter`): the denominator of $`s / r` divides
+$`\dim W`. For coprime $`(s, r)` that denominator is $`r = \dim D(s, r)`, so $`W` is $`0` or
 everything.
 
-Conversely, if `d = gcd(s, r) > 1`, write `s = d s'` and `r = d r'`. The vector
-`v = ∑_(j < d) π ^ (-(s' j)) Φ ^ (j r') e_0` satisfies `Φ ^ r' v = π ^ s' v`, so it is the image
-of `e_0` under a morphism `D(s', r') → D(s, r)`, whose range is a nonzero Frobenius-stable
-subspace of dimension at most `r' < r`. For instance `D(2, 2)` is not simple. This direction
-needs no valuation.
+Conversely, if $`d = \gcd(s, r) > 1`, write $`s = d s'` and $`r = d r'`. The vector
+$`v = \sum_{j < d} \pi^{-(s' j)} \Phi^{j r'} e_0` satisfies $`\Phi^{r'} v = \pi^{s'} v`, so it is
+the image of $`e_0` under a morphism $`D(s', r') \to D(s, r)`, whose range is a nonzero
+Frobenius-stable subspace of dimension at most $`r' < r`. For instance $`D(2, 2)` is not simple.
+This direction needs no valuation.
 
-In the motivating case `L` is the completion of the maximal unramified extension of a
-nonarchimedean local field with uniformizer `π`, or `k((π))` in equal characteristic, and `σ` is
-the arithmetic Frobenius. The coprime blocks are then the simple objects of the Dieudonné–Manin
-classification, and by Schur's lemma (`CategoryTheory.isIso_of_hom_simple` and the
-`DivisionRing (End X)` instance of `Mathlib.CategoryTheory.Preadditive.Schur`) their
-endomorphism algebras are division algebras. The specialization to `k((X))` with the coefficient
-Frobenius is `TauCeti.FiniteIsocrystal.simple_standardBlock_iff_of_coefficientFrobenius` in
-`TauCeti.Algebra.Category.FiniteIsocrystal.EqualCharacteristic`.
+In the motivating case $`L` is the completion of the maximal unramified extension of a
+nonarchimedean local field with uniformizer $`\pi`, or $`k((\pi))` in equal characteristic, and
+$`\sigma` is the arithmetic Frobenius. The coprime blocks are then the simple objects of the
+Dieudonné–Manin classification, and by Schur's lemma ({name}`CategoryTheory.isIso_of_hom_simple` and
+the {name}`DivisionRing` on $`\operatorname{End}(X)` instance of
+{module}`Mathlib.CategoryTheory.Preadditive.Schur`) their endomorphism algebras are division
+algebras. The specialization to $`k((X))` with the coefficient Frobenius is
+{name (scope := "TauCeti.Algebra.Category.FiniteIsocrystal.EqualCharacteristic")}`TauCeti.FiniteIsocrystal.simple_standardBlock_iff_of_coefficientFrobenius`
+in {module -checked}`TauCeti.Algebra.Category.FiniteIsocrystal.EqualCharacteristic`.
 
 ## Main results
 
-* `TauCeti.FiniteIsocrystal.hasNewtonSlopes_restrict_standardBlock`: a Frobenius-stable subspace
-  of `D(s, r)` has a basis on which `Φ ^ r` acts as `π ^ s`, so it has the constant Newton slopes
-  `s / r`.
-* `TauCeti.FiniteIsocrystal.standardBlock_den_dvd_finrank`: the denominator of `s / r` divides
-  the dimension of every Frobenius-stable subspace of `D(s, r)`.
-* `TauCeti.FiniteIsocrystal.simple_standardBlock`: `D(s, r)` is simple for coprime `(s, r)`.
-* `TauCeti.FiniteIsocrystal.frobenius_iterate_sum_zpow_smul_frobenius_iterate`: from a vector
-  `e` with `Φ ^ (d n) e = π ^ (d m) e`, the sum `∑_(j < d) π ^ (-(m j)) Φ ^ (j n) e` satisfies
-  `Φ ^ n v = π ^ m v`.
-* `TauCeti.FiniteIsocrystal.not_simple_standardBlock`: `D(s, r)` is not simple when `s` and `r`
-  are not coprime.
-* `TauCeti.FiniteIsocrystal.simple_standardBlock_iff`: for `r > 0`, `D(s, r)` is simple iff `s`
-  and `r` are coprime.
+* {forward}`TauCeti.FiniteIsocrystal.hasNewtonSlopes_restrict_standardBlock`: a Frobenius-stable
+  subspace of $`D(s, r)` has a basis on which $`\Phi^r` acts as $`\pi^s`, so it has the constant
+  Newton slopes $`s / r`.
+* {forward}`TauCeti.FiniteIsocrystal.standardBlock_den_dvd_finrank`: the denominator of $`s / r`
+  divides the dimension of every Frobenius-stable subspace of $`D(s, r)`.
+* {forward}`TauCeti.FiniteIsocrystal.simple_standardBlock`: $`D(s, r)` is simple for coprime
+  $`(s, r)`.
+* {forward}`TauCeti.FiniteIsocrystal.frobenius_iterate_sum_zpow_smul_frobenius_iterate`: from a
+  vector $`e` with $`\Phi^{d n} e = \pi^{d m} e`, the sum $`\sum_{j < d} \pi^{-(m j)} \Phi^{j n} e`
+  satisfies $`\Phi^n v = \pi^m v`.
+* {forward}`TauCeti.FiniteIsocrystal.not_simple_standardBlock`: $`D(s, r)` is not simple when $`s`
+  and $`r` are not coprime.
+* {forward}`TauCeti.FiniteIsocrystal.simple_standardBlock_iff`: for $`r > 0`, $`D(s, r)` is simple
+  iff $`s` and $`r` are coprime.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), §8.2.3, before Proposition 8.2.6 and Proposition 8.2.8.
 -/
 
@@ -79,15 +85,15 @@ namespace FiniteIsocrystal
 variable {E : Type*} {L : Type u} [CommRing E] [Field L] [Algebra E L] {σ : L ≃ₐ[E] L}
   {π : L} {hπ : π ≠ 0} {s : ℤ} {r : ℕ}
 
-/-! ### Sub-isocrystals of `D(s, r)` -/
+/-! ### Sub-isocrystals of $`D(s, r)` -/
 
 section Sub
 
 variable {W : Submodule L (standardBlock σ hπ s r)}
 
-/-- **Sub-isocrystals of `D(s, r)` are isoclinic of slope `s / r`.** If `σ` fixes `π`, every
-Frobenius-stable subspace `W` of `D(s, r)` has a basis on which `Φ ^ r` acts as `π ^ s`, so the
-Frobenius of `W` has the constant Newton slopes `s / r`. -/
+/-- *Sub-isocrystals of $`D(s, r)` are isoclinic of slope $`s / r`.* If {lean}`σ` fixes {lean}`π`,
+every Frobenius-stable subspace {lean}`W` of $`D(s, r)` has a basis on which $`\Phi^r` acts as
+$`\pi^s`, so the Frobenius of {lean}`W` has the constant Newton slopes $`s / r`. -/
 theorem hasNewtonSlopes_restrict_standardBlock (hσπ : σ π = π)
     (hW : ∀ x ∈ W, (standardBlock σ hπ s r).frobenius x ∈ W) :
     ((standardBlock σ hπ s r).frobenius.restrict hW).HasNewtonSlopes π
@@ -122,8 +128,8 @@ theorem hasNewtonSlopes_restrict_standardBlock (hσπ : σ π = π)
   funext i
   exact hb k () i
 
-/-- The denominator of `s / r` divides the dimension of every Frobenius-stable subspace of
-`D(s, r)`, if `σ` fixes a uniformizer `π` of a discrete valuation of rank one which it
+/-- The denominator of $`s / r` divides the dimension of every Frobenius-stable subspace of
+$`D(s, r)`, if {lean}`σ` fixes a uniformizer {lean}`π` of a discrete valuation of rank one which it
 preserves. -/
 theorem standardBlock_den_dvd_finrank {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     {v : Valuation L Γ₀} [v.IsRankOneDiscrete] (hv : ∀ x, v (σ x) = v x)
@@ -136,9 +142,9 @@ theorem standardBlock_den_dvd_finrank {Γ₀ : Type*} [LinearOrderedCommGroupWit
 
 end Sub
 
-/-- **The coprime standard blocks are simple.** If `σ` fixes a uniformizer `π` of a discrete
-valuation of rank one which it preserves, and `s` and `r > 0` are coprime, then `D(s, r)` is a
-simple finite isocrystal. -/
+/-- *The coprime standard blocks are simple.* If {lean}`σ` fixes a uniformizer {lean}`π` of a
+discrete valuation of rank one which it preserves, and {lean}`s` and $`r > 0` are coprime, then
+$`D(s, r)` is a simple finite isocrystal. -/
 theorem simple_standardBlock [NeZero r] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     {v : Valuation L Γ₀} [v.IsRankOneDiscrete] (hv : ∀ x, v (σ x) = v x)
     (hπu : v.IsUniformizer π) (hσπ : σ π = π) (hsr : s.natAbs.Coprime r) :
@@ -159,9 +165,9 @@ theorem simple_standardBlock [NeZero r] {Γ₀ : Type*} [LinearOrderedCommGroupW
 
 /-! ### Non-coprime blocks -/
 
-/-- If `σ` fixes `π ≠ 0` and `Φ ^ (d n) e = π ^ (d m) • e`, then the vector
-`v = ∑_(j < d) π ^ (-(m j)) • Φ ^ (j n) e` satisfies `Φ ^ n v = π ^ m • v`. So a vector on which
-`Φ ^ (d n)` acts by `π ^ (d m)` gives a morphism out of `D(m, n)`. -/
+/-- If {lean}`σ` fixes $`\pi \ne 0` and $`\Phi^{d n} e = \pi^{d m} \cdot e`, then the vector
+$`v = \sum_{j < d} \pi^{-(m j)} \cdot \Phi^{j n} e` satisfies $`\Phi^n v = \pi^m \cdot v`. So a
+vector on which $`\Phi^{d n}` acts by $`\pi^{d m}` gives a morphism out of $`D(m, n)`. -/
 theorem frobenius_iterate_sum_zpow_smul_frobenius_iterate (hσπ : σ π = π) (hπ : π ≠ 0)
     {D : FiniteIsocrystal.{u} σ} {n d : ℕ} {m : ℤ} {e : D}
     (he : D.frobenius^[d * n] e = π ^ (d * m) • e) :
@@ -188,8 +194,9 @@ theorem frobenius_iterate_sum_zpow_smul_frobenius_iterate (hσπ : σ π = π) (
     push_cast
     ring
 
-/-- If `0 < n` and `d * n ≤ r`, the coordinate at `e_0` of `∑_(j < d) c_j • Φ ^ (j n) e_0` in
-`D(s, r)` is `c_0`: the vectors `Φ ^ (j n) e_0 = e_(j n)` with `0 < j` vanish there. -/
+/-- If $`0 < n` and $`d \cdot n \le r`, the coordinate at $`e_0` of
+$`\sum_{j < d} c_j \cdot \Phi^{j n} e_0` in $`D(s, r)` is $`c_0`: the vectors
+$`\Phi^{j n} e_0 = e_{j n}` with $`0 < j` vanish there. -/
 private theorem sum_smul_frobenius_iterate_single_zero_apply_zero [NeZero r] {n d : ℕ}
     (hn : 0 < n) (hd : 0 < d) (hdn : d * n ≤ r) (c : ℕ → L) :
     (∑ j ∈ Finset.range d,
@@ -205,10 +212,10 @@ private theorem sum_smul_frobenius_iterate_single_zero_apply_zero [NeZero r] {n 
     exact fun h => hj0 ((Nat.mul_eq_zero.1 h.symm).resolve_right hn.ne')
   · exact fun h => (h (Finset.mem_range.2 hd)).elim
 
-/-- **The non-coprime standard blocks are not simple.** If `σ` fixes `π` and `s` and `r` are not
-coprime, then `D(s, r)` is not simple. For `r > 0`, with `d = gcd(s, r)`, it receives a nonzero
-morphism from `D(s / d, r / d)`, whose range is a proper nonzero sub-isocrystal; the block
-`D(s, 0)` is zero. -/
+/-- *The non-coprime standard blocks are not simple.* If {lean}`σ` fixes {lean}`π` and {lean}`s` and
+{lean}`r` are not coprime, then $`D(s, r)` is not simple. For $`r > 0`, with $`d = \gcd(s, r)`, it
+receives a nonzero morphism from $`D(s / d, r / d)`, whose range is a proper nonzero sub-isocrystal;
+the block $`D(s, 0)` is zero. -/
 theorem not_simple_standardBlock (hσπ : σ π = π) (hsr : ¬s.natAbs.Coprime r) :
     ¬Simple (standardBlock σ hπ s r) := by
   intro hsimple
@@ -254,9 +261,9 @@ theorem not_simple_standardBlock (hσπ : σ π = π) (hsr : ¬s.natAbs.Coprime 
     rw [h, finrank_top, finrank_standardBlock, finrank_standardBlock] at this
     omega
 
-/-- **Simplicity of the standard blocks.** If `σ` fixes a uniformizer `π` of a discrete valuation
-of rank one which it preserves, then for `r > 0` the standard block `D(s, r)` is simple exactly
-when `s` and `r` are coprime. -/
+/-- *Simplicity of the standard blocks.* If {lean}`σ` fixes a uniformizer {lean}`π` of a discrete
+valuation of rank one which it preserves, then for $`r > 0` the standard block $`D(s, r)` is simple
+exactly when {lean}`s` and {lean}`r` are coprime. -/
 theorem simple_standardBlock_iff [NeZero r] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     {v : Valuation L Γ₀} [v.IsRankOneDiscrete] (hv : ∀ x, v (σ x) = v x)
     (hπu : v.IsUniformizer π) (hσπ : σ π = π) :

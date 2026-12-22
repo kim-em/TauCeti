@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.Coproducts.Bilinear
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Graded bimodule tensor composition preserves coproducts
 

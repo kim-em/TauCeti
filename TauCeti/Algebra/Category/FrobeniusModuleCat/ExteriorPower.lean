@@ -10,28 +10,34 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.SemilinearEquiv
 public import TauCeti.Algebra.Category.ModuleCat.ExteriorPower.BaseChange
 
 public import TauCeti.LinearAlgebra.ExteriorPower.PairingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of linearized Frobenius modules
 
-Let `R` be a commutative ring with an endomorphism `σ : R →+* R`. For every `n : ℕ`, the `n`-th
-exterior power `⋀ⁿ M` of a linearized Frobenius module `M` over `(R, σ)` inherits a linearization
-from `TauCeti.extendScalarsExteriorPowerIso σ n M.carrier` composed with `⋀ⁿ M.linearization`.
-Its Frobenius sends `m₁ ∧ ⋯ ∧ mₙ` to `F m₁ ∧ ⋯ ∧ F mₙ`
-(`TauCeti.FrobeniusModuleCat.exteriorPower_frobenius_mk`).
+Let $`R` be a commutative ring with an endomorphism $`\sigma`, a ring homomorphism from $`R` to
+$`R`. For every $`n : \mathbb{N}`, the $`n`-th exterior power $`\bigwedge^n M` of a linearized
+Frobenius module $`M` over $`(R, \sigma)` inherits a linearization from the isomorphism
+{name}`TauCeti.extendScalarsExteriorPowerIso` applied to $`\sigma`, $`n` and the carrier of $`M`
+composed with $`\bigwedge^n` applied to {name}`TauCeti.FrobeniusModuleCat.linearization` of $`M`.
+Its Frobenius sends $`m_1 \land \cdots \land m_n` to $`F m_1 \land \cdots \land F m_n`
+({forward}`TauCeti.FrobeniusModuleCat.exteriorPower_frobenius_mk`).
 
-This yields the functor `TauCeti.FrobeniusModuleCat.exteriorPower σ n`, which lifts
-`ModuleCat.exteriorPower.functor R n`, identifies degree `0` with the tensor unit and degree `1`
-with the identity functor, preserves finite generation and finite projectivity, commutes with
-extension of scalars along any intertwining ring homomorphism, and commutes with duals of finite
-projective linearized Frobenius modules via `exteriorPower.pairingDualEquiv`.
+This yields the functor {forward}`TauCeti.FrobeniusModuleCat.exteriorPower` for $`σ` and $`n`, which
+lifts {name}`ModuleCat.exteriorPower.functor` for $`R` and $`n`, identifies degree $`0` with the
+tensor unit and degree $`1` with the identity functor, preserves finite generation and finite
+projectivity, commutes with extension of scalars along any intertwining ring homomorphism, and
+commutes with duals of finite projective linearized Frobenius modules via
+{name}`exteriorPower.pairingDualEquiv`.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Convention 1.5.1.
-* J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference equations*,
-  Astérisque **355** (2013), §2.1.1.
+* J.-P. Ramis, J. Sauloy and C. Zhang, _Local analytic classification of q-difference equations_,
+  Astérisque *355* (2013), §2.1.1.
 -/
 
 public section
@@ -46,8 +52,8 @@ section Functor
 
 variable {R : Type u} [CommRing R] (σ : R →+* R)
 
-/-- The `n`-th exterior power of a linearized Frobenius module `M`. Exposed so that its carrier
-reduces to `M.carrier.exteriorPower n` in dependent morphism and basis statements. -/
+/-- The {lean}`n`-th exterior power of a linearized Frobenius module {lean}`M`. Exposed so that its
+carrier reduces to {lean}`M.carrier.exteriorPower n` in dependent morphism and basis statements. -/
 @[expose] noncomputable def exteriorPowerObj (M : FrobeniusModuleCat σ) (n : ℕ) :
     FrobeniusModuleCat σ where
   carrier := M.carrier.exteriorPower n
@@ -55,8 +61,9 @@ reduces to `M.carrier.exteriorPower n` in dependent morphism and basis statement
     TauCeti.extendScalarsExteriorPowerIso σ n M.carrier ≪≫
       (ModuleCat.exteriorPower.functor R n).mapIso M.linearization
 
-/-- The `n`-th exterior power functor on linearized Frobenius modules over `(R, σ)`. Exposed so
-that `((exteriorPower σ n).obj M).carrier` reduces to `M.carrier.exteriorPower n`. -/
+/-- The {lean}`n`-th exterior power functor on linearized Frobenius modules over $`(R, \sigma)`.
+Exposed so that the carrier of the image of $`M` under this functor reduces to the $`n`-th exterior
+power of the carrier of $`M`. -/
 @[expose] noncomputable def exteriorPower (n : ℕ) :
     FrobeniusModuleCat σ ⥤ FrobeniusModuleCat σ where
   obj M := exteriorPowerObj σ M n
@@ -85,27 +92,30 @@ that `((exteriorPower σ n).obj M).carrier` reduces to `M.carrier.exteriorPower 
 
 variable {σ}
 
-/-- The underlying module of `(exteriorPower σ n).obj M` is `M.carrier.exteriorPower n`. -/
+/-- The underlying module of {lean}`(exteriorPower σ n).obj M` is {lean}`M.carrier.exteriorPower n`.
+-/
 @[simp]
 theorem exteriorPower_obj_carrier (M : FrobeniusModuleCat σ) (n : ℕ) :
     ((exteriorPower σ n).obj M).carrier = M.carrier.exteriorPower n :=
   (rfl)
 
-/-- On morphisms, `exteriorPower σ n` acts by `ModuleCat.exteriorPower.map`. -/
+/-- On morphisms, {lean}`exteriorPower σ n` acts by {name}`ModuleCat.exteriorPower.map`. -/
 @[simp]
 theorem exteriorPower_map_hom_f {M N : FrobeniusModuleCat σ} (f : M ⟶ N) (n : ℕ) :
     ((exteriorPower σ n).map f).hom.f = ModuleCat.exteriorPower.map f.hom.f n :=
   homMk_hom_f _ _
 
-/-- The linearization of `(exteriorPower σ n).obj M`. -/
+/-- The linearization of {lean}`(exteriorPower σ n).obj M`. -/
 theorem exteriorPower_linearization_hom (M : FrobeniusModuleCat σ) (n : ℕ) :
     ((exteriorPower σ n).obj M).linearization.hom =
       (TauCeti.extendScalarsExteriorPowerIso σ n M.carrier).hom ≫
         ModuleCat.exteriorPower.map M.linearization.hom n :=
   (rfl)
 
-/-- The Frobenius of `exteriorPowerObj σ M n`, typed directly on `⋀[R]^n M.carrier` so that
-rewrites with `map_add`, `map_smulₛₗ`, and `ιMulti` work at implicit transparency. -/
+/-- The Frobenius of {lean}`exteriorPowerObj σ M n`, typed directly on {lean}`⋀[R]^n M.carrier` so
+that rewrites with {name}`map_add`, {name}`map_smulₛₗ`, and
+{name (full := exteriorPower.ιMulti)}`ιMulti` work at implicit transparency.
+-/
 private noncomputable def exteriorPowerFrob (M : FrobeniusModuleCat σ) (n : ℕ) :
     ⋀[R]^n M.carrier →ₛₗ[σ] ⋀[R]^n M.carrier :=
   (exteriorPowerObj σ M n).frobenius
@@ -121,7 +131,8 @@ private theorem exteriorPowerFrob_mk (M : FrobeniusModuleCat σ) (n : ℕ)
   exact (frobenius_apply (exteriorPowerObj σ M n) (ModuleCat.exteriorPower.mk m)).trans
     (h3.trans (congrArg ModuleCat.exteriorPower.mk (funext fun i ↦ (frobenius_apply M (m i)).symm)))
 
-/-- The Frobenius of `⋀ⁿ M` sends `m₁ ∧ ⋯ ∧ mₙ` to `F m₁ ∧ ⋯ ∧ F mₙ`. -/
+/-- The Frobenius of $`\bigwedge^n M` sends $`m_1 \land \cdots \land m_n` to
+$`F m_1 \land \cdots \land F m_n`. -/
 @[simp]
 theorem exteriorPower_frobenius_mk (M : FrobeniusModuleCat σ) (n : ℕ)
     (m : Fin n → M.carrier) :
@@ -129,8 +140,8 @@ theorem exteriorPower_frobenius_mk (M : FrobeniusModuleCat σ) (n : ℕ)
       ModuleCat.exteriorPower.mk (fun i ↦ M.frobenius (m i)) :=
   exteriorPowerFrob_mk M n m
 
-/-- For a ring automorphism `σ`, the inverse Frobenius of `⋀ⁿ M` sends `m₁ ∧ ⋯ ∧ mₙ` to
-`F⁻¹ m₁ ∧ ⋯ ∧ F⁻¹ mₙ`. -/
+/-- For a ring automorphism {lean}`σ`, the inverse Frobenius of $`\bigwedge^n M` sends
+$`m_1 \land \cdots \land m_n` to $`F^{-1} m_1 \land \cdots \land F^{-1} m_n`. -/
 @[simp]
 theorem exteriorPower_frobeniusEquiv_symm_mk {σ : R ≃+* R}
     (M : FrobeniusModuleCat (σ : R →+* R)) (n : ℕ) (m : Fin n → M.carrier) :
@@ -148,7 +159,7 @@ theorem exteriorPower_frobeniusEquiv_symm_mk {σ : R ≃+* R}
   exact (M.frobeniusEquiv.apply_symm_apply (m i)).symm.trans (frobeniusEquiv_apply M _)
 
 variable (σ) in
-/-- Forgetting the linearization commutes with taking the `n`-th exterior power. -/
+/-- Forgetting the linearization commutes with taking the {lean}`n`-th exterior power. -/
 noncomputable def exteriorPowerForgetIso (n : ℕ) :
     exteriorPower σ n ⋙ forget σ ≅ forget σ ⋙ ModuleCat.exteriorPower.functor R n :=
   NatIso.ofComponents (fun M ↦ Iso.refl (M.carrier.exteriorPower n)) (fun f ↦
@@ -259,7 +270,7 @@ instance instModuleProjectiveExteriorPower (M : FrobeniusModuleCat σ)
     Module.Projective R ((exteriorPower σ n).obj M).carrier :=
   inferInstanceAs (Module.Projective R (⋀[R]^n M.carrier))
 
-/-- The `n`-th exterior power functor on finite projective linearized Frobenius modules. -/
+/-- The {lean}`n`-th exterior power functor on finite projective linearized Frobenius modules. -/
 noncomputable def exteriorPowerFiniteProjective (σ : R →+* R) (n : ℕ) :
     (isFiniteProjective σ).FullSubcategory ⥤ (isFiniteProjective σ).FullSubcategory :=
   (isFiniteProjective σ).lift ((isFiniteProjective σ).ι ⋙ exteriorPower σ n)
@@ -281,7 +292,7 @@ section ExtendScalars
 variable {R S : Type u} [CommRing R] [CommRing S] {σ : R →+* R} {σ' : S →+* S}
   (f : R →+* S) (h : f.comp σ = σ'.comp f)
 
-/-- Extension of scalars commutes with the `n`-th exterior power of a linearized Frobenius
+/-- Extension of scalars commutes with the {lean}`n`-th exterior power of a linearized Frobenius
 module. -/
 noncomputable def extendScalarsExteriorPowerIso (n : ℕ) (M : FrobeniusModuleCat σ) :
     (extendScalars f h).obj ((exteriorPower σ n).obj M) ≅
@@ -324,7 +335,7 @@ theorem extendScalarsExteriorPowerIso_inv_hom_f (n : ℕ) (M : FrobeniusModuleCa
       (TauCeti.extendScalarsExteriorPowerIso f n M.carrier).inv :=
   isoMkOfFrobenius_inv_hom_f _ _
 
-/-- Natural isomorphism comparing scalar extension and the `n`-th exterior power on linearized
+/-- Natural isomorphism comparing scalar extension and the {lean}`n`-th exterior power on linearized
 Frobenius modules. -/
 noncomputable def extendScalarsExteriorPowerNatIso (n : ℕ) :
     exteriorPower σ n ⋙ extendScalars f h ≅ extendScalars f h ⋙ exteriorPower σ' n :=
@@ -341,9 +352,9 @@ section Dual
 variable {R : Type u} [CommRing R] {σ : R →+* R}
   (M : FrobeniusModuleCat σ) [Module.Finite R M.carrier] [Module.Projective R M.carrier]
 
-/-- For a finite projective linearized Frobenius module `M`, the `n`-th exterior power of the dual
-is canonically isomorphic to the dual of the `n`-th exterior power via
-`exteriorPower.pairingDualEquiv`. -/
+/-- For a finite projective linearized Frobenius module {lean}`M`, the {lean}`n`-th exterior power
+of the dual is canonically isomorphic to the dual of the {lean}`n`-th exterior power via
+{name}`exteriorPower.pairingDualEquiv`. -/
 noncomputable def exteriorPowerDualIso (n : ℕ) :
     (exteriorPower σ n).obj M.dual ≅ ((exteriorPower σ n).obj M).dual :=
   isoMkOfFrobenius (_root_.exteriorPower.pairingDualEquiv R M.carrier n).toModuleIso fun x ↦ by

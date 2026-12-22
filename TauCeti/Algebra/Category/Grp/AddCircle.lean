@@ -8,25 +8,32 @@ module
 public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.Topology.Instances.AddCircle.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The short exact sequence `0 → ℤ → 𝕜 → AddCircle p → 0`
+# The short exact sequence $`0 \to \mathbb{Z} \to \mathbb{k} \to \operatorname{AddCircle}(p) \to 0`
 
-For an abelian group `𝕜` and `p : 𝕜`, the map `n ↦ n • p` from `ℤ` to `𝕜` followed by the
-quotient map `𝕜 → AddCircle p = 𝕜 ⧸ pℤ` is a short complex of abelian groups,
-`AddCommGrpCat.addCircleShortComplex p`. When `𝕜` is torsion-free and `p ≠ 0` it is short exact
-(`AddCommGrpCat.addCircleShortComplex_shortExact`). For `𝕜 = ℝ` and `p = 1` this is the sequence
-`0 → ℤ → ℝ → ℝ/ℤ → 0` whose constant sheaves on a space give the Bockstein connecting maps
-`Hⁿ(X; ℝ/ℤ) → Hⁿ⁺¹(X; ℤ)`.
+For an abelian group $`\mathbb{k}` and $`p : \mathbb{k}`, the map $`n \mapsto n \cdot p` from
+$`\mathbb{Z}` to $`\mathbb{k}` followed by the quotient map
+$`\mathbb{k} \to \operatorname{AddCircle}(p) = \mathbb{k} / p\mathbb{Z}` is a short complex of
+abelian groups, {forward}`AddCommGrpCat.addCircleShortComplex` applied to $`p`. When $`\mathbb{k}`
+is torsion-free and $`p \ne 0` it is short exact
+({forward}`AddCommGrpCat.addCircleShortComplex_shortExact`). For $`\mathbb{k} = \mathbb{R}` and
+$`p = 1` this is the sequence $`0 \to \mathbb{Z} \to \mathbb{R} \to \mathbb{R}/\mathbb{Z} \to 0`
+whose constant sheaves on a space give the Bockstein connecting maps
+$`H^n(X; \mathbb{R}/\mathbb{Z}) \to H^{n+1}(X; \mathbb{Z})`.
 
 ## Main definitions
 
-* `AddCommGrpCat.addCircleShortComplex p`: the short complex `ℤ → 𝕜 → AddCircle p`.
+* {forward}`AddCommGrpCat.addCircleShortComplex` applied to $`p`: the short complex
+  $`\mathbb{Z} \to \mathbb{k} \to \operatorname{AddCircle}(p)`.
 
 ## Main results
 
-* `AddCommGrpCat.addCircleShortComplex_shortExact`: it is short exact when `𝕜` is torsion-free
-  and `p ≠ 0`.
+* {forward}`AddCommGrpCat.addCircleShortComplex_shortExact`: it is short exact when $`\mathbb{k}` is
+  torsion-free and $`p \ne 0`.
 -/
 
 public noncomputable section
@@ -37,16 +44,16 @@ namespace AddCommGrpCat
 
 variable {𝕜 : Type} [AddCommGroup 𝕜] (p : 𝕜)
 
-/-- The short complex `ℤ → 𝕜 → AddCircle p` of abelian groups: the map `n ↦ n • p` followed by
-the quotient map modulo `pℤ`. -/
+/-- The short complex {lean}`ℤ → 𝕜 → AddCircle p` of abelian groups: the map $`n \mapsto n \cdot p`
+followed by the quotient map modulo $`p\mathbb{Z}`. -/
 @[expose, simps]
 def addCircleShortComplex : ShortComplex AddCommGrpCat.{0} :=
   ShortComplex.mk (ofHom (zmultiplesHom 𝕜 p))
     (ofHom (QuotientAddGroup.mk' (AddSubgroup.zmultiples p)))
     (by ext; simp)
 
-/-- **The sequence `0 → ℤ → 𝕜 → AddCircle p → 0` is short exact** when `𝕜` is torsion-free and
-`p ≠ 0`. -/
+/-- *The sequence $`0 \to \mathbb{Z} \to \mathbb{k} \to \operatorname{AddCircle}(p) \to 0` is short
+exact* when {lean}`𝕜` is torsion-free and $`p \ne 0`. -/
 theorem addCircleShortComplex_shortExact [IsAddTorsionFree 𝕜] {p : 𝕜} (hp : p ≠ 0) :
     (addCircleShortComplex p).ShortExact where
   exact := (ShortComplex.ab_exact_iff _).2 fun x hx ↦

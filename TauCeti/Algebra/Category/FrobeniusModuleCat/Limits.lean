@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.Basic
 public import Mathlib.CategoryTheory.Limits.Creates
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 
+set_option doc.verso true
+
 /-!
 # Limits and colimits of linearized Frobenius modules
 
@@ -20,7 +22,7 @@ computes cokernels on underlying modules, and kernels as well when scalar extens
 
 The construction uses Mathlib's isomorphisms of (co)limit points induced by a natural isomorphism
 of diagrams, as in the construction of (co)limits in the Drinfeld centre in
-`TauCeti.CategoryTheory.Monoidal.Center.Limits`.
+{module -checked}`TauCeti.CategoryTheory.Monoidal.Center.Limits`.
 -/
 
 public section

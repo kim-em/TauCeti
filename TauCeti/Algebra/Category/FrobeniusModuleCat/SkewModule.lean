@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Basic
 public import TauCeti.Algebra.OreExtension.SkewModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius modules as modules over the skew polynomial ring
 
-Let `M` be a linearized Frobenius module over `(S, σ)`, with `σ`-semilinear Frobenius `F`. The
-skew polynomial ring `S{F} = S[F; σ]`, with `F * a = σ a * F`, is the Ore extension
-`TauCeti.OreExtension σ.toIntAlgHom 0`. Letting `F` act by the Frobenius makes `M` a left
-`S{F}`-module.
+Let $`M` be a linearized Frobenius module over $`(S, \sigma)`, with $`\sigma`-semilinear Frobenius
+$`F`. The skew polynomial ring $`S\{F\} = S[F; \sigma]`, with $`F \cdot a = \sigma(a) \cdot F`, is
+the Ore extension {name}`TauCeti.OreExtension` built from {name}`RingHom.toIntAlgHom` of $`σ` and
+$`0`. Letting $`F` act by the Frobenius makes $`M` a left $`S\{F\}`-module.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusModuleCat.skewFrobenius`: the Frobenius, as a semilinear map over the twist
-  of `S{F}`.
-* `TauCeti.FrobeniusModuleCat.toSkewModuleCat`: a linearized Frobenius module as a left module
-  over the skew polynomial ring `S{F}`.
+* {forward}`TauCeti.FrobeniusModuleCat.skewFrobenius`: the Frobenius, as a semilinear map over the
+  twist of $`S\{F\}`.
+* {forward}`TauCeti.FrobeniusModuleCat.toSkewModuleCat`: a linearized Frobenius module as a left
+  module over the skew polynomial ring $`S\{F\}`.
 
 ## Main results
 
-* `TauCeti.FrobeniusModuleCat.X_smul_of` and `TauCeti.FrobeniusModuleCat.X_sub_one_smul_of`: `F`
-  acts on `M.toSkewModuleCat` by the Frobenius, and `F - 1` by `F - 1`.
+* {forward}`TauCeti.FrobeniusModuleCat.X_smul_of` and
+  {forward}`TauCeti.FrobeniusModuleCat.X_sub_one_smul_of`: $`F` acts on
+  {forward}`TauCeti.FrobeniusModuleCat.toSkewModuleCat` of $`M` by the Frobenius, and $`F - 1` by
+  $`F - 1`.
 -/
 
 public section
@@ -41,8 +46,8 @@ open OreExtension
 
 variable {S : Type u} [CommRing S] {σ : S →+* S} (M : FrobeniusModuleCat σ)
 
-/-- The Frobenius of `M`, as a semilinear map over the ring endomorphism underlying
-`σ.toIntAlgHom`, the twist of the skew polynomial ring `S{F}`. -/
+/-- The Frobenius of {lean}`M`, as a semilinear map over the ring endomorphism underlying
+{lean}`σ.toIntAlgHom`, the twist of the skew polynomial ring $`S\{F\}`. -/
 def skewFrobenius : M.carrier →ₛₗ[(σ.toIntAlgHom : S →+* S)] M.carrier :=
   M.frobenius
 
@@ -51,17 +56,17 @@ theorem skewFrobenius_apply (m : M.carrier) : M.skewFrobenius m = M.frobenius m 
   (rfl)
 
 /-- A linearized Frobenius module as a left module over the skew polynomial ring
-`S{F} = S[F; σ]`, in which `F` acts by the Frobenius. -/
+$`S\{F\} = S[F; \sigma]`, in which $`F` acts by the Frobenius. -/
 abbrev toSkewModuleCat : ModuleCat.{u} (OreExtension σ.toIntAlgHom 0) :=
   ModuleCat.of _ (SkewModule M.skewFrobenius)
 
-/-- `F` acts on `M.toSkewModuleCat` by the Frobenius of `M`. -/
+/-- $`F` acts on {lean}`M.toSkewModuleCat` by the Frobenius of {lean}`M`. -/
 theorem X_smul_of (m : M.carrier) :
     (X : OreExtension σ.toIntAlgHom 0) • SkewModule.of M.skewFrobenius m =
       SkewModule.of M.skewFrobenius (M.frobenius m) :=
   SkewModule.X_smul_of _ m
 
-/-- `F - 1` acts on `M.toSkewModuleCat` by `F - 1` on `M`. -/
+/-- $`F - 1` acts on {lean}`M.toSkewModuleCat` by $`F - 1` on {lean}`M`. -/
 theorem X_sub_one_smul_of (m : M.carrier) :
     (X - 1 : OreExtension σ.toIntAlgHom 0) • SkewModule.of M.skewFrobenius m =
       SkewModule.of M.skewFrobenius (M.frobenius m - m) :=

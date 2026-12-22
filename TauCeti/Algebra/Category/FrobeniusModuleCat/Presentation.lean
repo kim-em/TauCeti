@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.SkewLaurent
 import TauCeti.Algebra.SkewMonoidAlgebra.Laurent.Division
 import Mathlib.LinearAlgebra.Isomorphisms
 
+set_option doc.verso true
+
 /-!
 # Cyclic presentations of difference modules
 
@@ -19,9 +21,10 @@ The cyclic module is thus the quotient by that principal left ideal. The coeffic
 zero is nonzero over a nontrivial coefficient ring. Over a valued field the two end
 coefficients therefore contribute the endpoints of the Newton polygon.
 
-The presentation uses `IsCyclicVector.basis` and `FrobeniusModuleCat.skewLaurentEquivalence`.
-For the difference-equation presentation, see Ramis, Sauloy and Zhang,
-*Local analytic classification of q-difference equations*, §2.1.1.
+The presentation uses {name (full := TauCeti.IsCyclicVector.basis)}`IsCyclicVector.basis` and
+{name (full := TauCeti.FrobeniusModuleCat.skewLaurentEquivalence)}`FrobeniusModuleCat.skewLaurentEquivalence`.
+For the difference-equation presentation, see Ramis, Sauloy and Zhang, _Local analytic
+classification of q-difference equations_, §2.1.1.
 -/
 
 open CategoryTheory Module Multiplicative SkewMonoidAlgebra
@@ -41,7 +44,7 @@ local notation "D" => SkewMonoidAlgebra K (Multiplicative ℤ)
 variable {n : ℕ}
 
 /-- The monic relation of a cyclic vector, obtained by subtracting the cyclic basis expansion
-of the next iterate from the monomial of degree `n`. -/
+of the next iterate from the monomial of degree {lean}`n`. -/
 public noncomputable def cyclicOperator
     {M : Diff} {v : M.carrier}
     (h : IsCyclicVector K M.frobenius.toAddMonoidHom n v) : SkewPolynomial K :=
@@ -136,7 +139,7 @@ private theorem coeff_toLaurent_cyclicOperator_eq_zero
     rw [SkewPolynomial.coeff_toLaurent_of_nonneg _ (by omega)]
     exact coeff_cyclicOperator_eq_zero_of_lt h hi'
 
-/-- The monic skew polynomial of degree `n` killing a given cyclic vector is unique. -/
+/-- The monic skew polynomial of degree {lean}`n` killing a given cyclic vector is unique. -/
 public theorem eq_cyclicOperator_of_monic
     {M : Diff} {v : M.carrier} (h : IsCyclicVector K M.frobenius.toAddMonoidHom n v)
     {P : SkewPolynomial K} (hmonic : P.coeff n = 1) (hdeg : ∀ j, n < j → P.coeff j = 0)

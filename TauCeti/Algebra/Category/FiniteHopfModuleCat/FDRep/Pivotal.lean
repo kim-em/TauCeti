@@ -11,50 +11,56 @@ public import TauCeti.Algebra.Category.FiniteHopfModuleCat.Pivotal
 public import TauCeti.Algebra.MonoidAlgebra.Antipode
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Functor.Basic
 public import TauCeti.RepresentationTheory.FDRep.Pivotal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals and the trivial pivot of finite-dimensional modules over a group algebra
 
-For a field `k` and a group `G`, the category `FiniteHopfModuleCat k k[G]` of finite-dimensional
-modules over the group algebra carries the rigid and pivotal structures that every Hopf algebra
-with a suitable group-like element provides. Its right dual of `M` is the contragredient, on which
-`k[G]` acts through the antipode `S(g) = g⁻¹`, and its left dual is the contragredient through
-`S⁻¹`, which here is `S` again since `S² = id`. Because `S² = id` is conjugation by the group-like
-unit `1`, the double dual comparison `m ↦ (φ ↦ φ(m))` is a pivotal structure, the *trivial
-pivot*.
+For a field $`k` and a group $`G`, the category $`\operatorname{FiniteHopfModuleCat}(k, k[G])` of
+finite-dimensional modules over the group algebra carries the rigid and pivotal structures that
+every Hopf algebra with a suitable group-like element provides. Its right dual of $`M` is the
+contragredient, on which $`k[G]` acts through the antipode $`S(g) = g^{-1}`, and its left dual is
+the contragredient through $`S^{-1}`, which here is $`S` again since $`S^2 = id`. Because
+$`S^2 = id` is conjugation by the group-like unit $`1`, the double dual comparison
+$`m \mapsto (\varphi \mapsto \varphi(m))` is a pivotal structure, the *trivial pivot*.
 
-The category `FDRep k G` of finite-dimensional representations is rigid with the algebraic dual
-on both sides, through Mathlib's rigid structures on `Action` over `FGModuleCat k` (the left duals
-of `FGModuleCat k` come from Tau Ceti's `FGModuleCat.leftRigidCategory`). It carries the canonical
-pivotal structure `TauCeti.symmetricPivotalCategory` of a symmetric rigid category, whose pivotal
-isomorphism is the double dual evaluation map. This file shows that the monoidal
-equivalence `equivalenceFDRep k G` matches these structures with the ones above.
+The category {name}`FDRep` over $`k` and $`G` of finite-dimensional representations is rigid with
+the algebraic dual on both sides, through Mathlib's rigid structures on {name}`Action` over
+$`\operatorname{FGModuleCat}(k)` (the left duals of {name}`FGModuleCat` over $`k` come from Tau
+Ceti's {name}`FGModuleCat.leftRigidCategory`). It carries the canonical pivotal structure
+{name}`TauCeti.symmetricPivotalCategory` of a symmetric rigid category, whose pivotal isomorphism is
+the double dual evaluation map. This file shows that the monoidal equivalence
+$`\operatorname{equivalenceFDRep}(k, G)` matches these structures with the ones above.
 
-* The functor `ofFDRep k G` carries right duals to right duals: its comparison
-  `(ofFDRep k G).mapRightDualIso V` between the image of the dual and the dual of the image is the
-  identity on functionals.
+* The functor $`\operatorname{ofFDRep}(k, G)` carries right duals to right duals: its comparison
+  {name}`CategoryTheory.Functor.mapRightDualIso` of $`\operatorname{ofFDRep}(k, G)` at $`V` between
+  the image of the dual and the dual of the image is the identity on functionals.
 * It carries left duals to the inverse-antipode contragredients: the comparison
-  `(ofFDRep k G).mapLeftDualIso V` is also the identity on functionals.
-* It is a pivotal functor from the canonical pivotal structure of `FDRep k G` to the trivial
-  pivot.
+  {name}`CategoryTheory.Functor.mapLeftDualIso` of $`\operatorname{ofFDRep}(k, G)` at $`V` is also
+  the identity on functionals.
+* It is a pivotal functor from the canonical pivotal structure of {name}`FDRep` over $`k` and $`G`
+  to the trivial pivot.
 
-In particular `ofFDRep k G` preserves left and right traces and dimensions
-(`CategoryTheory.Functor.rightTrace_map` and its companions).
+In particular $`\operatorname{ofFDRep}(k, G)` preserves left and right traces and dimensions
+({name}`CategoryTheory.Functor.rightTrace_map` and its companions).
 
 ## Main declarations
 
-* `TauCeti.FiniteHopfModuleCat.monoidAlgebraRigidCategory`: the rigid structure on
-  finite-dimensional `k[G]`-modules.
-* `TauCeti.FiniteHopfModuleCat.monoidAlgebraPivotalCategory`: the trivial pivot, described by
-  `TauCeti.FiniteHopfModuleCat.dualEquiv_monoidAlgebra_pivotalIsoApp_hom_apply`.
-* `FDRep.dualEquiv_ofFDRep_mapRightDualIso_hom_apply` and
-  `FDRep.leftDualEquiv_ofFDRep_mapLeftDualIso_hom_apply`: the comparisons of right and left duals
-  are the identity on functionals.
-* `TauCeti.FiniteHopfModuleCat.isPivotal_ofFDRep`: the functor `ofFDRep k G` is pivotal.
+* {forward}`TauCeti.FiniteHopfModuleCat.monoidAlgebraRigidCategory`: the rigid structure on
+  finite-dimensional $`k[G]`-modules.
+* {forward}`TauCeti.FiniteHopfModuleCat.monoidAlgebraPivotalCategory`: the trivial pivot, described
+  by {forward}`TauCeti.FiniteHopfModuleCat.dualEquiv_monoidAlgebra_pivotalIsoApp_hom_apply`.
+* {forward}`FDRep.dualEquiv_ofFDRep_mapRightDualIso_hom_apply` and
+  {forward}`FDRep.leftDualEquiv_ofFDRep_mapLeftDualIso_hom_apply`: the comparisons of right and left
+  duals are the identity on functionals.
+* {forward}`TauCeti.FiniteHopfModuleCat.isPivotal_ofFDRep`: the functor
+  $`\operatorname{ofFDRep}(k, G)` is pivotal.
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor Categories_, Mathematical Surveys and
   Monographs 205, Sections 2.10 and 4.7, for duals and pivotal structures of modules over a Hopf
   algebra and of representations of a group.
 -/
@@ -81,8 +87,8 @@ abbrev monoidAlgebraRigidCategory : RigidCategory (FiniteHopfModuleCat k k[G]) :
   rigidCategory MonoidAlgebra.antipode_bijective
 
 /-- The trivial pivot on finite-dimensional modules over a group algebra: the pivotal structure
-given by the group-like unit `1`, whose components are the double dual comparisons
-`m ↦ (φ ↦ φ(m))`. -/
+given by the group-like unit $`1`, whose components are the double dual comparisons
+$`m \mapsto (\varphi \mapsto \varphi(m))`. -/
 abbrev monoidAlgebraPivotalCategory :
     letI := monoidAlgebraRigidCategory k G
     PivotalCategory (FiniteHopfModuleCat k k[G]) :=
@@ -90,7 +96,8 @@ abbrev monoidAlgebraPivotalCategory :
 
 variable {k G}
 
-/-- The trivial pivot sends `m` to the functional `φ ↦ φ(m)` on the contragredient. -/
+/-- The trivial pivot sends {lean}`m` to the functional $`\varphi \mapsto \varphi(m)` on the
+contragredient. -/
 theorem dualEquiv_monoidAlgebra_pivotalIsoApp_hom_apply (M : FiniteHopfModuleCat k k[G]) (m : M)
     (φ : (Mᘁ : FiniteHopfModuleCat k k[G])) :
     letI := monoidAlgebraRigidCategory k G
@@ -106,8 +113,9 @@ namespace FDRep
 open TauCeti (FiniteHopfModuleCat)
 open TauCeti.FiniteHopfModuleCat
 
-/-- A pairing `A ⊗ B ⟶ 𝟙_` of representations, carried to `k[G]`-modules by `ofFDRep k G` and its
-tensor and unit comparisons, is the same bilinear map on underlying vector spaces. -/
+/-- A pairing {lean}`A ⊗ B ⟶ 𝟙_ (FDRep k G)` of representations, carried to $`k[G]`-modules by
+{lean}`ofFDRep k G` and its tensor and unit comparisons, is the same bilinear map on underlying
+vector spaces. -/
 private theorem trivialEquiv_μ_comp_map_comp_η_tmul {A B : FDRep k G} (f : A ⊗ B ⟶ 𝟙_ (FDRep k G))
     (a : (ofFDRep k G).obj A) (b : (ofFDRep k G).obj B) :
     trivialEquiv k k[G]
@@ -117,8 +125,8 @@ private theorem trivialEquiv_μ_comp_map_comp_η_tmul {A B : FDRep k G} (f : A �
     LinearEquiv.coe_toLinearMap, ofFDRepUnitEquiv_symm_apply, LinearEquiv.apply_symm_apply]
   rw [ofFDRepLinearEquiv_ofFDRep_map_apply, ofFDRepLinearEquiv_ofFDRepTensorEquiv_tmul]
 
-/-- The comparison `(ofFDRep k G).obj Vᘁ ≅ ((ofFDRep k G).obj V)ᘁ` between the image of the dual
-of a representation and the contragredient of its image is the identity on functionals. -/
+/-- The comparison {lean}`(ofFDRep k G).obj Vᘁ ≅ ((ofFDRep k G).obj V)ᘁ` between the image of the
+dual of a representation and the contragredient of its image is the identity on functionals. -/
 theorem dualEquiv_ofFDRep_mapRightDualIso_hom_apply (V : FDRep k G)
     (φ : (ofFDRep k G).obj Vᘁ) (x : (ofFDRep k G).obj V) :
     dualEquiv k k[G] ((ofFDRep k G).obj V) (((ofFDRep k G).mapRightDualIso V).hom.hom.hom φ) x =
@@ -131,9 +139,10 @@ theorem dualEquiv_ofFDRep_mapRightDualIso_hom_apply (V : FDRep k G)
     LinearMap.comp_apply, whiskerRight_tmul, evaluation_tmul, LinearEquiv.apply_symm_apply] at h
   exact h.trans (contractLeft_apply _ _)
 
-/-- The comparison `(ofFDRep k G).obj (ᘁV) ≅ ᘁ((ofFDRep k G).obj V)` between the image of the left
-dual of a representation and the inverse-antipode contragredient of its image is the identity on
-functionals. -/
+/-- The comparison
+{lean}`letI := monoidAlgebraRigidCategory k G; (ofFDRep k G).obj (ᘁV) ≅ ᘁ((ofFDRep k G).obj V)`
+between the image of the left dual of a representation and the inverse-antipode contragredient of
+its image is the identity on functionals. -/
 theorem leftDualEquiv_ofFDRep_mapLeftDualIso_hom_apply (V : FDRep k G)
     (φ : (ofFDRep k G).obj (ᘁV)) (x : (ofFDRep k G).obj V) :
     letI := monoidAlgebraRigidCategory k G
@@ -156,9 +165,9 @@ namespace TauCeti.FiniteHopfModuleCat
 
 open FDRep (ofFDRepLinearEquiv dualEquiv_ofFDRep_mapRightDualIso_hom_apply)
 
-/-- **The equivalence of `FDRep k G` with finite-dimensional `k[G]`-modules is pivotal.** The
-functor `ofFDRep k G` carries the canonical pivotal structure of the symmetric rigid category
-`FDRep k G`, the double dual evaluation, to the trivial pivot of `k[G]`-modules. -/
+/-- *The equivalence of {lean}`FDRep k G` with finite-dimensional $`k[G]`-modules is pivotal.* The
+functor {lean}`ofFDRep k G` carries the canonical pivotal structure of the symmetric rigid category
+{lean}`FDRep k G`, the double dual evaluation, to the trivial pivot of $`k[G]`-modules. -/
 theorem isPivotal_ofFDRep :
     letI := monoidAlgebraRigidCategory k G
     letI := monoidAlgebraPivotalCategory k G

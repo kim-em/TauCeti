@@ -8,20 +8,22 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.Monoidal
 public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 
+set_option doc.verso true
+
 /-!
 # Coherence of internal shifts with tensor products
 
-The comparison `tensorShiftIso M N a b : M{a} ⊗ N{b} ≅ (M ⊗ N){a+b}`
-is compatible with associators, unitors, the unsigned symmetry and successive shifts.
-Consequently, moving shifts through a tensor expression does not depend on its
-parenthesization, on whether shifts are combined first, or on which factor is moved first.
-The equalities below include the transports along the corresponding integer identities.
+The comparison {forward}`GradedModuleCat.tensorShiftIso` M N a b, an isomorphism
+$`M\{a\} \otimes N\{b\} \cong (M \otimes N)\{a+b\}` is compatible with associators, unitors, the
+unsigned symmetry and successive shifts. Consequently, moving shifts through a tensor expression
+does not depend on its parenthesization, on whether shifts are combined first, or on which factor is
+moved first. The equalities below include the transports along the corresponding integer identities.
 
 These are internal shifts over a graded commutative coefficient ring. No Koszul signs,
 finite generation or concentration of the coefficient ring in degree zero are required.
 The conventions and tensor comparisons are those of
-`TauCeti.Algebra.Category.GradedModuleCat.Monoidal` and
-`TauCeti.Algebra.Category.GradedModuleCat.Shift`.
+{module}`TauCeti.Algebra.Category.GradedModuleCat.Monoidal` and
+{module}`TauCeti.Algebra.Category.GradedModuleCat.Shift`.
 -/
 
 public section

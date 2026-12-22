@@ -8,39 +8,47 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.HomCoordinate
 public import TauCeti.Algebra.Category.GradedModuleCat.LinearResolution.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.MinimalResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective coordinates of linear resolution terms
 
-The object `GradedProjectiveResolution.finiteProjectiveTerm` packages any finitely generated
-resolution term as a finite graded projective. Its class shifts by `qᵈ` under regrading by `d`
-(`of_finiteProjectiveTerm_shiftObj`). For minimal resolutions with bounded-below terms,
-`IsMinimal.finiteProjectiveTermIso` identifies these objects degree by degree.
+The object
+{forward (full := TauCeti.GradedProjectiveResolution.finiteProjectiveTerm)}`GradedProjectiveResolution.finiteProjectiveTerm`
+packages any finitely generated resolution term as a finite graded projective. Its class shifts by
+$`q^d` under regrading by $`d`
+({forward (full := TauCeti.GradedProjectiveResolution.of_finiteProjectiveTerm_shiftObj)}`of_finiteProjectiveTerm_shiftObj`).
+For minimal resolutions with bounded-below terms,
+{forward (full := TauCeti.GradedProjectiveResolution.IsMinimal.finiteProjectiveTermIso)}`IsMinimal.finiteProjectiveTermIso`
+identifies these objects degree by degree.
 
-For a projective basis `[A eᵢ]` and a finite-dimensional degree-zero target `N` with vanishing
-off-diagonal idempotent dimensions `gdim(eⱼ • N) = 0` for `j ≠ i`, a finite term `Pₙ` of a linear
-resolution satisfies
+For a projective basis $`[A e_i]` and a finite-dimensional degree-zero target $`N` with vanishing
+off-diagonal idempotent dimensions $`\operatorname{gdim}(e_j \cdot N) = 0` for $`j \ne i`, a finite
+term $`P_n` of a linear resolution satisfies
 
-`dᵢ · coordinate_i(Pₙ) = dim_k Extⁿ(M, N{n}) qⁿ`, where `dᵢ = dim_k(eᵢ • N)`.
+$`d_i \cdot \operatorname{coordinate}_i(P_n) = \dim_k \operatorname{Ext}^n(M, N\{n\})\, q^n`, where
+$`d_i = \dim_k(e_i \cdot N)`.
 
-The unweighted coordinate formula requires `dᵢ = 1`. When `N` is the simple head of `A eᵢ` and the
-canonical map `A eᵢ → N` is a projective cover, `dᵢ = dim_k End_A(N)`; this interpretation is not
-assumed for the arbitrary finite-dimensional target accepted here. The calculation includes
-homological degree zero and requires neither finite-dimensionality of the algebra, a nonnegative
-algebra grading, nor termination or Euler-admissibility of the resolved module. Together with
-degreewise Euler cancellation it supplies the resolution-term multiplicities in Cartan--Poincaré
-identities for infinite linear resolutions.
+The unweighted coordinate formula requires $`d_i = 1`. When $`N` is the simple head of $`A e_i` and
+the canonical map $`A e_i \to N` is a projective cover, $`d_i = \dim_k \operatorname{End}_A(N)`;
+this interpretation is not assumed for the arbitrary finite-dimensional target accepted here. The
+calculation includes homological degree zero and requires neither finite-dimensionality of the
+algebra, a nonnegative algebra grading, nor termination or Euler-admissibility of the resolved
+module. Together with degreewise Euler cancellation it supplies the resolution-term multiplicities
+in Cartan--Poincaré identities for infinite linear resolutions.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Sections 1.2 and 2.11, for linear resolutions and the Hilbert-matrix identity.
-* P. Webb, *A Course in Finite Group Representation Theory*, Proposition 7.4.1, for the
+* P. Webb, _A Course in Finite Group Representation Theory_, Proposition 7.4.1, for the
   division-endomorphism dimension factor in projective/simple pairings.
 
-The coordinate calculation uses `TauCeti.smulGradedDimension_mul_repr_of_isGeneratedInDegree`
+The coordinate calculation uses {name}`TauCeti.smulGradedDimension_mul_repr_of_isGeneratedInDegree`
 and the linear-resolution Ext equivalence
-`TauCeti.GradedProjectiveResolution.IsLinear.extLinearEquivShiftObj`.
+{name}`TauCeti.GradedProjectiveResolution.IsLinear.extLinearEquivShiftObj`.
 -/
 
 public section
@@ -77,7 +85,7 @@ theorem finiteProjectiveTerm_obj
 
 variable (r : GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 M.grading)
 
-/-- Shifting a resolution to `M{d}` multiplies the class of each resolution term by `qᵈ`. -/
+/-- Shifting a resolution to $`M\{d\}` multiplies the class of each resolution term by $`q^d`. -/
 @[simp]
 theorem of_finiteProjectiveTerm_shiftObj (d : ℤ) (n : ℕ) [Module.Finite A (r.X n)] :
     LaurentK0.of.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)
@@ -104,9 +112,9 @@ variable (hr₁ : r₁.IsMinimal) (hr₂ : r₂.IsMinimal)
 
 include hr₁ hr₂ hb₁ hb₂
 
-/-- Any two minimal graded projective resolutions of `M` with bounded-below terms have isomorphic
-finite-projective terms in any homological degree `n` where both `n`th terms are finitely
-generated. -/
+/-- Any two minimal graded projective resolutions of {lean}`M` with bounded-below terms have
+isomorphic finite-projective terms in any homological degree {lean}`n` where both {lean}`n`th terms
+are finitely generated. -/
 def IsMinimal.finiteProjectiveTermIso :
     r₁.finiteProjectiveTerm n ≅ r₂.finiteProjectiveTerm n :=
   (gradedFiniteProjectiveModules 𝒜).fullyFaithfulι.preimageIso <|
@@ -114,8 +122,9 @@ def IsMinimal.finiteProjectiveTermIso :
       hr₁.termObjIso hr₂ hb₁ hb₂ n ≪≫
       eqToIso (r₂.finiteProjectiveTerm_obj n).symm
 
-/-- The underlying morphism of `(finiteProjectiveTermIso ...).hom` is `(termObjIso ...).hom`
-conjugated by `eqToHom` along `finiteProjectiveTerm_obj`. -/
+/-- The underlying morphism of {lean}`(hr₁.finiteProjectiveTermIso hr₂ hb₁ hb₂ n).hom` is the
+forward map of {name}`IsMinimal.termObjIso` conjugated by {name}`eqToHom` along
+{name}`finiteProjectiveTerm_obj`. -/
 @[simp]
 theorem IsMinimal.finiteProjectiveTermIso_hom_hom :
     (hr₁.finiteProjectiveTermIso hr₂ hb₁ hb₂ n).hom.hom =
@@ -126,8 +135,11 @@ theorem IsMinimal.finiteProjectiveTermIso_hom_hom :
   exact ((gradedFiniteProjectiveModules 𝒜).fullyFaithfulι.map_preimage _).trans
     (by simp only [Iso.trans_hom, eqToIso.hom])
 
-/-- Including `finiteProjectiveTermIso` into `GradedModuleCat 𝒜` recovers `termObjIso`
-conjugated by `eqToIso` along `finiteProjectiveTerm_obj`. -/
+/-- Including
+{name (full := TauCeti.GradedProjectiveResolution.IsMinimal.finiteProjectiveTermIso)}`finiteProjectiveTermIso`
+into {lean}`GradedModuleCat 𝒜` recovers
+{name (full := TauCeti.GradedProjectiveResolution.IsMinimal.termObjIso)}`termObjIso` conjugated by
+{name}`eqToIso` along {name}`finiteProjectiveTerm_obj`. -/
 @[simp]
 theorem IsMinimal.mapIso_finiteProjectiveTermIso :
     (gradedFiniteProjectiveModules 𝒜).ι.mapIso
@@ -139,8 +151,9 @@ theorem IsMinimal.mapIso_finiteProjectiveTermIso :
     rw [Functor.mapIso_hom, ObjectProperty.ι_map, finiteProjectiveTermIso_hom_hom]
     simp only [Iso.trans_hom, eqToIso.hom]
 
-/-- The underlying morphism of `(finiteProjectiveTermIso ...).inv` is `(termObjIso ...).inv`
-conjugated by `eqToHom` along `finiteProjectiveTerm_obj`. -/
+/-- The underlying morphism of {lean}`(hr₁.finiteProjectiveTermIso hr₂ hb₁ hb₂ n).inv` is the
+inverse of {name}`IsMinimal.termObjIso` conjugated by {name}`eqToHom` along
+{name}`finiteProjectiveTerm_obj`. -/
 @[simp]
 theorem IsMinimal.finiteProjectiveTermIso_inv_hom :
     (hr₁.finiteProjectiveTermIso hr₂ hb₁ hb₂ n).inv.hom =
@@ -151,9 +164,9 @@ theorem IsMinimal.finiteProjectiveTermIso_inv_hom :
   exact (congrArg Iso.inv (hr₁.mapIso_finiteProjectiveTermIso hr₂ hb₁ hb₂ n)).trans
     (by simp only [Iso.trans_inv, eqToIso.inv, Category.assoc])
 
-/-- Any two minimal graded projective resolutions of `M` with bounded-below terms have equal term
-classes in `K₀^gr(proj A)` in any homological degree `n` where both `n`th terms are finitely
-generated. -/
+/-- Any two minimal graded projective resolutions of {lean}`M` with bounded-below terms have equal
+term classes in $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` in any homological degree {lean}`n`
+where both {lean}`n`th terms are finitely generated. -/
 theorem IsMinimal.of_finiteProjectiveTerm_eq :
     LaurentK0.of.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)
         (r₁.finiteProjectiveTerm n) =
@@ -167,8 +180,9 @@ section Nonnegative
 
 variable [∀ n, Module.Finite A (r₁.X n)] [∀ n, Module.Finite A (r₂.X n)]
 
-/-- Over a nonnegatively graded algebra, any two minimal graded projective resolutions of `M` with
-finitely generated terms have isomorphic finite-projective terms in every homological degree. -/
+/-- Over a nonnegatively graded algebra, any two minimal graded projective resolutions of {lean}`M`
+with finitely generated terms have isomorphic finite-projective terms in every homological degree.
+-/
 def IsMinimal.finiteProjectiveTermIsoOfNonneg
     (hneg : ∀ p < 0, 𝒜 p = ⊥) (hr₁ : r₁.IsMinimal) (hr₂ : r₂.IsMinimal) (n : ℕ) :
     r₁.finiteProjectiveTerm n ≅ r₂.finiteProjectiveTerm n :=
@@ -176,8 +190,11 @@ def IsMinimal.finiteProjectiveTermIsoOfNonneg
     (fun _ ↦ InternalGrading.exists_piece_eq_bot_of_lt_of_moduleFinite 𝒜 hneg)
     (fun _ ↦ InternalGrading.exists_piece_eq_bot_of_lt_of_moduleFinite 𝒜 hneg) n
 
-/-- `finiteProjectiveTermIsoOfNonneg` specializes `finiteProjectiveTermIso` using the automatic
-lower bounds on finitely generated modules over a nonnegatively graded algebra. -/
+/-- {name}`IsMinimal.finiteProjectiveTermIsoOfNonneg`
+specializes
+{name (full := TauCeti.GradedProjectiveResolution.IsMinimal.finiteProjectiveTermIso)}`finiteProjectiveTermIso`
+using the automatic lower bounds on finitely generated modules over a nonnegatively graded algebra.
+-/
 @[simp]
 theorem IsMinimal.finiteProjectiveTermIsoOfNonneg_eq_finiteProjectiveTermIso
     (hneg : ∀ p < 0, 𝒜 p = ⊥) (hr₁ : r₁.IsMinimal) (hr₂ : r₂.IsMinimal) (n : ℕ) :
@@ -187,8 +204,9 @@ theorem IsMinimal.finiteProjectiveTermIsoOfNonneg_eq_finiteProjectiveTermIso
         (fun _ ↦ InternalGrading.exists_piece_eq_bot_of_lt_of_moduleFinite 𝒜 hneg) n :=
   (rfl)
 
-/-- Over a nonnegatively graded algebra, any two minimal graded projective resolutions of `M` with
-finitely generated terms have equal term classes in `K₀^gr(proj A)` in every homological degree. -/
+/-- Over a nonnegatively graded algebra, any two minimal graded projective resolutions of {lean}`M`
+with finitely generated terms have equal term classes in $`K_0^{\mathrm{gr}}(\operatorname{proj} A)`
+in every homological degree. -/
 theorem IsMinimal.of_finiteProjectiveTerm_eq_of_nonneg
     (hneg : ∀ p < 0, 𝒜 p = ⊥) (hr₁ : r₁.IsMinimal) (hr₂ : r₂.IsMinimal) (n : ℕ) :
     LaurentK0.of.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)
@@ -219,11 +237,12 @@ variable {M : GradedModuleCat.{uA} 𝒜}
   {r : GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 M.grading}
 
 include hbP in
-/-- **Ext dimensions compute the projective coordinates of every linear resolution term.**
-For a finite-dimensional degree-zero target `N` with `gdim(eⱼ • N) = 0` for every `j ≠ i`, the
-weighted coordinate `gdim(eᵢ • N) · [Pₙ]ᵢ` equals `dim_k Extⁿ(M, N{n}) · qⁿ`. The diagonal
-idempotent dimension retains the nonsplitting-field correction. Neither finite-dimensionality of
-`A` nor cohomological boundedness is assumed, and `n = 0` is included. -/
+/-- *Ext dimensions compute the projective coordinates of every linear resolution term.* For a
+finite-dimensional degree-zero target {lean}`N` with $`\operatorname{gdim}(e_j \cdot N) = 0` for
+every $`j \ne i`, the weighted coordinate $`\operatorname{gdim}(e_i \cdot N) \cdot [P_n]_i` equals
+$`\dim_k \operatorname{Ext}^n(M, N\{n\}) \cdot q^n`. The diagonal idempotent dimension retains the
+nonsplitting-field correction. Neither finite-dimensionality of {lean}`A` nor cohomological
+boundedness is assumed, and $`n = 0` is included. -/
 theorem IsLinear.smulGradedDimension_mul_repr_finiteProjectiveTerm (hr : r.IsLinear)
     (N : GradedModuleCat.{uA} 𝒜) [Module.Finite k N]
     (hconc : ∀ p, p ≠ 0 → N.grading.piece p = ⊥) (n : ℕ)
@@ -249,8 +268,9 @@ theorem IsLinear.smulGradedDimension_mul_repr_finiteProjectiveTerm (hr : r.IsLin
       exact (hr.extLinearEquivShiftObj hconc n).finrank_eq
 
 include hbP in
-/-- For a normalized degree-zero target `N` (`gdim(eᵢ • N) = 1` and `gdim(eⱼ • N) = 0` for
-`j ≠ i`), the `i`th coordinate of `Pₙ` is `dim_k Extⁿ(M, N{n}) qⁿ`. -/
+/-- For a normalized degree-zero target {lean}`N` ($`\operatorname{gdim}(e_i \cdot N) = 1` and
+$`\operatorname{gdim}(e_j \cdot N) = 0` for $`j \ne i`), the {lean}`i`th coordinate of $`P_n` is
+$`\dim_k \operatorname{Ext}^n(M, N\{n\})\, q^n`. -/
 theorem IsLinear.repr_finiteProjectiveTerm (hr : r.IsLinear)
     (N : GradedModuleCat.{uA} 𝒜) [Module.Finite k N]
     (hconc : ∀ p, p ≠ 0 → N.grading.piece p = ⊥) (i : I)
@@ -264,7 +284,7 @@ theorem IsLinear.repr_finiteProjectiveTerm (hr : r.IsLinear)
 
 include hbP in
 /-- The class of a finite term of a linear resolution is the sum of its projective basis
-classes with coefficients given by diagonal Ext dimensions and the internal shift `qⁿ`. -/
+classes with coefficients given by diagonal Ext dimensions and the internal shift $`q^n`. -/
 theorem IsLinear.of_finiteProjectiveTerm_eq_sum [Fintype I] (hr : r.IsLinear)
     (S : I → GradedModuleCat.{uA} 𝒜) [∀ i, Module.Finite k (S i)]
     (hne : Pairwise fun i j => (S j).smulGradedDimension (e i) = 0)

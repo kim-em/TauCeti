@@ -7,31 +7,43 @@ module
 
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.ExteriorPower
 public import TauCeti.LinearAlgebra.ExteriorPower.ProjectiveDeterminant.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of finite projective linearized Frobenius modules
 
-For a finite projective linearized Frobenius module `M` over `(R, σ)` (of possibly varying local
-rank), the determinant line `TauCeti.projectiveDeterminant R M.carrier` inherits a linearization
-from `TauCeti.extendScalarsProjectiveDeterminantIso σ M.carrier` composed with the action of
-`M.linearization` on determinant lines. This defines `TauCeti.FrobeniusModuleCat.det M`, which is
-again finite projective and invertible over `R`.
+For a finite projective linearized Frobenius module $`M` over $`(R, \sigma)` (of possibly varying
+local rank), the determinant line {name}`TauCeti.projectiveDeterminant` of $`R` and the carrier of
+$`M` inherits a linearization from {name}`TauCeti.extendScalarsProjectiveDeterminantIso`
+(applied to $`\sigma` and the carrier of $`M`) composed with the action of the linearization
+{name}`TauCeti.FrobeniusModuleCat.linearization` of $`M` on determinant lines. This defines
+{forward}`TauCeti.FrobeniusModuleCat.det` of $`M`, which is again finite projective and invertible
+over $`R`.
 
-This file establishes the standard API for `det`:
+This file establishes the standard API for {forward (full := TauCeti.FrobeniusModuleCat.det)}`det`:
 
-* compatibility with the inclusion `projectiveDeterminantOfExteriorPower` and projection
-  `projectiveDeterminantComponent` on each rank piece, identifying `M.det` with `⋀ʳ M` in constant
-  rank `r` (`detConstantRankIso`) and with `⋀^{finrank} M` for finite free carriers (`detFreeIso`);
-* functoriality on equal-rank morphisms (`detMap`) and isomorphisms (`detIso`);
-* comparisons for the tensor unit (`detTensorUnitIso`), duals (`detDualIso`), and scalar extension
-  (`extendScalarsDetIso`).
+* compatibility with the inclusion {name}`TauCeti.projectiveDeterminantOfExteriorPower` and
+  projection {name}`TauCeti.projectiveDeterminantComponent` on each rank piece, identifying
+  {forward}`TauCeti.FrobeniusModuleCat.det` of $`M` with $`\bigwedge^r M` in constant rank $`r`
+  ({forward (full := TauCeti.FrobeniusModuleCat.detConstantRankIso)}`detConstantRankIso`) and with
+  $`\bigwedge^{\operatorname{finrank}} M` for finite free carriers
+  ({forward (full := TauCeti.FrobeniusModuleCat.detFreeIso)}`detFreeIso`);
+* functoriality on equal-rank morphisms
+  ({forward (full := TauCeti.FrobeniusModuleCat.detMap)}`detMap`) and isomorphisms
+  ({forward (full := TauCeti.FrobeniusModuleCat.detIso)}`detIso`);
+* comparisons for the tensor unit
+  ({forward (full := TauCeti.FrobeniusModuleCat.detTensorUnitIso)}`detTensorUnitIso`), duals
+  ({forward (full := TauCeti.FrobeniusModuleCat.detDualIso)}`detDualIso`), and scalar extension
+  ({forward (full := TauCeti.FrobeniusModuleCat.extendScalarsDetIso)}`extendScalarsDetIso`).
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Convention 1.5.1.
-* J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference equations*,
-  Astérisque **355** (2013), §2.1.1.
+* J.-P. Ramis, J. Sauloy and C. Zhang, _Local analytic classification of q-difference equations_,
+  Astérisque *355* (2013), §2.1.1.
 -/
 
 public section
@@ -54,8 +66,9 @@ private lemma rankAtStalk_extendScalars_eq_of_linearization
       Module.rankAtStalk (R := R) M.carrier :=
   Module.rankAtStalk_eq_of_equiv M.linearization.toLinearEquiv
 
-/-- The determinant line of a finite projective linearized Frobenius module `M`, of possibly
-varying local rank. Exposed so that its carrier reduces to `projectiveDeterminant R M.carrier`. -/
+/-- The determinant line of a finite projective linearized Frobenius module {lean}`M`, of possibly
+varying local rank. Exposed so that its carrier reduces to
+{lean}`projectiveDeterminant R M.carrier`. -/
 @[expose] noncomputable def det : FrobeniusModuleCat σ where
   carrier := ModuleCat.of R (projectiveDeterminant R M.carrier)
   linearization := by
@@ -63,13 +76,13 @@ varying local rank. Exposed so that its carrier reduces to `projectiveDeterminan
     exact TauCeti.extendScalarsProjectiveDeterminantIso σ M.carrier ≪≫
       M.linearization.toLinearEquiv.projectiveDeterminantCongr.toModuleIso
 
-/-- The underlying module of `M.det` is `projectiveDeterminant R M.carrier`. -/
+/-- The underlying module of {lean}`M.det` is {lean}`projectiveDeterminant R M.carrier`. -/
 @[simp]
 theorem det_carrier : M.det.carrier = ModuleCat.of R (projectiveDeterminant R M.carrier) :=
   (rfl)
 
-/-- The linearization of `M.det` is `extendScalarsProjectiveDeterminantIso` followed by the
-determinant action of `M.linearization`. -/
+/-- The linearization of {lean}`M.det` is {name}`extendScalarsProjectiveDeterminantIso` followed by
+the determinant action of {lean}`M.linearization`. -/
 theorem det_linearization_hom :
     letI := σ.toAlgebra
     M.det.linearization.hom =
@@ -119,7 +132,7 @@ private theorem exteriorPower_frobenius_coe (n : ℕ) (x : ⋀[R]^n M.carrier) :
     (congrArg Subtype.val ((M.exteriorPower_linearization_hom_apply n _).symm.trans
       (frobenius_apply ((exteriorPower σ n).obj M) x).symm))
 
-/-- Frobenius commutes with projection to the rank-`n` summand of `⋀ⁿ M` followed by
+/-- Frobenius commutes with projection to the rank-{lean}`n` summand of $`\bigwedge^n M` followed by
 inclusion into the determinant. -/
 @[simp]
 theorem det_frobenius_projectiveDeterminantOfExteriorPower (n : ℕ) (x : ⋀[R]^n M.carrier) :
@@ -140,7 +153,8 @@ theorem det_frobenius_projectiveDeterminantOfExteriorPower (n : ℕ) (x : ⋀[R]
   exact congrArg (rankIdempotent R M.carrier n • ·)
     (M.exteriorPower_frobenius_coe n x)
 
-/-- The degree-`n` component projection `M.det ⟶ ⋀ⁿ M` intertwines the Frobenii. -/
+/-- The degree-{lean}`n` component projection $`\operatorname{det}(M) \longrightarrow \bigwedge^n M`
+intertwines the Frobenii. -/
 @[simp]
 theorem projectiveDeterminantComponent_det_frobenius (n : ℕ)
     (x : projectiveDeterminant R M.carrier) :
@@ -159,7 +173,8 @@ theorem projectiveDeterminantComponent_det_frobenius (n : ℕ)
     ExteriorAlgebra.map M.linearization.toLinearEquiv.toLinearMap z.val) h1).trans ?_
   exact M.exteriorPower_frobenius_coe n _
 
-/-- The canonical morphism `⋀ⁿ M ⟶ M.det` cutting out the rank-`n` locus. -/
+/-- The canonical morphism $`\bigwedge^n M \longrightarrow \operatorname{det}(M)` cutting out the
+rank-{lean}`n` locus. -/
 noncomputable def projectiveDeterminantOfExteriorPowerHom (n : ℕ) :
     (exteriorPower σ n).obj M ⟶ M.det :=
   homMkOfFrobenius (ModuleCat.ofHom (projectiveDeterminantOfExteriorPower n))
@@ -171,7 +186,8 @@ theorem projectiveDeterminantOfExteriorPowerHom_hom_f (n : ℕ) :
       ModuleCat.ofHom (projectiveDeterminantOfExteriorPower n) :=
   homMkOfFrobenius_hom_f _ _
 
-/-- The canonical projection `M.det ⟶ ⋀ⁿ M` onto the rank-`n` locus. -/
+/-- The canonical projection $`\operatorname{det}(M) \longrightarrow \bigwedge^n M` onto the
+rank-{lean}`n` locus. -/
 noncomputable def projectiveDeterminantComponentHom (n : ℕ) :
     M.det ⟶ (exteriorPower σ n).obj M :=
   homMkOfFrobenius (ModuleCat.ofHom (projectiveDeterminantComponent n))
@@ -183,7 +199,9 @@ theorem projectiveDeterminantComponentHom_hom_f (n : ℕ) :
       ModuleCat.ofHom (projectiveDeterminantComponent n) :=
   homMkOfFrobenius_hom_f _ _
 
-/-- When `M` has constant rank `r`, its determinant is canonically isomorphic to `⋀ʳ M`. -/
+/-- When {lean}`M` has constant rank {lean}`r`, its determinant is canonically isomorphic to
+$`\bigwedge^r M`.
+-/
 noncomputable def detConstantRankIso {r : ℕ}
     (hr : ∀ p, Module.rankAtStalk (R := R) M.carrier p = r) :
     M.det ≅ (exteriorPower σ r).obj M where
@@ -360,7 +378,8 @@ section Comparisons
 
 variable {R : Type u} [CommRing R] {σ : R →+* R}
 
-/-- The determinant of the tensor unit `(R, σ)` is canonically isomorphic to `(R, σ)`. -/
+/-- The determinant of the tensor unit $`(R, \sigma)` is canonically isomorphic to $`(R, \sigma)`.
+-/
 noncomputable def detTensorUnitIso (σ : R →+* R) :
     (𝟙_ (FrobeniusModuleCat σ)).det ≅ 𝟙_ (FrobeniusModuleCat σ) :=
   detConstantRankIso (𝟙_ (FrobeniusModuleCat σ)) (r := 1)

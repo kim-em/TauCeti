@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.SkewLaurent
 public import TauCeti.Algebra.SkewMonoidAlgebra.Reversal
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Reversal of difference modules over skew Laurent operators
 
@@ -17,8 +19,9 @@ Replacing the semilinear operator by its inverse corresponds to changing the
 skew Laurent action by exponent negation. The comparison is the identity on
 the underlying coefficient modules.
 
-The comparison uses `FrobeniusModuleCat.skewLaurentEquivalence`,
-`SkewMonoidAlgebra.invReverse` and `RingHom.restrictScalarsIsoOfAddEquiv`.
+The comparison uses
+{name (full := TauCeti.FrobeniusModuleCat.skewLaurentEquivalence)}`FrobeniusModuleCat.skewLaurentEquivalence`,
+{name}`SkewMonoidAlgebra.invReverse` and {name}`RingHom.restrictScalarsIsoOfAddEquiv`.
 -/
 
 public noncomputable section

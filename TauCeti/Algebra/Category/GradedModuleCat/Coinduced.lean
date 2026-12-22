@@ -12,55 +12,66 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Products
 public import TauCeti.Algebra.Category.GradedModuleCat.RestrictScalars
 import TauCeti.Algebra.Category.ModuleCat.CoextendScalars
 import TauCeti.Algebra.Module.GradedModule.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded coinduced modules and enough injectives
 
-Let `A` be an internally `ℤ`-graded `k`-algebra. Given a `k`-module `V`, `A →ₗ[k] V` carries the
-left `A`-action `(a • ψ)(b) = ψ(b * a)`. Maps supported on `A_{-p}` form the degree-`p` submodule
-of the **graded coinduced module** associated to `V`, and their finite sums form a graded
-`A`-submodule. Morphisms `M ⟶ (coinducedSingle 𝒜 V){n}` correspond `k`-linearly to `M_n →ₗ[k] V`
-via evaluation at `1 ∈ A` and `f ↦ (x ↦ (b ↦ f((b • x)_n)))`, dual to `A{n}`; degreewise graded
-products yield general coinduced graded modules.
+Let $`A` be an internally $`\mathbb{Z}`-graded $`k`-algebra. Given a $`k`-module $`V`,
+$`\operatorname{Hom}_k(A, V)` carries the left $`A`-action $`(a \cdot \psi)(b) = \psi(b \cdot a)`.
+Maps supported on $`A_{-p}` form the degree-$`p` submodule of the *graded coinduced module*
+associated to $`V`, and their finite sums form a graded $`A`-submodule. Morphisms
+$`M \longrightarrow \operatorname{coinducedSingle}(\mathcal{A}, V)\{n\}` correspond $`k`-linearly to
+$`\operatorname{Hom}_k(M_n, V)` via evaluation at $`1 \in A` and
+$`f \mapsto (x \mapsto (b \mapsto f((b \cdot x)_n)))`, dual to $`A\{n\}`; degreewise graded products
+yield general coinduced graded modules.
 
-When `V` is injective (or Baer) over `k`, its coinduced graded module is injective. In any module
-universe `max uA v` at least that of `A`, embedding each homogeneous piece into an injective
-`k`-module gives enough injectives when `k` is `max uA v`-small, and restricting the base ring of
-`𝒜` to `ℤ` via `TauCeti.GradedModuleCat.restrictBaseEquivalence` transfers enough injectives to
-`GradedModuleCat.{max uA v} 𝒜` over an arbitrary commutative base ring `k`.
+When $`V` is injective (or Baer) over $`k`, its coinduced graded module is injective. In any module
+universe $`\max(u_A, v)` at least that of $`A`, embedding each homogeneous piece into an injective
+$`k`-module gives enough injectives when $`k` is $`\max(u_A, v)`-small, and restricting the base
+ring of $`\mathcal{A}` to $`\mathbb{Z}` via {name}`TauCeti.GradedModuleCat.restrictBaseEquivalence`
+transfers enough injectives to the category {name}`TauCeti.GradedModuleCat` of graded
+$`\mathcal{A}`-modules in universe $`\max(u_A, v)` over an arbitrary commutative base ring $`k`.
 
 ## Main definitions
 
-* `TauCeti.GradedModuleCat.coinducedSingle`, `TauCeti.GradedModuleCat.coinducedSingleApply`,
-  `TauCeti.GradedModuleCat.coinducedSingleMap`, and
-  `TauCeti.GradedModuleCat.coinducedSinglePieceEquiv`: the degree-zero coinduced graded
-  `A`-module, its underlying `k`-linear evaluation map, functoriality in the coefficient module,
-  and the `k`-linear identification of its degree-`p` piece with `𝒜 (-p) →ₗ[k] V`.
-* `TauCeti.GradedModuleCat.coinducedSingleShiftHomEquiv`,
-  `TauCeti.GradedModuleCat.coinducedSingleHomEquiv`, `TauCeti.GradedModuleCat.coinduced`,
-  `TauCeti.GradedModuleCat.coinducedMap`, and `TauCeti.GradedModuleCat.coinducedHomEquiv`:
-  functoriality and universal properties of single and family coinduced graded modules.
+* {forward}`TauCeti.GradedModuleCat.coinducedSingle`,
+  {forward}`TauCeti.GradedModuleCat.coinducedSingleApply`,
+  {forward}`TauCeti.GradedModuleCat.coinducedSingleMap`, and
+  {forward}`TauCeti.GradedModuleCat.coinducedSinglePieceEquiv`: the degree-zero coinduced graded
+  $`A`-module, its underlying $`k`-linear evaluation map, functoriality in the coefficient module,
+  and the $`k`-linear identification of its degree-$`p` piece with
+  $`\operatorname{Hom}_k(\mathcal{A}(-p), V)`.
+* {forward}`TauCeti.GradedModuleCat.coinducedSingleShiftHomEquiv`,
+  {forward}`TauCeti.GradedModuleCat.coinducedSingleHomEquiv`,
+  {forward}`TauCeti.GradedModuleCat.coinduced`, {forward}`TauCeti.GradedModuleCat.coinducedMap`, and
+  {forward}`TauCeti.GradedModuleCat.coinducedHomEquiv`: functoriality and universal properties of
+  single and family coinduced graded modules.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.mem_range_coinducedSingleApply_iff`: a `k`-linear functional `A →ₗ[k] V`
-  lies in the range of `coinducedSingleApply` iff it vanishes on all homogeneous pieces outside a
-  finite set.
-* `TauCeti.GradedModuleCat.injective_coinducedSingle_of_baer`,
-  `TauCeti.GradedModuleCat.injective_coinducedSingle`,
-  `TauCeti.GradedModuleCat.injective_coinduced_of_baer`, and
-  `TauCeti.GradedModuleCat.injective_coinduced`: coinduced graded modules of Baer or injective
-  `k`-modules are injective.
-* `TauCeti.GradedModuleCat.enoughInjectives`: `GradedModuleCat.{max uA v} 𝒜` has enough injectives
-  in every module universe at least that of `A`, over an arbitrary commutative base ring `k`.
+* {forward}`TauCeti.GradedModuleCat.mem_range_coinducedSingleApply_iff`: a $`k`-linear functional
+  $`\operatorname{Hom}_k(A, V)` lies in the range of
+  {forward (full := TauCeti.GradedModuleCat.coinducedSingleApply)}`coinducedSingleApply` iff it
+  vanishes on all homogeneous pieces outside a finite set.
+* {forward}`TauCeti.GradedModuleCat.injective_coinducedSingle_of_baer`,
+  {forward}`TauCeti.GradedModuleCat.injective_coinducedSingle`,
+  {forward}`TauCeti.GradedModuleCat.injective_coinduced_of_baer`, and
+  {forward}`TauCeti.GradedModuleCat.injective_coinduced`: coinduced graded modules of Baer or
+  injective $`k`-modules are injective.
+* {forward}`TauCeti.GradedModuleCat.enoughInjectives`: the category {name}`TauCeti.GradedModuleCat`
+  of graded $`\mathcal{A}`-modules in universe $`\max(u_A, v)` has enough injectives in every module
+  universe at least that of $`A`, over an arbitrary commutative base ring $`k`.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Lecture Notes in Mathematics
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Lecture Notes in Mathematics
   1836, Springer (2004), Sections 2.2 and 2.3.
-* Wentao Li, `TauCeti.Algebra.Module.GradedModule.Product`: the finite-degree-support carrier,
-  internal-grading transport, scalar-stability, and homogeneous-lift construction are adapted
-  from this file.
+* Wentao Li, {module}`TauCeti.Algebra.Module.GradedModule.Product`: the finite-degree-support
+  carrier, internal-grading transport, scalar-stability, and homogeneous-lift construction are
+  adapted from this file.
 -/
 
 public section
@@ -80,7 +91,7 @@ variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
   (𝒜 : ℤ → Submodule k A) (V : Type v) [AddCommGroup V] [Module k V]
   [GradedAlgebra 𝒜]
 
-/-- Finite sums of homogeneous coinduced functionals inside `A →ₗ[k] V`. -/
+/-- Finite sums of homogeneous coinduced functionals inside {lean}`A →ₗ[k] V`. -/
 private abbrev coinducedSingleCarrier : Submodule k (A →ₗ[k] V) :=
   LinearMap.range (DirectSum.coeLinearMap ((InternalGrading.ofDecomposition 𝒜).homPiece V))
 
@@ -95,7 +106,8 @@ private theorem mem_coinducedSingleGrading_piece_iff (p : ℤ) (ψ : coinducedSi
     InternalGrading.mem_homPiece_iff]
   simp only [InternalGrading.ofDecomposition_piece]
 
-/-- Right translation of the algebra argument on `A →ₗ[k] V`, bundled `k`-linearly in `a : A`. -/
+/-- Right translation of the algebra argument on {lean}`A →ₗ[k] V`, bundled {lean}`k`-linearly in
+$`a : A`. -/
 private def coinducedActionLinear (ψ : A →ₗ[k] V) : A →ₗ[k] (A →ₗ[k] V) where
   toFun a := ψ.comp (LinearMap.mulRight k a)
   map_add' _ _ := LinearMap.ext fun _ ↦ by simp [mul_add]
@@ -207,7 +219,8 @@ private theorem coinducedSingleCarrierEquiv_smul (a : A) (ψ : coinducedSingleSu
       coextendScalarsBaseEquiv_smul_apply, coinducedSingleCarrierEquiv_apply_val,
       coinducedActionLinear_apply]
 
-/-- The graded `𝒜`-module coinduced from a `k`-module `V` placed in degree zero. -/
+/-- The graded {lean}`𝒜`-module coinduced from a {lean}`k`-module {lean}`V` placed in degree zero.
+-/
 def coinducedSingle : GradedModuleCat.{max uA v} 𝒜 :=
   let C := coinducedSingleSubmodule 𝒜 V
   letI : Module k C := Module.restrictScalars k A C
@@ -230,11 +243,12 @@ def coinducedSingle : GradedModuleCat.{max uA v} 𝒜 :=
 
 variable {𝒜 V}
 
-/-- Internal carrier comparison keeping `coinducedSingle` sealed in public signatures. -/
+/-- Internal carrier comparison keeping {name}`coinducedSingle` sealed in public signatures. -/
 private def toCoinducedSingle : coinducedSingleCarrier 𝒜 V ≃ₗ[k] coinducedSingle 𝒜 V :=
   (coinducedSingleCarrierEquiv 𝒜 V).symm
 
-/-- The underlying `k`-linear functional `A →ₗ[k] V` of an element of `coinducedSingle`. -/
+/-- The underlying {lean}`k`-linear functional {lean}`A →ₗ[k] V` of an element of
+{name}`coinducedSingle`. -/
 def coinducedSingleApply : coinducedSingle 𝒜 V →ₗ[k] (A →ₗ[k] V) :=
   (coinducedSingleCarrier 𝒜 V).subtype.comp toCoinducedSingle.symm.toLinearMap
 
@@ -251,18 +265,19 @@ private theorem coinducedSingleApply_eq_baseEquiv (x : coinducedSingle 𝒜 V) :
       LinearEquiv.coe_toLinearMap]
   exact coinducedSingleCarrierEquiv_apply_val 𝒜 V x
 
-/-- Elements of `coinducedSingle` are determined by their underlying `k`-linear maps. -/
+/-- Elements of {name}`coinducedSingle` are determined by their underlying {lean}`k`-linear maps. -/
 theorem coinducedSingleApply_injective :
     Function.Injective (coinducedSingleApply (𝒜 := 𝒜) (V := V)) :=
   (Submodule.subtype_injective _).comp toCoinducedSingle.symm.injective
 
-/-- Two elements of `coinducedSingle` agree when they agree on every element of `A`. -/
+/-- Two elements of {name}`coinducedSingle` agree when they agree on every element of {lean}`A`. -/
 @[ext]
 theorem coinducedSingle_ext {x y : coinducedSingle 𝒜 V}
     (h : ∀ b : A, coinducedSingleApply x b = coinducedSingleApply y b) : x = y :=
   coinducedSingleApply_injective (LinearMap.ext h)
 
-/-- Scalar multiplication on `coinducedSingle` multiplies the algebra argument on the right. -/
+/-- Scalar multiplication on {name}`coinducedSingle` multiplies the algebra argument on the right.
+-/
 @[simp]
 theorem coinducedSingleApply_smul (a : A) (x : coinducedSingle 𝒜 V) (b : A) :
     coinducedSingleApply (a • x) b = coinducedSingleApply x (b * a) := by
@@ -271,8 +286,9 @@ theorem coinducedSingleApply_smul (a : A) (x : coinducedSingle 𝒜 V) (b : A) :
   rw [coinducedSingleApply_eq_baseEquiv, coinducedSingleApply_eq_baseEquiv, hsmul,
     coextendScalarsBaseEquiv_smul_apply]
 
-/-- A `k`-linear functional `A →ₗ[k] V` lies in the range of `coinducedSingleApply` precisely
-when it vanishes on all homogeneous pieces outside a finite set of degrees. -/
+/-- A {lean}`k`-linear functional {lean}`A →ₗ[k] V` lies in the range of
+{name}`coinducedSingleApply` precisely when it vanishes on all homogeneous pieces outside a finite
+set of degrees. -/
 theorem mem_range_coinducedSingleApply_iff (ψ : A →ₗ[k] V) :
     ψ ∈ LinearMap.range (coinducedSingleApply (𝒜 := 𝒜) (V := V)) ↔
       ∃ s : Finset ℤ, ∀ q : ℤ, ∀ b ∈ 𝒜 q, q ∉ s → ψ b = 0 := by
@@ -284,7 +300,8 @@ theorem mem_range_coinducedSingleApply_iff (ψ : A →ₗ[k] V) :
   rintro ⟨x, rfl⟩
   exact (toCoinducedSingle.symm x).property
 
-/-- An element of `coinducedSingle` has degree `p` precisely when it vanishes outside `𝒜 (-p)`. -/
+/-- An element of {name}`coinducedSingle` has degree {lean}`p` precisely when it vanishes outside
+{lean}`𝒜 (-p)`. -/
 @[simp]
 theorem mem_coinducedSingle_piece_iff (p : ℤ) (x : coinducedSingle 𝒜 V) :
     x ∈ (coinducedSingle 𝒜 V).grading.piece p ↔
@@ -326,8 +343,8 @@ private theorem coinducedSingleApply_coinducedSingleMapCarrier {V W : Type v}
   rw [coinducedSingleApply_toCoinducedSingle, LinearMap.comp_apply]
 
 variable (𝒜) in
-/-- Functoriality of `coinducedSingle` in the coefficient `k`-module: postcomposing functionals
-with `g : V →ₗ[k] W`. -/
+/-- Functoriality of {name}`coinducedSingle` in the coefficient {lean}`k`-module: postcomposing
+functionals with {lean}`g : V →ₗ[k] W`. -/
 def coinducedSingleMap {V W : Type v} [AddCommGroup V] [Module k V]
     [AddCommGroup W] [Module k W] (g : V →ₗ[k] W) :
     coinducedSingle 𝒜 V ⟶ coinducedSingle 𝒜 W :=
@@ -344,7 +361,8 @@ def coinducedSingleMap {V W : Type v} [AddCommGroup V] [Module k V]
       rw [coinducedSingleApply_coinducedSingleMapCarrier,
         (mem_coinducedSingle_piece_iff p x).1 hx q b hb hq, map_zero])
 
-/-- Evaluating `coinducedSingleMap 𝒜 g` postcomposes the underlying functional with `g`. -/
+/-- Evaluating {lean}`coinducedSingleMap 𝒜 g` postcomposes the underlying functional with {lean}`g`.
+-/
 @[simp]
 theorem coinducedSingleApply_coinducedSingleMap {V W : Type v} [AddCommGroup V] [Module k V]
     [AddCommGroup W] [Module k W] (g : V →ₗ[k] W) (x : coinducedSingle 𝒜 V) (b : A) :
@@ -352,13 +370,14 @@ theorem coinducedSingleApply_coinducedSingleMap {V W : Type v} [AddCommGroup V] 
   rw [coinducedSingleMap, hom_ofHom]
   exact coinducedSingleApply_coinducedSingleMapCarrier g x b
 
-/-- Postcomposing with the identity map on `V` is the identity on `coinducedSingle 𝒜 V`. -/
+/-- Postcomposing with the identity map on {lean}`V` is the identity on {lean}`coinducedSingle 𝒜 V`.
+-/
 @[simp]
 theorem coinducedSingleMap_id {V : Type v} [AddCommGroup V] [Module k V] :
     coinducedSingleMap 𝒜 (LinearMap.id : V →ₗ[k] V) = 𝟙 (coinducedSingle 𝒜 V) :=
   hom_ext <| LinearMap.ext fun _ ↦ coinducedSingle_ext fun _ ↦ by simp
 
-/-- `coinducedSingleMap` respects composition of `k`-linear maps. -/
+/-- {name}`coinducedSingleMap` respects composition of {lean}`k`-linear maps. -/
 @[simp]
 theorem coinducedSingleMap_comp {V W U : Type v} [AddCommGroup V] [Module k V]
     [AddCommGroup W] [Module k W] [AddCommGroup U] [Module k U]
@@ -404,8 +423,9 @@ private theorem coinducedSingleApply_coinducedSinglePieceToHomPiece_symm (p : �
   coinducedSingleApply_toCoinducedSingle _
 
 variable (𝒜 V) in
-/-- The degree-`p` piece of `coinducedSingle 𝒜 V` is `k`-linearly equivalent to `𝒜 (-p) →ₗ[k] V`,
-via restricting the underlying functional to `𝒜 (-p)` and extending by zero on other degrees. -/
+/-- The degree-{lean}`p` piece of {lean}`coinducedSingle 𝒜 V` is {lean}`k`-linearly equivalent to
+{lean}`𝒜 (-p) →ₗ[k] V`, via restricting the underlying functional to {lean}`𝒜 (-p)` and extending by
+zero on other degrees. -/
 def coinducedSinglePieceEquiv (p : ℤ) :
     (coinducedSingle 𝒜 V).grading.piece p ≃ₗ[k] (𝒜 (-p) →ₗ[k] V) :=
   (coinducedSinglePieceToHomPiece 𝒜 V p).trans
@@ -414,16 +434,16 @@ def coinducedSinglePieceEquiv (p : ℤ) :
         (LinearEquiv.ofEq ((InternalGrading.ofDecomposition 𝒜).piece (-p)) (𝒜 (-p))
           (congrFun (InternalGrading.ofDecomposition_piece 𝒜) (-p)))))
 
-/-- Evaluating `coinducedSinglePieceEquiv` on an element of degree `p` restricts its underlying
-functional to `𝒜 (-p)`. -/
+/-- Evaluating {name}`coinducedSinglePieceEquiv` on an element of degree {lean}`p` restricts its
+underlying functional to {lean}`𝒜 (-p)`. -/
 @[simp]
 theorem coinducedSinglePieceEquiv_apply (p : ℤ) (x : (coinducedSingle 𝒜 V).grading.piece p)
     (b : 𝒜 (-p)) :
     coinducedSinglePieceEquiv 𝒜 V p x b = coinducedSingleApply x.val b := by
   simp [coinducedSinglePieceEquiv]
 
-/-- Evaluating the inverse of `coinducedSinglePieceEquiv` at `b : A` applies the linear map to
-the degree-`(-p)` homogeneous component of `b`. -/
+/-- Evaluating the inverse of {name}`coinducedSinglePieceEquiv` at $`b : A` applies the linear map
+to the degree-$`(-p)` homogeneous component of {lean}`b`. -/
 @[simp]
 theorem coinducedSingleApply_coinducedSinglePieceEquiv_symm (p : ℤ) (φ : 𝒜 (-p) →ₗ[k] V)
     (b : A) :
@@ -498,7 +518,8 @@ private theorem coinducedSingleApply_coinducedSingleShiftLiftCarrier
     coinducedSingleApply_toCoinducedSingle, LinearMap.codRestrict_apply,
     coinducedSingleShiftLiftLinear_apply]
 
-/-- Lift a `k`-linear map on `M_n` to a graded morphism `M ⟶ (coinducedSingle 𝒜 V).shiftObj n`. -/
+/-- Lift a {lean}`k`-linear map on $`M_n` to a graded morphism
+{lean}`M ⟶ (coinducedSingle 𝒜 V).shiftObj n`. -/
 private def coinducedSingleShiftLift {M : GradedModuleCat.{max uA v} 𝒜} (n : ℤ)
     (f : M.grading.piece n →ₗ[k] V) : M ⟶ (coinducedSingle 𝒜 V).shiftObj n :=
   ofHom
@@ -522,8 +543,10 @@ private theorem coinducedSingleApply_coinducedSingleShiftLift
       f (DirectSum.decompose M.grading.piece (b • x) n) :=
   coinducedSingleApply_coinducedSingleShiftLiftCarrier n f x b
 
-/-- **Universal property of shifted coinduced modules.** Morphisms `M ⟶ (coinducedSingle 𝒜 V){n}`
-correspond `k`-linearly to `k`-linear maps `M_n →ₗ[k] V`, via evaluation at `1 : A`. -/
+/-- *Universal property of shifted coinduced modules.* Morphisms
+$`M \longrightarrow \operatorname{coinducedSingle}(\mathcal{A}, V)\{n\}` correspond
+{lean}`k`-linearly to {lean}`k`-linear maps $`\operatorname{Hom}_k(M_n, V)`, via evaluation at
+$`1 : A`. -/
 def coinducedSingleShiftHomEquiv (M : GradedModuleCat.{max uA v} 𝒜)
     (V : Type v) [AddCommGroup V] [Module k V] (n : ℤ) :
     (M ⟶ (coinducedSingle 𝒜 V).shiftObj n) ≃ₗ[k] (M.grading.piece n →ₗ[k] V) where
@@ -558,7 +581,7 @@ def coinducedSingleShiftHomEquiv (M : GradedModuleCat.{max uA v} 𝒜)
   map_add' _ _ := LinearMap.ext fun _ ↦ by simp
   map_smul' _ _ := LinearMap.ext fun _ ↦ by simp
 
-/-- The forward universal-property map evaluates at `1 : A`. -/
+/-- The forward universal-property map evaluates at $`1 : A`. -/
 @[simp]
 theorem coinducedSingleShiftHomEquiv_apply (M : GradedModuleCat.{max uA v} 𝒜)
     (V : Type v) [AddCommGroup V] [Module k V] (n : ℤ)
@@ -566,8 +589,8 @@ theorem coinducedSingleShiftHomEquiv_apply (M : GradedModuleCat.{max uA v} 𝒜)
     coinducedSingleShiftHomEquiv M V n Ψ x = coinducedSingleApply (Ψ.hom x) 1 := by
   rw [coinducedSingleShiftHomEquiv]; rfl
 
-/-- Evaluating `(coinducedSingleShiftHomEquiv M V n).symm f` applies `f` to the degree-`n` part
-of `b • x`. -/
+/-- Evaluating {lean}`(coinducedSingleShiftHomEquiv M V n).symm f` applies {lean}`f` to the
+degree-{lean}`n` part of $`b \cdot x`. -/
 @[simp]
 theorem coinducedSingleApply_coinducedSingleShiftHomEquiv_symm (M : GradedModuleCat.{max uA v} 𝒜)
     (V : Type v) [AddCommGroup V] [Module k V] (n : ℤ)
@@ -576,15 +599,15 @@ theorem coinducedSingleApply_coinducedSingleShiftHomEquiv_symm (M : GradedModule
       f (DirectSum.decompose M.grading.piece (b • x) n) :=
   coinducedSingleApply_coinducedSingleShiftLift n f x b
 
-/-- Precomposing a morphism into `(coinducedSingle 𝒜 V).shiftObj n` restricts the degree-`n`
-map. -/
+/-- Precomposing a morphism into {lean}`(coinducedSingle 𝒜 V).shiftObj n` restricts the
+degree-{lean}`n` map. -/
 theorem coinducedSingleShiftHomEquiv_comp {X Y : GradedModuleCat.{max uA v} 𝒜} (n : ℤ)
     (f : X ⟶ Y) (Ψ : Y ⟶ (coinducedSingle 𝒜 V).shiftObj n) (x : X.grading.piece n) :
     coinducedSingleShiftHomEquiv X V n (f ≫ Ψ) x =
       coinducedSingleShiftHomEquiv Y V n Ψ ⟨f.hom x, map_mem f x.property⟩ := by simp
 
-/-- Precomposing the lifted morphism `(coinducedSingleShiftHomEquiv Y V n).symm f` with `g`
-lifts the restriction of `f` along `g` in degree `n`. -/
+/-- Precomposing the lifted morphism {lean}`(coinducedSingleShiftHomEquiv Y V n).symm f` with
+{lean}`g` lifts the restriction of {lean}`f` along {lean}`g` in degree {lean}`n`. -/
 @[reassoc (attr := simp)]
 theorem comp_coinducedSingleShiftHomEquiv_symm {X Y : GradedModuleCat.{max uA v} 𝒜} (n : ℤ)
     (g : X ⟶ Y) (f : Y.grading.piece n →ₗ[k] V) :
@@ -600,8 +623,8 @@ theorem comp_coinducedSingleShiftHomEquiv_symm {X Y : GradedModuleCat.{max uA v}
   rw [DirectSum.decompose_of_mem_same Y.grading.piece (map_mem g x.property)]
   exact congrArg g.hom (DirectSum.decompose_of_mem_same X.grading.piece x.property).symm
 
-/-- Postcomposing a morphism into `(coinducedSingle 𝒜 V).shiftObj n` with a coefficient-module map
-postcomposes the induced degree-`n` map. -/
+/-- Postcomposing a morphism into {lean}`(coinducedSingle 𝒜 V).shiftObj n` with a coefficient-module
+map postcomposes the induced degree-{lean}`n` map. -/
 @[simp]
 theorem coinducedSingleShiftHomEquiv_comp_coinducedSingleMap
     (M : GradedModuleCat.{max uA v} 𝒜) {V W : Type v} [AddCommGroup V] [Module k V]
@@ -614,7 +637,7 @@ theorem coinducedSingleShiftHomEquiv_comp_coinducedSingleMap
     hom_shiftFunctor_map, coinducedSingleApply_coinducedSingleMap]
 
 /-- Postcomposing a shifted coinduced lift with a coefficient-module map lifts the postcomposed
-degree-`n` map. -/
+degree-{lean}`n` map. -/
 @[reassoc (attr := simp)]
 theorem coinducedSingleShiftHomEquiv_symm_comp_coinducedSingleMap
     (M : GradedModuleCat.{max uA v} 𝒜) {V W : Type v} [AddCommGroup V] [Module k V]
@@ -624,15 +647,15 @@ theorem coinducedSingleShiftHomEquiv_symm_comp_coinducedSingleMap
       (coinducedSingleShiftHomEquiv M W n).symm (g.comp f) :=
   (coinducedSingleShiftHomEquiv M W n).injective (by simp)
 
-/-- **Universal property of degree-zero coinduced modules.** Morphisms `M ⟶ coinducedSingle 𝒜 V`
-correspond `k`-linearly to `k`-linear maps `M_0 →ₗ[k] V`. -/
+/-- *Universal property of degree-zero coinduced modules.* Morphisms {lean}`M ⟶ coinducedSingle 𝒜 V`
+correspond {lean}`k`-linearly to {lean}`k`-linear maps $`\operatorname{Hom}_k(M_0, V)`. -/
 def coinducedSingleHomEquiv (M : GradedModuleCat.{max uA v} 𝒜)
     (V : Type v) [AddCommGroup V] [Module k V] :
     (M ⟶ coinducedSingle 𝒜 V) ≃ₗ[k] (M.grading.piece 0 →ₗ[k] V) :=
   (Linear.homCongr k (Iso.refl M) ((shiftFunctorZeroIso 𝒜).app (coinducedSingle 𝒜 V)).symm).trans
     (coinducedSingleShiftHomEquiv M V 0)
 
-/-- Evaluating a degree-zero coinduced morphism reads its values on `M_0` at `1 : A`. -/
+/-- Evaluating a degree-zero coinduced morphism reads its values on $`M_0` at $`1 : A`. -/
 @[simp]
 theorem coinducedSingleHomEquiv_apply (M : GradedModuleCat.{max uA v} 𝒜)
     (V : Type v) [AddCommGroup V] [Module k V]
@@ -640,7 +663,8 @@ theorem coinducedSingleHomEquiv_apply (M : GradedModuleCat.{max uA v} 𝒜)
     coinducedSingleHomEquiv M V Ψ x = coinducedSingleApply (Ψ.hom x) 1 := by
   simp [coinducedSingleHomEquiv, Linear.homCongr_apply]
 
-/-- Evaluating `(coinducedSingleHomEquiv M V).symm f` applies `f` to `(b • x)_0`. -/
+/-- Evaluating {lean}`(coinducedSingleHomEquiv M V).symm f` applies {lean}`f` to $`(b \cdot x)_0`.
+-/
 @[simp]
 theorem coinducedSingleApply_coinducedSingleHomEquiv_symm (M : GradedModuleCat.{max uA v} 𝒜)
     (V : Type v) [AddCommGroup V] [Module k V]
@@ -649,14 +673,14 @@ theorem coinducedSingleApply_coinducedSingleHomEquiv_symm (M : GradedModuleCat.{
       f (DirectSum.decompose M.grading.piece (b • x) 0) := by
   simp [coinducedSingleHomEquiv, Linear.homCongr_symm_apply]
 
-/-- Precomposing a morphism into `coinducedSingle 𝒜 V` restricts the degree-zero map. -/
+/-- Precomposing a morphism into {lean}`coinducedSingle 𝒜 V` restricts the degree-zero map. -/
 theorem coinducedSingleHomEquiv_comp {X Y : GradedModuleCat.{max uA v} 𝒜} (f : X ⟶ Y)
     (Ψ : Y ⟶ coinducedSingle 𝒜 V) (x : X.grading.piece 0) :
     coinducedSingleHomEquiv X V (f ≫ Ψ) x =
       coinducedSingleHomEquiv Y V Ψ ⟨f.hom x, map_mem f x.property⟩ := by simp
 
-/-- Postcomposing a morphism into `coinducedSingle 𝒜 V` with a coefficient-module map postcomposes
-the induced degree-zero map. -/
+/-- Postcomposing a morphism into {lean}`coinducedSingle 𝒜 V` with a coefficient-module map
+postcomposes the induced degree-zero map. -/
 @[simp]
 theorem coinducedSingleHomEquiv_comp_coinducedSingleMap
     (M : GradedModuleCat.{max uA v} 𝒜) {V W : Type v} [AddCommGroup V] [Module k V]
@@ -698,13 +722,14 @@ private theorem injective_coinducedSingle_of_extension {V : Type v} [AddCommGrou
       (coinducedSingleHomEquiv X V).injective (LinearMap.ext fun x ↦ ?_)⟩
     rw [coinducedSingleHomEquiv_comp, LinearEquiv.apply_symm_apply]; exact hh₀ x
 
-/-- If `V` satisfies Baer's criterion over `k`, `coinducedSingle 𝒜 V` is injective. -/
+/-- If {lean}`V` satisfies Baer's criterion over {lean}`k`, {lean}`coinducedSingle 𝒜 V` is
+injective. -/
 theorem injective_coinducedSingle_of_baer {V : Type v} [AddCommGroup V] [Module k V]
     (hV : Module.Baer k V) : Injective (coinducedSingle 𝒜 V) :=
   injective_coinducedSingle_of_extension fun _ _ _ _ _ _ f hf g ↦
     let ⟨h₀, hh₀⟩ := hV.extension_property f hf g; ⟨h₀, LinearMap.congr_fun hh₀⟩
 
-/-- Coinducing an injective `k`-module produces an injective graded `𝒜`-module. -/
+/-- Coinducing an injective {lean}`k`-module produces an injective graded {lean}`𝒜`-module. -/
 instance injective_coinducedSingle (V : Type (max uA v)) [AddCommGroup V] [Module k V]
     [inj : Module.Injective k V] : Injective (coinducedSingle 𝒜 V) :=
   injective_coinducedSingle_of_extension inj.out
@@ -717,20 +742,21 @@ variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
   (𝒜 : ℤ → Submodule k A) [GradedAlgebra 𝒜]
   {I : Type (max uA v)} (d : I → ℤ)
 
-/-- The graded module coinduced from a family of `k`-modules `V i` placed in degrees `d i`,
-realized as the degreewise product of shifted single-target coinduced modules. -/
+/-- The graded module coinduced from a family of {lean}`k`-modules $`V(i)` placed in degrees
+$`d(i)`, realized as the degreewise product of shifted single-target coinduced modules. -/
 abbrev coinduced (V : I → Type v) [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)] :
     GradedModuleCat.{max uA v} 𝒜 :=
   product fun i ↦ (coinducedSingle 𝒜 (V i)).shiftObj (d i)
 
-/-- Componentwise morphism on coinduced graded modules induced by a family of `k`-linear maps
-`g i : V i →ₗ[k] W i`. -/
+/-- Componentwise morphism on coinduced graded modules induced by a family of {lean}`k`-linear maps
+$`g(i) : V(i) \to W(i)`. -/
 def coinducedMap {V W : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
     [∀ i, AddCommGroup (W i)] [∀ i, Module k (W i)] (g : ∀ i, V i →ₗ[k] W i) :
     coinduced 𝒜 d V ⟶ coinduced 𝒜 d W :=
   productLift _ fun i ↦ productπ _ i ≫ (shiftFunctor (d i)).map (coinducedSingleMap 𝒜 (g i))
 
-/-- Projecting `coinducedMap 𝒜 d g` onto the `i`-th factor commutes with the shifted single map.
+/-- Projecting {lean}`coinducedMap 𝒜 d g` onto the {lean}`i`-th factor commutes with the shifted
+single map.
 -/
 @[reassoc (attr := simp)]
 theorem coinducedMap_π {V W : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
@@ -739,13 +765,13 @@ theorem coinducedMap_π {V W : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i,
       productπ _ i ≫ (shiftFunctor (d i)).map (coinducedSingleMap 𝒜 (g i)) :=
   productLift_π _ _ i
 
-/-- Postcomposing a family with identity maps yields the identity on `coinduced 𝒜 d V`. -/
+/-- Postcomposing a family with identity maps yields the identity on {lean}`coinduced 𝒜 d V`. -/
 @[simp]
 theorem coinducedMap_id {V : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)] :
     coinducedMap 𝒜 d (fun i ↦ (LinearMap.id : V i →ₗ[k] V i)) = 𝟙 (coinduced 𝒜 d V) :=
   product_hom_ext _ fun i ↦ by simp
 
-/-- `coinducedMap` respects componentwise composition of `k`-linear maps. -/
+/-- {name}`coinducedMap` respects componentwise composition of {lean}`k`-linear maps. -/
 @[simp]
 theorem coinducedMap_comp {V W U : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
     [∀ i, AddCommGroup (W i)] [∀ i, Module k (W i)]
@@ -758,8 +784,9 @@ section UnivProp
 
 variable {𝒜 d}
 
-/-- **Universal property of coinduced graded modules.** Morphisms into `coinduced 𝒜 d V`
-correspond `k`-linearly to families of `k`-linear maps `M_{d i} →ₗ[k] V i`. -/
+/-- *Universal property of coinduced graded modules.* Morphisms into {lean}`coinduced 𝒜 d V`
+correspond {lean}`k`-linearly to families of {lean}`k`-linear maps
+$`\operatorname{Hom}_k(M_{d(i)}, V(i))`. -/
 def coinducedHomEquiv {V : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
     (M : GradedModuleCat.{max uA v} 𝒜) :
     (M ⟶ coinduced 𝒜 d V) ≃ₗ[k] ∀ i, M.grading.piece (d i) →ₗ[k] V i where
@@ -770,14 +797,16 @@ def coinducedHomEquiv {V : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i, Mod
   map_add' _ _ := funext fun _ ↦ by simp [Preadditive.add_comp]
   map_smul' _ _ := funext fun _ ↦ by simp [Linear.smul_comp]
 
-/-- Applying `coinducedHomEquiv` at `i` projects onto the `i`-th factor and evaluates at `1`. -/
+/-- Applying {name}`coinducedHomEquiv` at {lean}`i` projects onto the {lean}`i`-th factor and
+evaluates at $`1`. -/
 @[simp]
 theorem coinducedHomEquiv_apply {V : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
     (M : GradedModuleCat.{max uA v} 𝒜) (Ψ : M ⟶ coinduced 𝒜 d V) (i : I) :
     coinducedHomEquiv M Ψ i = coinducedSingleShiftHomEquiv M (V i) (d i) (Ψ ≫ productπ _ i) := by
   rw [coinducedHomEquiv]; rfl
 
-/-- Following `(coinducedHomEquiv M).symm f` with `productπ _ i` recovers the `i`-th lift. -/
+/-- Following {lean}`(coinducedHomEquiv M).symm f` with the projection
+{name}`TauCeti.GradedModuleCat.productπ` at index $`i` recovers the {lean}`i`-th lift. -/
 @[reassoc (attr := simp)]
 theorem coinducedHomEquiv_symm_π {V : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
     (M : GradedModuleCat.{max uA v} 𝒜)
@@ -787,7 +816,7 @@ theorem coinducedHomEquiv_symm_π {V : I → Type v} [∀ i, AddCommGroup (V i)]
   rw [coinducedHomEquiv]; dsimp only [LinearEquiv.coe_symm_mk]
   rw [productLift_π]
 
-/-- Precomposing a morphism into `coinduced 𝒜 d V` restricts each degree-`d i` map. -/
+/-- Precomposing a morphism into {lean}`coinduced 𝒜 d V` restricts each degree-{lean}`d i` map. -/
 theorem coinducedHomEquiv_comp {V : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
     {X Y : GradedModuleCat.{max uA v} 𝒜} (f : X ⟶ Y) (Ψ : Y ⟶ coinduced 𝒜 d V) (i : I)
     (x : X.grading.piece (d i)) :
@@ -795,7 +824,7 @@ theorem coinducedHomEquiv_comp {V : I → Type v} [∀ i, AddCommGroup (V i)] [�
       coinducedHomEquiv Y Ψ i ⟨f.hom x, map_mem f x.property⟩ := by
   simp
 
-/-- Precomposing `(coinducedHomEquiv Y).symm f` with `g` lifts the restricted maps. -/
+/-- Precomposing {lean}`(coinducedHomEquiv Y).symm f` with {lean}`g` lifts the restricted maps. -/
 @[reassoc (attr := simp)]
 theorem comp_coinducedHomEquiv_symm {V : I → Type v} [∀ i, AddCommGroup (V i)]
     [∀ i, Module k (V i)] {X Y : GradedModuleCat.{max uA v} 𝒜} (g : X ⟶ Y)
@@ -805,8 +834,8 @@ theorem comp_coinducedHomEquiv_symm {V : I → Type v} [∀ i, AddCommGroup (V i
         (fun i ↦ (f i).comp ((g.hom.restrictScalars k).restrict fun _ hx ↦ map_mem g hx)) :=
   product_hom_ext _ fun i ↦ by simp
 
-/-- Postcomposing a morphism into `coinduced 𝒜 d V` with `coinducedMap 𝒜 d g` postcomposes each
-induced degree-`d i` map with `g i`. -/
+/-- Postcomposing a morphism into {lean}`coinduced 𝒜 d V` with {lean}`coinducedMap 𝒜 d g`
+postcomposes each induced degree-$`d(i)` map with $`g(i)`. -/
 @[simp]
 theorem coinducedHomEquiv_comp_coinducedMap (M : GradedModuleCat.{max uA v} 𝒜)
     {V W : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
@@ -817,8 +846,8 @@ theorem coinducedHomEquiv_comp_coinducedMap (M : GradedModuleCat.{max uA v} 𝒜
     rw [coinducedHomEquiv_apply, Category.assoc, coinducedMap_π, ← Category.assoc,
       coinducedSingleShiftHomEquiv_comp_coinducedSingleMap, coinducedHomEquiv_apply]
 
-/-- Postcomposing `(coinducedHomEquiv M).symm f` with `coinducedMap 𝒜 d g` lifts the postcomposed
-family. -/
+/-- Postcomposing {lean}`(coinducedHomEquiv M).symm f` with {lean}`coinducedMap 𝒜 d g` lifts the
+postcomposed family. -/
 @[reassoc (attr := simp)]
 theorem coinducedHomEquiv_symm_comp_coinducedMap (M : GradedModuleCat.{max uA v} 𝒜)
     {V W : I → Type v} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
@@ -828,7 +857,9 @@ theorem coinducedHomEquiv_symm_comp_coinducedMap (M : GradedModuleCat.{max uA v}
       (coinducedHomEquiv M).symm (fun i ↦ (g i).comp (f i)) :=
   product_hom_ext _ fun i ↦ by simp
 
-/-- If every `V i` satisfies Baer's criterion over `k`, `coinduced 𝒜 d V` is injective. -/
+/-- If every $`V(i)` satisfies Baer's criterion over {lean}`k`, {lean}`coinduced 𝒜 d V` is
+injective.
+-/
 theorem injective_coinduced_of_baer {V : I → Type v} [∀ i, AddCommGroup (V i)]
     [∀ i, Module k (V i)] (hV : ∀ i, Module.Baer k (V i)) :
     Injective (coinduced 𝒜 d V) := by
@@ -837,7 +868,8 @@ theorem injective_coinduced_of_baer {V : I → Type v} [∀ i, AddCommGroup (V i
 
 end UnivProp
 
-/-- Coinducing a family of injective `k`-modules gives an injective graded `𝒜`-module. -/
+/-- Coinducing a family of injective {lean}`k`-modules gives an injective graded {lean}`𝒜`-module.
+-/
 instance injective_coinduced (W : I → Type (max uA v)) [∀ i, AddCommGroup (W i)]
     [∀ i, Module k (W i)] [∀ i, Module.Injective k (W i)] : Injective (coinduced 𝒜 d W) :=
   inferInstance
@@ -874,8 +906,9 @@ private theorem enoughInjectives_of_small [Small.{max uA v} k] :
     have : Mono f := (mono_iff_injective f).mpr hf
     exact ⟨{ J := Q, f := f }⟩
 
-/-- In any module universe `max uA v` at least that of `A`, `GradedModuleCat.{max uA v} 𝒜` has
-enough injectives, with no smallness assumption on the base ring `k`. -/
+/-- In any module universe $`\max(u_A, v)` at least that of {lean}`A`,
+{lean}`GradedModuleCat.{max uA v} 𝒜` has enough injectives, with no smallness assumption on the base
+ring {lean}`k`. -/
 instance enoughInjectives : EnoughInjectives (GradedModuleCat.{max uA v} 𝒜) :=
   (restrictBaseEquivalence ℤ 𝒜).enoughInjectives_iff.2 enoughInjectives_of_small
 

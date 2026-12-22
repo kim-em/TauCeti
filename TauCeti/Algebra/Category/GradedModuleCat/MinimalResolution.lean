@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Module.GradedModule.Nakayama.Basic
 import TauCeti.Algebra.Category.GradedModuleCat.Reduction
 import TauCeti.Algebra.Module.Submodule.Map
 import TauCeti.CategoryTheory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ext and uniqueness of minimal graded resolutions
@@ -19,43 +22,46 @@ For a minimal graded projective resolution, every differential has image in the 
 algebra action. Against a target annihilated by that action, the Hom complex has zero
 differentials. Its terms therefore compute Ext in every degree, including degree zero.
 
-`GradedProjectiveResolution.IsMinimal.extLinearEquiv` identifies graded Hom from the `n`th
-resolution term with `Extⁿ`. The vanishing characterization converts diagonal Ext vanishing
-into vanishing of graded Hom, without assuming the resolution is linear. The equivalence is
-natural in the target. Neither nonnegative grading nor semisimplicity is needed for this
-computation; those hypotheses enter when detecting generating degrees or constructing minimal
-resolutions.
+{forward (full := TauCeti.GradedProjectiveResolution.IsMinimal.extLinearEquiv)}`GradedProjectiveResolution.IsMinimal.extLinearEquiv`
+identifies graded Hom from the $`n`th resolution term with $`\operatorname{Ext}^n`. The vanishing
+characterization converts diagonal Ext vanishing into vanishing of graded Hom, without assuming the
+resolution is linear. The equivalence is natural in the target. Neither nonnegative grading nor
+semisimplicity is needed for this computation; those hypotheses enter when detecting generating
+degrees or constructing minimal resolutions.
 
-`GradedProjectiveResolution.exists_isMinimal_of_forall_cover` assembles a minimal resolution from
-any supply of minimal projective surjections that is stable under passing to kernels.
+{forward (full := TauCeti.GradedProjectiveResolution.exists_isMinimal_of_forall_cover)}`GradedProjectiveResolution.exists_isMinimal_of_forall_cover`
+assembles a minimal resolution from any supply of minimal projective surjections that is stable
+under passing to kernels.
 
-When the terms of a minimal resolution have gradings bounded below, any chain endomorphism
-homotopic to the identity is an isomorphism by
-`GradedModuleCat.isIso_of_sub_id_mem_positive_smul_top` (each component is congruent to the identity
-modulo `A₊`). Consequently, any two minimal graded projective resolutions with bounded-below terms
-— in particular, with finitely generated terms over a nonnegatively graded algebra — are isomorphic
-as chain complexes and term-by-term in `GradedModuleCat`
-(`GradedProjectiveResolution.IsMinimal.isoOfMinimal`,
-`GradedProjectiveResolution.IsMinimal.termObjIso`).
+When the terms of a minimal resolution have gradings bounded below, any chain endomorphism homotopic
+to the identity is an isomorphism by
+{name (full := TauCeti.GradedModuleCat.isIso_of_sub_id_mem_positive_smul_top)}`GradedModuleCat.isIso_of_sub_id_mem_positive_smul_top`
+(each component is congruent to the identity modulo $`A_+`). Consequently, any two minimal graded
+projective resolutions with bounded-below terms — in particular, with finitely generated terms over
+a nonnegatively graded algebra — are isomorphic as chain complexes and term-by-term in
+{name (full := TauCeti.GradedModuleCat)}`GradedModuleCat`
+({forward (full := TauCeti.GradedProjectiveResolution.IsMinimal.isoOfMinimal)}`GradedProjectiveResolution.IsMinimal.isoOfMinimal`,
+{forward (full := TauCeti.GradedProjectiveResolution.IsMinimal.termObjIso)}`GradedProjectiveResolution.IsMinimal.termObjIso`).
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for the minimal-resolution computation underlying the diagonal Ext criterion.
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Section 20
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, Section 20
   (Theorem 20.2 and Lemma 20.3), for uniqueness up to isomorphism of minimal projective
   resolutions.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded
   projectives and graded Nakayama.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 2.4, for computing Ext
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 2.4, for computing Ext
   from projective resolutions and homotopy uniqueness of projective resolutions.
 
-The uniqueness argument adapts `HomologicalComplex.IsMinimal`
-(`TauCeti.Algebra.Homology.ModuleCat.Minimal`) and
-`CategoryTheory.ProjectiveResolution.isoOfMinimal`
-(`TauCeti.Algebra.Category.ModuleCat.Projective.MinimalResolution.Uniqueness`) to graded modules,
-using Mathlib's `CategoryTheory.ProjectiveResolution.homotopyEquiv` for the comparison homotopy
-equivalence.
+The uniqueness argument adapts
+{name (scope := "TauCeti.Algebra.Homology.ModuleCat.Minimal.Basic")}`HomologicalComplex.IsMinimal`
+({module -checked}`TauCeti.Algebra.Homology.ModuleCat.Minimal`) and
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Projective.MinimalResolution.Uniqueness")}`CategoryTheory.ProjectiveResolution.isoOfMinimal`
+({module -checked}`TauCeti.Algebra.Category.ModuleCat.Projective.MinimalResolution.Uniqueness`) to
+graded modules, using Mathlib's {name}`CategoryTheory.ProjectiveResolution.homotopyEquiv` for the
+comparison homotopy equivalence.
 -/
 
 public section
@@ -106,10 +112,10 @@ theorem IsMinimal.augmentationLinearEquiv_apply (hr : r.IsMinimal)
 
 open GradedModuleCat in
 /-- Iterating minimal projective surjections along successive kernels gives a minimal resolution.
-Suppose every graded module satisfying `S` is the target of a projective surjection whose kernel
-lies in the positive-degree action on the source, whose source satisfies `T`, and whose kernel
-again satisfies `S`. Then every graded module satisfying `S` has a minimal graded projective
-resolution all of whose terms satisfy `T`. -/
+Suppose every graded module satisfying {lean}`S` is the target of a projective surjection whose
+kernel lies in the positive-degree action on the source, whose source satisfies {lean}`T`, and whose
+kernel again satisfies {lean}`S`. Then every graded module satisfying {lean}`S` has a minimal graded
+projective resolution all of whose terms satisfy {lean}`T`. -/
 theorem exists_isMinimal_of_forall_cover (S T : GradedModuleCat.{v} 𝒜 → Prop)
     (hcover : ∀ N, S N → ∃ (P : GradedModuleCat.{v} 𝒜) (π : P ⟶ N), Module.Projective A P ∧
       Function.Surjective π.hom ∧
@@ -156,7 +162,7 @@ private theorem IsMinimal.complex_d_apply_mem (hr : r.IsMinimal) (i j : ℕ)
       LinearMap.zero_apply]
     exact Submodule.zero_mem _
 
-/-- Homotopic chain maps between minimal graded projective resolutions agree modulo `A₊` in every
+/-- Homotopic chain maps between minimal graded projective resolutions agree modulo $`A_+` in every
 homological degree. -/
 theorem IsMinimal.sub_mem_of_homotopy {r₂ : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 N.grading}
     (hr₁ : r.IsMinimal) (hr₂ : r₂.IsMinimal)
@@ -205,9 +211,9 @@ theorem IsMinimal.isIso_hom_of_homotopyEquiv
   IsIso.of_isIso_comp_of_isIso_comp (hr₂.isIso_of_homotopy_id hb₂ e.homotopyInvHomId)
     (hr₁.isIso_of_homotopy_id hb₁ e.homotopyHomInvId)
 
-/-- **Uniqueness of minimal graded projective resolutions.** Any two minimal graded projective
-resolutions of `M` whose terms have bounded-below gradings are isomorphic as chain complexes in
-`GradedModuleCat 𝒜`. -/
+/-- *Uniqueness of minimal graded projective resolutions.* Any two minimal graded projective
+resolutions of {lean}`M` whose terms have bounded-below gradings are isomorphic as chain complexes
+in {lean}`GradedModuleCat 𝒜`. -/
 noncomputable def IsMinimal.isoOfMinimal
     {r₂ : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 M.grading}
     (hr₁ : r.IsMinimal) (hr₂ : r₂.IsMinimal)
@@ -219,7 +225,7 @@ noncomputable def IsMinimal.isoOfMinimal
   asIso (r.toProjectiveResolution.homotopyEquiv r₂.toProjectiveResolution).hom
 
 /-- The comparison isomorphism of minimal resolutions uses the forward chain map of
-`ProjectiveResolution.homotopyEquiv`. -/
+{name}`ProjectiveResolution.homotopyEquiv`. -/
 theorem IsMinimal.isoOfMinimal_hom
     {r₂ : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 M.grading}
     (hr₁ : r.IsMinimal) (hr₂ : r₂.IsMinimal)
@@ -251,8 +257,8 @@ theorem IsMinimal.isoOfMinimal_inv_π
       r₂.toProjectiveResolution.π := by
   rw [Iso.inv_comp_eq, hr₁.isoOfMinimal_hom_π]
 
-/-- **Termwise uniqueness of minimal graded projective resolutions.** Any two minimal graded
-projective resolutions of `M` whose terms have bounded-below gradings have isomorphic terms in
+/-- *Termwise uniqueness of minimal graded projective resolutions.* Any two minimal graded
+projective resolutions of {lean}`M` whose terms have bounded-below gradings have isomorphic terms in
 every homological degree. -/
 noncomputable def IsMinimal.termObjIso
     {r₂ : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 M.grading}
@@ -264,8 +270,11 @@ noncomputable def IsMinimal.termObjIso
     (HomologicalComplex.eval _ _ n).mapIso (hr₁.isoOfMinimal hr₂ hb₁ hb₂) ≪≫
     r₂.toProjectiveResolutionXIso n
 
-/-- In homological degree `n`, `termObjIso` conjugates the `n`th component of `isoOfMinimal` by the
-term identifications `toProjectiveResolutionXIso`. -/
+/-- In homological degree {lean}`n`,
+{name (full := TauCeti.GradedProjectiveResolution.IsMinimal.termObjIso)}`termObjIso` conjugates the
+{lean}`n`th component of
+{name (full := TauCeti.GradedProjectiveResolution.IsMinimal.isoOfMinimal)}`isoOfMinimal` by the term
+identifications {name}`toProjectiveResolutionXIso`. -/
 theorem IsMinimal.termObjIso_hom
     {r₂ : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 M.grading}
     (hr₁ : r.IsMinimal) (hr₂ : r₂.IsMinimal)
@@ -329,8 +338,8 @@ theorem IsMinimal.termObjIso_zero_inv_comp_augmentation
     (hr₁.termObjIso hr₂ hb₁ hb₂ 0).inv ≫ r.augmentation = r₂.augmentation := by
   rw [Iso.inv_comp_eq, hr₁.termObjIso_zero_hom_comp_augmentation]
 
-/-- Over a nonnegatively graded algebra, any two minimal graded projective resolutions of `M` with
-finitely generated terms are isomorphic as chain complexes. -/
+/-- Over a nonnegatively graded algebra, any two minimal graded projective resolutions of {lean}`M`
+with finitely generated terms are isomorphic as chain complexes. -/
 noncomputable def IsMinimal.isoOfMinimalOfModuleFinite
     {r₂ : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 M.grading}
     (hneg : ∀ p < 0, 𝒜 p = ⊥)
@@ -341,8 +350,10 @@ noncomputable def IsMinimal.isoOfMinimalOfModuleFinite
     (fun n ↦ InternalGrading.exists_piece_eq_bot_of_lt_of_moduleFinite 𝒜 hneg (G := r.grading n))
     (fun n ↦ InternalGrading.exists_piece_eq_bot_of_lt_of_moduleFinite 𝒜 hneg (G := r₂.grading n))
 
-/-- `isoOfMinimalOfModuleFinite` specializes `isoOfMinimal` using the automatic lower bounds on
-finitely generated modules over a nonnegatively graded algebra. -/
+/-- {name}`IsMinimal.isoOfMinimalOfModuleFinite`
+specializes {name (full := TauCeti.GradedProjectiveResolution.IsMinimal.isoOfMinimal)}`isoOfMinimal`
+using the automatic lower bounds on finitely generated modules over a nonnegatively graded algebra.
+-/
 @[simp]
 theorem IsMinimal.isoOfMinimalOfModuleFinite_eq_isoOfMinimal
     {r₂ : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 M.grading}
@@ -357,8 +368,8 @@ theorem IsMinimal.isoOfMinimalOfModuleFinite_eq_isoOfMinimal
           (G := r₂.grading n)) :=
   (rfl)
 
-/-- Over a nonnegatively graded algebra, any two minimal graded projective resolutions of `M` with
-finitely generated terms have isomorphic terms in every homological degree. -/
+/-- Over a nonnegatively graded algebra, any two minimal graded projective resolutions of {lean}`M`
+with finitely generated terms have isomorphic terms in every homological degree. -/
 noncomputable def IsMinimal.termObjIsoOfModuleFinite
     {r₂ : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 M.grading}
     (hneg : ∀ p < 0, 𝒜 p = ⊥)
@@ -370,8 +381,10 @@ noncomputable def IsMinimal.termObjIsoOfModuleFinite
     (fun n ↦ InternalGrading.exists_piece_eq_bot_of_lt_of_moduleFinite 𝒜 hneg (G := r₂.grading n))
     n
 
-/-- `termObjIsoOfModuleFinite` specializes `termObjIso` using the automatic lower bounds on finitely
-generated modules over a nonnegatively graded algebra. -/
+/-- {name}`IsMinimal.termObjIsoOfModuleFinite`
+specializes {name (full := TauCeti.GradedProjectiveResolution.IsMinimal.termObjIso)}`termObjIso`
+using the automatic lower bounds on finitely generated modules over a nonnegatively graded algebra.
+-/
 @[simp]
 theorem IsMinimal.termObjIsoOfModuleFinite_eq_termObjIso
     {r₂ : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 M.grading}

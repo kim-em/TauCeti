@@ -11,13 +11,16 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Matrix
 -- Unfold the specialized basis locally to apply Mathlib's base-change matrix theorem.
 import all TauCeti.Algebra.Polynomial.Laurent.Specialization
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specializing the graded Cartan matrix
 
 The graded Cartan matrix has Laurent-polynomial entries. Specializing the projective and module
-bases coefficientwise shows that its value at a unit `ε` is the matrix of the specialized Cartan
-map. At `q = 1`, the forgetful square identifies this matrix with the ordinary Cartan matrix
+bases coefficientwise shows that its value at a unit $`\varepsilon` is the matrix of the specialized
+Cartan map. At $`q = 1`, the forgetful square identifies this matrix with the ordinary Cartan matrix
 whenever forgetting grading carries the two specialized bases to the chosen ordinary bases.
 
 No assertion that forgetting grading is an equivalence is needed. The basis compatibility
@@ -28,10 +31,10 @@ bases.
 
 ## Main results
 
-* `TauCeti.toMatrix_gradedCartanMapSpecialized`: specialization evaluates every entry of the
-  graded Cartan matrix.
-* `TauCeti.toMatrix_cartanMap_eq_map_gradedCartanMatrix`: at `q = 1`, compatible graded and
-  ordinary bases give the ordinary Cartan matrix.
+* {forward}`TauCeti.toMatrix_gradedCartanMapSpecialized`: specialization evaluates every entry of
+  the graded Cartan matrix.
+* {forward}`TauCeti.toMatrix_cartanMap_eq_map_gradedCartanMatrix`: at $`q = 1`, compatible graded
+  and ordinary bases give the ordinary Cartan matrix.
 
 The convention is that rows are module coordinates and columns are projective coordinates, as in
 Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", Section 2.2.
@@ -52,9 +55,9 @@ variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
 
 variable {I : Type uI} {J : Type uJ} [Fintype I] [DecidableEq I] [Finite J]
 
-/-- **Specializing the graded Cartan matrix evaluates its entries.** The matrix of the Cartan map
-specialized at `q = ε`, in the coefficientwise-specialized bases, is obtained by evaluating the
-Laurent-polynomial graded Cartan matrix at `ε`. -/
+/-- *Specializing the graded Cartan matrix evaluates its entries.* The matrix of the Cartan map
+specialized at $`q = \varepsilon`, in the coefficientwise-specialized bases, is obtained by
+evaluating the Laurent-polynomial graded Cartan matrix at {lean}`ε`. -/
 theorem toMatrix_gradedCartanMapSpecialized (ε : ℤˣ)
     (bP : Module.Basis I (LaurentPolynomial ℤ)
       (LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)))
@@ -83,9 +86,9 @@ theorem toMatrix_gradedCartanMapSpecialized (ε : ℤˣ)
   rw [Matrix.map_apply, Matrix.map_apply, LinearMap.toMatrix_apply, gradedCartanMatrix_apply]
   rfl
 
-/-- **At `q = 1`, forgetting grading recovers the ordinary Cartan matrix.** Suppose the
+/-- *At $`q = 1`, forgetting grading recovers the ordinary Cartan matrix.* Suppose the
 coefficientwise specializations of graded projective and module bases become chosen bases of
-ordinary projective `K₀` and module `G₀` after forgetting grading. Then evaluating the graded
+ordinary projective $`K_0` and module $`G_0` after forgetting grading. Then evaluating the graded
 Cartan matrix at one gives the matrix of the ordinary Cartan map in those bases. -/
 theorem toMatrix_cartanMap_eq_map_gradedCartanMatrix
     (bP : Module.Basis I (LaurentPolynomial ℤ)

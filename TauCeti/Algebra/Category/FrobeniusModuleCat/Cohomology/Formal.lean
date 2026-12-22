@@ -10,17 +10,19 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.Matrix.Basic
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.SemilinearEquiv
 public import TauCeti.RingTheory.LaurentSeries.DifferenceEquation.Formal
 
+set_option doc.verso true
+
 /-!
 # Vanishing of formal difference cohomology
 
-For a difference module over the Laurent field, the differential `Φ - 1` is invertible
-if a positive iterate of `Φ` or `Φ⁻¹` raises the order in a Laurent basis. For a system
-`σ(x) = Ax`, invertibility holds when either `A` or `A⁻¹` has entries of positive order.
+For a difference module over the Laurent field, the differential $`\Phi - 1` is invertible
+if a positive iterate of $`\Phi` or $`\Phi^{-1}` raises the order in a Laurent basis. For a system
+$`\sigma(x) = Ax`, invertibility holds when either $`A` or $`A^{-1}` has entries of positive order.
 This applies to both signs of a nonzero integral slope in the normal form
-`A = X^d C`, with `C` invertible and constant. The kernel and cokernel give the
+$`A = X^d C`, with $`C` invertible and constant. The kernel and cokernel give the
 vanishing of the two difference cohomology groups.
 
-See Ramis, Sauloy and Zhang, *Local analytic classification of q-difference equations*,
+See Ramis, Sauloy and Zhang, _Local analytic classification of q-difference equations_,
 §3.1.1 and Appendix A.7.
 -/
 
@@ -109,8 +111,8 @@ theorem frobeniusSubOne_bijective_of_systemMatrix_mem_lattice
   · simpa only [Function.comp_def, hcoord] using
       (A⁻¹.val.mulVec_rescale_sub_bijective q h).comp e.bijective
 
-/-- A formal system with matrix `X^d C`, where `C` is constant and invertible and
-`d ≠ 0`, has bijective difference differential. -/
+/-- A formal system with matrix $`X^d C`, where {lean}`C` is constant and invertible and
+$`d \ne 0`, has bijective difference differential. -/
 theorem frobeniusSubOne_bijective_of_systemMatrix_eq_monomial (d : ℤ) (C : GL ι K)
     (hd : d ≠ 0)
     (hA : (N.systemMatrix b).val =

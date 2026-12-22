@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.FGModuleCat.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Minimal
 import TauCeti.CategoryTheory.ObjectProperty.Retract
 
+set_option doc.verso true
+
 /-!
 # Minimal reductions of maps of finitely generated modules
 
@@ -18,7 +20,7 @@ The original map factors through the reduced map in each case.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Chapter I, Section 2, Theorems 2.2 and 2.4.
 -/
 

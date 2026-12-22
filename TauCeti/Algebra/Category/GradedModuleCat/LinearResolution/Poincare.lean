@@ -9,16 +9,19 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.MinimalResolut
 public import TauCeti.Algebra.Category.GradedModuleCat.SimpleFamily
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Poincare.Basic
 import TauCeti.Algebra.Category.GradedModuleCat.Ext.EulerAdmissible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting linear resolutions by bigraded Ext Poincaré series
 
-For a minimal graded projective resolution with finite-dimensional terms over a nonnegatively
-graded algebra, linearity is equivalent to diagonal support of the full bigraded Ext Poincaré
-series against every finite simple target concentrated in degree zero.  The coefficient in
-bidegree `(n,j)` is `dim_k Extⁿ(M,S{j})`, so diagonal support retains precisely the off-diagonal
-vanishing data needed for the converse; the one-variable diagonal Poincaré polynomial alone does
-not retain that data.
+For a minimal graded projective resolution with finite-dimensional terms over a nonnegatively graded
+algebra, linearity is equivalent to diagonal support of the full bigraded Ext Poincaré series
+against every finite simple target concentrated in degree zero. The coefficient in bidegree $`(n,j)`
+is $`\dim_k \operatorname{Ext}^n(M, S\{j\})`, so diagonal support retains precisely the off-diagonal
+vanishing data needed for the converse; the one-variable diagonal Poincaré polynomial alone does not
+retain that data.
 
 The statement assumes graded Euler-admissibility for the simple targets being tested.  This makes
 the Poincaré series finite without replacing Ext-vanishing by a totalized infinite sum.
@@ -29,21 +32,23 @@ bigraded Ext Poincaré matrix is diagonal.
 
 ## Main results
 
-* `TauCeti.GradedProjectiveResolution.IsMinimal.isLinear_iff_isDiagonal_bigradedExtPoincareSeries`:
+* {forward}`TauCeti.GradedProjectiveResolution.IsMinimal.isLinear_iff_isDiagonal_bigradedExtPoincareSeries`:
   diagonal support of the bigraded Ext Poincaré series detects linearity.
-* `IsMinimal.coeff_bigradedExtPoincareSeries_eq_zero_of_lt_of_bddBelow` and
-  `IsMinimal.coeff_bigradedExtPoincareSeries_eq_zero_of_lt` give vanishing below a shifted
-  diagonal for bounded-below resolution terms and in particular for finite-dimensional terms.
-* `TauCeti.forall_isLinear_iff_bigradedExtPoincareMatrix_isDiagonal`: simultaneous linearity of
-  chosen minimal resolutions is equivalent to diagonal support of every matrix entry.
-* `TauCeti.forall_exists_isLinear_iff_bigradedExtPoincareMatrix_isDiagonal`: over a semisimple
-  degree-zero part, the same criterion without a preselected family of resolutions.
+* {forward (full := TauCeti.GradedProjectiveResolution.IsMinimal.coeff_bigradedExtPoincareSeries_eq_zero_of_lt_of_bddBelow)}`IsMinimal.coeff_bigradedExtPoincareSeries_eq_zero_of_lt_of_bddBelow`
+  and
+  {forward (full := TauCeti.GradedProjectiveResolution.IsMinimal.coeff_bigradedExtPoincareSeries_eq_zero_of_lt)}`IsMinimal.coeff_bigradedExtPoincareSeries_eq_zero_of_lt`
+  give vanishing below a shifted diagonal for bounded-below resolution terms and in particular for
+  finite-dimensional terms.
+* {forward}`TauCeti.forall_isLinear_iff_bigradedExtPoincareMatrix_isDiagonal`: simultaneous
+  linearity of chosen minimal resolutions is equivalent to diagonal support of every matrix entry.
+* {forward}`TauCeti.forall_exists_isLinear_iff_bigradedExtPoincareMatrix_isDiagonal`: over a
+  semisimple degree-zero part, the same criterion without a preselected family of resolutions.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for the diagonal bigraded Ext criterion for linear resolutions.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for minimal graded
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for minimal graded
   projective resolutions and graded Nakayama.
 -/
 
@@ -61,8 +66,8 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {r : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 M.grading}
   [HasExt.{w} (GradedModuleCat.{v} 𝒜)] [∀ n, Module.Finite k (r.X n)]
 
-/-- **A minimal resolution is linear exactly when its simple-target bigraded Ext Poincaré
-series are diagonal.**  The targets range over finite simple graded modules concentrated in
+/-- *A minimal resolution is linear exactly when its simple-target bigraded Ext Poincaré
+series are diagonal.*  The targets range over finite simple graded modules concentrated in
 degree zero.  Graded Euler-admissibility makes each full bigraded series finite; any valid
 cohomological truncation bound computes the same series. -/
 theorem IsMinimal.isLinear_iff_isDiagonal_bigradedExtPoincareSeries (hr : r.IsMinimal)
@@ -99,9 +104,9 @@ theorem IsMinimal.isLinear_iff_isDiagonal_bigradedExtPoincareSeries (hr : r.IsMi
       ((GradedModuleCat.shiftPowIso 𝒜 j).app N) n).symm.injective.subsingleton
 
 omit [∀ n, Module.Finite k (r.X n)] in
-/-- If `M` vanishes below degree `c` and its minimal resolution has terms bounded below, every
-truncation of the bigraded Ext Poincaré series against a degree-zero target vanishes below
-`j = c + m`. The lower bound may vary with the term. -/
+/-- If {lean}`M` vanishes below degree {lean}`c` and its minimal resolution has terms bounded below,
+every truncation of the bigraded Ext Poincaré series against a degree-zero target vanishes below
+$`j = c + m`. The lower bound may vary with the term. -/
 theorem IsMinimal.coeff_bigradedExtPoincareSeries_eq_zero_of_lt_of_bddBelow
     (hr : r.IsMinimal) {c : ℤ} (hM : ∀ p < c, M.grading.piece p = ⊥)
     (hb : ∀ n, ∃ l : ℤ, ∀ p < l, (r.grading n).piece p = ⊥)
@@ -116,7 +121,7 @@ theorem IsMinimal.coeff_bigradedExtPoincareSeries_eq_zero_of_lt_of_bddBelow
     have := hr.subsingleton_gradedExt_of_lt_of_bddBelow hM hb hN hjm
     rw [coeff_bigradedExtPoincareSeries, Module.finrank_zero_of_subsingleton, ite_self]
 
-/-- Finite-dimensional terms supply the lower bounds automatically. In particular, if `M`
+/-- Finite-dimensional terms supply the lower bounds automatically. In particular, if {lean}`M`
 vanishes in negative degrees, every truncation of the bigraded Ext Poincaré series against
 a degree-zero target vanishes below the diagonal. -/
 theorem IsMinimal.coeff_bigradedExtPoincareSeries_eq_zero_of_lt (hr : r.IsMinimal) {c : ℤ}
@@ -141,8 +146,8 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   [HasExt.{uA} (GradedModuleCat.{uA} 𝒜)]
   {I : Type uI}
 
-/-- **Chosen minimal resolutions of an exhaustive simple family are linear exactly when every
-entry of its full bigraded Ext Poincaré matrix is diagonal.** The family is exhaustive up to
+/-- *Chosen minimal resolutions of an exhaustive simple family are linear exactly when every
+entry of its full bigraded Ext Poincaré matrix is diagonal.* The family is exhaustive up to
 internal shift, while its chosen representatives are concentrated in degree zero. The matrix
 uses any common cohomological Ext bound. -/
 theorem forall_isLinear_iff_bigradedExtPoincareMatrix_isDiagonal
@@ -183,15 +188,15 @@ theorem forall_isLinear_iff_bigradedExtPoincareMatrix_isDiagonal
     exact (extLinearEquivOfIso k (Iso.refl (S i).obj)
       ((GradedModuleCat.shiftPowIso 𝒜 p).app (S j).obj).symm n).injective.subsingleton
 
-/-- **Bigraded Ext detects linear resolutions over a semisimple degree-zero part.** Suppose that
-`A` is finite-dimensional and nonnegatively graded, with semisimple degree-zero part. For an
+/-- *Bigraded Ext detects linear resolutions over a semisimple degree-zero part.* Suppose that
+{lean}`A` is finite-dimensional and nonnegatively graded, with semisimple degree-zero part. For an
 exhaustive family of finite simple modules concentrated in degree zero, every simple admits a
 linear graded projective resolution if and only if every entry of the full bigraded Ext Poincare
 matrix has diagonal support.
 
-Unlike `TauCeti.forall_isLinear_iff_bigradedExtPoincareMatrix_isDiagonal`, this statement does not
-take a preselected family of minimal resolutions: their existence, with finite-dimensional terms,
-follows from semisimplicity of the degree-zero part. -/
+Unlike {name}`TauCeti.forall_isLinear_iff_bigradedExtPoincareMatrix_isDiagonal`, this statement does
+not take a preselected family of minimal resolutions: their existence, with finite-dimensional
+terms, follows from semisimplicity of the degree-zero part. -/
 theorem forall_exists_isLinear_iff_bigradedExtPoincareMatrix_isDiagonal
     [IsSemisimpleRing (𝒜 0)] [Module.Finite k A]
     (S : I → (gradedFiniteModules 𝒜).FullSubcategory) (hS : IsExhaustiveGradedSimpleFamily S)

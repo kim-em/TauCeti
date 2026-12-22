@@ -13,23 +13,25 @@ import TauCeti.Algebra.Subalgebra.Center.Basic
 import TauCeti.CategoryTheory.Exact.ExtOrthogonal.AdditiveClosure
 import TauCeti.RingTheory.Artinian.Subalgebra
 
+set_option doc.verso true
+
 /-!
 # The bounded Auslander–Reiten correspondence
 
 For an Artin algebra, taking the double Ext perpendicular identifies tilting additive
-classes of projective dimension at most `n` with contravariantly finite resolving
+classes of projective dimension at most $`n` with contravariantly finite resolving
 subcategories of the same bound. Dually, cotilting additive classes of injective
-dimension at most `n` correspond to covariantly finite coresolving subcategories
+dimension at most $`n` correspond to covariantly finite coresolving subcategories
 of the same bound.
 
-All object properties and dimensions are computed in `FGModuleCat`. Working with additive
+All object properties and dimensions are computed in {name}`FGModuleCat`. Working with additive
 closures avoids choosing representatives or multiplicities of indecomposable summands.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Theorem 5.5.
-* O. Iyama and X. Zhang, *Tilting modules over Auslander–Gorenstein algebras*,
+* O. Iyama and X. Zhang, _Tilting modules over Auslander–Gorenstein algebras_,
   Pacific Journal of Mathematics 298 (2019), 399–416, Theorem 2.1.
 -/
 

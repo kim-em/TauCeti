@@ -10,19 +10,21 @@ public import TauCeti.Algebra.Module.ProjectiveCover.Multiplicity
 import TauCeti.Algebra.Category.GradedModuleCat.Concentrated
 import TauCeti.RingTheory.Idempotents.Hom
 
+set_option doc.verso true
+
 /-!
 # Idempotent coordinates of simple heads over a general field
 
-If the idempotent projective `Ae` covers a simple graded module `S` concentrated in degree zero,
-then the idempotent graded dimension of `S` is the constant `dim_k End_A(S)`. Thus the diagonal
-in the graded projective/simple pairing need not be one over a nonsplitting field.
+If the idempotent projective $`Ae` covers a simple graded module $`S` concentrated in degree zero,
+then the idempotent graded dimension of $`S` is the constant $`\dim_k \operatorname{End}_A(S)`. Thus
+the diagonal in the graded projective/simple pairing need not be one over a nonsplitting field.
 
-The calculation combines evaluation at `e` with the projective-cover Hom dimension formula
-`TauCeti.IsProjectiveCover.finrank_linearMap_eq_finrank_end`.
+The calculation combines evaluation at $`e` with the projective-cover Hom dimension formula
+{name}`TauCeti.IsProjectiveCover.finrank_linearMap_eq_finrank_end`.
 
 ## References
 
-* Peter Webb, *A Course in Finite Group Representation Theory*, Section 7.4, for the
+* Peter Webb, _A Course in Finite Group Representation Theory_, Section 7.4, for the
   division-endomorphism correction to the projective/simple pairing.
 -/
 
@@ -37,9 +39,9 @@ universe uk uA v
 variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} {e : A}
 
-/-- If `Ae` covers the degree-zero simple `S`, its idempotent graded dimension is the constant
-dimension of the division algebra `End_A(S)`. The cover concerns the actual underlying modules;
-no scalar action of this division algebra on other Hom spaces is asserted. -/
+/-- If $`Ae` covers the degree-zero simple {lean}`S`, its idempotent graded dimension is the
+constant dimension of the division algebra $`\operatorname{End}_A(S)`. The cover concerns the actual
+underlying modules; no scalar action of this division algebra on other Hom spaces is asserted. -/
 theorem smulGradedDimension_eq_C_finrank_end_of_isProjectiveCover
     (S : GradedModuleCat.{v} 𝒜) [Module.Finite k S] [IsSimpleModule A S]
     (he : IsIdempotentElem e)

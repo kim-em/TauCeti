@@ -8,18 +8,20 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 
+set_option doc.verso true
+
 /-!
 # Homogeneous extensions into injective graded modules
 
-Injectivity in the graded module category extends maps of every degree, not only degree zero:
-a degree-`p` map into `I` is a degree-zero map into `I{-p}`. Grading shifts preserve injectivity
-because they are autoequivalences. These extensions allow one to construct homotopies with
-values in graded-injective differential modules.
+Injectivity in the graded module category extends maps of every degree, not only degree zero: a
+degree-$`p` map into $`I` is a degree-zero map into $`I\{-p\}`. Grading shifts preserve injectivity
+because they are autoequivalences. These extensions allow one to construct homotopies with values in
+graded-injective differential modules.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
-* The Tau Ceti contributors, `TauCeti.Algebra.Category.GradedModuleCat.Projective`:
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
+* The Tau Ceti contributors, {module -checked}`TauCeti.Algebra.Category.GradedModuleCat.Projective`:
   the extension argument is dual to its homogeneous lifting for graded-projectives.
 -/
 

@@ -7,15 +7,20 @@ module
 
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero finitely generated modules
 
-A finitely generated module is a zero object of the category of finitely generated modules
-exactly when its carrier is subsingleton. The zero object of `FGModuleCat` itself comes from the
-`ContainsZero` instance for `ModuleCat.isFG` in `TauCeti.Algebra.Category.FGModuleCat.Basic`.
-Over a nontrivial ring the zero object has finrank zero (`finrank_zero`). Over a trivial ring
-every module has finrank one.
+A finitely generated module is a zero object of the category of finitely generated modules exactly
+when its carrier is subsingleton. The zero object of {name}`FGModuleCat` itself comes from the
+{name (full := CategoryTheory.ObjectProperty.ContainsZero)}`ContainsZero` instance for
+{name}`ModuleCat.isFG` in {module -checked}`TauCeti.Algebra.Category.FGModuleCat.Basic`. Over a
+nontrivial ring the zero object has finrank zero
+({forward (full := FGModuleCat.finrank_zero)}`finrank_zero`). Over a trivial ring every module has
+finrank one.
 -/
 
 public section

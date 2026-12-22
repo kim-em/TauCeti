@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.SemilinearEquiv
 public import TauCeti.Algebra.Module.Lattice
 
+set_option doc.verso true
+
 /-!
 # Invariant lattices in difference modules
 
@@ -31,7 +33,7 @@ attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEqu
 variable {K : Type u} [Field K] {τ : K ≃+* K}
 variable (R : Type u) [CommRing R] [Algebra R K]
 
-/-- A difference module has an invariant lattice if some full lattice over `R` is preserved
+/-- A difference module has an invariant lattice if some full lattice over {lean}`R` is preserved
 by the Frobenius and its inverse. -/
 def HasInvariantLattice (M : FrobeniusModuleCat (τ : K →+* K)) : Prop :=
   ∃ L : Submodule R M.carrier, L.IsFullLattice K ∧

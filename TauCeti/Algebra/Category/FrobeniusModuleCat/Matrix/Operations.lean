@@ -15,22 +15,28 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix rules for operations on linearized Frobenius modules
 
-In a finite basis a linearized Frobenius module has a system matrix `A`, for which the Frobenius
-acts on coordinates by `v ↦ A⁻¹ σ(v)`. This file computes the system matrices of the modules
-built by the operations on linearized Frobenius modules, in the bases built from given bases:
+In a finite basis a linearized Frobenius module has a system matrix $`A`, for which the Frobenius
+acts on coordinates by $`v \mapsto A^{-1} \sigma(v)`. This file computes the system matrices of the
+modules built by the operations on linearized Frobenius modules, in the bases built from given
+bases:
 
-* the direct sum `M ⊞ N` has the block diagonal matrix `fromBlocks A 0 0 B`;
-* the tensor product `M ⊗ N` has the Kronecker product `A ⊗ₖ B`, and the unit has matrix `1`;
-* the dual `M.dual` has the inverse transpose `(A⁻¹)ᵀ` in the dual basis;
-* the base change along `f` with `f ∘ σ = σ' ∘ f` has the matrix `f(A)`.
+* the direct sum $`M \boxplus N` has the block diagonal matrix
+  $`\operatorname{fromBlocks}(A, 0, 0, B)`;
+* the tensor product $`M \otimes N` has the Kronecker product $`A \otimes_k B`, and the unit has
+  matrix $`1`;
+* the dual $`\operatorname{dual}(M)` has the inverse transpose $`(A^{-1})^T` in the dual basis;
+* the base change along $`f` with $`f \circ \sigma = \sigma' \circ f` has the matrix $`f(A)`.
 
 ## References
 
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, Ann. Sci. ÉNS 36 (2003), §1.1.2.
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, Ann. Sci. ÉNS 36 (2003), §1.1.2.
 -/
 
 public section
@@ -52,8 +58,9 @@ section Biprod
 
 attribute [local instance] preservesBinaryBiproducts_of_preservesBiproducts
 
-/-- The basis of the direct sum `M ⊞ N` indexed by `ι ⊕ κ`, made of the images of the bases
-`b` and `c` under the two inclusions (`biprodBasis_inl`, `biprodBasis_inr`). -/
+/-- The basis of the direct sum {lean}`M ⊞ N` indexed by $`\iota \oplus \kappa`, made of the images
+of the bases {lean}`b` and {lean}`c` under the two inclusions ({forward}`biprodBasis_inl`,
+{forward}`biprodBasis_inr`). -/
 def biprodBasis : Basis (ι ⊕ κ) R (M ⊞ N).carrier :=
   (b.prod c).map ((forget σ).mapBiprod M N ≪≫
     ModuleCat.biprodIsoProd ((forget σ).obj M) ((forget σ).obj N)).toLinearEquiv.symm
@@ -92,7 +99,7 @@ theorem biprodBasis_inr (k : κ) :
 
 variable [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- The system matrix of a direct sum, in the basis `biprodBasis b c`, is the block diagonal
+/-- The system matrix of a direct sum, in the basis {lean}`biprodBasis b c`, is the block diagonal
 matrix of the system matrices. -/
 @[simp]
 theorem coe_systemMatrix_biprod :
@@ -142,7 +149,7 @@ theorem coe_systemMatrix_tensorObj :
     simp only [U, GeneralLinearGroup.kronecker, Units.inv_mk, kroneckerMap_apply, A, B]
   exact (DFunLike.congr_fun (tensor_frobenius M N) _).trans key
 
-/-- The unit linearized Frobenius module has system matrix `1` in its standard basis. -/
+/-- The unit linearized Frobenius module has system matrix $`1` in its standard basis. -/
 @[simp]
 theorem systemMatrix_tensorUnit :
     (𝟙_ (FrobeniusModuleCat σ)).systemMatrix (Basis.singleton Unit R) = 1 := by
@@ -159,7 +166,7 @@ section Dual
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- The system matrix of the dual, in the dual basis, is the inverse transpose `(A⁻¹)ᵀ` of the
+/-- The system matrix of the dual, in the dual basis, is the inverse transpose $`(A^{-1})^T` of the
 system matrix. -/
 @[simp]
 theorem coe_systemMatrix_dual [Module.Finite R M.carrier] [Module.Projective R M.carrier] :
@@ -188,8 +195,8 @@ section ExtendScalars
 variable [Fintype ι] [DecidableEq ι]
   {S : Type u} [CommRing S] {σ' : S →+* S} (f : R →+* S) (h : f.comp σ = σ'.comp f)
 
-/-- The base change along `f` of a linearized Frobenius module has, in the base-changed basis,
-the system matrix `f(A)`. -/
+/-- The base change along {lean}`f` of a linearized Frobenius module has, in the base-changed basis,
+the system matrix $`f(A)`. -/
 theorem systemMatrix_extendScalars :
     letI := f.toAlgebra
     ((extendScalars f h).obj M).systemMatrix (b.baseChange S) =

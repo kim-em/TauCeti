@@ -8,28 +8,30 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.Resolution
 public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.GradedDimension
 
+set_option doc.verso true
+
 /-!
 # Degreewise Euler cancellation for linear resolutions
 
 A linear graded projective resolution need not terminate. Over a nonnegatively graded algebra,
-however, its term in homological degree `i` vanishes in every internal degree below `i`.
+however, its term in homological degree $`i` vanishes in every internal degree below $`i`.
 Consequently the Euler calculation is finite in each fixed internal degree, even when there is
 no cohomological vanishing bound.
 
-For a degree-zero idempotent `e`, the formula proved here is
+For a degree-zero idempotent $`e`, the formula proved here is
 
-`dim_k(e M_p) = ∑ i ≤ n, (-1)^i dim_k(e (P_i)_p)` whenever `p ≤ n`.
+$`\dim_k(e M_p) = \sum_{i \le n} (-1)^i \dim_k(e (P_i)_p)` whenever $`p \le n`.
 
-Restriction to `e` retains the coordinates needed for Hilbert and Cartan matrix identities.
-The result before imposing linearity also applies whenever just the next term's degree-`p`
+Restriction to $`e` retains the coordinates needed for Hilbert and Cartan matrix identities.
+The result before imposing linearity also applies whenever just the next term's degree-$`p`
 piece vanishes. Finite-dimensionality is required only for the pieces occurring in the sum.
 No infinite Euler sum, convergence convention, or Euler-admissibility assumption is used.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 2.11, for the Hilbert-series calculation from linear resolutions.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
 -/
 
 public section
@@ -91,7 +93,7 @@ theorem IsLinear.finite_finrankSupport_smul_piece (hr : r.IsLinear)
   exact hi hdim
 
 include he he₀ in
-/-- **Degreewise Euler cancellation for a possibly infinite linear resolution.** Any cutoff
+/-- *Degreewise Euler cancellation for a possibly infinite linear resolution.* Any cutoff
 at least the internal degree gives the same finite alternating dimension sum. This includes
 negative internal degrees, where all the summands and the resolved piece vanish. -/
 theorem IsLinear.sum_range_neg_one_pow_finrank_smul_piece_eq (hr : r.IsLinear)
@@ -104,8 +106,8 @@ theorem IsLinear.sum_range_neg_one_pow_finrank_smul_piece_eq (hr : r.IsLinear)
     (hr.piece_eq_bot_of_lt hneg (by omega))
 
 include he he₀ in
-/-- The degree-`p` dimension of the resolved module is computed through homological degree
-`p.toNat`. Thus the cutoff is explicit and needs no cohomological vanishing witness. -/
+/-- The degree-{lean}`p` dimension of the resolved module is computed through homological degree
+{lean}`p.toNat`. Thus the cutoff is explicit and needs no cohomological vanishing witness. -/
 theorem IsLinear.finrank_smul_piece_eq_sum (hr : r.IsLinear)
     (hneg : ∀ p < 0, 𝒜 p = ⊥) (p : ℤ)
     (hfinite : ∀ i ≤ p.toNat, Module.Finite k ↥(e • (r.grading i).piece p)) :

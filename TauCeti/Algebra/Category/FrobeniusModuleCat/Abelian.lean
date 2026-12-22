@@ -12,6 +12,8 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.Limits
 public import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Equivalence
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.AbelianImages
 
+set_option doc.verso true
+
 /-!
 # The abelian category of difference modules
 
@@ -23,9 +25,9 @@ A short exact sequence splits on underlying modules if the quotient carrier is p
 
 We use Mathlib's preadditive structure on algebras for an additive endofunctor. The proof of
 abelianity follows Sophie Morel's coimage-image argument in
-`Mathlib.Algebra.Category.FGModuleCat.Abelian`, as used in
-`TauCeti.CategoryTheory.Monoidal.Center.Abelian`. The forgetful functor preserves the comparison
-and reflects isomorphisms.
+{module -checked}`Mathlib.Algebra.Category.FGModuleCat.Abelian`, as used in
+{module -checked}`TauCeti.CategoryTheory.Monoidal.Center.Abelian`. The forgetful functor preserves
+the comparison and reflects isomorphisms.
 -/
 
 public section
@@ -66,7 +68,7 @@ instance : HasFiniteBiproducts (FrobeniusModuleCat σ) :=
 instance {J : Type*} [Finite J] : PreservesBiproductsOfShape J (forget σ) :=
   preservesBiproductsOfShape_of_preservesCoproductsOfShape _
 
-/-- Binary direct sums `M ⊞ N` of linearized modules exist for every ring endomorphism. -/
+/-- Binary direct sums $`M \boxplus N` of linearized modules exist for every ring endomorphism. -/
 instance : HasBinaryBiproducts (FrobeniusModuleCat σ) :=
   hasBinaryBiproducts_of_finite_biproducts _
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 
+set_option doc.verso true
+
 /-!
 # Internal shifts and balanced tensor composition
 
@@ -20,7 +22,8 @@ The construction uses the public homogeneous balanced lift and pure-tensor exten
 It applies to independently sized bimodules over three graded algebras. Both directions
 have pure-tensor formulas, and the comparison is natural in the two bimodule maps.
 
-The shift convention is `M{a}_p = M_{p-a}`, as in `GradedModuleCat.shiftObj`.
+The shift convention is $`M\{a\}_p = M_{p-a}`, as in
+{name (full := TauCeti.GradedModuleCat.shiftObj)}`GradedModuleCat.shiftObj`.
 -/
 
 public section

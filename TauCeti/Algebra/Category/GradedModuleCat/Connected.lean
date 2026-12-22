@@ -11,31 +11,35 @@ import TauCeti.Algebra.Category.GradedModuleCat.Reduction
 import TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators
 import TauCeti.Algebra.Module.GradedModule.Nakayama.Basic
 import TauCeti.RingTheory.GradedAlgebra.PositivePart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded projectives over a connected graded algebra are graded free
 
-Let `k` be a field and `A` a `k`-algebra with a nonnegative grading `𝒜 : ℤ → Submodule k A`
-which is **connected**: its degree-zero piece is the line `k · 1`. The algebra need not be
-finite-dimensional; the polynomial ring `k[x]` with `x` in degree one is the motivating example.
+Let $`k` be a field and $`A` a $`k`-algebra with a nonnegative grading
+$`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)` which is *connected*: its degree-zero
+piece is the line $`k \cdot 1`. The algebra need not be finite-dimensional; the polynomial ring
+$`k[x]` with $`x` in degree one is the motivating example.
 
-Every finitely generated graded `A`-module `P` whose underlying module is projective is graded
-free: `P ≅ ⨁ⱼ A{dⱼ}` for finitely many degrees `dⱼ`. Choose homogeneous elements of `P` whose
-classes form a basis of `P / A₊P`; the free graded module on them maps to `P`, and since `A₊`
-leaves only the scalars of `𝒜 0 = k · 1` (`TauCeti.exists_sub_algebraMap_mem_positivePart`), this
-map is bijective modulo `A₊`. A graded map between bounded-below modules with projective target
-that is bijective modulo `A₊` is an isomorphism
-(`TauCeti.GradedModuleCat.isIso_of_bijective_positiveReduction`), and finitely generated graded
-modules over a nonnegatively graded algebra are bounded below.
+Every finitely generated graded $`A`-module $`P` whose underlying module is projective is graded
+free: $`P \cong \bigoplus_j A\{d_j\}` for finitely many degrees $`d_j`. Choose homogeneous elements
+of $`P` whose classes form a basis of $`P / A_+P`; the free graded module on them maps to $`P`, and
+since $`A_+` leaves only the scalars of $`\mathcal{A} 0 = k \cdot 1`
+({name}`TauCeti.exists_sub_algebraMap_mem_positivePart`), this map is bijective modulo $`A_+`. A
+graded map between bounded-below modules with projective target that is bijective modulo $`A_+` is
+an isomorphism ({name}`TauCeti.GradedModuleCat.isIso_of_bijective_positiveReduction`), and finitely
+generated graded modules over a nonnegatively graded algebra are bounded below.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.exists_nonempty_iso_free`: a finitely generated graded module with
-  projective underlying module is graded free on finitely many shifted generators.
+* {forward}`TauCeti.GradedModuleCat.exists_nonempty_iso_free`: a finitely generated graded module
+  with projective underlying module is graded free on finitely many shifted generators.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded
   Nakayama arguments and graded free modules.
 -/
 
@@ -56,8 +60,8 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
 
 include hneg h₀
 
-/-- Over a connected grading, the classes of a family generating a graded module `M` over `A`
-span `M / A₊M` over `k`. -/
+/-- Over a connected grading, the classes of a family generating a graded module {lean}`M` over
+{lean}`A` span $`M / A_+M` over {lean}`k`. -/
 private theorem span_range_mk_eq_top {M : GradedModuleCat.{uA} 𝒜} {ι : Type*} (g : ι → M)
     (hg : Submodule.span A (Set.range g) = ⊤) :
     Submodule.span k (Set.range fun i => (Submodule.Quotient.mk (g i) :
@@ -85,7 +89,7 @@ private theorem span_range_mk_eq_top {M : GradedModuleCat.{uA} 𝒜} {ι : Type*
     exact Submodule.smul_mem _ c hx
 
 /-- Over a connected grading, the classes of the generators of a graded free module span its
-reduction modulo `A₊`. -/
+reduction modulo $`A_+`. -/
 private theorem span_range_mk_freeGenerator_eq_top {I : Type uA} (d : I → ℤ) :
     Submodule.span k (Set.range fun j => (Submodule.Quotient.mk
       (GradedModuleCat.freeGenerator (𝒜 := 𝒜) (d := d) j) :
@@ -101,10 +105,10 @@ private theorem span_range_mk_freeGenerator_eq_top {I : Type uA} (d : I → ℤ)
   rw [hid]
   exact Function.surjective_id
 
-/-- **Finitely generated graded projectives over a connected graded algebra are graded free.**
-If `A` is nonnegatively graded with degree-zero piece `k · 1`, a finitely generated graded module
-`P` whose underlying module is projective is isomorphic to a graded free module `⨁ⱼ A{dⱼ}` on
-finitely many generators. -/
+/-- *Finitely generated graded projectives over a connected graded algebra are graded free.* If
+{lean}`A` is nonnegatively graded with degree-zero piece $`k \cdot 1`, a finitely generated graded
+module {lean}`P` whose underlying module is projective is isomorphic to a graded free module
+$`\bigoplus_j A\{d_j\}` on finitely many generators. -/
 theorem GradedModuleCat.exists_nonempty_iso_free (P : GradedModuleCat.{uA} 𝒜)
     [Module.Finite A P] [Module.Projective A P] :
     ∃ (I : Type uA) (_ : Fintype I) (d : I → ℤ), Nonempty (P ≅ GradedModuleCat.free 𝒜 d) := by

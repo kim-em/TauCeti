@@ -9,29 +9,36 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.Cohomology.Extension
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.SkewLaurent.Ext.Basic
 public import TauCeti.Algebra.Homology.Ext.BaerSum
 public import TauCeti.Algebra.Homology.Ext.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension classes of invertible difference modules via splitting cocycles
 
-Let `R` be a commutative ring equipped with a `Multiplicative ℤ`-action, and let
-`σ : R →+* R` be the action of `ofAdd 1`. For a short exact sequence
-`S : 0 → M → E → N → 0` of invertible difference modules with an `R`-linear splitting
-`s : N →ₗ[R] E`, the identification `extOneAddEquivCokerHom` of `Ext¹(N, M)` with the cokernel of
-`homFrobeniusSubOne N M` sends the extension class of `S` to the class of the splitting cocycle
-`splittingCocycle hS s hs` (see `TauCeti.Algebra.Category.FrobeniusModuleCat.Cohomology.Extension`).
+Let $`R` be a commutative ring equipped with a {lean}`Multiplicative ℤ`-action, and let $`\sigma` (a
+ring homomorphism from $`R` to $`R`) be the action of $`\operatorname{ofAdd}(1)`. For a short exact
+sequence $`S : 0 \to M \to E \to N \to 0` of invertible difference modules with an $`R`-linear
+splitting $`s` (an $`R`-linear map from $`N` to $`E`), the identification
+{forward}`TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom` of $`\operatorname{Ext}^1(N, M)` with
+the cokernel of $`\operatorname{homFrobeniusSubOne}(N, M)` sends the extension class of $`S` to the
+class of the splitting cocycle {name}`TauCeti.FrobeniusModuleCat.splittingCocycle` of $`hS`, $`s`
+and $`hs` (see {module}`TauCeti.Algebra.Category.FrobeniusModuleCat.Cohomology.Extension`).
 
 ## Main results
 
-* `TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom_extClass`: when `S.X₃` is projective over `R`,
-  `extOneAddEquivCokerHom S.X₃ S.X₁ hS.extClass = Submodule.Quotient.mk (splittingCocycle hS s hs)`.
-* `TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom_cocycleExtension`: the extension class of
-  `cocycleExtensionShortComplex M N c` is the class of `c`.
-* `TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom_extClass_baerSum` and
-  `TauCeti.FrobeniusModuleCat.exists_iso_baerSum_cocycleExtension`: the Baer sum of extensions adds
-  their splitting cocycles.
+* {forward}`TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom_extClass`: when $`S.X_3` is projective
+  over $`R`,
+  $`\operatorname{extOneAddEquivCokerHom}(S.X_3, S.X_1)(hS.\operatorname{extClass})
+  = \operatorname{Submodule.Quotient.mk}(\operatorname{splittingCocycle}(hS, s, hs))`.
+* {forward}`TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom_cocycleExtension`: the extension class
+  of $`\operatorname{cocycleExtensionShortComplex}(M, N, c)` is the class of $`c`.
+* {forward}`TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom_extClass_baerSum` and
+  {forward}`TauCeti.FrobeniusModuleCat.exists_iso_baerSum_cocycleExtension`: the Baer sum of
+  extensions adds their splitting cocycles.
 
-Together with `CategoryTheory.ShortComplex.ShortExact.extClass_eq_zero_iff_exists_section`,
-`TauCeti.FrobeniusModuleCat.mk_splittingCocycle_eq_zero_iff` shows that the extension class
+Together with {name}`CategoryTheory.ShortComplex.ShortExact.extClass_eq_zero_iff_exists_section`,
+{name}`TauCeti.FrobeniusModuleCat.mk_splittingCocycle_eq_zero_iff` shows that the extension class
 vanishes exactly when the class of a splitting cocycle does.
 
 ## References
@@ -63,9 +70,9 @@ section ExtClass
 variable [HasExt.{w} (FrobeniusModuleCat
   ((MulSemiringAction.toRingEquiv (Multiplicative ℤ) R (ofAdd (1 : ℤ)) : R →+* R)))]
 
-/-- Over `R[Φ, Φ⁻¹; σ]`, the extension class of a short exact sequence with `R`-linear splitting
-`s` is the class of the two-term resolution composed with the map induced by the splitting
-cocycle. No projectivity is needed. -/
+/-- Over $`R[\Phi, \Phi^{-1}; \sigma]`, the extension class of a short exact sequence with
+{lean}`R`-linear splitting {lean}`s` is the class of the two-term resolution composed with the map
+induced by the splitting cocycle. No projectivity is needed. -/
 private theorem extAddEquiv_extClass_eq_comp
     {S : ShortComplex (FrobeniusModuleCat (σ : R →+* R))} (hS : S.ShortExact)
     (s : S.X₃.carrier →ₗ[R] S.X₂.carrier) (hs : S.g.hom.f.hom.comp s = LinearMap.id) :
@@ -93,8 +100,9 @@ private theorem extAddEquiv_extClass_eq_comp
   rw [Equivalence.extAddEquiv_apply, Ext.mapExactFunctor_extClass]
   exact ModuleCat.extClass_eq_comp_skewLaurentInducedHom_of_splitting.{u, u, u} hS' s' hs' _ hc'
 
-/-- Under `extOneAddEquivCokerHom`, the extension class `hS.extClass` of a short exact sequence
-with `R`-linear splitting `s` is the class of `splittingCocycle hS s hs`. -/
+/-- Under {name}`extOneAddEquivCokerHom`, the extension class {lean}`hS.extClass` of a short exact
+sequence with {lean}`R`-linear splitting {lean}`s` is the class of {lean}`splittingCocycle hS s hs`.
+-/
 theorem extOneAddEquivCokerHom_extClass
     {S : ShortComplex (FrobeniusModuleCat (σ : R →+* R))} (hS : S.ShortExact)
     [Module.Projective R S.X₃.carrier]
@@ -107,8 +115,8 @@ theorem extOneAddEquivCokerHom_extClass
 
 end ExtClass
 
-/-- Under `extOneAddEquivCokerHom`, the extension class of `cocycleExtensionShortComplex M N c` is
-the class of `c`. -/
+/-- Under {name}`extOneAddEquivCokerHom`, the extension class of
+{lean}`cocycleExtensionShortComplex M N c` is the class of {lean}`c`. -/
 @[simp]
 theorem extOneAddEquivCokerHom_cocycleExtension (M N : FrobeniusModuleCat (σ : R →+* R))
     (c : N.carrier →ₗ[R] M.carrier) [Module.Projective R N.carrier]
@@ -125,8 +133,8 @@ section BaerSum
 variable [HasExt.{w} (FrobeniusModuleCat
   ((MulSemiringAction.toRingEquiv (Multiplicative ℤ) R (ofAdd (1 : ℤ)) : R →+* R)))]
 
-/-- Pushing out a short exact sequence along `u : S.X₁ ⟶ M'` composes the splitting cocycle with
-`u`. -/
+/-- Pushing out a short exact sequence along {lean}`u : S.X₁ ⟶ M'` composes the splitting cocycle
+with {lean}`u`. -/
 theorem extOneAddEquivCokerHom_extClass_push
     {S : ShortComplex (FrobeniusModuleCat (σ : R →+* R))} (hS : S.ShortExact)
     [Module.Projective R S.X₃.carrier]
@@ -141,8 +149,8 @@ theorem extOneAddEquivCokerHom_extClass_push
   rw [← AddEquiv.eq_symm_apply] at h1
   rw [h1, extOneAddEquivCokerHom_symm_mk_comp_mk₀]
 
-/-- Pulling back a short exact sequence along `v : N' ⟶ S.X₃` precomposes the splitting cocycle with
-`v`. -/
+/-- Pulling back a short exact sequence along {lean}`v : N' ⟶ S.X₃` precomposes the splitting
+cocycle with {lean}`v`. -/
 theorem extOneAddEquivCokerHom_extClass_pull
     {S : ShortComplex (FrobeniusModuleCat (σ : R →+* R))} (hS : S.ShortExact)
     [Module.Projective R S.X₃.carrier]
@@ -176,8 +184,9 @@ theorem extOneAddEquivCokerHom_extClass_baerSum
 
 end BaerSum
 
-/-- The Baer sum of `cocycleExtensionShortComplex M N c₁` and `cocycleExtensionShortComplex M N c₂`
-is isomorphic (fixing endpoints) to `cocycleExtensionShortComplex M N (c₁ + c₂)`. -/
+/-- The Baer sum of {lean}`cocycleExtensionShortComplex M N c₁` and
+{lean}`cocycleExtensionShortComplex M N c₂` is isomorphic (fixing endpoints) to
+{lean}`cocycleExtensionShortComplex M N (c₁ + c₂)`. -/
 theorem exists_iso_baerSum_cocycleExtension {M N : FrobeniusModuleCat (σ : R →+* R)}
     (c₁ c₂ : N.carrier →ₗ[R] M.carrier) :
     ∃ e : (cocycleExtensionShortComplex M N c₁).baerSum

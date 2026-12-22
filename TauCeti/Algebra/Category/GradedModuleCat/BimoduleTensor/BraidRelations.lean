@@ -7,81 +7,102 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A transfer principle for the Khovanov-Seidel braid relations
 
 The Khovanov-Seidel braid relations are relations between complexes of bimodules in a *graded
-bimodule setting*: the two one-sided inverse products are homotopy equivalent to the unit of
-the setting, the nonadjacent factors commute up to chain homotopy, and the adjacent factors
-satisfy the braid relation up to chain homotopy. A graded bimodule setting is a graded algebra
-`A` with an internal grading `Ξ`: its graded bimodules are the graded modules over the
-enveloping grading `Ξ.tensorProduct Ξ.opposite`, they are combined by the balanced bimodule
-tensor `GradedModuleCat.bimoduleTensor Ξ Ξ Ξ`, and the unit complex of the setting is
-`gradedBimoduleUnitComplex k Ξ`, the regular graded bimodule
-`GradedModuleCat.bimoduleUnit Ξ` placed in cohomological degree zero. The category
-`GradedBimoduleCat` of such a setting is defined in
-`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic`, next to
-`GradedModuleCat.bimoduleTensor`, and the unit complex
-`gradedBimoduleUnitComplex` in `TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Unit`,
-next to `GradedModuleCat.bimoduleUnit`. The pointwise homotopy-monoidal datum
-`GradedBimoduleMonoidalDatum` of a functor on complexes of graded bimodules is defined in
-`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Monoidal`, next to
-`bimoduleMonoidalCategory`.
+bimodule setting*: the two one-sided inverse products are homotopy equivalent to the unit of the
+setting, the nonadjacent factors commute up to chain homotopy, and the adjacent factors satisfy the
+braid relation up to chain homotopy. A graded bimodule setting is a graded algebra $`A` with an
+internal grading $`\Xi`: its graded bimodules are the graded modules over the enveloping grading
+$`\Xi \otimes \Xi^{\mathrm{op}}`, they are combined by the balanced bimodule tensor
+$`\operatorname{bimoduleTensor}(\Xi, \Xi, \Xi)`, and the unit complex of the setting is
+$`\operatorname{gradedBimoduleUnitComplex}(k, \Xi)`, the regular graded bimodule
+$`\operatorname{bimoduleUnit}(\Xi)` placed in cohomological degree zero. The category
+{forward_lean (ns := TauCeti.KhovanovSeidelRelations)}`GradedBimoduleCat` of such a setting is
+defined in {module}`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic`, next to
+{name (full := TauCeti.GradedModuleCat.bimoduleTensor)}`GradedModuleCat.bimoduleTensor`, and the
+unit complex {forward_lean (ns := TauCeti.KhovanovSeidelRelations)}`gradedBimoduleUnitComplex` in
+{module}`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Unit`, next to
+{name (full := TauCeti.GradedModuleCat.bimoduleUnit)}`GradedModuleCat.bimoduleUnit`. The pointwise
+homotopy-monoidal datum
+{forward_lean (ns := TauCeti.KhovanovSeidelRelations)}`GradedBimoduleMonoidalDatum` of a functor on
+complexes of graded bimodules is defined in
+{module}`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Monoidal`, next to
+{name (full := TauCeti.GradedModuleCat.bimoduleMonoidalCategory)}`bimoduleMonoidalCategory`.
 
-`KhovanovSeidelRelations` records the three relations for a family `C` of complexes with
-prescribed inverses `C'` in a graded bimodule setting. The unit of the relations is the unit
-complex `gradedBimoduleUnitComplex k Ξ` of that setting, so the two inverse relations are
-statements about the actual unit of the tensor.
+{forward (full := TauCeti.KhovanovSeidelRelations)}`KhovanovSeidelRelations` records the three
+relations for a family $`C` of complexes with prescribed inverses $`C'` in a graded bimodule
+setting. The unit of the relations is the unit complex
+$`\operatorname{gradedBimoduleUnitComplex}(k, \Xi)` of that setting, so the two inverse relations
+are statements about the actual unit of the tensor.
 
-`KhovanovSeidelRelations.transfer` is the transfer principle. It is stated for a functor `Φ`
-on *complexes* of graded bimodules from a source graded bimodule setting to a target graded
-bimodule setting, together with
+{forward (full := TauCeti.KhovanovSeidelRelations.transfer)}`KhovanovSeidelRelations.transfer` is
+the transfer principle. It is stated for a functor $`\Phi` on _complexes_ of graded bimodules from a
+source graded bimodule setting to a target graded bimodule setting, together with
 
-* a datum `hΦ`, carrying every homotopy equivalence of source complexes to a homotopy
+* a datum $`h\Phi`, carrying every homotopy equivalence of source complexes to a homotopy
   equivalence of image complexes,
-* a pointwise homotopy-monoidal datum `η : GradedBimoduleMonoidalDatum k Ξ₁ Ξ₂ Φ`, a
-  homotopy equivalence for every pair of source complexes `X` and `Y` comparing the target
-  tensor product of the image complexes with the image of the source tensor product, and
-* a unit datum `ε`, a homotopy equivalence comparing the image of the source unit complex
+* a pointwise homotopy-monoidal datum $`\eta` of type
+  {forward_lean (ns := TauCeti.KhovanovSeidelRelations)}`GradedBimoduleMonoidalDatum` for $`k`,
+  $`\Xi_1`, $`\Xi_2` and $`\Phi`, a homotopy equivalence for every pair of source complexes $`X` and
+  $`Y` comparing the target tensor product of the image complexes with the image of the source
+  tensor product, and
+* a unit datum $`\varepsilon`, a homotopy equivalence comparing the image of the source unit complex
   with the target unit complex,
 
 and transports the three relations from the source setting to the target setting, provided the
-image complexes are identified with a target family by the homotopy equivalences `a` and `a'`.
-The two settings need not agree: the target is a second graded algebra, and `Φ` need not be an
+image complexes are identified with a target family by the homotopy equivalences $`a` and $`a'`.
+The two settings need not agree: the target is a second graded algebra, and $`\Phi` need not be an
 equivalence.
 
-`KhovanovSeidelRelations.transferDegreewise` is the degreewise specialisation of the
-principle: the transfer at the functor `H.mapHomologicalComplex c` of an additive functor `H`
-of graded bimodule categories. The functors it covers include the Morita-type equivalences
-realised by a single bimodule, whose action on a complex of bimodules is the degreewise action
-of that equivalence.
+{forward (full := TauCeti.KhovanovSeidelRelations.transferDegreewise)}`KhovanovSeidelRelations.transferDegreewise`
+is the degreewise specialisation of the principle: the transfer at the functor
+{name}`CategoryTheory.Functor.mapHomologicalComplex` applied to $`H` and $`c` of an additive functor
+$`H` of graded bimodule categories. The functors it covers include the Morita-type equivalences
+realised by a single bimodule, whose action on a complex of bimodules is the degreewise action of
+that equivalence.
 
 The four field values of the transferred relations are the public declarations
-`transferInverseForward`, `transferInverseReverse`, `transferCommute` and `transferBraid`,
-and the four projection lemmas `transfer_inverseForward`, `transfer_inverseReverse`,
-`transfer_commute` and `transfer_braid` read those values off the transferred relations; the
-four projection lemmas `transferDegreewise_inverseForward` and its three siblings read them off
-the degreewise transferred relations. The `hom` and the `inv` of each of the four transferred
-equivalences are characterised by the lemmas `transferInverseForward_hom` and
-`transferInverseForward_inv` and their three sibling pairs, in terms of the supplied
-equivalences and the tensor maps.
+{forward (full := TauCeti.KhovanovSeidelRelations.transferInverseForward)}`transferInverseForward`,
+{forward (full := TauCeti.KhovanovSeidelRelations.transferInverseReverse)}`transferInverseReverse`,
+{forward (full := TauCeti.KhovanovSeidelRelations.transferCommute)}`transferCommute` and
+{forward (full := TauCeti.KhovanovSeidelRelations.transferBraid)}`transferBraid`, and the four
+projection lemmas
+{forward (full := TauCeti.KhovanovSeidelRelations.transfer_inverseForward)}`transfer_inverseForward`,
+{forward (full := TauCeti.KhovanovSeidelRelations.transfer_inverseReverse)}`transfer_inverseReverse`,
+{forward (full := TauCeti.KhovanovSeidelRelations.transfer_commute)}`transfer_commute` and
+{forward (full := TauCeti.KhovanovSeidelRelations.transfer_braid)}`transfer_braid` read those values
+off the transferred relations; the four projection lemmas
+{forward (full := TauCeti.KhovanovSeidelRelations.transferDegreewise_inverseForward)}`transferDegreewise_inverseForward`
+and its three siblings read them off the degreewise transferred relations. The $`\hom` and the
+{name}`HomotopyEquiv.inv` of each of the four transferred equivalences are characterised by the
+lemmas
+{forward (full := TauCeti.KhovanovSeidelRelations.transferInverseForward_hom)}`transferInverseForward_hom`
+and
+{forward (full := TauCeti.KhovanovSeidelRelations.transferInverseForward_inv)}`transferInverseForward_inv`
+and their three sibling pairs, in terms of the supplied equivalences and the tensor maps.
 
 ## Scope
 
-The principle is stated for a functor `Φ` on complexes of graded bimodules, with the datum `hΦ`
-that it carries homotopy equivalences to homotopy equivalences. Conjugation of bimodules with a
-tilting bimodule complex is a functor on complexes of bimodules and not an additive functor on
-bimodules, so it is not an instance of the degreewise specialisation `transferDegreewise`, but
-it is an instance of `Φ`. The monoidal and unit compatibilities `η` and `ε` are hypotheses of
-the principle, supplied by each instantiation.
+The principle is stated for a functor $`\Phi` on complexes of graded bimodules, with the datum
+$`h\Phi` that it carries homotopy equivalences to homotopy equivalences. Conjugation of bimodules
+with a tilting bimodule complex is a functor on complexes of bimodules and not an additive functor
+on bimodules, so it is not an instance of the degreewise specialisation
+{forward (full := TauCeti.KhovanovSeidelRelations.transferDegreewise)}`transferDegreewise`, but it
+is an instance of $`\Phi`. The monoidal and unit compatibilities $`\eta` and $`\varepsilon` are
+hypotheses of the principle, supplied by each instantiation.
 
 Naturality of the transferred relations up to chain homotopy, the derived-Koszul comparison,
-spherical twists and graded-`K₀` statements are out of scope.
+spherical twists and graded-$`K_0` statements are out of scope.
 
 ## References
 
-* M. Khovanov and P. Seidel, *Quivers, Floer cohomology, and braid group actions*,
+* M. Khovanov and P. Seidel, _Quivers, Floer cohomology, and braid group actions_,
   [arXiv:math/0006056](https://arxiv.org/abs/math/0006056).
 -/
 
@@ -99,20 +120,20 @@ variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V)
 
 local notation "c" => ComplexShape.up ℤ
 
-/-- The three Khovanov-Seidel relations for a family `C` of complexes of graded bimodules in
-the graded bimodule setting of `Ξ`, with prescribed inverses `C'`: both one-sided inverse
-products `C i ⊗ C' i` and `C' i ⊗ C i` are homotopy equivalent to the unit complex of the
-setting, the nonadjacent factors commute up to chain homotopy, and the adjacent factors
-satisfy the braid relation up to chain homotopy. -/
+/-- The three Khovanov-Seidel relations for a family {lean}`C` of complexes of graded bimodules in
+the graded bimodule setting of {lean}`Ξ`, with prescribed inverses {lean}`C'`: both one-sided
+inverse products $`C i \otimes C' i` and $`C' i \otimes C i` are homotopy equivalent to the unit
+complex of the setting, the nonadjacent factors commute up to chain homotopy, and the adjacent
+factors satisfy the braid relation up to chain homotopy. -/
 structure KhovanovSeidelRelations
     {A : Type uA} [Ring A] [Algebra k A]
     (Ξ : InternalGrading k A ℤ) [GradedAlgebra Ξ.piece]
     (C C' : V → HomologicalComplex (GradedBimoduleCat k Ξ) c) where
-  /-- The forward inverse product `C i ⊗ C' i` is homotopy equivalent to the unit. -/
+  /-- The forward inverse product $`C i \otimes C' i` is homotopy equivalent to the unit. -/
   inverseForward (i : V) : HomotopyEquiv
     (HomologicalComplex.mapBifunctor (C i) (C' i) (GradedModuleCat.bimoduleTensor Ξ Ξ Ξ) c)
     (gradedBimoduleUnitComplex k Ξ)
-  /-- The reverse inverse product `C' i ⊗ C i` is homotopy equivalent to the unit. -/
+  /-- The reverse inverse product $`C' i \otimes C i` is homotopy equivalent to the unit. -/
   inverseReverse (i : V) : HomotopyEquiv
     (HomologicalComplex.mapBifunctor (C' i) (C i) (GradedModuleCat.bimoduleTensor Ξ Ξ Ξ) c)
     (gradedBimoduleUnitComplex k Ξ)
@@ -231,7 +252,7 @@ private def transferBraidRightConj {i j : V}
   (transferBraidLeftConj k Ξ₁ Ξ₂ Φ (i := j) (j := i) a).symm
 
 /-- Transfer of the forward inverse relation of the source family to the target setting: the
-target tensor product `C i ⊗ C' i` is homotopy equivalent to the target unit complex. -/
+target tensor product $`C i \otimes C' i` is homotopy equivalent to the target unit complex. -/
 def transferInverseForward {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V}
     {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂] [Algebra k A₂]
     {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -257,7 +278,7 @@ def transferInverseForward {k : Type w} [CommRing k] {V : Type u} {G : SimpleGra
       ((hΦ (rel.inverseForward i)).trans ε))
 
 /-- Transfer of the reverse inverse relation of the source family to the target setting: the
-target tensor product `C' i ⊗ C i` is homotopy equivalent to the target unit complex. -/
+target tensor product $`C' i \otimes C i` is homotopy equivalent to the target unit complex. -/
 def transferInverseReverse {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V}
     {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂] [Algebra k A₂]
     {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -282,8 +303,8 @@ def transferInverseReverse {k : Type w} [CommRing k] {V : Type u} {G : SimpleGra
     ((η (B' i) (B i)).trans
       ((hΦ (rel.inverseReverse i)).trans ε))
 
-/-- Transfer of the commutation relation of the source family to the target setting: the
-target tensor products `C i ⊗ C j` and `C j ⊗ C i` are homotopy equivalent for nonadjacent
+/-- Transfer of the commutation relation of the source family to the target setting: the target
+tensor products $`C i \otimes C j` and $`C j \otimes C i` are homotopy equivalent for nonadjacent
 vertices. -/
 def transferCommute {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V}
     {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂] [Algebra k A₂]
@@ -308,9 +329,9 @@ def transferCommute {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V}
         (((η (B j) (B i)).symm).trans
           (HomotopyEquiv.mapBifunctor (GradedModuleCat.bimoduleTensor Ξ₂ Ξ₂ Ξ₂) c (a j) (a i)))))
 
-/-- Transfer of the braid relation of the source family to the target setting: the target
-triple tensor products `C i ⊗ C j ⊗ C i` and `C j ⊗ C i ⊗ C j` are homotopy equivalent at
-adjacent vertices. -/
+/-- Transfer of the braid relation of the source family to the target setting: the target triple
+tensor products $`C i \otimes C j \otimes C i` and $`C j \otimes C i \otimes C j` are homotopy
+equivalent at adjacent vertices. -/
 def transferBraid {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V}
     {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂] [Algebra k A₂]
     {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -346,10 +367,10 @@ def transferBraid {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V}
 -- a proof by `rfl` is not available here, because the body of `HomotopyEquiv.mapBifunctor` is
 -- not exposed outside the module that defines it.
 
-/-- The `hom` of the forward inverse transfer is the composite of the tensor map induced by
-the inverses of the identifications `a i` and `a' i`, the `hom` of the monoidal datum
-`η (B i) (B' i)`, the `hom` of the image `hΦ (rel.inverseForward i)` of the source forward
-inverse relation, and the `hom` of the unit datum `ε`. -/
+/-- The $`\hom` of the forward inverse transfer is the composite of the tensor map induced by the
+inverses of the identifications {lean}`a i` and {lean}`a' i`, the $`\hom` of the monoidal datum
+{lean}`η (B i) (B' i)`, the $`\hom` of the image {lean}`hΦ (rel.inverseForward i)` of the source
+forward inverse relation, and the $`\hom` of the unit datum {lean}`ε`. -/
 @[simp] theorem transferInverseForward_hom {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -373,10 +394,10 @@ inverse relation, and the `hom` of the unit datum `ε`. -/
   unfold transferInverseForward
   simp only [HomotopyEquiv.trans_hom, HomotopyEquiv.mapBifunctor_hom, HomotopyEquiv.symm_hom]
 
-/-- The `inv` of the forward inverse transfer is the composite of the `inv` of the unit datum
-`ε`, the `inv` of the image `hΦ (rel.inverseForward i)` of the source forward inverse
-relation, the `inv` of the monoidal datum `η (B i) (B' i)`, and the tensor map induced by the
-identifications `a i` and `a' i`. -/
+/-- The {name}`inv` of the forward inverse transfer is the composite of the {name}`inv` of the unit
+datum {lean}`ε`, the {name}`inv` of the image {lean}`hΦ (rel.inverseForward i)` of the source
+forward inverse relation, the {name}`inv` of the monoidal datum {lean}`η (B i) (B' i)`, and the
+tensor map induced by the identifications {lean}`a i` and {lean}`a' i`. -/
 @[simp] theorem transferInverseForward_inv {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -400,10 +421,10 @@ identifications `a i` and `a' i`. -/
   unfold transferInverseForward
   simp only [HomotopyEquiv.trans_inv, HomotopyEquiv.mapBifunctor_inv, HomotopyEquiv.symm_inv]
 
-/-- The `hom` of the reverse inverse transfer is the composite of the tensor map induced by
-the inverses of the identifications `a' i` and `a i`, the `hom` of the monoidal datum
-`η (B' i) (B i)`, the `hom` of the image `hΦ (rel.inverseReverse i)` of the source reverse
-inverse relation, and the `hom` of the unit datum `ε`. -/
+/-- The $`\hom` of the reverse inverse transfer is the composite of the tensor map induced by the
+inverses of the identifications {lean}`a' i` and {lean}`a i`, the $`\hom` of the monoidal datum
+{lean}`η (B' i) (B i)`, the $`\hom` of the image {lean}`hΦ (rel.inverseReverse i)` of the source
+reverse inverse relation, and the $`\hom` of the unit datum {lean}`ε`. -/
 @[simp] theorem transferInverseReverse_hom {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -427,10 +448,10 @@ inverse relation, and the `hom` of the unit datum `ε`. -/
   unfold transferInverseReverse
   simp only [HomotopyEquiv.trans_hom, HomotopyEquiv.mapBifunctor_hom, HomotopyEquiv.symm_hom]
 
-/-- The `inv` of the reverse inverse transfer is the composite of the `inv` of the unit datum
-`ε`, the `inv` of the image `hΦ (rel.inverseReverse i)` of the source reverse inverse
-relation, the `inv` of the monoidal datum `η (B' i) (B i)`, and the tensor map induced by the
-identifications `a' i` and `a i`. -/
+/-- The {name}`inv` of the reverse inverse transfer is the composite of the {name}`inv` of the unit
+datum {lean}`ε`, the {name}`inv` of the image {lean}`hΦ (rel.inverseReverse i)` of the source
+reverse inverse relation, the {name}`inv` of the monoidal datum {lean}`η (B' i) (B i)`, and the
+tensor map induced by the identifications {lean}`a' i` and {lean}`a i`. -/
 @[simp] theorem transferInverseReverse_inv {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -454,11 +475,11 @@ identifications `a' i` and `a i`. -/
   unfold transferInverseReverse
   simp only [HomotopyEquiv.trans_inv, HomotopyEquiv.mapBifunctor_inv, HomotopyEquiv.symm_inv]
 
-/-- The `hom` of the commutation transfer is the composite of the tensor map induced by the
-inverses of the identifications `a i` and `a j`, the `hom` of the monoidal datum
-`η (B i) (B j)`, the `hom` of the image `hΦ (rel.commute i j hij hadj)` of the source
-commutation relation, the `inv` of the monoidal datum `η (B j) (B i)`, and the tensor map
-induced by the identifications `a j` and `a i`. -/
+/-- The $`\hom` of the commutation transfer is the composite of the tensor map induced by the
+inverses of the identifications {lean}`a i` and {lean}`a j`, the $`\hom` of the monoidal datum
+{lean}`η (B i) (B j)`, the $`\hom` of the image {lean}`hΦ (rel.commute i j hij hadj)` of the source
+commutation relation, the {name}`inv` of the monoidal datum {lean}`η (B j) (B i)`, and the tensor
+map induced by the identifications {lean}`a j` and {lean}`a i`. -/
 @[simp] theorem transferCommute_hom {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -483,11 +504,11 @@ induced by the identifications `a j` and `a i`. -/
   unfold transferCommute
   simp only [HomotopyEquiv.trans_hom, HomotopyEquiv.mapBifunctor_hom, HomotopyEquiv.symm_hom]
 
-/-- The `inv` of the commutation transfer is the composite of the tensor map induced by the
-inverses of the identifications `a j` and `a i`, the `hom` of the monoidal datum
-`η (B j) (B i)`, the `inv` of the image `hΦ (rel.commute i j hij hadj)` of the source
-commutation relation, the `inv` of the monoidal datum `η (B i) (B j)`, and the tensor map
-induced by the identifications `a i` and `a j`. -/
+/-- The {name}`inv` of the commutation transfer is the composite of the tensor map induced by the
+inverses of the identifications {lean}`a j` and {lean}`a i`, the $`\hom` of the monoidal datum
+{lean}`η (B j) (B i)`, the {name}`inv` of the image {lean}`hΦ (rel.commute i j hij hadj)` of the
+source commutation relation, the {name}`inv` of the monoidal datum {lean}`η (B i) (B j)`, and the
+tensor map induced by the identifications {lean}`a i` and {lean}`a j`. -/
 @[simp] theorem transferCommute_inv {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -511,14 +532,14 @@ induced by the identifications `a i` and `a j`. -/
   unfold transferCommute
   simp only [HomotopyEquiv.trans_inv, HomotopyEquiv.mapBifunctor_inv, HomotopyEquiv.symm_inv]
 
-/-- The `hom` of the braid transfer is the composite of the tensor map of the inverses of
-the identifications `a i` and `a j` with the inverse of `a i`, the tensor map of the `hom` of
-the monoidal datum `η (B i) (B j)` with the identity of `Φ.obj (B i)`, the `hom` of the
-monoidal datum `η (mapBifunctor (B i) (B j) …) (B i)`, the `hom` of the image
-`hΦ (rel.braid h)` of the source braid relation, the `inv` of the monoidal datum
-`η (mapBifunctor (B j) (B i) …) (B j)`, the tensor map of the `inv` of the monoidal datum
-`η (B j) (B i)` with the identity of `Φ.obj (B j)`, and the tensor map of the identifications
-`a j` and `a i` with `a j`. -/
+/-- The $`\hom` of the braid transfer is the composite of the tensor map of the inverses of the
+identifications {lean}`a i` and {lean}`a j` with the inverse of {lean}`a i`, the tensor map of the
+$`\hom` of the monoidal datum {lean}`η (B i) (B j)` with the identity of {lean}`Φ.obj (B i)`, the
+$`\hom` of the monoidal datum $`\eta(\operatorname{mapBifunctor}(B(i), B(j)) \ldots, B(i))`, the
+$`\hom` of the image {lean}`hΦ (rel.braid h)` of the source braid relation, the {name}`inv` of the
+monoidal datum $`\eta(\operatorname{mapBifunctor}(B(j), B(i)) \ldots, B(j))`, the tensor map of the
+{name}`inv` of the monoidal datum {lean}`η (B j) (B i)` with the identity of {lean}`Φ.obj (B j)`,
+and the tensor map of the identifications {lean}`a j` and {lean}`a i` with {lean}`a j`. -/
 @[simp] theorem transferBraid_hom {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -556,14 +577,15 @@ monoidal datum `η (mapBifunctor (B i) (B j) …) (B i)`, the `hom` of the image
     HomotopyEquiv.mapBifunctor_inv, HomotopyEquiv.symm_hom, HomotopyEquiv.symm_inv,
     HomotopyEquiv.refl_hom, HomotopyEquiv.refl_inv]
 
-/-- The `inv` of the braid transfer is the composite of the tensor map of the inverses of
-the identifications `a j` and `a i` with the inverse of `a j`, the tensor map of the `hom` of
-the monoidal datum `η (B j) (B i)` with the identity of `Φ.obj (B j)`, the `hom` of the
-monoidal datum `η (mapBifunctor (B j) (B i) …) (B j)`, the `inv` of the image
-`hΦ (rel.braid h)` of the source braid relation, the `inv` of the monoidal datum
-`η (mapBifunctor (B i) (B j) …) (B i)`, the tensor map of the `inv` of the monoidal datum
-`η (B i) (B j)` with the identity of `Φ.obj (B i)`, and the tensor map of the identifications
-`a i` and `a j` with `a i`. -/
+/-- The {name}`inv` of the braid transfer is the composite of the tensor map of the inverses of the
+identifications {lean}`a j` and {lean}`a i` with the inverse of {lean}`a j`, the tensor map of the
+$`\hom` of the monoidal datum {lean}`η (B j) (B i)` with the identity of {lean}`Φ.obj (B j)`, the
+$`\hom` of the monoidal datum $`\eta(\operatorname{mapBifunctor}(B(j), B(i)) \ldots, B(j))`, the
+{name}`inv` of the image {lean}`hΦ (rel.braid h)` of the source braid relation, the {name}`inv` of
+the monoidal datum $`\eta(\operatorname{mapBifunctor}(B(i), B(j)) \ldots, B(i))`, the tensor map of
+the {name}`inv` of the monoidal datum {lean}`η (B i) (B j)` with the identity of
+{lean}`Φ.obj (B i)`, and the tensor map of the identifications {lean}`a i` and {lean}`a j` with
+{lean}`a i`. -/
 @[simp] theorem transferBraid_inv {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -602,15 +624,15 @@ monoidal datum `η (mapBifunctor (B j) (B i) …) (B j)`, the `inv` of the image
     HomotopyEquiv.refl_hom, HomotopyEquiv.refl_inv]
 
 /-- Transfer of the Khovanov-Seidel relations of a source family to a target graded bimodule
-setting. Let `Φ` be a functor on complexes of graded bimodules from the source setting of `Ξ₁`
-to the target setting of `Ξ₂`, let `hΦ` carry the homotopy equivalences of source complexes
-to homotopy equivalences of image complexes, let `η` be the pointwise homotopy-monoidal datum
-of `Φ` comparing the target tensor product of image complexes with the image of the source
-tensor product, and let `ε` compare the image of the source unit complex with the target unit
-complex. If the source family `B` with its inverses `B'` satisfies the Khovanov-Seidel
-relations in the source setting, and the image complexes are identified with a target family `C`
-with inverses `C'` by the homotopy equivalences `a` and `a'`, then the target family satisfies
-the Khovanov-Seidel relations in the target setting. -/
+setting. Let {lean}`Φ` be a functor on complexes of graded bimodules from the source setting of
+{lean}`Ξ₁` to the target setting of {lean}`Ξ₂`, let {lean}`hΦ` carry the homotopy equivalences of
+source complexes to homotopy equivalences of image complexes, let {lean}`η` be the pointwise
+homotopy-monoidal datum of {lean}`Φ` comparing the target tensor product of image complexes with the
+image of the source tensor product, and let {lean}`ε` compare the image of the source unit complex
+with the target unit complex. If the source family {lean}`B` with its inverses {lean}`B'` satisfies
+the Khovanov-Seidel relations in the source setting, and the image complexes are identified with a
+target family {lean}`C` with inverses {lean}`C'` by the homotopy equivalences {lean}`a` and
+{lean}`a'`, then the target family satisfies the Khovanov-Seidel relations in the target setting. -/
 -- The body is not exposed: the four field values of the transferred relations are the
 -- public declarations `transferInverseForward`, `transferInverseReverse`, `transferCommute`
 -- and `transferBraid`, which state them without unfolding this definition; the four
@@ -638,10 +660,10 @@ def transfer {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V}
   braid h := transferBraid h hΦ η rel a
 
 /-- The degreewise specialisation of the transfer principle: the transfer at the functor
-`H.mapHomologicalComplex c` of an additive functor `H` of graded bimodule categories, whose
-homotopy equivalences are carried along by `H.mapHomotopyEquiv`. It applies in particular to
-the Morita-type equivalences realised by a single bimodule, whose action on a complex of
-bimodules is the degreewise action of that equivalence. -/
+{lean}`H.mapHomologicalComplex c` of an additive functor {lean}`H` of graded bimodule categories,
+whose homotopy equivalences are carried along by {lean}`H.mapHomotopyEquiv`. It applies in
+particular to the Morita-type equivalences realised by a single bimodule, whose action on a complex
+of bimodules is the degreewise action of that equivalence. -/
 -- The body is not exposed, as for `transfer`: the four field values of the degreewise
 -- transferred relations are the public declarations `transferInverseForward`,
 -- `transferInverseReverse`, `transferCommute` and `transferBraid` at the degreewise
@@ -669,7 +691,7 @@ def transferDegreewise {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V
 -- is tagged `@[defeq]`, and the module system refuses to export a `@[defeq]` theorem whose proof
 -- needs the body of a definition that is not exposed.
 /-- The forward inverse relation of the transferred relations is the forward inverse transfer
-`transferInverseForward`. -/
+{name}`transferInverseForward`. -/
 @[simp] theorem transfer_inverseForward {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -690,7 +712,7 @@ def transferDegreewise {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V
       = transferInverseForward i hΦ η ε rel a a' := (rfl)
 
 /-- The reverse inverse relation of the transferred relations is the reverse inverse transfer
-`transferInverseReverse`. -/
+{name}`transferInverseReverse`. -/
 @[simp] theorem transfer_inverseReverse {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -711,7 +733,7 @@ def transferDegreewise {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V
       = transferInverseReverse i hΦ η ε rel a a' := (rfl)
 
 /-- The commutation relation of the transferred relations is the commutation transfer
-`transferCommute`. -/
+{name}`transferCommute`. -/
 @[simp] theorem transfer_commute {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -731,7 +753,7 @@ def transferDegreewise {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V
     (rel.transfer hΦ η ε a a').commute i j hij hadj
       = transferCommute i j hij hadj hΦ η rel a := (rfl)
 
-/-- The braid relation of the transferred relations is the braid transfer `transferBraid`. -/
+/-- The braid relation of the transferred relations is the braid transfer {name}`transferBraid`. -/
 @[simp] theorem transfer_braid {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -755,7 +777,7 @@ def transferDegreewise {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V
 -- below. Their proofs are written `(rfl)` and not `rfl`, as above.
 
 /-- The forward inverse relation of the degreewise transferred relations is the forward inverse
-transfer `transferInverseForward`. -/
+transfer {name}`transferInverseForward`. -/
 @[simp] theorem transferDegreewise_inverseForward {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -775,7 +797,7 @@ transfer `transferInverseForward`. -/
       = transferInverseForward i H.mapHomotopyEquiv η ε rel a a' := (rfl)
 
 /-- The reverse inverse relation of the degreewise transferred relations is the reverse inverse
-transfer `transferInverseReverse`. -/
+transfer {name}`transferInverseReverse`. -/
 @[simp] theorem transferDegreewise_inverseReverse {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -795,7 +817,7 @@ transfer `transferInverseReverse`. -/
       = transferInverseReverse i H.mapHomotopyEquiv η ε rel a a' := (rfl)
 
 /-- The commutation relation of the degreewise transferred relations is the commutation
-transfer `transferCommute`. -/
+transfer {name}`transferCommute`. -/
 @[simp] theorem transferDegreewise_commute {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]
@@ -815,7 +837,7 @@ transfer `transferCommute`. -/
       = transferCommute i j hij hadj H.mapHomotopyEquiv η rel a := (rfl)
 
 /-- The braid relation of the degreewise transferred relations is the braid transfer
-`transferBraid`. -/
+{name}`transferBraid`. -/
 @[simp] theorem transferDegreewise_braid {k : Type w} [CommRing k] {V : Type u}
     {G : SimpleGraph V} {A₁ : Type uA} [Ring A₁] [Algebra k A₁] {A₂ : Type uB} [Ring A₂]
     [Algebra k A₂] {Ξ₁ : InternalGrading k A₁ ℤ} [GradedAlgebra Ξ₁.piece]

@@ -8,40 +8,45 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ForgetGrading
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Projective.Basic
 public import TauCeti.RepresentationTheory.GrothendieckGroup.ProjectiveBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting the grading on the idempotent projective basis
 
-Let `A` be a graded finite-dimensional algebra over a field `k` with a complete family of
-orthogonal primitive idempotents `eᵢ` of degree zero whose ungraded left ideals `A eᵢ` are pairwise
-nonisomorphic. The graded projectives `A eᵢ` form a Laurent basis of `K₀^gr(proj A)`
-(`TauCeti.gradedIdempotentProjectiveBasisOfPrimitive`), and over the Artinian ring `A` the
-underlying ungraded modules `A eᵢ` form the `ℤ`-basis `TauCeti.idempotentProjectiveBasis` of
-`K₀(proj A)`. Matching the two bases, forgetting the grading identifies graded projective `K₀`
-specialized at `q = 1` with ordinary projective `K₀`. No finite global dimension, positivity of the
-grading or splitting of the simple modules is assumed: the comparison goes through the two bases,
-not through the Cartan maps.
+Let $`A` be a graded finite-dimensional algebra over a field $`k` with a complete family of
+orthogonal primitive idempotents $`e_i` of degree zero whose ungraded left ideals $`A e_i` are
+pairwise nonisomorphic. The graded projectives $`A e_i` form a Laurent basis of
+$`K_0^{\operatorname{gr}}(\operatorname{proj}(A))`
+({name}`TauCeti.gradedIdempotentProjectiveBasisOfPrimitive`), and over the Artinian ring $`A` the
+underlying ungraded modules $`A e_i` form the $`\mathbb{Z}`-basis
+{name}`TauCeti.idempotentProjectiveBasis` of $`K_0(\operatorname{proj}(A))`. Matching the two bases,
+forgetting the grading identifies graded projective $`K_0` specialized at $`q = 1` with ordinary
+projective $`K_0`. No finite global dimension, positivity of the grading or splitting of the simple
+modules is assumed: the comparison goes through the two bases, not through the Cartan maps.
 
-When `A` is nonnegatively graded and its degree-zero piece is spanned by nonzero `eᵢ`, the
-hypotheses are supplied by `TauCeti.isPrimitiveIdempotent_of_gradeZero_le_span` and
-`TauCeti.isEmpty_linearEquiv_span_singleton_of_gradeZero_le_span`.
+When $`A` is nonnegatively graded and its degree-zero piece is spanned by nonzero $`e_i`, the
+hypotheses are supplied by {name}`TauCeti.isPrimitiveIdempotent_of_gradeZero_le_span` and
+{name}`TauCeti.isEmpty_linearEquiv_span_singleton_of_gradeZero_le_span`.
 
 ## Main definitions
 
-* `TauCeti.gradedIdempotentProjectiveForgetK0Equiv`: forgetting the grading identifies
-  `K₀^gr(proj A)` specialized at `q = 1` with `K₀(proj A)`.
+* {forward}`TauCeti.gradedIdempotentProjectiveForgetK0Equiv`: forgetting the grading identifies
+  $`K_0^{\operatorname{gr}}(\operatorname{proj}(A))` specialized at $`q = 1` with
+  $`K_0(\operatorname{proj}(A))`.
 
 ## Main results
 
-* `TauCeti.gradedIdempotentProjectiveForgetK0Equiv_toLinearMap`: the underlying map of that
-  equivalence is `TauCeti.gradedFiniteProjectiveModulesForgetK0`.
+* {forward}`TauCeti.gradedIdempotentProjectiveForgetK0Equiv_toLinearMap`: the underlying map of that
+  equivalence is {name}`TauCeti.gradedFiniteProjectiveModulesForgetK0`.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Sections 2.3--2.4, for graded
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Sections 2.3--2.4, for graded
   projectives over a graded algebra.
 * Z. Dancso and A. Licata, "Koszul algebras and flow lattices", Section 2.2, for graded
-  Grothendieck groups and their specialization at `q = 1`.
+  Grothendieck groups and their specialization at $`q = 1`.
 * I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, Chapter I, Section 4, for primitive idempotents and indecomposable projectives.
 -/
@@ -57,7 +62,7 @@ universe uk uA uI
 variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} [GradedAlgebra 𝒜] {I : Type uI} {e : I → A}
 
-/-! ### Forgetting the grading at `q = 1` -/
+/-! ### Forgetting the grading at $`q = 1` -/
 
 section ForgetGrading
 
@@ -67,12 +72,12 @@ variable [Fintype I] [Module.Finite k A] (he : CompleteOrthogonalIdempotents e)
     IsEmpty ((Ideal.span {e i} : Ideal A) ≃ₗ[A] (Ideal.span {e j} : Ideal A)))
 
 include he₀ hprim hnoniso in
-/-- **Forgetting the grading identifies projective `K₀` at `q = 1`** for a graded
-finite-dimensional algebra with a complete family of orthogonal primitive idempotents `eᵢ` of
-degree zero whose ungraded left ideals `A eᵢ` are pairwise nonisomorphic: it sends the specialized
-graded basis `[A eᵢ]` to the ungraded basis `[A eᵢ]` of `K₀(proj A)`. The underlying map is
-`TauCeti.gradedFiniteProjectiveModulesForgetK0`
-(`TauCeti.gradedIdempotentProjectiveForgetK0Equiv_toLinearMap`). -/
+/-- *Forgetting the grading identifies projective $`K_0` at $`q = 1`* for a graded
+finite-dimensional algebra with a complete family of orthogonal primitive idempotents $`e_i` of
+degree zero whose ungraded left ideals $`A e_i` are pairwise nonisomorphic: it sends the specialized
+graded basis $`[A e_i]` to the ungraded basis $`[A e_i]` of $`K_0(\operatorname{proj}(A))`. The
+underlying map is {name}`TauCeti.gradedFiniteProjectiveModulesForgetK0`
+({forward}`TauCeti.gradedIdempotentProjectiveForgetK0Equiv_toLinearMap`). -/
 noncomputable def gradedIdempotentProjectiveForgetK0Equiv :
     LaurentSpecialization (1 : ℤˣ)
         (LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) ≃ₗ[ℤ]
@@ -84,7 +89,7 @@ noncomputable def gradedIdempotentProjectiveForgetK0Equiv :
       (gradedIdempotentProjectiveBasisOfPrimitive he hI hprim hnoniso)).repr.trans
     (idempotentProjectiveBasis he hprim hnoniso).repr.symm
 
-/-- The equivalence `TauCeti.gradedIdempotentProjectiveForgetK0Equiv` is the map induced by
+/-- The equivalence {name}`TauCeti.gradedIdempotentProjectiveForgetK0Equiv` is the map induced by
 forgetting the grading. -/
 @[simp]
 theorem gradedIdempotentProjectiveForgetK0Equiv_toLinearMap :
@@ -124,7 +129,7 @@ theorem gradedIdempotentProjectiveForgetK0Equiv_mk_of
   exact gradedFiniteProjectiveModulesForgetK0_mk_of 𝒜 M
 
 /-- The inverse equivalence sends the class of the underlying module of a finite graded
-projective, for instance of an ideal `A eᵢ`, to its specialized graded class. -/
+projective, for instance of an ideal $`A e_i`, to its specialized graded class. -/
 theorem gradedIdempotentProjectiveForgetK0Equiv_symm_of
     (M : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) :
     (gradedIdempotentProjectiveForgetK0Equiv he he₀ hprim hnoniso).symm

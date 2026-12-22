@@ -19,36 +19,41 @@ import TauCeti.Algebra.Category.FGModuleCat.KrullSchmidt
 import TauCeti.Algebra.Category.ModuleCat.Algebra
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
 import TauCeti.CategoryTheory.Preadditive.Radical.RepresentationFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radical and irreducible morphisms of a representation-finite Artin algebra
 
-Let `A` be an Artin algebra, that is, an algebra over a commutative Artinian ring `R` that is
-finitely generated as an `R`-module; a finite-dimensional algebra over a field is the basic
-example. Suppose that `A` is representation-finite. Then, in the category `FGModuleCat A` of
-finitely generated `A`-modules:
+Let $`A` be an Artin algebra, that is, an algebra over a commutative Artinian ring $`R` that is
+finitely generated as an $`R`-module; a finite-dimensional algebra over a field is the basic
+example. Suppose that $`A` is representation-finite. Then, in the category
+$`\operatorname{FGModuleCat}(A)` of finitely generated $`A`-modules:
 
-* the radical is nilpotent: some power `radᴺ` vanishes
-  (`TauCeti.IsRepresentationFinite.exists_jacobsonRadicalIdeal_pow_eq_bot`);
+* the radical is nilpotent: some power $`\operatorname{rad}^N` vanishes
+  ({forward}`TauCeti.IsRepresentationFinite.exists_jacobsonRadicalIdeal_pow_eq_bot`);
 * every morphism between finitely generated indecomposable modules that is not an isomorphism is a
   sum of composites of irreducible morphisms between finitely generated indecomposable modules
-  (`TauCeti.IsRepresentationFinite.mem_closure_isIrreducibleComposite`).
+  ({forward}`TauCeti.IsRepresentationFinite.mem_closure_isIrreducibleComposite`).
 
-Both are the case `C = FGModuleCat A` of the results for linear categories with finitely many
-indecomposable objects, `TauCeti.exists_jacobsonRadicalIdeal_pow_eq_bot_of_finite_indecomposables`
-and `TauCeti.mem_closure_isIrreducibleComposite_of_finite_indecomposables`. The category
-`FGModuleCat A` is `R`-linear through `A` (`ModuleCat.Algebra.instLinear`), it is abelian and hence
-idempotent complete, and its morphism modules are finitely generated over `R`
-(`FGModuleCat.finite_hom`). Representation-finiteness provides finitely many modules `P i` that
-represent every indecomposable object (`TauCeti.IsRepresentationFinite.exists_indecomposable_iso`),
-so the finitely generated indecomposable modules have bounded length
-(`TauCeti.IsRepresentationFinite.exists_length_le`). Since `FGModuleCat A` is Krull-Schmidt,
-representation-finiteness is the existence of an additive generator
-(`TauCeti.isRepresentationFinite_iff_exists_isAdditiveGenerator`).
+Both are the case $`C = \operatorname{FGModuleCat}(A)` of the results for linear categories with
+finitely many indecomposable objects,
+{name}`TauCeti.exists_jacobsonRadicalIdeal_pow_eq_bot_of_finite_indecomposables` and
+{name}`TauCeti.mem_closure_isIrreducibleComposite_of_finite_indecomposables`. The category
+$`\operatorname{FGModuleCat}(A)` is $`R`-linear through $`A` ({name}`ModuleCat.Algebra.instLinear`),
+it is abelian and hence idempotent complete, and its morphism modules are finitely generated over
+$`R` ({name}`FGModuleCat.finite_hom`). Representation-finiteness provides finitely many modules
+$`P(i)` that represent every indecomposable object
+({forward}`TauCeti.IsRepresentationFinite.exists_indecomposable_iso`), so the finitely generated
+indecomposable modules have bounded length
+({forward}`TauCeti.IsRepresentationFinite.exists_length_le`). Since $`\operatorname{FGModuleCat}(A)`
+is Krull-Schmidt, representation-finiteness is the existence of an additive generator
+({forward}`TauCeti.isRepresentationFinite_iff_exists_isAdditiveGenerator`).
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995).
 -/
 
@@ -63,11 +68,11 @@ universe w v u
 variable (R : Type u) {A : Type v} [CommRing R] [IsArtinianRing R] [Ring A] [Algebra R A]
   [Module.Finite R A]
 
-/-- Over a representation-finite ring `A`, every indecomposable object of
-`FGModuleCat A` is isomorphic to one of finitely many objects `P i`. This is the form in which
-representation-finiteness enters the results for linear categories with finitely many
+/-- Over a representation-finite ring {lean}`A`, every indecomposable object of
+{lean}`FGModuleCat A` is isomorphic to one of finitely many objects $`P(i)`. This is the form in
+which representation-finiteness enters the results for linear categories with finitely many
 indecomposable objects, such as
-`TauCeti.exists_jacobsonRadicalIdeal_pow_eq_bot_of_finite_indecomposables`. -/
+{name}`TauCeti.exists_jacobsonRadicalIdeal_pow_eq_bot_of_finite_indecomposables`. -/
 theorem IsRepresentationFinite.exists_indecomposable_iso
     (h : IsRepresentationFinite.{w} A) :
     ∃ (m : ℕ) (P : Fin m → FGModuleCat.{w} A),
@@ -106,9 +111,9 @@ theorem IsRepresentationFinite.exists_length_le [IsArtinianRing A]
   rw [he, ← ENat.natCast_toNat hfin]
   exact_mod_cast Finset.le_sup (f := fun i ↦ (Module.length A (P i).obj).toNat) (Finset.mem_univ j)
 
-/-- **Representation-finiteness is the existence of an additive generator** (Auslander): a left
-Artinian ring `A`, for instance an Artin algebra, is representation-finite exactly when
-`mod A = FGModuleCat A` has an additive generator. -/
+/-- *Representation-finiteness is the existence of an additive generator* (Auslander): a left
+Artinian ring {lean}`A`, for instance an Artin algebra, is representation-finite exactly when
+$`\operatorname{mod} A` (that is, {lean}`FGModuleCat A`) has an additive generator. -/
 theorem isRepresentationFinite_iff_exists_isAdditiveGenerator [IsArtinianRing A] :
     IsRepresentationFinite.{w} A ↔ ∃ G : FGModuleCat.{w} A, IsAdditiveGenerator G := by
   rw [exists_isAdditiveGenerator_iff]
@@ -122,7 +127,7 @@ theorem isRepresentationFinite_iff_exists_isAdditiveGenerator [IsArtinianRing A]
 
 open ModuleCat.Algebra in
 include R in
-/-- **The radical of a representation-finite Artin algebra is nilpotent**: some power of the
+/-- *The radical of a representation-finite Artin algebra is nilpotent*: some power of the
 radical of the category of finitely generated modules vanishes. -/
 theorem IsRepresentationFinite.exists_jacobsonRadicalIdeal_pow_eq_bot
     (h : IsRepresentationFinite.{w} A) :
@@ -133,7 +138,7 @@ theorem IsRepresentationFinite.exists_jacobsonRadicalIdeal_pow_eq_bot
 
 open ModuleCat.Algebra in
 include R in
-/-- **Non-isomorphisms are sums of composites of irreducible morphisms.** Over a
+/-- *Non-isomorphisms are sums of composites of irreducible morphisms.* Over a
 representation-finite Artin algebra, every morphism between finitely generated indecomposable
 modules that is not an isomorphism is a sum of composites of irreducible morphisms between
 finitely generated indecomposable modules. -/

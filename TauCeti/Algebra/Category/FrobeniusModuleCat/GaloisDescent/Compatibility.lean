@@ -10,30 +10,42 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.ExtendScalars.Exact
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.GaloisDescent.Basic
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatibility of Galois descent for difference modules
 
 This file establishes the compatibility of finite Galois descent for difference modules
-(`TauCeti.FrobeniusModuleCat.GaloisDescentData`) with tensor products and the monoidal unit,
+({name}`TauCeti.FrobeniusModuleCat.GaloisDescentData`) with tensor products and the monoidal unit,
 exact sequences, and twists of the Frobenius operator by Galois elements:
 
-* **Monoidal compatibility**: `unit` and `tensorObj` equip the unit module and tensor products
-  with descent data, and over a finite Galois field extension `descendUnitIso` and
-  `descendTensorIso` identify the descended unit and tensor products with those of the
-  descended modules, compatibly with the scalar-extension comparisons.
-* **Exactness**: `descendShortComplex` descends equivariant short complexes, and over fields
-  `shortExact_descendShortComplex_iff` shows that a descended sequence is short exact if and
-  only if the original sequence is short exact.
-* **Twists**: twisting a difference module by a group element `g₀` (`Φ ↦ D_{g₀} ∘ Φ`)
-  yields an isomorphic descended module (`descendTwistIso`).
+* *Monoidal compatibility*:
+  {forward (full := TauCeti.FrobeniusModuleCat.GaloisDescentData.unit)}`unit` and
+  {forward (full := TauCeti.FrobeniusModuleCat.GaloisDescentData.tensorObj)}`tensorObj` equip the
+  unit module and tensor products with descent data, and over a finite Galois field extension
+  {forward (full := TauCeti.FrobeniusModuleCat.GaloisDescentData.descendUnitIso)}`descendUnitIso`
+  and
+  {forward (full := TauCeti.FrobeniusModuleCat.GaloisDescentData.descendTensorIso)}`descendTensorIso`
+  identify the descended unit and tensor products with those of the descended modules, compatibly
+  with the scalar-extension comparisons.
+* *Exactness*:
+  {forward (full := TauCeti.FrobeniusModuleCat.GaloisDescentData.descendShortComplex)}`descendShortComplex`
+  descends equivariant short complexes, and over fields
+  {forward (full := TauCeti.FrobeniusModuleCat.GaloisDescentData.shortExact_descendShortComplex_iff)}`shortExact_descendShortComplex_iff`
+  shows that a descended sequence is short exact if and only if the original sequence is short
+  exact.
+* *Twists*: twisting a difference module by a group element $`g_0`
+  ($`\Phi \mapsto D_{g_0} \circ \Phi`) yields an isomorphic descended module
+  ({forward (full := TauCeti.FrobeniusModuleCat.GaloisDescentData.descendTwistIso)}`descendTwistIso`).
 
 ## References
 
 The finite descent and ramification setting for the twist comparison is discussed in
 
-* M. van der Put and M. Reversat, *Galois theory of q-difference equations*, Proposition 1.9.
-* J.-P. Ramis, J. Sauloy, and C. Zhang, *Local analytic classification of q-difference equations*,
+* M. van der Put and M. Reversat, _Galois theory of q-difference equations_, Proposition 1.9.
+* J.-P. Ramis, J. Sauloy, and C. Zhang, _Local analytic classification of q-difference equations_,
   Theorem 2.2.1(iv).
 * J. Sauloy, *Classification analytique locale des équations aux q-différences de pentes
   arbitraires*, §§1.4 and 2.3.2.
@@ -55,8 +67,8 @@ section CommRing
 variable (G : Type*) [Group G] {γ : G ≃* G} {K L : Type u} [CommRing K] [CommRing L] [Algebra K L]
   [MulSemiringAction G L] [SMulCommClass G K L]
 
-/-- The canonical Galois descent data on the unit difference module `(L, τ)` when `τ` carries the
-Galois action of `g` to the action of `γ g`. -/
+/-- The canonical Galois descent data on the unit difference module $`(L, \tau)` when {lean}`τ`
+carries the Galois action of $`g` to the action of $`\gamma g`. -/
 def unit (K : Type u) [CommRing K] [Algebra K L] [SMulCommClass G K L] (τ : L ≃+* L)
     (hτ : ∀ (g : G) (a : L), γ g • τ a = τ (g • a)) :
     GaloisDescentData G K γ (𝟙_ (FrobeniusModuleCat (τ : L →+* L))) :=
@@ -82,7 +94,7 @@ def unit (K : Type u) [CommRing K] [Algebra K L] [SMulCommClass G K L] (τ : L �
         (tensorUnit_frobenius_apply (σ := (τ : L →+* L)) v')).trans
         ((hτ g v').trans (tensorUnit_frobenius_apply (σ := (τ : L →+* L)) (g • v')).symm) }
 
-/-- The descent representation on the unit module acts by the Galois action on `L`. -/
+/-- The descent representation on the unit module acts by the Galois action on {lean}`L`. -/
 @[simp]
 theorem unit_representation_apply (τ : L ≃+* L)
     (hτ : ∀ (g : G) (a : L), γ g • τ a = τ (g • a)) (g : G) (a : L) :
@@ -110,15 +122,15 @@ private theorem tensorSemilinear_tmul (D : GaloisDescentData G K γ M)
     D.tensorSemilinear E g (m ⊗ₜ[L] n) = D.semilinearMap g m ⊗ₜ[L] E.semilinearMap g n :=
   TensorProduct.map_tmul _ _ _ _
 
-/-- `tensorRepMap` applies as `tensorSemilinear` on the underlying tensor product. -/
+/-- {name}`tensorRepMap` applies as {name}`tensorSemilinear` on the underlying tensor product. -/
 private theorem tensorRepMap_apply (D : GaloisDescentData G K γ M)
     (E : GaloisDescentData G K γ N) (g : G) (x : M.carrier ⊗[L] N.carrier) :
     D.tensorRepMap E g x = D.tensorSemilinear E g x :=
   ModuleCat.restrictScalarsLinearMap_apply _ _ _ _ _
 
 omit [SMulCommClass G K L] in
-/-- Semilinear maps that carry the action of `g` to the action of `g'` on each factor have a tensor
-product with the same property. -/
+/-- Semilinear maps that carry the action of {lean}`g` to the action of {lean}`g'` on each factor
+have a tensor product with the same property. -/
 private theorem tensorSemilinear_map {ρ : L →+* L} (D : GaloisDescentData G K γ M)
     (E : GaloisDescentData G K γ N) (D' : GaloisDescentData G K γ M')
     (E' : GaloisDescentData G K γ N') (g g' : G) (f₁ : M.carrier →ₛₗ[ρ] M'.carrier)
@@ -132,7 +144,7 @@ private theorem tensorSemilinear_map {ρ : L →+* L} (D : GaloisDescentData G K
   | tmul m n => simp only [TensorProduct.map_tmul, tensorSemilinear_tmul, hf₁, hf₂]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- The tensor product of two Galois descent data on difference modules over `L`. -/
+/-- The tensor product of two Galois descent data on difference modules over {lean}`L`. -/
 def tensorObj (D : GaloisDescentData G K γ M) (E : GaloisDescentData G K γ N) :
     GaloisDescentData G K γ (M ⊗ N) where
   representation :=
@@ -263,14 +275,14 @@ private theorem descendUnitCarrierIso_commutes (K : Type u) [Field K] [Algebra K
   refine (tensorUnit_frobenius_apply (σ := (τ : L →+* L)) (algebraMap K L c)).symm.trans ?_
   exact (descend_frobenius_val (D := unit G K τ hτ) h ⟨algebraMap K L c, _⟩).symm
 
-/-- Descending the unit module `(L, τ)` with its canonical Galois action recovers the unit
-module `(K, σ)`. -/
+/-- Descending the unit module $`(L, \tau)` with its canonical Galois action recovers the unit
+module $`(K, \sigma)`. -/
 def descendUnitIso (hτ : ∀ (g : G) (a : L), γ g • τ a = τ (g • a)) :
     𝟙_ (FrobeniusModuleCat (σ : K →+* K)) ≅ (unit G K τ hτ).descend h :=
   isoMkOfFrobenius (descendUnitCarrierIso G K σ τ h hτ)
     (descendUnitCarrierIso_commutes G K σ τ h hτ)
 
-/-- The unit descent isomorphism maps `c : K` to `algebraMap K L c` in the invariants. -/
+/-- The unit descent isomorphism maps $`c : K` to {lean}`algebraMap K L c` in the invariants. -/
 @[simp]
 theorem descendUnitIso_hom_apply_val (hτ : ∀ (g : G) (a : L), γ g • τ a = τ (g • a)) (c : K) :
     ((descendUnitIso G h hτ).hom.hom.f c).val = algebraMap K L c := by
@@ -281,8 +293,8 @@ theorem descendUnitIso_hom_apply_val (hτ : ∀ (g : G) (a : L), γ g • τ a =
 
 variable [Finite G]
 
-/-- Under scalar extension, `descendUnitIso` matches the monoidal unit comparison
-`extendScalarsεIso` with `descendIso` of the unit module. -/
+/-- Under scalar extension, {name}`descendUnitIso` matches the monoidal unit comparison
+{name}`extendScalarsεIso` with {name}`descendIso` of the unit module. -/
 @[reassoc]
 theorem extendScalarsεIso_hom_comp_map_descendUnitIso_hom_comp_descendIso_hom
     (hτ : ∀ (g : G) (a : L), γ g • τ a = τ (g • a)) :
@@ -317,7 +329,8 @@ variable {K L : Type u} [Field K] [Field L] [Algebra K L]
 
 open scoped ModuleCat.RestrictedAction
 
-/-- The bilinear map `(v, w) ↦ v ⊗ w` over `L`, viewed on the restricted carriers. -/
+/-- The bilinear map $`(v, w) \mapsto v \otimes w` over {lean}`L`, viewed on the restricted
+carriers. -/
 private abbrev tensorMk :
     ((ModuleCat.restrictScalars (algebraMap K L)).obj M.carrier) →ₗ[L]
       ((ModuleCat.restrictScalars (algebraMap K L)).obj N.carrier) →ₗ[L]
@@ -439,14 +452,15 @@ product of the descended modules. -/
 def descendTensorIso : (D.descend h) ⊗ (E.descend h) ≅ (D.tensorObj E).descend h :=
   asIso (D.descendTensorHom h E)
 
-/-- On pure tensors, `descendTensorIso` maps `v ⊗ w` to `v ⊗ w` in the invariant tensor
-submodule. -/
+/-- On pure tensors, {name}`descendTensorIso` maps $`v \otimes w` to $`v \otimes w` in the invariant
+tensor submodule. -/
 @[simp]
 theorem descendTensorIso_hom_tmul_val (v : (D.descend h).carrier) (w : (E.descend h).carrier) :
     ((D.descendTensorIso h E).hom.hom.f (v ⊗ₜ[K] w)).val = v.val ⊗ₜ[L] w.val :=
   D.descendTensorHom_tmul_val h E v w
 
-/-- Under scalar extension, `descendTensorIso` intertwines `extendScalarsμIso` and `descendIso`. -/
+/-- Under scalar extension, {name}`descendTensorIso` intertwines {name}`extendScalarsμIso` and
+{name}`descendIso`. -/
 @[reassoc]
 theorem extendScalarsμIso_hom_comp_map_descendTensorIso_hom_comp_descendIso_hom :
     (extendScalarsμIso (algebraMap K L) h (D.descend h) (E.descend h)).hom ≫
@@ -455,7 +469,7 @@ theorem extendScalarsμIso_hom_comp_map_descendTensorIso_hom_comp_descendIso_hom
       (D.descendIso h).hom ⊗ₘ (E.descendIso h).hom :=
   D.extendScalarsμIso_hom_comp_map_descendTensorHom_comp_descendIso_hom h E
 
-/-- `descendTensorIso` is natural in equivariant horizontal maps. -/
+/-- {name}`descendTensorIso` is natural in equivariant horizontal maps. -/
 @[reassoc]
 theorem descendTensorIso_hom_naturality {D' : GaloisDescentData G K γ M'}
     {E' : GaloisDescentData G K γ N'} {f : M ⟶ M'} {g : N ⟶ N'}
@@ -569,7 +583,8 @@ def descendShortComplexIso (S : ShortComplex (FrobeniusModuleCat (τ : L →+* L
     (D₁.descendIso_hom_naturality h D₂ S.f hf).symm
     (D₂.descendIso_hom_naturality h D₃ S.g hg).symm
 
-/-- The first forward component of `descendShortComplexIso` is the descent comparison on `S.X₁`. -/
+/-- The first forward component of {name}`descendShortComplexIso` is the descent comparison on
+{lean}`S.X₁`. -/
 @[simp]
 theorem descendShortComplexIso_hom_τ₁
     (S : ShortComplex (FrobeniusModuleCat (τ : L →+* L)))
@@ -579,7 +594,8 @@ theorem descendShortComplexIso_hom_τ₁
     (descendShortComplexIso h S D₁ D₂ D₃ hf hg).hom.τ₁ = (D₁.descendIso h).hom :=
   (rfl)
 
-/-- The second forward component of `descendShortComplexIso` is the descent comparison on `S.X₂`. -/
+/-- The second forward component of {name}`descendShortComplexIso` is the descent comparison on
+{lean}`S.X₂`. -/
 @[simp]
 theorem descendShortComplexIso_hom_τ₂
     (S : ShortComplex (FrobeniusModuleCat (τ : L →+* L)))
@@ -589,7 +605,8 @@ theorem descendShortComplexIso_hom_τ₂
     (descendShortComplexIso h S D₁ D₂ D₃ hf hg).hom.τ₂ = (D₂.descendIso h).hom :=
   (rfl)
 
-/-- The third forward component of `descendShortComplexIso` is the descent comparison on `S.X₃`. -/
+/-- The third forward component of {name}`descendShortComplexIso` is the descent comparison on
+{lean}`S.X₃`. -/
 @[simp]
 theorem descendShortComplexIso_hom_τ₃
     (S : ShortComplex (FrobeniusModuleCat (τ : L →+* L)))
@@ -599,8 +616,8 @@ theorem descendShortComplexIso_hom_τ₃
     (descendShortComplexIso h S D₁ D₂ D₃ hf hg).hom.τ₃ = (D₃.descendIso h).hom :=
   (rfl)
 
-/-- The first inverse component of `descendShortComplexIso` is the inverse descent comparison on
-`S.X₁`. -/
+/-- The first inverse component of {name}`descendShortComplexIso` is the inverse descent comparison
+on {lean}`S.X₁`. -/
 @[simp]
 theorem descendShortComplexIso_inv_τ₁
     (S : ShortComplex (FrobeniusModuleCat (τ : L →+* L)))
@@ -610,8 +627,8 @@ theorem descendShortComplexIso_inv_τ₁
     (descendShortComplexIso h S D₁ D₂ D₃ hf hg).inv.τ₁ = (D₁.descendIso h).inv :=
   (rfl)
 
-/-- The second inverse component of `descendShortComplexIso` is the inverse descent comparison on
-`S.X₂`. -/
+/-- The second inverse component of {name}`descendShortComplexIso` is the inverse descent comparison
+on {lean}`S.X₂`. -/
 @[simp]
 theorem descendShortComplexIso_inv_τ₂
     (S : ShortComplex (FrobeniusModuleCat (τ : L →+* L)))
@@ -621,8 +638,8 @@ theorem descendShortComplexIso_inv_τ₂
     (descendShortComplexIso h S D₁ D₂ D₃ hf hg).inv.τ₂ = (D₂.descendIso h).inv :=
   (rfl)
 
-/-- The third inverse component of `descendShortComplexIso` is the inverse descent comparison on
-`S.X₃`. -/
+/-- The third inverse component of {name}`descendShortComplexIso` is the inverse descent comparison
+on {lean}`S.X₃`. -/
 @[simp]
 theorem descendShortComplexIso_inv_τ₃
     (S : ShortComplex (FrobeniusModuleCat (τ : L →+* L)))
@@ -686,15 +703,15 @@ variable {K L : Type u} [CommRing K] [CommRing L] [Algebra K L]
   {M N : FrobeniusModuleCat (τ : L →+* L)} (D : GaloisDescentData G K γ M)
   (E : GaloisDescentData G K γ N)
 
-/-- The twisted semilinear operator `D_{g₀} ∘ Φ_M` on `M`, which is semilinear over
-`τ' = (a ↦ g₀ • τ a)`. -/
+/-- The twisted semilinear operator $`D_{g_0} \circ \Phi_M` on {lean}`M`, which is semilinear over
+$`\tau' = (a \mapsto g_0 \cdot \tau a)`. -/
 def twistFrobenius (g₀ : G) {τ' : L ≃+* L} (hτ' : ∀ a, τ' a = g₀ • τ a) :
     M.carrier →ₛₗ[(τ' : L →+* L)] M.carrier :=
   haveI : RingHomCompTriple (τ : L →+* L) (MulSemiringAction.toRingHom G L g₀) (τ' : L →+* L) :=
     ⟨RingHom.ext fun a ↦ (hτ' a).symm⟩
   (D.semilinearMap g₀).comp M.frobenius
 
-/-- The twisted operator acts by `v ↦ D_{g₀} (Φ_M v)`. -/
+/-- The twisted operator acts by $`v \mapsto D_{g_0} (\Phi_M v)`. -/
 @[simp]
 theorem twistFrobenius_apply (g₀ : G) {τ' : L ≃+* L} (hτ' : ∀ a, τ' a = g₀ • τ a)
     (v : M.carrier) :
@@ -714,9 +731,9 @@ instance isIso_linearization_twistFrobenius (g₀ : G) {τ' : L ≃+* L} (hτ' :
   (ModuleCat.isIso_extendScalarsHomEquivSemilinearMap_symm_iff τ' _).mpr
     (D.twistFrobenius_bijective g₀ hτ')
 
-/-- Twist a difference module with Galois descent data by a group element `g₀`: its new
-semilinear operator is `D.twistFrobenius g₀ hτ' = D_{g₀} ∘ Φ_M`, which is semilinear over
-`a ↦ g₀ • τ a`. -/
+/-- Twist a difference module with Galois descent data by a group element {lean}`g₀`: its new
+semilinear operator is $`\operatorname{twistFrobenius}(D, g_0, h\tau') = D_{g_0} \circ \Phi_M`,
+which is semilinear over $`a \mapsto g_0 \cdot \tau a`. -/
 @[expose]
 def twistModule (g₀ : G) {τ' : L ≃+* L} (hτ' : ∀ a, τ' a = g₀ • τ a) :
     FrobeniusModuleCat (τ' : L →+* L) :=
@@ -727,7 +744,7 @@ theorem twistModule_carrier (g₀ : G) {τ' : L ≃+* L} (hτ' : ∀ a, τ' a = 
     (D.twistModule g₀ hτ').carrier = M.carrier :=
   (rfl)
 
-/-- The semilinear operator of the twisted module is `v ↦ D_{g₀} (Φ_M v)`. -/
+/-- The semilinear operator of the twisted module is $`v \mapsto D_{g_0} (\Phi_M v)`. -/
 @[simp]
 theorem twistModule_frobenius_apply (g₀ : G) {τ' : L ≃+* L} (hτ' : ∀ a, τ' a = g₀ • τ a)
     (v : M.carrier) :
@@ -735,8 +752,9 @@ theorem twistModule_frobenius_apply (g₀ : G) {τ' : L ≃+* L} (hτ' : ∀ a, 
   (DFunLike.congr_fun (frobenius_ofFrobenius M.carrier (D.twistFrobenius g₀ hτ')) v).trans
     (D.twistFrobenius_apply g₀ hτ' v)
 
-/-- The Galois descent data transfers to the twisted difference module `D.twistModule g₀ hτ'`. The
-group automorphism `γ` changes to `γ'`, with `γ' g = g₀ * γ g * g₀⁻¹`. -/
+/-- The Galois descent data transfers to the twisted difference module {lean}`D.twistModule g₀ hτ'`.
+The group automorphism {lean}`γ` changes to {lean}`γ'`, with
+$`\gamma'(g) = g_0 \cdot \gamma(g) \cdot g_0^{-1}`. -/
 def twist (g₀ : G) {γ' : G ≃* G}
     (hγ' : ∀ g, γ' g = g₀ * γ g * g₀⁻¹) {τ' : L ≃+* L} (hτ' : ∀ a, τ' a = g₀ • τ a) :
     GaloisDescentData G K γ' (D.twistModule g₀ hτ') where
@@ -762,7 +780,7 @@ theorem twist_representation (g₀ : G) {γ' : G ≃* G}
   (rfl)
 
 /-- An equivariant horizontal map induces a horizontal map between twisted modules. By
-`IsEquivariant.twistMap` it is equivariant for the twisted descent data. -/
+{forward}`IsEquivariant.twistMap` it is equivariant for the twisted descent data. -/
 def twistMap (g₀ : G) {τ' : L ≃+* L} (hτ' : ∀ a, τ' a = g₀ • τ a)
     (f : M ⟶ N) (hf : D.IsEquivariant E f) :
     D.twistModule g₀ hτ' ⟶ E.twistModule g₀ hτ' :=
@@ -776,7 +794,7 @@ def twistMap (g₀ : G) {τ' : L ≃+* L} (hτ' : ∀ a, τ' a = g₀ • τ a)
       E.twistModule_frobenius_apply g₀ hτ' (f.hom.f w),
       ← (D.isEquivariant_iff E f).mp hf g₀ (M.frobenius w), map_frobenius]
 
-/-- The twisted map acts on the underlying module by `f.hom.f`. -/
+/-- The twisted map acts on the underlying module by {lean}`f.hom.f`. -/
 @[simp]
 theorem twistMap_hom_f_apply (g₀ : G) {τ' : L ≃+* L} (hτ' : ∀ a, τ' a = g₀ • τ a)
     (f : M ⟶ N) (hf : D.IsEquivariant E f) (v : M.carrier) :
@@ -802,7 +820,8 @@ section Intertwine
 
 variable [SMulCommClass G K L] {σ : K ≃+* K}
 
-/-- Twisting `τ` by `g₀ ∈ G` preserves the intertwining identity with `σ` on `K`. -/
+/-- Twisting {lean}`τ` by $`g_0 \in G` preserves the intertwining identity with {lean}`σ` on
+{lean}`K`. -/
 theorem twist_intertwines
     (h : (algebraMap K L).comp (σ : K →+* K) = (τ : L →+* L).comp (algebraMap K L))
     (g₀ : G) {τ' : L ≃+* L} (hτ' : ∀ a, τ' a = g₀ • τ a) :
@@ -836,7 +855,7 @@ private theorem descendTwistCarrierIso_commutes (g₀ : G) {γ' : G ≃* G}
     exact hv.trans (D.descend_frobenius_val h v).symm
 
 /-- Twisting by a group element preserves the descended difference module up to canonical
-isomorphism: on invariant vectors `D_{g₀}` acts trivially. -/
+isomorphism: on invariant vectors $`D_{g_0}` acts trivially. -/
 def descendTwistIso (g₀ : G) {γ' : G ≃* G}
     (hγ' : ∀ g, γ' g = g₀ * γ g * g₀⁻¹) {τ' : L ≃+* L} (hτ' : ∀ a, τ' a = g₀ • τ a) :
     (D.twist g₀ hγ' hτ').descend (twist_intertwines h g₀ hτ') ≅ D.descend h :=

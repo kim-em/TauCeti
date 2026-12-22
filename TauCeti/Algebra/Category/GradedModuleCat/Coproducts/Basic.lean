@@ -11,17 +11,21 @@ public import TauCeti.CategoryTheory.Linear.Biproduct
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import TauCeti.CategoryTheory.Preadditive.Projective.Basic
 
+set_option doc.verso true
+
 /-!
 # Coproducts of internally graded modules
 
-The existing degreewise direct sum is a coproduct in `GradedModuleCat`. Its injections
-and universal map have internal degree zero, so the underlying direct-sum universal
-property lifts from modules to graded modules. The forgetful functor to modules preserves
-these coproducts.
+The existing degreewise direct sum is a coproduct in
+{name (full := TauCeti.GradedModuleCat)}`GradedModuleCat`. Its injections and universal map have
+internal degree zero, so the underlying direct-sum universal property lifts from modules to graded
+modules. The forgetful functor to modules preserves these coproducts.
 
-The universal property follows `ModuleCat.coproductCoconeIsColimit` in
-`Mathlib.Algebra.Category.ModuleCat.Products`. The grading argument is
-`InternalGrading.toModule_mem_of_mem_directSumPiece`, as in `GradedModuleCat.freeLift`.
+The universal property follows {name}`ModuleCat.coproductCoconeIsColimit` in
+{module}`Mathlib.Algebra.Category.ModuleCat.Products`. The grading argument is
+{name (full := TauCeti.InternalGrading.toModule_mem_of_mem_directSumPiece)}`InternalGrading.toModule_mem_of_mem_directSumPiece`,
+as in
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.Free")}`TauCeti.GradedModuleCat.freeLift`.
 
 These coproducts provide the sums required for Mathlib's totalization of cochain
 bifunctors, including balanced tensor composition of graded bimodule complexes.
@@ -138,15 +142,15 @@ to their categorical biproduct whenever the biproduct exists. -/
 def directSumObjIsoBiproduct [HasBiproduct M] : directSumObj M ≅ ⨁ M :=
   (coproductCofanIsColimit M).coconePointUniqueUpToIso (biproduct.isColimit M)
 
-/-- The canonical isomorphism `directSumObjIsoBiproduct` identifies the coproduct injections with
-the biproduct inclusions. -/
+/-- The canonical isomorphism {name}`directSumObjIsoBiproduct` identifies the coproduct injections
+with the biproduct inclusions. -/
 @[reassoc (attr := simp)]
 theorem coproductCofan_inj_directSumObjIsoBiproduct_hom [HasBiproduct M] (j : J) :
     (coproductCofan M).inj j ≫ (directSumObjIsoBiproduct M).hom = biproduct.ι M j :=
   (coproductCofanIsColimit M).comp_coconePointUniqueUpToIso_hom (biproduct.isColimit M)
     (Discrete.mk j)
 
-/-- The inverse of `directSumObjIsoBiproduct` identifies the biproduct inclusions with the
+/-- The inverse of {name}`directSumObjIsoBiproduct` identifies the biproduct inclusions with the
 coproduct injections. -/
 @[reassoc (attr := simp)]
 theorem biproduct_ι_directSumObjIsoBiproduct_inv [HasBiproduct M] (j : J) :
@@ -155,7 +159,7 @@ theorem biproduct_ι_directSumObjIsoBiproduct_inv [HasBiproduct M] (j : J) :
     (Discrete.mk j)
 
 /-- The dimension of graded maps from a finite degreewise direct sum is the sum of the
-Hom dimensions of its summands. The Hom modules must be finite and free over `k`. -/
+Hom dimensions of its summands. The Hom modules must be finite and free over {lean}`k`. -/
 theorem finrank_hom_directSumObj [Fintype J] [StrongRankCondition k]
     (N : GradedModuleCat.{max w v} 𝒜)
     [∀ j, Module.Free k (M j ⟶ N)] [∀ j, Module.Finite k (M j ⟶ N)] :

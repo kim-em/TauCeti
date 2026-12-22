@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.ExtendScalars.Basic
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Subcategory
 
+set_option doc.verso true
+
 /-!
 # Scalar extension on full subcategories of linearized Frobenius modules
 
@@ -16,7 +18,7 @@ finite projective and finite free full subcategories.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Convention 1.5.1.
 -/
 
@@ -136,8 +138,8 @@ noncomputable def extendScalarsFiniteProjectiveEquivalence (e : R ≃+* S)
         (isFiniteProjective_extendScalars e.symm.toRingHom h' _ hM))
       (isFiniteProjective_extendScalars e.toRingHom h)
 
-/-- The forward functor of `extendScalarsFiniteProjectiveEquivalence` is restricted scalar
-extension along `e`. -/
+/-- The forward functor of {name}`extendScalarsFiniteProjectiveEquivalence` is restricted scalar
+extension along {lean}`e`. -/
 @[simp]
 theorem extendScalarsFiniteProjectiveEquivalence_functor (e : R ≃+* S)
     (h : e.toRingHom.comp σ = τ.comp e.toRingHom) :
@@ -145,8 +147,8 @@ theorem extendScalarsFiniteProjectiveEquivalence_functor (e : R ≃+* S)
       extendScalarsFiniteProjective e.toRingHom h :=
   (rfl)
 
-/-- The inverse functor of `extendScalarsFiniteProjectiveEquivalence` is restricted scalar
-extension along `e.symm`. -/
+/-- The inverse functor of {name}`extendScalarsFiniteProjectiveEquivalence` is restricted scalar
+extension along {lean}`e.symm`. -/
 @[simp]
 theorem extendScalarsFiniteProjectiveEquivalence_inverse (e : R ≃+* S)
     (h : e.toRingHom.comp σ = τ.comp e.toRingHom) :

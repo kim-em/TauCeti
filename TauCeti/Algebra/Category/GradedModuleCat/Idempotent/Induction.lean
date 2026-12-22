@@ -13,66 +13,76 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Grading.Basic
 public import TauCeti.RingTheory.Morita.Corner.Induction.Decomposition
 import TauCeti.Algebra.DirectSum.DecompositionPi
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded induction along a homomorphism into a corner
 
-Let `A` and `B` be graded `k`-algebras, `e` an idempotent of `B` of degree zero, and
-`φ : A →ₐ[k] eBe` a homomorphism into the graded corner (`IsIdempotentElem.grading`) preserving
-degrees. Induction `N ↦ Be ⊗_A N` along `φ` (`IsIdempotentElem.Induction`) sends graded
-`A`-modules to graded `B`-modules: the tensor `be ⊗ n` of homogeneous `b` and `n` has degree
-`|b| + |n|`. The balancing relations are homogeneous for this total degree, so the grading of the
-balanced tensor product (`TauCeti.BalancedTensorProduct.grading`) applies; its pieces are stable
-under `k`, which acts through `B` in degree zero.
+Let $`A` and $`B` be graded $`k`-algebras, $`e` an idempotent of $`B` of degree zero, and
+$`\varphi : A \to eBe` a $`k`-algebra homomorphism into the graded corner
+({name}`IsIdempotentElem.grading`) preserving degrees. Induction $`N \mapsto Be \otimes_A N`
+along $`\varphi` ({name}`IsIdempotentElem.Induction`) sends graded $`A`-modules to graded
+$`B`-modules: the tensor $`be \otimes n` of homogeneous $`b` and $`n` has degree $`|b| + |n|`.
+The balancing relations are homogeneous for this total degree, so the grading of the balanced
+tensor product
+({name}`TauCeti.BalancedTensorProduct.grading`) applies; its pieces are stable under $`k`, which
+acts through $`B` in degree zero.
 
-Graded induction is left adjoint to graded restriction, the graded corner functor
-`M ↦ eM` followed by restriction of scalars along `φ`: a degree-zero `B`-linear map
-`f : Be ⊗_A N → M` corresponds to the degree-zero `A`-linear map `n ↦ f(e ⊗ n)`. This is
-graded Frobenius reciprocity for non-unital homomorphisms `A → B` sending `1` to `e`, such as the
-concatenation maps of quiver Hecke algebras and of their cyclotomic quotients. Forgetting the
-gradings gives ungraded induction `IsIdempotentElem.Induction.functor`.
+Graded induction is left adjoint to graded restriction, the graded corner functor $`M \mapsto eM`
+followed by restriction of scalars along $`\varphi`: a degree-zero $`B`-linear map
+$`f : Be \otimes_A N \to M` corresponds to the degree-zero $`A`-linear map
+$`n \mapsto f(e \otimes n)`. This is graded Frobenius reciprocity for non-unital homomorphisms
+$`A \to B` sending $`1` to $`e`, such as the concatenation maps of quiver Hecke algebras and of
+their cyclotomic quotients. Forgetting the gradings gives ungraded induction
+{name}`IsIdempotentElem.Induction.functor`.
 
-Right multiplication by a homogeneous intertwiner `z` of degree `d`, `be ⊗ n ↦ bez ⊗ n`, raises
-degrees by `d`. Consequently a matrix-unit splitting `Be ⊗_A N ≃ (Bf ⊗_A N)^ι`
-(`IsIdempotentElem.Induction.piEquiv`) along homogeneous matrix units `gₐ` detects degrees
-componentwise, up to the degrees of the `gₐ`. This makes such splittings, for instance
-the divided-power splittings of quiver Hecke algebras, graded direct-sum decompositions.
+Right multiplication by a homogeneous intertwiner $`z` of degree $`d`,
+$`be \otimes n \mapsto bez \otimes n`, raises degrees by $`d`. Consequently a matrix-unit splitting
+$`Be \otimes_A N \simeq (Bf \otimes_A N)^\iota` ({name}`IsIdempotentElem.Induction.piEquiv`) along
+homogeneous matrix units $`g_a` detects degrees componentwise, up to the degrees of the $`g_a`. This
+makes such splittings, for instance the divided-power splittings of quiver Hecke algebras, graded
+direct-sum decompositions.
 
 No flatness, finiteness or field hypothesis is used on the algebras or modules; the matrix-unit
 splittings are indexed by a finite type.
 
 The shift comparison and its component lemmas are adapted from
-`TauCeti.GradedModuleCat.extendScalarsShiftIso` and its surrounding shift API in
-`TauCeti.Algebra.Category.GradedModuleCat.ExtendScalars`.
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.ExtendScalars")}`TauCeti.GradedModuleCat.extendScalarsShiftIso`
+and its surrounding shift API in
+{module -checked}`TauCeti.Algebra.Category.GradedModuleCat.ExtendScalars`.
 
 ## Main definitions
 
-* `IsIdempotentElem.inductionGrading`: the total-degree grading of `Be ⊗_A N`.
-* `IsIdempotentElem.gradedInductionObj`: the graded induced module `Be ⊗_A N`.
-* `IsIdempotentElem.gradedInductionFunctor`: graded induction as a functor.
-* `IsIdempotentElem.gradedInductionAdjunction`: graded induction is left adjoint to
-  `he.gradedCornerFunctor he₀ ⋙ GradedModuleCat.restrictScalars φ hφ`.
-* `IsIdempotentElem.gradedInductionFunctorCompToModuleCatIso`: forgetting the grading gives
+* {forward}`IsIdempotentElem.inductionGrading`: the total-degree grading of $`Be \otimes_A N`.
+* {forward}`IsIdempotentElem.gradedInductionObj`: the graded induced module $`Be \otimes_A N`.
+* {forward}`IsIdempotentElem.gradedInductionFunctor`: graded induction as a functor.
+* {forward}`IsIdempotentElem.gradedInductionAdjunction`: graded induction is left adjoint to
+  the graded corner functor $`M \mapsto eM` followed by restriction of scalars along $`\varphi`.
+* {forward}`IsIdempotentElem.gradedInductionFunctorCompToModuleCatIso`: forgetting the grading gives
   ungraded induction.
-* `IsIdempotentElem.gradedInductionShiftIso`: graded induction commutes with the grading shifts.
-* `IsIdempotentElem.gradedInductionSpanSingletonIso`: `Be ⊗_A Af ≅ Bg` as graded modules, for
-  `g = φ(f)`.
+* {forward}`IsIdempotentElem.gradedInductionShiftIso`: graded induction commutes with the grading
+  shifts.
+* {forward}`IsIdempotentElem.gradedInductionSpanSingletonIso`: $`Be \otimes_A Af \cong Bg` as graded
+  modules, for $`g = \varphi(f)`.
 
 ## Main results
 
-* `IsIdempotentElem.tmul_mem_gradedInductionObj_piece`: `be ⊗ n` has degree `|b| + |n|`.
-* `IsIdempotentElem.gradedInductionObj_isHomogeneous_of_tmul`: a linear map out of the induced
-  module is homogeneous once it is so on the tensors of homogeneous elements.
-* `IsIdempotentElem.isHomogeneous_mapCorner`: right multiplication by a homogeneous
-  intertwiner of degree `d` is homogeneous of degree `d`.
-* `IsIdempotentElem.mem_gradedInductionObj_piece_iff_forall_piEquiv_mem`: a homogeneous
+* {forward}`IsIdempotentElem.tmul_mem_gradedInductionObj_piece`: $`be \otimes n` has degree
+  $`|b| + |n|`.
+* {forward}`IsIdempotentElem.gradedInductionObj_isHomogeneous_of_tmul`: a linear map out of the
+  induced module is homogeneous once it is so on the tensors of homogeneous elements.
+* {forward}`IsIdempotentElem.isHomogeneous_mapCorner`: right multiplication by a homogeneous
+  intertwiner of degree $`d` is homogeneous of degree $`d`.
+* {forward}`IsIdempotentElem.mem_gradedInductionObj_piece_iff_forall_piEquiv_mem`: a homogeneous
   matrix-unit splitting of the induced module detects degrees componentwise.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Lecture Notes in Mathematics
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Lecture Notes in Mathematics
   1836, Springer (2004), Section 2.5, for induction of graded modules and its adjunction.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.6, for induction along non-unital embeddings.
 -/
 
@@ -97,7 +107,7 @@ variable {k : Type uk} {A : Type uA} {B : Type uB} [CommRing k] [Ring A] [Ring B
 
 section Grading
 
-/-- The value map `Be → B` as an additive map. -/
+/-- The value map $`Be \to B` as an additive map. -/
 private def bimoduleVal : he.InductionBimodule (RingHomClass.toRingHom φ) →+ B where
   toFun := InductionBimodule.val
   map_zero' := InductionBimodule.val_zero
@@ -108,7 +118,7 @@ private theorem bimoduleVal_apply (x : he.InductionBimodule (RingHomClass.toRing
   rfl
 
 include he₀ in
-/-- The left ideal `Be` is graded by the pieces of `B`, since `e` has degree zero. -/
+/-- The left ideal $`Be` is graded by the pieces of {lean}`B`, since {lean}`e` has degree zero. -/
 private def bimoduleGrading :
     InternalGrading ℤ (he.InductionBimodule (RingHomClass.toRingHom φ)) ℤ where
   piece p :=
@@ -130,11 +140,11 @@ private theorem mem_bimoduleGrading_piece {p : ℤ}
     x ∈ (bimoduleGrading he he₀ φ).piece p ↔ x.val ∈ ℬ p :=
   Iff.rfl
 
-/-- The grading of `A` by additive subgroups. -/
+/-- The grading of {lean}`A` by additive subgroups. -/
 private abbrev intGrading : InternalGrading ℤ A ℤ :=
   (InternalGrading.ofDecomposition 𝒜).restrictScalars ℤ
 
-/-- The grading of `N` by additive subgroups. -/
+/-- The grading of {lean}`N` by additive subgroups. -/
 private abbrev intModuleGrading (N : GradedModuleCat.{v} 𝒜) : InternalGrading ℤ N ℤ :=
   N.grading.restrictScalars ℤ
 
@@ -166,7 +176,7 @@ private theorem gradedSMul_bimoduleGrading_left :
 
 attribute [local instance] gradedSMul_intModuleGrading gradedSMul_bimoduleGrading_left
 
-/-- The grading of `Be ⊗_A N` by additive subgroups: total degree. -/
+/-- The grading of $`Be \otimes_A N` by additive subgroups: total degree. -/
 private def intInductionGrading (N : GradedModuleCat.{v} 𝒜) :
     InternalGrading ℤ (he.Induction (RingHomClass.toRingHom φ) N) ℤ :=
   haveI := gradedSMul_bimoduleGrading_right he he₀ φ hφ
@@ -201,10 +211,11 @@ attribute [local instance] Induction.baseModule
 
 attribute [local instance] Induction.baseModule_isScalarTower
 
-/-- The grading of the induced module `Be ⊗_A N` of a graded module by total degree, by
-`k`-submodules. Its elements of degree `p` are the sums of tensors `be ⊗ n` of homogeneous
-elements with `|b| + |n| = p` (`IsIdempotentElem.tmul_mem_gradedInductionObj_piece` and
-`IsIdempotentElem.gradedInductionObj_isHomogeneous_of_tmul`). -/
+/-- The grading of the induced module $`Be \otimes_A N` of a graded module by total degree, by
+{lean}`k`-submodules. Its elements of degree $`p` are the sums of tensors $`be \otimes n` of
+homogeneous elements with $`|b| + |n| = p`
+({forward}`IsIdempotentElem.tmul_mem_gradedInductionObj_piece` and
+{forward}`IsIdempotentElem.gradedInductionObj_isHomogeneous_of_tmul`). -/
 def inductionGrading (N : GradedModuleCat.{v} 𝒜) :
     InternalGrading k (he.Induction (RingHomClass.toRingHom φ) N) ℤ :=
   (intInductionGrading he he₀ φ hφ N).ofSMulMem fun p r z hz ↦ by
@@ -218,7 +229,7 @@ private theorem mem_inductionGrading_piece (N : GradedModuleCat.{v} 𝒜) {p : �
       z ∈ (intInductionGrading he he₀ φ hφ N).piece p := by
   rw [inductionGrading, InternalGrading.mem_ofSMulMem_piece]
 
-/-- Left multiplication by homogeneous elements of `B` adds degrees on the induced module. -/
+/-- Left multiplication by homogeneous elements of {lean}`B` adds degrees on the induced module. -/
 theorem smul_mem_inductionGrading_piece (N : GradedModuleCat.{v} 𝒜) {p q : ℤ} {b : B}
     {z : he.Induction (RingHomClass.toRingHom φ) N} (hb : b ∈ ℬ p)
     (hz : z ∈ (inductionGrading he he₀ φ hφ N).piece q) :
@@ -226,23 +237,23 @@ theorem smul_mem_inductionGrading_piece (N : GradedModuleCat.{v} 𝒜) {p q : �
   rw [mem_inductionGrading_piece] at hz ⊢
   exact smul_mem_intInductionGrading he he₀ φ hφ N hb hz
 
-/-- **The graded induced module** `Be ⊗_A N` of a graded `A`-module `N`, along a
-degree-preserving homomorphism `φ : A → eBe` into the corner of an idempotent `e` of degree zero.
-The tensor `be ⊗ n` of homogeneous elements has degree `|b| + |n|`. -/
+/-- *The graded induced module* $`Be \otimes_A N` of a graded {lean}`A`-module {lean}`N`, along a
+degree-preserving homomorphism $`\varphi : A \to eBe` into the corner of an idempotent {lean}`e` of
+degree zero. The tensor $`be \otimes n` of homogeneous elements has degree $`|b| + |n|`. -/
 abbrev gradedInductionObj (N : GradedModuleCat.{v} 𝒜) : GradedModuleCat.{max uB v} ℬ where
   carrier := he.Induction (RingHomClass.toRingHom φ) N
   grading := inductionGrading he he₀ φ hφ N
   gradedSMul := ⟨fun {_ _} {_ _} hb hz ↦ smul_mem_inductionGrading_piece he he₀ φ hφ N hb hz⟩
 
-/-- The tensor `be ⊗ n` of homogeneous elements has degree `|b| + |n|`. -/
+/-- The tensor $`be \otimes n` of homogeneous elements has degree $`|b| + |n|`. -/
 theorem tmul_mem_gradedInductionObj_piece (N : GradedModuleCat.{v} 𝒜) {p q : ℤ} {b : B}
     {n : N} (hb : b ∈ ℬ p) (hn : n ∈ N.grading.piece q) :
     (Induction.tmul he (RingHomClass.toRingHom φ) b n : he.gradedInductionObj he₀ φ hφ N) ∈
       (he.gradedInductionObj he₀ φ hφ N).grading.piece (p + q) :=
   (mem_inductionGrading_piece he he₀ φ hφ N).2 (tmul_mem_intInductionGrading he he₀ φ hφ N hb hn)
 
-/-- A `B`-linear map out of the graded induced module is homogeneous of degree `s` once it raises
-degrees by `s` on the tensors `be ⊗ n` of homogeneous elements. -/
+/-- A {lean}`B`-linear map out of the graded induced module is homogeneous of degree {lean}`s` once
+it raises degrees by {lean}`s` on the tensors $`be \otimes n` of homogeneous elements. -/
 theorem gradedInductionObj_isHomogeneous_of_tmul (N : GradedModuleCat.{v} 𝒜)
     {Q : Type*} [AddCommGroup Q] [Module B Q] [Module k Q] (𝓠 : ℤ → Submodule k Q)
     (f : he.gradedInductionObj he₀ φ hφ N →ₗ[B] Q) (s : ℤ)
@@ -266,9 +277,9 @@ section Functor
 
 attribute [local instance] Induction.baseModule Induction.baseModule_isScalarTower
 
-/-- **Graded induction** `N ↦ Be ⊗_A N` along a degree-preserving homomorphism `φ : A → eBe` into
-the corner of an idempotent `e` of degree zero, as a functor from graded `A`-modules to graded
-`B`-modules. -/
+/-- *Graded induction* $`N \mapsto Be \otimes_A N` along a degree-preserving homomorphism
+$`\varphi : A \to eBe` into the corner of an idempotent {lean}`e` of degree zero, as a functor from
+graded {lean}`A`-modules to graded {lean}`B`-modules. -/
 -- Exposed, like `IsIdempotentElem.Induction.functor`, so that elements of
 -- `(gradedInductionFunctor he he₀ φ hφ).obj N` can be written as tensors in `Be ⊗_A N`.
 @[expose]
@@ -287,7 +298,7 @@ theorem gradedInductionFunctor_obj (N : GradedModuleCat.{v} 𝒜) :
     (he.gradedInductionFunctor he₀ φ hφ).obj N = he.gradedInductionObj he₀ φ hφ N :=
   (rfl)
 
-/-- Graded induction sends a morphism `g` to `b ⊗ n ↦ b ⊗ g n`. -/
+/-- Graded induction sends a morphism {lean}`g` to $`b \otimes n \mapsto b \otimes g n`. -/
 @[simp]
 theorem gradedInductionFunctor_map_hom_tmul {N N' : GradedModuleCat.{v} 𝒜} (g : N ⟶ N') (b : B)
     (n : N) :
@@ -315,7 +326,7 @@ theorem gradedInductionFunctorCompToModuleCatIso_inv_app (N : GradedModuleCat.{v
     (he.gradedInductionFunctorCompToModuleCatIso he₀ φ hφ).inv.app N = 𝟙 _ :=
   (rfl)
 
-/-- Shifting `N` by `n` shifts the total degree of `Be ⊗_A N` by `n`. -/
+/-- Shifting {lean}`N` by {lean}`n` shifts the total degree of $`Be \otimes_A N` by {lean}`n`. -/
 theorem mem_gradedInductionObj_shiftObj_piece_iff (N : GradedModuleCat.{v} 𝒜) (n p : ℤ)
     (z : he.gradedInductionObj he₀ φ hφ (N.shiftObj n)) :
     z ∈ (he.gradedInductionObj he₀ φ hφ (N.shiftObj n)).grading.piece p ↔
@@ -331,8 +342,8 @@ theorem mem_gradedInductionObj_shiftObj_piece_iff (N : GradedModuleCat.{v} 𝒜)
     fun hz ↦ h.mem_of_injective Function.injective_id
       (by simpa [sub_eq_add_neg] using hz)⟩
 
-/-- Graded induction commutes with the grading shift `N ↦ N{n}`: both composites send `N` to
-`Be ⊗_A N` with its grading shifted by `n`, so the components are identities. -/
+/-- Graded induction commutes with the grading shift $`N \mapsto N\{n\}`: both composites send $`N`
+to $`Be \otimes_A N` with its grading shifted by {lean}`n`, so the components are identities. -/
 def gradedInductionShiftIso (n : ℤ) :
     shiftFunctor n ⋙ he.gradedInductionFunctor.{v} he₀ φ hφ ≅
       he.gradedInductionFunctor.{v} he₀ φ hφ ⋙ shiftFunctor n :=
@@ -342,13 +353,13 @@ def gradedInductionShiftIso (n : ℤ) :
         (mem_shiftObj_piece_iff (he.gradedInductionObj he₀ φ hφ N) n p z).symm)
     fun _ ↦ rfl
 
-/-- The components of `IsIdempotentElem.gradedInductionShiftIso` are identities. -/
+/-- The components of {name}`IsIdempotentElem.gradedInductionShiftIso` are identities. -/
 @[simp]
 theorem gradedInductionShiftIso_hom_app_hom (n : ℤ) (N : GradedModuleCat.{v} 𝒜) :
     ((he.gradedInductionShiftIso he₀ φ hφ n).hom.app N).hom = LinearMap.id :=
   (rfl)
 
-/-- The inverse components of `IsIdempotentElem.gradedInductionShiftIso` are identities. -/
+/-- The inverse components of {name}`IsIdempotentElem.gradedInductionShiftIso` are identities. -/
 @[simp]
 theorem gradedInductionShiftIso_inv_app_hom (n : ℤ) (N : GradedModuleCat.{v} 𝒜) :
     ((he.gradedInductionShiftIso he₀ φ hφ n).inv.app N).hom = LinearMap.id :=
@@ -364,8 +375,8 @@ attribute [local instance] Induction.baseModule Induction.baseModule_isScalarTow
 
 variable {N : GradedModuleCat.{max uB v} 𝒜} {M : GradedModuleCat.{max uB v} ℬ}
 
-/-- The degree-zero map `n ↦ f(e ⊗ n)` into the graded restriction, for a degree-zero map
-`f` out of the graded induced module. -/
+/-- The degree-zero map $`n \mapsto f(e \otimes n)` into the graded restriction, for a degree-zero
+map {lean}`f` out of the graded induced module. -/
 private def adjunctionHomEquivToFun (f : he.gradedInductionObj he₀ φ hφ N ⟶ M) :
     N ⟶ (he.gradedCornerFunctor he₀ ⋙ GradedModuleCat.restrictScalars φ hφ).obj M :=
   -- `a` acts on the restriction through the corner element `φ a`, so the `φ`-semilinear map
@@ -389,8 +400,8 @@ private theorem coe_adjunctionHomEquivToFun_apply (f : he.gradedInductionObj he�
   (he.coe_gradedCornerObjLinearEquiv_symm_apply he₀ M _).trans
     (Induction.coe_liftEquiv_symm_apply f.hom n)
 
-/-- The `φ`-semilinear map into the ungraded corner `e • M` underlying a map into the graded
-restriction. -/
+/-- The {lean}`φ`-semilinear map into the ungraded corner $`e \cdot M` underlying a map into the
+graded restriction. -/
 private def adjunctionSemilinear
     (g : N ⟶ (he.gradedCornerFunctor he₀ ⋙ GradedModuleCat.restrictScalars φ hφ).obj M) :
     N →ₛₗ[RingHomClass.toRingHom φ] ↥(e • (⊤ : Submodule ℤ M)) :=
@@ -404,8 +415,8 @@ private theorem coe_adjunctionSemilinear_apply
     (adjunctionSemilinear he he₀ φ hφ g n : M) = Subtype.val (g.hom n) :=
   he.coe_gradedCornerObjLinearEquiv_apply he₀ M _
 
-/-- The degree-zero map `be ⊗ n ↦ be • g n` out of the graded induced module, for a degree-zero
-map `g` into the graded restriction. -/
+/-- The degree-zero map $`be \otimes n \mapsto be \cdot g n` out of the graded induced module, for a
+degree-zero map {lean}`g` into the graded restriction. -/
 private def adjunctionHomEquivInvFun
     (g : N ⟶ (he.gradedCornerFunctor he₀ ⋙ GradedModuleCat.restrictScalars φ hφ).obj M) :
     he.gradedInductionObj he₀ φ hφ N ⟶ M :=
@@ -436,8 +447,9 @@ private def adjunctionHomEquiv (N : GradedModuleCat.{max uB v} 𝒜)
   right_inv g := hom_ext (LinearMap.ext fun n ↦ Subtype.ext (by
     rw [coe_adjunctionHomEquivToFun_apply, adjunctionHomEquivInvFun_apply_tmul, one_smul]))
 
-/-- **Graded Frobenius reciprocity**: graded induction `N ↦ Be ⊗_A N` along `φ : A → eBe` is left
-adjoint to graded restriction `M ↦ eM`, the piece `eM` being a graded `A`-module through `φ`. -/
+/-- *Graded Frobenius reciprocity*: graded induction $`N \mapsto Be \otimes_A N` along
+$`\varphi : A \to eBe` is left adjoint to graded restriction $`M \mapsto eM`, the piece $`eM` being
+a graded {lean}`A`-module through {lean}`φ`. -/
 def gradedInductionAdjunction :
     he.gradedInductionFunctor.{max uB v} (𝒜 := 𝒜) he₀ φ hφ ⊣
       he.gradedCornerFunctor.{max uB v} he₀ ⋙ GradedModuleCat.restrictScalars φ hφ :=
@@ -461,8 +473,9 @@ exact. -/
 instance : (he.gradedInductionFunctor.{max uB v} (𝒜 := 𝒜) he₀ φ hφ).IsLeftAdjoint :=
   (he.gradedInductionAdjunction he₀ φ hφ).isLeftAdjoint
 
-/-- Graded Frobenius reciprocity sends `f : Be ⊗_A N → M` to `n ↦ f(e ⊗ n)`. Not `@[simp]`: the
-type of its left-hand side mentions the composite restriction functor, which `simp` unfolds. -/
+/-- Graded Frobenius reciprocity sends $`f : Be \otimes_A N \to M` to $`n \mapsto f(e \otimes n)`.
+Not {attr}`@[simp]`: the type of its left-hand side mentions the composite restriction functor,
+which {tactic}`simp` unfolds. -/
 theorem coe_gradedInductionAdjunction_homEquiv_apply
     (f : (he.gradedInductionFunctor he₀ φ hφ).obj N ⟶ M) (n : N) :
     Subtype.val (((he.gradedInductionAdjunction he₀ φ hφ).homEquiv N M f).hom n) =
@@ -470,8 +483,8 @@ theorem coe_gradedInductionAdjunction_homEquiv_apply
   rw [gradedInductionAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
   exact coe_adjunctionHomEquivToFun_apply he he₀ φ hφ f n
 
-/-- The inverse of graded Frobenius reciprocity sends `g : N → eM` to `be ⊗ n ↦ be • g n`. Not
-`@[simp]`, for the same reason. -/
+/-- The inverse of graded Frobenius reciprocity sends $`g : N \to eM` to
+$`be \otimes n \mapsto be \cdot g n`. Not {attr}`@[simp]`, for the same reason. -/
 theorem gradedInductionAdjunction_homEquiv_symm_apply_tmul
     (g : N ⟶ (he.gradedCornerFunctor he₀ ⋙ GradedModuleCat.restrictScalars φ hφ).obj M) (b : B)
     (n : N) :
@@ -491,8 +504,8 @@ attribute [local instance] Induction.baseModule Induction.baseModule_isScalarTow
 variable {f : B} (hf : IsIdempotentElem f) (hf₀ : f ∈ ℬ 0) (ψ : A →ₐ[k] hf.Corner)
   (hψ : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, a ∈ 𝒜 i → ψ a ∈ hf.grading ℬ i) (N : GradedModuleCat.{v} 𝒜)
 
-/-- Right multiplication `be ⊗ n ↦ bez ⊗ n` by an intertwiner `z` of degree `d` is homogeneous of
-degree `d` between graded induced modules. -/
+/-- Right multiplication $`be \otimes n \mapsto bez \otimes n` by an intertwiner {lean}`z` of degree
+{lean}`d` is homogeneous of degree {lean}`d` between graded induced modules. -/
 theorem isHomogeneous_mapCorner {z : B} {d : ℤ} (hzd : z ∈ ℬ d)
     (hz : ∀ a, (RingHomClass.toRingHom φ a).val * z = z * (RingHomClass.toRingHom ψ a).val) :
     LinearMap.IsHomogeneous
@@ -512,12 +525,13 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {g t : ι → B} {s : ι →
   (hcomm : ∀ a x, t a * (RingHomClass.toRingHom φ x).val = (RingHomClass.toRingHom ψ x).val * t a)
 
 include hg in
-/-- **Degrees in a graded induced module are detected by a homogeneous matrix-unit splitting.**
-Let `e = ∑ₐ gₐ tₐ` with `tₐ g_b = δ_(ab) f`, `gₐ` homogeneous of degree `sₐ`, the `tₐ`
-intertwining the two maps into the corners. Then `x ∈ Be ⊗_A N` has degree `p` exactly when each
-component `x gₐ ∈ Bf ⊗_A N` of its splitting (`IsIdempotentElem.Induction.piEquiv`) has degree
-`p + sₐ`. No homogeneity of the `tₐ` is needed: the splitting is injective and homogeneous of
-degree `sₐ` in each coordinate, so it reflects degrees. -/
+/-- *Degrees in a graded induced module are detected by a homogeneous matrix-unit splitting.* Let
+$`e = \sum_a g_a t_a` with $`t_a g_b = \delta_{ab} f`, $`g_a` homogeneous of degree $`s_a`, the
+$`t_a` intertwining the two maps into the corners. Then $`x \in Be \otimes_A N` has degree {lean}`p`
+exactly when each component $`x g_a \in Bf \otimes_A N` of its splitting
+({name}`IsIdempotentElem.Induction.piEquiv`) has degree $`p + s_a`. No homogeneity of the $`t_a` is
+needed: the splitting is injective and homogeneous of degree $`s_a` in each coordinate, so it
+reflects degrees. -/
 theorem mem_gradedInductionObj_piece_iff_forall_piEquiv_mem {p : ℤ}
     (x : he.gradedInductionObj he₀ φ hφ N) :
     x ∈ (he.gradedInductionObj he₀ φ hφ N).grading.piece p ↔
@@ -551,17 +565,17 @@ variable {k : Type uk} {A B : Type uA} [CommRing k] [Ring A] [Ring B]
 
 attribute [local instance] Induction.baseModule Induction.baseModule_isScalarTower
 
-/-! ### Induction of the graded projectives `Af` -/
+/-! ### Induction of the graded projectives $`Af` -/
 
 section SpanSingleton
 
 variable {f : A} (hf : IsIdempotentElem f) (hf₀ : f ∈ 𝒜 0) {g : B} (hg : (φ f).val = g)
 
-/-- **Graded induction of a principal idempotent ideal.** For an idempotent `f` of degree zero,
-the graded module `Be ⊗_A Af` induced from the left ideal `Af` is the graded left ideal `Bg` of
-`g = φ(f)`, by `be ⊗ x ↦ be φ(x)`, with no shift. This is the graded form of
-`IsIdempotentElem.Induction.spanSingletonEquiv`. The value `g` of `φ(f)` in `B` is a parameter,
-so that the target can be written in its natural form. -/
+/-- *Graded induction of a principal idempotent ideal.* For an idempotent {lean}`f` of degree zero,
+the graded module $`Be \otimes_A Af` induced from the left ideal $`Af` is the graded left ideal
+$`Bg` of $`g = \varphi(f)`, by $`be \otimes x \mapsto be \varphi(x)`, with no shift. This is the
+graded form of {name}`IsIdempotentElem.Induction.spanSingletonEquiv`. The value {lean}`g` of
+$`\varphi(f)` in {lean}`B` is a parameter, so that the target can be written in its natural form. -/
 def gradedInductionSpanSingletonIso :
     he.gradedInductionObj he₀ φ hφ
         (ofIdeal 𝒜 (Ideal.span {f}) (Ideal.isHomogeneous_span_singleton 𝒜 ⟨0, hf₀⟩)) ≅
@@ -581,15 +595,15 @@ def gradedInductionSpanSingletonIso :
         exact SetLike.mul_mem_graded hb ((he.mem_grading_iff ℬ q _).1 (hφ hx))
     exact (hfwd.linearEquiv_mem_piece_iff p z).symm
 
-/-- The isomorphism `IsIdempotentElem.gradedInductionSpanSingletonIso` sends `be ⊗ x` to
-`be φ(x)`. -/
+/-- The isomorphism {name}`IsIdempotentElem.gradedInductionSpanSingletonIso` sends $`be \otimes x`
+to $`be \varphi(x)`. -/
 @[simp]
 theorem coe_gradedInductionSpanSingletonIso_hom_tmul (b : B) (x : (Ideal.span {f} : Ideal A)) :
     ((he.gradedInductionSpanSingletonIso he₀ φ hφ hf hf₀ hg).hom.hom
         (Induction.tmul he (RingHomClass.toRingHom φ) b x) : B) = b * (φ x.val).val :=
   Induction.coe_spanSingletonEquivOfEq_tmul he (RingHomClass.toRingHom φ) hf hg b x
 
-/-- The inverse principal-ideal isomorphism sends `y ∈ Bg` to `y ⊗ f`. -/
+/-- The inverse principal-ideal isomorphism sends $`y \in Bg` to $`y \otimes f`. -/
 @[simp]
 theorem gradedInductionSpanSingletonIso_inv_apply (y : (Ideal.span {g} : Ideal B)) :
     (he.gradedInductionSpanSingletonIso he₀ φ hφ hf hf₀ hg).inv.hom y =

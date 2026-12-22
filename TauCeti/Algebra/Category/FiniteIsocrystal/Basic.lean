@@ -12,51 +12,59 @@ public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.RingTheory.Finiteness.Basic
 public import TauCeti.CategoryTheory.Preadditive.Endomorphism
 import TauCeti.GroupTheory.GroupAction.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of finite isocrystals
 
-Let `L` be a field with a field automorphism `σ : L ≃ₐ[E] L` fixing a coefficient ring `E`.
-A *finite isocrystal* over `(L, σ)` is a finite-dimensional `L`-vector space `V` together with a
-bijective `σ`-semilinear map `Φ : V → V`, its Frobenius. A morphism of finite isocrystals is an
-`L`-linear map `f` with `f ∘ Φ = Φ' ∘ f`.
+Let $`L` be a field with a field automorphism $`\sigma : L \simeq_{E\text{-alg}} L` fixing a
+coefficient ring $`E`. A _finite isocrystal_ over $`(L, \sigma)` is a finite-dimensional $`L`-vector
+space $`V` together with a bijective $`\sigma`-semilinear map $`\Phi : V \to V`, its Frobenius. A
+morphism of finite isocrystals is an $`L`-linear map $`f` with $`f \circ \Phi = \Phi' \circ f`.
 
-The motivating case is a nonarchimedean local field `E` with residue field `𝔽_q`, `L` the
-completion of its maximal unramified extension and `σ` the arithmetic `q`-Frobenius; in equal
-characteristic, `L = k((π))` with `σ` acting on coefficients. Finite isocrystals are the input of
-the Dieudonné–Manin classification and, through the functor to vector bundles, of the
+The motivating case is a nonarchimedean local field $`E` with residue field $`\mathbb{F}_q`, $`L`
+the completion of its maximal unramified extension and $`\sigma` the arithmetic $`q`-Frobenius; in
+equal characteristic, $`L = k((\pi))` with $`\sigma` acting on coefficients. Finite isocrystals are
+the input of the Dieudonné–Manin classification and, through the functor to vector bundles, of the
 classification of vector bundles on the Fargues–Fontaine curve.
 
-Since `σ` fixes `E`, multiplying an intertwining map by a scalar from `E` gives an intertwining
-map again, while multiplying by an arbitrary scalar from `L` does not. So the morphism spaces are
-`E`-modules and the category is `E`-linear; arbitrary `L`-scalars are not part of the structure.
+Since $`\sigma` fixes $`E`, multiplying an intertwining map by a scalar from $`E` gives an
+intertwining map again, while multiplying by an arbitrary scalar from $`L` does not. So the morphism
+spaces are $`E`-modules and the category is $`E`-linear; arbitrary $`L`-scalars are not part of the
+structure.
 
 ## Main definitions
 
-* `TauCeti.FiniteIsocrystal σ`: the category of finite isocrystals over `(L, σ)`.
-* `TauCeti.FiniteIsocrystal.frobeniusEquiv`: the Frobenius as a `σ`-semilinear equivalence.
-* `TauCeti.FiniteIsocrystal.isoMk`: an isomorphism from an intertwining linear equivalence.
-* `TauCeti.FiniteIsocrystal.pi`: the isocrystal on a finite product, with coordinatewise
-  Frobenius, and `TauCeti.FiniteIsocrystal.isBilimitBicone`, which shows that it is a biproduct.
-* `TauCeti.FiniteIsocrystal.biproductIsoPi`: the chosen biproduct of a finite family is isomorphic
-  to `TauCeti.FiniteIsocrystal.pi`.
-* `TauCeti.FiniteIsocrystal.endRingHom`: the embedding of the endomorphism `E`-algebra into the
-  `L`-linear endomorphisms; its range consists of the Frobenius-intertwining endomorphisms.
+* {forward_lean}`TauCeti.FiniteIsocrystal σ`: the category of finite isocrystals
+  over $`(L, \sigma)`.
+* {forward}`TauCeti.FiniteIsocrystal.frobeniusEquiv`: the Frobenius as a $`\sigma`-semilinear
+  equivalence.
+* {forward}`TauCeti.FiniteIsocrystal.isoMk`: an isomorphism from an intertwining linear equivalence.
+* {forward}`TauCeti.FiniteIsocrystal.pi`: the isocrystal on a finite product, with coordinatewise
+  Frobenius, and {forward}`TauCeti.FiniteIsocrystal.isBilimitBicone`, which shows that it is a
+  biproduct.
+* {forward}`TauCeti.FiniteIsocrystal.biproductIsoPi`: the chosen biproduct of a finite family is
+  isomorphic to {forward}`TauCeti.FiniteIsocrystal.pi`.
+* {forward}`TauCeti.FiniteIsocrystal.endRingHom`: the embedding of the endomorphism $`E`-algebra
+  into the $`L`-linear endomorphisms; its range consists of the Frobenius-intertwining
+  endomorphisms.
 
 ## Main results
 
-* `TauCeti.FiniteIsocrystal.isIso_iff_bijective`: a morphism is an isomorphism iff its
+* {forward}`TauCeti.FiniteIsocrystal.isIso_iff_bijective`: a morphism is an isomorphism iff its
   underlying linear map is bijective.
-* `TauCeti.FiniteIsocrystal.isZero_iff_subsingleton`: the zero objects are the isocrystals on the
-  zero space.
-* The category is `E`-linear and has finite biproducts, and the forgetful functor to
-  `ModuleCat L` is faithful, additive and reflects isomorphisms.
+* {forward}`TauCeti.FiniteIsocrystal.isZero_iff_subsingleton`: the zero objects are the isocrystals
+  on the zero space.
+* The category is $`E`-linear and has finite biproducts, and the forgetful functor to
+  {name}`ModuleCat` over $`L` is faithful, additive and reflects isomorphisms.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), §8.2.3, Definition 8.2.5.
-* K. S. Kedlaya, *A p-adic local monodromy theorem*, Ann. of Math. 160 (2004), Definition 4.1.1.
+* K. S. Kedlaya, _A p-adic local monodromy theorem_, Ann. of Math. 160 (2004), Definition 4.1.1.
 -/
 
 public section
@@ -69,14 +77,14 @@ namespace TauCeti
 
 variable {E L : Type*} [CommRing E] [Field L] [Algebra E L]
 
-/-- A finite isocrystal over a field `L` with an automorphism `σ` fixing `E`: a finite-dimensional
-`L`-vector space with a bijective `σ`-semilinear Frobenius. -/
+/-- A finite isocrystal over a field {lean}`L` with an automorphism {lean}`σ` fixing {lean}`E`: a
+finite-dimensional {lean}`L`-vector space with a bijective {lean}`σ`-semilinear Frobenius. -/
 structure FiniteIsocrystal (σ : L ≃ₐ[E] L) where
-  /-- The underlying `L`-vector space. -/
+  /-- The underlying {lean}`L`-vector space. -/
   toModuleCat : ModuleCat.{u} L
   /-- The underlying vector space is finite-dimensional. -/
   [finite : Module.Finite L toModuleCat]
-  /-- The Frobenius, a `σ`-semilinear map. -/
+  /-- The Frobenius, a {lean}`σ`-semilinear map. -/
   frobenius : toModuleCat →ₛₗ[(σ : L →+* L)] toModuleCat
   /-- The Frobenius is bijective. -/
   frobenius_bijective : Function.Bijective frobenius
@@ -89,7 +97,7 @@ instance : CoeSort (FiniteIsocrystal.{u} σ) (Type u) := ⟨fun D => D.toModuleC
 
 attribute [instance] finite
 
-/-- Bundle a finite-dimensional vector space with a bijective `σ`-semilinear Frobenius. -/
+/-- Bundle a finite-dimensional vector space with a bijective {lean}`σ`-semilinear Frobenius. -/
 abbrev of (σ : L ≃ₐ[E] L) (V : Type u) [AddCommGroup V] [Module L V] [Module.Finite L V]
     (Φ : V →ₛₗ[(σ : L →+* L)] V) (hΦ : Function.Bijective Φ) : FiniteIsocrystal σ where
   toModuleCat := ModuleCat.of L V
@@ -105,18 +113,19 @@ theorem frobenius_surjective (D : FiniteIsocrystal.{u} σ) : Function.Surjective
 
 /-! ### The Frobenius as a semilinear equivalence -/
 
-/-- `σ` and `σ⁻¹` are inverse ring homomorphisms. This is scoped, as Mathlib does not make
-`RingHomInvPair.of_ringEquiv` an instance: an involution has the better instance
-`RingHomInvPair σ σ`. -/
+/-- {lean}`σ` and $`\sigma^{-1}` are inverse ring homomorphisms. This is scoped, as Mathlib does not
+make {name}`RingHomInvPair.of_ringEquiv` an instance: an involution has the better instance
+{lean}`RingHomInvPair (σ : L →+* L) (σ : L →+* L)`. -/
 scoped instance ringHomInvPair : RingHomInvPair (σ : L →+* L) (σ.symm : L →+* L) :=
   RingHomInvPair.of_ringEquiv σ.toRingEquiv
 
-/-- `σ⁻¹` and `σ` are inverse ring homomorphisms; the companion of `ringHomInvPair`. -/
+/-- $`\sigma^{-1}` and {lean}`σ` are inverse ring homomorphisms; the companion of
+{name}`ringHomInvPair`. -/
 scoped instance ringHomInvPair_symm : RingHomInvPair (σ.symm : L →+* L) (σ : L →+* L) :=
   RingHomInvPair.of_ringEquiv_symm σ.toRingEquiv
 
-/-- The Frobenius of a finite isocrystal as a `σ`-semilinear equivalence; its inverse is the
-`σ⁻¹`-semilinear map `Φ⁻¹`. -/
+/-- The Frobenius of a finite isocrystal as a {lean}`σ`-semilinear equivalence; its inverse is the
+$`\sigma^{-1}`-semilinear map $`\Phi^{-1}`. -/
 noncomputable def frobeniusEquiv (D : FiniteIsocrystal.{u} σ) : D ≃ₛₗ[(σ : L →+* L)] D :=
   LinearEquiv.ofBijective D.frobenius D.frobenius_bijective
 
@@ -138,31 +147,31 @@ theorem frobeniusEquiv_symm_frobenius (D : FiniteIsocrystal.{u} σ) (x : D) :
     D.frobeniusEquiv.symm (D.frobenius x) = x :=
   D.frobeniusEquiv.symm_apply_apply x
 
-/-- `k + 1` iterates of the Frobenius after one inverse Frobenius are `k` iterates:
-`Φ^(k+1) (Φ⁻¹ x) = Φ^k x`. -/
+/-- $`k + 1` iterates of the Frobenius after one inverse Frobenius are {lean}`k` iterates:
+$`\Phi^{k+1} (\Phi^{-1} x) = \Phi^k x`. -/
 theorem frobenius_iterate_succ_frobeniusEquiv_symm (D : FiniteIsocrystal.{u} σ) (k : ℕ) (x : D) :
     D.frobenius^[k + 1] (D.frobeniusEquiv.symm x) = D.frobenius^[k] x := by
   rw [Function.iterate_succ_apply, frobenius_frobeniusEquiv_symm]
 
-/-- `k` iterates of the Frobenius undo `k` iterates of the inverse Frobenius:
-`Φ^k (Φ⁻¹^k x) = x`. -/
+/-- {lean}`k` iterates of the Frobenius undo {lean}`k` iterates of the inverse Frobenius:
+$`\Phi^k((\Phi^{-1})^k(x)) = x`. -/
 @[simp]
 theorem frobenius_iterate_frobeniusEquiv_symm_iterate (D : FiniteIsocrystal.{u} σ) (k : ℕ)
     (x : D) : D.frobenius^[k] (D.frobeniusEquiv.symm^[k] x) = x :=
   Function.RightInverse.iterate D.frobenius_frobeniusEquiv_symm k x
 
-/-- The `n`-th iterate of the Frobenius is `σ ^ n`-semilinear. -/
+/-- The {lean}`n`-th iterate of the Frobenius is $`\sigma^n`-semilinear. -/
 theorem frobenius_iterate_smul (D : FiniteIsocrystal.{u} σ) (n : ℕ) (a : L) (x : D) :
     D.frobenius^[n] (a • x) = σ^[n] a • D.frobenius^[n] x := by
   simpa using TauCeti.iterate_map_smulₛₗ D.frobenius n a x
 
-/-- The `n`-th iterate of the inverse Frobenius is `σ⁻ⁿ`-semilinear. -/
+/-- The {lean}`n`-th iterate of the inverse Frobenius is $`\sigma^{-n}`-semilinear. -/
 theorem frobeniusEquiv_symm_iterate_smul (D : FiniteIsocrystal.{u} σ) (n : ℕ) (a : L)
     (x : D) :
     D.frobeniusEquiv.symm^[n] (a • x) = σ.symm^[n] a • D.frobeniusEquiv.symm^[n] x := by
   simpa using TauCeti.iterate_map_smulₛₗ D.frobeniusEquiv.symm n a x
 
-/-- The Frobenius commutes with scalars from `E`, since `σ` fixes them. -/
+/-- The Frobenius commutes with scalars from {lean}`E`, since {lean}`σ` fixes them. -/
 theorem frobenius_algebraMap_smul (D : FiniteIsocrystal.{u} σ) (c : E) (x : D) :
     D.frobenius (algebraMap E L c • x) = algebraMap E L c • D.frobenius x := by
   simp
@@ -241,7 +250,7 @@ theorem hom_frobeniusEquiv_symm (f : D ⟶ D') (x : D) :
   D'.frobenius_injective (by rw [← f.hom_frobenius, frobenius_frobeniusEquiv_symm,
     frobenius_frobeniusEquiv_symm])
 
-/-- The forgetful functor to `L`-vector spaces. -/
+/-- The forgetful functor to {lean}`L`-vector spaces. -/
 instance : HasForget₂ (FiniteIsocrystal.{u} σ) (ModuleCat.{u} L) where
   forget₂ :=
     { obj D := D.toModuleCat
@@ -287,7 +296,7 @@ instance : (forget₂ (FiniteIsocrystal.{u} σ) (ModuleCat.{u} L)).ReflectsIsomo
     exact (ConcreteCategory.isIso_iff_bijective
       ((forget₂ (FiniteIsocrystal σ) (ModuleCat L)).map f)).mp inferInstance
 
-/-! ### The `E`-linear structure -/
+/-! ### The $`E`-linear structure -/
 
 instance : Zero (D ⟶ D') := ⟨ofHom 0 fun _ => by simp⟩
 
@@ -301,7 +310,7 @@ instance : SMul ℕ (D ⟶ D') := ⟨fun n f => ofHom (n • f.hom) fun _ => by 
 
 instance : SMul ℤ (D ⟶ D') := ⟨fun n f => ofHom (n • f.hom) fun _ => by simp⟩
 
-/-- Scalars from `E` act on morphisms through `algebraMap E L`. -/
+/-- Scalars from {lean}`E` act on morphisms through {lean}`algebraMap E L`. -/
 instance : SMul E (D ⟶ D') :=
   ⟨fun c f => ofHom (algebraMap E L c • f.hom) fun _ => by simp⟩
 
@@ -400,7 +409,7 @@ theorem piπ_hom (i : ι) : (piπ D i).hom = LinearMap.proj (φ := fun j => D j)
 theorem piι_hom [DecidableEq ι] (i : ι) : (piι D i).hom = LinearMap.single L (fun j => D j) i :=
   (rfl)
 
-/-- The bicone exhibiting `pi D` as the direct sum of the family `D`. -/
+/-- The bicone exhibiting {lean}`pi D` as the direct sum of the family {lean}`D`. -/
 @[expose]
 def bicone [DecidableEq ι] : Bicone D where
   pt := pi D
@@ -419,11 +428,11 @@ def bicone [DecidableEq ι] : Bicone D where
 
 @[simp] theorem bicone_ι [DecidableEq ι] (i : ι) : (bicone D).ι i = piι D i := (rfl)
 
-/-- The projections and inclusions of `pi D` sum to the identity. -/
+/-- The projections and inclusions of {lean}`pi D` sum to the identity. -/
 theorem sum_piπ_comp_piι [Fintype ι] [DecidableEq ι] : ∑ i, piπ D i ≫ piι D i = 𝟙 (pi D) :=
   hom_ext <| LinearMap.ext fun x => by simpa using Finset.univ_sum_single x
 
-/-- The direct sum `pi D` is a biproduct of the finite family `D`. -/
+/-- The direct sum {lean}`pi D` is a biproduct of the finite family {lean}`D`. -/
 def isBilimitBicone [Fintype ι] [DecidableEq ι] : (bicone D).IsBilimit :=
   isBilimitOfTotal _ (sum_piπ_comp_piι D)
 
@@ -436,7 +445,7 @@ section BiproductIsoPi
 
 variable {J : Type} [Fintype J] [DecidableEq J] (D : J → FiniteIsocrystal.{u} σ)
 
-/-- The chosen biproduct of a finite family of finite isocrystals is isomorphic to `pi D`. -/
+/-- The chosen biproduct of a finite family of finite isocrystals is isomorphic to {lean}`pi D`. -/
 noncomputable def biproductIsoPi : ⨁ D ≅ pi D :=
   (biproduct.uniqueUpToIso D (isBilimitBicone.{0} D)).symm
 
@@ -471,9 +480,9 @@ end BiproductIsoPi
 
 /-! ### Endomorphisms -/
 
-/-- The embedding of the endomorphism ring of a finite isocrystal into the `L`-linear
+/-- The embedding of the endomorphism ring of a finite isocrystal into the {lean}`L`-linear
 endomorphisms of its underlying vector space. Its image is the subring of endomorphisms commuting
-with the Frobenius (`mem_range_endRingHom`). -/
+with the Frobenius ({forward}`mem_range_endRingHom`). -/
 def endRingHom (D : FiniteIsocrystal.{u} σ) : End D →+* Module.End L D :=
   (ModuleCat.endRingEquiv ((forget₂ (FiniteIsocrystal σ) (ModuleCat L)).obj D)).toRingHom.comp
     ((forget₂ (FiniteIsocrystal σ) (ModuleCat L)).mapEndRingHom D)
@@ -492,8 +501,8 @@ theorem mem_range_endRingHom (D : FiniteIsocrystal.{u} σ) (f : Module.End L D) 
     f ∈ D.endRingHom.range ↔ ∀ x, f (D.frobenius x) = D.frobenius (f x) :=
   ⟨by rintro ⟨g, rfl⟩; simp, fun hf => ⟨.of (ofHom f hf), by simp⟩⟩
 
-/-- The `E`-algebra structure on the endomorphism ring is multiplication by the scalars of `E`,
-viewed in `L`. -/
+/-- The {lean}`E`-algebra structure on the endomorphism ring is multiplication by the scalars of
+{lean}`E`, viewed in {lean}`L`. -/
 theorem endRingHom_algebraMap (D : FiniteIsocrystal.{u} σ) (c : E) :
     D.endRingHom (algebraMap E (End D) c) = algebraMap L (Module.End L D) (algebraMap E L c) := by
   ext x

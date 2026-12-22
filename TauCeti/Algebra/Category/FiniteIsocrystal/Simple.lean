@@ -7,29 +7,32 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Schur
 public import TauCeti.Algebra.Category.FiniteIsocrystal.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple finite isocrystals
 
-A finite isocrystal `D` over `(L, σ)` is a simple object of the abelian category of finite
-isocrystals iff it is nonzero and its only Frobenius-stable `L`-subspaces are `0` and `D`
-(`TauCeti.FiniteIsocrystal.simple_iff`). Since the category has kernels, Schur's lemma applies:
-a nonzero morphism between simple finite isocrystals is an isomorphism
-(`CategoryTheory.isIso_of_hom_simple`), and the endomorphism `E`-algebra of a simple finite
-isocrystal is a division ring (the `DivisionRing (End X)` instance of
-`Mathlib.CategoryTheory.Preadditive.Schur`). Over the completion of the maximal unramified
+A finite isocrystal $`D` over $`(L, \sigma)` is a simple object of the abelian category of finite
+isocrystals iff it is nonzero and its only Frobenius-stable $`L`-subspaces are $`0` and $`D`
+({forward}`TauCeti.FiniteIsocrystal.simple_iff`). Since the category has kernels, Schur's lemma
+applies: a nonzero morphism between simple finite isocrystals is an isomorphism
+({name}`CategoryTheory.isIso_of_hom_simple`), and the endomorphism $`E`-algebra of a simple finite
+isocrystal is a division ring (the {name}`DivisionRing` $`(\operatorname{End}(X))` instance of
+{module}`Mathlib.CategoryTheory.Preadditive.Schur`). Over the completion of the maximal unramified
 extension of a local field, the simple isocrystals are the standard blocks of coprime slope, and
 their endomorphism algebras are the central division algebras of the Dieudonné–Manin theory.
 
 ## Main results
 
-* `TauCeti.FiniteIsocrystal.simple_iff`: simplicity in terms of Frobenius-stable subspaces.
-* `TauCeti.FiniteIsocrystal.simple_of_finrank_eq_one`: a one-dimensional finite isocrystal is
-  simple.
+* {forward}`TauCeti.FiniteIsocrystal.simple_iff`: simplicity in terms of Frobenius-stable subspaces.
+* {forward}`TauCeti.FiniteIsocrystal.simple_of_finrank_eq_one`: a one-dimensional finite isocrystal
+  is simple.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), §8.2.3, Proposition 8.2.8.
 -/
 

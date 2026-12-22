@@ -9,17 +9,19 @@ public import TauCeti.Algebra.Category.FGModuleCat.MatlisDuality.Injective
 public import TauCeti.Algebra.Category.FGModuleCat.Stable.Comparison
 public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.StableEquivalence
 
+set_option doc.verso true
+
 /-!
 # The Auslander–Reiten translate on the stable quotients of finitely generated modules
 
-For an Artin algebra, the Auslander–Reiten translate identifies the projective and injective
-stable quotients of the canonical exact structure on finitely generated modules. The comparison
-with `TauCeti.stableTranslateEquivalence` identifies this equivalence with the transpose followed
+For an Artin algebra, the Auslander–Reiten translate identifies the projective and injective stable
+quotients of the canonical exact structure on finitely generated modules. The comparison with
+{name}`TauCeti.stableTranslateEquivalence` identifies this equivalence with the transpose followed
 by Matlis duality in the ambient stable quotients.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Lemma IV.1.8 and Proposition IV.1.9, p. 106.
 -/
 
@@ -71,7 +73,7 @@ theorem stableTranslateEquivalence_inverse :
   (rfl)
 
 /-- Transport along the projective and injective comparisons identifies the translate with
-`TauCeti.stableTranslateEquivalence` in the ambient stable quotients. -/
+{name}`TauCeti.stableTranslateEquivalence` in the ambient stable quotients. -/
 noncomputable def stableTranslateEquivalenceCompInjectiveStableEquivalenceIso :
     letI : IsArtinianRing A := IsArtinianRing.of_finite R A
     letI := enoughInjectives_of_artinAlgebra.{v, u, w} R A

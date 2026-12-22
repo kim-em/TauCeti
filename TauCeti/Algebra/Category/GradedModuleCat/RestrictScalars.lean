@@ -7,52 +7,62 @@ module
 
 public import TauCeti.Algebra.Category.GradedModuleCat.Basic
 public import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars of graded modules
 
-Let `f : A →ₐ[k] B` be an algebra map sending each homogeneous piece `𝒜ᵢ` into `ℬᵢ`. A graded
-`ℬ`-module `M` becomes a graded `𝒜`-module by letting `a` act as `f a`, keeping the underlying
-`k`-module and its grading. Morphisms of degree zero stay morphisms of degree zero, so this is a
-functor `GradedModuleCat ℬ ⥤ GradedModuleCat 𝒜`, and it commutes with the grading shift: both
-composites keep the underlying module and shift its grading.
+Let $`f`, a $`k`-algebra map from $`A` to $`B`, be an algebra map sending each homogeneous piece
+$`\mathcal{A}_i` into $`\mathcal{B}_i`. A graded $`\mathcal{B}`-module $`M` becomes a graded
+$`\mathcal{A}`-module by letting $`a` act as $`f(a)`, keeping the underlying $`k`-module and its
+grading. Morphisms of degree zero stay morphisms of degree zero, so this is a functor from
+$`\operatorname{GradedModuleCat}(\mathcal{B})` to $`\operatorname{GradedModuleCat}(\mathcal{A})`,
+and it commutes with the grading shift: both composites keep the underlying module and shift its
+grading.
 
-When `e : A ≃ₐ[k] B` is an algebra isomorphism with `e a ∈ ℬᵢ ↔ a ∈ 𝒜ᵢ`, restricting along `e`
-and along `e.symm` are mutually inverse, giving an equivalence of graded module categories.
-Restriction of scalars along a surjective map preserves and reflects finite generation of the
-underlying module, and restriction along a graded isomorphism preserves and reflects
+When $`e : A \simeq_{k\text{-alg}} B` is an algebra isomorphism with
+$`e a \in \mathcal{B}_i \leftrightarrow a \in \mathcal{A}_i`, restricting along $`e` and along
+{name}`AlgEquiv.symm` of $`e` are mutually inverse, giving an equivalence of graded module
+categories. Restriction of scalars along a surjective map preserves and reflects finite generation
+of the underlying module, and restriction along a graded isomorphism preserves and reflects
 projectivity.
 
-Along any scalar tower `k₀ → k → A`, viewing the pieces of `𝒜` as `k₀`-submodules restricts the
-base ring without changing the `A`-action; when `1 ∈ 𝒜₀`, the `k`-action is recovered via
-`algebraMap k A : k → 𝒜₀`, giving an equivalence of categories.
+Along any scalar tower $`k_0 \to k \to A`, viewing the pieces of $`\mathcal{A}` as $`k_0`-submodules
+restricts the base ring without changing the $`A`-action; when $`1 \in \mathcal{A}_0`, the
+$`k`-action is recovered via $`\operatorname{algebraMap}(k, A) : k \to \mathcal{A}_0`, giving an
+equivalence of categories.
 
 ## Main definitions
 
-* `TauCeti.GradedModuleCat.restrictScalars`: restriction of scalars along a grading-preserving
-  algebra map.
-* `TauCeti.GradedModuleCat.restrictScalarsShiftIso`: restriction of scalars commutes with the
-  grading shift `M ↦ M{n}` by any integer `n`.
-* `TauCeti.GradedModuleCat.restrictScalarsObjLinearEquiv`: a restricted graded module is, as an
-  ungraded module, the ungraded restriction of scalars of the original module.
-* `TauCeti.GradedModuleCat.restrictScalarsEquivalenceOfAlgEquiv`: the equivalence of graded module
-  categories induced by a graded algebra isomorphism.
-* `TauCeti.GradedModuleCat.restrictBase`, `TauCeti.GradedModuleCat.restrictBaseObjLinearEquiv`,
-  `TauCeti.GradedModuleCat.extendBase`, `TauCeti.GradedModuleCat.extendBaseObjLinearEquiv`,
-  `TauCeti.GradedModuleCat.restrictBaseUnitIso`, `TauCeti.GradedModuleCat.restrictBaseCounitIso`,
-  and `TauCeti.GradedModuleCat.restrictBaseEquivalence`: base-ring change, carrier comparisons, and
-  equivalence along `k₀ → k → A`.
+* {forward}`TauCeti.GradedModuleCat.restrictScalars`: restriction of scalars along a
+  grading-preserving algebra map.
+* {forward}`TauCeti.GradedModuleCat.restrictScalarsShiftIso`: restriction of scalars commutes with
+  the grading shift $`M \mapsto M\{n\}` by any integer $`n`.
+* {forward}`TauCeti.GradedModuleCat.restrictScalarsObjLinearEquiv`: a restricted graded module is,
+  as an ungraded module, the ungraded restriction of scalars of the original module.
+* {forward}`TauCeti.GradedModuleCat.restrictScalarsEquivalenceOfAlgEquiv`: the equivalence of graded
+  module categories induced by a graded algebra isomorphism.
+* {forward}`TauCeti.GradedModuleCat.restrictBase`,
+  {forward}`TauCeti.GradedModuleCat.restrictBaseObjLinearEquiv`,
+  {forward}`TauCeti.GradedModuleCat.extendBase`,
+  {forward}`TauCeti.GradedModuleCat.extendBaseObjLinearEquiv`,
+  {forward}`TauCeti.GradedModuleCat.restrictBaseUnitIso`,
+  {forward}`TauCeti.GradedModuleCat.restrictBaseCounitIso`, and
+  {forward}`TauCeti.GradedModuleCat.restrictBaseEquivalence`: base-ring change, carrier comparisons,
+  and equivalence along $`k_0 \to k \to A`.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.finite_restrictScalarsObj_iff`: along a surjective map, the
+* {forward}`TauCeti.GradedModuleCat.finite_restrictScalarsObj_iff`: along a surjective map, the
   restricted module is finitely generated exactly when the original one is.
-* `TauCeti.GradedModuleCat.projective_restrictScalarsObj_iff`: along a graded isomorphism, the
-  restricted module is projective exactly when the original one is.
+* {forward}`TauCeti.GradedModuleCat.projective_restrictScalarsObj_iff`: along a graded isomorphism,
+  the restricted module is projective exactly when the original one is.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Lecture Notes in Mathematics
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Lecture Notes in Mathematics
   1836, Springer (2004), Section 2.2, for change of rings between categories of graded modules.
 -/
 
@@ -76,8 +86,8 @@ section RestrictScalars
 
 variable (f : A →ₐ[k] B) (hf : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, a ∈ 𝒜 i → f a ∈ ℬ i)
 
-/-- The graded `𝒜`-module obtained from a graded `ℬ`-module by letting `a : A` act as `f a`. The
-underlying `k`-module and the grading are unchanged. -/
+/-- The graded {lean}`𝒜`-module obtained from a graded {lean}`ℬ`-module by letting $`a : A` act as
+$`f(a)`. The underlying {lean}`k`-module and the grading are unchanged. -/
 abbrev restrictScalarsObj (M : GradedModuleCat.{v} ℬ) : GradedModuleCat.{v} 𝒜 :=
   letI : Module A M := Module.compHom M f.toRingHom
   haveI : IsScalarTower k A M :=
@@ -86,14 +96,15 @@ abbrev restrictScalarsObj (M : GradedModuleCat.{v} ℬ) : GradedModuleCat.{v} �
     grading := M.grading
     gradedSMul := ⟨fun _ _ _ _ ha hm ↦ M.gradedSMul.smul_mem (hf ha) hm⟩ }
 
-/-- In the restricted module, `a : A` acts as `f a`. -/
+/-- In the restricted module, $`a : A` acts as {lean}`f a`. -/
 @[simp]
 theorem restrictScalarsObj_smul_def (M : GradedModuleCat.{v} ℬ) (a : A)
     (m : restrictScalarsObj f hf M) : a • m = (f a • (m : M) : M) :=
   rfl
 
-/-- **Restriction of scalars** of graded modules along an algebra map `f` sending each `𝒜ᵢ` into
-`ℬᵢ`: a graded `ℬ`-module becomes a graded `𝒜`-module with `a` acting as `f a`. -/
+/-- *Restriction of scalars* of graded modules along an algebra map {lean}`f` sending each
+$`\mathcal{A}_i` into $`\mathcal{B}_i`: a graded {lean}`ℬ`-module becomes a graded {lean}`𝒜`-module
+with $`a` acting as $`f(a)`. -/
 @[expose]
 def restrictScalars : GradedModuleCat.{v} ℬ ⥤ GradedModuleCat.{v} 𝒜 where
   obj := restrictScalarsObj f hf
@@ -120,21 +131,21 @@ instance : (restrictScalars.{v} f hf).Additive where
 instance : (restrictScalars.{v} f hf).Linear k where
   map_smul := by intros; ext; rfl
 
-/-- Restriction of scalars commutes with the grading shift `M ↦ M{n}` on objects. -/
+/-- Restriction of scalars commutes with the grading shift $`M \mapsto M\{n\}` on objects. -/
 theorem restrictScalars_shift_obj (n : ℤ) (M : GradedModuleCat.{v} ℬ) :
     (shiftFunctor n ⋙ restrictScalars f hf).obj M =
       (restrictScalars f hf ⋙ shiftFunctor n).obj M := by
   -- Restriction changes only the scalar action and shifting changes only the grading.
   rfl
 
-/-- Restriction of scalars commutes with the grading shift `M ↦ M{n}` by any integer `n`: both
-composites keep the underlying module and shift its grading by `n`, so the components are
-identities. -/
+/-- Restriction of scalars commutes with the grading shift $`M \mapsto M\{n\}` by any integer
+{lean}`n`: both composites keep the underlying module and shift its grading by {lean}`n`, so the
+components are identities. -/
 def restrictScalarsShiftIso (n : ℤ) :
     shiftFunctor n ⋙ restrictScalars.{v} f hf ≅ restrictScalars.{v} f hf ⋙ shiftFunctor n :=
   NatIso.ofComponents (fun _ ↦ isoMk (LinearEquiv.refl A _) fun _ _ ↦ Iff.rfl) fun _ ↦ rfl
 
-/-- The components of `TauCeti.GradedModuleCat.restrictScalarsShiftIso` are identities. -/
+/-- The components of {name}`TauCeti.GradedModuleCat.restrictScalarsShiftIso` are identities. -/
 @[simp]
 theorem restrictScalarsShiftIso_hom_app_hom (n : ℤ) (M : GradedModuleCat.{v} ℬ) :
     ((restrictScalarsShiftIso f hf n).hom.app M).hom = LinearMap.id :=
@@ -146,19 +157,21 @@ theorem restrictScalarsShiftIso_hom_app (n : ℤ) (M : GradedModuleCat.{v} ℬ) 
   -- The two composite functors have definitionally equal objects, so the transport is an identity.
   exact (hom_ext (restrictScalarsShiftIso_hom_app_hom f hf n M)).trans (eqToHom_refl _ _).symm
 
-/-- The inverse components of `TauCeti.GradedModuleCat.restrictScalarsShiftIso` are identities. -/
+/-- The inverse components of {name}`TauCeti.GradedModuleCat.restrictScalarsShiftIso` are
+identities. -/
 @[simp]
 theorem restrictScalarsShiftIso_inv_app_hom (n : ℤ) (M : GradedModuleCat.{v} ℬ) :
     ((restrictScalarsShiftIso f hf n).inv.app M).hom = LinearMap.id :=
   (rfl)
 
-/-- Restriction of scalars keeps the underlying `k`-module, so it preserves finiteness over `k`. -/
+/-- Restriction of scalars keeps the underlying {lean}`k`-module, so it preserves finiteness over
+{lean}`k`. -/
 instance (M : GradedModuleCat.{v} ℬ) [Module.Finite k M] :
     Module.Finite k ((restrictScalars f hf).obj M) :=
   inferInstanceAs (Module.Finite k M)
 
-/-- Forgetting the grading of a restricted graded module gives the ungraded restriction of
-scalars of the underlying module: the identity map is an `A`-linear equivalence between them. -/
+/-- Forgetting the grading of a restricted graded module gives the ungraded restriction of scalars
+of the underlying module: the identity map is an {lean}`A`-linear equivalence between them. -/
 def restrictScalarsObjLinearEquiv (M : GradedModuleCat.{v} ℬ) :
     restrictScalarsObj f hf M ≃ₗ[A] (ModuleCat.restrictScalars (f : A →+* B)).obj (ModuleCat.of B M)
     where
@@ -170,13 +183,13 @@ def restrictScalarsObjLinearEquiv (M : GradedModuleCat.{v} ℬ) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- `TauCeti.GradedModuleCat.restrictScalarsObjLinearEquiv` is the identity on elements. -/
+/-- {name}`TauCeti.GradedModuleCat.restrictScalarsObjLinearEquiv` is the identity on elements. -/
 @[simp]
 theorem restrictScalarsObjLinearEquiv_apply (M : GradedModuleCat.{v} ℬ)
     (m : restrictScalarsObj f hf M) : (restrictScalarsObjLinearEquiv f hf M m : M) = m :=
   (rfl)
 
-/-- The inverse of `TauCeti.GradedModuleCat.restrictScalarsObjLinearEquiv` is the identity on
+/-- The inverse of {name}`TauCeti.GradedModuleCat.restrictScalarsObjLinearEquiv` is the identity on
 elements. -/
 @[simp]
 theorem restrictScalarsObjLinearEquiv_symm_apply (M : GradedModuleCat.{v} ℬ)
@@ -184,9 +197,9 @@ theorem restrictScalarsObjLinearEquiv_symm_apply (M : GradedModuleCat.{v} ℬ)
     ((restrictScalarsObjLinearEquiv f hf M).symm m : M) = m :=
   (rfl)
 
-/-- Restriction of scalars along a surjective grading-preserving algebra map preserves and
-reflects finite generation of the underlying module: every scalar of `B` is the image of a scalar
-of `A`, so the two spans of a set agree. -/
+/-- Restriction of scalars along a surjective grading-preserving algebra map preserves and reflects
+finite generation of the underlying module: every scalar of {lean}`B` is the image of a scalar of
+{lean}`A`, so the two spans of a set agree. -/
 theorem finite_restrictScalarsObj_iff (hsurj : Function.Surjective f)
     (M : GradedModuleCat.{v} ℬ) :
     Module.Finite A (restrictScalarsObj f hf M) ↔ Module.Finite B M :=
@@ -197,22 +210,25 @@ end RestrictScalars
 
 section AlgEquiv
 
-/-- An algebra isomorphism `e` with `e a ∈ ℬᵢ ↔ a ∈ 𝒜ᵢ` sends each `𝒜ᵢ` into `ℬᵢ`. -/
+/-- An algebra isomorphism {lean}`e` with
+$`e a \in \mathcal{B}_i \leftrightarrow a \in \mathcal{A}_i` sends each $`\mathcal{A}_i` into
+$`\mathcal{B}_i`. -/
 theorem map_mem_of_algEquiv {e : A ≃ₐ[k] B} (he : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, e a ∈ ℬ i ↔ a ∈ 𝒜 i)
     ⦃i : ℤ⦄ ⦃a : A⦄ (ha : a ∈ 𝒜 i) : e.toAlgHom a ∈ ℬ i :=
   he.2 ha
 
-/-- The inverse of an algebra isomorphism `e` with `e a ∈ ℬᵢ ↔ a ∈ 𝒜ᵢ` sends each `ℬᵢ` into
-`𝒜ᵢ`. -/
+/-- The inverse of an algebra isomorphism {lean}`e` with
+$`e a \in \mathcal{B}_i \leftrightarrow a \in \mathcal{A}_i` sends each $`\mathcal{B}_i` into
+$`\mathcal{A}_i`. -/
 theorem symm_map_mem_of_algEquiv {e : A ≃ₐ[k] B} (he : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, e a ∈ ℬ i ↔ a ∈ 𝒜 i)
     ⦃i : ℤ⦄ ⦃b : B⦄ (hb : b ∈ ℬ i) : e.symm.toAlgHom b ∈ 𝒜 i :=
   he.1 ((e.apply_symm_apply b).symm ▸ hb)
 
 variable (e : A ≃ₐ[k] B) (he : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, e a ∈ ℬ i ↔ a ∈ 𝒜 i)
 
-/-- **Restriction of scalars along a graded algebra isomorphism** `e : A ≃ₐ[k] B`, one with
-`e a ∈ ℬᵢ ↔ a ∈ 𝒜ᵢ`, is an equivalence of graded module categories, with inverse the
-restriction of scalars along `e.symm`. -/
+/-- *Restriction of scalars along a graded algebra isomorphism* {lean}`e : A ≃ₐ[k] B`, one with
+$`e a \in \mathcal{B}_i \leftrightarrow a \in \mathcal{A}_i`, is an equivalence of graded module
+categories, with inverse the restriction of scalars along {lean}`e.symm`. -/
 def restrictScalarsEquivalenceOfAlgEquiv : GradedModuleCat.{v} ℬ ≌ GradedModuleCat.{v} 𝒜 where
   functor := restrictScalars e.toAlgHom (map_mem_of_algEquiv he)
   inverse := restrictScalars e.symm.toAlgHom (symm_map_mem_of_algEquiv he)
@@ -232,14 +248,14 @@ def restrictScalarsEquivalenceOfAlgEquiv : GradedModuleCat.{v} ℬ ≌ GradedMod
       right_inv := fun _ ↦ rfl } fun _ _ ↦ Iff.rfl) fun _ ↦ rfl
   functor_unitIso_comp _ := rfl
 
-/-- The functor of the equivalence is restriction of scalars along `e`. -/
+/-- The functor of the equivalence is restriction of scalars along {lean}`e`. -/
 @[simp]
 theorem restrictScalarsEquivalenceOfAlgEquiv_functor :
     (restrictScalarsEquivalenceOfAlgEquiv.{v} e he).functor =
       restrictScalars e.toAlgHom (map_mem_of_algEquiv he) :=
   (rfl)
 
-/-- The inverse of the equivalence is restriction of scalars along `e.symm`. -/
+/-- The inverse of the equivalence is restriction of scalars along {lean}`e.symm`. -/
 @[simp]
 theorem restrictScalarsEquivalenceOfAlgEquiv_inverse :
     (restrictScalarsEquivalenceOfAlgEquiv.{v} e he).inverse =
@@ -263,8 +279,9 @@ section RestrictBase
 
 variable (k₀ : Type*) [CommRing k₀] [Algebra k₀ k] [Algebra k₀ A] [IsScalarTower k₀ k A]
 
-/-- **Restriction of the base ring** along a scalar tower `k₀ → k → A`: a graded `𝒜`-module becomes
-a graded module over `(𝒜 · |>.restrictScalars k₀)` with the same underlying `A`-module. -/
+/-- *Restriction of the base ring* along a scalar tower $`k_0 \to k \to A`: a graded
+{lean}`𝒜`-module becomes a graded module over {lean}`(𝒜 · |>.restrictScalars k₀)` with the same
+underlying {lean}`A`-module. -/
 def restrictBase (𝒜 : ℤ → Submodule k A) :
     GradedModuleCat.{v} 𝒜 ⥤ GradedModuleCat.{v} (fun i ↦ (𝒜 i).restrictScalars k₀) where
   obj M :=
@@ -281,8 +298,8 @@ def restrictBase (𝒜 : ℤ → Submodule k A) :
   map g := ofHom g.hom (LinearMap.isHomogeneous_def.2 fun _ _ hx ↦ by
     rw [add_zero]; exact map_mem g hx)
 
-/-- The `A`-linear equivalence identifying the underlying `A`-module of
-`(restrictBase k₀ 𝒜).obj M` with `M`. -/
+/-- The {lean}`A`-linear equivalence identifying the underlying {lean}`A`-module of
+{lean}`(restrictBase k₀ 𝒜).obj M` with {lean}`M`. -/
 def restrictBaseObjLinearEquiv (𝒜 : ℤ → Submodule k A) (M : GradedModuleCat.{v} 𝒜) :
     (restrictBase k₀ 𝒜).obj M ≃ₗ[A] M :=
   LinearEquiv.refl A M
@@ -295,7 +312,8 @@ theorem mem_restrictBase_obj_piece_iff {𝒜 : ℤ → Submodule k A} (M : Grade
       restrictBaseObjLinearEquiv k₀ 𝒜 M x ∈ M.grading.piece p :=
   Iff.rfl
 
-/-- On `(restrictBase k₀ 𝒜).obj M`, scalars in `k₀` act through `algebraMap k₀ k`. -/
+/-- On {lean}`(restrictBase k₀ 𝒜).obj M`, scalars in {lean}`k₀` act through {lean}`algebraMap k₀ k`.
+-/
 @[simp]
 theorem restrictBaseObjLinearEquiv_smul_base {𝒜 : ℤ → Submodule k A} (M : GradedModuleCat.{v} 𝒜)
     (c₀ : k₀) (x : (restrictBase k₀ 𝒜).obj M) :
@@ -303,8 +321,8 @@ theorem restrictBaseObjLinearEquiv_smul_base {𝒜 : ℤ → Submodule k A} (M :
       algebraMap k₀ k c₀ • restrictBaseObjLinearEquiv k₀ 𝒜 M x :=
   (rfl)
 
-/-- Restricting the base ring acts on elements by conjugating the original `A`-linear map with
-`TauCeti.GradedModuleCat.restrictBaseObjLinearEquiv`. -/
+/-- Restricting the base ring acts on elements by conjugating the original {lean}`A`-linear map with
+{name}`TauCeti.GradedModuleCat.restrictBaseObjLinearEquiv`. -/
 @[simp]
 theorem restrictBase_map_hom_apply {𝒜 : ℤ → Submodule k A} {M N : GradedModuleCat.{v} 𝒜}
     (g : M ⟶ N) (x : (restrictBase k₀ 𝒜).obj M) :
@@ -315,8 +333,9 @@ theorem restrictBase_map_hom_apply {𝒜 : ℤ → Submodule k A} {M N : GradedM
 instance (𝒜 : ℤ → Submodule k A) : (restrictBase.{v} k₀ 𝒜).Additive where
   map_add := by intros; ext; rfl
 
-/-- **Extension of the base ring** along `k₀ → k → A` when `1 ∈ 𝒜₀`: every graded module over
-`(𝒜 · |>.restrictScalars k₀)` is a graded `𝒜`-module with `k` acting via `algebraMap k A`. -/
+/-- *Extension of the base ring* along $`k_0 \to k \to A` when $`1 \in \mathcal{A}_0`: every graded
+module over {lean}`(𝒜 · |>.restrictScalars k₀)` is a graded {lean}`𝒜`-module with {lean}`k` acting
+via {lean}`algebraMap k A`. -/
 def extendBase (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜] :
     GradedModuleCat.{v} (fun i ↦ (𝒜 i).restrictScalars k₀) ⥤ GradedModuleCat.{v} 𝒜 where
   obj N :=
@@ -337,8 +356,8 @@ def extendBase (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜] :
   map g := ofHom g.hom (LinearMap.isHomogeneous_def.2 fun _ _ hx ↦ by
     rw [add_zero]; exact map_mem g hx)
 
-/-- The `A`-linear equivalence identifying the underlying `A`-module of
-`(extendBase k₀ 𝒜).obj N` with `N`. -/
+/-- The {lean}`A`-linear equivalence identifying the underlying {lean}`A`-module of
+{lean}`(extendBase k₀ 𝒜).obj N` with {lean}`N`. -/
 def extendBaseObjLinearEquiv (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜]
     (N : GradedModuleCat.{v} (fun i ↦ (𝒜 i).restrictScalars k₀)) :
     (extendBase k₀ 𝒜).obj N ≃ₗ[A] N :=
@@ -353,7 +372,7 @@ theorem mem_extendBase_obj_piece_iff {𝒜 : ℤ → Submodule k A} [SetLike.Gra
       extendBaseObjLinearEquiv k₀ 𝒜 N x ∈ N.grading.piece p :=
   Iff.rfl
 
-/-- On `(extendBase k₀ 𝒜).obj N`, scalars in `k` act through `algebraMap k A`. -/
+/-- On {lean}`(extendBase k₀ 𝒜).obj N`, scalars in {lean}`k` act through {lean}`algebraMap k A`. -/
 @[simp]
 theorem extendBaseObjLinearEquiv_smul_base {𝒜 : ℤ → Submodule k A} [SetLike.GradedOne 𝒜]
     (N : GradedModuleCat.{v} (fun i ↦ (𝒜 i).restrictScalars k₀)) (c : k)
@@ -362,8 +381,8 @@ theorem extendBaseObjLinearEquiv_smul_base {𝒜 : ℤ → Submodule k A} [SetLi
       algebraMap k A c • extendBaseObjLinearEquiv k₀ 𝒜 N x :=
   (rfl)
 
-/-- Extending the base ring acts on elements by conjugating the original `A`-linear map with
-`TauCeti.GradedModuleCat.extendBaseObjLinearEquiv`. -/
+/-- Extending the base ring acts on elements by conjugating the original {lean}`A`-linear map with
+{name}`TauCeti.GradedModuleCat.extendBaseObjLinearEquiv`. -/
 @[simp]
 theorem extendBase_map_hom_apply {𝒜 : ℤ → Submodule k A} [SetLike.GradedOne 𝒜]
     {M N : GradedModuleCat.{v} (fun i ↦ (𝒜 i).restrictScalars k₀)} (g : M ⟶ N)
@@ -375,13 +394,13 @@ theorem extendBase_map_hom_apply {𝒜 : ℤ → Submodule k A} [SetLike.GradedO
 instance (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜] : (extendBase.{v} k₀ 𝒜).Additive where
   map_add := by intros; ext; rfl
 
-/-- The unit natural isomorphism `𝟭 _ ≅ restrictBase k₀ 𝒜 ⋙ extendBase k₀ 𝒜`, acting as the
-identity on underlying `A`-modules. -/
+/-- The unit natural isomorphism {lean}`𝟭 _ ≅ restrictBase k₀ 𝒜 ⋙ extendBase k₀ 𝒜`, acting as the
+identity on underlying {lean}`A`-modules. -/
 def restrictBaseUnitIso (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜] :
     𝟭 (GradedModuleCat.{v} 𝒜) ≅ restrictBase k₀ 𝒜 ⋙ extendBase k₀ 𝒜 :=
   NatIso.ofComponents (fun _ ↦ isoMk (.refl A _) fun _ _ ↦ Iff.rfl) fun _ ↦ rfl
 
-/-- Evaluating the forward map of `TauCeti.GradedModuleCat.restrictBaseUnitIso` transports an
+/-- Evaluating the forward map of {name}`TauCeti.GradedModuleCat.restrictBaseUnitIso` transports an
 element across the two carrier equivalences. -/
 @[simp]
 theorem restrictBaseUnitIso_hom_app_hom_apply (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜]
@@ -392,7 +411,7 @@ theorem restrictBaseUnitIso_hom_app_hom_apply (𝒜 : ℤ → Submodule k A) [Se
         ((restrictBaseObjLinearEquiv k₀ 𝒜 M).symm m) :=
   (rfl)
 
-/-- Evaluating the inverse map of `TauCeti.GradedModuleCat.restrictBaseUnitIso` transports an
+/-- Evaluating the inverse map of {name}`TauCeti.GradedModuleCat.restrictBaseUnitIso` transports an
 element back across the two carrier equivalences. -/
 @[simp]
 theorem restrictBaseUnitIso_inv_app_hom_apply (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜]
@@ -404,15 +423,15 @@ theorem restrictBaseUnitIso_inv_app_hom_apply (𝒜 : ℤ → Submodule k A) [Se
         (extendBaseObjLinearEquiv k₀ 𝒜 ((restrictBase k₀ 𝒜).obj M) x) :=
   (rfl)
 
-/-- The counit natural isomorphism `extendBase k₀ 𝒜 ⋙ restrictBase k₀ 𝒜 ≅ 𝟭 _`, acting as the
-identity on underlying `A`-modules. -/
+/-- The counit natural isomorphism {lean}`extendBase k₀ 𝒜 ⋙ restrictBase k₀ 𝒜 ≅ 𝟭 _`, acting as the
+identity on underlying {lean}`A`-modules. -/
 def restrictBaseCounitIso (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜] :
     extendBase k₀ 𝒜 ⋙ restrictBase k₀ 𝒜 ≅
       𝟭 (GradedModuleCat.{v} (fun i ↦ (𝒜 i).restrictScalars k₀)) :=
   NatIso.ofComponents (fun _ ↦ isoMk (.refl A _) fun _ _ ↦ Iff.rfl) fun _ ↦ rfl
 
-/-- Evaluating the forward map of `TauCeti.GradedModuleCat.restrictBaseCounitIso` transports an
-element across the two carrier equivalences. -/
+/-- Evaluating the forward map of {name}`TauCeti.GradedModuleCat.restrictBaseCounitIso` transports
+an element across the two carrier equivalences. -/
 @[simp]
 theorem restrictBaseCounitIso_hom_app_hom_apply (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜]
     (N : GradedModuleCat.{v} (fun i ↦ (𝒜 i).restrictScalars k₀))
@@ -423,8 +442,8 @@ theorem restrictBaseCounitIso_hom_app_hom_apply (𝒜 : ℤ → Submodule k A) [
         (restrictBaseObjLinearEquiv k₀ 𝒜 ((extendBase k₀ 𝒜).obj N) x) :=
   (rfl)
 
-/-- Evaluating the inverse map of `TauCeti.GradedModuleCat.restrictBaseCounitIso` transports an
-element across the inverse carrier equivalences. -/
+/-- Evaluating the inverse map of {name}`TauCeti.GradedModuleCat.restrictBaseCounitIso` transports
+an element across the inverse carrier equivalences. -/
 @[simp]
 theorem restrictBaseCounitIso_inv_app_hom_apply (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜]
     (N : GradedModuleCat.{v} (fun i ↦ (𝒜 i).restrictScalars k₀)) (n : N) :
@@ -434,8 +453,9 @@ theorem restrictBaseCounitIso_inv_app_hom_apply (𝒜 : ℤ → Submodule k A) [
         ((extendBaseObjLinearEquiv k₀ 𝒜 N).symm n) :=
   (rfl)
 
-/-- **Base-ring independence of graded modules.** When `1 ∈ 𝒜₀`, restricting the base ring of `𝒜`
-along a scalar tower `k₀ → k → A` is an equivalence of graded module categories. -/
+/-- *Base-ring independence of graded modules.* When $`1 \in \mathcal{A}_0`, restricting the base
+ring of {lean}`𝒜` along a scalar tower $`k_0 \to k \to A` is an equivalence of graded module
+categories. -/
 def restrictBaseEquivalence (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜] :
     GradedModuleCat.{v} 𝒜 ≌ GradedModuleCat.{v} (fun i ↦ (𝒜 i).restrictScalars k₀) where
   functor := restrictBase k₀ 𝒜
@@ -444,18 +464,20 @@ def restrictBaseEquivalence (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne �
   counitIso := restrictBaseCounitIso k₀ 𝒜
   functor_unitIso_comp _ := rfl
 
-/-- The forward functor of `TauCeti.GradedModuleCat.restrictBaseEquivalence` is `restrictBase`. -/
+/-- The forward functor of {name}`TauCeti.GradedModuleCat.restrictBaseEquivalence` is
+{name}`restrictBase`. -/
 @[simp]
 theorem restrictBaseEquivalence_functor (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜] :
     (restrictBaseEquivalence.{v} k₀ 𝒜).functor = restrictBase k₀ 𝒜 := (rfl)
 
-/-- The inverse functor of `TauCeti.GradedModuleCat.restrictBaseEquivalence` is `extendBase`. -/
+/-- The inverse functor of {name}`TauCeti.GradedModuleCat.restrictBaseEquivalence` is
+{name}`extendBase`. -/
 @[simp]
 theorem restrictBaseEquivalence_inverse (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜] :
     (restrictBaseEquivalence.{v} k₀ 𝒜).inverse = extendBase k₀ 𝒜 := (rfl)
 
-/-- The unit of `TauCeti.GradedModuleCat.restrictBaseEquivalence` is `restrictBaseUnitIso` up to
-the functor-comparison transport. -/
+/-- The unit of {name}`TauCeti.GradedModuleCat.restrictBaseEquivalence` is
+{name}`restrictBaseUnitIso` up to the functor-comparison transport. -/
 @[simp, reassoc]
 theorem restrictBaseEquivalence_unitIso_hom_app (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜]
     (M : GradedModuleCat.{v} 𝒜) :
@@ -464,8 +486,8 @@ theorem restrictBaseEquivalence_unitIso_hom_app (𝒜 : ℤ → Submodule k A) [
         eqToHom (by simp only [Functor.comp_obj, restrictBaseEquivalence_functor,
           restrictBaseEquivalence_inverse]) := (rfl)
 
-/-- The inverse unit of `TauCeti.GradedModuleCat.restrictBaseEquivalence` is the inverse of
-`restrictBaseUnitIso` after the functor-comparison transport. -/
+/-- The inverse unit of {name}`TauCeti.GradedModuleCat.restrictBaseEquivalence` is the inverse of
+{name}`restrictBaseUnitIso` after the functor-comparison transport. -/
 @[simp, reassoc]
 theorem restrictBaseEquivalence_unitIso_inv_app (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜]
     (M : GradedModuleCat.{v} 𝒜) :
@@ -474,8 +496,8 @@ theorem restrictBaseEquivalence_unitIso_inv_app (𝒜 : ℤ → Submodule k A) [
         restrictBaseEquivalence_inverse]) ≫
         (restrictBaseUnitIso k₀ 𝒜).inv.app M := (rfl)
 
-/-- The counit of `TauCeti.GradedModuleCat.restrictBaseEquivalence` is `restrictBaseCounitIso`
-after the functor-comparison transport. -/
+/-- The counit of {name}`TauCeti.GradedModuleCat.restrictBaseEquivalence` is
+{name}`restrictBaseCounitIso` after the functor-comparison transport. -/
 @[simp, reassoc]
 theorem restrictBaseEquivalence_counitIso_hom_app (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜]
     (N : GradedModuleCat.{v} (fun i ↦ (𝒜 i).restrictScalars k₀)) :
@@ -484,8 +506,8 @@ theorem restrictBaseEquivalence_counitIso_hom_app (𝒜 : ℤ → Submodule k A)
         restrictBaseEquivalence_inverse]) ≫
         (restrictBaseCounitIso k₀ 𝒜).hom.app N := (rfl)
 
-/-- The inverse counit of `TauCeti.GradedModuleCat.restrictBaseEquivalence` is the inverse of
-`restrictBaseCounitIso` up to the functor-comparison transport. -/
+/-- The inverse counit of {name}`TauCeti.GradedModuleCat.restrictBaseEquivalence` is the inverse of
+{name}`restrictBaseCounitIso` up to the functor-comparison transport. -/
 @[simp, reassoc]
 theorem restrictBaseEquivalence_counitIso_inv_app (𝒜 : ℤ → Submodule k A) [SetLike.GradedOne 𝒜]
     (N : GradedModuleCat.{v} (fun i ↦ (𝒜 i).restrictScalars k₀)) :

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Category.GradedModuleCat.FiniteLength
 
+set_option doc.verso true
+
 /-!
 # Socles of graded modules
 
@@ -21,7 +23,7 @@ through this inclusion.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, §2.3.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, §2.3.
 -/
 
 public section
@@ -156,8 +158,8 @@ theorem socleMap_comp_socleι (f : M ⟶ N) :
   ext x
   rfl
 
-/-- The graded socle functor. Its object part reduces to `socle`, so that functorial
-constructions such as `Functor.mapIso` have the concrete socles as their endpoints. -/
+/-- The graded socle functor. Its object part reduces to {name}`socle`, so that functorial
+constructions such as {name}`Functor.mapIso` have the concrete socles as their endpoints. -/
 @[expose]
 def socleFunctor (𝒜 : ℤ → Submodule k A) : GradedModuleCat.{v} 𝒜 ⥤ GradedModuleCat.{v} 𝒜 where
   obj := socle

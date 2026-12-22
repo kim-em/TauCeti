@@ -9,23 +9,26 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Basic
 public import TauCeti.Algebra.Module.GradedModule.Generated
 public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-zero action on concentrated graded modules
 
 A graded module concentrated in a single internal degree is its own piece in that degree, and is
-annihilated by positive-degree scalars. Concentration is preserved by graded surjections,
-and moves with internal shifts.
-Such modules are the test targets for detecting the generating degrees of minimal
-projective resolution terms via Ext. The algebra itself need not be nonnegatively graded.
-For a decomposed graded algebra, every scalar acts through its degree-zero component, so a
-linear map over the degree-zero subalgebra between two modules concentrated in the same degree
-is a graded map over the original algebra, and any finitely generated `A`-module concentrated in
-one degree is finite over `k` whenever `𝒜 0` is finite over `k` (`finite_of_concentrated`).
+annihilated by positive-degree scalars. Concentration is preserved by graded surjections, and moves
+with internal shifts. Such modules are the test targets for detecting the generating degrees of
+minimal projective resolution terms via Ext. The algebra itself need not be nonnegatively graded.
+For a decomposed graded algebra, every scalar acts through its degree-zero component, so a linear
+map over the degree-zero subalgebra between two modules concentrated in the same degree is a graded
+map over the original algebra, and any finitely generated $`A`-module concentrated in one degree is
+finite over $`k` whenever $`\mathcal{A} 0` is finite over $`k`
+({forward (full := TauCeti.GradedModuleCat.finite_of_concentrated)}`finite_of_concentrated`).
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for the concentrated targets of the diagonal Ext criterion.
 -/
 
@@ -40,20 +43,20 @@ universe uk uA v
 variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A}
 
-/-- A graded module concentrated in degree `p` is its own degree-`p` piece. -/
+/-- A graded module concentrated in degree {lean}`p` is its own degree-{lean}`p` piece. -/
 theorem piece_eq_top_of_concentrated {N : GradedModuleCat.{v} 𝒜} {p : ℤ}
     (hN : ∀ q, q ≠ p → N.grading.piece q = ⊥) : N.grading.piece p = ⊤ :=
   N.grading.isInternal.submodule_eq_top_of_forall_ne hN
 
-/-- The shift `N{j}` of a graded module concentrated in degree `p` is concentrated in degree
-`p + j`. -/
+/-- The shift $`N\{j\}` ({lean}`N.shiftObj j`) of a graded module concentrated in degree {lean}`p`
+is concentrated in degree $`p + j`. -/
 theorem shiftObj_piece_eq_bot_of_concentrated {N : GradedModuleCat.{v} 𝒜} {p : ℤ}
     (hN : ∀ q, q ≠ p → N.grading.piece q = ⊥) (j : ℤ) :
     ∀ q, q ≠ p + j → (N.shiftObj j).grading.piece q = ⊥ := fun q hq ↦ by
   simpa [sub_eq_add_neg] using hN (q - j) (by omega)
 
-/-- A graded map out of a module generated in degree `d` vanishes whenever the target has zero
-degree-`d` piece. -/
+/-- A graded map out of a module generated in degree {lean}`d` vanishes whenever the target has zero
+degree-{lean}`d` piece. -/
 theorem hom_eq_zero_of_isGeneratedInDegree {P N : GradedModuleCat.{v} 𝒜} {d : ℤ}
     (hP : P.grading.IsGeneratedInDegree A d) (hN : N.grading.piece d = ⊥) (f : P ⟶ N) :
     f = 0 := by
@@ -62,14 +65,15 @@ theorem hom_eq_zero_of_isGeneratedInDegree {P N : GradedModuleCat.{v} 𝒜} {d :
   exact P.grading.linearMap_eq_zero_of_isGeneratedInDegree hP f.isHomogeneous
     (by simpa only [add_zero] using hN)
 
-/-- Maps out of a module generated in degree `d` are unique if the target misses degree `d`. -/
+/-- Maps out of a module generated in degree {lean}`d` are unique if the target misses degree
+{lean}`d`. -/
 theorem subsingleton_hom_of_isGeneratedInDegree {P N : GradedModuleCat.{v} 𝒜} {d : ℤ}
     (hP : P.grading.IsGeneratedInDegree A d) (hN : N.grading.piece d = ⊥) :
     Subsingleton (P ⟶ N) :=
   subsingleton_of_forall_eq 0 (hom_eq_zero_of_isGeneratedInDegree hP hN)
 
-/-- A graded module generated in degree `d` has no nonzero graded maps into `N{j}` for `j ≠ d`
-when `N` is concentrated in degree zero. -/
+/-- A graded module generated in degree {lean}`d` has no nonzero graded maps into $`N\{j\}`
+({lean}`N.shiftObj j`) for $`j \ne d` when {lean}`N` is concentrated in degree zero. -/
 theorem subsingleton_hom_shiftObj_of_isGeneratedInDegree {P N : GradedModuleCat.{v} 𝒜}
     {d j : ℤ} (hP : P.grading.IsGeneratedInDegree A d)
     (hN : ∀ p, p ≠ 0 → N.grading.piece p = ⊥) (hj : j ≠ d) :
@@ -113,7 +117,8 @@ theorem smul_eq_decompose_zero_smul_of_concentrated [GradedAlgebra 𝒜]
   exact h
 
 /-- A degree-zero-linear map between modules concentrated in the same degree is a graded
-`A`-linear map. The degree-zero scalar actions are the restrictions of the given `A`-actions. -/
+{lean}`A`-linear map. The degree-zero scalar actions are the restrictions of the given
+{lean}`A`-actions. -/
 def ofGradeZeroLinearMapOfConcentrated [GradedAlgebra 𝒜]
     {M N : GradedModuleCat.{v} 𝒜} {p : ℤ}
     (hM : ∀ q, q ≠ p → M.grading.piece q = ⊥)
@@ -142,8 +147,8 @@ theorem ofGradeZeroLinearMapOfConcentrated_apply [GradedAlgebra 𝒜]
     (f : M →ₗ[SetLike.GradeZero.subalgebra 𝒜] N) (x : M) :
     (ofGradeZeroLinearMapOfConcentrated hM hN f).hom x = f x := (rfl)
 
-/-- Over a decomposed graded algebra whose degree-zero piece is finite over `k`, any finitely
-generated `A`-module concentrated in one internal degree is finite over `k`. -/
+/-- Over a decomposed graded algebra whose degree-zero piece is finite over {lean}`k`, any finitely
+generated {lean}`A`-module concentrated in one internal degree is finite over {lean}`k`. -/
 theorem finite_of_concentrated [DirectSum.Decomposition 𝒜] [Module.Finite k (𝒜 0)]
     {N : GradedModuleCat.{v} 𝒜} [Module.Finite A N] {p : ℤ}
     (hN : ∀ q, q ≠ p → N.grading.piece q = ⊥) : Module.Finite k N := by

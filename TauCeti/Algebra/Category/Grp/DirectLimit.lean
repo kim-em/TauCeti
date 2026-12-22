@@ -10,24 +10,34 @@ public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import TauCeti.Algebra.Colimit.DirectLimit
 
-/-!
-# The direct limit of groups is a colimit in `GrpCat`
+set_option doc.verso true
 
-A directed system of groups `G i`, indexed by a directed preorder `ι`, with transition maps
-`f i j : G i →* G j`, is a diagram `ι ⥤ GrpCat`. Mathlib's generic `DirectLimit G f`, with the
-canonical maps `DirectLimit.Monoid.of G f i`, is a cocone over it, and the universal property
-`DirectLimit.Monoid.lift` shows that this cocone is a colimit. Results about colimits of filtered
-diagrams in `GrpCat` therefore apply to `DirectLimit G f`, and conversely `DirectLimit G f` is a
+/-!
+# The direct limit of groups is a colimit in {name}`GrpCat`
+
+A directed system of groups $`G(i)`, indexed by a directed preorder $`\iota`, with transition maps
+$`f(i, j)`, a monoid homomorphism from $`G(i)` to $`G(j)`,, is a diagram
+$`\iota \to \mathrm{GrpCat}` (a functor from $`\iota` to {name}`GrpCat`). Mathlib's generic
+{name}`DirectLimit` of $`G` and $`f`, with the canonical maps
+{name (full := TauCeti.DirectLimit.Monoid.of)}`DirectLimit.Monoid.of` applied to $`G`, $`f` and
+$`i`, is a cocone over it, and the universal property
+{name (full := TauCeti.DirectLimit.Monoid.lift)}`DirectLimit.Monoid.lift` shows that this cocone is
+a colimit. Results about colimits of filtered diagrams in {name}`GrpCat` therefore apply to
+$`\operatorname{DirectLimit}(G, f)`, and conversely {name}`DirectLimit` of $`G` and $`f` is a
 concrete model of the colimit of a directed system of groups.
 
 ## Main definitions
 
-* `TauCeti.GrpCat.directLimitDiagram G f`: the diagram `ι ⥤ GrpCat` of a directed system of
+* {forward}`TauCeti.GrpCat.directLimitDiagram` applied to $`G` and $`f`: the diagram
+  $`\iota \to \mathrm{GrpCat}` (a functor from $`\iota` to {name}`GrpCat`) of a directed system of
   groups.
-* `TauCeti.GrpCat.directLimitCocone G f`: the cocone with apex `DirectLimit G f`.
-* `TauCeti.GrpCat.directLimitIsColimit G f`: this cocone is a colimit.
+* {forward}`TauCeti.GrpCat.directLimitCocone` applied to $`G` and $`f`: the cocone with apex
+  {name}`DirectLimit` of $`G` and $`f`.
+* {forward}`TauCeti.GrpCat.directLimitIsColimit` applied to $`G` and $`f`: this cocone is a colimit.
 
-This follows `ModuleCat.directLimitIsColimit`, the corresponding statement for modules.
+This follows
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Limits")}`ModuleCat.directLimitIsColimit`, the
+corresponding statement for modules.
 -/
 
 public section
@@ -43,7 +53,7 @@ namespace GrpCat
 variable {ι : Type v} [Preorder ι] (G : ι → Type (max u v)) [∀ i, Group (G i)]
   (f : ∀ i j, i ≤ j → G i →* G j) [DirectedSystem G (f · · ·)]
 
-/-- The diagram in `GrpCat` of a directed system of groups. -/
+/-- The diagram in {name}`GrpCat` of a directed system of groups. -/
 @[expose, simps]
 def directLimitDiagram : ι ⥤ _root_.GrpCat.{max u v} where
   obj i := .of (G i)
@@ -63,7 +73,8 @@ def directLimitDiagram : ι ⥤ _root_.GrpCat.{max u v} where
 variable [IsDirectedOrder ι] [Nonempty ι]
 
 /-- The cocone over the diagram of a directed system of groups with apex the direct limit
-`DirectLimit G f` and legs the canonical maps `DirectLimit.Monoid.of G f i`. -/
+{lean}`DirectLimit G f` and legs the canonical maps {name}`DirectLimit.Monoid.of` applied to $`G`,
+$`f` and $`i`. -/
 @[expose, simps]
 noncomputable def directLimitCocone : Cocone (directLimitDiagram G f) where
   pt := .of (DirectLimit G f)
@@ -74,7 +85,7 @@ noncomputable def directLimitCocone : Cocone (directLimitDiagram G f) where
         -- Up to the `rfl` unfolding of `GrpCat` above, this is `of_f`.
         exact DirectLimit.Monoid.of_f hij.le x }
 
-/-- The direct limit of a directed system of groups is a colimit in `GrpCat`. -/
+/-- The direct limit of a directed system of groups is a colimit in {name}`GrpCat`. -/
 @[expose, simps]
 noncomputable def directLimitIsColimit : IsColimit (directLimitCocone G f) where
   -- The compatibility of the legs `s.ι.app i` is the naturality `s.w` evaluated at `x`, since the

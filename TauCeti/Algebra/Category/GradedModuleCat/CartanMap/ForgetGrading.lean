@@ -10,6 +10,9 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis
 public import TauCeti.RingTheory.CompositionSeries.Regular
 -- Identify the induced structures locally while keeping their bodies hidden from consumers.
 import all TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting grading in the Cartan map
@@ -17,26 +20,28 @@ import all TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 Forgetting the internal grading sends finite graded modules to finite modules, and finite graded
 projectives to finite projectives. These functors preserve the induced conflations and identify
 an internal shift with the original underlying module. Consequently their maps on Grothendieck
-groups factor through specialization at `q = 1`.
+groups factor through specialization at $`q = 1`.
 
 The resulting square with the graded and ungraded Cartan maps commutes. An underlying module need
 not admit a grading, so the forgetful map need not be an isomorphism in general. It is an
 isomorphism when matched graded and ungraded simple families give bases of the two Grothendieck
 groups: after specialization, forgetting sends one basis to the other. When both Cartan maps are
-bijective, forgetting grading on projective `K₀` is bijective exactly when it is on `G₀`
-(`TauCeti.gradedFiniteProjectiveModulesForgetK0_bijective_iff`). No decomposition hypothesis
-on the algebra grading is needed for the comparison square, since the graded projective subcategory
-is defined by projectivity of the underlying module.
+bijective, forgetting grading on projective $`K_0` is bijective exactly when it is on $`G_0`
+({forward}`TauCeti.gradedFiniteProjectiveModulesForgetK0_bijective_iff`). No decomposition
+hypothesis on the algebra grading is needed for the comparison square, since the graded projective
+subcategory is defined by projectivity of the underlying module.
 
 If the algebra grading is a decomposition, an exhaustive graded simple family whose underlying
 modules are simple exhausts the ordinary simples as well
-(`isExhaustiveSimpleFamily_of_isExhaustiveGradedSimpleFamily`). Every ordinary simple occurs in
-the regular module, and the regular module itself admits the algebra grading.
+({forward (full := TauCeti.isExhaustiveSimpleFamily_of_isExhaustiveGradedSimpleFamily)}`isExhaustiveSimpleFamily_of_isExhaustiveGradedSimpleFamily`).
+Every ordinary simple occurs in the regular module, and the regular module itself admits the algebra
+grading.
 
-The construction uses `LaurentK0.forgetGrading` and the graded Cartan map. See Z. Dancso and
-A. Licata, "Koszul algebras and flow lattices", Section 2.2, for the specialization convention,
-and I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of Associative
-Algebras I*, Chapter III, Section 3, for the simple-class basis.
+The construction uses {name (full := TauCeti.LaurentK0.forgetGrading)}`LaurentK0.forgetGrading` and
+the graded Cartan map. See Z. Dancso and A. Licata, "Koszul algebras and flow lattices", Section
+2.2, for the specialization convention, and I. Assem, D. Simson and A. Skowroński, *Elements of the
+Representation Theory of Associative Algebras I*, Chapter III, Section 3, for the simple-class
+basis.
 -/
 
 public section
@@ -191,14 +196,14 @@ def gradedFiniteProjectiveModulesForgetShiftIso :
       GradedModuleCat.shift, GradedModuleCat.shiftFunctorEquivalence_functor] using
         GradedModuleCat.shiftFunctorCompToModuleCatIso (𝒜 := 𝒜) 1)
 
-/-- The map from specialized graded `G₀` to ungraded `G₀`, induced by forgetting grading. -/
+/-- The map from specialized graded $`G_0` to ungraded $`G_0`, induced by forgetting grading. -/
 def gradedFiniteModulesForgetK0 :
     LaurentSpecialization (1 : ℤˣ) (LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜)) →ₗ[ℤ]
       ExactK0.{uA} (finiteModulesExactStructure A) :=
   LaurentK0.forgetGrading (isConflationExact_gradedFiniteModulesForget 𝒜)
     (gradedFiniteModulesForgetShiftIso 𝒜)
 
-/-- The map from specialized graded projective `K₀` to ungraded projective `K₀`. -/
+/-- The map from specialized graded projective $`K_0` to ungraded projective $`K_0`. -/
 def gradedFiniteProjectiveModulesForgetK0 :
     LaurentSpecialization (1 : ℤˣ)
         (LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) →ₗ[ℤ]
@@ -228,8 +233,8 @@ theorem gradedFiniteProjectiveModulesForgetK0_mk_of
     (gradedFiniteProjectiveModulesForgetShiftIso 𝒜) M
 
 /-- Forgetting grading into either exact structure on finite modules gives the same classes:
-`finiteModulesExactK0Equiv` carries `gradedFiniteModulesForgetK0` to the forgetful map into the
-exact structure induced from all modules. -/
+{name}`finiteModulesExactK0Equiv` carries {name}`gradedFiniteModulesForgetK0` to the forgetful map
+into the exact structure induced from all modules. -/
 theorem finiteModulesExactK0Equiv_gradedFiniteModulesForgetK0
     (x : LaurentSpecialization (1 : ℤˣ) (LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜))) :
     finiteModulesExactK0Equiv A (gradedFiniteModulesForgetK0 𝒜 x) =
@@ -303,7 +308,7 @@ theorem isExhaustiveSimpleFamily_of_isExhaustiveGradedSimpleFamily [GradedAlgebr
   have hpos := jordanHolderMultiplicity_regular_pos A' M
   omega
 
-/-- **Forgetting grading is an isomorphism at `q = 1` when it matches simple-class bases.**
+/-- *Forgetting grading is an isomorphism at $`q = 1` when it matches simple-class bases.*
 The graded family is a Laurent basis through its degree-zero idempotent coordinates, which need
 only be nonzero on the diagonal, and the ungraded family is a basis through Jordan--Hölder
 multiplicities. If forgetting sends corresponding members to isomorphic modules, it sends the
@@ -372,7 +377,8 @@ theorem gradedFiniteModulesForgetK0EquivOfSimpleFamilies_symm_simple
 
 end SimpleBasis
 
-/-- The Cartan map specialized at a unit of `ℤ`. In particular it is defined at `q = ±1`. -/
+/-- The Cartan map specialized at a unit of $`\mathbb{Z}`. In particular it is defined at
+$`q = \pm1`. -/
 def gradedCartanMapSpecialized (ε : ℤˣ) :
     LaurentSpecialization ε
         (LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) →ₗ[ℤ]
@@ -387,8 +393,8 @@ theorem gradedCartanMapSpecialized_mk (ε : ℤˣ)
       LaurentSpecialization.mk ε (gradedCartanMap 𝒜 x) :=
   LaurentSpecialization.map_mk _ _ _
 
-/-- **Forgetting grading recovers the ungraded Cartan map.** The square from graded projective
-`K₀` and graded module `G₀`, specialized at `q = 1`, to their ungraded counterparts commutes. -/
+/-- *Forgetting grading recovers the ungraded Cartan map.* The square from graded projective $`K_0`
+and graded module $`G_0`, specialized at $`q = 1`, to their ungraded counterparts commutes. -/
 theorem gradedFiniteModulesForgetK0_comp_gradedCartanMapSpecialized :
     (gradedFiniteModulesForgetK0 𝒜).comp (gradedCartanMapSpecialized 𝒜 1) =
       (cartanMap A).toIntLinearMap.comp (gradedFiniteProjectiveModulesForgetK0 𝒜) := by
@@ -399,12 +405,12 @@ theorem gradedFiniteModulesForgetK0_comp_gradedCartanMapSpecialized :
     gradedFiniteProjectiveModulesForgetK0_mk_of, AddMonoidHom.coe_toIntLinearMap,
     gradedFiniteProjectiveModulesForget_obj, cartanMap_of, gradedFiniteModulesForget_obj]
 
-/-- **Forgetting grading is bijective on projective `K₀` exactly when it is on `G₀`**, at
-`q = 1` and provided both the graded and the ungraded Cartan maps are bijective, for instance
+/-- *Forgetting grading is bijective on projective $`K_0` exactly when it is on $`G_0`*, at
+$`q = 1` and provided both the graded and the ungraded Cartan maps are bijective, for instance
 over a left Noetherian algebra whose finitely generated modules, graded or not, have finite
 projective dimension. The two forgetful maps
 then differ by the Cartan isomorphisms in the commuting square
-`TauCeti.gradedFiniteModulesForgetK0_comp_gradedCartanMapSpecialized`. -/
+{name}`TauCeti.gradedFiniteModulesForgetK0_comp_gradedCartanMapSpecialized`. -/
 theorem gradedFiniteProjectiveModulesForgetK0_bijective_iff
     (hc : Function.Bijective (cartanMap A)) (hgc : Function.Bijective (gradedCartanMap 𝒜)) :
     Function.Bijective (gradedFiniteProjectiveModulesForgetK0 𝒜) ↔

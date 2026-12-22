@@ -11,42 +11,47 @@ public import Mathlib.CategoryTheory.Abelian.ShortExact
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Abelian
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Cohomology.Hom
 import Mathlib.RingTheory.Finiteness.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of invertible difference modules and splitting cocycles
 
-Let `σ` be a ring automorphism of a commutative ring `R`. For a short exact sequence
-`S : 0 → M → E → N → 0` of linearized Frobenius modules over `(R, σ)` with invertible Frobenius
-maps and an `R`-linear splitting `s : N →ₗ[R] E`, the difference operator `Φ_E ∘ s ∘ Φ_N⁻¹ - s`
-lands in the image of `M ↪ E`, defining an `R`-linear *splitting cocycle*
-`splittingCocycle hS s hs : N →ₗ[R] M`.
+Let $`\sigma` be a ring automorphism of a commutative ring $`R`. For a short exact sequence
+$`S : 0 \to M \to E \to N \to 0` of linearized Frobenius modules over $`(R, \sigma)` with invertible
+Frobenius maps and an $`R`-linear splitting $`s : N \to E`, the difference operator
+$`\Phi_E \circ s \circ \Phi_N^{-1} - s` lands in the image of $`M \hookrightarrow E`, defining an
+$`R`-linear _splitting cocycle_ $`\operatorname{splittingCocycle}(hS, s, hs) : N \to M`.
 
-Conversely, any `R`-linear map `c : N →ₗ[R] M` defines an extension
-`cocycleExtensionShortComplex M N c` with underlying module `M × N` and Frobenius
-`(m, n) ↦ (Φ_M m + c (Φ_N n), Φ_N n)`.
+Conversely, any $`R`-linear map $`c : N \to M` ($`R`-linear) defines an extension
+{forward}`TauCeti.FrobeniusModuleCat.cocycleExtensionShortComplex` of $`M`, $`N` and $`c` with
+underlying module $`M \times N` and Frobenius
+$`(m, n) \mapsto (\Phi_M(m) + c(\Phi_N(n)), \Phi_N(n))`.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusModuleCat.splittingCocycle`: the `R`-linear cocycle `N →ₗ[R] M` attached to
-  an `R`-linear splitting of `0 → M → E → N → 0`.
-* `TauCeti.FrobeniusModuleCat.cocycleExtension`: the difference module on `M × N` twisted by `c`.
-* `TauCeti.FrobeniusModuleCat.cocycleExtensionShortComplex`: the associated extension
-  `0 → M → cocycleExtension M N c → N → 0`.
-* `TauCeti.FrobeniusModuleCat.cocycleExtensionIsoOfSplitting`: explicit isomorphism between
-  `cocycleExtensionShortComplex S.X₁ S.X₃ (splittingCocycle hS s hs)` and `S`.
+* {forward}`TauCeti.FrobeniusModuleCat.splittingCocycle`: the $`R`-linear cocycle $`N \to M`
+  attached to an $`R`-linear splitting of $`0 \to M \to E \to N \to 0`.
+* {forward}`TauCeti.FrobeniusModuleCat.cocycleExtension`: the difference module on $`M \times N`
+  twisted by $`c`.
+* {forward}`TauCeti.FrobeniusModuleCat.cocycleExtensionShortComplex`: the associated extension
+  $`0 \to M \to \operatorname{cocycleExtension}(M, N, c) \to N \to 0`.
+* {forward}`TauCeti.FrobeniusModuleCat.cocycleExtensionIsoOfSplitting`: explicit isomorphism between
+  the cocycle extension of the end terms of $`S` by the splitting cocycle of $`s` and $`S`.
 
 ## Main results
 
-* `TauCeti.FrobeniusModuleCat.splittingCocycle_add_comp`: changing the splitting adds a coboundary
-  `homFrobeniusSubOne S.X₃ S.X₁ h`.
-* `TauCeti.FrobeniusModuleCat.mk_splittingCocycle_eq_zero_iff`: the class of a splitting cocycle
-  vanishes if and only if the sequence splits.
-* `TauCeti.FrobeniusModuleCat.exists_iso_cocycleExtension_iff`: two cocycle extensions are
+* {forward}`TauCeti.FrobeniusModuleCat.splittingCocycle_add_comp`: changing the splitting adds a
+  coboundary $`\operatorname{homFrobeniusSubOne}(S.X_3, S.X_1)(h)`.
+* {forward}`TauCeti.FrobeniusModuleCat.mk_splittingCocycle_eq_zero_iff`: the class of a splitting
+  cocycle vanishes if and only if the sequence splits.
+* {forward}`TauCeti.FrobeniusModuleCat.exists_iso_cocycleExtension_iff`: two cocycle extensions are
   isomorphic with fixed endpoints if and only if
-  `c₁ - c₂ ∈ LinearMap.range (homFrobeniusSubOne N M)`.
-* `TauCeti.FrobeniusModuleCat.exists_iso_push_cocycleExtension` and
-  `TauCeti.FrobeniusModuleCat.exists_iso_pull_cocycleExtension`: pushouts and pullbacks of cocycle
-  extensions are the cocycle extensions of the composite cocycles.
+  $`c_1 - c_2 \in \operatorname{range}(\operatorname{homFrobeniusSubOne}(N, M))`.
+* {forward}`TauCeti.FrobeniusModuleCat.exists_iso_push_cocycleExtension` and
+  {forward}`TauCeti.FrobeniusModuleCat.exists_iso_pull_cocycleExtension`: pushouts and pullbacks of
+  cocycle extensions are the cocycle extensions of the composite cocycles.
 
 ## References
 
@@ -83,8 +88,9 @@ private theorem comp_homFrobeniusSubOne_eq_zero
   change S.g.hom.f (S.X₂.frobenius (s (S.X₃.frobeniusEquiv.symm n))) - S.g.hom.f (s n) = 0
   rw [map_frobenius S.g, hs', S.X₃.frobenius_frobeniusEquiv_symm, hs', sub_self]
 
-/-- The `R`-linear splitting cocycle `S.X₃ →ₗ[R] S.X₁` associated to a short exact sequence `S` of
-difference modules and an `R`-linear splitting `s : S.X₃ →ₗ[R] S.X₂`. -/
+/-- The {lean}`R`-linear splitting cocycle {lean}`S.X₃.carrier →ₗ[R] S.X₁.carrier` associated to a
+short exact sequence {lean}`S` of difference modules and an {lean}`R`-linear splitting
+{lean}`(s : S.X₃.carrier →ₗ[R] S.X₂.carrier)`. -/
 def splittingCocycle {S : ShortComplex (FrobeniusModuleCat (σ : R →+* R))} (hS : S.ShortExact)
     (s : S.X₃.carrier →ₗ[R] S.X₂.carrier) (hs : S.g.hom.f.hom.comp s = LinearMap.id) :
     S.X₃.carrier →ₗ[R] S.X₁.carrier :=
@@ -111,15 +117,16 @@ theorem map_splittingCocycle {S : ShortComplex (FrobeniusModuleCat (σ : R →+*
   exact (LinearMap.congr_fun (congrArg ModuleCat.Hom.hom hlift) n).trans
     (homFrobeniusSubOne_apply s n)
 
-/-- Categorical form of `map_splittingCocycle`. -/
+/-- Categorical form of {name}`map_splittingCocycle`. -/
 theorem comp_splittingCocycle {S : ShortComplex (FrobeniusModuleCat (σ : R →+* R))}
     (hS : S.ShortExact) (s : S.X₃.carrier →ₗ[R] S.X₂.carrier)
     (hs : S.g.hom.f.hom.comp s = LinearMap.id) :
     S.f.hom.f.hom.comp (splittingCocycle hS s hs) = homFrobeniusSubOne S.X₃ S.X₂ s :=
   LinearMap.ext fun n ↦ (map_splittingCocycle hS s hs n).trans (homFrobeniusSubOne_apply s n).symm
 
-/-- Uniqueness of the splitting cocycle: any `c` satisfying
-`S.f.hom.f.hom.comp c = homFrobeniusSubOne S.X₃ S.X₂ s` equals `splittingCocycle hS s hs`. -/
+/-- Uniqueness of the splitting cocycle: any {lean}`c` satisfying
+{lean}`S.f.hom.f.hom.comp c = homFrobeniusSubOne S.X₃ S.X₂ s` equals
+{lean}`splittingCocycle hS s hs`. -/
 theorem splittingCocycle_unique {S : ShortComplex (FrobeniusModuleCat (σ : R →+* R))}
     (hS : S.ShortExact) (s : S.X₃.carrier →ₗ[R] S.X₂.carrier)
     (hs : S.g.hom.f.hom.comp s = LinearMap.id) (c : S.X₃.carrier →ₗ[R] S.X₁.carrier)
@@ -134,8 +141,8 @@ theorem splittingCocycle_unique {S : ShortComplex (FrobeniusModuleCat (σ : R �
   rw [map_splittingCocycle hS s hs]
   exact (LinearMap.congr_fun hc n).trans (homFrobeniusSubOne_apply s n)
 
-/-- Changing the `R`-linear splitting by `S.f ∘ h` changes the splitting cocycle by
-`homFrobeniusSubOne S.X₃ S.X₁ h`. -/
+/-- Changing the {lean}`R`-linear splitting by {lean}`S.f` composed with {lean}`h` changes the
+splitting cocycle by {lean}`homFrobeniusSubOne S.X₃ S.X₁ h`. -/
 theorem splittingCocycle_add_comp {S : ShortComplex (FrobeniusModuleCat (σ : R →+* R))}
     (hS : S.ShortExact) (s : S.X₃.carrier →ₗ[R] S.X₂.carrier)
     (hs : S.g.hom.f.hom.comp s = LinearMap.id) (h : S.X₃.carrier →ₗ[R] S.X₁.carrier)
@@ -151,8 +158,8 @@ theorem splittingCocycle_add_comp {S : ShortComplex (FrobeniusModuleCat (σ : R 
     ← map_frobenius S.f]
   abel
 
-/-- Two `R`-linear splittings define the same class in the cokernel of
-`homFrobeniusSubOne S.X₃ S.X₁`. -/
+/-- Two {lean}`R`-linear splittings define the same class in the cokernel of
+{lean}`homFrobeniusSubOne S.X₃ S.X₁`. -/
 theorem mk_splittingCocycle_eq_of_splitting
     {S : ShortComplex (FrobeniusModuleCat (σ : R →+* R))} (hS : S.ShortExact)
     (s s' : S.X₃.carrier →ₗ[R] S.X₂.carrier)
@@ -197,8 +204,8 @@ theorem mk_splittingCocycle_eq_of_splitting
   rw [hc, Submodule.Quotient.mk_add,
     (Submodule.Quotient.mk_eq_zero _).mpr (LinearMap.mem_range_self _ h), add_zero]
 
-/-- A splitting cocycle lies in the image of `homFrobeniusSubOne` if and only if the short exact
-sequence splits in `FrobeniusModuleCat`. -/
+/-- A splitting cocycle lies in the image of {name}`homFrobeniusSubOne` if and only if the short
+exact sequence splits in {name}`FrobeniusModuleCat`. -/
 theorem mk_splittingCocycle_eq_zero_iff
     {S : ShortComplex (FrobeniusModuleCat (σ : R →+* R))} (hS : S.ShortExact)
     (s : S.X₃.carrier →ₗ[R] S.X₂.carrier) (hs : S.g.hom.f.hom.comp s = LinearMap.id) :
@@ -253,7 +260,8 @@ end SplittingCocycle
 
 section CocycleExtension
 
-/-- The Frobenius automorphism on `M × N` twisted by a cocycle `c : N →ₗ[R] M`. -/
+/-- The Frobenius automorphism on $`M \times N` twisted by a cocycle $`c : N \to M` ($`R`-linear).
+-/
 def cocycleExtensionFrobeniusEquiv (M N : FrobeniusModuleCat (σ : R →+* R))
     (c : N.carrier →ₗ[R] M.carrier) :
     (M.carrier × N.carrier) ≃ₛₗ[(σ : R →+* R)] (M.carrier × N.carrier) where
@@ -290,7 +298,8 @@ theorem cocycleExtensionFrobeniusEquiv_symm_apply (M N : FrobeniusModuleCat (σ 
       (M.frobeniusEquiv.symm (q.1 - c q.2), N.frobeniusEquiv.symm q.2) :=
   (rfl)
 
-/-- The extension of difference modules on `M × N` defined by a cocycle `c : N →ₗ[R] M`. -/
+/-- The extension of difference modules on $`M \times N` defined by a cocycle $`c : N \to M`
+($`R`-linear). -/
 @[expose, implicit_reducible]
 def cocycleExtension (M N : FrobeniusModuleCat (σ : R →+* R))
     (c : N.carrier →ₗ[R] M.carrier) :
@@ -309,9 +318,9 @@ theorem cocycleExtension_carrier (M N : FrobeniusModuleCat (σ : R →+* R))
     (cocycleExtension M N c).carrier = ModuleCat.of R (M.carrier × N.carrier) :=
   rfl
 
-/-- The Frobenius of `cocycleExtension M N c` on pairs. This is not a `simp` lemma: `simp` first
-rewrites the carrier of `cocycleExtension M N c` to `M × N` with `cocycleExtension_carrier`, so its
-left-hand side is not in simp-normal form. -/
+/-- The Frobenius of {lean}`cocycleExtension M N c` on pairs. This is not a {tactic}`simp` lemma:
+{tactic}`simp` first rewrites the carrier of {lean}`cocycleExtension M N c` to $`M \times N` with
+{name}`cocycleExtension_carrier`, so its left-hand side is not in simp-normal form. -/
 theorem cocycleExtension_frobenius (M N : FrobeniusModuleCat (σ : R →+* R))
     (c : N.carrier →ₗ[R] M.carrier) (m : M.carrier) (n : N.carrier) :
     (cocycleExtension M N c).frobenius (m, n) =
@@ -338,7 +347,7 @@ instance (M N : FrobeniusModuleCat (σ : R →+* R)) (c : N.carrier →ₗ[R] M.
     Module.Projective R (cocycleExtension M N c).carrier :=
   inferInstanceAs (Module.Projective R (M.carrier × N.carrier))
 
-/-- The inclusion `M ⟶ cocycleExtension M N c`. -/
+/-- The inclusion {lean}`M ⟶ cocycleExtension M N c`. -/
 def cocycleExtensionInl (M N : FrobeniusModuleCat (σ : R →+* R))
     (c : N.carrier →ₗ[R] M.carrier) : M ⟶ cocycleExtension M N c :=
   homMkOfFrobenius (ModuleCat.ofHom (LinearMap.inl R M.carrier N.carrier)) fun m ↦ by
@@ -347,7 +356,7 @@ def cocycleExtensionInl (M N : FrobeniusModuleCat (σ : R →+* R))
     rw [cocycleExtension_frobenius]
     simp
 
-/-- The projection `cocycleExtension M N c ⟶ N`. -/
+/-- The projection {lean}`cocycleExtension M N c ⟶ N`. -/
 def cocycleExtensionSnd (M N : FrobeniusModuleCat (σ : R →+* R))
     (c : N.carrier →ₗ[R] M.carrier) : cocycleExtension M N c ⟶ N :=
   homMkOfFrobenius (ModuleCat.ofHom (LinearMap.snd R M.carrier N.carrier)) fun p ↦ by
@@ -369,7 +378,7 @@ theorem cocycleExtensionSnd_hom_f (M N : FrobeniusModuleCat (σ : R →+* R))
   unfold cocycleExtensionSnd
   exact homMkOfFrobenius_hom_f _ _
 
-/-- The short complex `0 → M → cocycleExtension M N c → N → 0`. -/
+/-- The short complex $`0 \to M \to \operatorname{cocycleExtension}(M, N, c) \to N \to 0`. -/
 @[expose, reducible, simps! f g]
 def cocycleExtensionShortComplex (M N : FrobeniusModuleCat (σ : R →+* R))
     (c : N.carrier →ₗ[R] M.carrier) : ShortComplex (FrobeniusModuleCat (σ : R →+* R)) :=
@@ -386,7 +395,8 @@ theorem cocycleExtensionShortComplex_g_comp_inr
   ext n
   simp
 
-/-- The sequence `0 → M → cocycleExtension M N c → N → 0` is short exact. -/
+/-- The sequence $`0 \to M \to \operatorname{cocycleExtension}(M, N, c) \to N \to 0` is short exact.
+-/
 theorem cocycleExtensionShortComplex_shortExact (M N : FrobeniusModuleCat (σ : R →+* R))
     (c : N.carrier →ₗ[R] M.carrier) :
     (cocycleExtensionShortComplex M N c).ShortExact := by
@@ -427,8 +437,8 @@ theorem cocycleExtensionShortComplex_shortExact (M N : FrobeniusModuleCat (σ : 
         · change 0 + n = n
           exact zero_add n }
 
-/-- In `cocycleExtension M N c`, the inclusion of `c` is the difference operator applied to the
-canonical splitting `n ↦ (0, n)`. -/
+/-- In {lean}`cocycleExtension M N c`, the inclusion of {lean}`c` is the difference operator applied
+to the canonical splitting $`n \mapsto (0, n)`. -/
 private theorem cocycleExtensionInl_comp_eq_homFrobeniusSubOne
     (M N : FrobeniusModuleCat (σ : R →+* R)) (c : N.carrier →ₗ[R] M.carrier) :
     (cocycleExtensionInl M N c).hom.f.hom.comp c =
@@ -447,8 +457,8 @@ private theorem cocycleExtensionInl_comp_eq_homFrobeniusSubOne
   -- `ModuleCat.ofHom (LinearMap.inl _ _ _)` sends `c n` to `(c n, 0)`.
   rfl
 
-/-- The canonical splitting `n ↦ (0, n)` of `cocycleExtensionShortComplex M N c` has splitting
-cocycle `c`. -/
+/-- The canonical splitting $`n \mapsto (0, n)` of {lean}`cocycleExtensionShortComplex M N c` has
+splitting cocycle {lean}`c`. -/
 @[simp]
 theorem splittingCocycle_cocycleExtension (M N : FrobeniusModuleCat (σ : R →+* R))
     (c : N.carrier →ₗ[R] M.carrier) :
@@ -472,8 +482,8 @@ private theorem isIso_of_shortExact_of_isIso₁₃
   have := ShortComplex.isIso₂_of_shortExact_of_isIso₁₃ φ h₁ h₂
   ShortComplex.isIso_of_isIso φ
 
-/-- An extension with an `R`-linear splitting is canonically isomorphic to the cocycle extension
-associated to `splittingCocycle hS s hs`. -/
+/-- An extension with an {lean}`R`-linear splitting is canonically isomorphic to the cocycle
+extension associated to {lean}`splittingCocycle hS s hs`. -/
 def cocycleExtensionIsoOfSplitting {S : ShortComplex (FrobeniusModuleCat (σ : R →+* R))}
     (hS : S.ShortExact) (s : S.X₃.carrier →ₗ[R] S.X₂.carrier)
     (hs : S.g.hom.f.hom.comp s = LinearMap.id) :
@@ -605,8 +615,9 @@ private theorem exists_iso_cocycleExtension_of_sub (M N : FrobeniusModuleCat (σ
     (cocycleExtensionShortComplex_shortExact M N c₂) (IsIso.id _) (IsIso.id _)
   exact ⟨asIso φ, rfl, rfl⟩
 
-/-- Two cocycle extensions `c₁, c₂ : N →ₗ[R] M` are isomorphic with identity endpoint maps if
-and only if `c₁ - c₂ ∈ LinearMap.range (homFrobeniusSubOne N M)`. -/
+/-- Two cocycle extensions {lean}`c₁` and {lean}`c₂` in {lean}`N.carrier →ₗ[R] M.carrier` are
+isomorphic with identity endpoint maps if and only if
+{lean}`c₁ - c₂ ∈ LinearMap.range (homFrobeniusSubOne N M)`. -/
 theorem exists_iso_cocycleExtension_iff (M N : FrobeniusModuleCat (σ : R →+* R))
     (c₁ c₂ : N.carrier →ₗ[R] M.carrier) :
     (∃ e : cocycleExtensionShortComplex M N c₁ ≅ cocycleExtensionShortComplex M N c₂,
@@ -631,8 +642,9 @@ private def cocycleExtensionPushMap {M M' N : FrobeniusModuleCat (σ : R →+* R
     · simp only [map_add, ← map_frobenius u, LinearMap.comp_apply]
     · rfl
 
-/-- The pushout of `cocycleExtensionShortComplex M N c` along `u : M ⟶ M'` is isomorphic (fixing
-endpoints) to `cocycleExtensionShortComplex M' N (u ∘ c)`. -/
+/-- The pushout of {lean}`cocycleExtensionShortComplex M N c` along $`u : M \longrightarrow M'` is
+isomorphic (fixing endpoints) to $`\operatorname{cocycleExtensionShortComplex}(M', N, u \circ c)`.
+-/
 theorem exists_iso_push_cocycleExtension {M M' N : FrobeniusModuleCat (σ : R →+* R)}
     (c : N.carrier →ₗ[R] M.carrier) (u : M ⟶ M') :
     ∃ e : (cocycleExtensionShortComplex M N c).push u ≅
@@ -699,8 +711,9 @@ private def cocycleExtensionPullMap {M N' N : FrobeniusModuleCat (σ : R →+* R
     · simp only [LinearMap.comp_apply, map_frobenius v]
     · exact map_frobenius v n'
 
-/-- The pullback of `cocycleExtensionShortComplex M N c` along `v : N' ⟶ N` is isomorphic (fixing
-endpoints) to `cocycleExtensionShortComplex M N' (c ∘ v)`. -/
+/-- The pullback of {lean}`cocycleExtensionShortComplex M N c` along $`v : N' \longrightarrow N` is
+isomorphic (fixing endpoints) to $`\operatorname{cocycleExtensionShortComplex}(M, N', c \circ v)`.
+-/
 theorem exists_iso_pull_cocycleExtension {M N' N : FrobeniusModuleCat (σ : R →+* R)}
     (c : N.carrier →ₗ[R] M.carrier) (v : N' ⟶ N) :
     ∃ e : (cocycleExtensionShortComplex M N c).pull v ≅

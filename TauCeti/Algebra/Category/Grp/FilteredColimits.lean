@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.CategoryTheory.Limits.Types.Filtered
 import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognising colimits of commutative groups
@@ -18,13 +21,13 @@ image somewhere deeper in the diagram.
 
 ## Main declarations
 
-* `TauCeti.AddCommGrpCat.isColimitOfJointlySurjective`: the criterion for additive groups.
-* `TauCeti.CommGrpCat.isColimitOfJointlySurjective`: the multiplicative criterion, transported
-  through `commGroupAddCommGroupEquivalence`.
+* {forward}`TauCeti.AddCommGrpCat.isColimitOfJointlySurjective`: the criterion for additive groups.
+* {forward}`TauCeti.CommGrpCat.isColimitOfJointlySurjective`: the multiplicative criterion,
+  transported through {name}`commGroupAddCommGroupEquivalence`.
 
 ## Implementation notes
 
-We use `CategoryTheory.Limits.Types.FilteredColimit.isColimitOf` to construct the underlying
+We use {name}`CategoryTheory.Limits.Types.FilteredColimit.isColimitOf` to construct the underlying
 universal map, then prove it is additive. The equality condition applied to zero elements supplies
 a common target for any two stages, so no filteredness assumption is needed. There are no universe
 bounds on the index category relative to the groups. In particular, this criterion applies to

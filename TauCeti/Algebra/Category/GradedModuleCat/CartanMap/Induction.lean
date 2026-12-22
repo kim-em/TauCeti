@@ -10,64 +10,71 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Ideal
 public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.Induction
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.HomCoordinate
 import TauCeti.CategoryTheory.Adjunction.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Graded induction on `K₀^gr(proj)`
+# Graded induction on $`K_0^{\mathrm{gr}}(\operatorname{proj})`
 
-Let `A` and `B` be graded `k`-algebras, `e` an idempotent of `B` of degree zero, and
-`φ : A →ₐ[k] eBe` a degree-preserving homomorphism into the graded corner. Graded induction
-`N ↦ Be ⊗_A N` (`IsIdempotentElem.gradedInductionFunctor`) sends finitely generated graded
-projective `A`-modules to finitely generated graded projective `B`-modules. Every conflation of
-finite graded projectives splits, and induction is additive and commutes with the grading shift,
-so it induces a `ℤ[q,q⁻¹]`-linear map
+Let $`A` and $`B` be graded $`k`-algebras, $`e` an idempotent of $`B` of degree zero, and $`\varphi`
+(a $`k`-algebra map from $`A` to $`eBe`) a degree-preserving homomorphism into the graded corner.
+Graded induction $`N \mapsto Be \otimes_A N` ({name}`IsIdempotentElem.gradedInductionFunctor`) sends
+finitely generated graded projective $`A`-modules to finitely generated graded projective
+$`B`-modules. Every conflation of finite graded projectives splits, and induction is additive and
+commutes with the grading shift, so it induces a $`\mathbb{Z}[q,q^{-1}]`-linear map
 
-```text
+```
 K₀^gr(proj A) → K₀^gr(proj B),   [P] ↦ [Be ⊗_A P].
 ```
 
-On the graded projective `Af` of an idempotent `f` of degree zero it is `[Af] ↦ [B φ(f)]`
-(`IsIdempotentElem.gradedFiniteProjectiveModulesK0Induction_gradedIdempotentProjective`), since
-`Be ⊗_A Af ≅ B φ(f)` as graded modules (`IsIdempotentElem.gradedInductionSpanSingletonIso`).
+On the graded projective $`Af` of an idempotent $`f` of degree zero it is
+$`[Af] \mapsto [B \varphi(f)]`
+({forward}`IsIdempotentElem.gradedFiniteProjectiveModulesK0Induction_gradedIdempotentProjective`),
+since $`Be \otimes_A Af \cong B \varphi(f)` as graded modules
+({name}`IsIdempotentElem.gradedInductionSpanSingletonIso`).
 
-For `e = 1` and a graded algebra map `f : A → B`, read in the corner of `B` at `1`
-(`GradedAlgHom.toCornerOne`), this is graded extension of scalars on projective `K₀`,
-`[P] ↦ [B ⊗_A P]` (`GradedAlgHom.gradedFiniteProjectiveModulesK0Extend`), the graded counterpart
-of `RingHom.finiteProjectiveModulesK0Extend`; it sends `[Ae]` to `[B f(e)]`. No field, finiteness
-or flatness hypothesis is used. The algebras `A` and `B` lie in one universe, that of the modules
-whose classes are taken.
+For $`e = 1` and a graded algebra map $`f : A \to B`, read in the corner of $`B` at $`1`
+({name}`GradedAlgHom.toCornerOne`), this is graded extension of scalars on projective $`K_0`,
+$`[P] \mapsto [B \otimes_A P]` ({forward}`GradedAlgHom.gradedFiniteProjectiveModulesK0Extend`), the
+graded counterpart of
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.CartanMap.ExtendScalars")}`RingHom.finiteProjectiveModulesK0Extend`;
+it sends $`[Ae]` to $`[B f(e)]`. No field, finiteness or flatness hypothesis is used. The algebras
+$`A` and $`B` lie in one universe, that of the modules whose classes are taken.
 
-Over a field, graded Frobenius reciprocity `Hom(Be ⊗_A P, N) ≅ Hom(P, eN)` reads on classes as
-an adjunction: pairing `[Be ⊗_A P]` with a finite-dimensional graded `B`-module `N` by graded Hom
-dimensions (`TauCeti.gradedHomShiftCoordinate`) is pairing `[P]` with `eN`, a graded `A`-module
-through `φ`.
+Over a field, graded Frobenius reciprocity
+$`\operatorname{Hom}(Be \otimes_A P, N) \cong \operatorname{Hom}(P, eN)` reads on classes as an
+adjunction: pairing $`[Be \otimes_A P]` with a finite-dimensional graded $`B`-module $`N` by graded
+Hom dimensions ({name}`TauCeti.gradedHomShiftCoordinate`) is pairing $`[P]` with $`eN`, a graded
+$`A`-module through $`\varphi`.
 
 ## Main definitions
 
-* `IsIdempotentElem.gradedFiniteProjectiveModulesInduction`: graded induction on finite graded
-  projectives.
-* `IsIdempotentElem.gradedConflationExactGradedFiniteProjectiveModulesInduction`: it is graded
-  conflation-exact.
-* `IsIdempotentElem.gradedFiniteProjectiveModulesK0Induction`: the induced map of graded
+* {forward}`IsIdempotentElem.gradedFiniteProjectiveModulesInduction`: graded induction on finite
+  graded projectives.
+* {forward}`IsIdempotentElem.gradedConflationExactGradedFiniteProjectiveModulesInduction`: it is
+  graded conflation-exact.
+* {forward}`IsIdempotentElem.gradedFiniteProjectiveModulesK0Induction`: the induced map of graded
   Grothendieck groups.
-* `GradedAlgHom.gradedFiniteProjectiveModulesK0Extend`: graded extension of scalars on
-  `K₀^gr(proj)` along a graded algebra map.
+* {forward}`GradedAlgHom.gradedFiniteProjectiveModulesK0Extend`: graded extension of scalars on
+  $`K_0^{\mathrm{gr}}(\operatorname{proj})` along a graded algebra map.
 
 ## Main results
 
-* `IsIdempotentElem.gradedFiniteProjectiveModulesK0Induction_gradedIdempotentProjective`:
-  `[Af] ↦ [B φ(f)]`.
-* `IsIdempotentElem.gradedHomShiftCoordinate_gradedFiniteProjectiveModulesK0Induction`: Frobenius
-  reciprocity on graded Hom dimensions.
-* `GradedAlgHom.gradedFiniteProjectiveModulesK0Extend_gradedIdempotentProjective`:
-  `[Ae] ↦ [B f(e)]`.
-* `GradedAlgHom.gradedFiniteProjectiveModulesK0Extend_surjective_of_span`: surjectivity from
-  spanning by images of degree-zero idempotent projectives.
+* {forward}`IsIdempotentElem.gradedFiniteProjectiveModulesK0Induction_gradedIdempotentProjective`:
+  $`[Af] \mapsto [B \varphi(f)]`.
+* {forward}`IsIdempotentElem.gradedHomShiftCoordinate_gradedFiniteProjectiveModulesK0Induction`:
+  Frobenius reciprocity on graded Hom dimensions.
+* {forward}`GradedAlgHom.gradedFiniteProjectiveModulesK0Extend_gradedIdempotentProjective`:
+  $`[Ae] \mapsto [B f(e)]`.
+* {forward}`GradedAlgHom.gradedFiniteProjectiveModulesK0Extend_surjective_of_span`: surjectivity
+  from spanning by images of degree-zero idempotent projectives.
 
 ## References
 
-* C. A. Weibel, *The K-book*, Chapter II, §2, for the functoriality of `K₀` by extension of
+* C. A. Weibel, _The K-book_, Chapter II, §2, for the functoriality of $`K_0` by extension of
   scalars.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.6, for induction along non-unital embeddings and its effect on idempotent projectives.
 -/
 
@@ -91,8 +98,8 @@ attribute [local instance] Induction.baseModule Induction.baseModule_isScalarTow
 
 /-! ### Induction on finite graded projectives -/
 
-/-- **Graded induction on finite graded projectives**: `Be ⊗_A P` is finitely generated and
-projective over `B` when `P` is over `A`. Exposed so its morphism computation rules can
+/-- *Graded induction on finite graded projectives*: $`Be \otimes_A P` is finitely generated and
+projective over {lean}`B` when $`P` is over {lean}`A`. Exposed so its morphism computation rules can
 identify the induced objects with the underlying tensor modules. -/
 @[expose]
 def gradedFiniteProjectiveModulesInduction :
@@ -122,7 +129,7 @@ theorem gradedFiniteProjectiveModulesInduction_map_hom
     ((he.gradedFiniteProjectiveModulesInduction he₀ φ hφ).map g).hom =
       (he.gradedInductionFunctor he₀ φ hφ).map g.hom := rfl
 
-/-- Restricted induction sends `b ⊗ x` to `b ⊗ g x`. -/
+/-- Restricted induction sends $`b \otimes x` to $`b \otimes g x`. -/
 @[simp]
 theorem gradedFiniteProjectiveModulesInduction_map_hom_tmul
     {X Y : (gradedFiniteProjectiveModules 𝒜).FullSubcategory} (g : X ⟶ Y)
@@ -136,9 +143,9 @@ instance : (he.gradedFiniteProjectiveModulesInduction he₀ φ hφ).Additive := 
   dsimp only [gradedFiniteProjectiveModulesInduction]
   infer_instance
 
-/-- **Graded induction is graded conflation-exact on finite graded projectives.** Conflations of
+/-- *Graded induction is graded conflation-exact on finite graded projectives.* Conflations of
 finite graded projectives split, so the additive induction functor preserves them, and it
-commutes with the grading shift (`IsIdempotentElem.gradedInductionShiftIso`). -/
+commutes with the grading shift ({name}`IsIdempotentElem.gradedInductionShiftIso`). -/
 def gradedConflationExactGradedFiniteProjectiveModulesInduction :
     GradedConflationExact (gradedFiniteProjectiveModulesExactStructure 𝒜)
       (gradedFiniteProjectiveModulesExactStructure ℬ)
@@ -183,14 +190,16 @@ theorem gradedConflationExactGradedFiniteProjectiveModulesInduction_commShift_in
         ((gradedFiniteProjectiveModulesExactStructureShiftFunctorCompιIso (𝒜 := 𝒜)).inv.app X) := by
   rfl
 
-/-- **Graded induction on `K₀^gr(proj)`**: the `ℤ[q,q⁻¹]`-linear map
-`K₀^gr(proj A) → K₀^gr(proj B)`, `[P] ↦ [Be ⊗_A P]`. -/
+/-- *Graded induction on $`K_0^{\mathrm{gr}}(\operatorname{proj})`*: the
+$`\mathbb{Z}[q,q^{-1}]`-linear map
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A) \to K_0^{\mathrm{gr}}(\operatorname{proj} B)`,
+$`[P] \mapsto [Be \otimes_A P]`. -/
 def gradedFiniteProjectiveModulesK0Induction :
     LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜) →ₗ[LaurentPolynomial ℤ]
       LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure ℬ) :=
   LaurentK0.map.{uA, uA} (he.gradedConflationExactGradedFiniteProjectiveModulesInduction he₀ φ hφ)
 
-/-- Graded induction sends the class of `P` to the class of `Be ⊗_A P`. -/
+/-- Graded induction sends the class of $`P` to the class of $`Be \otimes_A P`. -/
 @[simp]
 theorem gradedFiniteProjectiveModulesK0Induction_of
     (X : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) :
@@ -200,7 +209,8 @@ theorem gradedFiniteProjectiveModulesK0Induction_of
         ((he.gradedFiniteProjectiveModulesInduction he₀ φ hφ).obj X) :=
   LaurentK0.map_of.{uA, uA} _ X
 
-/-- **Graded induction of `[Af]` is `[B φ(f)]`**, for an idempotent `f` of degree zero. -/
+/-- *Graded induction of $`[Af]` is $`[B \varphi(f)]`*, for an idempotent {lean}`f` of degree zero.
+-/
 @[simp↓]
 theorem gradedFiniteProjectiveModulesK0Induction_gradedIdempotentProjective {f : A}
     (hf : IsIdempotentElem f) (hf₀ : f ∈ 𝒜 0) :
@@ -230,11 +240,12 @@ variable {k : Type uk} {A : Type uA} {B : Type uA} [Field k] [Ring A] [Ring B]
   {e : B} (he : IsIdempotentElem e) (he₀ : e ∈ ℬ 0)
   (φ : A →ₐ[k] he.Corner) (hφ : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, a ∈ 𝒜 i → φ a ∈ he.grading ℬ i)
 
-/-- **Frobenius reciprocity on graded Hom dimensions**: for a finite-dimensional graded
-`B`-module `N` and a class `x` of finite graded projective `A`-modules,
-`∑ⱼ dim_k Hom(Be ⊗_A P, N{j}) qʲ = ∑ⱼ dim_k Hom(P, (eN){j}) qʲ` with `[P] = x`, where `eN` is a
-graded `A`-module through `φ`. Read through the q-antilinear pairing of projective classes with
-modules, this says that graded induction on `K₀^gr(proj)` is adjoint to graded restriction. -/
+/-- *Frobenius reciprocity on graded Hom dimensions*: for a finite-dimensional graded
+{lean}`B`-module {lean}`N` and a class {lean}`x` of finite graded projective {lean}`A`-modules,
+$`\sum_j \dim_k \operatorname{Hom}(Be \otimes_A P, N\{j\}) q^j = \sum_j \dim_k \operatorname{Hom}(P, (eN)\{j\}) q^j`
+with $`[P] = x`, where $`eN` is a graded {lean}`A`-module through {lean}`φ`. Read through the
+q-antilinear pairing of projective classes with modules, this says that graded induction on
+$`K_0^{\mathrm{gr}}(\operatorname{proj})` is adjoint to graded restriction. -/
 theorem gradedHomShiftCoordinate_gradedFiniteProjectiveModulesK0Induction
     (N : GradedModuleCat.{uA} ℬ) [Module.Finite k N]
     (x : LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) :
@@ -265,17 +276,20 @@ variable {k : Type uk} {A : Type uA} {B : Type uA} [CommRing k] [Ring A] [Ring B
   [Algebra k A] [Algebra k B] {𝒜 : ℤ → Submodule k A} {ℬ : ℤ → Submodule k B}
   [GradedAlgebra 𝒜] [GradedAlgebra ℬ] (f : 𝒜 →ₐᵍ[k] ℬ)
 
-/-- **Graded extension of scalars on `K₀^gr(proj)`** along a graded algebra map `f : A → B`: the
-`ℤ[q,q⁻¹]`-linear map `K₀^gr(proj A) → K₀^gr(proj B)`, `[P] ↦ [B ⊗_A P]`. It is the graded
-counterpart of `RingHom.finiteProjectiveModulesK0Extend`. -/
+/-- *Graded extension of scalars on $`K_0^{\mathrm{gr}}(\operatorname{proj})`* along a graded
+algebra map $`f : A \to B`: the $`\mathbb{Z}[q,q^{-1}]`-linear map
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A) \to K_0^{\mathrm{gr}}(\operatorname{proj} B)`,
+$`[P] \mapsto [B \otimes_A P]`. It is the graded counterpart of
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.CartanMap.ExtendScalars")}`RingHom.finiteProjectiveModulesK0Extend`.
+-/
 def gradedFiniteProjectiveModulesK0Extend :
     LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜) →ₗ[LaurentPolynomial ℤ]
       LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure ℬ) :=
   IsIdempotentElem.one.gradedFiniteProjectiveModulesK0Induction (SetLike.one_mem_graded ℬ)
     f.toCornerOne f.toCornerOne_mem_grading
 
-/-- Graded extension of scalars sends the class of `P` to the class of `B ⊗_A P`, the graded
-module induced along `GradedAlgHom.toCornerOne`. -/
+/-- Graded extension of scalars sends the class of $`P` to the class of $`B \otimes_A P`, the graded
+module induced along {name}`GradedAlgHom.toCornerOne`. -/
 @[simp]
 theorem gradedFiniteProjectiveModulesK0Extend_of
     (X : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) :
@@ -286,8 +300,8 @@ theorem gradedFiniteProjectiveModulesK0Extend_of
           f.toCornerOne f.toCornerOne_mem_grading).obj X) :=
   IsIdempotentElem.gradedFiniteProjectiveModulesK0Induction_of _ _ _ _ X
 
-/-- **Graded extension of scalars sends `[Ae]` to `[B f(e)]`**, for an idempotent `e` of degree
-zero. -/
+/-- *Graded extension of scalars sends $`[Ae]` to $`[B f(e)]`*, for an idempotent {lean}`e` of
+degree zero. -/
 @[simp↓]
 theorem gradedFiniteProjectiveModulesK0Extend_gradedIdempotentProjective {e : A}
     (he : IsIdempotentElem e) (he₀ : e ∈ 𝒜 0) :

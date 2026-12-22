@@ -11,6 +11,8 @@ import TauCeti.Algebra.Category.FiniteIsocrystal.InternalHom
 import TauCeti.GroupTheory.FixedSubgroup.Lang
 import TauCeti.LinearAlgebra.Exact
 
+set_option doc.verso true
+
 /-!
 # Splitting finite isocrystal epimorphisms
 
@@ -38,7 +40,7 @@ local instance : RingHomInvPair (σ.symm : L →+* L) (σ : L →+* L) :=
   RingHomInvPair.of_ringEquiv_symm σ.toRingEquiv
 
 /-- Every epimorphism of finite isocrystals splits if every scalar difference polynomial in
-`σ` with at least one nonzero coefficient acts surjectively on the coefficient field. -/
+{lean}`σ` with at least one nonzero coefficient acts surjectively on the coefficient field. -/
 theorem isSplitEpi_of_surjective_sum_mul_iterate
     (hσ : ∀ (s : Finset ℕ) (a : ℕ → L), (∃ i ∈ s, a i ≠ 0) →
       Surjective (fun x : L => ∑ i ∈ s, a i * σ.toRingEquiv^[i] x))
@@ -77,7 +79,7 @@ theorem isSplitEpi_of_surjective_sum_mul_iterate
       LinearMap.compRight_apply] using hsection
 
 /-- A short exact sequence of finite isocrystals splits if every scalar difference polynomial in
-`σ` with at least one nonzero coefficient acts surjectively on the coefficient field. -/
+{lean}`σ` with at least one nonzero coefficient acts surjectively on the coefficient field. -/
 noncomputable def splittingOfShortExactOfSurjectiveSumMulIterate
     (hσ : ∀ (s : Finset ℕ) (a : ℕ → L), (∃ i ∈ s, a i ≠ 0) →
       Surjective (fun x : L => ∑ i ∈ s, a i * σ.toRingEquiv^[i] x))

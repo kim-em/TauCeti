@@ -8,79 +8,96 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import TauCeti.Algebra.Category.GradedModuleCat.Monoidal
 public import TauCeti.Algebra.Category.GradedModuleCat.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars of graded modules
 
-Let `A` be a commutative `k`-algebra and `B` an `A`-algebra, graded by `𝒜` and `ℬ`, such that
-`A → B` sends each homogeneous piece `𝒜ᵢ` into `ℬᵢ`. A graded `𝒜`-module `M` gives the graded
-`ℬ`-module `B ⊗[A] M`, graded by total degree: `b ⊗ₜ m` has degree `|b| + |m|` for homogeneous
-`b` and `m`. This is the tensor product `InternalGrading.tensorProductOver` of the regular module
-`B`, viewed as a graded `𝒜`-module, with `M`. Its degree pieces are `k`-submodules, not
-`B`-submodules.
+Let $`A` be a commutative $`k`-algebra and $`B` an $`A`-algebra, graded by $`\mathcal{A}` and
+$`\mathcal{B}`, such that $`A \to B` sends each homogeneous piece $`\mathcal{A}_i` into
+$`\mathcal{B}_i`. A graded $`\mathcal{A}`-module $`M` gives the graded $`\mathcal{B}`-module
+$`B \otimes_{A} M`, graded by total degree: $`b \otimes m` has degree $`|b| + |m|` for homogeneous
+$`b` and $`m`. This is the tensor product
+{name (full := TauCeti.InternalGrading.tensorProductOver)}`InternalGrading.tensorProductOver` of the
+regular module $`B`, viewed as a graded $`\mathcal{A}`-module, with $`M`. Its degree pieces are
+$`k`-submodules, not $`B`-submodules.
 
-Extension of scalars is a functor `GradedModuleCat 𝒜 ⥤ GradedModuleCat ℬ`, left adjoint to
-restriction of scalars `TauCeti.GradedModuleCat.restrictScalars`: a degree-zero `B`-linear map
-`B ⊗[A] M → N` is the same as a degree-zero `A`-linear map `M → N`. Neither the functor nor the
-adjunction needs `B` to be commutative, since `A` acts through the centre of `B`. Extension of
-scalars commutes with the grading shifts `M{n}`, with identity components on underlying modules.
-When `B` is commutative, lives in the same universe as `A`, and the graded `𝒜`-modules live in
-that universe too, it is a strong symmetric monoidal functor for the tensor products over `A` and
-over `B`: the comparison `B ⊗[A] (M ⊗[A] N) ≅ (B ⊗[A] M) ⊗[B] (B ⊗[A] N)` is Mathlib's
-`TensorProduct.AlgebraTensorModule.distribBaseChange`, which preserves total degree, and it
-intertwines the unsigned symmetries.
+Extension of scalars is a functor
+$`\operatorname{GradedModuleCat}(\mathcal{A}) \to \operatorname{GradedModuleCat}(\mathcal{B})`, left
+adjoint to restriction of scalars {name}`TauCeti.GradedModuleCat.restrictScalars`: a degree-zero
+$`B`-linear map $`B \otimes_{A} M \to N` is the same as a degree-zero $`A`-linear map $`M \to N`.
+Neither the functor nor the adjunction needs $`B` to be commutative, since $`A` acts through the
+centre of $`B`. Extension of scalars commutes with the grading shifts $`M\{n\}`, with identity
+components on underlying modules. When $`B` is commutative, lives in the same universe as $`A`, and
+the graded $`\mathcal{A}`-modules live in that universe too, it is a strong symmetric monoidal
+functor for the tensor products over $`A` and over $`B`: the comparison
+$`B \otimes_{A} (M \otimes_{A} N) \cong (B \otimes_{A} M) \otimes_{B} (B \otimes_{A} N)` is
+Mathlib's {name}`TensorProduct.AlgebraTensorModule.distribBaseChange`, which preserves total degree,
+and it intertwines the unsigned symmetries.
 
 No flatness, finiteness or field hypothesis is imposed. A typical use is a graded specialization
 of a ring of symmetric polynomials, such as sending every elementary symmetric polynomial of
 positive degree to zero. A specialization to scalars of nonzero degree, such as sending an element
-of degree two to `1`, is not graded and is not covered here.
+of degree two to $`1`, is not graded and is not covered here.
 
 ## Main definitions
 
-* `TauCeti.GradedModuleCat.extendScalars`: extension of scalars `M ↦ B ⊗[A] M`.
-* `TauCeti.GradedModuleCat.extendRestrictScalarsAdj`: extension of scalars is left adjoint to
-  restriction of scalars.
-* `TauCeti.GradedModuleCat.extendScalarsShiftIso`: extension of scalars commutes with the
-  grading shift `M ↦ M{n}`.
-* `TauCeti.GradedModuleCat.extendScalarsTensorIso`: the comparison
-  `B ⊗[A] (M ⊗ N) ≅ (B ⊗[A] M) ⊗ (B ⊗[A] N)`.
-* The `Functor.Monoidal` and `Functor.Braided` instances on `extendScalars`.
+* {forward}`TauCeti.GradedModuleCat.extendScalars`: extension of scalars
+  $`M \mapsto B \otimes_{A} M`.
+* {forward}`TauCeti.GradedModuleCat.extendRestrictScalarsAdj`: extension of scalars is left adjoint
+  to restriction of scalars.
+* {forward}`TauCeti.GradedModuleCat.extendScalarsShiftIso`: extension of scalars commutes with the
+  grading shift $`M \mapsto M\{n\}`.
+* {forward}`TauCeti.GradedModuleCat.extendScalarsTensorIso`: the comparison
+  $`B \otimes_{A} (M \otimes N) \cong (B \otimes_{A} M) \otimes (B \otimes_{A} N)`.
+* The {name (full := CategoryTheory.Functor.Monoidal)}`Functor.Monoidal` and
+  {name (full := CategoryTheory.Functor.Braided)}`Functor.Braided` instances on
+  {forward (full := TauCeti.GradedModuleCat.extendScalars)}`extendScalars`.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.tmul_mem_extendScalarsObj_piece`: `b ⊗ₜ m` has degree `|b| + |m|`.
-* `TauCeti.GradedModuleCat.extendScalarsObj_piece_eq_bot_of_lt`: extension to a nonnegatively
-  graded algebra preserves a lower bound on degrees.
-* `TauCeti.GradedModuleCat.extendScalars_hom_ext`: morphisms out of `B ⊗[A] M` are determined
-  by their values on the tensors `1 ⊗ₜ m`.
-* `TauCeti.GradedModuleCat.mem_extendScalarsObj_shiftObj_piece_iff`: shifting `M` by `n` shifts
-  the grading of `B ⊗[A] M` by `n`.
-* `TauCeti.GradedModuleCat.extendScalarsTensorIso_hom_associativity`,
-  `TauCeti.GradedModuleCat.extendScalarsTensorIso_hom_left_unitality` and
-  `TauCeti.GradedModuleCat.extendScalarsTensorIso_hom_right_unitality`: the coherence of the
-  tensor and unit comparisons.
-* `TauCeti.GradedModuleCat.extendScalarsTensorIso_hom_braiding`: the tensor comparison
+* {forward}`TauCeti.GradedModuleCat.tmul_mem_extendScalarsObj_piece`: $`b \otimes m` has degree
+  $`|b| + |m|`.
+* {forward}`TauCeti.GradedModuleCat.extendScalarsObj_piece_eq_bot_of_lt`: extension to a
+  nonnegatively graded algebra preserves a lower bound on degrees.
+* {forward}`TauCeti.GradedModuleCat.extendScalars_hom_ext`: morphisms out of $`B \otimes_{A} M` are
+  determined by their values on the tensors $`1 \otimes m`.
+* {forward}`TauCeti.GradedModuleCat.mem_extendScalarsObj_shiftObj_piece_iff`: shifting $`M` by $`n`
+  shifts the grading of $`B \otimes_{A} M` by $`n`.
+* {forward}`TauCeti.GradedModuleCat.extendScalarsTensorIso_hom_associativity`,
+  {forward}`TauCeti.GradedModuleCat.extendScalarsTensorIso_hom_left_unitality` and
+  {forward}`TauCeti.GradedModuleCat.extendScalarsTensorIso_hom_right_unitality`: the coherence of
+  the tensor and unit comparisons.
+* {forward}`TauCeti.GradedModuleCat.extendScalarsTensorIso_hom_braiding`: the tensor comparison
   intertwines the unsigned symmetries.
-* `TauCeti.GradedModuleCat.extendScalars_μ`, `TauCeti.GradedModuleCat.extendScalars_δ`,
-  `TauCeti.GradedModuleCat.extendScalars_ε` and `TauCeti.GradedModuleCat.extendScalars_η`: the
-  structure maps of the monoidal functor are the explicit comparisons.
+* {forward}`TauCeti.GradedModuleCat.extendScalars_μ`,
+  {forward}`TauCeti.GradedModuleCat.extendScalars_δ`,
+  {forward}`TauCeti.GradedModuleCat.extendScalars_ε` and
+  {forward}`TauCeti.GradedModuleCat.extendScalars_η`: the structure maps of the monoidal functor are
+  the explicit comparisons.
 
 ## Implementation notes
 
-The adjunction follows Mathlib's `ModuleCat.extendRestrictScalarsAdj` in
-`Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.lean` (Jujian Zhang): the hom-equivalence sends
-`g` to `m ↦ g (1 ⊗ₜ m)` and `h` to `b ⊗ₜ m ↦ b • h m`, and the unit, counit and hom-equivalence
-lemmas mirror Mathlib's.
+The adjunction follows Mathlib's {name}`ModuleCat.extendRestrictScalarsAdj` in
+{module}`Mathlib.Algebra.Category.ModuleCat.ChangeOfRings` (Jujian Zhang): the hom-equivalence sends
+$`g` to $`m \mapsto g(1 \otimes m)` and $`h` to $`b \otimes m \mapsto b \cdot h(m)`, and the unit,
+counit and hom-equivalence lemmas mirror Mathlib's.
 
-The strong monoidal structure follows Mathlib's monoidal instance on `ModuleCat.extendScalars` in
-`Mathlib/Algebra/Category/ModuleCat/Monoidal/Adjunction.lean` (Joël Riou): it is built with
-`Functor.CoreMonoidal.mk'` from `distribBaseChange` and `AlgebraTensorModule.rid`, and the
-structure-map lemmas `extendScalars_μ`, `extendScalars_δ`, `extendScalars_ε` and `extendScalars_η`
-mirror Mathlib's.
+The strong monoidal structure follows Mathlib's monoidal instance on {name}`ModuleCat.extendScalars`
+in {module -checked}`Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction` (Joël Riou): it is
+built with {name (full := CategoryTheory.Functor.CoreMonoidal.mk')}`Functor.CoreMonoidal.mk'` from
+{name (full := TensorProduct.AlgebraTensorModule.distribBaseChange)}`distribBaseChange` and
+{name (full := TensorProduct.AlgebraTensorModule.rid)}`AlgebraTensorModule.rid`, and the
+structure-map lemmas {forward (full := TauCeti.GradedModuleCat.extendScalars_μ)}`extendScalars_μ`,
+{forward (full := TauCeti.GradedModuleCat.extendScalars_δ)}`extendScalars_δ`,
+{forward (full := TauCeti.GradedModuleCat.extendScalars_ε)}`extendScalars_ε` and
+{forward (full := TauCeti.GradedModuleCat.extendScalars_η)}`extendScalars_η` mirror Mathlib's.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Lecture Notes in Mathematics
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Lecture Notes in Mathematics
   1836, Springer (2004), Section 2.2, for change of rings between categories of graded modules.
 -/
 
@@ -101,7 +118,7 @@ variable {k : Type uk} [CommRing k] {A : Type uA} [CommRing A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} {ℬ : ℤ → Submodule k B} [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
   (hf : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, a ∈ 𝒜 i → algebraMap A B a ∈ ℬ i)
 
-/-- The graded `ℬ`-module `B ⊗[A] M`, graded by total degree. -/
+/-- The graded {lean}`ℬ`-module $`B \otimes_{A} M`, graded by total degree. -/
 noncomputable abbrev extendScalarsObj (M : GradedModuleCat.{v} 𝒜) :
     GradedModuleCat.{max uB v} ℬ :=
   haveI := InternalGrading.gradedSMul_ofDecomposition_of_algebraMap_mem hf
@@ -121,14 +138,16 @@ noncomputable abbrev extendScalarsObj (M : GradedModuleCat.{v} 𝒜) :
 
 variable (M : GradedModuleCat.{v} 𝒜)
 
-/-- The grading of `B ⊗[A] M` is the total-degree grading of the tensor product over `A`. -/
+/-- The grading of $`B \otimes_{A} M` is the total-degree grading of the tensor product over
+{lean}`A`. -/
 theorem extendScalarsObj_grading :
     haveI := InternalGrading.gradedSMul_ofDecomposition_of_algebraMap_mem hf
     (extendScalarsObj hf M).grading =
       (InternalGrading.ofDecomposition ℬ).tensorProductOver 𝒜 M.grading :=
   (rfl)
 
-/-- A pure tensor `b ⊗ₜ m` of elements of degrees `p` and `q` has degree `p + q`. -/
+/-- A pure tensor $`b \otimes m` of elements of degrees {lean}`p` and {lean}`q` has degree $`p + q`.
+-/
 theorem tmul_mem_extendScalarsObj_piece {p q : ℤ} {b : B} {m : M} (hb : b ∈ ℬ p)
     (hm : m ∈ M.grading.piece q) :
     (b ⊗ₜ[A] m : extendScalarsObj hf M) ∈ (extendScalarsObj hf M).grading.piece (p + q) :=
@@ -136,8 +155,8 @@ theorem tmul_mem_extendScalarsObj_piece {p q : ℤ} {b : B} {m : M} (hb : b ∈ 
   (InternalGrading.ofDecomposition ℬ).tmul_mem_tensorProductOver 𝒜 M.grading
     (by rwa [InternalGrading.ofDecomposition_piece]) hm
 
-/-- A `k`-submodule of `B ⊗[A] M` containing every pure tensor of homogeneous elements whose
-degrees sum to `d` contains the degree-`d` piece. -/
+/-- A {lean}`k`-submodule of $`B \otimes_{A} M` containing every pure tensor of homogeneous elements
+whose degrees sum to {lean}`d` contains the degree-{lean}`d` piece. -/
 theorem extendScalarsObj_piece_le_of_add_eq {d : ℤ} {C : Submodule k (B ⊗[A] M)}
     (h : ∀ p q : ℤ, p + q = d → ∀ b ∈ ℬ p, ∀ m ∈ M.grading.piece q, b ⊗ₜ[A] m ∈ C) :
     (extendScalarsObj hf M).grading.piece d ≤ C :=
@@ -158,9 +177,10 @@ theorem extendScalarsObj_piece_eq_bot_of_lt (hℬ : ∀ p < 0, ℬ p = ⊥)
   · have hm0 : m = 0 := by simpa [hM q (by omega)] using hm
     simp [hm0]
 
-/-- **Extension of scalars** of graded modules along a homomorphism `A → B` sending each `𝒜ᵢ`
-into `ℬᵢ`: the functor `M ↦ B ⊗[A] M`, with the total-degree grading.
-Its objects compute during type inference, agreeing with `extendScalarsObj` in morphism types. -/
+/-- *Extension of scalars* of graded modules along a homomorphism $`A \to B` sending each
+$`\mathcal{A}_i` into $`\mathcal{B}_i`: the functor $`M \mapsto B \otimes_{A} M`, with the
+total-degree grading. Its objects compute during type inference, agreeing with
+{name}`extendScalarsObj` in morphism types. -/
 @[expose, implicit_reducible]
 noncomputable def extendScalars : GradedModuleCat.{v} 𝒜 ⥤ GradedModuleCat.{max uB v} ℬ where
   obj := extendScalarsObj hf
@@ -175,22 +195,23 @@ noncomputable def extendScalars : GradedModuleCat.{v} 𝒜 ⥤ GradedModuleCat.{
   map_id _ := hom_ext LinearMap.baseChange_id
   map_comp _ _ := hom_ext (LinearMap.baseChange_comp _ _)
 
-/-- The objects of the extension functor are the modules `B ⊗[A] M`. -/
+/-- The objects of the extension functor are the modules $`B \otimes_{A} M`. -/
 theorem extendScalars_obj : (extendScalars hf).obj M = extendScalarsObj hf M :=
   (rfl)
 
-/-- Extension of scalars acts on morphisms by `LinearMap.baseChange`. -/
+/-- Extension of scalars acts on morphisms by {name}`LinearMap.baseChange`. -/
 theorem extendScalars_map_hom {M N : GradedModuleCat.{v} 𝒜} (g : M ⟶ N) :
     ((extendScalars hf).map g).hom = g.hom.baseChange B :=
   (rfl)
 
-/-- Extension of scalars acts on morphisms by `id ⊗ g`. -/
+/-- Extension of scalars acts on morphisms by $`id \otimes g`. -/
 @[simp]
 theorem extendScalars_map_tmul {M N : GradedModuleCat.{v} 𝒜} (g : M ⟶ N) (b : B) (m : M) :
     ((extendScalars hf).map g).hom (b ⊗ₜ[A] m) = b ⊗ₜ[A] g.hom m :=
   (rfl)
 
-/-- Morphisms out of `B ⊗[A] M` are determined by their values on the tensors `1 ⊗ₜ m`. -/
+/-- Morphisms out of $`B \otimes_{A} M` are determined by their values on the tensors
+$`1 \otimes m`. -/
 @[ext]
 theorem extendScalars_hom_ext {N : GradedModuleCat.{max uB v} ℬ}
     {f g : (extendScalars hf).obj M ⟶ N}
@@ -211,7 +232,7 @@ instance : (extendScalars.{v} hf).Linear k where
 section Shift
 
 variable {M} in
-/-- Shifting `M` by `n` shifts the total degree of `B ⊗[A] M` by `n`. -/
+/-- Shifting {lean}`M` by {lean}`n` shifts the total degree of $`B \otimes_{A} M` by {lean}`n`. -/
 theorem mem_extendScalarsObj_shiftObj_piece_iff (n p : ℤ) (z : B ⊗[A] M) :
     z ∈ (extendScalarsObj hf (M.shiftObj n)).grading.piece p ↔
       z ∈ (extendScalarsObj hf M).grading.piece (p - n) := by
@@ -229,21 +250,23 @@ theorem mem_extendScalarsObj_shiftObj_piece_iff (n p : ℤ) (z : B ⊗[A] M) :
     convert tmul_mem_extendScalarsObj_piece hf (M.shiftObj n) hb hm' using 2
     omega
 
-/-- Extension of scalars commutes with the grading shift `M ↦ M{n}`: both composites send `M`
-to `B ⊗[A] M` with its grading shifted by `n`, so the components are identities. -/
+/-- Extension of scalars commutes with the grading shift $`M \mapsto M\{n\}`: both composites send
+$`M` to $`B \otimes_{A} M` with its grading shifted by {lean}`n`, so the components are identities.
+-/
 noncomputable def extendScalarsShiftIso (n : ℤ) :
     shiftFunctor n ⋙ extendScalars.{v} hf ≅ extendScalars.{v} hf ⋙ shiftFunctor n :=
   NatIso.ofComponents (fun M ↦ isoMk (LinearEquiv.refl B (B ⊗[A] M)) fun p z ↦
     (mem_extendScalarsObj_shiftObj_piece_iff hf (M := M) n p z).trans
       (mem_shiftObj_piece_iff (extendScalarsObj hf M) n p z).symm) fun _ ↦ rfl
 
-/-- The components of `TauCeti.GradedModuleCat.extendScalarsShiftIso` are identities. -/
+/-- The components of {name}`TauCeti.GradedModuleCat.extendScalarsShiftIso` are identities. -/
 @[simp]
 theorem extendScalarsShiftIso_hom_app_hom (n : ℤ) :
     ((extendScalarsShiftIso hf n).hom.app M).hom = LinearMap.id :=
   (rfl)
 
-/-- The inverse components of `TauCeti.GradedModuleCat.extendScalarsShiftIso` are identities. -/
+/-- The inverse components of {name}`TauCeti.GradedModuleCat.extendScalarsShiftIso` are identities.
+-/
 @[simp]
 theorem extendScalarsShiftIso_inv_app_hom (n : ℤ) :
     ((extendScalarsShiftIso hf n).inv.app M).hom = LinearMap.id :=
@@ -262,8 +285,8 @@ variable {k : Type uk} [CommRing k] {A : Type uA} [CommRing A] [Algebra k A]
 
 variable {M : GradedModuleCat.{max v uB} 𝒜} {N : GradedModuleCat.{max v uB} ℬ}
 
-/-- The degree-zero `A`-linear map `m ↦ g (1 ⊗ₜ m)` into the restriction of scalars of `N`,
-for a morphism `g : B ⊗[A] M ⟶ N`. -/
+/-- The degree-zero {lean}`A`-linear map $`m \mapsto g(1 \otimes m)` into the restriction of scalars
+of {lean}`N`, for a morphism $`g : B \otimes_{A} M \longrightarrow N`. -/
 private noncomputable def extendScalarsHomEquivToFun (g : (extendScalars hf).obj M ⟶ N) :
     M ⟶ restrictScalarsObj (IsScalarTower.toAlgHom k A B) hf N :=
   ofHom (N := restrictScalarsObj (IsScalarTower.toAlgHom k A B) hf N)
@@ -280,8 +303,9 @@ private noncomputable def extendScalarsHomEquivToFun (g : (extendScalars hf).obj
       rw [add_zero, ← zero_add p]
       exact map_mem g (tmul_mem_extendScalarsObj_piece hf M SetLike.GradedOne.one_mem hm)
 
-/-- The degree-zero `B`-linear map `b ⊗ₜ m ↦ b • h m` out of `B ⊗[A] M`, for a morphism
-`h : M ⟶ N` into the restriction of scalars of `N`. -/
+/-- The degree-zero {lean}`B`-linear map $`b \otimes m \mapsto b \cdot h(m)` out of
+$`B \otimes_{A} M`, for a morphism $`h : M \longrightarrow N` into the restriction of scalars of
+{lean}`N`. -/
 private noncomputable def extendScalarsHomEquivInvFun
     (h : M ⟶ restrictScalarsObj (IsScalarTower.toAlgHom k A B) hf N) :
     (extendScalars hf).obj M ⟶ N :=
@@ -305,8 +329,8 @@ private noncomputable def extendScalarsHomEquivInvFun
         exact N.gradedSMul.smul_mem hb (by simpa using h.isHomogeneous.map_mem hm)
 
 variable (M N) in
-/-- Morphisms `B ⊗[A] M ⟶ N` of graded `ℬ`-modules correspond to morphisms of graded
-`𝒜`-modules from `M` to the restriction of scalars of `N`. -/
+/-- Morphisms $`B \otimes_{A} M \longrightarrow N` of graded {lean}`ℬ`-modules correspond to
+morphisms of graded {lean}`𝒜`-modules from {lean}`M` to the restriction of scalars of {lean}`N`. -/
 private noncomputable def extendScalarsHomEquiv :
     ((extendScalars hf).obj M ⟶ N) ≃
       (M ⟶ (restrictScalars (IsScalarTower.toAlgHom k A B) hf).obj N) where
@@ -316,9 +340,9 @@ private noncomputable def extendScalarsHomEquiv :
   left_inv g := extendScalars_hom_ext hf _ fun m ↦ one_smul B (g.hom ((1 : B) ⊗ₜ[A] m))
   right_inv h := hom_ext <| LinearMap.ext fun m ↦ one_smul B (α := N) (h.hom m)
 
-/-- **Extension of scalars is left adjoint to restriction of scalars**: a degree-zero
-`B`-linear map `B ⊗[A] M → N` corresponds to the degree-zero `A`-linear map `m ↦ g (1 ⊗ₜ m)`
-into `N`. -/
+/-- *Extension of scalars is left adjoint to restriction of scalars*: a degree-zero {lean}`B`-linear
+map $`B \otimes_{A} M \to N` corresponds to the degree-zero {lean}`A`-linear map
+$`m \mapsto g(1 \otimes m)` into $`N`. -/
 noncomputable def extendRestrictScalarsAdj :
     extendScalars.{max v uB} hf ⊣
       restrictScalars.{max v uB} (IsScalarTower.toAlgHom k A B) hf :=
@@ -328,13 +352,13 @@ noncomputable def extendRestrictScalarsAdj :
       homEquiv_naturality_left_symm _ _ := extendScalars_hom_ext hf _ fun _ ↦ rfl
       homEquiv_naturality_right _ _ := rfl }
 
-/-- The adjunction sends `g : B ⊗[A] M ⟶ N` to `m ↦ g (1 ⊗ₜ m)`. -/
+/-- The adjunction sends $`g : B \otimes_{A} M \longrightarrow N` to $`m \mapsto g(1 \otimes m)`. -/
 @[simp]
 theorem extendRestrictScalarsAdj_homEquiv_apply_hom (g : (extendScalars hf).obj M ⟶ N) (m : M) :
     ((extendRestrictScalarsAdj hf).homEquiv M N g).hom m = g.hom ((1 : B) ⊗ₜ[A] m) :=
   (rfl)
 
-/-- The inverse of the adjunction sends `h` to `b ⊗ₜ m ↦ b • h m`. -/
+/-- The inverse of the adjunction sends {lean}`h` to $`b \otimes m \mapsto b \cdot h(m)`. -/
 @[simp]
 theorem extendRestrictScalarsAdj_homEquiv_symm_apply_hom_tmul
     (h : M ⟶ restrictScalarsObj (IsScalarTower.toAlgHom k A B) hf N)
@@ -342,8 +366,8 @@ theorem extendRestrictScalarsAdj_homEquiv_symm_apply_hom_tmul
     (((extendRestrictScalarsAdj hf).homEquiv M N).symm h).hom (b ⊗ₜ[A] m) = b • h.hom m :=
   (rfl)
 
-/-- The unit of the adjunction is `m ↦ 1 ⊗ₜ m`. The source and target are written explicitly, so
-that the left-hand side is in simp normal form. -/
+/-- The unit of the adjunction is $`m \mapsto 1 \otimes m`. The source and target are written
+explicitly, so that the left-hand side is in simp normal form. -/
 @[simp]
 theorem extendRestrictScalarsAdj_unit_app_hom (M : GradedModuleCat.{max v uB} 𝒜) (m : M) :
     Hom.hom (M := M) (N := (restrictScalars (IsScalarTower.toAlgHom k A B) hf).obj
@@ -351,8 +375,8 @@ theorem extendRestrictScalarsAdj_unit_app_hom (M : GradedModuleCat.{max v uB} �
         (1 : B) ⊗ₜ[A] m :=
   (rfl)
 
-/-- The counit of the adjunction is `b ⊗ₜ n ↦ b • n`. The source and target are written
-explicitly, so that the left-hand side is in simp normal form. -/
+/-- The counit of the adjunction is $`b \otimes n \mapsto b \cdot n`. The source and target are
+written explicitly, so that the left-hand side is in simp normal form. -/
 @[simp]
 theorem extendRestrictScalarsAdj_counit_app_hom_tmul (N : GradedModuleCat.{max v uB} ℬ) (b : B)
     (n : restrictScalarsObj (IsScalarTower.toAlgHom k A B) hf N) :
@@ -370,8 +394,9 @@ variable {k : Type uk} [CommRing k] {A B : Type uA} [CommRing A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} {ℬ : ℤ → Submodule k B} [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
   (hf : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, a ∈ 𝒜 i → algebraMap A B a ∈ ℬ i)
 
-/-- The comparison `B ⊗[A] (M ⊗ N) ≅ (B ⊗[A] M) ⊗ (B ⊗[A] N)`, sending `b ⊗ₜ (m ⊗ₜ n)` to
-`(b ⊗ₜ m) ⊗ₜ (1 ⊗ₜ n)`. It preserves total degree. -/
+/-- The comparison $`B \otimes_{A} (M \otimes N) \cong (B \otimes_{A} M) \otimes (B \otimes_{A} N)`,
+sending $`b \otimes (m \otimes n)` to $`(b \otimes m) \otimes (1 \otimes n)`. It preserves total
+degree. -/
 noncomputable def extendScalarsTensorIso (M N : GradedModuleCat.{uA} 𝒜) :
     (extendScalars hf).obj (M ⊗ N) ≅ (extendScalars hf).obj M ⊗ (extendScalars hf).obj N :=
   isoMk (AlgebraTensorModule.distribBaseChange A B M N) fun d z ↦
@@ -393,14 +418,16 @@ noncomputable def extendScalarsTensorIso (M N : GradedModuleCat.{uA} 𝒜) :
           (tmul_mem_extendScalarsObj_piece hf N SetLike.GradedOne.one_mem hn) using 2
         omega) d z).symm
 
-/-- The comparison `B ⊗[A] (M ⊗ N) ≅ (B ⊗[A] M) ⊗ (B ⊗[A] N)` on pure tensors. -/
+/-- The comparison $`B \otimes_{A} (M \otimes N) \cong (B \otimes_{A} M) \otimes (B \otimes_{A} N)`
+on pure tensors. -/
 @[simp]
 theorem extendScalarsTensorIso_hom_tmul (M N : GradedModuleCat.{uA} 𝒜) (b : B) (m : M) (n : N) :
     (extendScalarsTensorIso hf M N).hom.hom (b ⊗ₜ[A] (m ⊗ₜ[A] n)) =
       (b ⊗ₜ[A] m) ⊗ₜ[B] ((1 : B) ⊗ₜ[A] n) :=
   (rfl)
 
-/-- The inverse comparison `(B ⊗[A] M) ⊗ (B ⊗[A] N) ≅ B ⊗[A] (M ⊗ N)` on pure tensors. -/
+/-- The inverse comparison
+$`(B \otimes_{A} M) \otimes (B \otimes_{A} N) \cong B \otimes_{A} (M \otimes N)` on pure tensors. -/
 @[simp]
 theorem extendScalarsTensorIso_inv_tmul (M N : GradedModuleCat.{uA} 𝒜) (b b' : B) (m : M)
     (n : N) :
@@ -408,8 +435,8 @@ theorem extendScalarsTensorIso_inv_tmul (M N : GradedModuleCat.{uA} 𝒜) (b b' 
       (b * b') ⊗ₜ[A] (m ⊗ₜ[A] n) :=
   AlgebraTensorModule.distribBaseChange_symm_tmul ..
 
-/-- The unit comparison `B ⊗[A] A ≅ B`, sending `b ⊗ₜ a` to `a • b`. It preserves total
-degree. -/
+/-- The unit comparison $`B \otimes_{A} A \cong B`, sending $`b \otimes a` to $`a \cdot b`. It
+preserves total degree. -/
 noncomputable def extendScalarsUnitIso :
     (extendScalars hf).obj (𝟙_ (GradedModuleCat.{uA} 𝒜)) ≅ 𝟙_ (GradedModuleCat.{uA} ℬ) :=
   haveI := InternalGrading.gradedSMul_ofDecomposition_of_algebraMap_mem hf
@@ -424,20 +451,20 @@ noncomputable def extendScalarsUnitIso :
         exact ((InternalGrading.ofDecomposition ℬ).isHomogeneous_rid_tensorProductOver 𝒜).map_mem
           hz) d z).symm
 
-/-- The unit comparison `B ⊗[A] A ≅ B` sends `b ⊗ₜ a` to `a • b`. -/
+/-- The unit comparison $`B \otimes_{A} A \cong B` sends $`b \otimes a` to $`a \cdot b`. -/
 @[simp]
 theorem extendScalarsUnitIso_hom_tmul (b : B) (a : A) :
     (extendScalarsUnitIso hf).hom.hom (b ⊗ₜ[A] a) = a • b :=
   (rfl)
 
-/-- The inverse unit comparison `B ≅ B ⊗[A] A` sends `b` to `b ⊗ₜ 1`. -/
+/-- The inverse unit comparison $`B \cong B \otimes_{A} A` sends {lean}`b` to $`b \otimes 1`. -/
 @[simp]
 theorem extendScalarsUnitIso_inv_apply (b : B) :
     (extendScalarsUnitIso hf).inv.hom b = b ⊗ₜ[A] (1 : A) :=
   (rfl)
 
-/-- Morphisms out of `B ⊗[A] (M ⊗ N)` are determined by their values on the tensors
-`1 ⊗ₜ (m ⊗ₜ n)`. -/
+/-- Morphisms out of $`B \otimes_{A} (M \otimes N)` are determined by their values on the tensors
+$`1 \otimes (m \otimes n)`. -/
 theorem extendScalars_tensorObj_hom_ext {M N : GradedModuleCat.{uA} 𝒜}
     {P : GradedModuleCat.{uA} ℬ} {f g : (extendScalars hf).obj (M ⊗ N) ⟶ P}
     (h : ∀ (m : M) (n : N), f.hom ((1 : B) ⊗ₜ[A] (m ⊗ₜ[A] n)) =
@@ -447,8 +474,8 @@ theorem extendScalars_tensorObj_hom_ext {M N : GradedModuleCat.{uA} 𝒜}
     | tmul m n => exact h m n
     | add x y hx hy => rw [tmul_add, map_add, map_add, hx, hy]
 
-/-- Morphisms out of `B ⊗[A] ((M ⊗ N) ⊗ P)` are determined by their values on the tensors
-`1 ⊗ₜ ((m ⊗ₜ n) ⊗ₜ p)`. -/
+/-- Morphisms out of $`B \otimes_{A} ((M \otimes N) \otimes P)` are determined by their values on
+the tensors $`1 \otimes ((m \otimes n) \otimes p)`. -/
 theorem extendScalars_tensorObj_tensorObj_hom_ext {M N P : GradedModuleCat.{uA} 𝒜}
     {Q : GradedModuleCat.{uA} ℬ} {f g : (extendScalars hf).obj ((M ⊗ N) ⊗ P) ⟶ Q}
     (h : ∀ (m : M) (n : N) (p : P), f.hom ((1 : B) ⊗ₜ[A] ((m ⊗ₜ[A] n) ⊗ₜ[A] p)) =
@@ -458,7 +485,8 @@ theorem extendScalars_tensorObj_tensorObj_hom_ext {M N P : GradedModuleCat.{uA} 
     | tmul m n => exact h m n p
     | add x y hx hy => rw [add_tmul, tmul_add, map_add, map_add, hx, hy]
 
-/-- The comparison `B ⊗[A] (M ⊗ N) ≅ (B ⊗[A] M) ⊗ (B ⊗[A] N)` is natural in `M`. -/
+/-- The comparison $`B \otimes_{A} (M \otimes N) \cong (B \otimes_{A} M) \otimes (B \otimes_{A} N)`
+is natural in {lean}`M`. -/
 @[reassoc]
 theorem extendScalarsTensorIso_hom_naturality_left {M M' : GradedModuleCat.{uA} 𝒜}
     (f : M ⟶ M') (N : GradedModuleCat.{uA} 𝒜) :
@@ -466,7 +494,8 @@ theorem extendScalarsTensorIso_hom_naturality_left {M M' : GradedModuleCat.{uA} 
       (extendScalars hf).map (f ▷ N) ≫ (extendScalarsTensorIso hf M' N).hom :=
   extendScalars_tensorObj_hom_ext hf fun _ _ ↦ rfl
 
-/-- The comparison `B ⊗[A] (M ⊗ N) ≅ (B ⊗[A] M) ⊗ (B ⊗[A] N)` is natural in `N`. -/
+/-- The comparison $`B \otimes_{A} (M \otimes N) \cong (B \otimes_{A} M) \otimes (B \otimes_{A} N)`
+is natural in {lean}`N`. -/
 @[reassoc]
 theorem extendScalarsTensorIso_hom_naturality_right (M : GradedModuleCat.{uA} 𝒜)
     {N N' : GradedModuleCat.{uA} 𝒜} (f : N ⟶ N') :
@@ -474,8 +503,8 @@ theorem extendScalarsTensorIso_hom_naturality_right (M : GradedModuleCat.{uA} �
       (extendScalars hf).map (M ◁ f) ≫ (extendScalarsTensorIso hf M N').hom :=
   extendScalars_tensorObj_hom_ext hf fun _ _ ↦ rfl
 
-/-- The comparison `B ⊗[A] (M ⊗ N) ≅ (B ⊗[A] M) ⊗ (B ⊗[A] N)` is compatible with the
-associators. -/
+/-- The comparison $`B \otimes_{A} (M \otimes N) \cong (B \otimes_{A} M) \otimes (B \otimes_{A} N)`
+is compatible with the associators. -/
 @[reassoc]
 theorem extendScalarsTensorIso_hom_associativity (M N P : GradedModuleCat.{uA} 𝒜) :
     (extendScalarsTensorIso hf (M ⊗ N) P).hom ≫
@@ -486,8 +515,8 @@ theorem extendScalarsTensorIso_hom_associativity (M N P : GradedModuleCat.{uA} �
         (extendScalars hf).obj M ◁ (extendScalarsTensorIso hf N P).hom :=
   extendScalars_tensorObj_tensorObj_hom_ext hf fun _ _ _ ↦ rfl
 
-/-- The comparisons `B ⊗[A] (A ⊗ M) ≅ (B ⊗[A] A) ⊗ (B ⊗[A] M)` and `B ⊗[A] A ≅ B` are compatible
-with the left unitors. -/
+/-- The comparisons $`B \otimes_{A} (A \otimes M) \cong (B \otimes_{A} A) \otimes (B \otimes_{A} M)`
+and $`B \otimes_{A} A \cong B` are compatible with the left unitors. -/
 theorem extendScalarsTensorIso_hom_left_unitality (M : GradedModuleCat.{uA} 𝒜) :
     (λ_ ((extendScalars hf).obj M)).inv =
       (extendScalars hf).map (λ_ M).inv ≫
@@ -497,8 +526,8 @@ theorem extendScalarsTensorIso_hom_left_unitality (M : GradedModuleCat.{uA} 𝒜
   extendScalars_hom_ext hf _ fun m ↦
     (congrArg (· ⊗ₜ[B] ((1 : B) ⊗ₜ[A] m)) (one_smul A (1 : B))).symm
 
-/-- The comparisons `B ⊗[A] (M ⊗ A) ≅ (B ⊗[A] M) ⊗ (B ⊗[A] A)` and `B ⊗[A] A ≅ B` are compatible
-with the right unitors. -/
+/-- The comparisons $`B \otimes_{A} (M \otimes A) \cong (B \otimes_{A} M) \otimes (B \otimes_{A} A)`
+and $`B \otimes_{A} A \cong B` are compatible with the right unitors. -/
 theorem extendScalarsTensorIso_hom_right_unitality (M : GradedModuleCat.{uA} 𝒜) :
     (ρ_ ((extendScalars hf).obj M)).inv =
       (extendScalars hf).map (ρ_ M).inv ≫
@@ -508,7 +537,8 @@ theorem extendScalarsTensorIso_hom_right_unitality (M : GradedModuleCat.{uA} �
     (congrArg (((1 : B) ⊗ₜ[A] m) ⊗ₜ[B] ·) (one_smul A (1 : B))).symm
 
 /-- Extension of scalars is a strong monoidal functor, with tensor comparison
-`(B ⊗[A] M) ⊗ (B ⊗[A] N) ≅ B ⊗[A] (M ⊗ N)` and unit comparison `B ≅ B ⊗[A] A`. -/
+$`(B \otimes_{A} M) \otimes (B \otimes_{A} N) \cong B \otimes_{A} (M \otimes N)` and unit comparison
+$`B \cong B \otimes_{A} A`. -/
 noncomputable instance : (extendScalars.{uA} hf).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     (.mk' (εIso := (extendScalarsUnitIso hf).symm)
@@ -521,32 +551,32 @@ noncomputable instance : (extendScalars.{uA} hf).Monoidal :=
 
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
-/-- The tensor comparison of extension of scalars is the inverse of `extendScalarsTensorIso`,
-`(b ⊗ₜ m) ⊗ₜ (b' ⊗ₜ n) ↦ bb' ⊗ₜ (m ⊗ₜ n)`. -/
+/-- The tensor comparison of extension of scalars is the inverse of {name}`extendScalarsTensorIso`,
+$`(b \otimes m) \otimes (b' \otimes n) \mapsto bb' \otimes (m \otimes n)`. -/
 @[simp]
 theorem extendScalars_μ (M N : GradedModuleCat.{uA} 𝒜) :
     μ (extendScalars hf) M N = (extendScalarsTensorIso hf M N).inv :=
   (rfl)
 
-/-- The inverse tensor comparison of extension of scalars is `extendScalarsTensorIso`,
-`b ⊗ₜ (m ⊗ₜ n) ↦ (b ⊗ₜ m) ⊗ₜ (1 ⊗ₜ n)`. -/
+/-- The inverse tensor comparison of extension of scalars is {name}`extendScalarsTensorIso`,
+$`b \otimes (m \otimes n) \mapsto (b \otimes m) \otimes (1 \otimes n)`. -/
 @[simp]
 theorem extendScalars_δ (M N : GradedModuleCat.{uA} 𝒜) :
     δ (extendScalars hf) M N = (extendScalarsTensorIso hf M N).hom :=
   (rfl)
 
-/-- The unit comparison of extension of scalars is `b ↦ b ⊗ₜ 1`. -/
+/-- The unit comparison of extension of scalars is $`b \mapsto b \otimes 1`. -/
 @[simp]
 theorem extendScalars_ε : ε (extendScalars hf) = (extendScalarsUnitIso hf).inv :=
   (rfl)
 
-/-- The inverse unit comparison of extension of scalars is `b ⊗ₜ a ↦ a • b`. -/
+/-- The inverse unit comparison of extension of scalars is $`b \otimes a \mapsto a \cdot b`. -/
 @[simp]
 theorem extendScalars_η : η (extendScalars hf) = (extendScalarsUnitIso hf).hom :=
   (rfl)
 
-/-- The comparison `B ⊗[A] (M ⊗ N) ≅ (B ⊗[A] M) ⊗ (B ⊗[A] N)` intertwines the symmetries: no sign
-appears on either side. -/
+/-- The comparison $`B \otimes_{A} (M \otimes N) \cong (B \otimes_{A} M) \otimes (B \otimes_{A} N)`
+intertwines the symmetries: no sign appears on either side. -/
 @[reassoc]
 theorem extendScalarsTensorIso_hom_braiding (M N : GradedModuleCat.{uA} 𝒜) :
     (extendScalars hf).map (β_ M N).hom ≫ (extendScalarsTensorIso hf N M).hom =
@@ -555,7 +585,7 @@ theorem extendScalarsTensorIso_hom_braiding (M N : GradedModuleCat.{uA} 𝒜) :
   extendScalars_tensorObj_hom_ext hf fun _ _ ↦ rfl
 
 /-- Extension of scalars is a braided, hence symmetric, monoidal functor: it intertwines the
-unsigned symmetries of graded `𝒜`-modules and graded `ℬ`-modules. -/
+unsigned symmetries of graded {lean}`𝒜`-modules and graded {lean}`ℬ`-modules. -/
 noncomputable instance : (extendScalars.{uA} hf).Braided where
   braided M N := by
     rw [extendScalars_μ, extendScalars_μ, Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]

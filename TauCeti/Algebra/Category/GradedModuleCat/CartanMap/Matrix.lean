@@ -7,14 +7,17 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Cartan matrix
 
-The graded Cartan map is a linear map over the Laurent polynomial ring
-`ℤ[q,q⁻¹]`.  After choosing bases of the projective and module Grothendieck groups, its matrix is
-the graded Cartan matrix.  Rows are coordinates in the module basis and columns are coordinates
-in the projective basis, matching the convention for the ordinary Cartan matrix.
+The graded Cartan map is a linear map over the Laurent polynomial ring $`\mathbb{Z}[q,q^{-1}]`.
+After choosing bases of the projective and module Grothendieck groups, its matrix is the graded
+Cartan matrix. Rows are coordinates in the module basis and columns are coordinates in the
+projective basis, matching the convention for the ordinary Cartan matrix.
 
 This file gives the basis-generic matrix interface.  An entry is a coordinate of the image of
 a projective basis vector, a column reconstructs that image, and changing the two bases acts by
@@ -25,22 +28,24 @@ multiplicities.
 
 ## Main definitions
 
-* `TauCeti.gradedCartanMatrix`: the matrix of `TauCeti.gradedCartanMap` in independently chosen
-  projective and module bases.
+* {forward}`TauCeti.gradedCartanMatrix`: the matrix of {name}`TauCeti.gradedCartanMap` in
+  independently chosen projective and module bases.
 
 ## Main results
 
-* `TauCeti.gradedCartanMatrix_apply`: entries are coordinates of images of projective basis
+* {forward}`TauCeti.gradedCartanMatrix_apply`: entries are coordinates of images of projective basis
   vectors.
-* `TauCeti.gradedCartanMatrix_apply_of`: when a projective basis vector is an object class, its
-  column consists of the coordinates of the same object in the module Grothendieck group.
-* `TauCeti.gradedCartanMatrix_mulVec_repr`: the matrix computes the coordinates of the graded
-  Cartan map on every class.
-* `TauCeti.gradedCartanMap_basis_apply_eq_sum`: a column reconstructs the corresponding image.
-* `TauCeti.gradedCartanMatrix_basis_change`: the change-of-basis law for the graded Cartan matrix.
+* {forward}`TauCeti.gradedCartanMatrix_apply_of`: when a projective basis vector is an object class,
+  its column consists of the coordinates of the same object in the module Grothendieck group.
+* {forward}`TauCeti.gradedCartanMatrix_mulVec_repr`: the matrix computes the coordinates of the
+  graded Cartan map on every class.
+* {forward}`TauCeti.gradedCartanMap_basis_apply_eq_sum`: a column reconstructs the corresponding
+  image.
+* {forward}`TauCeti.gradedCartanMatrix_basis_change`: the change-of-basis law for the graded Cartan
+  matrix.
 
 The matrix convention follows Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow
-lattices", *Journal of Combinatorial Theory, Series A* **185** (2022), Section 2.2.
+lattices", _Journal of Combinatorial Theory, Series A_ *185* (2022), Section 2.2.
 -/
 
 public section
@@ -62,8 +67,9 @@ section Finite
 
 variable [Finite J]
 
-/-- **The graded Cartan matrix** in a projective basis `bP` and a module basis `bM`: the matrix
-of the Laurent-linear graded Cartan map.  Rows are indexed by `bM` and columns by `bP`. -/
+/-- *The graded Cartan matrix* in a projective basis {lean}`bP` and a module basis {lean}`bM`: the
+matrix of the Laurent-linear graded Cartan map. Rows are indexed by {lean}`bM` and columns by
+{lean}`bP`. -/
 noncomputable def gradedCartanMatrix
     (bP : Module.Basis I (LaurentPolynomial ℤ)
       (LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)))
@@ -141,7 +147,7 @@ theorem gradedCartanMap_basis_apply_eq_sum [Fintype J]
   intro i _
   rw [gradedCartanMatrix_apply]
 
-/-- **Change of basis for the graded Cartan matrix.**  The target transition matrix acts on the
+/-- *Change of basis for the graded Cartan matrix.*  The target transition matrix acts on the
 left and the source transition matrix acts on the right. -/
 theorem gradedCartanMatrix_basis_change
     {I' : Type*} {J' : Type*} [Fintype I'] [Fintype J] [Finite J']

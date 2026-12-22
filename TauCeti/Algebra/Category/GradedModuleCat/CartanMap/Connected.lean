@@ -10,38 +10,46 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.Head
 import TauCeti.Algebra.Category.GradedModuleCat.Connected
 import TauCeti.Algebra.Category.GradedModuleCat.Free
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The basis `[A]` of `K₀^gr(proj A)` over a connected graded algebra
+# The basis $`[A]` of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` over a connected graded algebra
 
-Let `k` be a field and `A` a `k`-algebra with a nonnegative grading `𝒜 : ℤ → Submodule k A`
-which is **connected**: its degree-zero piece is the line `k · 1`. The algebra need not be
-finite-dimensional; the polynomial ring `k[x]` with `x` in degree one is the motivating example.
+Let $`k` be a field and $`A` a $`k`-algebra with a nonnegative grading
+$`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)` which is *connected*: its degree-zero
+piece is the line $`k \cdot 1`. The algebra need not be finite-dimensional; the polynomial ring
+$`k[x]` with $`x` in degree one is the motivating example.
 
-Every finitely generated graded `A`-module whose underlying module is projective is graded free,
-`P ≅ ⨁ⱼ A{dⱼ}` for finitely many degrees `dⱼ` (`TauCeti.GradedModuleCat.exists_nonempty_iso_free`).
-Consequently the class `[A]` of the regular module is a basis of the Laurent Grothendieck group
-`K₀^gr(proj A)` over `ℤ[q,q⁻¹]` (`TauCeti.connectedProjectiveBasis`): it spans because
-`[⨁ⱼ A{dⱼ}] = (∑ⱼ q^{dⱼ}) [A]`, and it is free because the graded Hom-dimension functional of
-the residue field `A / A₊`, `TauCeti.gradedHomShiftCoordinate`, takes the value `1` on it. This is
-the projective basis in which the Betti Poincaré series of graded modules over `A` are read off,
-for algebras that are not finite-dimensional and to which
-`TauCeti.gradedIdempotentProjectiveBasis` does not apply.
+Every finitely generated graded $`A`-module whose underlying module is projective is graded free,
+$`P \cong \bigoplus_j A\{d_j\}` for finitely many degrees $`d_j`
+({name}`TauCeti.GradedModuleCat.exists_nonempty_iso_free`). Consequently the class $`[A]` of the
+regular module is a basis of the Laurent Grothendieck group
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A)` over $`\mathbb{Z}[q,q^{-1}]`
+({forward}`TauCeti.connectedProjectiveBasis`): it spans because
+$`[\bigoplus_j A\{d_j\}] = (\sum_j q^{d_j})\,[A]`, and it is free because the graded Hom-dimension
+functional of the residue field $`A / A_+`, {name}`TauCeti.gradedHomShiftCoordinate`, takes the
+value $`1` on it. This is the projective basis in which the Betti Poincaré series of graded modules
+over $`A` are read off, for algebras that are not finite-dimensional and to which
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Projective.Basic")}`TauCeti.gradedIdempotentProjectiveBasis`
+does not apply.
 
 ## Main results
 
-* `TauCeti.span_singleton_laurentK0_projective_gradedIdempotentProjective_one_eq_top`: the
-  singleton `{[A]}` spans `K₀^gr(proj A)` over `ℤ[q,q⁻¹]`.
-* `TauCeti.finrank_gradedPositiveMulQuotient_one`: the residue field `A / A₊` is
+* {forward}`TauCeti.span_singleton_laurentK0_projective_gradedIdempotentProjective_one_eq_top`: the
+  singleton $`\{[A]\}` spans $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` over
+  $`\mathbb{Z}[q,q^{-1}]`.
+* {forward}`TauCeti.finrank_gradedPositiveMulQuotient_one`: the residue field $`A / A_+` is
   one-dimensional.
-* `TauCeti.connectedProjectiveBasis` and `TauCeti.connectedProjectiveBasis_apply`: the basis `[A]`
-  of `K₀^gr(proj A)` over `ℤ[q,q⁻¹]`.
-* `TauCeti.connectedProjectiveBasis_repr`: the coordinate in this basis is the graded
-  Hom-dimension functional of the residue field `A / A₊`.
+* {forward}`TauCeti.connectedProjectiveBasis` and {forward}`TauCeti.connectedProjectiveBasis_apply`:
+  the basis $`[A]` of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` over $`\mathbb{Z}[q,q^{-1}]`.
+* {forward}`TauCeti.connectedProjectiveBasis_repr`: the coordinate in this basis is the graded
+  Hom-dimension functional of the residue field $`A / A_+`.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded
   Nakayama arguments and graded free modules.
 -/
 
@@ -62,8 +70,9 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
 
 include hneg h₀
 
-/-- **The class `[A]` spans `K₀^gr(proj A)`** over `ℤ[q,q⁻¹]`, for a connected graded algebra:
-every finite graded projective is graded free, and `[⨁ⱼ A{dⱼ}] = (∑ⱼ q^{dⱼ}) [A]`. -/
+/-- *The class $`[A]` spans $`K_0^{\mathrm{gr}}(\operatorname{proj} A)`* over
+$`\mathbb{Z}[q,q^{-1}]`, for a connected graded algebra: every finite graded projective is graded
+free, and $`[\bigoplus_j A\{d_j\}] = (\sum_j q^{d_j})\,[A]`. -/
 theorem span_singleton_laurentK0_projective_gradedIdempotentProjective_one_eq_top :
     Submodule.span (LaurentPolynomial ℤ)
         {LaurentK0.of.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)
@@ -97,21 +106,21 @@ theorem span_singleton_laurentK0_projective_gradedIdempotentProjective_one_eq_to
   | add x y hx hy => simpa using G.add_mem hx hy
   | neg x hx => simpa using G.neg_mem hx
 
-/-- The residue field `A / A₊` of a nontrivial connected graded algebra is one-dimensional. -/
+/-- The residue field $`A / A_+` of a nontrivial connected graded algebra is one-dimensional. -/
 theorem finrank_gradedPositiveMulQuotient_one [Nontrivial A] :
     Module.finrank k (gradedPositiveMulQuotient 𝒜 (SetLike.one_mem_graded 𝒜)) = 1 :=
   finrank_gradedIdempotentHead (I := Unit) (e := fun _ => (1 : A)) hneg
     (CompleteOrthogonalIdempotents.unique_iff.2 rfl).toOrthogonalIdempotents
     (fun _ => SetLike.one_mem_graded 𝒜) (by rwa [Set.range_const]) () one_ne_zero
 
-/-- The residue field `A / A₊` of a nontrivial connected graded algebra is finite-dimensional, so
-its graded Hom-dimension functional `TauCeti.gradedHomShiftCoordinate` is defined. -/
+/-- The residue field $`A / A_+` of a nontrivial connected graded algebra is finite-dimensional, so
+its graded Hom-dimension functional {name}`TauCeti.gradedHomShiftCoordinate` is defined. -/
 theorem finite_gradedPositiveMulQuotient_one [Nontrivial A] :
     Module.Finite k (gradedPositiveMulQuotient 𝒜 (SetLike.one_mem_graded 𝒜)) :=
   Module.finite_of_finrank_eq_succ (finrank_gradedPositiveMulQuotient_one hneg h₀)
 
-/-- The graded Hom-dimension functional of the residue field `A / A₊` takes the value `1` on the
-class `[A]`. -/
+/-- The graded Hom-dimension functional of the residue field $`A / A_+` takes the value $`1` on the
+class $`[A]`. -/
 private theorem gradedHomShiftCoordinate_of_gradedIdempotentProjective_one [Nontrivial A] :
     haveI := finite_gradedPositiveMulQuotient_one hneg h₀
     gradedHomShiftCoordinate (gradedPositiveMulQuotient 𝒜 (SetLike.one_mem_graded 𝒜))
@@ -128,8 +137,8 @@ private theorem gradedHomShiftCoordinate_of_gradedIdempotentProjective_one [Nont
   · rw [gradedPositiveMulQuotient_piece_eq_bot hneg IsIdempotentElem.one _ hp, finrank_bot,
       Nat.cast_zero]
 
-/-- The class `[A]` is linearly independent over `ℤ[q,q⁻¹]`: the graded Hom-dimension functional
-of the residue field `A / A₊` takes the value `1` on it. -/
+/-- The class $`[A]` is linearly independent over $`\mathbb{Z}[q,q^{-1}]`: the graded Hom-dimension
+functional of the residue field $`A / A_+` takes the value $`1` on it. -/
 private theorem linearIndependent_gradedIdempotentProjective_one [Nontrivial A] :
     LinearIndependent (LaurentPolynomial ℤ) fun _ : Unit =>
       LaurentK0.of.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)
@@ -142,10 +151,10 @@ private theorem linearIndependent_gradedIdempotentProjective_one [Nontrivial A] 
   rw [Function.comp_apply, Module.Basis.singleton_apply]
   exact gradedHomShiftCoordinate_of_gradedIdempotentProjective_one hneg h₀
 
-/-- **The basis `[A]` of `K₀^gr(proj A)`** over `ℤ[q,q⁻¹]`, for a nontrivial nonnegatively graded
-algebra over a field whose degree-zero piece is `k · 1`. The algebra need not be
-finite-dimensional. Its unique vector is the class of the regular module, as the graded ideal
-`A · 1` (`TauCeti.connectedProjectiveBasis_apply`). -/
+/-- *The basis $`[A]` of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)`* over $`\mathbb{Z}[q,q^{-1}]`,
+for a nontrivial nonnegatively graded algebra over a field whose degree-zero piece is $`k \cdot 1`.
+The algebra need not be finite-dimensional. Its unique vector is the class of the regular module, as
+the graded ideal $`A \cdot 1` ({forward}`TauCeti.connectedProjectiveBasis_apply`). -/
 def connectedProjectiveBasis [Nontrivial A] :
     Module.Basis Unit (LaurentPolynomial ℤ)
       (LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) :=
@@ -153,8 +162,8 @@ def connectedProjectiveBasis [Nontrivial A] :
     (by rw [Set.range_const,
       span_singleton_laurentK0_projective_gradedIdempotentProjective_one_eq_top hneg h₀])
 
-/-- The vector of `TauCeti.connectedProjectiveBasis` is the class `[A]` of the regular module, as
-the graded ideal generated by `1`. -/
+/-- The vector of {name}`TauCeti.connectedProjectiveBasis` is the class $`[A]` of the regular
+module, as the graded ideal generated by $`1`. -/
 @[simp]
 theorem connectedProjectiveBasis_apply [Nontrivial A] (i : Unit) :
     connectedProjectiveBasis hneg h₀ i =
@@ -162,9 +171,9 @@ theorem connectedProjectiveBasis_apply [Nontrivial A] (i : Unit) :
         (gradedIdempotentProjective IsIdempotentElem.one (SetLike.one_mem_graded 𝒜)) :=
   Module.Basis.mk_apply _ _ i
 
-/-- The coordinate of `TauCeti.connectedProjectiveBasis` is the graded Hom-dimension functional
-`TauCeti.gradedHomShiftCoordinate` of the residue field `A / A₊`: the Betti coefficients of a
-class are its graded multiplicities of maps to the shifts of `A / A₊`. -/
+/-- The coordinate of {name}`TauCeti.connectedProjectiveBasis` is the graded Hom-dimension
+functional {name}`TauCeti.gradedHomShiftCoordinate` of the residue field $`A / A_+`: the Betti
+coefficients of a class are its graded multiplicities of maps to the shifts of $`A / A_+`. -/
 theorem connectedProjectiveBasis_repr [Nontrivial A]
     (x : LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) (i : Unit) :
     haveI := finite_gradedPositiveMulQuotient_one hneg h₀

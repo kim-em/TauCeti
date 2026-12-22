@@ -10,25 +10,27 @@ public import TauCeti.Algebra.Polynomial.Laurent.Polynomial
 public import TauCeti.Algebra.Polynomial.Laurent.Symmetric
 public import Mathlib.RingTheory.PowerSeries.Inverse
 
+set_option doc.verso true
+
 /-!
 # The graded Cartan matrix over polynomials and power series
 
 For a nonnegatively graded finite-dimensional algebra with semisimple degree-zero part,
 the Cartan matrix in the primitive-idempotent bases has no negative powers and has
 constant matrix the identity. It therefore has polynomial entries and is invertible over
-`ℤ⟦X⟧`, without any finite-projective-dimension or Ext-vanishing hypothesis.
+$`\mathbb{Z}[[X]]`, without any finite-projective-dimension or Ext-vanishing hypothesis.
 
 This is the coefficient ring in which Cartan--Poincaré identities for infinite linear
 resolutions can be interpreted. Formal invertibility must not be confused with invertibility
-over Laurent polynomials: for example, `1 + X` is a power-series unit but not a Laurent unit.
+over Laurent polynomials: for example, $`1 + X` is a power-series unit but not a Laurent unit.
 The field need not split the simple modules; the division-endomorphism dimensions cancel
 in the constant coefficient calculation.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 2.11, for the Hilbert and Poincaré matrix identity in formal power series.
-* Z. Dancso and A. Licata, *Koszul algebras and flow lattices*, Section 2.2, for graded Cartan
+* Z. Dancso and A. Licata, _Koszul algebras and flow lattices_, Section 2.2, for graded Cartan
   matrices. Rows index simple modules and columns index left projective modules.
 -/
 
@@ -50,7 +52,7 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A] [Module.Fi
     IsEmpty ((Ideal.span {e i} : Ideal A) ≃ₗ[A] (Ideal.span {e j} : Ideal A)))
 
 /-- The polynomial graded Cartan matrix in the primitive-idempotent bases.
-Mapping its entries by `Polynomial.toLaurent` recovers the original Cartan matrix. -/
+Mapping its entries by {name}`Polynomial.toLaurent` recovers the original Cartan matrix. -/
 def gradedIdempotentCartanPolynomial : Matrix I I (Polynomial ℤ) :=
   (gradedCartanMatrix 𝒜 (gradedIdempotentProjectiveBasisOfPrimitive he hI hprim hnoniso)
     (gradedIdempotentHeadBasisOfPrimitive hneg he he₀ hprim hnoniso)).map LaurentPolynomial.trunc

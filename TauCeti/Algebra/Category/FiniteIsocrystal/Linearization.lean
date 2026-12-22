@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.FiniteIsocrystal.Basic
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.SemilinearEquiv
 
+set_option doc.verso true
+
 /-!
 # Linearization of finite isocrystals
 

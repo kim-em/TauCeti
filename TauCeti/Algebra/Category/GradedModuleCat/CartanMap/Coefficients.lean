@@ -6,35 +6,38 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.SimpleBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Cartan coefficients over nonsplitting fields
 
-Let `Sᵢ` be an exhaustive family of graded simples concentrated in degree zero, and let `eᵢ`
-be degree-zero idempotents with diagonal, nonzero action on this family. Put
-`dᵢ = dim_k(eᵢ • (Sᵢ)₀)`. For every finite graded module `M`, its simple-basis coefficient
-`mᵢₚ` satisfies
+Let $`S_i` be an exhaustive family of graded simples concentrated in degree zero, and let $`e_i` be
+degree-zero idempotents with diagonal, nonzero action on this family. Put
+$`d_i = \dim_k(e_i \cdot (S_i)_0)`. For every finite graded module $`M`, its simple-basis
+coefficient $`m_{ip}` satisfies
 
-`dᵢ mᵢₚ = dim_k(eᵢ • Mₚ)`.
+$`d_i m_{ip} = \dim_k(e_i \cdot M_p)`.
 
-In particular `mᵢₚ` is nonnegative and the dimension on the right is divisible by `dᵢ`.
-Applied to a projective `A fⱼ`, this computes the coefficient of `qᵖ` in the graded Cartan
-matrix as the exact quotient `dim_k(eᵢ A fⱼ ∩ 𝒜 p) / dᵢ`; in particular, when `𝒜` is
-nonnegatively graded, all negative-degree Cartan coefficients vanish
-(`TauCeti.coeff_gradedCartanMatrix_eq_zero_of_neg`). The divisor is not assumed to be
-one. When `Sᵢ` is the simple head of `A eᵢ`, it is the division-endomorphism dimension; the
-statements here require only the diagonal idempotent data and do not construct an action of
-that division algebra on arbitrary Hom spaces.
+In particular $`m_{ip}` is nonnegative and the dimension on the right is divisible by $`d_i`.
+Applied to a projective $`A f_j`, this computes the coefficient of $`q^p` in the graded Cartan
+matrix as the exact quotient $`\dim_k(e_i A f_j \cap \mathcal{A} p) / d_i`; in particular, when
+$`\mathcal{A}` is nonnegatively graded, all negative-degree Cartan coefficients vanish
+({forward}`TauCeti.coeff_gradedCartanMatrix_eq_zero_of_neg`). The divisor is not assumed to be one.
+When $`S_i` is the simple head of $`A e_i`, it is the division-endomorphism dimension; the
+statements here require only the diagonal idempotent data and do not construct an action of that
+division algebra on arbitrary Hom spaces.
 
 These are coefficient computations in the existing simple-class basis, rather than a new
 definition of a graded Jordan–Hölder multiplicity.
 
 ## References
 
-* Peter Webb, *A Course in Finite Group Representation Theory*, Sections 7.3--7.4, for the
+* Peter Webb, _A Course in Finite Group Representation Theory_, Sections 7.3--7.4, for the
   division-endomorphism correction to projective/simple multiplicity formulas.
-* Zsuzsanna Dancso and Anthony Licata, *Koszul algebras and flow lattices*, Section 2.2, for
-  graded Cartan matrices and the convention `[M{p}] = qᵖ[M]`.
+* Zsuzsanna Dancso and Anthony Licata, _Koszul algebras and flow lattices_, Section 2.2, for
+  graded Cartan matrices and the convention $`[M\{p\}] = q^{p}[M]`.
 -/
 
 public section
@@ -109,8 +112,8 @@ variable [GradedAlgebra 𝒜] {J : Type uJ} [Fintype J] [Finite I]
       gradedFiniteProjectiveModules_ofIdeal_span_singleton hf hF⟩)
 
 include hj in
-/-- **The weighted graded Cartan coefficient formula.** A coefficient in a column `[A f]`,
-multiplied by `dim_k(eᵢ • (Sᵢ)₀)`, is the corresponding graded corner dimension. -/
+/-- *The weighted graded Cartan coefficient formula.* A coefficient in a column $`[A f]`,
+multiplied by $`\dim_k(e_i \cdot (S_i)_0)`, is the corresponding graded corner dimension. -/
 theorem finrank_smul_simple_piece_zero_mul_coeff_gradedCartanMatrix (i : I)
     (hconc : ∀ p, p ≠ 0 → (S i).obj.grading.piece p = ⊥) (p : ℤ) :
     (Module.finrank k ↥(e i • (S i).obj.grading.piece 0) : ℤ) *
@@ -124,8 +127,8 @@ theorem finrank_smul_simple_piece_zero_mul_coeff_gradedCartanMatrix (i : I)
           (he₀ i) hF p)
 
 include hj in
-/-- **An exact integer quotient computes graded Cartan coefficients over a nonsplitting
-field.** The divisor is positive and the division has no remainder. -/
+/-- *An exact integer quotient computes graded Cartan coefficients over a nonsplitting
+field.* The divisor is positive and the division has no remainder. -/
 theorem coeff_gradedCartanMatrix_eq_div (i : I)
     (hconc : ∀ p, p ≠ 0 → (S i).obj.grading.piece p = ⊥) (p : ℤ) :
     (gradedCartanMatrix 𝒜 bP
@@ -140,8 +143,8 @@ theorem coeff_gradedCartanMatrix_eq_div (i : I)
 
 include hj in
 /-- Over a nonnegatively graded finite-dimensional algebra, every negative-degree Laurent
-coefficient of a column `[A f]` of the graded Cartan matrix in the simple-class basis vanishes
-(without assuming unit idempotent multiplicity `dim_k(eᵢ • (Sᵢ)₀) = 1`). -/
+coefficient of a column $`[A f]` of the graded Cartan matrix in the simple-class basis vanishes
+(without assuming unit idempotent multiplicity $`\dim_k(e_i \cdot (S_i)_0) = 1`). -/
 theorem coeff_gradedCartanMatrix_eq_zero_of_neg (hneg : ∀ p < 0, 𝒜 p = ⊥) (i : I)
     (hconc : ∀ p, p ≠ 0 → (S i).obj.grading.piece p = ⊥) {p : ℤ} (hp : p < 0) :
     (gradedCartanMatrix 𝒜 bP

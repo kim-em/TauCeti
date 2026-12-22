@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.LinearResolution.Converse
 public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.Head
 
+set_option doc.verso true
+
 /-!
 # The degree-zero Ext criterion for linear resolutions
 
-Over a nonnegatively graded algebra with semisimple degree-zero part, a bounded-below minimal
-graded projective resolution is linear exactly when Ext against shifts of `A / A₊` vanishes off
-the diagonal. Here `A / A₊` is the existing regular head `gradedPositiveMulQuotient` at `1`.
-No finite-generation, field, or finite-dimensionality hypothesis is needed.
+Over a nonnegatively graded algebra with semisimple degree-zero part, a bounded-below minimal graded
+projective resolution is linear exactly when Ext against shifts of $`A / A_+` vanishes off the
+diagonal. Here $`A / A_+` is the existing regular head {name}`TauCeti.gradedPositiveMulQuotient` at
+$`1`. No finite-generation, field, or finite-dimensionality hypothesis is needed.
 
 Minimality identifies Ext with graded maps from each term. The regular module of the semisimple
 degree-zero algebra detects every nonzero degree quotient of a term; graded Nakayama then
@@ -22,9 +24,9 @@ recovers generation in the homological degree.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for the degree-zero Ext criterion.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded Nakayama.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded Nakayama.
 -/
 
 public section
@@ -41,9 +43,9 @@ variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
   {r : GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 M.grading}
   [HasExt.{w} (GradedModuleCat.{uA} 𝒜)]
 
-/-- **The degree-zero quotient detects linearity of a minimal resolution.** If the algebra is
+/-- *The degree-zero quotient detects linearity of a minimal resolution.* If the algebra is
 nonnegatively graded with semisimple degree-zero part and the resolution terms are bounded
-below, linearity is equivalent to off-diagonal Ext vanishing against shifts of `A / A₊`.
+below, linearity is equivalent to off-diagonal Ext vanishing against shifts of $`A / A_+`.
 The quotient is the head of the regular module, with its existing public carrier. -/
 theorem IsMinimal.isLinear_iff_subsingleton_ext_gradedPositiveMulQuotient
     [IsSemisimpleRing (𝒜 0)] (hr : r.IsMinimal)

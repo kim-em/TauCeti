@@ -21,43 +21,50 @@ import TauCeti.Algebra.Category.ModuleCat.KrullSchmidt
 import TauCeti.CategoryTheory.AlmostSplit.Equivalence
 import TauCeti.CategoryTheory.AlmostSplit.Irreducible.Basic
 import TauCeti.CategoryTheory.Preadditive.Radical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Source and sink maps in `FGModuleCat`
+# Source and sink maps in {name}`FGModuleCat`
 
 ## The inclusion of the radical of a projective module
 
-Let `P` be a finitely generated projective module with local endomorphism ring and finitely
-generated radical, as for an indecomposable projective module over an Artin algebra. A morphism
-into `P` that is not a split epimorphism is not surjective, so its image is a proper submodule and
-lies in the radical of `P`. So the inclusion `rad P ⟶ P` is right almost split in `FGModuleCat`.
-It plays the role of the final map of an almost-split sequence at a projective module, where no
-such sequence ends. In the functorial picture it presents the simple functor `S_P`, and
-`(-, rad P) ⟶ rad(-, P)` is a projective cover.
+Let $`P` be a finitely generated projective module with local endomorphism ring and finitely
+generated radical, as for an indecomposable projective module over an Artin algebra. A morphism into
+$`P` that is not a split epimorphism is not surjective, so its image is a proper submodule and lies
+in the radical of $`P`. So the inclusion $`\operatorname{rad} P \longrightarrow P` is right almost
+split in {name}`FGModuleCat`. It plays the role of the final map of an almost-split sequence at a
+projective module, where no such sequence ends. In the functorial picture it presents the simple
+functor $`S_P`, and $`(-, \operatorname{rad} P) \longrightarrow \operatorname{rad}(-, P)` is a
+projective cover.
 
 ## Source and sink maps with irreducible components
 
-Over an Artinian ring, let `X` be a finitely generated indecomposable module that has a left
-almost split map in `FGModuleCat A` unless it is injective there. Then `X` has a source map, a
-left minimal left almost split map, into a finite biproduct of finitely generated indecomposable
-modules whose components are irreducible: at an injective module it is `X ⟶ X ⧸ soc X`, and
-otherwise the given map is corestricted to a summand of its target onto which it is left minimal
-(`FGModuleCat.exists_retract_left_minimal`). Dually for sink maps, where `rad X ⟶ X` serves at a
-projective module and the Krull–Schmidt property of `FGModuleCat A` gives minimality otherwise.
+Over an Artinian ring, let $`X` be a finitely generated indecomposable module that has a left almost
+split map in {name}`FGModuleCat` over $`A` unless it is injective there. Then $`X` has a source map,
+a left minimal left almost split map, into a finite biproduct of finitely generated indecomposable
+modules whose components are irreducible: at an injective module it is
+$`X \longrightarrow X / \operatorname{soc}(X)`, and otherwise the given map is corestricted to a
+summand of its target onto which it is left minimal
+({name}`FGModuleCat.exists_retract_left_minimal`). Dually for sink maps, where
+$`\operatorname{rad} X \longrightarrow X` serves at a projective module and the Krull–Schmidt
+property of {name}`FGModuleCat` over $`A` gives minimality otherwise.
 
 ## Main results
 
-* `FGModuleCat.isRightAlmostSplit_ofHom_subtype_jacobson`: the inclusion of the radical is right
-  almost split.
-* `FGModuleCat.isRepresentableProjectiveCover_radicalFunctorLift_ofHom_subtype_jacobson`: the map
-  `(-, rad P) ⟶ rad(-, P)` is a projective cover.
-* `FGModuleCat.exists_isLeftAlmostSplit_biproduct` and
-  `FGModuleCat.exists_isRightAlmostSplit_biproduct`: source and sink maps with irreducible
+* {forward}`FGModuleCat.isRightAlmostSplit_ofHom_subtype_jacobson`: the inclusion of the radical is
+  right almost split.
+* {forward}`FGModuleCat.isRepresentableProjectiveCover_radicalFunctorLift_ofHom_subtype_jacobson`:
+  the map $`(-, \operatorname{rad} P) \longrightarrow \operatorname{rad}(-, P)` is a projective
+  cover.
+* {forward}`FGModuleCat.exists_isLeftAlmostSplit_biproduct` and
+  {forward}`FGModuleCat.exists_isRightAlmostSplit_biproduct`: source and sink maps with irreducible
   components.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Sections V.1 and VI.1.
 -/
 
@@ -74,9 +81,9 @@ section Projective
 variable (A : Type v) [Ring A] (P : Type w) [AddCommGroup P] [Module A P] [Module.Finite A P]
   [Module.Finite A (Module.jacobson A P)] [Module.Projective A P] [IsLocalRing (Module.End A P)]
 
-/-- **The sink map of a projective module.** For a finitely generated projective module `P` with
-local endomorphism ring and finitely generated radical, the inclusion `rad P ⟶ P` is right almost
-split in `FGModuleCat`. -/
+/-- *The sink map of a projective module.* For a finitely generated projective module {lean}`P` with
+local endomorphism ring and finitely generated radical, the inclusion
+$`\operatorname{rad} P \longrightarrow P` is right almost split in {name}`FGModuleCat`. -/
 theorem isRightAlmostSplit_ofHom_subtype_jacobson :
     IsRightAlmostSplit (ofHom (Module.jacobson A P).subtype) := by
   have : Nontrivial P := nontrivial_of_nontrivial_end (R := A) (M := P)
@@ -100,9 +107,9 @@ theorem isRightAlmostSplit_ofHom_subtype_jacobson :
         ext x
         exact LinearMap.congr_fun hs x⟩
 
-/-- For a finitely generated projective module `P` with local endomorphism ring and finitely
-generated radical, the map `(-, rad P) ⟶ rad(-, P)` induced by the inclusion is a projective
-cover. -/
+/-- For a finitely generated projective module {lean}`P` with local endomorphism ring and finitely
+generated radical, the map $`(-, \operatorname{rad} P) \longrightarrow \operatorname{rad}(-, P)`
+induced by the inclusion is a projective cover. -/
 theorem isRepresentableProjectiveCover_radicalFunctorLift_ofHom_subtype_jacobson :
     IsRepresentableProjectiveCover (radicalFunctorLift (ofHom (Module.jacobson A P).subtype)
       (isRightAlmostSplit_ofHom_subtype_jacobson A P).mem_jacobsonRadical) :=
@@ -120,10 +127,10 @@ open CategoryTheory.Limits
 
 variable {A : Type v} [Ring A] [IsArtinianRing A] [Small.{w} A]
 
-/-- **Source maps.** Let `A` be an Artinian ring, and `X` a finitely generated indecomposable
-module that, unless it is injective in `FGModuleCat A`, has a left almost split map in
-`FGModuleCat A`. Then `X` has a left minimal left almost split map into a finite biproduct of
-finitely generated indecomposable modules, each of whose components is irreducible. -/
+/-- *Source maps.* Let {lean}`A` be an Artinian ring, and {lean}`X` a finitely generated
+indecomposable module that, unless it is injective in {lean}`FGModuleCat A`, has a left almost split
+map in {lean}`FGModuleCat A`. Then {lean}`X` has a left minimal left almost split map into a finite
+biproduct of finitely generated indecomposable modules, each of whose components is irreducible. -/
 theorem exists_isLeftAlmostSplit_biproduct {X : FGModuleCat.{w} A} (hX : Indecomposable X.obj)
     (hsrc : ¬ Injective X → ∃ (E : FGModuleCat.{w} A) (i : X ⟶ E), IsLeftAlmostSplit i) :
     ∃ (n : ℕ) (F : Fin n → FGModuleCat.{w} A) (i : X ⟶ ⨁ F),
@@ -156,10 +163,11 @@ theorem exists_isLeftAlmostSplit_biproduct {X : FGModuleCat.{w} A} (hX : Indecom
   exact hf.isIrreducibleMorphism_comp_of_not_isZero hmin
     (fun hz ↦ (hF j).1 ((ObjectProperty.ι _).map_isZero hz)) _
 
-/-- **Sink maps.** Let `A` be an Artinian ring, and `X` a finitely generated indecomposable module
-that, unless it is projective in `FGModuleCat A`, has a right almost split map in
-`FGModuleCat A`. Then `X` has a right minimal right almost split map out of a finite biproduct of
-finitely generated indecomposable modules, each of whose components is irreducible. -/
+/-- *Sink maps.* Let {lean}`A` be an Artinian ring, and {lean}`X` a finitely generated
+indecomposable module that, unless it is projective in {lean}`FGModuleCat A`, has a right almost
+split map in {lean}`FGModuleCat A`. Then {lean}`X` has a right minimal right almost split map out of
+a finite biproduct of finitely generated indecomposable modules, each of whose components is
+irreducible. -/
 theorem exists_isRightAlmostSplit_biproduct {X : FGModuleCat.{w} A} (hX : Indecomposable X.obj)
     (hsink : ¬ Projective X → ∃ (E : FGModuleCat.{w} A) (p : E ⟶ X), IsRightAlmostSplit p) :
     ∃ (n : ℕ) (F : Fin n → FGModuleCat.{w} A) (p : ⨁ F ⟶ X),

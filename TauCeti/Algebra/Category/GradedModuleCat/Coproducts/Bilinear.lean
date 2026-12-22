@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Category.GradedModuleCat.Coproducts.Basic
 
+set_option doc.verso true
+
 /-!
 # Bilinear maps out of graded coproducts
 

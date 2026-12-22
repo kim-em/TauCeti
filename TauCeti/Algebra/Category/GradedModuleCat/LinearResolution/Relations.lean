@@ -10,13 +10,15 @@ public import TauCeti.Algebra.Category.GradedModuleCat.LinearResolution.Basic
 public import TauCeti.Algebra.Homology.Ext.ProjectivePresentation.Basic
 import TauCeti.Algebra.Category.GradedModuleCat.Concentrated
 
+set_option doc.verso true
+
 /-!
 # Generating degrees of higher syzygies
 
-Let a graded module have a linear projective resolution. After any chain of `n`
+Let a graded module have a linear projective resolution. After any chain of $`n`
 projective presentations of the module, present the resulting syzygy by a module
-generated in degree `n`. If this last map is injective in degree `n`, its kernel
-is generated in degree `n + 1`. The last presenting module need not be projective.
+generated in degree $`n`. If this last map is injective in degree $`n`, its kernel
+is generated in degree $`n + 1`. The last presenting module need not be projective.
 
 For the regular head this gives generation in degree two of the relations of
 a degree-one presentation of the positive ideal. The proof tests the quotient
@@ -26,7 +28,7 @@ This module is adapted from an earlier unpublished formalization by The Tau Ceti
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Theorem 2.3.2, for the first syzygies in the quadraticity criterion.
 -/
 
@@ -58,9 +60,9 @@ private theorem presentationKernel_hom_eq_zero (hr : r.IsLinear)
     subsingleton_hom_of_isGeneratedInDegree hP h₁
   exact (T.boundaryOfShortExact_injective k hS N).subsingleton.elim φ 0
 
-/-- In a presentation of an `n`th syzygy of a module with a linear resolution,
-generation in degree `n` and injectivity in that degree force the kernel to be
-generated in degree `n + 1`. -/
+/-- In a presentation of an {lean}`n`th syzygy of a module with a linear resolution,
+generation in degree {lean}`n` and injectivity in that degree force the kernel to be
+generated in degree $`n + 1`. -/
 theorem GradedProjectiveResolution.IsLinear.isGeneratedInDegree_succ_kernelObj
     (hr : r.IsLinear) (T : ProjectivePresentationChain _ n M X)
     (hP : P.grading.IsGeneratedInDegree A n) (f : P ⟶ X) [Epi f]

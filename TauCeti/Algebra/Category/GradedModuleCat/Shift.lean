@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Algebra.Category.GradedModuleCat.Basic
 public import TauCeti.LinearAlgebra.Graded.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer powers of the grading shift
 
-The integer powers of the grading-shift autoequivalence agree, up to natural isomorphism, with
-the explicit internal shifts `M{d}`. This comparison lets graded Hom computations made using
-the pieces `(M{d})ₚ = M_{p-d}` enter graded Ext and Euler characteristics, which use powers of
-an autoequivalence. No finiteness or projectivity assumptions are required. After forgetting the
+The integer powers of the grading-shift autoequivalence agree, up to natural isomorphism, with the
+explicit internal shifts $`M\{d\}`. This comparison lets graded Hom computations made using the
+pieces $`(M\{d\})_p = M_{p-d}` enter graded Ext and Euler characteristics, which use powers of an
+autoequivalence. No finiteness or projectivity assumptions are required. After forgetting the
 grading, every power of the shift becomes the identity functor on underlying modules
-(`TauCeti.GradedModuleCat.shiftPowCompToModuleCatIso`), identifying the underlying module of
-`M{d}` with that of `M`. Properties preserved by isomorphisms, `shift 𝒜`, and its inverse
-propagate to all explicit shifts `M{d}` via `TauCeti.GradedModuleCat.shiftObj_induction`.
-The explicit internal shifts by opposite integers are inverse equivalences
-(`TauCeti.GradedModuleCat.shiftFunctorEquivalence`) and adjoint functors
-(`TauCeti.GradedModuleCat.shiftFunctorAdjunction`).
+({forward}`TauCeti.GradedModuleCat.shiftPowCompToModuleCatIso`), identifying the underlying module
+of $`M\{d\}` with that of $`M`. Properties preserved by isomorphisms,
+$`\operatorname{shift}(\mathcal{A})`, and its inverse propagate to all explicit shifts $`M\{d\}` via
+{forward}`TauCeti.GradedModuleCat.shiftObj_induction`. The explicit internal shifts by opposite
+integers are inverse equivalences ({name}`TauCeti.GradedModuleCat.shiftFunctorEquivalence`) and
+adjoint functors ({forward}`TauCeti.GradedModuleCat.shiftFunctorAdjunction`).
 
 ## References
 
-* Năstăsescu--Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
+* Năstăsescu--Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
 -/
 
 public section
@@ -39,7 +42,7 @@ universe v uk uA
 variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
   (𝒜 : ℤ → Submodule k A)
 
-/-- Shifting degrees by `n` is left adjoint to shifting degrees by `-n`. -/
+/-- Shifting degrees by {lean}`n` is left adjoint to shifting degrees by $`-n`. -/
 def shiftFunctorAdjunction (n : ℤ) :
     shiftFunctor (𝒜 := 𝒜) n ⊣ shiftFunctor (-n) :=
   (shiftFunctorEquivalence 𝒜 n).toAdjunction
@@ -102,15 +105,15 @@ private def shiftInversePowNatIso : ∀ n : ℕ,
         eqToIso (congrArg (shiftFunctor (𝒜 := 𝒜))
           (by omega : -1 + -((n + 1 : ℕ) : ℤ) = -((n + 2 : ℕ) : ℤ)))
 
-/-- The `d`-th integer power of the grading-shift autoequivalence is the explicit internal
-shift by `d`. Its components compare the same graded module with two presentations of its
+/-- The {lean}`d`-th integer power of the grading-shift autoequivalence is the explicit internal
+shift by {lean}`d`. Its components compare the same graded module with two presentations of its
 shifted grading. -/
 def shiftPowIso : ∀ d : ℤ, ((shift 𝒜) ^ d).functor ≅ shiftFunctor (𝒜 := 𝒜) d
   | Int.ofNat n => shiftPowNatIso 𝒜 n
   | Int.negSucc n => shiftInversePowNatIso 𝒜 (n + 1)
 
-/-- Morphisms into the categorical `d`-th power of the grading shift are linearly equivalent to
-morphisms into the explicit internal shift by `d`. -/
+/-- Morphisms into the categorical {lean}`d`-th power of the grading shift are linearly equivalent
+to morphisms into the explicit internal shift by {lean}`d`. -/
 def homShiftPowEquiv (P M : GradedModuleCat.{v} 𝒜) (d : ℤ) :
     (P ⟶ ((shift 𝒜) ^ d).functor.obj M) ≃ₗ[k] (P ⟶ M.shiftObj d) :=
   Linear.homCongr k (Iso.refl P) ((shiftPowIso 𝒜 d).app M)
@@ -135,8 +138,8 @@ def shiftPowCompToModuleCatIso (j : ℤ) :
     ((shift 𝒜) ^ j).functor ⋙ toModuleCat ≅ toModuleCat.{v} (𝒜 := 𝒜) :=
   Functor.isoWhiskerRight (shiftPowIso 𝒜 j) toModuleCat ≪≫ shiftFunctorCompToModuleCatIso j
 
-/-- The components of `shiftPowCompToModuleCatIso` are the underlying maps of the components of
-`shiftPowIso`. -/
+/-- The components of {name}`shiftPowCompToModuleCatIso` are the underlying maps of the components
+of {name}`shiftPowIso`. -/
 @[simp]
 theorem shiftPowCompToModuleCatIso_hom_app_hom (j : ℤ) (M : GradedModuleCat.{v} 𝒜) :
     ((shiftPowCompToModuleCatIso 𝒜 j).hom.app M).hom = ((shiftPowIso 𝒜 j).hom.app M).hom := by
@@ -146,8 +149,8 @@ theorem shiftPowCompToModuleCatIso_hom_app_hom (j : ℤ) (M : GradedModuleCat.{v
   -- carrier, whose module instances are those of `M` only up to unfolding `shiftObj`.
   rfl
 
-/-- The inverse components of `shiftPowCompToModuleCatIso` are the underlying maps of the
-inverse components of `shiftPowIso`. -/
+/-- The inverse components of {name}`shiftPowCompToModuleCatIso` are the underlying maps of the
+inverse components of {name}`shiftPowIso`. -/
 @[simp]
 theorem shiftPowCompToModuleCatIso_inv_app_hom (j : ℤ) (M : GradedModuleCat.{v} 𝒜) :
     ((shiftPowCompToModuleCatIso 𝒜 j).inv.app M).hom = ((shiftPowIso 𝒜 j).inv.app M).hom := by
@@ -157,8 +160,8 @@ theorem shiftPowCompToModuleCatIso_inv_app_hom (j : ℤ) (M : GradedModuleCat.{v
   rfl
 
 variable {𝒜} in
-/-- An isomorphism-invariant property of graded modules preserved by `shift 𝒜` and its inverse
-holds on every explicit internal shift `X.shiftObj d` of an object satisfying it. -/
+/-- An isomorphism-invariant property of graded modules preserved by {lean}`shift 𝒜` and its inverse
+holds on every explicit internal shift {lean}`X.shiftObj d` of an object satisfying it. -/
 theorem shiftObj_induction (X : GradedModuleCat.{v} 𝒜)
     (P : GradedModuleCat.{v} 𝒜 → Prop)
     (hiso : ∀ ⦃M M' : GradedModuleCat.{v} 𝒜⦄, P M → (M ≅ M') → P M')
@@ -176,7 +179,7 @@ namespace LinearMap
 
 universe v v' uk uA
 
-/-- Shifting the target graded module by `n` subtracts `n` from the degree measured in
+/-- Shifting the target graded module by {lean}`n` subtracts {lean}`n` from the degree measured in
 its original grading. -/
 @[simp]
 theorem isHomogeneous_shiftObj_iff

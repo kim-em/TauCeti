@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.Abelian
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Subcategory
 public import TauCeti.CategoryTheory.ObjectProperty.Kernels
 
+set_option doc.verso true
+
 /-!
 # Exact sequences of finite linearized Frobenius modules
 
@@ -20,13 +22,16 @@ underlying sequences split because their right-hand terms are projective.
 
 Over a Noetherian ring, finitely generated linearized modules also inherit the abelian
 structure, with kernels and cokernels computed on the underlying modules. In particular
-an automorphism `e` of a field gives an abelian category `(isFG e.toRingHom).FullSubcategory`
-of finite-dimensional difference modules. Finite generation is closed under extensions in the
+an automorphism $`e` of a field gives an abelian category of finite-dimensional difference
+modules: the full subcategory of {name (full := TauCeti.FrobeniusModuleCat.isFG)}`isFG` for the
+underlying ring endomorphism of $`e`. Finite generation is closed under extensions in the
 ambient category, so an extension with finite-dimensional end terms has a finite-dimensional
 middle term.
 
-We use Mathlib's `ObjectProperty` abelian subcategory construction and the induced
-`ExactStructure.fullSubcategory` construction.
+We use Mathlib's {name (full := CategoryTheory.ObjectProperty)}`ObjectProperty` abelian subcategory
+construction and the induced
+{name (full := TauCeti.ExactStructure.fullSubcategory)}`ExactStructure.fullSubcategory`
+construction.
 -/
 
 public section

@@ -11,29 +11,40 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Module.Shrink
 public import Mathlib.RingTheory.Finiteness.Small
 public import TauCeti.Algebra.Category.HopfModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional modules over an algebra
 
-`FiniteHopfModuleCat k H` is the category of left `H`-modules finite-dimensional over `k`: the
-full subcategory of `HopfModuleCat k H` (native `ModuleCat H` objects) cut out by
-`HopfModuleCat.isFinite`, finiteness tested after native restriction of scalars along
-`algebraMap k H`. Their carriers lie in the universe of `k`, so tensor products
-over `k`, the scalar field itself, and finite duals can all have the same carrier universe.
+{forward (full := TauCeti.FiniteHopfModuleCat)}`FiniteHopfModuleCat` $`k` $`H` is the category of
+left $`H`-modules finite-dimensional over $`k`: the full subcategory of
+{forward (full := TauCeti.HopfModuleCat)}`HopfModuleCat` $`k` $`H` (native {name}`ModuleCat` $`H`
+objects) cut out by {forward (full := TauCeti.HopfModuleCat.isFinite)}`HopfModuleCat.isFinite`,
+finiteness tested after native restriction of scalars along {name}`algebraMap` from $`k` to $`H`.
+Their carriers lie in the universe of $`k`, so tensor products over $`k`, the scalar field itself,
+and finite duals can all have the same carrier universe.
 
-The underlying category and its faithful forgetful functors require only a `k`-algebra.
+The underlying category and its faithful forgetful functors require only a $`k`-algebra.
 The type synonym keeps additional Hopf-module tensor structures separate from tensor products
-over a commutative `H`. In particular, no monoidal structure is installed here.
+over a commutative $`H`. In particular, no monoidal structure is installed here.
 
-The inclusion `toHopfModuleCat` into all modules is the identity on underlying modules. It is
-fully faithful; `ObjectProperty.fullyFaithfulι` gives the `Functor.FullyFaithful` structure.
+The inclusion {forward (full := TauCeti.FiniteHopfModuleCat.toHopfModuleCat)}`toHopfModuleCat` into
+all modules is the identity on underlying modules. It is fully faithful;
+{name (full := CategoryTheory.ObjectProperty.fullyFaithfulι)}`ObjectProperty.fullyFaithfulι` gives
+the {name (full := CategoryTheory.Functor.FullyFaithful)}`Functor.FullyFaithful` structure.
 
-`ofShrink` places any finite-dimensional module, even one in a larger universe, in this category.
-`ofShrinkEquiv` is an `H`-linear comparison with the original module; `ofShrinkLinearEquiv` is
-its scalar-field-linear version. Morphisms transport by conjugation through these comparisons.
+{forward (full := TauCeti.FiniteHopfModuleCat.ofShrink)}`ofShrink` places any finite-dimensional
+module, even one in a larger universe, in this category.
+{forward (full := TauCeti.FiniteHopfModuleCat.ofShrinkEquiv)}`ofShrinkEquiv` is an $`H`-linear
+comparison with the original module;
+{forward (full := TauCeti.FiniteHopfModuleCat.ofShrinkLinearEquiv)}`ofShrinkLinearEquiv` is its
+scalar-field-linear version. Morphisms transport by conjugation through these comparisons.
 
-The full-subcategory construction follows Mathlib's `FGModuleCat`. The universe reduction uses
-Mathlib's `Module.Finite.small` and `Shrink.linearEquiv`, as in Tau Ceti's `FDRep.ofShrink`.
+The full-subcategory construction follows Mathlib's {name}`FGModuleCat`. The universe reduction uses
+Mathlib's {name}`Module.Finite.small` and {name}`Shrink.linearEquiv`, as in Tau Ceti's
+{name (scope := "TauCeti.RepresentationTheory.FDRep.Basic")}`TauCeti.FDRep.ofShrink`.
 -/
 
 public noncomputable section
@@ -50,8 +61,8 @@ variable (k : Type u) [Field k] (H : Type v) [Ring H] [Algebra k H]
 abbrev HopfModuleCat.isFinite : ObjectProperty (HopfModuleCat k H) :=
   fun M => Module.Finite k ((HopfModuleCat.forgetToModule k H).obj M)
 
-/-- Left modules over `H` whose restriction to `k` is finite-dimensional, with carriers in the
-universe of `k`. Only the algebra structure is needed for the underlying category. -/
+/-- Left modules over {lean}`H` whose restriction to {lean}`k` is finite-dimensional, with carriers
+in the universe of {lean}`k`. Only the algebra structure is needed for the underlying category. -/
 -- Expose the type synonym to retain the native full-subcategory projections and constructors.
 -- Implicit reducibility lets tactics typecheck those projections, without allowing instance
 -- search to inherit tensor products over `H`.
@@ -101,7 +112,7 @@ instance : (toHopfModuleCat k H).Faithful := ObjectProperty.faithful_ι _
 
 instance : (toHopfModuleCat k H).Full := ObjectProperty.full_ι _
 
-/-- The inclusion sends a morphism to its underlying morphism of `H`-modules. -/
+/-- The inclusion sends a morphism to its underlying morphism of {lean}`H`-modules. -/
 @[simp]
 theorem toHopfModuleCat_map {M N : FiniteHopfModuleCat k H} (f : M ⟶ N) :
     (toHopfModuleCat k H).map f = f.hom := (rfl)
@@ -110,8 +121,8 @@ instance : (toHopfModuleCat k H).Additive where
 
 instance : (toHopfModuleCat k H).Linear k where
 
-/-- Forget the `H`-action: the inclusion followed by the forgetful functor of all modules,
-native restriction of scalars to `k`. -/
+/-- Forget the {lean}`H`-action: the inclusion followed by the forgetful functor of all modules,
+native restriction of scalars to {lean}`k`. -/
 abbrev forgetToModule : FiniteHopfModuleCat k H ⥤ ModuleCat.{u} k :=
   toHopfModuleCat k H ⋙ HopfModuleCat.forgetToModule k H
 
@@ -122,7 +133,7 @@ instance : (forgetToModule k H).Additive := inferInstance
 
 instance : (forgetToModule k H).Linear k where
 
-/-- Forget to the native category of finite-dimensional `k`-vector spaces. -/
+/-- Forget to the native category of finite-dimensional {lean}`k`-vector spaces. -/
 def forgetToFiniteModule : FiniteHopfModuleCat k H ⥤ FGModuleCat.{u} k :=
   (ModuleCat.isFG k).lift (forgetToModule k H) fun M => M.property
 
@@ -162,7 +173,7 @@ instance : (forgetToFiniteModule k H).Additive where
 
 instance : (forgetToFiniteModule k H).Linear k where
 
-/-- Intertwiner spaces between finite-dimensional modules are finite-dimensional over `k`. -/
+/-- Intertwiner spaces between finite-dimensional modules are finite-dimensional over {lean}`k`. -/
 instance (M N : FiniteHopfModuleCat k H) : Module.Finite k (M ⟶ N) := by
   let : Module.Finite k ((forgetToModule k H).obj M) := M.property
   let : Module.Finite k ((forgetToModule k H).obj N) := N.property
@@ -185,14 +196,14 @@ abbrev of (V : Type u) [AddCommGroup V] [Module k V] [Module H V]
             (IsScalarTower.algebraMap_smul (M := V) H r x) }
     exact Module.Finite.equiv e.symm⟩
 
-/-- Interpret an `H`-linear map as a morphism of finite-dimensional modules. -/
+/-- Interpret an {lean}`H`-linear map as a morphism of finite-dimensional modules. -/
 abbrev ofHom {V W : Type u} [AddCommGroup V] [Module k V] [Module H V]
     [IsScalarTower k H V] [Module.Finite k V] [AddCommGroup W] [Module k W] [Module H W]
     [IsScalarTower k H W] [Module.Finite k W] (f : V →ₗ[H] W) :
     of (k := k) (H := H) V ⟶ of (k := k) (H := H) W :=
   ObjectProperty.homMk (HopfModuleCat.ofHom f)
 
-/-- An `H`-linear equivalence gives an isomorphism of bundled finite-dimensional modules. -/
+/-- An {lean}`H`-linear equivalence gives an isomorphism of bundled finite-dimensional modules. -/
 def _root_.LinearEquiv.toFiniteHopfModuleCatIso
     {M N : FiniteHopfModuleCat k H} (e : M ≃ₗ[H] N) : M ≅ N :=
   ObjectProperty.isoMk _ (LinearEquiv.toModuleIso e)
@@ -209,17 +220,17 @@ theorem _root_.LinearEquiv.toFiniteHopfModuleCatIso_inv_hom
     {M N : FiniteHopfModuleCat k H} (e : M ≃ₗ[H] N) :
     e.toFiniteHopfModuleCatIso.inv.hom.hom = e.symm.toLinearMap := (rfl)
 
-/-- An isomorphism of finite-dimensional modules gives an `H`-linear equivalence of the underlying
-modules. -/
+/-- An isomorphism of finite-dimensional modules gives an {lean}`H`-linear equivalence of the
+underlying modules. -/
 def isoToLinearEquiv {M N : FiniteHopfModuleCat k H} (e : M ≅ N) : M ≃ₗ[H] N :=
   ((toHopfModuleCat k H).mapIso e).toLinearEquiv
 
-/-- The `H`-linear equivalence of an isomorphism is its forward map. -/
+/-- The {lean}`H`-linear equivalence of an isomorphism is its forward map. -/
 @[simp]
 theorem isoToLinearEquiv_apply {M N : FiniteHopfModuleCat k H} (e : M ≅ N) (x : M) :
     isoToLinearEquiv e x = e.hom.hom.hom x := (rfl)
 
-/-- The inverse of the `H`-linear equivalence of an isomorphism is its inverse map. -/
+/-- The inverse of the {lean}`H`-linear equivalence of an isomorphism is its inverse map. -/
 @[simp]
 theorem isoToLinearEquiv_symm_apply {M N : FiniteHopfModuleCat k H} (e : M ≅ N) (x : N) :
     (isoToLinearEquiv e).symm x = e.inv.hom.hom x := (rfl)
@@ -246,14 +257,15 @@ variable (k H) (V : Type w) [AddCommGroup V] [Module k V] [Module H V]
   [IsScalarTower k H V] [Module.Finite k V]
 
 /-- Bundle a finite-dimensional module in the universe of the scalar field, regardless of its
-original carrier universe. The `H`-action is transported through `Shrink.linearEquiv H V`. -/
+original carrier universe. The {lean}`H`-action is transported through
+{lean}`Shrink.linearEquiv H V`. -/
 def ofShrink : FiniteHopfModuleCat k H :=
   have : Small.{u} V := Module.Finite.small k V
   have : IsScalarTower k H (Shrink.{u} V) := (equivShrink V).symm.isScalarTower k H
   have : Module.Finite k (Shrink.{u} V) := Module.Finite.equiv (Shrink.linearEquiv k V).symm
   of (k := k) (H := H) (Shrink.{u} V)
 
-/-- Shrinking a finite-dimensional module preserves its native `H`-action. -/
+/-- Shrinking a finite-dimensional module preserves its native {lean}`H`-action. -/
 def ofShrinkEquiv : ofShrink k H V ≃ₗ[H] V :=
   have : Small.{u} V := Module.Finite.small k V
   Shrink.linearEquiv H V
@@ -283,12 +295,13 @@ theorem ofShrinkEquiv_symm_apply (x : V) :
 def ofShrinkLinearEquiv : ofShrink k H V ≃ₗ[k] V :=
   (ofShrinkEquiv k H V).restrictScalars k
 
-/-- The scalar-field comparison has the same underlying function as the `H`-linear comparison. -/
+/-- The scalar-field comparison has the same underlying function as the {lean}`H`-linear comparison.
+-/
 @[simp]
 theorem ofShrinkLinearEquiv_apply (x : ofShrink k H V) :
     ofShrinkLinearEquiv k H V x = ofShrinkEquiv k H V x := (rfl)
 
-/-- The inverse scalar-field comparison agrees with the inverse `H`-linear comparison. -/
+/-- The inverse scalar-field comparison agrees with the inverse {lean}`H`-linear comparison. -/
 @[simp]
 theorem ofShrinkLinearEquiv_symm_apply (x : V) :
     (ofShrinkLinearEquiv k H V).symm x = (ofShrinkEquiv k H V).symm x := (rfl)

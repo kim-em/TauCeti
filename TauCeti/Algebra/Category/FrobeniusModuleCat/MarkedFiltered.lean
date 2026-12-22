@@ -21,32 +21,41 @@ import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 import Mathlib.Logic.Small.Basic
 import TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked filtered linearized Frobenius modules
 
-Given a commutative ring `R` with an endomorphism `σ` such that scalar extension along `σ`
-preserves finite limits (in particular, any ring automorphism) and a finite tuple
-`P : Fin n → FrobeniusModuleCat σ` of graded pieces, a *marked filtered module*
-(`TauCeti.FrobeniusModuleCat.MarkedFilteredModule P`) is a finite chain of linearized Frobenius
-modules `0 ≅ M₀ ⟶ M₁ ⟶ ⋯ ⟶ Mₙ` together with short exact sequences
-`0 → Mᵢ → Mᵢ₊₁ → Pᵢ → 0`.
+Given a commutative ring $`R` with an endomorphism $`\sigma` such that scalar extension along
+$`\sigma` preserves finite limits (in particular, any ring automorphism) and a finite tuple
+$`P \colon \operatorname{Fin}(n) \to \operatorname{FrobeniusModuleCat}(\sigma)` of graded pieces, a
+_marked filtered module_ ({forward}`TauCeti.FrobeniusModuleCat.MarkedFilteredModule` of $`P`) is a
+finite chain of linearized Frobenius modules
+$`0 \cong M_0 \longrightarrow M_1 \longrightarrow \cdots \longrightarrow M_n` together with short
+exact sequences $`0 \to M_i \to M_{i+1} \to P_i \to 0`.
 
-Morphisms commute with inclusions and markings. By the short five lemma every marked morphism is
-an isomorphism, so `MarkedFilteredModule P` is a groupoid. When `Hom(Pⱼ, Pᵢ)` is subsingleton for
-all `i < j`, marked morphisms are unique when they exist.
+Morphisms commute with inclusions and markings. By the short five lemma every marked morphism is an
+isomorphism, so
+{forward (full := TauCeti.FrobeniusModuleCat.MarkedFilteredModule)}`MarkedFilteredModule` of $`P` is
+a groupoid. When $`\operatorname{Hom}(P_j, P_i)` is subsingleton for all $`i < j`, marked morphisms
+are unique when they exist.
 
-We construct the split object `MarkedFilteredModule.split P`, the change-of-marking action of
-`(i : Fin n) → Aut (P i)`, base change along commuting ring homomorphisms for projective graded
-pieces, and (via a fixed-carrier model) the small type `MarkedFormalTypeClasses P` of isomorphism
-classes. When σ is a ring automorphism, the two-step construction
-(`MarkedFilteredModule.ofCocycle`) identifies classes represented by cocycles modulo
-coboundaries.
+We construct the split object
+{forward (full := TauCeti.FrobeniusModuleCat.MarkedFilteredModule.split)}`MarkedFilteredModule.split`
+of $`P`, the change-of-marking action of
+$`\prod_{i : \operatorname{Fin}(n)} \operatorname{Aut}(P(i))`, base change along commuting ring
+homomorphisms for projective graded pieces, and (via a fixed-carrier model) the small type
+{forward (full := TauCeti.FrobeniusModuleCat.MarkedFormalTypeClasses)}`MarkedFormalTypeClasses`
+of isomorphism classes for $`P`. When σ is a ring automorphism, the two-step construction
+({forward (full := TauCeti.FrobeniusModuleCat.MarkedFilteredModule.ofCocycle)}`MarkedFilteredModule.ofCocycle`)
+identifies classes represented by cocycles modulo coboundaries.
 
 ## References
 
-* J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference equations*,
-  Astérisque **355** (2013), Definition 2.3.1, §3.1.2, and Appendices A.3 and A.6.
+* J.-P. Ramis, J. Sauloy and C. Zhang, _Local analytic classification of q-difference equations_,
+  Astérisque *355* (2013), Definition 2.3.1, §3.1.2, and Appendices A.3 and A.6.
 -/
 
 public noncomputable section
@@ -62,21 +71,22 @@ section MarkedFilteredModule
 
 variable {R : Type u} [CommRing R] {σ : R →+* R} {n : ℕ}
 
-/-- A finite filtration `0 ≅ M₀ ⟶ M₁ ⟶ ⋯ ⟶ Mₙ` of linearized Frobenius modules over `(R, σ)`
-equipped with short exact sequences `0 → Mᵢ → Mᵢ₊₁ → Pᵢ → 0` identifying its successive quotients
-with `P`. -/
+/-- A finite filtration
+$`0 \cong M_0 \longrightarrow M_1 \longrightarrow \cdots \longrightarrow M_n` of linearized
+Frobenius modules over $`(R, \sigma)` equipped with short exact sequences
+$`0 \to M_i \to M_{i+1} \to P_i \to 0` identifying its successive quotients with {lean}`P`. -/
 structure MarkedFilteredModule (P : Fin n → FrobeniusModuleCat σ) where
-  /-- The filtration steps `M₀, M₁, …, Mₙ`. -/
+  /-- The filtration steps $`M_0, M_1, \ldots, M_n`. -/
   step : Fin (n + 1) → FrobeniusModuleCat σ
-  /-- The initial step `M₀` is zero. -/
+  /-- The initial step $`M_0` is zero. -/
   isZero_zero : IsZero (step 0)
-  /-- The inclusion `Mᵢ ⟶ Mᵢ₊₁`. -/
+  /-- The inclusion $`M_i \longrightarrow M_{i+1}`. -/
   incl (i : Fin n) : step i.castSucc ⟶ step i.succ
-  /-- The marking projection `Mᵢ₊₁ ⟶ Pᵢ`. -/
+  /-- The marking projection $`M_{i+1} \longrightarrow P_i`. -/
   proj (i : Fin n) : step i.succ ⟶ P i
   /-- Each inclusion composed with the next projection is zero. -/
   incl_proj (i : Fin n) : incl i ≫ proj i = 0
-  /-- Each step sits in a short exact sequence `0 → Mᵢ → Mᵢ₊₁ → Pᵢ → 0`. -/
+  /-- Each step sits in a short exact sequence $`0 \to M_i \to M_{i+1} \to P_i \to 0`. -/
   shortExact (i : Fin n) : (ShortComplex.mk (incl i) (proj i) (incl_proj i)).ShortExact
 
 namespace MarkedFilteredModule
@@ -85,10 +95,10 @@ attribute [reassoc (attr := simp)] incl_proj
 
 variable {P Q W : Fin n → FrobeniusModuleCat σ}
 
-/-- The top object `Mₙ` of a marked filtered module. -/
+/-- The top object $`M_n` of a marked filtered module. -/
 abbrev top (M : MarkedFilteredModule P) : FrobeniusModuleCat σ := M.step (Fin.last n)
 
-/-- The `i`-th short exact sequence `0 → Mᵢ → Mᵢ₊₁ → Pᵢ → 0`. -/
+/-- The {lean}`i`-th short exact sequence $`0 \to M_i \to M_{i+1} \to P_i \to 0`. -/
 abbrev stepComplex (M : MarkedFilteredModule P) (i : Fin n) :
     ShortComplex (FrobeniusModuleCat σ) :=
   ShortComplex.mk (M.incl i) (M.proj i) (M.incl_proj i)
@@ -113,7 +123,7 @@ structure Hom (M N : MarkedFilteredModule P) where
 
 attribute [reassoc (attr := simp)] Hom.comm_incl Hom.comm_proj
 
-/-- The category of marked filtered modules with fixed graded tuple `P`. -/
+/-- The category of marked filtered modules with fixed graded tuple {lean}`P`. -/
 instance : Category (MarkedFilteredModule P) where
   Hom := Hom
   id M := ⟨fun k ↦ 𝟙 (M.step k), fun _ ↦ by simp, fun _ ↦ by simp⟩
@@ -139,7 +149,7 @@ theorem id_stepMap (M : MarkedFilteredModule P) (k : Fin (n + 1)) :
 theorem comp_stepMap {M N K : MarkedFilteredModule P} (f : M ⟶ N) (g : N ⟶ K) (k : Fin (n + 1)) :
     (f ≫ g).stepMap k = f.stepMap k ≫ g.stepMap k := (rfl)
 
-/-- A marked morphism is determined by its map on the top filtration step `Mₙ`. -/
+/-- A marked morphism is determined by its map on the top filtration step $`M_n`. -/
 theorem hom_ext_top {M N : MarkedFilteredModule P} {f g : M ⟶ N}
     (h : f.stepMap (Fin.last n) = g.stepMap (Fin.last n)) : f = g := by
   refine hom_ext fun k ↦ ?_
@@ -187,8 +197,9 @@ theorem isoMk_inv_stepMap {M N : MarkedFilteredModule P} (e : ∀ k, M.step k �
 
 /-! ### Split object -/
 
-/-- Recursive partial direct sum `0 ⊞ P₀ ⊞ ⋯ ⊞ P_{k-1}` with `splitStepAux P (k + 1) hk`
-definitionally equal to `splitStepAux P k _ ⊞ P ⟨k, hk⟩`. -/
+/-- Recursive partial direct sum $`0 \boxplus P_0 \boxplus \cdots \boxplus P_{k-1}` with
+{lean}`fun (k : ℕ) (hk : k + 1 ≤ n) => splitStepAux P (k + 1) hk` definitionally equal to
+$`\operatorname{splitStepAux}(P, k, \_) \boxplus P(\langle k, hk \rangle)`. -/
 -- Expose the recursive biproduct structure for downstream constructions.
 @[expose]
 def splitStepAux (P : Fin n → FrobeniusModuleCat σ) :
@@ -196,8 +207,8 @@ def splitStepAux (P : Fin n → FrobeniusModuleCat σ) :
   | 0, _ => 0
   | k + 1, hk => splitStepAux P k (Nat.le_of_succ_le hk) ⊞ P ⟨k, hk⟩
 
-/-- The canonical split marked filtered module associated to `P`, with step `k` equal to
-`0 ⊞ P₀ ⊞ ⋯ ⊞ P_{k-1}`. -/
+/-- The canonical split marked filtered module associated to {lean}`P`, with step $`k` equal to
+$`0 \boxplus P_0 \boxplus \cdots \boxplus P_{k-1}`. -/
 -- Expose the defining step objects to type the inclusion and projection formulas.
 @[expose]
 def split (P : Fin n → FrobeniusModuleCat σ) : MarkedFilteredModule P where
@@ -219,7 +230,7 @@ def split (P : Fin n → FrobeniusModuleCat σ) : MarkedFilteredModule P where
 
 /-! ### Transport of gradings and change-of-marking action -/
 
-/-- Transport marked filtered modules along graded isomorphisms `e i : P i ≅ Q i`. -/
+/-- Transport marked filtered modules along graded isomorphisms $`e i : P i \cong Q i`. -/
 -- Expose the unchanged steps and inclusions for the projection formulas.
 @[expose]
 def mapGrading (e : ∀ i, P i ≅ Q i) :
@@ -265,7 +276,8 @@ theorem mapGrading_trans_obj (e₁ : ∀ i, P i ≅ Q i) (e₂ : ∀ i, Q i ≅ 
       (mapGrading e₂).obj ((mapGrading e₁).obj M) := by
   cases M; simp [mapGrading, Category.assoc]
 
-/-- Componentwise isomorphism between `split P` and `split Q` induced by `e i : P i ≅ Q i`. -/
+/-- Componentwise isomorphism between {lean}`split P` and {lean}`split Q` induced by
+$`e i : P i \cong Q i`. -/
 def splitStepIso (e : ∀ i, P i ≅ Q i) :
     ∀ (k : ℕ) (hk : k ≤ n), splitStepAux P k hk ≅ splitStepAux Q k hk
   | 0, _ => Iso.refl (0 : FrobeniusModuleCat σ)
@@ -329,7 +341,8 @@ theorem nonempty_smul_split_iso (h : (i : Fin n) → Aut (P i)) :
     Nonempty (h • split P ≅ split P) :=
   ⟨mapGradingSplitIso fun i ↦ (h i).asIso⟩
 
-/-- Characterization of when a change of marking carries `M` into the isomorphism class of `N`. -/
+/-- Characterization of when a change of marking carries {lean}`M` into the isomorphism class of
+{lean}`N`. -/
 theorem nonempty_smul_iso_iff (h : (i : Fin n) → Aut (P i)) (M N : MarkedFilteredModule P) :
     Nonempty (h • M ≅ N) ↔
       ∃ (e : ∀ k : Fin (n + 1), M.step k ≅ N.step k),
@@ -466,8 +479,8 @@ theorem subsingleton_hom_step_of_subsingleton_gradedHom
       obtain ⟨c, hc⟩ := (M.shortExact i).exact.lift' (a - b) (Subsingleton.elim _ _)
       exact sub_eq_zero.mp (by rw [← hc, Subsingleton.elim c 0, Limits.zero_comp])
 
-/-- Under graded Hom-vanishing `Hom(Pⱼ, Pᵢ) = 0` for `i < j`, a marked morphism between two
-marked filtered modules is unique when it exists. -/
+/-- Under graded Hom-vanishing $`\operatorname{Hom}(P_j, P_i) = 0` for $`i < j`, a marked morphism
+between two marked filtered modules is unique when it exists. -/
 theorem subsingleton_hom_of_subsingleton_gradedHom
     (hHom : ∀ i j : Fin n, i < j → Subsingleton (P j ⟶ P i))
     (M N : MarkedFilteredModule P) : Subsingleton (M ⟶ N) := by
@@ -558,7 +571,7 @@ variable {S T : Type u} [CommRing S] [CommRing T] {τ : S →+* S} {υ : T →+*
   [PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} υ)]
 
 /-- Base change of a marked filtered module with projective graded pieces along a commuting ring
-homomorphism `f : R →+* S`. -/
+homomorphism {lean}`f : R →+* S`. -/
 -- Expose the step objects for the extension-of-scalars projection formulas.
 @[expose]
 def extendScalars (f : R →+* S) (hf : f.comp σ = τ.comp f)
@@ -654,8 +667,8 @@ def extendScalarsMapGradingIso (f : R →+* S) (hf : f.comp σ = τ.comp f)
       𝟙 _ := by
   rfl
 
-/-- Base change of `M` along the identity ring homomorphism is isomorphic to `M`
-after identifying the graded pieces via `extendScalarsId`. -/
+/-- Base change of {lean}`M` along the identity ring homomorphism is isomorphic to {lean}`M`
+after identifying the graded pieces via {name}`extendScalarsId`. -/
 def extendScalarsIdIso (h : (RingHom.id R).comp σ = σ.comp (RingHom.id R))
     [∀ i, Module.Projective R (P i).carrier] (M : MarkedFilteredModule P) :
     (mapGrading fun i ↦ (extendScalarsId h).app (P i)).obj
@@ -682,8 +695,8 @@ def extendScalarsIdIso (h : (RingHom.id R).comp σ = σ.comp (RingHom.id R))
       ((extendScalarsId h).app (M.step k)).inv := by
   rfl
 
-/-- Iterated base change of `M` is isomorphic to base change along the composite ring
-homomorphism after identifying the graded pieces via `extendScalarsComp`. -/
+/-- Iterated base change of {lean}`M` is isomorphic to base change along the composite ring
+homomorphism after identifying the graded pieces via {name}`extendScalarsComp`. -/
 def extendScalarsCompIso (f : R →+* S) (hf : f.comp σ = τ.comp f)
     (g : S →+* T) (hg : g.comp τ = υ.comp g)
     (hfg : (g.comp f).comp σ = υ.comp (g.comp f))
@@ -809,7 +822,8 @@ end AbelianBase
 
 end MarkedFilteredModule
 
-/-- The `u`-small type of isomorphism classes of marked filtered modules with graded pieces `P`. -/
+/-- The $`u`-small type of isomorphism classes of marked filtered modules with graded pieces
+{lean}`P`. -/
 def MarkedFormalTypeClasses (P : Fin n → FrobeniusModuleCat σ)
     [PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} σ)]
     [∀ i, Module.Projective R (P i).carrier] : Type u :=
@@ -833,8 +847,8 @@ theorem mk_eq_mk_iff {M N : MarkedFilteredModule P} :
     mk M = mk N ↔ Nonempty (M ≅ N) :=
   TauCeti.objectCode_eq_objectCode_iff
 
-/-- Since `MarkedFilteredModule P` is a groupoid, two modules have the same class iff there is a
-marked morphism between them. -/
+/-- Since {lean}`MarkedFilteredModule P` is a groupoid, two modules have the same class iff there is
+a marked morphism between them. -/
 theorem mk_eq_mk_iff_nonempty_hom {M N : MarkedFilteredModule P} :
     mk M = mk N ↔ Nonempty (M ⟶ N) :=
   mk_eq_mk_iff.trans Groupoid.isIsomorphic_iff_nonempty_hom
@@ -842,7 +856,7 @@ theorem mk_eq_mk_iff_nonempty_hom {M N : MarkedFilteredModule P} :
 theorem mk_surjective : Function.Surjective (mk (P := P)) :=
   TauCeti.objectCode_surjective
 
-/-- Induction principle for `MarkedFormalTypeClasses`. -/
+/-- Induction principle for {name}`MarkedFormalTypeClasses`. -/
 @[elab_as_elim]
 theorem induction {motive : MarkedFormalTypeClasses P → Prop}
     (h : ∀ M : MarkedFilteredModule P, motive (mk M)) (x : MarkedFormalTypeClasses P) :
@@ -876,7 +890,7 @@ def map {S : Type u} [CommRing S] {τ : S →+* S}
     map F (mk M) = mk (F.obj M) :=
   TauCeti.ObjectCode.map_objectCode F M
 
-/-- Transport isomorphism classes along graded isomorphisms `e i : P i ≅ Q i`. -/
+/-- Transport isomorphism classes along graded isomorphisms $`e i : P i \cong Q i`. -/
 def mapGrading (e : ∀ i, P i ≅ Q i) :
     MarkedFormalTypeClasses P → MarkedFormalTypeClasses Q :=
   map (MarkedFilteredModule.mapGrading e)
@@ -929,7 +943,7 @@ section BaseChange
 variable {S : Type u} [CommRing S] {τ : S →+* S}
   [PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} τ)]
 
-/-- Base change of isomorphism classes along a commuting ring homomorphism `f : R →+* S`. -/
+/-- Base change of isomorphism classes along a commuting ring homomorphism {lean}`f : R →+* S`. -/
 def extendScalars (f : R →+* S) (hf : f.comp σ = τ.comp f) :
     MarkedFormalTypeClasses P →
       MarkedFormalTypeClasses (fun i ↦ (FrobeniusModuleCat.extendScalars f hf).obj (P i)) :=
@@ -965,7 +979,7 @@ theorem extendScalars_smul (f : R →+* S) (hf : f.comp σ = τ.comp f)
   extendScalars_mapGrading f hf (fun i ↦ (h i).asIso) x
 
 /-- Base change along the identity ring homomorphism acts as the identity on classes after
-identifying the graded pieces via `extendScalarsId`. -/
+identifying the graded pieces via {name}`extendScalarsId`. -/
 theorem extendScalars_id (h : (RingHom.id R).comp σ = σ.comp (RingHom.id R))
     (x : MarkedFormalTypeClasses P) :
     mapGrading (Q := P) (fun i ↦ (extendScalarsId h).app (P i))
@@ -976,7 +990,7 @@ theorem extendScalars_id (h : (RingHom.id R).comp σ = σ.comp (RingHom.id R))
     exact ⟨MarkedFilteredModule.extendScalarsIdIso h M⟩
 
 /-- Iterated base change agrees on classes with base change along the composite ring homomorphism
-after identifying the graded pieces via `extendScalarsComp`. -/
+after identifying the graded pieces via {name}`extendScalarsComp`. -/
 theorem extendScalars_comp {T : Type u} [CommRing T] {υ : T →+* T}
     [PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} υ)]
     (f : R →+* S) (hf : f.comp σ = τ.comp f)
@@ -1015,7 +1029,7 @@ section ShortExact
 variable {R : Type u} [CommRing R] {σ : R →+* R}
   {P₀ P₁ E : FrobeniusModuleCat σ} {i : P₀ ⟶ E} {p : E ⟶ P₁} {w : i ≫ p = 0}
 
-/-- A short exact sequence gives the marked filtration with steps `0`, `P₀` and `E`. -/
+/-- A short exact sequence gives the marked filtration with steps $`0`, {lean}`P₀` and {lean}`E`. -/
 @[expose]
 def ofShortExact (h : (ShortComplex.mk i p w).ShortExact) :
     MarkedFilteredModule ![P₀, P₁] where
@@ -1141,8 +1155,9 @@ section TwoStep
 variable {R : Type u} [CommRing R] {σ : R ≃+* R}
   (P₀ P₁ : FrobeniusModuleCat (σ : R →+* R))
 
-/-- The two-step marked filtered module `0 → P₀ → cocycleExtension P₀ P₁ c → P₁ → 0` built from
-a splitting cocycle `c : P₁ →ₗ[R] P₀`. -/
+/-- The two-step marked filtered module
+$`0 \to P_0 \to \operatorname{cocycleExtension}(P_0, P_1, c) \to P_1 \to 0` built from a splitting
+cocycle {lean}`(c : P₁.carrier →ₗ[R] P₀.carrier)`. -/
 -- Expose the step objects since the inclusion and projection formulas depend on their types.
 @[expose]
 def MarkedFilteredModule.ofCocycle (c : P₁.carrier →ₗ[R] P₀.carrier) :
@@ -1195,7 +1210,7 @@ theorem nonempty_ofCocycle_zero_iso_split :
 end MarkedFilteredModule
 
 /-- Two cocycle-extension marked filtered modules are isomorphic iff their cocycles differ by a
-coboundary `homFrobeniusSubOne P₁ P₀`. -/
+coboundary {lean}`homFrobeniusSubOne P₁ P₀`. -/
 @[simp] theorem MarkedFilteredModule.nonempty_iso_ofCocycle_iff
     (c₁ c₂ : P₁.carrier →ₗ[R] P₀.carrier) :
     Nonempty (MarkedFilteredModule.ofCocycle P₀ P₁ c₁ ≅
@@ -1207,7 +1222,7 @@ coboundary `homFrobeniusSubOne P₁ P₀`. -/
     (cocycleExtensionShortComplex_shortExact P₀ P₁ c₂)
 
 /-- Two cocycle-extension marked classes coincide iff their cocycles differ by a coboundary
-`homFrobeniusSubOne P₁ P₀`. -/
+{lean}`homFrobeniusSubOne P₁ P₀`. -/
 theorem MarkedFormalTypeClasses.mk_ofCocycle_eq_iff
     [Module.Projective R P₀.carrier] [Module.Projective R P₁.carrier]
     (c₁ c₂ : P₁.carrier →ₗ[R] P₀.carrier) :

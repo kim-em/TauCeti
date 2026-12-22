@@ -11,56 +11,67 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Coproducts.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Sesquilinear
 import TauCeti.Algebra.Polynomial.Laurent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The q-Euler form between graded projectives and finite graded modules
 
-Let `A` be a finite-dimensional algebra over a field `k`, graded by `𝒜 : ℤ → Submodule k A`. A
-finitely generated graded projective `P` has no higher Ext, and its graded maps into the shifts
-`M{j}` of a finite graded module `M` vanish for all but finitely many `j`. Hence every such pair
-is graded Euler-admissible, and the q-Euler characteristic descends to a form
+Let $`A` be a finite-dimensional algebra over a field $`k`, graded by
+$`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)`. A finitely generated graded
+projective $`P` has no higher Ext, and its graded maps into the shifts $`M\{j\}` of a finite graded
+module $`M` vanish for all but finitely many $`j`. Hence every such pair is graded Euler-admissible,
+and the q-Euler characteristic descends to a form
 
-```text
+```
 χ_q : K₀^gr(proj A) × G₀^gr(mod A) ⟶ ℤ[q,q⁻¹],
 ```
 
 q-antilinear in the first variable and q-linear in the second. It is defined on the same
-Laurent Grothendieck groups as the graded Cartan map `TauCeti.gradedCartanMap`.
+Laurent Grothendieck groups as the graded Cartan map {name}`TauCeti.gradedCartanMap`.
 
-For an idempotent `f` of degree zero, a graded map `Af ⟶ M` is determined by the image of `f`,
-which can be any vector of `f • M₀`. Therefore
-`χ_q(Af, M) = ∑ⱼ q⁻ʲ dim_k(f • M₋ⱼ) = ∑ₚ dim_k(f • Mₚ) qᵖ`: pairing against `[Af]` is the
-idempotent coordinate `TauCeti.gradedIdempotentCoordinate`. In particular, if the degree-zero
-idempotents `eᵢ` cut out graded simples `Sᵢ` with `gdim(eᵢ • Sⱼ) = 0` for `i ≠ j`, then
-`χ_q([A eᵢ], [Sⱼ])` is `gdim(eᵢ • Sᵢ)` on the diagonal and `0` off it. When moreover every
-`gdim(eᵢ • Sᵢ) = 1`, the classes `[A eᵢ]` pair with `G₀^gr(mod A)` as the coordinate
-functionals of the graded simple-class basis. This is the graded form of the duality between
-projective covers and simples.
+For an idempotent $`f` of degree zero, a graded map $`Af \longrightarrow M` is determined by the
+image of $`f`, which can be any vector of $`f \cdot M_0`. Therefore
+$`\chi_q(Af, M) = \sum_j q^{-j} \dim_k(f \cdot M_{-j}) = \sum_p \dim_k(f \cdot M_p) q^p`: pairing
+against $`[Af]` is the idempotent coordinate {name}`TauCeti.gradedIdempotentCoordinate`. In
+particular, if the degree-zero idempotents $`e_i` cut out graded simples $`S_i` with
+$`\operatorname{gdim}(e_i \cdot S_j) = 0` for $`i \ne j`, then $`\chi_q([A e_i], [S_j])` is
+$`\operatorname{gdim}(e_i \cdot S_i)` on the diagonal and $`0` off it. When moreover every
+$`\operatorname{gdim}(e_i \cdot S_i) = 1`, the classes $`[A e_i]` pair with
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)` as the coordinate functionals of the graded simple-class
+basis. This is the graded form of the duality between projective covers and simples.
 
 ## Main definitions
 
-* `TauCeti.gradedProjectiveExtEulerTarget`: the q-Euler pairing `K₀^gr(proj A) → ℤ[q,q⁻¹]` against
-  any fixed finite-dimensional graded module `N`, defined without assuming `A` is
-  finite-dimensional over `k`.
-* `TauCeti.gradedProjectiveExtEuler`: the q-Euler form `K₀^gr(proj A) × G₀^gr(mod A) → ℤ[q,q⁻¹]`.
+* {forward}`TauCeti.gradedProjectiveExtEulerTarget`: the q-Euler pairing
+  $`K_0^{\mathrm{gr}}(\operatorname{proj} A) \to \mathbb{Z}[q,q^{-1}]` against any fixed
+  finite-dimensional graded module $`N`, defined without assuming $`A` is finite-dimensional over
+  $`k`.
+* {forward}`TauCeti.gradedProjectiveExtEuler`: the q-Euler form
+  $`K_0^{\mathrm{gr}}(\operatorname{proj} A) \times G_0^{\mathrm{gr}}(\operatorname{mod} A) \to \mathbb{Z}[q,q^{-1}]`.
 
 ## Main results
 
-* `TauCeti.isGradedEulerAdmissible_gradedFiniteProjectiveModules_of_finite` and
-  `TauCeti.isGradedEulerAdmissibleOn_gradedFiniteProjectiveModules_gradedFiniteModules`: finite
-  graded projectives and finite-dimensional (in particular, finite when `A` is finite-dimensional)
-  graded modules form graded Euler-admissible pairs.
-* `TauCeti.gradedExtEuler_ofIdeal_span_singleton`: `χ_q(Af, M) = ∑ₚ dim_k(f • Mₚ) qᵖ`.
-* `TauCeti.gradedProjectiveExtEuler_ofIdeal_span_singleton`: pairing against `[Af]` is the
-  idempotent coordinate of `f`.
-* `TauCeti.gradedExtEulerSesquilinear_gradedCartanMap`: when every pair of finite graded modules is
-  graded Euler-admissible, `χ_q(c x, y) = χ_q(x, y)` for the graded Cartan map `c`.
-* `TauCeti.gradedProjectiveExtEuler_basis`: `χ_q([A eᵢ], [Sⱼ])` is `gdim(eᵢ • Sᵢ)` if `i = j` and
-  `0` otherwise.
-* `TauCeti.gradedProjectiveExtEuler_ofIdeal_span_singleton_eq_mul_repr`: pairing against
-  `[A eᵢ]` is `gdim(eᵢ • Sᵢ)` times the `i`th coordinate in the graded simple-class basis.
-* `TauCeti.gradedProjectiveExtEuler_ofIdeal_span_singleton_eq_repr`: when every
-  `gdim(eᵢ • Sᵢ) = 1`, pairing against `[A eᵢ]` is the `i`th simple-class coordinate.
+* {forward}`TauCeti.isGradedEulerAdmissible_gradedFiniteProjectiveModules_of_finite` and
+  {forward}`TauCeti.isGradedEulerAdmissibleOn_gradedFiniteProjectiveModules_gradedFiniteModules`:
+  finite graded projectives and finite-dimensional (in particular, finite when $`A` is
+  finite-dimensional) graded modules form graded Euler-admissible pairs.
+* {forward}`TauCeti.gradedExtEuler_ofIdeal_span_singleton`:
+  $`\chi_q(Af, M) = \sum_p \dim_k(f \cdot M_p) q^p`.
+* {forward}`TauCeti.gradedProjectiveExtEuler_ofIdeal_span_singleton`: pairing against $`[Af]` is the
+  idempotent coordinate of $`f`.
+* {forward}`TauCeti.gradedExtEulerSesquilinear_gradedCartanMap`: when every pair of finite graded
+  modules is graded Euler-admissible, $`\chi_q(c x, y) = \chi_q(x, y)` for the graded Cartan map
+  $`c`.
+* {forward}`TauCeti.gradedProjectiveExtEuler_basis`: $`\chi_q([A e_i], [S_j])` is
+  $`\operatorname{gdim}(e_i \cdot S_i)` if $`i = j` and $`0` otherwise.
+* {forward}`TauCeti.gradedProjectiveExtEuler_ofIdeal_span_singleton_eq_mul_repr`: pairing against
+  $`[A e_i]` is $`\operatorname{gdim}(e_i \cdot S_i)` times the $`i`th coordinate in the graded
+  simple-class basis.
+* {forward}`TauCeti.gradedProjectiveExtEuler_ofIdeal_span_singleton_eq_repr`: when every
+  $`\operatorname{gdim}(e_i \cdot S_i) = 1`, pairing against $`[A e_i]` is the $`i`th simple-class
+  coordinate.
 
 ## References
 
@@ -70,7 +81,7 @@ projective covers and simples.
 * Ibrahim Assem, Daniel Simson and Andrzej Skowroński, *Elements of the Representation Theory of
   Associative Algebras I*, Chapter III, Section 3, for the ungraded pairing of projective covers
   with simple modules.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded free and
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded free and
   projective modules.
 -/
 
@@ -111,12 +122,12 @@ theorem gradedExtEuler_directSumObj [HasExt.{w} (GradedModuleCat.{max uJ v} 𝒜
   intro j _
   rw [gradedExtEuler_projective, coeff_targetShiftGradedDimension]
 
-/-! ### Evaluation against `Af` -/
+/-! ### Evaluation against $`Af` -/
 
-/-- **The q-Euler characteristic against `Af` is the idempotent graded dimension**: for an
-idempotent `f` of degree zero and a finite-dimensional graded module `M`,
-`χ_q(Af, M) = ∑ₚ dim_k(f • Mₚ) qᵖ`. This holds for every admissibility witness and every
-`HasExt` instance. -/
+/-- *The q-Euler characteristic against $`Af` is the idempotent graded dimension*: for an idempotent
+{lean}`f` of degree zero and a finite-dimensional graded module {lean}`M`,
+$`\chi_q(Af, M) = \sum_p \dim_k(f \cdot M_p) q^p`. This holds for every admissibility witness and
+every {name}`HasExt` instance. -/
 @[simp]
 theorem gradedExtEuler_ofIdeal_span_singleton [HasExt.{w} (GradedModuleCat.{uA} 𝒜)] {f : A}
     (hf : IsIdempotentElem f) (hf₀ : f ∈ 𝒜 0) (hI : (Ideal.span {f} : Ideal A).IsHomogeneous 𝒜)
@@ -134,7 +145,7 @@ theorem gradedExtEuler_ofIdeal_span_singleton [HasExt.{w} (GradedModuleCat.{uA} 
 /-! ### Pairing with a finite-dimensional target -/
 
 /-- Any finite graded projective and any finite-dimensional graded module form a graded
-Euler-admissible pair, without assuming the algebra is finite-dimensional over `k`. -/
+Euler-admissible pair, without assuming the algebra is finite-dimensional over {lean}`k`. -/
 theorem isGradedEulerAdmissible_gradedFiniteProjectiveModules_of_finite
     [HasExt.{w} (GradedModuleCat.{uA} 𝒜)]
     {P : GradedModuleCat.{uA} 𝒜} (hP : gradedFiniteProjectiveModules 𝒜 P)
@@ -146,23 +157,25 @@ theorem isGradedEulerAdmissible_gradedFiniteProjectiveModules_of_finite
     ((GradedModuleCat.hasFiniteLaurentSupport_hom_shiftObj P N).of_equiv fun j ↦
       (GradedModuleCat.homShiftPowEquiv 𝒜 P N j).symm)
 
-/-- **The q-Euler pairing against a fixed finite-dimensional graded module**,
-`K₀^gr(proj A) → ℤ[q,q⁻¹]`. It is `q`-antilinear in the projective class and sends `[P]` to
-`χ_q(P, N)`, with no finite-dimensionality or `HasExt` assumption on `A`. It is the
-`q ↦ q⁻¹`-conjugate of `TauCeti.gradedHomShiftCoordinate N`. -/
+/-- *The q-Euler pairing against a fixed finite-dimensional graded module*,
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A) \to \mathbb{Z}[q,q^{-1}]`. It is $`q`-antilinear in the
+projective class and sends $`[P]` to $`\chi_q(P, N)`, with no finite-dimensionality or
+{name}`HasExt` assumption on {lean}`A`. It is the $`q \mapsto q^{-1}`-conjugate of
+{lean}`TauCeti.gradedHomShiftCoordinate N`. -/
 def gradedProjectiveExtEulerTarget (N : GradedModuleCat.{uA} 𝒜) [Module.Finite k N] :
     LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)
       →ₛₗ[(LaurentPolynomial.invert (R := ℤ)).toRingEquiv.toRingHom] LaurentPolynomial ℤ :=
   (LaurentPolynomial.invert (R := ℤ)).toRingEquiv.toRingHom.toSemilinearMap.comp
     (gradedHomShiftCoordinate N)
 
-/-- `gradedProjectiveExtEulerTarget N` is the conjugate of `gradedHomShiftCoordinate N`. -/
+/-- {lean}`gradedProjectiveExtEulerTarget N` is the conjugate of {lean}`gradedHomShiftCoordinate N`.
+-/
 theorem gradedProjectiveExtEulerTarget_apply (N : GradedModuleCat.{uA} 𝒜) [Module.Finite k N]
     (x : LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) :
     gradedProjectiveExtEulerTarget N x = invert (gradedHomShiftCoordinate N x) := by
   rw [gradedProjectiveExtEulerTarget, LinearMap.comp_apply, invert_toSemilinearMap_apply]
 
-/-- Evaluating `gradedProjectiveExtEulerTarget N` on `[P]` gives `χ_q(P, N)`. -/
+/-- Evaluating {lean}`gradedProjectiveExtEulerTarget N` on $`[P]` gives $`\chi_q(P, N)`. -/
 @[simp]
 theorem gradedProjectiveExtEulerTarget_of [HasExt.{w} (GradedModuleCat.{uA} 𝒜)]
     (N : GradedModuleCat.{uA} 𝒜) [Module.Finite k N]
@@ -175,7 +188,8 @@ theorem gradedProjectiveExtEulerTarget_of [HasExt.{w} (GradedModuleCat.{uA} 𝒜
   rw [invert_apply, coeff_gradedDimension, coeff_targetShiftGradedDimension,
     (GradedModuleCat.homShiftPowEquiv 𝒜 P.obj N (-p)).finrank_eq]
 
-/-- Evaluating `gradedProjectiveExtEulerTarget N` on `[Af]` gives `gdim(f • N)`. -/
+/-- Evaluating {lean}`gradedProjectiveExtEulerTarget N` on $`[Af]` gives
+$`\operatorname{gdim}(f \cdot N)`. -/
 @[simp]
 theorem gradedProjectiveExtEulerTarget_ofIdeal_span_singleton {f : A}
     (hf : IsIdempotentElem f) (hf₀ : f ∈ 𝒜 0) (hI : (Ideal.span {f} : Ideal A).IsHomogeneous 𝒜)
@@ -192,7 +206,7 @@ theorem gradedProjectiveExtEulerTarget_ofIdeal_span_singleton {f : A}
 
 variable [Module.Finite k A]
 
-/-- **Finite graded projectives and finite graded modules form graded Euler-admissible pairs**:
+/-- *Finite graded projectives and finite graded modules form graded Euler-admissible pairs*:
 higher Ext out of a projective vanishes, and its graded Hom spaces into the shifts of a finite
 graded module have finite Laurent support. -/
 theorem isGradedEulerAdmissibleOn_gradedFiniteProjectiveModules_gradedFiniteModules
@@ -209,9 +223,10 @@ theorem isGradedEulerAdmissibleOn_gradedFiniteProjectiveModules_gradedFiniteModu
 variable [HasExt.{uA} (GradedModuleCat.{uA} 𝒜)]
 
 variable (𝒜) in
-/-- **The q-Euler form between graded projectives and finite graded modules**,
-`K₀^gr(proj A) × G₀^gr(mod A) → ℤ[q,q⁻¹]`. It is q-antilinear in the first variable and q-linear
-in the second, and its value on two classes is the graded Ext-Euler characteristic. -/
+/-- *The q-Euler form between graded projectives and finite graded modules*,
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A) \times G_0^{\mathrm{gr}}(\operatorname{mod} A) \to \mathbb{Z}[q,q^{-1}]`.
+It is q-antilinear in the first variable and q-linear in the second, and its value on two classes is
+the graded Ext-Euler characteristic. -/
 def gradedProjectiveExtEuler :
     LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)
       →ₛₗ[(LaurentPolynomial.invert (R := ℤ)).toRingEquiv.toRingHom]
@@ -239,8 +254,8 @@ theorem gradedProjectiveExtEuler_of_of (P : (gradedFiniteProjectiveModules 𝒜)
           P.property M.property) :=
   gradedExtEulerSesquilinear_of_of _ _ _ _ _ P M
 
-/-- Over a finite-dimensional algebra, pairing a projective class `x` against `[M]` in `G₀^gr`
-coincides with `gradedProjectiveExtEulerTarget M.obj x`. -/
+/-- Over a finite-dimensional algebra, pairing a projective class {lean}`x` against $`[M]` in
+$`G_0^{\mathrm{gr}}` coincides with {lean}`gradedProjectiveExtEulerTarget M.obj x`. -/
 theorem gradedProjectiveExtEuler_of_right
     (x : LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜))
     (M : (gradedFiniteModules 𝒜).FullSubcategory) :
@@ -264,8 +279,9 @@ theorem gradedProjectiveExtEuler_of_right
   rw [hφ] at hx
   rw [gradedProjectiveExtEulerTarget_apply, ← hx, involutive_invert]
 
-/-- **Pairing against `[Af]` is the idempotent coordinate of `f`**: for an idempotent `f` of degree
-zero, `χ_q([Af], -)` is the `ℤ[q,q⁻¹]`-linear map sending `[M]` to `∑ₚ dim_k(f • Mₚ) qᵖ`. -/
+/-- *Pairing against $`[Af]` is the idempotent coordinate of {lean}`f`*: for an idempotent {lean}`f`
+of degree zero, $`\chi_q([Af], -)` is the $`\mathbb{Z}[q,q^{-1}]`-linear map sending $`[M]` to
+$`\sum_p \dim_k(f \cdot M_p) q^p`. -/
 @[simp]
 theorem gradedProjectiveExtEuler_ofIdeal_span_singleton {f : A} (hf : IsIdempotentElem f)
     (hf₀ : f ∈ 𝒜 0) (hI : (Ideal.span {f} : Ideal A).IsHomogeneous 𝒜) :
@@ -277,9 +293,9 @@ theorem gradedProjectiveExtEuler_ofIdeal_span_singleton {f : A} (hf : IsIdempote
   rw [gradedProjectiveExtEuler_of_of, gradedIdempotentCoordinate_of]
   exact gradedExtEuler_ofIdeal_span_singleton hf hf₀ hI M.obj _
 
-/-- **The q-Euler form is compatible with the graded Cartan map**: if every pair of finite graded
-modules is graded Euler-admissible, then pairing the image of a projective class `x` under the
-graded Cartan map against `y` gives the projective/module q-Euler form `χ_q(x, y)`. -/
+/-- *The q-Euler form is compatible with the graded Cartan map*: if every pair of finite graded
+modules is graded Euler-admissible, then pairing the image of a projective class {lean}`x` under the
+graded Cartan map against {lean}`y` gives the projective/module q-Euler form $`\chi_q(x, y)`. -/
 @[simp]
 theorem gradedExtEulerSesquilinear_gradedCartanMap
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)
@@ -319,9 +335,10 @@ variable {I : Type uI} (S : I → (gradedFiniteModules 𝒜).FullSubcategory) {e
   (hne : Pairwise fun i j => (S j).obj.smulGradedDimension (e i) = 0)
 
 include he₀ hne in
-/-- **Diagonal pairing under the q-Euler form**: if the finite graded modules `Sⱼ` and the
-degree-zero idempotents `eᵢ` satisfy `gdim(eᵢ • Sⱼ) = 0` for `i ≠ j`, then
-`χ_q([A eᵢ], [Sⱼ])` is `gdim(eᵢ • Sᵢ)` for `i = j` and `0` otherwise. -/
+/-- *Diagonal pairing under the q-Euler form*: if the finite graded modules $`S_j` and the
+degree-zero idempotents $`e_i` satisfy $`\operatorname{gdim}(e_i \cdot S_j) = 0` for $`i \ne j`,
+then $`\chi_q([A e_i], [S_j])` is $`\operatorname{gdim}(e_i \cdot S_i)` for $`i = j` and $`0`
+otherwise. -/
 @[simp]
 theorem gradedProjectiveExtEuler_basis [DecidableEq I] (i j : I) :
     gradedProjectiveExtEuler 𝒜 (LaurentK0.of.{uA} _
@@ -335,10 +352,11 @@ theorem gradedProjectiveExtEuler_basis [DecidableEq I] (i j : I) :
   · rw [hij]
   · exact hne hij
 
-/-- **Pairing against `[A eᵢ]` is a multiple of the `i`th simple-class coordinate**: for an
-exhaustive family of graded simples `Sᵢ` cut out by degree-zero idempotents `eᵢ` with nonzero
-diagonal graded dimensions, `χ_q([A eᵢ], x)` is `gdim(eᵢ • Sᵢ)` times the `i`th coordinate of `x`
-in the graded simple-class basis of `G₀^gr(mod A)`. -/
+/-- *Pairing against $`[A e_i]` is a multiple of the {lean}`i`th simple-class coordinate*: for an
+exhaustive family of graded simples $`S_i` cut out by degree-zero idempotents $`e_i` with nonzero
+diagonal graded dimensions, $`\chi_q([A e_i], x)` is $`\operatorname{gdim}(e_i \cdot S_i)` times the
+{lean}`i`th coordinate of {lean}`x` in the graded simple-class basis of
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)`. -/
 theorem gradedProjectiveExtEuler_ofIdeal_span_singleton_eq_mul_repr
     (hself : ∀ i, (S i).obj.smulGradedDimension (e i) ≠ 0) (hS : IsExhaustiveGradedSimpleFamily S)
     (i : I) (x : LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜)) :
@@ -352,10 +370,11 @@ theorem gradedProjectiveExtEuler_ofIdeal_span_singleton_eq_mul_repr
 
 variable (hself : ∀ i, (S i).obj.smulGradedDimension (e i) = 1)
 
-/-- **Pairing against `[A eᵢ]` is the `i`th simple-class coordinate**: for an exhaustive family of
-graded simples `Sᵢ` cut out by degree-zero idempotents `eᵢ` with `gdim(eᵢ • Sⱼ) = δᵢⱼ`, the form
-`χ_q([A eᵢ], -)` is the `i`th coordinate functional of the graded simple-class basis of
-`G₀^gr(mod A)`. -/
+/-- *Pairing against $`[A e_i]` is the {lean}`i`th simple-class coordinate*: for an exhaustive
+family of graded simples $`S_i` cut out by degree-zero idempotents $`e_i` with
+$`\operatorname{gdim}(e_i \cdot S_j) = \delta_{ij}`, the form $`\chi_q([A e_i], -)` is the
+{lean}`i`th coordinate functional of the graded simple-class basis of
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)`. -/
 @[simp]
 theorem gradedProjectiveExtEuler_ofIdeal_span_singleton_eq_repr
     (hS : IsExhaustiveGradedSimpleFamily S) (i : I)

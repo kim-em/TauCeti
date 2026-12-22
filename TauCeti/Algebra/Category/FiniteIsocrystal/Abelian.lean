@@ -9,18 +9,22 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.AbelianImages
 public import TauCeti.Algebra.Category.FiniteIsocrystal.Basic
 public import TauCeti.LinearAlgebra.FiniteDimensional.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abelian category of finite isocrystals
 
-Let `D` be a finite isocrystal over `(L, σ)`. A subspace `W` of `D` is *Frobenius-stable* if
-`Φ x ∈ W` for every `x ∈ W`. Since `Φ` is injective and `σ`-semilinear for an automorphism `σ`,
-and `W` is finite-dimensional, `Φ` then maps `W` bijectively onto itself. So `W` carries the
-sub-isocrystal `D.sub W hW` and `D ⧸ W` carries the quotient isocrystal `D.quotient W hW`.
+Let $`D` be a finite isocrystal over $`(L, \sigma)`. A subspace $`W` of $`D` is _Frobenius-stable_
+if $`\Phi x \in W` for every $`x \in W`. Since $`\Phi` is injective and $`\sigma`-semilinear for an
+automorphism $`\sigma`, and $`W` is finite-dimensional, $`\Phi` then maps $`W` bijectively onto
+itself. So $`W` carries the sub-isocrystal $`\operatorname{sub}(D, W)` and $`D / W` carries the
+quotient isocrystal $`\operatorname{quotient}(D, W)`.
 
 The kernel and the range of the underlying linear map of a morphism of finite isocrystals are
 Frobenius-stable, and the corresponding sub-isocrystal and quotient isocrystal are a kernel and a
-cokernel in the category of finite isocrystals. The forgetful functor to `L`-vector spaces
+cokernel in the category of finite isocrystals. The forgetful functor to $`L`-vector spaces
 preserves them; as it is faithful and reflects isomorphisms, the coimage-image comparison
 morphisms are isomorphisms, so the category of finite isocrystals is abelian. This is the
 setting of the Dieudonné–Manin classification: simplicity of the standard blocks, vanishing of
@@ -29,27 +33,30 @@ this abelian category.
 
 ## Main definitions
 
-* `TauCeti.FiniteIsocrystal.sub` and `TauCeti.FiniteIsocrystal.quotient`: the sub-isocrystal on
-  a Frobenius-stable subspace and the quotient isocrystal by it, with the inclusion
-  `TauCeti.FiniteIsocrystal.subι` and the projection `TauCeti.FiniteIsocrystal.quotientπ`.
-* `TauCeti.FiniteIsocrystal.kernelFork` and `TauCeti.FiniteIsocrystal.cokernelCofork`: the
-  concrete kernel and cokernel of a morphism.
+* {forward}`TauCeti.FiniteIsocrystal.sub` and {forward}`TauCeti.FiniteIsocrystal.quotient`: the
+  sub-isocrystal on a Frobenius-stable subspace and the quotient isocrystal by it, with the
+  inclusion {forward}`TauCeti.FiniteIsocrystal.subι` and the projection
+  {forward}`TauCeti.FiniteIsocrystal.quotientπ`.
+* {forward}`TauCeti.FiniteIsocrystal.kernelFork` and
+  {forward}`TauCeti.FiniteIsocrystal.cokernelCofork`: the concrete kernel and cokernel of a
+  morphism.
 
 ## Main results
 
-* `TauCeti.FiniteIsocrystal.frobenius_restrict_bijective`: the Frobenius maps a Frobenius-stable
-  subspace bijectively onto itself.
-* `TauCeti.FiniteIsocrystal.kernelIsLimit` and `TauCeti.FiniteIsocrystal.cokernelIsColimit`: the
-  concrete kernel and cokernel are a kernel and a cokernel.
-* `TauCeti.FiniteIsocrystal.mono_iff_injective` and
-  `TauCeti.FiniteIsocrystal.epi_iff_surjective`: monomorphisms and epimorphisms are the morphisms
-  with injective and surjective underlying linear maps.
-* The category of finite isocrystals is abelian, and the forgetful functor to `ModuleCat L`
-  preserves kernels and cokernels.
+* {forward}`TauCeti.FiniteIsocrystal.frobenius_restrict_bijective`: the Frobenius maps a
+  Frobenius-stable subspace bijectively onto itself.
+* {forward}`TauCeti.FiniteIsocrystal.kernelIsLimit` and
+  {forward}`TauCeti.FiniteIsocrystal.cokernelIsColimit`: the concrete kernel and cokernel are a
+  kernel and a cokernel.
+* {forward}`TauCeti.FiniteIsocrystal.mono_iff_injective` and
+  {forward}`TauCeti.FiniteIsocrystal.epi_iff_surjective`: monomorphisms and epimorphisms are the
+  morphisms with injective and surjective underlying linear maps.
+* The category of finite isocrystals is abelian, and the forgetful functor to {name}`ModuleCat` of
+  $`L`-modules preserves kernels and cokernels.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), §8.2.3.
 -/
 
@@ -256,8 +263,8 @@ instance :
 end Preserves
 
 /-- The coimage-image comparison morphisms of finite isocrystals are isomorphisms: the forgetful
-functor to `ModuleCat L` preserves kernels and cokernels, so it carries them to the comparison
-isomorphisms of the abelian category `ModuleCat L`, and it reflects isomorphisms. -/
+functor to {lean}`ModuleCat L` preserves kernels and cokernels, so it carries them to the comparison
+isomorphisms of the abelian category {lean}`ModuleCat L`, and it reflects isomorphisms. -/
 instance isIso_coimageImageComparison {D D' : FiniteIsocrystal.{u} σ} (f : D ⟶ D') :
     IsIso (Abelian.coimageImageComparison f) := by
   let F := forget₂ (FiniteIsocrystal.{u} σ) (ModuleCat.{u} L)

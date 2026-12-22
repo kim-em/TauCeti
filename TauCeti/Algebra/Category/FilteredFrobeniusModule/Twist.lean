@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twists of filtered Frobenius modules
 
-The *twist* `M(j)` of a filtered Frobenius module `M` by an integer `j` has the same underlying
-module, the shifted filtration `Fil^i M(j) = Fil^(i - j) M` and the divided Frobenius maps
-`φ^i_{M(j)} = φ^(i - j)_M`. It moves the filtration jumps up by `j`, so an object supported in
-`[a, b]` becomes one supported in `[a + j, b + j]`; it is the filtered counterpart of a Tate
-twist. Twisting by `j` does not change the morphisms, and it is an autoequivalence of the
-category of filtered Frobenius modules with inverse the twist by `-j`.
+The _twist_ $`M(j)` of a filtered Frobenius module $`M` by an integer $`j` has the same underlying
+module, the shifted filtration $`\operatorname{Fil}^i M(j) = \operatorname{Fil}^{i - j} M` and the
+divided Frobenius maps $`\varphi^i_{M(j)} = \varphi^{i - j}_M`. It moves the filtration jumps up by
+$`j`, so an object supported in $`[a, b]` becomes one supported in $`[a + j, b + j]`; it is the
+filtered counterpart of a Tate twist. Twisting by $`j` does not change the morphisms, and it is an
+autoequivalence of the category of filtered Frobenius modules with inverse the twist by $`-j`.
 
 ## Main definitions
 
-* `TauCeti.FilteredFrobeniusModule.twist M j`: the twist `M(j)`.
-* `TauCeti.FilteredFrobeniusModule.twistFunctor j`: the twist as an endofunctor.
-* `TauCeti.FilteredFrobeniusModule.twistFunctorZeroIso` and
-  `TauCeti.FilteredFrobeniusModule.twistFunctorAddIso`: `M(0) ≅ M` and `M(j)(k) ≅ M(j + k)`,
-  naturally in `M`.
+* {forward}`TauCeti.FilteredFrobeniusModule.twist` applied to $`M` and $`j`: the twist $`M(j)`.
+* {forward}`TauCeti.FilteredFrobeniusModule.twistFunctor` applied to $`j`: the twist as an
+  endofunctor.
+* {forward}`TauCeti.FilteredFrobeniusModule.twistFunctorZeroIso` and
+  {forward}`TauCeti.FilteredFrobeniusModule.twistFunctorAddIso`: $`M(0) \cong M` and
+  $`M(j)(k) \cong M(j + k)`, naturally in $`M`.
 
 ## Main results
 
-* `TauCeti.FilteredFrobeniusModule.isSupportedIn_twist_iff`: `M(j)` is supported in `[a, b]`
-  iff `M` is supported in `[a - j, b - j]`.
-* `TauCeti.FilteredFrobeniusModule.isGenerating_twist_iff`: `M(j)` is generating iff `M` is.
+* {forward}`TauCeti.FilteredFrobeniusModule.isSupportedIn_twist_iff`: $`M(j)` is supported in
+  $`[a, b]` iff $`M` is supported in $`[a - j, b - j]`.
+* {forward}`TauCeti.FilteredFrobeniusModule.isGenerating_twist_iff`: $`M(j)` is generating iff $`M`
+  is.
 * The twist functor is an equivalence.
 
 ## References
 
-* J.-M. Fontaine and G. Laffaille, *Construction de représentations p-adiques*, Ann. Sci. École
+* J.-M. Fontaine and G. Laffaille, _Construction de représentations p-adiques_, Ann. Sci. École
   Norm. Sup. (4) 15 (1982), §§3.2 and 5.
 -/
 
@@ -48,8 +53,9 @@ namespace TauCeti.FilteredFrobeniusModule
 
 variable {W : Type u} [CommRing W] {σ : W →+* W} {ϖ : W}
 
-/-- The twist `M(j)` of a filtered Frobenius module: the same module with
-`Fil^i M(j) = Fil^(i - j) M` and `φ^i_{M(j)} = φ^(i - j)_M`. -/
+/-- The twist $`M(j)` of a filtered Frobenius module: the same module with
+$`\operatorname{Fil}^i M(j) = \operatorname{Fil}^{i - j} M` and
+$`\varphi^i_{M(j)} = \varphi^{i - j}_M`. -/
 abbrev twist (M : FilteredFrobeniusModule.{v} σ ϖ) (j : ℤ) : FilteredFrobeniusModule.{v} σ ϖ where
   toModuleCat := M.toModuleCat
   fil i := M.fil (i - j)
@@ -74,25 +80,25 @@ theorem twist_fil (i : ℤ) : (M.twist j).fil i = M.fil (i - j) := (rfl)
 theorem twist_phi (i : ℤ) (x : M) (hx : x ∈ (M.twist j).fil i) :
     (M.twist j).phi i ⟨x, hx⟩ = M.phi (i - j) ⟨x, hx⟩ := (rfl)
 
-/-- `M(j)` is supported in `[a, b]` iff `M` is supported in `[a - j, b - j]`. -/
+/-- $`M(j)` is supported in $`[a, b]` iff {lean}`M` is supported in $`[a - j, b - j]`. -/
 @[simp]
 theorem isSupportedIn_twist_iff (a b : ℤ) :
     (M.twist j).IsSupportedIn a b ↔ M.IsSupportedIn (a - j) (b - j) := by
   simp only [isSupportedIn_iff, sub_add_eq_add_sub]
 
-/-- `M(j)` is supported in `[a + j, b + j]` iff `M` is supported in `[a, b]`. -/
+/-- $`M(j)` is supported in $`[a + j, b + j]` iff {lean}`M` is supported in $`[a, b]`. -/
 theorem isSupportedIn_twist_add_iff (a b : ℤ) :
     (M.twist j).IsSupportedIn (a + j) (b + j) ↔ M.IsSupportedIn a b := by
   simp [isSupportedIn_twist_iff]
 
-/-- `M(j)` is generating iff `M` is. -/
+/-- $`M(j)` is generating iff {lean}`M` is. -/
 @[simp]
 theorem isGenerating_twist_iff : (M.twist j).IsGenerating ↔ M.IsGenerating := by
   simp only [isGenerating_iff]
   exact Iff.of_eq (congrArg (fun s => Submodule.span W s = ⊤)
     ((Equiv.subRight j).iSup_comp (g := fun i => Set.range (M.phi i))))
 
-/-- The twist by `j` as an endofunctor: it does not change underlying linear maps. -/
+/-- The twist by {lean}`j` as an endofunctor: it does not change underlying linear maps. -/
 @[expose]
 def twistFunctor : FilteredFrobeniusModule.{v} σ ϖ ⥤ FilteredFrobeniusModule.{v} σ ϖ where
   obj M := M.twist j
@@ -105,11 +111,11 @@ theorem twistFunctor_obj : (twistFunctor j).obj M = M.twist j := (rfl)
 theorem twistFunctor_map_hom {M N : FilteredFrobeniusModule.{v} σ ϖ} (f : M ⟶ N) :
     ((twistFunctor j).map f).hom = f.hom := (rfl)
 
-/-- `M(0) ≅ M`, by the identity of the underlying module. -/
+/-- $`M(0) \cong M`, by the identity of the underlying module. -/
 def twistZeroIso : M.twist 0 ≅ M :=
   isoMk (LinearEquiv.refl W M) (fun i => by simp) fun i _ _ => M.phi_congr (sub_zero i) _ _
 
-/-- `M(j)(k) ≅ M(j + k)`, by the identity of the underlying module. -/
+/-- $`M(j)(k) \cong M(j + k)`, by the identity of the underlying module. -/
 def twistTwistIso : (M.twist j).twist k ≅ M.twist (j + k) :=
   isoMk (LinearEquiv.refl W M) (fun i => by simp [sub_sub, add_comm k j])
     fun _ _ _ => M.phi_congr (by ring) _ _
@@ -130,13 +136,13 @@ theorem twistTwistIso_hom_hom : (M.twistTwistIso j k).hom.hom = LinearMap.id :=
 theorem twistTwistIso_inv_hom : (M.twistTwistIso j k).inv.hom = LinearMap.id :=
   isoMk_inv_hom _ _ _
 
-/-- The twist by `0` is naturally isomorphic to the identity functor. -/
+/-- The twist by $`0` is naturally isomorphic to the identity functor. -/
 def twistFunctorZeroIso : twistFunctor (σ := σ) (ϖ := ϖ) 0 ≅ 𝟭 _ :=
   -- The twisted and untwisted modules share their underlying module, so after `simp` both sides
   -- are `LinearMap.id ∘ₗ f.hom` and `f.hom ∘ₗ LinearMap.id` at different types: equal by `rfl`.
   NatIso.ofComponents twistZeroIso fun _ => hom_ext (by simp; rfl)
 
-/-- Twisting by `j` and then by `k` is naturally isomorphic to twisting by `j + k`. -/
+/-- Twisting by {lean}`j` and then by {lean}`k` is naturally isomorphic to twisting by $`j + k`. -/
 def twistFunctorAddIso :
     twistFunctor (σ := σ) (ϖ := ϖ) j ⋙ twistFunctor k ≅ twistFunctor (j + k) :=
   -- The twisted and untwisted modules share their underlying module, so after `simp` both sides

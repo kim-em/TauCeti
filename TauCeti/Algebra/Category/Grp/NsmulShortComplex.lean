@@ -10,30 +10,38 @@ public import TauCeti.Algebra.Module.Torsion.Map
 
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 import TauCeti.Algebra.Module.LinearMap.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The short complex of multiplication by `n` on a functor to abelian groups
+# The short complex of multiplication by $`n` on a functor to abelian groups
 
-For a functor `G : C ⥤ AddCommGrpCat` and `n : ℕ`, the short complex `0 → G[n] → G → G → 0`,
-with the inclusion of the `n`-torsion followed by multiplication by `n`, is
-`CategoryTheory.Functor.nsmulShortComplex G n`. For `G` the units of a functor to rings, written
-additively, it is the sequence `0 → μ_n → G_m → G_m → 0` of the `n`-th power: at each object `c`,
-its first term is equivalent to `Additive (rootsOfUnity n _)` by
-`TauCeti.torsionByUnitsEquivRootsOfUnity`.
+For a functor $`G` from $`C` to {name}`AddCommGrpCat` and $`n : \mathbb{N}`, the short complex
+$`0 \to G[n] \to G \to G \to 0`, with the inclusion of the $`n`-torsion followed by multiplication
+by $`n`, is {forward}`CategoryTheory.Functor.nsmulShortComplex` applied to $`G` and $`n`. For $`G`
+the units of a functor to rings, written additively, it is the sequence
+$`0 \to \mu_n \to G_m \to G_m \to 0` of the $`n`-th power: at each object $`c`, its first term is
+equivalent to $`\operatorname{Additive}(\operatorname{rootsOfUnity}(n, \_))` by
+{name (scope := "TauCeti.RingTheory.RootsOfUnity.Basic")}`TauCeti.torsionByUnitsEquivRootsOfUnity`.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.torsionByFunctor G n`: the subfunctor `c ↦ (G.obj c)[n]` of `G`.
-* `CategoryTheory.Functor.nsmulShortComplex G n`: the short complex `G[n] → G → G`, the second map
-  multiplication by `n`.
-* `CategoryTheory.Functor.nsmulShortComplexIsLimitKernelFork G n`: `G.torsionByFunctor n` is the
-  kernel of multiplication by `n` on `G`.
+* {forward}`CategoryTheory.Functor.torsionByFunctor` applied to $`G` and $`n`: the subfunctor
+  $`c \mapsto G(c)[n]` of $`G`.
+* {forward}`CategoryTheory.Functor.nsmulShortComplex` applied to $`G` and $`n`: the short complex
+  $`G[n] \to G \to G`, the second map multiplication by $`n`.
+* {forward}`CategoryTheory.Functor.nsmulShortComplexIsLimitKernelFork` applied to $`G` and $`n`:
+  {forward}`CategoryTheory.Functor.torsionByFunctor` of $`G` and $`n` is the kernel of
+  multiplication by $`n` on $`G`.
 
 ## Main results
 
-* `CategoryTheory.Functor.nsmulShortComplex_exact`: `G.nsmulShortComplex n` is exact.
-* `CategoryTheory.Functor.nsmulShortComplex_shortExact_iff`: `G.nsmulShortComplex n` is short exact
-  if and only if multiplication by `n` is surjective on every `G.obj c`.
+* {forward}`CategoryTheory.Functor.nsmulShortComplex_exact`:
+  {forward}`CategoryTheory.Functor.nsmulShortComplex` of $`G` and $`n` is exact.
+* {forward}`CategoryTheory.Functor.nsmulShortComplex_shortExact_iff`:
+  {forward}`CategoryTheory.Functor.nsmulShortComplex` of $`G` and $`n` is short exact if and only if
+  multiplication by $`n` is surjective on every $`G(c)`.
 -/
 
 public section
@@ -48,7 +56,7 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] (G : C ⥤ AddCommGrpCat.{w}) (n : ℕ)
 
-/-- The `n`-torsion subfunctor `c ↦ (G.obj c)[n]` of a functor to abelian groups. -/
+/-- The {lean}`n`-torsion subfunctor $`c \mapsto G(c)[n]` of a functor to abelian groups. -/
 @[expose] def torsionByFunctor : C ⥤ AddCommGrpCat.{w} where
   obj c := AddCommGrpCat.of (AddSubgroup.torsionBy (G.obj c) n)
   map f := AddCommGrpCat.ofHom
@@ -63,24 +71,27 @@ variable {C : Type u} [Category.{v} C] (G : C ⥤ AddCommGrpCat.{w}) (n : ℕ)
     -- `ofHom` of a composite of linear maps, as additive maps, is the composite.
     rfl
 
-/-- The value of `G.torsionByFunctor n` at `c` is the `n`-torsion subgroup of `G.obj c`. -/
+/-- The value of {lean}`G.torsionByFunctor n` at {lean}`c` is the {lean}`n`-torsion subgroup of
+{lean}`G.obj c`. -/
 theorem torsionByFunctor_obj (c : C) :
     (G.torsionByFunctor n).obj c = AddCommGrpCat.of (AddSubgroup.torsionBy (G.obj c) n) :=
   rfl
 
-/-- `G.torsionByFunctor n` acts on morphisms by the restriction of `G.map f`. -/
+/-- {lean}`G.torsionByFunctor n` acts on morphisms by the restriction of {lean}`G.map f`. -/
 @[simp]
 theorem torsionByFunctor_map_apply_val {c d : C} (f : c ⟶ d)
     (x : (G.torsionByFunctor n).obj c) :
     ((G.torsionByFunctor n).map f x).val = G.map f x.val :=
   TauCeti.coe_torsionByMap_apply _ _ x
 
-/-- The short complex `0 → G[n] → G → G → 0` of functors to abelian groups: the inclusion of the
-`n`-torsion subfunctor, followed by multiplication by `n`. For `G` the units of a functor to rings,
-written additively, it is the sequence `0 → μ_n → G_m → G_m → 0` of the `n`-th power.
+/-- The short complex $`0 \to G[n] \to G \to G \to 0` of functors to abelian groups: the inclusion
+of the {lean}`n`-torsion subfunctor, followed by multiplication by {lean}`n`. For {lean}`G` the
+units of a functor to rings, written additively, it is the sequence
+$`0 \to \mu_n \to G_m \to G_m \to 0` of the {lean}`n`-th power.
 
-It is an `abbrev` so that its terms are `G.torsionByFunctor n`, `G` and `G` up to reducible
-unfolding: a morphism into it is then given by natural transformations into these functors. -/
+It is an {name (full := Lean.Parser.Command.abbrev)}`abbrev` so that its terms are
+{lean}`G.torsionByFunctor n`, {lean}`G` and {lean}`G` up to reducible unfolding: a morphism into it
+is then given by natural transformations into these functors. -/
 abbrev nsmulShortComplex : ShortComplex (C ⥤ AddCommGrpCat.{w}) where
   X₁ := G.torsionByFunctor n
   X₂ := G
@@ -95,23 +106,24 @@ abbrev nsmulShortComplex : ShortComplex (C ⥤ AddCommGrpCat.{w}) where
     -- The `c`-component of `n • 𝟙 G` sends `x` to `n • x`.
     exact AddSubgroup.torsionBy.nsmul_iff.mp x.property
 
-/-- The first map of `G.nsmulShortComplex n` is the inclusion of the `n`-torsion. -/
+/-- The first map of {lean}`G.nsmulShortComplex n` is the inclusion of the {lean}`n`-torsion. -/
 @[simp]
 theorem nsmulShortComplex_f_app_apply (c : C) (x : (G.torsionByFunctor n).obj c) :
     (G.nsmulShortComplex n).f.app c x = x.val :=
   rfl
 
-/-- The second map of `G.nsmulShortComplex n` is multiplication by `n`. -/
+/-- The second map of {lean}`G.nsmulShortComplex n` is multiplication by {lean}`n`. -/
 theorem nsmulShortComplex_g : (G.nsmulShortComplex n).g = n • 𝟙 G :=
   rfl
 
-/-- The second map of `G.nsmulShortComplex n` sends `x` to `n • x`. -/
+/-- The second map of {lean}`G.nsmulShortComplex n` sends {lean}`x` to $`n \cdot x`. -/
 @[simp]
 theorem nsmulShortComplex_g_app_apply (c : C) (x : G.obj c) :
     (G.nsmulShortComplex n).g.app c x = n • x :=
   rfl
 
-/-- At every object, the inclusion of the `n`-torsion is the kernel of multiplication by `n`. -/
+/-- At every object, the inclusion of the {lean}`n`-torsion is the kernel of multiplication by
+{lean}`n`. -/
 theorem nsmulShortComplex_function_exact (c : C) :
     Function.Exact ((G.nsmulShortComplex n).f.app c) ((G.nsmulShortComplex n).g.app c) :=
   fun (x : G.obj c) ↦ by
@@ -120,8 +132,8 @@ theorem nsmulShortComplex_function_exact (c : C) :
     -- The components of the two maps at `c` are `Subtype.val` and `x ↦ n • x`.
     exact h
 
-/-- The short complex `G[n] → G → G` is exact at its middle term: the `n`-torsion is the kernel of
-multiplication by `n`, which need not be surjective. -/
+/-- The short complex $`G[n] \to G \to G` is exact at its middle term: the {lean}`n`-torsion is the
+kernel of multiplication by {lean}`n`, which need not be surjective. -/
 theorem nsmulShortComplex_exact : (G.nsmulShortComplex n).Exact :=
   (ShortComplex.exact_iff_forall_function_exact _).mpr (G.nsmulShortComplex_function_exact n)
 
@@ -130,13 +142,13 @@ instance mono_nsmulShortComplex_f : Mono (G.nsmulShortComplex n).f :=
     (AddCommGrpCat.mono_iff_injective _).mpr Subtype.val_injective
   NatTrans.mono_of_mono_app _
 
-/-- `G.torsionByFunctor n` is the kernel of multiplication by `n` on `G`. -/
+/-- {lean}`G.torsionByFunctor n` is the kernel of multiplication by {lean}`n` on {lean}`G`. -/
 def nsmulShortComplexIsLimitKernelFork :
     Limits.IsLimit (Limits.KernelFork.ofι _ (G.nsmulShortComplex n).zero) :=
   (G.nsmulShortComplex_exact n).fIsKernel
 
-/-- The short complex `0 → G[n] → G → G → 0` is short exact if and only if multiplication by `n` is
-surjective on every `G.obj c`. -/
+/-- The short complex $`0 \to G[n] \to G \to G \to 0` is short exact if and only if multiplication
+by {lean}`n` is surjective on every $`G(c)`. -/
 theorem nsmulShortComplex_shortExact_iff :
     (G.nsmulShortComplex n).ShortExact ↔
       ∀ c : C, Function.Surjective fun x : G.obj c ↦ n • x := by

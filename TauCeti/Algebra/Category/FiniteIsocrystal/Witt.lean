@@ -8,21 +8,23 @@ module
 public import TauCeti.Algebra.Category.FiniteIsocrystal.Splitting
 public import TauCeti.RingTheory.WittVector.DifferenceEquation
 
+set_option doc.verso true
+
 /-!
 # Splitting extensions of isocrystals over the Witt vector fraction field
 
-Let `k` be an algebraically closed field of characteristic `p` and `K(p, k) = W(k)[1/p]` the
-fraction field of its Witt vectors. Every epimorphism of finite isocrystals over `K(p, k)` has
-a Frobenius-equivariant section when the coefficient automorphism `σ` is a positive power `φ^f`
-of the Witt vector Frobenius. For `f = 1` these are the isocrystals over `ℚ_p`; for `f > 1`
-they are the isocrystals over the unramified extension of `ℚ_p` of degree `f`, whose
-coefficient automorphism is the arithmetic `p^f`-Frobenius.
+Let $`k` be an algebraically closed field of characteristic $`p` and $`K(p, k) = W(k)[1/p]` the
+fraction field of its Witt vectors. Every epimorphism of finite isocrystals over $`K(p, k)` has a
+Frobenius-equivariant section when the coefficient automorphism $`\sigma` is a positive power
+$`\varphi^f` of the Witt vector Frobenius. For $`f = 1` these are the isocrystals over
+$`\mathbb{Q}_p`; for $`f > 1` they are the isocrystals over the unramified extension of
+$`\mathbb{Q}_p` of degree $`f`, whose coefficient automorphism is the arithmetic $`p^f`-Frobenius.
 
 So every short exact sequence of such isocrystals splits. Together with the existence of a
 simple standard sub-block in every nonzero isocrystal, this gives the semisimplicity part of the
-Dieudonné–Manin classification over `K(p, k)`. The coefficient input is the surjectivity of
-every nonzero scalar difference polynomial in `φ^f` on `K(p, k)`
-(`TauCeti.WittVector.FractionRing.surjective_sum_mul_iterate_frobenius`).
+Dieudonné–Manin classification over $`K(p, k)`. The coefficient input is the surjectivity of
+every nonzero scalar difference polynomial in $`\varphi^f` on $`K(p, k)`
+({name}`TauCeti.WittVector.FractionRing.surjective_sum_mul_iterate_frobenius`).
 -/
 
 public section

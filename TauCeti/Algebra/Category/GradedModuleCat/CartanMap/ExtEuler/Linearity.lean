@@ -7,50 +7,55 @@ module
 
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Poincare
 public import TauCeti.Algebra.Category.GradedModuleCat.LinearResolution.Poincare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bigraded Ext diagonality and the Cartan--Poincare identity
 
-Let `A` be a finite-dimensional nonnegatively graded algebra, and let the `S i` be the
+Let $`A` be a finite-dimensional nonnegatively graded algebra, and let the $`S(i)` be the
 simple-class basis used by a graded Cartan matrix, with the projective basis consisting of the
-corresponding idempotent projectives. If the full bigraded Ext Poincare matrix of the `S i` is
+corresponding idempotent projectives. If the full bigraded Ext Poincare matrix of the $`S(i)` is
 diagonal, the general linear-resolution criterion shows that chosen minimal resolutions of the
-`S i` are linear. The Cartan--Poincare identity then gives
+$`S(i)` are linear. The Cartan--Poincare identity then gives
 
-`C^T * P(-q) = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`.
+$`C^T \cdot P(-q) = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`.
 
-The diagonal polynomial `P` forgets all off-diagonal Ext groups, while the q-Euler form can
+The diagonal polynomial $`P` forgets all off-diagonal Ext groups, while the q-Euler form can
 cancel groups in different cohomological degrees, so this identity alone is not asserted to imply
 linearity.
 
-The converse does hold for the total Ext Poincaré matrix `P_tot`, whose `(i, j)` entry is
-`∑ n, dim_k Extⁿ(Sᵢ, ⨁ p, Sⱼ{p}) tⁿ`: linearity of the minimal resolutions is equivalent to
-`C^T * P_tot(-q) = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`. Here `P_tot(-q)` is the matrix of
-Maslov-graded Euler characteristics `TauCeti.Bigraded.maslovEuler` of the full bigraded Ext
-Poincaré matrix. Comparing this identity with the conjugate-transpose relation for the q-Euler
-matrix gives `TauCeti.Bigraded.euler = TauCeti.Bigraded.maslovEuler` entrywise. Minimality places
-every Ext group on or above the diagonal. By `TauCeti.Bigraded.euler_eq_maslovEuler_iff_isDiagonal`
-no cancellation is then possible, and the bigraded matrix is diagonal.
+The converse does hold for the total Ext Poincaré matrix $`P_{\mathrm{tot}}`, whose $`(i, j)` entry
+is $`\sum_n \dim_k \operatorname{Ext}^n(S_i, \bigoplus_p S_j\{p\})\, t^n`: linearity of the minimal
+resolutions is equivalent to
+$`C^T \cdot P_{\mathrm{tot}}(-q) = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`.
+Here $`P_{\mathrm{tot}}(-q)` is the matrix of Maslov-graded Euler characteristics
+{name}`TauCeti.Bigraded.maslovEuler` of the full bigraded Ext Poincaré matrix. Comparing this
+identity with the conjugate-transpose relation for the q-Euler matrix gives
+{lean}`TauCeti.Bigraded.euler = TauCeti.Bigraded.maslovEuler` entrywise. Minimality places every Ext
+group on or above the diagonal. By {name}`TauCeti.Bigraded.euler_eq_maslovEuler_iff_isDiagonal` no
+cancellation is then possible, and the bigraded matrix is diagonal.
 
 ## Main results
 
-* `TauCeti.cartan_poincare_of_bigradedExtPoincareMatrix_isDiagonal`: full bigraded
+* {forward}`TauCeti.cartan_poincare_of_bigradedExtPoincareMatrix_isDiagonal`: full bigraded
   diagonality implies the graded Cartan--Poincare identity.
-* `TauCeti.cartan_poincare_of_bigradedExtPoincareMatrix_isDiagonal_of_semisimple`: the same
+* {forward}`TauCeti.cartan_poincare_of_bigradedExtPoincareMatrix_isDiagonal_of_semisimple`: the same
   implication over a semisimple degree-zero part, without chosen resolutions.
-* `TauCeti.forall_isLinear_iff_cartan_poincare_maslovEuler`: chosen minimal resolutions are
+* {forward}`TauCeti.forall_isLinear_iff_cartan_poincare_maslovEuler`: chosen minimal resolutions are
   linear exactly when the Cartan--Poincaré identity holds for the total Ext Poincaré matrix.
-* `TauCeti.forall_exists_isLinear_iff_cartan_poincare_maslovEuler`: the same equivalence over a
-  semisimple degree-zero part, without chosen resolutions.
+* {forward}`TauCeti.forall_exists_isLinear_iff_cartan_poincare_maslovEuler`: the same equivalence
+  over a semisimple degree-zero part, without chosen resolutions.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Sections 1.2 and 2.11, for diagonal bigraded Ext and the Cartan--Poincare identity.
 * L. Positselski, *The correspondence between Hilbert series of quadratically dual algebras does
-  not imply their having the Koszul property*, Funct. Anal. Appl. **29** (1995), 213--217, for
+  not imply their having the Koszul property*, Funct. Anal. Appl. *29* (1995), 213--217, for
   quadratic algebras satisfying the diagonal identity without being Koszul.
-* C. Nastasescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for minimal graded
+* C. Nastasescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for minimal graded
   projective resolutions and the diagonal Ext criterion.
 -/
 
@@ -86,9 +91,10 @@ variable [Module.Finite k A] [Fintype I] [DecidableEq I]
       gradedFiniteProjectiveModules_ofIdeal_span_singleton (he i) (hI i)⟩)
 
 include hbP in
-/-- **Full bigraded diagonality implies the Cartan--Poincare identity.**  If every entry of the
-full bigraded Ext Poincare matrix is diagonal, then the chosen minimal resolutions are linear and
-`C^T * P(-q) = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))` in the chosen projective and simple bases.
+/-- *Full bigraded diagonality implies the Cartan--Poincare identity.* If every entry of the full
+bigraded Ext Poincare matrix is diagonal, then the chosen minimal resolutions are linear and
+$`C^T \cdot P(-q) = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))` in the
+chosen projective and simple bases.
 
 The hypothesis retains the off-diagonal Ext data needed to detect linearity.  The conclusion uses
 the diagonal Poincare matrix because, after linearity is known, those are all the surviving Ext
@@ -119,15 +125,15 @@ theorem cartan_poincare_of_bigradedExtPoincareMatrix_isDiagonal
     h (fun i ↦ ⟨r i, hlin i⟩) hconc hb
 
 include hbP in
-/-- **The Cartan--Poincare identity over a semisimple degree-zero part.** If `A` is
+/-- *The Cartan--Poincare identity over a semisimple degree-zero part.* If {lean}`A` is
 finite-dimensional and nonnegatively graded, its degree-zero part is semisimple, the chosen
 simples are concentrated in degree zero, and their full bigraded Ext Poincare matrix is diagonal,
-then `C^T * P(-q) = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`.
+then $`C^T \cdot P(-q) = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`.
 
-The diagonal entries are nonzero and need not be one; for projective covers of degree-zero
-simples they are the constants `dim_k End_A(Sᵢ)`. The semisimplicity hypothesis supplies minimal
-projective resolutions with finite-dimensional terms, so no resolutions or minimality witnesses
-occur in the public statement. -/
+The diagonal entries are nonzero and need not be one; for projective covers of degree-zero simples
+they are the constants $`\dim_k \operatorname{End}_A(S_i)`. The semisimplicity hypothesis supplies
+minimal projective resolutions with finite-dimensional terms, so no resolutions or minimality
+witnesses occur in the public statement. -/
 theorem cartan_poincare_of_bigradedExtPoincareMatrix_isDiagonal_of_semisimple
     [IsSemisimpleRing (𝒜 0)]
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)
@@ -152,14 +158,16 @@ theorem cartan_poincare_of_bigradedExtPoincareMatrix_isDiagonal_of_semisimple
     S he he₀ hI hne hself hS bP hbP h r hr hneg hconc hb hdiag
 
 include hbP in
-/-- **Linearity is the Cartan--Poincaré identity for the total Ext Poincaré series.** Let `P` be
-the full bigraded Ext Poincaré matrix of the `Sᵢ`, and apply the Maslov-graded Euler
-characteristic to each entry. The result is `P_tot(-q)`, where `P_tot` has `(i, j)` entry
-`∑ n, dim_k Extⁿ(Sᵢ, ⨁ p, Sⱼ{p}) tⁿ`. Chosen minimal resolutions with finite-dimensional terms are
-all linear exactly when `Cᵀ · P_tot(-q) = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`.
+/-- *Linearity is the Cartan--Poincaré identity for the total Ext Poincaré series.* Let $`P` be the
+full bigraded Ext Poincaré matrix of the $`S_i`, and apply the Maslov-graded Euler characteristic to
+each entry. The result is $`P_{\mathrm{tot}}(-q)`, where $`P_{\mathrm{tot}}` has $`(i, j)` entry
+$`\sum_n \dim_k \operatorname{Ext}^n(S_i, \bigoplus_p S_j\{p\})\, t^n`. Chosen minimal resolutions
+with finite-dimensional terms are all linear exactly when
+$`C^T \cdot P_{\mathrm{tot}}(-q) = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`.
 
-The diagonal Poincaré matrix `TauCeti.diagonalExtPoincareMatrix` cannot replace `P_tot` here: it
-discards the off-diagonal Ext groups, whose contributions to the q-Euler form can cancel. -/
+The diagonal Poincaré matrix {name}`TauCeti.diagonalExtPoincareMatrix` cannot replace
+$`P_{\mathrm{tot}}` here: it discards the off-diagonal Ext groups, whose contributions to the
+q-Euler form can cancel. -/
 theorem forall_isLinear_iff_cartan_poincare_maslovEuler
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)
       (gradedFiniteModules 𝒜) (gradedFiniteModules 𝒜))
@@ -213,11 +221,12 @@ theorem forall_isLinear_iff_cartan_poincare_maslovEuler
     exact (hiff i j).1 (congrFun (congrFun hP i) j).symm
 
 include hbP in
-/-- **Linearity is the Cartan--Poincaré identity over a semisimple degree-zero part.** If `A` is
-finite-dimensional and nonnegatively graded with semisimple degree-zero part, every `Sᵢ` has a
-linear graded projective resolution exactly when `Cᵀ · P_tot(-q) = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`
-for the total Ext Poincaré matrix `P_tot`, as in
-`TauCeti.forall_isLinear_iff_cartan_poincare_maslovEuler`. -/
+/-- *Linearity is the Cartan--Poincaré identity over a semisimple degree-zero part.* If {lean}`A` is
+finite-dimensional and nonnegatively graded with semisimple degree-zero part, every $`S_i` has a
+linear graded projective resolution exactly when
+$`C^T \cdot P_{\mathrm{tot}}(-q) = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`
+for the total Ext Poincaré matrix $`P_{\mathrm{tot}}`, as in
+{name}`TauCeti.forall_isLinear_iff_cartan_poincare_maslovEuler`. -/
 theorem forall_exists_isLinear_iff_cartan_poincare_maslovEuler
     [IsSemisimpleRing (𝒜 0)]
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)

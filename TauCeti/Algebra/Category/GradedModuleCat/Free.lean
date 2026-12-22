@@ -13,16 +13,18 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Projective
 public import TauCeti.Algebra.Module.GradedModule.Generated
 import TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators
 
+set_option doc.verso true
+
 /-!
 # Graded free modules and projective presentations
 
-A free graded module with basis degrees `d : I → ℤ` is the direct sum of copies of the regular
-module using the internal grading shift `-d i`, equivalently the categorical shift
-`shiftObj (d i)`, so basis vector `i` has degree `d i`.
-Its degree-`p` elements have coordinate `i` in `𝒜 (p - d i)`.
-Maps out of it are uniquely determined by the images of its homogeneous basis vectors. In rank
-one, maps out of the shifted regular module `A{n}` are the degree-`n` elements of the target, and
-`A{n}` is generated in degree `n`, and over a nonnegatively graded algebra in no other degree.
+A free graded module with basis degrees $`d : I \to \mathbb{Z}` is the direct sum of copies of the
+regular module using the internal grading shift $`-d(i)`, equivalently the categorical shift
+$`\operatorname{shiftObj}(d(i))`, so basis vector $`i` has degree $`d(i)`. Its degree-$`p` elements
+have coordinate $`i` in $`\mathcal{A}(p - d(i))`. Maps out of it are uniquely determined by the
+images of its homogeneous basis vectors. In rank one, maps out of the shifted regular module
+$`A\{n\}` are the degree-$`n` elements of the target, and $`A\{n\}` is generated in degree $`n`, and
+over a nonnegatively graded algebra in no other degree.
 
 Every graded module is a quotient of such a free graded module: use all homogeneous elements as
 generators. If the underlying module is finitely generated, finitely many homogeneous elements
@@ -35,12 +37,14 @@ No positivity, semisimplicity, or finite-dimensionality assumption on the graded
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3,
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3,
   for graded free modules and projective presentations.
 
-The construction uses `InternalGrading.directSum` and Mathlib's direct-sum universal property.
-The free object is an abbreviation with a concrete carrier. Its computation lemmas normalize
-projections with `dsimp% only` so that they still match after the simplifier reduces that carrier.
+The construction uses {name (full := TauCeti.InternalGrading.directSum)}`InternalGrading.directSum`
+and Mathlib's direct-sum universal property. The free object is an abbreviation with a concrete
+carrier. Its computation lemmas normalize projections with {kw}`dsimp%`
+{kw (of := Mathlib.Tactic.dsimpPercent)}`only` so that they still match after the simplifier
+reduces that carrier.
 -/
 
 public section
@@ -58,13 +62,14 @@ variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
   (𝒜 : ℤ → Submodule k A) [GradedAlgebra 𝒜]
   {I : Type uI} (d : I → ℤ)
 
-/-- The free graded module with basis indexed by `I` and basis vector `i` in degree `d i`.
+/-- The free graded module with basis indexed by {lean}`I` and basis vector $`i` in degree $`d(i)`.
 The abbreviation retains the concrete direct-sum carrier for computations with generators. -/
 abbrev free : GradedModuleCat.{max uA uI} 𝒜 :=
   directSumObj fun i => (regular (𝒜 := 𝒜)).shiftObj (d i)
 
-/-- `x` lies in the degree-`p` piece exactly when its `i`-th coordinate lies in `𝒜 (p - d i)`.
-This is not a simp lemma: the direct-sum and shift simp lemmas already simplify its left side. -/
+/-- {lean}`x` lies in the degree-{lean}`p` piece exactly when its $`i`-th coordinate lies in
+$`\mathcal{A}(p - d(i))`. This is not a simp lemma: the direct-sum and shift simp lemmas already
+simplify its left side. -/
 theorem mem_free_piece_iff (p : ℤ) (x : free 𝒜 d) :
     dsimp% only (x ∈ (free 𝒜 d).grading.piece p) ↔ ∀ i, x i ∈ 𝒜 (p - d i) := by
   simp only [InternalGrading.directSum_piece, InternalGrading.mem_directSumPiece_iff,
@@ -72,7 +77,7 @@ theorem mem_free_piece_iff (p : ℤ) (x : free 𝒜 d) :
 
 variable {𝒜 d}
 
-/-- The homogeneous basis vector indexed by `i`. -/
+/-- The homogeneous basis vector indexed by {lean}`i`. -/
 def freeGenerator (i : I) : free 𝒜 d := by
   classical
   exact DirectSum.of (fun _ : I => A) i 1
@@ -84,14 +89,14 @@ theorem freeGenerator_apply [DecidableEq I] (i j : I) :
   classical
   simp [freeGenerator, DirectSum.of_apply]
 
-/-- The homogeneous basis vector is the canonical inclusion of `1` from its summand. -/
+/-- The homogeneous basis vector is the canonical inclusion of $`1` from its summand. -/
 theorem freeGenerator_eq_lof [DecidableEq I] (i : I) :
     freeGenerator (𝒜 := 𝒜) (d := d) i = DirectSum.lof A I (fun _ => A) i 1 := by
   classical
   ext j
   simp [freeGenerator, DirectSum.lof_eq_of, DirectSum.of_apply]
 
-/-- The basis vector indexed by `i` has internal degree `d i`. -/
+/-- The basis vector indexed by {lean}`i` has internal degree {lean}`d i`. -/
 theorem freeGenerator_mem_free_piece (i : I) : freeGenerator (𝒜 := 𝒜) (d := d) i ∈
     (free 𝒜 d).grading.piece (d i) := by
   classical
@@ -176,8 +181,8 @@ theorem freeHomEquiv_symm_apply (M : GradedModuleCat.{max uA uI} 𝒜)
     (x : ∀ i, M.grading.piece (d i)) : (freeHomEquiv M).symm x = freeLift x :=
   (rfl)
 
-/-- The rank-one universal property: maps from the shifted regular module `A{n}` are the elements
-of degree `n` of the target, by evaluation at `1`. -/
+/-- The rank-one universal property: maps from the shifted regular module $`A\{n\}` are the elements
+of degree {lean}`n` of the target, by evaluation at $`1`. -/
 def regularShiftHomEquiv (M : GradedModuleCat.{uA} 𝒜) (n : ℤ) :
     ((regular (𝒜 := 𝒜)).shiftObj n ⟶ M) ≃ₗ[k] M.grading.piece n where
   toFun f := ⟨f.hom 1, map_mem f (by simpa using SetLike.one_mem_graded 𝒜)⟩
@@ -190,14 +195,14 @@ def regularShiftHomEquiv (M : GradedModuleCat.{uA} 𝒜) (n : ℤ) :
   map_add' f g := Subtype.ext (by simp)
   map_smul' c f := Subtype.ext (by simp)
 
-/-- The rank-one universal property evaluates a map at `1`. -/
+/-- The rank-one universal property evaluates a map at $`1`. -/
 @[simp]
 theorem regularShiftHomEquiv_apply_coe (M : GradedModuleCat.{uA} 𝒜) (n : ℤ)
     (f : (regular (𝒜 := 𝒜)).shiftObj n ⟶ M) :
     (regularShiftHomEquiv M n f : M) = f.hom 1 :=
   (rfl)
 
-/-- The inverse rank-one universal property sends `m` to the map `a ↦ a • m`. -/
+/-- The inverse rank-one universal property sends {lean}`m` to the map $`a \mapsto a \cdot m`. -/
 @[simp]
 theorem hom_regularShiftHomEquiv_symm_apply (M : GradedModuleCat.{uA} 𝒜) (n : ℤ)
     (m : M.grading.piece n) :
@@ -221,20 +226,22 @@ theorem hom_ext_regularShift {M N : GradedModuleCat.{uA} 𝒜} {f g : M ⟶ N}
     simp only [LinearMap.toSpanSingleton_apply, one_smul]
   simpa only [hx'] using hu
 
-/-- The element `1` of the shifted regular module `A{n}` has degree `n`. -/
+/-- The element $`1` of the shifted regular module $`A\{n\}` has degree {lean}`n`. -/
 theorem one_mem_regular_shiftObj_piece (n : ℤ) :
     (1 : A) ∈ ((regular (𝒜 := 𝒜)).shiftObj n).grading.piece n := by
   simpa using SetLike.one_mem_graded 𝒜
 
-/-- The shifted regular module `A{n}` is generated in degree `n`, by the element `1`. -/
+/-- The shifted regular module $`A\{n\}` is generated in degree {lean}`n`, by the element $`1`. -/
 theorem isGeneratedInDegree_regular_shiftObj (n : ℤ) :
     ((regular (𝒜 := 𝒜)).shiftObj n).grading.IsGeneratedInDegree A n := by
   refine (InternalGrading.isGeneratedInDegree_iff _ _).2 fun x ↦ ?_
   simpa using Submodule.smul_mem _ x
     (Submodule.subset_span (one_mem_regular_shiftObj_piece (𝒜 := 𝒜) n))
 
-/-- **Over a nonnegatively graded nontrivial algebra, `A{n}` is generated in degree `d` exactly
-when `d = n`**: below `n` its pieces vanish, and above `n` they miss the generator `1`. -/
+/-- *Over a nonnegatively graded nontrivial algebra, $`A\{n\}` is generated in degree {lean}`d`
+exactly when $`d = n`*: below {lean}`n` its pieces vanish, and above {lean}`n` they miss the
+generator $`1`.
+-/
 theorem isGeneratedInDegree_regular_shiftObj_iff [Nontrivial A] (h𝒜 : ∀ i < 0, 𝒜 i = ⊥)
     (n d : ℤ) :
     ((regular (𝒜 := 𝒜)).shiftObj n).grading.IsGeneratedInDegree A d ↔ d = n := by

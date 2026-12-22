@@ -8,62 +8,69 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.RestrictScalars
 public import TauCeti.CategoryTheory.Adjunction.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invariance of `K₀^gr(proj A)`, `G₀^gr(mod A)` and the graded Cartan map
+# Invariance of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)`,
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)` and the graded Cartan map
 
-Let `e : GradedModuleCat 𝒜 ≌ GradedModuleCat ℬ` be an equivalence of graded module categories
-which commutes with the grading shifts, and which preserves and reflects finite generation and
-projectivity of underlying modules. Equivalences of abelian categories are exact, so `e`
-restricts to graded exact equivalences between the finite graded modules and between the finite
-graded projectives over the two sides. On graded Grothendieck groups it induces
-`ℤ[q,q⁻¹]`-linear isomorphisms
+Let
+$`e \colon \operatorname{GradedModuleCat}(\mathcal{A}) \simeq \operatorname{GradedModuleCat}(\mathcal{B})`
+be an equivalence of graded module categories which commutes with the grading shifts, and which
+preserves and reflects finite generation and projectivity of underlying modules. Equivalences of
+abelian categories are exact, so $`e` restricts to graded exact equivalences between the finite
+graded modules and between the finite graded projectives over the two sides. On graded Grothendieck
+groups it induces $`\mathbb{Z}[q,q^{-1}]`-linear isomorphisms
 
-```text
+```
 K₀^gr(proj A) ≃ K₀^gr(proj B),   G₀^gr(mod A) ≃ G₀^gr(mod B),
 ```
 
-both sending the class of `M` to the class of `e.functor.obj M`, and these intertwine the two
-graded Cartan maps. In particular the graded Cartan map of `A` is bijective if and only if that
-of `B` is.
+both sending the class of $`M` to the class of $`e(M)`, and these intertwine the two
+graded Cartan maps. In particular the graded Cartan map of $`A` is bijective if and only if that
+of $`B` is.
 
-The motivating instance is restriction of scalars along a graded algebra isomorphism
-`e : A ≃ₐ[k] B`, one with `e a ∈ ℬᵢ ↔ a ∈ 𝒜ᵢ`
-(`TauCeti.GradedModuleCat.restrictScalarsEquivalenceOfAlgEquiv`). It commutes with the shift on
-the nose, and it preserves and reflects finite generation and projectivity, so the graded
+The motivating instance is restriction of scalars along a graded algebra isomorphism $`e` from $`A`
+to $`B` over $`k`, one with $`e a \in \mathcal{B}_i \leftrightarrow a \in \mathcal{A}_i`
+({name}`TauCeti.GradedModuleCat.restrictScalarsEquivalenceOfAlgEquiv`). It commutes with the shift
+on the nose, and it preserves and reflects finite generation and projectivity, so the graded
 Grothendieck groups and the bijectivity of the graded Cartan map are invariants of the graded
 isomorphism class of the algebra. This is the graded counterpart of
-`TauCeti/Algebra/Category/ModuleCat/CartanMap/Morita.lean`.
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.CartanMap.Morita`.
 
 The finiteness and projectivity hypotheses on a general equivalence are stated explicitly, as
 equalities of object properties; for restriction of scalars along a graded isomorphism they are
-`TauCeti.GradedModuleCat.gradedFiniteModules_inverseImage_restrictScalars` and
-`TauCeti.GradedModuleCat.gradedFiniteProjectiveModules_inverseImage_restrictScalars`.
+{forward}`TauCeti.GradedModuleCat.gradedFiniteModules_inverseImage_restrictScalars` and
+{forward}`TauCeti.GradedModuleCat.gradedFiniteProjectiveModules_inverseImage_restrictScalars`.
 
 ## Main definitions
 
-* `CategoryTheory.Equivalence.gradedModuleExactEquiv`: an equivalence of graded module categories
-  commuting with the shifts, as a graded exact equivalence of the canonical graded exact
+* {forward}`CategoryTheory.Equivalence.gradedModuleExactEquiv`: an equivalence of graded module
+  categories commuting with the shifts, as a graded exact equivalence of the canonical graded exact
   structures.
-* `CategoryTheory.Equivalence.gradedFiniteModulesLaurentK0Equiv` and
-  `CategoryTheory.Equivalence.gradedFiniteProjectiveModulesLaurentK0Equiv`: the induced
-  isomorphisms `G₀^gr(mod A) ≃ G₀^gr(mod B)` and `K₀^gr(proj A) ≃ K₀^gr(proj B)`.
+* {forward}`CategoryTheory.Equivalence.gradedFiniteModulesLaurentK0Equiv` and
+  {forward}`CategoryTheory.Equivalence.gradedFiniteProjectiveModulesLaurentK0Equiv`: the induced
+  isomorphisms
+  $`G_0^{\mathrm{gr}}(\operatorname{mod} A) \simeq G_0^{\mathrm{gr}}(\operatorname{mod} B)` and
+  $`K_0^{\mathrm{gr}}(\operatorname{proj} A) \simeq K_0^{\mathrm{gr}}(\operatorname{proj} B)`.
 
 ## Main results
 
-* `CategoryTheory.Equivalence.gradedCartanMap_comp_gradedFiniteProjectiveModulesLaurentK0Equiv`:
+* {forward}`CategoryTheory.Equivalence.gradedCartanMap_comp_gradedFiniteProjectiveModulesLaurentK0Equiv`:
   the two graded Cartan maps commute with the induced isomorphisms.
-* `CategoryTheory.Equivalence.gradedCartanMap_bijective_iff`: the graded Cartan map of `A` is
-  bijective if and only if that of `B` is.
-* `TauCeti.GradedModuleCat.gradedCartanMap_bijective_iff_of_algEquiv`: the same for a graded
-  algebra isomorphism.
+* {forward}`CategoryTheory.Equivalence.gradedCartanMap_bijective_iff`: the graded Cartan map of $`A`
+  is bijective if and only if that of $`B` is.
+* {forward}`TauCeti.GradedModuleCat.gradedCartanMap_bijective_iff_of_algEquiv`: the same for a
+  graded algebra isomorphism.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Lecture Notes in Mathematics
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Lecture Notes in Mathematics
   1836, Springer (2004), Section 2.2, for change of rings between graded module categories.
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 2,
-  for the invariance of `K₀` of a ring under ring isomorphisms and Morita equivalences.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 2,
+  for the invariance of $`K_0` of a ring under ring isomorphisms and Morita equivalences.
 -/
 
 public section
@@ -96,7 +103,8 @@ def gradedModuleExactEquiv
     exact ExactStructure.isConflationExact_abelian e.inverse
   commShift := (GradedConflationExact.abelian e.functor σ).commShift
 
-/-- The underlying equivalence of `CategoryTheory.Equivalence.gradedModuleExactEquiv` is `e`. -/
+/-- The underlying equivalence of {name}`CategoryTheory.Equivalence.gradedModuleExactEquiv` is
+{lean}`e`. -/
 @[simp]
 theorem gradedModuleExactEquiv_equiv
     (σ : (GradedModuleCat.shift 𝒜).functor ⋙ e.functor ≅
@@ -111,10 +119,10 @@ section Finite
 
 variable (hfin : (gradedFiniteModules ℬ).inverseImage e.functor = gradedFiniteModules 𝒜)
 
-/-- **Invariance of `G₀^gr(mod A)`.** An equivalence of graded module categories commuting with
-the shifts and preserving and reflecting finite generation induces a `ℤ[q,q⁻¹]`-linear
-isomorphism of the graded Grothendieck groups of finite graded modules, sending `[M]` to
-`[e.functor.obj M]`. -/
+/-- *Invariance of $`G_0^{\mathrm{gr}}(\operatorname{mod} A)`.* An equivalence of graded module
+categories commuting with the shifts and preserving and reflecting finite generation induces a
+$`\mathbb{Z}[q,q^{-1}]`-linear isomorphism of the graded Grothendieck groups of finite graded
+modules, sending $`[M]` to $`[e(M)]`. -/
 def gradedFiniteModulesLaurentK0Equiv :
     LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜) ≃ₗ[LaurentPolynomial ℤ]
       LaurentK0.{uB} (gradedFiniteModulesExactStructure ℬ) :=
@@ -123,7 +131,9 @@ def gradedFiniteModulesLaurentK0Equiv :
     isExtensionClosed_gradedFiniteModules_gradedAbelian
     gradedFiniteModules_gradedAbelian_shift gradedFiniteModules_gradedAbelian_shift hfin
 
-/-- The isomorphism `G₀^gr(mod A) ≃ G₀^gr(mod B)` sends `[M]` to `[e.functor.obj M]`. -/
+/-- The isomorphism
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A) \simeq G_0^{\mathrm{gr}}(\operatorname{mod} B)` sends
+$`[M]` to $`[e(M)]`. -/
 @[simp]
 theorem gradedFiniteModulesLaurentK0Equiv_of (M : (gradedFiniteModules 𝒜).FullSubcategory) :
     e.gradedFiniteModulesLaurentK0Equiv σ hfin
@@ -132,7 +142,9 @@ theorem gradedFiniteModulesLaurentK0Equiv_of (M : (gradedFiniteModules 𝒜).Ful
         ((e.congrFullSubcategory hfin).functor.obj M) :=
   LaurentK0.mapEquiv_congrFullSubcategory_of.{uA, uB} _ _ _ _ _ hfin M
 
-/-- The inverse isomorphism `G₀^gr(mod B) ≃ G₀^gr(mod A)` sends `[N]` to `[e.inverse.obj N]`. -/
+/-- The inverse isomorphism
+$`G_0^{\mathrm{gr}}(\operatorname{mod} B) \simeq G_0^{\mathrm{gr}}(\operatorname{mod} A)` sends
+$`[N]` to $`[e^{-1}(N)]`. -/
 @[simp]
 theorem gradedFiniteModulesLaurentK0Equiv_symm_of (M : (gradedFiniteModules ℬ).FullSubcategory) :
     (e.gradedFiniteModulesLaurentK0Equiv σ hfin).symm
@@ -148,10 +160,10 @@ section Projective
 variable (hproj :
   (gradedFiniteProjectiveModules ℬ).inverseImage e.functor = gradedFiniteProjectiveModules 𝒜)
 
-/-- **Invariance of `K₀^gr(proj A)`.** An equivalence of graded module categories commuting with
-the shifts and preserving and reflecting finitely generated projective underlying modules
-induces a `ℤ[q,q⁻¹]`-linear isomorphism of the graded Grothendieck groups of finite graded
-projectives, sending `[P]` to `[e.functor.obj P]`. -/
+/-- *Invariance of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)`.* An equivalence of graded module
+categories commuting with the shifts and preserving and reflecting finitely generated projective
+underlying modules induces a $`\mathbb{Z}[q,q^{-1}]`-linear isomorphism of the graded Grothendieck
+groups of finite graded projectives, sending $`[P]` to $`[e(P)]`. -/
 def gradedFiniteProjectiveModulesLaurentK0Equiv :
     LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜) ≃ₗ[LaurentPolynomial ℤ]
       LaurentK0.{uB} (gradedFiniteProjectiveModulesExactStructure ℬ) :=
@@ -161,7 +173,9 @@ def gradedFiniteProjectiveModulesLaurentK0Equiv :
     gradedFiniteProjectiveModules_gradedAbelian_shift
     gradedFiniteProjectiveModules_gradedAbelian_shift hproj
 
-/-- The isomorphism `K₀^gr(proj A) ≃ K₀^gr(proj B)` sends `[P]` to `[e.functor.obj P]`. -/
+/-- The isomorphism
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A) \simeq K_0^{\mathrm{gr}}(\operatorname{proj} B)` sends
+$`[P]` to $`[e(P)]`. -/
 @[simp]
 theorem gradedFiniteProjectiveModulesLaurentK0Equiv_of
     (P : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) :
@@ -171,7 +185,9 @@ theorem gradedFiniteProjectiveModulesLaurentK0Equiv_of
         ((e.congrFullSubcategory hproj).functor.obj P) :=
   LaurentK0.mapEquiv_congrFullSubcategory_of.{uA, uB} _ _ _ _ _ hproj P
 
-/-- The inverse isomorphism `K₀^gr(proj B) ≃ K₀^gr(proj A)` sends `[Q]` to `[e.inverse.obj Q]`. -/
+/-- The inverse isomorphism
+$`K_0^{\mathrm{gr}}(\operatorname{proj} B) \simeq K_0^{\mathrm{gr}}(\operatorname{proj} A)` sends
+$`[Q]` to $`[e^{-1}(Q)]`. -/
 @[simp]
 theorem gradedFiniteProjectiveModulesLaurentK0Equiv_symm_of
     (P : (gradedFiniteProjectiveModules ℬ).FullSubcategory) :
@@ -189,8 +205,8 @@ variable (hfin : (gradedFiniteModules ℬ).inverseImage e.functor = gradedFinite
   (hproj :
     (gradedFiniteProjectiveModules ℬ).inverseImage e.functor = gradedFiniteProjectiveModules 𝒜)
 
-/-- **Invariance of the graded Cartan map.** The graded Cartan maps of the two sides are
-intertwined by the isomorphisms of graded Grothendieck groups induced by `e`. -/
+/-- *Invariance of the graded Cartan map.* The graded Cartan maps of the two sides are
+intertwined by the isomorphisms of graded Grothendieck groups induced by {lean}`e`. -/
 theorem gradedCartanMap_comp_gradedFiniteProjectiveModulesLaurentK0Equiv :
     gradedCartanMap ℬ ∘ₗ (e.gradedFiniteProjectiveModulesLaurentK0Equiv σ hproj).toLinearMap =
       (e.gradedFiniteModulesLaurentK0Equiv σ hfin).toLinearMap ∘ₗ gradedCartanMap 𝒜 :=
@@ -204,7 +220,8 @@ theorem gradedCartanMap_comp_gradedFiniteProjectiveModulesLaurentK0Equiv :
     exact congrArg _ (ObjectProperty.FullSubcategory.ext (by simp))
 
 /-- Pointwise form of
-`CategoryTheory.Equivalence.gradedCartanMap_comp_gradedFiniteProjectiveModulesLaurentK0Equiv`. -/
+{name}`CategoryTheory.Equivalence.gradedCartanMap_comp_gradedFiniteProjectiveModulesLaurentK0Equiv`.
+-/
 @[simp]
 theorem gradedCartanMap_gradedFiniteProjectiveModulesLaurentK0Equiv
     (x : LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) :
@@ -214,7 +231,7 @@ theorem gradedCartanMap_gradedFiniteProjectiveModulesLaurentK0Equiv
     hproj) x
 
 include σ hfin hproj in
-/-- **Bijectivity of the graded Cartan map is invariant** under equivalences of graded module
+/-- *Bijectivity of the graded Cartan map is invariant* under equivalences of graded module
 categories commuting with the shifts and preserving finiteness and projectivity. -/
 theorem gradedCartanMap_bijective_iff :
     Function.Bijective (gradedCartanMap 𝒜) ↔ Function.Bijective (gradedCartanMap ℬ) := by
@@ -239,7 +256,7 @@ variable {k : Type uk} [CommRing k] {A B : Type u} [Ring A] [Ring B] [Algebra k 
   (e : A ≃ₐ[k] B) (he : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, e a ∈ ℬ i ↔ a ∈ 𝒜 i)
 
 /-- Restriction of scalars along a graded algebra isomorphism pulls the finite graded
-`𝒜`-modules back to the finite graded `ℬ`-modules. -/
+{lean}`𝒜`-modules back to the finite graded {lean}`ℬ`-modules. -/
 theorem gradedFiniteModules_inverseImage_restrictScalars :
     (gradedFiniteModules 𝒜).inverseImage (restrictScalarsEquivalenceOfAlgEquiv.{u} e he).functor =
       gradedFiniteModules ℬ := by
@@ -249,7 +266,7 @@ theorem gradedFiniteModules_inverseImage_restrictScalars :
   exact finite_restrictScalarsObj_iff e.toAlgHom (map_mem_of_algEquiv he) e.surjective M
 
 /-- Restriction of scalars along a graded algebra isomorphism pulls the finite graded
-`𝒜`-projectives back to the finite graded `ℬ`-projectives. -/
+{lean}`𝒜`-projectives back to the finite graded {lean}`ℬ`-projectives. -/
 theorem gradedFiniteProjectiveModules_inverseImage_restrictScalars :
     (gradedFiniteProjectiveModules 𝒜).inverseImage
         (restrictScalarsEquivalenceOfAlgEquiv.{u} e he).functor =
@@ -262,9 +279,9 @@ theorem gradedFiniteProjectiveModules_inverseImage_restrictScalars :
     (projective_restrictScalarsObj_iff e he M)
 
 include e he in
-/-- **Bijectivity of the graded Cartan map is a graded isomorphism invariant**: for a graded
-algebra isomorphism `e : A ≃ₐ[k] B`, the graded Cartan map of `A` is bijective if and only if that
-of `B` is. -/
+/-- *Bijectivity of the graded Cartan map is a graded isomorphism invariant*: for a graded algebra
+isomorphism {lean}`e : A ≃ₐ[k] B`, the graded Cartan map of {lean}`A` is bijective if and only if
+that of {lean}`B` is. -/
 theorem gradedCartanMap_bijective_iff_of_algEquiv :
     Function.Bijective (gradedCartanMap 𝒜) ↔ Function.Bijective (gradedCartanMap ℬ) := by
   have σ := restrictScalarsShiftIso.{u} e.toAlgHom (map_mem_of_algEquiv he) 1

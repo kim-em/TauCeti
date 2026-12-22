@@ -12,6 +12,8 @@ import Mathlib.Algebra.Category.ModuleCat.Projective
 import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.RingTheory.Finiteness.Prod
 
+set_option doc.verso true
+
 /-!
 # Finite free covers of linearized Frobenius modules
 
@@ -19,10 +21,10 @@ A finite module with invertible Frobenius linearization admits an equivariant su
 one whose underlying module is finite free. The scalar endomorphism need not be invertible or flat.
 
 An arbitrary free cover need not admit a lift with invertible linearization on the same carrier.
-Instead, identify the scalar extension of the free module with itself via a basis, and lift both
-the linearization and its inverse to maps `b` and `a` on the free module. On two copies of the free
-module, use the isomorphism `(x,y) ↦ (b (x − a y) + y, x − a y)`. The correction `1 − b a` on the
-second summand of the first component is killed by the projection to the original module.
+Instead, identify the scalar extension of the free module with itself via a basis, and lift both the
+linearization and its inverse to maps $`b` and $`a` on the free module. On two copies of the free
+module, use the isomorphism $`(x,y) \mapsto (b(x - a(y)) + y,\ x - a(y))`. The correction $`1 - b a`
+on the second summand of the first component is killed by the projection to the original module.
 
 If the target is projective, the underlying surjection splits. Extension of scalars preserves
 this split kernel sequence, so the kernel inherits an invertible linearization. The splitting
@@ -30,7 +32,7 @@ is only a splitting of the underlying modules.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Lemma 1.5.2 and
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Lemma 1.5.2 and
   Corollary 1.5.3, with the correction in *Relative p-adic Hodge theory, II: Imperfect period
   rings*, Appendix A.
 -/

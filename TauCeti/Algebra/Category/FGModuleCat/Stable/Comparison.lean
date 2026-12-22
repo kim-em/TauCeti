@@ -13,6 +13,8 @@ public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.FullSubcategory
 
 import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Comparing stable quotients of finitely generated modules
 
@@ -28,7 +30,7 @@ embedding of the source.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Chapter IV, Section 1, for stable morphisms and their factorizations.
 -/
 

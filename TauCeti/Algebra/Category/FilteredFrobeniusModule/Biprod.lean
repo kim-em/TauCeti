@@ -7,33 +7,37 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of filtered Frobenius modules
 
-The direct sum `M ⊕ N` of two filtered Frobenius modules is the product of the underlying
-modules with the filtration `Fil^i (M ⊕ N) = Fil^i M × Fil^i N` and the divided Frobenius maps
-`φ^i (x, y) = (φ^i x, φ^i y)`. It is a biproduct in the category of filtered Frobenius modules,
-so that category has binary biproducts. The filtration support and generation of a direct sum
-are those of its summands.
+The direct sum $`M \oplus N` of two filtered Frobenius modules is the product of the underlying
+modules with the filtration
+$`\operatorname{Fil}^i (M \oplus N) = \operatorname{Fil}^i M \times \operatorname{Fil}^i N` and the
+divided Frobenius maps $`\varphi^i (x, y) = (\varphi^i x, \varphi^i y)`. It is a biproduct in the
+category of filtered Frobenius modules, so that category has binary biproducts. The filtration
+support and generation of a direct sum are those of its summands.
 
 ## Main definitions
 
-* `TauCeti.FilteredFrobeniusModule.prod M N`: the direct sum of `M` and `N`.
-* `TauCeti.FilteredFrobeniusModule.prodBinaryBicone M N`: the projections and inclusions of the
-  direct sum, and `TauCeti.FilteredFrobeniusModule.prodIsBilimit`, which shows that it is a
-  biproduct.
+* {forward}`TauCeti.FilteredFrobeniusModule.prod` of $`M` and $`N`: the direct sum of $`M` and $`N`.
+* {forward}`TauCeti.FilteredFrobeniusModule.prodBinaryBicone` of $`M` and $`N`: the projections
+  and inclusions of the direct sum, and
+  {forward}`TauCeti.FilteredFrobeniusModule.prodIsBilimit`, which shows that it is a biproduct.
 
 ## Main results
 
-* `TauCeti.FilteredFrobeniusModule.isSupportedIn_prod_iff`: `M ⊕ N` is supported in `[a, b]` iff
+* {forward}`TauCeti.FilteredFrobeniusModule.isSupportedIn_prod_iff`: $`M \oplus N` is supported in
+  $`[a, b]` iff both summands are.
+* {forward}`TauCeti.FilteredFrobeniusModule.isGenerating_prod_iff`: $`M \oplus N` is generating iff
   both summands are.
-* `TauCeti.FilteredFrobeniusModule.isGenerating_prod_iff`: `M ⊕ N` is generating iff both
-  summands are.
 
 ## References
 
-* J.-M. Fontaine and G. Laffaille, *Construction de représentations p-adiques*, Ann. Sci. École
+* J.-M. Fontaine and G. Laffaille, _Construction de représentations p-adiques_, Ann. Sci. École
   Norm. Sup. (4) 15 (1982), §1.
 -/
 
@@ -49,7 +53,7 @@ variable {W : Type u} [CommRing W] {σ : W →+* W} {ϖ : W}
 
 variable (M N : FilteredFrobeniusModule.{v} σ ϖ)
 
-/-- The divided Frobenius map of a direct sum, `φ^i (x, y) = (φ^i x, φ^i y)`. -/
+/-- The divided Frobenius map of a direct sum, $`\varphi^i (x, y) = (\varphi^i x, \varphi^i y)`. -/
 def prodPhi (i : ℤ) : (M.fil i).prod (N.fil i) →ₛₗ[σ] M × N where
   toFun z := (M.phi i ⟨z.val.1, z.property.1⟩, N.phi i ⟨z.val.2, z.property.2⟩)
   map_add' z z' :=
@@ -62,8 +66,9 @@ def prodPhi (i : ℤ) : (M.fil i).prod (N.fil i) →ₛₗ[σ] M × N where
 theorem prodPhi_apply (i : ℤ) (z : (M.fil i).prod (N.fil i)) :
     prodPhi M N i z = (M.phi i ⟨z.val.1, z.property.1⟩, N.phi i ⟨z.val.2, z.property.2⟩) := (rfl)
 
-/-- The direct sum of two filtered Frobenius modules: `Fil^i (M ⊕ N) = Fil^i M × Fil^i N` and
-`φ^i (x, y) = (φ^i x, φ^i y)`. -/
+/-- The direct sum of two filtered Frobenius modules:
+$`\operatorname{Fil}^i (M \oplus N) = \operatorname{Fil}^i M \times \operatorname{Fil}^i N` and
+$`\varphi^i (x, y) = (\varphi^i x, \varphi^i y)`. -/
 abbrev prod : FilteredFrobeniusModule.{v} σ ϖ where
   toModuleCat := ModuleCat.of W (M × N)
   fil i := (M.fil i).prod (N.fil i)
@@ -144,7 +149,7 @@ def prodIsBilimit : (prodBinaryBicone M N).IsBilimit :=
 instance : HasBinaryBiproducts (FilteredFrobeniusModule.{v} σ ϖ) where
   has_binary_biproduct M N := HasBinaryBiproduct.mk ⟨_, prodIsBilimit M N⟩
 
-/-- The direct sum is supported in `[a, b]` iff both summands are. -/
+/-- The direct sum is supported in $`[a, b]` iff both summands are. -/
 @[simp]
 theorem isSupportedIn_prod_iff (a b : ℤ) :
     (prod M N).IsSupportedIn a b ↔ M.IsSupportedIn a b ∧ N.IsSupportedIn a b := by

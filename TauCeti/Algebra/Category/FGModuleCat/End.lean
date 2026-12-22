@@ -9,15 +9,19 @@ public import Mathlib.RingTheory.LocalRing.Defs
 public import TauCeti.Algebra.Category.FGModuleCat.Basic
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import TauCeti.CategoryTheory.Functor.RingEquivEnd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Endomorphism rings in `FGModuleCat`
+# Endomorphism rings in {name}`FGModuleCat`
 
-The endomorphism ring of an object of `FGModuleCat A` is the ring of linear endomorphisms of its
-underlying module (`FGModuleCat.endRingEquiv`), so one is local exactly when the other is
-(`FGModuleCat.isLocalRing_end_iff`). In particular a local ring, as a finitely generated module
-over itself, has a local endomorphism ring without any finiteness assumption, that ring being the
-opposite of the ring.
+The endomorphism ring of an object of {name}`FGModuleCat` over a ring is the ring of linear
+endomorphisms of its underlying module ({forward}`FGModuleCat.endRingEquiv`), so one is local
+exactly when the other is
+({forward}`FGModuleCat.isLocalRing_end_iff`). In particular a local ring, as a finitely generated
+module over itself, has a local endomorphism ring without any finiteness assumption, that ring being
+the opposite of the ring.
 -/
 
 public section
@@ -30,7 +34,7 @@ universe v w
 
 variable {A : Type v} [Ring A]
 
-/-- The endomorphism ring of an object of `FGModuleCat A` is isomorphic to the ring of linear
+/-- The endomorphism ring of an object of {lean}`FGModuleCat A` is isomorphic to the ring of linear
 endomorphisms of its underlying module. -/
 noncomputable def endRingEquiv (X : FGModuleCat.{w} A) : End X ≃+* Module.End A X :=
   ((ObjectProperty.fullyFaithfulι _).ringEquivEnd X).trans (ModuleCat.endRingEquiv X.obj)
@@ -47,8 +51,8 @@ theorem endRingEquiv_symm_apply (X : FGModuleCat.{w} A) (f : Module.End A X) :
   rw [RingEquiv.symm_apply_eq, endRingEquiv_apply]
   simp
 
-/-- An object of `FGModuleCat A` has a local endomorphism ring exactly when its underlying module
-does. -/
+/-- An object of {lean}`FGModuleCat A` has a local endomorphism ring exactly when its underlying
+module does. -/
 theorem isLocalRing_end_iff {X : FGModuleCat.{w} A} :
     IsLocalRing (End X) ↔ IsLocalRing (Module.End A X) :=
   ⟨fun _ ↦ (endRingEquiv X).isLocalRing, fun _ ↦ (endRingEquiv X).symm.isLocalRing⟩

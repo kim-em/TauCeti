@@ -10,15 +10,19 @@ public import TauCeti.Algebra.Homology.ChainComplex.Exact
 public import TauCeti.Algebra.Category.GradedModuleCat.Projective
 public import TauCeti.Algebra.Homology.Ext.Projective.Resolution
 public import TauCeti.Algebra.Module.GradedModule.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concrete graded resolutions as categorical projective resolutions
 
-A `TauCeti.GradedProjectiveResolution` records projective modules, homogeneous differentials,
-and an exact augmentation as linear maps. Without assuming a decomposition of `𝒜`, its terms and
-differentials form an exact `ChainComplex` (`TauCeti.GradedProjectiveResolution.complex`) in
-`TauCeti.GradedModuleCat`; when `𝒜` decomposes `A`, this data bundles into a
-`CategoryTheory.ProjectiveResolution` whose differentials and augmentation are the original maps.
+A {name}`TauCeti.GradedProjectiveResolution` records projective modules, homogeneous differentials,
+and an exact augmentation as linear maps. Without assuming a decomposition of $`\mathcal{A}`, its
+terms and differentials form an exact {name}`ChainComplex`
+({forward}`TauCeti.GradedProjectiveResolution.complex`) in {name}`TauCeti.GradedModuleCat`; when
+$`\mathcal{A}` decomposes $`A`, this data bundles into a {name}`CategoryTheory.ProjectiveResolution`
+whose differentials and augmentation are the original maps.
 
 The resulting resolution can be used directly with Mathlib's comparison maps, uniqueness up to
 chain homotopy, and computation of Ext from projective resolutions. No enough-projectives
@@ -26,15 +30,17 @@ hypothesis is needed to bundle a given resolution. The construction imposes neit
 minimality, finite generation, nor boundedness.
 
 Forgetting the grading turns the same data into a projective resolution of the underlying
-`A`-module. Hence a graded resolution whose terms vanish from homological degree `n` on bounds the
-ungraded projective dimension (`TauCeti.GradedProjectiveResolution.hasProjectiveDimensionLT`).
-Regrading a resolution by `d` gives a resolution `r.shiftObj d` of `M{d}` whose `n`th term is
-`(r.termObj n){d}`, preserving minimality (`isMinimal_shiftObj_iff`).
+$`A`-module. Hence a graded resolution whose terms vanish from homological degree $`n` on bounds the
+ungraded projective dimension
+({forward}`TauCeti.GradedProjectiveResolution.hasProjectiveDimensionLT`). Regrading a resolution by
+$`d` gives a resolution $`\operatorname{shiftObj}(r, d)` of $`M\{d\}` whose $`n`th term is
+$`(\operatorname{termObj}(r, n))\{d\}`, preserving minimality
+({forward (full := TauCeti.GradedProjectiveResolution.isMinimal_shiftObj_iff)}`isMinimal_shiftObj_iff`).
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.2 and 2.4.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.2 and 2.4.
 -/
 
 public section
@@ -79,9 +85,9 @@ theorem differential_zero_comp_augmentation : r.differential 0 ≫ r.augmentatio
 instance epi_augmentation : Epi r.augmentation :=
   (GradedModuleCat.epi_iff_surjective _).2 r.surjective_π
 
-/-- If every graded morphism `r.termObj 0 ⟶ N` annihilates `r.differential 0`, then
-precomposition with `r.augmentation` is a `k`-linear equivalence
-`(M ⟶ N) ≃ₗ[k] (r.termObj 0 ⟶ N)`. -/
+/-- If every graded morphism {lean}`r.termObj 0 ⟶ N` annihilates {lean}`r.differential 0`, then
+precomposition with {lean}`r.augmentation` is a {lean}`k`-linear equivalence
+{lean}`(M ⟶ N) ≃ₗ[k] (r.termObj 0 ⟶ N)`. -/
 noncomputable def augmentationLinearEquiv {N : GradedModuleCat.{v} 𝒜}
     (hN : ∀ f : r.termObj 0 ⟶ N, r.differential 0 ≫ f = 0) :
     (M ⟶ N) ≃ₗ[k] (r.termObj 0 ⟶ N) :=
@@ -91,7 +97,7 @@ noncomputable def augmentationLinearEquiv {N : GradedModuleCat.{v} 𝒜}
         (ShortComplex.mk (r.differential 0) r.augmentation
           r.differential_zero_comp_augmentation).Exact).desc' f (hN f)⟩
 
-/-- `augmentationLinearEquiv` acts by precomposition with `r.augmentation`. -/
+/-- {name}`augmentationLinearEquiv` acts by precomposition with {lean}`r.augmentation`. -/
 @[simp]
 theorem augmentationLinearEquiv_apply {N : GradedModuleCat.{v} 𝒜}
     (hN : ∀ f : r.termObj 0 ⟶ N, r.differential 0 ≫ f = 0) (f : M ⟶ N) :
@@ -99,8 +105,8 @@ theorem augmentationLinearEquiv_apply {N : GradedModuleCat.{v} 𝒜}
   rfl
 
 /-- The chain complex of graded modules formed by the terms and differentials of a concrete
-graded resolution. It is reducible so that the augmentation `r.augmentation : r.termObj 0 ⟶ M`
-and its `Epi` instance apply directly to the degree-zero term of the complex. -/
+graded resolution. It is reducible so that the augmentation {lean}`r.augmentation : r.termObj 0 ⟶ M`
+and its {name}`Epi` instance apply directly to the degree-zero term of the complex. -/
 noncomputable abbrev complex : ChainComplex (GradedModuleCat.{v} 𝒜) ℕ :=
   ChainComplex.of r.termObj r.differential r.differential_comp_differential
 
@@ -173,9 +179,9 @@ theorem toProjectiveResolution_π_f_zero :
       r.complex_d_one_zero_comp_augmentation
 
 omit [DirectSum.Decomposition 𝒜] in
-/-- **A graded resolution with vanishing tail bounds the projective dimension.** If the terms of
-a graded projective resolution of `M` vanish from homological degree `n` on, then the underlying
-`A`-module of `M` has projective dimension less than `n`. -/
+/-- *A graded resolution with vanishing tail bounds the projective dimension.* If the terms of a
+graded projective resolution of {lean}`M` vanish from homological degree {lean}`n` on, then the
+underlying {lean}`A`-module of {lean}`M` has projective dimension less than {lean}`n`. -/
 theorem hasProjectiveDimensionLT (n : ℕ) (h : ∀ i, n ≤ i → Subsingleton (r.X i)) :
     HasProjectiveDimensionLT (GradedModuleCat.toModuleCat.obj M) n := by
   -- The underlying modules form a projective resolution in `ModuleCat A`; no grading
@@ -218,19 +224,20 @@ theorem hasProjectiveDimensionLT (n : ℕ) (h : ∀ i, n ≤ i → Subsingleton 
   exact ModuleCat.isZero_of_subsingleton (ModuleCat.of A (r.X i))
 
 omit [DirectSum.Decomposition 𝒜] in
-/-- Shift a concrete graded projective resolution of `M` to a resolution of `M{d}` (`M.shiftObj d`),
-shifting every resolution term by `d`. -/
+/-- Shift a concrete graded projective resolution of {lean}`M` to a resolution of $`M\{d\}`
+({lean}`M.shiftObj d`), shifting every resolution term by {name}`d`. -/
 abbrev shiftObj (d : ℤ) : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 (M.shiftObj d).grading :=
   r.shift (-d)
 
 omit [DirectSum.Decomposition 𝒜] in
-/-- The `n`th graded-module term of `r.shiftObj d` is `(r.termObj n).shiftObj d`. -/
+/-- The {lean}`n`th graded-module term of {lean}`r.shiftObj d` is {lean}`(r.termObj n).shiftObj d`.
+-/
 @[simp]
 theorem shiftObj_termObj (d : ℤ) (n : ℕ) :
     (r.shiftObj d).termObj n = (r.termObj n).shiftObj d := (rfl)
 
 omit [DirectSum.Decomposition 𝒜] in
-/-- Shifting a resolution of `M` to `M{d}` preserves minimality. -/
+/-- Shifting a resolution of {lean}`M` to $`M\{d\}` preserves minimality. -/
 theorem isMinimal_shiftObj_iff (d : ℤ) : (r.shiftObj d).IsMinimal ↔ r.IsMinimal :=
   r.isMinimal_shift_iff (-d)
 

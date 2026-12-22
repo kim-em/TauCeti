@@ -9,17 +9,19 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.Matrix.Category
 public import TauCeti.Algebra.SkewPolynomial.Companion
 public import TauCeti.LinearAlgebra.CyclicVector
 
+set_option doc.verso true
+
 /-!
 # Companion systems of skew polynomials
 
-In a companion system of size `n + 1`, the first `n + 1` iterates of the first coordinate
-vector give the standard basis. The next iterate is the linear combination of that basis
-with coefficients `-p.coeff i` for `i : Fin (n + 1)`. A unique horizontal isomorphism
-sends the first coordinate vector to a chosen cyclic vector exactly when the coordinates
+In a companion system of size $`n + 1`, the first $`n + 1` iterates of the first coordinate vector
+give the standard basis. The next iterate is the linear combination of that basis with coefficients
+$`-\operatorname{coeff}(p, i)` for $`i` of type {forward_lean}`Fin (n + 1)`. A unique horizontal
+isomorphism sends the first coordinate vector to a chosen cyclic vector exactly when the coordinates
 of its next iterate in the cyclic basis agree with those coefficients.
 
 For the cyclic presentation of difference modules, see Ramis, Sauloy and Zhang,
-*Local analytic classification of q-difference equations*, §2.1.1.
+_Local analytic classification of q-difference equations_, §2.1.1.
 -/
 
 public noncomputable section
@@ -33,8 +35,8 @@ variable {R : Type*} [CommRing R] {σ : R →+* R} {n : ℕ}
 
 namespace MatrixDifferenceSystem
 
-/-- The size-`n + 1` system with inverse coefficient matrix equal to the companion matrix
-of the first `n + 1` coefficients of a skew polynomial with unit constant coefficient.
+/-- The size-$`n + 1` system with inverse coefficient matrix equal to the companion matrix
+of the first $`n + 1` coefficients of a skew polynomial with unit constant coefficient.
 The coordinate size and matrix are exposed so that the standard basis can be used in the
 realization. -/
 abbrev ofCompanion (n : ℕ) (σ : R →+* R) (h₀ : IsUnit (p.coeff 0)) : MatrixDifferenceSystem σ :=
@@ -95,7 +97,7 @@ theorem isCyclicVector_ofCompanion :
     (ofCompanion_iterate_basis p (σ := σ) h₀ j)).symm
 
 /-- The next iterate is the linear combination given by the negatives of the first
-`n + 1` coefficients of the skew polynomial. -/
+$`n + 1` coefficients of the skew polynomial. -/
 theorem ofCompanion_iterate_succ :
     (ofCompanion p n σ h₀).toFrobeniusModule.frobenius^[n + 1] (b 0) =
       ∑ i : Fin (n + 1), -p.coeff i • b i := by
@@ -113,8 +115,8 @@ open MatrixDifferenceSystem
 variable {M : FrobeniusModuleCat σ} {v : M.carrier}
   (h : IsCyclicVector R M.frobenius.toAddMonoidHom (n + 1) v)
 
-/-- The inverse system matrix in a cyclic basis equals the companion matrix of size `n + 1`
-exactly when the first `n + 1` coefficients are the negatives of the coordinates of the next
+/-- The inverse system matrix in a cyclic basis equals the companion matrix of size $`n + 1`
+exactly when the first $`n + 1` coefficients are the negatives of the coordinates of the next
 iterate. -/
 theorem systemMatrix_inv_val_eq_companion_iff :
     ((M.systemMatrix h.basis)⁻¹).val = p.companion (n + 1) ↔

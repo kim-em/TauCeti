@@ -11,24 +11,27 @@ public import TauCeti.CategoryTheory.Exact.YonedaExt.TrivialIdeal
 public import TauCeti.CategoryTheory.Exact.Abelian
 public import TauCeti.Data.ZMod.MulCastHom
 
+set_option doc.verso true
+
 /-!
 # Yoneda self-extensions of finite cyclic groups
 
-In the abelian category of finite abelian groups, the self-extension group of `ℤ/nℤ` is
-`ℤ/nℤ`. The element `1` corresponds to the sequence `0 → ℤ/nℤ → ℤ/n²ℤ → ℤ/nℤ → 0`, with
-multiplication by `n` followed by reduction modulo `n`.
+In the abelian category of finite abelian groups, the self-extension group of
+$`\mathbb{Z}/n\mathbb{Z}` is $`\mathbb{Z}/n\mathbb{Z}`. The element $`1` corresponds to the sequence
+$`0 \to \mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/n^2\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z} \to 0`, with
+multiplication by $`n` followed by reduction modulo $`n`.
 
-In any self-extension, a lift of `1` to the middle group has its `n`-fold multiple in the
-kernel and is therefore killed by `n²`. This gives a morphism from the displayed sequence
-to the given extension. The resulting connecting map identifies the extension group with the
-endomorphism group of `ℤ/nℤ`, since restriction along the first map of the sequence vanishes.
+In any self-extension, a lift of $`1` to the middle group has its $`n`-fold multiple in the kernel
+and is therefore killed by $`n^2`. This gives a morphism from the displayed sequence to the given
+extension. The resulting connecting map identifies the extension group with the endomorphism group
+of $`\mathbb{Z}/n\mathbb{Z}`, since restriction along the first map of the sequence vanishes.
 
 ## References
 
-* O. Iyama, H. Nakaoka and Y. Palu, *Auslander–Reiten theory in extriangulated categories*,
+* O. Iyama, H. Nakaoka and Y. Palu, _Auslander–Reiten theory in extriangulated categories_,
   Fact 1.20(1), for the Hom–Ext connecting sequence.
-* M. Linckelmann, *A course in homological algebra*, Example 4.3(1), for the ambient cyclic
-  group presentation whose pushout along reduction modulo `n` gives the displayed sequence.
+* M. Linckelmann, _A course in homological algebra_, Example 4.3(1), for the ambient cyclic
+  group presentation whose pushout along reduction modulo $`n` gives the displayed sequence.
 -/
 
 public noncomputable section
@@ -44,7 +47,8 @@ local notation "E" => ExactStructure.abelian FiniteAddCommGrp
 
 variable (n : ℕ) [NeZero n]
 
-/-- The extension of `ℤ/nℤ` by itself with middle group `ℤ/n²ℤ`. -/
+/-- The extension of $`\mathbb{Z}/n\mathbb{Z}` by itself with middle group
+$`\mathbb{Z}/n^2\mathbb{Z}`. -/
 def zmodSqExtension : (E).Extension (zmod.{u} n) (zmod n) :=
   let i := ZMod.mulCastHom n (pow_two n).symm
   let q := ZMod.castHom (dvd_pow_self n (by decide : 2 ≠ 0)) (ZMod n)
@@ -80,12 +84,13 @@ def zmodSqExtension : (E).Extension (zmod.{u} n) (zmod n) :=
     (ShortExact.reflects_shortExact_of_faithful ι
       (ShortComplex.shortExact_of_iso hT (hS.map_of_exact AddCommGrpCat.uliftFunctor.{u, 0})))⟩
 
-/-- The middle group of the cyclic-square extension is `ℤ/n²ℤ`. -/
+/-- The middle group of the cyclic-square extension is $`\mathbb{Z}/n^2\mathbb{Z}`. -/
 @[simp]
 theorem zmodSqExtension_obj : (zmodSqExtension.{u} n).obj = zmod (n ^ 2) :=
   (rfl)
 
-/-- After identifying the middle group with `ℤ/n²ℤ`, the first map multiplies by `n`. -/
+/-- After identifying the middle group with $`\mathbb{Z}/n^2\mathbb{Z}`, the first map multiplies by
+{lean}`n`. -/
 @[simp]
 theorem zmodSqExtension_f_comp_eqToHom :
     (zmodSqExtension.{u} n).f ≫ eqToHom (zmodSqExtension_obj n) =
@@ -95,7 +100,8 @@ theorem zmodSqExtension_f_comp_eqToHom :
   erw [eqToHom_refl, Category.comp_id]
   rfl
 
-/-- After identifying the middle group with `ℤ/n²ℤ`, the second map reduces modulo `n`. -/
+/-- After identifying the middle group with $`\mathbb{Z}/n^2\mathbb{Z}`, the second map reduces
+modulo {lean}`n`. -/
 @[simp]
 theorem zmodSqExtension_eqToHom_comp_g :
     eqToHom (zmodSqExtension_obj.{u} n).symm ≫ (zmodSqExtension.{u} n).g =
@@ -105,7 +111,8 @@ theorem zmodSqExtension_eqToHom_comp_g :
   erw [eqToHom_refl, Category.id_comp]
   rfl
 
-/-- The first map of the cyclic-square extension sends `1` to `n` in its cyclic middle group. -/
+/-- The first map of the cyclic-square extension sends $`1` to {lean}`n` in its cyclic middle group.
+-/
 @[simp↓]
 theorem zmodSqExtension_f_one :
     ((zmodSqExtension.{u} n).f ≫ eqToHom (zmodSqExtension_obj n)).hom (ULift.up 1) =
@@ -178,9 +185,9 @@ private theorem exists_zmodSqExtension_pushout
     rw [ObjectProperty.FullSubcategory.comp_hom, ConcreteCategory.comp_apply, h, hy,
       eqToIso.inv, zmodSqExtension_g_one]
 
-/-- The self-extension group of `ℤ/nℤ` among finite abelian groups is `ℤ/nℤ` under the Baer sum.
-The residue `a` gives the pushout of the sequence with middle group `ℤ/n²ℤ` along multiplication
-by `a`. -/
+/-- The self-extension group of $`\mathbb{Z}/n\mathbb{Z}` among finite abelian groups is
+$`\mathbb{Z}/n\mathbb{Z}` under the Baer sum. The residue $`a` gives the pushout of the sequence
+with middle group $`\mathbb{Z}/n^2\mathbb{Z}` along multiplication by $`a`. -/
 def zmodExt1AddEquiv : ZMod n ≃+ (E).Ext1 (zmod.{u} n) (zmod n) := by
   let f : ZMod n →+ (E).Ext1 (zmod n) (zmod n) :=
     { toFun a := (ExactStructure.Ext1.mk (zmodSqExtension n)).pushout (zmodMul n a)
@@ -204,12 +211,12 @@ theorem zmodExt1AddEquiv_apply (a : ZMod n) :
       (ExactStructure.Ext1.mk (zmodSqExtension n)).pushout (zmodMul n a) :=
   (rfl)
 
-/-- The residue `1` represents the extension with cyclic middle group of order `n²`. -/
+/-- The residue $`1` represents the extension with cyclic middle group of order $`n^2`. -/
 theorem zmodExt1AddEquiv_one :
     zmodExt1AddEquiv.{u} n 1 = ExactStructure.Ext1.mk (zmodSqExtension n) := by
   rw [zmodExt1AddEquiv_apply, zmodMul_one, ExactStructure.Ext1.pushout_id]
 
-/-- There are exactly `n` self-extension classes of the cyclic group of order `n`. -/
+/-- There are exactly {lean}`n` self-extension classes of the cyclic group of order {lean}`n`. -/
 @[simp]
 theorem natCard_ext1_zmod : Nat.card ((E).Ext1 (zmod.{u} n) (zmod n)) = n :=
   (Nat.card_congr (zmodExt1AddEquiv n).toEquiv.symm).trans (Nat.card_zmod n)

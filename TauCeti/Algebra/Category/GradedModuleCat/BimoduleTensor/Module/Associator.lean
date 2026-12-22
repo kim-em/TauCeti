@@ -9,18 +9,20 @@ public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Grading.Associator
 public import Mathlib.CategoryTheory.Functor.Trifunctor
 
+set_option doc.verso true
+
 /-!
 # Associativity of the graded bimodule action on left modules
 
 For graded algebras A, B, and C, tensor composition and the left-module action identify
-`(M tensor_B N) tensor_C P` with `M tensor_B (N tensor_C P)`, where M and N are graded
+$`(M \otimes_B N) \otimes_C P` with $`M \otimes_B (N \otimes_C P)`, where M and N are graded
 bimodules and P is a graded left C-module. The comparison transports the existing balanced
 carrier associator and preserves the output left A-action and total internal grading.
 
 The graded construction adapts
-`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Associator` to left modules.
-The degree-preservation argument reuses the homogeneous balanced associator in
-`TauCeti.LinearAlgebra.TensorProduct.Balanced.Grading.Associator`.
+{module -checked}`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Associator` to left
+modules. The degree-preservation argument reuses the homogeneous balanced associator in
+{module}`TauCeti.LinearAlgebra.TensorProduct.Balanced.Grading.Associator`.
 
 Both directions compute on nested pure tensors, and reassociation is natural in all three
 maps. The trifunctor comparison supplies the associator for complex totalization; any

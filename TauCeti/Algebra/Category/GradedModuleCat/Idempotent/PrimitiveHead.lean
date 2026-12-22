@@ -9,58 +9,66 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.Head
 public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.ProjectiveCover
 public import TauCeti.RingTheory.Idempotents.Simple.Basic
 import TauCeti.Algebra.Polynomial.Laurent.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded heads of primitive idempotents over a semisimple degree-zero part
 
-Let `A` be a nonnegatively graded algebra over a field `k` whose degree-zero part `A₀ = 𝒜 0` is
-a semisimple ring, and let `f` be a primitive idempotent of `A` of degree zero. The graded module
-`Sf = A f / A₊f` (`TauCeti.gradedPositiveMulQuotient`) is concentrated in degree zero, where it is
-a nonzero quotient of the `A₀`-module `A₀ f`, and positive-degree elements act on it by zero.
-Since `f` stays primitive in `A₀` and `A₀` is semisimple, this quotient is a simple `A₀`-module, so
-`Sf` is a simple `A`-module. When `A` is finite-dimensional, the quotient map `A f ⟶ Sf` is a
-projective cover.
+Let $`A` be a nonnegatively graded algebra over a field $`k` whose degree-zero part
+$`A_0 = \mathcal{A} 0` is a semisimple ring, and let $`f` be a primitive idempotent of $`A` of
+degree zero. The graded module $`Sf = A f / A_+f` ({name}`TauCeti.gradedPositiveMulQuotient`) is
+concentrated in degree zero, where it is a nonzero quotient of the $`A_0`-module $`A_0 f`, and
+positive-degree elements act on it by zero. Since $`f` stays primitive in $`A_0` and $`A_0` is
+semisimple, this quotient is a simple $`A_0`-module, so $`Sf` is a simple $`A`-module. When $`A` is
+finite-dimensional, the quotient map $`A f \longrightarrow Sf` is a projective cover.
 
-Unlike the split situation of `TauCeti.Algebra.Category.GradedModuleCat.Idempotent.Head`, the
-degree-zero corner `f A₀ f` need not be the line `k f`: it is isomorphic to the opposite of the
-division algebra `End_A(Sf)`, so its dimension is `dim_k End_A(Sf)`, the constant graded dimension
-of `f • Sf`. A second primitive idempotent
-`f'` whose ungraded left ideal `A f'` is not isomorphic to `A f` kills `Sf`: otherwise `A f'`
-would cover `Sf` as well, and projective covers are unique. In particular the heads of such `f`
-and `f'` are not isomorphic, even as ungraded modules.
+Unlike the split situation of {module}`TauCeti.Algebra.Category.GradedModuleCat.Idempotent.Head`,
+the degree-zero corner $`f A_0 f` need not be the line $`k f`: it is isomorphic to the opposite of
+the division algebra $`\operatorname{End}_A(Sf)`, so its dimension is
+$`\dim_k \operatorname{End}_A(Sf)`, the constant graded dimension of $`f \cdot Sf`. A second
+primitive idempotent $`f'` whose ungraded left ideal $`A f'` is not isomorphic to $`A f` kills
+$`Sf`: otherwise $`A f'` would cover $`Sf` as well, and projective covers are unique. In particular
+the heads of such $`f` and $`f'` are not isomorphic, even as ungraded modules.
 
-For a complete family of orthogonal primitive idempotents `eᵢ` of degree zero with pairwise
-nonisomorphic left ideals `A eᵢ`, the heads `Sᵢ` therefore satisfy the hypotheses of the general
-simple-class basis of graded `G₀`: `gdim(eⱼ • Sᵢ) = 0` for `i ≠ j`, `gdim(eᵢ • Sᵢ)` is the
-nonzero constant `dim_k End_A(Sᵢ)`, and every simple finite graded module is a shift of some `Sᵢ`.
-These are the hypotheses of `TauCeti.gradedIdempotentProjectiveBasisOfPrimitive` together with
-semisimplicity of `A₀` and nonnegativity of the grading, so the field need not split the simples.
+For a complete family of orthogonal primitive idempotents $`e_i` of degree zero with pairwise
+nonisomorphic left ideals $`A e_i`, the heads $`S_i` therefore satisfy the hypotheses of the general
+simple-class basis of graded $`G_0`: $`\operatorname{gdim}(e_j \cdot S_i) = 0` for $`i \ne j`,
+$`\operatorname{gdim}(e_i \cdot S_i)` is the nonzero constant $`\dim_k \operatorname{End}_A(S_i)`,
+and every simple finite graded module is a shift of some $`S_i`. These are the hypotheses of
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Projective.Basic")}`TauCeti.gradedIdempotentProjectiveBasisOfPrimitive`
+together with semisimplicity of $`A_0` and nonnegativity of the grading, so the field need not split
+the simples.
 
 ## Main results
 
-* `TauCeti.isSimpleModule_gradedPositiveMulQuotient`: `A f / A₊f` is a simple module.
-* `TauCeti.isProjectiveCover_gradedPositiveMulQuotientMk`: `A f ⟶ A f / A₊f` is a projective
-  cover.
-* `TauCeti.smul_gradedPositiveMulQuotient_eq_zero`: a primitive idempotent with nonisomorphic left
-  ideal kills `A f / A₊f`.
-* `TauCeti.isEmpty_linearEquiv_gradedPositiveMulQuotient`: primitive idempotents with
+* {forward}`TauCeti.isSimpleModule_gradedPositiveMulQuotient`: $`A f / A_+f` is a simple module.
+* {forward}`TauCeti.isProjectiveCover_gradedPositiveMulQuotientMk`:
+  $`A f \longrightarrow A f / A_+f` is a projective cover.
+* {forward}`TauCeti.smul_gradedPositiveMulQuotient_eq_zero`: a primitive idempotent with
+  nonisomorphic left ideal kills $`A f / A_+f`.
+* {forward}`TauCeti.isEmpty_linearEquiv_gradedPositiveMulQuotient`: primitive idempotents with
   nonisomorphic left ideals have nonisomorphic heads.
-* `TauCeti.smulGradedDimension_gradedPositiveMulQuotient_self`: `gdim(f • Sf) = dim_k End_A(Sf)`.
-* `TauCeti.isUnit_smulGradedDimension_gradedPositiveMulQuotient_self_iff`: `gdim(f • Sf)` is a
-  unit of `ℤ[q,q⁻¹]` exactly when `dim_k End_A(Sf) = 1`.
-* `TauCeti.pairwise_smulGradedDimension_gradedPositiveMulQuotient_eq_zero`: `gdim(eⱼ • Sᵢ) = 0`
-  for `i ≠ j` when the left ideals `A eᵢ` are pairwise nonisomorphic.
-* `TauCeti.isExhaustiveGradedSimpleFamily_gradedPositiveMulQuotient_of_isPrimitiveIdempotent`:
-  the heads of a complete family of primitive idempotents exhaust the simple finite graded
-  modules up to shift.
+* {forward}`TauCeti.smulGradedDimension_gradedPositiveMulQuotient_self`:
+  $`\operatorname{gdim}(f \cdot Sf) = \dim_k \operatorname{End}_A(Sf)`.
+* {forward}`TauCeti.isUnit_smulGradedDimension_gradedPositiveMulQuotient_self_iff`:
+  $`\operatorname{gdim}(f \cdot Sf)` is a unit of $`\mathbb{Z}[q,q^{-1}]` exactly when
+  $`\dim_k \operatorname{End}_A(Sf) = 1`.
+* {forward}`TauCeti.pairwise_smulGradedDimension_gradedPositiveMulQuotient_eq_zero`:
+  $`\operatorname{gdim}(e_j \cdot S_i) = 0` for $`i \ne j` when the left ideals $`A e_i` are
+  pairwise nonisomorphic.
+* {forward}`TauCeti.isExhaustiveGradedSimpleFamily_gradedPositiveMulQuotient_of_isPrimitiveIdempotent`:
+  the heads of a complete family of primitive idempotents exhaust the simple finite graded modules
+  up to shift.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded simple
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded simple
   modules.
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for positively graded rings with semisimple degree-zero part.
-* Peter Webb, *A Course in Finite Group Representation Theory*, Section 7.4, for the
+* Peter Webb, _A Course in Finite Group Representation Theory_, Section 7.4, for the
   division-endomorphism factor over a general field.
 -/
 
@@ -80,9 +88,9 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
 
 include hneg
 
-/-- **The quotient map `A f ⟶ A f / A₊f` is a projective cover** for a primitive idempotent `f`
-of degree zero of a finite-dimensional nonnegatively graded algebra: `A f / A₊f` is a nonzero
-quotient of `A f`. -/
+/-- *The quotient map $`A f \longrightarrow A f / A_+f` is a projective cover* for a primitive
+idempotent {lean}`f` of degree zero of a finite-dimensional nonnegatively graded algebra:
+$`A f / A_+f` is a nonzero quotient of $`A f`. -/
 theorem isProjectiveCover_gradedPositiveMulQuotientMk [Module.Finite k A] {f : A}
     (hf : IsPrimitiveIdempotent f) (hf₀ : f ∈ 𝒜 0) :
     IsProjectiveCover (gradedPositiveMulQuotientMk hf₀) := by
@@ -90,8 +98,8 @@ theorem isProjectiveCover_gradedPositiveMulQuotientMk [Module.Finite k A] {f : A
   have := nontrivial_gradedPositiveMulQuotient hneg hf₀ hf.ne_zero
   exact hf.isProjectiveCover_of_surjective (gradedPositiveMulQuotientMk_surjective hf₀)
 
-/-- The graded dimension of `f • (A f / A₊f)` is nonzero for a nonzero idempotent `f` of degree
-zero: `f • (A f / A₊f)` contains the nonzero class of `f`. -/
+/-- The graded dimension of $`f \cdot (A f / A_+f)` is nonzero for a nonzero idempotent {lean}`f` of
+degree zero: $`f \cdot (A f / A_+f)` contains the nonzero class of {lean}`f`. -/
 theorem smulGradedDimension_gradedPositiveMulQuotient_self_ne_zero [Module.Finite k A] {f : A}
     (hf : IsIdempotentElem f) (hf₀ : f ∈ 𝒜 0) (hne : f ≠ 0) :
     (gradedPositiveMulQuotient 𝒜 hf₀).smulGradedDimension f ≠ 0 := by
@@ -110,9 +118,9 @@ theorem smulGradedDimension_gradedPositiveMulQuotient_self_ne_zero [Module.Finit
 
 variable [IsSemisimpleRing (𝒜 0)]
 
-/-- **The head `A f / A₊f` of a primitive idempotent is a simple module** over a nonnegatively
-graded algebra whose degree-zero part is semisimple. As an `A₀`-module it is a nonzero quotient
-of the indecomposable left ideal `A₀ f` of the semisimple ring `A₀`, and positive-degree elements
+/-- *The head $`A f / A_+f` of a primitive idempotent is a simple module* over a nonnegatively
+graded algebra whose degree-zero part is semisimple. As an $`A_0`-module it is a nonzero quotient of
+the indecomposable left ideal $`A_0 f` of the semisimple ring $`A_0`, and positive-degree elements
 act on it by zero. -/
 theorem isSimpleModule_gradedPositiveMulQuotient {f : A} (hf : IsPrimitiveIdempotent f)
     (hf₀ : f ∈ 𝒜 0) : IsSimpleModule A (gradedPositiveMulQuotient 𝒜 hf₀) := by
@@ -149,9 +157,10 @@ theorem isSimpleModule_gradedPositiveMulQuotient {f : A} (hf : IsPrimitiveIdempo
 
 variable [Module.Finite k A]
 
-/-- **A primitive idempotent with a nonisomorphic left ideal kills the head of `A f`.** If
-`f'` acted nontrivially on `A f / A₊f`, then `x ↦ x • (f' • z)` would make `A f'` a second
-projective cover of this simple module, and projective covers are unique up to isomorphism. -/
+/-- *A primitive idempotent with a nonisomorphic left ideal kills the head of $`A f`.* If {lean}`f'`
+acted nontrivially on $`A f / A_+f`, then $`x \mapsto x \cdot (f' \cdot z)` would make $`A f'` a
+second projective cover of this simple module, and projective covers are unique up to isomorphism.
+-/
 theorem smul_gradedPositiveMulQuotient_eq_zero {f f' : A} (hf : IsPrimitiveIdempotent f)
     (hf₀ : f ∈ 𝒜 0) (hf' : IsPrimitiveIdempotent f')
     (hnoniso : IsEmpty ((Ideal.span {f} : Ideal A) ≃ₗ[A] (Ideal.span {f'} : Ideal A)))
@@ -173,8 +182,8 @@ theorem smul_gradedPositiveMulQuotient_eq_zero {f f' : A} (hf : IsPrimitiveIdemp
     (hf'.isProjectiveCover_of_surjective hg)
   exact hnoniso.false φ
 
-/-- The graded dimension of `f' • (A f / A₊f)` vanishes for a primitive idempotent `f'` whose
-left ideal is not isomorphic to `A f`. -/
+/-- The graded dimension of $`f' \cdot (A f / A_+f)` vanishes for a primitive idempotent {lean}`f'`
+whose left ideal is not isomorphic to $`A f`. -/
 theorem smulGradedDimension_gradedPositiveMulQuotient_eq_zero {f f' : A}
     (hf : IsPrimitiveIdempotent f) (hf₀ : f ∈ 𝒜 0) (hf' : IsPrimitiveIdempotent f')
     (hnoniso : IsEmpty ((Ideal.span {f} : Ideal A) ≃ₗ[A] (Ideal.span {f'} : Ideal A))) :
@@ -186,8 +195,9 @@ theorem smulGradedDimension_gradedPositiveMulQuotient_eq_zero {f f' : A}
   ext p
   simp [GradedModuleCat.coeff_smulGradedDimension, hbot]
 
-/-- **Heads of primitive idempotents with nonisomorphic left ideals are nonisomorphic**, even as
-ungraded modules: `f'` fixes the nonzero class of `f'` in `A f' / A₊f'`, but kills `A f / A₊f`. -/
+/-- *Heads of primitive idempotents with nonisomorphic left ideals are nonisomorphic*, even as
+ungraded modules: {lean}`f'` fixes the nonzero class of {lean}`f'` in $`A f' / A_+f'`, but kills
+$`A f / A_+f`. -/
 theorem isEmpty_linearEquiv_gradedPositiveMulQuotient {f f' : A} (hf : IsPrimitiveIdempotent f)
     (hf₀ : f ∈ 𝒜 0) (hf' : IsPrimitiveIdempotent f') (hf'₀ : f' ∈ 𝒜 0)
     (hnoniso : IsEmpty ((Ideal.span {f} : Ideal A) ≃ₗ[A] (Ideal.span {f'} : Ideal A))) :
@@ -201,9 +211,9 @@ theorem isEmpty_linearEquiv_gradedPositiveMulQuotient {f f' : A} (hf : IsPrimiti
     _ = φ (f' • φ.symm y) := by rw [map_smul, LinearEquiv.apply_symm_apply]
     _ = 0 := by rw [smul_gradedPositiveMulQuotient_eq_zero hneg hf hf₀ hf' hnoniso, map_zero]
 
-/-- **The graded dimension of `f • (A f / A₊f)` is the constant `dim_k End_A(A f / A₊f)`**, the
-dimension of a division algebra by Schur, which need not be one over a field that does not split
-the simple modules. -/
+/-- *The graded dimension of $`f \cdot (A f / A_+f)` is the constant
+$`\dim_k \operatorname{End}_A(A f / A_+f)`*, the dimension of a division algebra by Schur, which
+need not be one over a field that does not split the simple modules. -/
 theorem smulGradedDimension_gradedPositiveMulQuotient_self {f : A} (hf : IsPrimitiveIdempotent f)
     (hf₀ : f ∈ 𝒜 0) :
     (gradedPositiveMulQuotient 𝒜 hf₀).smulGradedDimension f =
@@ -214,8 +224,9 @@ theorem smulGradedDimension_gradedPositiveMulQuotient_self {f : A} (hf : IsPrimi
     hf.isIdempotentElem (fun _ hp => gradedPositiveMulQuotient_piece_eq_bot hneg
       hf.isIdempotentElem hf₀ hp) (isProjectiveCover_gradedPositiveMulQuotientMk hneg hf hf₀)
 
-/-- The diagonal graded dimension `gdim(f • A f / A₊f) = dim_k End_A(A f / A₊f)` of a primitive
-idempotent `f` of degree zero is a unit of `ℤ[q,q⁻¹]` exactly when it is `1`. -/
+/-- The diagonal graded dimension
+$`\operatorname{gdim}(f \cdot A f / A_+f) = \dim_k \operatorname{End}_A(A f / A_+f)` of a primitive
+idempotent {lean}`f` of degree zero is a unit of $`\mathbb{Z}[q,q^{-1}]` exactly when it is $`1`. -/
 theorem isUnit_smulGradedDimension_gradedPositiveMulQuotient_self_iff {f : A}
     (hf : IsPrimitiveIdempotent f) (hf₀ : f ∈ 𝒜 0) :
     IsUnit ((gradedPositiveMulQuotient 𝒜 hf₀).smulGradedDimension f) ↔
@@ -229,7 +240,8 @@ variable {I : Type uI} [Fintype I] {e : I → A}
 
 omit [Fintype I] in
 /-- The heads of primitive idempotents of degree zero with pairwise nonisomorphic left ideals have
-vanishing off-diagonal graded dimensions: `gdim(eᵢ • A eⱼ / A₊eⱼ) = 0` for `i ≠ j`. -/
+vanishing off-diagonal graded dimensions: $`\operatorname{gdim}(e_i \cdot A(e_j) / A_+e_j) = 0` for
+$`i \ne j`. -/
 theorem pairwise_smulGradedDimension_gradedPositiveMulQuotient_eq_zero (he₀ : ∀ i, e i ∈ 𝒜 0)
     (hprim : ∀ i, IsPrimitiveIdempotent (e i))
     (hnoniso : Pairwise fun i j =>
@@ -238,8 +250,8 @@ theorem pairwise_smulGradedDimension_gradedPositiveMulQuotient_eq_zero (he₀ : 
   fun _ _ hij => smulGradedDimension_gradedPositiveMulQuotient_eq_zero hneg (hprim _) (he₀ _)
     (hprim _) (hnoniso hij.symm)
 
-/-- **The heads of a complete family of primitive idempotents exhaust the simple finite graded
-modules** up to shift, over a finite-dimensional nonnegatively graded algebra with semisimple
+/-- *The heads of a complete family of primitive idempotents exhaust the simple finite graded
+modules* up to shift, over a finite-dimensional nonnegatively graded algebra with semisimple
 degree-zero part. -/
 theorem isExhaustiveGradedSimpleFamily_gradedPositiveMulQuotient_of_isPrimitiveIdempotent
     (he : CompleteOrthogonalIdempotents e) (he₀ : ∀ i, e i ∈ 𝒜 0)

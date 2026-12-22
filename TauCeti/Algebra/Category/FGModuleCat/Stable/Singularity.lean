@@ -9,57 +9,66 @@ public import TauCeti.Algebra.Category.FGModuleCat.Stable.Basic
 public import TauCeti.Algebra.Homology.GorensteinProjective.Buchweitz
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Abelian.Frobenius.Abelian
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Abelian.Triangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable module category of a self-injective algebra is its singularity category
 
-Let `A` be a finite-dimensional algebra over a field which is self-injective on both sides. Its
-stable module category `stmod-A` (`TauCeti.FGModuleCat.stableModuleCategory`, finitely generated
-right modules modulo the maps factoring through projectives, triangulated by Happel's theorem) is
-triangle equivalent to the singularity category `D_sg(A) = Dᵇ(mod-A) / Kᵇ(proj-A)`:
-`TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategory` places a module in degree zero.
+Let $`A` be a finite-dimensional algebra over a field which is self-injective on both sides. Its
+stable module category $`\operatorname{stmod-}A` ({name}`TauCeti.FGModuleCat.stableModuleCategory`,
+finitely generated right modules modulo the maps factoring through projectives, triangulated by
+Happel's theorem) is triangle equivalent to the singularity category
+$`D_{sg}(A) = D^b(\operatorname{mod-}A) / K^b(\operatorname{proj-}A)`:
+{forward}`TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategory` places a module in degree
+zero.
 
 This is the specialization of Buchweitz's theorem to self-injective algebras:
 
-1. `A` is Iwanaga–Gorenstein, with both self-injective dimensions zero
-   (`TauCeti.IsIwanagaGorenstein.of_injective`);
-2. the abelian exact structure of `mod-A` is Frobenius (`FGModuleCat.abelian_isFrobenius`), so every
-   finitely generated module is Gorenstein-projective, and `stmod-A` is the stable category of the
+1. $`A` is Iwanaga–Gorenstein, with both self-injective dimensions zero
+   ({name}`TauCeti.IsIwanagaGorenstein.of_injective`);
+2. the abelian exact structure of $`\operatorname{mod-}A` is Frobenius
+   ({name}`FGModuleCat.abelian_isFrobenius`), so every finitely generated module is
+   Gorenstein-projective, and $`\operatorname{stmod-}A` is the stable category of the
    Gorenstein-projective modules
-   (`CategoryTheory.GorensteinProjective.stableEquivalenceOfIsFrobenius`);
-3. Chen's functor from that stable category to `D_sg(A)` is a triangle equivalence
-   (`TauCeti.IsIwanagaGorenstein.isEquivalence_toSingularityCategory`,
-   `CategoryTheory.GorensteinProjective.toSingularityCategory_isTriangulated`).
+   ({name}`CategoryTheory.GorensteinProjective.stableEquivalenceOfIsFrobenius`);
+3. Chen's functor from that stable category to $`D_{sg}(A)` is a triangle equivalence
+   ({name}`TauCeti.IsIwanagaGorenstein.isEquivalence_toSingularityCategory`,
+   {name}`CategoryTheory.GorensteinProjective.toSingularityCategory_isTriangulated`).
 
-Right `A`-modules are left `Aᵐᵒᵖ`-modules, so the singularity category is that of
-`FGModuleCat Aᵐᵒᵖ`, and the self-injectivity hypotheses are stated for `Aᵐᵒᵖ`, as in
-`FGModuleCat.abelian_isFrobenius`.
+Right $`A`-modules are left $`A^{mop}`-modules, so the singularity category is that of
+$`\operatorname{FGModuleCat}(A^{mop})`, and the self-injectivity hypotheses are stated for
+$`A^{mop}`, as in {name}`FGModuleCat.abelian_isFrobenius`.
 
 ## Main definitions
 
-* `TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategory`: the functor
-  `stmod-A ⥤ D_sg(A)`.
-* `TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategoryCommShift`: its commutation with
-  the shifts.
+* {forward}`TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategory`: the functor
+  $`\operatorname{stmod-}A \to D_{sg}(A)`.
+* {forward}`TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategoryCommShift`: its commutation
+  with the shifts.
 
 ## Main results
 
-* `TauCeti.FGModuleCat.stableModuleFunctor_comp_stableModuleCategoryToSingularityCategory`: the
-  functor places a module in degree zero; on objects and morphisms of `mod-A` this is
-  `stableModuleCategoryToSingularityCategory_obj_stableModuleFunctor_obj` and
-  `stableModuleCategoryToSingularityCategory_map_stableModuleFunctor_map`.
-* `TauCeti.FGModuleCat.isEquivalence_stableModuleCategoryToSingularityCategory`: it is an
+* {forward}`TauCeti.FGModuleCat.stableModuleFunctor_comp_stableModuleCategoryToSingularityCategory`:
+  the functor places a module in degree zero; on objects and morphisms of $`\operatorname{mod-}A`
+  this is
+  {forward (full := TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategory_obj_stableModuleFunctor_obj)}`stableModuleCategoryToSingularityCategory_obj_stableModuleFunctor_obj`
+  and
+  {forward (full := TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategory_map_stableModuleFunctor_map)}`stableModuleCategoryToSingularityCategory_map_stableModuleFunctor_map`.
+* {forward}`TauCeti.FGModuleCat.isEquivalence_stableModuleCategoryToSingularityCategory`: it is an
   equivalence of categories.
-* `TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategory_def_commShift`: its shift
-  comparison `stableModuleCategoryToSingularityCategoryCommShift` is that of the composite in its
-  definition.
-* `TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategory_isTriangulated`: it is a triangle
-  functor, so `stmod-A ≃ D_sg(A)` as triangulated categories.
+* {forward}`TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategory_def_commShift`: its shift
+  comparison
+  {forward (full := TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategoryCommShift)}`stableModuleCategoryToSingularityCategoryCommShift`
+  is that of the composite in its definition.
+* {forward}`TauCeti.FGModuleCat.stableModuleCategoryToSingularityCategory_isTriangulated`: it is a
+  triangle functor, so $`\operatorname{stmod-}A \simeq D_{sg}(A)` as triangulated categories.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical
-  Surveys and Monographs **262**, American Mathematical Society (2021), Theorem 4.4.1.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical
+  Surveys and Monographs *262*, American Mathematical Society (2021), Theorem 4.4.1.
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
 -/
@@ -76,17 +85,17 @@ variable (k : Type w) [Field k] {A : Type u} [Ring A] [Algebra k A] [FiniteDimen
   [IsNoetherianRing Aᵐᵒᵖ] (hr : Module.Injective Aᵐᵒᵖ Aᵐᵒᵖ)
   (hl : Module.Injective (Aᵐᵒᵖ)ᵐᵒᵖ Aᵐᵒᵖ) [HasDerivedCategory.{w'} (FGModuleCat.{u} Aᵐᵒᵖ)]
 
-/-- The functor `stmod-A ⥤ D_sg(A)` for a finite-dimensional algebra `A` that is self-injective on
-both sides: a finitely generated right module is placed in degree zero. It is the inverse of the
-identification of `stmod-A` with the stable category of Gorenstein-projective modules, followed by
-Chen's functor. -/
+/-- The functor $`\operatorname{stmod-}A \to D_{sg}(A)` for a finite-dimensional algebra {lean}`A`
+that is self-injective on both sides: a finitely generated right module is placed in degree zero. It
+is the inverse of the identification of $`\operatorname{stmod-}A` with the stable category of
+Gorenstein-projective modules, followed by Chen's functor. -/
 noncomputable def stableModuleCategoryToSingularityCategory :
     stableModuleCategory A ⥤ SingularityCategory (FGModuleCat.{u} Aᵐᵒᵖ) :=
   (GorensteinProjective.stableEquivalenceOfIsFrobenius
       (FGModuleCat.abelian_isFrobenius k hr hl)).inverse ⋙
     GorensteinProjective.toSingularityCategory (FGModuleCat.{u} Aᵐᵒᵖ)
 
-/-- The defining equation of `stableModuleCategoryToSingularityCategory`. -/
+/-- The defining equation of {name}`stableModuleCategoryToSingularityCategory`. -/
 theorem stableModuleCategoryToSingularityCategory_def :
     stableModuleCategoryToSingularityCategory k hr hl =
       (GorensteinProjective.stableEquivalenceOfIsFrobenius
@@ -98,8 +107,8 @@ instance : (stableModuleCategoryToSingularityCategory k hr hl).Additive := by
   rw [stableModuleCategoryToSingularityCategory_def]
   infer_instance
 
-/-- The functor `stmod-A ⥤ D_sg(A)` restricts along the quotient functor `mod-A ⥤ stmod-A` to
-placing a module in degree zero. -/
+/-- The functor $`\operatorname{stmod-}A \to D_{sg}(A)` restricts along the quotient functor
+$`\operatorname{mod-}A \to \operatorname{stmod-}A` to placing a module in degree zero. -/
 theorem stableModuleFunctor_comp_stableModuleCategoryToSingularityCategory :
     stableModuleFunctor A ⋙ stableModuleCategoryToSingularityCategory k hr hl =
       DerivedCategory.Bounded.singleFunctor (FGModuleCat.{u} Aᵐᵒᵖ) 0 ⋙
@@ -115,7 +124,8 @@ theorem stableModuleFunctor_comp_stableModuleCategoryToSingularityCategory :
   rw [GorensteinProjective.equivalenceOfIsFrobenius_inverse]
   rfl
 
-/-- The functor `stmod-A ⥤ D_sg(A)` places a finitely generated right module in degree zero. -/
+/-- The functor $`\operatorname{stmod-}A \to D_{sg}(A)` places a finitely generated right module in
+degree zero. -/
 @[simp]
 theorem stableModuleCategoryToSingularityCategory_obj_stableModuleFunctor_obj
     (M : FGModuleCat.{u} Aᵐᵒᵖ) :
@@ -124,8 +134,8 @@ theorem stableModuleCategoryToSingularityCategory_obj_stableModuleFunctor_obj
         ((DerivedCategory.Bounded.singleFunctor (FGModuleCat.{u} Aᵐᵒᵖ) 0).obj M) :=
   Functor.congr_obj (stableModuleFunctor_comp_stableModuleCategoryToSingularityCategory k hr hl) M
 
-/-- The functor `stmod-A ⥤ D_sg(A)` places a morphism of finitely generated right modules in
-degree zero. -/
+/-- The functor $`\operatorname{stmod-}A \to D_{sg}(A)` places a morphism of finitely generated
+right modules in degree zero. -/
 @[simp]
 theorem stableModuleCategoryToSingularityCategory_map_stableModuleFunctor_map
     {M N : FGModuleCat.{u} Aᵐᵒᵖ} (f : M ⟶ N) :
@@ -137,8 +147,8 @@ theorem stableModuleCategoryToSingularityCategory_map_stableModuleFunctor_map
           N).symm :=
   Functor.congr_hom (stableModuleFunctor_comp_stableModuleCategoryToSingularityCategory k hr hl) f
 
-/-- **Buchweitz's theorem for self-injective algebras**: the functor `stmod-A ⥤ D_sg(A)` is an
-equivalence of categories. -/
+/-- *Buchweitz's theorem for self-injective algebras*: the functor
+$`\operatorname{stmod-}A \to D_{sg}(A)` is an equivalence of categories. -/
 instance isEquivalence_stableModuleCategoryToSingularityCategory :
     (stableModuleCategoryToSingularityCategory k hr hl).IsEquivalence := by
   -- `A` is Iwanaga–Gorenstein as a ring acting on right modules.
@@ -152,9 +162,9 @@ instance isEquivalence_stableModuleCategoryToSingularityCategory :
 /-- The Happel triangulation of `stmod-A`, from the Frobenius exact structure of `mod-A`. -/
 local notation "hE" => (FGModuleCat.abelian_isFrobenius k hr hl)
 
-/-- The commutation of `stableModuleCategoryToSingularityCategory` with the shifts: that of the
-inverse of the identification of `stmod-A` with the stable category of Gorenstein-projective
-modules, followed by that of Chen's functor. -/
+/-- The commutation of {name}`stableModuleCategoryToSingularityCategory` with the shifts: that of
+the inverse of the identification of $`\operatorname{stmod-}A` with the stable category of
+Gorenstein-projective modules, followed by that of Chen's functor. -/
 @[instance_reducible]
 noncomputable def stableModuleCategoryToSingularityCategoryCommShift :
     letI := (hE).stableHasShift
@@ -170,11 +180,11 @@ noncomputable def stableModuleCategoryToSingularityCategoryCommShift :
   unfold stableModuleCategoryToSingularityCategory
   infer_instance
 
-/-- **Shift compatibility**: the identification `stableModuleCategoryToSingularityCategory_def` of
-the functor `stmod-A ⥤ D_sg(A)` with the inverse of the identification of `stmod-A` with the stable
-category of Gorenstein-projective modules, followed by Chen's functor, commutes with the shifts:
-`stableModuleCategoryToSingularityCategoryCommShift` is the composite of their shift
-comparisons. -/
+/-- *Shift compatibility*: the identification {name}`stableModuleCategoryToSingularityCategory_def`
+of the functor $`\operatorname{stmod-}A \to D_{sg}(A)` with the inverse of the identification of
+$`\operatorname{stmod-}A` with the stable category of Gorenstein-projective modules, followed by
+Chen's functor, commutes with the shifts: {name}`stableModuleCategoryToSingularityCategoryCommShift`
+is the composite of their shift comparisons. -/
 theorem stableModuleCategoryToSingularityCategory_def_commShift :
     letI := (hE).stableHasShift
     letI := (GorensteinProjective.exactStructure_isFrobenius
@@ -199,10 +209,11 @@ theorem stableModuleCategoryToSingularityCategory_def_commShift :
   exact inferInstanceAs (NatTrans.CommShift (𝟙 ((GorensteinProjective.stableEquivalenceOfIsFrobenius
     hE').inverse ⋙ GorensteinProjective.toSingularityCategory (FGModuleCat.{u} Aᵐᵒᵖ))) ℤ)
 
-/-- **Buchweitz's theorem for self-injective algebras**, triangulated form: the functor
-`stmod-A ⥤ D_sg(A)` is a triangle functor for Happel's triangulation of `stmod-A`. Together with
-`TauCeti.FGModuleCat.isEquivalence_stableModuleCategoryToSingularityCategory`, it is a triangle
-equivalence. -/
+/-- *Buchweitz's theorem for self-injective algebras*, triangulated form: the functor
+$`\operatorname{stmod-}A \to D_{sg}(A)` is a triangle functor for Happel's triangulation of
+$`\operatorname{stmod-}A`. Together with
+{name}`TauCeti.FGModuleCat.isEquivalence_stableModuleCategoryToSingularityCategory`, it is a
+triangle equivalence. -/
 theorem stableModuleCategoryToSingularityCategory_isTriangulated :
     letI := (hE).stableHasShift
     letI := (hE).stableShiftFunctor_additive

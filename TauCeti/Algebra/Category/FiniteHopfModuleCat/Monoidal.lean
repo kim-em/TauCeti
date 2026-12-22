@@ -8,53 +8,71 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
 public import TauCeti.Algebra.Category.FiniteHopfModuleCat.Basic
 public import TauCeti.Algebra.Category.HopfModuleCat.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal category of finite-dimensional bialgebra modules
 
-For a bialgebra `H` over a field `k`, finite-dimensional `H`-modules form a monoidal category.
-The tensor product is the tensor product over `k`, on which `H` acts through its coproduct
-(`BialgebraModule.Tensor`). The unit is `k` with `H` acting through its counit
-(`BialgebraModule.Trivial`). The associator and unitors are the usual tensor-product
-equivalences, which are `H`-linear by coassociativity and the counit laws.
+For a bialgebra $`H` over a field $`k`, finite-dimensional $`H`-modules form a monoidal category.
+The tensor product is the tensor product over $`k`, on which $`H` acts through its coproduct
+({name (full := TauCeti.BialgebraModule.Tensor)}`BialgebraModule.Tensor`). The unit is $`k` with
+$`H` acting through its counit
+({name (full := TauCeti.BialgebraModule.Trivial)}`BialgebraModule.Trivial`). The associator and
+unitors are the usual tensor-product equivalences, which are $`H`-linear by coassociativity and the
+counit laws.
 
-This is a tensor product over `k`, not over `H`: even when `H` is commutative, the category
-`ModuleCat H` has a different monoidal structure, which is not used here.
+This is a tensor product over $`k`, not over $`H`: even when $`H` is commutative, the category
+{name}`ModuleCat` of $`H`-modules has a different monoidal structure, which is not used here.
 
 The structure is that of the full monoidal subcategory (Mathlib's
-`ObjectProperty.fullMonoidalSubcategory`) of the monoidal category `TauCeti.HopfModuleCat k H` of
-all modules: finite-dimensionality is closed under tensor products and holds for the unit. The
-inclusion `toHopfModuleCat` is therefore strictly monoidal (`ObjectProperty.ι_μ`,
-`ObjectProperty.ι_ε`), and the forgetful functor to `ModuleCat k`, its composite with the monoidal
-forgetful functor of all modules, is monoidal. The monoidal structure is preadditive and
-`k`-linear.
+{name (full := CategoryTheory.ObjectProperty.fullMonoidalSubcategory)}`ObjectProperty.fullMonoidalSubcategory`)
+of the monoidal category {name}`TauCeti.HopfModuleCat` over $`k` and $`H` of all modules:
+finite-dimensionality is closed under tensor products and holds for the unit. The inclusion
+{forward_lean (ns := TauCeti.FiniteHopfModuleCat)}`toHopfModuleCat` is therefore strictly monoidal
+({name (full := CategoryTheory.ObjectProperty.ι_μ)}`ObjectProperty.ι_μ`,
+{name (full := CategoryTheory.ObjectProperty.ι_ε)}`ObjectProperty.ι_ε`), and the forgetful functor
+to {name}`ModuleCat` of $`k`-modules, its composite with the monoidal forgetful functor of all
+modules, is monoidal. The monoidal structure is preadditive and $`k`-linear.
 
-For finite modules in independent carrier universes, `shrinkTensorEquiv` compares tensoring
-small models with shrinking the coproduct tensor product. It is natural, satisfies the
+For finite modules in independent carrier universes,
+{forward (full := TauCeti.FiniteHopfModuleCat.shrinkTensorEquiv)}`shrinkTensorEquiv` compares
+tensoring small models with shrinking the coproduct tensor product. It is natural, satisfies the
 associativity and unit laws, and becomes the native tensor congruence after forgetting the
-`H`-action. This construction uses `BialgebraModule.tensorCongr`.
+$`H`-action. This construction uses
+{name (full := TauCeti.BialgebraModule.tensorCongr)}`BialgebraModule.tensorCongr`.
 
 ## Main declarations
 
-* `MonoidalCategory (TauCeti.FiniteHopfModuleCat k H)`: the monoidal structure.
-* `(TauCeti.FiniteHopfModuleCat.toHopfModuleCat k H).Monoidal`: the inclusion into all modules
-  is monoidal.
-* `(TauCeti.FiniteHopfModuleCat.forgetToModule k H).Monoidal`: the forgetful functor is monoidal.
-* `TauCeti.FiniteHopfModuleCat.tensor_ext`, `tensorHom_tmul`, `associator_hom_tmul`,
-  `leftUnitor_hom_tmul`, `rightUnitor_hom_tmul`: the monoidal structure on pure tensors.
-* `TauCeti.FiniteHopfModuleCat.whiskerLeft_hom_hom`, `associator_hom_hom`,
-  `leftUnitor_hom_hom`, and their companions: the underlying intertwiners of the monoidal
-  structure, as module-level maps of `BialgebraModule`.
-* `TauCeti.FiniteHopfModuleCat.trivialEquiv_smul_id_hom_hom` and
-  `TauCeti.FiniteHopfModuleCat.eq_smul_id_iff`: the scalar multiple `c • 𝟙` of the identity of the
-  unit object multiplies by `c`, and is the only endomorphism of the unit doing so.
+* {name (full := CategoryTheory.MonoidalCategory)}`MonoidalCategory` on
+  {name}`TauCeti.FiniteHopfModuleCat` over $`k` and $`H`: the monoidal structure.
+* {forward}`TauCeti.FiniteHopfModuleCat.toHopfModuleCat` for $`k` and $`H` is
+  {name (full := CategoryTheory.Functor.Monoidal)}`Monoidal`: the inclusion into all modules is
+  monoidal.
+* {name}`TauCeti.FiniteHopfModuleCat.forgetToModule` for $`k` and $`H` is
+  {name (full := CategoryTheory.Functor.Monoidal)}`Monoidal`: the forgetful functor is monoidal.
+* {forward}`TauCeti.FiniteHopfModuleCat.tensor_ext`,
+  {forward (full := TauCeti.FiniteHopfModuleCat.tensorHom_tmul)}`tensorHom_tmul`,
+  {forward (full := TauCeti.FiniteHopfModuleCat.associator_hom_tmul)}`associator_hom_tmul`,
+  {forward (full := TauCeti.FiniteHopfModuleCat.leftUnitor_hom_tmul)}`leftUnitor_hom_tmul`,
+  {forward (full := TauCeti.FiniteHopfModuleCat.rightUnitor_hom_tmul)}`rightUnitor_hom_tmul`: the
+  monoidal structure on pure tensors.
+* {forward}`TauCeti.FiniteHopfModuleCat.whiskerLeft_hom_hom`,
+  {forward (full := TauCeti.FiniteHopfModuleCat.associator_hom_hom)}`associator_hom_hom`,
+  {forward (full := TauCeti.FiniteHopfModuleCat.leftUnitor_hom_hom)}`leftUnitor_hom_hom`, and their
+  companions: the underlying intertwiners of the monoidal structure, as module-level maps of
+  bialgebra modules.
+* {forward}`TauCeti.FiniteHopfModuleCat.trivialEquiv_smul_id_hom_hom` and
+  {forward}`TauCeti.FiniteHopfModuleCat.eq_smul_id_iff`: the scalar multiple $`c \cdot 𝟙` of the
+  identity of the unit object multiplies by $`c`, and is the only endomorphism of the unit doing so.
 
-* `TauCeti.FiniteHopfModuleCat.shrinkTensorEquiv`: the tensor comparison for small models,
+* {forward}`TauCeti.FiniteHopfModuleCat.shrinkTensorEquiv`: the tensor comparison for small models,
   with computation rules, naturality, coherence and scalar-linear compatibility.
 
 ## References
 
-See C. Kassel, *Quantum Groups*, Proposition III.5.1, for the tensor product of modules over a
+See C. Kassel, _Quantum Groups_, Proposition III.5.1, for the tensor product of modules over a
 bialgebra.
 -/
 
@@ -81,7 +99,7 @@ instance isMonoidal : (HopfModuleCat.isFinite k H).IsMonoidal where
     (of (k := k) (H := H) (Tensor k H M N)).property
 
 /-- Finite-dimensional modules over a bialgebra form a monoidal category under the tensor
-product over the base field, with `H` acting through its coproduct: the full monoidal
+product over the base field, with {lean}`H` acting through its coproduct: the full monoidal
 subcategory of all modules. -/
 instance instMonoidalCategory : MonoidalCategory (FiniteHopfModuleCat k H) :=
   ObjectProperty.fullMonoidalSubcategory (HopfModuleCat.isFinite k H)
@@ -96,8 +114,8 @@ instance : MonoidalLinear k (FiniteHopfModuleCat k H) :=
 instance : (toHopfModuleCat k H).Monoidal :=
   ObjectProperty.monoidalι (HopfModuleCat.isFinite k H)
 
-/-- The forgetful functor to `k`-modules, the inclusion followed by the forgetful functor of all
-modules, is monoidal. -/
+/-- The forgetful functor to {lean}`k`-modules, the inclusion followed by the forgetful functor of
+all modules, is monoidal. -/
 instance : (forgetToModule k H).Monoidal :=
   inferInstanceAs (toHopfModuleCat k H ⋙ HopfModuleCat.forgetToModule k H).Monoidal
 
@@ -106,14 +124,14 @@ section Inclusion
 variable {k H}
 
 /-- The tensor comparison of the inclusion into all modules is the identity
-(`ObjectProperty.ι_μ`). -/
+({name}`ObjectProperty.ι_μ`). -/
 @[simp]
 theorem toHopfModuleCat_μ (M N : FiniteHopfModuleCat k H) :
     Functor.LaxMonoidal.μ (toHopfModuleCat k H) M N = 𝟙 _ :=
   ObjectProperty.ι_μ _ M N
 
 /-- The unit comparison of the inclusion into all modules is the identity
-(`ObjectProperty.ι_ε`). -/
+({name}`ObjectProperty.ι_ε`). -/
 @[simp]
 theorem toHopfModuleCat_ε : Functor.LaxMonoidal.ε (toHopfModuleCat k H) = 𝟙 _ :=
   ObjectProperty.ι_ε _
@@ -122,11 +140,13 @@ end Inclusion
 
 section Struct
 
-/-! Mathlib's `ObjectProperty.fullMonoidalSubcategory` defines the tensor product, associator and
-unitors of a full monoidal subcategory as those of the ambient category on underlying objects
-(`ObjectProperty.homMk (f.hom ⊗ₘ g.hom)`, `ObjectProperty.isoMk (α_ M.obj N.obj P.obj)`, and so
-on). The underlying intertwiners below are therefore, by construction, those of
-`HopfModuleCat k H`, and each lemma is the corresponding `HopfModuleCat` lemma. -/
+/-! Mathlib's {name}`ObjectProperty.fullMonoidalSubcategory` defines the tensor product, associator
+and unitors of a full monoidal subcategory as those of the ambient category on underlying objects
+({name}`ObjectProperty.homMk` applied to $`f.\mathrm{hom} \otimes g.\mathrm{hom}`,
+{name}`ObjectProperty.isoMk` applied to $`\alpha_{M.\mathrm{obj}, N.\mathrm{obj}, P.\mathrm{obj}}`,
+and so on).
+The underlying intertwiners below are therefore, by construction, those of
+{lean}`HopfModuleCat k H`, and each lemma is the corresponding {name}`HopfModuleCat` lemma. -/
 
 variable {k H}
 variable {M M' N N' P : FiniteHopfModuleCat k H}
@@ -146,7 +166,7 @@ theorem whiskerRight_hom_hom (f : M ⟶ M') :
     (f ▷ N).hom.hom = tensorMap k H f.hom.hom LinearMap.id :=
   HopfModuleCat.whiskerRight_hom f.hom
 
-/-- The associator is the reassociation equivalence `BialgebraModule.assoc`. -/
+/-- The associator is the reassociation equivalence {name}`BialgebraModule.assoc`. -/
 theorem associator_hom_hom :
     (α_ M N P).hom.hom.hom = (assoc k H M N P).toLinearMap :=
   HopfModuleCat.associator_hom_hom
@@ -156,7 +176,7 @@ theorem associator_inv_hom :
     (α_ M N P).inv.hom.hom = (assoc k H M N P).symm.toLinearMap :=
   HopfModuleCat.associator_inv_hom
 
-/-- The left unitor is the left unit equivalence `BialgebraModule.lid`. -/
+/-- The left unitor is the left unit equivalence {name}`BialgebraModule.lid`. -/
 theorem leftUnitor_hom_hom : (λ_ M).hom.hom.hom = (lid k H M).toLinearMap :=
   HopfModuleCat.leftUnitor_hom_hom
 
@@ -164,7 +184,7 @@ theorem leftUnitor_hom_hom : (λ_ M).hom.hom.hom = (lid k H M).toLinearMap :=
 theorem leftUnitor_inv_hom : (λ_ M).inv.hom.hom = (lid k H M).symm.toLinearMap :=
   HopfModuleCat.leftUnitor_inv_hom
 
-/-- The right unitor is the right unit equivalence `BialgebraModule.rid`. -/
+/-- The right unitor is the right unit equivalence {name}`BialgebraModule.rid`. -/
 theorem rightUnitor_hom_hom : (ρ_ M).hom.hom.hom = (rid k H M).toLinearMap :=
   HopfModuleCat.rightUnitor_hom_hom
 
@@ -196,7 +216,7 @@ theorem whiskerRight_tmul (f : M ⟶ M') (m : M) (n : N) :
     (f ▷ N).hom.hom (tmul k H m n) = tmul k H (f.hom.hom m) n :=
   tensorMap_tmul k H _ _ m n
 
-/-- An identity `f ▷ Z ≫ e = e'` of morphisms out of a tensor product, evaluated on a pure
+/-- An identity {lean}`f ▷ Z ≫ e = e'` of morphisms out of a tensor product, evaluated on a pure
 tensor. -/
 theorem whiskerRight_comp_tmul {A B C Z : FiniteHopfModuleCat k H} {f : A ⟶ B}
     {e : B ⊗ Z ⟶ C} {e' : A ⊗ Z ⟶ C} (h : f ▷ Z ≫ e = e') (a : A) (z : Z) :
@@ -250,7 +270,7 @@ end Struct
 
 variable {k H}
 
-/-- The scalar multiple `c • 𝟙` of the identity of the unit object multiplies by `c`. -/
+/-- The scalar multiple $`c \cdot 𝟙` of the identity of the unit object multiplies by {lean}`c`. -/
 @[simp]
 theorem trivialEquiv_smul_id_hom_hom (c : k)
     (r : (𝟙_ (FiniteHopfModuleCat k H) : FiniteHopfModuleCat k H)) :
@@ -261,8 +281,8 @@ theorem trivialEquiv_smul_id_hom_hom (c : k)
   change trivialEquiv k H (algebraMap k H c • r) = _
   rw [trivialEquiv_smul, Bialgebra.counit_algebraMap]
 
-/-- An endomorphism of the unit object is the scalar multiple `c • 𝟙` of the identity exactly
-when it multiplies by `c`. -/
+/-- An endomorphism of the unit object is the scalar multiple $`c \cdot 𝟙` of the identity exactly
+when it multiplies by {lean}`c`. -/
 theorem eq_smul_id_iff {a : 𝟙_ (FiniteHopfModuleCat k H) ⟶ 𝟙_ (FiniteHopfModuleCat k H)}
     {c : k} :
     a = c • 𝟙 _ ↔ ∀ r, trivialEquiv k H (a.hom.hom r) = c * trivialEquiv k H r := by
@@ -281,8 +301,8 @@ variable (V : Type w) [AddCommGroup V] [Module k V] [Module H V]
 variable (W : Type w') [AddCommGroup W] [Module k W] [Module H W]
   [IsScalarTower k H W] [Module.Finite k W]
 
-/-- Tensoring the small models gives the small model of the coproduct tensor product.
-The comparison sends `v ⊗ w` to the small representative of the corresponding original tensor. -/
+/-- Tensoring the small models gives the small model of the coproduct tensor product. The comparison
+sends $`v \otimes w` to the small representative of the corresponding original tensor. -/
 def shrinkTensorEquiv :
     (ofShrink k H V ⊗ ofShrink k H W : FiniteHopfModuleCat k H) ≃ₗ[H]
       ofShrink k H (Tensor k H V W) :=

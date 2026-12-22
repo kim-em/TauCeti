@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Resolution
 public import TauCeti.Algebra.Category.GradedModuleCat.Free
 
+set_option doc.verso true
+
 /-!
 # Finite projective dimension and the graded Cartan map
 
@@ -18,22 +20,22 @@ dimension. The resolution has length at most the underlying projective-dimension
 graded free surjections retain the internal grading at every step; Noetherianity keeps the
 syzygies finitely generated, and ungraded dimension shifting makes the last syzygy projective.
 
-Thus a pointwise finite projective-dimension hypothesis on the underlying modules suffices for
-the graded Cartan isomorphism over `ℤ[q,q⁻¹]`. No uniform bound, nonnegative grading, or
+Thus a pointwise finite projective-dimension hypothesis on the underlying modules suffices for the
+graded Cartan isomorphism over $`\mathbb{Z}[q,q^{-1}]`. No uniform bound, nonnegative grading, or
 semisimplicity of the degree-zero algebra is required.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded free
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded free
   presentations and graded projectives.
-* Charles A. Weibel, *The K-book*, Chapter II, Section 7, for the resolution theorem.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 4.1, for dimension shifting.
+* Charles A. Weibel, _The K-book_, Chapter II, Section 7, for the resolution theorem.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 4.1, for dimension shifting.
 
 The induction refines Mathlib's
-`CategoryTheory.ObjectProperty.hasFiniteResolutionOfLength.iff_hasProjectiveDimensionLE`
-by using `TauCeti.GradedModuleCat.exists_finite_free_surjection` and retaining finite generation
-and internal degrees. Dimension shifting uses
-`CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_X₃_iff` on the underlying
+{name (scope := "Mathlib.CategoryTheory.ObjectProperty.HasFiniteResolution.Projective")}`CategoryTheory.ObjectProperty.hasFiniteResolutionOfLength.iff_hasProjectiveDimensionLE`
+by using {name}`TauCeti.GradedModuleCat.exists_finite_free_surjection` and retaining finite
+generation and internal degrees. Dimension shifting uses
+{name}`CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_X₃_iff` on the underlying
 short exact sequence.
 -/
 

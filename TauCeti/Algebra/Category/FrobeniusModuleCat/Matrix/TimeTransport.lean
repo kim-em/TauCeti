@@ -10,34 +10,45 @@ public import TauCeti.Algebra.Group.AutomorphyFactor.Functor
 public import TauCeti.Algebra.Group.AutomorphyFactor.WordTransport
 public import TauCeti.Topology.OpenPartialHomeomorph.Path.Transport
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting time directions and q-zero curvature
 
-Let `σ` be an endomorphism of a ring `R` and let a group `G` act on a parameter type `τ`. A
-time-transport cocycle for a family `A : τ → GL (Fin n) R` of matrix difference systems
-`σ(Y) = A(t) Y` is an automorphy factor of `G` on `τ` with values in `GL (Fin n) R`
-satisfying the discrete `q`-Lax equation `σ(B(g, t)) A(t) = A(g • t) B(g, t)`, giving a functor
-`ActionCategory G τ ⥤ MatrixDifferenceSystem σ` (`IsTimeTransport.toFunctor`).
+Let $`\sigma` be an endomorphism of a ring $`R` and let a group $`G` act on a parameter type
+$`\tau`. A time-transport cocycle for a family
+$`A : \tau \to \operatorname{GL}(\operatorname{Fin}(n), R)` of matrix difference systems
+$`\sigma(Y) = A(t) Y` is an automorphy factor of $`G` on $`\tau` with values in
+$`\operatorname{GL}(\operatorname{Fin}(n), R)` satisfying the discrete $`q`-Lax equation
+$`\sigma(B(g, t)) A(t) = A(g \cdot t) B(g, t)`, giving a functor from
+$`\operatorname{ActionCategory}(G, \tau)` to $`\operatorname{MatrixDifferenceSystem}(\sigma)`
+({forward (full := TauCeti.MatrixDifferenceSystem.IsTimeTransport.toFunctor)}`IsTimeTransport.toFunctor`).
 
-For commuting time generators indexed by `ι` (`Multiplicative (ι →₀ ℤ)` or, for finite `ι`,
-`Multiplicative (ι → ℤ)`), extending generator transport matrices `Bᵢ(t)` to a global
-time-transport cocycle is equivalent to the generator `q`-Lax equations together with the
-`q`-zero-curvature square condition, stated with the generic
-`TransportSquare` (`B j (Tᵢ t) * B i t = B i (Tⱼ t) * B j t`).
-Pairwise commuting bijections `Tᵢ : Equiv.Perm τ` give such an action through `MulAction.compHom`
-of `FreeGroup.liftOfIsAbelianization expSumFinsupp isAbelianization_expSumFinsupp T hT`, with
-`single i 1` acting by `Tᵢ` (`FreeGroup.liftOfIsAbelianization_expSumFinsupp_single`). For finite
-`ι`, use `FreeGroup.liftOfIsAbelianization expSum isAbelianization_expSum T hT` and
-`FreeGroup.liftOfIsAbelianization_expSum_single`.
-This yields descent along `PresentedGroup` relators, word independence, finite-path common-domain
-formulations, time-dependent gauges, and compatibility with spatial reversal `A(z) ↦ A(q⁻¹ z)⁻¹`.
+For commuting time generators indexed by $`\iota` ({forward_lean}`Multiplicative (ι →₀ ℤ)` or, for
+finite $`\iota`, $`\operatorname{Multiplicative}(\iota \to \mathbb{Z})`), extending generator
+transport matrices $`B_i(t)` to a global time-transport cocycle is equivalent to the generator
+$`q`-Lax equations together with the $`q`-zero-curvature square condition, stated with the generic
+{name (full := TauCeti.TransportSquare)}`TransportSquare`
+($`B(j, T_i(t)) \cdot B(i, t) = B(i, T_j(t)) \cdot B(j, t)`). Pairwise commuting bijections $`T_i`
+of type {name}`Equiv.Perm` $`\tau` give such an action through {name}`MulAction.compHom` of
+{name}`FreeGroup.liftOfIsAbelianization` applied to
+{name (full := FreeGroup.expSumFinsupp)}`expSumFinsupp`,
+{name (full := FreeGroup.isAbelianization_expSumFinsupp)}`isAbelianization_expSumFinsupp`, $`T` and
+$`hT`, with $`\operatorname{single}(i, 1)` acting by $`T_i`
+({name}`FreeGroup.liftOfIsAbelianization_expSumFinsupp_single`). For finite $`\iota`, use
+{name}`FreeGroup.liftOfIsAbelianization` applied to {name}`FreeGroup.expSum`,
+{name}`FreeGroup.isAbelianization_expSum`, $`T` and $`hT`, and
+{name}`FreeGroup.liftOfIsAbelianization_expSum_single`. This yields descent along
+{name}`PresentedGroup` relators, word independence, finite-path common-domain formulations,
+time-dependent gauges, and compatibility with spatial reversal $`A(z) \mapsto A(q^{-1} z)^{-1}`.
 
 ## References
 
-* A. Borodin, *Isomonodromy transformations of linear systems of difference equations*,
+* A. Borodin, _Isomonodromy transformations of linear systems of difference equations_,
   Ann. of Math. (2) 160 (2004), 1141–1182.
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, Ann. Sci. ENS 36 (2003), §1.1.
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, Ann. Sci. ENS 36 (2003), §1.1.
 -/
 
 public section
@@ -55,15 +66,16 @@ section TimeTransport
 
 variable {R : Type u} [Semiring R]
 
-/-- An automorphy factor gives time transport for `A` when its matrices satisfy the
-discrete `q`-Lax equation. -/
+/-- An automorphy factor gives time transport for {lean}`A` when its matrices satisfy the
+discrete $`q`-Lax equation. -/
 structure IsTimeTransport {G τ : Type*} [Monoid G] [MulAction G τ] {n : ℕ}
     (σ : R →+* R) (A : τ → GL (Fin n) R) (B : AutomorphyFactor G τ (GL (Fin n) R)) : Prop where
-  /-- Each transport matrix intertwines `A t` and `A (g • t)` via the `q`-Lax equation. -/
+  /-- Each transport matrix intertwines {lean}`A t` and {lean}`A (g • t)` via the $`q`-Lax equation.
+-/
   horizontal : ∀ g t, (B g t).val.map σ * (A t).val = (A (g • t)).val * (B g t).val
 
-/-- Functor `ActionCategory G τ ⥤ MatrixDifferenceSystem σ` attached to a time-transport cocycle.
-Exposed so that `(hB.toFunctor.obj a).size` is definitionally `n`. -/
+/-- Functor {lean}`ActionCategory G τ ⥤ MatrixDifferenceSystem σ` attached to a time-transport
+cocycle. Exposed so that {lean}`∀ a, (hB.toFunctor.obj a).size = n` holds definitionally. -/
 @[expose] def IsTimeTransport.toFunctor {G τ : Type*} [Monoid G] [MulAction G τ] {n : ℕ}
     {σ : R →+* R} {A : τ → GL (Fin n) R} {B : AutomorphyFactor G τ (GL (Fin n) R)}
     (hB : IsTimeTransport σ A B) : ActionCategory G τ ⥤ MatrixDifferenceSystem σ where
@@ -92,7 +104,7 @@ theorem IsTimeTransport.toFunctor_map_val {G τ : Type*} [Monoid G] [MulAction G
     (hB : IsTimeTransport σ A B) {a b : ActionCategory G τ} (f : a ⟶ b) :
     (hB.toFunctor.map f).val = (B f.hom a.back).val := by simp [IsTimeTransport.toFunctor]
 
-/-- Transport along any free-group word preserves the `q`-Lax horizontal equation. -/
+/-- Transport along any free-group word preserves the $`q`-Lax horizontal equation. -/
 theorem freeWordTransport_horizontal {ι τ : Type*} {n : ℕ} (σ : R →+* R)
     (T : ι → Equiv.Perm τ) (A : τ → GL (Fin n) R) (B : ι → τ → GL (Fin n) R)
     (hhor : ∀ i t, (B i t).val.map σ * (A t).val = (A (T i t)).val * (B i t).val)
@@ -134,8 +146,8 @@ theorem existsUnique_timeTransport_iff_of_surjective {ι G τ : Type*} [Group G]
     simp only [T, FreeGroup.lift_toPerm_apply] at hword
     rwa [C.apply_eq_freeWordTransport q hgen w t]
 
-/-- Time-transport cocycles on `PresentedGroup rels` extending generator data exist uniquely iff
-generators are horizontal and every relator has trivial transport. -/
+/-- Time-transport cocycles on {lean}`PresentedGroup rels` extending generator data exist uniquely
+iff generators are horizontal and every relator has trivial transport. -/
 theorem existsUnique_timeTransport_presentedGroup_iff {ι τ : Type*} {rels : Set (FreeGroup ι)}
     [MulAction (PresentedGroup rels) τ] {n : ℕ} (σ : R →+* R) (A : τ → GL (Fin n) R)
     (B : ι → τ → GL (Fin n) R) :
@@ -153,7 +165,7 @@ theorem existsUnique_timeTransport_presentedGroup_iff {ι τ : Type*} {rels : Se
   simp only [PresentedGroup.of_eq_mk_of] at h3 ⊢
   rw [h1, ← h2, h3]
 
-/-- For a surjection whose kernel is the commutator subgroup, the generator `q`-Lax equations
+/-- For a surjection whose kernel is the commutator subgroup, the generator {lean}`q`-Lax equations
 and transport squares characterize existence and uniqueness of time transport. -/
 theorem existsUnique_timeTransport_iff_of_isAbelianization {ι G τ : Type*} [Group G] [MulAction G τ]
     {n : ℕ} (σ : R →+* R) (q : FreeGroup ι →* G) (hq : Group.IsAbelianization q)
@@ -167,9 +179,9 @@ theorem existsUnique_timeTransport_iff_of_isAbelianization {ι G τ : Type*} [Gr
   rw [existsUnique_timeTransport_iff_of_surjective σ q hq.surjective A B,
     ker_le_ker_generatorSemidirectHom_iff_of_ker_eq_commutator (X := τ) q hq.ker_eq B]
 
-/-- **Main criterion for commuting time directions**: a time-transport cocycle for
-`Multiplicative (ι →₀ ℤ)` extending `B` exists uniquely iff generators satisfy the `q`-Lax
-equations and `TransportSquare` holds for all generator pairs. -/
+/-- *Main criterion for commuting time directions*: a time-transport cocycle for
+{lean}`Multiplicative (ι →₀ ℤ)` extending {lean}`B` exists uniquely iff generators satisfy the
+$`q`-Lax equations and {name}`TransportSquare` holds for all generator pairs. -/
 theorem existsUnique_timeTransport_finsupp_iff {ι τ : Type*} [MulAction (Multiplicative (ι →₀ ℤ)) τ]
     {n : ℕ} (σ : R →+* R) (A : τ → GL (Fin n) R) (B : ι → τ → GL (Fin n) R) :
     (∃! C : AutomorphyFactor (Multiplicative (ι →₀ ℤ)) τ (GL (Fin n) R),
@@ -183,7 +195,7 @@ theorem existsUnique_timeTransport_finsupp_iff {ι τ : Type*} [MulAction (Multi
     existsUnique_timeTransport_iff_of_isAbelianization σ expSumFinsupp
       isAbelianization_expSumFinsupp A B
 
-/-- The commuting time-transport criterion for finite-rank displacements `ι → ℤ`. -/
+/-- The commuting time-transport criterion for finite-rank displacements $`\iota \to \mathbb{Z}`. -/
 theorem existsUnique_timeTransport_pi_iff {ι τ : Type*} [Finite ι] [DecidableEq ι]
     [MulAction (Multiplicative (ι → ℤ)) τ] {n : ℕ} (σ : R →+* R) (A : τ → GL (Fin n) R)
     (B : ι → τ → GL (Fin n) R) :
@@ -197,8 +209,9 @@ theorem existsUnique_timeTransport_pi_iff {ι τ : Type*} [Finite ι] [Decidable
   simpa only [FreeGroup.expSum_of] using existsUnique_timeTransport_iff_of_isAbelianization
     σ FreeGroup.expSum FreeGroup.isAbelianization_expSum A B
 
-/-- Transport along any partial-homeomorphism path preserves the `q`-Lax horizontal equation
-on the path's source, assuming generator horizontality only on each `(T i).source`. -/
+/-- Transport along any partial-homeomorphism path preserves the $`q`-Lax horizontal equation
+on the path's source, assuming generator horizontality only on each
+$`\operatorname{source}(T_i)`. -/
 theorem partialWordTransport_horizontal {ι τ : Type*} [TopologicalSpace τ] {n : ℕ}
     (σ : R →+* R) (T : ι → OpenPartialHomeomorph τ τ) (A : τ → GL (Fin n) R)
     (B : ι → τ → GL (Fin n) R)
@@ -230,10 +243,12 @@ theorem partialWordTransport_horizontal {ι τ : Type*} [TopologicalSpace τ] {n
     rw [OpenPartialHomeomorph.trans_apply, Units.val_mul, Matrix.map_mul, Matrix.mul_assoc, ihL,
       ← Matrix.mul_assoc, hstep, Matrix.mul_assoc]
 
-/-- On an irreducible space, under generator `q`-Lax equations on `(T i).source`, and pairwise
-commutation and `TransportSquare` on a nonempty open subset of each overlap
-`((T i).trans (T j)).source ∩ ((T j).trans (T i)).source` (on the whole overlap, use
-`exists_isOpen_subset_overlap_transportSquare`), every finite family of path words admits a
+/-- On an irreducible space, under generator $`q`-Lax equations on each
+$`\operatorname{source}(T_i)`, and pairwise commutation and {name}`TransportSquare` on a nonempty
+open subset of each overlap
+$`\operatorname{source}(T_j \circ T_i) \cap \operatorname{source}(T_i \circ T_j)` (on the whole
+overlap, use
+{name}`exists_isOpen_subset_overlap_transportSquare`), every finite family of path words admits a
 nonempty open common domain supporting both horizontality and word independence. -/
 theorem exists_commonPathDomain_timeTransport {ι τ : Type*} [TopologicalSpace τ]
     [IrreducibleSpace τ] {n : ℕ} (σ : R →+* R) (T : ι → OpenPartialHomeomorph τ τ)
@@ -261,7 +276,8 @@ theorem exists_commonPathDomain_timeTransport {ι τ : Type*} [TopologicalSpace 
 
 section GaugeAndReversal
 
-/-- Time-dependent gauge transformation `σ(γ t) * A t * (γ t)⁻¹` of a system family `A`. -/
+/-- Time-dependent gauge transformation $`\sigma(\gamma(t)) \cdot A(t) \cdot \gamma(t)^{-1}` of a
+system family {lean}`A`. -/
 def gaugeFamily {τ : Type*} {n : ℕ} (σ : R →+* R) (γ A : τ → GL (Fin n) R)
     (t : τ) : GL (Fin n) R :=
   ((⟨n, A t⟩ : MatrixDifferenceSystem σ).gauge (γ t)).matrix
@@ -288,7 +304,7 @@ theorem IsTimeTransport.gauge {G τ : Type*} [Monoid G] [MulAction G τ] {n : �
     simpa only [X, Y, f, comp_val, homMk_val, gaugeIso_inv_val, gaugeIso_hom_val, gauge_matrix,
       gaugeFamily_apply, AutomorphyFactor.changeFrame_apply, Units.val_mul] using! h
 
-/-- Spatial reversal of a system family: `A(t) ↦ σ⁻¹(A t)⁻¹`. -/
+/-- Spatial reversal of a system family: $`A(t) \mapsto \sigma^{-1}(A t)^{-1}`. -/
 def reverseFamily {τ : Type*} {n : ℕ} (σ : R ≃+* R) (A : τ → GL (Fin n) R)
     (t : τ) : GL (Fin n) R :=
   reverseMatrix σ (A t)
@@ -299,7 +315,7 @@ theorem reverseFamily_apply {τ : Type*} {n : ℕ} (σ : R ≃+* R) (A : τ → 
     (t : τ) : reverseFamily σ A t = reverseMatrix σ (A t) := by
   rfl
 
-/-- Reversal preserves time-transport cocycles with the exact same transport matrices `B`. -/
+/-- Reversal preserves time-transport cocycles with the exact same transport matrices {lean}`B`. -/
 theorem isTimeTransport_reverseFamily_iff {G τ : Type*} [Monoid G] [MulAction G τ] {n : ℕ}
     (σ : R ≃+* R) (A : τ → GL (Fin n) R) (B : AutomorphyFactor G τ (GL (Fin n) R)) :
     IsTimeTransport (σ.symm : R →+* R) (reverseFamily σ A) B ↔
@@ -336,7 +352,8 @@ theorem reverseFamily_gaugeFamily {τ : Type*} {n : ℕ} (σ : R ≃+* R)
 
 end GaugeAndReversal
 
-/-- Natural isomorphism `hB.toFunctor ≅ (hB.gauge γ).toFunctor` from a time-dependent gauge. -/
+/-- Natural isomorphism {lean}`hB.toFunctor ≅ (hB.gauge γ).toFunctor` from a time-dependent gauge.
+-/
 def IsTimeTransport.gaugeNatIso {G τ : Type*} [Monoid G] [MulAction G τ] {n : ℕ}
     {σ : R →+* R} {A : τ → GL (Fin n) R} {B : AutomorphyFactor G τ (GL (Fin n) R)}
     (hB : IsTimeTransport σ A B) (γ : τ → GL (Fin n) R) :
@@ -353,7 +370,8 @@ def IsTimeTransport.gaugeNatIso {G τ : Type*} [Monoid G] [MulAction G τ] {n : 
       exact congrArg Units.val (by
         rw [AutomorphyFactor.changeFrame_apply, hf, mul_assoc, mul_assoc, inv_mul_cancel, mul_one])
 
-/-- The component of `IsTimeTransport.gaugeNatIso` at `a` is the gauge matrix `γ a.back`. -/
+/-- The component of {name}`IsTimeTransport.gaugeNatIso` at {lean}`a` is the gauge matrix
+{lean}`γ a.back`. -/
 @[simp]
 theorem IsTimeTransport.gaugeNatIso_hom_app_val {G τ : Type*} [Monoid G] [MulAction G τ] {n : ℕ}
     {σ : R →+* R} {A : τ → GL (Fin n) R} {B : AutomorphyFactor G τ (GL (Fin n) R)}
@@ -364,7 +382,8 @@ theorem IsTimeTransport.gaugeNatIso_hom_app_val {G τ : Type*} [Monoid G] [MulAc
   -- are not syntactically in `toFunctor_obj` form.
   gaugeIso_hom_val (⟨n, A a.back⟩ : MatrixDifferenceSystem σ) (γ a.back)
 
-/-- The inverse component of `IsTimeTransport.gaugeNatIso` at `a` is `(γ a.back)⁻¹`. -/
+/-- The inverse component of {name}`IsTimeTransport.gaugeNatIso` at {lean}`a` is
+{lean}`(γ a.back)⁻¹`. -/
 @[simp]
 theorem IsTimeTransport.gaugeNatIso_inv_app_val {G τ : Type*} [Monoid G] [MulAction G τ] {n : ℕ}
     {σ : R →+* R} {A : τ → GL (Fin n) R} {B : AutomorphyFactor G τ (GL (Fin n) R)}
@@ -373,7 +392,8 @@ theorem IsTimeTransport.gaugeNatIso_inv_app_val {G τ : Type*} [Monoid G] [MulAc
   -- The component is the inverse of `gaugeIso (γ a.back)`, as above.
   gaugeIso_inv_val (⟨n, A a.back⟩ : MatrixDifferenceSystem σ) (γ a.back)
 
-/-- Over `RatFunc K` with `q`-rescaling, `reverseFamily` sends `A(t)` to `A(q⁻¹ z, t)⁻¹`. -/
+/-- Over {lean}`RatFunc K` with {lean}`q`-rescaling, {name}`reverseFamily` sends $`A(t)` to
+$`A(q^{-1} z, t)^{-1}`. -/
 theorem reverseFamily_rescale {K : Type u} [Field K] (q : Kˣ) {τ : Type*} {n : ℕ}
     (A : τ → GL (Fin n) (RatFunc K)) (t : τ) :
     reverseFamily (TauCeti.RatFunc.rescale q).toRingEquiv A t =

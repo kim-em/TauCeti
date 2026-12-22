@@ -11,62 +11,69 @@ public import TauCeti.Algebra.Homology.EulerCharacteristic.GradedDimension
 public import TauCeti.CategoryTheory.Exact.Graded.FullSubcategory
 public import TauCeti.CategoryTheory.GrothendieckGroup.Laurent.Basic
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Grothendieck group of finite-dimensional graded vector spaces
 
-Let `k` be a field. A `ℤ`-graded vector space is *finite* when its total space is
+Let $`k` be a field. A $`\mathbb{Z}`-graded vector space is _finite_ when its total space is
 finite-dimensional, that is, when every piece is finite-dimensional and only finitely many pieces
-are nonzero (`TauCeti.HasFiniteLaurentSupport`). Finite graded vector spaces form a shift-stable,
-extension-closed, essentially small full subcategory of `TauCeti.GradedVectorSpace k`, so they
-carry a graded exact structure and a graded Grothendieck group `K₀^gr`, a module over
-`ℤ[q,q⁻¹]` in which `[V{1}] = q[V]`.
+are nonzero ({name}`TauCeti.HasFiniteLaurentSupport`). Finite graded vector spaces form a
+shift-stable, extension-closed, essentially small full subcategory of
+{name}`TauCeti.GradedVectorSpace` over $`k`, so they carry a graded exact structure and a graded
+Grothendieck group $`K_0^{\mathrm{gr}}`, a module over $`\mathbb{Z}[q,q^{-1}]` in which
+$`[V\{1\}] = q[V]`.
 
-This group is free of rank one on the class of `M = k`, placed in degree `0`. The graded dimension
-`gdim V = ∑ⱼ dim_k(Vⱼ) qʲ` is additive on short exact sequences and turns the shift into
-multiplication by `q`, so it descends to a `ℤ[q,q⁻¹]`-linear map on `K₀^gr`. Conversely every
-class is a Laurent multiple of `[M]`: a nonzero vector in degree `j` spans a copy of `M{j}`, and
-splitting it off lowers the total dimension. Hence
+This group is free of rank one on the class of $`M = k`, placed in degree $`0`. The graded dimension
+$`\operatorname{gdim}(V) = \sum_j \dim_k(V_j) q^j` is additive on short exact sequences and turns
+the shift into multiplication by $`q`, so it descends to a $`\mathbb{Z}[q,q^{-1}]`-linear map on
+$`K_0^{\mathrm{gr}}`. Conversely every class is a Laurent multiple of $`[M]`: a nonzero vector in
+degree $`j` spans a copy of $`M\{j\}`, and splitting it off lowers the total dimension. Hence
 
-```text
+```
 K₀^gr ≃ ℤ[q,q⁻¹],    [V] ↦ gdim V,    [M{n}] ↦ qⁿ.
 ```
 
-Since `[M{n}] = qⁿ[M]`, the shifts of `M` have pairwise distinct classes, although forgetting the
-grading sends all of them to the same vector space `k`.
+Since $`[M\{n\}] = q^n[M]`, the shifts of $`M` have pairwise distinct classes, although forgetting
+the grading sends all of them to the same vector space $`k`.
 
-Consequently the specialization of `K₀^gr` at any `q = ε` is still free of rank one on the class of
-`M`, with coordinate `gdim V` evaluated at `q = ε`. In particular, at `q = -1` the sign
-`[M{1}] = -[M]` produced by a single shift is a genuine change of class.
+Consequently the specialization of $`K_0^{\mathrm{gr}}` at any $`q = \varepsilon` is still free of
+rank one on the class of $`M`, with coordinate $`\operatorname{gdim}(V)` evaluated at
+$`q = \varepsilon`. In particular, at $`q = -1` the sign $`[M\{1\}] = -[M]` produced by a single
+shift is a genuine change of class.
 
 ## Main definitions
 
-* `TauCeti.GradedVectorSpace.finite`: the finite graded vector spaces.
-* `TauCeti.GradedVectorSpace.finiteExactStructure`: their graded exact structure, induced from the
-  canonical exact structure of the abelian category of graded vector spaces.
-* `TauCeti.GradedVectorSpace.unitFinite`: the one-dimensional space `M = k` in degree `0`.
-* `TauCeti.GradedVectorSpace.laurentK0Equiv`: the graded dimension
-  `K₀^gr ≃ ℤ[q,q⁻¹]` of finite graded vector spaces.
-* `TauCeti.GradedVectorSpace.laurentSpecializationBasis`: the basis `[M]` of `K₀^gr` specialized
-  at `q = ε`.
+* {forward}`TauCeti.GradedVectorSpace.finite`: the finite graded vector spaces.
+* {forward}`TauCeti.GradedVectorSpace.finiteExactStructure`: their graded exact structure, induced
+  from the canonical exact structure of the abelian category of graded vector spaces.
+* {forward}`TauCeti.GradedVectorSpace.unitFinite`: the one-dimensional space $`M = k` in degree
+  $`0`.
+* {forward}`TauCeti.GradedVectorSpace.laurentK0Equiv`: the graded dimension
+  $`K_0^{\mathrm{gr}} \simeq \mathbb{Z}[q,q^{-1}]` of finite graded vector spaces.
+* {forward}`TauCeti.GradedVectorSpace.laurentSpecializationBasis`: the basis $`[M]` of
+  $`K_0^{\mathrm{gr}}` specialized at $`q = \varepsilon`.
 
 ## Main results
 
-* `TauCeti.GradedVectorSpace.isExtensionClosed_finite` and
-  `TauCeti.GradedVectorSpace.finite_shift`: finite graded vector spaces are closed under
+* {forward}`TauCeti.GradedVectorSpace.isExtensionClosed_finite` and
+  {forward}`TauCeti.GradedVectorSpace.finite_shift`: finite graded vector spaces are closed under
   extensions and stable under the grading shift.
-* `TauCeti.GradedVectorSpace.laurentK0Equiv_of`: the graded dimension of the class `[V]` is
-  `gdim V`.
-* `TauCeti.GradedVectorSpace.of_eq_gradedDimension_smul`: `[V] = gdim V · [M]`.
-* `TauCeti.GradedVectorSpace.mk_neg_one_of_shift_unitFinite_ne`: at `q = -1` the classes of `M{1}`
-  and `M` differ.
+* {forward}`TauCeti.GradedVectorSpace.laurentK0Equiv_of`: the graded dimension of the class $`[V]`
+  is $`\operatorname{gdim}(V)`.
+* {forward}`TauCeti.GradedVectorSpace.of_eq_gradedDimension_smul`:
+  $`[V] = \operatorname{gdim}(V) \cdot [M]`.
+* {forward}`TauCeti.GradedVectorSpace.mk_neg_one_of_shift_unitFinite_ne`: at $`q = -1` the classes
+  of $`M\{1\}` and $`M` differ.
 
 ## References
 
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
-  Combinatorial Theory, Series A* **185** (2022), Section 2.2, for the graded Grothendieck group
-  as a `ℤ[q,q⁻¹]`-module and the normalization `[M{1}] = q[M]`.
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 6,
+  Combinatorial Theory, Series A* *185* (2022), Section 2.2, for the graded Grothendieck group
+  as a $`\mathbb{Z}[q,q^{-1}]`-module and the normalization $`[M\{1\}] = q[M]`.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 6,
   for Grothendieck groups of finite-dimensional vector spaces.
 -/
 
@@ -86,14 +93,14 @@ namespace GradedVectorSpace
 
 /-! ### Finite graded vector spaces -/
 
-/-- The **finite graded vector spaces**: every piece is finite-dimensional and only finitely many
+/-- The *finite graded vector spaces*: every piece is finite-dimensional and only finitely many
 pieces are nonzero. -/
 def finite : ObjectProperty (GradedVectorSpace k) :=
   fun V ↦ HasFiniteLaurentSupport k fun j ↦ (V j : Type u)
 
 variable {k} in
-/-- Characterization of `TauCeti.GradedVectorSpace.finite`, for importing modules, to which the
-body of the definition is not exposed. -/
+/-- Characterization of {name}`TauCeti.GradedVectorSpace.finite`, for importing modules, to which
+the body of the definition is not exposed. -/
 @[simp]
 theorem finite_iff (V : GradedVectorSpace k) :
     finite k V ↔ HasFiniteLaurentSupport k fun j ↦ (V j : Type u) :=
@@ -112,7 +119,7 @@ instance : (finite k).ContainsZero where
     · exact HasFiniteLaurentSupport.of_finset (fun _ ↦ inferInstance) ∅
         fun _ _ ↦ inferInstanceAs (Subsingleton PUnit)
 
-/-- **Finite graded vector spaces are closed under extensions**: a short exact sequence of graded
+/-- *Finite graded vector spaces are closed under extensions*: a short exact sequence of graded
 vector spaces is short exact in every degree. -/
 theorem isExtensionClosed_finite :
     (ExactStructure.abelian (GradedVectorSpace k)).IsExtensionClosed (finite k) where
@@ -126,8 +133,8 @@ theorem isExtensionClosed_finite :
 instance : (finite k).IsClosedUnderBinaryProducts :=
   (isExtensionClosed_finite k).isClosedUnderBinaryProducts
 
-/-- **Finite graded vector spaces are stable under the grading shift**: a graded vector space is
-finite exactly when its shift `V{1}`, with `(V{1})ⱼ = V_{j-1}`, is. -/
+/-- *Finite graded vector spaces are stable under the grading shift*: a graded vector space is
+finite exactly when its shift $`V\{1\}`, with $`(V\{1\})_j = V_{j-1}`, is. -/
 theorem finite_shift : (finite k).inverseImage (shift k).functor = finite k := by
   ext V
   simp only [ObjectProperty.prop_inverseImage_iff, finite_iff, GradedObject.shiftFunctor_obj_apply,
@@ -141,8 +148,8 @@ every finite graded vector space up to isomorphism. -/
 private def model (d : ℤ → ℕ) : GradedVectorSpace k :=
   fun j ↦ ModuleCat.of k (Fin (d j) → k)
 
-/-- Finite graded vector spaces are essentially small: up to isomorphism, each one is a
-family of coordinate spaces `Fin (dim Vⱼ) → k`, indexed by the dimensions of its pieces. -/
+/-- Finite graded vector spaces are essentially small: up to isomorphism, each one is a family of
+coordinate spaces $`\operatorname{Fin}(\dim V_j) \to k`, indexed by the dimensions of its pieces. -/
 instance : ObjectProperty.EssentiallySmall.{u} (finite k) where
   exists_small_le' := by
     refine ⟨.ofObj (model k), inferInstance, fun V hV ↦ ?_⟩
@@ -150,8 +157,9 @@ instance : ObjectProperty.EssentiallySmall.{u} (finite k) where
     refine ⟨_, ⟨fun j ↦ Module.finrank k (V j)⟩, ⟨GradedObject.isoMk _ _ fun j ↦ ?_⟩⟩
     exact (LinearEquiv.ofFinrankEq _ _ (by simp)).toModuleIso
 
-/-- The **graded exact structure of finite graded vector spaces**, induced from the canonical exact
-structure of the abelian category of graded vector spaces, with the grading shift `V ↦ V{1}`. -/
+/-- The *graded exact structure of finite graded vector spaces*, induced from the canonical exact
+structure of the abelian category of graded vector spaces, with the grading shift
+$`V \mapsto V\{1\}`. -/
 noncomputable def finiteExactStructure : GradedExactStructure (finite k).FullSubcategory :=
   (GradedExactStructure.abelian _ (shift k)).fullSubcategory (finite k)
     (by simpa using isExtensionClosed_finite k) (by simpa using finite_shift k)
@@ -180,12 +188,12 @@ private noncomputable def shiftObjIso (V : (finite k).FullSubcategory) :
   · simpa using finite_shift k
   · simp
 
-/-- The piece of `V{1}` in degree `j` is the piece of `V` in degree `j - 1`. -/
+/-- The piece of $`V\{1\}` in degree {lean}`j` is the piece of {lean}`V` in degree $`j - 1`. -/
 private noncomputable def shiftObjApplyIso (V : (finite k).FullSubcategory) (j : ℤ) :
     ((finiteExactStructure k).shift.functor.obj V).obj j ≅ V.obj (j - 1) :=
   Pi.isoApp (shiftObjIso k V) j ≪≫ eqToIso (congrArg V.obj (by simp [sub_eq_add_neg]))
 
-/-- A finite-dimensional vector space placed in a single degree `j` is a finite graded vector
+/-- A finite-dimensional vector space placed in a single degree {lean}`j` is a finite graded vector
 space. -/
 theorem finite_single (j : ℤ) (Y : ModuleCat.{u} k) [Module.Finite k Y] :
     finite k ((GradedObject.single j).obj Y) := by
@@ -199,22 +207,23 @@ theorem finite_single (j : ℤ) (Y : ModuleCat.{u} k) [Module.Finite k Y] :
       (GradedObject.isInitialSingleObjApply j Y i hi).isZero
     infer_instance
 
-/-- The one-dimensional space `M = k` in degree `0` is finite. -/
+/-- The one-dimensional space $`M = k` in degree $`0` is finite. -/
 theorem finite_unit : finite k (unit k) :=
   unit_def k ▸ finite_single k 0 (ModuleCat.of k k)
 
-/-- The pieces of the one-dimensional space `M = k` in degree `0` have finite Laurent support. -/
+/-- The pieces of the one-dimensional space $`M = k` in degree $`0` have finite Laurent support. -/
 theorem hasFiniteLaurentSupport_unit : HasFiniteLaurentSupport k fun j ↦ (unit k j : Type u) :=
   (finite_iff _).1 (finite_unit k)
 
-/-- The one-dimensional space `M = k` in degree `0`, as a finite graded vector space. -/
+/-- The one-dimensional space $`M = k` in degree $`0`, as a finite graded vector space. -/
 noncomputable abbrev unitFinite : (finite k).FullSubcategory :=
   ⟨unit k, finite_unit k⟩
 
 /-! ### The graded dimension -/
 
-/-- The graded dimension `gdim V = ∑ⱼ dim_k(Vⱼ) qʲ` of finite graded vector spaces, as an invariant
-which is additive on conflations and turns the shift into multiplication by `q`. -/
+/-- The graded dimension $`\operatorname{gdim}(V) = \sum_j \dim_k(V_j) q^j` of finite graded vector
+spaces, as an invariant which is additive on conflations and turns the shift into multiplication by
+$`q`. -/
 private noncomputable def gradedDimensionInvariant :
     GradedExactStructure.ShiftInvariant (finiteExactStructure k)
       (laurentTAut ℤ (LaurentPolynomial ℤ)) where
@@ -238,7 +247,7 @@ private theorem gradedDimensionInvariant_obj (V : (finite k).FullSubcategory) :
       gradedDimension k (fun j ↦ (V.obj j : Type u)) ((finite_iff _).1 V.property) :=
   rfl
 
-/-- The graded dimension of `M = k` in degree `0` is `1`. -/
+/-- The graded dimension of $`M = k` in degree $`0` is $`1`. -/
 @[simp]
 theorem gradedDimension_unit :
     gradedDimension k (fun j ↦ (unit k j : Type u)) (hasFiniteLaurentSupport_unit k) = 1 := by
@@ -248,8 +257,8 @@ theorem gradedDimension_unit :
 
 /-! ### The graded Grothendieck group -/
 
-/-- A nonzero vector in degree `0` spans a copy of `M`; splitting it off is a conflation
-`M ↪ V ↠ C`. -/
+/-- A nonzero vector in degree $`0` spans a copy of $`M`; splitting it off is a conflation
+$`M \hookrightarrow V \twoheadrightarrow C`. -/
 private theorem exists_of_eq_add (V : (finite k).FullSubcategory) [Nontrivial (V.obj 0)] :
     ∃ C : (finite k).FullSubcategory,
       LaurentK0.of.{u} (finiteExactStructure k) V =
@@ -283,8 +292,8 @@ private theorem exists_of_eq_add (V : (finite k).FullSubcategory) [Nontrivial (V
   congr 1
   exact gradedDimension_unit k
 
-/-- The statement `[V] = gdim V · [M]` is invariant under the grading shift: both sides are
-multiplied by `q`. -/
+/-- The statement $`[V] = \operatorname{gdim}(V) \cdot [M]` is invariant under the grading shift:
+both sides are multiplied by $`q`. -/
 private theorem of_eq_smul_shift_iff (V : (finite k).FullSubcategory) :
     LaurentK0.of.{u} (finiteExactStructure k) ((finiteExactStructure k).shift.functor.obj V) =
         (gradedDimensionInvariant k).obj ((finiteExactStructure k).shift.functor.obj V) •
@@ -295,7 +304,7 @@ private theorem of_eq_smul_shift_iff (V : (finite k).FullSubcategory) :
   rw [← LaurentK0.T_one_smul_of.{u}, (gradedDimensionInvariant k).map_shift, laurentTAut_apply,
     smul_assoc, (isUnit_T 1).smul_left_cancel]
 
-/-- The statement `[V] = gdim V · [M]` is invariant under isomorphism. -/
+/-- The statement $`[V] = \operatorname{gdim}(V) \cdot [M]` is invariant under isomorphism. -/
 private theorem of_eq_smul_iff_of_iso {V W : (finite k).FullSubcategory} (e : V ≅ W) :
     LaurentK0.of.{u} (finiteExactStructure k) V =
         (gradedDimensionInvariant k).obj V •
@@ -305,7 +314,7 @@ private theorem of_eq_smul_iff_of_iso {V W : (finite k).FullSubcategory} (e : V 
           LaurentK0.of.{u} (finiteExactStructure k) (unitFinite k) := by
   rw [LaurentK0.of_congr.{u} _ e, (gradedDimensionInvariant k).map_iso e]
 
-/-- The total dimension of a finite graded vector space is its graded dimension at `q = 1`. -/
+/-- The total dimension of a finite graded vector space is its graded dimension at $`q = 1`. -/
 private theorem finrank_directSum_eq (V : (finite k).FullSubcategory) :
     (Module.finrank k (⨁ j, (V.obj j : Type u)) : ℤ) =
       laurentEval (1 : ℤˣ) ((gradedDimensionInvariant k).obj V) :=
@@ -326,8 +335,8 @@ private theorem finrank_directSum_shift (V : (finite k).FullSubcategory) :
     laurentEval_T]
   simp
 
-/-- **Every class is a Laurent multiple of `[M]`**: `[V] = gdim V · [M]` in the graded
-Grothendieck group of finite graded vector spaces. -/
+/-- *Every class is a Laurent multiple of $`[M]`*: $`[V] = \operatorname{gdim}(V) \cdot [M]` in the
+graded Grothendieck group of finite graded vector spaces. -/
 theorem of_eq_gradedDimension_smul (V : (finite k).FullSubcategory) :
     LaurentK0.of.{u} (finiteExactStructure k) V =
       gradedDimension k (fun j ↦ (V.obj j : Type u)) ((finite_iff _).1 V.property) •
@@ -375,9 +384,9 @@ theorem of_eq_gradedDimension_smul (V : (finite k).FullSubcategory) :
     rw [← of_eq_smul_shift_iff]
     exact hind W (by rw [finrank_directSum_shift, hn]) hW
 
-/-- **The graded Grothendieck group of finite graded vector spaces is `ℤ[q,q⁻¹]`**, by the graded
-dimension `[V] ↦ gdim V = ∑ⱼ dim_k(Vⱼ) qʲ`. The inverse sends a Laurent polynomial `p` to
-`p · [M]`, for `M = k` placed in degree `0`. -/
+/-- *The graded Grothendieck group of finite graded vector spaces is $`\mathbb{Z}[q,q^{-1}]`*, by
+the graded dimension $`[V] \mapsto \operatorname{gdim}(V) = \sum_j \dim_k(V_j) q^j`. The inverse
+sends a Laurent polynomial $`p` to $`p \cdot [M]`, for $`M = k` placed in degree $`0`. -/
 noncomputable def laurentK0Equiv :
     LaurentK0.{u} (finiteExactStructure k) ≃ₗ[LaurentPolynomial ℤ] LaurentPolynomial ℤ :=
   LinearEquiv.ofLinearMap (LaurentK0.lift _ (gradedDimensionInvariant k))
@@ -386,14 +395,14 @@ noncomputable def laurentK0Equiv :
     (LaurentK0.hom_ext.{u} _ fun V ↦ by
       simpa [gradedDimensionInvariant_obj] using (of_eq_gradedDimension_smul k V).symm)
 
-/-- The graded dimension of the class of `V` is `gdim V`. -/
+/-- The graded dimension of the class of {lean}`V` is $`\operatorname{gdim}(V)`. -/
 @[simp]
 theorem laurentK0Equiv_of (V : (finite k).FullSubcategory) :
     laurentK0Equiv k (LaurentK0.of.{u} (finiteExactStructure k) V) =
       gradedDimension k (fun j ↦ (V.obj j : Type u)) ((finite_iff _).1 V.property) := by
   simp [laurentK0Equiv, gradedDimensionInvariant_obj]
 
-/-- The inverse of the graded dimension sends `p` to `p · [M]`. -/
+/-- The inverse of the graded dimension sends {lean}`p` to $`p \cdot [M]`. -/
 @[simp]
 theorem laurentK0Equiv_symm_apply (p : LaurentPolynomial ℤ) :
     (laurentK0Equiv k).symm p = p • LaurentK0.of.{u} (finiteExactStructure k) (unitFinite k) := by
@@ -401,22 +410,23 @@ theorem laurentK0Equiv_symm_apply (p : LaurentPolynomial ℤ) :
 
 /-! ### Specializations of the graded Grothendieck group -/
 
-/-- The specialization of the graded Grothendieck group of finite graded vector spaces at `q = ε`
-is free of rank one, on the class of `M = k` placed in degree `0`. -/
+/-- The specialization of the graded Grothendieck group of finite graded vector spaces at
+$`q = \varepsilon` is free of rank one, on the class of $`M = k` placed in degree $`0`. -/
 noncomputable def laurentSpecializationBasis (ε : ℤˣ) :
     Module.Basis Unit ℤ (LaurentSpecialization ε (LaurentK0.{u} (finiteExactStructure k))) :=
   LaurentSpecialization.basis ε
     ((Module.Basis.singleton Unit (LaurentPolynomial ℤ)).map (laurentK0Equiv k).symm)
 
-/-- The vector of `TauCeti.GradedVectorSpace.laurentSpecializationBasis` is the specialized class
-of `M`. -/
+/-- The vector of {name}`TauCeti.GradedVectorSpace.laurentSpecializationBasis` is the specialized
+class of $`M`. -/
 @[simp]
 theorem laurentSpecializationBasis_apply (ε : ℤˣ) (i : Unit) :
     laurentSpecializationBasis k ε i =
       LaurentSpecialization.mk ε (LaurentK0.of.{u} (finiteExactStructure k) (unitFinite k)) := by
   simp [laurentSpecializationBasis]
 
-/-- The coordinate of a specialized class is its graded dimension evaluated at `q = ε`. -/
+/-- The coordinate of a specialized class is its graded dimension evaluated at $`q = \varepsilon`.
+-/
 @[simp]
 theorem laurentSpecializationBasis_repr_mk (ε : ℤˣ)
     (x : LaurentK0.{u} (finiteExactStructure k)) (i : Unit) :
@@ -424,8 +434,8 @@ theorem laurentSpecializationBasis_repr_mk (ε : ℤˣ)
       laurentEval ε (laurentK0Equiv k x) := by
   simp [laurentSpecializationBasis]
 
-/-- **At `q = -1` a single shift changes the class**: the specialized class of `M{1}`, which is
-`-[M]` by `TauCeti.LaurentK0.mk_of_shift_functor_obj`, differs from that of `M`. -/
+/-- *At $`q = -1` a single shift changes the class*: the specialized class of $`M\{1\}`, which is
+$`-[M]` by {name}`TauCeti.LaurentK0.mk_of_shift_functor_obj`, differs from that of $`M`. -/
 theorem mk_neg_one_of_shift_unitFinite_ne :
     LaurentSpecialization.mk (-1 : ℤˣ) (LaurentK0.of.{u} (finiteExactStructure k)
         ((finiteExactStructure k).shift.functor.obj (unitFinite k))) ≠

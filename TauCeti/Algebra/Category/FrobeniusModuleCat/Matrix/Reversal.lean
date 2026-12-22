@@ -8,15 +8,25 @@ module
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Matrix.Category
 public import TauCeti.FieldTheory.RatFunc.Mobius
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial reversal of matrix difference systems
 
-Let `σ` be an automorphism of a semiring `R`. Reversal (`reverse σ`) sends a matrix
-difference system `σ(Y) = A Y` to `σ⁻¹(Y) = σ⁻¹(A)⁻¹ Y` over `(R, σ⁻¹)` and acts identically on
-horizontal matrices. Double reversal returns the original system (`reverse_reverse_obj`), reversal
-commutes with gauge transformations (`reverseMatrix_gauge`, `reverse_gauge`), and for the rational
-`q`-shift `RatFunc.rescale q`, reversal replaces `A(z)` by `A(q⁻¹ z)⁻¹` (`reverse_obj_rescale`).
+Let $`\sigma` be an automorphism of a semiring $`R`. Reversal
+({forward_lean (ns := TauCeti.MatrixDifferenceSystem)}`reverse σ`) sends a matrix difference
+system $`\sigma(Y) = A Y` to $`\sigma^{-1}(Y) = \sigma^{-1}(A)^{-1} Y` over
+$`(R, \sigma^{-1})` and acts identically on horizontal matrices. Double reversal returns the
+original system
+({forward (full := TauCeti.MatrixDifferenceSystem.reverse_reverse_obj)}`reverse_reverse_obj`),
+reversal commutes with gauge transformations
+({forward (full := TauCeti.MatrixDifferenceSystem.reverseMatrix_gauge)}`reverseMatrix_gauge`,
+{forward (full := TauCeti.MatrixDifferenceSystem.reverse_gauge)}`reverse_gauge`), and for the
+rational $`q`-shift {forward_lean (ns := TauCeti.MatrixDifferenceSystem)}`RatFunc.rescale q`,
+reversal replaces $`A(z)` by $`A(q^{-1} z)^{-1}`
+({forward (full := TauCeti.MatrixDifferenceSystem.reverse_obj_rescale)}`reverse_obj_rescale`).
 -/
 
 public section
@@ -33,11 +43,12 @@ section Semiring
 
 variable {R : Type u} [Semiring R] (σ : R ≃+* R)
 
-/-- The reversed coefficient matrix `σ⁻¹(A)⁻¹` of a matrix difference system `σ(Y) = A Y`. -/
+/-- The reversed coefficient matrix $`\sigma^{-1}(A)^{-1}` of a matrix difference system
+$`\sigma(Y) = A Y`. -/
 def reverseMatrix {ι : Type*} [Fintype ι] [DecidableEq ι] (A : GL ι R) : GL ι R :=
   (Units.mapEquiv (σ.symm.mapMatrix (m := ι)).toMulEquiv A)⁻¹
 
-/-- Evaluation formula for `reverseMatrix`. -/
+/-- Evaluation formula for {name}`reverseMatrix`. -/
 theorem reverseMatrix_eq {ι : Type*} [Fintype ι] [DecidableEq ι] (A : GL ι R) :
     reverseMatrix σ A =
       (Units.map (RingHom.mapMatrix (m := ι) (σ.symm : R →+* R) :
@@ -97,9 +108,10 @@ theorem map_symm_mul_reverseMatrix_eq_mul_iff {ι κ : Type*} [Fintype ι] [Deci
   have h' := map_symm_mul_reverseMatrix_eq_mul_mp σ.symm (reverseMatrix σ A) (reverseMatrix σ B) H h
   simpa [σ.symm_symm] using h'
 
-/-- **Spatial reversal** of matrix difference systems: sends `A` to `σ⁻¹(A)⁻¹` and preserves
-horizontal matrices. Exposed so that `((reverse σ).obj A).size` is definitionally `A.size`,
-matching `gauge`. -/
+/-- *Spatial reversal* of matrix difference systems: sends $`A` to $`\sigma^{-1}(A)^{-1}` and
+preserves horizontal matrices. Exposed so that the size of the image of $`A` under
+{forward (full := TauCeti.MatrixDifferenceSystem.reverse)}`reverse` for $`\sigma` is definitionally
+{name}`TauCeti.MatrixDifferenceSystem.size` of $`A`, matching {name}`gauge`. -/
 @[expose] def reverse :
     MatrixDifferenceSystem (σ : R →+* R) ⥤ MatrixDifferenceSystem (σ.symm : R →+* R) where
   obj A := ⟨A.size, reverseMatrix σ A.matrix⟩
@@ -215,7 +227,7 @@ instance : (reverse σ).IsEquivalence := (reverseEquivalence σ).isEquivalence_f
   (rfl)
 
 /-- Matrix-level commutation of spatial reversal with a gauge transformation:
-`σ⁻¹(σ(G) A G⁻¹)⁻¹ = σ⁻¹(G) σ⁻¹(A)⁻¹ G⁻¹`. -/
+$`\sigma^{-1}(\sigma(G) A G^{-1})^{-1} = \sigma^{-1}(G) \sigma^{-1}(A)^{-1} G^{-1}`. -/
 theorem reverseMatrix_gauge {ι : Type*} [Fintype ι] [DecidableEq ι] (G A : GL ι R) :
     reverseMatrix σ (Units.map (RingHom.mapMatrix (m := ι) (σ : R →+* R) :
       Matrix _ _ R →* Matrix _ _ R) G * A * G⁻¹) =
@@ -224,8 +236,9 @@ theorem reverseMatrix_gauge {ι : Type*} [Fintype ι] [DecidableEq ι] (G A : GL
   simp only [reverseMatrix_eq, map_mul, map_inv, _root_.mul_inv_rev, inv_inv, mul_assoc,
     GeneralLinearGroup.unitsMap_mapMatrix_symm_apply_apply]
 
-/-- Reversal commutes with gauge transformations:
-`((A.gauge G) reversed) = (A reversed).gauge G`. -/
+/-- Reversal commutes with gauge transformations: the reversal of {lean}`A.gauge G` equals
+{lean}`((reverse σ).obj A).gauge G`, i.e.
+{lean}`(reverse σ).obj (A.gauge G) = ((reverse σ).obj A).gauge G`. -/
 theorem reverse_gauge (A : MatrixDifferenceSystem (σ : R →+* R)) (G : GL (Fin A.size) R) :
     (reverse σ).obj (A.gauge G) = ((reverse σ).obj A).gauge G :=
   MatrixDifferenceSystem.ext rfl (heq_of_eq (reverseMatrix_gauge σ G A.matrix))
@@ -236,7 +249,7 @@ section RatFunc
 
 variable {K : Type u} [Field K] (q : Kˣ)
 
-/-- The coefficient matrix for reversing the rational `q`-shift is `A(q⁻¹ z)⁻¹`. -/
+/-- The coefficient matrix for reversing the rational {lean}`q`-shift is $`A(q^{-1} z)^{-1}`. -/
 theorem reverseMatrix_rescale {ι : Type*} [Fintype ι] [DecidableEq ι] (A : GL ι (RatFunc K)) :
     reverseMatrix (TauCeti.RatFunc.rescale q).toRingEquiv A =
       (Units.map (RingHom.mapMatrix (m := ι)
@@ -245,7 +258,8 @@ theorem reverseMatrix_rescale {ι : Type*} [Fintype ι] [DecidableEq ι] (A : GL
           A)⁻¹ := by
   rw [reverseMatrix_eq, TauCeti.RatFunc.rescale_toRingEquiv_symm]
 
-/-- Over `RatFunc K` with `q`-rescaling, spatial reversal replaces `A(z)` by `A(q⁻¹ z)⁻¹`. -/
+/-- Over {lean}`RatFunc K` with {lean}`q`-rescaling, spatial reversal replaces $`A(z)` by
+$`A(q^{-1} z)^{-1}`. -/
 theorem reverse_obj_rescale
     (A : MatrixDifferenceSystem
       ((TauCeti.RatFunc.rescale q).toRingEquiv : RatFunc K →+* RatFunc K)) :

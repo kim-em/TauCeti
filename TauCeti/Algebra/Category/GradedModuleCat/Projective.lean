@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Abelian
 public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 public import TauCeti.Algebra.Module.GradedModule.HomogeneousPart
 
+set_option doc.verso true
+
 /-!
 # Projective objects in the category of graded modules
 
@@ -27,13 +29,13 @@ isomorphisms, and holds for a zero graded module. These statements use the expli
 action, so they also apply to either factor of a tensor-product algebra.
 
 Projectivity is stable under the grading shifts, since these are autoequivalences. Consequently
-a projective graded module lifts not only degree-zero maps but maps of every degree `p` along
-graded epimorphisms: such a map is a degree-zero map into the shift by `-p`.
+a projective graded module lifts not only degree-zero maps but maps of every degree $`p` along
+graded epimorphisms: such a map is a degree-zero map into the shift by $`-p`.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
-* Mathlib's `ModuleCat.projective_of_categoryTheory_projective` supplies the corresponding
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
+* Mathlib's {name}`ModuleCat.projective_of_categoryTheory_projective` supplies the corresponding
   ungraded lifting argument; here the lift is additionally made homogeneous.
 -/
 
@@ -75,9 +77,9 @@ instance projective_shiftObj (P : GradedModuleCat.{v} 𝒜) [Projective P] (n : 
     Projective (P.shiftObj n) :=
   Projective.of_iso ((shiftPowIso 𝒜 n).app P) ((((shift 𝒜) ^ n).map_projective_iff P).2 ‹_›)
 
-/-- **Lifting maps of any degree out of a projective graded module.** Along a graded
-epimorphism `g : L ⟶ M`, every `A`-linear map of degree `p` from a projective graded module to `M`
-lifts to a map of degree `p` into `L`. -/
+/-- *Lifting maps of any degree out of a projective graded module.* Along a graded epimorphism
+$`g : L \longrightarrow M`, every {lean}`A`-linear map of degree {lean}`p` from a projective graded
+module to {lean}`M` lifts to a map of degree {lean}`p` into {lean}`L`. -/
 theorem exists_isHomogeneous_comp_eq_of_epi (P : GradedModuleCat.{v} 𝒜) [Projective P]
     {L M : GradedModuleCat.{v} 𝒜} (g : L ⟶ M) [Epi g] {p : ℤ} (u : P →ₗ[A] M)
     (hu : LinearMap.IsHomogeneous u P.grading.piece M.grading.piece p) :

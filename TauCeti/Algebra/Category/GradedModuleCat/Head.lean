@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Category.GradedModuleCat.FiniteLength
 
+set_option doc.verso true
+
 /-!
 # The graded radical and head
 
@@ -23,7 +25,7 @@ modules over algebras with both positive and negative homogeneous pieces.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
 -/
 
 public section

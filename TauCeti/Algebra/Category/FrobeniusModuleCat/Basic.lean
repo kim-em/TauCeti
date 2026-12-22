@@ -10,58 +10,68 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.CategoryTheory.Endofunctor.Algebra
 public import Mathlib.CategoryTheory.Monoidal.Transport
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearized Frobenius modules
 
-Let `S` be a commutative ring and `σ : S →+* S` a ring endomorphism, the "Frobenius" of `S`. No
-inverse of `σ` is assumed: the motivating examples are `x ↦ x ^ p` on an `𝔽_p`-algebra and the
-Witt vector Frobenius, which need not be surjective. A *linearized Frobenius module* over
-`(S, σ)` is an `S`-module `M` together with an `S`-linear isomorphism
-`L : S ⊗_{S,σ} M ≅ M`, the *linearization*, from the scalar extension of `M` along `σ`.
-Its *Frobenius* is the `σ`-semilinear map `F m = L (1 ⊗ m)`, and `L (s ⊗ m) = s • F m`.
+Let $`S` be a commutative ring and $`\sigma \colon S \to S` a ring endomorphism, the "Frobenius" of
+$`S`. No inverse of $`\sigma` is assumed: the motivating examples are $`x \mapsto x^p` on an
+$`\mathbb{F}_p`-algebra and the Witt vector Frobenius, which need not be surjective. A _linearized
+Frobenius module_ over $`(S, \sigma)` is an $`S`-module $`M` together with an $`S`-linear
+isomorphism $`L \colon S \otimes_{S,\sigma} M \cong M`, the _linearization_, from the scalar
+extension of $`M` along $`\sigma`. Its _Frobenius_ is the $`\sigma`-semilinear map
+$`F m = L (1 \otimes m)`, and $`L (s \otimes m) = s \cdot F m`.
 
-A semilinear map `F` defines a linearized Frobenius module exactly when its linearization
-`s ⊗ m ↦ s • F m` is bijective. This is weaker than bijectivity of `F` itself: for the module `S`
-with `F = σ`, the linearization is `s ⊗ a ↦ s * σ a`, which is always bijective, while `σ` need
-not be surjective. Conversely a nonzero module never carries the zero Frobenius, because the
-image of `F` spans `M` over `S`.
+A semilinear map $`F` defines a linearized Frobenius module exactly when its linearization
+$`s \otimes m \mapsto s \cdot F m` is bijective. This is weaker than bijectivity of $`F` itself: for
+the module $`S` with $`F = \sigma`, the linearization is $`s \otimes a \mapsto s \cdot \sigma(a)`,
+which is always bijective, while $`\sigma` need not be surjective. Conversely a nonzero module never
+carries the zero Frobenius, because the image of $`F` spans $`M` over $`S`.
 
-The linearized Frobenius modules form the category `TauCeti.FrobeniusModuleCat σ`, whose
-morphisms are the module maps intertwining the linearizations, equivalently the Frobenii. It is
-the full subcategory of the algebras over the endofunctor `ModuleCat.extendScalars σ` whose
-structure map is an isomorphism. Extension of scalars is a symmetric monoidal functor, so the
-category is symmetric monoidal: the tensor product of two linearized Frobenius modules has Frobenius
-`m ⊗ n ↦ F m ⊗ F n`, the unit is the module `S` with Frobenius `σ`, the braiding is the swap
-`m ⊗ n ↦ n ⊗ m`, and `TauCeti.FrobeniusModuleCat.forget σ` is a braided monoidal functor.
+The linearized Frobenius modules form the category {forward}`TauCeti.FrobeniusModuleCat` $`\sigma`,
+whose morphisms are the module maps intertwining the linearizations, equivalently the Frobenii. It
+is the full subcategory of the algebras over the endofunctor
+{name}`ModuleCat.extendScalars` $`\sigma` whose structure map is an isomorphism. Extension of
+scalars is a symmetric monoidal functor, so the category is symmetric monoidal: the tensor product
+of two linearized Frobenius modules has Frobenius $`m \otimes n \mapsto F m \otimes F n`, the unit
+is the module $`S` with Frobenius $`\sigma`, the braiding is the swap
+$`m \otimes n \mapsto n \otimes m`, and {forward}`TauCeti.FrobeniusModuleCat.forget` $`\sigma` is a
+braided monoidal functor.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusModuleCat σ`: the category of linearized Frobenius modules over `(S, σ)`.
-* `TauCeti.FrobeniusModuleCat.frobenius`: the semilinear Frobenius of a linearized Frobenius
-  module.
-* `TauCeti.FrobeniusModuleCat.ofFrobenius`: the linearized Frobenius module defined by a
+* {forward}`TauCeti.FrobeniusModuleCat` $`\sigma`: the category of linearized Frobenius modules over
+  $`(S, \sigma)`.
+* {forward}`TauCeti.FrobeniusModuleCat.frobenius`: the semilinear Frobenius of a linearized
+  Frobenius module.
+* {forward}`TauCeti.FrobeniusModuleCat.ofFrobenius`: the linearized Frobenius module defined by a
   semilinear map with bijective linearization.
-* `TauCeti.FrobeniusModuleCat.forget σ`: the faithful braided monoidal functor to `ModuleCat S`.
-* The symmetric monoidal structure on `TauCeti.FrobeniusModuleCat σ`, lifting that of `ModuleCat S`.
+* {forward}`TauCeti.FrobeniusModuleCat.forget` $`\sigma`: the faithful braided monoidal functor to
+  {name}`ModuleCat` $`S`.
+* The symmetric monoidal structure on {forward}`TauCeti.FrobeniusModuleCat` $`\sigma`, lifting that
+  of {name}`ModuleCat` $`S`.
 
 ## Main results
 
-* `TauCeti.FrobeniusModuleCat.linearization_hom_tmul`: `L (s ⊗ m) = s • F m`.
-* `TauCeti.FrobeniusModuleCat.map_comp_linearization_hom_iff`: a module map intertwines the
+* {forward}`TauCeti.FrobeniusModuleCat.linearization_hom_tmul`: $`L (s \otimes m) = s \cdot F m`.
+* {forward}`TauCeti.FrobeniusModuleCat.map_comp_linearization_hom_iff`: a module map intertwines the
   linearizations exactly when it intertwines the Frobenii.
-* `TauCeti.FrobeniusModuleCat.span_range_frobenius`: the image of the Frobenius spans the module.
-* `TauCeti.FrobeniusModuleCat.induction_on_smul_frobenius`: induction on elements as finite sums
-  of `s • F m`.
-* `TauCeti.FrobeniusModuleCat.frobenius_eq_zero_iff`: the Frobenius vanishes only on the zero
+* {forward}`TauCeti.FrobeniusModuleCat.span_range_frobenius`: the image of the Frobenius spans the
   module.
-* `TauCeti.FrobeniusModuleCat.tensor_frobenius_tmul` and
-  `TauCeti.FrobeniusModuleCat.tensorUnit_frobenius_apply`: the Frobenius of a tensor product is
-  `F ⊗ F`, and that of the unit is `σ`.
+* {forward}`TauCeti.FrobeniusModuleCat.induction_on_smul_frobenius`: induction on elements as finite
+  sums of $`s \cdot F m`.
+* {forward}`TauCeti.FrobeniusModuleCat.frobenius_eq_zero_iff`: the Frobenius vanishes only on the
+  zero module.
+* {forward}`TauCeti.FrobeniusModuleCat.tensor_frobenius_tmul` and
+  {forward}`TauCeti.FrobeniusModuleCat.tensorUnit_frobenius_apply`: the Frobenius of a tensor
+  product is $`F \otimes F`, and that of the unit is $`\sigma`.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Convention 1.5.1.
 -/
 
@@ -75,13 +85,14 @@ namespace TauCeti
 
 variable {S : Type u} [CommRing S] (σ : S →+* S)
 
-/-- A *linearized Frobenius module* over a commutative ring `S` with an endomorphism `σ`: an
-`S`-module together with an `S`-linear isomorphism `S ⊗_{S,σ} M ≅ M` from its extension of
-scalars along `σ`. No inverse of `σ` is required. -/
+/-- A _linearized Frobenius module_ over a commutative ring {lean}`S` with an endomorphism
+{lean}`σ`: an {lean}`S`-module together with an {lean}`S`-linear isomorphism
+$`S \otimes_{S,\sigma} M \cong M` from its extension of scalars along {lean}`σ`. No inverse of
+{lean}`σ` is required. -/
 structure FrobeniusModuleCat where
-  /-- The underlying `S`-module. -/
+  /-- The underlying {lean}`S`-module. -/
   carrier : ModuleCat.{u} S
-  /-- The linearization `S ⊗_{S,σ} M ≅ M`. -/
+  /-- The linearization $`S \otimes_{S,\sigma} M \cong M`. -/
   linearization : (ModuleCat.extendScalars σ).obj carrier ≅ carrier
 
 namespace FrobeniusModuleCat
@@ -89,14 +100,14 @@ namespace FrobeniusModuleCat
 variable {σ}
 
 /-- A linearized Frobenius module, as an algebra over the endofunctor
-`ModuleCat.extendScalars σ`. Morphisms of linearized Frobenius modules are the morphisms of these
-algebras. -/
+{lean}`ModuleCat.extendScalars σ`. Morphisms of linearized Frobenius modules are the morphisms of
+these algebras. -/
 abbrev toAlgebra (M : FrobeniusModuleCat σ) : Endofunctor.Algebra (ModuleCat.extendScalars σ) :=
   ⟨M.carrier, M.linearization.hom⟩
 
-/-- The morphisms of linearized Frobenius modules are the module maps `f` with
-`(1 ⊗ f) ≫ L = L ≫ f`: the full subcategory of the category of algebras over
-`ModuleCat.extendScalars σ` on the algebras with invertible structure map. -/
+/-- The morphisms of linearized Frobenius modules are the module maps $`f` with
+$`(1 \otimes f) \gg L = L \gg f`: the full subcategory of the category of algebras over
+{lean}`ModuleCat.extendScalars σ` on the algebras with invertible structure map. -/
 noncomputable instance : Category (FrobeniusModuleCat σ) :=
   inferInstanceAs (Category (InducedCategory _ (toAlgebra (σ := σ))))
 
@@ -165,8 +176,8 @@ section Frobenius
 
 variable (M : FrobeniusModuleCat σ)
 
-/-- The *Frobenius* of a linearized Frobenius module: the `σ`-semilinear map
-`m ↦ L (1 ⊗ m)`. -/
+/-- The _Frobenius_ of a linearized Frobenius module: the {lean}`σ`-semilinear map
+$`m \mapsto L (1 \otimes m)`. -/
 noncomputable def frobenius : M.carrier →ₛₗ[σ] M.carrier :=
   ModuleCat.extendScalarsHomEquivSemilinearMap σ _ _ M.linearization.hom
 
@@ -180,7 +191,7 @@ theorem linearization_hom_eq :
       (ModuleCat.extendScalarsHomEquivSemilinearMap σ _ _).symm M.frobenius :=
   ((ModuleCat.extendScalarsHomEquivSemilinearMap σ _ _).symm_apply_apply _).symm
 
-/-- The linearization in terms of the Frobenius: `L (s ⊗ m) = s • F m`. -/
+/-- The linearization in terms of the Frobenius: $`L (s \otimes m) = s \cdot F m`. -/
 @[simp]
 theorem linearization_hom_tmul (s : S) (m : M.carrier) :
     M.linearization.hom (s ⊗ₜ m) = s • M.frobenius m := by
@@ -190,7 +201,7 @@ theorem linearization_hom_tmul (s : S) (m : M.carrier) :
   rw [linearization_hom_eq]
   exact ModuleCat.extendScalarsHomEquivSemilinearMap_symm_apply_tmul σ M.frobenius s m
 
-/-- The inverse of the linearization sends `F m` to `1 ⊗ m`. -/
+/-- The inverse of the linearization sends $`F(m)` to $`1 \otimes m`. -/
 @[simp]
 theorem linearization_inv_frobenius (m : M.carrier) :
     M.linearization.inv.hom (M.frobenius m) = (1 : S) ⊗ₜ[S,σ] m := by
@@ -208,9 +219,9 @@ theorem span_range_frobenius : Submodule.span S (Set.range M.frobenius) = ⊤ :=
     ((cancel_epi M.linearization.hom).mp (h.trans Limits.comp_zero.symm))
   rw [← N.ker_mkQ, hq, LinearMap.ker_zero]
 
-/-- **Induction on elements of a linearized Frobenius module.** Every element is a finite sum of
-elements `s • F m`, since the linearization `s ⊗ m ↦ s • F m` is surjective. So a property that
-holds for every `s • F m` and is closed under addition holds everywhere. -/
+/-- *Induction on elements of a linearized Frobenius module.* Every element is a finite sum of
+elements $`s \cdot F m`, since the linearization $`s \otimes m \mapsto s \cdot F m` is surjective.
+So a property that holds for every $`s \cdot F m` and is closed under addition holds everywhere. -/
 @[elab_as_elim]
 theorem induction_on_smul_frobenius {motive : M.carrier → Prop} (m : M.carrier)
     (smul : ∀ (s : S) (m : M.carrier), motive (s • M.frobenius m))
@@ -264,7 +275,7 @@ noncomputable def isoMkOfFrobenius {M N : FrobeniusModuleCat σ} (e : M.carrier 
 @[simp] theorem isoMkOfFrobenius_inv_hom_f {M N : FrobeniusModuleCat σ}
     (e : M.carrier ≅ N.carrier) (h) : (isoMkOfFrobenius e h).inv.hom.f = e.inv := (rfl)
 
-/-- A square of isomorphisms built by `isoMkOfFrobenius` commutes as soon as the square of
+/-- A square of isomorphisms built by {name}`isoMkOfFrobenius` commutes as soon as the square of
 underlying module maps does. -/
 theorem isoMkOfFrobenius_hom_naturality {M M' N N' : FrobeniusModuleCat σ}
     (e : M.carrier ≅ N.carrier) (he) (e' : M'.carrier ≅ N'.carrier) (he') (φ : M ⟶ M')
@@ -279,8 +290,8 @@ section OfFrobenius
 variable (M : ModuleCat.{u} S) (F : M →ₛₗ[σ] M)
   [IsIso ((ModuleCat.extendScalarsHomEquivSemilinearMap σ M M).symm F)]
 
-/-- The linearized Frobenius module defined by a semilinear map `F` whose linearization
-`s ⊗ m ↦ s • F m` is an isomorphism. -/
+/-- The linearized Frobenius module defined by a semilinear map {lean}`F` whose linearization
+$`s \otimes m \mapsto s \cdot F m` is an isomorphism. -/
 @[expose] noncomputable def ofFrobenius : FrobeniusModuleCat σ where
   carrier := M
   linearization := asIso ((ModuleCat.extendScalarsHomEquivSemilinearMap σ M M).symm F)
@@ -318,7 +329,8 @@ section Monoidal
 open Functor.OplaxMonoidal
 
 /-- The tensor product of linearized Frobenius modules, with linearization
-`S ⊗_{S,σ} (M ⊗ N) ≅ (S ⊗_{S,σ} M) ⊗ (S ⊗_{S,σ} N) ≅ M ⊗ N`. -/
+$`S \otimes_{S,\sigma} (M \otimes N) \cong (S \otimes_{S,\sigma} M) \otimes (S \otimes_{S,\sigma} N) \cong M \otimes N`.
+-/
 @[expose] noncomputable def tensorObj (M N : FrobeniusModuleCat σ) : FrobeniusModuleCat σ where
   carrier := M.carrier ⊗ N.carrier
   linearization :=
@@ -326,7 +338,8 @@ open Functor.OplaxMonoidal
       (M.linearization ⊗ᵢ N.linearization)
 
 variable (σ) in
-/-- The unit linearized Frobenius module: `S` with linearization `s ⊗ a ↦ s * σ a`. -/
+/-- The unit linearized Frobenius module: {lean}`S` with linearization
+$`s \otimes a \mapsto s \cdot \sigma(a)`. -/
 @[expose] noncomputable def tensorUnit : FrobeniusModuleCat σ where
   carrier := 𝟙_ _
   linearization := (Functor.Monoidal.εIso (ModuleCat.extendScalars σ)).symm
@@ -400,15 +413,17 @@ noncomputable instance : MonoidalCategoryStruct (FrobeniusModuleCat σ) where
 @[simp] theorem tensorUnit_carrier : (𝟙_ (FrobeniusModuleCat σ)).carrier = 𝟙_ (ModuleCat S) :=
   (rfl)
 
-/-- The linearization of a tensor product: `S ⊗_{S,σ} (M ⊗ N) → (S ⊗_{S,σ} M) ⊗ (S ⊗_{S,σ} N)`
+/-- The linearization of a tensor product:
+$`S \otimes_{S,\sigma} (M \otimes N) \to (S \otimes_{S,\sigma} M) \otimes (S \otimes_{S,\sigma} N)`
 followed by the tensor product of the linearizations. -/
 theorem tensor_linearization_hom (M N : FrobeniusModuleCat σ) :
     (M ⊗ N).linearization.hom =
       δ (ModuleCat.extendScalars σ) M.carrier N.carrier ≫
         (M.linearization.hom ⊗ₘ N.linearization.hom) := (rfl)
 
-/-- The linearization of the unit is the counit `S ⊗_{S,σ} S → S`, `s ⊗ a ↦ s * σ a`, of the
-monoidal functor `ModuleCat.extendScalars σ`. -/
+/-- The linearization of the unit is the counit $`S \otimes_{S,\sigma} S \to S`,
+$`s \otimes a \mapsto s \cdot \sigma(a)`, of the monoidal functor {lean}`ModuleCat.extendScalars σ`.
+-/
 theorem tensorUnit_linearization_hom :
     (𝟙_ (FrobeniusModuleCat σ)).linearization.hom = η (ModuleCat.extendScalars σ) := (rfl)
 
@@ -499,13 +514,14 @@ theorem map_tensor_frobenius {M N P : FrobeniusModuleCat σ}
     TensorProduct.ext' h
   exact LinearMap.congr_fun heq
 
-/-- The Frobenius of a tensor product is the semilinear tensor product `F ⊗ F` of the Frobenii. -/
+/-- The Frobenius of a tensor product is the semilinear tensor product $`F \otimes F` of the
+Frobenii. -/
 theorem tensor_frobenius (M N : FrobeniusModuleCat σ) :
     (M ⊗ N).frobenius = TensorProduct.map M.frobenius N.frobenius :=
   TensorProduct.ext' fun m n ↦
     (tensor_frobenius_tmul M N m n).trans (TensorProduct.map_tmul _ _ _ _).symm
 
-/-- The Frobenius of the unit linearized Frobenius module `S` is `σ`. -/
+/-- The Frobenius of the unit linearized Frobenius module {lean}`S` is {lean}`σ`. -/
 @[simp]
 theorem tensorUnit_frobenius_apply (r : S) :
     (𝟙_ (FrobeniusModuleCat σ)).frobenius r = σ r :=
@@ -516,7 +532,7 @@ theorem tensorUnit_frobenius_apply (r : S) :
   (frobenius_apply (𝟙_ (FrobeniusModuleCat σ)) r).trans (ModuleCat.restrictScalars_η σ r)
 
 /-- Linearized Frobenius modules form a braided monoidal category, with the symmetry
-`m ⊗ n ↦ n ⊗ m` of the underlying modules. -/
+$`m \otimes n \mapsto n \otimes m` of the underlying modules. -/
 noncomputable instance : BraidedCategory (FrobeniusModuleCat σ) :=
   .ofFaithful (forget σ)
     (fun M N ↦ isoMkOfFrobenius (β_ M.carrier N.carrier) fun x ↦ by
@@ -555,10 +571,10 @@ namespace TauCeti.FrobeniusModuleCat
 
 section Carriers
 
-/-! The carrier of a tensor product of difference modules is the tensor product of the carriers
-only after unfolding the monoidal structure. The following lemmas state the tensor operator and
-tensor products of horizontal maps on `M.carrier ⊗[S] N.carrier`, so that later proofs can
-rewrite with ordinary tensor product lemmas. -/
+/-! The carrier of a tensor product of difference modules is the tensor product of the carriers only
+after unfolding the monoidal structure. The following lemmas state the tensor operator and tensor
+products of horizontal maps on the tensor product $`M \otimes_S N` of the carriers, so that later
+proofs can rewrite with ordinary tensor product lemmas. -/
 
 variable {S : Type u} [CommRing S] {ρ : S →+* S}
 

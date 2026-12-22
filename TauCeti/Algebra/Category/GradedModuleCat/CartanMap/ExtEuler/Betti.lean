@@ -7,60 +7,65 @@ module
 
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.PowerSeries
 public import TauCeti.Algebra.Category.GradedModuleCat.LinearResolution.Betti
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Cartan matrix times the Betti Poincaré matrix at `t = -1`
+# The Cartan matrix times the Betti Poincaré matrix at $`t = -1`
 
-Let `A` be a finite-dimensional nonnegatively graded algebra over a field `k`, let `Sᵢ` be an
-exhaustive family of finite-dimensional graded simples concentrated in internal degree zero, and
-let `C(q)` be the graded Cartan matrix, with rows the simple classes `[Sᵢ]` and columns the
-idempotent projective classes `[A eⱼ]`. Choose minimal graded projective resolutions of the `Sⱼ` by
-finitely generated terms, and let `B(q, t)` be their Betti Poincaré matrix, with rows the
-projectives `A eᵢ` and columns the simples `Sⱼ`.
+Let $`A` be a finite-dimensional nonnegatively graded algebra over a field $`k`, let $`S_i` be an
+exhaustive family of finite-dimensional graded simples concentrated in internal degree zero, and let
+$`C(q)` be the graded Cartan matrix, with rows the simple classes $`[S_i]` and columns the
+idempotent projective classes $`[A e_j]`. Choose minimal graded projective resolutions of the $`S_j`
+by finitely generated terms, and let $`B(q, t)` be their Betti Poincaré matrix, with rows the
+projectives $`A e_i` and columns the simples $`S_j`.
 
-Each resolution writes `[Sⱼ]` as the alternating sum of the classes of its terms, which is the
-column `B(q, -1) eⱼ` in projective coordinates; applying the Cartan map gives the alternating
+Each resolution writes $`[S_j]` as the alternating sum of the classes of its terms, which is the
+column $`B(q, -1) e_j` in projective coordinates; applying the Cartan map gives the alternating
 Euler identity
 
-`C(q) · B(q, -1) = I`.
+$`C(q) \cdot B(q, -1) = I`.
 
-The resolutions may be infinite (over the dual numbers they are), so `B(q, -1)` is read
-coefficientwise in `q`: a minimal resolution of a module concentrated in degree zero has its
-`n`th term generated in degrees at least `n`, so the coefficient of `qᵃ` in `B(q, -1)` is the finite
-alternating sum over `n ≤ a`
-(`TauCeti.GradedProjectiveResolution.IsMinimal.hasEulerPowerSeries_bettiPoincarePowerSeries`). This
-is `TauCeti.Bigraded.eulerPowerSeries`, and since `C(q)` is supported in nonnegative degrees, the
-identity holds in `Matrix I I (PowerSeries ℤ)`.
+The resolutions may be infinite (over the dual numbers they are), so $`B(q, -1)` is read
+coefficientwise in $`q`: a minimal resolution of a module concentrated in degree zero has its $`n`th
+term generated in degrees at least $`n`, so the coefficient of $`q^a` in $`B(q, -1)` is the finite
+alternating sum over $`n \le a`
+({name}`TauCeti.GradedProjectiveResolution.IsMinimal.hasEulerPowerSeries_bettiPoincarePowerSeries`).
+This is {name}`TauCeti.Bigraded.eulerPowerSeries`, and since $`C(q)` is supported in nonnegative
+degrees, the identity holds in {forward_lean}`Matrix I I (PowerSeries ℤ)`.
 
-The proof compares with the Ext form of the identity: `dᵢ` times the Betti series at `A eᵢ` is
-the Ext Poincaré series against `Sᵢ`, where `dᵢ = dim_k(eᵢ • Sᵢ)`, so the transpose of the Ext
-Euler matrix is `D · B(q, -1)` with `D` the diagonal matrix of the `dᵢ`, and
-`TauCeti.gradedCartanMatrix_trunc_transpose_mul_eulerPowerSeries_eq_diagonal` gives
-`D · B(q, -1) · C(q) = D`.
+The proof compares with the Ext form of the identity: $`d_i` times the Betti series at $`A e_i` is
+the Ext Poincaré series against $`S_i`, where $`d_i = \dim_k(e_i \cdot S_i)`, so the transpose of
+the Ext Euler matrix is $`D \cdot B(q, -1)` with $`D` the diagonal matrix of the $`d_i`, and
+{name}`TauCeti.gradedCartanMatrix_trunc_transpose_mul_eulerPowerSeries_eq_diagonal` gives
+$`D \cdot B(q, -1) \cdot C(q) = D`.
 
 When the resolutions are linear the Betti series are supported on the diagonal, and the identity
-becomes `C(q) · P(-q) = I` for the one-variable Poincaré matrix `P(q) = B(q, 1)`. It is stated with
-`TauCeti.Bigraded.maslovEulerPowerSeries`, the specialisation `q = 1`, `t ↦ -t` read as a power
-series in the homological degree, which gives `B(1, -q)`; this agrees with `P(-q)` only for linear
-resolutions. Conversely the identity `C(q) · B(1, -q) = I`, stated with the Betti series of minimal
-resolutions, forces those resolutions to be linear.
+becomes $`C(q) \cdot P(-q) = I` for the one-variable Poincaré matrix $`P(q) = B(q, 1)`. It is stated
+with {name}`TauCeti.Bigraded.maslovEulerPowerSeries`, the specialisation $`q = 1`, $`t \mapsto -t`
+read as a power series in the homological degree, which gives $`B(1, -q)`; this agrees with $`P(-q)`
+only for linear resolutions. Conversely the identity $`C(q) \cdot B(1, -q) = I`, stated with the
+Betti series of minimal resolutions, forces those resolutions to be linear.
 
 ## Main results
 
-* `TauCeti.gradedCartanMatrix_trunc_mul_eulerPowerSeries_bettiPoincarePowerSeries_eq_one`: the
-  identity `C(q) · B(q, -1) = I` for minimal resolutions of the simples, possibly infinite.
-* `TauCeti.forall_isLinear_iff_cartan_betti_maslovEulerPowerSeries`: minimal resolutions of the
-  simples are all linear exactly when `C(q) · B(1, -q) = I`, which is `C(q) · P(-q) = I` with
-  `P(q) = B(q, 1)` once the resolutions are linear.
-* `gradedCartanMatrix_trunc_mul_maslovEulerPowerSeries_bettiPoincarePowerSeriesMatrix_eq_one`, in
-  the namespace `TauCeti`: the identity `C(q) · P(-q) = I` for linear resolutions of the simples.
-* `TauCeti.gradedCartanMatrix_trunc_mul_diagonalBettiPoincarePowerSeries_eq_one`: the same
-  identity with `P(-q)` written through the diagonal Betti numbers `∑ₙ (-1)ⁿ βⁿ_{i,n}(Sⱼ) qⁿ`.
+* {forward}`TauCeti.gradedCartanMatrix_trunc_mul_eulerPowerSeries_bettiPoincarePowerSeries_eq_one`:
+  the identity $`C(q) \cdot B(q, -1) = I` for minimal resolutions of the simples, possibly infinite.
+* {forward}`TauCeti.forall_isLinear_iff_cartan_betti_maslovEulerPowerSeries`: minimal resolutions of
+  the simples are all linear exactly when $`C(q) \cdot B(1, -q) = I`, which is
+  $`C(q) \cdot P(-q) = I` with $`P(q) = B(q, 1)` once the resolutions are linear.
+* {forward (full := TauCeti.gradedCartanMatrix_trunc_mul_maslovEulerPowerSeries_bettiPoincarePowerSeriesMatrix_eq_one)}`gradedCartanMatrix_trunc_mul_maslovEulerPowerSeries_bettiPoincarePowerSeriesMatrix_eq_one`,
+  in the namespace TauCeti: the identity $`C(q) \cdot P(-q) = I` for linear resolutions of the
+  simples.
+* {forward}`TauCeti.gradedCartanMatrix_trunc_mul_diagonalBettiPoincarePowerSeries_eq_one`: the same
+  identity with $`P(-q)` written through the diagonal Betti numbers
+  $`\sum_n (-1)^n \beta^n_{i,n}(S_j) q^n`.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
-  *Journal of the AMS* **9** (1996), Sections 1.2 and 2.11.
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
+  _Journal of the AMS_ *9* (1996), Sections 1.2 and 2.11.
 -/
 
 public section
@@ -93,8 +98,9 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
       gradedFiniteProjectiveModules_ofIdeal_span_singleton (he i) (hI i)⟩)
 
 include he he₀ hne hbP in
-/-- The Ext Euler matrix of minimal resolutions of the `Sᵢ` is the transpose of `D · B(q, -1)`,
-where `D` is the diagonal matrix of the `dᵢ = dim_k(eᵢ • Sᵢ)`, for any finiteness witnesses. -/
+/-- The Ext Euler matrix of minimal resolutions of the $`S_i` is the transpose of
+$`D \cdot B(q, -1)`, where $`D` is the diagonal matrix of the $`d_i = \dim_k(e_i \cdot S_i)`, for
+any finiteness witnesses. -/
 private theorem ext_eulerPowerSeries_matrix_eq_transpose_diagonal_mul_betti
     (r : ∀ i, GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 (S i).obj.grading)
     [∀ i n, Module.Finite A ((r i).X n)] (hr : ∀ i, (r i).IsMinimal)
@@ -114,12 +120,12 @@ private theorem ext_eulerPowerSeries_matrix_eq_transpose_diagonal_mul_betti
       (fun _ hlj => hne hlj) (hB j i) (h i j) (hE i j)).symm
 
 include hbP in
-/-- **The alternating Euler identity `C(q) · B(q, -1) = I`.** Over a finite-dimensional
-nonnegatively graded algebra, let `Sᵢ` be an exhaustive degree-zero simple family with chosen
-minimal graded projective resolutions `rᵢ` by finitely generated terms, possibly infinite. Then the
-graded Cartan matrix, truncated into `PowerSeries ℤ`, times the matrix whose `(i, j)` entry is the
-Betti Poincaré series of `rⱼ` at `A eᵢ` evaluated at `t = -1` coefficientwise in `q`, is the
-identity. No cohomological global-dimension bound is assumed. -/
+/-- *The alternating Euler identity $`C(q) \cdot B(q, -1) = I`.* Over a finite-dimensional
+nonnegatively graded algebra, let $`S_i` be an exhaustive degree-zero simple family with chosen
+minimal graded projective resolutions $`r_i` by finitely generated terms, possibly infinite. Then
+the graded Cartan matrix, truncated into {lean}`PowerSeries ℤ`, times the matrix whose $`(i, j)`
+entry is the Betti Poincaré series of $`r_j` at $`A e_i` evaluated at $`t = -1` coefficientwise in
+$`q`, is the identity. No cohomological global-dimension bound is assumed. -/
 theorem gradedCartanMatrix_trunc_mul_eulerPowerSeries_bettiPoincarePowerSeries_eq_one
     (r : ∀ i, GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 (S i).obj.grading)
     [∀ i n, Module.Finite A ((r i).X n)] (hr : ∀ i, (r i).IsMinimal)
@@ -165,14 +171,14 @@ theorem gradedCartanMatrix_trunc_mul_eulerPowerSeries_bettiPoincarePowerSeries_e
   · exact mul_left_cancel₀ hdi (hij.trans (mul_zero _).symm)
 
 include hbP in
-/-- **Linearity is the Cartan–Betti identity `C(q) · B(1, -q) = I`.** Over a finite-dimensional
-nonnegatively graded algebra, let `Sᵢ` be an exhaustive degree-zero simple family with chosen
-minimal graded projective resolutions `rᵢ` by finitely generated terms. The resolutions are all
-linear if and only if the graded Cartan matrix, truncated into `PowerSeries ℤ`, times the Betti
-Poincaré matrix with `q = 1` and `t` replaced by `-t` (`TauCeti.Bigraded.maslovEulerPowerSeries`),
-read as a power series in the homological degree, is the identity. That matrix is `P(-q)` for
-`P(q) = B(q, 1)` only when the resolutions are linear. No cohomological global-dimension bound is
-assumed. -/
+/-- *Linearity is the Cartan–Betti identity $`C(q) \cdot B(1, -q) = I`.* Over a finite-dimensional
+nonnegatively graded algebra, let $`S_i` be an exhaustive degree-zero simple family with chosen
+minimal graded projective resolutions $`r_i` by finitely generated terms. The resolutions are all
+linear if and only if the graded Cartan matrix, truncated into {lean}`PowerSeries ℤ`, times the
+Betti Poincaré matrix with $`q = 1` and $`t` replaced by $`-t`
+({name}`TauCeti.Bigraded.maslovEulerPowerSeries`), read as a power series in the homological degree,
+is the identity. That matrix is $`P(-q)` for $`P(q) = B(q, 1)` only when the resolutions are linear.
+No cohomological global-dimension bound is assumed. -/
 theorem forall_isLinear_iff_cartan_betti_maslovEulerPowerSeries
     (r : ∀ i, GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 (S i).obj.grading)
     [∀ i n, Module.Finite A ((r i).X n)] (hr : ∀ i, (r i).IsMinimal)
@@ -217,12 +223,13 @@ theorem forall_isLinear_iff_cartan_betti_maslovEulerPowerSeries
     exact (hiff i j _).1 hij
 
 include hbP in
-/-- **The one-variable Cartan–Poincaré identity for linear resolutions.** Over a finite-dimensional
-nonnegatively graded algebra, if every member of an exhaustive degree-zero simple family `Sᵢ` has a
-chosen linear graded projective resolution `rᵢ` by finitely generated terms, possibly infinite,
-then `C(q) · P(-q) = I`, where `P(q) = B(q, 1)` is the Betti Poincaré matrix at `t = 1`, its
-entries read as power series in `q`. For linear resolutions this is the specialisation `q = 1`,
-`t ↦ -t` (`TauCeti.Bigraded.maslovEulerPowerSeries`), read in the homological degree. -/
+/-- *The one-variable Cartan–Poincaré identity for linear resolutions.* Over a finite-dimensional
+nonnegatively graded algebra, if every member of an exhaustive degree-zero simple family $`S_i` has
+a chosen linear graded projective resolution $`r_i` by finitely generated terms, possibly infinite,
+then $`C(q) \cdot P(-q) = I`, where $`P(q) = B(q, 1)` is the Betti Poincaré matrix at $`t = 1`, its
+entries read as power series in $`q`. For linear resolutions this is the specialisation $`q = 1`,
+$`t \mapsto -t` ({name}`TauCeti.Bigraded.maslovEulerPowerSeries`), read in the homological degree.
+-/
 theorem gradedCartanMatrix_trunc_mul_maslovEulerPowerSeries_bettiPoincarePowerSeriesMatrix_eq_one
     (r : ∀ i, GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 (S i).obj.grading)
     [∀ i n, Module.Finite A ((r i).X n)] (hr : ∀ i, (r i).IsLinear)
@@ -235,12 +242,13 @@ theorem gradedCartanMatrix_trunc_mul_maslovEulerPowerSeries_bettiPoincarePowerSe
     (fun i ↦ (hr i).isMinimal hneg) hneg hconc).mp hr
 
 include hbP in
-/-- **The Cartan–Poincaré identity `C(q) · P(-q) = I` via diagonal Betti numbers.** Over a
-finite-dimensional nonnegatively graded algebra, let `Sᵢ` be an exhaustive degree-zero simple
-family with chosen linear resolutions `rⱼ` by finitely generated terms. Their Betti Poincaré
+/-- *The Cartan–Poincaré identity $`C(q) \cdot P(-q) = I` via diagonal Betti numbers.* Over a
+finite-dimensional nonnegatively graded algebra, let $`S_i` be an exhaustive degree-zero simple
+family with chosen linear resolutions $`r_j` by finitely generated terms. Their Betti Poincaré
 series are supported on the diagonal, so they are recorded by the one-variable Poincaré matrix
-`P(q) = B(q, 1)`, whose `(i, j)` entry is `∑ₙ βⁿ_{i,n}(Sⱼ) qⁿ`. With `C_ps` the graded Cartan
-matrix truncated into `PowerSeries ℤ`, `C_ps · P(-q) = I`. The resolutions may be infinite. -/
+$`P(q) = B(q, 1)`, whose $`(i, j)` entry is $`\sum_n \beta^n_{i,n}(S_j) q^n`. With $`C_{ps}` the
+graded Cartan matrix truncated into {lean}`PowerSeries ℤ`, $`C_{ps} \cdot P(-q) = I`. The
+resolutions may be infinite. -/
 theorem gradedCartanMatrix_trunc_mul_diagonalBettiPoincarePowerSeries_eq_one
     (r : ∀ j, GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 (S j).obj.grading)
     [∀ j n, Module.Finite A ((r j).X n)] (hr : ∀ j, (r j).IsLinear)

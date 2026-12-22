@@ -8,29 +8,33 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.Free
 public import TauCeti.Algebra.Homology.EulerCharacteristic.GradedDimension
 public import TauCeti.Algebra.Module.GradedModule.HomogeneousPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Laurent support of graded Hom spaces
 
-Let `P` be a finitely generated graded module and `M` a finite-dimensional graded module over a
-graded algebra over a field. Only finitely many shifts `M{j}` receive a nonzero graded map from
-`P`, and each Hom space is finite-dimensional, so the Hom spaces `Hom(P, M{j})` have finite
-Laurent support. A surjection from a finite graded free module `⨁ᵢ A{dᵢ}` embeds
-`Hom(P, M{j})` into `∏ᵢ M_{dᵢ-j}`. No projectivity of `P` and no finite-dimensionality of the
-algebra are needed.
+Let $`P` be a finitely generated graded module and $`M` a finite-dimensional graded module over a
+graded algebra over a field. Only finitely many shifts $`M\{j\}` receive a nonzero graded map from
+$`P`, and each Hom space is finite-dimensional, so the Hom spaces $`\operatorname{Hom}(P, M\{j\})`
+have finite Laurent support. A surjection from a finite graded free module $`\bigoplus_i A\{d_i\}`
+embeds $`\operatorname{Hom}(P, M\{j\})` into $`\prod_i M_{d_i - j}`. No projectivity of $`P` and no
+finite-dimensionality of the algebra are needed.
 
 ## Main results
 
-* The instance `Module.Finite k (M ⟶ N)`: graded maps between finite-dimensional graded modules
-  form a finite-dimensional space.
-* `TauCeti.GradedModuleCat.hasFiniteLaurentSupport_hom_shiftObj`: graded maps from a finitely
-  generated graded module into the shifts of a finite-dimensional one have finite Laurent support.
-* `TauCeti.GradedModuleCat.homShiftDirectSumEquiv`: for a finitely generated graded source, the
-  direct sum of the graded maps into all shifts is the space of ungraded module maps.
+* The instance {name}`Module.Finite` over $`k` for $`M \longrightarrow N`: graded maps between
+  finite-dimensional graded modules form a finite-dimensional space.
+* {forward}`TauCeti.GradedModuleCat.hasFiniteLaurentSupport_hom_shiftObj`: graded maps from a
+  finitely generated graded module into the shifts of a finite-dimensional one have finite Laurent
+  support.
+* {forward}`TauCeti.GradedModuleCat.homShiftDirectSumEquiv`: for a finitely generated graded source,
+  the direct sum of the graded maps into all shifts is the space of ungraded module maps.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded free
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded free
   modules and degree shifts.
 -/
 
@@ -45,8 +49,8 @@ universe v uk uA
 variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A}
 
-/-- **Graded maps between finite-dimensional graded modules form a finite-dimensional space**:
-forgetting the grading and the `A`-linearity embeds them in the `k`-linear maps. -/
+/-- *Graded maps between finite-dimensional graded modules form a finite-dimensional space*:
+forgetting the grading and the {lean}`A`-linearity embeds them in the {lean}`k`-linear maps. -/
 instance (M N : GradedModuleCat.{v} 𝒜) [Module.Finite k M] [Module.Finite k N] :
     Module.Finite k (M ⟶ N) :=
   Module.Finite.of_injective
@@ -61,7 +65,8 @@ variable [GradedAlgebra 𝒜]
 
 variable (M N : GradedModuleCat.{uA} 𝒜)
 
-/-- Sum the underlying maps of a finitely supported family of graded maps `M ⟶ N{j}`. -/
+/-- Sum the underlying maps of a finitely supported family of graded maps
+$`M \longrightarrow N\{j\}`. -/
 private def homShiftDirectSumMap :
     DirectSum ℤ (fun j ↦ (M ⟶ N.shiftObj j)) →ₗ[k] (M →ₗ[A] N) :=
   DirectSum.toModule k ℤ _ fun _ ↦
@@ -77,7 +82,9 @@ private theorem homShiftDirectSumMap_of (j : ℤ) (f : M ⟶ N.shiftObj j) :
   rw [← DirectSum.lof_eq_of k, homShiftDirectSumMap, DirectSum.toModule_lof]
   rfl
 
-/-- The degree-`r` homogeneous part of an ungraded map, regarded as a graded map to `N{-r}`. -/
+/-- The degree-{lean}`r` homogeneous part of an ungraded map, regarded as a graded map to
+$`N\{-r\}`.
+-/
 private noncomputable def homogeneousPartToShift (f : M →ₗ[A] N) (r : ℤ) :
     M ⟶ N.shiftObj (-r) :=
   ofHom (M.grading.homogeneousPartOfGradedSMul N.grading 𝒜 f r) <|
@@ -98,7 +105,7 @@ private theorem isHomogeneous_hom_to_shift {j : ℤ} (f : M ⟶ N.shiftObj j) :
     (_root_.LinearMap.isHomogeneous_shiftObj_iff (M := M) (N := N) f.hom j 0).1
       f.isHomogeneous
 
-/-- The degree-`-j` homogeneous part of a sum of graded maps recovers its `j`-th summand. -/
+/-- The degree-$`-j` homogeneous part of a sum of graded maps recovers its {lean}`j`-th summand. -/
 private theorem homogeneousPartOfGradedSMul_homShiftDirectSumMap
     (y : DirectSum ℤ (fun j ↦ (M ⟶ N.shiftObj j))) (j : ℤ) :
     M.grading.homogeneousPartOfGradedSMul N.grading 𝒜 (homShiftDirectSumMap M N y) (-j) =
@@ -157,26 +164,26 @@ private theorem homShiftDirectSumMap_surjective [Module.Finite A M] :
       (Finset.sum_subset hsub fun q _ hq ↦ by simp [DFinsupp.notMem_support_iff.1 hq]).symm
     _ = f x := DirectSum.sum_support_decompose N.grading.piece (f x)
 
-/-- **An ungraded map out of a finitely generated graded module is the finite sum of its
-homogeneous parts.** Equivalently, the direct sum of the graded morphism spaces `M ⟶ N{j}` over
-all internal shifts is linearly equivalent to the space of underlying module maps `M →ₗ[A] N`.
+/-- *An ungraded map out of a finitely generated graded module is the finite sum of its homogeneous
+parts.* Equivalently, the direct sum of the graded morphism spaces $`M \longrightarrow N\{j\}` over
+all internal shifts is linearly equivalent to the space of underlying module maps {lean}`M →ₗ[A] N`.
 No finiteness is needed on the target.
 
-The shift convention means that a morphism to `N{j}` has underlying homogeneous degree `-j`. -/
+The shift convention means that a morphism to $`N\{j\}` has underlying homogeneous degree $`-j`. -/
 noncomputable def homShiftDirectSumEquiv [Module.Finite A M] :
     DirectSum ℤ (fun j ↦ (M ⟶ N.shiftObj j)) ≃ₗ[k] (M →ₗ[A] N) :=
   LinearEquiv.ofBijective (homShiftDirectSumMap M N)
     ⟨homShiftDirectSumMap_injective M N, homShiftDirectSumMap_surjective M N⟩
 
-/-- On a single homogeneous summand, `homShiftDirectSumEquiv` forgets the grading. -/
+/-- On a single homogeneous summand, {name}`homShiftDirectSumEquiv` forgets the grading. -/
 @[simp]
 theorem homShiftDirectSumEquiv_of [Module.Finite A M] (j : ℤ) (f : M ⟶ N.shiftObj j) :
     homShiftDirectSumEquiv M N
         (DirectSum.of (fun j : ℤ ↦ M ⟶ N.shiftObj j) j f) = f.hom :=
   homShiftDirectSumMap_of M N j f
 
-/-- The `j`-th summand of `homShiftDirectSumEquiv.symm f` is the degree-`-j` homogeneous part of
-the ungraded map `f`. -/
+/-- The {lean}`j`-th summand of {lean}`(homShiftDirectSumEquiv M N).symm f` is the degree-$`-j`
+homogeneous part of the ungraded map {lean}`f`. -/
 @[simp]
 theorem homShiftDirectSumEquiv_symm_apply_hom [Module.Finite A M] (f : M →ₗ[A] N) (j : ℤ) :
     ((homShiftDirectSumEquiv M N).symm f j).hom =
@@ -186,10 +193,10 @@ theorem homShiftDirectSumEquiv_symm_apply_hom [Module.Finite A M] (f : M →ₗ[
 
 /-! ### Finite Laurent support -/
 
-/-- **Graded maps into the shifts of a finite-dimensional graded module have finite Laurent
-support** when the source is finitely generated. A surjection from a finite graded free module
-`⨁ᵢ A{dᵢ}` embeds `Hom(P, M{j})` into `∏ᵢ M_{dᵢ-j}`, and `M` has only finitely many nonzero
-pieces. -/
+/-- *Graded maps into the shifts of a finite-dimensional graded module have finite Laurent support*
+when the source is finitely generated. A surjection from a finite graded free module
+$`\bigoplus_i A\{d_i\}` embeds $`\operatorname{Hom}(P, M\{j\})` into $`\prod_i M_{d_i - j}`, and
+{lean}`M` has only finitely many nonzero pieces. -/
 theorem hasFiniteLaurentSupport_hom_shiftObj (P M : GradedModuleCat.{max uA v} 𝒜)
     [Module.Finite A P] [Module.Finite k M] :
     HasFiniteLaurentSupport k fun j : ℤ ↦ P ⟶ M.shiftObj j := by

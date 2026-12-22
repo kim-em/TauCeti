@@ -11,20 +11,22 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.Basis
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Matrix presentations of linearized Frobenius modules
 
-For a finite free module with linearization `L : σ*M ≅ M`, use a basis of `M` and its
-scalar extension as a basis of `σ*M`. The system matrix `A` represents `L⁻¹`, so that
-the Frobenius acts on column vectors by `v ↦ A⁻¹ σ(v)`. A rectangular matrix `H`
-represents a horizontal map to a system `A′` precisely when `σ(H) A = A′ H`.
-The system matrix is determined by the Frobenius of the basis vectors, and changing the basis by
-the change-of-basis matrix `G` replaces `A` by `σ(G) A G⁻¹`, with the determinant rule
-`det A′ * det G = σ (det G) * det A`.
+For a finite free module with linearization $`L : \sigma\cdot M \cong M`, use a basis of $`M` and
+its scalar extension as a basis of $`\sigma\cdot M`. The system matrix $`A` represents $`L^{-1}`, so
+that the Frobenius acts on column vectors by $`v \mapsto A^{-1} \sigma(v)`. A rectangular matrix
+$`H` represents a horizontal map to a system $`A'` precisely when $`\sigma(H) A = A' H`. The system
+matrix is determined by the Frobenius of the basis vectors, and changing the basis by the
+change-of-basis matrix $`G` replaces $`A` by $`\sigma(G) A G^{-1}`, with the determinant rule
+$`\det A' \cdot \det G = \sigma(\det G) \cdot \det A`.
 
 We follow the matrix convention of J. Sauloy, *Galois theory of fuchsian q-difference
-equations*, §1.1.2. The coordinate computations use `Module.Basis.baseChange` and
-`LinearMap.toMatrix`.
+equations*, §1.1.2. The coordinate computations use {name}`Module.Basis.baseChange` and
+{name}`LinearMap.toMatrix`.
 -/
 
 public section
@@ -97,7 +99,8 @@ theorem frobenius_basis (i : ι) :
   rw [← b.equivFun_symm_apply, ← hcoord, ← b.equivFun_apply, LinearEquiv.symm_apply_apply]
 
 /-- The system matrix in a basis is characterized by the Frobenius of the basis vectors: it is
-`A` exactly when the Frobenius of each basis vector is the corresponding column of `A⁻¹`. -/
+{lean}`A` exactly when the Frobenius of each basis vector is the corresponding column of $`A^{-1}`.
+-/
 theorem systemMatrix_eq_iff (A : GL ι R) :
     M.systemMatrix b = A ↔ ∀ i, M.frobenius (b i) = ∑ j, (A⁻¹).val j i • b j := by
   refine ⟨fun h ↦ h ▸ M.frobenius_basis b, fun h ↦ ?_⟩
@@ -189,8 +192,8 @@ theorem map_comp_linearization_hom_iff_toMatrix (f : M.carrier ⟶ N.carrier) :
       simp only [ModuleCat.hom_comp, LinearMap.toMatrix_comp b bσ cσ,
         LinearMap.toMatrix_comp b c cσ, hmap, coe_systemMatrix, bσ, cσ]
 
-/-- Changing the basis from `b` to `b'` gauges the system matrix by the change-of-basis matrix
-`G = b'.toMatrix b`: the new system matrix is `σ(G) A G⁻¹`. -/
+/-- Changing the basis from {lean}`b` to {lean}`b'` gauges the system matrix by the change-of-basis
+matrix $`G` = {lean}`b'.toMatrix b`: the new system matrix is $`\sigma(G) A G^{-1}`. -/
 theorem basis_toMatrix_map_mul_systemMatrix_mul_basis_toMatrix {ι' : Type*} [Fintype ι']
     [DecidableEq ι'] (b' : Basis ι' R M.carrier) :
     (b'.toMatrix b).map σ * (M.systemMatrix b : Matrix ι ι R) * b.toMatrix b' =
@@ -199,8 +202,8 @@ theorem basis_toMatrix_map_mul_systemMatrix_mul_basis_toMatrix {ι' : Type*} [Fi
   rw [ModuleCat.hom_id, LinearMap.toMatrix_id_eq_basis_toMatrix] at h
   rw [h, Matrix.mul_assoc, b'.toMatrix_mul_toMatrix_flip b, Matrix.mul_one]
 
-/-- The determinant rule for a change of basis `G = b'.toMatrix b` over the same index type:
-`det A' * det G = σ (det G) * det A`. -/
+/-- The determinant rule for a change of basis $`G` = {lean}`b'.toMatrix b` over the same index
+type: $`\det A' \cdot \det G = \sigma(\det G) \cdot \det A`. -/
 theorem det_systemMatrix_mul_det_basis_toMatrix (b' : Basis ι R M.carrier) :
     (M.systemMatrix b' : Matrix ι ι R).det * (b'.toMatrix b).det =
       σ (b'.toMatrix b).det * (M.systemMatrix b : Matrix ι ι R).det := by

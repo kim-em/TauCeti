@@ -10,6 +10,9 @@ public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic
 public import TauCeti.Algebra.CentralSimple.Bimodule
 public import Mathlib.Algebra.Homology.Single
 public import Mathlib.Algebra.Module.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded units for bimodule tensor composition
@@ -18,16 +21,20 @@ The regular bimodule of a graded algebra is the unit for balanced tensor composi
 Its carrier is lifted so that it lies in the same universe as the modules being tensored.
 The grading is transported from the algebra; no internal shift is introduced.
 
-The construction uses `Bimodule.of`, `InternalGrading.map`, and the balanced homogeneous
+The construction uses {name (full := TauCeti.Bimodule.of)}`Bimodule.of`,
+{name (full := TauCeti.InternalGrading.map)}`InternalGrading.map`, and the balanced homogeneous
 lift. The unit identities are the graded enveloping-module versions of
-`BalancedTensorProduct.lid` and `BalancedTensorProduct.rid`.
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit")}`TauCeti.BalancedTensorProduct.lid`
+and
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit")}`TauCeti.BalancedTensorProduct.rid`.
 
 Both unit isomorphisms have public evaluation and insertion formulas. Their evaluation
 maps are natural in graded bimodule maps; on the tensor of two regular bimodules, left
 and right evaluation agree.
 
-The unit complex of the graded bimodule setting of `Ξ`, the regular graded bimodule in
-cohomological degree zero, is `gradedBimoduleUnitComplex`.
+The unit complex of the graded bimodule setting of $`\Xi`, the regular graded bimodule in
+cohomological degree zero, is
+{forward (full := TauCeti.gradedBimoduleUnitComplex)}`gradedBimoduleUnitComplex`.
 -/
 
 public section
@@ -53,7 +60,7 @@ private theorem unitEquiv_symm_smul (a : A) (b : Aᵐᵒᵖ)
 
 variable (Γ : InternalGrading k A ℤ) [GradedAlgebra Γ.piece]
 
-/-- The universe-lifted regular graded bimodule of `A`. -/
+/-- The universe-lifted regular graded bimodule of {lean}`A`. -/
 -- The concrete carrier and transported grading are used by the unit computation API.
 @[expose]
 def bimoduleUnit : GradedModuleCat.{max v uA} (Γ.tensorProduct Γ.opposite).piece where
@@ -202,7 +209,7 @@ private abbrev leftUnitInsertLinear :
         (bimoduleUnitEquiv.{v} Γ 1) m
       simpa only [← Algebra.TensorProduct.one_def, one_smul] using h.symm)
 
-/-- Insert `1` in the regular left tensor factor, as a degree-zero bimodule map. -/
+/-- Insert $`1` in the regular left tensor factor, as a degree-zero bimodule map. -/
 def bimoduleTensorLeftUnitorInv : M ⟶ bimoduleTensorObj Γ Γ Δ (bimoduleUnit.{v} Γ) M :=
   ofHom (leftUnitInsertLinear.{v} Γ Δ M) (LinearMap.isHomogeneous_def.2 fun p m hm ↦ by
     rw [TauCeti.Algebra.TensorProduct.linearMapOfFactors_apply, leftUnitInsertBase_apply]
@@ -367,7 +374,7 @@ private abbrev rightUnitInsertLinear :
         ← Algebra.TensorProduct.one_def, one_smul] at hb ho
       exact hb.trans ho.symm)
 
-/-- Insert `1` in the regular right tensor factor, as a degree-zero bimodule map. -/
+/-- Insert $`1` in the regular right tensor factor, as a degree-zero bimodule map. -/
 def bimoduleTensorRightUnitorInv : M ⟶ bimoduleTensorObj Γ Δ Δ M (bimoduleUnit.{v} Δ) :=
   ofHom (rightUnitInsertLinear.{v} Γ Δ M) (LinearMap.isHomogeneous_def.2 fun p m hm ↦ by
     rw [TauCeti.Algebra.TensorProduct.linearMapOfFactors_apply, rightUnitInsertBase_apply]
@@ -447,8 +454,8 @@ variable (k : Type w) [CommRing k]
 
 local notation "c" => ComplexShape.up ℤ
 
-/-- The unit complex of the graded bimodule setting of `Ξ`: the regular graded bimodule
-`GradedModuleCat.bimoduleUnit Ξ` placed in cohomological degree zero. -/
+/-- The unit complex of the graded bimodule setting of {lean}`Ξ`: the regular graded bimodule
+{lean}`GradedModuleCat.bimoduleUnit Ξ` placed in cohomological degree zero. -/
 noncomputable abbrev gradedBimoduleUnitComplex {A : Type uA} [Ring A] [Algebra k A]
     (Ξ : InternalGrading k A ℤ) [GradedAlgebra Ξ.piece] :
     HomologicalComplex (GradedBimoduleCat k Ξ) c :=

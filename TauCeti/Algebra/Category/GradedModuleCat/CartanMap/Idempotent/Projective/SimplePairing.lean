@@ -8,61 +8,67 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.ForgetGrading
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded projective/simple multiplicity pairing
 
-Let `A` be a finite-dimensional nonnegatively graded algebra over a field `k` whose degree-zero
-part is a semisimple ring, and let `eᵢ` be a complete family of orthogonal primitive idempotents
-of degree zero whose left ideals `A eᵢ` are pairwise nonisomorphic. The graded projectives `A eᵢ`
-form a `ℤ[q,q⁻¹]`-basis of `K₀^gr(proj A)` and their graded heads `Sᵢ = A eᵢ / A₊eᵢ` form a
-`ℤ[q,q⁻¹]`-basis of `G₀^gr(mod A)`. The `i`th coordinate of the class of a finite graded module
-`M` in the head basis is its graded multiplicity `[M : Sᵢ]_q = ∑_d [M : Sᵢ{d}] q^d`.
+Let $`A` be a finite-dimensional nonnegatively graded algebra over a field $`k` whose degree-zero
+part is a semisimple ring, and let $`e_i` be a complete family of orthogonal primitive idempotents
+of degree zero whose left ideals $`A e_i` are pairwise nonisomorphic. The graded projectives
+$`A e_i` form a $`\mathbb{Z}[q,q^{-1}]`-basis of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` and
+their graded heads $`S_i = A e_i / A_+e_i` form a $`\mathbb{Z}[q,q^{-1}]`-basis of
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)`. The $`i`th coordinate of the class of a finite graded
+module $`M` in the head basis is its graded multiplicity $`[M : S_i]_q = \sum_d [M : S_i\{d\}] q^d`.
 
 This file defines the graded multiplicity pairing
 
-```text
+```
 ⟨-, -⟩ : K₀^gr(proj A) × G₀^gr(mod A) ⟶ ℤ[q,q⁻¹],   ⟨[A eᵢ], [M]⟩ = [M : Sᵢ]_q,
 ```
 
 q-antilinear in the projective variable and q-linear in the module variable, with the same
-convention as the q-Euler form `TauCeti.gradedProjectiveExtEuler`. It is the graded counterpart
-of the integral pairing `TauCeti.projectiveSimplePairing`. It is perfect on both sides, it reads
-the graded Cartan matrix, and evaluating it at `q = 1` gives the ungraded pairing of the
-underlying classes.
+convention as the q-Euler form {name}`TauCeti.gradedProjectiveExtEuler`. It is the graded
+counterpart of the integral pairing {name}`TauCeti.projectiveSimplePairing`. It is perfect on both
+sides, it reads the graded Cartan matrix, and evaluating it at $`q = 1` gives the ungraded pairing
+of the underlying classes.
 
 The pairing differs from the q-Euler form when the field does not split the simples: pairing
-`[A eᵢ]` with `[M]` under the q-Euler form gives the graded dimension of `eᵢ • M`, which is
-`dim_k End_A(Sᵢ)` times the graded multiplicity. The two pairings agree exactly when every
-`End_A(Sᵢ)` is one-dimensional.
+$`[A e_i]` with $`[M]` under the q-Euler form gives the graded dimension of $`e_i \cdot M`, which is
+$`\dim_k \operatorname{End}_A(S_i)` times the graded multiplicity. The two pairings agree exactly
+when every $`\operatorname{End}_A(S_i)` is one-dimensional.
 
 ## Main definitions
 
-* `TauCeti.gradedProjectiveSimplePairing`: the graded multiplicity pairing.
+* {forward}`TauCeti.gradedProjectiveSimplePairing`: the graded multiplicity pairing.
 
 ## Main results
 
-* `TauCeti.gradedProjectiveSimplePairing_of_left`: pairing with `[A eᵢ]` is the `i`th
+* {forward}`TauCeti.gradedProjectiveSimplePairing_of_left`: pairing with $`[A e_i]` is the $`i`th
   coordinate in the head basis.
-* `TauCeti.gradedProjectiveSimplePairing_of_right`: pairing with `[Sᵢ]` conjugates the `i`th
-  coordinate in the projective basis.
-* `TauCeti.gradedProjectiveSimplePairing_basis_shiftObj`: `⟨[A eᵢ], [Sⱼ{d}]⟩ = δᵢⱼ qᵈ`.
-* `TauCeti.gradedProjectiveSimplePairing_bijective`,
-  `TauCeti.gradedProjectiveSimplePairing_flip_bijective`: the pairing identifies each
+* {forward}`TauCeti.gradedProjectiveSimplePairing_of_right`: pairing with $`[S_i]` conjugates the
+  $`i`th coordinate in the projective basis.
+* {forward}`TauCeti.gradedProjectiveSimplePairing_basis_shiftObj`:
+  $`\langle[A e_i], [S_j\{d\}]\rangle = \delta_{ij} q^d`.
+* {forward}`TauCeti.gradedProjectiveSimplePairing_bijective`,
+  {forward}`TauCeti.gradedProjectiveSimplePairing_flip_bijective`: the pairing identifies each
   Grothendieck group with the linear or semilinear dual of the other.
-* `TauCeti.gradedCartanMatrix_apply_eq_gradedProjectiveSimplePairing`: graded Cartan-matrix
+* {forward}`TauCeti.gradedCartanMatrix_apply_eq_gradedProjectiveSimplePairing`: graded Cartan-matrix
   entries are graded multiplicities of projectives.
-* `TauCeti.gradedProjectiveExtEuler_of_left_eq_mul_gradedProjectiveSimplePairing`:
-  `χ_q([A eᵢ], y) = dim_k End_A(Sᵢ) · ⟨[A eᵢ], y⟩`.
-* `TauCeti.gradedProjectiveExtEuler_eq_gradedProjectiveSimplePairing_iff`: the q-Euler form is the
-  multiplicity pairing exactly when every `End_A(Sᵢ)` is one-dimensional.
-* `TauCeti.laurentEval_one_gradedProjectiveSimplePairing`: at `q = 1` the pairing is the ungraded
-  pairing of the underlying classes.
+* {forward}`TauCeti.gradedProjectiveExtEuler_of_left_eq_mul_gradedProjectiveSimplePairing`:
+  $`\chi_q([A e_i], y) = \dim_k \operatorname{End}_A(S_i) \cdot \langle[A e_i], y\rangle`.
+* {forward}`TauCeti.gradedProjectiveExtEuler_eq_gradedProjectiveSimplePairing_iff`: the q-Euler form
+  is the multiplicity pairing exactly when every $`\operatorname{End}_A(S_i)` is one-dimensional.
+* {forward}`TauCeti.laurentEval_one_gradedProjectiveSimplePairing`: at $`q = 1` the pairing is the
+  ungraded pairing of the underlying classes.
 
 ## References
 
-* Peter Webb, *A Course in Finite Group Representation Theory*, Section 7.4, Proposition 7.4.1,
-  for the factor `dim_k End_A(S)` relating Hom dimensions and composition multiplicities.
+* Peter Webb, _A Course in Finite Group Representation Theory_, Section 7.4, Proposition 7.4.1, for
+  the factor $`\dim_k \operatorname{End}_A(S)` relating Hom dimensions and composition
+  multiplicities.
 * Z. Dancso and A. Licata, "Koszul algebras and flow lattices", Sections 2.2 and 3.1, for the
   graded Grothendieck groups and the q-antilinear/q-linear convention.
 -/
@@ -111,18 +117,19 @@ local notation "S" => (fun i : I ↦
       ObjectProperty.FullSubcategory (gradedFiniteModules 𝒜)))
 
 omit [IsSemisimpleRing (𝒜 0)] in
-/-- The class `[A eᵢ]` is the `i`th vector of the basis `bP`, with its homogeneity proof fixed so
-that it can be rewritten backwards. -/
+/-- The class $`[A e_i]` is the {lean}`i`th vector of the basis $`bP`, with its homogeneity proof
+fixed so that it can be rewritten backwards. -/
 private theorem projective_eq_basis (i : I) :
     LaurentK0.of.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜) (P i) = (bP) i :=
   (gradedIdempotentProjectiveBasisOfPrimitive_apply _ _ _ _ i).symm
 
-/-- **The graded projective/simple multiplicity pairing**
-`K₀^gr(proj A) × G₀^gr(mod A) → ℤ[q,q⁻¹]`. Pairing the class of `A eᵢ` with the class of a finite
-graded module `M` gives the graded multiplicity `[M : Sᵢ]_q = ∑_d [M : Sᵢ{d}] q^d` of the graded
-head `Sᵢ = A eᵢ / A₊eᵢ`. It is q-antilinear in the projective variable and q-linear in the module
-variable, as the q-Euler form `TauCeti.gradedProjectiveExtEuler` is. This is the graded
-counterpart of `TauCeti.projectiveSimplePairing`. -/
+/-- *The graded projective/simple multiplicity pairing*
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A) \times G_0^{\mathrm{gr}}(\operatorname{mod} A) \to \mathbb{Z}[q,q^{-1}]`.
+Pairing the class of $`A e_i` with the class of a finite graded module $`M` gives the graded
+multiplicity $`[M : S_i]_q = \sum_d [M : S_i\{d\}] q^d` of the graded head $`S_i = A e_i / A_+e_i`.
+It is q-antilinear in the projective variable and q-linear in the module variable, as the q-Euler
+form {name}`TauCeti.gradedProjectiveExtEuler` is. This is the graded counterpart of
+{name}`TauCeti.projectiveSimplePairing`. -/
 def gradedProjectiveSimplePairing :
     LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)
       →ₛₗ[(LaurentPolynomial.invert (R := ℤ)).toRingEquiv.toRingHom]
@@ -142,8 +149,8 @@ theorem gradedProjectiveSimplePairing_apply
   rw [gradedProjectiveSimplePairing, Matrix.toLinearMapₛₗ₂_apply]
   simp [Matrix.one_apply]
 
-/-- **Pairing with `[A eᵢ]` reads the graded multiplicity of `Sᵢ`**: it is the `i`th coordinate
-in the basis of graded heads. -/
+/-- *Pairing with $`[A e_i]` reads the graded multiplicity of $`S_i`*: it is the {lean}`i`th
+coordinate in the basis of graded heads. -/
 @[simp]
 theorem gradedProjectiveSimplePairing_of_left (i : I)
     (y : LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜)) :
@@ -154,8 +161,8 @@ theorem gradedProjectiveSimplePairing_of_left (i : I)
     Module.Basis.repr_self]
   simp [Finsupp.single_apply]
 
-/-- Pairing a projective class with `[Sᵢ]` conjugates its `i`th coordinate in the basis
-`[A eᵢ]`. -/
+/-- Pairing a projective class with $`[S_i]` conjugates its {lean}`i`th coordinate in the basis
+$`[A e_i]`. -/
 @[simp]
 theorem gradedProjectiveSimplePairing_of_right
     (x : LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) (i : I) :
@@ -166,8 +173,9 @@ theorem gradedProjectiveSimplePairing_of_right
     ← gradedIdempotentHeadBasisOfPrimitive_apply hneg he he₀ hprim hnoniso, Module.Basis.repr_self]
   simp [Finsupp.single_apply]
 
-/-- **The graded multiplicity convention**: `⟨[A eᵢ], [Sⱼ{d}]⟩ = δᵢⱼ qᵈ`. Thus the `qᵈ`
-coefficient of `⟨[A eᵢ], [M]⟩` counts the composition factors `Sᵢ{d}`. -/
+/-- *The graded multiplicity convention*: $`\langle[A e_i], [S_j\{d\}]\rangle = \delta_{ij} q^d`.
+Thus the $`q^d` coefficient of $`\langle[A e_i], [M]\rangle` counts the composition factors
+$`S_i\{d\}`. -/
 @[simp high]
 theorem gradedProjectiveSimplePairing_basis_shiftObj [DecidableEq I] (i j : I) (d : ℤ) :
     gradedProjectiveSimplePairing hneg he he₀ hprim hnoniso (LaurentK0.of.{uA} _ (P i))
@@ -181,7 +189,7 @@ theorem gradedProjectiveSimplePairing_basis_shiftObj [DecidableEq I] (i j : I) (
     Module.Basis.repr_self, Finsupp.single_apply]
   split_ifs <;> simp_all
 
-/-- The basis classes `[A eᵢ]` and `[Sⱼ]` pair as a Kronecker delta. -/
+/-- The basis classes $`[A e_i]` and $`[S_j]` pair as a Kronecker delta. -/
 @[simp high]
 theorem gradedProjectiveSimplePairing_basis [DecidableEq I] (i j : I) :
     gradedProjectiveSimplePairing hneg he he₀ hprim hnoniso (LaurentK0.of.{uA} _ (P i))
@@ -193,8 +201,8 @@ theorem gradedProjectiveSimplePairing_basis [DecidableEq I] (i j : I) :
 
 /-! ### Perfectness -/
 
-/-- **The multiplicity pairing represents every linear functional on `G₀^gr(mod A)`** by exactly
-one projective class. -/
+/-- *The multiplicity pairing represents every linear functional on
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)`* by exactly one projective class. -/
 theorem gradedProjectiveSimplePairing_bijective :
     Function.Bijective (gradedProjectiveSimplePairing hneg he he₀ hprim hnoniso) := by
   constructor
@@ -209,8 +217,8 @@ theorem gradedProjectiveSimplePairing_bijective :
     simp [-gradedIdempotentProjectiveBasisOfPrimitive_apply, Finsupp.single_apply,
       involutive_invert (R := ℤ) _]
 
-/-- **The multiplicity pairing represents every `q ↦ q⁻¹` semilinear functional on
-`K₀^gr(proj A)`** by exactly one module class. -/
+/-- *The multiplicity pairing represents every $`q \mapsto q^{-1}` semilinear functional on
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A)`* by exactly one module class. -/
 theorem gradedProjectiveSimplePairing_flip_bijective :
     Function.Bijective (gradedProjectiveSimplePairing hneg he he₀ hprim hnoniso).flip := by
   constructor
@@ -235,9 +243,9 @@ theorem gradedProjectiveSimplePairing_nondegenerate :
 
 /-! ### The graded Cartan matrix -/
 
-/-- **Graded Cartan-matrix entries are graded multiplicities**: the `(i, j)` entry of the graded
-Cartan matrix in the bases `[A eᵢ]` and `[Sᵢ]` pairs `[A eᵢ]` with the image of `[A eⱼ]` under
-the graded Cartan map, so it is `[A eⱼ : Sᵢ]_q`. -/
+/-- *Graded Cartan-matrix entries are graded multiplicities*: the $`(i, j)` entry of the graded
+Cartan matrix in the bases $`[A e_i]` and $`[S_i]` pairs $`[A e_i]` with the image of $`[A e_j]`
+under the graded Cartan map, so it is $`[A e_j : S_i]_q`. -/
 theorem gradedCartanMatrix_apply_eq_gradedProjectiveSimplePairing (i j : I) :
     gradedCartanMatrix 𝒜 (bP) (bS) i j =
       gradedProjectiveSimplePairing hneg he he₀ hprim hnoniso (LaurentK0.of.{uA} _ (P i))
@@ -251,8 +259,9 @@ section ExtEuler
 
 variable [HasExt.{uA} (GradedModuleCat.{uA} 𝒜)]
 
-/-- **The q-Euler form against `[A eᵢ]` is `dim_k End_A(Sᵢ)` times the graded multiplicity.**
-This is the graded form of `dim_k Hom_A(Pᵢ, M) = dim_k End_A(Sᵢ) · [M : Sᵢ]`. -/
+/-- *The q-Euler form against $`[A e_i]` is $`\dim_k \operatorname{End}_A(S_i)` times the graded
+multiplicity.* This is the graded form of
+$`\dim_k \operatorname{Hom}_A(P_i, M) = \dim_k \operatorname{End}_A(S_i) \cdot [M : S_i]`. -/
 theorem gradedProjectiveExtEuler_of_left_eq_mul_gradedProjectiveSimplePairing (i : I)
     (y : LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜)) :
     gradedProjectiveExtEuler 𝒜 (LaurentK0.of.{uA} _ (P i)) y =
@@ -262,9 +271,9 @@ theorem gradedProjectiveExtEuler_of_left_eq_mul_gradedProjectiveSimplePairing (i
     gradedIdempotentCoordinate_eq_mul_gradedIdempotentHeadBasisOfPrimitive_repr hneg he he₀ hprim
       hnoniso, gradedProjectiveSimplePairing_of_left]
 
-/-- **The q-Euler form is the multiplicity pairing exactly when the simples are split**:
-`χ_q(x, y) = ⟨x, y⟩` for all projective classes `x` and module classes `y` if and only if every
-`End_A(Sᵢ)` is one-dimensional. -/
+/-- *The q-Euler form is the multiplicity pairing exactly when the simples are split*:
+$`\chi_q(x, y) = \langle x, y\rangle` for all projective classes $`x` and module classes $`y` if and
+only if every $`\operatorname{End}_A(S_i)` is one-dimensional. -/
 theorem gradedProjectiveExtEuler_eq_gradedProjectiveSimplePairing_iff :
     gradedProjectiveExtEuler 𝒜 = gradedProjectiveSimplePairing hneg he he₀ hprim hnoniso ↔
       ∀ i, Module.finrank k (Module.End A (gradedPositiveMulQuotient 𝒜 (he₀ i))) = 1 := by
@@ -284,8 +293,8 @@ end ExtEuler
 /-! ### Forgetting the grading -/
 
 include hneg in
-/-- **At `q = 1`, the graded multiplicity pairing is the ungraded multiplicity pairing** of the
-underlying classes, in the projectives `A eᵢ` and the underlying heads `Sᵢ`. -/
+/-- *At $`q = 1`, the graded multiplicity pairing is the ungraded multiplicity pairing* of the
+underlying classes, in the projectives $`A e_i` and the underlying heads $`S_i`. -/
 theorem laurentEval_one_gradedProjectiveSimplePairing
     (x : LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜))
     (y : LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜)) :

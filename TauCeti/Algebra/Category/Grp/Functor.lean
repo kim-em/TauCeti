@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.CategoryTheory.NatIso
 
+set_option doc.verso true
+
 /-!
 # Natural isomorphisms of group-valued functors
 

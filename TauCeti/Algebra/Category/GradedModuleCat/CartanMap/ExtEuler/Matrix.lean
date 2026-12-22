@@ -9,66 +9,83 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Resolution
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Matrix
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.ModuleResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Cartan matrix and the q-Euler matrix
 
-Let `A` be a finite-dimensional algebra over a field `k`, graded by `𝒜 : ℤ → Submodule k A`. The
-q-Euler form `χ_q` pairs `K₀^gr(proj A)` with `G₀^gr(mod A)`, and, when every pair of finite graded
-modules is graded Euler-admissible, it also pairs `G₀^gr(mod A)` with itself. The two forms are
-related by the graded Cartan map `c`: `χ_q(c x, y) = χ_q(x, y)`
-(`TauCeti.gradedExtEulerSesquilinear_gradedCartanMap`).
+Let $`A` be a finite-dimensional algebra over a field $`k`, graded by
+$`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)`. The q-Euler form $`\chi_q` pairs
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A)` with $`G_0^{\mathrm{gr}}(\operatorname{mod} A)`, and,
+when every pair of finite graded modules is graded Euler-admissible, it also pairs
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)` with itself. The two forms are related by the graded
+Cartan map $`c`: $`\chi_q(c x, y) = \chi_q(x, y)`
+({name}`TauCeti.gradedExtEulerSesquilinear_gradedCartanMap`).
 
-In matrices this reads as follows. Write `C` for the graded Cartan matrix, whose `(l, i)` entry is
-the `l`th coordinate of `c [Pᵢ]`, and `E` for the matrix of `χ_q` on `G₀^gr(mod A)`. Since `χ_q` is
-q-antilinear in its first argument, `Cᴴ * E` is the matrix of the projective/module pairing, where
-`Cᴴ` is the transpose of `C` with `q ↦ q⁻¹` applied to every entry.
+In matrices this reads as follows. Write $`C` for the graded Cartan matrix, whose $`(l, i)` entry is
+the $`l`th coordinate of $`c [P_i]`, and $`E` for the matrix of $`\chi_q` on
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)`. Since $`\chi_q` is q-antilinear in its first argument,
+$`C^{\mathsf{H}} E` is the matrix of the projective/module pairing, where $`C^{\mathsf{H}}` is the
+transpose of $`C` with $`q \mapsto q^{-1}` applied to every entry.
 
-If the projective basis consists of the classes `[A eᵢ]` of degree-zero idempotents `eᵢ`, and the
-module basis consists of classes `[Sⱼ]` with `gdim(eᵢ • Sⱼ) = 0` for `i ≠ j`, then the
-projective/module pairing matrix is diagonal with entries `gdim(eᵢ • Sᵢ)`, so
-`Cᴴ * E = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`. Over a general field, for `Sᵢ` the simple head of
-`A eᵢ` (for instance, `eᵢ` a primitive idempotent of a finite-dimensional algebra) concentrated in
-degree zero, this entry is the constant `dim_k End_A(Sᵢ)`, the dimension of a division algebra by
-Schur, as in the ungraded identity
-`TauCeti.cartanMatrix_transpose_mul_extEulerMatrix_eq_diagonal`. If every finite graded module has a
-finite graded-projective resolution, the graded Cartan matrix is invertible
-(`TauCeti.isUnit_det_gradedCartanMatrix_of_le_admitsFiniteResolution`), and therefore
-`E = (Cᴴ)⁻¹ * diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`.
+If the projective basis consists of the classes $`[A e_i]` of degree-zero idempotents $`e_i`, and
+the module basis consists of classes $`[S_j]` with $`\operatorname{gdim}(e_i \cdot S_j) = 0` for
+$`i \ne j`, then the projective/module pairing matrix is diagonal with entries
+$`\operatorname{gdim}(e_i \cdot S_i)`, so
+$`C^{\mathsf{H}} E = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`. Over a
+general field, for $`S_i` the simple head of $`A e_i` (for instance, $`e_i` a primitive idempotent
+of a finite-dimensional algebra) concentrated in degree zero, this entry is the constant
+$`\dim_k \operatorname{End}_A(S_i)`, the dimension of a division algebra by Schur, as in the
+ungraded identity
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.ExtEulerMatrix")}`TauCeti.cartanMatrix_transpose_mul_extEulerMatrix_eq_diagonal`.
+If every finite graded module has a finite graded-projective resolution, the graded Cartan matrix is
+invertible ({name}`TauCeti.isUnit_det_gradedCartanMatrix_of_le_admitsFiniteResolution`), and
+therefore
+$`E = (C^{\mathsf{H}})^{-1} \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`.
 
-When `gdim(eᵢ • Sⱼ) = δᵢⱼ`, the projective/module pairing matrix is the identity. Such a
-projective basis is, for instance, `TauCeti.gradedIndecomposableProjectiveClassBasis` for an
-exhaustive family of indecomposable `A eᵢ`. Hence `Cᴴ * E = 1`: the q-Euler matrix of the graded
-simples is the inverse of the conjugate transpose of the graded Cartan matrix, and the determinant
-of the graded Cartan matrix is a unit of `ℤ[q,q⁻¹]`. These are the graded analogues of
-`TauCeti.cartanMatrix_transpose_mul_extEulerMatrix_eq_one` and
-`TauCeti.extEulerMatrix_eq_inverseCartanMatrix_transpose`.
+When $`\operatorname{gdim}(e_i \cdot S_j) = \delta_{ij}`, the projective/module pairing matrix is
+the identity. Such a projective basis is, for instance,
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ProjectiveBasis")}`TauCeti.gradedIndecomposableProjectiveClassBasis`
+for an exhaustive family of indecomposable $`A e_i`. Hence $`C^{\mathsf{H}} E = 1`: the q-Euler
+matrix of the graded simples is the inverse of the conjugate transpose of the graded Cartan matrix,
+and the determinant of the graded Cartan matrix is a unit of $`\mathbb{Z}[q,q^{-1}]`. These are the
+graded analogues of
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.ExtEulerMatrix")}`TauCeti.cartanMatrix_transpose_mul_extEulerMatrix_eq_one`
+and
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.ExtEulerMatrix")}`TauCeti.extEulerMatrix_eq_inverseCartanMatrix_transpose`.
 
 Euler-admissibility of all pairs of finite graded modules is a genuine hypothesis. For the dual
-numbers `k[ε]/(ε²)` with `ε` in degree two, the graded Cartan matrix is `[1 + q²]`
-(`TauCeti.gradedCartanMatrix_dualNumber`), whose determinant is not a unit, so the residue field is
-not graded Euler-admissible against itself
-(`TauCeti.not_isGradedEulerAdmissible_dualNumberGradedResidue`).
+numbers $`k[\varepsilon]/(\varepsilon^2)` with $`\varepsilon` in degree two, the graded Cartan
+matrix is $`[1 + q^2]`
+({name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.GradedDualNumbers")}`TauCeti.gradedCartanMatrix_dualNumber`),
+whose determinant is not a unit, so the residue field is not graded Euler-admissible against itself
+({name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.GradedDualNumbers")}`TauCeti.not_isGradedEulerAdmissible_dualNumberGradedResidue`).
 
 ## Main results
 
-* `TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix`: in arbitrary bases,
-  `Cᴴ * E` is the matrix of the projective/module q-Euler form.
-* `TauCeti.gradedExtEulerMatrix_eq_diagonal_smulGradedDimension`: the classes `[A eᵢ]` and `[Sⱼ]`
-  have diagonal pairing matrix with entries `gdim(eᵢ • Sᵢ)`.
-* `TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_diagonal`:
-  `Cᴴ * E = diagonal (fun i ↦ gdim(eᵢ • Sᵢ))` over a general field.
-* `TauCeti.gradedExtEulerMatrix_eq_inv_gradedCartanMatrix_map_invert_transpose_mul_diagonal` and
-  `TauCeti.gradedExtEuler_eq_inv_gradedCartanMatrix_map_invert_transpose_mul_smulGradedDimension`:
-  under finite graded-projective resolutions, `E = (Cᴴ)⁻¹ * diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`.
-* `TauCeti.gradedExtEulerMatrix_gradedSimpleClassBasis_eq_one`: the classes `[A eᵢ]` and the graded
-  simple-class basis have identity pairing matrix.
-* `TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one`: `Cᴴ * E = 1`.
-* `TauCeti.gradedExtEulerMatrix_eq_inv_gradedCartanMatrix_map_invert_transpose`:
-  `E = (Cᴴ)⁻¹`.
-* `TauCeti.gradedExtEuler_eq_inv_gradedCartanMatrix_map_invert_transpose`: `χ_q(Sᵢ, Sⱼ)` is the
-  `(i, j)` entry of `(Cᴴ)⁻¹`.
-* `TauCeti.isUnit_det_gradedCartanMatrix`: the graded Cartan matrix has unit determinant.
+* {forward}`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix`: in arbitrary
+  bases, $`C^{\mathsf{H}} E` is the matrix of the projective/module q-Euler form.
+* {forward}`TauCeti.gradedExtEulerMatrix_eq_diagonal_smulGradedDimension`: the classes $`[A e_i]`
+  and $`[S_j]` have diagonal pairing matrix with entries $`\operatorname{gdim}(e_i \cdot S_i)`.
+* {forward}`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_diagonal`:
+  $`C^{\mathsf{H}} E = \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))` over a
+  general field.
+* {forward}`TauCeti.gradedExtEulerMatrix_eq_inv_gradedCartanMatrix_map_invert_transpose_mul_diagonal`
+  and
+  {forward}`TauCeti.gradedExtEuler_eq_inv_gradedCartanMatrix_map_invert_transpose_mul_smulGradedDimension`:
+  under finite graded-projective resolutions,
+  $`E = (C^{\mathsf{H}})^{-1} \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`.
+* {forward}`TauCeti.gradedExtEulerMatrix_gradedSimpleClassBasis_eq_one`: the classes $`[A e_i]` and
+  the graded simple-class basis have identity pairing matrix.
+* {forward}`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one`:
+  $`C^{\mathsf{H}} E = 1`.
+* {forward}`TauCeti.gradedExtEulerMatrix_eq_inv_gradedCartanMatrix_map_invert_transpose`:
+  $`E = (C^{\mathsf{H}})^{-1}`.
+* {forward}`TauCeti.gradedExtEuler_eq_inv_gradedCartanMatrix_map_invert_transpose`:
+  $`\chi_q(S_i, S_j)` is the $`(i, j)` entry of $`(C^{\mathsf{H}})^{-1}`.
+* {forward}`TauCeti.isUnit_det_gradedCartanMatrix`: the graded Cartan matrix has unit determinant.
 
 ## References
 
@@ -79,7 +96,7 @@ not graded Euler-admissible against itself
 * Ibrahim Assem, Daniel Simson and Andrzej Skowroński, *Elements of the Representation Theory of
   Associative Algebras I*, Chapter III, Proposition 3.13, for the ungraded relation between the
   Cartan matrix and the Euler form.
-* Peter Webb, *A Course in Finite Group Representation Theory*, Chapter 7, Section 7.4, for the
+* Peter Webb, _A Course in Finite Group Representation Theory_, Chapter 7, Section 7.4, for the
   division-algebra correction over a general field.
 -/
 
@@ -120,11 +137,13 @@ theorem gradedExtEulerMatrix_apply_eq_gradedProjectiveExtEuler
   rw [gradedProjectiveExtEuler_def]
   exact gradedExtEulerMatrix_apply _ _ _ _ _ _ _ _ bP bM i j
 
-/-- **The conjugate-transposed graded Cartan matrix times the q-Euler matrix is the
-projective/module q-Euler matrix.** For bases `bP` of `K₀^gr(proj A)` and `bM`, `bM'` of
-`G₀^gr(mod A)`, write `C` for the graded Cartan matrix in `bP` and `bM`, and `E` for the q-Euler
-matrix of `G₀^gr(mod A)` in `bM` and `bM'`. Then `(C.map invert)ᵀ * E` is the matrix of the
-projective/module q-Euler form in `bP` and `bM'`. -/
+/-- *The conjugate-transposed graded Cartan matrix times the q-Euler matrix is the projective/module
+q-Euler matrix.* For bases {lean}`bP` of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` and {lean}`bM`,
+{lean}`bM'` of $`G_0^{\mathrm{gr}}(\operatorname{mod} A)`, write {name}`C` for the graded Cartan
+matrix in {lean}`bP` and {lean}`bM`, and $`E` for the q-Euler matrix of
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)` in {lean}`bM` and {lean}`bM'`. Then
+$`(\operatorname{map}(\operatorname{invert}, C))^{\mathsf{T}} E` is the matrix of the
+projective/module q-Euler form in {lean}`bP` and {lean}`bM'`. -/
 theorem gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)
       (gradedFiniteModules 𝒜) (gradedFiniteModules 𝒜))
@@ -191,12 +210,13 @@ variable [DecidableEq I] (S : I → (gradedFiniteModules 𝒜).FullSubcategory) 
 
 omit [Fintype I] in
 include he₀ hne hbP hbM in
-/-- **The classes `[A eᵢ]` and `[Sⱼ]` pair diagonally under the q-Euler form**: if
-`gdim(eᵢ • Sⱼ) = 0` for `i ≠ j`, then in a projective basis of classes `[A eᵢ]` and a module basis
-of classes `[Sⱼ]`, the matrix of the projective/module q-Euler form is diagonal with entries
-`gdim(eᵢ • Sᵢ)`. Over a general field this entry is the constant `dim_k End_A(Sᵢ)` when `Sᵢ` is
-the simple head of `A eᵢ` (for instance, `eᵢ` a primitive idempotent of a finite-dimensional
-algebra) concentrated in degree zero, so it need not be `1`. -/
+/-- *The classes $`[A e_i]` and $`[S_j]` pair diagonally under the q-Euler form*: if
+$`\operatorname{gdim}(e_i \cdot S_j) = 0` for $`i \ne j`, then in a projective basis of classes
+$`[A e_i]` and a module basis of classes $`[S_j]`, the matrix of the projective/module q-Euler form
+is diagonal with entries $`\operatorname{gdim}(e_i \cdot S_i)`. Over a general field this entry is
+the constant $`\dim_k \operatorname{End}_A(S_i)` when $`S_i` is the simple head of $`A e_i` (for
+instance, $`e_i` a primitive idempotent of a finite-dimensional algebra) concentrated in degree
+zero, so it need not be $`1`. -/
 theorem gradedExtEulerMatrix_eq_diagonal_smulGradedDimension :
     gradedExtEulerMatrix (GradedModuleCat.shift 𝒜) (gradedFiniteProjectiveModules 𝒜)
         (gradedFiniteModules 𝒜) isExtensionClosed_gradedFiniteProjectiveModules_gradedAbelian
@@ -209,11 +229,12 @@ theorem gradedExtEulerMatrix_eq_diagonal_smulGradedDimension :
     gradedProjectiveExtEuler_basis S he he₀ hI hne, Matrix.diagonal_apply]
 
 include he₀ hne hbP hbM in
-/-- **The general-field graded Cartan/q-Euler identity.** Let `C` be the graded Cartan matrix in a
-projective basis of classes `[A eᵢ]` and a module basis of classes `[Sⱼ]`, with `gdim(eᵢ • Sⱼ) = 0`
-for `i ≠ j`, and let `E` be the q-Euler matrix of the `Sᵢ`. If every pair of finite graded modules
-is graded Euler-admissible, then `(C.map invert)ᵀ * E` is the diagonal matrix of the graded
-dimensions `gdim(eᵢ • Sᵢ)`. -/
+/-- *The general-field graded Cartan/q-Euler identity.* Let {name}`C` be the graded Cartan matrix in
+a projective basis of classes $`[A e_i]` and a module basis of classes $`[S_j]`, with
+$`\operatorname{gdim}(e_i \cdot S_j) = 0` for $`i \ne j`, and let $`E` be the q-Euler matrix of the
+$`S_i`. If every pair of finite graded modules is graded Euler-admissible, then
+$`(\operatorname{map}(\operatorname{invert}, C))^{\mathsf{T}} E` is the diagonal matrix of the
+graded dimensions $`\operatorname{gdim}(e_i \cdot S_i)`. -/
 theorem gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_diagonal
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)
       (gradedFiniteModules 𝒜) (gradedFiniteModules 𝒜)) :
@@ -231,10 +252,11 @@ variable (hres : gradedFiniteModules 𝒜 ≤
     (gradedFiniteProjectiveModules 𝒜))
 
 include he₀ hne hbP hbM in
-/-- **The q-Euler matrix in terms of the inverse graded Cartan matrix, over a general field.** If
+/-- *The q-Euler matrix in terms of the inverse graded Cartan matrix, over a general field.* If
 every finite graded module has a finite graded-projective resolution, then in the bases of
-`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_diagonal`,
-`E = ((C.map invert)ᵀ)⁻¹ * diagonal (fun i ↦ gdim(eᵢ • Sᵢ))`. -/
+{name}`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_diagonal`,
+$`E = ((\operatorname{map}(\operatorname{invert}, C))^{\mathsf{T}})^{-1} \operatorname{diagonal}(i \mapsto \operatorname{gdim}(e_i \cdot S_i))`.
+-/
 theorem gradedExtEulerMatrix_eq_inv_gradedCartanMatrix_map_invert_transpose_mul_diagonal :
     gradedExtEulerMatrix (GradedModuleCat.shift 𝒜) (gradedFiniteModules 𝒜)
         (gradedFiniteModules 𝒜) isExtensionClosed_gradedFiniteModules_gradedAbelian
@@ -252,10 +274,11 @@ theorem gradedExtEulerMatrix_eq_inv_gradedCartanMatrix_map_invert_transpose_mul_
     hne bP hbP bM hbM, Matrix.nonsing_inv_mul_cancel_left _ _ hdet]
 
 include he₀ hne hbP hbM in
-/-- **The q-Euler characteristic of two simples over a general field**: if every finite graded
-module has a finite graded-projective resolution, then `χ_q(Sᵢ, Sⱼ)` is the `(i, j)` entry of
-`((C.map invert)ᵀ)⁻¹` times `gdim(eⱼ • Sⱼ)`, in the bases of
-`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_diagonal`. -/
+/-- *The q-Euler characteristic of two simples over a general field*: if every finite graded module
+has a finite graded-projective resolution, then $`\chi_q(S_i, S_j)` is the $`(i, j)` entry of
+$`((\operatorname{map}(\operatorname{invert}, C))^{\mathsf{T}})^{-1}` times
+$`\operatorname{gdim}(e_j \cdot S_j)`, in the bases of
+{name}`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_diagonal`. -/
 theorem gradedExtEuler_eq_inv_gradedCartanMatrix_map_invert_transpose_mul_smulGradedDimension
     (i j : I) :
     gradedExtEuler k (GradedModuleCat.shift 𝒜)
@@ -287,9 +310,9 @@ variable [DecidableEq I] (S : I → (gradedFiniteModules 𝒜).FullSubcategory) 
 
 omit [Fintype I] in
 include hbP in
-/-- **The classes `[A eᵢ]` are dual to the graded simples under the q-Euler form**: in a projective
-basis consisting of the classes `[A eᵢ]` and the graded simple-class basis `[Sⱼ]`, the matrix of the
-projective/module q-Euler form is the identity. -/
+/-- *The classes $`[A e_i]` are dual to the graded simples under the q-Euler form*: in a projective
+basis consisting of the classes $`[A e_i]` and the graded simple-class basis $`[S_j]`, the matrix of
+the projective/module q-Euler form is the identity. -/
 theorem gradedExtEulerMatrix_gradedSimpleClassBasis_eq_one :
     gradedExtEulerMatrix (GradedModuleCat.shift 𝒜) (gradedFiniteProjectiveModules 𝒜)
         (gradedFiniteModules 𝒜) isExtensionClosed_gradedFiniteProjectiveModules_gradedAbelian
@@ -301,11 +324,12 @@ theorem gradedExtEulerMatrix_gradedSimpleClassBasis_eq_one :
     (gradedSimpleClassBasis_apply S he he₀ hne hself hS), funext hself, Matrix.diagonal_one]
 
 include hbP in
-/-- **The conjugate-transposed graded Cartan matrix inverts the q-Euler matrix of the graded
-simples.** Let `C` be the graded Cartan matrix in a projective basis of classes `[A eᵢ]` and the
-graded simple-class basis `[Sⱼ]`, with `gdim(eᵢ • Sⱼ) = δᵢⱼ`, and let `E` be the q-Euler matrix of
-the graded simples. If every pair of finite graded modules is graded Euler-admissible, then
-`(C.map invert)ᵀ * E = 1`. -/
+/-- *The conjugate-transposed graded Cartan matrix inverts the q-Euler matrix of the graded
+simples.* Let {name}`C` be the graded Cartan matrix in a projective basis of classes $`[A e_i]` and
+the graded simple-class basis $`[S_j]`, with $`\operatorname{gdim}(e_i \cdot S_j) = \delta_{ij}`,
+and let $`E` be the q-Euler matrix of the graded simples. If every pair of finite graded modules is
+graded Euler-admissible, then $`(\operatorname{map}(\operatorname{invert}, C))^{\mathsf{T}} E = 1`.
+-/
 theorem gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)
       (gradedFiniteModules 𝒜) (gradedFiniteModules 𝒜)) :
@@ -321,9 +345,9 @@ theorem gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one
     gradedExtEulerMatrix_gradedSimpleClassBasis_eq_one S he he₀ hI hne hself hS bP hbP]
 
 include hbP in
-/-- **The q-Euler matrix of the graded simples is the inverse of the conjugate-transposed graded
-Cartan matrix**: `E = ((C.map invert)ᵀ)⁻¹`, in the bases of
-`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one`. -/
+/-- *The q-Euler matrix of the graded simples is the inverse of the conjugate-transposed graded
+Cartan matrix*: $`E = ((\operatorname{map}(\operatorname{invert}, C))^{\mathsf{T}})^{-1}`, in the
+bases of {name}`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one`. -/
 theorem gradedExtEulerMatrix_eq_inv_gradedCartanMatrix_map_invert_transpose
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)
       (gradedFiniteModules 𝒜) (gradedFiniteModules 𝒜)) :
@@ -340,10 +364,10 @@ theorem gradedExtEulerMatrix_eq_inv_gradedCartanMatrix_map_invert_transpose
       hself hS bP hbP h)).symm
 
 include hbP in
-/-- **The q-Euler characteristic of two graded simples is an entry of the inverse
-conjugate-transposed graded Cartan matrix**: `χ_q(Sᵢ, Sⱼ)` is the `(i, j)` entry of
-`((C.map invert)ᵀ)⁻¹`, in the bases of
-`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one`. -/
+/-- *The q-Euler characteristic of two graded simples is an entry of the inverse
+conjugate-transposed graded Cartan matrix*: $`\chi_q(S_i, S_j)` is the $`(i, j)` entry of
+$`((\operatorname{map}(\operatorname{invert}, C))^{\mathsf{T}})^{-1}`, in the bases of
+{name}`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one`. -/
 theorem gradedExtEuler_eq_inv_gradedCartanMatrix_map_invert_transpose
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)
       (gradedFiniteModules 𝒜) (gradedFiniteModules 𝒜)) (i j : I) :
@@ -357,10 +381,10 @@ theorem gradedExtEuler_eq_inv_gradedCartanMatrix_map_invert_transpose
       (hj := gradedSimpleClassBasis_apply ..)]
 
 include hbP in
-/-- **Graded Cartan unimodularity**: in the bases of
-`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one`, if every pair of
-finite graded modules is graded Euler-admissible, then the determinant of the graded Cartan matrix
-is a unit of `ℤ[q,q⁻¹]`. -/
+/-- *Graded Cartan unimodularity*: in the bases of
+{name}`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one`, if every
+pair of finite graded modules is graded Euler-admissible, then the determinant of the graded Cartan
+matrix is a unit of $`\mathbb{Z}[q,q^{-1}]`. -/
 theorem isUnit_det_gradedCartanMatrix
     (h : IsGradedEulerAdmissibleOn.{uA} (k := k) (e := GradedModuleCat.shift 𝒜)
       (gradedFiniteModules 𝒜) (gradedFiniteModules 𝒜)) :

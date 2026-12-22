@@ -9,45 +9,51 @@ public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 public import TauCeti.Algebra.Category.FiniteHopfModuleCat.Pivotal
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Spherical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pivotal traces of finite-dimensional Hopf modules
 
-Let `H` be a Hopf algebra over a field `k` and let `g` be a group-like unit of `H` implementing the
-square of the antipode, `S²(a) = g a g⁻¹`. The double dual comparisons `m ↦ (φ ↦ φ(g m))` form
-the pivotal structure `pivotalCategory` on finite-dimensional `H`-modules. This file computes its
-left and right traces as ordinary traces of linear maps twisted by `g`: for an endomorphism `f`
-of a finite-dimensional module `M`,
+Let $`H` be a Hopf algebra over a field $`k` and let $`g` be a group-like unit of $`H` implementing
+the square of the antipode, $`S^2(a) = g a g^{-1}`. The double dual comparisons
+$`m \mapsto (\varphi \mapsto \varphi(g m))` form the pivotal structure
+{forward}`TauCeti.FiniteHopfModuleCat.pivotalCategory` on finite-dimensional $`H`-modules. This file
+computes its left and right traces as ordinary traces of linear maps twisted by $`g`: for an
+endomorphism $`f` of a finite-dimensional module $`M`,
 
-* `rightTrace f = tr_M(g f)`, and
-* `leftTrace f = tr_M(g⁻¹ f)`,
+* $`\operatorname{rightTrace}(f) = tr_M(g(f))`, and
+* $`\operatorname{leftTrace}(f) = tr_M(g^{-1}(f))`,
 
-where a scalar `c : k` is identified with the endomorphism `c • 𝟙` of the unit object. In
-particular the right and left dimensions of `M` are `tr_M(g)` and `tr_M(g⁻¹)`, and the pivotal
-structure is spherical exactly when `tr_M(g⁻¹ f) = tr_M(g f)` for every endomorphism `f` of every
-finite-dimensional module.
+where a scalar $`c : k` is identified with the endomorphism $`c \cdot 𝟙` of the unit object. In
+particular the right and left dimensions of $`M` are $`tr_M(g)` and $`tr_M(g^{-1})`, and the pivotal
+structure is spherical exactly when $`tr_M(g^{-1} f) = tr_M(g f)` for every endomorphism $`f` of
+every finite-dimensional module.
 
-The right trace is computed directly from the coevaluation `1 ↦ ∑ i, b i ⊗ b^i` and the
-evaluation of the contragredient. The left trace is the right trace of the transpose
-`fᘁ` on the contragredient, on which `g` acts through `S(g) = g⁻¹`. The statements parallel the
-trace formula `FGModuleCat.trace_eq_smul` for finite-dimensional vector spaces.
+The right trace is computed directly from the coevaluation $`1 \mapsto \sum_i b_i \otimes b^i` and
+the evaluation of the contragredient. The left trace is the right trace of the transpose
+$`f^{\text{ᘁ}}` on the contragredient, on which $`g` acts through $`S(g) = g^{-1}`. The statements
+parallel the trace formula
+{name (scope := "TauCeti.Algebra.Category.FGModuleCat.Pivotal")}`TauCeti.FGModuleCat.trace_eq_smul`
+for finite-dimensional vector spaces.
 
 ## Main results
 
-* `TauCeti.FiniteHopfModuleCat.rightTrace_eq_smul` and
-  `TauCeti.FiniteHopfModuleCat.leftTrace_eq_smul`: the pivotal traces are `tr_M(g f)` and
-  `tr_M(g⁻¹ f)`.
-* `TauCeti.FiniteHopfModuleCat.rightDim_eq_smul` and
-  `TauCeti.FiniteHopfModuleCat.leftDim_eq_smul`: the pivotal dimensions are `tr_M(g)` and
-  `tr_M(g⁻¹)`.
-* `TauCeti.FiniteHopfModuleCat.sphericalCategory_iff`: the pivotal structure is spherical exactly
-  when the two twisted traces of every module endomorphism agree.
+* {forward}`TauCeti.FiniteHopfModuleCat.rightTrace_eq_smul` and
+  {forward}`TauCeti.FiniteHopfModuleCat.leftTrace_eq_smul`: the pivotal traces are $`tr_M(g f)` and
+  $`tr_M(g^{-1} f)`.
+* {forward}`TauCeti.FiniteHopfModuleCat.rightDim_eq_smul` and
+  {forward}`TauCeti.FiniteHopfModuleCat.leftDim_eq_smul`: the pivotal dimensions are $`tr_M(g)` and
+  $`tr_M(g^{-1})`.
+* {forward}`TauCeti.FiniteHopfModuleCat.sphericalCategory_iff`: the pivotal structure is spherical
+  exactly when the two twisted traces of every module endomorphism agree.
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor Categories_, Mathematical Surveys and
   Monographs 205, Section 4.7, for pivotal traces and dimensions.
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapter XIV, for quantum traces.
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapter XIV, for quantum traces.
 -/
 
 public noncomputable section
@@ -65,8 +71,8 @@ variable {k : Type u} [Field k] {H : Type v} [Ring H] [HopfAlgebra k H]
 variable {g : Hˣ} (hg : ∀ a : H, HopfAlgebra.antipode k (HopfAlgebra.antipode k a) = g * a * ↑g⁻¹)
   (hg₁ : IsGroupLikeElem k (g : H))
 
-/-- The right trace of an endomorphism `f` of a finite-dimensional module `M` for the pivotal
-structure of the group-like element `g` is the trace of `g f` on `M`. -/
+/-- The right trace of an endomorphism {lean}`f` of a finite-dimensional module {lean}`M` for the
+pivotal structure of the group-like element {lean}`g` is the trace of $`g f` on {lean}`M`. -/
 @[simp]
 theorem rightTrace_eq_smul {M : FiniteHopfModuleCat k H} (f : M ⟶ M) :
     letI := rigidCategory (HopfAlgebra.antipode_bijective_of_antipode_antipode hg)
@@ -95,8 +101,8 @@ theorem rightTrace_eq_smul {M : FiniteHopfModuleCat k H} (f : M ⟶ M) :
   refine Finset.sum_congr rfl fun i _ => ?_
   simp [ψ, b, LinearMap.toMatrix_apply, smul_comm (g : H) (trivialEquiv k H r), mul_comm]
 
-/-- The left trace of an endomorphism `f` of a finite-dimensional module `M` for the pivotal
-structure of the group-like element `g` is the trace of `g⁻¹ f` on `M`. -/
+/-- The left trace of an endomorphism {lean}`f` of a finite-dimensional module {lean}`M` for the
+pivotal structure of the group-like element {lean}`g` is the trace of $`g^{-1} f` on {lean}`M`. -/
 @[simp]
 theorem leftTrace_eq_smul {M : FiniteHopfModuleCat k H} (f : M ⟶ M) :
     letI := rigidCategory (HopfAlgebra.antipode_bijective_of_antipode_antipode hg)
@@ -126,8 +132,8 @@ theorem leftTrace_eq_smul {M : FiniteHopfModuleCat k H} (f : M ⟶ M) :
     ((congrArg (LinearMap.trace k _) hconj).trans ?_)
   rw [LinearMap.trace_transpose', LinearMap.trace_comp_comm']
 
-/-- The right dimension of a finite-dimensional module `M` for the pivotal structure of the
-group-like element `g` is the trace of `g` on `M`. -/
+/-- The right dimension of a finite-dimensional module {lean}`M` for the pivotal structure of the
+group-like element {lean}`g` is the trace of {lean}`g` on {lean}`M`. -/
 @[simp]
 theorem rightDim_eq_smul (M : FiniteHopfModuleCat k H) :
     letI := rigidCategory (HopfAlgebra.antipode_bijective_of_antipode_antipode hg)
@@ -139,8 +145,8 @@ theorem rightDim_eq_smul (M : FiniteHopfModuleCat k H) :
   rw [← rightTrace_id, rightTrace_eq_smul hg hg₁, hom_hom_id, LinearMap.restrictScalars_id,
     LinearMap.comp_id]
 
-/-- The left dimension of a finite-dimensional module `M` for the pivotal structure of the
-group-like element `g` is the trace of `g⁻¹` on `M`. -/
+/-- The left dimension of a finite-dimensional module {lean}`M` for the pivotal structure of the
+group-like element {lean}`g` is the trace of $`g^{-1}` on {lean}`M`. -/
 @[simp]
 theorem leftDim_eq_smul (M : FiniteHopfModuleCat k H) :
     letI := rigidCategory (HopfAlgebra.antipode_bijective_of_antipode_antipode hg)
@@ -152,8 +158,9 @@ theorem leftDim_eq_smul (M : FiniteHopfModuleCat k H) :
   rw [← leftTrace_id, leftTrace_eq_smul hg hg₁, hom_hom_id, LinearMap.restrictScalars_id,
     LinearMap.comp_id]
 
-/-- The pivotal structure of the group-like element `g` is spherical exactly when the traces of
-`g⁻¹ f` and of `g f` agree for every endomorphism `f` of every finite-dimensional module. -/
+/-- The pivotal structure of the group-like element {lean}`g` is spherical exactly when the traces
+of $`g^{-1} f` and of $`g f` agree for every endomorphism $`f` of every finite-dimensional module.
+-/
 theorem sphericalCategory_iff :
     letI := rigidCategory (HopfAlgebra.antipode_bijective_of_antipode_antipode hg)
     letI := pivotalCategory hg hg₁

@@ -13,25 +13,27 @@ import TauCeti.CategoryTheory.Exact.ExtOrthogonal.AdditiveClosure
 import TauCeti.CategoryTheory.ObjectProperty.Approximation.Orthogonal
 import TauCeti.CategoryTheory.ObjectProperty.Resolving.ExtOrthogonal
 
+set_option doc.verso true
+
 /-!
 # Perpendicular categories of classical tilting and cotilting modules
 
-For a tilting module `T` over an Artin algebra, the double perpendicular of `add T`
-consists of the modules with finite `add T`-coresolutions. A projective dimension bound
-on `T` bounds the required coresolution length.
-The two perpendiculars form a complete hereditary cotorsion pair with intersection `add T`.
+For a tilting module $`T` over an Artin algebra, the double perpendicular of
+$`\operatorname{add}(T)` consists of the modules with finite $`\operatorname{add}(T)`-coresolutions.
+A projective dimension bound on $`T` bounds the required coresolution length. The two perpendiculars
+form a complete hereditary cotorsion pair with intersection $`\operatorname{add}(T)`.
 
 The tilting results only need a left Noetherian ring with right approximations by
-`add T` and, after the intersection formula, enough injectives in the finite module category.
-For a cotilting module over an Artin algebra, the double perpendicular consists of
-the modules with finite `add T`-resolutions. An injective dimension bound on `T`
+$`\operatorname{add}(T)` and, after the intersection formula, enough injectives in the finite module
+category. For a cotilting module over an Artin algebra, the double perpendicular consists of the
+modules with finite $`\operatorname{add}(T)`-resolutions. An injective dimension bound on $`T`
 bounds the required resolution length.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Theorem 5.5.
-* O. Iyama and X. Zhang, *Tilting modules over Auslander–Gorenstein algebras*,
+* O. Iyama and X. Zhang, _Tilting modules over Auslander–Gorenstein algebras_,
   Pacific Journal of Mathematics 298 (2019), 399–416, Theorem 2.1.
 -/
 
@@ -96,7 +98,7 @@ theorem hasFiniteCoresolutionOfLength_eq (hT : T.IsClassicalTilting)
     (hT.exists_epi hfin) IsARCoresolving.exists_mono
     (hasProjectiveDimensionLE_of_additiveClosure hd)
 
-/-- Finite coresolutions by `add T` characterize the double perpendicular. -/
+/-- Finite coresolutions by $`\operatorname{add}(T)` characterize the double perpendicular. -/
 theorem hasFiniteCoresolution_eq (hT : T.IsClassicalTilting) :
     (additiveClosure T).op.hasFiniteResolution.unop =
       (additiveClosure T).positiveExtRightOrthogonal.{u}.positiveExtLeftOrthogonal.{u} := by
@@ -164,7 +166,7 @@ theorem hasFiniteResolutionOfLength_eq (hT : T.IsClassicalCotilting hf)
     |>.hasFiniteResolutionOfLength_eq_positiveExtRightOrthogonal_positiveExtLeftOrthogonal.{u}
     hT.exists_mono IsARResolving.exists_epi (hasInjectiveDimensionLE_of_additiveClosure hd)
 
-/-- Finite resolutions by `add T` characterize the double perpendicular. -/
+/-- Finite resolutions by $`\operatorname{add}(T)` characterize the double perpendicular. -/
 theorem hasFiniteResolution_eq (hT : T.IsClassicalCotilting hf) :
     letI := IsArtinianRing.of_finite R A
     (additiveClosure T).hasFiniteResolution =

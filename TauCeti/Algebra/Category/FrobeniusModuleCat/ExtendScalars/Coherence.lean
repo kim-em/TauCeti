@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.ExtendScalars.Basic
 import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Counit
 import TauCeti.Algebra.Category.ModuleCat.Monoidal.ExtendScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of scalar extension for linearized Frobenius modules
@@ -16,12 +19,12 @@ The identity and composition comparisons for scalar extension are monoidal and s
 pseudofunctor coherence laws.
 
 The dual comparison of a finite projective module evaluates on pure tensors by
-`(s ⊗ φ)(t ⊗ m) = s * t * f (φ m)`
-(`TauCeti.FrobeniusModuleCat.extendScalars_evaluation_mapRightDualIso_hom_tmul`).
+$`(s \otimes \varphi)(t \otimes m) = s \cdot t \cdot f(\varphi(m))`
+({forward}`TauCeti.FrobeniusModuleCat.extendScalars_evaluation_mapRightDualIso_hom_tmul`).
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Convention 1.5.1.
 -/
 
@@ -98,7 +101,7 @@ variable {R₁ R₂ R₃ R₄ : Type u} [CommRing R₁] [CommRing R₂] [CommRin
   (h₁₂ : f₁₂.comp σ₁ = σ₂.comp f₁₂) (h₂₃ : f₂₃.comp σ₂ = σ₃.comp f₂₃)
   (h₃₄ : f₃₄.comp σ₃ = σ₄.comp f₃₄)
 
-/-- Associativity coherence for `extendScalarsComp`. -/
+/-- Associativity coherence for {name}`extendScalarsComp`. -/
 @[reassoc]
 theorem extendScalars_assoc :
     (extendScalarsComp (f₂₃.comp f₁₂) (RingHom.comp_intertwines h₁₂ h₂₃) f₃₄ h₃₄
@@ -117,7 +120,7 @@ theorem extendScalars_assoc :
     extendScalars_map_hom_f] at hM ⊢
   exact hM
 
-/-- Left unitality coherence for `extendScalarsComp`. -/
+/-- Left unitality coherence for {name}`extendScalarsComp`. -/
 @[reassoc]
 theorem extendScalars_id_comp :
     (extendScalarsComp (σ := σ₁) (RingHom.id R₁) rfl f₁₂ h₁₂ h₁₂).hom ≫
@@ -130,7 +133,7 @@ theorem extendScalars_id_comp :
     extendScalarsId_hom_app_hom_f, extendScalars_map_hom_f] at hM ⊢
   exact hM
 
-/-- Right unitality coherence for `extendScalarsComp`. -/
+/-- Right unitality coherence for {name}`extendScalarsComp`. -/
 @[reassoc]
 theorem extendScalars_comp_id :
     (extendScalarsComp (σ'' := σ₂) f₁₂ h₁₂ (RingHom.id R₂) rfl h₁₂).hom ≫
@@ -185,8 +188,8 @@ section Dual
 variable {R S : Type u} [CommRing R] [CommRing S] {σ : R →+* R} {τ : S →+* S}
   (f : R →+* S) (h : f.comp σ = τ.comp f)
 
-/-- The dual comparison `S ⊗_{R,f} M^∨ ≅ (S ⊗_{R,f} M)^∨` evaluates on pure tensors by
-`(s ⊗ φ)(t ⊗ m) = s * t * f (φ m)`. -/
+/-- The dual comparison $`S \otimes_{R,f} M^\vee \cong (S \otimes_{R,f} M)^\vee` evaluates on pure
+tensors by $`(s \otimes \varphi)(t \otimes m) = s \cdot t \cdot f(\varphi(m))`. -/
 theorem extendScalars_evaluation_mapRightDualIso_hom_tmul (M : FrobeniusModuleCat σ)
     [Module.Finite R M.carrier] [Module.Projective R M.carrier]
     (s t : S) (φ : Module.Dual R M.carrier) (m : M.carrier) :

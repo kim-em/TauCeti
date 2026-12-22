@@ -13,52 +13,62 @@ import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.GradedDimension
 import TauCeti.CategoryTheory.ObjectProperty.Retract
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
 import TauCeti.CategoryTheory.Preadditive.Radical.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The indecomposable graded projective basis of `K₀^gr(proj A)`
+# The indecomposable graded projective basis of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)`
 
 Over a finite-dimensional algebra, every finite graded projective is a finite direct sum of
-indecomposable graded projectives. If a family meets all such indecomposables up to internal
-shift, its classes span `K₀^gr(proj A)` over `ℤ[q,q⁻¹]`: shifting a summand by `d` multiplies its
-class by `qᵈ`. No uniqueness of decomposition or splitting-field hypothesis is needed for this.
+indecomposable graded projectives. If a family meets all such indecomposables up to internal shift,
+its classes span $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` over $`\mathbb{Z}[q,q^{-1}]`: shifting
+a summand by $`d` multiplies its class by $`q^d`. No uniqueness of decomposition or splitting-field
+hypothesis is needed for this.
 
-Conversely, when `𝒜` is a decomposition of `A`, the classes of indecomposable finite graded
-projectives that are pairwise non-isomorphic up to shift are linearly independent over
-`ℤ[q,q⁻¹]`. The coordinates detecting them are Krull–Schmidt multiplicities read through the
-radical of the category: for an indecomposable `Y`, the dimension of `(X ⟶ Y) / rad(X, Y)` is
-additive in `X` on the split conflations of graded projectives, vanishes on indecomposables not
-isomorphic to `Y`, and is positive on `Y`. Together the two halves give a `ℤ[q,q⁻¹]`-basis of
-`K₀^gr(proj A)` indexed by the indecomposable graded projectives up to shift, the projective-side
-basis in which the graded Cartan map becomes a matrix. Indecomposability is taken in the full
-category of finite graded projectives.
+Conversely, when $`\mathcal{A}` is a decomposition of $`A`, the classes of indecomposable finite
+graded projectives that are pairwise non-isomorphic up to shift are linearly independent over
+$`\mathbb{Z}[q,q^{-1}]`. The coordinates detecting them are Krull–Schmidt multiplicities read
+through the radical of the category: for an indecomposable $`Y`, the dimension of
+$`(X \longrightarrow Y) / \operatorname{rad}(X, Y)` is additive in $`X` on the split conflations of
+graded projectives, vanishes on indecomposables not isomorphic to $`Y`, and is positive on $`Y`.
+Together the two halves give a $`\mathbb{Z}[q,q^{-1}]`-basis of
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A)` indexed by the indecomposable graded projectives up to
+shift, the projective-side basis in which the graded Cartan map becomes a matrix. Indecomposability
+is taken in the full category of finite graded projectives.
 
 ## Main definitions
 
-* `TauCeti.IsExhaustiveGradedIndecomposableProjectiveFamily`: a family of finite graded
+* {forward}`TauCeti.IsExhaustiveGradedIndecomposableProjectiveFamily`: a family of finite graded
   projectives meeting every indecomposable one up to shift.
-* `TauCeti.gradedIndecomposableProjectiveClassBasis`: the `ℤ[q,q⁻¹]`-basis of `K₀^gr(proj A)`
-  given by an exhaustive family of indecomposables, pairwise non-isomorphic up to shift.
+* {forward}`TauCeti.gradedIndecomposableProjectiveClassBasis`: the $`\mathbb{Z}[q,q^{-1}]`-basis of
+  $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` given by an exhaustive family of indecomposables,
+  pairwise non-isomorphic up to shift.
 
 ## Main results
 
-* `TauCeti.span_range_laurentK0_projective_of_eq_top`: a family exhaustive among indecomposable
-  graded projectives up to shift spans the Laurent Grothendieck group.
-* `TauCeti.linearIndependent_laurentK0_projective`: indecomposable graded projectives which are
-  pairwise non-isomorphic up to shift have linearly independent classes over `ℤ[q,q⁻¹]`.
-* `TauCeti.indecomposable_shiftObj`: an internal shift of an indecomposable finite graded
+* {forward}`TauCeti.span_range_laurentK0_projective_of_eq_top`: a family exhaustive among
+  indecomposable graded projectives up to shift spans the Laurent Grothendieck group.
+* {forward}`TauCeti.linearIndependent_laurentK0_projective`: indecomposable graded projectives which
+  are pairwise non-isomorphic up to shift have linearly independent classes over
+  $`\mathbb{Z}[q,q^{-1}]`.
+* {forward}`TauCeti.indecomposable_shiftObj`: an internal shift of an indecomposable finite graded
   projective is indecomposable.
-* The instance `Module.Finite k (X ⟶ Y)`: over a finite-dimensional algebra, graded maps between
-  finite graded projectives form a finite-dimensional space.
+* {forward}`TauCeti.instFiniteHomFullSubcategoryGradedModuleCatGradedFiniteProjectiveModules`:
+  the instance that, over a finite-dimensional algebra, graded maps between finite graded
+  projectives form a finite-dimensional space.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
-* C. A. Weibel, *The K-book*, Chapter II, Sections 5 and 7.
-* H. Krause, "Krull–Schmidt categories and projective covers", *Expositiones Mathematicae* **33**
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
+* C. A. Weibel, _The K-book_, Chapter II, Sections 5 and 7.
+* H. Krause, "Krull–Schmidt categories and projective covers", _Expositiones Mathematicae_ *33*
   (2015), 535–549, for Krull–Schmidt categories and their radical.
-* `TauCeti.RepresentationTheory.GrothendieckGroup.ProjectiveBasis`: the ungraded
-  indecomposable-projective basis of `K₀(proj A)`, of which this file is the graded analogue.
-* `TauCeti.Algebra.Category.GradedModuleCat.CartanMap.SimpleBasis`: the graded simple-class basis.
+* {module -checked}`TauCeti.RepresentationTheory.GrothendieckGroup.ProjectiveBasis`: the ungraded
+  indecomposable-projective basis of $`K_0(\operatorname{proj}(A))`, of which this file is the
+  graded analogue.
+* {module -checked}`TauCeti.Algebra.Category.GradedModuleCat.CartanMap.SimpleBasis`: the graded
+  simple-class basis.
 -/
 
 public section
@@ -159,10 +169,11 @@ private theorem laurentK0_projective_of_mem_span
     rw [hclass]
     exact G.add_mem (ih _ (by omega) Y rfl) (ih _ (by omega) Z rfl)
 
-/-- **The classes of a family exhaustive among indecomposable graded projectives up to shift span
-`K₀^gr(proj A)` over `ℤ[q,q⁻¹]`.** Every finite graded projective splits into finitely many
-indecomposable summands, and the class of a shifted summand is a Laurent monomial times the class
-of a member of the family. No independence or uniqueness of decomposition is assumed. -/
+/-- *The classes of a family exhaustive among indecomposable graded projectives up to shift span
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A)` over $`\mathbb{Z}[q,q^{-1}]`.* Every finite graded
+projective splits into finitely many indecomposable summands, and the class of a shifted summand is
+a Laurent monomial times the class of a member of the family. No independence or uniqueness of
+decomposition is assumed. -/
 theorem span_range_laurentK0_projective_of_eq_top
     (hP : IsExhaustiveGradedIndecomposableProjectiveFamily P) :
     Submodule.span (LaurentPolynomial ℤ)
@@ -187,8 +198,8 @@ section Independence
 variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} {I : Type uI}
 
-/-- **A shift of an indecomposable finite graded projective is indecomposable**: graded
-endomorphisms of `X` and of `X{d}` are the same `A`-linear maps. -/
+/-- *A shift of an indecomposable finite graded projective is indecomposable*: graded
+endomorphisms of {lean}`X` and of $`X\{d\}` are the same {lean}`A`-linear maps. -/
 theorem indecomposable_shiftObj {X : (gradedFiniteProjectiveModules 𝒜).FullSubcategory}
     (hX : Indecomposable X) (d : ℤ) :
     Indecomposable (⟨X.obj.shiftObj d, gradedFiniteProjectiveModules_shiftObj X.property d⟩ :
@@ -212,8 +223,8 @@ theorem indecomposable_shiftObj {X : (gradedFiniteProjectiveModules 𝒜).FullSu
 
 variable [Module.Finite k A]
 
-/-- **Graded maps between finite graded projectives over a finite-dimensional algebra form a
-finite-dimensional space**, as graded maps between finite-dimensional graded modules. -/
+/-- *Graded maps between finite graded projectives over a finite-dimensional algebra form a
+finite-dimensional space*, as graded maps between finite-dimensional graded modules. -/
 instance (X Y : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) :
     Module.Finite k (X ⟶ Y) :=
   Module.Finite.equiv InducedCategory.homLinearEquiv.symm
@@ -224,7 +235,7 @@ private theorem isLocalRing_end {X : (gradedFiniteProjectiveModules 𝒜).FullSu
   isLocalRing_end_of_indecomposable (R := k) hX
 
 /-- A nonzero finite graded projective is not isomorphic to a nontrivial shift of itself
-(`TauCeti.GradedModuleCat.eq_zero_of_iso_shiftObj`). -/
+({name}`TauCeti.GradedModuleCat.eq_zero_of_iso_shiftObj`). -/
 private theorem isEmpty_iso_shiftObj (X : (gradedFiniteProjectiveModules 𝒜).FullSubcategory)
     (hX : ¬IsZero X) {d : ℤ} (hd : d ≠ 0) :
     IsEmpty (X ≅ ⟨X.obj.shiftObj d, gradedFiniteProjectiveModules_shiftObj X.property d⟩) := by
@@ -236,8 +247,9 @@ private theorem isEmpty_iso_shiftObj (X : (gradedFiniteProjectiveModules 𝒜).F
 
 variable [DirectSum.Decomposition 𝒜]
 
-/-- For a fixed finite graded projective `Y`, the dimension of `(X ⟶ Y) / rad(X, Y)` as an
-invariant of `X`; it is additive on conflations, which split. -/
+/-- For a fixed finite graded projective {lean}`Y`, the dimension of
+$`(X \longrightarrow Y) / \operatorname{rad}(X, Y)` as an invariant of $`X`; it is additive on
+conflations, which split. -/
 private noncomputable def radicalInvariant (Y : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) :
     ExactK0.AdditiveInvariant (gradedFiniteProjectiveModulesExactStructure 𝒜).toExactStructure ℤ
     where
@@ -249,7 +261,8 @@ private noncomputable def radicalInvariant (Y : (gradedFiniteProjectiveModules �
     rw [finrank_quotient_jacobsonRadicalSubmodule_congr k σ.isoBinaryBiproduct (Iso.refl Y),
       finrank_quotient_jacobsonRadicalSubmodule_biprod, Nat.cast_add]
 
-/-- The coordinate on `K₀^gr(proj A)` attached to `Y` by `radicalInvariant`. -/
+/-- The coordinate on $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` attached to {lean}`Y` by
+{name}`radicalInvariant`. -/
 private noncomputable def radicalCoordinate
     (Y : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) :
     LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜) →+ ℤ :=
@@ -266,8 +279,9 @@ private theorem radicalCoordinate_of (Y X : (gradedFiniteProjectiveModules 𝒜)
 
 variable (P : I → (gradedFiniteProjectiveModules 𝒜).FullSubcategory)
 
-/-- On a Laurent multiple `c • [P j]`, the coordinate attached to `P i` is the constant
-coefficient of `c` times `dim (P i ⟶ P i) / rad` when `j = i`, and zero otherwise. -/
+/-- On a Laurent multiple $`c \cdot [P j]`, the coordinate attached to {lean}`P i` is the constant
+coefficient of {lean}`c` times $`\dim(P(i) \longrightarrow P(i)) / \operatorname{rad}` when
+$`j = i`, and zero otherwise. -/
 private theorem radicalCoordinate_smul_of [DecidableEq I] (hind : ∀ i, Indecomposable (P i))
     (hnoniso : Pairwise fun i j ↦ ∀ d, IsEmpty (P i ≅
       ⟨(P j).obj.shiftObj d, gradedFiniteProjectiveModules_shiftObj (P j).property d⟩))
@@ -300,10 +314,10 @@ private theorem radicalCoordinate_smul_of [DecidableEq I] (hind : ∀ i, Indecom
         ⟨fun e ↦ (hnoniso (Ne.symm hji) n).false e.symm⟩]
       simp [hji]
 
-/-- **Indecomposable graded projectives which are pairwise non-isomorphic up to shift have
-`ℤ[q,q⁻¹]`-linearly independent classes in `K₀^gr(proj A)`.** The hypothesis only compares
-distinct indices: a nonzero finite graded projective is never isomorphic to a nontrivial shift of
-itself. -/
+/-- *Indecomposable graded projectives which are pairwise non-isomorphic up to shift have
+$`\mathbb{Z}[q,q^{-1}]`-linearly independent classes in
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A)`.* The hypothesis only compares distinct indices: a
+nonzero finite graded projective is never isomorphic to a nontrivial shift of itself. -/
 theorem linearIndependent_laurentK0_projective (hind : ∀ i, Indecomposable (P i))
     (hnoniso : Pairwise fun i j ↦ ∀ d, IsEmpty (P i ≅
       ⟨(P j).obj.shiftObj d, gradedFiniteProjectiveModules_shiftObj (P j).property d⟩)) :
@@ -322,10 +336,11 @@ theorem linearIndependent_laurentK0_projective (hind : ∀ i, Indecomposable (P 
     one_mul] at h
   simpa [hpos.ne'] using h
 
-/-- **The indecomposable graded projective basis of `K₀^gr(proj A)`.** A family of indecomposable
-finite graded projectives which is pairwise non-isomorphic up to shift and meets every
-indecomposable finite graded projective up to shift gives a `ℤ[q,q⁻¹]`-basis of the Laurent
-Grothendieck group, whose basis vector at `i` is the class `[P i]`. -/
+/-- *The indecomposable graded projective basis of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)`.* A
+family of indecomposable finite graded projectives which is pairwise non-isomorphic up to shift and
+meets every indecomposable finite graded projective up to shift gives a
+$`\mathbb{Z}[q,q^{-1}]`-basis of the Laurent Grothendieck group, whose basis vector at $`i` is the
+class $`[P(i)]`. -/
 noncomputable def gradedIndecomposableProjectiveClassBasis (hind : ∀ i, Indecomposable (P i))
     (hnoniso : Pairwise fun i j ↦ ∀ d, IsEmpty (P i ≅
       ⟨(P j).obj.shiftObj d, gradedFiniteProjectiveModules_shiftObj (P j).property d⟩))
@@ -335,7 +350,8 @@ noncomputable def gradedIndecomposableProjectiveClassBasis (hind : ∀ i, Indeco
   Module.Basis.mk (linearIndependent_laurentK0_projective P hind hnoniso)
     (span_range_laurentK0_projective_of_eq_top P hP).ge
 
-/-- The basis vector of `TauCeti.gradedIndecomposableProjectiveClassBasis` at `i` is `[P i]`. -/
+/-- The basis vector of {name}`TauCeti.gradedIndecomposableProjectiveClassBasis` at {lean}`i` is
+{lean}`[P i]`. -/
 @[simp]
 theorem gradedIndecomposableProjectiveClassBasis_apply (hind : ∀ i, Indecomposable (P i))
     (hnoniso : Pairwise fun i j ↦ ∀ d, IsEmpty (P i ≅

@@ -10,27 +10,31 @@ public import TauCeti.CategoryTheory.Simple.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.Dimension.DivisionRing
 public import Mathlib.CategoryTheory.Preadditive.Schur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple submodules and quotients of finite graded modules
 
-A nonzero graded module finite-dimensional over its scalar field admits a graded surjection
-onto a simple object. No finite-dimensionality or positivity assumption on the algebra is
-needed. These quotients detect nonzero finite graded modules, in particular the degree
-quotients of terms of minimal resolutions. Dually, every nonzero finite-dimensional graded
-module contains a simple graded submodule (`TauCeti.GradedModuleCat.exists_simple_submodule`),
-which detects nonvanishing of its graded socle.
+A nonzero graded module finite-dimensional over its scalar field admits a graded surjection onto a
+simple object. No finite-dimensionality or positivity assumption on the algebra is needed. These
+quotients detect nonzero finite graded modules, in particular the degree quotients of terms of
+minimal resolutions. Dually, every nonzero finite-dimensional graded module contains a simple graded
+submodule ({forward}`TauCeti.GradedModuleCat.exists_simple_submodule`), which detects nonvanishing
+of its graded socle.
 
-A finite-dimensional graded module `X` also has only finitely many simple quotients up to
+A finite-dimensional graded module $`X` also has only finitely many simple quotients up to
 isomorphism: there is a finite family of finite-dimensional simple graded modules such that every
-simple graded module receiving a nonzero morphism from `X` is isomorphic to a member
-(`TauCeti.GradedModuleCat.exists_fin_family_iso_of_ne_zero_to_simple`). This bounds the simple
-graded modules of an algebra by those of a finite-dimensional quotient.
+simple graded module receiving a nonzero morphism from $`X` is isomorphic to a member
+({forward}`TauCeti.GradedModuleCat.exists_fin_family_iso_of_ne_zero_to_simple`). This bounds the
+simple graded modules of an algebra by those of a finite-dimensional quotient.
 
 ## References
 
-* `TauCeti.span_range_laurentK0_of_eq_top`, for the graded simple-class spanning argument.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
+* {name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.SimpleBasis")}`TauCeti.span_range_laurentK0_of_eq_top`,
+  for the graded simple-class spanning argument.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
 -/
 
 public section
@@ -126,12 +130,12 @@ theorem exists_simple_quotient (M : GradedModuleCat.{v} 𝒜) [Module.Finite k M
     have : Epi (cokernelπ i) := (epi_iff_surjective _).mpr (Submodule.mkQ_surjective _)
     exact ⟨N, cokernelπ i ≫ f, hN, hsN, inferInstance⟩
 
-/-- **A finite-dimensional graded module has finitely many simple targets.** For `X`
-finite-dimensional over the field `k`, there is a finite family of finite-dimensional simple graded
-modules such that every simple graded module receiving a nonzero morphism from `X`, that is,
-every simple quotient of `X`, is isomorphic to a member of the family. (The proof collects the
-composition factors of `X`, but the statement only records this coverage of simple quotients.)
-No shifts are involved, and nothing is assumed about the algebra. -/
+/-- *A finite-dimensional graded module has finitely many simple targets.* For {lean}`X`
+finite-dimensional over the field {lean}`k`, there is a finite family of finite-dimensional simple
+graded modules such that every simple graded module receiving a nonzero morphism from {lean}`X`,
+that is, every simple quotient of {lean}`X`, is isomorphic to a member of the family. (The proof
+collects the composition factors of {lean}`X`, but the statement only records this coverage of
+simple quotients.) No shifts are involved, and nothing is assumed about the algebra. -/
 theorem exists_fin_family_iso_of_ne_zero_to_simple (X : GradedModuleCat.{v} 𝒜)
     [Module.Finite k X] :
     ∃ (r : ℕ) (S : Fin r → GradedModuleCat.{v} 𝒜), (∀ i, Module.Finite k (S i) ∧ Simple (S i)) ∧

@@ -10,34 +10,38 @@ public import TauCeti.RingTheory.GradedAlgebra.Trivial
 import TauCeti.Algebra.Category.GradedModuleCat.Reduction
 import TauCeti.Algebra.Category.GradedModuleCat.Projective
 import TauCeti.LinearAlgebra.Graded.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a projective graded module from its fibre
 
-For a nonnegatively graded augmented algebra `A` whose augmentation removes the positive-degree
-part, a bounded-below projective graded module `M` is extended from its fibre `Q`, provided that
-fibre is projective over the coefficient ring `k`. A homogeneous section of the fibre map
-induces the isomorphism `A ⊗[k] Q ≃ M` by scalar extension.
+For a nonnegatively graded augmented algebra $`A` whose augmentation removes the positive-degree
+part, a bounded-below projective graded module $`M` is extended from its fibre $`Q`, provided that
+fibre is projective over the coefficient ring $`k`. A homogeneous section of the fibre map
+induces the isomorphism $`A \otimes_{k} Q \simeq M` by scalar extension.
 
-The fibre `Q` is graded over the trivially graded `k`, and `A ⊗[k] Q` carries the total-degree
-grading of `TauCeti.GradedModuleCat.extendScalars`. The comparison is the morphism that the
-extension-restriction adjunction attaches to the section. Its isomorphism property comes from the
-criterion of `GradedModuleCat.Reduction`, and the homogeneous section is chosen with
-`InternalGrading.homogeneousPart`. All coefficient rings are commutative; neither freeness nor a
-field hypothesis is required.
+The fibre $`Q` is graded over the trivially graded $`k`, and $`A \otimes_{k} Q` carries the
+total-degree grading of {name}`TauCeti.GradedModuleCat.extendScalars`. The comparison is the
+morphism that the extension-restriction adjunction attaches to the section. Its isomorphism property
+comes from the criterion of {module}`TauCeti.Algebra.Category.GradedModuleCat.Reduction`, and the
+homogeneous section is chosen with
+{name (full := TauCeti.InternalGrading.homogeneousPart)}`InternalGrading.homogeneousPart`. All
+coefficient rings are commutative; neither freeness nor a field hypothesis is required.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.bijective_liftBaseChange_of_fiber`: a homogeneous section of the
+* {forward}`TauCeti.GradedModuleCat.bijective_liftBaseChange_of_fiber`: a homogeneous section of the
   fibre map of a bounded-below projective graded module extends to a bijection
-  `A ⊗[k] Q → M`.
-* `TauCeti.GradedModuleCat.exists_tensorProduct_equiv_of_projective_fiber`: a bounded-below
+  $`A \otimes_{k} Q \to M`.
+* {forward}`TauCeti.GradedModuleCat.exists_tensorProduct_equiv_of_projective_fiber`: a bounded-below
   projective graded module is isomorphic, preserving degrees, to the scalar extension of its
   projective fibre, compatibly with the fibre map.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
 -/
 
 public section
@@ -60,7 +64,7 @@ variable {k A M Q : Type u} [CommRing k] [CommRing A] [Algebra k A]
 
 omit [GradedAlgebra 𝒜] in
 /-- A fibre map whose kernel is the positive-degree action is compatible with the augmentation:
-`q (a • x) = ε a • q x`. -/
+{lean}`q (a • x) = ε a • q x`. -/
 private theorem fiber_map_smul (ε : A →ₐ[k] k) (q : M →ₗ[k] Q)
     (hqker : LinearMap.ker q = (⨆ (i : ℤ) (_ : 0 < i), 𝒜 i) • (⊤ : Submodule k M))
     (hε : ∀ a, a - algebraMap k A (ε a) ∈ ⨆ (i : ℤ) (_ : 0 < i), 𝒜 i) (a : A) (x : M) :
@@ -91,8 +95,8 @@ private theorem sub_one_tmul_liftBaseChange_mem_positive
   | add x y hx hy => simpa only [map_add, TensorProduct.tmul_add, add_sub_add_comm] using
       Submodule.add_mem _ hx hy
 
-/-- The degree-zero comparison `A ⊗[k] Q ⟶ M` attached by the extension-restriction adjunction
-to a homogeneous section `σ` of the fibre map. -/
+/-- The degree-zero comparison $`A \otimes_{k} Q \longrightarrow M` attached by the
+extension-restriction adjunction to a homogeneous section {lean}`σ` of the fibre map. -/
 private abbrev fiberComparison (σ : Q →ₗ[k] M)
     (hσ : LinearMap.IsHomogeneous σ H.piece G.piece 0) :
     (extendScalars (algebraMap_mem_of_mem_trivialGrading 𝒜)).obj (ofInternalGrading H) ⟶
@@ -124,8 +128,9 @@ private theorem fiberComparison_hom (σ : Q →ₗ[k] M)
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 /-- A homogeneous section of the fibre map of a bounded-below projective graded module over a
-nonnegatively graded algebra extends to a bijection `A ⊗[k] Q → M`. The augmentation `ε`
-removes precisely the positive-degree scalar part, and the fibre map `q` has kernel `A₊ M`. -/
+nonnegatively graded algebra extends to a bijection $`A \otimes_{k} Q \to M`. The augmentation
+{lean}`ε` removes precisely the positive-degree scalar part, and the fibre map {lean}`q` has kernel
+$`A_+ M`. -/
 theorem bijective_liftBaseChange_of_fiber [Module.Projective A M]
     (ε : A →ₐ[k] k) (q : M →ₗ[k] Q) (σ : Q →ₗ[k] M)
     (hσ : LinearMap.IsHomogeneous σ H.piece G.piece 0)
@@ -175,9 +180,9 @@ theorem bijective_liftBaseChange_of_fiber [Module.Projective A M]
 /-- A bounded-below projective graded module over a nonnegatively graded algebra is a scalar
 extension of its fibre. The equivalence preserves total degree and induces the identity on the
 fibre. The fibre is specified by a surjective homogeneous map with kernel the positive-degree
-action. Projectivity of the fibre over `k` is assumed, rather than derived from that of `M`,
-because deriving it needs the identification of the fibre with the base change of `M` along
-the augmentation, which this file does not provide. -/
+action. Projectivity of the fibre over {lean}`k` is assumed, rather than derived from that of
+{lean}`M`, because deriving it needs the identification of the fibre with the base change of
+{lean}`M` along the augmentation, which this file does not provide. -/
 theorem exists_tensorProduct_equiv_of_projective_fiber
     [Module.Projective A M] [Module.Projective k Q]
     (ε : A →ₐ[k] k) (q : M →ₗ[k] Q)

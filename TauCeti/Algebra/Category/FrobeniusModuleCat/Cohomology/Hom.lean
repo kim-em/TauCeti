@@ -10,38 +10,46 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.Cohomology.Basic
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Dual
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Matrix.Basic
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.SemilinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius cohomology of internal homs
 
-Let `σ` be a ring automorphism of a commutative ring `R`, and let `N` and `M` be linearized
-Frobenius modules over `(R, σ)` with invertible Frobenius maps `Φ_N` and `Φ_M`. The `R`-linear maps
-`N →ₗ[R] M` carry the difference operator `f ↦ Φ_M ∘ f ∘ Φ_N⁻¹ - f`, linear over the fixed ring
-`R^{σ = 1}`.
+Let $`\sigma` be a ring automorphism of a commutative ring $`R`, and let $`N` and $`M` be linearized
+Frobenius modules over $`(R, \sigma)` with invertible Frobenius maps $`\Phi_N` and $`\Phi_M`. The
+$`R`-linear maps $`\operatorname{Hom}_R(N, M)` carry the difference operator
+$`f \mapsto \Phi_M \circ f \circ \Phi_N^{-1} - f`, linear over the fixed ring $`R^{\sigma = 1}`.
 
-When `N` is finite projective over `R`, the canonical isomorphism `N^∨ ⊗ M ≃ Hom_R(N, M)`
-(`dualTensorHomEquiv`) carries the operator `F^∨ ⊗ F - 1` of the Frobenius module `N.dual ⊗ M`
-to this difference operator, so it identifies the kernel and cokernel of the two operators.
+When $`N` is finite projective over $`R`, the canonical isomorphism
+$`N^\vee \otimes M \simeq \operatorname{Hom}_R(N, M)` ({name}`dualTensorHomEquiv`) carries the
+operator $`F^\vee \otimes F - 1` of the Frobenius module $`N^\vee \otimes M` to this difference
+operator, so it identifies the kernel and cokernel of the two operators.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusModuleCat.homFrobeniusSubOne`: the difference operator
-  `f ↦ Φ_M ∘ f ∘ Φ_N⁻¹ - f` on `N →ₗ[R] M`, natural in `M`
-  (`TauCeti.FrobeniusModuleCat.comp_homFrobeniusSubOne`).
-* `TauCeti.FrobeniusModuleCat.dualTensorHomLinearEquiv`: Mathlib's `dualTensorHomEquiv`, typed on
-  the underlying module of `N.dual ⊗ M`.
-* `TauCeti.FrobeniusModuleCat.dualTensorEquivKerHom`: `ker (F^∨ ⊗ F - 1) ≃ ker homFrobeniusSubOne`.
-* `TauCeti.FrobeniusModuleCat.dualTensorEquivCokerHom`: the corresponding isomorphism of cokernels.
+* {forward}`TauCeti.FrobeniusModuleCat.homFrobeniusSubOne`: the difference operator
+  $`f \mapsto \Phi_M \circ f \circ \Phi_N^{-1} - f` on $`\operatorname{Hom}_R(N, M)`, natural in
+  $`M` ({forward}`TauCeti.FrobeniusModuleCat.comp_homFrobeniusSubOne`).
+* {forward}`TauCeti.FrobeniusModuleCat.dualTensorHomLinearEquiv`: Mathlib's
+  {name}`dualTensorHomEquiv`, typed on the underlying module of $`N^\vee \otimes M`.
+* {forward}`TauCeti.FrobeniusModuleCat.dualTensorEquivKerHom`:
+  $`\ker(F^\vee \otimes F - 1) \simeq \ker(\operatorname{homFrobeniusSubOne})`.
+* {forward}`TauCeti.FrobeniusModuleCat.dualTensorEquivCokerHom`: the corresponding isomorphism of
+  cokernels.
 
 ## Main results
 
-* `TauCeti.FrobeniusModuleCat.homFrobeniusSubOne_hom_eq_zero`: the operator vanishes on the
+* {forward}`TauCeti.FrobeniusModuleCat.homFrobeniusSubOne_hom_eq_zero`: the operator vanishes on the
   underlying map of a morphism.
-* `TauCeti.FrobeniusModuleCat.toMatrix_homFrobeniusSubOne`: in finite bases with system matrices
-  `A_N` and `A_M`, `homFrobeniusSubOne N M` acts on matrices by `X ↦ A_M⁻¹ σ(X) A_N - X`.
-* `TauCeti.FrobeniusModuleCat.dualTensorHomLinearEquiv_frobeniusSubOne`:
-  `dualTensorHomLinearEquiv` intertwines `(N.dual ⊗ M).frobeniusSubOne` with
-  `homFrobeniusSubOne N M`.
+* {forward}`TauCeti.FrobeniusModuleCat.toMatrix_homFrobeniusSubOne`: in finite bases with system
+  matrices $`A_N` and $`A_M`, $`\operatorname{homFrobeniusSubOne}(N, M)` acts on matrices by
+  $`X \mapsto A_M^{-1} \sigma(X) A_N - X`.
+* {forward}`TauCeti.FrobeniusModuleCat.dualTensorHomLinearEquiv_frobeniusSubOne`:
+  {forward (full := TauCeti.FrobeniusModuleCat.dualTensorHomLinearEquiv)}`dualTensorHomLinearEquiv`
+  intertwines the operator $`F^\vee \otimes F - 1` on $`N^\vee \otimes M` with
+  $`\operatorname{homFrobeniusSubOne}(N, M)`.
 
 ## References
 
@@ -65,7 +73,8 @@ variable {R : Type u} [CommRing R] {σ : R ≃+* R}
 
 section HomDiff
 
-/-- The difference operator `f ↦ Φ_M ∘ f ∘ Φ_N⁻¹ - f` on `R`-linear maps `N →ₗ[R] M`. -/
+/-- The difference operator $`f \mapsto \Phi_M \circ f \circ \Phi_N^{-1} - f` on {lean}`R`-linear
+maps $`\operatorname{Hom}_R(N, M)`. -/
 def homFrobeniusSubOne (N M : FrobeniusModuleCat (σ : R →+* R)) :
     (N.carrier →ₗ[R] M.carrier) →ₗ[(σ : R →+* R).eqLocus (RingHom.id R)]
       (N.carrier →ₗ[R] M.carrier) where
@@ -98,7 +107,7 @@ theorem homFrobeniusSubOne_apply {N M : FrobeniusModuleCat (σ : R →+* R)}
     homFrobeniusSubOne N M f n = M.frobenius (f (N.frobeniusEquiv.symm n)) - f n :=
   (rfl)
 
-/-- `homFrobeniusSubOne` commutes with composition by a morphism of Frobenius modules. -/
+/-- {name}`homFrobeniusSubOne` commutes with composition by a morphism of Frobenius modules. -/
 theorem comp_homFrobeniusSubOne {N M M' : FrobeniusModuleCat (σ : R →+* R)} (f : M ⟶ M')
     (g : N.carrier →ₗ[R] M.carrier) :
     f.hom.f.hom ∘ₗ homFrobeniusSubOne N M g = homFrobeniusSubOne N M' (f.hom.f.hom ∘ₗ g) := by
@@ -122,8 +131,9 @@ variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq
   {N M : FrobeniusModuleCat (σ : R →+* R)} (b : Module.Basis ι R N.carrier)
   (c : Module.Basis κ R M.carrier)
 
-/-- In finite bases `b` of `N` and `c` of `M`, with system matrices `A_N` and `A_M`, the
-difference operator `f ↦ Φ_M ∘ f ∘ Φ_N⁻¹ - f` acts on matrices by `X ↦ A_M⁻¹ σ(X) A_N - X`. -/
+/-- In finite bases {lean}`b` of {lean}`N` and {lean}`c` of {lean}`M`, with system matrices $`A_N`
+and $`A_M`, the difference operator $`f \mapsto \Phi_M \circ f \circ \Phi_N^{-1} - f` acts on
+matrices by $`X \mapsto A_M^{-1} \sigma(X) A_N - X`. -/
 theorem toMatrix_homFrobeniusSubOne (f : N.carrier →ₗ[R] M.carrier) :
     LinearMap.toMatrix b c (homFrobeniusSubOne N M f) =
       ((M.systemMatrix c)⁻¹).val * (LinearMap.toMatrix b c f).map σ *
@@ -159,12 +169,14 @@ section DualTensor
 variable (N M : FrobeniusModuleCat (σ : R →+* R))
   [Module.Finite R N.carrier] [Module.Projective R N.carrier]
 
-/-- The canonical isomorphism `N^∨ ⊗ M ≃ Hom_R(N, M)` of Mathlib's `dualTensorHomEquiv`, typed on
-the underlying module of the Frobenius module `N.dual ⊗ M`. -/
+/-- The canonical isomorphism $`N^\vee \otimes M \simeq \operatorname{Hom}_R(N, M)` of Mathlib's
+{name}`dualTensorHomEquiv`, typed on the underlying module of the Frobenius module
+{lean}`N.dual ⊗ M`. -/
 def dualTensorHomLinearEquiv : (N.dual ⊗ M).carrier ≃ₗ[R] (N.carrier →ₗ[R] M.carrier) :=
   dualTensorHomEquiv R N.carrier M.carrier
 
-/-- `dualTensorHomLinearEquiv` agrees with Mathlib's `dualTensorHomEquiv` on elements. -/
+/-- {name}`dualTensorHomLinearEquiv` agrees with Mathlib's {name}`dualTensorHomEquiv` on elements.
+-/
 theorem dualTensorHomLinearEquiv_apply (x : (N.dual ⊗ M).carrier) :
     dualTensorHomLinearEquiv N M x = dualTensorHomEquiv R N.carrier M.carrier x :=
   (rfl)
@@ -175,8 +187,9 @@ theorem dualTensorHomLinearEquiv_tmul (f : Module.Dual R N.carrier) (m : M.carri
     dualTensorHomLinearEquiv N M ((f : N.dual.carrier) ⊗ₜ[R] m) n = f n • m :=
   (rfl)
 
-/-- Under `dualTensorHomLinearEquiv`, the operator `F^∨ ⊗ F - 1` on `N^∨ ⊗ M` becomes
-`f ↦ Φ_M ∘ f ∘ Φ_N⁻¹ - f` on `N →ₗ[R] M`. -/
+/-- Under {name}`dualTensorHomLinearEquiv`, the operator $`F^\vee \otimes F - 1` on
+{lean}`N.dual ⊗ M` becomes $`f \mapsto \Phi_M \circ f \circ \Phi_N^{-1} - f` on
+$`\operatorname{Hom}_R(N, M)`. -/
 theorem dualTensorHomLinearEquiv_frobeniusSubOne (x : (N.dual ⊗ M).carrier) :
     dualTensorHomLinearEquiv N M ((N.dual ⊗ M).frobeniusSubOne x) =
       homFrobeniusSubOne N M (dualTensorHomLinearEquiv N M x) := by
@@ -201,7 +214,8 @@ theorem dualTensorHomLinearEquiv_frobeniusSubOne (x : (N.dual ⊗ M).carrier) :
       N.dualFrobenius_apply_frobenius, N.frobenius_frobeniusEquiv_symm, LinearMap.map_smulₛₗ]
   | add x y hx hy => erw [map_add, map_add, map_add, map_add, hx, hy]
 
-/-- Linear isomorphism between `ker (F^∨ ⊗ F - 1)` and `ker (homFrobeniusSubOne N M)`. -/
+/-- Linear isomorphism between $`\ker(F^\vee \otimes F - 1)` and
+$`\ker(\operatorname{homFrobeniusSubOne}(N, M))`. -/
 def dualTensorEquivKerHom :
     LinearMap.ker (N.dual ⊗ M).frobeniusSubOne ≃ₗ[(σ : R →+* R).eqLocus (RingHom.id R)]
       LinearMap.ker (homFrobeniusSubOne N M) where
@@ -224,8 +238,8 @@ theorem coe_dualTensorEquivKerHom_apply (x : LinearMap.ker (N.dual ⊗ M).froben
       dualTensorHomLinearEquiv N M x.val :=
   (rfl)
 
-/-- Linear isomorphism between `(N^∨ ⊗ M) ⧸ (F^∨ ⊗ F - 1)` and the cokernel of
-`homFrobeniusSubOne N M`. -/
+/-- Linear isomorphism between $`(N^\vee \otimes M) / (F^\vee \otimes F - 1)` and the cokernel of
+{lean}`homFrobeniusSubOne N M`. -/
 def dualTensorEquivCokerHom :
     ((N.dual ⊗ M).carrier ⧸ LinearMap.range (N.dual ⊗ M).frobeniusSubOne)
         ≃ₗ[(σ : R →+* R).eqLocus (RingHom.id R)]

@@ -13,44 +13,54 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import TauCeti.CategoryTheory.Equivalence.Pow
 public import TauCeti.CategoryTheory.GradedObject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded vector spaces
 
-Let `k` be a field. We use Mathlib's canonical category
-`GradedObjectWithShift (-1) (ModuleCat k)` of `ℤ`-graded vector spaces. Its canonical shift
-`shiftEquiv _ 1` moves every piece up by one degree, `(V{1})ᵢ = V_{i-1}`, and is a `k`-linear
-autoequivalence; the pointwise abelian and linear structures come from
-`TauCeti.CategoryTheory.GradedObject`.
+Let $`k` be a field. We use Mathlib's canonical category
+{name}`CategoryTheory.GradedObjectWithShift` with shift $`-1` over {name}`ModuleCat` $`k` of
+$`\mathbb{Z}`-graded vector spaces. Its canonical shift
+{name (full := CategoryTheory.shiftEquiv)}`shiftEquiv` by $`1` moves every piece up by one degree,
+$`(V\{1\})_i = V_{i-1}`, and is a $`k`-linear autoequivalence; the pointwise abelian and linear
+structures come from {module}`TauCeti.CategoryTheory.GradedObject`.
 
-The one-dimensional space `M = k` placed in degree `0` is projective, its morphisms into `V` are
-the degree-zero piece `V₀`, and it is not isomorphic to any of its shifts `M{j}` with `j ≠ 0`.
-Forgetting the grading is Mathlib's `GradedObject.total`, the functor `U` taking the direct sum
-`⨁ᵢ Vᵢ` of the pieces; it is invariant under the shift, `{1} ⋙ U ≅ U`, and `U M ≅ k`.
+The one-dimensional space $`M = k` placed in degree $`0` is projective, its morphisms into $`V` are
+the degree-zero piece $`V_0`, and it is not isomorphic to any of its shifts $`M\{j\}` with
+$`j \ne 0`. Forgetting the grading is Mathlib's
+{name (full := CategoryTheory.GradedObject.total)}`GradedObject.total`, the functor $`U` taking the
+direct sum $`\bigoplus_i V_i` of the pieces; it is invariant under the shift,
+$`\{1\} \ggg U \cong U`, and $`U M \cong k`.
 
 ## Main definitions
 
-* `TauCeti.GradedVectorSpace k` and `TauCeti.GradedVectorSpace.shift k`: the category of
-  `ℤ`-graded vector spaces and its grading shift, abbreviations for Mathlib's canonical
-  `GradedObjectWithShift (-1) (ModuleCat k)` and `shiftEquiv _ 1`.
-* `TauCeti.GradedVectorSpace.unit k`: the field `k` placed in degree `0`, given by Mathlib's
-  canonical `GradedObject.single₀` applied to `k`.
-* `TauCeti.GradedVectorSpace.homUnitLinearEquiv`: morphisms out of `unit k` are the degree-zero
-  piece of the target.
-* `TauCeti.GradedVectorSpace.shiftCompTotalIso` (`{1} ⋙ U ≅ U`) and
-  `TauCeti.GradedVectorSpace.totalObjUnitIso` (`U M ≅ k`), for `U = GradedObject.total ℤ _`.
+* {forward}`TauCeti.GradedVectorSpace` $`k` and {forward}`TauCeti.GradedVectorSpace.shift` $`k`: the
+  category of $`\mathbb{Z}`-graded vector spaces and its grading shift, abbreviations for Mathlib's
+  canonical {name}`CategoryTheory.GradedObjectWithShift` $`(-1)` of {name}`ModuleCat` over $`k` and
+  {name (full := CategoryTheory.shiftEquiv)}`shiftEquiv` by $`1`.
+* {forward}`TauCeti.GradedVectorSpace.unit` $`k`: the field $`k` placed in degree $`0`, given by
+  Mathlib's canonical {name (full := CategoryTheory.GradedObject.single₀)}`GradedObject.single₀`
+  applied to $`k`.
+* {forward}`TauCeti.GradedVectorSpace.homUnitLinearEquiv`: morphisms out of
+  {forward}`TauCeti.GradedVectorSpace.unit` $`k` are the degree-zero piece of the target.
+* {forward}`TauCeti.GradedVectorSpace.shiftCompTotalIso` ($`\{1\} \ggg U \cong U`) and
+  {forward}`TauCeti.GradedVectorSpace.totalObjUnitIso` ($`U M \cong k`), for
+  $`U` = {name (full := CategoryTheory.GradedObject.total)}`GradedObject.total` over ℤ.
 
 ## Main results
 
-* `TauCeti.GradedVectorSpace.nonempty_iso_shift_pow_obj`: `(V{j})ᵢ ≅ V_{i-j}`.
-* `TauCeti.GradedVectorSpace.finrank_hom_unit_shift_pow`: `dim_k Hom(M, M{j})` is `1` for
-  `j = 0` and `0` otherwise; consequently `M{j} ≇ M` for `j ≠ 0`
-  (`TauCeti.GradedVectorSpace.isEmpty_iso_unit_shift_pow`).
+* {forward}`TauCeti.GradedVectorSpace.nonempty_iso_shift_pow_obj`: $`(V\{j\})_i \cong V_{i-j}`.
+* {forward}`TauCeti.GradedVectorSpace.finrank_hom_unit_shift_pow`:
+  $`\dim_k \operatorname{Hom}(M, M\{j\})` is $`1` for $`j = 0` and $`0` otherwise; consequently
+  $`M\{j\} \not\cong M` for $`j \ne 0`
+  ({forward}`TauCeti.GradedVectorSpace.isEmpty_iso_unit_shift_pow`).
 
 ## References
 
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
-  Combinatorial Theory, Series A* **185** (2022), Section 2.2, for the shift convention.
+  Combinatorial Theory, Series A* *185* (2022), Section 2.2, for the shift convention.
 -/
 
 public section
@@ -63,20 +73,21 @@ universe u
 
 variable (k : Type u) [Field k]
 
-/-- The category of **`ℤ`-graded vector spaces** over `k`: Mathlib's canonical category of graded
-objects `GradedObjectWithShift (-1) (ModuleCat k)`, whose shift raises every degree by one. -/
+/-- The category of *$`\mathbb{Z}`-graded vector spaces* over {lean}`k`: Mathlib's canonical
+category of graded objects {lean}`GradedObjectWithShift (-1) (ModuleCat k)`, whose shift raises
+every degree by one. -/
 abbrev GradedVectorSpace : Type (u + 1) :=
   GradedObjectWithShift (-1 : ℤ) (ModuleCat.{u} k)
 
 namespace GradedVectorSpace
 
-/-- The **grading shift** `V ↦ V{1}` on graded vector spaces, `(V{1})ᵢ = V_{i-1}`: Mathlib's
-canonical shift by `1`, a `k`-linear autoequivalence. -/
+/-- The *grading shift* $`V \mapsto V\{1\}` on graded vector spaces, $`(V\{1\})_i = V_{i-1}`:
+Mathlib's canonical shift by $`1`, a {lean}`k`-linear autoequivalence. -/
 abbrev shift : GradedVectorSpace k ≌ GradedVectorSpace k :=
   shiftEquiv (GradedVectorSpace k) (1 : ℤ)
 
-/-- **The iterated shift reindexes the grading**: the piece of `V{j}` in degree `i` is isomorphic
-to the piece of `V` in degree `i - j`. -/
+/-- *The iterated shift reindexes the grading*: the piece of $`V\{j\}` in degree {lean}`i` is
+isomorphic to the piece of {lean}`V` in degree $`i - j`. -/
 theorem nonempty_iso_shift_pow_obj (j : ℤ) (V : GradedVectorSpace k) (i : ℤ) :
     Nonempty ((((shift k) ^ j).functor.obj V) i ≅ V (i - j)) := by
   induction j using Int.induction_on generalizing V with
@@ -96,23 +107,25 @@ theorem nonempty_iso_shift_pow_obj (j : ℤ) (V : GradedVectorSpace k) (i : ℤ)
     congr 1
     omega
 
-/-- The **graded vector space `k` placed in degree `0`**, defined as Mathlib's canonical
-single-degree graded object. It is characterized by `unitObjZeroIso` and `isZero_unit_obj`. -/
+/-- The *graded vector space {lean}`k` placed in degree $`0`*, defined as Mathlib's canonical
+single-degree graded object. It is characterized by {forward}`unitObjZeroIso` and
+{forward}`isZero_unit_obj`. -/
 noncomputable def unit : GradedVectorSpace k :=
   (GradedObject.single₀ ℤ).obj (ModuleCat.of k k)
 
-/-- `unit k` is Mathlib's single-degree graded object `k` in degree `0`. -/
+/-- {lean}`unit k` is Mathlib's single-degree graded object {lean}`k` in degree $`0`. -/
 theorem unit_def : unit k = (GradedObject.single₀ ℤ).obj (ModuleCat.of k k) := (rfl)
 
-/-- The piece of `unit k` in degree `0` is the field `k`, as an object of `ModuleCat k`. -/
+/-- The piece of {lean}`unit k` in degree $`0` is the field {lean}`k`, as an object of
+{lean}`ModuleCat k`. -/
 noncomputable def unitObjZeroIso : unit k 0 ≅ ModuleCat.of k k :=
   GradedObject.singleObjApplyIso (0 : ℤ) (ModuleCat.of k k)
 
-/-- The piece of `unit k` in degree `0` is the field `k`. -/
+/-- The piece of {lean}`unit k` in degree $`0` is the field {lean}`k`. -/
 noncomputable def unitObjZeroLinearEquiv : (unit k 0 : Type u) ≃ₗ[k] k :=
   (unitObjZeroIso k).toLinearEquiv
 
-/-- The pieces of `unit k` away from degree `0` vanish. -/
+/-- The pieces of {lean}`unit k` away from degree $`0` vanish. -/
 theorem isZero_unit_obj {i : ℤ} (hi : i ≠ 0) : IsZero (unit k i) :=
   (GradedObject.isInitialSingleObjApply 0 (ModuleCat.of k k) i hi).isZero
 
@@ -143,14 +156,14 @@ private theorem homUnitHomLinearEquiv_symm_apply_zero
     (homUnitHomLinearEquiv k V).symm f 0 = (unitObjZeroIso k).hom ≫ f := by
   simp [homUnitHomLinearEquiv]
 
-/-- **Morphisms out of `unit k` are the degree-zero piece** of the target: a morphism is
-determined by the image of `1` in degree `0`. -/
+/-- *Morphisms out of {lean}`unit k` are the degree-zero piece* of the target: a morphism is
+determined by the image of $`1` in degree $`0`. -/
 noncomputable def homUnitLinearEquiv (V : GradedVectorSpace k) :
     (unit k ⟶ V) ≃ₗ[k] V 0 :=
   (homUnitHomLinearEquiv k V).trans
     (ModuleCat.homLinearEquiv.trans (LinearMap.ringLmapEquivSelf k k _))
 
-/-- `homUnitLinearEquiv` evaluates the degree-zero component of a morphism at `1 ∈ k`. -/
+/-- {name}`homUnitLinearEquiv` evaluates the degree-zero component of a morphism at $`1 \in k`. -/
 @[simp]
 theorem homUnitLinearEquiv_apply {V : GradedVectorSpace k} (f : unit k ⟶ V) :
     homUnitLinearEquiv k V f = (f 0).hom ((unitObjZeroLinearEquiv k).symm 1) := by
@@ -159,8 +172,8 @@ theorem homUnitLinearEquiv_apply {V : GradedVectorSpace k} (f : unit k ⟶ V) :
   -- definition.
   rfl
 
-/-- The degree-zero component of the morphism out of `unit k` corresponding to `v ∈ V₀` is the
-identification `unit k 0 ≅ k` followed by `c ↦ c • v`. -/
+/-- The degree-zero component of the morphism out of {lean}`unit k` corresponding to $`v \in V_0` is
+the identification {lean}`unit k 0` $`\cong k` followed by $`c \mapsto c \cdot v`. -/
 @[simp]
 theorem homUnitLinearEquiv_symm_apply_zero {V : GradedVectorSpace k} (v : V 0) :
     (homUnitLinearEquiv k V).symm v 0 =
@@ -170,8 +183,8 @@ theorem homUnitLinearEquiv_symm_apply_zero {V : GradedVectorSpace k} (v : V 0) :
   -- definition; `LinearMap.toSpanSingleton k _ v` is `LinearMap.smulRight 1 v` by definition.
   rfl
 
-/-- `unit k` is projective because epimorphisms of graded objects are componentwise epimorphisms
-and the one-dimensional module `k` is projective. -/
+/-- {lean}`unit k` is projective because epimorphisms of graded objects are componentwise
+epimorphisms and the one-dimensional module {lean}`k` is projective. -/
 instance : Projective (unit k) where
   factors {E X} f e _ := by
     let _ : Epi ((piEquivalenceFunctorDiscrete ℤ (ModuleCat.{u} k)).functor.map e) :=
@@ -190,7 +203,7 @@ instance : Projective (unit k) where
       homUnitHomLinearEquiv_symm_apply_zero, Category.assoc, Iso.inv_hom_id_assoc, hg,
       homUnitHomLinearEquiv_apply]
 
-/-- Every piece of `unit k` is finite-dimensional. -/
+/-- Every piece of {lean}`unit k` is finite-dimensional. -/
 theorem finiteDimensional_unit_obj (i : ℤ) : FiniteDimensional k (unit k i) := by
   by_cases hi : i = 0
   · subst hi
@@ -198,7 +211,8 @@ theorem finiteDimensional_unit_obj (i : ℤ) : FiniteDimensional k (unit k i) :=
   · have := ModuleCat.subsingleton_of_isZero (isZero_unit_obj k hi)
     infer_instance
 
-/-- The piece of `unit k` in degree `i` has dimension `1` if `i = 0` and `0` otherwise. -/
+/-- The piece of {lean}`unit k` in degree {lean}`i` has dimension $`1` if $`i = 0` and $`0`
+otherwise. -/
 @[simp]
 theorem finrank_unit_obj (i : ℤ) :
     Module.finrank k (unit k i) = if i = 0 then 1 else 0 := by
@@ -208,15 +222,16 @@ theorem finrank_unit_obj (i : ℤ) :
   · have := ModuleCat.subsingleton_of_isZero (isZero_unit_obj k hi)
     exact Module.finrank_zero_of_subsingleton
 
-/-- The morphisms from `M = unit k` to its shift `M{j}` are the piece of `M` in degree `-j`. -/
+/-- The morphisms from $`M` = {lean}`unit k` to its shift $`M\{j\}` are the piece of $`M` in degree
+$`-j`. -/
 theorem nonempty_linearEquiv_hom_unit_shift_pow (j : ℤ) :
     Nonempty ((unit k ⟶ ((shift k) ^ j).functor.obj (unit k)) ≃ₗ[k] unit k (-j)) := by
   obtain ⟨φ⟩ := nonempty_iso_shift_pow_obj k j (unit k) 0
   rw [zero_sub] at φ
   exact ⟨(homUnitLinearEquiv k _).trans φ.toLinearEquiv⟩
 
-/-- **The degree-zero morphisms `Hom(M, M{j})`** between `M = unit k` and its shifts: they form a
-one-dimensional space for `j = 0` and vanish otherwise. -/
+/-- *The degree-zero morphisms $`\operatorname{Hom}(M, M\{j\})`* between $`M` = {lean}`unit k` and
+its shifts: they form a one-dimensional space for $`j = 0` and vanish otherwise. -/
 @[simp]
 theorem finrank_hom_unit_shift_pow (j : ℤ) :
     Module.finrank k (unit k ⟶ ((shift k) ^ j).functor.obj (unit k)) =
@@ -225,8 +240,9 @@ theorem finrank_hom_unit_shift_pow (j : ℤ) :
   rw [φ.finrank_eq, finrank_unit_obj]
   simp only [neg_eq_zero]
 
-/-- **The shifts of `M = unit k` are genuinely different**: `M{j}` is not isomorphic to `M` for
-`j ≠ 0`, since there are no nonzero morphisms `M ⟶ M{j}` while `M` has nonzero endomorphisms. -/
+/-- *The shifts of $`M` = {lean}`unit k` are genuinely different*: $`M\{j\}` is not isomorphic to
+$`M` for $`j \ne 0`, since there are no nonzero morphisms $`M \longrightarrow M\{j\}` while $`M` has
+nonzero endomorphisms. -/
 theorem isEmpty_iso_unit_shift_pow {j : ℤ} (hj : j ≠ 0) :
     IsEmpty (unit k ≅ ((shift k) ^ j).functor.obj (unit k)) := by
   refine ⟨fun f ↦ ?_⟩
@@ -244,8 +260,8 @@ theorem isEmpty_iso_unit_shift_pow {j : ℤ} (hj : j ≠ 0) :
 
 /-! ### Totalizing the grading -/
 
-/-- **Totalizing the grading is invariant under the shift**: `{1} ⋙ U ≅ U`. Both functors are left
-adjoint to the constant functor. -/
+/-- *Totalizing the grading is invariant under the shift*: $`\{1\} \ggg U \cong U`. Both functors
+are left adjoint to the constant functor. -/
 noncomputable def shiftCompTotalIso :
     (shift k).functor ⋙ GradedObject.total ℤ (ModuleCat.{u} k) ≅
       GradedObject.total ℤ (ModuleCat.{u} k) :=
@@ -253,7 +269,7 @@ noncomputable def shiftCompTotalIso :
     ((shift k).toAdjunction.comp (gradedObjectTotalAdjunction ℤ (ModuleCat.{u} k)))
     ((gradedObjectTotalAdjunction ℤ (ModuleCat.{u} k)).ofNatIsoRight (Iso.refl _))
 
-/-- **The total space underlying `M = unit k` is `k`**. -/
+/-- *The total space underlying $`M` = {lean}`unit k` is {lean}`k`*. -/
 noncomputable def totalObjUnitIso :
     (GradedObject.total ℤ (ModuleCat.{u} k)).obj (unit k) ≅ ModuleCat.of k k :=
   gradedObjectTotalSingleIso _ 0 _

@@ -11,16 +11,19 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Small products of graded modules
 
-The categorical product has the degreewise product grading. Its total module is the submodule
-of the Cartesian product consisting of finite sums of homogeneous families, as constructed by
-`InternalGrading.product`. A degree-zero family of maps has values in this submodule because
-the finite degree support of a source element controls all of its images simultaneously.
+The categorical product has the degreewise product grading. Its total module is the submodule of the
+Cartesian product consisting of finite sums of homogeneous families, as constructed by
+{name (full := TauCeti.InternalGrading.product)}`InternalGrading.product`. A degree-zero family of
+maps has values in this submodule because the finite degree support of a source element controls all
+of its images simultaneously.
 
-The finite direct-sum product fan in `GradedModuleCat.Abelian` also applies when the scalar
-pieces do not decompose the algebra. The degreewise fan here allows arbitrary index types
+The finite direct-sum product fan in the abelian structure file for graded modules also applies when
+the scalar pieces do not decompose the algebra. The degreewise fan here allows arbitrary index types
 and uses the graded-algebra decomposition to keep the total product stable under scalars.
 -/
 

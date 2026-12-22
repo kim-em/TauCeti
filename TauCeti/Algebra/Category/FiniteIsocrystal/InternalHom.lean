@@ -9,18 +9,21 @@ public import TauCeti.Algebra.Category.FiniteIsocrystal.Dual
 public import TauCeti.RingTheory.Isocrystal.DecentBasis.Hom
 import TauCeti.LinearAlgebra.Contraction
 
+set_option doc.verso true
+
 /-!
 # The internal Hom of finite isocrystals and its Newton slopes
 
-The internal Hom of `D` and `D'` is the vector space of all `L`-linear maps from `D` to `D'`,
-with Frobenius `f ↦ Φ' ∘ f ∘ Φ⁻¹`. Its fixed vectors are exactly morphisms of isocrystals.
-Its Newton slopes are all differences `t j - s i` when the source has slopes `s` and the target
-has slopes `t`. In particular the internal Hom between isoclinic objects is isoclinic.
+The internal Hom of $`D` and $`D'` is the vector space of all $`L`-linear maps from $`D` to $`D'`,
+with Frobenius $`f \mapsto \Phi' \circ f \circ \Phi^{-1}`. Its fixed vectors are exactly morphisms
+of isocrystals. Its Newton slopes are all differences $`t(j) - s(i)` when the source has slopes $`s`
+and the target has slopes $`t`. In particular the internal Hom between isoclinic objects is
+isoclinic.
 
-This internal Hom is an isocrystal, rather than the vector space of Frobenius-equivariant
-maps. It is the ambient object whose slope truncation occurs in the rational Dieudonné module
-of an internal Hom of `p`-divisible groups. The tensor presentation `D^∨ ⊗ D'` identifies it with
-the internal Hom of the rigid monoidal category.
+This internal Hom is an isocrystal, rather than the vector space of Frobenius-equivariant maps. It
+is the ambient object whose slope truncation occurs in the rational Dieudonné module of an internal
+Hom of $`p`-divisible groups. The tensor presentation $`D^\vee \otimes D'` identifies it with the
+internal Hom of the rigid monoidal category.
 
 ## References
 
@@ -48,7 +51,8 @@ noncomputable def homFrobenius : (D →ₗ[L] D') →ₛₗ[(σ : L →+* L)] (D
   (D.frobeniusEquiv.arrowCongr D'.frobeniusEquiv :
     (D →ₗ[L] D') ≃ₛₗ[(σ : L →+* L)] (D →ₗ[L] D')).toLinearMap
 
-/-- The internal Hom Frobenius is postcomposition with `Φ'` and precomposition with `Φ⁻¹`. -/
+/-- The internal Hom Frobenius is postcomposition with $`\Phi'` and precomposition with
+$`\Phi^{-1}`. -/
 theorem homFrobenius_apply (f : D →ₗ[L] D') (x : D) :
     homFrobenius D D' f x = D'.frobenius (f (D.frobeniusEquiv.symm x)) := by
   simp only [homFrobenius, LinearEquiv.coe_toLinearMap, LinearEquiv.arrowCongr_apply,
@@ -80,7 +84,8 @@ section Construction
 
 variable (D D' : FiniteIsocrystal.{u} σ)
 
-/-- The internal Hom isocrystal: all linear maps, with Frobenius `f ↦ Φ' ∘ f ∘ Φ⁻¹`. -/
+/-- The internal Hom isocrystal: all linear maps, with Frobenius
+$`f \mapsto \Phi' \circ f \circ \Phi^{-1}`. -/
 noncomputable abbrev internalHom : FiniteIsocrystal.{u} σ :=
   of σ (D →ₗ[L] D') (homFrobenius D D') (homFrobenius_bijective D D')
 
@@ -128,8 +133,9 @@ section TensorPresentation
 
 variable (D D' : FiniteIsocrystal.{u} σ)
 
-/-- The tensor presentation of the internal Hom: `D^∨ ⊗ D' ≅ Hom(D, D')`.
-The map sends `ℓ ⊗ y` to `x ↦ ℓ x • y`. -/
+/-- The tensor presentation of the internal Hom:
+$`D^\vee \otimes D' \cong \operatorname{Hom}(D, D')`. The map sends $`\mathcal{l} \otimes y` to
+$`x \mapsto \mathcal{l} x \cdot y`. -/
 noncomputable def dualTensorIsoInternalHom : D.dual ⊗ D' ≅ internalHom D D' :=
   isoMk (dualTensorHomEquiv L D D') fun t => by
     induction t using TensorProduct.inductionOn with
@@ -219,7 +225,7 @@ theorem ihom_adjunction_homEquiv_symm_apply (f : D₂ ⟶ internalHom D₁ D₃)
     (Adjunction.homEquiv_ofNatIsoRight_symm_apply (tensorLeftAdjunction (ᘁD₁) D₁)
       (dualTensorNatIsoInternalHom D₁) f)
 
-/-- Categorical uncurrying evaluates `x ⊗ y` as `f y x` because the internal Hom
+/-- Categorical uncurrying evaluates $`x \otimes y` as {lean}`f y x` because the internal Hom
 takes the left tensor factor as its source. -/
 @[simp]
 theorem uncurry_hom_tmul (f : D₂ ⟶ internalHom D₁ D₃) (x : D₁) (y : D₂) :
@@ -235,8 +241,8 @@ theorem uncurry_hom_tmul (f : D₂ ⟶ internalHom D₁ D₃) (x : D₁) (y : D�
   exact congrArg (fun h : D₁ →ₗ[L] D₃ => h x)
     (dualTensorHom_dualTensorHomEquiv_symm (f.hom y))
 
-/-- Categorical currying moves the left tensor factor into the internal Hom.
-Hence its underlying linear map uses `.flip` to reverse the arguments of `TensorProduct.curry`. -/
+/-- Categorical currying moves the left tensor factor into the internal Hom. Hence its underlying
+linear map uses {name}`LinearMap.flip` to reverse the arguments of {name}`TensorProduct.curry`. -/
 @[simp]
 theorem curry_hom (f : D₁ ⊗ D₂ ⟶ D₃) :
     (MonoidalClosed.curry f).hom = (TensorProduct.curry f.hom).flip := by

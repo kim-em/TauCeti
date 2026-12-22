@@ -11,71 +11,88 @@ public import TauCeti.Algebra.Category.GradedModuleCat.HomLaurentSupport
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
 import TauCeti.CategoryTheory.Linear.Biproduct
 import TauCeti.CategoryTheory.Linear.FullyFaithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Graded Hom-dimension coordinates on `K₀^gr(proj A)`
+# Graded Hom-dimension coordinates on $`K_0^{\operatorname{gr}}(\operatorname{proj} A)`
 
-Let `A` be a graded algebra over a field `k` (not assumed finite-dimensional) and let `M` be a
-finite-dimensional graded `A`-module. Every short exact sequence of finitely generated graded
-projectives splits (`TauCeti.gradedFiniteProjectiveModulesExactStructure_eq_split`), and shifting
-the source by `1` shifts the graded Hom dimension `∑ⱼ dim_k Hom(P, M{j}) qʲ` by `q`. Hence the
-graded Hom dimension descends via `TauCeti.LaurentK0.lift` to a `ℤ[q,q⁻¹]`-linear functional
+Let $`A` be a graded algebra over a field $`k` (not assumed finite-dimensional) and let $`M` be a
+finite-dimensional graded $`A`-module. Every short exact sequence of finitely generated graded
+projectives splits ({name}`TauCeti.gradedFiniteProjectiveModulesExactStructure_eq_split`), and
+shifting the source by $`1` shifts the graded Hom dimension
+$`\sum_j \dim_k \operatorname{Hom}(P, M\{j\})\, q^j` by $`q`. Hence the graded Hom dimension
+descends via {name}`TauCeti.LaurentK0.lift` to a $`\mathbb{Z}[q,q^{-1}]`-linear functional
 
-```text
+```
 TauCeti.gradedHomShiftCoordinate M : K₀^gr(proj A) →ₗ[ℤ[q,q⁻¹]] ℤ[q,q⁻¹].
 ```
 
-This construction is modelled directly on `TauCeti.gradedIdempotentCoordinate` in
-`TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Coordinate`, using graded Hom
-dimensions on `gradedFiniteProjectiveModulesExactStructure 𝒜` in place of idempotent graded
-dimensions on `gradedFiniteModulesExactStructure 𝒜`. It needs neither finite-dimensionality of `A`
-nor a `HasExt` instance.
+This construction is modelled directly on
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Coordinate")}`TauCeti.gradedIdempotentCoordinate`
+in {module -checked}`TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Coordinate`,
+using graded Hom dimensions on
+$`\operatorname{gradedFiniteProjectiveModulesExactStructure}(\mathcal{A})` in place of idempotent
+graded dimensions on $`\operatorname{gradedFiniteModulesExactStructure}(\mathcal{A})`. It needs
+neither finite-dimensionality of $`A` nor a
+{name (scope := "Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic")}`CategoryTheory.HasExt`
+instance.
 
-On an idempotent projective `[A f]` with `f ∈ 𝒜 0`, the functional evaluates to
-`bar(gdim(f • M))`. Consequently, when the classes `[A eᵢ]` form a Laurent basis `bP` of
-`K₀^gr(proj A)` and `M` satisfies `gdim(eⱼ • M) = 0` for every `j ≠ i`, the functional equals
-`bar(gdim(eᵢ • M))` times the `i`th coordinate in `bP`. Evaluating on `[P]` recovers the full
-Laurent-polynomial identity `∑ⱼ dim_k Hom(P, M{j}) qʲ = bar(gdim(eᵢ • M)) · [P]ᵢ`. When `P` is
-generated in a single degree `d` and `M` is concentrated in degree zero with `gdim(eⱼ • M) = 0`
-for all `j ≠ i`, the weighted coordinate `gdim(eᵢ • M) · [P]ᵢ` is supported in degree `d` (and may
-vanish).
+On an idempotent projective $`[A f]` with $`f \in \mathcal{A} 0`, the functional evaluates to
+$`\operatorname{bar}(\operatorname{gdim}(f \cdot M))`. Consequently, when the classes $`[A e_i]`
+form a Laurent basis $`bP` of $`K_0^{\operatorname{gr}}(\operatorname{proj} A)` and $`M` satisfies
+$`\operatorname{gdim}(e_j \cdot M) = 0` for every $`j \ne i`, the functional equals
+$`\operatorname{bar}(\operatorname{gdim}(e_i \cdot M))` times the $`i`th coordinate in $`bP`.
+Evaluating on $`[P]` recovers the full Laurent-polynomial identity
+$`\sum_j \dim_k \operatorname{Hom}(P, M\{j\})\, q^j = \operatorname{bar}(\operatorname{gdim}(e_i \cdot M)) \cdot [P]_i`.
+When $`P` is generated in a single degree $`d` and $`M` is concentrated in degree zero with
+$`\operatorname{gdim}(e_j \cdot M) = 0` for all $`j \ne i`, the weighted coordinate
+$`\operatorname{gdim}(e_i \cdot M) \cdot [P]_i` is supported in degree $`d` (and may vanish).
 
 ## Main definitions
 
-* `TauCeti.gradedHomShiftCoordinate`: the `ℤ[q,q⁻¹]`-linear functional on `K₀^gr(proj A)` sending
-  `[P]` to `∑ⱼ dim_k Hom(P, M{j}) qʲ`.
+* {forward}`TauCeti.gradedHomShiftCoordinate`: the $`\mathbb{Z}[q,q^{-1}]`-linear functional on
+  $`K_0^{\operatorname{gr}}(\operatorname{proj} A)` sending $`[P]` to
+  $`\sum_j \dim_k \operatorname{Hom}(P, M\{j\})\, q^j`.
 
 ## Main results
 
-* `TauCeti.gradedHomShiftCoordinate_of`: on an object class `[P]`, the functional evaluates to
-  `gradedDimension k (fun j => P ⟶ M{j})`.
-* `CategoryTheory.Iso.gradedHomShiftCoordinate_congr` and
-  `TauCeti.gradedHomShiftCoordinate_shiftObj`: the functional depends only on `M` up to
-  isomorphism, and shifting `M` by `n` multiplies it by `q⁻ⁿ`.
-* `TauCeti.gradedHomShiftCoordinate_gradedIdempotentProjective`: on `[A f]` for a degree-zero
-  idempotent `f`, the functional evaluates to `bar(gdim(f • M))`.
-* `TauCeti.subsingleton_hom_shiftObj_of_coeff_repr_eq_zero`: if the degree-`p` coefficient of
-  every projective coordinate of `P` vanishes, so do all maps `P ⟶ M{p}` to shifts of a
+* {forward}`TauCeti.gradedHomShiftCoordinate_of`: on an object class $`[P]`, the functional
+  evaluates to {name}`TauCeti.gradedDimension` over $`k` of $`j \mapsto (P \to M\{j\})`.
+* {forward}`CategoryTheory.Iso.gradedHomShiftCoordinate_congr` and
+  {forward}`TauCeti.gradedHomShiftCoordinate_shiftObj`: the functional depends only on $`M` up to
+  isomorphism, and shifting $`M` by $`n` multiplies it by $`q^{-n}`.
+* {forward}`TauCeti.gradedHomShiftCoordinate_gradedIdempotentProjective`: on $`[A f]` for a
+  degree-zero idempotent $`f`, the functional evaluates to
+  $`\operatorname{bar}(\operatorname{gdim}(f \cdot M))`.
+* {forward}`TauCeti.subsingleton_hom_shiftObj_of_coeff_repr_eq_zero`: if the degree-$`p` coefficient
+  of every projective coordinate of $`P` vanishes, so do all maps $`P \to M\{p\}` to shifts of a
   finite-dimensional degree-zero target.
-* `TauCeti.gradedHomShiftCoordinate_eq_mul_repr`: for a finite-dimensional graded module `M` with
-  `gdim(eⱼ • M) = 0` for every `j ≠ i`, `gradedHomShiftCoordinate M x = bar(gdim(eᵢ • M)) · xᵢ`.
-* `TauCeti.gradedDimension_hom_shiftObj_eq_mul_repr`: for a finite graded projective `P` and a
-  finite-dimensional graded module `M` with `gdim(eⱼ • M) = 0` for every `j ≠ i`,
-  `∑ⱼ dim_k Hom(P, M{j}) qʲ = bar(gdim(eᵢ • M)) · [P]ᵢ`.
-* `TauCeti.coeff_invert_smulGradedDimension_mul_repr`: for a finite graded projective `P` and a
-  finite-dimensional graded module `M` with `gdim(eⱼ • M) = 0` for every `j ≠ i`, the coefficient
-  of `qʲ` in `bar(gdim(eᵢ • M)) · [P]ᵢ` is `dim_k Hom(P, M{j})`.
-* `TauCeti.smulGradedDimension_mul_repr_of_isGeneratedInDegree`: when `P` is generated in degree
-  `d` and `M` is concentrated in degree zero with `gdim(eⱼ • M) = 0` for every `j ≠ i`, the
-  weighted coordinate `gdim(eᵢ • M) · [P]ᵢ` equals `dim_k Hom(P, M{d}) · qᵈ` (and may vanish).
+* {forward}`TauCeti.gradedHomShiftCoordinate_eq_mul_repr`: for a finite-dimensional graded module
+  $`M` with $`\operatorname{gdim}(e_j \cdot M) = 0` for every $`j \ne i`,
+  $`\operatorname{gradedHomShiftCoordinate}(M, x) = \operatorname{bar}(\operatorname{gdim}(e_i \cdot M)) \cdot x_i`.
+* {forward}`TauCeti.gradedDimension_hom_shiftObj_eq_mul_repr`: for a finite graded projective $`P`
+  and a finite-dimensional graded module $`M` with $`\operatorname{gdim}(e_j \cdot M) = 0` for every
+  $`j \ne i`,
+  $`\sum_j \dim_k \operatorname{Hom}(P, M\{j\})\, q^j = \operatorname{bar}(\operatorname{gdim}(e_i \cdot M)) \cdot [P]_i`.
+* {forward}`TauCeti.coeff_invert_smulGradedDimension_mul_repr`: for a finite graded projective $`P`
+  and a finite-dimensional graded module $`M` with $`\operatorname{gdim}(e_j \cdot M) = 0` for every
+  $`j \ne i`, the coefficient of $`q^j` in
+  $`\operatorname{bar}(\operatorname{gdim}(e_i \cdot M)) \cdot [P]_i` is
+  $`\dim_k \operatorname{Hom}(P, M\{j\})`.
+* {forward}`TauCeti.smulGradedDimension_mul_repr_of_isGeneratedInDegree`: when $`P` is generated in
+  degree $`d` and $`M` is concentrated in degree zero with $`\operatorname{gdim}(e_j \cdot M) = 0`
+  for every $`j \ne i`, the weighted coordinate $`\operatorname{gdim}(e_i \cdot M) \cdot [P]_i`
+  equals $`\dim_k \operatorname{Hom}(P, M\{d\}) \cdot q^d` (and may vanish).
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Sections 1.2 and 2.11, for generating degrees and projective multiplicities from shifted Hom
   spaces.
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", Section 2.2, for the
-  graded Grothendieck group convention `[M{1}] = q[M]`.
+  graded Grothendieck group convention $`[M\{1\}] = q[M]`.
 -/
 
 public section
@@ -91,8 +108,8 @@ universe uk uA uI
 variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} [GradedAlgebra 𝒜]
 
-/-- A conflation of finite graded projectives splits, so graded Hom dimensions into shifts of `M`
-are additive on conflations. -/
+/-- A conflation of finite graded projectives splits, so graded Hom dimensions into shifts of
+{lean}`M` are additive on conflations. -/
 private theorem homShiftGradedDimension_conflation (M : GradedModuleCat.{uA} 𝒜) [Module.Finite k M]
     {S : ShortComplex (gradedFiniteProjectiveModules 𝒜).FullSubcategory}
     (hS : (gradedFiniteProjectiveModulesExactStructure 𝒜).Conflation S) :
@@ -111,8 +128,8 @@ private theorem homShiftGradedDimension_conflation (M : GradedModuleCat.{uA} �
       (homBiprodLinearEquiv k (M.shiftObj j) S.X₁.obj S.X₃.obj)
   exact (gradedDimension_equiv _ eHom).trans (gradedDimension_prod _ _)
 
-/-- Shifting a finite graded projective by `1` multiplies its graded Hom dimension into shifts of
-`M` by `q`. -/
+/-- Shifting a finite graded projective by $`1` multiplies its graded Hom dimension into shifts of
+{lean}`M` by $`q`. -/
 private theorem homShiftGradedDimension_shift (M : GradedModuleCat.{uA} 𝒜) [Module.Finite k M]
     (Q : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) :
     gradedDimension k
@@ -138,9 +155,11 @@ private theorem homShiftGradedDimension_shift (M : GradedModuleCat.{uA} 𝒜) [M
       (-1),
     neg_neg]
 
-/-- For a finite-dimensional graded module `M`, the graded Hom dimension `∑ⱼ dim_k Hom(P, M{j}) qʲ`
-is a shift-equivariant additive invariant on finite graded projectives. Modelled on
-`smulGradedDimensionInvariant` in `CartanMap/Idempotent/Coordinate.lean`. -/
+/-- For a finite-dimensional graded module {lean}`M`, the graded Hom dimension
+$`\sum_j \dim_k \operatorname{Hom}(P, M\{j\})\, q^j` is a shift-equivariant additive invariant on
+finite graded projectives. Modelled on
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Coordinate")}`TauCeti.smulGradedDimensionInvariant`
+in {module -checked}`TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Coordinate`. -/
 private def homShiftGradedDimensionInvariant (M : GradedModuleCat.{uA} 𝒜) [Module.Finite k M] :
     (gradedFiniteProjectiveModulesExactStructure 𝒜).ShiftInvariant
       (laurentTAut ℤ (LaurentPolynomial ℤ)) where
@@ -149,17 +168,19 @@ private def homShiftGradedDimensionInvariant (M : GradedModuleCat.{uA} 𝒜) [Mo
   map_conflation {_} hS := homShiftGradedDimension_conflation M hS
   map_shift Q := homShiftGradedDimension_shift M Q
 
-/-- **The graded Hom-dimension coordinate** on `K₀^gr(proj A)` for a finite-dimensional graded
-module `M`: the `ℤ[q,q⁻¹]`-linear map sending `[P]` to `∑ⱼ dim_k Hom(P, M{j}) qʲ`. Needs neither
-finite-dimensionality of `A` nor `HasExt`. -/
+/-- *The graded Hom-dimension coordinate* on $`K_0^{\operatorname{gr}}(\operatorname{proj} A)` for a
+finite-dimensional graded module {lean}`M`: the $`\mathbb{Z}[q,q^{-1}]`-linear map sending $`[P]` to
+$`\sum_j \dim_k \operatorname{Hom}(P, M\{j\})\, q^j`. Needs neither finite-dimensionality of
+{lean}`A` nor
+{name (scope := "Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic")}`CategoryTheory.HasExt`. -/
 def gradedHomShiftCoordinate (M : GradedModuleCat.{uA} 𝒜) [Module.Finite k M] :
     LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜) →ₗ[LaurentPolynomial ℤ]
       LaurentPolynomial ℤ :=
   LaurentK0.lift.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)
     (homShiftGradedDimensionInvariant M)
 
-/-- On the class of a finite graded projective `P`, `gradedHomShiftCoordinate M` is the graded
-dimension of `j ↦ Hom(P, M{j})`. -/
+/-- On the class of a finite graded projective {lean}`P`, {lean}`gradedHomShiftCoordinate M` is the
+graded dimension of $`j \mapsto \operatorname{Hom}(P, M\{j\})`. -/
 @[simp]
 theorem gradedHomShiftCoordinate_of (M : GradedModuleCat.{uA} 𝒜) [Module.Finite k M]
     (P : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) :
@@ -168,8 +189,9 @@ theorem gradedHomShiftCoordinate_of (M : GradedModuleCat.{uA} 𝒜) [Module.Fini
         (GradedModuleCat.hasFiniteLaurentSupport_hom_shiftObj P.obj M) :=
   LaurentK0.lift_of.{uA} (homShiftGradedDimensionInvariant M) P
 
-/-- On the class `[A f]` of a degree-zero idempotent `f`, `gradedHomShiftCoordinate M` evaluates
-to the conjugate idempotent graded dimension `bar(gdim(f • M))`. -/
+/-- On the class $`[A f]` of a degree-zero idempotent {lean}`f`, {lean}`gradedHomShiftCoordinate M`
+evaluates to the conjugate idempotent graded dimension
+$`\operatorname{bar}(\operatorname{gdim}(f \cdot M))`. -/
 @[simp↓]
 theorem gradedHomShiftCoordinate_gradedIdempotentProjective (M : GradedModuleCat.{uA} 𝒜)
     [Module.Finite k M] {f : A} (hf : IsIdempotentElem f) (hf₀ : f ∈ 𝒜 0) :
@@ -183,7 +205,7 @@ theorem gradedHomShiftCoordinate_gradedIdempotentProjective (M : GradedModuleCat
   rw [coeff_gradedDimension, invert_apply,
     GradedModuleCat.finrank_hom_ofIdeal_span_singleton_shiftObj hf hf₀ hI]
 
-/-- **Isomorphic modules have the same graded Hom-dimension coordinate.** -/
+/-- *Isomorphic modules have the same graded Hom-dimension coordinate.* -/
 theorem _root_.CategoryTheory.Iso.gradedHomShiftCoordinate_congr {M M' : GradedModuleCat.{uA} 𝒜}
     [Module.Finite k M] [Module.Finite k M'] (e : M ≅ M') :
     gradedHomShiftCoordinate M = gradedHomShiftCoordinate M' :=
@@ -192,8 +214,8 @@ theorem _root_.CategoryTheory.Iso.gradedHomShiftCoordinate_congr {M M' : GradedM
     exact gradedDimension_equiv _ fun j ↦
       Linear.homCongr k (Iso.refl P.obj) ((GradedModuleCat.shiftFunctor j).mapIso e)
 
-/-- **Shifting the module by `n` multiplies the graded Hom-dimension coordinate by `q⁻ⁿ`**, since
-`Hom(P, M{n}{j}) = Hom(P, M{n + j})`. -/
+/-- *Shifting the module by {lean}`n` multiplies the graded Hom-dimension coordinate by $`q^{-n}`*,
+since $`\operatorname{Hom}(P, M\{n\}\{j\}) = \operatorname{Hom}(P, M\{n + j\})`. -/
 @[simp]
 theorem gradedHomShiftCoordinate_shiftObj (M : GradedModuleCat.{uA} 𝒜) [Module.Finite k M]
     (n : ℤ) (x : LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)) :
@@ -215,8 +237,8 @@ variable {I : Type uI} {e : I → A} (he : ∀ i, IsIdempotentElem (e i)) (he₀
     (gradedIdempotentProjective (he i) (he₀ i)))
 
 include hbP in
-/-- If every projective coordinate of `P` has zero coefficient in degree `p`, then all graded
-maps from `P` to the shift `M{p}` of a finite-dimensional degree-zero module vanish.
+/-- If every projective coordinate of {lean}`P` has zero coefficient in degree {lean}`p`, then all
+graded maps from {lean}`P` to the shift $`M\{p\}` of a finite-dimensional degree-zero module vanish.
 The target can have nonzero dimension at any number of idempotents. -/
 theorem subsingleton_hom_shiftObj_of_coeff_repr_eq_zero
     (P : (gradedFiniteProjectiveModules 𝒜).FullSubcategory)
@@ -239,9 +261,11 @@ theorem subsingleton_hom_shiftObj_of_coeff_repr_eq_zero
   exact (Module.finrank_zero_iff (R := k)).mp hcoeff
 
 include hbP in
-/-- **Evaluating `gradedHomShiftCoordinate M` in an idempotent projective basis.** For a
-finite-dimensional graded module `M` with `gdim(eⱼ • M) = 0` for every `j ≠ i`, the functional
-`gradedHomShiftCoordinate M` equals `bar(gdim(eᵢ • M))` times the `i`th coordinate in `bP`. -/
+/-- *Evaluating {lean}`gradedHomShiftCoordinate M` in an idempotent projective basis.* For a
+finite-dimensional graded module {lean}`M` with $`\operatorname{gdim}(e_j \cdot M) = 0` for every
+$`j \ne i`, the functional {lean}`gradedHomShiftCoordinate M` equals
+$`\operatorname{bar}(\operatorname{gdim}(e_i \cdot M))` times the {lean}`i`th coordinate in
+{lean}`bP`. -/
 theorem gradedHomShiftCoordinate_eq_mul_repr
     (M : GradedModuleCat.{uA} 𝒜) [Module.Finite k M] (i : I)
     (hne : ∀ j, j ≠ i → M.smulGradedDimension (e j) = 0)
@@ -261,9 +285,11 @@ theorem gradedHomShiftCoordinate_eq_mul_repr
   exact LinearMap.congr_fun hmap x
 
 include hbP in
-/-- **Graded Hom dimensions recover projective coordinates.** For a finite graded projective `P`
-and a finite-dimensional graded module `M` with `gdim(eⱼ • M) = 0` for every `j ≠ i`, the graded
-dimension `∑ⱼ dim_k Hom(P, M{j}) qʲ` equals `bar(gdim(eᵢ • M)) · [P]ᵢ`. -/
+/-- *Graded Hom dimensions recover projective coordinates.* For a finite graded projective {lean}`P`
+and a finite-dimensional graded module {lean}`M` with $`\operatorname{gdim}(e_j \cdot M) = 0` for
+every $`j \ne i`, the graded dimension $`\sum_j \dim_k \operatorname{Hom}(P, M\{j\})\, q^j` equals
+$`\operatorname{bar}(\operatorname{gdim}(e_i \cdot M)) \cdot [P]_i`.
+-/
 theorem gradedDimension_hom_shiftObj_eq_mul_repr
     (P : (gradedFiniteProjectiveModules 𝒜).FullSubcategory)
     (M : GradedModuleCat.{uA} 𝒜) [Module.Finite k M] (i : I)
@@ -275,11 +301,12 @@ theorem gradedDimension_hom_shiftObj_eq_mul_repr
     gradedHomShiftCoordinate_eq_mul_repr he he₀ bP hbP M i hne]
 
 include hbP in
-/-- **Projective coordinates count maps to shifted targets.** For a finite graded projective `P`
-with `i`th projective coordinate `xᵢ`, and a finite-dimensional graded module `M` with
-`gdim(eⱼ • M) = 0` for every `j ≠ i`, the coefficient of `qʲ` in `bar(gdim(eᵢ • M)) · xᵢ` is
-`dim_k Hom(P, M{j})`. Neither finite-dimensionality of `A` nor a single generation degree on `P`
-is assumed. -/
+/-- *Projective coordinates count maps to shifted targets.* For a finite graded projective {lean}`P`
+with {lean}`i`th projective coordinate $`x_i`, and a finite-dimensional graded module {lean}`M` with
+$`\operatorname{gdim}(e_j \cdot M) = 0` for every $`j \ne i`, the coefficient of $`q^j` in
+$`\operatorname{bar}(\operatorname{gdim}(e_i \cdot M)) \cdot x_i` is
+$`\dim_k \operatorname{Hom}(P, M\{j\})`. Neither finite-dimensionality of {lean}`A` nor a single
+generation degree on {lean}`P` is assumed. -/
 theorem coeff_invert_smulGradedDimension_mul_repr
     (P : (gradedFiniteProjectiveModules 𝒜).FullSubcategory)
     (M : GradedModuleCat.{uA} 𝒜) [Module.Finite k M] (i : I)
@@ -289,7 +316,7 @@ theorem coeff_invert_smulGradedDimension_mul_repr
   rw [← gradedDimension_hom_shiftObj_eq_mul_repr he he₀ bP hbP P M i hne, coeff_gradedDimension]
 
 include hbP in
-/-- A degree-zero target detecting precisely `eᵢ` makes every coefficient of the `i`th
+/-- A degree-zero target detecting precisely $`e_i` makes every coefficient of the {lean}`i`th
 coordinate of a finite graded projective nonnegative. -/
 theorem coeff_repr_projective_nonneg
     (P : (gradedFiniteProjectiveModules 𝒜).FullSubcategory)
@@ -305,10 +332,11 @@ theorem coeff_repr_projective_nonneg
     (Int.natCast_pos.mpr (N.finrank_smul_piece_zero_pos_of_concentrated (e i) hconc hself))
 
 include hbP in
-/-- For a finite graded projective `P` generated in degree `d` and a finite-dimensional degree-zero
-target `M` annihilated by every `eⱼ` with `j ≠ i`, the weighted projective coordinate
-`gdim(eᵢ • M) · [P]ᵢ` is supported in degree `d` (and may vanish); the coordinate `[P]ᵢ` itself is
-supported in degree `d` when `gdim(eᵢ • M) ≠ 0`. -/
+/-- For a finite graded projective {lean}`P` generated in degree {lean}`d` and a finite-dimensional
+degree-zero target {lean}`M` annihilated by every $`e_j` with $`j \ne i`, the weighted projective
+coordinate $`\operatorname{gdim}(e_i \cdot M) \cdot [P]_i` is supported in degree {lean}`d` (and may
+vanish); the coordinate $`[P]_i` itself is supported in degree {lean}`d` when
+$`\operatorname{gdim}(e_i \cdot M) \ne 0`. -/
 theorem smulGradedDimension_mul_repr_of_isGeneratedInDegree
     (P : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) {d : ℤ}
     (hP : P.obj.grading.IsGeneratedInDegree A d)

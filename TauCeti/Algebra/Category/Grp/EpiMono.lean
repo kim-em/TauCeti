@@ -9,23 +9,28 @@ public import Mathlib.Algebra.Category.Grp.Biproducts
 public import Mathlib.CategoryTheory.Limits.Lattice
 
 import Mathlib.Algebra.Category.Grp.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epimorphisms of differences of restrictions for presheaves of abelian groups
 
-Let `P` be a presheaf of abelian groups on a meet-semilattice `X` with a greatest element, and let
-`U` and `V` be elements of `X`. The difference of restrictions `P(U) ⊞ P(V) ⟶ P(U ⨯ V)` (the
-second map of the Mayer-Vietoris sequence) is an epimorphism of abelian groups exactly when every
-element of `P(U ⊓ V)` is the difference of the restrictions of an element of `P(U)` and an
-element of `P(V)`. The categorical product `U ⨯ V` is the meet `U ⊓ V`
-(`CategoryTheory.Limits.CompleteLattice.prod_eq_inf`), and epimorphisms in `AddCommGrpCat` are
-the surjections (`AddCommGrpCat.epi_iff_surjective`).
+Let $`P` be a presheaf of abelian groups on a meet-semilattice $`X` with a greatest element, and let
+$`U` and $`V` be elements of $`X`. The difference of restrictions
+$`P(U) \boxplus P(V) \longrightarrow P(U \times V)` (the second map of the Mayer-Vietoris sequence)
+is an epimorphism of abelian groups exactly when every element of $`P(U \sqcap V)` is the difference
+of the restrictions of an element of $`P(U)` and an element of $`P(V)`. The categorical product
+$`U \times V` is the meet $`U \sqcap V` ({name}`CategoryTheory.Limits.CompleteLattice.prod_eq_inf`),
+and epimorphisms in {name}`AddCommGrpCat` are the surjections
+({name}`AddCommGrpCat.epi_iff_surjective`).
 
 ## Main results
 
-* `CategoryTheory.Functor.epi_biprod_desc_map_prod_fst_neg_map_prod_snd_iff_surjective`: the
-  difference of restrictions `P(U) ⊞ P(V) ⟶ P(U ⨯ V)` is an epimorphism if and only if the
-  difference of restrictions `P(U) × P(V) → P(U ⊓ V)` is surjective.
+* {forward}`CategoryTheory.Functor.epi_biprod_desc_map_prod_fst_neg_map_prod_snd_iff_surjective`:
+  the difference of restrictions $`P(U) \boxplus P(V) \longrightarrow P(U \times V)` is an
+  epimorphism if and only if the difference of restrictions $`P(U) \times P(V) \to P(U \sqcap V)` is
+  surjective.
 -/
 
 public section
@@ -38,10 +43,11 @@ namespace CategoryTheory.Functor
 
 variable {X : Type u} [SemilatticeInf X] [OrderTop X]
 
-/-- **Surjectivity of a difference of restrictions.** For a presheaf `P` of abelian groups on a
-meet-semilattice with a greatest element, the map `P(U) ⊞ P(V) ⟶ P(U ⨯ V)` sending `(s, t)` to the
-difference of the restrictions of `s` and `t` is an epimorphism exactly when the difference of
-restrictions `P(U) × P(V) → P(U ⊓ V)` is surjective. -/
+/-- *Surjectivity of a difference of restrictions.* For a presheaf {lean}`P` of abelian groups on a
+meet-semilattice with a greatest element, the map
+$`P(U) \boxplus P(V) \longrightarrow P(U \times V)` sending $`(s, t)` to the difference of the
+restrictions of $`s` and $`t` is an epimorphism exactly when the difference of restrictions
+$`P(U) \times P(V) \to P(U \sqcap V)` is surjective. -/
 theorem epi_biprod_desc_map_prod_fst_neg_map_prod_snd_iff_surjective
     (P : Xᵒᵖ ⥤ AddCommGrpCat.{w}) (U V : X) :
     Epi (biprod.desc (P.map (prod.fst : U ⨯ V ⟶ U).op) (-P.map (prod.snd : U ⨯ V ⟶ V).op)) ↔

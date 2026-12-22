@@ -8,46 +8,51 @@ module
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.CategoryTheory.Linear.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality for finitely generated projective modules
 
-Over a commutative ring `R` the algebraic dual of a module `M` is `Module.Dual R M`, the
-hom module into `R`. When `M` is finitely generated and projective, so is its dual, and the
-evaluation pairing `Module.evalEquiv` identifies `M` with its double dual. Over a field this is
-the familiar reflexivity of finite-dimensional vector spaces.
+Over a commutative ring $`R` the algebraic dual of a module $`M` is {name}`Module.Dual` $`R` $`M`,
+the hom module into $`R`. When $`M` is finitely generated and projective, so is its dual, and the
+evaluation pairing {name}`Module.evalEquiv` identifies $`M` with its double dual. Over a field this
+is the familiar reflexivity of finite-dimensional vector spaces.
 
-Because `FGModuleCat R` keeps finite generation as part of its objects, a finitely generated
-projective module is an object of `FGModuleCat R` and its dual is one as well. This file
-packages the algebraic dual as a contravariant operation on the objects and morphisms of
-`FGModuleCat R`, so that constructions which dualize, such as the duality for matrix
+Because {name}`FGModuleCat` $`R` keeps finite generation as part of its objects, a finitely
+generated projective module is an object of {name}`FGModuleCat` $`R` and its dual is one as well.
+This file packages the algebraic dual as a contravariant operation on the objects and morphisms of
+{name}`FGModuleCat` $`R`, so that constructions which dualize, such as the duality for matrix
 factorizations, are written once at the module level.
 
-The crossed-transpose calculations that dualizing a *curved pair* of maps needs are curvature
-equations, and they are proved in `TauCeti.Algebra.Homology.Curved.Dual` beside the duals whose
-differential equations they are.
+The crossed-transpose calculations that dualizing a _curved pair_ of maps needs are curvature
+equations, and they are proved in {module -checked}`TauCeti.Algebra.Homology.Curved.Dual` beside the
+duals whose differential equations they are.
 
 ## Main definitions
 
-* `FGModuleCat.dual`: the dual of a finitely generated projective module, as an object of
-  `FGModuleCat R`.
-* `FGModuleCat.dualMap`: the transpose of a morphism, contravariantly.
-* `FGModuleCat.dualEvalIso`: the isomorphism from the double dual back to the module.
+* {forward}`FGModuleCat.dual`: the dual of a finitely generated projective module, as an object of
+  {name}`FGModuleCat` $`R`.
+* {forward}`FGModuleCat.dualMap`: the transpose of a morphism, contravariantly.
+* {forward}`FGModuleCat.dualEvalIso`: the isomorphism from the double dual back to the module.
 
-The bodies of `FGModuleCat.dualMap` and `FGModuleCat.dualEvalIso` are not exposed; the results
-below describe them.
+The bodies of {forward}`FGModuleCat.dualMap` and {forward}`FGModuleCat.dualEvalIso` are not exposed;
+the results below describe them.
 
 ## Main results
 
-* `FGModuleCat.dualMap_hom`: the underlying module map of a transpose is the dual map of the
-  underlying module map.
-* `FGModuleCat.dualMap_id`, `FGModuleCat.dualMap_comp`, `FGModuleCat.dualMap_smul`,
-  `FGModuleCat.dualMap_neg`, `FGModuleCat.dualMap_zero`, `FGModuleCat.dualMap_add`,
-  `FGModuleCat.dualMap_sub`: transposing is
-  contravariant and compatible with the additive and `R`-linear structure on morphisms.
-* `FGModuleCat.dualEvalIso_hom`, `FGModuleCat.dualEvalIso_inv`: the underlying module maps of the
-  double dual isomorphism and its inverse are the two halves of the evaluation pairing.
-* `FGModuleCat.dualEvalIso_hom_naturality`: the double dual isomorphism is natural, i.e. it
+* {forward}`FGModuleCat.dualMap_hom`: the underlying module map of a transpose is the dual map of
+  the underlying module map.
+* {forward}`FGModuleCat.dualMap_id`, {forward}`FGModuleCat.dualMap_comp`,
+  {forward}`FGModuleCat.dualMap_smul`, {forward}`FGModuleCat.dualMap_neg`,
+  {forward}`FGModuleCat.dualMap_zero`, {forward}`FGModuleCat.dualMap_add`,
+  {forward}`FGModuleCat.dualMap_sub`: transposing is contravariant and compatible with the additive
+  and $`R`-linear structure on morphisms.
+* {forward}`FGModuleCat.dualEvalIso_hom`, {forward}`FGModuleCat.dualEvalIso_inv`: the underlying
+  module maps of the double dual isomorphism and its inverse are the two halves of the evaluation
+  pairing.
+* {forward}`FGModuleCat.dualEvalIso_hom_naturality`: the double dual isomorphism is natural, i.e. it
   intertwines the double transpose of a morphism with the morphism itself.
 -/
 
@@ -61,7 +66,7 @@ namespace FGModuleCat
 
 variable (R : Type u) [CommRing R]
 
-/-- The dual of a finitely generated projective module, as an object of `FGModuleCat R`. -/
+/-- The dual of a finitely generated projective module, as an object of {lean}`FGModuleCat R`. -/
 abbrev dual (M : FGModuleCat.{u} R) [Module.Projective R M] : FGModuleCat.{u} R :=
   FGModuleCat.of R (Module.Dual R M)
 
@@ -69,7 +74,7 @@ abbrev dual (M : FGModuleCat.{u} R) [Module.Projective R M] : FGModuleCat.{u} R 
 instance (M : FGModuleCat.{u} R) [Module.Projective R M] : Module.Projective R (dual R M) :=
   inferInstanceAs (Module.Projective R (Module.Dual R M))
 
-/-- The underlying module of a dual is the module dual `Module.Dual R M`. -/
+/-- The underlying module of a dual is the module dual {lean}`Module.Dual R M`. -/
 @[simp] theorem dual_obj (M : FGModuleCat.{u} R) [Module.Projective R M] :
     (dual R M).obj = Module.Dual R M := rfl
 

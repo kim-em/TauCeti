@@ -10,53 +10,57 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Matrix
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Resolving
 public import TauCeti.Algebra.Polynomial.Laurent.Units
 public import TauCeti.CategoryTheory.GrothendieckGroup.Laurent.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Cartan equivalence
 
-Let `A` be a graded algebra. The graded Cartan map from finite graded projectives to finite
+Let $`A` be a graded algebra. The graded Cartan map from finite graded projectives to finite
 graded modules factors through the full subcategory of modules admitting a finite graded
 projective resolution. The graded resolution theorem identifies the first two Laurent
 Grothendieck groups.
 
-Consequently, if every finite graded module admits such a resolution, the graded Cartan map is
-an isomorphism of `ℤ[q,q⁻¹]`-modules. Its inverse sends the class of a module to the alternating
-class of any finite graded projective resolution. This is the graded analogue of
-`TauCeti.cartanEquiv`. In particular the graded Cartan matrix, in any projective and module
-bases indexed by the same finite type, has determinant a unit of `ℤ[q,q⁻¹]`, that is `qⁿ` or
-`-qⁿ` for some `n : ℤ`. This needs no splitting hypothesis on the simple modules or on the
-degree-zero part of `A`. Neither the sign nor the exponent is determined: changing the bases
-multiplies the determinant by a unit of `ℤ[q,q⁻¹]`.
+Consequently, if every finite graded module admits such a resolution, the graded Cartan map is an
+isomorphism of $`\mathbb{Z}[q,q^{-1}]`-modules. Its inverse sends the class of a module to the
+alternating class of any finite graded projective resolution. This is the graded analogue of
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic")}`TauCeti.cartanEquiv`. In
+particular the graded Cartan matrix, in any projective and module bases indexed by the same finite
+type, has determinant a unit of $`\mathbb{Z}[q,q^{-1}]`, that is $`q^n` or $`-q^n` for some
+$`n : \mathbb{Z}`. This needs no splitting hypothesis on the simple modules or on the degree-zero
+part of $`A`. Neither the sign nor the exponent is determined: changing the bases multiplies the
+determinant by a unit of $`\mathbb{Z}[q,q^{-1}]`.
 
 ## Main definitions
 
-* `TauCeti.gradedFiniteProjectiveResolutionExactStructure`: the induced graded exact structure
-  on graded modules admitting finite resolutions by finite graded projectives.
-* `TauCeti.gradedModuleResolutionEquiv`: the graded resolution equivalence onto that
+* {forward}`TauCeti.gradedFiniteProjectiveResolutionExactStructure`: the induced graded exact
+  structure on graded modules admitting finite resolutions by finite graded projectives.
+* {forward}`TauCeti.gradedModuleResolutionEquiv`: the graded resolution equivalence onto that
   subcategory.
-* `TauCeti.gradedCartanEquiv`: the graded Cartan map as a Laurent-linear equivalence when every
-  finite graded module has a finite graded-projective resolution.
+* {forward}`TauCeti.gradedCartanEquiv`: the graded Cartan map as a Laurent-linear equivalence when
+  every finite graded module has a finite graded-projective resolution.
 
 ## Main results
 
-* `TauCeti.gradedFiniteProjectiveResolutionExactStructure_conflation_iff`: its conflations are
-  the short exact sequences of graded modules with terms in that subcategory.
-* `TauCeti.gradedCartanMap_apply`: the graded Cartan map factors through the modules admitting
-  finite graded-projective resolutions.
-* `TauCeti.gradedCartanMap_foldAlternating`: the graded Cartan map sends the alternating class
-  of a finite graded-projective resolution of a module to the class of that module.
-* `TauCeti.gradedCartanInverse_of_eq_foldAlternating`: the inverse sends the class of a finite
-  graded module to the alternating class of any finite graded-projective resolution.
-* `TauCeti.isUnit_det_gradedCartanMatrix_of_le_admitsFiniteResolution`: graded Cartan
+* {forward}`TauCeti.gradedFiniteProjectiveResolutionExactStructure_conflation_iff`: its conflations
+  are the short exact sequences of graded modules with terms in that subcategory.
+* {forward}`TauCeti.gradedCartanMap_apply`: the graded Cartan map factors through the modules
+  admitting finite graded-projective resolutions.
+* {forward}`TauCeti.gradedCartanMap_foldAlternating`: the graded Cartan map sends the alternating
+  class of a finite graded-projective resolution of a module to the class of that module.
+* {forward}`TauCeti.gradedCartanInverse_of_eq_foldAlternating`: the inverse sends the class of a
+  finite graded module to the alternating class of any finite graded-projective resolution.
+* {forward}`TauCeti.isUnit_det_gradedCartanMatrix_of_le_admitsFiniteResolution`: graded Cartan
   unimodularity, in any two bases indexed by the same finite type.
-* `TauCeti.exists_gradedCartanMatrix_det_eq_T_or_neg_T_of_le_admitsFiniteResolution`: the
-  graded Cartan determinant is `qⁿ` or `-qⁿ`, the graded counterpart of
-  `TauCeti.cartanMatrix_det_eq_one_or_neg_one`.
+* {forward}`TauCeti.exists_gradedCartanMatrix_det_eq_T_or_neg_T_of_le_admitsFiniteResolution`: the
+  graded Cartan determinant is $`q^n` or $`-q^n`, the graded counterpart of
+  {name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.UnimodularCartanMatrix")}`TauCeti.cartanMatrix_det_eq_one_or_neg_one`.
 
 ## References
 
-* Charles A. Weibel, *The K-book*, Chapter II, Theorem 7.6.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
+* Charles A. Weibel, _The K-book_, Chapter II, Theorem 7.6.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
 -/
 
 public section
@@ -198,10 +202,11 @@ theorem gradedCartanMap_apply
   rcases M with ⟨M, hM⟩
   simp
 
-/-- **The graded Cartan map sends the alternating class of a finite resolution to the resolved
-module.** For a finite resolution of `M` by finite graded projectives, the alternating class
-`[Q₀] - [Q₁] + ⋯ ± [Kₙ]` in `K₀^gr(proj A)` maps to `[M]` in `G₀^gr(mod A)`. No other finite
-graded module needs to admit a finite resolution. -/
+/-- *The graded Cartan map sends the alternating class of a finite resolution to the resolved
+module.* For a finite resolution of {lean}`M` by finite graded projectives, the alternating class
+$`[Q_0] - [Q_1] + \cdots \pm [K_n]` in $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` maps to $`[M]` in
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)`. No other finite graded module needs to admit a finite
+resolution. -/
 theorem gradedCartanMap_foldAlternating (M : GradedModuleCat.{uA} 𝒜)
     (r : (gradedModuleCanonicalExactStructure 𝒜).toExactStructure.FiniteResolution
       (gradedFiniteProjectiveModules 𝒜) M) :
@@ -301,7 +306,7 @@ theorem gradedCartanInverse_of_eq_foldAlternating
   exact gradedModuleResolutionEquiv_symm_of 𝒜 M (h M hM) r
 
 /-- If every finite graded module admits a finite graded-projective resolution, the graded Cartan
-map is an isomorphism of `ℤ[q,q⁻¹]`-modules. -/
+map is an isomorphism of $`\mathbb{Z}[q,q^{-1}]`-modules. -/
 def gradedCartanEquiv :
     LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜) ≃ₗ[LaurentPolynomial ℤ]
       LaurentK0.{uA} (gradedFiniteModulesExactStructure 𝒜) where
@@ -337,9 +342,9 @@ theorem gradedCartanInverse_gradedCartanMap
   (gradedCartanEquiv 𝒜 h).symm_apply_apply x
 
 include h in
-/-- **Graded Cartan unimodularity**: if every finite graded module has a finite graded-projective
+/-- *Graded Cartan unimodularity*: if every finite graded module has a finite graded-projective
 resolution, the graded Cartan matrix in a projective basis and a module basis indexed by the same
-finite type has determinant a unit of `ℤ[q,q⁻¹]`. -/
+finite type has determinant a unit of $`\mathbb{Z}[q,q^{-1}]`. -/
 theorem isUnit_det_gradedCartanMatrix_of_le_admitsFiniteResolution {I : Type*} [Fintype I]
     [DecidableEq I]
     (bP : Module.Basis I (LaurentPolynomial ℤ)
@@ -356,11 +361,12 @@ theorem isUnit_det_gradedCartanMatrix_of_le_admitsFiniteResolution {I : Type*} [
   exact LinearEquiv.isUnit_det _ bP bM
 
 include h in
-/-- **The graded Cartan determinant is `±qⁿ`.** If every finite graded module has a finite
+/-- *The graded Cartan determinant is $`\pm q^n`.* If every finite graded module has a finite
 graded-projective resolution, the graded Cartan matrix in a projective basis and a module basis
-indexed by the same finite type has determinant `qⁿ` or `-qⁿ` for some `n : ℤ`. This is the
-graded counterpart of `TauCeti.cartanMatrix_det_eq_one_or_neg_one`; neither the sign nor the
-exponent is asserted. -/
+indexed by the same finite type has determinant $`q^n` or $`-q^n` for some $`n : \mathbb{Z}`. This
+is the graded counterpart of
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.UnimodularCartanMatrix")}`TauCeti.cartanMatrix_det_eq_one_or_neg_one`;
+neither the sign nor the exponent is asserted. -/
 theorem exists_gradedCartanMatrix_det_eq_T_or_neg_T_of_le_admitsFiniteResolution {I : Type*}
     [Fintype I] [DecidableEq I]
     (bP : Module.Basis I (LaurentPolynomial ℤ)

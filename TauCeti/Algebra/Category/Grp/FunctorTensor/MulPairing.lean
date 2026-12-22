@@ -9,28 +9,35 @@ public import Mathlib.Algebra.Category.Ring.Basic
 public import TauCeti.Algebra.Category.Grp.FunctorTensor
 import Mathlib.Algebra.Algebra.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Ring multiplication pairings for objectwise tensor products
 
-This file constructs the multiplication pairing `CategoryTheory.Functor.mulPairing` for any
-ring-valued functor `Φ : C ⥤ RingCat`, together with its evaluation on pure tensors, naturality,
-restriction compatibility, associativity, and commutativity for `C ⥤ CommRingCat`.
+This file constructs the multiplication pairing {forward}`CategoryTheory.Functor.mulPairing` for
+any ring-valued functor {lean}`(Φ : C ⥤ RingCat)`, together with its evaluation on pure tensors,
+naturality, restriction compatibility, associativity, and commutativity for
+{lean}`C ⥤ CommRingCat`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.mulPairing`, `CategoryTheory.Functor.mulPairing_app_tmul`,
-  `CategoryTheory.Functor.mulPairing_naturality`, `CategoryTheory.Functor.whiskerLeft_mulPairing`,
-  `CategoryTheory.Functor.mulPairing_assoc`, `CategoryTheory.Functor.comm_comp_mulPairing`:
-  multiplication pairing `(Φ ⋙ U) ⊗ (Φ ⋙ U) ⟶ Φ ⋙ U` for `Φ : C ⥤ RingCat` (with
-  `U := forget₂ RingCat AddCommGrpCat`), its evaluation, naturality, restriction compatibility,
-  associativity, and commutativity for `C ⥤ CommRingCat`.
+* {forward}`CategoryTheory.Functor.mulPairing`,
+  {forward}`CategoryTheory.Functor.mulPairing_app_tmul`,
+  {forward}`CategoryTheory.Functor.mulPairing_naturality`,
+  {forward}`CategoryTheory.Functor.whiskerLeft_mulPairing`,
+  {forward}`CategoryTheory.Functor.mulPairing_assoc`,
+  {forward}`CategoryTheory.Functor.comm_comp_mulPairing`:
+  multiplication pairing $`(\Phi \ggg U) \otimes (\Phi \ggg U) \longrightarrow \Phi \ggg U` for
+  {lean}`(Φ : C ⥤ RingCat)` (where $`U` is {lean}`forget₂ RingCat AddCommGrpCat`), its evaluation,
+  naturality, restriction compatibility, associativity, and commutativity for
+  {lean}`C ⥤ CommRingCat`.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean (commit
-  `e4a38e1fd292c45690e455458c58cca52d646a87`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/Cohomology/Hodge/Site.lean` (`CategoryTheory.Functor.mulPairing`), generalized here from
-  `AlgCat k` to `RingCat`.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean (commit
+  e4a38e1fd292c45690e455458c58cca52d646a87, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  src/Lib/Cohomology/Hodge/Site.lean (the source's multiplication pairing), generalized here from
+  {lean}`AlgCat k` to {name}`RingCat`.
 -/
 
 public section
@@ -46,8 +53,9 @@ variable {C : Type u} [Category.{v} C]
 local notation "T" => objectwiseTensor C
 local notation "U" => forget₂ RingCat AddCommGrpCat
 
-/-- For `Φ : C ⥤ RingCat`, the multiplication pairing `(Φ ⋙ U) ⊗ (Φ ⋙ U) ⟶ Φ ⋙ U` in
-`C ⥤ AddCommGrpCat` sending `a ⊗ₜ b` to `a * b`. -/
+/-- For {lean}`(Φ : C ⥤ RingCat)`, the multiplication pairing
+$`(\Phi \ggg U) \otimes (\Phi \ggg U) \longrightarrow \Phi \ggg U` in {lean}`C ⥤ AddCommGrpCat`
+sending $`a \otimes b` to $`a \cdot b`. -/
 noncomputable def mulPairing (Φ : C ⥤ RingCat.{w}) :
     ((T).obj (Φ ⋙ U)).obj (Φ ⋙ U) ⟶ Φ ⋙ U where
   app c := AddCommGrpCat.ofHom (LinearMap.mul' ℤ (Φ.obj c)).toAddMonoidHom
@@ -56,14 +64,15 @@ noncomputable def mulPairing (Φ : C ⥤ RingCat.{w}) :
   naturality _ _ f := AddCommGrpCat.tensor_hom_ext fun (a b : Φ.obj _) ↦
     (map_mul (Φ.map f).hom a b).symm
 
-/-- Evaluation of `Φ.mulPairing` on a pure tensor is ring multiplication. -/
+/-- Evaluation of {lean}`Φ.mulPairing` on a pure tensor is ring multiplication. -/
 @[simp]
 lemma mulPairing_app_tmul (Φ : C ⥤ RingCat.{w}) (c : C) (a b : Φ.obj c) :
     dsimp% only [comp_obj]
       (Φ.mulPairing.app c) (show (((T).obj (Φ ⋙ U)).obj (Φ ⋙ U)).obj c from a ⊗ₜ b) = a * b :=
   LinearMap.mul'_apply (R := ℤ) (A := Φ.obj c)
 
-/-- Naturality of `mulPairing` with respect to natural transformations of ring-valued functors. -/
+/-- Naturality of {name}`mulPairing` with respect to natural transformations of ring-valued
+functors. -/
 @[reassoc]
 lemma mulPairing_naturality {Φ Ψ : C ⥤ RingCat.{w}} (η : Φ ⟶ Ψ) :
     ((T).map (Functor.whiskerRight η U)).app (Φ ⋙ U) ≫
@@ -78,14 +87,15 @@ lemma mulPairing_naturality {Φ Ψ : C ⥤ RingCat.{w}} (η : Φ ⟶ Ψ) :
       | rw [mulPairing_app_tmul]
     exact (map_mul (η.app c).hom a b).symm
 
-/-- Restricting `mulPairing` along a functor `φ : C' ⥤ C` gives `mulPairing` of `φ ⋙ Φ`. -/
+/-- Restricting {name}`mulPairing` along a functor {lean}`φ : C' ⥤ C` gives {name}`mulPairing` of
+{lean}`φ ⋙ Φ`. -/
 @[simp]
 lemma whiskerLeft_mulPairing {C' : Type u'} [Category.{v'} C'] (φ : C' ⥤ C)
     (Φ : C ⥤ RingCat.{w}) : φ.whiskerLeft Φ.mulPairing = (φ ⋙ Φ).mulPairing :=
   NatTrans.ext (funext fun c ↦ AddCommGrpCat.tensor_hom_ext fun (a b : Φ.obj (φ.obj c)) ↦
     (mulPairing_app_tmul Φ (φ.obj c) a b).trans (mulPairing_app_tmul (φ ⋙ Φ) c a b).symm)
 
-/-- Associativity of `mulPairing` with respect to `objectwiseTensor.assoc`. -/
+/-- Associativity of {name}`mulPairing` with respect to {name}`objectwiseTensor.assoc`. -/
 @[reassoc]
 lemma mulPairing_assoc (Φ : C ⥤ RingCat.{w}) :
     ((T).map Φ.mulPairing).app (Φ ⋙ U) ≫ Φ.mulPairing =
@@ -101,7 +111,8 @@ lemma mulPairing_assoc (Φ : C ⥤ RingCat.{w}) :
       | rw [mulPairing_app_tmul]
     exact mul_assoc a b d
 
-/-- For `Φ : C ⥤ CommRingCat`, `mulPairing` is symmetric with respect to `objectwiseTensor.comm`. -/
+/-- For {lean}`Φ : C ⥤ CommRingCat`, {name}`mulPairing` is symmetric with respect to
+{name}`objectwiseTensor.comm`. -/
 @[reassoc]
 lemma comm_comp_mulPairing (Φ : C ⥤ CommRingCat.{w}) :
     (objectwiseTensor.comm (Φ ⋙ forget₂ CommRingCat.{w} RingCat.{w} ⋙ U)

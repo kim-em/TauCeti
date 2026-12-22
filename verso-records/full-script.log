@@ -21,3 +21,5 @@
 2026-12-22 04:00:49 remaining 75501 (P=16)
 2026-12-22 04:10:16 batch 400/75501 in 567s, avail 35 GB, load 526
 2026-12-22 04:20:15 batch 800/75501 in 599s, avail 26 GB, load 541
+2026-12-22 04:51:39 batch 1200/75501 in 1884s, avail 23 GB, load 831
+2026-12-22 04:51:39 pressure (avail 23 GB, load 831): P=8

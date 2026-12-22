@@ -12,44 +12,54 @@ public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import TauCeti.Algebra.Module.GradedModule.Shift
 import Mathlib.Order.Int.LeastGreatest
 public import TauCeti.RingTheory.GradedAlgebra.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of graded modules
 
-Let `𝒜 : ℤ → Submodule k A` be a family of `k`-submodules of a `k`-algebra `A`, typically the
-pieces of a `GradedAlgebra`. A **graded `𝒜`-module** is an `A`-module `M` with an internal
-`ℤ`-grading `M = ⨁ₚ Mₚ` by `k`-submodules, in the sense of `TauCeti.InternalGrading`, on which
-`𝒜` acts compatibly: `𝒜ᵢ • Mₚ ⊆ M_{i+p}`. A morphism of graded modules is an `A`-linear map of
-degree zero, sending `Mₚ` into `Nₚ` for every `p`.
+Let $`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)` be a family of $`k`-submodules of
+a $`k`-algebra $`A`, typically the pieces of a {name}`GradedAlgebra`. A *graded
+$`\mathcal{A}`-module* is an $`A`-module $`M` with an internal $`\mathbb{Z}`-grading
+$`M = \bigoplus_p M_p` by $`k`-submodules, in the sense of {name}`TauCeti.InternalGrading`, on which
+$`\mathcal{A}` acts compatibly: $`\mathcal{A}_i \cdot M_p \subseteq M_{i+p}`. A morphism of graded
+modules is an $`A`-linear map of degree zero, sending $`M_p` into $`N_p` for every $`p`.
 
-This file makes graded `𝒜`-modules into a `k`-linear category `TauCeti.GradedModuleCat 𝒜`, with
-a faithful additive forgetful functor to `ModuleCat A`, and constructs its **grading shift**
-`TauCeti.GradedModuleCat.shift 𝒜`, the `k`-linear autoequivalence `M ↦ M{1}` of the category
-with `(M{1})ₚ = M_{p-1}`. This is the convention under which the class of `M{1}` in a graded
-Grothendieck group is `q` times the class of `M`, and it agrees with the shift of
-`TauCeti.GradedVectorSpace`. Graded Grothendieck groups, graded Ext and graded Cartan maps of
-graded algebras are formed in this category with this shift.
+This file makes graded $`\mathcal{A}`-modules into a $`k`-linear category
+{forward_lean}`TauCeti.GradedModuleCat 𝒜`, with a faithful additive forgetful functor to
+{name}`ModuleCat` $`A`, and constructs its *grading shift*
+{forward_lean}`TauCeti.GradedModuleCat.shift 𝒜`, the $`k`-linear autoequivalence
+$`M \mapsto M\{1\}` of the category with $`(M\{1\})_p = M_{p-1}`. This is the
+convention under which the class of $`M\{1\}` in a graded Grothendieck group is $`q` times the class
+of $`M`, and it agrees with the shift of
+{name (scope := "TauCeti.Algebra.Category.GradedVectorSpace.Basic")}`TauCeti.GradedVectorSpace`.
+Graded Grothendieck groups, graded Ext and graded Cartan maps of graded algebras are formed in this
+category with this shift.
 
 ## Main definitions
 
-* `TauCeti.GradedModuleCat 𝒜`: the category of graded `𝒜`-modules.
-* `TauCeti.GradedModuleCat.ofInternalGrading`: an internally graded module over the trivially
-  graded coefficient ring.
-* `TauCeti.GradedModuleCat.ofHom`: the morphism given by an `A`-linear map of degree zero.
-* `TauCeti.GradedModuleCat.isoMk`: the isomorphism given by an `A`-linear equivalence which
-  preserves and reflects degrees.
-* `TauCeti.GradedModuleCat.toModuleCat`: the forgetful functor to `ModuleCat A`.
-* `TauCeti.GradedModuleCat.shiftFunctor`: the shift `M ↦ M{n}`, with `(M{n})ₚ = M_{p-n}`.
-* `TauCeti.GradedModuleCat.shift`: the grading shift `M ↦ M{1}`, as an autoequivalence.
+* {forward_lean}`TauCeti.GradedModuleCat 𝒜`: the category of graded $`\mathcal{A}`-modules.
+* {forward}`TauCeti.GradedModuleCat.ofInternalGrading`: an internally graded module over the
+  trivially graded coefficient ring.
+* {forward}`TauCeti.GradedModuleCat.ofHom`: the morphism given by an $`A`-linear map of degree zero.
+* {forward}`TauCeti.GradedModuleCat.isoMk`: the isomorphism given by an $`A`-linear equivalence
+  which preserves and reflects degrees.
+* {forward}`TauCeti.GradedModuleCat.toModuleCat`: the forgetful functor to {name}`ModuleCat` $`A`.
+* {forward}`TauCeti.GradedModuleCat.shiftFunctor`: the shift $`M \mapsto M\{n\}`, with
+  $`(M\{n\})_p = M_{p-n}`.
+* {forward}`TauCeti.GradedModuleCat.shift`: the grading shift $`M \mapsto M\{1\}`, as an
+  autoequivalence.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.algebraModule_smul_eq_baseModule_smul`: the algebra and base
+* {forward}`TauCeti.GradedModuleCat.algebraModule_smul_eq_baseModule_smul`: the algebra and base
   scalar actions agree when the algebra is the base ring itself.
-* `TauCeti.GradedModuleCat.shift_functor_obj`: the shift autoequivalence sends `M` to `M{1}`.
-* `TauCeti.GradedModuleCat.mem_shiftObj_piece_iff` and
-  `TauCeti.GradedModuleCat.mem_shift_inverse_obj_piece_iff`: `(M{n})ₚ = M_{p-n}` and
-  `(M{-1})ₚ = M_{p+1}`.
+* {forward}`TauCeti.GradedModuleCat.shift_functor_obj`: the shift autoequivalence sends $`M` to
+  $`M\{1\}`.
+* {forward}`TauCeti.GradedModuleCat.mem_shiftObj_piece_iff` and
+  {forward}`TauCeti.GradedModuleCat.mem_shift_inverse_obj_piece_iff`: $`(M\{n\})_p = M_{p-n}` and
+  $`(M\{-1\})_p = M_{p+1}`.
 -/
 
 public section
@@ -63,8 +73,8 @@ universe v uk uA
 variable {k : Type uk} {A : Type uA} [CommRing k] [Ring A] [Algebra k A]
 variable (𝒜 : ℤ → Submodule k A)
 
-/-- The category of **graded `𝒜`-modules**: `A`-modules with an internal `ℤ`-grading by
-`k`-submodules on which `𝒜ᵢ` raises degrees by `i`. -/
+/-- The category of *graded {lean}`𝒜`-modules*: {lean}`A`-modules with an internal
+$`\mathbb{Z}`-grading by {lean}`k`-submodules on which $`\mathcal{A}_i` raises degrees by $`i`. -/
 structure GradedModuleCat where
   /-- The underlying type of the module. -/
   carrier : Type v
@@ -106,7 +116,7 @@ noncomputable abbrev regular [DirectSum.Decomposition 𝒜] [SetLike.GradedMul �
   carrier := A
   grading := InternalGrading.ofDecomposition 𝒜
 
-/-- The degree-`p` homogeneous piece of the regular graded module is `𝒜 p`. -/
+/-- The degree-{lean}`p` homogeneous piece of the regular graded module is {lean}`𝒜 p`. -/
 theorem regular_grading_piece [DirectSum.Decomposition 𝒜] [SetLike.GradedMul 𝒜] (p : ℤ) :
     (regular (𝒜 := 𝒜)).grading.piece p = 𝒜 p :=
   congrFun (InternalGrading.ofDecomposition_piece 𝒜) p
@@ -131,19 +141,19 @@ theorem exists_least_piece_ne_bot (M : GradedModuleCat.{v} 𝒜) [Nontrivial M]
     ⟨b, fun p hp ↦ not_lt.mp fun hlt ↦ hp (hb p hlt)⟩ ⟨d, fun h ↦ hne (by simpa [h] using hm)⟩
   exact ⟨e, he, fun p hp ↦ by_contra fun h ↦ (hmin p h).not_gt hp⟩
 
-/-- If the pieces of a graded module vanish below degree `b`, a homogeneous scalar of degree `i`
-kills every homogeneous vector of degree `j` with `i + j < b`. -/
+/-- If the pieces of a graded module vanish below degree {lean}`b`, a homogeneous scalar of degree
+{lean}`i` kills every homogeneous vector of degree {lean}`j` with $`i + j < b`. -/
 theorem smul_eq_zero_of_add_lt {M : GradedModuleCat.{v} 𝒜} {b : ℤ}
     (hb : ∀ p < b, M.grading.piece p = ⊥) {a : A} {i : ℤ} (ha : a ∈ 𝒜 i) {m : M} {j : ℤ}
     (hm : m ∈ M.grading.piece j) (hij : i + j < b) : a • m = 0 := by
   have h := SetLike.GradedSMul.smul_mem (B := M.grading.piece) ha hm
   rwa [vadd_eq_add, hb _ hij, Submodule.mem_bot] at h
 
-/-- A morphism of graded `𝒜`-modules: an `A`-linear map of degree zero. -/
+/-- A morphism of graded {lean}`𝒜`-modules: an {lean}`A`-linear map of degree zero. -/
 structure Hom (M N : GradedModuleCat.{v} 𝒜) where
-  /-- The underlying `A`-linear map. -/
+  /-- The underlying {lean}`A`-linear map. -/
   hom : M →ₗ[A] N
-  /-- The underlying map sends `Mₚ` into `Nₚ`. -/
+  /-- The underlying map sends $`M_p` into $`N_p`. -/
   isHomogeneous : LinearMap.IsHomogeneous hom M.grading.piece N.grading.piece 0
 
 instance : Category (GradedModuleCat.{v} 𝒜) where
@@ -155,7 +165,7 @@ section Hom
 
 variable {M N P : GradedModuleCat.{v} 𝒜}
 
-/-- The morphism of graded modules given by an `A`-linear map of degree zero. -/
+/-- The morphism of graded modules given by an {lean}`A`-linear map of degree zero. -/
 abbrev ofHom (f : M →ₗ[A] N) (hf : LinearMap.IsHomogeneous f M.grading.piece N.grading.piece 0) :
     M ⟶ N :=
   ⟨f, hf⟩
@@ -192,7 +202,8 @@ theorem isIdempotentElem_hom_hom {Q : ObjectProperty (GradedModuleCat.{v} 𝒜)}
   simpa only [ObjectProperty.FullSubcategory.comp_hom, hom_comp] using
     congrArg (fun ψ => ψ.hom.hom) hφ
 
-/-- A morphism of graded modules sends elements of degree `p` to elements of degree `p`. -/
+/-- A morphism of graded modules sends elements of degree {lean}`p` to elements of degree {lean}`p`.
+-/
 theorem map_mem (f : M ⟶ N) {p : ℤ} {x : M} (hx : x ∈ M.grading.piece p) :
     f.hom x ∈ N.grading.piece p := by
   simpa using f.isHomogeneous.map_mem hx
@@ -206,8 +217,8 @@ theorem hom_apply_eq_of_piece_eq_bot {p : ℤ}
   rw [hN, Submodule.mem_bot] at hf hg
   exact hf.trans hg.symm
 
-/-- Along a surjective morphism of graded modules, every element of degree `p` has a preimage of
-degree `p`. -/
+/-- Along a surjective morphism of graded modules, every element of degree {lean}`p` has a preimage
+of degree {lean}`p`. -/
 theorem exists_mem_piece_of_surjective (f : M ⟶ N) (hf : Function.Surjective f.hom) (p : ℤ)
     {y : N} (hy : y ∈ N.grading.piece p) :
     ∃ x ∈ M.grading.piece p, f.hom x = y := by
@@ -317,7 +328,7 @@ theorem isZero_of_subsingleton (M : GradedModuleCat.{v} 𝒜) [Subsingleton M] :
 
 end Linear
 
-/-- The isomorphism of graded modules given by an `A`-linear equivalence which preserves and
+/-- The isomorphism of graded modules given by an {lean}`A`-linear equivalence which preserves and
 reflects degrees. -/
 @[expose, simps]
 def isoMk {M N : GradedModuleCat.{v} 𝒜} (e : M ≃ₗ[A] N)
@@ -331,7 +342,7 @@ def isoMk {M N : GradedModuleCat.{v} 𝒜} (e : M ≃ₗ[A] N)
 
 section Forget
 
-/-- The forgetful functor from graded `𝒜`-modules to `A`-modules. -/
+/-- The forgetful functor from graded {lean}`𝒜`-modules to {lean}`A`-modules. -/
 @[expose, simps]
 def toModuleCat : GradedModuleCat.{v} 𝒜 ⥤ ModuleCat.{v} A where
   obj M := ModuleCat.of A M
@@ -343,8 +354,8 @@ instance : (toModuleCat (𝒜 := 𝒜)).Faithful where
 instance : (toModuleCat (𝒜 := 𝒜)).Additive where
   map_add := rfl
 
-/-- Over a field `K`, the forgetful functor is `K`-linear for the `K`-linear structure of
-`ModuleCat A` obtained by restricting scalars along `algebraMap K A`. -/
+/-- Over a field {lean}`K`, the forgetful functor is {lean}`K`-linear for the {lean}`K`-linear
+structure of {lean}`ModuleCat A` obtained by restricting scalars along {lean}`algebraMap K A`. -/
 instance {K : Type*} [Field K] [Algebra K A] {ℬ : ℤ → Submodule K A} :
     (toModuleCat.{v} (𝒜 := ℬ)).Linear K where
   map_smul f c := by
@@ -358,7 +369,7 @@ section Shift
 
 variable (M : GradedModuleCat.{v} 𝒜)
 
-/-- The graded module `M{n}`: the module `M` with `(M{n})ₚ = M_{p-n}`. -/
+/-- The graded module $`M\{n\}`: the module {lean}`M` with $`(M\{n\})_p = M_{p-n}`. -/
 abbrev shiftObj (n : ℤ) : GradedModuleCat.{v} 𝒜 where
   carrier := M
   grading := M.grading.shift (-n)
@@ -366,8 +377,8 @@ abbrev shiftObj (n : ℤ) : GradedModuleCat.{v} 𝒜 where
     rw [InternalGrading.shift_piece] at hx ⊢
     simpa [add_assoc] using SetLike.GradedSMul.smul_mem (B := M.grading.piece) ha hx⟩
 
-/-- A shift of a graded module has the same underlying `k`-module, so it is finite whenever the
-module is. -/
+/-- A shift of a graded module has the same underlying {lean}`k`-module, so it is finite whenever
+the module is. -/
 instance [Module.Finite k M] (n : ℤ) : Module.Finite k (M.shiftObj n) :=
   inferInstanceAs (Module.Finite k M)
 
@@ -375,8 +386,8 @@ theorem mem_shiftObj_piece_iff (n p : ℤ) (x : M) :
     x ∈ (M.shiftObj n).grading.piece p ↔ x ∈ M.grading.piece (p - n) := by
   simp [sub_eq_add_neg]
 
-/-- The shift `M ↦ M{n}` of graded modules, the identity on underlying linear maps.
-Its objects compute during type inference, agreeing with `shiftObj` in morphism types. -/
+/-- The shift $`M \mapsto M\{n\}` of graded modules, the identity on underlying linear maps.
+Its objects compute during type inference, agreeing with {name}`shiftObj` in morphism types. -/
 @[expose, implicit_reducible]
 def shiftFunctor (n : ℤ) : GradedModuleCat.{v} 𝒜 ⥤ GradedModuleCat.{v} 𝒜 where
   obj M := M.shiftObj n
@@ -452,7 +463,7 @@ def shiftFunctorEquivalence (n : ℤ) : GradedModuleCat.{v} 𝒜 ≌ GradedModul
     apply hom_ext
     simp [hom_comp, hom_shiftFunctor_map, eqToHom_app]
 
-/-- The forward functor of the internal-shift equivalence is shift by `n`. -/
+/-- The forward functor of the internal-shift equivalence is shift by {lean}`n`. -/
 @[simp]
 theorem shiftFunctorEquivalence_functor (n : ℤ) :
     (shiftFunctorEquivalence 𝒜 n).functor = shiftFunctor n := (rfl)
@@ -460,7 +471,7 @@ theorem shiftFunctorEquivalence_functor (n : ℤ) :
 instance (n : ℤ) : (shiftFunctor (𝒜 := 𝒜) n).IsEquivalence :=
   (shiftFunctorEquivalence 𝒜 n).isEquivalence_functor
 
-/-- The inverse functor of the internal-shift equivalence is shift by `-n`. -/
+/-- The inverse functor of the internal-shift equivalence is shift by $`-n`. -/
 @[simp]
 theorem shiftFunctorEquivalence_inverse (n : ℤ) :
     (shiftFunctorEquivalence 𝒜 n).inverse = shiftFunctor (-n) := (rfl)
@@ -501,8 +512,8 @@ theorem hom_shiftFunctorEquivalence_counitIso_inv_app (n : ℤ)
 end
 
 variable (𝒜) in
-/-- The **grading shift** `M ↦ M{1}` of graded `𝒜`-modules, with `(M{1})ₚ = M_{p-1}`, as an
-autoequivalence; its inverse is `M ↦ M{-1}`. -/
+/-- The *grading shift* $`M \mapsto M\{1\}` of graded {lean}`𝒜`-modules, with
+$`(M\{1\})_p = M_{p-1}`, as an autoequivalence; its inverse is $`M \mapsto M\{-1\}`. -/
 @[expose]
 def shift : GradedModuleCat.{v} 𝒜 ≌ GradedModuleCat.{v} 𝒜 :=
   shiftFunctorEquivalence 𝒜 1

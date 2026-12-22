@@ -15,20 +15,22 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 public import TauCeti.Algebra.Category.GradedModuleCat.SimpleFamily
 public import TauCeti.Algebra.Homology.Ext.Basic
 
+set_option doc.verso true
+
 /-!
 # Simple targets detect linearity of minimal resolutions
 
 For a nonnegatively graded algebra over a field, a minimal graded projective resolution whose terms
-are finite-dimensional over `k` — or finitely generated over `A` when `𝒜 0` is finite-dimensional
-over `k` — is linear exactly when Ext against finite simple objects concentrated in one internal
-degree vanishes off the diagonal. Thus arbitrary concentrated targets in the diagonal criterion can
-be replaced by simple ones.
-The equivalent formulation tests internal shifts of degree-zero simple modules; it suffices
-to test the shifts of the members of an exhaustive family of such simples.
+are finite-dimensional over $`k` — or finitely generated over $`A` when $`\mathcal{A} 0` is
+finite-dimensional over $`k` — is linear exactly when Ext against finite simple objects concentrated
+in one internal degree vanishes off the diagonal. Thus arbitrary concentrated targets in the
+diagonal criterion can be replaced by simple ones. The equivalent formulation tests internal shifts
+of degree-zero simple modules; it suffices to test the shifts of the members of an exhaustive family
+of such simples.
 
-The same test without the diagonal restriction detects vanishing terms: if `Extⁿ(M, N)` vanishes
-for every finite simple `N`, the term in homological degree `n` is zero. Eventual vanishing of
-Ext against simples therefore truncates the minimal resolution.
+The same test without the diagonal restriction detects vanishing terms: if
+$`\operatorname{Ext}^n(M, N)` vanishes for every finite simple $`N`, the term in homological degree
+$`n` is zero. Eventual vanishing of Ext against simples therefore truncates the minimal resolution.
 
 Neither semisimplicity of the degree-zero algebra nor a splitting-field assumption is needed.
 The statement concerns a given minimal resolution, and does not assert existence of such a
@@ -36,9 +38,9 @@ resolution or eventual Ext vanishing.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for the simple-target diagonal Ext criterion.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded Nakayama.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded Nakayama.
 -/
 
 public section
@@ -83,10 +85,10 @@ private lemma IsMinimal.piece_le_positive_smul_top_of_subsingleton_ext_simple_au
   exact (r.termObj n).piece_le_positive_smul_top_of_subsingleton_hom hneg p
     (subsingleton_of_forall_eq 0 fun f ↦ hQ.eq_of_tgt f 0)
 
-/-- **Simple targets detect one piece of a term modulo `A₊`.** For a minimal resolution whose
-term `Xₙ` in homological degree `n` is finite-dimensional, if `Extⁿ(M,N)` vanishes for every
-finite simple graded module `N` concentrated in degree `p`, then the degree-`p` piece of `Xₙ` lies
-in `A₊ Xₙ`. -/
+/-- *Simple targets detect one piece of a term modulo $`A_+`.* For a minimal resolution whose term
+$`X_n` in homological degree {lean}`n` is finite-dimensional, if $`\operatorname{Ext}^n(M,N)`
+vanishes for every finite simple graded module $`N` concentrated in degree {lean}`p`, then the
+degree-{lean}`p` piece of $`X_n` lies in $`A_+ X_n`. -/
 theorem IsMinimal.piece_le_positive_smul_top_of_subsingleton_ext_simple (hr : r.IsMinimal)
     (hneg : ∀ i < 0, 𝒜 i = ⊥) (n : ℕ) [Module.Finite k (r.X n)] (p : ℤ)
     (hExt : ∀ N : GradedModuleCat.{v} 𝒜, Module.Finite k N → Simple N →
@@ -97,9 +99,9 @@ theorem IsMinimal.piece_le_positive_smul_top_of_subsingleton_ext_simple (hr : r.
     ((r.termObj n).degreeQuotientπ_surjective p)
   exact hr.piece_le_positive_smul_top_of_subsingleton_ext_simple_aux hneg n p hExt
 
-/-- Over a graded algebra with finite-dimensional degree-zero part `𝒜 0`, simple targets detect
-one piece of any finitely generated `A`-module term `Xₙ` modulo `A₊`, without assuming `A` or `Xₙ`
-is finite-dimensional over `k`. -/
+/-- Over a graded algebra with finite-dimensional degree-zero part {lean}`𝒜 0`, simple targets
+detect one piece of any finitely generated {lean}`A`-module term $`X_n` modulo $`A_+`, without
+assuming {lean}`A` or $`X_n` is finite-dimensional over {lean}`k`. -/
 theorem IsMinimal.piece_le_positive_smul_top_of_subsingleton_ext_simple_of_moduleFinite
     [Module.Finite k (𝒜 0)] (hr : r.IsMinimal)
     (hneg : ∀ i < 0, 𝒜 i = ⊥) (n : ℕ) [Module.Finite A (r.X n)] (p : ℤ)
@@ -114,8 +116,8 @@ theorem IsMinimal.piece_le_positive_smul_top_of_subsingleton_ext_simple_of_modul
   exact hr.piece_le_positive_smul_top_of_subsingleton_ext_simple_aux hneg n p hExt
 
 /-- A minimal resolution with finite-dimensional terms is linear exactly when Ext against every
-finite simple graded module concentrated in degree `p` vanishes in cohomological degrees
-different from `p`. This includes degree zero and works over arbitrary fields. -/
+finite simple graded module concentrated in degree $`p` vanishes in cohomological degrees
+different from $`p`. This includes degree zero and works over arbitrary fields. -/
 theorem IsMinimal.isLinear_iff_subsingleton_ext_simple [∀ n, Module.Finite k (r.X n)]
     (hr : r.IsMinimal) (hneg : ∀ i < 0, 𝒜 i = ⊥) :
     r.IsLinear ↔ ∀ (n : ℕ) (p : ℤ), (n : ℤ) ≠ p →
@@ -129,9 +131,9 @@ theorem IsMinimal.isLinear_iff_subsingleton_ext_simple [∀ n, Module.Finite k (
     exact (isLinear_iff_piece_le_positive_smul_top_of_finite hneg).mpr fun n p hpn ↦
       hr.piece_le_positive_smul_top_of_subsingleton_ext_simple hneg n p (hExt n p hpn.symm)
 
-/-- Over a nonnegatively graded algebra with finite-dimensional degree-zero part `𝒜 0`, a minimal
-resolution whose terms are finitely generated over `A` is linear if and only if Ext against every
-finite simple graded module concentrated in degree `p` vanishes for `n ≠ p`. -/
+/-- Over a nonnegatively graded algebra with finite-dimensional degree-zero part {lean}`𝒜 0`, a
+minimal resolution whose terms are finitely generated over {lean}`A` is linear if and only if Ext
+against every finite simple graded module concentrated in degree $`p` vanishes for $`n \ne p`. -/
 theorem IsMinimal.isLinear_iff_subsingleton_ext_simple_of_moduleFinite
     [Module.Finite k (𝒜 0)] [∀ n, Module.Finite A (r.X n)]
     (hr : r.IsMinimal) (hneg : ∀ i < 0, 𝒜 i = ⊥) :
@@ -147,10 +149,10 @@ theorem IsMinimal.isLinear_iff_subsingleton_ext_simple_of_moduleFinite
       hr.piece_le_positive_smul_top_of_subsingleton_ext_simple_of_moduleFinite hneg n p
         (hExt n p hpn.symm)
 
-/-- **Simple targets detect vanishing terms of a minimal resolution.** For a minimal resolution
-over a nonnegatively graded algebra whose term `Xₙ` in homological degree `n` is
-finite-dimensional, if `Extⁿ(M,N)` vanishes for every finite simple graded module `N`, then
-`Xₙ` is zero. -/
+/-- *Simple targets detect vanishing terms of a minimal resolution.* For a minimal resolution over a
+nonnegatively graded algebra whose term $`X_n` in homological degree {lean}`n` is
+finite-dimensional, if $`\operatorname{Ext}^n(M,N)` vanishes for every finite simple graded module
+$`N`, then $`X_n` is zero. -/
 theorem IsMinimal.subsingleton_of_subsingleton_ext_simple (hr : r.IsMinimal)
     (hneg : ∀ i < 0, 𝒜 i = ⊥) (n : ℕ) [Module.Finite k (r.X n)]
     (hExt : ∀ N : GradedModuleCat.{v} 𝒜, Module.Finite k N → Simple N →
@@ -191,7 +193,7 @@ private lemma forall_subsingleton_ext_simple_iff_shiftObj :
     exact (extAddEquivOfIso (Iso.refl M) e n).symm.toEquiv.subsingleton
 
 /-- Equivalently, test internal shifts of finite simple modules concentrated in degree zero.
-The shift convention is `Extⁿ(M,S{p}) = 0` for `n ≠ p`. -/
+The shift convention is $`\operatorname{Ext}^n(M, S\{p\}) = 0` for $`n \ne p`. -/
 theorem IsMinimal.isLinear_iff_subsingleton_ext_shiftObj_simple
     [∀ n, Module.Finite k (r.X n)] (hr : r.IsMinimal) (hneg : ∀ i < 0, 𝒜 i = ⊥) :
     r.IsLinear ↔ ∀ N : GradedModuleCat.{v} 𝒜, Module.Finite k N → Simple N →
@@ -200,9 +202,10 @@ theorem IsMinimal.isLinear_iff_subsingleton_ext_shiftObj_simple
           Subsingleton (Ext.{w} M (N.shiftObj p) n) :=
   (hr.isLinear_iff_subsingleton_ext_simple hneg).trans forall_subsingleton_ext_simple_iff_shiftObj
 
-/-- Over a nonnegatively graded algebra with finite-dimensional degree-zero part `𝒜 0`, a minimal
-resolution with finitely generated `A`-module terms is linear if and only if Ext against internal
-shifts `N{p}` of every finite degree-zero simple module `N` vanishes for `n ≠ p`. -/
+/-- Over a nonnegatively graded algebra with finite-dimensional degree-zero part {lean}`𝒜 0`, a
+minimal resolution with finitely generated {lean}`A`-module terms is linear if and only if Ext
+against internal shifts $`N\{p\}` of every finite degree-zero simple module $`N` vanishes for
+$`n \ne p`. -/
 theorem IsMinimal.isLinear_iff_subsingleton_ext_shiftObj_simple_of_moduleFinite
     [Module.Finite k (𝒜 0)] [∀ n, Module.Finite A (r.X n)]
     (hr : r.IsMinimal) (hneg : ∀ i < 0, 𝒜 i = ⊥) :
@@ -249,10 +252,10 @@ private lemma subsingleton_ext_shiftObj_simple_of_family
   exact (extAddEquivOfIso (Iso.refl M)
     ((GradedModuleCat.shiftFunctor p).mapIso eN) n).toEquiv.subsingleton
 
-/-- **An exhaustive family of degree-zero simples detects linearity.** Let `S` be an exhaustive
+/-- *An exhaustive family of degree-zero simples detects linearity.* Let {lean}`S` be an exhaustive
 family of graded simples whose members are concentrated in degree zero. A minimal resolution with
-finite-dimensional terms is linear exactly when `Extⁿ(M,Sᵢ{p})` vanishes for every member `Sᵢ`
-and every `n ≠ p`. -/
+finite-dimensional terms is linear exactly when $`\operatorname{Ext}^n(M, S_i\{p\})` vanishes for
+every member $`S_i` and every $`n \ne p`. -/
 theorem IsMinimal.isLinear_iff_subsingleton_ext_shiftObj_family [∀ n, Module.Finite k (r.X n)]
     (hr : r.IsMinimal) (hneg : ∀ i < 0, 𝒜 i = ⊥)
     {S : I → (gradedFiniteModules 𝒜).FullSubcategory} (hS : IsExhaustiveGradedSimpleFamily S)
@@ -263,10 +266,10 @@ theorem IsMinimal.isLinear_iff_subsingleton_ext_shiftObj_family [∀ n, Module.F
     fun hExt ↦ (hr.isLinear_iff_subsingleton_ext_shiftObj_simple hneg).mpr
       (subsingleton_ext_shiftObj_simple_of_family hS hSzero hExt)⟩
 
-/-- Over a nonnegatively graded algebra with finite-dimensional degree-zero part `𝒜 0`, an
+/-- Over a nonnegatively graded algebra with finite-dimensional degree-zero part {lean}`𝒜 0`, an
 exhaustive family of degree-zero simples detects linearity of any minimal resolution with finitely
-generated `A`-module terms, without assuming `A` or the resolution terms are finite-dimensional over
-`k`. -/
+generated {lean}`A`-module terms, without assuming {lean}`A` or the resolution terms are
+finite-dimensional over {lean}`k`. -/
 theorem IsMinimal.isLinear_iff_subsingleton_ext_shiftObj_family_of_moduleFinite
     [Module.Finite k (𝒜 0)] [∀ n, Module.Finite A (r.X n)]
     (hr : r.IsMinimal) (hneg : ∀ i < 0, 𝒜 i = ⊥)

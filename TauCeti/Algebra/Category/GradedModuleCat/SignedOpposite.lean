@@ -10,21 +10,23 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import TauCeti.Algebra.Homology.DG.Module.Right.Composition
 public import TauCeti.Algebra.Module.GradedModule.LeftToRight
 
+set_option doc.verso true
+
 /-!
 # Homogeneous maps through the signed opposite
 
 For graded left modules, conjugation by the quadratic grading involutions transports linear
-maps to maps of right modules over the Koszul-signed opposite. Multiplying a degree-`p` map by
-the quadratic sign gives the evaluation formula `I_p(f)(x_r) = (-1)^(p*r) f(x_r)`.
+maps to maps of right modules over the Koszul-signed opposite. Multiplying a degree-$`p` map by
+the quadratic sign gives the evaluation formula $`I_p(f)(x_r) = (-1)^{p\cdot r} f(x_r)`.
 
 The comparison uses arbitrary commutative coefficient rings and separate coefficient, algebra
-and module universes. Keller composition has the factor `(-1)^(s*t)` for maps into shifts `s`
-and `t`; the quadratic normalization preserves composition. The existing DG enrichment can use
+and module universes. Keller composition has the factor $`(-1)^{s\cdot t}` for maps into shifts $`s`
+and $`t`; the quadratic normalization preserves composition. The existing DG enrichment can use
 these cochains when the coefficient, algebra and module universes coincide.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -199,7 +201,7 @@ private theorem flattenShiftHom_ofHom (M N : GradedModuleCat.{v} G.piece) (s : �
   ext x
   exact flattenShiftHom_apply G M N s _ x
 
-/-- Maps into the internal shift `N{s}` are degree-`-s` cochains between the signed right
+/-- Maps into the internal shift $`N\{s\}` are degree-$`-s` cochains between the signed right
 modules. The quadratic normalization supplies the input-degree Koszul sign. -/
 noncomputable def homShiftEquivSignedOppositeCochains
     (M N : GradedModuleCat.{v} G.piece) (s : ℤ) :
@@ -311,7 +313,7 @@ private theorem quadraticTwist_apply_unit (M : GradedModuleCat.{v} G.piece)
     M.grading.quadraticTwist x = (InternalGrading.quadraticExponent r).negOnePow • x := by
   rw [M.grading.quadraticTwist_apply_of_mem hx, Int.cast_smul_eq_zsmul, Units.smul_def]
 
-/-- A map of degree `-s` acquires the Koszul sign from the degree of its input. -/
+/-- A map of degree $`-s` acquires the Koszul sign from the degree of its input. -/
 theorem homShiftEquivSignedOppositeCochains_apply_of_mem
     (M N : GradedModuleCat.{v} G.piece) (s : ℤ) (f : M ⟶ N.shiftObj s)
     {r : ℤ} {x : M} (hx : x ∈ M.grading.piece r) :
@@ -344,7 +346,7 @@ theorem homShiftEquivSignedOppositeCochains_symm_apply_of_mem
       rw [← mul_smul, Int.units_mul_self, one_smul]
     _ = (-s * r).negOnePow • f.val x := congrArg ((-s * r).negOnePow • ·) h
 
-/-- Removing the degree sign leaves the quadratic normalization `J = Q_N f Q_M`. -/
+/-- Removing the degree sign leaves the quadratic normalization $`J = Q_N f Q_M`. -/
 theorem homShiftEquivSignedOppositeCochains_normalized_apply
     (M N : GradedModuleCat.{v} G.piece) (s : ℤ) (f : M ⟶ N.shiftObj s) (x : M) :
     (InternalGrading.quadraticExponent (-s)).negOnePow •

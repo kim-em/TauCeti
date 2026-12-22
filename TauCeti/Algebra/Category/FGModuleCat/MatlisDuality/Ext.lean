@@ -12,43 +12,50 @@ public import TauCeti.Algebra.Homology.Ext.Opposite
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
 import Mathlib.RingTheory.HopkinsLevitzki
 import TauCeti.Algebra.Category.FGModuleCat.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Matlis duality on `Ext`
+# Matlis duality on $`\operatorname{Ext}`
 
-Let `A` be an Artin algebra over a commutative Artinian ring `R`, and let `D = Hom_R(-, E)` be
-Matlis duality into an injective hull `E` of `R ⧸ J(R)`. For finitely generated `A`-modules `X`
-and `Y`, duality gives an isomorphism
-`Extⁿ_A(X, Y) ≅ Extⁿ_{Aᵐᵒᵖ}(D Y, D X)` (`TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv`).
-In particular one side vanishes exactly when the other does
-(`TauCeti.IsInjectiveEnvelope.subsingleton_ext_matlisDualObj_iff`).
+Let $`A` be an Artin algebra over a commutative Artinian ring $`R`, and let
+$`D = \operatorname{Hom}_R(-, E)` be Matlis duality into an injective hull $`E` of $`R / J(R)`. For
+finitely generated $`A`-modules $`X` and $`Y`, duality gives an isomorphism
+$`\operatorname{Ext}^n_A(X, Y) \cong \operatorname{Ext}^n_{A^{mop}}(D Y, D X)`
+({forward}`TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv`). In particular one side vanishes
+exactly when the other does
+({forward}`TauCeti.IsInjectiveEnvelope.subsingleton_ext_matlisDualObj_iff`).
 
 The isomorphism is the composite of four identifications.
 
-1. `Ext` between finitely generated modules may be computed in `mod A = FGModuleCat A`
-   (`FGModuleCat.extLinearEquiv`).
-2. Reversing arrows identifies `Extⁿ_{mod A}(X, Y)` with `Extⁿ_{(mod A)ᵒᵖ}(Y, X)`
-   (`CategoryTheory.Abelian.Ext.opAddEquiv`).
-3. Matlis duality is an equivalence `(mod A)ᵒᵖ ≌ mod Aᵐᵒᵖ`
-   (`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDuality`), hence bijective on `Ext`
-   (`CategoryTheory.Equivalence.extAddEquiv`).
-4. As in step 1, `Ext` in `mod Aᵐᵒᵖ` agrees with `Ext` in `Mod Aᵐᵒᵖ`.
+1. $`\operatorname{Ext}` between finitely generated modules may be computed in
+   $`\operatorname{mod}(A) = \operatorname{FGModuleCat}(A)` ({name}`FGModuleCat.extLinearEquiv`).
+2. Reversing arrows identifies $`\operatorname{Ext}^n_{\operatorname{mod}(A)}(X, Y)` with
+   $`\operatorname{Ext}^n_{\operatorname{mod}(A)^{op}}(Y, X)`
+   ({name}`CategoryTheory.Abelian.Ext.opAddEquiv`).
+3. Matlis duality is an equivalence $`\operatorname{mod}(A)^{op} \simeq \operatorname{mod}(A^{mop})`
+   ({name}`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDuality`), hence bijective on
+   $`\operatorname{Ext}` ({name}`CategoryTheory.Equivalence.extAddEquiv`).
+4. As in step 1, $`\operatorname{Ext}` in $`\operatorname{mod}(A^{mop})` agrees with
+   $`\operatorname{Ext}` in {forward_lean}`Mod Aᵐᵒᵖ`.
 
 ## Main definitions
 
-* `TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv`: the isomorphism
-  `Extⁿ_A(X, Y) ≃+ Extⁿ_{Aᵐᵒᵖ}(D Y, D X)`.
+* {forward}`TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv`: the isomorphism
+  $`\operatorname{Ext}^n_A(X, Y) \simeq_{+} \operatorname{Ext}^n_{A^{mop}}(D(Y), D(X))`.
 
 ## Main results
 
-* `TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv_mapExactFunctor`: on a class from `mod A`,
-  the isomorphism reverses arrows and applies `D`.
-* `TauCeti.IsInjectiveEnvelope.subsingleton_ext_matlisDualObj_iff`: `Extⁿ_{Aᵐᵒᵖ}(D Y, D X)`
-  vanishes exactly when `Extⁿ_A(X, Y)` does.
+* {forward}`TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv_mapExactFunctor`: on a class from
+  $`\operatorname{mod}(A)`, the isomorphism reverses arrows and applies $`D`.
+* {forward}`TauCeti.IsInjectiveEnvelope.subsingleton_ext_matlisDualObj_iff`:
+  $`\operatorname{Ext}^n_{A^{mop}}(D Y, D X)` vanishes exactly when $`\operatorname{Ext}^n_A(X, Y)`
+  does.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section II.3.
 -/
 
@@ -70,8 +77,8 @@ variable {R : Type u} [CommRing R] [IsArtinianRing R] {E : Type v} [AddCommGroup
 -- `Ext` in `ModuleCat.{v} Aᵐᵒᵖ` needs `Aᵐᵒᵖ` to be `v`-small.
 local instance : Small.{v} Aᵐᵒᵖ := small_of_injective MulOpposite.unop_injective
 
-/-- The composite of the four identifications, landing in `Ext` between the underlying modules of
-the dual objects `D Y` and `D X` of `mod Aᵐᵒᵖ`. -/
+/-- The composite of the four identifications, landing in {name}`Ext` between the underlying modules
+of the dual objects $`D(Y)` and $`D(X)` of $`\operatorname{mod}(A^{mop})`. -/
 private noncomputable def matlisDualExtAddEquivAux (hf : IsInjectiveEnvelope f)
     (X Y : FGModuleCat.{v} A) (n : ℕ) :
     Ext X.obj Y.obj n ≃+ Ext (hf.fgModuleCatMatlisDuality.functor.obj (op Y)).obj
@@ -85,14 +92,17 @@ private noncomputable def matlisDualExtAddEquivAux (hf : IsInjectiveEnvelope f)
     (Ext.opAddEquiv X Y n).trans <| (hf.fgModuleCatMatlisDuality.extAddEquiv (op Y) (op X) n).trans
       (FGModuleCat.extLinearEquiv R _ _ n).toAddEquiv
 
-/-- **Matlis duality on `Ext`.** For an Artin `R`-algebra `A` and an injective hull `E` of
-`R ⧸ J(R)`, the dual `D = Hom_R(-, E)` induces an isomorphism
-`Extⁿ_A(X, Y) ≅ Extⁿ_{Aᵐᵒᵖ}(D Y, D X)` for finitely generated `A`-modules `X` and `Y`.
+/-- *Matlis duality on {name}`Ext`.* For an Artin {lean}`R`-algebra {lean}`A` and an injective hull
+{lean}`E` of $`R / J(R)`, the dual $`D = \operatorname{Hom}_R(-, E)` induces an isomorphism
+$`\operatorname{Ext}^n_A(X, Y) \cong \operatorname{Ext}^n_{A^{mop}}(D Y, D X)` for finitely
+generated {lean}`A`-modules {lean}`X` and {lean}`Y`.
 
-It is the composite of the identifications of `Ext` in `Mod A` with `Ext` in `mod A`, of `Ext` in
-`mod A` with `Ext` in `(mod A)ᵒᵖ` with the arguments exchanged, of the latter with `Ext` in
-`mod Aᵐᵒᵖ` through the equivalence `D : (mod A)ᵒᵖ ≌ mod Aᵐᵒᵖ`, and of `Ext` in `mod Aᵐᵒᵖ` with
-`Ext` in `Mod Aᵐᵒᵖ`. -/
+It is the composite of the identifications of {name}`Ext` in {lean}`Mod A` with {name}`Ext` in
+$`\operatorname{mod}(A)`, of {name}`Ext` in $`\operatorname{mod}(A)` with {name}`Ext` in
+$`\operatorname{mod}(A)^{op}` with the arguments exchanged, of the latter with {name}`Ext` in
+$`\operatorname{mod}(A^{mop})` through the equivalence
+$`D : \operatorname{mod}(A)^{op} \simeq \operatorname{mod}(A^{mop})`, and of {name}`Ext` in
+$`\operatorname{mod}(A^{mop})` with {name}`Ext` in {lean}`Mod Aᵐᵒᵖ`. -/
 noncomputable def IsInjectiveEnvelope.matlisDualExtAddEquiv (hf : IsInjectiveEnvelope f)
     (X Y : FGModuleCat.{v} A) (n : ℕ) :
     Ext X.obj Y.obj n ≃+
@@ -101,17 +111,18 @@ noncomputable def IsInjectiveEnvelope.matlisDualExtAddEquiv (hf : IsInjectiveEnv
   -- `IsInjectiveEnvelope.fgModuleCatMatlisDuality_functor_obj_obj`.
   matlisDualExtAddEquivAux hf X Y n
 
-/-- `TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv` is the composite
-`matlisDualExtAddEquivAux`; the two targets agree by the `rfl` lemma
-`IsInjectiveEnvelope.fgModuleCatMatlisDuality_functor_obj_obj`. -/
+/-- {name}`TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv` is the composite
+{name}`matlisDualExtAddEquivAux`; the two targets agree by the {name}`rfl` lemma
+{name}`IsInjectiveEnvelope.fgModuleCatMatlisDuality_functor_obj_obj`. -/
 private theorem matlisDualExtAddEquiv_apply_eq_aux (hf : IsInjectiveEnvelope f)
     (X Y : FGModuleCat.{v} A) (n : ℕ) (x : Ext X.obj Y.obj n) :
     hf.matlisDualExtAddEquiv X Y n x = matlisDualExtAddEquivAux hf X Y n x :=
   rfl
 
-/-- **Matlis duality preserves the vanishing of `Ext`**: for finitely generated modules `X` and
-`Y` over an Artin `R`-algebra `A`, `Extⁿ_{Aᵐᵒᵖ}(D Y, D X) = 0` exactly when `Extⁿ_A(X, Y) = 0`.
-This follows from the isomorphism `TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv`. -/
+/-- *Matlis duality preserves the vanishing of {name}`Ext`*: for finitely generated modules
+{lean}`X` and {lean}`Y` over an Artin {lean}`R`-algebra {lean}`A`,
+$`\operatorname{Ext}^n_{A^{mop}}(D Y, D X) = 0` exactly when $`\operatorname{Ext}^n_A(X, Y) = 0`.
+This follows from the isomorphism {name}`TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv`. -/
 theorem IsInjectiveEnvelope.subsingleton_ext_matlisDualObj_iff (hf : IsInjectiveEnvelope f)
     (X Y : FGModuleCat.{v} A) (n : ℕ) :
     Subsingleton (Ext (ModuleCat.matlisDualObj R E Y.obj) (ModuleCat.matlisDualObj R E X.obj) n) ↔
@@ -120,12 +131,13 @@ theorem IsInjectiveEnvelope.subsingleton_ext_matlisDualObj_iff (hf : IsInjective
 
 section Apply
 
-/-! ### The isomorphism on classes from `mod A`
+/-! ### The isomorphism on classes from $`\operatorname{mod}(A)`
 
-To state what `TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv` does to a class, `Ext` in
-`mod A` and in `mod Aᵐᵒᵖ` has to make sense, which needs these categories to be abelian. Mathlib
-provides this for left Noetherian rings, so the Noetherian hypotheses below are assumed as
-instances; for an Artin algebra they hold by the Hopkins-Levitzki theorem. -/
+To state what {forward}`TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv` does to a class,
+{name}`Ext` in $`\operatorname{mod}(A)` and in $`\operatorname{mod}(A^{mop})` has to make sense,
+which needs these categories to be abelian. Mathlib provides this for left Noetherian rings, so the
+Noetherian hypotheses below are assumed as instances; for an Artin algebra they hold by the
+Hopkins-Levitzki theorem. -/
 
 variable [IsNoetherianRing A] [IsNoetherianRing Aᵐᵒᵖ]
 
@@ -133,9 +145,10 @@ local instance : HasExt.{v} (FGModuleCat.{v} A) := hasExt_of_enoughProjectives _
 local instance : HasExt.{v} (FGModuleCat.{v} A)ᵒᵖ := hasExt_of_enoughInjectives _
 local instance : HasExt.{v} (FGModuleCat.{v} Aᵐᵒᵖ) := hasExt_of_enoughProjectives _
 
-/-- On the image of a class `α ∈ Extⁿ_{mod A}(X, Y)`, the isomorphism
-`TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv` reverses the arrows of `α`, applies the
-duality `D : (mod A)ᵒᵖ ≌ mod Aᵐᵒᵖ`, and includes the result into `Mod Aᵐᵒᵖ`. -/
+/-- On the image of a class $`\alpha \in \operatorname{Ext}^n_{\operatorname{mod}(A)}(X, Y)`, the
+isomorphism {name}`TauCeti.IsInjectiveEnvelope.matlisDualExtAddEquiv` reverses the arrows of
+{lean}`α`, applies the duality $`D : \operatorname{mod}(A)^{op} \simeq \operatorname{mod}(A^{mop})`,
+and includes the result into {lean}`Mod Aᵐᵒᵖ`. -/
 @[simp]
 theorem IsInjectiveEnvelope.matlisDualExtAddEquiv_mapExactFunctor (hf : IsInjectiveEnvelope f)
     {X Y : FGModuleCat.{v} A} {n : ℕ} (α : Ext X Y n) :

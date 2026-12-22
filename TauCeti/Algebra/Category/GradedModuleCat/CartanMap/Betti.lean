@@ -9,55 +9,60 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Resolution
 public import TauCeti.Algebra.Category.GradedModuleCat.LinearResolution.Betti
 public import TauCeti.Algebra.Category.GradedModuleCat.Resolution
 public import TauCeti.CategoryTheory.Exact.Resolution.OfChainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan matrix times the Betti Poincaré matrix of finite resolutions
 
-Let `A` be a graded algebra and `P` a graded projective resolution of a graded module `M` by
-finitely generated terms whose term `P_{N+1}` vanishes. Then `P_N ⟶ ⋯ ⟶ P₀ ⟶ M` is a finite
-resolution of `M` by finite graded projectives, so in `G₀^gr(mod A)`
+Let $`A` be a graded algebra and $`P` a graded projective resolution of a graded module $`M` by
+finitely generated terms whose term $`P_{N+1}` vanishes. Then
+$`P_N \longrightarrow \cdots \longrightarrow P_0 \longrightarrow M` is a finite resolution of $`M`
+by finite graded projectives, so in $`G_0^{\mathrm{gr}}(\operatorname{mod} A)`
 
-`[M] = ∑_{n ≤ N} (-1)ⁿ [P_n]`,
+$`[M] = \sum_{n \le N} (-1)^n [P_n]`,
 
-where on the right the classes of the terms are taken in `K₀^gr(proj A)` and mapped by the graded
-Cartan map. In a Laurent basis `[Pᵢ]` of `K₀^gr(proj A)`, the coordinates of `[P_n]` are the
-coefficients of `tⁿ` of the Betti Poincaré series of `P`, so the right-hand side is the Betti
-Poincaré series evaluated at `t = -1`, a Laurent polynomial in `q`.
+where on the right the classes of the terms are taken in $`K_0^{\mathrm{gr}}(\operatorname{proj} A)`
+and mapped by the graded Cartan map. In a Laurent basis $`[P_i]` of
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A)`, the coordinates of $`[P_n]` are the coefficients of
+$`t^n` of the Betti Poincaré series of $`P`, so the right-hand side is the Betti Poincaré series
+evaluated at $`t = -1`, a Laurent polynomial in $`q`.
 
-For a family of graded modules `Sⱼ` whose classes form a Laurent basis of `G₀^gr(mod A)`, such as
-the graded simples, this is the identity of Laurent-polynomial matrices
+For a family of graded modules $`S_j` whose classes form a Laurent basis of
+$`G_0^{\mathrm{gr}}(\operatorname{mod} A)`, such as the graded simples, this is the identity of
+Laurent-polynomial matrices
 
-`C(q) · B(q, -1) = I`
+$`C(q) \cdot B(q, -1) = I`
 
-between the graded Cartan matrix `C(q)`, with rows the classes `[Sⱼ]` and columns the projective
-basis, and the Betti Poincaré matrix `B(q, t)` of finite resolutions of the `Sⱼ`, with rows the
-projective basis and columns the `Sⱼ`. It is the matrix form of the graded resolution theorem:
-the columns of `B(q, -1)` are the alternating classes of the resolutions, which the graded Cartan
-map sends to the `[Sⱼ]`; when the graded Cartan map is invertible, `B(q, -1)` is the matrix of its
-inverse. Unlike the coefficientwise
-identity for possibly infinite minimal resolutions
-(`TauCeti.gradedCartanMatrix_trunc_mul_eulerPowerSeries_bettiPoincarePowerSeries_eq_one`), no
-minimality, finite dimensionality, nonnegative grading or condition on the degree-zero part of `A`
-is needed, and the resolutions may be arbitrary.
+between the graded Cartan matrix $`C(q)`, with rows the classes $`[S_j]` and columns the projective
+basis, and the Betti Poincaré matrix $`B(q, t)` of finite resolutions of the $`S_j`, with rows the
+projective basis and columns the $`S_j`. It is the matrix form of the graded resolution theorem: the
+columns of $`B(q, -1)` are the alternating classes of the resolutions, which the graded Cartan map
+sends to the $`[S_j]`; when the graded Cartan map is invertible, $`B(q, -1)` is the matrix of its
+inverse. Unlike the coefficientwise identity for possibly infinite minimal resolutions
+({name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Betti")}`TauCeti.gradedCartanMatrix_trunc_mul_eulerPowerSeries_bettiPoincarePowerSeries_eq_one`),
+no minimality, finite dimensionality, nonnegative grading or condition on the degree-zero part of
+$`A` is needed, and the resolutions may be arbitrary.
 
 ## Main definitions
 
-* `TauCeti.GradedProjectiveResolution.toFiniteResolution`: a graded projective resolution by
-  finitely generated terms with vanishing term in degree `N + 1`, as a finite resolution by finite
-  graded projectives.
+* {forward}`TauCeti.GradedProjectiveResolution.toFiniteResolution`: a graded projective resolution
+  by finitely generated terms with vanishing term in degree $`N + 1`, as a finite resolution by
+  finite graded projectives.
 
 ## Main results
 
-* `TauCeti.GradedProjectiveResolution.gradedCartanMap_sum_finiteProjectiveTerm`: the graded Cartan
-  map sends `∑_{n ≤ N} (-1)ⁿ [P_n]` to `[M]`.
-* `TauCeti.gradedCartanMatrix_mul_eval_trunc_bettiPoincarePowerSeriesMatrix_eq_one`: the identity
-  `C(q) · B(q, -1) = I` of Laurent-polynomial matrices for finite resolutions.
+* {forward}`TauCeti.GradedProjectiveResolution.gradedCartanMap_sum_finiteProjectiveTerm`: the graded
+  Cartan map sends $`\sum_{n \le N} (-1)^n [P_n]` to $`[M]`.
+* {forward}`TauCeti.gradedCartanMatrix_mul_eval_trunc_bettiPoincarePowerSeriesMatrix_eq_one`: the
+  identity $`C(q) \cdot B(q, -1) = I` of Laurent-polynomial matrices for finite resolutions.
 
 ## References
 
-* Charles A. Weibel, *The K-book*, Chapter II, Theorem 7.6, for the resolution theorem.
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
-  *Journal of the AMS* **9** (1996), Section 2.11, for the Cartan matrix and the Poincaré series
+* Charles A. Weibel, _The K-book_, Chapter II, Theorem 7.6, for the resolution theorem.
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
+  _Journal of the AMS_ *9* (1996), Section 2.11, for the Cartan matrix and the Poincaré series
   of resolutions of the simples.
 -/
 
@@ -86,8 +91,8 @@ theorem gradedFiniteModules_of_finite [Module.Finite A (r.X 0)] : gradedFiniteMo
 variable [∀ n, Module.Finite A (r.X n)]
 
 /-- A graded projective resolution by finitely generated terms whose term in homological degree
-`N + 1` vanishes, as a finite resolution of length `N` by finite graded projectives for the
-canonical exact structure of graded modules. The terms above `N + 1` play no role. -/
+$`N + 1` vanishes, as a finite resolution of length {lean}`N` by finite graded projectives for the
+canonical exact structure of graded modules. The terms above $`N + 1` play no role. -/
 def toFiniteResolution {N : ℕ} (hN : Subsingleton (r.X (N + 1))) :
     (gradedModuleCanonicalExactStructure 𝒜).toExactStructure.FiniteResolution
       (gradedFiniteProjectiveModules 𝒜) M :=
@@ -100,8 +105,8 @@ def toFiniteResolution {N : ℕ} (hN : Subsingleton (r.X (N + 1))) :
     (by simpa using GradedModuleCat.isZero_of_subsingleton (r.termObj (N + 1)))
     (fun i _ ↦ by simpa using (r.finiteProjectiveTerm i).property)
 
-/-- The finite resolution of a graded projective resolution with vanishing term in degree `N + 1`
-has length `N`. -/
+/-- The finite resolution of a graded projective resolution with vanishing term in degree $`N + 1`
+has length {lean}`N`. -/
 @[simp]
 theorem length_toFiniteResolution {N : ℕ} (hN : Subsingleton (r.X (N + 1))) :
     (r.toFiniteResolution hN).length = N := by
@@ -109,7 +114,7 @@ theorem length_toFiniteResolution {N : ℕ} (hN : Subsingleton (r.X (N + 1))) :
     ExactStructure.FiniteResolution.length_ofChainComplex]
 
 /-- The alternating class of the finite resolution of a graded projective resolution with
-vanishing term in degree `N + 1` is `∑_{n ≤ N} (-1)ⁿ [P_n]`. -/
+vanishing term in degree $`N + 1` is $`\sum_{n \le N} (-1)^n [P_n]`. -/
 theorem foldAlternating_toFiniteResolution {N : ℕ} (hN : Subsingleton (r.X (N + 1))) :
     (r.toFiniteResolution hN).foldAlternating (fun Z hZ ↦
         LaurentK0.of.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜) ⟨Z, hZ⟩) =
@@ -123,9 +128,9 @@ theorem foldAlternating_toFiniteResolution {N : ℕ} (hN : Subsingleton (r.X (N 
 
 variable [DirectSum.Decomposition 𝒜]
 
-/-- **A finite resolution writes a module as an alternating sum of projectives.** If the term of a
-graded projective resolution of `M` by finitely generated terms vanishes in degree `N + 1`, the
-graded Cartan map sends `∑_{n ≤ N} (-1)ⁿ [P_n]` to `[M]`. -/
+/-- *A finite resolution writes a module as an alternating sum of projectives.* If the term of a
+graded projective resolution of {lean}`M` by finitely generated terms vanishes in degree $`N + 1`,
+the graded Cartan map sends $`\sum_{n \le N} (-1)^n [P_n]` to $`[M]`. -/
 theorem gradedCartanMap_sum_finiteProjectiveTerm {N : ℕ} (hN : Subsingleton (r.X (N + 1))) :
     gradedCartanMap 𝒜 (∑ n ∈ Finset.range (N + 1),
         (-1 : ℤ) ^ n • LaurentK0.of.{uA} _ (r.finiteProjectiveTerm n)) =
@@ -137,14 +142,15 @@ end GradedProjectiveResolution
 
 variable [DirectSum.Decomposition 𝒜]
 
-/-- **The Cartan matrix times the Betti Poincaré matrix at `t = -1` is the identity**, for finite
-resolutions. Let `bP` be a Laurent basis of `K₀^gr(proj A)` indexed by a finite type, and let the
-classes of graded modules `Sⱼ` form a Laurent basis `bS` of `G₀^gr(mod A)`. Given graded projective
-resolutions of the `Sⱼ` by finitely generated terms, all vanishing in degree `N + 1`, the graded
-Cartan matrix `C(q)` times the Betti Poincaré matrix `B(q, t)` truncated below `t^(N + 1)` and
-evaluated at `t = -1` is the identity matrix over `ℤ[q,q⁻¹]`. When the terms vanish in every
-degree above `N`, the truncation is the whole Betti Poincaré matrix
-(`TauCeti.GradedProjectiveResolution.trunc_bettiPoincarePowerSeries`). -/
+/-- *The Cartan matrix times the Betti Poincaré matrix at $`t = -1` is the identity*, for finite
+resolutions. Let {lean}`bP` be a Laurent basis of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)`
+indexed by a finite type, and let the classes of graded modules $`S_j` form a Laurent basis
+{lean}`bS` of $`G_0^{\mathrm{gr}}(\operatorname{mod} A)`. Given graded projective resolutions of the
+$`S_j` by finitely generated terms, all vanishing in degree $`N + 1`, the graded Cartan matrix
+$`C(q)` times the Betti Poincaré matrix $`B(q, t)` truncated below $`t^{N + 1}` and evaluated at
+$`t = -1` is the identity matrix over $`\mathbb{Z}[q,q^{-1}]`. When the terms vanish in every degree
+above {lean}`N`, the truncation is the whole Betti Poincaré matrix
+({name}`TauCeti.GradedProjectiveResolution.trunc_bettiPoincarePowerSeries`). -/
 theorem gradedCartanMatrix_mul_eval_trunc_bettiPoincarePowerSeriesMatrix_eq_one
     {I : Type uI} [Fintype I] {J : Type uJ} [Finite J] [DecidableEq J]
     (bP : Module.Basis I (LaurentPolynomial ℤ)

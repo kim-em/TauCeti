@@ -10,42 +10,49 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.ExtendScalars.Basic
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.Matrix.Basic
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.SemilinearEquiv
 public import TauCeti.Algebra.Ring.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversal of difference modules
 
-Let `σ` be an automorphism of a commutative ring `R`. A difference module over `(R, σ)` has a
-bijective `σ`-semilinear operator `Φ`, whose inverse is `σ⁻¹`-semilinear. *Reversal* sends
-`(M, Φ)` to the difference module `(M, Φ⁻¹)` over `(R, σ⁻¹)` and acts identically on horizontal
-maps, since a map commuting with `Φ` commutes with `Φ⁻¹`. For the `q`-shift `f(z) ↦ f(qz)` it
-exchanges `q` and `q⁻¹`, which is how a system at `z = ∞` is brought into the local form used
-at `z = 0`.
+Let $`\sigma` be an automorphism of a commutative ring $`R`. A difference module over $`(R, \sigma)`
+has a bijective $`\sigma`-semilinear operator $`\Phi`, whose inverse is $`\sigma^{-1}`-semilinear.
+_Reversal_ sends $`(M, \Phi)` to the difference module $`(M, \Phi^{-1})` over $`(R, \sigma^{-1})`
+and acts identically on horizontal maps, since a map commuting with $`\Phi` commutes with
+$`\Phi^{-1}`. For the $`q`-shift $`f(z) \mapsto f(qz)` it exchanges $`q` and $`q^{-1}`, which is how
+a system at $`z = \infty` is brought into the local form used at $`z = 0`.
 
-Reversal is an equivalence of categories, whose inverse is the reversal for `σ⁻¹`; in particular
-it is exact. It is additive and braided monoidal with identity comparison maps, and it commutes with
-base change along a ring morphism intertwining the automorphisms. In a finite basis it sends the
-system matrix `A` to `σ⁻¹(A)⁻¹`: if `Φ` acts on coordinates by `v ↦ A⁻¹ σ(v)`, then `Φ⁻¹` acts by
-`v ↦ σ⁻¹(A) σ⁻¹(v)`.
+Reversal is an equivalence of categories, whose inverse is the reversal for $`\sigma^{-1}`; in
+particular it is exact. It is additive and braided monoidal with identity comparison maps, and it
+commutes with base change along a ring morphism intertwining the automorphisms. In a finite basis it
+sends the system matrix $`A` to $`\sigma^{-1}(A)^{-1}`: if $`\Phi` acts on coordinates by
+$`v \mapsto A^{-1} \sigma(v)`, then $`\Phi^{-1}` acts by $`v \mapsto \sigma^{-1}(A) \sigma^{-1}(v)`.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusModuleCat.reverse σ`: reversal, a functor from difference modules over
-  `(R, σ)` to difference modules over `(R, σ⁻¹)`, with `Functor.Monoidal` and
-  `Functor.Braided` instances.
-* `TauCeti.FrobeniusModuleCat.reverseEquivalence σ`: reversal as an equivalence, with inverse
-  the reversal for `σ⁻¹`.
-* `TauCeti.FrobeniusModuleCat.reverseReverseIso`: reversing twice gives back the original module.
-* `TauCeti.FrobeniusModuleCat.extendScalarsCompReverseIso`: reversal commutes with base change.
+* {forward_lean}`TauCeti.FrobeniusModuleCat.reverse σ`: reversal, a functor from difference modules
+  over $`(R, \sigma)` to difference modules over $`(R, \sigma^{-1})`, with
+  {name (full := CategoryTheory.Functor.Monoidal)}`Functor.Monoidal` and
+  {name (full := CategoryTheory.Functor.Braided)}`Functor.Braided` instances.
+* {forward_lean}`TauCeti.FrobeniusModuleCat.reverseEquivalence σ`: reversal as an equivalence, with
+  inverse the reversal for $`\sigma^{-1}`.
+* {forward}`TauCeti.FrobeniusModuleCat.reverseReverseIso`: reversing twice gives back the original
+  module.
+* {forward}`TauCeti.FrobeniusModuleCat.extendScalarsCompReverseIso`: reversal commutes with base
+  change.
 
 ## Main results
 
-* `TauCeti.FrobeniusModuleCat.reverse_frobenius_apply`: the operator of the reversal is `Φ⁻¹`.
-* `TauCeti.FrobeniusModuleCat.systemMatrix_reverse`: the system matrix of the reversal is
-  `σ⁻¹(A)⁻¹`.
+* {forward}`TauCeti.FrobeniusModuleCat.reverse_frobenius_apply`: the operator of the reversal is
+  $`\Phi^{-1}`.
+* {forward}`TauCeti.FrobeniusModuleCat.systemMatrix_reverse`: the system matrix of the reversal is
+  $`\sigma^{-1}(A)^{-1}`.
 
 ## References
 
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, Ann. Sci. ENS 36 (2003), §1.1.
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, Ann. Sci. ENS 36 (2003), §1.1.
 * J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference
   equations*, Astérisque 355 (2013), §2.1.1.
 -/
@@ -66,17 +73,19 @@ variable {R : Type u} [CommRing R] {σ : R ≃+* R}
 
 section Reverse
 
-/-- The inverse operator `Φ⁻¹` of a difference module has invertible linearization. Instance
-search does not find this from the general instance for semilinear equivalences: `Φ⁻¹` carries the
-inverse pair `(σ⁻¹, σ)`, while that instance expects `(σ⁻¹, σ⁻¹⁻¹)`. -/
+/-- The inverse operator $`\Phi^{-1}` of a difference module has invertible linearization. Instance
+search does not find this from the general instance for semilinear equivalences: $`\Phi^{-1}`
+carries the inverse pair $`(\sigma^{-1}, \sigma)`, while that instance expects
+$`(\sigma^{-1}, \sigma^{-1-1})`. -/
 instance (M : FrobeniusModuleCat (σ : R →+* R)) :
     IsIso ((ModuleCat.extendScalarsHomEquivSemilinearMap (σ.symm : R →+* R) M.carrier
       M.carrier).symm M.frobeniusEquiv.symm.toLinearMap) :=
   ModuleCat.isIso_extendScalarsHomEquivSemilinearMap_symm_toLinearMap σ.symm M.frobeniusEquiv.symm
 
 variable (σ) in
-/-- **Reversal** of difference modules: a difference module `(M, Φ)` over `(R, σ)` goes to the
-difference module `(M, Φ⁻¹)` over `(R, σ⁻¹)`, and a horizontal map to the same module map. -/
+/-- *Reversal* of difference modules: a difference module $`(M, \Phi)` over $`(R, \sigma)` goes to
+the difference module $`(M, \Phi^{-1})` over $`(R, \sigma^{-1})`, and a horizontal map to the same
+module map. -/
 @[expose] def reverse :
     FrobeniusModuleCat (σ : R →+* R) ⥤ FrobeniusModuleCat (σ.symm : R →+* R) where
   obj M := ofFrobenius M.carrier M.frobeniusEquiv.symm.toLinearMap
@@ -93,10 +102,10 @@ difference module `(M, Φ⁻¹)` over `(R, σ⁻¹)`, and a horizontal map to th
   map_id _ := hom_ext (rfl)
   map_comp _ _ := hom_ext (rfl)
 
-/-- The reversal has the same underlying module. It holds by `rfl`, so it can be used explicitly
-with `dsimp only` or `rw` to rewrite the objects appearing in the types of module maps. It is not a
-`simp` lemma, since it would rewrite the types in the left-hand sides of the other lemmas about
-reversal. -/
+/-- The reversal has the same underlying module. It holds by {name}`rfl`, so it can be used
+explicitly with {tactic}`dsimp only` or {tactic}`rw` to rewrite the objects appearing in the types
+of module maps. It is not a {tactic}`simp` lemma, since it would rewrite the types in the left-hand
+sides of the other lemmas about reversal. -/
 theorem reverse_obj_carrier (M : FrobeniusModuleCat (σ : R →+* R)) :
     ((reverse σ).obj M).carrier = M.carrier := rfl
 
@@ -105,7 +114,7 @@ theorem reverse_obj_carrier (M : FrobeniusModuleCat (σ : R →+* R)) :
 theorem reverse_map_hom_f {M N : FrobeniusModuleCat (σ : R →+* R)} (f : M ⟶ N) :
     ((reverse σ).map f).hom.f = f.hom.f := (rfl)
 
-/-- The operator of the reversal sends `m` to `Φ⁻¹ m`. -/
+/-- The operator of the reversal sends {lean}`m` to $`\Phi^{-1} m`. -/
 @[simp]
 theorem reverse_frobenius_apply (M : FrobeniusModuleCat (σ : R →+* R)) (m : M.carrier) :
     ((reverse σ).obj M).frobenius m = M.frobeniusEquiv.symm m :=
@@ -122,12 +131,12 @@ def reverseCompForgetIso : reverse σ ⋙ forget (σ.symm : R →+* R) ≅ forge
   NatIso.ofComponents (fun M ↦ Iso.refl M.carrier) fun f ↦
     (Category.comp_id _).trans ((reverse_map_hom_f f).trans (Category.id_comp _).symm)
 
-/-- The components of `reverseCompForgetIso` are identities. -/
+/-- The components of {name}`reverseCompForgetIso` are identities. -/
 @[simp]
 theorem reverseCompForgetIso_hom_app (M : FrobeniusModuleCat (σ : R →+* R)) :
     (reverseCompForgetIso (σ := σ)).hom.app M = 𝟙 M.carrier := (rfl)
 
-/-- The inverse components of `reverseCompForgetIso` are identities. -/
+/-- The inverse components of {name}`reverseCompForgetIso` are identities. -/
 @[simp]
 theorem reverseCompForgetIso_inv_app (M : FrobeniusModuleCat (σ : R →+* R)) :
     (reverseCompForgetIso (σ := σ)).inv.app M = 𝟙 M.carrier := (rfl)
@@ -140,7 +149,7 @@ end Reverse
 
 section Equivalence
 
-/-- Reversing twice returns the original difference module, since `(Φ⁻¹)⁻¹ = Φ`. The
+/-- Reversing twice returns the original difference module, since $`(\Phi^{-1})^{-1} = \Phi`. The
 underlying module isomorphism is the identity. -/
 def reverseReverseIso (M : FrobeniusModuleCat (σ : R →+* R)) :
     (reverse σ.symm).obj ((reverse σ).obj M) ≅ M :=
@@ -162,7 +171,7 @@ theorem reverseReverseIso_inv_hom_f (M : FrobeniusModuleCat (σ : R →+* R)) :
     (reverseReverseIso M).inv.hom.f = 𝟙 M.carrier := (rfl)
 
 variable (σ) in
-/-- Reversal is an equivalence of categories, whose inverse is the reversal for `σ⁻¹`. -/
+/-- Reversal is an equivalence of categories, whose inverse is the reversal for $`\sigma^{-1}`. -/
 @[expose] def reverseEquivalence :
     FrobeniusModuleCat (σ : R →+* R) ≌ FrobeniusModuleCat (σ.symm : R →+* R) where
   functor := reverse σ
@@ -180,30 +189,30 @@ variable (σ) in
     by exact hom_ext ((Category.comp_id _).trans (Category.id_comp _).symm)
   functor_unitIso_comp _ := by exact hom_ext (Category.comp_id _)
 
-/-- The functor of `reverseEquivalence σ` is the reversal for `σ`. -/
+/-- The functor of {lean}`reverseEquivalence σ` is the reversal for {lean}`σ`. -/
 @[simp] theorem reverseEquivalence_functor : (reverseEquivalence σ).functor = reverse σ := (rfl)
 
-/-- The inverse of `reverseEquivalence σ` is the reversal for `σ⁻¹`. -/
+/-- The inverse of {lean}`reverseEquivalence σ` is the reversal for $`\sigma^{-1}`. -/
 @[simp] theorem reverseEquivalence_inverse :
     (reverseEquivalence σ).inverse = reverse σ.symm := (rfl)
 
-/-- The unit of `reverseEquivalence σ` is the inverse round-trip isomorphism. -/
+/-- The unit of {lean}`reverseEquivalence σ` is the inverse round-trip isomorphism. -/
 @[simp]
 theorem reverseEquivalence_unitIso_hom_app (M : FrobeniusModuleCat (σ : R →+* R)) :
     (reverseEquivalence σ).unitIso.hom.app M = (reverseReverseIso M).inv := (rfl)
 
-/-- The inverse unit of `reverseEquivalence σ` is the round-trip isomorphism. -/
+/-- The inverse unit of {lean}`reverseEquivalence σ` is the round-trip isomorphism. -/
 @[simp]
 theorem reverseEquivalence_unitIso_inv_app (M : FrobeniusModuleCat (σ : R →+* R)) :
     (reverseEquivalence σ).unitIso.inv.app M = (reverseReverseIso M).hom := (rfl)
 
-/-- The counit of `reverseEquivalence σ` is the round-trip isomorphism for `σ⁻¹`. -/
+/-- The counit of {lean}`reverseEquivalence σ` is the round-trip isomorphism for $`\sigma^{-1}`. -/
 @[simp]
 theorem reverseEquivalence_counitIso_hom_app (M : FrobeniusModuleCat (σ.symm : R →+* R)) :
     (reverseEquivalence σ).counitIso.hom.app M = (reverseReverseIso (σ := σ.symm) M).hom := (rfl)
 
-/-- The inverse counit of `reverseEquivalence σ` is the inverse round-trip isomorphism for
-`σ⁻¹`. -/
+/-- The inverse counit of {lean}`reverseEquivalence σ` is the inverse round-trip isomorphism for
+$`\sigma^{-1}`. -/
 @[simp]
 theorem reverseEquivalence_counitIso_inv_app (M : FrobeniusModuleCat (σ.symm : R →+* R)) :
     (reverseEquivalence σ).counitIso.inv.app M = (reverseReverseIso (σ := σ.symm) M).inv := (rfl)
@@ -214,7 +223,9 @@ end Equivalence
 
 section Monoidal
 
-/-- The operator of `M⁻ ⊗ N⁻` inverts that of `M ⊗ N`, where `⁻` denotes reversal. -/
+/-- The operator of $`M^- \otimes N^-` inverts that of $`M \otimes N`, where $`(\cdot)^-` denotes
+reversal.
+-/
 private theorem frobenius_tensor_reverse_frobenius (M N : FrobeniusModuleCat (σ : R →+* R))
     (x : M.carrier ⊗[R] N.carrier) :
     (M ⊗ N).frobenius (((reverse σ).obj M ⊗ (reverse σ).obj N).frobenius x) = x := by
@@ -232,8 +243,8 @@ private theorem frobenius_tensor_reverse_frobenius (M N : FrobeniusModuleCat (σ
   rw [h, h]
   exact LinearMap.congr_fun (map_id (M := M.carrier) (N := N.carrier)) x
 
-/-- The unit comparison of reversal: the unit `R` has operator `σ⁻¹`, which is the inverse of the
-operator `σ` of the unit over `(R, σ)`. -/
+/-- The unit comparison of reversal: the unit {lean}`R` has operator $`\sigma^{-1}`, which is the
+inverse of the operator {lean}`σ` of the unit over $`(R, \sigma)`. -/
 def reverseεIso :
     𝟙_ (FrobeniusModuleCat (σ.symm : R →+* R)) ≅ (reverse σ).obj (𝟙_ _) :=
   isoMkOfFrobenius (Iso.refl (𝟙_ (ModuleCat R))) fun r ↦ by
@@ -243,7 +254,7 @@ def reverseεIso :
     exact (frobeniusEquiv_apply _ _).trans
       ((tensorUnit_frobenius_apply _).trans (σ.apply_symm_apply r))
 
-/-- The tensor comparison of reversal: the identity of `M ⊗ N`. -/
+/-- The tensor comparison of reversal: the identity of $`M \otimes N`. -/
 def reverseμIso (M N : FrobeniusModuleCat (σ : R →+* R)) :
     (reverse σ).obj M ⊗ (reverse σ).obj N ≅ (reverse σ).obj (M ⊗ N) :=
   isoMkOfFrobenius (Iso.refl (M.carrier ⊗ N.carrier)) fun x ↦
@@ -251,26 +262,26 @@ def reverseμIso (M N : FrobeniusModuleCat (σ : R →+* R)) :
       (frobenius_tensor_reverse_frobenius M N x))).trans
       (reverse_frobenius_apply (M ⊗ N) x).symm
 
-/-- The unit comparison of reversal is the identity of `R`. -/
+/-- The unit comparison of reversal is the identity of {lean}`R`. -/
 @[simp]
 theorem reverseεIso_hom_hom_f :
     (reverseεIso (σ := σ)).hom.hom.f = 𝟙 (𝟙_ (ModuleCat R)) :=
   isoMkOfFrobenius_hom_hom_f (M := 𝟙_ _) (N := (reverse σ).obj (𝟙_ _)) _ _
 
-/-- The inverse unit comparison of reversal is the identity of `R`. -/
+/-- The inverse unit comparison of reversal is the identity of {lean}`R`. -/
 @[simp]
 theorem reverseεIso_inv_hom_f :
     (reverseεIso (σ := σ)).inv.hom.f = 𝟙 (𝟙_ (ModuleCat R)) :=
   isoMkOfFrobenius_inv_hom_f (M := 𝟙_ _) (N := (reverse σ).obj (𝟙_ _)) _ _
 
-/-- The tensor comparison of reversal is the identity of `M ⊗ N`. -/
+/-- The tensor comparison of reversal is the identity of $`M \otimes N`. -/
 @[simp]
 theorem reverseμIso_hom_hom_f (M N : FrobeniusModuleCat (σ : R →+* R)) :
     (reverseμIso M N).hom.hom.f = 𝟙 (M.carrier ⊗ N.carrier) :=
   isoMkOfFrobenius_hom_hom_f (M := (reverse σ).obj M ⊗ (reverse σ).obj N)
     (N := (reverse σ).obj (M ⊗ N)) _ _
 
-/-- The inverse tensor comparison of reversal is the identity of `M ⊗ N`. -/
+/-- The inverse tensor comparison of reversal is the identity of $`M \otimes N`. -/
 @[simp]
 theorem reverseμIso_inv_hom_f (M N : FrobeniusModuleCat (σ : R →+* R)) :
     (reverseμIso M N).inv.hom.f = 𝟙 (M.carrier ⊗ N.carrier) :=
@@ -316,25 +327,26 @@ def reverseCoreMonoidal : (reverse σ).CoreMonoidal where
 /-- Reversal is a strong monoidal functor. -/
 instance : (reverse σ).Monoidal := reverseCoreMonoidal.toMonoidal
 
-/-- The unit morphism of the monoidal functor `reverse σ` is the identity of `R`. -/
+/-- The unit morphism of the monoidal functor {lean}`reverse σ` is the identity of {lean}`R`. -/
 @[simp]
 theorem reverse_ε_hom_f :
     (Functor.LaxMonoidal.ε (reverse σ)).hom.f = 𝟙 (𝟙_ (ModuleCat R)) :=
   reverseεIso_hom_hom_f
 
-/-- The tensorator of the monoidal functor `reverse σ` is the identity of `M ⊗ N`. -/
+/-- The tensorator of the monoidal functor {lean}`reverse σ` is the identity of $`M \otimes N`. -/
 @[simp]
 theorem reverse_μ_hom_f (M N : FrobeniusModuleCat (σ : R →+* R)) :
     (Functor.LaxMonoidal.μ (reverse σ) M N).hom.f = 𝟙 (M.carrier ⊗ N.carrier) :=
   reverseμIso_hom_hom_f M N
 
-/-- The counit morphism of the monoidal functor `reverse σ` is the identity of `R`. -/
+/-- The counit morphism of the monoidal functor {lean}`reverse σ` is the identity of {lean}`R`. -/
 @[simp]
 theorem reverse_η_hom_f :
     (Functor.OplaxMonoidal.η (reverse σ)).hom.f = 𝟙 (𝟙_ (ModuleCat R)) :=
   reverseεIso_inv_hom_f
 
-/-- The inverse tensorator of the monoidal functor `reverse σ` is the identity of `M ⊗ N`. -/
+/-- The inverse tensorator of the monoidal functor {lean}`reverse σ` is the identity of
+$`M \otimes N`. -/
 @[simp]
 theorem reverse_δ_hom_f (M N : FrobeniusModuleCat (σ : R →+* R)) :
     (Functor.OplaxMonoidal.δ (reverse σ) M N).hom.f = 𝟙 (M.carrier ⊗ N.carrier) :=
@@ -359,7 +371,8 @@ open ChangeOfRings
 variable {S : Type u} [CommRing S] {τ : S ≃+* S} (f : R →+* S)
   (h : f.comp (σ : R →+* R) = (τ : S →+* S).comp f)
 
-/-- The component of `extendScalarsCompReverseIso` at `M`, in the inverse direction. -/
+/-- The component of {forward}`extendScalarsCompReverseIso` at {lean}`M`, in the inverse direction.
+-/
 private def extendScalarsReverseIso (M : FrobeniusModuleCat (σ : R →+* R)) :
     (extendScalars f (RingHom.comp_symm_eq_symm_comp h)).obj ((reverse σ).obj M) ≅
       (reverse τ).obj ((extendScalars f h).obj M) :=
@@ -376,7 +389,7 @@ private def extendScalarsReverseIso (M : FrobeniusModuleCat (σ : R →+* R)) :
           ((congrArg M.frobenius (reverse_frobenius_apply M m)).trans
             (M.frobenius_frobeniusEquiv_symm m))
 
-/-- The components of `extendScalarsReverseIso` are identities. -/
+/-- The components of {name}`extendScalarsReverseIso` are identities. -/
 private theorem extendScalarsReverseIso_hom_hom_f (M : FrobeniusModuleCat (σ : R →+* R)) :
     (extendScalarsReverseIso f h M).hom.hom.f = 𝟙 ((ModuleCat.extendScalars f).obj M.carrier) :=
   isoMkOfFrobenius_hom_hom_f
@@ -389,9 +402,11 @@ private theorem extendScalarsReverseIso_inv_hom_f (M : FrobeniusModuleCat (σ : 
     (M := (extendScalars f (RingHom.comp_symm_eq_symm_comp h)).obj ((reverse σ).obj M))
     (N := (reverse τ).obj ((extendScalars f h).obj M)) _ _
 
-/-- Reversal commutes with base change: the base change of `(M, Φ⁻¹)` is the reversal of the base
-change of `(M, Φ)`, both with operator `s ⊗ m ↦ τ⁻¹ s ⊗ Φ⁻¹ m`. The comparison is the identity of
-`S ⊗_R M`. The base change of the reversal is along `f`, which intertwines `σ⁻¹` and `τ⁻¹`. -/
+/-- Reversal commutes with base change: the base change of $`(M, \Phi^{-1})` is the reversal of the
+base change of $`(M, \Phi)`, both with operator
+$`s \otimes m \mapsto \tau^{-1} s \otimes \Phi^{-1} m`. The comparison is the identity of
+$`S \otimes_R M`. The base change of the reversal is along {lean}`f`, which intertwines
+$`\sigma^{-1}` and $`\tau^{-1}`. -/
 def extendScalarsCompReverseIso :
     extendScalars f h ⋙ reverse τ ≅
       reverse σ ⋙ extendScalars f (RingHom.comp_symm_eq_symm_comp h) :=
@@ -403,14 +418,14 @@ def extendScalarsCompReverseIso :
     -- `S ⊗_R M` only after unfolding, so `simp` cannot apply `Category.comp_id` and `id_comp`.
     exact (Category.comp_id _).trans (Category.id_comp _).symm
 
-/-- The components of `extendScalarsCompReverseIso` are identities. -/
+/-- The components of {name}`extendScalarsCompReverseIso` are identities. -/
 @[simp]
 theorem extendScalarsCompReverseIso_hom_app_hom_f (M : FrobeniusModuleCat (σ : R →+* R)) :
     ((extendScalarsCompReverseIso f h).hom.app M).hom.f =
       𝟙 ((ModuleCat.extendScalars f).obj M.carrier) :=
   extendScalarsReverseIso_inv_hom_f f h M
 
-/-- The inverse components of `extendScalarsCompReverseIso` are identities. -/
+/-- The inverse components of {name}`extendScalarsCompReverseIso` are identities. -/
 @[simp]
 theorem extendScalarsCompReverseIso_inv_app_hom_f (M : FrobeniusModuleCat (σ : R →+* R)) :
     ((extendScalarsCompReverseIso f h).inv.app M).hom.f =
@@ -425,8 +440,8 @@ open Module Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- In a finite basis, the system matrix of the reversal is `σ⁻¹(A)⁻¹`, where `A` is the system
-matrix of the original module. -/
+/-- In a finite basis, the system matrix of the reversal is $`\sigma^{-1}(A)^{-1}`, where $`A` is
+the system matrix of the original module. -/
 @[simp]
 theorem systemMatrix_reverse (M : FrobeniusModuleCat (σ : R →+* R)) (b : Basis ι R M.carrier) :
     ((reverse σ).obj M).systemMatrix b =

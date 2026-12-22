@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.SemilinearEquiv
 public import TauCeti.LinearAlgebra.LinearEquiv.CyclicVector
 
+set_option doc.verso true
+
 /-!
 # Cyclic bases of difference modules
 

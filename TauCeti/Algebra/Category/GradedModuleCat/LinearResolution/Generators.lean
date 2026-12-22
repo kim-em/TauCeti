@@ -11,6 +11,8 @@ import TauCeti.Algebra.Category.GradedModuleCat.Concentrated
 import TauCeti.Algebra.Category.GradedModuleCat.DegreeQuotient
 import TauCeti.Algebra.Module.GradedModule.Nakayama.Basic
 
+set_option doc.verso true
+
 /-!
 # Generators of the kernel of the regular head quotient
 
@@ -20,7 +22,7 @@ quotient. Graded Nakayama then shows that this kernel is generated in degree one
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Proposition 2.3.1.
 -/
 
@@ -46,7 +48,7 @@ private theorem headKernel_piece_eq_bot (hneg : ∀ p < 0, 𝒜 p = ⊥) {p : �
     change x.val.val = 0
     simpa only [DirectSum.decompose_of_mem_same 𝒜 hmem] using hz))
 
-/-- If the algebra is nonnegatively graded (`hneg`) and its regular head has a linear
+/-- If the algebra is nonnegatively graded ({lean}`hneg`) and its regular head has a linear
 resolution, the kernel of the regular quotient is generated in internal degree one. -/
 theorem GradedProjectiveResolution.IsLinear.isGeneratedInDegree_one_kernelObj
     (hneg : ∀ p < 0, 𝒜 p = ⊥)

@@ -9,16 +9,21 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 public import Mathlib.LinearAlgebra.Coevaluation
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.Algebra.Category.FiniteIsocrystal.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual of a finite isocrystal
 
-The dual of a finite isocrystal `D` over `(L, σ)` is the dual `L`-vector space `D^∨ = Dual L D`
-with the Frobenius `ℓ ↦ σ ∘ ℓ ∘ Φ⁻¹`. It is characterized by `Φ^∨ ℓ (Φ x) = σ (ℓ x)`, and it is
-again a bijective `σ`-semilinear map. The evaluation `D^∨ ⊗ D → L`, `ℓ ⊗ x ↦ ℓ x`, and the
-coevaluation `L → D ⊗ D^∨`, `1 ↦ ∑ eᵢ ⊗ eᵢ^∨`, intertwine the Frobenii, so `D^∨` is a right dual
-of `D` in the symmetric monoidal category of finite isocrystals. Hence the category of finite
-isocrystals is rigid.
+The dual of a finite isocrystal $`D` over $`(L, \sigma)` is the dual $`L`-vector space
+$`D^\vee = \operatorname{Dual}(L, D)` with the Frobenius
+$`\mathcal{l} \mapsto \sigma \circ \mathcal{l} \circ \Phi^{-1}`. It is characterized by
+$`\Phi^\vee(\ell)(\Phi(x)) = \sigma(\ell(x))`, and it is again a bijective $`\sigma`-semilinear map.
+The evaluation $`D^\vee \otimes D \to L`, $`\mathcal{l} \otimes x \mapsto \mathcal{l} x`, and the
+coevaluation $`L \to D \otimes D^\vee`, $`1 \mapsto \sum e_i \otimes e_i^\vee`, intertwine the
+Frobenii, so $`D^\vee` is a right dual of $`D` in the symmetric monoidal category of finite
+isocrystals. Hence the category of finite isocrystals is rigid.
 
 Over the completion of the maximal unramified extension of a local field, dualizing negates
 slopes; that statement rests on the Dieudonné–Manin classification and is not proved here.
@@ -27,36 +32,43 @@ vector bundles on the Fargues–Fontaine curve respects.
 
 ## Main definitions
 
-* `TauCeti.FiniteIsocrystal.dualFrobenius`: the Frobenius `ℓ ↦ σ ∘ ℓ ∘ Φ⁻¹` of the dual.
-* `TauCeti.FiniteIsocrystal.dual`: the dual finite isocrystal.
-* The `ExactPairing D (dual D)` instance, whose evaluation and coevaluation are Mathlib's
-  `contractLeft` and `coevaluation`, and the `RigidCategory` instance on finite isocrystals.
+* {forward}`TauCeti.FiniteIsocrystal.dualFrobenius`: the Frobenius
+  $`\mathcal{l} \mapsto \sigma \circ \mathcal{l} \circ \Phi^{-1}` of the dual.
+* {forward}`TauCeti.FiniteIsocrystal.dual`: the dual finite isocrystal.
+* The {name}`CategoryTheory.ExactPairing` $`D` ({forward}`TauCeti.FiniteIsocrystal.dual` $`D`)
+  instance, whose evaluation and coevaluation are Mathlib's {name}`contractLeft` and
+  {name}`coevaluation`, and the {name}`CategoryTheory.RigidCategory` instance on finite isocrystals.
 
 ## Main results
 
-* `TauCeti.FiniteIsocrystal.dualFrobenius_apply`: `Φ^∨ ℓ x = σ (ℓ (Φ⁻¹ x))`.
-* `TauCeti.FiniteIsocrystal.dualFrobenius_apply_frobenius`: `Φ^∨ ℓ (Φ x) = σ (ℓ x)`.
-* `TauCeti.FiniteIsocrystal.dualFrobenius_bijective`: the dual Frobenius is bijective.
-* `TauCeti.FiniteIsocrystal.map_frobenius_dualFrobenius_coevaluation_one`: the Frobenius
-  `Φ ⊗ Φ^∨` of `D ⊗ D^∨` fixes the canonical element `∑ eᵢ ⊗ eᵢ^∨`.
-* `TauCeti.FiniteIsocrystal.hom_exactPairing_evaluation`,
-  `TauCeti.FiniteIsocrystal.hom_exactPairing_coevaluation` and
-  `TauCeti.FiniteIsocrystal.rightDual_eq_dual`: the underlying linear maps of `ε_` and `η_` are
-  Mathlib's `contractLeft` and `coevaluation`, and `Dᘁ = D^∨`.
-* `TauCeti.FiniteIsocrystal.finrank_dual`: the dual has the same rank.
+* {forward}`TauCeti.FiniteIsocrystal.dualFrobenius_apply`:
+  $`\Phi^\vee(\ell)(x) = \sigma(\ell(\Phi^{-1}(x)))`.
+* {forward}`TauCeti.FiniteIsocrystal.dualFrobenius_apply_frobenius`:
+  $`\Phi^\vee(\ell)(\Phi(x)) = \sigma(\ell(x))`.
+* {forward}`TauCeti.FiniteIsocrystal.dualFrobenius_bijective`: the dual Frobenius is bijective.
+* {forward}`TauCeti.FiniteIsocrystal.map_frobenius_dualFrobenius_coevaluation_one`: the Frobenius
+  $`\Phi \otimes \Phi^\vee` of $`D \otimes D^\vee` fixes the canonical element
+  $`\sum e_i \otimes e_i^\vee`.
+* {forward}`TauCeti.FiniteIsocrystal.hom_exactPairing_evaluation`,
+  {forward}`TauCeti.FiniteIsocrystal.hom_exactPairing_coevaluation` and
+  {forward}`TauCeti.FiniteIsocrystal.rightDual_eq_dual`: the underlying linear maps of
+  $`\varepsilon` and $`\eta` are Mathlib's {name}`contractLeft` and {name}`coevaluation`, and
+  the right dual of $`D` is $`D^\vee`.
+* {forward}`TauCeti.FiniteIsocrystal.finrank_dual`: the dual has the same rank.
 
 ## Implementation notes
 
-The `ExactPairing` and rigid structure follow Mathlib's
-`Mathlib/Algebra/Category/FGModuleCat/Basic.lean` (`FGModuleCat.exactPairing`): they reuse
-Mathlib's `coevaluation` and `contractLeft`, and the triangle identities are
-`contractLeft_assoc_coevaluation` and `contractLeft_assoc_coevaluation'`.
+The {name}`CategoryTheory.ExactPairing` and rigid structure follow Mathlib's
+{module -checked}`Mathlib.Algebra.Category.FGModuleCat.Basic`
+({name (scope := "Mathlib.Algebra.Category.FGModuleCat.Basic")}`FGModuleCat.exactPairing`): they
+reuse Mathlib's {name}`coevaluation` and {name}`contractLeft`, and the triangle identities are
+{name}`contractLeft_assoc_coevaluation` and {name}`contractLeft_assoc_coevaluation'`.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), §8.2.3, Proposition 8.2.6.
-* K. S. Kedlaya, *A p-adic local monodromy theorem*, Ann. of Math. 160 (2004), Definition 3.1.5.
+* K. S. Kedlaya, _A p-adic local monodromy theorem_, Ann. of Math. 160 (2004), Definition 3.1.5.
 -/
 
 public section
@@ -78,23 +90,24 @@ section DualFrobenius
 
 variable (D : FiniteIsocrystal.{u} σ)
 
-/-- The Frobenius of the dual of a finite isocrystal: the `σ`-semilinear map
-`ℓ ↦ σ ∘ ℓ ∘ Φ⁻¹` on `Dual L D`, which is Mathlib's `LinearEquiv.arrowCongr` of `Φ` and `σ`. -/
+/-- The Frobenius of the dual of a finite isocrystal: the {lean}`σ`-semilinear map
+$`\mathcal{l} \mapsto \sigma \circ \mathcal{l} \circ \Phi^{-1}` on {lean}`Module.Dual L D`, which is
+Mathlib's {name}`LinearEquiv.arrowCongr` of $`\Phi` and {lean}`σ`. -/
 noncomputable def dualFrobenius : Module.Dual L D →ₛₗ[(σ : L →+* L)] Module.Dual L D :=
   (LinearEquiv.arrowCongr D.frobeniusEquiv σ.toRingEquiv.toSemilinearEquiv :
     Module.Dual L D ≃ₛₗ[(σ : L →+* L)] Module.Dual L D).toLinearMap
 
-/-- The dual Frobenius is `ℓ ↦ σ ∘ ℓ ∘ Φ⁻¹`. -/
+/-- The dual Frobenius is $`\mathcal{l} \mapsto \sigma \circ \mathcal{l} \circ \Phi^{-1}`. -/
 theorem dualFrobenius_apply (ℓ : Module.Dual L D) (x : D) :
     D.dualFrobenius ℓ x = σ (ℓ (D.frobeniusEquiv.symm x)) := (rfl)
 
-/-- The dual Frobenius is characterized by `Φ^∨ ℓ (Φ x) = σ (ℓ x)`. -/
+/-- The dual Frobenius is characterized by $`\Phi^\vee(\ell)(\Phi(x)) = \sigma(\ell(x))`. -/
 @[simp]
 theorem dualFrobenius_apply_frobenius (ℓ : Module.Dual L D) (x : D) :
     D.dualFrobenius ℓ (D.frobenius x) = σ (ℓ x) := by
   simp [dualFrobenius_apply]
 
-/-- The dual Frobenius is the unique map with `Φ^∨ ℓ (Φ x) = σ (ℓ x)`. -/
+/-- The dual Frobenius is the unique map with $`\Phi^\vee(\ell)(\Phi(x)) = \sigma(\ell(x))`. -/
 theorem eq_dualFrobenius_iff (ℓ ℓ' : Module.Dual L D) :
     ℓ' = D.dualFrobenius ℓ ↔ ∀ x, ℓ' (D.frobenius x) = σ (ℓ x) := by
   refine ⟨fun h x => by simp [h], fun h => LinearMap.ext fun y => ?_⟩
@@ -106,7 +119,8 @@ theorem dualFrobenius_bijective : Function.Bijective D.dualFrobenius :=
   (LinearEquiv.arrowCongr D.frobeniusEquiv σ.toRingEquiv.toSemilinearEquiv :
     Module.Dual L D ≃ₛₗ[(σ : L →+* L)] Module.Dual L D).bijective
 
-/-- The dual of a finite isocrystal: `Dual L D` with Frobenius `ℓ ↦ σ ∘ ℓ ∘ Φ⁻¹`. -/
+/-- The dual of a finite isocrystal: {lean}`Module.Dual L D` with Frobenius
+$`\mathcal{l} \mapsto \sigma \circ \mathcal{l} \circ \Phi^{-1}`. -/
 noncomputable abbrev dual : FiniteIsocrystal.{u} σ :=
   of σ (Module.Dual L D) D.dualFrobenius D.dualFrobenius_bijective
 
@@ -114,8 +128,8 @@ noncomputable abbrev dual : FiniteIsocrystal.{u} σ :=
 theorem finrank_dual : Module.finrank L D.dual = Module.finrank L D :=
   Subspace.dual_finrank_eq
 
-/-- Over a basis `b`, the dual Frobenius and the Frobenius recover every vector:
-`∑ᵢ Φ^∨ (bᵢ^∨) x • Φ bᵢ = x`. -/
+/-- Over a basis {lean}`b`, the dual Frobenius and the Frobenius recover every vector:
+$`\sum_i \Phi^\vee(b_i^\vee)(x) \cdot \Phi(b_i) = x`. -/
 theorem sum_dualFrobenius_coord_smul_frobenius {ι : Type*} [Fintype ι]
     (b : Module.Basis ι L D) (x : D) :
     ∑ i, D.dualFrobenius (b.coord i) x • D.frobenius (b i) = x := by
@@ -124,8 +138,8 @@ theorem sum_dualFrobenius_coord_smul_frobenius {ι : Type*} [Fintype ι]
   simp_rw [dualFrobenius_apply_frobenius, h, ← map_sum, Module.Basis.coord_apply,
     Module.Basis.sum_repr]
 
-/-- The Frobenius `Φ ⊗ Φ^∨` of `D ⊗ D^∨` fixes the canonical element `∑ eᵢ ⊗ eᵢ^∨`, the image of
-`1` under the coevaluation. -/
+/-- The Frobenius $`\Phi \otimes \Phi^\vee` of $`D \otimes D^\vee` fixes the canonical element
+$`\sum e_i \otimes e_i^\vee`, the image of $`1` under the coevaluation. -/
 theorem map_frobenius_dualFrobenius_coevaluation_one :
     TensorProduct.map D.frobenius D.dualFrobenius (coevaluation L D 1) =
       coevaluation L D 1 := by
@@ -152,8 +166,10 @@ section Pairing
 
 variable (D : FiniteIsocrystal.{u} σ)
 
-/-- The dual `D^∨` is a right dual of `D`: the evaluation `D^∨ ⊗ D ⟶ 𝟙`, `ℓ ⊗ x ↦ ℓ x`, and the
-coevaluation `𝟙 ⟶ D ⊗ D^∨`, `1 ↦ ∑ eᵢ ⊗ eᵢ^∨`, satisfy the triangle identities. -/
+/-- The dual $`D^\vee` is a right dual of {lean}`D`: the evaluation
+$`D^\vee \otimes D \longrightarrow \mathbb{1}`, $`\mathcal{l} \otimes x \mapsto \mathcal{l} x`, and
+the coevaluation $`\mathbb{1} \longrightarrow D \otimes D^\vee`,
+$`1 \mapsto \sum e_i \otimes e_i^\vee`, satisfy the triangle identities. -/
 noncomputable instance exactPairing : ExactPairing D D.dual where
   coevaluation' := ofHom (coevaluation L D) fun c => by
     have hc (a : L) : coevaluation L D a = a • coevaluation L D 1 := by
@@ -177,30 +193,34 @@ noncomputable instance exactPairing : ExactPairing D D.dual where
       hom_hom_leftUnitor, hom_inv_rightUnitor, LinearMap.comp_assoc]
     exact contractLeft_assoc_coevaluation' L D
 
-/-- The underlying linear map of the evaluation `ε_ D D^∨` is `ℓ ⊗ x ↦ ℓ x`. -/
+/-- The underlying linear map of the evaluation {lean}`ε_ D D.dual` is
+$`\mathcal{l} \otimes x \mapsto \mathcal{l} x`. -/
 @[simp]
 theorem hom_exactPairing_evaluation : (ε_ D D.dual).hom = contractLeft L D := (rfl)
 
-/-- The underlying linear map of the coevaluation `η_ D D^∨` is `1 ↦ ∑ eᵢ ⊗ eᵢ^∨`. -/
+/-- The underlying linear map of the coevaluation {lean}`η_ D D.dual` is
+$`1 \mapsto \sum e_i \otimes e_i^\vee`. -/
 @[simp]
 theorem hom_exactPairing_coevaluation : (η_ D D.dual).hom = coevaluation L D := (rfl)
 
 noncomputable instance : HasRightDual D := ⟨D.dual⟩
 
-/-- The right dual `Dᘁ` of a finite isocrystal is its dual `D^∨`. -/
+/-- The right dual {lean}`Dᘁ` of a finite isocrystal is its dual $`D^\vee`. -/
 @[simp]
 theorem rightDual_eq_dual : Dᘁ = D.dual := (rfl)
 
 noncomputable instance : RightRigidCategory (FiniteIsocrystal.{u} σ) where
 
 /-- The category of finite isocrystals is rigid: since it is symmetric monoidal, the right dual
-`D^∨` is also a left dual. -/
+$`D^\vee` is also a left dual. -/
 noncomputable instance : RigidCategory (FiniteIsocrystal.{u} σ) :=
   BraidedCategory.rigidCategoryOfRightRigidCategory
 
-/-- The underlying linear map of left-dual evaluation is `x ⊗ ℓ ↦ ℓ x`. Not a simp lemma: the
-left-dual pairing is the swapped pairing, which `TauCeti.exactPairing_swap_evaluation` already
-rewrites. -/
+/-- The underlying linear map of left-dual evaluation is
+$`x \otimes \mathcal{l} \mapsto \mathcal{l} x`. Not a simp lemma: the left-dual pairing is the
+swapped pairing, which
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Rigid.Braided")}`TauCeti.exactPairing_swap_evaluation`
+already rewrites. -/
 theorem hom_exactPairing_leftDual_evaluation :
     (ε_ (ᘁD) D).hom = contractRight L D := by
   -- Left-dual evaluation is the right-dual evaluation preceded by the braiding.

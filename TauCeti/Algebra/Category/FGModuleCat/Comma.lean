@@ -10,12 +10,14 @@ public import TauCeti.CategoryTheory.Comma.Reflection.Indecomposable
 import TauCeti.Algebra.Category.FGModuleCat.DivisionRing
 import TauCeti.Algebra.Category.FGModuleCat.Zero
 
+set_option doc.verso true
+
 /-!
 # The vertex summand over a division ring
 
-For a nonzero linear map `g`, take a vector with nonzero image. A linear
+For a nonzero linear map $`g`, take a vector with nonzero image. A linear
 functional taking value one on that image exhibits the identity of the
-regular module as a composite through `g`. Thus in a comma category over
+regular module as a composite through $`g`. Thus in a comma category over
 finite-dimensional spaces, one can test for a vertex summand using just
 the one-dimensional space. For an additive functor from an additive category these
 vertex retracts split off as direct summands. For indecomposable objects the only exception

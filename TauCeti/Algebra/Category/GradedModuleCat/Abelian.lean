@@ -12,66 +12,77 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.AbelianImages
 public import TauCeti.Algebra.Category.GradedModuleCat.Basic
 public import TauCeti.Algebra.Module.GradedModule.DirectSum
 public import TauCeti.Algebra.Module.GradedModule.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of graded modules is abelian
 
-This file proves that the category `TauCeti.GradedModuleCat 𝒜` of graded `𝒜`-modules is abelian.
-Kernels, cokernels and finite products are formed on underlying modules: the kernel of a
-morphism `f : M ⟶ N` is `ker f` with the grading of `M`, its cokernel is `N ⧸ range f` with the
-grading of `N`, and the product of finitely many graded modules is their direct sum, graded
-degreewise. These make sense because a map of degree zero has a homogeneous kernel and a
-homogeneous image.
+This file proves that the category {name}`TauCeti.GradedModuleCat` $`\mathcal{A}` of graded
+$`\mathcal{A}`-modules is abelian. Kernels, cokernels and finite products are formed on underlying
+modules: the kernel of a morphism $`f : M \longrightarrow N` is $`\ker f` with the grading of $`M`,
+its cokernel is $`N / \operatorname{range} f` with the grading of $`N`, and the product of finitely
+many graded modules is their direct sum, graded degreewise. These make sense because a map of degree
+zero has a homogeneous kernel and a homogeneous image.
 
-The forgetful functor to `ModuleCat A` therefore preserves kernels and cokernels, and it reflects
-isomorphisms, because the inverse of a bijective map of degree zero again has degree zero. Since
-`ModuleCat A` is abelian, so is `GradedModuleCat 𝒜`. This transfer argument, which builds the
-`Abelian` instance from `Abelian.PreservesCoimage.hom_coimageImageComparison`, follows Mathlib's
-proof that `FGModuleCat` is abelian (`Mathlib.Algebra.Category.FGModuleCat.Abelian`).
-Together with the grading shift `TauCeti.GradedModuleCat.shift 𝒜`, this makes graded modules a
-graded abelian category, whose canonical exact structure is
-`TauCeti.GradedExactStructure.abelian`.
+The forgetful functor to {name}`ModuleCat` $`A` therefore preserves kernels and cokernels, and it
+reflects isomorphisms, because the inverse of a bijective map of degree zero again has degree zero.
+Since {name}`ModuleCat` $`A` is abelian, so is {name}`TauCeti.GradedModuleCat` $`\mathcal{A}`. This
+transfer argument, which builds the {forward_lean (ns := CategoryTheory.Iso)}`Abelian` instance from
+{name (full := CategoryTheory.Abelian.PreservesCoimage.hom_coimageImageComparison)}`Abelian.PreservesCoimage.hom_coimageImageComparison`,
+follows Mathlib's proof that
+{name (scope := "Mathlib.Algebra.Category.FGModuleCat.Basic")}`FGModuleCat` is abelian
+({module -checked}`Mathlib.Algebra.Category.FGModuleCat.Abelian`). Together with the grading shift
+{name}`TauCeti.GradedModuleCat.shift` $`\mathcal{A}`, this makes graded modules a graded abelian
+category, whose canonical exact structure is
+{name (scope := "TauCeti.CategoryTheory.Exact.Graded.Basic")}`TauCeti.GradedExactStructure.abelian`.
 
 ## Main definitions
 
-* `TauCeti.GradedModuleCat.kernelObj`, `TauCeti.GradedModuleCat.kernelι` and
-  `TauCeti.GradedModuleCat.kernelCone`: the kernel of a morphism of graded modules, its inclusion
-  and the corresponding kernel fork, formed on underlying modules.
-* `TauCeti.GradedModuleCat.cokernelGrading`: the grading of `N ⧸ range f` induced from `N`.
-* `TauCeti.GradedModuleCat.cokernelObj`, `TauCeti.GradedModuleCat.cokernelπ` and
-  `TauCeti.GradedModuleCat.cokernelCocone`: the cokernel of a morphism of graded modules, the
-  projection onto it and the corresponding cokernel cofork.
-* `TauCeti.GradedModuleCat.directSumObj` and `TauCeti.GradedModuleCat.productFan`: the direct sum
-  of a family of graded modules, graded degreewise, and the product fan it forms.
+* {forward}`TauCeti.GradedModuleCat.kernelObj`, {forward}`TauCeti.GradedModuleCat.kernelι` and
+  {forward}`TauCeti.GradedModuleCat.kernelCone`: the kernel of a morphism of graded modules, its
+  inclusion and the corresponding kernel fork, formed on underlying modules.
+* {forward}`TauCeti.GradedModuleCat.cokernelGrading`: the grading of
+  $`N / \operatorname{range} f` induced from $`N`.
+* {forward}`TauCeti.GradedModuleCat.cokernelObj`, {forward}`TauCeti.GradedModuleCat.cokernelπ` and
+  {forward}`TauCeti.GradedModuleCat.cokernelCocone`: the cokernel of a morphism of graded modules,
+  the projection onto it and the corresponding cokernel cofork.
+* {forward}`TauCeti.GradedModuleCat.directSumObj` and {forward}`TauCeti.GradedModuleCat.productFan`:
+  the direct sum of a family of graded modules, graded degreewise, and the product fan it forms.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.kernelIsLimit`, `TauCeti.GradedModuleCat.cokernelIsColimit` and
-  `TauCeti.GradedModuleCat.productFanIsLimit`: these are limits and colimits (for `productFan`,
-  when the family is finite).
-* `TauCeti.GradedModuleCat.mem_kernelCone_pt_piece_iff`,
-  `TauCeti.GradedModuleCat.mem_cokernelCocone_pt_piece_iff` and
-  `TauCeti.GradedModuleCat.mem_productFan_pt_piece_iff`: the homogeneous elements of kernels,
-  cokernels and direct-sum products (for any family).
-* The instance `Abelian (TauCeti.GradedModuleCat 𝒜)`.
-* `TauCeti.GradedModuleCat.epi_iff_surjective`, `TauCeti.GradedModuleCat.mono_iff_injective` and
-  `TauCeti.GradedModuleCat.isIso_iff_bijective`: epimorphisms, monomorphisms and isomorphisms are
-  precisely the maps whose underlying linear maps are surjective, injective and bijective,
-  respectively.
-* `TauCeti.GradedModuleCat.isIso_biprod_desc_of_bijective`: a map out of a binary biproduct is an
-  isomorphism when the induced map out of the product of underlying modules is bijective.
-* The instances `PreservesFiniteLimits`, `PreservesFiniteColimits` and `PreservesHomology` of the
-  forgetful functor `TauCeti.GradedModuleCat.toModuleCat`.
-* `TauCeti.GradedModuleCat.exact_iff`: a short complex of graded modules is exact exactly when its
-  underlying linear maps are exact.
-* `TauCeti.GradedModuleCat.shortExact_kernelι`: the inclusion of the kernel of a surjective map
-  and the map itself form a short exact sequence.
-* `TauCeti.GradedModuleCat.shortExact_cokernelπ`: a monomorphism and the projection onto its
-  cokernel form a short exact sequence.
-* `TauCeti.GradedModuleCat.map_exact_of_compToModuleCatIso` and
-  `TauCeti.GradedModuleCat.preservesFiniteLimitsAndColimits_of_compToModuleCatIso`: a functor of
-  graded module categories that agrees, after forgetting gradings, with an exact functor of module
-  categories is exact, and so (when additive) preserves finite limits and colimits.
+* {forward}`TauCeti.GradedModuleCat.kernelIsLimit`,
+  {forward}`TauCeti.GradedModuleCat.cokernelIsColimit` and
+  {forward}`TauCeti.GradedModuleCat.productFanIsLimit`: these are limits and colimits (for
+  {forward (full := TauCeti.GradedModuleCat.productFan)}`productFan`, when the family is finite).
+* {forward}`TauCeti.GradedModuleCat.mem_kernelCone_pt_piece_iff`,
+  {forward}`TauCeti.GradedModuleCat.mem_cokernelCocone_pt_piece_iff` and
+  {forward}`TauCeti.GradedModuleCat.mem_productFan_pt_piece_iff`: the homogeneous elements of
+  kernels, cokernels and direct-sum products (for any family).
+* The {name}`CategoryTheory.Abelian` instance on {name}`TauCeti.GradedModuleCat` $`\mathcal{A}`.
+* {forward}`TauCeti.GradedModuleCat.epi_iff_surjective`,
+  {forward}`TauCeti.GradedModuleCat.mono_iff_injective` and
+  {forward}`TauCeti.GradedModuleCat.isIso_iff_bijective`: epimorphisms, monomorphisms and
+  isomorphisms are precisely the maps whose underlying linear maps are surjective, injective and
+  bijective, respectively.
+* {forward}`TauCeti.GradedModuleCat.isIso_biprod_desc_of_bijective`: a map out of a binary biproduct
+  is an isomorphism when the induced map out of the product of underlying modules is bijective.
+* The instances {name (full := CategoryTheory.Limits.PreservesFiniteLimits)}`PreservesFiniteLimits`,
+  {name (full := CategoryTheory.Limits.PreservesFiniteColimits)}`PreservesFiniteColimits` and
+  {name (full := CategoryTheory.Functor.PreservesHomology)}`PreservesHomology` of the forgetful
+  functor {name}`TauCeti.GradedModuleCat.toModuleCat`.
+* {forward}`TauCeti.GradedModuleCat.exact_iff`: a short complex of graded modules is exact exactly
+  when its underlying linear maps are exact.
+* {forward}`TauCeti.GradedModuleCat.shortExact_kernelι`: the inclusion of the kernel of a surjective
+  map and the map itself form a short exact sequence.
+* {forward}`TauCeti.GradedModuleCat.shortExact_cokernelπ`: a monomorphism and the projection onto
+  its cokernel form a short exact sequence.
+* {forward}`TauCeti.GradedModuleCat.map_exact_of_compToModuleCatIso` and
+  {forward}`TauCeti.GradedModuleCat.preservesFiniteLimitsAndColimits_of_compToModuleCatIso`: a
+  functor of graded module categories that agrees, after forgetting gradings, with an exact functor
+  of module categories is exact, and so (when additive) preserves finite limits and colimits.
 -/
 
 public section
@@ -118,7 +129,8 @@ noncomputable def kernelCone : KernelFork f :=
 theorem hom_kernelCone_ι : (kernelCone f).ι.hom = (LinearMap.ker f.hom).subtype :=
   hom_kernelι f
 
-/-- An element of the kernel of `f` has degree `p` exactly when it has degree `p` in the source. -/
+/-- An element of the kernel of {lean}`f` has degree {lean}`p` exactly when it has degree {lean}`p`
+in the source. -/
 @[simp]
 theorem mem_kernelCone_pt_piece_iff {p : ℤ} {z : (kernelCone f).pt} :
     z ∈ (kernelCone f).pt.grading.piece p ↔ (kernelCone f).ι.hom z ∈ M.grading.piece p :=
@@ -145,13 +157,13 @@ end Kernel
 
 section Cokernel
 
-/-- The grading of the quotient of `N` by the image of `f`, whose degree-`p` piece is the image
-of `Nₚ`. -/
+/-- The grading of the quotient of {lean}`N` by the image of {lean}`f`, whose degree-$`p` piece is
+the image of $`N_p`. -/
 noncomputable def cokernelGrading : InternalGrading k (N ⧸ LinearMap.range f.hom) ℤ :=
   N.grading.quotient (LinearMap.range f.hom) f.isHomogeneous.isHomogeneous_range
 
-/-- An element of the quotient of `N` by the image of `f` has degree `p` exactly when it is the
-class of an element of degree `p`. -/
+/-- An element of the quotient of {lean}`N` by the image of {lean}`f` has degree {lean}`p` exactly
+when it is the class of an element of degree {lean}`p`. -/
 @[simp]
 theorem mem_cokernelGrading_piece_iff {p : ℤ} {y : N ⧸ LinearMap.range f.hom} :
     y ∈ (cokernelGrading f).piece p ↔
@@ -188,8 +200,8 @@ noncomputable def cokernelCocone : CokernelCofork f :=
 theorem hom_cokernelCocone_π : (cokernelCocone f).π.hom = (LinearMap.range f.hom).mkQ :=
   rfl
 
-/-- An element of the cokernel of `f` has degree `p` exactly when it is the class of an element
-of degree `p`. -/
+/-- An element of the cokernel of {lean}`f` has degree {lean}`p` exactly when it is the class of an
+element of degree {lean}`p`. -/
 @[simp]
 theorem mem_cokernelCocone_pt_piece_iff {p : ℤ} {y : (cokernelCocone f).pt} :
     y ∈ (cokernelCocone f).pt.grading.piece p ↔
@@ -272,7 +284,7 @@ theorem hom_productFan_proj (j : J) (x : directSumObj M) :
     ((productFan M).proj j).hom x = x j :=
   rfl
 
-/-- An element of the direct sum has degree `p` exactly when each of its components does. -/
+/-- An element of the direct sum has degree {lean}`p` exactly when each of its components does. -/
 @[simp]
 theorem mem_productFan_pt_piece_iff {p : ℤ} {x : (productFan M).pt} :
     x ∈ (productFan M).pt.grading.piece p ↔

@@ -8,49 +8,55 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ProjectiveDimension
 public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.MinimalResolution
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.FiniteLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Euler-admissibility and the graded Cartan isomorphism
 
-Let `A` be a finite-dimensional algebra over a field `k`, nonnegatively graded with semisimple
-degree-zero part, and let `S` be an exhaustive family of graded simples up to internal shift,
-indexed by a finite type. If every pair `(Sᵢ, Sⱼ)` is graded Euler-admissible, then every finite
+Let $`A` be a finite-dimensional algebra over a field $`k`, nonnegatively graded with semisimple
+degree-zero part, and let $`S` be an exhaustive family of graded simples up to internal shift,
+indexed by a finite type. If every pair $`(S_i, S_j)` is graded Euler-admissible, then every finite
 graded module has finite projective dimension, so it has a finite resolution by finite graded
-projectives. Admissibility of `(M, Sⱼ)` gives a cohomological bound on `Extⁿ(M, Sⱼ{d})` that is
-uniform in the internal degree `d`, and every finite simple graded module is some `Sⱼ{d}`; hence
-`Extⁿ(M, -)` vanishes on all finite simples from some degree on, and this bounds the projective
-dimension of `M`
-(`TauCeti.GradedProjectiveResolution.hasProjectiveDimensionLT_of_subsingleton_ext_simple`).
+projectives. Admissibility of $`(M, S_j)` gives a cohomological bound on
+$`\operatorname{Ext}^n(M, S_j\{d\})` that is uniform in the internal degree $`d`, and every finite
+simple graded module is some $`S_j\{d\}`; hence $`\operatorname{Ext}^n(M, -)` vanishes on all finite
+simples from some degree on, and this bounds the projective dimension of $`M`
+({name}`TauCeti.GradedProjectiveResolution.hasProjectiveDimensionLT_of_subsingleton_ext_simple`).
 
-Consequently the graded Cartan map is an isomorphism of `ℤ[q,q⁻¹]`-modules, and the graded Cartan
-matrix in any projective and module bases indexed by the same finite type has unit determinant.
-Nothing is assumed about the field splitting the simple modules, so this applies to the bases
-`TauCeti.gradedIdempotentProjectiveBasisOfPrimitive` and
-`TauCeti.gradedIdempotentHeadBasisOfPrimitive` of a family of primitive idempotents
-(`TauCeti.isUnit_det_gradedCartanMatrix_gradedIdempotentProjectiveBasisOfPrimitive`).
+Consequently the graded Cartan map is an isomorphism of $`\mathbb{Z}[q,q^{-1}]`-modules, and the
+graded Cartan matrix in any projective and module bases indexed by the same finite type has unit
+determinant. Nothing is assumed about the field splitting the simple modules, so this applies to the
+bases
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Projective.Basic")}`TauCeti.gradedIdempotentProjectiveBasisOfPrimitive`
+and
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Head")}`TauCeti.gradedIdempotentHeadBasisOfPrimitive`
+of a family of primitive idempotents
+({name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Matrix")}`TauCeti.isUnit_det_gradedCartanMatrix_gradedIdempotentProjectiveBasisOfPrimitive`).
 
-Admissibility of the simples is a genuine hypothesis: for the dual numbers `k[ε]/(ε²)` with `ε` in
-degree two, the graded Cartan matrix is `[1 + q²]`, whose determinant is not a unit of
-`ℤ[q,q⁻¹]`.
+Admissibility of the simples is a genuine hypothesis: for the dual numbers
+$`k[\varepsilon]/(\varepsilon^2)` with $`\varepsilon` in degree two, the graded Cartan matrix is
+$`[1 + q^2]`, whose determinant is not a unit of $`\mathbb{Z}[q,q^{-1}]`.
 
 ## Main results
 
-* `TauCeti.gradedFiniteModules_le_admitsFiniteResolution_of_isGradedEulerAdmissible`: every
+* {forward}`TauCeti.gradedFiniteModules_le_admitsFiniteResolution_of_isGradedEulerAdmissible`: every
   finite graded module has a finite resolution by finite graded projectives.
-* `TauCeti.gradedCartanMap_bijective_of_isGradedEulerAdmissible`: the graded Cartan map is
+* {forward}`TauCeti.gradedCartanMap_bijective_of_isGradedEulerAdmissible`: the graded Cartan map is
   bijective.
-* `TauCeti.isUnit_det_gradedCartanMatrix_of_isGradedEulerAdmissible`: graded Cartan
+* {forward}`TauCeti.isUnit_det_gradedCartanMatrix_of_isGradedEulerAdmissible`: graded Cartan
   unimodularity in any two bases indexed by the same finite type.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 4.1, for projective
-  dimension, and *The K-book*, Chapter II, Theorem 7.6, for the resolution theorem.
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 4.1, for projective
+  dimension, and _The K-book_, Chapter II, Theorem 7.6, for the resolution theorem.
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for minimal resolutions over a positively graded ring with semisimple degree-zero
   part.
 * Z. Dancso and A. Licata, "Koszul algebras and flow lattices", Section 2.2, for the graded
-  Cartan matrix over `ℤ[q,q⁻¹]`.
+  Cartan matrix over $`\mathbb{Z}[q,q^{-1}]`.
 -/
 
 public section
@@ -69,7 +75,7 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A] [Module.Fi
   (h : ∀ i j, IsGradedEulerAdmissible.{w} k (GradedModuleCat.shift 𝒜) (S i).obj (S j).obj)
 
 include hneg hS h in
-/-- **Euler-admissible simples force finite resolutions.** Over a finite-dimensional
+/-- *Euler-admissible simples force finite resolutions.* Over a finite-dimensional
 nonnegatively graded algebra with semisimple degree-zero part, if every pair of members of an
 exhaustive family of graded simples is graded Euler-admissible, then every finite graded module
 has a finite resolution by finite graded projectives. -/
@@ -97,21 +103,22 @@ theorem gradedFiniteModules_le_admitsFiniteResolution_of_isGradedEulerAdmissible
   exact ⟨d, hasProjectiveDimensionLT_of_ge _ d (d + 1) d.le_succ⟩
 
 include hneg hS h in
-/-- **The graded Cartan map is an isomorphism when the simples are Euler-admissible.** Over a
+/-- *The graded Cartan map is an isomorphism when the simples are Euler-admissible.* Over a
 finite-dimensional nonnegatively graded algebra with semisimple degree-zero part, if every pair of
-members of an exhaustive family of graded simples is graded Euler-admissible, then the graded
-Cartan map `K₀^gr(proj A) ⟶ G₀^gr(mod A)` is bijective. -/
+members of an exhaustive family of graded simples is graded Euler-admissible, then the graded Cartan
+map $`K_0^{\mathrm{gr}}(\operatorname{proj} A) \to G_0^{\mathrm{gr}}(\operatorname{mod} A)` is
+bijective. -/
 theorem gradedCartanMap_bijective_of_isGradedEulerAdmissible :
     Function.Bijective (gradedCartanMap 𝒜) :=
   gradedCartanMap_bijective 𝒜
     (gradedFiniteModules_le_admitsFiniteResolution_of_isGradedEulerAdmissible hneg hS h)
 
 include hneg hS h in
-/-- **Graded Cartan unimodularity from Euler-admissible simples.** Over a finite-dimensional
+/-- *Graded Cartan unimodularity from Euler-admissible simples.* Over a finite-dimensional
 nonnegatively graded algebra with semisimple degree-zero part, if every pair of members of an
 exhaustive family of graded simples is graded Euler-admissible, then the graded Cartan matrix in a
 projective basis and a module basis indexed by the same finite type has determinant a unit of
-`ℤ[q,q⁻¹]`. No splitting hypothesis on the field is needed. -/
+$`\mathbb{Z}[q,q^{-1}]`. No splitting hypothesis on the field is needed. -/
 theorem isUnit_det_gradedCartanMatrix_of_isGradedEulerAdmissible {J : Type*} [Fintype J]
     [DecidableEq J]
     (bP : Module.Basis J (LaurentPolynomial ℤ)

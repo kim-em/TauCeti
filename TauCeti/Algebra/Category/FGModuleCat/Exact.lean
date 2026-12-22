@@ -12,22 +12,27 @@ public import TauCeti.Algebra.Category.FGModuleCat.Basic
 public import TauCeti.Algebra.Category.FGModuleCat.Zero
 public import TauCeti.CategoryTheory.Exact.ExtensionClosed
 public import TauCeti.CategoryTheory.Exact.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness for finitely generated modules
 
-Over any ring `R`, the middle term of a short exact sequence of `R`-modules with finitely
-generated ends is finitely generated. Equivalently, `ModuleCat.isFG R` is closed under extensions
-for the canonical exact structure of the abelian category `ModuleCat R`, which gives the instance
-of Mathlib's `CategoryTheory.ObjectProperty.IsClosedUnderExtensions` for `ModuleCat.isFG R`.
-Short exactness of a complex of finitely generated modules is moreover detected in all
+Over any ring $`R`, the middle term of a short exact sequence of $`R`-modules with finitely
+generated ends is finitely generated. Equivalently, {name}`ModuleCat.isFG` applied to $`R` is closed
+under extensions for the canonical exact structure of the abelian category {name}`ModuleCat` of
+$`R`, which gives the instance of Mathlib's
+{name}`CategoryTheory.ObjectProperty.IsClosedUnderExtensions` for {name}`ModuleCat.isFG` applied to
+$`R`. Short exactness of a complex of finitely generated modules is moreover detected in all
 modules: the complex is short exact if and only if its image under the inclusion into
-`ModuleCat R` is.
+{name}`ModuleCat` of $`R` is.
 
 ## Main statements
 
-* `TauCeti.isExtensionClosed_finiteModules`: `ModuleCat.isFG R` is extension closed.
-* `TauCeti.shortExact_map_isFG_ι_iff`: over any ring, a short complex of
+* {forward}`TauCeti.isExtensionClosed_finiteModules`: {name}`ModuleCat.isFG` applied to $`R` is
+  extension closed.
+* {forward}`TauCeti.shortExact_map_isFG_ι_iff`: over any ring, a short complex of
   finitely generated modules is short exact if and only if its image in all modules is.
 -/
 
@@ -41,7 +46,7 @@ universe u v
 
 variable (R : Type u) [Ring R]
 
-/-- **The finitely generated modules are extension closed**: the middle term of a short exact
+/-- *The finitely generated modules are extension closed*: the middle term of a short exact
 sequence with finitely generated ends is finitely generated. -/
 theorem isExtensionClosed_finiteModules :
     (ExactStructure.abelian (ModuleCat.{v} R)).IsExtensionClosed (ModuleCat.isFG R) where
@@ -108,8 +113,8 @@ private lemma shortExact_of_map_shortExact
     mono_f := ConcreteCategory.mono_of_injective C.f h.moduleCat_injective_f
     epi_g := ConcreteCategory.epi_of_surjective C.g h.moduleCat_surjective_g }
 
-/-- **Short exactness of a complex of finitely generated modules is detected in all
-modules**: over any ring, a short complex of finitely generated modules is short
+/-- *Short exactness of a complex of finitely generated modules is detected in all
+modules*: over any ring, a short complex of finitely generated modules is short
 exact if and only if its image under the inclusion into all modules is short exact. -/
 theorem shortExact_map_isFG_ι_iff {C : ShortComplex (FGModuleCat.{v} R)} :
     (C.map (ModuleCat.isFG R).ι).ShortExact ↔ C.ShortExact := by

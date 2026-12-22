@@ -9,60 +9,66 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Head
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Projective.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.EulerAdmissible
 import TauCeti.RingTheory.GradedAlgebra.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Cartan matrix in idempotent bases
 
-Let `A` be a nonnegatively graded finite-dimensional algebra whose degree-zero piece is spanned by
-a complete family of orthogonal nonzero idempotents `eᵢ`, as for the path-length grading of the
+Let $`A` be a nonnegatively graded finite-dimensional algebra whose degree-zero piece is spanned by
+a complete family of orthogonal nonzero idempotents $`e_i`, as for the path-length grading of the
 path algebra of a finite acyclic quiver or of its quotient by a homogeneous ideal inside the arrow
-ideal. Such an algebra carries two canonical Laurent bases: the projective classes `[A eᵢ]` of
-`K₀^gr(proj A)` (`TauCeti.gradedIdempotentProjectiveBasis`) and the head classes `[Sᵢ]` of
-`G₀^gr(mod A)` (`TauCeti.gradedIdempotentHeadBasis`).
+ideal. Such an algebra carries two canonical Laurent bases: the projective classes $`[A e_i]` of
+$`K_0^{\mathrm{gr}}(\operatorname{proj} A)` ({name}`TauCeti.gradedIdempotentProjectiveBasis`) and
+the head classes $`[S_i]` of $`G_0^{\mathrm{gr}}(\operatorname{mod} A)`
+({name}`TauCeti.gradedIdempotentHeadBasis`).
 
-In these bases the graded Cartan matrix has no hypotheses left: the coefficient of `qᵖ` in its
-`(i, j)` entry is `dim_k(eᵢ A eⱼ ∩ 𝒜 p)`, the graded multiplicity of `Sᵢ{p}` in `A eⱼ`. The
-entries have no negative powers of `q` and constant term `δᵢⱼ`, so the matrix is congruent to
-the identity modulo `q`.
+In these bases the graded Cartan matrix has no hypotheses left: the coefficient of $`q^p` in its
+$`(i, j)` entry is $`\dim_k(e_i A e_j \cap \mathcal{A} p)`, the graded multiplicity of $`S_i\{p\}`
+in $`A e_j`. The entries have no negative powers of $`q` and constant term $`\delta_{ij}`, so the
+matrix is congruent to the identity modulo $`q`.
 
 Over a field that does not split the simple modules, let the degree-zero piece instead be a
-semisimple ring and let the `eᵢ` be primitive with pairwise nonisomorphic left ideals `A eᵢ`. In
-the bases `TauCeti.gradedIdempotentProjectiveBasisOfPrimitive` and
-`TauCeti.gradedIdempotentHeadBasisOfPrimitive`, the corner dimension `dim_k(eᵢ A eⱼ ∩ 𝒜 p)` is
-then `dim_k End_A(Sᵢ)` times the coefficient of `qᵖ`. Also in this generality, the negative-degree
-coefficients vanish and the constant coefficient matrix is the identity: the quotient `A eᵢ ⟶ Sᵢ`
-is an isomorphism in degree zero, so the division-endomorphism dimensions cancel.
+semisimple ring and let the $`e_i` be primitive with pairwise nonisomorphic left ideals $`A e_i`. In
+the bases {name}`TauCeti.gradedIdempotentProjectiveBasisOfPrimitive` and
+{name}`TauCeti.gradedIdempotentHeadBasisOfPrimitive`, the corner dimension
+$`\dim_k(e_i A e_j \cap \mathcal{A} p)` is then $`\dim_k \operatorname{End}_A(S_i)` times the
+coefficient of $`q^p`. Also in this generality, the negative-degree coefficients vanish and the
+constant coefficient matrix is the identity: the quotient $`A e_i \longrightarrow S_i` is an
+isomorphism in degree zero, so the division-endomorphism dimensions cancel.
 
 The two bases are also the input of the projective/simple duality and of the relation between the
-graded Cartan matrix and the q-Euler matrix: `TauCeti.gradedIdempotentProjectiveBasis_apply`
-supplies the hypothesis, that the projective basis vectors are the classes `[A eᵢ]`, of
-`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one` and rewrites
-the basis vectors into `TauCeti.gradedProjectiveExtEuler_basis_eq_dualBasis`.
+graded Cartan matrix and the q-Euler matrix: {name}`TauCeti.gradedIdempotentProjectiveBasis_apply`
+supplies the hypothesis, that the projective basis vectors are the classes $`[A e_i]`, of
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Matrix")}`TauCeti.gradedCartanMatrix_map_invert_transpose_mul_gradedExtEulerMatrix_eq_one`
+and rewrites the basis vectors into
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Duality")}`TauCeti.gradedProjectiveExtEuler_basis_eq_dualBasis`.
 
 ## Main results
 
-* `TauCeti.coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasis`: the coefficient of `qᵖ` in
-  the `(i, j)` entry is `dim_k(eᵢ A eⱼ ∩ 𝒜 p)`.
-* `TauCeti.coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasis_of_neg`: negative-degree
-  coefficients vanish.
-* `TauCeti.coeff_zero_gradedCartanMatrix_gradedIdempotentProjectiveBasis`: the constant term of
-  the `(i, j)` entry is `δᵢⱼ`.
-* `TauCeti.finrank_end_mul_coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasisOfPrimitive`:
-  for primitive idempotents over a semisimple degree-zero part, `dim_k End_A(Sᵢ)` times the
-  coefficient of `qᵖ` in the `(i, j)` entry is `dim_k(eᵢ A eⱼ ∩ 𝒜 p)`.
-* `TauCeti.isUnit_det_gradedCartanMatrix_gradedIdempotentProjectiveBasis`: if every pair of graded
-  heads `(Sᵢ, Sⱼ)` is graded Euler-admissible, the graded Cartan matrix has unit determinant.
-  Contrapositively, a graded Cartan determinant that is not a unit of `ℤ[q,q⁻¹]` exhibits a pair
-  of graded heads that is not graded Euler-admissible.
-* `TauCeti.isUnit_det_gradedCartanMatrix_gradedIdempotentProjectiveBasisOfPrimitive`: the same
-  for primitive idempotents over a field that need not split the simple modules.
+* {forward}`TauCeti.coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasis`: the coefficient of
+  $`q^p` in the $`(i, j)` entry is $`\dim_k(e_i A e_j \cap \mathcal{A} p)`.
+* {forward}`TauCeti.coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasis_of_neg`:
+  negative-degree coefficients vanish.
+* {forward}`TauCeti.coeff_zero_gradedCartanMatrix_gradedIdempotentProjectiveBasis`: the constant
+  term of the $`(i, j)` entry is $`\delta_{ij}`.
+* {forward}`TauCeti.finrank_end_mul_coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasisOfPrimitive`:
+  for primitive idempotents over a semisimple degree-zero part, $`\dim_k \operatorname{End}_A(S_i)`
+  times the coefficient of $`q^p` in the $`(i, j)` entry is $`\dim_k(e_i A e_j \cap \mathcal{A} p)`.
+* {forward}`TauCeti.isUnit_det_gradedCartanMatrix_gradedIdempotentProjectiveBasis`: if every pair of
+  graded heads $`(S_i, S_j)` is graded Euler-admissible, the graded Cartan matrix has unit
+  determinant. Contrapositively, a graded Cartan determinant that is not a unit of
+  $`\mathbb{Z}[q,q^{-1}]` exhibits a pair of graded heads that is not graded Euler-admissible.
+* {forward}`TauCeti.isUnit_det_gradedCartanMatrix_gradedIdempotentProjectiveBasisOfPrimitive`: the
+  same for primitive idempotents over a field that need not split the simple modules.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Sections 2.3--2.4, for graded
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Sections 2.3--2.4, for graded
   projectives and graded simple modules.
 * Z. Dancso and A. Licata, "Koszul algebras and flow lattices", Section 2.2, for the graded
-  Cartan matrix over `ℤ[q,q⁻¹]`.
+  Cartan matrix over $`\mathbb{Z}[q,q^{-1}]`.
 -/
 
 public section
@@ -81,9 +87,9 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A] [Module.Fi
   (hI : ∀ i, (Ideal.span {e i} : Ideal A).IsHomogeneous 𝒜) (hneg : ∀ p < 0, 𝒜 p = ⊥)
   (hspan : 𝒜 0 ≤ Submodule.span k (Set.range e)) (hne : ∀ i, e i ≠ 0)
 
-/-- **The graded Cartan matrix in the canonical bases counts graded corner dimensions.** In the
-projective basis `[A eⱼ]` and the head basis `[Sᵢ]`, the coefficient of `qᵖ` in the `(i, j)`
-entry of the graded Cartan matrix is `dim_k(eᵢ A eⱼ ∩ 𝒜 p)`. -/
+/-- *The graded Cartan matrix in the canonical bases counts graded corner dimensions.* In the
+projective basis $`[A e_j]` and the head basis $`[S_i]`, the coefficient of $`q^p` in the $`(i, j)`
+entry of the graded Cartan matrix is $`\dim_k(e_i A e_j \cap \mathcal{A} p)`. -/
 theorem coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasis (i j : I) (p : ℤ) :
     (gradedCartanMatrix 𝒜 (gradedIdempotentProjectiveBasis he hI hneg hspan hne)
         (gradedIdempotentHeadBasis hneg he he₀ hspan hne) i j).coeff p =
@@ -98,7 +104,7 @@ theorem coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasis (i j : I) (p : 
       Finsupp.single_eq_same]
 
 /-- The entries of the graded Cartan matrix in the canonical bases have no negative powers
-of `q`. -/
+of $`q`. -/
 theorem coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasis_of_neg (i j : I) {p : ℤ}
     (hp : p < 0) :
     (gradedCartanMatrix 𝒜 (gradedIdempotentProjectiveBasis he hI hneg hspan hne)
@@ -106,8 +112,8 @@ theorem coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasis_of_neg (i j : I
   rw [coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasis, hneg p hp, inf_bot_eq,
     finrank_bot, Nat.cast_zero]
 
-/-- **The graded Cartan matrix in the canonical bases is the identity modulo `q`**: the constant
-term of its `(i, j)` entry is `1` if `i = j` and `0` otherwise. -/
+/-- *The graded Cartan matrix in the canonical bases is the identity modulo $`q`*: the constant
+term of its $`(i, j)` entry is $`1` if $`i = j` and $`0` otherwise. -/
 theorem coeff_zero_gradedCartanMatrix_gradedIdempotentProjectiveBasis [DecidableEq I] (i j : I) :
     (gradedCartanMatrix 𝒜 (gradedIdempotentProjectiveBasis he hI hneg hspan hne)
         (gradedIdempotentHeadBasis hneg he he₀ hspan hne) i j).coeff 0 =
@@ -132,11 +138,12 @@ variable [IsSemisimpleRing (𝒜 0)] (hprim : ∀ i, IsPrimitiveIdempotent (e i)
   (hnoniso : Pairwise fun i j =>
     IsEmpty ((Ideal.span {e i} : Ideal A) ≃ₗ[A] (Ideal.span {e j} : Ideal A)))
 
-/-- **The graded Cartan matrix in the canonical bases over a nonsplitting field.** For a complete
-family of orthogonal primitive idempotents `eᵢ` of degree zero with pairwise nonisomorphic left
+/-- *The graded Cartan matrix in the canonical bases over a nonsplitting field.* For a complete
+family of orthogonal primitive idempotents $`e_i` of degree zero with pairwise nonisomorphic left
 ideals, over a nonnegatively graded algebra with semisimple degree-zero part, take the projective
-basis `[A eⱼ]` and the head basis `[Sᵢ]`. The coefficient of `qᵖ` in the `(i, j)` entry of the
-graded Cartan matrix, multiplied by `dim_k End_A(Sᵢ)`, is `dim_k(eᵢ A eⱼ ∩ 𝒜 p)`. -/
+basis $`[A e_j]` and the head basis $`[S_i]`. The coefficient of $`q^p` in the $`(i, j)` entry of
+the graded Cartan matrix, multiplied by $`\dim_k \operatorname{End}_A(S_i)`, is
+$`\dim_k(e_i A e_j \cap \mathcal{A} p)`. -/
 theorem finrank_end_mul_coeff_gradedCartanMatrix_gradedIdempotentProjectiveBasisOfPrimitive
     (i j : I) (p : ℤ) :
     (Module.finrank k (Module.End A (gradedPositiveMulQuotient 𝒜 (he₀ i))) : ℤ) *
@@ -205,9 +212,9 @@ end Primitive
 
 variable [DecidableEq I] [HasExt.{uA} (GradedModuleCat.{uA} 𝒜)]
 
-/-- **Graded Cartan unimodularity follows from admissibility of the graded heads.** If every
-pair `(Sᵢ, Sⱼ)` of graded heads of the `A eᵢ` is graded Euler-admissible, then the graded Cartan
-matrix in the canonical bases has unit determinant in `ℤ[q,q⁻¹]`. -/
+/-- *Graded Cartan unimodularity follows from admissibility of the graded heads.* If every pair
+$`(S_i, S_j)` of graded heads of the $`A e_i` is graded Euler-admissible, then the graded Cartan
+matrix in the canonical bases has unit determinant in $`\mathbb{Z}[q,q^{-1}]`. -/
 theorem isUnit_det_gradedCartanMatrix_gradedIdempotentProjectiveBasis
     (h : ∀ i j, IsGradedEulerAdmissible.{uA} k (GradedModuleCat.shift 𝒜)
       (gradedPositiveMulQuotient 𝒜 (he₀ i)) (gradedPositiveMulQuotient 𝒜 (he₀ j))) :
@@ -224,11 +231,11 @@ variable [IsSemisimpleRing (𝒜 0)] (hprim : ∀ i, IsPrimitiveIdempotent (e i)
   (hnoniso : Pairwise fun i j =>
     IsEmpty ((Ideal.span {e i} : Ideal A) ≃ₗ[A] (Ideal.span {e j} : Ideal A)))
 
-/-- **Graded Cartan unimodularity over a nonsplitting field.** For a complete family of orthogonal
-primitive idempotents `eᵢ` of degree zero with pairwise nonisomorphic left ideals, over a
-nonnegatively graded algebra with semisimple degree-zero part, if every pair `(Sᵢ, Sⱼ)` of graded
-heads of the `A eᵢ` is graded Euler-admissible, then the graded Cartan matrix in the bases
-`[A eⱼ]` and `[Sᵢ]` has unit determinant in `ℤ[q,q⁻¹]`. -/
+/-- *Graded Cartan unimodularity over a nonsplitting field.* For a complete family of orthogonal
+primitive idempotents $`e_i` of degree zero with pairwise nonisomorphic left ideals, over a
+nonnegatively graded algebra with semisimple degree-zero part, if every pair $`(S_i, S_j)` of graded
+heads of the $`A e_i` is graded Euler-admissible, then the graded Cartan matrix in the bases
+$`[A e_j]` and $`[S_i]` has unit determinant in $`\mathbb{Z}[q,q^{-1}]`. -/
 theorem isUnit_det_gradedCartanMatrix_gradedIdempotentProjectiveBasisOfPrimitive
     (h : ∀ i j, IsGradedEulerAdmissible.{uA} k (GradedModuleCat.shift 𝒜)
       (gradedPositiveMulQuotient 𝒜 (he₀ i)) (gradedPositiveMulQuotient 𝒜 (he₀ j))) :

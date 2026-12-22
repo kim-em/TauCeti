@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Concentrated
 public import TauCeti.Algebra.Category.GradedModuleCat.DegreeQuotient
 public import TauCeti.Algebra.Module.GradedModule.Linearity
 
+set_option doc.verso true
+
 /-!
 # Detecting linearity of minimal resolutions by diagonal Ext
 
@@ -27,13 +29,13 @@ For terms finite over the scalar ring, lower bounds follow from finite grading s
 The statements concern a given minimal resolution; they do not construct minimal resolutions.
 
 Below the diagonal no test is needed: Ext out of a minimally resolved module that starts in degree
-`c` vanishes in cohomological degree `n` against every target concentrated below degree `c + n`.
+$`c` vanishes in cohomological degree $`n` against every target concentrated below degree $`c + n`.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for the diagonal Ext criterion.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded Nakayama.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded Nakayama.
 -/
 
 public section
@@ -50,10 +52,10 @@ variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
   {r : GradedProjectiveResolution.{uk, uA, v, v} 𝒜 M.grading}
   [HasExt.{w} (GradedModuleCat.{v} 𝒜)]
 
-/-- **Ext out of a minimally resolved module vanishes below the diagonal.** If `M` has no nonzero
-homogeneous elements below degree `c` and the terms of its minimal resolution are bounded below,
-then `Extⁿ(M,N) = 0` for every target `N` concentrated in a degree below `c + n`. The algebra
-grading need not be nonnegative. -/
+/-- *Ext out of a minimally resolved module vanishes below the diagonal.* If {lean}`M` has no
+nonzero homogeneous elements below degree {lean}`c` and the terms of its minimal resolution are
+bounded below, then $`\operatorname{Ext}^n(M,N) = 0` for every target {lean}`N` concentrated in a
+degree below $`c + n`. The algebra grading need not be nonnegative. -/
 theorem IsMinimal.subsingleton_ext_of_lt (hr : r.IsMinimal) {c : ℤ}
     (hM : ∀ p < c, M.grading.piece p = ⊥) (b : ℕ → ℤ)
     (hbelow : ∀ n p, p < b n → (r.grading n).piece p = ⊥) {n : ℕ} {p : ℤ} (hp : p < c + n)
@@ -72,8 +74,8 @@ theorem IsMinimal.subsingleton_ext_of_lt (hr : r.IsMinimal) {c : ℤ}
   rw [add_zero, DirectSum.decompose_of_mem_same N.grading.piece hfx] at h
   rw [← h, hx, map_zero, GradedModuleCat.hom_zero, LinearMap.zero_apply]
 
-/-- **Diagonal Ext detects a bounded-below minimal resolution's linearity.** Test every module
-concentrated in degree `p`. Neither semisimplicity nor
+/-- *Diagonal Ext detects a bounded-below minimal resolution's linearity.* Test every module
+concentrated in degree $`p`. Neither semisimplicity nor
 finite generation is needed when termwise lower bounds are supplied. -/
 theorem IsMinimal.isLinear_iff_subsingleton_ext (hr : r.IsMinimal)
     (hneg : ∀ i < 0, 𝒜 i = ⊥) (b : ℕ → ℤ)

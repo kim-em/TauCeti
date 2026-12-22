@@ -16,52 +16,60 @@ import TauCeti.Algebra.Ring.Hom
 import TauCeti.Data.Fin.Mk
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.Logic.Function.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pull and induction of finite isocrystals along a power of Frobenius
 
-Let `σ` be an automorphism of a field `L` and let `σ'` be an automorphism with `σ' = σ ^ f`. A
-finite isocrystal `(D, Φ)` over `(L, σ)` gives the finite isocrystal `(D, Φ ^ f)` over `(L, σ')`,
-its *pull*. In the other direction, a finite isocrystal `(D', Φ')` over `(L, σ')` gives its
-*induction* to `(L, σ)`: the sum of `f` copies of `D'`, where `a ∈ L` acts on the `i`-th copy as
-`σ⁻ⁱ a`, with the Frobenius moving the `i`-th copy to the `(i + 1)`-th and the last copy to the
-first by `Φ'`. For `f > 0`, induction is both the right and the left adjoint of pull: finite cyclic
-induction agrees with coinduction, with no division by `f`.
+Let $`\sigma` be an automorphism of a field $`L` and let $`\sigma'` be an automorphism with
+$`\sigma' = \sigma^f`. A finite isocrystal $`(D, \Phi)` over $`(L, \sigma)` gives the finite
+isocrystal $`(D, \Phi^f)` over $`(L, \sigma')`, its _pull_. In the other direction, a finite
+isocrystal $`(D', \Phi')` over $`(L, \sigma')` gives its _induction_ to $`(L, \sigma)`: the sum of
+$`f` copies of $`D'`, where $`a \in L` acts on the $`i`-th copy as $`\sigma^{-i} a`, with the
+Frobenius moving the $`i`-th copy to the $`(i + 1)`-th and the last copy to the first by $`\Phi'`.
+For $`f > 0`, induction is both the right and the left adjoint of pull: finite cyclic induction
+agrees with coinduction, with no division by $`f`.
 
-The motivating case is a nonarchimedean local field `E` with an unramified extension `E'` of
-degree `f`. The completions of their maximal unramified extensions agree, and the arithmetic
-Frobenius of `E'` is `σ ^ f` for the arithmetic Frobenius `σ` of `E`. So pull and induction are
-the coefficient extension and induction of finite isocrystals along `E'/E`. Pull preserves the
-rank, and sends the rank-one block `D(s, 1)` to `D(s * f, 1)`. Induction multiplies the rank by
-`f`, and sends the standard block `D(s, r)` over `E'` to the standard block `D(s, r * f)` over `E`.
-The two adjunctions are the isocrystal side of the two trace adjunctions of the finite étale map
-between the Fargues–Fontaine curves of `E'` and `E`.
+The motivating case is a nonarchimedean local field $`E` with an unramified extension $`E'` of
+degree $`f`. The completions of their maximal unramified extensions agree, and the arithmetic
+Frobenius of $`E'` is $`\sigma^f` for the arithmetic Frobenius $`\sigma` of $`E`. So pull and
+induction are the coefficient extension and induction of finite isocrystals along $`E'/E`. Pull
+preserves the rank, and sends the rank-one block $`D(s, 1)` to $`D(s \cdot f, 1)`. Induction
+multiplies the rank by $`f`, and sends the standard block $`D(s, r)` over $`E'` to the standard
+block $`D(s, r \cdot f)` over $`E`. The two adjunctions are the isocrystal side of the two trace
+adjunctions of the finite étale map between the Fargues–Fontaine curves of $`E'` and $`E`.
 
 ## Main definitions
 
-* `TauCeti.FiniteIsocrystal.pull`: the functor `(D, Φ) ↦ (D, Φ ^ f)`.
-* `TauCeti.FiniteIsocrystal.IndSpace`: `f` copies of an `L`-vector space, with `L` acting on the
-  `i`-th copy through `σ⁻ⁱ`, and its basis `TauCeti.FiniteIsocrystal.IndSpace.basis`.
-* `TauCeti.FiniteIsocrystal.indFrobenius`: the cyclic Frobenius of the induction.
-* `TauCeti.FiniteIsocrystal.ind`: the induction functor.
-* `TauCeti.FiniteIsocrystal.pullIndAdjunction`: pull is left adjoint to induction.
-* `TauCeti.FiniteIsocrystal.indPullAdjunction`: induction is left adjoint to pull.
-* `TauCeti.FiniteIsocrystal.indStandardBlockEquiv`: coordinates on the induction of `D(s, r)`.
+* {forward}`TauCeti.FiniteIsocrystal.pull`: the functor $`(D, \Phi) \mapsto (D, \Phi^f)`.
+* {forward}`TauCeti.FiniteIsocrystal.IndSpace`: $`f` copies of an $`L`-vector space, with $`L`
+  acting on the $`i`-th copy through $`\sigma^{-i}`, and its basis
+  {forward}`TauCeti.FiniteIsocrystal.IndSpace.basis`.
+* {forward}`TauCeti.FiniteIsocrystal.indFrobenius`: the cyclic Frobenius of the induction.
+* {forward}`TauCeti.FiniteIsocrystal.ind`: the induction functor.
+* {forward}`TauCeti.FiniteIsocrystal.pullIndAdjunction`: pull is left adjoint to induction.
+* {forward}`TauCeti.FiniteIsocrystal.indPullAdjunction`: induction is left adjoint to pull.
+* {forward}`TauCeti.FiniteIsocrystal.indStandardBlockEquiv`: coordinates on the induction of
+  $`D(s, r)`.
 
 ## Main results
 
-* `TauCeti.FiniteIsocrystal.finrank_pull` and `TauCeti.FiniteIsocrystal.finrank_ind`: pull
-  preserves the rank and induction multiplies it by `f`.
-* `TauCeti.FiniteIsocrystal.indStandardBlockEquiv_indFrobenius`: the induction of `D(s, r)` is
-  `D(s, r * f)`.
-* `TauCeti.standardBlockFrobenius_one_iterate` (in
-  `TauCeti.RingTheory.Isocrystal.StandardBlock`): the pull of `D(s, 1)` is `D(s * f, 1)`.
+* {forward}`TauCeti.FiniteIsocrystal.finrank_pull` and
+  {forward}`TauCeti.FiniteIsocrystal.finrank_ind`: pull preserves the rank and induction multiplies
+  it by $`f`.
+* {forward}`TauCeti.FiniteIsocrystal.indStandardBlockEquiv_indFrobenius`: the induction of
+  $`D(s, r)` is $`D(s, r \cdot f)`.
+* {name}`TauCeti.standardBlockFrobenius_one_iterate` (in
+  {module}`TauCeti.RingTheory.Isocrystal.StandardBlock`): the pull of $`D(s, 1)` is
+  $`D(s \cdot f, 1)`.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), §8.2.3, after Proposition 8.2.8.
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry*, Annals of Mathematics
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_, Annals of Mathematics
   Studies 207 (2020), proof of Theorem 13.5.7.
 -/
 
@@ -82,7 +90,7 @@ section Pull
 
 variable (hσ : (σ' : L →+* L) = (σ : L →+* L) ^ f)
 
-/-- The `f`-th power of the Frobenius of `D`, as a `σ'`-semilinear map. -/
+/-- The {lean}`f`-th power of the Frobenius of {lean}`D`, as a {lean}`σ'`-semilinear map. -/
 def pullFrobenius (D : FiniteIsocrystal.{u} σ) : D →ₛₗ[(σ' : L →+* L)] D where
   toFun := D.frobenius^[f]
   map_add' := iterate_map_add D.frobenius f
@@ -97,13 +105,13 @@ theorem pullFrobenius_bijective (D : FiniteIsocrystal.{u} σ) :
     Bijective (pullFrobenius hσ D) :=
   D.frobenius_bijective.iterate f
 
-/-- A morphism of finite isocrystals intertwines the `f`-th powers of the Frobenii. -/
+/-- A morphism of finite isocrystals intertwines the {lean}`f`-th powers of the Frobenii. -/
 theorem hom_pullFrobenius {D₁ D₂ : FiniteIsocrystal.{u} σ} (φ : D₁ ⟶ D₂) (x : D₁) :
     φ.hom (pullFrobenius hσ D₁ x) = pullFrobenius hσ D₂ (φ.hom x) :=
   Semiconj.iterate_right φ.hom_frobenius f x
 
-/-- The pull of finite isocrystals along `σ' = σ ^ f`: it sends `(D, Φ)` to `(D, Φ ^ f)` and is
-the identity on underlying linear maps. -/
+/-- The pull of finite isocrystals along $`\sigma' = \sigma^f`: it sends $`(D, \Phi)` to
+$`(D, \Phi^f)` and is the identity on underlying linear maps. -/
 abbrev pull : FiniteIsocrystal.{u} σ ⥤ FiniteIsocrystal.{u} σ' where
   obj D := of σ' D (pullFrobenius hσ D) (pullFrobenius_bijective hσ D)
   map φ := ofHom φ.hom (hom_pullFrobenius hσ φ)
@@ -123,11 +131,11 @@ end Pull
 
 /-! ### The space of the induction -/
 
-/-- `f` copies of `V`, with `a ∈ L` acting on the `i`-th copy as `σ⁻ⁱ a`. This is the underlying
-`L`-vector space of the induction of an isocrystal along `σ ^ f`.
+/-- {lean}`f` copies of {lean}`V`, with $`a \in L` acting on the $`i`-th copy as $`\sigma^{-i} a`.
+This is the underlying {lean}`L`-vector space of the induction of an isocrystal along $`\sigma^f`.
 
-It is a structure rather than `Fin f → V` itself, because the twisted scalar action is a second
-`L`-module structure on the same functions. -/
+It is a structure rather than {lean}`Fin f → V` itself, because the twisted scalar action is a
+second {lean}`L`-module structure on the same functions. -/
 structure IndSpace (σ : L ≃ₐ[E] L) (f : ℕ) (V : Type*) where
   /-- The element with the given copies. -/
   mk ::
@@ -151,7 +159,7 @@ theorem toFun_eq_coe (y : IndSpace σ f V) : y.toFun = ⇑y := (rfl)
 @[ext]
 theorem ext {y z : IndSpace σ f V} (h : ∀ i, y i = z i) : y = z := DFunLike.ext _ _ h
 
-/-- `IndSpace σ f V` is `Fin f → V` as a set. -/
+/-- {lean}`IndSpace σ f V` is {lean}`Fin f → V` as a set. -/
 def equivFun : IndSpace σ f V ≃ (Fin f → V) where
   toFun y := y
   invFun := mk
@@ -184,7 +192,8 @@ theorem sum_apply {ι : Type*} (s : Finset ι) (y : ι → IndSpace σ f V) (i :
   | empty => simp
   | insert k s hk ih => simp [Finset.sum_insert hk, ih]
 
-/-- The element of `IndSpace σ f V` with `v` in the copy of index `i` and zero elsewhere. -/
+/-- The element of {lean}`IndSpace σ f V` with {lean}`v` in the copy of index {lean}`i` and zero
+elsewhere. -/
 def single (i : Fin f) (v : V) : IndSpace σ f V := mk (Pi.single i v)
 
 @[simp]
@@ -218,7 +227,7 @@ instance : Module L (IndSpace σ f V) where
   add_smul a b y := ext fun i => by simp [iterate_map_add, add_smul]
   zero_smul y := ext fun i => by simp [iterate_map_zero]
 
-/-- The inclusion of `V` as the copy of index `i` is `σ ^ i`-semilinear. -/
+/-- The inclusion of {lean}`V` as the copy of index {lean}`i` is $`\sigma^i`-semilinear. -/
 theorem single_smul (i : Fin f) (a : L) (v : V) :
     (single i (a • v) : IndSpace σ f V) = σ^[i] a • single i v := by
   ext j
@@ -226,7 +235,7 @@ theorem single_smul (i : Fin f) (a : L) (v : V) :
   · simp
   · simp [h]
 
-/-- The projection onto the copy of index `0`, an `L`-linear map. -/
+/-- The projection onto the copy of index $`0`, an {lean}`L`-linear map. -/
 private def proj₀ [NeZero f] : IndSpace σ f V →ₗ[L] V where
   toFun y := y 0
   map_add' _ _ := (rfl)
@@ -235,7 +244,7 @@ private def proj₀ [NeZero f] : IndSpace σ f V →ₗ[L] V where
 @[simp]
 private theorem proj₀_apply [NeZero f] (y : IndSpace σ f V) : proj₀ y = y 0 := (rfl)
 
-/-- The inclusion of the copy of index `0`, an `L`-linear map. -/
+/-- The inclusion of the copy of index $`0`, an {lean}`L`-linear map. -/
 private def single₀ [NeZero f] : V →ₗ[L] IndSpace σ f V where
   toFun v := single 0 v
   map_add' := single_add 0
@@ -245,7 +254,7 @@ private def single₀ [NeZero f] : V →ₗ[L] IndSpace σ f V where
 private theorem single₀_apply [NeZero f] (v : V) : (single₀ v : IndSpace σ f V) = single 0 v :=
   (rfl)
 
-/-- An `L`-linear map `V → W` applied to every copy. -/
+/-- An {lean}`L`-linear map $`V \to W` applied to every copy. -/
 def map (g : V →ₗ[L] W) : IndSpace σ f V →ₗ[L] IndSpace σ f W where
   toFun y := mk fun i => g (y i)
   map_add' _ _ := ext fun _ => by simp
@@ -263,8 +272,9 @@ namespace IndSpace
 
 variable {V : Type*} [AddCommGroup V] [Module L V] {ι : Type*} [Finite ι]
 
-/-- With a basis `b` of `V`, the coordinates of an element of `IndSpace σ f V`: the coordinate at
-`(i, k)` is `σ ^ i` of the `k`-th `b`-coordinate of the copy of index `i`. -/
+/-- With a basis {lean}`b` of {lean}`V`, the coordinates of an element of {lean}`IndSpace σ f V`:
+the coordinate at $`(i, k)` is $`\sigma^i` of the $`k`-th {lean}`b`-coordinate of the copy of index
+$`i`. -/
 private noncomputable def coordEquiv (b : Module.Basis ι L V) :
     IndSpace σ f V ≃ₗ[L] (Fin f × ι → L) where
   toFun y p := σ^[p.1] (b.equivFun (y p.1) p.2)
@@ -277,7 +287,8 @@ private noncomputable def coordEquiv (b : Module.Basis ι L V) :
     exact b.equivFun.symm_apply_apply (y i)
   right_inv z := funext fun p => by simp
 
-/-- The basis `(i, k) ↦ single i (b k)` of `IndSpace σ f V` given by a basis `b` of `V`. -/
+/-- The basis $`(i, k) \mapsto \operatorname{single}(i, b(k))` of {lean}`IndSpace σ f V` given by a
+basis {lean}`b` of {lean}`V`. -/
 noncomputable def basis (b : Module.Basis ι L V) : Module.Basis (Fin f × ι) L (IndSpace σ f V) :=
   .ofEquivFun (coordEquiv b)
 
@@ -301,7 +312,7 @@ theorem basis_apply (b : Module.Basis ι L V) (i : Fin f) (k : ι) :
 instance [Module.Finite L V] : Module.Finite L (IndSpace σ f V) :=
   .of_basis (basis (σ := σ) (Module.finBasis L V))
 
-/-- The space of the induction has `f` times the rank of `V`. -/
+/-- The space of the induction has {lean}`f` times the rank of {lean}`V`. -/
 theorem finrank_eq [Module.Finite L V] :
     Module.finrank L (IndSpace σ f V) = f * Module.finrank L V := by
   rw [Module.finrank_eq_card_basis (basis (σ := σ) (f := f) (Module.finBasis L V)),
@@ -315,8 +326,8 @@ section Ind
 
 variable {V : Type*} [AddCommGroup V] [Module L V] {τ : L →+* L} (hτ : τ = (σ : L →+* L) ^ f)
 
-/-- The Frobenius of the induction of `(V, Φ')` along `σ' = σ ^ f`: it moves the copy of index
-`j` to the copy of index `j + 1` and the last copy to the first one by `Φ'`. -/
+/-- The Frobenius of the induction of $`(V, \Phi')` along $`\sigma' = \sigma^f`: it moves the copy
+of index $`j` to the copy of index $`j + 1` and the last copy to the first one by {lean}`Φ'`. -/
 def indFrobenius (Φ' : V →ₛₗ[τ] V) :
     IndSpace σ f V →ₛₗ[(σ : L →+* L)] IndSpace σ f V where
   toFun y := IndSpace.mk fun i => if ((finRotate f).symm i : ℕ) + 1 = f
@@ -334,21 +345,21 @@ def indFrobenius (Φ' : V →ₛₗ[τ] V) :
           j.isLt.le, hfj, iterate_one, iterate_zero_apply]
     · rw [Fin.coe_finRotate_of_add_one_lt (by omega), iterate_succ_apply, σ.symm_apply_apply]
 
-/-- The copy of index `i` of the induced Frobenius is the copy of the preceding index
-`(finRotate f).symm i`, with `Φ'` applied when that index is the last one. -/
+/-- The copy of index {lean}`i` of the induced Frobenius is the copy of the preceding index
+{lean}`(finRotate f).symm i`, with {lean}`Φ'` applied when that index is the last one. -/
 theorem indFrobenius_apply (Φ' : V →ₛₗ[τ] V) (y : IndSpace σ f V) (i : Fin f) :
     indFrobenius hτ Φ' y i = if ((finRotate f).symm i : ℕ) + 1 = f
       then Φ' (y ((finRotate f).symm i)) else y ((finRotate f).symm i) := (rfl)
 
-/-- The induced Frobenius sends the copy of index `j` to the copy of index `j + 1`, applying `Φ'`
-at the wraparound `j + 1 = f`. -/
+/-- The induced Frobenius sends the copy of index {lean}`j` to the copy of index $`j + 1`, applying
+{lean}`Φ'` at the wraparound $`j + 1 = f`. -/
 theorem indFrobenius_apply_finRotate (Φ' : V →ₛₗ[τ] V) (y : IndSpace σ f V)
     (j : Fin f) :
     indFrobenius hτ Φ' y (finRotate f j) = if (j : ℕ) + 1 = f then Φ' (y j) else y j := by
   simp only [indFrobenius, LinearMap.coe_mk, AddHom.coe_mk, IndSpace.mk_apply,
     Equiv.symm_apply_apply]
 
-/-- The induced Frobenius on an element supported in the copy of index `j`. -/
+/-- The induced Frobenius on an element supported in the copy of index {lean}`j`. -/
 @[simp]
 theorem indFrobenius_single (Φ' : V →ₛₗ[τ] V)
     (j : Fin f) (v : V) :
@@ -361,7 +372,7 @@ theorem indFrobenius_single (Φ' : V →ₛₗ[τ] V)
   · split_ifs <;> simp
   · split_ifs <;> simp [h]
 
-/-- The Frobenius of the induction is bijective when `Φ'` is. -/
+/-- The Frobenius of the induction is bijective when {lean}`Φ'` is. -/
 theorem indFrobenius_bijective {Φ' : V →ₛₗ[τ] V}
     (hΦ' : Bijective Φ') : Bijective (indFrobenius hτ Φ') := by
   refine ⟨fun y z h => IndSpace.ext fun j => ?_, fun w => ?_⟩
@@ -386,8 +397,8 @@ theorem map_indFrobenius {W : Type*} [AddCommGroup W] [Module L W]
   simp only [IndSpace.map_apply, indFrobenius_apply_finRotate]
   split_ifs <;> simp [hg]
 
-/-- The `i`-th iterate of the induced Frobenius moves the copy of index `0` to the copy of
-index `i`. -/
+/-- The {lean}`i`-th iterate of the induced Frobenius moves the copy of index $`0` to the copy of
+index {lean}`i`. -/
 theorem indFrobenius_iterate_single_zero [NeZero f]
     (Φ' : V →ₛₗ[τ] V) (v : V) (i : Fin f) :
     (indFrobenius hτ Φ')^[i] (IndSpace.single 0 v) = IndSpace.single i v := by
@@ -398,8 +409,8 @@ theorem indFrobenius_iterate_single_zero [NeZero f]
     rw [iterate_succ_apply', ih (by omega), indFrobenius_single, Fin.finRotate_mk hk]
     simp [hk.ne]
 
-/-- The copy of index `i` of the `i`-th iterate of the induced Frobenius is the copy of
-index `0`. -/
+/-- The copy of index {lean}`i` of the {lean}`i`-th iterate of the induced Frobenius is the copy of
+index $`0`. -/
 theorem indFrobenius_iterate_apply_self [NeZero f]
     (Φ' : V →ₛₗ[τ] V) (y : IndSpace σ f V) (i : Fin f) :
     (indFrobenius hτ Φ')^[i] y i = y 0 := by
@@ -411,7 +422,8 @@ theorem indFrobenius_iterate_apply_self [NeZero f]
     simp only [Fin.finRotate_mk hk, hk.ne, ↓reduceIte] at h
     rw [iterate_succ_apply', h, ih]
 
-/-- The `f`-th iterate of the induced Frobenius acts on the copy of index `0` by `Φ'`. -/
+/-- The {lean}`f`-th iterate of the induced Frobenius acts on the copy of index $`0` by {lean}`Φ'`.
+-/
 theorem indFrobenius_iterate_degree_apply_zero [NeZero f]
     (Φ' : V →ₛₗ[τ] V) (y : IndSpace σ f V) :
     (indFrobenius hτ Φ')^[f] y 0 = Φ' (y 0) := by
@@ -421,7 +433,8 @@ theorem indFrobenius_iterate_degree_apply_zero [NeZero f]
   rw [iterate_succ_apply', h]
   exact congrArg Φ' (indFrobenius_iterate_apply_self hτ Φ' y ⟨n, by omega⟩)
 
-/-- The `f`-th iterate of the induced Frobenius maps the copy of index `0` to itself by `Φ'`. -/
+/-- The {lean}`f`-th iterate of the induced Frobenius maps the copy of index $`0` to itself by
+{lean}`Φ'`. -/
 theorem indFrobenius_iterate_degree_single_zero [NeZero f]
     (Φ' : V →ₛₗ[τ] V) (v : V) :
     (indFrobenius hτ Φ')^[f] (IndSpace.single 0 v) = IndSpace.single 0 (Φ' v) := by
@@ -438,8 +451,9 @@ section IndFunctor
 
 variable (hσ : (σ' : L →+* L) = (σ : L →+* L) ^ f)
 
-/-- The induction of finite isocrystals along `σ' = σ ^ f`: it sends `(D', Φ')` to `f` copies of
-`D'`, the `i`-th copy with `L` acting through `σ⁻ⁱ`, with the Frobenius `indFrobenius`. -/
+/-- The induction of finite isocrystals along $`\sigma' = \sigma^f`: it sends $`(D', \Phi')` to
+{lean}`f` copies of $`D'`, the $`i`-th copy with {lean}`L` acting through $`\sigma^{-i}`, with the
+Frobenius {name}`indFrobenius`. -/
 abbrev ind : FiniteIsocrystal.{u} σ' ⥤ FiniteIsocrystal.{u} σ where
   obj D' := of σ (IndSpace σ f D') (indFrobenius hσ D'.frobenius)
     (indFrobenius_bijective hσ D'.frobenius_bijective)
@@ -449,7 +463,7 @@ abbrev ind : FiniteIsocrystal.{u} σ' ⥤ FiniteIsocrystal.{u} σ where
 theorem ind_obj_frobenius (D' : FiniteIsocrystal.{u} σ') (y : IndSpace σ f D') :
     ((ind hσ).obj D').frobenius y = indFrobenius hσ D'.frobenius y := (rfl)
 
-/-- Induction multiplies the rank by `f`. -/
+/-- Induction multiplies the rank by {lean}`f`. -/
 theorem finrank_ind (D' : FiniteIsocrystal.{u} σ') :
     Module.finrank L ((ind hσ).obj D') = f * Module.finrank L D' :=
   IndSpace.finrank_eq
@@ -466,8 +480,8 @@ section StandardBlock
 
 variable {ρ : L ≃+* L} (hρ : (ρ : L →+* L) = (σ : L →+* L) ^ f) (π : L) (s : ℤ) (r : ℕ)
 
-/-- The coordinates of the induction of `D(s, r)`: the coordinate `k` of the copy of index `i` is
-sent to position `i + f * k` and twisted by `σ ^ i`. -/
+/-- The coordinates of the induction of $`D(s, r)`: the coordinate $`k` of the copy of index $`i` is
+sent to position $`i + f \cdot k` and twisted by $`\sigma^i`. -/
 noncomputable def indStandardBlockEquiv : IndSpace σ f (Fin r → L) ≃ₗ[L] (Fin (r * f) → L) :=
   (IndSpace.basis (Pi.basisFun L (Fin r))).equivFun.trans
     (LinearEquiv.funCongrLeft L L (finProdFinEquiv.symm.trans (Equiv.prodComm _ _)))
@@ -484,8 +498,8 @@ theorem indStandardBlockEquiv_symm_apply (z : Fin (r * f) → L) (i : Fin f) (k 
   rw [LinearEquiv.symm_apply_apply, indStandardBlockEquiv_apply,
     AlgEquiv.iterate_symm_apply_iterate_apply]
 
-/-- **The induction of a standard block.** `indStandardBlockEquiv` intertwines the Frobenius of
-the induction of `D(s, r)` along `ρ = σ ^ f` with the Frobenius of `D(s, r * f)`. -/
+/-- *The induction of a standard block.* {name}`indStandardBlockEquiv` intertwines the Frobenius of
+the induction of $`D(s, r)` along $`\rho = \sigma^f` with the Frobenius of $`D(s, r \cdot f)`. -/
 theorem indStandardBlockEquiv_indFrobenius (y : IndSpace σ f (Fin r → L)) :
     indStandardBlockEquiv r (indFrobenius hρ (standardBlockFrobenius ρ π s r) y) =
       standardBlockFrobenius σ.toRingEquiv π s (r * f) (indStandardBlockEquiv r y) := by
@@ -517,8 +531,8 @@ section Adjunction
 
 variable (hσ : (σ' : L →+* L) = (σ : L →+* L) ^ f) [NeZero f]
 
-/-- The map `D → ind D'` adjoint to a morphism `g : pull D ⟶ D'`: its copy of index `i` is
-`g ∘ Φ⁻ⁱ`. -/
+/-- The map $`D \to \operatorname{ind}(D')` adjoint to a morphism
+$`g : \operatorname{pull}(D) \longrightarrow D'`: its copy of index $`i` is $`g \circ \Phi^{-i}`. -/
 private noncomputable def toInd {D : FiniteIsocrystal.{u} σ} {D' : FiniteIsocrystal.{u} σ'}
     (g : (pull hσ).obj D ⟶ D') : D →ₗ[L] IndSpace σ f D' where
   toFun x := IndSpace.mk fun i => g.hom (D.frobeniusEquiv.symm^[i] x)
@@ -552,9 +566,10 @@ private theorem toInd_frobenius {D : FiniteIsocrystal.{u} σ} {D' : FiniteIsocry
   · rw [Fin.coe_finRotate_of_add_one_lt (by omega), iterate_succ_apply,
       D.frobeniusEquiv_symm_frobenius]
 
-/-- Pull is left adjoint to induction: a morphism `g : pull D ⟶ D'` corresponds to the morphism
-`D ⟶ ind D'` whose copy of index `i` is `g ∘ Φ⁻ⁱ`, and a morphism `h : D ⟶ ind D'` to its copy of
-index `0`. -/
+/-- Pull is left adjoint to induction: a morphism $`g : \operatorname{pull}(D) \longrightarrow D'`
+corresponds to the morphism $`D \longrightarrow \operatorname{ind}(D')` whose copy of index $`i` is
+$`g \circ \Phi^{-i}`, and a morphism $`h : D \longrightarrow \operatorname{ind}(D')` to its copy of
+index $`0`. -/
 noncomputable def pullIndAdjunction : pull hσ ⊣ ind hσ :=
   Adjunction.mkOfHomEquiv
     { homEquiv D D' :=
@@ -585,8 +600,9 @@ theorem pullIndAdjunction_homEquiv_symm_apply {D : FiniteIsocrystal.{u} σ}
   (rfl)
 
 omit [NeZero f] in
-/-- The map `ind D' → D` adjoint to a morphism `g : D' ⟶ pull D`: it sends the copy of index `i`
-to `Φ ^ i ∘ g`. -/
+/-- The map $`\operatorname{ind}(D') \to D` adjoint to a morphism
+$`g : D' \longrightarrow \operatorname{pull}(D)`: it sends the copy of index $`i` to
+$`\Phi^i \circ g`. -/
 private def fromInd {D : FiniteIsocrystal.{u} σ} {D' : FiniteIsocrystal.{u} σ'}
     (g : D' ⟶ (pull hσ).obj D) : IndSpace σ f D' →ₗ[L] D where
   toFun y := ∑ i : Fin f, D.frobenius^[i] (g.hom (y i))
@@ -614,9 +630,10 @@ private theorem fromInd_frobenius {D : FiniteIsocrystal.{u} σ} {D' : FiniteIsoc
     rw [Fin.coe_finRotate_eq_ite, ite_eq_left h, iterate_zero_apply, hg, Nat.succ_eq_add_one, h]
   · rw [Fin.coe_finRotate_of_add_one_lt (by omega)]
 
-/-- Induction is left adjoint to pull: a morphism `h : ind D' ⟶ D` corresponds to its restriction
-to the copy of index `0`, and a morphism `g : D' ⟶ pull D` to the morphism `ind D' ⟶ D` sending
-the copy of index `i` to `Φ ^ i ∘ g`. -/
+/-- Induction is left adjoint to pull: a morphism $`h : \operatorname{ind}(D') \longrightarrow D`
+corresponds to its restriction to the copy of index $`0`, and a morphism
+$`g : D' \longrightarrow \operatorname{pull}(D)` to the morphism
+$`\operatorname{ind}(D') \longrightarrow D` sending the copy of index $`i` to $`\Phi^i \circ g`. -/
 def indPullAdjunction : ind hσ ⊣ pull hσ :=
   Adjunction.mkOfHomEquiv
     { homEquiv D' D :=

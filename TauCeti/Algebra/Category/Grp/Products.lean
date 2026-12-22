@@ -14,20 +14,24 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 import Mathlib.Algebra.FiveLemma
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 import TauCeti.Algebra.DirectSum.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coproducts of abelian groups
 
-`AddCommGrpCat.directSumCofanIsColimit` exhibits the direct sum with the inclusions
-`DirectSum.of` as a coproduct. It transports Mathlib's `ModuleCat.coproductCoconeIsColimit`
-along the equivalence from integer modules to abelian groups. Maps out of the coproduct
-are given by `DirectSum.toAddMonoid`, and componentwise maps by `DirectSum.map`.
+{forward}`AddCommGrpCat.directSumCofanIsColimit` exhibits the direct sum with the inclusions
+{name}`DirectSum.of` as a coproduct. It transports Mathlib's
+{name}`ModuleCat.coproductCoconeIsColimit` along the equivalence from integer modules to abelian
+groups. Maps out of the coproduct are given by {name}`DirectSum.toAddMonoid`, and componentwise maps
+by {name}`DirectSum.map`.
 
-A functor `F` to abelian groups therefore preserves the coproduct of a family `X` exactly when
-the additive map from the direct sum of the `F (X j)` to `F (∐ X)` is bijective
-(`AddCommGrpCat.preservesColimit_discreteFunctor_iff_bijective`). Through the five lemma,
+A functor $`F` to abelian groups therefore preserves the coproduct of a family $`X` exactly when
+the additive map from the direct sum of the $`F(X(j))` to $`F(\coprod X)` is bijective
+({forward}`AddCommGrpCat.preservesColimit_discreteFunctor_iff_bijective`). Through the five lemma,
 preservation of a coproduct passes to the middle term of an exact sequence of five such functors
-(`AddCommGrpCat.preservesColimit_discreteFunctor_of_exact`); this is how compactness is
+({forward}`AddCommGrpCat.preservesColimit_discreteFunctor_of_exact`); this is how compactness is
 propagated along the long exact Hom sequences of distinguished triangles.
 -/
 
@@ -77,9 +81,9 @@ section Preserves
 
 variable {S : Type*} [Category* S] {J : Type v} (X : J → S) [HasCoproduct X]
 
-/-- A functor to abelian groups preserves the coproduct of `X` exactly when the additive map from
-the direct sum of the groups `F (X j)` to `F (∐ X)`, given on each summand by `F` of the
-coproduct inclusion, is bijective. -/
+/-- A functor to abelian groups preserves the coproduct of {lean}`X` exactly when the additive map
+from the direct sum of the groups $`F(X(j))` to $`F(\coprod X)`, given on each summand by {lean}`F`
+of the coproduct inclusion, is bijective. -/
 theorem preservesColimit_discreteFunctor_iff_bijective [DecidableEq J]
     (F : S ⥤ AddCommGrpCat.{max v w}) :
     PreservesColimit (Discrete.functor X) F ↔
@@ -108,9 +112,9 @@ private lemma comp_toAddMonoid_map_sigmaι [DecidableEq J] {F G : S ⥤ AddCommG
   simp only [AddMonoidHom.comp_apply, DirectSum.map_of, DirectSum.toAddMonoid_of]
   rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, f.naturality]
 
-/-- **Coproduct preservation and the five lemma.** For an exact sequence of five functors to
-abelian groups, exact at every object, if the outer four functors preserve the coproduct of `X`,
-then so does the middle one. -/
+/-- *Coproduct preservation and the five lemma.* For an exact sequence of five functors to abelian
+groups, exact at every object, if the outer four functors preserve the coproduct of {lean}`X`, then
+so does the middle one. -/
 theorem preservesColimit_discreteFunctor_of_exact
     {F₁ F₂ F₃ F₄ F₅ : S ⥤ AddCommGrpCat.{max v w}}
     (f₁ : F₁ ⟶ F₂) (f₂ : F₂ ⟶ F₃) (f₃ : F₃ ⟶ F₄) (f₄ : F₄ ⟶ F₅)

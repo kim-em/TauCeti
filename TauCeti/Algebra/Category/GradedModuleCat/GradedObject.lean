@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Monoidal
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.GradedObject
 public import TauCeti.RingTheory.GradedAlgebra.Trivial
 
+set_option doc.verso true
+
 /-!
 # Internally graded modules and graded objects
 
@@ -302,8 +304,8 @@ section Shift
 
 variable {A : Type*} [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule R A}
 
-/-- Taking homogeneous pieces intertwines the grading shift `M{n}` with Mathlib's shift
-by `n` with step `-1`. Both send degree `p` to the original degree `p - n`. -/
+/-- Taking homogeneous pieces intertwines the grading shift $`M\{n\}` with Mathlib's shift
+by {lean}`n` with step $`-1`. Both send degree $`p` to the original degree $`p - n`. -/
 def toGradedObjectFunctorShiftIso (n : ℤ) :
     shiftFunctor (𝒜 := 𝒜) n ⋙ toGradedObjectFunctor ≅
       toGradedObjectFunctor ⋙ CategoryTheory.shiftFunctor

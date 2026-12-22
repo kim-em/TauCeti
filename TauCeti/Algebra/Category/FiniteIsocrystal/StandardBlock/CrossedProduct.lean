@@ -8,22 +8,24 @@ module
 public import TauCeti.Algebra.Category.FiniteIsocrystal.StandardBlock
 public import TauCeti.Algebra.CrossedProduct.Cyclic
 
+set_option doc.verso true
+
 /-!
 # Standard-block endomorphisms as a crossed product
 
-The cyclic presentation of the endomorphisms of `D(s,r)` identifies them with a crossed
-product, once the restriction of coefficient Frobenius to its `r`-th fixed field generates
-the automorphism group with order `r`. The comparison sends the coefficient field to the
+The cyclic presentation of the endomorphisms of $`D(s,r)` identifies them with a crossed
+product, once the restriction of coefficient Frobenius to its $`r`-th fixed field generates
+the automorphism group with order $`r`. The comparison sends the coefficient field to the
 diagonal endomorphisms and the cyclic basis to powers of the inverse shift. Its parameter
-is `π^(-s)`: in particular the block `D(-d,h)` has cyclic parameter `π^d`.
+is $`\pi^{-s}`: in particular the block $`D(-d,h)` has cyclic parameter $`\pi^d`.
 
-The comparison uses `TauCeti.TwoCocycle.cyclic` and the unique shift-power coordinates
-`TauCeti.FiniteIsocrystal.standardBlockShiftPowEquiv` of standard-block endomorphisms.
+The comparison uses {name}`TauCeti.TwoCocycle.cyclic` and the unique shift-power coordinates
+{name}`TauCeti.FiniteIsocrystal.standardBlockShiftPowEquiv` of standard-block endomorphisms.
 No classification or simplicity hypothesis is needed.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), Definition 8.2.7 and Proposition 8.2.8.
 -/
 
@@ -155,9 +157,9 @@ private theorem comparisonAlgHom_apply (b : Eˣ)
     simp only [Equiv.symm_apply_apply]
 
 include ho hτ in
-/-- The cyclic crossed product with parameter `π^(-s)` is the endomorphism algebra of
-`D(s,r)`. The generator `τ` is the restriction of coefficient Frobenius to the field fixed
-by `σ^r`, and has order `r`. -/
+/-- The cyclic crossed product with parameter $`\pi^{-s}` is the endomorphism algebra of
+$`D(s,r)`. The generator {lean}`τ` is the restriction of coefficient Frobenius to the field fixed
+by $`\sigma^r`, and has order {lean}`r`. -/
 def standardBlockCrossedProductEquiv
     (b : Eˣ) (hb : algebraMap E L (b : E) = π ^ (-s)) (hσπ : σ π = π) :
     CrossedProduct (TwoCocycle.cyclic hg b) ≃ₐ[E] End (standardBlock σ hπ s r) :=
@@ -168,8 +170,8 @@ def standardBlockCrossedProductEquiv
     rw [he]
     exact (comparisonLinearEquiv τ hg ho b hσπ).bijective)
 
-/-- The comparison takes `x u_(τ^i)` to the product of the diagonal endomorphism of `x`
-and the `i`-th power of the inverse shift, for `0 ≤ i < r`. -/
+/-- The comparison takes $`x u_{\tau^i}` to the product of the diagonal endomorphism of {lean}`x`
+and the {lean}`i`-th power of the inverse shift, for $`0 \le i < r`. -/
 @[simp]
 theorem standardBlockCrossedProductEquiv_smul_basis_pow
     (b : Eˣ) (hb : algebraMap E L (b : E) = π ^ (-s)) (hσπ : σ π = π)
@@ -180,8 +182,8 @@ theorem standardBlockCrossedProductEquiv_smul_basis_pow
   rw [standardBlockCrossedProductEquiv, AlgEquiv.ofBijective_apply,
     comparisonAlgHom_apply, comparisonLinearEquiv_smul_basis τ hg ho b hσπ ⟨i, hi⟩]
 
-/-- The comparison sends the cyclic basis element indexed by `τ^i` to the `i`-th
-power of the inverse shift, for `0 ≤ i < r`. -/
+/-- The comparison sends the cyclic basis element indexed by $`\tau^i` to the {lean}`i`-th
+power of the inverse shift, for $`0 \le i < r`. -/
 @[simp]
 theorem standardBlockCrossedProductEquiv_basis_pow
     (b : Eˣ) (hb : algebraMap E L (b : E) = π ^ (-s)) (hσπ : σ π = π)
@@ -203,7 +205,7 @@ theorem standardBlockCrossedProductEquiv_inc
     CrossedProduct.lift_inc]
 
 /-- The comparison sends a coefficient multiple of the cyclic generator to the
-corresponding diagonal endomorphism times the inverse shift, when `1 < r`. -/
+corresponding diagonal endomorphism times the inverse shift, when $`1 < r`. -/
 @[simp]
 theorem standardBlockCrossedProductEquiv_smul_basis_generator
     (b : Eˣ) (hb : algebraMap E L (b : E) = π ^ (-s)) (hσπ : σ π = π)
@@ -214,7 +216,7 @@ theorem standardBlockCrossedProductEquiv_smul_basis_generator
   simpa only [pow_one] using
     standardBlockCrossedProductEquiv_smul_basis_pow τ hg ho hτ b hb hσπ 1 h1 x
 
-/-- The comparison sends the cyclic generator to the inverse shift when `1 < r`. -/
+/-- The comparison sends the cyclic generator to the inverse shift when $`1 < r`. -/
 @[simp]
 theorem standardBlockCrossedProductEquiv_basis_generator
     (b : Eˣ) (hb : algebraMap E L (b : E) = π ^ (-s)) (hσπ : σ π = π) (h1 : 1 < r) :

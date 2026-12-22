@@ -10,45 +10,50 @@ public import TauCeti.Algebra.Category.GradedModuleCat.RestrictScalars
 public import TauCeti.Algebra.Module.GradedModule.Quotient
 public import TauCeti.RingTheory.Idempotents.Corner.Grading
 public import TauCeti.RingTheory.Morita.Corner.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded corner functor
 
-Let `A` be a `k`-algebra with homogeneous pieces `𝒜 : ℤ → Submodule k A`, and let `e` be an
-idempotent of degree zero. The corner `eAe` is graded by the ambient pieces
-(`IsIdempotentElem.grading`). For a graded `𝒜`-module `M`, the piece `eM` is a homogeneous
-submodule: multiplication by `e` has degree zero, so it commutes with the homogeneous
-projections. With the grading of `M`, the piece `eM` is therefore a graded module over the
-graded corner, and `M ↦ eM` is a functor
+Let $`A` be a $`k`-algebra with homogeneous pieces
+$`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)`, and let $`e` be an idempotent of
+degree zero. The corner $`eAe` is graded by the ambient pieces ({name}`IsIdempotentElem.grading`).
+For a graded $`\mathcal{A}`-module $`M`, the piece $`eM` is a homogeneous submodule: multiplication
+by $`e` has degree zero, so it commutes with the homogeneous projections. With the grading of $`M`,
+the piece $`eM` is therefore a graded module over the graded corner, and $`M \mapsto eM` is a
+functor
 
-`IsIdempotentElem.gradedCornerFunctor : GradedModuleCat 𝒜 ⥤ GradedModuleCat (he.grading 𝒜)`.
+{forward}`IsIdempotentElem.gradedCornerFunctor`, a functor from {name}`TauCeti.GradedModuleCat` 𝒜 to
+{name}`TauCeti.GradedModuleCat` ({name}`IsIdempotentElem.grading` of he, applied to 𝒜).
 
-Its degree-`p` piece is `e • Mₚ`. Forgetting the gradings gives the ungraded corner functor
-`IsIdempotentElem.cornerFunctor`, and, like that functor, it is exact. Block idempotents of
+Its degree-$`p` piece is $`e \cdot M_p`. Forgetting the gradings gives the ungraded corner functor
+{name}`IsIdempotentElem.cornerFunctor`, and, like that functor, it is exact. Block idempotents of
 graded algebras give graded restriction functors in this way, for instance the restriction
 functors of graded cyclotomic quiver Hecke algebras.
 
 ## Main definitions
 
-* `IsIdempotentElem.gradedCornerObj`: the graded corner module `eM`.
-* `IsIdempotentElem.gradedCornerFunctor`: the functor `M ↦ eM` on graded modules.
-* `IsIdempotentElem.gradedCornerFunctorCompToModuleCatIso`: forgetting the grading of `eM` gives
-  the ungraded corner of the underlying module.
-* `IsIdempotentElem.gradedCornerShiftIso`: the graded corner functor commutes with the grading
-  shifts.
+* {forward}`IsIdempotentElem.gradedCornerObj`: the graded corner module $`eM`.
+* {forward}`IsIdempotentElem.gradedCornerFunctor`: the functor $`M \mapsto eM` on graded modules.
+* {forward}`IsIdempotentElem.gradedCornerFunctorCompToModuleCatIso`: forgetting the grading of $`eM`
+  gives the ungraded corner of the underlying module.
+* {forward}`IsIdempotentElem.gradedCornerShiftIso`: the graded corner functor commutes with the
+  grading shifts.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.isHomogeneous_smul_top`: for `e` of degree zero, `eM` is a homogeneous
-  submodule.
-* `IsIdempotentElem.mem_gradedCornerObj_piece_iff`: the degree-`p` elements of `eM` are those of
-  degree `p` in `M`.
-* `IsIdempotentElem.gradedCornerFunctor_map_exact`: the graded corner functor preserves exact
-  sequences, hence finite limits and finite colimits.
+* {forward}`TauCeti.GradedModuleCat.isHomogeneous_smul_top`: for $`e` of degree zero, $`eM` is a
+  homogeneous submodule.
+* {forward}`IsIdempotentElem.mem_gradedCornerObj_piece_iff`: the degree-$`p` elements of $`eM` are
+  those of degree $`p` in $`M`.
+* {forward}`IsIdempotentElem.gradedCornerFunctor_map_exact`: the graded corner functor preserves
+  exact sequences, hence finite limits and finite colimits.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Lecture Notes in Mathematics
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Lecture Notes in Mathematics
   1836, Springer (2004), Section 2.2, for change of rings between categories of graded modules.
 -/
 
@@ -66,8 +71,8 @@ variable {k : Type uk} {A : Type uA} [CommRing k] [Ring A] [Algebra k A]
 
 namespace TauCeti.GradedModuleCat
 
-/-- For `e` of degree zero, the piece `eM` of a graded module is a homogeneous submodule: the
-homogeneous components of `e • y` are the products of `e` with those of `y`. -/
+/-- For {lean}`e` of degree zero, the piece $`eM` of a graded module is a homogeneous submodule: the
+homogeneous components of $`e \cdot y` are the products of {lean}`e` with those of $`y`. -/
 theorem isHomogeneous_smul_top (he₀ : e ∈ 𝒜 0) (M : GradedModuleCat.{v} 𝒜) :
     DirectSum.SetLike.IsHomogeneous M.grading.piece (e • (⊤ : Submodule k M)) := by
   intro p x hx
@@ -90,8 +95,8 @@ variable (he : IsIdempotentElem e) (he₀ : e ∈ 𝒜 0)
 
 include he₀
 
-/-- **The graded corner module** `eM` of a graded module `M`, for an idempotent `e` of degree
-zero: a graded module over the corner `eAe`, with the grading of `M`. -/
+/-- *The graded corner module* $`eM` of a graded module {lean}`M`, for an idempotent {lean}`e` of
+degree zero: a graded module over the corner $`eAe`, with the grading of {lean}`M`. -/
 abbrev gradedCornerObj (M : GradedModuleCat.{v} 𝒜) : GradedModuleCat.{v} (he.grading 𝒜) where
   carrier := ↥(e • (⊤ : Submodule k M))
   grading := M.grading.submodule _ (isHomogeneous_smul_top he₀ M)
@@ -99,14 +104,16 @@ abbrev gradedCornerObj (M : GradedModuleCat.{v} 𝒜) : GradedModuleCat.{v} (he.
     SetLike.GradedSMul.smul_mem (B := M.grading.piece) ((he.mem_grading_iff 𝒜 _ _).1 hb)
       ((M.grading.mem_submodule_piece _ _).1 hx)⟩
 
-/-- The degree-`p` elements of the graded corner module are those of degree `p` in `M`. -/
+/-- The degree-{lean}`p` elements of the graded corner module are those of degree {lean}`p` in
+{lean}`M`. -/
 theorem mem_gradedCornerObj_piece_iff (M : GradedModuleCat.{v} 𝒜) {p : ℤ}
     {x : he.gradedCornerObj he₀ M} :
     x ∈ (he.gradedCornerObj he₀ M).grading.piece p ↔ (x : M) ∈ M.grading.piece p :=
   M.grading.mem_submodule_piece _ _
 
-/-- **The graded corner functor** `M ↦ eM`, from graded `𝒜`-modules to graded modules over the
-corner `eAe` of an idempotent `e` of degree zero. A morphism is restricted to the pieces. -/
+/-- *The graded corner functor* $`M \mapsto eM`, from graded {lean}`𝒜`-modules to graded modules
+over the corner $`eAe` of an idempotent {lean}`e` of degree zero. A morphism is restricted to the
+pieces. -/
 @[expose]
 def gradedCornerFunctor : GradedModuleCat.{v} 𝒜 ⥤ GradedModuleCat.{v} (he.grading 𝒜) where
   obj := he.gradedCornerObj he₀
@@ -119,7 +126,7 @@ def gradedCornerFunctor : GradedModuleCat.{v} 𝒜 ⥤ GradedModuleCat.{v} (he.g
       rw [add_zero, mem_gradedCornerObj_piece_iff]
       exact map_mem f ((he.mem_gradedCornerObj_piece_iff he₀ M).1 hx))
 
-/-- The graded corner functor sends `M` to the graded corner module `eM`. -/
+/-- The graded corner functor sends {lean}`M` to the graded corner module $`eM`. -/
 @[simp]
 theorem gradedCornerFunctor_obj (M : GradedModuleCat.{v} 𝒜) :
     (he.gradedCornerFunctor he₀).obj M = he.gradedCornerObj he₀ M :=
@@ -142,8 +149,8 @@ instance : (he.gradedCornerFunctor.{v} he₀).Linear k where
     ext x
     rfl
 
-/-- The graded corner functor commutes with the grading shift `M ↦ M{n}`: both composites send
-`M` to `eM` with its grading shifted by `n`, so the components are identities. -/
+/-- The graded corner functor commutes with the grading shift $`M \mapsto M\{n\}`: both composites
+send $`M` to $`eM` with its grading shifted by {lean}`n`, so the components are identities. -/
 def gradedCornerShiftIso (n : ℤ) :
     shiftFunctor n ⋙ he.gradedCornerFunctor.{v} he₀ ≅
       he.gradedCornerFunctor.{v} he₀ ⋙ shiftFunctor n :=
@@ -154,26 +161,26 @@ def gradedCornerShiftIso (n : ℤ) :
           (mem_shiftObj_piece_iff _ n p _).symm))
     fun _ ↦ rfl
 
-/-- The components of `IsIdempotentElem.gradedCornerShiftIso` are identities. -/
+/-- The components of {name}`IsIdempotentElem.gradedCornerShiftIso` are identities. -/
 @[simp]
 theorem gradedCornerShiftIso_hom_app_hom (n : ℤ) (M : GradedModuleCat.{v} 𝒜) :
     ((he.gradedCornerShiftIso he₀ n).hom.app M).hom = LinearMap.id :=
   (rfl)
 
-/-- The inverse components of `IsIdempotentElem.gradedCornerShiftIso` are identities. -/
+/-- The inverse components of {name}`IsIdempotentElem.gradedCornerShiftIso` are identities. -/
 @[simp]
 theorem gradedCornerShiftIso_inv_app_hom (n : ℤ) (M : GradedModuleCat.{v} 𝒜) :
     ((he.gradedCornerShiftIso he₀ n).inv.app M).hom = LinearMap.id :=
   (rfl)
 
-/-- The graded corner module `eM` of a module `M` finite over `k` is finite over `k`, being the
-image of `M` under multiplication by `e`. -/
+/-- The graded corner module $`eM` of a module {lean}`M` finite over {lean}`k` is finite over
+{lean}`k`, being the image of {lean}`M` under multiplication by {lean}`e`. -/
 instance (M : GradedModuleCat.{v} 𝒜) [Module.Finite k M] :
     Module.Finite k ((he.gradedCornerFunctor he₀).obj M) :=
   inferInstanceAs (Module.Finite k ↥(e • (⊤ : Submodule k M)))
 
-/-- The graded corner module and the ungraded corner of `M` have the same elements: `eM` as a
-`k`-submodule and as an additive subgroup. -/
+/-- The graded corner module and the ungraded corner of {lean}`M` have the same elements: $`eM` as a
+{lean}`k`-submodule and as an additive subgroup. -/
 def gradedCornerObjLinearEquiv (M : GradedModuleCat.{v} 𝒜) :
     he.gradedCornerObj he₀ M ≃ₗ[he.Corner] ↥(e • (⊤ : Submodule ℤ M)) where
   toFun x := ⟨x.val, he.mem_smul_top_iff_smul_eq_self.2
@@ -210,7 +217,8 @@ def gradedCornerFunctorCompToModuleCatIso :
     ext x
     exact Subtype.ext (he.coe_cornerFunctor_map_hom_apply (toModuleCat.map f) _).symm
 
-/-- The components of the comparison are the linear equivalences `gradedCornerObjLinearEquiv`. -/
+/-- The components of the comparison are the linear equivalences {name}`gradedCornerObjLinearEquiv`.
+-/
 @[simp]
 theorem gradedCornerFunctorCompToModuleCatIso_hom_app (M : GradedModuleCat.{v} 𝒜) :
     (he.gradedCornerFunctorCompToModuleCatIso he₀).hom.app M =
@@ -224,7 +232,7 @@ theorem gradedCornerFunctorCompToModuleCatIso_inv_app (M : GradedModuleCat.{v} �
       (he.gradedCornerObjLinearEquiv he₀ M).toModuleIso.inv :=
   NatIso.ofComponents_inv_app _ _ M
 
-/-- **The graded corner functor preserves exact sequences**, since forgetting the gradings gives
+/-- *The graded corner functor preserves exact sequences*, since forgetting the gradings gives
 the exact ungraded corner functor. -/
 theorem gradedCornerFunctor_map_exact (S : ShortComplex (GradedModuleCat.{v} 𝒜)) (hS : S.Exact) :
     (S.map (he.gradedCornerFunctor he₀)).Exact :=
@@ -301,7 +309,7 @@ def gradedCornerRestrictScalarsIso :
         rfl
 
 /-- The components of the corner change-of-scalars comparison are the linear equivalences
-`gradedCornerRestrictScalarsLinearEquiv`. -/
+{name}`gradedCornerRestrictScalarsLinearEquiv`. -/
 @[simp]
 theorem gradedCornerRestrictScalarsIso_hom_app_hom (M : GradedModuleCat.{v} ℬ) :
     ((he.gradedCornerRestrictScalarsIso he₀ he' f hf heq).hom.app M).hom =

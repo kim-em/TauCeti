@@ -14,50 +14,62 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.SkewLaurent
 public import TauCeti.Algebra.Homology.Ext.Equivalence
 public import TauCeti.Algebra.Ring.EqLocus
 public import TauCeti.Algebra.SkewMonoidAlgebra.Laurent.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension groups and difference cohomology for invertible difference modules
 
-Let `R` be a commutative ring equipped with a `Multiplicative ℤ`-action, and let
-`σ : R →+* R` be the action of the positive generator `ofAdd 1`. Under the equivalence
-`TauCeti.FrobeniusModuleCat.skewLaurentEquivalence` with left modules over the skew Laurent
-polynomial ring `R[Φ, Φ⁻¹; σ]`, we transport the skew Laurent `Ext` computation to
-`TauCeti.FrobeniusModuleCat σ`.
+Let $`R` be a commutative ring equipped with a {lean}`Multiplicative ℤ`-action, and let $`\sigma`, a
+ring homomorphism from $`R` to itself, be the action of the positive generator
+$`\operatorname{ofAdd}(1)`. Under the equivalence
+{name}`TauCeti.FrobeniusModuleCat.skewLaurentEquivalence` with left modules over the skew Laurent
+polynomial ring $`R[\Phi, \Phi^{-1}; \sigma]`, we transport the skew Laurent $`\operatorname{Ext}`
+computation to $`\operatorname{FrobeniusModuleCat}(\sigma)`.
 
-For difference modules `N` and `M`:
+For difference modules $`N` and $`M`:
 
-* `Ext⁰(N, M)` is the kernel of the difference operator `homFrobeniusSubOne N M : f ↦ Φ_M ∘ f ∘
-  Φ_N⁻¹ - f` on `R`-linear maps `N →ₗ[R] M`.
-* When `N` is projective over `R`, `Ext¹(N, M)` is the cokernel of `homFrobeniusSubOne N M`, and
-  `Extⁿ⁺²(N, M)` vanishes.
-* When `N` is finite projective over `R`, `N.dual ⊗ M` represents `Hom_R(N, M)` with Frobenius
-  `F^∨ ⊗ F`, identifying `Ext⁰(N, M)` and `Ext¹(N, M)` with the cohomology groups
-  `(N.dual ⊗ M).cochainComplex.homology 0` and `(N.dual ⊗ M).cochainComplex.homology 1`.
-* When `R` is an algebra over a field `k` commuting with the `Multiplicative ℤ`-action, the
-  identifications of `Ext⁰` and `Ext¹` are `k`-linear for the `k`-module structure of `Ext` over
-  `R[Φ, Φ⁻¹; σ]`.
+* $`\operatorname{Ext}^0(N, M)` is the kernel of the difference operator
+  $`\operatorname{homFrobeniusSubOne}(N, M) : f \mapsto \Phi_M \circ f \circ \Phi_N^{-1} - f` on
+  $`R`-linear maps $`N \to M`.
+* When $`N` is projective over $`R`, $`\operatorname{Ext}^1(N, M)` is the cokernel of
+  $`\operatorname{homFrobeniusSubOne}(N, M)`, and $`\operatorname{Ext}^{n+2}(N, M)` vanishes.
+* When $`N` is finite projective over $`R`, the tensor product of the
+  {name}`TauCeti.FrobeniusModuleCat.dual` of $`N` with $`M` represents $`\operatorname{Hom}_R(N, M)`
+  with Frobenius $`F^{\vee} \otimes F`, identifying $`\operatorname{Ext}^0(N, M)` and
+  $`\operatorname{Ext}^1(N, M)` with the cohomology groups the degree-$`0`
+  {name}`HomologicalComplex.homology` of the {name}`TauCeti.FrobeniusModuleCat.cochainComplex` of
+  $`\operatorname{dual}(N) \otimes M` and the degree-$`1` {name}`HomologicalComplex.homology` of the
+  {name}`TauCeti.FrobeniusModuleCat.cochainComplex` of $`\operatorname{dual}(N) \otimes M`.
+* When $`R` is an algebra over a field $`k` commuting with the {lean}`Multiplicative ℤ`-action, the
+  identifications of $`\operatorname{Ext}^0` and $`\operatorname{Ext}^1` are $`k`-linear for the
+  $`k`-module structure of $`\operatorname{Ext}` over $`R[\Phi, \Phi^{-1}; \sigma]`.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusModuleCat.homAddEquivRestrictScalarsHom`: `R`-linear maps `N → M` as
-  morphisms between the `R`-modules underlying the skew Laurent modules of `N` and `M`.
-* `TauCeti.FrobeniusModuleCat.extZeroAddEquivKerHom` and
-  `TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom`: `Ext⁰` and `Ext¹` as kernel and cokernel
-  of `homFrobeniusSubOne`.
-* `TauCeti.FrobeniusModuleCat.extZeroAddEquivHomologyDualTensor` and
-  `TauCeti.FrobeniusModuleCat.extOneAddEquivHomologyDualTensor`: comparison with the Frobenius
-  cohomology of `N.dual ⊗ M`.
+* {forward}`TauCeti.FrobeniusModuleCat.homAddEquivRestrictScalarsHom`: $`R`-linear maps $`N \to M`
+  as morphisms between the $`R`-modules underlying the skew Laurent modules of $`N` and $`M`.
+* {forward}`TauCeti.FrobeniusModuleCat.extZeroAddEquivKerHom` and
+  {forward}`TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom`: $`\operatorname{Ext}^0` and
+  $`\operatorname{Ext}^1` as kernel and cokernel of
+  {name (full := TauCeti.FrobeniusModuleCat.homFrobeniusSubOne)}`homFrobeniusSubOne`.
+* {forward}`TauCeti.FrobeniusModuleCat.extZeroAddEquivHomologyDualTensor` and
+  {forward}`TauCeti.FrobeniusModuleCat.extOneAddEquivHomologyDualTensor`: comparison with the
+  Frobenius cohomology of $`\operatorname{dual}(N) \otimes M`.
 
 ## Main results
 
-* `TauCeti.FrobeniusModuleCat.subsingleton_ext_of_projective`: `Extⁿ⁺²(N, M)` vanishes when `N` is
-  projective over `R`.
-* `TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom_symm_mk_comp_mk₀` and
-  `TauCeti.FrobeniusModuleCat.mk₀_comp_extOneAddEquivCokerHom_symm_mk`: covariant and
-  contravariant naturality of `extOneAddEquivCokerHom`.
-* `TauCeti.FrobeniusModuleCat.extZeroAddEquivKerHom_extAddEquiv_symm_smul` and
-  `TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom_extAddEquiv_symm_smul`: `k`-linearity of
-  `extZeroAddEquivKerHom` and `extOneAddEquivCokerHom`.
+* {forward}`TauCeti.FrobeniusModuleCat.subsingleton_ext_of_projective`:
+  $`\operatorname{Ext}^{n+2}(N, M)` vanishes when $`N` is projective over $`R`.
+* {forward}`TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom_symm_mk_comp_mk₀` and
+  {forward}`TauCeti.FrobeniusModuleCat.mk₀_comp_extOneAddEquivCokerHom_symm_mk`: covariant and
+  contravariant naturality of
+  {forward (full := TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom)}`extOneAddEquivCokerHom`.
+* {forward}`TauCeti.FrobeniusModuleCat.extZeroAddEquivKerHom_extAddEquiv_symm_smul` and
+  {forward}`TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom_extAddEquiv_symm_smul`: $`k`-linearity
+  of {forward (full := TauCeti.FrobeniusModuleCat.extZeroAddEquivKerHom)}`extZeroAddEquivKerHom` and
+  {forward (full := TauCeti.FrobeniusModuleCat.extOneAddEquivCokerHom)}`extOneAddEquivCokerHom`.
 
 ## References
 
@@ -86,11 +98,12 @@ local notation "σ" => MulSemiringAction.toRingEquiv (Multiplicative ℤ) R (ofA
 
 section EnoughProjectives
 
-/-- The category of invertible difference modules over `(R, σ)` has enough projectives. -/
+/-- The category of invertible difference modules over $`(R, \sigma)` has enough projectives. -/
 instance enoughProjectives_skewLaurent : EnoughProjectives (FrobeniusModuleCat (σ : R →+* R)) :=
   (Equivalence.enoughProjectives_iff (skewLaurentEquivalence R)).mpr inferInstance
 
-/-- The category of invertible difference modules over `(R, σ)` satisfies `HasExt.{u}`. -/
+/-- The category of invertible difference modules over $`(R, \sigma)` satisfies {lean}`HasExt.{u}`.
+-/
 theorem hasExt_skewLaurent : HasExt.{u} (FrobeniusModuleCat (σ : R →+* R)) :=
   hasExt_of_enoughProjectives _
 
@@ -98,9 +111,10 @@ end EnoughProjectives
 
 section HomDiff
 
-/-- Additive equivalence between `N.carrier →ₗ[R] M.carrier` and `R`-linear maps between the
-`R`-modules underlying `(skewLaurentEquivalence R).functor.obj N` and `.obj M`, given by
-conjugation with `skewLaurentRestrictScalarsIso`. -/
+/-- Additive equivalence between {lean}`N.carrier →ₗ[R] M.carrier` and {lean}`R`-linear maps between
+the {lean}`R`-modules underlying {lean}`(skewLaurentEquivalence R).functor.obj N` and
+{lean}`(skewLaurentEquivalence R).functor.obj M`, given by conjugation with
+{name}`skewLaurentRestrictScalarsIso`. -/
 def homAddEquivRestrictScalarsHom (N M : FrobeniusModuleCat (σ : R →+* R)) :
     (N.carrier →ₗ[R] M.carrier) ≃+
       ((ModuleCat.restrictScalars
@@ -141,8 +155,8 @@ theorem homAddEquivRestrictScalarsHom_symm_apply {N M : FrobeniusModuleCat (σ :
   change (skewLaurentRestrictScalarsIso M).inv (g ((skewLaurentRestrictScalarsIso N).hom n)) = _
   rw [skewLaurentRestrictScalarsIso_hom_apply, skewLaurentRestrictScalarsIso_inv_apply]
 
-/-- `homAddEquivRestrictScalarsHom` intertwines `homFrobeniusSubOne` with
-`skewLaurentHomDiff`. -/
+/-- {name}`homAddEquivRestrictScalarsHom` intertwines {name}`homFrobeniusSubOne` with
+{name (full := ModuleCat.skewLaurentHomDiff)}`skewLaurentHomDiff`. -/
 theorem homAddEquivRestrictScalarsHom_homFrobeniusSubOne
     (N M : FrobeniusModuleCat (σ : R →+* R)) (f : N.carrier →ₗ[R] M.carrier) :
     homAddEquivRestrictScalarsHom N M (homFrobeniusSubOne N M f) =
@@ -167,7 +181,7 @@ theorem homAddEquivRestrictScalarsHom_homFrobeniusSubOne
   rw [M.skewLaurentObjAddEquiv_symm_shiftUnit_smul, AddEquiv.symm_apply_apply,
     N.skewLaurentObjAddEquiv_symm_shiftUnit_inv_smul, AddEquiv.symm_apply_apply]
 
-/-- `homAddEquivRestrictScalarsHom` sends the identity linear map to the identity morphism. -/
+/-- {name}`homAddEquivRestrictScalarsHom` sends the identity linear map to the identity morphism. -/
 @[simp]
 theorem homAddEquivRestrictScalarsHom_id (N : FrobeniusModuleCat (σ : R →+* R)) :
     homAddEquivRestrictScalarsHom N N LinearMap.id = 𝟙 _ := by
@@ -175,8 +189,8 @@ theorem homAddEquivRestrictScalarsHom_id (N : FrobeniusModuleCat (σ : R →+* R
   rw [homAddEquivRestrictScalarsHom_apply, LinearMap.id_apply, ModuleCat.id_apply]
   exact N.skewLaurentObjAddEquiv.apply_symm_apply x
 
-/-- `homAddEquivRestrictScalarsHom` is natural in the target: postcomposing with the image of a
-morphism `g : M ⟶ M'` composes the `R`-linear map with `g`. -/
+/-- {name}`homAddEquivRestrictScalarsHom` is natural in the target: postcomposing with the image of
+a morphism $`g : M \longrightarrow M'` composes the {lean}`R`-linear map with {lean}`g`. -/
 theorem homAddEquivRestrictScalarsHom_comp_map {N M M' : FrobeniusModuleCat (σ : R →+* R)}
     (f : N.carrier →ₗ[R] M.carrier) (g : M ⟶ M') :
     homAddEquivRestrictScalarsHom N M f ≫
@@ -191,8 +205,8 @@ theorem homAddEquivRestrictScalarsHom_comp_map {N M M' : FrobeniusModuleCat (σ 
   change ((skewLaurentEquivalence R).functor.map g) (M.skewLaurentObjAddEquiv _) = _
   rw [M.skewLaurentObjAddEquiv_map g _, LinearMap.comp_apply]
 
-/-- `homAddEquivRestrictScalarsHom` is natural in the source: precomposing with the image of a
-morphism `h : N' ⟶ N` precomposes the `R`-linear map with `h`. -/
+/-- {name}`homAddEquivRestrictScalarsHom` is natural in the source: precomposing with the image of a
+morphism $`h : N' \longrightarrow N` precomposes the {lean}`R`-linear map with {lean}`h`. -/
 theorem map_comp_homAddEquivRestrictScalarsHom {N' N M : FrobeniusModuleCat (σ : R →+* R)}
     (h : N' ⟶ N) (f : N.carrier →ₗ[R] M.carrier) :
     (ModuleCat.restrictScalars
@@ -231,8 +245,8 @@ private def kerHomAddEquivKerSkewLaurent (N M : FrobeniusModuleCat (σ : R →+*
   right_inv f := Subtype.ext ((homAddEquivRestrictScalarsHom N M).symm_apply_apply f.val)
   map_add' g₁ g₂ := Subtype.ext (map_add _ g₁.val g₂.val)
 
-/-- Additive equivalence between the cokernels of `skewLaurentHomDiff` and
-`homFrobeniusSubOne`. -/
+/-- Additive equivalence between the cokernels of
+{name (full := ModuleCat.skewLaurentHomDiff)}`skewLaurentHomDiff` and {name}`homFrobeniusSubOne`. -/
 def cokerSkewLaurentAddEquivCokerHom (N M : FrobeniusModuleCat (σ : R →+* R)) :
     (((ModuleCat.restrictScalars
           (singleOneRingHom : R →+* SkewMonoidAlgebra R (Multiplicative ℤ))).obj
@@ -278,7 +292,8 @@ theorem cokerSkewLaurentAddEquivCokerHom_mk (N M : FrobeniusModuleCat (σ : R �
 variable [HasExt.{w} (FrobeniusModuleCat
   ((MulSemiringAction.toRingEquiv (Multiplicative ℤ) R (ofAdd (1 : ℤ)) : R →+* R)))]
 
-/-- `Ext⁰(N, M)` for difference modules is `ker (homFrobeniusSubOne N M)`. -/
+/-- $`\operatorname{Ext}^0(N, M)` for difference modules is
+$`\ker(\operatorname{homFrobeniusSubOne}(N, M))`. -/
 def extZeroAddEquivKerHom (N M : FrobeniusModuleCat (σ : R →+* R)) :
     Ext.{w} N M 0 ≃+ LinearMap.ker (homFrobeniusSubOne N M) :=
   ((skewLaurentEquivalence R).extAddEquiv N M 0).trans
@@ -316,8 +331,8 @@ theorem extZeroAddEquivKerHom_symm_apply {N M : FrobeniusModuleCat (σ : R →+*
   apply Subtype.ext
   rw [coe_extZeroAddEquivKerHom_mk₀, homMkOfFrobenius_hom_f, ModuleCat.hom_ofHom]
 
-/-- `Ext¹(N, M)` for difference modules with `N` projective over `R` is the cokernel of
-`homFrobeniusSubOne N M`. -/
+/-- $`\operatorname{Ext}^1(N, M)` for difference modules with {lean}`N` projective over {lean}`R` is
+the cokernel of {lean}`homFrobeniusSubOne N M`. -/
 def extOneAddEquivCokerHom (N M : FrobeniusModuleCat (σ : R →+* R))
     [Module.Projective R N.carrier] :
     Ext.{w} N M 1 ≃+
@@ -351,7 +366,7 @@ private theorem extOneAddEquivCokerHom_symm_mk_eq {N M : FrobeniusModuleCat (σ 
   exact congrArg (Submodule.Quotient.mk (p := LinearMap.range (homFrobeniusSubOne N M)))
     ((homAddEquivRestrictScalarsHom N M).symm_apply_apply f).symm
 
-/-- Covariant naturality of `extOneAddEquivCokerHom` in the second argument. -/
+/-- Covariant naturality of {name}`extOneAddEquivCokerHom` in the second argument. -/
 @[simp]
 theorem extOneAddEquivCokerHom_symm_mk_comp_mk₀
     {N M M' : FrobeniusModuleCat (σ : R →+* R)}
@@ -366,7 +381,7 @@ theorem extOneAddEquivCokerHom_symm_mk_comp_mk₀
     ModuleCat.skewLaurentExtOneAddEquiv_symm_mk_comp_mk₀.{u, u, u},
     homAddEquivRestrictScalarsHom_comp_map]
 
-/-- Contravariant naturality of `extOneAddEquivCokerHom` in the first argument. -/
+/-- Contravariant naturality of {name}`extOneAddEquivCokerHom` in the first argument. -/
 @[simp]
 theorem mk₀_comp_extOneAddEquivCokerHom_symm_mk
     {N' N M : FrobeniusModuleCat (σ : R →+* R)}
@@ -382,8 +397,8 @@ theorem mk₀_comp_extOneAddEquivCokerHom_symm_mk
     ModuleCat.mk₀_comp_skewLaurentExtOneAddEquiv_symm_mk.{u, u, u},
     map_comp_homAddEquivRestrictScalarsHom]
 
-/-- Higher `Ext` groups out of a difference module that is projective over `R` vanish in degrees
-at least `2`. -/
+/-- Higher {name}`Ext` groups out of a difference module that is projective over {lean}`R` vanish in
+degrees at least $`2`. -/
 theorem subsingleton_ext_of_projective (N M : FrobeniusModuleCat (σ : R →+* R))
     [Module.Projective R N.carrier] (n : ℕ) :
     Subsingleton (Ext.{w} N M (n + 2)) :=
@@ -398,8 +413,9 @@ section DualTensor
 variable [HasExt.{w} (FrobeniusModuleCat
   ((MulSemiringAction.toRingEquiv (Multiplicative ℤ) R (ofAdd (1 : ℤ)) : R →+* R)))]
 
-/-- When `N` is finite projective over `R`,
-`Ext⁰(N, M) ≃+ ker ((N.dual ⊗ M).frobeniusSubOne)`. -/
+/-- When {lean}`N` is finite projective over {lean}`R`,
+$`\operatorname{Ext}^0(N, M) \simeq_{+} \ker(\operatorname{frobeniusSubOne}(\operatorname{dual}(N) \otimes M))`.
+-/
 def extZeroAddEquivDualTensor (N M : FrobeniusModuleCat (σ : R →+* R))
     [Module.Finite R N.carrier] [Module.Projective R N.carrier] :
     Ext.{w} N M 0 ≃+ LinearMap.ker (N.dual ⊗ M).frobeniusSubOne :=
@@ -431,8 +447,9 @@ theorem extZeroAddEquivDualTensor_symm_apply
   rw [extZeroAddEquivDualTensor, AddEquiv.symm_trans_apply]
   rfl
 
-/-- When `N` is finite projective over `R`,
-`Ext¹(N, M) ≃+ (N.dual ⊗ M).carrier ⧸ range ((N.dual ⊗ M).frobeniusSubOne)`. -/
+/-- When {lean}`N` is finite projective over {lean}`R`,
+$`\operatorname{Ext}^1(N, M) \simeq_{+} (\operatorname{dual}(N) \otimes M) / \operatorname{range}(\operatorname{frobeniusSubOne}(\operatorname{dual}(N) \otimes M))`.
+-/
 def extOneAddEquivDualTensor (N M : FrobeniusModuleCat (σ : R →+* R))
     [Module.Finite R N.carrier] [Module.Projective R N.carrier] :
     Ext.{w} N M 1 ≃+
@@ -458,13 +475,13 @@ theorem extOneAddEquivDualTensor_symm_mk
   rw [extOneAddEquivDualTensor, AddEquiv.symm_trans_apply]
   exact congrArg (extOneAddEquivCokerHom N M).symm (dualTensorEquivCokerHom_mk N M x)
 
-/-- `Ext⁰(N, M)` is the degree-`0` Frobenius cohomology of `N.dual ⊗ M`. -/
+/-- $`\operatorname{Ext}^0(N, M)` is the degree-$`0` Frobenius cohomology of {lean}`N.dual ⊗ M`. -/
 def extZeroAddEquivHomologyDualTensor (N M : FrobeniusModuleCat (σ : R →+* R))
     [Module.Finite R N.carrier] [Module.Projective R N.carrier] :
     Ext.{w} N M 0 ≃+ (N.dual ⊗ M).cochainComplex.homology 0 :=
   (extZeroAddEquivDualTensor N M).trans (N.dual ⊗ M).homologyZeroIso.toLinearEquiv.symm.toAddEquiv
 
-/-- `Ext¹(N, M)` is the degree-`1` Frobenius cohomology of `N.dual ⊗ M`. -/
+/-- $`\operatorname{Ext}^1(N, M)` is the degree-$`1` Frobenius cohomology of {lean}`N.dual ⊗ M`. -/
 def extOneAddEquivHomologyDualTensor (N M : FrobeniusModuleCat (σ : R →+* R))
     [Module.Finite R N.carrier] [Module.Projective R N.carrier] :
     Ext.{w} N M 1 ≃+ (N.dual ⊗ M).cochainComplex.homology 1 :=
@@ -553,8 +570,9 @@ private theorem coe_extZeroAddEquivKerHom_extAddEquiv_symm (N M : FrobeniusModul
     AddEquiv.trans_apply]
   rfl
 
-/-- `extZeroAddEquivKerHom` is `k`-linear for the `k`-module structure of `Ext⁰` over
-`R[Φ, Φ⁻¹; σ]`: scalars of `k` act on `ker (homFrobeniusSubOne N M)` through the fixed ring. -/
+/-- {name}`extZeroAddEquivKerHom` is {lean}`k`-linear for the {lean}`k`-module structure of
+$`\operatorname{Ext}^0` over $`R[\Phi, \Phi^{-1}; \sigma]`: scalars of {lean}`k` act on
+$`\ker(\operatorname{homFrobeniusSubOne}(N, M))` through the fixed ring. -/
 theorem extZeroAddEquivKerHom_extAddEquiv_symm_smul (N M : FrobeniusModuleCat (σ : R →+* R))
     (c : k) (α : Ext.{u} ((skewLaurentEquivalence R).functor.obj N)
       ((skewLaurentEquivalence R).functor.obj M) 0) :
@@ -580,9 +598,9 @@ theorem extZeroAddEquivKerHom_extAddEquiv_symm_smul (N M : FrobeniusModuleCat (�
   rw [SkewMonoidAlgebra.coe_algebraMap, Function.comp_apply]
   exact M.skewLaurentObjAddEquiv_symm_single_one_smul (algebraMap k R c) _
 
-/-- `extOneAddEquivCokerHom` is `k`-linear for the `k`-module structure of `Ext¹` over
-`R[Φ, Φ⁻¹; σ]`: scalars of `k` act on the cokernel of `homFrobeniusSubOne N M` through the fixed
-ring. -/
+/-- {name}`extOneAddEquivCokerHom` is {lean}`k`-linear for the {lean}`k`-module structure of
+$`\operatorname{Ext}^1` over $`R[\Phi, \Phi^{-1}; \sigma]`: scalars of {lean}`k` act on the cokernel
+of {lean}`homFrobeniusSubOne N M` through the fixed ring. -/
 theorem extOneAddEquivCokerHom_extAddEquiv_symm_smul (N M : FrobeniusModuleCat (σ : R →+* R))
     [Module.Projective R N.carrier] (c : k)
     (α : Ext.{u} ((skewLaurentEquivalence R).functor.obj N)

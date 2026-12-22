@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 import TauCeti.LinearAlgebra.LinearMap.Factorization
 
+set_option doc.verso true
+
 /-!
 # Factoring the identity of a line
 

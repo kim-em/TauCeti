@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Algebra.Category.Grp.ForgetCorepresentable
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf condition for one presieve, for presheaves of abelian groups
 
-For a presheaf `P` with values in an arbitrary category, the sheaf condition for a presieve `R` is
-expressed through the presheaves of types `P ⋙ coyoneda.obj E` (as in `Presheaf.IsSheaf`, or in
-`Presheaf.isLimit_iff_isSheafFor_presieve`). For a presheaf of abelian groups this is the same as
-the sheaf condition for `R` on the underlying presheaf of sets: a compatible family of
-homomorphisms out of `E` glues pointwise, and the glued map is additive because restriction to the
-members of `R` is jointly injective. Mathlib's `Presheaf.isSheaf_iff_isSheaf_forget` is the
-analogous statement for all covering sieves of a Grothendieck topology at once.
+For a presheaf $`P` with values in an arbitrary category, the sheaf condition for a presieve $`R` is
+expressed through the presheaves of types $`P \ggg \operatorname{coyoneda}(E)` (as in
+{name (scope := "Mathlib.CategoryTheory.Sites.Sheaf")}`CategoryTheory.Presheaf.IsSheaf`, or in
+{name (scope := "Mathlib.CategoryTheory.Sites.Sheaf")}`CategoryTheory.Presheaf.isLimit_iff_isSheafFor_presieve`).
+For a presheaf of abelian groups this is the same as the sheaf condition for $`R` on the underlying
+presheaf of sets: a compatible family of homomorphisms out of $`E` glues pointwise, and the glued
+map is additive because restriction to the members of $`R` is jointly injective. Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Sites.Sheaf")}`CategoryTheory.Presheaf.isSheaf_iff_isSheaf_forget`
+is the analogous statement for all covering sieves of a Grothendieck topology at once.
 
 ## Main results
 
-* `CategoryTheory.Presieve.isSheafFor_comp_forget_addCommGrpCat_iff`: a presheaf of abelian
-  groups satisfies the sheaf condition for a presieve `R` against every abelian group exactly when
-  its underlying presheaf of sets satisfies the sheaf condition for `R`.
+* {forward}`CategoryTheory.Presieve.isSheafFor_comp_forget_addCommGrpCat_iff`: a presheaf of abelian
+  groups satisfies the sheaf condition for a presieve $`R` against every abelian group exactly when
+  its underlying presheaf of sets satisfies the sheaf condition for $`R`.
 -/
 
 public section
@@ -36,10 +41,10 @@ namespace CategoryTheory.Presieve
 
 variable {C : Type u} [Category.{v} C] {X : C}
 
-/-- **The sheaf condition for a presheaf of abelian groups is checked on underlying sets.** A
-presheaf `P` of abelian groups satisfies the sheaf condition for a presieve `R` on the underlying
-presheaf of sets exactly when, for every abelian group `E`, the presheaf of homomorphisms
-`P ⋙ coyoneda.obj E` satisfies it. -/
+/-- *The sheaf condition for a presheaf of abelian groups is checked on underlying sets.* A presheaf
+{lean}`P` of abelian groups satisfies the sheaf condition for a presieve {lean}`R` on the underlying
+presheaf of sets exactly when, for every abelian group $`E`, the presheaf of homomorphisms
+$`P \ggg \operatorname{coyoneda}(E)` satisfies it. -/
 theorem isSheafFor_comp_forget_addCommGrpCat_iff (R : Presieve X) (P : Cᵒᵖ ⥤ AddCommGrpCat.{w}) :
     R.IsSheafFor (P ⋙ forget AddCommGrpCat) ↔
       ∀ E : AddCommGrpCat.{w}ᵒᵖ, R.IsSheafFor (P ⋙ coyoneda.obj E) := by

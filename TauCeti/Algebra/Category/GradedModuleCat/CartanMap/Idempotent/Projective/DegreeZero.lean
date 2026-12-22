@@ -9,21 +9,24 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Proj
 public import TauCeti.RingTheory.GradedAlgebra.Basic
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
 import TauCeti.RingTheory.Idempotents.Primitive.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded indecomposable projectives from primitive idempotents of degree zero
 
-Let `A` be a `k`-algebra graded by `𝒜 : ℤ → Submodule k A`, and let `A₀` be its degree-zero
-subalgebra. A graded endomorphism of the graded projective `A f`, for an idempotent `f` of degree
-zero, is right multiplication by its value at `f`, an element of the degree-zero corner `f A₀ f`.
-So if `f` is primitive in `A₀`, the graded module `A f` has no idempotent graded endomorphisms
-other than `0` and the identity and is indecomposable among the finite graded projectives. The
-idempotent `f` need not be primitive in `A`.
+Let $`A` be a $`k`-algebra graded by $`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)`,
+and let $`A_0` be its degree-zero subalgebra. A graded endomorphism of the graded projective $`A f`,
+for an idempotent $`f` of degree zero, is right multiplication by its value at $`f`, an element of
+the degree-zero corner $`f A_0 f`. So if $`f` is primitive in $`A_0`, the graded module $`A f` has
+no idempotent graded endomorphisms other than $`0` and the identity and is indecomposable among the
+finite graded projectives. The idempotent $`f` need not be primitive in $`A`.
 
-If moreover `A` is finite-dimensional over a field, then so is `A₀`, and `1` is a sum of
-orthogonal primitive idempotents of `A₀`. These idempotents exhaust the finite graded
+If moreover $`A` is finite-dimensional over a field, then so is $`A_0`, and $`1` is a sum of
+orthogonal primitive idempotents of $`A_0`. These idempotents exhaust the finite graded
 indecomposable projectives up to shift. Hence every finite graded indecomposable projective is
-an internal shift `(A f){d}` of such an `A f`. No positivity of the grading is needed.
+an internal shift $`(A f)\{d\}` of such an $`A f`. No positivity of the grading is needed.
 
 For a quotient of graded algebras along which degree-zero idempotents lift, such as the
 quotient map from a quiver Hecke algebra to a cyclotomic quotient, it follows that every finite
@@ -32,21 +35,21 @@ a degree-zero idempotent upstairs.
 
 ## Main results
 
-* `TauCeti.indecomposable_gradedIdempotentProjective`: `A f` is indecomposable for `f`
-  primitive in `A₀`.
-* `TauCeti.exists_isPrimitiveIdempotent_nonempty_iso_shiftObj_gradedIdempotentProjective`:
+* {forward}`TauCeti.indecomposable_gradedIdempotentProjective`: $`A f` is indecomposable for $`f`
+  primitive in $`A_0`.
+* {forward}`TauCeti.exists_isPrimitiveIdempotent_nonempty_iso_shiftObj_gradedIdempotentProjective`:
   over a finite-dimensional graded algebra, every finite graded indecomposable projective is a
-  shift of `A f` for an idempotent `f` primitive in `A₀`.
-* `TauCeti.isExhaustiveGradedIndecomposableProjectiveFamily_gradedIdempotentProjective_map`:
-  if degree-zero idempotents lift along a map `π : B → A`, the graded projectives `A π(b)`
+  shift of $`A f` for an idempotent $`f` primitive in $`A_0`.
+* {forward}`TauCeti.isExhaustiveGradedIndecomposableProjectiveFamily_gradedIdempotentProjective_map`:
+  if degree-zero idempotents lift along a map $`\pi : B \to A`, the graded projectives $`A \pi(b)`
   exhaust the finite graded indecomposable projectives up to shift.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Lecture Notes in Mathematics
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Lecture Notes in Mathematics
   1836, Springer (2004), Section 2.3, for graded projective modules.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
-  Khovanov–Lauda–Rouquier algebras*, Invent. Math. **190** (2012), §6, for the graded
+  Khovanov–Lauda–Rouquier algebras*, Invent. Math. *190* (2012), §6, for the graded
   indecomposable projectives of cyclotomic quiver Hecke algebras.
 -/
 
@@ -65,10 +68,11 @@ section Indecomposable
 variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} [GradedAlgebra 𝒜]
 
-/-- **The graded projective `A f` of an idempotent primitive in the degree-zero part is
-indecomposable** among the finite graded projectives. The idempotent `f` need not be primitive in
-`A`: a graded endomorphism of `A f` is right multiplication by an element of `f A₀ f`. Compare
-`TauCeti.indecomposable_ofIdeal_span_singleton`, which assumes primitivity in `A`. -/
+/-- *The graded projective $`A f` of an idempotent primitive in the degree-zero part is
+indecomposable* among the finite graded projectives. The idempotent {lean}`f` need not be primitive
+in {lean}`A`: a graded endomorphism of $`A f` is right multiplication by an element of $`f A_0 f`.
+Compare {name}`TauCeti.indecomposable_ofIdeal_span_singleton`, which assumes primitivity in
+{lean}`A`. -/
 theorem indecomposable_gradedIdempotentProjective {f : 𝒜 0} (hf : IsPrimitiveIdempotent f) :
     Indecomposable (gradedIdempotentProjective
       (SetLike.GradeZero.isIdempotentElem_coe.2 hf.isIdempotentElem) f.property) := by
@@ -113,8 +117,8 @@ end Indecomposable
 variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} [GradedAlgebra 𝒜] [Module.Finite k A]
 
-/-- **Every finite graded indecomposable projective is a shift of `A f`** for an idempotent `f`
-of degree zero that is primitive in the degree-zero part `A₀`, over a finite-dimensional
+/-- *Every finite graded indecomposable projective is a shift of $`A f`* for an idempotent $`f`
+of degree zero that is primitive in the degree-zero part $`A_0`, over a finite-dimensional
 graded algebra. -/
 theorem exists_isPrimitiveIdempotent_nonempty_iso_shiftObj_gradedIdempotentProjective
     (M : (gradedFiniteProjectiveModules 𝒜).FullSubcategory) (hM : Indecomposable M) :
@@ -136,11 +140,12 @@ theorem exists_isPrimitiveIdempotent_nonempty_iso_shiftObj_gradedIdempotentProje
       (fun i => indecomposable_gradedIdempotentProjective (hprim i))) M hM
   exact ⟨e i, hprim i, d, ⟨φ⟩⟩
 
-/-- **Degree-zero idempotents lifted along a map give exhaustive graded projectives.** Let
-`π : B → A` be multiplicative and `B₀ ⊆ B` a subset sent into `A₀`, such that every idempotent of
-`A₀` is the image of an idempotent of `B₀`. Then the graded projectives `A π(b)`, for the
-idempotents `b ∈ B₀`, exhaust the finite graded indecomposable projectives up to shift. This
-applies to a quotient map of graded algebras along which degree-zero idempotents lift. -/
+/-- *Degree-zero idempotents lifted along a map give exhaustive graded projectives.* Let
+$`\pi : B \to A` be multiplicative and $`B_0 \subseteq B` a subset sent into $`A_0`, such that every
+idempotent of $`A_0` is the image of an idempotent of {lean}`B₀`. Then the graded projectives
+$`A \pi(b)`, for the idempotents $`b \in B_0`, exhaust the finite graded indecomposable projectives
+up to shift. This applies to a quotient map of graded algebras along which degree-zero idempotents
+lift. -/
 theorem isExhaustiveGradedIndecomposableProjectiveFamily_gradedIdempotentProjective_map
     {B F : Type*} [Mul B] [FunLike F B A] [MulHomClass F B A] (π : F) {B₀ : Set B}
     (hπ : ∀ b ∈ B₀, π b ∈ 𝒜 0)

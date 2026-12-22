@@ -15,6 +15,9 @@ public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 
 import TauCeti.Algebra.Category.ModuleCat.Projective.Basic
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated modules
@@ -25,40 +28,44 @@ feeds the Grothendieck-group computation for finite-dimensional vector spaces.
 
 ## Main results
 
-* `FGModuleCat.hom_hom_ofHom`: the linear map underlying `FGModuleCat.ofHom f` is `f`, the
-  analogue of Mathlib's `ModuleCat.hom_ofHom`.
-* `FGModuleCat.forget₂_obj`, `FGModuleCat.forget₂_map`: the forgetful functor to `ModuleCat R`
-  takes underlying modules and morphisms.
-* `FGModuleCat.forget₂_additive`: the forgetful functor to `ModuleCat R` is additive, over any
-  ring.
-* `FGModuleCat.finite_comp_forget₂_obj`: the values of a functor to `FGModuleCat R`, composed
-  with the forgetful functor, are finitely generated modules.
-* `FGModuleCat.finite_forget₂_obj`: the values of the forgetful functor to `ModuleCat R` are
-  finitely generated modules.
-* `FGModuleCat.forget₂Braided`: over a commutative ring, the forgetful functor to `ModuleCat R`
-  is braided.
-* `FGModuleCat.hom_hom_add`, `FGModuleCat.hom_hom_smul`: morphisms of finitely generated modules
-  add and scale pointwise, the companions of Mathlib's `FGModuleCat.hom_hom_comp` and
-  `FGModuleCat.hom_hom_id`.
-* `FGModuleCat.braiding_hom_hom_hom`: the braiding of finitely generated modules is the swap
-  `TensorProduct.comm` of the tensor product.
-* `FGModuleCat.whiskerRight_hom_hom`: right whiskering of finitely generated modules is
-  `LinearMap.rTensor`.
-* `FGModuleCat.biprodIsoProd`: the biproduct of two finitely generated modules is their product,
-  the analogue of Mathlib's `ModuleCat.biprodIsoProd`, with its projection lemmas
-  `FGModuleCat.biprodIsoProd_inv_comp_fst` and `FGModuleCat.biprodIsoProd_inv_comp_snd`.
-* `FGModuleCat.finrank_biprod`: rank is additive on biproducts of finite free modules.
+* {forward}`FGModuleCat.hom_hom_ofHom`: the linear map underlying {name}`FGModuleCat.ofHom` $`f` is
+  $`f`, the analogue of Mathlib's {name}`ModuleCat.hom_ofHom`.
+* {forward}`FGModuleCat.forget₂_obj`, {forward}`FGModuleCat.forget₂_map`: the forgetful functor to
+  {name}`ModuleCat` over $`R` takes underlying modules and morphisms.
+* {forward}`FGModuleCat.forget₂_additive`: the forgetful functor to {name}`ModuleCat` over $`R` is
+  additive, over any ring.
+* {forward}`FGModuleCat.finite_comp_forget₂_obj`: the values of a functor to {name}`FGModuleCat`
+  over $`R`, composed with the forgetful functor, are finitely generated modules.
+* {forward}`FGModuleCat.finite_forget₂_obj`: the values of the forgetful functor to
+  {name}`ModuleCat` over $`R` are finitely generated modules.
+* {forward}`FGModuleCat.forget₂Braided`: over a commutative ring, the forgetful functor to
+  {name}`ModuleCat` over $`R` is braided.
+* {forward}`FGModuleCat.hom_hom_add`, {forward}`FGModuleCat.hom_hom_smul`: morphisms of finitely
+  generated modules add and scale pointwise, the companions of Mathlib's
+  {name}`FGModuleCat.hom_hom_comp` and {name}`FGModuleCat.hom_hom_id`.
+* {forward}`FGModuleCat.braiding_hom_hom_hom`: the braiding of finitely generated modules is the
+  swap {name}`TensorProduct.comm` of the tensor product.
+* {forward}`FGModuleCat.whiskerRight_hom_hom`: right whiskering of finitely generated modules is
+  {name}`LinearMap.rTensor`.
+* {forward}`FGModuleCat.biprodIsoProd`: the biproduct of two finitely generated modules is their
+  product, the analogue of Mathlib's {name}`ModuleCat.biprodIsoProd`, with its projection lemmas
+  {forward}`FGModuleCat.biprodIsoProd_inv_comp_fst` and
+  {forward}`FGModuleCat.biprodIsoProd_inv_comp_snd`.
+* {forward}`FGModuleCat.finrank_biprod`: rank is additive on biproducts of finite free modules.
 * The finitely generated modules are closed under finite products and direct summands, and
-  `FGModuleCat R` has finite biproducts.
-* `FGModuleCat.preservesMonomorphisms_ι`: a monomorphism of `FGModuleCat R` is injective.
-* `ModuleCat.isFG_isClosedUnderSubobjects`: over a left Noetherian ring, finitely generated modules
-  are closed under subobjects.
-* `ModuleCat.isFG_isClosedUnderQuotients`: finitely generated modules are closed under quotients.
-* `TauCeti.FGModuleCat.homLinearEquivOfIsScalarTower`: for an algebra `R` over a field `k`,
-  morphisms into `FGModuleCat.of R M` are the `R`-linear maps into `M`, `k`-linearly for the
-  original `k`-action on `M` rather than the category's restricted scalar action.
-* `FGModuleCat.tensorUnitHomLinearEquiv`: morphisms `𝟙_ (FGModuleCat R) ⟶ W` identify `R`-linearly
-  with `W` by evaluation at `1`.
+  {name}`FGModuleCat` over $`R` has finite biproducts.
+* {forward}`FGModuleCat.preservesMonomorphisms_ι`: a monomorphism of {name}`FGModuleCat` over $`R`
+  is injective.
+* {forward}`ModuleCat.isFG_isClosedUnderSubobjects`: over a left Noetherian ring, finitely generated
+  modules are closed under subobjects.
+* {forward}`ModuleCat.isFG_isClosedUnderQuotients`: finitely generated modules are closed under
+  quotients.
+* {forward}`TauCeti.FGModuleCat.homLinearEquivOfIsScalarTower`: for an algebra $`R` over a field
+  $`k`, morphisms into {name}`FGModuleCat.of` $`R` $`M` are the $`R`-linear maps into $`M`,
+  $`k`-linearly for the original $`k`-action on $`M` rather than the category's restricted scalar
+  action.
+* {forward}`FGModuleCat.tensorUnitHomLinearEquiv`: morphisms from the tensor unit of
+  {name}`FGModuleCat` over $`R` to $`W` identify $`R`-linearly with $`W` by evaluation at $`1`.
 -/
 
 public section
@@ -69,7 +76,7 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
-/-- The linear map underlying `FGModuleCat.ofHom f` is `f`. -/
+/-- The linear map underlying {lean}`FGModuleCat.ofHom f` is {lean}`f`. -/
 @[simp]
 theorem _root_.FGModuleCat.hom_hom_ofHom {R : Type u} [Ring R] {V W : Type v} [AddCommGroup V]
     [Module R V] [Module.Finite R V] [AddCommGroup W] [Module R W] [Module.Finite R W]
@@ -99,9 +106,11 @@ instance _root_.FGModuleCat.forget₂_additive (R : Type u) [Ring R] :
   inferInstanceAs ((ModuleCat.isFG.{v} R).ι.Additive)
 
 /-- The values of a functor to finitely generated modules, regarded as modules, are finitely
-generated. This lets results stated for functors `F : D ⥤ ModuleCat R` with finitely generated
-values, such as `CategoryTheory.Functor.reconstructionEquivalence`, apply to a functor
-`w : D ⥤ FGModuleCat R` through `w ⋙ forget₂ (FGModuleCat R) (ModuleCat R)`. -/
+generated. This lets results stated for functors {lean}`F : D ⥤ ModuleCat R` with finitely generated
+values, such as
+{name (scope := "TauCeti.CategoryTheory.Tannaka.Reconstruction.Equivalence")}`CategoryTheory.Functor.reconstructionEquivalence`,
+apply to a functor $`w` : {lean}`D ⥤ FGModuleCat R` through $`w` composed with
+{lean}`forget₂ (FGModuleCat R) (ModuleCat R)`. -/
 instance _root_.FGModuleCat.finite_comp_forget₂_obj {R : Type u} [Ring R] {D : Type*}
     [Category D] (F : D ⥤ FGModuleCat.{v} R) (X : D) :
     Module.Finite R ((F ⋙ forget₂ (FGModuleCat R) (ModuleCat R)).obj X) :=
@@ -121,8 +130,8 @@ noncomputable instance _root_.FGModuleCat.forget₂Braided (R : Type u) [CommRin
   inferInstanceAs (ModuleCat.isFG.{u} R).ι.Braided
 
 /-- The linear map underlying a sum of morphisms of finitely generated modules is the sum of the
-linear maps underlying them: addition of morphisms in a full subcategory of `ModuleCat R` is the
-addition of the underlying linear maps. -/
+linear maps underlying them: addition of morphisms in a full subcategory of {lean}`ModuleCat R` is
+the addition of the underlying linear maps. -/
 @[simp]
 theorem _root_.FGModuleCat.hom_hom_add {R : Type u} [Ring R] {V W : FGModuleCat.{v} R}
     (f g : V ⟶ W) : (f + g).hom.hom = f.hom.hom + g.hom.hom :=
@@ -145,10 +154,10 @@ theorem _root_.FGModuleCat.braiding_hom_hom_hom {R : Type u} [CommRing R]
   (rfl)
 
 open MonoidalCategory in
-/-- The linear map underlying the right whiskering `f ▷ U` of finitely generated modules over a
-commutative ring is `LinearMap.rTensor U f`. Not a simp lemma: simp first unfolds `f ▷ U` to the
-whiskering in `ModuleCat` via `ObjectProperty.whiskerRight_def`, and Mathlib's
-`ModuleCat.hom_whiskerRight` is likewise not a simp lemma. -/
+/-- The linear map underlying the right whiskering {lean}`f ▷ U` of finitely generated modules over
+a commutative ring is {lean}`LinearMap.rTensor U f.hom.hom`. Not a simp lemma: simp first unfolds
+{lean}`f ▷ U` to the whiskering in {name}`ModuleCat` via {name}`ObjectProperty.whiskerRight_def`,
+and Mathlib's {name}`ModuleCat.hom_whiskerRight` is likewise not a simp lemma. -/
 theorem _root_.FGModuleCat.whiskerRight_hom_hom {R : Type u} [CommRing R]
     {V W : FGModuleCat.{u} R} (f : V ⟶ W) (U : FGModuleCat.{u} R) :
     (f ▷ U).hom.hom = f.hom.hom.rTensor U :=
@@ -157,15 +166,15 @@ theorem _root_.FGModuleCat.whiskerRight_hom_hom {R : Type u} [CommRing R]
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryCoproducts
 
 /-- The biproduct of two finitely generated modules is their product, the analogue of Mathlib's
-`ModuleCat.biprodIsoProd`. -/
+{name}`ModuleCat.biprodIsoProd`. -/
 noncomputable def _root_.FGModuleCat.biprodIsoProd {R : Type u} [Ring R]
     (X Y : FGModuleCat.{v} R) : (X ⊞ Y : FGModuleCat.{v} R) ≅ FGModuleCat.of R (X × Y) :=
   letI F := forget₂ (FGModuleCat.{v} R) (ModuleCat.{v} R)
   letI : PreservesBinaryBiproduct X Y F := preservesBinaryBiproduct_of_preservesBinaryCoproduct F
   F.preimageIso (F.mapBiprod X Y ≪≫ ModuleCat.biprodIsoProd X.obj Y.obj)
 
-/-- The inverse of `FGModuleCat.biprodIsoProd` followed by the first biproduct projection is the
-first product projection. -/
+/-- The inverse of {name}`FGModuleCat.biprodIsoProd` followed by the first biproduct projection is
+the first product projection. -/
 @[simp, elementwise]
 theorem _root_.FGModuleCat.biprodIsoProd_inv_comp_fst {R : Type u} [Ring R]
     (X Y : FGModuleCat.{v} R) :
@@ -179,8 +188,8 @@ theorem _root_.FGModuleCat.biprodIsoProd_inv_comp_fst {R : Type u} [Ring R]
   -- definitionally, so Mathlib's projection lemma closes the goal up to that unfolding.
   exact ModuleCat.biprodIsoProd_inv_comp_fst _ _
 
-/-- The inverse of `FGModuleCat.biprodIsoProd` followed by the second biproduct projection is the
-second product projection. -/
+/-- The inverse of {name}`FGModuleCat.biprodIsoProd` followed by the second biproduct projection is
+the second product projection. -/
 @[simp, elementwise]
 theorem _root_.FGModuleCat.biprodIsoProd_inv_comp_snd {R : Type u} [Ring R]
     (X Y : FGModuleCat.{v} R) :
@@ -208,8 +217,8 @@ namespace FGModuleCat
 variable (k : Type w) [Field k] {R : Type u} [Ring R] [Algebra k R] {M : Type v}
   [AddCommGroup M] [Module R M] [Module.Finite R M] [Module k M] [IsScalarTower k R M]
 
-/-- Category morphisms into `M` identify with linear maps into `M`, respecting its original
-`k`-action rather than the category's restricted scalar action. -/
+/-- Category morphisms into {lean}`M` identify with linear maps into {lean}`M`, respecting its
+original {lean}`k`-action rather than the category's restricted scalar action. -/
 noncomputable def homLinearEquivOfIsScalarTower (N : FGModuleCat.{v} R) :
     (N ⟶ FGModuleCat.of R M) ≃ₗ[k] (N →ₗ[R] M) where
   toFun f := f.hom.hom
@@ -238,7 +247,7 @@ theorem homLinearEquivOfIsScalarTower_symm_apply (N : FGModuleCat.{v} R)
 
 end FGModuleCat
 
-/-! ### Closure properties of `ModuleCat.isFG` -/
+/-! ### Closure properties of {name}`ModuleCat.isFG` -/
 
 variable (R : Type u) [Ring R]
 
@@ -268,8 +277,8 @@ instance : (ModuleCat.isFG.{v} R).IsStableUnderRetracts where
     exact (ModuleCat.isFG_iff M).mpr h.moduleFinite
 
 variable {R} in
-/-- **Testing on a cyclic submodule**: a morphism out of `X` composes to zero with the inclusion of
-the cyclic submodule `R ∙ x` exactly when it kills `x`. -/
+/-- *Testing on a cyclic submodule*: a morphism out of {lean}`X` composes to zero with the inclusion
+of the cyclic submodule $`R \cdot x` exactly when it kills {lean}`x`. -/
 @[simp]
 theorem _root_.FGModuleCat.span_singleton_subtype_comp_eq_zero_iff (X : FGModuleCat.{v} R)
     {Y : FGModuleCat.{v} R} (x : X.obj) (f : X ⟶ Y) :
@@ -284,7 +293,8 @@ theorem _root_.FGModuleCat.span_singleton_subtype_comp_eq_zero_iff (X : FGModule
     LinearMap.mem_ker]
 
 variable {R} in
-/-- The inclusion of the cyclic submodule `R ∙ x` into `X` is zero exactly when `x` is. -/
+/-- The inclusion of the cyclic submodule $`R \cdot x` into {lean}`X` is zero exactly when {lean}`x`
+is. -/
 @[simp]
 theorem _root_.FGModuleCat.span_singleton_subtype_eq_zero_iff (X : FGModuleCat.{v} R)
     (x : X.obj) :
@@ -293,7 +303,7 @@ theorem _root_.FGModuleCat.span_singleton_subtype_eq_zero_iff (X : FGModuleCat.{
   simpa using X.span_singleton_subtype_comp_eq_zero_iff x (𝟙 X)
 
 variable {R} in
-/-- **A monomorphism of finitely generated modules is an injective linear map**: an element killed
+/-- *A monomorphism of finitely generated modules is an injective linear map*: an element killed
 by the monomorphism generates a cyclic submodule whose inclusion it kills. -/
 theorem _root_.FGModuleCat.injective_of_mono {X Y : FGModuleCat.{v} R} (f : X ⟶ Y) [Mono f] :
     Function.Injective f.hom.hom :=
@@ -301,13 +311,13 @@ theorem _root_.FGModuleCat.injective_of_mono {X Y : FGModuleCat.{v} R} (f : X �
     (cancel_mono f).1 (((X.span_singleton_subtype_comp_eq_zero_iff x f).2 hx).trans
       zero_comp.symm)
 
-/-- **A monomorphism of finitely generated modules is injective**: the inclusion
-`FGModuleCat R ⥤ ModuleCat R` preserves monomorphisms, over any ring `R`. -/
+/-- *A monomorphism of finitely generated modules is injective*: the inclusion
+{lean}`FGModuleCat R ⥤ ModuleCat R` preserves monomorphisms, over any ring {lean}`R`. -/
 instance _root_.FGModuleCat.preservesMonomorphisms_ι :
     (ModuleCat.isFG.{v} R).ι.PreservesMonomorphisms where
   preserves f _ := (ModuleCat.mono_iff_injective _).2 (FGModuleCat.injective_of_mono f)
 
-/-- **Finitely generated modules form a balanced category**: a morphism of finitely
+/-- *Finitely generated modules form a balanced category*: a morphism of finitely
 generated modules that is both a monomorphism and an epimorphism is an isomorphism,
 over any ring. -/
 instance : Balanced (FGModuleCat.{v} R) :=
@@ -318,7 +328,7 @@ instance : Balanced (FGModuleCat.{v} R) :=
     FGModuleCat.preservesMonomorphisms_ι (R := R)
   (forget₂ (FGModuleCat R) (ModuleCat R)).balanced_of_preserves
 
-/-- **Over a left Noetherian ring, finitely generated modules are closed under subobjects**: a
+/-- *Over a left Noetherian ring, finitely generated modules are closed under subobjects*: a
 submodule of a finitely generated module is finitely generated. -/
 instance _root_.ModuleCat.isFG_isClosedUnderSubobjects [IsNoetherianRing R] :
     (ModuleCat.isFG.{v} R).IsClosedUnderSubobjects where
@@ -326,7 +336,7 @@ instance _root_.ModuleCat.isFG_isClosedUnderSubobjects [IsNoetherianRing R] :
     rw [ModuleCat.isFG_iff] at hY ⊢
     exact Module.Finite.of_injective f.hom ((ModuleCat.mono_iff_injective f).1 inferInstance)
 
-/-- **Finitely generated modules are closed under quotients**: a quotient of a finitely generated
+/-- *Finitely generated modules are closed under quotients*: a quotient of a finitely generated
 module is finitely generated. -/
 instance _root_.ModuleCat.isFG_isClosedUnderQuotients :
     (ModuleCat.isFG.{v} R).IsClosedUnderQuotients where
@@ -350,27 +360,29 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- Morphisms out of the monoidal unit `𝟙_ (FGModuleCat R)` identify `R`-linearly with the elements
-of the target module by evaluation at `1 : R`. -/
+/-- Morphisms out of the monoidal unit {lean}`𝟙_ (FGModuleCat R)` identify {lean}`R`-linearly with
+the elements of the target module by evaluation at $`1 : R`. -/
 def tensorUnitHomLinearEquiv (W : FGModuleCat.{u} R) :
     (𝟙_ (FGModuleCat.{u} R) ⟶ W) ≃ₗ[R] W :=
   InducedCategory.homLinearEquiv ≪≫ₗ ModuleCat.homLinearEquiv ≪≫ₗ
     LinearMap.ringLmapEquivSelf R R W
 
-/-- `tensorUnitHomLinearEquiv` evaluates a morphism out of `𝟙_ (FGModuleCat R)` at `1 : R`. -/
+/-- {name}`tensorUnitHomLinearEquiv` evaluates a morphism out of {lean}`𝟙_ (FGModuleCat R)` at
+$`1 : R`. -/
 @[simp]
 theorem tensorUnitHomLinearEquiv_apply (W : FGModuleCat.{u} R) (f : 𝟙_ (FGModuleCat.{u} R) ⟶ W) :
     tensorUnitHomLinearEquiv W f = f.hom.hom (1 : R) :=
   (rfl)
 
-/-- The inverse of `tensorUnitHomLinearEquiv` sends `w : W` to `LinearMap.toSpanSingleton R W w`. -/
+/-- The inverse of {name}`tensorUnitHomLinearEquiv` sends $`w : W` to
+{lean}`LinearMap.toSpanSingleton R W w`. -/
 @[simp]
 theorem tensorUnitHomLinearEquiv_symm_apply_hom_hom (W : FGModuleCat.{u} R) (w : W) :
     ((tensorUnitHomLinearEquiv W).symm w).hom.hom = LinearMap.toSpanSingleton R W w :=
   (rfl)
 
-/-- Postcomposition on `𝟙_ (FGModuleCat R) ⟶ W` corresponds under `tensorUnitHomLinearEquiv` to the
-underlying linear map. -/
+/-- Postcomposition on {lean}`𝟙_ (FGModuleCat R) ⟶ W` corresponds under
+{name}`tensorUnitHomLinearEquiv` to the underlying linear map. -/
 theorem conj_tensorUnitHomLinearEquiv_rightComp {W : FGModuleCat.{u} R} (f : W ⟶ W) :
     (tensorUnitHomLinearEquiv W).conj (Linear.rightComp R (𝟙_ (FGModuleCat.{u} R)) f) =
       f.hom.hom := by

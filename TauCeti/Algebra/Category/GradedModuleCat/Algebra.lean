@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.Monoidal
 public import Mathlib.CategoryTheory.Monoidal.CommMon_
 
+set_option doc.verso true
+
 /-!
 # Graded algebras as monoid objects
 
@@ -17,8 +19,9 @@ whole coefficient ring; its unit is that ring with its regular grading. Commutat
 algebras give commutative monoid objects for the unsigned symmetry.
 
 This is the graded counterpart of Mathlib's
-`ModuleCat.MonModuleEquivalenceAlgebra.inverseObj`. The balanced tensor and its
-coherence maps are those of `GradedModuleCat.Monoidal`.
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Internal.Module")}`ModuleCat.MonModuleEquivalenceAlgebra.inverseObj`.
+The balanced tensor and its coherence maps are those of
+{module}`TauCeti.Algebra.Category.GradedModuleCat.Monoidal`.
 -/
 
 public section

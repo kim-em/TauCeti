@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Unit
 
+set_option doc.verso true
+
 /-!
 # The regular bimodule acts as the identity on graded left modules
 
@@ -14,10 +16,10 @@ Evaluation identifies the balanced tensor of the regular graded bimodule with a 
 module with that module. Its inverse inserts the unit element. Both maps preserve the internal
 grading, and evaluation is natural in graded module maps.
 
-The construction adapts `bimoduleTensorLeftUnitor` from
-`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Unit`, using the left-module
-analogue of its supporting `bimoduleTensorLift` from
-`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic`.
+The construction adapts {name}`TauCeti.GradedModuleCat.bimoduleTensorLeftUnitor` from
+{module}`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Unit`, using the left-module
+analogue of its supporting {name}`TauCeti.GradedModuleCat.bimoduleTensorLift` from
+{module}`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic`.
 
 This is the unit comparison for the graded bimodule action on left modules. The module universe
 contains the algebra universe, as in the selected graded endobimodule monoidal category.

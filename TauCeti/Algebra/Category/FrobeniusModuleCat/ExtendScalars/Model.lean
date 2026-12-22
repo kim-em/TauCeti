@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.ExtendScalars.Coherenc
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.ExtendScalars.Subcategory
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Groupoid
 
+set_option doc.verso true
+
 /-!
 # Models of linearized Frobenius modules along scalar extension
 
@@ -20,10 +22,10 @@ with the target. For a varying target, morphisms are compatible pairs of horizon
 For a fixed target, only isomorphisms of the source modules preserving the chosen
 identifications are allowed.
 
-Both categories use `CategoryTheory.Limits.CategoricalPullback`. Taking the pullback on
+Both categories use {name}`CategoryTheory.Limits.CategoricalPullback`. Taking the pullback on
 cores over a point gives the fixed-target groupoid, which retains automorphisms of the
 model that become identities after scalar extension. The comparison laws use
-`TauCeti.FrobeniusModuleCat.extendScalarsComp` and its coherence isomorphisms.
+{name}`TauCeti.FrobeniusModuleCat.extendScalarsComp` and its coherence isomorphisms.
 -/
 
 public section
@@ -98,7 +100,7 @@ theorem map_fst_comp_comparison {x y : ScalarExtensionModel f hf} (a : x ⟶ y) 
   a.w
 
 /-- Construct a model morphism from a pair of maps commuting with the comparisons.
-Use `CategoricalPullback.hom_ext` to compare morphisms by these components. -/
+Use {name}`CategoricalPullback.hom_ext` to compare morphisms by these components. -/
 def homMk {x y : ScalarExtensionModel f hf} (a : x.fst ⟶ y.fst) (b : x.snd ⟶ y.snd)
     (w : (extendScalarsFiniteProjective f hf).map a ≫ y.comparison.hom =
       x.comparison.hom ≫ b) : x ⟶ y :=
@@ -124,7 +126,7 @@ namespace ScalarExtensionModelOf
 
 variable {f hf} {M : (isFiniteProjective τ).FullSubcategory}
 
-/-- A model of `M` with source `N` and the specified scalar-extension isomorphism. -/
+/-- A model of {lean}`M` with source {lean}`N` and the specified scalar-extension isomorphism. -/
 -- The source projection must compute to N to use this constructor with comparison.
 @[expose]
 noncomputable def mk (N : (isFiniteProjective σ).FullSubcategory)

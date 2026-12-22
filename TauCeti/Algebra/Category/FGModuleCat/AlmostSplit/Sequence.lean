@@ -15,60 +15,70 @@ import TauCeti.Algebra.Category.FGModuleCat.Projective
 import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Sequence
 import TauCeti.CategoryTheory.AlmostSplit.Equivalence
 import TauCeti.CategoryTheory.AlmostSplit.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Almost-split sequences in `FGModuleCat` over an Artin algebra
+# Almost-split sequences in {name}`FGModuleCat` over an Artin algebra
 
-Let `A` be an Artin algebra over a commutative Artinian ring `R`. In the category `mod A` of
-finitely generated modules, every indecomposable non-projective module ends an almost-split sequence
-and every indecomposable non-injective module starts one. With `E` an injective `R`-module such that
-each `Hom_R(R ⧸ 𝔪, E)` has length one, the other end is identified: the sequence ending at `M`
-starts at `τ M = FGModuleCat.arTranslate R E M`, and the sequence starting at `N` ends at
-`τ⁻ N = FGModuleCat.arInverseTranslate R E N`. These are the translates `ModuleCat.arTranslate`
-and `ModuleCat.arInverseTranslate`, bundled as objects of `mod A` (`FGModuleCat.arTranslate_obj`,
-`FGModuleCat.arInverseTranslate_obj`). A finite-dimensional algebra over a field `k` is the case
-`R = E = k` (`TauCeti.length_quotient_linearMap_self_eq_one`).
+Let $`A` be an Artin algebra over a commutative Artinian ring $`R`. In the category
+$`\operatorname{mod}(A)` of finitely generated modules, every indecomposable non-projective module
+ends an almost-split sequence and every indecomposable non-injective module starts one. With $`E` an
+injective $`R`-module such that each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one,
+the other end is identified: the sequence ending at $`M` starts at $`\tau M =`
+{forward_lean (ns := FGModuleCat)}`FGModuleCat.arTranslate R E M`, and the sequence starting at $`N`
+ends at $`\tau^{-} N =` {forward_lean (ns := FGModuleCat)}`FGModuleCat.arInverseTranslate R E N`.
+These are the translates {name}`ModuleCat.arTranslate` and {name}`ModuleCat.arInverseTranslate`,
+bundled as objects of $`\operatorname{mod}(A)` ({forward}`FGModuleCat.arTranslate_obj`,
+{forward}`FGModuleCat.arInverseTranslate_obj`). A finite-dimensional algebra over a field $`k` is
+the case $`R = E = k` ({name}`TauCeti.length_quotient_linearMap_self_eq_one`).
 
-The sequence ending at `M` is the almost-split sequence of all `A`-modules of
-`ModuleCat.exists_isAlmostSplit_arTranslate`, whose terms are finitely generated. The inclusion of
-`mod A` into all modules is fully faithful and exact, so it reflects almost-split sequences
-(`CategoryTheory.Functor.isAlmostSplit_of_map`). The sequence starting at `N` is the one ending at
-`τ⁻ N`, using `τ τ⁻ N ≅ N` (`ModuleCat.nonempty_iso_arTranslate_arInverseTranslate`). Projectivity
-and injectivity in `mod A` agree with those in all modules (`FGModuleCat.projective_obj_iff`,
-`FGModuleCat.injective_obj_iff`), and so does indecomposability
-(`FGModuleCat.indecomposable_obj_iff`).
+The sequence ending at $`M` is the almost-split sequence of all $`A`-modules of
+{name}`ModuleCat.exists_isAlmostSplit_arTranslate`, whose terms are finitely generated. The
+inclusion of $`\operatorname{mod}(A)` into all modules is fully faithful and exact, so it reflects
+almost-split sequences ({name}`CategoryTheory.Functor.isAlmostSplit_of_map`). The sequence starting
+at $`N` is the one ending at $`\tau^- N`, using $`\tau \tau^- N \cong N`
+({name}`ModuleCat.nonempty_iso_arTranslate_arInverseTranslate`). Projectivity and injectivity in
+$`\operatorname{mod}(A)` agree with those in all modules ({name}`FGModuleCat.projective_obj_iff`,
+{name}`FGModuleCat.injective_obj_iff`), and so does indecomposability
+({name}`FGModuleCat.indecomposable_obj_iff`).
 
 ## Main definitions
 
-* `FGModuleCat.arTranslate` and `FGModuleCat.arInverseTranslate`: the translates `τ` and `τ⁻` as
-  objects of `mod A`. They respect isomorphisms (`FGModuleCat.nonempty_iso_arTranslate_of_iso`,
-  `FGModuleCat.nonempty_iso_arInverseTranslate_of_iso`); `τ M` is injective exactly when `M` is
-  projective, `τ⁻ N` is projective exactly when `N` is injective, and for indecomposable `M`, `N`
-  the translates are indecomposable exactly when `M` is not projective, respectively `N` is not
-  injective (`FGModuleCat.injective_arTranslate_iff`,
-  `FGModuleCat.projective_arInverseTranslate_iff`, `FGModuleCat.indecomposable_arTranslate_iff`,
-  `FGModuleCat.indecomposable_arInverseTranslate_iff`).
+* {forward}`FGModuleCat.arTranslate` and {forward}`FGModuleCat.arInverseTranslate`: the translates
+  $`\tau` and $`\tau^-` as objects of $`\operatorname{mod}(A)`. They respect isomorphisms
+  ({forward}`FGModuleCat.nonempty_iso_arTranslate_of_iso`,
+  {forward}`FGModuleCat.nonempty_iso_arInverseTranslate_of_iso`); $`\tau M` is injective exactly
+  when $`M` is projective, $`\tau^- N` is projective exactly when $`N` is injective, and for
+  indecomposable $`M`, $`N` the translates are indecomposable exactly when $`M` is not projective,
+  respectively $`N` is not injective ({forward}`FGModuleCat.injective_arTranslate_iff`,
+  {forward}`FGModuleCat.projective_arInverseTranslate_iff`,
+  {forward}`FGModuleCat.indecomposable_arTranslate_iff`,
+  {forward}`FGModuleCat.indecomposable_arInverseTranslate_iff`).
 
 ## Main results
 
-* `FGModuleCat.exists_isAlmostSplit_arTranslate` and
-  `FGModuleCat.exists_isAlmostSplit_arInverseTranslate`: almost-split sequences with the
+* {forward}`FGModuleCat.exists_isAlmostSplit_arTranslate` and
+  {forward}`FGModuleCat.exists_isAlmostSplit_arInverseTranslate`: almost-split sequences with the
   translates as their other ends.
-* `FGModuleCat.nonempty_iso_X₁_arTranslate`: the initial term of an almost-split sequence is the
-  translate of its final term.
-* `FGModuleCat.exists_isAlmostSplit` and `FGModuleCat.exists_isAlmostSplit_of_not_injective`: the
-  existence of almost-split sequences, from `ModuleCat.exists_isAlmostSplit_of_not_projective` and
-  `ModuleCat.exists_isAlmostSplit_of_not_injective`.
+* {forward}`FGModuleCat.nonempty_iso_X₁_arTranslate`: the initial term of an almost-split sequence
+  is the translate of its final term.
+* {forward}`FGModuleCat.exists_isAlmostSplit` and
+  {forward}`FGModuleCat.exists_isAlmostSplit_of_not_injective`: the existence of almost-split
+  sequences, from {name}`ModuleCat.exists_isAlmostSplit_of_not_projective` and
+  {name}`ModuleCat.exists_isAlmostSplit_of_not_injective`.
 
 ## Implementation notes
 
-In the theorems naming a translate, the modules live in any universe `max u v w` containing those
-of `R` and `A`, while `E` lives in the universe of `R`, as for `ModuleCat.arTranslate`. The
-existence theorems that do not name `E` hold in any universe in which `A` is small.
+In the theorems naming a translate, the modules live in any universe $`\max(u, v, w)` containing
+those of $`R` and $`A`, while $`E` lives in the universe of $`R`, as for
+{name}`ModuleCat.arTranslate`. The existence theorems that do not name $`E` hold in any universe in
+which $`A` is small.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section V.1, in particular Theorem V.1.15.
 -/
 
@@ -87,8 +97,8 @@ section Translate
 
 variable (E : Type u) [AddCommGroup E] [Module R E] [Module.Finite R E]
 
-/-- The Auslander–Reiten translate `τ M = ModuleCat.arTranslate R E M` of a finitely generated
-module, as an object of `FGModuleCat A`. -/
+/-- The Auslander–Reiten translate $`\tau M =` {lean}`ModuleCat.arTranslate R E M.obj` of a finitely
+generated module, as an object of {lean}`FGModuleCat A`. -/
 noncomputable def arTranslate (M : FGModuleCat.{max u v w} A) : FGModuleCat.{max u v w} A :=
   ⟨ModuleCat.arTranslate R E M.obj, (ModuleCat.isFG_iff _).mpr inferInstance⟩
 
@@ -97,8 +107,9 @@ theorem arTranslate_obj (M : FGModuleCat.{max u v w} A) :
     (arTranslate R E M).obj = ModuleCat.arTranslate R E M.obj :=
   (rfl)
 
-/-- The inverse Auslander–Reiten translate `τ⁻ N = ModuleCat.arInverseTranslate R E N` of a finitely
-generated module, as an object of `FGModuleCat A`. -/
+/-- The inverse Auslander–Reiten translate $`\tau^{-} N =`
+{lean}`ModuleCat.arInverseTranslate R E N.obj` of a finitely generated module, as an object of
+{lean}`FGModuleCat A`. -/
 noncomputable def arInverseTranslate (N : FGModuleCat.{max u v w} A) : FGModuleCat.{max u v w} A :=
   ⟨ModuleCat.arInverseTranslate R E N.obj, (ModuleCat.isFG_iff _).mpr inferInstance⟩
 
@@ -107,7 +118,7 @@ theorem arInverseTranslate_obj (N : FGModuleCat.{max u v w} A) :
     (arInverseTranslate R E N).obj = ModuleCat.arInverseTranslate R E N.obj :=
   (rfl)
 
-/-- Isomorphic modules have isomorphic Auslander–Reiten translates in `FGModuleCat A`. -/
+/-- Isomorphic modules have isomorphic Auslander–Reiten translates in {lean}`FGModuleCat A`. -/
 theorem nonempty_iso_arTranslate_of_iso {M M' : FGModuleCat.{max u v w} A} (e : M ≅ M') :
     Nonempty (arTranslate R E M ≅ arTranslate R E M') := by
   obtain ⟨f⟩ := ModuleCat.nonempty_iso_arTranslate_of_iso R E (M := M.obj) (N := M'.obj)
@@ -115,7 +126,8 @@ theorem nonempty_iso_arTranslate_of_iso {M M' : FGModuleCat.{max u v w} A} (e : 
   exact ⟨(ObjectProperty.fullyFaithfulι _).preimageIso (X := arTranslate R E M)
     (Y := arTranslate R E M') f⟩
 
-/-- Isomorphic modules have isomorphic inverse Auslander–Reiten translates in `FGModuleCat A`. -/
+/-- Isomorphic modules have isomorphic inverse Auslander–Reiten translates in {lean}`FGModuleCat A`.
+-/
 theorem nonempty_iso_arInverseTranslate_of_iso {N N' : FGModuleCat.{max u v w} A} (e : N ≅ N') :
     Nonempty (arInverseTranslate R E N ≅ arInverseTranslate R E N') := by
   obtain ⟨f⟩ := ModuleCat.nonempty_iso_arInverseTranslate_of_iso R E (N := N.obj) (N' := N'.obj)
@@ -128,14 +140,14 @@ variable [Module.Injective R E]
 include hE
 
 /-- The translate of an indecomposable module is indecomposable exactly when the module is not
-projective, in `FGModuleCat A`. -/
+projective, in {lean}`FGModuleCat A`. -/
 @[simp]
 theorem indecomposable_arTranslate_iff (M : FGModuleCat.{max u v w} A) (hiM : Indecomposable M) :
     Indecomposable (arTranslate R E M) ↔ ¬ Projective M :=
   (indecomposable_obj_iff _).symm.trans ((ModuleCat.indecomposable_arTranslate_iff hE M.obj
     ((indecomposable_obj_iff M).mpr hiM)).trans (projective_obj_iff M).not)
 
-/-- The translate is injective exactly when the module is projective, in `FGModuleCat A`. -/
+/-- The translate is injective exactly when the module is projective, in {lean}`FGModuleCat A`. -/
 @[simp]
 theorem injective_arTranslate_iff (M : FGModuleCat.{max u v w} A) :
     Injective (arTranslate R E M) ↔ Projective M := by
@@ -144,7 +156,7 @@ theorem injective_arTranslate_iff (M : FGModuleCat.{max u v w} A) :
     ((ModuleCat.injective_arTranslate_iff hE M.obj).trans (projective_obj_iff M))
 
 /-- The inverse translate of an indecomposable module is indecomposable exactly when the module is
-not injective, in `FGModuleCat A`. -/
+not injective, in {lean}`FGModuleCat A`. -/
 @[simp]
 theorem indecomposable_arInverseTranslate_iff (N : FGModuleCat.{max u v w} A)
     (hiN : Indecomposable N) : Indecomposable (arInverseTranslate R E N) ↔ ¬ Injective N := by
@@ -153,7 +165,7 @@ theorem indecomposable_arInverseTranslate_iff (N : FGModuleCat.{max u v w} A)
     hE N.obj ((indecomposable_obj_iff N).mpr hiN)).trans (injective_obj_iff N).not)
 
 /-- The inverse translate is projective exactly when the module is injective, in
-`FGModuleCat A`. -/
+{lean}`FGModuleCat A`. -/
 @[simp]
 theorem projective_arInverseTranslate_iff (N : FGModuleCat.{max u v w} A) :
     Projective (arInverseTranslate R E N) ↔ Injective N := by
@@ -161,10 +173,11 @@ theorem projective_arInverseTranslate_iff (N : FGModuleCat.{max u v w} A) :
   exact (projective_obj_iff _).symm.trans
     ((ModuleCat.projective_arInverseTranslate_iff hE N.obj).trans (injective_obj_iff N))
 
-/-- **The Auslander–Reiten theorem in `FGModuleCat`, existence.** Over an Artin algebra, a
-finitely generated indecomposable module `M` that is not projective in `FGModuleCat A` ends an
-almost-split sequence of `FGModuleCat A` whose left-hand end is the translate `τ M`. The finiteness
-of `E` follows from `hE`; it is assumed so that `τ M` is an object of `FGModuleCat A`. -/
+/-- *The Auslander–Reiten theorem in {name}`FGModuleCat`, existence.* Over an Artin algebra, a
+finitely generated indecomposable module {lean}`M` that is not projective in {lean}`FGModuleCat A`
+ends an almost-split sequence of {lean}`FGModuleCat A` whose left-hand end is the translate
+$`\tau M`. The finiteness of {lean}`E` follows from {lean}`hE`; it is assumed so that $`\tau M` is
+an object of {lean}`FGModuleCat A`. -/
 theorem exists_isAlmostSplit_arTranslate (M : FGModuleCat.{max u v w} A)
     (hM : Indecomposable M) (hP : ¬ Projective M) :
     ∃ (Y : FGModuleCat.{max u v w} A) (i : arTranslate R E M ⟶ Y) (p : Y ⟶ M) (h : i ≫ p = 0),
@@ -177,10 +190,11 @@ theorem exists_isAlmostSplit_arTranslate (M : FGModuleCat.{max u v w} A)
     (eqToIso (by rw [ObjectProperty.ι_obj, arTranslate_obj])) (Iso.refl _) (Iso.refl _)
   exact ⟨_, i', p', h', hS'⟩
 
-/-- **The Auslander–Reiten theorem in `FGModuleCat`, existence on the left.** Over an Artin
-algebra, a finitely generated indecomposable module `N` that is not injective in `FGModuleCat A`
-starts an almost-split sequence of `FGModuleCat A` whose right-hand end is the inverse translate
-`τ⁻ N`. The finiteness of `E` follows from `hE`; it is assumed so that `τ⁻ N` is defined. -/
+/-- *The Auslander–Reiten theorem in {name}`FGModuleCat`, existence on the left.* Over an Artin
+algebra, a finitely generated indecomposable module {lean}`N` that is not injective in
+{lean}`FGModuleCat A` starts an almost-split sequence of {lean}`FGModuleCat A` whose right-hand end
+is the inverse translate $`\tau^- N`. The finiteness of {lean}`E` follows from {lean}`hE`; it is
+assumed so that $`\tau^- N` is defined. -/
 theorem exists_isAlmostSplit_arInverseTranslate (N : FGModuleCat.{max u v w} A)
     (hN : Indecomposable N) (hI : ¬ Injective N) :
     ∃ (Y : FGModuleCat.{max u v w} A) (i : N ⟶ Y) (p : Y ⟶ arInverseTranslate R E N)
@@ -202,7 +216,7 @@ theorem exists_isAlmostSplit_arInverseTranslate (N : FGModuleCat.{max u v w} A)
     (X₃ := M) e.symm (Iso.refl _) (Iso.refl _)
   exact ⟨Y, i', p', h', hS'⟩
 
-/-- The initial term of an almost-split sequence in `FGModuleCat A` is the Auslander–Reiten
+/-- The initial term of an almost-split sequence in {lean}`FGModuleCat A` is the Auslander–Reiten
 translate of its final term, up to isomorphism. -/
 theorem nonempty_iso_X₁_arTranslate {S : ShortComplex (FGModuleCat.{max u v w} A)}
     (hS : S.IsAlmostSplit) : Nonempty (S.X₁ ≅ arTranslate R E S.X₃) := by
@@ -215,9 +229,9 @@ end Translate
 
 include R
 
-/-- **Almost-split sequences ending at a module.** Over an Artin algebra, every finitely
-generated indecomposable module that is not projective in `FGModuleCat A` ends an almost-split
-sequence of `FGModuleCat A`. The modules live in any universe in which `A` is small. -/
+/-- *Almost-split sequences ending at a module.* Over an Artin algebra, every finitely
+generated indecomposable module that is not projective in {lean}`FGModuleCat A` ends an almost-split
+sequence of {lean}`FGModuleCat A`. The modules live in any universe in which {lean}`A` is small. -/
 theorem exists_isAlmostSplit [Small.{w} A] (M : FGModuleCat.{w} A) (hM : Indecomposable M)
     (hP : ¬ Projective M) :
     ∃ (X Y : FGModuleCat.{w} A) (i : X ⟶ Y) (p : Y ⟶ M) (h : i ≫ p = 0),
@@ -230,9 +244,9 @@ theorem exists_isAlmostSplit [Small.{w} A] (M : FGModuleCat.{w} A) (hM : Indecom
     (X₃ := M) (Iso.refl _) (Iso.refl _) (Iso.refl _)
   exact ⟨_, _, i', p', h', hS'⟩
 
-/-- **Almost-split sequences starting at a module.** Over an Artin algebra, every finitely
-generated indecomposable module that is not injective in `FGModuleCat A` starts an almost-split
-sequence of `FGModuleCat A`. The modules live in any universe in which `A` is small. -/
+/-- *Almost-split sequences starting at a module.* Over an Artin algebra, every finitely generated
+indecomposable module that is not injective in {lean}`FGModuleCat A` starts an almost-split sequence
+of {lean}`FGModuleCat A`. The modules live in any universe in which {lean}`A` is small. -/
 theorem exists_isAlmostSplit_of_not_injective [Small.{w} A] (M : FGModuleCat.{w} A)
     (hM : Indecomposable M) (hI : ¬ Injective M) :
     ∃ (Y Z : FGModuleCat.{w} A) (i : M ⟶ Y) (p : Y ⟶ Z) (h : i ≫ p = 0),

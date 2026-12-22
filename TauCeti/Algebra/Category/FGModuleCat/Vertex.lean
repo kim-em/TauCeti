@@ -13,6 +13,8 @@ import TauCeti.Algebra.Category.FGModuleCat.Zero
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
 
+set_option doc.verso true
+
 /-!
 # Dimension vectors of the vertex objects
 
@@ -52,13 +54,13 @@ section
 variable {D : Type v} [Ring D] [Nontrivial D] {E : Type u} [Ring E] [StrongRankCondition E]
     [HasZeroObject (FGModuleCat.{w} D)] {F : FGModuleCat.{w} D ⥤ FGModuleCat.{u} E}
 
-/-- The regular module at the sink has dimension vector `(0, 1)`. -/
+/-- The regular module at the sink has dimension vector $`(0, 1)`. -/
 @[simp]
 theorem CategoryTheory.Comma.dimensionVector_atSink :
     (Comma.atSink F (of E E)).dimensionVector = (0, 1) := by
   simp [Prod.ext_iff]
 
-/-- The regular module at the source has dimension vector `(1, 0)`. -/
+/-- The regular module at the source has dimension vector $`(1, 0)`. -/
 @[simp]
 theorem CategoryTheory.Comma.dimensionVector_atSource :
     (Comma.atSource F (of E E)).dimensionVector = (1, 0) := by
@@ -71,7 +73,7 @@ section
 variable {D : Type v} [DivisionRing D] {E : Type u} [DivisionRing E]
     {F : FGModuleCat.{w} D ⥤ FGModuleCat.{u} E}
 
-/-- A representation with dimension vector `(0, 1)` is the sink simple. -/
+/-- A representation with dimension vector $`(0, 1)` is the sink simple. -/
 theorem CategoryTheory.Comma.nonempty_iso_atSink_of_dimensionVector_eq
     [F.PreservesZeroMorphisms]
     (X : Comma F (𝟭 _)) (h : X.dimensionVector = (0, 1)) :
@@ -158,7 +160,7 @@ variable {D : Type v} [Ring D] {E : Type u} [Ring E] [IsNoetherianRing E]
     [HasRankNullity.{z} E] (F : FGModuleCat.{w} D ⥤ FGModuleCat.{z} E)
 
 /-- At an epimorphism, kernel reflection subtracts the old sink dimension
-from the dimension of the image of the source space under `F`. -/
+from the dimension of the image of the source space under {lean}`F`. -/
 theorem CategoryTheory.Comma.dimensionVector_kernelFunctor_obj
     (X : Comma F (𝟭 _)) [Epi X.hom] :
     dimensionVector ((kernelFunctor F).obj X) =
@@ -172,7 +174,7 @@ theorem CategoryTheory.Comma.dimensionVector_kernelFunctor_obj
   exact eq_sub_of_add_eq he.symm
 
 /-- At a monomorphism, cokernel reflection subtracts the old source dimension
-from the dimension of the image of the sink space under `F`. -/
+from the dimension of the image of the sink space under {lean}`F`. -/
 theorem CategoryTheory.Comma.dimensionVector_cokernelFunctor_obj
     (Y : Comma (𝟭 _) F) [Mono Y.hom] :
     dimensionVector ((cokernelFunctor F).obj Y) =

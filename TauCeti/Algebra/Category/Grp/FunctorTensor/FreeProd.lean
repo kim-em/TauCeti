@@ -11,31 +11,41 @@ public import TauCeti.Algebra.Category.Grp.FunctorTensor
 public import TauCeti.Algebra.FreeAbelianGroup.TensorProduct
 public import TauCeti.CategoryTheory.Limits.Shapes.FunctorToTypes
 
+set_option doc.verso true
+
 /-!
 # The free abelian functor on a product as an objectwise tensor product
 
-For functors `X, Y : C ⥤ Type w`, `CategoryTheory.Functor.freeProdToTensor X Y` is the natural
-morphism `ℤ[X × Y] ⟶ ℤ[X] ⊗ ℤ[Y]` sending `[p]` to `[fst p] ⊗ [snd p]`, where `⊗` is
-`CategoryTheory.objectwiseTensor`. It is an isomorphism, packaged as
-`CategoryTheory.Functor.freeProdToTensorIso` and built objectwise from
-`FunctorToTypes.binaryProductIso` and `FreeAddCommGroup.prodEquivTensor`.
-It is the objectwise analogue, for the free abelian group functor `AddCommGrpCat.free`, of
-Mathlib's `ModuleCat.FreeMonoidal.μIso` for `ModuleCat.free`.
+For functors $`X, Y : C \longrightarrow \mathrm{Type}_w`,
+{forward_lean}`CategoryTheory.Functor.freeProdToTensor X Y` is the natural morphism
+$`\mathbb{Z}[X \times Y] \longrightarrow \mathbb{Z}[X] \otimes \mathbb{Z}[Y]` sending $`[p]` to
+$`[\operatorname{fst} p] \otimes [\operatorname{snd} p]`, where $`\otimes` is
+{name}`CategoryTheory.objectwiseTensor`. It is an isomorphism, packaged as
+{name}`CategoryTheory.Functor.freeProdToTensorIso` and built objectwise from
+{name}`CategoryTheory.FunctorToTypes.binaryProductIso` and {name}`FreeAddCommGroup.prodEquivTensor`.
+It is the objectwise analogue, for the free abelian group functor {name}`AddCommGrpCat.free`, of
+Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Adjunctions")}`ModuleCat.FreeMonoidal.μIso`
+for {name (scope := "Mathlib.Algebra.Category.ModuleCat.Adjunctions")}`ModuleCat.free`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.freeProdToTensor`, `freeProdToTensor_app_of`,
-  `freeProdToTensor_naturality`: the natural morphism, its value on generators, and its
-  naturality in both factors.
-* `CategoryTheory.Functor.freeProdToTensorIso`, `freeProdToTensorIso_hom`,
-  `freeProdToTensorIso_inv_app_tmul`, `isIso_freeProdToTensor`: the natural isomorphism
-  `ℤ[X × Y] ≅ ℤ[X] ⊗ ℤ[Y]` and its inverse on pure tensors of generators.
+* {name}`CategoryTheory.Functor.freeProdToTensor`,
+  {forward}`CategoryTheory.Functor.freeProdToTensor_app_of`,
+  {forward}`CategoryTheory.Functor.freeProdToTensor_naturality`: the natural morphism, its value
+  on generators, and its naturality in both factors.
+* {name}`CategoryTheory.Functor.freeProdToTensorIso`,
+  {forward}`CategoryTheory.Functor.freeProdToTensorIso_hom`,
+  {forward}`CategoryTheory.Functor.freeProdToTensorIso_inv_app_tmul`,
+  {forward}`CategoryTheory.Functor.isIso_freeProdToTensor`: the natural isomorphism
+  $`\mathbb{Z}[X \times Y] \cong \mathbb{Z}[X] \otimes \mathbb{Z}[Y]` and its inverse on pure
+  tensors of generators.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/Etale/RelativeChains.lean` (`New.Variety.freeAb.prod`); Apache 2.0,
-  Copyright 2026 Anthropic, PBC.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/Cohomology/Etale/RelativeChains.lean (the source's isomorphism between the free abelian
+  group on a product and a tensor product); Apache 2.0, Copyright 2026 Anthropic, PBC.
 * https://github.com/TauCetiProject/TauCeti/pull/50061 (weiwensangsang): the statements and
   proofs here are adapted from it.
 -/
@@ -66,8 +76,9 @@ private noncomputable def freeProdToTensorGen (X Y : C ⥤ Type w) (c : C) (p : 
   FreeAddCommGroup.of ((prod.fst : X ⨯ Y ⟶ X).app c p) ⊗ₜ[ℤ]
     FreeAddCommGroup.of ((prod.snd : X ⨯ Y ⟶ Y).app c p)
 
-/-- For functors `X, Y : C ⥤ Type w`, the natural morphism `ℤ[X × Y] ⟶ ℤ[X] ⊗ ℤ[Y]` sending
-`[p]` to `[fst p] ⊗ [snd p]`. -/
+/-- For functors {lean}`X` and {lean}`Y` in {lean}`C ⥤ Type w`, the natural morphism
+$`\mathbb{Z}[X \times Y] \longrightarrow \mathbb{Z}[X] \otimes \mathbb{Z}[Y]` sending $`[p]` to
+$`[\operatorname{fst}(p)] \otimes [\operatorname{snd}(p)]`. -/
 noncomputable def freeProdToTensor (X Y : C ⥤ Type w) :
     (X ⨯ Y) ⋙ AddCommGrpCat.free ⟶
       ((T).obj (X ⋙ AddCommGrpCat.free)).obj (Y ⋙ AddCommGrpCat.free) where
@@ -80,7 +91,8 @@ noncomputable def freeProdToTensor (X Y : C ⥤ Type w) :
         (congrArg₂ (· ⊗ₜ[ℤ] ·) (AddCommGrpCat.comp_free_map_of X f _)
           (AddCommGrpCat.comp_free_map_of Y f _))).symm
 
-/-- On generators, `freeProdToTensor X Y` sends `[p]` to `[fst p] ⊗ [snd p]`. -/
+/-- On generators, {lean}`freeProdToTensor X Y` sends $`[p]` to
+$`[\operatorname{fst}(p)] \otimes [\operatorname{snd}(p)]`. -/
 lemma freeProdToTensor_app_of (X Y : C ⥤ Type w) (c : C) (p : (X ⨯ Y).obj c) :
     (freeProdToTensor X Y).app c (FreeAddCommGroup.of p) =
       FreeAddCommGroup.of ((prod.fst : X ⨯ Y ⟶ X).app c p) ⊗ₜ[ℤ]
@@ -88,7 +100,7 @@ lemma freeProdToTensor_app_of (X Y : C ⥤ Type w) (c : C) (p : (X ⨯ Y).obj c)
   rw [← AddCommGrpCat.freeMk_eq_of]
   exact AddCommGrpCat.freeDesc_apply (freeProdToTensorGen X Y c) p
 
-/-- `freeProdToTensor` is natural in both factors. -/
+/-- {name}`freeProdToTensor` is natural in both factors. -/
 @[reassoc]
 lemma freeProdToTensor_naturality {X X' Y Y' : C ⥤ Type w} (f : X ⟶ X') (g : Y ⟶ Y') :
     Functor.whiskerRight (Limits.prod.map f g) AddCommGrpCat.free ≫ freeProdToTensor X' Y' =
@@ -135,8 +147,9 @@ private lemma freeProdToTensorObjIso_hom (X Y : C ⥤ Type w) (c : C) :
       (by rw [FunctorToTypes.binaryProductIso_hom_app_fst,
         FunctorToTypes.binaryProductIso_hom_app_snd])
 
-/-- The natural isomorphism `ℤ[X × Y] ≅ ℤ[X] ⊗ ℤ[Y]`, built objectwise from
-`FunctorToTypes.binaryProductIso` and `FreeAddCommGroup.prodEquivTensor`. -/
+/-- The natural isomorphism $`\mathbb{Z}[X \times Y] \cong \mathbb{Z}[X] \otimes \mathbb{Z}[Y]`,
+built objectwise from {name}`FunctorToTypes.binaryProductIso` and
+{name}`FreeAddCommGroup.prodEquivTensor`. -/
 noncomputable def freeProdToTensorIso (X Y : C ⥤ Type w) :
     (X ⨯ Y) ⋙ AddCommGrpCat.free ≅
       ((T).obj (X ⋙ AddCommGrpCat.free)).obj (Y ⋙ AddCommGrpCat.free) :=
@@ -144,14 +157,14 @@ noncomputable def freeProdToTensorIso (X Y : C ⥤ Type w) :
     rw [freeProdToTensorObjIso_hom, freeProdToTensorObjIso_hom]
     exact (freeProdToTensor X Y).naturality f
 
-/-- The forward map of `freeProdToTensorIso X Y` is `freeProdToTensor X Y`. -/
+/-- The forward map of {lean}`freeProdToTensorIso X Y` is {lean}`freeProdToTensor X Y`. -/
 @[simp]
 lemma freeProdToTensorIso_hom (X Y : C ⥤ Type w) :
     (freeProdToTensorIso X Y).hom = freeProdToTensor X Y :=
   NatTrans.ext (funext (freeProdToTensorObjIso_hom X Y))
 
-/-- On pure tensors of generators, the inverse of `freeProdToTensorIso` sends `[x] ⊗ [y]` to
-the generator of the corresponding pair in `(X ⨯ Y)(c)`. -/
+/-- On pure tensors of generators, the inverse of {name}`freeProdToTensorIso` sends
+$`[x] \otimes [y]` to the generator of the corresponding pair in $`(X \times Y)(c)`. -/
 lemma freeProdToTensorIso_inv_app_tmul (X Y : C ⥤ Type w) (c : C) (x : X.obj c) (y : Y.obj c) :
     (freeProdToTensorIso X Y).inv.app c
       (FreeAddCommGroup.of x ⊗ₜ[ℤ] FreeAddCommGroup.of y) =
@@ -169,7 +182,8 @@ lemma freeProdToTensorIso_inv_app_tmul (X Y : C ⥤ Type w) (c : C) (x : X.obj c
   exact (congrArg ((freeProdToTensorIso X Y).inv.app c) hhom.symm).trans
     (((freeProdToTensorIso X Y).app c).hom_inv_id_apply _)
 
-/-- The natural morphism `ℤ[X × Y] ⟶ ℤ[X] ⊗ ℤ[Y]` is an isomorphism. -/
+/-- The natural morphism
+$`\mathbb{Z}[X \times Y] \longrightarrow \mathbb{Z}[X] \otimes \mathbb{Z}[Y]` is an isomorphism. -/
 instance isIso_freeProdToTensor (X Y : C ⥤ Type w) : IsIso (freeProdToTensor X Y) := by
   rw [← freeProdToTensorIso_hom]
   infer_instance

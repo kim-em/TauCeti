@@ -27,17 +27,18 @@ Every finitely generated Artinian module $`X` is a direct summand of a finite su
 generated indecomposable modules $`W(j)`
 ({forward}`FGModuleCat.exists_indecomposable_sum_comp_eq_id`). This is read off from the existence
 half of the Krull-Schmidt theorem, {name}`TauCeti.exists_indecomposable_iso_biproduct`, inside
-{name}`FGModuleCat` over $`A`. The summand is recorded by morphisms $`a j : X \longrightarrow W j` and
-$`b j : W j \longrightarrow X` with $`\sum_j b(j) \circ a(j) = \mathbb{1}_X`, which needs no biproducts in
-{name}`FGModuleCat` over $`A`. By Fitting's lemma, a finitely generated indecomposable module of finite length has
-a local endomorphism ring ({forward}`FGModuleCat.isLocalRing_end_of_indecomposable`). Over any ring,
-a finitely generated module is indecomposable as a module exactly when it is an indecomposable
-object of {name}`FGModuleCat` over $`A` ({forward}`FGModuleCat.indecomposable_obj_iff`); in particular, the
+{name}`FGModuleCat` over $`A`. The summand is recorded by morphisms $`a j : X \longrightarrow W j`
+and $`b j : W j \longrightarrow X` with $`\sum_j b(j) \circ a(j) = \mathbb{1}_X`, which needs no
+biproducts in {name}`FGModuleCat` over $`A`. By Fitting's lemma, a finitely generated indecomposable
+module of finite length has a local endomorphism ring
+({forward}`FGModuleCat.isLocalRing_end_of_indecomposable`). Over any ring, a finitely generated
+module is indecomposable as a module exactly when it is an indecomposable object of
+{name}`FGModuleCat` over $`A` ({forward}`FGModuleCat.indecomposable_obj_iff`); in particular, the
 regular module of a local ring is indecomposable ({forward}`FGModuleCat.indecomposable_self`).
 
 Over a left Artinian ring $`A`, for instance an Artin algebra, finitely generated modules have
-finite length, so `mod A = FGModuleCat A` is a Krull-Schmidt category
-({forward}`FGModuleCat.isKrullSchmidt_of_isArtinianRing`).
+finite length, so $`\operatorname{mod}(A)`, that is {name}`FGModuleCat` over $`A`, is a
+Krull-Schmidt category ({forward}`FGModuleCat.isKrullSchmidt_of_isArtinianRing`).
 -/
 
 public section
@@ -67,7 +68,8 @@ theorem exists_indecomposable_iso_biproduct (X : FGModuleCat.{w} A) [IsArtinian 
 
 /-- Every finitely generated Artinian module {lean}`X` is a direct summand of a finite sum of
 finitely generated indecomposable modules $`W(j)`, in the form of morphisms
-$`a j : X \longrightarrow W j` and $`b j : W j \longrightarrow X` with $`\sum_j b(j) \circ a(j) = \mathbb{1}_X`. -/
+$`a j : X \longrightarrow W j` and $`b j : W j \longrightarrow X` with
+$`\sum_j b(j) \circ a(j) = \mathbb{1}_X`. -/
 theorem exists_indecomposable_sum_comp_eq_id (X : FGModuleCat.{w} A) [IsArtinian A X.obj] :
     ∃ (n : ℕ) (W : Fin n → FGModuleCat.{w} A) (a : ∀ j, X ⟶ W j) (b : ∀ j, W j ⟶ X),
       (∀ j, Indecomposable (W j).obj) ∧ ∑ j, a j ≫ b j = 𝟙 X := by

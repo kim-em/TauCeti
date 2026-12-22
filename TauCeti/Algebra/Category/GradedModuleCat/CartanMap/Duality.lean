@@ -7,62 +7,72 @@ module
 
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Basic
 public import Mathlib.LinearAlgebra.Dual.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective/simple duality for the q-Euler pairing
 
-For a finite-dimensional graded algebra `A`, suppose the classes of the degree-zero idempotent
-projectives `A eᵢ` form a Laurent basis `bP` of `K₀^gr(proj A)`. For any finite graded module `M`
-with `gdim(eⱼ • M) = 0` for every `j ≠ i`, the projective/module q-Euler pairing satisfies
-`χ_q(x, [M]) = gdim(eᵢ • M) · bar(xᵢ)`
-(`TauCeti.gradedProjectiveExtEuler_of_right_eq_mul_invert_repr`). In particular, if the
-idempotents cut out an exhaustive family of graded simples `Sᵢ` with `gdim(eᵢ • Sⱼ) = 0` for
-`i ≠ j` and `dᵢ = gdim(eᵢ • Sᵢ) ≠ 0`, then the pairing has matrix `diagonal d` in these bases.
+For a finite-dimensional graded algebra $`A`, suppose the classes of the degree-zero idempotent
+projectives $`A e_i` form a Laurent basis $`\mathit{bP}` of
+$`K_0^{\operatorname{gr}}(\operatorname{proj} A)`. For any finite graded module $`M` with
+$`\operatorname{gdim}(e_j \cdot M) = 0` for every $`j \ne i`, the projective/module q-Euler pairing
+satisfies $`\chi_q(x, [M]) = \operatorname{gdim}(e_i \cdot M) \cdot \operatorname{bar}(x_i)`
+({forward}`TauCeti.gradedProjectiveExtEuler_of_right_eq_mul_invert_repr`). In particular, if the
+idempotents cut out an exhaustive family of graded simples $`S_i` with
+$`\operatorname{gdim}(e_i \cdot S_j) = 0` for $`i \ne j` and
+$`d_i = \operatorname{gdim}(e_i \cdot S_i) \ne 0`, then the pairing has matrix
+$`\operatorname{diagonal}(d)` in these bases.
 
-Since `ℤ[q,q⁻¹]` is a domain, both radicals of the pairing vanish. The pairing identifies the
-projective Grothendieck group semilinearly with the linear dual of the module Grothendieck group,
-or the module group linearly with the semilinear dual of the projective group, exactly when every
-`dᵢ` is a unit of `ℤ[q,q⁻¹]`. No separate finiteness assumption on the index set `I` is needed for
-these bijectivity criteria: finite-dimensionality of `A` together with nonvanishing diagonal
-entries forces `I` to be finite. For the head `Sᵢ = A eᵢ / A₊eᵢ` of a primitive idempotent `eᵢ`
-of a nonnegatively graded algebra with semisimple degree-zero part, the diagonal entry `dᵢ` is
-the constant `dim_k End_A(Sᵢ)`, so perfectness fails over a field that does not split the simple
-modules even though nondegeneracy survives
-(`TauCeti.gradedProjectiveExtEuler_bijective_iff_finrank_end_eq_one`).
+Since $`\mathbb{Z}[q,q^{-1}]` is a domain, both radicals of the pairing vanish. The pairing
+identifies the projective Grothendieck group semilinearly with the linear dual of the module
+Grothendieck group, or the module group linearly with the semilinear dual of the projective group,
+exactly when every $`d_i` is a unit of $`\mathbb{Z}[q,q^{-1}]`. No separate finiteness assumption on
+the index set $`I` is needed for these bijectivity criteria: finite-dimensionality of $`A` together
+with nonvanishing diagonal entries forces $`I` to be finite. For the head $`S_i = A e_i / A_+e_i` of
+a primitive idempotent $`e_i` of a nonnegatively graded algebra with semisimple degree-zero part,
+the diagonal entry $`d_i` is the constant $`\dim_k \operatorname{End}_A(S_i)`, so perfectness fails
+over a field that does not split the simple modules even though nondegeneracy survives
+({name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Duality")}`TauCeti.gradedProjectiveExtEuler_bijective_iff_finrank_end_eq_one`).
 
-When `dᵢ = 1` for every `i`, coordinates in the projective basis are recovered individually by
-pairing against `[Sᵢ]` and applying `LaurentPolynomial.invert` (without requiring `Finite I`);
-when `I` is moreover equipped with `[Finite I]` and `[DecidableEq I]` to form Mathlib's
-`Module.Basis.dualBasis`, the classes `[A eᵢ]` map to the dual basis of the simple-class basis.
-No finite-global-dimension hypothesis is needed: only projectives occur in the first argument.
+When $`d_i = 1` for every $`i`, coordinates in the projective basis are recovered individually by
+pairing against $`[S_i]` and applying {name}`LaurentPolynomial.invert` (without requiring
+{forward_lean}`Finite I`); when $`I` is moreover equipped with {forward_lean}`[Finite I]` and
+{forward_lean}`[DecidableEq I]` to form Mathlib's {name}`Module.Basis.dualBasis`, the classes
+$`[A e_i]` map to the dual basis of the simple-class basis. No finite-global-dimension hypothesis is
+needed: only projectives occur in the first argument.
 
 ## Main results
 
-* `TauCeti.gradedProjectiveExtEulerTarget_eq_mul_invert_repr`: for a finite-dimensional graded
-  module `M` with `gdim(eⱼ • M) = 0` for every `j ≠ i`,
-  `gradedProjectiveExtEulerTarget M x = gdim(eᵢ • M) · bar(xᵢ)` (without assuming `A` is
-  finite-dimensional or `HasExt`).
-* `TauCeti.gradedProjectiveExtEuler_of_right_eq_mul_invert_repr`: for a finite graded module `M`
-  with `gdim(eⱼ • M) = 0` for every `j ≠ i`, `χ_q(x, [M]) = gdim(eᵢ • M) · bar(xᵢ)`.
-* `TauCeti.gradedProjectiveExtEuler_nondegenerate`: both radicals vanish when every `dᵢ ≠ 0`.
-* `TauCeti.gradedProjectiveExtEuler_bijective_iff` and
-  `TauCeti.gradedProjectiveExtEuler_flip_bijective_iff`: either side is identified with the full
-  dual of the other exactly when every `dᵢ` is a unit (finiteness of `I` is derived from
-  finite-dimensionality of `A` and nonvanishing `dᵢ`).
-* `TauCeti.gradedProjectiveExtEuler_basis_eq_dualBasis`: for `dᵢ = 1` and finite `I`, the classes
-  `[A eᵢ]` map to the dual basis of the simple-class basis.
+* {forward}`TauCeti.gradedProjectiveExtEulerTarget_eq_mul_invert_repr`: for a finite-dimensional
+  graded module $`M` with $`\operatorname{gdim}(e_j \cdot M) = 0` for every $`j \ne i`,
+  $`\operatorname{gradedProjectiveExtEulerTarget}(M, x) = \operatorname{gdim}(e_i \cdot M) \cdot \operatorname{bar}(x_i)`
+  (without assuming $`A` is finite-dimensional or {name}`CategoryTheory.HasExt`).
+* {forward}`TauCeti.gradedProjectiveExtEuler_of_right_eq_mul_invert_repr`: for a finite graded
+  module $`M` with $`\operatorname{gdim}(e_j \cdot M) = 0` for every $`j \ne i`,
+  $`\chi_q(x, [M]) = \operatorname{gdim}(e_i \cdot M) \cdot \operatorname{bar}(x_i)`.
+* {forward}`TauCeti.gradedProjectiveExtEuler_nondegenerate`: both radicals vanish when every
+  $`d_i \ne 0`.
+* {forward}`TauCeti.gradedProjectiveExtEuler_bijective_iff` and
+  {forward}`TauCeti.gradedProjectiveExtEuler_flip_bijective_iff`: either side is identified with the
+  full dual of the other exactly when every $`d_i` is a unit (finiteness of $`I` is derived from
+  finite-dimensionality of $`A` and nonvanishing $`d_i`).
+* {forward}`TauCeti.gradedProjectiveExtEuler_basis_eq_dualBasis`: for $`d_i = 1` and finite $`I`,
+  the classes $`[A e_i]` map to the dual basis of the simple-class basis.
 
 ## References
 
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", Sections 2.2 and
   3.1--3.2, for q-antilinearity and the distinction between left and right duals.
-* Peter Webb, *A Course in Finite Group Representation Theory*, Proposition 7.4.1, for the factor
-  `dim_k End_A(Sᵢ)` in the pairing of projective covers with simples over a general field.
+* Peter Webb, _A Course in Finite Group Representation Theory_, Proposition 7.4.1, for the factor
+  $`\dim_k \operatorname{End}_A(S_i)` in the pairing of projective covers with simples over a
+  general field.
 
-The diagonal pairing of `[A eᵢ]` with `[Sⱼ]` is `TauCeti.gradedProjectiveExtEuler_basis`; dual
-bases use Mathlib's `Module.Basis.dualBasis`. For Ext-free projective coordinates via graded Hom
-dimensions over possibly infinite-dimensional algebras, see
-`TauCeti.Algebra.Category.GradedModuleCat.CartanMap.HomCoordinate`.
+The diagonal pairing of $`[A e_i]` with $`[S_j]` is {name}`TauCeti.gradedProjectiveExtEuler_basis`;
+dual bases use Mathlib's {name}`Module.Basis.dualBasis`. For Ext-free projective coordinates via
+graded Hom dimensions over possibly infinite-dimensional algebras, see
+{module}`TauCeti.Algebra.Category.GradedModuleCat.CartanMap.HomCoordinate`.
 -/
 
 public section
@@ -78,7 +88,8 @@ universe uk uA uI
 variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} [GradedAlgebra 𝒜]
 
-/-- An idempotent whose projective ideal class is a basis vector of `K₀^gr(proj A)` is nonzero. -/
+/-- An idempotent whose projective ideal class is a basis vector of
+$`K_0^{\operatorname{gr}}(\operatorname{proj} A)` is nonzero. -/
 private theorem idempotent_ne_zero_of_basis_eq {I : Type uI} {e : I → A}
     (he : ∀ i, IsIdempotentElem (e i)) (he₀ : ∀ i, e i ∈ 𝒜 0)
     (bP : Module.Basis I (LaurentPolynomial ℤ)
@@ -101,10 +112,11 @@ private theorem idempotent_ne_zero_of_basis_eq {I : Type uI} {e : I → A}
       (GradedModuleCat.isZero_of_subsingleton _)
   rw [← LaurentK0.ofExactK0_exactK0_of.{uA}, ExactK0.of_eq_zero_of_isZero.{uA} hzero, map_zero]
 
-/-- **Pairing a projective class against a single idempotent-isolated target.** Without assuming
-`A` is finite-dimensional over `k` or a `HasExt` instance, if `gdim(eⱼ • M) = 0` for every `j ≠ i`,
-then `gradedProjectiveExtEulerTarget M x` equals `gdim(eᵢ • M)` times the conjugate of the `i`th
-projective coordinate of `x`. -/
+/-- *Pairing a projective class against a single idempotent-isolated target.* Without assuming
+{lean}`A` is finite-dimensional over {lean}`k` or a {name}`HasExt` instance, if
+$`\operatorname{gdim}(e_j \cdot M) = 0` for every $`j \ne i`, then
+{lean}`gradedProjectiveExtEulerTarget M x` equals $`\operatorname{gdim}(e_i \cdot M)` times the
+conjugate of the {lean}`i`th projective coordinate of {lean}`x`. -/
 theorem gradedProjectiveExtEulerTarget_eq_mul_invert_repr
     {I : Type uI} {e : I → A} (he : ∀ i, IsIdempotentElem (e i)) (he₀ : ∀ i, e i ∈ 𝒜 0)
     (bP : Module.Basis I (LaurentPolynomial ℤ)
@@ -123,9 +135,10 @@ variable [Module.Finite k A]
 
 /-! ### Evaluation against an idempotent-isolated module -/
 
-/-- **Pairing a projective class against an idempotent-isolated module.** If `gdim(eⱼ • M) = 0` for
-every `j ≠ i`, then the q-Euler pairing of `x` with `[M]` is `gdim(eᵢ • M)` times the conjugate of
-the `i`th projective coordinate of `x`. -/
+/-- *Pairing a projective class against an idempotent-isolated module.* If
+$`\operatorname{gdim}(e_j \cdot M) = 0` for every $`j \ne i`, then the q-Euler pairing of {lean}`x`
+with $`[M]` is $`\operatorname{gdim}(e_i \cdot M)` times the conjugate of the {lean}`i`th projective
+coordinate of {lean}`x`. -/
 theorem gradedProjectiveExtEuler_of_right_eq_mul_invert_repr
     [HasExt.{uA} (GradedModuleCat.{uA} 𝒜)]
     {I : Type uI} {e : I → A} (he : ∀ i, IsIdempotentElem (e i)) (he₀ : ∀ i, e i ∈ 𝒜 0)
@@ -171,7 +184,7 @@ variable (hself : ∀ i, (S i).obj.smulGradedDimension (e i) ≠ 0)
 
 include hne hself in
 /-- The q-Euler pairing separates projective classes when every diagonal graded dimension
-`gdim(eᵢ • Sᵢ)` is nonzero. -/
+$`\operatorname{gdim}(e_i \cdot S_i)` is nonzero. -/
 theorem gradedProjectiveExtEuler_injective
     (bP : Module.Basis I (LaurentPolynomial ℤ)
       (LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)))
@@ -192,8 +205,8 @@ theorem gradedProjectiveExtEuler_injective
 
 include he he₀ hne hself in
 /-- The q-Euler pairing separates module classes when every diagonal graded dimension
-`gdim(eᵢ • Sᵢ)` is nonzero: pairing against `[A eᵢ]` reads `gdim(eᵢ • Sᵢ)` times the `i`th
-simple-class coordinate. -/
+$`\operatorname{gdim}(e_i \cdot S_i)` is nonzero: pairing against $`[A e_i]` reads
+$`\operatorname{gdim}(e_i \cdot S_i)` times the $`i`th simple-class coordinate. -/
 theorem gradedProjectiveExtEuler_flip_injective (hS : IsExhaustiveGradedSimpleFamily S) :
     Function.Injective (gradedProjectiveExtEuler 𝒜).flip := by
   have hI (i : I) : (Ideal.span {e i} : Ideal A).IsHomogeneous 𝒜 :=
@@ -207,9 +220,9 @@ theorem gradedProjectiveExtEuler_flip_injective (hS : IsExhaustiveGradedSimpleFa
   exact DFunLike.congr_fun hxy _
 
 include hne in
-/-- **Both radicals of the projective/module q-Euler pairing vanish** when an exhaustive family of
+/-- *Both radicals of the projective/module q-Euler pairing vanish* when an exhaustive family of
 simples is isolated by idempotents whose projective classes form a basis. For bijectivity, see
-`TauCeti.gradedProjectiveExtEuler_bijective_iff`. -/
+{forward}`TauCeti.gradedProjectiveExtEuler_bijective_iff`. -/
 theorem gradedProjectiveExtEuler_nondegenerate
     (bP : Module.Basis I (LaurentPolynomial ℤ)
       (LaurentK0.{uA} (gradedFiniteProjectiveModulesExactStructure 𝒜)))
@@ -237,10 +250,11 @@ variable (bP : Module.Basis I (LaurentPolynomial ℤ)
   (hS : IsExhaustiveGradedSimpleFamily S)
 
 include hne hbP hS in
-/-- **The q-Euler pairing identifies the projective group with the dual of the module group
-exactly when every diagonal graded dimension is a unit.** Every linear functional on
-`G₀^gr(mod A)` is `χ_q(x, -)` for exactly one projective class `x` if and only if each
-`gdim(eᵢ • Sᵢ)` is a unit of `ℤ[q,q⁻¹]`. -/
+/-- *The q-Euler pairing identifies the projective group with the dual of the module group exactly
+when every diagonal graded dimension is a unit.* Every linear functional on
+$`G_0^{\operatorname{gr}}(\operatorname{mod} A)` is $`\chi_q(x, -)` for exactly one projective class
+$`x` if and only if each $`\operatorname{gdim}(e_i \cdot S_i)` is a unit of $`\mathbb{Z}[q,q^{-1}]`.
+-/
 theorem gradedProjectiveExtEuler_bijective_iff :
     Function.Bijective (gradedProjectiveExtEuler 𝒜) ↔
       ∀ i, IsUnit ((S i).obj.smulGradedDimension (e i)) := by
@@ -273,10 +287,11 @@ theorem gradedProjectiveExtEuler_bijective_iff :
     exact (hu j).unit.mul_inv_cancel_left _
 
 include hne hbP hS in
-/-- **The q-Euler pairing identifies the module group with the semilinear dual of the projective
-group exactly when every diagonal graded dimension is a unit.** Every `q ↦ q⁻¹` semilinear
-functional on `K₀^gr(proj A)` is `χ_q(-, y)` for exactly one module class `y` if and only if each
-`gdim(eᵢ • Sᵢ)` is a unit of `ℤ[q,q⁻¹]`. -/
+/-- *The q-Euler pairing identifies the module group with the semilinear dual of the projective
+group exactly when every diagonal graded dimension is a unit.* Every $`q \mapsto q^{-1}` semilinear
+functional on $`K_0^{\operatorname{gr}}(\operatorname{proj} A)` is $`\chi_q(-, y)` for exactly one
+module class $`y` if and only if each $`\operatorname{gdim}(e_i \cdot S_i)` is a unit of
+$`\mathbb{Z}[q,q^{-1}]`. -/
 theorem gradedProjectiveExtEuler_flip_bijective_iff :
     Function.Bijective (gradedProjectiveExtEuler 𝒜).flip ↔
       ∀ i, IsUnit ((S i).obj.smulGradedDimension (e i)) := by
@@ -324,8 +339,9 @@ end Bijective
 
 /-! ### Kronecker diagonal -/
 
-/-- Under the q-Euler pairing over a finite index set, the idempotent projective classes `[A eᵢ]`
-map to the linear dual basis of the graded simple classes when `gdim(eᵢ • Sᵢ) = 1`. -/
+/-- Under the q-Euler pairing over a finite index set, the idempotent projective classes $`[A e_i]`
+map to the linear dual basis of the graded simple classes when
+$`\operatorname{gdim}(e_i \cdot S_i) = 1`. -/
 theorem gradedProjectiveExtEuler_basis_eq_dualBasis [Finite I] [DecidableEq I]
     (hself : ∀ i, (S i).obj.smulGradedDimension (e i) = 1)
     (hS : IsExhaustiveGradedSimpleFamily S) (i : I) :

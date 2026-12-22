@@ -6,45 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.FilteredFrobeniusModule.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered Frobenius modules with a single filtration jump
 
-A `W`-module `V` with a `σ`-semilinear endomorphism `ψ` gives, for each integer `j`, a filtered
-Frobenius module `concentrated ϖ ψ j` with a single filtration jump in degree `j`:
-`Fil^i = V` for `i ≤ j` and `Fil^i = 0` for `i > j`, with `φ^j = ψ`, hence
-`φ^i = ϖ ^ (j - i) • ψ` for `i ≤ j`, and `φ^i = 0` for `i > j`. These are the objects of
-Fontaine–Laffaille's categories with weights in `[j, j]`; for instance `W(k) / p` with `ψ` the
-Frobenius and `j = 0` is the unit object of `MF_tor^[0,0]`, and the module `W` with `ψ = σ` is
-the free rank-one object of jump `j`.
+A $`W`-module $`V` with a $`\sigma`-semilinear endomorphism $`\psi` gives, for each integer $`j`, a
+filtered Frobenius module $`\operatorname{concentrated}(\varpi, \psi, j)` with a single filtration
+jump in degree $`j`: $`\operatorname{Fil}^i = V` for $`i \le j` and $`\operatorname{Fil}^i = 0` for
+$`i > j`, with $`\varphi^j = \psi`, hence $`\varphi^i = \varpi^{j - i} \cdot \psi` for $`i \le j`,
+and $`\varphi^i = 0` for $`i > j`. These are the objects of Fontaine–Laffaille's categories with
+weights in $`[j, j]`; for instance $`W(k) / p` with $`\psi` the Frobenius and $`j = 0` is the unit
+object of $`\operatorname{MF}_{\mathrm{tor}}^{[0,0]}`, and the module $`W` with $`\psi = \sigma` is
+the free rank-one object of jump $`j`.
 
-Such an object is supported in `[a, b]` iff `a ≤ j ≤ b` (when `V ≠ 0`), and it is generating iff
-the image of `ψ` spans `V`. So the zero semilinear map on a nonzero module gives a filtered
-Frobenius module which is not generating. The morphisms between two such objects with the same
-jump are the linear maps intertwining the semilinear endomorphisms, and twisting by `k` moves the
-jump from `j` to `j + k`.
+Such an object is supported in $`[a, b]` iff $`a \le j \le b` (when $`V \ne 0`), and it is
+generating iff the image of $`\psi` spans $`V`. So the zero semilinear map on a nonzero module gives
+a filtered Frobenius module which is not generating. The morphisms between two such objects with the
+same jump are the linear maps intertwining the semilinear endomorphisms, and twisting by $`k` moves
+the jump from $`j` to $`j + k`.
 
 ## Main definitions
 
-* `TauCeti.FilteredFrobeniusModule.concentrated ϖ ψ j`: the filtered Frobenius module with a
-  single jump in degree `j` and `φ^j = ψ`.
-* `TauCeti.FilteredFrobeniusModule.concentratedHomEquiv`: morphisms between two such objects
-  with the same jump are the intertwining linear maps.
-* `TauCeti.FilteredFrobeniusModule.concentratedTwistIso`: the twist by `k` moves the jump to
-  `j + k`.
+* $`\operatorname{concentrated}(\varpi, \psi, j)`: the filtered Frobenius module with a
+  single jump in degree $`j` and $`\varphi^j = \psi`.
+* {forward}`TauCeti.FilteredFrobeniusModule.concentratedHomEquiv`: morphisms between two such
+  objects with the same jump are the intertwining linear maps.
+* {forward}`TauCeti.FilteredFrobeniusModule.concentratedTwistIso`: the twist by $`k` moves the jump
+  to $`j + k`.
 
 ## Main results
 
-* `TauCeti.FilteredFrobeniusModule.isSupportedIn_concentrated_iff`: the support of a nonzero
-  object with jump `j` is any interval containing `j`.
-* `TauCeti.FilteredFrobeniusModule.isGenerating_concentrated_iff`: generation is equivalent to
-  the image of `ψ` spanning `V`.
-* `TauCeti.FilteredFrobeniusModule.isGenerating_concentrated_toSemilinearMap`: the free rank-one
-  object `W` with `φ^j = σ` is generating.
+* {forward}`TauCeti.FilteredFrobeniusModule.isSupportedIn_concentrated_iff`: the support of a
+  nonzero object with jump $`j` is any interval containing $`j`.
+* {forward}`TauCeti.FilteredFrobeniusModule.isGenerating_concentrated_iff`: generation is equivalent
+  to the image of $`\psi` spanning $`V`.
+* {forward}`TauCeti.FilteredFrobeniusModule.isGenerating_concentrated_toSemilinearMap`: the free
+  rank-one object $`W` with $`\varphi^j = \sigma` is generating.
 
 ## References
 
-* J.-M. Fontaine and G. Laffaille, *Construction de représentations p-adiques*, Ann. Sci. École
+* J.-M. Fontaine and G. Laffaille, _Construction de représentations p-adiques_, Ann. Sci. École
   Norm. Sup. (4) 15 (1982), §§1.2 and 4.
 -/
 
@@ -59,9 +63,9 @@ namespace TauCeti.FilteredFrobeniusModule
 variable {W : Type u} [CommRing W] {σ : W →+* W} (ϖ : W)
 variable {V V' : Type v} [AddCommGroup V] [Module W V] [AddCommGroup V'] [Module W V']
 
-/-- The filtered Frobenius module on `V` with a single filtration jump in degree `j`:
-`Fil^i = V` for `i ≤ j` and `Fil^i = 0` for `i > j`, with `φ^i = ϖ ^ (j - i) • ψ` for `i ≤ j`
-and `φ^i = 0` for `i > j`. -/
+/-- The filtered Frobenius module on {lean}`V` with a single filtration jump in degree {lean}`j`:
+$`\operatorname{Fil}^i = V` for $`i \le j` and $`\operatorname{Fil}^i = 0` for $`i > j`, with
+$`\varphi^i = \varpi^{j - i} \cdot \psi` for $`i \le j` and $`\varphi^i = 0` for $`i > j`. -/
 abbrev concentrated (ψ : V →ₛₗ[σ] V) (j : ℤ) : FilteredFrobeniusModule.{v} σ ϖ where
   toModuleCat := ModuleCat.of W V
   fil i := if i ≤ j then ⊤ else ⊥
@@ -83,7 +87,8 @@ abbrev concentrated (ψ : V →ₛₗ[σ] V) (j : ℤ) : FilteredFrobeniusModule
 
 variable {ϖ} (ψ : V →ₛₗ[σ] V) (ψ' : V' →ₛₗ[σ] V') (j : ℤ)
 
-/-- An element lies in `Fil^i` of the object with a single jump `j` iff `i ≤ j` or it is zero. -/
+/-- An element lies in $`\operatorname{Fil}^i` of the object with a single jump {lean}`j` iff
+$`i \le j` or it is zero. -/
 theorem mem_concentrated_fil_iff {i : ℤ} {x : V} :
     x ∈ (concentrated ϖ ψ j).fil i ↔ i ≤ j ∨ x = 0 := by
   by_cases h : i ≤ j <;> simp [h]
@@ -105,13 +110,13 @@ theorem concentrated_phi_of_lt {i : ℤ} (h : j < i) (x : V) (hx) :
     (concentrated ϖ ψ j).phi i ⟨x, hx⟩ = 0 := by
   simp [not_le.2 h]
 
-/-- An object with a single jump `j` is supported in every interval containing `j`. -/
+/-- An object with a single jump {lean}`j` is supported in every interval containing {lean}`j`. -/
 theorem isSupportedIn_concentrated {a b : ℤ} (ha : a ≤ j) (hb : j ≤ b) :
     (concentrated ϖ ψ j).IsSupportedIn a b :=
   (isSupportedIn_iff _ a b).2
     ⟨concentrated_fil_of_le ψ j ha, concentrated_fil_of_lt ψ j (by omega)⟩
 
-/-- A nonzero object with a single jump `j` is supported in `[a, b]` iff `a ≤ j ≤ b`. -/
+/-- A nonzero object with a single jump {lean}`j` is supported in $`[a, b]` iff $`a \le j \le b`. -/
 theorem isSupportedIn_concentrated_iff [Nontrivial V] {a b : ℤ} :
     (concentrated ϖ ψ j).IsSupportedIn a b ↔ a ≤ j ∧ j ≤ b := by
   rw [isSupportedIn_iff]
@@ -124,14 +129,14 @@ theorem isSupportedIn_concentrated_iff [Nontrivial V] {a b : ℤ} :
     rw [concentrated_fil_of_le ψ j (by omega)] at hb
     exact top_ne_bot hb
 
-/-- The range of the divided Frobenius map in degree `j` is the range of `ψ`. -/
+/-- The range of the divided Frobenius map in degree {lean}`j` is the range of {lean}`ψ`. -/
 theorem range_concentrated_phi_self :
     Set.range ((concentrated ϖ ψ j).phi j) = Set.range ψ := by
   ext y
   refine ⟨fun ⟨⟨x, hx⟩, hy⟩ => ⟨x, by simpa using hy⟩, fun ⟨x, hy⟩ => ?_⟩
   exact ⟨⟨x, by simp⟩, by simpa using hy⟩
 
-/-- An object with a single jump is generating iff the image of `ψ` spans `V`. -/
+/-- An object with a single jump is generating iff the image of {lean}`ψ` spans {lean}`V`. -/
 @[simp]
 theorem isGenerating_concentrated_iff :
     (concentrated ϖ ψ j).IsGenerating ↔ Submodule.span W (Set.range ψ) = ⊤ := by
@@ -148,7 +153,8 @@ theorem not_isGenerating_concentrated_zero [Nontrivial V] :
   rw [isGenerating_concentrated_iff, h0, Submodule.span_zero_singleton]
   exact bot_ne_top
 
-/-- The free rank-one object `W` with `φ^j = σ` is generating, since `σ 1 = 1`. -/
+/-- The free rank-one object {lean}`W` with $`\varphi^j = \sigma` is generating, since
+{lean}`σ 1 = 1`. -/
 theorem isGenerating_concentrated_toSemilinearMap :
     (concentrated ϖ σ.toSemilinearMap j).IsGenerating := by
   rw [isGenerating_concentrated_iff, eq_top_iff, ← Ideal.span_singleton_one]
@@ -170,14 +176,14 @@ def concentratedHom (f : V →ₗ[W] V') (hf : ∀ x, f (ψ x) = ψ' (f x)) :
 theorem concentratedHom_hom (f : V →ₗ[W] V') (hf : ∀ x, f (ψ x) = ψ' (f x)) :
     (concentratedHom (ϖ := ϖ) ψ ψ' j f hf).hom = f := (rfl)
 
-/-- A morphism between objects with the same single jump `j` intertwines the semilinear
+/-- A morphism between objects with the same single jump {lean}`j` intertwines the semilinear
 endomorphisms. -/
 theorem Hom.hom_apply_concentrated (f : concentrated ϖ ψ j ⟶ concentrated ϖ ψ' j) (x : V) :
     f.hom (ψ x) = ψ' (f.hom x) := by
   simpa using f.hom_phi j x (by simp)
 
-/-- Morphisms between objects with the same single jump `j` are the linear maps intertwining the
-semilinear endomorphisms. -/
+/-- Morphisms between objects with the same single jump {lean}`j` are the linear maps intertwining
+the semilinear endomorphisms. -/
 def concentratedHomEquiv :
     (concentrated ϖ ψ j ⟶ concentrated ϖ ψ' j) ≃
       {f : V →ₗ[W] V' // ∀ x, f (ψ x) = ψ' (f x)} where
@@ -194,8 +200,8 @@ theorem concentratedHomEquiv_apply_coe (f : concentrated ϖ ψ j ⟶ concentrate
 theorem concentratedHomEquiv_symm_apply_hom (f : {f : V →ₗ[W] V' // ∀ x, f (ψ x) = ψ' (f x)}) :
     ((concentratedHomEquiv (ϖ := ϖ) ψ ψ' j).symm f).hom = f.val := (rfl)
 
-/-- Twisting an object with a single jump `j` by `k` gives the object with the single jump
-`j + k`. -/
+/-- Twisting an object with a single jump {lean}`j` by {lean}`k` gives the object with the single
+jump $`j + k`. -/
 def concentratedTwistIso (k : ℤ) :
     (concentrated ϖ ψ j).twist k ≅ concentrated ϖ ψ (j + k) :=
   isoMk (LinearEquiv.refl W V) (fun i => by simp) fun i x hx => by

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Category.ModuleCat.Simple
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import TauCeti.CategoryTheory.Semisimple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional vector spaces are finite semisimple
@@ -19,8 +22,8 @@ decomposes along a basis as a finite biproduct of copies of the one-dimensional 
 
 ## Main results
 
-* `TauCeti.instIsFiniteSemisimpleCategoryFGModuleCat`: finite-dimensional vector spaces over a
-  division ring form a finite semisimple category.
+* {forward}`TauCeti.instIsFiniteSemisimpleCategoryFGModuleCat`: finite-dimensional vector spaces
+  over a division ring form a finite semisimple category.
 -/
 
 public section

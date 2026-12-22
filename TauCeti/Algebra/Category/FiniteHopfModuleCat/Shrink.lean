@@ -6,24 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.FiniteHopfModuleCat.RightRigid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of small models of finite Hopf modules
 
 A finite-dimensional module can have a carrier in a larger universe than its scalar field.
-`ofShrink` replaces it by an isomorphic module in the scalar field's universe. This file
-compares the contragredient of that small model with the small model of the original
-contragredient. The comparison intertwines the Hopf algebra actions, is natural in module
-maps, and preserves evaluation and coevaluation.
+{forward_lean (ns := TauCeti.FiniteHopfModuleCat)}`ofShrink` replaces it by an isomorphic module in
+the scalar field's universe. This file compares the contragredient of that small model with the
+small model of the original contragredient. The comparison intertwines the Hopf algebra actions, is
+natural in module maps, and preserves evaluation and coevaluation.
 
-The tensor comparison `shrinkTensorEquiv` and its coherence laws are in
-`FiniteHopfModuleCat/Monoidal.lean`, where only a bialgebra is required. The dual comparison is
-precomposition with the inverse shrinking equivalence; it uses the antipode action on functionals.
-Together these comparisons retain the tensor and right-dual data under universe reduction.
+The tensor comparison {forward_lean (ns := TauCeti.FiniteHopfModuleCat)}`shrinkTensorEquiv` and its
+coherence laws are in {module}`TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal`, where only a
+bialgebra is required. The dual comparison is precomposition with the inverse shrinking equivalence;
+it uses the antipode action on functionals. Together these comparisons retain the tensor and
+right-dual data under universe reduction.
 
-The construction specializes `BialgebraModule.dualCongr` and its coevaluation transport
-`BialgebraModule.tensorMap_comp_dualCoeval`, which uses dinaturality of the coevaluation tensor
-(`LinearMap.rTensor_coevaluationTensor`).
+The construction specializes
+{name (full := TauCeti.BialgebraModule.dualCongr)}`BialgebraModule.dualCongr` and its coevaluation
+transport
+{name (full := TauCeti.BialgebraModule.tensorMap_comp_dualCoeval)}`BialgebraModule.tensorMap_comp_dualCoeval`,
+which uses dinaturality of the coevaluation tensor ({name}`LinearMap.rTensor_coevaluationTensor`).
 -/
 
 public noncomputable section

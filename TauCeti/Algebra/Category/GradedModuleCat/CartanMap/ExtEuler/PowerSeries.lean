@@ -12,59 +12,70 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.Ext.EulerAdmissible
 public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.ProjectiveCover
 public import TauCeti.Algebra.Category.GradedModuleCat.LinearResolution.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbounded formal-power-series Cartan–Poincaré identities and linearity criteria
 
-Let `A` be a finite-dimensional nonnegatively graded algebra over a field `k`, let `Sᵢ` be an
-exhaustive family of finite-dimensional graded simples concentrated in internal degree zero, and
-let `C` be the graded Cartan matrix in a projective basis of classes `[A eᵢ]` and the simple-class
-basis `[Sⱼ]`.
+Let $`A` be a finite-dimensional nonnegatively graded algebra over a field $`k`, let $`S_i` be an
+exhaustive family of finite-dimensional graded simples concentrated in internal degree zero, and let
+$`C` be the graded Cartan matrix in a projective basis of classes $`[A e_i]` and the simple-class
+basis $`[S_j]`.
 
-Over an algebra of infinite global dimension (such as `k[ε]/(ε²)` with `deg ε > 0`, an exterior
-algebra, or a Koszul algebra of infinite global dimension), neither `IsGradedEulerAdmissibleOn` nor
-a uniform cohomological bound `IsGradedExtBoundedBy` holds. Nevertheless:
+Over an algebra of infinite global dimension (such as $`k[\varepsilon]/(\varepsilon^2)` with
+$`\deg \varepsilon > 0`, an exterior algebra, or a Koszul algebra of infinite global dimension),
+neither {name}`TauCeti.IsGradedEulerAdmissibleOn` nor a uniform cohomological bound
+{name}`TauCeti.IsGradedExtBoundedBy` holds. Nevertheless:
 
-1. Because `A` is nonnegatively graded, every entry of `C` is supported in nonnegative powers of `q`
-   (`TauCeti.coeff_gradedCartanMatrix_eq_zero_of_neg`), so coefficientwise truncation embeds `C`
-   into `Matrix I I (PowerSeries ℤ)`.
-2. Whenever the `Sᵢ` admit minimal graded projective resolutions with finite-dimensional terms (or
+1. Because $`A` is nonnegatively graded, every entry of $`C` is supported in nonnegative powers of
+   $`q` ({name}`TauCeti.coeff_gradedCartanMatrix_eq_zero_of_neg`), so coefficientwise truncation
+   embeds $`C` into {forward_lean}`Matrix I I (PowerSeries ℤ)`.
+2. Whenever the $`S_i` admit minimal graded projective resolutions with finite-dimensional terms (or
    linear resolutions), every pair of finite graded modules is ordinarily
-   `TauCeti.IsEulerAdmissible` on each fixed internal target shift, and the Alexander-graded Euler
-   formal power series `E_ps` of `TauCeti.bigradedExtPoincarePowerSeriesMatrix` satisfies
-   `C_psᵀ * E_ps = diagonal (fun i ↦ dim_k(eᵢ • (Sᵢ)₀))`.
-3. Comparing this identity with `C_psᵀ * P_tot(-q) = diagonal (fun i ↦ dim_k(eᵢ • (Sᵢ)₀))` over the
-   integral domain `PowerSeries ℤ`, where `P_tot(-q)` is the matrix of Maslov-graded Euler formal
-   power series `Bigraded.maslovEulerPowerSeries`, cancels `C_psᵀ` on the left and proves that
-   **simultaneous linearity of the minimal resolutions of the `Sᵢ` is equivalent to the unbounded
-   total-Ext Cartan–Poincaré identity**, with no cohomological global-dimension hypothesis.
-4. When the `Sᵢ` admit linear graded projective resolutions, `E_ps` coincides with the signed
-   diagonal Ext formal power-series matrix `P_diag(-q)`, giving
-   `C_psᵀ * P_diag(-q) = diagonal (fun i ↦ dim_k(eᵢ • (Sᵢ)₀))` and, when all diagonal idempotent
-   dimensions equal `1`, `P_diag(-q) = (C_psᵀ)⁻¹` in `Matrix I I (PowerSeries ℤ)`.
+   {name}`TauCeti.IsEulerAdmissible` on each fixed internal target shift, and the Alexander-graded
+   Euler formal power series $`E_{\mathrm{ps}}` of
+   {name}`TauCeti.bigradedExtPoincarePowerSeriesMatrix` satisfies
+   $`C_{\mathrm{ps}}^{T} E_{\mathrm{ps}} = \operatorname{diagonal}(i \mapsto \dim_k(e_i \cdot (S_i)_0))`.
+3. Comparing this identity with
+   $`C_{\mathrm{ps}}^{T} P_{\mathrm{tot}}(-q) = \operatorname{diagonal}(i \mapsto \dim_k(e_i \cdot (S_i)_0))`
+   over the integral domain {lean}`PowerSeries ℤ`, where $`P_{\mathrm{tot}}(-q)` is the matrix of
+   Maslov-graded Euler formal power series
+   {name (full := TauCeti.Bigraded.maslovEulerPowerSeries)}`Bigraded.maslovEulerPowerSeries`,
+   cancels $`C_{\mathrm{ps}}^{T}` on the left and proves that *simultaneous linearity of the minimal
+   resolutions of the $`S_i` is equivalent to the unbounded total-Ext Cartan–Poincaré identity*,
+   with no cohomological global-dimension hypothesis.
+4. When the $`S_i` admit linear graded projective resolutions, $`E_{\mathrm{ps}}` coincides with the
+   signed diagonal Ext formal power-series matrix $`P_{\mathrm{diag}}(-q)`, giving
+   $`C_{\mathrm{ps}}^{T} P_{\mathrm{diag}}(-q) = \operatorname{diagonal}(i \mapsto \dim_k(e_i \cdot (S_i)_0))`
+   and, when all diagonal idempotent dimensions equal $`1`,
+   $`P_{\mathrm{diag}}(-q) = (C_{\mathrm{ps}}^{T})^{-1}` in
+   {forward_lean}`Matrix I I (PowerSeries ℤ)`.
 
 ## Main results
 
-* `TauCeti.gradedCartanMatrix_trunc_transpose_mul_eulerPowerSeries_eq_diagonal`: the unbounded
-  formal-power-series identity `C_psᵀ * E_ps = diagonal (fun i ↦ dim_k(eᵢ • (Sᵢ)₀))` for minimal
-  resolutions.
-* `TauCeti.forall_isLinear_iff_cartan_poincare_maslovEulerPowerSeries` and
-  `TauCeti.forall_exists_isLinear_iff_cartan_poincare_maslovEulerPowerSeries`: linearity of the
-  resolutions of the graded simples is equivalent to the formal-power-series Cartan–Poincaré
+* {forward}`TauCeti.gradedCartanMatrix_trunc_transpose_mul_eulerPowerSeries_eq_diagonal`: the
+  unbounded formal-power-series identity
+  $`C_{\mathrm{ps}}^{T} E_{\mathrm{ps}} = \operatorname{diagonal}(i \mapsto \dim_k(e_i \cdot (S_i)_0))`
+  for minimal resolutions.
+* {forward}`TauCeti.forall_isLinear_iff_cartan_poincare_maslovEulerPowerSeries` and
+  {forward}`TauCeti.forall_exists_isLinear_iff_cartan_poincare_maslovEulerPowerSeries`: linearity of
+  the resolutions of the graded simples is equivalent to the formal-power-series Cartan–Poincaré
   identity for the total Ext Poincaré series, without finite global dimension.
-* `TauCeti.gradedCartanMatrix_trunc_transpose_mul_diagonalExtPowerSeries_eq_diagonal`,
-  `TauCeti.gradedCartanMatrix_trunc_transpose_mul_diagonalExtPowerSeries_eq_diagonal_finrank_end`,
-  and `TauCeti.diagonalExtPowerSeries_eq_inv_gradedCartanMatrix_trunc_transpose`: the unbounded
-  diagonal Ext formal-power-series Cartan–Poincaré identity and matrix-inverse formula.
+* {forward}`TauCeti.gradedCartanMatrix_trunc_transpose_mul_diagonalExtPowerSeries_eq_diagonal`,
+  {forward}`TauCeti.gradedCartanMatrix_trunc_transpose_mul_diagonalExtPowerSeries_eq_diagonal_finrank_end`,
+  and {forward}`TauCeti.diagonalExtPowerSeries_eq_inv_gradedCartanMatrix_trunc_transpose`: the
+  unbounded diagonal Ext formal-power-series Cartan–Poincaré identity and matrix-inverse formula.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
-  *Journal of the AMS* **9** (1996), Sections 1.2 and 2.11.
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
+  _Journal of the AMS_ *9* (1996), Sections 1.2 and 2.11.
 * L. Positselski, *The correspondence between Hilbert series of quadratically dual algebras does
-  not imply their having the Koszul property*, *Funct. Anal. Appl.* **29** (1995), 213--217.
-* Z. Dancso and A. Licata, *Koszul algebras and flow lattices*, *Journal of Combinatorial Theory,
-  Series A* **185** (2022), Section 2.2.
+  not imply their having the Koszul property*, _Funct. Anal. Appl._ *29* (1995), 213--217.
+* Z. Dancso and A. Licata, _Koszul algebras and flow lattices_, *Journal of Combinatorial Theory,
+  Series A* *185* (2022), Section 2.2.
 -/
 
 public section
@@ -314,13 +325,13 @@ private theorem cartan_eulerPowerSeries_eq_diagonal_aux
   exact hrhs.symm.trans (hcol.symm.trans hlhs)
 
 include hbP in
-/-- **The unbounded Cartan–Euler formal power-series identity.** Over a finite-dimensional
-nonnegatively graded algebra, let `Sᵢ` be an exhaustive degree-zero simple family with chosen
-minimal resolutions `rᵢ` having finite-dimensional terms. Then
-`C_psᵀ * E_ps = diagonal (fun i ↦ dim_k(eᵢ • (Sᵢ)₀))`, where `C_ps` truncates each entry of the
-graded Cartan matrix into `PowerSeries ℤ` and `E_ps` takes the Alexander-graded Euler formal power
-series of each entry of the full Ext Poincaré matrix. No cohomological global-dimension bound is
-assumed. -/
+/-- *The unbounded Cartan–Euler formal power-series identity.* Over a finite-dimensional
+nonnegatively graded algebra, let $`S_i` be an exhaustive degree-zero simple family with chosen
+minimal resolutions $`r_i` having finite-dimensional terms. Then
+$`C_{\mathrm{ps}}^{T} E_{\mathrm{ps}} = \operatorname{diagonal}(i \mapsto \dim_k(e_i \cdot (S_i)_0))`,
+where $`C_{\mathrm{ps}}` truncates each entry of the graded Cartan matrix into {lean}`PowerSeries ℤ`
+and $`E_{\mathrm{ps}}` takes the Alexander-graded Euler formal power series of each entry of the
+full Ext Poincaré matrix. No cohomological global-dimension bound is assumed. -/
 theorem gradedCartanMatrix_trunc_transpose_mul_eulerPowerSeries_eq_diagonal
     (r : ∀ i, GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 (S i).obj.grading)
     [∀ i n, Module.Finite k ((r i).X n)] (hr : ∀ i, (r i).IsMinimal)
@@ -344,13 +355,14 @@ theorem gradedCartanMatrix_trunc_transpose_mul_eulerPowerSeries_eq_diagonal
       (fun p hp ↦ hconc l p hp.ne) (hconc j) hb ha)
 
 include hbP in
-/-- **Linearity is the unbounded Cartan–Poincaré identity for the total Ext Poincaré series.** Let
-`P` be `TauCeti.bigradedExtPoincarePowerSeriesMatrix` of the `Sᵢ`, and apply
-`Bigraded.maslovEulerPowerSeries` entrywise to obtain `P_tot(-q)`, whose `(i, j)` entry has `n`-th
-coefficient `(-1)ⁿ dim_k (⨁ p, Extⁿ(Sᵢ, Sⱼ{p}))`. Chosen minimal resolutions with
-finite-dimensional terms are all linear if and only if
-`C_psᵀ * P_tot(-q) = diagonal (fun i ↦ dim_k(eᵢ • (Sᵢ)₀))`. No uniform cohomological Ext bound is
-needed. -/
+/-- *Linearity is the unbounded Cartan–Poincaré identity for the total Ext Poincaré series.* Let
+$`P` be {name}`TauCeti.bigradedExtPoincarePowerSeriesMatrix` of the $`S_i`, and apply
+{name}`Bigraded.maslovEulerPowerSeries` entrywise to obtain $`P_{\mathrm{tot}}(-q)`, whose $`(i, j)`
+entry has $`n`-th coefficient
+$`(-1)^n \dim_k \left(\bigoplus_p \operatorname{Ext}^n(S_i, S_j\{p\})\right)`. Chosen minimal
+resolutions with finite-dimensional terms are all linear if and only if
+$`C_{\mathrm{ps}}^{T} P_{\mathrm{tot}}(-q) = \operatorname{diagonal}(i \mapsto \dim_k(e_i \cdot (S_i)_0))`.
+No uniform cohomological Ext bound is needed. -/
 theorem forall_isLinear_iff_cartan_poincare_maslovEulerPowerSeries
     (r : ∀ i, GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 (S i).obj.grading)
     [∀ i n, Module.Finite k ((r i).X n)] (hr : ∀ i, (r i).IsMinimal)
@@ -411,11 +423,12 @@ theorem forall_isLinear_iff_cartan_poincare_maslovEulerPowerSeries
     exact (hiff i j).1 (congrFun (congrFun hreg i) j).symm
 
 include hbP in
-/-- **Linearity is the unbounded Cartan–Poincaré identity over a semisimple degree-zero part.** Over
-a finite-dimensional nonnegatively graded algebra with semisimple degree-zero part, every member of
-an exhaustive degree-zero simple family admits a linear graded projective resolution if and only if
-`C_psᵀ * P_tot(-q) = diagonal (fun i ↦ dim_k(eᵢ • (Sᵢ)₀))` in `Matrix I I (PowerSeries ℤ)`. No
-chosen resolutions or cohomological global-dimension bounds appear in the statement. -/
+/-- *Linearity is the unbounded Cartan–Poincaré identity over a semisimple degree-zero part.* Over a
+finite-dimensional nonnegatively graded algebra with semisimple degree-zero part, every member of an
+exhaustive degree-zero simple family admits a linear graded projective resolution if and only if
+$`C_{\mathrm{ps}}^{T} P_{\mathrm{tot}}(-q) = \operatorname{diagonal}(i \mapsto \dim_k(e_i \cdot (S_i)_0))`
+in {lean}`Matrix I I (PowerSeries ℤ)`. No chosen resolutions or cohomological global-dimension
+bounds appear in the statement. -/
 theorem forall_exists_isLinear_iff_cartan_poincare_maslovEulerPowerSeries
     [IsSemisimpleRing (𝒜 0)]
     (hneg : ∀ p < 0, 𝒜 p = ⊥)
@@ -445,12 +458,13 @@ theorem forall_exists_isLinear_iff_cartan_poincare_maslovEulerPowerSeries
   · exact fun hlin i ↦ ⟨r i, hlin i⟩
 
 include hbP in
-/-- **The unbounded diagonal-Ext Cartan–Poincaré formal power-series identity.** Suppose `A` is
-nonnegatively graded and every member of the exhaustive degree-zero simple family `Sᵢ` admits a
+/-- *The unbounded diagonal-Ext Cartan–Poincaré formal power-series identity.* Suppose {lean}`A` is
+nonnegatively graded and every member of the exhaustive degree-zero simple family $`S_i` admits a
 linear graded projective resolution (possibly of infinite length, with no minimality or semisimple
-degree-zero assumption). Let `P_diag` be the formal power-series matrix with `(i, j)` entry
-`∑ n, dim_k Extⁿ(Sᵢ, Sⱼ{n}) tⁿ`. Then
-`C_psᵀ * P_diag(-q) = diagonal (fun i ↦ dim_k(eᵢ • (Sᵢ)₀))`. -/
+degree-zero assumption). Let $`P_{\mathrm{diag}}` be the formal power-series matrix with $`(i, j)`
+entry $`\sum_n \dim_k \operatorname{Ext}^n(S_i, S_j\{n\}) t^n`. Then
+$`C_{\mathrm{ps}}^{T} P_{\mathrm{diag}}(-q) = \operatorname{diagonal}(i \mapsto \dim_k(e_i \cdot (S_i)_0))`.
+-/
 theorem gradedCartanMatrix_trunc_transpose_mul_diagonalExtPowerSeries_eq_diagonal
     (hlin : ∀ i, ∃ r : GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 (S i).obj.grading,
       r.IsLinear)
@@ -480,9 +494,10 @@ theorem gradedCartanMatrix_trunc_transpose_mul_diagonalExtPowerSeries_eq_diagona
     (hr i).eulerPowerSeries_bigradedExtPoincarePowerSeries_eq (hconc j) (h i j)]
 
 include hbP in
-/-- **The division-endomorphism correction to the unbounded Cartan–Poincaré identity.** When the
-idempotent projectives `A eᵢ` cover the degree-zero simples `Sᵢ`, the diagonal entries of the
-formal-power-series Cartan–Poincaré identity are the constants `dim_k End_A(Sᵢ)`. -/
+/-- *The division-endomorphism correction to the unbounded Cartan–Poincaré identity.* When the
+idempotent projectives $`A e_i` cover the degree-zero simples $`S_i`, the diagonal entries of the
+formal-power-series Cartan–Poincaré identity are the constants $`\dim_k \operatorname{End}_A(S_i)`.
+-/
 theorem gradedCartanMatrix_trunc_transpose_mul_diagonalExtPowerSeries_eq_diagonal_finrank_end
     [∀ i, IsSimpleModule A (S i).obj]
     {f : ∀ i, (Ideal.span {e i} : Ideal A) →ₗ[A] (S i).obj}
@@ -530,9 +545,9 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
       gradedFiniteProjectiveModules_ofIdeal_span_singleton (he i) (hI i)⟩)
 
 include hbP in
-/-- **The unbounded diagonal Ext Poincaré power-series matrix at `-t` is the inverse of the
-transposed graded Cartan matrix**: `P_diag(-t) = (C_psᵀ)⁻¹` in `Matrix I I (PowerSeries ℤ)`, with
-no uniform cohomological vanishing bound on Ext. -/
+/-- *The unbounded diagonal Ext Poincaré power-series matrix at $`-t` is the inverse of the
+transposed graded Cartan matrix*: $`P_{\mathrm{diag}}(-t) = (C_{\mathrm{ps}}^{T})^{-1}` in
+{lean}`Matrix I I (PowerSeries ℤ)`, with no uniform cohomological vanishing bound on Ext. -/
 theorem diagonalExtPowerSeries_eq_inv_gradedCartanMatrix_trunc_transpose
     (hlin : ∀ i, ∃ r : GradedProjectiveResolution.{uk, uA, uA, uA} 𝒜 (S i).obj.grading,
       r.IsLinear)

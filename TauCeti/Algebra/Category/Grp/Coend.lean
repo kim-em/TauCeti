@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.Grp.FunctorTensor
 public import TauCeti.CategoryTheory.Limits.Shapes.Coend.EssentiallySmall
 
+set_option doc.verso true
+
 /-!
 # Tensor diagrams of abelian-group-valued functors
 
@@ -25,7 +27,7 @@ universe w v u
 namespace TauCeti
 
 /-- Pairwise tensor product of a contravariant and a covariant functor to abelian groups.
-The resulting bifunctor sends `(i, j)` to `G(i) ⊗[ℤ] F(j)`. -/
+The resulting bifunctor sends $`(i, j)` to $`G(i) \otimes_{\mathbb{Z}} F(j)`. -/
 @[expose, implicit_reducible]
 noncomputable def tensorBifunctor (D : Type u) [Category.{v} D] :
     ((Dᵒᵖ ⥤ AddCommGrpCat.{w}) × (D ⥤ AddCommGrpCat.{w})) ⥤ Dᵒᵖ ⥤ D ⥤ AddCommGrpCat.{w} :=
@@ -38,7 +40,7 @@ section TensorBifunctor
 variable {D : Type u} [Category.{v} D]
   {G G' : Dᵒᵖ ⥤ AddCommGrpCat.{w}} {F F' : D ⥤ AddCommGrpCat.{w}}
 
-/-- At `(i, j)`, the tensor diagram is the ordinary tensor product of the two values. -/
+/-- At $`(i, j)`, the tensor diagram is the ordinary tensor product of the two values. -/
 lemma tensorBifunctor_obj_obj (i : Dᵒᵖ) (j : D) :
     (((tensorBifunctor D).obj (G, F)).obj i).obj j =
       AddCommGrpCat.of (G.obj i ⊗[ℤ] F.obj j) :=

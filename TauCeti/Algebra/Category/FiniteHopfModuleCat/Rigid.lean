@@ -7,52 +7,66 @@ module
 
 public import TauCeti.Algebra.Category.FiniteHopfModuleCat.RightRigid
 public import TauCeti.Algebra.HopfAlgebra.Module.LeftDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left duals of finite-dimensional Hopf algebra modules
 
-Let `H` be a Hopf algebra over a field `k` whose antipode `S` is bijective. This file equips the
-monoidal category `FiniteHopfModuleCat k H` of finite-dimensional `H`-modules with left duals,
-and so with a rigid structure. The left dual of `M` is its inverse-antipode contragredient
-`leftDual hS M`, the linear dual on which `H` acts by `(a φ)(m) = φ(S⁻¹(a) m)`. Its evaluation
-`M ⊗ ᘁM ⟶ 𝟙_` is `m ⊗ φ ↦ φ m`, which is `H`-linear by the identity `S⁻¹(a₂) a₁ = ε(a) 1`.
+Let $`H` be a Hopf algebra over a field $`k` whose antipode $`S` is bijective. This file equips the
+monoidal category {name (full := TauCeti.FiniteHopfModuleCat)}`FiniteHopfModuleCat` $`k` $`H` of
+finite-dimensional $`H`-modules with left duals, and so with a rigid structure. The left dual of
+$`M` is its inverse-antipode contragredient $`\operatorname{leftDual}(hS, M)`, the linear dual on
+which $`H` acts by $`(a \varphi)(m) = \varphi(S^{-1}(a) m)`. Its evaluation
+$`M \otimes {}^{\vee}M \to \mathbb{1}` is $`m \otimes \varphi \mapsto \varphi m`, which is
+$`H`-linear by the identity $`S^{-1}(a_2) a_1 = \varepsilon(a) 1`.
 
-The zigzag identities of `ᘁM` with `M` are transported, by `exactPairingCongrRight`, from the
-right duality of `ᘁM` with its contragredient `(ᘁM)ᘁ` along the evaluation isomorphism
-`M ≅ (ᘁM)ᘁ`, which is `H`-linear because the twists by `S⁻¹` and by `S` cancel. This is the same
-construction as for the left duals of finite-dimensional vector spaces in
-`FGModuleCat.leftExactPairing`.
+The zigzag identities of $`{}^{\vee}M` with $`M` are transported, by
+{name}`CategoryTheory.exactPairingCongrRight`, from the right duality of $`{}^{\vee}M` with its
+contragredient $`({}^{\vee}M)^{\vee}` along the evaluation isomorphism
+$`M \cong ({}^{\vee}M)^{\vee}`, which is $`H`-linear because the twists by $`S^{-1}` and by $`S`
+cancel. This is the same construction as for the left duals of finite-dimensional vector spaces in
+{name (scope := "TauCeti.Algebra.Category.FGModuleCat.Rigid")}`TauCeti.FGModuleCat.leftExactPairing`.
 
-The bijectivity of the antipode is an explicit hypothesis `hS`, and the left duals depend on it
-through the action of `S⁻¹`. The rigid structure `rigidCategory hS` is therefore a definition and
-not an instance; statements about its left duals install it locally. No commutativity,
-cocommutativity, or finite-dimensionality hypothesis is imposed on `H` for `rigidCategory`. The
-right duals are those of `instRightRigidCategory`.
+The bijectivity of the antipode is an explicit hypothesis hS, and the left duals depend on it
+through the action of $`S^{-1}`. The rigid structure
+{forward}`TauCeti.FiniteHopfModuleCat.rigidCategory` applied to hS is therefore a definition and not
+an instance; statements about its left duals install it locally. No commutativity, cocommutativity,
+or finite-dimensionality hypothesis is imposed on $`H` for
+{forward (full := TauCeti.FiniteHopfModuleCat.rigidCategory)}`rigidCategory`. The right duals are
+those of {name}`TauCeti.FiniteHopfModuleCat.instRightRigidCategory`.
 
-When `H` is cocommutative, `S` is involutive (`TauCeti.HopfAlgebra.antipode_bijective_of_isCocomm`)
-with `S⁻¹ = S`, so `cocommRigidCategory k H` specializes `rigidCategory` and `leftDualIsoDual`
-identifies `leftDual hS M` with `dual M` by the identity on linear functionals.
+When $`H` is cocommutative, $`S` is involutive
+({name}`TauCeti.HopfAlgebra.antipode_bijective_of_isCocomm`) with $`S^{-1} = S`, so
+{forward}`TauCeti.FiniteHopfModuleCat.cocommRigidCategory` for $`k` and $`H` specializes
+{forward (full := TauCeti.FiniteHopfModuleCat.rigidCategory)}`rigidCategory` and
+{forward (full := TauCeti.FiniteHopfModuleCat.leftDualIsoDual)}`leftDualIsoDual` identifies
+{forward}`TauCeti.FiniteHopfModuleCat.leftDual` of the hypothesis hS and $`M` with
+$`\operatorname{dual}(M)` by the identity on linear functionals.
 
 ## Main declarations
 
-* `TauCeti.FiniteHopfModuleCat.leftDual`: the inverse-antipode contragredient of a
+* {forward}`TauCeti.FiniteHopfModuleCat.leftDual`: the inverse-antipode contragredient of a
   finite-dimensional module.
-* `TauCeti.FiniteHopfModuleCat.leftDualEvalIso`: the evaluation isomorphism `M ≅ (ᘁM)ᘁ`.
-* `TauCeti.FiniteHopfModuleCat.leftDualEvaluation` and
-  `TauCeti.FiniteHopfModuleCat.leftDualCoevaluation`: evaluation `M ⊗ ᘁM ⟶ 𝟙_` and
-  coevaluation `𝟙_ ⟶ ᘁM ⊗ M`.
-* `TauCeti.FiniteHopfModuleCat.leftExactPairing`: the inverse-antipode contragredient is an
+* {forward}`TauCeti.FiniteHopfModuleCat.leftDualEvalIso`: the evaluation isomorphism
+  $`M \cong ({}^{\vee}M)^{\vee}`.
+* {forward}`TauCeti.FiniteHopfModuleCat.leftDualEvaluation` and
+  {forward}`TauCeti.FiniteHopfModuleCat.leftDualCoevaluation`: evaluation
+  $`M \otimes {}^{\vee}M \to \mathbb{1}` and coevaluation $`\mathbb{1} \to {}^{\vee}M \otimes M`.
+* {forward}`TauCeti.FiniteHopfModuleCat.leftExactPairing`: the inverse-antipode contragredient is an
   exact left dual.
-* `TauCeti.FiniteHopfModuleCat.rigidCategory`: finite-dimensional modules over a Hopf algebra
-  with bijective antipode form a rigid monoidal category.
-* `TauCeti.FiniteHopfModuleCat.leftDualIsoDual` and
-  `TauCeti.FiniteHopfModuleCat.cocommRigidCategory`: for cocommutative `H`, the isomorphism
-  `leftDual hS M ≅ dual M` (`S⁻¹ = S`) and the specialized rigid structure.
+* {forward}`TauCeti.FiniteHopfModuleCat.rigidCategory`: finite-dimensional modules over a Hopf
+  algebra with bijective antipode form a rigid monoidal category.
+* {forward}`TauCeti.FiniteHopfModuleCat.leftDualIsoDual` and
+  {forward}`TauCeti.FiniteHopfModuleCat.cocommRigidCategory`: for cocommutative $`H`, the
+  isomorphism $`\operatorname{leftDual}(hS, M) \cong \operatorname{dual}(M)` ($`S^{-1} = S`) and the
+  specialized rigid structure.
 
 ## References
 
-See C. Kassel, *Quantum Groups*, Chapter XIV, and Etingof--Gelaki--Nikshych--Ostrik,
-*Tensor Categories*, Section 2.10, for left and right duals of modules over a Hopf algebra.
+See C. Kassel, _Quantum Groups_, Chapter XIV, and Etingof--Gelaki--Nikshych--Ostrik,
+_Tensor Categories_, Section 2.10, for left and right duals of modules over a Hopf algebra.
 -/
 
 public noncomputable section
@@ -72,7 +86,7 @@ section BijectiveAntipode
 variable (hS : Function.Bijective (HopfAlgebra.antipode k : H →ₗ[k] H))
 
 /-- The inverse-antipode contragredient of a finite-dimensional module: its linear dual, on
-which `H` acts through the inverse of the antipode. -/
+which {lean}`H` acts through the inverse of the antipode. -/
 -- Expose the body so that the carrier is definitionally the contragredient carrier, while the
 -- semireducible definition keeps instance search on the category's own module instances.
 @[expose]
@@ -98,9 +112,9 @@ theorem leftDualEvalIso_inv_hom (M : FiniteHopfModuleCat k H) :
     (leftDualEvalIso hS M).inv.hom.hom = (leftDualEvalEquiv k H M hS).symm.toLinearMap :=
   LinearEquiv.toFiniteHopfModuleCatIso_inv_hom _
 
-/-- Evaluation `m ⊗ φ ↦ φ m` of the inverse-antipode contragredient, as a morphism
-`M ⊗ ᘁM ⟶ 𝟙_`: the evaluation of the right duality of `ᘁM`, precomposed with the
-evaluation isomorphism. -/
+/-- Evaluation $`m \otimes \varphi \mapsto \varphi m` of the inverse-antipode contragredient, as a
+morphism $`M \otimes {}^{\vee}M \to \mathbb{1}`: the evaluation of the right duality of
+$`{}^{\vee}M`, precomposed with the evaluation isomorphism. -/
 def leftDualEvaluation (M : FiniteHopfModuleCat k H) :
     M ⊗ leftDual hS M ⟶ 𝟙_ (FiniteHopfModuleCat k H) :=
   (leftDualEvalIso hS M).hom ▷ leftDual hS M ≫ dualEvaluation (leftDual hS M)
@@ -115,14 +129,14 @@ theorem leftDualEvaluation_tmul (M : FiniteHopfModuleCat k H) (m : M) (φ : left
   -- The carrier of `leftDual hS M` is definitionally `LeftDual k H M hS`, but not syntactically.
   exact congrArg _ (dualEquiv_leftDualEvalEquiv_apply k H M hS m φ)
 
-/-- Coevaluation into the tensor product of the inverse-antipode contragredient with the
-module, as a morphism `𝟙_ ⟶ ᘁM ⊗ M`: the coevaluation of the right duality of `ᘁM`, followed
-by the inverse evaluation isomorphism on the second factor. -/
+/-- Coevaluation into the tensor product of the inverse-antipode contragredient with the module, as
+a morphism $`\mathbb{1} \to {}^{\vee}M \otimes M`: the coevaluation of the right duality of
+$`{}^{\vee}M`, followed by the inverse evaluation isomorphism on the second factor. -/
 def leftDualCoevaluation (M : FiniteHopfModuleCat k H) :
     𝟙_ (FiniteHopfModuleCat k H) ⟶ leftDual hS M ⊗ M :=
   dualCoevaluation (leftDual hS M) ≫ leftDual hS M ◁ (leftDualEvalIso hS M).inv
 
-/-- The underlying map of the left coevaluation is the module-level coevaluation `dualCoeval`
+/-- The underlying map of the left coevaluation is the module-level coevaluation {name}`dualCoeval`
 of the inverse-antipode contragredient, followed by inverse evaluation on the second factor. -/
 @[simp]
 theorem leftDualCoevaluation_hom_hom (M : FiniteHopfModuleCat k H) :
@@ -136,8 +150,8 @@ theorem leftDualCoevaluation_hom_hom (M : FiniteHopfModuleCat k H) :
   rfl
 
 /-- The inverse-antipode contragredient is an exact left dual of a finite-dimensional module.
-The zigzag identities are transported by `exactPairingCongrRight` from the right duality of
-`ᘁM` along the evaluation isomorphism `M ≅ (ᘁM)ᘁ`. -/
+The zigzag identities are transported by {name}`exactPairingCongrRight` from the right duality of
+$`{}^{\vee}M` along the evaluation isomorphism $`M \cong ({}^{\vee}M)^{\vee}`. -/
 @[instance_reducible]
 def leftExactPairing (M : FiniteHopfModuleCat k H) : ExactPairing (leftDual hS M) M where
   evaluation' := leftDualEvaluation hS M
@@ -148,10 +162,11 @@ def leftExactPairing (M : FiniteHopfModuleCat k H) : ExactPairing (leftDual hS M
     (exactPairingCongrRight (leftDualEvalIso hS M)).coevaluation_evaluation'
 
 /-- Finite-dimensional modules over a Hopf algebra with bijective antipode form a rigid monoidal
-category. The left dual of `M` is its inverse-antipode contragredient `leftDual hS M`, with
-evaluation `leftDualEvaluation` and coevaluation `leftDualCoevaluation`. The right duals are the
-contragredients of `instRightRigidCategory`. Not an instance, as the left duals depend on the
-explicit bijectivity hypothesis `hS`. -/
+category. The left dual of $`M` is its inverse-antipode contragredient
+{forward}`TauCeti.FiniteHopfModuleCat.leftDual` of the hypothesis hS and $`M`, with evaluation
+{name}`leftDualEvaluation` and coevaluation {name}`leftDualCoevaluation`. The right duals are the
+contragredients of {name}`instRightRigidCategory`. Not an instance, as the left duals depend on the
+explicit bijectivity hypothesis {lean}`hS`. -/
 @[expose, instance_reducible]
 def rigidCategory : RigidCategory (FiniteHopfModuleCat k H) where
   toRightRigidCategory := instRightRigidCategory
@@ -164,14 +179,14 @@ theorem rigidCategory_leftDual (M : FiniteHopfModuleCat k H) :
     (ᘁM) = leftDual hS M :=
   (rfl)
 
-/-- The evaluation of the chosen left dual is `leftDualEvaluation`. -/
+/-- The evaluation of the chosen left dual is {name}`leftDualEvaluation`. -/
 @[simp]
 theorem rigidCategory_evaluation (M : FiniteHopfModuleCat k H) :
     letI := rigidCategory hS
     ε_ (ᘁM) M = leftDualEvaluation hS M :=
   (rfl)
 
-/-- The coevaluation of the chosen left dual is `leftDualCoevaluation`. -/
+/-- The coevaluation of the chosen left dual is {name}`leftDualCoevaluation`. -/
 @[simp]
 theorem rigidCategory_coevaluation (M : FiniteHopfModuleCat k H) :
     letI := rigidCategory hS
@@ -188,30 +203,31 @@ section LeftDualIsoDual
 
 variable (hS : Function.Bijective (HopfAlgebra.antipode k : H →ₗ[k] H))
 
-/-- Over a cocommutative Hopf algebra, `S⁻¹ = S`, so the identity on underlying linear functionals
-is an isomorphism `leftDual hS M ≅ dual M` in `FiniteHopfModuleCat k H`. -/
+/-- Over a cocommutative Hopf algebra, $`S^{-1} = S`, so the identity on underlying linear
+functionals is an isomorphism {lean}`leftDual hS M ≅ dual M` in {lean}`FiniteHopfModuleCat k H`. -/
 def leftDualIsoDual (M : FiniteHopfModuleCat k H) : leftDual hS M ≅ dual M :=
   (leftDualEquivDual k H M hS).toFiniteHopfModuleCatIso
 
-/-- The underlying map of `leftDualIsoDual` is `leftDualEquivDual`. -/
+/-- The underlying map of {name}`leftDualIsoDual` is {name}`leftDualEquivDual`. -/
 @[simp]
 theorem leftDualIsoDual_hom_hom (M : FiniteHopfModuleCat k H) :
     (leftDualIsoDual hS M).hom.hom.hom = (leftDualEquivDual k H M hS).toLinearMap :=
   LinearEquiv.toFiniteHopfModuleCatIso_hom_hom _
 
-/-- The underlying map of the inverse of `leftDualIsoDual` is the inverse of `leftDualEquivDual`. -/
+/-- The underlying map of the inverse of {name}`leftDualIsoDual` is the inverse of
+{name}`leftDualEquivDual`. -/
 @[simp]
 theorem leftDualIsoDual_inv_hom (M : FiniteHopfModuleCat k H) :
     (leftDualIsoDual hS M).inv.hom.hom = (leftDualEquivDual k H M hS).symm.toLinearMap :=
   LinearEquiv.toFiniteHopfModuleCatIso_inv_hom _
 
-/-- `leftDualIsoDual` preserves underlying linear functionals. -/
+/-- {name}`leftDualIsoDual` preserves underlying linear functionals. -/
 theorem dualEquiv_leftDualIsoDual_hom_apply (M : FiniteHopfModuleCat k H) (φ : leftDual hS M) :
     dualEquiv k H M ((leftDualIsoDual hS M).hom.hom.hom φ) = leftDualEquiv k H M hS φ := by
   rw [leftDualIsoDual_hom_hom]
   exact dualEquiv_leftDualEquivDual k H M hS φ
 
-/-- The inverse of `leftDualIsoDual` preserves underlying linear functionals. -/
+/-- The inverse of {name}`leftDualIsoDual` preserves underlying linear functionals. -/
 theorem leftDualEquiv_leftDualIsoDual_inv_apply (M : FiniteHopfModuleCat k H) (φ : dual M) :
     leftDualEquiv k H M hS ((leftDualIsoDual hS M).inv.hom.hom φ) = dualEquiv k H M φ := by
   rw [leftDualIsoDual_inv_hom]
@@ -221,7 +237,7 @@ end LeftDualIsoDual
 
 variable (k H) in
 /-- The rigid structure on finite-dimensional modules over a cocommutative Hopf algebra: right duals
-are `S`-contragredients and left duals are `S⁻¹`-contragredients, using bijectivity of the
+are $`S`-contragredients and left duals are $`S^{-1}`-contragredients, using bijectivity of the
 involutive antipode. -/
 abbrev cocommRigidCategory : RigidCategory (FiniteHopfModuleCat k H) :=
   rigidCategory HopfAlgebra.antipode_bijective_of_isCocomm

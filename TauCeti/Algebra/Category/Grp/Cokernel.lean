@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 import Mathlib.Algebra.Category.Grp.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Cokernels of homomorphisms of commutative groups
 
@@ -43,7 +45,7 @@ theorem comp_eq_one_comp_of_range_le_ker (h : f.hom.range ≤ g.hom.ker) :
   (comp_eq_one_of_range_le_ker h).trans (one_comp g).symm
 
 /-- In commutative groups, a surjective homomorphism with kernel equal to the image of
-`f` is the coequalizer of `f` and the trivial homomorphism. -/
+{lean}`f` is the coequalizer of {lean}`f` and the trivial homomorphism. -/
 noncomputable def isColimitCoforkOfRangeEqKer (f : A ⟶ B) (g : B ⟶ C)
     (h : f.hom.range = g.hom.ker) (hs : Function.Surjective g) :
     IsColimit (Cofork.ofπ g (f := f) (g := 1) (comp_eq_one_comp_of_range_le_ker h.le)) := by

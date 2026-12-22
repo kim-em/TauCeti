@@ -11,55 +11,68 @@ public import TauCeti.LinearAlgebra.Dual.RightAction
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Algebra.Module.GradedModule.Dual.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded duals twisted by an anti-homomorphism
 
-Let `A` be a `k`-algebra with homogeneous pieces `𝒜 : ℤ → Submodule k A`, and let
-`ω : A →ₐ[k] Aᵐᵒᵖ` be an anti-homomorphism of degree zero: `ω(𝒜 i) ⊆ 𝒜 i`. For a graded
-`A`-module `M` that is finite over `k`, the linear dual
+Let $`A` be a $`k`-algebra with homogeneous pieces
+$`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(k, A)`, and let $`\omega`, a $`k`-algebra
+homomorphism from $`A` to $`A^{\mathrm{op}}`, be an anti-homomorphism of degree zero:
+$`\omega(\mathcal{A} i) \subseteq \mathcal{A} i`. For a graded $`A`-module $`M` that is finite over
+$`k`, the linear dual
 
-`M^⊛ = Hom_k(M, k) = ⨁_d Hom_k(M_(-d), k)`,
+$`M^{\circledast} = \operatorname{Hom}_k(M, k) = \bigoplus_d \operatorname{Hom}_k(M_{-d}, k)`,
 
-with a functional of degree `d` supported on `M_(-d)`, is again a graded `A`-module for the action
-`(a • f)(m) = f(ω(a) • m)` (`TauCeti.GradedModuleCat.twistedDual`). The anti-homomorphism is what
-makes this a left action. For a quiver Hecke algebra `ω` is the anti-involution fixing the
-generators, and `M ↦ M^⊛` is the duality of Khovanov and Lauda on finite-dimensional graded
-modules, used to single out the self-dual shift of each graded simple module.
+with a functional of degree $`d` supported on $`M_{-d}`, is again a graded $`A`-module for the
+action $`(a \cdot f)(m) = f(\omega(a) \cdot m)` ({forward}`TauCeti.GradedModuleCat.twistedDual`).
+The anti-homomorphism is what makes this a left action. For a quiver Hecke algebra $`\omega` is the
+anti-involution fixing the generators, and $`M \mapsto M^{\circledast}` is the duality of Khovanov
+and Lauda on finite-dimensional graded modules, used to single out the self-dual shift of each
+graded simple module.
 
-The construction is contravariant in `M` (`TauCeti.GradedModuleCat.twistedDualMap`), turns the
-shift `M{s}` into `M^⊛{-s}` (`TauCeti.GradedModuleCat.twistedDualShiftIso`), and is an involution
-up to isomorphism when `ω` is, on modules finite projective over `k`
-(`TauCeti.GradedModuleCat.twistedDualTwistedDualIso`). It inverts graded dimensions: over a field,
-for `e` of degree zero fixed by `ω`, the subspace `e • (M^⊛)_d` is the range of the transpose of
-the action of `e` on `M_(-d)`, so the graded dimension of `e • M^⊛` is that of `e • M` with `q`
-replaced by `q⁻¹` (`TauCeti.GradedModuleCat.smulGradedDimension_twistedDual`). Applied to the
-idempotents `e(𝐢)` of a quiver Hecke algebra, this says that the character of `M^⊛` is the bar
-conjugate of the character of `M`.
+The construction is contravariant in $`M` ({forward}`TauCeti.GradedModuleCat.twistedDualMap`), turns
+the shift $`M\{s\}` into $`M^{\circledast}\{-s\}`
+({forward}`TauCeti.GradedModuleCat.twistedDualShiftIso`), and is an involution up to isomorphism
+when $`\omega` is, on modules finite projective over $`k`
+({forward}`TauCeti.GradedModuleCat.twistedDualTwistedDualIso`). It inverts graded dimensions: over a
+field, for $`e` of degree zero fixed by $`\omega`, the subspace $`e \cdot (M^{\circledast})_d` is
+the range of the transpose of the action of $`e` on $`M_{-d}`, so the graded dimension of
+$`e \cdot M^{\circledast}` is that of $`e \cdot M` with $`q` replaced by $`q^{-1}`
+({forward}`TauCeti.GradedModuleCat.smulGradedDimension_twistedDual`). Applied to the idempotents
+$`e(\mathbf{i})` of a quiver Hecke algebra, this says that the character of $`M^{\circledast}` is
+the bar conjugate of the character of $`M`.
 
-The anti-homomorphism may be given as any `AlgHomClass`, for instance an anti-automorphism
-`A ≃ₐ[k] Aᵐᵒᵖ`.
+The anti-homomorphism may be given as any {name}`AlgHomClass`, for instance an anti-automorphism
+given as a $`k`-algebra isomorphism from $`A` to $`A^{\mathrm{op}}`.
 
 ## Main definitions
 
-* `TauCeti.GradedModuleCat.TwistedDual`: the ungraded `A`-module `Hom_k(M, k)` twisted by `ω`.
-* `TauCeti.GradedModuleCat.twistedDual`: the graded module `M^⊛`.
-* `TauCeti.GradedModuleCat.twistedDualMap`: the transpose `N^⊛ ⟶ M^⊛` of a morphism `M ⟶ N`.
-* `TauCeti.GradedModuleCat.twistedDualShiftIso`: the isomorphism `(M{s})^⊛ ≅ M^⊛{-s}`.
-* `TauCeti.GradedModuleCat.twistedDualTwistedDualIso`: the evaluation isomorphism `M ≅ M^⊛⊛`.
+* {forward}`TauCeti.GradedModuleCat.TwistedDual`: the ungraded $`A`-module
+  $`\operatorname{Hom}_k(M, k)` twisted by $`\omega`.
+* {forward}`TauCeti.GradedModuleCat.twistedDual`: the graded module $`M^{\circledast}`.
+* {forward}`TauCeti.GradedModuleCat.twistedDualMap`: the transpose
+  $`N^{\circledast} \longrightarrow M^{\circledast}` of a morphism $`M \longrightarrow N`.
+* {forward}`TauCeti.GradedModuleCat.twistedDualShiftIso`: the isomorphism
+  $`(M\{s\})^{\circledast} \cong M^{\circledast}\{-s\}`.
+* {forward}`TauCeti.GradedModuleCat.twistedDualTwistedDualIso`: the evaluation isomorphism
+  $`M \cong M^{\circledast\circledast}`.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.mem_twistedDual_piece_iff`: a functional of degree `d` vanishes on
-  every homogeneous piece of `M` except `M_(-d)`.
-* `TauCeti.GradedModuleCat.smulGradedDimension_twistedDual`: `gdim(e • M^⊛)` is the bar conjugate
-  of `gdim(e • M)`.
+* {forward}`TauCeti.GradedModuleCat.mem_twistedDual_piece_iff`: a functional of degree $`d` vanishes
+  on every homogeneous piece of $`M` except $`M_{-d}`.
+* {forward}`TauCeti.GradedModuleCat.smulGradedDimension_twistedDual`:
+  $`\operatorname{gdim}(e \cdot M^{\circledast})` is the bar conjugate of
+  $`\operatorname{gdim}(e \cdot M)`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
-  Represent. Theory 13 (2009), 309–347, for the duality `⊛` on graded modules over quiver Hecke
-  algebras.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
+  Represent. Theory 13 (2009), 309–347, for the duality $`\circledast` on graded modules over quiver
+  Hecke algebras.
 -/
 
 public section
@@ -81,9 +94,9 @@ variable {k : Type uk} [CommRing k] {A : Type uA} [Ring A] [Algebra k A]
 
 section Module
 
-/-- The linear dual `Hom_k(M, k)` of an `A`-module `M`, on which `A` acts through the
-anti-homomorphism `ω` by `(a • f)(m) = f(ω(a) • m)`. The anti-homomorphism is what makes this a
-left action. -/
+/-- The linear dual $`\operatorname{Hom}_k(M, k)` of an {lean}`A`-module {lean}`M`, on which
+{lean}`A` acts through the anti-homomorphism $`\omega` by $`(a \cdot f)(m) = f(\omega(a) \cdot m)`.
+The anti-homomorphism is what makes this a left action. -/
 def TwistedDual (_ω : A →ₐ[k] Aᵐᵒᵖ) (M : Type v) [AddCommGroup M] [Module k M] :
     Type (max v uk) :=
   Module.Dual k M
@@ -103,7 +116,7 @@ instance : LinearMapClass (TwistedDual ω M) k M k :=
 
 variable {M ω}
 
-/-- Functionals on `M` are determined by their values. -/
+/-- Functionals on {lean}`M` are determined by their values. -/
 @[ext]
 theorem ext {φ ψ : TwistedDual ω M} (h : ∀ m, φ m = ψ m) : φ = ψ :=
   DFunLike.ext _ _ h
@@ -124,7 +137,7 @@ theorem smul_apply_base (c : k) (φ : TwistedDual ω M) (m : M) : (c • φ) m =
   (rfl)
 
 variable (ω M) in
-/-- The twisted dual is the linear dual as a `k`-module. -/
+/-- The twisted dual is the linear dual as a {lean}`k`-module. -/
 def toDual : TwistedDual ω M ≃ₗ[k] Module.Dual k M :=
   LinearEquiv.refl k (Module.Dual k M)
 
@@ -142,7 +155,8 @@ instance : Module A (TwistedDual ω M) :=
   letI := Module.compHom (Module.Dual k M) ((linearMapOpAction k M k).comp ω.toRingHom)
   inferInstanceAs (Module A (Module.Dual k M))
 
-/-- `A` acts on the twisted dual through `ω`: `(a • f)(m) = f(ω(a) • m)`. -/
+/-- {lean}`A` acts on the twisted dual through {lean}`ω`: $`(a \cdot f)(m) = f(\omega(a) \cdot m)`.
+-/
 @[simp]
 theorem smul_apply (a : A) (φ : TwistedDual ω M) (m : M) : (a • φ) m = φ (unop (ω a) • m) :=
   linearMapOpAction_apply_apply k M k (ω a) φ m
@@ -160,8 +174,8 @@ end Module
 
 variable {𝒜 : ℤ → Submodule k A} {F : Type*} [FunLike F A Aᵐᵒᵖ] [AlgHomClass F k A Aᵐᵒᵖ] (ω : F)
 
-/-- For `ω` of degree zero, the twisted action on the graded dual raises degrees as the action
-of `A` does. -/
+/-- For {lean}`ω` of degree zero, the twisted action on the graded dual raises degrees as the action
+of {lean}`A` does. -/
 theorem gradedSMul_twistedDual
     (hω : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, a ∈ 𝒜 i → unop (ω a) ∈ 𝒜 i) (M : GradedModuleCat.{v} 𝒜)
     (hD : {p | M.grading.dualPiece p ≠ ⊥}.Finite) :
@@ -180,9 +194,10 @@ theorem gradedSMul_twistedDual
 
 variable (hω : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, a ∈ 𝒜 i → unop (ω a) ∈ 𝒜 i)
 
-/-- The **twisted graded dual** `M^⊛` of a graded module `M` finite over `k`: the linear dual
-`Hom_k(M, k)`, graded with the functionals supported on `M_(-d)` in degree `d`, on which `A` acts
-through the anti-homomorphism `ω` by `(a • f)(m) = f(ω(a) • m)`. -/
+/-- The *twisted graded dual* $`M^{\circledast}` of a graded module {lean}`M` finite over {lean}`k`:
+the linear dual $`\operatorname{Hom}_k(M, k)`, graded with the functionals supported on $`M_{-d}` in
+degree $`d`, on which {lean}`A` acts through the anti-homomorphism {lean}`ω` by
+$`(a \cdot f)(m) = f(\omega(a) \cdot m)`. -/
 def twistedDual (M : GradedModuleCat.{v} 𝒜) [Module.Finite k M] :
     GradedModuleCat.{max v uk} 𝒜 where
   carrier := TwistedDual (AlgHom.ofClass ω) M
@@ -204,7 +219,8 @@ variable {ω hω M} in
 theorem twistedDual_ext {φ ψ : twistedDual ω hω M} (h : ∀ m, φ m = ψ m) : φ = ψ :=
   DFunLike.ext _ _ h
 
-/-- `A` acts on the twisted dual through `ω`: `(a • f)(m) = f(ω(a) • m)`. -/
+/-- {lean}`A` acts on the twisted dual through {lean}`ω`: $`(a \cdot f)(m) = f(\omega(a) \cdot m)`.
+-/
 @[simp]
 theorem twistedDual_smul_apply (a : A) (φ : twistedDual ω hω M) (m : M) :
     (a • φ) m = φ (unop (ω a) • m) :=
@@ -226,7 +242,7 @@ theorem twistedDual_add_apply (φ ψ : twistedDual ω hω M) (m : M) : (φ + ψ)
 theorem twistedDual_zero_apply (m : M) : (0 : twistedDual ω hω M) m = 0 :=
   (rfl)
 
-/-- The underlying `k`-module of the twisted dual is the linear dual. -/
+/-- The underlying {lean}`k`-module of the twisted dual is the linear dual. -/
 def twistedDualEquiv : twistedDual ω hω M ≃ₗ[k] Module.Dual k M :=
   TwistedDual.toDual (AlgHom.ofClass ω) M
 
@@ -240,8 +256,8 @@ theorem twistedDualEquiv_symm_apply (φ : Module.Dual k M) (m : M) :
     (twistedDualEquiv ω hω M).symm φ m = φ m :=
   (rfl)
 
-/-- A functional has degree `d` in the twisted dual exactly when it vanishes on every homogeneous
-piece of `M` other than `M_(-d)`. -/
+/-- A functional has degree {lean}`d` in the twisted dual exactly when it vanishes on every
+homogeneous piece of {lean}`M` other than $`M_{-d}`. -/
 theorem mem_twistedDual_piece_iff (d : ℤ) (φ : twistedDual ω hω M) :
     φ ∈ (twistedDual ω hω M).grading.piece d ↔
       ∀ q (m : M), m ∈ M.grading.piece q → q ≠ -d → φ m = 0 := by
@@ -252,7 +268,7 @@ theorem mem_twistedDual_piece_iff (d : ℤ) (φ : twistedDual ω hω M) :
   rw [InternalGrading.dual_piece, InternalGrading.mem_dualPiece_iff, LinearEquiv.symm_symm] at h
   exact h
 
-/-- A functional of degree `d` sees only the degree-`(-d)` component of its argument. -/
+/-- A functional of degree {lean}`d` sees only the degree-$`(-d)` component of its argument. -/
 theorem twistedDual_apply_eq_apply_decompose {d : ℤ} {φ : twistedDual ω hω M}
     (hφ : φ ∈ (twistedDual ω hω M).grading.piece d) (m : M) :
     φ m = φ (DirectSum.decompose M.grading.piece m (-d) : M) :=
@@ -264,7 +280,8 @@ theorem twistedDual_apply_eq_apply_decompose {d : ℤ} {φ : twistedDual ω hω 
 
 variable {M} {N P : GradedModuleCat.{v} 𝒜} [Module.Finite k N] [Module.Finite k P]
 
-/-- The transpose `N^⊛ ⟶ M^⊛` of a morphism `f : M ⟶ N`, precomposition with `f`. -/
+/-- The transpose $`N^{\circledast} \longrightarrow M^{\circledast}` of a morphism
+$`f : M \longrightarrow N`, precomposition with {lean}`f`. -/
 def twistedDualMap (f : M ⟶ N) : twistedDual ω hω N ⟶ twistedDual ω hω M :=
   ofHom
     { ((twistedDualEquiv ω hω M).symm.toLinearMap ∘ₗ (f.hom.restrictScalars k).dualMap ∘ₗ
@@ -275,7 +292,7 @@ def twistedDualMap (f : M ⟶ N) : twistedDual ω hω N ⟶ twistedDual ω hω M
       intro q m hm hq
       simpa using (mem_twistedDual_piece_iff ω hω N p φ).1 hφ q (f.hom m) (map_mem f hm) hq)
 
-/-- The transpose of `f` precomposes with `f`. -/
+/-- The transpose of {lean}`f` precomposes with {lean}`f`. -/
 @[simp]
 theorem twistedDualMap_hom_apply (f : M ⟶ N) (φ : twistedDual ω hω N) (m : M) :
     (twistedDualMap ω hω f).hom φ m = φ (f.hom m) :=
@@ -295,8 +312,9 @@ theorem twistedDualMap_comp (f : M ⟶ N) (g : N ⟶ P) :
 /-! ### Shifts -/
 
 variable (M) in
-/-- The twisted dual turns the shift `M{s}` into the opposite shift: `(M{s})^⊛ ≅ M^⊛{-s}`.
-The underlying map is the identity of `Hom_k(M, k)`. -/
+/-- The twisted dual turns the shift $`M\{s\}` into the opposite shift:
+$`(M\{s\})^{\circledast} \cong M^{\circledast}\{-s\}`. The underlying map is the identity of
+$`\operatorname{Hom}_k(M, k)`. -/
 def twistedDualShiftIso (s : ℤ) :
     twistedDual ω hω (M.shiftObj s) ≅ (twistedDual ω hω M).shiftObj (-s) :=
   isoMk (LinearEquiv.refl A (twistedDual ω hω M)) fun p φ ↦ by
@@ -307,13 +325,15 @@ def twistedDualShiftIso (s : ℤ) :
     · intro h q m hm hq
       exact h (q - s) m (by simpa [sub_eq_add_neg] using hm) (by omega)
 
-/-- The isomorphism `(M{s})^⊛ ≅ M^⊛{-s}` is the identity on functionals. -/
+/-- The isomorphism $`(M\{s\})^{\circledast} \cong M^{\circledast}\{-s\}` is the identity on
+functionals. -/
 @[simp]
 theorem twistedDualShiftIso_hom_apply (s : ℤ) (φ : twistedDual ω hω (M.shiftObj s)) (m : M) :
     (twistedDualShiftIso ω hω M s).hom.hom φ m = φ m :=
   (rfl)
 
-/-- The inverse of `(M{s})^⊛ ≅ M^⊛{-s}` is the identity on functionals. -/
+/-- The inverse of $`(M\{s\})^{\circledast} \cong M^{\circledast}\{-s\}` is the identity on
+functionals. -/
 @[simp]
 theorem twistedDualShiftIso_inv_apply (s : ℤ) (φ : (twistedDual ω hω M).shiftObj (-s)) (m : M) :
     (twistedDualShiftIso ω hω M s).inv.hom φ m = φ m :=
@@ -330,8 +350,9 @@ section DoubleDual
 variable (hωω : ∀ a, unop (ω (unop (ω a))) = a) (M : GradedModuleCat.{max v uk} 𝒜)
   [Module.Finite k M] [Module.Projective k M]
 
-/-- **The twisted double dual.** For an involutive `ω`, a graded module finite and projective
-over `k` is isomorphic to its twisted double dual `M^⊛⊛` by evaluation, `x ↦ (φ ↦ φ x)`. -/
+/-- *The twisted double dual.* For an involutive {lean}`ω`, a graded module finite and projective
+over {lean}`k` is isomorphic to its twisted double dual $`M^{\circledast\circledast}` by evaluation,
+$`x \mapsto (\varphi \mapsto \varphi x)`. -/
 def twistedDualTwistedDualIso : M ≅ twistedDual ω hω (twistedDual ω hω M) :=
   let e : M ≃ₗ[A] twistedDual ω hω (twistedDual ω hω M) :=
     { toFun x := (twistedDualEquiv ω hω (twistedDual ω hω M)).symm
@@ -375,9 +396,10 @@ variable {K : Type uk} [Field K] {A : Type uA} [Ring A] [Algebra K A]
   (hω : ∀ ⦃i : ℤ⦄ ⦃a : A⦄, a ∈ 𝒜 i → unop (ω a) ∈ 𝒜 i) (M : GradedModuleCat.{v} 𝒜)
   [Module.Finite K M]
 
-/-- For `e` of degree zero fixed by `ω`, the subspace `e • (M^⊛)_d` has the dimension of
-`e • M_(-d)`: under the identification of `M^⊛` with the dual of `M`, it is the range of the
-transpose of `m ↦ e • m_(-d)`, whose range is `e • M_(-d)`. -/
+/-- For {lean}`e` of degree zero fixed by {lean}`ω`, the subspace $`e \cdot (M^{\circledast})_d` has
+the dimension of $`e \cdot M_{-d}`: under the identification of $`M^{\circledast}` with the dual of
+{lean}`M`, it is the range of the transpose of $`m \mapsto e \cdot m_{-d}`, whose range is
+$`e \cdot M_{-d}`. -/
 theorem finrank_smul_twistedDual_piece {e : A} (he₀ : e ∈ 𝒜 0) (hωe : unop (ω e) = e) (d : ℤ) :
     Module.finrank K ↥(e • (twistedDual ω hω M).grading.piece d) =
       Module.finrank K ↥(e • M.grading.piece (-d)) := by
@@ -408,8 +430,9 @@ theorem finrank_smul_twistedDual_piece {e : A} (he₀ : e ∈ 𝒜 0) (hωe : un
     (fun q ↦ inferInstance) hhom' (hhom M) (fun φ m ↦ by simp [hωe]) d
   rwa [zero_sub, add_zero] at h
 
-/-- **The twisted dual inverts graded dimensions.** For `e` of degree zero fixed by `ω`, the
-graded dimension of `e • M^⊛` is that of `e • M` with `q` replaced by `q⁻¹`. -/
+/-- *The twisted dual inverts graded dimensions.* For {lean}`e` of degree zero fixed by {lean}`ω`,
+the graded dimension of $`e \cdot M^{\circledast}` is that of $`e \cdot M` with $`q` replaced by
+$`q^{-1}`. -/
 theorem smulGradedDimension_twistedDual {e : A} (he₀ : e ∈ 𝒜 0) (hωe : unop (ω e) = e) :
     (twistedDual ω hω M).smulGradedDimension e = invert (M.smulGradedDimension e) := by
   ext d

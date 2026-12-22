@@ -7,12 +7,14 @@ module
 
 public import Mathlib.Algebra.Category.Grp.Basic
 
+set_option doc.verso true
+
 /-!
 # Trivial homomorphisms and natural transformations
 
 Composing a homomorphism of commutative groups with a trivial homomorphism on either side
 gives the trivial homomorphism.
-The trivial homomorphisms between the values of two functors to `CommGrpCat`
+The trivial homomorphisms between the values of two functors to {name}`CommGrpCat`
 form a natural transformation.
 -/
 

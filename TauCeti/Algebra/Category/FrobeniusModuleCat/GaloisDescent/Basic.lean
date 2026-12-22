@@ -17,22 +17,24 @@ import TauCeti.RepresentationTheory.GaloisDescent.Finite
 import TauCeti.RepresentationTheory.GaloisDescent.Span
 import TauCeti.RepresentationTheory.Invariants
 
+set_option doc.verso true
+
 /-!
 # Galois descent of difference modules
 
-Let `L/K` have a finite Galois group and let the coefficient automorphisms on `K` and `L` be
-compatible. Let `γ` be the automorphism of the group that conjugation by the coefficient
-automorphism of `L` induces. A semilinear action `ρ` of the group on a difference module over `L`
-with `ρ (γ g) ∘ Φ = Φ ∘ ρ g` restricts the difference operator `Φ` to the invariant vectors. The
-identity automorphism `γ` gives the actions that commute with `Φ`. Extending
-scalars on the descended module recovers the original module by a horizontal isomorphism.
-The descended module has the same rank over `K` as the original module has over `L`.
+Let $`L/K` have a finite Galois group and let the coefficient automorphisms on $`K` and $`L` be
+compatible. Let $`\gamma` be the automorphism of the group that conjugation by the coefficient
+automorphism of $`L` induces. A semilinear action $`\rho` of the group on a difference module over
+$`L` with $`\rho(\gamma(g)) \circ \Phi = \Phi \circ \rho(g)` restricts the difference operator
+$`\Phi` to the invariant vectors. The identity automorphism $`\gamma` gives the actions that commute
+with $`\Phi`. Extending scalars on the descended module recovers the original module by a horizontal
+isomorphism. The descended module has the same rank over $`K` as the original module has over $`L`.
 Equivariant horizontal maps restrict to the fixed vectors, and every horizontal map between
 descended modules extends uniquely to an equivariant map.
 
 This is the finite descent step in van der Put and Reversat, *Galois theory of q-difference
 equations*, Proposition 1.9. The comparison is the horizontal form of
-`TauCeti.GaloisDescent.liftBaseChange_invariants_bijective_of_isGaloisGroup`.
+{name}`TauCeti.GaloisDescent.liftBaseChange_invariants_bijective_of_isGaloisGroup`.
 -/
 
 public noncomputable section
@@ -51,10 +53,11 @@ section CommRing
 variable {K L : Type u} [CommRing K] [CommRing L] [Algebra K L]
   {G : Type*} [Group G] [MulSemiringAction G L] {τ : L ≃+* L}
 
-/-- A semilinear action on a difference module that is compatible with its operator `Φ`: for an
-automorphism `γ` of the group, `ρ (γ g) ∘ Φ = Φ ∘ ρ g`. If the group is the Galois group of `L/K`
-and `τ` is the coefficient automorphism, then `γ` is the conjugation `g ↦ τ g τ⁻¹`. For
-`γ = MulEquiv.refl G` the action commutes with `Φ`. -/
+/-- A semilinear action on a difference module that is compatible with its operator $`\Phi`: for an
+automorphism {lean}`γ` of the group, $`\rho(\gamma(g)) \circ \Phi = \Phi \circ \rho(g)`. If the
+group is the Galois group of $`L/K` and {lean}`τ` is the coefficient automorphism, then {lean}`γ` is
+the conjugation $`g \mapsto \tau g \tau^{-1}`. For {lean}`γ = MulEquiv.refl G` the action commutes
+with $`\Phi`. -/
 @[ext]
 structure GaloisDescentData (G : Type*) [Group G] [MulSemiringAction G L]
     (K : Type u) [CommRing K] [Algebra K L] (γ : G ≃* G)
@@ -66,7 +69,7 @@ structure GaloisDescentData (G : Type*) [Group G] [MulSemiringAction G L]
     representation g ((a • (v : M.carrier) : M.carrier) :
       (ModuleCat.restrictScalars (algebraMap K L)).obj M.carrier) =
         ((g • a) • (representation g v : M.carrier) : M.carrier)
-  /-- The difference operator carries the action of `g` to the action of `γ g`. -/
+  /-- The difference operator carries the action of {lean}`g` to the action of {lean}`γ g`. -/
   representation_frobenius (g : G)
       (v : ((ModuleCat.restrictScalars (algebraMap K L)).obj M.carrier)) :
     representation (γ g) (M.frobenius v) = M.frobenius (representation g v)
@@ -78,14 +81,14 @@ variable {γ : G ≃* G} {M N : FrobeniusModuleCat (τ : L →+* L)}
   {σ : K ≃+* K}
   (h : (algebraMap K L).comp (σ : K →+* K) = (τ : L →+* L).comp (algebraMap K L))
 
-/-- The `g`-semilinear endomorphism of `M` induced by Galois descent data. -/
+/-- The {lean}`g`-semilinear endomorphism of {lean}`M` induced by Galois descent data. -/
 def semilinearMap (g : G) :
     M.carrier →ₛₗ[MulSemiringAction.toRingHom G L g] M.carrier where
   toFun v := D.representation g v
   map_add' v w := (D.representation g).map_add v w
   map_smul' a v := D.map_smul g a v
 
-/-- The semilinear action agrees with `D.representation` on elements. -/
+/-- The semilinear action agrees with {lean}`D.representation` on elements. -/
 @[simp]
 theorem semilinearMap_apply (g : G) (v : M.carrier) :
     D.semilinearMap g v = D.representation g v :=
@@ -96,7 +99,7 @@ theorem semilinearMap_one_apply (v : M.carrier) : D.semilinearMap 1 v = v := by
   rw [semilinearMap_apply]
   exact DFunLike.congr_fun (map_one D.representation) v
 
-/-- Semilinear maps compose according to multiplication in `G`. -/
+/-- Semilinear maps compose according to multiplication in {lean}`G`. -/
 theorem semilinearMap_mul_apply (g h : G) (v : M.carrier) :
     D.semilinearMap (g * h) v = D.semilinearMap g (D.semilinearMap h v) := by
   simp only [semilinearMap_apply]
@@ -379,7 +382,8 @@ private theorem extendInvariants_bijective : Function.Bijective (D.extendInvaria
     ((ConcreteCategory.isIso_iff_bijective
       (ModuleCat.extendScalarsAlgebraMapIso (S := L) (D.descend h).carrier).hom).mp inferInstance)
 
-/-- The rank of the descended module over `K` equals the rank of the original module over `L`. -/
+/-- The rank of the descended module over {lean}`K` equals the rank of the original module over
+{lean}`L`. -/
 theorem rank_descend : Module.rank K (D.descend h).carrier = Module.rank L M.carrier := by
   rw [descend_carrier]
   exact GaloisDescent.rank_invariants_eq D.map_smul
@@ -388,7 +392,7 @@ theorem rank_descend : Module.rank K (D.descend h).carrier = Module.rank L M.car
 instance [Module.Finite L M.carrier] : Module.Finite K (D.descend h).carrier :=
   (GaloisDescent.finite_invariants_iff D.map_smul).mpr ‹Module.Finite L M.carrier›
 
-/-- The descended module and the original module have equal `Module.finrank` over their
+/-- The descended module and the original module have equal {name}`Module.finrank` over their
 respective fields. -/
 theorem finrank_descend : Module.finrank K (D.descend h).carrier = Module.finrank L M.carrier :=
   GaloisDescent.finrank_invariants_eq D.map_smul

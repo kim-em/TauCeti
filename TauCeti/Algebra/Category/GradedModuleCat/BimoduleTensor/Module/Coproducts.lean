@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.Coproducts.Bilinear
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Graded bimodule action preserves coproducts
 
@@ -16,9 +18,9 @@ Tensoring a graded bimodule with a graded left module preserves discrete coprodu
 both variables. These instances supply the coproduct interchange for the totalized action
 on cochain complexes.
 
-The construction adapts `TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Coproducts`,
-contributed by Wentao Li and the Tau Ceti contributors in PR #14604, and shares its bilinear
-cofan machinery.
+The construction adapts
+{module -checked}`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Coproducts`, contributed
+by Wentao Li and the Tau Ceti contributors in PR #14604, and shares its bilinear cofan machinery.
 -/
 
 public section

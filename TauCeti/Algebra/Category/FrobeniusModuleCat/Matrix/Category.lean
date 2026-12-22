@@ -11,21 +11,23 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.Intertwining
 
+set_option doc.verso true
+
 /-!
 # The category of matrix difference systems
 
-The objects are invertible system matrices of all finite sizes, including zero. Morphisms
-are rectangular matrices satisfying the horizontal equation, so that composition is ordinary
-matrix multiplication. Isomorphisms are the horizontal matrices with two-sided inverses, and an
-isomorphism with matrix `H` relates `A` to `σ(H) A H⁻¹`. Every invertible matrix `G` gives the
-gauge transform `σ(G) A G⁻¹` of `A`, isomorphic to `A`, with determinant
-`σ (det G) * det A * (det G)⁻¹`. Gauging by `1` is trivial and gauging by `G` then `H` is gauging
-by `H * G`, compatibly with the gauge isomorphisms.
-Realization on coordinate modules is fully faithful. A basis of a
-linearized module identifies it with the realization of its system matrix. Over a field this
-gives an equivalence with the full subcategory of finite-dimensional linearized modules.
+The objects are invertible system matrices of all finite sizes, including zero. Morphisms are
+rectangular matrices satisfying the horizontal equation, so that composition is ordinary matrix
+multiplication. Isomorphisms are the horizontal matrices with two-sided inverses, and an isomorphism
+with matrix $`H` relates $`A` to $`\sigma(H) A H^{-1}`. Every invertible matrix $`G` gives the gauge
+transform $`\sigma(G) A G^{-1}` of $`A`, isomorphic to $`A`, with determinant
+$`\sigma(\det G) \cdot \det A \cdot (\det G)^{-1}`. Gauging by $`1` is trivial and gauging by $`G`
+then $`H` is gauging by $`H \cdot G`, compatibly with the gauge isomorphisms. Realization on
+coordinate modules is fully faithful. A basis of a linearized module identifies it with the
+realization of its system matrix. Over a field this gives an equivalence with the full subcategory
+of finite-dimensional linearized modules.
 
-The horizontal equation follows J. Sauloy, *Galois theory of fuchsian q-difference equations*,
+The horizontal equation follows J. Sauloy, _Galois theory of fuchsian q-difference equations_,
 §1.1.2.
 -/
 
@@ -39,11 +41,11 @@ universe u
 
 namespace TauCeti
 
-/-- A system `σ(Y) = A Y` of finite size over a ring with a specified endomorphism. -/
+/-- A system $`\sigma(Y) = A Y` of finite size over a ring with a specified endomorphism. -/
 @[ext] structure MatrixDifferenceSystem {R : Type u} [Semiring R] (σ : R →+* R) where
   /-- The number of coordinates in the system. -/
   size : ℕ
-  /-- The invertible coefficient matrix in the equation `σ(Y) = A Y`. -/
+  /-- The invertible coefficient matrix in the equation $`\sigma(Y) = A Y`. -/
   matrix : GL (Fin size) R
 
 namespace MatrixDifferenceSystem
@@ -52,7 +54,7 @@ section Semiring
 
 variable {R : Type u} [Semiring R] {σ : R →+* R}
 
-/-- Horizontal matrices from `A` to `B`, with target indices on the rows. -/
+/-- Horizontal matrices from {lean}`A` to {lean}`B`, with target indices on the rows. -/
 abbrev Hom (A B : MatrixDifferenceSystem σ) :=
   {H : Matrix (Fin B.size) (Fin A.size) R // H.map σ * A.matrix.val = B.matrix.val * H}
 
@@ -95,13 +97,13 @@ theorem isIso_iff_exists_inverse {A B : MatrixDifferenceSystem σ} (f : A ⟶ B)
     exact ⟨⟨homMk G (Matrix.map_mul_eq_mul_of_mul_eq_one σ hGA hAG f.property), hom_ext hGA,
       hom_ext hAG⟩⟩
 
-/-- An isomorphism of systems is a gauge transformation: the target matrix is `σ(H) A H⁻¹`, where
-`H` is the matrix of the isomorphism and `H⁻¹` that of its inverse. -/
+/-- An isomorphism of systems is a gauge transformation: the target matrix is $`\sigma(H) A H^{-1}`,
+where $`H` is the matrix of the isomorphism and $`H^{-1}` that of its inverse. -/
 theorem matrix_eq_of_iso {A B : MatrixDifferenceSystem σ} (e : A ≅ B) :
     B.matrix.val = e.hom.val.map σ * A.matrix.val * e.inv.val := by
   rw [e.hom.property, Matrix.mul_assoc, ← comp_val, e.inv_hom_id, id_val, Matrix.mul_one]
 
-/-- The matrix of `eqToHom` is the identity matrix, reindexed along the equality of sizes. -/
+/-- The matrix of {name}`eqToHom` is the identity matrix, reindexed along the equality of sizes. -/
 theorem eqToHom_val {A B : MatrixDifferenceSystem σ} (h : A = B) :
     (eqToHom h).val = (1 : Matrix (Fin A.size) (Fin A.size) R).submatrix
       (Fin.cast (congrArg size h).symm) id := by
@@ -111,9 +113,9 @@ theorem eqToHom_val {A B : MatrixDifferenceSystem σ} (h : A = B) :
 
 section Gauge
 
-/-- The gauge transform `σ(G) A G⁻¹` of a system `σ(Y) = A Y` by an invertible matrix `G`:
-the system satisfied by `G Y`. The body is exposed so that its size is definitionally that of
-`A`, which the types of the gauge isomorphism and of further gauges rely on. -/
+/-- The gauge transform $`\sigma(G) A G^{-1}` of a system $`\sigma(Y) = A Y` by an invertible matrix
+{lean}`G`: the system satisfied by $`G Y`. The body is exposed so that its size is definitionally
+that of {lean}`A`, which the types of the gauge isomorphism and of further gauges rely on. -/
 @[expose] def gauge (A : MatrixDifferenceSystem σ) (G : GL (Fin A.size) R) :
     MatrixDifferenceSystem σ :=
   ⟨A.size, Units.map (RingHom.mapMatrix (m := Fin A.size) σ :
@@ -126,7 +128,8 @@ the system satisfied by `G Y`. The body is exposed so that its size is definitio
     (A.gauge G).matrix = Units.map (RingHom.mapMatrix (m := Fin A.size) σ :
       Matrix _ _ R →* Matrix _ _ R) G * A.matrix * G⁻¹ := (rfl)
 
-/-- An invertible matrix `G` is an isomorphism from a system to its gauge transform by `G`. -/
+/-- An invertible matrix {lean}`G` is an isomorphism from a system to its gauge transform by
+{lean}`G`. -/
 def gaugeIso (A : MatrixDifferenceSystem σ) (G : GL (Fin A.size) R) : A ≅ A.gauge G :=
   -- The components have the original size since gauging preserves it by definition.
   have h : G.val.map σ * A.matrix.val =
@@ -152,7 +155,7 @@ def gaugeIso (A : MatrixDifferenceSystem σ) (G : GL (Fin A.size) R) : A ≅ A.g
     (1 : GL (Fin A.size) R) * A.matrix * 1⁻¹ = A.matrix
   simp
 
-/-- Gauging by `G` and then by `H` is gauging by `H * G`. -/
+/-- Gauging by {lean}`G` and then by {lean}`H` is gauging by $`H \cdot G`. -/
 @[simp] theorem gauge_gauge (A : MatrixDifferenceSystem σ) (G H : GL (Fin A.size) R) :
     (A.gauge G).gauge H = A.gauge (H * G) := by
   refine MatrixDifferenceSystem.ext rfl (heq_of_eq ?_)
@@ -162,7 +165,7 @@ def gaugeIso (A : MatrixDifferenceSystem σ) (G : GL (Fin A.size) R) : A ≅ A.g
   change e H * (e G * A.matrix * G⁻¹) * H⁻¹ = e (H * G) * A.matrix * (H * G)⁻¹
   simp [mul_assoc]
 
-/-- The gauge isomorphism of the identity matrix is the identity, up to `gauge_one`. -/
+/-- The gauge isomorphism of the identity matrix is the identity, up to {name}`gauge_one`. -/
 theorem gaugeIso_one (A : MatrixDifferenceSystem σ) :
     A.gaugeIso 1 = eqToIso A.gauge_one.symm := by
   refine Iso.ext (hom_ext ?_)
@@ -172,8 +175,8 @@ theorem gaugeIso_one (A : MatrixDifferenceSystem σ) :
     (1 : Matrix (Fin A.size) (Fin A.size) R).submatrix (Fin.cast rfl) id
   simp
 
-/-- Gauge isomorphisms compose: gauging by `G` and then by `H` is gauging by `H * G`, up to
-`gauge_gauge`. -/
+/-- Gauge isomorphisms compose: gauging by {lean}`G` and then by {lean}`H` is gauging by
+$`H \cdot G`, up to {name}`gauge_gauge`. -/
 theorem gaugeIso_trans_gaugeIso (A : MatrixDifferenceSystem σ) (G H : GL (Fin A.size) R) :
     A.gaugeIso G ≪≫ (A.gauge G).gaugeIso H =
       A.gaugeIso (H * G) ≪≫ eqToIso (A.gauge_gauge G H).symm := by
@@ -192,7 +195,8 @@ variable {R : Type u} [CommRing R] {σ : R →+* R}
 
 section Gauge
 
-/-- The determinant of a gauge transform: `det (σ(G) A G⁻¹) = σ (det G) * det A * (det G)⁻¹`. -/
+/-- The determinant of a gauge transform:
+$`\det(\sigma(G) A G^{-1}) = \sigma(\det G) \cdot \det A \cdot (\det G)^{-1}`. -/
 theorem det_gauge_matrix (A : MatrixDifferenceSystem σ) (G : GL (Fin A.size) R) :
     GeneralLinearGroup.det (A.gauge G).matrix =
       Units.map σ (GeneralLinearGroup.det G) * GeneralLinearGroup.det A.matrix *

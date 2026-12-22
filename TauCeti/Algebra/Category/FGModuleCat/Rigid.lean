@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.FGModuleCat.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left duals of finite-dimensional vector spaces
 
-The algebraic dual is both a left and a right dual in `FGModuleCat K`. Mathlib supplies the
-right pairing. Here the left pairing is obtained from the right pairing of the dual space by
-`CategoryTheory.exactPairingCongrRight`, using `FGModuleCat.dualEvalIso` for the classical
-double-dual evaluation isomorphism. In particular this choice
-does not use a braiding to construct the left dual. Its evaluation is the usual contraction,
-and its adjoint mates are ordinary transposes.
+The algebraic dual is both a left and a right dual in {name}`FGModuleCat` over $`K`. Mathlib
+supplies the right pairing. Here the left pairing is obtained from the right pairing of the dual
+space by {name}`CategoryTheory.exactPairingCongrRight`, using {name}`FGModuleCat.dualEvalIso` for
+the classical double-dual evaluation isomorphism. In particular this choice does not use a braiding
+to construct the left dual. Its evaluation is the usual contraction, and its adjoint mates are
+ordinary transposes.
 
-For Mathlib's right pairing, `FGModuleCat.evaluation_hom_hom`, `FGModuleCat.coevaluation_hom_hom`,
-and `FGModuleCat.rightAdjointMate_hom` record that its evaluation, coevaluation, and adjoint mates
-are the contraction `contractLeft`, coevaluation `coevaluation`, and transpose `LinearMap.dualMap`
-of linear algebra.
+For Mathlib's right pairing, {forward}`FGModuleCat.evaluation_hom_hom`,
+{forward}`FGModuleCat.coevaluation_hom_hom`, and {forward}`FGModuleCat.rightAdjointMate_hom` record
+that its evaluation, coevaluation, and adjoint mates are the contraction {name}`contractLeft`,
+coevaluation {name}`coevaluation`, and transpose {name}`LinearMap.dualMap` of linear algebra.
 
-The resulting `LeftRigidCategory` and `RigidCategory` instances also give rigidity of
-categories of group actions through Mathlib's existing instances.
+The resulting {name}`CategoryTheory.LeftRigidCategory` and {name}`CategoryTheory.RigidCategory`
+instances also give rigidity of categories of group actions through Mathlib's existing instances.
 -/
 
 public section

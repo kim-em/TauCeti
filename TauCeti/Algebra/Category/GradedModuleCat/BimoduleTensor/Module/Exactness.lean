@@ -13,11 +13,13 @@ public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic
 import TauCeti.LinearAlgebra.Dual.Opposite.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.RightDual.Transpose
 
+set_option doc.verso true
+
 /-!
 # Exactness of a finite-projective graded bimodule tensor action
 
-A graded `(A,B)`-bimodule finite projective as a right `B`-module acts on graded
-left `B`-modules by an exact functor to graded left `A`-modules. Its underlying
+A graded $`(A,B)`-bimodule finite projective as a right $`B`-module acts on graded
+left $`B`-modules by an exact functor to graded left $`A`-modules. Its underlying
 balanced tensor carrier is naturally the ground-ring linear Hom module out of
 its opposite dual. Opposite-dual reflexivity and finite projectivity supply this
 identification, and projective lifting proves exactness on underlying modules.

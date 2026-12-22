@@ -12,34 +12,46 @@ public import TauCeti.CategoryTheory.Monoidal.Rigid.Subcategory
 public import TauCeti.CategoryTheory.Monoidal.Subcategory
 import Mathlib.RingTheory.LocalRing.Module
 import TauCeti.Algebra.Category.FGModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full subcategories of linearized Frobenius modules
 
-Let `S` be a commutative ring with an endomorphism `σ : S →+* S`. This file defines the three
-standard full subcategories of `TauCeti.FrobeniusModuleCat σ` determined by properties of the
-underlying `S`-module:
+Let $`S` be a commutative ring with an endomorphism $`\sigma`, a ring homomorphism from $`S` to
+itself. This file defines the three standard full subcategories of
+{forward_lean}`TauCeti.FrobeniusModuleCat σ` determined by properties of the underlying
+$`S`-module:
 
-* `TauCeti.FrobeniusModuleCat.isFG σ`: finitely generated linearized Frobenius modules;
-* `TauCeti.FrobeniusModuleCat.isFiniteProjective σ`: finite projective linearized Frobenius
+* {forward_lean}`TauCeti.FrobeniusModuleCat.isFG σ`: finitely generated linearized Frobenius
   modules;
-* `TauCeti.FrobeniusModuleCat.isFiniteFree σ`: finite free linearized Frobenius modules.
+* {forward_lean}`TauCeti.FrobeniusModuleCat.isFiniteProjective σ`: finite projective linearized
+  Frobenius modules;
+* {forward_lean}`TauCeti.FrobeniusModuleCat.isFiniteFree σ`: finite free linearized Frobenius
+  modules.
 
 Over a local ring the finite projective and finite free subcategories coincide. Over a field all
-three coincide. Each contains the unit module `(S, σ)` and is
-closed under tensor products, so each full subcategory inherits a symmetric monoidal structure from
-`TauCeti.FrobeniusModuleCat σ` whose inclusion is symmetric monoidal. Moreover, the dual of a finite
-projective (respectively finite free) linearized Frobenius module is again finite projective
-(respectively finite free), making both `(isFiniteProjective σ).FullSubcategory` and
-`(isFiniteFree σ).FullSubcategory` rigid symmetric monoidal categories.
+three coincide. Each contains the unit module $`(S, \sigma)` and is closed under tensor products, so
+each full subcategory inherits a symmetric monoidal structure from
+{forward_lean}`TauCeti.FrobeniusModuleCat σ`
+whose inclusion is symmetric monoidal. Moreover, the dual of a finite projective (respectively
+finite free) linearized Frobenius module is again finite projective (respectively finite free),
+making both the full subcategory ({name}`CategoryTheory.ObjectProperty.FullSubcategory`) of
+{forward}`TauCeti.FrobeniusModuleCat.isFiniteProjective` for $`\sigma` and the full subcategory
+({name}`CategoryTheory.ObjectProperty.FullSubcategory`) of
+{forward}`TauCeti.FrobeniusModuleCat.isFiniteFree` for $`\sigma` rigid symmetric monoidal
+categories.
 
-The forgetful functors to the corresponding subcategories of `ModuleCat S`
-(`TauCeti.FrobeniusModuleCat.forgetFG` and `TauCeti.FrobeniusModuleCat.forgetFiniteProjective`)
-are faithful and reflect isomorphisms, and `forgetFiniteProjective` is braided monoidal.
+The forgetful functors to the corresponding subcategories of {name}`ModuleCat` over $`S`
+({forward}`TauCeti.FrobeniusModuleCat.forgetFG` and
+{forward}`TauCeti.FrobeniusModuleCat.forgetFiniteProjective`) are faithful and reflect isomorphisms,
+and {forward (full := TauCeti.FrobeniusModuleCat.forgetFiniteProjective)}`forgetFiniteProjective` is
+braided monoidal.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Convention 1.5.1.
 -/
 
@@ -79,22 +91,23 @@ variable {σ}
     isFiniteFree σ M ↔ Module.Finite S M.carrier ∧ Module.Free S M.carrier := Iff.rfl
 
 variable (σ) in
-/-- `isFG` is the inverse image of `ModuleCat.isFG` along the forgetful functor. -/
+/-- {name}`isFG` is the inverse image of {name}`ModuleCat.isFG` along the forgetful functor. -/
 theorem isFG_eq_inverseImage :
     isFG σ = (ModuleCat.isFG S).inverseImage (forget σ) := by
   ext M
   exact (ModuleCat.isFG_iff M.carrier).symm
 
 variable (σ) in
-/-- `isFiniteProjective` is the inverse image of `finiteProjectiveModules` along the forgetful
-functor. -/
+/-- {name}`isFiniteProjective` is the inverse image of {name}`finiteProjectiveModules` along the
+forgetful functor. -/
 theorem isFiniteProjective_eq_inverseImage :
     isFiniteProjective σ = (finiteProjectiveModules S).inverseImage (forget σ) := by
   ext M
   exact (finiteProjectiveModules_iff).symm
 
 variable (σ) in
-/-- Finite freeness is the inverse image of the corresponding module property under `forget σ`. -/
+/-- Finite freeness is the inverse image of the corresponding module property under
+{lean}`forget σ`. -/
 theorem isFiniteFree_eq_inverseImage :
     isFiniteFree σ = (isFreeFiniteModule S).inverseImage (forget σ) := by
   ext M
@@ -287,14 +300,14 @@ section Forget
 variable {S : Type u} [CommRing S] (σ : S →+* S)
 
 /-- The forgetful functor from finite linearized Frobenius modules to finitely generated
-`S`-modules. -/
+{lean}`S`-modules. -/
 noncomputable abbrev forgetFG :
     (isFG σ).FullSubcategory ⥤ (ModuleCat.isFG S).FullSubcategory :=
   (ModuleCat.isFG S).lift ((isFG σ).ι ⋙ forget σ) fun M ↦
     (ModuleCat.isFG_iff _).mpr (isFG_iff.mp M.property)
 
 /-- The forgetful functor from finite projective linearized Frobenius modules to finite projective
-`S`-modules. It is braided monoidal, faithful and reflects isomorphisms. -/
+{lean}`S`-modules. It is braided monoidal, faithful and reflects isomorphisms. -/
 noncomputable abbrev forgetFiniteProjective :
     (isFiniteProjective σ).FullSubcategory ⥤ (finiteProjectiveModules S).FullSubcategory :=
   (finiteProjectiveModules S).lift ((isFiniteProjective σ).ι ⋙ forget σ) fun M ↦
