@@ -9,61 +9,73 @@ public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.GlobalSections
 
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Cofinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The morphism of structure presheaves induced by a homomorphism of Huber pairs
 
-Let `φ : A → B` be a continuous ring homomorphism of topological rings with pairs of definition
-`P` and `P'` and subrings `A⁺ ⊆ A` and `B⁺ ⊆ B`, carrying `A⁺` into `B⁺`, and let
-`f : Spa(B, B⁺) → Spa(A, A⁺)` be the induced map of adic spectra. Following Wedhorn §8.1, on a
-rational open `R(T/s)` of `Spa(A, A⁺)` the structure presheaf has the value `A⟨T/s⟩`, and for every
-rational open `R(q)` of `Spa(B, B⁺)` inside the preimage `f⁻¹(R(T/s))` there is the geometric base
-change `A⟨T/s⟩ → B⟨q⟩` of `φ` (`TauCeti.Huber.PairOfDefinition.Presentation.mapHomOfSubset`). These
-assemble into a morphism `A⟨T/s⟩ → 𝒪_{Spa B}(f⁻¹(R(T/s)))`. To extend them to a morphism
-`𝒪_{Spa A} → f_* 𝒪_{Spa B}` on all opens, the morphisms on the rational opens `R(T/s) ⊆ U` have to
-be assembled into a map into `𝒪_{Spa B}(f⁻¹U)`. The opens `f⁻¹(R(T/s))` cover `f⁻¹U`, so this is
-possible when `𝒪_{Spa B}` is a sheaf, which is the case treated here. (A rational open of `f⁻¹U`
-need not lie in the preimage of a single rational open of `U`, so the limit description of
-`𝒪_{Spa B}(f⁻¹U)` alone does not provide the map.)
+Let $`\varphi : A \to B` be a continuous ring homomorphism of topological rings with pairs of
+definition $`P` and $`P'` and subrings $`A^+ \subseteq A` and $`B^+ \subseteq B`, carrying $`A^+`
+into $`B^+`, and let $`f : \operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` be the induced
+map of adic spectra. Following Wedhorn §8.1, on a rational open $`R(T/s)` of
+$`\operatorname{Spa}(A, A^+)` the structure presheaf has the value $`A\langle T/s\rangle`, and for
+every rational open $`R(q)` of $`\operatorname{Spa}(B, B^+)` inside the preimage $`f^{-1}(R(T/s))`
+there is the geometric base change $`A\langle T/s\rangle \to B\langle q\rangle` of $`\varphi`
+({name}`TauCeti.Huber.PairOfDefinition.Presentation.mapHomOfSubset`). These assemble into a morphism
+$`A\langle T/s\rangle \to \mathcal{O}_{\operatorname{Spa} B}(f^{-1}(R(T/s)))`. To extend them to a
+morphism $`\mathcal{O}_{\operatorname{Spa} A} \to f_* \mathcal{O}_{\operatorname{Spa} B}` on all
+opens, the morphisms on the rational opens $`R(T/s) \subseteq U` have to be assembled into a map
+into $`\mathcal{O}_{\operatorname{Spa} B}(f^{-1}U)`. The opens $`f^{-1}(R(T/s))` cover $`f^{-1}U`,
+so this is possible when $`\mathcal{O}_{\operatorname{Spa} B}` is a sheaf, which is the case treated
+here. (A rational open of $`f^{-1}U` need not lie in the preimage of a single rational open of $`U`,
+so the limit description of $`\mathcal{O}_{\operatorname{Spa} B}(f^{-1}U)` alone does not provide
+the map.)
 
-No condition relating the topologies of `A` and `B` beyond continuity of `φ` is needed. When `φ`
-moreover carries open ideals to open ideals (for instance, when `φ` is adic), the preimage
-`f⁻¹(R(T/s)) = R(φ(T)/φ(s))` is itself a rational open of `Spa(B, B⁺)`, and on it the morphism is
-the base change `A⟨T/s⟩ → B⟨φ(T)/φ(s)⟩` (`presentationLimitComap_comp_map_comp_hom`).
+No condition relating the topologies of $`A` and $`B` beyond continuity of $`\varphi` is needed.
+When $`\varphi` moreover carries open ideals to open ideals (for instance, when $`\varphi` is adic),
+the preimage $`f^{-1}(R(T/s)) = R(\varphi(T)/\varphi(s))` is itself a rational open of
+$`\operatorname{Spa}(B, B^+)`, and on it the morphism is the base change
+$`A\langle T/s\rangle \to B\langle\varphi(T)/\varphi(s)\rangle`
+({forward (full := TauCeti.ValuationSpectrum.presentationLimitComap_comp_map_comp_hom)}`presentationLimitComap_comp_map_comp_hom`).
 
 This is the presheaf half of Wedhorn's construction of the morphism of pre-adic spaces
-`Spa(φ) : Spa(B, B⁺) → Spa(A, A⁺)`; the compatibility with the stalk valuations is not treated
-here.
+$`\operatorname{Spa}(\varphi) : \operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)`; the
+compatibility with the stalk valuations is not treated here.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.presentationLimitComap`: the component at an open `U` of
-  `Spa(A, A⁺)`, a morphism `𝒪_{Spa A}(U) ⟶ 𝒪_{Spa B}(f⁻¹U)`.
-* `TauCeti.ValuationSpectrum.presentationLimitPresheafComap`: the morphism of presheaves
-  `𝒪_{Spa A} ⟶ f_* 𝒪_{Spa B}`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitComap`: the component at an open $`U` of
+  $`\operatorname{Spa}(A, A^+)`, a morphism
+  $`\mathcal{O}_{\operatorname{Spa} A}(U) \longrightarrow \mathcal{O}_{\operatorname{Spa} B}(f^{-1}U)`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheafComap`: the morphism of presheaves
+  $`\mathcal{O}_{\operatorname{Spa} A} \longrightarrow f_* \mathcal{O}_{\operatorname{Spa} B}`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.presentationLimitComap_comp_map_comp_π_of_subset`: on a rational open
-  `R(q)` of `Spa(B, B⁺)` inside `f⁻¹(R(T/s))` the morphism is the geometric base change
-  `A⟨T/s⟩ → B⟨q⟩`.
-* `TauCeti.ValuationSpectrum.presentationLimitComap_comp_map_comp_π`: when `φ` carries open ideals
-  to open ideals, on the rational open `f⁻¹(R(T/s)) = R(φ(T)/φ(s))` the morphism is the base change
-  `A⟨T/s⟩ → B⟨φ(T)/φ(s)⟩`.
-* `TauCeti.ValuationSpectrum.presentationLimit_hom_ext_of_isSheaf`: morphisms into
-  `𝒪_{Spa B}(f⁻¹U)` are determined by their restrictions to the opens `f⁻¹(R(T/s))` for the
-  rational opens `R(T/s) ⊆ U`.
-* `TauCeti.ValuationSpectrum.presentationLimitMap_comp_presentationLimitComap`: the components are
-  natural in `U`.
-* `TauCeti.ValuationSpectrum.presentationLimitComap_id`,
-  `TauCeti.ValuationSpectrum.presentationLimitComap_comp`: the components are contravariantly
-  functorial in `φ`.
-* `TauCeti.ValuationSpectrum.toPresentationLimit_comp_presentationLimitComap`: for complete
-  Hausdorff `A` and `B`, the components are compatible with the canonical maps from `A` and `B`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitComap_comp_map_comp_π_of_subset`: on a
+  rational open $`R(q)` of $`\operatorname{Spa}(B, B^+)` inside $`f^{-1}(R(T/s))` the morphism is
+  the geometric base change $`A\langle T/s\rangle \to B\langle q\rangle`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitComap_comp_map_comp_π`: when $`\varphi`
+  carries open ideals to open ideals, on the rational open
+  $`f^{-1}(R(T/s)) = R(\varphi(T)/\varphi(s))` the morphism is the base change
+  $`A\langle T/s\rangle \to B\langle\varphi(T)/\varphi(s)\rangle`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimit_hom_ext_of_isSheaf`: morphisms into
+  $`\mathcal{O}_{\operatorname{Spa} B}(f^{-1}U)` are determined by their restrictions to the opens
+  $`f^{-1}(R(T/s))` for the rational opens $`R(T/s) \subseteq U`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitMap_comp_presentationLimitComap`: the
+  components are natural in $`U`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitComap_id`,
+  {forward}`TauCeti.ValuationSpectrum.presentationLimitComap_comp`: the components are
+  contravariantly functorial in $`\varphi`.
+* {forward}`TauCeti.ValuationSpectrum.toPresentationLimit_comp_presentationLimitComap`: for complete
+  Hausdorff $`A` and $`B`, the components are compatible with the canonical maps from $`A` and $`B`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Lemma 7.46, Lemma 8.1 and §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Lemma 7.46, Lemma 8.1 and
+  §8.1.
 -/
 
 open CategoryTheory CategoryTheory.Limits Opposite _root_.TopologicalSpace
@@ -90,8 +102,9 @@ variable (φ : A →+* B) (hφ : Continuous φ)
 /-! ### Geometric base change into a presentation limit -/
 
 omit [IsTopologicalRing A] [IsTopologicalRing B] in
-/-- A rational open of `Spa(B, B⁺)` inside the preimage `f⁻¹(R(p))` lies over `R(p)`: this is the
-hypothesis of the geometric base change `A⟨p⟩ → B⟨m⟩`. -/
+/-- A rational open of $`\operatorname{Spa}(B, B^+)` inside the preimage $`f^{-1}(R(p))` lies over
+$`R(p)`: this is the hypothesis of the geometric base change
+$`A\langle p\rangle \to B\langle m\rangle`. -/
 private theorem rationalSubset_subset_comap_preimage (p : Presentation P)
     {V : Opens ↥(spa Bplus)}
     (hV : V ≤ (Opens.map (spaComapTopHom φ hφ hplus)).obj (spaBasicOpen Aplus p.num p.den))
@@ -99,8 +112,9 @@ private theorem rationalSubset_subset_comap_preimage (p : Presentation P)
     rationalSubset Bplus m.pres.num m.pres.den ⊆ comap φ ⁻¹' rationalSubset Aplus p.num p.den :=
   (spaBasicOpen_le_map_spaBasicOpen_iff φ hφ hplus).mp (m.le_open.trans hV)
 
-/-- The geometric base changes `A⟨p⟩ → B⟨m⟩`, for the indices `m` of an open `V` inside the
-preimage of `R(p)`, commute with the restriction morphisms between them. -/
+/-- The geometric base changes $`A\langle p\rangle \to B\langle m\rangle`, for the indices $`m` of
+an open {lean}`V` inside the preimage of $`R(p)`, commute with the restriction morphisms between
+them. -/
 private theorem mapHomOfSubset_comp_restrictionHom (p : Presentation P) {V : Opens ↥(spa Bplus)}
     (hV : V ≤ (Opens.map (spaComapTopHom φ hφ hplus)).obj (spaBasicOpen Aplus p.num p.den))
     {m₁ m₂ : PresentationIndex (P := P') Bplus V} (h : m₁ ⟶ m₂) :
@@ -115,9 +129,11 @@ private theorem mapHomOfSubset_comp_restrictionHom (p : Presentation P) {V : Ope
       Presentation.toCompletionLocTopHom_comp_restrictionHom,
       Presentation.toCompletionLocTopHom_comp_mapHomOfSubset]
 
-/-- **Geometric base change into a presentation limit**: for an open `V` of `Spa(B, B⁺)` inside the
-preimage of `R(p)`, the morphism `A⟨p⟩ → 𝒪_{Spa B}(V)` whose projection to `B⟨m⟩`, for every index
-`m` of `V`, is the geometric base change `A⟨p⟩ → B⟨m⟩`. -/
+/-- *Geometric base change into a presentation limit*: for an open {lean}`V` of
+$`\operatorname{Spa}(B, B^+)` inside the preimage of $`R(p)`, the morphism
+$`A\langle p\rangle \to \mathcal{O}_{\operatorname{Spa} B}(V)` whose projection to
+$`B\langle m\rangle`, for every index $`m` of {lean}`V`, is the geometric base change
+$`A\langle p\rangle \to B\langle m\rangle`. -/
 private noncomputable def mapHomOfSubsetToPresentationLimit (p : Presentation P)
     {V : Opens ↥(spa Bplus)}
     (hV : V ≤ (Opens.map (spaComapTopHom φ hφ hplus)).obj (spaBasicOpen Aplus p.num p.den)) :
@@ -162,8 +178,9 @@ private theorem mapHomOfSubsetToPresentationLimit_comp_presentationLimitMap (p :
     Presentation.toCompletionLocTopHom_comp_eqToHom_hom (presentationIndexRestrict_obj_pres h m),
     Presentation.toCompletionLocTopHom_comp_mapHomOfSubset]
 
-/-- Projecting `𝒪_{Spa A}(U)` at two indices over whose rational opens `R(q)` lies, and then
-applying the geometric base changes to `B⟨q⟩`, gives the same morphism. -/
+/-- Projecting $`\mathcal{O}_{\operatorname{Spa} A}(U)` at two indices over whose rational opens
+$`R(q)` lies, and then applying the geometric base changes to $`B\langle q\rangle`, gives the same
+morphism. -/
 private theorem presentationLimitπToPresentation_comp_mapHomOfSubset_eq
     {k₁ k₂ : PresentationIndex (P := P) Aplus U} (q : Presentation P')
     (h₁ : rationalSubset Bplus q.num q.den ⊆
@@ -193,24 +210,24 @@ private theorem presentationLimitπToPresentation_comp_mapHomOfSubset_eq
 
 /-! ### The components on the preimages of rational opens -/
 
-/-- **The index of `f⁻¹U` induced by an index `i` of `U`**, when `φ` carries open ideals to open
-ideals: the presentation `(φ(T), φ(s))` of the rational open `f⁻¹(R(T/s)) = R(φ(T)/φ(s))`, for
-`R(T/s)` the rational open presented by `i`. This is `PresentationIndex.map` for the preimage of `U`
-itself. -/
+/-- *The index of $`f^{-1}U` induced by an index {lean}`i` of {lean}`U`*, when {lean}`φ` carries
+open ideals to open ideals: the presentation $`(\varphi(T), \varphi(s))` of the rational open
+$`f^{-1}(R(T/s)) = R(\varphi(T)/\varphi(s))`, for $`R(T/s)` the rational open presented by
+{lean}`i`. This is {name}`PresentationIndex.map` for the preimage of {lean}`U` itself. -/
 noncomputable abbrev PresentationIndex.comap (i : PresentationIndex (P := P) Aplus U) :
     PresentationIndex (P := P') Bplus ((Opens.map (spaComapTopHom φ hφ hplus)).obj U) :=
   i.map φ hφ hopen hplus fun _ hw ↦ Opens.mem_map.mpr hw
 
-/-- The leg at an index `i` of `U`: project to `A⟨i⟩`, then apply the geometric base change into
-`𝒪_{Spa B}(f⁻¹(R(i)))`. -/
+/-- The leg at an index {lean}`i` of {lean}`U`: project to $`A\langle i\rangle`, then apply the
+geometric base change into $`\mathcal{O}_{\operatorname{Spa} B}(f^{-1}(R(i)))`. -/
 private noncomputable def presentationLimitComapLeg (i : PresentationIndex (P := P) Aplus U) :
     presentationLimit (P := P) Aplus U ⟶ presentationLimit (P := P') Bplus
       ((Opens.map (spaComapTopHom φ hφ hplus)).obj (spaBasicOpen Aplus i.pres.num i.pres.den)) :=
   presentationLimitπToPresentation Aplus U i ≫
     mapHomOfSubsetToPresentationLimit φ hφ hplus hBplus i.pres le_rfl
 
-/-- The legs agree on overlaps: on an open `W ⊆ f⁻¹(R(i)) ∩ f⁻¹(R(j))` both restrict to the
-projections followed by the geometric base changes. -/
+/-- The legs agree on overlaps: on an open $`W \subseteq f^{-1}(R(i)) \cap f^{-1}(R(j))` both
+restrict to the projections followed by the geometric base changes. -/
 private theorem presentationLimitComapLeg_comp_presentationLimitMap
     {i j : PresentationIndex (P := P) Aplus U} {W : Opens ↥(spa Bplus)}
     (a : W ≤ (Opens.map (spaComapTopHom φ hφ hplus)).obj
@@ -227,7 +244,7 @@ private theorem presentationLimitComapLeg_comp_presentationLimitMap
 
 omit [IsTopologicalRing B] in
 variable (U) in
-/-- The opens `f⁻¹(R(i))`, for `i` ranging over the indices of `U`, cover `f⁻¹U`. -/
+/-- The opens $`f^{-1}(R(i))`, for $`i` ranging over the indices of {lean}`U`, cover $`f^{-1}U`. -/
 private theorem ofArrows_mem_grothendieckTopology :
     Sieve.ofArrows (fun i : PresentationIndex (P := P) Aplus U ↦
         (Opens.map (spaComapTopHom φ hφ hplus)).obj (spaBasicOpen Aplus i.pres.num i.pres.den))
@@ -239,7 +256,8 @@ private theorem ofArrows_mem_grothendieckTopology :
     Sieve.ofArrows_mk _ _ i, Opens.mem_map.mpr hi⟩
 
 variable (U) in
-/-- The legs, read as sections of the structure presheaf of `Spa(B, B⁺)`, agree on overlaps. -/
+/-- The legs, read as sections of the structure presheaf of $`\operatorname{Spa}(B, B^+)`, agree on
+overlaps. -/
 private theorem presentationLimitComapLeg_compatible ⦃W : Opens ↥(spa Bplus)⦄
     ⦃i j : PresentationIndex (P := P) Aplus U⦄
     (a : W ⟶ (Opens.map (spaComapTopHom φ hφ hplus)).obj
@@ -259,11 +277,15 @@ private theorem presentationLimitComapLeg_compatible ⦃W : Opens ↥(spa Bplus)
 /-! ### The glued morphism -/
 
 variable (U) in
-/-- **The component at `U` of the morphism `𝒪_{Spa A} → f_* 𝒪_{Spa B}` induced by `φ`**, for
-`𝒪_{Spa B}` a sheaf: the morphism `𝒪_{Spa A}(U) → 𝒪_{Spa B}(f⁻¹U)` whose restriction to a rational
-open `R(q)` inside `f⁻¹(R(i))`, for an index `i` of `U`, is the projection to `A⟨i⟩` followed by the
-geometric base change `A⟨i⟩ → B⟨q⟩` of `φ` (`presentationLimitComap_comp_map_comp_π_of_subset`). It
-is obtained by gluing these base changes along the cover of `f⁻¹U` by the opens `f⁻¹(R(i))`. -/
+/-- *The component at {lean}`U` of the morphism
+$`\mathcal{O}_{\operatorname{Spa} A} \to f_* \mathcal{O}_{\operatorname{Spa} B}` induced by
+{lean}`φ`*, for $`\mathcal{O}_{\operatorname{Spa} B}` a sheaf: the morphism
+$`\mathcal{O}_{\operatorname{Spa} A}(U) \to \mathcal{O}_{\operatorname{Spa} B}(f^{-1}U)` whose
+restriction to a rational open $`R(q)` inside $`f^{-1}(R(i))`, for an index $`i` of {lean}`U`, is
+the projection to $`A\langle i\rangle` followed by the geometric base change
+$`A\langle i\rangle \to B\langle q\rangle` of {lean}`φ`
+({forward}`presentationLimitComap_comp_map_comp_π_of_subset`). It is obtained by gluing these base
+changes along the cover of $`f^{-1}U` by the opens $`f^{-1}(R(i))`. -/
 noncomputable def presentationLimitComap :
     presentationLimit (P := P) Aplus U ⟶
       presentationLimit (P := P') Bplus ((Opens.map (spaComapTopHom φ hφ hplus)).obj U) :=
@@ -276,7 +298,7 @@ noncomputable def presentationLimitComap :
     (fun _ _ _ a b _ ↦ presentationLimitComapLeg_compatible φ hφ hplus hBplus U a b) ≫
   eqToHom (presentationLimitPresheaf_obj P' Bplus _)
 
-/-- The component at `U`, restricted to the open `f⁻¹(R(i))`, is the leg at `i`. -/
+/-- The component at {lean}`U`, restricted to the open $`f^{-1}(R(i))`, is the leg at {lean}`i`. -/
 @[reassoc]
 private theorem presentationLimitComap_comp_map_le_open (i : PresentationIndex (P := P) Aplus U) :
     presentationLimitComap φ hφ hplus hBplus hsheaf U ≫
@@ -296,9 +318,9 @@ private theorem presentationLimitComap_comp_map_le_open (i : PresentationIndex (
   simpa only [presentationLimitComap, Category.assoc] using this
 
 include hsheaf in
-/-- **Morphisms into `𝒪_{Spa B}(f⁻¹U)` are determined by their restrictions to the opens
-`f⁻¹(R(i))`**, `i` ranging over the indices of `U`: these opens cover `f⁻¹U` and `𝒪_{Spa B}` is a
-sheaf. -/
+/-- *Morphisms into $`\mathcal{O}_{\operatorname{Spa} B}(f^{-1}U)` are determined by their
+restrictions to the opens $`f^{-1}(R(i))`*, $`i` ranging over the indices of {lean}`U`: these opens
+cover $`f^{-1}U` and $`\mathcal{O}_{\operatorname{Spa} B}` is a sheaf. -/
 theorem presentationLimit_hom_ext_of_isSheaf {X : CompleteSeparatedTopCommRingCat.{v}}
     {g₁ g₂ : X ⟶
       presentationLimit (P := P') Bplus ((Opens.map (spaComapTopHom φ hφ hplus)).obj U)}
@@ -317,9 +339,9 @@ theorem presentationLimit_hom_ext_of_isSheaf {X : CompleteSeparatedTopCommRingCa
   rw [← Category.assoc, h i, Category.assoc]
 
 include hsheaf in
-/-- **Morphisms into `𝒪_{Spa B}(f⁻¹U)` are determined by their restrictions to the rational opens
-`f⁻¹(R(i)) = R(φ(i))`**, when `φ` carries open ideals to open ideals, `i` ranging over the indices
-of `U`. -/
+/-- *Morphisms into $`\mathcal{O}_{\operatorname{Spa} B}(f^{-1}U)` are determined by their
+restrictions to the rational opens $`f^{-1}(R(i)) = R(\varphi(i))`*, when {lean}`φ` carries open
+ideals to open ideals, $`i` ranging over the indices of {lean}`U`. -/
 theorem presentationLimit_hom_ext_of_isSheaf_comap {X : CompleteSeparatedTopCommRingCat.{v}}
     {g₁ g₂ : X ⟶
       presentationLimit (P := P') Bplus ((Opens.map (spaComapTopHom φ hφ hplus)).obj U)}
@@ -334,10 +356,11 @@ theorem presentationLimit_hom_ext_of_isSheaf_comap {X : CompleteSeparatedTopComm
   rw [← presentationLimitMap_comp (i.comap (P' := P') φ hφ hopen hplus).le_open e,
     ← Category.assoc, h i, Category.assoc]
 
-/-- **On a rational open the morphism is the geometric base change**: for an open `V ⊆ f⁻¹U` and an
-index `m` of `V` whose rational open lies over the rational open `R(i)` of an index `i` of `U`, the
-component at `U`, restricted to `V` and followed by the projection at `m`, is the projection at `i`
-followed by the geometric base change `A⟨i⟩ → B⟨m⟩` of `φ`. -/
+/-- *On a rational open the morphism is the geometric base change*: for an open
+$`V \subseteq f^{-1}U` and an index {lean}`m` of {lean}`V` whose rational open lies over the
+rational open $`R(i)` of an index {lean}`i` of {lean}`U`, the component at {lean}`U`, restricted to
+{lean}`V` and followed by the projection at {lean}`m`, is the projection at {lean}`i` followed by
+the geometric base change $`A\langle i\rangle \to B\langle m\rangle` of {lean}`φ`. -/
 theorem presentationLimitComap_comp_map_comp_π_of_subset (i : PresentationIndex (P := P) Aplus U)
     {V : Opens ↥(spa Bplus)} (hV : V ≤ (Opens.map (spaComapTopHom φ hφ hplus)).obj U)
     (m : PresentationIndex (P := P') Bplus V)
@@ -365,11 +388,12 @@ theorem presentationLimitComap_comp_map_comp_π_of_subset (i : PresentationIndex
     presentationLimitComap_comp_map_le_open_assoc, presentationLimitComapLeg, Category.assoc,
     mapHomOfSubsetToPresentationLimit_comp_πToPresentation]
 
-/-- **On a rational open the morphism is the base change**, when `φ` carries open ideals to open
-ideals: for an open `V ⊆ f⁻¹U` and an index `m` of `V` whose rational open lies in `R(φ(i))` for an
-index `i` of `U`, the component at `U`, restricted to `V` and followed by the projection at `m`, is
-the projection at `i`, the base change `A⟨i⟩ → B⟨φ(i)⟩` of `φ` and the comparison morphism
-`B⟨φ(i)⟩ → B⟨m⟩`. -/
+/-- *On a rational open the morphism is the base change*, when {lean}`φ` carries open ideals to open
+ideals: for an open $`V \subseteq f^{-1}U` and an index {lean}`m` of {lean}`V` whose rational open
+lies in $`R(\varphi(i))` for an index {lean}`i` of {lean}`U`, the component at {lean}`U`, restricted
+to {lean}`V` and followed by the projection at {lean}`m`, is the projection at {lean}`i`, the base
+change $`A\langle i\rangle \to B\langle\varphi(i)\rangle` of {lean}`φ` and the comparison morphism
+$`B\langle\varphi(i)\rangle \to B\langle m\rangle`. -/
 theorem presentationLimitComap_comp_map_comp_π_of_le (i : PresentationIndex (P := P) Aplus U)
     {V : Opens ↥(spa Bplus)} (hV : V ≤ (Opens.map (spaComapTopHom φ hφ hplus)).obj U)
     (m : PresentationIndex (P := P') Bplus V)
@@ -400,10 +424,11 @@ theorem presentationLimitComap_comp_map_comp_π_of_le (i : PresentationIndex (P 
     Presentation.toCompletionLocTopHom_comp_mapHom_assoc,
     toCompletionLocTopHom_comp_homOfRationalSubsetSubset hBplus]
 
-/-- **On a rational open the morphism is the base change**, when `φ` carries open ideals to open
-ideals: the component at `U`, restricted to the open `f⁻¹(R(i)) = R(φ(i))` for an index `i` of `U`
-and followed by the projection at an index `m` of that open, is the projection at `i`, the base
-change `A⟨i⟩ → B⟨φ(i)⟩` of `φ` and the comparison morphism `B⟨φ(i)⟩ → B⟨m⟩`. -/
+/-- *On a rational open the morphism is the base change*, when {lean}`φ` carries open ideals to open
+ideals: the component at {lean}`U`, restricted to the open $`f^{-1}(R(i)) = R(\varphi(i))` for an
+index {lean}`i` of {lean}`U` and followed by the projection at an index {lean}`m` of that open, is
+the projection at {lean}`i`, the base change $`A\langle i\rangle \to B\langle\varphi(i)\rangle` of
+{lean}`φ` and the comparison morphism $`B\langle\varphi(i)\rangle \to B\langle m\rangle`. -/
 theorem presentationLimitComap_comp_map_comp_π (i : PresentationIndex (P := P) Aplus U)
     (m : PresentationIndex (P := P') Bplus (spaBasicOpen Bplus
       (i.comap (P' := P') φ hφ hopen hplus).pres.num
@@ -420,10 +445,11 @@ theorem presentationLimitComap_comp_map_comp_π (i : PresentationIndex (P := P) 
         homOfRationalSubsetSubset Bplus hBplus (m.rationalSubset_subset le_rfl) :=
   presentationLimitComap_comp_map_comp_π_of_le φ hφ hopen hplus hBplus hsheaf i _ m _
 
-/-- **On a rational open the morphism is the base change**, in terms of the identification
-`presentationLimitRationalIso` of `𝒪_{Spa B}(R(φ(i)))` with `B⟨φ(i)⟩`, when `φ` carries open ideals
-to open ideals: the component at `U`, restricted to `f⁻¹(R(i)) = R(φ(i))`, is the projection at `i`
-followed by the base change `A⟨i⟩ → B⟨φ(i)⟩` of `φ`. -/
+/-- *On a rational open the morphism is the base change*, in terms of the identification
+{name}`presentationLimitRationalIso` of $`\mathcal{O}_{\operatorname{Spa} B}(R(\varphi(i)))` with
+$`B\langle\varphi(i)\rangle`, when {lean}`φ` carries open ideals to open ideals: the component at
+{lean}`U`, restricted to $`f^{-1}(R(i)) = R(\varphi(i))`, is the projection at {lean}`i` followed by
+the base change $`A\langle i\rangle \to B\langle\varphi(i)\rangle` of {lean}`φ`. -/
 theorem presentationLimitComap_comp_map_comp_hom (i : PresentationIndex (P := P) Aplus U) :
     presentationLimitComap φ hφ hplus hBplus hsheaf U ≫
         presentationLimitMap (i.comap (P' := P') φ hφ hopen hplus).le_open ≫
@@ -440,8 +466,9 @@ theorem presentationLimitComap_comp_map_comp_hom (i : PresentationIndex (P := P)
 
 /-! ### Naturality -/
 
-/-- **The components are natural in `U`**: restricting along `U' ≤ U` and then applying the
-component at `U'` is applying the component at `U` and restricting along `f⁻¹U' ≤ f⁻¹U`. -/
+/-- *The components are natural in {lean}`U`*: restricting along $`U' \le U` and then applying the
+component at {lean}`U'` is applying the component at {lean}`U` and restricting along
+$`f^{-1}U' \le f^{-1}U`. -/
 @[reassoc]
 theorem presentationLimitMap_comp_presentationLimitComap {U' : Opens ↥(spa Aplus)} (h : U' ≤ U) :
     presentationLimitMap (P := P) h ≫ presentationLimitComap φ hφ hplus hBplus hsheaf U' =
@@ -473,8 +500,10 @@ theorem presentationLimitMap_comp_presentationLimitComap {U' : Opens ↥(spa Apl
 
 /-! ### The morphism of presheaves -/
 
-/-- **The morphism of structure presheaves `𝒪_{Spa A} ⟶ f_* 𝒪_{Spa B}` induced by `φ`**, for
-`𝒪_{Spa B}` a sheaf: Wedhorn §8.1's `f♭`, with the components `presentationLimitComap`. -/
+/-- *The morphism of structure presheaves
+$`\mathcal{O}_{\operatorname{Spa} A} \longrightarrow f_* \mathcal{O}_{\operatorname{Spa} B}` induced
+by {lean}`φ`*, for $`\mathcal{O}_{\operatorname{Spa} B}` a sheaf: Wedhorn §8.1's $`f^\flat`, with
+the components {name}`presentationLimitComap`. -/
 noncomputable def presentationLimitPresheafComap :
     presentationLimitPresheaf P Aplus ⟶
       (TopCat.Presheaf.pushforward _ (spaComapTopHom φ hφ hplus)).obj
@@ -487,8 +516,8 @@ noncomputable def presentationLimitPresheafComap :
       eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     rw [presentationLimitMap_comp_presentationLimitComap_assoc]
 
-/-- The component of `presentationLimitPresheafComap` at an open is `presentationLimitComap`,
-transported along the evaluation equations of the two presheaves. -/
+/-- The component of {name}`presentationLimitPresheafComap` at an open is
+{name}`presentationLimitComap`, transported along the evaluation equations of the two presheaves. -/
 @[simp]
 theorem presentationLimitPresheafComap_app (U : (Opens ↥(spa Aplus))ᵒᵖ) :
     (presentationLimitPresheafComap φ hφ hplus hBplus hsheaf).app U =
@@ -500,8 +529,8 @@ theorem presentationLimitPresheafComap_app (U : (Opens ↥(spa Aplus))ᵒᵖ) :
 /-! ### Functoriality -/
 
 variable (U) in
-/-- **The identity induces the identity**: for `φ` the identity of `A`, the component at `U` is
-the restriction along the equality `id⁻¹U = U`. -/
+/-- *The identity induces the identity*: for $`\varphi` the identity of {lean}`A`, the component at
+{lean}`U` is the restriction along the equality $`id^{-1}U = U`. -/
 theorem presentationLimitComap_id (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (hsheafA : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Aplus))
       (presentationLimitPresheaf P Aplus)) :
@@ -525,8 +554,8 @@ theorem presentationLimitComap_id (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPower
     -- `⟨RingHom.id A, _⟩` is the identity of `TopCommRingCat.of A`
     rfl
 
-/-- **The identity induces the identity morphism of structure presheaves**, up to the transport
-along `spaComapTopHom_id`. -/
+/-- *The identity induces the identity morphism of structure presheaves*, up to the transport
+along {name}`spaComapTopHom_id`. -/
 theorem presentationLimitPresheafComap_id (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (hsheafA : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Aplus))
       (presentationLimitPresheaf P Aplus)) :
@@ -555,9 +584,10 @@ variable {C : Type v} [CommRing C] [TopologicalSpace C] [IsTopologicalRing C]
   (hsheaf' : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Cplus))
     (presentationLimitPresheaf P'' Cplus))
 
-/-- The geometric base change along `φ` into `𝒪_{Spa B}(f⁻¹(R(p)))`, followed by the component at
-`f⁻¹(R(p))` of the morphism induced by `ψ`, is the geometric base change along `ψ ∘ φ`, on the
-preimage of `R(p)` under `Spa(C, C⁺) → Spa(B, B⁺)`. -/
+/-- The geometric base change along {lean}`φ` into
+$`\mathcal{O}_{\operatorname{Spa} B}(f^{-1}(R(p)))`, followed by the component at $`f^{-1}(R(p))` of
+the morphism induced by {lean}`ψ`, is the geometric base change along $`\psi \circ \varphi`, on the
+preimage of $`R(p)` under $`\operatorname{Spa}(C, C^+) \to \operatorname{Spa}(B, B^+)`. -/
 private theorem mapHomOfSubsetToPresentationLimit_comp_presentationLimitComap (p : Presentation P)
     (hV : (Opens.map (spaComapTopHom ψ hψ hplus')).obj
         ((Opens.map (spaComapTopHom φ hφ hplus)).obj (spaBasicOpen Aplus p.num p.den)) ≤
@@ -586,9 +616,10 @@ private theorem mapHomOfSubsetToPresentationLimit_comp_presentationLimitComap (p
   rfl
 
 variable (U) in
-/-- **The morphisms are contravariantly functorial**: the component at `U` of the morphism induced
-by `ψ ∘ φ` is the component at `U` of the morphism induced by `φ`, followed by the component at
-`φ⁻¹U` of the morphism induced by `ψ` and the restriction along `(ψ ∘ φ)⁻¹U = ψ⁻¹(φ⁻¹U)`. -/
+/-- *The morphisms are contravariantly functorial*: the component at {lean}`U` of the morphism
+induced by $`\psi \circ \varphi` is the component at {lean}`U` of the morphism induced by {lean}`φ`,
+followed by the component at $`\varphi^{-1}U` of the morphism induced by {lean}`ψ` and the
+restriction along $`(\psi \circ \varphi)^{-1}U = \psi^{-1}(\varphi^{-1}U)`. -/
 theorem presentationLimitComap_comp :
     presentationLimitComap (P := P) (P' := P'') (ψ.comp φ) (hψ.comp hφ)
         (fun a ha ↦ hplus' (φ a) (hplus a ha)) hCplus hsheaf' U =
@@ -613,9 +644,9 @@ theorem presentationLimitComap_comp :
       ψ hψ hplus' hCplus hsheaf' i.pres e.ge,
     mapHomOfSubsetToPresentationLimit_comp_presentationLimitMap]
 
-/-- **The morphisms of structure presheaves are contravariantly functorial**: the morphism induced
-by `ψ ∘ φ` is the morphism induced by `φ` followed by the pushforward of the morphism induced by
-`ψ`, up to the transport along `spaComapTopHom_comp`. -/
+/-- *The morphisms of structure presheaves are contravariantly functorial*: the morphism induced by
+$`\psi \circ \varphi` is the morphism induced by {lean}`φ` followed by the pushforward of the
+morphism induced by {lean}`ψ`, up to the transport along {name}`spaComapTopHom_comp`. -/
 theorem presentationLimitPresheafComap_comp :
     presentationLimitPresheafComap (P := P) (P' := P'') (ψ.comp φ) (hψ.comp hφ)
         (fun a ha ↦ hplus' (φ a) (hplus a ha)) hCplus hsheaf' ≫
@@ -655,9 +686,10 @@ variable {A B : Type v} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsT
   (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Bplus))
     (presentationLimitPresheaf P' Bplus))
 
-/-- **The induced morphism is compatible with the canonical maps from `A` and `B`**: for complete
-Hausdorff `A` and `B`, the component at `U` sends the image of `a ∈ A` in `𝒪_{Spa A}(U)` to the
-image of `φ(a)` in `𝒪_{Spa B}(f⁻¹U)`. -/
+/-- *The induced morphism is compatible with the canonical maps from {lean}`A` and {lean}`B`*: for
+complete Hausdorff {lean}`A` and {lean}`B`, the component at {lean}`U` sends the image of $`a \in A`
+in $`\mathcal{O}_{\operatorname{Spa} A}(U)` to the image of $`\varphi(a)` in
+$`\mathcal{O}_{\operatorname{Spa} B}(f^{-1}U)`. -/
 @[reassoc]
 theorem toPresentationLimit_comp_presentationLimitComap (U : Opens ↥(spa Aplus)) :
     toPresentationLimit (P := P) Aplus U ≫

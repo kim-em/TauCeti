@@ -12,44 +12,55 @@ import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import TauCeti.RingTheory.Huber.Restricted.Noetherian
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Complete
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical points specialize to closed points
 
-Let `K` be a complete nontrivially normed field with an ultrametric norm, `A` a nonarchimedean
-topological `K`-algebra and `sp : Spa(A, A°) → Spec(A° / A°°)` the specialization map to the
-spectrum of the canonical reduction (`TauCeti.ValuationSpectrum.canonicalSpecialization`). This
-file shows that `sp` sends every classical point to a closed point: for a closed maximal ideal `𝔪`
-of `A` whose residue field `L = A ⧸ 𝔪` is finite over `K`, the specialization of the classical
-point `x_𝔪` (`TauCeti.ValuationSpectrum.maximalIdealPoint`) is a maximal ideal of `A° / A°°`.
-For `A` topologically of finite type over `K` this applies to every maximal ideal of `A`.
+Let $`K` be a complete nontrivially normed field with an ultrametric norm, $`A` a nonarchimedean
+topological $`K`-algebra and
+$`\operatorname{sp} : \operatorname{Spa}(A, A^\circ) \to \operatorname{Spec}(A^\circ / A^{\circ\circ})`
+the specialization map to the spectrum of the canonical reduction
+({name}`TauCeti.ValuationSpectrum.canonicalSpecialization`). This file shows that
+$`\operatorname{sp}` sends every classical point to a closed point: for a closed maximal ideal
+$`\mathfrak{m}` of $`A` whose residue field $`L = A / \mathfrak{m}` is finite over $`K`, the
+specialization of the classical point $`x_{\mathfrak{m}}`
+({name}`TauCeti.ValuationSpectrum.maximalIdealPoint`) is a maximal ideal of
+$`A^\circ / A^{\circ\circ}`. For $`A` topologically of finite type over $`K` this applies to every
+maximal ideal of $`A`.
 
-The point `x_𝔪` compares elements of `A` by the spectral norms of their residues in `L`. Let
-`a ∈ A°` and let `ā` be its residue. Since `x_𝔪` is at most `1` on `A°`, the spectral norm of
-`ā` is at most `1`, so every coefficient of the minimal polynomial `f` of `ā` over `K` has norm
-at most `1` (`spectralValue_le_one_iff`). Evaluating `f`, with coefficients read in `𝒪[K]`, at `a`
-gives an element of `A°` whose residue is `f(ā) = 0`; it has value `0 < 1` at `x_𝔪`, so it lies
-in the centre of `x_𝔪` on `A°`. Hence, modulo `sp(x_𝔪)`, the class of `a` is a root of the
-reduction of `f`, a monic polynomial over the residue field `𝓀[K]`. The quotient of `A° / A°°`
-by `sp(x_𝔪)` is therefore a domain integral over the field `𝓀[K]`, and so a field.
+The point $`x_{\mathfrak{m}}` compares elements of $`A` by the spectral norms of their residues in
+$`L`. Let $`a \in A^\circ` and let {forward_lean}`ā` be its residue. Since $`x_{\mathfrak{m}}` is at
+most $`1` on $`A^\circ`, the spectral norm of {forward_lean}`ā` is at most $`1`, so every
+coefficient of the minimal polynomial $`f` of {forward_lean}`ā` over $`K` has norm at most $`1`
+({name}`spectralValue_le_one_iff`). Evaluating $`f`, with coefficients read in $`\mathcal{O}[K]`, at
+$`a` gives an element of $`A^\circ` whose residue is $`f(\bar{a}) = 0`; it has value $`0 < 1` at
+$`x_{\mathfrak{m}}`, so it lies in the centre of $`x_{\mathfrak{m}}` on $`A^\circ`. Hence, modulo
+$`sp(x_{\mathfrak{m}})`, the class of $`a` is a root of the reduction of $`f`, a monic polynomial
+over the residue field $`\mathcal{k}[K]`. The quotient of $`A^\circ / A^{\circ\circ}` by
+$`sp(x_{\mathfrak{m}})` is therefore a domain integral over the field $`\mathcal{k}[K]`, and so a
+field.
 
 For the rational points of the closed polydisc the corresponding statement is
-`TauCeti.ValuationSpectrum.isMaximal_canonicalSpecialization_normClassicalPoint`; the argument here
-also covers classical points whose residue field is a proper finite extension of `K`.
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.CanonicalSpecialization")}`TauCeti.ValuationSpectrum.isMaximal_canonicalSpecialization_normClassicalPoint`;
+the argument here also covers classical points whose residue field is a proper finite extension of
+$`K`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isIntegral_quotient_canonicalSpecialization_maximalIdealPoint`: the
-  quotient of the canonical reduction by the specialization of a classical point is integral over
-  `𝓀[K]`.
-* `TauCeti.ValuationSpectrum.isMaximal_canonicalSpecialization_maximalIdealPoint`: classical
-  points specialize to closed points of the spectrum of the canonical reduction.
-* `TauCeti.ValuationSpectrum.isMaximal_canonicalSpecialization_maximalSpectrumToSpa`: the same for
-  the classical points of a `K`-algebra topologically of finite type.
+* {forward}`TauCeti.ValuationSpectrum.isIntegral_quotient_canonicalSpecialization_maximalIdealPoint`:
+  the quotient of the canonical reduction by the specialization of a classical point is integral
+  over $`\mathcal{k}[K]`.
+* {forward}`TauCeti.ValuationSpectrum.isMaximal_canonicalSpecialization_maximalIdealPoint`:
+  classical points specialize to closed points of the spectrum of the canonical reduction.
+* {forward}`TauCeti.ValuationSpectrum.isMaximal_canonicalSpecialization_maximalSpectrumToSpa`: the
+  same for the classical points of a $`K`-algebra topologically of finite type.
 
 ## References
 
-* B. Bhatt and D. Hansen, *The six functors for Zariski-constructible sheaves in rigid geometry*,
+* B. Bhatt and D. Hansen, _The six functors for Zariski-constructible sheaves in rigid geometry_,
   arXiv:2101.09759v2, Proposition 2.2 and its proof, pp. 6–7.
 -/
 
@@ -70,9 +81,10 @@ attribute [local instance] Ideal.Quotient.field
 
 variable {𝔪 : Ideal A} [𝔪.IsMaximal] [FiniteDimensional K (A ⧸ 𝔪)]
 
-/-- The class of `a ∈ A°` modulo the specialization of the classical point at `𝔪` is integral
-over `𝓀[K]`: it is a root of the reduction of the minimal polynomial over `K` of the residue of
-`a` in `A ⧸ 𝔪`, whose coefficients lie in `𝒪[K]`. -/
+/-- The class of $`a \in A^\circ` modulo the specialization of the classical point at {lean}`𝔪` is
+integral over $`\mathcal{k}[K]`: it is a root of the reduction of the minimal polynomial over
+{lean}`K` of the residue of {lean}`a` in $`A / \mathfrak{m}`, whose coefficients lie in
+$`\mathcal{O}[K]`. -/
 private theorem isIntegral_mk_mk_canonicalSpecialization_maximalIdealPoint
     (h𝔪 : IsClosed (𝔪 : Set A)) (a : powerBoundedSubring A) :
     IsIntegral 𝓀[K]
@@ -116,10 +128,10 @@ private theorem isIntegral_mk_mk_canonicalSpecialization_maximalIdealPoint
         (CanonicalReduction A ⧸ (canonicalSpecialization x).asIdeal)]
   rw [eval₂_map, hres, ← Ideal.Quotient.eq_zero_iff_mem.mpr hbQ, hom_eval₂, hom_eval₂]
 
-/-- **The quotient of the canonical reduction by the specialization of a classical point is
-integral over `𝓀[K]`.** For a closed maximal ideal `𝔪` of `A` whose residue field is finite over
-`K`, the quotient of `A° / A°°` by the specialization of the classical point at `𝔪` is integral
-over the residue field `𝓀[K]` of `K`. -/
+/-- *The quotient of the canonical reduction by the specialization of a classical point is integral
+over $`\mathcal{k}[K]`.* For a closed maximal ideal {lean}`𝔪` of {lean}`A` whose residue field is
+finite over {lean}`K`, the quotient of $`A^\circ / A^{\circ\circ}` by the specialization of the
+classical point at {lean}`𝔪` is integral over the residue field $`\mathcal{k}[K]` of {lean}`K`. -/
 theorem isIntegral_quotient_canonicalSpecialization_maximalIdealPoint
     (h𝔪 : IsClosed (𝔪 : Set A)) :
     Algebra.IsIntegral 𝓀[K]
@@ -129,9 +141,9 @@ theorem isIntegral_quotient_canonicalSpecialization_maximalIdealPoint
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective s
     exact isIntegral_mk_mk_canonicalSpecialization_maximalIdealPoint h𝔪 a⟩
 
-/-- **Classical points specialize to closed points.** For a closed maximal ideal `𝔪` of `A` whose
-residue field is finite over `K`, the specialization of the classical point at `𝔪` is a maximal
-ideal of the canonical reduction `A° / A°°`. -/
+/-- *Classical points specialize to closed points.* For a closed maximal ideal {lean}`𝔪` of
+{lean}`A` whose residue field is finite over {lean}`K`, the specialization of the classical point at
+{lean}`𝔪` is a maximal ideal of the canonical reduction $`A^\circ / A^{\circ\circ}`. -/
 theorem isMaximal_canonicalSpecialization_maximalIdealPoint (h𝔪 : IsClosed (𝔪 : Set A)) :
     (canonicalSpecialization (maximalIdealPoint K 𝔪 h𝔪)).asIdeal.IsMaximal := by
   have := isIntegral_quotient_canonicalSpecialization_maximalIdealPoint (K := K) h𝔪
@@ -146,9 +158,10 @@ section TopologicallyFiniteType
 
 attribute [local instance] Ideal.Quotient.field MaximalSpectrum.isMaximal
 
-/-- **The classical points of an affinoid `K`-algebra specialize to closed points.** For `A`
-topologically of finite type over `K`, the specialization of the classical point at every maximal
-ideal of `A` is a maximal ideal of the canonical reduction `A° / A°°`. -/
+/-- *The classical points of an affinoid {lean}`K`-algebra specialize to closed points.* For
+{lean}`A` topologically of finite type over {lean}`K`, the specialization of the classical point at
+every maximal ideal of {lean}`A` is a maximal ideal of the canonical reduction
+$`A^\circ / A^{\circ\circ}`. -/
 theorem isMaximal_canonicalSpecialization_maximalSpectrumToSpa
     (hA : IsTopologicallyFiniteType (algebraMap K A)) (𝔪 : MaximalSpectrum A) :
     (canonicalSpecialization (maximalSpectrumToSpa K hA 𝔪)).asIdeal.IsMaximal := by

@@ -11,91 +11,107 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Flat
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.FinitePresentation
 public import TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent formal modules on adic thickening systems
 
-A *coherent formal module* on an adic thickening system `𝔛 = (X n, ι n)` is an inverse system of
-modules: a finitely presented `𝒪_{X n}`-module `F n` on every level, together with isomorphisms
-`ι n ^* F (n + 1) ≅ F n` identifying each level with the reduction of the next one. Morphisms are
-families of linear maps `F n ⟶ G n` compatible with these isomorphisms. For the formal completion
-`X/V(I)` of a scheme `X` along `V(I)`, these are the systems `(F n)` with `F n` a finitely
-presented module on `V(I ^ (n + 1))` and `F (n + 1) / I ^ (n + 1) F (n + 1) ≅ F n`. When `X` is
-locally Noetherian, finitely presented and coherent modules agree, and this recovers the category
-`Coh(X, I)` of coherent modules on `X/V(I)` used in the theorem on formal functions and in
-Grothendieck's existence theorem (Stacks, Section 30.23); for general `X` the definition packages
-finitely presented systems.
+A _coherent formal module_ on an adic thickening system $`\mathfrak{X} = (X n, \iota n)` is an
+inverse system of modules: a finitely presented $`\mathcal{O}_{X n}`-module $`F n` on every level,
+together with isomorphisms $`\iota n^* F (n + 1) \cong F n` identifying each level with the
+reduction of the next one. Morphisms are families of linear maps $`F n \longrightarrow G n`
+compatible with these isomorphisms. For the formal completion $`X/V(I)` of a scheme $`X` along
+$`V(I)`, these are the systems $`(F n)` with $`F n` a finitely presented module on $`V(I^{n + 1})`
+and $`F (n + 1) / I^{n + 1} F (n + 1) \cong F n`. When $`X` is locally Noetherian, finitely
+presented and coherent modules agree, and this recovers the category $`\operatorname{Coh}(X, I)` of
+coherent modules on $`X/V(I)` used in the theorem on formal functions and in Grothendieck's
+existence theorem (Stacks, Section 30.23); for general $`X` the definition packages finitely
+presented systems.
 
-The category `CoherentFormalModule 𝔛` is preadditive, with sums and differences of morphisms
-computed levelwise. It has cokernels, also computed levelwise: the cokernel of a morphism of
-finitely presented modules is finitely presented, and pullback along the transition maps preserves
-cokernels, being a left adjoint. Consequently a morphism is an epimorphism if and only if it is one
-at every level. Kernels are not computed levelwise, since pullback is only right exact; for the
-formal completion of a Noetherian scheme the category is nevertheless abelian
-(Stacks, Lemma 30.23.2). The *completion functor*
-`Scheme.formalCompletion.completionFunctor X I`, from finitely presented `𝒪_X`-modules to
-coherent formal modules on `X.formalCompletion I`, sends `M` to the system of its restrictions
-`M / I ^ (n + 1) M` to the infinitesimal neighbourhoods `V(I ^ (n + 1))`, i.e. to the pullbacks of
-`M` along the closed immersions `V(I ^ (n + 1)) ⟶ X`; it is additive, and restricts to finite
-locally free sheaves as `Scheme.formalCompletion.finiteLocallyFreeCompletionFunctor X I`. Finite
-presentation is the condition preserved by pullback along arbitrary morphisms of schemes, which is
-why the levels are required to be finitely presented rather than merely coherent. Completion
-commutes with base change: for `f : X ⟶ Y` mapping `V(I)` into `V(J)`, pulling back the completion
-of `M` along `X/V(I) ⟶ Y/V(J)` gives the completion of `f^* M`.
+The category
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.Hom)}`CoherentFormalModule 𝔛`
+is preadditive, with sums and differences of morphisms computed levelwise. It has cokernels, also
+computed levelwise: the cokernel of a morphism of finitely presented modules is finitely presented,
+and pullback along the transition maps preserves cokernels, being a left adjoint. Consequently a
+morphism is an epimorphism if and only if it is one at every level. Kernels are not computed
+levelwise, since pullback is only right exact; for the formal completion of a Noetherian scheme the
+category is nevertheless abelian (Stacks, Lemma 30.23.2). The _completion functor_
+{forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`Scheme.formalCompletion.completionFunctor X I`,
+from finitely presented $`\mathcal{O}_X`-modules to coherent formal modules on
+{forward_lean (ns := AlgebraicGeometry)}`(X : Scheme).formalCompletion I`, sends $`M` to the system
+of its restrictions $`M / I^{n + 1} M` to the infinitesimal neighbourhoods $`V(I^{n + 1})`, i.e. to
+the pullbacks of $`M` along the closed immersions $`V(I^{n + 1}) \longrightarrow X`; it is additive,
+and restricts to finite locally free sheaves as
+{forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`Scheme.formalCompletion.finiteLocallyFreeCompletionFunctor X I`.
+Finite presentation is the condition preserved by pullback along arbitrary morphisms of schemes,
+which is why the levels are required to be finitely presented rather than merely coherent.
+Completion commutes with base change: for $`f : X \longrightarrow Y` mapping $`V(I)` into $`V(J)`,
+pulling back the completion of $`M` along $`X/V(I) \longrightarrow Y/V(J)` gives the completion of
+$`f^* M`.
 
-Coherent formal modules pull back along morphisms `g : 𝔛 ⟶ 𝔜` of adic thickening systems, level by
-level, compatibly with composition of morphisms; along an isomorphism `g` this is an equivalence of
-categories, so isomorphic adic thickening systems carry equivalent categories of coherent formal
-modules. Pulling back along the morphism of
-formal completions induced by the inclusion of an open subscheme `U ⊆ X` restricts a coherent
-formal module on `X/V(I)` to `U/V(I|_U)`, and being an isomorphism is a local property: a morphism
-of coherent formal modules on `X/V(I)` is an isomorphism as soon as its restrictions to the
-members of an open cover of `X` are. This is how statements about the category of coherent formal
-modules on the formal completion of a Noetherian scheme reduce to affine opens, where it is
-described by finite modules over the completed ring (Stacks, Lemmas 30.23.1 and 30.23.2).
+Coherent formal modules pull back along morphisms $`g : \mathfrak{X} \longrightarrow \mathfrak{Y}`
+of adic thickening systems, level by level, compatibly with composition of morphisms; along an
+isomorphism $`g` this is an equivalence of categories, so isomorphic adic thickening systems carry
+equivalent categories of coherent formal modules. Pulling back along the morphism of formal
+completions induced by the inclusion of an open subscheme $`U \subseteq X` restricts a coherent
+formal module on $`X/V(I)` to $`U/V(I|_U)`, and being an isomorphism is a local property: a morphism
+of coherent formal modules on $`X/V(I)` is an isomorphism as soon as its restrictions to the members
+of an open cover of $`X` are. This is how statements about the category of coherent formal modules
+on the formal completion of a Noetherian scheme reduce to affine opens, where it is described by
+finite modules over the completed ring (Stacks, Lemmas 30.23.1 and 30.23.2).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule`: inverse systems of
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule`: inverse systems of
   finitely presented modules on the levels of an adic thickening system.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.Hom`: compatible families of
-  linear maps, making `CoherentFormalModule 𝔛` a preadditive category.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.isoMk`: an isomorphism of
-  coherent formal modules from compatible levelwise isomorphisms; a morphism is an isomorphism iff
-  it is one at every level (`CoherentFormalModule.isIso_iff_forall_isIso_app`).
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.cokernelCocone`: the
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.Hom`: compatible
+  families of linear maps, making
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.Hom)}`CoherentFormalModule 𝔛`
+  a preadditive category.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.isoMk`: an
+  isomorphism of coherent formal modules from compatible levelwise isomorphisms; a morphism is an
+  isomorphism iff it is one at every level
+  ({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.isIso_iff_forall_isIso_app)}`CoherentFormalModule.isIso_iff_forall_isIso_app`).
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.cokernelCocone`: the
   levelwise cokernel of a morphism, a cokernel by
-  `CoherentFormalModule.cokernelIsColimit`; a morphism is an epimorphism if and only if it is one at
-  every level (`CoherentFormalModule.epi_iff_forall_epi_app`).
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.pullback`: the pullback of
-  coherent formal modules along a morphism of adic thickening systems, an additive functor
-  preserving epimorphisms, and an equivalence along an isomorphism
-  (`CoherentFormalModule.isEquivalence_pullback`).
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.pullbackComp`: pulling back
-  along `h` and then along `g` is pulling back along `g ≫ h`.
-* `AlgebraicGeometry.Scheme.formalCompletion.completionFunctor`: the completion functor from
-  finitely presented `𝒪_X`-modules to coherent formal modules on the formal completion.
-* `AlgebraicGeometry.Scheme.formalCompletion.finiteLocallyFreeCompletionFunctor`: its restriction
-  to `FiniteLocallyFreeSheaf X`.
-* `AlgebraicGeometry.Scheme.formalCompletion.completionFunctorCompPullbackIso`: completion commutes
-  with base change along a morphism `f : X ⟶ Y` mapping `V(I)` into `V(J)`.
+  {forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.cokernelIsColimit)}`CoherentFormalModule.cokernelIsColimit`;
+  a morphism is an epimorphism if and only if it is one at every level
+  ({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.epi_iff_forall_epi_app)}`CoherentFormalModule.epi_iff_forall_epi_app`).
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.pullback`: the
+  pullback of coherent formal modules along a morphism of adic thickening systems, an additive
+  functor preserving epimorphisms, and an equivalence along an isomorphism
+  ({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.isEquivalence_pullback)}`CoherentFormalModule.isEquivalence_pullback`).
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.pullbackComp`:
+  pulling back along $`h` and then along $`g` is pulling back along $`g \gg h`.
+* {forward}`AlgebraicGeometry.Scheme.formalCompletion.completionFunctor`: the completion functor
+  from finitely presented $`\mathcal{O}_X`-modules to coherent formal modules on the formal
+  completion.
+* {forward}`AlgebraicGeometry.Scheme.formalCompletion.finiteLocallyFreeCompletionFunctor`: its
+  restriction to {forward_lean (ns := TauCeti.AlgebraicGeometry)}`FiniteLocallyFreeSheaf X`.
+* {forward}`AlgebraicGeometry.Scheme.formalCompletion.completionFunctorCompPullbackIso`: completion
+  commutes with base change along a morphism $`f : X \longrightarrow Y` mapping $`V(I)` into
+  $`V(J)`.
 
 ## Main results
 
-* `CoherentFormalModule.isIso_iff_of_isOpenCover_opensRange`: a morphism of coherent formal
-  modules is an isomorphism if and only if its pullbacks along a family of morphisms of adic
-  thickening systems that are levelwise open covers are.
-* `CoherentFormalModule.jointlyFaithful_pullback_of_isOpenCover_opensRange`: pullbacks along such a
-  family are jointly faithful, so they also jointly reflect monomorphisms.
-* `AlgebraicGeometry.Scheme.formalCompletion.hom_ext_of_isFiniteLocallyFree`: under faithfulness of
-  `finiteLocallyFreeCompletionFunctor X I`, morphisms of finite locally free `𝒪_X`-modules are
-  determined by their pullbacks to all levels of `X.formalCompletion I`.
-* `AlgebraicGeometry.Scheme.formalCompletion.isIso_iff_of_isOpenCover`: a morphism of coherent
-  formal modules on `X/V(I)` is an isomorphism if and only if its restrictions to the formal
-  completions of the members of an open cover of `X` are.
-* `AlgebraicGeometry.Scheme.formalCompletion.jointlyFaithful_pullback_map_of_isOpenCover`: two
-  morphisms of coherent formal modules on `X/V(I)` agree if their restrictions to the formal
-  completions of the members of an open cover of `X` agree.
+* {forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.isIso_iff_of_isOpenCover_opensRange)}`CoherentFormalModule.isIso_iff_of_isOpenCover_opensRange`:
+  a morphism of coherent formal modules is an isomorphism if and only if its pullbacks along a
+  family of morphisms of adic thickening systems that are levelwise open covers are.
+* {forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.jointlyFaithful_pullback_of_isOpenCover_opensRange)}`CoherentFormalModule.jointlyFaithful_pullback_of_isOpenCover_opensRange`:
+  pullbacks along such a family are jointly faithful, so they also jointly reflect monomorphisms.
+* {forward}`AlgebraicGeometry.Scheme.formalCompletion.hom_ext_of_isFiniteLocallyFree`: under
+  faithfulness of
+  {forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`finiteLocallyFreeCompletionFunctor X I`,
+  morphisms of finite locally free $`\mathcal{O}_X`-modules are determined by their pullbacks to all
+  levels of {forward_lean (ns := AlgebraicGeometry)}`(X : Scheme).formalCompletion I`.
+* {forward}`AlgebraicGeometry.Scheme.formalCompletion.isIso_iff_of_isOpenCover`: a morphism of
+  coherent formal modules on $`X/V(I)` is an isomorphism if and only if its restrictions to the
+  formal completions of the members of an open cover of $`X` are.
+* {forward}`AlgebraicGeometry.Scheme.formalCompletion.jointlyFaithful_pullback_map_of_isOpenCover`:
+  two morphisms of coherent formal modules on $`X/V(I)` agree if their restrictions to the formal
+  completions of the members of an open cover of $`X` agree.
 
 ## References
 
@@ -110,15 +126,18 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry.AdicThickeningSystem
 
-/-- A *coherent formal module* on an adic thickening system `𝔛`: a finitely presented
-`𝒪_{X n}`-module `obj n` on each level, with isomorphisms `ι n ^* obj (n + 1) ≅ obj n` identifying
-each level with the reduction of the next. -/
+/-- A _coherent formal module_ on an adic thickening system {lean}`𝔛`: a finitely presented
+$`\mathcal{O}_{X n}`-module
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.Hom)}`obj n`
+on each level, with isomorphisms $`\iota n^* \operatorname{obj}(n + 1) \cong \operatorname{obj} n`
+identifying each level with the reduction of the next. -/
 structure CoherentFormalModule (𝔛 : AdicThickeningSystem.{u}) where
-  /-- The module on the `n`-th level `X n` of the system. -/
+  /-- The module on the {lean}`n`-th level {forward_lean}`X n` of the system. -/
   obj : ∀ n, (𝔛.X n).Modules
   /-- Every level is a finitely presented module. -/
   isFinitePresentation : ∀ n, (obj n).IsFinitePresentation
-  /-- The reduction of the module at level `n + 1` to level `n` is the module at level `n`. -/
+  /-- The reduction of the module at level $`n + 1` to level {lean}`n` is the module at level
+  {lean}`n`. -/
   transitionIso : ∀ n, (Scheme.Modules.pullback (𝔛.ι n)).obj (obj (n + 1)) ≅ obj n
 
 attribute [instance] CoherentFormalModule.isFinitePresentation
@@ -127,13 +146,13 @@ namespace CoherentFormalModule
 
 variable {𝔛 : AdicThickeningSystem.{u}}
 
-/-- A morphism of coherent formal modules is a family of linear maps `app n : M.obj n ⟶ N.obj n`
-compatible with the reduction isomorphisms. -/
+/-- A morphism of coherent formal modules is a family of linear maps $`\operatorname{app}` of type
+{lean}`∀ n, M.obj n ⟶ N.obj n` compatible with the reduction isomorphisms. -/
 @[ext]
 structure Hom (M N : CoherentFormalModule 𝔛) where
-  /-- The component at level `n`. -/
+  /-- The component at level {lean}`n`. -/
   app : ∀ n, M.obj n ⟶ N.obj n
-  /-- The reduction of the component at level `n + 1` is the component at level `n`. -/
+  /-- The reduction of the component at level $`n + 1` is the component at level {lean}`n`. -/
   naturality : ∀ n, (Scheme.Modules.pullback (𝔛.ι n)).map (app (n + 1)) ≫
     (N.transitionIso n).hom = (M.transitionIso n).hom ≫ app n := by cat_disch
 
@@ -160,7 +179,7 @@ theorem comp_app {M N P : CoherentFormalModule 𝔛} (f : M ⟶ N) (g : N ⟶ P)
     (f ≫ g).app n = f.app n ≫ g.app n :=
   (rfl)
 
-/-- The components of an `eqToHom` between coherent formal modules are `eqToHom`s. -/
+/-- The components of an {name}`eqToHom` between coherent formal modules are {name}`eqToHom`s. -/
 @[simp]
 theorem eqToHom_app {M N : CoherentFormalModule 𝔛} (e : M = N) (n : ℕ) :
     (eqToHom e).app n = eqToHom (by rw [e]) := by
@@ -203,7 +222,8 @@ theorem isoMk_inv_app {M N : CoherentFormalModule 𝔛} (e : ∀ n, M.obj n ≅ 
     (isoMk e h).inv.app n = (e n).inv :=
   (rfl)
 
-/-- The component isomorphism at level `n` induced by an isomorphism of coherent formal modules. -/
+/-- The component isomorphism at level {lean}`n` induced by an isomorphism of coherent formal
+modules. -/
 def appIso {M N : CoherentFormalModule 𝔛} (e : M ≅ N) (n : ℕ) : M.obj n ≅ N.obj n where
   hom := e.hom.app n
   inv := e.inv.app n
@@ -308,9 +328,9 @@ noncomputable section
 
 variable {M N : CoherentFormalModule 𝔛} (f : M ⟶ N)
 
-/-- The reduction isomorphisms of the levelwise cokernel: pullback along `ι n` preserves the
-cokernel of `f.app (n + 1)`, which the reduction isomorphisms of `M` and `N` then identify with the
-cokernel of `f.app n`. -/
+/-- The reduction isomorphisms of the levelwise cokernel: pullback along $`\iota n` preserves the
+cokernel of {lean}`f.app (n + 1)`, which the reduction isomorphisms of {lean}`M` and {lean}`N` then
+identify with the cokernel of {lean}`f.app n`. -/
 def cokernelTransitionIso (n : ℕ) :
     (Scheme.Modules.pullback (𝔛.ι n)).obj (cokernel (f.app (n + 1))) ≅ cokernel (f.app n) :=
   PreservesCokernel.iso _ _ ≪≫
@@ -323,9 +343,9 @@ theorem map_π_cokernelTransitionIso_hom (n : ℕ) :
       (N.transitionIso n).hom ≫ cokernel.π (f.app n) := by
   simp [cokernelTransitionIso]
 
-/-- The cokernel of a morphism `f : M ⟶ N` of coherent formal modules, computed levelwise: its
-`n`-th level is the cokernel of `f.app n`, which is finitely presented, and its reduction
-isomorphisms come from pullback along `ι n` preserving cokernels. -/
+/-- The cokernel of a morphism $`f : M \longrightarrow N` of coherent formal modules, computed
+levelwise: its $`n`-th level is the cokernel of {lean}`f.app` at $`n`, which is finitely presented,
+and its reduction isomorphisms come from pullback along $`\iota n` preserving cokernels. -/
 -- `@[expose]` is forced by dependent typing: without the levels of `(cokernelCocone f).pt`
 -- reducing definitionally to `cokernel (f.app n)`, `cokernelCocone_pt_transitionIso` and
 -- `cokernelCocone_π_app` do not typecheck.
@@ -400,12 +420,12 @@ noncomputable section
 
 variable {𝔜 : AdicThickeningSystem.{u}}
 
-/-- The pullback of a coherent formal module on `𝔜` along a morphism `g : 𝔛 ⟶ 𝔜` of adic
-thickening systems: its `n`-th level is the pullback of the `n`-th level along `g.app n`, which is
-finitely presented, and its reduction isomorphisms are those of the original module, transported
-along the squares `𝔛.ι n ≫ g.app (n + 1) = g.app n ≫ 𝔜.ι n`. For the morphism of formal
-completions induced by an open immersion, this is the restriction of a coherent formal module to an
-open subscheme. -/
+/-- The pullback of a coherent formal module on {lean}`𝔜` along a morphism
+$`g : \mathfrak{X} \longrightarrow \mathfrak{Y}` of adic thickening systems: its $`n`-th level is
+the pullback of the $`n`-th level along {lean}`g.app` at $`n`, which is finitely presented, and its
+reduction isomorphisms are those of the original module, transported along the squares
+{lean}`∀ n, 𝔛.ι n ≫ g.app (n + 1) = g.app n ≫ 𝔜.ι n`. For the morphism of formal completions induced
+by an open immersion, this is the restriction of a coherent formal module to an open subscheme. -/
 -- `@[expose]` is forced by dependent typing: without the levels of `(pullback g).obj M` reducing
 -- definitionally to pullbacks of the levels of `M`, `pullback_obj_transitionIso_hom` and
 -- `pullback_map_app` do not typecheck.
@@ -444,8 +464,8 @@ theorem pullback_map_app (g : 𝔛 ⟶ 𝔜) {M N : CoherentFormalModule 𝔜} (
     ((pullback g).map φ).app n = (Scheme.Modules.pullback (g.app n)).map (φ.app n) :=
   (rfl)
 
-/-- The reduction isomorphisms of the pullback of a coherent formal module along `g` carry the
-pullback of a global section of the `(n + 1)`-st level to the pullback of its reduction. -/
+/-- The reduction isomorphisms of the pullback of a coherent formal module along {lean}`g` carry the
+pullback of a global section of the $`(n + 1)`-st level to the pullback of its reduction. -/
 theorem transitionIso_pullbackSections (g : 𝔛 ⟶ 𝔜) (M : CoherentFormalModule 𝔜) (n : ℕ)
     (x : Γ(M.obj (n + 1), ⊤)) :
     (((pullback g).obj M).transitionIso n).hom.app ⊤
@@ -479,8 +499,8 @@ section Comp
 
 variable {𝔚 : AdicThickeningSystem.{u}}
 
-/-- The reduction isomorphisms of the iterated pullback along `h` and then `g`, and of the pullback
-along `g ≫ h`, agree through the composition isomorphisms of pullback of modules. -/
+/-- The reduction isomorphisms of the iterated pullback along {lean}`h` and then {lean}`g`, and of
+the pullback along $`g \gg h`, agree through the composition isomorphisms of pullback of modules. -/
 private lemma pullbackComp_transition (g : 𝔛 ⟶ 𝔜) (h : 𝔜 ⟶ 𝔚) (n : ℕ)
     {M₁ : (𝔚.X (n + 1)).Modules} {M₀ : (𝔚.X n).Modules}
     (T : (Scheme.Modules.pullback (𝔚.ι n)).obj M₁ ⟶ M₀) :
@@ -498,7 +518,8 @@ private lemma pullbackComp_transition (g : 𝔛 ⟶ 𝔜) (h : 𝔜 ⟶ 𝔚) (n
   rw [Scheme.Modules.pullbackCompIsoOfCommSq_vert_comp_hom_app_assoc, Functor.map_comp,
     Category.assoc, Category.assoc, ← Functor.comp_map, NatTrans.naturality]
 
-/-- The component at level `n` of `pullbackComp g h`, typed by the levels of the two pullbacks. -/
+/-- The component at level {lean}`n` of {lean}`pullbackComp g h`, typed by the levels of the two
+pullbacks. -/
 private def pullbackCompApp (g : 𝔛 ⟶ 𝔜) (h : 𝔜 ⟶ 𝔚)
     (M : CoherentFormalModule 𝔚) (n : ℕ) :
     ((pullback h ⋙ pullback g).obj M).obj n ≅ ((pullback (g ≫ h)).obj M).obj n :=
@@ -511,9 +532,9 @@ private lemma pullbackCompApp_naturality (g : 𝔛 ⟶ 𝔜) (h : 𝔜 ⟶ 𝔚)
       (((pullback h ⋙ pullback g).obj M).transitionIso n).hom ≫ (pullbackCompApp g h M n).hom :=
   pullbackComp_transition g h n (M.transitionIso n).hom
 
-/-- Pulling back coherent formal modules along `h` and then along `g` is pulling back along
-`g ≫ h`, levelwise through the composition isomorphisms `g.app n ^* h.app n ^* ≅ (g ≫ h).app n ^*`
-of pullback of modules. -/
+/-- Pulling back coherent formal modules along {lean}`h` and then along {lean}`g` is pulling back
+along $`g \gg h`, levelwise through the composition isomorphisms
+$`g(n)^* \, h(n)^* \cong (g \gg h)(n)^*` of pullback of modules. -/
 def pullbackComp (g : 𝔛 ⟶ 𝔜) (h : 𝔜 ⟶ 𝔚) :
     pullback h ⋙ pullback g ≅ pullback (g ≫ h) :=
   NatIso.ofComponents (fun M ↦ isoMk (pullbackCompApp g h M) (pullbackCompApp_naturality g h M))
@@ -544,10 +565,11 @@ theorem pullbackComp_inv_app_app (g : 𝔛 ⟶ 𝔜) (h : 𝔜 ⟶ 𝔚) (M : Co
 
 end Comp
 
-/-- **Isomorphisms of coherent formal modules are local.** Let `g i : 𝔘 i ⟶ 𝔛` be morphisms of
-adic thickening systems such that at every level `n` the components `(g i).app n` are open
-immersions whose images cover `𝔛.X n`. Then a morphism of coherent formal modules on `𝔛` is an
-isomorphism if and only if its pullbacks along all `g i` are. -/
+/-- *Isomorphisms of coherent formal modules are local.* Let
+$`g i : \mathfrak{U} i \longrightarrow \mathfrak{X}` be morphisms of adic thickening systems such
+that at every level $`n` the components {lean}`fun i n => (g i).app n` are open immersions whose
+images cover {lean}`𝔛.X` at $`n`. Then a morphism of coherent formal modules on {lean}`𝔛` is an
+isomorphism if and only if its pullbacks along all $`g i` are. -/
 theorem isIso_iff_of_isOpenCover_opensRange {ι : Type*} {𝔘 : ι → AdicThickeningSystem.{u}}
     (g : ∀ i, 𝔘 i ⟶ 𝔛) [∀ i n, IsOpenImmersion ((g i).app n)]
     (hg : ∀ n, TopologicalSpace.IsOpenCover fun i ↦ ((g i).app n).opensRange)
@@ -558,11 +580,12 @@ theorem isIso_iff_of_isOpenCover_opensRange {ι : Type*} {𝔘 : ι → AdicThic
   rw [← pullback_map_app]
   exact (isIso_iff_forall_isIso_app _).mp (h i) n
 
-/-- **Pullbacks along a levelwise open cover are jointly faithful.** Let `g i : 𝔘 i ⟶ 𝔛` be
-morphisms of adic thickening systems such that at every level `n` the components `(g i).app n` are
-open immersions whose images cover `𝔛.X n`. Then two morphisms of coherent formal modules on `𝔛`
-agree as soon as their pullbacks along all `g i` agree; in particular a morphism is a monomorphism
-as soon as all its pullbacks are (`JointlyFaithful.jointlyReflectMonomorphisms`). -/
+/-- *Pullbacks along a levelwise open cover are jointly faithful.* Let
+$`g i : \mathfrak{U} i \longrightarrow \mathfrak{X}` be morphisms of adic thickening systems such
+that at every level $`n` the components {lean}`fun i n => (g i).app n` are open immersions whose
+images cover {lean}`𝔛.X` at $`n`. Then two morphisms of coherent formal modules on {lean}`𝔛` agree
+as soon as their pullbacks along all $`g i` agree; in particular a morphism is a monomorphism as
+soon as all its pullbacks are ({name}`JointlyFaithful.jointlyReflectMonomorphisms`). -/
 theorem jointlyFaithful_pullback_of_isOpenCover_opensRange {ι : Type*}
     {𝔘 : ι → AdicThickeningSystem.{u}} (g : ∀ i, 𝔘 i ⟶ 𝔛) [∀ i n, IsOpenImmersion ((g i).app n)]
     (hg : ∀ n, TopologicalSpace.IsOpenCover fun i ↦ ((g i).app n).opensRange) :
@@ -576,15 +599,17 @@ section IsIso
 variable (g : 𝔛 ⟶ 𝔜) [IsIso g]
 
 /-- Pullback along an isomorphism is faithful: two morphisms with the same pullback agree, since
-they agree after pullback along every `g.app n`, which is faithful. -/
+they agree after pullback along every {lean}`g.app` at $`n`, which is faithful. -/
 private theorem pullback_faithful : (pullback g).Faithful where
   map_injective {M N} φ ψ h := hom_ext fun n ↦
     (Scheme.Modules.pullback (g.app n)).map_injective (by
       rw [← pullback_map_app, ← pullback_map_app, h])
 
-/-- Pullback along an isomorphism is full: a morphism `ψ` between pullbacks is the pullback of the
-morphism whose levels are the preimages of the levels of `ψ` under pullback along `g.app n`, these
-being compatible with the reduction isomorphisms since pullback along `g.app n` is faithful. -/
+/-- Pullback along an isomorphism is full: a morphism $`\psi` between pullbacks is the pullback of
+the morphism whose levels are the preimages of the levels of $`\psi` under pullback along
+{lean}`g.app` at $`n`, these being compatible with the reduction isomorphisms since pullback along
+{lean}`g.app` at $`n` is faithful.
+-/
 private theorem pullback_full : (pullback g).Full where
   map_surjective {M N} ψ := by
     refine ⟨{ app n := (Scheme.Modules.pullback (g.app n)).preimage (ψ.app n)
@@ -603,14 +628,14 @@ section EssSurj
 
 variable (M : CoherentFormalModule 𝔛)
 
-/-- The identification `g n ^* (g n)⁻¹ ^* M n ≅ M n`. -/
+/-- The identification $`g n^* \, (g n)^{-1}{}^* M n \cong M n`. -/
 private def counitApp (n : ℕ) :
     (Scheme.Modules.pullback (g.app n)).obj
         ((Scheme.Modules.pullback (inv (g.app n))).obj (M.obj n)) ≅ M.obj n :=
   (Scheme.Modules.pullbackCompIsoId (IsIso.hom_inv_id (g.app n))).app (M.obj n)
 
-/-- The isomorphism `g n ^* ι n ^* N (n + 1) ≅ g n ^* N n` whose preimage is the reduction
-isomorphism of the descended module `N n = (g n)⁻¹ ^* M n`. -/
+/-- The isomorphism $`g n^* \, \iota n^* N (n + 1) \cong g n^* N n` whose preimage is the reduction
+isomorphism of the descended module $`N n = (g n)^{-1}{}^* M n`. -/
 private def descentTransitionIso (n : ℕ) :
     (Scheme.Modules.pullback (g.app n)).obj ((Scheme.Modules.pullback (𝔜.ι n)).obj
         ((Scheme.Modules.pullback (inv (g.app (n + 1)))).obj (M.obj (n + 1)))) ≅
@@ -620,8 +645,8 @@ private def descentTransitionIso (n : ℕ) :
     (Scheme.Modules.pullback (𝔛.ι n)).mapIso (counitApp g M (n + 1)) ≪≫ M.transitionIso n ≪≫
       (counitApp g M n).symm
 
-/-- The coherent formal module on `𝔜` whose pullback along the isomorphism `g` is isomorphic to
-`M`. -/
+/-- The coherent formal module on {lean}`𝔜` whose pullback along the isomorphism {lean}`g` is
+isomorphic to {lean}`M`. -/
 private abbrev descent : CoherentFormalModule 𝔜 where
   obj n := (Scheme.Modules.pullback (inv (g.app n))).obj (M.obj n)
   isFinitePresentation _ := inferInstance
@@ -634,7 +659,7 @@ private lemma counitApp_naturality (n : ℕ) :
   rw [descentTransitionIso, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.hom_inv_id_app_assoc]
   simp
 
-/-- The pullback of `descent g M` along `g` is isomorphic to `M`. -/
+/-- The pullback of {lean}`descent g M` along {lean}`g` is isomorphic to {lean}`M`. -/
 private def pullbackDescentIso : (pullback g).obj (descent g M) ≅ M :=
   isoMk (counitApp g M) fun n ↦ by
     rw [pullback_obj_transitionIso_hom, Functor.preimageIso_hom, Functor.map_preimage]
@@ -642,14 +667,14 @@ private def pullbackDescentIso : (pullback g).obj (descent g M) ≅ M :=
     -- `(pullback g).obj (descent g M)` are written.
     exact counitApp_naturality g M n
 
-/-- Pullback along an isomorphism is essentially surjective: `M` is isomorphic to the pullback of
-the system `(g.app n)⁻¹ ^* M n`. -/
+/-- Pullback along an isomorphism is essentially surjective: $`M` is isomorphic to the pullback of
+the system $`(g n)^{-1}{}^* M n`. -/
 private theorem pullback_essSurj : (pullback g).EssSurj where
   mem_essImage M := ⟨descent g M, ⟨pullbackDescentIso g M⟩⟩
 
 end EssSurj
 
-/-- **Pullback along an isomorphism of adic thickening systems is an equivalence** of categories of
+/-- *Pullback along an isomorphism of adic thickening systems is an equivalence* of categories of
 coherent formal modules. -/
 instance isEquivalence_pullback : (pullback g).IsEquivalence where
   faithful := pullback_faithful g
@@ -674,10 +699,11 @@ open TauCeti.AlgebraicGeometry TauCeti.AlgebraicGeometry.AdicThickeningSystem
 
 variable (X : Scheme.{u}) (I : X.IdealSheafData)
 
-/-- The completion functor `M ↦ (M / I ^ (n + 1) M)ₙ` from finitely presented `𝒪_X`-modules to
-coherent formal modules on the formal completion `X/V(I)`: its `n`-th level is the pullback of `M`
-along the closed immersion `V(I ^ (n + 1)) ⟶ X`, and its reduction isomorphisms come from
-`V(I ^ (n + 1)) ⟶ V(I ^ (n + 2)) ⟶ X` being the closed immersion `V(I ^ (n + 1)) ⟶ X`. -/
+/-- The completion functor $`M \mapsto (M / I^{n + 1} M)_n` from finitely presented
+$`\mathcal{O}_X`-modules to coherent formal modules on the formal completion $`X/V(I)`: its $`n`-th
+level is the pullback of $`M` along the closed immersion $`V(I^{n + 1}) \longrightarrow X`, and its
+reduction isomorphisms come from $`V(I^{n + 1}) \longrightarrow V(I^{n + 2}) \longrightarrow X`
+being the closed immersion $`V(I^{n + 1}) \longrightarrow X`. -/
 -- `@[expose]` is forced by dependent typing: without the levels of `(completionFunctor X I).obj M`
 -- reducing definitionally to pullbacks of `M`, `completionFunctor_obj_transitionIso` and
 -- `completionFunctor_map_app` do not typecheck.
@@ -721,10 +747,11 @@ section BaseChange
 
 variable {X I} {Y : Scheme.{u}} {J : Y.IdealSheafData}
 
-/-- **Completion commutes with base change.** For a morphism `f : X ⟶ Y` mapping `V(I)` into
-`V(J)`, the pullback of the completion of a finitely presented `𝒪_Y`-module `M` along the induced
-morphism `X/V(I) ⟶ Y/V(J)` of formal completions is the completion of `f^* M`: at level `n`, both
-are pullbacks of `M` along `V(I ^ (n + 1)) ⟶ X ⟶ Y`. -/
+/-- *Completion commutes with base change.* For a morphism $`f : X \longrightarrow Y` mapping
+$`V(I)` into $`V(J)`, the pullback of the completion of a finitely presented $`\mathcal{O}_Y`-module
+$`M` along the induced morphism $`X/V(I) \longrightarrow Y/V(J)` of formal completions is the
+completion of $`f^* M`: at level $`n`, both are pullbacks of $`M` along
+$`V(I^{n + 1}) \longrightarrow X \longrightarrow Y`. -/
 noncomputable def completionFunctorCompPullbackIso (f : X ⟶ Y) (hf : J.comap f ≤ I) :
     completionFunctor Y J ⋙ CoherentFormalModule.pullback (map f hf) ≅
       FinitelyPresentedSheaf.pullback f ⋙ completionFunctor X I :=
@@ -753,18 +780,21 @@ theorem completionFunctorCompPullbackIso_inv_app_app (f : X ⟶ Y) (hf : J.comap
 
 end BaseChange
 
-/-- The restriction of `completionFunctor X I` to finite locally free sheaves on `X`, sending `E`
-to the coherent formal module `(E / I ^ (n + 1) E)ₙ` on `X.formalCompletion I`. Because this is an
-abbreviation for `FiniteLocallyFreeSheaf.toFinitelyPresented X ⋙ completionFunctor X I`, `Full`
-and `Faithful` instances on `completionFunctor X I` restrict automatically to
-`finiteLocallyFreeCompletionFunctor X I`. -/
+/-- The restriction of {lean}`completionFunctor X I` to finite locally free sheaves on {name}`X`,
+sending $`E` to the coherent formal module $`(E / I^{n + 1} E)_n` on {lean}`X.formalCompletion I`.
+Because this is an abbreviation for
+{lean}`FiniteLocallyFreeSheaf.toFinitelyPresented X ⋙ completionFunctor X I`,
+{name (full := CategoryTheory.Functor.Full)}`Full` and
+{name (full := CategoryTheory.Functor.Faithful)}`Faithful` instances on
+{lean}`completionFunctor X I` restrict automatically to
+{lean}`finiteLocallyFreeCompletionFunctor X I`. -/
 noncomputable abbrev finiteLocallyFreeCompletionFunctor :
     FiniteLocallyFreeSheaf X ⥤ CoherentFormalModule (X.formalCompletion I) :=
   FiniteLocallyFreeSheaf.toFinitelyPresented X ⋙ completionFunctor X I
 
-/-- If `finiteLocallyFreeCompletionFunctor X I` is faithful, two morphisms between finite locally
-free `𝒪_X`-modules are equal as soon as their pullbacks to all levels `V(I ^ (n + 1))` of the
-formal completion agree. -/
+/-- If {lean}`finiteLocallyFreeCompletionFunctor X I` is faithful, two morphisms between finite
+locally free $`\mathcal{O}_X`-modules are equal as soon as their pullbacks to all levels
+$`V(I^{n + 1})` of the formal completion agree. -/
 theorem hom_ext_of_isFiniteLocallyFree {X : Scheme.{u}} (I : X.IdealSheafData)
     [(finiteLocallyFreeCompletionFunctor X I).Faithful]
     {M N : X.Modules} (hM : Modules.isFiniteLocallyFree X M)
@@ -781,9 +811,9 @@ theorem hom_ext_of_isFiniteLocallyFree {X : Scheme.{u}} (I : X.IdealSheafData)
     CoherentFormalModule.hom_ext h
   exact congrArg (·.hom) ((finiteLocallyFreeCompletionFunctor X I).map_injective hfg)
 
-/-- **Isomorphisms of coherent formal modules on a formal completion are local on the scheme.** For
-an open cover `U` of `X`, a morphism of coherent formal modules on `X/V(I)` is an isomorphism if
-and only if its restrictions to the formal completions `U i/V(I|_{U i})` are. -/
+/-- *Isomorphisms of coherent formal modules on a formal completion are local on the scheme.* For an
+open cover {lean}`U` of {name}`X`, a morphism of coherent formal modules on $`X/V(I)` is an
+isomorphism if and only if its restrictions to the formal completions $`U i/V(I|_{U i})` are. -/
 theorem isIso_iff_of_isOpenCover {ι : Type*} {U : ι → X.Opens}
     (hU : TopologicalSpace.IsOpenCover U) {M N : CoherentFormalModule (X.formalCompletion I)}
     (φ : M ⟶ N) :
@@ -793,10 +823,10 @@ theorem isIso_iff_of_isOpenCover {ι : Type*} {U : ι → X.Opens}
     simp only [opensRange_map_app, Scheme.Opens.opensRange_ι]
     exact hU.comap (toScheme X I n).base.hom) φ
 
-/-- **Morphisms of coherent formal modules on a formal completion are determined locally on the
-scheme.** For an open cover `U` of `X`, two morphisms of coherent formal modules on `X/V(I)` agree
-as soon as their restrictions to the formal completions `U i/V(I|_{U i})` agree; in particular a
-morphism is a monomorphism as soon as all its restrictions are. -/
+/-- *Morphisms of coherent formal modules on a formal completion are determined locally on the
+scheme.* For an open cover {lean}`U` of {name}`X`, two morphisms of coherent formal modules on
+$`X/V(I)` agree as soon as their restrictions to the formal completions $`U i/V(I|_{U i})` agree; in
+particular a morphism is a monomorphism as soon as all its restrictions are. -/
 theorem jointlyFaithful_pullback_map_of_isOpenCover {ι : Type*} {U : ι → X.Opens}
     (hU : TopologicalSpace.IsOpenCover U) :
     JointlyFaithful fun i ↦

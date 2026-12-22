@@ -15,57 +15,71 @@ import TauCeti.AlgebraicGeometry.RelativeSpec.Equivalence
 import TauCeti.AlgebraicGeometry.VectorBundle.Pushforward
 import TauCeti.CategoryTheory.EqToHom
 import TauCeti.CategoryTheory.Monoidal.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal algebraization for finite locally free algebras and morphisms
 
-Given a scheme `X` and an ideal sheaf `I` on `X`, the completion functor
-`Scheme.formalCompletion.completionFunctor X I` restricts to finite locally free sheaves on `X` as
-`Scheme.formalCompletion.finiteLocallyFreeCompletionFunctor X I`. In geometric algebraization
-theorems (such as Stacks, Lemma 52.15.5 (0EKS) and Lemma 58.17.1 (0EL8)), completion is fully
-faithful on finite locally free sheaves even when it fails to be faithful on arbitrary finitely
-presented sheaves.
+Given a scheme $`X` and an ideal sheaf $`I` on $`X`, the completion functor
+{forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`Scheme.formalCompletion.completionFunctor X I`
+restricts to finite locally free sheaves on $`X` as
+{forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`Scheme.formalCompletion.finiteLocallyFreeCompletionFunctor X I`.
+In geometric algebraization theorems (such as Stacks, Lemma 52.15.5 (0EKS) and Lemma 58.17.1
+(0EL8)), completion is fully faithful on finite locally free sheaves even when it fails to be
+faithful on arbitrary finitely presented sheaves.
 
-Because finite locally free `𝒪_X`-modules contain the structure sheaf `𝒪_X` and are closed under
-tensor products, faithfulness of `finiteLocallyFreeCompletionFunctor X I` forces any `𝒪_X`-linear
-map between finite locally free commutative `𝒪_X`-algebras whose reductions to all infinitesimal
-neighbourhoods `V(I ^ (n + 1))` are algebra homomorphisms to be an algebra homomorphism on `X`.
-Consequently:
+Because finite locally free $`\mathcal{O}_X`-modules contain the structure sheaf $`\mathcal{O}_X`
+and are closed under tensor products, faithfulness of
+{forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`finiteLocallyFreeCompletionFunctor X I`
+forces any $`\mathcal{O}_X`-linear map between finite locally free commutative
+$`\mathcal{O}_X`-algebras whose reductions to all infinitesimal neighbourhoods $`V(I^{n + 1})` are
+algebra homomorphisms to be an algebra homomorphism on $`X`. Consequently:
 
-* When `finiteLocallyFreeCompletionFunctor X I` is faithful, morphisms in `QuasicoherentAlgebra X`
-  between finite locally free algebras—and hence morphisms over `X` between schemes that are
-  finite, flat, and locally of finite presentation over `X`—are uniquely determined by the
-  morphisms they induce on formal completions along the preimages of `I`.
-* When `finiteLocallyFreeCompletionFunctor X I` is full and faithful, every compatible tower of
-  algebra homomorphisms on the levels `V(I ^ (n + 1))`—and hence every morphism of formal
-  completions over `X.formalCompletion I` between schemes that are finite, flat, and locally of
-  finite presentation over `X`—algebraizes to a unique morphism over `X`.
+* When
+  {forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`finiteLocallyFreeCompletionFunctor X I`
+  is faithful, morphisms in {forward_lean (ns := TauCeti.AlgebraicGeometry)}`QuasicoherentAlgebra X`
+  between finite locally free algebras—and hence morphisms over $`X` between schemes that are
+  finite, flat, and locally of finite presentation over $`X`—are uniquely determined by the
+  morphisms they induce on formal completions along the preimages of $`I`.
+* When
+  {forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`finiteLocallyFreeCompletionFunctor X I`
+  is full and faithful, every compatible tower of algebra homomorphisms on the levels
+  $`V(I^{n + 1})`—and hence every morphism of formal completions over `X.formalCompletion I` between
+  schemes that are finite, flat, and locally of finite presentation over $`X`—algebraizes to a
+  unique morphism over $`X`.
 
-No Noetherian hypothesis on `X` is needed: for any morphism `p : V ⟶ X` that is finite, flat, and
-locally of finite presentation, the pushforward `p_* 𝒪_V` is already finite locally free
-(`Scheme.Modules.isFiniteLocallyFree_pushforward_unit`).
+No Noetherian hypothesis on $`X` is needed: for any morphism $`p : V \longrightarrow X` that is
+finite, flat, and locally of finite presentation, the pushforward `p_* 𝒪_V` is already finite
+locally free
+({name (full := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pushforward_unit)}`Scheme.Modules.isFiniteLocallyFree_pushforward_unit`).
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.formalCompletion.algebraPullbackTransitionIso`: the canonical natural
-  isomorphism identifying the pullback along `V(I ^ (n + 1)) ⟶ V(I ^ (n + 2))` of the `(n + 1)`-st
-  reduction of a quasi-coherent `𝒪_X`-algebra with its `n`-th reduction.
+* {forward}`AlgebraicGeometry.Scheme.formalCompletion.algebraPullbackTransitionIso`: the canonical
+  natural isomorphism identifying the pullback along $`V(I^{n + 1}) \longrightarrow V(I^{n + 2})` of
+  the $`(n + 1)`-st reduction of a quasi-coherent $`\mathcal{O}_X`-algebra with its $`n`-th
+  reduction.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.formalCompletion.hom_ext_quasicoherentAlgebra_of_isFiniteLocallyFree`
-  and `exists_hom_quasicoherentAlgebra_of_isFiniteLocallyFree`: uniqueness and existence of
-  algebraized morphisms in `QuasicoherentAlgebra X` between finite locally free algebras.
-* `AlgebraicGeometry.Scheme.formalCompletion.hom_ext_of_isFinite_of_flat`,
-  `AlgebraicGeometry.Scheme.formalCompletion.exists_hom_of_isFinite_of_flat`: uniqueness and
-  existence of algebraized scheme morphisms over `X` between schemes that are finite, flat, and
-  locally of finite presentation over `X`.
-* `TauCeti.AlgebraicGeometry.overPullback_map_injective_of_faithful_completionFunctor` and
-  `TauCeti.AlgebraicGeometry.overPullback_map_bijective_of_fullyFaithful_completionFunctor`:
+* {forward}`AlgebraicGeometry.Scheme.formalCompletion.hom_ext_quasicoherentAlgebra_of_isFiniteLocallyFree`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.formalCompletion.exists_hom_quasicoherentAlgebra_of_isFiniteLocallyFree)}`exists_hom_quasicoherentAlgebra_of_isFiniteLocallyFree`:
+  uniqueness and existence of algebraized morphisms in
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`QuasicoherentAlgebra X` between finite locally
+  free algebras.
+* {forward}`AlgebraicGeometry.Scheme.formalCompletion.hom_ext_of_isFinite_of_flat`,
+  {forward}`AlgebraicGeometry.Scheme.formalCompletion.exists_hom_of_isFinite_of_flat`: uniqueness
+  and existence of algebraized scheme morphisms over $`X` between schemes that are finite, flat, and
+  locally of finite presentation over $`X`.
+* {forward}`TauCeti.AlgebraicGeometry.overPullback_map_injective_of_faithful_completionFunctor` and
+  {forward}`TauCeti.AlgebraicGeometry.overPullback_map_bijective_of_fullyFaithful_completionFunctor`:
   injectivity (for finite, flat, locally finitely presented source and finite, flat, locally
   finitely presented, formally unramified target) and bijectivity (for finite, flat, locally
   finitely presented source and finite étale target) of restriction along the zeroth level
-  `toScheme X I 0 : V(I ^ 1) ⟶ X`.
+  $`\operatorname{toScheme}(X, I, 0) : V(I^1) \longrightarrow X`.
 
 ## References
 
@@ -88,9 +102,9 @@ open TauCeti.AlgebraicGeometry TauCeti.AlgebraicGeometry.AdicThickeningSystem
 
 section Algebra
 
-/-- Pulling back the `(n + 1)`-st formal reduction of a quasi-coherent commutative `𝒪_X`-algebra
-along the transition `V(I ^ (n + 1)) ⟶ V(I ^ (n + 2))` recovers its `n`-th formal reduction,
-naturally in the algebra. -/
+/-- Pulling back the $`(n + 1)`-st formal reduction of a quasi-coherent commutative
+$`\mathcal{O}_X`-algebra along the transition $`V(I^{n + 1}) \longrightarrow V(I^{n + 2})` recovers
+its {lean}`n`-th formal reduction, naturally in the algebra. -/
 noncomputable def algebraPullbackTransitionIso (X : Scheme.{u}) (I : X.IdealSheafData) (n : ℕ) :
     QuasicoherentAlgebra.pullback (toScheme X I (n + 1)) ⋙
         QuasicoherentAlgebra.pullback ((X.formalCompletion I).ι n) ≅
@@ -98,16 +112,16 @@ noncomputable def algebraPullbackTransitionIso (X : Scheme.{u}) (I : X.IdealShea
   QuasicoherentAlgebra.pullbackComp ((X.formalCompletion I).ι n) (toScheme X I (n + 1)) ≪≫
     QuasicoherentAlgebra.pullbackCongr (ι_toScheme X I n)
 
-/-- Definitional expansion of `algebraPullbackTransitionIso`. -/
+/-- Definitional expansion of {name}`algebraPullbackTransitionIso`. -/
 theorem algebraPullbackTransitionIso_def (X : Scheme.{u}) (I : X.IdealSheafData) (n : ℕ) :
     algebraPullbackTransitionIso X I n =
       QuasicoherentAlgebra.pullbackComp ((X.formalCompletion I).ι n) (toScheme X I (n + 1)) ≪≫
         QuasicoherentAlgebra.pullbackCongr (ι_toScheme X I n) :=
   (rfl)
 
-/-- On underlying `𝒪`-modules, `(algebraPullbackTransitionIso X I n).hom.app C` is the module
-pullback composition isomorphism along `ι_toScheme X I n`, conjugated by
-`QuasicoherentAlgebra.pullback_obj_X`. -/
+/-- On underlying $`\mathcal{O}`-modules, {lean}`(algebraPullbackTransitionIso X I n).hom.app C` is
+the module pullback composition isomorphism along {lean}`ι_toScheme X I n`, conjugated by
+{name}`QuasicoherentAlgebra.pullback_obj_X`. -/
 @[simp]
 theorem algebraPullbackTransitionIso_hom_app_hom_hom_hom (X : Scheme.{u}) (I : X.IdealSheafData)
     (n : ℕ) (C : QuasicoherentAlgebra X) :
@@ -120,9 +134,9 @@ theorem algebraPullbackTransitionIso_hom_app_hom_hom_hom (X : Scheme.{u}) (I : X
           eqToHom (QuasicoherentAlgebra.pullback_obj_X (toScheme X I n) C).symm :=
   QuasicoherentAlgebra.pullbackComp_pullbackCongr_hom_app_hom_hom_hom _ _ (ι_toScheme X I n) C
 
-/-- On underlying `𝒪`-modules, `(algebraPullbackTransitionIso X I n).inv.app C` is the inverse
-module pullback composition isomorphism along `ι_toScheme X I n`, conjugated by
-`QuasicoherentAlgebra.pullback_obj_X`. -/
+/-- On underlying $`\mathcal{O}`-modules, {lean}`(algebraPullbackTransitionIso X I n).inv.app C` is
+the inverse module pullback composition isomorphism along {lean}`ι_toScheme X I n`, conjugated by
+{name}`QuasicoherentAlgebra.pullback_obj_X`. -/
 @[simp]
 theorem algebraPullbackTransitionIso_inv_app_hom_hom_hom (X : Scheme.{u}) (I : X.IdealSheafData)
     (n : ℕ) (C : QuasicoherentAlgebra X) :
@@ -137,9 +151,10 @@ theorem algebraPullbackTransitionIso_inv_app_hom_hom_hom (X : Scheme.{u}) (I : X
 
 variable {X : Scheme.{u}}
 
-/-- If `finiteLocallyFreeCompletionFunctor X I` is faithful, two morphisms in
-`QuasicoherentAlgebra X` between algebras with finite locally free underlying `𝒪_X`-modules are
-equal as soon as their pullbacks to all levels `V(I ^ (n + 1))` agree. -/
+/-- If {lean}`finiteLocallyFreeCompletionFunctor X I` is faithful, two morphisms in
+{lean}`QuasicoherentAlgebra X` between algebras with finite locally free underlying
+$`\mathcal{O}_X`-modules are equal as soon as their pullbacks to all levels $`V(I^{n + 1})` agree.
+-/
 theorem hom_ext_quasicoherentAlgebra_of_isFiniteLocallyFree (I : X.IdealSheafData)
     [(finiteLocallyFreeCompletionFunctor X I).Faithful]
     {B A : QuasicoherentAlgebra X}
@@ -159,10 +174,10 @@ theorem hom_ext_quasicoherentAlgebra_of_isFiniteLocallyFree (I : X.IdealSheafDat
     ((QuasicoherentAlgebra.pullback_map_hom_hom_hom (toScheme X I n) f).symm.trans
       (hn.trans (QuasicoherentAlgebra.pullback_map_hom_hom_hom (toScheme X I n) g)))
 
-/-- Auxiliary lemma: if an `𝒪_X`-module morphism `f : B.obj.X ⟶ A.obj.X` between finite locally
-free quasi-coherent algebras reduces on every level `V(I ^ (n + 1))` to an algebra homomorphism
-`ψ n`, and `finiteLocallyFreeCompletionFunctor X I` is faithful, then `f` preserves the unit and
-multiplication of `B` and `A`. -/
+/-- Auxiliary lemma: if an $`\mathcal{O}_X`-module morphism {lean}`f : B.obj.X ⟶ A.obj.X` between
+finite locally free quasi-coherent algebras reduces on every level $`V(I^{n + 1})` to an algebra
+homomorphism $`\psi n`, and {lean}`finiteLocallyFreeCompletionFunctor X I` is faithful, then
+{lean}`f` preserves the unit and multiplication of {lean}`B` and {lean}`A`. -/
 private lemma isMonHom_of_forall_pullback_eq (I : X.IdealSheafData)
     [(finiteLocallyFreeCompletionFunctor X I).Faithful]
     {B A : QuasicoherentAlgebra X}
@@ -190,9 +205,9 @@ private lemma isMonHom_of_forall_pullback_eq (I : X.IdealSheafData)
         (QuasicoherentAlgebra.pullback_obj_mul (toScheme X I n) A)
         (hf n) (hf n) (hf n)).mpr (IsMonHom.mul_hom (ψ n).hom.hom.hom)
 
-/-- Given a compatible family `ψ n` of algebra homomorphisms between the formal reductions of two
-finite locally free quasi-coherent `𝒪_X`-algebras `B` and `A`, transport them along
-`QuasicoherentAlgebra.pullback_obj_X` to a morphism of coherent formal modules. -/
+/-- Given a compatible family $`\psi n` of algebra homomorphisms between the formal reductions of
+two finite locally free quasi-coherent $`\mathcal{O}_X`-algebras {lean}`B` and {lean}`A`, transport
+them along {name}`QuasicoherentAlgebra.pullback_obj_X` to a morphism of coherent formal modules. -/
 private noncomputable def formalModuleHomOfAlgebraPullbacks (I : X.IdealSheafData)
     {B A : QuasicoherentAlgebra X}
     (hB : Modules.isFiniteLocallyFree X B.obj.X)
@@ -232,9 +247,9 @@ private noncomputable def formalModuleHomOfAlgebraPullbacks (I : X.IdealSheafDat
         (congrArg₂ CategoryStruct.comp
           (algebraPullbackTransitionIso_hom_app_hom_hom_hom X I n B) hcan.symm))
 
-/-- If `finiteLocallyFreeCompletionFunctor X I` is full and faithful, every compatible family of
-algebra morphisms between the formal reductions of two finite locally free quasi-coherent
-`𝒪_X`-algebras comes from a morphism in `QuasicoherentAlgebra X`. -/
+/-- If {lean}`finiteLocallyFreeCompletionFunctor X I` is full and faithful, every compatible family
+of algebra morphisms between the formal reductions of two finite locally free quasi-coherent
+$`\mathcal{O}_X`-algebras comes from a morphism in {lean}`QuasicoherentAlgebra X`. -/
 theorem exists_hom_quasicoherentAlgebra_of_isFiniteLocallyFree {I : X.IdealSheafData}
     [(finiteLocallyFreeCompletionFunctor X I).Full]
     [(finiteLocallyFreeCompletionFunctor X I).Faithful]
@@ -279,9 +294,9 @@ section RelativeSpec
 
 variable {X : Scheme.{u}} {I : X.IdealSheafData}
 
-/-- Levelwise identification between the `n`-th level of the formal completion of `Spec_X(C)` along
-`I.comap (Spec_X(C) ⟶ X)` and the relative spectrum over `V(I ^ (n + 1))` of the pulled-back
-algebra `(toScheme X I n)^* C`. -/
+/-- Levelwise identification between the {lean}`n`-th level of the formal completion of
+$`\operatorname{Spec}_X(C)` along `I.comap (Spec_X(C) ⟶ X)` and the relative spectrum over
+$`V(I^{n + 1})` of the pulled-back algebra `(toScheme X I n)^* C`. -/
 private noncomputable def relativeSpecLevelIso (C : QuasicoherentAlgebra X) (n : ℕ) :
     (C.obj.relativeSpec.formalCompletion (I.comap C.obj.relativeSpecToBase)).X n ≅
       ((QuasicoherentAlgebra.pullback (toScheme X I n)).obj C).obj.relativeSpec :=
@@ -316,8 +331,9 @@ private lemma relativeSpecLevelIso_inv_snd (C : QuasicoherentAlgebra X) (n : ℕ
       ((QuasicoherentAlgebra.pullback (toScheme X I n)).obj C).obj.relativeSpecToBase :=
   IsPullback.isoIsPullback_inv_snd _ _ _ _
 
-/-- Under `relativeSpecLevelIso`, the `n`-th level of `formalCompletion.map` for
-`CommMon.relativeSpecMap f.hom` is `CommMon.relativeSpecMap` of the pulled-back algebra map. -/
+/-- Under {name}`relativeSpecLevelIso`, the {lean}`n`-th level of {name}`formalCompletion.map` for
+{lean}`CommMon.relativeSpecMap f.hom` is {name}`CommMon.relativeSpecMap` of the pulled-back algebra
+map. -/
 private lemma relativeSpecLevelIso_inv_map_app_hom {B A : QuasicoherentAlgebra X} (f : B ⟶ A)
     (hf : (I.comap B.obj.relativeSpecToBase).comap (CommMon.relativeSpecMap f.hom) ≤
       I.comap A.obj.relativeSpecToBase) (n : ℕ) :
@@ -339,9 +355,9 @@ private lemma relativeSpecLevelIso_inv_map_app_hom {B A : QuasicoherentAlgebra X
       congrArg (·.app n) hcomp
     simp [hcomp_n, CommMon.relativeSpecMap_relativeSpecToBase]
 
-/-- Under `relativeSpecLevelIso`, the transition morphism `ι n` of the formal completion of
-`Spec_X(C)` corresponds to `algebraPullbackTransitionIso` composed with `relativeSpecPullbackFst`
-along `(X.formalCompletion I).ι n`. -/
+/-- Under {name}`relativeSpecLevelIso`, the transition morphism $`\iota n` of the formal completion
+of $`\operatorname{Spec}_X(C)` corresponds to {name}`algebraPullbackTransitionIso` composed with
+{name}`relativeSpecPullbackFst` along {lean}`(X.formalCompletion I).ι n`. -/
 private lemma relativeSpecLevelIso_inv_ι_hom (C : QuasicoherentAlgebra X) (n : ℕ) :
     (relativeSpecLevelIso (I := I) C n).inv ≫
         (C.obj.relativeSpec.formalCompletion (I.comap C.obj.relativeSpecToBase)).ι n ≫
@@ -377,8 +393,9 @@ private lemma hom_ext_relativeSpec_of_isFiniteLocallyFree (I : X.IdealSheafData)
   rw [← relativeSpecLevelIso_inv_map_app_hom (I := I) f₁ hf₁ n,
     ← relativeSpecLevelIso_inv_map_app_hom (I := I) f₂ hf₂ n, h]
 
-/-- Compatibility of levelwise algebra maps `ψ n` extracted from a morphism `a` of formal
-completions of relative spectra with the transition morphisms `(X.formalCompletion I).ι n`. -/
+/-- Compatibility of levelwise algebra maps {lean}`ψ n` extracted from a morphism {lean}`a` of
+formal completions of relative spectra with the transition morphisms
+{lean}`(X.formalCompletion I).ι n`. -/
 private lemma relativeSpecMap_pullback_ι_eq
     {B A : QuasicoherentAlgebra X}
     (a : A.obj.relativeSpec.formalCompletion (I.comap A.obj.relativeSpecToBase) ⟶
@@ -459,9 +476,9 @@ end RelativeSpec
 
 section FiniteFlat
 
-/-- Transporting algebraization of a formal-completion morphism across scheme isomorphisms over `X`.
-Used to pass between arbitrary finite flat schemes and the relative spectra of their pushforward
-structure algebras. -/
+/-- Transporting algebraization of a formal-completion morphism across scheme isomorphisms over
+{name}`X`. Used to pass between arbitrary finite flat schemes and the relative spectra of their
+pushforward structure algebras. -/
 private lemma exists_hom_of_isIso_over {X V V' W W' : Scheme.{u}} {I : X.IdealSheafData}
     {p : V ⟶ X} {p' : V' ⟶ X} {q : W ⟶ X} {q' : W' ⟶ X}
     (u : V' ⟶ V) [IsIso u] (hu : u ≫ p = p')
@@ -500,10 +517,10 @@ private lemma exists_hom_of_isIso_over {X V V' W W' : Scheme.{u}} {I : X.IdealSh
   rw [hcomp, hs_map]
   simp [a', eU, eV]
 
-/-- Formal-completion counterpart of `Scheme.Hom.relativeSpecFunctionsToScheme_naturality`:
-for affine morphisms `p : V ⟶ X` and `q : W ⟶ X` and a morphism `g : V ⟶ W` over `X`,
-completing the relative-Spec counit naturality square yields a commuting square of formal
-completions. -/
+/-- Formal-completion counterpart of {name}`Scheme.Hom.relativeSpecFunctionsToScheme_naturality`:
+for affine morphisms $`p : V \longrightarrow X` and $`q : W \longrightarrow X` and a morphism
+$`g : V \longrightarrow W` over {name}`X`, completing the relative-Spec counit naturality square
+yields a commuting square of formal completions. -/
 private lemma map_relativeSpecFunctionsToScheme_naturality
     {X V W : Scheme.{u}} {I : X.IdealSheafData}
     {p : V ⟶ X} {q : W ⟶ X} [IsAffineHom p] [IsAffineHom q]
@@ -525,11 +542,11 @@ private lemma map_relativeSpecFunctionsToScheme_naturality
 variable {X V W : Scheme.{u}} {I : X.IdealSheafData}
   {I_V : V.IdealSheafData} {I_W : W.IdealSheafData}
 
-/-- **Uniqueness in formal algebraization for finite locally free morphisms.** Let `p : V ⟶ X` and
-`q : W ⟶ X` be finite, flat, locally finitely presented morphisms of schemes, and assume that
-`finiteLocallyFreeCompletionFunctor X I` is faithful. Then two morphisms `g₁, g₂ : V ⟶ W` over `X`
-are equal as soon as they induce the same morphism on formal completions along the preimages of
-`I`. -/
+/-- *Uniqueness in formal algebraization for finite locally free morphisms.* Let
+$`p : V \longrightarrow X` and $`q : W \longrightarrow X` be finite, flat, locally finitely
+presented morphisms of schemes, and assume that {lean}`finiteLocallyFreeCompletionFunctor X I` is
+faithful. Then two morphisms $`g_1, g_2 : V \longrightarrow W` over {name}`X` are equal as soon as
+they induce the same morphism on formal completions along the preimages of {lean}`I`. -/
 theorem hom_ext_of_isFinite_of_flat
     [(finiteLocallyFreeCompletionFunctor X I).Faithful]
     (p : V ⟶ X) (q : W ⟶ X)
@@ -579,11 +596,12 @@ theorem hom_ext_of_isFinite_of_flat
     ← Scheme.Hom.relativeSpecFunctionsToScheme_naturality g₁ hg₁,
     ← Scheme.Hom.relativeSpecFunctionsToScheme_naturality g₂ hg₂, hspec]
 
-/-- **Existence in formal algebraization for finite locally free morphisms.** Let `p : V ⟶ X` and
-`q : W ⟶ X` be finite, flat, locally finitely presented morphisms of schemes, and assume that
-`finiteLocallyFreeCompletionFunctor X I` is full and faithful. Then every morphism
-`a : V.formalCompletion I_V ⟶ W.formalCompletion I_W` over `X.formalCompletion I` is induced by a
-morphism `g : V ⟶ W` over `X`. -/
+/-- *Existence in formal algebraization for finite locally free morphisms.* Let
+$`p : V \longrightarrow X` and $`q : W \longrightarrow X` be finite, flat, locally finitely
+presented morphisms of schemes, and assume that {lean}`finiteLocallyFreeCompletionFunctor X I` is
+full and faithful. Then every morphism {lean}`a : V.formalCompletion I_V ⟶ W.formalCompletion I_W`
+over {lean}`X.formalCompletion I` is induced by a morphism $`g : V \longrightarrow W` over
+{name}`X`. -/
 theorem exists_hom_of_isFinite_of_flat
     [(finiteLocallyFreeCompletionFunctor X I).Full]
     [(finiteLocallyFreeCompletionFunctor X I).Faithful]
@@ -618,9 +636,10 @@ section OverPullback
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
 /-- If completion is faithful on finite locally free sheaves, then base change along the zeroth
-level `toScheme X I 0 : V(I ^ 1) ⟶ X` of `X.formalCompletion I` is injective on `X`-morphisms
-from a finite, flat, locally finitely presented scheme `Y ⟶ X` into a finite, flat, locally
-finitely presented, formally unramified scheme `Z ⟶ X`. -/
+level $`\operatorname{toScheme}(X, I, 0) : V(I^1) \longrightarrow X` of {lean}`X.formalCompletion I`
+is injective on {lean}`X`-morphisms from a finite, flat, locally finitely presented scheme
+$`Y \longrightarrow X` into a finite, flat, locally finitely presented, formally unramified scheme
+$`Z \longrightarrow X`. -/
 theorem overPullback_map_injective_of_faithful_completionFunctor
     [(Scheme.formalCompletion.finiteLocallyFreeCompletionFunctor X I).Faithful]
     {Y Z : Scheme.{u}} (p : Y ⟶ X) (q : Z ⟶ X)
@@ -657,9 +676,10 @@ theorem overPullback_map_injective_of_faithful_completionFunctor
     (Scheme.formalCompletion.hom_ext_of_isFinite_of_flat (I := I) p q rfl rfl hg₁ hg₂ hfc)
 
 /-- If completion is fully faithful on finite locally free sheaves, then base change along the
-zeroth level `toScheme X I 0 : V(I ^ 1) ⟶ X` of `X.formalCompletion I` is bijective from
-`X`-morphisms `Y ⟶ Z` (for finite, flat, locally finitely presented `Y ⟶ X` and finite étale
-`Z ⟶ X`) to `V(I ^ 1)`-morphisms. -/
+zeroth level $`\operatorname{toScheme}(X, I, 0) : V(I^1) \longrightarrow X` of
+{lean}`X.formalCompletion I` is bijective from {lean}`X`-morphisms $`Y \longrightarrow Z` (for
+finite, flat, locally finitely presented $`Y \longrightarrow X` and finite étale
+$`Z \longrightarrow X`) to $`V(I^1)`-morphisms. -/
 theorem overPullback_map_bijective_of_fullyFaithful_completionFunctor
     [(Scheme.formalCompletion.finiteLocallyFreeCompletionFunctor X I).Full]
     [(Scheme.formalCompletion.finiteLocallyFreeCompletionFunctor X I).Faithful]

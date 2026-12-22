@@ -6,34 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the valuation spectrum of a directed union of images
 
-Let `R` be a commutative ring and `fᵢ : Bᵢ → R` a family of ring homomorphisms whose images form
-a directed family of subrings covering `R`, as for the canonical maps into a filtered colimit of
-rings. A family of points `wᵢ ∈ Spv Bᵢ` that is compatible in the sense that
+Let $`R` be a commutative ring and $`f_i : B_i \to R` a family of ring homomorphisms whose images
+form a directed family of subrings covering $`R`, as for the canonical maps into a filtered colimit
+of rings. A family of points $`w_i \in \operatorname{Spv} B_i` that is compatible in the sense that
 
-```text
+```
 fᵢ a = fⱼ a',  fᵢ b = fⱼ b',  a ≤_{wᵢ} b   ⟹   a' ≤_{wⱼ} b'
 ```
 
-glues to a unique point `w ∈ Spv R` whose pullback along each `fᵢ` is `wᵢ`: to compare two
-elements of `R`, lift both to a common `Bᵢ` and compare the lifts with `wᵢ`.
+glues to a unique point $`w \in \operatorname{Spv} R` whose pullback along each $`f_i` is $`w_i`: to
+compare two elements of $`R`, lift both to a common $`B_i` and compare the lifts with $`w_i`.
 
 This is how a valuation on a stalk is assembled from valuations on the rings of sections over
 the neighbourhoods of a point.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.ofDirected`: the glued point of `Spv R`.
+* {forward}`TauCeti.ValuationSpectrum.ofDirected`: the glued point of $`\operatorname{Spv} R`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.vle_ofDirected_iff`: two elements lifted to a common `Bᵢ` compare as
-  their lifts do for `wᵢ`.
-* `TauCeti.ValuationSpectrum.comap_ofDirected`: the glued point pulls back to `wᵢ` along `fᵢ`.
-* `TauCeti.ValuationSpectrum.eq_ofDirected`: it is the only point of `Spv R` with this property.
+* {forward}`TauCeti.ValuationSpectrum.vle_ofDirected_iff`: two elements lifted to a common $`B_i`
+  compare as their lifts do for $`w_i`.
+* {forward}`TauCeti.ValuationSpectrum.comap_ofDirected`: the glued point pulls back to $`w_i` along
+  $`f_i`.
+* {forward}`TauCeti.ValuationSpectrum.eq_ofDirected`: it is the only point of
+  $`\operatorname{Spv} R` with this property.
 -/
 
 public section
@@ -59,8 +64,8 @@ private theorem exists_eq_eq_eq_of_directed (hdir : Directed (· ≤ ·) fun i �
 
 variable (f) (w : ∀ i, Spv (B i))
 
-/-- The comparison relation of the glued point: `r ≤ s` when some `Bᵢ` contains lifts `a` of `r`
-and `b` of `s` with `a ≤ b` for `wᵢ`. -/
+/-- The comparison relation of the glued point: $`r \le s` when some $`B_i` contains lifts $`a` of
+{lean}`r` and $`b` of {lean}`s` with $`a \le b` for $`w_i`. -/
 private def OfDirectedRel (r s : R) : Prop :=
   ∃ i, ∃ a b : B i, f i a = r ∧ f i b = s ∧ (w i).toValuativeRel.vle a b
 
@@ -76,8 +81,8 @@ private theorem ofDirectedRel_iff {i : ι} {a b : B i} {r s : R} (ha : f i a = r
 
 variable (hdir : Directed (· ≤ ·) fun i ↦ (f i).range) (hcover : ∀ r, ∃ i, r ∈ (f i).range)
 
-/-- **The point glued from a compatible family on a directed union of images.** Two elements of
-`R` are compared by lifting them to a common `Bᵢ` and comparing the lifts with `wᵢ`; the
+/-- *The point glued from a compatible family on a directed union of images.* Two elements of
+{lean}`R` are compared by lifting them to a common $`B_i` and comparing the lifts with $`w_i`; the
 compatibility hypothesis makes the answer independent of the lifts. -/
 noncomputable def ofDirected : Spv R :=
   ⟨{ vle := OfDirectedRel f w
@@ -114,20 +119,20 @@ noncomputable def ofDirected : Spv R :=
        rw [← map_mul, ← map_mul, ofDirectedRel_iff f hcompat rfl rfl]
        exact (w i).toValuativeRel.vle_mul_comm }⟩
 
-/-- **Comparison in the glued point** of two elements lifted to a common `Bᵢ` is comparison of
-the lifts for `wᵢ`. -/
+/-- *Comparison in the glued point* of two elements lifted to a common $`B_i` is comparison of
+the lifts for $`w_i`. -/
 theorem vle_ofDirected_iff {i : ι} {a b : B i} {r s : R} (ha : f i a = r) (hb : f i b = s) :
     (ofDirected f hcompat hdir hcover).toValuativeRel.vle r s ↔
       (w i).toValuativeRel.vle a b :=
   ofDirectedRel_iff f hcompat ha hb
 
-/-- **The glued point restricts to the given points**: its pullback along `fᵢ` is `wᵢ`. -/
+/-- *The glued point restricts to the given points*: its pullback along $`f_i` is $`w_i`. -/
 @[simp]
 theorem comap_ofDirected (i : ι) : comap (f i) (ofDirected f hcompat hdir hcover) = w i :=
   ext' fun a b ↦ by rw [comap_vle, vle_ofDirected_iff f hcompat hdir hcover rfl rfl]
 
-/-- **Uniqueness of the glued point**: a point of `Spv R` whose pullback along every `fᵢ` is `wᵢ`
-is `ofDirected`. -/
+/-- *Uniqueness of the glued point*: a point of {lean}`Spv R` whose pullback along every $`f_i` is
+$`w_i` is {name}`ofDirected`. -/
 theorem eq_ofDirected {v : Spv R} (hv : ∀ i, comap (f i) v = w i) :
     v = ofDirected f hcompat hdir hcover :=
   ext' fun r s ↦ by

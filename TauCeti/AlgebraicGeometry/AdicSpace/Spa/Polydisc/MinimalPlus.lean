@@ -11,70 +11,77 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.GaussPoint.Basic
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PowerBounded
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed unit disc with the smallest plus ring
 
-Let `K` be a nontrivially normed nonarchimedean field and `A = K⟨T⟩`. Besides `A°`, the ring
-`A` has a smallest ring of integral elements containing the constants `K°`: the integral closure
-`A⁺` of `K° + A°°` (`TauCeti.ValuationSpectrum.closedDiscMinimalPlus`). This file shows, as stated
-at the end of Wedhorn's Example 7.57, that `Spa(A, A⁺)` has exactly one point more than the closed
-unit disc `Spa(A, A°)`: the rank-two point `x_{>1}`, the Gauss norm at a radius infinitesimally
-larger than `1`.
+Let $`K` be a nontrivially normed nonarchimedean field and $`A = K\langle T\rangle`. Besides
+$`A^\circ`, the ring $`A` has a smallest ring of integral elements containing the constants
+$`K^\circ`: the integral closure $`A^+` of $`K^\circ + A^{\circ\circ}`
+({forward}`TauCeti.ValuationSpectrum.closedDiscMinimalPlus`). This file shows, as stated at the end
+of Wedhorn's Example 7.57, that $`\operatorname{Spa}(A, A^+)` has exactly one point more than the
+closed unit disc $`\operatorname{Spa}(A, A^\circ)`: the rank-two point $`x_{>1}`, the Gauss norm at
+a radius infinitesimally larger than $`1`.
 
-The point `x_{>1}` is the valuation `TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove` at
-`r = 1`, which records the Gauss norm of `f` together with the last degree attaining it. It is
-continuous and at most `1` on `K°` and on `A°°`, hence on `A⁺`, but it gives `T` a value larger
-than `1`, so it is not a point of `Spa(A, A°)`.
+The point $`x_{>1}` is the valuation {name}`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove`
+at $`r = 1`, which records the Gauss norm of $`f` together with the last degree attaining it. It is
+continuous and at most $`1` on $`K^\circ` and on $`A^{\circ\circ}`, hence on $`A^+`, but it gives
+$`T` a value larger than $`1`, so it is not a point of $`\operatorname{Spa}(A, A^\circ)`.
 
-Conversely let `v` be a point of `Spa(A, A⁺)` with `v(T) > 1`. Then `v(c Tᵏ) < 1` for every `k`
-and every `‖c‖ < 1`, since `c Tᵏ` is topologically nilpotent, so `v(T)` is infinitesimally larger
-than `1`, and `v` compares constants by their norms. On a polynomial whose coefficient of
-largest norm last occurs in degree `s`, the monomial of degree `s` therefore dominates all others,
-and approximating by polynomials shows the same for every element of `A`: `v(f) = v(aₛ) v(T)ˢ`
-where `aₛ` is the last coefficient of `f` of maximal norm. These values compare as the pairs
-`(‖aₛ‖, s)` compare lexicographically, which determines `v`; so `v = x_{>1}`. The points `v` with
-`v(T) ≤ 1` are at most `1` on all of `A°`, again by polynomial approximation, so they lie in the
-closed disc.
+Conversely let $`v` be a point of $`\operatorname{Spa}(A, A^+)` with $`v(T) > 1`. Then
+$`v(c T^k) < 1` for every $`k` and every $`\|c\| < 1`, since $`c T^k` is topologically nilpotent, so
+$`v(T)` is infinitesimally larger than $`1`, and $`v` compares constants by their norms. On a
+polynomial whose coefficient of largest norm last occurs in degree $`s`, the monomial of degree $`s`
+therefore dominates all others, and approximating by polynomials shows the same for every element of
+$`A`: $`v(f) = v(a_s) v(T)^s` where $`a_s` is the last coefficient of $`f` of maximal norm. These
+values compare as the pairs $`(\|a_s\|, s)` compare lexicographically, which determines $`v`; so
+$`v = x_{>1}`. The points $`v` with $`v(T) \le 1` are at most $`1` on all of $`A^\circ`, again by
+polynomial approximation, so they lie in the closed disc.
 
-Topologically, `x_{>1}` is a specialization of the Gauss point `η_1`, because its valuation
-refines the Gauss norm. The closed unit disc is the open subset `{v : v(T) ≤ 1}` of
-`Spa(A, A⁺)`, so it is an open dense subspace and `x_{>1}` is a closed point. This is the
-closed-disc case of the last assertion of Wedhorn's Example 7.58: `Spa(A, A⁺)` contains
-`Spa(A, A°)` as an open dense subset.
+Topologically, $`x_{>1}` is a specialization of the Gauss point $`\eta_1`, because its valuation
+refines the Gauss norm. The closed unit disc is the open subset $`\{v : v(T) \le 1\}` of
+$`\operatorname{Spa}(A, A^+)`, so it is an open dense subspace and $`x_{>1}` is a closed point. This
+is the closed-disc case of the last assertion of Wedhorn's Example 7.58:
+$`\operatorname{Spa}(A, A^+)` contains $`\operatorname{Spa}(A, A^\circ)` as an open dense subset.
 
-Neither completeness nor algebraic closedness of `K` is needed, although Wedhorn assumes both.
+Neither completeness nor algebraic closedness of $`K` is needed, although Wedhorn assumes both.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.closedDiscMinimalPlus`: the smallest ring of integral elements of
-  `K⟨T⟩` containing the constants of norm at most `1`.
-* `TauCeti.ValuationSpectrum.gaussPointAboveOne`: the point `x_{>1}`.
+* {forward}`TauCeti.ValuationSpectrum.closedDiscMinimalPlus`: the smallest ring of integral elements
+  of $`K\langle T\rangle` containing the constants of norm at most $`1`.
+* {forward}`TauCeti.ValuationSpectrum.gaussPointAboveOne`: the point $`x_{>1}`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isRingOfIntegralElements_closedDiscMinimalPlus` and
-  `TauCeti.ValuationSpectrum.closedDiscMinimalPlus_le`: it is the smallest ring of integral
-  elements containing `K°`; it does not contain `T`
-  (`TauCeti.ValuationSpectrum.weightedX_notMem_closedDiscMinimalPlus`).
-* `TauCeti.ValuationSpectrum.mem_closedPolydisc_iff_weightedX_vle_one`: a point of
-  `Spa(K⟨T⟩, K⟨T⟩⁺)` lies in the closed disc exactly when `v(T) ≤ 1`.
-* `TauCeti.ValuationSpectrum.gaussPointAboveOne_mem_spa_closedDiscMinimalPlus` and
-  `TauCeti.ValuationSpectrum.gaussPointAboveOne_notMem_closedPolydisc`.
-* `TauCeti.ValuationSpectrum.spa_closedDiscMinimalPlus`:
-  `Spa(K⟨T⟩, K⟨T⟩⁺) = Spa(K⟨T⟩, K⟨T⟩°) ∪ {x_{>1}}`.
-* `TauCeti.ValuationSpectrum.gaussPoint_specializes_gaussPointAboveOne`: `x_{>1}` lies in the
-  closure of the Gauss point `η_1`.
-* `TauCeti.ValuationSpectrum.isOpenEmbedding_inclusion_closedPolydisc_spa_closedDiscMinimalPlus`
-  and `TauCeti.ValuationSpectrum.denseRange_inclusion_closedPolydisc_spa_closedDiscMinimalPlus`:
-  the closed unit disc is an open dense subspace of `Spa(K⟨T⟩, K⟨T⟩⁺)`.
-* `TauCeti.ValuationSpectrum.isClosed_singleton_gaussPointAboveOne`: `x_{>1}` is a closed point of
-  `Spa(K⟨T⟩, K⟨T⟩⁺)`.
+* {forward}`TauCeti.ValuationSpectrum.isRingOfIntegralElements_closedDiscMinimalPlus` and
+  {forward}`TauCeti.ValuationSpectrum.closedDiscMinimalPlus_le`: it is the smallest ring of integral
+  elements containing $`K^\circ`; it does not contain $`T`
+  ({forward}`TauCeti.ValuationSpectrum.weightedX_notMem_closedDiscMinimalPlus`).
+* {forward}`TauCeti.ValuationSpectrum.mem_closedPolydisc_iff_weightedX_vle_one`: a point of
+  $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)` lies in the closed disc exactly when
+  $`v(T) \le 1`.
+* {forward}`TauCeti.ValuationSpectrum.gaussPointAboveOne_mem_spa_closedDiscMinimalPlus` and
+  {forward}`TauCeti.ValuationSpectrum.gaussPointAboveOne_notMem_closedPolydisc`.
+* {forward}`TauCeti.ValuationSpectrum.spa_closedDiscMinimalPlus`:
+  $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+) = \operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ) \cup \{x_{>1}\}`.
+* {forward}`TauCeti.ValuationSpectrum.gaussPoint_specializes_gaussPointAboveOne`: $`x_{>1}` lies in
+  the closure of the Gauss point $`\eta_1`.
+* {forward}`TauCeti.ValuationSpectrum.isOpenEmbedding_inclusion_closedPolydisc_spa_closedDiscMinimalPlus`
+  and
+  {forward}`TauCeti.ValuationSpectrum.denseRange_inclusion_closedPolydisc_spa_closedDiscMinimalPlus`:
+  the closed unit disc is an open dense subspace of
+  $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)`.
+* {forward}`TauCeti.ValuationSpectrum.isClosed_singleton_gaussPointAboveOne`: $`x_{>1}` is a closed
+  point of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 7.15 and Examples 7.57
-  and 7.58.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 7.15 and Examples
+  7.57 and 7.58.
 -/
 
 public section
@@ -94,30 +101,32 @@ local notation "C" => weightedC (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily
 /-! ### The plus ring -/
 
 variable (K) in
-/-- **The smallest ring of integral elements of `K⟨T⟩` containing `K°`**: the integral closure of
-`K° + K⟨T⟩°°` (Wedhorn, Remark 7.15 and Example 7.57). It lies in `K⟨T⟩°` but does not contain
-`T` (`TauCeti.ValuationSpectrum.weightedX_notMem_closedDiscMinimalPlus`). -/
+/-- *The smallest ring of integral elements of $`K\langle T\rangle` containing $`K^\circ`*: the
+integral closure of $`K^\circ + K\langle T\rangle^{\circ\circ}` (Wedhorn, Remark 7.15 and Example
+7.57). It lies in $`K\langle T\rangle^\circ` but does not contain $`T`
+({forward}`TauCeti.ValuationSpectrum.weightedX_notMem_closedDiscMinimalPlus`). -/
 noncomputable def closedDiscMinimalPlus : Subring 𝒯 :=
   plusClosure (C '' Metric.closedBall 0 1)
 
-/-- The defining equation of `closedDiscMinimalPlus`, whose body is not exposed. -/
+/-- The defining equation of {name}`closedDiscMinimalPlus`, whose body is not exposed. -/
 theorem closedDiscMinimalPlus_def :
     closedDiscMinimalPlus K = plusClosure (C '' Metric.closedBall 0 1) :=
   (rfl)
 
-/-- A constant of norm at most `1` lies in `closedDiscMinimalPlus K`. -/
+/-- A constant of norm at most $`1` lies in {lean}`closedDiscMinimalPlus K`. -/
 theorem weightedC_mem_closedDiscMinimalPlus {c : K} (hc : ‖c‖ ≤ 1) :
     C c ∈ closedDiscMinimalPlus K :=
   subset_plusClosure _ ⟨c, mem_closedBall_zero_iff.mpr hc, rfl⟩
 
-/-- **`closedDiscMinimalPlus K` is the smallest ring of integral elements containing `K°`.** -/
+/-- *{lean}`closedDiscMinimalPlus K` is the smallest ring of integral elements containing
+$`K^\circ`.* -/
 theorem closedDiscMinimalPlus_le {S : Subring 𝒯} (hS : IsRingOfIntegralElements S)
     (hC : ∀ c : K, ‖c‖ ≤ 1 → C c ∈ S) : closedDiscMinimalPlus K ≤ S :=
   have := hS.isIntegrallyClosedIn
   plusClosure_le hS.isOpen (by rintro _ ⟨c, hc, rfl⟩; exact hC c (mem_closedBall_zero_iff.mp hc))
 
-/-- **The points of `Spa(K⟨T⟩, K⟨T⟩⁺)`** are the continuous valuations at most `1` on the
-constants of norm at most `1`. -/
+/-- *The points of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)`* are the continuous
+valuations at most $`1` on the constants of norm at most $`1`. -/
 theorem mem_spa_closedDiscMinimalPlus_iff (v : Spv 𝒯) :
     v ∈ spa (closedDiscMinimalPlus K) ↔
       v.IsContinuous ∧ ∀ c : K, ‖c‖ ≤ 1 → v.toValuativeRel.vle (C c) 1 := by
@@ -126,8 +135,9 @@ theorem mem_spa_closedDiscMinimalPlus_iff (v : Spv 𝒯) :
 
 /-! ### Approximation by polynomials -/
 
-/-- **Polynomial approximation at a continuous point**: every `f ∈ K⟨T⟩` is a polynomial up to an
-error of value less than `v(b) ≠ 0` whose coefficients have norm less than `ε`. -/
+/-- *Polynomial approximation at a continuous point*: every $`f \in K\langle T\rangle` is a
+polynomial up to an error of value less than $`v(b) \ne 0` whose coefficients have norm less than
+{lean}`ε`. -/
 private theorem exists_polynomial_approx {v : Spv 𝒯} (hv : v.IsContinuous) (f : 𝒯) {b : 𝒯}
     (hb : v.valuation b ≠ 0) {ε : ℝ} (hε : 0 < ε) :
     ∃ p : Polynomial K, v.valuation (f - Polynomial.eval₂ C T p) < v.valuation b ∧
@@ -151,17 +161,17 @@ private theorem exists_polynomial_approx {v : Spv 𝒯} (hv : v.IsContinuous) (f
     Polynomial.coe_eval₂RingHom, coeff_eval₂_weightedC_weightedX] at h
   exact mem_ball_zero_iff.mp (hV (inf_le_right (a := U) h))
 
-/-! ### Values of a point of `Spa(K⟨T⟩, K⟨T⟩⁺)` -/
+/-! ### Values of a point of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)` -/
 
 variable [IsUltrametricDist K]
 
 omit [NonarchimedeanRing K] in
-/-- The ultrametric bound `‖b‖ ≤ max ‖a‖ ‖a - b‖`, used to compare the coefficients of a series
-with those of an approximating polynomial. -/
+/-- The ultrametric bound $`\|b\| \le \max \|a\| \|a - b\|`, used to compare the coefficients of a
+series with those of an approximating polynomial. -/
 private theorem norm_le_max_norm_sub (a b : K) : ‖b‖ ≤ max ‖a‖ ‖a - b‖ := by
   simpa [norm_sub_rev] using IsUltrametricDist.norm_add_le_max a (b - a)
 
-/-- The leading coefficient `aₛ` of a series that is distinguished of degree `s` at the unit
+/-- The leading coefficient $`a_s` of a series that is distinguished of degree {lean}`s` at the unit
 radius is nonzero. -/
 private theorem coeff_ne_zero_of_isDistinguished {f : 𝒯} {s : ℕ}
     (hs : TauCeti.PowerSeries.IsDistinguished 1 s
@@ -169,7 +179,7 @@ private theorem coeff_ne_zero_of_isDistinguished {f : 𝒯} {s : ℕ}
     MvPowerSeries.coeff (Finsupp.single 0 s) (f : MvPowerSeries (Fin 1) K) ≠ 0 :=
   coeff_weightedRestrictedSubringOneEquiv f s ▸ hs.coeff_ne_zero
 
-/-- `closedDiscMinimalPlus K` is a ring of integral elements of `K⟨T⟩`. -/
+/-- {lean}`closedDiscMinimalPlus K` is a ring of integral elements of $`K\langle T\rangle`. -/
 theorem isRingOfIntegralElements_closedDiscMinimalPlus :
     IsRingOfIntegralElements (closedDiscMinimalPlus K) := by
   refine isRingOfIntegralElements_plusClosure ?_
@@ -177,7 +187,7 @@ theorem isRingOfIntegralElements_closedDiscMinimalPlus :
   exact mem_powerBoundedSubring.mpr (isPowerBounded_weightedC _
     (isPowerBounded_iff_norm_le_one.mpr (mem_closedBall_zero_iff.mp hc)))
 
-/-- The closed unit disc lies in `Spa(K⟨T⟩, K⟨T⟩⁺)`. -/
+/-- The closed unit disc lies in $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)`. -/
 theorem closedPolydisc_subset_spa_closedDiscMinimalPlus :
     closedPolydisc 1 K ⊆ spa (closedDiscMinimalPlus K) := by
   rw [closedPolydisc_def]
@@ -185,7 +195,8 @@ theorem closedPolydisc_subset_spa_closedDiscMinimalPlus :
     (isPowerBounded_weightedC _ (isPowerBounded_iff_norm_le_one.mpr hc)))
   simpa using (Pair.powerBounded 𝒯).isRingOfIntegralElements
 
-/-- A point of `Spa(K⟨T⟩, K⟨T⟩⁺)` compares constants by their norms. -/
+/-- A point of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)` compares constants by
+their norms. -/
 private theorem valuation_weightedC_le_iff {v : Spv 𝒯} (hv : v ∈ spa (closedDiscMinimalPlus K))
     (a b : K) : v.valuation (C a) ≤ v.valuation (C b) ↔ ‖a‖ ≤ ‖b‖ := by
   have h := comap_mem_spa (continuous_weightedC isWeightFamily_one_weight)
@@ -197,8 +208,9 @@ private theorem valuation_weightedC_ne_zero {v : Spv 𝒯} (hv : v ∈ spa (clos
     {a : K} (ha : a ≠ 0) : v.valuation (C a) ≠ 0 := fun h ↦
   ha (norm_le_zero_iff.mp (by simpa using (valuation_weightedC_le_iff hv a 0).mp (by simp [h])))
 
-/-- **`v(a) v(T)ᵏ < v(b)` whenever `‖a‖ < ‖b‖`**, at a point of `Spa(K⟨T⟩, K⟨T⟩⁺)`: with
-`a = b c` and `‖c‖ < 1`, the monomial `c Tᵏ` is topologically nilpotent, so `v(c Tᵏ) < 1`. -/
+/-- *$`v(a) v(T)^k < v(b)` whenever $`\|a\| < \|b\|`*, at a point of
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)`: with $`a = b c` and $`\|c\| < 1`, the
+monomial $`c T^k` is topologically nilpotent, so $`v(c T^k) < 1`. -/
 private theorem valuation_weightedC_mul_pow_lt {v : Spv 𝒯}
     (hv : v ∈ spa (closedDiscMinimalPlus K)) {a b : K} (hb : b ≠ 0) (hab : ‖a‖ < ‖b‖) (k : ℕ) :
     v.valuation (C a) * v.valuation T ^ k < v.valuation (C b) := by
@@ -216,9 +228,9 @@ private theorem valuation_weightedC_mul_pow_lt {v : Spv 𝒯}
   rw [← mul_inv_cancel_left₀ hb a, map_mul, map_mul, mul_assoc, ← map_pow, ← map_mul]
   exact mul_lt_of_lt_one_right (pos_iff_ne_zero.mpr (valuation_weightedC_ne_zero hv hb)) hlt
 
-/-- At a point of `Spa(K⟨T⟩, K⟨T⟩⁺)` with `v(T) > 1`, the dominant monomial of a polynomial
-determines its value: if `aₛ` is the last coefficient of `p` of maximal norm, then
-`v(p) = v(aₛ) v(T)ˢ`. -/
+/-- At a point of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)` with $`v(T) > 1`,
+the dominant monomial of a polynomial determines its value: if $`a_s` is the last coefficient of
+{lean}`p` of maximal norm, then $`v(p) = v(a_s) v(T)^s`. -/
 private theorem valuation_eval₂_eq {v : Spv 𝒯} (hv : v ∈ spa (closedDiscMinimalPlus K))
     (hT : 1 < v.valuation T) {p : Polynomial K} {s : ℕ} (hs : p.coeff s ≠ 0)
     (hle : ∀ n, ‖p.coeff n‖ ≤ ‖p.coeff s‖) (hlt : ∀ n, s < n → ‖p.coeff n‖ < ‖p.coeff s‖) :
@@ -246,9 +258,10 @@ private theorem valuation_eval₂_eq {v : Spv 𝒯} (hv : v ∈ spa (closedDiscM
     exact mul_lt_mul_of_pos_right (valuation_weightedC_mul_pow_lt hv hs (hlt _ h) k)
       (pow_pos hTpos s)
 
-/-- At a point of `Spa(K⟨T⟩, K⟨T⟩⁺)` with `v(T) > 1`, the dominant monomial of every series
-determines its value: if `f` is distinguished of degree `s` at the unit radius, so that `aₛ` is
-its last coefficient of maximal norm, then `v(f) = v(aₛ) v(T)ˢ`. -/
+/-- At a point of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)` with $`v(T) > 1`,
+the dominant monomial of every series determines its value: if {lean}`f` is distinguished of degree
+{lean}`s` at the unit radius, so that $`a_s` is its last coefficient of maximal norm, then
+$`v(f) = v(a_s) v(T)^s`. -/
 private theorem valuation_eq_of_isDistinguished {v : Spv 𝒯}
     (hv : v ∈ spa (closedDiscMinimalPlus K)) (hT : 1 < v.valuation T) {f : 𝒯} {s : ℕ}
     (hs : TauCeti.PowerSeries.IsDistinguished 1 s
@@ -287,8 +300,9 @@ private theorem valuation_eq_of_isDistinguished {v : Spv 𝒯}
     _ = v.valuation (Polynomial.eval₂ C T p) := Valuation.map_add_eq_of_lt_left _ herr
     _ = _ := hvp
 
-/-- At a point of `Spa(K⟨T⟩, K⟨T⟩⁺)` with `v(T) > 1`, the values `v(a) v(T)ˢ` of nonzero
-monomials compare as the pairs `(‖a‖, s)` compare lexicographically. -/
+/-- At a point of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)` with $`v(T) > 1`,
+the values $`v(a) v(T)^s` of nonzero monomials compare as the pairs $`(\|a\|, s)` compare
+lexicographically. -/
 private theorem valuation_mul_pow_le_iff {v : Spv 𝒯} (hv : v ∈ spa (closedDiscMinimalPlus K))
     (hT : 1 < v.valuation T) {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) (s t : ℕ) :
     v.valuation (C a) * v.valuation T ^ s ≤ v.valuation (C b) * v.valuation T ^ t ↔
@@ -315,7 +329,8 @@ private theorem valuation_mul_pow_le_iff {v : Spv 𝒯} (hv : v ∈ spa (closedD
       (lt_mul_of_one_lt_right (pos_iff_ne_zero.mpr (valuation_weightedC_ne_zero hv ha))
         (one_lt_pow₀ hT (by omega)))
 
-/-- **Two points of `Spa(K⟨T⟩, K⟨T⟩⁺)` at which `T` has value larger than `1` are equal.** -/
+/-- *Two points of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)` at which $`T` has
+value larger than $`1` are equal.* -/
 private theorem eq_of_one_lt_valuation_weightedX {v w : Spv 𝒯}
     (hv : v ∈ spa (closedDiscMinimalPlus K)) (hw : w ∈ spa (closedDiscMinimalPlus K))
     (hvT : 1 < v.valuation T) (hwT : 1 < w.valuation T) : v = w := by
@@ -345,8 +360,8 @@ private theorem eq_of_one_lt_valuation_weightedX {v w : Spv 𝒯}
     valuation_eq_of_isDistinguished hw hwT hs, valuation_eq_of_isDistinguished hw hwT ht,
     valuation_mul_pow_le_iff hv hvT has hat, valuation_mul_pow_le_iff hw hwT has hat]
 
-/-- At a point of `Spa(K⟨T⟩, K⟨T⟩⁺)` with `v(T) ≤ 1`, every power-bounded element has value at
-most `1`. -/
+/-- At a point of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)` with $`v(T) \le 1`,
+every power-bounded element has value at most $`1`. -/
 private theorem valuation_le_one_of_isPowerBounded {v : Spv 𝒯}
     (hv : v ∈ spa (closedDiscMinimalPlus K)) (hT : v.valuation T ≤ 1) {f : 𝒯}
     (hf : IsPowerBounded f) : v.valuation f ≤ 1 := by
@@ -368,9 +383,10 @@ private theorem valuation_le_one_of_isPowerBounded {v : Spv 𝒯}
   -- `p.coeff n` is within distance `1` of the coefficient `aₙ` of `f`, which has norm `≤ 1`
   exact (norm_le_max_norm_sub _ _).trans (max_le (hcoeff n) (hpa n).le)
 
-/-! ### The closed disc and the point `x_{>1}` -/
+/-! ### The closed disc and the point $`x_{>1}` -/
 
-/-- **A point of `Spa(K⟨T⟩, K⟨T⟩⁺)` lies in the closed unit disc exactly when `v(T) ≤ 1`.** -/
+/-- *A point of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)` lies in the closed
+unit disc exactly when $`v(T) \le 1`.* -/
 theorem mem_closedPolydisc_iff_weightedX_vle_one {v : Spv 𝒯}
     (hv : v ∈ spa (closedDiscMinimalPlus K)) :
     v ∈ closedPolydisc 1 K ↔ v.toValuativeRel.vle T 1 := by
@@ -381,21 +397,21 @@ theorem mem_closedPolydisc_iff_weightedX_vle_one {v : Spv 𝒯}
   exact valuation_le_one_of_isPowerBounded hv hT (mem_powerBoundedSubring.mp hf)
 
 variable (K) in
-/-- **Wedhorn's point `x_{>1}`**: the Gauss norm at a radius infinitesimally larger than `1`,
-`f ↦ (|f|₁, s)` where `s` is the last degree in which `f` attains its Gauss norm
-(`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove` at `r = 1`). It is a point of
-`Spa(K⟨T⟩, K⟨T⟩⁺)` but not of the closed unit disc. -/
+/-- *Wedhorn's point $`x_{>1}`*: the Gauss norm at a radius infinitesimally larger than $`1`,
+$`f \mapsto (|f|_1, s)` where $`s` is the last degree in which $`f` attains its Gauss norm
+({name}`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove` at $`r = 1`). It is a point of
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)` but not of the closed unit disc. -/
 noncomputable def gaussPointAboveOne : Spv 𝒯 :=
   ofValuation (Γ₀ := WithZero (ℝ≥0ˣ ×ₗ Multiplicative ℤ))
     (closedDiscGaussValuationAbove (R := K) one_pos le_rfl)
 
-/-- The defining equation of `gaussPointAboveOne`, whose body is not exposed. -/
+/-- The defining equation of {name}`gaussPointAboveOne`, whose body is not exposed. -/
 theorem gaussPointAboveOne_def :
     gaussPointAboveOne K = ofValuation (Γ₀ := WithZero (ℝ≥0ˣ ×ₗ Multiplicative ℤ))
       (closedDiscGaussValuationAbove (R := K) one_pos le_rfl) :=
   (rfl)
 
-/-- The point `x_{>1}` compares two series by their Gauss valuations just above `1`. -/
+/-- The point $`x_{>1}` compares two series by their Gauss valuations just above $`1`. -/
 @[simp]
 theorem gaussPointAboveOne_vle_iff (f g : 𝒯) :
     (gaussPointAboveOne K).toValuativeRel.vle f g ↔
@@ -403,8 +419,8 @@ theorem gaussPointAboveOne_vle_iff (f g : 𝒯) :
         closedDiscGaussValuationAbove one_pos le_rfl g :=
   vle_ofValuation _ f g
 
-/-- `x_{>1}` is a point of `Spa(K⟨T⟩, K⟨T⟩⁺)`: it is continuous, and constants of norm at most `1`
-have value at most `1`. -/
+/-- $`x_{>1}` is a point of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)`: it is
+continuous, and constants of norm at most $`1` have value at most $`1`. -/
 theorem gaussPointAboveOne_mem_spa_closedDiscMinimalPlus :
     gaussPointAboveOne K ∈ spa (closedDiscMinimalPlus K) := by
   refine (mem_spa_closedDiscMinimalPlus_iff _).mpr ⟨(isContinuous_ofValuation_iff _).mpr
@@ -413,24 +429,24 @@ theorem gaussPointAboveOne_mem_spa_closedDiscMinimalPlus :
     closedDiscGaussValuationAbove_weightedC_le_weightedC_iff, norm_one]
   exact hc
 
-/-- `x_{>1}` is not a point of the closed unit disc: it gives the power-bounded variable `T` a
-value larger than `1`. -/
+/-- $`x_{>1}` is not a point of the closed unit disc: it gives the power-bounded variable $`T` a
+value larger than $`1`. -/
 theorem gaussPointAboveOne_notMem_closedPolydisc : gaussPointAboveOne K ∉ closedPolydisc 1 K := by
   rw [mem_closedPolydisc_iff_weightedX_vle_one gaussPointAboveOne_mem_spa_closedDiscMinimalPlus,
     gaussPointAboveOne_vle_iff, ← map_one C]
   exact not_closedDiscGaussValuationAbove_weightedX_le one_pos le_rfl norm_one
 
-/-- The variable `T` does not lie in `closedDiscMinimalPlus K`, which is therefore strictly
-smaller than `K⟨T⟩°`: the point `x_{>1}` gives `T` a value larger than `1`. -/
+/-- The variable $`T` does not lie in {lean}`closedDiscMinimalPlus K`, which is therefore strictly
+smaller than $`K\langle T\rangle^\circ`: the point $`x_{>1}` gives $`T` a value larger than $`1`. -/
 theorem weightedX_notMem_closedDiscMinimalPlus : T ∉ closedDiscMinimalPlus K := fun h ↦
   gaussPointAboveOne_notMem_closedPolydisc <|
     (mem_closedPolydisc_iff_weightedX_vle_one gaussPointAboveOne_mem_spa_closedDiscMinimalPlus).mpr
       (((mem_spa_iff _ _).mp gaussPointAboveOne_mem_spa_closedDiscMinimalPlus).2 T h)
 
-/-- **Wedhorn's Example 7.57**: the adic spectrum of `K⟨T⟩` with the smallest plus ring
-containing `K°` is the closed unit disc together with the single point `x_{>1}`,
+/-- *Wedhorn's Example 7.57*: the adic spectrum of $`K\langle T\rangle` with the smallest plus ring
+containing $`K^\circ` is the closed unit disc together with the single point $`x_{>1}`,
 
-```text
+```
 Spa(K⟨T⟩, K⟨T⟩⁺) = Spa(K⟨T⟩, K⟨T⟩°) ∪ {x_{>1}}.
 ```
 -/
@@ -451,8 +467,8 @@ theorem spa_closedDiscMinimalPlus :
 
 /-! ### The closed disc as an open dense subspace -/
 
-/-- **`x_{>1}` is a specialization of the Gauss point `η_1`**: it lies in the closure of `η_1` in
-`Spv K⟨T⟩`, since its valuation refines the Gauss norm. -/
+/-- *$`x_{>1}` is a specialization of the Gauss point $`\eta_1`*: it lies in the closure of
+$`\eta_1` in $`\operatorname{Spv} K\langle T\rangle`, since its valuation refines the Gauss norm. -/
 theorem gaussPoint_specializes_gaussPointAboveOne :
     (gaussPoint (K := K) one_pos le_rfl).val ⤳ gaussPointAboveOne K :=
   gaussPoint_specializes_of_lt
@@ -460,7 +476,8 @@ theorem gaussPoint_specializes_gaussPointAboveOne :
       rw [gaussPointAboveOne_vle_iff, not_le]
       exact closedDiscGaussValuationAbove_lt_of_lt one_pos le_rfl h)
 
-/-- Inside `Spa(K⟨T⟩, K⟨T⟩⁺)`, the closed unit disc is the open subset `{v : v(T) ≤ 1}`. -/
+/-- Inside $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)`, the closed unit disc is
+the open subset $`\{v : v(T) \le 1\}`. -/
 theorem isOpen_closedPolydisc_spa_closedDiscMinimalPlus :
     IsOpen (((↑) : spa (closedDiscMinimalPlus K) → Spv 𝒯) ⁻¹' closedPolydisc 1 K) := by
   have h : ((↑) : spa (closedDiscMinimalPlus K) → Spv 𝒯) ⁻¹' closedPolydisc 1 K =
@@ -470,15 +487,18 @@ theorem isOpen_closedPolydisc_spa_closedDiscMinimalPlus :
   rw [h]
   exact (isOpen_basicOpen T 1).preimage continuous_subtypeVal
 
-/-- **Wedhorn's Example 7.58 for the closed unit disc**: `Spa(K⟨T⟩, K⟨T⟩°)` is an open subspace of
-`Spa(K⟨T⟩, K⟨T⟩⁺)`. -/
+/-- *Wedhorn's Example 7.58 for the closed unit disc*:
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)` is an open subspace of
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)`. -/
 theorem isOpenEmbedding_inclusion_closedPolydisc_spa_closedDiscMinimalPlus :
     Topology.IsOpenEmbedding (Set.inclusion (closedPolydisc_subset_spa_closedDiscMinimalPlus
       (K := K))) :=
   .inclusion _ isOpen_closedPolydisc_spa_closedDiscMinimalPlus
 
-/-- **Wedhorn's Example 7.58 for the closed unit disc**: `Spa(K⟨T⟩, K⟨T⟩°)` is dense in
-`Spa(K⟨T⟩, K⟨T⟩⁺)`. The only further point `x_{>1}` lies in the closure of the Gauss point. -/
+/-- *Wedhorn's Example 7.58 for the closed unit disc*:
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)` is dense in
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)`. The only further point $`x_{>1}` lies
+in the closure of the Gauss point. -/
 theorem denseRange_inclusion_closedPolydisc_spa_closedDiscMinimalPlus :
     DenseRange (Set.inclusion (closedPolydisc_subset_spa_closedDiscMinimalPlus (K := K))) := by
   rw [denseRange_inclusion_iff, spa_closedDiscMinimalPlus]
@@ -486,8 +506,8 @@ theorem denseRange_inclusion_closedPolydisc_spa_closedDiscMinimalPlus :
   exact closure_mono (Set.singleton_subset_iff.mpr (gaussPoint one_pos le_rfl).property)
     (specializes_iff_mem_closure.mp gaussPoint_specializes_gaussPointAboveOne)
 
-/-- **`x_{>1}` is a closed point of `Spa(K⟨T⟩, K⟨T⟩⁺)`**: its complement is the closed unit
-disc, which is open. -/
+/-- *$`x_{>1}` is a closed point of $`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^+)`*:
+its complement is the closed unit disc, which is open. -/
 theorem isClosed_singleton_gaussPointAboveOne :
     IsClosed ({⟨gaussPointAboveOne K, gaussPointAboveOne_mem_spa_closedDiscMinimalPlus⟩} :
       Set (spa (closedDiscMinimalPlus K))) := by

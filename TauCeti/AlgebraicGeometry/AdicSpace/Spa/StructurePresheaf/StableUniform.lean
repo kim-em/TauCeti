@@ -10,33 +10,38 @@ public import TauCeti.RingTheory.Huber.StableUniform
 
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Completion.RationalSubset
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable uniformity and the structure presheaf
 
-Buzzard and Verberkmoes call a Tate pair `(A, A⁺)` stably uniform when `𝒪_X(U)` is uniform for
-every rational subset `U` of `X = Spa(A, A⁺)`. This file identifies that condition, for the
-presentation-indexed limit `presentationLimit`, with `TauCeti.Huber.IsStablyUniform`, the
-uniformity of every rational localization `A⟨T/s⟩`. It deduces that stable uniformity passes to
-rational localizations and that it is invariant under completion.
+Buzzard and Verberkmoes call a Tate pair $`(A, A^+)` stably uniform when $`\mathcal{O}_X(U)` is
+uniform for every rational subset $`U` of $`X = \operatorname{Spa}(A, A^+)`. This file identifies
+that condition, for the presentation-indexed limit
+{name}`TauCeti.ValuationSpectrum.presentationLimit`, with {name}`TauCeti.Huber.IsStablyUniform`, the
+uniformity of every rational localization $`A\langle T/s\rangle`. It deduces that stable uniformity
+passes to rational localizations and that it is invariant under completion.
 
 ## Main results
 
-* `TauCeti.Huber.isStablyUniform_iff_forall_isUniform_presentationLimit`: for a subring `A⁺` of
-  power-bounded elements, `A` is stably uniform exactly when `presentationLimit A⁺ V` is uniform
-  for every rational open `V` of `Spa(A, A⁺)`.
-* `TauCeti.Huber.PairOfDefinition.isStablyUniform_completion_locTopology`: a rational
-  localization `A⟨T/s⟩` of a stably uniform Tate ring is stably uniform.
-* `TauCeti.Huber.isStablyUniform_completion_iff`: the completion `Â` of a Tate ring `A` is stably
-  uniform exactly when `A` is; `TauCeti.Huber.IsStablyUniform.completion` is the forward direction
-  as an instance.
+* {forward}`TauCeti.Huber.isStablyUniform_iff_forall_isUniform_presentationLimit`: for a subring
+  $`A^+` of power-bounded elements, $`A` is stably uniform exactly when
+  $`\operatorname{presentationLimit}(A^+, V)` is uniform for every rational open $`V` of
+  $`\operatorname{Spa}(A, A^+)`.
+* {forward}`TauCeti.Huber.PairOfDefinition.isStablyUniform_completion_locTopology`: a rational
+  localization $`A\langle T/s\rangle` of a stably uniform Tate ring is stably uniform.
+* {forward}`TauCeti.Huber.isStablyUniform_completion_iff`: the completion {forward_lean}`Â` of a
+  Tate ring $`A` is stably uniform exactly when $`A` is;
+  {forward}`TauCeti.Huber.IsStablyUniform.completion` is the forward direction as an instance.
 
 ## References
 
-* K. Buzzard, A. Verberkmoes, *Stably uniform affinoids are sheafy*, J. reine angew. Math. 740
+* K. Buzzard, A. Verberkmoes, _Stably uniform affinoids are sheafy_, J. reine angew. Math. 740
   (2018), 25–39, §3 and the proof of Theorem 7.
-* D. Hansen, K. S. Kedlaya, *Sheafiness criteria for Huber rings*, Definition 3.13.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 7.48,
+* D. Hansen, K. S. Kedlaya, _Sheafiness criteria for Huber rings_, Definition 3.13.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 7.48,
   Proposition 8.2 (2) and Remark 8.4.
 -/
 
@@ -50,13 +55,14 @@ universe v
 
 variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
 
-/-- **Stable uniformity of a pair.** Let `P` be a pair of definition of `A` and `A⁺` a subring of
-power-bounded elements. Then `A` is stably uniform exactly when `presentationLimit A⁺ V` is uniform
-for every rational open `V` of `Spa(A, A⁺)`; on `V = R(T/s)` this limit is `A⟨T/s⟩` by
-`presentationLimitRationalIso`. The left side involves neither `P` nor `A⁺`, so the right side
-holds for one such choice exactly when it holds for all of them. Unlike
-`isStablyUniform_iff_forall_isUniform_completionLocObj`, which ranges over presentations `(T, s)`,
-this ranges over the rational opens themselves. -/
+/-- *Stable uniformity of a pair.* Let {lean}`P` be a pair of definition of {lean}`A` and $`A^+` a
+subring of power-bounded elements. Then {lean}`A` is stably uniform exactly when
+$`\operatorname{presentationLimit}(A^+, V)` is uniform for every rational open $`V` of
+$`\operatorname{Spa}(A, A^+)`; on $`V = R(T/s)` this limit is $`A\langle T/s\rangle` by
+{name}`presentationLimitRationalIso`. The left side involves neither {lean}`P` nor $`A^+`, so the
+right side holds for one such choice exactly when it holds for all of them. Unlike
+{name}`isStablyUniform_iff_forall_isUniform_completionLocObj`, which ranges over presentations
+$`(T, s)`, this ranges over the rational opens themselves. -/
 theorem isStablyUniform_iff_forall_isUniform_presentationLimit (P : PairOfDefinition A)
     {Aplus : Subring A} (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) : IsStablyUniform A ↔
       ∀ V ∈ spaRationalOpens Aplus, IsUniform (presentationLimit (P := P) Aplus V) := by
@@ -72,11 +78,12 @@ theorem isStablyUniform_iff_forall_isUniform_presentationLimit (P : PairOfDefini
   obtain ⟨T, s, hT, rfl⟩ := mem_spaRationalOpens_iff_exists_spaBasicOpen.mp hV
   exact (hrat T s hT).mpr (h T s hT)
 
-/-- **A rational localization of a stably uniform Tate ring is stably uniform** (Buzzard and
-Verberkmoes, proof of Theorem 7): if `T` spans an open ideal of `A`, then `A⟨T/s⟩` is stably
-uniform when `A` is. Here `A⟨T/s⟩` is `UniformSpace.Completion S` for the uniformity
-`locUniformSpace P T s S hden`, a Tate ring by `isTateRing_completion_locTopology_of_isTateRing`.
-For `hden` one may take `hasDenominatorPower_of_isOpen_span P T s S hT`. -/
+/-- *A rational localization of a stably uniform Tate ring is stably uniform* (Buzzard and
+Verberkmoes, proof of Theorem 7): if {lean}`T` spans an open ideal of {lean}`A`, then
+$`A\langle T/s\rangle` is stably uniform when {lean}`A` is. Here $`A\langle T/s\rangle` is
+the completion of $`S` for the uniformity {lean}`locUniformSpace P T s S hden`, a Tate ring by
+{name}`isTateRing_completion_locTopology_of_isTateRing`. For {lean}`hden` one may take
+{lean}`hasDenominatorPower_of_isOpen_span P T s S hT`. -/
 theorem PairOfDefinition.isStablyUniform_completion_locTopology [IsStablyUniform A]
     (P : PairOfDefinition A) (T : Finset A) (s : A) (S : Type v) [CommRing S] [Algebra A S]
     [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S)
@@ -101,11 +108,12 @@ theorem PairOfDefinition.isStablyUniform_completion_locTopology [IsStablyUniform
     presentationLimitLocIso P _ T s S hden hAplus hT V hV hVT).mp <|
     (isStablyUniform_iff_forall_isUniform_presentationLimit P hAplus).mp ‹_› V hV
 
-/-- **Stable uniformity is invariant under completion**: the completion `Â` of a Tate ring `A` is
-stably uniform exactly when `A` is. The homeomorphism `Spa(Â, Â⁺) ≃ Spa(A, A⁺)` of Wedhorn's
+/-- *Stable uniformity is invariant under completion*: the completion {forward_lean}`Â` of a Tate
+ring {lean}`A` is stably uniform exactly when {lean}`A` is. The homeomorphism
+$`\operatorname{Spa}(\hat{A}, \hat{A}^+) \simeq_t \operatorname{Spa}(A, A^+)` of Wedhorn's
 Proposition 7.48 matches the rational opens on the two sides
-(`spaCompletionHomeomorph_preimage_mem_spaRationalFamily_iff`), and over matching rational opens
-the presentation limits are isomorphic (`presentationLimitPresheafCompletionIso`). -/
+({name}`spaCompletionHomeomorph_preimage_mem_spaRationalFamily_iff`), and over matching rational
+opens the presentation limits are isomorphic ({name}`presentationLimitPresheafCompletionIso`). -/
 @[simp]
 theorem isStablyUniform_completion_iff {A : Type v} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A] :

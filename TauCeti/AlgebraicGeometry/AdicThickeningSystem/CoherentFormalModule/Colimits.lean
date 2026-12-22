@@ -8,16 +8,20 @@ module
 public import Mathlib.CategoryTheory.Preadditive.LeftExact
 public import TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Biprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite colimits of coherent formal modules
 
-Coherent formal modules on any adic thickening system have finite biproducts and finite
-colimits. Evaluation at each level preserves finite colimits, and the evaluations jointly
-detect colimit cocones. Pullback along a morphism of systems consequently preserves finite
-colimits as well. The completion functor preserves cokernels and epimorphisms
-(`Scheme.formalCompletion.isColimitCokernelCoforkCompletionFunctorMap` and
-`Scheme.formalCompletion.epi_completionFunctor_map`).
+Coherent formal modules on any adic thickening system have finite biproducts and finite colimits.
+Evaluation at each level preserves finite colimits, and the evaluations jointly detect colimit
+cocones. Pullback along a morphism of systems consequently preserves finite colimits as well. The
+completion functor preserves cokernels and epimorphisms
+({forward (full := AlgebraicGeometry.Scheme.formalCompletion.isColimitCokernelCoforkCompletionFunctorMap)}`Scheme.formalCompletion.isColimitCokernelCoforkCompletionFunctorMap`
+and
+{forward (full := AlgebraicGeometry.Scheme.formalCompletion.epi_completionFunctor_map)}`Scheme.formalCompletion.epi_completionFunctor_map`).
 
 The constructions use the finite presentation of direct sums and cokernels, and the fact that
 pullback of module sheaves preserves colimits. They require no Noetherian hypothesis. This
@@ -202,16 +206,17 @@ open TauCeti TauCeti.AlgebraicGeometry TauCeti.AlgebraicGeometry.AdicThickeningS
 
 namespace AlgebraicGeometry.Scheme.formalCompletion
 
-/-! ### Right exactness -/
+/-! ## Right exactness -/
 
 section RightExact
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
-/-- **The completion functor preserves cokernels.** If `g : N ⟶ P` is a cokernel of
-`f : M ⟶ N` in `𝒪_X`-modules, then the completion of `g` is a cokernel of the completion of `f`,
-since cokernels of coherent formal modules are computed level by level and pullback along the
-closed immersions `V(I ^ (n + 1)) ⟶ X` preserves them. -/
+/-- *The completion functor preserves cokernels.* If $`g : N \longrightarrow P` is a cokernel of
+$`f : M \longrightarrow N` in $`\mathcal{O}_X`-modules, then the completion of {lean}`g` is a
+cokernel of the completion of {lean}`f`, since cokernels of coherent formal modules are computed
+level by level and pullback along the closed immersions $`V(I^{n + 1}) \longrightarrow X` preserves
+them. -/
 noncomputable def isColimitCokernelCoforkCompletionFunctorMap {M N P : FinitelyPresentedSheaf X}
     {f : M ⟶ N} {g : N ⟶ P} (w : f.hom ≫ g.hom = 0)
     (hg : IsColimit (CokernelCofork.ofπ g.hom w)) :
@@ -224,8 +229,8 @@ noncomputable def isColimitCokernelCoforkCompletionFunctorMap {M N P : FinitelyP
       (isColimitMapCoconeCoforkEquiv' (Modules.pullback (toScheme X I n)) w
         (isColimitOfPreserves (Modules.pullback (toScheme X I n)) hg))
 
-/-- **The completion functor preserves epimorphisms**: the completion of an epimorphism of
-finitely presented `𝒪_X`-modules is an epimorphism at every level, being the pullback of an
+/-- *The completion functor preserves epimorphisms*: the completion of an epimorphism of finitely
+presented $`\mathcal{O}_X`-modules is an epimorphism at every level, being the pullback of an
 epimorphism along a closed immersion. -/
 theorem epi_completionFunctor_map {M N : FinitelyPresentedSheaf X} (φ : M ⟶ N) [Epi φ.hom] :
     Epi ((completionFunctor X I).map φ) :=

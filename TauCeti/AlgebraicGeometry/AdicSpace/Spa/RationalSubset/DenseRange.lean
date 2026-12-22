@@ -9,72 +9,100 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.HuberPair
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Perturbation
 import TauCeti.RingTheory.Huber.OpenIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational subsets descend along dense maps of Huber rings
 
-**A generalization of the rational half of Wedhorn, *Adic Spaces* (arXiv:1910.05934v1),
-Proposition 7.48.** Wedhorn states that for an affinoid ring `A` the canonical map
-`Spa Â → Spa A` is a homeomorphism which maps rational subsets to rational subsets. This file
-proves the **preimage** direction, and the inducing property it gives, for an arbitrary continuous
-ring homomorphism `φ : A → B` with dense image between Huber rings: every rational subset of
-`Spa(B, B⁺)` is the preimage under `spaComap φ` of a rational subset of `Spa(A, A⁺)`. Wedhorn's
-image statement additionally needs `spaComap φ` to be surjective, which is not proved here.
-Neither ring is assumed complete, and the plus rings `A⁺ ⊆ A` and `B⁺ ⊆ B` are arbitrary subrings
-with `φ(A⁺) ⊆ B⁺`.
+*A generalization of the rational half of Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), Proposition
+7.48.* Wedhorn states that for an affinoid ring $`A` the canonical map
+$`\operatorname{Spa}\hat{A} \to \operatorname{Spa} A` is a homeomorphism which maps rational
+subsets to rational subsets. This file proves the *preimage* direction, and the inducing property
+it gives, for an arbitrary continuous ring homomorphism $`\varphi : A \to B` with dense image
+between Huber rings: every rational subset of $`\operatorname{Spa}(B, B^+)` is the preimage under
+$`\operatorname{spaComap}(\varphi)` of a rational subset of $`\operatorname{Spa}(A, A^+)`.
+Wedhorn's image statement additionally needs $`\operatorname{spaComap}(\varphi)` to be surjective,
+which is not proved here. Neither ring is assumed complete, and the plus rings $`A^+ \subseteq A`
+and $`B^+ \subseteq B` are arbitrary subrings with $`\varphi(A^+) \subseteq B^+`.
 
-For a homomorphism `φ : R →+* A` from a semiring with dense range, every rational subset
-of `Spa(A, A⁺)` has defining functions from `R`, with `u ^ n` among the numerators for any
-`u` whose image is topologically nilpotent. When `u` is a unit, these numerators generate
-the unit ideal of `R`. No topology on `R` is required. This applies to polynomial subrings
-of Tate algebras.
+For a homomorphism $`\varphi : R \to_{+*} A` from a semiring with dense range, every rational
+subset of $`\operatorname{Spa}(A, A^+)` has defining functions from $`R`, with $`u^n` among the
+numerators for any $`u` whose image is topologically nilpotent. When $`u` is a unit, these
+numerators generate the unit ideal of $`R`. No topology on $`R` is required. This applies to
+polynomial subrings of Tate algebras.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_pow_mem_rationalSubset_image_eq_of_denseRange`: defining
-  functions in an arbitrary dense ring, with a power of a prescribed topologically nilpotent
-  image among the numerators. No topology on the source ring is required.
+* {forward}`TauCeti.ValuationSpectrum.exists_pow_mem_rationalSubset_image_eq_of_denseRange`:
+  defining functions in an arbitrary dense ring, with a power of a prescribed topologically
+  nilpotent image among the numerators. No topology on the source ring is required.
 
-* `TauCeti.ValuationSpectrum.exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange`: every
-  member of the rational family of `Spa(B, B⁺)` is the preimage under `spaComap φ` of a member of
-  the rational family of `Spa(A, A⁺)`.
-* `TauCeti.ValuationSpectrum.isInducing_spaComap_of_denseRange`: `spaComap φ` is inducing.
-* `TauCeti.Huber.Pair.Hom.exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange` and
-  `TauCeti.Huber.Pair.Hom.isInducing_spaComap_of_denseRange`: the same two results for a morphism
-  of Huber pairs whose underlying ring homomorphism has dense range.
+* {forward}`TauCeti.ValuationSpectrum.exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange`:
+  every member of the rational family of $`\operatorname{Spa}(B, B^+)` is the preimage under
+  $`\operatorname{spaComap}(\varphi)` of a member of the rational family of
+  $`\operatorname{Spa}(A, A^+)`.
+* {forward}`TauCeti.ValuationSpectrum.isInducing_spaComap_of_denseRange`:
+  $`\operatorname{spaComap}(\varphi)` is inducing.
+* {forward}`TauCeti.Huber.Pair.Hom.exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange`
+  and {forward}`TauCeti.Huber.Pair.Hom.isInducing_spaComap_of_denseRange`: the same two results for
+  a morphism of Huber pairs whose underlying ring homomorphism has dense range.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 7.48, proved
-  there by reference to R. Huber, *Continuous valuations*, Math. Z. 212 (1993), Proposition 3.9.
-* [C. Birkbeck, *AINTLIB*](https://github.com/CBirkbeck/AINTLIB), branch `dev/adic-spaces`,
-  commit `37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`, Apache-2.0,
-  `projects/AdicSpaces/Adic spaces/`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 7.48, proved
+  there by reference to R. Huber, _Continuous valuations_, Math. Z. 212 (1993), Proposition 3.9.
+* [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), branch
+  [dev/adic-spaces][AINTLIB-branch], commit
+  [37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae], Apache-2.0,
+  [projects/AdicSpaces/Adic spaces/][AINTLIB-dir].
 
 ## Provenance
 
-**Adapted from AINTLIB, not ported** (C. Birkbeck; `github.com/CBirkbeck/AINTLIB`, Apache-2.0,
-branch `dev/adic-spaces`, commit `37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`,
-`projects/AdicSpaces/Adic spaces/`). AINTLIB proves the corresponding descent only for the
-canonical map from a complete Tate ring to a completed rational localisation of it, as part of its
-Wedhorn 8.2(2) comparison. The correspondence is:
+*Adapted from AINTLIB, not ported* (C. Birkbeck; [github.com/CBirkbeck/AINTLIB][AINTLIB],
+Apache-2.0, branch [dev/adic-spaces][AINTLIB-branch], commit
+[37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae],
+[projects/AdicSpaces/Adic spaces/][AINTLIB-dir]).
+AINTLIB proves the corresponding descent only for the canonical map from a complete Tate ring to a
+completed rational localisation of it, as part of its Wedhorn 8.2(2) comparison. The correspondence
+is:
 
-* `SpaRationalSubsetCorrespondence.lean`, `exists_downstairs_rationalDatum` — AINTLIB's form of
-  `exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange`;
-* `SpaParameterPerturbation.lean`, `exists_uniform_spanning_bound` and
-  `indexedRationalSet_perturb_eq` — its padding and perturbation steps, which correspond to
-  `TauCeti.Huber.exists_isOpen_span_forall_sub_mem_of_denseRange` and
-  `exists_finset_subset_isOpen_span` in `TauCeti/RingTheory/Huber/OpenIdeal.lean`;
-* `SpaRationalOpenHomeomorph.lean`, `exists_A_level_open_presentation` and
-  `spaPresheafValueEquivRationalOpen_isOpenMap` — its open-presentation and open-map steps.
+* [SpaRationalSubsetCorrespondence.lean][AINTLIB-Correspondence],
+  [exists\_downstairs\_rationalDatum][AINTLIB-Correspondence-185] — AINTLIB's form of
+  {forward (full := TauCeti.ValuationSpectrum.exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange)}`exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange`;
+* [SpaParameterPerturbation.lean][AINTLIB-Perturbation],
+  [exists\_uniform\_spanning\_bound][AINTLIB-Perturbation-134] and
+  [indexedRationalSet\_perturb\_eq][AINTLIB-Perturbation-329] — its padding and perturbation
+  steps, which correspond to
+  {name}`TauCeti.Huber.exists_isOpen_span_forall_sub_mem_of_denseRange` and
+  {name (full := TauCeti.Huber.exists_finset_subset_isOpen_span)}`exists_finset_subset_isOpen_span`
+  in {module}`TauCeti.RingTheory.Huber.OpenIdeal`;
+* [SpaRationalOpenHomeomorph.lean][AINTLIB-OpenHomeomorph],
+  [exists\_A\_level\_open\_presentation][AINTLIB-OpenHomeomorph-430] and
+  [spaPresheafValueEquivRationalOpen\_isOpenMap][AINTLIB-OpenHomeomorph-446] — its open-presentation
+  and open-map steps.
 
 What changed: the rings are Huber rather than Tate and neither is complete; the map is any
 continuous ring homomorphism with dense range rather than the canonical map to a completed
 rational localisation; the plus rings are arbitrary subrings where AINTLIB requires rings of
 integral elements; numerator ideals are only open where AINTLIB asks for the unit ideal; the
-descended numerators are enlarged by a finite set generating an open ideal of `A` where AINTLIB
+descended numerators are enlarged by a finite set generating an open ideal of $`A` where AINTLIB
 pads by a power of a topologically nilpotent unit; and the perturbation step is TauCeti's
 Huber-ring form of Proposition 7.34. No code is copied.
+
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-branch]: https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces
+[AINTLIB-dir]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces
+[AINTLIB-Correspondence-185]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpaRationalSubsetCorrespondence.lean#L185
+[AINTLIB-Perturbation-134]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpaParameterPerturbation.lean#L134
+[AINTLIB-Perturbation-329]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpaParameterPerturbation.lean#L329
+[AINTLIB-OpenHomeomorph-430]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpaRationalOpenHomeomorph.lean#L430
+[AINTLIB-OpenHomeomorph-446]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpaRationalOpenHomeomorph.lean#L446
+[AINTLIB-Correspondence]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpaRationalSubsetCorrespondence.lean
+[AINTLIB-Perturbation]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpaParameterPerturbation.lean
+[AINTLIB-OpenHomeomorph]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpaRationalOpenHomeomorph.lean
 -/
 
 public section
@@ -116,14 +144,15 @@ theorem exists_pow_mem_rationalSubset_image_eq_of_denseRange [IsHuberRing A]
 
 end DenseRing
 
-/-- **Rational subsets descend along a dense map (a generalization of the rational half of
-Wedhorn Proposition 7.48).** If `φ : A → B` is a continuous homomorphism of Huber rings with dense
-image, every member `R(T/s)` of the rational family of `Spa(B, B⁺)` is the preimage under
-`spaComap φ` of a member `R(T'/s')` of the rational family of `Spa(A, A⁺)`; that is,
-`R(T/s) = R(φ(T')/φ(s'))` with `T' · A` open.
+/-- *Rational subsets descend along a dense map (a generalization of the rational half of Wedhorn
+Proposition 7.48).* If $`\varphi : A \to B` is a continuous homomorphism of Huber rings with dense
+image, every member $`R(T/s)` of the rational family of $`\operatorname{Spa}(B, B^+)` is the
+preimage under {lean}`spaComap φ` of a member $`R(T'/s')` of the rational family of
+$`\operatorname{Spa}(A, A^+)`; that is, $`R(T/s) = R(\varphi(T')/\varphi(s'))` with $`T' \cdot A`
+open.
 
-As the rational family is a basis of `Spa(B, B⁺)`, this makes `spaComap φ` inducing
-(`isInducing_spaComap_of_denseRange`). -/
+As the rational family is a basis of $`\operatorname{Spa}(B, B^+)`, this makes {lean}`spaComap φ`
+inducing ({forward}`isInducing_spaComap_of_denseRange`). -/
 theorem exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange [IsHuberRing A]
     [IsHuberRing B] {φ : A →+* B} (hφc : Continuous φ) (hφ : DenseRange φ) (Aplus : Subring A)
     (Bplus : Subring B) (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus) {U : Set (spa Bplus)}
@@ -140,12 +169,14 @@ theorem exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange [IsHuber
   rw [spaComap_preimage_rationalSubset, hpert _ _ hTT' hT'T hs',
     rationalSubset_insert_of_forall_vle Bplus T s 0 fun v _ ↦ v.toValuativeRel.zero_vle s]
 
-/-- **Pullback of adic spectra along a continuous homomorphism of Huber rings with dense image is
-inducing.** For the completion `A → Â` this is the inducing part of Wedhorn Proposition 7.48; here
-neither ring needs to be complete, and `A⁺`, `B⁺` are arbitrary subrings with `φ(A⁺) ⊆ B⁺`.
+/-- *Pullback of adic spectra along a continuous homomorphism of Huber rings with dense image is
+inducing.* For the completion {forward_lean}`A → Â` this is the inducing part of Wedhorn Proposition
+7.48; here neither ring needs to be complete, and $`A^+`, $`B^+` are arbitrary subrings with
+$`\varphi(A^+) \subseteq B^+`.
 
-Since `spa Bplus` is T0, `Topology.IsInducing.isEmbedding` upgrades this to an embedding. Unlike
-`isEmbedding_spaComap`, this assumes no embedding of the full valuation spectra along `comap φ`. -/
+Since {lean}`spa Bplus` is T0, {name}`Topology.IsInducing.isEmbedding` upgrades this to an
+embedding. Unlike {name}`isEmbedding_spaComap`, this assumes no embedding of the full valuation
+spectra along {lean}`comap φ`. -/
 theorem isInducing_spaComap_of_denseRange [IsHuberRing A] [IsHuberRing B] {φ : A →+* B}
     (hφc : Continuous φ) (hφ : DenseRange φ) (Aplus : Subring A) (Bplus : Subring B)
     (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus) : IsInducing (spaComap φ hφc Aplus Bplus hplus) := by
@@ -166,9 +197,9 @@ open Topology TauCeti.ValuationSpectrum
 variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B] {S : Pair A} {T : Pair B}
 
-/-- **Rational subsets descend along a morphism of Huber pairs with dense image.** Every member of
-the rational family of `Spa(T)` is the preimage under `f.spaComap` of a member of the rational
-family of `Spa(S)`. -/
+/-- *Rational subsets descend along a morphism of Huber pairs with dense image.* Every member of the
+rational family of $`\operatorname{Spa}(T)` is the preimage under {lean}`f.spaComap` of a member of
+the rational family of $`\operatorname{Spa}(S)`. -/
 theorem exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange (f : Hom S T)
     (hf : DenseRange f.toRingHom) {U : Set (spa T.plus)} (hU : U ∈ spaRationalFamily T.plus) :
     ∃ W ∈ spaRationalFamily S.plus, f.spaComap ⁻¹' W = U := by
@@ -176,7 +207,7 @@ theorem exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange (f : Hom
   exact ValuationSpectrum.exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange
     f.continuous_toRingHom hf S.plus T.plus f.map_mem_plus hU
 
-/-- **The map of adic spectra induced by a morphism of Huber pairs with dense image is inducing.**
+/-- *The map of adic spectra induced by a morphism of Huber pairs with dense image is inducing.*
 For the completion morphism this is the inducing part of Wedhorn Proposition 7.48. -/
 theorem isInducing_spaComap_of_denseRange (f : Hom S T) (hf : DenseRange f.toRingHom) :
     IsInducing f.spaComap := by

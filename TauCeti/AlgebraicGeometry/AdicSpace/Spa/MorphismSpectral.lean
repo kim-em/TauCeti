@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis
 public import TauCeti.Topology.Spectral.SpectralMap
 
 import TauCeti.RingTheory.Huber.OpenIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral maps of adic spectra
@@ -26,24 +29,27 @@ criterion does not require the underlying ring map to be open or surjective.
 
 ## Main results
 
-* `spaComap_preimage_mem_spaRationalFamily_of_isOpen_map_extendedIdealOfDefinition`: the
-  rational-preimage result under the ideal-of-definition criterion.
-* `spaComap_preimage_mem_spaRationalFamily_of_isTateRing`: the rational-preimage result for a
-  Tate source.
-* `isSpectralMap_spaComap`: the resulting map on adic spectra is spectral.
-* `isSpectralMap_spaComap_of_isOpen_map_extendedIdealOfDefinition`: it suffices to test one
-  extended ideal of definition.
-* `isSpectralMap_spaComap_of_isTateRing`: every morphism from a Tate Huber pair is spectral.
+* {forward (full := TauCeti.Huber.Pair.Hom.spaComap_preimage_mem_spaRationalFamily_of_isOpen_map_extendedIdealOfDefinition)}`spaComap_preimage_mem_spaRationalFamily_of_isOpen_map_extendedIdealOfDefinition`:
+  the rational-preimage result under the ideal-of-definition criterion.
+* {forward (full := TauCeti.Huber.Pair.Hom.spaComap_preimage_mem_spaRationalFamily_of_isTateRing)}`spaComap_preimage_mem_spaRationalFamily_of_isTateRing`:
+  the rational-preimage result for a Tate source.
+* {forward (full := TauCeti.Huber.Pair.Hom.isSpectralMap_spaComap)}`isSpectralMap_spaComap`: the
+  resulting map on adic spectra is spectral.
+* {forward (full := TauCeti.Huber.Pair.Hom.isSpectralMap_spaComap_of_isOpen_map_extendedIdealOfDefinition)}`isSpectralMap_spaComap_of_isOpen_map_extendedIdealOfDefinition`:
+  it suffices to test one extended ideal of definition.
+* {forward (full := TauCeti.Huber.Pair.Hom.isSpectralMap_spaComap_of_isTateRing)}`isSpectralMap_spaComap_of_isTateRing`:
+  every morphism from a Tate Huber pair is spectral.
 
-The unbundled rational-preimage criterion is in `Spa/RationalSubset/Basis.lean`.
+The unbundled rational-preimage criterion is in
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §6.5 for related adic homomorphisms and
-  Proposition 6.25 on maps from Tate rings, Definition 7.14(4) for morphisms of Huber pairs,
-  Remark and Definition 7.28 for their induced maps on `Spa`, and Theorem 7.35 for the rational
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §6.5 for related adic homomorphisms and Proposition
+  6.25 on maps from Tate rings, Definition 7.14(4) for morphisms of Huber pairs, Remark and
+  Definition 7.28 for their induced maps on $`\operatorname{Spa}`, and Theorem 7.35 for the rational
   basis of quasi-compact opens used here.
-* R. Huber, *Continuous valuations*, Math. Z. 212 (1993), §3, for adic spectra and their
+* R. Huber, _Continuous valuations_, Math. Z. 212 (1993), §3, for adic spectra and their
   rational subsets.
 -/
 

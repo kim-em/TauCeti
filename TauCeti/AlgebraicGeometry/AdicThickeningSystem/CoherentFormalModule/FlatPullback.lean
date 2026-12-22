@@ -12,61 +12,77 @@ import Mathlib.CategoryTheory.Abelian.Exact
 import TauCeti.Algebra.Category.ModuleCat.Tower.ArtinRees
 import TauCeti.AlgebraicGeometry.Modules.Pullback.KernelSections
 import TauCeti.RingTheory.RingHom.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Monomorphisms of coherent formal modules on `spf I` and exactness of flat base change
+# Monomorphisms of coherent formal modules on $`\operatorname{spf}(I)` and exactness of flat base
+change
 
-Let `I` be an ideal of a commutative ring `R`. A morphism `f : M ⟶ N` of coherent formal modules
-on `spf I` is a family of maps `fₙ` between finitely presented modules on the levels
-`Spec (R ⧸ I ^ (n + 1))`. Being a monomorphism is not a levelwise condition: multiplication by `t`
-on `k⟦t⟧` is a monomorphism whose reductions modulo `t ^ (n + 1)` are not injective. Over a
-noetherian ring it is instead the condition that the levelwise kernels are uniformly pro-zero: there
-is `c` such that every section of `M_{n+c}` killed by `f_{n+c}` restricts to zero on the `n`-th
-level (`exists_transitionOfLE_eq_zero_of_mono`). Conversely, for any ring, a morphism whose
-levelwise kernels are pro-zero in this sense is a monomorphism
-(`mono_of_forall_exists_transitionOfLE_eq_zero`, beside the tower of global sections). The first
-statement is the Artin–Rees lemma for the finite modules over the `I`-adic completion `R̂` that
-correspond to `M` and `N` (Stacks, Lemma 30.23.1), after transport along the isomorphism
-`spf (I R̂) ≅ spf I`.
+Let $`I` be an ideal of a commutative ring $`R`. A morphism $`f : M \longrightarrow N` of coherent
+formal modules on $`\operatorname{spf}(I)` is a family of maps $`f_n` between finitely presented
+modules on the levels $`\operatorname{Spec} (R / I^{n + 1})`. Being a monomorphism is not a
+levelwise condition: multiplication by $`t` on $`k[[t]]` is a monomorphism whose reductions modulo
+$`t^{n + 1}` are not injective. Over a noetherian ring it is instead the condition that the
+levelwise kernels are uniformly pro-zero: there is $`c` such that every section of $`M_{n+c}` killed
+by $`f_{n+c}` restricts to zero on the $`n`-th level
+({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.exists_transitionOfLE_eq_zero_of_mono)}`exists_transitionOfLE_eq_zero_of_mono`).
+Conversely, for any ring, a morphism whose levelwise kernels are pro-zero in this sense is a
+monomorphism
+({name (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.mono_of_forall_exists_transitionOfLE_eq_zero)}`mono_of_forall_exists_transitionOfLE_eq_zero`,
+beside the tower of global sections). The first statement is the Artin–Rees lemma for the finite
+modules over the $`I`-adic completion $`\hat{R}` that correspond to $`M` and $`N` (Stacks, Lemma
+30.23.1), after transport along the isomorphism
+$`\operatorname{spf}(I(\hat{R})) \cong \operatorname{spf}(I)`.
 
-Pro-zero kernels are preserved by flat base change. If `S` is a flat `R`-algebra, then pulling
-back along the morphism `spf (I S) ⟶ spf I`, given by the flat maps
-`R ⧸ I ^ (n + 1) → S ⧸ (I S) ^ (n + 1)`, takes the sections of the levels of a coherent formal
-module to their base change to `S`, and the kernel of the base change of `fₙ` is the base change of
-the kernel of `fₙ`. Hence, over a noetherian ring, this pullback preserves monomorphisms
-(`mono_pullback_spfMap_map`); it preserves epimorphisms and cokernels for every ring, these being
-computed levelwise. The coordinate ring `S` of an affine open subscheme of `Spec R` is flat over
-`R`, so this is the algebraic form of the statement that restricting coherent formal modules on the
-formal completion of an affine noetherian scheme to an affine open subscheme preserves
-monomorphisms.
+Pro-zero kernels are preserved by flat base change. If $`S` is a flat $`R`-algebra, then pulling
+back along the morphism $`\operatorname{spf}(I(S)) \longrightarrow \operatorname{spf}(I)`, given by
+the flat maps $`R / I^{n + 1} \to S / (I S)^{n + 1}`, takes the sections of the levels of a coherent
+formal module to their base change to $`S`, and the kernel of the base change of $`f_n` is the base
+change of the kernel of $`f_n`. Hence, over a noetherian ring, this pullback preserves monomorphisms
+({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.mono_pullback_spfMap_map)}`mono_pullback_spfMap_map`);
+it preserves epimorphisms and cokernels for every ring, these being computed levelwise. The
+coordinate ring $`S` of an affine open subscheme of $`\operatorname{Spec} R` is flat over $`R`, so
+this is the algebraic form of the statement that restricting coherent formal modules on the formal
+completion of an affine noetherian scheme to an affine open subscheme preserves monomorphisms.
 
-As this pullback also preserves cokernels, it is exact when `S` is noetherian as well: it preserves
+As this pullback also preserves cokernels, it is exact when $`S` is noetherian as well: it preserves
 finite limits, in particular kernels, between the abelian categories of coherent formal modules on
-`spf I` and `spf (I S)` (`preservesFiniteLimits_pullback_spfMap`). Through the identification of
-the formal completion of an affine scheme with such a system, under which the morphism of formal
-completions induced by `Spec S ⟶ Spec R` is `spfMap` (`formalCompletion.spfMap_specIso_inv`), the
-same holds for restriction along a flat morphism `f : Y ⟶ X` of affine locally noetherian schemes:
-pullback along `Y/V(f⁻¹ I) ⟶ X/V(I)` preserves finite limits
-(`formalCompletion.preservesFiniteLimits_pullback_map`). For the inclusion of an affine open
-subscheme, this compatibility of kernels with restriction to smaller affine opens is what gluing
-the kernels of coherent formal modules on affine formal completions along an affine open cover of a
-noetherian scheme requires (Stacks, Lemma 30.23.2).
+$`\operatorname{spf}(I)` and $`\operatorname{spf}(I(S))`
+({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.preservesFiniteLimits_pullback_spfMap)}`preservesFiniteLimits_pullback_spfMap`).
+Through the identification of the formal completion of an affine scheme with such a system, under
+which the morphism of formal completions induced by
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is
+{name (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.spfMap)}`spfMap`
+({name (full := AlgebraicGeometry.Scheme.formalCompletion.spfMap_specIso_inv)}`formalCompletion.spfMap_specIso_inv`),
+the same holds for restriction along a flat morphism $`f : Y \longrightarrow X` of affine locally
+noetherian schemes: pullback along $`Y/V(f^{-1} I) \longrightarrow X/V(I)` preserves finite limits
+({forward (full := AlgebraicGeometry.Scheme.formalCompletion.preservesFiniteLimits_pullback_map)}`formalCompletion.preservesFiniteLimits_pullback_map`).
+For the inclusion of an affine open subscheme, this compatibility of kernels with restriction to
+smaller affine opens is what gluing the kernels of coherent formal modules on affine formal
+completions along an affine open cover of a noetherian scheme requires (Stacks, Lemma 30.23.2).
 
 ## Main results
 
-* `CoherentFormalModule.exists_transitionOfLE_eq_zero_of_mono`: over a noetherian ring, the
-  levelwise kernels of a monomorphism are uniformly pro-zero.
-* `CoherentFormalModule.mono_iff_forall_exists_transitionOfLE_eq_zero`: over a noetherian ring, a
-  morphism is a monomorphism if and only if its levelwise kernels are pro-zero.
-* `CoherentFormalModule.forall_exists_transitionOfLE_eq_zero_pullback_spfMap`: over any ring,
-  flat base change preserves pro-zero levelwise kernels.
-* `CoherentFormalModule.mono_pullback_spfMap_map`: over a noetherian ring, pullback along
-  `spf (I S) ⟶ spf I` for a flat `R`-algebra `S` preserves monomorphisms.
-* `CoherentFormalModule.preservesFiniteLimits_pullback_spfMap`: for a flat noetherian algebra `S`
-  over a noetherian ring, pullback along `spf (I S) ⟶ spf I` preserves finite limits.
-* `AlgebraicGeometry.Scheme.formalCompletion.preservesFiniteLimits_pullback_map`: for a flat
-  morphism `f : Y ⟶ X` of affine locally noetherian schemes, pullback along the induced morphism
-  `Y/V(f⁻¹ I) ⟶ X/V(I)` of formal completions preserves finite limits.
+* {forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.exists_transitionOfLE_eq_zero_of_mono)}`CoherentFormalModule.exists_transitionOfLE_eq_zero_of_mono`:
+  over a noetherian ring, the levelwise kernels of a monomorphism are uniformly pro-zero.
+* {forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.mono_iff_forall_exists_transitionOfLE_eq_zero)}`CoherentFormalModule.mono_iff_forall_exists_transitionOfLE_eq_zero`:
+  over a noetherian ring, a morphism is a monomorphism if and only if its levelwise kernels are
+  pro-zero.
+* {forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.forall_exists_transitionOfLE_eq_zero_pullback_spfMap)}`CoherentFormalModule.forall_exists_transitionOfLE_eq_zero_pullback_spfMap`:
+  over any ring, flat base change preserves pro-zero levelwise kernels.
+* {forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.mono_pullback_spfMap_map)}`CoherentFormalModule.mono_pullback_spfMap_map`:
+  over a noetherian ring, pullback along
+  $`\operatorname{spf}(I(S)) \longrightarrow \operatorname{spf}(I)` for a flat $`R`-algebra $`S`
+  preserves monomorphisms.
+* {forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule.preservesFiniteLimits_pullback_spfMap)}`CoherentFormalModule.preservesFiniteLimits_pullback_spfMap`:
+  for a flat noetherian algebra $`S` over a noetherian ring, pullback along
+  $`\operatorname{spf}(I(S)) \longrightarrow \operatorname{spf}(I)` preserves finite limits.
+* {forward}`AlgebraicGeometry.Scheme.formalCompletion.preservesFiniteLimits_pullback_map`: for a
+  flat morphism $`f : Y \longrightarrow X` of affine locally noetherian schemes, pullback along the
+  induced morphism $`Y/V(f^{-1} I) \longrightarrow X/V(I)` of formal completions preserves finite
+  limits.
 
 ## References
 
@@ -90,9 +106,9 @@ variable {R S : Type u} [CommRing R] [CommRing S] {I : Ideal R}
 
 /-! ### Monomorphisms and pro-zero kernels -/
 
-/-- The levelwise kernels of a morphism of coherent formal modules on `spf I` over a noetherian
-ring are uniformly pro-zero after transport to the `I`-adic completion, where they are those of a
-morphism of finite adic systems with injective limit. -/
+/-- The levelwise kernels of a morphism of coherent formal modules on {lean}`spf I` over a
+noetherian ring are uniformly pro-zero after transport to the {lean}`I`-adic completion, where they
+are those of a morphism of finite adic systems with injective limit. -/
 private lemma exists_transitionOfLE_eq_zero_of_mono_aux [IsNoetherianRing R]
     {M N : CoherentFormalModule (spf I)} (f : M ⟶ N) [Mono f] :
     let g := spfMap (algebraMap R (AdicCompletion I R)) (Ideal.le_comap_map (I := I))
@@ -129,10 +145,11 @@ private lemma exists_transitionOfLE_eq_zero_of_mono_aux [IsNoetherianRing R]
     (isFiniteAdicSystem_sectionsTower_obj Â.ideal ((pullback g).obj N))
   exact hM.exists_transitionOfLE_eq_zero_of_injective_limMap hN _ hinj
 
-/-- **The kernels of a monomorphism of coherent formal modules on `spf I` are uniformly pro-zero**
-over a noetherian ring `R`: there is `c` such that for every `n`, every global section of
-`M (n + c)` killed by `f` restricts to zero on the `n`-th level. This is the Artin–Rees lemma for
-the finite modules over the `I`-adic completion of `R` corresponding to `M` and `N`. -/
+/-- *The kernels of a monomorphism of coherent formal modules on {lean}`spf I` are uniformly
+pro-zero* over a noetherian ring {lean}`R`: there is $`c` such that for every $`n`, every global
+section of $`M(n + c)` killed by {lean}`f` restricts to zero on the $`n`-th level. This is the
+Artin–Rees lemma for the finite modules over the {lean}`I`-adic completion of {lean}`R`
+corresponding to {lean}`M` and {lean}`N`. -/
 theorem exists_transitionOfLE_eq_zero_of_mono [IsNoetherianRing R]
     {M N : CoherentFormalModule (spf I)} (f : M ⟶ N) [Mono f] :
     ∃ c, ∀ n x, ((sectionsTower I).map f).app (op (n + c)) x = 0 →
@@ -148,9 +165,10 @@ theorem exists_transitionOfLE_eq_zero_of_mono [IsNoetherianRing R]
   rw [map_pullbackSections, hx]
   exact (Scheme.Hom.pullbackSections _ _ _).map_zero
 
-/-- **Monomorphisms of coherent formal modules on `spf I` are the morphisms with pro-zero kernels**
-over a noetherian ring `R`: `f` is a monomorphism if and only if for every `n` there is `m ≥ n` such
-that every global section of `M m` killed by `f` restricts to zero on the `n`-th level. -/
+/-- *Monomorphisms of coherent formal modules on {lean}`spf I` are the morphisms with pro-zero
+kernels* over a noetherian ring {lean}`R`: {lean}`f` is a monomorphism if and only if for every $`n`
+there is $`m \ge n` such that every global section of $`M(m)` killed by {lean}`f` restricts to zero
+on the $`n`-th level. -/
 theorem mono_iff_forall_exists_transitionOfLE_eq_zero [IsNoetherianRing R]
     {M N : CoherentFormalModule (spf I)} (f : M ⟶ N) :
     Mono f ↔ ∀ n, ∃ m, ∃ h : n ≤ m, ∀ x, ((sectionsTower I).map f).app (op m) x = 0 →
@@ -165,9 +183,9 @@ section Flat
 
 variable [Algebra R S]
 
-/-- **Pro-zero kernels are preserved by flat base change.** If `S` is a flat `R`-algebra and the
-levelwise kernels of a morphism of coherent formal modules on `spf I` are pro-zero, so are those of
-its pullback to `spf (I S)`. -/
+/-- *Pro-zero kernels are preserved by flat base change.* If {lean}`S` is a flat {lean}`R`-algebra
+and the levelwise kernels of a morphism of coherent formal modules on {lean}`spf I` are pro-zero, so
+are those of its pullback to $`\operatorname{spf}(I(S))`. -/
 theorem forall_exists_transitionOfLE_eq_zero_pullback_spfMap [Module.Flat R S]
     {M N : CoherentFormalModule (spf I)} (f : M ⟶ N)
     (hf : ∀ n, ∃ m, ∃ h : n ≤ m, ∀ x, ((sectionsTower I).map f).app (op m) x = 0 →
@@ -205,11 +223,13 @@ theorem forall_exists_transitionOfLE_eq_zero_pullback_spfMap [Module.Flat R S]
     obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective b
     exact (T.map_smul s z).trans (by rw [hz, smul_zero])
 
-/-- **Flat base change preserves monomorphisms of coherent formal modules on `spf I`.** For a
-noetherian ring `R`, an ideal `I` of `R` and a flat `R`-algebra `S`, pullback along the morphism
-`spf (I S) ⟶ spf I` induced by `R → S` preserves monomorphisms, although the levels of a
-monomorphism need not be injective. For the inclusion of an affine open `Spec S ⊆ Spec R`, this is
-the compatibility of monomorphisms of coherent formal modules with restriction to `Spec S`. -/
+/-- *Flat base change preserves monomorphisms of coherent formal modules on {lean}`spf I`.* For a
+noetherian ring {lean}`R`, an ideal {lean}`I` of {lean}`R` and a flat {lean}`R`-algebra {lean}`S`,
+pullback along the morphism $`\operatorname{spf}(I(S)) \longrightarrow \operatorname{spf}(I)`
+induced by $`R \to S` preserves monomorphisms, although the levels of a monomorphism need not be
+injective. For the inclusion of an affine open
+$`\operatorname{Spec} S \subseteq \operatorname{Spec} R`, this is the compatibility of monomorphisms
+of coherent formal modules with restriction to $`\operatorname{Spec} S`. -/
 theorem mono_pullback_spfMap_map [IsNoetherianRing R] [Module.Flat R S]
     {M N : CoherentFormalModule (spf I)} (f : M ⟶ N) [Mono f] :
     Mono ((pullback (spfMap (algebraMap R S) (Ideal.le_comap_map (I := I)))).map f) := by
@@ -221,9 +241,10 @@ instance [IsNoetherianRing R] [Module.Flat R S] :
     (pullback (spfMap (algebraMap R S) (Ideal.le_comap_map (I := I)))).PreservesMonomorphisms where
   preserves f _ := mono_pullback_spfMap_map f
 
-/-- **Flat base change of coherent formal modules is exact.** For a flat algebra `S` over a
-noetherian ring `R`, with `S` noetherian, and an ideal `I` of `R`, pullback along
-`spf (I S) ⟶ spf I` preserves finite limits, in particular kernels, of coherent formal modules. -/
+/-- *Flat base change of coherent formal modules is exact.* For a flat algebra {lean}`S` over a
+noetherian ring {lean}`R`, with {lean}`S` noetherian, and an ideal {lean}`I` of {lean}`R`, pullback
+along $`\operatorname{spf}(I(S)) \longrightarrow \operatorname{spf}(I)` preserves finite limits, in
+particular kernels, of coherent formal modules. -/
 instance preservesFiniteLimits_pullback_spfMap [IsNoetherianRing R] [IsNoetherianRing S]
     [Module.Flat R S] :
     Limits.PreservesFiniteLimits
@@ -244,8 +265,9 @@ namespace AlgebraicGeometry.Scheme.formalCompletion
 
 open TauCeti.AlgebraicGeometry.AdicThickeningSystem IdealSheafData
 
-/-- The case `X = Spec R`, `Y = Spec S` of `preservesFiniteLimits_pullback_map`, through the
-identification `specIso` of the formal completions with `spf J` and `spf (J S)`. -/
+/-- The case $`X = \operatorname{Spec} R`, $`Y = \operatorname{Spec} S` of
+{forward}`preservesFiniteLimits_pullback_map`, through the identification {name}`specIso` of the
+formal completions with {lean}`spf J` and $`\operatorname{spf}(J(S))`. -/
 private lemma preservesFiniteLimits_pullback_map_Spec_map {R S : Type u} [CommRing R]
     [CommRing S] [Algebra R S] [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S]
     (J : Ideal R) :
@@ -259,13 +281,14 @@ private lemma preservesFiniteLimits_pullback_map_Spec_map {R S : Type u} [CommRi
     (Functor.isoWhiskerRight (CoherentFormalModule.pullbackComp _ _) _ ≪≫
       CoherentFormalModule.pullbackComp _ _)
 
-/-- **Restricting coherent formal modules along a flat morphism of affine noetherian schemes is
-exact.** For a flat morphism `f : Y ⟶ X` of affine locally noetherian schemes and an ideal sheaf
-`I` on `X`, pullback along the induced morphism `Y/V(f⁻¹ I) ⟶ X/V(I)` of formal completions
-preserves finite limits, in particular kernels, of coherent formal modules. For the inclusion of an
-affine open subscheme `Y ⊆ X`, this says that kernels of coherent formal modules on `X/V(I)`
-restrict to kernels on `Y/V(I|_Y)`, the compatibility along which kernels on the affine opens of a
-noetherian scheme glue (Stacks, Lemma 30.23.2). -/
+/-- *Restricting coherent formal modules along a flat morphism of affine noetherian schemes is
+exact.* For a flat morphism $`f : Y \longrightarrow X` of affine locally noetherian schemes and an
+ideal sheaf {lean}`I` on {name}`X`, pullback along the induced morphism
+$`Y/V(f^{-1} I) \longrightarrow X/V(I)` of formal completions preserves finite limits, in particular
+kernels, of coherent formal modules. For the inclusion of an affine open subscheme $`Y \subseteq X`,
+this says that kernels of coherent formal modules on $`X/V(I)` restrict to kernels on $`Y/V(I|_Y)`,
+the compatibility along which kernels on the affine opens of a noetherian scheme glue (Stacks, Lemma
+30.23.2). -/
 instance preservesFiniteLimits_pullback_map {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : Y ⟶ X) [Flat f] (I : X.IdealSheafData) :
     Limits.PreservesFiniteLimits (CoherentFormalModule.pullback (map f (le_refl (I.comap f)))) := by

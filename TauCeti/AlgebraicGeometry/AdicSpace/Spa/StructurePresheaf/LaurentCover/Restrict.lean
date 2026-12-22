@@ -9,42 +9,48 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.LaurentC
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Localization
 
 import TauCeti.RingTheory.Huber.LocalizationTopology.StronglyNoetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laurent cover restricted to a rational subset
 
-Let `W = R(T/s)` be a rational subset of `X = Spa(A, A⁺)` and `f ∈ A`. The two pieces
-`W ∩ {|f| ≤ 1}` and `W ∩ {|f| ≥ 1}` cover `W`. When `A` is a strongly noetherian Tate ring and
-`A⁺` consists of power-bounded elements, the augmented two-piece Čech sequence of the
-presentation-limit presheaf for this cover of `W` is exact: a section over `W` is determined by its
-restrictions to the two pieces, sections over the pieces that agree on their overlap come from a
-section over `W`, and every section over the overlap is a difference of restrictions from the
-pieces. For `W = X` and complete Hausdorff `A` this is Wedhorn's Lemma 8.33, proved in
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.LaurentCover.Basic`.
+Let $`W = R(T/s)` be a rational subset of $`X = \operatorname{Spa}(A, A^+)` and $`f \in A`. The two
+pieces $`W \cap \{|f| \le 1\}` and $`W \cap \{|f| \ge 1\}` cover $`W`. When $`A` is a strongly
+noetherian Tate ring and $`A^+` consists of power-bounded elements, the augmented two-piece Čech
+sequence of the presentation-limit presheaf for this cover of $`W` is exact: a section over $`W` is
+determined by its restrictions to the two pieces, sections over the pieces that agree on their
+overlap come from a section over $`W`, and every section over the overlap is a difference of
+restrictions from the pieces. For $`W = X` and complete Hausdorff $`A` this is Wedhorn's Lemma 8.33,
+proved in {module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.LaurentCover.Basic`.
 
-The general case is the first step of the proof of Wedhorn's Lemma 8.34(i). Let `B = A⟨T/s⟩` with
-plus ring `A_U⁺`, and let `j : Spa(B, A_U⁺) → X` be induced by the structure map `ρ : A → B`
-(pullback along `j` is `locOpensComap`). Then `j⁻¹(W)` is all of `Spa(B, A_U⁺)`, and `j⁻¹` carries
-the Laurent cover of `f` to the Laurent cover of `ρ(f)` (`locOpensComap_laurentCoverOpen`).
-Wedhorn's Remark 8.4 (`presentationLimitLocIso`) identifies the presentation limits over rational
-opens `V ⊆ W` with those over `j⁻¹(V)`, compatibly with restriction. Since `B` is again a complete
-Hausdorff strongly noetherian Tate ring, Lemma 8.33 for `B` transports to the restricted cover. In
-particular `A` itself need not be complete.
+The general case is the first step of the proof of Wedhorn's Lemma 8.34(i). Let
+$`B = A\langle T/s\rangle` with plus ring $`A_U^+`, and let
+$`j : \operatorname{Spa}(B, A_U^+) \to X` be induced by the structure map $`\rho : A \to B`
+(pullback along $`j` is {name}`TauCeti.ValuationSpectrum.locOpensComap`). Then $`j^{-1}(W)` is all
+of $`\operatorname{Spa}(B, A_U^+)`, and $`j^{-1}` carries the Laurent cover of $`f` to the Laurent
+cover of $`\rho(f)`
+({forward (full := TauCeti.ValuationSpectrum.locOpensComap_laurentCoverOpen)}`locOpensComap_laurentCoverOpen`).
+Wedhorn's Remark 8.4 ({name}`TauCeti.ValuationSpectrum.presentationLimitLocIso`) identifies the
+presentation limits over rational opens $`V \subseteq W` with those over $`j^{-1}(V)`, compatibly
+with restriction. Since $`B` is again a complete Hausdorff strongly noetherian Tate ring, Lemma 8.33
+for $`B` transports to the restricted cover. In particular $`A` itself need not be complete.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.locOpensComap_laurentCoverOpen` : the pullback of a Laurent piece of
-  `f` along `j` is the corresponding Laurent piece of `ρ(f)`.
-* `TauCeti.ValuationSpectrum.injective_presentationLimitMap_inf_laurentCoverOpen` : restriction
-  from `R(T/s)` to the two pieces is injective.
-* `TauCeti.ValuationSpectrum.exists_presentationLimitMap_eq_of_inf_laurentCoverOpen` : sections
-  over the two pieces that agree on their overlap come from a section over `R(T/s)`.
-* `TauCeti.ValuationSpectrum.surjective_presentationLimitMap_sub_inf_laurentCoverOpen` : the
-  difference of restrictions from the two pieces onto their overlap is surjective.
+* {forward}`TauCeti.ValuationSpectrum.locOpensComap_laurentCoverOpen` : the pullback of a Laurent
+  piece of $`f` along $`j` is the corresponding Laurent piece of $`\rho(f)`.
+* {forward}`TauCeti.ValuationSpectrum.injective_presentationLimitMap_inf_laurentCoverOpen` :
+  restriction from $`R(T/s)` to the two pieces is injective.
+* {forward}`TauCeti.ValuationSpectrum.exists_presentationLimitMap_eq_of_inf_laurentCoverOpen` :
+  sections over the two pieces that agree on their overlap come from a section over $`R(T/s)`.
+* {forward}`TauCeti.ValuationSpectrum.surjective_presentationLimitMap_sub_inf_laurentCoverOpen` :
+  the difference of restrictions from the two pieces onto their overlap is surjective.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 8.4, Lemma 8.33 and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 8.4, Lemma 8.33 and
   Lemma 8.34(i).
 -/
 
@@ -65,9 +71,10 @@ variable {A : Type v} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
   (S : Type v) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
   (hden : HasDenominatorPower P T s S)
 
-/-- **The Laurent cover pulled back to a rational subset.** Pulling the Laurent piece
-`laurentCoverOpen Aplus f b` back along `Spa(A⟨T/s⟩, A_U⁺) → Spa(A, A⁺)` gives the corresponding
-Laurent piece of the image of `f` in `A⟨T/s⟩`. -/
+/-- *The Laurent cover pulled back to a rational subset.* Pulling the Laurent piece
+{lean}`laurentCoverOpen Aplus f b` back along
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+) \to \operatorname{Spa}(A, A^+)` gives the
+corresponding Laurent piece of the image of {lean}`f` in $`A\langle T/s\rangle`. -/
 theorem locOpensComap_laurentCoverOpen (f : A) (b : Bool) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -82,8 +89,8 @@ theorem locOpensComap_laurentCoverOpen (f : A) (b : Bool) :
   cases b <;> simp only [Bool.cond_true, Bool.cond_false, Finset.image_insert,
     Finset.image_singleton, map_one]
 
-/-- The pullback of the Laurent piece of `f` restricted to `R(T/s)` is the Laurent piece of the
-image of `f`, since the pullback of `R(T/s)` is the whole localized spectrum. -/
+/-- The pullback of the Laurent piece of {lean}`f` restricted to $`R(T/s)` is the Laurent piece of
+the image of {lean}`f`, since the pullback of $`R(T/s)` is the whole localized spectrum. -/
 theorem locOpensComap_inf_laurentCoverOpen (f : A) (b : Bool) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -108,9 +115,9 @@ variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 include hAplus hT
 
-/-- **Injectivity transported along rational localization.** Restriction from `R(T/s)` to rational
-opens `U i ⊆ R(T/s)` is injective as soon as restriction from the pullback of `R(T/s)` to the
-pullbacks of the `U i` is injective. -/
+/-- *Injectivity transported along rational localization.* Restriction from $`R(T/s)` to rational
+opens $`U i \subseteq R(T/s)` is injective as soon as restriction from the pullback of $`R(T/s)` to
+the pullbacks of the $`U(i)` is injective. -/
 theorem injective_presentationLimitMap_of_locOpensComap {ι : Type*}
     {U : ι → Opens ↥(spa Aplus)} (hU : ∀ i, U i ∈ spaRationalOpens Aplus)
     (hUW : ∀ i, U i ≤ spaBasicOpen Aplus T s) :
@@ -137,9 +144,9 @@ theorem injective_presentationLimitMap_of_locOpensComap {ι : Type*}
     hW (hU i) le_rfl (hUW i)]
   exact congrArg _ (congrFun hxy i)
 
-/-- **Gluing transported along rational localization.** Sections over two rational opens
-`U b ⊆ R(T/s)` that agree on their overlap glue over `R(T/s)` as soon as the analogous gluing
-statement holds for the pullbacks of `R(T/s)`, the `U b`, and their overlap. -/
+/-- *Gluing transported along rational localization.* Sections over two rational opens
+$`U b \subseteq R(T/s)` that agree on their overlap glue over $`R(T/s)` as soon as the analogous
+gluing statement holds for the pullbacks of $`R(T/s)`, the $`U(b)`, and their overlap. -/
 theorem exists_presentationLimitMap_eq_of_locOpensComap {U : Bool → Opens ↥(spa Aplus)}
     (hU : ∀ b, U b ∈ spaRationalOpens Aplus) (hUW : ∀ b, U b ≤ spaBasicOpen Aplus T s) :
     letI := locUniformSpace P T s S hden
@@ -240,10 +247,10 @@ variable {A : Type v} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
 
 include hAplus hT
 
-/-- **Laurent injectivity transported along rational localization.** If a section over the adic
-spectrum of `A⟨T/s⟩` is determined by its restrictions to the Laurent cover of the image of `f`,
-then a section over `R(T/s)` is determined by its restrictions to the two pieces
-`R(T/s) ⊓ laurentCoverOpen Aplus f b`. -/
+/-- *Laurent injectivity transported along rational localization.* If a section over the adic
+spectrum of $`A\langle T/s\rangle` is determined by its restrictions to the Laurent cover of the
+image of {lean}`f`, then a section over $`R(T/s)` is determined by its restrictions to the two
+pieces $`R(T/s) \cap \operatorname{laurentCoverOpen}(A^+, f, b)`. -/
 theorem injective_presentationLimitMap_inf_laurentCoverOpen_of_locOpensComap (f : A) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -264,10 +271,10 @@ theorem injective_presentationLimitMap_inf_laurentCoverOpen_of_locOpensComap (f 
     (locOpensComap_spaBasicOpen_self P Aplus T s S hden)
     (locOpensComap_inf_laurentCoverOpen P Aplus T s S hden f) (fun _ ↦ le_top)
 
-/-- **Laurent gluing transported along rational localization.** If compatible sections over the
-Laurent cover of the image of `f` in `A⟨T/s⟩` glue over its adic spectrum, then sections over the
-two pieces `R(T/s) ⊓ laurentCoverOpen Aplus f b` that agree on their overlap come from a section
-over `R(T/s)`. -/
+/-- *Laurent gluing transported along rational localization.* If compatible sections over the
+Laurent cover of the image of {lean}`f` in $`A\langle T/s\rangle` glue over its adic spectrum, then
+sections over the two pieces $`R(T/s) \cap \operatorname{laurentCoverOpen}(A^+, f, b)` that agree on
+their overlap come from a section over $`R(T/s)`. -/
 theorem exists_presentationLimitMap_eq_of_inf_laurentCoverOpen_of_locOpensComap (f : A) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -320,12 +327,13 @@ section Rational
 variable {A : Type v} [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsTateRing A]
   [IsStronglyNoetherian A] (P : PairOfDefinition A) {Aplus : Subring A}
 
-/-- **Wedhorn's Lemma 8.33 on a rational subset, injectivity.** Let `A` be a strongly noetherian
-Tate ring, `A⁺` a subring of power-bounded elements, `R(T/s)` a rational subset of `Spa(A, A⁺)` and
-`f ∈ A`. A section of `presentationLimit` over `R(T/s)` is determined by its restrictions to the
-two pieces `R(T/s) ⊓ laurentCoverOpen Aplus f b` of the Laurent cover of `f` restricted to
-`R(T/s)`. For the Laurent cover of the whole adic spectrum of a complete Hausdorff `A`, see
-`injective_presentationLimitMap_laurentCoverOpen`. -/
+/-- *Wedhorn's Lemma 8.33 on a rational subset, injectivity.* Let {lean}`A` be a strongly noetherian
+Tate ring, $`A^+` a subring of power-bounded elements, $`R(T/s)` a rational subset of
+$`\operatorname{Spa}(A, A^+)` and $`f \in A`. A section of {name}`presentationLimit` over $`R(T/s)`
+is determined by its restrictions to the two pieces
+$`R(T/s) \cap \operatorname{laurentCoverOpen}(A^+, f, b)` of the Laurent cover of {lean}`f`
+restricted to $`R(T/s)`. For the Laurent cover of the whole adic spectrum of a complete Hausdorff
+{lean}`A`, see {name}`injective_presentationLimitMap_laurentCoverOpen`. -/
 theorem injective_presentationLimitMap_inf_laurentCoverOpen
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) {T : Finset A} {s : A}
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) (f : A) :
@@ -346,13 +354,14 @@ theorem injective_presentationLimitMap_inf_laurentCoverOpen
     hAplus hT f (injective_presentationLimitMap_laurentCoverOpen _
       (isPowerBounded_of_mem_completedPlusSubring P Aplus hAplus T s _ hden) _)
 
-/-- **Wedhorn's Lemma 8.33 on a rational subset, gluing.** Let `A` be a strongly noetherian Tate
-ring, `A⁺` a subring of power-bounded elements, `R(T/s)` a rational subset of `Spa(A, A⁺)` and
-`f ∈ A`. Sections `x b` of `presentationLimit` over the two pieces
-`R(T/s) ⊓ laurentCoverOpen Aplus f b` that agree on their overlap are the restrictions of one
-section over `R(T/s)`, which is unique by `injective_presentationLimitMap_inf_laurentCoverOpen`.
-For the Laurent cover of the whole adic spectrum of a complete Hausdorff `A`, see
-`exists_presentationLimitMap_eq_of_laurentCoverOpen`. -/
+/-- *Wedhorn's Lemma 8.33 on a rational subset, gluing.* Let {lean}`A` be a strongly noetherian Tate
+ring, $`A^+` a subring of power-bounded elements, $`R(T/s)` a rational subset of
+$`\operatorname{Spa}(A, A^+)` and $`f \in A`. Sections $`x(b)` of {name}`presentationLimit` over the
+two pieces $`R(T/s) \cap \operatorname{laurentCoverOpen}(A^+, f, b)` that agree on their overlap are
+the restrictions of one section over $`R(T/s)`, which is unique by
+{name}`injective_presentationLimitMap_inf_laurentCoverOpen`. For the Laurent cover of the whole adic
+spectrum of a complete Hausdorff {lean}`A`, see
+{name}`exists_presentationLimitMap_eq_of_laurentCoverOpen`. -/
 theorem exists_presentationLimitMap_eq_of_inf_laurentCoverOpen
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) {T : Finset A} {s : A}
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) (f : A)
@@ -381,14 +390,16 @@ theorem exists_presentationLimitMap_eq_of_inf_laurentCoverOpen
     hAplus hT f (exists_presentationLimitMap_eq_of_laurentCoverOpen _
       (isPowerBounded_of_mem_completedPlusSubring P Aplus hAplus T s _ hden) _) x hx
 
-/-- **Wedhorn's Lemma 8.33 on a rational subset, degree-one surjectivity.** Let `A` be a strongly
-noetherian Tate ring, `A⁺` a subring of power-bounded elements, `R(T/s)` a rational subset of
-`Spa(A, A⁺)` and `f ∈ A`. Every section of `presentationLimit` over the overlap of the two pieces
-`R(T/s) ⊓ laurentCoverOpen Aplus f b` is the difference of the restrictions of sections over the
-pieces. Together with `injective_presentationLimitMap_inf_laurentCoverOpen` and
-`exists_presentationLimitMap_eq_of_inf_laurentCoverOpen`, this is exactness of the augmented Čech
-complex of the Laurent cover of `f` restricted to `R(T/s)`. For the Laurent cover of the whole adic
-spectrum of a complete Hausdorff `A`, see `surjective_presentationLimitMap_sub_laurentCoverOpen`. -/
+/-- *Wedhorn's Lemma 8.33 on a rational subset, degree-one surjectivity.* Let {lean}`A` be a
+strongly noetherian Tate ring, $`A^+` a subring of power-bounded elements, $`R(T/s)` a rational
+subset of $`\operatorname{Spa}(A, A^+)` and $`f \in A`. Every section of {name}`presentationLimit`
+over the overlap of the two pieces $`R(T/s) \cap \operatorname{laurentCoverOpen}(A^+, f, b)` is the
+difference of the restrictions of sections over the pieces. Together with
+{name}`injective_presentationLimitMap_inf_laurentCoverOpen` and
+{name}`exists_presentationLimitMap_eq_of_inf_laurentCoverOpen`, this is exactness of the augmented
+Čech complex of the Laurent cover of {lean}`f` restricted to $`R(T/s)`. For the Laurent cover of the
+whole adic spectrum of a complete Hausdorff {lean}`A`, see
+{name}`surjective_presentationLimitMap_sub_laurentCoverOpen`. -/
 theorem surjective_presentationLimitMap_sub_inf_laurentCoverOpen
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) {T : Finset A} {s : A}
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) (f : A) :

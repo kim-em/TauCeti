@@ -8,37 +8,51 @@ module
 public import Mathlib.AlgebraicGeometry.Cover.Directed
 public import Mathlib.AlgebraicGeometry.Gluing
 public import TauCeti.AlgebraicGeometry.AdicThickeningSystem.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally directed open covers of adic thickening systems
 
-A *locally directed open cover* of an adic thickening system `𝔛`
-(`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover`) is a family of adic thickening
-systems `X i` indexed by a preorder, with morphisms `f i : X i ⟶ 𝔛` and transition morphisms
-`X i ⟶ X j` for `i ≤ j` over `𝔛`, such that at every level `n` the components `(f i).app n` are
-open immersions covering `𝔛.X n`, and the intersection of the images of `X i` and `X j` is covered
-by the images of the `X k` with `k ≤ i` and `k ≤ j`. The formal completions of the affine opens of
-a scheme `X` form such a cover of its formal completion along a closed subscheme
+A _locally directed open cover_ of an adic thickening system $`\mathfrak{X}`
+({forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover`) is a family of adic
+thickening systems
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover)}`X i` indexed
+by a preorder, with morphisms $`f i : X i \longrightarrow \mathfrak{X}` and transition morphisms
+$`X i \longrightarrow X j` for $`i \le j` over $`\mathfrak{X}`, such that at every level $`n` the
+components `(f i).app n` are open immersions covering `𝔛.X n`, and the intersection of the images of
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover)}`X i` and
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover)}`X j` is
+covered by the images of the
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover)}`X k` with
+$`k \le i` and $`k \le j`. The formal completions of the affine opens of a scheme
+{forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.X)}`X` form such
+a cover of its formal completion along a closed subscheme
 (`AlgebraicGeometry.Scheme.formalCompletion.directedAffineCover`).
 
-At every level `n`, such a cover is a locally directed open cover of the scheme `𝔛.X n` in the
-sense of Mathlib (`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelCover`),
-so `𝔛.X n` is the colimit of the diagram `levelFunctor n` of the `n`-th levels of the members of
-the cover (`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelIso`). Sheaves of
-modules on `𝔛.X n` can therefore be glued from modules on the `n`-th levels of the members of the
-cover, which is how coherent formal modules on `𝔛` are glued from coherent formal modules on the
-members of the cover.
+At every level $`n`, such a cover is a locally directed open cover of the scheme `𝔛.X n` in the
+sense of Mathlib
+({forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelCover`), so `𝔛.X n`
+is the colimit of the diagram
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover)}`levelFunctor n`
+of the $`n`-th levels of the members of the cover
+({forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelIso`). Sheaves of
+modules on `𝔛.X n` can therefore be glued from modules on the $`n`-th levels of the members of the
+cover, which is how coherent formal modules on $`\mathfrak{X}` are glued from coherent formal
+modules on the members of the cover.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover`: a locally directed open
-  cover of an adic thickening system.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelCover`: the locally
-  directed open cover of the `n`-th level by the `n`-th levels of the members of the cover.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelFunctor`: the diagram of
-  the `n`-th levels of the members of the cover.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelIso`: the `n`-th level of
-  `𝔛` is the colimit of this diagram.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover`: a locally directed
+  open cover of an adic thickening system.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelCover`: the
+  locally directed open cover of the $`n`-th level by the $`n`-th levels of the members of the
+  cover.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelFunctor`: the
+  diagram of the $`n`-th levels of the members of the cover.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelIso`: the $`n`-th
+  level of $`\mathfrak{X}` is the colimit of this diagram.
 
 ## References
 
@@ -53,11 +67,12 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry.AdicThickeningSystem
 
-/-- A *locally directed open cover* of an adic thickening system `𝔛`: adic thickening systems
-`X i` indexed by a preorder, with morphisms `f i : X i ⟶ 𝔛` and transition morphisms
-`X i ⟶ X j` for `i ≤ j` over `𝔛`, such that at every level `n` the components `(f i).app n` are
-open immersions covering `𝔛.X n`, and every point of the intersection of the images of `X i` and
-`X j` at level `n` comes from some `X k` with `k ≤ i` and `k ≤ j`. -/
+/-- A _locally directed open cover_ of an adic thickening system {lean}`𝔛`: adic thickening systems
+{forward_lean}`X i` indexed by a preorder, with morphisms $`f i : X i \longrightarrow \mathfrak{X}`
+and transition morphisms $`X i \longrightarrow X j` for $`i \le j` over {lean}`𝔛`, such that at
+every level $`n` the components `(f i).app n` are open immersions covering `𝔛.X n`, and every point
+of the intersection of the images of {forward_lean}`X i` and {forward_lean}`X j` at level $`n` comes
+from some {forward_lean}`X k` with $`k \le i` and $`k \le j`. -/
 structure DirectedOpenCover (𝔛 : AdicThickeningSystem.{u}) where
   /-- The index set of the cover. -/
   I₀ : Type u
@@ -69,18 +84,18 @@ structure DirectedOpenCover (𝔛 : AdicThickeningSystem.{u}) where
   f (i : I₀) : X i ⟶ 𝔛
   /-- The transition morphisms. -/
   trans {i j : I₀} (h : i ≤ j) : X i ⟶ X j
-  /-- The transition morphism along `i ≤ i` is the identity. -/
+  /-- The transition morphism along $`i \le i` is the identity. -/
   trans_rfl (i : I₀) : trans (le_refl i) = 𝟙 (X i)
   /-- The transition morphisms are compatible with composition. -/
   trans_trans {i j k : I₀} (h : i ≤ j) (h' : j ≤ k) : trans (h.trans h') = trans h ≫ trans h'
-  /-- The transition morphisms are morphisms over `𝔛`. -/
+  /-- The transition morphisms are morphisms over {lean}`𝔛`. -/
   trans_f {i j : I₀} (h : i ≤ j) : trans h ≫ f j = f i
   /-- At every level, the morphisms from the members of the cover are open immersions. -/
   isOpenImmersion_f_app (i : I₀) (n : ℕ) : IsOpenImmersion ((f i).app n)
-  /-- At every level, the images of the members of the cover cover `𝔛`. -/
+  /-- At every level, the images of the members of the cover cover {lean}`𝔛`. -/
   exists_mem_range (n : ℕ) (x : 𝔛.X n) : ∃ i, x ∈ Set.range ((f i).app n)
-  /-- At every level, the intersection of the images of `X i` and `X j` is covered by the images
-  of the `X k` with `k ≤ i` and `k ≤ j`. -/
+  /-- At every level, the intersection of the images of {forward_lean}`X i` and {forward_lean}`X j`
+  is covered by the images of the {forward_lean}`X k` with $`k \le i` and $`k \le j`. -/
   directed (n : ℕ) {i j : I₀} (x : (pullback ((f i).app n) ((f j).app n)).carrier) :
     ∃ (k : I₀) (hki : k ≤ i) (hkj : k ≤ j) (y : (X k).X n),
       pullback.lift ((trans hki).app n) ((trans hkj).app n)
@@ -102,7 +117,7 @@ instance isOpenImmersion_trans_app {i j : 𝒰.I₀} (h : i ≤ j) (n : ℕ) :
     rw [← comp_app, trans_f]; infer_instance
   .of_comp _ ((𝒰.f j).app n)
 
-/-- The transition morphism along `i ≤ i` is the identity at every level. -/
+/-- The transition morphism along $`i \le i` is the identity at every level. -/
 theorem trans_rfl_app (i : 𝒰.I₀) (n : ℕ) : (𝒰.trans (le_refl i)).app n = 𝟙 _ := by
   rw [trans_rfl, id_app]
 
@@ -111,14 +126,14 @@ theorem trans_trans_app {i j k : 𝒰.I₀} (h : i ≤ j) (h' : j ≤ k) (n : �
     (𝒰.trans (h.trans h')).app n = (𝒰.trans h).app n ≫ (𝒰.trans h').app n := by
   rw [trans_trans, comp_app]
 
-/-- The transition morphisms are morphisms over `𝔛` at every level. -/
+/-- The transition morphisms are morphisms over {lean}`𝔛` at every level. -/
 @[reassoc (attr := simp)]
 theorem trans_f_app {i j : 𝒰.I₀} (h : i ≤ j) (n : ℕ) :
     (𝒰.trans h).app n ≫ (𝒰.f j).app n = (𝒰.f i).app n := by
   rw [← comp_app, trans_f]
 
-/-- The open cover of the `n`-th level of `𝔛` by the `n`-th levels of the members of a locally
-directed open cover. -/
+/-- The open cover of the {lean}`n`-th level of {lean}`𝔛` by the {lean}`n`-th levels of the members
+of a locally directed open cover. -/
 -- `@[expose]` lets the indices, members and transition maps of the level cover unfold to those
 -- of `𝒰`, as the order, the transition maps and the colimit cocone below require.
 @[expose, simps I₀ X f]
@@ -130,7 +145,7 @@ noncomputable def levelCover (n : ℕ) : (𝔛.X n).OpenCover where
     rw [Scheme.presieve₀_mem_precoverage_iff]
     exact ⟨𝒰.exists_mem_range n, fun i ↦ inferInstance⟩
 
-/-- The indices of the level cover are ordered as those of `𝒰`. -/
+/-- The indices of the level cover are ordered as those of {lean}`𝒰`. -/
 instance (n : ℕ) : Preorder (𝒰.levelCover n).I₀ := 𝒰.preorder
 
 /-- The level cover is locally directed, with the levels of the transition morphisms as
@@ -151,7 +166,7 @@ theorem levelCover_trans (n : ℕ) {i j : (𝒰.levelCover n).I₀} (h : i ⟶ j
     (𝒰.levelCover n).trans h = (𝒰.trans h.le).app n :=
   (rfl)
 
-/-- The diagram of the `n`-th levels of the members of a locally directed open cover. -/
+/-- The diagram of the {lean}`n`-th levels of the members of a locally directed open cover. -/
 -- This is definitionally `(𝒰.levelCover n).functorOfLocallyDirected`, but stated on `𝒰.I₀` with
 -- objects `(𝒰.X i).X n`: Mathlib's diagram has objects `(𝒰.levelCover n).X i`, which instance
 -- search and `simp` do not reduce, so the gluing of modules over it does not elaborate.
@@ -170,23 +185,26 @@ instance (n : ℕ) {i j : 𝒰.I₀} (h : i ⟶ j) : IsOpenImmersion ((𝒰.leve
 instance (n : ℕ) : (𝒰.levelFunctor n ⋙ Scheme.forget).IsLocallyDirected :=
   inferInstanceAs ((𝒰.levelCover n).functorOfLocallyDirected ⋙ Scheme.forget).IsLocallyDirected
 
-/-- The `n`-th level of `𝔛` is the colimit of the `n`-th levels of the members of a locally
-directed open cover: `levelFunctor n` is Mathlib's `functorOfLocallyDirected` of the level cover,
-whose cocone `coconeOfLocallyDirected` is colimiting. -/
+/-- The {lean}`n`-th level of {lean}`𝔛` is the colimit of the {lean}`n`-th levels of the members of
+a locally directed open cover: {forward_lean}`levelFunctor n` is Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Cover.functorOfLocallyDirected)}`functorOfLocallyDirected`
+of the level cover, whose cocone
+{name (full := AlgebraicGeometry.Scheme.Cover.coconeOfLocallyDirected)}`coconeOfLocallyDirected` is
+colimiting. -/
 noncomputable def levelIso (n : ℕ) : colimit (𝒰.levelFunctor n) ≅ 𝔛.X n :=
   (colimit.isColimit (𝒰.levelFunctor n)).coconePointUniqueUpToIso
     (𝒰.levelCover n).isColimitCoconeOfLocallyDirected
 
-/-- The identification of the colimit with the `n`-th level of `𝔛` restricts on the `n`-th level
-of `X i` to `(f i).app n`. -/
+/-- The identification of the colimit with the {lean}`n`-th level of {lean}`𝔛` restricts on the
+{lean}`n`-th level of {forward_lean}`X i` to `(f i).app n`. -/
 @[reassoc (attr := simp)]
 theorem ι_levelIso_hom (n : ℕ) (i : 𝒰.I₀) :
     colimit.ι (𝒰.levelFunctor n) i ≫ (𝒰.levelIso n).hom = (𝒰.f i).app n :=
   (colimit.isColimit (𝒰.levelFunctor n)).comp_coconePointUniqueUpToIso_hom
     (𝒰.levelCover n).isColimitCoconeOfLocallyDirected i
 
-/-- The preimage in the colimit of an open contained in the image of the `n`-th level of `X i` is
-contained in the image of the `n`-th level of `X i`. -/
+/-- The preimage in the colimit of an open contained in the image of the {lean}`n`-th level of
+{forward_lean}`X i` is contained in the image of the {lean}`n`-th level of {forward_lean}`X i`. -/
 theorem preimage_levelIso_hom_le (n : ℕ) (i : 𝒰.I₀) {W : (𝔛.X n).Opens}
     (hW : W ≤ ((𝒰.f i).app n).opensRange) :
     (𝒰.levelIso n).hom ⁻¹ᵁ W ≤

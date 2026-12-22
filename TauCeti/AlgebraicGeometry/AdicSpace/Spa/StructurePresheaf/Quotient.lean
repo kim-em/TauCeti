@@ -9,28 +9,32 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.BaseChan
 public import TauCeti.RingTheory.Huber.LocalizationTopology.IdealQuotient
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of completed rational localisations to a quotient ring
 
-Let `J` be an ideal of a ring `A` with a pair of definition `P`, and write `q : A → A ⧸ J` for the
-quotient map. For a presentation `p = (T, s)` of `A`, the base change
+Let $`J` be an ideal of a ring $`A` with a pair of definition $`P`, and write $`q : A \to A / J` for
+the quotient map. For a presentation $`p = (T, s)` of $`A`, the base change
 
-```text
+```
 A⟨T/s⟩ → (A ⧸ J)⟨q(T)/q(s)⟩
 ```
 
-of `q` (`Presentation.mapHom`) is the completion of the localised quotient map, which is an open
-quotient map. So the rational localisation of `A ⧸ J` is a quotient of that of `A`.
+of $`q` ({name (full := TauCeti.Huber.PairOfDefinition.Presentation.mapHom)}`Presentation.mapHom`)
+is the completion of the localised quotient map, which is an open quotient map. So the rational
+localisation of $`A / J` is a quotient of that of $`A`.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.Presentation.mapHom_quotientMk_surjective`: the base change
-  `A⟨T/s⟩ → (A ⧸ J)⟨q(T)/q(s)⟩` is surjective.
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.mapHom_quotientMk_surjective`: the base
+  change $`A\langle T/s\rangle \to (A / J)\langle q(T)/q(s)\rangle` is surjective.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Proposition 7.38.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Proposition 7.38.
 -/
 
 public section
@@ -42,9 +46,9 @@ namespace TauCeti.Huber.PairOfDefinition
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   {P : PairOfDefinition A} (J : Ideal A)
 
-/-- **The rational localisation of `A ⧸ J` is a quotient of that of `A`**: for a presentation
-`p = (T, s)` of `A` and the presentation `q = (q(T), q(s))` of `A ⧸ J`, the base change
-`A⟨p⟩ → (A ⧸ J)⟨q⟩` of the quotient map is surjective. -/
+/-- *The rational localisation of $`A / J` is a quotient of that of {lean}`A`*: for a presentation
+$`p = (T, s)` of {lean}`A` and the presentation $`q = (q(T), q(s))` of $`A / J`, the base change
+$`A\langle p\rangle \to (A / J)\langle q\rangle` of the quotient map is surjective. -/
 theorem Presentation.mapHom_quotientMk_surjective [DecidableEq (A ⧸ J)] (p : Presentation P)
     (q : Presentation (P.quotient J)) (hnum : q.num = p.num.image (Ideal.Quotient.mk J))
     (hden : q.den = Ideal.Quotient.mk J p.den) :

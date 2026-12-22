@@ -8,24 +8,31 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Radial.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.Basic
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PowerBounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial regions in the closed polydisc
 
-This file specializes the radial regions of `TauCeti.AlgebraicGeometry.AdicSpace.Spa.Radial.Basic`
-to the closed polydisc `Spa (A⟨T₁, …, Tₖ⟩, A⟨T₁, …, Tₖ⟩°)`, with a coordinate `Tᵢ` and constant
-radii.
+This file specializes the radial regions of
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Radial.Basic` to the closed polydisc
+$`\operatorname{Spa}(A\langle T_1, \ldots, T_k\rangle, A\langle T_1, \ldots, T_k\rangle^\circ)`,
+with a coordinate $`T_i` and constant radii.
 
-* `TauCeti.ValuationSpectrum.val_mem_closedDisc_one`: every point of the closed polydisc lies in
-  the closed disc `|Tᵢ| ≤ 1` of each coordinate, since the coordinate is power-bounded.
-* `TauCeti.ValuationSpectrum.classicalPoint_mem_closedDisc_iff`: the classical point at a
-  power-bounded tuple `c` over a base point `x` lies in the closed disc `|Tᵢ| ≤ |b|` exactly when
-  `x` compares `cᵢ` with `b` in the same way. The radius `b` is an arbitrary constant; for
-  `b = 1` both sides always hold.
+* {forward}`TauCeti.ValuationSpectrum.val_mem_closedDisc_one`: every point of the closed polydisc
+  lies in the closed disc $`|T_i| \le 1` of each coordinate, since the coordinate is power-bounded.
+* {forward}`TauCeti.ValuationSpectrum.classicalPoint_mem_closedDisc_iff`: the classical point at a
+  power-bounded tuple $`c` over a base point $`x` lies in the closed disc $`|T_i| \le |b|` exactly
+  when $`x` compares $`c_i` with $`b` in the same way. The radius $`b` is an arbitrary constant; for
+  $`b = 1` both sides always hold.
 
-The punctured closed unit disc `TauCeti.ValuationSpectrum.puncturedDisc` and its exhaustion
-annuli are defined in `TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.PuncturedDisc` as traces
-of `puncturedClosedDisc` and `closedAnnulus`.
+The punctured closed unit disc
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.PuncturedDisc")}`TauCeti.ValuationSpectrum.puncturedDisc`
+and its exhaustion annuli are defined in
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.PuncturedDisc` as traces of
+{name (full := TauCeti.ValuationSpectrum.puncturedClosedDisc)}`puncturedClosedDisc` and
+{name (full := TauCeti.ValuationSpectrum.closedAnnulus)}`closedAnnulus`.
 -/
 
 public section
@@ -38,7 +45,7 @@ section TopologicalRing
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
 
-/-- Every point of the closed polydisc lies in the closed disc `|Tᵢ| ≤ 1` of each coordinate:
+/-- Every point of the closed polydisc lies in the closed disc $`|T_i| \le 1` of each coordinate:
 the coordinate is power-bounded. -/
 theorem val_mem_closedDisc_one {k : ℕ} (v : closedPolydisc k A) (i : Fin k) :
     v.val ∈ closedDisc
@@ -56,9 +63,10 @@ section ClassicalPoint
 variable {k : ℕ} {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
   [NonarchimedeanRing A] [CompleteSpace A] [T3Space A]
 
-/-- **Classical points of a closed disc.** The classical point at a power-bounded tuple `c` over
-`x ∈ Spa (A, A°)` lies in the closed disc `𝔻(A⟨T⟩°, Tᵢ, b)` with constant radius `b` exactly when
-`x(cᵢ) ≤ x(b)`. -/
+/-- *Classical points of a closed disc.* The classical point at a power-bounded tuple {lean}`c` over
+$`x \in \operatorname{Spa}(A, A^\circ)` lies in the closed disc
+$`\mathbb{D}(A\langle T\rangle^\circ, T_i, b)` with constant radius {lean}`b` exactly when
+$`x(c_i) \le x(b)`. -/
 theorem classicalPoint_mem_closedDisc_iff (x : spa (powerBoundedSubring A)) (c : Fin k → A)
     (hc : ∀ i, IsPowerBounded (c i)) (i : Fin k) (b : A) :
     (classicalPoint x c hc).val ∈ closedDisc

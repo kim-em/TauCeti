@@ -6,60 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalising rational subsets with a pseudouniformiser
 
-Let `A` be a commutative ring with a topology in which multiplication is separately continuous,
-containing a pseudouniformiser `ϖ`, and let `A⁺` be an open subring of `A`. Every rational subset
-`R(T₀/s₀)` of `Spa(A, A⁺)` with open numerator ideal admits a presentation of the normalised shape
+Let $`A` be a commutative ring with a topology in which multiplication is separately continuous,
+containing a pseudouniformiser $`\varpi`, and let $`A^+` be an open subring of $`A`. Every rational
+subset $`R(T_0/s_0)` of $`\operatorname{Spa}(A, A^+)` with open numerator ideal admits a
+presentation of the normalised shape
 
-```text
+```
 R(T₀/s₀) = R((T ∪ {ϖ ^ N}) / s)   with T ⊆ A⁺, ϖ ^ N ∈ A⁺, s ∈ A⁺.
 ```
 
 Two elementary steps produce this presentation without needing quasi-compactness or a Huber-ring
-structure (Scholze, *Perfectoid spaces*, Remark 2.8 and proof of Theorem 6.3):
-1. **Clearing denominators into `A⁺`** (`exists_subset_rationalSubset_eq_of_isPseudoUniformizer`):
-   because `A⁺` is open and `ϖ` is topologically nilpotent, a common power `ϖ ^ M` multiplies all
-   of `T₀` and `s₀` into `A⁺`; because `ϖ ^ M` is a unit, scaling by it leaves both `R(T₀/s₀)` and
-   its numerator ideal unchanged (`rationalSubset_image_mul_right`).
-2. **Inserting a high power of `ϖ`**
-   (`exists_rationalSubset_eq_insert_pow_of_isPseudoUniformizer`): the open numerator ideal `T · A`
-   contains a unit power `ϖ ^ k` and therefore equals `⊤`, giving a finite linear combination
-   `1 = ∑ t ∈ T, c t * t`. Choosing `N` large enough that `ϖ ^ N ∈ A⁺` and `c t * ϖ ^ N ∈ A⁺` for
-   every `t ∈ T` forces `v(ϖ ^ N) = v(∑ t ∈ T, (c t * ϖ ^ N) * t) ≤ v(s)` at every point
-   `v ∈ R(T/s)`, so adjoining `ϖ ^ N` leaves `R(T/s)` unchanged
-   (`rationalSubset_insert_of_forall_vle`) while making the numerator set contain the unit `ϖ ^ N`.
+structure (Scholze, _Perfectoid spaces_, Remark 2.8 and proof of Theorem 6.3):
+1. *Clearing denominators into $`A^+`*
+   ({forward (full := TauCeti.ValuationSpectrum.exists_subset_rationalSubset_eq_of_isPseudoUniformizer)}`exists_subset_rationalSubset_eq_of_isPseudoUniformizer`):
+   because $`A^+` is open and $`\varpi` is topologically nilpotent, a common power $`\varpi^M`
+   multiplies all of $`T_0` and $`s_0` into $`A^+`; because $`\varpi^M` is a unit, scaling by it
+   leaves both $`R(T_0/s_0)` and its numerator ideal unchanged
+   ({name (full := TauCeti.ValuationSpectrum.rationalSubset_image_mul_right)}`rationalSubset_image_mul_right`).
+2. *Inserting a high power of $`\varpi`*
+   ({forward (full := TauCeti.ValuationSpectrum.exists_rationalSubset_eq_insert_pow_of_isPseudoUniformizer)}`exists_rationalSubset_eq_insert_pow_of_isPseudoUniformizer`):
+   the open numerator ideal $`T \cdot A` contains a unit power $`\varpi^k` and therefore equals
+   $`\top`, giving a finite linear combination $`1 = \sum_{t \in T} c(t) \cdot t`. Choosing $`N`
+   large enough that $`\varpi^N \in A^+` and $`c(t) \cdot \varpi^N \in A^+` for every $`t \in T`
+   forces $`v(\varpi^N) = v\left(\sum_{t \in T} (c(t) \cdot \varpi^N) \cdot t\right) \le v(s)` at
+   every point $`v \in R(T/s)`, so adjoining $`\varpi^N` leaves $`R(T/s)` unchanged
+   ({name (full := TauCeti.ValuationSpectrum.rationalSubset_insert_of_forall_vle)}`rationalSubset_insert_of_forall_vle`)
+   while making the numerator set contain the unit $`\varpi^N`.
 
-Conversely, any presentation `R((T ∪ {ϖ ^ N}) / s)` contains the unit `ϖ ^ N` among its numerators
-and therefore belongs to `spaRationalFamily A⁺`
-(`val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit_mem`). Thus `spaRationalFamily A⁺` is
-*equal* to the family of normalised presentations (`spaRationalFamily_eq_of_isPseudoUniformizer`),
-which consequently forms a topological basis of `Spa(A, A⁺)` when `A` is a Huber ring
-(`isTopologicalBasis_insert_pow_of_isPseudoUniformizer`).
+Conversely, any presentation $`R((T \cup \{\varpi^N\}) / s)` contains the unit $`\varpi^N` among
+its numerators and therefore belongs to $`\operatorname{spaRationalFamily}(A^+)`
+({name (full := TauCeti.ValuationSpectrum.val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit_mem)}`val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit_mem`).
+Thus $`\operatorname{spaRationalFamily}(A^+)` is _equal_ to the family of normalised presentations
+({forward (full := TauCeti.ValuationSpectrum.spaRationalFamily_eq_of_isPseudoUniformizer)}`spaRationalFamily_eq_of_isPseudoUniformizer`),
+which consequently forms a topological basis of $`\operatorname{Spa}(A, A^+)` when $`A` is a Huber
+ring
+({forward (full := TauCeti.ValuationSpectrum.isTopologicalBasis_insert_pow_of_isPseudoUniformizer)}`isTopologicalBasis_insert_pow_of_isPseudoUniformizer`).
 
-Neither `IsRingOfIntegralElements A⁺` nor `ϖ ∈ A⁺` is assumed: openness of `A⁺` alone puts high
-powers of `ϖ` inside `A⁺`.
+Neither {name (full := TauCeti.Huber.IsRingOfIntegralElements)}`IsRingOfIntegralElements` for
+$`A^+` nor $`\varpi \in A^+` is assumed: openness of $`A^+` alone puts high powers of $`\varpi`
+inside $`A^+`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_subset_rationalSubset_eq_of_isPseudoUniformizer` : scaling any
-  pair `(T₀, s₀)` into an open subring `A⁺` by a power of `ϖ` without changing `R(T₀/s₀)` or the
-  numerator ideal.
-* `TauCeti.ValuationSpectrum.exists_rationalSubset_eq_insert_pow_of_isPseudoUniformizer` and
-  `exists_eq_val_preimage_rationalSubset_insert_pow_of_isPseudoUniformizer` : every rational subset
-  with open numerator ideal has a presentation `R((T ∪ {ϖ ^ N}) / s)` with `T ⊆ A⁺`, `ϖ ^ N ∈ A⁺`,
-  and `s ∈ A⁺`.
-* `TauCeti.ValuationSpectrum.spaRationalFamily_eq_of_isPseudoUniformizer` and
-  `TauCeti.ValuationSpectrum.isTopologicalBasis_insert_pow_of_isPseudoUniformizer` : exact
-  identification of `spaRationalFamily A⁺` with the normalised presentations, and the resulting
-  topological basis of `Spa(A, A⁺)`.
+* {forward}`TauCeti.ValuationSpectrum.exists_subset_rationalSubset_eq_of_isPseudoUniformizer` :
+  scaling any pair $`(T_0, s_0)` into an open subring $`A^+` by a power of $`\varpi` without
+  changing $`R(T_0/s_0)` or the numerator ideal.
+* {forward}`TauCeti.ValuationSpectrum.exists_rationalSubset_eq_insert_pow_of_isPseudoUniformizer`
+  and
+  {forward (full := TauCeti.ValuationSpectrum.exists_eq_val_preimage_rationalSubset_insert_pow_of_isPseudoUniformizer)}`exists_eq_val_preimage_rationalSubset_insert_pow_of_isPseudoUniformizer`
+  state that every rational subset with open numerator ideal has a presentation
+  $`R((T \cup \{\varpi^N\}) / s)` with $`T \subseteq A^+`, $`\varpi^N \in A^+`, and $`s \in A^+`.
+* {forward}`TauCeti.ValuationSpectrum.spaRationalFamily_eq_of_isPseudoUniformizer` and
+  {forward}`TauCeti.ValuationSpectrum.isTopologicalBasis_insert_pow_of_isPseudoUniformizer` : exact
+  identification of $`\operatorname{spaRationalFamily}(A^+)` with the normalised presentations, and
+  the resulting topological basis of $`\operatorname{Spa}(A, A^+)`.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), Remark 2.8 and proof of Theorem 6.3.
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 7.29 and Theorem 7.35.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), Remark 2.8 and proof of Theorem 6.3.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 7.29 and Theorem 7.35.
 -/
 
 public section
@@ -73,10 +85,10 @@ section SeparatelyContinuousMul
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [SeparatelyContinuousMul A]
 
 open scoped Classical in
-/-- **Scaling a presentation into an open subring by a power of a pseudouniformiser.** If `A⁺` is
-an open subring of `A` and `ϖ` is a pseudouniformiser, any `(T₀, s₀)` can be scaled by a unit power
-`ϖ ^ M` to `(T, s)` with `T ⊆ A⁺` and `s ∈ A⁺`, preserving both `rationalSubset A⁺` and the ideal
-spanned by the numerators. -/
+/-- *Scaling a presentation into an open subring by a power of a pseudouniformiser.* If $`A^+` is an
+open subring of {lean}`A` and {lean}`ϖ` is a pseudouniformiser, any $`(T_0, s_0)` can be scaled by a
+unit power $`\varpi^M` to $`(T, s)` with $`T \subseteq A^+` and $`s \in A^+`, preserving both
+$`\operatorname{rationalSubset}(A^+)` and the ideal spanned by the numerators. -/
 theorem exists_subset_rationalSubset_eq_of_isPseudoUniformizer {Aplus : Subring A}
     (hAplus : IsOpen (Aplus : Set A)) {ϖ : A} (hϖ : IsPseudoUniformizer ϖ)
     (T₀ : Finset A) (s₀ : A) :
@@ -102,10 +114,11 @@ theorem exists_subset_rationalSubset_eq_of_isPseudoUniformizer {Aplus : Subring 
       Submodule.span_smul_eq_of_isUnit (T₀ : Set A) (ϖ ^ M) hu
 
 open scoped Classical in
-/-- **Normalised presentation of a rational subset with a pseudouniformiser.** Over a commutative
-ring with separately continuous multiplication, a pseudouniformiser `ϖ`, and an open subring `A⁺`,
-every rational subset `R(T₀/s₀)` with open numerator ideal equals `R((T ∪ {ϖ ^ N}) / s)` for some
-finite `T ⊆ A⁺`, `s ∈ A⁺`, and `N : ℕ` with `ϖ ^ N ∈ A⁺`. -/
+/-- *Normalised presentation of a rational subset with a pseudouniformiser.* Over a commutative ring
+with separately continuous multiplication, a pseudouniformiser {lean}`ϖ`, and an open subring
+$`A^+`, every rational subset $`R(T_0/s_0)` with open numerator ideal equals
+$`R((T \cup \{\varpi^N\}) / s)` for some finite $`T \subseteq A^+`, $`s \in A^+`, and
+$`N : \mathbb{N}` with $`\varpi^N \in A^+`. -/
 theorem exists_rationalSubset_eq_insert_pow_of_isPseudoUniformizer {Aplus : Subring A}
     (hAplus : IsOpen (Aplus : Set A)) {ϖ : A} (hϖ : IsPseudoUniformizer ϖ)
     {T₀ : Finset A} {s₀ : A} (hT₀ : IsOpen (Ideal.span (T₀ : Set A) : Set A)) :
@@ -151,8 +164,8 @@ theorem exists_rationalSubset_eq_insert_pow_of_isPseudoUniformizer {Aplus : Subr
     _ = v.valuation s := one_mul _
 
 open scoped Classical in
-/-- **Every member of `spaRationalFamily` has a normalised presentation `R((T ∪ {ϖ ^ N}) / s)`**
-with `T ⊆ A⁺`, `ϖ ^ N ∈ A⁺`, and `s ∈ A⁺`. -/
+/-- *Every member of {name}`spaRationalFamily` has a normalised presentation
+$`R((T \cup \{\varpi^N\}) / s)`* with $`T \subseteq A^+`, $`\varpi^N \in A^+`, and $`s \in A^+`. -/
 theorem exists_eq_val_preimage_rationalSubset_insert_pow_of_isPseudoUniformizer {Aplus : Subring A}
     (hAplus : IsOpen (Aplus : Set A)) {ϖ : A} (hϖ : IsPseudoUniformizer ϖ)
     {U : Set (spa Aplus)} (hU : U ∈ spaRationalFamily Aplus) :
@@ -165,10 +178,12 @@ theorem exists_eq_val_preimage_rationalSubset_insert_pow_of_isPseudoUniformizer 
   exact ⟨T, s, N, hT, hϖN, hs, congrArg (Subtype.val ⁻¹' ·) heq⟩
 
 open scoped Classical in
-/-- **Exact characterisation of `spaRationalFamily` via normalised presentations.** When `A` has a
-pseudouniformiser `ϖ` and `A⁺` is open, `spaRationalFamily A⁺` consists precisely of the subsets
-`R((T ∪ {ϖ ^ N}) / s)` with `T ⊆ A⁺`, `ϖ ^ N ∈ A⁺`, and `s ∈ A⁺`: the reverse inclusion holds
-because the unit `ϖ ^ N` makes the numerator ideal equal to `⊤`. -/
+/-- *Exact characterisation of {name}`spaRationalFamily` via normalised presentations.* When
+{lean}`A` has a pseudouniformiser {lean}`ϖ` and $`A^+` is open,
+$`\operatorname{spaRationalFamily}(A^+)` consists precisely of the subsets
+$`R((T \cup \{\varpi^N\}) / s)` with $`T \subseteq A^+`, $`\varpi^N \in A^+`, and $`s \in A^+`: the
+reverse inclusion holds because the unit $`\varpi^N` makes the numerator ideal equal to
+{lean}`(⊤ : Ideal A)`. -/
 theorem spaRationalFamily_eq_of_isPseudoUniformizer {Aplus : Subring A}
     (hAplus : IsOpen (Aplus : Set A)) {ϖ : A} (hϖ : IsPseudoUniformizer ϖ) :
     spaRationalFamily Aplus =
@@ -188,7 +203,8 @@ section Huber
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
 
 open scoped Classical in
-/-- **Normalised rational subsets `R((T ∪ {ϖ ^ N}) / s)` form a topological basis of `Spa(A, A⁺)`.**
+/-- *Normalised rational subsets $`R((T \cup \{\varpi^N\}) / s)` form a topological basis of
+$`\operatorname{Spa}(A, A^+)`.*
 -/
 theorem isTopologicalBasis_insert_pow_of_isPseudoUniformizer {Aplus : Subring A}
     (hAplus : IsOpen (Aplus : Set A)) {ϖ : A} (hϖ : IsPseudoUniformizer ϖ) :

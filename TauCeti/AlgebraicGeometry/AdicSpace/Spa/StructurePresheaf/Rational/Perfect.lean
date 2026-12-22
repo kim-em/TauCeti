@@ -12,10 +12,12 @@ public import TauCeti.RingTheory.Perfectoid.RationalLocalization.CharP
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.StableUniform
 import TauCeti.RingTheory.Perfect.Basic
 
+set_option doc.verso true
+
 /-!
 # The structure sheaf of a perfect Tate ring
 
-The adic structure presheaf of a perfect complete Hausdorff Tate ring of characteristic `p`
+The adic structure presheaf of a perfect complete Hausdorff Tate ring of characteristic $`p`
 is a sheaf, by the stable uniformity criterion of Buzzard and Verberkmoes. Its sections over
 any rational open form a perfect ring.
 -/
@@ -29,7 +31,7 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
   [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
   {p : ℕ} [Fact p.Prime] [PerfectRing A p]
 
-/-- A perfect complete Hausdorff Tate ring in which `p = 0` is sheafy. -/
+/-- A perfect complete Hausdorff Tate ring in which $`p = 0` is sheafy. -/
 theorem TauCeti.Huber.isSheafyRing_of_perfectRing (hp0 : (p : A) = 0) : IsSheafyRing A :=
   have := isStablyUniform_of_perfectRing hp0
   isSheafyRing_of_isStablyUniform
@@ -37,7 +39,7 @@ theorem TauCeti.Huber.isSheafyRing_of_perfectRing (hp0 : (p : A) = 0) : IsSheafy
 namespace TauCeti.ValuationSpectrum
 
 /-- The sections on a rational open of the adic spectrum of a perfect complete Hausdorff Tate
-ring in which `p = 0` form a perfect ring. -/
+ring in which $`p = 0` form a perfect ring. -/
 theorem perfectRing_presentationLimit_of_mem_spaRationalOpens (P : PairOfDefinition A)
     (hp0 : (p : A) = 0) {Aplus : Subring A}
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) {U : Opens (spa Aplus)}

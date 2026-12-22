@@ -22,12 +22,12 @@ set_option doc.verso true
 # Faithful flatness of a rational cover
 
 *Wedhorn's Corollary 8.32*: let $`A` be a complete Hausdorff strongly noetherian Tate ring and let
-the rational subsets $`R(T_i/s_i)` of a finite family cover `Spa(A, A⁺)`. Then the map
-`A → ∏ᵢ A⟨Tᵢ/sᵢ⟩` into the product of the rational localisations is faithfully flat, and in
-particular injective.
+the rational subsets $`R(T_i/s_i)` of a finite family cover $`\operatorname{Spa}(A, A^+)`. Then the
+map $`A \to \prod_i A\langle T_i/s_i\rangle` into the product of the rational localisations is
+faithfully flat, and in particular injective.
 
 Each factor is flat by {name}`TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc`. For
-faithfulness, a maximal ideal of $`A` is the support of a point of `Spa(A, A⁺)`
+faithfulness, a maximal ideal of $`A` is the support of a point of $`\operatorname{Spa}(A, A^+)`
 ({name}`TauCeti.ValuationSpectrum.exists_mem_spa_supp_eq_of_isMaximal`). That point lies in some
 $`R(T_i/s_i)`, and its support stays proper in $`A\langle T_i/s_i\rangle` by
 {name}`TauCeti.ValuationSpectrum.map_supp_toCompletionLoc_ne_top`. These are the two hypotheses of
@@ -49,19 +49,25 @@ product of flat ring homomorphisms.
 
 ## Provenance
 
-AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0), branch `dev/adic-spaces` at commit
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0), branch
+[dev/adic-spaces][AINTLIB-branch] at commit
 [37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae], was consulted. Its file
-`projects/AdicSpaces/Adic spaces/Cor832.lean` proves the maximal-ideal criterion for a finite
-product of flat algebras (`faithfullyFlat_pi_of_maximal_ne_top`) and states the corollary with chart
-flatness and prime lifting as hypotheses.
-[AuditCleanWrappers.lean][AINTLIB-AuditClean] (`cor_8_32_clean_proof`) discharges these for its presheaf values by
-lifting primes to points of `Spa`, through lemmas that are still sorried there. The argument here
-has the same shape, but its inputs are Tau Ceti's own flatness and support lemmas, and no code is
-ported.
+[projects/AdicSpaces/Adic spaces/Cor832.lean][AINTLIB-Cor832] proves the maximal-ideal criterion
+for a finite product of flat algebras
+([faithfullyFlat\_pi\_of\_maximal\_ne\_top][AINTLIB-Cor832-154]) and states the corollary with chart
+flatness and prime lifting as hypotheses. [AuditCleanWrappers.lean][AINTLIB-AuditClean]
+([cor\_8\_32\_clean\_proof][AINTLIB-AuditClean-80]) discharges these for its presheaf values by
+lifting primes to points of $`\operatorname{Spa}`, through lemmas that are still sorried there. The
+argument here has the same shape, but its inputs are Tau Ceti's own flatness and support lemmas,
+and no code is ported.
 
 [AINTLIB]: https://github.com/CBirkbeck/AINTLIB
 [AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-branch]: https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces
+[AINTLIB-Cor832]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/Cor832.lean
+[AINTLIB-Cor832-154]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/Cor832.lean#L154
 [AINTLIB-AuditClean]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/AuditCleanWrappers.lean
+[AINTLIB-AuditClean-80]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/AuditCleanWrappers.lean#L80
 -/
 
 public section

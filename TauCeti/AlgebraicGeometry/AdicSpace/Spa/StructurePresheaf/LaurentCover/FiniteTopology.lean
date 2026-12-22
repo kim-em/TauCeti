@@ -10,50 +10,58 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.LaurentC
 public import TauCeti.Topology.Category.TopCommRingCat.Sheaf
 
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.IsSheafFor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous gluing for finite Laurent covers
 
 Sections on a rational open carry the topology induced by restriction to the sieve of a finite
-Laurent cover, as soon as they carry the topology induced by restriction to every two-piece
-Laurent cover `W ∩ {|f| ≤ 1}`, `W ∩ {|f| ≥ 1}` of a rational subset `W`
-(`isInducing_presentationLimitPresheafMap_laurentSieve_of_isInducing`). This is the induction of
-Wedhorn's Lemma 8.34(i), run on topologies instead of on sections.
+Laurent cover, as soon as they carry the topology induced by restriction to every two-piece Laurent
+cover $`W \cap \{|f| \le 1\}`, $`W \cap \{|f| \ge 1\}` of a rational subset $`W`
+({forward (full := TauCeti.ValuationSpectrum.isInducing_presentationLimitPresheafMap_laurentSieve_of_isInducing)}`isInducing_presentationLimitPresheafMap_laurentSieve_of_isInducing`).
+This is the induction of Wedhorn's Lemma 8.34(i), run on topologies instead of on sections.
 
-The rest of Wedhorn's proof of Lemma 8.34 passes to rational localisations, so its topological
-form applies to any class of Tate rings that is stable under rational localisation and satisfies
-both the algebraic and the topological halves of Lemma 8.33 on rational subsets.
-`ContinuousLaurentGluing` packages these hypotheses on a predicate on Tate rings, extending
-`LaurentGluing` by the topological half. Over a Tate ring satisfying such a predicate, Laurent
-gluing is valid for continuous ring homomorphisms, not just for elements: compatible continuous
-homomorphisms into the rings of sections glue to a unique continuous homomorphism
-(`isSheafFor_laurentSieve_topCommRingCat`). Strong noetherianness satisfies
-`ContinuousLaurentGluing` (`continuousLaurentGluing_isStronglyNoetherian`).
+The rest of Wedhorn's proof of Lemma 8.34 passes to rational localisations, so its topological form
+applies to any class of Tate rings that is stable under rational localisation and satisfies both the
+algebraic and the topological halves of Lemma 8.33 on rational subsets.
+{forward (full := TauCeti.ValuationSpectrum.ContinuousLaurentGluing)}`ContinuousLaurentGluing`
+packages these hypotheses on a predicate on Tate rings, extending
+{forward_lean (ns := TauCeti.ValuationSpectrum.ContinuousLaurentGluing)}`LaurentGluing` by the
+topological half. Over a Tate ring satisfying such a predicate, Laurent gluing is valid for
+continuous ring homomorphisms, not just for elements: compatible continuous homomorphisms into the
+rings of sections glue to a unique continuous homomorphism
+({forward (full := TauCeti.ValuationSpectrum.isSheafFor_laurentSieve_topCommRingCat)}`isSheafFor_laurentSieve_topCommRingCat`).
+Strong noetherianness satisfies
+{forward (full := TauCeti.ValuationSpectrum.ContinuousLaurentGluing)}`ContinuousLaurentGluing`
+({forward (full := TauCeti.ValuationSpectrum.continuousLaurentGluing_isStronglyNoetherian)}`continuousLaurentGluing_isStronglyNoetherian`).
 
 Neither completeness nor Hausdorffness of the original ring is required; the rings of sections
 are complete and separated by construction.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.ContinuousLaurentGluing` : the hypotheses on a predicate on Tate
-  rings under which the topological form of Wedhorn's reduction of Lemma 8.34 runs.
+* {forward}`TauCeti.ValuationSpectrum.ContinuousLaurentGluing` : the hypotheses on a predicate on
+  Tate rings under which the topological form of Wedhorn's reduction of Lemma 8.34 runs.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isInducing_presentationLimitPresheafMap_laurentSieve_of_isInducing` :
+* {forward}`TauCeti.ValuationSpectrum.isInducing_presentationLimitPresheafMap_laurentSieve_of_isInducing`:
   if restriction to every two-piece Laurent cover of a rational subset is inducing, so is
   restriction to every finite Laurent sieve of a rational subset.
-* `TauCeti.ValuationSpectrum.isSheafFor_laurentSieve_topCommRingCat` : the presentation-limit
-  presheaf of topological rings satisfies the sheaf condition for every finite Laurent cover of a
-  rational subset.
-* `TauCeti.ValuationSpectrum.continuousLaurentGluing_isStronglyNoetherian` : strong
-  noetherianness satisfies `ContinuousLaurentGluing`.
+* {forward}`TauCeti.ValuationSpectrum.isSheafFor_laurentSieve_topCommRingCat` : the
+  presentation-limit presheaf of topological rings satisfies the sheaf condition for every finite
+  Laurent cover of a rational subset.
+* {forward}`TauCeti.ValuationSpectrum.continuousLaurentGluing_isStronglyNoetherian` : strong
+  noetherianness satisfies
+  {forward (full := TauCeti.ValuationSpectrum.ContinuousLaurentGluing)}`ContinuousLaurentGluing`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Lemma 8.33, Lemma 8.34(i) and
-  Remark 8.20.
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §8.2.2, Lemma 2.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Lemma 8.33, Lemma 8.34(i)
+  and Remark 8.20.
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §8.2.2, Lemma 2.
 -/
 
 public section
@@ -64,14 +72,14 @@ universe v
 
 namespace TauCeti.ValuationSpectrum
 
-/-! ### The induction over the generators -/
+/-! # The induction over the generators -/
 
 section Induction
 
 variable {A : Type v} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
   (P : PairOfDefinition A) {Aplus : Subring A}
 
-/-- Restriction from `W` to its two Laurent pieces, read on the presheaf rather than on the
+/-- Restriction from {lean}`W` to its two Laurent pieces, read on the presheaf rather than on the
 presentation limits, is inducing when it is inducing on the presentation limits. -/
 private theorem isInducing_presheafMap_inf_laurentCoverOpen {W : Opens ↥(spa Aplus)} (f : A)
     (hind : IsInducing fun x : presentationLimit (P := P) Aplus W ↦
@@ -97,11 +105,12 @@ private theorem isInducing_presheafMap_inf_laurentCoverOpen {W : Opens ↥(spa A
   all_goals
     exact eqToHom_apply_presentationLimitPresheaf_map_apply P _ x
 
-/-- **The topological induction of Wedhorn's Lemma 8.34(i).** Suppose that, for every rational
-subset `W` of `Spa(A, A⁺)` and every `f ∈ A`, sections on `W` carry the topology induced by
-restriction to the two Laurent pieces `W ∩ {|f| ≤ 1}` and `W ∩ {|f| ≥ 1}`. Then sections on a
-rational subset carry the topology induced by restriction to the sieve of any finite Laurent
-cover. -/
+/-- *The topological induction of Wedhorn's Lemma 8.34(i).* Suppose that, for every rational subset
+{lean}`W` of $`\operatorname{Spa}(A, A^+)` and every $`f \in A`, sections on {lean}`W` carry the
+topology induced by restriction to the two Laurent pieces $`W \cap \{|f| \le 1\}` and
+$`W \cap \{|f| \ge 1\}`. Then sections on a rational subset carry the topology induced by
+restriction to the sieve of any finite Laurent cover.
+-/
 theorem isInducing_presentationLimitPresheafMap_laurentSieve_of_isInducing
     (hind : ∀ {W : Opens ↥(spa Aplus)}, W ∈ spaRationalOpens Aplus → ∀ f : A,
       IsInducing fun x : presentationLimit (P := P) Aplus W ↦
@@ -162,28 +171,32 @@ theorem isInducing_presentationLimitPresheafMap_laurentSieve_of_isInducing
 
 end Induction
 
-/-! ### Predicates on Tate rings admitting continuous Laurent gluing -/
+/-! # Predicates on Tate rings admitting continuous Laurent gluing -/
 
-/-- **The hypotheses of the topological form of Wedhorn's reduction to Laurent covers**, on a
-predicate `C` on Tate rings. In addition to the hypotheses of `LaurentGluing`:
+/-- *The hypotheses of the topological form of Wedhorn's reduction to Laurent covers*, on a
+predicate {lean}`C` on Tate rings. In addition to the hypotheses of {name}`LaurentGluing`:
 
-* on every Tate ring `A` satisfying `C`, and for every subring `A⁺` of power-bounded elements,
-  sections of the presentation-limit presheaf of `Spa(A, A⁺)` on a rational subset `W` carry the
-  topology induced by restriction to the two pieces `W ∩ {|f| ≤ 1}`, `W ∩ {|f| ≥ 1}`, for every
-  `f ∈ A`. This is the topological half of Wedhorn's Lemma 8.33 on rational subsets.
+* on every Tate ring $`A` satisfying {lean}`C`, and for every subring $`A^+` of power-bounded
+  elements, sections of the presentation-limit presheaf of $`\operatorname{Spa}(A, A^+)` on a
+  rational subset $`W` carry the topology induced by restriction to the two pieces
+  $`W \cap \{|f| \le 1\}`, $`W \cap \{|f| \ge 1\}`, for every $`f \in A`. This is the topological
+  half of Wedhorn's Lemma 8.33 on rational subsets.
 
-For such a `C`, over a Tate ring satisfying `C`, compatible continuous ring homomorphisms into the
-sections on any cover of a rational subset by rational subsets glue continuously
-(`isSheafFor_ofArrows_spaRationalOpens_of_iSup_eq_topCommRingCat`), so the structure presheaf is a
-sheaf of complete separated topological rings
-(`isSheaf_presentationLimitPresheaf_of_continuousLaurentGluing`). Strong noetherianness and stable
-uniformity are examples (`continuousLaurentGluing_isStronglyNoetherian`,
-`continuousLaurentGluing_isStablyUniform`). -/
+For such a {lean}`C`, over a Tate ring satisfying {lean}`C`, compatible continuous ring
+homomorphisms into the sections on any cover of a rational subset by rational subsets glue
+continuously
+({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.Topology")}`TauCeti.ValuationSpectrum.isSheafFor_ofArrows_spaRationalOpens_of_iSup_eq_topCommRingCat`),
+so the structure presheaf is a sheaf of complete separated topological rings
+({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.Topology")}`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_of_continuousLaurentGluing`).
+Strong noetherianness and stable uniformity are examples
+({forward}`continuousLaurentGluing_isStronglyNoetherian`,
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.LaurentCover.StableUniform")}`TauCeti.ValuationSpectrum.continuousLaurentGluing_isStablyUniform`).
+-/
 structure ContinuousLaurentGluing
     (C : ∀ (A : Type v) [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsTateRing A],
       Prop) : Prop extends LaurentGluing C where
-  /-- Over a Tate ring satisfying `C`, sections on a rational subset carry the topology induced by
-  restriction to its two Laurent pieces. -/
+  /-- Over a Tate ring satisfying {lean}`C`, sections on a rational subset carry the topology
+  induced by restriction to its two Laurent pieces. -/
   isInducing_inf_laurentCoverOpen {A : Type v} [CommRing A] [UniformSpace A]
     [IsTopologicalRing A] [IsTateRing A] (P : PairOfDefinition A) {Aplus : Subring A} : C A →
     (∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) → ∀ {W : Opens ↥(spa Aplus)},
@@ -200,12 +213,12 @@ variable {A : Type v} [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsTat
   (P : PairOfDefinition A) {Aplus : Subring A}
   {C : ∀ (A : Type v) [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsTateRing A], Prop}
 
-/-- **Continuous gluing for finite Laurent covers.** Let `C` be a predicate on Tate rings
-satisfying `ContinuousLaurentGluing`, and `A` a Tate ring satisfying `C`. The presentation-limit
-presheaf, viewed as a presheaf of topological commutative rings, satisfies the sheaf condition for
-every finite Laurent cover of a rational open. Equivalently, compatible continuous ring
-homomorphisms from any topological commutative ring into the sections on the cover glue to a
-unique continuous ring homomorphism into sections on the original open. -/
+/-- *Continuous gluing for finite Laurent covers.* Let {lean}`C` be a predicate on Tate rings
+satisfying {name}`ContinuousLaurentGluing`, and {lean}`A` a Tate ring satisfying {lean}`C`. The
+presentation-limit presheaf, viewed as a presheaf of topological commutative rings, satisfies the
+sheaf condition for every finite Laurent cover of a rational open. Equivalently, compatible
+continuous ring homomorphisms from any topological commutative ring into the sections on the cover
+glue to a unique continuous ring homomorphism into sections on the original open. -/
 theorem isSheafFor_laurentSieve_topCommRingCat
     (hC : ContinuousLaurentGluing C) (hA : C A) (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (T : Finset A) {W : Opens ↥(spa Aplus)} (hW : W ∈ spaRationalOpens Aplus)
@@ -223,10 +236,10 @@ theorem isSheafFor_laurentSieve_topCommRingCat
 
 end ContinuousLaurentGluing
 
-/-- **Strong noetherianness admits continuous Laurent gluing.** It admits Laurent gluing
-(`laurentGluing_isStronglyNoetherian`), and over a strongly noetherian Tate ring restriction from a
-rational subset to its two Laurent pieces is a closed embedding
-(`isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen`). -/
+/-- *Strong noetherianness admits continuous Laurent gluing.* It admits Laurent gluing
+({name}`laurentGluing_isStronglyNoetherian`), and over a strongly noetherian Tate ring restriction
+from a rational subset to its two Laurent pieces is a closed embedding
+({name}`isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen`). -/
 theorem continuousLaurentGluing_isStronglyNoetherian :
     ContinuousLaurentGluing.{v} fun A _ _ _ _ ↦ IsStronglyNoetherian A where
   toLaurentGluing := laurentGluing_isStronglyNoetherian

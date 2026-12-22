@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Amalgamation
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Completion.Basic
 import TauCeti.RingTheory.Valuation.Continuous.Horizontal
 
+set_option doc.verso true
+
 /-!
 # Points of completed tensor products over Tate rings
 
@@ -25,9 +27,9 @@ pair, with its integral-closure plus ring.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), proof of Lemma 3.9(i).
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §7.1.2 and Proposition 7.48.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §7.1.2 and Proposition 7.48.
 -/
 
 public section
@@ -46,7 +48,7 @@ variable (A : Type*) {B C : Type*} [CommRing A] [CommRing B] [CommRing C]
 
 open Huber in
 /-- Compatible points of two Huber pairs over a Tate base amalgamate to a point of the tensor
-product whose valuation is `< 1` on a neighbourhood of zero for the tensor topology; both factor
+product whose valuation is $`< 1` on a neighbourhood of zero for the tensor topology; both factor
 restrictions of the amalgam are continuous. -/
 private lemma exists_amalgam_lt_one_mem_nhds (S : Pair B) (T : Pair C)
     (y : spa S.plus) (x : spa T.plus)
@@ -99,7 +101,7 @@ private lemma exists_amalgam_lt_one_mem_nhds (S : Pair B) (T : Pair C)
   exact ⟨v, hy, hx, hcy, hcx, hU⟩
 
 open Huber in
-/-- An amalgam with continuous factor restrictions whose valuation is `< 1` near zero for the
+/-- An amalgam with continuous factor restrictions whose valuation is $`< 1` near zero for the
 tensor topology has a continuous horizontal restriction with the same two restrictions. -/
 private lemma exists_isContinuous_amalgam (S : Pair B) (T : Pair C)
     (y : spa S.plus) (x : spa T.plus) (v : Spv (B ⊗[A] C))

@@ -9,115 +9,127 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.GaussPoint.Basic
 public import TauCeti.RingTheory.Huber.Normed
 
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss points of the discs in the closed unit disc and the points next to them
 
-Let `K` be a complete nontrivially normed nonarchimedean field and `K⟨T⟩` the coordinate ring of
-the closed unit disc `closedPolydisc 1 K`. For a centre `a` with `‖a‖ ≤ 1` and a radius
-`0 < r ≤ 1`, the point `η_{a,r}` of the disc is the Gauss norm of radius `r` expanded about `a`:
+Let $`K` be a complete nontrivially normed nonarchimedean field and $`K\langle T\rangle` the
+coordinate ring of the closed unit disc $`\operatorname{closedPolydisc}(1, K)`. For a centre $`a`
+with $`\|a\| \le 1` and a radius $`0 < r \le 1`, the point $`\eta_{a,r}` of the disc is the Gauss
+norm of radius $`r` expanded about $`a`:
 
-```text
+```
 η_{a,r} : f = ∑ bₙ (T - a)ⁿ ↦ sup_n ‖bₙ‖ rⁿ.
 ```
 
-These are the Gauss points of the `K`-rational discs in the closed unit disc. When `K` is
-algebraically closed they are exactly the points of types (2) (`r ∈ |K^×|`) and (3)
-(`r ∉ |K^×|`) in Wedhorn's description of the closed unit disc (Example 7.57); over a general `K`,
-Gauss points of discs whose centres need a field extension are not of this form. The point
-`η_{a,r}` is the pullback of the Gauss point `η_r = gaussPoint` about the origin along the
-translation `T ↦ T + a` of `K⟨T⟩`.
+These are the Gauss points of the $`K`-rational discs in the closed unit disc. When $`K` is
+algebraically closed they are exactly the points of types (2) ($`r \in |K^\times|`) and (3)
+($`r \notin |K^\times|`) in Wedhorn's description of the closed unit disc (Example 7.57); over a
+general $`K`, Gauss points of discs whose centres need a field extension are not of this form. The
+point $`\eta_{a,r}` is the pullback of the Gauss point $`\eta_r`
+({name}`TauCeti.ValuationSpectrum.gaussPoint`) about the origin along the translation
+$`T \mapsto T + a` of $`K\langle T\rangle`.
 
-The main result is that `η_{a,r}` depends only on the disc `D(a, r) = {y : ‖y - a‖ ≤ r}`, while
-distinct radii give distinct points: `η_{a,r} = η_{b,s}` exactly when `r = s` and
-`‖a - b‖ ≤ r`. The key input is that the Gauss norm of radius `r` is invariant under translation
-by any `c` with `‖c‖ ≤ r`, which holds over any complete normed commutative ring with
-multiplicative ultrametric norm. In particular, at `r = 1` every centre gives the Gauss point of the
-disc. Like the Gauss point about the origin, `η_{a,r}` has trivial support and so is not a
-classical point.
+The main result is that $`\eta_{a,r}` depends only on the disc $`D(a, r) = \{y : \|y - a\| \le r\}`,
+while distinct radii give distinct points: $`\eta_{a,r} = \eta_{b,s}` exactly when $`r = s` and
+$`\|a - b\| \le r`. The key input is that the Gauss norm of radius $`r` is invariant under
+translation by any $`c` with $`\|c\| \le r`, which holds over any complete normed commutative ring
+with multiplicative ultrametric norm. In particular, at $`r = 1` every centre gives the Gauss point
+of the disc. Like the Gauss point about the origin, $`\eta_{a,r}` has trivial support and so is not
+a classical point.
 
-The same translation recentres the refined points `η_{r⁺}` and `η_{r⁻}` next to `η_r`, giving
-points `η_{a,r⁺}` (for `r < 1`) and `η_{a,r⁻}` of the disc. When `K` is algebraically closed
-and `r ∈ |K^×|`, these are the points of type (5) in Wedhorn's Example 7.57, written there
-`a_{>r}` and `a_{<r}`. Both specialize from `η_{a,r}`, and for `r ∈ |K^×|` the three points are
-pairwise distinct.
+The same translation recentres the refined points $`\eta_{r^+}` and $`\eta_{r^-}` next to $`\eta_r`,
+giving points $`\eta_{a,r^+}` (for $`r < 1`) and $`\eta_{a,r^-}` of the disc. When $`K` is
+algebraically closed and $`r \in |K^\times|`, these are the points of type (5) in Wedhorn's Example
+7.57, written there $`a_{>r}` and $`a_{<r}`. Both specialize from $`\eta_{a,r}`, and for
+$`r \in |K^\times|` the three points are pairwise distinct.
 
-The Gauss valuation just above `r` is invariant under translation by every `c` with `‖c‖ ≤ r`:
-translation preserves the last degree in which a series attains its Gauss norm. So `η_{a,r⁺}`
-depends only on the closed disc `D(a, r)`, and there is one such point for each point `η_{a,r}`.
-The Gauss valuation just below `r` is invariant only under translation by `c` with `‖c‖ < r`,
-since translating `T` by an element of norm `r` moves the first degree attaining its Gauss norm
-from `1` to `0`. So `η_{a,r⁻}` depends exactly on the open disc `{y : ‖y - a‖ < r}`, and the open
-discs of radius `r` inside `D(a, r)` give pairwise distinct points next to `η_{a,r}`. All three
-invariance statements come from `TauCeti.ValuationSpectrum.valuation_taylorHom_eq`: a continuous
-valuation that bounds every monomial of a series by the series, and the shifted variable `T + c`
-by `T`, is invariant under translation by `c`.
+The Gauss valuation just above $`r` is invariant under translation by every $`c` with
+$`\|c\| \le r`: translation preserves the last degree in which a series attains its Gauss norm. So
+$`\eta_{a,r^+}` depends only on the closed disc $`D(a, r)`, and there is one such point for each
+point $`\eta_{a,r}`. The Gauss valuation just below $`r` is invariant only under translation by $`c`
+with $`\|c\| < r`, since translating $`T` by an element of norm $`r` moves the first degree
+attaining its Gauss norm from $`1` to $`0`. So $`\eta_{a,r^-}` depends exactly on the open disc
+$`\{y : \|y - a\| < r\}`, and the open discs of radius $`r` inside $`D(a, r)` give pairwise distinct
+points next to $`\eta_{a,r}`. All three invariance statements come from
+{name}`TauCeti.ValuationSpectrum.valuation_taylorHom_eq`: a continuous valuation that bounds every
+monomial of a series by the series, and the shifted variable $`T + c` by $`T`, is invariant under
+translation by $`c`.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.discPoint`: the point `η_{a,r}` of the closed unit disc.
-* `TauCeti.ValuationSpectrum.discPointAbove` and `TauCeti.ValuationSpectrum.discPointBelow`: the
-  points `η_{a,r⁺}` and `η_{a,r⁻}` of the closed unit disc.
+* {forward}`TauCeti.ValuationSpectrum.discPoint`: the point $`\eta_{a,r}` of the closed unit disc.
+* {forward}`TauCeti.ValuationSpectrum.discPointAbove` and
+  {forward}`TauCeti.ValuationSpectrum.discPointBelow`: the points $`\eta_{a,r^+}` and
+  $`\eta_{a,r^-}` of the closed unit disc.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.closedDiscGaussValuation_taylorHom`: the Gauss norm of radius `r`
-  is invariant under translation by `c` with `‖c‖ ≤ r`.
-* `TauCeti.ValuationSpectrum.discPoint_vle_iff`: `η_{a,r}` compares `f` and `g` by the Gauss
-  norms of radius `r` of `f(T + a)` and `g(T + a)`.
-* `TauCeti.ValuationSpectrum.discPoint_zero`: about the origin, `η_{0,r}` is the Gauss point
-  `η_r`.
-* `TauCeti.ValuationSpectrum.comap_taylorHom_discPoint`: pulling `η_{c,r}` back along the
-  translation `T ↦ T + b` gives `η_{c+b,r}`.
-* `TauCeti.ValuationSpectrum.discPoint_eq_gaussPoint_iff`: `η_{a,r} = η_s` if and only if `r = s`
-  and `‖a‖ ≤ r`.
-* `TauCeti.ValuationSpectrum.discPoint_eq_discPoint_iff`: `η_{a,r} = η_{b,s}` if and only if
-  `r = s` and `‖a - b‖ ≤ r`.
-* `TauCeti.ValuationSpectrum.discPoint_radius_one`: at radius one every centre gives the Gauss
-  point.
-* `TauCeti.ValuationSpectrum.supp_discPoint` and
-  `TauCeti.ValuationSpectrum.discPoint_ne_classicalPoint`: `η_{a,r}` has trivial support and is
-  not a classical point.
-* `TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_taylorHom` and
-  `TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow_taylorHom`: the Gauss valuations just
-  above and just below `r` are invariant under translation by `c` with `‖c‖ ≤ r`, respectively
-  `‖c‖ < r`.
-* `TauCeti.ValuationSpectrum.discPointAbove_vle_iff` and
-  `TauCeti.ValuationSpectrum.discPointBelow_vle_iff`: how `η_{a,r⁺}` and `η_{a,r⁻}` compare series.
-* `TauCeti.ValuationSpectrum.discPointAbove_vle_weightedC_iff`,
-  `TauCeti.ValuationSpectrum.discPointAbove_weightedC_vle_iff`,
-  `TauCeti.ValuationSpectrum.discPointBelow_vle_weightedC_iff` and
-  `TauCeti.ValuationSpectrum.discPointBelow_weightedC_vle_iff`: `η_{a,r⁺}` places `T - a` just
-  above the constants of norm `r`, and `η_{a,r⁻}` just below them.
-* `TauCeti.ValuationSpectrum.valuation_weightedX_sub_weightedC_of_lt`: a point at which `T - a` is
-  never equal in value to a constant takes on `T - b` the value of `T - a` or of `b - a`.
-* `TauCeti.ValuationSpectrum.valuation_weightedX_sub_weightedC_discPointAbove` and
-  `TauCeti.ValuationSpectrum.valuation_weightedX_sub_weightedC_discPointBelow`: the values of
-  `η_{a,r±}` on every linear polynomial `T - b`.
-* `TauCeti.ValuationSpectrum.discPointAbove_eq_gaussPointAbove_iff` and
-  `TauCeti.ValuationSpectrum.discPointBelow_eq_gaussPointBelow_iff`: `η_{a,r⁺} = η_{s⁺}` exactly
-  when `r = s` and `‖a‖ ≤ r`, and `η_{a,r⁻} = η_{s⁻}` exactly when `r = s` and `‖a‖ < r`.
-* `TauCeti.ValuationSpectrum.discPointAbove_eq_discPointAbove_iff` and
-  `TauCeti.ValuationSpectrum.discPointBelow_eq_discPointBelow_iff`: `η_{a,r⁺} = η_{b,s⁺}` exactly
-  when `r = s` and `‖a - b‖ ≤ r`, and `η_{a,r⁻} = η_{b,s⁻}` exactly when `r = s` and
-  `‖a - b‖ < r`.
-* `TauCeti.ValuationSpectrum.discPoint_specializes_discPointAbove` and
-  `TauCeti.ValuationSpectrum.discPoint_specializes_discPointBelow`: both points lie in the closure
-  of `η_{a,r}`.
-* `TauCeti.ValuationSpectrum.discPointAbove_ne_discPoint`,
-  `TauCeti.ValuationSpectrum.discPointBelow_ne_discPoint` and
-  `TauCeti.ValuationSpectrum.discPointBelow_ne_discPointAbove`: for `r` the norm of an element of
-  `K`, the three points at centre `a` and radius `r` are pairwise distinct.
-* `TauCeti.ValuationSpectrum.supp_discPointAbove`, `TauCeti.ValuationSpectrum.supp_discPointBelow`
-  and the corresponding `_ne_classicalPoint` lemmas: both points have trivial support and are not
-  classical points.
+* {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuation_taylorHom`: the Gauss norm of radius
+  $`r` is invariant under translation by $`c` with $`\|c\| \le r`.
+* {forward}`TauCeti.ValuationSpectrum.discPoint_vle_iff`: $`\eta_{a,r}` compares $`f` and $`g` by
+  the Gauss norms of radius $`r` of $`f(T + a)` and $`g(T + a)`.
+* {forward}`TauCeti.ValuationSpectrum.discPoint_zero`: about the origin, $`\eta_{0,r}` is the Gauss
+  point $`\eta_r`.
+* {forward}`TauCeti.ValuationSpectrum.comap_taylorHom_discPoint`: pulling $`\eta_{c,r}` back along
+  the translation $`T \mapsto T + b` gives $`\eta_{c+b,r}`.
+* {forward}`TauCeti.ValuationSpectrum.discPoint_eq_gaussPoint_iff`: $`\eta_{a,r} = \eta_s` if and
+  only if $`r = s` and $`\|a\| \le r`.
+* {forward}`TauCeti.ValuationSpectrum.discPoint_eq_discPoint_iff`: $`\eta_{a,r} = \eta_{b,s}` if and
+  only if $`r = s` and $`\|a - b\| \le r`.
+* {forward}`TauCeti.ValuationSpectrum.discPoint_radius_one`: at radius one every centre gives the
+  Gauss point.
+* {forward}`TauCeti.ValuationSpectrum.supp_discPoint` and
+  {forward}`TauCeti.ValuationSpectrum.discPoint_ne_classicalPoint`: $`\eta_{a,r}` has trivial
+  support and is not a classical point.
+* {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_taylorHom` and
+  {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow_taylorHom`: the Gauss valuations
+  just above and just below $`r` are invariant under translation by $`c` with $`\|c\| \le r`,
+  respectively $`\|c\| < r`.
+* {forward}`TauCeti.ValuationSpectrum.discPointAbove_vle_iff` and
+  {forward}`TauCeti.ValuationSpectrum.discPointBelow_vle_iff`: how $`\eta_{a,r^+}` and
+  $`\eta_{a,r^-}` compare series.
+* {forward}`TauCeti.ValuationSpectrum.discPointAbove_vle_weightedC_iff`,
+  {forward}`TauCeti.ValuationSpectrum.discPointAbove_weightedC_vle_iff`,
+  {forward}`TauCeti.ValuationSpectrum.discPointBelow_vle_weightedC_iff` and
+  {forward}`TauCeti.ValuationSpectrum.discPointBelow_weightedC_vle_iff`: $`\eta_{a,r^+}` places
+  $`T - a` just above the constants of norm $`r`, and $`\eta_{a,r^-}` just below them.
+* {forward}`TauCeti.ValuationSpectrum.valuation_weightedX_sub_weightedC_of_lt`: a point at which
+  $`T - a` is never equal in value to a constant takes on $`T - b` the value of $`T - a` or of
+  $`b - a`.
+* {forward}`TauCeti.ValuationSpectrum.valuation_weightedX_sub_weightedC_discPointAbove` and
+  {forward}`TauCeti.ValuationSpectrum.valuation_weightedX_sub_weightedC_discPointBelow`: the values
+  of $`\eta_{a,r\pm}` on every linear polynomial $`T - b`.
+* {forward}`TauCeti.ValuationSpectrum.discPointAbove_eq_gaussPointAbove_iff` and
+  {forward}`TauCeti.ValuationSpectrum.discPointBelow_eq_gaussPointBelow_iff`:
+  $`\eta_{a,r^+} = \eta_{s^+}` exactly when $`r = s` and $`\|a\| \le r`, and
+  $`\eta_{a,r^-} = \eta_{s^-}` exactly when $`r = s` and $`\|a\| < r`.
+* {forward}`TauCeti.ValuationSpectrum.discPointAbove_eq_discPointAbove_iff` and
+  {forward}`TauCeti.ValuationSpectrum.discPointBelow_eq_discPointBelow_iff`:
+  $`\eta_{a,r^+} = \eta_{b,s^+}` exactly when $`r = s` and $`\|a - b\| \le r`, and
+  $`\eta_{a,r^-} = \eta_{b,s^-}` exactly when $`r = s` and $`\|a - b\| < r`.
+* {forward}`TauCeti.ValuationSpectrum.discPoint_specializes_discPointAbove` and
+  {forward}`TauCeti.ValuationSpectrum.discPoint_specializes_discPointBelow`: both points lie in the
+  closure of $`\eta_{a,r}`.
+* {forward}`TauCeti.ValuationSpectrum.discPointAbove_ne_discPoint`,
+  {forward}`TauCeti.ValuationSpectrum.discPointBelow_ne_discPoint` and
+  {forward}`TauCeti.ValuationSpectrum.discPointBelow_ne_discPointAbove`: for $`r` the norm of an
+  element of $`K`, the three points at centre $`a` and radius $`r` are pairwise distinct.
+* {forward}`TauCeti.ValuationSpectrum.supp_discPointAbove`,
+  {forward}`TauCeti.ValuationSpectrum.supp_discPointBelow`,
+  {forward}`TauCeti.ValuationSpectrum.discPointAbove_ne_classicalPoint` and
+  {forward}`TauCeti.ValuationSpectrum.discPointBelow_ne_classicalPoint`: both points have trivial
+  support and are not classical points.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 7.57.
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §5.1, for the Gauss norm on
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 7.57.
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §5.1, for the Gauss norm on
   restricted power series.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), Example 2.20, for the points of
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), Example 2.20, for the points of
   type (5).
 -/
 
@@ -136,9 +148,9 @@ variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [NonarchimedeanRin
   [NormMulClass R] [NormOneClass R] [CompleteSpace R] {r : ℝ}
 
 omit [IsUltrametricDist R] [NormMulClass R] [NormOneClass R] [CompleteSpace R] in
-/-- In one variable every multi-index is `n • e₀`, so a valuation on `R⟨T⟩` bounding every monomial
-`fₙ Tⁿ` of a series by the series bounds every monomial `f_ν T^ν` in the form taken by
-`valuation_taylorHom_eq`. -/
+/-- In one variable every multi-index is $`n \cdot e_0`, so a valuation on $`R\langle T\rangle`
+bounding every monomial $`f_n T^n` of a series by the series bounds every monomial
+$`f_{\nu} T^{\nu}` in the form taken by {name}`valuation_taylorHom_eq`. -/
 private theorem valuation_monomial_le_of_forall_pow {Γ₀ : Type*}
     [LinearOrderedCommGroupWithZero Γ₀]
     {v : Valuation (weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R))
@@ -154,8 +166,9 @@ private theorem valuation_monomial_le_of_forall_pow {Γ₀ : Type*}
   obtain ⟨n, rfl⟩ : ∃ n, ν = Finsupp.single 0 n := ⟨ν 0, Finsupp.unique_single ν⟩
   simpa only [Fin.prod_univ_one, Finsupp.single_eq_same] using hmono f n
 
-/-- **The Gauss norm of radius `r` is invariant under translation by `c` with `‖c‖ ≤ r`**: the
-Gauss norms of `f(T)` and `f(T + c)` agree. Here `c` is the sole entry `a 0` of the tuple `a`. -/
+/-- *The Gauss norm of radius {lean}`r` is invariant under translation by $`c` with $`\|c\| \le r`*:
+the Gauss norms of $`f(T)` and $`f(T + c)` agree. Here $`c` is the sole entry {lean}`a 0` of the
+tuple {lean}`a`. -/
 theorem closedDiscGaussValuation_taylorHom (hr₀ : 0 < r) (hr₁ : r ≤ 1) (a : Fin 1 → R)
     (ha : ∀ i, IsPowerBounded (a i)) (har : ‖a 0‖ ≤ r)
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight) :
@@ -175,9 +188,9 @@ theorem closedDiscGaussValuation_taylorHom (hr₀ : 0 < r) (hr₁ : r ≤ 1) (a 
     closedDiscGaussValuation_weightedC, coe_closedDiscGaussValuation_weightedX, coe_nnNorm]
   exact norm_coeff_mul_pow_le_closedDiscGaussValuation hr₀ hr₁ g n
 
-/-- **The Gauss valuation just above `r` is invariant under translation by `c` with
-`‖c‖ ≤ r`**: `f(T)` and `f(T + c)` have the same Gauss norm of radius `r` and the same last degree
-attaining it. Here `c` is the sole entry `a 0` of the tuple `a`. -/
+/-- *The Gauss valuation just above {lean}`r` is invariant under translation by $`c` with
+$`\|c\| \le r`*: $`f(T)` and $`f(T + c)` have the same Gauss norm of radius {lean}`r` and the same
+last degree attaining it. Here $`c` is the sole entry {lean}`a 0` of the tuple {lean}`a`. -/
 theorem closedDiscGaussValuationAbove_taylorHom (hr₀ : 0 < r) (hr₁ : r ≤ 1) (a : Fin 1 → R)
     (ha : ∀ i, IsPowerBounded (a i)) (har : ‖a 0‖ ≤ r)
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight) :
@@ -190,11 +203,11 @@ theorem closedDiscGaussValuationAbove_taylorHom (hr₀ : 0 < r) (hr₁ : r ≤ 1
     (valuation_monomial_le_of_forall_pow
       (closedDiscGaussValuationAbove_weightedC_mul_weightedX_pow_le hr₀ hr₁)) f
 
-/-- **The Gauss valuation just below `r` is invariant under translation by `c` with
-`‖c‖ < r`**: `f(T)` and `f(T + c)` have the same Gauss norm of radius `r` and the same first degree
-attaining it. Here `c` is the sole entry `a 0` of the tuple `a`. Translation by `c` with
-`‖c‖ = r` moves the first degree: `T` attains its Gauss norm first in degree `1`, and `T + c` in
-degree `0`. -/
+/-- *The Gauss valuation just below {lean}`r` is invariant under translation by $`c` with
+$`\|c\| < r`*: $`f(T)` and $`f(T + c)` have the same Gauss norm of radius {lean}`r` and the same
+first degree attaining it. Here $`c` is the sole entry {lean}`a 0` of the tuple {lean}`a`.
+Translation by $`c` with $`\|c\| = r` moves the first degree: $`T` attains its Gauss norm first in
+degree $`1`, and $`T + c` in degree $`0`. -/
 theorem closedDiscGaussValuationBelow_taylorHom (hr₀ : 0 < r) (hr₁ : r ≤ 1) (a : Fin 1 → R)
     (ha : ∀ i, IsPowerBounded (a i)) (har : ‖a 0‖ < r)
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight) :
@@ -209,15 +222,15 @@ theorem closedDiscGaussValuationBelow_taylorHom (hr₀ : 0 < r) (hr₁ : r ≤ 1
 
 end NormedRing
 
-/-! ### The points `η_{a,r}` -/
+/-! ### The points $`\eta_{a,r}` -/
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [NonarchimedeanRing K]
   [CompleteSpace K] {r s : ℝ}
 
-/-- **The point `η_{a,r}` of the closed unit disc**, for a centre `‖a‖ ≤ 1` and a radius
-`0 < r ≤ 1`: the Gauss norm of radius `r` about `a`, `f ↦ sup_n ‖bₙ‖ rⁿ` where
-`f = ∑ bₙ (T - a)ⁿ`. It is the pullback of the Gauss point `η_r` along the translation
-`T ↦ T + a`. -/
+/-- *The point $`\eta_{a,r}` of the closed unit disc*, for a centre $`\|a\| \le 1` and a radius
+$`0 < r \le 1`: the Gauss norm of radius {lean}`r` about {lean}`a`, $`f \mapsto \sup_n \|b_n\| r^n`
+where $`f = \sum_n b_n (T - a)^n`. It is the pullback of the Gauss point $`\eta_r` along the
+translation $`T \mapsto T + a`. -/
 noncomputable def discPoint (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     closedPolydisc 1 K :=
   Homeomorph.setCongr (closedPolydisc_def 1 K).symm <|
@@ -225,16 +238,16 @@ noncomputable def discPoint (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ 
       (continuous_taylorHom _ _) _ _ (fun _ hf ↦ taylorHom_mem_powerBoundedSubring _ _ hf)
       (Homeomorph.setCongr (closedPolydisc_def 1 K) (gaussPoint hr₀ hr₁))
 
-/-- The underlying point in `Spv K⟨T⟩` is the pullback of the Gauss point `η_r` along the
-translation `T ↦ T + a`. -/
+/-- The underlying point in $`\operatorname{Spv} K\langle T\rangle` is the pullback of the Gauss
+point $`\eta_r` along the translation $`T \mapsto T + a`. -/
 theorem discPoint_val (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     (discPoint a ha hr₀ hr₁).val =
       comap (taylorHom (fun _ ↦ a) (fun _ ↦ isPowerBounded_iff_norm_le_one.mpr ha))
         (gaussPoint hr₀ hr₁).val :=
   spaComap_val _ _ _ _ _ _
 
-/-- The point `η_{a,r}` compares `f` and `g` by the Gauss norms of radius `r` of `f(T + a)` and
-`g(T + a)`. -/
+/-- The point $`\eta_{a,r}` compares {lean}`f` and {lean}`g` by the Gauss norms of radius {lean}`r`
+of $`f(T + a)` and $`g(T + a)`. -/
 @[simp]
 theorem discPoint_vle_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (f g : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight) :
@@ -245,8 +258,8 @@ theorem discPoint_vle_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : 
           (taylorHom (fun _ ↦ a) (fun _ ↦ isPowerBounded_iff_norm_le_one.mpr ha) g) := by
   rw [discPoint_val, comap_vle, gaussPoint_vle_iff]
 
-/-- The Gauss norm of radius `r` about `a` takes the value `max r ‖b - a‖` on `T - b`: this is the
-value of `η_{a,r}` on `T - b`. -/
+/-- The Gauss norm of radius {lean}`r` about {lean}`a` takes the value {lean}`max r ‖b - a‖` on
+$`T - b`: this is the value of $`\eta_{a,r}` on $`T - b`. -/
 theorem coe_closedDiscGaussValuation_taylorHom_weightedX_sub_weightedC {a : K} (ha : ‖a‖ ≤ 1)
     (hr₀ : 0 < r) (hr₁ : r ≤ 1) (b : K) :
     (closedDiscGaussValuation hr₀ hr₁
@@ -262,7 +275,7 @@ theorem coe_closedDiscGaussValuation_taylorHom_weightedX_sub_weightedC {a : K} (
   rw [map_sub, taylorHom_weightedX, taylorHom_weightedC, h,
     coe_closedDiscGaussValuation_weightedX_sub_weightedC]
 
-/-- **About the origin, `η_{0,r}` is the Gauss point `η_r`.** -/
+/-- *About the origin, $`\eta_{0,r}` is the Gauss point $`\eta_r`.* -/
 @[simp]
 theorem discPoint_zero (ha : ‖(0 : K)‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     discPoint 0 ha hr₀ hr₁ = gaussPoint hr₀ hr₁ := by
@@ -272,8 +285,8 @@ theorem discPoint_zero (ha : ‖(0 : K)‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤
     taylorHom_zero
   exact Subtype.ext (by rw [discPoint_val, h0, comap_id, id])
 
-/-- **Translating recentres `η_{c,r}`**: pulling `η_{c,r}` back along the translation
-`T ↦ T + b` gives `η_{c+b,r}`, since translations compose additively. -/
+/-- *Translating recentres $`\eta_{c,r}`*: pulling $`\eta_{c,r}` back along the translation
+$`T \mapsto T + b` gives $`\eta_{c+b,r}`, since translations compose additively. -/
 theorem comap_taylorHom_discPoint {b c : K} (hb : ‖b‖ ≤ 1) (hc : ‖c‖ ≤ 1) (hcb : ‖c + b‖ ≤ 1)
     (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     comap (taylorHom (fun _ ↦ b) fun _ ↦ isPowerBounded_iff_norm_le_one.mpr hb)
@@ -283,17 +296,17 @@ theorem comap_taylorHom_discPoint {b c : K} (hb : ‖b‖ ≤ 1) (hc : ‖c‖ �
   -- the tuple `(fun _ ↦ c) + (fun _ ↦ b)` is `fun _ ↦ c + b` by definition of `Pi.add`
   rfl
 
-/-- **Recentring within the disc**: `η_{a,r} = η_r` whenever `‖a‖ ≤ r`, by translation invariance
-of the Gauss norm of radius `r`. -/
+/-- *Recentring within the disc*: $`\eta_{a,r} = \eta_r` whenever $`\|a\| \le r`, by translation
+invariance of the Gauss norm of radius {lean}`r`. -/
 theorem discPoint_eq_gaussPoint_of_norm_le {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r)
     (hr₁ : r ≤ 1) (har : ‖a‖ ≤ r) : discPoint a ha hr₀ hr₁ = gaussPoint hr₀ hr₁ :=
   Subtype.ext <| ext' fun f g ↦ by
     rw [discPoint_vle_iff, gaussPoint_vle_iff, closedDiscGaussValuation_taylorHom _ _ _ _ har,
       closedDiscGaussValuation_taylorHom _ _ _ _ har]
 
-/-- **`η_{a,r}` is the Gauss point `η_s` exactly when `r = s` and `‖a‖ ≤ r`.** If `‖a‖ > r`, then
-`η_{a,r}` finds `T - a` strictly smaller than the constant `a`, while every Gauss point about the
-origin finds it at least as large. -/
+/-- *$`\eta_{a,r}` is the Gauss point $`\eta_s` exactly when $`r = s` and $`\|a\| \le r`.* If
+$`\|a\| > r`, then $`\eta_{a,r}` finds $`T - a` strictly smaller than the constant {lean}`a`, while
+every Gauss point about the origin finds it at least as large. -/
 theorem discPoint_eq_gaussPoint_iff {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (hs₀ : 0 < s) (hs₁ : s ≤ 1) :
     discPoint a ha hr₀ hr₁ = gaussPoint hs₀ hs₁ ↔ r = s ∧ ‖a‖ ≤ r := by
@@ -318,8 +331,9 @@ theorem discPoint_eq_gaussPoint_iff {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r)
   rw [discPoint_eq_gaussPoint_of_norm_le ha hr₀ hr₁ har] at h
   exact (gaussPoint_inj hr₀ hr₁ hs₀ hs₁).mp h
 
-/-- **`η_{a,r}` depends only on the disc `D(a, r)`**: `η_{a,r} = η_{b,s}` if and only if `r = s`
-and `‖a - b‖ ≤ r`, that is, the radii agree and each centre lies in the other's disc. -/
+/-- *$`\eta_{a,r}` depends only on the disc $`D(a, r)`*: $`\eta_{a,r} = \eta_{b,s}` if and only if
+$`r = s` and $`\|a - b\| \le r`, that is, the radii agree and each centre lies in the other's disc.
+-/
 theorem discPoint_eq_discPoint_iff {a b : K} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) (hr₀ : 0 < r)
     (hr₁ : r ≤ 1) (hs₀ : 0 < s) (hs₁ : s ≤ 1) :
     discPoint a ha hr₀ hr₁ = discPoint b hb hs₀ hs₁ ↔ r = s ∧ ‖a - b‖ ≤ r := by
@@ -335,37 +349,37 @@ theorem discPoint_eq_discPoint_iff {a b : K} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ 
     comap_taylorHom_discPoint hb' hb (by simp), ← Subtype.ext_iff, ← Subtype.ext_iff]
   simp only [← sub_eq_add_neg, sub_self, discPoint_zero]
 
-/-- **At radius one every centre gives the Gauss point of the disc**: `D(a, 1)` is the whole
+/-- *At radius one every centre gives the Gauss point of the disc*: $`D(a, 1)` is the whole
 closed unit disc. -/
 theorem discPoint_radius_one (a : K) (ha : ‖a‖ ≤ 1) :
     discPoint a ha zero_lt_one le_rfl = gaussPoint (K := K) zero_lt_one le_rfl :=
   discPoint_eq_gaussPoint_of_norm_le ha zero_lt_one le_rfl ha
 
-/-- A point `η_{a,r}` kills only the zero series. -/
+/-- A point $`\eta_{a,r}` kills only the zero series. -/
 theorem discPoint_vle_zero_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight} :
     (discPoint a ha hr₀ hr₁).val.toValuativeRel.vle f 0 ↔ f = 0 := by
   rw [discPoint_val, comap_vle, map_zero, gaussPoint_vle_zero_iff,
     map_eq_zero_iff _ (taylorHom_injective _ _)]
 
-/-- **The support of `η_{a,r}` is trivial.** -/
+/-- *The support of $`\eta_{a,r}` is trivial.* -/
 @[simp]
 theorem supp_discPoint (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     (discPoint a ha hr₀ hr₁).val.supp = ⊥ :=
   Ideal.ext fun _ ↦ by rw [mem_supp_iff, discPoint_vle_zero_iff, Ideal.mem_bot]
 
-/-- **The points `η_{a,r}` are not classical points.** -/
+/-- *The points $`\eta_{a,r}` are not classical points.* -/
 theorem discPoint_ne_classicalPoint (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (x : spa (powerBoundedSubring K)) (b : Fin 1 → K) (hb : ∀ i, IsPowerBounded (b i)) :
     discPoint a ha hr₀ hr₁ ≠ classicalPoint x b hb :=
   ne_classicalPoint_of_supp_eq_bot _ (supp_discPoint a ha hr₀ hr₁) x b hb
 
-/-! ### The points `η_{a,r⁺}` and `η_{a,r⁻}` -/
+/-! ### The points $`\eta_{a,r^+}` and $`\eta_{a,r^-}` -/
 
-/-- **The point `η_{a,r⁺}` of the closed unit disc**, for a centre `‖a‖ ≤ 1` and a radius
-`0 < r < 1`: the Gauss valuation just above `r` about `a`, `f ↦ (|f|_r, s)` with `s` the last degree
-in which `f(T + a)` attains its Gauss norm `|f|_r`. It is the pullback of `η_{r⁺}` along the
-translation `T ↦ T + a`. -/
+/-- *The point $`\eta_{a,r^+}` of the closed unit disc*, for a centre $`\|a\| \le 1` and a radius
+$`0 < r < 1`: the Gauss valuation just above {lean}`r` about {lean}`a`, $`f \mapsto (|f|_r, s)` with
+$`s` the last degree in which $`f(T + a)` attains its Gauss norm $`|f|_r`. It is the pullback of
+$`\eta_{r^+}` along the translation $`T \mapsto T + a`. -/
 noncomputable def discPointAbove (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1) :
     closedPolydisc 1 K :=
   Homeomorph.setCongr (closedPolydisc_def 1 K).symm <|
@@ -373,10 +387,10 @@ noncomputable def discPointAbove (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (h
       (continuous_taylorHom _ _) _ _ (fun _ hf ↦ taylorHom_mem_powerBoundedSubring _ _ hf)
       (Homeomorph.setCongr (closedPolydisc_def 1 K) (gaussPointAbove hr₀ hr₁))
 
-/-- **The point `η_{a,r⁻}` of the closed unit disc**, for a centre `‖a‖ ≤ 1` and a radius
-`0 < r ≤ 1`: the Gauss valuation just below `r` about `a`, `f ↦ (|f|_r, -s)` with `s` the first
-degree in which `f(T + a)` attains its Gauss norm `|f|_r`. It is the pullback of `η_{r⁻}` along the
-translation `T ↦ T + a`. -/
+/-- *The point $`\eta_{a,r^-}` of the closed unit disc*, for a centre $`\|a\| \le 1` and a radius
+$`0 < r \le 1`: the Gauss valuation just below {lean}`r` about {lean}`a`, $`f \mapsto (|f|_r, -s)`
+with $`s` the first degree in which $`f(T + a)` attains its Gauss norm $`|f|_r`. It is the pullback
+of $`\eta_{r^-}` along the translation $`T \mapsto T + a`. -/
 noncomputable def discPointBelow (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     closedPolydisc 1 K :=
   Homeomorph.setCongr (closedPolydisc_def 1 K).symm <|
@@ -384,24 +398,24 @@ noncomputable def discPointBelow (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (h
       (continuous_taylorHom _ _) _ _ (fun _ hf ↦ taylorHom_mem_powerBoundedSubring _ _ hf)
       (Homeomorph.setCongr (closedPolydisc_def 1 K) (gaussPointBelow hr₀ hr₁))
 
-/-- The underlying point of `η_{a,r⁺}` in `Spv K⟨T⟩` is the pullback of `η_{r⁺}` along the
-translation `T ↦ T + a`. -/
+/-- The underlying point of $`\eta_{a,r^+}` in $`\operatorname{Spv} K\langle T\rangle` is the
+pullback of $`\eta_{r^+}` along the translation $`T \mapsto T + a`. -/
 theorem discPointAbove_val (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1) :
     (discPointAbove a ha hr₀ hr₁).val =
       comap (taylorHom (fun _ ↦ a) (fun _ ↦ isPowerBounded_iff_norm_le_one.mpr ha))
         (gaussPointAbove hr₀ hr₁).val :=
   spaComap_val _ _ _ _ _ _
 
-/-- The underlying point of `η_{a,r⁻}` in `Spv K⟨T⟩` is the pullback of `η_{r⁻}` along the
-translation `T ↦ T + a`. -/
+/-- The underlying point of $`\eta_{a,r^-}` in $`\operatorname{Spv} K\langle T\rangle` is the
+pullback of $`\eta_{r^-}` along the translation $`T \mapsto T + a`. -/
 theorem discPointBelow_val (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     (discPointBelow a ha hr₀ hr₁).val =
       comap (taylorHom (fun _ ↦ a) (fun _ ↦ isPowerBounded_iff_norm_le_one.mpr ha))
         (gaussPointBelow hr₀ hr₁).val :=
   spaComap_val _ _ _ _ _ _
 
-/-- The point `η_{a,r⁺}` compares `f` and `g` by the Gauss valuations just above `r` of
-`f(T + a)` and `g(T + a)`. -/
+/-- The point $`\eta_{a,r^+}` compares {lean}`f` and {lean}`g` by the Gauss valuations just above
+{lean}`r` of $`f(T + a)` and $`g(T + a)`. -/
 @[simp]
 theorem discPointAbove_vle_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1)
     (f g : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight) :
@@ -412,8 +426,8 @@ theorem discPointAbove_vle_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr�
           (taylorHom (fun _ ↦ a) (fun _ ↦ isPowerBounded_iff_norm_le_one.mpr ha) g) := by
   rw [discPointAbove_val, comap_vle, gaussPointAbove_vle_iff]
 
-/-- The point `η_{a,r⁻}` compares `f` and `g` by the Gauss valuations just below `r` of
-`f(T + a)` and `g(T + a)`. -/
+/-- The point $`\eta_{a,r^-}` compares {lean}`f` and {lean}`g` by the Gauss valuations just below
+{lean}`r` of $`f(T + a)` and $`g(T + a)`. -/
 @[simp]
 theorem discPointBelow_vle_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (f g : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight) :
@@ -424,7 +438,7 @@ theorem discPointBelow_vle_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr�
           (taylorHom (fun _ ↦ a) (fun _ ↦ isPowerBounded_iff_norm_le_one.mpr ha) g) := by
   rw [discPointBelow_val, comap_vle, gaussPointBelow_vle_iff]
 
-/-- **About the origin, `η_{0,r⁺}` is `η_{r⁺}`.** -/
+/-- *About the origin, $`\eta_{0,r^+}` is $`\eta_{r^+}`.* -/
 @[simp]
 theorem discPointAbove_zero (ha : ‖(0 : K)‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1) :
     discPointAbove 0 ha hr₀ hr₁ = gaussPointAbove hr₀ hr₁ := by
@@ -434,7 +448,7 @@ theorem discPointAbove_zero (ha : ‖(0 : K)‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : 
     taylorHom_zero
   exact Subtype.ext (by rw [discPointAbove_val, h0, comap_id, id])
 
-/-- **About the origin, `η_{0,r⁻}` is `η_{r⁻}`.** -/
+/-- *About the origin, $`\eta_{0,r^-}` is $`\eta_{r^-}`.* -/
 @[simp]
 theorem discPointBelow_zero (ha : ‖(0 : K)‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     discPointBelow 0 ha hr₀ hr₁ = gaussPointBelow hr₀ hr₁ := by
@@ -444,8 +458,8 @@ theorem discPointBelow_zero (ha : ‖(0 : K)‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : 
     taylorHom_zero
   exact Subtype.ext (by rw [discPointBelow_val, h0, comap_id, id])
 
-/-- **`η_{a,r⁺}` finds `T - a` at most a constant `c` exactly when `r < ‖c‖`**: the value of
-`T - a` lies just above the constants of norm `r`. -/
+/-- *$`\eta_{a,r^+}` finds $`T - a` at most a constant {lean}`c` exactly when $`r < \|c\|`*: the
+value of $`T - a` lies just above the constants of norm {lean}`r`. -/
 theorem discPointAbove_vle_weightedC_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1)
     (c : K) :
     (discPointAbove a ha hr₀ hr₁).val.toValuativeRel.vle
@@ -456,7 +470,7 @@ theorem discPointAbove_vle_weightedC_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0
     taylorHom_weightedC, add_sub_cancel_right]
   exact closedDiscGaussValuationAbove_weightedX_le_iff hr₀ hr₁.le c
 
-/-- **`η_{a,r⁺}` finds a constant `c` at most `T - a` exactly when `‖c‖ ≤ r`.** -/
+/-- *$`\eta_{a,r^+}` finds a constant {lean}`c` at most $`T - a` exactly when $`\|c\| \le r`.* -/
 theorem discPointAbove_weightedC_vle_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1)
     (c : K) :
     (discPointAbove a ha hr₀ hr₁).val.toValuativeRel.vle (weightedC _ isWeightFamily_one_weight c)
@@ -467,7 +481,7 @@ theorem discPointAbove_weightedC_vle_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0
     taylorHom_weightedC, add_sub_cancel_right]
   exact closedDiscGaussValuationAbove_weightedC_le_iff hr₀ hr₁.le c
 
-/-- **`η_{a,r⁻}` finds `T - a` at most a constant `c` exactly when `r ≤ ‖c‖`.** -/
+/-- *$`\eta_{a,r^-}` finds $`T - a` at most a constant {lean}`c` exactly when $`r \le \|c\|`.* -/
 theorem discPointBelow_vle_weightedC_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (c : K) :
     (discPointBelow a ha hr₀ hr₁).val.toValuativeRel.vle
@@ -478,8 +492,8 @@ theorem discPointBelow_vle_weightedC_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0
     taylorHom_weightedC, add_sub_cancel_right]
   exact closedDiscGaussValuationBelow_weightedX_le_iff hr₀ hr₁ c
 
-/-- **`η_{a,r⁻}` finds a constant `c` at most `T - a` exactly when `‖c‖ < r`**: the value of
-`T - a` lies just below the constants of norm `r`. -/
+/-- *$`\eta_{a,r^-}` finds a constant {lean}`c` at most $`T - a` exactly when $`\|c\| < r`*: the
+value of $`T - a` lies just below the constants of norm {lean}`r`. -/
 theorem discPointBelow_weightedC_vle_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (c : K) :
     (discPointBelow a ha hr₀ hr₁).val.toValuativeRel.vle (weightedC _ isWeightFamily_one_weight c)
@@ -490,9 +504,9 @@ theorem discPointBelow_weightedC_vle_iff (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0
     taylorHom_weightedC, add_sub_cancel_right]
   exact closedDiscGaussValuationBelow_weightedC_le_iff hr₀ hr₁ c
 
-/-- If `x(T - a)` is strictly larger than `x(c)` for the constants with `Q c` and strictly smaller
-for the others, then `x(T - b)` is `x(T - a)` when `Q (b - a)` and `x(b - a)` otherwise: write
-`T - b = (T - a) - (b - a)` and apply the ultrametric equality. -/
+/-- If $`x(T - a)` is strictly larger than $`x(c)` for the constants with $`Q(c)` and strictly
+smaller for the others, then $`x(T - b)` is $`x(T - a)` when {lean}`Q (b - a)` and $`x(b - a)`
+otherwise: write $`T - b = (T - a) - (b - a)` and apply the ultrametric equality. -/
 theorem valuation_weightedX_sub_weightedC_of_lt {A : Type*} [CommRing A] [TopologicalSpace A]
     [NonarchimedeanRing A] {x : closedPolydisc 1 A} {a : A}
     (Q : A → Prop) [DecidablePred Q]
@@ -522,9 +536,9 @@ theorem valuation_weightedX_sub_weightedC_of_lt {A : Type*} [CommRing A] [Topolo
   · exact Valuation.map_sub_eq_of_lt_left _ (hlt _ hb)
   · exact Valuation.map_sub_eq_of_lt_right _ (hgt _ hb)
 
-/-- **The value of `η_{a,r⁺}` on `T - b`** is its value on `T - a` when `‖b - a‖ ≤ r`, and the
-value of the constant `b - a` otherwise: `T - b = (T - a) - (b - a)`, and `T - a` is strictly
-larger than the constants of norm at most `r` and strictly smaller than the others. -/
+/-- *The value of $`\eta_{a,r^+}` on $`T - b`* is its value on $`T - a` when $`\|b - a\| \le r`, and
+the value of the constant $`b - a` otherwise: $`T - b = (T - a) - (b - a)`, and $`T - a` is strictly
+larger than the constants of norm at most {lean}`r` and strictly smaller than the others. -/
 theorem valuation_weightedX_sub_weightedC_discPointAbove (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r)
     (hr₁ : r < 1) (b : K) :
     (discPointAbove a ha hr₀ hr₁).val.valuation
@@ -544,9 +558,9 @@ theorem valuation_weightedX_sub_weightedC_discPointAbove (a : K) (ha : ‖a‖ �
     (fun c hc ↦ lt_of_not_ge fun h ↦
       hc ((discPointAbove_weightedC_vle_iff a ha hr₀ hr₁ c).mp ((valuation_le_iff _ _ _).mp h))) b
 
-/-- **The value of `η_{a,r⁻}` on `T - b`** is its value on `T - a` when `‖b - a‖ < r`, and the
-value of the constant `b - a` otherwise: `T - b = (T - a) - (b - a)`, and `T - a` is strictly
-larger than the constants of norm less than `r` and strictly smaller than the others. -/
+/-- *The value of $`\eta_{a,r^-}` on $`T - b`* is its value on $`T - a` when $`\|b - a\| < r`, and
+the value of the constant $`b - a` otherwise: $`T - b = (T - a) - (b - a)`, and $`T - a` is strictly
+larger than the constants of norm less than {lean}`r` and strictly smaller than the others. -/
 theorem valuation_weightedX_sub_weightedC_discPointBelow (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r)
     (hr₁ : r ≤ 1) (b : K) :
     (discPointBelow a ha hr₀ hr₁).val.valuation
@@ -566,8 +580,8 @@ theorem valuation_weightedX_sub_weightedC_discPointBelow (a : K) (ha : ‖a‖ �
     (fun c hc ↦ lt_of_not_ge fun h ↦
       hc ((discPointBelow_weightedC_vle_iff a ha hr₀ hr₁ c).mp ((valuation_le_iff _ _ _).mp h))) b
 
-/-- **Translating recentres `η_{c,r⁺}`**: pulling `η_{c,r⁺}` back along the translation
-`T ↦ T + b` gives `η_{c+b,r⁺}`. -/
+/-- *Translating recentres $`\eta_{c,r^+}`*: pulling $`\eta_{c,r^+}` back along the translation
+$`T \mapsto T + b` gives $`\eta_{c+b,r^+}`. -/
 theorem comap_taylorHom_discPointAbove {b c : K} (hb : ‖b‖ ≤ 1) (hc : ‖c‖ ≤ 1)
     (hcb : ‖c + b‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1) :
     comap (taylorHom (fun _ ↦ b) fun _ ↦ isPowerBounded_iff_norm_le_one.mpr hb)
@@ -577,8 +591,8 @@ theorem comap_taylorHom_discPointAbove {b c : K} (hb : ‖b‖ ≤ 1) (hc : ‖c
   -- the tuple `(fun _ ↦ c) + (fun _ ↦ b)` is `fun _ ↦ c + b` by definition of `Pi.add`
   rfl
 
-/-- **Translating recentres `η_{c,r⁻}`**: pulling `η_{c,r⁻}` back along the translation
-`T ↦ T + b` gives `η_{c+b,r⁻}`. -/
+/-- *Translating recentres $`\eta_{c,r^-}`*: pulling $`\eta_{c,r^-}` back along the translation
+$`T \mapsto T + b` gives $`\eta_{c+b,r^-}`. -/
 theorem comap_taylorHom_discPointBelow {b c : K} (hb : ‖b‖ ≤ 1) (hc : ‖c‖ ≤ 1)
     (hcb : ‖c + b‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     comap (taylorHom (fun _ ↦ b) fun _ ↦ isPowerBounded_iff_norm_le_one.mpr hb)
@@ -588,9 +602,9 @@ theorem comap_taylorHom_discPointBelow {b c : K} (hb : ‖b‖ ≤ 1) (hc : ‖c
   -- the tuple `(fun _ ↦ c) + (fun _ ↦ b)` is `fun _ ↦ c + b` by definition of `Pi.add`
   rfl
 
-/-- **`η_{a,r⁺}` is `η_{s⁺}` exactly when `r = s` and `‖a‖ ≤ r`.** If `‖a‖ > r`, then `η_{a,r⁺}`
-finds `T - a` strictly smaller than the constant `a`, while `η_{s⁺}` finds `a`, a monomial of
-`T - a`, at most `T - a`. -/
+/-- *$`\eta_{a,r^+}` is $`\eta_{s^+}` exactly when $`r = s` and $`\|a\| \le r`.* If $`\|a\| > r`,
+then $`\eta_{a,r^+}` finds $`T - a` strictly smaller than the constant {lean}`a`, while
+$`\eta_{s^+}` finds {lean}`a`, a monomial of $`T - a`, at most $`T - a`. -/
 theorem discPointAbove_eq_gaussPointAbove_iff {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r)
     (hr₁ : r < 1) (hs₀ : 0 < s) (hs₁ : s < 1) :
     discPointAbove a ha hr₀ hr₁ = gaussPointAbove hs₀ hs₁ ↔ r = s ∧ ‖a‖ ≤ r := by
@@ -628,9 +642,9 @@ theorem discPointAbove_eq_gaussPointAbove_iff {a : K} (ha : ‖a‖ ≤ 1) (hr�
     exact hlt
   exact ⟨(gaussPointAbove_inj hr₀ hr₁ hs₀ hs₁).mp ((hrec har).symm.trans h), har⟩
 
-/-- **`η_{a,r⁻}` is `η_{s⁻}` exactly when `r = s` and `‖a‖ < r`.** If `‖a‖ ≥ r`, then `η_{a,r⁻}`
-finds `T - a` strictly smaller than the constant `a`, while `η_{s⁻}` finds `a`, a monomial of
-`T - a`, at most `T - a`. -/
+/-- *$`\eta_{a,r^-}` is $`\eta_{s^-}` exactly when $`r = s` and $`\|a\| < r`.* If $`\|a\| \ge r`,
+then $`\eta_{a,r^-}` finds $`T - a` strictly smaller than the constant {lean}`a`, while
+$`\eta_{s^-}` finds {lean}`a`, a monomial of $`T - a`, at most $`T - a`. -/
 theorem discPointBelow_eq_gaussPointBelow_iff {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r)
     (hr₁ : r ≤ 1) (hs₀ : 0 < s) (hs₁ : s ≤ 1) :
     discPointBelow a ha hr₀ hr₁ = gaussPointBelow hs₀ hs₁ ↔ r = s ∧ ‖a‖ < r := by
@@ -670,9 +684,9 @@ theorem discPointBelow_eq_gaussPointBelow_iff {a : K} (ha : ‖a‖ ≤ 1) (hr�
     · exact not_closedDiscGaussValuationBelow_weightedC_le hr₀ hr₁ heq.symm (key.mpr hmono)
   exact ⟨(gaussPointBelow_inj hr₀ hr₁ hs₀ hs₁).mp ((hrec har).symm.trans h), har⟩
 
-/-- **`η_{a,r⁺}` depends only on the closed disc `D(a, r)`**: for `‖a‖, ‖b‖ ≤ 1`,
-`η_{a,r⁺} = η_{b,s⁺}` if and only if `r = s` and `‖a - b‖ ≤ r`, that is, if and only if
-`η_{a,r} = η_{b,s}` (`TauCeti.ValuationSpectrum.discPoint_eq_discPoint_iff`). -/
+/-- *$`\eta_{a,r^+}` depends only on the closed disc $`D(a, r)`*: for $`\|a\|, \|b\| \le 1`,
+$`\eta_{a,r^+} = \eta_{b,s^+}` if and only if $`r = s` and $`\|a - b\| \le r`, that is, if and only
+if $`\eta_{a,r} = \eta_{b,s}` ({name}`TauCeti.ValuationSpectrum.discPoint_eq_discPoint_iff`). -/
 theorem discPointAbove_eq_discPointAbove_iff {a b : K} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1)
     (hr₀ : 0 < r) (hr₁ : r < 1) (hs₀ : 0 < s) (hs₁ : s < 1) :
     discPointAbove a ha hr₀ hr₁ = discPointAbove b hb hs₀ hs₁ ↔ r = s ∧ ‖a - b‖ ≤ r := by
@@ -688,9 +702,10 @@ theorem discPointAbove_eq_discPointAbove_iff {a b : K} (ha : ‖a‖ ≤ 1) (hb 
     comap_taylorHom_discPointAbove hb' hb (by simp), ← Subtype.ext_iff, ← Subtype.ext_iff]
   simp only [← sub_eq_add_neg, sub_self, discPointAbove_zero]
 
-/-- **`η_{a,r⁻}` depends only on the open disc `D°(a, r)`**: for `‖a‖, ‖b‖ ≤ 1`,
-`η_{a,r⁻} = η_{b,s⁻}` if and only if `r = s` and `‖a - b‖ < r`. So the open discs of radius `r`
-inside `D(a, r)` give pairwise distinct points `η_{b,r⁻}`, all specializations of `η_{a,r}`. -/
+/-- *$`\eta_{a,r^-}` depends only on the open disc $`D^\circ(a, r)`*: for $`\|a\|, \|b\| \le 1`,
+$`\eta_{a,r^-} = \eta_{b,s^-}` if and only if $`r = s` and $`\|a - b\| < r`. So the open discs of
+radius {lean}`r` inside $`D(a, r)` give pairwise distinct points $`\eta_{b,r^-}`, all
+specializations of $`\eta_{a,r}`. -/
 theorem discPointBelow_eq_discPointBelow_iff {a b : K} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1)
     (hr₀ : 0 < r) (hr₁ : r ≤ 1) (hs₀ : 0 < s) (hs₁ : s ≤ 1) :
     discPointBelow a ha hr₀ hr₁ = discPointBelow b hb hs₀ hs₁ ↔ r = s ∧ ‖a - b‖ < r := by
@@ -706,21 +721,21 @@ theorem discPointBelow_eq_discPointBelow_iff {a b : K} (ha : ‖a‖ ≤ 1) (hb 
     comap_taylorHom_discPointBelow hb' hb (by simp), ← Subtype.ext_iff, ← Subtype.ext_iff]
   simp only [← sub_eq_add_neg, sub_self, discPointBelow_zero]
 
-/-- **`η_{a,r⁺}` is a specialization of `η_{a,r}`**, as `η_{r⁺}` is of `η_r`: pullback along the
-translation is continuous. -/
+/-- *$`\eta_{a,r^+}` is a specialization of $`\eta_{a,r}`*, as $`\eta_{r^+}` is of $`\eta_r`:
+pullback along the translation is continuous. -/
 theorem discPoint_specializes_discPointAbove (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1) :
     discPoint a ha hr₀ hr₁.le ⤳ discPointAbove a ha hr₀ hr₁ :=
   (((gaussPoint_specializes_gaussPointAbove hr₀ hr₁).map (Homeomorph.continuous _)).map
     (continuous_spaComap _ _ _ _ _)).map (Homeomorph.continuous _)
 
-/-- **`η_{a,r⁻}` is a specialization of `η_{a,r}`**, as `η_{r⁻}` is of `η_r`: pullback along the
-translation is continuous. -/
+/-- *$`\eta_{a,r^-}` is a specialization of $`\eta_{a,r}`*, as $`\eta_{r^-}` is of $`\eta_r`:
+pullback along the translation is continuous. -/
 theorem discPoint_specializes_discPointBelow (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     discPoint a ha hr₀ hr₁ ⤳ discPointBelow a ha hr₀ hr₁ :=
   (((gaussPoint_specializes_gaussPointBelow hr₀ hr₁).map (Homeomorph.continuous _)).map
     (continuous_spaComap _ _ _ _ _)).map (Homeomorph.continuous _)
 
-/-- **`η_{a,r⁺}` is not `η_{a,r}`** when `r` is the norm of an element of `K`. -/
+/-- *$`\eta_{a,r^+}` is not $`\eta_{a,r}`* when {lean}`r` is the norm of an element of {lean}`K`. -/
 theorem discPointAbove_ne_discPoint (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1)
     (hr : ∃ c : K, ‖c‖ = r) : discPointAbove a ha hr₀ hr₁ ≠ discPoint a ha hr₀ hr₁.le := by
   intro h
@@ -731,7 +746,7 @@ theorem discPointAbove_ne_discPoint (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r)
   simp only [add_neg_cancel, discPointAbove_zero, discPoint_zero] at hA
   exact gaussPointAbove_ne_gaussPoint hr₀ hr₁ hr (Subtype.ext hA.symm)
 
-/-- **`η_{a,r⁻}` is not `η_{a,r}`** when `r` is the norm of an element of `K`. -/
+/-- *$`\eta_{a,r^-}` is not $`\eta_{a,r}`* when {lean}`r` is the norm of an element of {lean}`K`. -/
 theorem discPointBelow_ne_discPoint (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (hr : ∃ c : K, ‖c‖ = r) : discPointBelow a ha hr₀ hr₁ ≠ discPoint a ha hr₀ hr₁ := by
   intro h
@@ -742,7 +757,8 @@ theorem discPointBelow_ne_discPoint (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r)
   simp only [add_neg_cancel, discPointBelow_zero, discPoint_zero] at hB
   exact gaussPointBelow_ne_gaussPoint hr₀ hr₁ hr (Subtype.ext hB.symm)
 
-/-- **`η_{a,r⁻}` and `η_{a,r⁺}` are distinct** when `r` is the norm of an element of `K`. -/
+/-- *$`\eta_{a,r^-}` and $`\eta_{a,r^+}` are distinct* when {lean}`r` is the norm of an element of
+{lean}`K`. -/
 theorem discPointBelow_ne_discPointAbove (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1)
     (hr : ∃ c : K, ‖c‖ = r) : discPointBelow a ha hr₀ hr₁.le ≠ discPointAbove a ha hr₀ hr₁ := by
   intro h
@@ -753,7 +769,7 @@ theorem discPointBelow_ne_discPointAbove (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0
   simp only [add_neg_cancel, discPointBelow_zero, discPointAbove_zero] at hB
   exact gaussPointBelow_ne_gaussPointAbove hr₀ hr₁ hr (Subtype.ext hB.symm)
 
-/-- **The support of `η_{a,r⁺}` is trivial.** -/
+/-- *The support of $`\eta_{a,r^+}` is trivial.* -/
 @[simp]
 theorem supp_discPointAbove (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1) :
     (discPointAbove a ha hr₀ hr₁).val.supp = ⊥ :=
@@ -762,7 +778,7 @@ theorem supp_discPointAbove (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ 
       closedDiscGaussValuationAbove_eq_zero_iff, map_eq_zero_iff _ (taylorHom_injective _ _),
       Ideal.mem_bot]
 
-/-- **The support of `η_{a,r⁻}` is trivial.** -/
+/-- *The support of $`\eta_{a,r^-}` is trivial.* -/
 @[simp]
 theorem supp_discPointBelow (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     (discPointBelow a ha hr₀ hr₁).val.supp = ⊥ :=
@@ -771,13 +787,13 @@ theorem supp_discPointBelow (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ 
       closedDiscGaussValuationBelow_eq_zero_iff, map_eq_zero_iff _ (taylorHom_injective _ _),
       Ideal.mem_bot]
 
-/-- **The points `η_{a,r⁺}` are not classical points.** -/
+/-- *The points $`\eta_{a,r^+}` are not classical points.* -/
 theorem discPointAbove_ne_classicalPoint (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1)
     (x : spa (powerBoundedSubring K)) (b : Fin 1 → K) (hb : ∀ i, IsPowerBounded (b i)) :
     discPointAbove a ha hr₀ hr₁ ≠ classicalPoint x b hb :=
   ne_classicalPoint_of_supp_eq_bot _ (supp_discPointAbove a ha hr₀ hr₁) x b hb
 
-/-- **The points `η_{a,r⁻}` are not classical points.** -/
+/-- *The points $`\eta_{a,r^-}` are not classical points.* -/
 theorem discPointBelow_ne_classicalPoint (a : K) (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (x : spa (powerBoundedSubring K)) (b : Fin 1 → K) (hb : ∀ i, IsPowerBounded (b i)) :
     discPointBelow a ha hr₀ hr₁ ≠ classicalPoint x b hb :=

@@ -13,59 +13,65 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SheafyRi
 
 import TauCeti.RingTheory.Localization.Away.Gluing
 import TauCeti.Topology.Category.TopCommRingCat.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete Huber pairs are sheafy
 
-Let `A` be a ring with the discrete topology and `A⁺ ⊆ A` a subring. Then the presentation-limit
-structure presheaf of `X = Spa(A, A⁺)` is a sheaf of complete separated topological rings, and a
-discrete Huber ring is sheafy in the sense of Wedhorn's Definition 8.26. This is Wedhorn's
-Theorem 8.28 in case (c).
+Let $`A` be a ring with the discrete topology and $`A^+ \subseteq A` a subring. Then the
+presentation-limit structure presheaf of $`X = \operatorname{Spa}(A, A^+)` is a sheaf of complete
+separated topological rings, and a discrete Huber ring is sheafy in the sense of Wedhorn's
+Definition 8.26. This is Wedhorn's Theorem 8.28 in case (c).
 
-On a rational subset `R(T/s)` the sections are the localisation `A_s`, with the discrete topology
-(`presentationLimitRingEquivOfDiscreteTopology`, `discreteTopology_presentationLimit_spaBasicOpen`),
-and restriction to a smaller rational subset `R(T'/s')` is the localisation map `A_s → A_{s'}`
-(`presentationLimitRingEquivOfDiscreteTopology_presentationLimitMap`), which exists because `s`
-is a unit of `A_{s'}`. If rational subsets `R(Tᵢ/σᵢ)` cover `R(T/s)`, then the `σᵢ` generate the
-unit ideal of `A_s`, since every prime of a discrete ring is open and its trivial valuation is a
-point of `X` (`TauCeti.ValuationSpectrum.span_eq_top_of_rationalSubset_subset_iUnion`). So the
-gluing condition for this cover is the sheaf property of the structure sheaf of `Spec A_s` for
-the cover by the basic opens `D(σᵢ)`
-(`IsLocalization.Away.existsUnique_forall_eq_of_span_eq_top`). For the topology, a rational
-subset is quasi-compact, so finitely many members of the cover already separate sections; as all
-the rings of sections are discrete, the sections over `R(T/s)` then carry the topology induced by
-restriction to the cover. Gluing along rational covers of rational subsets is the sheaf condition
-on the basis of rational subsets, and so on all opens
-(`TauCeti.ValuationSpectrum.isSheaf_rational_comp_of_isSheafFor_ofArrows`,
-`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_of_isSheaf_rational`).
+On a rational subset $`R(T/s)` the sections are the localisation $`A_s`, with the discrete topology
+({forward (full := TauCeti.ValuationSpectrum.presentationLimitRingEquivOfDiscreteTopology)}`presentationLimitRingEquivOfDiscreteTopology`,
+{forward (full := TauCeti.ValuationSpectrum.discreteTopology_presentationLimit_spaBasicOpen)}`discreteTopology_presentationLimit_spaBasicOpen`),
+and restriction to a smaller rational subset $`R(T'/s')` is the localisation map $`A_s \to A_{s'}`
+({forward (full := TauCeti.ValuationSpectrum.presentationLimitRingEquivOfDiscreteTopology_presentationLimitMap)}`presentationLimitRingEquivOfDiscreteTopology_presentationLimitMap`),
+which exists because $`s` is a unit of $`A_{s'}`. If rational subsets $`R(T_i/\sigma_i)` cover
+$`R(T/s)`, then the $`\sigma_i` generate the unit ideal of $`A_s`, since every prime of a discrete
+ring is open and its trivial valuation is a point of $`X`
+({name}`TauCeti.ValuationSpectrum.span_eq_top_of_rationalSubset_subset_iUnion`). So the gluing
+condition for this cover is the sheaf property of the structure sheaf of $`\operatorname{Spec} A_s`
+for the cover by the basic opens $`D(\sigma_i)`
+({name}`IsLocalization.Away.existsUnique_forall_eq_of_span_eq_top`). For the topology, a rational
+subset is quasi-compact, so finitely many members of the cover already separate sections; as all the
+rings of sections are discrete, the sections over $`R(T/s)` then carry the topology induced by
+restriction to the cover. Gluing along rational covers of rational subsets is the sheaf condition on
+the basis of rational subsets, and so on all opens
+({name}`TauCeti.ValuationSpectrum.isSheaf_rational_comp_of_isSheafFor_ofArrows`,
+{name}`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_of_isSheaf_rational`).
 
 No noetherian or finiteness hypothesis is needed: unlike the Tate case, completing the
-localisation `A_s` does not change it.
+localisation $`A_s` does not change it.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.presentationLimitRingEquivOfDiscreteTopology`: over a discrete ring,
-  the sections over `R(T/s)` are the localisation `A_s`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitRingEquivOfDiscreteTopology`: over a discrete
+  ring, the sections over $`R(T/s)` are the localisation $`A_s`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.coe_presentationLimitRingEquivOfDiscreteTopology_apply`: read in the
-  completion `A⟨T/s⟩`, this identification is the projection of the presentation limit.
-* `TauCeti.ValuationSpectrum.presentationLimitRingEquivOfDiscreteTopology_presentationLimitMap`:
+* {forward}`TauCeti.ValuationSpectrum.coe_presentationLimitRingEquivOfDiscreteTopology_apply`: read
+  in the completion $`A\langle T/s\rangle`, this identification is the projection of the
+  presentation limit.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitRingEquivOfDiscreteTopology_presentationLimitMap`:
   under these identifications, restriction between rational subsets is the localisation map.
-* `TauCeti.ValuationSpectrum.discreteTopology_presentationLimit_spaBasicOpen`: the sections over
-  `R(T/s)` form a discrete ring.
-* `TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_of_discreteTopology`: over a
+* {forward}`TauCeti.ValuationSpectrum.discreteTopology_presentationLimit_spaBasicOpen`: the sections
+  over $`R(T/s)` form a discrete ring.
+* {forward}`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_of_discreteTopology`: over a
   discrete ring, the presentation-limit structure presheaf is a sheaf of complete separated
   topological rings.
-* `TauCeti.Huber.isSheafyForEveryPresentation_of_discreteTopology`: every ring of integral elements
-  of a discrete ring satisfies `TauCeti.Huber.IsSheafyForEveryPresentation`.
-* `TauCeti.Huber.isSheafyRing_of_discreteTopology`: a discrete Huber ring is sheafy.
+* {forward}`TauCeti.Huber.isSheafyForEveryPresentation_of_discreteTopology`: every ring of integral
+  elements of a discrete ring satisfies {name}`TauCeti.Huber.IsSheafyForEveryPresentation`.
+* {forward}`TauCeti.Huber.isSheafyRing_of_discreteTopology`: a discrete Huber ring is sheafy.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 8.2(1), Definition
-  8.26 and Theorem 8.28, case (c).
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 8.2(1),
+  Definition 8.26 and Theorem 8.28, case (c).
 -/
 
 public section
@@ -83,10 +89,11 @@ variable {A : Type v} [CommRing A] [TopologicalSpace A] [DiscreteTopology A]
 
 /-! ### Sections over a rational subset -/
 
-/-- **Over a discrete ring, the sections over `R(T/s)` are `A_s`.** The presentation limit over
-the rational subset `R(T/s)` of `Spa(A, A⁺)` is the completed localisation `A⟨T/s⟩`
-(`presentationLimitRationalIso`), which for a discrete ring is the localisation `A_s` itself
-(`TauCeti.Huber.PairOfDefinition.completionLocEquivOfDiscreteTopology`). -/
+/-- *Over a discrete ring, the sections over $`R(T/s)` are $`A_s`.* The presentation limit over the
+rational subset $`R(T/s)` of $`\operatorname{Spa}(A, A^+)` is the completed localisation
+$`A\langle T/s\rangle` ({name}`presentationLimitRationalIso`), which for a discrete ring is the
+localisation $`A_s` itself
+({name}`TauCeti.Huber.PairOfDefinition.completionLocEquivOfDiscreteTopology`). -/
 noncomputable def presentationLimitRingEquivOfDiscreteTopology (T : Finset A) (s : A) :
     presentationLimit (P := P) Aplus (spaBasicOpen Aplus T s) ≃+* Localization.Away s :=
   let p : Presentation P := ⟨T, s, hasDenominatorPower_of_discreteTopology P T s _⟩
@@ -103,9 +110,10 @@ noncomputable def presentationLimitRingEquivOfDiscreteTopology (T : Finset A) (s
     (completionLocEquivOfDiscreteTopology P T s _ p.hasDenominatorPower).symm.bijective.comp
       (bijective_presentationLimitRationalIso_hom Aplus hAplus p (isOpen_discrete _))
 
-/-- **The image of a section in `A_s` is its projection to `A⟨T/s⟩`.** Read in the completion
-`A⟨T/s⟩` of `A_s`, `presentationLimitRingEquivOfDiscreteTopology` is the projection of the
-presentation limit onto the completed localisation (`presentationLimitRationalIso`). -/
+/-- *The image of a section in $`A_s` is its projection to $`A\langle T/s\rangle`.* Read in the
+completion $`A\langle T/s\rangle` of $`A_s`, {name}`presentationLimitRingEquivOfDiscreteTopology` is
+the projection of the presentation limit onto the completed localisation
+({name}`presentationLimitRationalIso`). -/
 theorem coe_presentationLimitRingEquivOfDiscreteTopology_apply (T : Finset A) (s : A)
     (x : presentationLimit (P := P) Aplus (spaBasicOpen Aplus T s)) :
     letI := locUniformSpace P T s _ (hasDenominatorPower_of_discreteTopology P T s
@@ -128,10 +136,11 @@ theorem coe_presentationLimitRingEquivOfDiscreteTopology_apply (T : Finset A) (s
   rw [← completionLocEquivOfDiscreteTopology_apply P T s _ p.hasDenominatorPower]
   exact RingEquiv.apply_symm_apply _ _
 
-/-- **Over a discrete ring, restriction is the localisation map.** If `R(T'/s') ⊆ R(T/s)`, then
-`s` is a unit of `A_{s'}`, and under `presentationLimitRingEquivOfDiscreteTopology` restriction of
-sections from `R(T/s)` to `R(T'/s')` is the localisation map `A_s → A_{s'}`. This is Wedhorn's
-comparison map of Proposition 8.2(1) for a discrete ring. -/
+/-- *Over a discrete ring, restriction is the localisation map.* If $`R(T'/s') \subseteq R(T/s)`,
+then {lean}`s` is a unit of $`A_{s'}`, and under
+{name}`presentationLimitRingEquivOfDiscreteTopology` restriction of sections from $`R(T/s)` to
+$`R(T'/s')` is the localisation map $`A_s \to A_{s'}`. This is Wedhorn's comparison map of
+Proposition 8.2(1) for a discrete ring. -/
 @[simp]
 theorem presentationLimitRingEquivOfDiscreteTopology_presentationLimitMap {T T' : Finset A}
     {s s' : A} (h : spaBasicOpen Aplus T' s' ≤ spaBasicOpen Aplus T s)
@@ -189,9 +198,9 @@ theorem presentationLimitRingEquivOfDiscreteTopology_presentationLimitMap {T T' 
       p.hasDenominatorPower T' s' _ q.hasDenominatorPower hsub,
     coe_presentationLimitRingEquivOfDiscreteTopology_apply P Aplus T s x]
 
-/-- **Over a discrete ring, the sections over `R(T/s)` form a discrete ring.** They are
-homeomorphic to `A⟨T/s⟩`, which is discrete
-(`TauCeti.Huber.PairOfDefinition.discreteTopology_completion_locUniformSpace`). -/
+/-- *Over a discrete ring, the sections over $`R(T/s)` form a discrete ring.* They are
+homeomorphic to $`A\langle T/s\rangle`, which is discrete
+({name}`TauCeti.Huber.PairOfDefinition.discreteTopology_completion_locUniformSpace`). -/
 theorem discreteTopology_presentationLimit_spaBasicOpen (T : Finset A) (s : A) :
     DiscreteTopology (presentationLimit (P := P) Aplus (spaBasicOpen Aplus T s)) := by
   let p : Presentation P := ⟨T, s, hasDenominatorPower_of_discreteTopology P T s _⟩
@@ -208,8 +217,9 @@ theorem discreteTopology_presentationLimit_spaBasicOpen (T : Finset A) (s : A) :
 
 /-! ### Gluing along rational covers -/
 
-/-- Over a discrete ring, if rational subsets `R(T'ᵢ/σᵢ)` cover `R(T/s)`, the `σᵢ` generate the
-unit ideal of `A_s`: this is `span_eq_top_of_rationalSubset_subset_iUnion` for opens. -/
+/-- Over a discrete ring, if rational subsets $`R(T'_i/\sigma_i)` cover $`R(T/s)`, the $`\sigma_i`
+generate the unit ideal of $`A_s`: this is {name}`span_eq_top_of_rationalSubset_subset_iUnion` for
+opens. -/
 private theorem span_eq_top_of_iSup_spaBasicOpen_eq {T : Finset A} {s : A} {ι : Type*}
     {T' : ι → Finset A} {σ : ι → A}
     (hcov : ⨆ i, spaBasicOpen Aplus (T' i) (σ i) = spaBasicOpen Aplus T s) :
@@ -222,9 +232,9 @@ private theorem span_eq_top_of_iSup_spaBasicOpen_eq {T : Finset A} {s : A} {ι :
   obtain ⟨i, hi⟩ := hv'
   exact Set.mem_iUnion.mpr ⟨i, mem_spaBasicOpen.mp hi⟩
 
-/-- Over a discrete ring, sections over the members of a cover of `R(T/s)` by rational subsets
-`R(T'ᵢ/σᵢ)` that agree on the pairwise overlaps are the restrictions of a unique section over
-`R(T/s)`. -/
+/-- Over a discrete ring, sections over the members of a cover of $`R(T/s)` by rational subsets
+$`R(T'_i/\sigma_i)` that agree on the pairwise overlaps are the restrictions of a unique section
+over $`R(T/s)`. -/
 private theorem existsUnique_presentationLimitMap_eq {T : Finset A} {s : A} {ι : Type*}
     {T' : ι → Finset A} {σ : ι → A}
     (hcov : ⨆ i, spaBasicOpen Aplus (T' i) (σ i) = spaBasicOpen Aplus T s)
@@ -282,8 +292,8 @@ private theorem existsUnique_presentationLimitMap_eq {T : Finset A} {s : A} {ι 
   · rw [RingEquiv.apply_symm_apply]
     exact hbu _ fun i ↦ by rw [← hρ, ha]
 
-/-- Over a discrete ring, sections over `R(T/s)` carry the topology induced by restriction to a
-cover by rational subsets. As `R(T/s)` is quasi-compact, finitely many members of the cover already
+/-- Over a discrete ring, sections over $`R(T/s)` carry the topology induced by restriction to a
+cover by rational subsets. As $`R(T/s)` is quasi-compact, finitely many members of the cover already
 separate sections, and all the rings of sections are discrete. -/
 private theorem isInducing_presentationLimitMap {T : Finset A} {s : A} {ι : Type*}
     {T' : ι → Finset A} {σ : ι → A}
@@ -347,10 +357,10 @@ private theorem isSheafFor_ofArrows_spaRationalOpens {W : Opens ↥(spa Aplus)}
 
 /-! ### Sheafiness -/
 
-/-- **Wedhorn's Theorem 8.28(c) for a pair: the structure presheaf of a discrete Huber pair is a
-sheaf.** Let `A` be a ring with the discrete topology, `P` a pair of definition and `A⁺` any
-subring of `A`. Then the presentation-limit structure presheaf of `Spa(A, A⁺)` is a sheaf of
-complete separated topological rings on all opens. -/
+/-- *Wedhorn's Theorem 8.28(c) for a pair: the structure presheaf of a discrete Huber pair is a
+sheaf.* Let {lean}`A` be a ring with the discrete topology, {lean}`P` a pair of definition and
+$`A^+` any subring of {lean}`A`. Then the presentation-limit structure presheaf of
+$`\operatorname{Spa}(A, A^+)` is a sheaf of complete separated topological rings on all opens. -/
 theorem isSheaf_presentationLimitPresheaf_of_discreteTopology :
     Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Aplus))
       (presentationLimitPresheaf P Aplus) := by
@@ -366,17 +376,17 @@ namespace TauCeti.Huber
 
 open TauCeti.ValuationSpectrum
 
-/-- **Discrete Huber pairs are sheafy**: every ring of integral elements `A⁺` of a discrete ring
-`A` satisfies `TauCeti.Huber.IsSheafyForEveryPresentation`, so the structure presheaf of
-`Spa(A, A⁺)` is a sheaf of complete separated topological rings. This is Wedhorn's
-Theorem 8.28(c) for the pair `(A, A⁺)`. -/
+/-- *Discrete Huber pairs are sheafy*: every ring of integral elements $`A^+` of a discrete ring
+{lean}`A` satisfies {name}`TauCeti.Huber.IsSheafyForEveryPresentation`, so the structure presheaf of
+$`\operatorname{Spa}(A, A^+)` is a sheaf of complete separated topological rings. This is Wedhorn's
+Theorem 8.28(c) for the pair $`(A, A^+)`. -/
 theorem isSheafyForEveryPresentation_of_discreteTopology {A : Type v} [CommRing A]
     [TopologicalSpace A] [DiscreteTopology A] {Aplus : Subring A}
     (hAplus : IsRingOfIntegralElements Aplus) : IsSheafyForEveryPresentation Aplus :=
   ⟨hAplus, fun P _ ↦ isSheaf_presentationLimitPresheaf_of_discreteTopology P Aplus⟩
 
-/-- **A discrete Huber ring is sheafy** in the sense of Wedhorn's Definition 8.26
-(`TauCeti.Huber.IsSheafyRing`). This is Wedhorn's Theorem 8.28(c). -/
+/-- *A discrete Huber ring is sheafy* in the sense of Wedhorn's Definition 8.26
+({name}`TauCeti.Huber.IsSheafyRing`). This is Wedhorn's Theorem 8.28(c). -/
 theorem isSheafyRing_of_discreteTopology {A : Type v} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [DiscreteTopology A] : IsSheafyRing A := by
   have _ : DiscreteUniformity A := IsRightUniformAddGroup.discreteUniformity

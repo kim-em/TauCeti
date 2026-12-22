@@ -11,17 +11,19 @@ public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 import TauCeti.AlgebraicGeometry.AdicSpace.Cont.DominatingUnit
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
 
+set_option doc.verso true
+
 /-!
 # The open unit disc is not quasi-compact
 
-For any scalar `c`, `discExhaustion c n` is the subset `|T|^(n+1) ≤ |c| ≠ 0` of the
-closed unit disc, and `discExhaustionUnion c` is their increasing open union. For a
-pseudouniformiser `c`, this union is the underlying open unit disc. Over `ℚ_[p]`, taking
-`c = p` gives the usual exhaustion. This file constructs subsets and proves topological
-properties; it does not construct their coordinate rings or their adic-space structures.
+For any scalar $`c`, $`\operatorname{discExhaustion}(c, n)` is the subset $`|T|^{n+1} \le |c| \ne 0`
+of the closed unit disc, and $`\operatorname{discExhaustionUnion}(c)` is their increasing open
+union. For a pseudouniformiser $`c`, this union is the underlying open unit disc. Over
+$`\mathbb{Q}_p`, taking $`c = p` gives the usual exhaustion. This file constructs subsets and proves
+topological properties; it does not construct their coordinate rings or their adic-space structures.
 
-Over an ultrametric normed field, for `c ≠ 0` and `‖c‖ < 1`, the Gauss points in the union
-are exactly those of radii `0 < r < 1`. Every compact subset is contained in one exhaustion
+Over an ultrametric normed field, for $`c \ne 0` and $`\|c\| < 1`, the Gauss points in the union
+are exactly those of radii $`0 < r < 1`. Every compact subset is contained in one exhaustion
 member, but Gauss points with radii sufficiently close to one escape that member.
 Consequently the union is not quasi-compact and cannot be homeomorphic to an affinoid
 adic spectrum.
@@ -33,10 +35,12 @@ assumption is needed for these topological statements.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Example 7.57.
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §9.1, for the open unit disc.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Example 7.57.
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §9.1, for the open unit disc.
 
-The non-quasi-compactness argument uses `gaussPoint` and its valuation computation rules.
+The non-quasi-compactness argument uses
+{name (full := TauCeti.ValuationSpectrum.gaussPoint)}`gaussPoint` and its valuation computation
+rules.
 -/
 
 public section
@@ -56,7 +60,7 @@ local notation "𝒯" => weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set
 local notation "T" => weightedX (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight 0
 local notation "C" => weightedC (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight
 
-/-- The `n`-th rational subset `|T|^(n+1) ≤ |c| ≠ 0` of the closed unit disc. -/
+/-- The {lean}`n`-th rational subset $`|T|^{n+1} \le |c| \ne 0` of the closed unit disc. -/
 noncomputable def discExhaustion (c : K) (n : ℕ) : Set (closedPolydisc 1 K) :=
   Subtype.val ⁻¹' basicOpen (T ^ (n + 1)) (C c)
 
@@ -72,8 +76,9 @@ theorem isOpen_discExhaustion (c : K) (n : ℕ) : IsOpen (discExhaustion c n) :=
   (isOpen_basicOpen _ _).preimage continuous_subtypeVal
 
 open scoped Classical in
-/-- The exhaustion disc is the rational subset with numerators `T^(n+1), c` and denominator
-`c`. Including the denominator among the numerators makes its unit-ideal admissibility explicit. -/
+/-- The exhaustion disc is the rational subset with numerators $`T^{n+1}, c` and denominator
+{lean}`c`. Including the denominator among the numerators makes its unit-ideal admissibility
+explicit. -/
 theorem discExhaustion_eq_rationalSubset (c : K) (n : ℕ) :
     discExhaustion c n = Subtype.val ⁻¹'
       rationalSubset (powerBoundedSubring 𝒯) {T ^ (n + 1), C c} (C c) := by
@@ -107,7 +112,7 @@ theorem monotone_discExhaustion (c : K) : Monotone (discExhaustion c) := by
   exact ⟨(ValuativeRel.pow_vle_pow_of_vle_one hT (Nat.add_le_add_right hnm 1)).trans hv.1,
     hv.2⟩
 
-/-- The union of the rational subsets `|T|^(n+1) ≤ |c| ≠ 0`. For a pseudouniformiser `c`,
+/-- The union of the rational subsets $`|T|^{n+1} \le |c| \ne 0`. For a pseudouniformiser {lean}`c`,
 this is the underlying open unit disc; the definition allows arbitrary scalars. -/
 noncomputable def discExhaustionUnion (c : K) : Set (closedPolydisc 1 K) := ⋃ n, discExhaustion c n
 
@@ -116,7 +121,7 @@ theorem discExhaustionUnion_eq_iUnion (c : K) :
     discExhaustionUnion c = ⋃ n, discExhaustion c n := (rfl)
 
 /-- A point lies in the exhaustion union exactly when some positive power of its coordinate
-is dominated by the nonvanishing scalar `c`. -/
+is dominated by the nonvanishing scalar {lean}`c`. -/
 @[simp]
 theorem mem_discExhaustionUnion (c : K) (v : closedPolydisc 1 K) :
     v ∈ discExhaustionUnion c ↔ ∃ n, v ∈ discExhaustion c n := by
@@ -174,7 +179,8 @@ section NontriviallyNormedField
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
   [NonarchimedeanRing K]
 
-/-- The Gauss point of radius `r` lies in the `n`-th disc exactly when `r^(n+1) ≤ ‖c‖`. -/
+/-- The Gauss point of radius {lean}`r` lies in the {lean}`n`-th disc exactly when
+$`r^{n+1} \le \|c\|`. -/
 theorem gaussPoint_mem_discExhaustion_iff {r : ℝ} (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (c : K) (n : ℕ) :
     gaussPoint hr₀ hr₁ ∈ discExhaustion c n ↔ r ^ (n + 1) ≤ ‖c‖ ∧ c ≠ 0 := by
@@ -188,7 +194,7 @@ section NormedField
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] [NonarchimedeanRing K]
 
-/-- For `0 < ‖c‖ < 1`, the Gauss points in the exhaustion union are exactly those of radius
+/-- For $`0 < \|c\| < 1`, the Gauss points in the exhaustion union are exactly those of radius
  strictly less than one. -/
 theorem gaussPoint_mem_discExhaustionUnion_iff {r : ℝ} (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {c : K} (hc₀ : c ≠ 0) (hc₁ : ‖c‖ < 1) :

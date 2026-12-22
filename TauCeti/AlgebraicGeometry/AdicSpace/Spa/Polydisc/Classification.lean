@@ -12,93 +12,104 @@ import TauCeti.Algebra.Polynomial.Splits
 import TauCeti.Analysis.Normed.Field.Basic
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PowerBounded
 import TauCeti.RingTheory.Huber.Restricted.OneVariable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The points of the closed unit disc
 
-Let `K` be an algebraically closed complete nontrivially normed nonarchimedean field and
-`X = Spa (K⟨T⟩, K⟨T⟩°)` the closed unit disc. Wedhorn's Example 7.57 sorts the points of `X` into
-five types. This file recognises the points of types (2), (3) and (5) among all points of `X`, and
-proves that every point of `X` is of one of the five types.
+Let $`K` be an algebraically closed complete nontrivially normed nonarchimedean field and
+$`X = \operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)` the closed unit disc.
+Wedhorn's Example 7.57 sorts the points of $`X` into five types. This file recognises the points of
+types (2), (3) and (5) among all points of $`X`, and proves that every point of $`X` is of one of
+the five types.
 
-The points of types (2) and (3) are the Gauss points `η_{a,r}` of the discs
-`D(a, r) = {y : ‖y - a‖ ≤ r}` (`TauCeti.ValuationSpectrum.discPoint`). Next to each `η_{a,r}` sit
-the refined Gauss points `η_{a,r⁺}` and `η_{a,r⁻}` (`TauCeti.ValuationSpectrum.discPointAbove`,
-`TauCeti.ValuationSpectrum.discPointBelow`). For `r ∈ |Kˣ|` these are the rank-two points of
-type (5); for other radii they need not differ from `η_{a,r}`. This file characterises each of
-`η_{a,r}`, `η_{a,r⁺}` and `η_{a,r⁻}`, for every radius, among all points of `X` by the position of
-`x(T - a)` relative to the constants.
+The points of types (2) and (3) are the Gauss points $`\eta_{a,r}` of the discs
+$`D(a, r) = \{y : \|y - a\| \le r\}` ({name}`TauCeti.ValuationSpectrum.discPoint`). Next to each
+$`\eta_{a,r}` sit the refined Gauss points $`\eta_{a,r^+}` and $`\eta_{a,r^-}`
+({name}`TauCeti.ValuationSpectrum.discPointAbove`,
+{name}`TauCeti.ValuationSpectrum.discPointBelow`). For $`r \in |K^x|` these are the rank-two points
+of type (5); for other radii they need not differ from $`\eta_{a,r}`. This file characterises each
+of $`\eta_{a,r}`, $`\eta_{a,r^+}` and $`\eta_{a,r^-}`, for every radius, among all points of $`X` by
+the position of $`x(T - a)` relative to the constants.
 
-A point `x` is `η_{a,r}` exactly when
+A point $`x` is $`\eta_{a,r}` exactly when
 
-* `x(T - a) ≤ x(T - b)` for every `b ∈ D(a, r)`, so `a` minimises `b ↦ x(T - b)` on the disc, and
-* `x(T - a)` sits at `r` relative to the constants: `x(T - a) ≤ x(c)` exactly when `r ≤ ‖c‖`,
-  and `x(c) ≤ x(T - a)` exactly when `‖c‖ ≤ r`.
+* $`x(T - a) \le x(T - b)` for every $`b \in D(a, r)`, so $`a` minimises $`b \mapsto x(T - b)` on
+  the disc, and
+* $`x(T - a)` sits at $`r` relative to the constants: $`x(T - a) \le x(c)` exactly when
+  $`r \le \|c\|`, and $`x(c) \le x(T - a)` exactly when $`\|c\| \le r`.
 
-The second condition says that `x(T - a)` has the same position in the value group of `x` as the
-real number `r` among the norms of `K`. The first condition fails for the point `η_{b,s}` with
-`s < r = ‖b - a‖`, whose value on `T - a` is again `r`.
+The second condition says that $`x(T - a)` has the same position in the value group of $`x` as the
+real number $`r` among the norms of $`K`. The first condition fails for the point $`\eta_{b,s}` with
+$`s < r = \|b - a\|`, whose value on $`T - a` is again $`r`.
 
-A point `x` is `η_{a,r⁺}` exactly when `x(T - a) ≤ x(c)` holds for precisely the constants with
-`r < ‖c‖`, and `η_{a,r⁻}` exactly when `x(c) ≤ x(T - a)` holds for precisely the constants with
-`‖c‖ < r`. So `x(T - a)` lies infinitesimally above, respectively below, the constants of norm
-`r`. Since the norms of `K` are dense, these conditions make `x(T - a)` strictly larger or strictly
-smaller than every `x(c)`, and no minimality condition is needed: `x(T - b)` is then `x(T - a)`
-or `x(b - a)` by the ultrametric equality.
+A point $`x` is $`\eta_{a,r^+}` exactly when $`x(T - a) \le x(c)` holds for precisely the constants
+with $`r < \|c\|`, and $`\eta_{a,r^-}` exactly when $`x(c) \le x(T - a)` holds for precisely the
+constants with $`\|c\| < r`. So $`x(T - a)` lies infinitesimally above, respectively below, the
+constants of norm $`r`. Since the norms of $`K` are dense, these conditions make $`x(T - a)`
+strictly larger or strictly smaller than every $`x(c)`, and no minimality condition is needed:
+$`x(T - b)` is then $`x(T - a)` or $`x(b - a)` by the ultrametric equality.
 
-All three characterisations rest on one comparison. Suppose two points `x` and `y` compare
-`T - a` with every constant in the same way, `x(T - a)` and `y(T - a)` are nonzero, and there is
-a set `P` of centres with `x(T - b) = x(T - a)` for `b ∈ P` and `x(T - b) = x(b - a)` otherwise,
-and likewise for `y`. Over an algebraically closed field every polynomial is a constant times a
-product of linear factors `T - b`, so `x` and `y` take the values `x(c) x(T - a)^m` and
-`y(c) y(T - a)^m` on it, for the same `c` and `m`. Taking `m`-th roots in `K` shows that `x` and
-`y` compare these values in the same way. Polynomials are dense in `K⟨T⟩`
-(`TauCeti.Huber.denseRange_eval₂RingHom_weightedX`) and both points are continuous with trivial
-support, so `x = y` (`Valuation.IsContinuous.isEquiv_of_dense`). Trivial support holds because a
-point with nonzero support kills some `T - b`
-(`TauCeti.ValuationSpectrum.exists_weightedX_sub_weightedC_mem_supp`).
+All three characterisations rest on one comparison. Suppose two points $`x` and $`y` compare
+$`T - a` with every constant in the same way, $`x(T - a)` and $`y(T - a)` are nonzero, and there is
+a set $`P` of centres with $`x(T - b) = x(T - a)` for $`b \in P` and $`x(T - b) = x(b - a)`
+otherwise, and likewise for $`y`. Over an algebraically closed field every polynomial is a constant
+times a product of linear factors $`T - b`, so $`x` and $`y` take the values $`x(c) x(T - a)^m` and
+$`y(c) y(T - a)^m` on it, for the same $`c` and $`m`. Taking $`m`-th roots in $`K` shows that $`x`
+and $`y` compare these values in the same way. Polynomials are dense in $`K\langle T\rangle`
+({name}`TauCeti.Huber.denseRange_eval₂RingHom_weightedX`) and both points are continuous with
+trivial support, so $`x = y` ({name}`Valuation.IsContinuous.isEquiv_of_dense`). Trivial support
+holds because a point with nonzero support kills some $`T - b`
+({name}`TauCeti.ValuationSpectrum.exists_weightedX_sub_weightedC_mem_supp`).
 
-To see that the five types exhaust `X`, recall that a point with nonzero support is classical, of
-type (1) (`TauCeti.ValuationSpectrum.supp_ne_bot_iff_exists_eq_classicalPoint`). For a point `x`
-with trivial support and a centre `b` of the disc, let `ρ(b)` be the infimum of the norms of the
-constants `c` with `x(T - b) ≤ x(c)`: so `x(T - b)` lies above the constants of norm less than
-`ρ(b)` and below those of norm greater than `ρ(b)`. It is positive because `x` is continuous and
-does not vanish on `T - b`, and the ultrametric inequality gives `ρ(b) ≤ max(ρ(b'), ‖b - b'‖)`.
-If `ρ(b') < ρ(b)` then `x(T - b) = x(b - b')`, so `ρ(b) = ‖b - b'‖`.
+To see that the five types exhaust $`X`, recall that a point with nonzero support is classical, of
+type (1) ({name}`TauCeti.ValuationSpectrum.supp_ne_bot_iff_exists_eq_classicalPoint`). For a point
+$`x` with trivial support and a centre $`b` of the disc, let $`\rho(b)` be the infimum of the norms
+of the constants $`c` with $`x(T - b) \le x(c)`: so $`x(T - b)` lies above the constants of norm
+less than $`\rho(b)` and below those of norm greater than $`\rho(b)`. It is positive because $`x` is
+continuous and does not vanish on $`T - b`, and the ultrametric inequality gives
+$`\rho(b) \le \max(\rho(b'), \|b - b'\|)`. If $`\rho(b') < \rho(b)` then $`x(T - b) = x(b - b')`, so
+$`\rho(b) = \|b - b'\|`.
 
-* If `ρ` attains its infimum `r` at a centre `a`, compare `x(T - a)` with the constants of norm `r`.
-  If there are none, or `x(T - a)` equals their value, `x = η_{a,r}`, unless some `x(T - b)` with
-  `‖b - a‖ ≤ r` is smaller; such an `x(T - b)` lies just below the constants of norm `r`, and
-  `x = η_{b,r⁻}`. If `x(T - a)` lies strictly below or above them, `x = η_{a,r⁻}` or `η_{a,r⁺}`.
-* Otherwise choose centres `aₙ` along which `ρ` decreases strictly to its infimum. The discs
-  `D(aₙ, ρ(aₙ))` decrease, have radius `ρ(aₙ) = ‖aₙ - aₙ₊₁‖`, and have no common point in `K`,
-  since every centre `b` has `ρ(b) > ρ(aₙ)` for some `n`. On `T - b` both `x` and the point
-  attached to these discs take the value of the constant `b - aₙ`, so they are equal.
+* If $`\rho` attains its infimum $`r` at a centre $`a`, compare $`x(T - a)` with the constants of
+  norm $`r`. If there are none, or $`x(T - a)` equals their value, $`x = \eta_{a,r}`, unless some
+  $`x(T - b)` with $`\|b - a\| \le r` is smaller; such an $`x(T - b)` lies just below the constants
+  of norm $`r`, and $`x = \eta_{b,r^-}`. If $`x(T - a)` lies strictly below or above them,
+  $`x = \eta_{a,r^-}` or $`\eta_{a,r^+}`.
+* Otherwise choose centres $`a_n` along which $`\rho` decreases strictly to its infimum. The discs
+  $`D(a_n, \rho(a_n))` decrease, have radius $`\rho(a_n) = \|a_n - a_{n+1}\|`, and have no common
+  point in $`K`, since every centre $`b` has $`\rho(b) > \rho(a_n)` for some $`n`. On $`T - b` both
+  $`x` and the point attached to these discs take the value of the constant $`b - a_n`, so they are
+  equal.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.eq_discPoint_iff`: a point of the closed unit disc over an
-  algebraically closed field is `η_{a,r}` if and only if it satisfies the two conditions above.
-* `TauCeti.ValuationSpectrum.eq_discPointAbove_iff` and
-  `TauCeti.ValuationSpectrum.eq_discPointBelow_iff`: it is `η_{a,r⁺}`, respectively `η_{a,r⁻}`, if
-  and only if `x(T - a)` lies just above, respectively just below, the constants of norm `r`.
-* `TauCeti.ValuationSpectrum.forall_lt_and_forall_gt_of_vle_weightedC` and
-  `TauCeti.ValuationSpectrum.forall_lt_and_forall_gt_of_weightedC_vle`: in that case `x(T - a)`
-  is strictly larger or strictly smaller than the value of every constant.
-* `exists_eq_discPoint_or_discPointAbove_or_discPointBelow_or_nestedDiscPoint`, in the namespace
-  `TauCeti.ValuationSpectrum`: a point with trivial support is of type (2), (3), (4) or (5).
-* `exists_eq_classicalPoint_or_discPoint_or_discPointAbove_or_discPointBelow_or_nestedDiscPoint`:
+* {forward}`TauCeti.ValuationSpectrum.eq_discPoint_iff`: a point of the closed unit disc over an
+  algebraically closed field is $`\eta_{a,r}` if and only if it satisfies the two conditions above.
+* {forward}`TauCeti.ValuationSpectrum.eq_discPointAbove_iff` and
+  {forward}`TauCeti.ValuationSpectrum.eq_discPointBelow_iff`: it is $`\eta_{a,r^+}`, respectively
+  $`\eta_{a,r^-}`, if and only if $`x(T - a)` lies just above, respectively just below, the
+  constants of norm $`r`.
+* {forward}`TauCeti.ValuationSpectrum.forall_lt_and_forall_gt_of_vle_weightedC` and
+  {forward}`TauCeti.ValuationSpectrum.forall_lt_and_forall_gt_of_weightedC_vle`: in that case
+  $`x(T - a)` is strictly larger or strictly smaller than the value of every constant.
+* {forward (full := TauCeti.ValuationSpectrum.exists_eq_discPoint_or_discPointAbove_or_discPointBelow_or_nestedDiscPoint)}`exists_eq_discPoint_or_discPointAbove_or_discPointBelow_or_nestedDiscPoint`,
+  in the namespace {name}`TauCeti.ValuationSpectrum`: a point with trivial support is of type (2),
+  (3), (4) or (5).
+* {forward (full := TauCeti.ValuationSpectrum.exists_eq_classicalPoint_or_discPoint_or_discPointAbove_or_discPointBelow_or_nestedDiscPoint)}`exists_eq_classicalPoint_or_discPoint_or_discPointAbove_or_discPointBelow_or_nestedDiscPoint`:
   every point of the closed unit disc is of one of the five types.
-* `TauCeti.ValuationSpectrum.eq_of_forall_valuation_weightedX_sub_weightedC_eq`: two points that
-  take the value of one and the same nonzero constant on every `T - b` are equal.
+* {forward}`TauCeti.ValuationSpectrum.eq_of_forall_valuation_weightedX_sub_weightedC_eq`: two points
+  that take the value of one and the same nonzero constant on every $`T - b` are equal.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 7.57.
-* V. G. Berkovich, *Spectral theory and analytic geometry over non-Archimedean fields*,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 7.57.
+* V. G. Berkovich, _Spectral theory and analytic geometry over non-Archimedean fields_,
   Mathematical Surveys and Monographs 33, AMS, 1990, §1.4.4, for the classification of the
   rank-one points by nested discs, which the argument above follows.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), Example 2.20.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), Example 2.20.
 -/
 
 public section
@@ -116,13 +127,13 @@ local notation "C" => weightedC (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily
 
 /-! ### Values on the linear polynomials -/
 
-/-- Moving the centre of `T - b` to `a`. -/
+/-- Moving the centre of $`T - b` to {lean}`a`. -/
 private theorem weightedX_sub_weightedC_eq_sub (a b : K) : T - C b = (T - C a) - C (b - a) := by
   rw [map_sub]
   ring
 
-/-- Under the two conditions characterising `η_{a,r}`, `x(T - b)` is `x(T - a)` on the disc
-`D(a, r)` and `x(b - a)` off it. -/
+/-- Under the two conditions characterising $`\eta_{a,r}`, $`x(T - b)` is $`x(T - a)` on the disc
+$`D(a, r)` and $`x(b - a)` off it. -/
 private theorem valuation_weightedX_sub_weightedC {x : closedPolydisc 1 K} {a : K}
     (hmin : ∀ b : K, ‖b - a‖ ≤ r → x.val.toValuativeRel.vle (T - C a) (T - C b))
     (hge : ∀ c : K, x.val.toValuativeRel.vle (C c) (T - C a) ↔ ‖c‖ ≤ r) (b : K) :
@@ -136,7 +147,7 @@ private theorem valuation_weightedX_sub_weightedC {x : closedPolydisc 1 K} {a : 
   · rw [weightedX_sub_weightedC_eq_sub a b, Valuation.map_sub_eq_of_lt_right]
     exact lt_of_not_ge fun h ↦ hb ((hge _).mp ((valuation_le_iff _ _ _).mp h))
 
-/-- Under the second condition characterising `η_{a,r}`, `x(T - a) ≠ 0`. -/
+/-- Under the second condition characterising $`\eta_{a,r}`, $`x(T - a) \ne 0`. -/
 private theorem valuation_weightedX_sub_weightedC_ne_zero {x : closedPolydisc 1 K} {a : K}
     (hr₀ : 0 < r) (hle : ∀ c : K, x.val.toValuativeRel.vle (T - C a) (C c) ↔ r ≤ ‖c‖) :
     x.val.valuation (T - C a) ≠ 0 := fun h ↦ by
@@ -144,11 +155,11 @@ private theorem valuation_weightedX_sub_weightedC_ne_zero {x : closedPolydisc 1 
   rw [norm_zero] at this
   exact hr₀.not_ge this
 
-/-! ### Two points that compare `T - a` with the constants in the same way -/
+/-! ### Two points that compare $`T - a` with the constants in the same way -/
 
-/-- If `x` and `y` take the value of `T - a` on `T - b` for `b ∈ P` and the value of the constant
-`d b` for `b ∉ P`, then on every polynomial they take values `x(c) x(T - a)^m` and `y(c) y(T - a)^m`
-for the same `c` and `m`. -/
+/-- If {lean}`x` and {lean}`y` take the value of $`T - a` on $`T - b` for $`b \in P` and the value
+of the constant $`d(b)` for $`b \notin P`, then on every polynomial they take values
+$`x(c) x(T - a)^m` and $`y(c) y(T - a)^m` for the same $`c` and $`m`. -/
 private theorem exists_valuation_eval₂RingHom_eq [IsAlgClosed K] {x y : closedPolydisc 1 K} {a : K}
     (P : K → Prop) [DecidablePred P] (d : K → K)
     (hx : ∀ b : K, x.val.valuation (T - C b) =
@@ -186,8 +197,9 @@ private theorem exists_valuation_eval₂RingHom_eq [IsAlgClosed K] {x y : closed
 
 variable [IsUltrametricDist K]
 
-/-- If two points compare `T - a` with every constant in the same way, they compare its powers
-`(T - a)^k` with every constant in the same way: take a `k`-th root of the constant in `K`. -/
+/-- If two points compare $`T - a` with every constant in the same way, they compare its powers
+$`(T - a)^k` with every constant in the same way: take a {lean}`k`-th root of the constant in
+{lean}`K`. -/
 private theorem pow_le_valuation_weightedC_iff_and_valuation_weightedC_le_pow_iff [IsAlgClosed K]
     {x y : closedPolydisc 1 K} {a : K}
     (hcmp : ∀ e : K, (x.val.valuation (T - C a) ≤ x.val.valuation (C e) ↔
@@ -209,8 +221,8 @@ private theorem pow_le_valuation_weightedC_iff_and_valuation_weightedC_le_pow_if
   simp only [map_pow, pow_le_pow_iff_left₀ zero_le zero_le hk.ne']
   exact hcmp e
 
-/-- If two points compare `T - a` with the constants in the same way and do not vanish on `T - a`,
-then for `c ≠ 0` and `n ≤ m` they compare `x(c) x(T - a)^m` and `x(d) x(T - a)^n`, in both
+/-- If two points compare $`T - a` with the constants in the same way and do not vanish on $`T - a`,
+then for $`c \ne 0` and $`n \le m` they compare $`x(c) x(T - a)^m` and $`x(d) x(T - a)^n`, in both
 directions, in the same way. -/
 private theorem valuation_mul_pow_le_iff_of_le [IsAlgClosed K] {x y : closedPolydisc 1 K} {a : K}
     (hx₀ : x.val.valuation (T - C a) ≠ 0) (hy₀ : y.val.valuation (T - C a) ≠ 0)
@@ -244,8 +256,8 @@ private theorem valuation_mul_pow_le_iff_of_le [IsAlgClosed K] {x y : closedPoly
   simp only [hx₁, hx₂, hy₁, hy₂, mul_le_mul_iff_of_pos_left hx, mul_le_mul_iff_of_pos_left hy]
   exact pow_le_valuation_weightedC_iff_and_valuation_weightedC_le_pow_iff hcmp e k
 
-/-- If two points compare `T - a` with the constants in the same way and do not vanish on `T - a`,
-they compare `x(c) x(T - a)^m` and `x(d) x(T - a)^n` in the same way. -/
+/-- If two points compare $`T - a` with the constants in the same way and do not vanish on $`T - a`,
+they compare $`x(c) x(T - a)^m` and $`x(d) x(T - a)^n` in the same way. -/
 private theorem valuation_mul_pow_le_iff [IsAlgClosed K] {x y : closedPolydisc 1 K} {a : K}
     (hx₀ : x.val.valuation (T - C a) ≠ 0) (hy₀ : y.val.valuation (T - C a) ≠ 0)
     (hcmp : ∀ e : K, (x.val.valuation (T - C a) ≤ x.val.valuation (C e) ↔
@@ -264,9 +276,9 @@ private theorem valuation_mul_pow_le_iff [IsAlgClosed K] {x y : closedPolydisc 1
   · exact (valuation_mul_pow_le_iff_of_le hx₀ hy₀ hcmp hc d h).1
   · exact (valuation_mul_pow_le_iff_of_le hx₀ hy₀ hcmp hd c h).2
 
-/-- If `x(T - a) ≤ x(c)` holds for exactly the constants with `r < ‖c‖`, then `x(T - a)` is
-strictly larger than the values of the constants with `‖c‖ ≤ r` and strictly smaller than the
-values of the others, because the norms of `K` are dense. -/
+/-- If $`x(T - a) \le x(c)` holds for exactly the constants with $`r < \|c\|`, then $`x(T - a)` is
+strictly larger than the values of the constants with $`\|c\| \le r` and strictly smaller than the
+values of the others, because the norms of {lean}`K` are dense. -/
 theorem forall_lt_and_forall_gt_of_vle_weightedC [IsAlgClosed K]
     {x : closedPolydisc 1 K} {a : K} (hr₀ : 0 < r)
     (h : ∀ c : K, x.val.toValuativeRel.vle (T - C a) (C c) ↔ r < ‖c‖) :
@@ -279,9 +291,9 @@ theorem forall_lt_and_forall_gt_of_vle_weightedC [IsAlgClosed K]
     exact ((valuation_le_iff _ _ _).mpr ((h c').mpr h₁)).trans_lt
       (lt_of_not_ge fun h' ↦ h₂.not_ge ((closedPolydisc_valuation_weightedC_le_iff x c c').mp h'))
 
-/-- If `x(c) ≤ x(T - a)` holds for exactly the constants with `‖c‖ < r`, then `x(T - a)` is
-strictly larger than the values of the constants with `‖c‖ < r` and strictly smaller than the
-values of the others, because the norms of `K` are dense. -/
+/-- If $`x(c) \le x(T - a)` holds for exactly the constants with $`\|c\| < r`, then $`x(T - a)` is
+strictly larger than the values of the constants with $`\|c\| < r` and strictly smaller than the
+values of the others, because the norms of {lean}`K` are dense. -/
 theorem forall_lt_and_forall_gt_of_weightedC_vle [IsAlgClosed K]
     {x : closedPolydisc 1 K} {a : K}
     (h : ∀ c : K, x.val.toValuativeRel.vle (C c) (T - C a) ↔ ‖c‖ < r) :
@@ -297,7 +309,7 @@ theorem forall_lt_and_forall_gt_of_weightedC_vle [IsAlgClosed K]
 
 /-! ### The radius of a point about a centre -/
 
-/-- A point of the closed unit disc is at most one on `T - b` for `‖b‖ ≤ 1`. -/
+/-- A point of the closed unit disc is at most one on $`T - b` for $`\|b\| \le 1`. -/
 private theorem valuation_weightedX_sub_weightedC_le_one (x : closedPolydisc 1 K) {b : K}
     (hb : ‖b‖ ≤ 1) : x.val.valuation (T - C b) ≤ x.val.valuation (C 1) := by
   have hT : x.val.valuation T ≤ x.val.valuation (C 1) := by
@@ -307,9 +319,9 @@ private theorem valuation_weightedX_sub_weightedC_le_one (x : closedPolydisc 1 K
   exact (Valuation.map_sub _ _ _).trans
     (max_le hT ((closedPolydisc_valuation_weightedC_le_iff x b 1).mpr (by rwa [norm_one])))
 
-/-- The radius of a point `x` of the disc about `b`: the infimum of the norms of the constants `c`
-with `x(T - b) ≤ x(c)`. The value `x(T - b)` lies above the constants of smaller norm and below
-those of larger norm. -/
+/-- The radius of a point {lean}`x` of the disc about {lean}`b`: the infimum of the norms of the
+constants $`c` with $`x(T - b) \le x(c)`. The value $`x(T - b)` lies above the constants of smaller
+norm and below those of larger norm. -/
 private noncomputable def cutRadius (x : closedPolydisc 1 K) (b : K) : ℝ :=
   sInf (norm '' {c : K | x.val.valuation (T - C b) ≤ x.val.valuation (C c)})
 
@@ -338,12 +350,12 @@ private theorem cutRadius_le_one (x : closedPolydisc 1 K) {b : K} (hb : ‖b‖ 
   norm_one (α := K) ▸ cutRadius_le (valuation_weightedX_sub_weightedC_le_one x hb)
 
 omit [IsUltrametricDist K] in
-/-- The constants of norm below the radius about `b` take smaller values than `T - b`. -/
+/-- The constants of norm below the radius about {lean}`b` take smaller values than $`T - b`. -/
 private theorem valuation_weightedC_lt_of_norm_lt_cutRadius {x : closedPolydisc 1 K} {b c : K}
     (h : ‖c‖ < cutRadius x b) : x.val.valuation (C c) < x.val.valuation (T - C b) :=
   lt_of_not_ge fun h' ↦ h.not_ge (cutRadius_le h')
 
-/-- The constants of norm above the radius about `b` take larger values than `T - b`. -/
+/-- The constants of norm above the radius about {lean}`b` take larger values than $`T - b`. -/
 private theorem valuation_lt_of_cutRadius_lt_norm {x : closedPolydisc 1 K} {b c : K}
     (hb : ‖b‖ ≤ 1) (h : cutRadius x b < ‖c‖) : x.val.valuation (T - C b) < x.val.valuation (C c)
         := by
@@ -352,13 +364,13 @@ private theorem valuation_lt_of_cutRadius_lt_norm {x : closedPolydisc 1 K} {b c 
   exact (Set.mem_ofPred_eq ▸ hc').trans_lt
     (lt_of_not_ge fun h' ↦ hlt.not_ge ((closedPolydisc_valuation_weightedC_le_iff x c c').mp h'))
 
-/-- If `x(T - b) = x(d)`, the radius about `b` is `‖d‖`. -/
+/-- If $`x(T - b) = x(d)`, the radius about {lean}`b` is $`\|d\|`. -/
 private theorem cutRadius_eq_norm {x : closedPolydisc 1 K} {b d : K} (hb : ‖b‖ ≤ 1)
     (h : x.val.valuation (T - C b) = x.val.valuation (C d)) : cutRadius x b = ‖d‖ :=
   le_antisymm (cutRadius_le h.le) (norm_le_cutRadius hb h.ge)
 
-/-- A point that does not vanish on `T - b` has positive radius about `b`: by continuity, the
-constants of small norm take smaller values than `T - b`. -/
+/-- A point that does not vanish on $`T - b` has positive radius about {lean}`b`: by continuity, the
+constants of small norm take smaller values than $`T - b`. -/
 private theorem cutRadius_pos {x : closedPolydisc 1 K} {b : K} (hb : ‖b‖ ≤ 1)
     (h : x.val.valuation (T - C b) ≠ 0) : 0 < cutRadius x b := by
   have hcont : x.val.valuation.IsContinuous :=
@@ -382,7 +394,8 @@ private theorem cutRadius_le_max [IsAlgClosed K] {x : closedPolydisc 1 K} {b b' 
     (valuation_lt_of_cutRadius_lt_norm hb' ((le_max_left _ _).trans_lt h₁)).le
     ((closedPolydisc_valuation_weightedC_le_iff x _ _).mpr ((le_max_right _ _).trans h₁.le)))
 
-/-- If the radius about `b'` is smaller than the radius about `b`, then `x(T - b) = x(b - b')`. -/
+/-- If the radius about {lean}`b'` is smaller than the radius about {lean}`b`, then
+$`x(T - b) = x(b - b')`. -/
 private theorem valuation_eq_of_cutRadius_lt [IsAlgClosed K] {x : closedPolydisc 1 K} {b b' : K}
     (hb' : ‖b'‖ ≤ 1) (h : cutRadius x b' < cutRadius x b) :
     x.val.valuation (T - C b) = x.val.valuation (C (b - b')) := by
@@ -391,8 +404,8 @@ private theorem valuation_eq_of_cutRadius_lt [IsAlgClosed K] {x : closedPolydisc
   by_contra! h'
   exact ((cutRadius_le_max hb').trans (max_le le_rfl h')).not_gt h
 
-/-- If the radius about `b` is at least `‖c₀‖` and `x(T - b) < x(c₀)`, then `x(c) ≤ x(T - b)`
-holds for exactly the constants with `‖c‖ < ‖c₀‖`. -/
+/-- If the radius about {lean}`b` is at least $`\|c_0\|` and $`x(T - b) < x(c_0)`, then
+$`x(c) \le x(T - b)` holds for exactly the constants with $`\|c\| < \|c_0\|`. -/
 private theorem weightedC_vle_iff_of_lt {x : closedPolydisc 1 K} {b c₀ : K}
     (hr : ‖c₀‖ ≤ cutRadius x b) (hlt : x.val.valuation (T - C b) < x.val.valuation (C c₀)) (c : K) :
     x.val.toValuativeRel.vle (C c) (T - C b) ↔ ‖c‖ < ‖c₀‖ := by
@@ -401,8 +414,8 @@ private theorem weightedC_vle_iff_of_lt {x : closedPolydisc 1 K} {b c₀ : K}
     ((closedPolydisc_valuation_weightedC_le_iff x c₀ c).mpr h'), fun h ↦ ?_⟩
   exact (valuation_weightedC_lt_of_norm_lt_cutRadius (h.trans_le hr)).le
 
-/-- If the radius about `b` is at most `‖c₀‖` and `x(c₀) < x(T - b)`, then `x(T - b) ≤ x(c)`
-holds for exactly the constants with `‖c₀‖ < ‖c‖`. -/
+/-- If the radius about {lean}`b` is at most $`\|c_0\|` and $`x(c_0) < x(T - b)`, then
+$`x(T - b) \le x(c)` holds for exactly the constants with $`\|c_0\| < \|c\|`. -/
 private theorem vle_weightedC_iff_of_lt {x : closedPolydisc 1 K} {b c₀ : K} (hb : ‖b‖ ≤ 1)
     (hr : cutRadius x b ≤ ‖c₀‖) (hlt : x.val.valuation (C c₀) < x.val.valuation (T - C b)) (c : K) :
     x.val.toValuativeRel.vle (T - C b) (C c) ↔ ‖c₀‖ < ‖c‖ := by
@@ -411,13 +424,13 @@ private theorem vle_weightedC_iff_of_lt {x : closedPolydisc 1 K} {b c₀ : K} (h
     ((closedPolydisc_valuation_weightedC_le_iff x c c₀).mpr h'), fun h ↦ ?_⟩
   exact (valuation_lt_of_cutRadius_lt_norm hb (hr.trans_lt h)).le
 
-/-! ### Equality of two points that compare `T - a` with the constants in the same way -/
+/-! ### Equality of two points that compare $`T - a` with the constants in the same way -/
 
 variable [CompleteSpace K]
 
-/-- If `x` takes the value of `T - a` on `T - b` for `b ∈ P` and the value of the nonzero constant
-`d b` for `b ∉ P`, and `x(T - a) ≠ 0`, then `x` has trivial support: a point with nonzero support
-kills some `T - b`. -/
+/-- If {lean}`x` takes the value of $`T - a` on $`T - b` for $`b \in P` and the value of the nonzero
+constant $`d(b)` for $`b \notin P`, and $`x(T - a) \ne 0`, then {lean}`x` has trivial support: a
+point with nonzero support kills some $`T - b`. -/
 private theorem valuation_eq_zero_iff_of_eq_ite [IsAlgClosed K] {x : closedPolydisc 1 K} {a : K}
     (P : K → Prop) [DecidablePred P] (d : K → K) (hd : ∀ b : K, ¬ P b → d b ≠ 0)
     (hx : ∀ b : K, x.val.valuation (T - C b) =
@@ -435,9 +448,9 @@ private theorem valuation_eq_zero_iff_of_eq_ite [IsAlgClosed K] {x : closedPolyd
   · exact hx₀ hb'.symm
   · exact (closedPolydisc_valuation_weightedC_eq_zero_iff x (d b)).not.mpr (hd b hP) hb'.symm
 
-/-- **Two points that compare `T - a` with the constants in the same way are equal**, provided
-both do not vanish on `T - a` and both take the value of `T - a` on `T - b` for `b ∈ P` and the
-value of the same nonzero constant `d b` for `b ∉ P`. -/
+/-- *Two points that compare $`T - a` with the constants in the same way are equal*, provided both
+do not vanish on $`T - a` and both take the value of $`T - a` on $`T - b` for $`b \in P` and the
+value of the same nonzero constant $`d(b)` for $`b \notin P`. -/
 private theorem eq_of_valuation_eq_ite [IsAlgClosed K] {x y : closedPolydisc 1 K} {a : K}
     (P : K → Prop) [DecidablePred P] (d : K → K) (hd : ∀ b : K, ¬ P b → d b ≠ 0)
     (hx : ∀ b : K, x.val.valuation (T - C b) =
@@ -467,9 +480,9 @@ private theorem eq_of_valuation_eq_ite [IsAlgClosed K] {x y : closedPolydisc 1 K
     rw [← valuation_le_iff, ← valuation_le_iff]
     exact hequiv f g)
 
-/-- **Two points at which `x(T - a)` separates the same constants are equal**: if `x(T - a)` and
-`y(T - a)` are strictly larger than the values of the constants with `Q c` and strictly smaller
-than the values of the others, and `Q 0`, then `x = y`. -/
+/-- *Two points at which $`x(T - a)` separates the same constants are equal*: if $`x(T - a)` and
+$`y(T - a)` are strictly larger than the values of the constants with $`Q(c)` and strictly smaller
+than the values of the others, and {lean}`Q 0`, then $`x = y`. -/
 private theorem eq_of_forall_lt_of_forall_gt [IsAlgClosed K] {x y : closedPolydisc 1 K} {a : K}
     (Q : K → Prop) (hQ : Q 0)
     (hx : (∀ c : K, Q c → x.val.valuation (C c) < x.val.valuation (T - C a)) ∧
@@ -498,10 +511,10 @@ private theorem eq_of_forall_lt_of_forall_gt [IsAlgClosed K] {x y : closedPolydi
   rw [(hcmp x hx e).1, (hcmp x hx e).2, (hcmp y hy e).1, (hcmp y hy e).2]
   exact ⟨Iff.rfl, Iff.rfl⟩
 
-/-! ### Two points that take the value of a constant on every `T - b` -/
+/-! ### Two points that take the value of a constant on every $`T - b` -/
 
 omit [IsUltrametricDist K] [CompleteSpace K] in
-/-- If on every `T - b` two points take the value of one and the same constant, then on every
+/-- If on every $`T - b` two points take the value of one and the same constant, then on every
 polynomial they take the value of one and the same constant: over an algebraically closed field,
 a polynomial is a constant times a product of linear factors. -/
 private theorem exists_valuation_eval₂RingHom_eq_valuation_weightedC [IsAlgClosed K]
@@ -518,8 +531,8 @@ private theorem exists_valuation_eval₂RingHom_eq_valuation_weightedC [IsAlgClo
     by simp only [hP, map_mul, map_multiset_prod, Multiset.map_map, Function.comp_def, hxe],
     by simp only [hP, map_mul, map_multiset_prod, Multiset.map_map, Function.comp_def, hye]⟩
 
-/-- **Two points of the closed unit disc that take the value of one and the same nonzero constant on
-every `T - b` are equal**, over an algebraically closed field. Both then have trivial support and
+/-- *Two points of the closed unit disc that take the value of one and the same nonzero constant on
+every $`T - b` are equal*, over an algebraically closed field. Both then have trivial support and
 compare polynomials as the norm compares constants, and polynomials are dense. -/
 theorem eq_of_forall_valuation_weightedX_sub_weightedC_eq [IsAlgClosed K]
     {x y : closedPolydisc 1 K}
@@ -555,10 +568,11 @@ theorem eq_of_forall_valuation_weightedX_sub_weightedC_eq [IsAlgClosed K]
 
 /-! ### The characterisations -/
 
-/-- **The points `η_{a,r}` among the points of the closed unit disc**, over an algebraically closed
-complete nonarchimedean field: a point `x` is `η_{a,r}` if and only if `x(T - a) ≤ x(T - b)` for
-every `b` with `‖b - a‖ ≤ r`, and `x(T - a)` compares with the constants as `r` compares with their
-norms. These are the points of types (2) and (3) in Wedhorn's Example 7.57. -/
+/-- *The points $`\eta_{a,r}` among the points of the closed unit disc*, over an algebraically
+closed complete nonarchimedean field: a point {lean}`x` is $`\eta_{a,r}` if and only if
+$`x(T - a) \le x(T - b)` for every $`b` with $`\|b - a\| \le r`, and $`x(T - a)` compares with the
+constants as {lean}`r` compares with their norms. These are the points of types (2) and (3) in
+Wedhorn's Example 7.57. -/
 theorem eq_discPoint_iff [IsAlgClosed K] (x : closedPolydisc 1 K) {a : K} (ha : ‖a‖ ≤ 1)
     (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     x = discPoint a ha hr₀ hr₁ ↔
@@ -583,11 +597,11 @@ theorem eq_discPoint_iff [IsAlgClosed K] (x : closedPolydisc 1 K) {a : K} (ha : 
     (valuation_weightedX_sub_weightedC_ne_zero hr₀ hle') fun e ↦ ?_
   simp only [valuation_le_iff, hle, hle', hge, hge', and_self]
 
-/-- **The points `η_{a,r⁺}` among the points of the closed unit disc**, over an algebraically
-closed complete nonarchimedean field: a point `x` is `η_{a,r⁺}` if and only if `x(T - a) ≤ x(c)`
-holds for exactly the constants `c` with `r < ‖c‖`, so that `x(T - a)` lies just above the
-constants of norm `r`. For `r` the norm of an element of `K` these are the points of type (5)
-written `a_{>r}` in Wedhorn's Example 7.57. -/
+/-- *The points $`\eta_{a,r^+}` among the points of the closed unit disc*, over an algebraically
+closed complete nonarchimedean field: a point {lean}`x` is $`\eta_{a,r^+}` if and only if
+$`x(T - a) \le x(c)` holds for exactly the constants $`c` with $`r < \|c\|`, so that $`x(T - a)`
+lies just above the constants of norm {lean}`r`. For {lean}`r` the norm of an element of {lean}`K`
+these are the points of type (5) written $`a_{>r}` in Wedhorn's Example 7.57. -/
 theorem eq_discPointAbove_iff [IsAlgClosed K] (x : closedPolydisc 1 K) {a : K} (ha : ‖a‖ ≤ 1)
     (hr₀ : 0 < r) (hr₁ : r < 1) :
     x = discPointAbove a ha hr₀ hr₁ ↔
@@ -598,11 +612,11 @@ theorem eq_discPointAbove_iff [IsAlgClosed K] (x : closedPolydisc 1 K) {a : K} (
     (forall_lt_and_forall_gt_of_vle_weightedC hr₀ h)
     (forall_lt_and_forall_gt_of_vle_weightedC hr₀ hη)
 
-/-- **The points `η_{a,r⁻}` among the points of the closed unit disc**, over an algebraically
-closed complete nonarchimedean field: a point `x` is `η_{a,r⁻}` if and only if `x(c) ≤ x(T - a)`
-holds for exactly the constants `c` with `‖c‖ < r`, so that `x(T - a)` lies just below the
-constants of norm `r`. For `r` the norm of an element of `K` these are the points of type (5)
-written `a_{<r}` in Wedhorn's Example 7.57. -/
+/-- *The points $`\eta_{a,r^-}` among the points of the closed unit disc*, over an algebraically
+closed complete nonarchimedean field: a point {lean}`x` is $`\eta_{a,r^-}` if and only if
+$`x(c) \le x(T - a)` holds for exactly the constants $`c` with $`\|c\| < r`, so that $`x(T - a)`
+lies just below the constants of norm {lean}`r`. For {lean}`r` the norm of an element of {lean}`K`
+these are the points of type (5) written $`a_{<r}` in Wedhorn's Example 7.57. -/
 theorem eq_discPointBelow_iff [IsAlgClosed K] (x : closedPolydisc 1 K) {a : K} (ha : ‖a‖ ≤ 1)
     (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     x = discPointBelow a ha hr₀ hr₁ ↔
@@ -615,8 +629,8 @@ theorem eq_discPointBelow_iff [IsAlgClosed K] (x : closedPolydisc 1 K) {a : K} (
 
 /-! ### Every point of the disc is of one of the five types -/
 
-/-- **A point whose radius is smallest about some centre `a`** is a point `η_{a,r}`, `η_{a,r⁺}` or
-`η_{b,r⁻}`, the last two only for `r` the norm of a constant. -/
+/-- *A point whose radius is smallest about some centre {lean}`a`* is a point $`\eta_{a,r}`,
+$`\eta_{a,r^+}` or $`\eta_{b,r^-}`, the last two only for $`r` the norm of a constant. -/
 private theorem exists_eq_of_forall_cutRadius_le [IsAlgClosed K] {x : closedPolydisc 1 K}
     {a : K} (ha : ‖a‖ ≤ 1) (hx : x.val.valuation (T - C a) ≠ 0)
     (hmin : ∀ b : K, ‖b‖ ≤ 1 → cutRadius x a ≤ cutRadius x b) :
@@ -679,9 +693,10 @@ variable {a c : ℕ → K} (ha : ∀ n, ‖a n‖ ≤ 1) (hc₀ : ∀ n, c n ≠
   (hc₁ : ∀ n, ‖c n‖ ≤ 1) (hac : ∀ n, ‖a (n + 1) - a n‖ ≤ ‖c n‖)
   (hcc : ∀ n, ‖c (n + 1)‖ ≤ ‖c n‖)
 
-/-- **With no common point of the discs in `K`, the point is the only point lying in all of them**,
-over an algebraically closed field: a point `x` of the closed unit disc is `η` if and only if
-`x ∈ D(aₙ, |cₙ|)` for every `n`. These are the points of type (4) in Wedhorn's Example 7.57. -/
+/-- *With no common point of the discs in {lean}`K`, the point is the only point lying in all of
+them*, over an algebraically closed field: a point {lean}`x` of the closed unit disc is $`\eta` if
+and only if $`x \in D(a_n, |c_n|)` for every $`n`. These are the points of type (4) in Wedhorn's
+Example 7.57. -/
 theorem eq_nestedDiscPoint_iff [IsAlgClosed K] (hempty : ∀ b : K, ∃ n, ‖c n‖ < ‖b - a n‖)
     (x : closedPolydisc 1 K) :
     x = nestedDiscPoint a ha c hc₀ hc₁ hac hcc ↔ ∀ n, x ∈ closedSubdisc (a n) (c n) := by
@@ -698,9 +713,9 @@ theorem eq_nestedDiscPoint_iff [IsAlgClosed K] (hempty : ∀ b : K, ∃ n, ‖c 
 
 /-! ### Points without a minimum on linear polynomials -/
 
-/-- **The points of type (4) of the closed unit disc**, over an algebraically closed complete
-nonarchimedean field: a point `x` is the point attached to a decreasing sequence of discs with no
-common point in `K` if and only if `b ↦ x(T - b)` attains no minimum. -/
+/-- *The points of type (4) of the closed unit disc*, over an algebraically closed complete
+nonarchimedean field: a point {lean}`x` is the point attached to a decreasing sequence of discs with
+no common point in {lean}`K` if and only if $`b \mapsto x(T - b)` attains no minimum. -/
 theorem exists_eq_nestedDiscPoint_iff [IsAlgClosed K] (x : closedPolydisc 1 K) :
     (∃ (a : ℕ → K) (ha : ∀ n, ‖a n‖ ≤ 1) (c : ℕ → K) (hc₀ : ∀ n, c n ≠ 0)
       (hc₁ : ∀ n, ‖c n‖ ≤ 1) (hac : ∀ n, ‖a (n + 1) - a n‖ ≤ ‖c n‖)
@@ -738,13 +753,14 @@ private theorem exists_eq_nestedDiscPoint [IsAlgClosed K] {x : closedPolydisc 1 
   rw [← heq] at hv
   exact hv.not_ge ((valuation_le_iff _ _ _).mpr (hmin b))
 
-/-- **The points of the closed unit disc with trivial support**, over an algebraically closed
+/-- *The points of the closed unit disc with trivial support*, over an algebraically closed
 complete nonarchimedean field: every such point is one of
 
-* a point `η_{a,r}` (types (2) and (3) in Wedhorn's Example 7.57);
-* a rank-two point `η_{a,r⁺}` or `η_{a,r⁻}` with `r` the norm of an element of `K` (type (5));
-* the point attached to a decreasing sequence of discs `D(aₙ, |cₙ|)` with no common point in `K`
-  (type (4)). -/
+* a point $`\eta_{a,r}` (types (2) and (3) in Wedhorn's Example 7.57);
+* a rank-two point $`\eta_{a,r^+}` or $`\eta_{a,r^-}` with $`r` the norm of an element of {lean}`K`
+  (type (5));
+* the point attached to a decreasing sequence of discs $`D(a_n, |c_n|)` with no common point in
+  {lean}`K` (type (4)). -/
 theorem exists_eq_discPoint_or_discPointAbove_or_discPointBelow_or_nestedDiscPoint [IsAlgClosed K]
     (x : closedPolydisc 1 K) (hx : x.val.supp = ⊥) :
     (∃ (a : K) (ha : ‖a‖ ≤ 1) (r : ℝ) (hr₀ : 0 < r) (hr₁ : r ≤ 1),
@@ -771,11 +787,11 @@ theorem exists_eq_discPoint_or_discPointAbove_or_discPointBelow_or_nestedDiscPoi
   · push Not at hA
     exact Or.inr (Or.inr (Or.inr (exists_eq_nestedDiscPoint hA)))
 
-/-- **Every point of the closed unit disc is of one of Wedhorn's five types**, over an
-algebraically closed complete nonarchimedean field (Example 7.57): a classical point `x_a`
-(type (1)), a point `η_{a,r}` (types (2) and (3)), the point attached to a decreasing sequence of
-discs `D(aₙ, |cₙ|)` with no common point in `K` (type (4)), or a rank-two point `η_{a,r⁺}` or
-`η_{a,r⁻}` with `r` the norm of an element of `K` (type (5)). -/
+/-- *Every point of the closed unit disc is of one of Wedhorn's five types*, over an algebraically
+closed complete nonarchimedean field (Example 7.57): a classical point $`x_a` (type (1)), a point
+$`\eta_{a,r}` (types (2) and (3)), the point attached to a decreasing sequence of discs
+$`D(a_n, |c_n|)` with no common point in {lean}`K` (type (4)), or a rank-two point $`\eta_{a,r^+}`
+or $`\eta_{a,r^-}` with $`r` the norm of an element of {lean}`K` (type (5)). -/
 theorem exists_eq_classicalPoint_or_discPoint_or_discPointAbove_or_discPointBelow_or_nestedDiscPoint
     [IsAlgClosed K] (x : closedPolydisc 1 K) :
     (∃ (y : spa (powerBoundedSubring K)) (a : Fin 1 → K) (ha : ∀ i, IsPowerBounded (a i)),

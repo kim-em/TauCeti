@@ -7,47 +7,52 @@ module
 
 public import TauCeti.Algebra.Colimit.CommonStage
 public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.OfDirected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valuation spectrum of a directed colimit of rings
 
-Let `(Aᵢ, tᵢⱼ)` be a directed system of commutative rings over a directed preorder `ι`, and let
-`φᵢ : Aᵢ → L` be compatible ring homomorphisms (`φⱼ ∘ tᵢⱼ = φᵢ`) exhibiting `L` as the colimit:
-every element of `L` comes from some stage, and two elements of a stage with the same image in
-`L` become equal at a later stage. This holds for Mathlib's `Ring.DirectLimit` with its
-canonical maps.
+Let $`(A_i, t_{ij})` be a directed system of commutative rings over a directed preorder $`\iota`,
+and let $`\varphi_i : A_i \to L` be compatible ring homomorphisms
+($`\varphi_j \circ t_{ij} = \varphi_i`) exhibiting $`L` as the colimit: every element of $`L` comes
+from some stage, and two elements of a stage with the same image in $`L` become equal at a later
+stage. This holds for Mathlib's {name (scope := "Mathlib.Algebra.Colimit.Ring")}`Ring.DirectLimit`
+with its canonical maps.
 
-Then pulling back along the `φᵢ` identifies `Spv L` with the inverse limit of the spaces
-`Spv Aᵢ` along the maps `comap tᵢⱼ`, realised as the subspace of compatible families in the
-product `∏ᵢ Spv Aᵢ`:
+Then pulling back along the $`\varphi_i` identifies $`\operatorname{Spv}(L)` with the inverse limit
+of the spaces $`\operatorname{Spv}(A_i)` along the maps $`\operatorname{comap}(t_{ij})`, realised as
+the subspace of compatible families in the product $`\prod_i \operatorname{Spv}(A_i)`:
 
-```text
+```
 Spv L ≃ₜ {w ∈ ∏ᵢ Spv Aᵢ | comap tᵢⱼ (wⱼ) = wᵢ for all i ≤ j}.
 ```
 
-The comparison is a topological embedding as soon as every element of `L` comes from some stage
-(`TauCeti.ValuationSpectrum.isEmbedding_pi_comap`): two elements of `L` lift to a common stage,
-so a point of `Spv L` is determined by its pullbacks, and every basic open `Spv(L)(f/s)` is the
-preimage of a basic open of a single stage. Its image is the set of compatible families
-(`TauCeti.ValuationSpectrum.range_pi_comap`): a compatible family glues to a point of `Spv L`
-by `TauCeti.ValuationSpectrum.ofDirected`, the second colimit condition making the comparison
-of two lifts independent of the stage.
+The comparison is a topological embedding as soon as every element of $`L` comes from some stage
+({forward}`TauCeti.ValuationSpectrum.isEmbedding_pi_comap`): two elements of $`L` lift to a common
+stage, so a point of $`\operatorname{Spv}(L)` is determined by its pullbacks, and every basic open
+$`\operatorname{Spv}(L)(f/s)` is the preimage of a basic open of a single stage. Its image is the
+set of compatible families ({forward}`TauCeti.ValuationSpectrum.range_pi_comap`): a compatible
+family glues to a point of $`\operatorname{Spv}(L)` by {name}`TauCeti.ValuationSpectrum.ofDirected`,
+the second colimit condition making the comparison of two lifts independent of the stage.
 
 This is the valuation-spectrum layer of the description of the adic spectrum of a colimit of
 Huber pairs as the inverse limit of the adic spectra of the stages.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isEmbedding_pi_comap`: `Spv L → ∏ᵢ Spv Aᵢ` is an embedding.
-* `TauCeti.ValuationSpectrum.range_pi_comap`: its image is the set of compatible families.
-* `TauCeti.ValuationSpectrum.directLimitHomeomorph`: the resulting homeomorphism of `Spv L`
-  onto the compatible families.
+* {forward}`TauCeti.ValuationSpectrum.isEmbedding_pi_comap`:
+  $`\operatorname{Spv}(L) \to \prod_i \operatorname{Spv}(A_i)` is an embedding.
+* {forward}`TauCeti.ValuationSpectrum.range_pi_comap`: its image is the set of compatible families.
+* {forward}`TauCeti.ValuationSpectrum.directLimitHomeomorph`: the resulting homeomorphism of
+  $`\operatorname{Spv}(L)` onto the compatible families.
 
 ## References
 
-* K. S. Kedlaya, R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya, R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.6, Remark 2.6.3.
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §7.2, Remark 7.11(1).
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §7.2, Remark 7.11(1).
 -/
 
 public section
@@ -59,7 +64,7 @@ open Topology
 variable {ι : Type*} [Preorder ι] {A : ι → Type*} [∀ i, CommRing (A i)]
   {t : ∀ i j, i ≤ j → A i →+* A j} {L : Type*} [CommRing L] {φ : ∀ i, A i →+* L}
 
-/-- Pulling back along `φⱼ` and then along `tᵢⱼ` is pulling back along `φᵢ`. -/
+/-- Pulling back along $`\varphi_j` and then along $`t_{ij}` is pulling back along $`\varphi_i`. -/
 theorem comap_comap_of_comp_eq (hφt : ∀ i j (h : i ≤ j) a, φ j (t i j h a) = φ i a)
     {i j : ι} (h : i ≤ j) (v : Spv L) : comap (t i j h) (comap (φ j) v) = comap (φ i) v := by
   rw [comap_comap]
@@ -69,10 +74,10 @@ variable [IsDirectedOrder ι] (hφt : ∀ i j (h : i ≤ j) a, φ j (t i j h a) 
   (hcover : ∀ x : L, ∃ i a, φ i a = x)
 
 include hφt hcover in
-/-- **The valuation spectrum of a colimit embeds into the product of the spectra of the
-stages.** If every element of `L` comes from some stage of a directed system with compatible
-maps `φᵢ : Aᵢ → L`, then `v ↦ (comap φᵢ v)ᵢ` is a topological embedding
-`Spv L → ∏ᵢ Spv Aᵢ`. -/
+/-- *The valuation spectrum of a colimit embeds into the product of the spectra of the stages.* If
+every element of {lean}`L` comes from some stage of a directed system with compatible maps
+$`\varphi_i : A_i \to L`, then $`v \mapsto (\operatorname{comap}(\varphi_i, v))_i` is a topological
+embedding $`\operatorname{Spv}(L) \to \prod_i \operatorname{Spv}(A_i)`. -/
 theorem isEmbedding_pi_comap : IsEmbedding fun (v : Spv L) i ↦ comap (φ i) v := by
   classical
   refine ⟨⟨le_antisymm (continuous_iff_le_induced.mp
@@ -96,9 +101,10 @@ variable [DirectedSystem A fun i j h ↦ t i j h]
   (hker : ∀ i (a b : A i), φ i a = φ i b → ∃ j, ∃ h : i ≤ j, t i j h a = t i j h b)
 
 include hφt hcover hker in
-/-- **The compatible families are exactly the pullbacks of points of the colimit.** For a
-directed system `(Aᵢ, tᵢⱼ)` with colimit `L`, the image of `v ↦ (comap φᵢ v)ᵢ` is the set of
-families `(wᵢ)` with `comap tᵢⱼ (wⱼ) = wᵢ` for all `i ≤ j`. -/
+/-- *The compatible families are exactly the pullbacks of points of the colimit.* For a directed
+system $`(A_i, t_{ij})` with colimit {lean}`L`, the image of
+$`v \mapsto (\operatorname{comap}(\varphi_i, v))_i` is the set of families $`(w_i)` with
+$`\operatorname{comap}(t_{ij}, w_j) = w_i` for all $`i \le j`. -/
 theorem range_pi_comap :
     Set.range (fun (v : Spv L) i ↦ comap (φ i) v) =
       {w : ∀ i, Spv (A i) | ∀ i j (h : i ≤ j), comap (t i j h) (w j) = w i} := by
@@ -118,23 +124,25 @@ theorem range_pi_comap :
   exact ⟨ofDirected φ hcompat hdir fun x ↦ (hcover x).imp fun i ⟨a, ha⟩ ↦ ⟨a, ha⟩,
     funext fun i ↦ comap_ofDirected φ hcompat hdir _ i⟩
 
-/-- **The valuation spectrum of a directed colimit is the inverse limit of the valuation
-spectra.** Pulling back along the maps `φᵢ : Aᵢ → L` of a colimit of a directed system of rings
-is a homeomorphism of `Spv L` onto the space of compatible families of points of the `Spv Aᵢ`.
+/-- *The valuation spectrum of a directed colimit is the inverse limit of the valuation spectra.*
+Pulling back along the maps $`\varphi_i : A_i \to L` of a colimit of a directed system of rings is a
+homeomorphism of {lean}`Spv L` onto the space of compatible families of points of the
+$`\operatorname{Spv}(A_i)`.
 -/
 noncomputable def directLimitHomeomorph :
     Spv L ≃ₜ {w : ∀ i, Spv (A i) | ∀ i j (h : i ≤ j), comap (t i j h) (w j) = w i} :=
   (isEmbedding_pi_comap hφt hcover).toHomeomorph.trans
     (Homeomorph.setCongr (range_pi_comap hφt hcover hker))
 
-/-- The `i`-th coordinate of `directLimitHomeomorph` is the pullback along `φᵢ`. -/
+/-- The {lean}`i`-th coordinate of {name}`directLimitHomeomorph` is the pullback along $`\varphi_i`.
+-/
 @[simp]
 theorem directLimitHomeomorph_apply_coe (v : Spv L) (i : ι) :
     (directLimitHomeomorph hφt hcover hker v : ∀ i, Spv (A i)) i = comap (φ i) v :=
   (rfl)
 
-/-- The point of `Spv L` glued from a compatible family pulls back to the `i`-th member of the
-family along `φᵢ`. -/
+/-- The point of {lean}`Spv L` glued from a compatible family pulls back to the {lean}`i`-th member
+of the family along $`\varphi_i`. -/
 @[simp]
 theorem comap_directLimitHomeomorph_symm_apply
     (w : {w : ∀ i, Spv (A i) | ∀ i j (h : i ≤ j), comap (t i j h) (w j) = w i}) (i : ι) :

@@ -9,48 +9,57 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.ResidueField.Basic
 import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.VerticalGeneralization
 import TauCeti.RingTheory.Valuation.Composite.Basic
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the valuation spectrum with prescribed support and centre
 
-A point `v` of `Spv R` that is bounded by `1` on all of `R` has two prime ideals attached to it:
-its support `{r : v(r) = 0}` and its centre `{r : v(r) < 1}`, and the support lies inside the
-centre. This file shows that every such pair arises: for prime ideals `𝔮 ⊆ 𝔭` of a commutative
-ring `R` there is a point of `Spv R`, bounded by `1` on `R`, with support `𝔮` and centre `𝔭`
-(`TauCeti.ValuationSpectrum.exists_supp_eq_and_valuation_lt_one_iff_mem`).
+A point $`v` of $`\operatorname{Spv}(R)` that is bounded by $`1` on all of $`R` has two prime ideals
+attached to it: its support $`\{r : v(r) = 0\}` and its centre $`\{r : v(r) < 1\}`, and the support
+lies inside the centre. This file shows that every such pair arises: for prime ideals
+$`\mathfrak{q} \subseteq \mathfrak{p}` of a commutative ring $`R` there is a point of
+$`\operatorname{Spv}(R)`, bounded by $`1` on $`R`, with support $`\mathfrak{q}` and centre
+$`\mathfrak{p}` ({forward}`TauCeti.ValuationSpectrum.exists_supp_eq_and_valuation_lt_one_iff_mem`).
 
-The centre can also be enlarged by specializing. Let `φ : R →+* A` and let `x` be a point of
-`Spv A` bounded by `1` on `φ(R)`. Every prime `𝔭` of `R` containing the centre
-`{r : x(φ r) < 1}` is the centre of a specialization of `x` with the same support, again bounded
-by `1` on `φ(R)`
-(`TauCeti.ValuationSpectrum.exists_specializes_supp_eq_and_valuation_lt_one_iff_mem`).
+The centre can also be enlarged by specializing. Let $`\varphi` be a ring homomorphism from $`R` to
+$`A` and let $`x` be a point of $`\operatorname{Spv}(A)` bounded by $`1` on $`\varphi(R)`. Every
+prime $`\mathfrak{p}` of $`R` containing the centre $`\{r : x(\varphi(r)) < 1\}` is the centre of a
+specialization of $`x` with the same support, again bounded by $`1` on $`\varphi(R)`
+({forward}`TauCeti.ValuationSpectrum.exists_specializes_supp_eq_and_valuation_lt_one_iff_mem`).
 
-Both points are classical. For the first, the localisation of the domain `R ⧸ 𝔮` at the image of
-`𝔭` is a local subring of the fraction field of `R ⧸ 𝔮`, and the valuation of a valuation subring
-dominating it (`RingHom.exists_valuationSubring_mem_and_mem_nonunits_iff`), pulled back to `R`, is
-bounded by `1`, vanishes exactly on `𝔮` and is below `1` exactly on `𝔭`. For the second, `x` is
-the pullback of the valuation subring `O` of its residue field `κ(x)`. The map `R → O → κ(O)` has
-the centre of `x` as kernel, so some valuation subring `U` of `κ(O)` dominates `𝔭`, and the
-composite `W = O ∘ U ⊆ O` (`ValuationSubring.comapResidue`) has centre `𝔭` on `R`. A larger
-valuation subring is a generization, so `x` specializes to the pullback of `W`.
+Both points are classical. For the first, the localisation of the domain $`R / \mathfrak{q}` at the
+image of $`\mathfrak{p}` is a local subring of the fraction field of $`R / \mathfrak{q}`, and the
+valuation of a valuation subring dominating it
+({name}`RingHom.exists_valuationSubring_mem_and_mem_nonunits_iff`), pulled back to $`R`, is bounded
+by $`1`, vanishes exactly on $`\mathfrak{q}` and is below $`1` exactly on $`\mathfrak{p}`. For the
+second, $`x` is the pullback of the valuation subring $`O` of its residue field $`\kappa(x)`. The
+map $`R \to O \to \kappa(O)` has the centre of $`x` as kernel, so some valuation subring $`U` of
+$`\kappa(O)` dominates $`\mathfrak{p}`, and the composite $`W = O \circ U \subseteq O`
+({name}`ValuationSubring.comapResidue`) has centre $`\mathfrak{p}` on $`R`. A larger valuation
+subring is a generization, so $`x` specializes to the pullback of $`W`.
 
 These are the algebraic inputs to the specialization map of a Huber pair,
-`Spa(A, A⁺) → Spec(A⁺ ⧸ A°°)`: the first to its surjectivity over a Tate ring, where `𝔭` is the
-prime of `A⁺` to be hit and `𝔮` a prime below it that avoids a pseudouniformiser, and the second
-to the lifting of specializations along it.
+$`\operatorname{Spa}(A, A^+) \to \operatorname{Spec}(A^+ / A^{\circ\circ})`: the first to its
+surjectivity over a Tate ring, where $`\mathfrak{p}` is the prime of $`A^+` to be hit and
+$`\mathfrak{q}` a prime below it that avoids a pseudouniformiser, and the second to the lifting of
+specializations along it.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_supp_eq_and_valuation_lt_one_iff_mem`: for primes `𝔮 ⊆ 𝔭` of
-  `R`, some point of `Spv R` bounded by `1` on `R` has support `𝔮` and centre `𝔭`.
-* `TauCeti.ValuationSpectrum.exists_specializes_supp_eq_and_valuation_lt_one_iff_mem`: a point
-  bounded by `1` on `φ(R)` specializes, keeping its support, to one with any larger centre.
+* {forward}`TauCeti.ValuationSpectrum.exists_supp_eq_and_valuation_lt_one_iff_mem`: for primes
+  $`\mathfrak{q} \subseteq \mathfrak{p}` of $`R`, some point of $`\operatorname{Spv}(R)` bounded by
+  $`1` on $`R` has support $`\mathfrak{q}` and centre $`\mathfrak{p}`.
+* {forward}`TauCeti.ValuationSpectrum.exists_specializes_supp_eq_and_valuation_lt_one_iff_mem`: a
+  point bounded by $`1` on $`\varphi(R)` specializes, keeping its support, to one with any larger
+  centre.
 
 ## References
 
 * [The Stacks Project](https://stacks.math.columbia.edu/tag/00IA), Tag 00IA: every local subring
   of a field is dominated by a valuation subring.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Chapter 4, for vertical
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Chapter 4, for vertical
   specializations as composites of valuation rings.
 -/
 
@@ -60,9 +69,10 @@ namespace TauCeti.ValuationSpectrum
 
 variable {R : Type*} [CommRing R]
 
-/-- **Every pair of primes `𝔮 ⊆ 𝔭` is the support and centre of a valuation.** For prime ideals
-`𝔮 ⊆ 𝔭` of `R`, some point `v` of `Spv R` is bounded by `1` on `R`, has support `𝔮`, and takes
-values strictly below `1` exactly on `𝔭`. -/
+/-- *Every pair of primes $`\mathfrak{q} \subseteq \mathfrak{p}` is the support and centre of a
+valuation.* For prime ideals $`\mathfrak{q} \subseteq \mathfrak{p}` of {lean}`R`, some point $`v` of
+{lean}`Spv R` is bounded by $`1` on {lean}`R`, has support {lean}`𝔮`, and takes values strictly
+below $`1` exactly on {lean}`𝔭`. -/
 theorem exists_supp_eq_and_valuation_lt_one_iff_mem {𝔮 𝔭 : Ideal R} [𝔮.IsPrime] [𝔭.IsPrime]
     (h : 𝔮 ≤ 𝔭) :
     ∃ v : Spv R, v.supp = 𝔮 ∧ (∀ r, v.valuation r ≤ 1) ∧ ∀ r, v.valuation r < 1 ↔ r ∈ 𝔭 := by
@@ -82,10 +92,11 @@ theorem exists_supp_eq_and_valuation_lt_one_iff_mem {𝔮 𝔭 : Ideal R} [𝔮.
   · exact (isEquiv_valuation_ofValuation w).lt_one_iff_lt_one.trans
       (V.mem_nonunits_iff.symm.trans (hnon r))
 
-/-- **Enlarging the centre by a specialization.** Let `φ : R →+* A` and let `x` be a point of
-`Spv A` bounded by `1` on `φ(R)`. If a prime `𝔭` of `R` contains the centre `{r : x(φ r) < 1}`,
-then `x` specializes to a point `x'` with the same support, bounded by `1` on `φ(R)`, whose
-values on `φ(R)` are strictly below `1` exactly on `𝔭`. -/
+/-- *Enlarging the centre by a specialization.* Let {lean}`φ : R →+* A` and let {lean}`x` be a point
+of {lean}`Spv A` bounded by $`1` on $`\varphi(R)`. If a prime {lean}`𝔭` of {lean}`R` contains the
+centre $`\{r : x(\varphi(r)) < 1\}`, then {lean}`x` specializes to a point $`x'` with the same
+support, bounded by $`1` on $`\varphi(R)`, whose values on $`\varphi(R)` are strictly below $`1`
+exactly on {lean}`𝔭`. -/
 theorem exists_specializes_supp_eq_and_valuation_lt_one_iff_mem {A : Type*} [CommRing A]
     (φ : R →+* A) {x : Spv A} (hx : ∀ r, x.valuation (φ r) ≤ 1) (𝔭 : Ideal R) [𝔭.IsPrime]
     (h𝔭 : ∀ r, x.valuation (φ r) < 1 → r ∈ 𝔭) :

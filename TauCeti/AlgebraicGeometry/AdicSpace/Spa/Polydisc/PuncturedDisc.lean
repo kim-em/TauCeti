@@ -12,13 +12,15 @@ import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Emptiness
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
 
+set_option doc.verso true
+
 /-!
 # The punctured closed disc is not quasi-compact
 
 The complement of the coordinate zero locus in the closed unit disc is the increasing
-union of the rational annuli `|c|^(n+1) ≤ |T|`, for any topologically nilpotent unit `c`.
-Every compact subset lies in one annulus. The classical point `T = c^(n+2)` escapes the
-`n`-th annulus, so no finite subfamily covers the punctured disc and it is not compact.
+union of the rational annuli $`|c|^{n+1} \le |T|`, for any topologically nilpotent unit $`c`.
+Every compact subset lies in one annulus. The classical point $`T = c^{n+2}` escapes the
+$`n`-th annulus, so no finite subfamily covers the punctured disc and it is not compact.
 
 These statements use arbitrary continuous valuations, including higher-rank points.
 Noncompactness holds over every nontrivial complete Hausdorff nonarchimedean Tate ring;
@@ -28,15 +30,18 @@ quasi-compact.
 
 ## References
 
-* B. Conrad, *Several approaches to non-archimedean geometry*, Exercise 2.4.8(1)–(2).
-* R. Huber, *Étale Cohomology of Rigid Analytic Varieties and Adic Spaces*, §1.1,
+* B. Conrad, _Several approaches to non-archimedean geometry_, Exercise 2.4.8(1)–(2).
+* R. Huber, _Étale Cohomology of Rigid Analytic Varieties and Adic Spaces_, §1.1,
   for quasi-compact rational opens.
 
-The punctured disc and its annuli are the traces on the closed unit disc of the punctured
-closed disc `𝔻^×(A⟨T⟩°, T, 1)` and the closed annuli `𝔸(A⟨T⟩°, T, c^(n+1), 1)` of
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Radial.Basic`, so the pointwise exhaustion is
-`iUnion_closedAnnulus_pow`. The witnesses of noncompactness use `classicalPoint` and its
-evaluation formulas.
+The punctured disc and its annuli are the traces on the closed unit disc of the punctured closed
+disc $`\mathbb{D}^\times(A\langle T\rangle^\circ, T, 1)` and the closed annuli
+$`\mathbb{A}(A\langle T\rangle^\circ, T, c^{n+1}, 1)` of
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Radial.Basic`, so the pointwise exhaustion is
+{name (full := TauCeti.ValuationSpectrum.iUnion_closedAnnulus_pow)}`iUnion_closedAnnulus_pow`. The
+witnesses of noncompactness use
+{name (full := TauCeti.ValuationSpectrum.classicalPoint)}`classicalPoint` and its evaluation
+formulas.
 -/
 
 public section
@@ -55,7 +60,7 @@ local notation "T" => weightedX (fun _ : Fin 1 ↦ ({1} : Set A)) isWeightFamily
 local notation "C" => weightedC (fun _ : Fin 1 ↦ ({1} : Set A)) isWeightFamily_one_weight
 
 /-- The complement of the coordinate zero locus in the closed unit disc: the trace of the
-punctured closed disc `𝔻^×(A⟨T⟩°, T, 1)`. -/
+punctured closed disc $`\mathbb{D}^\times(A\langle T\rangle^\circ, T, 1)`. -/
 noncomputable def puncturedDisc (A : Type*) [CommRing A] [TopologicalSpace A]
     [NonarchimedeanRing A] : Set (closedPolydisc 1 A) :=
   Subtype.val ⁻¹' puncturedClosedDisc
@@ -63,8 +68,8 @@ noncomputable def puncturedDisc (A : Type*) [CommRing A] [TopologicalSpace A]
       isWeightFamily_one_weight))
     (weightedX (fun _ : Fin 1 ↦ ({1} : Set A)) isWeightFamily_one_weight 0) 1
 
-/-- **The punctured closed unit disc is a punctured closed disc**: `puncturedDisc A` is the
-trace on the closed unit disc of `𝔻^×(A⟨T⟩°, T, 1)`. -/
+/-- *The punctured closed unit disc is a punctured closed disc*: {lean}`puncturedDisc A` is the
+trace on the closed unit disc of $`\mathbb{D}^\times(A\langle T\rangle^\circ, T, 1)`. -/
 theorem puncturedDisc_eq_val_preimage_puncturedClosedDisc :
     puncturedDisc A = Subtype.val ⁻¹' puncturedClosedDisc (powerBoundedSubring 𝒯) T 1 :=
   (rfl)
@@ -77,14 +82,14 @@ theorem mem_puncturedDisc (v : closedPolydisc 1 A) :
   obtain ⟨hv, hT⟩ := (mem_closedDisc_iff _ _ _ _).mp (val_mem_closedDisc_one v 0)
   simp [puncturedDisc_eq_val_preimage_puncturedClosedDisc, hv, hT]
 
-/-- The annulus `|c|^(n+1) ≤ |T| ≠ 0` in the closed unit disc: the trace of the closed annulus
-`𝔸(A⟨T⟩°, T, c^(n+1), 1)`. -/
+/-- The annulus $`|c|^{n+1} \le |T| \ne 0` in the closed unit disc: the trace of the closed annulus
+$`\mathbb{A}(A\langle T\rangle^\circ, T, c^{n+1}, 1)`. -/
 noncomputable def puncturedDiscAnnulus (c : A) (n : ℕ) : Set (closedPolydisc 1 A) :=
   Subtype.val ⁻¹' closedAnnulus (powerBoundedSubring 𝒯) T (C (c ^ (n + 1))) 1
 
-/-- **The exhaustion annuli of the punctured unit disc are closed annuli**: the annulus
-`|c|^(n+1) ≤ |T|` of `puncturedDiscAnnulus` is the trace on the closed unit disc of
-`𝔸(A⟨T⟩°, T, c^(n+1), 1)`. -/
+/-- *The exhaustion annuli of the punctured unit disc are closed annuli*: the annulus
+$`|c|^{n+1} \le |T|` of {name}`puncturedDiscAnnulus` is the trace on the closed unit disc of
+$`\mathbb{A}(A\langle T\rangle^\circ, T, c^{n+1}, 1)`. -/
 theorem puncturedDiscAnnulus_eq_val_preimage_closedAnnulus (c : A) (n : ℕ) :
     puncturedDiscAnnulus c n =
       Subtype.val ⁻¹' closedAnnulus (powerBoundedSubring 𝒯) T (C (c ^ (n + 1))) 1 :=
@@ -108,8 +113,8 @@ theorem puncturedDiscAnnulus_subset (c : A) (n : ℕ) :
     puncturedDiscAnnulus c n ⊆ puncturedDisc A :=
   Set.preimage_mono (closedAnnulus_subset_puncturedClosedDisc _ _ _ _)
 
-/-- The rational inequalities for an exhaustion annulus have numerator `c^(n+1)` and
-denominator `T`; a unit `c` makes this rational datum admissible. -/
+/-- The rational inequalities for an exhaustion annulus have numerator $`c^{n+1}` and
+denominator $`T`; a unit {lean}`c` makes this rational datum admissible. -/
 theorem puncturedDiscAnnulus_eq_rationalSubset (c : A) (n : ℕ) :
     puncturedDiscAnnulus c n = Subtype.val ⁻¹'
       rationalSubset (powerBoundedSubring 𝒯) {C (c ^ (n + 1))} T := by
@@ -138,8 +143,8 @@ theorem monotone_puncturedDiscAnnulus {c : A} (hc : IsTopologicallyNilpotent c) 
   exact Set.preimage_mono (monotone_closedAnnulus_pow _ _ _
     (hc.map (continuous_weightedC isWeightFamily_one_weight)) (Nat.succ_le_succ hnm))
 
-/-- The annuli exhaust the punctured closed disc: this is `iUnion_closedAnnulus_pow` for the
-radius parameter `C c`, shifted by one exponent. -/
+/-- The annuli exhaust the punctured closed disc: this is {name}`iUnion_closedAnnulus_pow` for the
+radius parameter $`C(c)`, shifted by one exponent. -/
 theorem iUnion_puncturedDiscAnnulus {c : A} (hc : IsTopologicallyNilpotent c) :
     (⋃ n, puncturedDiscAnnulus c n) = puncturedDisc A := by
   have hnil : IsTopologicallyNilpotent (C c) :=
@@ -175,8 +180,8 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 local notation "T" => weightedX (fun _ : Fin 1 ↦ ({1} : Set A)) isWeightFamily_one_weight 0
 local notation "C" => weightedC (fun _ : Fin 1 ↦ ({1} : Set A)) isWeightFamily_one_weight
 
-/-- The classical point `T = c^(n+2)` belongs to the punctured disc and escapes the
-`n`-th annulus. -/
+/-- The classical point $`T = c^{n+2}` belongs to the punctured disc and escapes the
+{lean}`n`-th annulus. -/
 theorem classicalPoint_pow_mem_puncturedDisc_notMem_annulus
     (x : spa (powerBoundedSubring A)) {c : A} (hc : IsPseudoUniformizer c) (n : ℕ) :
     let ha : ∀ _ : Fin 1, IsPowerBounded (c ^ (n + 2)) :=

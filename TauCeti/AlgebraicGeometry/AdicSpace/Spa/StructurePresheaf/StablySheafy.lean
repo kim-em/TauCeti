@@ -10,35 +10,41 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SheafyRi
 import TauCeti.RingTheory.Huber.LocalizationTopology.WeightedEvaluation
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Cancel
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permanence of stable sheafiness under topological finite type and rational localisation
 
-If `A` is a stably sheafy Huber ring (`TauCeti.Huber.IsStablySheafyRing`) and `φ : A →+* B` is a
-ring homomorphism topologically of finite type (`TauCeti.Huber.IsTopologicallyFiniteType`) into a
-Huber ring `B`, then `B` is again stably sheafy: the induced homomorphism on completions
-`Â →+* B̂` is topologically of finite type by composition and right-cancellation along the dense
-completion maps `A →+* Â` and `B →+* B̂` (`IsTopologicallyFiniteType.completion_mapRingHom`), so any
-complete Hausdorff Huber ring topologically of finite type over `B̂` is topologically of finite type
-over `Â` (`IsTopologicallyFiniteType.comp`) and therefore sheafy (Wedhorn, Proposition 6.33 and
-Definition 8.26).
+If $`A` is a stably sheafy Huber ring ({name}`TauCeti.Huber.IsStablySheafyRing`) and $`\varphi` from
+$`A` to $`B` is a ring homomorphism topologically of finite type
+({name}`TauCeti.Huber.IsTopologicallyFiniteType`) into a Huber ring $`B`, then $`B` is again stably
+sheafy: the induced homomorphism on completions from $`\hat{A}` to $`\hat{B}` is topologically of
+finite type by composition and right-cancellation along the dense completion maps from $`A` to
+$`\hat{A}` and from $`B` to $`\hat{B}`
+({name (full := TauCeti.Huber.IsTopologicallyFiniteType.completion_mapRingHom)}`IsTopologicallyFiniteType.completion_mapRingHom`),
+so any complete Hausdorff Huber ring topologically of finite type over $`\hat{B}` is topologically
+of finite type over {forward_lean}`Â`
+({name (full := TauCeti.Huber.IsTopologicallyFiniteType.comp)}`IsTopologicallyFiniteType.comp`) and
+therefore sheafy (Wedhorn, Proposition 6.33 and Definition 8.26).
 
-In particular, since the structure map `A →+* A⟨T/s⟩` of a rational localisation (for `T ∪ {s}`
-spanning an open ideal) is topologically of finite type
-(`TauCeti.Huber.PairOfDefinition.isTopologicallyFiniteType_toCompletionLoc`), every completed
-rational localisation `A⟨T/s⟩` of a stably sheafy Huber ring is stably sheafy. Neither completeness
-nor Hausdorffness of `A` is required.
+In particular, since the structure map from $`A` to $`A\langle T/s\rangle` of a rational
+localisation (for $`T \cup \{s\}` spanning an open ideal) is topologically of finite type
+({name}`TauCeti.Huber.PairOfDefinition.isTopologicallyFiniteType_toCompletionLoc`), every completed
+rational localisation $`A\langle T/s\rangle` of a stably sheafy Huber ring is stably sheafy. Neither
+completeness nor Hausdorffness of $`A` is required.
 
 ## Main results
 
-* `TauCeti.Huber.IsStablySheafyRing.of_isTopologicallyFiniteType`: stable sheafiness ascends along
-  ring homomorphisms topologically of finite type between Huber rings.
-* `TauCeti.Huber.PairOfDefinition.isStablySheafyRing_completion_locTopology`: completed rational
-  localisations `A⟨T/s⟩` of a stably sheafy Huber ring are stably sheafy.
+* {forward}`TauCeti.Huber.IsStablySheafyRing.of_isTopologicallyFiniteType`: stable sheafiness
+  ascends along ring homomorphisms topologically of finite type between Huber rings.
+* {forward}`TauCeti.Huber.PairOfDefinition.isStablySheafyRing_completion_locTopology`: completed
+  rational localisations $`A\langle T/s\rangle` of a stably sheafy Huber ring are stably sheafy.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 6.33,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 6.33,
   Definition 8.26, and Remark 8.27.
 -/
 
@@ -50,10 +56,11 @@ namespace TauCeti.Huber
 
 universe u v w
 
-/-- **Stable sheafiness ascends along homomorphisms topologically of finite type** (Wedhorn,
-Proposition 6.33(1) and Definition 8.26): if `A` is stably sheafy and `φ : A →+* B` is topologically
-of finite type into a Huber ring `B`, then `B` is stably sheafy. Neither completeness nor
-Hausdorffness of `A` or `B` is required, and the test universe `v` is preserved unchanged. -/
+/-- *Stable sheafiness ascends along homomorphisms topologically of finite type* (Wedhorn,
+Proposition 6.33(1) and Definition 8.26): if {lean}`A` is stably sheafy and {lean}`φ : A →+* B` is
+topologically of finite type into a Huber ring {lean}`B`, then {lean}`B` is stably sheafy. Neither
+completeness nor Hausdorffness of {lean}`A` or {lean}`B` is required, and the test universe $`v` is
+preserved unchanged. -/
 theorem IsStablySheafyRing.of_isTopologicallyFiniteType
     {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     [IsHuberRing A]
@@ -65,10 +72,11 @@ theorem IsStablySheafyRing.of_isTopologicallyFiniteType
     isStablySheafyRing_iff.mp hA C (ψ.comp (Completion.mapRingHom φ hφ.continuous))
       (hψ.comp hφ.completion_mapRingHom)
 
-/-- **Rational localisation preserves stable sheafiness** (Wedhorn, Remark 8.27): if `A` is a stably
-sheafy Huber ring and `T ∪ {s}` spans an open ideal of `A`, then the completed rational localisation
-`A⟨T/s⟩` is stably sheafy, regardless of the pair of definition `P` used to form its topology and
-without completeness or Hausdorffness hypotheses on `A`. -/
+/-- *Rational localisation preserves stable sheafiness* (Wedhorn, Remark 8.27): if {lean}`A` is a
+stably sheafy Huber ring and $`T \cup \{s\}` spans an open ideal of {lean}`A`, then the completed
+rational localisation $`A\langle T/s\rangle` is stably sheafy, regardless of the pair of definition
+{lean}`P` used to form its topology and without completeness or Hausdorffness hypotheses on
+{lean}`A`. -/
 theorem PairOfDefinition.isStablySheafyRing_completion_locTopology
     {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     [IsHuberRing A] (P : PairOfDefinition A) {T : Finset A} {s : A}

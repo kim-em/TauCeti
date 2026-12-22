@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.Huber.Restricted.OneVariable
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.DenseRange
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 
+set_option doc.verso true
+
 /-!
 # Polynomial presentations of rational subsets of the closed unit disc
 
@@ -23,12 +25,13 @@ This reduces the description of rational subdomains to polynomial inequalities, 
 factorisation into linear factors can be applied over an algebraically closed field.
 Neither completeness nor algebraic closedness is needed for the reduction itself.
 
-The central formal inputs are `TauCeti.Huber.denseRange_eval₂RingHom_weightedX` and
-the rational-presentation approximation in `RationalSubset.DenseRange`.
+The central formal inputs are {name}`TauCeti.Huber.denseRange_eval₂RingHom_weightedX` and the
+rational-presentation approximation in
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.DenseRange`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Proposition 7.34 and Example 7.57.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Proposition 7.34 and Example 7.57.
 -/
 
 public section

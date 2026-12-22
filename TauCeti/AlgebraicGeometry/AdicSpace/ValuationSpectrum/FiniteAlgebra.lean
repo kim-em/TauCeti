@@ -10,49 +10,58 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.FieldTheory.Minpoly.Basic
 import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 import TauCeti.RingTheory.Valuation.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of the valuation spectrum of a finite algebra over a field
 
-Let `K` be a field, `L` a finite `K`-algebra and `v` a point of `Spv K`. The points of `Spv L`
-lying over `v` are the valuations of `L` whose restriction to `K` is equivalent to `v`. This file
-proves that there are only finitely many of them, at most `[L : K]`. For a finite field extension
-`L / K` this is the classical bound on the number of extensions of a valuation ring of `K` to `L`;
-here `L` may have several prime ideals, each carrying its own extensions, and may be nonreduced.
+Let $`K` be a field, $`L` a finite $`K`-algebra and $`v` a point of $`\operatorname{Spv}(K)`. The
+points of $`\operatorname{Spv}(L)` lying over $`v` are the valuations of $`L` whose restriction to
+$`K` is equivalent to $`v`. This file proves that there are only finitely many of them, at most
+$`[L : K]`. For a finite field extension $`L / K` this is the classical bound on the number of
+extensions of a valuation ring of $`K` to $`L`; here $`L` may have several prime ideals, each
+carrying its own extensions, and may be nonreduced.
 
-This is the bound behind the finiteness of the fibres of `Spv B → Spv A` for a finite `A`-algebra
-`B`: the points of `Spv B` over `x ∈ Spv A` correspond to the points of `Spv (κ(𝔭) ⊗[A] B)` over
-the residue valuation of `x`, where `𝔭` is the support of `x`, and `κ(𝔭) ⊗[A] B` is a finite
-`κ(𝔭)`-algebra.
+This is the bound behind the finiteness of the fibres of
+$`\operatorname{Spv}(B) \to \operatorname{Spv}(A)` for a finite $`A`-algebra $`B`: the points of
+$`\operatorname{Spv}(B)` over $`x \in \operatorname{Spv}(A)` correspond to the points of
+$`\operatorname{Spv}(\kappa(\mathfrak{p}) \otimes_{A} B)` over the residue valuation of $`x`, where
+$`\mathfrak{p}` is the support of $`x`, and $`\kappa(\mathfrak{p}) \otimes_{A} B` is a finite
+$`\kappa(\mathfrak{p})`-algebra.
 
-The proof shows that pairwise distinct points `w₁, …, wᵣ` of the fibre are separated by elements
-`e₁, …, eᵣ` of `L` with `wᵢ(eᵢ) = 1`, `wⱼ(eᵢ) < 1` for `j ≠ i`, and `w(eᵢ) ≤ 1` on the whole fibre.
-Such elements are linearly independent over `K`: in a relation `∑ aᵢ eᵢ = 0`, the term whose
-coefficient has the largest `v`-value strictly dominates the others at the matching point.
+The proof shows that pairwise distinct points $`w_1, \ldots, w_r` of the fibre are separated by
+elements $`e_1, \ldots, e_r` of $`L` with $`w_i(e_i) = 1`, $`w_j(e_i) < 1` for $`j \ne i`, and
+$`w(e_i) \le 1` on the whole fibre. Such elements are linearly independent over $`K`: in a relation
+$`\sum_i a_i e_i = 0`, the term whose coefficient has the largest $`v`-value strictly dominates the
+others at the matching point.
 
-The separating elements come from two sources. Points with different supports are separated by
-an idempotent, since `L` is artinian. Points `w₁ ≠ w₂` with the same (maximal) support are
-incomparable: there is `x` with `w₂(x) ≤ 1 < w₁(x)`. Then a normalized polynomial relation
-`∑ cₙ xⁿ = 0` over `K`, with `v(c_D) = 1` and `v(cₙ) < 1` for `n > D`, produces the element
-`u = ∑_{n > D} cₙ xⁿ⁻ᴰ`, which satisfies `w(u) ≤ 1` on the fibre, `w(u) = 1` when `w(x) > 1` and
-`w(u) < 1` when `w(x) ≤ 1`. Incomparability itself is proved with the same element.
+The separating elements come from two sources. Points with different supports are separated by an
+idempotent, since $`L` is artinian. Points $`w_1 \ne w_2` with the same (maximal) support are
+incomparable: there is $`x` with $`w_2(x) \le 1 < w_1(x)`. Then a normalized polynomial relation
+$`\sum_n c_n x^n = 0` over $`K`, with $`v(c_D) = 1` and $`v(c_n) < 1` for $`n > D`, produces the
+element $`u = \sum_{n > D} c_n x^{n - D}`, which satisfies $`w(u) \le 1` on the fibre, $`w(u) = 1`
+when $`w(x) > 1` and $`w(u) < 1` when $`w(x) \le 1`. Incomparability itself is proved with the same
+element.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.linearIndependent_of_valuation`: elements separating points of the
-  fibre are linearly independent over `K`.
-* `TauCeti.ValuationSpectrum.finite_comap_preimage_singleton`: the fibre of
-  `Spv L → Spv K` over any point is finite.
-* `TauCeti.ValuationSpectrum.ncard_comap_preimage_singleton_le_finrank`: it has at most
-  `[L : K]` points.
+* {forward}`TauCeti.ValuationSpectrum.linearIndependent_of_valuation`: elements separating points of
+  the fibre are linearly independent over $`K`.
+* {forward}`TauCeti.ValuationSpectrum.finite_comap_preimage_singleton`: the fibre of
+  $`\operatorname{Spv}(L) \to \operatorname{Spv}(K)` over any point is finite.
+* {forward}`TauCeti.ValuationSpectrum.ncard_comap_preimage_singleton_le_finrank`: it has at most
+  $`[L : K]` points.
 
 ## References
 
-* [A. J. Engler and A. Prestel, *Valued Fields*][engler2005], Section 3.3: for a finite field
-  extension the fundamental inequality `∑ eᵢ fᵢ ≤ [L : K]` bounds the number of extensions of a
-  valuation ring, and this file proves that bound by linear independence of elements separating
+* {cite "engler2005"}[A. J. Engler and A. Prestel, _Valued Fields_], Section 3.3: for a finite field
+  extension the fundamental inequality $`\sum_i e_i f_i \le [L : K]` bounds the number of extensions
+  of a valuation ring, and this file proves that bound by linear independence of elements separating
   the extensions.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Definition 4.1, for `Spv`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Definition 4.1, for
+  $`\operatorname{Spv}`.
 -/
 
 public section
@@ -65,10 +74,10 @@ namespace ValuationSpectrum
 
 variable {K L : Type*} [Field K] [CommRing L] [Algebra K L]
 
-/-- **Linear independence of separated elements.** If points `wᵢ` of `Spv L` over `v` and
-elements `eᵢ ∈ L` satisfy `wᵢ(eᵢ) = 1` and `wⱼ(eᵢ) < 1` for `j ≠ i`, then the `eᵢ` are linearly
-independent over `K`: in a relation, the term whose coefficient has the largest `v`-value
-dominates all others at the matching point. -/
+/-- *Linear independence of separated elements.* If points $`w_i` of {lean}`Spv L` over {lean}`v`
+and elements $`e_i \in L` satisfy $`w_i(e_i) = 1` and $`w_j(e_i) < 1` for $`j \ne i`, then the
+$`e_i` are linearly independent over {lean}`K`: in a relation, the term whose coefficient has the
+largest {lean}`v`-value dominates all others at the matching point. -/
 theorem linearIndependent_of_valuation (v : Spv K) {ι : Type*} (w : ι → Spv L)
     (hw : ∀ i, comap (algebraMap K L) (w i) = v) (e : ι → L) (he : ∀ i, (w i).valuation (e i) = 1)
     (hlt : ∀ i j, i ≠ j → (w j).valuation (e i) < 1) : LinearIndependent K e := by
@@ -101,9 +110,10 @@ theorem linearIndependent_of_valuation (v : Spv K) {ι : Type*} (w : ι → Spv 
 
 variable [Module.Finite K L]
 
-/-- **The detecting element.** For every `x ∈ L` there is `u ∈ L` such that, at every point `w` of
-`Spv L` over `v`, `w(u) < 1` if `w(x) ≤ 1` and `w(u) = 1` if `w(x) > 1`. It is built from a
-polynomial relation for `x` over `K`, normalized by `Valuation.exists_C_mul_coeff_eq_one`. -/
+/-- *The detecting element.* For every $`x \in L` there is $`u \in L` such that, at every point $`w`
+of {lean}`Spv L` over {lean}`v`, $`w(u) < 1` if $`w(x) \le 1` and $`w(u) = 1` if $`w(x) > 1`. It is
+built from a polynomial relation for {lean}`x` over {lean}`K`, normalized by
+{name}`Valuation.exists_C_mul_coeff_eq_one`. -/
 private theorem exists_detector (v : Spv K) (x : L) :
     ∃ u : L, ∀ w : Spv L, comap (algebraMap K L) w = v →
       (w.valuation x ≤ 1 → w.valuation u < 1) ∧ (1 < w.valuation x → w.valuation u = 1) := by
@@ -148,8 +158,8 @@ private theorem exists_detector (v : Spv K) (x : L) :
     rw [map_mul, map_pow, Valuation.map_neg, hsum] at this
     exact (mul_eq_left₀ (pow_ne_zero _ hx0)).mp this
 
-/-- **Incomparability.** Two distinct points of `Spv L` over `v` with the same support are
-incomparable: some `x` has `w₂(x) ≤ 1 < w₁(x)`. -/
+/-- *Incomparability.* Two distinct points of {lean}`Spv L` over {lean}`v` with the same support are
+incomparable: some $`x` has $`w_2(x) \le 1 < w_1(x)`. -/
 private theorem exists_valuation_le_one_lt (v : Spv K) {w₁ w₂ : Spv L}
     (h₁ : comap (algebraMap K L) w₁ = v) (h₂ : comap (algebraMap K L) w₂ = v)
     (hsupp : w₁.supp = w₂.supp) (hne : w₁ ≠ w₂) :
@@ -189,8 +199,9 @@ private theorem exists_valuation_le_one_lt (v : Spv K) {w₁ w₂ : Spv L}
     rw [key w₁ rfl, key w₂ hsupp.symm]
     exact ⟨H' _, H _⟩
 
-/-- **Separation.** Two distinct points `w₁ ≠ w₂` of `Spv L` over `v` are separated by an element
-`u` with `w₁(u) = 1`, `w₂(u) < 1` and `w(u) ≤ 1` at every point `w` over `v`. -/
+/-- *Separation.* Two distinct points $`w_1 \ne w_2` of {lean}`Spv L` over {lean}`v` are separated
+by an element $`u` with $`w_1(u) = 1`, $`w_2(u) < 1` and $`w(u) \le 1` at every point $`w` over
+{lean}`v`. -/
 private theorem exists_separating (v : Spv K) {w₁ w₂ : Spv L}
     (h₁ : comap (algebraMap K L) w₁ = v) (h₂ : comap (algebraMap K L) w₂ = v) (hne : w₁ ≠ w₂) :
     ∃ u : L, (∀ w : Spv L, comap (algebraMap K L) w = v → w.valuation u ≤ 1) ∧
@@ -215,9 +226,9 @@ private theorem exists_separating (v : Spv K) {w₁ w₂ : Spv L}
     refine (hval w₁).resolve_left fun h ↦ hr₁ ?_
     rw [supp_eq_valuation_supp, Valuation.mem_supp_iff, h]
 
-/-- Every finite set of points of `Spv L` over `v` has at most `[L : K]` elements: the product of
-the elements separating a point from the others has value `1` there and value `< 1` at the
-others, so these products are linearly independent. -/
+/-- Every finite set of points of {lean}`Spv L` over {lean}`v` has at most $`[L : K]` elements: the
+product of the elements separating a point from the others has value $`1` there and value $`< 1` at
+the others, so these products are linearly independent. -/
 private theorem card_le_finrank_of_subset (v : Spv K) (s : Finset (Spv L))
     (hs : ↑s ⊆ comap (algebraMap K L) ⁻¹' {v}) : s.card ≤ Module.finrank K L := by
   classical
@@ -237,8 +248,8 @@ private theorem card_le_finrank_of_subset (v : Spv K) (s : Finset (Spv L))
     exact mul_lt_one_of_lt_of_le (hu₂ w w' (hpair w w' hmem)) <| Finset.prod_le_one
       fun w'' hw'' ↦ hu₀ w w'' (hpair w w'' (Finset.mem_of_mem_erase hw'')) w' (hfib w' w'.property)
 
-/-- **Finiteness of fibres.** For a finite algebra `L` over a field `K`, only finitely many points
-of `Spv L` lie over a given point of `Spv K`. -/
+/-- *Finiteness of fibres.* For a finite algebra {lean}`L` over a field {lean}`K`, only finitely
+many points of {lean}`Spv L` lie over a given point of {lean}`Spv K`. -/
 theorem finite_comap_preimage_singleton (v : Spv K) :
     (comap (algebraMap K L) ⁻¹' {v}).Finite := by
   by_contra h
@@ -246,8 +257,8 @@ theorem finite_comap_preimage_singleton (v : Spv K) :
   have := card_le_finrank_of_subset v t ht
   omega
 
-/-- **The fibre bound.** For a finite algebra `L` over a field `K`, at most `[L : K]` points of
-`Spv L` lie over a given point of `Spv K`. -/
+/-- *The fibre bound.* For a finite algebra {lean}`L` over a field {lean}`K`, at most $`[L : K]`
+points of {lean}`Spv L` lie over a given point of {lean}`Spv K`. -/
 theorem ncard_comap_preimage_singleton_le_finrank (v : Spv K) :
     (comap (algebraMap K L) ⁻¹' {v}).ncard ≤ Module.finrank K L := by
   rw [Set.ncard_eq_toFinset_card _ (finite_comap_preimage_singleton v)]

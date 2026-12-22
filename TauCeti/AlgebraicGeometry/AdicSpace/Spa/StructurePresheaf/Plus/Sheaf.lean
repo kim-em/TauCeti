@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Plus.Bas
 public import TauCeti.Topology.Category.TopCommRingCat.CompleteSeparated.Limits
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 
+set_option doc.verso true
+
 /-!
 # The sheaf condition for integral sections
 
-The plus presheaf on `Spa(A, A⁺)` consists of sections whose germ is integral at every point.
-The condition can be checked on any open cover: germs of a glued section are germs of its local
-restrictions. Consequently, if the structure presheaf is a sheaf, so is the plus
-presheaf. This supplies the gluing of plus subrings used when affinoid charts are compared in
-the construction of adic spaces.
+The plus presheaf on $`\operatorname{Spa}(A, A^+)` consists of sections whose germ is integral at
+every point. The condition can be checked on any open cover: germs of a glued section are germs of
+its local restrictions. Consequently, if the structure presheaf is a sheaf, so is the plus presheaf.
+This supplies the gluing of plus subrings used when affinoid charts are compared in the construction
+of adic spaces.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.1.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.1.
 -/
 
 public section
@@ -52,8 +54,8 @@ theorem mem_presentationLimitPlusSubring_of_forall_restrict {ι : Type*}
     (Opens.leISup U i) x hxi f]
   exact hi
 
-/-- If the structure presheaf of `Spa(A,A⁺)` is a sheaf of commutative rings, then its integral
-sections form a sheaf of commutative rings as well. -/
+/-- If the structure presheaf of $`\operatorname{Spa}(A,A^+)` is a sheaf of commutative rings, then
+its integral sections form a sheaf of commutative rings as well. -/
 theorem isSheaf_presentationLimitPlusPresheaf_of_isSheaf
     (hF : (presentationLimitPresheafInCommRingCat P Aplus).IsSheaf) :
     (presentationLimitPlusPresheaf hAplus hP).IsSheaf := by
@@ -111,8 +113,8 @@ theorem isSheaf_presentationLimitPlusPresheaf_of_isSheaf
     rw [sec_map] at h
     exact h
 
-/-- When the structure presheaf of `Spa(A,A⁺)` is a sheaf of complete separated rings, its
-integral sections form a sheaf of rings as well. -/
+/-- When the structure presheaf of $`\operatorname{Spa}(A,A^+)` is a sheaf of complete separated
+rings, its integral sections form a sheaf of rings as well. -/
 theorem isSheaf_presentationLimitPlusPresheaf
     (hFtop : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Aplus))
       (presentationLimitPresheaf P Aplus)) :

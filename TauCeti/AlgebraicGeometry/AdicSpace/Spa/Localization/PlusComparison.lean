@@ -17,11 +17,11 @@ set_option doc.verso true
 /-!
 # The comparison map of a containment of rational subsets is a map of Huber pairs
 
-For a containment $`R(T'/s') \subseteq R(T/s)` of rational subsets of `Spa (A, A⁺)`,
+For a containment $`R(T'/s') \subseteq R(T/s)` of rational subsets of $`\operatorname{Spa}(A, A^+)`,
 {name}`TauCeti.ValuationSpectrum.ringHomOfRationalSubsetSubset` is the unique continuous ring
 homomorphism $`\sigma : A\langle T/s\rangle \to A\langle T'/s'\rangle` compatible with the structure
-maps from $`A`. This file makes it a map of _Huber pairs_: $`\sigma` carries $`A_U^+` into `A_U'⁺`,
-so it induces a map of adic spectra
+maps from $`A`. This file makes it a map of _Huber pairs_: $`\sigma` carries $`A_U^+` into
+$`A_{U'}^+`, so it induces a map of adic spectra
 
 ```
 Spa (A⟨T'/s'⟩, A_U'⁺) → Spa (A⟨T/s⟩, A_U⁺)
@@ -32,31 +32,34 @@ the inclusion $`R(T'/s') \subseteq R(T/s)`.
 
 Downstream, this is the stability of the plus structure under restriction to a smaller rational
 subset. The plus rings $`A_U^+` are built one rational subset at a time, and the results here relate
-two of them along a containment: $`\sigma` carries $`A_U^+` into `A_U'⁺`. That is the form taken by
-the condition "power-bounded, with all values $`\le 1`" on sections of the structure presheaf, whose
-restriction maps along $`R(T'/s') \subseteq R(T/s)` land in the plus ring of the smaller subset, so
-that the sub-presheaf $`\mathcal{O}_X^+` they cut out is a presheaf of rings; and it is the upgrade
-of $`\sigma` from a map of rings to a map of Huber pairs that makes `comap σ` a map of adic spectra.
+two of them along a containment: $`\sigma` carries $`A_U^+` into $`A_{U'}^+`. That is the form taken
+by the condition "power-bounded, with all values $`\le 1`" on sections of the structure presheaf,
+whose restriction maps along $`R(T'/s') \subseteq R(T/s)` land in the plus ring of the smaller
+subset, so that the sub-presheaf $`\mathcal{O}_X^+` they cut out is a presheaf of rings; and it is
+the upgrade of $`\sigma` from a map of rings to a map of Huber pairs that makes
+$`\operatorname{comap}(\sigma)` a map of adic spectra.
 
 ## Main definitions
 
 All names below are in the {name}`TauCeti.ValuationSpectrum` namespace.
 
 * {forward (full := TauCeti.ValuationSpectrum.pairHomOfRationalSubsetSubset)}`pairHomOfRationalSubsetSubset`:
-  the comparison map as a morphism of Huber pairs `(A⟨T/s⟩, A_U⁺) → (A⟨T'/s'⟩, A_U'⁺)`. The map of
-  adic spectra is {name}`TauCeti.Huber.Pair.Hom.spaComap` of this morphism; that generic
-  construction and its API are used directly, with no specialised wrapper.
+  the comparison map as a morphism of Huber pairs
+  $`(A\langle T/s\rangle, A_U^+) \to (A\langle T'/s'\rangle, A_{U'}^+)`. The map of adic spectra is
+  {name}`TauCeti.Huber.Pair.Hom.spaComap` of this morphism; that generic construction and its API
+  are used directly, with no specialised wrapper.
 
 ## Main results
 
 * {forward (full := TauCeti.ValuationSpectrum.comap_ringHomOfRationalSubsetSubset_mem_spa)}`comap_ringHomOfRationalSubsetSubset_mem_spa`:
-  pullback along the comparison map takes points of `Spa (A⟨T'/s'⟩, A_U'⁺)` to points of
-  `Spa (A⟨T/s⟩, A_U⁺)`.
+  pullback along the comparison map takes points of
+  $`\operatorname{Spa}(A\langle T'/s'\rangle, A_{U'}^+)` to points of
+  $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`.
 * {forward (full := TauCeti.ValuationSpectrum.ringHomOfRationalSubsetSubset_mem_completedPlusSubring)}`ringHomOfRationalSubsetSubset_mem_completedPlusSubring`:
-  the comparison map carries $`A_U^+` into `A_U'⁺`, so it is a map of Huber pairs.
+  the comparison map carries $`A_U^+` into $`A_{U'}^+`, so it is a map of Huber pairs.
 * {forward (full := TauCeti.ValuationSpectrum.map_completedPlusSubring_presentationRingEquivOfEq)}`map_completedPlusSubring_presentationRingEquivOfEq`:
-  `presentationRingEquivOfEq` carries $`A_U^+` onto `A_U'⁺` for two presentations of the same
-  rational subset.
+  {name (full := TauCeti.ValuationSpectrum.presentationRingEquivOfEq)}`presentationRingEquivOfEq`
+  carries $`A_U^+` onto $`A_{U'}^+` for two presentations of the same rational subset.
 * {forward (full := TauCeti.ValuationSpectrum.pairHomOfRationalSubsetSubset_toRingHom)}`pairHomOfRationalSubsetSubset_toRingHom`:
   the underlying ring homomorphism of the morphism of Huber pairs is the comparison map.
 * {forward (full := TauCeti.ValuationSpectrum.pairHomOfRationalSubsetSubset_self)}`pairHomOfRationalSubsetSubset_self`,
@@ -65,8 +68,8 @@ All names below are in the {name}`TauCeti.ValuationSpectrum` namespace.
   subset with itself is the identity, and the morphism of a composite containment is the composite
   of the two morphisms.
 * {forward (full := TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset)}`spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset`:
-  across the homeomorphisms `Spa (A⟨T/s⟩, A_U⁺) ≃ₜ R(T/s)`, the induced map of adic spectra is the
-  inclusion $`R(T'/s') \subseteq R(T/s)`.
+  across the homeomorphisms $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+) \simeq_t R(T/s)`, the
+  induced map of adic spectra is the inclusion $`R(T'/s') \subseteq R(T/s)`.
 
 ## References
 

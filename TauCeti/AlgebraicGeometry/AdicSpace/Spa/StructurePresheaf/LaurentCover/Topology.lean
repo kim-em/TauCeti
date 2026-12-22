@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.LaurentCover.
 
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.GlobalSections
 import TauCeti.RingTheory.Huber.LocalizationTopology.StronglyNoetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology on sections of a Laurent cover
@@ -28,14 +31,15 @@ on any rational open, without a completeness or separatedness assumption on the 
 
 ## Main results
 
-* `isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen_of_locOpensComap` transports a
-  closed embedding from a completed rational localization back to the original rational open.
-* `isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen` proves the resulting statement
-  for strongly noetherian Tate rings.
+* {forward (full := TauCeti.ValuationSpectrum.isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen_of_locOpensComap)}`isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen_of_locOpensComap`
+  transports a closed embedding from a completed rational localization back to the original rational
+  open.
+* {forward (full := TauCeti.ValuationSpectrum.isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen)}`isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen`
+  proves the resulting statement for strongly noetherian Tate rings.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 8.4, Lemma 8.33,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 8.4, Lemma 8.33,
   Lemma 8.34(i), and Remark 8.20.
 -/
 
@@ -56,11 +60,12 @@ variable {A : Type v} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
   (S : Type v) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
   (hden : HasDenominatorPower P T s S)
 
-/-- **Restriction to a Laurent piece commutes with rational localization.** The isomorphisms
-`presentationLimitLocIso` at the rational open `R(T/s)` and at its intersection with a Laurent
-piece, composed with the transports along the identifications `locOpensComap_spaBasicOpen_self`
-and `locOpensComap_inf_laurentCoverOpen`, carry the restriction map over `A` to the restriction
-map of the Laurent piece over `A⟨T/s⟩`. -/
+/-- *Restriction to a Laurent piece commutes with rational localization.* The isomorphisms
+{name}`presentationLimitLocIso` at the rational open $`R(T/s)` and at its intersection with a
+Laurent piece, composed with the transports along the identifications
+{name}`locOpensComap_spaBasicOpen_self` and {name}`locOpensComap_inf_laurentCoverOpen`, carry the
+restriction map over {lean}`A` to the restriction map of the Laurent piece over
+$`A\langle T/s\rangle`. -/
 private theorem presentationLimitMap_comp_locIso_eqToIso_hom
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) (f : A) (b : Bool)
@@ -110,9 +115,9 @@ private theorem presentationLimitMap_comp_locIso_eqToIso_hom
   simp only [Category.assoc]
   rw [ht]
 
-/-- **Topological Laurent restriction transported along rational localization.** If restriction
-to the two Laurent pieces is a closed embedding on the completed coordinate ring `A⟨T/s⟩`,
-then restriction from `R(T/s)` to its two Laurent pieces is a closed embedding. This is the
+/-- *Topological Laurent restriction transported along rational localization.* If restriction to the
+two Laurent pieces is a closed embedding on the completed coordinate ring $`A\langle T/s\rangle`,
+then restriction from $`R(T/s)` to its two Laurent pieces is a closed embedding. This is the
 topological form of Wedhorn's Remark 8.4. -/
 theorem isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen_of_locOpensComap
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)

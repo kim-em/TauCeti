@@ -9,75 +9,90 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Comap
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.Basic
 
 import TauCeti.RingTheory.Huber.LocalizationTopology.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of completed rational localisations along a ring homomorphism
 
-Let `φ : A → B` be a continuous ring homomorphism of topological rings with pairs of definition
-`P` and `P'`. For a presentation `p = (T, s)` of `A` and a presentation `q` of `B` with
-denominator `φ(s)` whose numerators contain `φ(T)`, the universal property of `A⟨T/s⟩`
-(Wedhorn, Proposition and Definition 5.51) extends `φ` uniquely to a continuous ring homomorphism
+Let $`\varphi : A \to B` be a continuous ring homomorphism of topological rings with pairs of
+definition $`P` and $`P'`. For a presentation $`p = (T, s)` of $`A` and a presentation $`q` of $`B`
+with denominator $`\varphi(s)` whose numerators contain $`\varphi(T)`, the universal property of
+$`A\langle T/s\rangle` (Wedhorn, Proposition and Definition 5.51) extends $`\varphi` uniquely to a
+continuous ring homomorphism
 
-```text
+```
 A⟨T/s⟩ → B⟨q⟩
 ```
 
 compatible with the structure maps. This file packages that homomorphism as a morphism
-`Presentation.mapHom` of `CompleteSeparatedTopCommRingCat`, together with the extensionality
-principle for morphisms out of `A⟨p⟩` and the compatibility of the structure maps with the
-restriction and comparison morphisms between completed rational localisations.
+{forward (full := TauCeti.Huber.PairOfDefinition.Presentation.mapHom)}`Presentation.mapHom` of
+{forward_lean (ns := TauCeti.Huber.PairOfDefinition.Presentation)}`CompleteSeparatedTopCommRingCat`,
+together with the extensionality principle for morphisms out of $`A\langle p\rangle` and the
+compatibility of the structure maps with the restriction and comparison morphisms between completed
+rational localisations.
 
-More generally, if the rational subset `R(q)` lies in the inverse image of `R(p)`, Wedhorn's
+More generally, if the rational subset $`R(q)` lies in the inverse image of $`R(p)`, Wedhorn's
 geometric universal property gives a canonical base-change morphism
 
-```text
+```
 A⟨p⟩ → B⟨q⟩.
 ```
 
-This is `Presentation.mapHomOfSubset`. Unlike `Presentation.mapHom`, it does not require the
-denominator of `q` to be `φ(s)` or the numerators of `q` to contain `φ(T)`; this is what permits
-pullback maps to be assembled from arbitrary rational opens of the target.
+This is
+{forward (full := TauCeti.Huber.PairOfDefinition.Presentation.mapHomOfSubset)}`Presentation.mapHomOfSubset`.
+Unlike {forward (full := TauCeti.Huber.PairOfDefinition.Presentation.mapHom)}`Presentation.mapHom`,
+it does not require the denominator of $`q` to be $`\varphi(s)` or the numerators of $`q` to contain
+$`\varphi(T)`; this is what permits pullback maps to be assembled from arbitrary rational opens of
+the target.
 
-When `φ` carries open ideals to open ideals and `A⁺` into `B⁺`, the preimage of the rational
-subset `R(T/s)` of `Spa(A, A⁺)` under the induced map `Spa(B, B⁺) → Spa(A, A⁺)` is the rational
-subset `R(φ(T)/φ(s))` of `Spa(B, B⁺)` (Wedhorn, Lemma 7.46(3)). `PresentationIndex.map` records
-this at the level of the indices of the presentation limits: an admissible presentation refining
-an open `U` of `Spa(A, A⁺)` induces an admissible presentation refining any open of `Spa(B, B⁺)`
-containing the preimage of `U`. These are the components from which morphisms between the
-structure presheaves of `Spa(A, A⁺)` and `Spa(B, B⁺)` are assembled, in
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Transport` for isomorphisms and
-completions and in `TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Comap` for a
-general `φ` with sheafy target.
+When $`\varphi` carries open ideals to open ideals and $`A^+` into $`B^+`, the preimage of the
+rational subset $`R(T/s)` of $`\operatorname{Spa}(A, A^+)` under the induced map
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is the rational subset
+$`R(\varphi(T)/\varphi(s))` of $`\operatorname{Spa}(B, B^+)` (Wedhorn, Lemma 7.46(3)).
+{forward (full := TauCeti.ValuationSpectrum.PresentationIndex.map)}`PresentationIndex.map` records
+this at the level of the indices of the presentation limits: an admissible presentation refining an
+open $`U` of $`\operatorname{Spa}(A, A^+)` induces an admissible presentation refining any open of
+$`\operatorname{Spa}(B, B^+)` containing the preimage of $`U`. These are the components from which
+morphisms between the structure presheaves of $`\operatorname{Spa}(A, A^+)` and
+$`\operatorname{Spa}(B, B^+)` are assembled, in
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Transport` for
+isomorphisms and completions and in
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Comap` for a general
+$`\varphi` with sheafy target.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocTopHom`: the structure map
-  `A → A⟨p⟩` as a morphism of `TopCommRingCat`.
-* `TauCeti.Huber.PairOfDefinition.Presentation.mapHom`: the base change `A⟨p⟩ ⟶ B⟨q⟩` of `φ`.
-* `TauCeti.Huber.PairOfDefinition.Presentation.mapHomOfSubset`: the same base change under the
-  geometric condition `R(q) ⊆ Spa(φ)⁻¹(R(p))`.
-* `TauCeti.ValuationSpectrum.PresentationIndex.map`: the index of `Spa(B, B⁺)` induced by an
-  index of `Spa(A, A⁺)`.
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocTopHom`: the structure map
+  $`A \to A\langle p\rangle` as a morphism of {name}`TopCommRingCat`.
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.mapHom`: the base change
+  $`A\langle p\rangle \longrightarrow B\langle q\rangle` of $`\varphi`.
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.mapHomOfSubset`: the same base change under
+  the geometric condition $`R(q) \subseteq \operatorname{Spa}(\varphi)^{-1}(R(p))`.
+* {forward}`TauCeti.ValuationSpectrum.PresentationIndex.map`: the index of
+  $`\operatorname{Spa}(B, B^+)` induced by an index of $`\operatorname{Spa}(A, A^+)`.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.Presentation.hom_ext`: morphisms out of `A⟨p⟩` are determined by
-  their composites with the structure map.
-* `TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocTopHom_comp_mapHom`: the base change
-  is compatible with the structure maps.
-* `TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocTopHom_comp_mapHomOfSubset`: the
-  geometric base change is compatible with the structure maps.
-* `TauCeti.Huber.PairOfDefinition.Presentation.mapHomOfSubset_comp_homOfRationalSubsetSubset`:
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.hom_ext`: morphisms out of
+  $`A\langle p\rangle` are determined by their composites with the structure map.
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocTopHom_comp_mapHom`: the base
+  change is compatible with the structure maps.
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocTopHom_comp_mapHomOfSubset`:
+  the geometric base change is compatible with the structure maps.
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.mapHomOfSubset_comp_homOfRationalSubsetSubset`:
   geometric base change commutes with restriction to a smaller rational subset of the target.
-* `TauCeti.ValuationSpectrum.spaBasicOpen_map_pres`: the rational open presented by the induced
-  index is the preimage of the rational open presented by the original index.
-* `TauCeti.ValuationSpectrum.presentationLimitπToPresentation_comp_eq`: two projections of a
-  presentation limit followed by morphisms agreeing on `A` agree.
+* {forward}`TauCeti.ValuationSpectrum.PresentationIndex.spaBasicOpen_map_pres`: the rational open
+  presented by the induced index is the preimage of the rational open presented by the original
+  index.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitπToPresentation_comp_eq`: two projections of
+  a presentation limit followed by morphisms agreeing on $`A` agree.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition and Definition 5.51,
-  Lemma 7.46 and §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition and Definition
+  5.51, Lemma 7.46 and §8.1.
 -/
 
 open CategoryTheory _root_.TopologicalSpace
@@ -92,9 +107,9 @@ variable {A B : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] {P : PairOfDefinition A}
   {P' : PairOfDefinition B}
 
-/-! ### The structure map, and maps out of `A⟨p⟩` -/
+/-! ### The structure map, and maps out of $`A\langle p\rangle` -/
 
-/-- The structure map `A → A⟨p⟩`, as a morphism of `TopCommRingCat`. -/
+/-- The structure map $`A \to A\langle p\rangle`, as a morphism of {name}`TopCommRingCat`. -/
 noncomputable def Presentation.toCompletionLocTopHom (p : Presentation P) :
     TopCommRingCat.of A ⟶ p.completionLocObj.obj := by
   let _ := locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -106,8 +121,8 @@ noncomputable def Presentation.toCompletionLocTopHom (p : Presentation P) :
         TopCommRingCat.of (UniformSpace.Completion (Localization.Away p.den))) ≫
     eqToHom (completionLocObj_obj P p.num p.den _ p.hasDenominatorPower).symm
 
-/-- The defining equation of `Presentation.toCompletionLocTopHom`: the structure map
-`toCompletionLoc`, transported across `completionLocObj_obj`. -/
+/-- The defining equation of {name}`Presentation.toCompletionLocTopHom`: the structure map
+{name}`toCompletionLoc`, transported across {name}`completionLocObj_obj`. -/
 theorem Presentation.toCompletionLocTopHom_eq (p : Presentation P) :
     letI := locUniformSpace P p.num p.den _ p.hasDenominatorPower
     letI := isUniformAddGroup_locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -119,7 +134,8 @@ theorem Presentation.toCompletionLocTopHom_eq (p : Presentation P) :
       eqToHom (completionLocObj_obj P p.num p.den _ p.hasDenominatorPower).symm :=
   (rfl)
 
-/-- Morphisms out of `A⟨p⟩` are determined by their composites with the structure map. -/
+/-- Morphisms out of $`A\langle p\rangle` are determined by their composites with the structure map.
+-/
 theorem Presentation.hom_ext (p : Presentation P) {X : CompleteSeparatedTopCommRingCat.{v}}
     {f g : p.completionLocObj ⟶ X}
     (h : p.toCompletionLocTopHom ≫ f.hom = p.toCompletionLocTopHom ≫ g.hom) : f = g := by
@@ -162,8 +178,9 @@ theorem Presentation.toCompletionLocTopHom_comp_eqToHom_hom {p q : Presentation 
   subst e
   simp
 
-/-- The morphism `A⟨p⟩ ⟶ B⟨q⟩` induced by `φ`: the base change `completionLocMap`, for `q` with
-denominator `φ p.den` containing the images of the numerators of `p`. -/
+/-- The morphism $`A\langle p\rangle \longrightarrow B\langle q\rangle` induced by {lean}`φ`: the
+base change {name}`completionLocMap`, for {lean}`q` with denominator {lean}`φ p.den` containing the
+images of the numerators of {lean}`p`. -/
 noncomputable def Presentation.mapHom (φ : A →+* B) (hφ : Continuous φ) (p : Presentation P)
     (q : Presentation P') (hden : q.den = φ p.den) (hnum : ∀ t ∈ p.num, φ t ∈ q.num) :
     p.completionLocObj ⟶ q.completionLocObj := by
@@ -182,7 +199,8 @@ noncomputable def Presentation.mapHom (φ : A →+* B) (hφ : Continuous φ) (p 
         TopCommRingCat.of (UniformSpace.Completion (Localization.Away q.den))) ≫
       eqToHom (completionLocObj_obj P' q.num q.den _ _).symm)
 
-/-- `Presentation.mapHom` carries the structure map of `p` to that of `q` after `φ`. -/
+/-- {name}`Presentation.mapHom` carries the structure map of {lean}`p` to that of {lean}`q` after
+{lean}`φ`. -/
 @[reassoc]
 theorem Presentation.toCompletionLocTopHom_comp_mapHom (φ : A →+* B) (hφ : Continuous φ)
     (p : Presentation P) (q : Presentation P') (hden : q.den = φ p.den)
@@ -204,9 +222,10 @@ theorem Presentation.toCompletionLocTopHom_comp_mapHom (φ : A →+* B) (hφ : C
 
 /-! ### Geometric base change -/
 
-/-- The continuous ring homomorphism underlying `Presentation.mapHomOfSubset` exists uniquely.
-This is Wedhorn's Lemma 8.1 applied to the structure map `B → B⟨q⟩`: its adic spectrum lands in
-`R(q)`, and the subset hypothesis then carries it into `R(p)` after pullback along `φ`. -/
+/-- The continuous ring homomorphism underlying {forward}`Presentation.mapHomOfSubset` exists
+uniquely. This is Wedhorn's Lemma 8.1 applied to the structure map $`B \to B\langle q\rangle`: its
+adic spectrum lands in $`R(q)`, and the subset hypothesis then carries it into $`R(p)` after
+pullback along {lean}`φ`. -/
 private theorem existsUnique_continuous_ringHom_of_comap_rationalSubset_subset
     (φ : A →+* B) (hφ : Continuous φ) (Aplus : Subring A) (Bplus : Subring B)
     (hBplus : ∀ ⦃b⦄, b ∈ Bplus → IsPowerBounded b) (p : Presentation P)
@@ -241,12 +260,13 @@ private theorem existsUnique_continuous_ringHom_of_comap_rationalSubset_subset
   simpa only [ValuationSpectrum.spaComapLoc_val, ValuationSpectrum.comap_comp,
     Function.comp_apply, Set.mem_preimage] using hsub hq
 
-/-- **Geometric base change of completed rational localisations.** If `R(q)` is contained in
-the inverse image of `R(p)` under `Spa(B, B⁺) → Spa(A, A⁺)`, a continuous homomorphism
-`φ : A → B` induces a canonical morphism `A⟨p⟩ → B⟨q⟩` of complete separated topological rings.
+/-- *Geometric base change of completed rational localisations.* If $`R(q)` is contained in the
+inverse image of $`R(p)` under $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)`, a
+continuous homomorphism $`\varphi : A \to B` induces a canonical morphism
+$`A\langle p\rangle \to B\langle q\rangle` of complete separated topological rings.
 
-In contrast to `Presentation.mapHom`, the denominator of `q` need not be `φ(p.den)` and its
-numerators need not contain `φ(p.num)`. -/
+In contrast to {name}`Presentation.mapHom`, the denominator of {lean}`q` need not be {lean}`φ p.den`
+and its numerators need not contain {lean}`φ '' p.num`. -/
 noncomputable def Presentation.mapHomOfSubset (φ : A →+* B) (hφ : Continuous φ)
     (Aplus : Subring A) (Bplus : Subring B)
     (hBplus : ∀ ⦃b⦄, b ∈ Bplus → IsPowerBounded b) (p : Presentation P)
@@ -269,8 +289,8 @@ noncomputable def Presentation.mapHomOfSubset (φ : A →+* B) (hφ : Continuous
         TopCommRingCat.of (UniformSpace.Completion (Localization.Away q.den))) ≫
       eqToHom (completionLocObj_obj P' q.num q.den _ _).symm)
 
-/-- Geometric base change carries the structure map of `p` to the structure map of `q` after
-`φ`. This characterizes `Presentation.mapHomOfSubset`. -/
+/-- Geometric base change carries the structure map of {lean}`p` to the structure map of {lean}`q`
+after {lean}`φ`. This characterizes {name}`Presentation.mapHomOfSubset`. -/
 @[reassoc]
 theorem Presentation.toCompletionLocTopHom_comp_mapHomOfSubset
     (φ : A →+* B) (hφ : Continuous φ) (Aplus : Subring A) (Bplus : Subring B)
@@ -297,8 +317,8 @@ theorem Presentation.toCompletionLocTopHom_comp_mapHomOfSubset
     (existsUnique_continuous_ringHom_of_comap_rationalSubset_subset
       φ hφ Aplus Bplus hBplus p q hsub).choose_spec.1.2
 
-/-- When the denominator of `q` is `φ(p.den)` and its numerators contain the images of those of `p`,
-the geometric base change is the base change `Presentation.mapHom`. -/
+/-- When the denominator of {lean}`q` is {lean}`φ p.den` and its numerators contain the images of
+those of {lean}`p`, the geometric base change is the base change {name}`Presentation.mapHom`. -/
 theorem Presentation.mapHomOfSubset_eq_mapHom (φ : A →+* B) (hφ : Continuous φ)
     (Aplus : Subring A) (Bplus : Subring B) (hBplus : ∀ ⦃b⦄, b ∈ Bplus → IsPowerBounded b)
     (p : Presentation P) (q : Presentation P')
@@ -327,9 +347,9 @@ variable (φ : A →+* B) (hφ : Continuous φ)
 
 include hopen in
 open scoped Classical in
-/-- The image under `φ` of an index of `U`, as an index of any `V` containing the preimage of `U`
-under the induced map of adic spectra: its presentation is `(φ(T), φ(s))` for the presentation
-`(T, s)` of the index. -/
+/-- The image under {lean}`φ` of an index of {lean}`U`, as an index of any {lean}`V` containing the
+preimage of {lean}`U` under the induced map of adic spectra: its presentation is
+$`(\varphi(T), \varphi(s))` for the presentation $`(T, s)` of the index. -/
 noncomputable def PresentationIndex.map (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     {U : Opens ↥(spa Aplus)} {V : Opens ↥(spa Bplus)}
     (hUV : ∀ w, spaComap φ hφ Aplus Bplus hplus w ∈ U → w ∈ V)
@@ -362,9 +382,9 @@ theorem PresentationIndex.map_pres_den (i : PresentationIndex (P := P) Aplus U) 
 
 omit [IsTopologicalRing A] in
 open scoped Classical in
-/-- **The induced index presents the preimage**: the rational open `R(φ(T)/φ(s))` presented by the
-induced index is the preimage of the rational open `R(T/s)` presented by the original index under
-the induced map of adic spectra. -/
+/-- *The induced index presents the preimage*: the rational open $`R(\varphi(T)/\varphi(s))`
+presented by the induced index is the preimage of the rational open $`R(T/s)` presented by the
+original index under the induced map of adic spectra. -/
 theorem PresentationIndex.spaBasicOpen_map_pres (i : PresentationIndex (P := P) Aplus U) :
     spaBasicOpen Bplus (i.map (P' := P') φ hφ hopen hplus hUV).pres.num
         (i.map (P' := P') φ hφ hopen hplus hUV).pres.den =
@@ -372,7 +392,7 @@ theorem PresentationIndex.spaBasicOpen_map_pres (i : PresentationIndex (P := P) 
   rw [map_spaComapTopHom_obj_spaBasicOpen φ hφ hplus, map_pres_num, map_pres_den]
 
 omit [IsTopologicalRing A] in
-/-- `PresentationIndex.map` preserves refinement. -/
+/-- {name}`PresentationIndex.map` preserves refinement. -/
 theorem PresentationIndex.map_mono {i j : PresentationIndex (P := P) Aplus U} (h : i ≤ j) :
     i.map (P' := P') φ hφ hopen hplus hUV ≤ j.map φ hφ hopen hplus hUV := by
   classical
@@ -385,8 +405,8 @@ theorem PresentationIndex.map_mono {i j : PresentationIndex (P := P) Aplus U} (h
 
 /-! ### The comparison maps of presentation limits -/
 
-/-- Two projections of `presentationLimit` followed by maps agreeing on `A` agree, when the first
-index is refined by the second. -/
+/-- Two projections of {name}`presentationLimit` followed by maps agreeing on {lean}`A` agree, when
+the first index is refined by the second. -/
 theorem presentationLimitπToPresentation_comp_eq {W : Opens ↥(spa Aplus)}
     {X : CompleteSeparatedTopCommRingCat.{v}} {k₁ k₂ : PresentationIndex (P := P) Aplus W}
     (hk : k₁ ≤ k₂) {f₁ : k₁.pres.completionLocObj ⟶ X} {f₂ : k₂.pres.completionLocObj ⟶ X}
@@ -450,9 +470,9 @@ theorem
   exact (Presentation.toCompletionLocTopHom_comp_mapHomOfSubset
     φ hφ Aplus Bplus hBplus p r (fun _ hw ↦ hsub (hr hw))).symm
 
-/-- Two projections of `presentationLimit` followed by maps agreeing on `A` agree, when the
-rational subset of the first index lies in that of the second and `A⁺` consists of power-bounded
-elements. -/
+/-- Two projections of {name}`presentationLimit` followed by maps agreeing on {lean}`A` agree, when
+the rational subset of the first index lies in that of the second and $`A^+` consists of
+power-bounded elements. -/
 theorem presentationLimitπToPresentation_comp_eq_of_subset
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) {W : Opens ↥(spa Aplus)}
     {X : CompleteSeparatedTopCommRingCat.{v}} {k₁ k₂ : PresentationIndex (P := P) Aplus W}

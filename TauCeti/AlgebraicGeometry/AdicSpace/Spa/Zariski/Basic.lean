@@ -13,19 +13,21 @@ import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Stalk.LocalRing
 import TauCeti.RingTheory.Affinoid.MaximalSpectrum
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.ResidueField
 
+set_option doc.verso true
+
 /-!
 # The Zariski topology on an adic spectrum
 
-A common zero locus in `Spa(A, A⁺)` is the inverse image of an algebraic zero locus along the
-support map to `Spec A`. These loci are the closed sets of the Zariski topology on the adic
-spectrum. For an affinoid algebra over a complete nonarchimedean field, the classical points of
-a zero locus already determine its radical ideal. In particular, this lets one compare closed
-subsets of a rigid affinoid by comparing their classical traces.
+A common zero locus in $`\operatorname{Spa}(A, A^+)` is the inverse image of an algebraic zero locus
+along the support map to $`\operatorname{Spec} A`. These loci are the closed sets of the Zariski
+topology on the adic spectrum. For an affinoid algebra over a complete nonarchimedean field, the
+classical points of a zero locus already determine its radical ideal. In particular, this lets one
+compare closed subsets of a rigid affinoid by comparing their classical traces.
 
 The affinoid zero loci are those of Howe and Klevdal, *Admissible pairs and p-adic Hodge structures
 II: the bi-analytic Ax–Lindemann theorem*, arXiv:2308.11064v2, §1.1. The construction uses the
-algebraic zero locus and vanishing ideal in Mathlib's `PrimeSpectrum`, and
-`TauCeti.ValuationSpectrum.maximalSpectrumToSpa` for the classical points.
+algebraic zero locus and vanishing ideal in Mathlib's {name}`PrimeSpectrum`, and
+{name}`TauCeti.ValuationSpectrum.maximalSpectrumToSpa` for the classical points.
 -/
 
 public section
@@ -36,7 +38,7 @@ open Set TopologicalSpace
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] (Aplus : Subring A)
 
-/-- The common zero locus of an ideal in `Spa(A, A⁺)`. -/
+/-- The common zero locus of an ideal in $`\operatorname{Spa}(A, A^+)`. -/
 def spaZeroLocus (I : Ideal A) : Set (spa Aplus) :=
   (suppFun ∘ Subtype.val) ⁻¹' PrimeSpectrum.zeroLocus (I : Set A)
 
@@ -47,8 +49,8 @@ theorem mem_spaZeroLocus {I : Ideal A} {x : spa Aplus} :
   simp only [spaZeroLocus, mem_preimage, Function.comp_apply, PrimeSpectrum.mem_zeroLocus,
     suppFun_asIdeal, SetLike.coe_subset_coe]
 
-/-- The vanishing ideal of a subset of `Spa(A, A⁺)` is the intersection of the supports of
-its points. -/
+/-- The vanishing ideal of a subset of $`\operatorname{Spa}(A, A^+)` is the intersection of the
+supports of its points. -/
 def spaVanishingIdeal (Z : Set (spa Aplus)) : Ideal A :=
   PrimeSpectrum.vanishingIdeal ((suppFun ∘ Subtype.val) '' Z)
 
@@ -97,7 +99,9 @@ theorem spaZeroLocus_iSup {ι : Sort*} (I : ι → Ideal A) :
     spaZeroLocus Aplus (⨆ i, I i) = ⋂ i, spaZeroLocus Aplus (I i) := by
   simp only [spaZeroLocus, PrimeSpectrum.zeroLocus_iSup, preimage_iInter]
 
-/-- The Zariski topology on `Spa(A, A⁺)` is induced by the support map to `Spec A`. -/
+/-- The Zariski topology on $`\operatorname{Spa}(A, A^+)` is induced by the support map to
+$`\operatorname{Spec} A`.
+-/
 @[implicit_reducible]
 def spaZariskiTopology : TopologicalSpace (spa Aplus) :=
   induced (suppFun ∘ Subtype.val) inferInstance
@@ -107,7 +111,8 @@ theorem le_spaZariskiTopology : inferInstanceAs (TopologicalSpace (spa Aplus)) �
     spaZariskiTopology Aplus :=
   continuous_iff_le_induced.mp (continuous_suppFun.comp continuous_subtypeVal)
 
-/-- The Zariski closed sets of `Spa(A, A⁺)` are exactly the common zero loci of ideals. -/
+/-- The Zariski closed sets of $`\operatorname{Spa}(A, A^+)` are exactly the common zero loci of
+ideals. -/
 theorem isClosed_spaZariskiTopology_iff {Z : Set (spa Aplus)} :
     @IsClosed _ (spaZariskiTopology Aplus) Z ↔ ∃ I : Ideal A, spaZeroLocus Aplus I = Z := by
   rw [spaZariskiTopology, isClosed_induced_iff]
@@ -155,9 +160,9 @@ variable {R : Type*} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
   [IsTopologicalRing R] [CompleteSpace R] [T0Space R]
   (P : PairOfDefinition R) {Rplus : Subring R}
 
-/-- A point of a complete affinoid spectrum lies in the zero locus of `I` exactly when the
-extension of `I` to its stalk is proper. Equivalently, the quotient of the stalk by that extension
-is nonzero. -/
+/-- A point of a complete affinoid spectrum lies in the zero locus of {lean}`I` exactly when the
+extension of {lean}`I` to its stalk is proper. Equivalently, the quotient of the stalk by that
+extension is nonzero. -/
 theorem mem_spaZeroLocus_iff_map_globalGerm_ne_top
     (hRplus : ∀ ⦃a⦄, a ∈ Rplus → IsPowerBounded a) (hP : P.ringOfDefinition ≤ Rplus)
     (I : Ideal R) (x : spa Rplus) :

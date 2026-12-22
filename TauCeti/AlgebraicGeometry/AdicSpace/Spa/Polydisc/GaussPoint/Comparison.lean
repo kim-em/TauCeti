@@ -7,20 +7,26 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.GaussPoint.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.GaussPoint.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of the one-variable and multivariate unit Gauss points
 
-In dimension `1` over a nontrivially normed ultrametric field `K`, the multivariate unit Gauss
-point `TauCeti.ValuationSpectrum.unitGaussPoint 1 K` of `closedPolydisc 1 K` agrees with the
-one-variable Gauss point `gaussPoint zero_lt_one le_rfl` at radius `1` from
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.GaussPoint.Basic`.
+In dimension $`1` over a nontrivially normed ultrametric field $`K`, the multivariate unit Gauss
+point {name}`TauCeti.ValuationSpectrum.unitGaussPoint` applied to $`1` and $`K` of
+$`\operatorname{closedPolydisc}(1, K)` agrees with the one-variable Gauss point
+{name (full := TauCeti.ValuationSpectrum.gaussPoint)}`gaussPoint` applied to {name}`zero_lt_one` and
+{name}`le_rfl` at radius $`1` from
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.GaussPoint.Basic`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.unitGaussPoint_one_eq_gaussPoint`: over a nontrivially normed
-  ultrametric field `K`, in dimension `1`, `unitGaussPoint 1 K` agrees with
-  `gaussPoint zero_lt_one le_rfl`.
+* {forward}`TauCeti.ValuationSpectrum.unitGaussPoint_one_eq_gaussPoint`: over a nontrivially normed
+  ultrametric field $`K`, in dimension $`1`, $`\operatorname{unitGaussPoint}(1, K)` agrees with
+  {name (full := TauCeti.ValuationSpectrum.gaussPoint)}`gaussPoint` applied to {name}`zero_lt_one`
+  and {name}`le_rfl`.
 -/
 
 public section
@@ -30,8 +36,8 @@ namespace TauCeti.ValuationSpectrum
 open TauCeti.Huber
 open scoped NNReal
 
-/-- **Over a nontrivially normed ultrametric field `K`, in dimension `1`, `unitGaussPoint 1 K`
-coincides with the one-variable Gauss point at radius `1`.** -/
+/-- *Over a nontrivially normed ultrametric field {lean}`K`, in dimension $`1`,
+{lean}`unitGaussPoint 1 K` coincides with the one-variable Gauss point at radius $`1`.* -/
 theorem unitGaussPoint_one_eq_gaussPoint {K : Type*} [NontriviallyNormedField K]
     [IsUltrametricDist K] :
     unitGaussPoint 1 K = gaussPoint (K := K) zero_lt_one le_rfl := by

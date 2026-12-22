@@ -8,24 +8,29 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Plus.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.PresentationLimit
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Plus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral sections of the presentation-limit pre-adic space
 
-For a Huber pair `(A, A⁺)`, the integral sections `𝒪_X⁺(V)` of the pre-adic space
-`presentationLimitPreAdicSpace` on `X = Spa(A, A⁺)`, defined through its stalk valuations, are the
-plus subrings `presentationLimitPlusSubring` of the presentation-limit presheaf. On a rational open
-`R(T/s)` these are the plus ring `A_U⁺` of the coordinate ring `A⟨T/s⟩` (Wedhorn,
-Proposition 8.16).
+For a Huber pair $`(A, A^+)`, the integral sections $`\mathcal{O}_X^+(V)` of the pre-adic space
+{name (full := TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace)}`presentationLimitPreAdicSpace`
+on $`X = \operatorname{Spa}(A, A^+)`, defined through its stalk valuations, are the plus subrings
+{name (full := TauCeti.ValuationSpectrum.presentationLimitPlusSubring)}`presentationLimitPlusSubring`
+of the presentation-limit presheaf. On a rational open $`R(T/s)` these are the plus ring $`A_U^+` of
+the coordinate ring $`A\langle T/s\rangle` (Wedhorn, Proposition 8.16).
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace_plusSubring`: on `Spa(A, A⁺)` the
-  integral sections are `presentationLimitPlusSubring`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace_plusSubring`: on
+  $`\operatorname{Spa}(A, A^+)` the integral sections are
+  {name (full := TauCeti.ValuationSpectrum.presentationLimitPlusSubring)}`presentationLimitPlusSubring`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1 and Proposition 8.16.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1 and Proposition 8.16.
 -/
 
 public section
@@ -36,9 +41,10 @@ namespace TauCeti.ValuationSpectrum
 
 universe u
 
-/-- **The integral sections of `Spa(A, A⁺)`** are the plus subrings `presentationLimitPlusSubring`
-of the presentation-limit presheaf. On a rational open `R(T/s)` these are the plus ring `A_U⁺` of
-`A⟨T/s⟩`, by `map_completedPlusSubring_eq_presentationLimitPlusSubring`. -/
+/-- *The integral sections of $`\operatorname{Spa}(A, A^+)`* are the plus subrings
+{name}`presentationLimitPlusSubring` of the presentation-limit presheaf. On a rational open
+$`R(T/s)` these are the plus ring $`A_U^+` of $`A\langle T/s\rangle`, by
+{name}`map_completedPlusSubring_eq_presentationLimitPlusSubring`. -/
 theorem presentationLimitPreAdicSpace_plusSubring {A : Type u} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] (P : Huber.PairOfDefinition A) (Aplus : Subring A)
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → Huber.IsPowerBounded a) (hP : P.ringOfDefinition ≤ Aplus)

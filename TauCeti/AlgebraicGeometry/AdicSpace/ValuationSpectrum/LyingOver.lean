@@ -9,41 +9,46 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.ResidueField.Basic
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.RingTheory.Valuation.LocalSubring
 import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting points of the valuation spectrum along a ring map
 
-Let `φ : A →+* B` be a ring map, `v` a point of `Spv A` with support `𝔭`, and `𝔮` a prime of `B`
-lying over `𝔭`. Then `v` is the pullback of a point `w` of `Spv B` with support `𝔮`. No
-finiteness or integrality hypothesis on `φ` is needed: valuations extend along every field
-extension.
+Let $`\varphi \colon A \to B` be a ring map, $`v` a point of $`\operatorname{Spv} A` with support
+$`\mathfrak{p}`, and $`\mathfrak{q}` a prime of $`B` lying over $`\mathfrak{p}`. Then $`v` is the
+pullback of a point $`w` of $`\operatorname{Spv} B` with support $`\mathfrak{q}`. No finiteness or
+integrality hypothesis on $`\varphi` is needed: valuations extend along every field extension.
 
-The proof passes to residue fields. The point `v` is a valuation on `κ(𝔭)`
-(`TauCeti.ValuationSpectrum.residueFieldValuation`), with valuation ring `O`. The local ring `O`
-maps to the field `κ(𝔮)`, and Chevalley's theorem gives a valuation ring `O'` of `κ(𝔮)`
-dominating its image (`IsLocalRing.exists_factor_valuationRing`). Domination forces
-`O' ∩ κ(𝔭) = O`, because a valuation ring is integrally closed against every ring dominating it
-(`TauCeti.ValuationRing.isInteger_of_isInteger_algebraMap`). The valuation of `O'`, pulled back
-to `B`, is the point `w`.
+The proof passes to residue fields. The point $`v` is a valuation on $`\kappa(\mathfrak{p})`
+({name}`TauCeti.ValuationSpectrum.residueFieldValuation`), with valuation ring $`O`. The local ring
+$`O` maps to the field $`\kappa(\mathfrak{q})`, and Chevalley's theorem gives a valuation ring $`O'`
+of $`\kappa(\mathfrak{q})` dominating its image ({name}`IsLocalRing.exists_factor_valuationRing`).
+Domination forces $`O' \cap \kappa(\mathfrak{p}) = O`, because a valuation ring is integrally closed
+against every ring dominating it ({name}`TauCeti.ValuationRing.isInteger_of_isInteger_algebraMap`).
+The valuation of $`O'`, pulled back to $`B`, is the point $`w`.
 
-Consequently `Spv B → Spv A` is surjective exactly when `Spec B → Spec A` is; in particular
-it is surjective for an integral extension `A ⊆ B`, and `Spv L → Spv K` is surjective for every
-field extension `L / K`.
+Consequently $`\operatorname{Spv} B \to \operatorname{Spv} A` is surjective exactly when
+$`\operatorname{Spec} B \to \operatorname{Spec} A` is; in particular it is surjective for an
+integral extension $`A \subseteq B`, and $`\operatorname{Spv} L \to \operatorname{Spv} K` is
+surjective for every field extension $`L / K`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_supp_eq_comap_eq`: a point of `Spv A` lifts to a point of
-  `Spv B` with any prescribed support lying over its own.
-* `TauCeti.ValuationSpectrum.comap_surjective_iff`: `Spv B → Spv A` is surjective iff
-  `Spec B → Spec A` is.
-* `TauCeti.ValuationSpectrum.comap_algebraMap_surjective_of_isIntegral`: every point of `Spv A`
-  extends to an integral extension of `A`.
-* `TauCeti.ValuationSpectrum.comap_algebraMap_surjective`: every point of `Spv K` extends to any
-  field extension `L`.
+* {forward}`TauCeti.ValuationSpectrum.exists_supp_eq_comap_eq`: a point of $`\operatorname{Spv} A`
+  lifts to a point of $`\operatorname{Spv} B` with any prescribed support lying over its own.
+* {forward}`TauCeti.ValuationSpectrum.comap_surjective_iff`:
+  $`\operatorname{Spv} B \to \operatorname{Spv} A` is surjective iff
+  $`\operatorname{Spec} B \to \operatorname{Spec} A` is.
+* {forward}`TauCeti.ValuationSpectrum.comap_algebraMap_surjective_of_isIntegral`: every point of
+  $`\operatorname{Spv} A` extends to an integral extension of $`A`.
+* {forward}`TauCeti.ValuationSpectrum.comap_algebraMap_surjective`: every point of
+  $`\operatorname{Spv} K` extends to any field extension $`L`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §2.4 and Remark 4.6.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §2.4 and Remark 4.6.
 * [Stacks Project, Lemma 00IA](https://stacks.math.columbia.edu/tag/00IA) for the domination
   step.
 -/
@@ -56,9 +61,10 @@ namespace ValuationSpectrum
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
-/-- **Lifting a point of the valuation spectrum along a prime lying over its support.** If
-`φ : A →+* B` is a ring map, `v ∈ Spv A`, and `𝔮` is a prime of `B` with `φ⁻¹(𝔮) = supp v`, there
-is `w ∈ Spv B` with support `𝔮` and pullback `v`. -/
+/-- *Lifting a point of the valuation spectrum along a prime lying over its support.* If
+{lean}`φ : A →+* B` is a ring map, $`v \in \operatorname{Spv} A`, and $`\mathfrak{q}` is a prime of
+{lean}`B` with $`\varphi^{-1}(\mathfrak{q}) = \operatorname{supp}(v)`, there is
+$`w \in \operatorname{Spv} B` with support $`\mathfrak{q}` and pullback {lean}`v`. -/
 theorem exists_supp_eq_comap_eq (φ : A →+* B) (v : Spv A) (q : Ideal B) [q.IsPrime]
     (hq : q.comap φ = v.supp) : ∃ w : Spv B, w.supp = q ∧ comap φ w = v := by
   set ψ := Ideal.ResidueField.map v.supp q φ hq.symm
@@ -100,9 +106,10 @@ theorem exists_supp_eq_comap_eq (φ : A →+* B) (v : Spv A) (q : Ideal B) [q.Is
     rw [hv]
     exact (hequiv.comap _).comap _
 
-/-- **`Spv B → Spv A` is surjective exactly when `Spec B → Spec A` is.** Taking supports turns a
-lift on valuation spectra into one on prime spectra, and conversely a prime lying over the
-support of a point carries a lift of that point (`exists_supp_eq_comap_eq`). -/
+/-- *{lean}`Spv B → Spv A` is surjective exactly when
+$`\operatorname{Spec} B \to \operatorname{Spec} A` is.* Taking supports turns a lift on valuation
+spectra into one on prime spectra, and conversely a prime lying over the support of a point carries
+a lift of that point ({name}`exists_supp_eq_comap_eq`). -/
 theorem comap_surjective_iff (φ : A →+* B) :
     Function.Surjective (comap φ) ↔ Function.Surjective (PrimeSpectrum.comap φ) := by
   refine ⟨fun h p ↦ ?_, fun h v ↦ ?_⟩
@@ -113,13 +120,13 @@ theorem comap_surjective_iff (φ : A →+* B) :
       (by simpa [← suppFun_asIdeal] using congrArg PrimeSpectrum.asIdeal hq)
     exact ⟨w, hw⟩
 
-/-- **Every point of `Spv A` extends to an integral extension `B ⊇ A`**, since every prime of `A`
-lies under a prime of `B` (`Algebra.IsIntegral.comap_surjective`). -/
+/-- *Every point of {lean}`Spv A` extends to an integral extension $`B \supseteq A`*, since every
+prime of {lean}`A` lies under a prime of {lean}`B` ({name}`Algebra.IsIntegral.comap_surjective`). -/
 theorem comap_algebraMap_surjective_of_isIntegral [Algebra A B] [Algebra.IsIntegral A B]
     [FaithfulSMul A B] : Function.Surjective (comap (algebraMap A B) : Spv B → Spv A) :=
   (comap_surjective_iff _).mpr (Algebra.IsIntegral.comap_surjective A B)
 
-/-- **Every point of `Spv K` extends to any field extension `L`.** -/
+/-- *Every point of {lean}`Spv K` extends to any field extension {lean}`L`.* -/
 theorem comap_algebraMap_surjective {K L : Type*} [Field K] [Field L] [Algebra K L] :
     Function.Surjective (comap (algebraMap K L) : Spv L → Spv K) := by
   intro v

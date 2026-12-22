@@ -21,35 +21,41 @@ import TauCeti.RingTheory.Ideal.GoingDown
 import TauCeti.RingTheory.Ideal.MinimalPrime.Finite
 import TauCeti.RingTheory.KrullDimension.Quotient
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nowhere dense zero loci in rigid affinoids
 
-`TauCeti.ValuationSpectrum.isNowhereDense_spaZeroLocus_iff` characterizes the nowhere dense
-zero loci of a rigid affinoid by avoidance of the minimal primes of its coordinate ring.
-Thus, to prove that a zero locus is nowhere dense in the adic topology, it suffices to check
-that the corresponding zero locus in the prime spectrum misses the generic point of each
-irreducible component.
-`TauCeti.ValuationSpectrum.exists_le_minimalPrime_of_nonempty_interior_spaZeroLocus` extracts a
-minimal prime containing the defining ideal when the zero locus has nonempty interior.
+{forward}`TauCeti.ValuationSpectrum.isNowhereDense_spaZeroLocus_iff` characterizes the nowhere dense
+zero loci of a rigid affinoid by avoidance of the minimal primes of its coordinate ring. Thus, to
+prove that a zero locus is nowhere dense in the adic topology, it suffices to check that the
+corresponding zero locus in the prime spectrum misses the generic point of each irreducible
+component.
+{forward}`TauCeti.ValuationSpectrum.exists_le_minimalPrime_of_nonempty_interior_spaZeroLocus`
+extracts a minimal prime containing the defining ideal when the zero locus has nonempty interior.
 
-Two reformulations follow. A zero locus is nowhere dense in `Spa(A, A⁺)` exactly when it is
-nowhere dense in `Spec A`
-(`TauCeti.ValuationSpectrum.isNowhereDense_spaZeroLocus_iff_isNowhereDense_zeroLocus`). Since
-affinoid algebras are noetherian Jacobson rings, avoidance of the minimal primes is also
-equivalent to a strict drop of height `ht (m / I) < ht m` at every maximal ideal `m ⊇ I`
-(`TauCeti.ValuationSpectrum.isNowhereDense_spaZeroLocus_iff_forall_height_map_quotientMk_lt`):
-at the support `m` of each classical point of the zero locus, the local ring `(A ⧸ I)_m` has
-smaller Krull dimension than `A_m`. When `A` is an integral domain, its only minimal prime is zero,
-so the zero locus of every nonzero ideal is nowhere dense
-(`TauCeti.ValuationSpectrum.isNowhereDense_spaZeroLocus_iff_ne_bot`).
+Two reformulations follow. A zero locus is nowhere dense in $`\operatorname{Spa}(A, A^+)` exactly
+when it is nowhere dense in $`\operatorname{Spec} A`
+({forward}`TauCeti.ValuationSpectrum.isNowhereDense_spaZeroLocus_iff_isNowhereDense_zeroLocus`).
+Since affinoid algebras are noetherian Jacobson rings, avoidance of the minimal primes is also
+equivalent to a strict drop of height $`\operatorname{ht}(m / I) < \operatorname{ht}(m)` at every
+maximal ideal $`m \supseteq I`
+({forward}`TauCeti.ValuationSpectrum.isNowhereDense_spaZeroLocus_iff_forall_height_map_quotientMk_lt`):
+at the support $`m` of each classical point of the zero locus, the local ring $`(A / I)_m` has
+smaller Krull dimension than $`A_m`. When $`A` is an integral domain, its only minimal prime is
+zero, so the zero locus of every nonzero ideal is nowhere dense
+({forward}`TauCeti.ValuationSpectrum.isNowhereDense_spaZeroLocus_iff_ne_bot`).
 
-The main inputs are `Huber.PairOfDefinition.flat_toCompletionLoc`,
-`Ideal.under_mem_minimalPrimes` and `spaVanishingIdeal_spaZeroLocus`, and for the
-reformulations `PrimeSpectrum.isNowhereDense_zeroLocus_iff` and
-`Ideal.forall_isMaximal_height_map_quotientMk_lt_iff`.
+The main inputs are
+{name (full := TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc)}`Huber.PairOfDefinition.flat_toCompletionLoc`,
+{name}`Ideal.under_mem_minimalPrimes` and
+{name (full := TauCeti.ValuationSpectrum.spaVanishingIdeal_spaZeroLocus)}`spaVanishingIdeal_spaZeroLocus`,
+and for the reformulations {name}`PrimeSpectrum.isNowhereDense_zeroLocus_iff` and
+{name}`Ideal.forall_isMaximal_height_map_quotientMk_lt_iff`.
 
-See B. Conrad, *Irreducible components of rigid spaces*, §2.1.
+See B. Conrad, _Irreducible components of rigid spaces_, §2.1.
 -/
 
 public section
@@ -62,10 +68,10 @@ open Huber.PairOfDefinition
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A] [Algebra K A]
 
-/-- If the zero locus of an ideal in `Spa(A, A⁺)` has nonempty adic interior,
-the ideal is contained in a minimal prime of the coordinate ring, provided `A` is affinoid
-and `A⁺` is an open subring of power-bounded elements.
-See B. Conrad, *Irreducible components of rigid spaces*, §2.1. -/
+/-- If the zero locus of an ideal in $`\operatorname{Spa}(A, A^+)` has nonempty adic interior,
+the ideal is contained in a minimal prime of the coordinate ring, provided {lean}`A` is affinoid
+and $`A^+` is an open subring of power-bounded elements.
+See B. Conrad, _Irreducible components of rigid spaces_, §2.1. -/
 theorem exists_le_minimalPrime_of_nonempty_interior_spaZeroLocus
     (hA : IsTopologicallyFiniteType (algebraMap K A)) {Aplus : Subring A}
     (hopen : IsOpen (Aplus : Set A)) (hpb : Aplus ≤ powerBoundedSubring A) {I : Ideal A}
@@ -123,10 +129,10 @@ theorem exists_le_minimalPrime_of_nonempty_interior_spaZeroLocus
   refine ⟨q.under A, Ideal.under_mem_minimalPrimes hq, ?_⟩
   exact Ideal.map_le_iff_le_comap.mp (hmap.trans (hq.1.1.radical_le_iff.mpr bot_le))
 
-/-- For an affinoid algebra `A` and an open subring `A⁺` of power-bounded elements,
-the zero locus of an ideal in `Spa(A, A⁺)` is nowhere dense in the adic topology
-if and only if the ideal is contained in no minimal prime of `A`.
-See B. Conrad, *Irreducible components of rigid spaces*, §2.1. -/
+/-- For an affinoid algebra {lean}`A` and an open subring $`A^+` of power-bounded elements,
+the zero locus of an ideal in $`\operatorname{Spa}(A, A^+)` is nowhere dense in the adic topology
+if and only if the ideal is contained in no minimal prime of {lean}`A`.
+See B. Conrad, _Irreducible components of rigid spaces_, §2.1. -/
 theorem isNowhereDense_spaZeroLocus_iff
     (hA : IsTopologicallyFiniteType (algebraMap K A)) {Aplus : Subring A}
     (hopen : IsOpen (Aplus : Set A)) (hpb : Aplus ≤ powerBoundedSubring A) {I : Ideal A} :
@@ -158,9 +164,9 @@ theorem isNowhereDense_spaZeroLocus_iff
       exists_le_minimalPrime_of_nonempty_interior_spaZeroLocus hA hopen hpb ⟨x, hx⟩
     exact h p hp hIp
 
-/-- For an affinoid algebra `A` and an open subring `A⁺` of power-bounded elements, the zero locus
-of an ideal `I` is nowhere dense in `Spa(A, A⁺)` if and only if the zero locus of `I` is nowhere
-dense in `Spec A`. -/
+/-- For an affinoid algebra {lean}`A` and an open subring $`A^+` of power-bounded elements, the zero
+locus of an ideal {lean}`I` is nowhere dense in $`\operatorname{Spa}(A, A^+)` if and only if the
+zero locus of {lean}`I` is nowhere dense in $`\operatorname{Spec} A`. -/
 theorem isNowhereDense_spaZeroLocus_iff_isNowhereDense_zeroLocus
     (hA : IsTopologicallyFiniteType (algebraMap K A)) {Aplus : Subring A}
     (hopen : IsOpen (Aplus : Set A)) (hpb : Aplus ≤ powerBoundedSubring A) {I : Ideal A} :
@@ -171,12 +177,13 @@ theorem isNowhereDense_spaZeroLocus_iff_isNowhereDense_zeroLocus
     PrimeSpectrum.isNowhereDense_zeroLocus_iff (minimalPrimes.finite_of_isNoetherianRing A)]
   simp only [SetLike.coe_subset_coe]
 
-/-- For an affinoid algebra `A` and an open subring `A⁺` of power-bounded elements, the zero locus
-of an ideal `I` is nowhere dense in `Spa(A, A⁺)` if and only if quotienting by `I` strictly lowers
-the height of every maximal ideal `m ⊇ I`. Here `ht m` is the Krull dimension of the local ring
-`A_m` and `ht (m / I)` that of `(A ⧸ I)_m`, and the maximal ideals containing `I` are the supports
-of the classical points of the zero locus: the local dimension of the zero locus drops at each of
-its classical points. See B. Conrad, *Irreducible components of rigid spaces*, §2.1. -/
+/-- For an affinoid algebra {lean}`A` and an open subring $`A^+` of power-bounded elements, the zero
+locus of an ideal {lean}`I` is nowhere dense in $`\operatorname{Spa}(A, A^+)` if and only if
+quotienting by {lean}`I` strictly lowers the height of every maximal ideal $`m \supseteq I`. Here
+$`\operatorname{ht}(m)` is the Krull dimension of the local ring $`A_m` and
+$`\operatorname{ht}(m / I)` that of $`(A / I)_m`, and the maximal ideals containing {lean}`I` are
+the supports of the classical points of the zero locus: the local dimension of the zero locus drops
+at each of its classical points. See B. Conrad, _Irreducible components of rigid spaces_, §2.1. -/
 theorem isNowhereDense_spaZeroLocus_iff_forall_height_map_quotientMk_lt
     (hA : IsTopologicallyFiniteType (algebraMap K A)) {Aplus : Subring A}
     (hopen : IsOpen (Aplus : Set A)) (hpb : Aplus ≤ powerBoundedSubring A) {I : Ideal A} :
@@ -189,10 +196,11 @@ theorem isNowhereDense_spaZeroLocus_iff_forall_height_map_quotientMk_lt
   rw [isNowhereDense_spaZeroLocus_iff hA hopen hpb,
     Ideal.forall_isMaximal_height_map_quotientMk_lt_iff]
 
-/-- For an affinoid algebra `A` that is an integral domain and an open subring `A⁺` of
-power-bounded elements, the zero locus of every nonzero ideal is nowhere dense in `Spa(A, A⁺)`.
-Thus a zero locus with nonempty interior, for instance one containing a nonempty rational subset,
-is the zero locus of the zero ideal, that is, all of `Spa(A, A⁺)`. -/
+/-- For an affinoid algebra {lean}`A` that is an integral domain and an open subring $`A^+` of
+power-bounded elements, the zero locus of every nonzero ideal is nowhere dense in
+$`\operatorname{Spa}(A, A^+)`. Thus a zero locus with nonempty interior, for instance one containing
+a nonempty rational subset, is the zero locus of the zero ideal, that is, all of
+$`\operatorname{Spa}(A, A^+)`. -/
 theorem isNowhereDense_spaZeroLocus_iff_ne_bot [IsDomain A]
     (hA : IsTopologicallyFiniteType (algebraMap K A)) {Aplus : Subring A}
     (hopen : IsOpen (Aplus : Set A)) (hpb : Aplus ≤ powerBoundedSubring A) {I : Ideal A} :

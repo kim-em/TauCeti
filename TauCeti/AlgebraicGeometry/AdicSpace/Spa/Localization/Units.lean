@@ -16,10 +16,11 @@ set_option doc.verso true
 /-!
 # Units of a rational coordinate ring near a point
 
-Let $`U = R(T/s)` be a rational subset of $`\operatorname{Spa}(A, A^+)` with coordinate ring $`A\langle T/s\rangle`.
-For a point $`x \in U`, write $`x_U` for the point of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` lying over $`x` under the
-homeomorphism {forward}`TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph` of Wedhorn's Proposition 8.2 (2). This file
-proves that $`f \in A\langle T/s\rangle` does not vanish at $`x_U`, that is
+Let $`U = R(T/s)` be a rational subset of $`\operatorname{Spa}(A, A^+)` with coordinate ring
+$`A\langle T/s\rangle`. For a point $`x \in U`, write $`x_U` for the point of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` lying over $`x` under the homeomorphism
+{forward}`TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph` of Wedhorn's Proposition 8.2
+(2). This file proves that $`f \in A\langle T/s\rangle` does not vanish at $`x_U`, that is
 $`f \notin \operatorname{supp}(x_U)`, exactly when $`f` becomes a unit in the coordinate ring of
 some rational neighbourhood $`R(T'/s') \subseteq R(T/s)` of $`x`.
 
@@ -57,7 +58,8 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 /-- The points over {lean}`x` are compatible with restriction: for a containment
 $`R(T'/s') \subseteq R(T/s)` and a point $`x \in R(T'/s')`, the map of adic spectra induced by the
 comparison map $`A\langle T/s\rangle \to A\langle T'/s'\rangle` sends the point of
-$`\operatorname{Spa}(A\langle T'/s'\rangle, A_{U'}^+)` over {lean}`x` to the point of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` over {lean}`x`. This is
+$`\operatorname{Spa}(A\langle T'/s'\rangle, A_{U'}^+)` over {lean}`x` to the point of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` over {lean}`x`. This is
 {name}`spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset` read through the
 inverse homeomorphisms, in the form {forward}`ringHomOfRationalSubsetSubset_mem_supp_iff` consumes.
 -/
@@ -237,11 +239,11 @@ private theorem exists_isUnit_ringHomOfRationalSubsetSubset_of_notMem_supp
   exact hWN huW hfu
 
 /-- *An element of $`A\langle T/s\rangle` is nonzero at {lean}`x` exactly when it is a unit near
-{lean}`x`.* Let $`R(T/s)` be a rational subset of $`\operatorname{Spa}(A, A^+)` with open numerator ideal and
-$`x \in R(T/s)`. Then $`f \in A\langle T/s\rangle` lies outside the support of the point of
-$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` over {lean}`x` if and only if there is a rational subset
-$`R(q) \subseteq R(T/s)` containing {lean}`x`, presented by an admissible presentation $`q`, such
-that the image of {lean}`f` in $`A\langle q\rangle` is a unit. -/
+{lean}`x`.* Let $`R(T/s)` be a rational subset of $`\operatorname{Spa}(A, A^+)` with open numerator
+ideal and $`x \in R(T/s)`. Then $`f \in A\langle T/s\rangle` lies outside the support of the point
+of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` over {lean}`x` if and only if there is a
+rational subset $`R(q) \subseteq R(T/s)` containing {lean}`x`, presented by an admissible
+presentation $`q`, such that the image of {lean}`f` in $`A\langle q\rangle` is a unit. -/
 theorem notMem_supp_iff_exists_isUnit_ringHomOfRationalSubsetSubset
     (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus)

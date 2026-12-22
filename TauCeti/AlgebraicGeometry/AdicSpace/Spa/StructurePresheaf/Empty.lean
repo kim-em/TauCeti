@@ -7,17 +7,19 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.Basic
 
+set_option doc.verso true
+
 /-!
 # Sections on the empty open of an adic spectrum
 
 The presentation-limit presheaf has exactly one section on the empty open when the plus subring
-consists of power-bounded elements. The rational presentation `R({1}/0)` identifies this value
+consists of power-bounded elements. The rational presentation $`R(\{1\}/0)` identifies this value
 with the completion of the zero ring. This supplies the empty-cover case of the sheaf condition,
 without completeness, Tate, or noetherian hypotheses on the original ring.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1.
 -/
 
 public section
@@ -30,7 +32,7 @@ namespace TauCeti.ValuationSpectrum
 
 variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- There is exactly one presentation-limit section on the empty open if `A⁺` consists of
+/-- There is exactly one presentation-limit section on the empty open if $`A^+` consists of
 power-bounded elements. -/
 theorem subsingleton_presentationLimit_bot (P : PairOfDefinition A) {Aplus : Subring A}
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) :

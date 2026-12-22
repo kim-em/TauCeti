@@ -11,47 +11,57 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Basic
 
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Transport
 import TauCeti.RingTheory.Huber.RingOfDefinition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheafhood across compatible presentations
 
-`IsSheafyForEveryPresentation Aplus` requires `Aplus` to be a ring of integral elements and the
-presentation-indexed limit presheaf `presentationLimitPresheaf P Aplus` to be a sheaf of complete
-separated topological rings for every pair of definition `P` contained in `Aplus`. Such a pair
-exists because `Aplus` is open. The universal condition is nevertheless equivalent to sheafhood
-for any single pair of definition, compatible or not
-(`isSheafyForEveryPresentation_iff_isRingOfIntegralElements_and_isSheaf`).
+{forward (full := TauCeti.Huber.IsSheafyForEveryPresentation)}`IsSheafyForEveryPresentation` of
+$`\mathit{Aplus}` requires $`A^+` to be a ring of integral elements and the presentation-indexed
+limit presheaf
+{name (full := TauCeti.ValuationSpectrum.presentationLimitPresheaf)}`presentationLimitPresheaf` of
+$`P` and $`\mathit{Aplus}` to be a sheaf of complete separated topological rings for every pair of
+definition $`P` contained in $`A^+`. Such a pair exists because $`A^+` is open. The universal
+condition is nevertheless equivalent to sheafhood for any single pair of definition, compatible or
+not
+({forward (full := TauCeti.Huber.isSheafyForEveryPresentation_iff_isRingOfIntegralElements_and_isSheaf)}`isSheafyForEveryPresentation_iff_isRingOfIntegralElements_and_isSheaf`).
 
-On rational opens, `presentationLimitRationalIso` identifies the presheaf's values with the
-completed rational localizations, and `presentationLimitRationalIso_inv_comp_map_comp_hom`
-identifies its restrictions with the canonical comparison maps. On all opens, when `A⁺` consists
+On rational opens,
+{name (full := TauCeti.ValuationSpectrum.presentationLimitRationalIso)}`presentationLimitRationalIso`
+identifies the presheaf's values with the completed rational localizations, and
+{name (full := TauCeti.ValuationSpectrum.presentationLimitRationalIso_inv_comp_map_comp_hom)}`presentationLimitRationalIso_inv_comp_map_comp_hom`
+identifies its restrictions with the canonical comparison maps. On all opens, when $`A^+` consists
 of power-bounded elements,
-`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoRationalSubsetLimitPresheaf` identifies the
-presentation-indexed presheaf of `P` with Wedhorn's presheaf `V ↦ lim_{U ⊆ V} A⟨U⟩` of limits over
-rational subsets, whose coordinate rings are those of presentations over the same `P`, and
-`isSheaf_presentationLimitPresheaf_iff_isSheaf_rationalSubsetLimitPresheaf` transfers sheafhood
-along it.
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SubsetLimit")}`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoRationalSubsetLimitPresheaf`
+identifies the presentation-indexed presheaf of $`P` with Wedhorn's presheaf
+$`V \mapsto \lim_{U \subseteq V} A\langle U\rangle` of limits over rational subsets, whose
+coordinate rings are those of presentations over the same $`P`, and
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SubsetLimit")}`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_iff_isSheaf_rationalSubsetLimitPresheaf`
+transfers sheafhood along it.
 
 ## Main results
 
-* `TauCeti.Huber.isSheafyForEveryPresentation_iff_isRingOfIntegralElements_and_isSheaf` :
-  `IsSheafyForEveryPresentation A⁺` holds exactly when `A⁺` is a ring of integral elements and
-  the presentation-limit presheaf of any one pair of definition of `A` is a sheaf.
-* `TauCeti.Huber.isSheafyForEveryPresentation_iff_of_ringEquiv` and
-  `TauCeti.Huber.IsSheafyForEveryPresentation.map` : the condition is invariant under
+* {forward}`TauCeti.Huber.isSheafyForEveryPresentation_iff_isRingOfIntegralElements_and_isSheaf` :
+  {forward (full := TauCeti.Huber.IsSheafyForEveryPresentation)}`IsSheafyForEveryPresentation` of
+  $`A^+` holds exactly when $`A^+` is a ring of integral elements and the presentation-limit
+  presheaf of any one pair of definition of $`A` is a sheaf.
+* {forward}`TauCeti.Huber.isSheafyForEveryPresentation_iff_of_ringEquiv` and
+  {forward}`TauCeti.Huber.IsSheafyForEveryPresentation.map` : the condition is invariant under
   isomorphisms of topological rings carrying one plus ring onto the other.
-* `TauCeti.Huber.forall_isSheafyForEveryPresentation_iff_of_ringEquiv` : the same condition for
-  every ring of integral elements at once is invariant under isomorphisms of topological rings.
-* `TauCeti.Huber.isSheafyForEveryPresentation_completionPlus_iff` : for a ring of integral elements
-  `A⁺`, the condition holds for `A⁺` exactly when it holds for the closure `Â⁺` of its image in the
-  completion `Â`.
+* {forward}`TauCeti.Huber.forall_isSheafyForEveryPresentation_iff_of_ringEquiv` : the same condition
+  for every ring of integral elements at once is invariant under isomorphisms of topological rings.
+* {forward}`TauCeti.Huber.isSheafyForEveryPresentation_completionPlus_iff` : for a ring of integral
+  elements $`A^+`, the condition holds for $`A^+` exactly when it holds for the closure $`\hat{A}^+`
+  of its image in the completion {forward_lean}`Â`.
 
 The sheaf-level comparisons behind these are in
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Transport`.
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Transport`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.1, Proposition 7.48 and Theorem 8.28.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.1, Proposition 7.48 and Theorem 8.28.
 -/
 
 open CategoryTheory _root_.TopologicalSpace TauCeti.TopologicalSpace.Opens
@@ -66,14 +76,14 @@ universe v
 variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsHuberRing A]
 
-/-- The plus ring `Aplus` is a ring of integral elements, and its presentation-indexed limit
-presheaf is a sheaf for every compatible pair of definition. When `A⁺` consists of power-bounded
-elements, that presheaf is isomorphic to the presheaf of limits over rational subsets built from
-the same pair of definition
-(`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoRationalSubsetLimitPresheaf`), so this is
-equivalently the sheaf condition on Wedhorn's presheaf. -/
+/-- The plus ring {lean}`Aplus` is a ring of integral elements, and its presentation-indexed limit
+presheaf is a sheaf for every compatible pair of definition. When $`A^+` consists of power-bounded
+elements, that presheaf is isomorphic to the presheaf of limits over rational subsets built from the
+same pair of definition
+({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SubsetLimit")}`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoRationalSubsetLimitPresheaf`),
+so this is equivalently the sheaf condition on Wedhorn's presheaf. -/
 structure IsSheafyForEveryPresentation (Aplus : Subring A) : Prop where
-  /-- `Aplus` is a ring of integral elements of `A`. -/
+  /-- {lean}`Aplus` is a ring of integral elements of {lean}`A`. -/
   isRingOfIntegralElements : IsRingOfIntegralElements Aplus
   /-- The presentation-indexed limit presheaf is a sheaf for each compatible pair of definition. -/
   isSheaf (P : PairOfDefinition A) (hP : P.ringOfDefinition ≤ Aplus) :
@@ -92,9 +102,9 @@ theorem IsSheafyForEveryPresentation.exists_compatible_isSheaf {Aplus : Subring 
 
 /-! ### Invariance under isomorphism and completion -/
 
-/-- **`IsSheafyForEveryPresentation` is the sheaf condition for any one pair of definition**: the
-presentation-limit presheaves of all pairs of definition of `A` are sheaves together, so the
-universal condition reduces to a single pair, which need not be compatible with `A⁺`. -/
+/-- *{name}`IsSheafyForEveryPresentation` is the sheaf condition for any one pair of definition*:
+the presentation-limit presheaves of all pairs of definition of {lean}`A` are sheaves together, so
+the universal condition reduces to a single pair, which need not be compatible with $`A^+`. -/
 theorem isSheafyForEveryPresentation_iff_isRingOfIntegralElements_and_isSheaf {Aplus : Subring A}
     (P : PairOfDefinition A) :
     IsSheafyForEveryPresentation Aplus ↔ IsRingOfIntegralElements Aplus ∧
@@ -113,7 +123,7 @@ section RingEquiv
 variable {B : Type v} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
   {Aplus : Subring A}
 
-/-- `IsSheafyForEveryPresentation` is carried along an isomorphism of topological rings. -/
+/-- {name}`IsSheafyForEveryPresentation` is carried along an isomorphism of topological rings. -/
 theorem IsSheafyForEveryPresentation.map (h : IsSheafyForEveryPresentation Aplus) (e : A ≃+* B)
     (he : Continuous e) (he' : Continuous e.symm) :
     IsSheafyForEveryPresentation (Aplus.map (e : A →+* B)) := by
@@ -121,9 +131,9 @@ theorem IsSheafyForEveryPresentation.map (h : IsSheafyForEveryPresentation Aplus
   exact ⟨h.isRingOfIntegralElements.map e he he', fun _ _ ↦
     (isSheaf_presentationLimitPresheaf_iff_of_ringEquiv e he he' rfl).mp hP⟩
 
-/-- **`IsSheafyForEveryPresentation` is invariant under isomorphism of Huber pairs**: if
-`e : A ≃+* B` is an isomorphism of topological rings carrying `A⁺` onto `B⁺`, then `A⁺` satisfies
-`IsSheafyForEveryPresentation` exactly when `B⁺` does. -/
+/-- *{name}`IsSheafyForEveryPresentation` is invariant under isomorphism of Huber pairs*: if
+{lean}`e : A ≃+* B` is an isomorphism of topological rings carrying $`A^+` onto $`B^+`, then $`A^+`
+satisfies {name}`IsSheafyForEveryPresentation` exactly when $`B^+` does. -/
 theorem isSheafyForEveryPresentation_iff_of_ringEquiv (e : A ≃+* B) (he : Continuous e)
     (he' : Continuous e.symm) {Bplus : Subring B} (hplus : Aplus.map (e : A →+* B) = Bplus) :
     IsSheafyForEveryPresentation Aplus ↔ IsSheafyForEveryPresentation Bplus := by
@@ -131,9 +141,10 @@ theorem isSheafyForEveryPresentation_iff_of_ringEquiv (e : A ≃+* B) (he : Cont
   refine ⟨fun h ↦ h.map e he he', fun h ↦ ?_⟩
   simpa only [Subring.map_map, RingEquiv.symm_comp, Subring.map_id] using h.map e.symm he' he
 
-/-- **The sheaf condition for every plus ring is invariant under isomorphism**: along an
-isomorphism of topological rings `e : A ≃+* B`, every ring of integral elements of `A` satisfies
-`IsSheafyForEveryPresentation` exactly when every ring of integral elements of `B` does. -/
+/-- *The sheaf condition for every plus ring is invariant under isomorphism*: along an isomorphism
+of topological rings {lean}`e : A ≃+* B`, every ring of integral elements of {lean}`A` satisfies
+{name}`IsSheafyForEveryPresentation` exactly when every ring of integral elements of {lean}`B` does.
+-/
 theorem forall_isSheafyForEveryPresentation_iff_of_ringEquiv (e : A ≃+* B) (he : Continuous e)
     (he' : Continuous e.symm) :
     (∀ Aplus : Subring A, IsRingOfIntegralElements Aplus → IsSheafyForEveryPresentation Aplus) ↔
@@ -157,9 +168,9 @@ open UniformSpace
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [IsHuberRing A] {Aplus : Subring A}
 
-/-- **`IsSheafyForEveryPresentation` is invariant under completion**: for a ring of integral
-elements `A⁺` of `A`, the closure `Â⁺` of its image in the completion `Â` satisfies
-`IsSheafyForEveryPresentation` exactly when `A⁺` does. -/
+/-- *{name}`IsSheafyForEveryPresentation` is invariant under completion*: for a ring of integral
+elements $`A^+` of {lean}`A`, the closure $`\hat{A}^+` of its image in the completion
+{forward_lean}`Â` satisfies {name}`IsSheafyForEveryPresentation` exactly when $`A^+` does. -/
 theorem isSheafyForEveryPresentation_completionPlus_iff
     (hA : IsRingOfIntegralElements Aplus) :
     IsSheafyForEveryPresentation (completionPlus Aplus) ↔ IsSheafyForEveryPresentation Aplus := by

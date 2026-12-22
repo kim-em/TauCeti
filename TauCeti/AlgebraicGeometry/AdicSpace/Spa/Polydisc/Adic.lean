@@ -10,50 +10,54 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.Basic
 public import TauCeti.RingTheory.Huber.Normed
 public import TauCeti.RingTheory.Huber.Restricted.Noetherian
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed polydiscs as adic spaces
 
-Over a complete nonarchimedean normed field `K`, the spectrum `Spa(K, K°)` and every closed unit
-polydisc are affinoid adic spaces. The polydisc is presented by the ordinary restricted-series
-ring over `K`; completeness identifies that ring with the completed Tate algebra, so its strong
-noetherianness follows from the strong noetherianness of `K`.
+Over a complete nonarchimedean normed field $`K`, the spectrum $`\operatorname{Spa}(K, K^\circ)` and
+every closed unit polydisc are affinoid adic spaces. The polydisc is presented by the ordinary
+restricted-series ring over $`K`; completeness identifies that ring with the completed Tate algebra,
+so its strong noetherianness follows from the strong noetherianness of $`K`.
 
 For a complete nontrivially normed field with an ultrametric norm — a complete rank-one
 nonarchimedean field — the Tate-ring hypothesis is supplied by
-`TauCeti.Huber.IsTateRing.of_nontriviallyNormedField`, and the `example`s at the end of the file
-record that both results then apply with no further hypotheses.
+{name}`TauCeti.Huber.IsTateRing.of_nontriviallyNormedField`, and the examples at the end of the
+file record that both results then apply with no further hypotheses.
 
 The construction keeps a pair of definition explicit. This is the same presentation dependence
-as `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace`; the underlying adic spectrum and
+as {name}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace`; the underlying adic spectrum and
 the sheafiness conclusion do not choose a global pair of definition.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.closedPolydiscPreAdicSpace`: the presentation-limit pre-adic space
-  whose underlying topological space is the closed polydisc, with
-  `closedPolydiscPreAdicSpace_def` as its characteristic equation.
-* `TauCeti.ValuationSpectrum.closedPolydiscBasicOpen`: a rational open of the closed-polydisc
-  pre-adic space.
-* `TauCeti.ValuationSpectrum.closedPolydiscBasicOpenIso`: the restriction to an admissible
+* {forward}`TauCeti.ValuationSpectrum.closedPolydiscPreAdicSpace`: the presentation-limit pre-adic
+  space whose underlying topological space is the closed polydisc, with
+  {forward (full := TauCeti.ValuationSpectrum.closedPolydiscPreAdicSpace_def)}`closedPolydiscPreAdicSpace_def`
+  as its characteristic equation.
+* {forward}`TauCeti.ValuationSpectrum.closedPolydiscBasicOpen`: a rational open of the
+  closed-polydisc pre-adic space.
+* {forward}`TauCeti.ValuationSpectrum.closedPolydiscBasicOpenIso`: the restriction to an admissible
   rational open is the pre-adic space of the completed rational localisation.
-* `TauCeti.ValuationSpectrum.closedPolydiscPreAdicSpaceHomeomorph`: the points of the
+* {forward}`TauCeti.ValuationSpectrum.closedPolydiscPreAdicSpaceHomeomorph`: the points of the
   closed-polydisc pre-adic space are the points of the closed polydisc.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isAdic_spa_powerBounded_of_normedField`: `Spa(K, K°)` with its
-  presentation-limit structure sheaf is an adic space.
-* `TauCeti.ValuationSpectrum.isAdic_closedPolydiscPreAdicSpace`: every closed unit polydisc over
-  `K` is an affinoid adic space.
-* `TauCeti.ValuationSpectrum.closedPolydiscBasicOpen_mem_affinoidOpens`: admissible rational
-  opens are open affinoid subspaces.
+* {forward}`TauCeti.ValuationSpectrum.isAdic_spa_powerBounded_of_normedField`:
+  $`\operatorname{Spa}(K, K^\circ)` with its presentation-limit structure sheaf is an adic space.
+* {forward}`TauCeti.ValuationSpectrum.isAdic_closedPolydiscPreAdicSpace`: every closed unit polydisc
+  over $`K` is an affinoid adic space.
+* {forward}`TauCeti.ValuationSpectrum.closedPolydiscBasicOpen_mem_affinoidOpens`: admissible
+  rational opens are open affinoid subspaces.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.6, for strong noetherianness of Tate
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.6, for strong noetherianness of Tate
   algebras.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 7.57 and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 7.57 and
   Theorem 8.28(b).
 -/
 
@@ -72,8 +76,9 @@ section BaseField
 variable {K : Type u} [NormedField K] [IsUltrametricDist K] [NonarchimedeanRing K]
   [CompleteSpace K] [IsTateRing K]
 
-/-- **The adic spectrum `Spa(K, K°)` of a complete nonarchimedean field is an adic space.**
-Here `K°` is the power-bounded subring and `P` is any pair of definition of the Tate field. -/
+/-- *The adic spectrum $`\operatorname{Spa}(K, K^\circ)` of a complete nonarchimedean field is an
+adic space.* Here $`K^\circ` is the power-bounded subring and {lean}`P` is any pair of definition of
+the Tate field. -/
 theorem isAdic_spa_powerBounded_of_normedField (P : PairOfDefinition K) :
     PreAdicSpace.isAdic
       (presentationLimitPreAdicSpace P (powerBoundedSubring K)
@@ -90,9 +95,9 @@ variable {K : Type u} [NormedField K] [IsUltrametricDist K] [NonarchimedeanRing 
 
 variable (k : ℕ) (P : PairOfDefinition K)
 
-/-- **The presentation-limit pre-adic space of the closed unit `k`-polydisc over `K`.** Its
-coordinate ring is the ordinary restricted-series ring, its plus ring is the power-bounded
-subring, and its pair of definition is obtained from `P` coefficientwise. -/
+/-- *The presentation-limit pre-adic space of the closed unit {lean}`k`-polydisc over {lean}`K`.*
+Its coordinate ring is the ordinary restricted-series ring, its plus ring is the power-bounded
+subring, and its pair of definition is obtained from {lean}`P` coefficientwise. -/
 noncomputable def closedPolydiscPreAdicSpace : PreAdicSpace.{u} :=
   let B := weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set K))
     isWeightFamily_one_weight
@@ -164,10 +169,10 @@ theorem closedPolydiscBasicOpen_mem_affinoidOpens
   spaBasicOpen_mem_affinoidOpens _ _ _ _ hT
 
 open PairOfDefinition in
-/-- **The coordinate ring of an admissible rational open of the closed polydisc.** Restricting
-the closed polydisc to `R(T/s)`, for numerators spanning an open ideal, gives the
-presentation-limit pre-adic space of the completed rational localisation `A⟨T/s⟩`, where `A` is
-the restricted-series ring. -/
+/-- *The coordinate ring of an admissible rational open of the closed polydisc.* Restricting the
+closed polydisc to $`R(T/s)`, for numerators spanning an open ideal, gives the presentation-limit
+pre-adic space of the completed rational localisation $`A\langle T/s\rangle`, where $`A` is the
+restricted-series ring. -/
 noncomputable def closedPolydiscBasicOpenIso
     {T : Finset (weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set K))
       isWeightFamily_one_weight)}
@@ -209,8 +214,8 @@ noncomputable def closedPolydiscBasicOpenIso
       (fun _ ha ↦ mem_powerBoundedSubring.mp ha) Q.le_powerBoundedSubring hT :)
 
 omit [IsUltrametricDist K] [CompleteSpace K] [IsTateRing K] in
-/-- The topological space underlying `closedPolydiscPreAdicSpace` is the closed polydisc
-`Spa(K⟨T₁, …, Tₖ⟩, K⟨T₁, …, Tₖ⟩°)`. -/
+/-- The topological space underlying {name}`closedPolydiscPreAdicSpace` is the closed polydisc
+$`\operatorname{Spa}(K\langle T_1, \ldots, T_k\rangle, K\langle T_1, \ldots, T_k\rangle^\circ)`. -/
 @[simp]
 theorem closedPolydiscPreAdicSpace_carrier :
     ((closedPolydiscPreAdicSpace k P).toPresheafedSpace : TopCat) =
@@ -225,8 +230,8 @@ noncomputable def closedPolydiscPreAdicSpaceHomeomorph :
   Homeomorph.setCongr (closedPolydisc_def k K).symm
 
 omit [IsUltrametricDist K] [CompleteSpace K] [IsTateRing K] in
-/-- A point lies in the basic rational open `R(T/s)` of the closed-polydisc pre-adic space
-exactly when the corresponding point of the closed polydisc lies in `R(T/s)`. -/
+/-- A point lies in the basic rational open $`R(T/s)` of the closed-polydisc pre-adic space
+exactly when the corresponding point of the closed polydisc lies in $`R(T/s)`. -/
 @[simp]
 theorem mem_closedPolydiscBasicOpen
     {T : Finset (weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set K))
@@ -238,8 +243,8 @@ theorem mem_closedPolydiscBasicOpen
         rationalSubset (powerBoundedSubring _) T s :=
   mem_spaBasicOpen
 
-/-- **Every closed unit polydisc over a complete nonarchimedean field is an affinoid adic
-space.** Its restricted-series coordinate ring is complete, Tate, and strongly noetherian. -/
+/-- *Every closed unit polydisc over a complete nonarchimedean field is an affinoid adic
+space.* Its restricted-series coordinate ring is complete, Tate, and strongly noetherian. -/
 theorem isAdic_closedPolydiscPreAdicSpace :
     PreAdicSpace.isAdic (closedPolydiscPreAdicSpace k P) := by
   rw [closedPolydiscPreAdicSpace_def]

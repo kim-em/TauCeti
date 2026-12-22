@@ -11,22 +11,28 @@ public import Mathlib.CategoryTheory.Sites.IsSheafFor
 import TauCeti.CategoryTheory.Sites.IsSheafFor
 import TauCeti.CategoryTheory.Sites.IsSheafForTrans
 import TauCeti.Topology.Homeomorph.Inducing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sheaf condition for a family of opens of `Spa(A, A⁺)`
+# The sheaf condition for a family of opens of $`\operatorname{Spa}(A, A^+)`
 
-Let `𝒪` be the presentation-limit presheaf of `Spa(A, A⁺)`, regarded as a presheaf of sets. This
-file gives two descriptions of the sheaf condition of `𝒪` for a family of opens `U i ⊆ W`.
+Let $`\mathcal{O}` be the presentation-limit presheaf of $`\operatorname{Spa}(A, A^+)`, regarded as
+a presheaf of sets. This file gives two descriptions of the sheaf condition of $`\mathcal{O}` for a
+family of opens $`U i \subseteq W`.
 
-* Read on the presentation limits themselves, it says that sections over the `U i` agreeing on
-  the pairwise overlaps `U i ⊓ U j` are the restrictions of a unique section over `W`
-  (`isSheafFor_ofArrows_iff_existsUnique_presentationLimitMap`).
-* When `W` and the `U i` are rational opens inside a rational subset `R(T/s)`, it is equivalent to
-  the sheaf condition of the presentation-limit presheaf of `B = A⟨T/s⟩` for the family of their
-  pullbacks along `j : Spa(B, A_U⁺) → Spa(A, A⁺)` (`isSheafFor_ofArrows_iff_locOpensComap`). This
-  is Wedhorn's Remark 8.4, `presentationLimitLocIso`, applied to every member of the family and to
-  the pairwise overlaps; both directions are an instance of the transport of the sheaf condition
-  along bijections of sections, `TauCeti.TopologicalSpace.Opens.isSheafFor_ofArrows_iff_of_equiv`.
+* Read on the presentation limits themselves, it says that sections over the $`U i` agreeing on the
+  pairwise overlaps $`U i \sqcap U j` are the restrictions of a unique section over $`W`
+  ({forward (full := TauCeti.ValuationSpectrum.isSheafFor_ofArrows_iff_existsUnique_presentationLimitMap)}`isSheafFor_ofArrows_iff_existsUnique_presentationLimitMap`).
+* When $`W` and the $`U i` are rational opens inside a rational subset $`R(T/s)`, it is equivalent
+  to the sheaf condition of the presentation-limit presheaf of $`B = A\langle T/s\rangle` for the
+  family of their pullbacks along $`j : \operatorname{Spa}(B, A_U^+) \to \operatorname{Spa}(A, A^+)`
+  ({forward (full := TauCeti.ValuationSpectrum.isSheafFor_ofArrows_iff_locOpensComap)}`isSheafFor_ofArrows_iff_locOpensComap`).
+  This is Wedhorn's Remark 8.4, {name}`TauCeti.ValuationSpectrum.presentationLimitLocIso`, applied
+  to every member of the family and to the pairwise overlaps; both directions are an instance of the
+  transport of the sheaf condition along bijections of sections,
+  {name}`TauCeti.TopologicalSpace.Opens.isSheafFor_ofArrows_iff_of_equiv`.
 
 The second statement reduces the sheaf condition for a cover of a rational subset to the sheaf
 condition for a cover of the whole adic spectrum of a complete ring, where elements that vanish
@@ -35,15 +41,16 @@ between a rational subset and its coordinate ring.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isSheafFor_ofArrows_iff_existsUnique_presentationLimitMap` : the
-  sheaf condition for a family of opens, in terms of `presentationLimitMap`.
-* `TauCeti.ValuationSpectrum.isSheafFor_ofArrows_iff_locOpensComap` : the sheaf condition for a
-  family of rational opens inside `R(T/s)` is the sheaf condition for their pullbacks to the adic
-  spectrum of `A⟨T/s⟩`.
+* {forward}`TauCeti.ValuationSpectrum.isSheafFor_ofArrows_iff_existsUnique_presentationLimitMap` :
+  the sheaf condition for a family of opens, in terms of
+  {name}`TauCeti.ValuationSpectrum.presentationLimitMap`.
+* {forward}`TauCeti.ValuationSpectrum.isSheafFor_ofArrows_iff_locOpensComap` : the sheaf condition
+  for a family of rational opens inside $`R(T/s)` is the sheaf condition for their pullbacks to the
+  adic spectrum of $`A\langle T/s\rangle`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 8.4 and Lemma 8.34.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 8.4 and Lemma 8.34.
 -/
 
 public section
@@ -59,9 +66,10 @@ section Characterization
 variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (P : PairOfDefinition A) {Aplus : Subring A}
 
-/-- **The restriction maps of the presheaf of sets are those of `presentationLimit`.** Read through
-the transports along `presentationLimitPresheaf_obj`, restricting a section of the
-presentation-limit presheaf of sets from `V` to `W ≤ V` is applying `presentationLimitMap`. -/
+/-- *The restriction maps of the presheaf of sets are those of {name}`presentationLimit`.* Read
+through the transports along {name}`presentationLimitPresheaf_obj`, restricting a section of the
+presentation-limit presheaf of sets from {lean}`V` to $`W \le V` is applying
+{name}`presentationLimitMap`. -/
 theorem eqToHom_apply_presentationLimitPresheaf_map_apply {V W : Opens ↥(spa Aplus)}
     (h : W ≤ V) (x : (presentationLimitPresheaf P Aplus ⋙ TopCommRingCat.isCompleteSeparated.ι ⋙
       forget _root_.TopCommRingCat).obj (Opposite.op V)) :
@@ -74,9 +82,9 @@ theorem eqToHom_apply_presentationLimitPresheaf_map_apply {V W : Opens ↥(spa A
   exact Iso.hom_inv_id_apply
     (eqToIso (presentationLimitPresheaf_obj P Aplus (Opposite.op W)).symm) _
 
-/-- **Restriction to opens `V i ≤ W` is inducing on sections of the presentation-limit presheaf
-exactly when it is inducing on presentation limits.** The two spaces of sections are identified
-by the transports along `presentationLimitPresheaf_obj`. -/
+/-- *Restriction to opens $`V i \le W` is inducing on sections of the presentation-limit presheaf
+exactly when it is inducing on presentation limits.* The two spaces of sections are identified
+by the transports along {name}`presentationLimitPresheaf_obj`. -/
 theorem isInducing_restrictionMap_iff_isInducing_presentationLimitMap {ι : Type*}
     {W : Opens ↥(spa Aplus)} {V : ι → Opens ↥(spa Aplus)} (h : ∀ i, V i ≤ W) :
     Topology.IsInducing (fun (x : (presentationLimitPresheaf P Aplus).obj (op W)) (i : ι) ↦
@@ -93,10 +101,10 @@ theorem isInducing_restrictionMap_iff_isInducing_presentationLimitMap {ι : Type
     rw [e_apply, e_apply]
     exact eqToHom_apply_presentationLimitPresheaf_map_apply P (h i) x
 
-/-- **The sheaf condition for a family of opens, read on presentation limits.** The
-presentation-limit presheaf of sets satisfies the sheaf condition for a family of opens `U i ≤ W`
-exactly when every family of sections `x i` of `presentationLimit` over the `U i` that agree on
-the pairwise overlaps `U i ⊓ U j` is the family of restrictions of a unique section over `W`. -/
+/-- *The sheaf condition for a family of opens, read on presentation limits.* The presentation-limit
+presheaf of sets satisfies the sheaf condition for a family of opens $`U i \le W` exactly when every
+family of sections $`x i` of {name}`presentationLimit` over the $`U i` that agree on the pairwise
+overlaps $`U i \sqcap U j` is the family of restrictions of a unique section over {lean}`W`. -/
 theorem isSheafFor_ofArrows_iff_existsUnique_presentationLimitMap {W : Opens ↥(spa Aplus)}
     {ι : Type*} {U : ι → Opens ↥(spa Aplus)} (hUW : ∀ i, U i ≤ W) :
     (Presieve.ofArrows U fun i ↦ homOfLE (hUW i)).IsSheafFor
@@ -146,12 +154,14 @@ variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 include hAplus hT
 
-/-- **The sheaf condition transported along Wedhorn's Remark 8.4.** Let `W ⊆ R(T/s)` be rational
-opens of `Spa(A, A⁺)`, where `T` spans an open ideal and `A⁺` consists of power-bounded elements,
-and let `U i ⊆ W` be rational opens. Write `j : Spa(A⟨T/s⟩, A_U⁺) → Spa(A, A⁺)` for the map
-induced by the structure map, with pullback `locOpensComap`. The presentation-limit presheaf of
-sets of `A` satisfies the sheaf condition for the family `U i ⊆ W` exactly when the
-presentation-limit presheaf of sets of `A⟨T/s⟩` satisfies it for the family `j⁻¹(U i) ⊆ j⁻¹(W)`.
+/-- *The sheaf condition transported along Wedhorn's Remark 8.4.* Let $`W \subseteq R(T/s)` be
+rational opens of $`\operatorname{Spa}(A, A^+)`, where {lean}`T` spans an open ideal and $`A^+`
+consists of power-bounded elements, and let $`U i \subseteq W` be rational opens. Write
+$`j : \operatorname{Spa}(A\langle T/s\rangle, A_U^+) \to \operatorname{Spa}(A, A^+)` for the map
+induced by the structure map, with pullback {name}`locOpensComap`. The presentation-limit presheaf
+of sets of {lean}`A` satisfies the sheaf condition for the family $`U i \subseteq W` exactly when
+the presentation-limit presheaf of sets of $`A\langle T/s\rangle` satisfies it for the family
+$`j^{-1}(U i) \subseteq j^{-1}(W)`.
 -/
 theorem isSheafFor_ofArrows_iff_locOpensComap {W : Opens ↥(spa Aplus)}
     (hW : W ∈ spaRationalOpens Aplus) (hWT : W ≤ spaBasicOpen Aplus T s) {ι : Type*}

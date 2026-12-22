@@ -109,8 +109,9 @@ $`\operatorname{LaurentTateAlgebra}(A) = \operatorname{TateAlgebra_2}(A) / (XY -
 and surjectivity are the source's lemma that the kernel of the delta map lies in the range of the
 epsilon map and its surjectivity lemma for the delta map (bundled in its exactness lemma for the
 third row), by a chase through its lemma that the kernel of the lambda map lies in the range of the
-iota map (its exactness lemma for the middle of the second row) and `lambdaMap_surjective`; its
-injectivity, `epsilonHom_gen_injective`, is proved for a noetherian domain and a non-unit $`f` by
+iota map (its exactness lemma for the middle of the second row) and
+[lambdaMap\_surjective][AINTLIB-1510]; its injectivity,
+[epsilonHom\_gen\_injective][AINTLIB-622], is proved for a noetherian domain and a non-unit $`f` by
 the Krull intersection theorem. The chase here has the same shape. The statements differ: they
 concern the completed rational localisations and their restriction maps, reached through Example
 6.38, and injectivity comes from Corollary 8.32 without a domain hypothesis. No AINTLIB code is
@@ -118,6 +119,8 @@ copied.
 
 [AINTLIB]: https://github.com/CBirkbeck/AINTLIB
 [AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-1510]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/LaurentCoverExact.lean#L1510
+[AINTLIB-622]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/LaurentCoverExact.lean#L622
 -/
 
 open scoped Uniformity

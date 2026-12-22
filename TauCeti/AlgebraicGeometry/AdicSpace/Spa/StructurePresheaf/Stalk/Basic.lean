@@ -9,35 +9,40 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational
 public import Mathlib.Geometry.RingedSpace.Stalks
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis
 public import Mathlib.Algebra.Category.Ring.FilteredColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presentation-limit presheaf and its stalks as rings
 
 The presentation-limit presheaf is naturally valued in complete separated topological
 commutative rings. Stalks, however, are algebraic colimits: their topology is discarded. This
-file forgets the topology on sections, packages the result as a `CommRingCat`-valued
+file forgets the topology on sections, packages the result as a {name}`CommRingCat`-valued
 presheafed space, and constructs the canonical germ map from the coordinate ring of every
 rational neighbourhood to the stalk.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.presentationLimitPresheafInCommRingCat` is the underlying
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheafInCommRingCat` is the underlying
   commutative-ring presheaf.
-* `TauCeti.ValuationSpectrum.presentationLimitPresheafedSpace` packages it on `Spa(A,A⁺)`.
-* `TauCeti.ValuationSpectrum.presentationLimitRationalGerm` maps the coordinate ring of a
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheafedSpace` packages it on
+  $`\operatorname{Spa}(A, A^{+})`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitRationalGerm` maps the coordinate ring of a
   rational neighbourhood to the stalk at a point.
 
 ## Main result
 
-`TauCeti.ValuationSpectrum.presentationLimitRationalGerm_res` says that these rational germ
+{forward}`TauCeti.ValuationSpectrum.presentationLimitRationalGerm_res` says that these rational germ
 maps are compatible with the comparison morphisms between rational coordinate rings.
-`exists_presentationLimitRationalGerm_eq` says every germ comes from a rational coordinate ring,
-and `exists_map_homOfRationalSubsetSubset_eq_zero` says a zero germ restricts to zero on some
-smaller rational neighbourhood.
+{forward (full := TauCeti.ValuationSpectrum.exists_presentationLimitRationalGerm_eq)}`exists_presentationLimitRationalGerm_eq`
+says every germ comes from a rational coordinate ring, and
+{forward (full := TauCeti.ValuationSpectrum.exists_map_homOfRationalSubsetSubset_eq_zero)}`exists_map_homOfRationalSubsetSubset_eq_zero`
+says a zero germ restricts to zero on some smaller rational neighbourhood.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1.
 -/
 
 namespace TauCeti.ValuationSpectrum
@@ -81,7 +86,7 @@ theorem presentationLimitPresheafInCommRingCat_obj (P : PairOfDefinition A)
 
 /-- Restriction in the underlying ring presheaf is the underlying morphism of the reindexing map
 between presentation limits. The equality transports account for the sealed evaluation theorem
-`presentationLimitPresheaf_obj`. -/
+{name}`presentationLimitPresheaf_obj`. -/
 theorem presentationLimitPresheafInCommRingCat_map (P : PairOfDefinition A)
     (Aplus : Subring A) {V W : (Opens ↥(spa Aplus))ᵒᵖ} (h : V ⟶ W) :
     (presentationLimitPresheafInCommRingCat P Aplus).map h ≫
@@ -106,7 +111,8 @@ theorem presentationLimitPresheafInCommRingCat_map (P : PairOfDefinition A)
   simp only [Functor.comp_map, presentationLimitPresheaf_map, Functor.map_comp, eqToHom_map,
     Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
 
-/-- `Spa(A,A⁺)` equipped with the underlying commutative-ring presentation-limit presheaf. -/
+/-- $`\operatorname{Spa}(A, A^{+})` equipped with the underlying commutative-ring presentation-limit
+presheaf. -/
 noncomputable def presentationLimitPresheafedSpace (P : PairOfDefinition A)
     (Aplus : Subring A) : PresheafedSpace CommRingCat.{v} where
   carrier := TopCat.of ↥(spa Aplus)
@@ -163,7 +169,8 @@ private theorem presentationLimitRationalIsoInCommRingCat_def
   rfl
 
 /-- The rational comparison isomorphism is the underlying ring map of the comparison
-`presentationLimitRationalIso`, after transporting along `presentationLimitPresheaf_obj`. -/
+{name}`presentationLimitRationalIso`, after transporting along
+{name}`presentationLimitPresheaf_obj`. -/
 @[simp]
 theorem presentationLimitRationalIsoInCommRingCat_hom
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (p : Presentation P)
@@ -179,7 +186,7 @@ theorem presentationLimitRationalIsoInCommRingCat_hom
   rfl
 
 /-- The inverse rational comparison is the underlying inverse comparison followed by transport
-along `presentationLimitPresheafInCommRingCat_obj`. -/
+along {name}`presentationLimitPresheafInCommRingCat_obj`. -/
 @[simp]
 theorem presentationLimitRationalIsoInCommRingCat_inv
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (p : Presentation P)
@@ -268,8 +275,9 @@ theorem presentationLimitRationalGerm_res
 
 variable (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
 
-/-- **Every germ is a rational germ**: each element of the stalk at `x` is the germ of an
-element of the coordinate ring `A⟨p⟩` of some rational neighbourhood `R(p)` of `x`. -/
+/-- *Every germ is a rational germ*: each element of the stalk at {lean}`x` is the germ of an
+element of the coordinate ring $`A\langle p\rangle` of some rational neighbourhood $`R(p)` of
+{lean}`x`. -/
 theorem exists_presentationLimitRationalGerm_eq (x : spa Aplus)
     (t : (presentationLimitPresheafInCommRingCat P Aplus).stalk x) :
     ∃ (p : Presentation P) (hp : IsOpen (Ideal.span (p.num : Set A) : Set A))
@@ -282,9 +290,9 @@ theorem exists_presentationLimitRationalGerm_eq (x : spa Aplus)
   rw [presentationLimitRationalGerm_def, CommRingCat.comp_apply, Iso.hom_inv_id_apply,
     TopCat.Presheaf.germ_res_apply]
 
-/-- **A rational germ vanishes only if a restriction does**: if an element of `A⟨p⟩` has zero
-germ at `x`, then its image in the coordinate ring of some smaller rational neighbourhood of `x`
-is already zero. -/
+/-- *A rational germ vanishes only if a restriction does*: if an element of $`A\langle p\rangle` has
+zero germ at {lean}`x`, then its image in the coordinate ring of some smaller rational neighbourhood
+of {lean}`x` is already zero. -/
 theorem exists_map_homOfRationalSubsetSubset_eq_zero {x : spa Aplus} {p : Presentation P}
     {hp : IsOpen (Ideal.span (p.num : Set A) : Set A)} {hx : x ∈ spaBasicOpen Aplus p.num p.den}
     {a : (TopCommRingCat.isCompleteSeparated.ι ⋙ forget₂ TopCommRingCat CommRingCat).obj

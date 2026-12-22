@@ -8,22 +8,26 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Basic
 public import Mathlib.CategoryTheory.Filtered.Final
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presentations are cofinal among rational subsets
 
-Wedhorn defines the structure presheaf on `Spa(A,A⁺)` at an open `V` as the limit of the
-coordinate rings of the rational subsets contained in `V`. The existing construction
-`TauCeti.ValuationSpectrum.presentationLimit` instead indexes the limit by admissible
-*presentations* `(T,s)` of those subsets. This file supplies the categorical comparison of the
-two indices needed once the coordinate rings are assembled into a diagram on rational subsets.
+Wedhorn defines the structure presheaf on $`\operatorname{Spa}(A,A^+)` at an open $`V` as the limit
+of the coordinate rings of the rational subsets contained in $`V`. The existing construction
+{name}`TauCeti.ValuationSpectrum.presentationLimit` instead indexes the limit by admissible
+_presentations_ $`(T,s)` of those subsets. This file supplies the categorical comparison of the two
+indices needed once the coordinate rings are assembled into a diagram on rational subsets.
 
-`RationalSubsetIndex Aplus V` is the partial order of rational subsets contained in `V`, ordered by
-reverse inclusion, so a morphism points in the direction of restriction. The functor
-`presentationToRationalSubsetIndex` forgets a presentation and remembers its subset. Every
-rational subset has a presentation in this functor's image: openness of its numerator ideal gives
-the standing denominator-power condition by
-`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_of_isOpen_span`.
+{name}`TauCeti.ValuationSpectrum.RationalSubsetIndex` applied to Aplus and $`V` is the partial order
+of rational subsets contained in $`V`, ordered by reverse inclusion, so a morphism points in the
+direction of restriction. The functor
+{forward (full := TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex)}`presentationToRationalSubsetIndex`
+forgets a presentation and remembers its subset. Every rational subset has a presentation in this
+functor's image: openness of its numerator ideal gives the standing denominator-power condition by
+{name}`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_of_isOpen_span`.
 
 The forgetful functor is both final and initial. Finality records the usual meaning of cofinality
 for a basis ordered by refinement. Initiality is the form needed for limits: the costructured
@@ -34,27 +38,28 @@ choosing a preferred presentation.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.RationalSubsetIndex`: rational subsets contained in an open, ordered
-  by reverse inclusion.
-* `TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex`: the functor forgetting
+* {forward}`TauCeti.ValuationSpectrum.RationalSubsetIndex`: rational subsets contained in an open,
+  ordered by reverse inclusion.
+* {forward}`TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex`: the functor forgetting
   presentation data.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_presentationIndex_mem`: the rational opens presented by the
-  indices of an open cover it.
-* `TauCeti.ValuationSpectrum.exists_presentationToRationalSubsetIndex_obj_eq`: every rational
-  subset index is exactly represented by an admissible presentation.
-* `CategoryTheory.Functor.Final
-    (TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex Aplus V)`: presentations are
-  cofinal among rational subsets.
-* `CategoryTheory.Functor.Initial
-    (TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex Aplus V)`: the cofinality
-  condition that will preserve the rational-subset-indexed limit once its diagram is constructed.
+* {forward}`TauCeti.ValuationSpectrum.exists_presentationIndex_mem`: the rational opens presented by
+  the indices of an open cover it.
+* {forward}`TauCeti.ValuationSpectrum.exists_presentationToRationalSubsetIndex_obj_eq`: every
+  rational subset index is exactly represented by an admissible presentation.
+* {name}`CategoryTheory.Functor.Final` for
+  {forward}`TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex` applied to Aplus and $`V`:
+  presentations are cofinal among rational subsets.
+* {name}`CategoryTheory.Functor.Initial` for
+  {forward}`TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex` applied to Aplus and $`V`:
+  the cofinality condition that will preserve the rational-subset-indexed limit once its diagram is
+  constructed.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1.
 -/
 
 namespace TauCeti.ValuationSpectrum
@@ -68,8 +73,8 @@ universe v
 variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   {P : PairOfDefinition A} {Aplus : Subring A} {V : Opens ↥(spa Aplus)}
 
-/-- A rational open contained in an open `V`, ordered by reverse inclusion so that arrows point
-from a rational open to a smaller one, in the direction of restriction maps. -/
+/-- A rational open contained in an open {lean}`V`, ordered by reverse inclusion so that arrows
+point from a rational open to a smaller one, in the direction of restriction maps. -/
 abbrev RationalSubsetIndex (Aplus : Subring A) (V : Opens ↥(spa Aplus)) :=
   { U : Opens (spa Aplus) // U ∈ spaRationalOpens Aplus ∧ U ≤ V }ᵒᵈ
 
@@ -82,7 +87,7 @@ theorem rationalSubsetIndex_le_iff (U W : RationalSubsetIndex Aplus V) :
 
 omit [IsTopologicalRing A] in
 /-- Forget an admissible presentation and retain the rational subset it presents. Refinement
-becomes reverse inclusion by `rationalSubset_subset_rationalSubset_of_le`. -/
+becomes reverse inclusion by {name}`rationalSubset_subset_rationalSubset_of_le`. -/
 noncomputable def presentationToRationalSubsetIndex (Aplus : Subring A)
     (V : Opens ↥(spa Aplus)) :
     PresentationIndex (P := P) Aplus V ⥤ RationalSubsetIndex Aplus V where
@@ -104,9 +109,11 @@ theorem presentationToRationalSubsetIndex_obj_open (Aplus : Subring A)
       spaBasicOpen Aplus i.pres.num i.pres.den :=
   (rfl)
 
-/-- **Every rational subset index has an admissible presentation.** The open numerator ideal in
-the definition of `spaRationalFamily` supplies `HasDenominatorPower`, so the chosen presentation
-is an object of `PresentationIndex`, and forgetting it recovers the original subset exactly. -/
+/-- *Every rational subset index has an admissible presentation.* The open numerator ideal in the
+definition of {name}`spaRationalFamily` supplies
+{name (full := TauCeti.Huber.PairOfDefinition.HasDenominatorPower)}`HasDenominatorPower`, so the
+chosen presentation is an object of {name}`PresentationIndex`, and forgetting it recovers the
+original subset exactly. -/
 theorem exists_presentationToRationalSubsetIndex_obj_eq
     (U : RationalSubsetIndex Aplus V) :
     ∃ i : PresentationIndex (P := P) Aplus V,
@@ -119,8 +126,8 @@ theorem exists_presentationToRationalSubsetIndex_obj_eq
   exact ⟨i, OrderDual.ofDual.injective <|
     Subtype.ext <| (presentationToRationalSubsetIndex_obj_open Aplus V i).trans hU.symm⟩
 
-/-- **Every point of an open lies in the rational open of one of its indices**: the rational opens
-`R(i)`, for `i` ranging over the indices of `V`, cover `V`. -/
+/-- *Every point of an open lies in the rational open of one of its indices*: the rational opens
+$`R(i)`, for $`i` ranging over the indices of {lean}`V`, cover {lean}`V`. -/
 theorem exists_presentationIndex_mem {v : ↥(spa Aplus)} (hv : v ∈ V) :
     ∃ i : PresentationIndex (P := P) Aplus V, v ∈ spaBasicOpen Aplus i.pres.num i.pres.den := by
   -- `P` makes `A` a Huber ring, so the rational opens form a basis

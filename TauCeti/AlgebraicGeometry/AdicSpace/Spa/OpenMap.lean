@@ -10,50 +10,54 @@ import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Pi
 import TauCeti.RingTheory.Etale.Torsor.Splitting
 import TauCeti.RingTheory.Huber.ModuleTopology.FiniteAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale morphisms of Huber pairs are open on adic spectra
 
-Let `(A, A⁺)` be a Huber pair with `A` a Tate ring and `φ : (A, A⁺) → (B, B⁺)` a finite étale
-morphism of Huber pairs (`TauCeti.Huber.Pair.Hom.IsFiniteEtale`: `B` is a finite étale `A`-algebra
-with its natural topology and `B⁺` is the integral closure of the image of `A⁺`). This file shows
-that `Spa(B, B⁺) → Spa(A, A⁺)` is an open map
-(`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isOpenMap_spaComap`). No completeness, sheafiness or
-noetherian hypothesis is needed. Openness of finite étale maps is what makes étale morphisms of
-analytic adic spaces, which are locally open immersions followed by finite étale maps, open on
-underlying spaces.
+Let $`(A, A^+)` be a Huber pair with $`A` a Tate ring and $`\varphi : (A, A^+) \to (B, B^+)` a
+finite étale morphism of Huber pairs ({name}`TauCeti.Huber.Pair.Hom.IsFiniteEtale`: $`B` is a finite
+étale $`A`-algebra with its natural topology and $`B^+` is the integral closure of the image of
+$`A^+`). This file shows that $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is an
+open map ({forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isOpenMap_spaComap`). No completeness,
+sheafiness or noetherian hypothesis is needed. Openness of finite étale maps is what makes étale
+morphisms of analytic adic spaces, which are locally open immersions followed by finite étale maps,
+open on underlying spaces.
 
-The proof reduces to two cases that are already known. Choose a finite étale `G`-torsor `P` over
-`A` such that `P ⊗[A] B` is totally split over `P`
-(`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit`), that is
-`P ⊗[A] B ≃ ∏_{j < m} P ⧸ (1 - e_j)` for idempotents `e_j` of `P`, and give `P` its natural
-topology. Then:
+The proof reduces to two cases that are already known. Choose a finite étale $`G`-torsor $`P` over
+$`A` such that $`P \otimes_{A} B` is totally split over $`P`
+({name}`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit`), that is
+$`P \otimes_{A} B \simeq \prod_{j < m} P / (1 - e_j)` for idempotents $`e_j` of $`P`, and give $`P`
+its natural topology. Then:
 
-* `Spa(P, P⁺) → Spa(A, A⁺)` is open, because `P` is a torsor
-  (`TauCeti.Huber.Pair.Hom.isOpenMap_spaComap_of_isFiniteEtaleTorsor`);
-* for an idempotent `e`, the closed embedding of adic spectra induced by `P → P ⧸ (1 - e)` has
-  clopen image, the points where `e` does not vanish, so it is an open embedding
-  (`TauCeti.ValuationSpectrum.isOpenEmbedding_spaComap_quotientMk_of_isIdempotentElem`).
+* $`\operatorname{Spa}(P, P^+) \to \operatorname{Spa}(A, A^+)` is open, because $`P` is a torsor
+  ({name}`TauCeti.Huber.Pair.Hom.isOpenMap_spaComap_of_isFiniteEtaleTorsor`);
+* for an idempotent $`e`, the closed embedding of adic spectra induced by $`P \to P / (1 - e)` has
+  clopen image, the points where $`e` does not vanish, so it is an open embedding
+  ({name}`TauCeti.ValuationSpectrum.isOpenEmbedding_spaComap_quotientMk_of_isIdempotentElem`).
 
-Each factor `P ⧸ (1 - e_j)` receives an `A`-algebra map `σ_j` from `B`, and the composite of
-`Spa(σ_j)` with `Spa(B, B⁺) → Spa(A, A⁺)` is the composite of the two open maps above. Every point
-of `Spa(B, B⁺)` is of the form `Spa(σ_j)(w)`: its support lies under a prime of the faithfully flat
-`B`-algebra `P ⊗[A] B`, so it lifts to `Spv (P ⊗[A] B)`
-(`TauCeti.ValuationSpectrum.comap_surjective_iff`) and from there to some factor
-(`TauCeti.ValuationSpectrum.exists_comap_evalRingHom_eq`). Since a map `f` is open as soon as
-`f ∘ g` is open for a continuous surjection `g`, here from the disjoint union of the spectra of the
-factors, `Spa(B, B⁺) → Spa(A, A⁺)` is open.
+Each factor $`P / (1 - e_j)` receives an $`A`-algebra map $`\sigma_j` from $`B`, and the composite
+of $`\operatorname{Spa}(\sigma_j)` with $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)`
+is the composite of the two open maps above. Every point of $`\operatorname{Spa}(B, B^+)` is of the
+form $`\operatorname{Spa}(\sigma_j)(w)`: its support lies under a prime of the faithfully flat
+$`B`-algebra $`P \otimes_{A} B`, so it lifts to $`\operatorname{Spv}(P \otimes_{A} B)`
+({name}`TauCeti.ValuationSpectrum.comap_surjective_iff`) and from there to some factor
+({name}`TauCeti.ValuationSpectrum.exists_comap_evalRingHom_eq`). Since a map $`f` is open as soon as
+$`f \circ g` is open for a continuous surjection $`g`, here from the disjoint union of the spectra
+of the factors, $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is open.
 
 ## Main results
 
-* `TauCeti.Huber.Pair.Hom.IsFiniteEtale.isOpenMap_spaComap`: over a Tate ring, a finite étale
-  morphism of Huber pairs is open on adic spectra.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isOpenMap_spaComap`: over a Tate ring, a finite
+  étale morphism of Huber pairs is open on adic spectra.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §8.2, Definition 8.2.16, for finite étale morphisms of Huber pairs.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of Mathematics
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of Mathematics
   E30 (1996), Proposition 1.7.8, for openness of étale morphisms of locally noetherian adic spaces.
 -/
 
@@ -71,12 +75,14 @@ open ValuationSpectrum
 variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B] {S : Pair A} {T : Pair B}
 
-/-- The openness criterion behind `IsFiniteEtale.isOpenMap_spaComap`. Let `B` be a finite
-`A`-algebra with its natural topology and `B⁺` the integral closure of `A⁺`, and let `P` be a finite
-`A`-algebra with its natural topology such that `Spa(P, P⁺) → Spa(A, A⁺)` is open. If, for
-idempotents `e j` of `P`, the points of `Spv B` are the pullbacks of points of the
-`Spv (P ⧸ (1 - e j))` along `A`-algebra maps `σ j : B → P ⧸ (1 - e j)`, then
-`Spa(B, B⁺) → Spa(A, A⁺)` is open. -/
+/-- The openness criterion behind {forward}`IsFiniteEtale.isOpenMap_spaComap`. Let {lean}`B` be a
+finite {lean}`A`-algebra with its natural topology and $`B^+` the integral closure of $`A^+`, and
+let {lean}`P` be a finite {lean}`A`-algebra with its natural topology such that
+$`\operatorname{Spa}(P, P^+) \to \operatorname{Spa}(A, A^+)` is open. If, for idempotents $`e(j)` of
+{lean}`P`, the points of {lean}`Spv B` are the pullbacks of points of the
+$`\operatorname{Spv}(P / (1 - e(j)))` along {lean}`A`-algebra maps
+$`\sigma j : B \to P / (1 - e j)`, then $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)`
+is open. -/
 private theorem isOpenMap_spaComap_of_forall_exists_comap_eq [Algebra A B] [Module.Finite A B]
     [IsModuleTopology A B] {φ : Hom S T} (hφA : algebraMap A B = φ.toRingHom)
     (hT : T.plus = (integralClosure (S.plus.map (algebraMap A B)) B).toSubring)
@@ -129,10 +135,10 @@ private theorem isOpenMap_spaComap_of_forall_exists_comap_eq [Algebra A B] [Modu
   simp only [Function.comp_apply, spaComap_val, hιv, Pair.finiteAlgebra.algebraHom_toRingHom, g,
     comap_comap, hσφ]
 
-/-- **Finite étale morphisms of Huber pairs are open on adic spectra.** If `A` is a Tate ring and
-`φ : (A, A⁺) → (B, B⁺)` is finite étale, so that `B` is a finite étale `A`-algebra with its natural
-topology and `B⁺` is the integral closure of the image of `A⁺`, then
-`Spa(B, B⁺) → Spa(A, A⁺)` is an open map. -/
+/-- *Finite étale morphisms of Huber pairs are open on adic spectra.* If {lean}`A` is a Tate ring
+and $`\varphi : (A, A^+) \to (B, B^+)` is finite étale, so that {lean}`B` is a finite étale
+{lean}`A`-algebra with its natural topology and $`B^+` is the integral closure of the image of
+$`A^+`, then $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is an open map. -/
 theorem IsFiniteEtale.isOpenMap_spaComap {φ : Hom S T} (hφ : φ.IsFiniteEtale) :
     IsOpenMap φ.spaComap := by
   let := φ.toRingHom.toAlgebra

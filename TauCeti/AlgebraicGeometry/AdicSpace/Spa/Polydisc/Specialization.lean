@@ -9,57 +9,63 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.Classification
 
 import TauCeti.Analysis.Normed.Field.Basic
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PowerBounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Closures of the points `η_{a,r}` and `η_{a,r±}` of the closed unit disc
+# Closures of the points $`\eta_{a,r}` and $`\eta_{a,r\pm}` of the closed unit disc
 
-Let `K` be an algebraically closed complete nontrivially normed nonarchimedean field and
-`X = Spa (K⟨T⟩, K⟨T⟩°)` the closed unit disc. Wedhorn's Example 7.57 describes the closures of
-its points: the closure of a point `η_{a,r}` of type (2) consists of `η_{a,r}` and the points of
-type (5) around it, and the points of types (3) and (5) are closed. This file proves these
-statements.
+Let $`K` be an algebraically closed complete nontrivially normed nonarchimedean field and
+$`X = \operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)` the closed unit disc.
+Wedhorn's Example 7.57 describes the closures of its points: the closure of a point $`\eta_{a,r}` of
+type (2) consists of $`\eta_{a,r}` and the points of type (5) around it, and the points of types (3)
+and (5) are closed. This file proves these statements.
 
-A point `z` lies in the closure of `η_{a,r}` exactly when it is
+A point $`z` lies in the closure of $`\eta_{a,r}` exactly when it is
 
-* `η_{a,r}` itself,
-* `η_{a,r⁺}`, the point just above `η_{a,r}` on the ray towards the Gauss point, defined only
-  when `r < 1`, or
-* `η_{b,r⁻}` for some `b ∈ D(a, r)`, the point just below `η_{a,r}` on the ray towards `b`,
+* $`\eta_{a,r}` itself,
+* $`\eta_{a,r^+}`, the point just above $`\eta_{a,r}` on the ray towards the Gauss point, defined
+  only when $`r < 1`, or
+* $`\eta_{b,r^-}` for some $`b \in D(a, r)`, the point just below $`\eta_{a,r}` on the ray towards
+  $`b`,
 
-where the last two cases occur only when `r = ‖c‖` for some `c ∈ K`. So `η_{a,r}` is closed
-exactly when `r` is not the norm of an element of `K`, and then `η_{a,r⁻} = η_{a,r}` and, when
-`r < 1`, also `η_{a,r⁺} = η_{a,r}`. The points `η_{a,r⁺}` and `η_{a,r⁻}` are always closed. That
-the classical points of type (1) are closed is
-`TauCeti.ValuationSpectrum.isClosed_singleton_classicalPoint`.
+where the last two cases occur only when $`r = \|c\|` for some $`c \in K`. So $`\eta_{a,r}` is
+closed exactly when $`r` is not the norm of an element of $`K`, and then
+$`\eta_{a,r^-} = \eta_{a,r}` and, when $`r < 1`, also $`\eta_{a,r^+} = \eta_{a,r}`. The points
+$`\eta_{a,r^+}` and $`\eta_{a,r^-}` are always closed. That the classical points of type (1) are
+closed is {name}`TauCeti.ValuationSpectrum.isClosed_singleton_classicalPoint`.
 
-The proof transfers comparisons along specializations. If `x ⤳ z`, every basic open
-`{v : v(f) ≤ v(g) ≠ 0}` containing `z` contains `x`. So a strict inequality `x(g) < x(f)` gives
-`z(g) < z(f)` as soon as one side is nonzero at `z`
-(`TauCeti.ValuationSpectrum.vlt_of_specializes`). Applied to `f` or `g` the linear polynomial
-`T - a` and the other a constant, this says that `z(T - a)` keeps every strict comparison of
-`x(T - a)` with the constants. Only the comparisons with the constants of norm `r` can change, and
-the characterisations `TauCeti.ValuationSpectrum.eq_discPoint_iff`,
-`TauCeti.ValuationSpectrum.eq_discPointAbove_iff` and
-`TauCeti.ValuationSpectrum.eq_discPointBelow_iff` identify `z` in each case.
+The proof transfers comparisons along specializations. If $`x \rightsquigarrow z`, every basic open
+$`\{v : v(f) \le v(g) \ne 0\}` containing $`z` contains $`x`. So a strict inequality $`x(g) < x(f)`
+gives $`z(g) < z(f)` as soon as one side is nonzero at $`z`
+({name}`TauCeti.ValuationSpectrum.vlt_of_specializes`). Applied to $`f` or $`g` the linear
+polynomial $`T - a` and the other a constant, this says that $`z(T - a)` keeps every strict
+comparison of $`x(T - a)` with the constants. Only the comparisons with the constants of norm $`r`
+can change, and the characterisations {name}`TauCeti.ValuationSpectrum.eq_discPoint_iff`,
+{name}`TauCeti.ValuationSpectrum.eq_discPointAbove_iff` and
+{name}`TauCeti.ValuationSpectrum.eq_discPointBelow_iff` identify $`z` in each case.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.discPoint_specializes_iff`: the specializations of `η_{a,r}` are
-  `η_{a,r}`, and, when `r` is the norm of an element of `K`, the points `η_{b,r⁻}` with
-  `‖b - a‖ ≤ r` and, when moreover `r < 1`, `η_{a,r⁺}`.
-* `TauCeti.ValuationSpectrum.isClosed_singleton_discPoint_iff`: `η_{a,r}` is a closed point
-  exactly when `r` is not the norm of an element of `K`, that is, exactly when it is of type (3).
-* `TauCeti.ValuationSpectrum.discPointAbove_eq_discPoint_iff` and
-  `TauCeti.ValuationSpectrum.discPointBelow_eq_discPoint_iff`: `η_{a,r⁺} = η_{a,r}` (for `r < 1`),
-  respectively `η_{a,r⁻} = η_{a,r}`, exactly when `r` is not the norm of an element of `K`.
-* `TauCeti.ValuationSpectrum.isClosed_singleton_discPointAbove` and
-  `TauCeti.ValuationSpectrum.isClosed_singleton_discPointBelow`: the points `η_{a,r⁺}` (for
-  `r < 1`) and `η_{a,r⁻}`, in particular the points of type (5), are closed.
+* {forward}`TauCeti.ValuationSpectrum.discPoint_specializes_iff`: the specializations of
+  $`\eta_{a,r}` are $`\eta_{a,r}`, and, when $`r` is the norm of an element of $`K`, the points
+  $`\eta_{b,r^-}` with $`\|b - a\| \le r` and, when moreover $`r < 1`, $`\eta_{a,r^+}`.
+* {forward}`TauCeti.ValuationSpectrum.isClosed_singleton_discPoint_iff`: $`\eta_{a,r}` is a closed
+  point exactly when $`r` is not the norm of an element of $`K`, that is, exactly when it is of type
+  (3).
+* {forward}`TauCeti.ValuationSpectrum.discPointAbove_eq_discPoint_iff` and
+  {forward}`TauCeti.ValuationSpectrum.discPointBelow_eq_discPoint_iff`: $`\eta_{a,r^+} = \eta_{a,r}`
+  (for $`r < 1`), respectively $`\eta_{a,r^-} = \eta_{a,r}`, exactly when $`r` is not the norm of an
+  element of $`K`.
+* {forward}`TauCeti.ValuationSpectrum.isClosed_singleton_discPointAbove` and
+  {forward}`TauCeti.ValuationSpectrum.isClosed_singleton_discPointBelow`: the points $`\eta_{a,r^+}`
+  (for $`r < 1`) and $`\eta_{a,r^-}`, in particular the points of type (5), are closed.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 7.57.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), Example 2.20, for the points of
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 7.57.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), Example 2.20, for the points of
   type (5) and their position in the disc.
 -/
 
@@ -80,8 +86,9 @@ local notation "C" => weightedC (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily
 /-! ### Transferring comparisons along a specialization -/
 
 omit [IsUltrametricDist K] in
-/-- `TauCeti.ValuationSpectrum.vlt_of_specializes` for points of the closed unit disc, stated with
-valuations: if `x ⤳ z` and `x(g) < x(f)`, then `z(g) < z(f)` unless `z(f) = z(g) = 0`. -/
+/-- {name}`TauCeti.ValuationSpectrum.vlt_of_specializes` for points of the closed unit disc, stated
+with valuations: if {lean}`x ⤳ z` and $`x(g) < x(f)`, then $`z(g) < z(f)` unless $`z(f) = z(g) = 0`.
+-/
 private theorem valuation_lt_of_specializes {x z : closedPolydisc 1 K} (h : x ⤳ z) {f g : 𝒯}
     (hx : x.val.valuation g < x.val.valuation f)
     (hz : z.val.valuation g ≠ 0 ∨ z.val.valuation f ≠ 0) : z.val.valuation g < z.val.valuation f
@@ -92,9 +99,9 @@ private theorem valuation_lt_of_specializes {x z : closedPolydisc 1 K} (h : x �
   exact vlt_of_specializes ((subtype_specializes_iff x z).mp h) hx (hz.imp hne hne)
 
 omit [IsUltrametricDist K] in
-/-- If `x(T - a)` lies strictly above the constants `c` with `P c`, among them a nonzero one, and
-strictly below the constants with `Q c`, then so does `z(T - a)` at every specialization `z` of
-`x`. -/
+/-- If $`x(T - a)` lies strictly above the constants $`c` with $`P(c)`, among them a nonzero one,
+and strictly below the constants with $`Q(c)`, then so does $`z(T - a)` at every specialization
+{lean}`z` of {lean}`x`. -/
 private theorem forall_lt_and_forall_gt_of_specializes {x z : closedPolydisc 1 K} (h : x ⤳ z)
     {a : K} (P Q : K → Prop) (hP : ∃ d ≠ 0, P d)
     (hx : (∀ c : K, P c → x.val.valuation (C c) < x.val.valuation (T - C a)) ∧
@@ -110,10 +117,11 @@ private theorem forall_lt_and_forall_gt_of_specializes {x z : closedPolydisc 1 K
 
 variable [CompleteSpace K] [IsAlgClosed K]
 
-/-! ### The closure of `η_{a,r}` -/
+/-! ### The closure of $`\eta_{a,r}` -/
 
-/-- At a specialization `z` of `η_{a,r}`, the value `z(T - a)` lies strictly above the constants of
-norm less than `r` and strictly below the constants of norm greater than `r`. -/
+/-- At a specialization {lean}`z` of $`\eta_{a,r}`, the value $`z(T - a)` lies strictly above the
+constants of norm less than {lean}`r` and strictly below the constants of norm greater than
+{lean}`r`. -/
 private theorem forall_lt_and_forall_gt_of_discPoint_specializes {a : K} (ha : ‖a‖ ≤ 1)
     (hr₀ : 0 < r) (hr₁ : r ≤ 1) {z : closedPolydisc 1 K} (h : discPoint a ha hr₀ hr₁ ⤳ z) :
     (∀ c : K, ‖c‖ < r → z.val.valuation (C c) < z.val.valuation (T - C a)) ∧
@@ -127,8 +135,8 @@ private theorem forall_lt_and_forall_gt_of_discPoint_specializes {a : K} (ha : �
   · rw [← not_le, valuation_le_iff, hge]
     exact hc.not_ge
 
-/-- A specialization `z` of `η_{a,r}` with `z(T - a)` above a constant of norm `r` is `η_{a,r⁺}`.
-Then `r < 1`, since `z(T - a) ≤ 1`. -/
+/-- A specialization {lean}`z` of $`\eta_{a,r}` with $`z(T - a)` above a constant of norm {lean}`r`
+is $`\eta_{a,r^+}`. Then $`r < 1`, since $`z(T - a) \le 1`. -/
 private theorem exists_eq_discPointAbove_of_discPoint_specializes {a : K} (ha : ‖a‖ ≤ 1)
     (hr₀ : 0 < r) (hr₁ : r ≤ 1) {z : closedPolydisc 1 K} (h : discPoint a ha hr₀ hr₁ ⤳ z)
     {c₀ : K} (hc₀ : ‖c₀‖ = r) (hlt₀ : z.val.valuation (C c₀) < z.val.valuation (T - C a)) :
@@ -155,8 +163,8 @@ private theorem exists_eq_discPointAbove_of_discPoint_specializes {a : K} (ha : 
     (hlt₀.trans_le (hle.trans
       ((closedPolydisc_valuation_weightedC_le_iff z c c₀).mpr (by rwa [hc₀]))))
 
-/-- A specialization `z` of `η_{a,r}` with `z(T - a)` below a constant `c₀` of norm `r` is
-`η_{a,r⁻}`. -/
+/-- A specialization {lean}`z` of $`\eta_{a,r}` with $`z(T - a)` below a constant {lean}`c₀` of norm
+{lean}`r` is $`\eta_{a,r^-}`. -/
 private theorem eq_discPointBelow_of_discPoint_specializes {a : K} (ha : ‖a‖ ≤ 1)
     (hr₀ : 0 < r) (hr₁ : r ≤ 1) {z : closedPolydisc 1 K} (h : discPoint a ha hr₀ hr₁ ⤳ z)
     {c₀ : K} (hc₀ : ‖c₀‖ = r) (hgt₀ : z.val.valuation (T - C a) < z.val.valuation (C c₀)) :
@@ -170,8 +178,8 @@ private theorem eq_discPointBelow_of_discPoint_specializes {a : K} (ha : ‖a‖
     (hle.trans_lt (hgt₀.trans_le
       ((closedPolydisc_valuation_weightedC_le_iff z c₀ c).mpr (by rwa [hc₀]))))
 
-/-- A specialization `z` of `η_{a,r}` at which `z(T - a)` has the value of every constant of norm
-`r` is `η_{a,r}`, or is `η_{b,r⁻}` for some `b` with `‖b - a‖ = r`. -/
+/-- A specialization {lean}`z` of $`\eta_{a,r}` at which $`z(T - a)` has the value of every constant
+of norm {lean}`r` is $`\eta_{a,r}`, or is $`\eta_{b,r^-}` for some $`b` with $`\|b - a\| = r`. -/
 private theorem eq_discPoint_or_of_discPoint_specializes {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r)
     (hr₁ : r ≤ 1) {z : closedPolydisc 1 K} (h : discPoint a ha hr₀ hr₁ ⤳ z)
     (hA : ∀ c : K, ‖c‖ = r → z.val.valuation (T - C a) ≤ z.val.valuation (C c))
@@ -220,11 +228,12 @@ private theorem eq_discPoint_or_of_discPoint_specializes {a : K} (ha : ‖a‖ �
   -- `z(c) ≤ z(T - b) < z(T - a) ≤ z(c)`
   exact lt_irrefl _ (hle'.trans_lt (hb.trans_le ((hle c).mpr hc)))
 
-/-- **The closure of `η_{a,r}`** in the closed unit disc over an algebraically closed complete
-nonarchimedean field: a point `z` is a specialization of `η_{a,r}` if and only if `z` is
-`η_{a,r}`, or `r` is the norm of an element of `K` and `z` is `η_{a,r⁺}` or `η_{b,r⁻}` for some
-`b` with `‖b - a‖ ≤ r`. For `r ∈ |K^×|` these are the points of type (5) around the point
-`η_{a,r}` of type (2) (Wedhorn, Example 7.57). -/
+/-- *The closure of $`\eta_{a,r}`* in the closed unit disc over an algebraically closed complete
+nonarchimedean field: a point {lean}`z` is a specialization of $`\eta_{a,r}` if and only if
+{lean}`z` is $`\eta_{a,r}`, or {lean}`r` is the norm of an element of {lean}`K` and {lean}`z` is
+$`\eta_{a,r^+}` or $`\eta_{b,r^-}` for some $`b` with $`\|b - a\| \le r`. For $`r \in |K^\times|`
+these are the points of type (5) around the point $`\eta_{a,r}` of type (2) (Wedhorn, Example 7.57).
+-/
 theorem discPoint_specializes_iff {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (z : closedPolydisc 1 K) :
     discPoint a ha hr₀ hr₁ ⤳ z ↔ z = discPoint a ha hr₀ hr₁ ∨ (∃ c : K, ‖c‖ = r) ∧
@@ -249,9 +258,9 @@ theorem discPoint_specializes_iff {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (
     · rw [(discPoint_eq_discPoint_iff ha hb hr₀ hr₁ hr₀ hr₁).mpr ⟨rfl, by rwa [norm_sub_rev]⟩]
       exact discPoint_specializes_discPointBelow b hb hr₀ hr₁
 
-/-- **`η_{a,r}` is a closed point exactly when `r` is not the norm of an element of `K`**, over an
-algebraically closed complete nonarchimedean field: the points of type (3) are closed and the
-points of type (2) are not (Wedhorn, Example 7.57). -/
+/-- *$`\eta_{a,r}` is a closed point exactly when {lean}`r` is not the norm of an element of
+{lean}`K`*, over an algebraically closed complete nonarchimedean field: the points of type (3) are
+closed and the points of type (2) are not (Wedhorn, Example 7.57). -/
 theorem isClosed_singleton_discPoint_iff {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     IsClosed ({discPoint a ha hr₀ hr₁} : Set (closedPolydisc 1 K)) ↔ ∀ c : K, ‖c‖ ≠ r := by
   refine ⟨fun hcl c hc ↦ discPointBelow_ne_discPoint a ha hr₀ hr₁ ⟨c, hc⟩ ?_, fun hr ↦ ?_⟩
@@ -263,26 +272,27 @@ theorem isClosed_singleton_discPoint_iff {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0
     · exact hz
     · exact absurd hc (hr c)
 
-/-- **`η_{a,r⁺} = η_{a,r}` exactly when `r` is not the norm of an element of `K`**, over an
-algebraically closed complete nonarchimedean field (Wedhorn, Example 7.57). -/
+/-- *$`\eta_{a,r^+} = \eta_{a,r}` exactly when {lean}`r` is not the norm of an element of
+{lean}`K`*, over an algebraically closed complete nonarchimedean field (Wedhorn, Example 7.57). -/
 theorem discPointAbove_eq_discPoint_iff {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1) :
     discPointAbove a ha hr₀ hr₁ = discPoint a ha hr₀ hr₁.le ↔ ∀ c : K, ‖c‖ ≠ r :=
   ⟨fun h c hc ↦ discPointAbove_ne_discPoint a ha hr₀ hr₁ ⟨c, hc⟩ h, fun hr ↦
     ((isClosed_singleton_discPoint_iff ha hr₀ hr₁.le).mpr hr).closure_subset
       (specializes_iff_mem_closure.mp (discPoint_specializes_discPointAbove a ha hr₀ hr₁))⟩
 
-/-- **`η_{a,r⁻} = η_{a,r}` exactly when `r` is not the norm of an element of `K`**, over an
-algebraically closed complete nonarchimedean field (Wedhorn, Example 7.57). -/
+/-- *$`\eta_{a,r^-} = \eta_{a,r}` exactly when {lean}`r` is not the norm of an element of
+{lean}`K`*, over an algebraically closed complete nonarchimedean field (Wedhorn, Example 7.57). -/
 theorem discPointBelow_eq_discPoint_iff {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     discPointBelow a ha hr₀ hr₁ = discPoint a ha hr₀ hr₁ ↔ ∀ c : K, ‖c‖ ≠ r :=
   ⟨fun h c hc ↦ discPointBelow_ne_discPoint a ha hr₀ hr₁ ⟨c, hc⟩ h, fun hr ↦
     ((isClosed_singleton_discPoint_iff ha hr₀ hr₁).mpr hr).closure_subset
       (specializes_iff_mem_closure.mp (discPoint_specializes_discPointBelow a ha hr₀ hr₁))⟩
 
-/-! ### The points `η_{a,r±}` are closed -/
+/-! ### The points $`\eta_{a,r\pm}` are closed -/
 
-/-- **`η_{a,r⁺}` is a closed point** of the closed unit disc over an algebraically closed complete
-nonarchimedean field. For `r ∈ |K^×|` it is a point of type (5) (Wedhorn, Example 7.57). -/
+/-- *$`\eta_{a,r^+}` is a closed point* of the closed unit disc over an algebraically closed
+complete nonarchimedean field. For $`r \in |K^\times|` it is a point of type (5) (Wedhorn, Example
+7.57). -/
 theorem isClosed_singleton_discPointAbove {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1) :
     IsClosed ({discPointAbove a ha hr₀ hr₁} : Set (closedPolydisc 1 K)) := by
   refine closure_subset_iff_isClosed.mp fun z hz ↦ Set.mem_singleton_iff.mpr ?_
@@ -295,8 +305,9 @@ theorem isClosed_singleton_discPointAbove {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 
   rw [← valuation_le_iff]
   exact ⟨fun hle ↦ lt_of_not_ge fun hc ↦ (hlt c hc).not_ge hle, fun hc ↦ (hgt c hc.not_ge).le⟩
 
-/-- **`η_{a,r⁻}` is a closed point** of the closed unit disc over an algebraically closed complete
-nonarchimedean field. For `r ∈ |K^×|` it is a point of type (5) (Wedhorn, Example 7.57). -/
+/-- *$`\eta_{a,r^-}` is a closed point* of the closed unit disc over an algebraically closed
+complete nonarchimedean field. For $`r \in |K^\times|` it is a point of type (5) (Wedhorn, Example
+7.57). -/
 theorem isClosed_singleton_discPointBelow {a : K} (ha : ‖a‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     IsClosed ({discPointBelow a ha hr₀ hr₁} : Set (closedPolydisc 1 K)) := by
   refine closure_subset_iff_isClosed.mp fun z hz ↦ Set.mem_singleton_iff.mpr ?_

@@ -8,58 +8,77 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.OpenEmbedding
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Localization
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.KanExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The structure presheaf on a rational subset is the structure presheaf of `A⟨T/s⟩`
+# The structure presheaf on a rational subset is the structure presheaf of $`A\langle T/s\rangle`
 
-Let `U = R(T/s)` be a rational subset of `X = Spa(A, A⁺)`, let `B = A⟨T/s⟩` with plus ring
-`A_U⁺`, and let `j : Spa(B, A_U⁺) → X` be the open embedding induced by the structure map
-`A → B`. Wedhorn's Remark 8.4 identifies `𝒪_X(V)` with `𝒪_U(j⁻¹(V))` for every open `V ⊆ U`,
-compatibly with restriction; equivalently, the presheaf `𝒪_X` restricted along `j` is `𝒪_U`. This
-file proves that statement for the presentation-limit presheaves: `j''ᵒᵖ ⋙ 𝒪_X ≅ 𝒪_U`, where `j''`
-is the image functor on opens, when `A⁺` consists of power-bounded elements and contains the ring of
-definition. It is the presheaf half of Wedhorn's Remark 8.8, that `j` is an open immersion of
-pre-adic spaces with image `U`; the compatibility of the stalk valuations is not treated here.
+Let $`U = R(T/s)` be a rational subset of $`X = \operatorname{Spa}(A, A^+)`, let
+$`B = A\langle T/s\rangle` with plus ring $`A_U^+`, and let
+$`j : \operatorname{Spa}(B, A_U^+) \to X` be the open embedding induced by the structure map
+$`A \to B`. Wedhorn's Remark 8.4 identifies $`\mathcal{O}_X(V)` with $`\mathcal{O}_U(j^{-1}(V))` for
+every open $`V \subseteq U`, compatibly with restriction; equivalently, the presheaf
+$`\mathcal{O}_X` restricted along $`j` is $`\mathcal{O}_U`. This file proves that statement for the
+presentation-limit presheaves: $`j''^{\mathrm{op}} \ggg \mathcal{O}_X \cong \mathcal{O}_U`, where
+$`j''` is the image functor on opens, when $`A^+` consists of power-bounded elements and contains
+the ring of definition. It is the presheaf half of Wedhorn's Remark 8.8, that $`j` is an open
+immersion of pre-adic spaces with image $`U`; the compatibility of the stalk valuations is not
+treated here.
 
 ## The isomorphism on arbitrary opens
 
-For an open `W` of `Spa(B, A_U⁺)`, the component of `presentationLimitPresheafLocIso` at `W` is an
-isomorphism `𝒪_X(j(W)) ≅ 𝒪_U(W)` of complete separated topological rings, natural in `W`. On a
-rational open `W` it is the identification `presentationLimitLocIso` of
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Localization`, indexed by `W` through
-`j(W)` (`presentationLimitLocImageIso`, `presentationLimitPresheafLocIso_hom_app`); on a general
-`W` it is determined by its restrictions to the rational opens `W' ⊆ W`
-(`presentationLimitPresheafLocIso_hom_app_comp_map`), since both presheaves are the limits of their
-values on rational opens (`presentationLimitPresheafIsPointwiseRightKanExtension`). The
-restricted presheaf `j''ᵒᵖ ⋙ 𝒪_X` is the structure presheaf of the presheafed space `X` restricted
-along `j` (Mathlib's `PresheafedSpace.restrict`), so `presentationLimitPresheafLocIso` is the
-isomorphism of presheafed spaces underlying the open immersion; together with the compatibility of
-the stalk valuations, it makes the rational subset `U` an open affinoid subspace of `X`.
+For an open $`W` of $`\operatorname{Spa}(B, A_U^+)`, the component of
+{forward (full := TauCeti.ValuationSpectrum.presentationLimitPresheafLocIso)}`presentationLimitPresheafLocIso`
+at $`W` is an isomorphism $`\mathcal{O}_X(j(W)) \cong \mathcal{O}_U(W)` of complete separated
+topological rings, natural in $`W`. On a rational open $`W` it is the identification
+{name (full := TauCeti.ValuationSpectrum.presentationLimitLocIso)}`presentationLimitLocIso` of
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Localization`, indexed by $`W`
+through $`j(W)`
+({forward (full := TauCeti.ValuationSpectrum.presentationLimitLocImageIso)}`presentationLimitLocImageIso`,
+{forward (full := TauCeti.ValuationSpectrum.presentationLimitPresheafLocIso_hom_app)}`presentationLimitPresheafLocIso_hom_app`);
+on a general $`W` it is determined by its restrictions to the rational opens $`W' \subseteq W`
+({forward (full := TauCeti.ValuationSpectrum.presentationLimitPresheafLocIso_hom_app_comp_map)}`presentationLimitPresheafLocIso_hom_app_comp_map`),
+since both presheaves are the limits of their values on rational opens
+({name (full := TauCeti.ValuationSpectrum.presentationLimitPresheafIsPointwiseRightKanExtension)}`presentationLimitPresheafIsPointwiseRightKanExtension`).
+The restricted presheaf $`j''^{\mathrm{op}} \ggg \mathcal{O}_X` is the structure presheaf of the
+presheafed space $`X` restricted along $`j` (Mathlib's
+{name (scope := "Mathlib.Geometry.RingedSpace.PresheafedSpace")}`AlgebraicGeometry.PresheafedSpace.restrict`),
+so
+{forward (full := TauCeti.ValuationSpectrum.presentationLimitPresheafLocIso)}`presentationLimitPresheafLocIso`
+is the isomorphism of presheafed spaces underlying the open immersion; together with the
+compatibility of the stalk valuations, it makes the rational subset $`U` an open affinoid subspace
+of $`X`.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.presentationLimitLocImageIso` : the identification
-  `𝒪_X(j(W)) ≅ 𝒪_U(W)` for a rational open `W` of `Spa(B, A_U⁺)`.
-* `TauCeti.ValuationSpectrum.presentationLimitPresheafLocIso` : **Wedhorn's Remark 8.4** for the
-  presentation-limit presheaves, `j''ᵒᵖ ⋙ 𝒪_X ≅ 𝒪_U` as presheaves on `Spa(B, A_U⁺)`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitLocImageIso` : the identification
+  $`\mathcal{O}_X(j(W)) \cong \mathcal{O}_U(W)` for a rational open $`W` of
+  $`\operatorname{Spa}(B, A_U^+)`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheafLocIso` : *Wedhorn's Remark 8.4* for
+  the presentation-limit presheaves, $`j''^{\mathrm{op}} \ggg \mathcal{O}_X \cong \mathcal{O}_U` as
+  presheaves on $`\operatorname{Spa}(B, A_U^+)`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.presentationLimitMap_comp_presentationLimitLocImageIso_hom` : the
-  rational-level identification commutes with restriction.
-* `TauCeti.ValuationSpectrum.presentationLimitLocImageIso_hom` : the rational-level identification
-  is `presentationLimitLocIso` at `j(W)`, up to transport along `j⁻¹(j(W)) = W`.
-* `TauCeti.ValuationSpectrum.presentationLimitLocImageIso_hom_comp_πToPresentation` : the
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitMap_comp_presentationLimitLocImageIso_hom` :
+  the rational-level identification commutes with restriction.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitLocImageIso_hom` : the rational-level
+  identification is
+  {name (full := TauCeti.ValuationSpectrum.presentationLimitLocIso)}`presentationLimitLocIso` at
+  $`j(W)`, up to transport along $`j^{-1}(j(W)) = W`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitLocImageIso_hom_comp_πToPresentation` : the
   rational-level identification, followed by a projection, is a projection followed by any map
-  compatible with the structure maps from `A`.
-* `TauCeti.ValuationSpectrum.presentationLimitPresheafLocIso_hom_app_comp_map` and
-  `TauCeti.ValuationSpectrum.presentationLimitPresheafLocIso_hom_app` : the presheaf isomorphism,
-  followed by restriction to a rational open, is the rational-level identification; on a rational
-  open it is that identification.
+  compatible with the structure maps from $`A`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheafLocIso_hom_app_comp_map` and
+  {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheafLocIso_hom_app` : the presheaf
+  isomorphism, followed by restriction to a rational open, is the rational-level identification; on
+  a rational open it is that identification.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remarks 8.4 and 8.8.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remarks 8.4 and 8.8.
 -/
 
 public section
@@ -77,12 +96,14 @@ variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (hden : HasDenominatorPower P T s S) (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
   (hP : P.ringOfDefinition ≤ Aplus) (hT : IsOpen (Ideal.span (T : Set A) : Set A))
 
-/-! ### The identification on rational opens, indexed by the opens of `Spa(B, A_U⁺)` -/
+/-! ### The identification on rational opens, indexed by the opens of
+$`\operatorname{Spa}(B, A_U^+)` -/
 
-/-- **Wedhorn's Remark 8.4 on a rational open of `Spa(B, A_U⁺)`.** For a rational open `W` of
-`Spa(B, A_U⁺)`, the presentation limit of `Spa(A, A⁺)` on the image `j(W)` is isomorphic to the
-presentation limit of `Spa(B, A_U⁺)` on `W`. This is `presentationLimitLocIso` at the rational open
-`j(W) ⊆ R(T/s)`, whose pullback `j⁻¹(j(W))` is `W`. -/
+/-- *Wedhorn's Remark 8.4 on a rational open of $`\operatorname{Spa}(B, A_U^+)`.* For a rational
+open {lean}`W` of $`\operatorname{Spa}(B, A_U^+)`, the presentation limit of
+$`\operatorname{Spa}(A, A^+)` on the image $`j(W)` is isomorphic to the presentation limit of
+$`\operatorname{Spa}(B, A_U^+)` on {lean}`W`. This is {name}`presentationLimitLocIso` at the
+rational open $`j(W) \subseteq R(T/s)`, whose pullback $`j^{-1}(j(W))` is {lean}`W`. -/
 noncomputable def presentationLimitLocImageIso :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -101,9 +122,9 @@ noncomputable def presentationLimitLocImageIso :
       (spaComapLoc_functor_obj_le_spaBasicOpen P Aplus hP T s S hden W) ≪≫
     eqToIso (congrArg _ (locOpensComap_spaComapLoc_functor_obj P Aplus hP T s S hden W))
 
-/-- On a rational open `W` of `Spa(B, A_U⁺)`, the identification `presentationLimitLocImageIso` is
-`presentationLimitLocIso` at the rational open `j(W)`, followed by the transport along
-`j⁻¹(j(W)) = W`. -/
+/-- On a rational open {lean}`W` of $`\operatorname{Spa}(B, A_U^+)`, the identification
+{name}`presentationLimitLocImageIso` is {name}`presentationLimitLocIso` at the rational open
+$`j(W)`, followed by the transport along $`j^{-1}(j(W)) = W`. -/
 theorem presentationLimitLocImageIso_hom :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -118,9 +139,10 @@ theorem presentationLimitLocImageIso_hom :
   intro W hW
   rw [presentationLimitLocImageIso, Iso.trans_hom, eqToIso.hom]
 
-/-- **The identification on rational opens is natural**: for rational opens `W' ⊆ W` of
-`Spa(B, A_U⁺)`, the isomorphisms at `W` and `W'` carry the restriction map from `j(W)` to `j(W')`
-over `A` to the restriction map from `W` to `W'` over `B`. -/
+/-- *The identification on rational opens is natural*: for rational opens $`W' \subseteq W` of
+$`\operatorname{Spa}(B, A_U^+)`, the isomorphisms at {lean}`W` and {lean}`W'` carry the restriction
+map from $`j(W)` to $`j(W')` over {lean}`A` to the restriction map from {lean}`W` to {lean}`W'` over
+$`B`. -/
 theorem presentationLimitMap_comp_presentationLimitLocImageIso_hom :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -147,10 +169,11 @@ theorem presentationLimitMap_comp_presentationLimitLocImageIso_hom :
     eqToHom_presentationLimit (locOpensComap_spaComapLoc_functor_obj P Aplus hP T s S hden W),
     presentationLimitMap_comp, presentationLimitMap_comp]
 
-/-- **The identification on rational opens, on projections.** For a rational open `W` of
-`Spa(B, A_U⁺)`, an index `i` of `j(W)` and an index `m` of `W`, the isomorphism
-`presentationLimitLocImageIso` followed by the projection to `B⟨m⟩` is the projection to `A⟨i⟩`
-followed by any morphism `f : A⟨i⟩ → B⟨m⟩` compatible with the structure maps from `A`. -/
+/-- *The identification on rational opens, on projections.* For a rational open {lean}`W` of
+$`\operatorname{Spa}(B, A_U^+)`, an index {lean}`i` of $`j(W)` and an index {lean}`m` of {lean}`W`,
+the isomorphism {name}`presentationLimitLocImageIso` followed by the projection to
+$`B\langle m\rangle` is the projection to $`A\langle i\rangle` followed by any morphism
+$`f : A\langle i\rangle \to B\langle m\rangle` compatible with the structure maps from {lean}`A`. -/
 theorem presentationLimitLocImageIso_hom_comp_πToPresentation :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -189,10 +212,11 @@ theorem presentationLimitLocImageIso_hom_comp_πToPresentation :
 
 section Comparison
 
-/-- **The cone over the rational opens of `W` with vertex `𝒪_X(j(W))`**: its leg at a rational
-`W' ⊆ W` restricts from `j(W)` to `j(W')` and applies the identification
-`presentationLimitLocImageIso`. Its limit-induced morphism `𝒪_X(j(W)) ⟶ 𝒪_U(W)` is the component
-of `presentationLimitPresheafLocIso`. -/
+/-- *The cone over the rational opens of {lean}`W` with vertex $`\mathcal{O}_X(j(W))`*: its leg at a
+rational $`W' \subseteq W` restricts from $`j(W)` to $`j(W')` and applies the identification
+{name}`presentationLimitLocImageIso`. Its limit-induced morphism
+$`\mathcal{O}_X(j(W)) \longrightarrow \mathcal{O}_U(W)` is the component of
+{forward}`presentationLimitPresheafLocIso`. -/
 private noncomputable def toLocCone :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -232,10 +256,11 @@ private noncomputable def toLocCone :
                 g₂.right.unop.property hφ,
             reassoc_of% presentationLimitMap_comp] } }
 
-/-- **The cone over the rational opens of `j(W)` with vertex `𝒪_U(W)`**: its leg at a rational
-`V ⊆ j(W)` restricts from `W` to `j⁻¹(V)` and applies the inverse of the identification
-`presentationLimitLocIso`. Its limit-induced morphism `𝒪_U(W) ⟶ 𝒪_X(j(W))` is the inverse component
-of `presentationLimitPresheafLocIso`. -/
+/-- *The cone over the rational opens of $`j(W)` with vertex $`\mathcal{O}_U(W)`*: its leg at a
+rational $`V \subseteq j(W)` restricts from {lean}`W` to $`j^{-1}(V)` and applies the inverse of the
+identification {name}`presentationLimitLocIso`. Its limit-induced morphism
+$`\mathcal{O}_U(W) \longrightarrow \mathcal{O}_X(j(W))` is the inverse component of
+{forward}`presentationLimitPresheafLocIso`. -/
 private noncomputable def ofLocCone :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -290,7 +315,7 @@ private noncomputable def ofLocCone :
             eqToHom_refl]
           rw [reassoc_of% key, reassoc_of% presentationLimitMap_comp] } }
 
-/-- The leg of `toLocCone W` at a rational `W' ⊆ W`. -/
+/-- The leg of $`\operatorname{toLocCone}(W)` at a rational $`W' \subseteq W`. -/
 private theorem toLocCone_π_app :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -309,7 +334,7 @@ private theorem toLocCone_π_app :
             (op ((rationalOpensFunctor _).obj g.right.unop))).symm :=
   fun _ _ ↦ rfl
 
-/-- The leg of `ofLocCone W` at a rational `V ⊆ j(W)`. -/
+/-- The leg of $`\operatorname{ofLocCone}(W)` at a rational $`V \subseteq j(W)`. -/
 private theorem ofLocCone_π_app :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -331,7 +356,8 @@ private theorem ofLocCone_π_app :
             (op ((rationalOpensFunctor Aplus).obj g.right.unop))).symm :=
   fun _ _ ↦ rfl
 
-/-- The morphism `𝒪_X(j(W)) ⟶ 𝒪_U(W)` induced by `toLocCone`. -/
+/-- The morphism $`\mathcal{O}_X(j(W)) \longrightarrow \mathcal{O}_U(W)` induced by
+{name}`toLocCone`. -/
 private noncomputable def toLoc :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -347,7 +373,8 @@ private noncomputable def toLoc :
   fun W ↦ (presentationLimitPresheafIsPointwiseRightKanExtension (op W)).lift
     (toLocCone P Aplus T s S hden hAplus hP hT W)
 
-/-- The morphism `𝒪_U(W) ⟶ 𝒪_X(j(W))` induced by `ofLocCone`. -/
+/-- The morphism $`\mathcal{O}_U(W) \longrightarrow \mathcal{O}_X(j(W))` induced by
+{name}`ofLocCone`. -/
 private noncomputable def ofLoc :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -363,9 +390,9 @@ private noncomputable def ofLoc :
   fun W ↦ (presentationLimitPresheafIsPointwiseRightKanExtension (op _)).lift
     (ofLocCone P Aplus T s S hden hAplus hP hT W)
 
-/-- **`toLoc` restricts to the identification on rational opens**: for a rational `W' ⊆ W`,
-`toLoc W` followed by restriction to `W'` is restriction from `j(W)` to `j(W')` followed by
-`presentationLimitLocImageIso`. -/
+/-- *{name}`toLoc` restricts to the identification on rational opens*: for a rational
+$`W' \subseteq W`, {name}`toLoc` at $`W` followed by restriction to {lean}`W'` is restriction from
+$`j(W)` to $`j(W')` followed by {name}`presentationLimitLocImageIso`. -/
 private theorem toLoc_comp_map :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -398,9 +425,9 @@ private theorem toLoc_comp_map :
   simp only [toLoc, Category.assoc]
   exact key
 
-/-- **`ofLoc` restricts to the inverse identification on rational opens**: for a rational
-`V ⊆ j(W)`, `ofLoc W` followed by restriction to `V` is restriction from `W` to `j⁻¹(V)` followed by
-the inverse of `presentationLimitLocIso`. -/
+/-- *{name}`ofLoc` restricts to the inverse identification on rational opens*: for a rational
+$`V \subseteq j(W)`, {name}`ofLoc` at $`W` followed by restriction to {lean}`V` is restriction from
+{lean}`W` to $`j^{-1}(V)` followed by the inverse of {name}`presentationLimitLocIso`. -/
 private theorem ofLoc_comp_map :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -434,7 +461,7 @@ private theorem ofLoc_comp_map :
   simp only [ofLoc, Category.assoc]
   exact key
 
-/-- `toLoc` followed by `ofLoc` is the identity. -/
+/-- {name}`toLoc` followed by {name}`ofLoc` is the identity. -/
 private theorem toLoc_comp_ofLoc :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -469,7 +496,7 @@ private theorem toLoc_comp_ofLoc :
   rw [eqToHom_presentationLimit (spaComapLoc_functor_obj_locOpensComap P Aplus hP T s S hden hVT),
     reassoc_of% presentationLimitMap_comp]
 
-/-- `ofLoc` followed by `toLoc` is the identity. -/
+/-- {name}`ofLoc` followed by {name}`toLoc` is the identity. -/
 private theorem ofLoc_comp_toLoc :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -498,7 +525,7 @@ private theorem ofLoc_comp_toLoc :
   rw [eqToHom_presentationLimit (locOpensComap_spaComapLoc_functor_obj P Aplus hP T s S hden _),
     reassoc_of% presentationLimitMap_comp]
 
-/-- `toLoc` is natural in `W`. -/
+/-- {name}`toLoc` is natural in $`W`. -/
 private theorem map_comp_toLoc :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -536,14 +563,16 @@ end Comparison
 
 /-! ### Wedhorn's Remark 8.4 as an isomorphism of presheaves -/
 
-/-- **Wedhorn's Remark 8.4 for the presentation-limit presheaves.** Let `U = R(T/s)` be a rational
-subset of `X = Spa(A, A⁺)`, where `T` spans an open ideal and `A⁺` consists of power-bounded
-elements and contains the ring of definition, and let `j : Spa(A⟨T/s⟩, A_U⁺) → X` be the open
-embedding induced by the structure map. The presheaf `𝒪_X` restricted along `j` — the presheaf
-`W ↦ 𝒪_X(j(W))` on `Spa(A⟨T/s⟩, A_U⁺)`, which is the structure presheaf of the restriction of the
-presheafed space `X` along `j` — is isomorphic to the presentation-limit presheaf of
-`Spa(A⟨T/s⟩, A_U⁺)`. On a rational open the isomorphism is `presentationLimitLocImageIso`
-(`presentationLimitPresheafLocIso_hom_app`). -/
+/-- *Wedhorn's Remark 8.4 for the presentation-limit presheaves.* Let $`U = R(T/s)` be a rational
+subset of $`X = \operatorname{Spa}(A, A^+)`, where {lean}`T` spans an open ideal and $`A^+` consists
+of power-bounded elements and contains the ring of definition, and let
+$`j : \operatorname{Spa}(A\langle T/s\rangle, A_U^+) \to X` be the open embedding induced by the
+structure map. The presheaf $`\mathcal{O}_X` restricted along $`j` — the presheaf
+$`W \mapsto \mathcal{O}_X(j(W))` on $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`, which is the
+structure presheaf of the restriction of the presheafed space $`X` along $`j` — is isomorphic to the
+presentation-limit presheaf of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`. On a rational open
+the isomorphism is {name}`presentationLimitLocImageIso`
+({forward}`presentationLimitPresheafLocIso_hom_app`). -/
 noncomputable def presentationLimitPresheafLocIso :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -563,10 +592,11 @@ noncomputable def presentationLimitPresheafLocIso :
         inv_hom_id := ofLoc_comp_toLoc P Aplus T s S hden hAplus hP hT W.unop })
     (fun f ↦ map_comp_toLoc P Aplus T s S hden hAplus hP hT f)
 
-/-- **The presheaf isomorphism restricts to the identification on rational opens**: for an open
-`W` of `Spa(A⟨T/s⟩, A_U⁺)` and a rational open `W' ⊆ W`, the component of
-`presentationLimitPresheafLocIso` at `W` followed by restriction to `W'` is restriction from
-`j(W)` to `j(W')` followed by `presentationLimitLocImageIso`. -/
+/-- *The presheaf isomorphism restricts to the identification on rational opens*: for an open
+{lean}`W` of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` and a rational open
+$`W' \subseteq W`, the component of {name}`presentationLimitPresheafLocIso` at {lean}`W` followed by
+restriction to {lean}`W'` is restriction from $`j(W)` to $`j(W')` followed by
+{name}`presentationLimitLocImageIso`. -/
 theorem presentationLimitPresheafLocIso_hom_app_comp_map :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -588,8 +618,8 @@ theorem presentationLimitPresheafLocIso_hom_app_comp_map :
   rw [presentationLimitPresheaf_map,
     reassoc_of% toLoc_comp_map P Aplus T s S hden hAplus hP hT W W' hW' h]
 
-/-- **On a rational open, the presheaf isomorphism is the identification
-`presentationLimitLocImageIso`.** -/
+/-- *On a rational open, the presheaf isomorphism is the identification
+{name}`presentationLimitLocImageIso`.* -/
 theorem presentationLimitPresheafLocIso_hom_app :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden

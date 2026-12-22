@@ -10,49 +10,55 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SheafyRi
 
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Comp
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheafiness of strongly noetherian Tate pairs
 
-For a strongly noetherian Tate ring `A` and a ring of integral elements `A⁺`, the
-presentation-limit structure presheaf of `Spa(A, A⁺)` is a sheaf of complete separated topological
-rings. This is Wedhorn's Theorem 8.28(b) for the pair `(A, A⁺)`; `A` itself need not be complete
-or Hausdorff. The same holds at ring level: `A` is sheafy and stably sheafy in the sense of
-Wedhorn's Definition 8.26 (Theorem 8.28(b) and Corollary 8.35), again with no completeness or
-Hausdorff hypothesis. A complete Hausdorff ring topologically of finite type over `Â` is
-topologically of finite type over `A` itself, through the completion map `A → Â`, so it is a
-strongly noetherian Tate ring and the pair-level theorem applies to each of its plus rings.
+For a strongly noetherian Tate ring $`A` and a ring of integral elements $`A^+`, the
+presentation-limit structure presheaf of $`\operatorname{Spa}(A, A^+)` is a sheaf of complete
+separated topological rings. This is Wedhorn's Theorem 8.28(b) for the pair $`(A, A^+)`; $`A`
+itself need not be complete or Hausdorff. The same holds at ring level: $`A` is sheafy and stably
+sheafy in the sense of Wedhorn's Definition 8.26 (Theorem 8.28(b) and Corollary 8.35), again with
+no completeness or Hausdorff hypothesis. A complete Hausdorff ring topologically of finite type
+over {forward_lean}`Â` is topologically of finite type over $`A` itself, through the completion
+map {forward_lean}`A → Â`, so it is a strongly noetherian Tate ring and the pair-level theorem
+applies to each of its plus rings.
 
-Strong noetherianness satisfies `ContinuousLaurentGluing`
-(`continuousLaurentGluing_isStronglyNoetherian`): it passes to completed rational localisations,
-and two-piece Laurent covers of rational subsets glue, with the topology on sections induced by
-restriction to the two pieces. Wedhorn's reduction of Lemma 8.34 to Laurent covers therefore gives
-gluing for rational covers of rational opens, both for sections and for continuous ring
-homomorphisms, and hence the sheaf property
-(`isSheaf_presentationLimitPresheaf_of_continuousLaurentGluing`).
+Strong noetherianness satisfies
+{forward_lean (ns := TauCeti.ValuationSpectrum)}`ContinuousLaurentGluing`
+({name (full := TauCeti.ValuationSpectrum.continuousLaurentGluing_isStronglyNoetherian)}`continuousLaurentGluing_isStronglyNoetherian`):
+it passes to completed rational localisations, and two-piece Laurent covers of rational subsets
+glue, with the topology on sections induced by restriction to the two pieces. Wedhorn's reduction of
+Lemma 8.34 to Laurent covers therefore gives gluing for rational covers of rational opens, both for
+sections and for continuous ring homomorphisms, and hence the sheaf property
+({name (full := TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_of_continuousLaurentGluing)}`isSheaf_presentationLimitPresheaf_of_continuousLaurentGluing`).
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isSheaf_underlying_presentationLimitPresheaf_of_isStronglyNoetherian` :
-  the underlying presheaf of sets is a sheaf.
-* `TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_of_isStronglyNoetherian` : the
-  structure presheaf is a sheaf of complete separated topological rings.
-* `TauCeti.Huber.isSheafyForEveryPresentation_of_isStronglyNoetherian` : every ring of integral
-  elements of a strongly noetherian Tate ring satisfies
-  `TauCeti.Huber.IsSheafyForEveryPresentation`.
-* `TauCeti.Huber.isStablySheafyRing_of_isStronglyNoetherian` : a strongly noetherian Tate ring is
-  stably sheafy.
-* `TauCeti.Huber.isSheafyRing_of_isStronglyNoetherian` : a strongly noetherian Tate ring is
+* The underlying presheaf of sets is a sheaf:
+  {forward}`TauCeti.ValuationSpectrum.isSheaf_underlying_presentationLimitPresheaf_of_isStronglyNoetherian`.
+* {forward}`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_of_isStronglyNoetherian` :
+  the structure presheaf is a sheaf of complete separated topological rings.
+* {forward}`TauCeti.Huber.isSheafyForEveryPresentation_of_isStronglyNoetherian` : every ring of
+  integral elements of a strongly noetherian Tate ring satisfies
+  {name}`TauCeti.Huber.IsSheafyForEveryPresentation`.
+* {forward}`TauCeti.Huber.isStablySheafyRing_of_isStronglyNoetherian` : a strongly noetherian Tate
+  ring is stably sheafy.
+* {forward}`TauCeti.Huber.isSheafyRing_of_isStronglyNoetherian` : a strongly noetherian Tate ring is
   sheafy.
-* `TauCeti.Huber.isSheafyRing_quotient_of_isStronglyNoetherian` : the quotient of a complete
-  Hausdorff strongly noetherian Tate ring by a closed ideal is sheafy.
-* `TauCeti.Huber.isSheafyForEveryPresentation_quotient_of_isStronglyNoetherian` : every ring of
-  integral elements of that quotient satisfies `TauCeti.Huber.IsSheafyForEveryPresentation`.
+* {forward}`TauCeti.Huber.isSheafyRing_quotient_of_isStronglyNoetherian` : the quotient of a
+  complete Hausdorff strongly noetherian Tate ring by a closed ideal is sheafy.
+* {forward}`TauCeti.Huber.isSheafyForEveryPresentation_quotient_of_isStronglyNoetherian` : every
+  ring of integral elements of that quotient satisfies
+  {name}`TauCeti.Huber.IsSheafyForEveryPresentation`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Theorem 8.28(b), Lemma 8.34,
-  Definition 8.26, and Corollary 8.35.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Theorem 8.28(b), Lemma
+  8.34, Definition 8.26, and Corollary 8.35.
 -/
 
 public section
@@ -68,10 +74,11 @@ variable {A : Type v} [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsTat
   [IsStronglyNoetherian A] (P : PairOfDefinition A) {Aplus : Subring A}
 
 /-- The presheaf of sets underlying the presentation-limit structure presheaf of a strongly
-noetherian Tate pair is a sheaf on all opens of `Spa(A, A⁺)`. The ring need not be complete or
-Hausdorff. The ring of definition of `P` lies in `A⁺`, which consists of power-bounded elements.
-This is `isSheaf_underlying_presentationLimitPresheaf_of_laurentGluing` for strong noetherianness
-(`laurentGluing_isStronglyNoetherian`). -/
+noetherian Tate pair is a sheaf on all opens of $`\operatorname{Spa}(A, A^+)`. The ring need not be
+complete or Hausdorff. The ring of definition of {lean}`P` lies in $`A^+`, which consists of
+power-bounded elements. This is
+{name}`isSheaf_underlying_presentationLimitPresheaf_of_laurentGluing` for strong noetherianness
+({name}`laurentGluing_isStronglyNoetherian`). -/
 theorem isSheaf_underlying_presentationLimitPresheaf_of_isStronglyNoetherian
     (hP : P.ringOfDefinition ≤ Aplus) (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) :
     Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Aplus))
@@ -80,15 +87,15 @@ theorem isSheaf_underlying_presentationLimitPresheaf_of_isStronglyNoetherian
   isSheaf_underlying_presentationLimitPresheaf_of_laurentGluing P
     laurentGluing_isStronglyNoetherian (inferInstanceAs (IsStronglyNoetherian A)) hP hAplus
 
-/-- **Wedhorn's Theorem 8.28(b) for a pair: the structure presheaf of a strongly noetherian Tate
-pair is a sheaf.** Let `A` be a strongly noetherian Tate ring, `P` a pair of definition whose ring
-of definition lies in `A⁺`, and `A⁺` a subring of power-bounded elements. Then the
-presentation-limit structure presheaf of `Spa(A, A⁺)` is a sheaf of complete separated topological
-rings on all opens.
+/-- *Wedhorn's Theorem 8.28(b) for a pair: the structure presheaf of a strongly noetherian Tate pair
+is a sheaf.* Let {lean}`A` be a strongly noetherian Tate ring, {lean}`P` a pair of definition whose
+ring of definition lies in $`A^+`, and $`A^+` a subring of power-bounded elements. Then the
+presentation-limit structure presheaf of $`\operatorname{Spa}(A, A^+)` is a sheaf of complete
+separated topological rings on all opens.
 
-`A` itself need not be complete or Hausdorff. This is
-`isSheaf_presentationLimitPresheaf_of_continuousLaurentGluing` for strong noetherianness
-(`continuousLaurentGluing_isStronglyNoetherian`). -/
+{lean}`A` itself need not be complete or Hausdorff. This is
+{name}`isSheaf_presentationLimitPresheaf_of_continuousLaurentGluing` for strong noetherianness
+({name}`continuousLaurentGluing_isStronglyNoetherian`). -/
 theorem isSheaf_presentationLimitPresheaf_of_isStronglyNoetherian
     (hP : P.ringOfDefinition ≤ Aplus) (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) :
     Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Aplus))
@@ -103,10 +110,11 @@ namespace TauCeti.Huber
 
 open TauCeti.ValuationSpectrum
 
-/-- **Strongly noetherian Tate pairs are sheafy**: every ring of integral elements `A⁺` of a
-strongly noetherian Tate ring `A` satisfies `TauCeti.Huber.IsSheafyForEveryPresentation`, so the
-structure presheaf of `Spa(A, A⁺)` is a sheaf of complete separated topological rings. This is
-Wedhorn's Theorem 8.28(b) for the pair `(A, A⁺)`; `A` need not be complete or Hausdorff. -/
+/-- *Strongly noetherian Tate pairs are sheafy*: every ring of integral elements $`A^+` of a
+strongly noetherian Tate ring {lean}`A` satisfies
+{name}`TauCeti.Huber.IsSheafyForEveryPresentation`, so the structure presheaf of
+$`\operatorname{Spa}(A, A^+)` is a sheaf of complete separated topological rings. This is Wedhorn's
+Theorem 8.28(b) for the pair $`(A, A^+)`; {lean}`A` need not be complete or Hausdorff. -/
 theorem isSheafyForEveryPresentation_of_isStronglyNoetherian {A : Type v} [CommRing A]
     [UniformSpace A] [IsTopologicalRing A] [IsTateRing A] [IsStronglyNoetherian A]
     {Aplus : Subring A} (hAplus : IsRingOfIntegralElements Aplus) :
@@ -114,10 +122,10 @@ theorem isSheafyForEveryPresentation_of_isStronglyNoetherian {A : Type v} [CommR
   ⟨hAplus, fun P hP ↦
     isSheaf_presentationLimitPresheaf_of_isStronglyNoetherian P hP hAplus.isPowerBounded_of_mem⟩
 
-/-- **Every strongly noetherian Tate ring is stably sheafy** (Wedhorn's Corollary 8.35): every
-complete Hausdorff Huber ring `B` topologically of finite type over the completion `Â`, in the
-weighted sense of `TauCeti.Huber.IsTopologicallyFiniteType`, is sheafy. `A` need not be complete
-or Hausdorff. -/
+/-- *Every strongly noetherian Tate ring is stably sheafy* (Wedhorn's Corollary 8.35): every
+complete Hausdorff Huber ring {lean}`B` topologically of finite type over the completion
+{forward_lean}`Â`, in the weighted sense of {name}`TauCeti.Huber.IsTopologicallyFiniteType`, is
+sheafy. {lean}`A` need not be complete or Hausdorff. -/
 theorem isStablySheafyRing_of_isStronglyNoetherian {A : Type u} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A] [IsStronglyNoetherian A] :
     IsStablySheafyRing.{u, v} A := by
@@ -131,19 +139,21 @@ theorem isStablySheafyRing_of_isStronglyNoetherian {A : Type u} [CommRing A] [Un
   exact isSheafyRing_iff_forall_isSheafyForEveryPresentation.mpr fun _ ↦
     isSheafyForEveryPresentation_of_isStronglyNoetherian
 
-/-- **Every strongly noetherian Tate ring is sheafy** in the sense of Wedhorn's Definition 8.26
-(`TauCeti.Huber.IsSheafyRing`). This is Wedhorn's Theorem 8.28(b); `A` need not be complete or
-Hausdorff. The identity of `Â` is topologically of finite type, so this is the case `B = Â` of
-`TauCeti.Huber.isStablySheafyRing_of_isStronglyNoetherian`. -/
+/-- *Every strongly noetherian Tate ring is sheafy* in the sense of Wedhorn's Definition 8.26
+({name}`TauCeti.Huber.IsSheafyRing`). This is Wedhorn's Theorem 8.28(b); {lean}`A` need not be
+complete or Hausdorff. The identity of {forward_lean}`Â` is topologically of finite type, so this is
+the case {forward_lean}`B = Â` of {name}`TauCeti.Huber.isStablySheafyRing_of_isStronglyNoetherian`.
+-/
 theorem isSheafyRing_of_isStronglyNoetherian {A : Type v} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A] [IsStronglyNoetherian A] :
     IsSheafyRing A :=
   isStablySheafyRing_of_isStronglyNoetherian.isSheafyRing
 
-/-- **The quotient of a complete Hausdorff strongly noetherian Tate ring by a closed ideal is
-sheafy.** The quotient `A ⧸ J` carries the quotient topology and the uniformity of that additive
+/-- *The quotient of a complete Hausdorff strongly noetherian Tate ring by a closed ideal is
+sheafy.* The quotient $`A / J` carries the quotient topology and the uniformity of that additive
 topological group. It is again a complete Hausdorff strongly noetherian Tate ring
-(`TauCeti.Huber.IsStronglyNoetherian.quotient`), so Wedhorn's Theorem 8.28(b) applies to it. -/
+({name}`TauCeti.Huber.IsStronglyNoetherian.quotient`), so Wedhorn's Theorem 8.28(b) applies to it.
+-/
 theorem isSheafyRing_quotient_of_isStronglyNoetherian {A : Type v} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A] [IsStronglyNoetherian A]
     [CompleteSpace A] [T0Space A] (J : Ideal A) (hJ : IsClosed (J : Set A)) :
@@ -158,7 +168,7 @@ theorem isSheafyRing_quotient_of_isStronglyNoetherian {A : Type v} [CommRing A] 
   exact isSheafyRing_of_isStronglyNoetherian
 
 /-- Every ring of integral elements of a closed-ideal quotient of a complete Hausdorff strongly
-noetherian Tate ring satisfies `TauCeti.Huber.IsSheafyForEveryPresentation`. -/
+noetherian Tate ring satisfies {name}`TauCeti.Huber.IsSheafyForEveryPresentation`. -/
 theorem isSheafyForEveryPresentation_quotient_of_isStronglyNoetherian {A : Type v} [CommRing A]
     [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
     [IsStronglyNoetherian A] [CompleteSpace A] [T0Space A] (J : Ideal A)

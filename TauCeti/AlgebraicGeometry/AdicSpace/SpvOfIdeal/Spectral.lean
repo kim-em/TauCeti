@@ -10,122 +10,155 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.RestrictToIdeal
 public import TauCeti.AlgebraicGeometry.AdicSpace.PatchPresentation
 public import TauCeti.Topology.Spectral.SpectralMap
 import TauCeti.Topology.Spectral.PatchCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Spv (A, I)` is a spectral space
+# $`\operatorname{Spv}(A, I)` is a spectral space
 
-**Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), Lemma 7.5(1).**
+*Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), Lemma 7.5(1).*
 
-Wedhorn gives `Spv (A, I)` the subspace topology of `Spv A` (§7.1, after (7.1.1)) and proves it
+Wedhorn gives $`\operatorname{Spv}(A, I)` the subspace topology of $`\operatorname{Spv}(A)` (§7.1, after (7.1.1)) and proves it
 spectral with the sets
 
-```text
+```
 Spv (A, I)(T/s) = { v ∈ Spv (A, I) | v(t) ≤ v(s) ≠ 0 for all t ∈ T },   I ⊆ √(T · A)
 ```
 
-as a generating family. (Wedhorn states them as a basis of quasi-compact opens, and that is what
-is proved: they generate the topology, which is what the patch criterion consumes; each is
+as a generating family. (Wedhorn states them as a basis of quasi-compact opens, and that is what is
+proved: they generate the topology, which is what the patch criterion consumes; each is
 quasi-compact; and the family is stable under intersection — Wedhorn's step (i) — which upgrades
-generation to `isTopologicalBasis_rationalFamily`.)
-No second topology on the subtype is introduced here: the
-`Subtype` instance *is* that topology, which is the content of
-`instTopologicalSpace_spvOfIdeal_eq_generateFrom`.
+generation to
+{forward (full := TauCeti.ValuationSpectrum.isTopologicalBasis_rationalFamily)}`isTopologicalBasis_rationalFamily`.)
+No second topology on the subtype is introduced here: the {name}`Subtype` instance _is_ that
+topology, which is the content of
+{forward (full := TauCeti.ValuationSpectrum.instTopologicalSpace_spvOfIdeal_eq_generateFrom)}`instTopologicalSpace_spvOfIdeal_eq_generateFrom`.
 
-The proof is Wedhorn's, via the patch criterion `TauCeti.spectralSpace_of_isClopen_generateFrom`
-(his Proposition 3.31). The compact witness topology it consumes is the one **coinduced along
-the retraction** `r_I : Spv A → Spv (A, I)` from the patch topology of `Spv A`. That choice is
-what makes the proof short: continuity of `r_I` holds by construction, and compactness is then
-the image of the compact `(Spv A)_cons` under a surjection. Wedhorn's step (iii) is still
-needed, but only as `restrictToIdealCodRestrict_preimage`, which turns clopen-ness of
-`Spv(A)(T/s)` in the patch of `Spv A` into clopen-ness of `Spv(A,I)(T/s)` in the witness
-topology.
+The proof is Wedhorn's, via the patch criterion
+{name}`TauCeti.spectralSpace_of_isClopen_generateFrom` (his Proposition 3.31). The compact witness
+topology it consumes is the one *coinduced along the retraction*
+$`r_I : \operatorname{Spv}(A) \to \operatorname{Spv}(A, I)` from the patch topology of $`\operatorname{Spv}(A)`. That choice is what makes the proof short: continuity of $`r_I` holds by
+construction, and compactness is then the image of the compact $`\operatorname{Spv}(A)_{\mathrm{cons}}` under a surjection.
+Wedhorn's step (iii) is still needed, but only as
+{forward (full := TauCeti.ValuationSpectrum.restrictToIdealCodRestrict_preimage)}`restrictToIdealCodRestrict_preimage`,
+which turns clopen-ness of $`\operatorname{Spv}(A)(T/s)` in the patch of $`\operatorname{Spv}(A)` into clopen-ness of
+$`\operatorname{Spv}(A, I)(T/s)`
+in the witness topology.
 
-Wedhorn's step (i) — stability of the family under intersection — is **not** needed for
-spectrality: the subspace topology is `induced` of a `generateFrom`, so `induced_generateFrom_eq`
-reduces the basis condition to single subbasic opens, and the patch criterion absorbs finite
-intersections itself. It is needed for the *basis* claim, and later for the spectral-map half of
-Lemma 7.5(2), so it is proved here all the same: `basicOpenFinset_inter` supplies the identity in
-`Spv A`, `IsAdmissible.mul` keeps the product pair admissible, and `inter_mem_rationalFamily`
+Wedhorn's step (i) — stability of the family under intersection — is *not* needed for spectrality:
+the subspace topology is
+{name (full := TopologicalSpace.induced)}`induced` of a
+{name (full := TopologicalSpace.generateFrom)}`generateFrom`, so {name}`induced_generateFrom_eq` reduces
+the basis condition to single subbasic opens, and the patch criterion absorbs finite intersections
+itself. It is needed for the _basis_ claim, and later for the spectral-map half of Lemma 7.5(2), so
+it is proved here all the same:
+{name (full := TauCeti.ValuationSpectrum.basicOpenFinset_inter)}`basicOpenFinset_inter` supplies the
+identity in $`\operatorname{Spv}(A)`,
+{forward (full := TauCeti.ValuationSpectrum.IsAdmissible.mul)}`IsAdmissible.mul` keeps the product
+pair admissible, and
+{forward (full := TauCeti.ValuationSpectrum.inter_mem_rationalFamily)}`inter_mem_rationalFamily`
 closes the family.
 
-Note that `Spv (A, I)` is *not* pro-constructible in `Spv A` in general, so
-`TauCeti.IsProConstructible.spectralSpace` cannot be used: that would give a spectral inclusion
-(`TauCeti.IsProConstructible.isSpectralMap_subtypeVal`), which Wedhorn's Remark 7.6 denies
-(`TauCeti.ValuationSpectrum.not_isSpectralMap_subtypeVal_spvOfIdeal_top_mvPolynomial`).
+Note that $`\operatorname{Spv}(A, I)` is _not_ pro-constructible in $`\operatorname{Spv}(A)` in general, so
+{name}`TauCeti.IsProConstructible.spectralSpace` cannot be used: that would give a spectral
+inclusion ({name}`TauCeti.IsProConstructible.isSpectralMap_subtypeVal`), which Wedhorn's Remark 7.6
+denies (formalised in the module {module}`TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.NotSpectral`,
+which builds on this one).
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.basicOpenFinset` : Wedhorn's `Spv(A)(T/s)` for finite `T`.
-* `TauCeti.ValuationSpectrum.IsAdmissible` : his condition `I ⊆ √(T · A)` on a numerator set.
-* `TauCeti.ValuationSpectrum.rationalFamily` : Wedhorn's family `R`, which generates the
-  topology of `Spv (A, I)`.
-(Two things used in the proof are deliberately private: the compact witness topology coinduced
-along `r_I`, a device for the patch criterion rather than API, and the cofinal branch lemma of
-step (ii), whose statement is specific to the case split. `exists_isAdmissible_basicOpenFinset`
-below is the public neighbourhood interface that merges the two branches.)
+* {name}`TauCeti.ValuationSpectrum.basicOpenFinset` : Wedhorn's $`\operatorname{Spv}(A)(T/s)` for finite $`T`.
+* {forward}`TauCeti.ValuationSpectrum.IsAdmissible` : his condition $`I \subseteq \sqrt{T \cdot A}`
+  on a numerator set.
+* {forward}`TauCeti.ValuationSpectrum.rationalFamily` : Wedhorn's family $`R`, which generates the
+  topology of $`\operatorname{Spv}(A, I)`. (Two things used in the proof are deliberately private: the compact
+  witness topology coinduced along $`r_I`, a device for the patch criterion rather than API, and the
+  cofinal branch lemma of step (ii), whose statement is specific to the case split.
+  {forward (full := TauCeti.ValuationSpectrum.exists_isAdmissible_basicOpenFinset)}`exists_isAdmissible_basicOpenFinset`
+  below is the public neighbourhood interface that merges the two branches.)
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.spectralSpace_spvOfIdeal` : **Lemma 7.5(1)**.
-* `TauCeti.ValuationSpectrum.instTopologicalSpace_spvOfIdeal_eq_generateFrom` : **step (ii)**,
-  that `R` generates the subspace topology.
-* `TauCeti.ValuationSpectrum.isTopologicalBasis_rationalFamily` : **step (i)**, that `R` is
-  moreover a *basis* — it is closed under intersection, through `IsAdmissible.mul` and
-  `inter_mem_rationalFamily`.
-* `exists_one_mem_basicOpenFinset_subset_of_characteristicSubgroup_eq_top` : the branch
-  `Γ_v = cΓ_v` of step (ii), for a finite numerator set: around a point with full characteristic
-  group, every `Spv(A)(T/s)` contains a rational open whose numerators include `1`.
-* `TauCeti.ValuationSpectrum.exists_vle_one_mul_of_characteristicSubgroup_eq_top` : at a point
-  with full characteristic group, every `s` outside the support has a multiple `d * s` with
-  `v(d s) ≥ 1`, still outside the support.
-* `TauCeti.ValuationSpectrum.restrictToIdealCodRestrict_preimage` : **step (iii)**,
-  `r_I⁻¹(Spv(A,I)(T/s)) = Spv(A)(T/s)`.
-* `TauCeti.ValuationSpectrum.isCompact_of_mem_rationalFamily` : the members of `R` are
+* {forward}`TauCeti.ValuationSpectrum.spectralSpace_spvOfIdeal` : *Lemma 7.5(1)*.
+* {forward}`TauCeti.ValuationSpectrum.instTopologicalSpace_spvOfIdeal_eq_generateFrom` : *step
+  (ii)*, that $`R` generates the subspace topology.
+* {forward}`TauCeti.ValuationSpectrum.isTopologicalBasis_rationalFamily` : *step (i)*, that $`R` is
+  moreover a _basis_ — it is closed under intersection, through
+  {forward (full := TauCeti.ValuationSpectrum.IsAdmissible.mul)}`IsAdmissible.mul` and
+  {forward (full := TauCeti.ValuationSpectrum.inter_mem_rationalFamily)}`inter_mem_rationalFamily`.
+* {forward (full := TauCeti.ValuationSpectrum.exists_one_mem_basicOpenFinset_subset_of_characteristicSubgroup_eq_top)}`exists_one_mem_basicOpenFinset_subset_of_characteristicSubgroup_eq_top`:
+  the branch $`\Gamma_v = c\Gamma_v` of step (ii), for a finite numerator set: around a point with full
+  characteristic group, every $`\operatorname{Spv}(A)(T/s)` contains a rational open whose numerators include $`1`.
+* {forward}`TauCeti.ValuationSpectrum.exists_vle_one_mul_of_characteristicSubgroup_eq_top` : at a
+  point with full characteristic group, every $`s` outside the support has a multiple $`d \cdot s`
+  with $`v(d s) \ge 1`, still outside the support.
+* {forward}`TauCeti.ValuationSpectrum.restrictToIdealCodRestrict_preimage` : *step (iii)*,
+  $`r_I^{-1}(\operatorname{Spv}(A, I)(T/s)) = \operatorname{Spv}(A)(T/s)`.
+* {forward}`TauCeti.ValuationSpectrum.isCompact_of_mem_rationalFamily` : the members of $`R` are
   quasi-compact, the other half of what Lemma 7.5(1) asserts about them.
-* `TauCeti.ValuationSpectrum.continuous_restrictToIdealCodRestrict` : **Lemma 7.5(2)**, the
+* {forward}`TauCeti.ValuationSpectrum.continuous_restrictToIdealCodRestrict` : *Lemma 7.5(2)*, the
   continuity half — steps (ii) and (iii) give it at once.
-* `TauCeti.ValuationSpectrum.isSpectralMap_restrictToIdealCodRestrict` : **Lemma 7.5(2)**, the
-  spectral-map half, closing out Lemma 7.5: spectrality is tested on the basis `R`, whose
-  preimages step (iii) computes and `isCompact_basicOpenFinset` bounds.
-* `TauCeti.ValuationSpectrum.isProConstructible_val_preimage_setOfPred_forall_vle_one` : the
-  sub-unit locus of a set of ring elements is pro-constructible in `Spv (A, I)` — the form
-  Wedhorn's Theorem 7.35 consumes, proved from the rational family since the inclusion into
-  `Spv A` is not spectral.
+* {forward}`TauCeti.ValuationSpectrum.isSpectralMap_restrictToIdealCodRestrict` : *Lemma 7.5(2)*,
+  the spectral-map half, closing out Lemma 7.5: spectrality is tested on the basis $`R`, whose
+  preimages step (iii) computes and
+  {name (full := TauCeti.ValuationSpectrum.isCompact_basicOpenFinset)}`isCompact_basicOpenFinset`
+  bounds.
+* {forward}`TauCeti.ValuationSpectrum.isProConstructible_val_preimage_setOfPred_forall_vle_one` :
+  the sub-unit locus of a set of ring elements is pro-constructible in $`\operatorname{Spv}(A, I)` — the form
+  Wedhorn's Theorem 7.35 consumes, proved from the rational family since the inclusion into $`\operatorname{Spv}(A)`
+  is not spectral.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Lemma 7.5 and Proposition 3.31.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Lemma 7.5 and Proposition 3.31.
 
 ## Provenance
 
-The corresponding development in AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), project
-`projects/AdicSpaces/`, file `Adic spaces/SpvAITopology.lean`, was consulted rather than copied,
-and this file departs from it in two ways. Two revisions are cited below, each for what was
-checked against it: branch `dev/adic-spaces` at `37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`, the
-revision the spectrality material here was written against, and
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`, the revision re-checked when Lemma 7.5(2) was added.
+The corresponding development in AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0),
+project [projects/AdicSpaces/](https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces), file
+[Adic spaces/SpvAITopology.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean), was consulted rather than
+copied, and this file departs from it in two ways. Two revisions are cited below, each for what was
+checked against it: branch [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces) at
+[37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae], the revision the spectrality material
+here was written against, and [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], the
+revision re-checked when Lemma 7.5(2) was added.
 
-First, AINTLIB equips `Spv (A, I)` with a *separate* topology, `SpvAI.topology`, described there
-as strictly finer than the subspace topology. That reading of Remark 7.6 is not Wedhorn's:
-Remark 7.6 says the inclusion is not a spectral *map*, whereas Wedhorn's step (ii) proves `R` to
-be a basis of the subspace topology itself. AINTLIB proves only the trivial half,
-`SpvAI.topology_le_induced`; the converse is `instTopologicalSpace_spvOfIdeal_eq_generateFrom`
+First, AINTLIB equips $`\operatorname{Spv}(A, I)` with a _separate_ topology, [SpvAI.topology][AINTLIB-353], described there as
+strictly finer than the subspace topology. That reading of Remark 7.6 is not Wedhorn's: Remark 7.6
+says the inclusion is not a spectral _map_, whereas Wedhorn's step (ii) proves $`R` to be a basis of
+the subspace topology itself. AINTLIB proves only the trivial half, [SpvAI.topology_le_induced][AINTLIB-1673]; the
+converse is
+{forward (full := TauCeti.ValuationSpectrum.instTopologicalSpace_spvOfIdeal_eq_generateFrom)}`instTopologicalSpace_spvOfIdeal_eq_generateFrom`
 here, and the two topologies therefore agree.
 
 Second, AINTLIB's route to compactness and quasi-soberness goes through
-`SpvAI.retraction_continuous`. At `2baa76f742bdb4fb8ee323fabba41203bd390e08` that theorem carries
-a proof, but it rests on `Spv.restrictIdeal_preimage_basicOpen_isOpen` — openness of
-`r_I⁻¹(Spv(A)(f/s))` for an *arbitrary* pair `(f, s)` — which is a `sorry` there, as is
-`SpvAI.retraction_preimage_rationalSubset`. Taking the witness topology coinduced along the
+[SpvAI.retraction_continuous][AINTLIB-2baa76f-736]. At [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f] that
+theorem carries a proof, but it rests on [Spv.restrictIdeal_preimage_basicOpen_isOpen][AINTLIB-2baa76f-694] — openness of
+$`r_I^{-1}(\operatorname{Spv}(A)(f/s))` for an _arbitrary_ pair $`(f, s)` — which is a {lean}`sorry` there, as is
+[SpvAI.retraction_preimage_rationalSubset][AINTLIB-2baa76f-746]. Taking the witness topology coinduced along the
 retraction removes the need for continuity in the proof of 7.5(1), and quasi-soberness then comes
 from the patch criterion rather than from a transfer along the retraction. Continuity is proved
 below all the same, as Lemma 7.5(2) in its own right, and by a route that needs only the
-*admissible* preimages already computed for 7.5(1) — never the general-`(f, s)` statement.
+_admissible_ preimages already computed for 7.5(1) — never the general-$`(f, s)` statement.
 
-The two branches of step (ii) below follow AINTLIB's `SpvAI.exists_rationalSubset_microbial` and
-`SpvAI.exists_rationalSubset_cofinality`, which are proved there; they are restated against
-`characteristicSubgroup … = ⊤` and `CofinalValue` rather than `IsMicrobial`, and the cofinal
+The two branches of step (ii) below follow AINTLIB's [SpvAI.exists_rationalSubset_microbial][AINTLIB-215] and
+[SpvAI.exists_rationalSubset_cofinality][AINTLIB-291], which are proved there; they are restated against
+the characteristic group
+{name}`Valuation.characteristicSubgroup` being {lean}`⊤` and {name}`Valuation.CofinalValue` rather
+than {name}`Valuation.IsMicrobial`, and the cofinal
 branch takes one exponent per generator instead of a uniform one.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[AINTLIB-215]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean#L215
+[AINTLIB-291]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean#L291
+[AINTLIB-353]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean#L353
+[AINTLIB-1673]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean#L1673
+[AINTLIB-2baa76f-694]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean#L694
+[AINTLIB-2baa76f-736]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean#L736
+[AINTLIB-2baa76f-746]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean#L746
 -/
 
 public section
@@ -136,35 +169,36 @@ open Set Topology TopologicalSpace TauCeti Valuation MonoidWithZeroHom
 
 variable {A : Type*} [CommRing A]
 
-/-! ### Admissible numerator sets -/
+/-! # Admissible numerator sets -/
 
-/-- **Wedhorn's condition `I ⊆ √(T · A)`** on a numerator set, in the form that also absorbs the
-denominator — harmless because `Spv(A,I)(T/s) = Spv(A,I)((T ∪ {s})/s)`, and it is what step
+/-- *Wedhorn's condition $`I \subseteq \sqrt{T \cdot A}`* on a numerator set, in the form that also
+absorbs the denominator — harmless because
+$`\operatorname{Spv}(A,I)(T/s) = \operatorname{Spv}(A,I)((T \cup \{s\})/s)`, and it is what step
 (iii) actually uses. -/
 def IsAdmissible (I : Ideal A) (T : Finset A) (u : A) : Prop :=
   I ≤ (Ideal.span (insert u (T : Set A))).radical
 
-/-- Admissibility, unfolded: `I` lies in the radical of the span of the numerators together
+/-- Admissibility, unfolded: {lean}`I` lies in the radical of the span of the numerators together
 with the denominator. -/
 @[simp]
 theorem isAdmissible_iff {I : Ideal A} {T : Finset A} {u : A} :
     IsAdmissible I T u ↔ I ≤ (Ideal.span (insert u (T : Set A))).radical := Iff.rfl
 
-/-- **A numerator set containing `1` is admissible for every ideal.** The span is then already
-everything, so its radical is `⊤` and the containment defining admissibility is vacuous — for
-any `I` and any denominator `u`. This is what discharges admissibility in the `Γ_v = cΓ_v`
-branch of 7.5(ii), where Wedhorn's witness `Spv(A,I)((g₁d, …, gₙd, 1)/g₀d)` carries `1` among
-its numerators; the cofinal branch instead needs
-`isAdmissible_of_forall_exists_pow_mem`. -/
+/-- *A numerator set containing $`1` is admissible for every ideal.* The span is then already
+everything, so its radical is {lean}`(⊤ : Ideal A)` and the containment defining admissibility is
+vacuous — for any {lean}`I` and any denominator {lean}`u`. This is what discharges admissibility in
+the $`\Gamma_v = c\Gamma_v` branch of 7.5(ii), where Wedhorn's witness
+$`\operatorname{Spv}(A,I)((g_1 d, \ldots, g_n d, 1)/g_0 d)` carries $`1` among its numerators; the
+cofinal branch instead needs {forward}`isAdmissible_of_forall_exists_pow_mem`. -/
 lemma isAdmissible_of_one_mem {I : Ideal A} {T : Finset A} {u : A} (h : (1 : A) ∈ T) :
     IsAdmissible I T u := by
   have hspan : Ideal.span (insert u (T : Set A)) = ⊤ :=
     (Ideal.eq_top_iff_one _).mpr (Ideal.subset_span (mem_insert_of_mem _ h))
   simp [hspan, Ideal.radical_top]
 
-/-- If `I` sits inside the radical of a span whose every generator has a power in `T`, then `T`
-is admissible for `I`. Only that containment is needed — no auxiliary ideal, and no equality of
-spans or radicals. -/
+/-- If {lean}`I` sits inside the radical of a span whose every generator has a power in {lean}`T`,
+then {lean}`T` is admissible for {lean}`I`. Only that containment is needed — no auxiliary ideal,
+and no equality of spans or radicals. -/
 lemma isAdmissible_of_forall_exists_pow_mem {I : Ideal A} {S T : Finset A} {u : A}
     (hI : I ≤ (Ideal.span (S : Set A)).radical)
     (h : ∀ σ ∈ S, ∃ k : ℕ, σ ^ k ∈ T) : IsAdmissible I T u := by
@@ -178,9 +212,9 @@ lemma isAdmissible_of_forall_exists_pow_mem {I : Ideal A} {S T : Finset A} {u : 
     _ = (Ideal.span (insert u (T : Set A))).radical := Ideal.radical_idem _
 
 open scoped Classical Pointwise in
-/-- **Admissibility is stable under the product of pairs.** The numerator sets multiply
-pointwise, each augmented by its own denominator — the same shape `basicOpenFinset_inter`
-produces — and the product pair is admissible for the same `I`: the radical of the span of a
+/-- *Admissibility is stable under the product of pairs.* The numerator sets multiply
+pointwise, each augmented by its own denominator — the same shape {name}`basicOpenFinset_inter`
+produces — and the product pair is admissible for the same {lean}`I`: the radical of the span of a
 product of sets is the meet of the radicals. -/
 theorem IsAdmissible.mul {I : Ideal A} {T₁ T₂ : Finset A} {u₁ u₂ : A}
     (h₁ : IsAdmissible I T₁ u₁) (h₂ : IsAdmissible I T₂ u₂) :
@@ -190,12 +224,12 @@ theorem IsAdmissible.mul {I : Ideal A} {T₁ T₂ : Finset A} {u₁ u₂ : A}
     Finset.coe_mul, ← Ideal.span_mul_span, Ideal.radical_mul]
   exact le_inf (by simpa using h₁) (by simpa using h₂)
 
-/-! ### Wedhorn 7.5(ii): the rational subsets are a basis -/
+/-! # Wedhorn 7.5(ii): the rational subsets are a basis -/
 
-/-- **Scaling a denominator into the unit ball.** When `Γ_v = cΓ_v`, an `s` outside the support
-has a multiple `d * s` whose value is at least `1` and which is still outside the support. This
-is the witness Wedhorn takes at the start of the `Γ_v = cΓ_v` branch of 7.5(ii): full
-characteristic group means `(v s)⁻¹` is dominated by an attained value. -/
+/-- *Scaling a denominator into the unit ball.* When $`\Gamma_v = c\Gamma_v`, an {lean}`s` outside
+the support has a multiple $`d \cdot s` whose value is at least $`1` and which is still outside the
+support. This is the witness Wedhorn takes at the start of the $`\Gamma_v = c\Gamma_v` branch of
+7.5(ii): full characteristic group means $`(v s)^{-1}` is dominated by an attained value. -/
 theorem exists_vle_one_mul_of_characteristicSubgroup_eq_top {v : Spv A}
     (htop : characteristicSubgroup v.valuation = ⊤) {s : A}
     (hs0 : ¬ v.toValuativeRel.vle s 0) :
@@ -219,10 +253,12 @@ theorem exists_vle_one_mul_of_characteristicSubgroup_eq_top {v : Spv A}
     rw [w.restrict_eq_zero_iff.mpr (le_antisymm hle zero_le)] at hone
     exact absurd hone (by simp)
 
-/-- **Wedhorn 7.5(ii), the branch `Γ_v = cΓ_v`.** A witness `d` with `v(ds) ≥ 1` turns the
-rational open `Spv(A)(T/s)` into `Spv(A)((dT ∪ {ds, 1})/ds)`, whose numerator set contains `1` and
-is therefore admissible for every `I`. In particular, every neighbourhood of a point of
-`Spv (A, A)` contains a rational open around it whose numerators generate the unit ideal. -/
+/-- *Wedhorn 7.5(ii), the branch $`\Gamma_v = c\Gamma_v`.* A witness $`d` with $`v(ds) \ge 1` turns
+the rational open $`\operatorname{Spv}(A)(T/s)` into
+$`\operatorname{Spv}(A)((dT \cup \{ds, 1\})/ds)`, whose numerator set contains $`1` and is therefore
+admissible for every $`I`. In particular, every neighbourhood of a point of
+$`\operatorname{Spv}(A, A)` contains a rational open around it whose numerators generate the unit
+ideal. -/
 theorem exists_one_mem_basicOpenFinset_subset_of_characteristicSubgroup_eq_top {v : Spv A}
     (htop : characteristicSubgroup v.valuation = ⊤) {T : Finset A} {s : A}
     (hv : v ∈ basicOpenFinset T s) :
@@ -247,13 +283,13 @@ theorem exists_one_mem_basicOpenFinset_subset_of_characteristicSubgroup_eq_top {
     ⟨fun t ht ↦ ((mem_basicOpen_iff t s w).mp (hbasic t (Finset.mem_insert_of_mem ht))).1,
       ((mem_basicOpen_iff s s w).mp (hbasic s (Finset.mem_insert_self s T))).2⟩
 
-/-- **Wedhorn 7.5(ii), the cofinal branch.** Cofinality of each generator below `v(s)` supplies
-an exponent per generator; adjoining those powers to `{f}` gives an admissible numerator set
-inside `Spv(A)(f/s)`. Wedhorn instead takes a single exponent for all generators, which is
-equally available here: cofinality already forces each generator's value below `1`
-(`cofinalValueFor_top_iff` with `CofinalValueFor.lt_one`), so the largest of the individual
-exponents would serve. Nothing downstream needs the exponents to agree, so they are chosen
-separately. -/
+/-- *Wedhorn 7.5(ii), the cofinal branch.* Cofinality of each generator below $`v(s)` supplies an
+exponent per generator; adjoining those powers to {lean}`({f} : Finset A)` gives an admissible
+numerator set inside $`\operatorname{Spv}(A)(f/s)`. Wedhorn instead takes a single exponent for all
+generators, which is equally available here: cofinality already forces each generator's value below
+$`1` ({name}`cofinalValueFor_top_iff` with {name}`CofinalValueFor.lt_one`), so the largest of the
+individual exponents would serve. Nothing downstream needs the exponents to agree, so they are
+chosen separately. -/
 private theorem exists_basicOpenFinset_of_forall_cofinalValue {v : Spv A} (S : Finset A)
     (hcof : ∀ σ ∈ S, CofinalValue v.valuation σ) {f s : A} (hv : v ∈ basicOpen f s) :
     ∃ T : Finset A, f ∈ T ∧ (∀ σ ∈ S, ∃ k : ℕ, σ ^ k ∈ T) ∧ v ∈ basicOpenFinset T s := by
@@ -278,9 +314,10 @@ private theorem exists_basicOpenFinset_of_forall_cofinalValue {v : Spv A} (S : F
     rw [← valuation_le_iff]
     exact (Valuation.restrict_le_iff w).mp (by rw [map_pow]; exact (hn σ hσ).le)
 
-/-- **Wedhorn 7.5(ii).** Around a point of `Spv (A, I)`, every basic open of `Spv A` contains an
-admissible `Spv(A)(T/u)` containing the point. The case split is Lemma 7.4(iii), taken at a
-finite generating set of the finitely generated ideal supplied by `hfg`. -/
+/-- *Wedhorn 7.5(ii).* Around a point of $`\operatorname{Spv}(A, I)`, every basic open of
+{lean}`Spv A` contains an admissible $`\operatorname{Spv}(A)(T/u)` containing the point. The case
+split is Lemma 7.4(iii), taken at a finite generating set of the finitely generated ideal supplied
+by {lean}`hfg`. -/
 theorem exists_isAdmissible_basicOpenFinset {I : Ideal A}
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {v : Spv A}
     (hvI : v ∈ spvOfIdeal I hfg) {f s : A} (hv : v ∈ basicOpen f s) :
@@ -303,16 +340,17 @@ theorem exists_isAdmissible_basicOpenFinset {I : Ideal A}
     exact ⟨T, u, isAdmissible_of_one_mem h1, hvT,
       hsub.trans (basicOpenFinset_subset_basicOpen (Finset.mem_singleton_self f))⟩
 
-/-! ### The basis `R` and the topology it generates -/
+/-! # The basis $`R` and the topology it generates -/
 
-/-- **Wedhorn's family `R`** for `Spv (A, I)`: the traces of the admissible `Spv(A)(T/u)`.
-It generates the subspace topology — see `instTopologicalSpace_spvOfIdeal_eq_generateFrom`. -/
+/-- *Wedhorn's family $`R`* for $`\operatorname{Spv}(A, I)`: the traces of the admissible
+$`\operatorname{Spv}(A)(T/u)`. It generates the subspace topology — see
+{forward}`instTopologicalSpace_spvOfIdeal_eq_generateFrom`. -/
 def rationalFamily (I : Ideal A) (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     Set (Set (spvOfIdeal I hfg)) :=
   {U | ∃ (T : Finset A) (u : A), IsAdmissible I T u ∧ U = Subtype.val ⁻¹' basicOpenFinset T u}
 
 /-- Membership in the generating family: a set belongs exactly when it is the trace of some
-admissible `Spv(A)(T/u)`. -/
+admissible $`\operatorname{Spv}(A)(T/u)`. -/
 @[simp]
 theorem mem_rationalFamily_iff {I : Ideal A} {hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical}
     {U : Set (spvOfIdeal I hfg)} :
@@ -320,9 +358,9 @@ theorem mem_rationalFamily_iff {I : Ideal A} {hfg : ∃ J : Ideal A, J.FG ∧ I.
       ∃ (T : Finset A) (u : A), IsAdmissible I T u ∧
         U = Subtype.val ⁻¹' basicOpenFinset T u := Iff.rfl
 
-/-- **Wedhorn 7.5(1), step (ii)**: the subspace topology of `Spv (A, I)` is generated by the
-admissible rational subsets. One direction is that each of them is the trace of an open
-of `Spv A`; the other is step (ii), applied to the subbasis of `Spv A`. -/
+/-- *Wedhorn 7.5(1), step (ii)*: the subspace topology of $`\operatorname{Spv}(A, I)` is generated
+by the admissible rational subsets. One direction is that each of them is the trace of an open of
+{lean}`Spv A`; the other is step (ii), applied to the subbasis of {lean}`Spv A`. -/
 theorem instTopologicalSpace_spvOfIdeal_eq_generateFrom (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     (inferInstance : TopologicalSpace (spvOfIdeal I hfg))
@@ -343,13 +381,13 @@ theorem instTopologicalSpace_spvOfIdeal_eq_generateFrom (I : Ideal A)
     exact ⟨Subtype.val ⁻¹' basicOpenFinset T u, fun _ hw ↦ hsub hw,
       isOpen_generateFrom_of_mem ⟨T, u, hadm, rfl⟩, hvT⟩
 
-/-- **The whole space is a member of `R`**: it is the trace of `Spv(A)({1}/1)`, whose defining
-conditions hold at every point and whose numerator set contains `1` and is therefore admissible
-for every ideal.
+/-- *The whole space is a member of $`R`*: it is the trace of $`\operatorname{Spv}(A)(\{1\}/1)`,
+whose defining conditions hold at every point and whose numerator set contains $`1` and is therefore
+admissible for every ideal.
 
-Deliberately not `@[simp]`: family membership already has a simp normal form through
-`mem_rationalFamily_iff`, which rewrites this left-hand side first, so the tag would be dead
-weight — and `simpNF` rejects it. -/
+Deliberately not {attr}`@[simp]`: family membership already has a simp normal form through
+{name}`mem_rationalFamily_iff`, which rewrites this left-hand side first, so the tag would be dead
+weight — and the {lit}`simpNF` linter rejects it. -/
 theorem univ_mem_rationalFamily (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     Set.univ ∈ rationalFamily I hfg :=
@@ -357,10 +395,10 @@ theorem univ_mem_rationalFamily (I : Ideal A)
     rw [basicOpenFinset_eq_biInter]
     simp⟩
 
-/-- **Wedhorn's step (i) in the proof of Lemma 7.5, on `Spv (A, I)`**: the family `R` is stable
-under intersection. The traces intersect along the trace of the intersection, which
-`basicOpenFinset_inter` computes as another rational subset, and `IsAdmissible.mul` keeps its
-pair admissible. -/
+/-- *Wedhorn's step (i) in the proof of Lemma 7.5, on $`\operatorname{Spv}(A, I)`*: the family $`R`
+is stable under intersection. The traces intersect along the trace of the intersection, which
+{name}`basicOpenFinset_inter` computes as another rational subset, and {name}`IsAdmissible.mul`
+keeps its pair admissible. -/
 theorem inter_mem_rationalFamily {I : Ideal A}
     {hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical} {U V : Set (spvOfIdeal I hfg)}
     (hU : U ∈ rationalFamily I hfg) (hV : V ∈ rationalFamily I hfg) :
@@ -370,12 +408,12 @@ theorem inter_mem_rationalFamily {I : Ideal A}
   exact ⟨_, _, IsAdmissible.mul hadm₁ hadm₂,
     by rw [← Set.preimage_inter, basicOpenFinset_inter]⟩
 
-/-- **The basis half of Wedhorn Lemma 7.5(1)**: the family `R` is a topological basis of
-`Spv (A, I)`, not merely a generating family. Generation is
-`instTopologicalSpace_spvOfIdeal_eq_generateFrom`; this upgrades it with the two closure
-properties a basis needs, `univ_mem_rationalFamily` and `inter_mem_rationalFamily`. Together
-with `isCompact_of_mem_rationalFamily` below, this is Wedhorn's full claim: a basis of
-quasi-compact opens. -/
+/-- *The basis half of Wedhorn Lemma 7.5(1)*: the family $`R` is a topological basis of
+$`\operatorname{Spv}(A, I)`, not merely a generating family. Generation is
+{name}`instTopologicalSpace_spvOfIdeal_eq_generateFrom`; this upgrades it with the two closure
+properties a basis needs, {name}`univ_mem_rationalFamily` and {name}`inter_mem_rationalFamily`.
+Together with {forward}`isCompact_of_mem_rationalFamily` below, this is Wedhorn's full claim: a
+basis of quasi-compact opens. -/
 theorem isTopologicalBasis_rationalFamily (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     IsTopologicalBasis (rationalFamily I hfg) :=
@@ -383,17 +421,17 @@ theorem isTopologicalBasis_rationalFamily (I : Ideal A)
     (instTopologicalSpace_spvOfIdeal_eq_generateFrom I hfg)
     ⟨univ_mem_rationalFamily I hfg, fun _ hU _ hV ↦ inter_mem_rationalFamily hU hV⟩
 
-/-! ### The compact witness topology -/
+/-! # The compact witness topology -/
 
-/-- `r_I` is surjective: it fixes `Spv (A, I)` pointwise. -/
+/-- $`r_I` is surjective: it fixes $`\operatorname{Spv}(A, I)` pointwise. -/
 private lemma restrictToIdealCodRestrict_surjective (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     Function.Surjective (restrictToIdealCodRestrict I hfg) :=
   fun v ↦ ⟨(v : Spv A), restrictToIdealCodRestrict_coe I hfg v⟩
 
-/-- **The compact witness topology on `Spv (A, I)`**, coinduced along `r_I` from the patch
-topology of `Spv A`. It is a proof device for the patch criterion, deliberately not an
-instance: the topology of `Spv (A, I)` is the subspace one. -/
+/-- *The compact witness topology on $`\operatorname{Spv}(A, I)`*, coinduced along $`r_I` from the
+patch topology of {lean}`Spv A`. It is a proof device for the patch criterion, deliberately not an
+instance: the topology of $`\operatorname{Spv}(A, I)` is the subspace one. -/
 @[instance_reducible]
 private noncomputable def patchTopologyOfIdeal (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
@@ -406,8 +444,8 @@ private lemma patchTopologyOfIdeal_eq (I : Ideal A)
     patchTopologyOfIdeal I hfg =
       TopologicalSpace.coinduced (restrictToIdealCodRestrict I hfg) (patchTopology A) := rfl
 
-/-- **The witness topology is compact** — Wedhorn's step (iv): the continuous image of the
-compact `(Spv A)_cons` under the surjection `r_I`. -/
+/-- *The witness topology is compact* — Wedhorn's step (iv): the continuous image of the
+compact $`(\operatorname{Spv} A)_{\mathrm{cons}}` under the surjection $`r_I`. -/
 private lemma compactSpace_patchTopologyOfIdeal (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     @CompactSpace _ (patchTopologyOfIdeal I hfg) := by
@@ -415,8 +453,8 @@ private lemma compactSpace_patchTopologyOfIdeal (I : Ideal A)
     (by rw [patchTopologyOfIdeal_eq]; exact continuous_coinduced_rng) compactSpace_patchTopology
     (restrictToIdealCodRestrict_surjective I hfg)
 
-/-- A set is clopen for the witness topology as soon as its `r_I`-preimage is patch-clopen in
-`Spv A`; that is what a coinduced topology means. -/
+/-- A set is clopen for the witness topology as soon as its $`r_I`-preimage is patch-clopen in
+{lean}`Spv A`; that is what a coinduced topology means. -/
 private lemma isClopen_patchTopologyOfIdeal_of_preimage (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {V : Set (spvOfIdeal I hfg)}
     (h : @IsClopen (Spv A) (patchTopology A) (restrictToIdealCodRestrict I hfg ⁻¹' V)) :
@@ -427,10 +465,10 @@ private lemma isClopen_patchTopologyOfIdeal_of_preimage (I : Ideal A)
   exact (@isOpen_coinduced _ _ (patchTopology A) _ _).2
     (by rw [Set.preimage_compl]; exact h.1.isOpen_compl)
 
-/-! ### Wedhorn 7.5(iii) -/
+/-! # Wedhorn 7.5(iii) -/
 
 /-- A value the restriction keeps lies outside the support, since the restriction vanishes
-wherever `v` does. -/
+wherever $`v` does. -/
 private theorem not_vle_zero_of_restrictToIdeal_ne_zero {w : Spv A} (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {u : A}
     (hu : w.valuation.restrictToIdeal I hfg u ≠ 0) : ¬ w.toValuativeRel.vle u 0 := by
@@ -440,11 +478,13 @@ private theorem not_vle_zero_of_restrictToIdeal_ne_zero {w : Spv A} (I : Ideal A
   rw [map_zero] at hle
   exact le_antisymm hle zero_le
 
-/-- **Wedhorn 7.5(iii)**: `r_I⁻¹(Spv(A,I)(T/u)) = Spv(A)(T/u)` for admissible `(T, u)`.
+/-- *Wedhorn 7.5(iii)*: $`r_I^{-1}(\operatorname{Spv}(A,I)(T/u)) = \operatorname{Spv}(A)(T/u)` for
+admissible $`(T, u)`.
 
-The inclusion `⊆` is Wedhorn's remark that a point of the preimage is a horizontal generization
-of its image, which here is the monotonicity `restrictToIdeal_ne_zero_of_le`. The inclusion `⊇`
-is his contradiction argument, `restrictToIdeal_ne_zero_of_isAdmissible`. -/
+The inclusion $`\subseteq` is Wedhorn's remark that a point of the preimage is a horizontal
+generization of its image, which here is the monotonicity {name}`restrictToIdeal_ne_zero_of_le`. The
+inclusion $`\supseteq` is his contradiction argument,
+{name}`restrictToIdeal_ne_zero_of_isAdmissible`. -/
 theorem restrictToIdealCodRestrict_preimage (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {T : Finset A} {u : A}
     (hadm : IsAdmissible I T u) :
@@ -468,10 +508,10 @@ theorem restrictToIdealCodRestrict_preimage (I : Ideal A)
         (fun t ht ↦ (valuation_le_iff w t u).mpr (hT t ht))
     exact ⟨fun t ht ↦ Or.inr ⟨hu, hT t ht⟩, hu⟩
 
-/-! ### Wedhorn Lemma 7.5(1) -/
+/-! # Wedhorn Lemma 7.5(1) -/
 
-/-- Every member of `R` is clopen for the witness topology: step (iii) computes its `r_I`-preimage
-to be `Spv(A)(T/u)`, which is patch-clopen in `Spv A`. -/
+/-- Every member of $`R` is clopen for the witness topology: step (iii) computes its $`r_I`-preimage
+to be $`\operatorname{Spv}(A)(T/u)`, which is patch-clopen in {lean}`Spv A`. -/
 private lemma isClopen_patchTopologyOfIdeal_of_mem_rationalFamily (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     ∀ V ∈ rationalFamily I hfg, @IsClopen _ (patchTopologyOfIdeal I hfg) V := by
@@ -480,12 +520,12 @@ private lemma isClopen_patchTopologyOfIdeal_of_mem_rationalFamily (I : Ideal A)
     (by rw [restrictToIdealCodRestrict_preimage I hfg hadm]
         exact isClopen_patchTopology_basicOpenFinset T u)
 
-/-- **Wedhorn, Lemma 7.5(1)**: `Spv (A, I)` is a spectral space.
+/-- *Wedhorn, Lemma 7.5(1)*: $`\operatorname{Spv}(A, I)` is a spectral space.
 
 The patch criterion is applied with the subspace topology as the generated one — the admissible
-rational subsets generate it by `instTopologicalSpace_spvOfIdeal_eq_generateFrom` — and with the
-coinduced `patchTopologyOfIdeal` as the compact witness, in which those subsets are clopen by
-step (iii). `T0Space` comes from `Spv A` through the subtype instance. -/
+rational subsets generate it by {name}`instTopologicalSpace_spvOfIdeal_eq_generateFrom` — and with
+the coinduced {name}`patchTopologyOfIdeal` as the compact witness, in which those subsets are clopen
+by step (iii). {name}`T0Space` comes from {lean}`Spv A` through the subtype instance. -/
 theorem spectralSpace_spvOfIdeal (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     SpectralSpace (spvOfIdeal I hfg) :=
@@ -493,12 +533,13 @@ theorem spectralSpace_spvOfIdeal (I : Ideal A)
     (compactSpace_patchTopologyOfIdeal I hfg)
     (isClopen_patchTopologyOfIdeal_of_mem_rationalFamily I hfg)
 
-/-- **Wedhorn Lemma 7.5(1), the quasi-compactness half.** Every member of `R` is a quasi-compact
-open of `Spv (A, I)` — the property Wedhorn states alongside "basis", and the one that
-quasi-compactness in `Spv A` does *not* supply, since `Spv (A, I)` is not closed there.
+/-- *Wedhorn Lemma 7.5(1), the quasi-compactness half.* Every member of $`R` is a quasi-compact open
+of $`\operatorname{Spv}(A, I)` — the property Wedhorn states alongside "basis", and the one that
+quasi-compactness in {lean}`Spv A` does _not_ supply, since $`\operatorname{Spv}(A, I)` is not
+closed there.
 
 Same witness topology as the spectrality proof, so the patch criterion's
-`isCompact_of_isClopen_generateFrom` applies directly. -/
+{name}`isCompact_of_isClopen_generateFrom` applies directly. -/
 theorem isCompact_of_mem_rationalFamily (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {V : Set (spvOfIdeal I hfg)}
     (hV : V ∈ rationalFamily I hfg) : IsCompact V :=
@@ -507,12 +548,12 @@ theorem isCompact_of_mem_rationalFamily (I : Ideal A)
     (compactSpace_patchTopologyOfIdeal I hfg)
     (isClopen_patchTopologyOfIdeal_of_mem_rationalFamily I hfg) hV
 
-/-! ### Wedhorn Lemma 7.5(2) -/
+/-! # Wedhorn Lemma 7.5(2) -/
 
-/-- **Wedhorn Lemma 7.5(2)**, the continuity half: the retraction `r_I : Spv A → Spv (A, I)`
-is continuous.
+/-- *Wedhorn Lemma 7.5(2)*, the continuity half: the retraction
+$`r_I : \operatorname{Spv} A \to \operatorname{Spv}(A, I)` is continuous.
 
-The spectral-map half is `isSpectralMap_restrictToIdealCodRestrict` below. -/
+The spectral-map half is {forward}`isSpectralMap_restrictToIdealCodRestrict` below. -/
 @[fun_prop]
 theorem continuous_restrictToIdealCodRestrict (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
@@ -525,12 +566,13 @@ theorem continuous_restrictToIdealCodRestrict (I : Ideal A)
     exact isOpen_basicOpenFinset T u
   rwa [← instTopologicalSpace_spvOfIdeal_eq_generateFrom I hfg] at h
 
-/-- **Wedhorn Lemma 7.5(2)**, the spectral-map half: the retraction `r_I : Spv A → Spv (A, I)`
-is a spectral map. This closes out Lemma 7.5.
+/-- *Wedhorn Lemma 7.5(2)*, the spectral-map half: the retraction
+$`r_I : \operatorname{Spv} A \to \operatorname{Spv}(A, I)` is a spectral map. This closes out Lemma
+7.5.
 
-Spectrality is tested on the basis `R` (`isSpectralMap_of_isTopologicalBasis` with
-`isTopologicalBasis_rationalFamily`), where the preimage of a rational subset is computed by
-step (iii) and is quasi-compact in `Spv A` unconditionally. -/
+Spectrality is tested on the basis $`R` ({name}`isSpectralMap_of_isTopologicalBasis` with
+{name}`isTopologicalBasis_rationalFamily`), where the preimage of a rational subset is computed by
+step (iii) and is quasi-compact in {lean}`Spv A` unconditionally. -/
 theorem isSpectralMap_restrictToIdealCodRestrict (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     IsSpectralMap (restrictToIdealCodRestrict I hfg) := by
@@ -540,16 +582,18 @@ theorem isSpectralMap_restrictToIdealCodRestrict (I : Ideal A)
   rw [restrictToIdealCodRestrict_preimage I hfg hadm]
   exact isCompact_basicOpenFinset T u
 
-/-! ### The sub-unit locus is pro-constructible in `Spv (A, I)` -/
+/-! # The sub-unit locus is pro-constructible in $`\operatorname{Spv}(A, I)` -/
 
-/-- **The locus `v ≤ 1` on a set of ring elements is pro-constructible in `Spv (A, I)`.** Its
-trace is the intersection over `a ∈ S` of the rational subsets `Spv(A,I)({a,1}/1)`, each a
-quasi-compact open of the subspace by `isCompact_of_mem_rationalFamily` — carrying `1` among
-the numerators makes the pair admissible for any `I` (`isAdmissible_of_one_mem`).
+/-- *The locus $`v \le 1` on a set of ring elements is pro-constructible in
+$`\operatorname{Spv}(A, I)`.* Its trace is the intersection over $`a \in S` of the rational subsets
+$`\operatorname{Spv}(A,I)(\{a,1\}/1)`, each a quasi-compact open of the subspace by
+{name}`isCompact_of_mem_rationalFamily` — carrying $`1` among the numerators makes the pair
+admissible for any {lean}`I` ({name}`isAdmissible_of_one_mem`).
 
-This is the form Wedhorn's Theorem 7.35 consumes at `S = A⁺`. It does not follow from the
-corresponding `Spv A` statement by restriction — the inclusion `Spv (A, I) → Spv A` is not
-spectral — which is why it is proved here from the rational family instead. -/
+This is the form Wedhorn's Theorem 7.35 consumes at $`S = A^+`. It does not follow from the
+corresponding {lean}`Spv A` statement by restriction — the inclusion
+$`\operatorname{Spv}(A, I) \to \operatorname{Spv} A` is not spectral — which is why it is proved
+here from the rational family instead. -/
 theorem isProConstructible_val_preimage_setOfPred_forall_vle_one (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) (S : Set A) :
     IsProConstructible (Subtype.val ⁻¹' {v : Spv A | ∀ a ∈ S, v.toValuativeRel.vle a 1} :

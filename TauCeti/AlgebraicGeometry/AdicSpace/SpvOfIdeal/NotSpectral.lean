@@ -8,39 +8,50 @@ module
 public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.Spectral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inclusion `Spv (A, I) → Spv A` is not spectral
+# The inclusion $`\operatorname{Spv}(A, I) \to \operatorname{Spv} A` is not spectral
 
-**Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), Remark 7.6.** The space `Spv (A, I)` is spectral
-(`TauCeti.ValuationSpectrum.spectralSpace_spvOfIdeal`, Lemma 7.5(1)) and is a subspace of the
-spectral space `Spv A`, but the inclusion is not a spectral map in general. So spectrality of
-subspaces of `Spv (A, I)`, such as `Cont A` and `Spa (A, A⁺)`, cannot be deduced from `Spv A`
-through the inclusion; it has to be proved inside `Spv (A, I)`, as is done for
-`TauCeti.ValuationSpectrum.isProConstructible_val_preimage_setOfPred_forall_vle_one`.
+*Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), Remark 7.6.* The space $`\operatorname{Spv}(A, I)` is
+spectral ({name}`TauCeti.ValuationSpectrum.spectralSpace_spvOfIdeal`, Lemma 7.5(1)) and is a
+subspace of the spectral space $`\operatorname{Spv} A`, but the inclusion is not a spectral map in
+general. So spectrality of subspaces of $`\operatorname{Spv}(A, I)`, such as
+$`\operatorname{Cont} A` and $`\operatorname{Spa}(A, A^+)`, cannot be deduced from
+$`\operatorname{Spv} A` through the inclusion; it has to be proved inside
+$`\operatorname{Spv}(A, I)`, as is done for
+{name}`TauCeti.ValuationSpectrum.isProConstructible_val_preimage_setOfPred_forall_vle_one`.
 
-This file proves the remark for the unit ideal and `A = k[X₀, X₁]` over any field `k`. The open
-`{v : v(X₀) ≠ 0}` of `Spv A` is quasi-compact, but its trace on `Spv (A, A)` is not.
+This file proves the remark for the unit ideal and $`A = k[X_0, X_1]` over any field $`k`. The open
+$`\{v : v(X_0) \ne 0\}` of $`\operatorname{Spv} A` is quasi-compact, but its trace on
+$`\operatorname{Spv}(A, A)` is not.
 
-* A point `v` of `Spv (A, A)` has full characteristic group, so if `v(x) ≠ 0` then
-  `v(d x) ≥ 1` for some `d ∈ A` (`exists_vle_one_mul_of_characteristicSubgroup_eq_top`). Hence
-  the opens `{v : 1 ≤ v(d x)}`, for `d ∈ A`, cover the trace of `{v : v(x) ≠ 0}`.
-* For `A = k[X₀, X₁]`, pull back the `t`-adic valuation of `k⸨t⸩` along `X₀ ↦ tᴺ`, `X₁ ↦ t⁻¹`.
-  This valuation lies in `Spv (A, A)`, because it has rank one and `v(X₁) > 1`. For every finite
-  set of `d`, taking `N` larger than the `X₁`-degrees of the `d` gives `v(d X₀) < 1` for all of
-  them. So no finite subfamily of that cover suffices.
+* A point $`v` of $`\operatorname{Spv}(A, A)` has full characteristic group, so if $`v(x) \ne 0`
+  then $`v(d x) \ge 1` for some $`d \in A`
+  ({name (full := TauCeti.ValuationSpectrum.exists_vle_one_mul_of_characteristicSubgroup_eq_top)}`exists_vle_one_mul_of_characteristicSubgroup_eq_top`).
+  Hence the opens $`\{v : 1 \le v(d x)\}`, for $`d \in A`, cover the trace of $`\{v : v(x) \ne 0\}`.
+* For $`A = k[X_0, X_1]`, pull back the $`t`-adic valuation of $`k(\!(t)\!)` along
+  $`X_0 \mapsto t^N`, $`X_1 \mapsto t^{-1}`. This valuation lies in $`\operatorname{Spv}(A, A)`,
+  because it has rank one and $`v(X_1) > 1`. For every finite set of $`d`, taking $`N` larger than
+  the $`X_1`-degrees of the $`d` gives $`v(d X_0) < 1` for all of them. So no finite subfamily of
+  that cover suffices.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.not_isCompact_preimage_basicOpen_spvOfIdeal_top`: if `x ∈ A` is
-  such that for every finite `F ⊆ A` some point of `Spv (A, A)` has `v(x) ≠ 0` and `v(d x) < 1`
-  for all `d ∈ F`, then the trace of `{v : v(x) ≠ 0}` on `Spv (A, A)` is not quasi-compact.
-* `TauCeti.ValuationSpectrum.not_isSpectralMap_subtypeVal_spvOfIdeal_top_mvPolynomial`:
-  **Remark 7.6**, the inclusion `Spv (k[X₀, X₁], k[X₀, X₁]) → Spv k[X₀, X₁]` is not spectral.
+* {forward}`TauCeti.ValuationSpectrum.not_isCompact_preimage_basicOpen_spvOfIdeal_top`: if
+  $`x \in A` is such that for every finite $`F \subseteq A` some point of
+  $`\operatorname{Spv}(A, A)` has $`v(x) \ne 0` and $`v(d x) < 1` for all $`d \in F`, then the trace
+  of $`\{v : v(x) \ne 0\}` on $`\operatorname{Spv}(A, A)` is not quasi-compact.
+* {forward}`TauCeti.ValuationSpectrum.not_isSpectralMap_subtypeVal_spvOfIdeal_top_mvPolynomial`:
+  *Remark 7.6*, the inclusion
+  $`\operatorname{Spv}(k[X_0, X_1], k[X_0, X_1]) \to \operatorname{Spv} k[X_0, X_1]` is not
+  spectral.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Lemma 7.5 and Remark 7.6.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Lemma 7.5 and Remark 7.6.
 -/
 
 public section
@@ -51,10 +62,10 @@ open Valuation WithZero
 
 variable {A : Type*} [CommRing A]
 
-/-- **The trace of `{v : v(x) ≠ 0}` on `Spv (A, A)` is not quasi-compact** as soon as, for every
-finite `F ⊆ A`, some point of `Spv (A, A)` satisfies `v(x) ≠ 0` and `v(d x) < 1` for all
-`d ∈ F`. The opens `{v : 1 ≤ v(d x)}`, for `d ∈ A`, cover this trace, and the hypothesis says
-that no finite subfamily does. -/
+/-- *The trace of $`\{v : v(x) \ne 0\}` on $`\operatorname{Spv}(A, A)` is not quasi-compact* as soon
+as, for every finite $`F \subseteq A`, some point of $`\operatorname{Spv}(A, A)` satisfies
+$`v(x) \ne 0` and $`v(d x) < 1` for all $`d \in F`. The opens $`\{v : 1 \le v(d x)\}`, for
+$`d \in A`, cover this trace, and the hypothesis says that no finite subfamily does. -/
 theorem not_isCompact_preimage_basicOpen_spvOfIdeal_top
     {hfg : ∃ J : Ideal A, J.FG ∧ (⊤ : Ideal A).radical = J.radical} {x : A}
     (h : ∀ F : Finset A, ∃ v ∈ spvOfIdeal ⊤ hfg,
@@ -73,14 +84,14 @@ theorem not_isCompact_preimage_basicOpen_spvOfIdeal_top
     (mem_basicOpen_iff _ _ _).mpr ⟨v.toValuativeRel.vle_refl x, hx⟩))
   exact hF' d hd ((mem_basicOpen_iff _ _ _).mp hvd).1
 
-/-! ### The example `k[X₀, X₁]` -/
+/-! ### The example $`k[X_0, X_1]` -/
 
 section MvPolynomial
 
 variable (k : Type*) [Field k]
 
-/-- The valuation on `k[X₀, X₁]` pulled back from the `t`-adic valuation of `k⸨t⸩` along
-`X₀ ↦ tᴺ`, `X₁ ↦ t⁻¹`. -/
+/-- The valuation on $`k[X_0, X_1]` pulled back from the $`t`-adic valuation of $`k(\!(t)\!)` along
+$`X_0 \mapsto t^N`, $`X_1 \mapsto t^{-1}`. -/
 private noncomputable def laurentValuation (N : ℕ) : Valuation (MvPolynomial (Fin 2) k) ℤᵐ⁰ :=
   (Valued.v : Valuation (LaurentSeries k) ℤᵐ⁰).comap
     (MvPolynomial.aeval ![HahnSeries.single (N : ℤ) 1, HahnSeries.single (-1) 1] :
@@ -112,7 +123,7 @@ private theorem laurentValuation_monomial (N : ℕ) (m : Fin 2 →₀ ℕ) (c : 
     ← exp_nsmul, ← exp_add, -exp_sub]
   ring
 
-/-- If every monomial of `d` has `X₁`-degree less than `N`, then `v_N(d X₀) < 1`. -/
+/-- If every monomial of {lean}`d` has $`X_1`-degree less than {lean}`N`, then $`v_N(d X_0) < 1`. -/
 private theorem laurentValuation_mul_X_zero_lt_one {N : ℕ} {d : MvPolynomial (Fin 2) k}
     (hd : ∀ m ∈ d.support, m 1 < N) : laurentValuation k N (d * MvPolynomial.X 0) < 1 := by
   rw [d.as_sum, Finset.sum_mul]
@@ -123,7 +134,7 @@ private theorem laurentValuation_mul_X_zero_lt_one {N : ℕ} {d : MvPolynomial (
   exact (mul_le_of_le_one_left' (laurentValuation_C_le_one k N _)).trans_lt
     (exp_lt_one_iff.mpr (by omega))
 
-/-- `v_N` lies in `Spv (A, A)`: it has rank one and `v_N(X₁) > 1`. -/
+/-- $`v_N` lies in $`\operatorname{Spv}(A, A)`: it has rank one and $`v_N(X_1) > 1`. -/
 private theorem ofValuation_laurentValuation_mem_spvOfIdeal_top
     (hfg : ∃ J : Ideal (MvPolynomial (Fin 2) k), J.FG ∧ (⊤ : Ideal _).radical = J.radical)
     (N : ℕ) : ofValuation (laurentValuation k N) ∈ spvOfIdeal ⊤ hfg := by
@@ -132,9 +143,10 @@ private theorem ofValuation_laurentValuation_mem_spvOfIdeal_top
   exact hasFullCharacteristicGroup_of_one_lt (y := MvPolynomial.X 1)
     (by rw [laurentValuation_X_one]; exact one_lt_exp_iff.mpr one_pos)
 
-/-- **Wedhorn, Remark 7.6: the inclusion `Spv (A, I) → Spv A` is not spectral in general.** For
-`A = k[X₀, X₁]` over a field `k` and `I = A`, the quasi-compact open `{v : v(X₀) ≠ 0}` of
-`Spv A` has a trace on `Spv (A, A)` that is not quasi-compact. -/
+/-- *Wedhorn, Remark 7.6: the inclusion $`\operatorname{Spv}(A, I) \to \operatorname{Spv} A` is not
+spectral in general.* For $`A = k[X_0, X_1]` over a field {lean}`k` and $`I = A`, the quasi-compact
+open $`\{v : v(X_0) \ne 0\}` of $`\operatorname{Spv} A` has a trace on $`\operatorname{Spv}(A, A)`
+that is not quasi-compact. -/
 theorem not_isSpectralMap_subtypeVal_spvOfIdeal_top_mvPolynomial
     (hfg : ∃ J : Ideal (MvPolynomial (Fin 2) k), J.FG ∧ (⊤ : Ideal _).radical = J.radical) :
     ¬ IsSpectralMap ((↑) : spvOfIdeal ⊤ hfg → Spv (MvPolynomial (Fin 2) k)) := by

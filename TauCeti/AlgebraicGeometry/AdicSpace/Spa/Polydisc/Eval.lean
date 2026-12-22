@@ -7,26 +7,34 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.Basic
 public import TauCeti.RingTheory.Huber.Restricted.Comparison.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normed evaluation on the closed polydisc
 
-This file compares Wedhorn's evaluation homomorphism `TauCeti.ValuationSpectrum.evalAtHom` on the
-unit Tate algebra `A⟨T₁, …, Tₖ⟩` with the normed restricted evaluation
-`MvPowerSeries.restrictedEval₂` by specializing the Huber evaluation comparison in
-`TauCeti.RingTheory.Huber.Restricted.Comparison.Eval`, and transfers the Gauss-norm bound,
-Lipschitz continuity, and continuity in the evaluation argument to `evalAtHom`.
+This file compares Wedhorn's evaluation homomorphism {name}`TauCeti.ValuationSpectrum.evalAtHom` on
+the unit Tate algebra $`A\langle T_1, \ldots, T_k\rangle` with the normed restricted evaluation
+{name}`MvPowerSeries.restrictedEval₂` by specializing the Huber evaluation comparison in
+{module}`TauCeti.RingTheory.Huber.Restricted.Comparison.Eval`, and transfers the Gauss-norm bound,
+Lipschitz continuity, and continuity in the evaluation argument to
+{name (full := TauCeti.ValuationSpectrum.evalAtHom)}`evalAtHom`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.evalAtHom_eq_restrictedEval₂`: comparison of `evalAtHom` with
-  `MvPowerSeries.restrictedEval₂` via `restrictedMvPowerSeriesGaussEquiv`.
-* `TauCeti.ValuationSpectrum.norm_evalAtHom_le`: Gauss-norm bound for `evalAtHom`.
-* `TauCeti.ValuationSpectrum.norm_evalAtHom_sub_evalAtHom_le`: evaluation of a restricted series on
-  `(A°)ᵏ` is Lipschitz with constant its unit Gauss norm.
-* `TauCeti.ValuationSpectrum.lipschitzWith_evalAtPowerBoundedHom_apply` and
-  `TauCeti.ValuationSpectrum.continuous_evalAtPowerBoundedHom_arg`: for fixed `f`,
-  `a ↦ evalAtPowerBoundedHom a f` is Lipschitz and continuous on `Fin k → powerBoundedSubring K`.
+* {forward}`TauCeti.ValuationSpectrum.evalAtHom_eq_restrictedEval₂`: comparison of
+  {name (full := TauCeti.ValuationSpectrum.evalAtHom)}`evalAtHom` with
+  {name}`MvPowerSeries.restrictedEval₂` via
+  {name (full := TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv)}`restrictedMvPowerSeriesGaussEquiv`.
+* {forward}`TauCeti.ValuationSpectrum.norm_evalAtHom_le`: Gauss-norm bound for
+  {name (full := TauCeti.ValuationSpectrum.evalAtHom)}`evalAtHom`.
+* {forward}`TauCeti.ValuationSpectrum.norm_evalAtHom_sub_evalAtHom_le`: evaluation of a restricted
+  series on $`(A^\circ)^k` is Lipschitz with constant its unit Gauss norm.
+* {forward}`TauCeti.ValuationSpectrum.lipschitzWith_evalAtPowerBoundedHom_apply` and
+  {forward}`TauCeti.ValuationSpectrum.continuous_evalAtPowerBoundedHom_arg`: for fixed $`f`,
+  $`a \mapsto \operatorname{evalAtPowerBoundedHom}(a, f)` is Lipschitz and continuous on
+  $`\operatorname{Fin}(k) \to \operatorname{powerBoundedSubring}(K)`.
 
 ## References
 
@@ -44,9 +52,9 @@ section NormedCommRing
 
 variable {k : ℕ} {A : Type*} [NormedCommRing A] [IsUltrametricDist A] [CompleteSpace A]
 
-/-- **Comparison of `evalAtHom` with normed restricted evaluation.** Through the Gauss-norm
-comparison `restrictedMvPowerSeriesGaussEquiv`, Wedhorn's evaluation `evalAtHom a ha` agrees with
-`MvPowerSeries.restrictedEval₂` along the identity of `A`. -/
+/-- *Comparison of {name}`evalAtHom` with normed restricted evaluation.* Through the Gauss-norm
+comparison {name}`restrictedMvPowerSeriesGaussEquiv`, Wedhorn's evaluation {lean}`evalAtHom a ha`
+agrees with {name}`MvPowerSeries.restrictedEval₂` along the identity of {lean}`A`. -/
 theorem evalAtHom_eq_restrictedEval₂ (a : Fin k → A) (ha : ∀ i, IsPowerBounded (a i))
     (ha' : ∀ i, ‖a i‖ ≤ 1)
     (f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight) :
@@ -57,8 +65,8 @@ theorem evalAtHom_eq_restrictedEval₂ (a : Fin k → A) (ha : ∀ i, IsPowerBou
     weightedEvalHom_eq_restrictedEval₂OfBound (C := 1) continuousAt_id (fun r ↦ by simp) ha',
     RingHom.restrictedEval₂OfBound_eq_restrictedEval₂]
 
-/-- **Gauss-norm bound on evaluation.** Evaluating `f ∈ A⟨T⟩` at a point `a` with `‖a i‖ ≤ 1`
-produces an element of norm at most the unit Gauss norm of `f`. -/
+/-- *Gauss-norm bound on evaluation.* Evaluating $`f \in A\langle T\rangle` at a point {lean}`a`
+with $`\|a i\| \le 1` produces an element of norm at most the unit Gauss norm of {lean}`f`. -/
 theorem norm_evalAtHom_le (a : Fin k → A) (ha : ∀ i, IsPowerBounded (a i))
     (ha' : ∀ i, ‖a i‖ ≤ 1)
     (f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight) :
@@ -66,7 +74,7 @@ theorem norm_evalAtHom_le (a : Fin k → A) (ha : ∀ i, IsPowerBounded (a i))
   rw [evalAtHom_eq_restrictedEval₂ a ha ha' f]
   exact MvPowerSeries.norm_restrictedEval₂_le (RingHom.id A) a (fun _ ↦ le_rfl) ha' _
 
-/-- **Evaluation of a restricted power series is Lipschitz on the closed unit polydisc**, with
+/-- *Evaluation of a restricted power series is Lipschitz on the closed unit polydisc*, with
 Lipschitz constant its unit Gauss norm. -/
 theorem norm_evalAtHom_sub_evalAtHom_le {a b : Fin k → A}
     (ha : ∀ i, IsPowerBounded (a i)) (hb : ∀ i, IsPowerBounded (b i))
@@ -85,8 +93,9 @@ section NormedField
 
 variable {k : ℕ} {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
-/-- For a fixed restricted power series `f ∈ K⟨T₁, …, Tₖ⟩`, evaluation `a ↦ f(a)` is Lipschitz on
-`Fin k → powerBoundedSubring K` with constant the unit Gauss norm of `f`. -/
+/-- For a fixed restricted power series $`f \in K\langle T_1, \ldots, T_k\rangle`, evaluation
+$`a \mapsto f(a)` is Lipschitz on {lean}`Fin k → powerBoundedSubring K` with constant the unit Gauss
+norm of {lean}`f`. -/
 theorem lipschitzWith_evalAtPowerBoundedHom_apply
     (f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set K)) isWeightFamily_one_weight) :
     LipschitzWith ‖restrictedMvPowerSeriesGaussEquiv f‖₊
@@ -102,8 +111,8 @@ theorem lipschitzWith_evalAtPowerBoundedHom_apply
     (fun i ↦ isPowerBounded_iff_norm_le_one.mp (mem_powerBoundedSubring.mp (a i).property))
     (fun i ↦ isPowerBounded_iff_norm_le_one.mp (mem_powerBoundedSubring.mp (b i).property)) f
 
-/-- **Evaluation of a fixed restricted series is continuous in its argument** on
-`Fin k → powerBoundedSubring K`. -/
+/-- *Evaluation of a fixed restricted series is continuous in its argument* on
+{lean}`Fin k → powerBoundedSubring K`. -/
 theorem continuous_evalAtPowerBoundedHom_arg
     (f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set K)) isWeightFamily_one_weight) :
     Continuous fun a : Fin k → powerBoundedSubring K ↦ evalAtPowerBoundedHom a f :=

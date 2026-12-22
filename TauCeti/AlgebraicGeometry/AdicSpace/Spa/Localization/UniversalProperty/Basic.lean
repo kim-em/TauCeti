@@ -22,20 +22,22 @@ $`\rho : A \to A\langle T/s\rangle` as soon as $`\varphi s` is a unit and every 
 $`\varphi t / \varphi s` is power-bounded
 ({name}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_locTopology`).
 Wedhorn's Lemma 8.1 replaces those two algebraic conditions by a single _geometric_ one — that
-`Spa(φ)` factors through the rational subset $`U = R(T/s)`. This file carries that replacement out
-in two shapes: one with the unit $`\varphi s` kept as a hypothesis, for a caller that has it in
-hand, and Wedhorn's own, in which the unit is _derived_ from the geometric condition.
+$`\operatorname{Spa}(\varphi)` factors through the rational subset $`U = R(T/s)`. This file carries
+that replacement out in two shapes: one with the unit $`\varphi s` kept as a hypothesis, for a
+caller that has it in hand, and Wedhorn's own, in which the unit is _derived_ from the geometric
+condition.
 
 Wedhorn's proof has three steps, and all three are discharged here:
 
-> As `Spa(φ)` factors through $`U`, we have $`|\varphi(t)|_w \le |\varphi(s)|_w \ne 0` for all
-`w ∈ Spa B` and for > all $`t \in T`. This implies `φ(s) ∈ B^×` by Proposition 7.52. Moreover, for
-all `w ∈ Spa B` we > have $`|\varphi(t)/\varphi(s)|_w \le 1`. This implies
+> As $`\operatorname{Spa}(\varphi)` factors through $`U`, we have
+$`|\varphi(t)|_w \le |\varphi(s)|_w \ne 0` for all $`w \in \operatorname{Spa} B` and for > all
+$`t \in T`. This implies $`\varphi(s) \in B^\times` by Proposition 7.52. Moreover, for
+all $`w \in \operatorname{Spa} B` we > have $`|\varphi(t)/\varphi(s)|_w \le 1`. This implies
 $`\varphi(t)/\varphi(s) \in B^+` by Proposition 7.52. Thus the claim > follows from the universal
 property of $`A \to A\langle T/s\rangle`.
 
-The step `φ s ∈ B^×` is Wedhorn's Proposition 7.52(2), which is on hand for a henselian Huber pair,
-in particular a complete Hausdorff one, as
+The step $`\varphi(s) \in B^\times` is Wedhorn's Proposition 7.52(2), which is on hand for a
+henselian Huber pair, in particular a complete Hausdorff one, as
 {name}`TauCeti.ValuationSpectrum.isUnit_iff_forall_mem_spa_notMem_supp`; the step
 $`|\varphi(t)/\varphi(s)|_w \le 1` is
 {name}`TauCeti.ValuationSpectrum.vle_one_of_comap_mem_rationalSubset`. The step from there to
@@ -44,7 +46,9 @@ as {name}`TauCeti.Huber.IsRingOfIntegralElements.mem_of_forall_vle_one`, which t
 at its one use site. All three steps are therefore proved, and each asks of the target only what a
 complete affinoid ring supplies.
 
-The other half of Lemma 8.1, that `Spa ρ : Spa A⟨T/s⟩ → Spa A` factors through $`U`, is already
+The other half of Lemma 8.1, that
+$`\operatorname{Spa}\rho : \operatorname{Spa} A\langle T/s\rangle \to \operatorname{Spa} A`
+factors through $`U`, is already
 {name}`TauCeti.ValuationSpectrum.spaComapLoc_mem_rationalSubset`; it is not repeated here. The
 bundled Huber-pair universal property is in
 {module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProperty.Pair`.
@@ -53,15 +57,15 @@ bundled Huber-pair universal property is in
 
 All three are in the {name}`TauCeti.ValuationSpectrum` namespace.
 
-* {forward (full := TauCeti.ValuationSpectrum.isUnit_of_forall_comap_mem_rationalSubset)}`isUnit_of_forall_comap_mem_rationalSubset`
-  : if every point of `Spa (B, B⁺)` pulls back into $`R(T/s)`, the denominator becomes a unit in
-  $`B`.
-* {forward (full := TauCeti.ValuationSpectrum.existsUnique_continuous_ringHom_of_isUnit_of_forall_comap_mem_rationalSubset)}`existsUnique_continuous_ringHom_of_isUnit_of_forall_comap_mem_rationalSubset`
-  : the geometric universal property — a continuous $`\varphi : A \to B` whose `Spa(φ)` factors
-  through $`R(T/s)` and whose $`\varphi s` is a unit extends across $`A \to A\langle T/s\rangle` in
-  exactly one continuous way.
-* {forward (full := TauCeti.ValuationSpectrum.existsUnique_continuous_ringHom_of_forall_comap_mem_rationalSubset)}`existsUnique_continuous_ringHom_of_forall_comap_mem_rationalSubset`
-  : *Wedhorn's Lemma 8.1* — the same, with the unit obtained from the geometric condition by step 1.
+* {forward (full := TauCeti.ValuationSpectrum.isUnit_of_forall_comap_mem_rationalSubset)}`isUnit_of_forall_comap_mem_rationalSubset`:
+  if every point of $`\operatorname{Spa}(B, B^+)` pulls back into
+  $`R(T/s)`, the denominator becomes a unit in $`B`.
+* {forward (full := TauCeti.ValuationSpectrum.existsUnique_continuous_ringHom_of_isUnit_of_forall_comap_mem_rationalSubset)}`existsUnique_continuous_ringHom_of_isUnit_of_forall_comap_mem_rationalSubset`:
+  the geometric universal property — a continuous $`\varphi : A \to B` whose
+  $`\operatorname{Spa}(\varphi)` factors through $`R(T/s)` and whose $`\varphi s` is a unit extends
+  across $`A \to A\langle T/s\rangle` in exactly one continuous way.
+* {forward (full := TauCeti.ValuationSpectrum.existsUnique_continuous_ringHom_of_forall_comap_mem_rationalSubset)}`existsUnique_continuous_ringHom_of_forall_comap_mem_rationalSubset`:
+  *Wedhorn's Lemma 8.1* — the same, with the unit obtained from the geometric condition by step 1.
 
 ## The hypotheses on the target
 
@@ -70,34 +74,36 @@ _complete affinoid rings_ are henselian by {name}`TauCeti.Huber.isHenselian_of_c
 this is free at the generality he states. Deriving the unit from an _open_ maximal ideal of $`B`
 instead — the route of {name}`TauCeti.ValuationSpectrum.isUnit_of_forall_not_vle_zero` — is no
 option for the targets §8 is about: by {name}`TauCeti.Huber.IsTateRing.isOpen_iff_eq_top` an ideal
-of a Tate ring is open exactly when it is `⊤`, so a nonzero Tate ring has no open maximal ideal at
-all, and the affinoid rings §8 works with are Tate in its principal case.
+of a Tate ring is open exactly when it is $`\top`, so a nonzero Tate ring has no open maximal ideal
+at all, and the affinoid rings §8 works with are Tate in its principal case.
 
 ## What this file consumes
 
-Wedhorn's Proposition 7.52(1) — that $`f \in B^+` as soon as $`|f(x)| \le 1` for all `x ∈ Spa B` —
-is what turns the sub-unit bound on $`\varphi t / \varphi s` into membership in $`B^+`. It is
-supplied, for a ring of integral elements, by
+Wedhorn's Proposition 7.52(1) — that $`f \in B^+` as soon as $`|f(x)| \le 1` for all
+$`x \in \operatorname{Spa} B` — is what turns the sub-unit bound on $`\varphi t / \varphi s` into
+membership in $`B^+`. It is supplied, for a ring of integral elements, by
 {name}`TauCeti.Huber.IsRingOfIntegralElements.mem_of_forall_vle_one`; its general form
 {name}`TauCeti.ValuationSpectrum.mem_of_forall_vle_one` asks three things of the target:
 
-* `IsOpen (Bplus : Set B)`,
-* `[IsIntegrallyClosedIn Bplus B]`,
-* `[IsHuberRing B]`.
+* that $`B^+` is open in $`B` ({name}`IsOpen`),
+* that $`B^+` is integrally closed in $`B` ({name}`IsIntegrallyClosedIn`),
+* that $`B` is a Huber ring ({name}`TauCeti.Huber.IsHuberRing`).
 
-The first two, together with `B⁺ ⊆ B°`, are the three fields of
-`TauCeti.Huber.IsRingOfIntegralElements Bplus`, so the assembly below asks for that one bundled
-hypothesis rather than spelling them out; with `[IsHuberRing B]` they are exactly a Huber pair on
-$`B`, and a consumer holding a `TauCeti.Huber.Pair B` passes its `isRingOfIntegralElements`
-field. `[IsHuberRing B]` is not a restriction added to make the proof go
+The first two, together with $`B^+ \subseteq B^\circ`, are the three fields of
+{name}`TauCeti.Huber.IsRingOfIntegralElements` for $`B^+`, so the assembly below asks for that one
+bundled hypothesis rather than spelling them out; with {name}`TauCeti.Huber.IsHuberRing` on $`B`
+they are exactly a Huber pair on $`B`, and a consumer holding a {name}`TauCeti.Huber.Pair` on
+$`B` passes its {name}`TauCeti.Huber.Pair.isRingOfIntegralElements` field. The
+{name}`TauCeti.Huber.IsHuberRing` hypothesis is not a restriction added to make the proof go
 through: Wedhorn states Lemma 8.1 for a
 continuous homomorphism into a _complete affinoid ring_, and an affinoid ring is a Huber pair.
 
-Nonarchimedean-ness of $`B` is used throughout but is not assumed: with `[IsHuberRing B]` already
-present, {name}`TauCeti.Huber.IsHuberRing.toNonarchimedeanRing` derives it from
-`[IsTopologicalRing B]`. The target is therefore presented the same way as the source $`A` in the
-same signature — `[IsTopologicalRing _]` carrying the topology and `[IsHuberRing _]` (or a pair of
-definition) carrying the Huber structure.
+Nonarchimedean-ness of $`B` is used throughout but is not assumed: with
+{name}`TauCeti.Huber.IsHuberRing` already present,
+{name}`TauCeti.Huber.IsHuberRing.toNonarchimedeanRing` derives it from {name}`IsTopologicalRing` on
+$`B`. The target is therefore presented the same way as the source $`A` in the same signature — an
+{name}`IsTopologicalRing` instance carrying the topology and an {name}`TauCeti.Huber.IsHuberRing`
+instance (or a pair of definition) carrying the Huber structure.
 
 ## References
 
@@ -123,9 +129,9 @@ section Steps
 
 variable {B : Type*} [CommRing B]
 
-/-- *The denominator becomes a unit.* If every point of $`\operatorname{Spa}(B, B^+)` pulls back into the rational
-subset $`R(T/s)`, then no point of $`\operatorname{Spa}(B, B^+)` vanishes on {lean}`φ s`, so {lean}`φ s` is a unit
-by Wedhorn's Proposition 7.52(2).
+/-- *The denominator becomes a unit.* If every point of $`\operatorname{Spa}(B, B^+)` pulls back
+into the rational subset $`R(T/s)`, then no point of $`\operatorname{Spa}(B, B^+)` vanishes on
+{lean}`φ s`, so {lean}`φ s` is a unit by Wedhorn's Proposition 7.52(2).
 
 This is the first step of Wedhorn's Lemma 8.1. The form of 7.52(2) it uses,
 {name}`isUnit_iff_forall_mem_spa_notMem_supp`, asks the target to be a henselian Huber pair, as
@@ -143,7 +149,7 @@ theorem isUnit_of_forall_comap_mem_rationalSubset [TopologicalSpace B] [IsTopolo
 
 end Steps
 
-/-! ### Lemma 8.1: the geometric universal property
+/-! # Lemma 8.1: the geometric universal property
 
 The assembly. $`S` is an algebraic localisation of $`A` away from $`s` carrying the localisation
 topology, so that $`A\langle T/s\rangle` is its separated completion, and the three {tactic}`letI`s
@@ -153,9 +159,9 @@ $`A\langle T/s\rangle` carries. -/
 open TauCeti.Huber TauCeti.Huber.PairOfDefinition
 
 /-- *The geometric universal property of $`A\langle T/s\rangle`, with {lean}`φ s` a unit*: a
-continuous $`\varphi : A \to B` into a complete $`(B, B^+)` whose $`\operatorname{Spa}(\varphi)` factors through the
-rational subset $`R(T/s)`, and for which {lean}`φ s` is a unit, extends across the structure map
-$`\rho : A \to A\langle T/s\rangle` in exactly one continuous way.
+continuous $`\varphi : A \to B` into a complete $`(B, B^+)` whose $`\operatorname{Spa}(\varphi)`
+factors through the rational subset $`R(T/s)`, and for which {lean}`φ s` is a unit, extends across
+the structure map $`\rho : A \to A\langle T/s\rangle` in exactly one continuous way.
 
 Of the two algebraic conditions of
 {name}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_locTopology`, the
@@ -163,12 +169,13 @@ first is the hypothesis {lean}`hs`; the second is discharged from the geometric 
 $`\varphi t / \varphi s` is sub-unit at every point of $`\operatorname{Spa}(B, B^+)` by
 {name}`vle_one_of_comap_mem_rationalSubset`, hence lies in $`B^+` and so is power-bounded.
 
-The passage from "sub-unit at every point of $`\operatorname{Spa}(B, B^+)`" to "in $`B^+`" is Wedhorn's Proposition
-7.52(1), whose hypotheses on the target are openness of $`B^+`,
+The passage from "sub-unit at every point of $`\operatorname{Spa}(B, B^+)`" to "in $`B^+`" is
+Wedhorn's Proposition 7.52(1), whose hypotheses on the target are openness of $`B^+`,
 {lean}`[IsIntegrallyClosedIn Bplus B]` and {lean}`[IsHuberRing B]`; it is applied through
-{name}`IsRingOfIntegralElements.mem_of_forall_vle_one`. The proof also uses $`B^+ \subseteq B^\circ`. Those three
-conditions on $`B^+` are exactly the fields of {name}`IsRingOfIntegralElements`, so they are carried
-by the single hypothesis {lean}`hB` rather than spelled out one by one.
+{name}`IsRingOfIntegralElements.mem_of_forall_vle_one`. The proof also uses
+$`B^+ \subseteq B^\circ`. Those three conditions on $`B^+` are exactly the fields of
+{name}`IsRingOfIntegralElements`, so they are carried by the single hypothesis {lean}`hB` rather
+than spelled out one by one.
 
 Asking {lean}`B` to be Huber is not a restriction added here: Wedhorn states Lemma 8.1 for a
 continuous homomorphism into a _complete affinoid ring_, and an affinoid ring is a Huber pair.

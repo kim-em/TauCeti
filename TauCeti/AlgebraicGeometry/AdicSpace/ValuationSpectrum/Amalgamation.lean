@@ -8,36 +8,47 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.ResidueField.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 import TauCeti.RingTheory.Valuation.Amalgamation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amalgamation of points of valuation spectra
 
-Let `A → B` and `A → C` be ring homomorphisms, and let `y ∈ Spv B` and `x ∈ Spv C` be points with
-the same pullback to `Spv A`. Then some point of `Spv (B ⊗[A] C)` pulls back to `y` and to `x`
-along the two inclusions (`TauCeti.ValuationSpectrum.exists_amalgamation`). The amalgam is not
-unique in general: for a quadratic extension `L` of `ℚ_p`, the ring `L ⊗[ℚ_p] L` is a product of
-two copies of `L`, and both factors carry an amalgam of the `p`-adic valuation with itself. This is
-the statement behind the description of the points of a fibre product of adic spaces.
+Let $`A \to B` and $`A \to C` be ring homomorphisms, and let $`y` in
+{forward_lean (ns := TauCeti.ValuationSpectrum)}`Spv B` and $`x` in
+{forward_lean (ns := TauCeti.ValuationSpectrum)}`Spv C` be points with the same pullback to
+$`\operatorname{Spv}(A)`. Then some point of $`\operatorname{Spv}(B \otimes_{A} C)` pulls back to
+$`y` and to $`x` along the two inclusions
+({forward}`TauCeti.ValuationSpectrum.exists_amalgamation`). The amalgam is not unique in general:
+for a quadratic extension $`L` of $`\mathbb{Q}_p`, the ring $`L \otimes_{\mathbb{Q}_p} L` is a
+product of two copies of $`L`, and both factors carry an amalgam of the $`p`-adic valuation with
+itself. This is the statement behind the description of the points of a fibre product of adic
+spaces.
 
-The proof passes to residue fields. Points of `Spv` of a field are its valuation subrings
-(`ofValuation_valuationSubring_valuation`, `ofValuation_comap_valuation`,
-`comap_ofValuation_valuation`). The points `y` and `x` are the residue-field valuations on
-`κ(y)` and `κ(x)` pulled back to `B` and `C`, and these restrict to the residue-field valuation of
-their common pullback `z` on `κ(z)`, because pulling back along `A → κ(z)` is injective
-(`comap_algebraMap_residueField_injective`). The amalgamation of valuation subrings
-(`ValuationSubring.exists_comap_eq_of_comap_eq`) on `κ(y) ⊗[κ(z)] κ(x)` then gives the amalgam,
-pulled back along `B ⊗[A] C → κ(y) ⊗[κ(z)] κ(x)`.
+The proof passes to residue fields. Points of $`\operatorname{Spv}` of a field are its valuation
+subrings
+({name (full := TauCeti.ValuationSpectrum.ofValuation_valuationSubring_valuation)}`ofValuation_valuationSubring_valuation`,
+{name (full := TauCeti.ValuationSpectrum.ofValuation_comap_valuation)}`ofValuation_comap_valuation`,
+{name (full := TauCeti.ValuationSpectrum.comap_ofValuation_valuation)}`comap_ofValuation_valuation`).
+The points $`y` and $`x` are the residue-field valuations on $`\kappa(y)` and $`\kappa(x)` pulled
+back to $`B` and $`C`, and these restrict to the residue-field valuation of their common pullback
+$`z` on $`\kappa(z)`, because pulling back along $`A \to \kappa(z)` is injective
+({name (full := TauCeti.ValuationSpectrum.comap_algebraMap_residueField_injective)}`comap_algebraMap_residueField_injective`).
+The amalgamation of valuation subrings ({name}`ValuationSubring.exists_comap_eq_of_comap_eq`) on
+$`\kappa(y) \otimes_{\kappa(z)} \kappa(x)` then gives the amalgam, pulled back along
+$`B \otimes_{A} C \to \kappa(y) \otimes_{\kappa(z)} \kappa(x)`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_amalgamation`: points agreeing on `A` amalgamate on
-  `B ⊗[A] C`.
+* {forward}`TauCeti.ValuationSpectrum.exists_amalgamation`: points agreeing on $`A` amalgamate on
+  $`B \otimes_{A} C`.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), proof of Lemma 3.9(i).
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), proof of Proposition 8.63.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), proof of Proposition 8.63.
 -/
 
 public section
@@ -53,9 +64,12 @@ section TensorProduct
 variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
 
 open Algebra.TensorProduct in
-/-- **Valuations agreeing on `A` amalgamate on `B ⊗[A] C`.** If points `y ∈ Spv B` and
-`x ∈ Spv C` pull back to the same point of `Spv A`, then some point of `Spv (B ⊗[A] C)` pulls back
-to `y` along `b ↦ b ⊗ 1` and to `x` along `c ↦ 1 ⊗ c`. The amalgam need not be unique. -/
+/-- *Valuations agreeing on {lean}`A` amalgamate on $`B \otimes_{A} C`.* If points $`y` in
+{forward_lean (ns := TauCeti.ValuationSpectrum)}`Spv B` and $`x` in
+{forward_lean (ns := TauCeti.ValuationSpectrum)}`Spv C` pull back to the same point of
+{lean}`Spv A`, then some point of {lean}`Spv (B ⊗[A] C)` pulls back to {lean}`y` along
+$`b \mapsto b \otimes 1` and to {lean}`x` along $`c \mapsto 1 \otimes c`. The amalgam need not be
+unique. -/
 theorem exists_amalgamation (y : Spv B) (x : Spv C)
     (h : comap (algebraMap A B) y = comap (algebraMap A C) x) :
     ∃ v : Spv (B ⊗[A] C), comap includeLeftRingHom v = y ∧

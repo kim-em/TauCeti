@@ -7,42 +7,52 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.FractionalBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fractional valuation bounds on the adic spectrum
 
-On the adic spectrum `Spa(A, A⁺)` the fractional bounds `{|f| ≤ |g| ^ q}` and `{|f| ≥ |g| ^ q}`
-of `TauCeti.ValuationSpectrum.fracPowLE` and `TauCeti.ValuationSpectrum.fracPowGE` are rational
-subsets when `g` is a unit: writing `q = a / b` in lowest terms,
+On the adic spectrum $`\operatorname{Spa}(A, A^+)` the fractional bounds $`\{|f| \le |g|^q\}` and
+$`\{|f| \ge |g|^q\}` of {name}`TauCeti.ValuationSpectrum.fracPowLE` and
+{name}`TauCeti.ValuationSpectrum.fracPowGE` are rational subsets when $`g` is a unit: writing
+$`q = a / b` in lowest terms,
 
-```text
+```
 {|f| ≤ |g| ^ q} ∩ Spa(A, A⁺) = R({f ^ b, g ^ a} / g ^ a),
 {|f| ≥ |g| ^ q} ∩ Spa(A, A⁺) = R({g ^ a, f ^ b} / f ^ b).
 ```
 
-This is the shape of the Hasse domains `{|Ha| ≥ |p| ^ ε}` and of the discs `{|T| ≤ |ϖ| ^ q}`.
+This is the shape of the Hasse domains $`\{|Ha| \ge |p|^{\varepsilon}\}` and of the discs
+$`\{|T| \le |\varpi|^q\}`.
 
-When the threshold `|g| ^ q` is realised by an element, the fractional bound is an ordinary one:
-if `c ^ b = g ^ a u` for a unit `u` with `u, u⁻¹ ∈ A⁺`, then `v(u) = 1` on `Spa(A, A⁺)`, and there
-`|f| ≤ |g| ^ q` is `v(f) ≤ v(c)` and `|f| ≥ |g| ^ q` is `v(c) ≤ v(f)`. For instance
-`c = ϖ ^ (a / b)` in `K(ϖ ^ (1 / b))`, or, in `ℤ_p^cycl` and for `ε` in its value group
-`(1 / (p - 1)) ℤ[1 / p]`, a product `c` of powers of the `ζ_{p^n} - 1` with `|c| = |p| ^ ε`. For the
-same reason the bounds do not change when `f` is multiplied by such a unit.
+When the threshold $`|g|^q` is realised by an element, the fractional bound is an ordinary one: if
+$`c^b = g^a u` for a unit $`u` with $`u, u^{-1} \in A^+`, then $`v(u) = 1` on
+$`\operatorname{Spa}(A, A^+)`, and there $`|f| \le |g|^q` is $`v(f) \le v(c)` and $`|f| \ge |g|^q`
+is $`v(c) \le v(f)`. For instance $`c = \varpi^{a / b}` in $`K(\varpi^{1 / b})`, or, in
+$`\mathbb{Z}_p^{\mathrm{cycl}}` and for $`\varepsilon` in its value group
+$`(1 / (p - 1)) \mathbb{Z}[1 / p]`, a product $`c` of powers of the $`\zeta_{p^n} - 1` with
+$`|c| = |p|^{\varepsilon}`. For the same reason the bounds do not change when $`f` is multiplied by
+such a unit.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.fracPowLE_inter_spa`, `TauCeti.ValuationSpectrum.fracPowGE_inter_spa`:
-  for a unit `g`, the fractional bounds cut out rational subsets of `Spa(A, A⁺)`.
-* `TauCeti.ValuationSpectrum.mem_fracPowLE_iff_vle_of_pow_eq`,
-  `TauCeti.ValuationSpectrum.mem_fracPowGE_iff_vle_of_pow_eq`: on `Spa(A, A⁺)`, a fractional bound
-  whose threshold is realised by an element up to a unit of `A⁺` is an ordinary bound.
-* `TauCeti.ValuationSpectrum.fracPowLE_mul_left_inter_spa`,
-  `TauCeti.ValuationSpectrum.fracPowGE_mul_left_inter_spa`: on `Spa(A, A⁺)`, the bounds are
-  unchanged when `f` is multiplied by a unit of `A⁺`.
+* {forward}`TauCeti.ValuationSpectrum.fracPowLE_inter_spa`,
+  {forward}`TauCeti.ValuationSpectrum.fracPowGE_inter_spa`: for a unit $`g`, the fractional bounds
+  cut out rational subsets of $`\operatorname{Spa}(A, A^+)`.
+* {forward}`TauCeti.ValuationSpectrum.mem_fracPowLE_iff_vle_of_pow_eq`,
+  {forward}`TauCeti.ValuationSpectrum.mem_fracPowGE_iff_vle_of_pow_eq`: on
+  $`\operatorname{Spa}(A, A^+)`, a fractional bound whose threshold is realised by an element up to
+  a unit of $`A^+` is an ordinary bound.
+* {forward}`TauCeti.ValuationSpectrum.fracPowLE_mul_left_inter_spa`,
+  {forward}`TauCeti.ValuationSpectrum.fracPowGE_mul_left_inter_spa`: on
+  $`\operatorname{Spa}(A, A^+)`, the bounds are unchanged when $`f` is multiplied by a unit of
+  $`A^+`.
 
 ## References
 
-* P. Scholze, *On torsion in the cohomology of locally symmetric varieties*, Ann. of Math. 182
+* P. Scholze, _On torsion in the cohomology of locally symmetric varieties_, Ann. of Math. 182
   (2015), §III.2, Definition III.2.12.
 * C. Birkbeck, B. Heuer and C. Williams, *Overconvergent Hilbert modular forms via perfectoid
   modular varieties*, §2.1.
@@ -56,9 +66,9 @@ namespace TauCeti.ValuationSpectrum
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A]
 
-/-- **Fractional upper bounds by a unit are rational**: if `g` is a unit, then on `Spa(A, A⁺)` the
-locus `{|f| ≤ |g| ^ q}` is the rational subset `R({f ^ b, g ^ a} / g ^ a)` for `q = a / b` in
-lowest terms. -/
+/-- *Fractional upper bounds by a unit are rational*: if {lean}`g` is a unit, then on
+$`\operatorname{Spa}(A, A^+)` the locus $`\{|f| \le |g|^q\}` is the rational subset
+$`R(\{f^b, g^a\} / g^a)` for $`q = a / b` in lowest terms. -/
 theorem fracPowLE_inter_spa [DecidableEq A] (Aplus : Subring A) (f : A) {g : A} (hg : IsUnit g)
     (q : ℚ≥0) :
     fracPowLE f g q ∩ spa Aplus = rationalSubset Aplus {f ^ q.den, g ^ q.num} (g ^ q.num) := by
@@ -70,9 +80,9 @@ theorem fracPowLE_inter_spa [DecidableEq A] (Aplus : Subring A) (f : A) {g : A} 
     v.toValuativeRel.vle_refl, hg' v, not_false_eq_true, and_true]
   exact and_comm
 
-/-- **Fractional lower bounds by a unit are rational**: if `g` is a unit, then on `Spa(A, A⁺)` the
-locus `{|f| ≥ |g| ^ q}` is the rational subset `R({g ^ a, f ^ b} / f ^ b)` for `q = a / b` in
-lowest terms. -/
+/-- *Fractional lower bounds by a unit are rational*: if {lean}`g` is a unit, then on
+$`\operatorname{Spa}(A, A^+)` the locus $`\{|f| \ge |g|^q\}` is the rational subset
+$`R(\{g^a, f^b\} / f^b)` for $`q = a / b` in lowest terms. -/
 theorem fracPowGE_inter_spa [DecidableEq A] (Aplus : Subring A) (f : A) {g : A} (hg : IsUnit g)
     (q : ℚ≥0) :
     fracPowGE f g q ∩ spa Aplus = rationalSubset Aplus {g ^ q.num, f ^ q.den} (f ^ q.den) := by
@@ -87,25 +97,27 @@ theorem fracPowGE_inter_spa [DecidableEq A] (Aplus : Subring A) (f : A) {g : A} 
 
 variable {Aplus : Subring A} {v : Spv A} {f g c : A} {q : ℚ≥0} {a b : ℕ}
 
-/-- If `c ^ b = g ^ a u` for a unit `u` with `u, u⁻¹ ∈ A⁺`, then `v(c) ^ b = v(g) ^ a` at every
-point of `Spa(A, A⁺)`. -/
+/-- If $`c^b = g^a u` for a unit {lean}`u` with $`u, u^{-1} \in A^+`, then $`v(c)^b = v(g)^a` at
+every point of $`\operatorname{Spa}(A, A^+)`. -/
 private theorem valuation_pow_eq_of_pow_eq (hv : v ∈ spa Aplus) (u : Aˣ) (hu : (u : A) ∈ Aplus)
     (hu' : ((u⁻¹ : Aˣ) : A) ∈ Aplus) (hc : c ^ b = g ^ a * u) :
     v.valuation (c ^ b) = v.valuation (g ^ a) := by
   rw [hc, map_mul, valuation_units_eq_one_of_mem_spa hv u hu hu', mul_one]
 
-/-- **A realised threshold turns a fractional upper bound into an ordinary one**: if
-`c ^ b = g ^ a u` for a unit `u` with `u, u⁻¹ ∈ A⁺` and `q = a / b` with `b ≠ 0`, then a point `v`
-of `Spa(A, A⁺)` satisfies `|f(v)| ≤ |g(v)| ^ q` exactly when `v(f) ≤ v(c)`. -/
+/-- *A realised threshold turns a fractional upper bound into an ordinary one*: if $`c^b = g^a u`
+for a unit {lean}`u` with $`u, u^{-1} \in A^+` and $`q = a / b` with $`b \ne 0`, then a point
+{lean}`v` of $`\operatorname{Spa}(A, A^+)` satisfies $`|f(v)| \le |g(v)|^q` exactly when
+$`v(f) \le v(c)`. -/
 theorem mem_fracPowLE_iff_vle_of_pow_eq (hv : v ∈ spa Aplus) (u : Aˣ) (hu : (u : A) ∈ Aplus)
     (hu' : ((u⁻¹ : Aˣ) : A) ∈ Aplus) (hb : b ≠ 0) (hq : q = a / b) (hc : c ^ b = g ^ a * u) :
     v ∈ fracPowLE f g q ↔ v.toValuativeRel.vle f c := by
   rw [mem_fracPowLE_iff hb hq, ← valuation_le_iff, ← valuation_pow_eq_of_pow_eq hv u hu hu' hc,
     map_pow, map_pow, pow_le_pow_iff_left₀ zero_le zero_le hb, valuation_le_iff]
 
-/-- **A realised threshold turns a fractional lower bound into an ordinary one**: if
-`c ^ b = g ^ a u` for a unit `u` with `u, u⁻¹ ∈ A⁺` and `q = a / b` with `b ≠ 0`, then a point `v`
-of `Spa(A, A⁺)` satisfies `|f(v)| ≥ |g(v)| ^ q` exactly when `v(c) ≤ v(f)`. -/
+/-- *A realised threshold turns a fractional lower bound into an ordinary one*: if $`c^b = g^a u`
+for a unit {lean}`u` with $`u, u^{-1} \in A^+` and $`q = a / b` with $`b \ne 0`, then a point
+{lean}`v` of $`\operatorname{Spa}(A, A^+)` satisfies $`|f(v)| \ge |g(v)|^q` exactly when
+$`v(c) \le v(f)`. -/
 theorem mem_fracPowGE_iff_vle_of_pow_eq (hv : v ∈ spa Aplus) (u : Aˣ) (hu : (u : A) ∈ Aplus)
     (hu' : ((u⁻¹ : Aˣ) : A) ∈ Aplus) (hb : b ≠ 0) (hq : q = a / b) (hc : c ^ b = g ^ a * u) :
     v ∈ fracPowGE f g q ↔ v.toValuativeRel.vle c f := by
@@ -114,8 +126,8 @@ theorem mem_fracPowGE_iff_vle_of_pow_eq (hv : v ∈ spa Aplus) (u : Aˣ) (hu : (
 
 variable (Aplus f g q)
 
-/-- **Fractional upper bounds are invariant under units of `A⁺`**: if `u, u⁻¹ ∈ A⁺`, then on
-`Spa(A, A⁺)` the loci `{|u f| ≤ |g| ^ q}` and `{|f| ≤ |g| ^ q}` agree. -/
+/-- *Fractional upper bounds are invariant under units of $`A^+`*: if $`u, u^{-1} \in A^+`, then on
+$`\operatorname{Spa}(A, A^+)` the loci $`\{|u f| \le |g|^q\}` and $`\{|f| \le |g|^q\}` agree. -/
 theorem fracPowLE_mul_left_inter_spa (u : Aˣ) (hu : (u : A) ∈ Aplus)
     (hu' : ((u⁻¹ : Aˣ) : A) ∈ Aplus) :
     fracPowLE (u * f) g q ∩ spa Aplus = fracPowLE f g q ∩ spa Aplus := by
@@ -125,8 +137,8 @@ theorem fracPowLE_mul_left_inter_spa (u : Aˣ) (hu : (u : A) ∈ Aplus)
   rw [← valuation_le_iff, ← valuation_le_iff, mul_pow, map_mul, map_pow v.valuation (u : A),
     valuation_units_eq_one_of_mem_spa hv u hu hu', one_pow, one_mul]
 
-/-- **Fractional lower bounds are invariant under units of `A⁺`**: if `u, u⁻¹ ∈ A⁺`, then on
-`Spa(A, A⁺)` the loci `{|u f| ≥ |g| ^ q}` and `{|f| ≥ |g| ^ q}` agree. -/
+/-- *Fractional lower bounds are invariant under units of $`A^+`*: if $`u, u^{-1} \in A^+`, then on
+$`\operatorname{Spa}(A, A^+)` the loci $`\{|u f| \ge |g|^q\}` and $`\{|f| \ge |g|^q\}` agree. -/
 theorem fracPowGE_mul_left_inter_spa (u : Aˣ) (hu : (u : A) ∈ Aplus)
     (hu' : ((u⁻¹ : Aˣ) : A) ∈ Aplus) :
     fracPowGE (u * f) g q ∩ spa Aplus = fracPowGE f g q ∩ spa Aplus := by

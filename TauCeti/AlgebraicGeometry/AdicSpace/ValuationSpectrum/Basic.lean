@@ -14,69 +14,80 @@ public import Mathlib.Topology.Order
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valuation spectrum of a ring
 
-We define the valuation spectrum `Spv A` following Wedhorn, *Adic Spaces*
+We define the valuation spectrum $`\operatorname{Spv} A` following Wedhorn, _Adic Spaces_
 (arXiv:1910.05934v1), Definition 4.1.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum A` : The valuation spectrum, the type of `ValuativeRel` instances
-  on `A`.
-* `TauCeti.ValuationSpectrum.basicOpen f s` : The basic open set `{v ∈ Spv A | v(f) ≤ v(s) ≠ 0}`.
-* `TauCeti.ValuationSpectrum.comap φ` : The continuous map `Spv B → Spv A` induced by
-  `φ : A →+* B`.
-* `TauCeti.ValuationSpectrum.supp v` : The support ideal `{a ∈ A | v(a) = 0}`.
-* `TauCeti.ValuationSpectrum.ofValuation_valuationSubring_valuation`,
-  `ValuationSubring.valuationSubring_valuation_ofValuation`,
-  `TauCeti.ValuationSpectrum.ofValuation_comap_valuation`,
-  `TauCeti.ValuationSpectrum.comap_ofValuation_valuation` and
-  `TauCeti.ValuationSpectrum.valuationSubring_valuation_comap` : over a field, a point is the
-  point of its valuation subring, compatibly with pullback.
-* `TauCeti.ValuationSpectrum.valuationSubring_valuation_injective` and
-  `TauCeti.ValuationSpectrum.comap_eq_comap_iff_valuationSubring_comap_eq` : over fields, points
-  and their pullbacks are compared through valuation subrings.
-* `TauCeti.ValuationSpectrum.basicOpenFinset_inter` : **Wedhorn's step (i)** in the proof of
+* {forward}`TauCeti.ValuationSpectrum` A : The valuation spectrum, the type of {name}`ValuativeRel`
+  instances on $`A`.
+* {forward}`TauCeti.ValuationSpectrum.basicOpen` f s : The basic open set
+  $`\{v \in \operatorname{Spv} A \mid v(f) \le v(s) \ne 0\}`.
+* {forward}`TauCeti.ValuationSpectrum.comap` φ : The continuous map
+  $`\operatorname{Spv} B \to \operatorname{Spv} A` induced by a ring homomorphism $`\varphi` from
+  $`A` to $`B`.
+* {forward}`TauCeti.ValuationSpectrum.supp` v : The support ideal $`\{a \in A \mid v(a) = 0\}`.
+* {forward}`TauCeti.ValuationSpectrum.ofValuation_valuationSubring_valuation`,
+  {forward}`ValuationSubring.valuationSubring_valuation_ofValuation`,
+  {forward}`TauCeti.ValuationSpectrum.ofValuation_comap_valuation`,
+  {forward}`TauCeti.ValuationSpectrum.comap_ofValuation_valuation` and
+  {forward}`TauCeti.ValuationSpectrum.valuationSubring_valuation_comap` : over a field, a point is
+  the point of its valuation subring, compatibly with pullback.
+* {forward}`TauCeti.ValuationSpectrum.valuationSubring_valuation_injective` and
+  {forward}`TauCeti.ValuationSpectrum.comap_eq_comap_iff_valuationSubring_comap_eq` : over fields,
+  points and their pullbacks are compared through valuation subrings.
+* {forward}`TauCeti.ValuationSpectrum.basicOpenFinset_inter` : *Wedhorn's step (i)* in the proof of
   Lemma 7.5, that the rational opens are stable under finite intersection.
-* `TauCeti.ValuationSpectrum.basicOpenFinset_image_mul_right` : scaling every numerator and the
-  denominator by a unit gives the same rational open.
-* `TauCeti.ValuationSpectrum.comap_preimage_basicOpenFinset` : a rational open pulls back to the
-  rational open presented by the images of its numerators and denominator.
-* `TauCeti.ValuationSpectrum.isClosed_setOfPred_forall_vlt_one` : the sub-unit locus of a set
-  of ring elements is closed — the closedness behind Wedhorn's Corollary 7.12.
-* `TauCeti.ValuationSpectrum.specializes_of_forall_mem_basicOpen` : a point specializes to every
-  point whose basic open neighbourhoods all contain it.
-* `TauCeti.ValuationSpectrum.vle_of_specializes` and
-  `TauCeti.ValuationSpectrum.vlt_of_specializes` : comparisons `w(f) ≤ w(s) ≠ 0` at a
-  specialization `w` of `v` hold at `v`, and strict comparisons at `v` persist at `w`.
-* `TauCeti.ValuationSpectrum.valuation_le_one_of_specializes` : a generization of a point bounded
-  by `1` is bounded by `1`.
-* `TauCeti.ValuationSpectrum.quotientLift 𝔞 h` : Lift the implicitly inferred point `v` with
-  `𝔞 ≤ supp v` to `Spv (A ⧸ 𝔞)`.
-* `TauCeti.ValuationSpectrum.localizationComapSection S B v hS` : Lift `v` to a localization
-  `Spv B`.
-* `TauCeti.ValuationSpectrum.localization_comap_isEmbedding` : pullback from the valuation
+* {forward}`TauCeti.ValuationSpectrum.basicOpenFinset_image_mul_right` : scaling every numerator and
+  the denominator by a unit gives the same rational open.
+* {forward}`TauCeti.ValuationSpectrum.comap_preimage_basicOpenFinset` : a rational open pulls back
+  to the rational open presented by the images of its numerators and denominator.
+* {forward}`TauCeti.ValuationSpectrum.isClosed_setOfPred_forall_vlt_one` : the sub-unit locus of a
+  set of ring elements is closed — the closedness behind Wedhorn's Corollary 7.12.
+* {forward}`TauCeti.ValuationSpectrum.specializes_of_forall_mem_basicOpen` : a point specializes to
+  every point whose basic open neighbourhoods all contain it.
+* {forward}`TauCeti.ValuationSpectrum.vle_of_specializes` and
+  {forward}`TauCeti.ValuationSpectrum.vlt_of_specializes` : comparisons $`w(f) \le w(s) \ne 0` at a
+  specialization $`w` of $`v` hold at $`v`, and strict comparisons at $`v` persist at $`w`.
+* {forward}`TauCeti.ValuationSpectrum.valuation_le_one_of_specializes` : a generization of a point
+  bounded by $`1` is bounded by $`1`.
+* {forward}`TauCeti.ValuationSpectrum.quotientLift` 𝔞 h : Lift the implicitly inferred point $`v`
+  with $`\mathfrak{a} \le \operatorname{supp}(v)` to $`\operatorname{Spv}(A / \mathfrak{a})`.
+* {forward}`TauCeti.ValuationSpectrum.localizationComapSection` S B v hS : Lift $`v` to a
+  localization $`\operatorname{Spv} B`.
+* {forward}`TauCeti.ValuationSpectrum.localization_comap_isEmbedding` : pullback from the valuation
   spectrum of a localization is a topological embedding.
-* `TauCeti.ValuationSpectrum.suppFun` : The continuous support map `Spv A → Spec A`.
-* `TauCeti.ValuationSpectrum.trivialSection` : The continuous section of `suppFun` given by
-  the trivial valuation attached to a prime ideal; in particular `suppFun` is surjective
-  (`suppFun_surjective`). It is a topological embedding (`isEmbedding_trivialSection`), whose
-  image consists of the valuations with values in `{0, 1}` (`mem_range_trivialSection_iff`).
+* {forward}`TauCeti.ValuationSpectrum.suppFun` : The continuous support map
+  $`\operatorname{Spv} A \to \operatorname{Spec} A`.
+* {forward}`TauCeti.ValuationSpectrum.trivialSection` : The continuous section of
+  {forward (full := TauCeti.ValuationSpectrum.suppFun)}`suppFun` given by the trivial valuation
+  attached to a prime ideal; in particular
+  {forward (full := TauCeti.ValuationSpectrum.suppFun)}`suppFun` is surjective
+  ({forward (full := TauCeti.ValuationSpectrum.suppFun_surjective)}`suppFun_surjective`). It is a
+  topological embedding
+  ({forward (full := TauCeti.ValuationSpectrum.isEmbedding_trivialSection)}`isEmbedding_trivialSection`),
+  whose image consists of the valuations with values in $`\{0, 1\}`
+  ({forward (full := TauCeti.ValuationSpectrum.mem_range_trivialSection_iff)}`mem_range_trivialSection_iff`).
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 4.1, Remark 4.3, Remark 4.4,
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 4.1, Remark 4.3, Remark 4.4,
   Remark 4.6, Proposition 4.7(2)
 
 Ported from the open Mathlib pull request
 [leanprover-community/mathlib4#38009](https://github.com/leanprover-community/mathlib4/pull/38009)
-(which supersedes an earlier draft in AINTLIB `projects/AdicSpaces`); this copy is deleted in
+(which supersedes an earlier draft in AINTLIB projects/AdicSpaces); this copy is deleted in
 favour of the Mathlib declarations once that pull request reaches the pinned Mathlib.
 
 The localization embedding follows the organization and generated-topology argument of Mathlib's
-`PrimeSpectrum.localization_comap_isEmbedding`, adapted here from prime ideals to valuative
+{name}`PrimeSpectrum.localization_comap_isEmbedding`, adapted here from prime ideals to valuative
 relations.
 -/
 
@@ -84,13 +95,13 @@ public section
 
 namespace TauCeti
 
-/-- The *valuation spectrum* `Spv A` of a commutative ring `A`. A point of `Spv A` is a
-`ValuativeRel A`, but `Spv A` is kept as a distinct type so it can carry its own topology
-without affecting `ValuativeRel A`. -/
+/-- The _valuation spectrum_ {lean}`Spv A` of a commutative ring {lean}`A`. A point of {lean}`Spv A`
+is a {lean}`ValuativeRel A`, but {lean}`Spv A` is kept as a distinct type so it can carry its own
+topology without affecting {lean}`ValuativeRel A`. -/
 @[ext]
 structure ValuationSpectrum (A : Type*) [CommRing A] where
   ofValuativeRel ::
-  /-- The underlying `ValuativeRel A` of a point `v : Spv A`. -/
+  /-- The underlying {lean}`ValuativeRel A` of a point $`v : \operatorname{Spv} A`. -/
   toValuativeRel : ValuativeRel A
 
 @[inherit_doc] scoped notation "Spv" => ValuationSpectrum
@@ -104,33 +115,36 @@ namespace ValuationSpectrum
 
 variable {A : Type*} [CommRing A]
 
-/-- Two points of `Spv A` are equal as soon as their underlying `vle` relations agree. -/
+/-- Two points of {lean}`Spv A` are equal as soon as their underlying {name}`ValuativeRel.vle`
+relations agree. -/
 lemma ext' {v₁ v₂ : Spv A}
     (h : ∀ x y, v₁.toValuativeRel.vle x y ↔ v₂.toValuativeRel.vle x y) : v₁ = v₂ :=
   ValuationSpectrum.ext (ValuativeRel.ext (funext₂ fun x y ↦ propext (h x y)))
 
-/-- Construct a point of `Spv A` from a valuation `v : Valuation A Γ₀`. -/
+/-- Construct a point of {lean}`Spv A` from a valuation {lean}`v : Valuation A Γ₀`. -/
 def ofValuation {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation A Γ₀) : Spv A :=
   ⟨ValuativeRel.ofValuation v⟩
 
-/-- Two equivalent valuations define the same point of `Spv A`. -/
+/-- Two equivalent valuations define the same point of {lean}`Spv A`. -/
 lemma ofValuation_eq_of_isEquiv {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     {Γ'₀ : Type*} [LinearOrderedCommGroupWithZero Γ'₀]
     {v₁ : Valuation A Γ₀} {v₂ : Valuation A Γ'₀} (h : v₁.IsEquiv v₂) :
     ofValuation v₁ = ofValuation v₂ :=
   ext' fun x y ↦ h x y
 
-/-- The basic open subset `Spv(A)(f/s) = {v ∈ Spv A | v(f) ≤ v(s) ∧ v(s) ≠ 0}`. -/
+/-- The basic open subset
+$`\operatorname{Spv}(A)(f/s) = \{v \in \operatorname{Spv} A \mid v(f) \le v(s) \wedge v(s) \ne 0\}`.
+-/
 def basicOpen (f s : A) : Set (Spv A) :=
   {v | v.toValuativeRel.vle f s ∧ ¬ v.toValuativeRel.vle s 0}
 
-/-- Membership in the basic open subset `Spv(A)(f/s)`, as a normal form. -/
+/-- Membership in the basic open subset $`\operatorname{Spv}(A)(f/s)`, as a normal form. -/
 @[simp]
 lemma mem_basicOpen_iff (f s : A) (v : Spv A) :
     v ∈ basicOpen f s ↔ v.toValuativeRel.vle f s ∧ ¬ v.toValuativeRel.vle s 0 := Iff.rfl
 
-/-- Scaling numerator and denominator by `t` shrinks the basic open subset:
-`Spv(A)(tf/ts) ⊆ Spv(A)(f/s)`. -/
+/-- Scaling numerator and denominator by {lean}`t` shrinks the basic open subset:
+$`\operatorname{Spv}(A)(tf/ts) \subseteq \operatorname{Spv}(A)(f/s)`. -/
 lemma basicOpen_mul_subset (t f s : A) : basicOpen (t * f) (t * s) ⊆ basicOpen f s := by
   rintro v ⟨h1, h2⟩
   have ht : ¬ v.toValuativeRel.vle t 0 :=
@@ -139,44 +153,46 @@ lemma basicOpen_mul_subset (t f s : A) : basicOpen (t * f) (t * s) ⊆ basicOpen
   · rwa [mul_comm t f, mul_comm t s] at h1
   · simpa [mul_comm s t] using v.toValuativeRel.mul_vle_mul_left hs t
 
-/-- The basic open subset for `f = s = 1` is the whole spectrum: `Spv(A)(1/1) = Spv A`.
-Not `@[simp]`: `basicOpen_one_right` together with `ValuativeRel.vle_refl` already reduces
-the left-hand side, so a `simp` attribute here would be redundant (`simpNF`). -/
+/-- The basic open subset for $`f = s = 1` is the whole spectrum:
+$`\operatorname{Spv}(A)(1/1) = \operatorname{Spv} A`. Not {attr}`@[simp]`:
+{forward}`basicOpen_one_right` together with {name}`ValuativeRel.vle_refl` already reduces the
+left-hand side, so a {tactic}`simp` attribute here would be redundant
+({name}`Batteries.Linter.simpNF`). -/
 lemma basicOpen_one : basicOpen (1 : A) 1 = Set.univ :=
   Set.eq_univ_iff_forall.mpr fun v ↦
     ⟨v.toValuativeRel.vle_refl 1, v.toValuativeRel.not_vle_one_zero⟩
 
-/-- The basic open subset for `f = s` consists of the points where `v(s) ≠ 0`:
-`Spv(A)(s/s) = {v ∈ Spv A | v(s) ≠ 0}`. -/
+/-- The basic open subset for $`f = s` consists of the points where $`v(s) \ne 0`:
+$`\operatorname{Spv}(A)(s/s) = \{v \in \operatorname{Spv} A \mid v(s) \ne 0\}`. -/
 lemma basicOpen_self (s : A) :
     basicOpen s s = {v : Spv A | ¬ v.toValuativeRel.vle s 0} :=
   Set.ext fun v ↦ ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨v.toValuativeRel.vle_refl s, h⟩⟩
 
-/-- The basic open subset at denominator `1` needs no nonvanishing clause:
-`Spv(A)(f/1) = {v ∈ Spv A | v(f) ≤ 1}`. -/
+/-- The basic open subset at denominator $`1` needs no nonvanishing clause:
+$`\operatorname{Spv}(A)(f/1) = \{v \in \operatorname{Spv} A \mid v(f) \le 1\}`. -/
 @[simp]
 lemma basicOpen_one_right (f : A) :
     basicOpen f 1 = {v : Spv A | v.toValuativeRel.vle f 1} :=
   Set.ext fun v ↦ and_iff_left v.toValuativeRel.not_vle_one_zero
 
-/-- The topology on `Spv A` generated by the basic open sets `basicOpen f s`
-for `f, s : A`. -/
+/-- The topology on {lean}`Spv A` generated by the basic open sets {name}`basicOpen` f s
+for $`f, s : A`. -/
 instance instTopologicalSpace : TopologicalSpace (Spv A) :=
   TopologicalSpace.generateFrom {U | ∃ f s : A, U = basicOpen f s}
 
-/-- Each basic open subset is open in `Spv A`. -/
+/-- Each basic open subset is open in {lean}`Spv A`. -/
 lemma isOpen_basicOpen (f s : A) : IsOpen (basicOpen f s) :=
   TopologicalSpace.isOpen_generateFrom_of_mem ⟨f, s, rfl⟩
 
-/-- The topology of `Spv A` is generated by the basic opens (the defining equation of the
+/-- The topology of {lean}`Spv A` is generated by the basic opens (the defining equation of the
 instance). -/
 lemma instTopologicalSpace_eq_generateFrom :
     (instTopologicalSpace : TopologicalSpace (Spv A))
       = TopologicalSpace.generateFrom {U | ∃ f s : A, U = basicOpen f s} := (rfl)
 
-/-- **Specialization from basic opens.** `v` specializes to `w` (that is, `w` lies in the
-closure of `v`) as soon as every basic open containing `w` contains `v`, since the basic opens
-generate the topology. -/
+/-- *Specialization from basic opens.* {lean}`v` specializes to {lean}`w` (that is, {lean}`w` lies
+in the closure of {lean}`v`) as soon as every basic open containing {lean}`w` contains {lean}`v`,
+since the basic opens generate the topology. -/
 lemma specializes_of_forall_mem_basicOpen {v w : Spv A}
     (h : ∀ f s : A, w ∈ basicOpen f s → v ∈ basicOpen f s) : v ⤳ w := by
   simp only [Specializes, TopologicalSpace.nhds_generateFrom]
@@ -184,16 +200,17 @@ lemma specializes_of_forall_mem_basicOpen {v w : Spv A}
   rintro U ⟨hwU, f, s, rfl⟩
   exact ⟨h f s hwU, f, s, rfl⟩
 
-/-- **Comparisons at a specialization hold at the generization.** If `v ⤳ w`, then
-`w(f) ≤ w(s) ≠ 0` implies `v(f) ≤ v(s)`: the basic open `Spv(A)(f/s)` contains `w`, hence `v`.
-A partial converse of `specializes_of_forall_mem_basicOpen`. -/
+/-- *Comparisons at a specialization hold at the generization.* If {lean}`v ⤳ w`, then
+$`w(f) \le w(s) \ne 0` implies $`v(f) \le v(s)`: the basic open $`\operatorname{Spv}(A)(f/s)`
+contains {lean}`w`, hence {lean}`v`. A partial converse of
+{name}`specializes_of_forall_mem_basicOpen`. -/
 lemma vle_of_specializes {v w : Spv A} (h : v ⤳ w) {f s : A}
     (hfs : w.toValuativeRel.vle f s) (hs : ¬ w.toValuativeRel.vle s 0) :
     v.toValuativeRel.vle f s :=
   (h.mem_open (isOpen_basicOpen f s) ⟨hfs, hs⟩).1
 
-/-- **Strict comparisons at a generization hold at a specialization**, provided one side is
-nonzero there: if `v ⤳ w` and `v(s) < v(f)`, then `w(s) < w(f)` unless `w(f) = w(s) = 0`. -/
+/-- *Strict comparisons at a generization hold at a specialization*, provided one side is nonzero
+there: if {lean}`v ⤳ w` and $`v(s) < v(f)`, then $`w(s) < w(f)` unless $`w(f) = w(s) = 0`. -/
 lemma vlt_of_specializes {v w : Spv A} (h : v ⤳ w) {f s : A}
     (hsf : v.toValuativeRel.vlt s f)
     (hw : ¬ w.toValuativeRel.vle s 0 ∨ ¬ w.toValuativeRel.vle f 0) :
@@ -203,9 +220,10 @@ lemma vlt_of_specializes {v w : Spv A} (h : v ⤳ w) {f s : A}
   · exact hw
   · exact fun hs ↦ hw (w.toValuativeRel.vle_trans hfs hs)
 
-/-- The valuative relation of a point is determined by its basic opens: `v(f) ≤ v(s)` holds
-iff `v` lies in `basicOpen f s`, or `s` and `f` both lie in the support — the latter being
-detected by the diagonal basic opens `basicOpen s s` and `basicOpen f f`. -/
+/-- The valuative relation of a point is determined by its basic opens: $`v(f) \le v(s)` holds iff
+{lean}`v` lies in {lean}`basicOpen f s`, or {lean}`s` and {lean}`f` both lie in the support — the
+latter being detected by the diagonal basic opens {lean}`basicOpen s s` and {lean}`basicOpen f f`.
+-/
 lemma vle_iff_mem_basicOpen_or (v : Spv A) (f s : A) :
     v.toValuativeRel.vle f s ↔
       v ∈ basicOpen f s ∨ (v ∉ basicOpen s s ∧ v ∉ basicOpen f f) := by
@@ -219,13 +237,14 @@ lemma vle_iff_mem_basicOpen_or (v : Spv A) (f s : A) :
     · exact h
     · exact v.toValuativeRel.vle_trans hf (v.toValuativeRel.zero_vle s)
 
-/-- **The sub-unit locus of a set of ring elements is closed**: demanding `v(a) < 1` at every
-`a ∈ S` cuts out a closed subset of `Spv A`. The complement is the union over `a ∈ S` of the
-basic opens `Spv(A)(1/a)` — the condition `1 ≤ v(a)` already forces `v(a) ≠ 0`, so no separate
-nonvanishing clause survives.
+/-- *The sub-unit locus of a set of ring elements is closed*: demanding $`v(a) < 1` at every
+$`a \in S` cuts out a closed subset of {lean}`Spv A`. The complement is the union over $`a \in S` of
+the basic opens $`\operatorname{Spv}(A)(1/a)` — the condition $`1 \le v(a)` already forces
+$`v(a) \ne 0`, so no separate nonvanishing clause survives.
 
-This is the closedness underlying Wedhorn's Corollary 7.12: Theorem 7.10 describes `Cont A`
-inside `Spv (A, IA)` by exactly such conditions, so `Cont A` is the trace of a closed set. -/
+This is the closedness underlying Wedhorn's Corollary 7.12: Theorem 7.10 describes
+$`\operatorname{Cont} A` inside $`\operatorname{Spv}(A, IA)` by exactly such conditions, so
+$`\operatorname{Cont} A` is the trace of a closed set. -/
 theorem isClosed_setOfPred_forall_vlt_one (S : Set A) :
     IsClosed {v : Spv A | ∀ a ∈ S, v.toValuativeRel.vlt a 1} := by
   rw [← isOpen_compl_iff]
@@ -242,7 +261,7 @@ theorem isClosed_setOfPred_forall_vlt_one (S : Set A) :
   rw [h]
   exact isOpen_biUnion fun a _ ↦ isOpen_basicOpen 1 a
 
-/-- `Spv A` is T0: inseparable points agree on every basic open, hence carry the same
+/-- {lean}`Spv A` is T0: inseparable points agree on every basic open, hence carry the same
 valuative relation. -/
 instance : T0Space (Spv A) := by
   refine ⟨fun v w h ↦ ?_⟩
@@ -255,60 +274,62 @@ section Functoriality
 
 variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
 
-/-- The contravariant map `Spv B → Spv A` induced by `φ : A →+* B`. -/
+/-- The contravariant map {lean}`Spv B → Spv A` induced by {lean}`φ : A →+* B`. -/
 def comap (φ : A →+* B) (v : Spv B) : Spv A :=
   ⟨ValuativeRel.comap φ v.toValuativeRel⟩
 
-/-- The relation of a pulled-back point compares images under `φ`. -/
+/-- The relation of a pulled-back point compares images under {lean}`φ`. -/
 @[simp]
 lemma comap_vle (φ : A →+* B) (v : Spv B) {a₁ a₂ : A} :
     (comap φ v).toValuativeRel.vle a₁ a₂ = v.toValuativeRel.vle (φ a₁) (φ a₂) :=
   propext (ValuativeRel.comap_vle φ v.toValuativeRel a₁ a₂)
 
-/-- The strict relation of a pulled-back point compares images under `φ`. -/
+/-- The strict relation of a pulled-back point compares images under {lean}`φ`. -/
 @[simp]
 lemma comap_vlt (φ : A →+* B) (v : Spv B) {a₁ a₂ : A} :
     (comap φ v).toValuativeRel.vlt a₁ a₂ = v.toValuativeRel.vlt (φ a₁) (φ a₂) :=
   propext (ValuativeRel.comap_vlt φ v.toValuativeRel a₁ a₂)
 
-/-- `comap` is compatible with `ofValuation`. -/
+/-- {name}`comap` is compatible with {name}`ofValuation`. -/
 @[simp]
 lemma comap_ofValuation {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     (φ : A →+* B) (v : Valuation B Γ₀) :
     comap φ (ofValuation v) = ofValuation (v.comap φ) :=
   ext' fun x y ↦ ValuativeRel.comap_vle φ (ValuativeRel.ofValuation v) x y
 
-/-- The preimage of `Spv(A)(f/s)` under `comap φ` is `Spv(B)(φ(f)/φ(s))`. -/
+/-- The preimage of $`\operatorname{Spv}(A)(f/s)` under {lean}`comap φ` is
+$`\operatorname{Spv}(B)(\varphi(f)/\varphi(s))`. -/
 lemma comap_preimage_basicOpen (φ : A →+* B) (f s : A) :
     comap φ ⁻¹' basicOpen f s = basicOpen (φ f) (φ s) := by
   ext v
   simp [basicOpen]
 
-/-- `comap φ` is continuous. -/
+/-- {lean}`comap φ` is continuous. -/
 lemma continuous_comap (φ : A →+* B) : Continuous (comap φ) :=
   continuous_generateFrom_iff.mpr fun _ ⟨f, s, hU⟩ ↦
     hU ▸ comap_preimage_basicOpen φ f s ▸ isOpen_basicOpen (φ f) (φ s)
 
-/-- `comap` of the identity is the identity. -/
+/-- {name}`comap` of the identity is the identity. -/
 @[simp]
 lemma comap_id : comap (RingHom.id A) = id := by
   funext v
   exact ValuationSpectrum.ext (ValuativeRel.comap_id v.toValuativeRel)
 
-/-- `comap` is contravariantly functorial: `comap (ψ ∘ φ) = comap φ ∘ comap ψ`. -/
+/-- {name}`comap` is contravariantly functorial: {lean}`comap (ψ.comp φ) = comap φ ∘ comap ψ`. -/
 @[simp]
 lemma comap_comp (φ : A →+* B) (ψ : B →+* C) :
     comap (ψ.comp φ) = comap φ ∘ comap ψ := by
   funext v
   exact ValuationSpectrum.ext (ValuativeRel.comap_comp φ ψ v.toValuativeRel)
 
-/-- Pulling back along `ψ` and then along `φ` is pulling back along `ψ.comp φ`: the pointwise
-form of `comap_comp`. Not `@[simp]`, since `comap_comp` rewrites the right side back. -/
+/-- Pulling back along {lean}`ψ` and then along {lean}`φ` is pulling back along {lean}`ψ.comp φ`:
+the pointwise form of {name}`comap_comp`. Not {attr}`@[simp]`, since {name}`comap_comp` rewrites the
+right side back. -/
 lemma comap_comap (φ : A →+* B) (ψ : B →+* C) (v : Spv C) :
     comap φ (comap ψ v) = comap (ψ.comp φ) v := by
   rw [comap_comp, Function.comp_apply]
 
-/-- `comap φ` is injective when `φ` is surjective. -/
+/-- {lean}`comap φ` is injective when {lean}`φ` is surjective. -/
 lemma comap_injective {φ : A →+* B} (hφ : Function.Surjective φ) :
     Function.Injective (comap φ) := by
   intro v₁ v₂ h
@@ -325,17 +346,17 @@ theorem comap_hom_comap_hom {X Y Z : CommRingCat} (φ : X ⟶ Y) (ψ : Y ⟶ Z) 
     comap φ.hom (comap ψ.hom w) = comap (φ ≫ ψ).hom w := by
   rw [CommRingCat.hom_comp, comap_comp, Function.comp_apply]
 
-/-- Pulling a valuation back along the identification `eqToHom` of the rings at two equal indices
-is transporting it along the equality: the two valuations are heterogeneously equal. -/
+/-- Pulling a valuation back along the identification {name}`eqToHom` of the rings at two equal
+indices is transporting it along the equality: the two valuations are heterogeneously equal. -/
 theorem comap_eqToHom_eq_iff_heq {ι : Type*} (S : ι → CommRingCat) {a b : ι} (h : a = b)
     (u : Spv (S a)) (u' : Spv (S b)) :
     u = comap (eqToHom (congrArg S h)).hom u' ↔ HEq u u' := by
   subst h
   rw [eqToHom_refl, CommRingCat.hom_id, comap_id, heq_iff_eq, id]
 
-/-- Pulling a valuation on the residue field of `B` back to `A`, along the map of residue fields
-induced by a local homomorphism `f : A → B` and then the residue map of `A`, is pulling it back to
-`B` and then along `f`. -/
+/-- Pulling a valuation on the residue field of {lean}`B` back to {lean}`A`, along the map of
+residue fields induced by a local homomorphism $`f : A \to B` and then the residue map of {lean}`A`,
+is pulling it back to {lean}`B` and then along {lean}`f`. -/
 theorem comap_residue_comap_residueFieldMap {A B : Type*} [CommRing A] [CommRing B]
     [IsLocalRing A] [IsLocalRing B] (f : A →+* B) [IsLocalHom f]
     (w : Spv (IsLocalRing.ResidueField B)) :
@@ -344,53 +365,53 @@ theorem comap_residue_comap_residueFieldMap {A B : Type*} [CommRing A] [CommRing
   rw [← Function.comp_apply (f := comap _), ← comap_comp,
     IsLocalRing.ResidueField.map_comp_residue, comap_comp, Function.comp_apply]
 
-/-- The support ideal `{a ∈ A | v(a) = 0}` of a point `v : Spv A`. -/
+/-- The support ideal $`\{a \in A \mid v(a) = 0\}` of a point {lean}`v : Spv A`. -/
 def supp (v : Spv A) : Ideal A :=
   let := v.toValuativeRel
   ValuativeRel.supp A
 
-/-- Membership in the support, as the relation `v(x) ≤ v(0)`. -/
+/-- Membership in the support, as the relation $`v(x) \le v(0)`. -/
 @[simp]
 lemma mem_supp_iff (v : Spv A) (x : A) : x ∈ v.supp ↔ v.toValuativeRel.vle x 0 :=
   let := v.toValuativeRel
   ValuativeRel.supp_def x
 
-/-- The support of a point `v : Spv A` is a prime ideal. -/
+/-- The support of a point {lean}`v : Spv A` is a prime ideal. -/
 instance instIsPrimeSupp (v : Spv A) : v.supp.IsPrime :=
   let := v.toValuativeRel
   inferInstanceAs (ValuativeRel.supp A).IsPrime
 
-/-- A positive power of `x` lies in the support of `v` exactly when `x` does, since the support is
-prime. -/
+/-- A positive power of {lean}`x` lies in the support of {lean}`v` exactly when {lean}`x` does,
+since the support is prime. -/
 lemma vle_pow_zero_iff (v : Spv A) (x : A) {n : ℕ} (hn : n ≠ 0) :
     v.toValuativeRel.vle (x ^ n) 0 ↔ v.toValuativeRel.vle x 0 := by
   rw [← mem_supp_iff, ← mem_supp_iff]
   exact Ideal.IsPrime.pow_mem_iff_mem inferInstance n (Nat.pos_of_ne_zero hn)
 
-/-- `(ofValuation v).vle x y ↔ v x ≤ v y`. -/
+/-- {lean}`(ofValuation v).toValuativeRel.vle x y ↔ v x ≤ v y`. -/
 @[simp]
 lemma vle_ofValuation {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     (v : Valuation A Γ₀) (x y : A) :
     (ofValuation v).toValuativeRel.vle x y ↔ v x ≤ v y := Iff.rfl
 
-/-- The support of `ofValuation v` equals `v.supp`. -/
+/-- The support of {lean}`ofValuation v` equals {lean}`v.supp`. -/
 @[simp]
 lemma supp_ofValuation {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     (v : Valuation A Γ₀) : (ofValuation v).supp = v.supp := by
   ext x
   simp [mem_supp_iff, Valuation.mem_supp_iff]
 
-/-- The canonical valuation associated to a point `v : Spv A`. -/
+/-- The canonical valuation associated to a point {lean}`v : Spv A`. -/
 noncomputable def valuation (v : Spv A) :
     Valuation A (@ValuativeRel.ValueGroupWithZero A _ v.toValuativeRel) :=
   @ValuativeRel.valuation A _ v.toValuativeRel
 
-/-- **`v.valuation` is `ValuativeRel.valuation` for the valuative relation of `v`.**
+/-- *{lean}`v.valuation` is {name}`ValuativeRel.valuation` for the valuative relation of {lean}`v`.*
 
 The two sides are definitionally equal, but the definition of
-`TauCeti.ValuationSpectrum.valuation` is not exposed outside this module, so a downstream module
-cannot match `v.valuation` against Mathlib's `ValuativeRel.valuation` API without this equation.
-It exists to cross that module boundary, not to abbreviate. -/
+{name}`TauCeti.ValuationSpectrum.valuation` is not exposed outside this module, so a downstream
+module cannot match {lean}`v.valuation` against Mathlib's {name}`ValuativeRel.valuation` API without
+this equation. It exists to cross that module boundary, not to abbreviate. -/
 lemma valuation_def (v : Spv A) :
     v.valuation = @ValuativeRel.valuation A _ v.toValuativeRel := (rfl)
 
@@ -402,8 +423,8 @@ lemma valuation_le_iff (v : Spv A) (x y : A) :
   ((ValuativeRel.valuation A).vle_iff_le (x := x) (y := y)).symm
 
 /-- Strict comparison under the canonical valuation of a point is the point's strict valuative
-relation — the strict sibling of `valuation_le_iff`, and the direct bridge between strict
-valuation inequalities and `vlt` hypotheses. -/
+relation — the strict sibling of {name}`valuation_le_iff`, and the direct bridge between strict
+valuation inequalities and {name}`ValuativeRel.vlt` hypotheses. -/
 @[simp]
 lemma valuation_lt_iff (v : Spv A) (x y : A) :
     v.valuation x < v.valuation y ↔ v.toValuativeRel.vlt x y :=
@@ -411,29 +432,29 @@ lemma valuation_lt_iff (v : Spv A) (x y : A) :
   ((ValuativeRel.valuation A).vlt_iff_lt (x := x) (y := y)).symm
 
 /-- Membership in a basic open subset, read through the canonical valuation of the point:
-`v ∈ Spv(A)(f/s)` iff `v(f) ≤ v(s)` and `v(s) ≠ 0`. -/
+$`v \in \operatorname{Spv}(A)(f/s)` iff $`v(f) \le v(s)` and $`v(s) \ne 0`. -/
 lemma mem_basicOpen_iff_valuation (f s : A) (v : Spv A) :
     v ∈ basicOpen f s ↔ v.valuation f ≤ v.valuation s ∧ v.valuation s ≠ 0 := by
   rw [mem_basicOpen_iff, ← valuation_le_iff, ← valuation_le_iff, map_zero, nonpos_iff_eq_zero]
 
-/-- The support of `v : Spv A` equals the support of its canonical valuation. -/
+/-- The support of {lean}`v : Spv A` equals the support of its canonical valuation. -/
 lemma supp_eq_valuation_supp (v : Spv A) : v.supp = v.valuation.supp :=
   @ValuativeRel.supp_eq_valuation_supp A _ v.toValuativeRel
 
-/-- An element lies in the support of `v : Spv A` exactly when the canonical valuation of `v`
-vanishes there. -/
+/-- An element lies in the support of {lean}`v : Spv A` exactly when the canonical valuation of
+{lean}`v` vanishes there. -/
 lemma mem_supp_iff_valuation_eq_zero (v : Spv A) (f : A) : f ∈ v.supp ↔ v.valuation f = 0 := by
   rw [supp_eq_valuation_supp, Valuation.mem_supp_iff]
 
-/-- Points of `Spv A` with the same support have canonical valuations vanishing at the same
+/-- Points of {lean}`Spv A` with the same support have canonical valuations vanishing at the same
 elements. -/
 lemma valuation_eq_zero_iff_of_supp_eq {v w : Spv A} (h : v.supp = w.supp) (f : A) :
     v.valuation f = 0 ↔ w.valuation f = 0 := by
   rw [← mem_supp_iff_valuation_eq_zero, h, mem_supp_iff_valuation_eq_zero]
 
-/-- **Generizations preserve the bound by `1`.** A generization `w` of a point `v` of `Spv A`
-bounded by `1` is bounded by `1`: each `v(f) ≤ v(1)` puts `v` in a basic open, which then
-contains `w`. -/
+/-- *Generizations preserve the bound by $`1`.* A generization {lean}`w` of a point {lean}`v` of
+{lean}`Spv A` bounded by $`1` is bounded by $`1`: each $`v(f) \le v(1)` puts {lean}`v` in a basic
+open, which then contains {lean}`w`. -/
 theorem valuation_le_one_of_specializes {v w : Spv A} (h : w ⤳ v) (hv : ∀ f, v.valuation f ≤ 1)
     (f : A) : w.valuation f ≤ 1 := by
   rw [← map_one w.valuation, valuation_le_iff]
@@ -448,31 +469,34 @@ lemma supp_comap {B : Type*} [CommRing B] (φ : A →+* B) (v : Spv B) :
     (comap φ v).supp = v.supp.comap φ :=
   Ideal.ext fun a ↦ by simp
 
-/-- If `w` pulls back to `v` along `φ`, then `w` compares images under `φ` as `v` compares the
-elements themselves. -/
+/-- If {lean}`w` pulls back to {lean}`v` along {lean}`φ`, then {lean}`w` compares images under
+{lean}`φ` as {lean}`v` compares the elements themselves. -/
 lemma valuation_map_le_iff {B : Type*} [CommRing B] {φ : A →+* B} {v : Spv A} {w : Spv B}
     (hw : comap φ w = v) (a b : A) :
     w.valuation (φ a) ≤ w.valuation (φ b) ↔ v.valuation a ≤ v.valuation b := by
   rw [valuation_le_iff, valuation_le_iff, ← hw, comap_vle]
 
-/-- If `w` pulls back to `v` along `φ`, then `w(φ a) ≤ 1` iff `v(a) ≤ 1`. -/
+/-- If {lean}`w` pulls back to {lean}`v` along {lean}`φ`, then $`w(\varphi a) \le 1` iff
+$`v(a) \le 1`. -/
 lemma valuation_map_le_one_iff {B : Type*} [CommRing B] {φ : A →+* B} {v : Spv A} {w : Spv B}
     (hw : comap φ w = v) (a : A) : w.valuation (φ a) ≤ 1 ↔ v.valuation a ≤ 1 := by
   simpa using valuation_map_le_iff hw a 1
 
-/-- If `w` pulls back to `v` along `φ`, then `w(φ a) < 1` iff `v(a) < 1`. -/
+/-- If {lean}`w` pulls back to {lean}`v` along {lean}`φ`, then $`w(\varphi a) < 1` iff $`v(a) < 1`.
+-/
 lemma valuation_map_lt_one_iff {B : Type*} [CommRing B] {φ : A →+* B} {v : Spv A} {w : Spv B}
     (hw : comap φ w = v) (a : A) : w.valuation (φ a) < 1 ↔ v.valuation a < 1 := by
   simpa [not_le] using (valuation_map_le_iff hw 1 a).not
 
-/-- If `w` pulls back to `v` along `φ`, then `w(φ a) = 0` iff `v(a) = 0`. -/
+/-- If {lean}`w` pulls back to {lean}`v` along {lean}`φ`, then $`w(\varphi a) = 0` iff $`v(a) = 0`.
+-/
 lemma valuation_map_eq_zero_iff {B : Type*} [CommRing B] {φ : A →+* B} {v : Spv A} {w : Spv B}
     (hw : comap φ w = v) (a : A) : w.valuation (φ a) = 0 ↔ v.valuation a = 0 := by
   rw [← mem_supp_iff_valuation_eq_zero, ← mem_supp_iff_valuation_eq_zero, ← hw, supp_comap,
     Ideal.mem_comap]
 
-/-- An element `b` outside a maximal ideal `𝔮` has an inverse `y` modulo `𝔮`, and
-`w(y) * w(b) = 1` at every point `w` with support `𝔮`. -/
+/-- An element {lean}`b` outside a maximal ideal $`\mathfrak{q}` has an inverse $`y` modulo
+$`\mathfrak{q}`, and $`w(y) \cdot w(b) = 1` at every point $`w` with support $`\mathfrak{q}`. -/
 lemma exists_valuation_mul_eq_one {q : Ideal A} (hq : q.IsMaximal) {b : A} (hb : b ∉ q) :
     ∃ y : A, ∀ w : Spv A, w.supp = q → w.valuation y * w.valuation b = 1 := by
   obtain ⟨y, i, hi, hyi⟩ := hq.exists_inv hb
@@ -480,19 +504,19 @@ lemma exists_valuation_mul_eq_one {q : Ideal A} (hq : q.IsMaximal) {b : A} (hb :
   rw [← map_mul, ← w.valuation.map_add_supp (y * b) (s := i)
     (by rwa [← supp_eq_valuation_supp, hw]), hyi, map_one]
 
-/-- The canonical valuation gives back the same point of `Spv`. -/
+/-- The canonical valuation gives back the same point of {lean}`Spv`. -/
 @[simp]
 lemma ofValuation_valuation (v : Spv A) : ofValuation v.valuation = v := by
   let := v.toValuativeRel
   exact ext' fun x y ↦ (ValuativeRel.valuation A).vle_iff_le.symm
 
-/-- A point of `Spv A` is the point defined by its canonical valuation restricted to its value
+/-- A point of {lean}`Spv A` is the point defined by its canonical valuation restricted to its value
 group. -/
 @[simp]
 theorem ofValuation_valuation_restrict (v : Spv A) : ofValuation v.valuation.restrict = v :=
   (ofValuation_eq_of_isEquiv v.valuation.isEquiv_restrict.symm).trans (ofValuation_valuation v)
 
-/-- The canonical valuation of the point determined by `w` is equivalent to `w`. -/
+/-- The canonical valuation of the point determined by {lean}`w` is equivalent to {lean}`w`. -/
 lemma isEquiv_valuation_ofValuation {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     (w : Valuation A Γ₀) : Valuation.IsEquiv (ofValuation w).valuation w := by
   intro x y
@@ -520,8 +544,8 @@ theorem ofValuation_comap_valuation (g : K →+* L) (W : ValuationSubring L) :
   simp [Valuation.mem_valuationSubring_iff, ValuationSubring.valuation_le_one_iff]
 
 /-- Pulling back the point of a valuation subring along a field homomorphism gives the point of
-the pulled-back valuation subring. Not `@[simp]`: `comap_ofValuation` and
-`ofValuation_comap_valuation` rewrite the left side to the right side. -/
+the pulled-back valuation subring. Not {attr}`@[simp]`: {name}`comap_ofValuation` and
+{name}`ofValuation_comap_valuation` rewrite the left side to the right side. -/
 theorem comap_ofValuation_valuation (g : K →+* L) (W : ValuationSubring L) :
     comap g (ofValuation W.valuation) = ofValuation (W.comap g).valuation := by
   rw [comap_ofValuation, ofValuation_comap_valuation]
@@ -556,16 +580,16 @@ section Quotient
 
 variable (𝔞 : Ideal A)
 
-/-- `𝔞 ≤ supp(comap(mk 𝔞, w))` for all `w : Spv (A ⧸ 𝔞)`. -/
+/-- {lean}`𝔞 ≤ (comap (Ideal.Quotient.mk 𝔞) w).supp` for all {lean}`w : Spv (A ⧸ 𝔞)`. -/
 lemma self_le_supp_comap (w : Spv (A ⧸ 𝔞)) :
     𝔞 ≤ (comap (Ideal.Quotient.mk 𝔞) w).supp :=
   fun a ha ↦ by simp [Ideal.Quotient.eq_zero_iff_mem.mpr ha]
 
-/-- Lift a point `v ∈ Spv A` with `𝔞 ≤ supp v` to `Spv (A ⧸ 𝔞)`. -/
+/-- Lift a point $`v \in \operatorname{Spv} A` with {lean}`𝔞 ≤ supp v` to {lean}`Spv (A ⧸ 𝔞)`. -/
 noncomputable def quotientLift ⦃v : Spv A⦄ (h : 𝔞 ≤ v.supp) : Spv (A ⧸ 𝔞) :=
   ofValuation (v.valuation.onQuot (v.supp_eq_valuation_supp ▸ h))
 
-/-- `comap (mk 𝔞) (quotientLift 𝔞 h) = v`. -/
+/-- {lean}`comap (Ideal.Quotient.mk 𝔞) (quotientLift 𝔞 h) = v`. -/
 @[simp]
 lemma comap_quotientLift ⦃v : Spv A⦄ (h : 𝔞 ≤ v.supp) :
     comap (Ideal.Quotient.mk 𝔞) (quotientLift 𝔞 h) = v := by
@@ -573,7 +597,7 @@ lemma comap_quotientLift ⦃v : Spv A⦄ (h : 𝔞 ≤ v.supp) :
     Valuation.onQuot_comap_eq v.valuation (v.supp_eq_valuation_supp ▸ h)]
   exact ofValuation_valuation v
 
-/-- `quotientLift 𝔞 (self_le_supp_comap 𝔞 w) = w`. -/
+/-- {lean}`quotientLift 𝔞 (self_le_supp_comap 𝔞 w) = w`. -/
 @[simp]
 lemma quotientLift_comap (w : Spv (A ⧸ 𝔞)) :
     quotientLift 𝔞 (self_le_supp_comap 𝔞 w) = w := by
@@ -584,13 +608,14 @@ lemma quotientLift_comap (w : Spv (A ⧸ 𝔞)) :
   exact (ValuativeRel.valuation A).vle_iff_le.symm.trans
     (ValuativeRel.comap_vle (Ideal.Quotient.mk 𝔞) w.toValuativeRel a₁ a₂)
 
-/-- The range of `comap (mk 𝔞)` is `{v ∈ Spv A | 𝔞 ≤ supp v}`. -/
+/-- The range of {lean}`comap (Ideal.Quotient.mk 𝔞)` is {lean}`{v : Spv A | 𝔞 ≤ v.supp}`. -/
 lemma quotientMk_comap_range :
     Set.range (comap (Ideal.Quotient.mk 𝔞)) = {v : Spv A | 𝔞 ≤ v.supp} :=
   Set.ext fun _ ↦ ⟨fun ⟨w, hw⟩ ↦ hw ▸ self_le_supp_comap 𝔞 w,
     fun h ↦ ⟨quotientLift 𝔞 h, comap_quotientLift 𝔞 h⟩⟩
 
-/-- For a surjective ring map `φ`, the range of `comap φ` is `{v ∈ Spv A | ker φ ≤ supp v}`. -/
+/-- For a surjective ring map {lean}`φ`, the range of {lean}`comap φ` is
+{lean}`{v : Spv A | RingHom.ker φ ≤ v.supp}`. -/
 lemma range_comap_of_surjective {B : Type*} [CommRing B] {φ : A →+* B}
     (hφ : Function.Surjective φ) :
     Set.range (comap φ) = {v : Spv A | RingHom.ker φ ≤ v.supp} := by
@@ -604,7 +629,7 @@ lemma range_comap_of_surjective {B : Type*} [CommRing B] {φ : A →+* B}
   rw [← quotientMk_comap_range, ← he, comap_comp, Set.range_comp, hsurj.range_eq,
     Set.image_univ]
 
-/-- `comap (mk 𝔞) : Spv (A ⧸ 𝔞) → Spv A` is a topological embedding. -/
+/-- {lean}`(comap (Ideal.Quotient.mk 𝔞) : Spv (A ⧸ 𝔞) → Spv A)` is a topological embedding. -/
 lemma isEmbedding_comap_quotientMk :
     Topology.IsEmbedding (comap (Ideal.Quotient.mk 𝔞)) where
   eq_induced := by
@@ -626,13 +651,13 @@ section Localization
 
 variable (S : Submonoid A) (B : Type*) [CommRing B] [Algebra A B] [IsLocalization S B]
 
-/-- Send `v ∈ Spv A` with `S ≤ (supp v).primeCompl` to the localization `Spv B`, where `B` is a
-localization of `A` at the submonoid `S`. -/
+/-- Send $`v \in \operatorname{Spv} A` with {lean}`S ≤ (supp v).primeCompl` to the localization
+{lean}`Spv B`, where {lean}`B` is a localization of {lean}`A` at the submonoid {lean}`S`. -/
 noncomputable def localizationComapSection (v : Spv A) (hS : S ≤ v.supp.primeCompl) : Spv B :=
   ofValuation ((v.valuation.extendToLocalization (fun _ hs ↦ Ideal.mem_primeCompl_iff.mpr
     (v.supp_eq_valuation_supp ▸ Ideal.mem_primeCompl_iff.mp (hS hs))) B))
 
-/-- `comap (algebraMap A B) (localizationComapSection S B v hS) = v`. -/
+/-- {lean}`comap (algebraMap A B) (localizationComapSection S B v hS) = v`. -/
 @[simp]
 lemma comap_localizationComapSection (v : Spv A) (hS : S ≤ v.supp.primeCompl) :
     comap (algebraMap A B) (localizationComapSection S B v hS) = v := by
@@ -644,7 +669,7 @@ lemma comap_localizationComapSection (v : Spv A) (hS : S ≤ v.supp.primeCompl) 
   rw [comap_ofValuation, key]
   exact ofValuation_valuation v
 
-/-- `S` is disjoint from `supp(comap(algebraMap, w))` for `w : Spv B`. -/
+/-- {lean}`S` is disjoint from {lean}`(comap (algebraMap A B) w).supp` for {lean}`w : Spv B`. -/
 lemma submonoid_le_supp_primeCompl_comap_algebraMap (w : Spv B) :
     S ≤ (comap (algebraMap A B) w).supp.primeCompl := by
   intro s hs hmem
@@ -652,7 +677,7 @@ lemma submonoid_le_supp_primeCompl_comap_algebraMap (w : Spv B) :
   let := w.toValuativeRel
   exact ValuativeRel.not_vle_zero_of_isUnit (IsLocalization.map_units B ⟨s, hs⟩) hmem
 
-/-- The range of `comap (algebraMap A B)` is `{v | S ≤ supp(v).primeCompl}`. -/
+/-- The range of {lean}`comap (algebraMap A B)` is {lean}`{v : Spv A | S ≤ v.supp.primeCompl}`. -/
 lemma localization_comap_range :
     Set.range (comap (algebraMap A B)) = {v : Spv A | S ≤ v.supp.primeCompl} := by
   ext v
@@ -709,25 +734,26 @@ section PrimeSpectrum
 
 /-! ### The support map to the prime spectrum -/
 
-/-- The support map `Spv A → Spec A`. -/
+/-- The support map $`\operatorname{Spv} A \to \operatorname{Spec} A`. -/
 def suppFun : Spv A → PrimeSpectrum A := fun v ↦ ⟨v.supp, inferInstance⟩
 
-/-- The prime ideal underlying `suppFun v` is the support of `v`. -/
+/-- The prime ideal underlying {lean}`suppFun v` is the support of {lean}`v`. -/
 @[simp]
 lemma suppFun_asIdeal (v : Spv A) : (suppFun v).asIdeal = v.supp := (rfl)
 
-/-- `suppFun ⁻¹' D(f) = Spv(A)(f/f)`. -/
+/-- $`\operatorname{suppFun}^{-1}(D(f)) = \operatorname{Spv}(A)(f/f)`. -/
 lemma suppFun_preimage_basicOpen (f : A) :
     suppFun ⁻¹' (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum A)) = basicOpen f f := by
   ext v
   simp [basicOpen_self, mem_supp_iff]
 
-/-- `suppFun` is continuous. -/
+/-- {name}`suppFun` is continuous. -/
 theorem continuous_suppFun : Continuous (suppFun : Spv A → PrimeSpectrum A) :=
   PrimeSpectrum.isTopologicalBasis_basic_opens.continuous_iff.mpr fun _ ⟨f, hf⟩ ↦
     hf ▸ suppFun_preimage_basicOpen f ▸ isOpen_basicOpen f f
 
-/-- `supp ∘ Spv(φ) = Spec(φ) ∘ supp`. -/
+/-- $`\mathrm{supp} \circ \mathrm{Spv}(\varphi) = \mathrm{Spec}(\varphi) \circ \mathrm{supp}`.
+-/
 theorem suppFun_comap {B : Type*} [CommRing B] (φ : A →+* B) (v : Spv B) :
     suppFun (comap φ v) = PrimeSpectrum.comap φ (suppFun v) := by
   ext; simp [mem_supp_iff, comap_vle]
@@ -735,19 +761,20 @@ theorem suppFun_comap {B : Type*} [CommRing B] (φ : A →+* B) (v : Spv B) :
 /-! ### The trivial-valuation section of the support map -/
 
 /-- The trivial-valuation section of the support map (Wedhorn, Remark 4.6): the point of
-`Spv A` given by the trivial valuation attached to a prime ideal. -/
+{lean}`Spv A` given by the trivial valuation attached to a prime ideal. -/
 noncomputable def trivialSection (p : PrimeSpectrum A) : Spv A :=
   ofValuation
     (p.asIdeal.trivialValuation : Valuation A (WithZero (Multiplicative ℤ)))
 
-/-- The defining equation of `trivialSection`: the point of the trivial valuation of `p`. -/
+/-- The defining equation of {name}`trivialSection`: the point of the trivial valuation of
+{lean}`p`. -/
 lemma trivialSection_eq_ofValuation (p : PrimeSpectrum A) :
     trivialSection p =
       ofValuation (p.asIdeal.trivialValuation : Valuation A (WithZero (Multiplicative ℤ))) := by
   rw [trivialSection]
 
-/-- The valuative relation of a trivial-valuation point: `v(f) ≤ v(s)` holds precisely
-when `f` lies in the prime or `s` does not. -/
+/-- The valuative relation of a trivial-valuation point: $`v(f) \le v(s)` holds precisely
+when {lean}`f` lies in the prime or {lean}`s` does not. -/
 @[simp]
 lemma trivialSection_vle_iff (p : PrimeSpectrum A) (f s : A) :
     (trivialSection p).toValuativeRel.vle f s ↔ f ∈ p.asIdeal ∨ s ∉ p.asIdeal := by
@@ -756,27 +783,27 @@ lemma trivialSection_vle_iff (p : PrimeSpectrum A) (f s : A) :
     Ideal.trivialValuation_apply]
   split_ifs <;> simp_all
 
-/-- `trivialSection` is a section of the support map. -/
+/-- {name}`trivialSection` is a section of the support map. -/
 @[simp]
 lemma suppFun_trivialSection (p : PrimeSpectrum A) : suppFun (trivialSection p) = p := by
   ext x
   rw [suppFun_asIdeal, trivialSection, supp_ofValuation, Valuation.mem_supp_iff,
     Ideal.trivialValuation_eq_zero_iff]
 
-/-- The support of the trivial valuation `trivialSection p` is `p`. -/
+/-- The support of the trivial valuation {lean}`trivialSection p` is {lean}`p`. -/
 @[simp]
 lemma supp_trivialSection (p : PrimeSpectrum A) : (trivialSection p).supp = p.asIdeal :=
   congrArg PrimeSpectrum.asIdeal (suppFun_trivialSection p)
 
-/-- The pullback of the trivial valuation of a prime `q` along `φ` is the trivial valuation of
-`φ⁻¹(q)`. -/
+/-- The pullback of the trivial valuation of a prime {lean}`q` along {lean}`φ` is the trivial
+valuation of $`\varphi^{-1}(q)`. -/
 @[simp]
 lemma comap_trivialSection {B : Type*} [CommRing B] (φ : A →+* B) (q : PrimeSpectrum B) :
     comap φ (trivialSection q) = trivialSection (PrimeSpectrum.comap φ q) :=
   ext' fun a a' ↦ by simp [comap_vle]
 
-/-- The preimage of a basic open under `trivialSection` is the corresponding basic open of
-the prime spectrum: `trivialSection ⁻¹' Spv(A)(f/s) = D(s)`. -/
+/-- The preimage of a basic open under {name}`trivialSection` is the corresponding basic open of
+the prime spectrum: $`\operatorname{trivialSection}^{-1}(\operatorname{Spv}(A)(f/s)) = D(s)`. -/
 lemma trivialSection_preimage_basicOpen (f s : A) :
     trivialSection ⁻¹' basicOpen f s = (PrimeSpectrum.basicOpen s : Set (PrimeSpectrum A)) := by
   ext p
@@ -785,7 +812,7 @@ lemma trivialSection_preimage_basicOpen (f s : A) :
     PrimeSpectrum.mem_basicOpen, h0, not_true_eq_false, or_false]
   tauto
 
-/-- `trivialSection` is continuous. -/
+/-- {name}`trivialSection` is continuous. -/
 lemma continuous_trivialSection :
     Continuous (trivialSection : PrimeSpectrum A → Spv A) :=
   continuous_generateFrom_iff.mpr fun _ ⟨f, s, hU⟩ ↦
@@ -795,19 +822,21 @@ lemma continuous_trivialSection :
 theorem suppFun_surjective : Function.Surjective (suppFun : Spv A → PrimeSpectrum A) :=
   fun p ↦ ⟨trivialSection p, suppFun_trivialSection p⟩
 
-/-- `trivialSection` is injective: the support of the trivial valuation of a prime is that prime. -/
+/-- {name}`trivialSection` is injective: the support of the trivial valuation of a prime is that
+prime. -/
 theorem trivialSection_injective : Function.Injective (trivialSection : PrimeSpectrum A → Spv A) :=
   Function.LeftInverse.injective suppFun_trivialSection
 
-/-- **Wedhorn, Remark 4.6(2)**: `trivialSection` is a topological embedding. Equivalently, the
-support map restricts to a homeomorphism from the subspace of trivial valuations onto `Spec A`. -/
+/-- *Wedhorn, Remark 4.6(2)*: {name}`trivialSection` is a topological embedding. Equivalently, the
+support map restricts to a homeomorphism from the subspace of trivial valuations onto
+$`\operatorname{Spec} A`. -/
 theorem isEmbedding_trivialSection :
     Topology.IsEmbedding (trivialSection : PrimeSpectrum A → Spv A) :=
   Function.LeftInverse.isEmbedding suppFun_trivialSection continuous_suppFun
     continuous_trivialSection
 
-/-- **The trivial valuations** are the points of `Spv A` taking only the values `0` and `1`: every
-element is in the support or has value exactly `1`. -/
+/-- *The trivial valuations* are the points of {lean}`Spv A` taking only the values $`0` and $`1`:
+every element is in the support or has value exactly $`1`. -/
 theorem mem_range_trivialSection_iff (v : Spv A) :
     v ∈ Set.range trivialSection ↔ ∀ a : A, v.toValuativeRel.vle a 0 ∨
       v.toValuativeRel.vle 1 a ∧ v.toValuativeRel.vle a 1 := by
@@ -830,8 +859,8 @@ theorem mem_range_trivialSection_iff (v : Spv A) :
       · exact hx.trans zero_le
       · exact hx.2.trans hy'.1
 
-/-- A point of `Spv A` bounded by `1` that is not a trivial valuation takes a value strictly
-between `0` and `1`. -/
+/-- A point of {lean}`Spv A` bounded by $`1` that is not a trivial valuation takes a value strictly
+between $`0` and $`1`. -/
 theorem exists_valuation_ne_zero_lt_one {v : Spv A} (hv : ∀ a, v.valuation a ≤ 1)
     (h : v ∉ Set.range trivialSection) : ∃ a, v.valuation a ≠ 0 ∧ v.valuation a < 1 := by
   rw [mem_range_trivialSection_iff] at h
@@ -849,8 +878,8 @@ open Set
 
 /-! ### Rational opens with a finite numerator set -/
 
-/-- **Wedhorn's `Spv(A)(T/s)`** for a finite set `T`: the points where every `t ∈ T` is
-dominated by `s`, and `s` is not in the support. -/
+/-- *Wedhorn's $`\operatorname{Spv}(A)(T/s)`* for a finite set {lean}`T`: the points where every
+$`t \in T` is dominated by {lean}`s`, and {lean}`s` is not in the support. -/
 def basicOpenFinset (T : Finset A) (s : A) : Set (Spv A) :=
   {v | (∀ t ∈ T, v.toValuativeRel.vle t s) ∧ ¬ v.toValuativeRel.vle s 0}
 
@@ -864,8 +893,9 @@ lemma basicOpenFinset_subset_basicOpen {T : Finset A} {s t : A} (ht : t ∈ T) :
     basicOpenFinset T s ⊆ basicOpen t s :=
   fun _ hv ↦ (mem_basicOpen_iff t s _).mpr ⟨hv.1 t ht, hv.2⟩
 
-/-- `Spv(A)(T/s)` is the finite intersection of the basic opens `Spv(A)(t/s)` for `t` ranging
-over `T ∪ {s}`; the extra `s` is what carries the nonvanishing clause when `T` is empty. -/
+/-- $`\operatorname{Spv}(A)(T/s)` is the finite intersection of the basic opens
+$`\operatorname{Spv}(A)(t/s)` for $`t` ranging over $`T \cup \{s\}`; the extra {lean}`s` is what
+carries the nonvanishing clause when {lean}`T` is empty. -/
 lemma basicOpenFinset_eq_biInter (T : Finset A) (s : A) :
     basicOpenFinset T s = ⋂ t ∈ insert s (T : Set A), basicOpen t s := by
   ext v
@@ -883,7 +913,7 @@ lemma isOpen_basicOpenFinset (T : Finset A) (s : A) : IsOpen (basicOpenFinset T 
 
 open scoped Classical in
 /-- Inserting the denominator among the numerators changes nothing: the extra condition it adds
-is `v s ≤ v s`. -/
+is $`v s \le v s`. -/
 @[simp]
 lemma basicOpenFinset_insert_self (T : Finset A) (s : A) :
     basicOpenFinset (insert s T) s = basicOpenFinset T s := by
@@ -893,10 +923,11 @@ lemma basicOpenFinset_insert_self (T : Finset A) (s : A) :
     fun ⟨h, hs⟩ ↦ ⟨fun t ht ↦ ht.elim (fun e ↦ e ▸ v.toValuativeRel.vle_refl s) (h t), hs⟩⟩
 
 open scoped Classical in
-/-- **Multiplying a presentation by a unit changes nothing.** If `u` is a unit, then multiplying
-every numerator and the denominator of `Spv(A)(T/s)` by `u` gives the same rational open.
+/-- *Multiplying a presentation by a unit changes nothing.* If {lean}`u` is a unit, then multiplying
+every numerator and the denominator of $`\operatorname{Spv}(A)(T/s)` by {lean}`u` gives the same
+rational open.
 
-No injectivity of `t ↦ t * u` is needed. -/
+No injectivity of $`t \mapsto t \cdot u` is needed. -/
 @[simp]
 lemma basicOpenFinset_image_mul_right (T : Finset A) (s u : A) (hu : IsUnit u) :
     basicOpenFinset (T.image fun t ↦ t * u) (s * u) = basicOpenFinset T s := by
@@ -921,8 +952,9 @@ lemma basicOpenFinset_image_mul_right (T : Finset A) (s u : A) (hu : IsUnit u) :
     exact (hmul v x s).mpr (hT x hx)
 
 open scoped Classical in
-/-- The preimage of `Spv(A)(T/s)` under `comap φ` is `Spv(B)(φ(T)/φ(s))`, the finite-numerator
-form of `comap_preimage_basicOpen`. -/
+/-- The preimage of $`\operatorname{Spv}(A)(T/s)` under {lean}`comap φ` is
+$`\operatorname{Spv}(B)(\varphi(T)/\varphi(s))`, the finite-numerator form of
+{name}`comap_preimage_basicOpen`. -/
 lemma comap_preimage_basicOpenFinset {B : Type*} [CommRing B] (φ : A →+* B) (T : Finset A)
     (s : A) :
     comap φ ⁻¹' basicOpenFinset T s = basicOpenFinset (T.image φ) (φ s) := by
@@ -933,16 +965,17 @@ lemma comap_preimage_basicOpenFinset {B : Type*} [CommRing B] (φ : A →+* B) (
     fun h ↦ ⟨fun t ht ↦ h.1 (φ t) t ht rfl, h.2⟩⟩
 
 open scoped Classical Pointwise in
-/-- **Wedhorn's step (i) in the proof of Lemma 7.5**: the rational opens are stable under finite
-intersection. Writing `Uᵢ = insert sᵢ Tᵢ` for the numerator set augmented by its own denominator,
+/-- *Wedhorn's step (i) in the proof of Lemma 7.5*: the rational opens are stable under finite
+intersection. Writing $`U_i = \operatorname{insert}(s_i, T_i)` for the numerator set augmented by
+its own denominator,
 
-```text
+```
 Spv(A)(T₁/s₁) ∩ Spv(A)(T₂/s₂) = Spv(A)(U₁U₂ / s₁s₂).
 ```
 
 The numerator sets on the right carry their own denominators, which
-`basicOpenFinset_insert_self` shows costs nothing — the same absorption `IsAdmissible` performs
-for the admissibility condition. -/
+{name}`basicOpenFinset_insert_self` shows costs nothing — the same absorption the admissibility
+predicate IsAdmissible performs for the admissibility condition. -/
 @[simp]
 lemma basicOpenFinset_inter (T₁ T₂ : Finset A) (s₁ s₂ : A) :
     basicOpenFinset T₁ s₁ ∩ basicOpenFinset T₂ s₂
@@ -977,8 +1010,8 @@ namespace ValuationSubring
 
 open TauCeti.ValuationSpectrum
 
-/-- The valuation subring of the point of `Spv K` given by a valuation subring `O` of a field `K`
-is `O`. -/
+/-- The valuation subring of the point of $`\operatorname{Spv} K` given by a valuation subring
+{lean}`O` of a field {lean}`K` is {lean}`O`. -/
 @[simp]
 theorem valuationSubring_valuation_ofValuation {K : Type*} [Field K] (O : ValuationSubring K) :
     (ofValuation O.valuation).valuation.valuationSubring = O :=

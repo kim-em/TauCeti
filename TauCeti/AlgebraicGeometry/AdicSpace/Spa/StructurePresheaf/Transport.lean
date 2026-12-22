@@ -12,57 +12,69 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.BaseChan
 import TauCeti.Topology.Sheaves.Functors
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.DenseRange
 import TauCeti.RingTheory.Huber.LocalizationTopology.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting the sheaf property along isomorphisms and completion
 
-This file compares the presentation-limit presheaves `presentationLimitPresheaf` of two
-topological rings, each with a pair of definition and a subring (the plus subring `A⁺`, `B⁺`),
-whose adic spectra correspond, and shows that one is a sheaf exactly when the other is. The plus
-subrings need not be rings of integral elements:
+This file compares the presentation-limit presheaves
+{name}`TauCeti.ValuationSpectrum.presentationLimitPresheaf` of two topological rings, each with a
+pair of definition and a subring (the plus subring $`A^+`, $`B^+`), whose adic spectra correspond,
+and shows that one is a sheaf exactly when the other is. The plus subrings need not be rings of
+integral elements:
 
-* along an isomorphism of topological rings `e : A ≃+* B`, continuous in both directions, carrying
-  `A⁺` onto `B⁺`. The pairs of definition of `A` and of `B` are arbitrary, and no condition is put
-  on `A⁺`. At the identity of `A` this compares two pairs of definition of one ring.
-* along the completion `A → Â` of a Huber ring `A` with a uniform structure, with `Â⁺` the closure
-  of the image of `A⁺`, when every element of `A⁺` is power-bounded. The pairs of definition of `A`
-  and of `Â` are arbitrary. The adic spectra are then identified by Wedhorn's Proposition 7.48
-  (`spaCompletionHomeomorph`), and `Â⟨T/s⟩` with `A⟨T/s⟩`.
+* along an isomorphism of topological rings $`e : A \simeq_{+*} B`, continuous in both directions,
+  carrying $`A^+` onto $`B^+`. The pairs of definition of $`A` and of $`B` are arbitrary, and no
+  condition is put on $`A^+`. At the identity of $`A` this compares two pairs of definition of one
+  ring.
+* along the completion {forward_lean}`A → Â` of a Huber ring $`A` with a uniform structure, with
+  $`\hat{A}^+` the closure of the image of $`A^+`, when every element of $`A^+` is power-bounded.
+  The pairs of definition of $`A` and of {forward_lean}`Â` are arbitrary. The adic spectra are then
+  identified by Wedhorn's Proposition 7.48
+  ({name}`TauCeti.ValuationSpectrum.spaCompletionHomeomorph`), and $`\hat{A}\langle T/s\rangle` with
+  $`A\langle T/s\rangle`.
 
-In both cases the presentation-limit presheaf of `(A, A⁺)` is isomorphic to the pushforward of the
+In both cases the presentation-limit presheaf of $`(A, A^+)` is isomorphic to the pushforward of the
 other along the homeomorphism of adic spectra; its components are built from the base-change maps
 between completed rational localisations of
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.BaseChange`.
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.BaseChange`.
 
-The consequences for `TauCeti.Huber.IsSheafyForEveryPresentation` are in
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SheafForEveryPresentation`.
+The consequences for
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SheafForEveryPresentation")}`TauCeti.Huber.IsSheafyForEveryPresentation`
+are in
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SheafForEveryPresentation`.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.presentationLimitPresheafIsoPushforward` : the presentation-limit
-  presheaf of `(A, A⁺)` as the pushforward of that of `(B, B⁺)`, along mutually inverse continuous
-  ring homomorphisms.
-* `TauCeti.ValuationSpectrum.spaCompletionTopHom` : the homeomorphism `Spa(Â, Â⁺) ≃ Spa(A, A⁺)`
-  as a morphism of `TopCat`.
-* `TauCeti.ValuationSpectrum.presentationLimitPresheafCompletionIso` : the presentation-limit
-  presheaf of `(A, A⁺)` as the pushforward of that of `(Â, Â⁺)` along `spaCompletionTopHom`.
-* `TauCeti.ValuationSpectrum.spaComapTopIso` : the homeomorphism of adic spectra induced by
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoPushforward` : the
+  presentation-limit presheaf of $`(A, A^+)` as the pushforward of that of $`(B, B^+)`, along
+  mutually inverse continuous ring homomorphisms.
+* {forward}`TauCeti.ValuationSpectrum.spaCompletionTopHom` : the homeomorphism
+  $`\operatorname{Spa}(\hat{A}, \hat{A}^+) \simeq \operatorname{Spa}(A, A^+)` as a morphism of
+  {name}`TopCat`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheafCompletionIso` : the
+  presentation-limit presheaf of $`(A, A^+)` as the pushforward of that of $`(\hat{A}, \hat{A}^+)`
+  along {forward (full := TauCeti.ValuationSpectrum.spaCompletionTopHom)}`spaCompletionTopHom`.
+* {forward}`TauCeti.ValuationSpectrum.spaComapTopIso` : the homeomorphism of adic spectra induced by
   mutually inverse continuous ring homomorphisms.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.presentationLimitPresheafIsoPushforward_hom_app_comp_map_comp_π`:
-  on rational opens the transport isomorphism is the base change `A⟨T/s⟩ → B⟨φ(T)/φ(s)⟩`.
-* `TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_iff_of_ringEquiv` : invariance of
-  the sheaf property under isomorphism.
-* `TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_completionPlus_iff` : invariance of
-  the sheaf property under completion.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoPushforward_hom_app_comp_map_comp_π`:
+  on rational opens the transport isomorphism is the base change
+  $`A\langle T/s\rangle \to B\langle\varphi(T)/\varphi(s)\rangle`.
+* {forward}`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_iff_of_ringEquiv` :
+  invariance of the sheaf property under isomorphism.
+* {forward}`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_completionPlus_iff` :
+  invariance of the sheaf property under completion.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition and Definition 5.51
-  (the universal property of `A⟨T/s⟩`), Proposition 7.48 (the adic spectrum of the completion) and
-  §8.1 (the structure presheaf).
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition and Definition
+  5.51 (the universal property of $`A\langle T/s\rangle`), Proposition 7.48 (the adic spectrum of
+  the completion) and §8.1 (the structure presheaf).
 -/
 
 open CategoryTheory _root_.TopologicalSpace
@@ -96,8 +108,8 @@ variable (ψ : B →+* A) (hψ : Continuous ψ) (hψφ : ∀ a, ψ (φ a) = a) (
 variable (hplus' : ∀ b ∈ Bplus, ψ b ∈ Aplus)
   (hVU : ∀ w, spaComap ψ hψ Bplus Aplus hplus' w ∈ V → w ∈ U)
 
-/-- The component at `j` of the comparison map: project to the index of `U` induced by `j`
-through `ψ`, then base change along `φ`. -/
+/-- The component at {lean}`j` of the comparison map: project to the index of {lean}`U` induced by
+{lean}`j` through {lean}`ψ`, then base change along {lean}`φ`. -/
 private noncomputable def presentationLimitLeg (j : PresentationIndex (P := P') Bplus V) :
     presentationLimit (P := P) Aplus U ⟶ j.pres.completionLocObj :=
   presentationLimitπToPresentation Aplus U
@@ -111,7 +123,7 @@ private noncomputable def presentationLimitLeg (j : PresentationIndex (P := P') 
         obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp ht
         rwa [hφψ])
 
-/-- The legs form a cone over the diagram of `V`. -/
+/-- The legs form a cone over the diagram of {lean}`V`. -/
 private theorem presentationLimitLeg_comp_restrictionHom
     {j₁ j₂ : PresentationIndex (P := P') Bplus V} (h : j₁ ⟶ j₂) :
     presentationLimitLeg (P := P) φ hφ ψ hψ hψφ hφψ hplus' hVU j₁ ≫
@@ -123,8 +135,8 @@ private theorem presentationLimitLeg_comp_restrictionHom
     Presentation.toCompletionLocTopHom_comp_restrictionHom,
     Presentation.toCompletionLocTopHom_comp_mapHom]
 
-/-- **The comparison map** `presentationLimit Aplus U ⟶ presentationLimit Bplus V` induced by
-`φ`, for `V` contained in the image of `U`: the lift of the legs. -/
+/-- *The comparison map* {lean}`presentationLimit Aplus U ⟶ presentationLimit Bplus V` induced by
+{lean}`φ`, for {lean}`V` contained in the image of {lean}`U`: the lift of the legs. -/
 private noncomputable def presentationLimitHom :
     presentationLimit (P := P) Aplus U ⟶ presentationLimit (P := P') Bplus V :=
   eqToHom (presentationIndexCone_pt Bplus V _ (presentationLimitLeg φ hφ ψ hψ hψφ hφψ hplus' hVU)
@@ -143,7 +155,7 @@ private theorem presentationLimitHom_comp_πToPresentation
   rw [presentationLimitHom, Category.assoc]
   exact presentationIndexCone_lift_comp_πToPresentation Bplus V _ _ _ j
 
-/-- **The comparison maps of `φ` and `ψ` are mutually inverse.** -/
+/-- *The comparison maps of {lean}`φ` and {lean}`ψ` are mutually inverse.* -/
 private theorem presentationLimitHom_comp_presentationLimitHom :
     presentationLimitHom (P := P) (P' := P') φ hφ ψ hψ hψφ hφψ hplus' hVU ≫
         presentationLimitHom ψ hψ φ hφ hφψ hψφ hplus hUV = 𝟙 _ := by
@@ -166,7 +178,7 @@ private theorem presentationLimitHom_comp_presentationLimitHom :
     refine (Category.id_comp _).symm.trans (eq_whisker ?_ _)
     exact (Subtype.ext (RingHom.ext hψφ)).symm
 
-/-- **The comparison maps commute with restriction.** -/
+/-- *The comparison maps commute with restriction.* -/
 @[reassoc]
 private theorem presentationLimitMap_comp_presentationLimitHom {U₁ : Opens ↥(spa Aplus)}
     {V₁ : Opens ↥(spa Bplus)} (hU : U ≤ U₁) (hV : V ≤ V₁)
@@ -192,7 +204,7 @@ private theorem presentationLimitMap_comp_presentationLimitHom {U₁ : Opens ↥
 -- `(B, B⁺)` along the homeomorphism `Spa(B, B⁺) → Spa(A, A⁺)` induced by `φ`; its components are
 -- assembled from the base-change maps `A⟨T/s⟩ → B⟨φ(T)/φ(s)⟩` of the universal property.
 
-/-- The comparison maps of `φ` and `ψ` as an isomorphism of presentation limits. -/
+/-- The comparison maps of {lean}`φ` and {lean}`ψ` as an isomorphism of presentation limits. -/
 private noncomputable def presentationLimitIso (W : Opens ↥(spa Aplus)) :
     presentationLimit (P := P) Aplus W ≅
       presentationLimit (P := P') Bplus ((Opens.map (spaComapTopHom φ hφ hplus)).obj W) where
@@ -202,14 +214,16 @@ private noncomputable def presentationLimitIso (W : Opens ↥(spa Aplus)) :
   hom_inv_id := presentationLimitHom_comp_presentationLimitHom _ _ _ _ _ _ _ _ _ _
   inv_hom_id := presentationLimitHom_comp_presentationLimitHom _ _ _ _ _ _ _ _ _ _
 
-/-- **Transport of the presentation-limit presheaf along an isomorphism.** For mutually inverse
-continuous ring homomorphisms `φ : A → B` and `ψ : B → A` carrying `A⁺` into `B⁺` and `B⁺` into
-`A⁺`, the presentation-limit presheaf of `(A, A⁺)` for a pair of definition `P` is isomorphic to
-the pushforward of that of `(B, B⁺)` for a pair of definition `P'` along the homeomorphism
-`Spa(B, B⁺) → Spa(A, A⁺)` induced by `φ`. On an open `W`, the component
-`𝒪_{Spa A}(W) → 𝒪_{Spa B}(φ⁻¹W)` is assembled from the base changes `A⟨T/s⟩ → B⟨φ(T)/φ(s)⟩` of
-the universal property. At `A = B` and `P = P'` this is the action on the structure presheaf of an
-automorphism of the pair `(A, A⁺)`. -/
+/-- *Transport of the presentation-limit presheaf along an isomorphism.* For mutually inverse
+continuous ring homomorphisms $`\varphi : A \to B` and $`\psi : B \to A` carrying $`A^+` into $`B^+`
+and $`B^+` into $`A^+`, the presentation-limit presheaf of $`(A, A^+)` for a pair of definition
+{lean}`P` is isomorphic to the pushforward of that of $`(B, B^+)` for a pair of definition
+{lean}`P'` along the homeomorphism $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)`
+induced by {lean}`φ`. On an open $`W`, the component
+$`\mathcal{O}_{\operatorname{Spa} A}(W) \to \mathcal{O}_{\operatorname{Spa} B}(\varphi^{-1}W)` is
+assembled from the base changes $`A\langle T/s\rangle \to B\langle\varphi(T)/\varphi(s)\rangle` of
+the universal property. At $`A = B` and $`P = P'` this is the action on the structure presheaf of an
+automorphism of the pair $`(A, A^+)`. -/
 noncomputable def presentationLimitPresheafIsoPushforward :
     presentationLimitPresheaf P Aplus ≅
       (TopCat.Presheaf.pushforward _ (spaComapTopHom φ hφ hplus)).obj
@@ -226,11 +240,13 @@ noncomputable def presentationLimitPresheafIsoPushforward :
         (hV := (Opens.map _).monotone (leOfHom f.unop))
         (hVU₁ := mem_of_spaComap_mem_map φ hφ hplus ψ hψ hψφ hplus' W.unop)]
 
-/-- **The transport isomorphism is the base change on rational opens.** On the sections over `W`,
-the component of `presentationLimitPresheafIsoPushforward`, restricted to an open `V ⊆ φ⁻¹W` and
-followed by the projection at an index `m` of `V`, is the projection at an index `i` of `W`
-followed by the base change `A⟨i⟩ → B⟨m⟩` of `φ`, whenever the denominator of `m` is the image of
-that of `i` and the numerators of `m` contain the images of those of `i`. -/
+/-- *The transport isomorphism is the base change on rational opens.* On the sections over
+{lean}`W`, the component of {name}`presentationLimitPresheafIsoPushforward`, restricted to an open
+$`V \subseteq \varphi^{-1}W` and followed by the projection at an index {lean}`m` of {lean}`V`, is
+the projection at an index {lean}`i` of {lean}`W` followed by the base change
+$`A\langle i\rangle \to B\langle m\rangle` of {lean}`φ`, whenever the denominator of {lean}`m` is
+the image of that of {lean}`i` and the numerators of {lean}`m` contain the images of those of
+{lean}`i`. -/
 @[reassoc]
 theorem presentationLimitPresheafIsoPushforward_hom_app_comp_map_comp_π
     {W : Opens ↥(spa Aplus)} (i : PresentationIndex (P := P) Aplus W) {V : Opens ↥(spa Bplus)}
@@ -262,31 +278,33 @@ theorem presentationLimitPresheafIsoPushforward_hom_app_comp_map_comp_π
 
 omit [IsTopologicalRing A] [IsTopologicalRing B] in
 include hψφ hφψ in
-/-- **The homeomorphism of adic spectra induced by an isomorphism**: for mutually inverse
-continuous ring homomorphisms `φ : A → B` and `ψ : B → A` carrying `A⁺` into `B⁺` and `B⁺` into
-`A⁺`, the maps `Spa(B, B⁺) → Spa(A, A⁺)` and `Spa(A, A⁺) → Spa(B, B⁺)` they induce are mutually
-inverse, as an isomorphism of `TopCat`. -/
+/-- *The homeomorphism of adic spectra induced by an isomorphism*: for mutually inverse continuous
+ring homomorphisms $`\varphi : A \to B` and $`\psi : B \to A` carrying $`A^+` into $`B^+` and $`B^+`
+into $`A^+`, the maps $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` and
+$`\operatorname{Spa}(A, A^+) \to \operatorname{Spa}(B, B^+)` they induce are mutually inverse, as an
+isomorphism of {name}`TopCat`. -/
 noncomputable def spaComapTopIso : TopCat.of ↥(spa Bplus) ≅ TopCat.of ↥(spa Aplus) :=
   TopCat.isoOfHomeo (spaComapHomeomorph φ hφ hplus ψ hψ hψφ hφψ hplus')
 
 omit [IsTopologicalRing A] [IsTopologicalRing B] in
-/-- The forward map of `spaComapTopIso` is the map of adic spectra induced by `φ`. -/
+/-- The forward map of {name}`spaComapTopIso` is the map of adic spectra induced by {lean}`φ`. -/
 @[simp]
 theorem spaComapTopIso_hom :
     (spaComapTopIso φ hφ hplus ψ hψ hψφ hφψ hplus').hom = spaComapTopHom φ hφ hplus :=
   (rfl)
 
 omit [IsTopologicalRing A] [IsTopologicalRing B] in
-/-- The inverse map of `spaComapTopIso` is the map of adic spectra induced by `ψ`. -/
+/-- The inverse map of {name}`spaComapTopIso` is the map of adic spectra induced by {lean}`ψ`. -/
 @[simp]
 theorem spaComapTopIso_inv :
     (spaComapTopIso φ hφ hplus ψ hψ hψφ hφψ hplus').inv = spaComapTopHom ψ hψ hplus' :=
   (rfl)
 
-/-- **Sheafhood of the presentation limit is invariant under isomorphism.** If `e : A ≃+* B` is an
-isomorphism of topological rings carrying `A⁺` onto `B⁺`, then the presentation-limit presheaf of
-`Spa(A, A⁺)` for a pair of definition `P` of `A` is a sheaf exactly when that of `Spa(B, B⁺)` for a
-pair of definition `P'` of `B` is. The two pairs of definition are arbitrary. -/
+/-- *Sheafhood of the presentation limit is invariant under isomorphism.* If {lean}`e : A ≃+* B` is
+an isomorphism of topological rings carrying $`A^+` onto $`B^+`, then the presentation-limit
+presheaf of $`\operatorname{Spa}(A, A^+)` for a pair of definition {lean}`P` of {lean}`A` is a sheaf
+exactly when that of $`\operatorname{Spa}(B, B^+)` for a pair of definition {lean}`P'` of {lean}`B`
+is. The two pairs of definition are arbitrary. -/
 theorem isSheaf_presentationLimitPresheaf_iff_of_ringEquiv (e : A ≃+* B) (he : Continuous e)
     (he' : Continuous e.symm) (hplus : Aplus.map (e : A →+* B) = Bplus) :
     Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Aplus)) (presentationLimitPresheaf P Aplus) ↔
@@ -305,7 +323,7 @@ theorem isSheaf_presentationLimitPresheaf_iff_of_ringEquiv (e : A ≃+* B) (he :
 
 end TauCeti.ValuationSpectrum
 
-/-! ### Maps between `A⟨T/s⟩` and `Â⟨T/s⟩` -/
+/-! ### Maps between $`A\langle T/s\rangle` and $`\hat{A}\langle T/s\rangle` -/
 
 namespace TauCeti.Huber.PairOfDefinition
 
@@ -314,7 +332,8 @@ open UniformSpace
 variable {A : Type v} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   {P : PairOfDefinition A} {P' : PairOfDefinition (Completion A)}
 
-/-- The extension `Â → A⟨p⟩` of the structure map, as a morphism of `TopCommRingCat`. -/
+/-- The extension $`\hat{A} \to A\langle p\rangle` of the structure map, as a morphism of
+{name}`TopCommRingCat`. -/
 private noncomputable def Presentation.completionExtendTopHom (p : Presentation P) :
     TopCommRingCat.of (Completion A) ⟶ p.completionLocObj.obj := by
   let _ := locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -326,7 +345,7 @@ private noncomputable def Presentation.completionExtendTopHom (p : Presentation 
         TopCommRingCat.of (Completion (Localization.Away p.den))) ≫
     eqToHom (completionLocObj_obj P p.num p.den _ p.hasDenominatorPower).symm
 
-/-- The extension of the structure map restricts to the structure map on `A`. -/
+/-- The extension of the structure map restricts to the structure map on {lean}`A`. -/
 @[reassoc]
 private theorem Presentation.coeRingHom_comp_completionExtendTopHom (p : Presentation P) :
     (⟨Completion.coeRingHom, Completion.continuous_coeRingHom⟩ :
@@ -341,9 +360,9 @@ private theorem Presentation.coeRingHom_comp_completionExtendTopHom (p : Present
   exact Subtype.ext <| RingHom.ext <|
     Completion.extensionHom_coe _ (continuous_toCompletionLoc P p.num p.den _ _)
 
-/-- The morphism `Â⟨q⟩ ⟶ A⟨p⟩` of
-`existsUnique_continuous_ringHom_comp_toCompletionLoc_eq_extensionHom`, for a presentation `q` of
-`Â` that is the image of the presentation `p` of `A`. -/
+/-- The morphism $`\hat{A}\langle q\rangle \to A\langle p\rangle` of
+{name}`existsUnique_continuous_ringHom_comp_toCompletionLoc_eq_extensionHom`, for a presentation
+{lean}`q` of {forward_lean}`Â` that is the image of the presentation {lean}`p` of {lean}`A`. -/
 private noncomputable def Presentation.completionHom (p : Presentation P) (q : Presentation P')
     (hden : q.den = p.den) (hnum : ∀ t ∈ q.num, ∃ t₀ ∈ p.num, (t₀ : Completion A) = t) :
     q.completionLocObj ⟶ p.completionLocObj := by
@@ -361,8 +380,8 @@ private noncomputable def Presentation.completionHom (p : Presentation P) (q : P
         TopCommRingCat.of (Completion (Localization.Away p.den))) ≫
       eqToHom (completionLocObj_obj P p.num p.den _ _).symm)
 
-/-- `Presentation.completionHom` carries the structure map of `q` to the extension of that of
-`p`. -/
+/-- {name}`Presentation.completionHom` carries the structure map of {lean}`q` to the extension of
+that of {lean}`p`. -/
 @[reassoc]
 private theorem Presentation.toCompletionLocTopHom_comp_completionHom (p : Presentation P)
     (q : Presentation P') (hden : q.den = p.den)
@@ -396,13 +415,13 @@ variable {A : Type v} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTop
   {Aplus : Subring A}
 
 variable (Aplus) in
-/-- The homeomorphism `Spa(Â, Â⁺) ≃ Spa(A, A⁺)` of Wedhorn's Proposition 7.48, as a morphism of
-`TopCat`. -/
+/-- The homeomorphism $`\operatorname{Spa}(\hat{A}, \hat{A}^+) \simeq \operatorname{Spa}(A, A^+)` of
+Wedhorn's Proposition 7.48, as a morphism of {name}`TopCat`. -/
 noncomputable abbrev spaCompletionTopHom :
     TopCat.of ↥(spa (completionPlus Aplus)) ⟶ TopCat.of ↥(spa Aplus) :=
   (TopCat.isoOfHomeo (spaCompletionHomeomorph Aplus)).hom
 
-/-- Membership in the preimage of an open under `spaCompletionTopHom` is membership of the
+/-- Membership in the preimage of an open under {name}`spaCompletionTopHom` is membership of the
 pullback along the completion map. -/
 private theorem mem_map_spaCompletionTopHom {U : Opens ↥(spa Aplus)}
     {w : ↥(spa (completionPlus Aplus))} :
@@ -414,8 +433,8 @@ private theorem mem_map_spaCompletionTopHom {U : Opens ↥(spa Aplus)}
 
 variable {U : Opens ↥(spa Aplus)}
 
-/-- An index of `U` induces, through the completion map, an index of the preimage of `U` in
-`Spa(Â, Â⁺)`. -/
+/-- An index of {lean}`U` induces, through the completion map, an index of the preimage of {lean}`U`
+in $`\operatorname{Spa}(\hat{A}, \hat{A}^+)`. -/
 private noncomputable abbrev PresentationIndex.completion (i : PresentationIndex (P := P) Aplus U) :
     PresentationIndex (P := P') (completionPlus Aplus)
       ((Opens.map (spaCompletionTopHom Aplus)).obj U) :=
@@ -425,8 +444,9 @@ private noncomputable abbrev PresentationIndex.completion (i : PresentationIndex
     (fun _ ha ↦ map_mem_completionPlus ha) (fun _ hw ↦ mem_map_spaCompletionTopHom.mpr hw) i
 
 open scoped Classical in
-/-- A containment of the rational subsets of `Spa(Â, Â⁺)` induced by two presentations of `A`
-is a containment of their rational subsets of `Spa(A, A⁺)`. -/
+/-- A containment of the rational subsets of $`\operatorname{Spa}(\hat{A}, \hat{A}^+)` induced by
+two presentations of {lean}`A` is a containment of their rational subsets of
+$`\operatorname{Spa}(A, A^+)`. -/
 private theorem rationalSubset_subset_of_image_subset {T T' : Finset A} {s s' : A}
     (h : rationalSubset (completionPlus Aplus) (T'.image Completion.coeRingHom)
         (Completion.coeRingHom s') ⊆
@@ -445,8 +465,8 @@ private theorem rationalSubset_subset_of_image_subset {T T' : Finset A} {s s' : 
     h <| mem_spaBasicOpen.mpr <| (key T' s').mp <| mem_spaBasicOpen.mp hv
 
 open scoped Classical in
-/-- Every index of the preimage of `U` in `Spa(Â, Â⁺)` presents the same rational subset as the
-index induced by some index of `U`. -/
+/-- Every index of the preimage of {lean}`U` in $`\operatorname{Spa}(\hat{A}, \hat{A}^+)` presents
+the same rational subset as the index induced by some index of {lean}`U`. -/
 private theorem exists_presentationIndex_rationalSubset_eq
     (j : PresentationIndex (P := P') (completionPlus Aplus)
       ((Opens.map (spaCompletionTopHom Aplus)).obj U)) :
@@ -475,7 +495,8 @@ private theorem exists_presentationIndex_rationalSubset_eq
     rwa [Set.inter_eq_right.mpr (rationalSubset_subset_spa _ _ _),
       Set.inter_eq_right.mpr (rationalSubset_subset_spa _ _ _)] at h'
 
-/-- An index of `U` whose induced index presents the same rational subset of `Spa(Â, Â⁺)` as `j`. -/
+/-- An index of {lean}`U` whose induced index presents the same rational subset of
+$`\operatorname{Spa}(\hat{A}, \hat{A}^+)` as {lean}`j`. -/
 private noncomputable def PresentationIndex.descend
     (j : PresentationIndex (P := P') (completionPlus Aplus)
       ((Opens.map (spaCompletionTopHom Aplus)).obj U)) :
@@ -491,8 +512,9 @@ private theorem PresentationIndex.rationalSubset_descend
   rw [PresentationIndex.map_pres_num, PresentationIndex.map_pres_den]
   exact (exists_presentationIndex_rationalSubset_eq j).choose_spec
 
-/-- The component at an index `i` of `U` of the comparison map from the completed side: project to
-the induced index, then descend from `Â⟨T/s⟩` to `A⟨T/s⟩`. -/
+/-- The component at an index {lean}`i` of {lean}`U` of the comparison map from the completed side:
+project to the induced index, then descend from $`\hat{A}\langle T/s\rangle` to
+$`A\langle T/s\rangle`. -/
 private noncomputable def presentationLimitCompletionLeg (i : PresentationIndex (P := P) Aplus U) :
     presentationLimit (P := P') (completionPlus Aplus)
         ((Opens.map (spaCompletionTopHom Aplus)).obj U) ⟶ i.pres.completionLocObj :=
@@ -505,8 +527,9 @@ private noncomputable def presentationLimitCompletionLeg (i : PresentationIndex 
       exact ⟨t₀, ht₀, rfl⟩
 
 variable (P') in
-/-- The component at an index `j` of the preimage of `U` of the comparison map to the completed
-side: project to the descended index, base change along `A → Â`, then compare rational subsets. -/
+/-- The component at an index {lean}`j` of the preimage of {lean}`U` of the comparison map to the
+completed side: project to the descended index, base change along {forward_lean}`A → Â`, then
+compare rational subsets. -/
 private noncomputable def presentationLimitDescendLeg
     (hAplus' : ∀ ⦃a⦄, a ∈ completionPlus Aplus → IsPowerBounded a)
     (j : PresentationIndex (P := P') (completionPlus Aplus)
@@ -521,7 +544,7 @@ private noncomputable def presentationLimitDescendLeg
         exact Finset.mem_image_of_mem _ ht) ≫
     homOfRationalSubsetSubset (completionPlus Aplus) hAplus' (j.rationalSubset_descend).le
 
-/-- The legs from the completed side form a cone over the diagram of `U`. -/
+/-- The legs from the completed side form a cone over the diagram of {lean}`U`. -/
 private theorem presentationLimitCompletionLeg_comp_restrictionHom
     {i₁ i₂ : PresentationIndex (P := P) Aplus U} (h : i₁ ⟶ i₂) :
     presentationLimitCompletionLeg (P' := P') i₁ ≫ Presentation.restrictionHom h.le =
@@ -545,7 +568,7 @@ private theorem presentationLimitCompletionLeg_comp_restrictionHom
     Presentation.toCompletionLocTopHom_comp_restrictionHom]
   exact (Presentation.coeRingHom_comp_completionExtendTopHom _).symm
 
-/-- The legs to the completed side form a cone over the diagram of the preimage of `U`. -/
+/-- The legs to the completed side form a cone over the diagram of the preimage of {lean}`U`. -/
 private theorem presentationLimitDescendLeg_comp_restrictionHom
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (hAplus' : ∀ ⦃a⦄, a ∈ completionPlus Aplus → IsPowerBounded a)
@@ -566,8 +589,8 @@ private theorem presentationLimitDescendLeg_comp_restrictionHom
       toCompletionLocTopHom_comp_homOfRationalSubsetSubset,
       Presentation.toCompletionLocTopHom_comp_restrictionHom]
 
-/-- The comparison map from the completed side, `𝒪_{Â}(V) ⟶ 𝒪_A(U)` for `V` the preimage of
-`U`: the lift of the legs `presentationLimitCompletionLeg`. -/
+/-- The comparison map from the completed side, $`\mathcal{O}_{\hat{A}}(V) \to \mathcal{O}_A(U)` for
+$`V` the preimage of {lean}`U`: the lift of the legs {name}`presentationLimitCompletionLeg`. -/
 private noncomputable def presentationLimitCompletionHom (U : Opens ↥(spa Aplus)) :
     presentationLimit (P := P') (completionPlus Aplus)
         ((Opens.map (spaCompletionTopHom Aplus)).obj U) ⟶ presentationLimit (P := P) Aplus U :=
@@ -585,8 +608,8 @@ private theorem presentationLimitCompletionHom_comp_πToPresentation
   exact presentationIndexCone_lift_comp_πToPresentation Aplus U _ _ _ i
 
 variable (P') in
-/-- The comparison map to the completed side, `𝒪_A(U) ⟶ 𝒪_{Â}(V)` for `V` the preimage of `U`:
-the lift of the legs `presentationLimitDescendLeg`. -/
+/-- The comparison map to the completed side, $`\mathcal{O}_A(U) \to \mathcal{O}_{\hat{A}}(V)` for
+$`V` the preimage of {lean}`U`: the lift of the legs {name}`presentationLimitDescendLeg`. -/
 private noncomputable def presentationLimitDescendHom
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (hAplus' : ∀ ⦃a⦄, a ∈ completionPlus Aplus → IsPowerBounded a) (U : Opens ↥(spa Aplus)) :
@@ -609,7 +632,7 @@ private theorem presentationLimitDescendHom_comp_πToPresentation
   rw [presentationLimitDescendHom, Category.assoc]
   exact presentationIndexCone_lift_comp_πToPresentation _ _ _ _ _ j
 
-/-- **The comparison maps with the completed side are mutually inverse**, on `𝒪_A(U)`. -/
+/-- *The comparison maps with the completed side are mutually inverse*, on $`\mathcal{O}_A(U)`. -/
 private theorem presentationLimitDescendHom_comp_presentationLimitCompletionHom
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (hAplus' : ∀ ⦃a⦄, a ∈ completionPlus Aplus → IsPowerBounded a) :
@@ -632,7 +655,8 @@ private theorem presentationLimitDescendHom_comp_presentationLimitCompletionHom
       Presentation.toCompletionLocTopHom_comp_completionHom]
     exact (Presentation.coeRingHom_comp_completionExtendTopHom _).symm
 
-/-- **The comparison maps with the completed side are mutually inverse**, on `𝒪_{Â}(V)`. -/
+/-- *The comparison maps with the completed side are mutually inverse*, on
+$`\mathcal{O}_{\hat{A}}(V)`. -/
 private theorem presentationLimitCompletionHom_comp_presentationLimitDescendHom
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (hAplus' : ∀ ⦃a⦄, a ∈ completionPlus Aplus → IsPowerBounded a) :
@@ -662,7 +686,7 @@ private theorem presentationLimitCompletionHom_comp_presentationLimitDescendHom
     Presentation.toCompletionLocTopHom_comp_mapHom_assoc,
     toCompletionLocTopHom_comp_homOfRationalSubsetSubset]
 
-/-- **The comparison map to the completed side commutes with restriction.** -/
+/-- *The comparison map to the completed side commutes with restriction.* -/
 @[reassoc]
 private theorem presentationLimitMap_comp_presentationLimitDescendHom
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
@@ -689,11 +713,13 @@ private theorem presentationLimitMap_comp_presentationLimitDescendHom
       toCompletionLocTopHom_comp_homOfRationalSubsetSubset]
 
 variable (P P') in
-/-- **The structure presheaf is invariant under completion.** If `A⁺` consists of power-bounded
-elements and `Â⁺` is the closure of its image in the completion `Â`, the presentation-limit
-presheaf of `(A, A⁺)` for a pair of definition `P` of `A` is the pushforward of that of `(Â, Â⁺)`,
-for a pair of definition `P'` of `Â`, along the homeomorphism `Spa(Â, Â⁺) ≃ Spa(A, A⁺)`
-(`spaCompletionTopHom`). -/
+/-- *The structure presheaf is invariant under completion.* If $`A^+` consists of power-bounded
+elements and $`\hat{A}^+` is the closure of its image in the completion {forward_lean}`Â`, the
+presentation-limit presheaf of $`(A, A^+)` for a pair of definition {lean}`P` of {lean}`A` is the
+pushforward of that of $`(\hat{A}, \hat{A}^+)`, for a pair of definition {lean}`P'` of
+{forward_lean}`Â`, along the homeomorphism
+$`\operatorname{Spa}(\hat{A}, \hat{A}^+) \simeq \operatorname{Spa}(A, A^+)`
+({name}`spaCompletionTopHom`). -/
 noncomputable def presentationLimitPresheafCompletionIso
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) :
     presentationLimitPresheaf P Aplus ≅ (TopCat.Presheaf.pushforward _
@@ -715,10 +741,11 @@ noncomputable def presentationLimitPresheafCompletionIso
 
 omit [IsHuberRing A] in
 variable (P P') in
-/-- **Sheafhood of the presentation limit is invariant under completion.** If `A⁺` consists of
-power-bounded elements and `Â⁺` is the closure of its image in the completion `Â`, the
-presentation-limit presheaf of `Spa(Â, Â⁺)` for a pair of definition `P'` of `Â` is a sheaf exactly
-when that of `Spa(A, A⁺)` for a pair of definition `P` of `A` is. -/
+/-- *Sheafhood of the presentation limit is invariant under completion.* If $`A^+` consists of
+power-bounded elements and $`\hat{A}^+` is the closure of its image in the completion
+{forward_lean}`Â`, the presentation-limit presheaf of $`\operatorname{Spa}(\hat{A}, \hat{A}^+)` for
+a pair of definition {lean}`P'` of {forward_lean}`Â` is a sheaf exactly when that of
+$`\operatorname{Spa}(A, A^+)` for a pair of definition {lean}`P` of {lean}`A` is. -/
 theorem isSheaf_presentationLimitPresheaf_completionPlus_iff
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) :
     Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa (completionPlus Aplus)))

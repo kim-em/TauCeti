@@ -11,56 +11,74 @@ public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Pair.Polydisc
 
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Integral
 import TauCeti.RingTheory.Huber.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affinoid relative torus inside the relative closed polydisc
 
-Given a Huber pair `S = (A, A⁺)` and `n : ℕ`, the *relative torus locus*
-`TauCeti.Huber.Pair.torusLocus S n` inside `Spa(A⟨T₁, …, Tₙ⟩, A⁺⟨T₁, …, Tₙ⟩)` is the rational
-subset `R({1} / (T₁ ⋯ Tₙ))` where the product of the coordinate variables has valuation at least
-`1`. Since every coordinate variable `Tᵢ` already lies in `S.polydiscPlus n` and therefore satisfies
-`v(Tᵢ) ≤ 1` on `spa (S.polydiscPlus n)`, the single inequality `1 ≤ v(T₁ ⋯ Tₙ)` forces `v(Tᵢ) = 1`
-for every `i : Fin n` simultaneously (`TauCeti.Huber.Pair.mem_torusLocus_iff_forall_one_vle` and
-`TauCeti.Huber.Pair.mem_torusLocus_iff_forall_valuation_eq_one`). At `n = 0` the empty product is
-`1` and `S.torusLocus 0 = spa (S.polydiscPlus 0)`.
+Given a Huber pair $`S = (A, A^+)` and $`n : \mathbb{N}`, the _relative torus locus_
+{forward}`TauCeti.Huber.Pair.torusLocus` applied to $`S` and $`n` inside
+$`\operatorname{Spa}(A\langle T_1, \ldots, T_n\rangle, A^+\langle T_1, \ldots, T_n\rangle)` is the
+rational subset $`R(\{1\} / (T_1 \cdots T_n))` where the product of the coordinate variables has
+valuation at least $`1`. Since every coordinate variable $`T_i` already lies in
+$`\operatorname{polydiscPlus}(S, n)` and therefore satisfies $`v(T_i) \le 1` on
+{name}`TauCeti.ValuationSpectrum.spa` of {name}`TauCeti.Huber.Pair.polydiscPlus` applied to $`S` and
+$`n`, the single inequality $`1 \le v(T_1 \cdots T_n)` forces $`v(T_i) = 1` for every
+{forward_lean (ns := TauCeti.Huber)}`(i : Fin n)` simultaneously
+({forward}`TauCeti.Huber.Pair.mem_torusLocus_iff_forall_one_vle` and
+{forward}`TauCeti.Huber.Pair.mem_torusLocus_iff_forall_valuation_eq_one`). At $`n = 0` the empty
+product is $`1` and
+$`\operatorname{torusLocus}(S, 0) = \operatorname{spa}(\operatorname{polydiscPlus}(S, 0))`.
 
-For a morphism `h : Pair.Hom (S.polydisc n) U` into a complete Hausdorff Huber pair `U = (C, C⁺)`,
-`h.spaComap` maps `spa U.plus` into `S.torusLocus n` if and only if each coordinate image
-`h(Tᵢ) ∈ C` is a unit whose inverse also lies in `C⁺` (`TauCeti.Huber.Pair.mem_torusLocus_iff`),
-equivalently a unit of the ring `C⁺`. Combining this characterization with the universal property of
-`S.polydisc n` identifies morphisms `S.polydisc n → U` over `z : Pair.Hom S U` factoring through
-the torus locus with `n`-tuples in `(U.plus)ˣ` (`TauCeti.Huber.Pair.polydisc.torusHomEquiv`).
+For a morphism $`h`, a {name}`TauCeti.Huber.Pair.Hom` from {name}`TauCeti.Huber.Pair.polydisc` of
+$`S` and $`n` to $`U` into a complete Hausdorff Huber pair $`U = (C, C^+)`,
+{name}`TauCeti.Huber.Pair.Hom.spaComap` of $`h` maps {name}`TauCeti.ValuationSpectrum.spa` of
+{name}`TauCeti.Huber.Pair.plus` of $`U` into {forward}`TauCeti.Huber.Pair.torusLocus` of $`S` and
+$`n` if and only if each coordinate image $`h(T_i) \in C` is a unit whose inverse also lies in
+$`C^+` ({forward}`TauCeti.Huber.Pair.mem_torusLocus_iff`), equivalently a unit of the ring $`C^+`.
+Combining this characterization with the universal property of $`\operatorname{polydisc}(S, n)`
+identifies morphisms $`\operatorname{polydisc}(S, n) \to U` over $`z`, a
+{name}`TauCeti.Huber.Pair.Hom` from $`S` to $`U` factoring through the torus locus with $`n`-tuples
+in $`(C^+)^\times` ({forward}`TauCeti.Huber.Pair.polydisc.torusHomEquiv`).
 
-Translating coordinates by `a : Fin n → S.plus` via `TauCeti.Huber.Pair.polydisc.taylorHom` gives
-automorphisms of `S.polydisc n` over `S`. In dimension `1`, the unit circle `S.torusLocus 1`
-(`|T| = 1`) and its translate by `1` (`|T + 1| = 1`) cover the whole relative closed unit disc
-`spa (S.polydiscPlus 1)` (`TauCeti.Huber.Pair.torusLocus_union_preimage_taylorHom_eq_spa`), since
-`1 = (T + 1) - T` prevents both `|T| < 1` and `|T + 1| < 1` at any nonarchimedean valuation. None
-of the results in this file require completeness, Hausdorffness, or a uniform structure on the base
-ring `A`.
+Translating coordinates by $`a : \operatorname{Fin}(n) \to A^+` via
+{name}`TauCeti.Huber.Pair.polydisc.taylorHom` gives automorphisms of
+$`\operatorname{polydisc}(S, n)` over $`S`. In dimension $`1`, the unit circle
+$`\operatorname{torusLocus}(S, 1)` ($`|T| = 1`) and its translate by $`1` ($`|T + 1| = 1`) cover the
+whole relative closed unit disc {name}`TauCeti.ValuationSpectrum.spa` of
+{name}`TauCeti.Huber.Pair.polydiscPlus` applied to $`S` and $`1`
+({forward}`TauCeti.Huber.Pair.torusLocus_union_preimage_taylorHom_eq_spa`), since $`1 = (T + 1) - T`
+prevents both $`|T| < 1` and $`|T + 1| < 1` at any nonarchimedean valuation. None of the results in
+this file require completeness, Hausdorffness, or a uniform structure on the base ring $`A`.
 
 ## Main definitions
 
-* `TauCeti.Huber.Pair.torusLocus`: the rational subset `R({1} / (∏ᵢ Tᵢ))` inside
-  `spa (S.polydiscPlus n)`.
-* `TauCeti.Huber.Pair.polydisc.torusHomEquiv`: bijection between morphisms `S.polydisc n → U` over
-  `z : Pair.Hom S U` landing in `S.torusLocus n` and unit tuples `Fin n → (U.plus)ˣ`.
+* {forward}`TauCeti.Huber.Pair.torusLocus`: the rational subset $`R(\{1\} / (\prod_i T_i))` inside
+  {name}`TauCeti.ValuationSpectrum.spa` of {name}`TauCeti.Huber.Pair.polydiscPlus` applied to $`S`
+  and $`n`.
+* {forward}`TauCeti.Huber.Pair.polydisc.torusHomEquiv`: bijection between morphisms
+  $`\operatorname{polydisc}(S, n) \to U` over $`z`, a {name}`TauCeti.Huber.Pair.Hom` from $`S` to
+  $`U` landing in $`\operatorname{torusLocus}(S, n)` and unit tuples
+  $`\operatorname{Fin}(n) \to (U^+)^\times`.
 
 ## Main results
 
-* `TauCeti.Huber.Pair.mem_torusLocus_iff_forall_one_vle` and
-  `TauCeti.Huber.Pair.mem_torusLocus_iff_forall_valuation_eq_one`: coordinatewise characterization
-  of points in `S.torusLocus n`.
-* `TauCeti.Huber.Pair.mem_torusLocus_iff`: pullback characterization of morphisms into a complete
-  Hausdorff Huber pair landing in `S.torusLocus n`.
-* `TauCeti.Huber.Pair.torusLocus_union_preimage_taylorHom_eq_spa`: the two-torus open cover
-  `spa (S.polydiscPlus 1) = S.torusLocus 1 ∪ comap (T ↦ T + 1) ⁻¹' S.torusLocus 1`.
+* {forward}`TauCeti.Huber.Pair.mem_torusLocus_iff_forall_one_vle` and
+  {forward}`TauCeti.Huber.Pair.mem_torusLocus_iff_forall_valuation_eq_one`: coordinatewise
+  characterization of points in {forward}`TauCeti.Huber.Pair.torusLocus` of $`S` and $`n`.
+* {forward}`TauCeti.Huber.Pair.mem_torusLocus_iff`: pullback characterization of morphisms into a
+  complete Hausdorff Huber pair landing in {forward}`TauCeti.Huber.Pair.torusLocus` of $`S` and
+  $`n`.
+* {forward}`TauCeti.Huber.Pair.torusLocus_union_preimage_taylorHom_eq_spa`: the two-torus open cover
+  $`\operatorname{spa}(\operatorname{polydiscPlus}(S, 1)) = \operatorname{torusLocus}(S, 1) \cup \operatorname{comap}(T \mapsto T + 1)^{-1}(\operatorname{torusLocus}(S, 1))`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], §7.3 and Lemma 8.1.
-* P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343v3, §24, Proposition 24.4.
-* P. Scholze, *On torsion in the cohomology of locally symmetric varieties*, Ann. of Math. (2)
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], §7.3 and Lemma 8.1.
+* P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343v3, §24, Proposition 24.4.
+* P. Scholze, _On torsion in the cohomology of locally symmetric varieties_, Ann. of Math. (2)
   182 (2015), 945–1066, §4, Example 4.4.
 -/
 
@@ -74,31 +92,33 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
 
 /-! ### The torus locus and its pointwise description -/
 
-/-- **The relative torus locus inside `Spa(A⟨T₁, …, Tₙ⟩, A⁺⟨T₁, …, Tₙ⟩)`**: the rational subset
-`R({1} / (T₁ ⋯ Tₙ))` where every coordinate variable has valuation `1`. -/
+/-- *The relative torus locus inside
+$`\operatorname{Spa}(A\langle T_1, \ldots, T_n\rangle, A^+\langle T_1, \ldots, T_n\rangle)`*: the
+rational subset $`R(\{1\} / (T_1 \cdots T_n))` where every coordinate variable has valuation $`1`.
+-/
 noncomputable def Pair.torusLocus (S : Pair A) (n : ℕ) :
     Set (Spv (restrictedMvPowerSeriesCompletion n A)) :=
   rationalSubset (Pair.polydiscPlus S n) {1} (∏ i, Pair.polydiscVar n A i)
 
-/-- Unfolding equation for `TauCeti.Huber.Pair.torusLocus`. -/
+/-- Unfolding equation for {name}`TauCeti.Huber.Pair.torusLocus`. -/
 theorem Pair.torusLocus_def (S : Pair A) (n : ℕ) :
     S.torusLocus n =
       rationalSubset (Pair.polydiscPlus S n) {1} (∏ i, Pair.polydiscVar n A i) :=
   (rfl)
 
-/-- Every point of `S.torusLocus n` lies in `spa (S.polydiscPlus n)`. -/
+/-- Every point of {lean}`S.torusLocus n` lies in {lean}`spa (S.polydiscPlus n)`. -/
 theorem Pair.torusLocus_subset_spa (S : Pair A) (n : ℕ) :
     S.torusLocus n ⊆ spa (S.polydiscPlus n) :=
   rationalSubset_subset_spa _ _ _
 
-/-- The preimage of `S.torusLocus n` in `spa (S.polydiscPlus n)` is open. -/
+/-- The preimage of {lean}`S.torusLocus n` in {lean}`spa (S.polydiscPlus n)` is open. -/
 theorem Pair.isOpen_val_preimage_torusLocus (S : Pair A) (n : ℕ) :
     IsOpen (((↑) : spa (S.polydiscPlus n) → Spv (restrictedMvPowerSeriesCompletion n A)) ⁻¹'
       S.torusLocus n) :=
   isOpen_val_preimage_rationalSubset _ _ _
 
-/-- In zero variables, the empty product of coordinates is `1` and the torus locus is the whole
-adic spectrum `spa (S.polydiscPlus 0)`. -/
+/-- In zero variables, the empty product of coordinates is $`1` and the torus locus is the whole
+adic spectrum {lean}`spa (S.polydiscPlus 0)`. -/
 @[simp]
 theorem Pair.torusLocus_zero (S : Pair A) :
     S.torusLocus 0 = spa (S.polydiscPlus 0) := by
@@ -110,9 +130,10 @@ theorem Pair.torusLocus_zero (S : Pair A) :
         obtain rfl : t = 1 := Finset.mem_singleton.mp ht
         simp)
 
-/-- **Coordinatewise characterization of `S.torusLocus n` by inequalities**: a point of
-`Spv (A⟨T₁, …, Tₙ⟩)` lies in `S.torusLocus n` if and only if it lies in `spa (S.polydiscPlus n)`
-and satisfies `1 ≤ᵥ Tᵢ` for every `i : Fin n`. -/
+/-- *Coordinatewise characterization of {lean}`S.torusLocus n` by inequalities*: a point of
+$`\operatorname{Spv}(A\langle T_1, \ldots, T_n\rangle)` lies in {lean}`S.torusLocus n` if and only
+if it lies in {lean}`spa (S.polydiscPlus n)` and satisfies $`1 \le_v T_i` for every
+{forward_lean (ns := TauCeti.Huber)}`(i : Fin n)`. -/
 theorem Pair.mem_torusLocus_iff_forall_one_vle (S : Pair A) {n : ℕ}
     {v : Spv (restrictedMvPowerSeriesCompletion n A)} :
     v ∈ S.torusLocus n ↔
@@ -148,9 +169,9 @@ theorem Pair.mem_torusLocus_iff_forall_one_vle (S : Pair A) {n : ℕ}
     obtain rfl : t = 1 := Finset.mem_singleton.mp ht
     exact hprod
 
-/-- **Coordinatewise characterization of `S.torusLocus n` by valuation equalities**: a point lies
-in `S.torusLocus n` if and only if it lies in `spa (S.polydiscPlus n)` and every coordinate `Tᵢ`
-has valuation `1`. -/
+/-- *Coordinatewise characterization of {lean}`S.torusLocus n` by valuation equalities*: a point
+lies in {lean}`S.torusLocus n` if and only if it lies in {lean}`spa (S.polydiscPlus n)` and every
+coordinate $`T_i` has valuation $`1`. -/
 theorem Pair.mem_torusLocus_iff_forall_valuation_eq_one (S : Pair A) {n : ℕ}
     {v : Spv (restrictedMvPowerSeriesCompletion n A)} :
     v ∈ S.torusLocus n ↔
@@ -162,7 +183,7 @@ theorem Pair.mem_torusLocus_iff_forall_valuation_eq_one (S : Pair A) {n : ℕ}
   exact ⟨fun h1 ↦ le_antisymm (valuation_le_one_of_mem_spa hv
     (S.polydiscVar_mem_polydiscPlus n i)) h1, fun h ↦ h.ge⟩
 
-/-- No point in `S.torusLocus n` can contain any coordinate `Tᵢ` in its support. -/
+/-- No point in {lean}`S.torusLocus n` can contain any coordinate $`T_i` in its support. -/
 theorem Pair.notMem_torusLocus_of_mem_supp (S : Pair A) {n : ℕ}
     {v : Spv (restrictedMvPowerSeriesCompletion n A)} {i : Fin n}
     (hsupp : Pair.polydiscVar n A i ∈ v.supp) :
@@ -175,9 +196,10 @@ theorem Pair.notMem_torusLocus_of_mem_supp (S : Pair A) {n : ℕ}
 
 /-! ### Universal property of the relative torus and the two-torus cover -/
 
-/-- If every coordinate `h(Tᵢ)` of a Huber-pair morphism `h : S.polydisc n → U` is a unit whose
-inverse lies in `U.plus`, then `h.spaComap` lands in `S.torusLocus n` (with no completeness or
-Hausdorffness hypothesis on `U`). -/
+/-- If every coordinate $`h(T_i)` of a Huber-pair morphism
+$`h : \operatorname{polydisc}(S, n) \to U` is a unit whose inverse lies in {lean}`U.plus`, then
+{lean}`h.spaComap` lands in {lean}`S.torusLocus n` (with no completeness or Hausdorffness hypothesis
+on {lean}`U`). -/
 theorem Pair.spaComap_mem_torusLocus_of_forall_exists_unit {C : Type*} [CommRing C]
     [TopologicalSpace C] [IsTopologicalRing C] [IsHuberRing C]
     (S : Pair A) {U : Pair C} (n : ℕ)
@@ -205,9 +227,10 @@ section CompleteTarget
 variable {C : Type*} [CommRing C] [UniformSpace C] [IsUniformAddGroup C] [IsTopologicalRing C]
   [IsHuberRing C] [CompleteSpace C] [T0Space C]
 
-/-- **Characterization of morphisms into a complete Hausdorff Huber pair factoring through
-`S.torusLocus n`**: `h.spaComap` maps every point of `spa U.plus` into `S.torusLocus n` if and only
-if each `h(Tᵢ)` is a unit of `C` whose inverse lies in `U.plus`. -/
+/-- *Characterization of morphisms into a complete Hausdorff Huber pair factoring through
+{lean}`S.torusLocus n`*: {lean}`h.spaComap` maps every point of {lean}`spa U.plus` into
+{lean}`S.torusLocus n` if and only if each $`h(T_i)` is a unit of {lean}`C` whose inverse lies in
+{lean}`U.plus`. -/
 theorem Pair.mem_torusLocus_iff
     (S : Pair A) {U : Pair C} (n : ℕ) (h : Pair.Hom (Pair.polydisc S n) U) :
     (∀ v : spa U.plus, (h.spaComap v).val ∈ Pair.torusLocus S n) ↔
@@ -247,8 +270,9 @@ theorem Pair.mem_torusLocus_iff
       _ = 1 := hs.mul_val_inv
   exact ⟨⟨h.toRingHom (Pair.polydiscVar n A i), r, hmul, mul_comm _ r ▸ hmul⟩, rfl, hr_plus⟩
 
-/-- **Morphisms `S.polydisc n → U` over `z : Pair.Hom S U` whose `spaComap` lands in
-`S.torusLocus n` correspond bijectively to `n`-tuples of units `(U.plus)ˣ`.** -/
+/-- *Morphisms $`\operatorname{polydisc}(S, n) \to U` over {lean}`z : Pair.Hom S U` whose
+{name}`spaComap` lands in {lean}`S.torusLocus n` correspond bijectively to {lean}`n`-tuples of units
+{lean}`(U.plus)ˣ`.* -/
 noncomputable def Pair.polydisc.torusHomEquiv {S : Pair A}
     {U : Pair C} (z : Pair.Hom S U) (n : ℕ) :
     {h : Pair.Hom (S.polydisc n) U //
@@ -299,9 +323,9 @@ end CompleteTarget
 
 /-! ### The two-torus cover of the relative closed unit disc -/
 
-/-- **The two-torus cover of the relative closed unit disc** (Scholze, *Étale cohomology of
-diamonds*, Proposition 24.4): the relative closed unit disc `spa (S.polydiscPlus 1)` is covered by
-the unit torus `S.torusLocus 1` (`|T| = 1`) and its translate by `1` (`|T + 1| = 1`). -/
+/-- *The two-torus cover of the relative closed unit disc* (Scholze, *Étale cohomology of diamonds*,
+Proposition 24.4): the relative closed unit disc {lean}`spa (S.polydiscPlus 1)` is covered by the
+unit torus {lean}`S.torusLocus 1` ($`|T| = 1`) and its translate by $`1` ($`|T + 1| = 1`). -/
 theorem Pair.torusLocus_union_preimage_taylorHom_eq_spa (S : Pair A) :
     spa (S.polydiscPlus 1) =
       S.torusLocus 1 ∪

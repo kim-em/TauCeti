@@ -15,109 +15,125 @@ import TauCeti.RingTheory.Huber.Continuous.PowerBounded
 import TauCeti.RingTheory.Valuation.LtAddSubgroup
 import Mathlib.RingTheory.Valuation.RankOne
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss points of the closed unit disc
 
-Let `K` be a nontrivially normed nonarchimedean field and `K⟨T⟩` the one-variable restricted
-power series ring, the coordinate ring of the closed unit disc `closedPolydisc 1 K`. For a radius
-`0 < r ≤ 1` the *Gauss norm*
+Let $`K` be a nontrivially normed nonarchimedean field and $`K\langle T\rangle` the one-variable
+restricted power series ring, the coordinate ring of the closed unit disc
+$`\operatorname{closedPolydisc}(1, K)`. For a radius $`0 < r \le 1` the _Gauss norm_
 
-```text
+```
 |f|_r = sup_n ‖aₙ‖ rⁿ,    f = ∑ aₙ Tⁿ,
 ```
 
-is a multiplicative ultrametric norm on `K⟨T⟩`, hence a valuation. It is continuous and at most
-one on the power-bounded elements, so it defines a point `η_r` of the closed unit disc. At `r = 1`
-this is the Gauss point of the disc; for `r < 1` it is the Gauss norm of the disc of radius `r`
-about the origin, one of the points of Wedhorn's Example 7.57. The valuation and its
+is a multiplicative ultrametric norm on $`K\langle T\rangle`, hence a valuation. It is continuous
+and at most one on the power-bounded elements, so it defines a point $`\eta_r` of the closed unit
+disc. At $`r = 1` this is the Gauss point of the disc; for $`r < 1` it is the Gauss norm of the disc
+of radius $`r` about the origin, one of the points of Wedhorn's Example 7.57. The valuation and its
 continuity need only a normed commutative ring with multiplicative ultrametric norm in place of
-`K`; the bound on power-bounded elements uses nonzero constants of small norm.
+$`K`; the bound on power-bounded elements uses nonzero constants of small norm.
 
-When `K` is complete, these points are not classical: the support of `η_r` is trivial, while the
-classical point at `a` kills `T - a`. Distinct radii give distinct points by comparing
-powers of `T` with constants. The file does not treat Wedhorn's classification of all points of
-the disc; the Gauss points of discs about other centres are `TauCeti.ValuationSpectrum.discPoint`.
+When $`K` is complete, these points are not classical: the support of $`\eta_r` is trivial, while
+the classical point at $`a` kills $`T - a`. Distinct radii give distinct points by comparing powers
+of $`T` with constants. The file does not treat Wedhorn's classification of all points of the disc;
+the Gauss points of discs about other centres are
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.DiscPoint")}`TauCeti.ValuationSpectrum.discPoint`.
 
-Next to each Gauss point `η_r` sit the refined points `η_{r⁻}` and `η_{r⁺}`, the Gauss norms at a
-radius infinitesimally below and above `r`. They are defined by the valuations
-`f ↦ (|f|_r, -s)` and `f ↦ (|f|_r, s)` with values in `ℝ≥0ˣ ×ₗ ℤ`, where `s` is the first,
-respectively the last, degree in which `f` attains `|f|_r`
-(`TauCeti.PowerSeries.gaussValuationBelow` and `TauCeti.PowerSeries.gaussValuationAbove`). They
-are continuous because they refine `η_r`, and `η_{r⁻}` lies in the closed disc for `0 < r ≤ 1`,
-`η_{r⁺}` for `0 < r < 1`; at `r = 1` the valuation just above `r` gives `T` a value larger than
-`1`. When `r` is the norm of an element of `K`, the three points `η_r`, `η_{r⁻}` and `η_{r⁺}` are
-pairwise distinct, and both `η_{r⁻}` and `η_{r⁺}` are specializations of `η_r`. When `K` is
-algebraically closed and `r ∈ |K^×|`, these are the points of type (5) centred at the origin in
-the description of the disc in Wedhorn's Example 7.57; for radii outside `|K^×|` the refined
-valuations need not differ from `η_r`.
+Next to each Gauss point $`\eta_r` sit the refined points $`\eta_{r^-}` and $`\eta_{r^+}`, the Gauss
+norms at a radius infinitesimally below and above $`r`. They are defined by the valuations
+$`f \mapsto (|f|_r, -s)` and $`f \mapsto (|f|_r, s)` with values in
+$`\mathbb{R}_{\ge 0}^\times \times_\ell \mathbb{Z}`, where $`s` is the first, respectively the last,
+degree in which $`f` attains $`|f|_r` ({name}`TauCeti.PowerSeries.gaussValuationBelow` and
+{name}`TauCeti.PowerSeries.gaussValuationAbove`). They are continuous because they refine $`\eta_r`,
+and $`\eta_{r^-}` lies in the closed disc for $`0 < r \le 1`, $`\eta_{r^+}` for $`0 < r < 1`; at
+$`r = 1` the valuation just above $`r` gives $`T` a value larger than $`1`. When $`r` is the norm of
+an element of $`K`, the three points $`\eta_r`, $`\eta_{r^-}` and $`\eta_{r^+}` are pairwise
+distinct, and both $`\eta_{r^-}` and $`\eta_{r^+}` are specializations of $`\eta_r`. When $`K` is
+algebraically closed and $`r \in |K^\times|`, these are the points of type (5) centred at the origin
+in the description of the disc in Wedhorn's Example 7.57; for radii outside $`|K^\times|` the
+refined valuations need not differ from $`\eta_r`.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.closedDiscGaussValuation`: the Gauss norm at radius `r` as a valuation
-  on `R⟨T⟩` with values in `ℝ≥0`, for a normed commutative ring `R` with multiplicative ultrametric
-  norm.
-* `TauCeti.ValuationSpectrum.gaussPoint`: the point `η_r` of the closed unit disc.
-* `TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove` and
-  `TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow`: the Gauss valuations just above and
-  just below `r` on `R⟨T⟩`, with values in `ℝ≥0ˣ ×ₗ ℤ`.
-* `TauCeti.ValuationSpectrum.gaussPointAbove` and `TauCeti.ValuationSpectrum.gaussPointBelow`:
-  the points `η_{r⁺}` and `η_{r⁻}` of the closed unit disc.
+* {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuation`: the Gauss norm at radius $`r` as a
+  valuation on $`R\langle T\rangle` with values in $`\mathbb{R}\ge0`, for a normed commutative ring
+  $`R` with multiplicative ultrametric norm.
+* {forward}`TauCeti.ValuationSpectrum.gaussPoint`: the point $`\eta_r` of the closed unit disc.
+* {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove` and
+  {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow`: the Gauss valuations just
+  above and just below $`r` on $`R\langle T\rangle`, with values in
+  $`\mathbb{R}_{\ge 0}^\times \times_\ell \mathbb{Z}`.
+* {forward}`TauCeti.ValuationSpectrum.gaussPointAbove` and
+  {forward}`TauCeti.ValuationSpectrum.gaussPointBelow`: the points $`\eta_{r^+}` and $`\eta_{r^-}`
+  of the closed unit disc.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.coe_closedDiscGaussValuation`: the valuation is `sup_n ‖aₙ‖ rⁿ`;
-  it takes the value `‖a‖` on the constant `a`, `r` on the variable, and `max r ‖a‖` on `T - a`
-  (`TauCeti.ValuationSpectrum.coe_closedDiscGaussValuation_weightedX_sub_weightedC`).
-* `TauCeti.ValuationSpectrum.closedDiscGaussValuation_le_closedDiscGaussValuation_of_le` and
-  `TauCeti.ValuationSpectrum.tendsto_closedDiscGaussValuation`: the valuation is monotone and right
-  continuous in the radius.
-* `TauCeti.ValuationSpectrum.isContinuous_closedDiscGaussValuation` and
-  `TauCeti.ValuationSpectrum.closedDiscGaussValuation_le_one_of_isPowerBounded`: the two
+* {forward}`TauCeti.ValuationSpectrum.coe_closedDiscGaussValuation`: the valuation is
+  $`\sup_n \|a_n\| r^n`; it takes the value $`\|a\|` on the constant $`a`, $`r` on the variable, and
+  $`\max r \|a\|` on $`T - a`
+  ({forward}`TauCeti.ValuationSpectrum.coe_closedDiscGaussValuation_weightedX_sub_weightedC`).
+* {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuation_le_closedDiscGaussValuation_of_le`
+  and {forward}`TauCeti.ValuationSpectrum.tendsto_closedDiscGaussValuation`: the valuation is
+  monotone and right continuous in the radius.
+* {forward}`TauCeti.ValuationSpectrum.isContinuous_closedDiscGaussValuation` and
+  {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuation_le_one_of_isPowerBounded`: the two
   conditions for membership in the closed unit disc.
-* `TauCeti.ValuationSpectrum.gaussPoint_vle_iff`: `η_r` compares elements by their Gauss norms.
-* `TauCeti.ValuationSpectrum.supp_gaussPoint`: the support of `η_r` is trivial.
-* `TauCeti.ValuationSpectrum.gaussPoint_ne_classicalPoint`: for complete `K`, `η_r` is not a
-  classical point.
-* `TauCeti.ValuationSpectrum.gaussPoint_inj`: distinct radii give distinct points.
-* `TauCeti.ValuationSpectrum.isContinuous_closedDiscGaussValuationAbove`,
-  `TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_le_one_of_isPowerBounded` and their
-  `Below` analogues: the conditions for membership in the closed unit disc.
-* `TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_weightedX_le_iff` and
-  `TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow_weightedC_le_iff`: just above `r` the
-  variable `T` is at most a constant `c` exactly when `r < ‖c‖`, and just below `r` a constant `c`
-  is at most `T` exactly when `‖c‖ < r`. The complementary comparisons are
-  `TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_weightedC_le_iff` (`c ≤ T` exactly when
-  `‖c‖ ≤ r`) and `TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow_weightedX_le_iff`
-  (`T ≤ c` exactly when `r ≤ ‖c‖`). Just above `r`, constants compare by their norms
-  (`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_weightedC_le_weightedC_iff`).
-* `TauCeti.ValuationSpectrum.gaussPointAbove_ne_gaussPoint`,
-  `TauCeti.ValuationSpectrum.gaussPointBelow_ne_gaussPoint` and
-  `TauCeti.ValuationSpectrum.gaussPointBelow_ne_gaussPointAbove`: for `r` the norm of an element
-  of `K`, the three points at radius `r` are pairwise distinct.
-* `TauCeti.ValuationSpectrum.gaussPointAbove_inj` and
-  `TauCeti.ValuationSpectrum.gaussPointBelow_inj`: distinct radii give distinct points `η_{r⁺}`,
-  respectively `η_{r⁻}`.
-* `TauCeti.ValuationSpectrum.gaussPoint_specializes_of_lt`: a point of `Spv K⟨T⟩` whose valuation
-  refines the Gauss norm of radius `r` lies in the closure of `η_r`.
-* `TauCeti.ValuationSpectrum.gaussPoint_specializes_gaussPointAbove` and
-  `TauCeti.ValuationSpectrum.gaussPoint_specializes_gaussPointBelow`: `η_{r⁺}` and `η_{r⁻}` lie in
-  the closure of `η_r`.
-* `TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_weightedC_mul_weightedX_pow_le` and
-  its `Below` analogue: every monomial `aₙ Tⁿ` of a series is at most the series, just above and
-  just below `r`.
-* `TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_weightedX_add_weightedC` and
-  `TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow_weightedX_add_weightedC`: the shifted
-  variable `T + c` has the value of `T` just above `r` when `‖c‖ ≤ r`, and just below `r` when
-  `‖c‖ < r`. With the monomial bounds these make the two valuations invariant under translation
-  (`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_taylorHom`).
+* {forward}`TauCeti.ValuationSpectrum.gaussPoint_vle_iff`: $`\eta_r` compares elements by their
+  Gauss norms.
+* {forward}`TauCeti.ValuationSpectrum.supp_gaussPoint`: the support of $`\eta_r` is trivial.
+* {forward}`TauCeti.ValuationSpectrum.gaussPoint_ne_classicalPoint`: for complete $`K`, $`\eta_r` is
+  not a classical point.
+* {forward}`TauCeti.ValuationSpectrum.gaussPoint_inj`: distinct radii give distinct points.
+* {forward}`TauCeti.ValuationSpectrum.isContinuous_closedDiscGaussValuationAbove`,
+  {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_le_one_of_isPowerBounded` and
+  their analogues below $`r`,
+  {forward}`TauCeti.ValuationSpectrum.isContinuous_closedDiscGaussValuationBelow` and
+  {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow_le_one_of_isPowerBounded`: the
+  conditions for membership in the closed unit disc.
+* {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_weightedX_le_iff` and
+  {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow_weightedC_le_iff`: just above
+  $`r` the variable $`T` is at most a constant $`c` exactly when $`r < \|c\|`, and just below $`r` a
+  constant $`c` is at most $`T` exactly when $`\|c\| < r`. The complementary comparisons are
+  {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_weightedC_le_iff` ($`c \le T`
+  exactly when $`\|c\| \le r`) and
+  {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow_weightedX_le_iff` ($`T \le c`
+  exactly when $`r \le \|c\|`). Just above $`r`, constants compare by their norms
+  ({forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_weightedC_le_weightedC_iff`).
+* {forward}`TauCeti.ValuationSpectrum.gaussPointAbove_ne_gaussPoint`,
+  {forward}`TauCeti.ValuationSpectrum.gaussPointBelow_ne_gaussPoint` and
+  {forward}`TauCeti.ValuationSpectrum.gaussPointBelow_ne_gaussPointAbove`: for $`r` the norm of an
+  element of $`K`, the three points at radius $`r` are pairwise distinct.
+* {forward}`TauCeti.ValuationSpectrum.gaussPointAbove_inj` and
+  {forward}`TauCeti.ValuationSpectrum.gaussPointBelow_inj`: distinct radii give distinct points
+  $`\eta_{r^+}`, respectively $`\eta_{r^-}`.
+* {forward}`TauCeti.ValuationSpectrum.gaussPoint_specializes_of_lt`: a point of
+  $`\operatorname{Spv} K\langle T\rangle` whose valuation refines the Gauss norm of radius $`r` lies
+  in the closure of $`\eta_r`.
+* {forward}`TauCeti.ValuationSpectrum.gaussPoint_specializes_gaussPointAbove` and
+  {forward}`TauCeti.ValuationSpectrum.gaussPoint_specializes_gaussPointBelow`: $`\eta_{r^+}` and
+  $`\eta_{r^-}` lie in the closure of $`\eta_r`.
+* {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_weightedC_mul_weightedX_pow_le`
+  and its analogue below $`r`,
+  {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow_weightedC_mul_weightedX_pow_le`:
+  every monomial $`a_n T^n` of a series is at most the series, just above and just below $`r`.
+* {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_weightedX_add_weightedC` and
+  {forward}`TauCeti.ValuationSpectrum.closedDiscGaussValuationBelow_weightedX_add_weightedC`: the
+  shifted variable $`T + c` has the value of $`T` just above $`r` when $`\|c\| \le r`, and just
+  below $`r` when $`\|c\| < r`. With the monomial bounds these make the two valuations invariant
+  under translation
+  ({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.DiscPoint")}`TauCeti.ValuationSpectrum.closedDiscGaussValuationAbove_taylorHom`).
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 7.57.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), Example 2.20, for the points of
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 7.57.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), Example 2.20, for the points of
   type (5).
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §5.1, for the Gauss norm on
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §5.1, for the Gauss norm on
   restricted power series.
 -/
 
@@ -132,8 +148,8 @@ section NormedRing
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [NonarchimedeanRing R] {r : ℝ}
 
-/-- `R⟨T⟩` sits inside the ring of power series restricted at any radius `r` with `|r| ≤ 1`, after
-renaming its variable from `Fin 1` to `Unit`. -/
+/-- $`R\langle T\rangle` sits inside the ring of power series restricted at any radius {lean}`r`
+with $`|r| \le 1`, after renaming its variable from {lean}`Fin 1` to {name}`Unit`. -/
 private noncomputable def toRestrictedSubring (hr : |r| ≤ 1) :
     weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight →+*
       PowerSeries.IsRestricted.subring (R := R) r :=
@@ -173,7 +189,8 @@ private theorem toRestrictedSubring_weightedX (hr : |r| ≤ 1) :
   rw [toRestrictedSubring, RingHom.comp_apply, Subring.coe_inclusion]
   exact coe_weightedRestrictedSubringOneEquiv_weightedX
 
-/-- The weighted coefficients of `f ∈ R⟨T⟩` are its coefficients as a restricted series. -/
+/-- The weighted coefficients of $`f \in R\langle T\rangle` are its coefficients as a restricted
+series. -/
 private theorem coeff_toRestrictedSubring (hr : |r| ≤ 1)
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight)
     (n : ℕ) :
@@ -237,15 +254,16 @@ private theorem coe_toRestrictedSubring_weightedX' (hr : |r| ≤ 1) :
 
 variable [NormMulClass R] [NormOneClass R]
 
-/-- **The Gauss valuation of radius `r` on `R⟨T⟩`**, for `0 < r ≤ 1`: the valuation
-`f ↦ sup_n ‖aₙ‖ rⁿ` with values in `ℝ≥0`, where `aₙ` is the coefficient of `Tⁿ` in `f`. -/
+/-- *The Gauss valuation of radius {lean}`r` on $`R\langle T\rangle`*, for $`0 < r \le 1`: the
+valuation $`f \mapsto \sup_n \|a_n\| r^n` with values in $`\mathbb{R}\ge0`, where $`a_n` is the
+coefficient of $`T^n` in $`f`. -/
 noncomputable def closedDiscGaussValuation (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     Valuation (weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R))
       isWeightFamily_one_weight) ℝ≥0 :=
   (TauCeti.PowerSeries.gaussValuation hr₀).comap
     (toRestrictedSubring ((abs_of_pos hr₀).trans_le hr₁))
 
-/-- The Gauss valuation of radius `r` is the supremum of the weighted coefficient norms. -/
+/-- The Gauss valuation of radius {lean}`r` is the supremum of the weighted coefficient norms. -/
 theorem coe_closedDiscGaussValuation (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight) :
     (closedDiscGaussValuation hr₀ hr₁ f : ℝ) =
@@ -255,7 +273,8 @@ theorem coe_closedDiscGaussValuation (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     TauCeti.PowerSeries.coe_gaussValuation, coe_toRestrictedSubring, PowerSeries.gaussNorm_eq,
     PowerSeries.coeff_rename, Subsingleton.elim (finOneEquiv.symm ()) 0]
 
-/-- Every weighted coefficient norm `‖aₙ‖ rⁿ` of `f` is bounded by its Gauss valuation. -/
+/-- Every weighted coefficient norm $`\|a_n\| r^n` of {lean}`f` is bounded by its Gauss valuation.
+-/
 theorem norm_coeff_mul_pow_le_closedDiscGaussValuation (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight)
     (n : ℕ) :
@@ -268,7 +287,8 @@ theorem norm_coeff_mul_pow_le_closedDiscGaussValuation (hr₀ : 0 < r) (hr₁ : 
       (TauCeti.PowerSeries.hasGaussNorm_of_isRestricted
         (toRestrictedSubring ((abs_of_pos hr₀).trans_le hr₁) f).property) n)
 
-/-- A common bound on the coefficient norms of `f` bounds its Gauss valuation, since `r ≤ 1`. -/
+/-- A common bound on the coefficient norms of {lean}`f` bounds its Gauss valuation, since
+$`r \le 1`. -/
 theorem closedDiscGaussValuation_le_of_forall_norm_coeff_le (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight}
     {ε : ℝ} (h : ∀ ν, ‖MvPowerSeries.coeff ν (f : MvPowerSeries (Fin 1) R)‖ ≤ ε) :
@@ -277,8 +297,8 @@ theorem closedDiscGaussValuation_le_of_forall_norm_coeff_le (hr₀ : 0 < r) (hr�
   exact ciSup_le fun n ↦
     (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ hr₀.le hr₁)).trans (h _)
 
-/-- **The Gauss valuation is monotone in the radius**: for `0 < r ≤ s ≤ 1`, the Gauss norm of
-radius `r` is at most the Gauss norm of radius `s`. -/
+/-- *The Gauss valuation is monotone in the radius*: for $`0 < r \le s \le 1`, the Gauss norm of
+radius {lean}`r` is at most the Gauss norm of radius {lean}`s`. -/
 theorem closedDiscGaussValuation_le_closedDiscGaussValuation_of_le {s : ℝ} (hr₀ : 0 < r)
     (hr₁ : r ≤ 1) (hs₁ : s ≤ 1) (hrs : r ≤ s)
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight) :
@@ -290,8 +310,8 @@ theorem closedDiscGaussValuation_le_closedDiscGaussValuation_of_le {s : ℝ} (hr
   simpa only [closedDiscGaussValuation, Valuation.comap_apply,
     TauCeti.PowerSeries.coe_gaussValuation, coe_toRestrictedSubring] using h
 
-/-- **The Gauss valuation is right continuous in the radius**: if radii `tₙ ∈ [r, 1]` tend to
-`r > 0`, the Gauss norms of radius `tₙ` tend to the Gauss norm of radius `r`. -/
+/-- *The Gauss valuation is right continuous in the radius*: if radii $`t_n \in [r, 1]` tend to
+$`r > 0`, the Gauss norms of radius $`t_n` tend to the Gauss norm of radius {lean}`r`. -/
 theorem tendsto_closedDiscGaussValuation {t : ℕ → ℝ} (hr₀ : 0 < r) (hrt : ∀ n, r ≤ t n)
     (ht₁ : ∀ n, t n ≤ 1) (ht : Filter.Tendsto t Filter.atTop (nhds r))
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight) :
@@ -310,7 +330,7 @@ theorem closedDiscGaussValuation_weightedC (hr₀ : 0 < r) (hr₁ : r ≤ 1) (a 
       (weightedC (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight a) = ‖a‖₊ := by
   simp [closedDiscGaussValuation, toRestrictedSubring_weightedC]
 
-/-- The powers of a nonzero constant `c` have nonzero Gauss norm. -/
+/-- The powers of a nonzero constant {lean}`c` have nonzero Gauss norm. -/
 theorem closedDiscGaussValuation_weightedC_pow_pos (hr₀ : 0 < r) (hr₁ : r ≤ 1) {c : R}
     (hc : c ≠ 0) (n : ℕ) :
     0 < closedDiscGaussValuation hr₀ hr₁
@@ -318,7 +338,7 @@ theorem closedDiscGaussValuation_weightedC_pow_pos (hr₀ : 0 < r) (hr₁ : r �
   rw [map_pow, closedDiscGaussValuation_weightedC]
   exact pow_pos (nnNorm_pos.2 hc) n
 
-/-- Multiplying by a constant of norm larger than `1` strictly increases a nonzero Gauss norm. -/
+/-- Multiplying by a constant of norm larger than $`1` strictly increases a nonzero Gauss norm. -/
 theorem closedDiscGaussValuation_lt_mul_weightedC (hr₀ : 0 < r) (hr₁ : r ≤ 1) {d : R}
     (hd : 1 < ‖d‖)
     {f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight}
@@ -328,7 +348,7 @@ theorem closedDiscGaussValuation_lt_mul_weightedC (hr₀ : 0 < r) (hr₁ : r ≤
   rw [map_mul, closedDiscGaussValuation_weightedC]
   exact lt_mul_of_one_lt_right hf (by rwa [← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one])
 
-/-- The Gauss valuation of radius `r` takes the value `r` on the variable. -/
+/-- The Gauss valuation of radius {lean}`r` takes the value {lean}`r` on the variable. -/
 @[simp]
 theorem coe_closedDiscGaussValuation_weightedX (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     (closedDiscGaussValuation hr₀ hr₁
@@ -337,7 +357,8 @@ theorem coe_closedDiscGaussValuation_weightedX (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     TauCeti.PowerSeries.gaussValuation_X]
   rfl
 
-/-- The variable `T` and a constant `c` of norm `r` have the same Gauss norm at radius `r`. -/
+/-- The variable $`T` and a constant {lean}`c` of norm {lean}`r` have the same Gauss norm at radius
+{lean}`r`. -/
 theorem closedDiscGaussValuation_weightedX_eq_weightedC (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {c : R} (hc : ‖c‖ = r) :
     closedDiscGaussValuation hr₀ hr₁
@@ -346,8 +367,8 @@ theorem closedDiscGaussValuation_weightedX_eq_weightedC (hr₀ : 0 < r) (hr₁ :
   NNReal.eq <| by rw [coe_closedDiscGaussValuation_weightedX, closedDiscGaussValuation_weightedC,
     coe_nnNorm, hc]
 
-/-- The powers of `T` and of a constant `c` of norm `r` have the same Gauss norm `rⁿ` at
-radius `r`. -/
+/-- The powers of $`T` and of a constant {lean}`c` of norm {lean}`r` have the same Gauss norm $`r^n`
+at radius {lean}`r`. -/
 theorem closedDiscGaussValuation_weightedX_pow (hr₀ : 0 < r) (hr₁ : r ≤ 1) {c : R}
     (hc : ‖c‖ = r) (n : ℕ) :
     closedDiscGaussValuation hr₀ hr₁
@@ -355,9 +376,9 @@ theorem closedDiscGaussValuation_weightedX_pow (hr₀ : 0 < r) (hr₁ : r ≤ 1)
       closedDiscGaussValuation hr₀ hr₁ (weightedC _ isWeightFamily_one_weight c ^ n) := by
   rw [map_pow, map_pow, closedDiscGaussValuation_weightedX_eq_weightedC hr₀ hr₁ hc]
 
-/-- The Gauss valuation of radius `r` takes the value `max r ‖a‖` on `T - a`: the coefficients
-`-a` and `1` of `T - a` give the lower bounds `‖a‖` and `r`, and the ultrametric inequality the
-upper bound. -/
+/-- The Gauss valuation of radius {lean}`r` takes the value {lean}`max r ‖a‖` on $`T - a`: the
+coefficients $`-a` and $`1` of $`T - a` give the lower bounds $`\|a\|` and {lean}`r`, and the
+ultrametric inequality the upper bound. -/
 @[simp]
 theorem coe_closedDiscGaussValuation_weightedX_sub_weightedC (hr₀ : 0 < r) (hr₁ : r ≤ 1) (a : R) :
     (closedDiscGaussValuation hr₀ hr₁
@@ -383,7 +404,7 @@ theorem closedDiscGaussValuation_eq_zero_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     TauCeti.PowerSeries.gaussValuation_eq_zero_iff, map_eq_zero_iff _
       (toRestrictedSubring_injective _)]
 
-/-- **The Gauss valuation is continuous** for `0 < r ≤ 1`. -/
+/-- *The Gauss valuation is continuous* for $`0 < r \le 1`. -/
 theorem isContinuous_closedDiscGaussValuation (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     (closedDiscGaussValuation (R := R) hr₀ hr₁).IsContinuous := by
   refine Valuation.isContinuous_of_forall_isOpen_lt fun γ ↦ ?_
@@ -401,25 +422,27 @@ theorem isContinuous_closedDiscGaussValuation (hr₀ : 0 < r) (hr₁ : r ≤ 1) 
 
 /-! ### The Gauss valuations just above and just below a radius -/
 
-/-- **The Gauss valuation just above the radius `r` on `R⟨T⟩`**, for `0 < r ≤ 1`: the valuation
-`f ↦ (|f|_r, s)` with values in `ℝ≥0ˣ ×ₗ ℤ`, where `s` is the last degree in which `f` attains its
-Gauss norm `|f|_r` (`TauCeti.PowerSeries.gaussValuationAbove`). -/
+/-- *The Gauss valuation just above the radius {lean}`r` on $`R\langle T\rangle`*, for
+$`0 < r \le 1`: the valuation $`f \mapsto (|f|_r, s)` with values in {lean}`ℝ≥0ˣ ×ₗ ℤ`, where $`s`
+is the last degree in which $`f` attains its Gauss norm $`|f|_r`
+({name}`TauCeti.PowerSeries.gaussValuationAbove`). -/
 noncomputable def closedDiscGaussValuationAbove (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     Valuation (weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R))
       isWeightFamily_one_weight) (WithZero (ℝ≥0ˣ ×ₗ Multiplicative ℤ)) :=
   (TauCeti.PowerSeries.gaussValuationAbove hr₀).comap
     (toRestrictedSubring ((abs_of_pos hr₀).trans_le hr₁))
 
-/-- **The Gauss valuation just below the radius `r` on `R⟨T⟩`**, for `0 < r ≤ 1`: the valuation
-`f ↦ (|f|_r, -s)` with values in `ℝ≥0ˣ ×ₗ ℤ`, where `s` is the first degree in which `f` attains
-its Gauss norm `|f|_r` (`TauCeti.PowerSeries.gaussValuationBelow`). -/
+/-- *The Gauss valuation just below the radius {lean}`r` on $`R\langle T\rangle`*, for
+$`0 < r \le 1`: the valuation $`f \mapsto (|f|_r, -s)` with values in {lean}`ℝ≥0ˣ ×ₗ ℤ`, where $`s`
+is the first degree in which $`f` attains its Gauss norm $`|f|_r`
+({name}`TauCeti.PowerSeries.gaussValuationBelow`). -/
 noncomputable def closedDiscGaussValuationBelow (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     Valuation (weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R))
       isWeightFamily_one_weight) (WithZero (ℝ≥0ˣ ×ₗ Multiplicative ℤ)) :=
   (TauCeti.PowerSeries.gaussValuationBelow hr₀).comap
     (toRestrictedSubring ((abs_of_pos hr₀).trans_le hr₁))
 
-/-- The Gauss valuation just above `r` vanishes only at zero. -/
+/-- The Gauss valuation just above {lean}`r` vanishes only at zero. -/
 @[simp]
 theorem closedDiscGaussValuationAbove_eq_zero_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight} :
@@ -428,7 +451,7 @@ theorem closedDiscGaussValuationAbove_eq_zero_iff (hr₀ : 0 < r) (hr₁ : r ≤
     TauCeti.PowerSeries.gaussValuationAbove_eq_zero_iff, map_eq_zero_iff _
       (toRestrictedSubring_injective _)]
 
-/-- The Gauss valuation just below `r` vanishes only at zero. -/
+/-- The Gauss valuation just below {lean}`r` vanishes only at zero. -/
 @[simp]
 theorem closedDiscGaussValuationBelow_eq_zero_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight} :
@@ -437,29 +460,31 @@ theorem closedDiscGaussValuationBelow_eq_zero_iff (hr₀ : 0 < r) (hr₁ : r ≤
     TauCeti.PowerSeries.gaussValuationBelow_eq_zero_iff, map_eq_zero_iff _
       (toRestrictedSubring_injective _)]
 
-/-- A strictly smaller Gauss norm of radius `r` gives a strictly smaller value just above `r`. -/
+/-- A strictly smaller Gauss norm of radius {lean}`r` gives a strictly smaller value just above
+{lean}`r`. -/
 theorem closedDiscGaussValuationAbove_lt_of_lt (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {f g : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight}
     (h : closedDiscGaussValuation hr₀ hr₁ f < closedDiscGaussValuation hr₀ hr₁ g) :
     closedDiscGaussValuationAbove hr₀ hr₁ f < closedDiscGaussValuationAbove hr₀ hr₁ g :=
   TauCeti.PowerSeries.gaussValuationAbove_lt_of_lt hr₀ h
 
-/-- A strictly smaller Gauss norm of radius `r` gives a strictly smaller value just below `r`. -/
+/-- A strictly smaller Gauss norm of radius {lean}`r` gives a strictly smaller value just below
+{lean}`r`. -/
 theorem closedDiscGaussValuationBelow_lt_of_lt (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {f g : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight}
     (h : closedDiscGaussValuation hr₀ hr₁ f < closedDiscGaussValuation hr₀ hr₁ g) :
     closedDiscGaussValuationBelow hr₀ hr₁ f < closedDiscGaussValuationBelow hr₀ hr₁ g :=
   TauCeti.PowerSeries.gaussValuationBelow_lt_of_lt hr₀ h
 
-/-- **The Gauss valuation just above `r` is continuous**, since it refines the Gauss valuation of
-radius `r`. -/
+/-- *The Gauss valuation just above {lean}`r` is continuous*, since it refines the Gauss valuation
+of radius {lean}`r`. -/
 theorem isContinuous_closedDiscGaussValuationAbove (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     (closedDiscGaussValuationAbove (R := R) hr₀ hr₁).IsContinuous :=
   (isContinuous_closedDiscGaussValuation hr₀ hr₁).of_lt_imp_lt
     (fun _ hb ↦ by simpa using hb) fun _ _ ↦ closedDiscGaussValuationAbove_lt_of_lt hr₀ hr₁
 
-/-- **The Gauss valuation just below `r` is continuous**, since it refines the Gauss valuation of
-radius `r`. -/
+/-- *The Gauss valuation just below {lean}`r` is continuous*, since it refines the Gauss valuation
+of radius {lean}`r`. -/
 theorem isContinuous_closedDiscGaussValuationBelow (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     (closedDiscGaussValuationBelow (R := R) hr₀ hr₁).IsContinuous :=
   (isContinuous_closedDiscGaussValuation hr₀ hr₁).of_lt_imp_lt
@@ -467,9 +492,10 @@ theorem isContinuous_closedDiscGaussValuationBelow (hr₀ : 0 < r) (hr₁ : r �
 
 /-! ### Monomials and the shifted variable -/
 
-/-- **Every monomial of `f` is at most `f` just above `r`.** A monomial `aₙ Tⁿ` of `f` has Gauss
-norm at most that of `f`, and if the two agree then `n` is at most the distinguished degree of
-`f`, the last degree in which `f` attains its Gauss norm. -/
+/-- *Every monomial of {lean}`f` is at most {lean}`f` just above {lean}`r`.* A monomial $`a_n T^n`
+of {lean}`f` has Gauss norm at most that of {lean}`f`, and if the two agree then {lean}`n` is at
+most the distinguished degree of {lean}`f`, the last degree in which {lean}`f` attains its Gauss
+norm. -/
 theorem closedDiscGaussValuationAbove_weightedC_mul_weightedX_pow_le (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight)
     (n : ℕ) :
@@ -486,9 +512,10 @@ theorem closedDiscGaussValuationAbove_weightedC_mul_weightedX_pow_le (hr₀ : 0 
       (f := toRestrictedSubring hr f) n)
   rw [coe_toRestrictedSubring_weightedC_mul_weightedX_pow, coeff_toRestrictedSubring]
 
-/-- **Every monomial of `f` is at most `f` just below `r`.** A monomial `aₙ Tⁿ` of `f` has Gauss
-norm at most that of `f`, and if the two agree then `n` is at least the lowest dominant degree of
-`f`, the first degree in which `f` attains its Gauss norm. -/
+/-- *Every monomial of {lean}`f` is at most {lean}`f` just below {lean}`r`.* A monomial $`a_n T^n`
+of {lean}`f` has Gauss norm at most that of {lean}`f`, and if the two agree then {lean}`n` is at
+least the lowest dominant degree of {lean}`f`, the first degree in which {lean}`f` attains its Gauss
+norm. -/
 theorem closedDiscGaussValuationBelow_weightedC_mul_weightedX_pow_le (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight)
     (n : ℕ) :
@@ -505,7 +532,8 @@ theorem closedDiscGaussValuationBelow_weightedC_mul_weightedX_pow_le (hr₀ : 0 
       (f := toRestrictedSubring hr f) n)
   rw [coe_toRestrictedSubring_weightedC_mul_weightedX_pow, coeff_toRestrictedSubring]
 
-/-- The shifted variable `T + c` with `‖c‖ ≤ r` has the same Gauss norm at radius `r` as `T`. -/
+/-- The shifted variable $`T + c` with $`\|c\| \le r` has the same Gauss norm at radius {lean}`r` as
+$`T`. -/
 private theorem closedDiscGaussValuation_weightedX_add_weightedC (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {c : R} (hc : ‖c‖ ≤ r) :
     closedDiscGaussValuation hr₀ hr₁
@@ -517,8 +545,8 @@ private theorem closedDiscGaussValuation_weightedX_add_weightedC (hr₀ : 0 < r)
     simpa [sub_eq_add_neg, norm_neg, max_eq_left hc] using
       coe_closedDiscGaussValuation_weightedX_sub_weightedC hr₀ hr₁ (-c)
 
-/-- **Just above `r`, the shifted variable `T + c` with `‖c‖ ≤ r` has the value of `T`**: both
-have Gauss norm `r`, attained last in degree `1`. -/
+/-- *Just above {lean}`r`, the shifted variable $`T + c` with $`\|c\| \le r` has the value of $`T`*:
+both have Gauss norm {lean}`r`, attained last in degree $`1`. -/
 theorem closedDiscGaussValuationAbove_weightedX_add_weightedC (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {c : R} (hc : ‖c‖ ≤ r) :
     closedDiscGaussValuationAbove hr₀ hr₁
@@ -538,8 +566,8 @@ theorem closedDiscGaussValuationAbove_weightedX_add_weightedC (hr₀ : 0 < r) (h
     ((TauCeti.PowerSeries.gaussValuationAbove_le_iff hr₀ h₁ h₂).mpr (Or.inr ⟨heq, le_rfl⟩))
     ((TauCeti.PowerSeries.gaussValuationAbove_le_iff hr₀ h₂ h₁).mpr (Or.inr ⟨heq.symm, le_rfl⟩))
 
-/-- **Just below `r`, the shifted variable `T + c` with `‖c‖ < r` has the value of `T`**: both
-have Gauss norm `r`, attained first in degree `1`. -/
+/-- *Just below {lean}`r`, the shifted variable $`T + c` with $`\|c\| < r` has the value of $`T`*:
+both have Gauss norm {lean}`r`, attained first in degree $`1`. -/
 theorem closedDiscGaussValuationBelow_weightedX_add_weightedC (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {c : R} (hc : ‖c‖ < r) :
     closedDiscGaussValuationBelow hr₀ hr₁
@@ -567,7 +595,7 @@ section NontriviallyNormedField
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [NonarchimedeanRing K]
   {r : ℝ}
 
-/-- **The Gauss valuation is at most one on power-bounded elements** of `K⟨T⟩`. -/
+/-- *The Gauss valuation is at most one on power-bounded elements* of $`K\langle T\rangle`. -/
 theorem closedDiscGaussValuation_le_one_of_isPowerBounded (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight}
     (hf : IsPowerBounded f) : closedDiscGaussValuation hr₀ hr₁ f ≤ 1 := by
@@ -586,9 +614,9 @@ theorem closedDiscGaussValuation_le_one_of_isPowerBounded (hr₀ : 0 < r) (hr₁
     (by rw [closedDiscGaussValuation_weightedC]
         exact nnNorm_ne_zero_iff.mpr (norm_pos_iff.mp hc₀)) hf
 
-/-- **The Gauss point `η_r` of the closed unit disc**, for `0 < r ≤ 1`: the point of
-`Spa (K⟨T⟩, K⟨T⟩°)` given by the Gauss valuation `f ↦ sup_n ‖aₙ‖ rⁿ`. At `r = 1` it is the Gauss
-point of the disc. -/
+/-- *The Gauss point $`\eta_r` of the closed unit disc*, for $`0 < r \le 1`: the point of
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)` given by the Gauss valuation
+$`f \mapsto \sup_n \|a_n\| r^n`. At $`r = 1` it is the Gauss point of the disc. -/
 noncomputable def gaussPoint (hr₀ : 0 < r) (hr₁ : r ≤ 1) : closedPolydisc 1 K :=
   ⟨ofValuation (closedDiscGaussValuation hr₀ hr₁), (mem_closedPolydisc_iff _ _ _).mpr
     ⟨(isContinuous_ofValuation_iff _).mpr (isContinuous_closedDiscGaussValuation hr₀ hr₁),
@@ -597,12 +625,13 @@ noncomputable def gaussPoint (hr₀ : 0 < r) (hr₁ : r ≤ 1) : closedPolydisc 
         exact closedDiscGaussValuation_le_one_of_isPowerBounded hr₀ hr₁
           (mem_powerBoundedSubring.mp hf)⟩⟩
 
-/-- The underlying point in `Spv K⟨T⟩` is defined by the Gauss valuation. -/
+/-- The underlying point in $`\operatorname{Spv} K\langle T\rangle` is defined by the Gauss
+valuation. -/
 theorem gaussPoint_val (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     (gaussPoint (K := K) hr₀ hr₁).val = ofValuation (closedDiscGaussValuation hr₀ hr₁) :=
   (rfl)
 
-/-- The Gauss point `η_r` compares two series by their Gauss valuations of radius `r`. -/
+/-- The Gauss point $`\eta_r` compares two series by their Gauss valuations of radius {lean}`r`. -/
 @[simp]
 theorem gaussPoint_vle_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (f g : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight) :
@@ -610,24 +639,24 @@ theorem gaussPoint_vle_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1)
       closedDiscGaussValuation hr₀ hr₁ f ≤ closedDiscGaussValuation hr₀ hr₁ g := by
   rw [gaussPoint_val, vle_ofValuation]
 
-/-- A Gauss point `η_r` kills only the zero series. -/
+/-- A Gauss point $`\eta_r` kills only the zero series. -/
 theorem gaussPoint_vle_zero_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight} :
     (gaussPoint hr₀ hr₁).val.toValuativeRel.vle f 0 ↔ f = 0 := by
   rw [gaussPoint_vle_iff, map_zero, nonpos_iff_eq_zero, closedDiscGaussValuation_eq_zero_iff]
 
-/-- **The support of a Gauss point is trivial.** -/
+/-- *The support of a Gauss point is trivial.* -/
 @[simp]
 theorem supp_gaussPoint (hr₀ : 0 < r) (hr₁ : r ≤ 1) : (gaussPoint (K := K) hr₀ hr₁).val.supp = ⊥ :=
   Ideal.ext fun _ ↦ by rw [mem_supp_iff, gaussPoint_vle_zero_iff, Ideal.mem_bot]
 
-/-- **Gauss points over a complete field are not classical points.** -/
+/-- *Gauss points over a complete field are not classical points.* -/
 theorem gaussPoint_ne_classicalPoint [CompleteSpace K] (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (x : spa (powerBoundedSubring K)) (a : Fin 1 → K) (ha : ∀ i, IsPowerBounded (a i)) :
     gaussPoint hr₀ hr₁ ≠ classicalPoint x a ha :=
   ne_classicalPoint_of_supp_eq_bot _ (supp_gaussPoint hr₀ hr₁) x a ha
 
-/-- **Distinct radii `0 < r, s ≤ 1` give distinct Gauss points.** -/
+/-- *Distinct radii $`0 < r, s \le 1` give distinct Gauss points.* -/
 theorem gaussPoint_inj {s : ℝ} (hr₀ : 0 < r) (hr₁ : r ≤ 1) (hs₀ : 0 < s) (hs₁ : s ≤ 1) :
     gaussPoint (K := K) hr₀ hr₁ = gaussPoint hs₀ hs₁ ↔ r = s := by
   refine ⟨fun h ↦ ?_, fun h ↦ by subst h; rfl⟩
@@ -645,9 +674,9 @@ theorem gaussPoint_inj {s : ℝ} (hr₀ : 0 < r) (hr₁ : r ≤ 1) (hs₀ : 0 < 
 
 /-! ### The points just above and just below a Gauss point -/
 
-/-- **The Gauss valuation just above `r < 1` is at most one on power-bounded elements** of
-`K⟨T⟩`: a power-bounded series of Gauss norm `1` at radius `r < 1` attains that norm only in
-degree `0`. -/
+/-- *The Gauss valuation just above $`r < 1` is at most one on power-bounded elements* of
+$`K\langle T\rangle`: a power-bounded series of Gauss norm $`1` at radius $`r < 1` attains that norm
+only in degree $`0`. -/
 theorem closedDiscGaussValuationAbove_le_one_of_isPowerBounded (hr₀ : 0 < r) (hr₁ : r < 1)
     {f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight}
     (hf : IsPowerBounded f) : closedDiscGaussValuationAbove hr₀ hr₁.le f ≤ 1 := by
@@ -683,7 +712,8 @@ theorem closedDiscGaussValuationAbove_le_one_of_isPowerBounded (hr₀ : 0 < r) (
     TauCeti.PowerSeries.gaussValuationAbove_le_iff hr₀ hs h1, hs0]
   exact Or.inr ⟨heq.trans (by rw [map_one, map_one]), le_rfl⟩
 
-/-- **The Gauss valuation just below `r` is at most one on power-bounded elements** of `K⟨T⟩`. -/
+/-- *The Gauss valuation just below {lean}`r` is at most one on power-bounded elements* of
+$`K\langle T\rangle`. -/
 theorem closedDiscGaussValuationBelow_le_one_of_isPowerBounded (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight}
     (hf : IsPowerBounded f) : closedDiscGaussValuationBelow hr₀ hr₁ f ≤ 1 := by
@@ -705,9 +735,9 @@ theorem closedDiscGaussValuationBelow_le_one_of_isPowerBounded (hr₀ : 0 < r) (
     TauCeti.PowerSeries.gaussValuationBelow_le_iff hr₀ hs h1]
   exact Or.inr ⟨heq.trans (by rw [map_one, map_one]), Nat.zero_le s⟩
 
-/-- **The point `η_{r⁺}` just above the Gauss point `η_r`**, for `0 < r < 1`: the point of
-`Spa (K⟨T⟩, K⟨T⟩°)` given by the Gauss valuation just above `r`,
-`f ↦ (|f|_r, last degree attaining |f|_r)` in `ℝ≥0ˣ ×ₗ ℤ`. -/
+/-- *The point $`\eta_{r^+}` just above the Gauss point $`\eta_r`*, for $`0 < r < 1`: the point of
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)` given by the Gauss valuation just
+above {lean}`r`, $`f \mapsto (|f|_r, \text{last degree attaining } |f|_r)` in {lean}`ℝ≥0ˣ ×ₗ ℤ`. -/
 noncomputable def gaussPointAbove (hr₀ : 0 < r) (hr₁ : r < 1) : closedPolydisc 1 K :=
   ⟨ofValuation (Γ₀ := WithZero (ℝ≥0ˣ ×ₗ Multiplicative ℤ))
       (closedDiscGaussValuationAbove (R := K) hr₀ hr₁.le),
@@ -718,9 +748,10 @@ noncomputable def gaussPointAbove (hr₀ : 0 < r) (hr₁ : r < 1) : closedPolydi
         exact closedDiscGaussValuationAbove_le_one_of_isPowerBounded hr₀ hr₁
           (mem_powerBoundedSubring.mp hf)⟩⟩
 
-/-- **The point `η_{r⁻}` just below the Gauss point `η_r`**, for `0 < r ≤ 1`: the point of
-`Spa (K⟨T⟩, K⟨T⟩°)` given by the Gauss valuation just below `r`,
-`f ↦ (|f|_r, -(first degree attaining |f|_r))` in `ℝ≥0ˣ ×ₗ ℤ`. -/
+/-- *The point $`\eta_{r^-}` just below the Gauss point $`\eta_r`*, for $`0 < r \le 1`: the point of
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)` given by the Gauss valuation just
+below {lean}`r`, $`f \mapsto (|f|_r, -(\text{first degree attaining } |f|_r))` in {lean}`ℝ≥0ˣ ×ₗ ℤ`.
+-/
 noncomputable def gaussPointBelow (hr₀ : 0 < r) (hr₁ : r ≤ 1) : closedPolydisc 1 K :=
   ⟨ofValuation (Γ₀ := WithZero (ℝ≥0ˣ ×ₗ Multiplicative ℤ))
       (closedDiscGaussValuationBelow (R := K) hr₀ hr₁),
@@ -731,21 +762,21 @@ noncomputable def gaussPointBelow (hr₀ : 0 < r) (hr₁ : r ≤ 1) : closedPoly
         exact closedDiscGaussValuationBelow_le_one_of_isPowerBounded hr₀ hr₁
           (mem_powerBoundedSubring.mp hf)⟩⟩
 
-/-- The underlying point of `η_{r⁺}` in `Spv K⟨T⟩` is defined by the Gauss valuation just above
-`r`. -/
+/-- The underlying point of $`\eta_{r^+}` in $`\operatorname{Spv} K\langle T\rangle` is defined by
+the Gauss valuation just above {lean}`r`. -/
 theorem gaussPointAbove_val (hr₀ : 0 < r) (hr₁ : r < 1) :
     (gaussPointAbove (K := K) hr₀ hr₁).val = ofValuation (Γ₀ := WithZero (ℝ≥0ˣ ×ₗ Multiplicative ℤ))
       (closedDiscGaussValuationAbove hr₀ hr₁.le) :=
   (rfl)
 
-/-- The underlying point of `η_{r⁻}` in `Spv K⟨T⟩` is defined by the Gauss valuation just below
-`r`. -/
+/-- The underlying point of $`\eta_{r^-}` in $`\operatorname{Spv} K\langle T\rangle` is defined by
+the Gauss valuation just below {lean}`r`. -/
 theorem gaussPointBelow_val (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     (gaussPointBelow (K := K) hr₀ hr₁).val = ofValuation (Γ₀ := WithZero (ℝ≥0ˣ ×ₗ Multiplicative ℤ))
       (closedDiscGaussValuationBelow hr₀ hr₁) :=
   (rfl)
 
-/-- The point `η_{r⁺}` compares two series by their Gauss valuations just above `r`. -/
+/-- The point $`\eta_{r^+}` compares two series by their Gauss valuations just above {lean}`r`. -/
 @[simp]
 theorem gaussPointAbove_vle_iff (hr₀ : 0 < r) (hr₁ : r < 1)
     (f g : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight) :
@@ -753,7 +784,7 @@ theorem gaussPointAbove_vle_iff (hr₀ : 0 < r) (hr₁ : r < 1)
       closedDiscGaussValuationAbove hr₀ hr₁.le f ≤ closedDiscGaussValuationAbove hr₀ hr₁.le g := by
   rw [gaussPointAbove_val, vle_ofValuation]
 
-/-- The point `η_{r⁻}` compares two series by their Gauss valuations just below `r`. -/
+/-- The point $`\eta_{r^-}` compares two series by their Gauss valuations just below {lean}`r`. -/
 @[simp]
 theorem gaussPointBelow_vle_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (f g : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K)) isWeightFamily_one_weight) :
@@ -761,7 +792,7 @@ theorem gaussPointBelow_vle_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1)
       closedDiscGaussValuationBelow hr₀ hr₁ f ≤ closedDiscGaussValuationBelow hr₀ hr₁ g := by
   rw [gaussPointBelow_val, vle_ofValuation]
 
-/-- **The support of `η_{r⁺}` is trivial.** -/
+/-- *The support of $`\eta_{r^+}` is trivial.* -/
 @[simp]
 theorem supp_gaussPointAbove (hr₀ : 0 < r) (hr₁ : r < 1) :
     (gaussPointAbove (K := K) hr₀ hr₁).val.supp = ⊥ :=
@@ -769,7 +800,7 @@ theorem supp_gaussPointAbove (hr₀ : 0 < r) (hr₁ : r < 1) :
     rw [mem_supp_iff, gaussPointAbove_vle_iff, map_zero, nonpos_iff_eq_zero,
       closedDiscGaussValuationAbove_eq_zero_iff, Ideal.mem_bot]
 
-/-- **The support of `η_{r⁻}` is trivial.** -/
+/-- *The support of $`\eta_{r^-}` is trivial.* -/
 @[simp]
 theorem supp_gaussPointBelow (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     (gaussPointBelow (K := K) hr₀ hr₁).val.supp = ⊥ :=
@@ -777,8 +808,8 @@ theorem supp_gaussPointBelow (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     rw [mem_supp_iff, gaussPointBelow_vle_iff, map_zero, nonpos_iff_eq_zero,
       closedDiscGaussValuationBelow_eq_zero_iff, Ideal.mem_bot]
 
-/-- Just above `r`, the variable `T` is strictly larger than a constant `c` of norm `r`: the
-Gauss norms agree and `T` attains its norm in the later degree. -/
+/-- Just above {lean}`r`, the variable $`T` is strictly larger than a constant {lean}`c` of norm
+{lean}`r`: the Gauss norms agree and $`T` attains its norm in the later degree. -/
 theorem not_closedDiscGaussValuationAbove_weightedX_le (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {c : K} (hc : ‖c‖ = r) :
     ¬ closedDiscGaussValuationAbove hr₀ hr₁
@@ -801,8 +832,8 @@ theorem not_closedDiscGaussValuationAbove_weightedX_le (hr₀ : 0 < r) (hr₁ : 
   · exact h.ne heq
   · exact absurd h (by norm_num)
 
-/-- Just below `r`, a constant `c` of norm `r` is strictly larger than the variable `T`: the Gauss
-norms agree and `c` attains its norm in the earlier degree. -/
+/-- Just below {lean}`r`, a constant {lean}`c` of norm {lean}`r` is strictly larger than the
+variable $`T`: the Gauss norms agree and {lean}`c` attains its norm in the earlier degree. -/
 theorem not_closedDiscGaussValuationBelow_weightedC_le (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     {c : K} (hc : ‖c‖ = r) :
     ¬ closedDiscGaussValuationBelow hr₀ hr₁ (weightedC _ isWeightFamily_one_weight c) ≤
@@ -825,8 +856,8 @@ theorem not_closedDiscGaussValuationBelow_weightedC_le (hr₀ : 0 < r) (hr₁ : 
   · exact h.ne heq.symm
   · exact absurd h (by norm_num)
 
-/-- **Just above `r`, the variable `T` is at most a constant `c` exactly when `r < ‖c‖`**: the
-Gauss norms decide unless `‖c‖ = r`, and then `T` is strictly larger. -/
+/-- *Just above {lean}`r`, the variable $`T` is at most a constant {lean}`c` exactly when
+$`r < \|c\|`*: the Gauss norms decide unless $`\|c\| = r`, and then $`T` is strictly larger. -/
 @[simp]
 theorem closedDiscGaussValuationAbove_weightedX_le_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1) (c : K) :
     closedDiscGaussValuationAbove hr₀ hr₁
@@ -844,8 +875,8 @@ theorem closedDiscGaussValuationAbove_weightedX_le_iff (hr₀ : 0 < r) (hr₁ : 
     rwa [← NNReal.coe_lt_coe, coe_closedDiscGaussValuation_weightedX,
       closedDiscGaussValuation_weightedC, coe_nnNorm]
 
-/-- **Just below `r`, a constant `c` is at most the variable `T` exactly when `‖c‖ < r`**: the
-Gauss norms decide unless `‖c‖ = r`, and then `c` is strictly larger. -/
+/-- *Just below {lean}`r`, a constant {lean}`c` is at most the variable $`T` exactly when
+$`\|c\| < r`*: the Gauss norms decide unless $`\|c\| = r`, and then {lean}`c` is strictly larger. -/
 @[simp]
 theorem closedDiscGaussValuationBelow_weightedC_le_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1) (c : K) :
     closedDiscGaussValuationBelow hr₀ hr₁ (weightedC _ isWeightFamily_one_weight c) ≤
@@ -862,8 +893,9 @@ theorem closedDiscGaussValuationBelow_weightedC_le_iff (hr₀ : 0 < r) (hr₁ : 
     rwa [← NNReal.coe_lt_coe, coe_closedDiscGaussValuation_weightedX,
       closedDiscGaussValuation_weightedC, coe_nnNorm]
 
-/-- **Just above `r`, a constant `c` is at most the variable `T` exactly when `‖c‖ ≤ r`**: this
-is the complement of `closedDiscGaussValuationAbove_weightedX_le_iff`. -/
+/-- *Just above {lean}`r`, a constant {lean}`c` is at most the variable $`T` exactly when
+$`\|c\| \le r`*: this is the complement of {name}`closedDiscGaussValuationAbove_weightedX_le_iff`.
+-/
 @[simp]
 theorem closedDiscGaussValuationAbove_weightedC_le_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1) (c : K) :
     closedDiscGaussValuationAbove hr₀ hr₁ (weightedC _ isWeightFamily_one_weight c) ≤
@@ -878,8 +910,9 @@ theorem closedDiscGaussValuationAbove_weightedC_le_iff (hr₀ : 0 < r) (hr₁ : 
   · exact iff_of_true (not_le.mp
       ((closedDiscGaussValuationAbove_weightedX_le_iff hr₀ hr₁ c).not.mpr h.not_gt)).le h
 
-/-- **Just below `r`, the variable `T` is at most a constant `c` exactly when `r ≤ ‖c‖`**: this
-is the complement of `closedDiscGaussValuationBelow_weightedC_le_iff`. -/
+/-- *Just below {lean}`r`, the variable $`T` is at most a constant {lean}`c` exactly when
+$`r \le \|c\|`*: this is the complement of {name}`closedDiscGaussValuationBelow_weightedC_le_iff`.
+-/
 @[simp]
 theorem closedDiscGaussValuationBelow_weightedX_le_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1) (c : K) :
     closedDiscGaussValuationBelow hr₀ hr₁
@@ -894,8 +927,8 @@ theorem closedDiscGaussValuationBelow_weightedX_le_iff (hr₀ : 0 < r) (hr₁ : 
   · exact iff_of_true (not_le.mp
       ((closedDiscGaussValuationBelow_weightedC_le_iff hr₀ hr₁ c).not.mpr h.not_gt)).le h
 
-/-- **Just above `r`, constants are compared by their norms**: a nonzero constant attains its
-Gauss norm only in degree `0`. -/
+/-- *Just above {lean}`r`, constants are compared by their norms*: a nonzero constant attains its
+Gauss norm only in degree $`0`. -/
 @[simp]
 theorem closedDiscGaussValuationAbove_weightedC_le_weightedC_iff (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (a b : K) :
@@ -920,8 +953,8 @@ theorem closedDiscGaussValuationAbove_weightedC_le_weightedC_iff (hr₀ : 0 < r)
   rw [hG, hG]
   simp [← le_iff_lt_or_eq, ← NNReal.coe_le_coe]
 
-/-- **`η_{r⁺}` is not the Gauss point `η_r`** when `r` is the norm of an element of `K`: the two
-points compare `T` with a constant of norm `r` differently. -/
+/-- *$`\eta_{r^+}` is not the Gauss point $`\eta_r`* when {lean}`r` is the norm of an element of
+{lean}`K`: the two points compare $`T` with a constant of norm {lean}`r` differently. -/
 theorem gaussPointAbove_ne_gaussPoint (hr₀ : 0 < r) (hr₁ : r < 1) (hr : ∃ c : K, ‖c‖ = r) :
     gaussPointAbove (K := K) hr₀ hr₁ ≠ gaussPoint hr₀ hr₁.le := fun h ↦ by
   obtain ⟨c, hc⟩ := hr
@@ -932,8 +965,8 @@ theorem gaussPointAbove_ne_gaussPoint (hr₀ : 0 < r) (hr₁ : r < 1) (hr : ∃ 
   exact not_closedDiscGaussValuationAbove_weightedX_le hr₀ hr₁.le hc
     (key.mpr (closedDiscGaussValuation_weightedX_eq_weightedC hr₀ hr₁.le hc).le)
 
-/-- **`η_{r⁻}` is not the Gauss point `η_r`** when `r` is the norm of an element of `K`: the two
-points compare `T` with a constant of norm `r` differently. -/
+/-- *$`\eta_{r^-}` is not the Gauss point $`\eta_r`* when {lean}`r` is the norm of an element of
+{lean}`K`: the two points compare $`T` with a constant of norm {lean}`r` differently. -/
 theorem gaussPointBelow_ne_gaussPoint (hr₀ : 0 < r) (hr₁ : r ≤ 1) (hr : ∃ c : K, ‖c‖ = r) :
     gaussPointBelow (K := K) hr₀ hr₁ ≠ gaussPoint hr₀ hr₁ := fun h ↦ by
   obtain ⟨c, hc⟩ := hr
@@ -944,8 +977,9 @@ theorem gaussPointBelow_ne_gaussPoint (hr₀ : 0 < r) (hr₁ : r ≤ 1) (hr : �
   exact not_closedDiscGaussValuationBelow_weightedC_le hr₀ hr₁ hc
     (key.mpr (closedDiscGaussValuation_weightedX_eq_weightedC hr₀ hr₁ hc).ge)
 
-/-- **`η_{r⁻}` and `η_{r⁺}` are distinct** when `r` is the norm of an element of `K`: just below
-`r` the variable `T` is smaller than a constant of norm `r`, just above it is larger. -/
+/-- *$`\eta_{r^-}` and $`\eta_{r^+}` are distinct* when {lean}`r` is the norm of an element of
+{lean}`K`: just below {lean}`r` the variable $`T` is smaller than a constant of norm {lean}`r`, just
+above it is larger. -/
 theorem gaussPointBelow_ne_gaussPointAbove (hr₀ : 0 < r) (hr₁ : r < 1) (hr : ∃ c : K, ‖c‖ = r) :
     gaussPointBelow (K := K) hr₀ hr₁.le ≠ gaussPointAbove hr₀ hr₁ := fun h ↦ by
   obtain ⟨c, hc⟩ := hr
@@ -956,8 +990,8 @@ theorem gaussPointBelow_ne_gaussPointAbove (hr₀ : 0 < r) (hr₁ : r < 1) (hr :
   exact not_closedDiscGaussValuationAbove_weightedX_le hr₀ hr₁.le hc
     (key.mp (le_of_not_ge (not_closedDiscGaussValuationBelow_weightedC_le hr₀ hr₁.le hc)))
 
-/-- **Distinct radii `0 < r, s < 1` give distinct points `η_{r⁺}`**: they refine the distinct
-Gauss points `η_r` and `η_s`. -/
+/-- *Distinct radii $`0 < r, s < 1` give distinct points $`\eta_{r^+}`*: they refine the distinct
+Gauss points $`\eta_r` and $`\eta_s`. -/
 theorem gaussPointAbove_inj {s : ℝ} (hr₀ : 0 < r) (hr₁ : r < 1) (hs₀ : 0 < s) (hs₁ : s < 1) :
     gaussPointAbove (K := K) hr₀ hr₁ = gaussPointAbove hs₀ hs₁ ↔ r = s := by
   refine ⟨fun h ↦ ?_, fun h ↦ by subst h; rfl⟩
@@ -975,8 +1009,8 @@ theorem gaussPointAbove_inj {s : ℝ} (hr₀ : 0 < r) (hr₁ : r < 1) (hs₀ : 0
   simpa only [← NNReal.coe_lt_coe, map_pow, NNReal.coe_pow, closedDiscGaussValuation_weightedC,
     coe_closedDiscGaussValuation_weightedX, coe_nnNorm]
 
-/-- **Distinct radii `0 < r, s ≤ 1` give distinct points `η_{r⁻}`**: they refine the distinct
-Gauss points `η_r` and `η_s`. -/
+/-- *Distinct radii $`0 < r, s \le 1` give distinct points $`\eta_{r^-}`*: they refine the distinct
+Gauss points $`\eta_r` and $`\eta_s`. -/
 theorem gaussPointBelow_inj {s : ℝ} (hr₀ : 0 < r) (hr₁ : r ≤ 1) (hs₀ : 0 < s) (hs₁ : s ≤ 1) :
     gaussPointBelow (K := K) hr₀ hr₁ = gaussPointBelow hs₀ hs₁ ↔ r = s := by
   refine ⟨fun h ↦ ?_, fun h ↦ by subst h; rfl⟩
@@ -994,9 +1028,10 @@ theorem gaussPointBelow_inj {s : ℝ} (hr₀ : 0 < r) (hr₁ : r ≤ 1) (hs₀ :
   simpa only [← NNReal.coe_lt_coe, map_pow, NNReal.coe_pow, closedDiscGaussValuation_weightedC,
     coe_closedDiscGaussValuation_weightedX, coe_nnNorm]
 
-/-- **A point refining the Gauss point `η_r` is a specialization of it.** If a strictly smaller
-Gauss norm of radius `r` gives a strictly smaller value at `x ∈ Spv K⟨T⟩`, then `x` lies in the
-closure of `η_r`. The point `x` need not lie in the closed unit disc. -/
+/-- *A point refining the Gauss point $`\eta_r` is a specialization of it.* If a strictly smaller
+Gauss norm of radius {lean}`r` gives a strictly smaller value at
+$`x \in \operatorname{Spv} K\langle T\rangle`, then {lean}`x` lies in the closure of $`\eta_r`. The
+point {lean}`x` need not lie in the closed unit disc. -/
 theorem gaussPoint_specializes_of_lt {hr₀ : 0 < r} {hr₁ : r ≤ 1}
     {x : Spv (weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set K))
       isWeightFamily_one_weight)}
@@ -1011,8 +1046,8 @@ theorem gaussPoint_specializes_of_lt {hr₀ : 0 < r} {hr₁ : r ≤ 1}
   · rw [gaussPoint_vle_zero_iff]
     exact fun h ↦ hg (h ▸ x.toValuativeRel.vle_refl 0)
 
-/-- **`η_{r⁺}` is a specialization of the Gauss point `η_r`**: it lies in the closure of `η_r`,
-since its valuation refines the Gauss norm of radius `r`. -/
+/-- *$`\eta_{r^+}` is a specialization of the Gauss point $`\eta_r`*: it lies in the closure of
+$`\eta_r`, since its valuation refines the Gauss norm of radius {lean}`r`. -/
 theorem gaussPoint_specializes_gaussPointAbove (hr₀ : 0 < r) (hr₁ : r < 1) :
     gaussPoint (K := K) hr₀ hr₁.le ⤳ gaussPointAbove hr₀ hr₁ :=
   Topology.IsInducing.subtypeVal.specializes_iff.mp <| gaussPoint_specializes_of_lt
@@ -1020,8 +1055,8 @@ theorem gaussPoint_specializes_gaussPointAbove (hr₀ : 0 < r) (hr₁ : r < 1) :
       rw [gaussPointAbove_vle_iff, not_le]
       exact closedDiscGaussValuationAbove_lt_of_lt hr₀ hr₁.le h)
 
-/-- **`η_{r⁻}` is a specialization of the Gauss point `η_r`**: it lies in the closure of `η_r`,
-since its valuation refines the Gauss norm of radius `r`. -/
+/-- *$`\eta_{r^-}` is a specialization of the Gauss point $`\eta_r`*: it lies in the closure of
+$`\eta_r`, since its valuation refines the Gauss norm of radius {lean}`r`. -/
 theorem gaussPoint_specializes_gaussPointBelow (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     gaussPoint (K := K) hr₀ hr₁ ⤳ gaussPointBelow hr₀ hr₁ :=
   Topology.IsInducing.subtypeVal.specializes_iff.mp <| gaussPoint_specializes_of_lt

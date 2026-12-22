@@ -8,16 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.Basic
 
 import TauCeti.AlgebraicGeometry.AdicSpace.Cont.DominatingUnit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real radii of values at points of the closed polydisc
 
 A point of a closed polydisc need not have a real-valued valuation. Nevertheless, the value of
-each element with value in `(0, 1]` determines a cut among the norms of constants.
+each element with value in $`(0, 1]` determines a cut among the norms of constants.
 This cut has a positive real boundary at most one. The value compares with constants either
 at that boundary, just above it, or just below it.
 
-`TauCeti.ValuationSpectrum.exists_radius_trichotomy` gives the two comparison rules in each
+{forward}`TauCeti.ValuationSpectrum.exists_radius_trichotomy` gives the two comparison rules in each
 case. In the strict boundary cases the radius is the norm of a nonzero scalar; in the above case
 it is strictly less than one. No rank-one hypothesis is imposed on the point. Neither
 completeness nor algebraic closedness of the base field is needed for the comparison rules.
@@ -26,14 +29,14 @@ cases describe infinitesimal deviations. Without density the theorem asserts onl
 comparisons with constants.
 
 Power-bounded elements have value at most one at every point of the polydisc. For the closed
-unit disc, apply the theorem to `T - a` at a centre with `‖a‖ ≤ 1`. When the
+unit disc, apply the theorem to $`T - a` at a centre with $`\|a\| \le 1`. When the
 centre minimises the values of the linear polynomials, these are the radius conditions that
 distinguish the Gauss points from the two infinitesimal points in the classification of disc
 points. Finding a minimising centre is a separate question.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 7.57.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 7.57.
 -/
 
 public section
@@ -49,7 +52,7 @@ local notation "𝒯" => weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set
   isWeightFamily_one_weight
 local notation "C" => weightedC (fun _ : Fin k ↦ ({1} : Set K)) isWeightFamily_one_weight
 
-/-- The infimum of norms of constants above `x(f)` separates the constants strictly away
+/-- The infimum of norms of constants above $`x(f)` separates the constants strictly away
 from the boundary. Continuity ensures that this boundary is positive. -/
 private theorem exists_radius_bounds (x : closedPolydisc k K) {f : 𝒯}
     (hle : x.val.valuation f ≤ 1) (hne : x.val.valuation f ≠ 0) :
@@ -83,15 +86,15 @@ private theorem exists_radius_bounds (x : closedPolydisc k K) {f : 𝒯}
     obtain ⟨s, ⟨d, rfl, hd⟩, hdc⟩ := exists_lt_of_csInf_lt hneS hc
     exact hd.trans_lt ((closedPolydisc_valuation_weightedC_lt_iff x d c).mpr hdc)
 
-/-- **Radius trichotomy at a point of the closed polydisc.** A value in `(0, 1]` compares
+/-- *Radius trichotomy at a point of the closed polydisc.* A value in $`(0, 1]` compares
 with constants either at a real radius, strictly above its boundary constants, or strictly
 below them. The strict alternatives have radius in the value group
 of the base field, and the above alternative cannot occur at radius one.
 
 For the classification of closed-disc points over an algebraically closed complete field,
-take `f = T - a` at a minimising centre. The first alternative gives the radius comparisons
-for `η_{a,r}`, the second for `η_{a,r⁺}`, and
-the third for `η_{a,r⁻}`. -/
+take $`f = T - a` at a minimising centre. The first alternative gives the radius comparisons
+for $`\eta_{a,r}`, the second for $`\eta_{a,r^+}`, and
+the third for $`\eta_{a,r^-}`. -/
 theorem exists_radius_trichotomy (x : closedPolydisc k K) {f : 𝒯}
     (hle : x.val.valuation f ≤ 1) (hne : x.val.valuation f ≠ 0) :
     ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧

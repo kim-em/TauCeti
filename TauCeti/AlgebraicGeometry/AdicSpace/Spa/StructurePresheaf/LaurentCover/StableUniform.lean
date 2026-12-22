@@ -12,49 +12,56 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.StableUn
 
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.LaurentCover.Uniform
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.LaurentCover.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laurent sheaf condition on rational subsets of a stably uniform affinoid
 
-Let `A` be a stably uniform Tate ring and let `W = R(T/s)` be a rational subset of
-`Spa(A, A⁺)`. The coordinate ring `A⟨T/s⟩` is again stably uniform, hence its separated
-completion is uniform. Buzzard--Verberkmoes Laurent gluing on that coordinate ring therefore
-transports along Wedhorn's rational-localization comparison to the two-piece Laurent cover
+Let $`A` be a stably uniform Tate ring and let $`W = R(T/s)` be a rational subset of
+$`\operatorname{Spa}(A, A^+)`. The coordinate ring $`A\langle T/s\rangle` is again stably uniform,
+hence its separated completion is uniform. Buzzard--Verberkmoes Laurent gluing on that coordinate
+ring therefore transports along Wedhorn's rational-localization comparison to the two-piece Laurent
+cover
 
-```text
+```
 W ∩ {|f| ≤ 1},  W ∩ {|f| ≥ 1}
 ```
 
-of `W`. Thus sections on `W` are determined on the two pieces and compatible sections glue.
-Moreover sections on `W` carry the topology induced by restriction to the two pieces.
-This is the local input for the induction proving that stably uniform affinoids are sheafy. As a
-sheaf condition for the presheaf of sets it is
-`isSheafFor_ofArrows_inf_laurentCoverOpen_of_isStablyUniform`. Together with stability under
-rational localisation, it shows that stable uniformity satisfies
-`TauCeti.ValuationSpectrum.LaurentGluing` (`laurentGluing_isStablyUniform`), and, with the
-topological statement, `TauCeti.ValuationSpectrum.ContinuousLaurentGluing`
-(`continuousLaurentGluing_isStablyUniform`).
+of $`W`. Thus sections on $`W` are determined on the two pieces and compatible sections glue.
+Moreover sections on $`W` carry the topology induced by restriction to the two pieces. This is the
+local input for the induction proving that stably uniform affinoids are sheafy. As a sheaf condition
+for the presheaf of sets it is
+{forward (full := TauCeti.ValuationSpectrum.isSheafFor_ofArrows_inf_laurentCoverOpen_of_isStablyUniform)}`isSheafFor_ofArrows_inf_laurentCoverOpen_of_isStablyUniform`.
+Together with stability under rational localisation, it shows that stable uniformity satisfies
+{name}`TauCeti.ValuationSpectrum.LaurentGluing`
+({forward (full := TauCeti.ValuationSpectrum.laurentGluing_isStablyUniform)}`laurentGluing_isStablyUniform`),
+and, with the topological statement, {name}`TauCeti.ValuationSpectrum.ContinuousLaurentGluing`
+({forward (full := TauCeti.ValuationSpectrum.continuousLaurentGluing_isStablyUniform)}`continuousLaurentGluing_isStablyUniform`).
 
 ## Main results
 
-* `isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform`:
-  sections on a rational subset carry the topology induced by restriction to its two Laurent
-  pieces.
-* `injective_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform`:
+* {forward (full := TauCeti.ValuationSpectrum.isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform)}`isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform`:
+  sections on a rational subset carry the topology induced by restriction to its two Laurent pieces.
+* {forward (full := TauCeti.ValuationSpectrum.injective_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform)}`injective_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform`:
   sections on a rational subset are determined on its two Laurent pieces.
-* `exists_presentationLimitMap_eq_of_inf_laurentCoverOpen_of_isStablyUniform`:
+* {forward (full := TauCeti.ValuationSpectrum.exists_presentationLimitMap_eq_of_inf_laurentCoverOpen_of_isStablyUniform)}`exists_presentationLimitMap_eq_of_inf_laurentCoverOpen_of_isStablyUniform`:
   compatible sections on the two pieces glue over the rational subset.
-* `isSheafFor_ofArrows_inf_laurentCoverOpen_of_isStablyUniform`: the presentation-limit presheaf
-  of sets satisfies the sheaf condition for the two-piece Laurent cover of a rational subset.
-* `laurentGluing_isStablyUniform`: stable uniformity satisfies `LaurentGluing`.
-* `continuousLaurentGluing_isStablyUniform`: stable uniformity satisfies
-  `ContinuousLaurentGluing`.
+* {forward (full := TauCeti.ValuationSpectrum.isSheafFor_ofArrows_inf_laurentCoverOpen_of_isStablyUniform)}`isSheafFor_ofArrows_inf_laurentCoverOpen_of_isStablyUniform`:
+  the presentation-limit presheaf of sets satisfies the sheaf condition for the two-piece Laurent
+  cover of a rational subset.
+* {forward (full := TauCeti.ValuationSpectrum.laurentGluing_isStablyUniform)}`laurentGluing_isStablyUniform`:
+  stable uniformity satisfies {forward_lean (ns := TauCeti.ValuationSpectrum)}`LaurentGluing`.
+* {forward (full := TauCeti.ValuationSpectrum.continuousLaurentGluing_isStablyUniform)}`continuousLaurentGluing_isStablyUniform`:
+  stable uniformity satisfies
+  {forward_lean (ns := TauCeti.ValuationSpectrum)}`ContinuousLaurentGluing`.
 
 ## References
 
-* K. Buzzard, A. Verberkmoes, *Stably uniform affinoids are sheafy*, J. reine angew. Math. 740
+* K. Buzzard, A. Verberkmoes, _Stably uniform affinoids are sheafy_, J. reine angew. Math. 740
   (2018), 25--39, Theorem 7.
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Remark 8.4.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Remark 8.4.
 -/
 
 public section
@@ -68,9 +75,9 @@ namespace TauCeti.ValuationSpectrum
 variable {A : Type v} [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsTateRing A]
   [IsStablyUniform A] (P : PairOfDefinition A) {Aplus : Subring A}
 
-/-- **Topological Laurent gluing on a rational subset of a stably uniform affinoid.** Sections
-on `R(T/s)` carry the subspace topology induced by restriction to
-`R(T/s) ∩ {|f| ≤ 1}` and `R(T/s) ∩ {|f| ≥ 1}`. -/
+/-- *Topological Laurent gluing on a rational subset of a stably uniform affinoid.* Sections
+on $`R(T/s)` carry the subspace topology induced by restriction to
+$`R(T/s) \cap \{|f| \le 1\}` and $`R(T/s) \cap \{|f| \ge 1\}`. -/
 theorem isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) {W : Opens ↥(spa Aplus)}
     (hW : W ∈ spaRationalOpens Aplus) (f : A) :
@@ -97,9 +104,9 @@ theorem isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen_of_isStablyU
         (isPowerBounded_of_mem_completedPlusSubring P Aplus hAplus T s _ hden)
         (toCompletionLoc P T s _ hden f))
 
-/-- **Laurent injectivity on a rational subset of a stably uniform affinoid.** A section over
-`R(T/s)` is determined by its restrictions to the intersections with `{|f| ≤ 1}` and
-`{|f| ≥ 1}`. -/
+/-- *Laurent injectivity on a rational subset of a stably uniform affinoid.* A section over
+$`R(T/s)` is determined by its restrictions to the intersections with $`\{|f| \le 1\}` and
+$`\{|f| \ge 1\}`. -/
 theorem injective_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) {T : Finset A} {s : A}
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) (f : A) :
@@ -119,10 +126,10 @@ theorem injective_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform
     hAplus hT f (injective_presentationLimitMap_laurentCoverOpen_of_isUniform _
       (isPowerBounded_of_mem_completedPlusSubring P Aplus hAplus T s _ hden) _)
 
-/-- **Laurent gluing on a rational subset of a stably uniform affinoid.** Compatible sections on
-`R(T/s) ∩ {|f| ≤ 1}` and `R(T/s) ∩ {|f| ≥ 1}` glue to a section on `R(T/s)`. The gluing
-is unique by
-`injective_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform`. -/
+/-- *Laurent gluing on a rational subset of a stably uniform affinoid.* Compatible sections on
+$`R(T/s) \cap \{|f| \le 1\}` and $`R(T/s) \cap \{|f| \ge 1\}` glue to a section on $`R(T/s)`. The
+gluing is unique by {name}`injective_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform`.
+-/
 theorem exists_presentationLimitMap_eq_of_inf_laurentCoverOpen_of_isStablyUniform
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) {T : Finset A} {s : A}
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) (f : A)
@@ -150,10 +157,11 @@ theorem exists_presentationLimitMap_eq_of_inf_laurentCoverOpen_of_isStablyUnifor
     hAplus hT f (exists_presentationLimitMap_eq_of_laurentCoverOpen_of_isUniform _
       (isPowerBounded_of_mem_completedPlusSubring P Aplus hAplus T s _ hden) _) x hx
 
-/-- **The Laurent sheaf condition on a rational subset of a stably uniform affinoid.** Let `A` be
-a stably uniform Tate ring, `A⁺` a subring of power-bounded elements, `W` a rational subset of
-`Spa(A, A⁺)` and `f ∈ A`. The presentation-limit presheaf, as a presheaf of sets, satisfies the
-sheaf condition for the two-piece Laurent cover `W ∩ {|f| ≤ 1}`, `W ∩ {|f| ≥ 1}` of `W`. -/
+/-- *The Laurent sheaf condition on a rational subset of a stably uniform affinoid.* Let {lean}`A`
+be a stably uniform Tate ring, $`A^+` a subring of power-bounded elements, {lean}`W` a rational
+subset of $`\operatorname{Spa}(A, A^+)` and $`f \in A`. The presentation-limit presheaf, as a
+presheaf of sets, satisfies the sheaf condition for the two-piece Laurent cover
+$`W \cap \{|f| \le 1\}`, $`W \cap \{|f| \ge 1\}` of {lean}`W`. -/
 theorem isSheafFor_ofArrows_inf_laurentCoverOpen_of_isStablyUniform
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) {W : Opens ↥(spa Aplus)}
     (hW : W ∈ spaRationalOpens Aplus) (f : A) :
@@ -167,10 +175,10 @@ theorem isSheafFor_ofArrows_inf_laurentCoverOpen_of_isStablyUniform
     (exists_presentationLimitMap_eq_of_inf_laurentCoverOpen_of_isStablyUniform P hAplus hT f)
 
 omit [IsStablyUniform A] in
-/-- **Stable uniformity admits Laurent gluing.** A completed rational localisation of a stably
-uniform Tate ring is stably uniform (`PairOfDefinition.isStablyUniform_completion_locTopology`),
-and over a stably uniform Tate ring two-piece Laurent covers of rational subsets glue
-(`isSheafFor_ofArrows_inf_laurentCoverOpen_of_isStablyUniform`). -/
+/-- *Stable uniformity admits Laurent gluing.* A completed rational localisation of a stably uniform
+Tate ring is stably uniform ({name}`PairOfDefinition.isStablyUniform_completion_locTopology`), and
+over a stably uniform Tate ring two-piece Laurent covers of rational subsets glue
+({name}`isSheafFor_ofArrows_inf_laurentCoverOpen_of_isStablyUniform`). -/
 theorem laurentGluing_isStablyUniform :
     LaurentGluing.{v} fun A _ _ _ _ ↦ IsStablyUniform A where
   completion_localization P T s hT hA :=
@@ -181,10 +189,10 @@ theorem laurentGluing_isStablyUniform :
     isSheafFor_ofArrows_inf_laurentCoverOpen_of_isStablyUniform P hAplus hW f
 
 omit [IsStablyUniform A] in
-/-- **Stable uniformity admits continuous Laurent gluing.** It admits Laurent gluing
-(`laurentGluing_isStablyUniform`), and over a stably uniform Tate ring restriction from a rational
-subset to its two Laurent pieces is a closed embedding
-(`isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform`). -/
+/-- *Stable uniformity admits continuous Laurent gluing.* It admits Laurent gluing
+({name}`laurentGluing_isStablyUniform`), and over a stably uniform Tate ring restriction from a
+rational subset to its two Laurent pieces is a closed embedding
+({name}`isClosedEmbedding_presentationLimitMap_inf_laurentCoverOpen_of_isStablyUniform`). -/
 theorem continuousLaurentGluing_isStablyUniform :
     ContinuousLaurentGluing.{v} fun A _ _ _ _ ↦ IsStablyUniform A where
   toLaurentGluing := laurentGluing_isStablyUniform

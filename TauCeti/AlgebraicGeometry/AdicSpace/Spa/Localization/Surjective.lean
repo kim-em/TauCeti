@@ -14,11 +14,10 @@ set_option doc.verso true
 /-!
 # The adic spectrum of a rational localisation covers the rational subset
 
-For a rational subset $`R(T/s)` of `Spa(A, A⁺)`, this file shows that the continuous map
+For a rational subset $`R(T/s)` of $`\operatorname{Spa}(A, A^+)`, this file shows that the
+continuous map
 
-```
-Spa (Aₛ, Aₛ⁺) → Spa (A, A⁺)
-```
+$$`\operatorname{Spa}(A_s, A_s^+) \to \operatorname{Spa}(A, A^+)`
 
 induced by the structure map $`A \to A_s` has image exactly $`R(T/s)`, where $`A_s` carries
 Wedhorn's localisation topology $`A(T/s)` and $`A_s^+` is the integral closure of
@@ -26,33 +25,37 @@ $`A^+[t_1/s, \ldots, t_n/s]` in it — the plus ring that
 {name}`TauCeti.Huber.PairOfDefinition.isRingOfIntegralElements_integralClosure_adjoin_plus` makes a
 ring of integral elements of $`A_s`.
 
-The content is the inclusion `⊇`: a point of $`R(T/s)` inverts $`s` and makes each $`t/s` sub-unit,
-so its canonical valuation extends to $`A_s`, and `Localization.Valuation` shows the extension is
-continuous and sub-unit on $`A_s^+`. The inclusion `⊆` is
+The content is the inclusion $`\supseteq`: a point of $`R(T/s)` inverts $`s` and makes each $`t/s`
+sub-unit, so its canonical valuation extends to $`A_s`, and
+{module}`TauCeti.RingTheory.Huber.LocalizationTopology.Valuation` shows the extension is continuous
+and sub-unit on $`A_s^+`. The inclusion $`\subseteq` is
 {name (full := TauCeti.ValuationSpectrum.comap_mem_rationalSubset)}`comap_mem_rationalSubset`
 applied to the structure map.
 
 ## Main results
 
 * {forward}`TauCeti.ValuationSpectrum.exists_mem_spa_comap_algebraMap_eq`: *every point of $`R(T/s)`
-  is the pullback of a point of `Spa (Aₛ, Aₛ⁺)`.*
+  is the pullback of a point of $`\operatorname{Spa}(A_s, A_s^+)`.*
 * {forward}`TauCeti.ValuationSpectrum.image_comap_algebraMap_spa_subset_rationalSubset`: pullback
-  sends every point of `Spa (Aₛ, Aₛ⁺)` into $`R(T/s)`.
+  sends every point of $`\operatorname{Spa}(A_s, A_s^+)` into $`R(T/s)`.
 * {forward}`TauCeti.ValuationSpectrum.image_comap_algebraMap_spa_eq_rationalSubset`: the image of
-  `Spa (Aₛ, Aₛ⁺)` in `Spa (A, A⁺)` *is* $`R(T/s)`.
+  $`\operatorname{Spa}(A_s, A_s^+)` in $`\operatorname{Spa}(A, A^+)` *is* $`R(T/s)`.
 
 ## Scope: the uncompleted localisation
 
-Every statement below is about $`A_s` carrying `locTopology`, not the completed localisation
-$`A\langle T/s\rangle`.
+Every statement below is about $`A_s` carrying
+{name (full := TauCeti.Huber.PairOfDefinition.locTopology)}`locTopology`, not the completed
+localisation $`A\langle T/s\rangle`.
 
-## The hypothesis `P.ringOfDefinition ≤ A⁺`
+## The hypothesis $`P` has
+{name (full := TauCeti.Huber.PairOfDefinition.ringOfDefinition)}`ringOfDefinition` $`\le A^+`
 
 Both results fix a pair of definition $`P = (A_0, I)` of $`A` with $`A_0 \subseteq A^+`. The choice
-of pair of definition is free — `locTopology` takes it as an argument — and such a $`P` always
-exists, because a ring of integral elements is open and
-`TauCeti.Huber.PairOfDefinition.exists_pairOfDefinition_ringOfDefinition_le` produces a ring of
-definition inside any open subring. The module docstring of
+of pair of definition is free —
+{name (full := TauCeti.Huber.PairOfDefinition.locTopology)}`locTopology` takes it as an argument —
+and such a $`P` always exists, because a ring of integral elements is open and
+{name (scope := "TauCeti.RingTheory.Huber.RingOfDefinition")}`TauCeti.Huber.PairOfDefinition.exists_pairOfDefinition_ringOfDefinition_le`
+produces a ring of definition inside any open subring. The module docstring of
 {module}`TauCeti.RingTheory.Huber.LocalizationTopology.Valuation` explains why the hypothesis cannot
 be dropped: without it the extension need not be $`\le 1` on $`A_0[T/s]`, and the neighbourhoods of
 zero in $`A_s` are modules over that ring.
@@ -65,10 +68,11 @@ zero in $`A_s` are modules over that ring.
 
 ## Provenance
 
-Assembled from this repository's `LocalizationTopology` API and the valuation-extension results of
+Assembled from this repository's {module}`TauCeti.RingTheory.Huber.LocalizationTopology.Basic` API
+and the valuation-extension results of
 {module}`TauCeti.RingTheory.Huber.LocalizationTopology.Valuation`; nothing is ported. As in
-`Localization.Basic`, AINTLIB was *not* consulted — no checkout of it was available in the
-authoring environment.
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Basic`, AINTLIB was *not* consulted —
+no checkout of it was available in the authoring environment.
 -/
 
 public section
@@ -169,8 +173,8 @@ theorem image_comap_algebraMap_spa_subset_rationalSubset (P : PairOfDefinition A
           ↥(Algebra.adjoin Aplus (Set.range fun t : T ↦ (divBy (t : A) s : S))))) hw
 
 /-- *The image of the adic spectrum of the rational localisation is exactly $`R(T/s)`.* The
-inclusion `⊆` is {name}`image_comap_algebraMap_spa_subset_rationalSubset`; the inclusion `⊇` is
-{name}`exists_mem_spa_comap_algebraMap_eq`. -/
+inclusion $`\subseteq` is {name}`image_comap_algebraMap_spa_subset_rationalSubset`; the inclusion
+$`\supseteq` is {name}`exists_mem_spa_comap_algebraMap_eq`. -/
 theorem image_comap_algebraMap_spa_eq_rationalSubset (P : PairOfDefinition A) (Aplus : Subring A)
     (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A)
     (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]

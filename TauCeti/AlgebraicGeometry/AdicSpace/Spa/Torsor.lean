@@ -10,39 +10,47 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Generalizing
 public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Action
 public import TauCeti.RingTheory.Etale.Torsor.Basic
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Invariant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adic spectrum of a finite étale torsor
 
-Let `(A, A⁺)` be a Huber pair, `B` a finite étale `G`-torsor over `A`
-(`TauCeti.Algebra.IsFiniteEtaleTorsor G A B`) and `φ : (A, A⁺) → (B, B⁺)` a morphism of Huber
-pairs whose underlying ring map is `algebraMap A B`. The group `G` acts on `Spv B` by
-`(g • y)(b) = y(g⁻¹ • b)`. The fibres of `Spa(B, B⁺) → Spa(A, A⁺)` are exactly the intersections
-of `Spa(B, B⁺)` with the `G`-orbits: a torsor satisfies `Algebra.IsInvariant A B G`
-(`TauCeti.Algebra.IsFiniteEtaleTorsor.isInvariant`), so this is
-`TauCeti.Huber.Pair.Hom.spaComap_eq_spaComap_iff_of_isInvariant`, which needs no completeness,
+Let $`(A, A^+)` be a Huber pair, $`B` a finite étale $`G`-torsor over $`A`
+({name}`TauCeti.Algebra.IsFiniteEtaleTorsor` for $`G`, $`A` and $`B`) and
+$`\varphi : (A, A^+) \to (B, B^+)` a morphism of Huber pairs whose underlying ring map
+is {name}`algebraMap` from $`A` to $`B`. The group $`G` acts
+on $`\operatorname{Spv}(B)` by $`(g \cdot y)(b) = y(g^{-1} \cdot b)`. The fibres of
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` are exactly the intersections of
+$`\operatorname{Spa}(B, B^+)` with the $`G`-orbits: a torsor satisfies {name}`Algebra.IsInvariant`
+for $`A`, $`B` and $`G` ({name}`TauCeti.Algebra.IsFiniteEtaleTorsor.isInvariant`), so this is
+{name}`TauCeti.Huber.Pair.Hom.spaComap_eq_spaComap_iff_of_isInvariant`, which needs no completeness,
 sheafiness or Tate hypothesis.
 
-When `A` is Tate and `(B, B⁺)` is the Huber pair of the finite étale algebra `B` (natural
-topology, `B⁺` the integral closure of the image of `A⁺`), the orbits lie in `Spa(B, B⁺)`, since
-`A`-algebra automorphisms preserve it (`AlgHom.comap_mem_spa_integralClosure`),
-and `Spa(B, B⁺) → Spa(A, A⁺)` is surjective, since a torsor is faithfully flat
-(`TauCeti.Huber.Pair.Hom.IsFiniteEtale.surjective_spaComap`). So `Spa(B, B⁺) → Spa(A, A⁺)` is a
-continuous bijection from the set of `G`-orbits of `Spa(B, B⁺)` onto `Spa(A, A⁺)`
-(`TauCeti.Huber.Pair.Hom.surjective_spaComap_of_isFiniteEtaleTorsor`).
+When $`A` is Tate and $`(B, B^+)` is the Huber pair of the finite étale algebra $`B` (natural
+topology, $`B^+` the integral closure of the image of $`A^+`), the orbits lie in
+$`\operatorname{Spa}(B, B^+)`, since $`A`-algebra automorphisms preserve it
+({name}`AlgHom.comap_mem_spa_integralClosure`), and
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is surjective, since a torsor is
+faithfully flat ({name}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.surjective_spaComap`). So
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is a continuous bijection from the set
+of $`G`-orbits of $`\operatorname{Spa}(B, B^+)` onto $`\operatorname{Spa}(A, A^+)`
+({forward}`TauCeti.Huber.Pair.Hom.surjective_spaComap_of_isFiniteEtaleTorsor`).
 
-This bijection is a homeomorphism: `Spa(B, B⁺) → Spa(A, A⁺)` is open
-(`TauCeti.Huber.Pair.Hom.isOpenMap_spaComap_of_isFiniteEtaleTorsor`). Every morphism of adic
-spectra out of a Tate pair lifts generizations, so a surjective one is a quotient map
-(`TauCeti.Huber.Pair.Hom.isQuotientMap_spaComap_of_isTateRing`). The saturation of an open subset
-`U` of `Spa(B, B⁺)` is the union of its translates under `G`, and `G` acts by homeomorphisms, so
-the image of `U` is open. `TauCeti.Huber.Pair.Hom.spaComap_orbits_of_isFiniteEtaleTorsor` collects
-surjectivity, openness and the description of the fibres.
+This bijection is a homeomorphism: $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is
+open ({forward}`TauCeti.Huber.Pair.Hom.isOpenMap_spaComap_of_isFiniteEtaleTorsor`). Every morphism
+of adic spectra out of a Tate pair lifts generizations, so a surjective one is a quotient map
+({name}`TauCeti.Huber.Pair.Hom.isQuotientMap_spaComap_of_isTateRing`). The saturation of an open
+subset $`U` of $`\operatorname{Spa}(B, B^+)` is the union of its translates under $`G`, and $`G`
+acts by homeomorphisms, so the image of $`U` is open.
+{forward}`TauCeti.Huber.Pair.Hom.spaComap_orbits_of_isFiniteEtaleTorsor` collects surjectivity,
+openness and the description of the fibres.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, proof of Proposition 15.4.
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* P. Scholze, _Étale cohomology of diamonds_, proof of Proposition 15.4.
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.4, Remark 2.4.2, for the Huber pair of a finite étale algebra.
 -/
 
@@ -59,9 +67,10 @@ variable {G A B : Type*} [Group G] [Finite G] [CommRing A] [TopologicalSpace A]
   {S : Pair A} {T : Pair B}
 
 include G in
-/-- **The adic spectrum of a finite étale torsor surjects onto the base.** If `B` is a finite étale
-`G`-torsor over a Tate ring `A`, carries its natural topology and has plus ring the integral
-closure of `A⁺`, then `Spa(B, B⁺) → Spa(A, A⁺)` is surjective, since `B` is faithfully flat. -/
+/-- *The adic spectrum of a finite étale torsor surjects onto the base.* If {lean}`B` is a finite
+étale {lean}`G`-torsor over a Tate ring {lean}`A`, carries its natural topology and has plus ring
+the integral closure of $`A^+`, then $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is
+surjective, since {lean}`B` is faithfully flat. -/
 theorem surjective_spaComap_of_isFiniteEtaleTorsor {φ : Hom S T}
     (hφ : φ.toRingHom = algebraMap A B)
     (hT : T.plus = (integralClosure (S.plus.map (algebraMap A B)) B).toSubring) :
@@ -78,11 +87,12 @@ theorem surjective_spaComap_of_isFiniteEtaleTorsor {φ : Hom S T}
   · exact RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance
 
 include G in
-/-- **The adic spectrum of a finite étale torsor maps openly onto the base.** If `B` is a finite
-étale `G`-torsor over a Tate ring `A`, carries its natural topology and has plus ring the integral
-closure of `A⁺`, then `Spa(B, B⁺) → Spa(A, A⁺)` is open. It is a quotient map
-(`TauCeti.Huber.Pair.Hom.isQuotientMap_spaComap_of_isTateRing`), and the saturation of an open
-set is the union of its translates under `G`, which act by homeomorphisms. -/
+/-- *The adic spectrum of a finite étale torsor maps openly onto the base.* If {lean}`B` is a finite
+étale {lean}`G`-torsor over a Tate ring {lean}`A`, carries its natural topology and has plus ring
+the integral closure of $`A^+`, then $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is
+open. It is a quotient map ({name}`TauCeti.Huber.Pair.Hom.isQuotientMap_spaComap_of_isTateRing`),
+and the saturation of an open set is the union of its translates under {lean}`G`, which act by
+homeomorphisms. -/
 theorem isOpenMap_spaComap_of_isFiniteEtaleTorsor {φ : Hom S T}
     (hφ : φ.toRingHom = algebraMap A B)
     (hT : T.plus = (integralClosure (S.plus.map (algebraMap A B)) B).toSubring) :
@@ -115,11 +125,12 @@ theorem isOpenMap_spaComap_of_isFiniteEtaleTorsor {φ : Hom S T}
     refine ⟨σ g y, hg, (spaComap_eq_spaComap_iff_of_isInvariant (G := G) hφ).mpr
       ⟨g⁻¹, by rw [hσ, inv_smul_smul]⟩⟩
 
-/-- **The base is the `G`-quotient of the adic spectrum of a finite étale torsor.** If `B` is a
-finite étale `G`-torsor over a Tate ring `A`, carries its natural topology and has plus ring the
-integral closure of `A⁺`, then `Spa(B, B⁺) → Spa(A, A⁺)` is surjective and open, and its fibres
-are the `G`-orbits for `(g • y)(b) = y(g⁻¹ • b)`. Hence it identifies `Spa(A, A⁺)` with the
-orbit space `Spa(B, B⁺) / G`. -/
+/-- *The base is the {lean}`G`-quotient of the adic spectrum of a finite étale torsor.* If {lean}`B`
+is a finite étale {lean}`G`-torsor over a Tate ring {lean}`A`, carries its natural topology and has
+plus ring the integral closure of $`A^+`, then
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is surjective and open, and its fibres
+are the {lean}`G`-orbits for $`(g \cdot y)(b) = y(g^{-1} \cdot b)`. Hence it identifies
+$`\operatorname{Spa}(A, A^+)` with the orbit space $`\operatorname{Spa}(B, B^+) / G`. -/
 theorem spaComap_orbits_of_isFiniteEtaleTorsor {φ : Hom S T}
     (hφ : φ.toRingHom = algebraMap A B)
     (hT : T.plus = (integralClosure (S.plus.map (algebraMap A B)) B).toSubring) :

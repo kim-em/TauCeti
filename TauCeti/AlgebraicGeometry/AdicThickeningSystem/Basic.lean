@@ -8,57 +8,79 @@ module
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
 public import TauCeti.AlgebraicGeometry.Morphisms.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic thickening systems
 
-An *adic thickening system* is a sequence of schemes `X n` (`n : ℕ`) equipped with transition
-thickenings `ι n : X n ⟶ X (n + 1)` such that each `X n` is cut out inside `X (n + 1)` by the
-`(n + 1)`-st power of the ideal sheaf of `X 0` in `X (n + 1)`:
-`(ι n).ker = (levelMap X ι (n + 1)).ker ^ (n + 1)` (Stacks, Definition 87.9.9 (0AIF), retained as
-an explicit tower of infinitesimal levels rather than a colimit of sheaves).
+An _adic thickening system_ is a sequence of schemes
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom)}`X n` ($`n : \mathbb{N}`)
+equipped with transition thickenings $`\iota n : X n \longrightarrow X (n + 1)` such that each
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom)}`X n` is cut out inside
+$`X(n + 1)` by the $`(n + 1)`-st power of the ideal sheaf of $`X(0)` in $`X(n + 1)`:
+$`\ker(\iota(n)) = \ker(\operatorname{levelMap}(X, \iota, n + 1))^{n + 1}` (Stacks, Definition
+87.9.9 (0AIF), retained as an explicit tower of infinitesimal levels rather than a colimit of
+sheaves).
 
-Because the adic relation at level `n + 1` forces the `(n + 2)`-nd power of the ideal sheaf of
-`X 0` in `X (n + 1)` to vanish (`ker_levelMap_pow_succ_eq_bot`), every transition morphism `ι n`
-in an adic thickening system is automatically a first-order thickening (`isFirstOrderThickening_ι`),
-and more generally the composite transition `X m ⟶ X n` (`m ≤ n`) has ideal sheaf equal to the
-`(m + 1)`-st power of the ideal sheaf of `X 0` in `X n` (`ker_transition`).
+Because the adic relation at level $`n + 1` forces the $`(n + 2)`-nd power of the ideal sheaf of
+$`X(0)` in $`X(n + 1)` to vanish
+({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.ker_levelMap_pow_succ_eq_bot)}`ker_levelMap_pow_succ_eq_bot`),
+every transition morphism $`\iota n` in an adic thickening system is automatically a first-order
+thickening
+({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.isFirstOrderThickening_ι)}`isFirstOrderThickening_ι`),
+and more generally the composite transition $`X m \longrightarrow X n` ($`m \le n`) has ideal sheaf
+equal to the $`(m + 1)`-st power of the ideal sheaf of $`X(0)` in
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom)}`X n`
+({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.ker_transition)}`ker_transition`).
 
-Morphisms of adic thickening systems are families of scheme morphisms `app n : X n ⟶ Y n`
-commuting with the transitions `ι n`. Note that these morphisms are level-preserving; they form a
-stricter category than continuous morphisms of formal schemes. A morphism `f` is *adic*
-(`IsAdicHom f`) when every transition square is cartesian, equivalently when the ideal sheaf of
-`Y n` in `Y (n + 1)` pulls back along `f.app (n + 1)` to that of `X n` in `X (n + 1)`
-(`isAdicHom_iff_ker_comap`). Every scheme `S` embeds as a constant system `ofScheme.obj S`, and
-this functor is fully faithful with adic image morphisms.
+Morphisms of adic thickening systems are families of scheme morphisms
+$`\operatorname{app}(n) : X(n) \longrightarrow Y(n)` commuting with the transitions $`\iota n`. Note
+that these morphisms are level-preserving; they form a stricter category than continuous morphisms
+of formal schemes. A morphism $`f` is _adic_
+({forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom)}`IsAdicHom f`) when every
+transition square is cartesian, equivalently when the ideal sheaf of $`Y(n)` in $`Y(n + 1)` pulls
+back along {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom.app` of $`f` at level
+$`n + 1` to that of {forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom)}`X n`
+in $`X(n + 1)`
+({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.isAdicHom_iff_ker_comap)}`isAdicHom_iff_ker_comap`).
+Every scheme $`S` embeds as a constant system
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom)}`ofScheme.obj S`, and this
+functor is fully faithful with adic image morphisms.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.levelMap`: the composite `X 0 ⟶ X n` in a tower of schemes.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem`: a tower of thickenings satisfying the adic
-  power law `(ι n).ker = (levelMap X ι (n + 1)).ker ^ (n + 1)`.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.reduction`: the `n`-th level `X n` of a system.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.transition`: the transition thickening
-  `X m ⟶ X n` for `m ≤ n`.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom`: level-preserving morphisms of systems,
-  making `AdicThickeningSystem` a category.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.IsAdicHom`: morphisms whose transition squares
-  are cartesian.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.ofScheme`: the fully faithful functor sending a
-  scheme `S` to the constant adic thickening system `(S, 𝟙 S)`.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.IsLocallyNoetherian`: systems whose levels are
-  all locally Noetherian schemes.
+* {forward}`TauCeti.AlgebraicGeometry.levelMap`: the composite $`X 0 \longrightarrow X n` in a tower
+  of schemes.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem`: a tower of thickenings satisfying the
+  adic power law $`\ker(\iota(n)) = \ker(\operatorname{levelMap}(X, \iota, n + 1))^{n + 1}`.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.reduction`: the $`n`-th level
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom)}`X n` of a system.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.transition`: the transition thickening
+  $`X m \longrightarrow X n` for $`m \le n`.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom`: level-preserving morphisms of
+  systems, making
+  {forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem)}`AdicThickeningSystem` a
+  category.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.IsAdicHom`: morphisms whose transition
+  squares are cartesian.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.ofScheme`: the fully faithful functor
+  sending a scheme $`S` to the constant adic thickening system $`(S, \mathbb{1}_S)`.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.IsLocallyNoetherian`: systems whose
+  levels are all locally Noetherian schemes.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.ker_levelMap_pow_succ_eq_bot`: the ideal sheaf of
-  `X 0` in `X n` has `(n + 1)`-st power zero.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.isFirstOrderThickening_ι`: every step transition
-  `ι n` in an adic thickening system is a first-order thickening.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.ker_transition`: for `m ≤ n`, the kernel of
-  `X m ⟶ X n` is `(levelMap n).ker ^ (m + 1)`.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.isAdicHom_iff_ker_comap`: characterization of
-  adic morphisms by inverse images of transition ideal sheaves.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.ker_levelMap_pow_succ_eq_bot`: the ideal
+  sheaf of $`X(0)` in {forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom)}`X n`
+  has $`(n + 1)`-st power zero.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.isFirstOrderThickening_ι`: every step
+  transition $`\iota n` in an adic thickening system is a first-order thickening.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.ker_transition`: for $`m \le n`, the
+  kernel of $`X m \longrightarrow X n` is $`\ker(\operatorname{levelMap}(n))^{m + 1}`.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.isAdicHom_iff_ker_comap`:
+  characterization of adic morphisms by inverse images of transition ideal sheaves.
 
 ## References
 
@@ -73,7 +95,7 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry
 
-/-- The level maps `X 0 ⟶ X n` of a tower of schemes `(X, ι)`. -/
+/-- The level maps {lean}`X 0 ⟶ X n` of a tower of schemes $`(X, \iota)`. -/
 def levelMap (X : ℕ → Scheme.{u}) (ι : ∀ n, X n ⟶ X (n + 1)) : ∀ n, X 0 ⟶ X n
   | 0 => 𝟙 _
   | n + 1 => levelMap X ι n ≫ ι n
@@ -88,7 +110,7 @@ theorem levelMap_succ (X : ℕ → Scheme.{u}) (ι : ∀ n, X n ⟶ X (n + 1)) (
     levelMap X ι (n + 1) = levelMap X ι n ≫ ι n :=
   (rfl)
 
-/-- If every transition of a tower is a thickening, then every level map `X 0 ⟶ X n` is a
+/-- If every transition of a tower is a thickening, then every level map {lean}`X 0 ⟶ X n` is a
 thickening. -/
 theorem isThickening_levelMap {X : ℕ → Scheme.{u}} {ι : ∀ n, X n ⟶ X (n + 1)}
     (h : ∀ n, IsThickening (ι n)) (n : ℕ) : IsThickening (levelMap X ι n) := by
@@ -100,18 +122,21 @@ theorem isThickening_levelMap {X : ℕ → Scheme.{u}} {ι : ∀ n, X n ⟶ X (n
     have := h n
     exact IsThickening.comp (levelMap X ι n) (ι n)
 
-/-- A tower of thickenings in which each `X n` is cut out inside `X (n + 1)` by the `(n + 1)`-st
-power of the ideal sheaf of `X 0` in `X (n + 1)`.
-Stacks, Definition 87.9.9 (0AIF). -/
+/-- A tower of thickenings in which each
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom)}`X n` is cut out inside
+$`X(n + 1)` by the $`(n + 1)`-st power of the ideal sheaf of $`X(0)` in $`X(n + 1)`. Stacks,
+Definition 87.9.9 (0AIF). -/
 @[stacks 0AIF]
 structure AdicThickeningSystem where
-  /-- The `n`-th infinitesimal level `X n` of the system. -/
+  /-- The $`n`-th infinitesimal level
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom)}`X n` of the system. -/
   X : ℕ → Scheme.{u}
-  /-- The step transition morphism `X n ⟶ X (n + 1)`. -/
+  /-- The step transition morphism $`X n \longrightarrow X (n + 1)`. -/
   ι : ∀ n, X n ⟶ X (n + 1)
   /-- Every step transition is a thickening of schemes. -/
   isThickening : ∀ n, IsThickening (ι n)
-  /-- Each `X n` is the `n`-th infinitesimal neighbourhood of `X 0` inside `X (n + 1)`. -/
+  /-- Each {forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom)}`X n` is the
+  {lean}`n`-th infinitesimal neighbourhood of $`X(0)` inside $`X(n + 1)`. -/
   adic : ∀ n, (ι n).ker = (levelMap X ι (n + 1)).ker ^ (n + 1)
 
 attribute [instance] AdicThickeningSystem.isThickening
@@ -122,7 +147,7 @@ section Tower
 
 variable (𝔛 : AdicThickeningSystem.{u})
 
-/-- The `n`-th reduction scheme `X n` of an adic thickening system. -/
+/-- The {lean}`n`-th reduction scheme {forward_lean}`X n` of an adic thickening system. -/
 def reduction (n : ℕ) : Scheme.{u} :=
   𝔛.X n
 
@@ -130,7 +155,8 @@ def reduction (n : ℕ) : Scheme.{u} :=
 theorem reduction_eq (n : ℕ) : 𝔛.reduction n = 𝔛.X n :=
   (rfl)
 
-/-- The canonical thickening `X 0 ⟶ X n` from the initial level to level `n`. -/
+/-- The canonical thickening $`X 0 \longrightarrow X n` from the initial level to level {lean}`n`.
+-/
 def levelMap (n : ℕ) : 𝔛.X 0 ⟶ 𝔛.X n :=
   TauCeti.AlgebraicGeometry.levelMap 𝔛.X 𝔛.ι n
 
@@ -144,27 +170,29 @@ theorem levelMap_succ (n : ℕ) : 𝔛.levelMap (n + 1) = 𝔛.levelMap n ≫ �
 instance isThickening_levelMap (n : ℕ) : IsThickening (𝔛.levelMap n) :=
   TauCeti.AlgebraicGeometry.isThickening_levelMap 𝔛.isThickening n
 
-/-- In an adic thickening system, the ideal sheaf of `X n` in `X (n + 1)` is the `(n + 1)`-st
-power of the ideal sheaf of `X 0` in `X (n + 1)`. -/
+/-- In an adic thickening system, the ideal sheaf of {forward_lean}`X n` in $`X(n + 1)` is the
+$`(n + 1)`-st power of the ideal sheaf of $`X(0)` in $`X(n + 1)`. -/
 theorem ker_ι (n : ℕ) : (𝔛.ι n).ker = (𝔛.levelMap (n + 1)).ker ^ (n + 1) :=
   𝔛.adic n
 
-/-- Pulling the ideal sheaf of `X 0` in `X (n + 1)` back along `ι n` gives the ideal sheaf of
-`X 0` in `X n`. -/
+/-- Pulling the ideal sheaf of $`X(0)` in $`X(n + 1)` back along $`\iota n` gives the ideal sheaf of
+$`X(0)` in {forward_lean}`X n`. -/
 @[simp]
 theorem ker_levelMap_comap_ι (n : ℕ) :
     (𝔛.levelMap (n + 1)).ker.comap (𝔛.ι n) = (𝔛.levelMap n).ker :=
   Scheme.Hom.comap_ker_comp_of_isClosedImmersion (𝔛.levelMap n) (𝔛.ι n)
 
-/-- The ideal sheaf cutting out `X 0` in `X n` has `(n + 1)`-st power zero: its `(n + 1)`-st power
-is the inverse image along `ι n` of `(levelMap (n + 1)).ker ^ (n + 1) = (ι n).ker`, which vanishes
-on `X n`. -/
+/-- The ideal sheaf cutting out $`X(0)` in {forward_lean}`X n` has $`(n + 1)`-st power zero: its
+$`(n + 1)`-st power is the inverse image along $`\iota n` of
+$`\ker(\operatorname{levelMap}(n + 1))^{n + 1} = \ker(\iota(n))`, which vanishes on
+{forward_lean}`X n`. -/
 @[simp]
 theorem ker_levelMap_pow_succ_eq_bot (n : ℕ) : (𝔛.levelMap n).ker ^ (n + 1) = ⊥ :=
   Scheme.Hom.ker_pow_eq_bot_of_ker_comp_pow_le _ (𝔛.ι n) (by rw [← levelMap_succ, ker_ι])
 
-/-- Every transition `ι n : X n ⟶ X (n + 1)` of an adic thickening system is a first-order
-thickening, because `(n + 1) + (n + 1) ≥ n + 2` and `(levelMap (n + 1)).ker ^ (n + 2) = ⊥`. -/
+/-- Every transition $`\iota n : X n \longrightarrow X (n + 1)` of an adic thickening system is a
+first-order thickening, because $`(n + 1) + (n + 1) \ge n + 2` and
+$`\ker(\operatorname{levelMap}(n + 1))^{n + 2} = \bot`. -/
 instance isFirstOrderThickening_ι (n : ℕ) : IsFirstOrderThickening (𝔛.ι n) where
   ker_mul_self := by
     rw [𝔛.ker_ι n, ← pow_add]
@@ -172,7 +200,7 @@ instance isFirstOrderThickening_ι (n : ℕ) : IsFirstOrderThickening (𝔛.ι n
       ((Scheme.IdealSheafData.pow_le_pow_right _ (m := n + 2) (by omega)).trans_eq ?_)
     exact 𝔛.ker_levelMap_pow_succ_eq_bot (n + 1)
 
-/-- The composite transition thickening `X m ⟶ X n` for `m ≤ n`. -/
+/-- The composite transition thickening $`X m \longrightarrow X n` for $`m \le n`. -/
 def transition : ∀ {m n : ℕ}, m ≤ n → (𝔛.X m ⟶ 𝔛.X n)
   | _, 0, h => eqToHom (congrArg 𝔛.X (by omega))
   | m, n + 1, h =>
@@ -231,8 +259,9 @@ instance isThickening_transition {m n : ℕ} (h : m ≤ n) : IsThickening (𝔛.
       rw [𝔛.transition_refl]
       infer_instance
 
-/-- For every `m ≤ n`, the ideal sheaf of `X m ⟶ X n` is the `(m + 1)`-st power of the ideal sheaf
-of `X 0 ⟶ X n`. At `m = n` both sides are `⊥` by `ker_levelMap_pow_succ_eq_bot`. -/
+/-- For every $`m \le n`, the ideal sheaf of $`X m \longrightarrow X n` is the $`(m + 1)`-st power
+of the ideal sheaf of $`X 0 \longrightarrow X n`. At $`m = n` both sides are $`\bot` by
+{name}`ker_levelMap_pow_succ_eq_bot`. -/
 theorem ker_transition {m n : ℕ} (h : m ≤ n) :
     (𝔛.transition h).ker = (𝔛.levelMap n).ker ^ (m + 1) := by
   induction n with
@@ -248,8 +277,8 @@ theorem ker_transition {m n : ℕ} (h : m ≤ n) :
     · obtain rfl : m = n + 1 := by omega
       rw [𝔛.transition_refl, Scheme.Hom.ker_eq_bot_of_isIso, 𝔛.ker_levelMap_pow_succ_eq_bot]
 
-/-- Every level of an adic thickening system has the same underlying topological space as level `0`,
-via the homeomorphism induced by the thickening `levelMap n`. -/
+/-- Every level of an adic thickening system has the same underlying topological space as level
+$`0`, via the homeomorphism induced by the thickening {forward_lean}`levelMap n`. -/
 noncomputable def homeomorphLevel (n : ℕ) : 𝔛.X 0 ≃ₜ 𝔛.X n :=
   (IsUniversalHomeomorphism.isHomeomorph (𝔛.levelMap n)).homeomorph
 
@@ -263,12 +292,13 @@ end Tower
 /-! ### Category of adic thickening systems and adic morphisms -/
 
 /-- A level-preserving morphism of adic thickening systems is a family of scheme morphisms
-`app n : 𝔛.X n ⟶ 𝔜.X n` commuting with the transition thickenings `ι n`. -/
+$`\operatorname{app}(n) : \mathfrak{X}(n) \longrightarrow \mathfrak{Y}(n)` commuting with the
+transition thickenings $`\iota n`. -/
 @[ext]
 structure Hom (𝔛 𝔜 : AdicThickeningSystem.{u}) where
-  /-- The component morphism at level `n`. -/
+  /-- The component morphism at level {lean}`n`. -/
   app : ∀ n, 𝔛.X n ⟶ 𝔜.X n
-  /-- Compatibility of the components with the step transitions `ι n`. -/
+  /-- Compatibility of the components with the step transitions $`\iota n`. -/
   naturality : ∀ n, 𝔛.ι n ≫ app (n + 1) = app n ≫ 𝔜.ι n := by cat_disch
 
 attribute [reassoc (attr := simp)] Hom.naturality
@@ -341,7 +371,8 @@ theorem isoMk_inv_app {𝔛 𝔜 : AdicThickeningSystem.{u}} (e : ∀ n, 𝔛.X 
     (isoMk e h).inv.app n = (e n).inv :=
   (rfl)
 
-/-- The component isomorphism at level `n` induced by an isomorphism of adic thickening systems. -/
+/-- The component isomorphism at level {lean}`n` induced by an isomorphism of adic thickening
+systems. -/
 def appIso {𝔛 𝔜 : AdicThickeningSystem.{u}} (e : 𝔛 ≅ 𝔜) (n : ℕ) : 𝔛.X n ≅ 𝔜.X n where
   hom := e.hom.app n
   inv := e.inv.app n
@@ -369,15 +400,19 @@ theorem isIso_iff_forall_isIso_app {𝔛 𝔜 : AdicThickeningSystem.{u}} (f : �
   ⟨fun _ n ↦ inferInstance, fun h ↦
     ⟨(isoMk (fun n ↦ @asIso _ _ _ _ (f.app n) (h n)) f.naturality).inv, by ext; simp, by ext; simp⟩⟩
 
-/-- A morphism `f : 𝔛 ⟶ 𝔜` of adic thickening systems is *adic* if every step transition square is
-cartesian, so that `𝔛.X n` is the pullback of `𝔜.X n` along `f.app (n + 1)`. -/
+/-- A morphism $`f : \mathfrak{X} \longrightarrow \mathfrak{Y}` of adic thickening systems is _adic_
+if every step transition square is cartesian, so that $`\mathfrak{X}(n)` is the pullback of
+$`\mathfrak{Y}(n)` along {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom.app` of $`f`
+at level $`n + 1`. -/
 @[mk_iff]
 class IsAdicHom {𝔛 𝔜 : AdicThickeningSystem.{u}} (f : 𝔛 ⟶ 𝔜) : Prop where
-  /-- Each transition square of `f` is a pullback square of schemes. -/
+  /-- Each transition square of {lean}`f` is a pullback square of schemes. -/
   isPullback : ∀ n, IsPullback (𝔛.ι n) (f.app n) (f.app (n + 1)) (𝔜.ι n)
 
-/-- A morphism of adic thickening systems is adic if and only if at each level `n` the ideal sheaf
-of `𝔜.ι n` pulls back along `f.app (n + 1)` to the ideal sheaf of `𝔛.ι n`. -/
+/-- A morphism of adic thickening systems is adic if and only if at each level $`n` the ideal sheaf
+of {lean}`𝔜.ι` at level $`n` pulls back along
+{forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.Hom.app` of $`f` at level $`n + 1` to the
+ideal sheaf of {lean}`𝔛.ι` at level $`n`. -/
 theorem isAdicHom_iff_ker_comap {𝔛 𝔜 : AdicThickeningSystem.{u}} (f : 𝔛 ⟶ 𝔜) :
     IsAdicHom f ↔ ∀ n, (𝔜.ι n).ker.comap (f.app (n + 1)) = (𝔛.ι n).ker := by
   rw [isAdicHom_iff]
@@ -388,7 +423,7 @@ theorem isAdicHom_iff_ker_comap {𝔛 𝔜 : AdicThickeningSystem.{u}} (f : 𝔛
 
 namespace IsAdicHom
 
-/-- For an adic morphism `f`, all composite transition squares (`m ≤ n`) are cartesian. -/
+/-- For an adic morphism {lean}`f`, all composite transition squares ($`m \le n`) are cartesian. -/
 theorem isPullback_transition {𝔛 𝔜 : AdicThickeningSystem.{u}} (f : 𝔛 ⟶ 𝔜) [IsAdicHom f]
     {m n : ℕ} (h : m ≤ n) :
     IsPullback (𝔛.transition h) (f.app m) (f.app n) (𝔜.transition h) := by
@@ -405,7 +440,8 @@ theorem isPullback_transition {𝔛 𝔜 : AdicThickeningSystem.{u}} (f : 𝔛 �
       rw [𝔛.transition_refl, 𝔜.transition_refl]
       exact IsPullback.of_horiz_isIso ⟨by simp⟩
 
-/-- For an adic morphism `f`, the level-map square between level `0` and level `n` is cartesian. -/
+/-- For an adic morphism {lean}`f`, the level-map square between level $`0` and level {lean}`n` is
+cartesian. -/
 theorem isPullback_levelMap {𝔛 𝔜 : AdicThickeningSystem.{u}} (f : 𝔛 ⟶ 𝔜) [IsAdicHom f] (n : ℕ) :
     IsPullback (𝔛.levelMap n) (f.app 0) (f.app n) (𝔜.levelMap n) := by
   rw [𝔛.levelMap_eq_transition, 𝔜.levelMap_eq_transition]
@@ -427,8 +463,8 @@ end IsAdicHom
 
 /-! ### Constant systems from schemes and locally Noetherian systems -/
 
-/-- A scheme `S` viewed as the constant adic thickening system with `X n = S` and `ι n = 𝟙 S`,
-functorially in `S`. -/
+/-- A scheme $`S` viewed as the constant adic thickening system with {forward_lean}`X n = S` and
+$`\iota n = 𝟙 S`, functorially in $`S`. -/
 -- `@[expose]` is forced by dependent typing of component morphisms: without `(ofScheme.obj S).X n`
 -- reducing definitionally to `S`, `ofScheme_obj_ι`, `ofScheme_map_app`,
 -- `ofSchemeFullyFaithful_preimage`, and `spfToSpec_app` do not typecheck.
@@ -455,7 +491,7 @@ instance isAdicHom_ofScheme_map {S T : Scheme.{u}} (g : S ⟶ T) :
     IsAdicHom (ofScheme.map g) where
   isPullback _ := IsPullback.of_horiz_isIso (fst := 𝟙 S) (g := 𝟙 T) ⟨by simp⟩
 
-/-- The constant-system functor `ofScheme` is fully faithful: a compatible family of morphisms
+/-- The constant-system functor {name}`ofScheme` is fully faithful: a compatible family of morphisms
 between constant systems is constant across all levels. -/
 def ofSchemeFullyFaithful : ofScheme.{u}.FullyFaithful where
   preimage f := f.app 0
@@ -478,11 +514,11 @@ theorem ofSchemeFullyFaithful_preimage {S T : Scheme.{u}}
 instance : ofScheme.{u}.Full := ofSchemeFullyFaithful.full
 instance : ofScheme.{u}.Faithful := ofSchemeFullyFaithful.faithful
 
-/-- An adic thickening system is *locally Noetherian* if every level `X n` is a locally Noetherian
-scheme. -/
+/-- An adic thickening system is _locally Noetherian_ if every level {forward_lean}`X n` is a
+locally Noetherian scheme. -/
 @[mk_iff]
 class IsLocallyNoetherian (𝔛 : AdicThickeningSystem.{u}) : Prop where
-  /-- Each level `X n` is locally Noetherian. -/
+  /-- Each level {forward_lean}`X n` is locally Noetherian. -/
   level : ∀ n, AlgebraicGeometry.IsLocallyNoetherian (𝔛.X n)
 
 attribute [instance] IsLocallyNoetherian.level

@@ -15,109 +15,122 @@ import TauCeti.RingTheory.Spectrum.Prime.Topology
 import TauCeti.Topology.Homeomorph.SetCongr
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
 import TauCeti.Topology.Spectral.LocallyProConstructible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The specialization map of an adic spectrum
 
-For a ring `A` with a topology and a subring `A⁺`, a point `x` of `Spa(A, A⁺)` is at most `1` on
-`A⁺`, so the elements of `A⁺` of value strictly below `1` at `x` form a prime ideal of `A⁺`: the
-centre of `x` on `A⁺` (`Valuation.centerIdeal`). A continuous valuation is strictly below `1` at
-every topologically nilpotent element, so this prime contains every element of `A⁺` that is
-topologically nilpotent in `A`. It is therefore a point of the closed subset
+For a ring $`A` with a topology and a subring $`A^+`, a point $`x` of $`\operatorname{Spa}(A, A^+)`
+is at most $`1` on $`A^+`, so the elements of $`A^+` of value strictly below $`1` at $`x` form a
+prime ideal of $`A^+`: the centre of $`x` on $`A^+` ({name}`Valuation.centerIdeal`). A continuous
+valuation is strictly below $`1` at every topologically nilpotent element, so this prime contains
+every element of $`A^+` that is topologically nilpotent in $`A`. It is therefore a point of the
+closed subset
 
-```text
+```
 reductionSpectrum A⁺ = V(A°° ∩ A⁺) ⊆ Spec A⁺.
 ```
 
-When `A⁺` is a ring of integral elements of a Huber ring, its elements topologically nilpotent in
-`A` form the ideal `A°°` of `A⁺`, and `reductionSpectrum A⁺` is the image of the closed embedding
-`Spec(A⁺/A°°) → Spec A⁺`. The resulting map
+When $`A^+` is a ring of integral elements of a Huber ring, its elements topologically nilpotent in
+$`A` form the ideal $`A^{\circ\circ}` of $`A^+`, and the set
+{forward}`TauCeti.ValuationSpectrum.reductionSpectrum` of $`A^+` is the image of the closed
+embedding $`\operatorname{Spec}(A^+/A^{\circ\circ}) \to \operatorname{Spec} A^+`. The resulting map
 
-```text
+```
 sp : Spa(A, A⁺) → Spec(A⁺/A°°),   x ↦ {a ∈ A⁺ : |a(x)| < 1}
 ```
 
 is the specialization map of Gleason, Definition 4.1. Over a Tate ring it is the map from the
 generic fibre to the reduction that drives the specialization theory of v-sheaves. This file
-constructs it with no hypothesis on `A` or `A⁺`, shows that the preimage of the basic open `D(a)`
-is the locus `{x : |a(x)| = 1}`, and deduces continuity. Over a Huber ring that locus is a
-quasi-compact rational subset, so the map is spectral. The construction is natural: it
-intertwines the pullback of adic spectra along a continuous ring map with the pullback of prime
-spectra along its restriction to the plus rings.
+constructs it with no hypothesis on $`A` or $`A^+`, shows that the preimage of the basic open
+$`D(a)` is the locus $`\{x : |a(x)| = 1\}`, and deduces continuity. Over a Huber ring that locus is
+a quasi-compact rational subset, so the map is spectral. The construction is natural: it intertwines
+the pullback of adic spectra along a continuous ring map with the pullback of prime spectra along
+its restriction to the plus rings.
 
-The map lifts specializations: if `sp(x)` specializes to `𝔭`, a vertical specialization of `x`
-maps to `𝔭`. Its valuation ring is the composite of that of `x` with a valuation ring of the
-residue field dominating `𝔭`, and it is again continuous because it refines `x`. A spectral map
-of spectral spaces that lifts specializations is closed, so over a Huber ring the specialization
-map is closed. Over a Tate ring it is also surjective, by the existence of points with prescribed
-centre (`TauCeti.ValuationSpectrum.forall_isTopologicallyNilpotent_mem_iff_exists_mem_spa`).
-Together these give the specialization theorem for Tate Huber pairs: the map is surjective,
-spectral and closed (Gleason, Proposition 4.2).
+The map lifts specializations: if $`\operatorname{sp}(x)` specializes to $`\mathfrak{p}`, a vertical
+specialization of $`x` maps to $`\mathfrak{p}`. Its valuation ring is the composite of that of $`x`
+with a valuation ring of the residue field dominating $`\mathfrak{p}`, and it is again continuous
+because it refines $`x`. A spectral map of spectral spaces that lifts specializations is closed, so
+over a Huber ring the specialization map is closed. Over a Tate ring it is also surjective, by the
+existence of points with prescribed centre
+({name}`TauCeti.ValuationSpectrum.forall_isTopologicallyNilpotent_mem_iff_exists_mem_spa`). Together
+these give the specialization theorem for Tate Huber pairs: the map is surjective, spectral and
+closed (Gleason, Proposition 4.2).
 
-Over a field `K` whose plus ring `K⁺` contains each element or its inverse, the specialization
-map is injective: the valuation ring of a point `x` is the localization of `K⁺` at `sp(x)`, so `x`
-is determined by `sp(x)`. For a Tate field it is then a continuous closed bijection, hence a
-homeomorphism `Spa(K, K⁺) ≃ₜ Spec(K⁺/K°°)`. This is the case of one connected component
-`Spa(C, C⁺)` in the specialization theorem for strictly totally disconnected perfectoid spaces
-(Gleason, §4.1).
+Over a field $`K` whose plus ring $`K^+` contains each element or its inverse, the specialization
+map is injective: the valuation ring of a point $`x` is the localization of $`K^+` at
+$`\operatorname{sp}(x)`, so $`x` is determined by $`\operatorname{sp}(x)`. For a Tate field it is
+then a continuous closed bijection, hence a homeomorphism
+$`\operatorname{Spa}(K, K^+) \simeq_{t} \operatorname{Spec}(K^+/K^{\circ\circ})`. This is the case
+of one connected component $`\operatorname{Spa}(C, C^+)` in the specialization theorem for strictly
+totally disconnected perfectoid spaces (Gleason, §4.1).
 
-For `A⁺ = A°` the reduction spectrum is identified with the spectrum of the canonical reduction
-`A° / A°°` by contracting primes along the quotient map. Reading the specialization map through
-this homeomorphism gives `sp : Spa(A, A°) → Spec(A° / A°°)`, `x ↦ {ā : |a(x)| < 1}`, the
-specialization map of an affinoid space to the spectrum of its canonical reduction
-(Bhatt–Hansen, Proposition 2.2). It inherits continuity, spectrality, closedness and, over a Tate
-ring, surjectivity, and it is natural for the maps of canonical reductions induced by continuous
-ring maps preserving power-bounded elements.
+For $`A^+ = A^\circ` the reduction spectrum is identified with the spectrum of the canonical
+reduction $`A^\circ / A^{\circ\circ}` by contracting primes along the quotient map. Reading the
+specialization map through this homeomorphism gives
+$`\operatorname{sp} : \operatorname{Spa}(A, A^\circ) \to \operatorname{Spec}(A^\circ / A^{\circ\circ})`,
+$`x \mapsto \{\bar{a} : |a(x)| < 1\}`, the specialization map of an affinoid space to the spectrum
+of its canonical reduction (Bhatt–Hansen, Proposition 2.2). It inherits continuity, spectrality,
+closedness and, over a Tate ring, surjectivity, and it is natural for the maps of canonical
+reductions induced by continuous ring maps preserving power-bounded elements.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.reductionSpectrum`: the closed subset of `Spec A⁺` of primes
-  containing every element of `A⁺` topologically nilpotent in `A`.
-* `TauCeti.ValuationSpectrum.specialization`: the specialization map
-  `Spa(A, A⁺) → reductionSpectrum A⁺`.
-* `TauCeti.ValuationSpectrum.canonicalReductionSpectrumHomeomorph`: the homeomorphism
-  `Spec(A° / A°°) ≃ reductionSpectrum A°`.
-* `TauCeti.ValuationSpectrum.canonicalSpecialization`: the specialization map
-  `Spa(A, A°) → Spec(A° / A°°)`.
-* `TauCeti.ValuationSpectrum.specializationHomeomorph`: for a Tate field whose plus ring is a
-  valuation ring, the specialization map as a homeomorphism `Spa(K, K⁺) ≃ₜ Spec(K⁺/K°°)`.
+* {forward}`TauCeti.ValuationSpectrum.reductionSpectrum`: the closed subset of
+  $`\operatorname{Spec} A^+` of primes containing every element of $`A^+` topologically nilpotent in
+  $`A`.
+* {forward}`TauCeti.ValuationSpectrum.specialization`: the specialization map
+  $`\operatorname{Spa}(A, A^+) \to \operatorname{reductionSpectrum}(A^+)`.
+* {forward}`TauCeti.ValuationSpectrum.canonicalReductionSpectrumHomeomorph`: the homeomorphism
+  $`\operatorname{Spec}(A^\circ / A^{\circ\circ}) \simeq \operatorname{reductionSpectrum}(A^\circ)`.
+* {forward}`TauCeti.ValuationSpectrum.canonicalSpecialization`: the specialization map
+  $`\operatorname{Spa}(A, A^\circ) \to \operatorname{Spec}(A^\circ / A^{\circ\circ})`.
+* {forward}`TauCeti.ValuationSpectrum.specializationHomeomorph`: for a Tate field whose plus ring is
+  a valuation ring, the specialization map as a homeomorphism
+  $`\operatorname{Spa}(K, K^+) \simeq_{t} \operatorname{Spec}(K^+/K^{\circ\circ})`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.mem_specialization_asIdeal_iff`: `a ∈ sp(x)` exactly when
-  `|a(x)| < 1`.
-* `TauCeti.ValuationSpectrum.specialization_preimage_basicOpen`: the preimage of `D(a)` is the
-  locus `{x : |a(x)| = 1}`.
-* `TauCeti.ValuationSpectrum.continuous_specialization`: the specialization map is continuous.
-* `TauCeti.ValuationSpectrum.isSpectralMap_specialization`: over a Huber ring it is spectral.
-* `TauCeti.ValuationSpectrum.specializingMap_specialization`: it lifts specializations.
-* `TauCeti.ValuationSpectrum.isClosedMap_specialization`: over a Huber ring it is closed.
-* `TauCeti.ValuationSpectrum.specialization_surjective`: over a Tate ring it is surjective.
-* `TauCeti.ValuationSpectrum.exists_tate_specialization`: the specialization theorem for Tate
-  Huber pairs, that the map characterized by `a ∈ sp(x) ↔ |a(x)| < 1` is surjective, spectral
-  and closed.
-* `TauCeti.ValuationSpectrum.specialization_injective_of_forall_mem_or_inv_mem`: over a field
-  whose plus ring contains each element or its inverse, it is injective.
-* `TauCeti.ValuationSpectrum.specialization_spaComap`: naturality in the pair `(A, A⁺)`.
-* `TauCeti.ValuationSpectrum.mk_mem_canonicalSpecialization_asIdeal_iff`: `ā ∈ sp(x)` exactly
-  when `|a(x)| < 1`.
-* `TauCeti.ValuationSpectrum.continuous_canonicalSpecialization`,
-  `TauCeti.ValuationSpectrum.isSpectralMap_canonicalSpecialization`,
-  `TauCeti.ValuationSpectrum.isClosedMap_canonicalSpecialization` and
-  `TauCeti.ValuationSpectrum.canonicalSpecialization_surjective`: the map to the spectrum of the
-  canonical reduction is continuous, spectral and closed over a Huber ring, and surjective over a
-  Tate ring.
-* `TauCeti.ValuationSpectrum.canonicalSpecialization_spaComap`: its naturality,
-  `sp_A ∘ Spa(φ) = Spec(φ_red) ∘ sp_B` for the map `φ_red` of canonical reductions.
+* {forward}`TauCeti.ValuationSpectrum.mem_specialization_asIdeal_iff`: $`a \in sp(x)` exactly when
+  $`|a(x)| < 1`.
+* {forward}`TauCeti.ValuationSpectrum.specialization_preimage_basicOpen`: the preimage of $`D(a)` is
+  the locus $`\{x : |a(x)| = 1\}`.
+* {forward}`TauCeti.ValuationSpectrum.continuous_specialization`: the specialization map is
+  continuous.
+* {forward}`TauCeti.ValuationSpectrum.isSpectralMap_specialization`: over a Huber ring it is
+  spectral.
+* {forward}`TauCeti.ValuationSpectrum.specializingMap_specialization`: it lifts specializations.
+* {forward}`TauCeti.ValuationSpectrum.isClosedMap_specialization`: over a Huber ring it is closed.
+* {forward}`TauCeti.ValuationSpectrum.specialization_surjective`: over a Tate ring it is surjective.
+* {forward}`TauCeti.ValuationSpectrum.exists_tate_specialization`: the specialization theorem for
+  Tate Huber pairs, that the map characterized by $`a \in sp(x) \leftrightarrow |a(x)| < 1` is
+  surjective, spectral and closed.
+* {forward}`TauCeti.ValuationSpectrum.specialization_injective_of_forall_mem_or_inv_mem`: over a
+  field whose plus ring contains each element or its inverse, it is injective.
+* {forward}`TauCeti.ValuationSpectrum.specialization_spaComap`: naturality in the pair $`(A, A^+)`.
+* {forward}`TauCeti.ValuationSpectrum.mk_mem_canonicalSpecialization_asIdeal_iff`:
+  $`\bar{a} \in \operatorname{sp}(x)` exactly when $`|a(x)| < 1`.
+* {forward}`TauCeti.ValuationSpectrum.continuous_canonicalSpecialization`,
+  {forward}`TauCeti.ValuationSpectrum.isSpectralMap_canonicalSpecialization`,
+  {forward}`TauCeti.ValuationSpectrum.isClosedMap_canonicalSpecialization` and
+  {forward}`TauCeti.ValuationSpectrum.canonicalSpecialization_surjective`: the map to the spectrum
+  of the canonical reduction is continuous, spectral and closed over a Huber ring, and surjective
+  over a Tate ring.
+* {forward}`TauCeti.ValuationSpectrum.canonicalSpecialization_spaComap`: its naturality,
+  $`\operatorname{sp}_A \circ \operatorname{Spa}(\varphi) = \operatorname{Spec}(\varphi_{\mathrm{red}}) \circ \operatorname{sp}_B`
+  for the map $`\varphi_{\mathrm{red}}` of canonical reductions.
 
 ## References
 
-* I. Gleason, *Specialization maps for Scholze's category of diamonds*, arXiv:2012.05483,
+* I. Gleason, _Specialization maps for Scholze's category of diamonds_, arXiv:2012.05483,
   Definition 4.1 and Proposition 4.2.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, Remark 7.4.12.
-* B. Bhatt and D. Hansen, *The six functors for Zariski-constructible sheaves in rigid geometry*,
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, Remark 7.4.12.
+* B. Bhatt and D. Hansen, _The six functors for Zariski-constructible sheaves in rigid geometry_,
   arXiv:2101.09759v2, Proposition 2.2.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Chapter 4, for vertical
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Chapter 4, for vertical
   specializations as composites of valuation rings.
 -/
 
@@ -131,15 +144,16 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A]
 
 /-! ### The space of the reduction -/
 
-/-- The space of the reduction of `(A, A⁺)`: the primes of `A⁺` containing every element of
-`A⁺` that is topologically nilpotent in `A`, as the zero locus in `Spec A⁺` of these elements.
-When `A⁺` is a ring of integral elements of a Huber ring these elements form the ideal `A°°` of
-`A⁺`, and this closed subset is the image of `Spec(A⁺/A°°)`. -/
+/-- The space of the reduction of $`(A, A^+)`: the primes of $`A^+` containing every element of
+$`A^+` that is topologically nilpotent in {lean}`A`, as the zero locus in $`\operatorname{Spec} A^+`
+of these elements. When $`A^+` is a ring of integral elements of a Huber ring these elements form
+the ideal $`A^{\circ\circ}` of $`A^+`, and this closed subset is the image of
+$`\operatorname{Spec}(A^+/A^{\circ\circ})`. -/
 def reductionSpectrum (Aplus : Subring A) : Set (PrimeSpectrum Aplus) :=
   PrimeSpectrum.zeroLocus {a : Aplus | IsTopologicallyNilpotent (a : A)}
 
-/-- A prime of `A⁺` lies in the reduction spectrum exactly when it contains every element of `A⁺`
-that is topologically nilpotent in `A`. -/
+/-- A prime of $`A^+` lies in the reduction spectrum exactly when it contains every element of
+$`A^+` that is topologically nilpotent in {lean}`A`. -/
 @[simp]
 theorem mem_reductionSpectrum_iff {Aplus : Subring A} {𝔭 : PrimeSpectrum Aplus} :
     𝔭 ∈ reductionSpectrum Aplus ↔
@@ -147,17 +161,18 @@ theorem mem_reductionSpectrum_iff {Aplus : Subring A} {𝔭 : PrimeSpectrum Aplu
   rw [reductionSpectrum, PrimeSpectrum.mem_zeroLocus]
   exact ⟨fun h a ha ↦ h ha, fun h a ha ↦ h a ha⟩
 
-/-- The reduction spectrum is closed in `Spec A⁺`. -/
+/-- The reduction spectrum is closed in $`\operatorname{Spec} A^+`. -/
 theorem isClosed_reductionSpectrum (Aplus : Subring A) : IsClosed (reductionSpectrum Aplus) :=
   PrimeSpectrum.isClosed_zeroLocus _
 
 /-! ### The specialization map -/
 
-/-- The **specialization map** `Spa(A, A⁺) → reductionSpectrum A⁺ ⊆ Spec A⁺`, sending `x` to
-the prime `{a ∈ A⁺ : |a(x)| < 1}` of `A⁺` (Gleason, Definition 4.1): the centre of `x` on `A⁺`.
-It lies in the reduction spectrum because a continuous valuation is strictly below `1` at every
-topologically nilpotent element. For a ring of integral elements of a Huber ring the reduction
-spectrum is `Spec(A⁺/A°°)`. -/
+/-- The *specialization map*
+$`\operatorname{Spa}(A, A^+) \to \operatorname{reductionSpectrum}(A^+) \subseteq \operatorname{Spec} A^+`,
+sending {lean}`x` to the prime $`\{a \in A^+ : |a(x)| < 1\}` of $`A^+` (Gleason, Definition 4.1):
+the centre of {lean}`x` on $`A^+`. It lies in the reduction spectrum because a continuous valuation
+is strictly below $`1` at every topologically nilpotent element. For a ring of integral elements of
+a Huber ring the reduction spectrum is $`\operatorname{Spec}(A^+/A^{\circ\circ})`. -/
 noncomputable def specialization {Aplus : Subring A} (x : spa Aplus) : reductionSpectrum Aplus :=
   ⟨⟨Valuation.centerIdeal Aplus (x : Spv A).valuation
       (fun a ↦ valuation_le_one_of_mem_spa x.property a.property),
@@ -166,27 +181,28 @@ noncomputable def specialization {Aplus : Subring A} (x : spa Aplus) : reduction
       Valuation.IsContinuous.lt_one_of_isTopologicallyNilpotent
         ((isContinuous_def _).mp ((mem_spa_iff _ _).mp x.property).1) ha⟩
 
-/-- The prime ideal underlying `specialization x` is the centre of `x` on `A⁺`. -/
+/-- The prime ideal underlying {lean}`specialization x` is the centre of {lean}`x` on $`A^+`. -/
 theorem specialization_asIdeal {Aplus : Subring A} (x : spa Aplus) :
     (specialization x : PrimeSpectrum Aplus).asIdeal =
       Valuation.centerIdeal Aplus (x : Spv A).valuation
         (fun a ↦ valuation_le_one_of_mem_spa x.property a.property) :=
   (rfl)
 
-/-- **The specialization map is characterized by `a ∈ sp(x) ↔ |a(x)| < 1`** for `a ∈ A⁺`. -/
+/-- *The specialization map is characterized by $`a \in sp(x) \leftrightarrow |a(x)| < 1`* for
+$`a \in A^+`. -/
 @[simp]
 theorem mem_specialization_asIdeal_iff {Aplus : Subring A} (x : spa Aplus) (a : Aplus) :
     a ∈ (specialization x : PrimeSpectrum Aplus).asIdeal ↔ (x : Spv A).valuation a < 1 := by
   rw [specialization_asIdeal, Valuation.mem_centerIdeal,
     Algebra.algebraMap_ofSubsemiring_apply]
 
-/-- Off its specialization, a point of `Spa(A, A⁺)` takes the value `1`. -/
+/-- Off its specialization, a point of $`\operatorname{Spa}(A, A^+)` takes the value $`1`. -/
 theorem notMem_specialization_asIdeal_iff {Aplus : Subring A} (x : spa Aplus) (a : Aplus) :
     a ∉ (specialization x : PrimeSpectrum Aplus).asIdeal ↔ (x : Spv A).valuation a = 1 := by
   rw [specialization_asIdeal, Valuation.notMem_centerIdeal_iff,
     Algebra.algebraMap_ofSubsemiring_apply]
 
-/-- **The preimage of `D(a)` under specialization is the locus `{x : |a(x)| = 1}`.** -/
+/-- *The preimage of $`D(a)` under specialization is the locus $`\{x : |a(x)| = 1\}`.* -/
 theorem specialization_preimage_basicOpen {Aplus : Subring A} (a : Aplus) :
     specialization ⁻¹' (Subtype.val ⁻¹' (PrimeSpectrum.basicOpen a : Set (PrimeSpectrum Aplus))) =
       {x : spa Aplus | (x : Spv A).valuation a = 1} := by
@@ -195,8 +211,8 @@ theorem specialization_preimage_basicOpen {Aplus : Subring A} (a : Aplus) :
     Set.mem_ofPred_eq]
   exact notMem_specialization_asIdeal_iff x a
 
-/-- The basic opens `D(a)` of `Spec A⁺`, traced on the reduction spectrum, form a basis of its
-topology. -/
+/-- The basic opens $`D(a)` of $`\operatorname{Spec} A^+`, traced on the reduction spectrum, form a
+basis of its topology. -/
 theorem isTopologicalBasis_reductionSpectrum (Aplus : Subring A) :
     IsTopologicalBasis (Set.range fun a : Aplus ↦
       (Subtype.val ⁻¹' (PrimeSpectrum.basicOpen a : Set (PrimeSpectrum Aplus)) :
@@ -205,7 +221,7 @@ theorem isTopologicalBasis_reductionSpectrum (Aplus : Subring A) :
     PrimeSpectrum.isTopologicalBasis_basic_opens
   rwa [← Set.range_comp] at this
 
-/-- **The specialization map is continuous.** -/
+/-- *The specialization map is continuous.* -/
 theorem continuous_specialization (Aplus : Subring A) :
     Continuous (specialization (Aplus := Aplus)) := by
   refine (isTopologicalBasis_reductionSpectrum Aplus).continuous_iff.mpr ?_
@@ -213,7 +229,7 @@ theorem continuous_specialization (Aplus : Subring A) :
   rw [specialization_preimage_basicOpen, ← val_preimage_rationalSubset_singleton_one]
   exact isOpen_val_preimage_rationalSubset Aplus {1} a
 
-/-- **The specialization map of a Huber ring is spectral**: it is continuous, and preimages of
+/-- *The specialization map of a Huber ring is spectral*: it is continuous, and preimages of
 quasi-compact opens of the reduction spectrum are quasi-compact. -/
 theorem isSpectralMap_specialization [IsTopologicalRing A] [Huber.IsHuberRing A]
     (Aplus : Subring A) : IsSpectralMap (specialization (Aplus := Aplus)) := by
@@ -225,8 +241,8 @@ theorem isSpectralMap_specialization [IsTopologicalRing A] [Huber.IsHuberRing A]
     (val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit_mem Aplus
       (Finset.mem_singleton_self 1) isUnit_one)
 
-/-- The specialization of `x` is `𝔭` exactly when `𝔭` consists of the elements of `A⁺` of value
-strictly below `1` at `x`. -/
+/-- The specialization of {lean}`x` is {lean}`𝔭` exactly when {lean}`𝔭` consists of the elements of
+$`A^+` of value strictly below $`1` at {lean}`x`. -/
 theorem specialization_eq_iff {Aplus : Subring A} {x : spa Aplus} {𝔭 : reductionSpectrum Aplus} :
     specialization x = 𝔭 ↔
       ∀ a : Aplus, (x : Spv A).valuation a < 1 ↔ a ∈ (𝔭 : PrimeSpectrum Aplus).asIdeal := by
@@ -238,10 +254,10 @@ theorem specialization_eq_iff {Aplus : Subring A} {x : spa Aplus} {𝔭 : reduct
 
 /-! ### Closedness -/
 
-/-- **Specialization lifts specializations.** If `sp(x)` specializes to `𝔭` in the reduction
-spectrum, then `x` specializes in `Spa(A, A⁺)` to a point `x'` with `sp(x') = 𝔭`. This holds for
-every subring `A⁺` of a commutative ring `A` with a topology in which addition is separately
-continuous. -/
+/-- *Specialization lifts specializations.* If $`\operatorname{sp}(x)` specializes to
+$`\mathfrak{p}` in the reduction spectrum, then $`x` specializes in $`\operatorname{Spa}(A, A^+)` to
+a point $`x'` with $`sp(x') = \mathfrak{p}`. This holds for every subring $`A^+` of a commutative
+ring {lean}`A` with a topology in which addition is separately continuous. -/
 theorem specializingMap_specialization [SeparatelyContinuousAdd A] (Aplus : Subring A) :
     SpecializingMap (specialization (Aplus := Aplus)) := by
   intro x 𝔭 h
@@ -257,7 +273,7 @@ theorem specializingMap_specialization [SeparatelyContinuousAdd A] (Aplus : Subr
     (valuation_le_iff x' a 1).mp (by rw [map_one]; exact hle1 ⟨a, ha⟩)⟩
   exact ⟨⟨x', hx'⟩, IsInducing.subtypeVal.specializes_iff.mp hxx', specialization_eq_iff.mpr hlt⟩
 
-/-- **The specialization map of a Huber ring is closed**: it is a spectral map between spectral
+/-- *The specialization map of a Huber ring is closed*: it is a spectral map between spectral
 spaces that lifts specializations. -/
 theorem isClosedMap_specialization [IsTopologicalRing A] [Huber.IsHuberRing A]
     (Aplus : Subring A) : IsClosedMap (specialization (Aplus := Aplus)) := by
@@ -269,8 +285,9 @@ theorem isClosedMap_specialization [IsTopologicalRing A] [Huber.IsHuberRing A]
 
 /-! ### Tate pairs -/
 
-/-- **The specialization map of a Tate Huber pair is surjective**: every prime of `A⁺`
-containing `A°°` is `{a ∈ A⁺ : |a(x)| < 1}` for some point `x` of `Spa(A, A⁺)`. -/
+/-- *The specialization map of a Tate Huber pair is surjective*: every prime of $`A^+` containing
+$`A^{\circ\circ}` is $`\{a \in A^+ : |a(x)| < 1\}` for some point $`x` of
+$`\operatorname{Spa}(A, A^+)`. -/
 theorem specialization_surjective [IsTopologicalRing A] [Huber.IsTateRing A]
     (P : Huber.Pair A) : Function.Surjective (specialization (Aplus := P.plus)) := by
   rintro ⟨𝔭, h𝔭⟩
@@ -278,10 +295,12 @@ theorem specialization_surjective [IsTopologicalRing A] [Huber.IsTateRing A]
     (mem_reductionSpectrum_iff.mp h𝔭)
   exact ⟨⟨x, hx⟩, specialization_eq_iff.mpr hx𝔭⟩
 
-/-- **The specialization theorem for Tate Huber pairs** (Gleason, Proposition 4.2). For a Tate
-ring `A` with a ring of integral elements `A⁺`, some map `sp : Spa(A, A⁺) → Spec(A⁺ ⧸ A°°)`
-satisfies `a ∈ sp(x) ↔ |a(x)| < 1` for every `a ∈ A⁺`, and it is surjective, spectral and closed.
-The characterization determines the map, which is `TauCeti.ValuationSpectrum.specialization`. -/
+/-- *The specialization theorem for Tate Huber pairs* (Gleason, Proposition 4.2). For a Tate ring
+{lean}`A` with a ring of integral elements $`A^+`, some map
+$`\operatorname{sp} : \operatorname{Spa}(A, A^+) \to \operatorname{Spec}(A^+ / A^{\circ\circ})`
+satisfies $`a \in sp(x) \leftrightarrow |a(x)| < 1` for every $`a \in A^+`, and it is surjective,
+spectral and closed. The characterization determines the map, which is
+{name}`TauCeti.ValuationSpectrum.specialization`. -/
 theorem exists_tate_specialization [IsTopologicalRing A] [Huber.IsTateRing A]
     (P : Huber.Pair A) :
     ∃ sp : spa P.plus → reductionSpectrum P.plus,
@@ -296,10 +315,10 @@ section Field
 
 variable {K : Type*} [Field K] [TopologicalSpace K]
 
-/-- **Over a field whose plus ring is a valuation ring, specialization is injective.** If every
-element of `K` or its inverse lies in `K⁺`, a point of `Spa(K, K⁺)` is determined by its
-specialization `{a ∈ K⁺ : |a(x)| < 1}`: its valuation ring is the localization of `K⁺` at that
-prime. No topological hypothesis on `K` is needed. -/
+/-- *Over a field whose plus ring is a valuation ring, specialization is injective.* If every
+element of {lean}`K` or its inverse lies in $`K^+`, a point of $`\operatorname{Spa}(K, K^+)` is
+determined by its specialization $`\{a \in K^+ : |a(x)| < 1\}`: its valuation ring is the
+localization of $`K^+` at that prime. No topological hypothesis on {lean}`K` is needed. -/
 theorem specialization_injective_of_forall_mem_or_inv_mem {Kplus : Subring K}
     (hK : ∀ t : K, t ∈ Kplus ∨ t⁻¹ ∈ Kplus) :
     Function.Injective (specialization (Aplus := Kplus)) := by
@@ -326,12 +345,13 @@ theorem specialization_injective_of_forall_mem_or_inv_mem {Kplus : Subring K}
 
 variable [IsTopologicalRing K] [Huber.IsTateRing K]
 
-/-- **Specialization for a nonarchimedean field with a valuation ring of integral elements is a
-homeomorphism.** For a Tate field `K` and a ring of integral elements `K⁺` containing each element
-of `K` or its inverse, `sp : Spa(K, K⁺) → Spec(K⁺/K°°)` is a homeomorphism: the points of
-`Spa(K, K⁺)` correspond to the primes of `K⁺` above `K°°`. This is the case of a single connected
-component `Spa(C, C⁺)` of the specialization theorem for strictly totally disconnected perfectoid
-spaces (Gleason, §4.1). -/
+/-- *Specialization for a nonarchimedean field with a valuation ring of integral elements is a
+homeomorphism.* For a Tate field {lean}`K` and a ring of integral elements $`K^+` containing each
+element of {lean}`K` or its inverse,
+$`\operatorname{sp} : \operatorname{Spa}(K, K^+) \to \operatorname{Spec}(K^+/K^{\circ\circ})` is a
+homeomorphism: the points of $`\operatorname{Spa}(K, K^+)` correspond to the primes of $`K^+` above
+$`K^{\circ\circ}`. This is the case of a single connected component $`\operatorname{Spa}(C, C^+)` of
+the specialization theorem for strictly totally disconnected perfectoid spaces (Gleason, §4.1). -/
 noncomputable def specializationHomeomorph (P : Huber.Pair K)
     (hK : ∀ t : K, t ∈ P.plus ∨ t⁻¹ ∈ P.plus) : spa P.plus ≃ₜ reductionSpectrum P.plus :=
   (Equiv.ofBijective _ ⟨specialization_injective_of_forall_mem_or_inv_mem hK,
@@ -362,9 +382,11 @@ end Field
 
 variable {B : Type*} [CommRing B] [TopologicalSpace B]
 
-/-- **Naturality of specialization**: for a continuous ring map `φ : A → B` carrying `A⁺` into
-`B⁺`, specializing the pullback of a point of `Spa(B, B⁺)` is pulling back its specialization
-along `φ⁺ : A⁺ → B⁺`, that is, `sp_A ∘ Spa(φ) = Spec(φ⁺) ∘ sp_B`. -/
+/-- *Naturality of specialization*: for a continuous ring map $`\varphi : A \to B` carrying $`A^+`
+into $`B^+`, specializing the pullback of a point of $`\operatorname{Spa}(B, B^+)` is pulling back
+its specialization along $`\varphi^+ : A^+ \to B^+`, that is,
+$`\operatorname{sp}_A \circ \operatorname{Spa}(\varphi) = \operatorname{Spec}(\varphi^+) \circ \operatorname{sp}_B`.
+-/
 theorem specialization_spaComap {φ : A →+* B} (hφ : Continuous φ) {Aplus : Subring A}
     {Bplus : Subring B} (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus) (x : spa Bplus) :
     (specialization (spaComap φ hφ Aplus Bplus hplus x) : PrimeSpectrum Aplus) =
@@ -382,22 +404,24 @@ open Huber
 
 variable [NonarchimedeanAddGroup A] [ContinuousMul A]
 
-/-- For `A⁺ = A°`, the reduction spectrum is the zero locus of the ideal `A°°`. -/
+/-- For $`A^+ = A^\circ`, the reduction spectrum is the zero locus of the ideal $`A^{\circ\circ}`.
+-/
 theorem reductionSpectrum_powerBoundedSubring :
     reductionSpectrum (powerBoundedSubring A) =
       PrimeSpectrum.zeroLocus (topologicallyNilpotentIdeal A : Set (powerBoundedSubring A)) := by
   unfold reductionSpectrum
   exact congrArg _ (Set.ext fun _ ↦ mem_topologicallyNilpotentIdeal.symm)
 
-/-- The spectrum of the canonical reduction `A° / A°°` is homeomorphic to the reduction spectrum
-of `A°`, by contracting primes along `A° → A° / A°°`. -/
+/-- The spectrum of the canonical reduction $`A^\circ / A^{\circ\circ}` is homeomorphic to the
+reduction spectrum of $`A^\circ`, by contracting primes along
+$`A^\circ \to A^\circ / A^{\circ\circ}`. -/
 noncomputable def canonicalReductionSpectrumHomeomorph :
     PrimeSpectrum (CanonicalReduction A) ≃ₜ reductionSpectrum (powerBoundedSubring A) :=
   (PrimeSpectrum.quotientHomeomorphZeroLocus _).trans
     (Homeomorph.setCongr reductionSpectrum_powerBoundedSubring.symm)
 
-/-- The homeomorphism `canonicalReductionSpectrumHomeomorph` contracts primes along the quotient
-map `A° → A° / A°°`. -/
+/-- The homeomorphism {name}`canonicalReductionSpectrumHomeomorph` contracts primes along the
+quotient map $`A^\circ \to A^\circ / A^{\circ\circ}`. -/
 @[simp]
 theorem coe_canonicalReductionSpectrumHomeomorph_apply (𝔮 : PrimeSpectrum (CanonicalReduction A)) :
     (canonicalReductionSpectrumHomeomorph 𝔮 : PrimeSpectrum (powerBoundedSubring A)) =
@@ -405,15 +429,18 @@ theorem coe_canonicalReductionSpectrumHomeomorph_apply (𝔮 : PrimeSpectrum (Ca
   rw [canonicalReductionSpectrumHomeomorph, Homeomorph.trans_apply, Homeomorph.setCongr_apply,
     PrimeSpectrum.quotientHomeomorphZeroLocus_apply_coe]
 
-/-- The **specialization map** `sp : Spa(A, A°) → Spec(A° / A°°)` to the spectrum of the
-canonical reduction, sending `x` to the image of `{a ∈ A° : |a(x)| < 1}`. It is
-`TauCeti.ValuationSpectrum.specialization` read through
-`TauCeti.ValuationSpectrum.canonicalReductionSpectrumHomeomorph`. -/
+/-- The *specialization map*
+$`\operatorname{sp} : \operatorname{Spa}(A, A^\circ) \to \operatorname{Spec}(A^\circ / A^{\circ\circ})`
+to the spectrum of the canonical reduction, sending {lean}`x` to the image of
+$`\{a \in A^\circ : |a(x)| < 1\}`. It is {name}`TauCeti.ValuationSpectrum.specialization` read
+through {name}`TauCeti.ValuationSpectrum.canonicalReductionSpectrumHomeomorph`. -/
 noncomputable def canonicalSpecialization (x : spa (powerBoundedSubring A)) :
     PrimeSpectrum (CanonicalReduction A) :=
   canonicalReductionSpectrumHomeomorph.symm (specialization x)
 
-/-- Contracting `sp(x)` along `A° → A° / A°°` gives the centre of `x` on `A°`. -/
+/-- Contracting $`\operatorname{sp}(x)` along $`A^\circ \to A^\circ / A^{\circ\circ}` gives the
+centre of {lean}`x` on $`A^\circ`.
+-/
 @[simp]
 theorem comap_canonicalSpecialization (x : spa (powerBoundedSubring A)) :
     PrimeSpectrum.comap (Ideal.Quotient.mk _) (canonicalSpecialization x) =
@@ -421,8 +448,8 @@ theorem comap_canonicalSpecialization (x : spa (powerBoundedSubring A)) :
   rw [← coe_canonicalReductionSpectrumHomeomorph_apply, canonicalSpecialization,
     Homeomorph.apply_symm_apply]
 
-/-- **The canonical specialization map is characterized by `ā ∈ sp(x) ↔ |a(x)| < 1`** for
-`a ∈ A°`. -/
+/-- *The canonical specialization map is characterized by
+$`\bar{a} \in \operatorname{sp}(x) \leftrightarrow |a(x)| < 1`* for $`a \in A^\circ`. -/
 @[simp]
 theorem mk_mem_canonicalSpecialization_asIdeal_iff (x : spa (powerBoundedSubring A))
     (a : powerBoundedSubring A) :
@@ -431,8 +458,8 @@ theorem mk_mem_canonicalSpecialization_asIdeal_iff (x : spa (powerBoundedSubring
   rw [← mem_specialization_asIdeal_iff, ← comap_canonicalSpecialization,
     PrimeSpectrum.comap_asIdeal, Ideal.mem_comap]
 
-/-- The specialization of `x` is `𝔮` exactly when `𝔮` consists of the classes of the elements of
-`A°` of value strictly below `1` at `x`. -/
+/-- The specialization of {lean}`x` is {lean}`𝔮` exactly when {lean}`𝔮` consists of the classes of
+the elements of $`A^\circ` of value strictly below $`1` at {lean}`x`. -/
 theorem canonicalSpecialization_eq_iff {x : spa (powerBoundedSubring A)}
     {𝔮 : PrimeSpectrum (CanonicalReduction A)} :
     canonicalSpecialization x = 𝔮 ↔
@@ -444,8 +471,8 @@ theorem canonicalSpecialization_eq_iff {x : spa (powerBoundedSubring A)}
   · obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective b
     exact (mk_mem_canonicalSpecialization_asIdeal_iff x a).trans (h a)
 
-/-- **The preimage of `D(ā)` under the canonical specialization map is the locus
-`{x : |a(x)| = 1}`.** -/
+/-- *The preimage of $`D(\bar{a})` under the canonical specialization map is the locus
+$`\{x : |a(x)| = 1\}`.* -/
 theorem canonicalSpecialization_preimage_basicOpen (a : powerBoundedSubring A) :
     canonicalSpecialization ⁻¹'
         (PrimeSpectrum.basicOpen (Ideal.Quotient.mk (topologicallyNilpotentIdeal A) a) :
@@ -457,7 +484,7 @@ theorem canonicalSpecialization_preimage_basicOpen (a : powerBoundedSubring A) :
     ← mem_specialization_asIdeal_iff]
   exact notMem_specialization_asIdeal_iff x a
 
-/-- **The canonical specialization map is continuous.** -/
+/-- *The canonical specialization map is continuous.* -/
 theorem continuous_canonicalSpecialization :
     Continuous (canonicalSpecialization (A := A)) :=
   canonicalReductionSpectrumHomeomorph.symm.continuous.comp
@@ -465,9 +492,11 @@ theorem continuous_canonicalSpecialization :
 
 variable [NonarchimedeanAddGroup B] [ContinuousMul B]
 
-/-- **Naturality of the canonical specialization map**: for a continuous ring map `φ : A → B`
-carrying `A°` into `B°`, `sp_A ∘ Spa(φ) = Spec(φ_red) ∘ sp_B`, where
-`φ_red : A° / A°° → B° / B°°` is `TauCeti.Huber.CanonicalReduction.map`. -/
+/-- *Naturality of the canonical specialization map*: for a continuous ring map $`\varphi : A \to B`
+carrying $`A^\circ` into $`B^\circ`,
+$`\operatorname{sp}_A \circ \operatorname{Spa}(\varphi) = \operatorname{Spec}(\varphi_{\mathrm{red}}) \circ \operatorname{sp}_B`,
+where $`\varphi_{\mathrm{red}} : A^\circ / A^{\circ\circ} \to B^\circ / B^{\circ\circ}` is
+{name}`TauCeti.Huber.CanonicalReduction.map`. -/
 theorem canonicalSpecialization_spaComap {φ : A →+* B} (hφ : Continuous φ)
     (hplus : ∀ a ∈ powerBoundedSubring A, φ a ∈ powerBoundedSubring B)
     (x : spa (powerBoundedSubring B)) :
@@ -486,19 +515,19 @@ open Huber
 
 variable [IsTopologicalRing A]
 
-/-- **The canonical specialization map of a Huber ring is spectral.** -/
+/-- *The canonical specialization map of a Huber ring is spectral.* -/
 theorem isSpectralMap_canonicalSpecialization [IsHuberRing A] :
     IsSpectralMap (canonicalSpecialization (A := A)) :=
   canonicalReductionSpectrumHomeomorph.symm.isProperMap.isSpectralMap.comp
     (isSpectralMap_specialization (powerBoundedSubring A))
 
-/-- **The canonical specialization map of a Huber ring is closed.** -/
+/-- *The canonical specialization map of a Huber ring is closed.* -/
 theorem isClosedMap_canonicalSpecialization [IsHuberRing A] :
     IsClosedMap (canonicalSpecialization (A := A)) :=
   canonicalReductionSpectrumHomeomorph.symm.isClosedMap.comp
     (isClosedMap_specialization (powerBoundedSubring A))
 
-/-- **The canonical specialization map of a Tate ring is surjective.** -/
+/-- *The canonical specialization map of a Tate ring is surjective.* -/
 theorem canonicalSpecialization_surjective [IsTateRing A] :
     Function.Surjective (canonicalSpecialization (A := A)) := by
   have h := specialization_surjective (Pair.powerBounded A)

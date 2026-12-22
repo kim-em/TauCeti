@@ -9,38 +9,39 @@ import Mathlib.Data.Set.Image
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Analytic
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Comap
 public import Mathlib.Topology.Algebra.UniformRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic locus and the separated quotient
 
-For a topological ring `A`, every continuous valuation kills the closure of zero. Consequently,
+For a topological ring $`A`, every continuous valuation kills the closure of zero. Consequently,
 pullback along
 
-```text
-A → A / closure (0)
-```
+$$`A \to A / \overline{\{0\}}`
 
 identifies the adic spectrum of the quotient (with the image plus ring) with the adic spectrum of
-`A`. This identification preserves analytic points: a support ideal in the quotient is open if and
-only if its inverse image in `A` is open.
+$`A`. This identification preserves analytic points: a support ideal in the quotient is open if and
+only if its inverse image in $`A` is open.
 
 This is the passage-to-the-separation-quotient part of Wedhorn Proposition 7.49(2). It also proves
 that if the separation quotient is discrete, then the analytic locus is empty.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.spaSeparationQuotientHomeomorph`: the adic spectrum is unchanged by
-  quotienting by the closure of zero.
-* `TauCeti.ValuationSpectrum.spaSeparationQuotientHomeomorph_preimage_spaAnalytic`: this
+* {forward}`TauCeti.ValuationSpectrum.spaSeparationQuotientHomeomorph`: the adic spectrum is
+  unchanged by quotienting by the closure of zero.
+* {forward}`TauCeti.ValuationSpectrum.spaSeparationQuotientHomeomorph_preimage_spaAnalytic`: this
   homeomorphism identifies the two analytic loci.
-* `TauCeti.ValuationSpectrum.spaAnalytic_eq_empty_iff_separationQuotient`: emptiness of the
+* {forward}`TauCeti.ValuationSpectrum.spaAnalytic_eq_empty_iff_separationQuotient`: emptiness of the
   analytic locus is invariant under passage to the separation quotient.
-* `TauCeti.ValuationSpectrum.spaAnalytic_eq_empty_of_discrete_separationQuotient`: the easy
+* {forward}`TauCeti.ValuationSpectrum.spaAnalytic_eq_empty_of_discrete_separationQuotient`: the easy
   implication in the analytic nonemptiness criterion.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 7.49(2).
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 7.49(2).
 
 -/
 
@@ -81,7 +82,7 @@ section TopologicalRing
 variable [IsTopologicalRing A]
 
 /-- The ring quotient by the closure of zero. It is homeomorphic to Mathlib's
-`SeparationQuotient A`. -/
+{lean}`SeparationQuotient A`. -/
 abbrev separationQuotientRing : Type _ :=
   A ⧸ Ideal.closure (⊥ : Ideal A)
 
@@ -90,9 +91,9 @@ abbrev separationQuotientPlus (Aplus : Subring A) :
     Subring (separationQuotientRing (A := A)) :=
   Aplus.map (Ideal.Quotient.mk (Ideal.closure (⊥ : Ideal A)))
 
-/-- **Wedhorn Proposition 7.49(2), separated-quotient invariance.** Pullback along the quotient by
+/-- *Wedhorn Proposition 7.49(2), separated-quotient invariance.* Pullback along the quotient by
 the closure of zero is a homeomorphism on adic spectra. The plus ring on the quotient is the image
-of `Aplus`. -/
+of {lean}`Aplus`. -/
 noncomputable def spaSeparationQuotientHomeomorph (Aplus : Subring A) :
     spa (separationQuotientPlus Aplus) ≃ₜ spa Aplus := by
   apply Topology.IsEmbedding.toHomeomorphOfSurjective
@@ -131,7 +132,7 @@ theorem spaSeparationQuotientHomeomorph_symm_apply_val (Aplus : Subring A) (v : 
   exact congrArg Subtype.val
     ((spaSeparationQuotientHomeomorph Aplus).apply_symm_apply v)
 
-/-- **Wedhorn Proposition 7.49(2)(iii), locus form.** The homeomorphism induced by passage to the
+/-- *Wedhorn Proposition 7.49(2)(iii), locus form.* The homeomorphism induced by passage to the
 separated quotient identifies the analytic loci. -/
 @[simp]
 theorem spaSeparationQuotientHomeomorph_preimage_spaAnalytic (Aplus : Subring A) :

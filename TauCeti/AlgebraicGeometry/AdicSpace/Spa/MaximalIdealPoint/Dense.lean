@@ -10,38 +10,45 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.MaximalIdealPoint
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis
 import TauCeti.RingTheory.Affinoid.Subdomain.Rational.Valuation
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of the classical points in the adic spectrum of an affinoid algebra
 
-Let `A` be a `K`-algebra topologically of finite type over a complete nonarchimedean field `K`.
-Its maximal ideals give the classical points of `X = Spa (A, A°)`
-(`TauCeti.ValuationSpectrum.maximalSpectrumToSpa`). This file shows that every nonempty rational
-subset `R(T/s)` of `X` contains a classical point, and deduces that the classical points are
-dense in `X`, since the rational subsets form a basis of its topology.
+Let $`A` be a $`K`-algebra topologically of finite type over a complete nonarchimedean field $`K`.
+Its maximal ideals give the classical points of $`X = \operatorname{Spa}(A, A^\circ)`
+({name}`TauCeti.ValuationSpectrum.maximalSpectrumToSpa`). This file shows that every nonempty
+rational subset $`R(T/s)` of $`X` contains a classical point, and deduces that the classical points
+are dense in $`X`, since the rational subsets form a basis of its topology.
 
-A point `v` of `R(T/s)` is a continuous valuation with `v(t) ≤ v(s) ≠ 0` for every `t ∈ T`. By
-`TauCeti.Huber.IsTopologicallyFiniteType.rationalDomain_nonempty_of_isContinuous` such a valuation
-forces the classical rational domain `{x ∈ Sp A : |s(x)| ≠ 0, |t(x)| ≤ |s(x)| for t ∈ T}` to be
-nonempty, and the classical points of `R(T/s)` are those of maximal ideals in that domain
-(`TauCeti.ValuationSpectrum.maximalSpectrumToSpa_mem_spaBasicOpen_iff`).
+A point $`v` of $`R(T/s)` is a continuous valuation with $`v(t) \le v(s) \ne 0` for every
+$`t \in T`. By
+{name}`TauCeti.Huber.IsTopologicallyFiniteType.rationalDomain_nonempty_of_isContinuous` such a
+valuation forces the classical rational domain
+$`\{x \in \operatorname{Sp}(A) : |s(x)| \ne 0,\ |t(x)| \le |s(x)| \text{ for } t \in T\}` to be
+nonempty, and the classical points of $`R(T/s)` are those of maximal ideals in that domain
+({name}`TauCeti.ValuationSpectrum.maximalSpectrumToSpa_mem_spaBasicOpen_iff`).
 
-Density in the topology of `X` is weaker than Huber's theorem that the classical points are dense
+Density in the topology of $`X` is weaker than Huber's theorem that the classical points are dense
 for the constructible topology, which also controls finite Boolean combinations of rational subsets
 such as the complement of a rational subset. That theorem is not proved here.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_maximalSpectrumToSpa_mem_rationalSubset`: every nonempty
-  rational subset `R(T/s)` of `Spa (A, A°)` contains a classical point.
-* `TauCeti.ValuationSpectrum.denseRange_maximalSpectrumToSpa`: the classical points are dense in
-  `Spa (A, A°)`.
+* {forward}`TauCeti.ValuationSpectrum.exists_maximalSpectrumToSpa_mem_rationalSubset`: every
+  nonempty rational subset $`R(T/s)` of $`\operatorname{Spa}(A, A^\circ)` contains a classical
+  point.
+* {forward}`TauCeti.ValuationSpectrum.denseRange_maximalSpectrumToSpa`: the classical points are
+  dense in $`\operatorname{Spa}(A, A^\circ)`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §7.2.3.
-* R. Huber, *Continuous valuations*, Math. Z. 212 (1993), §4.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 7.58 and Theorem 7.35.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §7.2.3.
+* R. Huber, _Continuous valuations_, Math. Z. 212 (1993), §4.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 7.58 and Theorem
+  7.35.
 -/
 
 public section
@@ -54,9 +61,10 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A] [Algebra K A]
   [ContinuousSMul K A]
 
-/-- **Every nonempty rational subset contains a classical point.** Let `A` be a `K`-algebra
-topologically of finite type. If the rational subset `R(T/s)` of `Spa (A, A°)` has a point, then
-it contains the classical point of some maximal ideal of `A`. -/
+/-- *Every nonempty rational subset contains a classical point.* Let {lean}`A` be a
+{lean}`K`-algebra topologically of finite type. If the rational subset $`R(T/s)` of
+$`\operatorname{Spa}(A, A^\circ)` has a point, then it contains the classical point of some maximal
+ideal of {lean}`A`. -/
 theorem exists_maximalSpectrumToSpa_mem_rationalSubset
     (hA : IsTopologicallyFiniteType (algebraMap K A)) {T : Finset A} {s : A} {v : Spv A}
     (hv : v ∈ rationalSubset (powerBoundedSubring A) T s) :
@@ -73,9 +81,9 @@ theorem exists_maximalSpectrumToSpa_mem_rationalSubset
   refine ⟨x, mem_spaBasicOpen.mp <| (maximalSpectrumToSpa_mem_spaBasicOpen_iff (hA := hA) T s x).mpr
     ⟨hx₀, fun t ht ↦ by simpa [f] using hx (T.equivFin ⟨t, ht⟩)⟩⟩
 
-/-- **The classical points are dense in `Spa (A, A°)`** for a `K`-algebra `A` topologically of
-finite type: every nonempty open subset of the adic spectrum contains the classical point of a
-maximal ideal of `A`. -/
+/-- *The classical points are dense in $`\operatorname{Spa}(A, A^\circ)`* for a {lean}`K`-algebra
+{lean}`A` topologically of finite type: every nonempty open subset of the adic spectrum contains the
+classical point of a maximal ideal of {lean}`A`. -/
 theorem denseRange_maximalSpectrumToSpa (hA : IsTopologicallyFiniteType (algebraMap K A)) :
     DenseRange (maximalSpectrumToSpa K hA) := by
   have : IsTateRing A := hA.isTateRing

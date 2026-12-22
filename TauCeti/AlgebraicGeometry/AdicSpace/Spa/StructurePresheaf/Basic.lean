@@ -10,87 +10,106 @@ public import TauCeti.RingTheory.Huber.LocalizationTopology.CompleteSeparated.Re
 public import TauCeti.Topology.Category.TopCommRingCat.CompleteSeparated.Limits
 
 import TauCeti.RingTheory.Huber.OpenIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presentation-indexed limit behind the structure presheaf
 
-Wedhorn §8.1 assigns `A⟨T/s⟩` to the rational subset `R(T/s)` and extends the assignment to an
-arbitrary open `V ⊆ Spa(A,A⁺)` by the limit over the rational subsets contained in `V`. This file
-constructs that limit **indexed by presentations rather than by rational subsets**, and makes it a
-presheaf. It is named for its index rather than for `𝒪_X`: see *Relation to Wedhorn's `𝒪_X`* below.
+Wedhorn §8.1 assigns $`A\langle T/s\rangle` to the rational subset $`R(T/s)` and extends the
+assignment to an arbitrary open $`V \subseteq \operatorname{Spa}(A,A^+)` by the limit over the
+rational subsets contained in $`V`. This file constructs that limit *indexed by presentations rather
+than by rational subsets*, and makes it a presheaf. It is named for its index rather than for
+$`\mathcal{O}_X`: see _Relation to Wedhorn's $`\mathcal{O}_X`_ below.
 
-The index is `PresentationIndex`: a presentation together with a proof that the rational subset it
-presents lies in `V`, ordered by refinement. `RefinementCategory` already makes the assignment
-`p ↦ A⟨p.num / p.den⟩` functorial on presentations, so the diagram is obtained by restricting that
-functor along the forgetful map, and the value is its limit — which exists because
-`CompleteSeparatedTopCommRingCat` has all small limits.
+The index is {forward (full := TauCeti.ValuationSpectrum.PresentationIndex)}`PresentationIndex`: a
+presentation together with a proof that the rational subset it presents lies in $`V`, ordered by
+refinement. RefinementCategory already makes the assignment
+$`p \mapsto A\langle \operatorname{num}(p) / \operatorname{den}(p)\rangle` functorial on
+presentations, so the diagram is obtained by restricting that functor along the forgetful map, and
+the value is its limit — which exists because
+{forward_lean (ns := TauCeti.ValuationSpectrum.PresentationIndex)}`CompleteSeparatedTopCommRingCat`
+has all small limits.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.PresentationIndex` : the index category for an open — presentations
-  whose numerator ideal is open, so that the basic open they present really is a rational subset.
-* `TauCeti.ValuationSpectrum.PresentationIndex.commonRefinement` : the common refinement of two
-  indices.
-* `TauCeti.ValuationSpectrum.presentationIndexDiagram` : the diagram it indexes.
-* `TauCeti.ValuationSpectrum.presentationLimit` : the limit itself.
-* `TauCeti.ValuationSpectrum.presentationLimitMap` : the restriction morphism of a containment.
-* `TauCeti.ValuationSpectrum.presentationLimitPresheaf` : the presheaf they assemble into.
+* {forward}`TauCeti.ValuationSpectrum.PresentationIndex` : the index category for an open —
+  presentations whose numerator ideal is open, so that the basic open they present really is a
+  rational subset.
+* {forward}`TauCeti.ValuationSpectrum.PresentationIndex.commonRefinement` : the common refinement of
+  two indices.
+* {forward}`TauCeti.ValuationSpectrum.presentationIndexDiagram` : the diagram it indexes.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimit` : the limit itself.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitMap` : the restriction morphism of a
+  containment.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheaf` : the presheaf they assemble into.
 
 ## Main results
 
-* `IsDirected (TauCeti.ValuationSpectrum.PresentationIndex Aplus V) (· ≤ ·)` : the index is
-  directed — two admissible presentations refining `V` have an admissible common refinement.
-  `Presentation.commonRefinement` leaves both index fields to its consumers, because
-  `Presentation` carries no openness field.
-* `TauCeti.ValuationSpectrum.presentationLimit_hom_ext` : two morphisms into the limit agree as
-  soon as their projections do.
-* `TauCeti.ValuationSpectrum.presentationLimitMap_comp_π` : restriction is reindexing —
+* {name}`IsDirected` for {forward}`TauCeti.ValuationSpectrum.PresentationIndex` over Aplus and $`V`,
+  ordered by $`\le` : the index is directed — two admissible presentations refining $`V` have an
+  admissible common refinement.
+  {name (full := TauCeti.Huber.PairOfDefinition.Presentation.commonRefinement)}`Presentation.commonRefinement`
+  leaves both index fields to its consumers, because
+  {name (full := TauCeti.Huber.PairOfDefinition.Presentation)}`Presentation` carries no openness
+  field.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimit_hom_ext` : two morphisms into the limit
+  agree as soon as their projections do.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitMap_comp_π` : restriction is reindexing —
   restricting and then projecting is projecting at the same presentation.
-* `TauCeti.ValuationSpectrum.presentationLimitMap_refl` and
-  `TauCeti.ValuationSpectrum.presentationLimitMap_comp` : the two functor laws, as normal forms
-  for a restriction map along `le_refl` and for a composite of two restriction maps.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitMap_refl` and
+  {forward}`TauCeti.ValuationSpectrum.presentationLimitMap_comp` : the two functor laws, as normal
+  forms for a restriction map along {name}`le_refl` and for a composite of two restriction maps.
 
 ## Why the index is presentations and not subsets
 
-`A⟨T/s⟩` is built from the data `(T, s)`, and two presentations of the *same* rational subset give
-canonically isomorphic but not equal rings. Indexing the limit by presentations rather than by
-subsets avoids having to choose one.
+$`A\langle T/s\rangle` is built from the data $`(T, s)`, and two presentations of the _same_
+rational subset give canonically isomorphic but not equal rings. Indexing the limit by presentations
+rather than by subsets avoids having to choose one.
 
-## Relation to Wedhorn's `𝒪_X`
+## Relation to Wedhorn's $`\mathcal{O}_X`
 
-Wedhorn indexes the limit by rational *subsets* `U ⊆ V`; here the index is presentations, so the
-presheaf is built from presentation data, and it is named for that. When `A⁺` consists of
+Wedhorn indexes the limit by rational _subsets_ $`U \subseteq V`; here the index is presentations,
+so the presheaf is built from presentation data, and it is named for that. When $`A^+` consists of
 power-bounded elements the two indexings give isomorphic presheaves:
 
-* refinement maps between two presentations of the *same* rational subset are isomorphisms, so that
-  `p ↦ A⟨p.num / p.den⟩` descends to a function of the subset. This is
-  `TauCeti.ValuationSpectrum.isIso_restrictionHom_of_rationalSubset_eq`; and
+* refinement maps between two presentations of the _same_ rational subset are isomorphisms, so that
+  $`p \mapsto A\langle \operatorname{num}(p) / \operatorname{den}(p)\rangle` descends to a function
+  of the subset. This is
+  {name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.PresentationIndependence")}`TauCeti.ValuationSpectrum.isIso_restrictionHom_of_rationalSubset_eq`;
+  and
 * the presentation index is cofinal in the subset index. This is expressed by
-  `TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex` in
-  `TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Cofinality`; its `Initial` instance is
-  the categorical comparison needed for limits.
+  {name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Cofinality")}`TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex`
+  in {module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Cofinality`; its
+  {name (full := CategoryTheory.Functor.Initial)}`Initial` instance is the categorical comparison
+  needed for limits.
 
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SubsetLimit` puts these together, on
-each open into `TauCeti.ValuationSpectrum.presentationLimitIsoRationalSubsetLimit` and as presheaves
-into `TauCeti.ValuationSpectrum.presentationLimitPresheafIsoRationalSubsetLimitPresheaf`. Both
-presheaves are built from the same pair of definition `P`.
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SubsetLimit` puts these
+together, on each open into
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SubsetLimit")}`TauCeti.ValuationSpectrum.presentationLimitIsoRationalSubsetLimit`
+and as presheaves into
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SubsetLimit")}`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoRationalSubsetLimitPresheaf`.
+Both presheaves are built from the same pair of definition $`P`.
 
-Nothing in this file computes `𝒪_X(V)`. What it establishes is self-contained: the limit exists,
-restriction along a containment is reindexing, and the two functor laws hold. On a rational open
-`U` the value is identified with `A_U` in
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.Basic`, when `A⁺` consists of
-power-bounded elements.
+Nothing in this file computes $`\mathcal{O}_X(V)`. What it establishes is self-contained: the limit
+exists, restriction along a containment is reindexing, and the two functor laws hold. On a rational
+open $`U` the value is identified with $`A_U` in
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.Basic`, when
+$`A^+` consists of power-bounded elements.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1.
 
 ## Provenance
 
 The idea of indexing the limit by presentations, and the refinement relation ordering them, were
-adapted from AINTLIB (Apache-2.0), commit `37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`,
-`projects/AdicSpaces/Adic spaces/StructurePresheafLimit.lean`. The Lean here is written against this
-repository's own `RefinementCategory` and `PairOfDefinition.Presentation` API; no code was copied.
+adapted from AINTLIB (Apache-2.0), commit 37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c,
+projects/AdicSpaces/Adic spaces/StructurePresheafLimit.lean. The Lean here is written against this
+repository's own RefinementCategory and
+{name (full := TauCeti.Huber.PairOfDefinition.Presentation)}`PairOfDefinition.Presentation` API; no
+code was copied.
 -/
 
 namespace TauCeti.ValuationSpectrum
@@ -103,21 +122,24 @@ universe v
 
 variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- **The index of the limit**: presentations whose numerator ideal is open and whose rational
-subset lies in `V`.
+/-- *The index of the limit*: presentations whose numerator ideal is open and whose rational
+subset lies in {lean}`V`.
 
-The openness of `Ideal.span pres.num` is what makes `R(pres.num / pres.den)` a *rational* subset
-in Wedhorn's sense rather than a general basic open — it is the defining condition of
-`TauCeti.ValuationSpectrum.spaRationalFamily`. Carrying it as a field of the index restricts the
-diagram to admissible presentations; because it is a field, every object supplies its own proof
-and the refinement morphisms carry no preservation obligation. -/
+The openness of the numerator ideal, the {name}`Ideal.span` of the presentation's numerators,
+is what makes $`R(\operatorname{num}(\mathrm{pres}) / \operatorname{den}(\mathrm{pres}))`
+a _rational_ subset in Wedhorn's sense rather than a general basic open —
+it is the defining condition of
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis")}`TauCeti.ValuationSpectrum.spaRationalFamily`.
+Carrying it as a field of the index restricts the diagram to admissible presentations; because it is
+a field, every object supplies its own proof and the refinement morphisms carry no preservation
+obligation. -/
 structure PresentationIndex {P : PairOfDefinition A} (Aplus : Subring A)
     (V : Opens ↥(spa Aplus)) where
   /-- The presentation. -/
   pres : P.Presentation
   /-- Its numerator ideal is open, so the subset it presents is rational. -/
   isOpen_span : IsOpen (Ideal.span (pres.num : Set A) : Set A)
-  /-- Its rational subset is contained in `V`. -/
+  /-- Its rational subset is contained in {lean}`V`. -/
   le_open : spaBasicOpen Aplus pres.num pres.den ≤ V
 
 variable {P : PairOfDefinition A} {Aplus : Subring A} {V : Opens ↥(spa Aplus)}
@@ -127,7 +149,7 @@ instance : Preorder (PresentationIndex (P := P) Aplus V) :=
   Preorder.lift PresentationIndex.pres
 
 omit [IsTopologicalRing A] in
-/-- **An index is its presentation.** The other two fields are propositions, so they are
+/-- *An index is its presentation.* The other two fields are propositions, so they are
 proof-irrelevant and carry no information: equality of indices reduces to equality of the
 underlying presentations. -/
 @[ext]
@@ -139,9 +161,10 @@ theorem PresentationIndex.ext {i j : PresentationIndex (P := P) Aplus V} (h : i.
   rfl
 
 omit [IsTopologicalRing A] in
-/-- **The common refinement presents the intersection**: `R(p · q) = R(p) ∩ R(q)` for the common
-refinement of two presentations. This is `TauCeti.ValuationSpectrum.rationalSubset_inter`, whose
-presentation of an intersection the common refinement follows. -/
+/-- *The common refinement presents the intersection*: $`R(p \cdot q) = R(p) \cap R(q)` for the
+common refinement of two presentations. This is
+{name}`TauCeti.ValuationSpectrum.rationalSubset_inter`, whose presentation of an intersection the
+common refinement follows. -/
 theorem rationalSubset_commonRefinement (Aplus : Subring A) (p q : P.Presentation) :
     rationalSubset Aplus (p.commonRefinement q).num (p.commonRefinement q).den =
       rationalSubset Aplus p.num p.den ∩ rationalSubset Aplus q.num q.den := by
@@ -150,22 +173,26 @@ theorem rationalSubset_commonRefinement (Aplus : Subring A) (p q : P.Presentatio
     PairOfDefinition.Presentation.commonRefinement_den, rationalSubset_inter]
 
 omit [IsTopologicalRing A] in
-/-- The rational subset of an index of `V` lies in every rational subset containing `V`. -/
+/-- The rational subset of an index of {lean}`V` lies in every rational subset containing {lean}`V`.
+-/
 theorem PresentationIndex.rationalSubset_subset (i : PresentationIndex (P := P) Aplus V)
     {T : Finset A} {s : A} (hV : V ≤ spaBasicOpen Aplus T s) :
     rationalSubset Aplus i.pres.num i.pres.den ⊆ rationalSubset Aplus T s :=
   spaBasicOpen_le_spaBasicOpen_iff.mp (i.le_open.trans hV)
 
-/-- **The common refinement of two indices**: `Presentation.commonRefinement` of the underlying
-presentations, which is again admissible and presents the intersection of the two rational
-subsets, so it again lies in `V`.
+/-- *The common refinement of two indices*:
+{name (full := TauCeti.Huber.PairOfDefinition.Presentation.commonRefinement)}`Presentation.commonRefinement`
+of the underlying presentations, which is again admissible and presents the intersection of the two
+rational subsets, so it again lies in {lean}`V`.
 
 Both of the index's own fields have to be re-established, which is what
-`TauCeti.Huber.PairOfDefinition.Presentation.commonRefinement` deliberately does not do — it
-carries no openness field. The containment in `V` is `rationalSubset_commonRefinement`, and
-openness of the numerator span is `TauCeti.Huber.PairOfDefinition.isOpen_span_insert_mul_insert`,
-the admissibility half of Wedhorn Remark 7.30(5), which
-`TauCeti.ValuationSpectrum.inter_mem_spaRationalFamily_of_pairOfDefinition` also uses. -/
+{name}`TauCeti.Huber.PairOfDefinition.Presentation.commonRefinement` deliberately does not do — it
+carries no openness field. The containment in {lean}`V` is {name}`rationalSubset_commonRefinement`,
+and openness of the numerator span is
+{name}`TauCeti.Huber.PairOfDefinition.isOpen_span_insert_mul_insert`, the admissibility half of
+Wedhorn Remark 7.30(5), which
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis")}`TauCeti.ValuationSpectrum.inter_mem_spaRationalFamily_of_pairOfDefinition`
+also uses. -/
 noncomputable def PresentationIndex.commonRefinement (i j : PresentationIndex (P := P) Aplus V) :
     PresentationIndex (P := P) Aplus V where
   pres := i.pres.commonRefinement j.pres
@@ -193,8 +220,8 @@ theorem PresentationIndex.le_commonRefinement_right (i j : PresentationIndex (P 
     j ≤ i.commonRefinement j :=
   i.pres.le_commonRefinement_right j.pres
 
-/-- **The index is directed**: two admissible presentations refining `V` are both refined by
-their common refinement `PresentationIndex.commonRefinement`. -/
+/-- *The index is directed*: two admissible presentations refining {lean}`V` are both refined by
+their common refinement {name}`PresentationIndex.commonRefinement`. -/
 instance : IsDirected (PresentationIndex (P := P) Aplus V) (· ≤ ·) :=
   ⟨fun i j ↦ ⟨i.commonRefinement j, i.le_commonRefinement_left j,
     i.le_commonRefinement_right j⟩⟩
@@ -205,8 +232,8 @@ private def presentationIndexInclusion (Aplus : Subring A) (V : Opens ↥(spa Ap
   obj i := i.pres
   map h := homOfLE h.le
 
-/-- **The diagram the limit is taken over**: each admissible presentation refining `V` contributes
-`A⟨T/s⟩`, and a refinement contributes its restriction morphism. -/
+/-- *The diagram the limit is taken over*: each admissible presentation refining {lean}`V`
+contributes $`A\langle T/s\rangle`, and a refinement contributes its restriction morphism. -/
 noncomputable def presentationIndexDiagram (Aplus : Subring A) (V : Opens ↥(spa Aplus)) :
     PresentationIndex (P := P) Aplus V ⥤ CompleteSeparatedTopCommRingCat.{v} :=
   presentationIndexInclusion Aplus V ⋙ P.presentationFunctor
@@ -269,7 +296,7 @@ private theorem presentationIndexCone_pt_aux (Aplus : Subring A) (V : Opens ↥(
   unfold presentationIndexCone presentationIndexDiagram
   rfl
 
-/-- The vertex of a cone built with `presentationIndexCone` is the specified object. -/
+/-- The vertex of a cone built with {name}`presentationIndexCone` is the specified object. -/
 theorem presentationIndexCone_pt (Aplus : Subring A) (V : Opens ↥(spa Aplus))
     (W : CompleteSeparatedTopCommRingCat.{v})
     (app : ∀ i : PresentationIndex (P := P) Aplus V, W ⟶ i.pres.completionLocObj)
@@ -294,8 +321,8 @@ private theorem presentationIndexCone_π_app_aux (Aplus : Subring A) (V : Opens 
   change app i = app i
   rfl
 
-/-- A cone built with `presentationIndexCone` has the specified leg after transporting the diagram
-object to the completed localization of its presentation. -/
+/-- A cone built with {name}`presentationIndexCone` has the specified leg after transporting the
+diagram object to the completed localization of its presentation. -/
 @[simp]
 theorem presentationIndexCone_π_app (Aplus : Subring A) (V : Opens ↥(spa Aplus))
     (W : CompleteSeparatedTopCommRingCat.{v})
@@ -308,16 +335,17 @@ theorem presentationIndexCone_π_app (Aplus : Subring A) (V : Opens ↥(spa Aplu
           eqToHom (presentationIndexDiagram_obj Aplus V i) = app i :=
   presentationIndexCone_π_app_aux Aplus V W app naturality i
 
-/-- **The limit over the presentations refining `V`**, `lim_{R(T/s) ⊆ V} A⟨T/s⟩` — Wedhorn §8.1's
-formula for `𝒪_X(V)`, but indexed by presentations rather than by rational subsets. The limit
-exists because `CompleteSeparatedTopCommRingCat` has all small limits. This is *not* shown to be
-`𝒪_X(V)`; see the module docstring. -/
+/-- *The limit over the presentations refining {lean}`V`*,
+$`\lim_{R(T/s) \subseteq V} A\langle T/s\rangle` — Wedhorn §8.1's formula for $`\mathcal{O}_X(V)`,
+but indexed by presentations rather than by rational subsets. The limit exists because
+{name}`CompleteSeparatedTopCommRingCat` has all small limits. This is _not_ shown to be
+$`\mathcal{O}_X(V)`; see the module docstring. -/
 noncomputable def presentationLimit (Aplus : Subring A) (V : Opens ↥(spa Aplus)) :
     CompleteSeparatedTopCommRingCat.{v} :=
   limit (presentationIndexDiagram (P := P) Aplus V)
 
-/-- Restricting the containment reindexes the diagram: a presentation refining `W` refines `V`
-whenever `W ≤ V`. -/
+/-- Restricting the containment reindexes the diagram: a presentation refining {lean}`W` refines
+{lean}`V` whenever $`W \le V`. -/
 def presentationIndexRestrict {V W : Opens ↥(spa Aplus)} (h : W ≤ V) :
     PresentationIndex (P := P) Aplus W ⥤ PresentationIndex (P := P) Aplus V where
   obj i := ⟨i.pres, i.isOpen_span, i.le_open.trans h⟩
@@ -330,24 +358,26 @@ theorem presentationIndexRestrict_obj_pres {V W : Opens ↥(spa Aplus)} (h : W �
     (i : PresentationIndex (P := P) Aplus W) :
     ((presentationIndexRestrict (P := P) h).obj i).pres = i.pres := (rfl)
 
-/-- **The restriction morphism of a containment `W ≤ V`**: the limit over the presentations
-refining `V` maps to the limit over the smaller index, by reindexing. -/
+/-- *The restriction morphism of a containment $`W \le V`*: the limit over the presentations
+refining {lean}`V` maps to the limit over the smaller index, by reindexing. -/
 noncomputable def presentationLimitMap {V W : Opens ↥(spa Aplus)} (h : W ≤ V) :
     presentationLimit (P := P) Aplus V ⟶ presentationLimit (P := P) Aplus W :=
   limit.pre (presentationIndexDiagram (P := P) Aplus V) (presentationIndexRestrict (P := P) h)
 
 /-! ### The projection, and the restriction normal forms
 
-`presentationLimit` is a `limit`, so Mathlib's `limit.w`, `limit.lift` and `limit.lift_π` are its
-interface and are not restated here. Two names do have to exist. `presentationLimitπ` is
-load-bearing rather than cosmetic: `presentationLimitMap`'s codomain is `presentationLimit W`, and
-because that definition is sealed the elaborator will not identify it with `limit (diagram W)`, so
-`limit.π` cannot be written at the use site — it reports *"definitions were not unfolded because
-their definition is not exposed"*. `presentationLimit_hom_ext` follows it: `limit.hom_ext` leaves
-goals spelled with `limit.π`, which the restriction lemmas below then fail to rewrite.
+{forward}`presentationLimit` is a {name}`limit`, so Mathlib's {name}`limit.w`, {name}`limit.lift`
+and {name}`limit.lift_π` are its interface and are not restated here. Two names do have to exist.
+{forward}`presentationLimitπ` is load-bearing rather than cosmetic:
+{forward}`presentationLimitMap`'s codomain is {forward}`presentationLimit` of $`W`, and because that
+definition is sealed the elaborator will not identify it with
+$`\operatorname{limit}(\operatorname{diagram}(W))`, so {name}`limit.π` cannot be written at the use
+site — it reports *"definitions were not unfolded because their definition is not exposed"*.
+{forward}`presentationLimit_hom_ext` follows it: {name}`limit.hom_ext` leaves goals spelled with
+{name}`limit.π`, which the restriction lemmas below then fail to rewrite.
 -/
 
-/-- **The projection of `presentationLimit` at an index.** -/
+/-- *The projection of {name}`presentationLimit` at an index.* -/
 noncomputable def presentationLimitπ (Aplus : Subring A) (V : Opens ↥(spa Aplus))
     (i : PresentationIndex (P := P) Aplus V) :
     presentationLimit (P := P) Aplus V ⟶ (presentationIndexDiagram (P := P) Aplus V).obj i :=
@@ -370,7 +400,7 @@ theorem presentationLimitπToPresentation_eq (Aplus : Subring A) (V : Opens ↥(
     presentationLimitπToPresentation Aplus V i =
       presentationLimitπ Aplus V i ≫ eqToHom (presentationIndexDiagram_obj Aplus V i) := (rfl)
 
-/-- **Projections at equal indices agree**, after transporting their codomains to a common
+/-- *Projections at equal indices agree*, after transporting their codomains to a common
 object. -/
 theorem presentationLimitπToPresentation_comp_eqToHom_congr
     {i j : PresentationIndex (P := P) Aplus V} (h : i = j) {X : CompleteSeparatedTopCommRingCat.{v}}
@@ -381,7 +411,7 @@ theorem presentationLimitπToPresentation_comp_eqToHom_congr
   subst h
   rfl
 
-/-- **Projections are compatible with refinement**: projecting then restricting along a refinement
+/-- *Projections are compatible with refinement*: projecting then restricting along a refinement
 is projecting at the finer index. -/
 -- These three are not restatements of Mathlib's limit API for their own sake: `presentationLimit`
 -- is sealed, so a consumer in another module cannot apply `limit.w`, `limit.lift` or `limit.lift_π`
@@ -418,13 +448,13 @@ theorem presentationLimitπ_comp_restriction
   rw [Category.assoc, presentationIndexDiagram_obj_comp_restriction (homOfLE h), ← Category.assoc,
     presentationLimitπ_comp_map (P := P) (homOfLE h)]
 
-/-- **The universal property**: a cone over the diagram factors through the limit. -/
+/-- *The universal property*: a cone over the diagram factors through the limit. -/
 noncomputable def presentationLimitLift (Aplus : Subring A) (V : Opens ↥(spa Aplus))
     (s : Cone (presentationIndexDiagram (P := P) Aplus V)) :
     s.pt ⟶ presentationLimit (P := P) Aplus V :=
   limit.lift _ s
 
-/-- **The lift is a factorisation**: composing it with a projection recovers the cone leg. -/
+/-- *The lift is a factorisation*: composing it with a projection recovers the cone leg. -/
 @[simp]
 theorem presentationLimitLift_comp_π (Aplus : Subring A) (V : Opens ↥(spa Aplus))
     (s : Cone (presentationIndexDiagram (P := P) Aplus V))
@@ -457,7 +487,7 @@ theorem presentationIndexCone_lift_comp_πToPresentation (Aplus : Subring A)
           presentationLimitπToPresentation Aplus V i = app i := by
   rw [presentationLimitLift_comp_πToPresentation, presentationIndexCone_π_app]
 
-/-- **Extensionality**: maps into the limit agree when their projections do. -/
+/-- *Extensionality*: maps into the limit agree when their projections do. -/
 -- Tagged `@[ext]` because `presentationLimit` is sealed, so `ext` cannot reach `limit.hom_ext`
 -- through it from another module.
 @[ext]
@@ -477,7 +507,7 @@ theorem presentationLimit_hom_ext_toPresentation {W : CompleteSeparatedTopCommRi
   apply (cancel_mono (eqToHom (presentationIndexDiagram_obj Aplus V i))).mp
   simpa only [presentationLimitπToPresentation, Category.assoc] using h i
 
-/-- **Restricting an index does not change what the diagram sends it to.** -/
+/-- *Restricting an index does not change what the diagram sends it to.* -/
 -- This is the object half of the reindexing characterisation, and what lets the index functors
 -- stay sealed: the two objects are definitionally equal, and naming that equality here means no
 -- consumer has to see a body to use it.
@@ -486,9 +516,9 @@ theorem presentationIndexDiagram_obj_restrict {V W : Opens ↥(spa Aplus)} (h : 
     (presentationIndexDiagram (P := P) Aplus V).obj ((presentationIndexRestrict (P := P) h).obj i) =
       (presentationIndexDiagram (P := P) Aplus W).obj i := (rfl)
 
-/-- **Restriction is reindexing**: restricting to `W` and then projecting at an index of `W` is
-projecting at the same presentation viewed as an index of `V`, transported along
-`presentationIndexDiagram_obj_restrict`. -/
+/-- *Restriction is reindexing*: restricting to {lean}`W` and then projecting at an index of
+{lean}`W` is projecting at the same presentation viewed as an index of {lean}`V`, transported along
+{name}`presentationIndexDiagram_obj_restrict`. -/
 -- The transport is the price of keeping the index functors sealed; it is `eqToHom` of a
 -- `rfl`-equality, so `simp` discharges it at every use site.
 @[simp]
@@ -514,7 +544,7 @@ theorem presentationLimitMap_comp_πToPresentation {V W : Opens ↥(spa Aplus)} 
   rw [← Category.assoc, presentationLimitMap_comp_π]
   simp only [Category.assoc, eqToHom_trans]
 
-/-- **Restricting along `le_refl` is the identity.** -/
+/-- *Restricting along {name}`le_refl` is the identity.* -/
 @[simp]
 theorem presentationLimitMap_refl (Aplus : Subring A) (V : Opens ↥(spa Aplus)) :
     presentationLimitMap (P := P) (le_refl V) = 𝟙 (presentationLimit (P := P) Aplus V) := by
@@ -525,7 +555,7 @@ theorem presentationLimitMap_refl (Aplus : Subring A) (V : Opens ↥(spa Aplus))
   erw [limit.pre_π, Category.id_comp]
   rfl
 
-/-- **Successive restrictions compose** to the restriction along the transitive containment. -/
+/-- *Successive restrictions compose* to the restriction along the transitive containment. -/
 @[simp]
 theorem presentationLimitMap_comp {U V W : Opens ↥(spa Aplus)} (h₁ : W ≤ V) (h₂ : U ≤ W) :
     presentationLimitMap (P := P) h₁ ≫ presentationLimitMap (P := P) h₂ =
@@ -537,29 +567,31 @@ theorem presentationLimitMap_comp {U V W : Opens ↥(spa Aplus)} (h₁ : W ≤ V
   erw [presentationLimitMap_comp_π]
   rfl
 
-/-- **Successive restrictions compose, on sections**: `presentationLimitMap_comp` evaluated at a
-section `z` over `V`. -/
+/-- *Successive restrictions compose, on sections*: {name}`presentationLimitMap_comp` evaluated at a
+section {lean}`z` over {lean}`V`. -/
 theorem presentationLimitMap_apply_presentationLimitMap_apply {U V W : Opens ↥(spa Aplus)}
     (h₁ : W ≤ V) (h₂ : U ≤ W) (z : presentationLimit (P := P) Aplus V) :
     (presentationLimitMap (P := P) h₂).hom.val ((presentationLimitMap (P := P) h₁).hom.val z) =
       (presentationLimitMap (P := P) (h₂.trans h₁)).hom.val z :=
   ConcreteCategory.congr_hom (presentationLimitMap_comp h₁ h₂) z
 
-/-- **A transport between presentation limits along an equality of opens is a restriction
-map**: the `eqToHom` of `presentationLimit V = presentationLimit W` induced by `V = W` is the
-restriction map along `W ≤ V`. -/
+/-- *A transport between presentation limits along an equality of opens is a restriction map*: the
+{name}`eqToHom` of {lean}`presentationLimit (P := P) Aplus V = presentationLimit (P := P) Aplus W`
+induced by $`V = W` is the restriction map along $`W \le V`. -/
 theorem eqToHom_presentationLimit {V W : Opens ↥(spa Aplus)} (e : V = W)
     (e' : presentationLimit (P := P) Aplus V = presentationLimit (P := P) Aplus W) :
     eqToHom e' = presentationLimitMap (P := P) e.ge := by
   subst e
   simp
 
-/-- **The presheaf `V ↦ presentationLimit V`** on `Spa(A,A⁺)`, valued in
-`CompleteSeparatedTopCommRingCat`. Both functor laws are reindexing identities for the limit:
-restricting along `le_refl` is the identity on the index, and restricting twice is restricting
-once. When `A⁺` consists of power-bounded elements it is isomorphic to Wedhorn §8.1's `𝒪_X`,
-the presheaf of limits over rational subsets built from the same pair of definition `P`
-(`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoRationalSubsetLimitPresheaf`). -/
+/-- *The presheaf {lean}`fun V => presentationLimit (P := P) Aplus V`* on
+$`\operatorname{Spa}(A,A^+)`, valued in {name}`CompleteSeparatedTopCommRingCat`. Both functor laws
+are reindexing identities for the limit: restricting along {name}`le_refl` is the identity on the
+index, and restricting twice is restricting once. When $`A^+` consists of power-bounded elements it
+is isomorphic to Wedhorn §8.1's $`\mathcal{O}_X`, the presheaf of limits over rational subsets built
+from the same pair of definition {lean}`P`
+({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SubsetLimit")}`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoRationalSubsetLimitPresheaf`).
+-/
 -- This definition is sealed, as are the three index functors above. Two consequences worth
 -- naming, because they are what the evaluation lemmas below look like: `_obj` closes with
 -- `(rfl)` rather than `rfl`, the parentheses letting the elaborator postpone a defeq check the

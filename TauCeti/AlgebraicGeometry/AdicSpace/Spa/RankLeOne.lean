@@ -10,47 +10,54 @@ public import TauCeti.RingTheory.Huber.Basic
 
 import Mathlib.GroupTheory.ArchimedeanDensely
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The points of rank at most one of `Spa(A, A⁺)` form a Hausdorff subspace
+# The points of rank at most one of $`\operatorname{Spa}(A, A^+)` form a Hausdorff subspace
 
-The adic spectrum `Spa(A, A⁺)` of a Tate ring `A` is rarely Hausdorff, because a point of rank one
-can have points of higher rank in its closure: in the closed unit disc, the points of type (5) lie
-in the closure of a point of type (2). Discarding the points of higher rank repairs this. The
-points of rank at most one, those whose value group embeds into the positive reals, form a
+The adic spectrum $`\operatorname{Spa}(A, A^+)` of a Tate ring $`A` is rarely Hausdorff, because a
+point of rank one can have points of higher rank in its closure: in the closed unit disc, the points
+of type (5) lie in the closure of a point of type (2). Discarding the points of higher rank repairs
+this. The points of rank at most one, those whose value group embeds into the positive reals, form a
 Hausdorff subspace. In the closed unit disc over an algebraically closed field these are the points
 of types (1) to (4) of Wedhorn's Example 7.57, which make up the Berkovich disc, and Wedhorn notes
 there that this subspace is Hausdorff.
 
-The separation uses a topologically nilpotent unit `π`, so that `0 < v(π) < 1` at every point `v`.
-Let `x ≠ y` be points of rank at most one. Since their valuative relations differ, after swapping
-`x` and `y` there are `f` and `g` with `x(f) ≤ x(g)` and `y(g) < y(f)`. As the value group of `y`
-is archimedean, some power of the ratio `y(g) / y(f)` drops below `y(π)²`, so
+The separation uses a topologically nilpotent unit $`\pi`, so that $`0 < v(\pi) < 1` at every point
+$`v`. Let $`x \ne y` be points of rank at most one. Since their valuative relations differ, after
+swapping $`x` and $`y` there are $`f` and $`g` with $`x(f) \le x(g)` and $`y(g) < y(f)`. As the
+value group of $`y` is archimedean, some power of the ratio $`y(g) / y(f)` drops below $`y(\pi)^2`,
+so
 
-```text
+```
 x(π fⁿ) ≤ x(gⁿ)    and    y(gⁿ) ≤ y(π² fⁿ)
 ```
 
-for some `n`. These say that `x` and `y` lie in the basic opens `{v : v(π fⁿ) ≤ v(gⁿ) ≠ 0}` and
-`{v : v(gⁿ) ≤ v(π² fⁿ) ≠ 0}`. At a point `v` of both, `v(π fⁿ) ≤ v(π² fⁿ) ≠ 0` forces `1 ≤ v(π)`,
-so no point with `v(π) < 1` lies in both. If `x(g) = 0`, the first set does not contain `x`; then
-`g` is replaced by a power `πᵏ` with `y(πᵏ) < y(f)`, which exists because `y` has rank at most
-one. Only the point with the strict inequality uses its rank, but either point may be that one,
-so both need rank at most one. This is necessary: the points of type (5) of the closed unit disc
-cannot be separated from the point of type (2) in whose closure they lie.
+for some $`n`. These say that $`x` and $`y` lie in the basic opens
+$`\{v : v(\pi f^n) \le v(g^n) \ne 0\}` and $`\{v : v(g^n) \le v(\pi^2 f^n) \ne 0\}`. At a point $`v`
+of both, $`v(\pi f^n) \le v(\pi^2 f^n) \ne 0` forces $`1 \le v(\pi)`, so no point with $`v(\pi) < 1`
+lies in both. If $`x(g) = 0`, the first set does not contain $`x`; then $`g` is replaced by a power
+$`\pi^k` with $`y(\pi^k) < y(f)`, which exists because $`y` has rank at most one. Only the point
+with the strict inequality uses its rank, but either point may be that one, so both need rank at
+most one. This is necessary: the points of type (5) of the closed unit disc cannot be separated from
+the point of type (2) in whose closure they lie.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_isOpen_inter_subset_setOf_one_vle_of_ne`: two distinct
-  points `x` and `y` of `Spv A` of rank at most one, with `0 < x(π), y(π) < 1`, have open
-  neighbourhoods meeting only at points `v` with `1 ≤ v(π)`.
-* `TauCeti.ValuationSpectrum.t2Space_spa_isRankLeOne`: if `A` has a topologically nilpotent unit,
-  then the points of `Spa(A, A⁺)` of rank at most one form a Hausdorff subspace.
+* {forward}`TauCeti.ValuationSpectrum.exists_isOpen_inter_subset_setOf_one_vle_of_ne`: two distinct
+  points $`x` and $`y` of $`\operatorname{Spv}(A)` of rank at most one, with
+  $`0 < x(\pi), y(\pi) < 1`, have open neighbourhoods meeting only at points $`v` with
+  $`1 \le v(\pi)`.
+* {forward}`TauCeti.ValuationSpectrum.t2Space_spa_isRankLeOne`: if $`A` has a topologically
+  nilpotent unit, then the points of $`\operatorname{Spa}(A, A^+)` of rank at most one form a
+  Hausdorff subspace.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 7.57.
-* V. G. Berkovich, *Spectral theory and analytic geometry over non-Archimedean fields*,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 7.57.
+* V. G. Berkovich, _Spectral theory and analytic geometry over non-Archimedean fields_,
   Mathematical Surveys and Monographs 33, AMS, 1990, Theorem 1.2.1, for the Hausdorff property
   of the Berkovich spectrum.
 -/
@@ -61,9 +68,9 @@ namespace TauCeti.ValuationSpectrum
 
 variable {A : Type*} [CommRing A]
 
-/-- **Separating along one comparison.** If `x(f) ≤ x(g) ≠ 0` and `y(g) < y(f)`, where `y` has
-rank at most one, `0 < y(π)` and `x(π) ≤ 1`, then `x` and `y` have open neighbourhoods meeting
-only at points `v` with `1 ≤ v(π)`. -/
+/-- *Separating along one comparison.* If $`x(f) \le x(g) \ne 0` and $`y(g) < y(f)`, where {lean}`y`
+has rank at most one, $`0 < y(\pi)` and $`x(\pi) \le 1`, then {lean}`x` and {lean}`y` have open
+neighbourhoods meeting only at points $`v` with $`1 \le v(\pi)`. -/
 private theorem exists_isOpen_of_le_of_ne_zero {π f g : A} {x y : Spv A}
     (hy : @ValuativeRel.IsRankLeOne A _ y.toValuativeRel) (hxπ : x.valuation π ≤ 1)
     (hyπ : y.valuation π ≠ 0) (hfg : x.valuation f ≤ x.valuation g) (hg : x.valuation g ≠ 0)
@@ -94,10 +101,10 @@ private theorem exists_isOpen_of_le_of_ne_zero {π f g : A} {x y : Spv A}
     rw [Set.mem_ofPred_eq, ← valuation_le_iff, map_one]
     exact le_of_mul_le_mul_left hle (pos_iff_ne_zero.mpr hne)
 
-/-- **Separating along one comparison, in general.** If `x(f) ≤ x(g)` and `y(g) < y(f)`, where `y`
-has rank at most one, `0 < x(π) ≤ 1` and `0 < y(π) < 1`, then `x` and `y` have open
-neighbourhoods meeting only at points `v` with `1 ≤ v(π)`. When `x(g) = 0`, a power `πᵏ` with
-`y(πᵏ) < y(f)` takes the place of `g`. -/
+/-- *Separating along one comparison, in general.* If $`x(f) \le x(g)` and $`y(g) < y(f)`, where
+{lean}`y` has rank at most one, $`0 < x(\pi) \le 1` and $`0 < y(\pi) < 1`, then {lean}`x` and
+{lean}`y` have open neighbourhoods meeting only at points $`v` with $`1 \le v(\pi)`. When
+$`x(g) = 0`, a power $`\pi^k` with $`y(\pi^k) < y(f)` takes the place of {lean}`g`. -/
 private theorem exists_isOpen_of_le_of_lt {π f g : A} {x y : Spv A}
     (hy : @ValuativeRel.IsRankLeOne A _ y.toValuativeRel) (hxπ₀ : x.valuation π ≠ 0)
     (hxπ : x.valuation π ≤ 1) (hyπ₀ : y.valuation π ≠ 0) (hyπ : y.valuation π < 1)
@@ -115,10 +122,11 @@ private theorem exists_isOpen_of_le_of_lt {π f g : A} {x y : Spv A}
     exact (mul_le_of_le_one_right' hyπ.le).trans_lt hk
   · exact exists_isOpen_of_le_of_ne_zero hy hxπ hyπ₀ hfg hg hgf
 
-/-- **Distinct points of rank at most one are separated off the locus `1 ≤ v(π)`.** If `x ≠ y` are
-points of `Spv A` of rank at most one with `0 < x(π) < 1` and `0 < y(π) < 1`, then they have open
-neighbourhoods `U` and `V` whose intersection contains only points `v` with `1 ≤ v(π)`. In
-particular `U` and `V` are disjoint on any set of points at which `π` has value below `1`. -/
+/-- *Distinct points of rank at most one are separated off the locus $`1 \le v(\pi)`.* If $`x \ne y`
+are points of {lean}`Spv A` of rank at most one with $`0 < x(\pi) < 1` and $`0 < y(\pi) < 1`, then
+they have open neighbourhoods $`U` and $`V` whose intersection contains only points $`v` with
+$`1 \le v(\pi)`. In particular $`U` and $`V` are disjoint on any set of points at which {lean}`π`
+has value below $`1`. -/
 theorem exists_isOpen_inter_subset_setOf_one_vle_of_ne {π : A} {x y : Spv A} (hxy : x ≠ y)
     (hx : @ValuativeRel.IsRankLeOne A _ x.toValuativeRel)
     (hy : @ValuativeRel.IsRankLeOne A _ y.toValuativeRel)
@@ -142,9 +150,9 @@ theorem exists_isOpen_inter_subset_setOf_one_vle_of_ne {π : A} {x y : Spv A} (h
 
 variable [TopologicalSpace A]
 
-/-- **The points of `Spa(A, A⁺)` of rank at most one form a Hausdorff subspace** when `A` has a
-topologically nilpotent unit, as every Tate ring does. For the closed unit disc over an
-algebraically closed field this subspace is the Berkovich disc of Wedhorn's Example 7.57. -/
+/-- *The points of $`\operatorname{Spa}(A, A^+)` of rank at most one form a Hausdorff subspace* when
+{lean}`A` has a topologically nilpotent unit, as every Tate ring does. For the closed unit disc over
+an algebraically closed field this subspace is the Berkovich disc of Wedhorn's Example 7.57. -/
 theorem t2Space_spa_isRankLeOne {π : A} (hπ : Huber.IsPseudoUniformizer π)
     (Aplus : Subring A) :
     T2Space {x : spa Aplus // @ValuativeRel.IsRankLeOne A _ x.val.toValuativeRel} := by

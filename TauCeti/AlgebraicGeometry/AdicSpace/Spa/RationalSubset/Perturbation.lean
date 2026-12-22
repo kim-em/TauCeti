@@ -9,51 +9,55 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basic
 public import TauCeti.RingTheory.Huber.Basic
 import TauCeti.RingTheory.Huber.OpenIdeal
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational subsets do not move under small perturbations
 
-**A strengthening of Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), Proposition 7.34.** Wedhorn
-assumes a complete Hausdorff affinoid ring; the results here need only a Huber ring `A`. Fix a pair
-of definition `(A₀, I)`, a ring of integral elements `A⁺`, a finite numerator set `T` whose ideal
-`T · A` is open, and a denominator `s`. There is a basic neighbourhood `Iⁿ` of zero such that
-replacing each numerator and the denominator by anything within `Iⁿ` of it leaves the rational
-subset unchanged:
+*A strengthening of Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), Proposition 7.34.* Wedhorn assumes
+a complete Hausdorff affinoid ring; the results here need only a Huber ring $`A`. Fix a pair of
+definition $`(A_0, I)`, a ring of integral elements $`A^+`, a finite numerator set $`T` whose ideal
+$`T \cdot A` is open, and a denominator $`s`. There is a basic neighbourhood $`I^n` of zero such
+that replacing each numerator and the denominator by anything within $`I^n` of it leaves the
+rational subset unchanged:
 
-```text
+```
 R(T'/s') = R(T/s).
 ```
 
-The perturbed data are not indexed by `T`: `T'` is any finite set each of whose elements is
-`Iⁿ`-close to some element of `T` and which has an `Iⁿ`-close element for each of them. That is
-what the statement actually needs, and it avoids carrying a bijection `T ≃ T'` — the same set may
-be presented with different cardinality after perturbation.
+The perturbed data are not indexed by $`T`: $`T'` is any finite set each of whose elements is
+$`I^n`-close to some element of $`T` and which has an $`I^n`-close element for each of them. That is
+what the statement actually needs, and it avoids carrying a bijection $`T \simeq T'` — the same set
+may be presented with different cardinality after perturbation.
 
-Wedhorn's proposition also asserts that the perturbed ideal `T' · A` is again open, so that
-`(T', s')` is a presentation of a rational subset. That clause does use completeness; it is
-`TauCeti.Huber.exists_mem_nhds_forall_isOpen_span_of_sub_mem`.
+Wedhorn's proposition also asserts that the perturbed ideal $`T' \cdot A` is again open, so that
+$`(T', s')` is a presentation of a rational subset. That clause does use completeness; it is
+{name}`TauCeti.Huber.exists_mem_nhds_forall_isOpen_span_of_sub_mem`.
 
-The same estimate settles a second way of leaving a rational subset where it is: *enlarging* the
-numerator set by elements too small to matter. Along a continuous homomorphism `φ : A → B` of
-Huber rings, a rational subset `R(T/s)` of `Spa(B, B⁺)` with `T · B` open admits a finite `D ⊆ A`
-spanning an open ideal of `A` whose image may be adjoined to `T` for free.
+The same estimate settles a second way of leaving a rational subset where it is: _enlarging_ the
+numerator set by elements too small to matter. Along a continuous homomorphism $`\varphi : A \to B`
+of Huber rings, a rational subset $`R(T/s)` of $`\operatorname{Spa}(B, B^+)` with $`T \cdot B` open
+admits a finite $`D \subseteq A` spanning an open ideal of $`A` whose image may be adjoined to $`T`
+for free.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.valuation_lt_of_mem_idealImage` : elements of a sufficiently small
-  basic neighbourhood have value strictly below the rational subset's denominator.
-* `TauCeti.ValuationSpectrum.exists_forall_rationalSubset_eq_of_sub_mem_idealImage` : Proposition
-  7.34, with the perturbation measured by an explicit power of the ideal of definition.
-* `TauCeti.ValuationSpectrum.exists_mem_nhds_forall_rationalSubset_eq_of_sub_mem` : the same
-  statement over a Huber ring, with the perturbation measured by a neighbourhood of zero and no
+* {forward}`TauCeti.ValuationSpectrum.valuation_lt_of_mem_idealImage` : elements of a sufficiently
+  small basic neighbourhood have value strictly below the rational subset's denominator.
+* {forward}`TauCeti.ValuationSpectrum.exists_forall_rationalSubset_eq_of_sub_mem_idealImage` :
+  Proposition 7.34, with the perturbation measured by an explicit power of the ideal of definition.
+* {forward}`TauCeti.ValuationSpectrum.exists_mem_nhds_forall_rationalSubset_eq_of_sub_mem` : the
+  same statement over a Huber ring, with the perturbation measured by a neighbourhood of zero and no
   pair of definition in sight.
-* `TauCeti.ValuationSpectrum.exists_isOpen_span_rationalSubset_union_image_eq` : a rational subset
-  is unchanged by adjoining the image of a suitable finite set spanning an open ideal of the
+* {forward}`TauCeti.ValuationSpectrum.exists_isOpen_span_rationalSubset_union_image_eq` : a rational
+  subset is unchanged by adjoining the image of a suitable finite set spanning an open ideal of the
   source of a continuous homomorphism.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Definition 7.29,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Definition 7.29,
   Proposition 7.34, and the enlargement of a numerator set carried out in the proof of
   Proposition 8.2(2).
 -/
@@ -80,22 +84,22 @@ private theorem mem_rationalSubset_iff_valuation (Aplus : Subring A) (T : Finset
 
 omit [TopologicalSpace A] in
 /-- The ultrametric triangle inequality, in the form used to compare a numerator with a
-perturbed partner: `v x` is at most the larger of `v y` and the displacement `v (x - y)`. -/
+perturbed partner: $`v(x)` is at most the larger of $`v(y)` and the displacement $`v(x - y)`. -/
 private theorem valuation_le_max_sub (v : Spv A) (x y : A) :
     v.valuation x ≤ max (v.valuation y) (v.valuation (x - y)) := by
   have he : y + (x - y) = x := by ring
   calc v.valuation x = v.valuation (y + (x - y)) := by rw [he]
     _ ≤ max (v.valuation y) (v.valuation (x - y)) := Valuation.map_add _ _ _
 
-/-- **A neighbourhood of zero is strictly dominated by the denominator of a rational subset.**
-If the numerator ideal `T · A` supplies the decomposition of
-`TauCeti.Huber.PairOfDefinition.exists_forall_mem_idealImage_exists_sum_eq` in degree `n`, then
-at a continuous point at which every `t ∈ T` is dominated by a nonzero `v s`, every element of
-`Iⁿ` has value strictly below `v s`.
+/-- *A neighbourhood of zero is strictly dominated by the denominator of a rational subset.* If the
+numerator ideal $`T \cdot A` supplies the decomposition of
+{name}`TauCeti.Huber.PairOfDefinition.exists_forall_mem_idealImage_exists_sum_eq` in degree
+{lean}`n`, then at a continuous point at which every $`t \in T` is dominated by a nonzero $`v(s)`,
+every element of $`I^n` has value strictly below $`v(s)`.
 
-The hypothesis is the decomposition itself rather than the openness of `T · A`, because
-`TauCeti.ValuationSpectrum.exists_forall_rationalSubset_eq_of_sub_mem_idealImage` applies the
-estimate with two different denominators and one fixed exponent. -/
+The hypothesis is the decomposition itself rather than the openness of $`T \cdot A`, because
+{forward}`TauCeti.ValuationSpectrum.exists_forall_rationalSubset_eq_of_sub_mem_idealImage` applies
+the estimate with two different denominators and one fixed exponent. -/
 theorem valuation_lt_of_mem_idealImage (P : PairOfDefinition A) {T : Finset A} {n : ℕ}
     (hdec : ∀ a ∈ P.idealImage n, ∃ w : A → A,
       (∀ t ∈ T, w t ∈ P.idealImage 1) ∧ ∑ t ∈ T, t * w t = a)
@@ -114,14 +118,14 @@ theorem valuation_lt_of_mem_idealImage (P : PairOfDefinition A) {T : Finset A} {
 
 variable [IsTopologicalRing A]
 
-/-- **A strengthening of Wedhorn Proposition 7.34.** Wedhorn assumes a complete Hausdorff
-affinoid ring; here, for a numerator set `T` in a Huber ring with `T · A` open, there is an
-exponent `n` such that perturbing the numerators and the denominator inside the basic
-neighbourhood `Iⁿ` of zero does not change the rational subset.
+/-- *A strengthening of Wedhorn Proposition 7.34.* Wedhorn assumes a complete Hausdorff affinoid
+ring; here, for a numerator set {lean}`T` in a Huber ring with $`T \cdot A` open, there is an
+exponent $`n` such that perturbing the numerators and the denominator inside the basic neighbourhood
+$`I^n` of zero does not change the rational subset.
 
-The two matching hypotheses say that `T'` and `T` are `Iⁿ`-close as *sets*: every perturbed
-numerator is near an original one and conversely. No hypothesis is placed on `T' · A`, and `A` is
-not assumed complete. -/
+The two matching hypotheses say that $`T'` and {lean}`T` are $`I^n`-close as _sets_: every perturbed
+numerator is near an original one and conversely. No hypothesis is placed on $`T' \cdot A`, and
+{lean}`A` is not assumed complete. -/
 theorem exists_forall_rationalSubset_eq_of_sub_mem_idealImage (P : PairOfDefinition A)
     (Aplus : Subring A)
     (T : Finset A) (hT : IsOpen (Ideal.span (T : Set A) : Set A)) (s : A) :
@@ -174,7 +178,7 @@ theorem exists_forall_rationalSubset_eq_of_sub_mem_idealImage (P : PairOfDefinit
     obtain ⟨t, ht, hyt⟩ := hT'T y hy
     exact hss ▸ (valuation_le_max_sub v y t).trans (max_le (hTle t ht) (hlt _ hyt).le)
 
-/-- **A generalization of Wedhorn Proposition 7.34.** The source assumes a complete Hausdorff
+/-- *A generalization of Wedhorn Proposition 7.34.* The source assumes a complete Hausdorff
 affinoid ring; this theorem shows that, already over a Huber ring, a rational subset with open
 numerator ideal is unchanged by perturbing its defining data inside a suitable neighbourhood of
 zero.
@@ -196,18 +200,19 @@ theorem exists_mem_nhds_forall_rationalSubset_eq_of_sub_mem [IsHuberRing A]
     (P.isOpen_idealImage n).mem_nhds (P.idealImage n).zero_mem, hn⟩
 
 open scoped Classical in
-/-- **A rational subset absorbs the image of a small enough open-spanning finite set.** Along a
-continuous homomorphism `φ : A → B` of Huber rings, a rational subset `R(T/s)` of `Spa(B, B⁺)`
-whose numerator ideal `T · B` is open admits a finite `D ⊆ A` spanning an open ideal of `A` whose
-image may be adjoined to the numerators for free:
+/-- *A rational subset absorbs the image of a small enough open-spanning finite set.* Along a
+continuous homomorphism $`\varphi : A \to B` of Huber rings, a rational subset $`R(T/s)` of
+$`\operatorname{Spa}(B, B^+)` whose numerator ideal $`T \cdot B` is open admits a finite
+$`D \subseteq A` spanning an open ideal of {lean}`A` whose image may be adjoined to the numerators
+for free:
 
-```text
+```
 R((T ∪ φ(D))/s) = R(T/s).
 ```
 
 Wedhorn carries out this enlargement inside the proof of Proposition 8.2(2). Neither ring is
 assumed Tate, complete or Noetherian, and nothing is assumed relating the ideals of definition
-of `A` and `B`: the ideal `D · A` is open for reasons internal to `A`. -/
+of {lean}`A` and {lean}`B`: the ideal $`D \cdot A` is open for reasons internal to {lean}`A`. -/
 theorem exists_isOpen_span_rationalSubset_union_image_eq [IsHuberRing A] {B : Type*} [CommRing B]
     [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B] {φ : A →+* B} (hφ : Continuous φ)
     (Bplus : Subring B) (T : Finset B) (hT : IsOpen (Ideal.span (T : Set B) : Set B)) (s : B) :

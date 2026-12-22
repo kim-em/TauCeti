@@ -11,88 +11,98 @@ import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.RingTheory.Huber.Normed
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holed discs in the closed unit disc
 
-For `a, c ∈ K` and finitely many pairs `(bᵢ, dᵢ)`, the *holed disc* in the closed unit disc
-`Spa (K⟨T⟩, K⟨T⟩°)` is the closed subdisc `D(a, |c|)` with the open discs `D⁻(bᵢ, |dᵢ|)` removed:
+For $`a, c \in K` and finitely many pairs $`(b_i, d_i)`, the _holed disc_ in the closed unit disc
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)` is the closed subdisc $`D(a, |c|)`
+with the open discs $`D^-(b_i, |d_i|)` removed:
 
-```text
+```
 D(a, |c|) ∖ ⋃ᵢ D⁻(bᵢ, |dᵢ|) = {v : v(T - a) ≤ v(c) ≠ 0 and v(dᵢ) ≤ v(T - bᵢ) for every i}.
 ```
 
-With no holes this is the closed subdisc `TauCeti.ValuationSpectrum.closedSubdisc`; with the single
-hole `(a, d)` it is the closed annulus `{|d| ≤ |T - a| ≤ |c|}`. When the `dᵢ` are units the holed
-disc is open, and when moreover `T - a` and `c` generate an open ideal (for instance when `c` is a
-unit) it is the intersection of the rational subsets `R({T - a, c} / c)` and `R({dᵢ} / (T - bᵢ))`,
-so it is rational and quasi-compact. Holed discs are the shapes that rational subdomains of the
-closed unit disc are made of: over an algebraically closed field, a connected affinoid subset of
-the projective line is the complement of finitely many open discs (Fresnel–van der Put,
-Chapter 2).
+With no holes this is the closed subdisc {name}`TauCeti.ValuationSpectrum.closedSubdisc`; with the
+single hole $`(a, d)` it is the closed annulus $`\{|d| \le |T - a| \le |c|\}`. When the $`d_i` are
+units the holed disc is open, and when moreover $`T - a` and $`c` generate an open ideal (for
+instance when $`c` is a unit) it is the intersection of the rational subsets $`R(\{T - a, c\} / c)`
+and $`R(\{d_i\} / (T - b_i))`, so it is rational and quasi-compact. Holed discs are the shapes that
+rational subdomains of the closed unit disc are made of: over an algebraically closed field, a
+connected affinoid subset of the projective line is the complement of finitely many open discs
+(Fresnel–van der Put, Chapter 2).
 
 Over a complete nonarchimedean field this file decides which points of Wedhorn's description of
 the closed unit disc (Example 7.57) lie in a holed disc:
 
-* the classical point `x_y` lies in it exactly when `y` does, that is when `‖y - a‖ ≤ ‖c‖`,
-  `c ≠ 0` and `‖dᵢ‖ ≤ ‖y - bᵢ‖` for every `i`;
-* the point `η_{e,r}` exactly when `‖e - a‖ ≤ ‖c‖`, `r ≤ ‖c‖` and `‖dᵢ‖ ≤ max r ‖e - bᵢ‖`;
-* the point `η_{e,r⁺}` exactly when `‖e - a‖ ≤ ‖c‖`, `r < ‖c‖` and `‖dᵢ‖ ≤ max r ‖e - bᵢ‖`;
-* the point `η_{e,r⁻}` exactly when `‖e - a‖ ≤ ‖c‖`, `r ≤ ‖c‖` and, for every `i`, `‖dᵢ‖ < r` or
-  `‖dᵢ‖ ≤ ‖e - bᵢ‖`.
+* the classical point $`x_y` lies in it exactly when $`y` does, that is when $`\|y - a\| \le \|c\|`,
+  $`c \ne 0` and $`\|d_i\| \le \|y - b_i\|` for every $`i`;
+* the point $`\eta_{e,r}` exactly when $`\|e - a\| \le \|c\|`, $`r \le \|c\|` and
+  $`\|d_i\| \le \max r \|e - b_i\|`;
+* the point $`\eta_{e,r^+}` exactly when $`\|e - a\| \le \|c\|`, $`r < \|c\|` and
+  $`\|d_i\| \le \max r \|e - b_i\|`;
+* the point $`\eta_{e,r^-}` exactly when $`\|e - a\| \le \|c\|`, $`r \le \|c\|` and, for every $`i`,
+  $`\|d_i\| < r` or $`\|d_i\| \le \|e - b_i\|`.
 
-In particular a holed disc about a centre `‖a‖ ≤ 1` of radius `0 < ‖c‖ ≤ 1` is empty exactly when
-one of its holes swallows the whole of `D(a, |c|)`, that is when `max ‖c‖ ‖a - bᵢ‖ < ‖dᵢ‖` for some
-`i`; otherwise it contains the Gauss point `η_{a,‖c‖}` of its outer disc.
+In particular a holed disc about a centre $`\|a\| \le 1` of radius $`0 < \|c\| \le 1` is empty
+exactly when one of its holes swallows the whole of $`D(a, |c|)`, that is when
+$`\max \|c\| \|a - b_i\| < \|d_i\|` for some $`i`; otherwise it contains the Gauss point
+$`\eta_{a,\|c\|}` of its outer disc.
 
-Over every nontrivially normed ultrametric field, complete or not, every finite union of holed
-discs is a rational subset. A holed disc is the intersection of its outer disc with the
-complements of its holes, and rational subsets are closed under finite intersections, so by
-distributivity it suffices that a finite union of discs and of complements of open discs is
-rational. Among the complements only the one of a smallest removed open disc `D⁻(b, |s|)`
-matters, and among the discs only those inside it. That case is proved by induction on the number
-of discs, from one observation: for units `r`, `σ` with `|r| < |σ|` and any `f`, the complement
-`{|f| ≤ |r|} ∪ {|σ| ≤ |f|}` of an open annulus is the rational subset
-`R({σ f, f² - r σ} / (f² - r σ))`
-(`TauCeti.ValuationSpectrum.setOf_vle_or_vle_mem_spaRationalFamily`).
-With `f = T - a` this handles one disc `D(a, |c|) ⊆ D⁻(b, |s|)`. With `f` the product of the
-linear factors `T - a` over the centres, it separates the discs, as a group, from the points of
-`D⁻(b, |s|)` far from all centres, and the discs near each centre are handled by induction.
+Over every nontrivially normed ultrametric field, complete or not, every finite union of holed discs
+is a rational subset. A holed disc is the intersection of its outer disc with the complements of its
+holes, and rational subsets are closed under finite intersections, so by distributivity it suffices
+that a finite union of discs and of complements of open discs is rational. Among the complements
+only the one of a smallest removed open disc $`D^-(b, |s|)` matters, and among the discs only those
+inside it. That case is proved by induction on the number of discs, from one observation: for units
+$`r`, $`\sigma` with $`|r| < |\sigma|` and any $`f`, the complement
+$`\{|f| \le |r|\} \cup \{|\sigma| \le |f|\}` of an open annulus is the rational subset
+$`R(\{\sigma f, f^2 - r \sigma\} / (f^2 - r \sigma))`
+({name}`TauCeti.ValuationSpectrum.setOf_vle_or_vle_mem_spaRationalFamily`). With $`f = T - a` this
+handles one disc $`D(a, |c|) \subseteq D^-(b, |s|)`. With $`f` the product of the linear factors
+$`T - a` over the centres, it separates the discs, as a group, from the points of $`D^-(b, |s|)` far
+from all centres, and the discs near each centre are handled by induction.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.holedDisc`: the holed disc `D(a, |c|) ∖ ⋃ᵢ D⁻(bᵢ, |dᵢ|)`.
-* `TauCeti.ValuationSpectrum.IsHoledDiscUnion`: finite unions of holed discs.
+* {forward}`TauCeti.ValuationSpectrum.holedDisc`: the holed disc
+  $`D(a, |c|) \setminus \bigcup_i D^-(b_i, |d_i|)`.
+* {forward}`TauCeti.ValuationSpectrum.IsHoledDiscUnion`: finite unions of holed discs.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.holedDisc_insert` and
-  `TauCeti.ValuationSpectrum.exists_holedDisc_inter_closedSubdisc_eq`: adding a hole, or cutting
-  by a disc, gives again a holed disc.
-* `TauCeti.ValuationSpectrum.IsHoledDiscUnion.union` and
-  `TauCeti.ValuationSpectrum.IsHoledDiscUnion.inter`: finite unions of holed discs are closed
-  under finite unions and intersections; `TauCeti.ValuationSpectrum.isHoledDiscUnion_biInter`
-  gives closure under finite intersections indexed by a finite set.
-* `TauCeti.ValuationSpectrum.isOpen_holedDisc`: a holed disc whose holes have unit radius
+* {forward}`TauCeti.ValuationSpectrum.holedDisc_insert` and
+  {forward}`TauCeti.ValuationSpectrum.exists_holedDisc_inter_closedSubdisc_eq`: adding a hole, or
+  cutting by a disc, gives again a holed disc.
+* {forward}`TauCeti.ValuationSpectrum.IsHoledDiscUnion.union` and
+  {forward}`TauCeti.ValuationSpectrum.IsHoledDiscUnion.inter`: finite unions of holed discs are
+  closed under finite unions and intersections;
+  {forward}`TauCeti.ValuationSpectrum.isHoledDiscUnion_biInter` gives closure under finite
+  intersections indexed by a finite set.
+* {forward}`TauCeti.ValuationSpectrum.isOpen_holedDisc`: a holed disc whose holes have unit radius
   parameters is open.
-* `TauCeti.ValuationSpectrum.holedDisc_mem_spaRationalFamily` and
-  `TauCeti.ValuationSpectrum.isCompact_holedDisc`: if moreover `T - a` and `c` generate an open
-  ideal, the holed disc is a rational subset, hence quasi-compact.
-* `TauCeti.ValuationSpectrum.classicalPoint_mem_holedDisc_iff`,
-  `TauCeti.ValuationSpectrum.discPoint_mem_holedDisc_iff`,
-  `TauCeti.ValuationSpectrum.discPointAbove_mem_holedDisc_iff` and
-  `TauCeti.ValuationSpectrum.discPointBelow_mem_holedDisc_iff`: which points lie in a holed disc.
-* `TauCeti.ValuationSpectrum.holedDisc_eq_empty_iff`: a holed disc is empty exactly when its
-  outer radius vanishes or one of its holes contains its outer disc.
-* `TauCeti.ValuationSpectrum.IsHoledDiscUnion.mem_spaRationalFamily`: every finite union of holed
-  discs is a rational subset of the closed unit disc.
+* {forward}`TauCeti.ValuationSpectrum.holedDisc_mem_spaRationalFamily` and
+  {forward}`TauCeti.ValuationSpectrum.isCompact_holedDisc`: if moreover $`T - a` and $`c` generate
+  an open ideal, the holed disc is a rational subset, hence quasi-compact.
+* {forward}`TauCeti.ValuationSpectrum.classicalPoint_mem_holedDisc_iff`,
+  {forward}`TauCeti.ValuationSpectrum.discPoint_mem_holedDisc_iff`,
+  {forward}`TauCeti.ValuationSpectrum.discPointAbove_mem_holedDisc_iff` and
+  {forward}`TauCeti.ValuationSpectrum.discPointBelow_mem_holedDisc_iff`: which points lie in a holed
+  disc.
+* {forward}`TauCeti.ValuationSpectrum.holedDisc_eq_empty_iff`: a holed disc is empty exactly when
+  its outer radius vanishes or one of its holes contains its outer disc.
+* {forward}`TauCeti.ValuationSpectrum.IsHoledDiscUnion.mem_spaRationalFamily`: every finite union of
+  holed discs is a rational subset of the closed unit disc.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 7.57.
-* J. Fresnel, M. van der Put, *Rigid Analytic Geometry and Its Applications*, Progress in
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 7.57.
+* J. Fresnel, M. van der Put, _Rigid Analytic Geometry and Its Applications_, Progress in
   Mathematics 218, Birkhäuser (2004), Chapter 2, for the affinoid subsets of the projective line.
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §7.2, for rational and Laurent
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §7.2, for rational and Laurent
   subdomains of affinoid spaces.
 -/
 
@@ -115,9 +125,10 @@ section TopologicalRing
 
 variable {K : Type*} [CommRing K] [TopologicalSpace K] [NonarchimedeanRing K]
 
-/-- **The holed disc `D(a, |c|) ∖ ⋃ᵢ D⁻(bᵢ, |dᵢ|)`** in the closed unit disc: the points of the
-closed subdisc `D(a, |c|)` with `v(dᵢ) ≤ v(T - bᵢ)` for every `i`. For a nonarchimedean normed
-field `K` this removes from `D(a, |c|)` the open discs of radius `‖dᵢ‖` about the `bᵢ`. -/
+/-- *The holed disc $`D(a, |c|) \setminus \bigcup_i D^-(b_i, |d_i|)`* in the closed unit disc: the
+points of the closed subdisc $`D(a, |c|)` with $`v(d_i) \le v(T - b_i)` for every $`i`. For a
+nonarchimedean normed field {lean}`K` this removes from $`D(a, |c|)` the open discs of radius
+$`\|d_i\|` about the $`b_i`. -/
 noncomputable def holedDisc (a c : K) (b d : ι → K) : Set (closedPolydisc 1 K) :=
   closedSubdisc a c ∩ ⋂ i, {v | v.val.toValuativeRel.vle (C (d i)) (T - C (b i))}
 
@@ -134,15 +145,16 @@ theorem holedDisc_subset_closedSubdisc (a c : K) (b d : ι → K) :
     holedDisc a c b d ⊆ closedSubdisc a c :=
   Set.inter_subset_left
 
-/-- **A holed disc without holes is its outer disc.** -/
+/-- *A holed disc without holes is its outer disc.* -/
 @[simp]
 theorem holedDisc_of_isEmpty [IsEmpty ι] (a c : K) (b d : ι → K) :
     holedDisc a c b d = closedSubdisc a c := by
   ext v
   simp
 
-/-- **Adding a hole to a holed disc** intersects it with the hole's defining inequality: for holes
-indexed by a finset `s`, adding the index `i` cuts out `{v : v(dᵢ) ≤ v(T - bᵢ)}`. -/
+/-- *Adding a hole to a holed disc* intersects it with the hole's defining inequality: for holes
+indexed by a finset {lean}`s`, adding the index {lean}`i` cuts out $`\{v : v(d_i) \le v(T - b_i)\}`.
+-/
 theorem holedDisc_insert [DecidableEq ι] (a c : K) (b d : ι → K) (i : ι) (s : Finset ι) :
     holedDisc a c (fun j : ↥(insert i s) ↦ b j) (fun j ↦ d j) =
       holedDisc a c (fun j : ↥s ↦ b j) (fun j ↦ d j) ∩
@@ -154,14 +166,16 @@ theorem holedDisc_insert [DecidableEq ι] (a c : K) (b d : ι → K) (i : ι) (s
 
 /-! ### Finite unions of holed discs -/
 
-/-- **A finite union of holed discs**: a subset of the closed unit disc of the form
-`⋃_{(a, c, H) ∈ P} D(a, |c|) ∖ ⋃_{(b, d) ∈ H} D⁻(b, |d|)` for a finite set `P` of triples. -/
+/-- *A finite union of holed discs*: a subset of the closed unit disc of the form
+$`\bigcup_{(a, c, H) \in P} D(a, |c|) \setminus \bigcup_{(b, d) \in H} D^-(b, |d|)` for a finite set
+$`P` of triples. -/
 def IsHoledDiscUnion (S : Set (closedPolydisc 1 K)) : Prop :=
   ∃ P : Finset (K × K × Finset (K × K)),
     S = ⋃ p ∈ P, holedDisc p.1 p.2.1 (fun q : p.2.2 ↦ q.val.1) (fun q ↦ q.val.2)
 
-/-- Unfolding `IsHoledDiscUnion`: `S` is a finite union of holed discs exactly when it is
-`⋃_{(a, c, H) ∈ P} D(a, |c|) ∖ ⋃_{(b, d) ∈ H} D⁻(b, |d|)` for some finite set `P` of triples. -/
+/-- Unfolding {name}`IsHoledDiscUnion`: {lean}`S` is a finite union of holed discs exactly when it
+is $`\bigcup_{(a, c, H) \in P} D(a, |c|) \setminus \bigcup_{(b, d) \in H} D^-(b, |d|)` for some
+finite set $`P` of triples. -/
 theorem isHoledDiscUnion_iff {S : Set (closedPolydisc 1 K)} :
     IsHoledDiscUnion S ↔ ∃ P : Finset (K × K × Finset (K × K)),
       S = ⋃ p ∈ P, holedDisc p.1 p.2.1 (fun q : p.2.2 ↦ q.val.1) (fun q ↦ q.val.2) :=
@@ -171,7 +185,7 @@ theorem isHoledDiscUnion_iff {S : Set (closedPolydisc 1 K)} :
 @[simp] theorem isHoledDiscUnion_empty : IsHoledDiscUnion (∅ : Set (closedPolydisc 1 K)) :=
   ⟨∅, by simp⟩
 
-/-- The whole closed unit disc is a finite union of holed discs, namely the disc `D(0, |1|)`. -/
+/-- The whole closed unit disc is a finite union of holed discs, namely the disc $`D(0, |1|)`. -/
 @[simp] theorem isHoledDiscUnion_univ : IsHoledDiscUnion (Set.univ : Set (closedPolydisc 1 K)) :=
   ⟨{(0, 1, ∅)}, by simp⟩
 
@@ -191,7 +205,7 @@ theorem IsHoledDiscUnion.union {S S' : Set (closedPolydisc 1 K)} (hS : IsHoledDi
   obtain ⟨P', rfl⟩ := hS'
   exact ⟨P ∪ P', by rw [Finset.set_biUnion_union]⟩
 
-/-- **Cutting out a hole** from a finite union of holed discs gives a finite union of holed discs:
+/-- *Cutting out a hole* from a finite union of holed discs gives a finite union of holed discs:
 add the hole to each of them. -/
 theorem IsHoledDiscUnion.inter_setOf_vle {S : Set (closedPolydisc 1 K)}
     (hS : IsHoledDiscUnion S) (b d : K) :
@@ -214,8 +228,9 @@ theorem IsHoledDiscUnion.inter_biInter_setOf_vle {ι : Type*} {S : Set (closedPo
     rw [Finset.set_biInter_insert, ← Set.inter_assoc, Set.inter_right_comm]
     exact ih.inter_setOf_vle (b i) (d i)
 
-/-- A hole whose radius parameter is a unit `d` is the basic open `{v : v(d) ≤ v(T - b) ≠ 0}`: the
-inequality `v(d) ≤ v(T - b)` already forces `v(T - b) ≠ 0`. -/
+/-- A hole whose radius parameter is a unit {lean}`d` is the basic open
+$`\{v : v(d) \le v(T - b) \ne 0\}`: the inequality $`v(d) \le v(T - b)` already forces
+$`v(T - b) \ne 0`. -/
 private theorem setOf_vle_eq_basicOpen (b : K) {d : K} (hd : IsUnit d) :
     {v : closedPolydisc 1 K | v.val.toValuativeRel.vle (C d) (T - C b)} =
       Subtype.val ⁻¹' basicOpen (C d) (T - C b) := by
@@ -225,8 +240,8 @@ private theorem setOf_vle_eq_basicOpen (b : K) {d : K} (hd : IsUnit d) :
     ← valuation_le_iff, ← valuation_le_iff, map_zero, nonpos_iff_eq_zero]
   exact fun h h₀ ↦ hd₀ (nonpos_iff_eq_zero.mp (h₀ ▸ h))
 
-/-- A hole whose radius parameter is a unit `d` is the rational subset `R({d} / (T - b))`: the
-inequality `v(d) ≤ v(T - b)` already forces `v(T - b) ≠ 0`. -/
+/-- A hole whose radius parameter is a unit {lean}`d` is the rational subset $`R(\{d\} / (T - b))`:
+the inequality $`v(d) \le v(T - b)` already forces $`v(T - b) \ne 0`. -/
 private theorem setOf_vle_eq_rationalSubset (b : K) {d : K} (hd : IsUnit d) :
     {v : closedPolydisc 1 K | v.val.toValuativeRel.vle (C d) (T - C b)} =
       Subtype.val ⁻¹' rationalSubset (powerBoundedSubring (𝒯 K)) {C d} (T - C b) := by
@@ -238,18 +253,18 @@ private theorem setOf_vle_eq_rationalSubset (b : K) {d : K} (hd : IsUnit d) :
   rw [← valuation_le_iff, ← valuation_le_iff, map_zero, nonpos_iff_eq_zero]
   exact fun h h₀ ↦ hd₀ (nonpos_iff_eq_zero.mp (h₀ ▸ h))
 
-/-- **A holed disc whose holes have unit radius parameters is open** in the closed unit disc: it
-is the intersection of the open subset `closedSubdisc a c` with the finitely many basic opens
-`{v : v(dᵢ) ≤ v(T - bᵢ) ≠ 0}`. -/
+/-- *A holed disc whose holes have unit radius parameters is open* in the closed unit disc: it
+is the intersection of the open subset {lean}`closedSubdisc a c` with the finitely many basic opens
+$`\{v : v(d_i) \le v(T - b_i) \ne 0\}`. -/
 theorem isOpen_holedDisc [Finite ι] (a c : K) (b : ι → K) {d : ι → K} (hd : ∀ i, IsUnit (d i)) :
     IsOpen (holedDisc a c b d) :=
   (isOpen_closedSubdisc a c).inter <| isOpen_iInter_of_finite fun i ↦
     setOf_vle_eq_basicOpen (b i) (hd i) ▸ (isOpen_basicOpen _ _).preimage continuous_subtypeVal
 
-/-- **A holed disc is a rational subset** of the closed unit disc over a Huber ring when `T - a`
-and `c` generate an open ideal and the holes have unit radius parameters: it is the intersection
-of the rational subsets `R({T - a, c} / c)` and `R({dᵢ} / (T - bᵢ))`, and rational subsets are
-closed under finite intersection (Wedhorn, Remark 7.30(5)). -/
+/-- *A holed disc is a rational subset* of the closed unit disc over a Huber ring when $`T - a` and
+{lean}`c` generate an open ideal and the holes have unit radius parameters: it is the intersection
+of the rational subsets $`R(\{T - a, c\} / c)` and $`R(\{d_i\} / (T - b_i))`, and rational subsets
+are closed under finite intersection (Wedhorn, Remark 7.30(5)). -/
 theorem holedDisc_mem_spaRationalFamily [IsHuberRing K] [Finite ι] (a c : K)
     (hT : IsOpen (Ideal.span ({T - C a, C c} : Set (𝒯 K)) : Set (𝒯 K))) (b : ι → K) {d : ι → K}
     (hd : ∀ i, IsUnit (d i)) :
@@ -267,7 +282,7 @@ theorem holedDisc_mem_spaRationalFamily [IsHuberRing K] [Finite ι] (a c : K)
   exact inter_mem_spaRationalFamily (closedSubdisc_mem_spaRationalFamily a c hT)
     (iInter_mem_spaRationalFamily hhole)
 
-/-- **A holed disc is quasi-compact** when `T - a` and `c` generate an open ideal and the holes
+/-- *A holed disc is quasi-compact* when $`T - a` and {lean}`c` generate an open ideal and the holes
 have unit radius parameters, being rational. -/
 theorem isCompact_holedDisc [IsHuberRing K] [Finite ι] (a c : K)
     (hT : IsOpen (Ideal.span ({T - C a, C c} : Set (𝒯 K)) : Set (𝒯 K))) (b : ι → K) {d : ι → K}
@@ -283,14 +298,14 @@ section NormedField
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] [NonarchimedeanRing K]
 
-/-- **A holed disc cut by a disc is a holed disc with the same holes**: the intersection of the
-outer disc `D(a, |c|)` with `D(a', |c'|)` is a disc, possibly the empty disc. -/
+/-- *A holed disc cut by a disc is a holed disc with the same holes*: the intersection of the
+outer disc $`D(a, |c|)` with $`D(a', |c'|)` is a disc, possibly the empty disc. -/
 theorem exists_holedDisc_inter_closedSubdisc_eq (a c a' c' : K) (b d : ι → K) :
     ∃ e r : K, holedDisc a c b d ∩ closedSubdisc a' c' = holedDisc e r b d := by
   obtain ⟨e, r, h⟩ := exists_closedSubdisc_inter_closedSubdisc_eq a a' c c'
   exact ⟨e, r, by rw [holedDisc, holedDisc, ← h, Set.inter_right_comm]⟩
 
-/-- **Cutting by a disc** a finite union of holed discs gives a finite union of holed discs. -/
+/-- *Cutting by a disc* a finite union of holed discs gives a finite union of holed discs. -/
 theorem IsHoledDiscUnion.inter_closedSubdisc {S : Set (closedPolydisc 1 K)}
     (hS : IsHoledDiscUnion S) (a c : K) : IsHoledDiscUnion (S ∩ closedSubdisc a c) := by
   classical
@@ -314,7 +329,7 @@ theorem IsHoledDiscUnion.inter_biInter_closedSubdisc {ι : Type*}
     rw [Finset.set_biInter_insert, ← Set.inter_assoc, Set.inter_right_comm]
     exact ih.inter_closedSubdisc (a i) (c i)
 
-/-- **The intersection of two finite unions of holed discs is a finite union of holed discs**:
+/-- *The intersection of two finite unions of holed discs is a finite union of holed discs*:
 cut the first by the outer disc and the holes of each holed disc of the second. -/
 theorem IsHoledDiscUnion.inter {S S' : Set (closedPolydisc 1 K)} (hS : IsHoledDiscUnion S)
     (hS' : IsHoledDiscUnion S') : IsHoledDiscUnion (S ∩ S') := by
@@ -341,9 +356,9 @@ theorem isHoledDiscUnion_biInter {ι : Type*} (s : Finset ι)
     exact (hS i (Finset.mem_insert_self i s)).inter
       (ih fun j hj ↦ hS j (Finset.mem_insert_of_mem hj))
 
-/-- **A hole that swallows the outer disc empties the holed disc**: if
-`max ‖c‖ ‖a - bᵢ‖ < ‖dᵢ‖`, then on `D(a, |c|)` the value of `T - bᵢ = (T - a) + (a - bᵢ)` stays
-below `dᵢ`. -/
+/-- *A hole that swallows the outer disc empties the holed disc*: if
+$`\max \|c\| \|a - b_i\| < \|d_i\|`, then on $`D(a, |c|)` the value of
+$`T - b_i = (T - a) + (a - b_i)` stays below $`d_i`. -/
 theorem holedDisc_eq_empty_of_lt {a c : K} {b d : ι → K} (i : ι)
     (h : max ‖c‖ ‖a - b i‖ < ‖d i‖) : holedDisc a c b d = ∅ := by
   refine Set.eq_empty_of_forall_notMem fun v hv ↦ ?_
@@ -364,9 +379,9 @@ theorem holedDisc_eq_empty_of_lt {a c : K} {b d : ι → K} (i : ι)
   · rw [valuation_le_iff, closedPolydisc_vle_weightedC_iff] at hab
     exact (h.trans_le hab).not_ge (le_max_right _ _)
 
-/-- **A classical point `x_y` lies in a holed disc exactly when `y` does**: `‖y - a‖ ≤ ‖c‖` with
-`c ≠ 0`, and `‖dᵢ‖ ≤ ‖y - bᵢ‖` for every `i`. This holds whichever point `x` of `Spa (K, K°)` the
-classical point is built from. -/
+/-- *A classical point $`x_y` lies in a holed disc exactly when {lean}`y` does*:
+$`\|y - a\| \le \|c\|` with $`c \ne 0`, and $`\|d_i\| \le \|y - b_i\|` for every $`i`. This holds
+whichever point {lean}`x` of $`\operatorname{Spa}(K, K^\circ)` the classical point is built from. -/
 theorem classicalPoint_mem_holedDisc_iff [CompleteSpace K] (x : spa (powerBoundedSubring K))
     (y : Fin 1 → K) (hy : ∀ i, IsPowerBounded (y i)) (a c : K) (b d : ι → K) :
     classicalPoint x y hy ∈ holedDisc a c b d ↔
@@ -378,16 +393,16 @@ theorem classicalPoint_mem_holedDisc_iff [CompleteSpace K] (x : spa (powerBounde
 
 end NormedField
 
-/-! ### The points `η_{e,r}` and `η_{e,r±}` in a holed disc -/
+/-! ### The points $`\eta_{e,r}` and $`\eta_{e,r\pm}` in a holed disc -/
 
 section NontriviallyNormedField
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [NonarchimedeanRing K]
   [CompleteSpace K] {r : ℝ}
 
-/-- **The point `η_{e,r}` lies in a holed disc exactly when `‖e - a‖ ≤ ‖c‖`, `r ≤ ‖c‖` and
-`‖dᵢ‖ ≤ max r ‖e - bᵢ‖` for every `i`**: its value on `T - bᵢ` is the Gauss norm
-`max r ‖e - bᵢ‖`. -/
+/-- *The point $`\eta_{e,r}` lies in a holed disc exactly when $`\|e - a\| \le \|c\|`,
+$`r \le \|c\|` and $`\|d_i\| \le \max r \|e - b_i\|` for every $`i`*: its value on $`T - b_i` is the
+Gauss norm $`\max r \|e - b_i\|`. -/
 theorem discPoint_mem_holedDisc_iff (e : K) (he : ‖e‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (a c : K) (b d : ι → K) :
     discPoint e he hr₀ hr₁ ∈ holedDisc a c b d ↔
@@ -398,9 +413,10 @@ theorem discPoint_mem_holedDisc_iff (e : K) (he : ‖e‖ ≤ 1) (hr₀ : 0 < r)
     coe_closedDiscGaussValuation_taylorHom_weightedX_sub_weightedC he,
     closedDiscGaussValuation_weightedC, coe_nnNorm, norm_sub_rev]
 
-/-- **The point `η_{e,r⁺}` lies in a holed disc exactly when `‖e - a‖ ≤ ‖c‖`, `r < ‖c‖` and
-`‖dᵢ‖ ≤ max r ‖e - bᵢ‖` for every `i`.** Only the outer disc distinguishes it from `η_{e,r}`:
-the rank-two point `η_{e,r⁺}` lies outside the disc of radius `r` about `e`. -/
+/-- *The point $`\eta_{e,r^+}` lies in a holed disc exactly when $`\|e - a\| \le \|c\|`,
+$`r < \|c\|` and $`\|d_i\| \le \max r \|e - b_i\|` for every $`i`.* Only the outer disc
+distinguishes it from $`\eta_{e,r}`: the rank-two point $`\eta_{e,r^+}` lies outside the disc of
+radius {lean}`r` about {lean}`e`. -/
 theorem discPointAbove_mem_holedDisc_iff (e : K) (he : ‖e‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r < 1)
     (a c : K) (b d : ι → K) :
     discPointAbove e he hr₀ hr₁ ∈ holedDisc a c b d ↔
@@ -412,9 +428,10 @@ theorem discPointAbove_mem_holedDisc_iff (e : K) (he : ‖e‖ ≤ 1) (hr₀ : 0
   · rw [valuation_le_iff, discPointAbove_weightedC_vle_iff, max_eq_left h]
   · rw [valuation_le_iff, closedPolydisc_vle_weightedC_iff, max_eq_right (not_le.mp h).le]
 
-/-- **The point `η_{e,r⁻}` lies in a holed disc exactly when `‖e - a‖ ≤ ‖c‖`, `r ≤ ‖c‖` and, for
-every `i`, `‖dᵢ‖ < r` or `‖dᵢ‖ ≤ ‖e - bᵢ‖`.** Only the holes distinguish it from `η_{e,r}`: the
-rank-two point `η_{e,r⁻}` lies inside the open disc of radius `r` about `e`. -/
+/-- *The point $`\eta_{e,r^-}` lies in a holed disc exactly when $`\|e - a\| \le \|c\|`,
+$`r \le \|c\|` and, for every $`i`, $`\|d_i\| < r` or $`\|d_i\| \le \|e - b_i\|`.* Only the holes
+distinguish it from $`\eta_{e,r}`: the rank-two point $`\eta_{e,r^-}` lies inside the open disc of
+radius {lean}`r` about {lean}`e`. -/
 theorem discPointBelow_mem_holedDisc_iff (e : K) (he : ‖e‖ ≤ 1) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (a c : K) (b d : ι → K) :
     discPointBelow e he hr₀ hr₁ ∈ holedDisc a c b d ↔
@@ -428,10 +445,10 @@ theorem discPointBelow_mem_holedDisc_iff (e : K) (he : ‖e‖ ≤ 1) (hr₀ : 0
   · rw [valuation_le_iff, closedPolydisc_vle_weightedC_iff]
     grind
 
-/-- **Emptiness of holed discs**: for a centre `‖a‖ ≤ 1` and `‖c‖ ≤ 1`, the holed disc
-`D(a, |c|) ∖ ⋃ᵢ D⁻(bᵢ, |dᵢ|)` is empty exactly when `c = 0` or some hole contains the whole of
-`D(a, |c|)`, that is `max ‖c‖ ‖a - bᵢ‖ < ‖dᵢ‖`. Otherwise the Gauss point `η_{a,‖c‖}` of the
-outer disc lies in it. -/
+/-- *Emptiness of holed discs*: for a centre $`\|a\| \le 1` and $`\|c\| \le 1`, the holed disc
+$`D(a, |c|) \setminus \bigcup_i D^-(b_i, |d_i|)` is empty exactly when $`c = 0` or some hole
+contains the whole of $`D(a, |c|)`, that is $`\max \|c\| \|a - b_i\| < \|d_i\|`. Otherwise the Gauss
+point $`\eta_{a,\|c\|}` of the outer disc lies in it. -/
 theorem holedDisc_eq_empty_iff {a c : K} (ha : ‖a‖ ≤ 1) (hc : ‖c‖ ≤ 1) (b d : ι → K) :
     holedDisc a c b d = ∅ ↔ c = 0 ∨ ∃ i, max ‖c‖ ‖a - b i‖ < ‖d i‖ := by
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -453,14 +470,16 @@ section Rational
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [NonarchimedeanRing K]
 
-/-- The subsets of the closed unit disc whose transport to `Spa (K⟨T⟩, K⟨T⟩°)` is rational. -/
+/-- The subsets of the closed unit disc whose transport to
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)` is rational. -/
 private def IsRat (S : Set (closedPolydisc 1 K)) : Prop :=
   (Homeomorph.setCongr (closedPolydisc_def 1 K)).symm ⁻¹' S ∈
     spaRationalFamily (powerBoundedSubring (𝒯 K))
 
 omit [IsUltrametricDist K] in
 /-- A subset of the closed unit disc cut out by a condition on the underlying valuation is rational
-exactly when the same condition cuts out a rational subset of `Spa (K⟨T⟩, K⟨T⟩°)`. -/
+exactly when the same condition cuts out a rational subset of
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)`. -/
 private theorem isRat_setOf_iff (P : Spv (𝒯 K) → Prop) :
     IsRat {v : closedPolydisc 1 K | P v.val} ↔
       {v : spa (powerBoundedSubring (𝒯 K)) | P v.val} ∈
@@ -490,7 +509,7 @@ private theorem isRat_iInter {ι : Type*} [Finite ι] {S : ι → Set (closedPol
   exact iInter_mem_spaRationalFamily hS
 
 omit [IsUltrametricDist K] in
-/-- The complement `{v : v(d) ≤ v(T - b)}` of the open disc `D⁻(b, |d|)` is rational. -/
+/-- The complement $`\{v : v(d) \le v(T - b)\}` of the open disc $`D^-(b, |d|)` is rational. -/
 private theorem isRat_setOf_vle (b d : K) :
     IsRat {v : closedPolydisc 1 K | v.val.toValuativeRel.vle (C d) (T - C b)} := by
   classical
@@ -502,7 +521,8 @@ private theorem isRat_setOf_vle (b d : K) :
   simp only [Homeomorph.setCongr_symm_apply]
   exact mem_spaRationalFamily_iff.mpr ⟨_, _, by rw [hspan]; simp, rfl⟩
 
-/-- The complement `{v : v(f) ≤ v(r) or v(σ) ≤ v(f)}` of an open annulus is rational. -/
+/-- The complement $`\{v : v(f) \le v(r) \text{ or } v(\sigma) \le v(f)\}` of an open annulus is
+rational. -/
 private theorem isRat_setOf_vle_or_vle (f : 𝒯 K) {r σ : K} (hr : r ≠ 0) (hrσ : ‖r‖ < ‖σ‖) :
     IsRat {v : closedPolydisc 1 K |
       v.val.toValuativeRel.vle f (C r) ∨ v.val.toValuativeRel.vle (C σ) f} := by
@@ -514,13 +534,13 @@ private theorem isRat_setOf_vle_or_vle (f : 𝒯 K) {r σ : K} (hr : r ≠ 0) (h
   exact (closedPolydisc_valuation_weightedC_lt_iff ⟨v, closedPolydisc_def 1 K ▸ hv⟩ r σ).mpr hrσ
 
 omit [IsUltrametricDist K] in
-/-- `T - a = (T - b) + (b - a)`. -/
+/-- $`T - a = (T - b) + (b - a)`. -/
 private theorem weightedX_sub_weightedC_eq_add (a b : K) :
     (T - C a : 𝒯 K) = (T - C b) + C (b - a) := by
   rw [map_sub]
   ring
 
-/-- If `v(s) ≤ v(T - b)` and `‖a - b‖ < ‖s‖`, then `v(T - a) = v(T - b)`. -/
+/-- If $`v(s) \le v(T - b)` and $`\|a - b\| < \|s\|`, then $`v(T - a) = v(T - b)`. -/
 private theorem valuation_weightedX_sub_weightedC_eq_of_le {x : closedPolydisc 1 K} {a b s : K}
     (hab : ‖a - b‖ < ‖s‖) (hx : x.val.valuation (C s) ≤ x.val.valuation (T - C b)) :
     x.val.valuation (T - C a) = x.val.valuation (T - C b) := by
@@ -529,7 +549,7 @@ private theorem valuation_weightedX_sub_weightedC_eq_of_le {x : closedPolydisc 1
   rw [closedPolydisc_valuation_weightedC_lt_iff, norm_sub_rev]
   exact hab
 
-/-- If `v(T - b) < v(s)` and `‖a - b‖ < ‖s‖`, then `v(T - a) < v(s)`. -/
+/-- If $`v(T - b) < v(s)` and $`\|a - b\| < \|s\|`, then $`v(T - a) < v(s)`. -/
 private theorem valuation_weightedX_sub_weightedC_lt_of_lt {x : closedPolydisc 1 K} {a b s : K}
     (hab : ‖a - b‖ < ‖s‖) (hx : x.val.valuation (T - C b) < x.val.valuation (C s)) :
     x.val.valuation (T - C a) < x.val.valuation (C s) := by
@@ -538,8 +558,8 @@ private theorem valuation_weightedX_sub_weightedC_lt_of_lt {x : closedPolydisc 1
   rw [closedPolydisc_valuation_weightedC_lt_iff, norm_sub_rev]
   exact hab
 
-/-- Recentring the complement of an open disc inside it: if `‖a - b‖ < ‖s‖`, then
-`{v(s) ≤ v(T - b)} = {v(s) ≤ v(T - a)}`. -/
+/-- Recentring the complement of an open disc inside it: if $`\|a - b\| < \|s\|`, then
+$`\{v(s) \le v(T - b)\} = \{v(s) \le v(T - a)\}`. -/
 private theorem setOf_vle_eq_of_norm_sub_lt {a b s : K} (hab : ‖a - b‖ < ‖s‖) :
     {v : closedPolydisc 1 K | v.val.toValuativeRel.vle (C s) (T - C b)} =
       {v | v.val.toValuativeRel.vle (C s) (T - C a)} := by
@@ -561,7 +581,7 @@ private theorem setOf_vle_eq_empty {σ : K} (hσ : 1 < ‖σ‖) :
   exact h₂.not_gt hσ
 
 omit [IsUltrametricDist K] in
-/-- The value at a point of the product of the linear factors `T - a` over a finite family. -/
+/-- The value at a point of the product of the linear factors $`T - a` over a finite family. -/
 private theorem valuation_prod_le_of_forall_le (x : closedPolydisc 1 K) {F : Finset (K × K)}
     {q₀ : K × K} (hq₀ : q₀ ∈ F) {ρ τ : K}
     (h₀ : x.val.valuation (T - C q₀.1) ≤ x.val.valuation (C ρ))
@@ -572,9 +592,9 @@ private theorem valuation_prod_le_of_forall_le (x : closedPolydisc 1 K) {F : Fin
     ← Finset.card_erase_of_mem hq₀]
   exact mul_le_mul' h₀ (Finset.prod_le_pow_card _ _ _ fun q hq ↦ h q (Finset.mem_of_mem_erase hq))
 
-/-- **The complement of an open disc as a domain of a product of linear factors.** If every
-centre `a` of a nonempty finite family lies in `D⁻(b, |s|)`, then
-`v(s)ⁿ ≤ v(∏ (T - a))` exactly when `v(s) ≤ v(T - b)`, where `n` is the size of the family. -/
+/-- *The complement of an open disc as a domain of a product of linear factors.* If every centre
+$`a` of a nonempty finite family lies in $`D^-(b, |s|)`, then $`v(s)^n \le v(\prod (T - a))` exactly
+when $`v(s) \le v(T - b)`, where $`n` is the size of the family. -/
 private theorem vle_prod_iff (x : closedPolydisc 1 K) {F : Finset (K × K)} (hF : F.Nonempty)
     {b s : K} (h : ∀ q ∈ F, ‖q.1 - b‖ < ‖s‖) :
     x.val.toValuativeRel.vle (C (s ^ F.card)) (∏ q ∈ F, (T - C q.1)) ↔
@@ -602,9 +622,9 @@ private theorem vle_prod_iff (x : closedPolydisc 1 K) {F : Finset (K × K)} (hF 
     exact Finset.pow_card_le_prod _ _ _ fun q hq ↦
       (valuation_weightedX_sub_weightedC_eq_of_le (h q hq) hle).ge.trans' hle
 
-/-- A point of the disc `D(a₀, |c₀|)` of a finite family satisfies `v(∏ (T - a)) ≤ v(ρ τⁿ⁻¹)`,
-where `n` is the size of the family, provided `|c₀| ≤ |ρ|`, `|c₀| ≤ |τ|` and every centre `a` is
-within `|τ|` of `a₀`. -/
+/-- A point of the disc $`D(a_0, |c_0|)` of a finite family satisfies
+$`v(\prod (T - a)) \le v(\rho \tau^{n-1})`, where $`n` is the size of the family, provided
+$`|c_0| \le |\rho|`, $`|c_0| \le |\tau|` and every centre $`a` is within $`|\tau|` of $`a_0`. -/
 private theorem valuation_prod_le_of_mem_closedSubdisc {x : closedPolydisc 1 K}
     {F : Finset (K × K)} {q₀ : K × K} (hq₀ : q₀ ∈ F) {ρ τ : K} (hρ : ‖q₀.2‖ ≤ ‖ρ‖)
     (hτ : ‖q₀.2‖ ≤ ‖τ‖) (hF : ∀ q ∈ F, ‖q.1 - q₀.1‖ ≤ ‖τ‖)
@@ -620,8 +640,9 @@ private theorem valuation_prod_le_of_mem_closedSubdisc {x : closedPolydisc 1 K}
   · rw [norm_sub_rev]
     exact hF q hq
 
-/-- If `v(∏ (T - a)) ≤ v(ρ τⁿ⁻¹)` over a nonempty finite family of size `n`, with `|ρ| < |τ|`,
-then the point is within `|τ|` of some centre: `v(T - a) < v(τ)` for some `a`. -/
+/-- If $`v(\prod (T - a)) \le v(\rho \tau^{n-1})` over a nonempty finite family of size $`n`, with
+$`|\rho| < |\tau|`, then the point is within $`|\tau|` of some centre: $`v(T - a) < v(\tau)` for
+some $`a`. -/
 private theorem exists_valuation_weightedX_sub_weightedC_lt (x : closedPolydisc 1 K)
     {F : Finset (K × K)} (hF : F.Nonempty) {ρ τ : K} (hρτ : ‖ρ‖ < ‖τ‖)
     (hx : x.val.valuation (∏ q ∈ F, (T - C q.1)) ≤ x.val.valuation (C (ρ * τ ^ (F.card - 1)))) :
@@ -641,11 +662,13 @@ private theorem exists_valuation_weightedX_sub_weightedC_lt (x : closedPolydisc 
     ((closedPolydisc_valuation_weightedC_lt_iff x _ _).mpr hρτ)
     (pos_iff_ne_zero.mpr (pow_ne_zero _ hτ₀))
 
-/-- **Separating the discs of a finite family by a product of linear factors.** Let the discs
-`D(a, |c|)` of a nonempty finite family have radii at most `|ρ|` and centres pairwise within `|τ|`
-inside `D⁻(b, |s|)`, where `|ρ| < |τ| < |s|`. Then `{v(s) ≤ v(T - b)} ∪ ⋃ D(a, |c|)` is the
-intersection of `{v(∏ (T - a)) ≤ v(ρ τⁿ⁻¹)} ∪ {v(sⁿ) ≤ v(∏ (T - a))}` with the sets
-`{v(τ) ≤ v(T - a)} ∪ ⋃ D(a', |c'|)`, the union over the centres `a'` within `|τ|` of `a`. -/
+/-- *Separating the discs of a finite family by a product of linear factors.* Let the discs
+$`D(a, |c|)` of a nonempty finite family have radii at most $`|\rho|` and centres pairwise within
+$`|\tau|` inside $`D^-(b, |s|)`, where $`|\rho| < |\tau| < |s|`. Then
+$`\{v(s) \le v(T - b)\} \cup \bigcup D(a, |c|)` is the intersection of
+$`\{v(\prod (T - a)) \le v(\rho \tau^{n-1})\} \cup \{v(s^n) \le v(\prod (T - a))\}` with the sets
+$`\{v(\tau) \le v(T - a)\} \cup \bigcup D(a', |c'|)`, the union over the centres $`a'` within
+$`|\tau|` of $`a`. -/
 private theorem setOf_vle_union_biUnion_closedSubdisc_eq {F : Finset (K × K)} (hF : F.Nonempty)
     {b s ρ τ : K} (hb : ∀ q ∈ F, ‖q.1 - b‖ < ‖s‖) (hτs : ‖τ‖ < ‖s‖)
     (hρ : ∀ q ∈ F, ‖q.2‖ ≤ ‖ρ‖) (hρτ : ‖ρ‖ < ‖τ‖)
@@ -690,9 +713,10 @@ private theorem setOf_vle_union_biUnion_closedSubdisc_eq {F : Finset (K × K)} (
       · exact Or.inr ⟨q'', (Finset.mem_filter.mp hq'').1, hx''⟩
     · exact Or.inl (hprod.mp hx)
 
-/-- **The complement of an open disc together with finitely many discs inside it is rational.**
-Let `s ≠ 0` and let `D(a, |c|)`, for `(a, c)` in a finite family `F`, be discs of nonzero radius
-inside the open disc `D⁻(b, |s|)`. Then `{v(s) ≤ v(T - b)} ∪ ⋃ D(a, |c|)` is rational. -/
+/-- *The complement of an open disc together with finitely many discs inside it is rational.* Let
+$`s \ne 0` and let $`D(a, |c|)`, for $`(a, c)` in a finite family {lean}`F`, be discs of nonzero
+radius inside the open disc $`D^-(b, |s|)`. Then $`\{v(s) \le v(T - b)\} \cup \bigcup D(a, |c|)` is
+rational. -/
 private theorem isRat_setOf_vle_union_biUnion_closedSubdisc (F : Finset (K × K)) :
     ∀ b s : K, s ≠ 0 → (∀ q ∈ F, q.2 ≠ 0 ∧ ‖q.1 - b‖ < ‖s‖ ∧ ‖q.2‖ < ‖s‖) →
       IsRat ({v : closedPolydisc 1 K | v.val.toValuativeRel.vle (C s) (T - C b)} ∪
@@ -778,8 +802,8 @@ private theorem isRat_setOf_vle_union_biUnion_closedSubdisc (F : Finset (K × K)
   exact (isRat_setOf_vle_or_vle _ (mul_ne_zero hρ₀ (pow_ne_zero _ hτ₀)) hεs).inter
     (isRat_biInter F fun q _ ↦ hGrat q)
 
-/-- Two complements of open discs cover the disc when the smaller open disc `D⁻(b₀, |d₀|)` lies
-outside the larger one `D⁻(b, |d|)`. -/
+/-- Two complements of open discs cover the disc when the smaller open disc $`D^-(b_0, |d_0|)` lies
+outside the larger one $`D^-(b, |d|)`. -/
 private theorem setOf_vle_union_setOf_vle_eq_univ {b b₀ d d₀ : K} (hd : ‖d₀‖ ≤ ‖d‖)
     (hb : ‖d‖ ≤ ‖b - b₀‖) :
     {v : closedPolydisc 1 K | v.val.toValuativeRel.vle (C d) (T - C b)} ∪
@@ -795,8 +819,8 @@ private theorem setOf_vle_union_setOf_vle_eq_univ {b b₀ d d₀ : K} (hd : ‖d
     rw [closedPolydisc_valuation_weightedC_le_iff, norm_sub_rev]
     exact hd.trans hb
 
-/-- The complement of a larger open disc `D⁻(b, |d|)` containing the smaller one `D⁻(b₀, |d₀|)`
-lies in the complement of the smaller one. -/
+/-- The complement of a larger open disc $`D^-(b, |d|)` containing the smaller one
+$`D^-(b_0, |d_0|)` lies in the complement of the smaller one. -/
 private theorem setOf_vle_subset_setOf_vle {b b₀ d d₀ : K} (hd : ‖d₀‖ ≤ ‖d‖)
     (hb : ‖b - b₀‖ < ‖d‖) :
     {v : closedPolydisc 1 K | v.val.toValuativeRel.vle (C d) (T - C b)} ⊆
@@ -805,8 +829,8 @@ private theorem setOf_vle_subset_setOf_vle {b b₀ d d₀ : K} (hd : ‖d₀‖ 
   rw [setOf_vle_eq_of_norm_sub_lt (a := b₀) (by rwa [norm_sub_rev])] at hx
   exact x.val.toValuativeRel.vle_trans ((closedPolydisc_vle_weightedC_iff x _ _).mpr hd) hx
 
-/-- A disc `D(a, |c|)` containing the open disc `D⁻(b₀, |d₀|)` covers the disc together with the
-complement of `D⁻(b₀, |d₀|)`. -/
+/-- A disc $`D(a, |c|)` containing the open disc $`D^-(b_0, |d_0|)` covers the disc together with
+the complement of $`D^-(b_0, |d_0|)`. -/
 private theorem closedSubdisc_union_setOf_vle_eq_univ {a c b₀ d₀ : K} (hc : c ≠ 0)
     (hd : ‖d₀‖ ≤ ‖c‖) (ha : ‖a - b₀‖ ≤ ‖c‖) :
     closedSubdisc a c ∪ {v | v.val.toValuativeRel.vle (C d₀) (T - C b₀)} = Set.univ := by
@@ -821,7 +845,7 @@ private theorem closedSubdisc_union_setOf_vle_eq_univ {a c b₀ d₀ : K} (hc : 
   · exact hd
   · rwa [norm_sub_rev]
 
-/-- A disc `D(a, |c|)` outside the open disc `D⁻(b₀, |d₀|)` lies in its complement. -/
+/-- A disc $`D(a, |c|)` outside the open disc $`D^-(b_0, |d_0|)` lies in its complement. -/
 private theorem closedSubdisc_subset_setOf_vle {a c b₀ d₀ : K} (hc : ‖c‖ < ‖a - b₀‖)
     (hd : ‖d₀‖ ≤ ‖a - b₀‖) :
     closedSubdisc a c ⊆ {v | v.val.toValuativeRel.vle (C d₀) (T - C b₀)} := by
@@ -830,7 +854,7 @@ private theorem closedSubdisc_subset_setOf_vle {a c b₀ d₀ : K} (hc : ‖c‖
     hx (by rwa [norm_sub_rev]), closedPolydisc_valuation_weightedC_le_iff]
   exact hd
 
-/-- A disc `D(a, |c|)` that neither lies inside the open disc `D⁻(b₀, |d₀|)` nor is at least as
+/-- A disc $`D(a, |c|)` that neither lies inside the open disc $`D^-(b_0, |d_0|)` nor is at least as
 large as it and meets it lies in its complement. -/
 private theorem closedSubdisc_subset_setOf_vle_of_not_lt {a c b₀ d₀ : K}
     (hcov : ‖d₀‖ ≤ ‖c‖ → ‖c‖ < ‖a - b₀‖) (hin : ‖a - b₀‖ < ‖d₀‖ → ‖d₀‖ ≤ ‖c‖) :
@@ -842,7 +866,7 @@ private theorem closedSubdisc_subset_setOf_vle_of_not_lt {a c b₀ d₀ : K}
   exact closedSubdisc_subset_setOf_vle
     ((lt_or_ge ‖c‖ ‖d₀‖).elim (fun h' ↦ h'.trans_le h) hcov) h
 
-/-- **A finite union of discs and of complements of open discs is rational.** -/
+/-- *A finite union of discs and of complements of open discs is rational.* -/
 private theorem isRat_biUnion_closedSubdisc_union_biUnion_setOf_vle (𝒟 ℰ : Finset (K × K)) :
     IsRat ((⋃ q ∈ 𝒟, closedSubdisc q.1 q.2) ∪
       ⋃ e ∈ ℰ, {v : closedPolydisc 1 K | v.val.toValuativeRel.vle (C e.2) (T - C e.1)}) := by
@@ -944,11 +968,11 @@ private theorem isRat_biUnion_holedDisc_union (P : Finset (K × K × Finset (K �
       simp only [Set.mem_union]
       tauto
 
-/-- **Every finite union of holed discs is a rational subset of the closed unit disc**, over a
-nontrivially normed ultrametric field `K`. This is the converse of
-`exists_finset_eq_iUnion_holedDisc_of_mem_spaRationalFamily`, and it needs neither completeness
-nor algebraic closedness. The degenerate holed discs are allowed: an outer radius `0` gives the
-empty set, and a hole of radius `0` removes nothing. -/
+/-- *Every finite union of holed discs is a rational subset of the closed unit disc*, over a
+nontrivially normed ultrametric field {lean}`K`. This is the converse of
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.PolynomialDomain")}`TauCeti.ValuationSpectrum.exists_finset_eq_iUnion_holedDisc_of_mem_spaRationalFamily`,
+and it needs neither completeness nor algebraic closedness. The degenerate holed discs are allowed:
+an outer radius $`0` gives the empty set, and a hole of radius $`0` removes nothing. -/
 theorem IsHoledDiscUnion.mem_spaRationalFamily {S : Set (closedPolydisc 1 K)}
     (hS : IsHoledDiscUnion S) :
     (Homeomorph.setCongr (closedPolydisc_def 1 K)).symm ⁻¹' S ∈

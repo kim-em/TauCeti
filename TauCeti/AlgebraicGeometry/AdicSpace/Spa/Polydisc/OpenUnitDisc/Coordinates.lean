@@ -9,30 +9,33 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.OpenUnitDisc.Adic
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Quotient
 import TauCeti.RingTheory.Huber.Padic.Field
 
+set_option doc.verso true
+
 /-!
 # Coordinate rings of the rational exhaustion of the open unit disc
 
-For a complete nonarchimedean Tate field `K`, a unit `c`, and `n : ℕ`, the sections of the
-closed-disc structure sheaf on `|T|^(n+1) ≤ |c|` are the topological ring
+For a complete nonarchimedean Tate field $`K`, a unit $`c`, and $`n : \mathbb{N}`, the sections of
+the closed-disc structure sheaf on $`|T|^{n+1} \le |c|` are the topological ring
 
-```text
+```
 K⟨T⟩⟨Y⟩ / (T^(n+1) - c Y).
 ```
 
-Thus the notation `K⟨T, T^(n+1)/c⟩` describes an actual quotient presentation of the
-coordinate ring, with the quotient topology. Taking `K = ℚ_[p]` and `c = p` gives the
+Thus the notation $`K\langle T, T^{n+1}/c\rangle` describes an actual quotient presentation of the
+coordinate ring, with the quotient topology. Taking $`K = \mathbb{Q}_p` and $`c = p` gives the
 coordinate rings of the rational closed discs exhausting the open p-adic unit disc.
-The variable `Y` represents `T^(n+1)/c`; the denominator itself needs no extra variable.
+The variable $`Y` represents $`T^{n+1}/c`; the denominator itself needs no extra variable.
 
-The construction combines `presentationLimitRationalIso`, which computes sections on a
-rational open, with `PairOfDefinition.rationalQuotientRingEquiv`, which presents its completed
-localisation by generators and relations. Closedness of the relation ideal follows from
-strong noetherianness of the Tate algebra, rather than being assumed.
+The construction combines {name}`TauCeti.ValuationSpectrum.presentationLimitRationalIso`, which
+computes sections on a rational open, with
+{name (full := TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv)}`PairOfDefinition.rationalQuotientRingEquiv`,
+which presents its completed localisation by generators and relations. Closedness of the relation
+ideal follows from strong noetherianness of the Tate algebra, rather than being assumed.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Example 6.38 and Example 7.57.
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §9.1.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Example 6.38 and Example 7.57.
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §9.1.
 -/
 
 public section
@@ -58,10 +61,11 @@ local notation "Y" => weightedX (fun _ : Fin 1 ↦ ({1} : Set 𝒯))
 local notation "D" => weightedC (fun _ : Fin 1 ↦ ({1} : Set 𝒯)) isWeightFamily_one_weight
 
 open scoped Classical in
-/-- **The sections on an exhaustion disc have the presentation `K⟨T⟩⟨Y⟩/(T^(n+1)-cY)`**,
-with its quotient topology. In particular both directions of this identification are continuous.
-The result applies to every unit `c`; topological nilpotence is needed only when assembling
-these discs into an exhaustion of the open unit disc. -/
+/-- *The sections on an exhaustion disc have the presentation
+$`K\langle T\rangle\langle Y\rangle/(T^{n+1}-cY)`*, with its quotient topology. In particular both
+directions of this identification are continuous. The result applies to every unit {lean}`c`;
+topological nilpotence is needed only when assembling these discs into an exhaustion of the open
+unit disc. -/
 noncomputable def discExhaustionSectionsIso (P : PairOfDefinition K) {c : K} (hc : IsUnit c)
     (n : ℕ) :
     ((closedPolydiscPreAdicSpace 1 P).toPresheafedSpace.presheaf.obj

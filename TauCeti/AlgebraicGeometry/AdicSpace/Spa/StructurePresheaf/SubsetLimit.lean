@@ -8,86 +8,93 @@ module
 public import Mathlib.CategoryTheory.Sites.Spaces
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Cofinality
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presentation limit is the limit over rational subsets
 
-Wedhorn §8.1 assigns `A⟨T/s⟩` to the rational subset `R(T/s)` and sets
-`𝒪_X(V) = lim_U 𝒪_X(U)`, the limit over the rational subsets `U` contained in the open `V`.
-`TauCeti.ValuationSpectrum.presentationLimit` takes the same limit over *presentations* `(T, s)`.
-This file builds the diagram of coordinate rings on `TauCeti.ValuationSpectrum.RationalSubsetIndex`
-— the rational subsets of `V` — identifies the two limits, and assembles the limits over rational
-subsets into a presheaf isomorphic to `TauCeti.ValuationSpectrum.presentationLimitPresheaf`.
+Wedhorn §8.1 assigns $`A\langle T/s\rangle` to the rational subset $`R(T/s)` and sets
+$`\mathcal{O}_X(V) = \lim_U \mathcal{O}_X(U)`, the limit over the rational subsets $`U` contained in
+the open $`V`. {name}`TauCeti.ValuationSpectrum.presentationLimit` takes the same limit over
+_presentations_ $`(T, s)`. This file builds the diagram of coordinate rings on
+{name}`TauCeti.ValuationSpectrum.RationalSubsetIndex` — the rational subsets of $`V` — identifies
+the two limits, and assembles the limits over rational subsets into a presheaf isomorphic to
+{name}`TauCeti.ValuationSpectrum.presentationLimitPresheaf`.
 
 ## The diagram, and why the choice of presentation is invisible
 
-A rational subset carries no presentation, while `A⟨T/s⟩` is built from the data `(T, s)`. So the
-diagram sends a rational subset to the coordinate ring of a presentation *chosen* for it, which
-`TauCeti.ValuationSpectrum.exists_presentationToRationalSubsetIndex_obj_eq` supplies. The limit
-does not see the choice: two presentations of one rational subset have canonically isomorphic
-coordinate rings (`TauCeti.ValuationSpectrum.completionLocObjIsoOfRationalSubsetEq`), and a
-containment of rational subsets acts by the comparison morphism of Wedhorn's Proposition 8.2(1),
-which depends on the two subsets alone.
+A rational subset carries no presentation, while $`A\langle T/s\rangle` is built from the data
+$`(T, s)`. So the diagram sends a rational subset to the coordinate ring of a presentation _chosen_
+for it, which {name}`TauCeti.ValuationSpectrum.exists_presentationToRationalSubsetIndex_obj_eq`
+supplies. The limit does not see the choice: two presentations of one rational subset have
+canonically isomorphic coordinate rings
+({name}`TauCeti.ValuationSpectrum.completionLocObjIsoOfRationalSubsetEq`), and a containment of
+rational subsets acts by the comparison morphism of Wedhorn's Proposition 8.2(1), which depends on
+the two subsets alone.
 
-The identification of the limits then has two inputs. The diagram of presentations is isomorphic
-to this diagram restricted along `TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex`,
-by presentation independence again; and that functor is initial, so restricting along it leaves
-the limit unchanged. That isomorphism of diagrams is stated on its own, as
-`TauCeti.ValuationSpectrum.presentationIndexDiagramIso`, so that it is available apart from the
-identification of the limits it is used for here.
+The identification of the limits then has two inputs. The diagram of presentations is isomorphic to
+this diagram restricted along {name}`TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex`,
+by presentation independence again; and that functor is initial, so restricting along it leaves the
+limit unchanged. That isomorphism of diagrams is stated on its own, as
+{forward}`TauCeti.ValuationSpectrum.presentationIndexDiagramIso`, so that it is available apart from
+the identification of the limits it is used for here.
 
 ## The presheaf
 
-For `W ≤ V` every rational subset of `W` is one of `V`, and restriction from `V` to `W` is the map
-of limits along that inclusion of index categories. The two diagrams may choose different
+For $`W \le V` every rational subset of $`W` is one of $`V`, and restriction from $`V` to $`W` is
+the map of limits along that inclusion of index categories. The two diagrams may choose different
 presentations of the same rational subset, so the restriction map also applies the comparison
 morphisms of Proposition 8.2(1) between them. The value-wise identification of the two limits
-commutes with these restriction maps, which makes it an isomorphism of presheaves and lets
-sheafhood pass between them.
+commutes with these restriction maps, which makes it an isomorphism of presheaves and lets sheafhood
+pass between them.
 
-All coordinate rings here are those of presentations over one pair of definition `P`, so both
-presheaves are built from `P`; this file does not compare the presheaves of two pairs of
+All coordinate rings here are those of presentations over one pair of definition $`P`, so both
+presheaves are built from $`P`; this file does not compare the presheaves of two pairs of
 definition.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.RationalSubsetIndex.presentationIndex` : the admissible presentation
-  chosen for a rational subset.
-* `TauCeti.ValuationSpectrum.rationalSubsetIndexDiagram` : the diagram of coordinate rings on the
-  rational subsets of `V`, with the comparison morphisms of Proposition 8.2(1) as its action on
-  containments.
-* `TauCeti.ValuationSpectrum.presentationIndexDiagramIso` : **the two diagrams agree** — the
+* {forward}`TauCeti.ValuationSpectrum.RationalSubsetIndex.presentationIndex` : the admissible
+  presentation chosen for a rational subset.
+* {forward}`TauCeti.ValuationSpectrum.rationalSubsetIndexDiagram` : the diagram of coordinate rings
+  on the rational subsets of $`V`, with the comparison morphisms of Proposition 8.2(1) as its action
+  on containments.
+* {forward}`TauCeti.ValuationSpectrum.presentationIndexDiagramIso` : *the two diagrams agree* — the
   diagram of presentations is the diagram above, restricted along
-  `TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex`.
-* `TauCeti.ValuationSpectrum.presentationLimitToRationalSubsetLimit` : the comparison map from
-  the presentation-indexed limit to the subset-indexed one.
-* `TauCeti.ValuationSpectrum.presentationLimitIsoRationalSubsetLimit` : that comparison map as an
-  isomorphism.
-* `TauCeti.ValuationSpectrum.rationalSubsetIndexRestrict` : the inclusion of the rational subsets
-  of `W` among those of `V`, for `W ≤ V`.
-* `TauCeti.ValuationSpectrum.rationalSubsetLimitMap` : the restriction map of the limits over
-  rational subsets.
-* `TauCeti.ValuationSpectrum.rationalSubsetLimitPresheaf` : the presheaf `V ↦ lim_{U ⊆ V} A⟨U⟩`.
-* `TauCeti.ValuationSpectrum.presentationLimitPresheafIsoRationalSubsetLimitPresheaf` : **the
-  presentation-indexed presheaf is the presheaf of limits over rational subsets.**
+  {name}`TauCeti.ValuationSpectrum.presentationToRationalSubsetIndex`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitToRationalSubsetLimit` : the comparison map
+  from the presentation-indexed limit to the subset-indexed one.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitIsoRationalSubsetLimit` : that comparison map
+  as an isomorphism.
+* {forward}`TauCeti.ValuationSpectrum.rationalSubsetIndexRestrict` : the inclusion of the rational
+  subsets of $`W` among those of $`V`, for $`W \le V`.
+* {forward}`TauCeti.ValuationSpectrum.rationalSubsetLimitMap` : the restriction map of the limits
+  over rational subsets.
+* {forward}`TauCeti.ValuationSpectrum.rationalSubsetLimitPresheaf` : the presheaf
+  $`V \mapsto \lim_{U \subseteq V} A\langle U\rangle`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoRationalSubsetLimitPresheaf` :
+  *the presentation-indexed presheaf is the presheaf of limits over rational subsets.*
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.rationalSubset_presentationIndex_eq` : the presentation chosen for a
-  rational subset has the same rational subset as any other presentation of it.
-* `TauCeti.ValuationSpectrum.presentationLimitToRationalSubsetLimit_comp_π` : the comparison map
-  projects at a rational subset to the projection at the presentation chosen for it.
-* `TauCeti.ValuationSpectrum.isIso_presentationLimitToRationalSubsetLimit` : **the two limits
-  agree**, when `A⁺` consists of power-bounded elements.
-* `TauCeti.ValuationSpectrum.presentationLimitToRationalSubsetLimit_naturality` : the comparison
-  map commutes with restriction.
-* `isSheaf_presentationLimitPresheaf_iff_isSheaf_rationalSubsetLimitPresheaf` : the
-  presentation-indexed presheaf is a sheaf exactly when the presheaf of limits over rational
+* {forward}`TauCeti.ValuationSpectrum.rationalSubset_presentationIndex_eq` : the presentation chosen
+  for a rational subset has the same rational subset as any other presentation of it.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitToRationalSubsetLimit_comp_π` : the
+  comparison map projects at a rational subset to the projection at the presentation chosen for it.
+* {forward}`TauCeti.ValuationSpectrum.isIso_presentationLimitToRationalSubsetLimit` : *the two
+  limits agree*, when $`A^+` consists of power-bounded elements.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitToRationalSubsetLimit_naturality` : the
+  comparison map commutes with restriction.
+* {forward (full := TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_iff_isSheaf_rationalSubsetLimitPresheaf)}`isSheaf_presentationLimitPresheaf_iff_isSheaf_rationalSubsetLimitPresheaf`:
+  the presentation-indexed presheaf is a sheaf exactly when the presheaf of limits over rational
   subsets is.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1 and Proposition 8.2(1).
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1 and Proposition
+  8.2(1).
 -/
 
 namespace TauCeti.ValuationSpectrum
@@ -104,18 +111,18 @@ variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 /-! ### The presentation chosen for a rational subset -/
 
-/-- **A chosen admissible presentation** of a rational subset of `V`. Every object of
-`RationalSubsetIndex` has one, by
-`TauCeti.ValuationSpectrum.exists_presentationToRationalSubsetIndex_obj_eq`. Two presentations of
-one rational subset have canonically isomorphic coordinate rings
-(`TauCeti.ValuationSpectrum.completionLocObjIsoOfRationalSubsetEq`), and the diagram below has the
-comparison morphisms of Wedhorn's Proposition 8.2(1) for its arrows, so its limit does not see the
-choice. -/
+/-- *A chosen admissible presentation* of a rational subset of {lean}`V`. Every object of
+{name}`RationalSubsetIndex` has one, by
+{name}`TauCeti.ValuationSpectrum.exists_presentationToRationalSubsetIndex_obj_eq`. Two presentations
+of one rational subset have canonically isomorphic coordinate rings
+({name}`TauCeti.ValuationSpectrum.completionLocObjIsoOfRationalSubsetEq`), and the diagram below has
+the comparison morphisms of Wedhorn's Proposition 8.2(1) for its arrows, so its limit does not see
+the choice. -/
 noncomputable def RationalSubsetIndex.presentationIndex (U : RationalSubsetIndex Aplus V) :
     PresentationIndex (P := P) Aplus V :=
   (exists_presentationToRationalSubsetIndex_obj_eq (P := P) U).choose
 
-/-- **The choice is a section of `presentationToRationalSubsetIndex`**: forgetting the chosen
+/-- *The choice is a section of {name}`presentationToRationalSubsetIndex`*: forgetting the chosen
 presentation returns the rational subset it was chosen for. This is the equation the choice was
 made by, so it, and not the open-level equation below, is what pins the choice down. -/
 @[simp]
@@ -132,8 +139,8 @@ theorem RationalSubsetIndex.spaBasicOpen_presentationIndex (U : RationalSubsetIn
   rw [← presentationToRationalSubsetIndex_obj_open Aplus V (U.presentationIndex (P := P)),
     RationalSubsetIndex.presentationToRationalSubsetIndex_obj_presentationIndex]
 
-/-- **A containment of rational subsets is a containment of the chosen presentations' rational
-subsets**, so the comparison morphism of Wedhorn's Proposition 8.2(1) is available along it. -/
+/-- *A containment of rational subsets is a containment of the chosen presentations' rational
+subsets*, so the comparison morphism of Wedhorn's Proposition 8.2(1) is available along it. -/
 theorem rationalSubset_presentationIndex_subset {U W : RationalSubsetIndex Aplus V} (h : U ≤ W) :
     rationalSubset Aplus (W.presentationIndex (P := P)).pres.num
         (W.presentationIndex (P := P)).pres.den ⊆
@@ -144,10 +151,10 @@ theorem rationalSubset_presentationIndex_subset {U W : RationalSubsetIndex Aplus
       RationalSubsetIndex.spaBasicOpen_presentationIndex]
     exact h
 
-/-- **The choice of presentation does not change the rational subset**: a presentation `i` of the
-rational subset `U` and the presentation chosen for `U` have the same rational subset, so the
-comparison morphisms of Wedhorn's Proposition 8.2(1) run between their coordinate rings in both
-directions. -/
+/-- *The choice of presentation does not change the rational subset*: a presentation {lean}`i` of
+the rational subset {lean}`U` and the presentation chosen for {lean}`U` have the same rational
+subset, so the comparison morphisms of Wedhorn's Proposition 8.2(1) run between their coordinate
+rings in both directions. -/
 theorem rationalSubset_presentationIndex_eq (U : RationalSubsetIndex Aplus V)
     {i : PresentationIndex (P := P) Aplus V}
     (hi : spaBasicOpen Aplus i.pres.num i.pres.den = (OrderDual.ofDual U).val) :
@@ -159,7 +166,7 @@ theorem rationalSubset_presentationIndex_eq (U : RationalSubsetIndex Aplus V)
 
 /-! ### The diagram of coordinate rings on rational subsets -/
 
-/-- **The diagram the subset-indexed limit is taken over**: each rational subset of `V`
+/-- *The diagram the subset-indexed limit is taken over*: each rational subset of {lean}`V`
 contributes the coordinate ring of its chosen presentation, and a containment contributes the
 comparison morphism of Wedhorn's Proposition 8.2(1). -/
 noncomputable def rationalSubsetIndexDiagram (Aplus : Subring A)
@@ -194,7 +201,7 @@ theorem rationalSubsetIndexDiagram_map (Aplus : Subring A)
           (rationalSubset_presentationIndex_subset (P := P) h.le) ≫
         eqToHom (rationalSubsetIndexDiagram_obj Aplus hAplus V W).symm := (rfl)
 
-/-! ### The universal property of `presentationLimit`, recovered -/
+/-! ### The universal property of {name}`presentationLimit`, recovered -/
 
 -- `presentationIndexCone` takes its naturality hypothesis indexed by morphisms of
 -- `PresentationIndex`; this is `presentationLimitπ_comp_restriction` in that shape, named so that
@@ -282,16 +289,16 @@ private theorem presentationIndexDiagramIsoApp_naturality (Aplus : Subring A)
   simp [presentationIndexDiagramIsoApp, presentationIndexDiagram_map_eq,
     restrictionHom_eq_homOfRationalSubsetSubset Aplus hAplus]
 
-/-- **The diagram of presentations is the rational-subset diagram, restricted along
-`presentationToRationalSubsetIndex`.** This is the compatibility of the new diagram with the
+/-- *The diagram of presentations is the rational-subset diagram, restricted along
+{name}`presentationToRationalSubsetIndex`.* This is the compatibility of the new diagram with the
 existing one: the coordinate ring of a presentation and the coordinate ring of the presentation
 chosen for the rational subset it presents are canonically isomorphic, naturally in the
 presentation.
 
 Identifying the two limits is one use of it; as an isomorphism of the diagrams themselves it also
 transports cones, restrictions along a functor, and whatever else is built from a diagram. The
-body is not exposed; `presentationIndexDiagramIso_hom_app` and
-`presentationIndexDiagramIso_inv_app` give its components in both directions. -/
+body is not exposed; {forward}`presentationIndexDiagramIso_hom_app` and
+{forward}`presentationIndexDiagramIso_inv_app` give its components in both directions. -/
 noncomputable def presentationIndexDiagramIso (Aplus : Subring A)
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) (V : Opens ↥(spa Aplus)) :
     presentationIndexDiagram (P := P) Aplus V ≅
@@ -300,11 +307,11 @@ noncomputable def presentationIndexDiagramIso (Aplus : Subring A)
   NatIso.ofComponents (presentationIndexDiagramIsoApp Aplus hAplus V)
     (presentationIndexDiagramIsoApp_naturality Aplus hAplus V)
 
-/-- **The comparison at a presentation is a comparison morphism of Proposition 8.2(1)**: at a
-presentation `i` the isomorphism of the two diagrams is the comparison morphism of the containment
-supplied by `rationalSubset_presentationIndex_eq`, from the coordinate ring of `i` to that of the
-presentation chosen for the rational subset `i` presents, transported to the two diagrams'
-objects. -/
+/-- *The comparison at a presentation is a comparison morphism of Proposition 8.2(1)*: at a
+presentation {lean}`i` the isomorphism of the two diagrams is the comparison morphism of the
+containment supplied by {name}`rationalSubset_presentationIndex_eq`, from the coordinate ring of
+{lean}`i` to that of the presentation chosen for the rational subset {lean}`i` presents, transported
+to the two diagrams' objects. -/
 @[simp]
 theorem presentationIndexDiagramIso_hom_app (Aplus : Subring A)
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) (V : Opens ↥(spa Aplus))
@@ -319,11 +326,11 @@ theorem presentationIndexDiagramIso_hom_app (Aplus : Subring A)
   rw [presentationIndexDiagramIso]
   simp [presentationIndexDiagramIsoApp]
 
-/-- **The inverse comparison at a presentation is the comparison morphism of the reverse
-containment**: the two rational subsets are equal, so Wedhorn's Proposition 8.2(1) supplies a
+/-- *The inverse comparison at a presentation is the comparison morphism of the reverse
+containment*: the two rational subsets are equal, so Wedhorn's Proposition 8.2(1) supplies a
 morphism each way, and the inverse of the isomorphism of the two diagrams is the one running from
-the coordinate ring of the presentation chosen for the rational subset `i` presents back to that
-of `i`, transported to the two diagrams' objects. -/
+the coordinate ring of the presentation chosen for the rational subset {lean}`i` presents back to
+that of {lean}`i`, transported to the two diagrams' objects. -/
 @[simp]
 theorem presentationIndexDiagramIso_inv_app (Aplus : Subring A)
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) (V : Opens ↥(spa Aplus))
@@ -352,19 +359,19 @@ private noncomputable def rationalSubsetCone (Aplus : Subring A)
           (W.presentationIndex (P := P))
           (rationalSubset_presentationIndex_subset (P := P) h.le)] }
 
-/-- **The comparison map of the two limits**: the map to the limit over the rational subsets of
-`V` whose component at a rational subset is the projection of `presentationLimit` at the
+/-- *The comparison map of the two limits*: the map to the limit over the rational subsets of
+{lean}`V` whose component at a rational subset is the projection of {name}`presentationLimit` at the
 presentation chosen for that subset. It is an isomorphism
-(`isIso_presentationLimitToRationalSubsetLimit`). -/
+({forward}`isIso_presentationLimitToRationalSubsetLimit`). -/
 noncomputable def presentationLimitToRationalSubsetLimit (Aplus : Subring A)
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) (V : Opens ↥(spa Aplus)) :
     presentationLimit (P := P) Aplus V ⟶
       limit (rationalSubsetIndexDiagram (P := P) Aplus hAplus V) :=
   limit.lift _ (rationalSubsetCone Aplus hAplus V)
 
-/-- **The comparison map projects to the chosen presentations**: its component at a rational
-subset of `V` is the projection of `presentationLimit` at the presentation chosen for that
-subset, transported to the diagram object. -/
+/-- *The comparison map projects to the chosen presentations*: its component at a rational subset of
+{lean}`V` is the projection of {name}`presentationLimit` at the presentation chosen for that subset,
+transported to the diagram object. -/
 @[simp]
 theorem presentationLimitToRationalSubsetLimit_comp_π (Aplus : Subring A)
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) (V : Opens ↥(spa Aplus))
@@ -402,10 +409,10 @@ private theorem presentationLimitToRationalSubsetLimit_comp_pre (Aplus : Subring
     presentationLimitCone_π_app]
   simp [presentationLimitπToPresentation_eq]
 
-/-- **The two limits agree.** The comparison map from the presentation-indexed limit to the limit
-over the rational subsets of `V` is an isomorphism, when `A⁺` consists of power-bounded elements:
-the presentations are cofinal among the rational subsets, and the two diagrams agree up to
-canonical isomorphism. -/
+/-- *The two limits agree.* The comparison map from the presentation-indexed limit to the limit over
+the rational subsets of {lean}`V` is an isomorphism, when $`A^+` consists of power-bounded elements:
+the presentations are cofinal among the rational subsets, and the two diagrams agree up to canonical
+isomorphism. -/
 theorem isIso_presentationLimitToRationalSubsetLimit (Aplus : Subring A)
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) (V : Opens ↥(spa Aplus)) :
     IsIso (presentationLimitToRationalSubsetLimit (P := P) Aplus hAplus V) :=
@@ -414,9 +421,9 @@ theorem isIso_presentationLimitToRationalSubsetLimit (Aplus : Subring A)
   IsIso.of_isIso_fac_right (hh := Iso.isIso_hom _)
     (presentationLimitToRationalSubsetLimit_comp_pre (P := P) Aplus hAplus V)
 
-/-- **The presentation-indexed limit is the limit over rational subsets**, as an isomorphism of
+/-- *The presentation-indexed limit is the limit over rational subsets*, as an isomorphism of
 complete separated topological rings. Its forward map is
-`presentationLimitToRationalSubsetLimit`. -/
+{name}`presentationLimitToRationalSubsetLimit`. -/
 noncomputable def presentationLimitIsoRationalSubsetLimit (Aplus : Subring A)
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) (V : Opens ↥(spa Aplus)) :
     presentationLimit (P := P) Aplus V ≅
@@ -433,15 +440,15 @@ theorem presentationLimitIsoRationalSubsetLimit_hom (Aplus : Subring A)
 
 /-! ### The presheaf of limits over rational subsets -/
 
-/-- **The inclusion of the rational subsets of `W` among those of `V`**, for `W ≤ V`, as a functor
-of index categories: precomposing with it restricts a diagram on the rational subsets of `V` to
-those of `W`. -/
+/-- *The inclusion of the rational subsets of {lean}`W` among those of {lean}`V`*, for $`W \le V`,
+as a functor of index categories: precomposing with it restricts a diagram on the rational subsets
+of {lean}`V` to those of {lean}`W`. -/
 def rationalSubsetIndexRestrict {V W : Opens ↥(spa Aplus)} (h : W ≤ V) :
     RationalSubsetIndex Aplus W ⥤ RationalSubsetIndex Aplus V :=
   (Subtype.orderEmbedding fun _ hU ↦ ⟨hU.1, hU.2.trans h⟩).dual.monotone.functor
 
 omit [IsTopologicalRing A] in
-/-- Including a rational subset of `W` among those of `V` keeps its underlying open. -/
+/-- Including a rational subset of {lean}`W` among those of {lean}`V` keeps its underlying open. -/
 @[simp]
 theorem rationalSubsetIndexRestrict_obj_open {V W : Opens ↥(spa Aplus)} (h : W ≤ V)
     (U : RationalSubsetIndex Aplus W) :
@@ -449,16 +456,17 @@ theorem rationalSubsetIndexRestrict_obj_open {V W : Opens ↥(spa Aplus)} (h : W
         (rfl)
 
 omit [IsTopologicalRing A] in
-/-- Including a rational subset of `U` among those of `W`, and then among those of `V`, is including
-it among those of `V` directly. -/
+/-- Including a rational subset of {lean}`U` among those of {lean}`W`, and then among those of
+{lean}`V`, is including it among those of {lean}`V` directly. -/
 theorem rationalSubsetIndexRestrict_obj_restrict {U V W : Opens ↥(spa Aplus)} (h₁ : W ≤ V)
     (h₂ : U ≤ W) (X : RationalSubsetIndex Aplus U) :
     (rationalSubsetIndexRestrict h₁).obj ((rationalSubsetIndexRestrict h₂).obj X) =
       (rationalSubsetIndexRestrict (h₂.trans h₁)).obj X :=
   (rfl)
 
-/-- For `W ≤ V`, the presentations chosen for a rational subset `U` of `W` in `W` and in `V` both
-present `U`, so the comparison morphism of Proposition 8.2(1) runs from the second to the first. -/
+/-- For $`W \le V`, the presentations chosen for a rational subset {lean}`U` of {lean}`W` in
+{lean}`W` and in {lean}`V` both present {lean}`U`, so the comparison morphism of Proposition 8.2(1)
+runs from the second to the first. -/
 theorem rationalSubset_presentationIndex_subset_restrict {V W : Opens ↥(spa Aplus)} (h : W ≤ V)
     (U : RationalSubsetIndex Aplus W) : rationalSubset Aplus (U.presentationIndex (P := P)).pres.num
       (U.presentationIndex (P := P)).pres.den ⊆ rationalSubset Aplus
@@ -466,9 +474,10 @@ theorem rationalSubset_presentationIndex_subset_restrict {V W : Opens ↥(spa Ap
         (((rationalSubsetIndexRestrict h).obj U).presentationIndex (P := P)).pres.den :=
   spaBasicOpen_le_spaBasicOpen_iff.mp <| by simp
 
-/-- **The comparison of the two diagrams on the rational subsets of `W`**, for `W ≤ V`: from the
-diagram of `V`, restricted to the rational subsets of `W`, to the diagram of `W`. The body is not
-exposed; `rationalSubsetIndexDiagramRestrictComparison_app` gives the components. -/
+/-- *The comparison of the two diagrams on the rational subsets of {lean}`W`*, for $`W \le V`: from
+the diagram of {lean}`V`, restricted to the rational subsets of {lean}`W`, to the diagram of
+{lean}`W`. The body is not exposed; {forward}`rationalSubsetIndexDiagramRestrictComparison_app`
+gives the components. -/
 noncomputable def rationalSubsetIndexDiagramRestrictComparison
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) {V W : Opens ↥(spa Aplus)} (h : W ≤ V) :
     rationalSubsetIndexRestrict h ⋙ rationalSubsetIndexDiagram (P := P) Aplus hAplus V ⟶
@@ -478,9 +487,10 @@ noncomputable def rationalSubsetIndexDiagramRestrictComparison
   -- all four maps in the square are comparison morphisms of Proposition 8.2(1), which compose
   naturality _ _ _ := by simp [rationalSubsetIndexDiagram]
 
-/-- At a rational subset `U` of `W`, the comparison of the two diagrams is the comparison morphism
-of Proposition 8.2(1) from the coordinate ring of the presentation chosen for `U` in `V` to that of
-the one chosen in `W`, transported to the diagram objects. -/
+/-- At a rational subset {lean}`U` of {lean}`W`, the comparison of the two diagrams is the
+comparison morphism of Proposition 8.2(1) from the coordinate ring of the presentation chosen for
+{lean}`U` in {lean}`V` to that of the one chosen in {lean}`W`, transported to the diagram objects.
+-/
 @[simp]
 theorem rationalSubsetIndexDiagramRestrictComparison_app
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) {V W : Opens ↥(spa Aplus)} (h : W ≤ V)
@@ -491,10 +501,11 @@ theorem rationalSubsetIndexDiagramRestrictComparison_app
           (rationalSubset_presentationIndex_subset_restrict (P := P) h U) ≫
         eqToHom (rationalSubsetIndexDiagram_obj Aplus hAplus W U).symm := (rfl)
 
-/-- **The restriction map of the limit over rational subsets**, for `W ≤ V`: the map
-`lim_{U ⊆ V} A⟨U⟩ ⟶ lim_{U ⊆ W} A⟨U⟩` of Wedhorn §8.1, reindexing along
-`rationalSubsetIndexRestrict h` followed by `rationalSubsetIndexDiagramRestrictComparison`. The
-body is not exposed; `rationalSubsetLimitMap_comp_π` gives its projections. -/
+/-- *The restriction map of the limit over rational subsets*, for $`W \le V`: the map
+$`\lim_{U \subseteq V} A\langle U\rangle \longrightarrow \lim_{U \subseteq W} A\langle U\rangle` of
+Wedhorn §8.1, reindexing along {lean}`rationalSubsetIndexRestrict h` followed by
+{name}`rationalSubsetIndexDiagramRestrictComparison`. The body is not exposed;
+{forward}`rationalSubsetLimitMap_comp_π` gives its projections. -/
 noncomputable def rationalSubsetLimitMap (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a)
     {V W : Opens ↥(spa Aplus)} (h : W ≤ V) :
     limit (rationalSubsetIndexDiagram (P := P) Aplus hAplus V) ⟶
@@ -502,8 +513,9 @@ noncomputable def rationalSubsetLimitMap (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus 
   limit.pre _ (rationalSubsetIndexRestrict h) ≫
     limMap (rationalSubsetIndexDiagramRestrictComparison (P := P) hAplus h)
 
-/-- **Restriction then projection**: projecting the restriction at a rational subset `U` of `W` is
-projecting at `U` as a rational subset of `V`, then comparing the two diagrams at `U`. -/
+/-- *Restriction then projection*: projecting the restriction at a rational subset {lean}`U` of
+{lean}`W` is projecting at {lean}`U` as a rational subset of {lean}`V`, then comparing the two
+diagrams at {lean}`U`. -/
 @[simp]
 theorem rationalSubsetLimitMap_comp_π (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a)
     {V W : Opens ↥(spa Aplus)} (h : W ≤ V) (U : RationalSubsetIndex Aplus W) :
@@ -514,9 +526,9 @@ theorem rationalSubsetLimitMap_comp_π (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus �
         (rationalSubsetIndexDiagramRestrictComparison (P := P) hAplus h).app U := by
   simp [rationalSubsetLimitMap]
 
-/-- **The comparison of the two limits commutes with restriction**: for `W ≤ V`, restricting the
-presentation-indexed limit from `V` to `W` and then comparing agrees with comparing at `V` and then
-restricting the limit over rational subsets. -/
+/-- *The comparison of the two limits commutes with restriction*: for $`W \le V`, restricting the
+presentation-indexed limit from {lean}`V` to {lean}`W` and then comparing agrees with comparing at
+{lean}`V` and then restricting the limit over rational subsets. -/
 theorem presentationLimitToRationalSubsetLimit_naturality
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) {V W : Opens ↥(spa Aplus)} (h : W ≤ V) :
     presentationLimitMap (P := P) h ≫ presentationLimitToRationalSubsetLimit Aplus hAplus W =
@@ -534,7 +546,7 @@ theorem presentationLimitToRationalSubsetLimit_naturality
   -- on the right, it is the comparison of the two diagrams at `U`
   simp [reassoc_of% presentationLimitToRationalSubsetLimit_comp_π Aplus hAplus]
 
-/-- **Restricting along `le_refl` is the identity.** -/
+/-- *Restricting along {name}`le_refl` is the identity.* -/
 @[simp]
 theorem rationalSubsetLimitMap_refl (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a)
     (V : Opens ↥(spa Aplus)) : rationalSubsetLimitMap (P := P) hAplus (le_refl V) = 𝟙 _ := by
@@ -545,7 +557,7 @@ theorem rationalSubsetLimitMap_refl (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → I
     ← limit.w _ (homOfLE le_rfl : (rationalSubsetIndexRestrict (le_refl V)).obj U ⟶ U)]
   simp
 
-/-- **Successive restrictions compose** to the restriction along the transitive containment. -/
+/-- *Successive restrictions compose* to the restriction along the transitive containment. -/
 @[simp]
 theorem rationalSubsetLimitMap_comp (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a)
     {U V W : Opens ↥(spa Aplus)} (h₁ : W ≤ V) (h₂ : U ≤ W) :
@@ -559,11 +571,11 @@ theorem rationalSubsetLimitMap_comp (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → I
     ← limit.w _ (homOfLE (rationalSubsetIndexRestrict_obj_restrict h₁ h₂ U').le), Category.assoc]
   simp
 
-/-- **The presheaf `V ↦ lim_{U ⊆ V} A⟨U⟩`** on `Spa(A,A⁺)` of Wedhorn §8.1, valued in
-`CompleteSeparatedTopCommRingCat`, with the coordinate rings of presentations over `P` and
-restriction maps `rationalSubsetLimitMap`. The body is not exposed;
-`rationalSubsetLimitPresheaf_obj` and `rationalSubsetLimitPresheaf_map` give its values and
-restriction maps. -/
+/-- *The presheaf $`V \mapsto \lim_{U \subseteq V} A\langle U\rangle`* on
+$`\operatorname{Spa}(A, A^+)` of Wedhorn §8.1, valued in {name}`CompleteSeparatedTopCommRingCat`,
+with the coordinate rings of presentations over {lean}`P` and restriction maps
+{name}`rationalSubsetLimitMap`. The body is not exposed; {forward}`rationalSubsetLimitPresheaf_obj`
+and {forward}`rationalSubsetLimitPresheaf_map` give its values and restriction maps. -/
 noncomputable def rationalSubsetLimitPresheaf (P : PairOfDefinition A) (Aplus : Subring A)
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) :
     (Opens ↥(spa Aplus))ᵒᵖ ⥤ CompleteSeparatedTopCommRingCat.{v} where
@@ -580,8 +592,8 @@ theorem rationalSubsetLimitPresheaf_obj (P : PairOfDefinition A) (Aplus : Subrin
       limit (rationalSubsetIndexDiagram (P := P) Aplus hAplus V.unop) :=
   (rfl)
 
-/-- The presheaf's action on a containment is `rationalSubsetLimitMap`, transported along
-`rationalSubsetLimitPresheaf_obj`. -/
+/-- The presheaf's action on a containment is {name}`rationalSubsetLimitMap`, transported along
+{name}`rationalSubsetLimitPresheaf_obj`. -/
 @[simp]
 theorem rationalSubsetLimitPresheaf_map (P : PairOfDefinition A) (Aplus : Subring A)
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) {V W : (Opens ↥(spa Aplus))ᵒᵖ} (h : V ⟶ W) :
@@ -591,11 +603,11 @@ theorem rationalSubsetLimitPresheaf_map (P : PairOfDefinition A) (Aplus : Subrin
           eqToHom (rationalSubsetLimitPresheaf_obj P Aplus hAplus W).symm :=
   (rfl)
 
-/-- **The presentation-indexed presheaf is the presheaf of limits over rational subsets**, when
-`A⁺` consists of power-bounded elements; at an open `V` it is
-`presentationLimitIsoRationalSubsetLimit`. Both presheaves are built from the pair of definition
-`P`. The body is not exposed; `presentationLimitPresheafIsoRationalSubsetLimitPresheaf_hom_app`
-gives its components. -/
+/-- *The presentation-indexed presheaf is the presheaf of limits over rational subsets*, when $`A^+`
+consists of power-bounded elements; at an open $`V` it is
+{name}`presentationLimitIsoRationalSubsetLimit`. Both presheaves are built from the pair of
+definition {lean}`P`. The body is not exposed;
+{forward}`presentationLimitPresheafIsoRationalSubsetLimitPresheaf_hom_app` gives its components. -/
 noncomputable def presentationLimitPresheafIsoRationalSubsetLimitPresheaf (P : PairOfDefinition A)
     (Aplus : Subring A) (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) :
     presentationLimitPresheaf P Aplus ≅ rationalSubsetLimitPresheaf P Aplus hAplus :=
@@ -608,9 +620,9 @@ noncomputable def presentationLimitPresheafIsoRationalSubsetLimitPresheaf (P : P
 
 -- Deliberately not `@[simp]`: `simp` would rewrite the forward component before
 -- `Iso.hom_inv_id_app` or `Iso.inv_hom_id_app` could cancel it against the inverse component.
-/-- At an open `V`, the forward map of the isomorphism of the two presheaves is the comparison map
-`presentationLimitToRationalSubsetLimit` of the two limits at `V`, transported along
-`presentationLimitPresheaf_obj` and `rationalSubsetLimitPresheaf_obj`. -/
+/-- At an open {lean}`V`, the forward map of the isomorphism of the two presheaves is the comparison
+map {name}`presentationLimitToRationalSubsetLimit` of the two limits at {lean}`V`, transported along
+{name}`presentationLimitPresheaf_obj` and {name}`rationalSubsetLimitPresheaf_obj`. -/
 theorem presentationLimitPresheafIsoRationalSubsetLimitPresheaf_hom_app (P : PairOfDefinition A)
     (Aplus : Subring A) (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a)
     (V : (Opens ↥(spa Aplus))ᵒᵖ) :
@@ -620,9 +632,9 @@ theorem presentationLimitPresheafIsoRationalSubsetLimitPresheaf_hom_app (P : Pai
           eqToHom (rationalSubsetLimitPresheaf_obj P Aplus hAplus V).symm :=
   (rfl)
 
-/-- **Sheafhood transfers between the two presheaves**: when `A⁺` consists of power-bounded
-elements, `presentationLimitPresheaf P Aplus` is a sheaf exactly when
-`rationalSubsetLimitPresheaf P Aplus hAplus` is. -/
+/-- *Sheafhood transfers between the two presheaves*: when $`A^+` consists of power-bounded
+elements, {lean}`presentationLimitPresheaf P Aplus` is a sheaf exactly when
+{lean}`rationalSubsetLimitPresheaf P Aplus hAplus` is. -/
 theorem isSheaf_presentationLimitPresheaf_iff_isSheaf_rationalSubsetLimitPresheaf
     (P : PairOfDefinition A) (Aplus : Subring A)
     (hAplus : ∀ ⦃a : A⦄, a ∈ Aplus → IsPowerBounded a) : Presheaf.IsSheaf

@@ -11,46 +11,50 @@ public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.NonUniform
 
 import TauCeti.RingTheory.Huber.Normed
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.FirstCountable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A sheafy Tate ring that is not uniform
 
-Let `A` be a nonzero complete Hausdorff strongly noetherian Tate ring, for instance a complete
-nonarchimedean field `K`, and let `A⟨X₁, …, Xₖ⟩` be the ring of restricted power series over it.
-For each variable `Xᵢ` the quotient
+Let $`A` be a nonzero complete Hausdorff strongly noetherian Tate ring, for instance a complete
+nonarchimedean field $`K`, and let $`A\langle X_1, \ldots, X_k\rangle` be the ring of restricted
+power series over it. For each variable $`X_i` the quotient
 
-```text
+```
 A⟨X₁, …, Xₖ⟩ ⧸ (Xᵢ²)
 ```
 
 is strongly noetherian and sheafy, but it is not uniform. Over a field and with two variables
-`X, Q` this is the ring `K⟨X, Q⟩ ⧸ (Q²)`.
+$`X, Q` this is the ring $`K\langle X, Q\rangle / (Q^2)`.
 
-Strong noetherianness and sheafiness hold because the ideal `(Xᵢ²)` is closed, as is every ideal
-of `A⟨X₁, …, Xₖ⟩`, so the quotient is again a complete Hausdorff strongly noetherian Tate ring and
-Wedhorn's Theorem 8.28(b) applies to it. Uniformity fails because the class of `Xᵢ` is a
-nonzero nilpotent that does not lie in the closure of zero; this is
-`TauCeti.Huber.not_isUniform_quotient_span_weightedX_sq`, which needs only that `A` is a nonzero
-Hausdorff Tate ring.
+Strong noetherianness and sheafiness hold because the ideal $`(X_i^2)` is closed, as is every ideal
+of $`A\langle X_1, \ldots, X_k\rangle`, so the quotient is again a complete Hausdorff strongly
+noetherian Tate ring and Wedhorn's Theorem 8.28(b) applies to it. Uniformity fails because the class
+of $`X_i` is a nonzero nilpotent that does not lie in the closure of zero; this is
+{name}`TauCeti.Huber.not_isUniform_quotient_span_weightedX_sq`, which needs only that $`A` is a
+nonzero Hausdorff Tate ring.
 
 The example shows that the uniformity hypothesis of the Buzzard–Verberkmoes criterion is
 sufficient but not necessary for sheafiness.
 
 ## Main results
 
-* `TauCeti.Huber.isSheafyRing_quotient_span_weightedX_sq`: `A⟨X⟩ ⧸ (Xᵢ²)` is sheafy.
+* {forward}`TauCeti.Huber.isSheafyRing_quotient_span_weightedX_sq`: $`A\langle X\rangle / (X_i^2)`
+  is sheafy.
 
-Strong noetherianness is `TauCeti.Huber.isStronglyNoetherian_quotient_span_weightedX_sq` in
-`TauCeti.RingTheory.Huber.StronglyNoetherian`, and non-uniformity is
-`TauCeti.Huber.not_isUniform_quotient_span_weightedX_sq` in
-`TauCeti.RingTheory.Huber.WeightedRestrictedSeries.NonUniform`; the examples at the end of this
-file combine all three for `K⟨X, Q⟩ ⧸ (Q²)`.
+Strong noetherianness is {name}`TauCeti.Huber.isStronglyNoetherian_quotient_span_weightedX_sq` in
+{module}`TauCeti.RingTheory.Huber.StronglyNoetherian`, and non-uniformity is
+{name}`TauCeti.Huber.not_isUniform_quotient_span_weightedX_sq` in
+{module}`TauCeti.RingTheory.Huber.WeightedRestrictedSeries.NonUniform`; the examples at the end of
+this file combine all three for $`K\langle X, Q\rangle / (Q^2)`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Theorem 8.28(b).
-* D. Hansen, K. S. Kedlaya, *Sheafiness criteria for Huber rings*, Definition 2.3.
-* K. Buzzard, A. Verberkmoes, *Stably uniform affinoids are sheafy*, J. reine angew. Math. 740
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Theorem 8.28(b).
+* D. Hansen, K. S. Kedlaya, _Sheafiness criteria for Huber rings_, Definition 2.3.
+* K. Buzzard, A. Verberkmoes, _Stably uniform affinoids are sheafy_, J. reine angew. Math. 740
   (2018).
 -/
 
@@ -63,8 +67,9 @@ section Sheafy
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [IsTateRing A] [IsStronglyNoetherian A] [CompleteSpace A] [T0Space A] {k : ℕ}
 
-/-- **`A⟨X₁, …, Xₖ⟩ ⧸ (Xᵢ²)` is sheafy** over a complete Hausdorff strongly noetherian Tate ring
-`A`, with the quotient topology and the uniformity of that additive topological group. -/
+/-- *$`A\langle X_1, \ldots, X_k\rangle / (X_i^2)` is sheafy* over a complete Hausdorff strongly
+noetherian Tate ring {lean}`A`, with the quotient topology and the uniformity of that additive
+topological group. -/
 theorem isSheafyRing_quotient_span_weightedX_sq (i : Fin k) :
     letI := IsTopologicalAddGroup.rightUniformSpace (weightedRestrictedSubring
       (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight ⧸
@@ -81,11 +86,11 @@ theorem isSheafyRing_quotient_span_weightedX_sq (i : Fin k) :
 
 end Sheafy
 
-/-! ### The ring `K⟨X, Q⟩ ⧸ (Q²)`
+/-! ### The ring $`K\langle X, Q\rangle / (Q^2)`
 
-Over a complete nontrivially normed field `K` with an ultrametric norm, a complete rank-one
+Over a complete nontrivially normed field $`K` with an ultrametric norm, a complete rank-one
 nonarchimedean field, every hypothesis above is supplied by instances. With two variables
-`X = X₀` and `Q = X₁` this is the ring `K⟨X, Q⟩ ⧸ (Q²)`. -/
+$`X = X_0` and $`Q = X_1` this is the ring $`K\langle X, Q\rangle / (Q^2)`. -/
 
 example {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] :
     IsStronglyNoetherian (weightedRestrictedSubring (fun _ : Fin 2 ↦ ({1} : Set K))

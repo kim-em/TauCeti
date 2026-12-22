@@ -9,10 +9,12 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Basic
 public import TauCeti.RingTheory.Valuation.Continuous.Valued
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 
+set_option doc.verso true
+
 /-!
 # The closed point of the adic spectrum of a valued field
 
-The defining valuation of a valued field `K` determines a point of the adic spectrum with
+The defining valuation of a valued field $`K` determines a point of the adic spectrum with
 plus ring its valuation ring. Every point of this spectrum specializes to this point, and
 its singleton is closed. This supplies the distinguished point needed when using valued
 fields as sources of morphisms to adic spectra.

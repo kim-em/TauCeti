@@ -11,50 +11,59 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.ResidueField.Basic
 import Mathlib.RingTheory.Artinian.Module
 import TauCeti.RingTheory.Valuation.AlgebraicExtension
 import TauCeti.RingTheory.Valuation.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of valuation spectra along finite ring maps
 
-Let `A → B` be a ring map making `B` a finite `A`-module, and `v` a point of `Spv A` with support
-`𝔭`. This file shows that only finitely many points of `Spv B` pull back to `v`, at most the
-dimension of the fibre algebra `κ(𝔭) ⊗[A] B` over the residue field `κ(𝔭)`. When `B` is moreover
-flat over `A`, that dimension is the rank of `B` at `𝔭`, so a finite locally free algebra of
-rank `n` has at most `n` points of `Spv` over each point of `Spv A`. This is the fibre bound for
-the adic spectrum of a finite étale algebra over a Huber pair.
+Let $`A \to B` be a ring map making $`B` a finite $`A`-module, and $`v` a point of
+$`\operatorname{Spv}(A)` with support $`\mathfrak{p}`. This file shows that only finitely many
+points of $`\operatorname{Spv}(B)` pull back to $`v`, at most the dimension of the fibre algebra
+$`\kappa(\mathfrak{p}) \otimes_{A} B` over the residue field $`\kappa(\mathfrak{p})`. When $`B` is
+moreover flat over $`A`, that dimension is the rank of $`B` at $`\mathfrak{p}`, so a finite locally
+free algebra of rank $`n` has at most $`n` points of $`\operatorname{Spv}` over each point of
+$`\operatorname{Spv}(A)`. This is the fibre bound for the adic spectrum of a finite étale algebra
+over a Huber pair.
 
 ## Method
 
-The question is first moved to the fibre algebra `C = κ(𝔭) ⊗[A] B`, a finite-dimensional algebra
-over the field `K = κ(𝔭)`: a point `w` of `Spv B` over `v` is the pullback of the valuation of its
-residue field along the canonical map `C → κ(supp w)`, which is a point of `Spv C` over the point
-of `K` given by `v`. Let `O ⊆ K` be the valuation subring of that point.
+The question is first moved to the fibre algebra $`C = \kappa(\mathfrak{p}) \otimes_{A} B`, a
+finite-dimensional algebra over the field $`K = \kappa(\mathfrak{p})`: a point $`w` of
+$`\operatorname{Spv}(B)` over $`v` is the pullback of the valuation of its residue field along the
+canonical map $`C \to \kappa(\operatorname{supp}(w))`, which is a point of $`\operatorname{Spv}(C)`
+over the point of $`K` given by $`v`. Let $`O \subseteq K` be the valuation subring of that point.
 
-Over `C` the bound is a linear independence statement. Given distinct points `w₁, …, wₙ` of
-`Spv C` over the same point of `K`, it suffices to find `e₁, …, eₙ ∈ C` such that each `eᵢ` is
-strictly the largest of them for `wᵢ` (`Valuation.linearIndependent_of_map_lt`). The supports of
-the `wᵢ` are maximal ideals of the artinian ring `C`, so an element in all of them but one picks
-out a support. For points with a common support `Q`, the valuation subrings of the field `κ(Q)`
-attached to them all lie over `O`, and `κ(Q)` is a finite extension of `K`; those subrings are
-separated by `ValuationSubring.exists_valuation_eq_one_and_lt_one`, and the separating elements
-lift along the surjection `C → κ(Q)`.
+Over $`C` the bound is a linear independence statement. Given distinct points $`w_1, \ldots, w_n` of
+$`\operatorname{Spv}(C)` over the same point of $`K`, it suffices to find
+$`e_1, \ldots, e_n \in C` such that each $`e_i` is strictly the largest of them for $`w_i`
+({name}`Valuation.linearIndependent_of_map_lt`). The supports of the $`w_i` are maximal ideals of
+the artinian ring $`C`, so an element in all of them but one picks out a support. For points with a
+common support $`Q`, the valuation subrings of the field $`\kappa(Q)` attached to them all lie over
+$`O`, and $`\kappa(Q)` is a finite extension of $`K`; those subrings are separated by
+{name}`ValuationSubring.exists_valuation_eq_one_and_lt_one`, and the separating elements lift along
+the surjection $`C \to \kappa(Q)`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.finite_preimage_comap_singleton`: for a finite `A`-algebra `B`, only
-  finitely many points of `Spv B` lie over a given point of `Spv A`.
-* `TauCeti.ValuationSpectrum.ncard_preimage_comap_singleton_le`: their number is at most the
-  dimension of the fibre algebra `κ(𝔭) ⊗[A] B`.
-* `TauCeti.ValuationSpectrum.ncard_preimage_comap_singleton_le_finrank`: over a field `K`, the
-  number of points of `Spv C` over a point of `Spv K` is at most `dim_K C`.
-* `TauCeti.ValuationSpectrum.ncard_preimage_comap_singleton_le_rankAtStalk`: for `B` finite and
-  flat, it is at most the rank of `B` at the support `𝔭`.
+* {forward}`TauCeti.ValuationSpectrum.finite_preimage_comap_singleton`: for a finite $`A`-algebra
+  $`B`, only finitely many points of $`\operatorname{Spv}(B)` lie over a given point of
+  $`\operatorname{Spv}(A)`.
+* {forward}`TauCeti.ValuationSpectrum.ncard_preimage_comap_singleton_le`: their number is at most
+  the dimension of the fibre algebra $`\kappa(\mathfrak{p}) \otimes_{A} B`.
+* {forward}`TauCeti.ValuationSpectrum.ncard_preimage_comap_singleton_le_finrank`: over a field $`K`,
+  the number of points of $`\operatorname{Spv}(C)` over a point of $`\operatorname{Spv}(K)` is at
+  most $`\dim_K C`.
+* {forward}`TauCeti.ValuationSpectrum.ncard_preimage_comap_singleton_le_rankAtStalk`: for $`B`
+  finite and flat, it is at most the rank of $`B` at the support $`\mathfrak{p}`.
 
 ## References
 
-* A. J. Engler and A. Prestel, *Valued Fields*, Springer Monographs in Mathematics, 2005, §3.2,
+* A. J. Engler and A. Prestel, _Valued Fields_, Springer Monographs in Mathematics, 2005, §3.2,
   for the bound on the number of extensions of a valuation to a finite field extension.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §2.4, for the description of a
-  point of `Spv A` by its support and a valuation of the residue field.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §2.4, for the description
+  of a point of $`\operatorname{Spv}(A)` by its support and a valuation of the residue field.
 -/
 
 public section
@@ -67,8 +76,8 @@ section Field
 
 variable {K C : Type*} [Field K] [CommRing C] [Algebra K C] [Module.Finite K C]
 
-/-- Comparison of values at a point with support `Q`, read in the valuation subring of `κ(Q)`
-through which the point factors. -/
+/-- Comparison of values at a point with support {lean}`Q`, read in the valuation subring of
+$`\kappa(Q)` through which the point factors. -/
 private theorem valuation_le_iff_of_comap_eq {Q : Ideal C} [Q.IsPrime] {w : Spv C}
     {w' : Spv Q.ResidueField} (hw : comap (algebraMap C Q.ResidueField) w' = w) (x y : C) :
     w.valuation x ≤ w.valuation y ↔
@@ -77,9 +86,10 @@ private theorem valuation_le_iff_of_comap_eq {Q : Ideal C} [Q.IsPrime] {w : Spv 
   rw [← hw, valuation_le_iff, comap_vle, ← valuation_le_iff]
   exact Valuation.isEquiv_valuation_valuationSubring _ _ _
 
-/-- **Separating points with a common support.** For a finite set `s` of points of `Spv C` over a
-point `vK` of `Spv K` and an ideal `Q`, there is a family `ε` such that, among the points of `s`
-with support `Q`, each `ε w` is nonzero at `w` and strictly larger at `w` than every `ε w'`. -/
+/-- *Separating points with a common support.* For a finite set {lean}`s` of points of {lean}`Spv C`
+over a point {lean}`vK` of {lean}`Spv K` and an ideal {lean}`Q`, there is a family $`\varepsilon`
+such that, among the points of {lean}`s` with support {lean}`Q`, each $`\varepsilon w` is nonzero at
+$`w` and strictly larger at $`w` than every $`\varepsilon w'`. -/
 private theorem exists_valuation_ne_zero_and_lt (vK : Spv K) (s : Finset (Spv C))
     (hs : ∀ w ∈ s, comap (algebraMap K C) w = vK) (Q : Ideal C) :
     ∃ ε : Spv C → C, ∀ w ∈ s, w.supp = Q → w.valuation (ε w) ≠ 0 ∧
@@ -130,8 +140,8 @@ private theorem exists_valuation_ne_zero_and_lt (vK : Spv K) (s : Finset (Spv C)
       Function.surjInv_eq hsurj, (he _ (hmem hw' hw'Q)).1, not_le]
     exact (he _ (hmem hw hwQ)).2 _ (hmem hw' hw'Q) fun h ↦ hne (hρinj hw'Q hwQ h)
 
-/-- **The fibre bound over a field.** Points of `Spv C` over a common point of `Spv K` number at
-most the dimension of `C` over `K`. -/
+/-- *The fibre bound over a field.* Points of {lean}`Spv C` over a common point of {lean}`Spv K`
+number at most the dimension of {lean}`C` over {lean}`K`. -/
 private theorem card_le_finrank (vK : Spv K) (s : Finset (Spv C))
     (hs : ∀ w ∈ s, comap (algebraMap K C) w = vK) : s.card ≤ Module.finrank K C := by
   classical
@@ -181,9 +191,9 @@ private theorem card_le_finrank (vK : Spv K) (s : Finset (Spv C))
         exact mul_ne_zero (hδ0 w.property) (hε _ w.val w.property rfl).1
   simpa using hli.fintype_card_le_finrank
 
-/-- **The fibre bound over a field.** For a finite `K`-algebra `C`, the number of points of `Spv C`
-over a point of `Spv K` is at most the dimension of `C` over `K`. (These points form a finite set
-by `finite_preimage_comap_singleton`.) -/
+/-- *The fibre bound over a field.* For a finite {lean}`K`-algebra {lean}`C`, the number of points
+of {lean}`Spv C` over a point of {lean}`Spv K` is at most the dimension of {lean}`C` over {lean}`K`.
+(These points form a finite set by {forward}`finite_preimage_comap_singleton`.) -/
 theorem ncard_preimage_comap_singleton_le_finrank (vK : Spv K) :
     (comap (algebraMap K C) ⁻¹' {vK}).ncard ≤ Module.finrank K C := by
   by_cases hfin : (comap (algebraMap K C) ⁻¹' {vK}).Finite
@@ -197,8 +207,9 @@ section Fibre
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
-/-- A point `w` of `Spv B` over `v ∈ Spv A` comes from a point of the fibre algebra
-`κ(supp v) ⊗[A] B` over the point of `κ(supp v)` given by `v`. -/
+/-- A point {lean}`w` of {lean}`Spv B` over {lean}`v` in {lean}`Spv A` comes from a point of the
+fibre algebra $`\kappa(\operatorname{supp}(v)) \otimes_{A} B` over the point of
+$`\kappa(\operatorname{supp}(v))` given by {lean}`v`. -/
 private theorem exists_comap_includeRight_eq (v : Spv A) {w : Spv B}
     (hw : comap (algebraMap A B) w = v) :
     ∃ W : Spv (v.supp.Fiber B),
@@ -232,7 +243,8 @@ private theorem exists_comap_includeRight_eq (v : Spv A) {w : Spv B}
 
 variable [Module.Finite A B]
 
-/-- Any finite set of points of `Spv B` over `v` has at most `dim κ(𝔭) ⊗[A] B` elements. -/
+/-- Any finite set of points of {lean}`Spv B` over {lean}`v` has at most
+$`\dim \kappa(\mathfrak{p}) \otimes_{A} B` elements. -/
 private theorem card_le_finrank_fiber (v : Spv A) (s : Finset (Spv B))
     (hs : ∀ w ∈ s, comap (algebraMap A B) w = v) :
     s.card ≤ Module.finrank v.supp.ResidueField (v.supp.Fiber B) := by
@@ -245,7 +257,7 @@ private theorem card_le_finrank_fiber (v : Spv A) (s : Finset (Spv B))
   obtain ⟨w, -, rfl⟩ := Finset.mem_image.mp hW'
   exact (hW w.val w.property).2
 
-/-- **The fibres of `Spv B → Spv A` are finite** for a finite `A`-algebra `B`. -/
+/-- *The fibres of {lean}`Spv B → Spv A` are finite* for a finite {lean}`A`-algebra {lean}`B`. -/
 theorem finite_preimage_comap_singleton (v : Spv A) :
     (comap (algebraMap A B) ⁻¹' {v}).Finite := by
   by_contra h
@@ -254,9 +266,10 @@ theorem finite_preimage_comap_singleton (v : Spv A) :
   have := card_le_finrank_fiber v s fun w hw ↦ hs hw
   omega
 
-/-- **The fibre bound for valuation spectra.** For a finite `A`-algebra `B`, the number of points
-of `Spv B` over a point `v` of `Spv A` with support `𝔭` is at most the dimension of the fibre
-algebra `κ(𝔭) ⊗[A] B` over `κ(𝔭)`. -/
+/-- *The fibre bound for valuation spectra.* For a finite {lean}`A`-algebra {lean}`B`, the number of
+points of {lean}`Spv B` over a point {lean}`v` of {lean}`Spv A` with support $`\mathfrak{p}` is at
+most the dimension of the fibre algebra $`\kappa(\mathfrak{p}) \otimes_{A} B` over
+$`\kappa(\mathfrak{p})`. -/
 theorem ncard_preimage_comap_singleton_le (v : Spv A) :
     (comap (algebraMap A B) ⁻¹' {v}).ncard ≤
       Module.finrank v.supp.ResidueField (v.supp.Fiber B) := by
@@ -264,8 +277,9 @@ theorem ncard_preimage_comap_singleton_le (v : Spv A) :
   rw [Set.ncard_eq_toFinset_card _ hfin]
   exact card_le_finrank_fiber v _ fun w hw ↦ by simpa using hw
 
-/-- **The fibre bound for a finite flat algebra.** For a finite flat `A`-algebra `B`, the number of
-points of `Spv B` over a point `v` of `Spv A` is at most the rank of `B` at the support of `v`. -/
+/-- *The fibre bound for a finite flat algebra.* For a finite flat {lean}`A`-algebra {lean}`B`, the
+number of points of {lean}`Spv B` over a point {lean}`v` of {lean}`Spv A` is at most the rank of
+{lean}`B` at the support of {lean}`v`. -/
 theorem ncard_preimage_comap_singleton_le_rankAtStalk [Module.Flat A B] (v : Spv A) :
     (comap (algebraMap A B) ⁻¹' {v}).ncard ≤ Module.rankAtStalk (R := A) B (suppFun v) := by
   have hv : suppFun v = ⟨v.supp, inferInstance⟩ := PrimeSpectrum.ext (suppFun_asIdeal v)

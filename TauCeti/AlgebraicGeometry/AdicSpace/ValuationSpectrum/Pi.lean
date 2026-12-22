@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuations on finite products of rings
 
-A point of the valuation spectrum of a finite product `∏ i, R i` of commutative rings is the
-pullback of a point of some factor `Spv (R i)` along the projection `∏ i, R i → R i`
-(`TauCeti.ValuationSpectrum.exists_comap_evalRingHom_eq`). Geometrically, `Spv (∏ i, R i)` is
-covered by the images of the `Spv (R i)`, as `Spec (∏ i, R i)` is the disjoint union of the
-`Spec (R i)`.
+A point of the valuation spectrum of a finite product $`\prod_i R(i)` of commutative rings is the
+pullback of a point of some factor $`\operatorname{Spv}(R(i))` along the projection
+$`\prod_i R(i) \to R(i)` ({forward}`TauCeti.ValuationSpectrum.exists_comap_evalRingHom_eq`).
+Geometrically, $`\operatorname{Spv}(\prod_i R(i))` is covered by the images of the
+$`\operatorname{Spv}(R(i))`, as $`\operatorname{Spec}(\prod_i R(i))` is the disjoint union of the
+$`\operatorname{Spec}(R(i))`.
 
-The support of `v` is a prime of `∏ i, R i`, so it is pulled back from a prime of some factor
-`R i` (`PrimeSpectrum.exists_comap_evalRingHom_eq`). In particular it contains the kernel of the
-projection onto `R i`, so `v` factors through that surjection
-(`TauCeti.ValuationSpectrum.range_comap_of_surjective`).
+The support of $`v` is a prime of $`\prod_i R(i)`, so it is pulled back from a prime of some factor
+$`R(i)` ({name}`PrimeSpectrum.exists_comap_evalRingHom_eq`). In particular it contains the kernel of
+the projection onto $`R(i)`, so $`v` factors through that surjection
+({name}`TauCeti.ValuationSpectrum.range_comap_of_surjective`).
 
 Finiteness of the index set matters: on an infinite product, a valuation can factor through the
 quotient by a nonprincipal ultrafilter and through no single factor.
@@ -34,9 +38,9 @@ namespace TauCeti.ValuationSpectrum
 
 variable {ι : Type*} {R : ι → Type*} [∀ i, CommRing (R i)]
 
-/-- **Points of the valuation spectrum of a finite product.** Every point of
-`Spv (∏ i, R i)` is pulled back from a point of `Spv (R i)` along the projection to some factor
-`R i`. -/
+/-- *Points of the valuation spectrum of a finite product.* Every point of {lean}`Spv (∀ i, R i)` is
+pulled back from a point of $`\operatorname{Spv}(R(i))` along the projection to some factor $`R(i)`.
+-/
 theorem exists_comap_evalRingHom_eq [Finite ι] (v : Spv (∀ i, R i)) :
     ∃ i, ∃ w : Spv (R i), comap (Pi.evalRingHom R i) w = v := by
   -- the support of `v` is pulled back from a prime of a single factor `R i`

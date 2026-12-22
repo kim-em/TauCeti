@@ -19,8 +19,10 @@ set_option doc.verso true
 
 This file provides Wedhorn's geometric universal property for morphisms of Huber pairs into any
 complete separated target Huber pair $`(B, B^+)`: a morphism $`f : (A, A^+) \to (B, B^+)` whose
-induced map on `Spa` lands in `R(T/s) ⊆ Spa(A, A⁺)` extends uniquely across the structure morphism
-`toCompletionLocHom : (A, A⁺) → (A⟨T/s⟩, A_U⁺)`, and the extension is adic whenever $`f` is adic.
+induced map on $`\operatorname{Spa}` lands in $`R(T/s) \subseteq \operatorname{Spa}(A, A^+)` extends
+uniquely across the structure morphism
+{name (full := TauCeti.Huber.PairOfDefinition.toCompletionLocHom)}`toCompletionLocHom`
+$`: (A, A^+) \to (A\langle T/s\rangle, A_U^+)`, and the extension is adic whenever $`f` is adic.
 
 See {module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProperty.Basic` for the
 ring-level geometric universal property, and
@@ -30,8 +32,9 @@ map between two rational localisations.
 ## Main definitions
 
 * {forward}`TauCeti.Huber.PairOfDefinition.pairHomOfForallSpaComapMemRationalSubset`: unique
-  extension of $`f : (A, A^+) \to (B, B^+)` across `toCompletionLocHom` when $`B` is complete and
-  separated and `Spa(f)` lands in $`R(T/s)`.
+  extension of $`f : (A, A^+) \to (B, B^+)` across
+  {name (full := TauCeti.Huber.PairOfDefinition.toCompletionLocHom)}`toCompletionLocHom` when $`B`
+  is complete and separated and $`\operatorname{Spa}(f)` lands in $`R(T/s)`.
 
 ## Main results
 
@@ -78,8 +81,10 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
 
 include hf in
 /-- *Wedhorn's Lemma 8.1 for morphisms of Huber pairs.* A morphism $`f : (A, A^+) \to (B, B^+)` into
-a complete separated Huber pair whose induced map on `Spa` lands in $`R(T/s)` extends uniquely
-across the structure morphism `toCompletionLocHom : (A, A⁺) → (A⟨T/s⟩, A_U⁺)`. -/
+a complete separated Huber pair whose induced map on $`\operatorname{Spa}` lands in $`R(T/s)`
+extends uniquely across the structure morphism
+{name (full := TauCeti.Huber.PairOfDefinition.toCompletionLocHom)}`toCompletionLocHom`
+$`: (A, A^+) \to (A\langle T/s\rangle, A_U^+)`. -/
 theorem existsUnique_pairHom_of_forall_spaComap_mem_rationalSubset :
     withLocHuber P T s S hden in
     ∃! g : Pair.Hom (rationalLocalizationPair P UA hP T s S hden) UB,
@@ -105,9 +110,10 @@ theorem existsUnique_pairHom_of_forall_spaComap_mem_rationalSubset :
         congrArg Pair.Hom.toRingHom hk
 
 include f hf in
-/-- *The Huber-pair morphism induced by a factorisation on `Spa`* (Wedhorn, Lemma 8.1): given
-$`f : (A, A^+) \to (B, B^+)` into a complete separated Huber pair with
-`Spa(f)(Spa(B, B⁺)) ⊆ R(T/s)`, the unique extension $`(A\langle T/s\rangle, A_U^+) \to (B, B^+)`. -/
+/-- *The Huber-pair morphism induced by a factorisation on $`\operatorname{Spa}`* (Wedhorn, Lemma
+8.1): given $`f : (A, A^+) \to (B, B^+)` into a complete separated Huber pair with
+$`\operatorname{Spa}(f)(\operatorname{Spa}(B, B^+)) \subseteq R(T/s)`, the unique extension
+$`(A\langle T/s\rangle, A_U^+) \to (B, B^+)`. -/
 noncomputable def pairHomOfForallSpaComapMemRationalSubset :
     withLocHuber P T s S hden in
     Pair.Hom (rationalLocalizationPair P UA hP T s S hden) UB :=

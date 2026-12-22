@@ -7,29 +7,32 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Flat
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction maps of the structure presheaf between rational opens are flat
 
-**Wedhorn's Proposition 8.30** for the structure presheaf: let `A` be a strongly noetherian Tate
-ring and `X = Spa(A, A⁺)`. For rational subsets `V ⊆ U` of `X`, the restriction map
-`𝒪_X(U) → 𝒪_X(V)` is flat.
+*Wedhorn's Proposition 8.30* for the structure presheaf: let $`A` be a strongly noetherian Tate ring
+and $`X = \operatorname{Spa}(A, A^+)`. For rational subsets $`V \subseteq U` of $`X`, the
+restriction map $`\mathcal{O}_X(U) \to \mathcal{O}_X(V)` is flat.
 
-On a rational open the presentation limit is the coordinate ring `A⟨T/s⟩`
-(`TauCeti.ValuationSpectrum.presentationLimitRationalIso`), and under these identifications the
-restriction map is the comparison map of Proposition 8.2(1)
-(`TauCeti.ValuationSpectrum.presentationLimitRationalIso_inv_comp_map_comp_hom`). That comparison
-map is flat by `TauCeti.ValuationSpectrum.flat_ringHomOfRationalSubsetSubset`, and flatness is
-unchanged by composing with isomorphisms.
+On a rational open the presentation limit is the coordinate ring $`A\langle T/s\rangle`
+({name}`TauCeti.ValuationSpectrum.presentationLimitRationalIso`), and under these identifications
+the restriction map is the comparison map of Proposition 8.2(1)
+({name}`TauCeti.ValuationSpectrum.presentationLimitRationalIso_inv_comp_map_comp_hom`). That
+comparison map is flat by {name}`TauCeti.ValuationSpectrum.flat_ringHomOfRationalSubsetSubset`, and
+flatness is unchanged by composing with isomorphisms.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.flat_presentationLimitMap`: the restriction map of the presentation
-  limit between rational opens is flat.
+* {forward}`TauCeti.ValuationSpectrum.flat_presentationLimitMap`: the restriction map of the
+  presentation limit between rational opens is flat.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 8.30.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 8.30.
 -/
 
 open CategoryTheory TauCeti.Huber TauCeti.Huber.PairOfDefinition
@@ -44,10 +47,11 @@ variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   {P : PairOfDefinition A}
 
 variable (Aplus : Subring A) in
-/-- **Wedhorn's Proposition 8.30 for the structure presheaf.** Over a strongly noetherian Tate ring
-`A`, let `p` and `q` be admissible presentations with `R(q) ⊆ R(p)` in `Spa(A, A⁺)`. Then the
-restriction map `𝒪_X(R(p)) → 𝒪_X(R(q))` of the presentation limit is flat, as a homomorphism of
-the underlying rings. -/
+/-- *Wedhorn's Proposition 8.30 for the structure presheaf.* Over a strongly noetherian Tate ring
+{lean}`A`, let {lean}`p` and {lean}`q` be admissible presentations with $`R(q) \subseteq R(p)` in
+$`\operatorname{Spa}(A, A^+)`. Then the restriction map
+$`\mathcal{O}_X(R(p)) \to \mathcal{O}_X(R(q))` of the presentation limit is flat, as a homomorphism
+of the underlying rings. -/
 theorem flat_presentationLimitMap [IsTateRing A] [IsStronglyNoetherian A]
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (p q : Presentation P)
     (hp : IsOpen (Ideal.span (p.num : Set A) : Set A))

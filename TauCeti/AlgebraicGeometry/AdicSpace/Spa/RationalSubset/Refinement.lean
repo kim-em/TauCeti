@@ -12,66 +12,79 @@ import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis
 import TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.Spectral
 import TauCeti.RingTheory.Huber.OpenIdeal
 import TauCeti.RingTheory.Valuation.ValuativeRel.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard rational refinements of covers of the adic spectrum
 
-**Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), Lemma 7.54**, which is Huber's Lemma 2.6.
+*Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), Lemma 7.54*, which is Huber's Lemma 2.6.
 
-A finite set `S` generating the unit ideal gives the *standard rational cover* `(R(S/f))_{f ∈ S}` of
-`Spa (A, A⁺)` (Corollary 7.53). Lemma 7.54 says that an open cover of the adic spectrum has a
-standard rational refinement: some `S` generating the unit ideal with every `R(S/f)` inside a member
-of the cover.
+A finite set $`S` generating the unit ideal gives the _standard rational cover_
+$`(R(S/f))_{f \in S}` of $`\operatorname{Spa}(A, A^+)` (Corollary 7.53). Lemma 7.54 says that an
+open cover of the adic spectrum has a standard rational refinement: some $`S` generating the unit
+ideal with every $`R(S/f)` inside a member of the cover.
 
-Huber's proof multiplies presentations together. Let rational subsets `R(Tᵢ/sᵢ)` cover
-`Spa (A, A⁺)`; since `Spa (A, A⁺)` is quasi-compact, finitely many of them suffice. Let `S` consist
-of the products `∏ᵢ tᵢ` with `tᵢ ∈ Tᵢ ∪ {sᵢ}` for every `i` and `tₖ = sₖ` for at least one `k`. For
-such a product, `R(S/∏ᵢ tᵢ) ⊆ R(Tₖ/sₖ)`. A point `v` of the left-hand side lies in some
-`R(Tₗ/sₗ)`, so putting `sₗ` in the `l`-th slot does not lower the value of the product at `v`. Once
-`sₗ` is in the `l`-th slot, the `k`-th slot may hold any `t ∈ Tₖ`, and comparing with `∏ᵢ tᵢ`
-bounds `v(t)` by `v(sₖ)`. No point kills all of `S`, so `S` generates the unit ideal by Corollary
-7.53.
+Huber's proof multiplies presentations together. Let rational subsets $`R(T_i/s_i)` cover
+$`\operatorname{Spa}(A, A^+)`; since $`\operatorname{Spa}(A, A^+)` is quasi-compact, finitely many
+of them suffice. Let $`S` consist of the products $`\prod_i t_i` with $`t_i \in T_i \cup \{s_i\}`
+for every $`i` and $`t_k = s_k` for at least one $`k`. For such a product,
+$`R(S/\prod_i t_i) \subseteq R(T_k/s_k)`. A point $`v` of the left-hand side lies in some
+$`R(T_l/s_l)`, so putting $`s_l` in the $`l`-th slot does not lower the value of the product at
+$`v`. Once $`s_l` is in the $`l`-th slot, the $`k`-th slot may hold any $`t \in T_k`, and comparing
+with $`\prod_i t_i` bounds $`v(t)` by $`v(s_k)`. No point kills all of $`S`, so $`S` generates the
+unit ideal by Corollary 7.53.
 
-That last step uses, at each point, an element of every `Tᵢ` that the point does not kill, which is
-automatic when every `Tᵢ` generates the unit ideal. In a Tate ring every open ideal is the unit
-ideal, so every rational subset has such a presentation. Over a general Huber ring a point need
-not have a rational neighbourhood inside the cover with numerators generating the unit ideal (in
-`Spa(ℤ_p, ℤ_p)` the generic point is open, and no such neighbourhood is contained in it). Instead,
-each point `x` is replaced by its restriction `x|cΓ_x` to its characteristic subgroup
-(`restrictToIdeal` along the unit ideal), a specialisation of `x` in `Spa (A, A⁺)` that lies in
-`Spv(A, A)`. Around a point of `Spv(A, A)` the denominator of a rational neighbourhood can be scaled
-to value at least `1` and `1` adjoined to its numerators, and the resulting rational subset also
-contains its generization `x`.
+That last step uses, at each point, an element of every $`T_i` that the point does not kill, which
+is automatic when every $`T_i` generates the unit ideal. In a Tate ring every open ideal is the unit
+ideal, so every rational subset has such a presentation. Over a general Huber ring a point need not
+have a rational neighbourhood inside the cover with numerators generating the unit ideal (in
+$`\operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)` the generic point is open, and no such
+neighbourhood is contained in it). Instead, each point $`x` is replaced by its restriction
+$`x|_{c\Gamma_x}` to its characteristic subgroup
+({name (full := TauCeti.ValuationSpectrum.restrictToIdeal)}`restrictToIdeal` along the unit ideal),
+a specialisation of $`x` in $`\operatorname{Spa}(A, A^+)` that lies in $`\operatorname{Spv}(A, A)`.
+Around a point of $`\operatorname{Spv}(A, A)` the denominator of a rational neighbourhood can be
+scaled to value at least $`1` and $`1` adjoined to its numerators, and the resulting rational subset
+also contains its generization $`x`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_span_eq_top_forall_rationalSubset_subset` : a cover of
-  `Spa (A, A⁺)` by rational subsets `R(Tᵢ/sᵢ)`, each `Tᵢ` generating the unit ideal, has a standard
-  rational refinement.
-* `ValuationSpectrum.exists_span_eq_top_forall_rationalSubset_subset_of_isOpen_of_iUnion_eq_univ`:
-  **Wedhorn Lemma 7.54** over a henselian Huber ring (for instance a complete Hausdorff one), for
-  an arbitrary open cover.
+* {forward}`TauCeti.ValuationSpectrum.exists_span_eq_top_forall_rationalSubset_subset` : a cover of
+  $`\operatorname{Spa}(A, A^+)` by rational subsets $`R(T_i/s_i)`, each $`T_i` generating the unit
+  ideal, has a standard rational refinement.
+* {forward (full := TauCeti.ValuationSpectrum.exists_span_eq_top_forall_rationalSubset_subset_of_isOpen_of_iUnion_eq_univ)}`ValuationSpectrum.exists_span_eq_top_forall_rationalSubset_subset_of_isOpen_of_iUnion_eq_univ`:
+  *Wedhorn Lemma 7.54* over a henselian Huber ring (for instance a complete Hausdorff one), for an
+  arbitrary open cover.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Corollary 7.53 and Lemma 7.54.
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217 (1994),
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Corollary 7.53 and Lemma
+  7.54.
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217 (1994),
   Lemma 2.6.
-* S. Morel, *Adic spaces*, lecture notes, Princeton, Proposition IV.2.3.3(i), whose proof supplies
+* S. Morel, _Adic spaces_, lecture notes, Princeton, Proposition IV.2.3.3(i), whose proof supplies
   the reduction of an arbitrary open cover to rational subsets with unit-ideal numerators, through
-  the minimal horizontal specialisation `x|cΓ_x` and Theorem I.4.2.4.
-* [AINTLIB](https://github.com/CBirkbeck/AINTLIB), branch `dev/adic-spaces`, at commit `37bbdaeb9`,
-  `projects/AdicSpaces/Adic spaces/WedhornCechAcyclicity.lean`, section "Lemma 7.54".
+  the minimal horizontal specialisation $`x|_{c\Gamma_x}` and Theorem I.4.2.4.
+* [AINTLIB](https://github.com/CBirkbeck/AINTLIB), branch
+  [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces), at commit
+  [37bbdaeb9][AINTLIB-37bbdae], [projects/AdicSpaces/Adic
+  spaces/WedhornCechAcyclicity.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9/projects/AdicSpaces/Adic%20spaces/WedhornCechAcyclicity.lean),
+  section "Lemma 7.54".
 
 ## Provenance
 
-AINTLIB (`github.com/CBirkbeck/AINTLIB` @ `37bbdaeb9`, Apache-2.0) carries out Huber's construction
-as `distinguishedProducts`, over a list of presentations each containing `1` among its numerators,
-and proves the refinement through the identity `R(P/∏ᵢ tᵢ) = ⋂ᵢ R(Tᵢ/tᵢ)` for the set `P` of all
-products. Here the presentations form an arbitrary family, cut down to a finite one by
-quasi-compactness, each numerator set is only assumed to generate the unit ideal, and the
-containment is proved directly by the two slot replacements described above; no AINTLIB code is
-copied.
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB] @ [37bbdaeb9][AINTLIB-37bbdae], Apache-2.0) carries
+out Huber's construction as its definition of distinguished products, over a list of presentations
+each containing $`1` among its numerators, and proves the refinement through the identity
+$`R(P/\prod_i t_i) = \bigcap_i R(T_i/t_i)` for the set $`P` of all products. Here the presentations
+form an arbitrary family, cut down to a finite one by quasi-compactness, each numerator set is only
+assumed to generate the unit ideal, and the containment is proved directly by the two slot
+replacements described above; no AINTLIB code is copied.
+
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
 -/
 
 public section
@@ -140,16 +153,17 @@ private theorem span_refinementProducts_eq_top [IsHuberRing A] [IsHenselian A] [
     rfl⟩, mt (mem_supp_iff v _).mp <| ValuativeRel.zero_vlt_prod_iff.mpr fun i _ ↦ ?_⟩
   grind [mem_rationalSubset_iff]
 
-/-- **A standard rational refinement of a rational cover.** This is Wedhorn Lemma 7.54 (Huber
-Lemma 2.6) for a cover of `Spa (A, A⁺)` by rational subsets `R(Tᵢ/sᵢ)` whose numerator sets `Tᵢ`
-generate the unit ideal: some finite `S` generating the unit ideal has every `R(S/f)`, `f ∈ S`,
-inside one of the `R(Tᵢ/sᵢ)`. The cover may be infinite, since `Spa (A, A⁺)` is quasi-compact. The
-`R(S/f)` cover `Spa (A, A⁺)` by `spa_eq_biUnion_rationalSubset_of_span_eq_top`, so they form a
-standard rational cover refining the given one.
+/-- *A standard rational refinement of a rational cover.* This is Wedhorn Lemma 7.54 (Huber Lemma
+2.6) for a cover of $`\operatorname{Spa}(A, A^+)` by rational subsets $`R(T_i/s_i)` whose numerator
+sets $`T_i` generate the unit ideal: some finite $`S` generating the unit ideal has every $`R(S/f)`,
+$`f \in S`, inside one of the $`R(T_i/s_i)`. The cover may be infinite, since
+$`\operatorname{Spa}(A, A^+)` is quasi-compact. The $`R(S/f)` cover $`\operatorname{Spa}(A, A^+)` by
+{name}`spa_eq_biUnion_rationalSubset_of_span_eq_top`, so they form a standard rational cover
+refining the given one.
 
-Wedhorn's rational subsets only ask the numerator ideals `Tᵢ · A` to be open, which is weaker.
-`exists_span_eq_top_forall_rationalSubset_subset_of_isOpen_of_iUnion_eq_univ` reduces an
-arbitrary open cover of `spa Aplus` to this case when `A` is a henselian Huber ring. -/
+Wedhorn's rational subsets only ask the numerator ideals $`T_i \cdot A` to be open, which is weaker.
+{forward}`exists_span_eq_top_forall_rationalSubset_subset_of_isOpen_of_iUnion_eq_univ` reduces an
+arbitrary open cover of {lean}`spa Aplus` to this case when {lean}`A` is a henselian Huber ring. -/
 theorem exists_span_eq_top_forall_rationalSubset_subset [IsHuberRing A] [IsHenselian A]
     (Aplus : Subring A) (hplus : IsRingOfIntegralElements Aplus) {ι : Type*} {T : ι → Finset A}
     {s : ι → A} (hT : ∀ i, Ideal.span (T i : Set A) = ⊤)
@@ -171,18 +185,19 @@ theorem exists_span_eq_top_forall_rationalSubset_subset [IsHuberRing A] [IsHense
   obtain ⟨σ, hσ, ⟨k, hk⟩, rfl⟩ := mem_refinementProducts.mp hf
   exact ⟨k, rationalSubset_refinementProducts_subset Aplus hcov' hσ hk⟩
 
-/-- **Wedhorn Lemma 7.54** (Huber Lemma 2.6): over a henselian Huber ring, for instance a complete
-Hausdorff one, every open cover of `Spa (A, A⁺)` has a standard rational refinement, a finite `S`
-generating the unit ideal with every `R(S/f)`, `f ∈ S`, inside a member of the cover. The `R(S/f)`
-cover `Spa (A, A⁺)` by `spa_eq_biUnion_rationalSubset_of_span_eq_top`.
+/-- *Wedhorn Lemma 7.54* (Huber Lemma 2.6): over a henselian Huber ring, for instance a complete
+Hausdorff one, every open cover of $`\operatorname{Spa}(A, A^+)` has a standard rational refinement,
+a finite $`S` generating the unit ideal with every $`R(S/f)`, $`f \in S`, inside a member of the
+cover. The $`R(S/f)` cover $`\operatorname{Spa}(A, A^+)` by
+{name}`spa_eq_biUnion_rationalSubset_of_span_eq_top`.
 
-A point `x` need not have a rational neighbourhood inside the cover whose numerators generate the
-unit ideal. Its restriction `r(x) = x|cΓ_x` to the characteristic subgroup, the restriction
-`restrictToIdeal` along the unit ideal, does: `r(x)` lies again in `Spa (A, A⁺)` and has full
-characteristic group, so around it the denominator of a rational neighbourhood can be scaled to
-value at least `1` and `1` added to the numerators. The resulting rational subset also contains
-`x`, of which `r(x)` is a specialisation, and `exists_span_eq_top_forall_rationalSubset_subset`
-refines the cover by these subsets. -/
+A point $`x` need not have a rational neighbourhood inside the cover whose numerators generate the
+unit ideal. Its restriction $`r(x) = x|_{c\Gamma_x}` to the characteristic subgroup, the restriction
+{name}`restrictToIdeal` along the unit ideal, does: $`r(x)` lies again in
+$`\operatorname{Spa}(A, A^+)` and has full characteristic group, so around it the denominator of a
+rational neighbourhood can be scaled to value at least $`1` and $`1` added to the numerators. The
+resulting rational subset also contains $`x`, of which $`r(x)` is a specialisation, and
+{name}`exists_span_eq_top_forall_rationalSubset_subset` refines the cover by these subsets. -/
 theorem exists_span_eq_top_forall_rationalSubset_subset_of_isOpen_of_iUnion_eq_univ
     [IsHuberRing A] [IsHenselian A] (Aplus : Subring A) (hplus : IsRingOfIntegralElements Aplus)
     {ι : Type*} (V : ι → Set (spa Aplus)) (hV : ∀ i, IsOpen (V i)) (hcov : ⋃ i, V i = Set.univ) :

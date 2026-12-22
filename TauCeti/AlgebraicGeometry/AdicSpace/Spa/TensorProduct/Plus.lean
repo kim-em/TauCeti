@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.HuberPair
 public import TauCeti.RingTheory.Huber.TensorProduct.Plus
 
+set_option doc.verso true
+
 /-!
 # Changing plus rings in completed tensor spectra
 
@@ -20,7 +22,7 @@ regardless of rank, and requires neither sheafiness nor completeness of the inpu
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, §2.4,
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, §2.4,
   Definition 2.4.3 and (2.4.3.1).
 -/
 

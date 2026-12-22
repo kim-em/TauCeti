@@ -10,42 +10,48 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.CompletedRationalSubset
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Point
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Iterated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presentation limit on a rational subset of a rational localisation
 
-Let `U = R(T/s)` be a rational subset of `Spa(A, A⁺)`, let `B = A⟨T/s⟩` with structure map
-`ρ : A → B` and plus ring `A_U⁺`, and let `j : Spa(B, A_U⁺) → Spa(A, A⁺)` be induced by `ρ`.
-Wedhorn's Remark 8.4 identifies `𝒪_X(V)` with `𝒪_U(j⁻¹(V))` for every rational `V ⊆ U`, compatibly
-with restriction. This file proves that statement for `presentationLimit`, the limit indexed by
-admissible presentations, when `A⁺` consists of power-bounded elements.
+Let $`U = R(T/s)` be a rational subset of $`\operatorname{Spa}(A, A^+)`, let
+$`B = A\langle T/s\rangle` with structure map $`\rho : A \to B` and plus ring $`A_U^+`, and let
+$`j : \operatorname{Spa}(B, A_U^+) \to \operatorname{Spa}(A, A^+)` be induced by $`\rho`. Wedhorn's
+Remark 8.4 identifies $`\mathcal{O}_X(V)` with $`\mathcal{O}_U(j^{-1}(V))` for every rational
+$`V \subseteq U`, compatibly with restriction. This file proves that statement for
+{name}`TauCeti.ValuationSpectrum.presentationLimit`, the limit indexed by admissible presentations,
+when $`A^+` consists of power-bounded elements.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.presentationLimitLocIso` : the isomorphism
-  `presentationLimit Aplus V ≅ presentationLimit A_U⁺ j⁻¹(V)` for a rational `V ⊆ R(T/s)`, where
-  `j⁻¹(V)` is `TauCeti.ValuationSpectrum.locOpensComap`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitLocIso` : the isomorphism
+  $`\operatorname{presentationLimit}(A^+, V) \cong \operatorname{presentationLimit}(A_U^+, j^{-1}(V))`
+  for a rational $`V \subseteq R(T/s)`, where $`j^{-1}(V)` is
+  {name}`TauCeti.ValuationSpectrum.locOpensComap`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.presentationLimitMap_comp_presentationLimitLocIso_hom` : these
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitMap_comp_presentationLimitLocIso_hom` : these
   isomorphisms commute with the restriction maps.
-* `TauCeti.ValuationSpectrum.presentationLimitLocIso_hom_comp_πToPresentation` : followed by a
-  projection, these isomorphisms are a projection followed by any map compatible with the
-  structure maps from `A`.
-* `TauCeti.ValuationSpectrum.presentationLimitLocIso_hom_presentationLimitMap_apply` and
-  `TauCeti.ValuationSpectrum.bijective_presentationLimitLocIso_hom` : the same, and bijectivity,
-  read on sections.
-* `TauCeti.ValuationSpectrum.exists_iso_presentationLimitPresheaf_locOpensComap` : the same
-  isomorphisms, read on `presentationLimitPresheaf` over all rational `V ⊆ R(T/s)` at once, commute
-  with restriction.
-* `TauCeti.ValuationSpectrum.comap_presentationLimitLocIso_rationalLocalizationPoint` : read on
-  rational coordinate rings, these isomorphisms match the points determined by `y` and by `j(y)`.
-  This is what makes the stalk valuations compatible with Remark 8.4.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitLocIso_hom_comp_πToPresentation` : followed
+  by a projection, these isomorphisms are a projection followed by any map compatible with the
+  structure maps from $`A`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitLocIso_hom_presentationLimitMap_apply` and
+  {forward}`TauCeti.ValuationSpectrum.bijective_presentationLimitLocIso_hom` : the same, and
+  bijectivity, read on sections.
+* {forward}`TauCeti.ValuationSpectrum.exists_iso_presentationLimitPresheaf_locOpensComap` : the same
+  isomorphisms, read on {name}`TauCeti.ValuationSpectrum.presentationLimitPresheaf` over all
+  rational $`V \subseteq R(T/s)` at once, commute with restriction.
+* {forward}`TauCeti.ValuationSpectrum.comap_presentationLimitLocIso_rationalLocalizationPoint` :
+  read on rational coordinate rings, these isomorphisms match the points determined by $`y` and by
+  $`j(y)`. This is what makes the stalk valuations compatible with Remark 8.4.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 8.4 and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 8.4 and
   Proposition 8.2.
 -/
 
@@ -62,7 +68,7 @@ variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (S : Type v) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
   (hden : HasDenominatorPower P T s S)
 
-/-! ### A presentation of `V` refining `(T, s)` -/
+/-! ### A presentation of $`V` refining $`(T, s)` -/
 
 -- A rational `V ⊆ R(T/s)` is presented by the common refinement of `(T, s)` with any admissible
 -- presentation of `V`; the common refinement refines `(T, s)` with cofactor that presentation's
@@ -81,7 +87,7 @@ private theorem exists_presentation_refining (hT : IsOpen (Ideal.span (T : Set A
   rw [Presentation.commonRefinement_num]
   exact P.isOpen_span_insert_mul_insert hT hT'
 
-/-! ### The presentation over `A⟨T/s⟩` -/
+/-! ### The presentation over $`A\langle T/s\rangle` -/
 
 open scoped Classical in
 -- The presentation `(ρ(T''), ρ(s''))` of a rational subset of `Spa (A⟨T/s⟩, A_U⁺)`, where
@@ -323,12 +329,14 @@ private theorem presentationLimitMap_comp_presentationLimitLocIsoAux_hom
 
 /-! ### Wedhorn's Remark 8.4 -/
 
-/-- **Wedhorn's Remark 8.4, for the presentation limit.** Let `B = A⟨T/s⟩` with plus ring `A_U⁺`,
-where `T` spans an open ideal and `A⁺` consists of power-bounded elements. For a rational open
-`V ⊆ R(T/s)` of `Spa(A, A⁺)`, the limit over the presentations inside `V` is isomorphic to the
-limit, over `B`, of the presentations inside the pullback `locOpensComap P Aplus T s S hden V`.
+/-- *Wedhorn's Remark 8.4, for the presentation limit.* Let $`B = A\langle T/s\rangle` with plus
+ring $`A_U^+`, where {lean}`T` spans an open ideal and $`A^+` consists of power-bounded elements.
+For a rational open $`V \subseteq R(T/s)` of $`\operatorname{Spa}(A, A^+)`, the limit over the
+presentations inside {lean}`V` is isomorphic to the limit, over $`B`, of the presentations inside
+the pullback {lean}`locOpensComap P Aplus T s S hden V`.
 
-It commutes with the restriction maps: `presentationLimitMap_comp_presentationLimitLocIso_hom`.
+It commutes with the restriction maps:
+{forward}`presentationLimitMap_comp_presentationLimitLocIso_hom`.
 -/
 noncomputable def presentationLimitLocIso (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) (V : Opens ↥(spa Aplus))
@@ -342,8 +350,8 @@ noncomputable def presentationLimitLocIso (hAplus : ∀ ⦃a⦄, a ∈ Aplus →
   presentationLimitLocIsoAux P Aplus T s S hden hAplus
     (exists_presentation_refining P Aplus T s hT hV hVW).choose_spec
 
-/-- **Transport of `presentationLimitLocIso` along an equality of rational opens**: the
-isomorphisms at two equal opens `V = V'` agree up to the transports of the two presentation limits
+/-- *Transport of {name}`presentationLimitLocIso` along an equality of rational opens*: the
+isomorphisms at two equal opens $`V = V'` agree up to the transports of the two presentation limits
 along that equality. -/
 theorem presentationLimitLocIso_hom_congr (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) {V V' : Opens ↥(spa Aplus)} (e : V = V')
@@ -359,9 +367,11 @@ theorem presentationLimitLocIso_hom_congr (hAplus : ∀ ⦃a⦄, a ∈ Aplus →
   subst e
   simp
 
-/-- **Wedhorn's Remark 8.4 is natural in `V`.** For rational opens `V' ⊆ V ⊆ R(T/s)`, the
-isomorphisms `presentationLimitLocIso` at `V` and at `V'` carry the restriction map of `V' ⊆ V`
-over `A` to the restriction map of `locOpensComap … V' ⊆ locOpensComap … V` over `A⟨T/s⟩`. -/
+/-- *Wedhorn's Remark 8.4 is natural in {lean}`V`.* For rational opens
+$`V' \subseteq V \subseteq R(T/s)`, the isomorphisms {name}`presentationLimitLocIso` at {lean}`V`
+and at {lean}`V'` carry the restriction map of $`V' \subseteq V` over {lean}`A` to the restriction
+map of $`\operatorname{locOpensComap}(\ldots, V') \subseteq \operatorname{locOpensComap}(\ldots, V)`
+over $`A\langle T/s\rangle`. -/
 theorem presentationLimitMap_comp_presentationLimitLocIso_hom
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (hT : IsOpen (Ideal.span (T : Set A) : Set A))
     {V V' : Opens ↥(spa Aplus)} (hV : V ∈ spaRationalOpens Aplus)
@@ -415,12 +425,14 @@ private theorem presentationLimitLocIsoAux_hom_comp_πToPresentation
     toCompletionLocTopHom_comp_homOfRationalSubsetSubset_assoc,
     Presentation.toCompletionLocTopHom_comp_eqToHom_hom (presentationIndexRestrict_obj_pres _ m)]
 
-/-- **Wedhorn's Remark 8.4 on projections.** For a rational open `V ⊆ R(T/s)`, an index `i` of
-`V` and an index `m` of its pullback `locOpensComap P Aplus T s S hden V`, the isomorphism
-`presentationLimitLocIso` followed by the projection to `A⟨T/s⟩⟨m⟩` is the projection to `A⟨i⟩`
-followed by any morphism `f : A⟨i⟩ → A⟨T/s⟩⟨m⟩` compatible with the structure maps from `A`. Such
-an `f` exists when `R(m)` lies over `R(i)`, for instance
-`TauCeti.Huber.PairOfDefinition.Presentation.mapHomOfSubset`. -/
+/-- *Wedhorn's Remark 8.4 on projections.* For a rational open $`V \subseteq R(T/s)`, an index
+{lean}`i` of {lean}`V` and an index {lean}`m` of its pullback
+{lean}`locOpensComap P Aplus T s S hden V`, the isomorphism {name}`presentationLimitLocIso` followed
+by the projection to $`A\langle T/s\rangle\langle m\rangle` is the projection to
+$`A\langle i\rangle` followed by any morphism
+$`f : A\langle i\rangle \to A\langle T/s\rangle\langle m\rangle` compatible with the structure maps
+from {lean}`A`. Such an {lean}`f` exists when $`R(m)` lies over $`R(i)`, for instance
+{name}`TauCeti.Huber.PairOfDefinition.Presentation.mapHomOfSubset`. -/
 theorem presentationLimitLocIso_hom_comp_πToPresentation
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (hT : IsOpen (Ideal.span (T : Set A) : Set A))
     {V : Opens ↥(spa Aplus)} (hV : V ∈ spaRationalOpens Aplus) (hVW : V ≤ spaBasicOpen Aplus T s)
@@ -440,8 +452,9 @@ theorem presentationLimitLocIso_hom_comp_πToPresentation
           presentationLimitπToPresentation Aplus V i ≫ f :=
   presentationLimitLocIsoAux_hom_comp_πToPresentation P Aplus T s S hden hAplus _ i
 
-/-- **Wedhorn's Remark 8.4 is natural in `V`, on sections.** This is
-`presentationLimitMap_comp_presentationLimitLocIso_hom` evaluated at a section `x` over `V`. -/
+/-- *Wedhorn's Remark 8.4 is natural in {lean}`V`, on sections.* This is
+{name}`presentationLimitMap_comp_presentationLimitLocIso_hom` evaluated at a section {lean}`x` over
+{lean}`V`. -/
 theorem presentationLimitLocIso_hom_presentationLimitMap_apply
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (hT : IsOpen (Ideal.span (T : Set A) : Set A))
     {V V' : Opens ↥(spa Aplus)} (hV : V ∈ spaRationalOpens Aplus)
@@ -458,8 +471,8 @@ theorem presentationLimitLocIso_hom_presentationLimitMap_apply
   ConcreteCategory.congr_hom (presentationLimitMap_comp_presentationLimitLocIso_hom P Aplus T s S
     hden hAplus hT hV hV' hVW h) x
 
-/-- **Wedhorn's Remark 8.4 is a bijection on sections**: `presentationLimitLocIso` at a rational
-open `V ⊆ R(T/s)`, applied to sections. -/
+/-- *Wedhorn's Remark 8.4 is a bijection on sections*: {name}`presentationLimitLocIso` at a rational
+open $`V \subseteq R(T/s)`, applied to sections. -/
 theorem bijective_presentationLimitLocIso_hom (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) {V : Opens ↥(spa Aplus)}
     (hV : V ∈ spaRationalOpens Aplus) (hVW : V ≤ spaBasicOpen Aplus T s) :
@@ -473,9 +486,10 @@ theorem bijective_presentationLimitLocIso_hom (hAplus : ∀ ⦃a⦄, a ∈ Aplus
     Function.RightInverse.surjective
       (presentationLimitLocIso P Aplus T s S hden hAplus hT V hV hVW).inv_hom_id_apply⟩
 
-/-- **Wedhorn's Remark 8.4 as isomorphisms of sections commuting with restriction.** For the
-rational opens `V ⊆ R(T/s)` of `Spa(A, A⁺)`, the presentation-limit sections over `V` are isomorphic
-to those of `Spa(A⟨T/s⟩, A_U⁺)` over `locOpensComap P Aplus T s S hden V`, and these
+/-- *Wedhorn's Remark 8.4 as isomorphisms of sections commuting with restriction.* For the rational
+opens $`V \subseteq R(T/s)` of $`\operatorname{Spa}(A, A^+)`, the presentation-limit sections over
+$`V` are isomorphic to those of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` over
+$`\operatorname{locOpensComap}(P, \mathit{Aplus}, T, s, S, \mathit{hden}, V)`, and these
 isomorphisms commute with the restriction maps. -/
 theorem exists_iso_presentationLimitPresheaf_locOpensComap
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
@@ -588,11 +602,13 @@ private theorem comap_locPresentationIso_rationalLocalizationPoint (hP : P.ringO
   rw [rationalLocalizationPoint_def, rationalLocalizationPoint_def, comap_hom_comap_hom,
     map_locPresentationIso_hom P T s S hden hle, ← comap_hom_comap_hom, CommRingCat.hom_ofHom, hpt]
 
-/-- **Wedhorn's Remark 8.4 matches the points of the rational coordinate rings.** Let
-`V ⊆ R(T/s)` be a rational open of `Spa(A, A⁺)` presented by `p`, let `q` present its pullback
-`j⁻¹(V)` to `Spa(A⟨T/s⟩, A_U⁺)`, and let `y ∈ j⁻¹(V)`. The ring map
-`A⟨p⟩ ≅ 𝒪_X(V) ≅ 𝒪_U(j⁻¹(V)) ≅ A⟨T/s⟩⟨q⟩` induced by `presentationLimitLocIso` pulls the point of
-`A⟨T/s⟩⟨q⟩` determined by `y` back to the point of `A⟨p⟩` determined by `j(y)`. -/
+/-- *Wedhorn's Remark 8.4 matches the points of the rational coordinate rings.* Let
+$`V \subseteq R(T/s)` be a rational open of $`\operatorname{Spa}(A, A^+)` presented by {lean}`p`,
+let {lean}`q` present its pullback $`j^{-1}(V)` to
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`, and let $`y \in j^{-1}(V)`. The ring map
+$`A\langle p\rangle \cong \mathcal{O}_X(V) \cong \mathcal{O}_U(j^{-1}(V)) \cong A\langle T/s\rangle\langle q\rangle`
+induced by {name}`presentationLimitLocIso` pulls the point of $`A\langle T/s\rangle\langle q\rangle`
+determined by {lean}`y` back to the point of $`A\langle p\rangle` determined by $`j(y)`. -/
 theorem comap_presentationLimitLocIso_rationalLocalizationPoint
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (hP : P.ringOfDefinition ≤ Aplus)
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) {V : Opens ↥(spa Aplus)}

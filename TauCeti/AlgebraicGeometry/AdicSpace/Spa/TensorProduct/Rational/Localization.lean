@@ -13,61 +13,81 @@ public import TauCeti.RingTheory.Huber.TensorProduct.Rational.Pair
 public import TauCeti.RingTheory.Huber.TensorProduct.Rational.Presentation
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.PlusComparison
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational localisations and adic spectra of completed tensor products
 
-Let `f : (A, A⁺) → (B, B⁺)` and `g : (A, A⁺) → (C, C⁺)` be adic morphisms of Huber pairs,
-`(D, D⁺) = (B, B⁺) ⊗̂_A (C, C⁺)` their completed tensor product, and `p_B`, `p_C` the maps on `Spa`
-induced by `inl` and `inr`. Given rational subsets `W = R(T₀/s₀) ⊆ Spa(A, A⁺)`,
-`U = R(T/s) ⊆ Spa(B, B⁺)` and `V = R(T'/s') ⊆ Spa(C, C⁺)` with `Spa(f)(U) ⊆ W` and
-`Spa(g)(V) ⊆ W`, this file establishes (without completeness, Hausdorffness or sheafiness
-hypotheses):
+Let $`f : (A, A^+) \to (B, B^+)` and $`g : (A, A^+) \to (C, C^+)` be adic morphisms of Huber pairs,
+$`(D, D^+) = (B, B^+) \hat{\otimes}_A (C, C^+)` their completed tensor product, and $`p_B`, $`p_C`
+the maps on $`\operatorname{Spa}` induced by
+{forward_lean (ns := TauCeti.Huber.Pair.completedTensor)}`inl` and
+{forward_lean (ns := TauCeti.Huber.Pair.completedTensor)}`inr`. Given rational subsets
+$`W = R(T_0/s_0) \subseteq \operatorname{Spa}(A, A^+)`,
+$`U = R(T/s) \subseteq \operatorname{Spa}(B, B^+)` and
+$`V = R(T'/s') \subseteq \operatorname{Spa}(C, C^+)` with $`\operatorname{Spa}(f)(U) \subseteq W`
+and $`\operatorname{Spa}(g)(V) \subseteq W`, this file establishes (without completeness,
+Hausdorffness or sheafiness hypotheses):
 
-1. **Comparison of completed rational-localisation pairs** (`completedTensor.rationalRingEquiv`,
-   `completedTensor.isHomeomorph_rationalRingEquiv`, `completedTensor.map_plus_rationalRingEquiv`,
-   `completedTensor.rationalRingEquiv_toCompletion_tmul`): along `O(W) → O(U)` and `O(W) → O(V)`,
-   for presentations `b` on `B` and `c` on `C` whose numerator finsets `b.num` and `c.num` generate
-   open ideals, and any presentation `d` of `p_B⁻¹(U) ∩ p_C⁻¹(V)` on `D`,
-   `O(U) ⊗̂_{O(W)} O(V) ≃+* O_D(d)` topologically and on rings of integral elements, sending
-   `ρ_B(b) ⊗ₜ ρ_C(c)` to `ρ_D(b ⊗ₜ c)`.
-2. **Homeomorphism and rational-subset bijection on `Spa`**
-   (`completedTensor.rationalSpaHomeomorph`, `completedTensor.rationalSpaHomeomorph_val`,
-   `completedTensor.bijOn_preimage_rationalSpaHomeomorph_spaRationalFamily`):
-   `Spa(O(U) ⊗̂_{O(W)} O(V)) ≃ₜ ↥(p_B⁻¹(U) ∩ p_C⁻¹(V))`, bijecting rational subsets of
-   `Spa(D, D⁺)` inside `p_B⁻¹(U) ∩ p_C⁻¹(V)` onto `spaRationalFamily`.
+1. *Comparison of completed rational-localisation pairs*
+   ({forward (full := TauCeti.Huber.Pair.completedTensor.rationalRingEquiv)}`completedTensor.rationalRingEquiv`,
+   {forward (full := TauCeti.Huber.Pair.completedTensor.isHomeomorph_rationalRingEquiv)}`completedTensor.isHomeomorph_rationalRingEquiv`,
+   {forward (full := TauCeti.Huber.Pair.completedTensor.map_plus_rationalRingEquiv)}`completedTensor.map_plus_rationalRingEquiv`,
+   {forward (full := TauCeti.Huber.Pair.completedTensor.rationalRingEquiv_toCompletion_tmul)}`completedTensor.rationalRingEquiv_toCompletion_tmul`):
+   along $`O(W) \to O(U)` and $`O(W) \to O(V)`, for presentations $`b` on $`B` and $`c` on $`C`
+   whose numerator finsets $`\operatorname{num}(b)` and $`\operatorname{num}(c)` generate open
+   ideals, and any presentation $`d` of $`p_B^{-1}(U) \cap p_C^{-1}(V)` on $`D`,
+   $`O(U) \hat{\otimes}_{O(W)} O(V) \simeq_{+*} O_D(d)` topologically and on rings of integral
+   elements, sending $`\rho_B(b) \otimes \rho_C(c)` to $`\rho_D(b \otimes c)`.
+2. *Homeomorphism and rational-subset bijection on $`\operatorname{Spa}`*
+   ({forward (full := TauCeti.Huber.Pair.completedTensor.rationalSpaHomeomorph)}`completedTensor.rationalSpaHomeomorph`,
+   {forward (full := TauCeti.Huber.Pair.completedTensor.rationalSpaHomeomorph_val)}`completedTensor.rationalSpaHomeomorph_val`,
+   {forward (full := TauCeti.Huber.Pair.completedTensor.bijOn_preimage_rationalSpaHomeomorph_spaRationalFamily)}`completedTensor.bijOn_preimage_rationalSpaHomeomorph_spaRationalFamily`):
+   $`\operatorname{Spa}(O(U) \hat{\otimes}_{O(W)} O(V)) \simeq_{t} p_B^{-1}(U) \cap p_C^{-1}(V)`,
+   bijecting rational subsets of $`\operatorname{Spa}(D, D^+)` inside
+   $`p_B^{-1}(U) \cap p_C^{-1}(V)` onto
+   {name (full := TauCeti.ValuationSpectrum.spaRationalFamily)}`spaRationalFamily`.
 
-See `TauCeti.AlgebraicGeometry.AdicSpace.Spa.TensorProduct.Rational.Basic` for the preimage and
-rational-intersection formulas.
+See {module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.TensorProduct.Rational.Basic` for the preimage
+and rational-intersection formulas.
 
 ## Main definitions
 
-* `TauCeti.Huber.Pair.completedTensor.rationalRingEquiv`: topological ring equivalence
-  `O(U) ⊗̂_{O(W)} O(V) ≃+* O_D(d)`.
-* `TauCeti.Huber.Pair.completedTensor.rationalSpaHomeomorph`: induced homeomorphism
-  `Spa(O(U) ⊗̂_{O(W)} O(V)) ≃ₜ ↥(p_B⁻¹(U) ∩ p_C⁻¹(V))`.
+* {forward}`TauCeti.Huber.Pair.completedTensor.rationalRingEquiv`: topological ring equivalence
+  $`O(U) \hat{\otimes}_{O(W)} O(V) \simeq_{+*} O_D(d)`.
+* {forward}`TauCeti.Huber.Pair.completedTensor.rationalSpaHomeomorph`: induced homeomorphism
+  $`\operatorname{Spa}(O(U) \hat{\otimes}_{O(W)} O(V)) \simeq_{t} p_B^{-1}(U) \cap p_C^{-1}(V)`.
 
 ## Main results
 
-* `TauCeti.Huber.Pair.completedTensor.isHomeomorph_rationalRingEquiv`,
-  `map_plus_rationalRingEquiv`, `rationalRingEquiv_inl_toCompletionLoc`,
-  `rationalRingEquiv_inr_toCompletionLoc`, `rationalRingEquiv_symm_toCompletionLoc_inl`,
-  `rationalRingEquiv_symm_toCompletionLoc_inr`, `rationalRingEquiv_toCompletion_tmul`, and
-  `rationalSubset_interPresentation_eq`: topological, plus-ring, generator, pure-tensor, and
-  presentation-comparison properties of `rationalRingEquiv`.
-* `TauCeti.Huber.Pair.completedTensor.rationalSpaHomeomorph_eq_trans`,
-  `rationalSpaHomeomorph_val`, and `bijOn_preimage_rationalSpaHomeomorph_spaRationalFamily`:
+* {forward}`TauCeti.Huber.Pair.completedTensor.isHomeomorph_rationalRingEquiv`,
+  {forward (full := TauCeti.Huber.Pair.completedTensor.map_plus_rationalRingEquiv)}`map_plus_rationalRingEquiv`,
+  {forward (full := TauCeti.Huber.Pair.completedTensor.rationalRingEquiv_inl_toCompletionLoc)}`rationalRingEquiv_inl_toCompletionLoc`,
+  {forward (full := TauCeti.Huber.Pair.completedTensor.rationalRingEquiv_inr_toCompletionLoc)}`rationalRingEquiv_inr_toCompletionLoc`,
+  {forward (full := TauCeti.Huber.Pair.completedTensor.rationalRingEquiv_symm_toCompletionLoc_inl)}`rationalRingEquiv_symm_toCompletionLoc_inl`,
+  {forward (full := TauCeti.Huber.Pair.completedTensor.rationalRingEquiv_symm_toCompletionLoc_inr)}`rationalRingEquiv_symm_toCompletionLoc_inr`,
+  {forward (full := TauCeti.Huber.Pair.completedTensor.rationalRingEquiv_toCompletion_tmul)}`rationalRingEquiv_toCompletion_tmul`,
+  and
+  {forward (full := TauCeti.Huber.Pair.completedTensor.rationalSubset_interPresentation_eq)}`rationalSubset_interPresentation_eq`:
+  topological, plus-ring, generator, pure-tensor, and presentation-comparison properties of
+  {forward (full := TauCeti.Huber.Pair.completedTensor.rationalRingEquiv)}`rationalRingEquiv`.
+* {forward}`TauCeti.Huber.Pair.completedTensor.rationalSpaHomeomorph_eq_trans`,
+  {forward (full := TauCeti.Huber.Pair.completedTensor.rationalSpaHomeomorph_val)}`rationalSpaHomeomorph_val`,
+  and
+  {forward (full := TauCeti.Huber.Pair.completedTensor.bijOn_preimage_rationalSpaHomeomorph_spaRationalFamily)}`bijOn_preimage_rationalSpaHomeomorph_spaRationalFamily`:
   decomposition, valuation pullback formula, and rational-subset bijection for
-  `rationalSpaHomeomorph`.
+  {forward (full := TauCeti.Huber.Pair.completedTensor.rationalSpaHomeomorph)}`rationalSpaHomeomorph`.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.4, after Definition 2.4.12.
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217 (1994),
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217 (1994),
   §1, Lemma 1.5(ii) and §3, Proposition 3.7.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §7.5, Lemma 7.46(3) and §8.1,
-  Lemma 8.1 and Proposition 8.2.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §7.5, Lemma 7.46(3) and
+  §8.1, Lemma 8.1 and Proposition 8.2.
 -/
 
 public section
@@ -189,8 +209,8 @@ variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
 
 omit [IsHuberRing A] in
 include hb hc hd in
-/-- The rational subset presented by `interPresentation` equals that of any presentation `d` of
-`p_B⁻¹(U) ∩ p_C⁻¹(V)`. -/
+/-- The rational subset presented by {name}`interPresentation` equals that of any presentation
+{lean}`d` of $`p_B^{-1}(U) \cap p_C^{-1}(V)`. -/
 theorem completedTensor.rationalSubset_interPresentation_eq
     [inst : DecidableEq (CompletedTensor A B C)] :
     rationalSubset (UB.completedTensor A UC).plus
@@ -210,10 +230,13 @@ theorem completedTensor.rationalSubset_interPresentation_eq
     interPresentation_den] using h
 
 include hb hc hd in
-/-- **Topological ring isomorphism `O(U) ⊗̂_{O(W)} O(V) ≃+* O_D(d)`** for presentations `a`, `b`,
-`c` of `W ⊆ Spa(A, A⁺)`, `U ⊆ Spa(B, B⁺)`, `V ⊆ Spa(C, C⁺)` with `b.num` and `c.num` generating open
-ideals in `B` and `C`, `Spa(f)(U) ⊆ W`, `Spa(g)(V) ⊆ W`, and any presentation `d` on
-`D = B ⊗̂_A C` representing `p_B⁻¹(U) ∩ p_C⁻¹(V)`. -/
+/-- *Topological ring isomorphism $`O(U) \hat{\otimes}_{O(W)} O(V) \simeq_{+*} O_D(d)`* for
+presentations {lean}`a`, {lean}`b`, {lean}`c` of $`W \subseteq \operatorname{Spa}(A, A^+)`,
+$`U \subseteq \operatorname{Spa}(B, B^+)`, $`V \subseteq \operatorname{Spa}(C, C^+)` with
+{lean}`b.num` and {lean}`c.num` generating open ideals in {lean}`B` and {lean}`C`,
+$`\operatorname{Spa}(f)(U) \subseteq W`, $`\operatorname{Spa}(g)(V) \subseteq W`, and any
+presentation {lean}`d` on $`D = B \hat{\otimes}_A C` representing $`p_B^{-1}(U) \cap p_C^{-1}(V)`.
+-/
 noncomputable def completedTensor.rationalRingEquiv :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     CompletedTensor (Completion (Localization.Away a.den))
@@ -237,7 +260,7 @@ noncomputable def completedTensor.rationalRingEquiv :
       d₀.num d₀.den _ d₀.hasDenominatorPower d.num d.den _ d.hasDenominatorPower
       (completedTensor.rationalSubset_interPresentation_eq PB UB b hb PC UC c hc PD d hd))
 
-/-- `completedTensor.rationalRingEquiv` is continuous. -/
+/-- {name}`completedTensor.rationalRingEquiv` is continuous. -/
 theorem completedTensor.continuous_rationalRingEquiv :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     Continuous (completedTensor.rationalRingEquiv PA UA hPA a PB UB hPB b hb PC UC hPC c hc
@@ -252,7 +275,7 @@ theorem completedTensor.continuous_rationalRingEquiv :
           PC c.num c.den _ c.hasDenominatorPower PD _ d₀.hasDenominatorPower).comp
         (continuous_completionLocBaseEquiv PA a.num a.den _ a.hasDenominatorPower _ _ _ _ _ _))
 
-/-- The inverse of `completedTensor.rationalRingEquiv` is continuous. -/
+/-- The inverse of {name}`completedTensor.rationalRingEquiv` is continuous. -/
 theorem completedTensor.continuous_rationalRingEquiv_symm :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     Continuous (completedTensor.rationalRingEquiv PA UA hPA a PB UB hPB b hb PC UC hPC c hc
@@ -268,7 +291,7 @@ theorem completedTensor.continuous_rationalRingEquiv_symm :
       (continuous_presentationRingEquivOfEq_symm PD (UB.completedTensor A UC).plus _
         d₀.num d₀.den _ d₀.hasDenominatorPower d.num d.den _ d.hasDenominatorPower _)
 
-/-- `completedTensor.rationalRingEquiv` is a homeomorphism. -/
+/-- {name}`completedTensor.rationalRingEquiv` is a homeomorphism. -/
 theorem completedTensor.isHomeomorph_rationalRingEquiv :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     IsHomeomorph (completedTensor.rationalRingEquiv PA UA hPA a PB UB hPB b hb PC UC hPC c hc
@@ -281,8 +304,8 @@ theorem completedTensor.isHomeomorph_rationalRingEquiv :
           PD d f g hf_alg hg_alg hf hg hd⟩
 
 include hPD in
-/-- `completedTensor.rationalRingEquiv` carries the completed tensor plus ring of `O(U)` and
-`O(V)` over `O(W)` onto `completedPlusSubring` of `d`. -/
+/-- {name}`completedTensor.rationalRingEquiv` carries the completed tensor plus ring of $`O(U)` and
+$`O(V)` over $`O(W)` onto {name}`completedPlusSubring` of {lean}`d`. -/
 theorem completedTensor.map_plus_rationalRingEquiv :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     (((locPairPres PB UB hPB b).completedTensor (Completion (Localization.Away a.den))
@@ -304,7 +327,8 @@ theorem completedTensor.map_plus_rationalRingEquiv :
       (UB.completedTensor A UC).isRingOfIntegralElements.isPowerBounded_of_mem
       d₀.num d₀.den _ d₀.hasDenominatorPower d.num d.den _ d.hasDenominatorPower _
 
-/-- `completedTensor.rationalRingEquiv` sends `inl(ρ_B(x))` to `ρ_D(inl(x))`. -/
+/-- {name}`completedTensor.rationalRingEquiv` sends $`\operatorname{inl}(\rho_B(x))` to
+$`\rho_D(\operatorname{inl}(x))`. -/
 @[simp] theorem completedTensor.rationalRingEquiv_inl_toCompletionLoc (x : B) :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     completedTensor.rationalRingEquiv PA UA hPA a PB UB hPB b hb PC UC hPC c hc PD d f g
@@ -325,7 +349,8 @@ theorem completedTensor.map_plus_rationalRingEquiv :
         (presentationRingEquivOfEq_coe_comp_toCompletionLoc PD (UB.completedTensor A UC).plus _
           d₀.num d₀.den _ d₀.hasDenominatorPower d.num d.den _ d.hasDenominatorPower _) _
 
-/-- `completedTensor.rationalRingEquiv` sends `inr(ρ_C(y))` to `ρ_D(inr(y))`. -/
+/-- {name}`completedTensor.rationalRingEquiv` sends $`\operatorname{inr}(\rho_C(y))` to
+$`\rho_D(\operatorname{inr}(y))`. -/
 @[simp] theorem completedTensor.rationalRingEquiv_inr_toCompletionLoc (y : C) :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     completedTensor.rationalRingEquiv PA UA hPA a PB UB hPB b hb PC UC hPC c hc PD d f g
@@ -346,7 +371,9 @@ theorem completedTensor.map_plus_rationalRingEquiv :
         (presentationRingEquivOfEq_coe_comp_toCompletionLoc PD (UB.completedTensor A UC).plus _
           d₀.num d₀.den _ d₀.hasDenominatorPower d.num d.den _ d.hasDenominatorPower _) _
 
-/-- The inverse of `completedTensor.rationalRingEquiv` sends `ρ_D(inl(x))` to `inl(ρ_B(x))`. -/
+/-- The inverse of {name}`completedTensor.rationalRingEquiv` sends $`\rho_D(\operatorname{inl}(x))`
+to $`\operatorname{inl}(\rho_B(x))`.
+-/
 @[simp] theorem completedTensor.rationalRingEquiv_symm_toCompletionLoc_inl (x : B) :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     (completedTensor.rationalRingEquiv PA UA hPA a PB UB hPB b hb PC UC hPC c hc PD d f g
@@ -370,7 +397,9 @@ theorem completedTensor.map_plus_rationalRingEquiv :
     simp only [RingHom.comp_apply, RingHom.coe_coe, toCompletionLoc_apply] at hpres
     rw [hpres, completionLocEquiv_symm_toCompletionLoc_inl, completionLocBaseEquiv_symm_inl]
 
-/-- The inverse of `completedTensor.rationalRingEquiv` sends `ρ_D(inr(y))` to `inr(ρ_C(y))`. -/
+/-- The inverse of {name}`completedTensor.rationalRingEquiv` sends $`\rho_D(\operatorname{inr}(y))`
+to $`\operatorname{inr}(\rho_C(y))`.
+-/
 @[simp] theorem completedTensor.rationalRingEquiv_symm_toCompletionLoc_inr (y : C) :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     (completedTensor.rationalRingEquiv PA UA hPA a PB UB hPB b hb PC UC hPC c hc PD d f g
@@ -394,8 +423,8 @@ theorem completedTensor.map_plus_rationalRingEquiv :
     simp only [RingHom.comp_apply, RingHom.coe_coe, toCompletionLoc_apply] at hpres
     rw [hpres, completionLocEquiv_symm_toCompletionLoc_inr, completionLocBaseEquiv_symm_inr]
 
-/-- **Pure-tensor coefficient formula for `completedTensor.rationalRingEquiv`**:
-`e(ρ_B(x) ⊗ₜ ρ_C(y)) = ρ_D(x ⊗ₜ y)`. -/
+/-- *Pure-tensor coefficient formula for {name}`completedTensor.rationalRingEquiv`*:
+$`e(\rho_B(x) \otimes \rho_C(y)) = \rho_D(x \otimes y)`. -/
 theorem completedTensor.rationalRingEquiv_toCompletion_tmul (x : B) (y : C) :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     completedTensor.rationalRingEquiv PA UA hPA a PB UB hPB b hb PC UC hPC c hc PD d f g
@@ -412,8 +441,10 @@ theorem completedTensor.rationalRingEquiv_toCompletion_tmul (x : B) (y : C) :
       completedTensor.rationalRingEquiv_inr_toCompletionLoc, ← Completion.coe_mul]
 
 include hb hc hPD hd in
-/-- **Homeomorphism `Spa(O(U) ⊗̂_{O(W)} O(V)) ≃ₜ ↥(p_B⁻¹(U) ∩ p_C⁻¹(V))`** pulling valuations back
-along `e⁻¹ ∘ ρ_D` (Huber 1994, Lemma 1.5(ii); Wedhorn, Proposition 8.2(2)). -/
+/-- *Homeomorphism
+$`\operatorname{Spa}(O(U) \hat{\otimes}_{O(W)} O(V)) \simeq_{t} p_B^{-1}(U) \cap p_C^{-1}(V)`*
+pulling valuations back along $`e^{-1} \circ \rho_D` (Huber 1994, Lemma 1.5(ii); Wedhorn,
+Proposition 8.2(2)). -/
 noncomputable def completedTensor.rationalSpaHomeomorph :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     spa ((locPairPres PB UB hPB b).completedTensor (Completion (Localization.Away a.den))
@@ -429,8 +460,9 @@ noncomputable def completedTensor.rationalSpaHomeomorph :
         d.hasDenominatorPower)).trans
       (Homeomorph.setCongr hd)
 
-/-- `completedTensor.rationalSpaHomeomorph` is the composite of `spaHomeomorphOfRingEquiv`,
-`spaCompletedLocalizationHomeomorph`, and `Homeomorph.setCongr`. -/
+/-- {name}`completedTensor.rationalSpaHomeomorph` is the composite of
+{name}`spaHomeomorphOfRingEquiv`, {name}`spaCompletedLocalizationHomeomorph`, and
+{name}`Homeomorph.setCongr`. -/
 theorem completedTensor.rationalSpaHomeomorph_eq_trans :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     completedTensor.rationalSpaHomeomorph PA UA hPA a PB UB hPB b hb PC UC hPC c hc
@@ -445,7 +477,8 @@ theorem completedTensor.rationalSpaHomeomorph_eq_trans :
           d.hasDenominatorPower)).trans
         (Homeomorph.setCongr hd) := (rfl)
 
-/-- `completedTensor.rationalSpaHomeomorph` pulls valuations back along `e.symm ∘ ρ_D`. -/
+/-- {name}`completedTensor.rationalSpaHomeomorph` pulls valuations back along
+$`e^{-1} \circ \rho_D`. -/
 @[simp] theorem completedTensor.rationalSpaHomeomorph_val :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     ∀ v : spa ((locPairPres PB UB hPB b).completedTensor (Completion (Localization.Away a.den))
@@ -467,8 +500,9 @@ theorem completedTensor.rationalSpaHomeomorph_eq_trans :
       ← ValuationSpectrum.comap_comp]
 
 include hd_open in
-/-- Preimage under `completedTensor.rationalSpaHomeomorph` bijects rational subsets of `Spa(D, D⁺)`
-contained in `p_B⁻¹(U) ∩ p_C⁻¹(V)` onto `spaRationalFamily` of `Spa(O(U) ⊗̂_{O(W)} O(V))`. -/
+/-- Preimage under {name}`completedTensor.rationalSpaHomeomorph` bijects rational subsets of
+$`\operatorname{Spa}(D, D^+)` contained in $`p_B^{-1}(U) \cap p_C^{-1}(V)` onto
+{name}`spaRationalFamily` of $`\operatorname{Spa}(O(U) \hat{\otimes}_{O(W)} O(V))`. -/
 theorem completedTensor.bijOn_preimage_rationalSpaHomeomorph_spaRationalFamily :
     withRationalCtx PA UA hPA a PB UB hPB b PC UC hPC c PD d f g hf_alg hg_alg hf hg in
     Set.BijOn (fun Z : Set (spa (UB.completedTensor A UC).plus) ↦

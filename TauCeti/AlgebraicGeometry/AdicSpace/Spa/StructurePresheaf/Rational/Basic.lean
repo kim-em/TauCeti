@@ -8,61 +8,79 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.PresentationIndependence
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Basic
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The presentation limit on a rational open is `A⟨T/s⟩`
+# The presentation limit on a rational open is $`A\langle T/s\rangle`
 
-Wedhorn §8.1 defines `𝒪_X(V)` for an open `V ⊆ Spa(A,A⁺)` as the limit of `A⟨T/s⟩` over the
-rational subsets `R(T/s) ⊆ V`, and states that on a rational open `U = R(T/s)` this limit is
-`A_U = A⟨T/s⟩` again. This file proves that statement for `presentationLimit`, the limit indexed by
-admissible presentations: when `A⁺` consists of power-bounded elements, the projection of
-`presentationLimit Aplus R(T/s)` at the presentation `(T, s)` itself is an isomorphism, and under
-these isomorphisms the restriction maps of `presentationLimitPresheaf` between rational opens are
-the comparison maps of Wedhorn's Proposition 8.2(1).
+Wedhorn §8.1 defines $`\mathcal{O}_X(V)` for an open $`V \subseteq \operatorname{Spa}(A, A^+)` as
+the limit of $`A\langle T/s\rangle` over the rational subsets $`R(T/s) \subseteq V`, and states that
+on a rational open $`U = R(T/s)` this limit is $`A_U = A\langle T/s\rangle` again. This file proves
+that statement for {name (full := TauCeti.ValuationSpectrum.presentationLimit)}`presentationLimit`,
+the limit indexed by admissible presentations: when $`A^+` consists of power-bounded elements, the
+projection of $`\operatorname{presentationLimit}(A^+, R(T/s))` at the presentation $`(T, s)` itself
+is an isomorphism, and under these isomorphisms the restriction maps of
+{name (full := TauCeti.ValuationSpectrum.presentationLimitPresheaf)}`presentationLimitPresheaf`
+between rational opens are the comparison maps of Wedhorn's Proposition 8.2(1).
 
 ## The argument
 
-For a containment `R(T'/s') ⊆ R(T/s)` there is a unique continuous homomorphism
-`A⟨T/s⟩ → A⟨T'/s'⟩` compatible with the structure maps from `A`
-(`existsUnique_continuous_ringHom_of_rationalSubset_subset`); `homOfRationalSubsetSubset` is it as
-a morphism of `CompleteSeparatedTopCommRingCat`. Uniqueness makes these maps functorial, and
-identifies every restriction map of a refinement with one of them.
+For a containment $`R(T'/s') \subseteq R(T/s)` there is a unique continuous homomorphism
+$`A\langle T/s\rangle \to A\langle T'/s'\rangle` compatible with the structure maps from $`A`
+({name (full := TauCeti.ValuationSpectrum.existsUnique_continuous_ringHom_of_rationalSubset_subset)}`existsUnique_continuous_ringHom_of_rationalSubset_subset`);
+{name (full := TauCeti.ValuationSpectrum.homOfRationalSubsetSubset)}`homOfRationalSubsetSubset` is
+it as a morphism of
+{forward_lean (ns := TauCeti.Huber.PairOfDefinition.Presentation)}`CompleteSeparatedTopCommRingCat`.
+Uniqueness makes these maps functorial, and identifies every restriction map of a refinement with
+one of them.
 
-If `V ⊆ R(T/s)` and `(T, s)` is an index of `V`, the comparison maps out of `A⟨T/s⟩` form a cone
-over the diagram of `V`, which gives an inverse to the projection at `(T, s)`. That the projection
-is also injective comes from the key identity `presentationLimitπ_eq_π_comp`: the projection at any
-index `j` factors through the projection at any index `i` with `R(j) ⊆ R(i)`. To prove it, pass to
-the common refinement `k` of `i` and `j`, which presents `R(i) ∩ R(j) = R(j)`. The restriction map
-`A_j → A_k` is then a split monomorphism, since the comparison map back is a left inverse.
+If $`V \subseteq R(T/s)` and $`(T, s)` is an index of $`V`, the comparison maps out of
+$`A\langle T/s\rangle` form a cone over the diagram of $`V`, which gives an inverse to the
+projection at $`(T, s)`. That the projection is also injective comes from the key identity
+{forward (full := TauCeti.ValuationSpectrum.presentationLimitπ_eq_π_comp)}`presentationLimitπ_eq_π_comp`:
+the projection at any index $`j` factors through the projection at any index $`i` with
+$`R(j) \subseteq R(i)`. To prove it, pass to the common refinement $`k` of $`i` and $`j`, which
+presents $`R(i) \cap R(j) = R(j)`. The restriction map $`A_j \to A_k` is then a split monomorphism,
+since the comparison map back is a left inverse.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocObjHom` : the structure map
-  `A → A⟨p⟩` as a morphism of `CompleteSeparatedTopCommRingCat`.
-* `TauCeti.ValuationSpectrum.homOfRationalSubsetSubset` : the comparison morphism
-  `A⟨T/s⟩ ⟶ A⟨T'/s'⟩` of a containment `R(T'/s') ⊆ R(T/s)`.
-* `TauCeti.ValuationSpectrum.presentationLimitRationalIso` : the isomorphism
-  `presentationLimit Aplus R(T/s) ≅ A⟨T/s⟩` for an admissible presentation `(T, s)`.
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocObjHom` : the structure map
+  $`A \to A\langle p\rangle` as a morphism of
+  {forward_lean (ns := TauCeti.Huber.PairOfDefinition.Presentation)}`CompleteSeparatedTopCommRingCat`.
+* {name}`TauCeti.ValuationSpectrum.homOfRationalSubsetSubset` : the comparison morphism
+  $`A\langle T/s\rangle \longrightarrow A\langle T'/s'\rangle` of a containment
+  $`R(T'/s') \subseteq R(T/s)`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitRationalIso` : the isomorphism
+  $`\operatorname{presentationLimit}(A^+, R(T/s)) \cong A\langle T/s\rangle` for an admissible
+  presentation $`(T, s)`.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocObjHom_comp_completionLocObjHom`
-  and `TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocObjHom_comp_restrictionHom` :
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocObjHom_comp_completionLocObjHom`
+  and
+  {forward}`TauCeti.Huber.PairOfDefinition.Presentation.toCompletionLocObjHom_comp_restrictionHom` :
   comparison and restriction morphisms commute with the structure maps.
-* `TauCeti.ValuationSpectrum.restrictionHom_eq_homOfRationalSubsetSubset` : the restriction
+* {name}`TauCeti.ValuationSpectrum.restrictionHom_eq_homOfRationalSubsetSubset` : the restriction
   morphism of a refinement is the comparison morphism of the containment it induces.
-* `TauCeti.ValuationSpectrum.presentationLimitπ_eq_π_comp` : projections of the limit factor
-  through each other along comparison morphisms.
-* `TauCeti.ValuationSpectrum.isIso_presentationLimitπ` : the projection at an index whose
-  rational subset contains `V` is an isomorphism.
-* `TauCeti.ValuationSpectrum.bijective_presentationLimitRationalIso_hom` : sections over `R(p)`
-  are in bijection with `A⟨p⟩`, read through the isomorphism and the equality transport.
-* `TauCeti.ValuationSpectrum.presentationLimitRationalIso_inv_comp_map_comp_hom` : between rational
-  opens, the restriction maps of `presentationLimitPresheaf` are the comparison morphisms.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitπ_eq_π_comp` : projections of the limit
+  factor through each other along comparison morphisms.
+* {forward}`TauCeti.ValuationSpectrum.isIso_presentationLimitπ` : the projection at an index whose
+  rational subset contains $`V` is an isomorphism.
+* {forward}`TauCeti.ValuationSpectrum.bijective_presentationLimitRationalIso_hom` : sections over
+  $`R(p)` are in bijection with $`A\langle p\rangle`, read through the isomorphism and the equality
+  transport.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitRationalIso_inv_comp_map_comp_hom` : between
+  rational opens, the restriction maps of
+  {name (full := TauCeti.ValuationSpectrum.presentationLimitPresheaf)}`presentationLimitPresheaf`
+  are the comparison morphisms.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1 and Proposition 8.2(1).
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1 and Proposition
+  8.2(1).
 -/
 
 open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
@@ -78,8 +96,8 @@ variable {A : Type v} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTop
 
 /-! ### The structure maps as morphisms -/
 
-/-- **The structure map `A → A⟨p⟩`** of a presentation, as a morphism of
-`CompleteSeparatedTopCommRingCat` out of the complete Hausdorff ring `A`. -/
+/-- *The structure map $`A \to A\langle p\rangle`* of a presentation, as a morphism of
+{name}`CompleteSeparatedTopCommRingCat` out of the complete Hausdorff ring {lean}`A`. -/
 noncomputable def Presentation.toCompletionLocObjHom
     (p : Presentation P) : CompleteSeparatedTopCommRingCat.of A ⟶ p.completionLocObj := by
   let _ := locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -92,9 +110,9 @@ noncomputable def Presentation.toCompletionLocObjHom
         TopCommRingCat.of (UniformSpace.Completion (Localization.Away p.den))) ≫
     eqToHom (completionLocObj_obj P p.num p.den _ p.hasDenominatorPower).symm)
 
-/-- The underlying morphism of `Presentation.toCompletionLocObjHom` is the structure map
-`toCompletionLoc`, transported across `CompleteSeparatedTopCommRingCat.of_obj` and
-`completionLocObj_obj`. -/
+/-- The underlying morphism of {name}`Presentation.toCompletionLocObjHom` is the structure map
+{name}`toCompletionLoc`, transported across {name}`CompleteSeparatedTopCommRingCat.of_obj` and
+{name}`completionLocObj_obj`. -/
 @[simp]
 theorem Presentation.toCompletionLocObjHom_hom (p : Presentation P) :
     letI := locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -108,9 +126,9 @@ theorem Presentation.toCompletionLocObjHom_hom (p : Presentation P) :
       eqToHom (completionLocObj_obj P p.num p.den _ p.hasDenominatorPower).symm :=
   (rfl)
 
-/-- The structure map `A → A⟨p⟩` as a morphism of commutative rings, followed by the comparison
-of `A⟨p⟩` with its object in `CompleteSeparatedTopCommRingCat`, is the underlying ring morphism of
-`Presentation.toCompletionLocObjHom`. -/
+/-- The structure map $`A \to A\langle p\rangle` as a morphism of commutative rings, followed by the
+comparison of $`A\langle p\rangle` with its object in {name}`CompleteSeparatedTopCommRingCat`, is
+the underlying ring morphism of {name}`Presentation.toCompletionLocObjHom`. -/
 theorem Presentation.ofHom_toCompletionLoc_comp_completionLocObjCommRingCatIso_inv
     (p : Presentation P) :
     letI := locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -129,9 +147,9 @@ theorem Presentation.ofHom_toCompletionLoc_comp_completionLocObjCommRingCatIso_i
   -- `CompleteSeparatedTopCommRingCat.of_obj`, which holds by `rfl`.
   rfl
 
-/-- **Comparison morphisms over `A` commute with the structure maps**: a continuous ring
-homomorphism `A⟨p⟩ → A⟨q⟩` compatible with the structure maps from `A`, as a morphism, carries the
-structure morphism of `p` to that of `q`. -/
+/-- *Comparison morphisms over {lean}`A` commute with the structure maps*: a continuous ring
+homomorphism $`A\langle p\rangle \to A\langle q\rangle` compatible with the structure maps from
+{lean}`A`, as a morphism, carries the structure morphism of {lean}`p` to that of {lean}`q`. -/
 theorem Presentation.toCompletionLocObjHom_comp_completionLocObjHom
     (p q : Presentation P) :
     letI := locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -172,8 +190,9 @@ theorem Presentation.toCompletionLocObjHom_comp_completionLocObjHom
   change (eqToHom _ ≫ F ≫ eqToHom _) ≫ eqToHom _ ≫ G ≫ eqToHom _ = eqToHom _ ≫ H ≫ eqToHom _
   simp [reassoc_of% hH]
 
-/-- **Restriction commutes with the structure maps**: the restriction morphism
-`A⟨p⟩ → A⟨q⟩` of a refinement `p ≤ q` carries the structure morphism of `p` to that of `q`. -/
+/-- *Restriction commutes with the structure maps*: the restriction morphism
+$`A\langle p\rangle \to A\langle q\rangle` of a refinement $`p \le q` carries the structure morphism
+of {lean}`p` to that of {lean}`q`. -/
 @[reassoc (attr := simp)]
 theorem Presentation.toCompletionLocObjHom_comp_restrictionHom
     {p q : Presentation P} (h : p ≤ q) :
@@ -197,9 +216,9 @@ variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 variable {Aplus : Subring A} {V : Opens ↥(spa Aplus)}
 
-/-- **Projections factor through comparison morphisms**: if `R(j) ⊆ R(i)` for two indices of `V`,
-the projection of the limit at `j` is the projection at `i` followed by the comparison morphism
-`A⟨i⟩ → A⟨j⟩`. -/
+/-- *Projections factor through comparison morphisms*: if $`R(j) \subseteq R(i)` for two indices of
+{lean}`V`, the projection of the limit at {lean}`j` is the projection at {lean}`i` followed by the
+comparison morphism $`A\langle i\rangle \to A\langle j\rangle`. -/
 theorem presentationLimitπ_eq_π_comp (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (i j : PresentationIndex (P := P) Aplus V)
     (h : rationalSubset Aplus j.pres.num j.pres.den ⊆ rationalSubset Aplus i.pres.num i.pres.den) :
@@ -232,8 +251,8 @@ theorem presentationLimitπ_eq_π_comp (hAplus : ∀ ⦃a⦄, a ∈ Aplus → Is
           Category.assoc, restrictionHom_eq_homOfRationalSubsetSubset Aplus hAplus,
           homOfRationalSubsetSubset_comp]
 
-/-- **The projection at an index whose rational subset contains `V` is an isomorphism**: then
-`R(i) = V`, and the limit over the presentations inside `V` is `A⟨i⟩`. -/
+/-- *The projection at an index whose rational subset contains {lean}`V` is an isomorphism*: then
+$`R(i) = V`, and the limit over the presentations inside {lean}`V` is $`A\langle i\rangle`. -/
 theorem isIso_presentationLimitπ (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (i : PresentationIndex (P := P) Aplus V) (hV : V ≤ spaBasicOpen Aplus i.pres.num i.pres.den) :
     IsIso (presentationLimitπToPresentation Aplus V i) := by
@@ -261,10 +280,11 @@ theorem isIso_presentationLimitπ (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPower
     exact homOfRationalSubsetSubset_self Aplus hAplus _
 
 variable (Aplus) in
-/-- **The presentation limit on a rational open is its coordinate ring**: for an admissible
-presentation `p`, the limit over the presentations inside `R(p)` is isomorphic to `A⟨p⟩` by the
-projection at `p` itself (`presentationLimitRationalIso_hom`). This is Wedhorn §8.1's
-`𝒪_X(U) = A_U`, stated for `presentationLimit`. -/
+/-- *The presentation limit on a rational open is its coordinate ring*: for an admissible
+presentation {lean}`p`, the limit over the presentations inside $`R(p)` is isomorphic to
+$`A\langle p\rangle` by the projection at {lean}`p` itself
+({forward}`presentationLimitRationalIso_hom`). This is Wedhorn §8.1's $`\mathcal{O}_X(U) = A_U`,
+stated for {name}`presentationLimit`. -/
 noncomputable def presentationLimitRationalIso (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (p : Presentation P) (hp : IsOpen (Ideal.span (p.num : Set A) : Set A)) :
     presentationLimit (P := P) Aplus (spaBasicOpen Aplus p.num p.den) ≅ p.completionLocObj :=
@@ -273,7 +293,8 @@ noncomputable def presentationLimitRationalIso (hAplus : ∀ ⦃a⦄, a ∈ Aplu
   asIso (presentationLimitπToPresentation Aplus _ ⟨p, hp, le_rfl⟩)
 
 variable (Aplus) in
-/-- The isomorphism `presentationLimitRationalIso` is the projection at the presentation itself. -/
+/-- The isomorphism {name}`presentationLimitRationalIso` is the projection at the presentation
+itself. -/
 @[simp]
 theorem presentationLimitRationalIso_hom (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (p : Presentation P) (hp : IsOpen (Ideal.span (p.num : Set A) : Set A)) :
@@ -283,8 +304,8 @@ theorem presentationLimitRationalIso_hom (hAplus : ∀ ⦃a⦄, a ∈ Aplus → 
   (rfl)
 
 variable (Aplus) in
-/-- The inverse of `presentationLimitRationalIso`, followed by the projection at an index `j`, is
-the comparison morphism `A⟨p⟩ → A⟨j⟩`. -/
+/-- The inverse of {name}`presentationLimitRationalIso`, followed by the projection at an index
+{lean}`j`, is the comparison morphism $`A\langle p\rangle \to A\langle j\rangle`. -/
 @[simp]
 theorem presentationLimitRationalIso_inv_comp_π (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (p : Presentation P) (hp : IsOpen (Ideal.span (p.num : Set A) : Set A))
@@ -296,9 +317,9 @@ theorem presentationLimitRationalIso_inv_comp_π (hAplus : ∀ ⦃a⦄, a ∈ Ap
   exact presentationLimitπ_eq_π_comp hAplus _ j _
 
 variable (Aplus) in
-/-- Read through `presentationLimitRationalIso` and the transport along the equality of objects
-`completionLocObj_obj`, sections of the presentation limit over `R(p)` are in bijection with the
-elements of the completed rational localisation `A⟨p⟩`. -/
+/-- Read through {name}`presentationLimitRationalIso` and the transport along the equality of
+objects {name}`completionLocObj_obj`, sections of the presentation limit over $`R(p)` are in
+bijection with the elements of the completed rational localisation $`A\langle p\rangle`. -/
 theorem bijective_presentationLimitRationalIso_hom
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (p : Presentation P)
     (hp : IsOpen (Ideal.span (p.num : Set A) : Set A)) :
@@ -322,10 +343,10 @@ theorem homOfRationalSubsetSubset_comp_eqToHom
   rw [eqToHom_refl, Category.comp_id]
 
 variable (Aplus) in
-/-- **Between rational opens, restriction is the comparison morphism**: for admissible
-presentations `p` and `q` with `R(q) ⊆ R(p)`, the restriction map of the presentation limit from
-`R(p)` to `R(q)` becomes, under `presentationLimitRationalIso`, the comparison morphism of
-Wedhorn's Proposition 8.2(1). -/
+/-- *Between rational opens, restriction is the comparison morphism*: for admissible presentations
+{lean}`p` and {lean}`q` with $`R(q) \subseteq R(p)`, the restriction map of the presentation limit
+from $`R(p)` to $`R(q)` becomes, under {name}`presentationLimitRationalIso`, the comparison morphism
+of Wedhorn's Proposition 8.2(1). -/
 theorem presentationLimitRationalIso_inv_comp_map_comp_hom
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (p q : Presentation P)
     (hp : IsOpen (Ideal.span (p.num : Set A) : Set A))

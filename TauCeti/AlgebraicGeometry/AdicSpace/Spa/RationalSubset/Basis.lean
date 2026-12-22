@@ -14,29 +14,35 @@ import TauCeti.RingTheory.Huber.OpenIdeal
 import TauCeti.RingTheory.Huber.ZeroSequenceOfUnits
 import TauCeti.RingTheory.Valuation.Annulus
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational basis of the adic spectrum
 
-**Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), Definition 7.29, Remark 7.30(4) and (5),
-and Theorem 7.35.**
+*Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), Definition 7.29, Remark 7.30(4) and (5),
+and Theorem 7.35.*
 
-Let `P = (A₀,I)` be a pair of definition of a Huber ring. The rational subsets
+Let $`P = (A_0,I)` be a pair of definition of a Huber ring. The rational subsets
 
-```text
+```
 R(T/s) = {v ∈ Spa(A,A⁺) : v(t) ≤ v(s) ≠ 0 for every t ∈ T}
 ```
 
-for which the ideal `T · A` is open form a basis of quasi-compact opens of `Spa(A,A⁺)`.
-The proof compares them with the rational basis of `Spv(A,IA)`. By Wedhorn Lemma 6.6,
-openness of `T · A` implies admissibility for `IA`; conversely, an admissible pair `(T,s)`
-has open numerator ideal after inserting `s` among the numerators, which does not change its
-rational subset. This comparison also transports closure under intersections and quasi-compactness.
+for which the ideal $`T \cdot A` is open form a basis of quasi-compact opens of
+$`\operatorname{Spa}(A, A^+)`. The proof compares them with the rational basis of
+$`\operatorname{Spv}(A, IA)`. By Wedhorn Lemma 6.6, openness of $`T \cdot A` implies admissibility
+for $`IA`; conversely, an admissible pair $`(T,s)` has open numerator ideal after inserting $`s`
+among the numerators, which does not change its rational subset. This comparison also transports
+closure under intersections and quasi-compactness.
 
 Closure under intersection appears in two strengths. Remark 7.30(5) is the binary statement,
-recorded here as `inter_mem_spaRationalFamily`; Theorem 7.35(2) asserts the stronger claim that
-the basis is stable under *finite* intersection. The finite form is the one a common refinement
-of a finite rational cover consumes, and it carries no nonemptiness hypothesis.
+recorded here as
+{forward (full := TauCeti.ValuationSpectrum.inter_mem_spaRationalFamily)}`inter_mem_spaRationalFamily`;
+Theorem 7.35(2) asserts the stronger claim that the basis is stable under _finite_ intersection. The
+finite form is the one a common refinement of a finite rational cover consumes, and it carries no
+nonemptiness hypothesis.
 
 The plus ring is arbitrary here. The additional condition that it be a ring of integral
 elements is part of calling the resulting space the adic spectrum of a Huber pair, but none of
@@ -44,63 +50,72 @@ the basis arguments uses it.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.spaRationalFamily`: the family of rational subsets with open
-  numerator ideal, viewed as subsets of `spa Aplus`.
-* `TauCeti.ValuationSpectrum.spaRationalOpens`: the same family presented as a set of `Opens`,
-  the form the sheaf-theoretic consumers take.
+* {forward}`TauCeti.ValuationSpectrum.spaRationalFamily`: the family of rational subsets with open
+  numerator ideal, viewed as subsets of $`\operatorname{spa}(A^+)`.
+* {forward}`TauCeti.ValuationSpectrum.spaRationalOpens`: the same family presented as a set of
+  {name (full := TopologicalSpace.Opens)}`Opens`, the form the sheaf-theoretic consumers take.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit_mem`:
-  if some numerator `u ∈ T` is a unit, then `R(T/s)` belongs to the rational family.
-* `TauCeti.ValuationSpectrum.val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit`: a
-  rational subset `R(T/s)` with unit denominator belongs to the family for every finite `T`, which
-  is Wedhorn Remark 7.30(4); `TauCeti.ValuationSpectrum.setOf_vle_one_mem_spaRationalFamily` is
-  its case `R(f/1) = {v : v(f) ≤ 1}`.
-* `TauCeti.ValuationSpectrum.setOf_vle_or_vle_mem_spaRationalFamily`: for units `r, σ` with
-  `v(r) < v(σ)` on `Spa(A,A⁺)`, the complement `{v : v(f) ≤ v(r) or v(σ) ≤ v(f)}` of an open
-  annulus is the rational subset `R({σ f, f² - r σ} / (f² - r σ))`.
-* `TauCeti.ValuationSpectrum.inter_mem_spaRationalFamily`: the family is closed under binary
-  intersections, which is Wedhorn Remark 7.30(5).
-* `TauCeti.ValuationSpectrum.biInter_mem_spaRationalFamily`: the family is closed under *finite*
-  intersections, which is the stability clause of Wedhorn Theorem 7.35(2). It is stated over a
-  `Finset` index, with `TauCeti.ValuationSpectrum.iInter_mem_spaRationalFamily` for a finite index
-  type and `TauCeti.ValuationSpectrum.sInter_mem_spaRationalFamily` for a finite subfamily, the
-  form a refinement argument produces.
-* `TauCeti.ValuationSpectrum.finiteInter_spaRationalFamily`: the same closure as Mathlib's
-  `FiniteInter` structure, which the three forms above are read off.
-* `TauCeti.ValuationSpectrum.inf_mem_spaRationalOpens` and
-  `TauCeti.ValuationSpectrum.finsetInf_mem_spaRationalOpens`: the same two closure statements in
-  the bundled `Opens` form, together with `TauCeti.ValuationSpectrum.top_mem_spaRationalOpens`.
-* `TauCeti.ValuationSpectrum.isTopologicalBasis_spaRationalFamily`: the family is a basis for
-  the topology of `spa Aplus`, with `TauCeti.ValuationSpectrum.isBasis_spaRationalOpens` the same
-  statement in the `Opens.IsBasis` form.
-* `TauCeti.ValuationSpectrum.isBasis_range_spaBasicOpen`: for a fixed pair of definition, the
-  rational opens of admissible presentations form a basis, indexed by the presentations.
-* `TauCeti.ValuationSpectrum.isCompact_of_mem_spaRationalFamily`: every member of the family is
-  quasi-compact. Each result also has an `_of_pairOfDefinition` form for use with a specified
-  pair of definition.
-* `TauCeti.ValuationSpectrum.spaComap_preimage_mem_spaRationalFamily`: a rational open pulls back
-  to a rational open when the ring map sends open ideals to open ideals.
-* `TauCeti.ValuationSpectrum.bijOn_preimage_spaHomeomorphOfRingEquiv_spaRationalFamily`: preimage
-  along `spaHomeomorphOfRingEquiv` bijects `spaRationalFamily B⁺` onto `spaRationalFamily A⁺`.
-* `TauCeti.ValuationSpectrum.exists_finite_spaRationalFamily_refinement`: every open cover of a
-  member of the family admits a finite refinement by members of the family — the basis and
+* {forward}`TauCeti.ValuationSpectrum.val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit_mem`:
+  if some numerator $`u \in T` is a unit, then $`R(T/s)` belongs to the rational family.
+* {forward}`TauCeti.ValuationSpectrum.val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit`:
+  a rational subset $`R(T/s)` with unit denominator belongs to the family for every finite $`T`,
+  which is Wedhorn Remark 7.30(4);
+  {forward}`TauCeti.ValuationSpectrum.setOf_vle_one_mem_spaRationalFamily` is its case
+  $`R(f/1) = \{v : v(f) \le 1\}`.
+* {forward}`TauCeti.ValuationSpectrum.setOf_vle_or_vle_mem_spaRationalFamily`: for units
+  $`r, \sigma` with $`v(r) < v(\sigma)` on $`\operatorname{Spa}(A, A^+)`, the complement
+  $`\{v : v(f) \le v(r) \text{ or } v(\sigma) \le v(f)\}` of an open annulus is the rational subset
+  $`R(\{\sigma f, f^2 - r \sigma\} / (f^2 - r \sigma))`.
+* {forward}`TauCeti.ValuationSpectrum.inter_mem_spaRationalFamily`: the family is closed under
+  binary intersections, which is Wedhorn Remark 7.30(5).
+* {forward}`TauCeti.ValuationSpectrum.biInter_mem_spaRationalFamily`: the family is closed under
+  _finite_ intersections, which is the stability clause of Wedhorn Theorem 7.35(2). It is stated
+  over a {name}`Finset` index, with
+  {forward}`TauCeti.ValuationSpectrum.iInter_mem_spaRationalFamily` for a finite index type and
+  {forward}`TauCeti.ValuationSpectrum.sInter_mem_spaRationalFamily` for a finite subfamily, the form
+  a refinement argument produces.
+* {forward}`TauCeti.ValuationSpectrum.finiteInter_spaRationalFamily`: the same closure as Mathlib's
+  {name}`FiniteInter` structure, which the three forms above are read off.
+* {forward}`TauCeti.ValuationSpectrum.inf_mem_spaRationalOpens` and
+  {forward}`TauCeti.ValuationSpectrum.finsetInf_mem_spaRationalOpens`: the same two closure
+  statements in the bundled {name (full := TopologicalSpace.Opens)}`Opens` form, together with
+  {forward}`TauCeti.ValuationSpectrum.top_mem_spaRationalOpens`.
+* {forward}`TauCeti.ValuationSpectrum.isTopologicalBasis_spaRationalFamily`: the family is a basis
+  for the topology of $`\operatorname{spa}(A^+)`, with
+  {forward}`TauCeti.ValuationSpectrum.isBasis_spaRationalOpens` the same statement in the
+  {name (full := TopologicalSpace.Opens.IsBasis)}`Opens.IsBasis` form.
+* {forward}`TauCeti.ValuationSpectrum.isBasis_range_spaBasicOpen`: for a fixed pair of definition,
+  the rational opens of admissible presentations form a basis, indexed by the presentations.
+* {forward}`TauCeti.ValuationSpectrum.isCompact_of_mem_spaRationalFamily`: every member of the
+  family is quasi-compact. For use with a specified pair of definition there are
+  {forward}`TauCeti.ValuationSpectrum.inter_mem_spaRationalFamily_of_pairOfDefinition`,
+  {forward}`TauCeti.ValuationSpectrum.finiteInter_spaRationalFamily_of_pairOfDefinition`,
+  {forward}`TauCeti.ValuationSpectrum.isTopologicalBasis_spaRationalFamily_of_pairOfDefinition`
+  and {forward}`TauCeti.ValuationSpectrum.isCompact_of_mem_spaRationalFamily_of_pairOfDefinition`.
+* {forward}`TauCeti.ValuationSpectrum.spaComap_preimage_mem_spaRationalFamily`: a rational open
+  pulls back to a rational open when the ring map sends open ideals to open ideals.
+* {forward}`TauCeti.ValuationSpectrum.bijOn_preimage_spaHomeomorphOfRingEquiv_spaRationalFamily`:
+  preimage along {name}`TauCeti.ValuationSpectrum.spaHomeomorphOfRingEquiv` bijects
+  $`\operatorname{spaRationalFamily}(B^+)` onto $`\operatorname{spaRationalFamily}(A^+)`.
+* {forward}`TauCeti.ValuationSpectrum.exists_finite_spaRationalFamily_refinement`: every open cover
+  of a member of the family admits a finite refinement by members of the family — the basis and
   compactness results combined, and the form a sheaf criterion on this basis consumes.
-* `TauCeti.ValuationSpectrum.spa_eq_biUnion_rationalSubset_of_isTateRing_of_isOpen`: over a Tate
-  ring, if a finite set `T` generates an open ideal, then the standard rational subsets cover
-  `spa Aplus` (Wedhorn Corollary 7.53 specialization).
-* `TauCeti.ValuationSpectrum.exists_unit_forall_mem_spa_exists_vlt`: for a finite standard cover
-  of a Tate ring, a unit is strictly dominated at every point by some numerator.
+* {forward}`TauCeti.ValuationSpectrum.spa_eq_biUnion_rationalSubset_of_isTateRing_of_isOpen`: over a
+  Tate ring, if a finite set $`T` generates an open ideal, then the standard rational subsets cover
+  {name}`TauCeti.ValuationSpectrum.spa` of $`Aplus` (Wedhorn Corollary 7.53 specialization).
+* {forward}`TauCeti.ValuationSpectrum.exists_unit_forall_mem_spa_exists_vlt`: for a finite standard
+  cover of a Tate ring, a unit is strictly dominated at every point by some numerator.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 7.29, Remark 7.30, Theorem 7.35,
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 7.29, Remark 7.30, Theorem 7.35,
   Corollaries 7.32 and 7.53, Lemmas 6.6 and 8.34.
 
 One correction to the source: Wedhorn's proof of Theorem 7.35(2) cites Remark 7.30(4) for
-stability under finite intersection, but 7.30(4) is the statement that `R(T/s)` is rational
-for a unit `s`. The binary intersection this file iterates is Remark 7.30(5).
+stability under finite intersection, but 7.30(4) is the statement that $`R(T/s)` is rational
+for a unit $`s`. The binary intersection this file iterates is Remark 7.30(5).
 -/
 
 public section
@@ -142,13 +157,13 @@ end TopologicalRing
 
 /-! ### The rational family -/
 
-/-- The rational family of `Spa(A,A⁺)`: rational subsets `R(T/s)` whose numerator ideal
-`T · A` is open, viewed as subsets of the subtype `spa Aplus`. -/
+/-- The rational family of $`\operatorname{Spa}(A, A^+)`: rational subsets $`R(T/s)` whose numerator
+ideal $`T \cdot A` is open, viewed as subsets of the subtype {lean}`spa Aplus`. -/
 def spaRationalFamily (Aplus : Subring A) : Set (Set (spa Aplus)) :=
   {U | ∃ (T : Finset A) (s : A), IsOpen (Ideal.span (T : Set A) : Set A) ∧
     U = Subtype.val ⁻¹' rationalSubset Aplus T s}
 
-/-- Membership in the rational family is a presentation as `R(T/s)` with open numerator ideal. -/
+/-- Membership in the rational family is a presentation as $`R(T/s)` with open numerator ideal. -/
 @[simp]
 theorem mem_spaRationalFamily_iff {Aplus : Subring A} {U : Set (spa Aplus)} :
     U ∈ spaRationalFamily Aplus ↔
@@ -170,8 +185,8 @@ theorem spaComap_preimage_mem_spaRationalFamily {B : Type*} [CommRing B]
       rw [Finset.coe_image, ← Ideal.map_span]
       exact hopen _ hV, rfl⟩
 
-/-- Preimage under `spaHomeomorphOfRingEquiv` bijects `spaRationalFamily B⁺` onto
-`spaRationalFamily A⁺`. -/
+/-- Preimage under {name}`spaHomeomorphOfRingEquiv` bijects $`\operatorname{spaRationalFamily}(B^+)`
+onto $`\operatorname{spaRationalFamily}(A^+)`. -/
 theorem bijOn_preimage_spaHomeomorphOfRingEquiv_spaRationalFamily {B : Type*} [CommRing B]
     [TopologicalSpace B] {Aplus : Subring A} {Bplus : Subring B}
     (e : A ≃+* B) (he : Continuous e) (he' : Continuous e.symm)
@@ -190,7 +205,7 @@ theorem bijOn_preimage_spaHomeomorphOfRingEquiv_spaRationalFamily {B : Type*} [C
   · ext x
     simp only [Set.mem_preimage, Homeomorph.symm_apply_apply]
 
-/-- The whole adic spectrum belongs to its rational family, presented as `R({1}/1)`. -/
+/-- The whole adic spectrum belongs to its rational family, presented as $`R(\{1\}/1)`. -/
 theorem univ_mem_spaRationalFamily (Aplus : Subring A) :
     Set.univ ∈ spaRationalFamily Aplus := by
   refine ⟨{1}, 1, ?_, ?_⟩
@@ -201,8 +216,8 @@ theorem univ_mem_spaRationalFamily (Aplus : Subring A) :
   · rw [rationalSubset_singleton_one]
     exact (Subtype.coe_preimage_self (spa Aplus)).symm
 
-/-- If one of the numerators `u ∈ T` is a unit, then `T · A = ⊤` is open and `R(T/s)` belongs to
-`spaRationalFamily A⁺`. -/
+/-- If one of the numerators $`u \in T` is a unit, then $`T \cdot A = \top` is open and $`R(T/s)`
+belongs to $`\operatorname{spaRationalFamily}(A^+)`. -/
 theorem val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit_mem (Aplus : Subring A)
     {T : Finset A} {s u : A} (huT : u ∈ T) (hu : IsUnit u) :
     Subtype.val ⁻¹' rationalSubset Aplus T s ∈ spaRationalFamily Aplus := by
@@ -210,9 +225,9 @@ theorem val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit_mem (Aplus :
   rw [Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (Finset.mem_coe.mpr huT)) hu]
   exact isOpen_univ
 
-/-- **Wedhorn Remark 7.30(4).** If the denominator `s` is a unit, then `R(T/s)` is a rational
-subset for every finite `T`, whether or not `T · A` is open: it is also `R((T ∪ {s})/s)`, and the
-numerator ideal of that presentation is the unit ideal. -/
+/-- *Wedhorn Remark 7.30(4).* If the denominator {lean}`s` is a unit, then $`R(T/s)` is a rational
+subset for every finite {lean}`T`, whether or not $`T \cdot A` is open: it is also
+$`R((T \cup \{s\})/s)`, and the numerator ideal of that presentation is the unit ideal. -/
 theorem val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit (Aplus : Subring A)
     (T : Finset A) {s : A} (hs : IsUnit s) :
     Subtype.val ⁻¹' rationalSubset Aplus T s ∈ spaRationalFamily Aplus := by
@@ -221,8 +236,8 @@ theorem val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit (Aplus : Sub
   exact val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit_mem Aplus
     (Finset.mem_insert_self s T) hs
 
-/-- **Wedhorn Remark 7.30(4)** for the denominator `1`: for every `f : A`, the locus
-`{v : v(f) ≤ 1}` of `Spa(A, A⁺)` is the rational subset `R(f/1)`. -/
+/-- *Wedhorn Remark 7.30(4)* for the denominator $`1`: for every $`f : A`, the locus
+$`\{v : v(f) \le 1\}` of $`\operatorname{Spa}(A, A^+)` is the rational subset $`R(f/1)`. -/
 theorem setOf_vle_one_mem_spaRationalFamily (Aplus : Subring A) (f : A) :
     {v : spa Aplus | v.val.toValuativeRel.vle f 1} ∈ spaRationalFamily Aplus := by
   have h : {v : spa Aplus | v.val.toValuativeRel.vle f 1} =
@@ -232,10 +247,11 @@ theorem setOf_vle_one_mem_spaRationalFamily (Aplus : Subring A) (f : A) :
   exact h ▸ val_preimage_rationalSubset_mem_spaRationalFamily_of_isUnit Aplus {f} isUnit_one
 
 open scoped Classical in
-/-- **The complement of an open annulus is rational.** If `r` and `σ` are units with
-`v(r) < v(σ)` at every point of `Spa(A,A⁺)`, then the points with `v(f) ≤ v(r)` or `v(σ) ≤ v(f)`
-form the rational subset `R({σ f, f² - r σ} / (f² - r σ))`
-(`Valuation.le_or_le_iff_map_mul_le_map_mul_self_sub`), whose numerators generate the unit
+/-- *The complement of an open annulus is rational.* If {lean}`r` and {lean}`σ` are units with
+$`v(r) < v(\sigma)` at every point of $`\operatorname{Spa}(A, A^+)`, then the points with
+$`v(f) \le v(r)` or $`v(\sigma) \le v(f)` form the rational subset
+$`R(\{\sigma f, f^2 - r \sigma\} / (f^2 - r \sigma))`
+({name}`Valuation.le_or_le_iff_map_mul_le_map_mul_self_sub`), whose numerators generate the unit
 ideal. -/
 theorem setOf_vle_or_vle_mem_spaRationalFamily (Aplus : Subring A) (f : A) {r σ : A}
     (hr : IsUnit r) (hσ : IsUnit σ) (hrσ : ∀ v ∈ spa Aplus, v.toValuativeRel.vlt r σ) :
@@ -265,9 +281,9 @@ section TopologicalRing
 
 variable [IsTopologicalRing A]
 
-/-- **Wedhorn Remark 7.30(5).** Rational subsets with open numerator ideal are closed under
-intersection. The set identity is `rationalSubset_inter`; admissibility is multiplicative in
-`Spv(A,IA)`, and adjoining the product denominator turns it back into openness. -/
+/-- *Wedhorn Remark 7.30(5).* Rational subsets with open numerator ideal are closed under
+intersection. The set identity is {name}`rationalSubset_inter`; admissibility is multiplicative in
+$`\operatorname{Spv}(A, IA)`, and adjoining the product denominator turns it back into openness. -/
 theorem inter_mem_spaRationalFamily_of_pairOfDefinition (P : PairOfDefinition A)
     {Aplus : Subring A}
     {U V : Set (spa Aplus)} (hU : U ∈ spaRationalFamily Aplus)
@@ -279,7 +295,7 @@ theorem inter_mem_spaRationalFamily_of_pairOfDefinition (P : PairOfDefinition A)
     P.isOpen_span_insert_mul_insert hT₁ hT₂, ?_⟩
   rw [← Set.preimage_inter, rationalSubset_inter]
 
-/-- **Wedhorn Remark 7.30(5).** Over a Huber ring, the rational family is closed under binary
+/-- *Wedhorn Remark 7.30(5).* Over a Huber ring, the rational family is closed under binary
 intersection, without choosing a pair of definition. -/
 theorem inter_mem_spaRationalFamily [IsHuberRing A] {Aplus : Subring A}
     {U V : Set (spa Aplus)} (hU : U ∈ spaRationalFamily Aplus)
@@ -287,32 +303,32 @@ theorem inter_mem_spaRationalFamily [IsHuberRing A] {Aplus : Subring A}
   (IsHuberRing.nonempty_pairOfDefinition (A := A)).elim
     fun P ↦ inter_mem_spaRationalFamily_of_pairOfDefinition P hU hV
 
-/-- **The rational family is closed under finite intersection**, from a specified pair of
-definition, as Mathlib's `FiniteInter` structure. -/
+/-- *The rational family is closed under finite intersection*, from a specified pair of
+definition, as Mathlib's {name}`FiniteInter` structure. -/
 theorem finiteInter_spaRationalFamily_of_pairOfDefinition (P : PairOfDefinition A)
     (Aplus : Subring A) : FiniteInter (spaRationalFamily Aplus) where
   univ_mem := univ_mem_spaRationalFamily Aplus
   inter_mem _ hU _ hV := inter_mem_spaRationalFamily_of_pairOfDefinition P hU hV
 
-/-- **The rational family is closed under finite intersection**, over a Huber ring. -/
+/-- *The rational family is closed under finite intersection*, over a Huber ring. -/
 theorem finiteInter_spaRationalFamily [IsHuberRing A] (Aplus : Subring A) :
     FiniteInter (spaRationalFamily Aplus) :=
   (IsHuberRing.nonempty_pairOfDefinition (A := A)).elim
     fun P ↦ finiteInter_spaRationalFamily_of_pairOfDefinition P Aplus
 
-/-- **Wedhorn Theorem 7.35(2), finite-intersection half**, for a finite subfamily: an intersection
+/-- *Wedhorn Theorem 7.35(2), finite-intersection half*, for a finite subfamily: an intersection
 of finitely many rational subsets is again rational. This is the unindexed form, and the one a
 refinement argument produces, where the finite family comes out of quasi-compactness rather than
-out of an index type — see `exists_finite_spaRationalFamily_refinement`. -/
+out of an index type — see {forward}`exists_finite_spaRationalFamily_refinement`. -/
 theorem sInter_mem_spaRationalFamily [IsHuberRing A] {Aplus : Subring A}
     {𝒮 : Set (Set (spa Aplus))} (h𝒮 : 𝒮.Finite) (h : 𝒮 ⊆ spaRationalFamily Aplus) :
     ⋂₀ 𝒮 ∈ spaRationalFamily Aplus := by
   rw [← h𝒮.coe_toFinset] at h ⊢
   exact (finiteInter_spaRationalFamily Aplus).finiteInter_mem _ h
 
-/-- **Wedhorn Theorem 7.35(2), finite-intersection half**, indexed by a `Finset`. This is the form
-Wedhorn's Theorem 7.35(2) states — "a basis of quasi-compact open subsets which is stable under
-finite intersection" — whereas `inter_mem_spaRationalFamily` gives only the binary case. -/
+/-- *Wedhorn Theorem 7.35(2), finite-intersection half*, indexed by a {name}`Finset`. This is the
+form Wedhorn's Theorem 7.35(2) states — "a basis of quasi-compact open subsets which is stable under
+finite intersection" — whereas {name}`inter_mem_spaRationalFamily` gives only the binary case. -/
 theorem biInter_mem_spaRationalFamily [IsHuberRing A] {Aplus : Subring A} {ι : Type*}
     (s : Finset ι) {U : ι → Set (spa Aplus)} (h : ∀ i ∈ s, U i ∈ spaRationalFamily Aplus) :
     (⋂ i ∈ s, U i) ∈ spaRationalFamily Aplus := by
@@ -320,7 +336,7 @@ theorem biInter_mem_spaRationalFamily [IsHuberRing A] {Aplus : Subring A} {ι : 
   exact sInter_mem_spaRationalFamily (s.finite_toSet.image U)
     (Set.image_subset_iff.mpr fun i hi ↦ h i hi)
 
-/-- **Wedhorn Theorem 7.35(2), finite-intersection half**, for a finite index type. -/
+/-- *Wedhorn Theorem 7.35(2), finite-intersection half*, for a finite index type. -/
 theorem iInter_mem_spaRationalFamily [IsHuberRing A] {Aplus : Subring A} {ι : Type*} [Finite ι]
     {U : ι → Set (spa Aplus)} (h : ∀ i, U i ∈ spaRationalFamily Aplus) :
     (⋂ i, U i) ∈ spaRationalFamily Aplus := by
@@ -330,9 +346,10 @@ theorem iInter_mem_spaRationalFamily [IsHuberRing A] {Aplus : Subring A} {ι : T
 
 /-! ### Basis and quasi-compactness -/
 
-/-- **Rational subsets form a basis of `Spa(A,A⁺)`.** The statement is made from an explicit
-pair of definition. Every rational neighbourhood in the basis of `Spv(A,IA)` becomes a member
-of `spaRationalFamily` after adjoining its denominator. -/
+/-- *Rational subsets form a basis of $`\operatorname{Spa}(A, A^+)`.* The statement is made from an
+explicit pair of definition. Every rational neighbourhood in the basis of
+$`\operatorname{Spv}(A, IA)` becomes a member of {name}`spaRationalFamily` after adjoining its
+denominator. -/
 theorem isTopologicalBasis_spaRationalFamily_of_pairOfDefinition
     (P : PairOfDefinition A) (Aplus : Subring A) :
     IsTopologicalBasis (spaRationalFamily Aplus) := by
@@ -369,8 +386,8 @@ theorem isTopologicalBasis_spaRationalFamily_of_pairOfDefinition
         ⟨y, spa_subset_spvOfIdeal P Aplus y.property⟩
       exact hVO (a := yI) hy
 
-/-- Every neighbourhood of a point of `Spa(A,A⁺)` contains the rational subset of an admissible
-presentation containing the point. -/
+/-- Every neighbourhood of a point of $`\operatorname{Spa}(A, A^+)` contains the rational subset of
+an admissible presentation containing the point. -/
 theorem exists_presentation_mem_spaBasicOpen_le (P : PairOfDefinition A) {Aplus : Subring A}
     {U : Opens (spa Aplus)}
     {x : spa Aplus} (hx : x ∈ U) :
@@ -383,11 +400,12 @@ theorem exists_presentation_mem_spaBasicOpen_le (P : PairOfDefinition A) {Aplus 
   exact ⟨⟨T, s, P.hasDenominatorPower_of_isOpen_span T s _ hT⟩, hT, mem_spaBasicOpen.mpr hxW,
     fun y hy ↦ hWU (mem_spaBasicOpen.mp hy)⟩
 
-/-- **The rational opens of admissible presentations form a basis of `Spa(A,A⁺)`**: the basic opens
-`R(p.num / p.den)` of the presentations `p` relative to a fixed pair of definition whose numerator
-ideal is open. This is `exists_presentation_mem_spaBasicOpen_le` in the `Opens.IsBasis` form, with
-the basis indexed by presentations, as consumers comparing sections presentation by presentation
-need. -/
+/-- *The rational opens of admissible presentations form a basis of $`\operatorname{Spa}(A, A^+)`*:
+the basic opens $`R(\operatorname{num}(p) / \operatorname{den}(p))`, with {name}`Presentation.num`
+and {name}`Presentation.den` of the presentations $`p` relative to a fixed pair of definition whose
+numerator ideal is open. This is {name}`exists_presentation_mem_spaBasicOpen_le` in the
+{name}`Opens.IsBasis` form, with the basis indexed by presentations, as consumers comparing sections
+presentation by presentation need. -/
 theorem isBasis_range_spaBasicOpen (P : PairOfDefinition A) (Aplus : Subring A) :
     Opens.IsBasis (Set.range fun p : {p : Presentation P //
       IsOpen (Ideal.span (p.num : Set A) : Set A)} ↦ spaBasicOpen Aplus p.val.num p.val.den) := by
@@ -395,16 +413,16 @@ theorem isBasis_range_spaBasicOpen (P : PairOfDefinition A) (Aplus : Subring A) 
   obtain ⟨p, hp, hxp, hle⟩ := exists_presentation_mem_spaBasicOpen_le P hx
   exact ⟨_, ⟨⟨p, hp⟩, rfl⟩, hxp, hle⟩
 
-/-- **Rational subsets form a basis of `Spa(A,A⁺)`**, without choosing a pair of definition
-of the Huber ring. -/
+/-- *Rational subsets form a basis of $`\operatorname{Spa}(A, A^+)`*, without choosing a pair of
+definition of the Huber ring. -/
 theorem isTopologicalBasis_spaRationalFamily [IsHuberRing A] (Aplus : Subring A) :
     IsTopologicalBasis (spaRationalFamily Aplus) :=
   (IsHuberRing.nonempty_pairOfDefinition (A := A)).elim
     fun P ↦ isTopologicalBasis_spaRationalFamily_of_pairOfDefinition P Aplus
 
-/-- Every member of the rational family of `Spa(A,A⁺)` is quasi-compact. Its counterpart in
-`Spv(A,IA)` is a quasi-compact open, and its intersection with the pro-constructible trace of
-`spa Aplus` stays quasi-compact. -/
+/-- Every member of the rational family of $`\operatorname{Spa}(A, A^+)` is quasi-compact. Its
+counterpart in $`\operatorname{Spv}(A, IA)` is a quasi-compact open, and its intersection with the
+pro-constructible trace of {lean}`spa Aplus` stays quasi-compact. -/
 theorem isCompact_of_mem_spaRationalFamily_of_pairOfDefinition
     (P : PairOfDefinition A) {Aplus : Subring A}
     {U : Set (spa Aplus)} (hU : U ∈ spaRationalFamily Aplus) : IsCompact U := by
@@ -449,21 +467,22 @@ theorem isCompact_of_mem_spaRationalFamily [IsHuberRing A] {Aplus : Subring A}
 
 /-! ### The rational basis as a family of opens -/
 
-/-- The rational family of `Spa(A,A⁺)`, presented as a set of `Opens` rather than of sets. This is
-the form `Opens.IsBasis` and the sheaf criteria on a basis take. -/
+/-- The rational family of $`\operatorname{Spa}(A, A^+)`, presented as a set of {name}`Opens` rather
+than of sets. This is the form {name}`Opens.IsBasis` and the sheaf criteria on a basis take. -/
 def spaRationalOpens (Aplus : Subring A) : Set (Opens (spa Aplus)) :=
   {U : Opens (spa Aplus) | (U : Set (spa Aplus)) ∈ spaRationalFamily Aplus}
 
 omit [IsTopologicalRing A] in
-/-- An open lies in `spaRationalOpens` exactly when its underlying set is rational. -/
+/-- An open lies in {name}`spaRationalOpens` exactly when its underlying set is rational. -/
 @[simp]
 theorem mem_spaRationalOpens {Aplus : Subring A} {U : Opens (spa Aplus)} :
     U ∈ spaRationalOpens Aplus ↔ (U : Set (spa Aplus)) ∈ spaRationalFamily Aplus := Iff.rfl
 
 omit [IsTopologicalRing A] in
-/-- An open is a rational open exactly when it is a basic open `R(T/s)` whose numerator ideal
-`T · A` is open. This is `mem_spaRationalFamily_iff` for `Opens`, with the basic open
-`spaBasicOpen Aplus T s` in place of the preimage of `rationalSubset Aplus T s`. -/
+/-- An open is a rational open exactly when it is a basic open $`R(T/s)` whose numerator ideal
+$`T \cdot A` is open. This is {name}`mem_spaRationalFamily_iff` for {name}`Opens`, with the basic
+open {name}`spaBasicOpen` applied to {lean}`Aplus`, $`T` and $`s` in place of the preimage of
+{name}`rationalSubset` applied to {lean}`Aplus`, $`T` and $`s`. -/
 theorem mem_spaRationalOpens_iff_exists_spaBasicOpen {Aplus : Subring A} {U : Opens (spa Aplus)} :
     U ∈ spaRationalOpens Aplus ↔ ∃ (T : Finset A) (s : A), IsOpen (Ideal.span (T : Set A) : Set A) ∧
       U = spaBasicOpen Aplus T s := by
@@ -471,37 +490,38 @@ theorem mem_spaRationalOpens_iff_exists_spaBasicOpen {Aplus : Subring A} {U : Op
       Subtype.val ⁻¹' rationalSubset Aplus T s := Set.ext fun _ ↦ mem_spaBasicOpen
   simp only [mem_spaRationalOpens, mem_spaRationalFamily_iff, SetLike.ext'_iff, this]
 
-/-- **The rational opens are a basis** in the `Opens.IsBasis` sense, which is the form the sheaf
+/-- *The rational opens are a basis* in the {name}`Opens.IsBasis` sense, which is the form the sheaf
 criterion on a basis consumes. -/
 theorem isBasis_spaRationalOpens [IsHuberRing A] (Aplus : Subring A) :
     Opens.IsBasis (spaRationalOpens Aplus) :=
   (isTopologicalBasis_spaRationalFamily Aplus).isBasis_opens
 
 omit [IsTopologicalRing A] in
-/-- The whole space is a rational open, presented as `R({1}/1)`. -/
+/-- The whole space is a rational open, presented as $`R(\{1\}/1)`. -/
 theorem top_mem_spaRationalOpens (Aplus : Subring A) :
     (⊤ : Opens (spa Aplus)) ∈ spaRationalOpens Aplus :=
   mem_spaRationalOpens.mpr (univ_mem_spaRationalFamily Aplus)
 
 omit [IsTopologicalRing A] in
-/-- The basic open `R(T/s)` is a rational open as soon as its numerator ideal `T · A` is open. -/
+/-- The basic open $`R(T/s)` is a rational open as soon as its numerator ideal $`T \cdot A` is open.
+-/
 theorem spaBasicOpen_mem_spaRationalOpens {Aplus : Subring A} {T : Finset A} {s : A}
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) :
     spaBasicOpen Aplus T s ∈ spaRationalOpens Aplus :=
   mem_spaRationalOpens_iff_exists_spaBasicOpen.mpr ⟨T, s, hT, rfl⟩
 
-/-- **Wedhorn Remark 7.30(5)** in the bundled form: the rational opens are closed under binary
-meet. Meet of `Opens` is intersection of the underlying sets, so this is
-`inter_mem_spaRationalFamily` read through `mem_spaRationalOpens`. -/
+/-- *Wedhorn Remark 7.30(5)* in the bundled form: the rational opens are closed under binary
+meet. Meet of {name}`Opens` is intersection of the underlying sets, so this is
+{name}`inter_mem_spaRationalFamily` read through {name}`mem_spaRationalOpens`. -/
 theorem inf_mem_spaRationalOpens [IsHuberRing A] {Aplus : Subring A}
     {U V : Opens (spa Aplus)} (hU : U ∈ spaRationalOpens Aplus)
     (hV : V ∈ spaRationalOpens Aplus) : U ⊓ V ∈ spaRationalOpens Aplus :=
   mem_spaRationalOpens.mpr
     (inter_mem_spaRationalFamily (mem_spaRationalOpens.mp hU) (mem_spaRationalOpens.mp hV))
 
-/-- **Wedhorn Theorem 7.35(2), finite-intersection half**, in the bundled form: the rational
-opens are closed under `Finset.inf`. This is the shape a sheaf criterion on the basis takes,
-where the finite intersections of a cover are formed in `Opens` rather than in `Set`. -/
+/-- *Wedhorn Theorem 7.35(2), finite-intersection half*, in the bundled form: the rational
+opens are closed under {name}`Finset.inf`. This is the shape a sheaf criterion on the basis takes,
+where the finite intersections of a cover are formed in {name}`Opens` rather than in {name}`Set`. -/
 theorem finsetInf_mem_spaRationalOpens [IsHuberRing A] {Aplus : Subring A} {ι : Type*}
     (s : Finset ι) {U : ι → Opens (spa Aplus)}
     (h : ∀ i ∈ s, U i ∈ spaRationalOpens Aplus) : s.inf U ∈ spaRationalOpens Aplus := by
@@ -510,19 +530,19 @@ theorem finsetInf_mem_spaRationalOpens [IsHuberRing A] {Aplus : Subring A} {ι :
 
 /-! ### Finite rational refinements -/
 
-/-- **Every open cover of a rational subset admits a finite refinement by rational subsets.**
+/-- *Every open cover of a rational subset admits a finite refinement by rational subsets.*
 This is the previous two results combined: being a basis shrinks each point's cover member to a
 rational neighbourhood, and quasi-compactness then keeps finitely many of them. It is the shape a
 sheaf criterion on the rational basis consumes, where the cover is arbitrary but the Čech complex
 must be built from the basis itself.
 
-The two-step argument follows AINTLIB's `exists_finite_rational_refinement_huber` and its Tate-only
-`exists_finite_rational_refinement` (branch `dev/adic-spaces`, commit `37bbdaeb`, Apache 2.0), in
-`projects/AdicSpaces/Adic spaces/RestrictedLimitSheaf.lean`. Two differences: quasi-compactness is a
-hypothesis there and is discharged here by `isCompact_of_mem_spaRationalFamily`; and the conclusion
-there is a `Finset` of a bundled index type over `RationalLocData`, whereas this states a finite
-subfamily of `spaRationalFamily` with the containment as a side condition, matching the vocabulary
-this file already uses. -/
+The two-step argument follows AINTLIB's finite rational refinement lemma for Huber rings and its
+Tate-only finite rational refinement lemma (branch dev/adic-spaces, commit 37bbdaeb, Apache 2.0), in
+projects/AdicSpaces/Adic spaces/RestrictedLimitSheaf.lean. Two differences: quasi-compactness is a
+hypothesis there and is discharged here by {name}`isCompact_of_mem_spaRationalFamily`; and the
+conclusion there is a {name}`Finset` of a bundled index type over the source's rational localization
+data, whereas this states a finite subfamily of {name}`spaRationalFamily` with the containment as a
+side condition, matching the vocabulary this file already uses. -/
 theorem exists_finite_spaRationalFamily_refinement [IsHuberRing A] {Aplus : Subring A}
     {U : Set (spa Aplus)} (hU : U ∈ spaRationalFamily Aplus) {ι : Type*}
     (V : ι → Set (spa Aplus)) (hVopen : ∀ i, IsOpen (V i)) (hcover : U ⊆ ⋃ i, V i) :
@@ -546,15 +566,15 @@ section Tate
 
 variable [IsTateRing A]
 
-/-- Over a Tate ring, if a finite set `T` generates an open ideal, then the standard rational
-subsets `(R(T/t))_{t ∈ T}` cover `spa Aplus`. -/
+/-- Over a Tate ring, if a finite set {lean}`T` generates an open ideal, then the standard rational
+subsets $`(R(T/t))_{t \in T}` cover {lean}`spa Aplus`. -/
 theorem spa_eq_biUnion_rationalSubset_of_isTateRing_of_isOpen (Aplus : Subring A) {T : Finset A}
     (hT : IsOpen ((Ideal.span (T : Set A) : Ideal A) : Set A)) :
     spa Aplus = ⋃ t ∈ T, rationalSubset Aplus T t :=
   spa_eq_biUnion_rationalSubset_of_span_eq_top Aplus
     ((IsTateRing.isOpen_iff_eq_top (Ideal.span (T : Set A))).mp hT)
 
-/-- Over a Tate ring, every rational open has a presentation `R(T/s)` with `s ∈ T` and `T`
+/-- Over a Tate ring, every rational open has a presentation $`R(T/s)` with $`s \in T` and $`T`
 generating the unit ideal. -/
 theorem exists_spaBasicOpen_of_mem_spaRationalOpens {Aplus : Subring A}
     {U : Opens (spa Aplus)} (hU : U ∈ spaRationalOpens Aplus) :
@@ -567,11 +587,12 @@ theorem exists_spaBasicOpen_of_mem_spaRationalOpens {Aplus : Subring A}
   · ext v
     simp only [SetLike.mem_coe, mem_spaBasicOpen, rationalSubset_insert_self]
 
-/-- **A dominating unit for a standard rational cover** (the input to Wedhorn Lemma 8.34(ii)).
-Let `A` be a Tate ring and `T` a finite set generating the unit ideal. Then some unit `ϖ` of `A`
-is strictly dominated at every point of `Spa (A, A⁺)` by an element of `T`.
+/-- *A dominating unit for a standard rational cover* (the input to Wedhorn Lemma 8.34(ii)). Let
+{lean}`A` be a Tate ring and {lean}`T` a finite set generating the unit ideal. Then some unit
+$`\varpi` of {lean}`A` is strictly dominated at every point of $`\operatorname{Spa}(A, A^+)` by an
+element of {lean}`T`.
 
-This supplies the unit used to form the Laurent generators `ϖ⁻¹ t` in part (ii). -/
+This supplies the unit used to form the Laurent generators $`\varpi^{-1} t` in part (ii). -/
 theorem exists_unit_forall_mem_spa_exists_vlt (Aplus : Subring A) {T : Finset A}
     (hT : Ideal.span (T : Set A) = ⊤) :
     ∃ ϖ : Aˣ, ∀ v ∈ spa Aplus, ∃ t ∈ T, v.toValuativeRel.vlt (ϖ : A) t := by

@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.AdicThickeningSystem.FormalCompletion
 import Mathlib.RingTheory.Filtration
 import TauCeti.AlgebraicGeometry.IdealSheaf.Stalk
 
+set_option doc.verso true
+
 /-!
 # Global sections on an adic thickening system
 
@@ -18,9 +20,10 @@ The rings of global sections of the levels form an inverse system. Its limit is 
 compatible functions on the infinitesimal neighbourhoods. On a locally Noetherian scheme,
 restriction to this system detects ambient functions when every point specializes to the center.
 
-The separation argument adapts [QPainleve's ideal-sheaf completion
+The separation argument adapts \[QPainleve's ideal-sheaf completion
 file](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/Completion.lean)
-(Apache-2.0). See also the Krull intersection argument in [Stacks, Lemma 52.28.2](https://stacks.math.columbia.edu/tag/0EL2).
+(Apache-2.0). See also the Krull intersection argument in [Stacks, Lemma
+52.28.2](https://stacks.math.columbia.edu/tag/0EL2).
 -/
 
 public section
@@ -42,8 +45,8 @@ end TauCeti.AlgebraicGeometry.AdicThickeningSystem
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 
-/-- On a locally Noetherian scheme where every point specializes to the support of `I`, a
-global function vanishing on every positive thickening defined by `I` is zero. -/
+/-- On a locally Noetherian scheme where every point specializes to the support of {lean}`I`, a
+global function vanishing on every positive thickening defined by {lean}`I` is zero. -/
 theorem eq_zero_of_forall_formalCompletionToScheme_appTop_eq_zero
     {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData)
     (hI : ∀ x : X, ∃ y ∈ I.support, x ⤳ y) {s : Γ(X, ⊤)}

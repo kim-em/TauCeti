@@ -10,75 +10,83 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.Lemniscate
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.RationalSubset
 import TauCeti.RingTheory.Huber.Normed
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The domains `{|f| ≤ |g|}` and the rational subsets of the closed unit disc
+# The domains $`\{|f| \le |g|\}` and the rational subsets of the closed unit disc
 
-Let `K` be an algebraically closed nonarchimedean normed field and `X = Spa (K⟨T⟩, K⟨T⟩°)` the
-closed unit disc. For coprime polynomials `f` and `g` this file shows that
+Let $`K` be an algebraically closed nonarchimedean normed field and
+$`X = \operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)` the closed unit disc. For
+coprime polynomials $`f` and $`g` this file shows that
 
-```text
+```
 X(f/g) = {x : x(f) ≤ x(g)}
 ```
 
-is a finite union of *holed discs* `TauCeti.ValuationSpectrum.holedDisc`, closed discs with
+is a finite union of _holed discs_ {name}`TauCeti.ValuationSpectrum.holedDisc`, closed discs with
 finitely many open discs removed:
 
-```text
+```
 X(f/g) = ⋃_{(a, c, H) ∈ P} D(a, |c|) ∖ ⋃_{(b, d) ∈ H} D⁻(b, |d|)
 ```
 
-for a finite set `P` of triples. Classically these are the rational lemniscates
-`{y : |f(y)| ≤ |g(y)|}`; here the statement holds for all points of the adic disc, including those
-of rank two. It generalises the one-polynomial case `g = c` of `Lemniscate.lean`.
+for a finite set $`P` of triples. Classically these are the rational lemniscates
+$`\{y : |f(y)| \le |g(y)|\}`; here the statement holds for all points of the adic disc, including
+those of rank two. It generalises the one-polynomial case $`g = c` of
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.Lemniscate`.
 
-When `K` is moreover a Tate ring, for instance when its norm is nontrivial, it follows that every
-rational subset of `X` is a finite union of holed discs, which describes the rational subdomains of
-the closed disc. A rational subset has a presentation `R(f₁, …, fₙ / g)` by polynomials with a
-nonzero constant among the `fᵢ`
-(`TauCeti.ValuationSpectrum.mem_spaRationalFamily_iff_exists_polynomial`). The constant forces
-`x(g) ≠ 0`, so the subset is the intersection of the domains `X(fᵢ/g)`, and in each of them the
-common factor `gcd(fᵢ, g)` can be cancelled. Finite intersections of finite unions of holed discs
-are again finite unions of holed discs (`TauCeti.ValuationSpectrum.IsHoledDiscUnion.inter`), since
-two closed discs meet in a closed disc or not at all.
+When $`K` is moreover a Tate ring, for instance when its norm is nontrivial, it follows that every
+rational subset of $`X` is a finite union of holed discs, which describes the rational subdomains of
+the closed disc. A rational subset has a presentation $`R(f_1, \ldots, f_n / g)` by polynomials with
+a nonzero constant among the $`f_i`
+({name}`TauCeti.ValuationSpectrum.mem_spaRationalFamily_iff_exists_polynomial`). The constant forces
+$`x(g) \ne 0`, so the subset is the intersection of the domains $`X(f_i/g)`, and in each of them the
+common factor $`\gcd(f_i, g)` can be cancelled. Finite intersections of finite unions of holed discs
+are again finite unions of holed discs ({name}`TauCeti.ValuationSpectrum.IsHoledDiscUnion.inter`),
+since two closed discs meet in a closed disc or not at all.
 
 Conversely every finite union of holed discs is rational
-(`TauCeti.ValuationSpectrum.IsHoledDiscUnion.mem_spaRationalFamily`), so over an algebraically
-closed nontrivially normed field the rational subsets of `X` are exactly the finite unions of
+({name}`TauCeti.ValuationSpectrum.IsHoledDiscUnion.mem_spaRationalFamily`), so over an algebraically
+closed nontrivially normed field the rational subsets of $`X` are exactly the finite unions of
 holed discs.
 
-Coprimality cannot be dropped: for `f = T` and `g = c T` with `0 < ‖c‖ < 1`, the domain `X(f/g)`
-is the zero locus of `T`, while every nonempty holed disc contains a Gauss point, at which `T` does
-not vanish.
+Coprimality cannot be dropped: for $`f = T` and $`g = c T` with $`0 < \|c\| < 1`, the domain
+$`X(f/g)` is the zero locus of $`T`, while every nonempty holed disc contains a Gauss point, at
+which $`T` does not vanish.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_finset_setOf_vle_eq_iUnion_holedDisc`: for
-  coprime `f` and `g`, the domain `X(f/g)` is a finite union of holed discs.
-* `TauCeti.ValuationSpectrum.exists_finset_eq_iUnion_holedDisc_of_mem_spaRationalFamily`: every
-  rational subset of `X` is a finite union of holed discs `TauCeti.ValuationSpectrum.holedDisc`.
-* `TauCeti.ValuationSpectrum.mem_spaRationalFamily_iff_isHoledDiscUnion`: a subset of `X` is
-  rational if and only if it is a finite union of holed discs.
+* {forward}`TauCeti.ValuationSpectrum.exists_finset_setOf_vle_eq_iUnion_holedDisc`: for
+  coprime $`f` and $`g`, the domain $`X(f/g)` is a finite union of holed discs.
+* {forward}`TauCeti.ValuationSpectrum.exists_finset_eq_iUnion_holedDisc_of_mem_spaRationalFamily`:
+  every rational subset of $`X` is a finite union of holed discs
+  {name}`TauCeti.ValuationSpectrum.holedDisc`.
+* {forward}`TauCeti.ValuationSpectrum.mem_spaRationalFamily_iff_isHoledDiscUnion`: a subset of $`X`
+  is rational if and only if it is a finite union of holed discs.
 
 ## Implementation notes
 
-No classification of the points of `X` is used. Let `Z` be the finite set of roots of `f` and `g`,
-together with `0`. A point `x` is sorted by a centre `γ ∈ Z` minimising `α ↦ x(T - α)`, and by the
-largest distance `‖γ - δ‖`, `δ ∈ Z`, below `x(T - γ)`. On the set of points with given `γ` and `δ`
-(a holed disc), each factor `max (x(T - γ)) (x(γ - α))` of
-`TauCeti.ValuationSpectrum.valuation_eval₂RingHom_eq_of_forall_le` is either `x(T - γ)` or the
-constant `x(γ - α)`, so `x(f) = x(T - γ)ᵐ x(c)` and `x(g) = x(T - γ)ⁿ x(e)` for constants `c`, `e`.
-If `m = n`, or if `n < m` and `c = 0`, the inequality `x(f) ≤ x(g)` holds on the whole cell or on
-none of it (here `e ≠ 0` as `g ≠ 0`). Otherwise it compares `x(T - γ)` with `x(ρ)` for an element
-`ρ ∈ K` with `ρ ^ (m - n) = e / c` if `n < m`, or `ρ ^ (n - m) = c / e` if `m < n`, which exists
-because `K` is algebraically closed; so it becomes one more disc or hole about `γ`.
+No classification of the points of $`X` is used. Let $`Z` be the finite set of roots of $`f` and
+$`g`, together with $`0`. A point $`x` is sorted by a centre $`\gamma \in Z` minimising
+$`\alpha \mapsto x(T - \alpha)`, and by the largest distance $`\|\gamma - \delta\|`,
+$`\delta \in Z`, below $`x(T - \gamma)`. On the set of points with given $`\gamma` and $`\delta` (a
+holed disc), each factor $`\max (x(T - \gamma)) (x(\gamma - \alpha))` of
+{name}`TauCeti.ValuationSpectrum.valuation_eval₂RingHom_eq_of_forall_le` is either $`x(T - \gamma)`
+or the constant $`x(\gamma - \alpha)`, so $`x(f) = x(T - \gamma)^m x(c)` and
+$`x(g) = x(T - \gamma)^n x(e)` for constants $`c`, $`e`. If $`m = n`, or if $`n < m` and $`c = 0`,
+the inequality $`x(f) \le x(g)` holds on the whole cell or on none of it (here $`e \ne 0` as
+$`g \ne 0`). Otherwise it compares $`x(T - \gamma)` with $`x(\rho)` for an element $`\rho \in K`
+with $`\rho^{m - n} = e / c` if $`n < m`, or $`\rho^{n - m} = c / e` if $`m < n`, which exists
+because $`K` is algebraically closed; so it becomes one more disc or hole about $`\gamma`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 7.57.
-* J. Fresnel, M. van der Put, *Rigid Analytic Geometry and Its Applications*, Chapter 2, for
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 7.57.
+* J. Fresnel, M. van der Put, _Rigid Analytic Geometry and Its Applications_, Chapter 2, for
   the rational subdomains of the closed disc.
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §7.2, for rational subdomains of
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §7.2, for rational subdomains of
   affinoid spaces.
 -/
 
@@ -97,9 +105,10 @@ local notation "𝒯" K => weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : S
 
 /-! ### Cells of the closed disc relative to a finite set of centres -/
 
-/-- The points `x` such that `x(γ - α) ≤ x(T - α)` for every `α ∈ Z` (equivalently, `γ`
-minimises `α ↦ x(T - α)` over `Z`), `x(γ - δ) ≤ x(T - γ)`, and `x(T - γ) ≤ x(γ - α)` for every
-`α ∈ Z` farther from `γ` than `δ`. -/
+/-- The points $`x` such that $`x(\gamma - \alpha) \le x(T - \alpha)` for every $`\alpha \in Z`
+(equivalently, {lean}`γ` minimises $`\alpha \mapsto x(T - \alpha)` over {lean}`Z`),
+$`x(\gamma - \delta) \le x(T - \gamma)`, and $`x(T - \gamma) \le x(\gamma - \alpha)` for every
+$`\alpha \in Z` farther from {lean}`γ` than {lean}`δ`. -/
 private noncomputable def cell (Z : Finset K) (γ δ : K) : Set (closedPolydisc 1 K) :=
   (⋂ α ∈ Z, {x | x.val.toValuativeRel.vle (C (γ - α)) (T - C α)}) ∩
     {x | x.val.toValuativeRel.vle (C (γ - δ)) (T - C γ)} ∩
@@ -123,8 +132,9 @@ private theorem isHoledDiscUnion_cell (Z : Finset K) (γ δ : K) :
     (fun α ↦ γ - α)).inter_setOf_vle
     γ (γ - δ)).inter_biInter_closedSubdisc _ (fun _ ↦ γ) (fun α ↦ γ - α)
 
-/-- **The cells cover the closed disc**: take `γ ∈ Z` minimising `α ↦ x(T - α)`, then `δ ∈ Z`
-maximising `‖γ - δ‖` subject to `x(γ - δ) ≤ x(T - γ)`. -/
+/-- *The cells cover the closed disc*: take $`\gamma \in Z` minimising
+$`\alpha \mapsto x(T - \alpha)`, then $`\delta \in Z` maximising $`\|\gamma - \delta\|` subject to
+$`x(\gamma - \delta) \le x(T - \gamma)`. -/
 private theorem exists_mem_cell {Z : Finset K} (hZ : Z.Nonempty) (x : closedPolydisc 1 K) :
     ∃ γ ∈ Z, ∃ δ ∈ Z, x ∈ cell Z γ δ := by
   classical
@@ -140,7 +150,7 @@ private theorem exists_mem_cell {Z : Finset K} (hZ : Z.Nonempty) (x : closedPoly
   · by_contra! h
     exact hlt.not_ge (hmax α (Finset.mem_filter.mpr ⟨hα, h.le⟩))
 
-/-- On a cell, `γ` minimises `α ↦ x(T - α)` over `Z`. -/
+/-- On a cell, {lean}`γ` minimises $`\alpha \mapsto x(T - \alpha)` over {lean}`Z`. -/
 private theorem valuation_le_of_mem_cell {Z : Finset K} {γ δ α : K} {x : closedPolydisc 1 K}
     (hx : x ∈ cell Z γ δ) (hα : α ∈ Z) :
     x.val.valuation (T - C γ) ≤ x.val.valuation (T - C α) := by
@@ -148,8 +158,9 @@ private theorem valuation_le_of_mem_cell {Z : Finset K} {γ δ α : K} {x : clos
   rw [show T - C γ = (T - C α) - C (γ - α) by rw [map_sub]; ring]
   exact (Valuation.map_sub _ _ _).trans (max_le le_rfl ((mem_cell.mp hx).1 α hα))
 
-/-- On a cell, `max (x(T - γ)) (x(γ - α))` is `x(T - γ)` for the centres `α` at distance at most
-`‖γ - δ‖` from `γ`, and the constant `x(γ - α)` for the others. -/
+/-- On a cell, $`\max (x(T - \gamma)) (x(\gamma - \alpha))` is $`x(T - \gamma)` for the centres
+{lean}`α` at distance at most $`\|\gamma - \delta\|` from {lean}`γ`, and the constant
+$`x(\gamma - \alpha)` for the others. -/
 private theorem max_valuation_eq_ite_of_mem_cell {Z : Finset K} {γ δ α : K}
     {x : closedPolydisc 1 K} (hx : x ∈ cell Z γ δ) (hα : α ∈ Z) :
     max (x.val.valuation (T - C γ)) (x.val.valuation (C (γ - α))) =
@@ -159,10 +170,10 @@ private theorem max_valuation_eq_ite_of_mem_cell {Z : Finset K} {γ δ α : K}
   · exact max_eq_left (((closedPolydisc_valuation_weightedC_le_iff x _ _).mpr h).trans hlow)
   · exact max_eq_right (hup α hα (not_le.mp h))
 
-/-- **The value of a split polynomial on a cell**: if the roots of `p` lie in `Z`, then on the
-cell of `(γ, δ)`, `x(p) = x(T - γ)ᵐ x(c)`, where `m` counts the roots at distance at most
-`‖γ - δ‖` from `γ` and `c` is the leading coefficient times the product of `γ - α` over the
-other roots. -/
+/-- *The value of a split polynomial on a cell*: if the roots of {lean}`p` lie in {lean}`Z`, then on
+the cell of $`(\gamma, \delta)`, $`x(p) = x(T - \gamma)^m x(c)`, where $`m` counts the roots at
+distance at most $`\|\gamma - \delta\|` from {lean}`γ` and $`c` is the leading coefficient times the
+product of $`\gamma - \alpha` over the other roots. -/
 private theorem valuation_eval₂RingHom_eq_pow_mul_of_mem_cell {Z : Finset K} {γ δ : K}
     {x : closedPolydisc 1 K} (hx : x ∈ cell Z γ δ) {p : Polynomial K}
     (hroots : Multiset.card p.roots = p.natDegree) (hZ : ∀ α ∈ p.roots, α ∈ Z) :
@@ -185,9 +196,9 @@ private theorem valuation_eval₂RingHom_eq_pow_mul_of_mem_cell {Z : Finset K} {
   rw [Multiset.map_add, Multiset.prod_add, h₁, h₂]
   simp [map_multiset_prod, mul_left_comm (x.val.valuation (C p.leadingCoeff))]
 
-/-- **At a point of the cell with `x(T - γ) = 0`**, `δ = γ` and `γ` is not a root of both of two
-coprime polynomials, so one of the two root counts of
-`valuation_eval₂RingHom_eq_pow_mul_of_mem_cell` vanishes. -/
+/-- *At a point of the cell with $`x(T - \gamma) = 0`*, $`\delta = \gamma` and {lean}`γ` is not a
+root of both of two coprime polynomials, so one of the two root counts of
+{name}`valuation_eval₂RingHom_eq_pow_mul_of_mem_cell` vanishes. -/
 private theorem card_filter_eq_zero_or_of_mem_cell {Z : Finset K} {γ δ : K}
     {x : closedPolydisc 1 K} (hx : x ∈ cell Z γ δ) (h0 : x.val.valuation (T - C γ) = 0)
     {f g : Polynomial K} (hfg : IsCoprime f g) :
@@ -212,8 +223,9 @@ private theorem card_filter_eq_zero_or_of_mem_cell {Z : Finset K} {γ δ : K}
 
 /-! ### The domain of two polynomials -/
 
-/-- On a cell, the inequality `x(f) ≤ x(g)` is the inequality
-`x(T - γ)ᵐ x(c) ≤ x(T - γ)ⁿ x(e)` of `valuation_eval₂RingHom_eq_pow_mul_of_mem_cell`. -/
+/-- On a cell, the inequality $`x(f) \le x(g)` is the inequality
+$`x(T - \gamma)^m x(c) \le x(T - \gamma)^n x(e)` of
+{name}`valuation_eval₂RingHom_eq_pow_mul_of_mem_cell`. -/
 private theorem vle_iff_of_mem_cell [IsAlgClosed K] {Z : Finset K} {γ δ : K}
     {x : closedPolydisc 1 K} (hx : x ∈ cell Z γ δ) {f g : Polynomial K}
     (hZf : ∀ α ∈ f.roots, α ∈ Z) (hZg : ∀ α ∈ g.roots, α ∈ Z) :
@@ -229,9 +241,10 @@ private theorem vle_iff_of_mem_cell [IsAlgClosed K] {Z : Finset K} {γ δ : K}
     valuation_eval₂RingHom_eq_pow_mul_of_mem_cell hx IsAlgClosed.card_roots_eq_natDegree hZg]
 
 omit [IsUltrametricDist K] in
-/-- **Comparing `x(T - γ)ʲ x(a)` with `x(T - γ)ᵏ x(b)`** for `j < k` and `ρ ^ (k - j) = a / b`
-is comparing `x(ρ)` with `x(T - γ)`, at a point with `x(T - γ) ≠ 0`: write `x(a) = x(ρ)ᵏ⁻ʲ x(b)`,
-then cancel `x(T - γ)ʲ` and `x(b)` and compare `(k - j)`-th powers. -/
+/-- *Comparing $`x(T - \gamma)^j x(a)` with $`x(T - \gamma)^k x(b)`* for $`j < k` and
+$`\rho^{k - j} = a / b` is comparing $`x(\rho)` with $`x(T - \gamma)`, at a point with
+$`x(T - \gamma) \ne 0`: write $`x(a) = x(\rho)^{k-j} x(b)`, then cancel $`x(T - \gamma)^j` and
+$`x(b)` and compare $`(k - j)`-th powers. -/
 private theorem valuation_pow_mul_le_iff {x : closedPolydisc 1 K} {γ ρ a b : K} {j k : ℕ}
     (hjk : j < k) (hb : b ≠ 0) (hρ : ρ ^ (k - j) = a / b)
     (h0 : x.val.valuation (T - C γ) ≠ 0) :
@@ -252,10 +265,10 @@ private theorem valuation_pow_mul_le_iff {x : closedPolydisc 1 K} {γ ρ a b : K
   rw [mul_le_mul_iff_right₀ (pow_pos (pos_iff_ne_zero.mpr h0) _), mul_le_mul_iff_left₀ hb',
     pow_le_pow_iff_left₀ zero_le zero_le (by omega)]
 
-/-- **The case `m < n` of `isHoledDiscUnion_cell_inter`.** If `m < n`, `e ≠ 0`, and `m = 0` at
-every point of the cell where `x(T - γ)` vanishes, the inequality
-`x(T - γ)ᵐ x(c) ≤ x(T - γ)ⁿ x(e)` says `x(ρ) ≤ x(T - γ)` for `ρ ^ (n - m) = c / e`, which cuts out
-a finite union of holed discs from the cell. -/
+/-- *The case $`m < n` of {forward}`TauCeti.ValuationSpectrum.isHoledDiscUnion_cell_inter`.* If
+$`m < n`, $`e \ne 0`, and $`m = 0` at every point of the cell where $`x(T - \gamma)` vanishes, the
+inequality $`x(T - \gamma)^m x(c) \le x(T - \gamma)^n x(e)` says $`x(\rho) \le x(T - \gamma)` for
+$`\rho^{n - m} = c / e`, which cuts out a finite union of holed discs from the cell. -/
 private theorem exists_isHoledDiscUnion_cell_inter_of_lt [IsAlgClosed K] (Z : Finset K)
     (γ δ : K) {m n : ℕ} {c e : K} (he : e ≠ 0) (hmn : m < n)
     (hm : ∀ x ∈ cell Z γ δ, x.val.valuation (T - C γ) = 0 → m = 0) :
@@ -275,9 +288,10 @@ private theorem exists_isHoledDiscUnion_cell_inter_of_lt [IsAlgClosed K] (Z : Fi
       hρc]
   · exact (valuation_pow_mul_le_iff hmn he hρ h0).1
 
-/-- **The case `m = n` of `isHoledDiscUnion_cell_inter`.** If `m = n` and `m = 0` at every point
-of the cell where `x(T - γ)` vanishes, the inequality `x(T - γ)ᵐ x(c) ≤ x(T - γ)ⁿ x(e)` holds
-everywhere on the cell or nowhere, according as `‖c‖ ≤ ‖e‖`. -/
+/-- *The case $`m = n` of {forward}`TauCeti.ValuationSpectrum.isHoledDiscUnion_cell_inter`.* If
+$`m = n` and $`m = 0` at every point of the cell where $`x(T - \gamma)` vanishes, the inequality
+$`x(T - \gamma)^m x(c) \le x(T - \gamma)^n x(e)` holds everywhere on the cell or nowhere, according
+as $`\|c\| \le \|e\|`. -/
 private theorem exists_isHoledDiscUnion_cell_inter_of_eq (Z : Finset K) (γ δ : K) {m n : ℕ}
     (c e : K) (hmn : m = n) (hm : ∀ x ∈ cell Z γ δ, x.val.valuation (T - C γ) = 0 → m = 0) :
     ∃ H : Set (closedPolydisc 1 K), IsHoledDiscUnion (cell Z γ δ ∩ H) ∧
@@ -295,10 +309,10 @@ private theorem exists_isHoledDiscUnion_cell_inter_of_eq (Z : Finset K) (γ δ :
   · exact ⟨∅, by rw [Set.inter_empty]; exact isHoledDiscUnion_empty,
       fun x hx ↦ by simpa [hce] using hiff x hx⟩
 
-/-- **The case `n < m` of `isHoledDiscUnion_cell_inter`.** If `n < m` and `e ≠ 0`, the inequality
-`x(T - γ)ᵐ x(c) ≤ x(T - γ)ⁿ x(e)` holds everywhere on the cell if `c = 0`, and otherwise says
-`x(T - γ) ≤ x(ρ)` for `ρ ^ (m - n) = e / c`, which cuts out a finite union of holed discs from the
-cell. -/
+/-- *The case $`n < m` of {forward}`TauCeti.ValuationSpectrum.isHoledDiscUnion_cell_inter`.* If
+$`n < m` and $`e \ne 0`, the inequality $`x(T - \gamma)^m x(c) \le x(T - \gamma)^n x(e)` holds
+everywhere on the cell if $`c = 0`, and otherwise says $`x(T - \gamma) \le x(\rho)` for
+$`\rho^{m - n} = e / c`, which cuts out a finite union of holed discs from the cell. -/
 private theorem exists_isHoledDiscUnion_cell_inter_of_gt [IsAlgClosed K] (Z : Finset K)
     (γ δ : K) {m n : ℕ} {c e : K} (he : e ≠ 0) (hmn : n < m) :
     ∃ H : Set (closedPolydisc 1 K), IsHoledDiscUnion (cell Z γ δ ∩ H) ∧
@@ -319,11 +333,11 @@ private theorem exists_isHoledDiscUnion_cell_inter_of_gt [IsAlgClosed K] (Z : Fi
   · simp only [h0, zero_le, zero_pow (by omega : m ≠ 0), zero_mul]
   · exact (valuation_pow_mul_le_iff hmn hc hρ h0).2
 
-/-- **On each cell, `X(f/g)` is a finite union of holed discs.** On the cell of `(γ, δ)`, the
-inequality `x(T - γ)ᵐ x(c) ≤ x(T - γ)ⁿ x(e)` of
-`valuation_eval₂RingHom_eq_pow_mul_of_mem_cell` holds everywhere or nowhere if `m = n`, and
-otherwise says `x(T - γ) ≤ x(ρ)` (if `n < m`) or `x(ρ) ≤ x(T - γ)` (if `m < n`) for a root `ρ` of
-`ρ^|m - n| = e / c` or `c / e`. -/
+/-- *On each cell, $`X(f/g)` is a finite union of holed discs.* On the cell of $`(\gamma, \delta)`,
+the inequality $`x(T - \gamma)^m x(c) \le x(T - \gamma)^n x(e)` of
+{name}`valuation_eval₂RingHom_eq_pow_mul_of_mem_cell` holds everywhere or nowhere if $`m = n`, and
+otherwise says $`x(T - \gamma) \le x(\rho)` (if $`n < m`) or $`x(\rho) \le x(T - \gamma)` (if
+$`m < n`) for a root $`\rho` of $`\rho^{|m - n|} = e / c` or $`c / e`. -/
 private theorem isHoledDiscUnion_cell_inter [IsAlgClosed K] {Z : Finset K} {f g : Polynomial K}
     (hfg : IsCoprime f g) (hg : g ≠ 0) (hZf : ∀ α ∈ f.roots, α ∈ Z) (hZg : ∀ α ∈ g.roots, α ∈ Z)
     (γ δ : K) :
@@ -353,11 +367,12 @@ private theorem isHoledDiscUnion_cell_inter [IsAlgClosed K] {Z : Finset K} {f g 
       (card_filter_eq_zero_or_of_mem_cell hx h0 hfg).elim id (hmn.trans ·)
   · exact exists_isHoledDiscUnion_cell_inter_of_gt Z γ δ he hmn
 
-/-- **The domain `{x : x(f) ≤ x(g)}` of two coprime polynomials is a finite union of holed
-discs.** Let `K` be algebraically closed and `f`, `g` coprime polynomials over `K`. Then there is
-a finite set `P` of triples `(a, c, H)`, with `H` a finite set of pairs `(b, d)`, such that a point
-of the closed unit disc satisfies `x(f) ≤ x(g)` exactly when, for some `(a, c, H) ∈ P`, it lies in
-the holed disc `D(a, |c|) ∖ ⋃_{(b, d) ∈ H} D⁻(b, |d|)`. -/
+/-- *The domain $`\{x : x(f) \le x(g)\}` of two coprime polynomials is a finite union of holed
+discs.* Let {lean}`K` be algebraically closed and {lean}`f`, {lean}`g` coprime polynomials over
+{lean}`K`. Then there is a finite set $`P` of triples $`(a, c, H)`, with $`H` a finite set of pairs
+$`(b, d)`, such that a point of the closed unit disc satisfies $`x(f) \le x(g)` exactly when, for
+some $`(a, c, H) \in P`, it lies in the holed disc
+$`D(a, |c|) \setminus \bigcup_{(b, d) \in H} D^{-}(b, |d|)`. -/
 theorem exists_finset_setOf_vle_eq_iUnion_holedDisc [IsAlgClosed K]
     {f g : Polynomial K} (hfg : IsCoprime f g) :
     ∃ P : Finset (K × K × Finset (K × K)),
@@ -398,8 +413,8 @@ theorem exists_finset_setOf_vle_eq_iUnion_holedDisc [IsAlgClosed K]
 /-! ### Rational subsets of the closed disc -/
 
 omit [IsUltrametricDist K] in
-/-- Cancelling `gcd(g, p)` does not change the inequality `x(g) ≤ x(p)` at a point where
-`x(gcd(g, p)) ≠ 0`. -/
+/-- Cancelling $`\gcd(g, p)` does not change the inequality $`x(g) \le x(p)` at a point where
+$`x(\gcd(g, p)) \ne 0`. -/
 private theorem vle_iff_vle_div_gcd [DecidableEq K] {x : closedPolydisc 1 K} {g p : Polynomial K}
     (hp : p ≠ 0) (hx : x.val.valuation (Polynomial.eval₂RingHom C T (gcd g p)) ≠ 0) :
     x.val.toValuativeRel.vle (Polynomial.eval₂RingHom C T g) (Polynomial.eval₂RingHom C T p) ↔
@@ -417,10 +432,11 @@ private theorem vle_iff_vle_div_gcd [DecidableEq K] {x : closedPolydisc 1 K} {g 
     valuation_le_iff] at key
 
 omit [IsUltrametricDist K] in
-/-- Let `G` be a finite set of polynomials containing a nonzero constant `c`, and `p ≠ 0`. The
-points with `x(g) ≤ x(p)` for all `g ∈ G` and `x(p) ≠ 0` are those with `x(g') ≤ x(p')` for all
-`g ∈ G`, where `g' = g / gcd(g, p)` and `p' = p / gcd(g, p)` are coprime. The constant `c` forces
-`x(p) ≠ 0` on both sides, and there the common factor `gcd(g, p)` cancels. -/
+/-- Let {lean}`G` be a finite set of polynomials containing a nonzero constant {lean}`c`, and
+$`p \ne 0`. The points with $`x(g) \le x(p)` for all $`g \in G` and $`x(p) \ne 0` are those with
+$`x(g') \le x(p')` for all $`g \in G`, where $`g' = g / \gcd(g, p)` and $`p' = p / \gcd(g, p)` are
+coprime. The constant {lean}`c` forces $`x(p) \ne 0` on both sides, and there the common factor
+$`\gcd(g, p)` cancels. -/
 private theorem setOf_forall_vle_eq_iInter_div_gcd [DecidableEq K] {G : Finset (Polynomial K)}
     {p : Polynomial K} {c : K} (hc : c ≠ 0) (hcG : Polynomial.C c ∈ G) (hp : p ≠ 0) :
     {x : closedPolydisc 1 K | (∀ g ∈ G, x.val.toValuativeRel.vle (Polynomial.eval₂RingHom C T g)
@@ -450,13 +466,13 @@ private theorem setOf_forall_vle_eq_iInter_div_gcd [DecidableEq K] {G : Finset (
     fun h0 ↦ hcx (nonpos_iff_eq_zero.mp (h0 ▸ (valuation_le_iff _ _ _).mpr hcp))
   exact ⟨fun g hg ↦ (vle_iff_vle_div_gcd hp (hdvd (gcd_dvd_right g p) hx)).mpr (hG g hg), hx⟩
 
-/-- **Every rational subset of the closed unit disc is a finite union of holed discs.** Let `K`
+/-- *Every rational subset of the closed unit disc is a finite union of holed discs.* Let {lean}`K`
 be algebraically closed and a Tate ring, as is every algebraically closed field with a nontrivial
-ultrametric norm. Then for every rational subset `U` of the closed unit disc
-`Spa (K⟨T⟩, K⟨T⟩°)` there is a finite set `P` of triples `(a, c, H)`, with `H` a finite set of
-pairs `(b, d)`, such that `U` is the union over `P` of the holed discs `holedDisc a c b d`: the
-closed disc `D(a, |c|)` with the open disc of radius `‖d‖` about `b` removed for every
-`(b, d) ∈ H`. -/
+ultrametric norm. Then for every rational subset {lean}`U` of the closed unit disc
+$`\operatorname{Spa}(K\langle T\rangle, K\langle T\rangle^\circ)` there is a finite set $`P` of
+triples $`(a, c, H)`, with $`H` a finite set of pairs $`(b, d)`, such that {lean}`U` is the union
+over $`P` of the holed discs $`\operatorname{holedDisc}(a, c, b, d)`: the closed disc $`D(a, |c|)`
+with the open disc of radius $`\|d\|` about $`b` removed for every $`(b, d) \in H`. -/
 theorem exists_finset_eq_iUnion_holedDisc_of_mem_spaRationalFamily
     [IsTateRing K] [IsAlgClosed K] {U : Set (closedPolydisc 1 K)}
     (hU : (Homeomorph.setCongr (closedPolydisc_def 1 K)).symm ⁻¹' U ∈
@@ -487,10 +503,10 @@ theorem exists_finset_eq_iUnion_holedDisc_of_mem_spaRationalFamily
   exact isHoledDiscUnion_biInter G fun g _ ↦ isHoledDiscUnion_iff.mpr
     (exists_finset_setOf_vle_eq_iUnion_holedDisc (isCoprime_div_gcd_div_gcd hp))
 
-/-- **The rational subsets of the closed unit disc are exactly the finite unions of holed discs**,
+/-- *The rational subsets of the closed unit disc are exactly the finite unions of holed discs*,
 over an algebraically closed nontrivially normed ultrametric field. The forward direction is
-`exists_finset_eq_iUnion_holedDisc_of_mem_spaRationalFamily` and the converse is
-`IsHoledDiscUnion.mem_spaRationalFamily`. -/
+{name}`exists_finset_eq_iUnion_holedDisc_of_mem_spaRationalFamily` and the converse is
+{name}`IsHoledDiscUnion.mem_spaRationalFamily`. -/
 theorem mem_spaRationalFamily_iff_isHoledDiscUnion {K : Type*} [NontriviallyNormedField K]
     [IsUltrametricDist K] [NonarchimedeanRing K] [IsAlgClosed K] {U : Set (closedPolydisc 1 K)} :
     (Homeomorph.setCongr (closedPolydisc_def 1 K)).symm ⁻¹' U ∈
