@@ -36,8 +36,10 @@ Both rest on the same two facts. Every homomorphism commutes with multiplication
 $`h \gg [n]` is $`[n] \gg h`, and $`[n]` on $`A` is faithfully flat, hence an epimorphism, through
 which a homomorphism factors exactly when it kills its kernel
 ({name}`TauCeti.AlgebraicGeometry.AbelianScheme.existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero`).
-Over a field these are `TauCeti.AlgebraicGeometry.AbelianVariety.existsUnique_comp_mulBy_eq_iff` and
-`TauCeti.AlgebraicGeometry.AbelianVariety.Hom.eq_one_of_zpow_eq_one_of_isIsogeny`.
+Over a field these are
+{name (scope := "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Divisibility")}`TauCeti.AlgebraicGeometry.AbelianVariety.existsUnique_comp_mulBy_eq_iff`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Torsion")}`TauCeti.AlgebraicGeometry.AbelianVariety.Hom.eq_one_of_zpow_eq_one_of_isIsogeny`.
 
 Integers divisible by a residue characteristic are not covered on positive-dimensional fibres,
 where surjectivity of multiplication by $`n` goes through the theorem of the cube.

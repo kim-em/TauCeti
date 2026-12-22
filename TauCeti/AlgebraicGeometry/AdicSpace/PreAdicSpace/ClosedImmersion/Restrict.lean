@@ -9,43 +9,52 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Adic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Local
 
 import TauCeti.RingTheory.Huber.LocalizationTopology.IdealQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting closed immersions over opens of the target
 
-A closed immersion `f : X ⟶ Y` of pre-adic spaces (`TauCeti.PreAdicSpace.IsClosedImmersion`) is
-defined by asking for a closed quotient model `Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)` over *some* open
-neighbourhood of each point of `Y`. This file shows that, when the structure presheaf of `Y` is a
-sheaf, closed immersions restrict to closed immersions over every open of `Y`. So being a closed
+A closed immersion $`f : X \longrightarrow Y` of pre-adic spaces
+({name}`TauCeti.PreAdicSpace.IsClosedImmersion`) is defined by asking for a closed quotient model
+$`\operatorname{Spa}(A / J, (A / J)^+) \longrightarrow \operatorname{Spa}(A, A^+)` over _some_ open
+neighbourhood of each point of $`Y`. This file shows that, when the structure presheaf of $`Y` is a
+sheaf, closed immersions restrict to closed immersions over every open of $`Y`. So being a closed
 immersion is local on the target, and it does not depend on the charts used to verify it.
 
-The local input is the restriction of the quotient morphism over a rational subset `R(T/s)` of
-`Spa(A, A⁺)`. By Wedhorn's Remark 8.8, `R(T/s)` is `Spa(A⟨T/s⟩, A_U⁺)` and its preimage is
-`Spa((A ⧸ J)⟨q(T)/q(s)⟩, (A ⧸ J)_U⁺)`, where `q : A → A ⧸ J` is the quotient map. Under these
-identifications the restricted morphism is induced by the quotient mapping
-`A⟨T/s⟩ → (A ⧸ J)⟨q(T)/q(s)⟩`
-(`TauCeti.Huber.PairOfDefinition.isQuotientMapping_completionLocQuotientPairHom`), whose kernel is
-the closure of `J · A⟨T/s⟩`, and a morphism induced by a quotient mapping with closed kernel is a
-closed immersion (`isClosedImmersion_presentationLimitPreAdicSpaceComap_of_isQuotientMapping`).
+The local input is the restriction of the quotient morphism over a rational subset $`R(T/s)` of
+$`\operatorname{Spa}(A, A^+)`. By Wedhorn's Remark 8.8, $`R(T/s)` is
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` and its preimage is
+$`\operatorname{Spa}((A / J)\langle q(T)/q(s)\rangle, (A / J)_U^+)`, where $`q : A \to A / J` is the
+quotient map. Under these identifications the restricted morphism is induced by the quotient mapping
+$`A\langle T/s\rangle \to (A / J)\langle q(T)/q(s)\rangle`
+({name}`TauCeti.Huber.PairOfDefinition.isQuotientMapping_completionLocQuotientPairHom`), whose
+kernel is the closure of $`J \cdot A\langle T/s\rangle`, and a morphism induced by a quotient
+mapping with closed kernel is a closed immersion
+({name (full := TauCeti.ValuationSpectrum.isClosedImmersion_presentationLimitPreAdicSpaceComap_of_isQuotientMapping)}`isClosedImmersion_presentationLimitPreAdicSpaceComap_of_isQuotientMapping`).
 Rational subsets form a basis of the topology, and closed immersions descend along open covers of
-the target (`TauCeti.PreAdicSpace.IsClosedImmersion.of_iSup_eq_top`), which gives the general case.
+the target ({name}`TauCeti.PreAdicSpace.IsClosedImmersion.of_iSup_eq_top`), which gives the general
+case.
 
-The sheaf condition on the target is used for the morphism `Spa(A⟨T/s⟩, A_U⁺) ⟶ Spa(A, A⁺)` induced
+The sheaf condition on the target is used for the morphism
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced
 by the structure map, which needs the structure presheaf of its source to be a sheaf.
 
 ## Main results
 
-* `isClosedImmersion_restrictPreimage_presentationLimitPreAdicSpaceQuotientComap`: over a
-  sheafy `Spa(A, A⁺)`, the quotient morphism restricted over a rational subset is a closed
-  immersion.
-* `TauCeti.PreAdicSpace.IsClosedImmersion.restrictPreimage`: a closed immersion into a sheafy
-  pre-adic space restricts to a closed immersion over every open of the target.
-* `TauCeti.PreAdicSpace.isClosedImmersion_iff_of_iSup_eq_top`: over a sheafy target, a morphism is
-  a closed immersion exactly when its restrictions over the members of an open cover are.
+* {forward (full := TauCeti.ValuationSpectrum.isClosedImmersion_restrictPreimage_presentationLimitPreAdicSpaceQuotientComap)}`isClosedImmersion_restrictPreimage_presentationLimitPreAdicSpaceQuotientComap`:
+  over a sheafy $`\operatorname{Spa}(A, A^+)`, the quotient morphism restricted over a rational
+  subset is a closed immersion.
+* {forward}`TauCeti.PreAdicSpace.IsClosedImmersion.restrictPreimage`: a closed immersion into a
+  sheafy pre-adic space restricts to a closed immersion over every open of the target.
+* {forward}`TauCeti.PreAdicSpace.isClosedImmersion_iff_of_iSup_eq_top`: over a sheafy target, a
+  morphism is a closed immersion exactly when its restrictions over the members of an open cover
+  are.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 7.22, Proposition 7.38, Remark 8.8
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 7.22, Proposition 7.38, Remark 8.8
   and §8.3.
 -/
 
@@ -68,12 +77,14 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
   (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa (S.quotient J).plus))
     (presentationLimitPresheaf (P.quotient J) (S.quotient J).plus))
 
-/-- **The quotient morphism restricts to a closed immersion over a rational subset.** Let
-`(A, A⁺)` be a Huber pair whose structure presheaf is a sheaf, `J ⊆ A` an ideal with sheafy
-quotient pair, and `R(T/s)` a rational subset of `Spa(A, A⁺)` with `T` spanning an open ideal.
-Then the quotient morphism `Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)`, restricted over `R(T/s)`, is a
-closed immersion. The ideal `J` need not be closed: over `R(T/s) ≅ Spa(A⟨T/s⟩, A_U⁺)` the closed
-ideal of the quotient model is the closure of `J · A⟨T/s⟩` in `A⟨T/s⟩`. -/
+/-- *The quotient morphism restricts to a closed immersion over a rational subset.* Let $`(A, A^+)`
+be a Huber pair whose structure presheaf is a sheaf, $`J \subseteq A` an ideal with sheafy quotient
+pair, and $`R(T/s)` a rational subset of $`\operatorname{Spa}(A, A^+)` with {lean}`T` spanning an
+open ideal. Then the quotient morphism
+$`\operatorname{Spa}(A / J, (A / J)^+) \longrightarrow \operatorname{Spa}(A, A^+)`, restricted over
+$`R(T/s)`, is a closed immersion. The ideal {lean}`J` need not be closed: over
+$`R(T/s) \cong \operatorname{Spa}(A\langle T/s\rangle, A_U^+)` the closed ideal of the quotient
+model is the closure of $`J \cdot A\langle T/s\rangle` in $`A\langle T/s\rangle`. -/
 theorem isClosedImmersion_restrictPreimage_presentationLimitPreAdicSpaceQuotientComap
     {T : Finset A} {s : A} (hT : IsOpen (Ideal.span (T : Set A) : Set A))
     (hsheafA : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa S.plus))
@@ -229,21 +240,22 @@ private theorem IsClosedImmersion.exists_le_isClosedImmersion_restrictPreimage {
     exact Opens.mem_map.mp (Opens.mem_map.mp (hRO r.property))
   exact ⟨V', ⟨⟨eV.hom.base ⟨y.val, hyV⟩, hzR⟩, congrArg Subtype.val hinv⟩, hV'W, hV'⟩
 
-/-- **A closed immersion restricts to a closed immersion over every open of the target**, when the
-target is sheafy: if `f : X ⟶ Y` is a closed immersion and the structure presheaf of `Y` is a
-sheaf, then `f⁻¹(W) → W` is a closed immersion for every open `W` of `Y`. So the closed quotient
-models of `f` exist over every open of `Y`, not only over the neighbourhoods chosen in the
-definition. -/
+/-- *A closed immersion restricts to a closed immersion over every open of the target*, when the
+target is sheafy: if $`f : X \longrightarrow Y` is a closed immersion and the structure presheaf of
+{lean}`Y` is a sheaf, then $`f^{-1}(W) \to W` is a closed immersion for every open {lean}`W` of
+{lean}`Y`. So the closed quotient models of {lean}`f` exist over every open of {lean}`Y`, not only
+over the neighbourhoods chosen in the definition. -/
 theorem IsClosedImmersion.restrictPreimage {f : X ⟶ Y} (hf : IsClosedImmersion f)
     (hY : isSheafy Y) (W : Opens Y) : IsClosedImmersion (f.restrictPreimage W) :=
   Hom.prop_restrictPreimage_of_forall_exists_le f (@IsClosedImmersion.{u})
     (fun _ ↦ IsClosedImmersion.of_iSup_eq_top) W
     (hf.exists_le_isClosedImmersion_restrictPreimage hY W)
 
-/-- **Being a closed immersion is local on a sheafy target**: for a morphism `f : X ⟶ Y` into a
-pre-adic space with sheaf structure presheaf and an open cover `V` of `Y`, `f` is a closed immersion
-exactly when each restriction `f⁻¹(V i) → V i` is. In particular the condition does not depend on
-the cover, or on the affinoid charts, used to verify it. -/
+/-- *Being a closed immersion is local on a sheafy target*: for a morphism
+$`f : X \longrightarrow Y` into a pre-adic space with sheaf structure presheaf and an open cover
+{lean}`V` of {lean}`Y`, {lean}`f` is a closed immersion exactly when each restriction
+$`f^{-1}(V i) \to V i` is. In particular the condition does not depend on the cover, or on the
+affinoid charts, used to verify it. -/
 theorem isClosedImmersion_iff_of_iSup_eq_top {f : X ⟶ Y} (hY : isSheafy Y) {ι : Type*}
     (V : ι → Opens Y) (hV : iSup V = ⊤) :
     IsClosedImmersion f ↔ ∀ i, IsClosedImmersion (f.restrictPreimage (V i)) :=

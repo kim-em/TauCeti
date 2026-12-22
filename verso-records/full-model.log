@@ -2821,3 +2821,36 @@
 2026-12-22 21:55:47 chunk 1: 500 files from TauCeti/Algebra/Order/BigOperators/Sum/MaxSubsetSum.lean to TauCeti/Algebra/Star/Jordan/Basic.lean
 2026-12-22 22:13:17 chunk 1 done in 1050s: 500 files, chunk cost $31.51, escalated 109, errors 0; total 8281 files, $454.66
 2026-12-22 22:13:18 chunk 2: 500 files from TauCeti/Algebra/CrossedProduct/Noncommutative/Induction.lean to TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/ChartLocally.lean
+2026-12-22 22:44:41 start parallel=8 chunks=all
+2026-12-22 22:44:42 chunk 1: 500 files from TauCeti/AlgebraicGeometry/AdicSpace/Padic.lean to TauCeti/AlgebraicGeometry/Chow/SurfaceIntersection/DynkinDiagram.lean
+2026-12-22 22:44:42 pause: avail 38 GB, swap free 16 GB, load 582
+2026-12-22 22:44:42 pause: avail 38 GB, swap free 16 GB, load 582
+2026-12-22 22:44:42 pause: avail 38 GB, swap free 16 GB, load 582
+2026-12-22 22:44:42 pause: avail 38 GB, swap free 16 GB, load 582
+2026-12-22 22:44:42 pause: avail 38 GB, swap free 16 GB, load 582
+2026-12-22 22:44:42 pause: avail 38 GB, swap free 16 GB, load 582
+2026-12-22 22:44:42 pause: avail 38 GB, swap free 16 GB, load 582
+2026-12-22 22:44:42 pause: avail 38 GB, swap free 16 GB, load 582
+2026-12-22 22:49:42 pause: avail 23 GB, swap free 0 GB, load 542
+2026-12-22 22:49:42 pause: avail 23 GB, swap free 0 GB, load 542
+2026-12-22 22:49:42 pause: avail 23 GB, swap free 0 GB, load 542
+2026-12-22 22:49:42 pause: avail 23 GB, swap free 0 GB, load 542
+2026-12-22 22:49:42 pause: avail 23 GB, swap free 0 GB, load 542
+2026-12-22 22:49:42 pause: avail 23 GB, swap free 0 GB, load 542
+2026-12-22 22:49:42 pause: avail 23 GB, swap free 0 GB, load 542
+2026-12-22 22:49:42 pause: avail 23 GB, swap free 0 GB, load 542
+2026-12-22 22:54:57 pause: avail 32 GB, swap free 17 GB, load 522
+2026-12-22 22:54:57 pause: avail 32 GB, swap free 17 GB, load 522
+2026-12-22 22:54:57 pause: avail 32 GB, swap free 18 GB, load 522
+2026-12-22 22:55:24 pause: avail 35 GB, swap free 17 GB, load 518
+2026-12-22 23:00:39 pause: avail 34 GB, swap free 17 GB, load 561
+2026-12-22 23:00:49 pause: avail 34 GB, swap free 18 GB, load 545
+2026-12-22 23:01:18 pause: avail 40 GB, swap free 19 GB, load 528
+2026-12-22 23:01:18 pause: avail 39 GB, swap free 19 GB, load 528
+2026-12-22 23:01:30 pause: avail 36 GB, swap free 19 GB, load 519
+2026-12-22 23:03:11 pause: avail 38 GB, swap free 17 GB, load 491
+2026-12-22 23:03:12 pause: avail 37 GB, swap free 17 GB, load 491
+2026-12-22 23:03:13 pause: avail 37 GB, swap free 16 GB, load 491
+2026-12-22 23:03:13 pause: avail 37 GB, swap free 16 GB, load 491
+2026-12-22 23:03:16 pause: avail 38 GB, swap free 17 GB, load 491
+2026-12-22 23:03:22 pause: avail 38 GB, swap free 17 GB, load 500

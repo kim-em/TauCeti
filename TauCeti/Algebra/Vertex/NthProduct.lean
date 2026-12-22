@@ -20,47 +20,56 @@ set_option doc.verso true
 /-!
 # Integer residue products of vertex operators
 
-For any integer `n : ℤ`, the `n`-th product `A₍ₙ₎ B` (`VertexOperator.nthProduct n A B`) of two
-fields `A, B : VertexOperator R V` over a commutative ring `R` combines:
+For any integer $`n \in \mathbb{Z}`, the $`n`-th product $`A_{(n)} B`
+({forward_lean (ns := VertexOperator)}`nthProduct n A B`) of two fields $`A` and $`B` (terms of
+{name}`VertexOperator`) over a commutative ring $`R` combines:
 
-* for `0 ≤ n`, the singular residue product `nonnegResidueProduct n.toNat A B`;
-* for `n < 0`, say `n = -k - 1`, the normal-ordered Hasse-derivative product
-  `normalOrder (hasseDeriv k A) B`.
+* for $`0 \le n`, the singular residue product
+  {forward_lean (ns := VertexOperator)}`nonnegResidueProduct n.toNat A B`;
+* for $`n < 0`, say $`n = -k - 1`, the normal-ordered Hasse-derivative product
+  {forward_lean (ns := VertexOperator)}`normalOrder (hasseDeriv k A) B`.
 
-Using Hasse derivatives avoids dividing by `k!`, so `nthProduct` is `R`-bilinear over every
-commutative ring and needs no mutual-locality hypothesis.
+Using Hasse derivatives avoids dividing by $`k!`, so {forward}`VertexOperator.nthProduct` is
+$`R`-bilinear over every commutative ring and needs no mutual-locality hypothesis.
 
-On any vector `v`, both branches satisfy the single finite-sum mode formula
-`((nthProduct n A B)[[m]]) v =`
-`∑ i < K, (-1)^i (n choose i) (A₍ₙ₋ᵢ₎ B₍ₘ₊ᵢ₎ v - (-1)ⁿ B₍ₙ₊ₘ₋ᵢ₎ A₍ᵢ₎ v)`
-once `K` exceeds the truncation cutoffs of `A` and `B` on `v` (`ncoeff_nthProduct_apply_eq_sum`);
-specializing this expansion evaluates `nthProduct n A B` on a vacuum vector
-(`ncoeff_nthProduct_apply_of_nonneg` and `ncoeff_neg_one_nthProduct_apply`).
-Formal differentiation acts as a derivation (`derivative_nthProduct`) and satisfies
-`(∂A)₍ₙ₎ B = -n A₍ₙ₋₁₎ B` (`nthProduct_derivative_left`); together with the general endomorphism
-derivation rule `lie_ncoeff_nthProduct_eq_add`, this implies translation covariance of all `n`-th
-products (`lie_ncoeff_nthProduct`).
+On any vector $`v`, both branches satisfy the single finite-sum mode formula
+
+$$`(A_{(n)} B)_{(m)}(v) = \sum_{i < K} (-1)^i \binom{n}{i} \bigl(A_{(n-i)} B_{(m+i)}(v) - (-1)^n B_{(n+m-i)} A_{(i)}(v)\bigr)`
+
+once $`K` exceeds the truncation cutoffs of $`A` and $`B` on $`v`
+({forward}`VertexOperator.ncoeff_nthProduct_apply_eq_sum`); specializing this expansion evaluates
+$`A_{(n)} B` on a vacuum vector ({forward}`VertexOperator.ncoeff_nthProduct_apply_of_nonneg` and
+{forward}`VertexOperator.ncoeff_neg_one_nthProduct_apply`).
+Formal differentiation acts as a derivation ({forward}`VertexOperator.derivative_nthProduct`) and
+satisfies $`(\partial A)_{(n)} B = -n A_{(n-1)} B`
+({forward}`VertexOperator.nthProduct_derivative_left`); together with the general endomorphism
+derivation rule {forward}`VertexOperator.lie_ncoeff_nthProduct_eq_add`, this implies translation
+covariance of all $`n`-th products ({forward}`VertexOperator.lie_ncoeff_nthProduct`).
 
 ## Main definitions
 
-* `VertexOperator.nthProduct`: the `R`-bilinear `n`-th product on `VertexOperator R V` for `n : ℤ`.
+* {forward}`VertexOperator.nthProduct`: the $`R`-bilinear $`n`-th product on fields (terms of
+  {name}`VertexOperator`) for $`n \in \mathbb{Z}`.
 
 ## Main results
 
-* `VertexOperator.ncoeff_nthProduct_apply_eq_sum` and
-  `VertexOperator.ncoeff_nthProduct_apply_eq_finsum`: unified mode formula for all `n, m : ℤ` in
-  finite-sum and `finsum` forms.
-* `VertexOperator.comp_ncoeff_nthProduct`: `n`-th products are natural for linear maps
+* {forward}`VertexOperator.ncoeff_nthProduct_apply_eq_sum` and
+  {forward}`VertexOperator.ncoeff_nthProduct_apply_eq_finsum`: unified mode formula for all
+  $`n, m \in \mathbb{Z}` in finite-sum and {name}`finsum` forms.
+* {forward}`VertexOperator.comp_ncoeff_nthProduct`: $`n`-th products are natural for linear maps
   intertwining the modes of their factors.
-* `VertexOperator.nthProduct_derivative_left`: `(∂A)₍ₙ₎ B = -n • A₍ₙ₋₁₎ B`.
-* `VertexOperator.derivative_nthProduct`: `∂(A₍ₙ₎ B) = (∂A)₍ₙ₎ B + A₍ₙ₎ (∂B)`.
-* `VertexOperator.lie_ncoeff_nthProduct_eq_add`, `VertexOperator.lie_ncoeff_nthProduct`:
-  endomorphism derivations and translation covariance of `nthProduct n A B`.
-* `VertexOperator.ncoeff_nthProduct_apply_of_nonneg`,
-  `VertexOperator.ncoeff_neg_one_nthProduct_apply`: evaluation of `nthProduct n A B` on a vacuum
-  vector.
-* `VertexOperator.IsLocalOfOrder.lie_ncoeff_eq_sum_nthProduct`: the commutator formula for local
-  fields in terms of `nthProduct`.
+* {forward}`VertexOperator.nthProduct_derivative_left`:
+  $`(\partial A)_{(n)} B = -n \cdot A_{(n-1)} B`.
+* {forward}`VertexOperator.derivative_nthProduct`:
+  $`\partial(A_{(n)} B) = (\partial A)_{(n)} B + A_{(n)} (\partial B)`.
+* {forward}`VertexOperator.lie_ncoeff_nthProduct_eq_add`,
+  {forward}`VertexOperator.lie_ncoeff_nthProduct`: endomorphism derivations and translation
+  covariance of {forward_lean (ns := VertexOperator)}`nthProduct n A B`.
+* {forward}`VertexOperator.ncoeff_nthProduct_apply_of_nonneg`,
+  {forward}`VertexOperator.ncoeff_neg_one_nthProduct_apply`: evaluation of
+  {forward_lean (ns := VertexOperator)}`nthProduct n A B` on a vacuum vector.
+* {forward}`VertexOperator.IsLocalOfOrder.lie_ncoeff_eq_sum_nthProduct`: the commutator formula for
+  local fields in terms of {forward}`VertexOperator.nthProduct`.
 
 ## References
 
@@ -69,7 +78,7 @@ products (`lie_ncoeff_nthProduct`).
 * H. Li, _Local systems of vertex operators, vertex superalgebras and modules_, J. Pure Appl.
   Algebra 109 (1996), §2.
 * Identity-field products use the vacuum-collapse law adapted from Popov and Rastelli's
-  Lean_VOA `VOA/Modules/Translation.lean`, revision
+  [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA), VOA/Modules/Translation.lean, revision
   faedf8eb9e3fe275d3ac09e645aac694e496e965.
 -/
 
@@ -187,7 +196,7 @@ theorem lie_ncoeff_eq_sum_nthProduct {A B : VertexOperator R V} {N : ℕ}
 
 end IsLocalOfOrder
 
-/-! ### Unified mode expansion -/
+/-! # Unified mode expansion -/
 
 private theorem ncoeff_nonnegResidueProduct_apply_eq_sum (p : ℕ) (A B : VertexOperator R V)
     (m : ℤ) (v : V) {K : ℕ} (hA : ∀ i : ℕ, K ≤ i → (A[[(i : ℤ)]]) v = 0)
@@ -269,7 +278,7 @@ theorem comp_ncoeff_nthProduct {W : Type*} [AddCommGroup W] [Module R W] (f : V 
       (fun i hi ↦ by rw [← hA', hA₀ i hi, map_zero]) (fun i hi ↦ by rw [← hB', hB₀ i hi, map_zero])]
   simp [map_sum, hA', hB', Units.smul_def]
 
-/-! ### Derivatives and translation covariance -/
+/-! # Derivatives and translation covariance -/
 
 /-- Differentiating the first factor of an {lean}`n`-th product gives
 $`(\partial A)_{(n)} B = -n \cdot A_{(n-1)} B`, for all $`n : \mathbb{Z}` and over any commutative
@@ -454,7 +463,7 @@ theorem lie_ncoeff_nthProduct {T : Module.End R V} {A B : VertexOperator R V}
     ⁅T, (nthProduct n A B)[[m]]⁆ = (derivative (nthProduct n A B))[[m]] := by
   rw [lie_ncoeff_nthProduct_eq_add hA hB, derivative_nthProduct, map_add, Pi.add_apply]
 
-/-! ### Action on a vacuum vector -/
+/-! # Action on a vacuum vector -/
 
 /-- If all nonnegative modes of {lean}`A` and {lean}`B` annihilate {lean}`vac`, then so do all
 nonnegative modes of {lean}`nthProduct n A B`. -/

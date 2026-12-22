@@ -6,35 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential is additive
 
-The differential at the identity, `AbelianVariety.tangentSpaceMap`, turns the pointwise group law
-on homomorphisms of abelian varieties into addition of linear maps:
-`d(f * g) = df + dg`. This is what makes the endomorphism ring of an abelian variety act on its
+The differential at the identity,
+{name (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap)}`AbelianVariety.tangentSpaceMap`,
+turns the pointwise group law on homomorphisms of abelian varieties into addition of linear maps:
+$`d(f \cdot g) = df + dg`. This is what makes the endomorphism ring of an abelian variety act on its
 tangent space at the identity, and is the first step in computing the dimension of an abelian
 variety from the endomorphisms acting on it.
 
 The proof is the usual one. The tangent space of a product is the product of the tangent spaces,
 through the differentials of the two projections; this map is surjective, since the inclusions of
-the two factors give a right inverse, and both sides have dimension `dim A + dim B`. The product
-`f * g` factors as `prod.lift f g ≫ (prod.fst * prod.snd)`, and the differential of
-`prod.fst * prod.snd` is addition, because it restricts to the identity on both factors.
+the two factors give a right inverse, and both sides have dimension $`\dim A + \dim B`. The product
+$`f \cdot g` factors as $`(\mathrm{pr}_1 \cdot \mathrm{pr}_2) \circ \langle f, g \rangle`, and the
+differential of $`\mathrm{pr}_1 \cdot \mathrm{pr}_2` is addition, because it restricts to the
+identity on both factors.
 
 ## Main declarations
 
-* `AbelianVariety.tangentSpaceMap_one`: the constant homomorphism has zero differential, since it
-  factors through the trivial abelian variety, whose tangent space is zero.
-* `AbelianVariety.tangentSpaceProdEquiv`: `T₀(A × B) ≃ T₀A × T₀B`, through the differentials of
-  the projections, with the inverse `AbelianVariety.tangentSpaceProdEquiv_symm_apply` given by the
-  differentials of the inclusions of the factors.
-* `AbelianVariety.tangentSpaceMap_mul`: `d(f * g) = df + dg`, with the consequences
-  `tangentSpaceMap_inv`, `tangentSpaceMap_div` and `tangentSpaceMap_zpow`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_one)}`AbelianVariety.tangentSpaceMap_one`:
+  the constant homomorphism has zero differential, since it factors through the trivial abelian
+  variety, whose tangent space is zero.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceProdEquiv)}`AbelianVariety.tangentSpaceProdEquiv`:
+  $`T_0(A \times B) \simeq T_0A \times T_0B`, through the differentials of the projections, with the
+  inverse
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceProdEquiv_symm_apply)}`AbelianVariety.tangentSpaceProdEquiv_symm_apply`
+  given by the differentials of the inclusions of the factors.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_mul)}`AbelianVariety.tangentSpaceMap_mul`:
+  $`d(f \cdot g) = df + dg`, with the consequences
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_inv)}`tangentSpaceMap_inv`,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_div)}`tangentSpaceMap_div`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_zpow)}`tangentSpaceMap_zpow`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §4.
+* D. Mumford, _Abelian Varieties_, §4.
 -/
 
 public section
@@ -53,8 +65,8 @@ open scoped Hom
 
 variable {K : Type u} [Field K]
 
-/-- The constant homomorphism, the identity element of the group `A ⟶ B`, has zero differential:
-it factors through the trivial abelian variety. -/
+/-- The constant homomorphism, the identity element of the group $`A \longrightarrow B`, has zero
+differential: it factors through the trivial abelian variety. -/
 @[simp]
 lemma tangentSpaceMap_one (A B : AbelianVariety K) : tangentSpaceMap (1 : A ⟶ B) = 0 := by
   ext v
@@ -95,15 +107,17 @@ noncomputable def tangentSpaceProdEquiv (A B : AbelianVariety K) :
     ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank
       (by rw [finrank_tangentSpace_prod, Module.finrank_prod])).mpr hsurj, hsurj⟩
 
-/-- The equivalence `T₀(A × B) ≃ T₀A × T₀B` is given by the differentials of the projections. -/
+/-- The equivalence $`T_0(A \times B) \simeq T_0A \times T_0B` is given by the differentials of the
+projections. -/
 @[simp]
 lemma tangentSpaceProdEquiv_apply (A B : AbelianVariety K) (v : (prod A B).TangentSpace) :
     tangentSpaceProdEquiv A B v =
       (tangentSpaceMap (prod.fst A B) v, tangentSpaceMap (prod.snd A B) v) :=
   (rfl)
 
-/-- The inverse of `T₀(A × B) ≃ T₀A × T₀B` is the sum of the differentials of the inclusions
-`A ⟶ A × B` and `B ⟶ A × B` of the two factors. -/
+/-- The inverse of $`T_0(A \times B) \simeq T_0A \times T_0B` is the sum of the differentials of the
+inclusions $`A \longrightarrow A \times B` and $`B \longrightarrow A \times B` of the two factors.
+-/
 @[simp]
 lemma tangentSpaceProdEquiv_symm_apply (A B : AbelianVariety K)
     (p : A.TangentSpace × B.TangentSpace) :
@@ -111,8 +125,8 @@ lemma tangentSpaceProdEquiv_symm_apply (A B : AbelianVariety K)
       tangentSpaceMap (prod.lift (𝟙 A) 1) p.1 + tangentSpaceMap (prod.lift 1 (𝟙 B)) p.2 :=
   (LinearEquiv.symm_apply_eq _).mpr (tangentSpaceMap_prod_inl_inr A B p.1 p.2).symm
 
-/-- The differential of the group law `prod.fst * prod.snd : A × A ⟶ A` is addition of the two
-components. -/
+/-- The differential of the group law {lean}`(prod.fst A A * prod.snd A A : prod A A ⟶ A)` is
+addition of the two components. -/
 private lemma tangentSpaceMap_fst_mul_snd_apply (A : AbelianVariety K)
     (v : (prod A A).TangentSpace) :
     tangentSpaceMap (prod.fst A A * prod.snd A A) v =
@@ -122,7 +136,7 @@ private lemma tangentSpaceMap_fst_mul_snd_apply (A : AbelianVariety K)
     ← tangentSpaceMap_comp_apply, Hom.comp_mul, Hom.comp_mul]
   simp
 
-/-- **The differential is additive**: the differential of the pointwise product of two
+/-- *The differential is additive*: the differential of the pointwise product of two
 homomorphisms of abelian varieties is the sum of their differentials. -/
 @[simp]
 theorem tangentSpaceMap_mul {A B : AbelianVariety K} (f g : A ⟶ B) :

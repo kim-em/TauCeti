@@ -11,44 +11,50 @@ public import Mathlib.Topology.Algebra.UniformRing
 
 import TauCeti.RingTheory.Huber.OpenIdeal
 import TauCeti.Topology.UniformSpace.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Emptiness of the adic spectrum
 
-For a Huber pair `(A, A⁺)`, Wedhorn Proposition 7.49(1) characterizes emptiness of the adic
+For a Huber pair $`(A, A^+)`, Wedhorn Proposition 7.49(1) characterizes emptiness of the adic
 spectrum by triviality of the separated quotient:
 
-```text
+```
 Spa(A, A⁺) = ∅  ↔  A / closure {0} = 0.
 ```
 
-Since `closure {0}` is the kernel of the map to the separated quotient, this is equivalent to
-saying that the spectrum is empty exactly when `1` lies in `closure {0}`, that is, when `0` and
-`1` are topologically indistinguishable. So a Huber pair carries a continuous valuation unless
+Since {lean}`closure {0}` is the kernel of the map to the separated quotient, this is equivalent to
+saying that the spectrum is empty exactly when $`1` lies in {lean}`closure {0}`, that is, when $`0`
+and $`1` are topologically indistinguishable. So a Huber pair carries a continuous valuation unless
 its separated quotient is the zero ring.
 
-For a Hausdorff Huber ring the closure of zero is `{0}`, giving the familiar criterion that the
+For a Hausdorff Huber ring the closure of zero is $`\{0\}`, giving the familiar criterion that the
 adic spectrum is empty exactly when the ring is trivial. In this form the criteria are the usual
-way to produce a point of `Spa(A, A⁺)`, hence a continuous valuation on `A`.
+way to produce a point of $`\operatorname{Spa}(A, A^+)`, hence a continuous valuation on $`A`.
 
-The same criterion governs the whole space `Cont A` of continuous valuations, which contains every
-adic spectrum of `A`, and the separated completion `Â`: both are trivial exactly when the adic
-spectrum is empty. The completion statement holds because `0` and `1` have the same image in `Â`
-precisely when they are topologically indistinguishable in `A`.
+The same criterion governs the whole space $`\operatorname{Cont}(A)` of continuous valuations, which
+contains every adic spectrum of $`A`, and the separated completion {forward_lean}`Â`: both are
+trivial exactly when the adic spectrum is empty. The completion statement holds because $`0` and
+$`1` have the same image in {forward_lean}`Â` precisely when they are topologically
+indistinguishable in $`A`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.spa_eq_empty_iff_one_mem_closure_zero`: the closure-of-zero form.
-* `TauCeti.ValuationSpectrum.spa_eq_empty_iff_subsingleton_quotient_closure_zero`: the separated
-  quotient form.
-* `TauCeti.ValuationSpectrum.spa_eq_empty_iff_subsingleton`: the Hausdorff specialization.
-* `TauCeti.ValuationSpectrum.cont_eq_empty_iff_one_mem_closure_zero`: the form for `Cont A`.
-* `TauCeti.ValuationSpectrum.spa_eq_empty_iff_subsingleton_completion`: the adic spectrum is empty
-  exactly when the completion `Â` is the zero ring.
+* {forward}`TauCeti.ValuationSpectrum.spa_eq_empty_iff_one_mem_closure_zero`: the closure-of-zero
+  form.
+* {forward}`TauCeti.ValuationSpectrum.spa_eq_empty_iff_subsingleton_quotient_closure_zero`: the
+  separated quotient form.
+* {forward}`TauCeti.ValuationSpectrum.spa_eq_empty_iff_subsingleton`: the Hausdorff specialization.
+* {forward}`TauCeti.ValuationSpectrum.cont_eq_empty_iff_one_mem_closure_zero`: the form for
+  $`\operatorname{Cont}(A)`.
+* {forward}`TauCeti.ValuationSpectrum.spa_eq_empty_iff_subsingleton_completion`: the adic spectrum
+  is empty exactly when the completion {forward_lean}`Â` is the zero ring.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 7.49(1).
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 7.49(1).
 
 ## Provenance
 
@@ -63,12 +69,13 @@ open Filter Topology TauCeti.Huber
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
 
-/-- **The converse half of Wedhorn Proposition 7.49(1).** If the adic spectrum of a Huber pair
-`(A, A⁺)` is empty, then `1` belongs to the closure of zero, so `0` and `1` are topologically
-indistinguishable in `A`.
+/-- *The converse half of Wedhorn Proposition 7.49(1).* If the adic spectrum of a Huber pair
+$`(A, A^+)` is empty, then $`1` belongs to the closure of zero, so $`0` and $`1` are topologically
+indistinguishable in {lean}`A`.
 
-Emptiness is genuinely a Huber-pair phenomenon: `hplus` says `A⁺` is a ring of integral elements,
-and without it a topological ring with no continuous valuation need not have `1 ∈ closure {0}`. -/
+Emptiness is genuinely a Huber-pair phenomenon: {lean}`hplus` says $`A^+` is a ring of integral
+elements, and without it a topological ring with no continuous valuation need not have
+{lean}`1 ∈ closure {0}`. -/
 theorem one_mem_closure_zero_of_spa_eq_empty (Aplus : Subring A)
     (hplus : IsRingOfIntegralElements Aplus) (hspa : spa Aplus = ∅) :
     (1 : A) ∈ closure ({0} : Set A) := by
@@ -92,15 +99,15 @@ theorem one_mem_closure_zero_of_spa_eq_empty (Aplus : Subring A)
     simpa [IsTopologicallyNilpotent] using hone_nil
   simpa only [Tendsto, Filter.map_const] using htend
 
-/-- **Wedhorn Proposition 7.49(1), closure form.** The adic spectrum of a Huber pair is empty
-exactly when `1` belongs to the closure of zero. -/
+/-- *Wedhorn Proposition 7.49(1), closure form.* The adic spectrum of a Huber pair is empty
+exactly when $`1` belongs to the closure of zero. -/
 theorem spa_eq_empty_iff_one_mem_closure_zero (Aplus : Subring A)
     (hplus : IsRingOfIntegralElements Aplus) :
     spa Aplus = ∅ ↔ (1 : A) ∈ closure ({0} : Set A) :=
   ⟨one_mem_closure_zero_of_spa_eq_empty Aplus hplus,
     spa_eq_empty_of_one_mem_closure_zero Aplus⟩
 
-/-- **Wedhorn Proposition 7.49(1), separated-quotient form.** The adic spectrum of a Huber pair
+/-- *Wedhorn Proposition 7.49(1), separated-quotient form.* The adic spectrum of a Huber pair
 is empty exactly when the quotient by the closure of zero is the zero ring. -/
 theorem spa_eq_empty_iff_subsingleton_quotient_closure_zero (Aplus : Subring A)
     (hplus : IsRingOfIntegralElements Aplus) :
@@ -119,8 +126,8 @@ theorem spa_eq_empty_iff_subsingleton [T2Space A] (Aplus : Subring A)
   simp only [Set.mem_singleton_iff]
   simpa only [eq_comm] using (subsingleton_iff_zero_eq_one (M₀ := A))
 
-/-- **Wedhorn Proposition 7.49(1), form for `Cont A`.** A Huber ring has no continuous valuation
-exactly when `1` belongs to the closure of zero. -/
+/-- *Wedhorn Proposition 7.49(1), form for $`\operatorname{Cont}(A)`.* A Huber ring has no
+continuous valuation exactly when $`1` belongs to the closure of zero. -/
 theorem cont_eq_empty_iff_one_mem_closure_zero :
     cont A = ∅ ↔ (1 : A) ∈ closure ({0} : Set A) := by
   refine ⟨fun h ↦ one_mem_closure_zero_of_spa_eq_empty _
@@ -136,8 +143,8 @@ open Topology TauCeti.Huber UniformSpace
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [IsHuberRing A]
 
-/-- **The completion half of Wedhorn Proposition 7.49(1).** The adic spectrum of a Huber pair is
-empty exactly when the separated completion `Â` of the Huber ring is the zero ring. -/
+/-- *The completion half of Wedhorn Proposition 7.49(1).* The adic spectrum of a Huber pair is
+empty exactly when the separated completion {forward_lean}`Â` of the Huber ring is the zero ring. -/
 theorem spa_eq_empty_iff_subsingleton_completion (Aplus : Subring A)
     (hplus : IsRingOfIntegralElements Aplus) :
     spa Aplus = ∅ ↔ Subsingleton (Completion A) := by

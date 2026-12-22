@@ -7,79 +7,101 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Opens
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks and quotient embeddings of sub-unit valuation loci
 
-**Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), Definition 7.23, Remark 7.30, and
-Proposition 7.38.**
+*Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), Definition 7.23, Remark 7.30, and
+Proposition 7.38.*
 
 This file constructs the contravariant continuous map on sub-unit valuation loci induced by a
 continuous ring homomorphism preserving the chosen subrings:
 
-```text
-spaComap φ : spa Bplus → spa Aplus
-```
+$$`\operatorname{spaComap}(\varphi) : \operatorname{spa}(B^+) \to \operatorname{spa}(A^+)`
 
 No Huber-ring hypotheses are needed. The bundled version for morphisms of Huber pairs is in
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.HuberPair`.
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.HuberPair`.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.spaComap`: the pullback map `spa Bplus → spa Aplus`.
-* `TauCeti.ValuationSpectrum.spaComapTopHom`: the same map as a morphism of `TopCat`.
-* `TauCeti.ValuationSpectrum.spaComapHomeomorph`: homeomorphism `spa Bplus ≃ₜ spa Aplus`
-  induced by mutually inverse continuous ring homomorphisms.
-* `TauCeti.ValuationSpectrum.spaHomeomorphOfRingEquiv`: homeomorphism `spa Aplus ≃ₜ spa Bplus`
-  induced by a topological ring equivalence carrying `Aplus` onto `Bplus`.
+* {forward}`TauCeti.ValuationSpectrum.spaComap`: the pullback map
+  $`\operatorname{spa}(B^+) \to \operatorname{spa}(A^+)`.
+* {forward}`TauCeti.ValuationSpectrum.spaComapTopHom`: the same map as a morphism of {name}`TopCat`.
+* {forward}`TauCeti.ValuationSpectrum.spaComapHomeomorph`: homeomorphism
+  $`\operatorname{spa}(B^+) \to \operatorname{spa}(A^+)` induced by mutually inverse
+  continuous ring homomorphisms.
+* {forward}`TauCeti.ValuationSpectrum.spaHomeomorphOfRingEquiv`: homeomorphism
+  $`\operatorname{spa}(A^+) \to \operatorname{spa}(B^+)` induced by a topological ring equivalence
+  carrying $`A^+` onto $`B^+`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.comap_mem_spa`: pullback preserves the sub-unit locus.
-* `TauCeti.ValuationSpectrum.comap_preimage_spa_inter_inter_spa`: pulling back a subset
-  `spa A⁺ ∩ S` cut out by a condition `S`.
-* `TauCeti.ValuationSpectrum.mem_spa_map_iff`: a continuous point lies over the image plus ring
-  exactly when its pullback lies over the original one.
-* `TauCeti.ValuationSpectrum.continuous_spaComap`: `spaComap` is continuous.
-* `TauCeti.ValuationSpectrum.spaComap_id`, `spaComap_comp`, `spaComapTopHom_id`,
-  `spaComapTopHom_comp`: contravariant functoriality.
-* `TauCeti.ValuationSpectrum.spaComap_spaComap`, `mem_of_spaComap_mem_map`: pulling back along a
-  left inverse of `φ` and then along `φ` is the identity.
-* `TauCeti.ValuationSpectrum.coe_spaComapHomeomorph`,
-  `coe_spaComapHomeomorph_symm`, `spaComapHomeomorph_val`,
-  `spaComapHomeomorph_symm_val`: coercion and valuation pullback formulas for
-  `spaComapHomeomorph`.
-* `TauCeti.ValuationSpectrum.coe_spaHomeomorphOfRingEquiv`,
-  `coe_spaHomeomorphOfRingEquiv_symm`, `spaHomeomorphOfRingEquiv_val`,
-  `spaHomeomorphOfRingEquiv_symm_val`: coercion and valuation pullback formulas for
-  `spaHomeomorphOfRingEquiv`.
-* `TauCeti.ValuationSpectrum.comap_preimage_rationalSubset_inter_spa`,
-  `spaComap_preimage_rationalSubset`, `map_spaComapTopHom_obj_spaBasicOpen`: preimages of
-  rational subsets.
-* `TauCeti.ValuationSpectrum.comap_mem_rationalSubset`,
-  `TauCeti.ValuationSpectrum.vle_one_of_comap_mem_rationalSubset`,
-  `TauCeti.ValuationSpectrum.rationalSubset_image_eq_spa`: elementwise criteria for rational
-  subsets under pullback.
-* `TauCeti.ValuationSpectrum.isEmbedding_spaComap`: an embedding of valuation spectra restricts
-  to an embedding of sub-unit loci.
-* `TauCeti.ValuationSpectrum.isOpen_supp_comap_quotientMk_iff`,
-  `isEmbedding_spaComap_quotientMk`,
-  `range_spaComap_quotientMk`, `isClosedEmbedding_spaComap_quotientMk`: the quotient map for the
-  image plus ring is a closed embedding with support locus as its range.
+* {forward}`TauCeti.ValuationSpectrum.comap_mem_spa`: pullback preserves the sub-unit locus.
+* {forward}`TauCeti.ValuationSpectrum.comap_preimage_spa_inter_inter_spa`: pulling back a subset
+  $`\operatorname{spa}(A^+) \cap S` cut out by a condition $`S`.
+* {forward}`TauCeti.ValuationSpectrum.mem_spa_map_iff`: a continuous point lies over the image plus
+  ring exactly when its pullback lies over the original one.
+* {forward}`TauCeti.ValuationSpectrum.continuous_spaComap`:
+  {forward (full := TauCeti.ValuationSpectrum.spaComap)}`spaComap` is continuous.
+* {forward}`TauCeti.ValuationSpectrum.spaComap_id`,
+  {forward (full := TauCeti.ValuationSpectrum.spaComap_comp)}`spaComap_comp`,
+  {forward (full := TauCeti.ValuationSpectrum.spaComapTopHom_id)}`spaComapTopHom_id`,
+  {forward (full := TauCeti.ValuationSpectrum.spaComapTopHom_comp)}`spaComapTopHom_comp`:
+  contravariant functoriality.
+* {forward}`TauCeti.ValuationSpectrum.spaComap_spaComap`,
+  {forward (full := TauCeti.ValuationSpectrum.mem_of_spaComap_mem_map)}`mem_of_spaComap_mem_map`:
+  pulling back along a left inverse of $`\varphi` and then along $`\varphi` is the identity.
+* {forward}`TauCeti.ValuationSpectrum.coe_spaComapHomeomorph`,
+  {forward (full := TauCeti.ValuationSpectrum.coe_spaComapHomeomorph_symm)}`coe_spaComapHomeomorph_symm`,
+  {forward (full := TauCeti.ValuationSpectrum.spaComapHomeomorph_val)}`spaComapHomeomorph_val`,
+  {forward (full := TauCeti.ValuationSpectrum.spaComapHomeomorph_symm_val)}`spaComapHomeomorph_symm_val`:
+  coercion and valuation pullback formulas for
+  {forward (full := TauCeti.ValuationSpectrum.spaComapHomeomorph)}`spaComapHomeomorph`.
+* {forward}`TauCeti.ValuationSpectrum.coe_spaHomeomorphOfRingEquiv`,
+  {forward (full := TauCeti.ValuationSpectrum.coe_spaHomeomorphOfRingEquiv_symm)}`coe_spaHomeomorphOfRingEquiv_symm`,
+  {forward (full := TauCeti.ValuationSpectrum.spaHomeomorphOfRingEquiv_val)}`spaHomeomorphOfRingEquiv_val`,
+  {forward (full := TauCeti.ValuationSpectrum.spaHomeomorphOfRingEquiv_symm_val)}`spaHomeomorphOfRingEquiv_symm_val`:
+  coercion and valuation pullback formulas for
+  {forward (full := TauCeti.ValuationSpectrum.spaHomeomorphOfRingEquiv)}`spaHomeomorphOfRingEquiv`.
+* {forward}`TauCeti.ValuationSpectrum.comap_preimage_rationalSubset_inter_spa`,
+  {forward (full := TauCeti.ValuationSpectrum.spaComap_preimage_rationalSubset)}`spaComap_preimage_rationalSubset`,
+  {forward (full := TauCeti.ValuationSpectrum.map_spaComapTopHom_obj_spaBasicOpen)}`map_spaComapTopHom_obj_spaBasicOpen`:
+  preimages of rational subsets.
+* {forward}`TauCeti.ValuationSpectrum.comap_mem_rationalSubset`,
+  {forward}`TauCeti.ValuationSpectrum.vle_one_of_comap_mem_rationalSubset`,
+  {forward}`TauCeti.ValuationSpectrum.rationalSubset_image_eq_spa`: elementwise criteria for
+  rational subsets under pullback.
+* {forward}`TauCeti.ValuationSpectrum.isEmbedding_spaComap`: an embedding of valuation spectra
+  restricts to an embedding of sub-unit loci.
+* {forward}`TauCeti.ValuationSpectrum.isOpen_supp_comap_quotientMk_iff`,
+  {forward (full := TauCeti.ValuationSpectrum.isEmbedding_spaComap_quotientMk)}`isEmbedding_spaComap_quotientMk`,
+  {forward (full := TauCeti.ValuationSpectrum.range_spaComap_quotientMk)}`range_spaComap_quotientMk`,
+  {forward (full := TauCeti.ValuationSpectrum.isClosedEmbedding_spaComap_quotientMk)}`isClosedEmbedding_spaComap_quotientMk`:
+  the quotient map for the image plus ring is a closed embedding with support locus as its range.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 7.23, Remark 7.30, Proposition 7.38.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 7.23, Remark 7.30, Proposition 7.38.
 
 ## Provenance
 
-AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), branch `dev/adic-spaces` at commit
-`37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`, files `AffinoidRings.lean` and
-`AdicSpectrum.lean`, was consulted rather than copied for the induced map and quotient embedding.
-It bundles the plus ring into its affinoid ring and phrases those results at that level. Here the
-plus subrings are explicit, the generic results require no Huber hypotheses, and the bundled
-Huber-pair interface is provided separately. The rational-subset criteria are direct proofs;
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0), branch
+[dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces) at commit
+[37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae], files
+[AffinoidRings.lean][AINTLIB-AffinoidRings] and [AdicSpectrum.lean][AINTLIB-AdicSpectrum], was
+consulted rather than copied for the induced map and quotient embedding. It
+bundles the plus ring into its affinoid ring and phrases those results at that level.
+Here the plus subrings are explicit, the generic results require no Huber hypotheses, and the
+bundled Huber-pair interface is provided separately. The rational-subset criteria are direct proofs;
 AINTLIB was not consulted for them.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-AffinoidRings]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/AffinoidRings.lean
+[AINTLIB-AdicSpectrum]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/AdicSpectrum.lean
 -/
 
 public section
@@ -91,8 +113,8 @@ open Valuation
 variable {A B C : Type*} [CommRing A] [TopologicalSpace A] [CommRing B] [TopologicalSpace B]
   [CommRing C] [TopologicalSpace C]
 
-/-- A continuous ring homomorphism mapping `A⁺` into `B⁺` pulls points of `spa (B, B⁺)` back
-to points of `spa (A, A⁺)`. -/
+/-- A continuous ring homomorphism mapping $`A^+` into $`B^+` pulls points of
+$`\operatorname{spa}(B, B^+)` back to points of $`\operatorname{spa}(A, A^+)`. -/
 theorem comap_mem_spa {φ : A →+* B} (hφ : Continuous φ) {Aplus : Subring A} {Bplus : Subring B}
     (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus) {v : Spv B} (hv : v ∈ spa Bplus) :
     comap φ v ∈ spa Aplus := by
@@ -101,8 +123,9 @@ theorem comap_mem_spa {φ : A →+* B} (hφ : Continuous φ) {Aplus : Subring A}
   rw [comap_vle, map_one]
   exact hv.2 (φ a) (hplus a ha)
 
-/-- Pulling back a subset of `spa (A, A⁺)` cut out by a condition `S`: the points of
-`spa (B, B⁺)` whose pullback lies in `spa (A, A⁺) ∩ S` are those whose pullback lies in `S`. -/
+/-- Pulling back a subset of $`\operatorname{spa}(A, A^+)` cut out by a condition {lean}`S`: the
+points of $`\operatorname{spa}(B, B^+)` whose pullback lies in $`\operatorname{spa}(A, A^+) \cap S`
+are those whose pullback lies in {lean}`S`. -/
 theorem comap_preimage_spa_inter_inter_spa {φ : A →+* B} (hφ : Continuous φ)
     {Aplus : Subring A} {Bplus : Subring B} (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     (S : Set (Spv A)) :
@@ -110,14 +133,15 @@ theorem comap_preimage_spa_inter_inter_spa {φ : A →+* B} (hφ : Continuous φ
   ext v
   exact ⟨fun h ↦ ⟨h.2, h.1.2⟩, fun h ↦ ⟨⟨comap_mem_spa hφ hplus h.1, h.2⟩, h.1⟩⟩
 
-/-- A continuous point of `Spv B` lies in `spa (φ(A⁺))` exactly when its pullback along a
-continuous ring homomorphism `φ : A →+* B` lies in `spa A⁺`. -/
+/-- A continuous point of {lean}`Spv B` lies in $`\operatorname{spa}(\varphi(A^+))` exactly when its
+pullback along a continuous ring homomorphism {lean}`φ : A →+* B` lies in
+$`\operatorname{spa}(A^+)`. -/
 theorem mem_spa_map_iff {φ : A →+* B} (hφ : Continuous φ) (Aplus : Subring A) {w : Spv B}
     (hw : w.IsContinuous) : w ∈ spa (Aplus.map φ) ↔ comap φ w ∈ spa Aplus := by
   simp [hw, hw.comap hφ, -isContinuous_def]
 
 /-- The contravariant map on sub-unit valuation loci induced by a continuous ring homomorphism
-`φ : A →+* B` carrying `Aplus` into `Bplus`. -/
+{lean}`φ : A →+* B` carrying {lean}`Aplus` into {lean}`Bplus`. -/
 def spaComap (φ : A →+* B) (hφ : Continuous φ) (Aplus : Subring A) (Bplus : Subring B)
     (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus) (v : spa Bplus) : spa Aplus :=
   ⟨comap φ v.val, comap_mem_spa hφ hplus v.property⟩
@@ -127,20 +151,22 @@ theorem spaComap_val (φ : A →+* B) (hφ : Continuous φ) (Aplus : Subring A)
     (Bplus : Subring B) (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus) (v : spa Bplus) :
     (spaComap φ hφ Aplus Bplus hplus v).val = comap φ v.val := (rfl)
 
-/-- `spaComap` is continuous for the subspace topologies. -/
+/-- {name}`spaComap` is continuous for the subspace topologies. -/
 theorem continuous_spaComap (φ : A →+* B) (hφ : Continuous φ) (Aplus : Subring A)
     (Bplus : Subring B) (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus) :
     Continuous (spaComap φ hφ Aplus Bplus hplus) := by
   rw [continuous_induced_rng]
   exact (continuous_comap φ).comp continuous_subtypeVal
 
-/-- `spaComap` of the identity homomorphism is the identity map on `spa Aplus`. -/
+/-- {name}`spaComap` of the identity homomorphism is the identity map on {lean}`spa Aplus`. -/
 @[simp]
 theorem spaComap_id {A : Type*} [CommRing A] [TopologicalSpace A] (Aplus : Subring A) :
     spaComap (RingHom.id A) continuous_id Aplus Aplus (fun _ ha ↦ ha) = _root_.id :=
   funext fun ⟨v, _⟩ ↦ Subtype.ext (congr_fun comap_id v)
 
-/-- `spaComap` is contravariantly functorial: `spaComap (ψ ∘ φ) = spaComap φ ∘ spaComap ψ`. -/
+/-- {name}`spaComap` is contravariantly functorial:
+$`\operatorname{spaComap}(\psi \circ \varphi) = \operatorname{spaComap}(\varphi) \circ \operatorname{spaComap}(\psi)`.
+-/
 @[simp]
 theorem spaComap_comp {φ : A →+* B} (hφ : Continuous φ) {ψ : B →+* C} (hψ : Continuous ψ)
     (Aplus : Subring A) (Bplus : Subring B) (Cplus : Subring C)
@@ -150,8 +176,8 @@ theorem spaComap_comp {φ : A →+* B} (hφ : Continuous φ) {ψ : B →+* C} (h
       spaComap φ hφ Aplus Bplus hφ_plus ∘ spaComap ψ hψ Bplus Cplus hψ_plus :=
   funext fun ⟨v, _⟩ ↦ Subtype.ext (congr_fun (comap_comp φ ψ) v)
 
-/-- Pulling back along a left inverse `ψ` of `φ` and then along `φ` is the identity of
-`Spa(A, A⁺)`. -/
+/-- Pulling back along a left inverse {lean}`ψ` of {lean}`φ` and then along {lean}`φ` is the
+identity of $`\operatorname{Spa}(A, A^+)`. -/
 theorem spaComap_spaComap (φ : A →+* B) (hφ : Continuous φ) {Aplus : Subring A}
     {Bplus : Subring B} (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus) (ψ : B →+* A) (hψ : Continuous ψ)
     (hψφ : ∀ a, ψ (φ a) = a) (hplus' : ∀ b ∈ Bplus, ψ b ∈ Aplus) (w : ↥(spa Aplus)) :
@@ -161,10 +187,12 @@ theorem spaComap_spaComap (φ : A →+* B) (hφ : Continuous φ) {Aplus : Subrin
   rw [spaComap_val, spaComap_val, ← Function.comp_apply (f := comap φ), ← comap_comp, hcomp,
     comap_id, id]
 
-/-- **Homeomorphism of adic spectra induced by mutually inverse continuous ring homomorphisms.**
-Given continuous ring homomorphisms `φ : A →+* B` and `ψ : B →+* A` that are mutually inverse
-and carry `A⁺` into `B⁺` and `B⁺` into `A⁺`, pulling valuations back along `φ` and `ψ` identifies
-`Spa(B, B⁺)` homeomorphically with `Spa(A, A⁺)`. -/
+/-- *Homeomorphism of adic spectra induced by mutually inverse
+  continuous ring homomorphisms.* Given
+continuous ring homomorphisms {lean}`φ : A →+* B` and {lean}`ψ : B →+* A` that are mutually inverse
+and carry $`A^+` into $`B^+` and $`B^+` into $`A^+`, pulling valuations back along {lean}`φ` and
+{lean}`ψ` identifies $`\operatorname{Spa}(B, B^+)` homeomorphically with
+$`\operatorname{Spa}(A, A^+)`. -/
 @[expose] noncomputable def spaComapHomeomorph (φ : A →+* B) (hφ : Continuous φ)
     {Aplus : Subring A} {Bplus : Subring B} (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     (ψ : B →+* A) (hψ : Continuous ψ) (hψφ : ∀ a, ψ (φ a) = a) (hφψ : ∀ b, φ (ψ b) = b)
@@ -176,7 +204,7 @@ and carry `A⁺` into `B⁺` and `B⁺` into `A⁺`, pulling valuations back alo
   continuous_toFun := continuous_spaComap _ hφ _ _ _
   continuous_invFun := continuous_spaComap _ hψ _ _ _
 
-/-- `spaComapHomeomorph` coerces to `spaComap` along `φ`. -/
+/-- {name}`spaComapHomeomorph` coerces to {name}`spaComap` along {lean}`φ`. -/
 theorem coe_spaComapHomeomorph (φ : A →+* B) (hφ : Continuous φ)
     {Aplus : Subring A} {Bplus : Subring B} (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     (ψ : B →+* A) (hψ : Continuous ψ) (hψφ : ∀ a, ψ (φ a) = a) (hφψ : ∀ b, φ (ψ b) = b)
@@ -184,7 +212,7 @@ theorem coe_spaComapHomeomorph (φ : A →+* B) (hφ : Continuous φ)
     (spaComapHomeomorph φ hφ hplus ψ hψ hψφ hφψ hplus' : spa Bplus → spa Aplus) =
       spaComap φ hφ Aplus Bplus hplus := (rfl)
 
-/-- The inverse of `spaComapHomeomorph` coerces to `spaComap` along `ψ`. -/
+/-- The inverse of {name}`spaComapHomeomorph` coerces to {name}`spaComap` along {lean}`ψ`. -/
 theorem coe_spaComapHomeomorph_symm (φ : A →+* B) (hφ : Continuous φ)
     {Aplus : Subring A} {Bplus : Subring B} (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     (ψ : B →+* A) (hψ : Continuous ψ) (hψφ : ∀ a, ψ (φ a) = a) (hφψ : ∀ b, φ (ψ b) = b)
@@ -192,14 +220,14 @@ theorem coe_spaComapHomeomorph_symm (φ : A →+* B) (hφ : Continuous φ)
     ((spaComapHomeomorph φ hφ hplus ψ hψ hψφ hφψ hplus').symm : spa Aplus → spa Bplus) =
       spaComap ψ hψ Bplus Aplus hplus' := (rfl)
 
-/-- `spaComapHomeomorph` pulls valuations back along `φ`. -/
+/-- {name}`spaComapHomeomorph` pulls valuations back along {lean}`φ`. -/
 @[simp] theorem spaComapHomeomorph_val (φ : A →+* B) (hφ : Continuous φ)
     {Aplus : Subring A} {Bplus : Subring B} (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     (ψ : B →+* A) (hψ : Continuous ψ) (hψφ : ∀ a, ψ (φ a) = a) (hφψ : ∀ b, φ (ψ b) = b)
     (hplus' : ∀ b ∈ Bplus, ψ b ∈ Aplus) (v : spa Bplus) :
     (spaComapHomeomorph φ hφ hplus ψ hψ hψφ hφψ hplus' v : Spv A) = comap φ v.val := (rfl)
 
-/-- The inverse of `spaComapHomeomorph` pulls valuations back along `ψ`. -/
+/-- The inverse of {name}`spaComapHomeomorph` pulls valuations back along {lean}`ψ`. -/
 @[simp] theorem spaComapHomeomorph_symm_val (φ : A →+* B) (hφ : Continuous φ)
     {Aplus : Subring A} {Bplus : Subring B} (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     (ψ : B →+* A) (hψ : Continuous ψ) (hψφ : ∀ a, ψ (φ a) = a) (hφψ : ∀ b, φ (ψ b) = b)
@@ -213,37 +241,39 @@ variable {Aplus : Subring A} {Bplus : Subring B}
   (e : A ≃+* B) (he : Continuous e) (he' : Continuous e.symm)
   (hplus : Aplus.map (e : A →+* B) = Bplus)
 
-/-- **Homeomorphism of adic spectra induced by a topological ring equivalence.** Given a ring
-isomorphism `e : A ≃+* B` continuous in both directions with `A⁺.map e = B⁺`, pulling valuations
-back along `e.symm` identifies `Spa(A, A⁺)` homeomorphically with `Spa(B, B⁺)`. -/
+/-- *Homeomorphism of adic spectra induced by a topological ring equivalence.* Given a ring
+isomorphism {lean}`e : A ≃+* B` continuous in both directions with
+{lean}`Aplus.map (e : A →+* B) = Bplus`, pulling valuations back along {lean}`e.symm` identifies
+$`\operatorname{Spa}(A, A^+)` homeomorphically with $`\operatorname{Spa}(B, B^+)`. -/
 noncomputable def spaHomeomorphOfRingEquiv : spa Aplus ≃ₜ spa Bplus :=
   spaComapHomeomorph (e.symm : B →+* A) he' (fun _ hb ↦ Subring.mem_map_equiv.mp (hplus ▸ hb))
     (e : A →+* B) he e.apply_symm_apply e.symm_apply_apply fun a ha ↦ hplus ▸ ⟨a, ha, rfl⟩
 
-/-- `spaHomeomorphOfRingEquiv` coerces to `spaComap` along `e.symm`. -/
+/-- {name}`spaHomeomorphOfRingEquiv` coerces to {name}`spaComap` along {lean}`e.symm`. -/
 theorem coe_spaHomeomorphOfRingEquiv :
     (spaHomeomorphOfRingEquiv e he he' hplus : spa Aplus → spa Bplus) =
       spaComap (e.symm : B →+* A) he' Bplus Aplus
         fun _ hb ↦ Subring.mem_map_equiv.mp (hplus ▸ hb) := (rfl)
 
-/-- The inverse of `spaHomeomorphOfRingEquiv` coerces to `spaComap` along `e`. -/
+/-- The inverse of {name}`spaHomeomorphOfRingEquiv` coerces to {name}`spaComap` along {lean}`e`. -/
 theorem coe_spaHomeomorphOfRingEquiv_symm :
     ((spaHomeomorphOfRingEquiv e he he' hplus).symm : spa Bplus → spa Aplus) =
       spaComap (e : A →+* B) he Aplus Bplus fun a ha ↦ hplus ▸ ⟨a, ha, rfl⟩ := (rfl)
 
-/-- `spaHomeomorphOfRingEquiv` pulls valuations back along `e.symm`. -/
+/-- {name}`spaHomeomorphOfRingEquiv` pulls valuations back along {lean}`e.symm`. -/
 @[simp] theorem spaHomeomorphOfRingEquiv_val (v : spa Aplus) :
     (spaHomeomorphOfRingEquiv e he he' hplus v : Spv B) = comap (e.symm : B →+* A) v.val := (rfl)
 
-/-- The inverse of `spaHomeomorphOfRingEquiv` pulls valuations back along `e`. -/
+/-- The inverse of {name}`spaHomeomorphOfRingEquiv` pulls valuations back along {lean}`e`. -/
 @[simp] theorem spaHomeomorphOfRingEquiv_symm_val (w : spa Bplus) :
     ((spaHomeomorphOfRingEquiv e he he' hplus).symm w : Spv A) = comap (e : A →+* B) w.val := (rfl)
 
 end RingEquiv
 
 open scoped Classical in
-/-- Preimage of a rational subset under `comap φ`, after intersecting with `spa Bplus`:
-`(comap φ) ⁻¹' R(T/s) ∩ spa Bplus = R(φ(T)/φ(s))`. -/
+/-- Preimage of a rational subset under {lean}`comap φ`, after intersecting with {lean}`spa Bplus`:
+$`(\operatorname{comap} \varphi)^{-1}(R(T/s)) \cap \operatorname{spa}(B^+) = R(\varphi(T)/\varphi(s))`.
+-/
 theorem comap_preimage_rationalSubset_inter_spa (φ : A →+* B) (hφ : Continuous φ)
     {Aplus : Subring A} {Bplus : Subring B} (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     (T : Finset A) (s : A) :
@@ -266,8 +296,9 @@ theorem comap_preimage_rationalSubset_inter_spa (φ : A →+* B) (hφ : Continuo
     exact ⟨⟨hcomap_spa', fun a ha ↦ hT (φ a) (Finset.mem_image_of_mem φ ha), hs⟩,
       hv_cont, hv_plus⟩
 
-/-- A point of `Spa (B, B⁺)` pulls back into `R(T/s)` if `φ` inverts `s` and makes the
-fractions `t/s` sub-unit. No Huber hypothesis is needed, and `T` is arbitrary. -/
+/-- A point of $`\operatorname{Spa}(B, B^+)` pulls back into $`R(T/s)` if {lean}`φ` inverts
+{lean}`s` and makes the fractions $`t/s` sub-unit. No Huber hypothesis is needed, and {lean}`T` is
+arbitrary. -/
 theorem comap_mem_rationalSubset {φ : A →+* B} (hφ : Continuous φ) {Aplus : Subring A}
     {Bplus : Subring B} (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus) (T : Finset A) (s : A) {c : B}
     (hc : φ s * c = 1) (hT : ∀ t ∈ T, φ t * c ∈ Bplus) {v : Spv B} (hv : v ∈ spa Bplus) :
@@ -283,11 +314,12 @@ theorem comap_mem_rationalSubset {φ : A →+* B} (hφ : Continuous φ) {Aplus :
     rw [comap_vle, map_zero]
     exact @TauCeti.ValuativeRel.not_vle_zero_of_isUnit B _ v.toValuativeRel _ hunit
 
-/-- **The fractions are sub-unit.** At a point of `Spv B` whose pullback lies in `R(T/s)`, the
-fraction `φ t / φ s` has value at most `1`.
+/-- *The fractions are sub-unit.* At a point of {lean}`Spv B` whose pullback lies in $`R(T/s)`, the
+fraction $`\varphi t / \varphi s` has value at most $`1`.
 
-For Huber pairs, the unit hypothesis on `φ s` is supplied by
-`TauCeti.ValuationSpectrum.isUnit_of_forall_comap_mem_rationalSubset`. -/
+For Huber pairs, the unit hypothesis on {lean}`φ s` is supplied by
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProperty.Basic")}`TauCeti.ValuationSpectrum.isUnit_of_forall_comap_mem_rationalSubset`.
+-/
 theorem vle_one_of_comap_mem_rationalSubset {B : Type*} [CommRing B] {φ : A →+* B}
     {Aplus : Subring A} {T : Finset A} {s : A} (hs : IsUnit (φ s)) {w : Spv B}
     (hmem : comap φ w ∈ rationalSubset Aplus T s) {t : A} (ht : t ∈ T) :
@@ -300,8 +332,9 @@ theorem vle_one_of_comap_mem_rationalSubset {B : Type*} [CommRing B] {φ : A →
 
 open scoped Classical in
 omit [TopologicalSpace A] in
-/-- If `φ` inverts `s` and makes every fraction `φ(t) / φ(s)` sub-unit, the rational subset
-presented by the images of `T` and `s` is the whole target adic spectrum. -/
+/-- If {lean}`φ` inverts {lean}`s` and makes every fraction $`\varphi(t) / \varphi(s)` sub-unit, the
+rational subset presented by the images of {lean}`T` and {lean}`s` is the whole target adic
+spectrum. -/
 theorem rationalSubset_image_eq_spa (φ : A →+* B) (Bplus : Subring B) (T : Finset A) (s : A)
     {c : B} (hc : φ s * c = 1) (hT : ∀ t ∈ T, φ t * c ∈ Bplus) :
     rationalSubset Bplus (T.image φ) (φ s) = spa Bplus := by
@@ -314,7 +347,7 @@ theorem rationalSubset_image_eq_spa (φ : A →+* B) (Bplus : Subring B) (T : Fi
   rwa [congr_fun comap_id v] at hmem
 
 open scoped Classical in
-/-- The preimage of `R(T/s)` under `spaComap φ` is `R(φ(T)/φ(s))`. -/
+/-- The preimage of $`R(T/s)` under {lean}`spaComap φ` is $`R(\varphi(T)/\varphi(s))`. -/
 theorem spaComap_preimage_rationalSubset (φ : A →+* B) (hφ : Continuous φ)
     (Aplus : Subring A) (Bplus : Subring B) (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     (T : Finset A) (s : A) :
@@ -333,13 +366,15 @@ variable {A B : Type v} [CommRing A] [TopologicalSpace A] [CommRing B] [Topologi
   {Aplus : Subring A} {Bplus : Subring B} (φ : A →+* B) (hφ : Continuous φ)
   (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
 
-/-- The map of adic spectra `Spa(B, B⁺) → Spa(A, A⁺)` induced by `φ`, as a morphism of `TopCat`. -/
+/-- The map of adic spectra $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` induced by
+{lean}`φ`, as a morphism of {name}`TopCat`. -/
 noncomputable abbrev spaComapTopHom : TopCat.of ↥(spa Bplus) ⟶ TopCat.of ↥(spa Aplus) :=
   TopCat.ofHom ⟨spaComap φ hφ Aplus Bplus hplus, continuous_spaComap φ hφ Aplus Bplus hplus⟩
 
 open scoped Classical in
-/-- **The preimage of a basic open is a basic open**: the preimage of `R(T/s)` under the induced
-map of adic spectra is `R(φ(T)/φ(s))`. This is `spaComap_preimage_rationalSubset` for `Opens`. -/
+/-- *The preimage of a basic open is a basic open*: the preimage of $`R(T/s)` under the induced map
+of adic spectra is $`R(\varphi(T)/\varphi(s))`. This is {name}`spaComap_preimage_rationalSubset` for
+{name (full := TopologicalSpace.Opens)}`Opens`. -/
 @[simp]
 theorem map_spaComapTopHom_obj_spaBasicOpen (T : Finset A) (s : A) :
     (TopologicalSpace.Opens.map (spaComapTopHom φ hφ hplus)).obj (spaBasicOpen Aplus T s) =
@@ -349,9 +384,9 @@ theorem map_spaComapTopHom_obj_spaBasicOpen (T : Finset A) (s : A) :
       (Set.ext_iff.mp (spaComap_preimage_rationalSubset φ hφ Aplus Bplus hplus T s) w).trans
         mem_spaBasicOpen.symm
 
-/-- **A basic open lies in the preimage of a basic open** under the induced map of adic spectra
+/-- *A basic open lies in the preimage of a basic open* under the induced map of adic spectra
 exactly when the rational subset it presents lies in the preimage of the other rational subset
-under `comap φ`. -/
+under {lean}`comap φ`. -/
 theorem spaBasicOpen_le_map_spaBasicOpen_iff {T : Finset A} {s : A} {T' : Finset B} {s' : B} :
     spaBasicOpen Bplus T' s' ≤
         (TopologicalSpace.Opens.map (spaComapTopHom φ hφ hplus)).obj (spaBasicOpen Aplus T s) ↔
@@ -362,7 +397,7 @@ theorem spaBasicOpen_le_map_spaBasicOpen_iff {T : Finset A} {s : A} {T' : Finset
       mem_spaBasicOpen.mpr (h (mem_spaBasicOpen.mp hv))⟩
 
 open CategoryTheory in
-/-- `spaComapTopHom` of the identity homomorphism is the identity morphism. -/
+/-- {name}`spaComapTopHom` of the identity homomorphism is the identity morphism. -/
 @[simp]
 theorem spaComapTopHom_id :
     spaComapTopHom (RingHom.id A) continuous_id (Aplus := Aplus) (fun _ ha ↦ ha) =
@@ -370,8 +405,8 @@ theorem spaComapTopHom_id :
   TopCat.ext fun x ↦ congrFun (spaComap_id Aplus) x
 
 open CategoryTheory in
-/-- `spaComapTopHom` is contravariantly functorial: the map induced by `ψ ∘ φ` is the map induced
-by `ψ` followed by the map induced by `φ`. -/
+/-- {name}`spaComapTopHom` is contravariantly functorial: the map induced by $`\psi \circ \varphi`
+is the map induced by {lean}`ψ` followed by the map induced by {lean}`φ`. -/
 @[simp]
 theorem spaComapTopHom_comp {C : Type v} [CommRing C] [TopologicalSpace C] {Cplus : Subring C}
     {ψ : B →+* C} (hψ : Continuous ψ) (hplus' : ∀ b ∈ Bplus, ψ b ∈ Cplus) :
@@ -385,8 +420,8 @@ theorem map_spaComapTopHom_id_obj (U : TopologicalSpace.Opens ↥(spa Aplus)) :
       (spaComapTopHom (RingHom.id A) continuous_id (Aplus := Aplus) fun _ ha ↦ ha)).obj U = U := by
   rw [spaComapTopHom_id, TopologicalSpace.Opens.map_id_obj]
 
-/-- The preimage of an open under the map induced by `ψ ∘ φ` is its preimage under the map
-induced by `φ` followed by the preimage under the map induced by `ψ`. -/
+/-- The preimage of an open under the map induced by $`\psi \circ \varphi` is its preimage under the
+map induced by {lean}`φ` followed by the preimage under the map induced by {lean}`ψ`. -/
 theorem map_spaComapTopHom_comp_obj {C : Type v} [CommRing C] [TopologicalSpace C]
     {Cplus : Subring C} {ψ : B →+* C} (hψ : Continuous ψ) (hplus' : ∀ b ∈ Bplus, ψ b ∈ Cplus)
     (U : TopologicalSpace.Opens ↥(spa Aplus)) :
@@ -396,8 +431,9 @@ theorem map_spaComapTopHom_comp_obj {C : Type v} [CommRing C] [TopologicalSpace 
         ((TopologicalSpace.Opens.map (spaComapTopHom φ hφ hplus)).obj U) := by
   rw [spaComapTopHom_comp, TopologicalSpace.Opens.map_comp_obj]
 
-/-- For `ψ` a left inverse of `φ`, a point `w` of `Spa(A, A⁺)` whose pullback along `ψ` lies in the
-preimage of `W` under the map of adic spectra induced by `φ` lies in `W`. -/
+/-- For {lean}`ψ` a left inverse of {lean}`φ`, a point {lean}`w` of $`\operatorname{Spa}(A, A^+)`
+whose pullback along {lean}`ψ` lies in the preimage of {lean}`W` under the map of adic spectra
+induced by {lean}`φ` lies in {lean}`W`. -/
 theorem mem_of_spaComap_mem_map (ψ : B →+* A) (hψ : Continuous ψ) (hψφ : ∀ a, ψ (φ a) = a)
     (hplus' : ∀ b ∈ Bplus, ψ b ∈ Aplus) (W : TopologicalSpace.Opens ↥(spa Aplus))
     (w : ↥(spa Aplus))
@@ -409,8 +445,8 @@ theorem mem_of_spaComap_mem_map (ψ : B →+* A) (hψ : Continuous ψ) (hψφ : 
 
 end TopCat
 
-/-- If pullback along `φ` embeds valuation spectra, then its restriction to compatible sub-unit
-loci is also an embedding. -/
+/-- If pullback along {lean}`φ` embeds valuation spectra, then its restriction to compatible
+sub-unit loci is also an embedding. -/
 theorem isEmbedding_spaComap (φ : A →+* B) (hφ : Continuous φ) (Aplus : Subring A)
     (Bplus : Subring B) (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     (hemb : Topology.IsEmbedding (comap φ)) :
@@ -447,7 +483,7 @@ theorem isEmbedding_spaComap_quotientMk (J : Ideal A) (Aplus : Subring A) :
   isEmbedding_spaComap _ _ _ _ _ (isEmbedding_comap_quotientMk J)
 
 /-- The range of the quotient map with the image plus ring is the points whose support contains
-`J`. -/
+{lean}`J`. -/
 theorem range_spaComap_quotientMk (J : Ideal A) (Aplus : Subring A) :
     Set.range (spaComap (Ideal.Quotient.mk J) continuous_quotient_mk' Aplus
       (Aplus.map (Ideal.Quotient.mk J))
@@ -470,7 +506,7 @@ theorem range_spaComap_quotientMk (J : Ideal A) (Aplus : Subring A) :
       (Aplus.map (Ideal.Quotient.mk J)) _ ⟨quotientLift J hJ, hlift_spa⟩).trans
         (comap_quotientLift J hJ)
 
-/-- The locus in a sub-unit valuation space where the support contains `J` is closed. -/
+/-- The locus in a sub-unit valuation space where the support contains {lean}`J` is closed. -/
 theorem isClosed_support_locus (Aplus : Subring A) (J : Ideal A) :
     IsClosed (Subtype.val ⁻¹' {v : Spv A | J ≤ v.supp} : Set (spa Aplus)) := by
   have hlocus : {v : Spv A | J ≤ v.supp} =
@@ -490,9 +526,10 @@ theorem isClosedEmbedding_spaComap_quotientMk (J : Ideal A) (Aplus : Subring A) 
   ⟨isEmbedding_spaComap_quotientMk J Aplus,
     range_spaComap_quotientMk J Aplus ▸ isClosed_support_locus Aplus J⟩
 
-/-- **The quotient by an idempotent is an open embedding of sub-unit loci.** For an idempotent `e`
-of `A` and a subring `A⁺`, the map induced by `A → A ⧸ (1 - e)` with the image plus ring is an open
-embedding. Its image is the clopen set of points at which `e` does not vanish. -/
+/-- *The quotient by an idempotent is an open embedding of sub-unit loci.* For an idempotent
+{lean}`e` of {lean}`A` and a subring $`A^+`, the map induced by $`A \to A / (1 - e)` with the image
+plus ring is an open embedding. Its image is the clopen set of points at which {lean}`e` does not
+vanish. -/
 theorem isOpenEmbedding_spaComap_quotientMk_of_isIdempotentElem {e : A} (he : IsIdempotentElem e)
     (Aplus : Subring A) :
     Topology.IsOpenEmbedding (spaComap (Ideal.Quotient.mk (Ideal.span {1 - e}))

@@ -9,47 +9,55 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Action
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Invariant.Basic
 public import TauCeti.RingTheory.Huber.Pair.Invariant
 public import TauCeti.Topology.Algebra.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit space of the adic spectrum
 
-Let a finite group `G` act on a Huber ring `A` by continuous ring automorphisms preserving `A⁺`
-(`IsInvariantSubring G A⁺`), so that `G` acts on `Spa(A, A⁺)` by homeomorphisms. Let
-`φ : (R, R⁺) → (A, A⁺)` be a morphism of Huber pairs with underlying map `algebraMap R A`, where
-`G` acts by `R`-algebra automorphisms and every invariant of `A` comes from `R`. Then the fibres of
-`Spa(A, A⁺) → Spa(R, R⁺)` are the `G`-orbits of `Spa(A, A⁺)`. If moreover `R` is a Tate ring,
-`R → A` is injective and inducing and `R⁺ ⊇ A⁺ ∩ R`, this map is an open quotient map and
-identifies the orbit space `Spa(A, A⁺) / G`, with the quotient topology, with `Spa(R, R⁺)`.
+Let a finite group $`G` act on a Huber ring $`A` by continuous ring automorphisms preserving $`A^+`
+($`\operatorname{IsInvariantSubring}(G, A^+)`), so that $`G` acts on $`\operatorname{Spa}(A, A^+)`
+by homeomorphisms. Let $`\varphi : (R, R^+) \to (A, A^+)` be a morphism of Huber pairs with
+underlying map {name}`algebraMap` from $`R` to $`A`, where $`G` acts by $`R`-algebra automorphisms
+and every invariant of $`A` comes from $`R`. Then the fibres of
+$`\operatorname{Spa}(A, A^+) \to \operatorname{Spa}(R, R^+)` are the $`G`-orbits of
+$`\operatorname{Spa}(A, A^+)`. If moreover $`R` is a Tate ring, $`R \to A` is injective and inducing
+and $`R^+ \supseteq A^+ \cap R`, this map is an open quotient map and identifies the orbit space
+$`\operatorname{Spa}(A, A^+) / G`, with the quotient topology, with $`\operatorname{Spa}(R, R^+)`.
 
-The main instance is the invariant Huber pair `(Aᴳ, A^{+G})` of a finite group acting on a Tate
-ring (`TauCeti.Huber.invariantPair`), with `φ` its inclusion: restriction of valuations to the
-invariants gives `Spa(A, A⁺) / G ≅ Spa(Aᴳ, A^{+G})`. Nothing is assumed about the order of `G`.
+The main instance is the invariant Huber pair $`(A^G, A^{+G})` of a finite group acting on a Tate
+ring ({name}`TauCeti.Huber.invariantPair`), with $`\varphi` its inclusion: restriction of valuations
+to the invariants gives $`\operatorname{Spa}(A, A^+) / G \cong \operatorname{Spa}(A^G, A^{+G})`.
+Nothing is assumed about the order of $`G`.
 
 ## Main definitions
 
-* `TauCeti.Huber.Pair.Hom.orbitRelQuotientHomeomorphOfIsInvariant`: the homeomorphism
-  `Spa(A, A⁺) / G ≃ₜ Spa(R, R⁺)` induced by `φ`.
-* `TauCeti.Huber.invariantSpectrumHomeomorph`: the homeomorphism
-  `Spa(A, A⁺) / G ≃ₜ Spa(Aᴳ, A^{+G})` induced by restricting valuations to the invariants.
+* {forward}`TauCeti.Huber.Pair.Hom.orbitRelQuotientHomeomorphOfIsInvariant`: the homeomorphism
+  $`\operatorname{Spa}(A, A^+) / G \simeq_{t} \operatorname{Spa}(R, R^+)` induced by $`\varphi`.
+* {forward}`TauCeti.Huber.invariantSpectrumHomeomorph`: the homeomorphism
+  $`\operatorname{Spa}(A, A^+) / G \simeq_{t} \operatorname{Spa}(A^G, A^{+G})` induced by
+  restricting valuations to the invariants.
 
 ## Main results
 
-* `TauCeti.Huber.Pair.Hom.spaComap_eq_spaComap_iff_mem_orbit_of_isInvariant`: the fibres of
-  `Spa(A, A⁺) → Spa(R, R⁺)` are the orbits of the action of `G` on `Spa(A, A⁺)`.
-* `TauCeti.Huber.Pair.Hom.isOpenQuotientMap_spaComap_of_isInvariant`: over a Tate ring `R`, this
-  map is surjective, open and a quotient map.
-* `TauCeti.Huber.invariantPair.spaComap_inclusion_eq_spaComap_inclusion_iff_mem_orbit`: the
-  fibres of `Spa(A, A⁺) → Spa(Aᴳ, A^{+G})` are the `G`-orbits.
-* `TauCeti.Huber.invariantPair.isOpenQuotientMap_spaComap_inclusion`: this map is surjective,
-  open and a quotient map.
-* `TauCeti.Huber.invariantPair.spaComap_inclusion_preimage_rationalSubset`: the preimage of the
-  rational subset `U(T / s)` of `Spa(Aᴳ, A^{+G})` is the rational subset `U(T / s)` of
-  `Spa(A, A⁺)`, which is `G`-stable
-  (`TauCeti.Huber.invariantPair.smul_mem_val_preimage_rationalSubset_iff`).
+* {forward}`TauCeti.Huber.Pair.Hom.spaComap_eq_spaComap_iff_mem_orbit_of_isInvariant`: the fibres of
+  $`\operatorname{Spa}(A, A^+) \to \operatorname{Spa}(R, R^+)` are the orbits of the action of $`G`
+  on $`\operatorname{Spa}(A, A^+)`.
+* {forward}`TauCeti.Huber.Pair.Hom.isOpenQuotientMap_spaComap_of_isInvariant`: over a Tate ring
+  $`R`, this map is surjective, open and a quotient map.
+* {forward}`TauCeti.Huber.invariantPair.spaComap_inclusion_eq_spaComap_inclusion_iff_mem_orbit`: the
+  fibres of $`\operatorname{Spa}(A, A^+) \to \operatorname{Spa}(A^G, A^{+G})` are the $`G`-orbits.
+* {forward}`TauCeti.Huber.invariantPair.isOpenQuotientMap_spaComap_inclusion`: this map is
+  surjective, open and a quotient map.
+* {forward}`TauCeti.Huber.invariantPair.spaComap_inclusion_preimage_rationalSubset`: the preimage of
+  the rational subset $`U(T / s)` of $`\operatorname{Spa}(A^G, A^{+G})` is the rational subset
+  $`U(T / s)` of $`\operatorname{Spa}(A, A^+)`, which is $`G`-stable
+  ({forward}`TauCeti.Huber.invariantPair.smul_mem_val_preimage_rationalSubset_iff`).
 
 ## References
 
-* D. Hansen, *Quotients of adic spaces by finite groups*, Math. Res. Lett. 28 (2021),
+* D. Hansen, _Quotients of adic spaces by finite groups_, Math. Res. Lett. 28 (2021),
   Theorem 3.1.
 -/
 
@@ -64,10 +72,11 @@ variable {R A : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [
   {G : Type*} [Group G] [Finite G] [MulSemiringAction G A] [Algebra.IsInvariant R A G]
   [SMulCommClass G R A] [ContinuousConstSMul G A] {T : Pair A} [IsInvariantSubring G T.plus]
 
-/-- **The fibres of `Spa(A, A⁺) → Spa(R, R⁺)` are the `G`-orbits** of the action of `G` on
-`Spa(A, A⁺)`, for a finite group `G` acting on `A` by continuous `R`-algebra automorphisms
-preserving `A⁺`, with every invariant coming from `R`, and a morphism of Huber pairs
-`φ : (R, R⁺) → (A, A⁺)` with underlying map `algebraMap R A`. -/
+/-- *The fibres of $`\operatorname{Spa}(A, A^+) \to \operatorname{Spa}(R, R^+)` are the
+{lean}`G`-orbits* of the action of {lean}`G` on $`\operatorname{Spa}(A, A^+)`, for a finite group
+{lean}`G` acting on {lean}`A` by continuous {lean}`R`-algebra automorphisms preserving $`A^+`, with
+every invariant coming from {lean}`R`, and a morphism of Huber pairs
+$`\varphi : (R, R^+) \to (A, A^+)` with underlying map {lean}`algebraMap R A`. -/
 theorem spaComap_eq_spaComap_iff_mem_orbit_of_isInvariant [IsHuberRing R] {S : Pair R}
     {φ : Hom S T} (hφ : φ.toRingHom = algebraMap R A) {x y : spa T.plus} :
     φ.spaComap x = φ.spaComap y ↔ x ∈ MulAction.orbit G y := by
@@ -76,11 +85,13 @@ theorem spaComap_eq_spaComap_iff_mem_orbit_of_isInvariant [IsHuberRing R] {S : P
 
 variable [IsTateRing R] [FaithfulSMul R A] {S : Pair R}
 
-/-- **The orbit space of `Spa(A, A⁺)` is the adic spectrum of the invariants.** For a finite group
-`G` acting on `A` by continuous `R`-algebra automorphisms preserving `A⁺`, where `R → A` is an
-injective inducing ring map from a Tate ring whose image contains every invariant, a morphism of
-Huber pairs `φ : (R, R⁺) → (A, A⁺)` with underlying map `algebraMap R A` and `R⁺ ⊇ A⁺ ∩ R`
-identifies the orbit space `Spa(A, A⁺) / G`, with the quotient topology, with `Spa(R, R⁺)`. -/
+/-- *The orbit space of $`\operatorname{Spa}(A, A^+)` is the adic spectrum of the invariants.* For a
+finite group {lean}`G` acting on {lean}`A` by continuous {lean}`R`-algebra automorphisms preserving
+$`A^+`, where $`R \to A` is an injective inducing ring map from a Tate ring whose image contains
+every invariant, a morphism of Huber pairs $`\varphi : (R, R^+) \to (A, A^+)` with underlying map
+{lean}`algebraMap R A` and $`R^+ \supseteq A^+ \cap R` identifies the orbit space
+$`\operatorname{Spa}(A, A^+) / G`, with the quotient topology, with $`\operatorname{Spa}(R, R^+)`.
+-/
 noncomputable def orbitRelQuotientHomeomorphOfIsInvariant {φ : Hom S T}
     (hφ : φ.toRingHom = algebraMap R A) (hι : IsInducing (algebraMap R A))
     (hS : T.plus.comap (algebraMap R A) ≤ S.plus) :
@@ -89,7 +100,8 @@ noncomputable def orbitRelQuotientHomeomorphOfIsInvariant {φ : Hom S T}
       fun g _ ha ↦ IsInvariantSubring.smul_mem g ha).orbitRelQuotientHomeomorph
     fun _ _ ↦ spaComap_eq_spaComap_iff_mem_orbit_of_isInvariant hφ
 
-/-- The orbit of a point of `Spa(A, A⁺)` corresponds to its image in `Spa(R, R⁺)`. -/
+/-- The orbit of a point of $`\operatorname{Spa}(A, A^+)` corresponds to its image in
+$`\operatorname{Spa}(R, R^+)`. -/
 @[simp]
 theorem orbitRelQuotientHomeomorphOfIsInvariant_mk {φ : Hom S T}
     (hφ : φ.toRingHom = algebraMap R A) (hι : IsInducing (algebraMap R A))
@@ -97,7 +109,8 @@ theorem orbitRelQuotientHomeomorphOfIsInvariant_mk {φ : Hom S T}
     orbitRelQuotientHomeomorphOfIsInvariant (G := G) hφ hι hS (Quotient.mk _ x) = φ.spaComap x :=
   IsQuotientMap.orbitRelQuotientHomeomorph_mk _ _ x
 
-/-- The image in `Spa(R, R⁺)` of a point of `Spa(A, A⁺)` corresponds to its orbit. -/
+/-- The image in $`\operatorname{Spa}(R, R^+)` of a point of $`\operatorname{Spa}(A, A^+)`
+corresponds to its orbit. -/
 @[simp]
 theorem orbitRelQuotientHomeomorphOfIsInvariant_symm_spaComap {φ : Hom S T}
     (hφ : φ.toRingHom = algebraMap R A) (hι : IsInducing (algebraMap R A))
@@ -107,10 +120,11 @@ theorem orbitRelQuotientHomeomorphOfIsInvariant_symm_spaComap {φ : Hom S T}
   IsQuotientMap.orbitRelQuotientHomeomorph_symm_apply _ _ x
 
 include G in
-/-- **`Spa(A, A⁺) → Spa(R, R⁺)` is an open quotient map** for a finite group `G` acting on `A` by
-continuous `R`-algebra automorphisms preserving `A⁺`, where `R → A` is an injective inducing ring
-map from a Tate ring whose image contains every invariant, and a morphism of Huber pairs
-`φ : (R, R⁺) → (A, A⁺)` with underlying map `algebraMap R A` and `R⁺ ⊇ A⁺ ∩ R`. -/
+/-- *$`\operatorname{Spa}(A, A^+) \to \operatorname{Spa}(R, R^+)` is an open quotient map* for a
+finite group {lean}`G` acting on {lean}`A` by continuous {lean}`R`-algebra automorphisms preserving
+$`A^+`, where $`R \to A` is an injective inducing ring map from a Tate ring whose image contains
+every invariant, and a morphism of Huber pairs $`\varphi : (R, R^+) \to (A, A^+)` with underlying
+map {lean}`algebraMap R A` and $`R^+ \supseteq A^+ \cap R`. -/
 theorem isOpenQuotientMap_spaComap_of_isInvariant {φ : Hom S T}
     (hφ : φ.toRingHom = algebraMap R A) (hι : IsInducing (algebraMap R A))
     (hS : T.plus.comap (algebraMap R A) ≤ S.plus) : IsOpenQuotientMap φ.spaComap := by
@@ -135,16 +149,18 @@ namespace invariantPair
 
 variable [IsInvariantSubring G P.plus]
 
-/-- Restriction to the invariants is constant on `G`-orbits of `Spa(A, A⁺)`. -/
+/-- Restriction to the invariants is constant on {lean}`G`-orbits of $`\operatorname{Spa}(A, A^+)`.
+-/
 @[simp]
 theorem spaComap_inclusion_smul_eq_spaComap_inclusion (g : G) (x : spa P.plus) :
     (inclusion G P).spaComap (g • x) = (inclusion G P).spaComap x :=
   (inclusion G P).spaComap_smul_eq_spaComap
     (fun g r ↦ by rw [toRingHom_inclusion]; exact smul_algebraMap g r) g x
 
-/-- **The fibres of `Spa(A, A⁺) → Spa(Aᴳ, A^{+G})` are the `G`-orbits.** Two points of
-`Spa(A, A⁺)` have the same restriction to the invariants exactly when they are conjugate under
-`G`. No hypothesis is made on the order of `G`. -/
+/-- *The fibres of $`\operatorname{Spa}(A, A^+) \to \operatorname{Spa}(A^G, A^{+G})` are the
+{lean}`G`-orbits.* Two points of $`\operatorname{Spa}(A, A^+)` have the same restriction to the
+invariants exactly when they are conjugate under {lean}`G`. No hypothesis is made on the order of
+{lean}`G`. -/
 theorem spaComap_inclusion_eq_spaComap_inclusion_iff_mem_orbit {x y : spa P.plus} :
     (inclusion G P).spaComap x = (inclusion G P).spaComap y ↔ x ∈ MulAction.orbit G y :=
   Pair.Hom.spaComap_eq_spaComap_iff_mem_orbit_of_isInvariant (toRingHom_inclusion P)
@@ -153,25 +169,27 @@ end invariantPair
 
 variable [IsInvariantSubring G P.plus]
 
-/-- **The orbit space of the adic spectrum** (Hansen, Theorem 3.1). For a finite group `G` acting
-by continuous ring automorphisms on a Tate ring `A` and preserving `A⁺`, restriction of
-valuations to the invariants identifies the orbit space `Spa(A, A⁺) / G`, with the quotient
-topology, with `Spa(Aᴳ, A^{+G})`. No hypothesis is made on the order of `G`, and none on
-completeness or sheafiness of `(A, A⁺)`. -/
+/-- *The orbit space of the adic spectrum* (Hansen, Theorem 3.1). For a finite group {lean}`G`
+acting by continuous ring automorphisms on a Tate ring {lean}`A` and preserving $`A^+`, restriction
+of valuations to the invariants identifies the orbit space $`\operatorname{Spa}(A, A^+) / G`, with
+the quotient topology, with $`\operatorname{Spa}(A^G, A^{+G})`. No hypothesis is made on the order
+of {lean}`G`, and none on completeness or sheafiness of $`(A, A^+)`. -/
 noncomputable def invariantSpectrumHomeomorph :
     MulAction.orbitRel.Quotient G (spa P.plus) ≃ₜ spa (invariantPair G P).plus :=
   Pair.Hom.orbitRelQuotientHomeomorphOfIsInvariant (G := G) (invariantPair.toRingHom_inclusion P)
     (by rw [Algebra.algebraMap_ofSubring]; exact IsInducing.subtypeVal)
     (invariantPair.comap_algebraMap_plus G P).le
 
-/-- The orbit of a point of `Spa(A, A⁺)` corresponds to its restriction to the invariants. -/
+/-- The orbit of a point of $`\operatorname{Spa}(A, A^+)` corresponds to its restriction to the
+invariants. -/
 @[simp]
 theorem invariantSpectrumHomeomorph_mk (x : spa P.plus) :
     invariantSpectrumHomeomorph G P (Quotient.mk _ x) =
       (invariantPair.inclusion G P).spaComap x :=
   Pair.Hom.orbitRelQuotientHomeomorphOfIsInvariant_mk _ _ _ x
 
-/-- The restriction of a point of `Spa(A, A⁺)` to the invariants corresponds to its orbit. -/
+/-- The restriction of a point of $`\operatorname{Spa}(A, A^+)` to the invariants corresponds to its
+orbit. -/
 @[simp]
 theorem invariantSpectrumHomeomorph_symm_spaComap (x : spa P.plus) :
     (invariantSpectrumHomeomorph G P).symm ((invariantPair.inclusion G P).spaComap x) =
@@ -180,7 +198,8 @@ theorem invariantSpectrumHomeomorph_symm_spaComap (x : spa P.plus) :
 
 namespace invariantPair
 
-/-- **Restriction to the invariants is an open quotient map** `Spa(A, A⁺) → Spa(Aᴳ, A^{+G})`. -/
+/-- *Restriction to the invariants is an open quotient map*
+$`\operatorname{Spa}(A, A^+) \to \operatorname{Spa}(A^G, A^{+G})`. -/
 theorem isOpenQuotientMap_spaComap_inclusion :
     IsOpenQuotientMap (inclusion G P).spaComap :=
   Pair.Hom.isOpenQuotientMap_spaComap_of_isInvariant (G := G) (toRingHom_inclusion P)
@@ -188,9 +207,10 @@ theorem isOpenQuotientMap_spaComap_inclusion :
     (comap_algebraMap_plus G P).le
 
 omit [IsInvariantSubring G P.plus] in
-/-- **Rational subsets of `Spa(Aᴳ, A^{+G})` pull back to rational subsets.** The preimage of the
-rational subset `U(T / s)` of `Spa(Aᴳ, A^{+G})`, with `T` and `s` invariant, is the rational subset
-of `Spa(A, A⁺)` cut out by the same elements of `A`. -/
+/-- *Rational subsets of $`\operatorname{Spa}(A^G, A^{+G})` pull back to rational subsets.* The
+preimage of the rational subset $`U(T / s)` of $`\operatorname{Spa}(A^G, A^{+G})`, with {lean}`T`
+and {lean}`s` invariant, is the rational subset of $`\operatorname{Spa}(A, A^+)` cut out by the same
+elements of {lean}`A`. -/
 theorem spaComap_inclusion_preimage_rationalSubset (T : Finset (FixedPoints.subring A G))
     (s : FixedPoints.subring A G) :
     (inclusion G P).spaComap ⁻¹' (Subtype.val ⁻¹' rationalSubset (invariantPair G P).plus T s) =
@@ -211,10 +231,11 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
   (G : Type*) [Group G] [MulSemiringAction G A] [ContinuousConstSMul G A] (P : Pair A)
   [IsInvariantSubring G P.plus]
 
-/-- **The rational subset cut out by invariant elements is `G`-stable.** For `T` and `s` in `Aᴳ`,
-a point `x` of `Spa(A, A⁺)` lies in the rational subset `U(T / s)` exactly when `g • x` does. This
-is the case of `TauCeti.ValuationSpectrum.smul_mem_rationalSubset_iff` where every element of `G`
-fixes `T` and `s`. -/
+/-- *The rational subset cut out by invariant elements is {lean}`G`-stable.* For {lean}`T` and
+{lean}`s` in $`A^G`, a point {lean}`x` of $`\operatorname{Spa}(A, A^+)` lies in the rational subset
+$`U(T / s)` exactly when $`g \cdot x` does. This is the case of
+{name}`TauCeti.ValuationSpectrum.smul_mem_rationalSubset_iff` where every element of {lean}`G` fixes
+{lean}`T` and {lean}`s`. -/
 theorem smul_mem_val_preimage_rationalSubset_iff (T : Finset (FixedPoints.subring A G))
     (s : FixedPoints.subring A G) (g : G) (x : spa P.plus) :
     g • x ∈ Subtype.val ⁻¹' rationalSubset P.plus (T.map (Function.Embedding.subtype _)) s ↔

@@ -10,65 +10,74 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.PureRelativeDimension
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Mon
 import TauCeti.AlgebraicGeometry.Morphisms.Unramified.Section
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative dimension of an abelian scheme
 
-The **relative dimension** of an abelian scheme `A` over `S` is the function `S → ℕ` sending a
-point `s` to the dimension of the fibre `A_s`. It is a locally constant function, not a number:
-on a disconnected base the fibres over different components may have different dimensions. An
-abelian scheme is smooth of relative dimension `g` in Mathlib's sense
-(`SmoothOfRelativeDimension g`) exactly when this function is constantly `g`.
+The *relative dimension* of an abelian scheme $`A` over $`S` is the function $`S \to \mathbb{N}`
+sending a point $`s` to the dimension of the fibre $`A_s`. It is a locally constant function, not a
+number: on a disconnected base the fibres over different components may have different dimensions.
+An abelian scheme is smooth of relative dimension $`g` in Mathlib's sense
+({name (full := AlgebraicGeometry.SmoothOfRelativeDimension)}`SmoothOfRelativeDimension` $`g`)
+exactly when this function is constantly $`g`.
 
 Local constancy needs neither properness nor the group law. The structure morphism is smooth with
 geometrically connected fibres, so its fibres are smooth and connected, hence irreducible, schemes
-over the residue fields. Near each point of `A` the structure morphism is smooth of some relative
-dimension `n`; every fibre meeting that open neighbourhood is irreducible with a nonempty open
-part of pure dimension `n`, hence has dimension `n`. Since smooth morphisms are open, the fibres
-over an open neighbourhood of each point of `S` all have the same dimension
-(`TauCeti.AlgebraicGeometry.isLocallyConstant_topologicalKrullDim_fiber`).
+over the residue fields. Near each point of $`A` the structure morphism is smooth of some relative
+dimension $`n`; every fibre meeting that open neighbourhood is irreducible with a nonempty open
+part of pure dimension $`n`, hence has dimension $`n`. Since smooth morphisms are open, the fibres
+over an open neighbourhood of each point of $`S` all have the same dimension
+({name}`TauCeti.AlgebraicGeometry.isLocallyConstant_topologicalKrullDim_fiber`).
 
-The relative dimension is pulled back by base change, since the fibre of `A_T` over `t` is the
-base change of the fibre of `A` over the image of `t` along an extension of residue fields. It is
-zero for the identity abelian scheme, and it only depends on the underlying scheme over `S`.
+The relative dimension is pulled back by base change, since the fibre of $`A_T` over $`t` is the
+base change of the fibre of $`A` over the image of $`t` along an extension of residue fields. It is
+zero for the identity abelian scheme, and it only depends on the underlying scheme over $`S`.
 
 Conversely, an abelian scheme of relative dimension zero is canonically the identity abelian scheme:
 its zero section is an isomorphism. Its structure morphism is smooth of relative dimension zero,
 that is étale, with connected fibres, and a section of such a morphism (indeed of any unramified
-one) is an isomorphism (`AlgebraicGeometry.Scheme.Hom.isIso_of_comp_eq_id_of_unramified`).
+one) is an isomorphism ({name}`AlgebraicGeometry.Scheme.Hom.isIso_of_comp_eq_id_of_unramified`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension`: the function `s ↦ dim A_s`.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.topologicalKrullDim_fiber`: the fibre over `s` has
-  Krull dimension `A.relativeDimension s`.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.isLocallyConstant_relativeDimension`: the relative
-  dimension is locally constant.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.smoothOfRelativeDimension_iff`: `A` is smooth of
-  relative dimension `n` over `S` exactly when its relative dimension is constantly `n`.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_baseChange`: for `f : T ⟶ S`, the
-  relative dimension of `A_T` at `t` is that of `A` at `f t`.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_baseChange_fromSpecResidueField`:
-  the fibre of `A` over `s` has relative dimension `A.relativeDimension s` at every point.
-* `AbelianScheme.smoothOfRelativeDimension_baseChange_fromSpecResidueField`: the fibre of `A` over
-  `s`, its base change to `Spec κ(s)`, is smooth of relative dimension `A.relativeDimension s`.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_identity`: the identity abelian
-  scheme has relative dimension zero.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_eq_of_iso`: abelian schemes with
-  isomorphic underlying schemes over `S` have the same relative dimension.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.inv_toOver_hom_eq_zeroSection`: the inverse of an
-  invertible structure morphism is the zero section.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.isIso_zeroSection_iff_isIso_hom`: the zero section is
-  an isomorphism exactly when the structure morphism is one.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.isIso_zeroSection_iff`: the zero section is an
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension`: the function
+  $`s \mapsto \dim A_s`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.topologicalKrullDim_fiber`: the fibre over $`s`
+  has Krull dimension {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension` of $`A`
+  at $`s`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.isLocallyConstant_relativeDimension`: the
+  relative dimension is locally constant.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.smoothOfRelativeDimension_iff`: $`A` is smooth
+  of relative dimension $`n` over $`S` exactly when its relative dimension is constantly $`n`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_baseChange`: for
+  $`f : T \longrightarrow S`, the relative dimension of $`A_T` at $`t` is that of $`A` at $`f(t)`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_baseChange_fromSpecResidueField`:
+  the fibre of $`A` over $`s` has relative dimension $`\operatorname{relativeDimension}_A(s)` at
+  every point.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.smoothOfRelativeDimension_baseChange_fromSpecResidueField)}`AbelianScheme.smoothOfRelativeDimension_baseChange_fromSpecResidueField`:
+  the fibre of $`A` over $`s`, its base change to $`\operatorname{Spec} \kappa(s)`, is smooth of
+  relative dimension {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension` of $`A` at
+  $`s`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_identity`: the identity
+  abelian scheme has relative dimension zero.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_eq_of_iso`: abelian schemes
+  with isomorphic underlying schemes over $`S` have the same relative dimension.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.inv_toOver_hom_eq_zeroSection`: the inverse of
+  an invertible structure morphism is the zero section.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.isIso_zeroSection_iff_isIso_hom`: the zero
+  section is an isomorphism exactly when the structure morphism is one.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.isIso_zeroSection_iff`: the zero section is an
   isomorphism exactly when the relative dimension is zero everywhere.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.isoIdentity`: an abelian scheme of relative dimension
-  zero is isomorphic to the identity abelian scheme through its structure morphism.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.isoIdentity`: an abelian scheme of relative
+  dimension zero is isomorphic to the identity abelian scheme through its structure morphism.
 
 ## References
 
-* G. Faltings and C.-L. Chai, *Degeneration of abelian varieties*, Chapter I, §1.
-* J. S. Milne, *Abelian varieties* (2022 revision), §20.
+* G. Faltings and C.-L. Chai, _Degeneration of abelian varieties_, Chapter I, §1.
+* J. S. Milne, _Abelian varieties_ (2022 revision), §20.
 -/
 
 public section
@@ -85,13 +94,14 @@ universe u
 
 variable {S T : Scheme.{u}}
 
-/-- The **relative dimension** of an abelian scheme `A` over `S` at a point `s : S`: the Krull
-dimension of the fibre `A_s` (`topologicalKrullDim_fiber`). It is a locally constant function of
-`s` (`isLocallyConstant_relativeDimension`). -/
+/-- The *relative dimension* of an abelian scheme {lean}`A` over {lean}`S` at a point $`s : S`: the
+Krull dimension of the fibre $`A_s` ({forward}`topologicalKrullDim_fiber`). It is a locally constant
+function of {lean}`s` ({forward}`isLocallyConstant_relativeDimension`). -/
 noncomputable def relativeDimension (A : AbelianScheme S) (s : S) : ℕ :=
   ((topologicalKrullDim (A.toOver.hom.fiber s)).unbotD 0).toNat
 
-/-- The fibre of an abelian scheme `A` over `s` has Krull dimension `A.relativeDimension s`. -/
+/-- The fibre of an abelian scheme {lean}`A` over {lean}`s` has Krull dimension
+{lean}`A.relativeDimension s`. -/
 @[simp]
 theorem topologicalKrullDim_fiber (A : AbelianScheme S) (s : S) :
     topologicalKrullDim (A.toOver.hom.fiber s) = A.relativeDimension s := by
@@ -103,15 +113,15 @@ theorem isLocallyConstant_relativeDimension (A : AbelianScheme S) :
     IsLocallyConstant A.relativeDimension :=
   (isLocallyConstant_topologicalKrullDim_fiber A.toOver.hom).comp fun d ↦ (d.unbotD 0).toNat
 
-/-- An abelian scheme is smooth of relative dimension `n` over its base exactly when its relative
-dimension is constantly `n`. -/
+/-- An abelian scheme is smooth of relative dimension {lean}`n` over its base exactly when its
+relative dimension is constantly {lean}`n`. -/
 theorem smoothOfRelativeDimension_iff (A : AbelianScheme S) (n : ℕ) :
     SmoothOfRelativeDimension n A.toOver.hom ↔ ∀ s, A.relativeDimension s = n := by
   simp only [smoothOfRelativeDimension_iff_forall_topologicalKrullDim_fiber_eq,
     topologicalKrullDim_fiber, Nat.cast_inj]
 
-/-- The relative dimension of the base change of `A` along `f : T ⟶ S` at `t` is the relative
-dimension of `A` at `f t`. -/
+/-- The relative dimension of the base change of {lean}`A` along $`f : T \longrightarrow S` at
+{lean}`t` is the relative dimension of {lean}`A` at {lean}`f t`. -/
 @[simp]
 theorem relativeDimension_baseChange (A : AbelianScheme S) (f : T ⟶ S) (t : T) :
     (A.baseChange f).relativeDimension t = A.relativeDimension (f t) := by
@@ -122,15 +132,17 @@ theorem relativeDimension_baseChange (A : AbelianScheme S) (f : T ⟶ S) (t : T)
   rw [topologicalKrullDim_fiber, topologicalKrullDim_fiber] at h
   exact_mod_cast h
 
-/-- The fibre of `A` over `s`, its base change along `Spec κ(s) ⟶ S`, has relative dimension
-`A.relativeDimension s` at every point. -/
+/-- The fibre of {lean}`A` over {lean}`s`, its base change along
+$`\operatorname{Spec} \kappa(s) \longrightarrow S`, has relative dimension
+{lean}`A.relativeDimension s` at every point. -/
 theorem relativeDimension_baseChange_fromSpecResidueField (A : AbelianScheme S) (s : S)
     (t : Spec (S.residueField s)) :
     (A.baseChange (S.fromSpecResidueField s)).relativeDimension t = A.relativeDimension s := by
   rw [relativeDimension_baseChange, S.fromSpecResidueField_apply]
 
-/-- The fibre of `A` over `s`, its base change along `Spec κ(s) ⟶ S`, is smooth of relative
-dimension `A.relativeDimension s`. -/
+/-- The fibre of {lean}`A` over {lean}`s`, its base change along
+$`\operatorname{Spec} \kappa(s) \longrightarrow S`, is smooth of relative dimension
+{lean}`A.relativeDimension s`. -/
 theorem smoothOfRelativeDimension_baseChange_fromSpecResidueField (A : AbelianScheme S) (s : S) :
     SmoothOfRelativeDimension (A.relativeDimension s)
       (A.baseChange (S.fromSpecResidueField s)).toOver.hom :=
@@ -144,9 +156,9 @@ theorem relativeDimension_identity (s : S) : (identity S).relativeDimension s = 
     inferInstanceAs (SmoothOfRelativeDimension 0 (𝟙 S))
   exact ((identity S).smoothOfRelativeDimension_iff 0).mp this s
 
-/-- Abelian schemes whose underlying schemes over `S` are isomorphic have the same relative
-dimension. The isomorphism need not respect the group laws; an isomorphism `e : A ≅ B` of abelian
-schemes supplies one as `toOverFunctor.mapIso e`. -/
+/-- Abelian schemes whose underlying schemes over {lean}`S` are isomorphic have the same relative
+dimension. The isomorphism need not respect the group laws; an isomorphism $`e : A \cong B` of
+abelian schemes supplies one as {forward_lean}`toOverFunctor.mapIso e`. -/
 theorem relativeDimension_eq_of_iso {A B : AbelianScheme S} (e : A.toOver ≅ B.toOver) :
     A.relativeDimension = B.relativeDimension := by
   funext s
@@ -159,7 +171,7 @@ theorem relativeDimension_eq_of_iso {A B : AbelianScheme S} (e : A.toOver ≅ B.
   rw [topologicalKrullDim_fiber, topologicalKrullDim_fiber] at h
   exact_mod_cast h
 
-/-- The inverse of the structure morphism of an abelian scheme `A`, when it is invertible, is
+/-- The inverse of the structure morphism of an abelian scheme {lean}`A`, when it is invertible, is
 the zero section. -/
 @[simp]
 lemma inv_toOver_hom_eq_zeroSection (A : AbelianScheme S) [IsIso A.toOver.hom] :
@@ -173,9 +185,9 @@ lemma isIso_zeroSection_iff_isIso_hom (A : AbelianScheme S) :
   ⟨fun _ ↦ IsIso.eq_inv_of_hom_inv_id A.zeroSection_comp_toOver_hom ▸ inferInstance,
     fun _ ↦ A.inv_toOver_hom_eq_zeroSection ▸ inferInstance⟩
 
-/-- **Abelian schemes of relative dimension zero.** The zero section of an abelian scheme `A`
-over `S` is an isomorphism exactly when the relative dimension of `A` is zero at every point
-of `S`. -/
+/-- *Abelian schemes of relative dimension zero.* The zero section of an abelian scheme {lean}`A`
+over {lean}`S` is an isomorphism exactly when the relative dimension of {lean}`A` is zero at every
+point of {lean}`S`. -/
 theorem isIso_zeroSection_iff (A : AbelianScheme S) :
     IsIso A.zeroSection ↔ ∀ s, A.relativeDimension s = 0 := by
   rw [← smoothOfRelativeDimension_iff, isIso_zeroSection_iff_isIso_hom]
@@ -187,9 +199,9 @@ theorem isIso_zeroSection_iff (A : AbelianScheme S) :
     (fun s ↦ (A.toOver.hom.isConnected_preimage_singleton s).isPreconnected)
     _ A.zeroSection_comp_toOver_hom
 
-/-- An abelian scheme `A` of relative dimension zero is canonically isomorphic to the identity
-abelian scheme `S`: the isomorphism is the structure morphism of `A`, with inverse the zero
-section (`isIso_zeroSection_iff`). -/
+/-- An abelian scheme {lean}`A` of relative dimension zero is canonically isomorphic to the identity
+abelian scheme {lean}`S`: the isomorphism is the structure morphism of {lean}`A`, with inverse the
+zero section ({name}`isIso_zeroSection_iff`). -/
 noncomputable def isoIdentity (A : AbelianScheme S) (h : ∀ s, A.relativeDimension s = 0) :
     A ≅ identity S :=
   have : IsIso (toUnit A.toOver) :=
@@ -207,7 +219,7 @@ lemma toOverHom_isoIdentity_hom (A : AbelianScheme S) (h : ∀ s, A.relativeDime
     toOverHom (A.isoIdentity h).hom = toUnit A.toOver :=
   toUnit_unique _ _
 
-/-- The inverse of `isoIdentity` is the zero section. -/
+/-- The inverse of {name}`isoIdentity` is the zero section. -/
 @[simp]
 lemma toOverHom_isoIdentity_inv (A : AbelianScheme S) (h : ∀ s, A.relativeDimension s = 0) :
     toOverHom (A.isoIdentity h).inv = η[A.toOver] := by

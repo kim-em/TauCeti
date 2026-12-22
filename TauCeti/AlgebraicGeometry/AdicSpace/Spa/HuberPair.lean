@@ -9,41 +9,55 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Comap
 public import TauCeti.RingTheory.Huber.Pair
 
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of adic spectra for Huber pairs
 
 This file bundles the generic pullback API from
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Comap` for morphisms of Huber pairs and proves the
-quotient-pair form of **Wedhorn, *Adic Spaces*, Proposition 7.38**.
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Comap` for morphisms of Huber pairs and proves the
+quotient-pair form of *Wedhorn, _Adic Spaces_, Proposition 7.38*.
 
 ## Main definitions
 
-* `TauCeti.Huber.Pair.Hom.spaComap`: the contravariant map on adic spectra induced by a morphism
-  of Huber pairs.
+* {forward}`TauCeti.Huber.Pair.Hom.spaComap`: the contravariant map on adic spectra induced by a
+  morphism of Huber pairs.
 
 ## Main results
 
-* `TauCeti.Huber.Pair.Hom.spaComap_def`: the bridge from the bundled map to the unbundled one.
-* `TauCeti.Huber.Pair.Hom.continuous_spaComap`: the induced map is continuous.
-* `TauCeti.Huber.Pair.Hom.spaComap_id`, `spaComap_comp`: contravariant functoriality.
-* `TauCeti.Huber.Pair.Hom.spaComap_preimage_rationalSubset`: preimages of rational subsets.
-* `TauCeti.Huber.Pair.Hom.isClosedEmbedding_spaComap_quotientHom`: the quotient-pair morphism
-  induces a closed embedding of adic spectra.
-* `TauCeti.Huber.Pair.Hom.range_spaComap_quotientHom`: its range is the locus of points whose
-  support contains the quotient ideal.
+* {forward}`TauCeti.Huber.Pair.Hom.spaComap_def`: the bridge from the bundled map to the unbundled
+  one.
+* {forward}`TauCeti.Huber.Pair.Hom.continuous_spaComap`: the induced map is continuous.
+* {forward}`TauCeti.Huber.Pair.Hom.spaComap_id`,
+  {forward (full := TauCeti.Huber.Pair.Hom.spaComap_comp)}`spaComap_comp`: contravariant
+  functoriality.
+* {forward}`TauCeti.Huber.Pair.Hom.spaComap_preimage_rationalSubset`: preimages of rational subsets.
+* {forward}`TauCeti.Huber.Pair.Hom.isClosedEmbedding_spaComap_quotientHom`: the quotient-pair
+  morphism induces a closed embedding of adic spectra.
+* {forward}`TauCeti.Huber.Pair.Hom.range_spaComap_quotientHom`: its range is the locus of points
+  whose support contains the quotient ideal.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 7.23, Remark 7.30, Proposition 7.38.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 7.23, Remark 7.30, Proposition 7.38.
 
 ## Provenance
 
-AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), branch `dev/adic-spaces` at commit
-`37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`, files `AffinoidRings.lean` and
-`AdicSpectrum.lean`, was consulted rather than copied. AINTLIB bundles its affinoid-ring data;
-this file instead delegates the topology and quotient-support arguments to the more general
-subring-level results and supplies only the Huber-pair interface.
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0), branch
+[dev/adic-spaces][AINTLIB-branch] at commit
+[37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae], files
+[AffinoidRings.lean][AINTLIB-AffinoidRings] and [AdicSpectrum.lean][AINTLIB-AdicSpectrum], was
+consulted rather than copied. AINTLIB bundles its affinoid-ring data; this file instead delegates
+the topology and quotient-support arguments to the more general subring-level results and supplies
+only the Huber-pair interface.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-branch]: https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-AffinoidRings]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/AffinoidRings.lean
+[AINTLIB-AdicSpectrum]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/AdicSpectrum.lean
 -/
 
 public section
@@ -58,32 +72,33 @@ variable {A B C : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   {S : Pair A} {T : Pair B} {U : Pair C}
 
 /-- The contravariant continuous map on adic spectra induced by a morphism of Huber pairs:
-`Spa(T) → Spa(S)`. -/
+$`\operatorname{Spa}(T) \to \operatorname{Spa}(S)`. -/
 def spaComap (f : Hom S T) : spa T.plus → spa S.plus :=
   ValuationSpectrum.spaComap f.toRingHom f.continuous_toRingHom S.plus T.plus f.map_mem_plus
 
-/-- The underlying valuation of `f.spaComap v` is the pullback of `v` along the underlying ring
-homomorphism of `f`. -/
+/-- The underlying valuation of {lean}`f.spaComap v` is the pullback of {lean}`v` along the
+underlying ring homomorphism of {lean}`f`. -/
 @[simp]
 theorem spaComap_val (f : Hom S T) (v : spa T.plus) :
     (f.spaComap v).val = ValuationSpectrum.comap f.toRingHom v.val :=
   ValuationSpectrum.spaComap_val f.toRingHom f.continuous_toRingHom S.plus T.plus
     f.map_mem_plus v
 
-/-- `f.spaComap` is the subring-level pullback of the underlying ring homomorphism of `f`. This is
-the bridge to the unbundled API of `TauCeti.AlgebraicGeometry.AdicSpace.Spa.Comap`, whose
-definition is not exposed outside this module. -/
+/-- {lean}`f.spaComap` is the subring-level pullback of the underlying ring homomorphism of
+{lean}`f`. This is the bridge to the unbundled API of
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Comap`, whose definition is not exposed outside
+this module. -/
 theorem spaComap_def (f : Hom S T) :
     f.spaComap =
       ValuationSpectrum.spaComap f.toRingHom f.continuous_toRingHom S.plus T.plus f.map_mem_plus :=
   (rfl)
 
-/-- `f.spaComap` is continuous. -/
+/-- {lean}`f.spaComap` is continuous. -/
 theorem continuous_spaComap (f : Hom S T) : Continuous f.spaComap :=
   ValuationSpectrum.continuous_spaComap f.toRingHom f.continuous_toRingHom S.plus T.plus
     f.map_mem_plus
 
-/-- `spaComap` for the identity morphism is the identity map on `Spa(S)`. -/
+/-- {name}`spaComap` for the identity morphism is the identity map on $`\operatorname{Spa}(S)`. -/
 @[simp]
 theorem spaComap_id (S : Pair A) : (Hom.id S).spaComap = _root_.id := by
   funext v
@@ -91,8 +106,8 @@ theorem spaComap_id (S : Pair A) : (Hom.id S).spaComap = _root_.id := by
   rw [spaComap_val, Hom.toRingHom_id]
   exact congr_fun ValuationSpectrum.comap_id v.val
 
-/-- `spaComap` is contravariantly functorial for composition of morphisms of Huber pairs:
-`(g ∘ f).spaComap = f.spaComap ∘ g.spaComap`. -/
+/-- {name}`spaComap` is contravariantly functorial for composition of morphisms of Huber pairs:
+{lean}`(g.comp f).spaComap = f.spaComap ∘ g.spaComap`. -/
 @[simp]
 theorem spaComap_comp (g : Hom T U) (f : Hom S T) :
     (g.comp f).spaComap = f.spaComap ∘ g.spaComap := by
@@ -148,15 +163,15 @@ private theorem spaComap_quotientHom_eq (S : Pair A) (J : Ideal A) :
       (ValuationSpectrum.spaComap_val (Ideal.Quotient.mk J) continuous_quotient_mk' S.plus
         (S.plus.map (Ideal.Quotient.mk J)) _ _).symm
 
-/-- The range of the quotient-pair map on adic spectra is the support locus containing `J`. -/
+/-- The range of the quotient-pair map on adic spectra is the support locus containing {lean}`J`. -/
 theorem range_spaComap_quotientHom (S : Pair A) (J : Ideal A) :
     Set.range (quotientHom S J).spaComap =
       Subtype.val ⁻¹' {v : Spv A | J ≤ v.supp} := by
   rw [spaComap_quotientHom_eq, (quotientSpaHomeomorph S J).surjective.range_comp]
   exact ValuationSpectrum.range_spaComap_quotientMk J S.plus
 
-/-- **Wedhorn Proposition 7.38:** the canonical quotient-pair morphism induces a closed embedding
-of adic spectra. Its image is identified by `range_spaComap_quotientHom`. -/
+/-- *Wedhorn Proposition 7.38:* the canonical quotient-pair morphism induces a closed embedding
+of adic spectra. Its image is identified by {name}`range_spaComap_quotientHom`. -/
 theorem isClosedEmbedding_spaComap_quotientHom (S : Pair A) (J : Ideal A) :
     Topology.IsClosedEmbedding (quotientHom S J).spaComap := by
   rw [spaComap_quotientHom_eq]

@@ -11,83 +11,96 @@ import Mathlib.Order.Int.LeastGreatest
 import TauCeti.Data.NNRat.CommonDenominator
 import TauCeti.RingTheory.Huber.Adic
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Frobenius windows in `𝒴 = D(p) ∩ D([ϖ])`
+# Frobenius windows in $`\mathcal{Y} = D(p) \cap D([\varpi])`
 
-Give the Witt vectors `𝕎 R` the `(p, [ϖ])`-adic topology and let `𝒴 ⊆ Spa(𝕎 R, 𝕎 R)` be the open
-subset `D(p) ∩ D([ϖ])` (`TauCeti.FarguesFontaine.spaY`). At a point `v ∈ 𝒴` the *radius*
-`κ(v)` is the ratio `log v([ϖ]) / log v(p)`. It is a real number only when `v` has rank one, so it
-is never formed here; instead, for a nonnegative rational `q = a / b`, the bounds
+Give the Witt vectors $`\mathbb{W} R` the $`(p, [\varpi])`-adic topology and let
+$`\mathcal{Y} \subseteq \operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` be the open subset
+$`D(p) \cap D([\varpi])` ({name}`TauCeti.FarguesFontaine.spaY`). At a point $`v \in \mathcal{Y}`
+the _radius_ $`\kappa(v)` is the ratio $`\log v([\varpi]) / \log v(p)`. It is a
+real number only when $`v` has rank one, so it is never formed here; instead, for a nonnegative
+rational $`q = a / b`, the bounds
 
-```text
+```
 q ≤ κ(v)   :⇔   v([ϖ]) ^ b ≤ v(p) ^ a,
 κ(v) ≤ q   :⇔   v(p) ^ a ≤ v([ϖ]) ^ b
 ```
 
-are taken as definitions (`IsRadiusLowerBound`, `IsRadiusUpperBound`), and are independent of
-the chosen fraction. They are the fractional valuation bounds `|[ϖ]| ≤ |p| ^ q` and
-`|[ϖ]| ≥ |p| ^ q` (`TauCeti.ValuationSpectrum.fracPowLE`, `TauCeti.ValuationSpectrum.fracPowGE`).
-With the breakpoint `c = (p + 1) / 2`, which satisfies `1 < c < p`, the Frobenius windows are, for
-every integer `n`,
+are taken as definitions
+({forward (full := TauCeti.FarguesFontaine.IsRadiusLowerBound)}`IsRadiusLowerBound`,
+{forward (full := TauCeti.FarguesFontaine.IsRadiusUpperBound)}`IsRadiusUpperBound`), and are
+independent of the chosen fraction. They are the fractional valuation bounds $`|[\varpi]| \le |p|^q`
+and $`|[\varpi]| \ge |p|^q` ({name}`TauCeti.ValuationSpectrum.fracPowLE`,
+{name}`TauCeti.ValuationSpectrum.fracPowGE`). With the breakpoint $`c = (p + 1) / 2`, which
+satisfies $`1 < c < p`, the Frobenius windows are, for every integer $`n`,
 
-```text
+```
 U_n = {v ∈ 𝒴 : p ^ n ≤ κ(v) ≤ c p ^ n},
 V_n = {v ∈ 𝒴 : c p ^ n ≤ κ(v) ≤ p ^ (n + 1)}.
 ```
 
-They are rational subsets of `Spa(𝕎 R, 𝕎 R)` and cover `𝒴`. Since Frobenius multiplies the
-radius by `p`, pulling back along it carries `U_n` into `U_(n+1)` and `V_n` into `V_(n+1)`, and
-different windows in one family are disjoint. Hence the Frobenius iterates act freely on `𝒴`,
-and every window is wandering: it meets none of its Frobenius translates. These are the charts
-on which the adic Fargues–Fontaine curve `𝒴 / φ^ℤ` is built.
+They are rational subsets of $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` and cover
+$`\mathcal{Y}`. Since Frobenius multiplies the radius by $`p`, pulling back along it
+carries $`U_n` into $`U_{n+1}` and $`V_n` into $`V_{n+1}`, and different windows in
+one family are disjoint. Hence the Frobenius iterates act freely on
+$`\mathcal{Y}`, and every window is wandering: it meets none of its Frobenius translates. These are
+the charts on which the adic Fargues–Fontaine curve $`\mathcal{Y} / \varphi^{\mathbb{Z}}` is built.
 
 ## Main definitions
 
-* `TauCeti.FarguesFontaine.IsRadiusLowerBound`, `TauCeti.FarguesFontaine.IsRadiusUpperBound` :
-  the order-theoretic bounds `q ≤ κ(v)` and `κ(v) ≤ q`.
-* `TauCeti.FarguesFontaine.windowU`, `TauCeti.FarguesFontaine.windowV` : the windows `U_n` and
-  `V_n`.
-* `TauCeti.FarguesFontaine.spaYWindow` : the window `W_n = {v ∈ 𝒴 : p ^ (-n) ≤ κ(v) ≤ p ^ n}`, an
-  open of `𝒴`.
+* {forward}`TauCeti.FarguesFontaine.IsRadiusLowerBound`,
+  {forward}`TauCeti.FarguesFontaine.IsRadiusUpperBound` : the order-theoretic bounds
+  $`q \le \kappa(v)` and $`\kappa(v) \le q`.
+* {forward}`TauCeti.FarguesFontaine.windowU`, {forward}`TauCeti.FarguesFontaine.windowV` : the
+  windows $`U_n` and $`V_n`.
+* {forward}`TauCeti.FarguesFontaine.spaYWindow` : the window
+  $`W_n = \{v \in \mathcal{Y} : p^{-n} \le \kappa(v) \le p^n\}`, an open of $`\mathcal{Y}`.
 
 ## Main results
 
-* `TauCeti.FarguesFontaine.isRadiusLowerBound_iff_mem_fracPowLE`,
-  `TauCeti.FarguesFontaine.isRadiusUpperBound_iff_mem_fracPowGE` : the radius bounds are the
-  fractional valuation bounds `|[ϖ]| ≤ |p| ^ q` and `|[ϖ]| ≥ |p| ^ q`.
-* `TauCeti.FarguesFontaine.isRadiusLowerBound_iff_of_eq_div` : the lower bound may be read off
-  any fraction representing `q`; likewise for the upper bound.
-* `TauCeti.FarguesFontaine.isRadiusLowerBound_comap_frobenius_iff` : Frobenius multiplies the
-  radius by `p`.
-* `TauCeti.FarguesFontaine.exists_isRadiusLowerBound_zpow` : every point of `𝒴` has radius between
-  consecutive powers of `p`.
-* `TauCeti.FarguesFontaine.iUnion_windowU_union_windowV` : the windows cover `𝒴`.
-* `TauCeti.FarguesFontaine.val_preimage_windowU_mem_spaRationalFamily` and its `V` analogue : the
-  windows are rational subsets.
-* `TauCeti.FarguesFontaine.isOpen_val_preimage_windowU` and its `V` analogue : the windows are
-  open in `𝒴`; more generally, so is every set `{v ∈ 𝒴 : q ≤ κ(v) ≤ q'}` with `q ≠ 0`
-  (`TauCeti.FarguesFontaine.isOpen_val_preimage_setOf_isRadiusLowerBound_isRadiusUpperBound`).
-* `TauCeti.FarguesFontaine.isCompact_val_preimage_windowU` and its `V` analogue : the windows
-  are quasi-compact in `𝒴`.
-* `TauCeti.FarguesFontaine.monotone_spaYWindow`, `TauCeti.FarguesFontaine.iSup_spaYWindow` : the
-  windows `W_n = {v ∈ 𝒴 : p ^ (-n) ≤ κ(v) ≤ p ^ n}` increase and exhaust `𝒴`.
-* `TauCeti.FarguesFontaine.comap_frobenius_mem_windowU_iff` and its `V` analogue : Frobenius shifts
-  the window index by one.
-* `TauCeti.FarguesFontaine.frobeniusHomeomorph_zpow_mem_windowU_iff` and its `V` analogue :
-  integer Frobenius powers shift the window index by the same integer.
-* `TauCeti.FarguesFontaine.disjoint_windowU` and its `V` analogue : distinct windows in one family
-  are disjoint.
-* `TauCeti.FarguesFontaine.iterate_comap_frobenius_ne` : the Frobenius iterates act freely on `𝒴`.
-* `TauCeti.FarguesFontaine.disjoint_image_iterate_comap_frobenius_windowU` and its `V` analogue :
-  each window is wandering.
+* {forward}`TauCeti.FarguesFontaine.isRadiusLowerBound_iff_mem_fracPowLE`,
+  {forward}`TauCeti.FarguesFontaine.isRadiusUpperBound_iff_mem_fracPowGE` : the radius bounds are
+  the fractional valuation bounds $`|[\varpi]| \le |p|^q` and $`|[\varpi]| \ge |p|^q`.
+* {forward}`TauCeti.FarguesFontaine.isRadiusLowerBound_iff_of_eq_div` : the lower bound may be read
+  off any fraction representing $`q`; likewise for the upper bound.
+* {forward}`TauCeti.FarguesFontaine.isRadiusLowerBound_comap_frobenius_iff` : Frobenius multiplies
+  the radius by $`p`.
+* {forward}`TauCeti.FarguesFontaine.exists_isRadiusLowerBound_zpow` : every point of $`\mathcal{Y}`
+  has radius between consecutive powers of $`p`.
+* {forward}`TauCeti.FarguesFontaine.iUnion_windowU_union_windowV` : the windows cover
+  $`\mathcal{Y}`.
+* {forward}`TauCeti.FarguesFontaine.val_preimage_windowU_mem_spaRationalFamily` and its $`V`
+  analogue : the windows are rational subsets.
+* {forward}`TauCeti.FarguesFontaine.isOpen_val_preimage_windowU` and its $`V` analogue : the windows
+  are open in $`\mathcal{Y}`; more generally, so is every set
+  $`\{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}` with $`q \ne 0`
+  ({forward}`TauCeti.FarguesFontaine.isOpen_val_preimage_setOf_isRadiusLowerBound_isRadiusUpperBound`).
+* {forward}`TauCeti.FarguesFontaine.isCompact_val_preimage_windowU` and its $`V` analogue : the
+  windows are quasi-compact in $`\mathcal{Y}`.
+* {forward}`TauCeti.FarguesFontaine.monotone_spaYWindow`,
+  {forward}`TauCeti.FarguesFontaine.iSup_spaYWindow` : the windows
+  $`W_n = \{v \in \mathcal{Y} : p^{-n} \le \kappa(v) \le p^n\}` increase and exhaust $`\mathcal{Y}`.
+* {forward}`TauCeti.FarguesFontaine.comap_frobenius_mem_windowU_iff` and its $`V` analogue :
+  Frobenius shifts the window index by one.
+* {forward}`TauCeti.FarguesFontaine.frobeniusHomeomorph_zpow_mem_windowU_iff` and its $`V`
+  analogue : integer Frobenius powers shift the window index by the same integer.
+* {forward}`TauCeti.FarguesFontaine.disjoint_windowU` and its $`V` analogue : distinct windows in
+  one family are disjoint.
+* {forward}`TauCeti.FarguesFontaine.iterate_comap_frobenius_ne` : the Frobenius iterates act freely
+  on $`\mathcal{Y}`.
+* {forward}`TauCeti.FarguesFontaine.disjoint_image_iterate_comap_frobenius_windowU` and its $`V`
+  analogue : each window is wandering.
 
 ## References
 
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, lecture notes, Arizona Winter School 2017,
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, lecture notes, Arizona Winter School 2017,
   §3.1, for the two families of windows; there the breakpoint may be any rational number
-  strictly between `1` and `p`, and only `1 < c < p` is used here.
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+  strictly between $`1` and $`p`, and only $`1 < c < p` is used here.
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018).
 -/
 
@@ -99,51 +112,56 @@ open TauCeti.ValuationSpectrum _root_.WittVector Topology _root_.TopologicalSpac
 
 variable (p : ℕ) [Fact p.Prime] {R : Type*} [CommRing R]
 
-/-! ### Radius bounds -/
+/-! # Radius bounds -/
 
-/-- **The lower radius bound `q ≤ κ(v)`** at a point `v` of `Spv (𝕎 R)`: the fractional
-valuation bound `|[ϖ]| ≤ |p| ^ q`, that is, writing `q = a / b` in lowest terms,
-`v([ϖ]) ^ b ≤ v(p) ^ a`. Here `κ(v)` stands for the ratio `log v([ϖ]) / log v(p)`, which is not
-formed; `isRadiusLowerBound_iff_of_eq_div` reads the bound off any fraction. -/
+/-- *The lower radius bound $`q \le \kappa(v)`* at a point {lean}`v` of
+$`\operatorname{Spv}(\mathbb{W}(R))`: the fractional valuation bound $`|[\varpi]| \le |p|^q`, that
+is, writing $`q = a / b` in lowest terms, $`v([\varpi])^b \le v(p)^a`. Here $`\kappa(v)` stands for
+the ratio $`\log v([\varpi]) / \log v(p)`, which is not formed;
+{forward}`isRadiusLowerBound_iff_of_eq_div` reads the bound off any fraction.
+-/
 def IsRadiusLowerBound (ϖ : R) (q : ℚ≥0) (v : Spv (WittVector p R)) : Prop :=
   v ∈ fracPowLE (teichmuller p ϖ) (p : WittVector p R) q
 
-/-- **The upper radius bound `κ(v) ≤ q`** at a point `v` of `Spv (𝕎 R)`: the fractional
-valuation bound `|[ϖ]| ≥ |p| ^ q`, that is, writing `q = a / b` in lowest terms,
-`v(p) ^ a ≤ v([ϖ]) ^ b`. `isRadiusUpperBound_iff_of_eq_div` reads the bound off any fraction. -/
+/-- *The upper radius bound $`\kappa(v) \le q`* at a point {lean}`v` of
+$`\operatorname{Spv}(\mathbb{W}(R))`: the fractional valuation bound $`|[\varpi]| \ge |p|^q`, that
+is, writing $`q = a / b` in lowest terms, $`v(p)^a \le v([\varpi])^b`.
+{forward}`isRadiusUpperBound_iff_of_eq_div` reads the bound off any fraction. -/
 def IsRadiusUpperBound (ϖ : R) (q : ℚ≥0) (v : Spv (WittVector p R)) : Prop :=
   v ∈ fracPowGE (teichmuller p ϖ) (p : WittVector p R) q
 
 variable {p} {ϖ : R}
 
-/-- The lower radius bound `q ≤ κ(v)` is the fractional valuation bound `|[ϖ]| ≤ |p| ^ q`. -/
+/-- The lower radius bound $`q \le \kappa(v)` is the fractional valuation bound
+$`|[\varpi]| \le |p|^q`. -/
 theorem isRadiusLowerBound_iff_mem_fracPowLE (q : ℚ≥0) (v : Spv (WittVector p R)) :
     IsRadiusLowerBound p ϖ q v ↔ v ∈ fracPowLE (teichmuller p ϖ) (p : WittVector p R) q :=
   Iff.rfl
 
-/-- The upper radius bound `κ(v) ≤ q` is the fractional valuation bound `|[ϖ]| ≥ |p| ^ q`. -/
+/-- The upper radius bound $`\kappa(v) \le q` is the fractional valuation bound
+$`|[\varpi]| \ge |p|^q`. -/
 theorem isRadiusUpperBound_iff_mem_fracPowGE (q : ℚ≥0) (v : Spv (WittVector p R)) :
     IsRadiusUpperBound p ϖ q v ↔ v ∈ fracPowGE (teichmuller p ϖ) (p : WittVector p R) q :=
   Iff.rfl
 
-/-- **The lower radius bound from any fraction**: if `q = a / b` with `b ≠ 0`, then
-`q ≤ κ(v)` exactly when `v([ϖ]) ^ b ≤ v(p) ^ a`. -/
+/-- *The lower radius bound from any fraction*: if $`q = a / b` with $`b \ne 0`, then
+$`q \le \kappa(v)` exactly when $`v([\varpi])^b \le v(p)^a`. -/
 theorem isRadiusLowerBound_iff_of_eq_div {q : ℚ≥0} {a b : ℕ} (hb : b ≠ 0) (hq : q = a / b)
     (v : Spv (WittVector p R)) :
     IsRadiusLowerBound p ϖ q v ↔
       v.toValuativeRel.vle (teichmuller p ϖ ^ b) ((p : WittVector p R) ^ a) := by
   rw [isRadiusLowerBound_iff_mem_fracPowLE, mem_fracPowLE_iff hb hq]
 
-/-- **The upper radius bound from any fraction**: if `q = a / b` with `b ≠ 0`, then
-`κ(v) ≤ q` exactly when `v(p) ^ a ≤ v([ϖ]) ^ b`. -/
+/-- *The upper radius bound from any fraction*: if $`q = a / b` with $`b \ne 0`, then
+$`\kappa(v) \le q` exactly when $`v(p)^a \le v([\varpi])^b`. -/
 theorem isRadiusUpperBound_iff_of_eq_div {q : ℚ≥0} {a b : ℕ} (hb : b ≠ 0) (hq : q = a / b)
     (v : Spv (WittVector p R)) :
     IsRadiusUpperBound p ϖ q v ↔
       v.toValuativeRel.vle ((p : WittVector p R) ^ a) (teichmuller p ϖ ^ b) := by
   rw [isRadiusUpperBound_iff_mem_fracPowGE, mem_fracPowGE_iff hb hq]
 
-/-- A point that is not a lower bound `q ≤ κ(v)` satisfies the upper bound `κ(v) ≤ q`, since the
-value group is linearly ordered. -/
+/-- A point that is not a lower bound $`q \le \kappa(v)` satisfies the upper bound
+$`\kappa(v) \le q`, since the value group is linearly ordered. -/
 theorem isRadiusUpperBound_of_not_isRadiusLowerBound {q : ℚ≥0} {v : Spv (WittVector p R)}
     (h : ¬ IsRadiusLowerBound p ϖ q v) : IsRadiusUpperBound p ϖ q v := by
   rw [IsRadiusLowerBound, mem_fracPowLE, ← valuation_le_iff, not_le] at h
@@ -154,8 +172,8 @@ section CharP
 
 variable [CharP R p]
 
-/-- **Frobenius multiplies the radius by `p`, for lower bounds**: `q ≤ κ(φ v)` exactly when
-`q / p ≤ κ(v)`. -/
+/-- *Frobenius multiplies the radius by {lean}`p`, for lower bounds*: $`q \le \kappa(\varphi v)`
+exactly when $`q / p \le \kappa(v)`. -/
 theorem isRadiusLowerBound_comap_frobenius_iff (q : ℚ≥0) (v : Spv (WittVector p R)) :
     IsRadiusLowerBound p ϖ q (comap frobenius v) ↔ IsRadiusLowerBound p ϖ (q / p) v := by
   rw [IsRadiusLowerBound, mem_fracPowLE,
@@ -163,8 +181,8 @@ theorem isRadiusLowerBound_comap_frobenius_iff (q : ℚ≥0) (v : Spv (WittVecto
     isRadiusLowerBound_iff_of_eq_div (mul_ne_zero (Fact.out : p.Prime).ne_zero q.den_ne_zero)]
   rw [Nat.cast_mul, mul_comm, ← div_div, NNRat.num_div_den]
 
-/-- **Frobenius multiplies the radius by `p`, for upper bounds**: `κ(φ v) ≤ q` exactly when
-`κ(v) ≤ q / p`. -/
+/-- *Frobenius multiplies the radius by {lean}`p`, for upper bounds*: $`\kappa(\varphi v) \le q`
+exactly when $`\kappa(v) \le q / p`. -/
 theorem isRadiusUpperBound_comap_frobenius_iff (q : ℚ≥0) (v : Spv (WittVector p R)) :
     IsRadiusUpperBound p ϖ q (comap frobenius v) ↔ IsRadiusUpperBound p ϖ (q / p) v := by
   rw [IsRadiusUpperBound, mem_fracPowGE,
@@ -176,16 +194,17 @@ end CharP
 
 variable [TopologicalSpace (WittVector p R)]
 
-/-- **Lower radius bounds are closed downwards** on `Spa(𝕎 R, 𝕎 R)`: if `q ≤ κ(v)` and `q' ≤ q`
-then `q' ≤ κ(v)`, since `v(p) ≤ 1`. -/
+/-- *Lower radius bounds are closed downwards* on
+$`\operatorname{Spa}(\mathbb{W}(R), \mathbb{W}(R))`: if $`q \le \kappa(v)` and $`q' \le q` then
+$`q' \le \kappa(v)`, since $`v(p) \le 1`. -/
 theorem IsRadiusLowerBound.of_le {q q' : ℚ≥0} {v : Spv (WittVector p R)}
     (hv : v ∈ spa (⊤ : Subring (WittVector p R))) (h : IsRadiusLowerBound p ϖ q v)
     (hq : q' ≤ q) : IsRadiusLowerBound p ϖ q' v := by
   rw [isRadiusLowerBound_iff_mem_fracPowLE] at h ⊢
   exact mem_fracPowLE_of_le (((mem_spa_iff _ v).mp hv).2 _ (Subring.mem_top _)) hq h
 
-/-- **Upper radius bounds are closed upwards** on `Spa(𝕎 R, 𝕎 R)`: if `κ(v) ≤ q` and `q ≤ q'`
-then `κ(v) ≤ q'`, since `v(p) ≤ 1`. -/
+/-- *Upper radius bounds are closed upwards* on $`\operatorname{Spa}(\mathbb{W}(R), \mathbb{W}(R))`:
+if $`\kappa(v) \le q` and $`q \le q'` then $`\kappa(v) \le q'`, since $`v(p) \le 1`. -/
 theorem IsRadiusUpperBound.of_le {q q' : ℚ≥0} {v : Spv (WittVector p R)}
     (hv : v ∈ spa (⊤ : Subring (WittVector p R))) (h : IsRadiusUpperBound p ϖ q v)
     (hq : q ≤ q') : IsRadiusUpperBound p ϖ q' v := by
@@ -193,8 +212,9 @@ theorem IsRadiusUpperBound.of_le {q q' : ℚ≥0} {v : Spv (WittVector p R)}
   exact mem_fracPowGE_of_le (((mem_spa_iff _ v).mp hv).2 _ (Subring.mem_top _)) hq h
 
 variable (p) in
-/-- At a point of `𝒴`, the valuation of `p` is nonzero and strictly below `1`: `p` lies off the
-support, and it is topologically nilpotent for the `(p, [ϖ])`-adic topology. -/
+/-- At a point of $`\mathcal{Y}`, the valuation of {lean}`p` is nonzero and strictly below $`1`:
+{lean}`p` lies off the support, and it is topologically nilpotent for the $`(p, [\varpi])`-adic
+topology. -/
 private theorem valuation_natCast_pos_and_lt_one
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     {v : Spv (WittVector p R)} (hv : v ∈ spaY p ϖ) :
@@ -205,8 +225,8 @@ private theorem valuation_natCast_pos_and_lt_one
   · exact ((isContinuous_def v).mp ((mem_spa_iff _ v).mp hspa).1).lt_one_of_isTopologicallyNilpotent
       (IsAdic.isTopologicallyNilpotent_of_mem hI (Ideal.subset_span (by simp)))
 
-/-- **Separation of radius bounds on `𝒴`**: at a point of `𝒴` with `q ≤ κ(v)`, no `q' < q` is an
-upper bound for `κ(v)`. This uses `0 < v(p) < 1`. -/
+/-- *Separation of radius bounds on $`\mathcal{Y}`*: at a point of $`\mathcal{Y}` with
+$`q \le \kappa(v)`, no $`q' < q` is an upper bound for $`\kappa(v)`. This uses $`0 < v(p) < 1`. -/
 theorem IsRadiusLowerBound.not_isRadiusUpperBound
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     {q q' : ℚ≥0} {v : Spv (WittVector p R)} (hv : v ∈ spaY p ϖ)
@@ -219,8 +239,8 @@ theorem IsRadiusLowerBound.not_isRadiusUpperBound
   obtain ⟨h0, h1⟩ := valuation_natCast_pos_and_lt_one p hI hv
   exact (pow_lt_pow_right_of_lt_one₀ h0 h1 (NNRat.lt_def.mp hq)).not_ge (h'.trans h)
 
-/-- **The radius lies between consecutive powers of `p`**: every point of `𝒴` satisfies
-`p ^ n ≤ κ(v) ≤ p ^ (n + 1)` for some integer `n`. -/
+/-- *The radius lies between consecutive powers of {lean}`p`*: every point of $`\mathcal{Y}`
+satisfies $`p^n \le \kappa(v) \le p^{n + 1}` for some integer $`n`. -/
 theorem exists_isRadiusLowerBound_zpow
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     {v : Spv (WittVector p R)} (hv : v ∈ spaY p ϖ) :
@@ -254,30 +274,30 @@ theorem exists_isRadiusLowerBound_zpow
   exact ⟨n, hn, isRadiusUpperBound_of_not_isRadiusLowerBound fun h ↦
     (lt_add_one n).not_ge (hmax _ h)⟩
 
-/-! ### The windows -/
+/-! # The windows -/
 
 variable (p) in
-/-- **The window `U_n = {v ∈ 𝒴 : p ^ n ≤ κ(v) ≤ c p ^ n}`**, with the breakpoint
-`c = (p + 1) / 2`. -/
+/-- *The window $`U_n = \{v \in \mathcal{Y} : p^n \le \kappa(v) \le c p^n\}`*, with the breakpoint
+$`c = (p + 1) / 2`. -/
 def windowU (ϖ : R) (n : ℤ) : Set (Spv (WittVector p R)) :=
   {v | v ∈ spaY p ϖ ∧ IsRadiusLowerBound p ϖ ((p : ℚ≥0) ^ n) v ∧
     IsRadiusUpperBound p ϖ ((p + 1 : ℚ≥0) / 2 * (p : ℚ≥0) ^ n) v}
 
 variable (p) in
-/-- **The window `V_n = {v ∈ 𝒴 : c p ^ n ≤ κ(v) ≤ p ^ (n + 1)}`**, with the breakpoint
-`c = (p + 1) / 2`. -/
+/-- *The window $`V_n = \{v \in \mathcal{Y} : c p^n \le \kappa(v) \le p^{n + 1}\}`*, with the
+breakpoint $`c = (p + 1) / 2`. -/
 def windowV (ϖ : R) (n : ℤ) : Set (Spv (WittVector p R)) :=
   {v | v ∈ spaY p ϖ ∧ IsRadiusLowerBound p ϖ ((p + 1 : ℚ≥0) / 2 * (p : ℚ≥0) ^ n) v ∧
     IsRadiusUpperBound p ϖ ((p : ℚ≥0) ^ (n + 1)) v}
 
-/-- Membership in `U_n`: a point of `𝒴` with `p ^ n ≤ κ(v) ≤ c p ^ n`. -/
+/-- Membership in $`U_n`: a point of $`\mathcal{Y}` with $`p^n \le \kappa(v) \le c p^n`. -/
 @[simp]
 theorem mem_windowU_iff (n : ℤ) (v : Spv (WittVector p R)) :
     v ∈ windowU p ϖ n ↔ v ∈ spaY p ϖ ∧ IsRadiusLowerBound p ϖ ((p : ℚ≥0) ^ n) v ∧
       IsRadiusUpperBound p ϖ ((p + 1 : ℚ≥0) / 2 * (p : ℚ≥0) ^ n) v :=
   Iff.rfl
 
-/-- Membership in `V_n`: a point of `𝒴` with `c p ^ n ≤ κ(v) ≤ p ^ (n + 1)`. -/
+/-- Membership in $`V_n`: a point of $`\mathcal{Y}` with $`c p^n \le \kappa(v) \le p^{n + 1}`. -/
 @[simp]
 theorem mem_windowV_iff (n : ℤ) (v : Spv (WittVector p R)) :
     v ∈ windowV p ϖ n ↔ v ∈ spaY p ϖ ∧
@@ -285,13 +305,14 @@ theorem mem_windowV_iff (n : ℤ) (v : Spv (WittVector p R)) :
         IsRadiusUpperBound p ϖ ((p : ℚ≥0) ^ (n + 1)) v :=
   Iff.rfl
 
-/-- `U_n ⊆ 𝒴`. -/
+/-- $`U_n \subseteq \mathcal{Y}`. -/
 theorem windowU_subset_spaY (n : ℤ) : windowU p ϖ n ⊆ spaY p ϖ := fun _ hv ↦ hv.1
 
-/-- `V_n ⊆ 𝒴`. -/
+/-- $`V_n \subseteq \mathcal{Y}`. -/
 theorem windowV_subset_spaY (n : ℤ) : windowV p ϖ n ⊆ spaY p ϖ := fun _ hv ↦ hv.1
 
-/-- **The windows cover `𝒴`**: every point of `𝒴` lies in some `U_n` or `V_n`. -/
+/-- *The windows cover $`\mathcal{Y}`*: every point of $`\mathcal{Y}` lies in some $`U_n` or $`V_n`.
+-/
 theorem iUnion_windowU_union_windowV
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) :
     ⋃ n : ℤ, (windowU p ϖ n ∪ windowV p ϖ n) = spaY p ϖ := by
@@ -305,7 +326,8 @@ theorem iUnion_windowU_union_windowV
 
 section Rational
 
-/-- An ideal whose radical contains `p` and `[ϖ]` is open for the `(p, [ϖ])`-adic topology. -/
+/-- An ideal whose radical contains {lean}`p` and $`[\varpi]` is open for the $`(p, [\varpi])`-adic
+topology. -/
 private theorem isOpen_of_span_le_radical
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     {J : Ideal (WittVector p R)}
@@ -317,9 +339,10 @@ private theorem isOpen_of_span_le_radical
   rwa [(Huber.PairOfDefinition.adic _ hI hfg).isOpen_iff_le_radical,
     Huber.PairOfDefinition.adic_extendedIdealOfDefinition]
 
-/-- The set `{v ∈ 𝒴 : q ≤ κ(v) ≤ q'}`, for `q ≠ 0`, is the intersection of the rational subsets
-`R({[ϖ] ^ b, p ^ a} / p ^ a)` and `R({p ^ a', [ϖ] ^ b'} / [ϖ] ^ b')`, where `q = a / b` and
-`q' = a' / b'` in lowest terms. -/
+/-- The set $`\{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}`, for $`q \ne 0`, is the intersection
+of the rational subsets $`R(\{[\varpi]^b, p^a\} / p^a)` and
+$`R(\{p^{a'}, [\varpi]^{b'}\} / [\varpi]^{b'})`, where $`q = a / b` and $`q' = a' / b'` in lowest
+terms. -/
 private theorem setOf_isRadiusLowerBound_isRadiusUpperBound_eq [DecidableEq (WittVector p R)]
     {q q' : ℚ≥0} (hq : q ≠ 0) :
     {v | v ∈ spaY p ϖ ∧ IsRadiusLowerBound p ϖ q v ∧ IsRadiusUpperBound p ϖ q' v} =
@@ -339,8 +362,8 @@ private theorem setOf_isRadiusLowerBound_isRadiusUpperBound_eq [DecidableEq (Wit
     IsRadiusUpperBound, mem_fracPowLE, mem_fracPowGE]
   tauto
 
-/-- The set `{v ∈ 𝒴 : q ≤ κ(v) ≤ q'}`, for `q ≠ 0`, is a rational subset of
-`Spa(𝕎 R, 𝕎 R)`. -/
+/-- The set $`\{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}`, for $`q \ne 0`, is a rational subset
+of $`\operatorname{Spa}(\mathbb{W}(R), \mathbb{W}(R))`. -/
 private theorem val_preimage_setOf_mem_spaRationalFamily
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) {q q' : ℚ≥0}
     (hq : q ≠ 0) :
@@ -367,7 +390,8 @@ private theorem val_preimage_setOf_mem_spaRationalFamily
       ⟨_, _, hopen (k := q'.num) (l := q'.den) (by simp) (by simp), rfl⟩)
 
 variable (ϖ) in
-/-- **`U_n` is a rational subset** of `Spa(𝕎 R, 𝕎 R)`, for the `(p, [ϖ])`-adic topology. -/
+/-- *$`U_n` is a rational subset* of $`\operatorname{Spa}(\mathbb{W}(R), \mathbb{W}(R))`, for the
+$`(p, [\varpi])`-adic topology. -/
 theorem val_preimage_windowU_mem_spaRationalFamily
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) (n : ℤ) :
     (Subtype.val ⁻¹' windowU p ϖ n : Set (spa (⊤ : Subring (WittVector p R)))) ∈
@@ -376,7 +400,8 @@ theorem val_preimage_windowU_mem_spaRationalFamily
     (zpow_ne_zero n (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero))
 
 variable (ϖ) in
-/-- **`V_n` is a rational subset** of `Spa(𝕎 R, 𝕎 R)`, for the `(p, [ϖ])`-adic topology. -/
+/-- *$`V_n` is a rational subset* of $`\operatorname{Spa}(\mathbb{W}(R), \mathbb{W}(R))`, for the
+$`(p, [\varpi])`-adic topology. -/
 theorem val_preimage_windowV_mem_spaRationalFamily
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) (n : ℤ) :
     (Subtype.val ⁻¹' windowV p ϖ n : Set (spa (⊤ : Subring (WittVector p R)))) ∈
@@ -398,8 +423,8 @@ private theorem isOpen_val_preimage_of_mem_spaRationalFamily
   exact ((isTopologicalBasis_spaRationalFamily _).isOpen hSrat).preimage
     (continuous_subtypeVal.subtype_mk _ : Continuous j)
 
-/-- **The window `{v ∈ 𝒴 : q ≤ κ(v) ≤ q'}` is open in `𝒴`**, for `q ≠ 0`, being a rational subset
-of `Spa(𝕎 R, 𝕎 R)`. -/
+/-- *The window $`\{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}` is open in $`\mathcal{Y}`*, for
+$`q \ne 0`, being a rational subset of $`\operatorname{Spa}(\mathbb{W}(R), \mathbb{W}(R))`. -/
 theorem isOpen_val_preimage_setOf_isRadiusLowerBound_isRadiusUpperBound
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) {q q' : ℚ≥0}
     (hq : q ≠ 0) :
@@ -409,14 +434,14 @@ theorem isOpen_val_preimage_setOf_isRadiusLowerBound_isRadiusUpperBound
   isOpen_val_preimage_of_mem_spaRationalFamily hI _
     (val_preimage_setOf_mem_spaRationalFamily hI hq)
 
-/-- Each `U` window is open in `𝒴`. -/
+/-- Each $`U` window is open in $`\mathcal{Y}`. -/
 theorem isOpen_val_preimage_windowU
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) (n : ℤ) :
     IsOpen (Subtype.val ⁻¹' windowU p ϖ n : Set (spaY p ϖ)) :=
   isOpen_val_preimage_of_mem_spaRationalFamily hI _
     (val_preimage_windowU_mem_spaRationalFamily ϖ hI n)
 
-/-- Each `V` window is open in `𝒴`. -/
+/-- Each $`V` window is open in $`\mathcal{Y}`. -/
 theorem isOpen_val_preimage_windowV
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) (n : ℤ) :
     IsOpen (Subtype.val ⁻¹' windowV p ϖ n : Set (spaY p ϖ)) :=
@@ -439,25 +464,26 @@ private theorem isCompact_val_preimage_of_mem_spaRationalFamily
   exact hj.isCompact_preimage' (isCompact_of_mem_spaRationalFamily hSrat)
     (fun v hv ↦ ⟨⟨v.val, hS hv⟩, Subtype.ext rfl⟩)
 
-/-- Each `U` window is quasi-compact as a subset of `𝒴`. -/
+/-- Each $`U` window is quasi-compact as a subset of $`\mathcal{Y}`. -/
 theorem isCompact_val_preimage_windowU
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) (n : ℤ) :
     IsCompact (Subtype.val ⁻¹' windowU p ϖ n : Set (spaY p ϖ)) :=
   isCompact_val_preimage_of_mem_spaRationalFamily hI _ (windowU_subset_spaY n)
     (val_preimage_windowU_mem_spaRationalFamily ϖ hI n)
 
-/-- Each `V` window is quasi-compact as a subset of `𝒴`. -/
+/-- Each $`V` window is quasi-compact as a subset of $`\mathcal{Y}`. -/
 theorem isCompact_val_preimage_windowV
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) (n : ℤ) :
     IsCompact (Subtype.val ⁻¹' windowV p ϖ n : Set (spaY p ϖ)) :=
   isCompact_val_preimage_of_mem_spaRationalFamily hI _ (windowV_subset_spaY n)
     (val_preimage_windowV_mem_spaRationalFamily ϖ hI n)
 
-/-! ### The windows exhausting `𝒴` -/
+/-! # The windows exhausting $`\mathcal{Y}` -/
 
 variable (ϖ) in
-/-- **The window `W_n = {v ∈ 𝒴 : p ^ (-n) ≤ κ(v) ≤ p ^ n}`**, an open of `𝒴`, being a rational
-subset of `Spa(𝕎 R, 𝕎 R)`. These windows increase with `n` and exhaust `𝒴`. -/
+/-- *The window $`W_n = \{v \in \mathcal{Y} : p^{-n} \le \kappa(v) \le p^n\}`*, an open of
+$`\mathcal{Y}`, being a rational subset of $`\operatorname{Spa}(\mathbb{W}(R), \mathbb{W}(R))`.
+These windows increase with {lean}`n` and exhaust $`\mathcal{Y}`. -/
 def spaYWindow (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) (n : ℕ) :
     Opens (spaY p ϖ) :=
   ⟨Subtype.val ⁻¹' {v | v ∈ spaY p ϖ ∧ IsRadiusLowerBound p ϖ ((p : ℚ≥0) ^ (-(n : ℤ))) v ∧
@@ -465,7 +491,8 @@ def spaYWindow (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}
     isOpen_val_preimage_setOf_isRadiusLowerBound_isRadiusUpperBound hI
       (zpow_ne_zero _ (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero))⟩
 
-/-- A point of `𝒴` lies in the window `W_n` exactly when `p ^ (-n) ≤ κ(v) ≤ p ^ n`. -/
+/-- A point of $`\mathcal{Y}` lies in the window $`W_n` exactly when
+$`p^{-n} \le \kappa(v) \le p^n`. -/
 @[simp]
 theorem mem_spaYWindow_iff (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     {n : ℕ} {v : spaY p ϖ} :
@@ -473,7 +500,7 @@ theorem mem_spaYWindow_iff (hI : IsAdic (Ideal.span {(p : WittVector p R), teich
       IsRadiusUpperBound p ϖ ((p : ℚ≥0) ^ (n : ℤ)) v.val :=
   ⟨fun h ↦ h.2, fun h ↦ ⟨v.property, h⟩⟩
 
-/-- **The windows increase**: `W_m ⊆ W_n` for `m ≤ n`. -/
+/-- *The windows increase*: $`W_m \subseteq W_n` for $`m \le n`. -/
 theorem monotone_spaYWindow (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) :
     Monotone (spaYWindow ϖ hI) := fun m n hmn v hv ↦ by
   have hp : (1 : ℚ≥0) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_lt.le
@@ -482,7 +509,8 @@ theorem monotone_spaYWindow (hI : IsAdic (Ideal.span {(p : WittVector p R), teic
   exact ⟨hv.1.of_le hspa (zpow_le_zpow_right₀ hp (neg_le_neg (Nat.cast_le.mpr hmn))),
     hv.2.of_le hspa (zpow_le_zpow_right₀ hp (Nat.cast_le.mpr hmn))⟩
 
-/-- **The windows exhaust `𝒴`**: every point of `𝒴` has radius between two powers of `p`. -/
+/-- *The windows exhaust $`\mathcal{Y}`*: every point of $`\mathcal{Y}` has radius between two
+powers of {lean}`p`. -/
 theorem iSup_spaYWindow (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) :
     ⨆ n, spaYWindow ϖ hI n = ⊤ := by
   refine eq_top_iff.mpr fun v _ ↦ ?_
@@ -495,20 +523,20 @@ theorem iSup_spaYWindow (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmul
 
 end Rational
 
-/-! ### Frobenius on the windows -/
+/-! # Frobenius on the windows -/
 
-/-- The breakpoint `c = (p + 1) / 2` exceeds `1`. -/
+/-- The breakpoint $`c = (p + 1) / 2` exceeds $`1`. -/
 private theorem one_lt_breakpoint : (1 : ℚ≥0) < (p + 1 : ℚ≥0) / 2 := by
   rw [lt_div_iff₀ two_pos]
   exact_mod_cast (by have := (Fact.out : p.Prime).two_le; omega : 1 * 2 < p + 1)
 
-/-- The breakpoint `c = (p + 1) / 2` is below `p`. -/
+/-- The breakpoint $`c = (p + 1) / 2` is below {lean}`p`. -/
 private theorem breakpoint_lt : (p + 1 : ℚ≥0) / 2 < p := by
   rw [div_lt_iff₀ two_pos]
   exact_mod_cast (by have := (Fact.out : p.Prime).two_le; omega : p + 1 < p * 2)
 
-/-- **Disjointness of the `U` windows**: `U_m ∩ U_n = ∅` for `m ≠ n`, because
-`c p ^ m < p ^ (m + 1)`. -/
+/-- *Disjointness of the $`U` windows*: $`U_m \cap U_n = \emptyset` for $`m \ne n`, because
+$`c p^m < p^{m + 1}`. -/
 theorem disjoint_windowU (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     {m n : ℤ} (h : m ≠ n) : Disjoint (windowU p ϖ m) (windowU p ϖ n) := by
   wlog hmn : m < n generalizing m n
@@ -520,8 +548,8 @@ theorem disjoint_windowU (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmu
     _ = (p : ℚ≥0) ^ (m + 1) := by rw [zpow_add_one₀ (zero_lt_one.trans hp).ne', mul_comm]
     _ ≤ (p : ℚ≥0) ^ n := zpow_le_zpow_right₀ hp.le (by omega)
 
-/-- **Disjointness of the `V` windows**: `V_m ∩ V_n = ∅` for `m ≠ n`, because
-`p ^ (m + 1) < c p ^ (m + 1)`. -/
+/-- *Disjointness of the $`V` windows*: $`V_m \cap V_n = \emptyset` for $`m \ne n`, because
+$`p^{m + 1} < c p^{m + 1}`. -/
 theorem disjoint_windowV (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     {m n : ℤ} (h : m ≠ n) : Disjoint (windowV p ϖ m) (windowV p ϖ n) := by
   wlog hmn : m < n generalizing m n
@@ -536,13 +564,13 @@ section CharP
 
 variable [CharP R p]
 
-/-- Dividing `p ^ (n + 1)` by `p`, the arithmetic behind the index shift under Frobenius. -/
+/-- Dividing $`p^{n + 1}` by {lean}`p`, the arithmetic behind the index shift under Frobenius. -/
 private theorem zpow_add_one_div (n : ℤ) : (p : ℚ≥0) ^ (n + 1) / p = (p : ℚ≥0) ^ n := by
   have hp : (p : ℚ≥0) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
   rw [zpow_add_one₀ hp, mul_div_cancel_right₀ _ hp]
 
-/-- **Frobenius shifts the `U` windows**: pulling a point of `U_n` back along Frobenius gives a
-point of `U_(n+1)`. -/
+/-- *Frobenius shifts the $`U` windows*: pulling a point of $`U_n` back along Frobenius gives a
+point of $`U_{n+1}`. -/
 theorem comap_frobenius_mem_windowU
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     {v : Spv (WittVector p R)} {n : ℤ} (hv : v ∈ windowU p ϖ n) :
@@ -552,8 +580,8 @@ theorem comap_frobenius_mem_windowU
   · rwa [isRadiusLowerBound_comap_frobenius_iff, zpow_add_one_div]
   · rwa [isRadiusUpperBound_comap_frobenius_iff, mul_div_assoc, zpow_add_one_div]
 
-/-- **Frobenius shifts the `V` windows**: pulling a point of `V_n` back along Frobenius gives a
-point of `V_(n+1)`. -/
+/-- *Frobenius shifts the $`V` windows*: pulling a point of $`V_n` back along Frobenius gives a
+point of $`V_{n+1}`. -/
 theorem comap_frobenius_mem_windowV
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     {v : Spv (WittVector p R)} {n : ℤ} (hv : v ∈ windowV p ϖ n) :
@@ -563,8 +591,8 @@ theorem comap_frobenius_mem_windowV
   · rwa [isRadiusLowerBound_comap_frobenius_iff, mul_div_assoc, zpow_add_one_div]
   · rwa [isRadiusUpperBound_comap_frobenius_iff, zpow_add_one_div]
 
-/-- **Frobenius shifts the `U` windows exactly**: for perfect `R`, a point lies in `U_n` exactly
-when its pullback along Frobenius lies in `U_(n+1)`. -/
+/-- *Frobenius shifts the $`U` windows exactly*: for perfect {lean}`R`, a point lies in $`U_n`
+exactly when its pullback along Frobenius lies in $`U_{n+1}`. -/
 theorem comap_frobenius_mem_windowU_iff [PerfectRing R p]
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     (v : Spv (WittVector p R)) (n : ℤ) :
@@ -573,8 +601,8 @@ theorem comap_frobenius_mem_windowU_iff [PerfectRing R p]
     isRadiusLowerBound_comap_frobenius_iff, isRadiusUpperBound_comap_frobenius_iff,
     mul_div_assoc, zpow_add_one_div]
 
-/-- **Frobenius shifts the `V` windows exactly**: for perfect `R`, a point lies in `V_n` exactly
-when its pullback along Frobenius lies in `V_(n+1)`. -/
+/-- *Frobenius shifts the $`V` windows exactly*: for perfect {lean}`R`, a point lies in $`V_n`
+exactly when its pullback along Frobenius lies in $`V_{n+1}`. -/
 theorem comap_frobenius_mem_windowV_iff [PerfectRing R p]
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     (v : Spv (WittVector p R)) (n : ℤ) :
@@ -583,7 +611,7 @@ theorem comap_frobenius_mem_windowV_iff [PerfectRing R p]
     isRadiusLowerBound_comap_frobenius_iff, isRadiusUpperBound_comap_frobenius_iff,
     mul_div_assoc, zpow_add_one_div, zpow_add_one_div]
 
-/-- Iterating Frobenius `k` times carries `U_n` into `U_(n+k)`. -/
+/-- Iterating Frobenius {lean}`k` times carries $`U_n` into $`U_{n+k}`. -/
 theorem mapsTo_iterate_comap_frobenius_windowU
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) (n : ℤ) (k : ℕ) :
     Set.MapsTo (comap frobenius)^[k] (windowU p ϖ n) (windowU p ϖ (n + k)) := by
@@ -594,7 +622,7 @@ theorem mapsTo_iterate_comap_frobenius_windowU
     rw [Function.iterate_succ_apply', Nat.cast_succ, ← add_assoc]
     exact comap_frobenius_mem_windowU hI (ih hv)
 
-/-- Iterating Frobenius `k` times carries `V_n` into `V_(n+k)`. -/
+/-- Iterating Frobenius {lean}`k` times carries $`V_n` into $`V_{n+k}`. -/
 theorem mapsTo_iterate_comap_frobenius_windowV
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) (n : ℤ) (k : ℕ) :
     Set.MapsTo (comap frobenius)^[k] (windowV p ϖ n) (windowV p ϖ (n + k)) := by
@@ -605,21 +633,22 @@ theorem mapsTo_iterate_comap_frobenius_windowV
     rw [Function.iterate_succ_apply', Nat.cast_succ, ← add_assoc]
     exact comap_frobenius_mem_windowV hI (ih hv)
 
-/-- **The `U` windows are wandering**: a nontrivial Frobenius iterate moves `U_n` off itself. -/
+/-- *The $`U` windows are wandering*: a nontrivial Frobenius iterate moves $`U_n` off itself. -/
 theorem disjoint_image_iterate_comap_frobenius_windowU
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) (n : ℤ) {k : ℕ}
     (hk : k ≠ 0) : Disjoint ((comap frobenius)^[k] '' windowU p ϖ n) (windowU p ϖ n) :=
   (disjoint_windowU hI (by omega)).mono_left
     (mapsTo_iterate_comap_frobenius_windowU hI n k).image_subset
 
-/-- **The `V` windows are wandering**: a nontrivial Frobenius iterate moves `V_n` off itself. -/
+/-- *The $`V` windows are wandering*: a nontrivial Frobenius iterate moves $`V_n` off itself. -/
 theorem disjoint_image_iterate_comap_frobenius_windowV
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})) (n : ℤ) {k : ℕ}
     (hk : k ≠ 0) : Disjoint ((comap frobenius)^[k] '' windowV p ϖ n) (windowV p ϖ n) :=
   (disjoint_windowV hI (by omega)).mono_left
     (mapsTo_iterate_comap_frobenius_windowV hI n k).image_subset
 
-/-- **Frobenius acts freely on `𝒴`**: no nontrivial Frobenius iterate fixes a point of `𝒴`. -/
+/-- *Frobenius acts freely on $`\mathcal{Y}`*: no nontrivial Frobenius iterate fixes a point of
+$`\mathcal{Y}`. -/
 theorem iterate_comap_frobenius_ne
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     {v : Spv (WittVector p R)} (hv : v ∈ spaY p ϖ) {k : ℕ} (hk : k ≠ 0) :
@@ -658,14 +687,14 @@ private theorem frobeniusHomeomorph_zpow_mem_window
     simp only [Homeomorph.inv_apply]
     simpa only [sub_add_cancel, hh, sub_add_eq_add_sub, add_sub_assoc] using h
 
-/-- An integer Frobenius translate shifts the index of a `U` window by that integer. -/
+/-- An integer Frobenius translate shifts the index of a $`U` window by that integer. -/
 theorem frobeniusHomeomorph_zpow_mem_windowU_iff
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     (n m : ℤ) (v : spaY p ϖ) :
     ((frobeniusHomeomorph hI ^ n) v).val ∈ windowU p ϖ (m + n) ↔ v.val ∈ windowU p ϖ m :=
   frobeniusHomeomorph_zpow_mem_window hI _ (comap_frobenius_mem_windowU_iff hI) n m v
 
-/-- An integer Frobenius translate shifts the index of a `V` window by that integer. -/
+/-- An integer Frobenius translate shifts the index of a $`V` window by that integer. -/
 theorem frobeniusHomeomorph_zpow_mem_windowV_iff
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     (n m : ℤ) (v : spaY p ϖ) :

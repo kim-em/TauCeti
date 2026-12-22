@@ -7,34 +7,37 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.Etale
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.OpenMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale morphisms of analytic adic spaces are open
 
-A finite étale morphism `f : X ⟶ Y` of adic spaces (`TauCeti.AdicSpace.IsFiniteEtale`) is, locally
-on `Y`, the map of adic spectra induced by a finite étale morphism of Huber pairs over a Tate ring.
-Such maps are open (`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isOpenMap_spaComap`), and openness is
-local on the target, so `f` is open on underlying spaces
-(`TauCeti.AdicSpace.IsFiniteEtale.isOpenMap`).
+A finite étale morphism $`f : X \longrightarrow Y` of adic spaces
+({name}`TauCeti.AdicSpace.IsFiniteEtale`) is, locally on $`Y`, the map of adic spectra induced by a
+finite étale morphism of Huber pairs over a Tate ring. Such maps are open
+({name}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isOpenMap_spaComap`), and openness is local on the
+target, so $`f` is open on underlying spaces ({forward}`TauCeti.AdicSpace.IsFiniteEtale.isOpenMap`).
 
-An étale morphism `f : Y ⟶ X` in the sense of Kedlaya–Liu
-(`TauCeti.AdicSpace.IsEtaleLocalDescription`) is, locally on `Y`, an open immersion followed by a
-finite étale morphism and another open immersion, so it is open as well
-(`TauCeti.AdicSpace.IsEtaleLocalDescription.isOpenMap`). Neither statement needs a sheafiness or
-noetherian hypothesis. Openness means that the images of a family of étale maps are open subsets,
-so a jointly surjective family of étale maps covers the target by open images.
+An étale morphism $`f : Y \longrightarrow X` in the sense of Kedlaya–Liu
+({name}`TauCeti.AdicSpace.IsEtaleLocalDescription`) is, locally on $`Y`, an open immersion followed
+by a finite étale morphism and another open immersion, so it is open as well
+({forward}`TauCeti.AdicSpace.IsEtaleLocalDescription.isOpenMap`). Neither statement needs a
+sheafiness or noetherian hypothesis. Openness means that the images of a family of étale maps are
+open subsets, so a jointly surjective family of étale maps covers the target by open images.
 
 ## Main results
 
-* `TauCeti.AdicSpace.IsFiniteEtale.isOpenMap`: finite étale morphisms are open.
-* `TauCeti.AdicSpace.IsEtaleLocalDescription.isOpenMap`: étale morphisms are open.
+* {forward}`TauCeti.AdicSpace.IsFiniteEtale.isOpenMap`: finite étale morphisms are open.
+* {forward}`TauCeti.AdicSpace.IsEtaleLocalDescription.isOpenMap`: étale morphisms are open.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §8.2, Definition 8.2.16.
-* P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343, §6, Definition 6.2.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of Mathematics
+* P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343, §6, Definition 6.2.
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of Mathematics
   E30 (1996), Proposition 1.7.8, for the locally noetherian case.
 -/
 
@@ -48,8 +51,9 @@ universe u
 
 variable {X Y : AdicSpace.{u}}
 
-/-- **Finite étale morphisms of adic spaces are open.** If `f : X ⟶ Y` is finite étale, the
-underlying continuous map of `f` sends open subsets of `X` to open subsets of `Y`. -/
+/-- *Finite étale morphisms of adic spaces are open.* If $`f : X \longrightarrow Y` is finite étale,
+the underlying continuous map of {lean}`f` sends open subsets of {lean}`X` to open subsets of
+{lean}`Y`. -/
 theorem IsFiniteEtale.isOpenMap {f : X ⟶ Y} (hf : IsFiniteEtale f) : IsOpenMap f.hom.base := by
   have c (y : Y.obj) : IsFiniteEtale.OfPairChart f y := (hf.exists_ofPair_chart y).some
   have hU : IsOpenCover fun y ↦ (c y).V :=
@@ -63,9 +67,9 @@ theorem IsFiniteEtale.isOpenMap {f : X ⟶ Y} (hf : IsFiniteEtale f) : IsOpenMap
   rw [h]
   exact (c y).data.isFiniteEtale.isOpenMap_spaComap.comp (c y).sourceHomeomorph.isOpenMap
 
-/-- **Étale morphisms of analytic adic spaces are open.** If `f : Y ⟶ X` is étale in the sense of
-Kedlaya and Liu, the underlying continuous map of `f` sends open subsets of `Y` to open subsets of
-`X`. -/
+/-- *Étale morphisms of analytic adic spaces are open.* If $`f : Y \longrightarrow X` is étale in
+the sense of Kedlaya and Liu, the underlying continuous map of {lean}`f` sends open subsets of
+{lean}`Y` to open subsets of {lean}`X`. -/
 theorem IsEtaleLocalDescription.isOpenMap {f : Y ⟶ X} (hf : IsEtaleLocalDescription f) :
     IsOpenMap f.hom.base := by
   intro s hs

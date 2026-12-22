@@ -11,48 +11,58 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Trivial
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of abelian varieties
 
-This file constructs the product of two abelian varieties over a field. Its underlying scheme is
-the fibre product over the base field, equipped with the componentwise group law. The projections
-and pairing operation exhibit this construction as the categorical binary product in
-`AbelianVariety K`. The dimension of a product is the sum of the dimensions of its factors
-(`TauCeti.AlgebraicGeometry.AbelianVariety.dim_prod`), since a product of smooth schemes of
-relative dimensions `m` and `n` is smooth of relative dimension `m + n`. Accordingly the tangent
-space of a product at the identity has the sum of the dimensions of the tangent spaces of the
-factors (`TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_prod`), and the trivial
+This file constructs the product of two abelian varieties over a field. Its underlying scheme is the
+fibre product over the base field, equipped with the componentwise group law. The projections and
+pairing operation exhibit this construction as the categorical binary product in
+{name}`TauCeti.AlgebraicGeometry.AbelianVariety` over $`K`. The dimension of a product is the sum of
+the dimensions of its factors ({forward}`TauCeti.AlgebraicGeometry.AbelianVariety.dim_prod`), since
+a product of smooth schemes of relative dimensions $`m` and $`n` is smooth of relative dimension
+$`m + n`. Accordingly the tangent space of a product at the identity has the sum of the dimensions
+of the tangent spaces of the factors
+({forward}`TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_prod`), and the trivial
 abelian variety has zero tangent space.
 
-The automorphism `prod.shearMulRight` of the self-product sends `(x, y)` to `(x, x + y)`,
-with inverse `(x, z) ↦ (x, z - x)`. It uses `prod.lift` and the pointwise group law on
-homomorphisms from `MorphismGroup`.
+The automorphism
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.prod.shearMulRight)}`prod.shearMulRight`
+of the self-product sends $`(x, y)` to $`(x, x + y)`, with inverse $`(x, z) \mapsto (x, z - x)`. It
+uses {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.prod.lift)}`prod.lift` and the
+pointwise group law on homomorphisms from
+{module}`TauCeti.AlgebraicGeometry.AbelianVariety.MorphismGroup`.
 
-For a finite family of abelian varieties, `TauCeti.AlgebraicGeometry.AbelianVariety.dim_piObj`
-computes the dimension of the categorical product as the sum of the dimensions of its factors.
-It uses `CategoryTheory.CartesianMonoidalCategory.piFinSuccIso` and the terminality of the trivial
-abelian variety. The power formula `TauCeti.AlgebraicGeometry.AbelianVariety.dim_piObj_const`
-specializes the sum to a constant family.
+For a finite family of abelian varieties,
+{forward}`TauCeti.AlgebraicGeometry.AbelianVariety.dim_piObj` computes the dimension of the
+categorical product as the sum of the dimensions of its factors. It uses
+{name}`CategoryTheory.CartesianMonoidalCategory.piFinSuccIso` and the terminality of the trivial
+abelian variety. The power formula
+{forward}`TauCeti.AlgebraicGeometry.AbelianVariety.dim_piObj_const` specializes the sum to a
+constant family.
 
-For a finite family `f` of abelian varieties, the inclusion
-`TauCeti.AlgebraicGeometry.AbelianVariety.piι f j` of the `j`-th factor into `∏ᶜ f` is the
-identity on that factor and zero on the others. The composites of the projections with the
-inclusions multiply to the identity of the product
-(`TauCeti.AlgebraicGeometry.AbelianVariety.finset_prod_π_comp_piι`), for the pointwise group law,
-so a homomorphism out of the product is determined by its restrictions to the factors
-(`TauCeti.AlgebraicGeometry.AbelianVariety.piι_hom_ext`). Consequently a homomorphism
-`∏ᶜ f ⟶ ∏ᶜ g` between finite products is the same as its matrix of components `f j ⟶ g i`
-(`TauCeti.AlgebraicGeometry.AbelianVariety.piHomMulEquiv`), multiplicatively for the pointwise
-group laws. This is the multiplicative analogue of Mathlib's biproduct API for preadditive
-categories (`CategoryTheory.Limits.biproduct.ι`, `CategoryTheory.Limits.biproduct.total`,
-`CategoryTheory.Limits.biproduct.hom_ext'` and `CategoryTheory.Limits.biproduct.matrixEquiv`),
-with sums replaced by products for the pointwise group law.
+For a finite family $`f` of abelian varieties, the inclusion
+{forward}`TauCeti.AlgebraicGeometry.AbelianVariety.piι` applied to $`f` and $`j` of the $`j`-th
+factor into $`\prod f` is the identity on that factor and zero on the others. The composites of the
+projections with the inclusions multiply to the identity of the product
+({forward}`TauCeti.AlgebraicGeometry.AbelianVariety.finset_prod_π_comp_piι`), for the pointwise
+group law, so a homomorphism out of the product is determined by its restrictions to the factors
+({forward}`TauCeti.AlgebraicGeometry.AbelianVariety.piι_hom_ext`). Consequently a homomorphism
+$`\prod f \longrightarrow \prod g` between finite products is the same as its matrix of components
+$`f j \longrightarrow g i` ({forward}`TauCeti.AlgebraicGeometry.AbelianVariety.piHomMulEquiv`),
+multiplicatively for the pointwise group laws. This is the multiplicative analogue of Mathlib's
+biproduct API for preadditive categories ({name}`CategoryTheory.Limits.biproduct.ι`,
+{name}`CategoryTheory.Limits.biproduct.total`, {name}`CategoryTheory.Limits.biproduct.hom_ext'` and
+{name}`CategoryTheory.Limits.biproduct.matrixEquiv`), with sums replaced by products for the
+pointwise group law.
 
 Powers of an abelian variety appear, for example, in the theorem of the cube and in the theory of
-duality and polarizations, none of which is formalized here. No external formalization is
-vendored; the construction reuses Mathlib's cartesian monoidal structures on `Over (Spec K)` and
-on internal commutative groups.
+duality and polarizations, none of which is formalized here. No external formalization is vendored;
+the construction reuses Mathlib's cartesian monoidal structures on {name}`CategoryTheory.Over` of
+{name}`AlgebraicGeometry.Spec` $`K` and on internal commutative groups.
 -/
 
 public section
@@ -89,8 +99,8 @@ private lemma geometricallyIntegral_tensor (A B : AbelianVariety K) :
         (pullback.fst A.toOver.hom B.toOver.hom)).symm).symm
   exact IsIntegral.of_isIso e.hom
 
-/-- The product of two abelian varieties over `K`. Its underlying scheme is their fibre product
-over `Spec K`, and its group law is componentwise. -/
+/-- The product of two abelian varieties over {lean}`K`. Its underlying scheme is their fibre
+product over $`\operatorname{Spec} K`, and its group law is componentwise. -/
 def prod (A B : AbelianVariety K) : AbelianVariety K :=
   letI := isProper_tensor A B
   letI := geometricallyIntegral_tensor A B
@@ -104,7 +114,7 @@ lemma prod_toOver (A B : AbelianVariety K) : (prod A B).toOver = A.toOver ⊗ B.
   exact ofGeometricallyIntegral_toOver _
 
 /-- The scheme underlying a product is the fibre product of the two underlying schemes over
-`Spec K`. -/
+$`\operatorname{Spec} K`. -/
 @[simp]
 lemma prod_toScheme (A B : AbelianVariety K) :
     (prod A B).toScheme = pullback A.toOver.hom B.toOver.hom := by
@@ -140,7 +150,7 @@ lemma finrank_tangentSpace_prod (A B : AbelianVariety K) :
   rw [dim_prod, ← finrank_tangentSpace_eq_dim A, ← finrank_tangentSpace_eq_dim B] at h
   exact_mod_cast h
 
-/-- The trivial abelian variety has zero tangent space, since it has dimension `0`. -/
+/-- The trivial abelian variety has zero tangent space, since it has dimension $`0`. -/
 instance subsingleton_tangentSpace_trivial : Subsingleton (trivial K).TangentSpace := by
   have h := finrank_tangentSpace_eq_dim (trivial K)
   rw [dim_trivial] at h
@@ -209,21 +219,24 @@ def lift {A B C : AbelianVariety K} (f : C ⟶ A) (g : C ⟶ B) :
       Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id, prod_mul,
       tensorHom_comp_tensorHom_assoc]
 
-/-- The morphism over `Spec K` underlying the first projection is the pullback projection. -/
+/-- The morphism over $`\operatorname{Spec} K` underlying the first projection is the pullback
+projection. -/
 @[simp]
 lemma toOverHom_fst (A B : AbelianVariety K) :
     Hom.toOverHom (fst A B) =
       eqToHom (prod_toOver A B) ≫ CartesianMonoidalCategory.fst A.toOver B.toOver :=
   by simp [fst]
 
-/-- The morphism over `Spec K` underlying the second projection is the pullback projection. -/
+/-- The morphism over $`\operatorname{Spec} K` underlying the second projection is the pullback
+projection. -/
 @[simp]
 lemma toOverHom_snd (A B : AbelianVariety K) :
     Hom.toOverHom (snd A B) =
       eqToHom (prod_toOver A B) ≫ CartesianMonoidalCategory.snd A.toOver B.toOver :=
   by simp [snd]
 
-/-- The morphism over `Spec K` underlying a pairing is the corresponding pullback lift. -/
+/-- The morphism over $`\operatorname{Spec} K` underlying a pairing is the corresponding pullback
+lift. -/
 @[simp]
 lemma toOverHom_lift {A B C : AbelianVariety K} (f : C ⟶ A) (g : C ⟶ B) :
     Hom.toOverHom (lift f g) =
@@ -295,7 +308,8 @@ section
 
 open scoped Hom
 
-/-- The automorphism of `prod A A` that fixes the first coordinate and adds it to the second. -/
+/-- The automorphism of {lean}`prod A A` that fixes the first coordinate and adds it to the second.
+-/
 def shearMulRight (A : AbelianVariety K) : prod A A ≅ prod A A :=
   { hom := prod.lift (prod.fst A A) (prod.fst A A * prod.snd A A)
     inv := prod.lift (prod.fst A A) (prod.snd A A / prod.fst A A)
@@ -308,44 +322,44 @@ def shearMulRight (A : AbelianVariety K) : prod A A ≅ prod A A :=
       (by simp only [prod.comp_lift, prod.lift_snd, prod.lift_fst, Hom.comp_mul,
         mul_div_cancel, Category.id_comp]) }
 
-/-- The addition shear preserves the first projection `prod.fst`. -/
+/-- The addition shear preserves the first projection {name}`prod.fst`. -/
 @[reassoc (attr := simp)]
 lemma shearMulRight_hom_fst (A : AbelianVariety K) :
     (shearMulRight A).hom ≫ prod.fst A A = prod.fst A A :=
   by simpa only [shearMulRight] using
     (prod.lift_fst (prod.fst A A) (prod.fst A A * prod.snd A A))
 
-/-- The second projection of the addition shear is the pointwise sum of `prod.fst` and
-`prod.snd`, written multiplicatively. -/
+/-- The second projection of the addition shear is the pointwise sum of {name}`prod.fst` and
+{name}`prod.snd`, written multiplicatively. -/
 @[reassoc (attr := simp)]
 lemma shearMulRight_hom_snd (A : AbelianVariety K) :
     (shearMulRight A).hom ≫ prod.snd A A = prod.fst A A * prod.snd A A :=
   by simpa only [shearMulRight] using
     (prod.lift_snd (prod.fst A A) (prod.fst A A * prod.snd A A))
 
-/-- The inverse shear also preserves the first projection `prod.fst`. -/
+/-- The inverse shear also preserves the first projection {name}`prod.fst`. -/
 @[reassoc (attr := simp)]
 lemma shearMulRight_inv_fst (A : AbelianVariety K) :
     (shearMulRight A).inv ≫ prod.fst A A = prod.fst A A :=
   by simpa only [shearMulRight] using
     (prod.lift_fst (prod.fst A A) (prod.snd A A / prod.fst A A))
 
-/-- The second projection of the inverse shear is the difference `z - x`, written as the
-pointwise quotient of `prod.snd` by `prod.fst`. -/
+/-- The second projection of the inverse shear is the difference $`z - x`, written as the
+pointwise quotient of {name}`prod.snd` by {name}`prod.fst`. -/
 @[reassoc (attr := simp)]
 lemma shearMulRight_inv_snd (A : AbelianVariety K) :
     (shearMulRight A).inv ≫ prod.snd A A = prod.snd A A / prod.fst A A :=
   by simpa only [shearMulRight] using
     (prod.lift_snd (prod.fst A A) (prod.snd A A / prod.fst A A))
 
-/-- The inverse shear takes a pair of homomorphisms `(x, z)` to `(x, z - x)`,
+/-- The inverse shear takes a pair of homomorphisms $`(x, z)` to $`(x, z - x)`,
 with subtraction written as pointwise division. -/
 @[reassoc (attr := simp)]
 lemma lift_comp_shearMulRight_inv {A X : AbelianVariety K} (x z : X ⟶ A) :
     prod.lift x z ≫ (shearMulRight A).inv = prod.lift x (z / x) := by
   apply prod.hom_ext <;> simp
 
-/-- The addition shear takes a pair of homomorphisms `(x, y)` to `(x, x + y)`, with addition
+/-- The addition shear takes a pair of homomorphisms $`(x, y)` to $`(x, x + y)`, with addition
 written multiplicatively. -/
 @[reassoc (attr := simp)]
 lemma lift_comp_shearMulRight_hom {A X : AbelianVariety K} (x y : X ⟶ A) :
@@ -416,15 +430,15 @@ lemma dim_piObj {J : Type v} [Fintype J] (f : J → AbelianVariety K) :
   rw [dim_eq_of_iso e, h]
   exact Equiv.sum_comp (Fintype.equivFin J).symm (fun j ↦ (f j).dim)
 
-/-- The categorical product of finitely many copies of `A` has dimension
-`Nat.card J * A.dim`, including dimension zero for an empty index type. -/
+/-- The categorical product of finitely many copies of {lean}`A` has dimension
+{lean}`Nat.card J * A.dim`, including dimension zero for an empty index type. -/
 @[simp]
 lemma dim_piObj_const (A : AbelianVariety K) (J : Type v) [Finite J] :
     (∏ᶜ fun _ : J ↦ A).dim = Nat.card J * A.dim := by
   let := Fintype.ofFinite J
   rw [dim_piObj, Finset.sum_const, Finset.card_univ, Nat.card_eq_fintype_card, nsmul_eq_mul]
 
-/-! ### Inclusions of the factors of a finite product -/
+/-! ## Inclusions of the factors of a finite product -/
 
 section Inclusion
 
@@ -432,12 +446,12 @@ open scoped Hom
 
 variable {J : Type v} [Finite J] [DecidableEq J] (f : J → AbelianVariety K)
 
-/-- The inclusion of the `j`-th factor into the product `∏ᶜ f`: the identity on the `j`-th factor
-and zero on the others. -/
+/-- The inclusion of the {lean}`j`-th factor into the product {lean}`∏ᶜ f`: the identity on the
+{lean}`j`-th factor and zero on the others. -/
 def piι (j : J) : f j ⟶ ∏ᶜ f :=
   Pi.lift (Pi.mulSingle (M := fun k ↦ f j ⟶ f k) j (𝟙 (f j)))
 
-/-- The component of the inclusion of the `j`-th factor at the `k`-th factor. -/
+/-- The component of the inclusion of the {lean}`j`-th factor at the {lean}`k`-th factor. -/
 @[reassoc (attr := simp)]
 lemma piι_π (j k : J) :
     piι f j ≫ Pi.π f k = Pi.mulSingle (M := fun k ↦ f j ⟶ f k) j (𝟙 (f j)) k :=
@@ -508,8 +522,8 @@ variable {I J : Type*} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
   (f : J → AbelianVariety K) (g : I → AbelianVariety K)
 
 /-- A homomorphism between finite products of abelian varieties is the same as its matrix of
-components: the `(i, j)` component is the homomorphism from the `j`-th factor of the source to
-the `i`-th factor of the target. This is multiplicative for the pointwise group laws. -/
+components: the $`(i, j)` component is the homomorphism from the $`j`-th factor of the source to
+the $`i`-th factor of the target. This is multiplicative for the pointwise group laws. -/
 def piHomMulEquiv : (∏ᶜ f ⟶ ∏ᶜ g) ≃* (∀ i j, f j ⟶ g i) where
   toFun α i j := piι f j ≫ α ≫ Pi.π g i
   invFun m := ∏ i, ∏ j, Pi.π f j ≫ m i j ≫ piι g i
@@ -528,16 +542,16 @@ def piHomMulEquiv : (∏ᶜ f ⟶ ∏ᶜ g) ≃* (∀ i j, f j ⟶ g i) where
     ext i j : 2
     simp only [Pi.mul_apply, Hom.comp_mul, Hom.mul_comp]
 
-/-- The `(i, j)` component of a homomorphism between finite products is its restriction to the
-`j`-th factor followed by the projection to the `i`-th factor. -/
+/-- The $`(i, j)` component of a homomorphism between finite products is its restriction to the
+{lean}`j`-th factor followed by the projection to the {lean}`i`-th factor. -/
 @[simp]
 lemma piHomMulEquiv_apply (α : ∏ᶜ f ⟶ ∏ᶜ g) (i : I) (j : J) :
     piHomMulEquiv f g α i j = piι f j ≫ α ≫ Pi.π g i :=
   (rfl)
 
 /-- The homomorphism between finite products with a given matrix of components: the product over
-all `(i, j)` of the projection to the `j`-th factor, the component, and the inclusion of the
-`i`-th factor. -/
+all $`(i, j)` of the projection to the $`j`-th factor, the component, and the inclusion of the
+$`i`-th factor. -/
 @[simp]
 lemma piHomMulEquiv_symm_apply (m : ∀ i j, f j ⟶ g i) :
     (piHomMulEquiv f g).symm m = ∏ i, ∏ j, Pi.π f j ≫ m i j ≫ piι g i :=

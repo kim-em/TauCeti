@@ -10,24 +10,27 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.LaurentCover.
 import TauCeti.RingTheory.Huber.OpenMapping
 import Mathlib.Topology.Baire.CompleteMetrizable
 
+set_option doc.verso true
+
 /-!
 # Topological exactness of the Laurent cover
 
-For a complete Hausdorff strongly noetherian Tate ring `A`, the augmented sequence for the
-Laurent cover `|f| ≤ 1`, `|f| ≥ 1` is strictly exact. The augmentation is a closed embedding,
-so the topology on `A` agrees with the equalizer topology inherited from the product of the
+For a complete Hausdorff strongly noetherian Tate ring $`A`, the augmented sequence for the
+Laurent cover $`|f| \le 1`, $`|f| \ge 1` is strictly exact. The augmentation is a closed embedding,
+so the topology on $`A` agrees with the equalizer topology inherited from the product of the
 two coordinate rings. The difference of restrictions is an open quotient map onto the
 coordinate ring of the overlap.
 
-These are the topological statements needed to interpret Laurent-cover gluing in topological
-rings. Algebraic exactness is supplied by `laurentCover_exact`; the open mapping theorem over
-a Tate ring supplies strictness. The `T0Space` assumption implies Hausdorffness for these
-uniform additive groups.
+These are the topological statements needed to interpret Laurent-cover gluing in topological rings.
+Algebraic exactness is supplied by
+{name (full := TauCeti.ValuationSpectrum.laurentCover_exact)}`laurentCover_exact`; the open mapping
+theorem over a Tate ring supplies strictness. The {name}`T0Space` assumption implies Hausdorffness
+for these uniform additive groups.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Lemma 8.33 and Remark 8.20.
-* L. Henkel, *An Open Mapping Theorem for rings which have a zero sequence of units*,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Lemma 8.33 and Remark 8.20.
+* L. Henkel, _An Open Mapping Theorem for rings which have a zero sequence of units_,
   arXiv:1407.5647.
 -/
 
@@ -51,7 +54,7 @@ variable (S₁ S₂ : Type*) [CommRing S₁] [Algebra A S₁] [IsLocalization.Aw
   (hden₂ : HasDenominatorPower P ({1} : Finset A) f S₂)
 
 /-- The augmentation for a Laurent cover is a closed embedding. In particular, the topology
-on `A` is the subspace topology on the equalizer of the two restrictions to the overlap. -/
+on {lean}`A` is the subspace topology on the equalizer of the two restrictions to the overlap. -/
 theorem isClosedEmbedding_laurentCover :
     letI hden₁ := hasDenominatorPower_denom_one P ({f, 1} : Finset A) S₁
     letI := locUniformSpace P ({f, 1} : Finset A) 1 S₁ hden₁

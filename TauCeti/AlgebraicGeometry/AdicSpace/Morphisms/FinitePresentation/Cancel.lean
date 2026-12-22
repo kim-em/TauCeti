@@ -9,21 +9,28 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.FinitePresentation.C
 
 import TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.FiniteType.Chart
 import TauCeti.RingTheory.Huber.NoetherianType.TopologicallyFiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation and open restriction for morphisms locally of finite presentation
 
-Proves `LocallyOfFinitePresentation.of_comp` (Huber 1996, Proposition 1.6.7(iii); Stacks Project,
-Tag 02FV), `LocallyOfFinitePresentation.restrict`, and source open-cover descent.
+Proves
+{forward (full := TauCeti.AdicSpace.LocallyOfFinitePresentation.of_comp)}`LocallyOfFinitePresentation.of_comp`
+(Huber 1996, Proposition 1.6.7(iii); Stacks Project, Tag 02FV),
+{forward (full := TauCeti.AdicSpace.LocallyOfFinitePresentation.restrict)}`LocallyOfFinitePresentation.restrict`,
+and source open-cover descent.
 
 ## Main results
 
-* `TauCeti.AdicSpace.LocallyOfFinitePresentation.of_comp`, `.restrict`
-* `TauCeti.AdicSpace.locallyOfFinitePresentation_iff_of_iSup_eq_top_source`
+* {forward}`TauCeti.AdicSpace.LocallyOfFinitePresentation.of_comp`,
+  {forward}`TauCeti.AdicSpace.LocallyOfFinitePresentation.restrict`
+* {forward}`TauCeti.AdicSpace.locallyOfFinitePresentation_iff_of_iSup_eq_top_source`
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces* (1996),
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_ (1996),
   Proposition 1.6.7(iii).
 * The Stacks Project, [Tag 02FV](https://stacks.math.columbia.edu/tag/02FV).
 -/
@@ -40,7 +47,7 @@ universe u
 
 variable {X Y Z : AdicSpace.{u}}
 
-/-- **Right-cancellation of `LocallyOfFinitePresentation` along `LocallyOfFiniteType`**
+/-- *Right-cancellation of {name}`LocallyOfFinitePresentation` along {name}`LocallyOfFiniteType`*
 (Huber 1996, Proposition 1.6.7(iii); Stacks Project, Tag 02FV). -/
 theorem LocallyOfFinitePresentation.of_comp {f : X ⟶ Y} {g : Y ⟶ Z}
     (hfg : LocallyOfFinitePresentation (f ≫ g)) (hg : LocallyOfFiniteType g) :
@@ -62,8 +69,9 @@ theorem LocallyOfFinitePresentation.of_comp {f : X ⟶ Y} {g : Y ⟶ Z}
       hψ₀_tft hχ hχ_fp hφψ₀
   exact ⟨CY, CX₀.rationalLocalization TC sC hTC, inferInstance, φ, hφ_tft, hφ_fp, c₁, hc₁, hsq_f⟩
 
-/-- **Restriction of `LocallyOfFinitePresentation` along open immersions**: if `g ≫ iV = iU ≫ f`
-with `iU`, `iV` open immersions and `f` locally of finite presentation, then so is `g`. -/
+/-- *Restriction of {name}`LocallyOfFinitePresentation` along open immersions*: if
+{lean}`g ≫ iV = iU ≫ f` with {lean}`iU`, {lean}`iV` open immersions and {lean}`f` locally of finite
+presentation, then so is {lean}`g`. -/
 theorem LocallyOfFinitePresentation.restrict {U V : AdicSpace.{u}} {iU : U ⟶ X} {iV : V ⟶ Y}
     {f : X ⟶ Y} {g : U ⟶ V} [PreAdicSpace.IsOpenImmersion iU.hom]
     [PreAdicSpace.IsOpenImmersion iV.hom] (hcomm : g ≫ iV = iU ≫ f)
@@ -73,7 +81,7 @@ theorem LocallyOfFinitePresentation.restrict {U V : AdicSpace.{u}} {iU : U ⟶ X
       ((IsLocallyHuberStandard.of_locallyOfFinitePresentation hf).of_isOpenImmersion iU)).comp hf)
     (LocallyOfFiniteType.of_isOpenImmersion iV)
 
-/-- **Open-cover descent on the source for `LocallyOfFinitePresentation`**. -/
+/-- *Open-cover descent on the source for {name}`LocallyOfFinitePresentation`*. -/
 theorem locallyOfFinitePresentation_iff_of_iSup_eq_top_source {f : X ⟶ Y} {ι : Type*}
     (U : ι → Opens X.obj) (hU : iSup U = ⊤) :
     LocallyOfFinitePresentation f ↔ ∀ i, LocallyOfFinitePresentation (X.ofRestrict (U i) ≫ f) := by

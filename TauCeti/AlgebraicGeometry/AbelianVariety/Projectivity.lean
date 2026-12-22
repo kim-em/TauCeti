@@ -17,6 +17,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.AlgebraicGeometry.RationalPoint.Image
 import TauCeti.Topology.JacobsonSpace
 
+set_option doc.verso true
+
 /-!
 # Projectivity from an affine Cartier complement on an abelian variety
 
@@ -27,8 +29,8 @@ divisor line bundle of twice the original boundary is then ample.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, I §6, Theorem 6.4.
-* D. Mumford, *Abelian Varieties*, §6, Application 1.
+* J. S. Milne, _Abelian Varieties_, I §6, Theorem 6.4.
+* D. Mumford, _Abelian Varieties_, §6, Application 1.
 -/
 
 public section

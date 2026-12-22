@@ -45,3 +45,15 @@
 2026-12-22 21:55:46 start PMAX=16
 2026-12-22 21:55:49 remaining 67811 (P=16)
 2026-12-22 22:12:39 batch 400/67811 in 1010s, avail 29 GB, load 340
+2026-12-22 22:38:26 batch 800/67811 in 1547s, avail 30 GB, load 582
+2026-12-22 22:44:41 start PMAX=4
+2026-12-22 22:44:45 remaining 66829 (P=4)
+2026-12-22 22:44:45 pause (avail 37 GB, load 581)
+2026-12-22 22:45:45 pause (avail 34 GB, load 578)
+2026-12-22 22:46:45 pause (avail 30 GB, load 573)
+2026-12-22 22:47:45 pause (avail 31 GB, load 577)
+2026-12-22 22:48:45 pause (avail 30 GB, load 600)
+2026-12-22 22:49:45 pause (avail 22 GB, load 541)
+2026-12-22 22:50:45 pause (avail 31 GB, load 500)
+2026-12-22 22:51:45 pause (avail 31 GB, load 502)
+2026-12-22 22:52:45 pause (avail 30 GB, load 501)

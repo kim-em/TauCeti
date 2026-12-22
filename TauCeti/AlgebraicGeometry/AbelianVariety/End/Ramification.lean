@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic
 import TauCeti.AlgebraicGeometry.AbelianVariety.Product
 import TauCeti.AlgebraicGeometry.GroupScheme.Tangent.Ramification
 
+set_option doc.verso true
+
 /-!
 # Ramification of multiplication on an abelian variety
 

@@ -11,62 +11,81 @@ public import TauCeti.RingTheory.WittVector.IntervalRing.Padic
 
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.GlueMorphisms
 import TauCeti.RingTheory.WittVector.IntervalRing.StronglyNoetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `𝒴` and `𝒳` lie over `Spa(ℚ_p, ℤ_p)`
+# $`\mathcal{Y}` and $`\mathcal{X}` lie over $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`
 
-Let `O` be the ring of integers of a valuation `v : Valuation K ℝ≥0` on a field `K`, perfect of
-characteristic `p`, let `ϖ ∈ O` be a pseudouniformiser, `0 < v(ϖ) < 1`, and give `𝕎 O` the
-`(p, [ϖ])`-adic topology; for `O = 𝒪_F` this is `A_inf`. This file constructs the structure
-morphisms of the period domain `𝒴 = D(p) ∩ D([ϖ]) ⊆ Spa(𝕎 O, 𝕎 O)` and of the Fargues–Fontaine
-curve `𝒳 = 𝒴 / φ^ℤ` to `Spa(ℚ_p, ℤ_p)`, and shows that they are unique and compatible with
-Frobenius and with the projection `q : 𝒴 → 𝒳`.
+Let $`O` be the ring of integers of a valuation $`v : K \to \mathbb{R}_{\ge 0}` on a field $`K`,
+perfect of characteristic $`p`, let $`\varpi \in O` be a pseudouniformiser, $`0 < v(\varpi) < 1`,
+and give $`\mathbb{W} O` the $`(p, [\varpi])`-adic topology; for $`O = \mathcal{O}_F` this is
+$`A_{\inf}`. This file constructs the structure morphisms of the period domain
+$`\mathcal{Y} = D(p) \cap D([\varpi]) \subseteq \operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` and
+of the Fargues–Fontaine curve $`\mathcal{X} = \mathcal{Y} / \varphi^{\mathbb{Z}}` to
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`, and shows that they are unique and compatible
+with Frobenius and with the projection $`q : \mathcal{Y} \to \mathcal{X}`.
 
-* On a window `W = {q ≤ κ ≤ q'}` of `𝒴` the chart `W ≅ Spa(B^I, B^{I,+})` of
-  `TauCeti.FarguesFontaine.windowPreAdicSpaceIso` is followed by the morphism
-  `Spa(B^I, B^{I,+}) → Spa(ℚ_p, ℤ_p)` induced by the structure map `ℚ_p → B^I`, which is continuous
-  and carries `ℤ_p` into `B^{I,+}` (`TauCeti.WittVector.continuous_algebraMap_padic_intervalRing`,
-  `TauCeti.WittVector.algebraMap_padic_coe_mem_powerBoundedSubring_intervalRing`). So every open
-  of `𝒴` inside a window lies over `Spa(ℚ_p, ℤ_p)`.
-* The windows `W_n = {p ^ (-n) ≤ κ ≤ p ^ n}` cover `𝒴`, and a sheafy pre-adic space has at most one
-  morphism to `Spa(ℚ_p, ℤ_p)` (`TauCeti.PreAdicSpace.subsingleton_hom_spaPadic`), so the morphisms
-  on the windows agree on the overlaps and glue (`TauCeti.PreAdicSpace.nonempty_hom_of_iSup_eq_top`)
-  to the structure morphism `𝒴 → Spa(ℚ_p, ℤ_p)`.
-* By uniqueness, Frobenius on `𝒴` is a morphism over `Spa(ℚ_p, ℤ_p)`, so the structure morphism
-  descends along `q` to `𝒳 → Spa(ℚ_p, ℤ_p)`.
+* On a window $`W = \{q \le \kappa \le q'\}` of $`\mathcal{Y}` the chart
+  $`W \cong \operatorname{Spa}(B^I, B^{I,+})` of
+  {name}`TauCeti.FarguesFontaine.windowPreAdicSpaceIso` is followed by the morphism
+  $`\operatorname{Spa}(B^I, B^{I,+}) \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)` induced by
+  the structure map $`\mathbb{Q}_p \to B^I`, which is continuous and carries $`\mathbb{Z}_p` into
+  $`B^{I,+}` ({name}`TauCeti.WittVector.continuous_algebraMap_padic_intervalRing`,
+  {name}`TauCeti.WittVector.algebraMap_padic_coe_mem_powerBoundedSubring_intervalRing`). So every
+  open of $`\mathcal{Y}` inside a window lies over
+  $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`.
+* The windows $`W_n = \{p^{-n} \le \kappa \le p^n\}` cover $`\mathcal{Y}`, and a sheafy pre-adic
+  space has at most one morphism to $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`
+  ({name}`TauCeti.PreAdicSpace.subsingleton_hom_spaPadic`), so the morphisms on the windows agree on
+  the overlaps and glue ({name}`TauCeti.PreAdicSpace.nonempty_hom_of_iSup_eq_top`) to the structure
+  morphism $`\mathcal{Y} \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`.
+* By uniqueness, Frobenius on $`\mathcal{Y}` is a morphism over
+  $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`, so the structure morphism descends along $`q`
+  to $`\mathcal{X} \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`.
 
-Consequently every morphism from `𝒴` or `𝒳` to `Spa(ℤ_p, ℤ_p)` factors uniquely through
-`Spa(ℚ_p, ℤ_p)`, and `p` is a unit in the rings of global sections of `𝒴` and of `𝒳`.
+Consequently every morphism from $`\mathcal{Y}` or $`\mathcal{X}` to
+$`\operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)` factors uniquely through
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`, and $`p` is a unit in the rings of global
+sections of $`\mathcal{Y}` and of $`\mathcal{X}`.
 
 ## Main definitions
 
-* `TauCeti.FarguesFontaine.intervalRingToSpaPadic`: the morphism
-  `Spa(B^I, B^{I,+}) → Spa(ℚ_p, ℤ_p)` of an interval chart.
-* `TauCeti.FarguesFontaine.spaYToSpaPadic`: the structure morphism `𝒴 → Spa(ℚ_p, ℤ_p)`.
-* `TauCeti.FarguesFontaine.spaXToSpaPadic`: the structure morphism `𝒳 → Spa(ℚ_p, ℤ_p)`.
+* {forward}`TauCeti.FarguesFontaine.intervalRingToSpaPadic`: the morphism
+  $`\operatorname{Spa}(B^I, B^{I,+}) \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)` of an
+  interval chart.
+* {forward}`TauCeti.FarguesFontaine.spaYToSpaPadic`: the structure morphism
+  $`\mathcal{Y} \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`.
+* {forward}`TauCeti.FarguesFontaine.spaXToSpaPadic`: the structure morphism
+  $`\mathcal{X} \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`.
 
 ## Main results
 
-* `TauCeti.FarguesFontaine.presentationLimitHomRingHom_intervalRingToSpaPadic`: the morphism of an
-  interval chart is induced by the structure map `ℚ_p → B^I` on global sections.
-* `TauCeti.FarguesFontaine.nonempty_hom_spaYPreAdicSpace_restrict_spaPadic`: an open of `𝒴` inside
-  a window lies over `Spa(ℚ_p, ℤ_p)`.
-* `TauCeti.FarguesFontaine.eq_spaYToSpaPadic`, `TauCeti.FarguesFontaine.eq_spaXToSpaPadic`: the
-  structure morphisms are the only morphisms to `Spa(ℚ_p, ℤ_p)`.
-* `TauCeti.FarguesFontaine.spaYFrobenius_comp_spaYToSpaPadic`: Frobenius is a morphism over
-  `Spa(ℚ_p, ℤ_p)`.
-* `TauCeti.FarguesFontaine.quotientPreAdicHom_comp_spaXToSpaPadic`: the projection `q : 𝒴 → 𝒳` is a
-  morphism over `Spa(ℚ_p, ℤ_p)`.
-* `TauCeti.FarguesFontaine.existsUnique_spaY_comp_spaPadicToSpaPadicInt_eq` and its `𝒳` analogue:
-  every morphism to `Spa(ℤ_p, ℤ_p)` factors uniquely through `Spa(ℚ_p, ℤ_p)`.
-* `TauCeti.FarguesFontaine.isUnit_natCast_spaY` and its `𝒳` analogue: `p` is a unit in the ring of
-  global sections.
+* {forward}`TauCeti.FarguesFontaine.presentationLimitHomRingHom_intervalRingToSpaPadic`: the
+  morphism of an interval chart is induced by the structure map $`\mathbb{Q}_p \to B^I` on global
+  sections.
+* {forward}`TauCeti.FarguesFontaine.nonempty_hom_spaYPreAdicSpace_restrict_spaPadic`: an open of
+  $`\mathcal{Y}` inside a window lies over $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`.
+* {forward}`TauCeti.FarguesFontaine.eq_spaYToSpaPadic`,
+  {forward}`TauCeti.FarguesFontaine.eq_spaXToSpaPadic`: the structure morphisms are the only
+  morphisms to $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`.
+* {forward}`TauCeti.FarguesFontaine.spaYFrobenius_comp_spaYToSpaPadic`: Frobenius is a morphism over
+  $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`.
+* {forward}`TauCeti.FarguesFontaine.quotientPreAdicHom_comp_spaXToSpaPadic`: the projection
+  $`q : \mathcal{Y} \to \mathcal{X}` is a morphism over
+  $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`.
+* {forward}`TauCeti.FarguesFontaine.existsUnique_spaY_comp_spaPadicToSpaPadicInt_eq` and its
+  $`\mathcal{X}` analogue: every morphism to $`\operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)`
+  factors uniquely through $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`.
+* {forward}`TauCeti.FarguesFontaine.isUnit_natCast_spaY` and its $`\mathcal{X}` analogue: $`p` is a
+  unit in the ring of global sections.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   §§II.1.1, II.1.15–II.1.16.
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, Arizona Winter School 2017 notes, §3.1.
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, Arizona Winter School 2017 notes, §3.1.
 -/
 
 public section
@@ -85,16 +104,18 @@ variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] {ϖ : O} {K : Type*} [
   {P : PairOfDefinition (WittVector p O)}
   {hI : IsAdic (Ideal.span {(p : WittVector p O), teichmuller p ϖ})}
 
-/-! ### The interval charts over `Spa(ℚ_p, ℤ_p)` -/
+/-! ### The interval charts over $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)` -/
 
 section IntervalRing
 
 variable {ρ₁ ρ₂ : ℝ≥0} (hρ₁ : ρ₁ ∈ Set.Ioo 0 1) (hρ₂ : ρ₂ ∈ Set.Ioo 0 1)
 
-/-- **The interval chart `Spa(B^I, B^{I,+})` lies over `Spa(ℚ_p, ℤ_p)`**: the morphism induced by
-the structure map `ℚ_p → B^I`, which is continuous and carries `ℤ_p` into `B^{I,+}`, for
-`I = [ρ₁, ρ₂]` with `ρ₁ ≤ ρ₂` and any pair of definition `P'` of `B^I`. The structure presheaf of
-`Spa(B^I, B^{I,+})` is a sheaf because `B^I` is a strongly noetherian Tate ring. -/
+/-- *The interval chart $`\operatorname{Spa}(B^I, B^{I,+})` lies over
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`*: the morphism induced by the structure map
+$`\mathbb{Q}_p \to B^I`, which is continuous and carries $`\mathbb{Z}_p` into $`B^{I,+}`, for
+$`I = [\rho_1, \rho_2]` with $`\rho_1 \le \rho_2` and any pair of definition {lean}`P'` of $`B^I`.
+The structure presheaf of $`\operatorname{Spa}(B^I, B^{I,+})` is a sheaf because $`B^I` is a
+strongly noetherian Tate ring. -/
 noncomputable def intervalRingToSpaPadic (hρ : ρ₁ ≤ ρ₂)
     (P' : PairOfDefinition (IntervalRing p hv hϖ hϖ' hρ₁ hρ₂)) :
     presentationLimitPreAdicSpace P' (powerBoundedSubring (IntervalRing p hv hϖ hϖ' hρ₁ hρ₂))
@@ -113,8 +134,9 @@ noncomputable def intervalRingToSpaPadic (hρ : ρ₁ ≤ ρ₂)
       fun _ ha ↦ mem_powerBoundedSubring.mp ha)
 
 omit [TopologicalSpace (WittVector p O)] [IsTopologicalRing (WittVector p O)] in
-/-- **The global-sections map of `Spa(B^I, B^{I,+}) → Spa(ℚ_p, ℤ_p)`** is the structure map
-`ℚ_p → B^I`. -/
+/-- *The global-sections map of
+$`\operatorname{Spa}(B^I, B^{I,+}) \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`* is the
+structure map $`\mathbb{Q}_p \to B^I`. -/
 @[simp]
 theorem presentationLimitHomRingHom_intervalRingToSpaPadic (hρ : ρ₁ ≤ ρ₂)
     (P' : PairOfDefinition (IntervalRing p hv hϖ hϖ' hρ₁ hρ₂)) :
@@ -124,14 +146,17 @@ theorem presentationLimitHomRingHom_intervalRingToSpaPadic (hρ : ρ₁ ≤ ρ�
 
 end IntervalRing
 
-/-! ### Windows of `𝒴` over `Spa(ℚ_p, ℤ_p)` -/
+/-! ### Windows of $`\mathcal{Y}` over $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)` -/
 
 include hv hϖ hϖ' in
-/-- **Opens of `𝒴` inside a window lie over `Spa(ℚ_p, ℤ_p)`**: for `0 < q ≤ q'`, the restriction
-of `𝒴` along an open embedding whose image lies in the window `{q ≤ κ ≤ q'}` has a morphism to
-`Spa(ℚ_p, ℤ_p)`. It factors through the window chart `Spa(B^I, B^{I,+})`, for the interval
-`I = [v(ϖ) ^ (1 / q), v(ϖ) ^ (1 / q')]`, and the morphism `Spa(B^I, B^{I,+}) → Spa(ℚ_p, ℤ_p)` of
-the `ℚ_p`-algebra `B^I`. -/
+/-- *Opens of $`\mathcal{Y}` inside a window lie over
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`*: for $`0 < q \le q'`, the restriction of
+$`\mathcal{Y}` along an open embedding whose image lies in the window $`\{q \le \kappa \le q'\}` has
+a morphism to $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`. It factors through the window chart
+$`\operatorname{Spa}(B^I, B^{I,+})`, for the interval
+$`I = [v(\varpi)^{1 / q}, v(\varpi)^{1 / q'}]`, and the morphism
+$`\operatorname{Spa}(B^I, B^{I,+}) \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)` of the
+$`\mathbb{Q}_p`-algebra $`B^I`. -/
 theorem nonempty_hom_spaYPreAdicSpace_restrict_spaPadic {q q' : ℚ≥0} (hq : q ≠ 0) (hqq' : q ≤ q')
     {U : TopCat.{0}} {f : U ⟶ (spaYPreAdicSpace P hI).toTopCat} (hf : IsOpenEmbedding f)
     (hfW : ∀ x, IsRadiusLowerBound p ϖ q (f x).val ∧ IsRadiusUpperBound p ϖ q' (f x).val) :
@@ -170,13 +195,16 @@ theorem nonempty_hom_spaYPreAdicSpace_restrict_spaPadic {q q' : ℚ≥0} (hq : q
       (NNReal.rpow_inv_nnratCast_pow_num _ hq) (NNReal.rpow_inv_nnratCast_pow_num _ hq') h₁₂
       P').hom ≫ intervalRingToSpaPadic hv hϖ hϖ' (hρ hq) (hρ hq') h₁₂ P'⟩
 
-/-! ### The structure morphisms of `𝒴` and `𝒳` -/
+/-! ### The structure morphisms of $`\mathcal{Y}` and $`\mathcal{X}` -/
 
 include hv hϖ hϖ' in
-/-- **`𝒴` lies over `Spa(ℚ_p, ℤ_p)`**: the period domain `𝒴` has a morphism to `Spa(ℚ_p, ℤ_p)`.
-The windows `W_n = {p ^ (-n) ≤ κ ≤ p ^ n}` cover `𝒴` and lie over `Spa(ℚ_p, ℤ_p)`
-(`nonempty_hom_spaYPreAdicSpace_restrict_spaPadic`), and morphisms from sheafy pre-adic spaces to
-`Spa(ℚ_p, ℤ_p)` are unique, so the morphisms on the windows glue. -/
+/-- *$`\mathcal{Y}` lies over $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`*: the period domain
+$`\mathcal{Y}` has a morphism to $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`. The windows
+$`W_n = \{p^{-n} \le \kappa \le p^n\}` cover $`\mathcal{Y}` and lie over
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`
+({name}`nonempty_hom_spaYPreAdicSpace_restrict_spaPadic`), and morphisms from sheafy pre-adic spaces
+to $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)` are unique, so the morphisms on the windows
+glue. -/
 theorem nonempty_hom_spaYPreAdicSpace_spaPadic :
     Nonempty (spaYPreAdicSpace P hI ⟶ PreAdicSpace.spaPadic p) := by
   have hp : (p : ℚ≥0) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
@@ -189,16 +217,18 @@ theorem nonempty_hom_spaYPreAdicSpace_spaPadic :
 
 variable (P hI)
 
-/-- **The structure morphism `𝒴 → Spa(ℚ_p, ℤ_p)`** of the period domain, the unique morphism of
-pre-adic spaces from `𝒴` to `Spa(ℚ_p, ℤ_p)` (`eq_spaYToSpaPadic`). On a window chart
-`Spa(B^I, B^{I,+})` it is induced by the structure map `ℚ_p → B^I`. -/
+/-- *The structure morphism $`\mathcal{Y} \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`* of
+the period domain, the unique morphism of pre-adic spaces from $`\mathcal{Y}` to
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)` ({forward}`eq_spaYToSpaPadic`). On a window chart
+$`\operatorname{Spa}(B^I, B^{I,+})` it is induced by the structure map $`\mathbb{Q}_p \to B^I`. -/
 noncomputable def spaYToSpaPadic : spaYPreAdicSpace P hI ⟶ PreAdicSpace.spaPadic p :=
   (nonempty_hom_spaYPreAdicSpace_spaPadic hv hϖ hϖ').some
 
-/-- **The structure morphism `𝒳 → Spa(ℚ_p, ℤ_p)`** of the Fargues–Fontaine curve, the unique
-morphism of pre-adic spaces from `𝒳` to `Spa(ℚ_p, ℤ_p)` (`eq_spaXToSpaPadic`). It is the descent of
-`spaYToSpaPadic` along the projection `q : 𝒴 → 𝒳`
-(`quotientPreAdicHom_comp_spaXToSpaPadic`). -/
+/-- *The structure morphism $`\mathcal{X} \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`* of
+the Fargues–Fontaine curve, the unique morphism of pre-adic spaces from $`\mathcal{X}` to
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)` ({forward}`eq_spaXToSpaPadic`). It is the descent
+of {name}`spaYToSpaPadic` along the projection $`q : \mathcal{Y} \to \mathcal{X}`
+({forward}`quotientPreAdicHom_comp_spaXToSpaPadic`). -/
 noncomputable def spaXToSpaPadic (h : (spaYPresheaf P ϖ).IsSheaf) :
     spaXPreAdicSpace P hI h ⟶ PreAdicSpace.spaPadic p :=
   quotientPreAdicDesc (spaYToSpaPadic hv hϖ hϖ' P hI) h
@@ -207,29 +237,30 @@ noncomputable def spaXToSpaPadic (h : (spaYPresheaf P ϖ).IsSheaf) :
 
 variable {P hI}
 
-/-- **Uniqueness of the structure morphism of `𝒴`**: every morphism of pre-adic spaces from `𝒴` to
-`Spa(ℚ_p, ℤ_p)` is `spaYToSpaPadic`. -/
+/-- *Uniqueness of the structure morphism of $`\mathcal{Y}`*: every morphism of pre-adic spaces from
+$`\mathcal{Y}` to $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)` is {name}`spaYToSpaPadic`. -/
 theorem eq_spaYToSpaPadic (f : spaYPreAdicSpace P hI ⟶ PreAdicSpace.spaPadic p) :
     f = spaYToSpaPadic hv hϖ hϖ' P hI :=
   (PreAdicSpace.subsingleton_hom_spaPadic (X := spaYPreAdicSpace P hI)
     (isSheaf_spaYPresheaf hI hv hϖ hϖ')).elim _ _
 
-/-- **Uniqueness of the structure morphism of `𝒳`**: every morphism of pre-adic spaces from `𝒳` to
-`Spa(ℚ_p, ℤ_p)` is `spaXToSpaPadic`. -/
+/-- *Uniqueness of the structure morphism of $`\mathcal{X}`*: every morphism of pre-adic spaces from
+$`\mathcal{X}` to $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)` is {name}`spaXToSpaPadic`. -/
 theorem eq_spaXToSpaPadic (h : (spaYPresheaf P ϖ).IsSheaf)
     (f : spaXPreAdicSpace P hI h ⟶ PreAdicSpace.spaPadic p) :
     f = spaXToSpaPadic hv hϖ hϖ' P hI h :=
   (PreAdicSpace.subsingleton_hom_spaPadic (isSheafy_spaXPreAdicSpace h)).elim _ _
 
-/-- **Frobenius is a morphism over `Spa(ℚ_p, ℤ_p)`**: the Witt-vector Frobenius `φ` of `𝒴` commutes
-with the structure morphism. -/
+/-- *Frobenius is a morphism over $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`*: the
+Witt-vector Frobenius $`\varphi` of $`\mathcal{Y}` commutes with the structure morphism. -/
 @[reassoc (attr := simp)]
 theorem spaYFrobenius_comp_spaYToSpaPadic :
     spaYFrobenius P hI ≫ spaYToSpaPadic hv hϖ hϖ' P hI = spaYToSpaPadic hv hϖ hϖ' P hI :=
   eq_spaYToSpaPadic hv hϖ hϖ' _
 
-/-- **The projection `q : 𝒴 → 𝒳` is a morphism over `Spa(ℚ_p, ℤ_p)`**: the structure morphism of `𝒴`
-is that of `𝒳` composed with `q`. -/
+/-- *The projection $`q : \mathcal{Y} \to \mathcal{X}` is a morphism over
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`*: the structure morphism of $`\mathcal{Y}` is that
+of $`\mathcal{X}` composed with $`q`. -/
 @[reassoc (attr := simp)]
 theorem quotientPreAdicHom_comp_spaXToSpaPadic (h : (spaYPresheaf P ϖ).IsSheaf) :
     quotientPreAdicHom P hI h ≫ spaXToSpaPadic hv hϖ hϖ' P hI h =
@@ -237,9 +268,13 @@ theorem quotientPreAdicHom_comp_spaXToSpaPadic (h : (spaYPresheaf P ϖ).IsSheaf)
   quotientPreAdicHom_comp_quotientPreAdicDesc h _
 
 include hv hϖ hϖ' in
-/-- **The structure morphism of `𝒴` to `Spa(ℤ_p, ℤ_p)` factors uniquely through `Spa(ℚ_p, ℤ_p)`**:
-every morphism of pre-adic spaces `𝒴 → Spa(ℤ_p, ℤ_p)` is the composite of a unique morphism
-`𝒴 → Spa(ℚ_p, ℤ_p)`, namely `spaYToSpaPadic`, with `Spa(ℚ_p, ℤ_p) → Spa(ℤ_p, ℤ_p)`. -/
+/-- *The structure morphism of $`\mathcal{Y}` to $`\operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)`
+factors uniquely through $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`*: every morphism of
+pre-adic spaces $`\mathcal{Y} \to \operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)` is the composite
+of a unique morphism $`\mathcal{Y} \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`, namely
+{name}`spaYToSpaPadic`, with
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p) \to \operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)`.
+-/
 theorem existsUnique_spaY_comp_spaPadicToSpaPadicInt_eq
     (f : spaYPreAdicSpace P hI ⟶ PreAdicSpace.spaPadicInt p) :
     ∃! g : spaYPreAdicSpace P hI ⟶ PreAdicSpace.spaPadic p,
@@ -248,9 +283,13 @@ theorem existsUnique_spaY_comp_spaPadicToSpaPadicInt_eq
     (isSheaf_spaYPresheaf hI hv hϖ hϖ') (spaYToSpaPadic hv hϖ hϖ' P hI) f
 
 include hv hϖ hϖ' in
-/-- **The structure morphism of `𝒳` to `Spa(ℤ_p, ℤ_p)` factors uniquely through `Spa(ℚ_p, ℤ_p)`**:
-every morphism of pre-adic spaces `𝒳 → Spa(ℤ_p, ℤ_p)` is the composite of a unique morphism
-`𝒳 → Spa(ℚ_p, ℤ_p)`, namely `spaXToSpaPadic`, with `Spa(ℚ_p, ℤ_p) → Spa(ℤ_p, ℤ_p)`. -/
+/-- *The structure morphism of $`\mathcal{X}` to $`\operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)`
+factors uniquely through $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`*: every morphism of
+pre-adic spaces $`\mathcal{X} \to \operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)` is the composite
+of a unique morphism $`\mathcal{X} \to \operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`, namely
+{name}`spaXToSpaPadic`, with
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p) \to \operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)`.
+-/
 theorem existsUnique_spaX_comp_spaPadicToSpaPadicInt_eq (h : (spaYPresheaf P ϖ).IsSheaf)
     (f : spaXPreAdicSpace P hI h ⟶ PreAdicSpace.spaPadicInt p) :
     ∃! g : spaXPreAdicSpace P hI h ⟶ PreAdicSpace.spaPadic p,
@@ -259,15 +298,15 @@ theorem existsUnique_spaX_comp_spaPadicToSpaPadicInt_eq (h : (spaYPresheaf P ϖ)
     (spaXToSpaPadic hv hϖ hϖ' P hI h) f
 
 include hv hϖ hϖ' in
-/-- **`p` is invertible on `𝒴`**: `p` is a unit in the ring `𝒪_𝒴(𝒴)` of global sections of the
-period domain. -/
+/-- *{lean}`p` is invertible on $`\mathcal{Y}`*: {lean}`p` is a unit in the ring
+$`\mathcal{O}_{\mathcal{Y}}(\mathcal{Y})` of global sections of the period domain. -/
 theorem isUnit_natCast_spaY :
     IsUnit (p : ((spaYPreAdicSpace P hI).toPresheafedSpace.presheaf.obj (Opposite.op ⊤)).obj) :=
   PreAdicSpace.isUnit_natCast_of_hom_spaPadic (spaYToSpaPadic hv hϖ hϖ' P hI)
 
 include hv hϖ hϖ' in
-/-- **`p` is invertible on `𝒳`**: `p` is a unit in the ring `𝒪_𝒳(𝒳)` of global sections of the
-Fargues–Fontaine curve. -/
+/-- *{lean}`p` is invertible on $`\mathcal{X}`*: {lean}`p` is a unit in the ring
+$`\mathcal{O}_{\mathcal{X}}(\mathcal{X})` of global sections of the Fargues–Fontaine curve. -/
 theorem isUnit_natCast_spaX (h : (spaYPresheaf P ϖ).IsSheaf) :
     IsUnit (p : ((spaXPreAdicSpace P hI h).toPresheafedSpace.presheaf.obj (Opposite.op ⊤)).obj) :=
   PreAdicSpace.isUnit_natCast_of_hom_spaPadic (spaXToSpaPadic hv hϖ hϖ' P hI h)

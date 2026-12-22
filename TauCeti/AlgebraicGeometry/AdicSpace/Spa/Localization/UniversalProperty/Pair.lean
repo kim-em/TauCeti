@@ -10,41 +10,44 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProp
 public import TauCeti.RingTheory.Huber.AdicHom.Localization
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Pair
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric universal property for morphisms of Huber pairs
 
 This file provides Wedhorn's geometric universal property for morphisms of Huber pairs into any
-complete separated target Huber pair `(B, B⁺)`: a morphism `f : (A, A⁺) → (B, B⁺)` whose induced
-map on `Spa` lands in `R(T/s) ⊆ Spa(A, A⁺)` extends uniquely across the structure morphism
-`toCompletionLocHom : (A, A⁺) → (A⟨T/s⟩, A_U⁺)`, and the extension is adic whenever `f` is adic.
+complete separated target Huber pair $`(B, B^+)`: a morphism $`f : (A, A^+) \to (B, B^+)` whose
+induced map on `Spa` lands in `R(T/s) ⊆ Spa(A, A⁺)` extends uniquely across the structure morphism
+`toCompletionLocHom : (A, A⁺) → (A⟨T/s⟩, A_U⁺)`, and the extension is adic whenever $`f` is adic.
 
-See `TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProperty.Basic` for the
+See {module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProperty.Basic` for the
 ring-level geometric universal property, and
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.BaseChange` for the induced map between two
-rational localisations.
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.BaseChange` for the induced
+map between two rational localisations.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.pairHomOfForallSpaComapMemRationalSubset`: unique extension of
-  `f : (A, A⁺) → (B, B⁺)` across `toCompletionLocHom` when `B` is complete and separated and
-  `Spa(f)` lands in `R(T/s)`.
+* {forward}`TauCeti.Huber.PairOfDefinition.pairHomOfForallSpaComapMemRationalSubset`: unique
+  extension of $`f : (A, A^+) \to (B, B^+)` across `toCompletionLocHom` when $`B` is complete and
+  separated and `Spa(f)` lands in $`R(T/s)`.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.existsUnique_pairHom_of_forall_spaComap_mem_rationalSubset`:
+* {forward}`TauCeti.Huber.PairOfDefinition.existsUnique_pairHom_of_forall_spaComap_mem_rationalSubset`:
   existence and uniqueness of the extended Huber-pair morphism.
-* `TauCeti.Huber.PairOfDefinition.pairHomOfForallSpaComapMemRationalSubset_comp_toCompletionLocHom`,
-  `toRingHom_pairHomOfForallSpaComapMemRationalSubset_comp_toCompletionLoc`:
+* {forward}`TauCeti.Huber.PairOfDefinition.pairHomOfForallSpaComapMemRationalSubset_comp_toCompletionLocHom`,
+  {forward (full := TauCeti.Huber.PairOfDefinition.toRingHom_pairHomOfForallSpaComapMemRationalSubset_comp_toCompletionLoc)}`toRingHom_pairHomOfForallSpaComapMemRationalSubset_comp_toCompletionLoc`:
   compatibility with the structure morphism.
-* `TauCeti.Huber.PairOfDefinition.isAdicHom_pairHomOfForallSpaComapMemRationalSubset`: adicness is
-  preserved under extension.
+* {forward}`TauCeti.Huber.PairOfDefinition.isAdicHom_pairHomOfForallSpaComapMemRationalSubset`:
+  adicness is preserved under extension.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217 (1994),
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217 (1994),
   §1, Lemma 1.5.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1, Lemma 8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1, Lemma 8.1.
 -/
 
 public section
@@ -74,9 +77,9 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
   (hf : ∀ w : spa UB.plus, f.spaComap w ∈ Subtype.val ⁻¹' rationalSubset UA.plus T s)
 
 include hf in
-/-- **Wedhorn's Lemma 8.1 for morphisms of Huber pairs.** A morphism `f : (A, A⁺) → (B, B⁺)` into a
-complete separated Huber pair whose induced map on `Spa` lands in `R(T/s)` extends uniquely across
-the structure morphism `toCompletionLocHom : (A, A⁺) → (A⟨T/s⟩, A_U⁺)`. -/
+/-- *Wedhorn's Lemma 8.1 for morphisms of Huber pairs.* A morphism $`f : (A, A^+) \to (B, B^+)` into
+a complete separated Huber pair whose induced map on `Spa` lands in $`R(T/s)` extends uniquely
+across the structure morphism `toCompletionLocHom : (A, A⁺) → (A⟨T/s⟩, A_U⁺)`. -/
 theorem existsUnique_pairHom_of_forall_spaComap_mem_rationalSubset :
     withLocHuber P T s S hden in
     ∃! g : Pair.Hom (rationalLocalizationPair P UA hP T s S hden) UB,
@@ -102,15 +105,16 @@ theorem existsUnique_pairHom_of_forall_spaComap_mem_rationalSubset :
         congrArg Pair.Hom.toRingHom hk
 
 include f hf in
-/-- **The Huber-pair morphism induced by a factorisation on `Spa`** (Wedhorn, Lemma 8.1): given
-`f : (A, A⁺) → (B, B⁺)` into a complete separated Huber pair with `Spa(f)(Spa(B, B⁺)) ⊆ R(T/s)`,
-the unique extension `(A⟨T/s⟩, A_U⁺) → (B, B⁺)`. -/
+/-- *The Huber-pair morphism induced by a factorisation on `Spa`* (Wedhorn, Lemma 8.1): given
+$`f : (A, A^+) \to (B, B^+)` into a complete separated Huber pair with
+`Spa(f)(Spa(B, B⁺)) ⊆ R(T/s)`, the unique extension $`(A\langle T/s\rangle, A_U^+) \to (B, B^+)`. -/
 noncomputable def pairHomOfForallSpaComapMemRationalSubset :
     withLocHuber P T s S hden in
     Pair.Hom (rationalLocalizationPair P UA hP T s S hden) UB :=
   (existsUnique_pairHom_of_forall_spaComap_mem_rationalSubset P UA hP T s S hden f hf).choose
 
-/-- `pairHomOfForallSpaComapMemRationalSubset` extends `f` across `toCompletionLocHom`. -/
+/-- {name}`pairHomOfForallSpaComapMemRationalSubset` extends {lean}`f` across
+{name}`toCompletionLocHom`. -/
 @[simp] theorem pairHomOfForallSpaComapMemRationalSubset_comp_toCompletionLocHom :
     withLocHuber P T s S hden in
     (pairHomOfForallSpaComapMemRationalSubset P UA hP T s S hden f hf).comp
@@ -118,8 +122,8 @@ noncomputable def pairHomOfForallSpaComapMemRationalSubset :
   (existsUnique_pairHom_of_forall_spaComap_mem_rationalSubset P UA hP T s S hden
     f hf).choose_spec.1
 
-/-- Ring-homomorphism compatibility of `pairHomOfForallSpaComapMemRationalSubset` with
-`toCompletionLoc`. -/
+/-- Ring-homomorphism compatibility of {name}`pairHomOfForallSpaComapMemRationalSubset` with
+{name}`toCompletionLoc`. -/
 @[simp] theorem toRingHom_pairHomOfForallSpaComapMemRationalSubset_comp_toCompletionLoc :
     withLocHuber P T s S hden in
     (pairHomOfForallSpaComapMemRationalSubset P UA hP T s S hden f hf).toRingHom.comp
@@ -129,7 +133,8 @@ noncomputable def pairHomOfForallSpaComapMemRationalSubset :
       congrArg Pair.Hom.toRingHom
         (pairHomOfForallSpaComapMemRationalSubset_comp_toCompletionLocHom P UA hP T s S hden f hf)
 
-/-- If `f` is adic, its extension `pairHomOfForallSpaComapMemRationalSubset` is also adic. -/
+/-- If {lean}`f` is adic, its extension {name}`pairHomOfForallSpaComapMemRationalSubset` is also
+adic. -/
 theorem isAdicHom_pairHomOfForallSpaComapMemRationalSubset [IsAdicHom f.toRingHom] :
     withLocHuber P T s S hden in
     IsAdicHom (pairHomOfForallSpaComapMemRationalSubset P UA hP T s S hden f hf).toRingHom :=

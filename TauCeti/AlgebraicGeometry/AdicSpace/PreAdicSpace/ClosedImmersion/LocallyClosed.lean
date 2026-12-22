@@ -7,43 +7,48 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Local
 public import Mathlib.Topology.LocallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally closed immersions of pre-adic spaces
 
-A morphism `f : X ⟶ Y` of pre-adic spaces is a *locally closed immersion* when it is a closed
-immersion (`TauCeti.PreAdicSpace.IsClosedImmersion`) into an open subspace of `Y`: the image of `f`
-lies in an open `O` of `Y`, and the corestriction `X ⟶ Y|_O` is a closed immersion. Equivalently,
-`f` factors as a closed immersion followed by an open immersion (Huber 1996, (1.4.1)).
+A morphism $`f : X \longrightarrow Y` of pre-adic spaces is a _locally closed immersion_ when it is
+a closed immersion ({name}`TauCeti.PreAdicSpace.IsClosedImmersion`) into an open subspace of $`Y`:
+the image of $`f` lies in an open $`O` of $`Y`, and the corestriction $`X \longrightarrow Y|_O` is a
+closed immersion. Equivalently, $`f` factors as a closed immersion followed by an open immersion
+(Huber 1996, (1.4.1)).
 
 The diagonal of a morphism of adic spaces locally of weakly finite type is a locally closed
 immersion but in general not a closed immersion; separated morphisms are those for which it is
-closed. The criterion `isLocallyClosedImmersion_of_forall_exists_restrictPreimage` produces the
-open `O` as the union of opens of `Y` over which `f` restricts to a closed immersion, which is how
-locally closed immersions arise from chart-wise descriptions.
+closed. The criterion
+{forward (full := TauCeti.PreAdicSpace.isLocallyClosedImmersion_of_forall_exists_restrictPreimage)}`isLocallyClosedImmersion_of_forall_exists_restrictPreimage`
+produces the open $`O` as the union of opens of $`Y` over which $`f` restricts to a closed
+immersion, which is how locally closed immersions arise from chart-wise descriptions.
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.IsLocallyClosedImmersion`: closed immersions into an open subspace.
+* {forward}`TauCeti.PreAdicSpace.IsLocallyClosedImmersion`: closed immersions into an open subspace.
 
 ## Main results
 
-* `TauCeti.PreAdicSpace.isLocallyClosedImmersion_iff_exists_comp`: locally closed immersions are
-  the composites of a closed immersion followed by an open immersion.
-* `TauCeti.PreAdicSpace.IsLocallyClosedImmersion.respectsIso`: being a locally closed immersion is
-  invariant under isomorphisms.
-* `TauCeti.PreAdicSpace.IsClosedImmersion.isLocallyClosedImmersion`: closed immersions are locally
-  closed immersions.
-* `TauCeti.PreAdicSpace.IsLocallyClosedImmersion.isEmbedding`,
-  `TauCeti.PreAdicSpace.IsLocallyClosedImmersion.isLocallyClosed_range`: a locally closed immersion
-  is a topological embedding with locally closed image.
-* `TauCeti.PreAdicSpace.isLocallyClosedImmersion_of_forall_exists_restrictPreimage`: a morphism is
-  a locally closed immersion if each point of its source has an open neighbourhood of its image
-  over which the morphism restricts to a closed immersion.
+* {forward}`TauCeti.PreAdicSpace.isLocallyClosedImmersion_iff_exists_comp`: locally closed
+  immersions are the composites of a closed immersion followed by an open immersion.
+* {forward}`TauCeti.PreAdicSpace.IsLocallyClosedImmersion.respectsIso`: being a locally closed
+  immersion is invariant under isomorphisms.
+* {forward}`TauCeti.PreAdicSpace.IsClosedImmersion.isLocallyClosedImmersion`: closed immersions are
+  locally closed immersions.
+* {forward}`TauCeti.PreAdicSpace.IsLocallyClosedImmersion.isEmbedding`,
+  {forward}`TauCeti.PreAdicSpace.IsLocallyClosedImmersion.isLocallyClosed_range`: a locally closed
+  immersion is a topological embedding with locally closed image.
+* {forward}`TauCeti.PreAdicSpace.isLocallyClosedImmersion_of_forall_exists_restrictPreimage`: a
+  morphism is a locally closed immersion if each point of its source has an open neighbourhood of
+  its image over which the morphism restricts to a closed immersion.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), (1.4.1).
 -/
 
@@ -57,19 +62,19 @@ universe u
 
 variable {X Y : PreAdicSpace.{u}}
 
-/-- A morphism `f : X ⟶ Y` of pre-adic spaces is a **locally closed immersion** when it is a closed
-immersion into an open subspace of `Y`: its image lies in an open `O` of `Y`, and the corestriction
-`X ⟶ Y|_O` of `f` is a closed immersion. -/
+/-- A morphism $`f : X \longrightarrow Y` of pre-adic spaces is a *locally closed immersion* when it
+is a closed immersion into an open subspace of {lean}`Y`: its image lies in an open $`O` of
+{lean}`Y`, and the corestriction $`X \longrightarrow Y|_O` of {lean}`f` is a closed immersion. -/
 def IsLocallyClosedImmersion (f : X ⟶ Y) : Prop :=
   ∃ (O : Opens Y) (h : Set.range f.base ⊆ (O : Set Y)), IsClosedImmersion (f.liftToRestrict h)
 
-/-- Unfolding lemma for `TauCeti.PreAdicSpace.IsLocallyClosedImmersion`. -/
+/-- Unfolding lemma for {name}`TauCeti.PreAdicSpace.IsLocallyClosedImmersion`. -/
 theorem isLocallyClosedImmersion_iff (f : X ⟶ Y) : IsLocallyClosedImmersion f ↔
     ∃ (O : Opens Y) (h : Set.range f.base ⊆ (O : Set Y)), IsClosedImmersion (f.liftToRestrict h) :=
   Iff.rfl
 
-/-- **Locally closed immersions are the composites of a closed immersion followed by an open
-immersion.** -/
+/-- *Locally closed immersions are the composites of a closed immersion followed by an open
+immersion.* -/
 theorem isLocallyClosedImmersion_iff_exists_comp (f : X ⟶ Y) : IsLocallyClosedImmersion f ↔
     ∃ (U : PreAdicSpace.{u}) (i : X ⟶ U) (j : U ⟶ Y),
       IsClosedImmersion i ∧ IsOpenImmersion j ∧ i ≫ j = f := by
@@ -96,13 +101,13 @@ instance IsLocallyClosedImmersion.respectsIso :
   · exact (isLocallyClosedImmersion_iff_exists_comp _).mpr
       ⟨U, i, j ≫ e.hom, hi, inferInstance, (Category.assoc _ _ _).symm⟩
 
-/-- **Closed immersions are locally closed immersions.** -/
+/-- *Closed immersions are locally closed immersions.* -/
 theorem IsClosedImmersion.isLocallyClosedImmersion {f : X ⟶ Y} (hf : IsClosedImmersion f) :
     IsLocallyClosedImmersion f :=
   (isLocallyClosedImmersion_iff_exists_comp f).mpr
     ⟨Y, f, 𝟙 Y, hf, inferInstance, Category.comp_id f⟩
 
-/-- **A locally closed immersion is a topological embedding.** In particular it is injective on
+/-- *A locally closed immersion is a topological embedding.* In particular it is injective on
 points. -/
 theorem IsLocallyClosedImmersion.isEmbedding {f : X ⟶ Y} (hf : IsLocallyClosedImmersion f) :
     IsEmbedding f.base := by
@@ -110,7 +115,7 @@ theorem IsLocallyClosedImmersion.isEmbedding {f : X ⟶ Y} (hf : IsLocallyClosed
   rw [comp_base, TopCat.coe_comp]
   exact j.isOpenEmbedding.isEmbedding.comp hi.isClosedEmbedding.isEmbedding
 
-/-- **The image of a locally closed immersion is locally closed.** -/
+/-- *The image of a locally closed immersion is locally closed.* -/
 theorem IsLocallyClosedImmersion.isLocallyClosed_range {f : X ⟶ Y}
     (hf : IsLocallyClosedImmersion f) : IsLocallyClosed (Set.range f.base) := by
   obtain ⟨U, i, j, hi, hj, rfl⟩ := (isLocallyClosedImmersion_iff_exists_comp f).mp hf
@@ -118,10 +123,10 @@ theorem IsLocallyClosedImmersion.isLocallyClosed_range {f : X ⟶ Y}
   exact hi.isClosedEmbedding.isClosed_range.isLocallyClosed.image
     j.isOpenEmbedding.isInducing j.isOpenEmbedding.isOpen_range.isLocallyClosed
 
-/-- **Locally closed immersions from local closed immersions.** If every point `x` of `X` has an
-open neighbourhood `V` of `f x` in `Y` over which `f` restricts to a closed immersion
-`f⁻¹(V) → V`, then `f` is a locally closed immersion: it is a closed immersion into the union of
-these opens. -/
+/-- *Locally closed immersions from local closed immersions.* If every point $`x` of {lean}`X` has
+an open neighbourhood $`V` of $`f(x)` in {lean}`Y` over which {lean}`f` restricts to a closed
+immersion $`f^{-1}(V) \to V`, then {lean}`f` is a locally closed immersion: it is a closed immersion
+into the union of these opens. -/
 theorem isLocallyClosedImmersion_of_forall_exists_restrictPreimage {f : X ⟶ Y}
     (h : ∀ x : X, ∃ V : Opens Y, f.base x ∈ V ∧ IsClosedImmersion (f.restrictPreimage V)) :
     IsLocallyClosedImmersion f := by

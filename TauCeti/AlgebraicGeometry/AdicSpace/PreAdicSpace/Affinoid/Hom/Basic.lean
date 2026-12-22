@@ -10,32 +10,39 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Plus.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Stalk.GlobalSections
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Integral
 public import Mathlib.CategoryTheory.HomCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering Huber-pair maps from affinoid morphisms
 
 For complete Hausdorff Huber pairs, pullback on global sections of a pre-adic morphism
-`Spa(B,B⁺) → Spa(A,A⁺)` gives a continuous ring homomorphism `A → B`. Its pullback on
-valuations is the original map on points, and it preserves the plus rings. Thus it is a
-morphism of Huber pairs. Recovery respects identity and composition.
+$`\operatorname{Spa}(B,B^+) \to \operatorname{Spa}(A,A^+)` gives a continuous ring homomorphism
+$`A \to B`. Its pullback on valuations is the original map on points, and it preserves the plus
+rings. Thus it is a morphism of Huber pairs. Recovery respects identity and composition.
 
 This is the global-sections direction of the correspondence between affinoid morphisms and
 Huber-pair morphisms. It supplies the ring map to which a quotient factorisation can be applied.
 No sheaf condition is required for this direction of the correspondence.
 
-More generally, a morphism `f : X ⟶ Spa(A,A⁺)` from any object of `𝒱^pre` has a global-sections
-map `A → 𝒪_X(X)` (`TauCeti.ValuationSpectrum.presentationLimitAppTop`). For an affinoid source
-`X = Spa(B,B⁺)` it is the recovered map `A → B` up to the identification of `B` with the global
-sections, so the two have the same kernel. This is the form in which the factorisation property
-of closed immersions is stated for sources that are not affinoid.
+More generally, a morphism $`f : X \longrightarrow \operatorname{Spa}(A,A^+)` from any object of
+$`\mathcal{V}^{\mathrm{pre}}` has a global-sections map $`A \to \mathcal{O}_X(X)`
+({forward}`TauCeti.ValuationSpectrum.presentationLimitAppTop`). For an affinoid source
+$`X = \operatorname{Spa}(B,B^+)` it is the recovered map $`A \to B` up to the identification of $`B`
+with the global sections, so the two have the same kernel. This is the form in which the
+factorisation property of closed immersions is stated for sources that are not affinoid.
 
-The global-sections map is natural in the source (`presentationLimitAppTop_comp`) and carries
-`A⁺` into the integral sections `𝒪_X⁺(X)` (`presentationLimitAppTop_mem_plus`). Conversely, an
-integral global section of `Spa(B,B⁺)` lies in `B⁺` (`presentationLimitPreAdicSpaceTopIso_hom_mem`).
+The global-sections map is natural in the source
+({forward (full := TauCeti.ValuationSpectrum.presentationLimitAppTop_comp)}`presentationLimitAppTop_comp`)
+and carries $`A^+` into the integral sections $`\mathcal{O}_X^+(X)`
+({forward (full := TauCeti.ValuationSpectrum.presentationLimitAppTop_mem_plus)}`presentationLimitAppTop_mem_plus`).
+Conversely, an integral global section of $`\operatorname{Spa}(B,B^+)` lies in $`B^+`
+({forward (full := TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceTopIso_hom_mem)}`presentationLimitPreAdicSpaceTopIso_hom_mem`).
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1 and §8.3.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1 and §8.3.
 -/
 
 public section
@@ -79,8 +86,8 @@ theorem presentationLimitPreAdicSpaceTopIso_inv :
     (presentationLimitPresheaf_obj P Aplus (Opposite.op ⊤)).symm]
   rfl
 
-/-- The global-sections isomorphism of `Spa(A, A⁺)` followed by its inverse, applied through the
-underlying ring maps, is the identity. -/
+/-- The global-sections isomorphism of $`\operatorname{Spa}(A, A^+)` followed by its inverse,
+applied through the underlying ring maps, is the identity. -/
 theorem presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply
     (s : ((presentationLimitPreAdicSpace P Aplus hAplus hP).toPresheafedSpace.presheaf.obj
       (Opposite.op ⊤)).obj) :
@@ -106,10 +113,13 @@ section AppTop
 
 variable {X : PreAdicSpace.{u}}
 
-/-- The global-sections map `A → 𝒪_X(X)` of a morphism `f : X ⟶ Spa(A, A⁺)` of pre-adic spaces
-into the pre-adic spectrum of a complete Hausdorff pair: the component of `f` on the whole space,
-precomposed with the identification of `A` with the global sections of `Spa(A, A⁺)`. It is the
-analogue of Mathlib's `AlgebraicGeometry.Scheme.Hom.appTop` for a target `Spec A`. -/
+/-- The global-sections map $`A \to \mathcal{O}_X(X)` of a morphism
+$`f : X \longrightarrow \operatorname{Spa}(A, A^+)` of pre-adic spaces into the pre-adic spectrum of
+a complete Hausdorff pair: the component of {lean}`f` on the whole space, precomposed with the
+identification of {lean}`A` with the global sections of $`\operatorname{Spa}(A, A^+)`. It is the
+analogue of Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.Scheme")}`AlgebraicGeometry.Scheme.Hom.appTop` for a
+target $`\operatorname{Spec} A`. -/
 noncomputable def presentationLimitAppTop
     (f : X ⟶ presentationLimitPreAdicSpace P Aplus hAplus hP) :
     A →+* (X.toPresheafedSpace.presheaf.obj (Opposite.op ⊤)).obj :=
@@ -117,8 +127,9 @@ noncomputable def presentationLimitAppTop
     TopCommRingCat.isCompleteSeparated.ι.map
       (PresheafedSpace.Γ.map (PreAdicSpace.forgetToPresheafedSpace.map f).op)).val
 
-/-- The global-sections map of `f : X ⟶ Spa(A, A⁺)` is the component of `f` on the whole space,
-precomposed with the identification of `A` with the global sections of `Spa(A, A⁺)`. -/
+/-- The global-sections map of $`f : X \longrightarrow \operatorname{Spa}(A, A^+)` is the component
+of {lean}`f` on the whole space, precomposed with the identification of {lean}`A` with the global
+sections of $`\operatorname{Spa}(A, A^+)`. -/
 theorem presentationLimitAppTop_def
     (f : X ⟶ presentationLimitPreAdicSpace P Aplus hAplus hP) :
     presentationLimitAppTop P Aplus hAplus hP f =
@@ -127,8 +138,9 @@ theorem presentationLimitAppTop_def
           (PresheafedSpace.Γ.map (PreAdicSpace.forgetToPresheafedSpace.map f).op)).val :=
   (rfl)
 
-/-- The global-sections map of a morphism `f` into `Spa(A, A⁺)` is `f^♯` precomposed with the
-identification of `A` with the global sections of `Spa(A, A⁺)`. -/
+/-- The global-sections map of a morphism {lean}`f` into $`\operatorname{Spa}(A, A^+)` is
+$`f^\sharp` precomposed with the identification of {lean}`A` with the global sections of
+$`\operatorname{Spa}(A, A^+)`. -/
 theorem presentationLimitAppTop_eq_appTop_comp
     (f : X ⟶ presentationLimitPreAdicSpace P Aplus hAplus hP) :
     presentationLimitAppTop P Aplus hAplus hP f =
@@ -137,7 +149,7 @@ theorem presentationLimitAppTop_eq_appTop_comp
   -- A composite in `TopCommRingCat` is by definition the composite of the underlying ring maps.
   rfl
 
-/-- The global-sections map of `h ≫ f` is that of `f` followed by `h^♯`. -/
+/-- The global-sections map of $`h \gg f` is that of {lean}`f` followed by $`h^\sharp`. -/
 @[simp]
 theorem presentationLimitAppTop_comp {W : PreAdicSpace.{u}} (h : W ⟶ X)
     (f : X ⟶ presentationLimitPreAdicSpace P Aplus hAplus hP) :
@@ -146,17 +158,18 @@ theorem presentationLimitAppTop_comp {W : PreAdicSpace.{u}} (h : W ⟶ X)
   rw [presentationLimitAppTop_eq_appTop_comp, presentationLimitAppTop_eq_appTop_comp,
     PreAdicSpace.Hom.appTop_comp, RingHom.comp_assoc]
 
-/-- The identification of `A` with the global sections of `Spa(A, A⁺)` is the global-sections
-map of the identity. -/
+/-- The identification of {lean}`A` with the global sections of $`\operatorname{Spa}(A, A^+)` is the
+global-sections map of the identity. -/
 @[simp]
 theorem presentationLimitAppTop_id :
     presentationLimitAppTop P Aplus hAplus hP (𝟙 _) =
       (presentationLimitPreAdicSpaceTopIso P Aplus hAplus hP).inv.val := by
   rw [presentationLimitAppTop_eq_appTop_comp, PreAdicSpace.Hom.appTop_id, RingHom.id_comp]
 
-/-- Precomposing a morphism into `Spa(A, A⁺)` with any morphism `h : W ⟶ X` can only enlarge the
-kernel of its global-sections map, since the global-sections map of `h ≫ f` is that of `f`
-followed by restriction of sections along `h`. -/
+/-- Precomposing a morphism into $`\operatorname{Spa}(A, A^+)` with any morphism
+$`h : W \longrightarrow X` can only enlarge the kernel of its global-sections map, since the
+global-sections map of $`h \gg f` is that of {lean}`f` followed by restriction of sections along
+{lean}`h`. -/
 theorem ker_presentationLimitAppTop_le_comp {W : PreAdicSpace.{u}} (h : W ⟶ X)
     (f : X ⟶ presentationLimitPreAdicSpace P Aplus hAplus hP) :
     RingHom.ker (presentationLimitAppTop P Aplus hAplus hP f) ≤
@@ -209,8 +222,8 @@ theorem base_eq_comap_presentationLimitAppTop
       exact congrFun (comap_comp (presentationLimitAppTop P Aplus hAplus hP f)
         (X.toRingPresheafedSpace.presheaf.germ ⊤ x (Opens.mem_top x)).hom) (X.stalkValuation x)
 
-/-- A coefficient has value at most `1` at the image of a point `x` exactly when the germ at `x`
-of its global pullback has stalk value at most `1`. -/
+/-- A coefficient has value at most $`1` at the image of a point {lean}`x` exactly when the germ at
+{lean}`x` of its global pullback has stalk value at most $`1`. -/
 theorem base_vle_one_iff_germ_presentationLimitAppTop
     (f : X ⟶ presentationLimitPreAdicSpace P Aplus hAplus hP) (x : X) (a : A) :
     (f.base x : spa Aplus).val.toValuativeRel.vle a 1 ↔
@@ -252,8 +265,9 @@ private noncomputable def globalSectionsPullback
     (TopCommRingCat.isCompleteSeparated.ι.map (PresheafedSpace.Γ.map
       (PreAdicSpace.forgetToPresheafedSpace.map f).op))
 
-/-- The continuous ring homomorphism `A → B` obtained by pullback on global sections from a
-morphism `Spa(B,B⁺) → Spa(A,A⁺)` of complete affinoid pre-adic spectra. -/
+/-- The continuous ring homomorphism $`A \to B` obtained by pullback on global sections from a
+morphism $`\operatorname{Spa}(B,B^+) \to \operatorname{Spa}(A,A^+)` of complete affinoid pre-adic
+spectra. -/
 noncomputable def presentationLimitHomRingHom
     (f : presentationLimitPreAdicSpace P' Bplus hBplus hP' ⟶
       presentationLimitPreAdicSpace P Aplus hAplus hP) : A →+* B :=
@@ -280,9 +294,9 @@ theorem continuous_presentationLimitHomRingHom
     Continuous (presentationLimitHomRingHom P Aplus hAplus hP P' Bplus hBplus hP' f) :=
   (globalSectionsPullback P Aplus hAplus hP P' Bplus hBplus hP' f).property
 
-/-- For a morphism of complete affinoid pre-adic spectra, the recovered ring homomorphism `A → B`
-is the global-sections map `A → 𝒪(Spa(B, B⁺))` followed by the identification of the global
-sections of `Spa(B, B⁺)` with `B`. -/
+/-- For a morphism of complete affinoid pre-adic spectra, the recovered ring homomorphism $`A \to B`
+is the global-sections map $`A \to \mathcal{O}(\operatorname{Spa}(B, B^+))` followed by the
+identification of the global sections of $`\operatorname{Spa}(B, B^+)` with {lean}`B`. -/
 theorem presentationLimitHomRingHom_eq_comp_presentationLimitAppTop
     (f : presentationLimitPreAdicSpace P' Bplus hBplus hP' ⟶
       presentationLimitPreAdicSpace P Aplus hAplus hP) :
@@ -292,9 +306,10 @@ theorem presentationLimitHomRingHom_eq_comp_presentationLimitAppTop
   rw [presentationLimitHomRingHom_def, Iso.homCongr_apply]
   rfl
 
-/-- For a morphism of complete affinoid pre-adic spectra, the recovered ring homomorphism `A → B`
-and the global-sections map `A → 𝒪(Spa(B, B⁺))` have the same kernel: they differ by the
-identification of `B` with the global sections of `Spa(B, B⁺)`. -/
+/-- For a morphism of complete affinoid pre-adic spectra, the recovered ring homomorphism $`A \to B`
+and the global-sections map $`A \to \mathcal{O}(\operatorname{Spa}(B, B^+))` have the same kernel:
+they differ by the identification of {lean}`B` with the global sections of
+$`\operatorname{Spa}(B, B^+)`. -/
 theorem ker_presentationLimitHomRingHom
     (f : presentationLimitPreAdicSpace P' Bplus hBplus hP' ⟶
       presentationLimitPreAdicSpace P Aplus hAplus hP) :
@@ -407,9 +422,9 @@ theorem presentationLimitHomRingHom_comp
 
 variable [IsHuberRing B]
 
-/-- **Integral global sections of `Spa(B, B⁺)` lie in `B⁺`**: a global section of the
-spectrum of a complete Hausdorff Huber pair whose value at every point is at most `1` is, under
-the identification of the global sections with `B`, an element of `B⁺`. -/
+/-- *Integral global sections of $`\operatorname{Spa}(B, B^+)` lie in $`B^+`*: a global section of
+the spectrum of a complete Hausdorff Huber pair whose value at every point is at most $`1` is, under
+the identification of the global sections with {lean}`B`, an element of $`B^+`. -/
 theorem presentationLimitPreAdicSpaceTopIso_hom_mem
     (hopen : IsOpen (Bplus : Set B)) [IsIntegrallyClosedIn Bplus B]
     {s : ((presentationLimitPreAdicSpace P' Bplus hBplus hP').toPresheafedSpace.presheaf.obj

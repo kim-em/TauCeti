@@ -121,7 +121,7 @@ theorem powPoints_map_apply (A : AbelianScheme S) (n : ℕ) {T T' : (Over S)ᵒ�
     ((powPoints A n).map f).hom v i = ((yonedaAddGrp.obj A).map f).hom (v i) :=
   (rfl)
 
-/-- The points of `A ×_S B` are the $`(n + 1)`-tuples of points of {lean}`A`, when those of
+/-- The points of $`A \times_S B` are the $`(n + 1)`-tuples of points of {lean}`A`, when those of
 {lean}`B` are the {lean}`n`-tuples: the first entry is the first projection, and the others come
 from the second. -/
 private noncomputable def powSuccAddEquiv (A B : AbelianScheme S) {n : ℕ}
@@ -132,8 +132,9 @@ private noncomputable def powSuccAddEquiv (A B : AbelianScheme S) {n : ℕ}
       { Fin.consEquiv fun _ : Fin (n + 1) ↦ (yonedaAddGrp.obj A).obj T with
         map_add' := fun _ _ ↦ (Matrix.cons_add_cons _ _ _ _).symm })
 
-/-- The identification {name}`powSuccAddEquiv` sends a point of `A ×_S B` to the tuple whose first
-entry is the first projection and whose other entries are the image under {lean}`e` of the second.
+/-- The identification {name}`powSuccAddEquiv` sends a point of $`A \times_S B` to the tuple whose
+first entry is the first projection and whose other entries are the image under {lean}`e` of the
+second.
 -/
 private theorem powSuccAddEquiv_apply (A B : AbelianScheme S) {n : ℕ}
     (e : yonedaAddGrp.obj B ≅ powPoints A n) (T : (Over S)ᵒᵖ)

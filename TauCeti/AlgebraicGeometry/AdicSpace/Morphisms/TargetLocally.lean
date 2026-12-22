@@ -7,54 +7,66 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Adic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of adic spaces locally on the target induced by morphisms of Huber pairs
 
-Given a property `Q` of morphisms of complete Hausdorff Huber pairs, a morphism `f : X ⟶ Y` of
-adic spaces is *target-locally `Q`* when every point of `Y` has an open neighbourhood `V` such that
-`V ≅ Spa(A, A⁺)` and `f⁻¹(V) ≅ Spa(B, B⁺)`, under which `f` restricted to `f⁻¹(V) → V` is the
-morphism induced by a morphism of Huber pairs `(A, A⁺) → (B, B⁺)` satisfying `Q`. This is the shape
-of Huber's finite morphisms (Huber 1996, (1.4.4); `TauCeti.AdicSpace.IsFinite`) and of
-Kedlaya–Liu's finite étale morphisms (Kedlaya–Liu, Definition 8.2.16;
-`TauCeti.AdicSpace.IsFiniteEtale`). Conditions on the target pair, such as being Tate, are part of
-`Q`.
+Given a property $`Q` of morphisms of complete Hausdorff Huber pairs, a morphism
+$`f : X \longrightarrow Y` of adic spaces is _target-locally $`Q`_ when every point of $`Y` has an
+open neighbourhood $`V` such that $`V \cong \operatorname{Spa}(A, A^+)` and
+$`f^{-1}(V) \cong \operatorname{Spa}(B, B^+)`, under which $`f` restricted to $`f^{-1}(V) \to V` is
+the morphism induced by a morphism of Huber pairs $`(A, A^+) \to (B, B^+)` satisfying $`Q`. This is
+the shape of Huber's finite morphisms (Huber 1996, (1.4.4);
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.Finite.Basic")}`TauCeti.AdicSpace.IsFinite`)
+and of Kedlaya–Liu's finite étale morphisms (Kedlaya–Liu, Definition 8.2.16;
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.Finite.Etale")}`TauCeti.AdicSpace.IsFiniteEtale`).
+Conditions on the target pair, such as being Tate, are part of $`Q`.
 
-Unlike the chart-local conditions (`TauCeti.PreAdicSpace.chartLocally`), which are local on the
-source, here the whole preimage of `V` is required to be affinoid. Such a condition is local on the
-target: it descends along open covers of the target.
+Unlike the chart-local conditions
+({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ChartLocally")}`TauCeti.PreAdicSpace.chartLocally`),
+which are local on the source, here the whole preimage of $`V` is required to be affinoid. Such a
+condition is local on the target: it descends along open covers of the target.
 
 ## Main definitions
 
-* `TauCeti.AdicSpace.targetLocally`: the morphisms of adic spaces that are, locally on the target,
-  induced by morphisms of Huber pairs satisfying a given property.
+* {forward}`TauCeti.AdicSpace.targetLocally`: the morphisms of adic spaces that are, locally on the
+  target, induced by morphisms of Huber pairs satisfying a given property.
 
 ## Main results
 
-* `TauCeti.AdicSpace.targetLocally_mono`: a weaker property of morphisms of Huber pairs gives a
-  weaker target-local property, with the same neighbourhoods.
-* `TauCeti.AdicSpace.targetLocally_of_iSup_eq_top`: every target-local property descends along
-  open covers of the target.
-* `TauCeti.AdicSpace.targetLocally_presentationLimitPreAdicSpaceComap`: the morphism
-  `Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced by a morphism of Huber pairs satisfying `Q` is
-  target-locally `Q`.
-* `TauCeti.AdicSpace.targetLocally_respectsIso`: every target-local property is invariant under
-  isomorphisms of the source and of the target.
-* `TauCeti.AdicSpace.targetLocally_id`: the identity of an adic space covered by open affinoids
-  `Spa(A, A⁺)` for which `Q` holds for the identity of `(A, A⁺)` is target-locally `Q`.
+* {forward}`TauCeti.AdicSpace.targetLocally_mono`: a weaker property of morphisms of Huber pairs
+  gives a weaker target-local property, with the same neighbourhoods.
+* {forward}`TauCeti.AdicSpace.targetLocally_of_iSup_eq_top`: every target-local property descends
+  along open covers of the target.
+* {forward}`TauCeti.AdicSpace.targetLocally_presentationLimitPreAdicSpaceComap`: the morphism
+  $`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by a morphism of
+  Huber pairs satisfying $`Q` is target-locally $`Q`.
+* {forward}`TauCeti.AdicSpace.targetLocally_respectsIso`: every target-local property is invariant
+  under isomorphisms of the source and of the target.
+* {forward}`TauCeti.AdicSpace.targetLocally_id`: the identity of an adic space covered by open
+  affinoids $`\operatorname{Spa}(A, A^+)` for which $`Q` holds for the identity of $`(A, A^+)` is
+  target-locally $`Q`.
 
 ## Implementation notes
 
 The descent along open covers and the isomorphism-invariance proofs are adapted from those of the
-target-local predicate `TauCeti.PreAdicSpace.IsClosedImmersion`
-(`PreAdicSpace/ClosedImmersion/Basic.lean`, including `IsClosedImmersion.respectsIso`, and
-`PreAdicSpace/ClosedImmersion/Local.lean`, including `IsClosedImmersion.of_iSup_eq_top`).
+target-local predicate
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Basic")}`TauCeti.PreAdicSpace.IsClosedImmersion`
+({module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Basic`,
+including
+{name (scope := "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion")}`AlgebraicGeometry.IsClosedImmersion.respectsIso`,
+and {module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Local`,
+including
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Local")}`TauCeti.PreAdicSpace.IsClosedImmersion.of_iSup_eq_top`).
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.4, (1.4.4).
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §8.2, Definition 8.2.16.
 -/
 
@@ -72,12 +84,13 @@ namespace AdicSpace
 
 open PreAdicSpace ValuationSpectrum
 
-/-- A morphism `f : X ⟶ Y` of adic spaces is *target-locally `Q`*, for a property `Q` of morphisms
-of complete Hausdorff Huber pairs, when every point `y` of `Y` has an open neighbourhood `V`
-together with complete Hausdorff Huber pairs `(A, A⁺)` and `(B, B⁺)`, `Spa(B, B⁺)` having a sheaf
-as structure presheaf, a morphism `φ : (A, A⁺) → (B, B⁺)` satisfying `Q`, and isomorphisms
-identifying `Y` restricted to `V` with `Spa(A, A⁺)` and `X` restricted to `f⁻¹(V)` with
-`Spa(B, B⁺)`, under which `f` becomes the morphism induced by `φ`. -/
+/-- A morphism $`f : X \longrightarrow Y` of adic spaces is _target-locally $`Q`_, for a property
+$`Q` of morphisms of complete Hausdorff Huber pairs, when every point $`y` of {lean}`Y` has an open
+neighbourhood $`V` together with complete Hausdorff Huber pairs $`(A, A^+)` and $`(B, B^+)`,
+$`\operatorname{Spa}(B, B^+)` having a sheaf as structure presheaf, a morphism
+$`\varphi : (A, A^+) \to (B, B^+)` satisfying $`Q`, and isomorphisms identifying {lean}`Y`
+restricted to $`V` with $`\operatorname{Spa}(A, A^+)` and {lean}`X` restricted to $`f^{-1}(V)` with
+$`\operatorname{Spa}(B, B^+)`, under which {lean}`f` becomes the morphism induced by $`\varphi`. -/
 def targetLocally
     (Q : ∀ {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
       [CompleteSpace A] [T2Space A] [IsHuberRing A] {B : Type u} [CommRing B] [UniformSpace B]
@@ -113,7 +126,7 @@ variable {Q Q' : ∀ {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGro
   [IsHuberRing B] {S : Pair A} {T : Pair B}, Pair.Hom S T → Prop}
   {X Y : AdicSpace.{u}}
 
-/-- Unfolding lemma for `TauCeti.AdicSpace.targetLocally`. -/
+/-- Unfolding lemma for {name}`TauCeti.AdicSpace.targetLocally`. -/
 theorem targetLocally_iff (f : X ⟶ Y) : targetLocally Q f ↔
     ∀ y : Y.obj, ∃ (V : Opens Y.obj) (_ : y ∈ V) (A : Type u) (_ : CommRing A)
       (_ : UniformSpace A) (_ : IsUniformAddGroup A) (_ : IsTopologicalRing A)
@@ -138,8 +151,8 @@ theorem targetLocally_iff (f : X ⟶ Y) : targetLocally Q f ↔
           Y.obj.ofRestrict _ :=
   Iff.rfl
 
-/-- **Monotonicity**: if every morphism of Huber pairs satisfying `Q` satisfies `Q'`, then every
-target-locally `Q` morphism is target-locally `Q'`, with the same neighbourhoods. -/
+/-- *Monotonicity*: if every morphism of Huber pairs satisfying $`Q` satisfies $`Q'`, then every
+target-locally $`Q` morphism is target-locally $`Q'`, with the same neighbourhoods. -/
 theorem targetLocally_mono
     (h : ∀ {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
       [CompleteSpace A] [T2Space A] [IsHuberRing A] {B : Type u} [CommRing B] [UniformSpace B]
@@ -155,10 +168,10 @@ theorem targetLocally_mono
 
 /-! ### Descent along open covers of the target -/
 
-/-- **Target-local properties descend along open covers of the target**: if `Y` is covered by
-opens `V i` over which the restrictions `f⁻¹(V i) → V i` of `f` are target-locally `Q`, then `f` is
-target-locally `Q`. A neighbourhood supplied by a restriction is an open of `V i`, hence an open of
-`Y`, with the same preimage in `X`. -/
+/-- *Target-local properties descend along open covers of the target*: if {lean}`Y` is covered by
+opens $`V(i)` over which the restrictions $`f^{-1}(V i) \to V i` of {lean}`f` are target-locally
+$`Q`, then {lean}`f` is target-locally $`Q`. A neighbourhood supplied by a restriction is an open of
+$`V(i)`, hence an open of {lean}`Y`, with the same preimage in {lean}`X`. -/
 theorem targetLocally_of_iSup_eq_top {f : X ⟶ Y} {ι : Type*} (V : ι → Opens Y.obj)
     (hV : iSup V = ⊤)
     (hf : ∀ i, targetLocally Q
@@ -214,10 +227,10 @@ theorem targetLocally_of_iSup_eq_top {f : X ⟶ Y} {ι : Type*} (V : ι → Open
 
 /-! ### Affinoid morphisms, isomorphisms and identities -/
 
-/-- **Affinoid morphisms**: for a morphism of Huber pairs `φ : (A, A⁺) → (B, B⁺)` satisfying `Q`,
-between complete Hausdorff pairs whose adic spectra are adic spaces, the morphism
-`Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced by `φ` is target-locally `Q`, witnessed over the whole of
-`Spa(A, A⁺)`. -/
+/-- *Affinoid morphisms*: for a morphism of Huber pairs $`\varphi : (A, A^+) \to (B, B^+)`
+satisfying $`Q`, between complete Hausdorff pairs whose adic spectra are adic spaces, the morphism
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by {lean}`φ` is
+target-locally $`Q`, witnessed over the whole of $`\operatorname{Spa}(A, A^+)`. -/
 theorem targetLocally_presentationLimitPreAdicSpaceComap {A : Type u} [CommRing A]
     [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [CompleteSpace A] [T2Space A]
     [IsHuberRing A] {B : Type u} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
@@ -243,8 +256,8 @@ theorem targetLocally_presentationLimitPreAdicSpaceComap {A : Type u} [CommRing 
       PreAdicSpace.restrictTopIso_hom, ObjectProperty.homMk_hom]
     simp [← PreAdicSpace.restrictTopIso_hom]
 
-/-- Precomposing a target-locally `Q` morphism with an isomorphism gives a target-locally `Q`
-morphism: over the same neighbourhoods, `e` identifies the restrictions of the two sources. -/
+/-- Precomposing a target-locally $`Q` morphism with an isomorphism gives a target-locally $`Q`
+morphism: over the same neighbourhoods, {lean}`e` identifies the restrictions of the two sources. -/
 private theorem targetLocally_iso_hom_comp {X' : AdicSpace.{u}} (e : X' ≅ X) {f : X ⟶ Y}
     (hf : targetLocally Q f) : targetLocally Q (e.hom ≫ f) := by
   intro y
@@ -268,9 +281,9 @@ private theorem targetLocally_iso_hom_comp {X' : AdicSpace.{u}} (e : X' ≅ X) {
     restrictIso_hom_ofRestrict_assoc]
   simp [e']
 
-/-- Postcomposing a target-locally `Q` morphism with an isomorphism `e : Y ≅ Y'` gives a
-target-locally `Q` morphism: `e` carries the neighbourhoods of the definition to neighbourhoods in
-`Y'`, identifying the restrictions of `Y` and `Y'` to them. -/
+/-- Postcomposing a target-locally $`Q` morphism with an isomorphism $`e : Y \cong Y'` gives a
+target-locally $`Q` morphism: {lean}`e` carries the neighbourhoods of the definition to
+neighbourhoods in {lean}`Y'`, identifying the restrictions of {lean}`Y` and {lean}`Y'` to them. -/
 private theorem targetLocally_comp_iso_hom {Y' : AdicSpace.{u}} (e : Y ≅ Y') {f : X ⟶ Y}
     (hf : targetLocally Q f) : targetLocally Q (f ≫ e.hom) := by
   intro y
@@ -294,15 +307,16 @@ private theorem targetLocally_comp_iso_hom {Y' : AdicSpace.{u}} (e : Y ≅ Y') {
     (Opens.isOpenEmbedding _) hr, Category.assoc]
   simp [e', reassoc_of% hfac]
 
-/-- **Being target-locally `Q` is invariant under isomorphisms** of the source and of the target,
-for every property `Q` of morphisms of Huber pairs. -/
+/-- *Being target-locally $`Q` is invariant under isomorphisms* of the source and of the target,
+for every property $`Q` of morphisms of Huber pairs. -/
 instance targetLocally_respectsIso : MorphismProperty.RespectsIso (@targetLocally.{u} Q) :=
   MorphismProperty.RespectsIso.mk _ (fun e _ hf ↦ targetLocally_iso_hom_comp e hf)
     (fun e _ hf ↦ targetLocally_comp_iso_hom e hf)
 
-/-- **Identities**: if every point of `X` has an open neighbourhood `V ≅ Spa(A, A⁺)`, with
-`(A, A⁺)` complete and Hausdorff and `Q` holding for the identity of `(A, A⁺)`, then the identity
-of `X` is target-locally `Q`: over `V` it is the morphism induced by the identity of `(A, A⁺)`. -/
+/-- *Identities*: if every point of {lean}`X` has an open neighbourhood
+$`V \cong \operatorname{Spa}(A, A^+)`, with $`(A, A^+)` complete and Hausdorff and $`Q` holding for
+the identity of $`(A, A^+)`, then the identity of {lean}`X` is target-locally $`Q`: over $`V` it is
+the morphism induced by the identity of $`(A, A^+)`. -/
 theorem targetLocally_id
     (h : ∀ x : X.obj, ∃ (V : Opens X.obj) (_ : x ∈ V) (A : Type u) (_ : CommRing A)
       (_ : UniformSpace A) (_ : IsUniformAddGroup A) (_ : IsTopologicalRing A)

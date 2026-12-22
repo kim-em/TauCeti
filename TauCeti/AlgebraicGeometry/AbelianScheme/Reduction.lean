@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange
 public import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Reduction
 import TauCeti.AlgebraicGeometry.AbelianScheme.AbelianVariety
 
+set_option doc.verso true
+
 /-!
 # Reduction on the point groups of the fibres of an abelian scheme
 
@@ -21,9 +23,9 @@ torsion killed by an invertible integer.
 
 ## References
 
-* AxiomMath, *Mordell*, `Mordell/AbelianVariety/Reduction/Basic.lean` and
-  `Mordell/AbelianVariety/Reduction/Torsion.lean` at commit
-  `5678849972bbad0fb58362c61b553f413a33c86a`, for the reduction map and torsion statement.
+* AxiomMath, _Mordell_, Mordell/AbelianVariety/Reduction/Basic.lean and
+  Mordell/AbelianVariety/Reduction/Torsion.lean at commit
+  5678849972bbad0fb58362c61b553f413a33c86a, for the reduction map and torsion statement.
 -/
 
 public section
@@ -65,8 +67,8 @@ theorem baseChangeSectionMulEquiv_fractionRingReductionHom
   unfold fractionRingReductionHom
   exact MulEquiv.apply_symm_apply _ _
 
-/-- Reduction is injective on the `n`-torsion of the generic fibre when `n` is invertible in
-`R`. The point groups are those of the two base-changed abelian schemes. -/
+/-- Reduction is injective on the {lean}`n`-torsion of the generic fibre when {lean}`n` is
+invertible in {lean}`R`. The point groups are those of the two base-changed abelian schemes. -/
 theorem fractionRingReductionHom_injOn_pow_eq_one_of_isUnit
     [IsHausdorff (IsLocalRing.maximalIdeal R) R] {n : ℕ} (hn : IsUnit (n : R)) :
     Set.InjOn (A.fractionRingReductionHom K) {P | P ^ n = 1} := by

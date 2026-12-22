@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.Albanese
 import TauCeti.AlgebraicGeometry.AbelianVariety.MorphismGroup
 import TauCeti.AlgebraicGeometry.Rigidity.Relative
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational curves in abelian varieties
@@ -18,24 +21,29 @@ Every morphism from the native projective line over a field to an abelian variet
 constant. Consequently, every pointed morphism is the identity section, and the trivial
 abelian variety has the Albanese property for the projective line with any rational base point.
 
-For scaling `s`, rigidity makes the defect `(s ≫ f) * (pr₁ ≫ f)⁻¹` depend only on the Laurent
-parameter. The fixed section `[0 : 1]` makes that defect trivial. The dense orbit of `[1 : 1]`
-then determines `f` globally. The native rigidity theorem works over arbitrary fields, so
-no algebraic-closure descent is needed.
+For scaling $`s`, rigidity makes the defect $`(s \gg f) \cdot (pr_1 \gg f)^{-1}` depend only on the
+Laurent parameter. The fixed section $`[0 : 1]` makes that defect trivial. The dense orbit of
+$`[1 : 1]` then determines $`f` globally. The native rigidity theorem works over arbitrary fields,
+so no algebraic-closure descent is needed.
 
 ## Main declarations
 
-* `projectiveLine.eq_toUnit_comp`: a morphism equals its constant value at any rational point.
-* `projectiveLine.existsUnique_constant`: the unique constant through which a morphism factors.
-* `projectiveLine.eq_one_of_comp_eq_one`: a pointed morphism is trivial.
-* `projectiveLine.homEquiv_symm_map_comp_eq`: rational evaluations of a represented family over
-  the projective line have equal images in an abelian variety.
-* `AbelianVariety.isAlbanese_projectiveLine`: the trivial abelian variety is an Albanese variety.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.eq_toUnit_comp)}`projectiveLine.eq_toUnit_comp`:
+  a morphism equals its constant value at any rational point.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.existsUnique_constant)}`projectiveLine.existsUnique_constant`:
+  the unique constant through which a morphism factors.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.eq_one_of_comp_eq_one)}`projectiveLine.eq_one_of_comp_eq_one`:
+  a pointed morphism is trivial.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.homEquiv_symm_map_comp_eq)}`projectiveLine.homEquiv_symm_map_comp_eq`:
+  rational evaluations of a represented family over the projective line have equal images in an
+  abelian variety.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isAlbanese_projectiveLine)}`AbelianVariety.isAlbanese_projectiveLine`:
+  the trivial abelian variety is an Albanese variety.
 
 ## References
 
 * The Stacks Project, Tag 0BF6 (the rigidity lemma).
-* J. S. Milne, *Jacobian varieties*, Section 6 (the Albanese universal property).
+* J. S. Milne, _Jacobian varieties_, Section 6 (the Albanese universal property).
 -/
 
 public section
@@ -59,7 +67,7 @@ variable {k : Type u} [CommRing k]
 private noncomputable abbrev torusOver (k : Type u) [CommRing k] : Over (Spec (.of k)) :=
   Over.mk (scalingToBase k)
 
-/-- The section `[1 : 1]` as a morphism in the over category. -/
+/-- The section $`[1 : 1]` as a morphism in the over category. -/
 private noncomputable def oneOver (k : Type u) [CommRing k] :
     𝟙_ (Over (Spec (.of k))) ⟶ toOver k :=
   Over.homMk (polynomialPoint k (RingHom.id k) 1 1) (by

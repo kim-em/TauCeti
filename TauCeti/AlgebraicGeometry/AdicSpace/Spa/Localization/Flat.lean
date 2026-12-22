@@ -7,31 +7,35 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.PresentationIndependence
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of the comparison maps between rational localisations
 
-**Wedhorn's Proposition 8.30**: let `A` be a strongly noetherian Tate ring, and let
-`R(T'/s') ⊆ R(T/s)` be rational subsets of `Spa(A, A⁺)`. Then the comparison map
-`A⟨T/s⟩ → A⟨T'/s'⟩` of Proposition 8.2(1) is flat.
+*Wedhorn's Proposition 8.30*: let $`A` be a strongly noetherian Tate ring, and let
+$`R(T'/s') \subseteq R(T/s)` be rational subsets of $`\operatorname{Spa}(A, A^+)`. Then the
+comparison map $`A\langle T/s\rangle \to A\langle T'/s'\rangle` of Proposition 8.2(1) is flat.
 
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHom` proves this when `(T', s')` refines
-`(T, s)` syntactically. A containment of rational subsets reduces to that case. The common
-refinement `(T'', s s')`, with `T'' = (T ∪ {s}) · (T' ∪ {s'})`, presents
-`R(T/s) ∩ R(T'/s') = R(T'/s')` (`TauCeti.ValuationSpectrum.rationalSubset_inter`). So the
-comparison map is the restriction map `A⟨T/s⟩ → A⟨T''/(s s')⟩` of a refinement, followed by the
-presentation-independence isomorphism `A⟨T''/(s s')⟩ ≅ A⟨T'/s'⟩`. Both maps are continuous and
-compatible with the structure maps from `A`, so by the uniqueness in Proposition 8.2(1) their
-composite is the comparison map.
+{name}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHom` proves this when $`(T', s')` refines
+$`(T, s)` syntactically. A containment of rational subsets reduces to that case. The common
+refinement $`(T'', s s')`, with $`T'' = (T \cup \{s\}) \cdot (T' \cup \{s'\})`, presents
+$`R(T/s) \cap R(T'/s') = R(T'/s')` ({name}`TauCeti.ValuationSpectrum.rationalSubset_inter`). So the
+comparison map is the restriction map $`A\langle T/s\rangle \to A\langle T''/(s s')\rangle` of a
+refinement, followed by the presentation-independence isomorphism
+$`A\langle T''/(s s')\rangle \cong A\langle T'/s'\rangle`. Both maps are continuous and compatible
+with the structure maps from $`A`, so by the uniqueness in Proposition 8.2(1) their composite is the
+comparison map.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.flat_ringHomOfRationalSubsetSubset`: **Wedhorn's Proposition 8.30**,
-  for an arbitrary containment of rational subsets.
+* {forward}`TauCeti.ValuationSpectrum.flat_ringHomOfRationalSubsetSubset`: *Wedhorn's Proposition
+  8.30*, for an arbitrary containment of rational subsets.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 8.30 and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 8.30 and
   Proposition 8.2(1).
 -/
 
@@ -43,14 +47,15 @@ open TauCeti.Huber TauCeti.Huber.PairOfDefinition
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- **Wedhorn's Proposition 8.30.** Over a strongly noetherian Tate ring `A`, a containment
-`R(T'/s') ⊆ R(T/s)` of rational subsets induces a flat comparison map `A⟨T/s⟩ → A⟨T'/s'⟩`, the map
-`ringHomOfRationalSubsetSubset` of Proposition 8.2(1). The numerators `T` together with the
-denominator `s` must generate the unit ideal, which holds for every rational subset of a Tate ring.
-Nothing is asked of `(T', s')` beyond the standing hypothesis `HasDenominatorPower`.
+/-- *Wedhorn's Proposition 8.30.* Over a strongly noetherian Tate ring {lean}`A`, a containment
+$`R(T'/s') \subseteq R(T/s)` of rational subsets induces a flat comparison map
+$`A\langle T/s\rangle \to A\langle T'/s'\rangle`, the map {name}`ringHomOfRationalSubsetSubset` of
+Proposition 8.2(1). The numerators {lean}`T` together with the denominator {lean}`s` must generate
+the unit ideal, which holds for every rational subset of a Tate ring. Nothing is asked of
+$`(T', s')` beyond the standing hypothesis {name}`HasDenominatorPower`.
 
-When `(T', s')` refines `(T, s)` syntactically, this is
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHom`. -/
+When $`(T', s')` refines $`(T, s)` syntactically, this is
+{name}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHom`. -/
 theorem flat_ringHomOfRationalSubsetSubset [IsTateRing A] [IsStronglyNoetherian A]
     (P : PairOfDefinition A) (Aplus : Subring A) (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]

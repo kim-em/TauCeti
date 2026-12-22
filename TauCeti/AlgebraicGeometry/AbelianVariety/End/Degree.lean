@@ -16,15 +16,17 @@ import TauCeti.AlgebraicGeometry.LineBundle.BaseChange
 import TauCeti.AlgebraicGeometry.LineBundle.LocalRing
 import TauCeti.Data.Int.MulPred
 
+set_option doc.verso true
+
 /-!
 # Degree of multiplication on a one-dimensional abelian variety
 
 For an abelian variety of dimension one with an ample line-bundle class whose cube
-is trivial, multiplication by an integer `n` has degree `n²` in every
-characteristic. For nonzero `n`, the cubical pullback formula multiplies the Euler
-degree by `n²` and finite flat pullback multiplies it by the rank of the isogeny.
+is trivial, multiplication by an integer $`n` has degree $`n^2` in every
+characteristic. For nonzero $`n`, the cubical pullback formula multiplies the Euler
+degree by $`n^2` and finite flat pullback multiplies it by the rank of the isogeny.
 The ample class has positive degree, so these two factors agree and the
-scheme-theoretic `n`-torsion has rank `n²` over the ground field.
+scheme-theoretic $`n`-torsion has rank $`n^2` over the ground field.
 
 See [Stacks Project, Tag 0BFG](https://stacks.math.columbia.edu/tag/0BFG).
 -/

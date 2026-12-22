@@ -9,50 +9,59 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Adic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Complete.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.PairEquiv
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.GlueMorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms from an adic space into an affinoid spectrum
 
-Let `X` be an adic space and `(A, A⁺)` a complete Hausdorff Huber pair. A morphism
-`f : X ⟶ Spa(A, A⁺)` has a global-sections map `f^♯ : A → 𝒪_X(X)`
-(`TauCeti.ValuationSpectrum.presentationLimitAppTop`), which is continuous and carries `A⁺` into
-the integral sections `𝒪_X⁺(X)`; it determines `f` (`presentationLimitAppTop_injective`). This
-file proves the converse: every continuous ring map `A → 𝒪_X(X)` carrying `A⁺` into `𝒪_X⁺(X)` is
-`f^♯` for a morphism `f`. On an open affinoid `U ≅ Spa(B, B⁺)` the map gives a morphism of Huber
-pairs `(A, A⁺) → (B, B⁺)` and hence a morphism `U ⟶ Spa(A, A⁺)`; these agree on overlaps
-because morphisms into `Spa(A, A⁺)` from sheafy sources are determined by their global-sections
-maps, so they glue. Together this is the bijection `TauCeti.AdicSpace.homSpaEquiv`.
+Let $`X` be an adic space and $`(A, A^+)` a complete Hausdorff Huber pair. A morphism
+$`f : X \longrightarrow \operatorname{Spa}(A, A^+)` has a global-sections map
+$`f^\sharp : A \to \mathcal{O}_X(X)` ({name}`TauCeti.ValuationSpectrum.presentationLimitAppTop`),
+which is continuous and carries $`A^+` into the integral sections $`\mathcal{O}_X^+(X)`; it
+determines $`f`
+({name (full := TauCeti.ValuationSpectrum.presentationLimitAppTop_injective)}`presentationLimitAppTop_injective`).
+This file proves the converse: every continuous ring map $`A \to \mathcal{O}_X(X)` carrying $`A^+`
+into $`\mathcal{O}_X^+(X)` is $`f^\sharp` for a morphism $`f`. On an open affinoid
+$`U \cong \operatorname{Spa}(B, B^+)` the map gives a morphism of Huber pairs
+$`(A, A^+) \to (B, B^+)` and hence a morphism $`U \longrightarrow \operatorname{Spa}(A, A^+)`; these
+agree on overlaps because morphisms into $`\operatorname{Spa}(A, A^+)` from sheafy sources are
+determined by their global-sections maps, so they glue. Together this is the bijection
+{forward}`TauCeti.AdicSpace.homSpaEquiv`.
 
-No sheaf condition on `Spa(A, A⁺)` is needed.
+No sheaf condition on $`\operatorname{Spa}(A, A^+)` is needed.
 
-For degenerate targets the bijection gives everything: if `A` is discrete and isomorphic to `ℤ`,
-every adic space has exactly one morphism to `Spa(A, A⁺)`; if `A` is the zero ring, only the empty
-adic space has one, and it is unique.
+For degenerate targets the bijection gives everything: if $`A` is discrete and isomorphic to
+$`\mathbb{Z}`, every adic space has exactly one morphism to $`\operatorname{Spa}(A, A^+)`; if $`A`
+is the zero ring, only the empty adic space has one, and it is unique.
 
 ## Main definitions
 
-* `TauCeti.AdicSpace.homSpaEquiv`: morphisms `X ⟶ Spa(A, A⁺)` from an adic space correspond to
-  continuous ring maps `A → 𝒪_X(X)` carrying `A⁺` into `𝒪_X⁺(X)`.
-* `TauCeti.AdicSpace.uniqueHomSpaOfRingEquivInt`: the unique morphism to `Spa(ℤ, ℤ)`, for a
-  discrete `A` isomorphic to `ℤ`.
+* {forward}`TauCeti.AdicSpace.homSpaEquiv`: morphisms
+  $`X \longrightarrow \operatorname{Spa}(A, A^+)` from an adic space correspond to continuous ring
+  maps $`A \to \mathcal{O}_X(X)` carrying $`A^+` into $`\mathcal{O}_X^+(X)`.
+* {forward}`TauCeti.AdicSpace.uniqueHomSpaOfRingEquivInt`: the unique morphism to
+  $`\operatorname{Spa}(\mathbb{Z}, \mathbb{Z})`, for a discrete $`A` isomorphic to $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_presentationLimitAppTop_eq_of_iso`: the construction for a
-  source isomorphic to the spectrum `Spa(B, B⁺)` of a sheafy complete Hausdorff Huber pair.
-* `TauCeti.ValuationSpectrum.exists_presentationLimitAppTop_eq`: the construction for an adic
-  source, by gluing over the open affinoid subspaces.
-* `TauCeti.AdicSpace.homSpaEquiv_comp`: naturality in the source. Naturality in the Huber pair is
-  `TauCeti.ValuationSpectrum.presentationLimitAppTop_comp_pairComap`.
-* `TauCeti.AdicSpace.subsingleton_homSpa_of_intCast_surjective`: if `ℤ → A` is surjective,
-  morphisms to `Spa(A, A⁺)` are unique.
-* `TauCeti.AdicSpace.subsingleton_homSpa_of_subsingleton`,
-  `TauCeti.AdicSpace.nonempty_homSpa_iff_isEmpty_of_subsingleton`: morphisms to `Spa(0, 0)` are
-  unique, and exist exactly from the empty adic space.
+* {forward}`TauCeti.ValuationSpectrum.exists_presentationLimitAppTop_eq_of_iso`: the construction
+  for a source isomorphic to the spectrum $`\operatorname{Spa}(B, B^+)` of a sheafy complete
+  Hausdorff Huber pair.
+* {forward}`TauCeti.ValuationSpectrum.exists_presentationLimitAppTop_eq`: the construction for an
+  adic source, by gluing over the open affinoid subspaces.
+* {forward}`TauCeti.AdicSpace.homSpaEquiv_comp`: naturality in the source. Naturality in the Huber
+  pair is {name}`TauCeti.ValuationSpectrum.presentationLimitAppTop_comp_pairComap`.
+* {forward}`TauCeti.AdicSpace.subsingleton_homSpa_of_intCast_surjective`: if $`\mathbb{Z} \to A` is
+  surjective, morphisms to $`\operatorname{Spa}(A, A^+)` are unique.
+* {forward}`TauCeti.AdicSpace.subsingleton_homSpa_of_subsingleton`,
+  {forward}`TauCeti.AdicSpace.nonempty_homSpa_iff_isEmpty_of_subsingleton`: morphisms to
+  $`\operatorname{Spa}(0, 0)` are unique, and exist exactly from the empty adic space.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), 513–551, §2, Proposition 2.1(ii).
 -/
 
@@ -75,10 +84,11 @@ variable {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
   (P : PairOfDefinition A) (P' : PairOfDefinition B) (S : Pair A) (T : Pair B)
   (hS : P.ringOfDefinition ≤ S.plus) (hT : P'.ringOfDefinition ≤ T.plus)
 
-/-- **Morphisms from an affinoid into `Spa(A, A⁺)` from global sections.** If `X` is isomorphic to
-the spectrum of a complete Hausdorff Huber pair with sheafy structure presheaf, every continuous
-ring map `A → 𝒪_X(X)` carrying `A⁺` into `𝒪_X⁺(X)` is the global-sections map of a morphism
-`X ⟶ Spa(A, A⁺)`. -/
+/-- *Morphisms from an affinoid into $`\operatorname{Spa}(A, A^+)` from global sections.* If
+{lean}`X` is isomorphic to the spectrum of a complete Hausdorff Huber pair with sheafy structure
+presheaf, every continuous ring map $`A \to \mathcal{O}_X(X)` carrying $`A^+` into
+$`\mathcal{O}_X^+(X)` is the global-sections map of a morphism
+$`X \longrightarrow \operatorname{Spa}(A, A^+)`. -/
 theorem exists_presentationLimitAppTop_eq_of_iso {X : PreAdicSpace.{u}}
     (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa T.plus))
       (presentationLimitPresheaf P' T.plus))
@@ -109,10 +119,10 @@ theorem exists_presentationLimitAppTop_eq_of_iso {X : PreAdicSpace.{u}}
   rw [presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply, ← RingHom.comp_apply,
     ← PreAdicSpace.Hom.appTop_comp, Iso.hom_inv_id, PreAdicSpace.Hom.appTop_id, RingHom.id_apply]
 
-/-- **Morphisms from an adic space into an affinoid spectrum from global sections** (Huber 1994,
-Proposition 2.1(ii)): for an adic space `X` and a complete Hausdorff Huber pair `(A, A⁺)`, every
-continuous ring map `A → 𝒪_X(X)` carrying `A⁺` into `𝒪_X⁺(X)` is the global-sections map of a
-morphism `X ⟶ Spa(A, A⁺)`. -/
+/-- *Morphisms from an adic space into an affinoid spectrum from global sections* (Huber 1994,
+Proposition 2.1(ii)): for an adic space {lean}`X` and a complete Hausdorff Huber pair $`(A, A^+)`,
+every continuous ring map $`A \to \mathcal{O}_X(X)` carrying $`A^+` into $`\mathcal{O}_X^+(X)` is
+the global-sections map of a morphism $`X \longrightarrow \operatorname{Spa}(A, A^+)`. -/
 theorem exists_presentationLimitAppTop_eq {X : PreAdicSpace.{u}} (hX : PreAdicSpace.isAdic X)
     (φ : A →+* (X.toPresheafedSpace.presheaf.obj (Opposite.op ⊤)).obj) (hφ : Continuous φ)
     (hplus : ∀ a ∈ S.plus, φ a ∈ X.plusSubring ⊤) :
@@ -165,10 +175,10 @@ variable {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
   [IsTopologicalRing A] [CompleteSpace A] [T0Space A] [IsHuberRing A]
   (P : PairOfDefinition A) (S : Pair A) (hS : P.ringOfDefinition ≤ S.plus)
 
-/-- **Morphisms from an adic space into `Spa(A, A⁺)`** (Huber 1994, Proposition 2.1(ii)): for an
-adic space `X` and a complete Hausdorff Huber pair `(A, A⁺)`, morphisms `X ⟶ Spa(A, A⁺)`
-correspond bijectively to continuous ring maps `A → 𝒪_X(X)` carrying `A⁺` into `𝒪_X⁺(X)`, by
-taking global sections. -/
+/-- *Morphisms from an adic space into $`\operatorname{Spa}(A, A^+)`* (Huber 1994, Proposition
+2.1(ii)): for an adic space {lean}`X` and a complete Hausdorff Huber pair $`(A, A^+)`, morphisms
+$`X \longrightarrow \operatorname{Spa}(A, A^+)` correspond bijectively to continuous ring maps
+$`A \to \mathcal{O}_X(X)` carrying $`A^+` into $`\mathcal{O}_X^+(X)`, by taking global sections. -/
 noncomputable def homSpaEquiv (X : AdicSpace.{u}) :
     (X.obj ⟶ presentationLimitPreAdicSpace P S.plus
       S.isRingOfIntegralElements.isPowerBounded_of_mem hS) ≃
@@ -183,7 +193,7 @@ noncomputable def homSpaEquiv (X : AdicSpace.{u}) :
      fun φ ↦ (exists_presentationLimitAppTop_eq P S hS X.property φ.val φ.property.1
       φ.property.2).imp fun _ hf ↦ Subtype.ext hf⟩
 
-/-- The bijection `homSpaEquiv` is the global-sections map. -/
+/-- The bijection {name}`homSpaEquiv` is the global-sections map. -/
 @[simp]
 theorem coe_homSpaEquiv_apply (X : AdicSpace.{u})
     (f : X.obj ⟶ presentationLimitPreAdicSpace P S.plus
@@ -192,7 +202,8 @@ theorem coe_homSpaEquiv_apply (X : AdicSpace.{u})
       presentationLimitAppTop P S.plus S.isRingOfIntegralElements.isPowerBounded_of_mem hS f :=
   (rfl)
 
-/-- The global-sections map of the morphism corresponding to `φ` under `homSpaEquiv` is `φ`. -/
+/-- The global-sections map of the morphism corresponding to {lean}`φ` under {name}`homSpaEquiv` is
+{lean}`φ`. -/
 @[simp]
 theorem presentationLimitAppTop_homSpaEquiv_symm (X : AdicSpace.{u})
     (φ : {φ : A →+* (X.obj.toPresheafedSpace.presheaf.obj (Opposite.op ⊤)).obj //
@@ -201,8 +212,8 @@ theorem presentationLimitAppTop_homSpaEquiv_symm (X : AdicSpace.{u})
       ((homSpaEquiv P S hS X).symm φ) = φ.val := by
   rw [← coe_homSpaEquiv_apply, Equiv.apply_symm_apply]
 
-/-- **Naturality in the adic space**: precomposing with a morphism `h : W ⟶ X` of adic spaces
-composes the global-sections map with `h^♯`. -/
+/-- *Naturality in the adic space*: precomposing with a morphism $`h : W \longrightarrow X` of adic
+spaces composes the global-sections map with $`h^\sharp`. -/
 theorem homSpaEquiv_comp {W X : AdicSpace.{u}} (h : W ⟶ X)
     (f : X.obj ⟶ presentationLimitPreAdicSpace P S.plus
       S.isRingOfIntegralElements.isPowerBounded_of_mem hS) :
@@ -211,8 +222,9 @@ theorem homSpaEquiv_comp {W X : AdicSpace.{u}} (h : W ⟶ X)
       h.hom.appTop.comp (homSpaEquiv P S hS X f) :=
   presentationLimitAppTop_comp _ _ _ _ h.hom f
 
-/-- **Morphisms to `Spa(A, A⁺)` for a quotient of `ℤ`.** If the canonical ring map `ℤ → A` is
-surjective, every adic space has at most one morphism to `Spa(A, A⁺)`. -/
+/-- *Morphisms to $`\operatorname{Spa}(A, A^+)` for a quotient of $`\mathbb{Z}`.* If the canonical
+ring map $`\mathbb{Z} \to A` is surjective, every adic space has at most one morphism to
+$`\operatorname{Spa}(A, A^+)`. -/
 theorem subsingleton_homSpa_of_intCast_surjective (h : Function.Surjective (Int.castRingHom A))
     (X : AdicSpace.{u}) :
     Subsingleton (X.obj ⟶ presentationLimitPreAdicSpace P S.plus
@@ -220,8 +232,9 @@ theorem subsingleton_homSpa_of_intCast_surjective (h : Function.Surjective (Int.
   subsingleton_hom_presentationLimitPreAdicSpace_of_denseRange_intCast _ _ _ _ h.denseRange
     X.property.isSheafy
 
-/-- **Morphisms to `Spa(ℤ, ℤ)`**: if `A` is discrete and isomorphic to `ℤ` as a ring, every adic
-space has exactly one morphism to `Spa(A, A⁺)`. -/
+/-- *Morphisms to $`\operatorname{Spa}(\mathbb{Z}, \mathbb{Z})`*: if {lean}`A` is discrete and
+isomorphic to $`\mathbb{Z}` as a ring, every adic space has exactly one morphism to
+$`\operatorname{Spa}(A, A^+)`. -/
 @[instance_reducible]
 noncomputable def uniqueHomSpaOfRingEquivInt [DiscreteTopology A] (e : A ≃+* ℤ)
     (X : AdicSpace.{u}) :
@@ -235,15 +248,15 @@ noncomputable def uniqueHomSpaOfRingEquivInt [DiscreteTopology A] (e : A ≃+* �
     ⟨(Int.castRingHom _).comp e.toRingHom, continuous_of_discreteTopology,
       fun a _ ↦ intCast_mem _ (e a)⟩
 
-/-- **Morphisms to `Spa(0, 0)` are unique.** If `A` is the zero ring, every adic space has at
-most one morphism to `Spa(A, A⁺)`. -/
+/-- *Morphisms to $`\operatorname{Spa}(0, 0)` are unique.* If {lean}`A` is the zero ring, every adic
+space has at most one morphism to $`\operatorname{Spa}(A, A^+)`. -/
 theorem subsingleton_homSpa_of_subsingleton [Subsingleton A] (X : AdicSpace.{u}) :
     Subsingleton (X.obj ⟶ presentationLimitPreAdicSpace P S.plus
       S.isRingOfIntegralElements.isPowerBounded_of_mem hS) :=
   subsingleton_homSpa_of_intCast_surjective P S hS (fun _ ↦ ⟨0, Subsingleton.elim _ _⟩) X
 
-/-- **Only the empty adic space maps to `Spa(0, 0)`**: if `A` is the zero ring, an adic space `X`
-has a morphism to `Spa(A, A⁺)` exactly when it is empty. -/
+/-- *Only the empty adic space maps to $`\operatorname{Spa}(0, 0)`*: if {lean}`A` is the zero ring,
+an adic space {lean}`X` has a morphism to $`\operatorname{Spa}(A, A^+)` exactly when it is empty. -/
 theorem nonempty_homSpa_iff_isEmpty_of_subsingleton [Subsingleton A] (X : AdicSpace.{u}) :
     Nonempty (X.obj ⟶ presentationLimitPreAdicSpace P S.plus
       S.isRingOfIntegralElements.isPowerBounded_of_mem hS) ↔ IsEmpty X.obj := by

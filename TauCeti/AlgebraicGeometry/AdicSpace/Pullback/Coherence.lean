@@ -9,46 +9,60 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Pullback.Affinoid
 public import TauCeti.RingTheory.Huber.TensorProduct.Coherence
 public import TauCeti.RingTheory.Huber.TensorProduct.Symmetry
 public import TauCeti.RingTheory.Huber.TensorProduct.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity, symmetry and unit of fibre products of adic spaces on affinoid charts
 
-Fibre products of adic spaces do not exist in general. For `f : X ⟶ S`, `g : Y ⟶ S` and
-`h : Z ⟶ S`, the two parenthesizations `(X ×_S Y) ×_S Z` and `X ×_S (Y ×_S Z)` of the ordered
-triple exist under the hypotheses of `TauCeti.AdicSpace.hasPullback_snd_comp` and
-`TauCeti.AdicSpace.hasPullback_fst_comp`. Whenever these composites exist, Mathlib's
-`pullbackAssoc f g g h`, `pullbackSymmetry f g` and `asIso (pullback.fst f (𝟙 S))` are the
-associativity, symmetry and unit isomorphisms. Each of them is determined by its composites with
-the projections to the factors (`pullback.hom_ext`), so two composites of these isomorphisms
-between the same existing fibre products agree as soon as they induce the same maps to the
-factors.
+Fibre products of adic spaces do not exist in general. For $`f : X \longrightarrow S`,
+$`g : Y \longrightarrow S` and $`h : Z \longrightarrow S`, the two parenthesizations
+$`(X \times_S Y) \times_S Z` and $`X \times_S (Y \times_S Z)` of the ordered triple exist under the
+hypotheses of
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Pullback.WeaklyFiniteType")}`TauCeti.AdicSpace.hasPullback_snd_comp`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Pullback.WeaklyFiniteType")}`TauCeti.AdicSpace.hasPullback_fst_comp`.
+Whenever these composites exist, Mathlib's $`\operatorname{pullbackAssoc}(f, g, g, h)`,
+$`\operatorname{pullbackSymmetry}(f, g)` and
+$`\operatorname{asIso}(\operatorname{pullback.fst}(f, \mathrm{id}_S))` are the associativity,
+symmetry and unit isomorphisms. Each of them is determined by its composites with the projections to
+the factors ({name (full := CategoryTheory.Limits.pullback.hom_ext)}`pullback.hom_ext`), so two
+composites of these isomorphisms between the same existing fibre products agree as soon as they
+induce the same maps to the factors.
 
 This file computes these isomorphisms on affinoid charts, where they are isomorphisms of the
-displayed `Spa` objects given by ring isomorphisms of completed tensor products. Since `Spa` is
-contravariant, the associator `Spa((B ⊗̂_A C) ⊗̂_A D) ≅ Spa(B ⊗̂_A (C ⊗̂_A D))` is `Spa` of the
-inverse ring associator (`TauCeti.AdicSpace.associatorAffinoid`), the comparison of the two chart
-squares `Spa(B ⊗̂_A C)` and `Spa(C ⊗̂_A B)` is `Spa` of the exchange of the two factors
-(`TauCeti.AdicSpace.affinoid_isoIsPullback_flip_hom`), and the right unitor
-`Spa(B ⊗̂_A A) ≅ Spa(B)` is `Spa` of the left coprojection, with inverse `Spa` of `b ⊗ a ↦ b·a`
-(`TauCeti.AdicSpace.rightUnitorAffinoid`). When the chart squares are pullback squares (for
-instance by `TauCeti.AdicSpace.affinoid_isPullback`), the projection formulas below identify
-these chart isomorphisms with the categorical comparisons above. The sheafiness of the second
-parenthesization and of the unit tensor follow from that of the first parenthesization and of
-`B` (`TauCeti.Huber.IsSheafyForEveryPresentation.completedTensor_comm`,
-`TauCeti.Huber.IsSheafyForEveryPresentation.completedTensor_assoc`,
-`TauCeti.Huber.IsSheafyForEveryPresentation.completedTensor_rightUnitor`).
+displayed $`\operatorname{Spa}` objects given by ring isomorphisms of completed tensor products.
+Since $`\operatorname{Spa}` is contravariant, the associator
+$`\operatorname{Spa}((B \mathbin{\hat\otimes}_A C) \mathbin{\hat\otimes}_A D) \cong \operatorname{Spa}(B \mathbin{\hat\otimes}_A (C \mathbin{\hat\otimes}_A D))`
+is $`\operatorname{Spa}` of the inverse ring associator
+({forward}`TauCeti.AdicSpace.associatorAffinoid`), the comparison of the two chart squares
+$`\operatorname{Spa}(B \mathbin{\hat\otimes}_A C)` and
+$`\operatorname{Spa}(C \mathbin{\hat\otimes}_A B)` is $`\operatorname{Spa}` of the exchange of the
+two factors ({forward}`TauCeti.AdicSpace.affinoid_isoIsPullback_flip_hom`), and the right unitor
+$`\operatorname{Spa}(B \mathbin{\hat\otimes}_A A) \cong \operatorname{Spa}(B)` is
+$`\operatorname{Spa}` of the left coprojection, with inverse $`\operatorname{Spa}` of
+$`b \otimes a \mapsto b\cdot a` ({forward}`TauCeti.AdicSpace.rightUnitorAffinoid`). When the chart
+squares are pullback squares (for instance by {name}`TauCeti.AdicSpace.affinoid_isPullback`), the
+projection formulas below identify these chart isomorphisms with the categorical comparisons above.
+The sheafiness of the second parenthesization and of the unit tensor follow from that of the first
+parenthesization and of $`B`
+({forward}`TauCeti.Huber.IsSheafyForEveryPresentation.completedTensor_comm`,
+{forward}`TauCeti.Huber.IsSheafyForEveryPresentation.completedTensor_assoc`,
+{forward}`TauCeti.Huber.IsSheafyForEveryPresentation.completedTensor_rightUnitor`).
 
 ## Main results
 
-* `TauCeti.AdicSpace.associatorAffinoid`, `TauCeti.AdicSpace.affinoid_isoIsPullback_flip_hom`,
-  `TauCeti.AdicSpace.rightUnitorAffinoid`: the chart formulas.
+* {forward}`TauCeti.AdicSpace.associatorAffinoid`,
+  {forward}`TauCeti.AdicSpace.affinoid_isoIsPullback_flip_hom`,
+  {forward}`TauCeti.AdicSpace.rightUnitorAffinoid`: the chart formulas.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, Proposition 3.7.
-* S. Morel, *Adic spaces*, §II.3.2, Proposition II.3.2.1.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.6, Theorem 8.56.
+* S. Morel, _Adic spaces_, §II.3.2, Proposition II.3.2.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.6, Theorem 8.56.
 -/
 
 public section
@@ -68,7 +82,7 @@ variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [
   [IsTopologicalRing A] [IsTopologicalRing B] [IsTopologicalRing C] [IsHuberRing B] [IsHuberRing C]
   [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
 
-/-- Exchanging the two factors preserves `IsSheafyForEveryPresentation` of a completed tensor
+/-- Exchanging the two factors preserves {name}`IsSheafyForEveryPresentation` of a completed tensor
 product of Huber pairs. -/
 theorem completedTensor_comm {T : Pair B} {U : Pair C}
     (h : IsSheafyForEveryPresentation (T.completedTensor A U).plus) :
@@ -90,7 +104,7 @@ variable {A B C D : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing
   [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)] [IsAdicHom (algebraMap A D)]
 
 /-- Reassociating an iterated completed tensor product of Huber pairs preserves
-`IsSheafyForEveryPresentation`. -/
+{name}`IsSheafyForEveryPresentation`. -/
 theorem completedTensor_assoc {T : Pair B} {U : Pair C} {V : Pair D}
     (h : IsSheafyForEveryPresentation ((T.completedTensor A U).completedTensor A V).plus) :
     IsSheafyForEveryPresentation (T.completedTensor A (U.completedTensor A V)).plus :=
@@ -106,8 +120,9 @@ variable {A B : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] 
   [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
   [CompleteSpace B] [T2Space B] [IsHuberRing B] [Algebra A B] [IsAdicHom (algebraMap A B)]
 
-/-- If `A⁺` maps into `B⁺`, then `(B, B⁺) ⊗̂_A (A, A⁺)` satisfies `IsSheafyForEveryPresentation`
-whenever `(B, B⁺)` does, since the right unitor identifies the two pairs. -/
+/-- If $`A^+` maps into $`B^+`, then $`(B, B^+) \mathbin{\hat\otimes}_A (A, A^+)` satisfies
+{name}`IsSheafyForEveryPresentation` whenever $`(B, B^+)` does, since the right unitor identifies
+the two pairs. -/
 theorem completedTensor_rightUnitor {T : Pair B} (h : IsSheafyForEveryPresentation T.plus)
     (S : Pair A) (hplus : ∀ a ∈ S.plus, algebraMap A B a ∈ T.plus) :
     IsSheafyForEveryPresentation (T.completedTensor A S).plus :=
@@ -136,9 +151,11 @@ variable {A B C : Type u}
   [CompleteSpace C] [T0Space C] [IsHuberRing C]
   [Algebra A B] [Algebra A C] [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
 
-/-- **Symmetry on affinoid charts**: the comparison of the two affinoid fibre product squares
-`Spa((B, B⁺) ⊗̂_A (C, C⁺))` and `Spa((C, C⁺) ⊗̂_A (B, B⁺))` of `Spa(B, B⁺)` and `Spa(C, C⁺)` over
-`Spa(A, A⁺)` is `Spa` of the exchange of the two tensor factors. -/
+/-- *Symmetry on affinoid charts*: the comparison of the two affinoid fibre product squares
+$`\operatorname{Spa}((B, B^+) \mathbin{\hat\otimes}_A (C, C^+))` and
+$`\operatorname{Spa}((C, C^+) \mathbin{\hat\otimes}_A (B, B^+))` of $`\operatorname{Spa}(B, B^+)`
+and $`\operatorname{Spa}(C, C^+)` over $`\operatorname{Spa}(A, A^+)` is $`\operatorname{Spa}` of the
+exchange of the two tensor factors. -/
 theorem affinoid_isoIsPullback_flip_hom {S : Pair A} {T : Pair B} {U : Pair C}
     (hS : IsSheafyForEveryPresentation S.plus) (hT : IsSheafyForEveryPresentation T.plus)
     (hU : IsSheafyForEveryPresentation U.plus)
@@ -162,8 +179,10 @@ variable {A B : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] 
   [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
   [CompleteSpace B] [T2Space B] [IsHuberRing B] [Algebra A B] [IsAdicHom (algebraMap A B)]
 
-/-- **Right unitor on affinoid charts**: `Spa((B, B⁺) ⊗̂_A (A, A⁺)) ≅ Spa(B, B⁺)` is `Spa` of the
-left coprojection, with inverse `Spa` of the multiplication `b ⊗ a ↦ b·a`. -/
+/-- *Right unitor on affinoid charts*:
+$`\operatorname{Spa}((B, B^+) \mathbin{\hat\otimes}_A (A, A^+)) \cong \operatorname{Spa}(B, B^+)` is
+$`\operatorname{Spa}` of the left coprojection, with inverse $`\operatorname{Spa}` of the
+multiplication $`b \otimes a \mapsto b\cdot a`. -/
 noncomputable def rightUnitorAffinoid (S : Pair A) {T : Pair B}
     (hT : IsSheafyForEveryPresentation T.plus)
     (hplus : ∀ a ∈ S.plus, algebraMap A B a ∈ T.plus) :
@@ -175,7 +194,7 @@ noncomputable def rightUnitorAffinoid (S : Pair A) {T : Pair B}
   inv_hom_id := by
     rw [← comapOfPair_comp, Pair.completedTensor.rightUnitorHom_comp_inl, comapOfPair_id]
 
-/-- The affinoid right unitor is `Spa` of the left coprojection. -/
+/-- The affinoid right unitor is $`\operatorname{Spa}` of the left coprojection. -/
 @[simp]
 theorem rightUnitorAffinoid_hom (S : Pair A) {T : Pair B}
     (hT : IsSheafyForEveryPresentation T.plus)
@@ -183,7 +202,8 @@ theorem rightUnitorAffinoid_hom (S : Pair A) {T : Pair B}
     (rightUnitorAffinoid S hT hplus).hom = comapOfPair hT _ (Pair.completedTensor.inl A T S) :=
   (rfl)
 
-/-- The inverse affinoid right unitor is `Spa` of the multiplication `b ⊗ a ↦ b·a`. -/
+/-- The inverse affinoid right unitor is $`\operatorname{Spa}` of the multiplication
+$`b \otimes a \mapsto b\cdot a`. -/
 @[simp]
 theorem rightUnitorAffinoid_inv (S : Pair A) {T : Pair B}
     (hT : IsSheafyForEveryPresentation T.plus)
@@ -192,8 +212,9 @@ theorem rightUnitorAffinoid_inv (S : Pair A) {T : Pair B}
       comapOfPair _ hT (Pair.completedTensor.rightUnitorHom S T hplus) :=
   (rfl)
 
-/-- The inverse affinoid right unitor composed with the second projection is the structure
-morphism `Spa(B, B⁺) ⟶ Spa(A, A⁺)`, as for the unit `(𝟙, f)` of a general fibre product. -/
+/-- The inverse affinoid right unitor composed with the second projection is the structure morphism
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)`, as for the unit $`(𝟙, f)`
+of a general fibre product. -/
 @[reassoc]
 theorem rightUnitorAffinoid_inv_comp_inr {S : Pair A} {T : Pair B}
     (hS : IsSheafyForEveryPresentation S.plus) (hT : IsSheafyForEveryPresentation T.plus)
@@ -217,10 +238,11 @@ variable {A B C D : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing
   [Algebra A B] [Algebra A C] [Algebra A D]
   [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)] [IsAdicHom (algebraMap A D)]
 
-/-- **Associativity on affinoid charts**: the associator
-`Spa(((B, B⁺) ⊗̂_A (C, C⁺)) ⊗̂_A (D, D⁺)) ≅ Spa((B, B⁺) ⊗̂_A ((C, C⁺) ⊗̂_A (D, D⁺)))` is `Spa` of
-the inverse ring associator `b ⊗ (c ⊗ d) ↦ (b ⊗ c) ⊗ d`; its inverse is `Spa` of the ring
-associator. -/
+/-- *Associativity on affinoid charts*: the associator
+$`\operatorname{Spa}(((B, B^+) \mathbin{\hat\otimes}_A (C, C^+)) \mathbin{\hat\otimes}_A (D, D^+)) \cong \operatorname{Spa}((B, B^+) \mathbin{\hat\otimes}_A ((C, C^+) \mathbin{\hat\otimes}_A (D, D^+)))`
+is $`\operatorname{Spa}` of the inverse ring associator
+$`b \otimes (c \otimes d) \mapsto (b \otimes c) \otimes d`; its inverse is $`\operatorname{Spa}` of
+the ring associator. -/
 noncomputable def associatorAffinoid (T : Pair B) (U : Pair C) (V : Pair D)
     (hTU_V : IsSheafyForEveryPresentation ((T.completedTensor A U).completedTensor A V).plus) :
     ofPair _ hTU_V ≅ ofPair _ hTU_V.completedTensor_assoc where
@@ -231,7 +253,7 @@ noncomputable def associatorAffinoid (T : Pair B) (U : Pair C) (V : Pair D)
   inv_hom_id := by
     rw [← comapOfPair_comp, Pair.completedTensor.assocHom_comp_assocSymmHom, comapOfPair_id]
 
-/-- The affinoid associator is `Spa` of the inverse ring associator. -/
+/-- The affinoid associator is $`\operatorname{Spa}` of the inverse ring associator. -/
 @[simp]
 theorem associatorAffinoid_hom (T : Pair B) (U : Pair C) (V : Pair D)
     (hTU_V : IsSheafyForEveryPresentation ((T.completedTensor A U).completedTensor A V).plus) :
@@ -239,7 +261,7 @@ theorem associatorAffinoid_hom (T : Pair B) (U : Pair C) (V : Pair D)
       comapOfPair _ hTU_V (Pair.completedTensor.assocSymmHom A T U V) :=
   (rfl)
 
-/-- The inverse affinoid associator is `Spa` of the ring associator. -/
+/-- The inverse affinoid associator is $`\operatorname{Spa}` of the ring associator. -/
 @[simp]
 theorem associatorAffinoid_inv (T : Pair B) (U : Pair C) (V : Pair D)
     (hTU_V : IsSheafyForEveryPresentation ((T.completedTensor A U).completedTensor A V).plus) :
@@ -256,7 +278,7 @@ variable {T : Pair B} {U : Pair C} {V : Pair D}
   (hUV : IsSheafyForEveryPresentation (U.completedTensor A V).plus)
   (hTU_V : IsSheafyForEveryPresentation ((T.completedTensor A U).completedTensor A V).plus)
 
-/-- The affinoid associator preserves the projection to `Spa(B, B⁺)`. -/
+/-- The affinoid associator preserves the projection to $`\operatorname{Spa}(B, B^+)`. -/
 @[reassoc]
 theorem associatorAffinoid_hom_inl :
     (associatorAffinoid T U V hTU_V).hom ≫
@@ -267,7 +289,7 @@ theorem associatorAffinoid_hom_inl :
   simp only [associatorAffinoid_hom, ← comapOfPair_comp,
     Pair.completedTensor.assocSymmHom_comp_inl]
 
-/-- The affinoid associator preserves the projection to `Spa(C, C⁺)`. -/
+/-- The affinoid associator preserves the projection to $`\operatorname{Spa}(C, C^+)`. -/
 @[reassoc]
 theorem associatorAffinoid_hom_inr_inl :
     (associatorAffinoid T U V hTU_V).hom ≫
@@ -279,7 +301,7 @@ theorem associatorAffinoid_hom_inr_inl :
   simp only [associatorAffinoid_hom, ← comapOfPair_comp,
     Pair.completedTensor.assocSymmHom_comp_inr_comp_inl]
 
-/-- The affinoid associator preserves the projection to `Spa(D, D⁺)`. -/
+/-- The affinoid associator preserves the projection to $`\operatorname{Spa}(D, D^+)`. -/
 @[reassoc]
 theorem associatorAffinoid_hom_inr_inr :
     (associatorAffinoid T U V hTU_V).hom ≫

@@ -8,17 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.QuasiInverse
 public import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic
 
+set_option doc.verso true
+
 /-!
 # Torsion of isogenies
 
-An isogeny `f : A ⟶ B` of abelian varieties whose degree is prime to `n` restricts to an
-isomorphism `A[n] ≅ B[n]` of `n`-torsion group schemes. The quasi-inverse `g` with
-`f ≫ g = [deg f]` and `g ≫ f = [deg f]` inverts `f` on the `n`-torsion up to multiplication by
-`deg f`, which is invertible there.
+An isogeny $`f : A \longrightarrow B` of abelian varieties whose degree is prime to $`n` restricts
+to an isomorphism $`A[n] \cong B[n]` of $`n`-torsion group schemes. The quasi-inverse $`g` with
+$`f \gg g = [\deg f]` and $`g \gg f = [\deg f]` inverts $`f` on the $`n`-torsion up to
+multiplication by $`\deg f`, which is invertible there.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (2008), Chapter I, Remark 8.6 and §10.
+* J. S. Milne, _Abelian Varieties_ (2008), Chapter I, Remark 8.6 and §10.
 -/
 
 public section
@@ -31,7 +33,7 @@ universe u
 
 variable {K : Type u} [Field K] {A B : AbelianVariety K}
 
-/-- **An isogeny of degree prime to `n` is an isomorphism on the `n`-torsion.** -/
+/-- *An isogeny of degree prime to {lean}`n` is an isomorphism on the {lean}`n`-torsion.* -/
 theorem IsIsogeny.isIso_torsionMap {f : A ⟶ B} (hf : IsIsogeny f) {n : ℤ}
     (hn : IsCoprime (deg f : ℤ) n) : IsIso (GroupScheme.torsionMap f.hom n) := by
   obtain ⟨g, hfg, hgf⟩ := hf.exists_comp_eq_mulBy_deg
@@ -39,8 +41,8 @@ theorem IsIsogeny.isIso_torsionMap {f : A ⟶ B} (hf : IsIsogeny f) {n : ℤ}
   · rw [← InducedCategory.comp_hom, hfg, intCast_asHom_eq_mulBy_hom]
   · rw [← InducedCategory.comp_hom, hgf, intCast_asHom_eq_mulBy_hom]
 
-/-- The isomorphism `A[n] ≅ B[n]` of `n`-torsion group schemes induced by an isogeny of degree
-prime to `n`. -/
+/-- The isomorphism $`A[n] \cong B[n]` of {lean}`n`-torsion group schemes induced by an isogeny of
+degree prime to {lean}`n`. -/
 noncomputable def IsIsogeny.torsionIso {f : A ⟶ B} (hf : IsIsogeny f) {n : ℤ}
     (hn : IsCoprime (deg f : ℤ) n) :
     (GroupScheme.torsion (CommGrp.mk A.toOver) n).X ≅
@@ -48,8 +50,8 @@ noncomputable def IsIsogeny.torsionIso {f : A ⟶ B} (hf : IsIsogeny f) {n : ℤ
   have := hf.isIso_torsionMap hn
   asIso (GroupScheme.torsionMap f.hom n)
 
-/-- The isomorphism induced by an isogeny of degree prime to `n` is its restriction to the
-`n`-torsion. -/
+/-- The isomorphism induced by an isogeny of degree prime to {lean}`n` is its restriction to the
+{lean}`n`-torsion. -/
 @[simp]
 theorem IsIsogeny.torsionIso_hom {f : A ⟶ B} (hf : IsIsogeny f) {n : ℤ}
     (hn : IsCoprime (deg f : ℤ) n) : (hf.torsionIso hn).hom = GroupScheme.torsionMap f.hom n :=

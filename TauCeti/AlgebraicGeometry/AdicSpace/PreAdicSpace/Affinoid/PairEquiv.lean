@@ -7,46 +7,54 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Comap
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.HuberPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of affinoid pre-adic spaces and morphisms of Huber pairs
 
-For Huber pairs `S = (A, A⁺)` and `T = (B, B⁺)` with compatible pairs of definition and a sheafy
-structure presheaf on `Spa(B, B⁺)`, a morphism of Huber pairs `φ : (A, A⁺) → (B, B⁺)` induces a
-morphism of pre-adic spaces `Spa(B, B⁺) ⟶ Spa(A, A⁺)`
-(`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap`). When `A` and `B` are complete
-and Hausdorff, pullback on global sections (`TauCeti.ValuationSpectrum.presentationLimitHomPairHom`)
-is its two-sided inverse, giving Huber's contravariant bijection between morphisms of affinoid adic
-spaces and morphisms of complete Hausdorff Huber pairs
-(`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceHomEquiv`).
+For Huber pairs $`S = (A, A^+)` and $`T = (B, B^+)` with compatible pairs of definition and a sheafy
+structure presheaf on $`\operatorname{Spa}(B, B^+)`, a morphism of Huber pairs
+$`\varphi : (A, A^+) \to (B, B^+)` induces a morphism of pre-adic spaces
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)`
+({forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap`). When $`A` and $`B`
+are complete and Hausdorff, pullback on global sections
+({name}`TauCeti.ValuationSpectrum.presentationLimitHomPairHom`) is its two-sided inverse, giving
+Huber's contravariant bijection between morphisms of affinoid adic spaces and morphisms of complete
+Hausdorff Huber pairs ({forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceHomEquiv`).
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap`: the morphism
-  `Spa(B, B⁺) ⟶ Spa(A, A⁺)` of pre-adic spaces induced by a morphism of Huber pairs.
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceHomEquiv`: for complete Hausdorff `A` and
-  `B` with sheafy `Spa(B, B⁺)`, the equivalence `(Spa(B, B⁺) ⟶ Spa(A, A⁺)) ≃ Pair.Hom S T`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap`: the morphism
+  $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` of pre-adic spaces induced by a
+  morphism of Huber pairs.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceHomEquiv`: for complete Hausdorff
+  $`A` and $`B` with sheafy $`\operatorname{Spa}(B, B^+)`, the equivalence
+  $`(\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)) \simeq \operatorname{Hom}(S, T)`
+  (with $`\operatorname{Hom}(S, T)` given by {name}`TauCeti.Huber.Pair.Hom`).
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap_id`,
-  `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap_comp`: contravariant
-  functoriality with respect to `Pair.Hom.id` and `Pair.Hom.comp`.
-* `TauCeti.ValuationSpectrum.presentationLimitHomPairHom_presentationLimitPreAdicSpacePairComap`,
-  `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap_presentationLimitHomPairHom`:
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap_id`,
+  {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap_comp`: contravariant
+  functoriality with respect to {name (full := TauCeti.Huber.Pair.Hom.id)}`Pair.Hom.id` and
+  {name (full := TauCeti.Huber.Pair.Hom.comp)}`Pair.Hom.comp`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitHomPairHom_presentationLimitPreAdicSpacePairComap`,
+  {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap_presentationLimitHomPairHom`:
   the two inverse identities for complete Hausdorff Huber pairs.
-* `TauCeti.ValuationSpectrum.presentationLimitAppTop_pairComap`,
-  `TauCeti.ValuationSpectrum.presentationLimitAppTop_comp_pairComap`: the global-sections map of
-  the induced morphism, and naturality of global-sections maps in the Huber pair.
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace_hom_ext_pairHom`: morphisms between
-  complete Hausdorff affinoid spectra with sheafy source are determined by their induced morphism of
-  Huber pairs.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitAppTop_pairComap`,
+  {forward}`TauCeti.ValuationSpectrum.presentationLimitAppTop_comp_pairComap`: the global-sections
+  map of the induced morphism, and naturality of global-sections maps in the Huber pair.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace_hom_ext_pairHom`: morphisms
+  between complete Hausdorff affinoid spectra with sheafy source are determined by their induced
+  morphism of Huber pairs.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, Proposition 2.1(i).
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1, Theorem 8.12.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1, Theorem 8.12.
 -/
 
 public section
@@ -65,10 +73,11 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
   {B : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
   {C : Type u} [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsHuberRing C]
 
-/-- The morphism `Spa(B, B⁺) ⟶ Spa(A, A⁺)` of pre-adic spaces induced by a morphism of Huber pairs
-`φ : (A, A⁺) → (B, B⁺)`, for compatible pairs of definition `P` and `P'` when the structure
-presheaf of `Spa(B, B⁺)` is a sheaf. Neither completeness of `A` or `B` nor a sheaf condition on
-`Spa(A, A⁺)` is required. -/
+/-- The morphism $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` of pre-adic spaces
+induced by a morphism of Huber pairs $`\varphi : (A, A^+) \to (B, B^+)`, for compatible pairs of
+definition {lean}`P` and {lean}`P'` when the structure presheaf of $`\operatorname{Spa}(B, B^+)` is
+a sheaf. Neither completeness of {lean}`A` or {lean}`B` nor a sheaf condition on
+$`\operatorname{Spa}(A, A^+)` is required. -/
 noncomputable def presentationLimitPreAdicSpacePairComap
     (P : PairOfDefinition A) (P' : PairOfDefinition B) {S : Pair A} {T : Pair B}
     (hS : P.ringOfDefinition ≤ S.plus) (hT : P'.ringOfDefinition ≤ T.plus)
@@ -83,7 +92,7 @@ noncomputable def presentationLimitPreAdicSpacePairComap
     S.isRingOfIntegralElements.isPowerBounded_of_mem
     T.isRingOfIntegralElements.isPowerBounded_of_mem hS hT hsheaf
 
-/-- Unfolding lemma for `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap`. -/
+/-- Unfolding lemma for {name}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpacePairComap`. -/
 theorem presentationLimitPreAdicSpacePairComap_def
     (P : PairOfDefinition A) (P' : PairOfDefinition B) {S : Pair A} {T : Pair B}
     (hS : P.ringOfDefinition ≤ S.plus) (hT : P'.ringOfDefinition ≤ T.plus)
@@ -96,7 +105,7 @@ theorem presentationLimitPreAdicSpacePairComap_def
         T.isRingOfIntegralElements.isPowerBounded_of_mem hS hT hsheaf :=
   (rfl)
 
-/-- On points, `presentationLimitPreAdicSpacePairComap` acts as `Pair.Hom.spaComap`. -/
+/-- On points, {name}`presentationLimitPreAdicSpacePairComap` acts as {name}`Pair.Hom.spaComap`. -/
 theorem presentationLimitPreAdicSpacePairComap_base_apply
     (P : PairOfDefinition A) (P' : PairOfDefinition B) {S : Pair A} {T : Pair B}
     (hS : P.ringOfDefinition ≤ S.plus) (hT : P'.ringOfDefinition ≤ T.plus)
@@ -113,7 +122,8 @@ theorem presentationLimitPreAdicSpacePairComap_base_apply
       T.isRingOfIntegralElements.isPowerBounded_of_mem hS hT hsheaf x).trans
       (Pair.Hom.spaComap_val φ x).symm
 
-/-- The continuous map underlying `presentationLimitPreAdicSpacePairComap` is `spaComapTopHom`. -/
+/-- The continuous map underlying {name}`presentationLimitPreAdicSpacePairComap` is
+{name}`spaComapTopHom`. -/
 theorem presentationLimitPreAdicSpacePairComap_base (P : PairOfDefinition A)
     (P' : PairOfDefinition B) {S : Pair A} {T : Pair B} (hS : P.ringOfDefinition ≤ S.plus)
     (hT : P'.ringOfDefinition ≤ T.plus)
@@ -124,7 +134,8 @@ theorem presentationLimitPreAdicSpacePairComap_base (P : PairOfDefinition A)
   rw [presentationLimitPreAdicSpacePairComap_def, presentationLimitPreAdicSpaceComap_toHom,
     presentationLimitPresheafedSpaceComap_base]
 
-/-- The identity morphism of a Huber pair induces the identity morphism of `Spa(A, A⁺)`. -/
+/-- The identity morphism of a Huber pair induces the identity morphism of
+$`\operatorname{Spa}(A, A^+)`. -/
 @[simp]
 theorem presentationLimitPreAdicSpacePairComap_id
     (P : PairOfDefinition A) {S : Pair A} (hS : P.ringOfDefinition ≤ S.plus)
@@ -137,7 +148,7 @@ theorem presentationLimitPreAdicSpacePairComap_id
   exact presentationLimitPreAdicSpaceComap_id
     S.isRingOfIntegralElements.isPowerBounded_of_mem hS hsheaf
 
-/-- Contravariant functoriality of `presentationLimitPreAdicSpacePairComap` with respect to
+/-- Contravariant functoriality of {name}`presentationLimitPreAdicSpacePairComap` with respect to
 composition of morphisms of Huber pairs. -/
 @[reassoc]
 theorem presentationLimitPreAdicSpacePairComap_comp
@@ -164,9 +175,9 @@ theorem presentationLimitPreAdicSpacePairComap_comp
     T.isRingOfIntegralElements.isPowerBounded_of_mem
     U.isRingOfIntegralElements.isPowerBounded_of_mem hS hT hU hsheafT hsheafU
 
-/-- For a Huber pair `(A, A⁺)` whose structure presheaf is a sheaf, any two compatible pairs of
+/-- For a Huber pair $`(A, A^+)` whose structure presheaf is a sheaf, any two compatible pairs of
 definition yield canonically isomorphic presentation-limit pre-adic spaces via the morphisms
-induced by `Pair.Hom.id`. -/
+induced by {name}`Pair.Hom.id`. -/
 noncomputable def presentationLimitPreAdicSpacePairChangeIso
     (P P' : PairOfDefinition A) {S : Pair A}
     (hP : P.ringOfDefinition ≤ S.plus) (hP' : P'.ringOfDefinition ≤ S.plus)
@@ -225,9 +236,9 @@ variable {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
   (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa T.plus))
     (presentationLimitPresheaf P' T.plus))
 
-/-- **Pullback on global sections recovers the morphism of Huber pairs**: for complete Hausdorff
-`A` and `B` and sheafy `Spa(B, B⁺)`, recovering the pair morphism from the pre-adic morphism
-induced by `φ : (A, A⁺) → (B, B⁺)` gives back `φ`. -/
+/-- *Pullback on global sections recovers the morphism of Huber pairs*: for complete Hausdorff
+{lean}`A` and {lean}`B` and sheafy $`\operatorname{Spa}(B, B^+)`, recovering the pair morphism from
+the pre-adic morphism induced by $`\varphi : (A, A^+) \to (B, B^+)` gives back {lean}`φ`. -/
 @[simp]
 theorem presentationLimitHomPairHom_presentationLimitPreAdicSpacePairComap (φ : Pair.Hom S T) :
     presentationLimitHomPairHom P P' S T hS hT
@@ -239,8 +250,10 @@ theorem presentationLimitHomPairHom_presentationLimitPreAdicSpacePairComap (φ :
     P' T.plus T.isRingOfIntegralElements.isPowerBounded_of_mem hT
     φ.toRingHom φ.continuous_toRingHom φ.map_mem_plus hsheaf
 
-/-- The global-sections map of the morphism `Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced by a morphism of
-Huber pairs `χ` is `χ` followed by the identification of `B` with the global sections. -/
+/-- The global-sections map of the morphism
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` induced by a morphism of Huber pairs
+{lean}`χ` is {lean}`χ` followed by the identification of {lean}`B` with the global sections.
+-/
 @[simp]
 theorem presentationLimitAppTop_pairComap (χ : Pair.Hom S T) :
     presentationLimitAppTop P S.plus S.isRingOfIntegralElements.isPowerBounded_of_mem hS
@@ -256,8 +269,9 @@ theorem presentationLimitAppTop_pairComap (χ : Pair.Hom S T) :
   exact (presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply P' T.plus
     T.isRingOfIntegralElements.isPowerBounded_of_mem hT _).symm
 
-/-- **Naturality in the Huber pair**: composing a morphism `f : X ⟶ Spa(B, B⁺)` with the
-morphism induced by `χ : (A, A⁺) → (B, B⁺)` precomposes the global-sections map with `χ`. -/
+/-- *Naturality in the Huber pair*: composing a morphism $`f : X \to \operatorname{Spa}(B, B^+)`
+with the morphism induced by $`\chi : (A, A^+) \to (B, B^+)` precomposes the global-sections map
+with {lean}`χ`. -/
 theorem presentationLimitAppTop_comp_pairComap {X : PreAdicSpace.{u}} (χ : Pair.Hom S T)
     (f : X ⟶ presentationLimitPreAdicSpace P' T.plus
       T.isRingOfIntegralElements.isPowerBounded_of_mem hT) :
@@ -268,9 +282,10 @@ theorem presentationLimitAppTop_comp_pairComap {X : PreAdicSpace.{u}} (χ : Pair
   rw [presentationLimitAppTop_comp, presentationLimitAppTop_pairComap,
     presentationLimitAppTop_eq_appTop_comp, RingHom.comp_assoc]
 
-/-- **Every morphism into a complete Hausdorff affinoid spectrum is induced by its pair morphism**:
-for complete Hausdorff `A` and `B` and sheafy `Spa(B, B⁺)`, a pre-adic morphism
-`f : Spa(B, B⁺) ⟶ Spa(A, A⁺)` equals the morphism induced by `presentationLimitHomPairHom`. -/
+/-- *Every morphism into a complete Hausdorff affinoid spectrum is induced by its pair morphism*:
+for complete Hausdorff {lean}`A` and {lean}`B` and sheafy $`\operatorname{Spa}(B, B^+)`, a pre-adic
+morphism $`f : \operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` equals the morphism
+induced by {name}`presentationLimitHomPairHom`. -/
 @[simp]
 theorem presentationLimitPreAdicSpacePairComap_presentationLimitHomPairHom
     (f : presentationLimitPreAdicSpace P' T.plus
@@ -295,8 +310,8 @@ theorem presentationLimitPreAdicSpacePairComap_presentationLimitHomPairHom
     P' T.plus T.isRingOfIntegralElements.isPowerBounded_of_mem hT hsheaf f hplus
 
 include hsheaf in
-/-- **Morphisms between complete Hausdorff affinoid spectra are determined by their pair
-morphisms**, provided the source spectrum is sheafy. -/
+/-- *Morphisms between complete Hausdorff affinoid spectra are determined by their pair
+morphisms*, provided the source spectrum is sheafy. -/
 theorem presentationLimitPreAdicSpace_hom_ext_pairHom
     {f g : presentationLimitPreAdicSpace P' T.plus
       T.isRingOfIntegralElements.isPowerBounded_of_mem hT ⟶
@@ -309,10 +324,11 @@ theorem presentationLimitPreAdicSpace_hom_ext_pairHom
     P' T.plus T.isRingOfIntegralElements.isPowerBounded_of_mem hT hsheaf ?_
   simpa only [presentationLimitHomPairHom_toRingHom] using congrArg Pair.Hom.toRingHom h
 
-/-- **Huber's bijection between morphisms of complete affinoid spectra and morphisms of Huber
-pairs** (Huber 1994, Proposition 2.1(i); Wedhorn, Theorem 8.12): for complete Hausdorff Huber pairs
-`S = (A, A⁺)` and `T = (B, B⁺)` with sheafy `Spa(B, B⁺)`, morphisms `Spa(B, B⁺) ⟶ Spa(A, A⁺)` of
-pre-adic spaces correspond bijectively to morphisms of Huber pairs `S → T`. -/
+/-- *Huber's bijection between morphisms of complete affinoid spectra and morphisms of Huber pairs*
+(Huber 1994, Proposition 2.1(i); Wedhorn, Theorem 8.12): for complete Hausdorff Huber pairs
+$`S = (A, A^+)` and $`T = (B, B^+)` with sheafy $`\operatorname{Spa}(B, B^+)`, morphisms
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` of pre-adic spaces correspond
+bijectively to morphisms of Huber pairs $`S \to T`. -/
 noncomputable def presentationLimitPreAdicSpaceHomEquiv :
     (presentationLimitPreAdicSpace P' T.plus
       T.isRingOfIntegralElements.isPowerBounded_of_mem hT ⟶

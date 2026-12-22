@@ -8,68 +8,89 @@ module
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Rigidity
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Trivial
 public import TauCeti.CategoryTheory.Monoidal.Grp.Difference
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Albanese property of a pointed morphism to an abelian variety
 
-Let `X` be a scheme over a field `K` with a `K`-rational point `x₀ : Spec K ⟶ X`, written as a
-morphism `𝟙_ (Over (Spec K)) ⟶ X` over `Spec K`. A pointed morphism `a : X ⟶ J` to an abelian
-variety `J` (one sending `x₀` to the identity of `J`) has the **Albanese property** if every
-pointed morphism `f : X ⟶ A` to an abelian variety `A` factors as `f = a ≫ φ` through a *unique
-homomorphism* `φ : J ⟶ A` of abelian varieties. This is the universal property characterizing the
-Jacobian `Jac X = Pic⁰ X` of a smooth proper geometrically connected curve together with its
-Abel–Jacobi morphism `aj : X ⟶ Jac X`, `x₀ ↦ 0`: for curves the Jacobian is the Albanese variety.
+Let $`X` be a scheme over a field $`K` with a $`K`-rational point
+$`x_0 : \operatorname{Spec} K \longrightarrow X`, written as a morphism
+$`\mathbb{1}_{\operatorname{Over}(\operatorname{Spec} K)} \longrightarrow X` over
+$`\operatorname{Spec} K`. A pointed morphism $`a : X \longrightarrow J` to an abelian variety $`J`
+(one sending $`x_0` to the identity of $`J`) has the *Albanese property* if every pointed morphism
+$`f : X \longrightarrow A` to an abelian variety $`A` factors as $`f = a \gg \varphi` through a
+*unique homomorphism* $`\varphi : J \longrightarrow A` of abelian varieties. This is the universal
+property characterizing the Jacobian $`\operatorname{Jac} X = \operatorname{Pic}^0 X` of a smooth
+proper geometrically connected curve together with its Abel–Jacobi morphism
+$`aj : X \longrightarrow \operatorname{Jac} X`, $`x_0 \mapsto 0`: for curves the Jacobian is the
+Albanese variety.
 
 The universal property makes any two solutions canonically isomorphic
-(`IsAlbanese.uniqueUpToIso`), so independently built Jacobians are compared through it rather than
-through their constructions. A pointed isomorphism onto an abelian variety has the Albanese property
-(`isAlbanese_of_isIso`), because pointed morphisms between abelian varieties are homomorphisms
-(`AbelianVariety.Hom.equivPointed`, a consequence of the rigidity lemma); in particular every
-abelian variety `A`, pointed at its identity, is its own Albanese variety via the identity
-morphism (`isAlbanese_id`). Combined with `IsAlbanese.uniqueUpToIso`, any Albanese morphism
-`a : A ⟶ J` for `(A, 0)` therefore identifies `J` with `A`; this is the form of the genus-one
-comparison `Jac (E, O) ≅ E` once an elliptic curve is known to be an abelian variety.
+({forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.uniqueUpToIso)}`IsAlbanese.uniqueUpToIso`),
+so independently built Jacobians are compared through it rather than through their constructions. A
+pointed isomorphism onto an abelian variety has the Albanese property
+({forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isAlbanese_of_isIso)}`isAlbanese_of_isIso`),
+because pointed morphisms between abelian varieties are homomorphisms
+({name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.equivPointed)}`AbelianVariety.Hom.equivPointed`,
+a consequence of the rigidity lemma); in particular every abelian variety $`A`, pointed at its
+identity, is its own Albanese variety via the identity morphism
+({forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isAlbanese_id)}`isAlbanese_id`).
+Combined with
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.uniqueUpToIso)}`IsAlbanese.uniqueUpToIso`,
+any Albanese morphism $`a : A \longrightarrow J` for $`(A, 0)` therefore identifies $`J` with $`A`;
+this is the form of the genus-one comparison $`\operatorname{Jac} (E, O) \cong E` once an elliptic
+curve is known to be an abelian variety.
 
 ## Main declarations
 
-* `AbelianVariety.IsAlbanese x₀ a`: the pointed morphism `a : X ⟶ J.toOver` has the Albanese
-  property;
-* `AbelianVariety.IsAlbanese.existsUnique_fac_toOver`,
-  `AbelianVariety.isAlbanese_iff_existsUnique_fac_toOver`: the universal property can equivalently
-  quantify over all morphisms of schemes over `K`, since any factorization is pointed;
-* `AbelianVariety.IsAlbanese.homEquiv`: homomorphisms `J ⟶ A` are in bijection with pointed
-  morphisms `X ⟶ A.toOver`, by composition with `a`;
-* `AbelianVariety.IsAlbanese.lift`, `AbelianVariety.IsAlbanese.fac`,
-  `AbelianVariety.IsAlbanese.hom_ext`: the factorization of a pointed morphism through `a` and its
-  uniqueness;
-* `AbelianVariety.IsAlbanese.uniqueUpToIso`: two Albanese morphisms from the same pointed scheme
-  have isomorphic targets, compatibly with the morphisms;
-* `AbelianVariety.IsAlbanese.of_iso`: the Albanese property is transported along isomorphisms of
-  the target;
-* `AbelianVariety.IsAlbanese.pointedTranslate`: an Albanese morphism for `x₀` translated to `x₁`
-  (`TauCeti.GrpObj.pointedTranslate x₁ a`) has the Albanese property for `x₁`;
-* `AbelianVariety.IsAlbanese.inducedHom`: the homomorphism `J ⟶ A` through which the translate
-  `x ↦ f(x) − f(x₀)` of an arbitrary morphism `f : X ⟶ A.toOver` factors; it does not depend on
-  the base point (`AbelianVariety.IsAlbanese.inducedHom_pointedTranslate`);
-* `AbelianVariety.isAlbanese_of_isIso`: a pointed isomorphism onto an abelian variety has the
-  Albanese property;
-* `AbelianVariety.isAlbanese_id`: an abelian variety pointed at its identity is its own Albanese
-  variety;
-* `AbelianVariety.isAlbanese_trivial`: the Albanese variety of `Spec K` is the trivial abelian
-  variety.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese)}`AbelianVariety.IsAlbanese`
+  x₀ a: the pointed morphism $`a : X \longrightarrow J` has the Albanese property;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.existsUnique_fac_toOver)}`AbelianVariety.IsAlbanese.existsUnique_fac_toOver`,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isAlbanese_iff_existsUnique_fac_toOver)}`AbelianVariety.isAlbanese_iff_existsUnique_fac_toOver`:
+  the universal property can equivalently quantify over all morphisms of schemes over $`K`, since
+  any factorization is pointed;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.homEquiv)}`AbelianVariety.IsAlbanese.homEquiv`:
+  homomorphisms $`J \longrightarrow A` are in bijection with pointed morphisms
+  $`X \longrightarrow A`, by composition with $`a`;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.lift)}`AbelianVariety.IsAlbanese.lift`,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.fac)}`AbelianVariety.IsAlbanese.fac`,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.hom_ext)}`AbelianVariety.IsAlbanese.hom_ext`:
+  the factorization of a pointed morphism through $`a` and its uniqueness;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.uniqueUpToIso)}`AbelianVariety.IsAlbanese.uniqueUpToIso`:
+  two Albanese morphisms from the same pointed scheme have isomorphic targets, compatibly with the
+  morphisms;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.of_iso)}`AbelianVariety.IsAlbanese.of_iso`:
+  the Albanese property is transported along isomorphisms of the target;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.pointedTranslate)}`AbelianVariety.IsAlbanese.pointedTranslate`:
+  an Albanese morphism for $`x_0` translated to $`x_1` ($`\operatorname{pointedTranslate}(x_1, a)`)
+  has the Albanese property for $`x_1`;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.inducedHom)}`AbelianVariety.IsAlbanese.inducedHom`:
+  the homomorphism $`J \longrightarrow A` through which the translate $`x \mapsto f(x) - f(x_0)` of
+  an arbitrary morphism $`f : X \longrightarrow A` factors; it does not depend on the base point
+  ({forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese.inducedHom_pointedTranslate)}`AbelianVariety.IsAlbanese.inducedHom_pointedTranslate`);
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isAlbanese_of_isIso)}`AbelianVariety.isAlbanese_of_isIso`:
+  a pointed isomorphism onto an abelian variety has the Albanese property;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isAlbanese_id)}`AbelianVariety.isAlbanese_id`:
+  an abelian variety pointed at its identity is its own Albanese variety;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isAlbanese_trivial)}`AbelianVariety.isAlbanese_trivial`:
+  the Albanese variety of $`\operatorname{Spec} K` is the trivial abelian variety.
 
 ## References
 
-* J. S. Milne, *Jacobian varieties*, in *Arithmetic Geometry* (G. Cornell and J. H. Silverman,
+* J. S. Milne, _Jacobian varieties_, in _Arithmetic Geometry_ (G. Cornell and J. H. Silverman,
   eds.), Springer, 1986, Section 6 (the universal property of the Abel–Jacobi map).
-* J. S. Milne, *Abelian Varieties*, Corollary 1.2 (pointed morphisms of abelian varieties are
+* J. S. Milne, _Abelian Varieties_, Corollary 1.2 (pointed morphisms of abelian varieties are
   homomorphisms).
 
-The scheme-morphism formulation is adapted from Axel Delaval, Jie Xu and Shitan Xu's
-Jacobian library, release `baef7723da528551b7d2f93bd9a9a53303b04dbc`,
-`Jacobian/AlgebraicGeometry/AbelianVariety/Albanese/UniversalProperty.lean`,
-`AlgebraicGeometry.IsAlbanese.existsUnique_schemeMap`. It uses Tau Ceti's `IsAlbanese` and
-`Hom.equivPointed` in place of the source library's abelian-variety and rigidity interfaces.
+The scheme-morphism formulation is adapted from Axel Delaval, Jie Xu and Shitan Xu's Jacobian
+library, release baef7723da528551b7d2f93bd9a9a53303b04dbc,
+Jacobian/AlgebraicGeometry/AbelianVariety/Albanese/UniversalProperty.lean, the source's
+unique-factorization lemma for scheme morphisms into an Albanese variety. It uses Tau Ceti's
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese)}`IsAlbanese` and
+{name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.equivPointed)}`Hom.equivPointed` in
+place of the source library's abelian-variety and rigidity interfaces.
 -/
 
 public section
@@ -92,15 +113,16 @@ variable {K : Type u} [Field K]
 
 open Hom CartesianMonoidalCategory
 
-/-- A pointed morphism `a : X ⟶ J.toOver` from a scheme `X` over `K` with a `K`-rational point
-`x₀` to an abelian variety `J` has the **Albanese property** if every morphism `f : X ⟶ A.toOver`
-to an abelian variety sending `x₀` to the identity factors as `f = a ≫ φ` through a unique
-homomorphism `φ : J ⟶ A` of abelian varieties. -/
+/-- A pointed morphism {lean}`a : X ⟶ J.toOver` from a scheme {lean}`X` over {lean}`K` with a
+{lean}`K`-rational point {lean}`x₀` to an abelian variety {lean}`J` has the *Albanese property* if
+every morphism $`f : X \longrightarrow A` to an abelian variety sending {lean}`x₀` to the identity
+factors as $`f = a \gg \varphi` through a unique homomorphism $`\varphi : J \longrightarrow A` of
+abelian varieties. -/
 structure IsAlbanese {X : Over (Spec (.of K))} (x₀ : 𝟙_ (Over (Spec (.of K))) ⟶ X)
     {J : AbelianVariety K} (a : X ⟶ J.toOver) : Prop where
-  /-- The morphism `a` sends the base point `x₀` to the identity of `J`. -/
+  /-- The morphism {lean}`a` sends the base point {lean}`x₀` to the identity of {lean}`J`. -/
   comp_eq_one : x₀ ≫ a = η[J.toOver]
-  /-- Every pointed morphism to an abelian variety factors uniquely through `a` by a
+  /-- Every pointed morphism to an abelian variety factors uniquely through {lean}`a` by a
   homomorphism. -/
   existsUnique_fac (A : AbelianVariety K) (f : X ⟶ A.toOver) (hf : x₀ ≫ f = η[A.toOver]) :
     ∃! φ : J ⟶ A, a ≫ toOverHom φ = f
@@ -147,7 +169,7 @@ variable {J : AbelianVariety K} {a : X ⟶ J.toOver} (h : IsAlbanese x₀ a)
 include h
 
 /-- Every pointed morphism factors uniquely through the Albanese morphism, even among all
-morphisms of schemes over `K`. Any competing factorization sends the identity to the identity,
+morphisms of schemes over {lean}`K`. Any competing factorization sends the identity to the identity,
 so rigidity makes it a homomorphism of abelian varieties. -/
 lemma existsUnique_fac_toOver {A : AbelianVariety K} (f : X ⟶ A.toOver)
     (hf : x₀ ≫ f = η[A.toOver]) :
@@ -161,8 +183,8 @@ lemma existsUnique_fac_toOver {A : AbelianVariety K} (f : X ⟶ A.toOver)
   simpa only [ψ', toOverHom_equivPointed_symm_apply] using
     congrArg toOverHom (huniq ψ' hψ')
 
-/-- Homomorphisms out of the Albanese variety `J` are the pointed morphisms out of `X`: a
-homomorphism `φ : J ⟶ A` corresponds to `a ≫ φ`. -/
+/-- Homomorphisms out of the Albanese variety {lean}`J` are the pointed morphisms out of {lean}`X`:
+a homomorphism $`\varphi : J \longrightarrow A` corresponds to $`a \gg \varphi`. -/
 noncomputable def homEquiv (A : AbelianVariety K) :
     (J ⟶ A) ≃ {f : X ⟶ A.toOver // x₀ ≫ f = η[A.toOver]} :=
   Equiv.ofBijective (fun φ ↦ ⟨a ≫ toOverHom φ, comp_toOverHom_eq_one h.comp_eq_one φ⟩)
@@ -170,25 +192,27 @@ noncomputable def homEquiv (A : AbelianVariety K) :
         (congrArg Subtype.val e) rfl,
       fun f ↦ (h.existsUnique_fac A f.val f.property).exists.imp fun _ hφ ↦ Subtype.ext hφ⟩
 
-/-- `homEquiv` sends a homomorphism `φ : J ⟶ A` to the pointed morphism `a ≫ φ`. -/
+/-- {name}`homEquiv` sends a homomorphism $`\varphi : J \longrightarrow A` to the pointed morphism
+$`a \gg \varphi`. -/
 @[simp]
 lemma coe_homEquiv_apply {A : AbelianVariety K} (φ : J ⟶ A) :
     (h.homEquiv A φ : X ⟶ A.toOver) = a ≫ toOverHom φ :=
   (rfl)
 
-/-- The homomorphism `J ⟶ A` through which a pointed morphism `f : X ⟶ A.toOver` factors. -/
+/-- The homomorphism $`J \longrightarrow A` through which a pointed morphism
+{lean}`f : X ⟶ A.toOver` factors. -/
 noncomputable def lift {A : AbelianVariety K} (f : X ⟶ A.toOver) (hf : x₀ ≫ f = η[A.toOver]) :
     J ⟶ A :=
   (h.homEquiv A).symm ⟨f, hf⟩
 
-/-- The inverse of `homEquiv` is `lift`. -/
+/-- The inverse of {name}`homEquiv` is {name}`lift`. -/
 @[simp]
 lemma homEquiv_symm_apply {A : AbelianVariety K}
     (f : {f : X ⟶ A.toOver // x₀ ≫ f = η[A.toOver]}) :
     (h.homEquiv A).symm f = h.lift f.val f.property :=
   (rfl)
 
-/-- The homomorphism `lift f` factors `f` through the Albanese morphism. -/
+/-- The homomorphism {lean}`h.lift f hf` factors {lean}`f` through the Albanese morphism. -/
 @[reassoc (attr := simp)]
 lemma fac {A : AbelianVariety K} (f : X ⟶ A.toOver) (hf : x₀ ≫ f = η[A.toOver]) :
     a ≫ toOverHom (h.lift f hf) = f :=
@@ -224,9 +248,9 @@ lemma lift_comp {A B : AbelianVariety K} (f : X ⟶ A.toOver) (hf : x₀ ≫ f =
     h.lift f hf ≫ ψ = h.lift (f ≫ toOverHom ψ) (comp_toOverHom_eq_one hf ψ) :=
   (h.eq_lift_iff _).2 (by rw [toOverHom_comp, fac_assoc])
 
-/-- The Albanese variety is unique up to unique isomorphism: if `a : X ⟶ J` and `a' : X ⟶ J'`
-both have the Albanese property for the base point `x₀`, then `J ≅ J'` by the isomorphism
-carrying `a` to `a'`. -/
+/-- The Albanese variety is unique up to unique isomorphism: if $`a : X \longrightarrow J` and
+$`a' : X \longrightarrow J'` both have the Albanese property for the base point {lean}`x₀`, then
+$`J \cong J'` by the isomorphism carrying {lean}`a` to {lean}`a'`. -/
 noncomputable def uniqueUpToIso {J' : AbelianVariety K} {a' : X ⟶ J'.toOver}
     (h' : IsAlbanese x₀ a') : J ≅ J' where
   hom := h.lift a' h'.comp_eq_one
@@ -234,22 +258,22 @@ noncomputable def uniqueUpToIso {J' : AbelianVariety K} {a' : X ⟶ J'.toOver}
   hom_inv_id := by simp [h.lift_comp]
   inv_hom_id := by simp [h'.lift_comp]
 
-/-- The isomorphism `uniqueUpToIso` carries the first Albanese morphism to the second. -/
+/-- The isomorphism {name}`uniqueUpToIso` carries the first Albanese morphism to the second. -/
 @[reassoc (attr := simp)]
 lemma comp_uniqueUpToIso_hom {J' : AbelianVariety K} {a' : X ⟶ J'.toOver}
     (h' : IsAlbanese x₀ a') :
     a ≫ toOverHom (h.uniqueUpToIso h').hom = a' :=
   h.fac a' h'.comp_eq_one
 
-/-- The inverse of `uniqueUpToIso` carries the second Albanese morphism to the first. -/
+/-- The inverse of {name}`uniqueUpToIso` carries the second Albanese morphism to the first. -/
 @[reassoc (attr := simp)]
 lemma comp_uniqueUpToIso_inv {J' : AbelianVariety K} {a' : X ⟶ J'.toOver}
     (h' : IsAlbanese x₀ a') :
     a' ≫ toOverHom (h.uniqueUpToIso h').inv = a :=
   h'.fac a h.comp_eq_one
 
-/-- The isomorphism `uniqueUpToIso` is the only homomorphism carrying the first Albanese morphism to
-the second. -/
+/-- The isomorphism {name}`uniqueUpToIso` is the only homomorphism carrying the first Albanese
+morphism to the second. -/
 lemma eq_uniqueUpToIso_hom {J' : AbelianVariety K} {a' : X ⟶ J'.toOver} (h' : IsAlbanese x₀ a')
     {φ : J ⟶ J'} (e : a ≫ toOverHom φ = a') : φ = (h.uniqueUpToIso h').hom :=
   (h.eq_lift_iff h'.comp_eq_one).2 e
@@ -270,9 +294,9 @@ section inducedHom
 
 variable {A B : AbelianVariety K}
 
-/-- Changing the base point of an Albanese morphism: if `a` has the Albanese property for `x₀`,
-then its translate `x ↦ a(x) − a(x₁)` has the Albanese property for any other rational point
-`x₁`, with the same Albanese variety. -/
+/-- Changing the base point of an Albanese morphism: if {lean}`a` has the Albanese property for
+{lean}`x₀`, then its translate $`x \mapsto a(x) - a(x_1)` has the Albanese property for any other
+rational point {lean}`x₁`, with the same Albanese variety. -/
 theorem pointedTranslate (x₁ : 𝟙_ (Over (Spec (.of K))) ⟶ X) :
     IsAlbanese x₁ (GrpObj.pointedTranslate x₁ a) where
   comp_eq_one := GrpObj.comp_pointedTranslate_eq_one x₁ a
@@ -287,26 +311,26 @@ theorem pointedTranslate (x₁ : 𝟙_ (Over (Spec (.of K))) ⟶ X) :
         GrpObj.pointedTranslate_comp, GrpObj.pointedTranslate_comp,
         GrpObj.pointedTranslate_pointedTranslate]
 
-/-- The homomorphism from the Albanese variety `J` to `A` induced by a morphism `f : X ⟶ A.toOver`
-and the base point: it factors the translate `x ↦ f(x) − f(x₀)` through the Albanese
-morphism (`fac_inducedHom`). For a curve and its Jacobian, its image is the abelian subvariety
-generated by the curve. -/
+/-- The homomorphism from the Albanese variety {lean}`J` to {lean}`A` induced by a morphism
+{lean}`f : X ⟶ A.toOver` and the base point: it factors the translate $`x \mapsto f(x) - f(x_0)`
+through the Albanese morphism ({forward}`fac_inducedHom`). For a curve and its Jacobian, its image
+is the abelian subvariety generated by the curve. -/
 noncomputable def inducedHom (f : X ⟶ A.toOver) : J ⟶ A :=
   h.lift (GrpObj.pointedTranslate x₀ f) (GrpObj.comp_pointedTranslate_eq_one x₀ f)
 
-/-- The induced homomorphism factors the translate of `f` through the Albanese morphism. -/
+/-- The induced homomorphism factors the translate of {lean}`f` through the Albanese morphism. -/
 @[reassoc (attr := simp)]
 lemma fac_inducedHom (f : X ⟶ A.toOver) :
     a ≫ toOverHom (h.inducedHom f) = GrpObj.pointedTranslate x₀ f :=
   h.fac _ _
 
-/-- The induced homomorphism is the only homomorphism factoring the translate of `f` through the
-Albanese morphism. -/
+/-- The induced homomorphism is the only homomorphism factoring the translate of {lean}`f` through
+the Albanese morphism. -/
 lemma eq_inducedHom_iff {f : X ⟶ A.toOver} {φ : J ⟶ A} :
     φ = h.inducedHom f ↔ a ≫ toOverHom φ = GrpObj.pointedTranslate x₀ f :=
   h.eq_lift_iff _
 
-/-- For a morphism sending `x₀` to the identity, the induced homomorphism is its lift. -/
+/-- For a morphism sending {lean}`x₀` to the identity, the induced homomorphism is its lift. -/
 lemma inducedHom_eq_lift {f : X ⟶ A.toOver} (hf : x₀ ≫ f = η[A.toOver]) :
     h.inducedHom f = h.lift f hf :=
   (h.eq_lift_iff hf).2 (by rw [fac_inducedHom, GrpObj.pointedTranslate_eq_self hf])
@@ -322,8 +346,9 @@ lemma inducedHom_comp_toOverHom (f : X ⟶ A.toOver) (φ : A ⟶ B) :
   ((h.eq_inducedHom_iff).2 (by
     rw [toOverHom_comp, fac_inducedHom_assoc, GrpObj.pointedTranslate_comp])).symm
 
-/-- The induced homomorphism does not depend on the base point: translating the Albanese morphism
-to the base point `x₁` (`pointedTranslate`) and inducing from `x₁` gives the same homomorphism. -/
+/-- The induced homomorphism does not depend on the base point: translating the Albanese morphism to
+the base point {lean}`x₁` ({name}`pointedTranslate`) and inducing from {lean}`x₁` gives the same
+homomorphism. -/
 lemma inducedHom_pointedTranslate (x₁ : 𝟙_ (Over (Spec (.of K))) ⟶ X) (f : X ⟶ A.toOver) :
     (h.pointedTranslate x₁).inducedHom f = h.inducedHom f :=
   ((h.pointedTranslate x₁).eq_inducedHom_iff.2 (by
@@ -332,7 +357,7 @@ lemma inducedHom_pointedTranslate (x₁ : 𝟙_ (Over (Spec (.of K))) ⟶ X) (f 
 
 omit h in
 /-- The induced homomorphism does not depend on the Albanese morphism: the homomorphisms induced
-through two Albanese morphisms differ by the comparison isomorphism `uniqueUpToIso`. -/
+through two Albanese morphisms differ by the comparison isomorphism {name}`uniqueUpToIso`. -/
 @[reassoc (attr := simp)]
 lemma uniqueUpToIso_hom_inducedHom {J' : AbelianVariety K} {a' : X ⟶ J'.toOver}
     (h : IsAlbanese x₀ a) (h' : IsAlbanese x₀ a') (f : X ⟶ A.toOver) :
@@ -344,7 +369,7 @@ end inducedHom
 end IsAlbanese
 
 /-- The Albanese property is equivalent to unique factorization by arbitrary morphisms of
-schemes over `K`; the factorization automatically preserves the identity. -/
+schemes over {lean}`K`; the factorization automatically preserves the identity. -/
 lemma isAlbanese_iff_existsUnique_fac_toOver {J : AbelianVariety K} {a : X ⟶ J.toOver} :
     IsAlbanese x₀ a ↔ x₀ ≫ a = η[J.toOver] ∧
       ∀ (A : AbelianVariety K) (f : X ⟶ A.toOver), x₀ ≫ f = η[A.toOver] →
@@ -361,9 +386,10 @@ lemma isAlbanese_iff_existsUnique_fac_toOver {J : AbelianVariety K} {a : X ⟶ J
     · apply toOverHom_injective
       simpa only [toOverHom_equivPointed_symm_apply] using huniq (toOverHom ψ) hψ
 
-/-- A pointed isomorphism `a : X ⟶ A.toOver` onto an abelian variety has the Albanese property:
-for a pointed morphism `f : X ⟶ B.toOver`, the composite `inv a ≫ f` is a pointed morphism of
-abelian varieties, hence a homomorphism by rigidity. -/
+/-- A pointed isomorphism {lean}`a : X ⟶ A.toOver` onto an abelian variety has the Albanese
+property: for a pointed morphism $`f : X \longrightarrow B`, the composite
+$`\operatorname{inv}(a) \gg f` is a pointed morphism of abelian varieties, hence a homomorphism by
+rigidity. -/
 theorem isAlbanese_of_isIso {A : AbelianVariety K} (a : X ⟶ A.toOver) [IsIso a]
     (ha : x₀ ≫ a = η[A.toOver]) : IsAlbanese x₀ a where
   comp_eq_one := ha
@@ -374,22 +400,24 @@ theorem isAlbanese_of_isIso {A : AbelianVariety K} (a : X ⟶ A.toOver) [IsIso a
     rw [coe_equivPointed_apply, ← IsIso.inv_hom_id_assoc a (toOverHom φ), hφ]
 
 /-- An abelian variety, pointed at its identity, is its own Albanese variety via the identity
-morphism: by rigidity, every pointed morphism `A ⟶ B` to an abelian variety is a homomorphism. -/
+morphism: by rigidity, every pointed morphism $`A \longrightarrow B` to an abelian variety is a
+homomorphism. -/
 theorem isAlbanese_id (A : AbelianVariety K) : IsAlbanese η[A.toOver] (𝟙 A.toOver) :=
   isAlbanese_of_isIso _ (Category.comp_id _)
 
-/-- The Albanese variety of `Spec K`, pointed by the identity, is the trivial abelian variety:
-the unit section of the trivial abelian variety is an isomorphism, both its source and target
-being terminal. -/
+/-- The Albanese variety of $`\operatorname{Spec} K`, pointed by the identity, is the trivial
+abelian variety: the unit section of the trivial abelian variety is an isomorphism, both its source
+and target being terminal. -/
 theorem isAlbanese_trivial :
     IsAlbanese (𝟙 (𝟙_ (Over (Spec (.of K))))) η[(trivial K).toOver] :=
   have := Limits.isIso_of_isTerminal CartesianMonoidalCategory.isTerminalTensorUnit
     (isTerminalTrivialToOver K) η[(trivial K).toOver]
   isAlbanese_of_isIso _ (Category.id_comp _)
 
-/-- For an abelian variety `B` pointed at its identity, with the identity as Albanese morphism,
-the homomorphism induced by a homomorphism `φ : B ⟶ A` is `φ` itself. So the abelian subvariety
-generated by `B` inside `A` is the image of `φ`. -/
+/-- For an abelian variety {lean}`B` pointed at its identity, with the identity as Albanese
+morphism, the homomorphism induced by a homomorphism $`\varphi : B \longrightarrow A` is {lean}`φ`
+itself. So the abelian subvariety generated by {lean}`B` inside {lean}`A` is the image of {lean}`φ`.
+-/
 @[simp]
 lemma inducedHom_isAlbanese_id {A B : AbelianVariety K} (φ : B ⟶ A) :
     (isAlbanese_id B).inducedHom (toOverHom φ) = φ :=

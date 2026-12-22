@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Algebra.Vertex.Derivative
 public import TauCeti.Algebra.Vertex.FormalDistribution
+import scripts.DocRoles
 
 set_option doc.verso true
 
 /-!
 # Hasse derivatives of vertex operators
 
-The `k`-th Hasse (divided-power) derivative `∂_z^{(k)} A(z)` of a field `A : VertexOperator R V`
-acts on Laurent coefficients by `(∂_z^{(k)} A).coeff n = Ring.choose (n + k) k • A.coeff (n + k)`.
-Unlike `∂_z^k A / k!`, it is defined over any commutative ring `R` without dividing by factorials.
+The $`k`-th Hasse (divided-power) derivative $`\partial_z^{(k)} A(z)` of a field $`A` in
+{name}`VertexOperator` (over $`R`, acting on $`V`) acts on Laurent coefficients by
+$`\operatorname{coeff}(\partial_z^{(k)} A, n) = \binom{n+k}{k} \operatorname{coeff}(A, n+k)`,
+with {name}`Ring.choose` as the binomial coefficient.
+Unlike $`\partial_z^k A / k!`, it is defined over any commutative ring $`R` without dividing by
+factorials.
 
-In normalized mode indexing `A(z) = ∑ₙ A₍ₙ₎ z^{-n-1}`, upper negation of integer binomial
-coefficients gives `(∂_z^{(k)} A)₍ₙ₎ = (-1)ᵏ (n choose k) A₍ₙ₋ₖ₎`; in particular
-`(∂_z^{(k)} A)₍₋₁₎ = A₍₋ₖ₋₁₎`, which allows negative residue products of fields to be defined
-uniformly as `A₍₋ₖ₋₁₎ B = :(∂_z^{(k)} A) B:` in every characteristic.
+In normalized mode indexing $`A(z) = \sum_n A_{(n)} z^{-n-1}`, upper negation of integer binomial
+coefficients gives $`(\partial_z^{(k)} A)_{(n)} = (-1)^k \binom{n}{k} A_{(n-k)}`; in particular
+$`(\partial_z^{(k)} A)_{(-1)} = A_{(-k-1)}`, which allows negative residue products of fields to
+be defined uniformly as $`A_{(-k-1)} B = {:}(\partial_z^{(k)} A) B{:}` in every characteristic.
 
-Hasse differentiation preserves mutual locality over any commutative ring: if `A` and `B` are
-mutually local of order `N`, then `∂_z^{(k)} A` and `∂_z^{(l)} B` are mutually local of order
-`N + k + l`. The proof rewrites the commutator distribution via the formal delta expansion
-`VertexOperator.IsLocalOfOrder.commutatorDistribution_eq_sum_deltaTerm` and absorbs the binomial
-factors with `Ring.choose_smul_choose`.
+Hasse differentiation preserves mutual locality over any commutative ring: if $`A` and $`B` are
+mutually local of order $`N`, then $`\partial_z^{(k)} A` and $`\partial_z^{(l)} B` are mutually
+local of order $`N + k + l`. The proof rewrites the commutator distribution via the formal delta
+expansion {name}`VertexOperator.IsLocalOfOrder.commutatorDistribution_eq_sum_deltaTerm` and
+absorbs the binomial factors with {name}`Ring.choose_smul_choose`.
 
-The three `TauCeti.StateField` results below apply the iterated-derivative/Hasse identity to a
+The three state-field results below apply the iterated-derivative/Hasse identity to a
 creating family with state differentiation. They live here so the factorial and vacuum
 calculations need neither integer products nor Dong's lemma. The factorial identity requires
 no division; its inverse-action companion requires only the displayed factorial to be a unit.
@@ -36,10 +40,12 @@ Complete vacuum intertwining additionally requires vanishing of nonnegative vacu
 injective positive-integer actions.
 
 The state-differentiation vacuum calculations adapt Fedor K. Popov's Lean\_VOA
-formalization of Leonardo Rastelli's mathematics: `VOA/Core/Identities.lean`, revision
-`faedf8eb9e3fe275d3ac09e645aac694e496e965`, declarations
-`VOA.VertexOperatorAlgebra.Y_T`, `VOA.VertexOperatorAlgebra.mode_Y_T`,
-`VOA.VertexOperatorAlgebra.Y_Tpow` and `VOA.VertexOperatorAlgebra.creation_pow`.
+formalization of Leonardo Rastelli's mathematics: [VOA/Core/Identities.lean][Identities], revision
+faedf8eb9e3fe275d3ac09e645aac694e496e965, declarations
+[VOA.VertexOperatorAlgebra.Y\_T][Identities-178],
+[VOA.VertexOperatorAlgebra.mode\_Y\_T][Identities-185],
+[VOA.VertexOperatorAlgebra.Y\_Tpow][Identities-194] and
+[VOA.VertexOperatorAlgebra.creation\_pow][Identities-206].
 The source works over a complex VOA; the results here use the explicitly stated creation,
 state-differentiation and integer-action hypotheses over a general commutative ring.
 We deeply thank Fedor K. Popov and Leonardo Rastelli. The source's Apache-2.0 copyright
@@ -47,38 +53,48 @@ and author credit are retained above. Adaptation by Jin-Cheng Guu, aided by Muse
 
 ## Main definitions
 
-* `VertexOperator.hasseDeriv`: the `k`-th Hasse derivative as an `R`-linear map on
-  `VertexOperator R V`.
+* {forward}`VertexOperator.hasseDeriv`: the $`k`-th Hasse derivative as an $`R`-linear map on
+  {name}`VertexOperator` (over $`R`, acting on $`V`).
 
 ## Main results
 
-* `VertexOperator.ncoeff_hasseDeriv`: `(hasseDeriv k A)[[n]] = (-1) ^ k • choose n k • A[[n - k]]`.
-* `VertexOperator.ncoeff_neg_one_hasseDeriv`: `(hasseDeriv k A)[[-1]] = A[[-k - 1]]`.
-* `VertexOperator.hasseDeriv_comp`:
-  `hasseDeriv k (hasseDeriv l A) = (k + l).choose k • hasseDeriv (k + l) A`.
-* `VertexOperator.iterate_derivative_eq_factorial_smul_hasseDeriv`:
-  `derivative^[k] A = k! • hasseDeriv k A`.
-* `VertexOperator.IsLocalOfOrder.hasseDeriv_left`, `VertexOperator.IsLocalOfOrder.hasseDeriv_right`,
-  `VertexOperator.IsLocalOfOrder.hasseDeriv`: Hasse derivatives preserve mutual locality.
+* {forward}`VertexOperator.ncoeff_hasseDeriv`:
+  $`(\partial_z^{(k)} A)_{(n)} = (-1)^k \binom{n}{k} A_{(n-k)}`.
+* {forward}`VertexOperator.ncoeff_neg_one_hasseDeriv`: $`(\partial_z^{(k)} A)_{(-1)} = A_{(-k-1)}`.
+* {forward}`VertexOperator.hasseDeriv_comp`:
+  $`\partial_z^{(k)} \partial_z^{(l)} A = \binom{k+l}{k} \partial_z^{(k+l)} A`.
+* {forward}`VertexOperator.iterate_derivative_eq_factorial_smul_hasseDeriv`:
+  $`\partial_z^k A = k! \, \partial_z^{(k)} A`.
+* {forward}`VertexOperator.IsLocalOfOrder.hasseDeriv_left`,
+  {forward}`VertexOperator.IsLocalOfOrder.hasseDeriv_right`,
+  {forward}`VertexOperator.IsLocalOfOrder.hasseDeriv`: Hasse derivatives preserve mutual locality.
 
-* `TauCeti.StateField.factorial_smul_ncoeff_apply_vacuum_of_state_derivative`:
-  creation and state differentiation give `k! • ((F a)[[-k - 1]]) vac = (T ^ k) a`.
-* `TauCeti.StateField.ncoeff_apply_vacuum_neg_of_state_derivative`:
-  a unit representing the displayed factorial in any semiring acting on `V` gives its
+* {forward}`TauCeti.StateField.factorial_smul_ncoeff_apply_vacuum_of_state_derivative`:
+  creation and state differentiation give $`k! \, F(a)_{(-k-1)}(\mathrm{vac}) = T^k a`.
+* {forward}`TauCeti.StateField.ncoeff_apply_vacuum_neg_of_state_derivative`:
+  a unit representing the displayed factorial in any semiring acting on $`V` gives its
   inverse-action vacuum coefficient.
-* `TauCeti.StateField.apply_ncoeff_apply_vacuum_of_state_derivative`:
+* {forward}`TauCeti.StateField.apply_ncoeff_apply_vacuum_of_state_derivative`:
   creation, vanishing of nonnegative vacuum modes and state differentiation give vacuum
   intertwining in every integer mode, when positive-integer actions are injective.
 
 ## References
 
-* Fedor K. Popov, Lean\_VOA formalization of Leonardo Rastelli's mathematics,
-  `VOA/Core/Identities.lean`, revision `faedf8eb9e3fe275d3ac09e645aac694e496e965`,
-  `VOA.VertexOperatorAlgebra.Y_T`, `mode_Y_T`, `Y_Tpow` and `creation_pow` (Apache-2.0).
+* Fedor K. Popov, [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA) formalization of Leonardo
+  Rastelli's mathematics, [VOA/Core/Identities.lean][Identities], revision
+  faedf8eb9e3fe275d3ac09e645aac694e496e965, [VOA.VertexOperatorAlgebra.Y\_T][Identities-178],
+  [mode\_Y\_T][Identities-185], [Y\_Tpow][Identities-194] and [creation\_pow][Identities-206]
+  (Apache-2.0).
 
 * V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §2.1 and §2.3.
 * H. Li, _Vertex algebras and vertex Poisson algebras_, Commun. Contemp. Math. 6 (2004), §2.
 * G. Mason, _Vertex rings and Pierce bundles_, Contemp. Math. 711 (2018), §2.
+
+[Identities]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/Identities.lean
+[Identities-178]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/Identities.lean#L178
+[Identities-185]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/Identities.lean#L185
+[Identities-194]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/Identities.lean#L194
+[Identities-206]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/Identities.lean#L206
 -/
 
 public section

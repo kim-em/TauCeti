@@ -8,28 +8,31 @@ module
 public import TauCeti.AlgebraicGeometry.AbelianVariety.FaithfullyFlat
 public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
 import TauCeti.AlgebraicGeometry.GroupScheme.Cokernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients by kernels of homomorphisms of abelian varieties
 
-A surjective homomorphism `f : A ⟶ B` of abelian varieties over a field exhibits `B` as the
-quotient of `A` by the scheme-theoretic kernel of `f`: a homomorphism out of `A` factors uniquely
-through `f` exactly when it vanishes on that kernel
-(`TauCeti.AlgebraicGeometry.AbelianVariety.existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero`). This
-holds even when the kernel is not reduced.
+A surjective homomorphism $`f : A \longrightarrow B` of abelian varieties over a field exhibits $`B`
+as the quotient of $`A` by the scheme-theoretic kernel of $`f`: a homomorphism out of $`A` factors
+uniquely through $`f` exactly when it vanishes on that kernel
+({forward}`TauCeti.AlgebraicGeometry.AbelianVariety.existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero`).
+This holds even when the kernel is not reduced.
 
 The proof applies the cokernel property of quasi-compact faithfully flat homomorphisms of group
-schemes, `TauCeti.GroupScheme.isColimitKernelCofork`, through the fully faithful functor from
-abelian varieties to group schemes over `Spec K`
-(`TauCeti.GroupScheme.existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero_of_fullyFaithful`). The
-homomorphism `f` is proper, hence quasi-compact, and it is flat because it is surjective
-(`TauCeti.AlgebraicGeometry.AbelianVariety.flat_of_surjective`). The counterpart for faithfully
-flat homomorphisms of abelian schemes is
-`TauCeti.AlgebraicGeometry.AbelianScheme.existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero`.
+schemes, {name}`TauCeti.GroupScheme.isColimitKernelCofork`, through the fully faithful functor from
+abelian varieties to group schemes over $`\operatorname{Spec} K`
+({name}`TauCeti.GroupScheme.existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero_of_fullyFaithful`). The
+homomorphism $`f` is proper, hence quasi-compact, and it is flat because it is surjective
+({name}`TauCeti.AlgebraicGeometry.AbelianVariety.flat_of_surjective`). The counterpart for
+faithfully flat homomorphisms of abelian schemes is
+{name (scope := "TauCeti.AlgebraicGeometry.AbelianScheme.Isogeny.Quotient")}`TauCeti.AlgebraicGeometry.AbelianScheme.existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §2.4, for quotients of group
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §2.4, for quotients of group
   schemes by kernels of faithfully flat homomorphisms.
 -/
 
@@ -43,12 +46,13 @@ universe u
 
 variable {K : Type u} [Field K] {A B C : AbelianVariety K}
 
-/-- **Factorization through a surjective homomorphism.** A homomorphism `g : A ⟶ C` of abelian
-varieties factors through a surjective homomorphism `f : A ⟶ B` if and only if it vanishes on the
-scheme-theoretic kernel of `f`; the factorization is then unique. Thus `B` is the quotient of `A`
-by the scheme-theoretic kernel of `f`, even when that kernel is not reduced. The counterpart for
-abelian schemes is
-`TauCeti.AlgebraicGeometry.AbelianScheme.existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero`. -/
+/-- *Factorization through a surjective homomorphism.* A homomorphism $`g : A \longrightarrow C` of
+abelian varieties factors through a surjective homomorphism $`f : A \longrightarrow B` if and only
+if it vanishes on the scheme-theoretic kernel of {lean}`f`; the factorization is then unique. Thus
+{lean}`B` is the quotient of {lean}`A` by the scheme-theoretic kernel of {lean}`f`, even when that
+kernel is not reduced. The counterpart for abelian schemes is
+{name (scope := "TauCeti.AlgebraicGeometry.AbelianScheme.Isogeny.Quotient")}`TauCeti.AlgebraicGeometry.AbelianScheme.existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero`.
+-/
 theorem existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero (f : A ⟶ B) (g : A ⟶ C)
     [Surjective (Hom.toSchemeHom f)] :
     (∃! h : B ⟶ C, f ≫ h = g) ↔ kernel.ι f.hom.hom ≫ g.hom.hom = 0 := by

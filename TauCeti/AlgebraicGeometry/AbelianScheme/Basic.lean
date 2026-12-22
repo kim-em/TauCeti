@@ -22,14 +22,16 @@ set_option doc.verso true
 /-!
 # Abelian schemes
 
-An *abelian scheme* over a scheme $`S` is a group object $`A` in `Over S` whose structure
-morphism is proper and smooth with geometrically connected fibres. No commutativity, relative
-dimension or ample line bundle is part of the data: commutativity is a theorem, the relative
-dimension is a locally constant function on $`S`, and a polarization is extra structure. The base
-$`S` is arbitrary, nonreduced bases included.
+An *abelian scheme* over a scheme $`S` is a group object $`A` in
+{name (full := CategoryTheory.Over)}`Over` $`S` whose structure morphism is proper and smooth with
+geometrically connected fibres. No commutativity, relative dimension or ample line bundle is part of
+the data: commutativity is a theorem, the relative dimension is a locally constant function on $`S`,
+and a polarization is extra structure. The base $`S` is arbitrary, nonreduced bases included.
 
 The structure {forward_lean (ns := TauCeti.AlgebraicGeometry.AbelianScheme)}`AbelianScheme S`
-bundles the underlying object `toOver : Over S` with its group law and the three properties of its
+bundles the underlying object
+{forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.toOver)}`toOver` in
+{name (full := CategoryTheory.Over)}`Over` $`S` with its group law and the three properties of its
 structure morphism. The underlying scheme is
 {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.toScheme)}`toScheme` and the zero section
 is {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.zeroSection)}`zeroSection`, a section
@@ -40,24 +42,29 @@ The file also provides:
 * {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.baseChange)}`AbelianScheme.baseChange`:
   for $`f : T \longrightarrow S`, the pullback of $`A` along $`f`, with the group law transported by
   the monoidal pullback functor. Its group object is
-  `(Over.pullback f).mapGrp.obj (Grp.mk A.toOver)`
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.AbelianScheme)}`(CategoryTheory.Over.pullback (f : T ⟶ S)).mapGrp.obj (CategoryTheory.Grp.mk (A : TauCeti.AlgebraicGeometry.AbelianScheme S).toOver)`
   ({forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.grpMk_baseChange_toOver)}`grpMk_baseChange_toOver`),
-  so the point-group identification `TauCeti.GroupScheme.baseChangePointMulEquiv` applies to it
-  directly.
+  so the point-group identification
+  {name (scope := "TauCeti.AlgebraicGeometry.GroupScheme.BaseChange")}`TauCeti.GroupScheme.baseChangePointMulEquiv`
+  applies to it directly.
 * {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.identity)}`AbelianScheme.identity`: the
   base $`S \longrightarrow S` with its trivial group law, the abelian scheme of relative dimension
   zero.
-* the category of abelian schemes over $`S`, whose morphisms are morphisms of `Over S` preserving
-  the group law (`IsMonHom`), and the base-change functor
+* the category of abelian schemes over $`S`, whose morphisms are morphisms of
+  {name (full := CategoryTheory.Over)}`Over` $`S` preserving the group law
+  ({name (full := CategoryTheory.IsMonHom)}`IsMonHom`), and the base-change functor
   {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.baseChangeFunctor)}`AbelianScheme.baseChangeFunctor`.
 
 A smooth morphism with geometrically connected fibres is geometrically integral
-(`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`). That instance lives in
+({name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral")}`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`).
+That instance lives in
 {module -checked}`TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral`, which this file
 does not import; once it is imported, as in
 {module -checked}`TauCeti.AlgebraicGeometry.AbelianScheme.AbelianVariety`, the structure morphism of
 an abelian scheme is geometrically integral by instance search. Together with properness this is
-what identifies abelian schemes over a field with Tau Ceti's `AbelianVariety`, in that file.
+what identifies abelian schemes over a field with Tau Ceti's
+{name (scope := "TauCeti.AlgebraicGeometry.AbelianScheme.AbelianVariety")}`TauCeti.AlgebraicGeometry.AbelianVariety`,
+in that file.
 
 ## References
 
@@ -79,8 +86,13 @@ universe u
 /-- An *abelian scheme* over a scheme {lean}`S`: a group object in {lean}`Over S` whose structure
 morphism is proper and smooth with geometrically connected fibres.
 
-The group-object structure lives on `toOver : Over S`; the underlying scheme is
-`toScheme = toOver.left`. No commutativity, dimension or ample line bundle is part of the data. -/
+The group-object structure lives on
+{forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.toOver)}`toOver` in
+{name (full := CategoryTheory.Over)}`Over` $`S`; the underlying scheme is
+{forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.toScheme)}`toScheme`, defined as the
+component {name (full := CategoryTheory.Comma.left)}`left` of
+{forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.toOver)}`toOver`. No commutativity,
+dimension or ample line bundle is part of the data. -/
 structure AbelianScheme (S : Scheme.{u}) where
   /-- The underlying group scheme over {lean}`S`. -/
   toOver : Over S
@@ -152,7 +164,9 @@ lemma baseChange_toScheme (A : AbelianScheme S) (f : T ⟶ S) :
 
 /-- The group object underlying a base change is the image of the group object of {lean}`A` under
 the pullback functor on group objects. In particular the points of the base change are identified
-with points of {lean}`A` by `TauCeti.GroupScheme.baseChangePointMulEquiv`. -/
+with points of {lean}`A` by
+{name (scope := "TauCeti.AlgebraicGeometry.GroupScheme.BaseChange")}`TauCeti.GroupScheme.baseChangePointMulEquiv`.
+-/
 lemma grpMk_baseChange_toOver (A : AbelianScheme S) (f : T ⟶ S) :
     Grp.mk (A.baseChange f).toOver = (Over.pullback f).mapGrp.obj (Grp.mk A.toOver) :=
   (rfl)
@@ -399,7 +413,8 @@ lemma toOverHom_isoMk_inv {A B : AbelianScheme S} (e : A.toOver ≅ B.toOver) [I
   (rfl)
 
 /-- The base-change functor along $`f : T \longrightarrow S`, sending an abelian scheme $`A` to
-`A.baseChange f` and a homomorphism to its pullback. -/
+{name (full := TauCeti.AlgebraicGeometry.AbelianScheme.baseChange)}`baseChange` of $`A` along $`f`
+and a homomorphism to its pullback. -/
 @[expose] def baseChangeFunctor (f : T ⟶ S) : AbelianScheme S ⥤ AbelianScheme T where
   obj A := A.baseChange f
   map g := InducedCategory.homMk ((Over.pullback f).mapGrp.map g.hom)

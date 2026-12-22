@@ -11,72 +11,92 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Transpor
 
 import Mathlib.Topology.Sheaves.Functors
 import Mathlib.Topology.Sheaves.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure presheaf of the Frobenius orbit space
 
-Let `R` be a perfect ring of characteristic `p`, give the Witt vectors `𝕎 R` the `(p, [ϖ])`-adic
-topology, and let `𝒪` be the presentation-limit structure presheaf of `Spa(𝕎 R, 𝕎 R)` for a pair
-of definition `P`. For `R = 𝒪_F` this is `Spa(A_inf, A_inf)`. The adic Fargues–Fontaine curve is
-the orbit space `𝒳 = 𝒴 / φ^ℤ` of the open subset `𝒴 = D(p) ∩ D([ϖ])` under Witt Frobenius, and its
-structure presheaf is
+Let $`R` be a perfect ring of characteristic $`p`, give the Witt vectors $`\mathbb{W} R` the
+$`(p, [\varpi])`-adic topology, and let $`\mathcal{O}` be the presentation-limit structure presheaf
+of $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` for a pair of definition $`P`. For
+$`R = \mathcal{O}_F` this is $`\operatorname{Spa}(A_{\mathrm{inf}}, A_{\mathrm{inf}})`. The adic
+Fargues–Fontaine curve is the orbit space $`\mathcal{X} = \mathcal{Y} / \varphi^{\mathbb{Z}}` of the
+open subset $`\mathcal{Y} = D(p) \cap D([\varpi])` under Witt Frobenius, and its structure presheaf
+is
 
-```text
+```
 𝒪_𝒳(U) = 𝒪_𝒴(q⁻¹U)^{φ=1},
 ```
 
-the Frobenius-invariant sections of `𝒪_𝒴` over the preimage of `U` under the projection
-`q : 𝒴 → 𝒳`. This file constructs it.
+the Frobenius-invariant sections of $`\mathcal{O}_{\mathcal{Y}}` over the preimage of $`U` under the
+projection $`q : \mathcal{Y} \to \mathcal{X}`. This file constructs it.
 
-* `𝒪_𝒴` is the restriction of `𝒪` to the open subset `𝒴`.
-* Witt Frobenius is an automorphism of the pair `(𝕎 R, 𝕎 R)`, continuous in both directions, so
-  it acts on `𝒪` (`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoPushforward`). Since `𝒴`
-  is Frobenius-stable this restricts to a morphism `𝒪_𝒴 → φ_* 𝒪_𝒴`, whose component on `V ⊆ 𝒴`
-  is `𝒪(V) → 𝒪(φ⁻¹V)`.
-* Since `q ∘ φ = q`, pushing it forward along `q` gives an endomorphism of `q_* 𝒪_𝒴`, and `𝒪_𝒳`
-  is its equalizer with the identity, taken in presheaves of complete separated topological
-  rings.
+* $`\mathcal{O}_{\mathcal{Y}}` is the restriction of $`\mathcal{O}` to the open subset
+  $`\mathcal{Y}`.
+* Witt Frobenius is an automorphism of the pair $`(\mathbb{W} R, \mathbb{W} R)`, continuous in both
+  directions, so it acts on $`\mathcal{O}`
+  ({name}`TauCeti.ValuationSpectrum.presentationLimitPresheafIsoPushforward`). Since $`\mathcal{Y}`
+  is Frobenius-stable this restricts to a morphism
+  $`\mathcal{O}_{\mathcal{Y}} \to \varphi_* \mathcal{O}_{\mathcal{Y}}`, whose component on
+  $`V \subseteq \mathcal{Y}` is $`\mathcal{O}(V) \to \mathcal{O}(\varphi^{-1}V)`.
+* Since $`q \circ \varphi = q`, pushing it forward along $`q` gives an endomorphism of
+  $`q_* \mathcal{O}_{\mathcal{Y}}`, and $`\mathcal{O}_{\mathcal{X}}` is its equalizer with the
+  identity, taken in presheaves of complete separated topological rings.
 
-The sections of `𝒪_𝒳` over `U` form the closed subring of Frobenius-invariant sections of `𝒪_𝒴`
-over `q⁻¹U`, with the subspace topology. Equalizers and pushforwards of sheaves are sheaves, so
-`𝒪_𝒳` is a sheaf as soon as `𝒪_𝒴` is one. Sheafiness of `𝒪_𝒴` is not proved here. In
-characteristic `p` with `ϖ` not a unit, `𝕎 R` is not a Tate ring, so it is not an instance of Tate
-acyclicity for `Spa(𝕎 R, 𝕎 R)`; since the sheaf condition is local and the Frobenius windows are
-rational subsets covering `𝒴`, it suffices to know that `𝒪` is a sheaf on each window. This is how
-`TauCeti.FarguesFontaine.isSheaf_spaYPresheaf` proves it when `R` is the ring of integers of a
-valuation on a field.
+The sections of $`\mathcal{O}_{\mathcal{X}}` over $`U` form the closed subring of
+Frobenius-invariant sections of $`\mathcal{O}_{\mathcal{Y}}` over $`q^{-1}U`, with the subspace
+topology. Equalizers and pushforwards of sheaves are sheaves, so $`\mathcal{O}_{\mathcal{X}}` is a
+sheaf as soon as $`\mathcal{O}_{\mathcal{Y}}` is one. Sheafiness of $`\mathcal{O}_{\mathcal{Y}}` is
+not proved here. In characteristic $`p` with $`\varpi` not a unit, $`\mathbb{W} R` is not a Tate
+ring, so it is not an instance of Tate acyclicity for
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`; since the sheaf condition is local and the
+Frobenius windows are rational subsets covering $`\mathcal{Y}`, it suffices to know that
+$`\mathcal{O}` is a sheaf on each window. This is how
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.FarguesFontaine.Adic")}`TauCeti.FarguesFontaine.isSheaf_spaYPresheaf`
+proves it when $`R` is the ring of integers of a valuation on a field.
 
 ## Main definitions
 
-* `TauCeti.FarguesFontaine.spaYPresheaf` : the structure presheaf `𝒪_𝒴` of `𝒴`.
-* `TauCeti.FarguesFontaine.presentationLimitPresheafFrobeniusIso` : the Frobenius action
-  `𝒪 ≅ φ_* 𝒪` on the structure presheaf of `Spa(𝕎 R, 𝕎 R)`.
-* `TauCeti.FarguesFontaine.presentationLimitPreAdicSpaceFrobeniusIso` : Frobenius as an
-  automorphism of the pre-adic space `Spa(𝕎 R, 𝕎 R)`, compatible with the stalk valuations.
-* `TauCeti.FarguesFontaine.spaYPresheafFrobenius` : its restriction `𝒪_𝒴 → φ_* 𝒪_𝒴`.
-* `TauCeti.FarguesFontaine.pushforwardSpaYPresheafFrobenius` : the induced endomorphism of
-  `q_* 𝒪_𝒴`.
-* `TauCeti.FarguesFontaine.spaXPresheaf` : the structure presheaf `𝒪_𝒳` of the orbit space, with
-  its inclusion `TauCeti.FarguesFontaine.spaXPresheafι` into `q_* 𝒪_𝒴`.
+* {forward}`TauCeti.FarguesFontaine.spaYPresheaf` : the structure presheaf
+  $`\mathcal{O}_{\mathcal{Y}}` of $`\mathcal{Y}`.
+* {forward}`TauCeti.FarguesFontaine.presentationLimitPresheafFrobeniusIso` : the Frobenius action
+  $`\mathcal{O} \cong \varphi_* \mathcal{O}` on the structure presheaf of
+  $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`.
+* {forward}`TauCeti.FarguesFontaine.presentationLimitPreAdicSpaceFrobeniusIso` : Frobenius as an
+  automorphism of the pre-adic space $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`, compatible
+  with the stalk valuations.
+* {forward}`TauCeti.FarguesFontaine.spaYPresheafFrobenius` : its restriction
+  $`\mathcal{O}_{\mathcal{Y}} \to \varphi_* \mathcal{O}_{\mathcal{Y}}`.
+* {forward}`TauCeti.FarguesFontaine.pushforwardSpaYPresheafFrobenius` : the induced endomorphism of
+  $`q_* \mathcal{O}_{\mathcal{Y}}`.
+* {forward}`TauCeti.FarguesFontaine.spaXPresheaf` : the structure presheaf
+  $`\mathcal{O}_{\mathcal{X}}` of the orbit space, with its inclusion
+  {forward}`TauCeti.FarguesFontaine.spaXPresheafι` into $`q_* \mathcal{O}_{\mathcal{Y}}`.
 
 ## Main results
 
-* `TauCeti.FarguesFontaine.isIso_spaYPresheafFrobenius_app` : each component
-  `𝒪_𝒴(V) → 𝒪_𝒴(φ⁻¹V)` of Frobenius is an isomorphism, since `𝒴` is stable under Frobenius in
-  both directions (`TauCeti.FarguesFontaine.functor_obj_map_frobeniusTopHom`).
-* `TauCeti.FarguesFontaine.isLimitSpaXPresheafFork` : `𝒪_𝒳` is the equalizer of the identity and
-  Frobenius on `q_* 𝒪_𝒴`.
-* `TauCeti.FarguesFontaine.isClosedEmbedding_spaXPresheafι_app` and
-  `TauCeti.FarguesFontaine.range_spaXPresheafι_app` : on each open `U ⊆ 𝒳`, the inclusion
-  `𝒪_𝒳(U) → 𝒪_𝒴(q⁻¹U)` is a closed embedding onto the Frobenius-invariant sections, and
-  `TauCeti.FarguesFontaine.mono_spaXPresheafι_app` records that it is a monomorphism.
-* `TauCeti.FarguesFontaine.isSheaf_spaXPresheaf` : `𝒪_𝒳` is a sheaf when `𝒪_𝒴` is.
+* {forward}`TauCeti.FarguesFontaine.isIso_spaYPresheafFrobenius_app` : each component
+  $`\mathcal{O}_{\mathcal{Y}}(V) \to \mathcal{O}_{\mathcal{Y}}(\varphi^{-1}V)` of Frobenius is an
+  isomorphism, since $`\mathcal{Y}` is stable under Frobenius in both directions
+  ({forward}`TauCeti.FarguesFontaine.functor_obj_map_frobeniusTopHom`).
+* {forward}`TauCeti.FarguesFontaine.isLimitSpaXPresheafFork` : $`\mathcal{O}_{\mathcal{X}}` is the
+  equalizer of the identity and Frobenius on $`q_* \mathcal{O}_{\mathcal{Y}}`.
+* {forward}`TauCeti.FarguesFontaine.isClosedEmbedding_spaXPresheafι_app` and
+  {forward}`TauCeti.FarguesFontaine.range_spaXPresheafι_app` : on each open
+  $`U \subseteq \mathcal{X}`, the inclusion
+  $`\mathcal{O}_{\mathcal{X}}(U) \to \mathcal{O}_{\mathcal{Y}}(q^{-1}U)` is a closed embedding onto
+  the Frobenius-invariant sections, and {forward}`TauCeti.FarguesFontaine.mono_spaXPresheafι_app`
+  records that it is a monomorphism.
+* {forward}`TauCeti.FarguesFontaine.isSheaf_spaXPresheaf` : $`\mathcal{O}_{\mathcal{X}}` is a sheaf
+  when $`\mathcal{O}_{\mathcal{Y}}` is.
 
 ## References
 
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, Arizona Winter School 2017 notes, §3.1.
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry*, Lecture 12.
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, Arizona Winter School 2017 notes, §3.1.
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_, Lecture 12.
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018).
 -/
 
@@ -93,36 +113,42 @@ open TauCeti.Huber TauCeti.ValuationSpectrum _root_.WittVector
 
 variable {p : ℕ} [Fact p.Prime] {R : Type v} [CommRing R] [TopologicalSpace (WittVector p R)]
 
-/-! ### The structure presheaf of `𝒴` -/
+/-! ### The structure presheaf of $`\mathcal{Y}` -/
 
 section SpaY
 
 variable (p) in
-/-- `𝒴` is contained in `Spa(𝕎 R, 𝕎 R)`. -/
+/-- $`\mathcal{Y}` is contained in $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`. -/
 theorem spaY_subset_spa (ϖ : R) : spaY p ϖ ⊆ spa (⊤ : Subring (WittVector p R)) :=
   fun v hv ↦ ((mem_spaY_iff p ϖ v).mp hv).1
 
 variable (p) in
-/-- The inclusion of `𝒴` into `Spa(𝕎 R, 𝕎 R)`, as a morphism of topological spaces. -/
+/-- The inclusion of $`\mathcal{Y}` into $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`, as a
+morphism of topological spaces. -/
 def spaYInclusion (ϖ : R) :
     TopCat.of (spaY p ϖ) ⟶ TopCat.of (spa (⊤ : Subring (WittVector p R))) :=
   TopCat.ofHom ⟨Set.inclusion (spaY_subset_spa p ϖ), continuous_inclusion _⟩
 
-/-- The inclusion of `𝒴` into `Spa(𝕎 R, 𝕎 R)` does not change the underlying valuation. -/
+/-- The inclusion of $`\mathcal{Y}` into $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` does not
+change the underlying valuation.
+-/
 @[simp]
 theorem spaYInclusion_apply_val (ϖ : R) (v : spaY p ϖ) : (spaYInclusion p ϖ v).val = v.val :=
   (rfl)
 
 variable (p) in
-/-- The inclusion of `𝒴` into `Spa(𝕎 R, 𝕎 R)` is an open embedding. -/
+/-- The inclusion of $`\mathcal{Y}` into $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` is an
+open embedding. -/
 theorem isOpenEmbedding_spaYInclusion (ϖ : R) : IsOpenEmbedding (spaYInclusion p ϖ) :=
   IsOpenEmbedding.inclusion (spaY_subset_spa p ϖ) (isOpen_val_preimage_spaY p ϖ)
 
 variable [IsTopologicalRing (WittVector p R)]
 
-/-- **The structure presheaf `𝒪_𝒴` of `𝒴`**: the restriction to the open subset `𝒴` of the
-presentation-limit structure presheaf of `Spa(𝕎 R, 𝕎 R)` for the pair of definition `P`. Its
-sections over an open `V ⊆ 𝒴` are those of `Spa(𝕎 R, 𝕎 R)` over `V`. -/
+/-- *The structure presheaf $`\mathcal{O}_{\mathcal{Y}}` of $`\mathcal{Y}`*: the restriction to the
+open subset $`\mathcal{Y}` of the presentation-limit structure presheaf of
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` for the pair of definition {lean}`P`. Its sections
+over an open $`V \subseteq \mathcal{Y}` are those of
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` over $`V`. -/
 -- The body is exposed: it is the presheaf of the restriction of the pre-adic space
 -- `Spa(𝕎 R, 𝕎 R)` to `𝒴`, `TauCeti.FarguesFontaine.spaYPreAdicSpace`, and morphisms of presheafed
 -- spaces out of that restriction are built from maps out of `spaYPresheaf`.
@@ -132,7 +158,8 @@ def spaYPresheaf (P : PairOfDefinition (WittVector p R)) (ϖ : R) :
   (isOpenEmbedding_spaYInclusion p ϖ).functor.op ⋙
     presentationLimitPresheaf P (⊤ : Subring (WittVector p R))
 
-/-- The sections of `𝒪_𝒴` over `V` are the sections of `Spa(𝕎 R, 𝕎 R)` over `V`. -/
+/-- The sections of $`\mathcal{O}_{\mathcal{Y}}` over {lean}`V` are the sections of
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` over {lean}`V`. -/
 theorem spaYPresheaf_obj (P : PairOfDefinition (WittVector p R)) (ϖ : R)
     (V : (Opens (spaY p ϖ))ᵒᵖ) :
     (spaYPresheaf P ϖ).obj V = (presentationLimitPresheaf P ⊤).obj
@@ -141,29 +168,29 @@ theorem spaYPresheaf_obj (P : PairOfDefinition (WittVector p R)) (ϖ : R)
 
 end SpaY
 
-/-! ### Frobenius on `𝒪_𝒴` -/
+/-! ### Frobenius on $`\mathcal{O}_{\mathcal{Y}}` -/
 
 section TopHom
 
 variable [CharP R p] [PerfectRing R p] {ϖ : R}
   (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
 
-/-- The Frobenius homeomorphism of `𝒴`, as a morphism of topological spaces. -/
+/-- The Frobenius homeomorphism of $`\mathcal{Y}`, as a morphism of topological spaces. -/
 abbrev frobeniusTopHom : TopCat.of (spaY p ϖ) ⟶ TopCat.of (spaY p ϖ) :=
   TopCat.ofHom (frobeniusHomeomorph hI).toContinuousMap
 
-/-- The projection `q : 𝒴 → 𝒳`, as a morphism of topological spaces. -/
+/-- The projection $`q : \mathcal{Y} \to \mathcal{X}`, as a morphism of topological spaces. -/
 abbrev quotientTopHom : TopCat.of (spaY p ϖ) ⟶ TopCat.of (spaX hI) :=
   TopCat.ofHom ⟨quotientMap hI, (isOpenQuotientMap_quotientMap hI).continuous⟩
 
-/-- Frobenius followed by the projection to `𝒳` is the projection. -/
+/-- Frobenius followed by the projection to $`\mathcal{X}` is the projection. -/
 theorem frobeniusTopHom_comp_quotientTopHom :
     frobeniusTopHom hI ≫ quotientTopHom hI = quotientTopHom hI := by
   ext v
   simpa using quotientMap_zpow hI 1 v
 
-/-- The image in `Spa(𝕎 R, 𝕎 R)` of `φ⁻¹V` lies in the preimage under Frobenius of the image of
-`V`. -/
+/-- The image in $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` of $`\varphi^{-1}V` lies in the
+preimage under Frobenius of the image of {lean}`V`. -/
 theorem functor_obj_map_frobeniusTopHom_le (V : Opens (spaY p ϖ)) :
     (isOpenEmbedding_spaYInclusion p ϖ).functor.obj
         ((Opens.map (frobeniusTopHom hI)).obj V) ≤
@@ -175,8 +202,9 @@ theorem functor_obj_map_frobeniusTopHom_le (V : Opens (spaY p ϖ)) :
     simp only [ConcreteCategory.hom_ofHom, ContinuousMap.coe_mk, spaComap_val]
     exact frobeniusHomeomorph_apply_val hI v)⟩
 
-/-- The image in `Spa(𝕎 R, 𝕎 R)` of `φ⁻¹V` is the preimage under Frobenius of the image of `V`:
-`𝒴` is stable under Frobenius in both directions. -/
+/-- The image in $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` of $`\varphi^{-1}V` is the
+preimage under Frobenius of the image of {lean}`V`: $`\mathcal{Y}` is stable under Frobenius in both
+directions. -/
 theorem functor_obj_map_frobeniusTopHom (V : Opens (spaY p ϖ)) :
     (isOpenEmbedding_spaYInclusion p ϖ).functor.obj
         ((Opens.map (frobeniusTopHom hI)).obj V) =
@@ -201,9 +229,11 @@ variable [IsTopologicalRing (WittVector p R)] [CharP R p] [PerfectRing R p] {ϖ 
   (P : PairOfDefinition (WittVector p R))
   (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
 
-/-- **Witt Frobenius acting on the structure presheaf of `Spa(𝕎 R, 𝕎 R)`**: the isomorphism
-`𝒪 ≅ φ_* 𝒪` obtained by transporting the presentation-limit presheaf along the automorphism `φ` of
-the pair `(𝕎 R, 𝕎 R)`, where `φ` acts on points by `v ↦ v ∘ φ`. -/
+/-- *Witt Frobenius acting on the structure presheaf of
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`*: the isomorphism
+$`\mathcal{O} \cong \varphi_* \mathcal{O}` obtained by transporting the presentation-limit presheaf
+along the automorphism $`\varphi` of the pair $`(\mathbb{W} R, \mathbb{W} R)`, where $`\varphi` acts
+on points by $`v \mapsto v \circ \varphi`. -/
 abbrev presentationLimitPresheafFrobeniusIso :=
   presentationLimitPresheafIsoPushforward (P := P) (P' := P)
     (Aplus := (⊤ : Subring (WittVector p R))) (Bplus := ⊤) frobenius
@@ -213,12 +243,14 @@ abbrev presentationLimitPresheafFrobeniusIso :=
     (fun a ↦ (frobeniusEquiv p R).symm_apply_apply a)
     (fun b ↦ (frobeniusEquiv p R).apply_symm_apply b) (fun _ _ ↦ Subring.mem_top _)
 
-/-- **Witt Frobenius as an automorphism of the pre-adic space `Spa(𝕎 R, 𝕎 R)`**: the isomorphism
-in `𝒱^pre` induced by the automorphism `φ` of the pair `(𝕎 R, 𝕎 R)`. On points it is
-`v ↦ v ∘ φ`, on sections it is `presentationLimitPresheafFrobeniusIso`, and it matches the stalk
-valuations: through the Frobenius map of stalks `𝒪_{v ∘ φ} → 𝒪_v`, the stalk valuation at `v ∘ φ`
-is the pullback of the stalk valuation at `v` (`TauCeti.PreAdicSpace.Hom.stalkValuation_eq_comap`).
-No sheaf condition on `Spa(𝕎 R, 𝕎 R)` is needed. -/
+/-- *Witt Frobenius as an automorphism of the pre-adic space
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`*: the isomorphism in $`\mathcal{V}^{\mathrm{pre}}`
+induced by the automorphism $`\varphi` of the pair $`(\mathbb{W} R, \mathbb{W} R)`. On points it is
+$`v \mapsto v \circ \varphi`, on sections it is {name}`presentationLimitPresheafFrobeniusIso`, and
+it matches the stalk valuations: through the Frobenius map of stalks
+$`\mathcal{O}_{v \circ \varphi} \to \mathcal{O}_v`, the stalk valuation at $`v \circ \varphi` is the
+pullback of the stalk valuation at $`v` ({name}`TauCeti.PreAdicSpace.Hom.stalkValuation_eq_comap`).
+No sheaf condition on $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` is needed. -/
 abbrev presentationLimitPreAdicSpaceFrobeniusIso :=
   presentationLimitPreAdicSpaceComapIso (P := P) (P' := P)
     (Aplus := (⊤ : Subring (WittVector p R))) (Bplus := ⊤) frobenius
@@ -233,9 +265,11 @@ abbrev presentationLimitPreAdicSpaceFrobeniusIso :=
     (fun _ _ ↦ haveI := hI.isLinearTopology
       isPowerBounded_iff.mpr (isBounded_of_isLinearTopology _)) le_top le_top
 
-/-- **Frobenius acting on `𝒪_𝒴`**: the morphism `𝒪_𝒴 → φ_* 𝒪_𝒴` whose component on an open
-`V ⊆ 𝒴` is the map `𝒪(V) → 𝒪(φ⁻¹V)` induced by the Witt-vector Frobenius `φ`, an automorphism of
-the pair `(𝕎 R, 𝕎 R)`. Here `φ` acts on points by `v ↦ v ∘ φ`. -/
+/-- *Frobenius acting on $`\mathcal{O}_{\mathcal{Y}}`*: the morphism
+$`\mathcal{O}_{\mathcal{Y}} \to \varphi_* \mathcal{O}_{\mathcal{Y}}` whose component on an open
+$`V \subseteq \mathcal{Y}` is the map $`\mathcal{O}(V) \to \mathcal{O}(\varphi^{-1}V)` induced by
+the Witt-vector Frobenius $`\varphi`, an automorphism of the pair $`(\mathbb{W} R, \mathbb{W} R)`.
+Here $`\varphi` acts on points by $`v \mapsto v \circ \varphi`. -/
 def spaYPresheafFrobenius :
     spaYPresheaf P ϖ ⟶ (TopCat.Presheaf.pushforward _ (frobeniusTopHom hI)).obj
       (spaYPresheaf P ϖ) where
@@ -250,9 +284,10 @@ def spaYPresheafFrobenius :
     simp only [Category.assoc, reassoc_of% h, ← Functor.map_comp]
     rfl
 
-/-- The component of `spaYPresheafFrobenius` on `V ⊆ 𝒴` is that of
-`presentationLimitPresheafFrobeniusIso` on `V`, followed by restriction from `φ⁻¹V` computed in
-`Spa(𝕎 R, 𝕎 R)` to `φ⁻¹V` computed in `𝒴`. -/
+/-- The component of {name}`spaYPresheafFrobenius` on $`V \subseteq \mathcal{Y}` is that of
+{name}`presentationLimitPresheafFrobeniusIso` on {lean}`V`, followed by restriction from
+$`\varphi^{-1}V` computed in $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` to $`\varphi^{-1}V`
+computed in $`\mathcal{Y}`. -/
 theorem spaYPresheafFrobenius_app (V : (Opens (spaY p ϖ))ᵒᵖ) :
     (spaYPresheafFrobenius P hI).app V =
       eqToHom (spaYPresheaf_obj P ϖ V) ≫
@@ -263,8 +298,9 @@ theorem spaYPresheafFrobenius_app (V : (Opens (spaY p ϖ))ᵒᵖ) :
         eqToHom (spaYPresheaf_obj P ϖ (op ((Opens.map (frobeniusTopHom hI)).obj V.unop))).symm :=
   (rfl)
 
-/-- **Frobenius acts on the sections of `𝒪_𝒴` by isomorphisms**: each component `𝒪_𝒴(V) → 𝒪_𝒴(φ⁻¹V)`
-of `spaYPresheafFrobenius` is an isomorphism of complete separated topological rings. -/
+/-- *Frobenius acts on the sections of $`\mathcal{O}_{\mathcal{Y}}` by isomorphisms*: each component
+$`\mathcal{O}_{\mathcal{Y}}(V) \to \mathcal{O}_{\mathcal{Y}}(\varphi^{-1}V)` of
+{name}`spaYPresheafFrobenius` is an isomorphism of complete separated topological rings. -/
 instance isIso_spaYPresheafFrobenius_app (V : (Opens (spaY p ϖ))ᵒᵖ) :
     IsIso ((spaYPresheafFrobenius P hI).app V) := by
   rw [spaYPresheafFrobenius_app,
@@ -272,9 +308,11 @@ instance isIso_spaYPresheafFrobenius_app (V : (Opens (spaY p ϖ))ᵒᵖ) :
       (eqToHom (functor_obj_map_frobeniusTopHom hI V.unop)), eqToHom_op, eqToHom_map]
   infer_instance
 
-/-- **Frobenius acting on `q_* 𝒪_𝒴`**: the pushforward along `q : 𝒴 → 𝒳` of
-`spaYPresheafFrobenius`, an endomorphism because `q ∘ φ = q`. Its component on an open `U ⊆ 𝒳` is
-the map `𝒪_𝒴(q⁻¹U) → 𝒪_𝒴(φ⁻¹q⁻¹U) = 𝒪_𝒴(q⁻¹U)` induced by Frobenius. -/
+/-- *Frobenius acting on $`q_* \mathcal{O}_{\mathcal{Y}}`*: the pushforward along
+$`q : \mathcal{Y} \to \mathcal{X}` of {name}`spaYPresheafFrobenius`, an endomorphism because
+$`q \circ \varphi = q`. Its component on an open $`U \subseteq \mathcal{X}` is the map
+$`\mathcal{O}_{\mathcal{Y}}(q^{-1}U) \to \mathcal{O}_{\mathcal{Y}}(\varphi^{-1}q^{-1}U) = \mathcal{O}_{\mathcal{Y}}(q^{-1}U)`
+induced by Frobenius. -/
 def pushforwardSpaYPresheafFrobenius :
     (TopCat.Presheaf.pushforward _ (quotientTopHom hI)).obj (spaYPresheaf P ϖ) ⟶
       (TopCat.Presheaf.pushforward _ (quotientTopHom hI)).obj (spaYPresheaf P ϖ) :=
@@ -282,8 +320,9 @@ def pushforwardSpaYPresheafFrobenius :
     (TopCat.Presheaf.Pushforward.comp _ _ _).inv ≫
     (TopCat.Presheaf.pushforwardEq (frobeniusTopHom_comp_quotientTopHom hI) _).hom
 
-/-- The component of `pushforwardSpaYPresheafFrobenius` on `U ⊆ 𝒳` is the component of
-`spaYPresheafFrobenius` on `q⁻¹U`, followed by the identification `φ⁻¹q⁻¹U = q⁻¹U`. -/
+/-- The component of {name}`pushforwardSpaYPresheafFrobenius` on $`U \subseteq \mathcal{X}` is the
+component of {name}`spaYPresheafFrobenius` on $`q^{-1}U`, followed by the identification
+$`\varphi^{-1}q^{-1}U = q^{-1}U`. -/
 @[simp]
 theorem pushforwardSpaYPresheafFrobenius_app (U : (Opens (spaX hI))ᵒᵖ) :
     (pushforwardSpaYPresheafFrobenius P hI).app U =
@@ -296,7 +335,7 @@ theorem pushforwardSpaYPresheafFrobenius_app (U : (Opens (spaX hI))ᵒᵖ) :
 
 end Frobenius
 
-/-! ### The structure presheaf of `𝒳` -/
+/-! ### The structure presheaf of $`\mathcal{X}` -/
 
 section SpaX
 
@@ -304,34 +343,38 @@ variable [IsTopologicalRing (WittVector p R)] [CharP R p] [PerfectRing R p] {ϖ 
   (P : PairOfDefinition (WittVector p R))
   (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
 
-/-- **The structure presheaf `𝒪_𝒳` of the Frobenius orbit space `𝒳 = 𝒴 / φ^ℤ`**, given on an
-open `U ⊆ 𝒳` by the Frobenius-invariant sections `𝒪_𝒴(q⁻¹U)^{φ=1}`: the equalizer of the identity
-and Frobenius on `q_* 𝒪_𝒴`, in presheaves of complete separated topological rings. The
-characterizing API is `spaXPresheafι` with `isLimitSpaXPresheafFork`, and on sections
-`isClosedEmbedding_spaXPresheafι_app` with `range_spaXPresheafι_app`. -/
+/-- *The structure presheaf $`\mathcal{O}_{\mathcal{X}}` of the Frobenius orbit space
+$`\mathcal{X} = \mathcal{Y} / \varphi^{\mathbb{Z}}`*, given on an open $`U \subseteq \mathcal{X}` by
+the Frobenius-invariant sections $`\mathcal{O}_{\mathcal{Y}}(q^{-1}U)^{\varphi=1}`: the equalizer of
+the identity and Frobenius on $`q_* \mathcal{O}_{\mathcal{Y}}`, in presheaves of complete separated
+topological rings. The characterizing API is {forward}`spaXPresheafι` with
+{forward}`isLimitSpaXPresheafFork`, and on sections {forward}`isClosedEmbedding_spaXPresheafι_app`
+with {forward}`range_spaXPresheafι_app`. -/
 def spaXPresheaf : (TopCat.of (spaX hI)).Presheaf CompleteSeparatedTopCommRingCat.{v} :=
   equalizer (𝟙 _) (pushforwardSpaYPresheafFrobenius P hI)
 
-/-- The inclusion `𝒪_𝒳 → q_* 𝒪_𝒴` of the Frobenius-invariant sections. -/
+/-- The inclusion $`\mathcal{O}_{\mathcal{X}} \to q_* \mathcal{O}_{\mathcal{Y}}` of the
+Frobenius-invariant sections. -/
 def spaXPresheafι :
     spaXPresheaf P hI ⟶
       (TopCat.Presheaf.pushforward _ (quotientTopHom hI)).obj (spaYPresheaf P ϖ) :=
   equalizer.ι _ _
 
-/-- Sections of `𝒪_𝒳` are Frobenius-invariant. -/
+/-- Sections of $`\mathcal{O}_{\mathcal{X}}` are Frobenius-invariant. -/
 @[reassoc (attr := simp)]
 theorem spaXPresheafι_comp_pushforwardSpaYPresheafFrobenius :
     spaXPresheafι P hI ≫ pushforwardSpaYPresheafFrobenius P hI = spaXPresheafι P hI :=
   (equalizer.condition _ _).symm.trans (Category.comp_id _)
 
-/-- **The universal property of `𝒪_𝒳`**: with its inclusion into `q_* 𝒪_𝒴`, it is the equalizer
-of the identity and Frobenius. -/
+/-- *The universal property of $`\mathcal{O}_{\mathcal{X}}`*: with its inclusion into
+$`q_* \mathcal{O}_{\mathcal{Y}}`, it is the equalizer of the identity and Frobenius. -/
 def isLimitSpaXPresheafFork :
     IsLimit (Fork.ofι (f := 𝟙 _) (g := pushforwardSpaYPresheafFrobenius P hI)
       (spaXPresheafι P hI) (by simp)) :=
   equalizerIsEqualizer _ _
 
-/-- On the sections over `U`, the inclusion `𝒪_𝒳(U) → 𝒪_𝒴(q⁻¹U)` is a homeomorphism onto the
+/-- On the sections over {lean}`U`, the inclusion
+$`\mathcal{O}_{\mathcal{X}}(U) \to \mathcal{O}_{\mathcal{Y}}(q^{-1}U)` is a homeomorphism onto the
 agreement subring of the identity and Frobenius, followed by the inclusion of that subring. -/
 private theorem exists_homeomorph_eqLocus (U : (Opens (spaX hI))ᵒᵖ) :
     ∃ e : (spaXPresheaf P hI).obj U ≃ₜ RingHom.eqLocus (RingHom.id _)
@@ -348,16 +391,18 @@ private theorem exists_homeomorph_eqLocus (U : (Opens (spaX hI))ᵒᵖ) :
   refine ⟨TopCat.homeoOfIso ((forget₂ _root_.TopCommRingCat TopCat).mapIso e), funext fun x ↦ ?_⟩
   exact (ConcreteCategory.congr_hom he x).symm
 
-/-- On each open `U ⊆ 𝒳`, the inclusion `𝒪_𝒳(U) → 𝒪_𝒴(q⁻¹U)` is a monomorphism: evaluation at `U`
-preserves the equalizer defining `𝒪_𝒳`. -/
+/-- On each open $`U \subseteq \mathcal{X}`, the inclusion
+$`\mathcal{O}_{\mathcal{X}}(U) \to \mathcal{O}_{\mathcal{Y}}(q^{-1}U)` is a monomorphism: evaluation
+at {lean}`U` preserves the equalizer defining $`\mathcal{O}_{\mathcal{X}}`. -/
 instance mono_spaXPresheafι_app (U : (Opens (spaX hI))ᵒᵖ) :
     Mono ((spaXPresheafι P hI).app U) :=
   Fork.IsLimit.mono (isLimitMapConeForkEquiv _ _
     (isLimitOfPreserves ((evaluation _ CompleteSeparatedTopCommRingCat.{v}).obj U)
       (isLimitSpaXPresheafFork P hI)))
 
-/-- **The sections of `𝒪_𝒳` embed in those of `𝒪_𝒴`**: on each open `U ⊆ 𝒳`, the inclusion
-`𝒪_𝒳(U) → 𝒪_𝒴(q⁻¹U)` is a closed embedding. -/
+/-- *The sections of $`\mathcal{O}_{\mathcal{X}}` embed in those of $`\mathcal{O}_{\mathcal{Y}}`*:
+on each open $`U \subseteq \mathcal{X}`, the inclusion
+$`\mathcal{O}_{\mathcal{X}}(U) \to \mathcal{O}_{\mathcal{Y}}(q^{-1}U)` is a closed embedding. -/
 theorem isClosedEmbedding_spaXPresheafι_app (U : (Opens (spaX hI))ᵒᵖ) :
     IsClosedEmbedding ((spaXPresheafι P hI).app U).hom.val := by
   obtain ⟨e, he⟩ := exists_homeomorph_eqLocus P hI U
@@ -368,8 +413,10 @@ theorem isClosedEmbedding_spaXPresheafι_app (U : (Opens (spaX hI))ᵒᵖ) :
   -- proved by `Iff.rfl`), so the agreement subring is the closed set `hcl` as a subtype
   exact hcl.isClosedEmbedding_subtypeVal.comp e.isClosedEmbedding
 
-/-- **The sections of `𝒪_𝒳` are the Frobenius-invariant sections of `𝒪_𝒴`**: on each open
-`U ⊆ 𝒳`, the image of `𝒪_𝒳(U)` in `𝒪_𝒴(q⁻¹U)` consists of the sections fixed by Frobenius. -/
+/-- *The sections of $`\mathcal{O}_{\mathcal{X}}` are the Frobenius-invariant sections of
+$`\mathcal{O}_{\mathcal{Y}}`*: on each open $`U \subseteq \mathcal{X}`, the image of
+$`\mathcal{O}_{\mathcal{X}}(U)` in $`\mathcal{O}_{\mathcal{Y}}(q^{-1}U)` consists of the sections
+fixed by Frobenius. -/
 theorem range_spaXPresheafι_app (U : (Opens (spaX hI))ᵒᵖ) :
     Set.range ((spaXPresheafι P hI).app U).hom.val =
       {s | ((pushforwardSpaYPresheafFrobenius P hI).app U).hom.val s = s} := by
@@ -378,7 +425,8 @@ theorem range_spaXPresheafι_app (U : (Opens (spaX hI))ᵒᵖ) :
   ext s
   exact eq_comm
 
-/-- **`𝒪_𝒳` is a sheaf when `𝒪_𝒴` is**: pushforwards and equalizers of sheaves are sheaves. -/
+/-- *$`\mathcal{O}_{\mathcal{X}}` is a sheaf when $`\mathcal{O}_{\mathcal{Y}}` is*: pushforwards and
+equalizers of sheaves are sheaves. -/
 theorem isSheaf_spaXPresheaf (h : (spaYPresheaf P ϖ).IsSheaf) : (spaXPresheaf P hI).IsSheaf :=
   TopCat.limit_isSheaf _ fun j ↦ by
     cases j <;> exact TopCat.Sheaf.pushforward_sheaf_of_sheaf _ h

@@ -20,7 +20,8 @@ $$`{:}AB{:}_{[n]}\, v = \sum_{i \in \mathbb{N}} A_{[-i-1]} \bigl(B_{[n+i]}\, v\b
 
 Both sums are finite on each vector, though generally not finite as sums of endomorphisms.
 We prove that these coefficients again define a field, without assuming mutual locality, and that
-formal differentiation is a derivation of normal ordering ({forward}`VertexOperator.derivative_normalOrder`).
+formal differentiation is a derivation of normal ordering
+({forward}`VertexOperator.derivative_normalOrder`).
 This is the binary operation needed to form quadratic current fields.
 
 ## References

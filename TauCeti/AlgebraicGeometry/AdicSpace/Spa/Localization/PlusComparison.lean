@@ -10,59 +10,67 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.PresentationI
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Integral
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.CompletedHomeomorph
 import TauCeti.RingTheory.Subring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison map of a containment of rational subsets is a map of Huber pairs
 
-For a containment `R(T'/s') ⊆ R(T/s)` of rational subsets of `Spa (A, A⁺)`,
-`TauCeti.ValuationSpectrum.ringHomOfRationalSubsetSubset` is the unique continuous ring
-homomorphism `σ : A⟨T/s⟩ → A⟨T'/s'⟩` compatible with the structure maps from `A`. This file makes
-it a map of *Huber pairs*: `σ` carries `A_U⁺` into `A_U'⁺`, so it induces a map of adic spectra
+For a containment $`R(T'/s') \subseteq R(T/s)` of rational subsets of `Spa (A, A⁺)`,
+{name}`TauCeti.ValuationSpectrum.ringHomOfRationalSubsetSubset` is the unique continuous ring
+homomorphism $`\sigma : A\langle T/s\rangle \to A\langle T'/s'\rangle` compatible with the structure
+maps from $`A`. This file makes it a map of _Huber pairs_: $`\sigma` carries $`A_U^+` into `A_U'⁺`,
+so it induces a map of adic spectra
 
-```text
+```
 Spa (A⟨T'/s'⟩, A_U'⁺) → Spa (A⟨T/s⟩, A_U⁺)
 ```
 
 in the other direction, and under the identifications of Wedhorn's Proposition 8.2(2) that map is
-the inclusion `R(T'/s') ⊆ R(T/s)`.
+the inclusion $`R(T'/s') \subseteq R(T/s)`.
 
 Downstream, this is the stability of the plus structure under restriction to a smaller rational
-subset. The plus rings `A_U⁺` are built one rational subset at a time, and the results here
-relate two of them along a containment: `σ` carries `A_U⁺` into `A_U'⁺`. That is the form taken
-by the condition "power-bounded, with all values `≤ 1`" on sections of the structure presheaf,
-whose restriction maps along `R(T'/s') ⊆ R(T/s)` land in the plus ring of the smaller subset, so
-that the sub-presheaf `𝒪_X⁺` they cut out is a presheaf of rings; and it is the upgrade of `σ`
-from a map of rings to a map of Huber pairs that makes `comap σ` a map of adic spectra.
+subset. The plus rings $`A_U^+` are built one rational subset at a time, and the results here relate
+two of them along a containment: $`\sigma` carries $`A_U^+` into `A_U'⁺`. That is the form taken by
+the condition "power-bounded, with all values $`\le 1`" on sections of the structure presheaf, whose
+restriction maps along $`R(T'/s') \subseteq R(T/s)` land in the plus ring of the smaller subset, so
+that the sub-presheaf $`\mathcal{O}_X^+` they cut out is a presheaf of rings; and it is the upgrade
+of $`\sigma` from a map of rings to a map of Huber pairs that makes `comap σ` a map of adic spectra.
 
 ## Main definitions
 
-All names below are in the `TauCeti.ValuationSpectrum` namespace.
+All names below are in the {name}`TauCeti.ValuationSpectrum` namespace.
 
-* `pairHomOfRationalSubsetSubset` : the comparison map as a morphism of Huber pairs
-  `(A⟨T/s⟩, A_U⁺) → (A⟨T'/s'⟩, A_U'⁺)`. The map of adic spectra is
-  `TauCeti.Huber.Pair.Hom.spaComap` of this morphism; that generic construction and its API are
-  used directly, with no specialised wrapper.
+* {forward (full := TauCeti.ValuationSpectrum.pairHomOfRationalSubsetSubset)}`pairHomOfRationalSubsetSubset`:
+  the comparison map as a morphism of Huber pairs `(A⟨T/s⟩, A_U⁺) → (A⟨T'/s'⟩, A_U'⁺)`. The map of
+  adic spectra is {name}`TauCeti.Huber.Pair.Hom.spaComap` of this morphism; that generic
+  construction and its API are used directly, with no specialised wrapper.
 
 ## Main results
 
-* `comap_ringHomOfRationalSubsetSubset_mem_spa` : pullback along the comparison map takes points
-  of `Spa (A⟨T'/s'⟩, A_U'⁺)` to points of `Spa (A⟨T/s⟩, A_U⁺)`.
-* `ringHomOfRationalSubsetSubset_mem_completedPlusSubring` : the comparison map carries `A_U⁺`
-  into `A_U'⁺`, so it is a map of Huber pairs.
-* `map_completedPlusSubring_presentationRingEquivOfEq` : `presentationRingEquivOfEq` carries
-  `A_U⁺` onto `A_U'⁺` for two presentations of the same rational subset.
-* `pairHomOfRationalSubsetSubset_toRingHom` : the underlying ring homomorphism of the morphism of
-  Huber pairs is the comparison map.
-* `pairHomOfRationalSubsetSubset_self`, `pairHomOfRationalSubsetSubset_comp` : the morphisms of
-  Huber pairs are functorial in the containment — the morphism of a rational subset with itself is
-  the identity, and the morphism of a composite containment is the composite of the two morphisms.
-* `spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset` : across the
-  homeomorphisms `Spa (A⟨T/s⟩, A_U⁺) ≃ₜ R(T/s)`, the induced map of adic spectra is the
-  inclusion `R(T'/s') ⊆ R(T/s)`.
+* {forward (full := TauCeti.ValuationSpectrum.comap_ringHomOfRationalSubsetSubset_mem_spa)}`comap_ringHomOfRationalSubsetSubset_mem_spa`:
+  pullback along the comparison map takes points of `Spa (A⟨T'/s'⟩, A_U'⁺)` to points of
+  `Spa (A⟨T/s⟩, A_U⁺)`.
+* {forward (full := TauCeti.ValuationSpectrum.ringHomOfRationalSubsetSubset_mem_completedPlusSubring)}`ringHomOfRationalSubsetSubset_mem_completedPlusSubring`:
+  the comparison map carries $`A_U^+` into `A_U'⁺`, so it is a map of Huber pairs.
+* {forward (full := TauCeti.ValuationSpectrum.map_completedPlusSubring_presentationRingEquivOfEq)}`map_completedPlusSubring_presentationRingEquivOfEq`:
+  `presentationRingEquivOfEq` carries $`A_U^+` onto `A_U'⁺` for two presentations of the same
+  rational subset.
+* {forward (full := TauCeti.ValuationSpectrum.pairHomOfRationalSubsetSubset_toRingHom)}`pairHomOfRationalSubsetSubset_toRingHom`:
+  the underlying ring homomorphism of the morphism of Huber pairs is the comparison map.
+* {forward (full := TauCeti.ValuationSpectrum.pairHomOfRationalSubsetSubset_self)}`pairHomOfRationalSubsetSubset_self`,
+  {forward (full := TauCeti.ValuationSpectrum.pairHomOfRationalSubsetSubset_comp)}`pairHomOfRationalSubsetSubset_comp`:
+  the morphisms of Huber pairs are functorial in the containment — the morphism of a rational
+  subset with itself is the identity, and the morphism of a composite containment is the composite
+  of the two morphisms.
+* {forward (full := TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset)}`spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset`:
+  across the homeomorphisms `Spa (A⟨T/s⟩, A_U⁺) ≃ₜ R(T/s)`, the induced map of adic spectra is the
+  inclusion $`R(T'/s') \subseteq R(T/s)`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Propositions 8.2 and 7.52.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Propositions 8.2 and 7.52.
 -/
 
 public section
@@ -73,9 +81,11 @@ open TauCeti.Huber TauCeti.Huber.PairOfDefinition UniformSpace
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- **Pullback along the comparison map lands in the adic spectrum of `A⟨T/s⟩`.** For a
-containment `R(T'/s') ⊆ R(T/s)` of rational subsets, every point of `Spa (A⟨T'/s'⟩, A_U'⁺)` pulls
-back along the comparison map `σ : A⟨T/s⟩ → A⟨T'/s'⟩` to a point of `Spa (A⟨T/s⟩, A_U⁺)`. -/
+/-- *Pullback along the comparison map lands in the adic spectrum of $`A\langle T/s\rangle`.* For a
+containment $`R(T'/s') \subseteq R(T/s)` of rational subsets, every point of
+$`\operatorname{Spa}(A\langle T'/s'\rangle, A_{U'}^+)` pulls back along the comparison map
+$`\sigma : A\langle T/s\rangle \to A\langle T'/s'\rangle` to a point of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`. -/
 theorem comap_ringHomOfRationalSubsetSubset_mem_spa (P : PairOfDefinition A) (Aplus : Subring A)
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (T : Finset A) (s : A) (S : Type*) [CommRing S]
     [Algebra A S] [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S) (T' : Finset A)
@@ -105,11 +115,11 @@ theorem comap_ringHomOfRationalSubsetSubset_mem_spa (P : PairOfDefinition A) (Ap
   rw [hσ]
   exact hsub (by simpa using spaComapLoc_mem_rationalSubset P Aplus T' s' S' hden' ⟨w, hw⟩)
 
-/-- **The comparison map is a map of Huber pairs** (Wedhorn's Proposition 8.2(1)): for a
-containment `R(T'/s') ⊆ R(T/s)` of rational subsets, the comparison map
-`σ : A⟨T/s⟩ → A⟨T'/s'⟩` carries `A_U⁺` into `A_U'⁺`. Together with
-`continuous_ringHomOfRationalSubsetSubset` this makes `σ` a morphism of complete Huber pairs
-`(A⟨T/s⟩, A_U⁺) → (A⟨T'/s'⟩, A_U'⁺)`. -/
+/-- *The comparison map is a map of Huber pairs* (Wedhorn's Proposition 8.2(1)): for a containment
+$`R(T'/s') \subseteq R(T/s)` of rational subsets, the comparison map
+$`\sigma : A\langle T/s\rangle \to A\langle T'/s'\rangle` carries $`A_U^+` into $`A_{U'}^+`.
+Together with {name}`continuous_ringHomOfRationalSubsetSubset` this makes $`\sigma` a morphism of
+complete Huber pairs $`(A\langle T/s\rangle, A_U^+) \to (A\langle T'/s'\rangle, A_{U'}^+)`. -/
 theorem ringHomOfRationalSubsetSubset_mem_completedPlusSubring (P : PairOfDefinition A)
     (Aplus : Subring A)
     (hIplus : ∀ j : P.ringOfDefinition, j ∈ P.idealOfDefinition → (j : A) ∈ Aplus)
@@ -138,9 +148,9 @@ theorem ringHomOfRationalSubsetSubset_mem_completedPlusSubring (P : PairOfDefini
     ((mem_spa_iff _ _).mp (comap_ringHomOfRationalSubsetSubset_mem_spa P Aplus hAplus
       T s S hden T' s' S' hden' hsub w hw)).2 f hf
 
-/-- **Presentation independence preserves `completedPlusSubring`.** For two presentations of the
-same rational subset of `Spa(A, A⁺)`, `presentationRingEquivOfEq` maps the completed plus subring
-of the first onto that of the second. -/
+/-- *Presentation independence preserves {name}`completedPlusSubring`.* For two presentations of the
+same rational subset of $`\operatorname{Spa}(A, A^+)`, {name}`presentationRingEquivOfEq` maps the
+completed plus subring of the first onto that of the second. -/
 theorem map_completedPlusSubring_presentationRingEquivOfEq (P : PairOfDefinition A)
     (Aplus : Subring A)
     (hIplus : ∀ j : P.ringOfDefinition, j ∈ P.idealOfDefinition → (j : A) ∈ Aplus)
@@ -185,17 +195,20 @@ theorem map_completedPlusSubring_presentationRingEquivOfEq (P : PairOfDefinition
     exact ringHomOfRationalSubsetSubset_mem_completedPlusSubring P Aplus hIplus hAplus
       T' s' S' hden' T s S hden heq.le y hy
 
-/-- **The comparison map as a morphism of Huber pairs** (Wedhorn's Proposition 8.2(1)): the
-comparison map `σ : A⟨T/s⟩ → A⟨T'/s'⟩` of a containment `R(T'/s') ⊆ R(T/s)`, bundled with its
-continuity and with `ringHomOfRationalSubsetSubset_mem_completedPlusSubring` as a morphism
-`(A⟨T/s⟩, A_U⁺) → (A⟨T'/s'⟩, A_U'⁺)` of Huber pairs.
+/-- *The comparison map as a morphism of Huber pairs* (Wedhorn's Proposition 8.2(1)): the comparison
+map $`\sigma : A\langle T/s\rangle \to A\langle T'/s'\rangle` of a containment
+$`R(T'/s') \subseteq R(T/s)`, bundled with its continuity and with
+{name}`ringHomOfRationalSubsetSubset_mem_completedPlusSubring` as a morphism
+$`(A\langle T/s\rangle, A_U^+) \to (A\langle T'/s'\rangle, A_{U'}^+)` of Huber pairs.
 
-The two Huber pairs are the plus rings `completedPlusSubring` together with
-`TauCeti.Huber.PairOfDefinition.isRingOfIntegralElements_completedPlusSubring`; that is what
-`hIplus` pays for, since it is the hypothesis making `A_U⁺` open.
-`pairHomOfRationalSubsetSubset_toRingHom` recovers `σ`, and `TauCeti.Huber.Pair.Hom.spaComap` of
-this morphism is the induced map `Spa (A⟨T'/s'⟩, A_U'⁺) → Spa (A⟨T/s⟩, A_U⁺)`, with the generic
-`spaComap` API — its value, continuity and functoriality lemmas — applying to it unchanged. -/
+The two Huber pairs are the plus rings {name}`completedPlusSubring` together with
+{name}`TauCeti.Huber.PairOfDefinition.isRingOfIntegralElements_completedPlusSubring`; that is what
+{lean}`hIplus` pays for, since it is the hypothesis making $`A_U^+` open.
+{forward}`pairHomOfRationalSubsetSubset_toRingHom` recovers $`\sigma`, and
+{name}`TauCeti.Huber.Pair.Hom.spaComap` of this morphism is the induced map
+$`\operatorname{Spa}(A\langle T'/s'\rangle, A_{U'}^+) \to \operatorname{Spa}(A\langle T/s\rangle, A_U^+)`,
+with the generic {name}`spaComap` API — its value, continuity and functoriality lemmas — applying to
+it unchanged. -/
 noncomputable def pairHomOfRationalSubsetSubset (P : PairOfDefinition A) (Aplus : Subring A)
     (hIplus : ∀ j : P.ringOfDefinition, j ∈ P.idealOfDefinition → (j : A) ∈ Aplus)
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (T : Finset A) (s : A) (S : Type*) [CommRing S]
@@ -228,7 +241,8 @@ noncomputable def pairHomOfRationalSubsetSubset (P : PairOfDefinition A) (Aplus 
     map_mem_plus := ringHomOfRationalSubsetSubset_mem_completedPlusSubring P Aplus hIplus hAplus
       T s S hden T' s' S' hden' hsub }
 
-/-- The underlying ring homomorphism of `pairHomOfRationalSubsetSubset` is the comparison map. -/
+/-- The underlying ring homomorphism of {name}`pairHomOfRationalSubsetSubset` is the comparison map.
+-/
 @[simp]
 theorem pairHomOfRationalSubsetSubset_toRingHom (P : PairOfDefinition A) (Aplus : Subring A)
     (hIplus : ∀ j : P.ringOfDefinition, j ∈ P.idealOfDefinition → (j : A) ∈ Aplus)
@@ -248,9 +262,9 @@ theorem pairHomOfRationalSubsetSubset_toRingHom (P : PairOfDefinition A) (Aplus 
     (pairHomOfRationalSubsetSubset P Aplus hIplus hAplus T s S hden T' s' S' hden' hsub).toRingHom =
       ringHomOfRationalSubsetSubset P Aplus hAplus T s S hden T' s' S' hden' hsub := (rfl)
 
-/-- **The morphism of a rational subset with itself is the identity** (Wedhorn's Proposition
-8.2(1)): for the containment `R(T/s) ⊆ R(T/s)`, the morphism of Huber pairs
-`pairHomOfRationalSubsetSubset` is `TauCeti.Huber.Pair.Hom.id`. -/
+/-- *The morphism of a rational subset with itself is the identity* (Wedhorn's Proposition
+8.2(1)): for the containment $`R(T/s) \subseteq R(T/s)`, the morphism of Huber pairs
+{name}`pairHomOfRationalSubsetSubset` is {name}`TauCeti.Huber.Pair.Hom.id`. -/
 @[simp]
 theorem pairHomOfRationalSubsetSubset_self (P : PairOfDefinition A) (Aplus : Subring A)
     (hIplus : ∀ j : P.ringOfDefinition, j ∈ P.idealOfDefinition → (j : A) ∈ Aplus)
@@ -273,17 +287,17 @@ theorem pairHomOfRationalSubsetSubset_self (P : PairOfDefinition A) (Aplus : Sub
   exact (eq_ringHomOfRationalSubsetSubset P Aplus hAplus T s S hden T s S hden subset_rfl
     (RingHom.id _) continuous_id (RingHom.id_comp _)).symm
 
-/-- **The composite morphism is the morphism of the composite containment** (Wedhorn's Proposition
-8.2(1)): for containments `R(T''/s'') ⊆ R(T'/s') ⊆ R(T/s)` of rational subsets,
-`TauCeti.Huber.Pair.Hom.comp` of the morphisms of the two containments is
-`pairHomOfRationalSubsetSubset` of the composite containment. Together with
-`pairHomOfRationalSubsetSubset_self` this makes the comparison morphisms a functorial system of
-restriction maps on rational subsets.
+/-- *The composite morphism is the morphism of the composite containment* (Wedhorn's Proposition
+8.2(1)): for containments $`R(T''/s'') \subseteq R(T'/s') \subseteq R(T/s)` of rational subsets,
+{name}`TauCeti.Huber.Pair.Hom.comp` of the morphisms of the two containments is
+{name}`pairHomOfRationalSubsetSubset` of the composite containment. Together with
+{name}`pairHomOfRationalSubsetSubset_self` this makes the comparison morphisms a functorial system
+of restriction maps on rational subsets.
 
-The composite is the left-hand side, matching `Set.inclusion_comp_inclusion`: that orientation
-collapses a composite to a single morphism, and it is the only one `simp` can use, since the
-intermediate presentation `S'` is visible on this side but occurs on the other only inside the
-containment proof `hsub'.trans hsub`. -/
+The composite is the left-hand side, matching {name}`Set.inclusion_comp_inclusion`: that orientation
+collapses a composite to a single morphism, and it is the only one {tactic}`simp` can use, since the
+intermediate presentation {lean}`S'` is visible on this side but occurs on the other only inside the
+containment proof {lean}`hsub'.trans hsub`. -/
 @[simp]
 theorem pairHomOfRationalSubsetSubset_comp (P : PairOfDefinition A) (Aplus : Subring A)
     (hIplus : ∀ j : P.ringOfDefinition, j ∈ P.idealOfDefinition → (j : A) ∈ Aplus)
@@ -340,10 +354,10 @@ theorem pairHomOfRationalSubsetSubset_comp (P : PairOfDefinition A) (Aplus : Sub
   rw [RingHom.comp_assoc, ringHomOfRationalSubsetSubset_comp_toCompletionLoc,
     ringHomOfRationalSubsetSubset_comp_toCompletionLoc]
 
-/-- **The induced map of adic spectra is the inclusion of rational subsets.** Across the
-homeomorphisms `Spa (A⟨T/s⟩, A_U⁺) ≃ₜ R(T/s)` of Wedhorn's Proposition 8.2(2), the map
-`TauCeti.Huber.Pair.Hom.spaComap` of `pairHomOfRationalSubsetSubset` is the inclusion
-`R(T'/s') ⊆ R(T/s)`. -/
+/-- *The induced map of adic spectra is the inclusion of rational subsets.* Across the
+homeomorphisms $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+) \simeq_t R(T/s)` of Wedhorn's
+Proposition 8.2(2), the map {name}`TauCeti.Huber.Pair.Hom.spaComap` of
+{name}`pairHomOfRationalSubsetSubset` is the inclusion $`R(T'/s') \subseteq R(T/s)`. -/
 theorem spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset
     (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus)

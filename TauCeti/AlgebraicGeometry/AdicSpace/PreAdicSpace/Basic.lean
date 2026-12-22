@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Category.Ring.Colimits
 public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Basic
 public import TauCeti.Topology.Category.TopCommRingCat.CompleteSeparated.Basic
 
+set_option doc.verso true
+
 /-!
 # Pre-adic spaces
 
@@ -23,7 +25,7 @@ subcategory.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.1.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.1.
 -/
 
 public section
@@ -70,9 +72,9 @@ noncomputable abbrev toRingPresheafedSpace (X : PreAdicSpace.{u}) :
 instance (X : PreAdicSpace.{u}) (x : X) :
     IsLocalRing (X.toRingPresheafedSpace.presheaf.stalk x) := X.isLocalRing x
 
-/-- The valuation on the stalk at `x`: the residue-field valuation pulled back along the
+/-- The valuation on the stalk at {lean}`x`: the residue-field valuation pulled back along the
 residue map. Its support is the maximal ideal of the stalk, so it is a valuation on the stalk
-in Wedhorn's sense, and it determines `X.valuation x`. -/
+in Wedhorn's sense, and it determines {lean}`X.valuation x`. -/
 noncomputable def stalkValuation (X : PreAdicSpace.{u}) (x : X) :
     ValuationSpectrum (X.toRingPresheafedSpace.presheaf.stalk x) :=
   ValuationSpectrum.comap (IsLocalRing.residue _) (X.valuation x)
@@ -82,7 +84,7 @@ theorem stalkValuation_def (X : PreAdicSpace.{u}) (x : X) :
     X.stalkValuation x = ValuationSpectrum.comap (IsLocalRing.residue _) (X.valuation x) := by
   rfl
 
-/-- The valuation of the residue field `k(x)` compares residues as the stalk valuation compares
+/-- The valuation of the residue field $`k(x)` compares residues as the stalk valuation compares
 germs. -/
 theorem valuation_vle_residue_iff (X : PreAdicSpace.{u}) (x : X)
     (f g : X.toRingPresheafedSpace.presheaf.stalk x) :
@@ -90,8 +92,8 @@ theorem valuation_vle_residue_iff (X : PreAdicSpace.{u}) (x : X)
       (X.stalkValuation x).toValuativeRel.vle f g := by
   rw [stalkValuation_def, ValuationSpectrum.comap_vle]
 
-/-- An element of the stalk `𝒪_{X,x}` has residue in the valuation ring `k(x)⁺` of the residue
-field exactly when its stalk valuation is at most `1`. -/
+/-- An element of the stalk $`\mathcal{O}_{X,x}` has residue in the valuation ring $`k(x)^+` of the
+residue field exactly when its stalk valuation is at most $`1`. -/
 theorem residue_mem_valuationSubring_iff (X : PreAdicSpace.{u}) (x : X)
     (f : X.toRingPresheafedSpace.presheaf.stalk x) :
     IsLocalRing.residue _ f ∈ (X.valuation x).valuation.valuationSubring ↔
@@ -108,7 +110,7 @@ theorem supp_stalkValuation (X : PreAdicSpace.{u}) (x : X) :
     Ideal.eq_bot_of_prime (X.valuation x).supp, ← RingHom.ker_eq_comap_bot,
     IsLocalRing.ker_residue]
 
-/-- Two points of the valuation spectrum of the residue field at `x` agreeing after pullback
+/-- Two points of the valuation spectrum of the residue field at {lean}`x` agreeing after pullback
 to the stalk are equal. -/
 theorem valuation_eq_of_comap_residue_eq (X : PreAdicSpace.{u}) (x : X)
     {w : ValuationSpectrum (IsLocalRing.ResidueField (X.toRingPresheafedSpace.presheaf.stalk x))}

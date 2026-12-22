@@ -9,34 +9,44 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Affinoid.Basic
 
 import TauCeti.RingTheory.Huber.LocalizationTopology.IdealQuotient
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational-localization pullback squares for ideal quotients of affinoid adic spaces
 
-Given a sheafy Huber pair `(A, S)` and an ideal `J : Ideal A` such that `(A ⧸ J, (S.quotient J)⁺)`
-is also sheafy, this file constructs local pullback squares over rational opens of
-`AdicSpace.ofPair S hS` modelling the closed-subspace morphism
-`ofPair (S.quotient J) hSJ ⟶ ofPair S hS` by an ideal quotient of a complete Hausdorff sheafy Huber
-pair.
+Given a sheafy Huber pair $`(A, S)` and an ideal $`J` of $`A` such that
+$`(A / J, \operatorname{quotient}(S, J)^+)` is also sheafy, this file constructs local pullback
+squares over rational opens of {name (full := TauCeti.AdicSpace.ofPair)}`AdicSpace.ofPair` applied
+to $`S` and $`hS` modelling the closed-subspace morphism
+$`\operatorname{ofPair}(\operatorname{quotient}(S, J), hSJ) \longrightarrow \operatorname{ofPair}(S, hS)`
+by an ideal quotient of a complete Hausdorff sheafy Huber pair.
 
-Keeping these `Type`-valued square structures in a downstream module allows `AdicSpace.ofPair` to
-remain unexposed (`@[expose]`-free) in `TauCeti.AlgebraicGeometry.AdicSpace.Affinoid.Basic`.
+Keeping these {lean}`Type`-valued square structures in a downstream module allows
+{name (full := TauCeti.AdicSpace.ofPair)}`AdicSpace.ofPair` to remain unexposed
+({attr}`@[expose]`-free) in {module}`TauCeti.AlgebraicGeometry.AdicSpace.Affinoid.Basic`.
 
 ## Main definitions
 
-* `TauCeti.AdicSpace.OfPairQuotientOpenSquare`: data of a local pullback square over a specified
-  open `O` of `ofPair S hS` modelling `S.quotient J` via an ideal `ideal` preserving nilpotency
-  exponents of `J`.
-* `TauCeti.AdicSpace.OfPairQuotientRationalSquare`: a neighbourhood `openSet ≤ W` around a point
-  `z ∈ W` together with an `OfPairQuotientOpenSquare` over `openSet`.
+* {forward}`TauCeti.AdicSpace.OfPairQuotientOpenSquare`: data of a local pullback square over a
+  specified open $`O` of $`\operatorname{ofPair}(S, hS)` modelling $`\operatorname{quotient}(S, J)`
+  via an ideal {forward (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare.ideal)}`ideal`
+  preserving nilpotency exponents of $`J`.
+* {forward}`TauCeti.AdicSpace.OfPairQuotientRationalSquare`: a neighbourhood
+  $`\operatorname{openSet} \le W` around a point $`z \in W` together with an
+  {forward (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare)}`OfPairQuotientOpenSquare` over
+  {forward (full := TauCeti.AdicSpace.OfPairQuotientRationalSquare.openSet)}`openSet`.
 
 ## Main results
 
-* `TauCeti.AdicSpace.exists_ofPair_quotient_open_square`: constructs an `OfPairQuotientOpenSquare`
-  for fixed rational data `(F, s, hF)`.
-* `TauCeti.AdicSpace.exists_ofPair_quotient_rational_square`: around any point `z` in an open
-  `W` of `ofPair S hS`, produces an open neighbourhood `openSet ≤ W` of `z` carrying an
-  `OfPairQuotientOpenSquare`.
+* {forward}`TauCeti.AdicSpace.exists_ofPair_quotient_open_square`: constructs an
+  {forward (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare)}`OfPairQuotientOpenSquare` for fixed
+  rational data $`(F, s, hF)`.
+* {forward}`TauCeti.AdicSpace.exists_ofPair_quotient_rational_square`: around any point $`z` in an
+  open $`W` of $`\operatorname{ofPair}(S, hS)`, produces an open neighbourhood
+  $`\operatorname{openSet} \le W` of $`z` carrying an
+  {forward (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare)}`OfPairQuotientOpenSquare`.
 -/
 
 public section
@@ -89,16 +99,20 @@ private theorem quotientKer_of_isQuotientMapping
         rw [← comapOfPair_comp, hq.quotientLift_comp_quotientKerInverse, comapOfPair_id] },
     ue.symm.toHomeomorph.t2Space, ue.completeSpace_iff.mpr inferInstance, rfl⟩
 
-/-- **Pullback square over a specified open** `O` of `ofPair S hS` for an ideal quotient
-`S.quotient J`: a complete Hausdorff sheafy Huber pair `pair`, an ideal `ideal` preserving any
-nilpotency exponent of `J`, open immersions `targetMap` onto `O` and `quotientMap` onto the
-preimage of `O` in `ofPair (S.quotient J) hSJ`, and the commutative pullback square. -/
+/-- *Pullback square over a specified open* {lean}`O` of {lean}`ofPair S hS` for an ideal quotient
+{lean}`S.quotient J`: a complete Hausdorff sheafy Huber pair
+{forward (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare.pair)}`pair`, an ideal
+{forward (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare.ideal)}`ideal` preserving any
+nilpotency exponent of {lean}`J`, open immersions
+{forward (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare.targetMap)}`targetMap` onto {lean}`O`
+and {forward (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare.quotientMap)}`quotientMap` onto the
+preimage of {lean}`O` in {lean}`ofPair (S.quotient J) hSJ`, and the commutative pullback square. -/
 structure OfPairQuotientOpenSquare {A : Type u} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsHuberRing A] (S : Pair A)
     (hS : IsSheafyForEveryPresentation S.plus) (J : Ideal A)
     (hSJ : IsSheafyForEveryPresentation (S.quotient J).plus)
     (O : Opens (ofPair S hS).obj) where
-  /-- The coefficient ring of the local chart modelling `O`. -/
+  /-- The coefficient ring of the local chart modelling {lean}`O`. -/
   Ring : Type u
   [commRing : CommRing Ring]
   [uniformSpace : UniformSpace Ring]
@@ -107,29 +121,39 @@ structure OfPairQuotientOpenSquare {A : Type u} [CommRing A] [TopologicalSpace A
   [completeSpace : CompleteSpace Ring]
   [t2Space : T2Space Ring]
   [isHuberRing : IsHuberRing Ring]
-  /-- The sheafy Huber pair on `Ring`. -/
+  /-- The sheafy Huber pair on {name}`Ring`. -/
   pair : Pair Ring
-  /-- Sheafiness of `pair`. -/
+  /-- Sheafiness of {name (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare.pair)}`pair`. -/
   isSheafy : IsSheafyForEveryPresentation pair.plus
-  /-- An ideal of `Ring` whose quotient pair models the restriction of `S.quotient J` over `O`. -/
+  /-- An ideal of {name}`Ring` whose quotient pair models the restriction of {lean}`S.quotient J`
+  over {lean}`O`. -/
   ideal : Ideal Ring
-  /-- Sheafiness of the quotient pair `pair.quotient ideal`. -/
+  /-- Sheafiness of the quotient pair $`\operatorname{quotient}(\mathrm{pair}, \mathrm{ideal})`. -/
   isSheafyQuotient : IsSheafyForEveryPresentation (pair.quotient ideal).plus
   [t2SpaceQuotient : T2Space (Ring ⧸ ideal)]
-  /-- Completeness of `Ring ⧸ ideal` for its canonical right uniformity. -/
+  /-- Completeness of $`\mathrm{Ring} / \mathrm{ideal}` for its canonical right uniformity. -/
   completeSpaceQuotient : @CompleteSpace (Ring ⧸ ideal)
     (IsTopologicalAddGroup.rightUniformSpace (Ring ⧸ ideal))
-  /-- Preservation of any nilpotency exponent of `J` on `ideal`. -/
+  /-- Preservation of any nilpotency exponent of {lean}`J` on
+  {name (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare.ideal)}`ideal`. -/
   pow_eq_bot : ∀ {n : ℕ}, J ^ n = ⊥ → ideal ^ n = ⊥
-  /-- The open immersion `Spa(Ring, pair⁺) ⟶ Spa(A, S⁺)` onto `O`. -/
+  /-- The open immersion
+  $`\operatorname{Spa}(\mathrm{Ring}, \mathrm{pair}^+) \longrightarrow \operatorname{Spa}(A, S^+)`
+  onto {lean}`O`. -/
   targetMap : ofPair pair isSheafy ⟶ ofPair S hS
-  /-- The open immersion `Spa(Ring ⧸ ideal, ...) ⟶ Spa(A ⧸ J, ...)` onto the preimage of `O`. -/
+  /-- The open immersion
+  $`\operatorname{Spa}(\mathrm{Ring} / \mathrm{ideal}, \ldots) \longrightarrow \operatorname{Spa}(A / J, \ldots)`
+  onto the preimage of {lean}`O`.
+-/
   quotientMap : ofPair (pair.quotient ideal) isSheafyQuotient ⟶ ofPair (S.quotient J) hSJ
   [isOpenImmersion_targetMap : PreAdicSpace.IsOpenImmersion targetMap.hom]
-  /-- The image of `targetMap` is `O`. -/
+  /-- The image of {name (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare.targetMap)}`targetMap`
+  is {lean}`O`. -/
   range_targetMap : Set.range targetMap.hom.base = (O : Set (ofPair S hS).obj)
   [isOpenImmersion_quotientMap : PreAdicSpace.IsOpenImmersion quotientMap.hom]
-  /-- The image of `quotientMap` is the preimage of `O` in `Spa(A ⧸ J, ...)`. -/
+  /-- The image of
+  {name (full := TauCeti.AdicSpace.OfPairQuotientOpenSquare.quotientMap)}`quotientMap` is the
+  preimage of {lean}`O` in $`\operatorname{Spa}(A / J, \ldots)`. -/
   range_quotientMap : Set.range quotientMap.hom.base =
     (comapOfPair hS hSJ (Pair.quotientHom S J)).hom.base ⁻¹' (O : Set (ofPair S hS).obj)
   /-- Commutativity of the pullback square. -/
@@ -144,10 +168,10 @@ attribute [instance] OfPairQuotientOpenSquare.commRing
   OfPairQuotientOpenSquare.isOpenImmersion_targetMap
   OfPairQuotientOpenSquare.isOpenImmersion_quotientMap
 
-/-- **Existence of an `OfPairQuotientOpenSquare` over a rational open.** For rational data
-`(F, s, hF)` of a sheafy Huber pair `(A, S)` and an ideal `J : Ideal A` with sheafy quotient
-`S.quotient J`, there exists an `OfPairQuotientOpenSquare` over the rational open
-`ofPairHomeomorph S hS ⁻¹' spaBasicOpen S.plus F s`. -/
+/-- *Existence of an {name}`OfPairQuotientOpenSquare` over a rational open.* For rational data
+$`(F, s, hF)` of a sheafy Huber pair $`(A, S)` and an ideal {lean}`J : Ideal A` with sheafy quotient
+{lean}`S.quotient J`, there exists an {name}`OfPairQuotientOpenSquare` over the rational open
+{lean}`ofPairHomeomorph S hS ⁻¹' spaBasicOpen S.plus F s`. -/
 theorem exists_ofPair_quotient_open_square (S : Pair A)
     (hS : IsSheafyForEveryPresentation S.plus) (J : Ideal A)
     (hSJ : IsSheafyForEveryPresentation (S.quotient J).plus)
@@ -240,27 +264,33 @@ theorem exists_ofPair_quotient_open_square (S : Pair A)
     range_quotientMap := hu_range
     comm := hsq }⟩
 
-/-- **Pullback square over a neighbourhood** for an ideal quotient `S.quotient J` of a sheafy Huber
-pair `(A, S)` around a point `z` in an open `W` of `ofPair S hS`: an open neighbourhood
-`openSet ≤ W` containing `z` together with an `OfPairQuotientOpenSquare` over `openSet`. -/
+/-- *Pullback square over a neighbourhood* for an ideal quotient {lean}`S.quotient J` of a sheafy
+Huber pair $`(A, S)` around a point {lean}`z` in an open {lean}`W` of {lean}`ofPair S hS`: an open
+neighbourhood $`\operatorname{openSet} \le W` containing {lean}`z` together with an
+{name}`OfPairQuotientOpenSquare` over
+{forward (full := TauCeti.AdicSpace.OfPairQuotientRationalSquare.openSet)}`openSet`. -/
 structure OfPairQuotientRationalSquare {A : Type u} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsHuberRing A] (S : Pair A)
     (hS : IsSheafyForEveryPresentation S.plus) (J : Ideal A)
     (hSJ : IsSheafyForEveryPresentation (S.quotient J).plus)
     (W : Opens (ofPair S hS).obj) (z : (ofPair S hS).obj) where
-  /-- The open neighbourhood of `z` contained in `W`. -/
+  /-- The open neighbourhood of {lean}`z` contained in {lean}`W`. -/
   openSet : Opens (ofPair S hS).obj
-  /-- Membership of `z` in `openSet`. -/
+  /-- Membership of {lean}`z` in
+  {name (full := TauCeti.AdicSpace.OfPairQuotientRationalSquare.openSet)}`openSet`. -/
   mem : z ∈ openSet
-  /-- Containment of `openSet` in `W`. -/
+  /-- Containment of
+  {name (full := TauCeti.AdicSpace.OfPairQuotientRationalSquare.openSet)}`openSet` in {lean}`W`. -/
   le : openSet ≤ W
-  /-- The pullback square over `openSet`. -/
+  /-- The pullback square over
+  {name (full := TauCeti.AdicSpace.OfPairQuotientRationalSquare.openSet)}`openSet`. -/
   square : OfPairQuotientOpenSquare S hS J hSJ openSet
 
-/-- **Existence of a pullback square over a neighbourhood for an ideal quotient of a sheafy Huber
-pair.** Around any point `z` in an open `W` of `ofPair S hS`, there is an open neighbourhood
-`openSet ≤ W` of `z` carrying an `OfPairQuotientOpenSquare`, packaged as
-`OfPairQuotientRationalSquare S hS J hSJ W z`. -/
+/-- *Existence of a pullback square over a neighbourhood for an ideal quotient of a sheafy Huber
+pair.* Around any point {lean}`z` in an open {lean}`W` of {lean}`ofPair S hS`, there is an open
+neighbourhood $`\operatorname{openSet} \le W` of {lean}`z` carrying an
+{name}`OfPairQuotientOpenSquare`, packaged as {lean}`OfPairQuotientRationalSquare S hS J hSJ W z`.
+-/
 theorem exists_ofPair_quotient_rational_square (S : Pair A)
     (hS : IsSheafyForEveryPresentation S.plus) (J : Ideal A)
     (hSJ : IsSheafyForEveryPresentation (S.quotient J).plus)
@@ -286,9 +316,9 @@ namespace OfPairQuotientOpenSquare
 variable {S : Pair A} {hS : IsSheafyForEveryPresentation S.plus} {J : Ideal A}
   {hSJ : IsSheafyForEveryPresentation (S.quotient J).plus} {O₀ : Opens (ofPair S hS).obj}
 
-/-- **Restriction of the quotient closed immersion over `O₀`** agrees with the local quotient
-closed immersion of an `OfPairQuotientOpenSquare` over `O₀`, conjugated by the range-identification
-isomorphisms. -/
+/-- *Restriction of the quotient closed immersion over {lean}`O₀`* agrees with the local quotient
+closed immersion of an {name}`OfPairQuotientOpenSquare` over {lean}`O₀`, conjugated by the
+range-identification isomorphisms. -/
 theorem restrictPreimage_quotientHom (sq : OfPairQuotientOpenSquare S hS J hSJ O₀) :
     (comapOfPair hS hSJ (Pair.quotientHom S J)).hom.restrictPreimage O₀ =
       (IsOpenImmersion.isoRestrictOfRangeEq sq.quotientMap.hom sq.range_quotientMap).inv ≫
@@ -302,8 +332,9 @@ theorem restrictPreimage_quotientHom (sq : OfPairQuotientOpenSquare S hS J hSJ O
       (IsOpenImmersion.isoRestrictOfRangeEq_hom_ofRestrict sq.quotientMap.hom
         sq.range_quotientMap)).symm
 
-/-- **Compatibility of `liftToRestrict` with `restrictPreimage`** on an `OfPairQuotientOpenSquare`
-whose `targetMap` and `quotientMap` land in `O` and its preimage. -/
+/-- *Compatibility of {name (full := TauCeti.PreAdicSpace.Hom.liftToRestrict)}`liftToRestrict` with
+{name}`restrictPreimage`* on an {name}`OfPairQuotientOpenSquare` whose {name}`targetMap` and
+{name}`quotientMap` land in {lean}`O` and its preimage. -/
 theorem quotientHom_comp_liftToRestrict (sq : OfPairQuotientOpenSquare S hS J hSJ O₀)
     {O : Opens (ofPair S hS).obj}
     (hmT : Set.range sq.targetMap.hom.base ⊆ (O : Set (ofPair S hS).obj))
@@ -317,8 +348,8 @@ theorem quotientHom_comp_liftToRestrict (sq : OfPairQuotientOpenSquare S hS J hS
   comm_restrictPreimage_of_square sq.comm O
     (Hom.liftToRestrict_ofRestrict _ _) (Hom.liftToRestrict_ofRestrict _ _)
 
-/-- **Any point of an open `O` lying in `O₀` lies in the image of
-`sq.targetMap.hom.liftToRestrict`** for an `OfPairQuotientOpenSquare` over `O₀`. -/
+/-- *Any point of an open {lean}`O` lying in {lean}`O₀` lies in the image of
+{lean}`sq.targetMap.hom.liftToRestrict`* for an {name}`OfPairQuotientOpenSquare` over {lean}`O₀`. -/
 theorem mem_range_liftToRestrict_targetMap (sq : OfPairQuotientOpenSquare S hS J hSJ O₀)
     {O : Opens (ofPair S hS).obj} {p : (ofPair S hS).obj.restrict O.isOpenEmbedding}
     (hp : p.val ∈ O₀) (ht : Set.range sq.targetMap.hom.base ⊆ (O : Set (ofPair S hS).obj)) :
@@ -326,10 +357,10 @@ theorem mem_range_liftToRestrict_targetMap (sq : OfPairQuotientOpenSquare S hS J
   obtain ⟨q, hq⟩ : p.val ∈ Set.range sq.targetMap.hom.base := sq.range_targetMap.symm ▸ hp
   exact ⟨q, Subtype.ext (by simp [hq])⟩
 
-/-- **Compatibility of a morphism `gO` on `O ≥ O₀` with `g₀` along
-`sq.targetMap.hom.liftToRestrict`**: if `gO` restricts to `g₀` along the quotient closed immersion,
-then pulling `gO` back along `sq.targetMap` and the local quotient immersion agrees with pulling
-`g₀` back along `sq.quotientMap`. -/
+/-- *Compatibility of a morphism {lean}`gO` on $`O \ge O_0` with {lean}`g₀` along
+{lean}`sq.targetMap.hom.liftToRestrict`*: if {lean}`gO` restricts to {lean}`g₀` along the quotient
+closed immersion, then pulling {lean}`gO` back along {lean}`sq.targetMap` and the local quotient
+immersion agrees with pulling {lean}`g₀` back along {lean}`sq.quotientMap`. -/
 theorem quotientHom_comp_liftToRestrict_comp (sq : OfPairQuotientOpenSquare S hS J hSJ O₀)
     {Y : PreAdicSpace.{u}} (g₀ : (ofPair (S.quotient J) hSJ).obj ⟶ Y)
     {O : Opens (ofPair S hS).obj} (hO₀O : O₀ ≤ O)

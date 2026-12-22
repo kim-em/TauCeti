@@ -9,36 +9,42 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Pullback.Affinoid
 public import TauCeti.AlgebraicGeometry.AdicSpace.Pullback.OpenImmersion
 
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Mono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affinoid charts of a fibre product of adic spaces
 
-Let `IsPullback p q f g` be a pullback square in `AdicSpace` with vertex `Z`, and let
-`W ≅ Spa(A, A⁺)`, `U ≅ Spa(B, B⁺)` and `V ≅ Spa(C, C⁺)` be open subspaces of `S`, `X` and `Y`,
-on which `f` and `g` are given by adic morphisms of Huber pairs `A → B` and `A → C`. If the
-completed tensor product `(B, B⁺) ⊗̂_A (C, C⁺)` is sheafy, the open subspace
-`p⁻¹(U) ∩ q⁻¹(V)` of `Z` is canonically `Spa((B, B⁺) ⊗̂_A (C, C⁺))`, compatibly with the
-projections: both are pullbacks of `U ⟶ S ⟵ V`
-(`TauCeti.AdicSpace.isPullback_restrict_inf_of_isPullback` and
-`TauCeti.AdicSpace.affinoid_isPullback`). The identification uses only the square and the three
-charts, so it does not depend on how `Z` was glued from affinoid charts.
+Let $`\operatorname{IsPullback}(p, q, f, g)` be a pullback square in
+{forward_lean (ns := TauCeti.AdicSpace)}`AdicSpace` with vertex $`Z`, and let
+$`W \cong \operatorname{Spa}(A, A^+)`, $`U \cong \operatorname{Spa}(B, B^+)` and
+$`V \cong \operatorname{Spa}(C, C^+)` be open subspaces of $`S`, $`X` and $`Y`, on which $`f` and
+$`g` are given by adic morphisms of Huber pairs $`A \to B` and $`A \to C`. If the completed tensor
+product $`(B, B^+) \mathbin{\hat{\otimes}_A} (C, C^+)` is sheafy, the open subspace
+$`p^{-1}(U) \cap q^{-1}(V)` of $`Z` is canonically
+$`\operatorname{Spa}((B, B^+) \mathbin{\hat{\otimes}_A} (C, C^+))`, compatibly with the projections:
+both are pullbacks of $`U \longrightarrow S \longleftarrow V`
+({name}`TauCeti.AdicSpace.isPullback_restrict_inf_of_isPullback` and
+{name}`TauCeti.AdicSpace.affinoid_isPullback`). The identification uses only the square and the
+three charts, so it does not depend on how $`Z` was glued from affinoid charts.
 
 ## Main declarations
 
-* `TauCeti.AdicSpace.isPullback_comapOfPair_completedTensor_of_iso`: the completed tensor product
-  of the charts is a pullback of `U ⟶ S ⟵ V`.
-* `TauCeti.AdicSpace.restrictInfIsoCompletedTensor`: the isomorphism
-  `Z|_{p⁻¹(U) ∩ q⁻¹(V)} ≅ Spa((B, B⁺) ⊗̂_A (C, C⁺))`.
-* `TauCeti.AdicSpace.restrictInfIsoCompletedTensor_hom_inl`,
-  `TauCeti.AdicSpace.restrictInfIsoCompletedTensor_hom_inr`,
-  `TauCeti.AdicSpace.restrictInfIsoCompletedTensor_inv_inl`,
-  `TauCeti.AdicSpace.restrictInfIsoCompletedTensor_inv_inr`: its compatibility with the
+* {forward}`TauCeti.AdicSpace.isPullback_comapOfPair_completedTensor_of_iso`: the completed tensor
+  product of the charts is a pullback of $`U \longrightarrow S \longleftarrow V`.
+* {forward}`TauCeti.AdicSpace.restrictInfIsoCompletedTensor`: the isomorphism
+  $`Z|_{p^{-1}(U) \cap q^{-1}(V)} \cong \operatorname{Spa}((B, B^+) \mathbin{\hat{\otimes}_A} (C, C^+))`.
+* {forward}`TauCeti.AdicSpace.restrictInfIsoCompletedTensor_hom_inl`,
+  {forward}`TauCeti.AdicSpace.restrictInfIsoCompletedTensor_hom_inr`,
+  {forward}`TauCeti.AdicSpace.restrictInfIsoCompletedTensor_inv_inl`,
+  {forward}`TauCeti.AdicSpace.restrictInfIsoCompletedTensor_inv_inr`: its compatibility with the
   projections.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Theorem 8.56, the affinoid
-  fibre product used here through `TauCeti.AdicSpace.affinoid_isPullback`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Theorem 8.56, the affinoid
+  fibre product used here through {name}`TauCeti.AdicSpace.affinoid_isPullback`.
 -/
 
 public section
@@ -69,10 +75,13 @@ variable {A B C : Type u}
   {eW : S.restrict W ≅ ofPair SA hSA} {eU : X.restrict U ≅ ofPair TB hTB}
   {eV : Y.restrict V ≅ ofPair UC hUC}
 
-/-- **The completed tensor product of affinoid charts is a fibre product of the charts over
-`S`**: if `f : X ⟶ S` and `g : Y ⟶ S` are given on charts `U ≅ Spa(B, B⁺)`, `V ≅ Spa(C, C⁺)`
-over a chart `W ≅ Spa(A, A⁺)` by adic morphisms of Huber pairs, and `(B, B⁺) ⊗̂_A (C, C⁺)` is
-sheafy, then `Spa((B, B⁺) ⊗̂_A (C, C⁺))` is a pullback of `U ⟶ S` and `V ⟶ S`. -/
+/-- *The completed tensor product of affinoid charts is a fibre product of the charts over
+{lean}`S`*: if $`f : X \longrightarrow S` and $`g : Y \longrightarrow S` are given on charts
+$`U \cong \operatorname{Spa}(B, B^+)`, $`V \cong \operatorname{Spa}(C, C^+)` over a chart
+$`W \cong \operatorname{Spa}(A, A^+)` by adic morphisms of Huber pairs, and
+$`(B, B^+) \mathbin{\hat{\otimes}_A} (C, C^+)` is sheafy, then
+$`\operatorname{Spa}((B, B^+) \mathbin{\hat{\otimes}_A} (C, C^+))` is a pullback of
+$`U \longrightarrow S` and $`V \longrightarrow S`. -/
 theorem isPullback_comapOfPair_completedTensor_of_iso {f : X ⟶ S} {g : Y ⟶ S}
     (hTU : IsSheafyForEveryPresentation (TB.completedTensor A UC).plus)
     (hφ : φ.toRingHom = algebraMap A B) (hψ : ψ.toRingHom = algebraMap A C)
@@ -91,11 +100,12 @@ theorem isPullback_comapOfPair_completedTensor_of_iso {f : X ⟶ S} {g : Y ⟶ S
 
 variable {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S}
 
-/-- **Affinoid chart of a fibre product**: for a pullback square
-`IsPullback p q f g` and charts `W ≅ Spa(A, A⁺)` of `S`, `U ≅ Spa(B, B⁺)` of `X` and
-`V ≅ Spa(C, C⁺)` of `Y` on which `f` and `g` are given by adic morphisms of Huber pairs, with
-`(B, B⁺) ⊗̂_A (C, C⁺)` sheafy, the open subspace `p⁻¹(U) ∩ q⁻¹(V)` of `Z` is
-`Spa((B, B⁺) ⊗̂_A (C, C⁺))`. -/
+/-- *Affinoid chart of a fibre product*: for a pullback square {lean}`IsPullback p q f g` and charts
+$`W \cong \operatorname{Spa}(A, A^+)` of {lean}`S`, $`U \cong \operatorname{Spa}(B, B^+)` of
+{lean}`X` and $`V \cong \operatorname{Spa}(C, C^+)` of {lean}`Y` on which {lean}`f` and {lean}`g`
+are given by adic morphisms of Huber pairs, with $`(B, B^+) \mathbin{\hat{\otimes}_A} (C, C^+)`
+sheafy, the open subspace $`p^{-1}(U) \cap q^{-1}(V)` of {lean}`Z` is
+$`\operatorname{Spa}((B, B^+) \mathbin{\hat{\otimes}_A} (C, C^+))`. -/
 noncomputable def restrictInfIsoCompletedTensor (hs : IsPullback p q f g)
     (hTU : IsSheafyForEveryPresentation (TB.completedTensor A UC).plus)
     (hφ : φ.toRingHom = algebraMap A B) (hψ : ψ.toRingHom = algebraMap A C)
@@ -106,8 +116,9 @@ noncomputable def restrictInfIsoCompletedTensor (hs : IsPullback p q f g)
   (isPullback_restrict_inf_of_isPullback hs U V).isoIsPullback _ _
     (isPullback_comapOfPair_completedTensor_of_iso hTU hφ hψ hf hg)
 
-/-- The isomorphism `restrictInfIsoCompletedTensor` is compatible with the first projections:
-it carries the restriction of `p` to `Spa(inl)`. -/
+/-- The isomorphism {name}`restrictInfIsoCompletedTensor` is compatible with the first projections:
+it carries the restriction of {lean}`p` to $`\operatorname{Spa}` of
+{name}`Pair.completedTensor.inl`. -/
 @[reassoc (attr := simp)]
 theorem restrictInfIsoCompletedTensor_hom_inl (hs : IsPullback p q f g)
     (hTU : IsSheafyForEveryPresentation (TB.completedTensor A UC).plus)
@@ -119,8 +130,9 @@ theorem restrictInfIsoCompletedTensor_hom_inl (hs : IsPullback p q f g)
       liftRestrict p inf_le_left :=
   IsPullback.isoIsPullback_hom_fst _ _ _ _
 
-/-- The isomorphism `restrictInfIsoCompletedTensor` is compatible with the second projections:
-it carries the restriction of `q` to `Spa(inr)`. -/
+/-- The isomorphism {name}`restrictInfIsoCompletedTensor` is compatible with the second projections:
+it carries the restriction of {lean}`q` to $`\operatorname{Spa}` of
+{name}`Pair.completedTensor.inr`. -/
 @[reassoc (attr := simp)]
 theorem restrictInfIsoCompletedTensor_hom_inr (hs : IsPullback p q f g)
     (hTU : IsSheafyForEveryPresentation (TB.completedTensor A UC).plus)
@@ -132,8 +144,9 @@ theorem restrictInfIsoCompletedTensor_hom_inr (hs : IsPullback p q f g)
       liftRestrict q inf_le_right :=
   IsPullback.isoIsPullback_hom_snd _ _ _ _
 
-/-- The inverse of `restrictInfIsoCompletedTensor` is compatible with the first projections:
-it carries `Spa(inl)` to the restriction of `p`. -/
+/-- The inverse of {name}`restrictInfIsoCompletedTensor` is compatible with the first projections:
+it carries $`\operatorname{Spa}` of {name}`Pair.completedTensor.inl` to the restriction of
+{lean}`p`. -/
 @[reassoc (attr := simp)]
 theorem restrictInfIsoCompletedTensor_inv_inl (hs : IsPullback p q f g)
     (hTU : IsSheafyForEveryPresentation (TB.completedTensor A UC).plus)
@@ -144,8 +157,9 @@ theorem restrictInfIsoCompletedTensor_inv_inl (hs : IsPullback p q f g)
       comapOfPair hTB hTU (Pair.completedTensor.inl A TB UC) ≫ eU.inv :=
   IsPullback.isoIsPullback_inv_fst _ _ _ _
 
-/-- The inverse of `restrictInfIsoCompletedTensor` is compatible with the second projections:
-it carries `Spa(inr)` to the restriction of `q`. -/
+/-- The inverse of {name}`restrictInfIsoCompletedTensor` is compatible with the second projections:
+it carries $`\operatorname{Spa}` of {name}`Pair.completedTensor.inr` to the restriction of
+{lean}`q`. -/
 @[reassoc (attr := simp)]
 theorem restrictInfIsoCompletedTensor_inv_inr (hs : IsPullback p q f g)
     (hTU : IsSheafyForEveryPresentation (TB.completedTensor A UC).plus)

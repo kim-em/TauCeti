@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Dimension
 public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Finite
 
+set_option doc.verso true
+
 /-!
 # Isogeny criteria over a field
 
@@ -17,7 +19,7 @@ both factors are. These criteria apply over any field.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, §8, Proposition 8.1.
+* J. S. Milne, _Abelian Varieties_, §8, Proposition 8.1.
 -/
 
 public section

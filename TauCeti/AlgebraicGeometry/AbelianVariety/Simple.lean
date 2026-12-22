@@ -13,6 +13,9 @@ import TauCeti.AlgebraicGeometry.AbelianVariety.Image
 import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Coefficient
 import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Dimension
 import TauCeti.Topology.KrullDimension.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple abelian varieties
@@ -22,40 +25,48 @@ subvarieties over the ground field. A proper closed abelian subvariety has stric
 dimension. Consequently every abelian variety of dimension one is simple, whereas a product of
 two positive-dimensional abelian varieties is not simple.
 
-A nonzero homomorphism `f : A ⟶ B` into a simple abelian variety is surjective, so `B` has
-dimension at most that of `A`. When also `dim A ≤ dim B`, such an `f` is an isogeny. In particular
-the nonzero endomorphisms of a simple abelian variety are exactly its self-isogenies, and its
-endomorphism ring is a domain.
+A nonzero homomorphism $`f : A \longrightarrow B` into a simple abelian variety is surjective, so
+$`B` has dimension at most that of $`A`. When also $`\dim A \le \dim B`, such an $`f` is an isogeny.
+In particular the nonzero endomorphisms of a simple abelian variety are exactly its self-isogenies,
+and its endomorphism ring is a domain.
 
 With rational coefficients, every nonzero homomorphism into a simple abelian variety from one of at
 most the same dimension is an isomorphism, being a nonzero rational multiple of an isogeny. Hence
-every nonzero element of the rational endomorphism algebra `End0 A = ℚ ⊗ End A` of a simple abelian
-variety is a unit. In characteristic zero `End0 A` is moreover nontrivial, so its units are exactly
-its nonzero elements and it is a division ring.
+every nonzero element of the rational endomorphism algebra
+$`\operatorname{End0}(A) = \mathbb{Q} \otimes \operatorname{End}(A)` of a simple abelian variety is
+a unit. In characteristic zero $`\operatorname{End0}(A)` is moreover nontrivial, so its units are
+exactly its nonzero elements and it is a division ring.
 
 ## Main results
 
-* `AbelianVariety.IsSimple.surjective_of_ne_one`: a nonzero homomorphism into a simple abelian
-  variety is surjective.
-* `AbelianVariety.IsSimple.dim_le_of_ne_one`: a simple abelian variety has dimension at most that
-  of the source of any nonzero homomorphism into it.
-* `AbelianVariety.IsSimple.isIsogeny_iff_ne_one`: a homomorphism into a simple abelian variety of
-  dimension at least that of the source is an isogeny exactly when it is nonzero.
-* `AbelianVariety.IsSimple.isDomain_end`: the endomorphism ring of a simple abelian variety is a
-  domain.
-* `AbelianVariety.IsSimple.isIso_of_ne_zero`: with rational coefficients, a nonzero homomorphism
-  into a simple abelian variety from one of at most the same dimension is an isomorphism.
-* `AbelianVariety.IsSimple.isUnit_of_ne_zero`: every nonzero element of `End0 A` is a unit.
-* `AbelianVariety.IsSimple.isUnit_iff_ne_zero`: when `End0 A` is nontrivial, as it is in
-  characteristic zero, its units are exactly its nonzero elements.
-* `AbelianVariety.IsSimple.divisionRingEnd0`: when `End0 A` is nontrivial, as it is in
-  characteristic zero, it is a division ring.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.surjective_of_ne_one)}`AbelianVariety.IsSimple.surjective_of_ne_one`:
+  a nonzero homomorphism into a simple abelian variety is surjective.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.dim_le_of_ne_one)}`AbelianVariety.IsSimple.dim_le_of_ne_one`:
+  a simple abelian variety has dimension at most that of the source of any nonzero homomorphism into
+  it.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.isIsogeny_iff_ne_one)}`AbelianVariety.IsSimple.isIsogeny_iff_ne_one`:
+  a homomorphism into a simple abelian variety of dimension at least that of the source is an
+  isogeny exactly when it is nonzero.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.isDomain_end)}`AbelianVariety.IsSimple.isDomain_end`:
+  the endomorphism ring of a simple abelian variety is a domain.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.isIso_of_ne_zero)}`AbelianVariety.IsSimple.isIso_of_ne_zero`:
+  with rational coefficients, a nonzero homomorphism into a simple abelian variety from one of at
+  most the same dimension is an isomorphism.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.isUnit_of_ne_zero)}`AbelianVariety.IsSimple.isUnit_of_ne_zero`:
+  every nonzero element of $`\operatorname{End0}(A)` is a unit.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.isUnit_iff_ne_zero)}`AbelianVariety.IsSimple.isUnit_iff_ne_zero`:
+  when $`\operatorname{End0}(A)` is nontrivial, as it is in characteristic zero, its units are
+  exactly its nonzero elements.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.divisionRingEnd0)}`AbelianVariety.IsSimple.divisionRingEnd0`:
+  when $`\operatorname{End0}(A)` is nontrivial, as it is in characteristic zero, it is a division
+  ring.
 
 ## References
 
-* J. S. Milne, [*Abelian Varieties*, Chapter I, §10](https://www.jmilne.org/math/CourseNotes/AV.pdf).
-  The statement that a nonzero endomorphism of a simple abelian variety is an isogeny is the first
-  step of the proof that its endomorphism algebra is a division algebra.
+* J. S. Milne, [_Abelian Varieties_, Chapter I,
+  §10](https://www.jmilne.org/math/CourseNotes/AV.pdf). The statement that a nonzero endomorphism of
+  a simple abelian variety is an isogeny is the first step of the proof that its endomorphism
+  algebra is a division algebra.
 -/
 
 public section
@@ -146,7 +157,7 @@ theorem not_isSimple_prod (hA : A.dim ≠ 0) (hB : B.dim ≠ 0) : ¬ IsSimple (A
 /-! ### Homomorphisms into a simple abelian variety -/
 
 /-- A homomorphism into a simple abelian variety is surjective unless it is the zero
-homomorphism, written `1`. -/
+homomorphism, written $`1`. -/
 theorem IsSimple.surjective_of_ne_one (hB : IsSimple B) {f : A ⟶ B} (hf : f ≠ 1) :
     Surjective (Hom.toSchemeHom f) :=
   surjective_of_ne_one_of_dim_eq_zero_or_isIso f hf hB.dim_eq_zero_or_isIso
@@ -226,17 +237,18 @@ theorem IsSimple.isUnit_of_ne_zero (hA : IsSimple A) {x : End0 A} (hx : x ≠ 0)
     ((CategoryTheory.isUnit_iff_isIso (e.symm x)).mpr this).map e
 
 /-- An element of the nontrivial rational endomorphism algebra of a simple abelian variety is a
-unit exactly when it is nonzero. In characteristic zero `End0 A` is nontrivial by
-`nontrivial_end0`. -/
+unit exactly when it is nonzero. In characteristic zero {lean}`End0 A` is nontrivial by
+{name}`nontrivial_end0`. -/
 theorem IsSimple.isUnit_iff_ne_zero [Nontrivial (End0 A)] (hA : IsSimple A) {x : End0 A} :
     IsUnit x ↔ x ≠ 0 :=
   ⟨IsUnit.ne_zero (M₀ := End0 A), hA.isUnit_of_ne_zero⟩
 
-/-- The nontrivial rational endomorphism algebra of a simple abelian variety is a division ring;
-in characteristic zero `End0 A` is nontrivial by `nontrivial_end0`. The structure extends the ring
-structure of `End0 A`, its casts from `ℚ` and `ℚ≥0` are the algebra map of the tensor product, and
-its actions of `ℚ` and `ℚ≥0` are the scalar actions of the tensor product, so the induced `ℚ`- and
-`ℚ≥0`-algebra structures are definitionally the existing ones. -/
+/-- The nontrivial rational endomorphism algebra of a simple abelian variety is a division ring; in
+characteristic zero {lean}`End0 A` is nontrivial by {name}`nontrivial_end0`. The structure extends
+the ring structure of {lean}`End0 A`, its casts from $`\mathbb{Q}` and $`\mathbb{Q}\ge0` are the
+algebra map of the tensor product, and its actions of $`\mathbb{Q}` and $`\mathbb{Q}\ge0` are the
+scalar actions of the tensor product, so the induced $`\mathbb{Q}`- and $`\mathbb{Q}\ge0`-algebra
+structures are definitionally the existing ones. -/
 noncomputable abbrev IsSimple.divisionRingEnd0 [Nontrivial (End0 A)] (hA : IsSimple A) :
     DivisionRing (End0 A) :=
   let base : DivisionRing (End0 A) :=

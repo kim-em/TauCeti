@@ -15,18 +15,20 @@ import TauCeti.AlgebraicGeometry.GroupScheme.Etale
 import TauCeti.AlgebraicGeometry.GroupScheme.Unramified
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 
+set_option doc.verso true
+
 /-!
 # Ramification of abelian variety torsion
 
-If the integer `n` vanishes in the ground field, multiplication by `n` is not formally
+If the integer $`n` vanishes in the ground field, multiplication by $`n` is not formally
 unramified on an abelian variety of positive dimension. The scheme-theoretic kernel
 criterion transfers this obstruction to the torsion scheme. Conversely, the torsion scheme
-is étale whenever multiplication by `n` is. In dimension zero the multiplication map is the
+is étale whenever multiplication by $`n` is. In dimension zero the multiplication map is the
 identity, so the torsion scheme is étale.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, Theorem 7.2.
+* J. S. Milne, _Abelian Varieties_, Theorem 7.2.
 -/
 
 public section
@@ -42,7 +44,7 @@ universe u
 
 variable {K : Type u} [Field K]
 
-/-- Multiplication by `n` is formally unramified exactly when the `n`-torsion scheme
+/-- Multiplication by {lean}`n` is formally unramified exactly when the {lean}`n`-torsion scheme
 is formally unramified over the ground field. -/
 theorem formallyUnramified_mulBy_iff_formallyUnramified_torsion_hom
     (A : AbelianVariety K) (n : ℤ) :
@@ -56,8 +58,8 @@ theorem formallyUnramified_mulBy_iff_formallyUnramified_torsion_hom
   exact GroupScheme.formallyUnramified_zpow_iff_formallyUnramified_torsion_hom
     (CommGrp.mk A.toOver) n
 
-/-- If multiplication by `n` is étale, then the `n`-torsion scheme, its fibre over the zero
-section, is étale over the ground field. -/
+/-- If multiplication by {lean}`n` is étale, then the {lean}`n`-torsion scheme, its fibre over the
+zero section, is étale over the ground field. -/
 theorem etale_torsion_hom_of_etale_mulBy (A : AbelianVariety K) (n : ℤ)
     [Etale (Hom.toSchemeHom (mulBy A n))] :
     Etale (GroupScheme.torsion (CommGrp.mk A.toOver) n).X.hom := by

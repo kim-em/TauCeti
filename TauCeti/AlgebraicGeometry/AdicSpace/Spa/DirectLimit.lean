@@ -10,67 +10,73 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.DirectLimit
 public import TauCeti.RingTheory.Huber.DirectLimit
 public import TauCeti.RingTheory.Huber.Continuous.OfCofinal
 public import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adic spectrum of a directed colimit of Huber pairs
 
-Let `(Aᵢ, Aᵢ⁺)` be a directed system of topological rings with plus rings, with continuous
-transition maps `tᵢⱼ` carrying `Aᵢ⁺` into `Aⱼ⁺`, and let `φᵢ : Aᵢ → L` be continuous ring
-homomorphisms into a topological ring `L` with a plus ring `L⁺`, exhibiting `L` as the colimit
-of the rings `Aᵢ` and `L⁺` as the union of the images of the `Aᵢ⁺`. Assume that `L` has a pair
-of definition `(L₀, I)` whose ideal of definition `I` consists of images of topologically
-nilpotent elements of the stages. For a filtered colimit of Tate pairs with compatible rings of
-definition `A_{i,0}` containing a common pseudouniformiser `ϖ`, topologised so that
-`L₀ = colim A_{i,0}` is open with its `ϖ`-adic topology, this holds with `I = ϖ L₀`: an element
-`ϖ c` with `c` coming from `A_{j,0}` is the image of a topologically nilpotent element of a
-later stage (`TauCeti.Huber.exists_isTopologicallyNilpotent_eq_of_mem_idealOfDefinition`).
+Let $`(A_i, A_i^+)` be a directed system of topological rings with plus rings, with continuous
+transition maps $`t_{ij}` carrying $`A_i^+` into $`A_j^+`, and let $`\varphi_i : A_i \to L` be
+continuous ring homomorphisms into a topological ring $`L` with a plus ring $`L^+`, exhibiting $`L`
+as the colimit of the rings $`A_i` and $`L^+` as the union of the images of the $`A_i^+`. Assume
+that $`L` has a pair of definition $`(L_0, I)` whose ideal of definition $`I` consists of images of
+topologically nilpotent elements of the stages. For a filtered colimit of Tate pairs with compatible
+rings of definition $`A_{i,0}` containing a common pseudouniformiser $`\varpi`, topologised so that
+$`L_0 = \operatorname{colim}(A_{i,0})` is open with its $`\varpi`-adic topology, this holds with
+$`I = \varpi L_0`: an element $`\varpi c` with $`c` coming from $`A_{j,0}` is the image of a
+topologically nilpotent element of a later stage
+({name}`TauCeti.Huber.exists_isTopologicallyNilpotent_eq_of_mem_idealOfDefinition`).
 
-Then a point of `Spv L` lies in `Spa(L, L⁺)` exactly when all its pullbacks lie in the
-`Spa(Aᵢ, Aᵢ⁺)` (`TauCeti.ValuationSpectrum.mem_spa_iff_forall_comap_mem_spa`). The key step is
-that continuity of a valuation on `L` can be tested on the stages
-(`TauCeti.ValuationSpectrum.isContinuous_of_forall_isContinuous_comap`): by Huber's criterion it
-suffices that `v ≤ 1` on `I` and that `v` has cofinal values on a finite generating set of `I`,
-and both are read off from continuity at a stage where the relevant elements live. Combined with
-the description of `Spv L` as the inverse limit of the `Spv Aᵢ`
-(`TauCeti.ValuationSpectrum.directLimitHomeomorph`), this identifies `Spa(L, L⁺)` with the
-inverse limit of the adic spectra:
+Then a point of $`\operatorname{Spv}(L)` lies in $`\operatorname{Spa}(L, L^+)` exactly when all its
+pullbacks lie in the $`\operatorname{Spa}(A_i, A_i^+)`
+({forward}`TauCeti.ValuationSpectrum.mem_spa_iff_forall_comap_mem_spa`). The key step is that
+continuity of a valuation on $`L` can be tested on the stages
+({forward}`TauCeti.ValuationSpectrum.isContinuous_of_forall_isContinuous_comap`): by Huber's
+criterion it suffices that $`v \le 1` on $`I` and that $`v` has cofinal values on a finite
+generating set of $`I`, and both are read off from continuity at a stage where the relevant elements
+live. Combined with the description of $`\operatorname{Spv}(L)` as the inverse limit of the
+$`\operatorname{Spv}(A_i)` ({name}`TauCeti.ValuationSpectrum.directLimitHomeomorph`), this
+identifies $`\operatorname{Spa}(L, L^+)` with the inverse limit of the adic spectra:
 
-```text
+```
 Spa(L, L⁺) ≃ₜ lim_i Spa(Aᵢ, Aᵢ⁺),
 ```
 
-the limit being realised as the subspace of compatible families in `∏ᵢ Spa(Aᵢ, Aᵢ⁺)`
-(`TauCeti.ValuationSpectrum.spaDirectLimitHomeomorph`). Moreover every rational subset
-`R(T/s)` of `Spa(L, L⁺)` is the preimage of a rational subset of a single stage, whose
-numerators generate the unit ideal when `T` does
-(`TauCeti.ValuationSpectrum.exists_spaComap_preimage_rationalSubset`).
+the limit being realised as the subspace of compatible families in
+$`\prod_i \operatorname{Spa}(A_i, A_i^+)`
+({forward}`TauCeti.ValuationSpectrum.spaDirectLimitHomeomorph`). Moreover every rational subset
+$`R(T/s)` of $`\operatorname{Spa}(L, L^+)` is the preimage of a rational subset of a single stage,
+whose numerators generate the unit ideal when $`T` does
+({forward}`TauCeti.ValuationSpectrum.exists_spaComap_preimage_rationalSubset`).
 
-For a colimit of Tate pairs these hypotheses are met by the `ϖ'`-adic topology on `L` and the union
-of the plus rings (`TauCeti/RingTheory/Huber/DirectLimit.lean`), which gives the homeomorphism
-`TauCeti.ValuationSpectrum.spaTateDirectLimitHomeomorph` with no pair of definition of `L` as
-input.
+For a colimit of Tate pairs these hypotheses are met by the $`\varpi'`-adic topology on $`L` and the
+union of the plus rings ({module}`TauCeti.RingTheory.Huber.DirectLimit`), which gives the
+homeomorphism {forward}`TauCeti.ValuationSpectrum.spaTateDirectLimitHomeomorph` with no pair of
+definition of $`L` as input.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isContinuous_of_forall_isContinuous_comap`: continuity of a point of
-  `Spv L` descends from the stages.
-* `TauCeti.ValuationSpectrum.mem_spa_iff_forall_comap_mem_spa`: membership in `Spa(L, L⁺)` is
-  tested on the stages.
-* `TauCeti.ValuationSpectrum.isEmbedding_pi_spaComap`,
-  `TauCeti.ValuationSpectrum.range_pi_spaComap`,
-  `TauCeti.ValuationSpectrum.spaDirectLimitHomeomorph`: `Spa(L, L⁺)` is homeomorphic to the
-  inverse limit of the `Spa(Aᵢ, Aᵢ⁺)`.
-* `TauCeti.ValuationSpectrum.spaTateDirectLimitHomeomorph`: the same for a colimit of Tate pairs
-  with the `ϖ'`-adic topology.
-* `TauCeti.ValuationSpectrum.exists_spaComap_preimage_rationalSubset`: rational subsets of
-  `Spa(L, L⁺)` come from a finite stage.
+* {forward}`TauCeti.ValuationSpectrum.isContinuous_of_forall_isContinuous_comap`: continuity of a
+  point of $`\operatorname{Spv}(L)` descends from the stages.
+* {forward}`TauCeti.ValuationSpectrum.mem_spa_iff_forall_comap_mem_spa`: membership in
+  $`\operatorname{Spa}(L, L^+)` is tested on the stages.
+* {forward}`TauCeti.ValuationSpectrum.isEmbedding_pi_spaComap`,
+  {forward}`TauCeti.ValuationSpectrum.range_pi_spaComap`,
+  {forward}`TauCeti.ValuationSpectrum.spaDirectLimitHomeomorph`: $`\operatorname{Spa}(L, L^+)` is
+  homeomorphic to the inverse limit of the $`\operatorname{Spa}(A_i, A_i^+)`.
+* {forward}`TauCeti.ValuationSpectrum.spaTateDirectLimitHomeomorph`: the same for a colimit of Tate
+  pairs with the $`\varpi'`-adic topology.
+* {forward}`TauCeti.ValuationSpectrum.exists_spaComap_preimage_rationalSubset`: rational subsets of
+  $`\operatorname{Spa}(L, L^+)` come from a finite stage.
 
 ## References
 
-* K. S. Kedlaya, R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya, R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.6, Remark 2.6.3.
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §7.2, Remark 7.11(1) and Theorem 7.10.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §6, proof of Lemma 6.13(ii).
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §7.2, Remark 7.11(1) and Theorem 7.10.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §6, proof of Lemma 6.13(ii).
 -/
 
 public section
@@ -89,11 +95,11 @@ variable [IsDirectedOrder ι] (hφt : ∀ i j (h : i ≤ j) a, φ j (t i j h a) 
   (hcover : ∀ x : L, ∃ i a, φ i a = x)
 
 include hφt hcover in
-/-- **Continuity of a valuation on a colimit descends from the stages.** Let `L` be the colimit
-of a directed system of topological rings `Aᵢ` with continuous transition maps, and let
-`(L₀, I)` be a pair of definition of `L` whose ideal of definition consists of images of
-topologically nilpotent elements of the stages. A point of `Spv L` whose pullbacks to all the
-`Aᵢ` are continuous is continuous. -/
+/-- *Continuity of a valuation on a colimit descends from the stages.* Let {lean}`L` be the colimit
+of a directed system of topological rings $`A_i` with continuous transition maps, and let
+$`(L_0, I)` be a pair of definition of {lean}`L` whose ideal of definition consists of images of
+topologically nilpotent elements of the stages. A point of {lean}`Spv L` whose pullbacks to all the
+$`A_i` are continuous is continuous. -/
 theorem isContinuous_of_forall_isContinuous_comap [∀ i, ContinuousConstSMul (A i)ᵐᵒᵖ (A i)]
     [SeparatelyContinuousAdd L] (ht : ∀ i j (h : i ≤ j), Continuous (t i j h))
     (P : Huber.PairOfDefinition L)
@@ -147,10 +153,10 @@ variable (Aplus : ∀ i, Subring (A i)) (Lplus : Subring L)
   (hφc : ∀ i, Continuous (φ i)) (hφplus : ∀ i, ∀ a ∈ Aplus i, φ i a ∈ Lplus)
 
 include hφc hφplus in
-/-- **Membership in the adic spectrum of a colimit is tested on the stages.** Under the
-hypotheses of `isContinuous_of_forall_isContinuous_comap`, if moreover `L⁺` is the union of the
-images of the `Aᵢ⁺`, a point of `Spv L` lies in `Spa(L, L⁺)` exactly when its pullback along
-every `φᵢ` lies in `Spa(Aᵢ, Aᵢ⁺)`. -/
+/-- *Membership in the adic spectrum of a colimit is tested on the stages.* Under the hypotheses of
+{name}`isContinuous_of_forall_isContinuous_comap`, if moreover $`L^+` is the union of the images of
+the $`A_i^+`, a point of {lean}`Spv L` lies in $`\operatorname{Spa}(L, L^+)` exactly when its
+pullback along every $`\varphi_i` lies in $`\operatorname{Spa}(A_i, A_i^+)`. -/
 theorem mem_spa_iff_forall_comap_mem_spa [IsDirectedOrder ι]
     [∀ i, ContinuousConstSMul (A i)ᵐᵒᵖ (A i)] [SeparatelyContinuousAdd L]
     (hφt : ∀ i j (h : i ≤ j) a, φ j (t i j h a) = φ i a)
@@ -169,9 +175,10 @@ variable [IsDirectedOrder ι] (hφt : ∀ i j (h : i ≤ j) a, φ j (t i j h a) 
   (hcover : ∀ x : L, ∃ i a, φ i a = x)
 
 include hφt hcover in
-/-- **The adic spectrum of a colimit embeds into the product of the adic spectra of the stages.**
-If every element of `L` comes from some stage, the map
-`Spa(L, L⁺) → ∏ᵢ Spa(Aᵢ, Aᵢ⁺)` given by the pullbacks along the `φᵢ` is a topological embedding.
+/-- *The adic spectrum of a colimit embeds into the product of the adic spectra of the stages.* If
+every element of {lean}`L` comes from some stage, the map
+$`\operatorname{Spa}(L, L^+) \to \prod_i \operatorname{Spa}(A_i, A_i^+)` given by the pullbacks
+along the $`\varphi_i` is a topological embedding.
 -/
 theorem isEmbedding_pi_spaComap :
     IsEmbedding fun (v : spa Lplus) i ↦ spaComap (φ i) (hφc i) (Aplus i) Lplus (hφplus i) v := by
@@ -193,10 +200,12 @@ variable [∀ i, ContinuousConstSMul (A i)ᵐᵒᵖ (A i)] [SeparatelyContinuous
   (hLplus : ∀ x ∈ Lplus, ∃ i, ∃ a ∈ Aplus i, φ i a = x)
 
 include hφt hcover ht hker hP hLplus in
-/-- **The compatible families of points of the adic spectra are the points of the colimit.**
-Under the hypotheses of `mem_spa_iff_forall_comap_mem_spa`, and if `L` is the colimit of the
-directed system of rings `(Aᵢ, tᵢⱼ)`, the image of `Spa(L, L⁺) → ∏ᵢ Spa(Aᵢ, Aᵢ⁺)` is the set of
-families compatible with the maps `Spa(Aⱼ, Aⱼ⁺) → Spa(Aᵢ, Aᵢ⁺)` induced by the `tᵢⱼ`. -/
+/-- *The compatible families of points of the adic spectra are the points of the colimit.* Under the
+hypotheses of {name}`mem_spa_iff_forall_comap_mem_spa`, and if {lean}`L` is the colimit of the
+directed system of rings $`(A_i, t_{ij})`, the image of
+$`\operatorname{Spa}(L, L^+) \to \prod_i \operatorname{Spa}(A_i, A_i^+)` is the set of families
+compatible with the maps $`\operatorname{Spa}(A_j, A_j^+) \to \operatorname{Spa}(A_i, A_i^+)`
+induced by the $`t_{ij}`. -/
 theorem range_pi_spaComap :
     Set.range (fun (v : spa Lplus) i ↦ spaComap (φ i) (hφc i) (Aplus i) Lplus (hφplus i) v) =
       {w : ∀ i, spa (Aplus i) | ∀ i j (h : i ≤ j),
@@ -217,10 +226,10 @@ theorem range_pi_spaComap :
       fun i ↦ hvi i ▸ (w i).property
   exact ⟨⟨v, hmem⟩, funext fun i ↦ Subtype.ext ((spaComap_val _ _ _ _ _ _).trans (hvi i))⟩
 
-/-- **The adic spectrum of a directed colimit of Huber pairs is the inverse limit of the adic
-spectra of the stages.** Under the hypotheses of `range_pi_spaComap`, pulling back along the
-`φᵢ` is a homeomorphism of `Spa(L, L⁺)` onto the space of compatible families of points of the
-`Spa(Aᵢ, Aᵢ⁺)`. -/
+/-- *The adic spectrum of a directed colimit of Huber pairs is the inverse limit of the adic spectra
+of the stages.* Under the hypotheses of {name}`range_pi_spaComap`, pulling back along the
+$`\varphi_i` is a homeomorphism of $`\operatorname{Spa}(L, L^+)` onto the space of compatible
+families of points of the $`\operatorname{Spa}(A_i, A_i^+)`. -/
 noncomputable def spaDirectLimitHomeomorph :
     spa Lplus ≃ₜ {w : ∀ i, spa (Aplus i) | ∀ i j (h : i ≤ j),
       spaComap (t i j h) (ht i j h) (Aplus i) (Aplus j) (htplus i j h) (w j) = w i} :=
@@ -228,15 +237,16 @@ noncomputable def spaDirectLimitHomeomorph :
     (Homeomorph.setCongr
       (range_pi_spaComap Aplus Lplus hφc hφplus hφt hcover ht htplus hker P hP hLplus))
 
-/-- The `i`-th coordinate of `spaDirectLimitHomeomorph` is the pullback along `φᵢ`. -/
+/-- The {lean}`i`-th coordinate of {name}`spaDirectLimitHomeomorph` is the pullback along
+$`\varphi_i`. -/
 @[simp]
 theorem spaDirectLimitHomeomorph_apply_coe (v : spa Lplus) (i : ι) :
     (spaDirectLimitHomeomorph Aplus Lplus hφc hφplus hφt hcover ht htplus hker P hP hLplus v :
       ∀ i, spa (Aplus i)) i = spaComap (φ i) (hφc i) (Aplus i) Lplus (hφplus i) v :=
   (rfl)
 
-/-- The point of `Spa(L, L⁺)` glued from a compatible family pulls back to the `i`-th member of
-the family along `φᵢ`. -/
+/-- The point of $`\operatorname{Spa}(L, L^+)` glued from a compatible family pulls back to the
+{lean}`i`-th member of the family along $`\varphi_i`. -/
 @[simp]
 theorem spaComap_spaDirectLimitHomeomorph_symm_apply
     (w : {w : ∀ i, spa (Aplus i) | ∀ i j (h : i ≤ j),
@@ -266,18 +276,20 @@ variable [IsDirectedOrder ι] [∀ i, IsTopologicalRing (A i)] [IsTopologicalRin
   (Lplus : Subring L) (hφplus : ∀ i, ∀ a ∈ Aplus i, φ i a ∈ Lplus)
   (hLplus : ∀ x ∈ Lplus, ∃ i, ∃ a ∈ Aplus i, φ i a = x)
 
-/-- **The adic spectrum of a colimit of Tate pairs is the inverse limit of the adic spectra.**
-Let `L` be the colimit of a directed system of topological rings `Aᵢ` with open subrings
-`A₀ᵢ ⊆ Aᵢ⁺`, where the subrings `Aᵢ⁺` consist of power-bounded elements and are preserved by
-the transition maps, let `L₀` and `L⁺` be the unions of the images of the `A₀ᵢ` and of the
-`Aᵢ⁺`, and give `L` the `ϖ'`-adic topology for the image `ϖ'` of a pseudouniformiser of some
-stage. Then pulling back along the `φᵢ` is a homeomorphism of
-`Spa(L, L⁺)` onto the space of compatible families of points of the `Spa(Aᵢ, Aᵢ⁺)`.
+/-- *The adic spectrum of a colimit of Tate pairs is the inverse limit of the adic spectra.* Let
+{lean}`L` be the colimit of a directed system of topological rings $`A_i` with open subrings
+$`A_{0i} \subseteq A_i^+`, where the subrings $`A_i^+` consist of power-bounded elements and are
+preserved by the transition maps, let {lean}`L₀` and $`L^+` be the unions of the images of the
+$`A_{0i}` and of the $`A_i^+`, and give {lean}`L` the {lean}`ϖ'`-adic topology for the image
+{lean}`ϖ'` of a pseudouniformiser of some stage. Then pulling back along the $`\varphi_i` is a
+homeomorphism of $`\operatorname{Spa}(L, L^+)` onto the space of compatible families of points of
+the $`\operatorname{Spa}(A_i, A_i^+)`.
 
-This is `spaDirectLimitHomeomorph` for the pair of definition `(L₀, ϖ' L₀)` of `L`, whose ideal of
-definition consists of images of topologically nilpotent elements of the stages. Its rational
-subsets come from a finite stage by `exists_spaComap_preimage_rationalSubset`, the maps `φᵢ`
-being continuous by `TauCeti.Huber.DirectLimit.continuous_of_hasBasis`. -/
+This is {name}`spaDirectLimitHomeomorph` for the pair of definition $`(L_0, \varpi' L_0)` of
+{lean}`L`, whose ideal of definition consists of images of topologically nilpotent elements of the
+stages. Its rational subsets come from a finite stage by
+{forward}`exists_spaComap_preimage_rationalSubset`, the maps $`\varphi_i` being continuous by
+{name}`TauCeti.Huber.DirectLimit.continuous_of_hasBasis`. -/
 noncomputable def spaTateDirectLimitHomeomorph :
     spa Lplus ≃ₜ {w : ∀ i, spa (Aplus i) | ∀ i j (h : i ≤ j),
       spaComap (t i j h) (ht i j h) (Aplus i) (Aplus j) (htplus i j h) (w j) = w i} :=
@@ -298,7 +310,8 @@ noncomputable def spaTateDirectLimitHomeomorph :
         simpa [Algebra.algebraMap_ofSubsemiring_apply, hϖ'] using ha) ha)
     hLplus
 
-/-- The `i`-th coordinate of `spaTateDirectLimitHomeomorph` is the pullback along `φᵢ`. -/
+/-- The {lean}`i`-th coordinate of {name}`spaTateDirectLimitHomeomorph` is the pullback along
+$`\varphi_i`. -/
 @[simp]
 theorem spaTateDirectLimitHomeomorph_apply_coe (v : spa Lplus) (i : ι) :
     (spaTateDirectLimitHomeomorph hφt hcover ht hker A₀ hA₀ hφA₀ hL₀ hϖ hϖ' h Aplus hAplus hA₀plus
@@ -307,8 +320,8 @@ theorem spaTateDirectLimitHomeomorph_apply_coe (v : spa Lplus) (i : ι) :
         (hφplus i) v :=
   (rfl)
 
-/-- The point of `Spa(L, L⁺)` glued by `spaTateDirectLimitHomeomorph` from a compatible family
-pulls back to the `i`-th member of the family along `φᵢ`. -/
+/-- The point of $`\operatorname{Spa}(L, L^+)` glued by {name}`spaTateDirectLimitHomeomorph` from a
+compatible family pulls back to the {lean}`i`-th member of the family along $`\varphi_i`. -/
 @[simp]
 theorem spaComap_spaTateDirectLimitHomeomorph_symm_apply
     (w : {w : ∀ i, spa (Aplus i) | ∀ i j (h : i ≤ j),
@@ -329,11 +342,12 @@ variable [IsDirectedOrder ι] (hφt : ∀ i j (h : i ≤ j) a, φ j (t i j h a) 
 variable (hker : ∀ i (a b : A i), φ i a = φ i b → ∃ j, ∃ h : i ≤ j, t i j h a = t i j h b)
 
 include hφt hcover hker in
-/-- **Rational subsets of the adic spectrum of a colimit come from a finite stage.** For finite
-`T ⊆ L` and `s ∈ L`, there are a stage `i`, a finite `T' ⊆ Aᵢ` and `s' ∈ Aᵢ` such that the
-rational subset `R(T/s)` of `Spa(L, L⁺)` is the preimage of `R(T'/s')` under
-`Spa(L, L⁺) → Spa(Aᵢ, Aᵢ⁺)`. If `T` generates the unit ideal of `L`, then `T'` can be chosen to
-generate the unit ideal of `Aᵢ`. -/
+/-- *Rational subsets of the adic spectrum of a colimit come from a finite stage.* For finite
+$`T \subseteq L` and $`s \in L`, there are a stage $`i`, a finite $`T' \subseteq A_i` and
+$`s' \in A_i` such that the rational subset $`R(T/s)` of $`\operatorname{Spa}(L, L^+)` is the
+preimage of $`R(T'/s')` under $`\operatorname{Spa}(L, L^+) \to \operatorname{Spa}(A_i, A_i^+)`. If
+{lean}`T` generates the unit ideal of {lean}`L`, then $`T'` can be chosen to generate the unit ideal
+of $`A_i`. -/
 theorem exists_spaComap_preimage_rationalSubset (Aplus : ∀ i, Subring (A i))
     (Lplus : Subring L) (hφc : ∀ i, Continuous (φ i))
     (hφplus : ∀ i, ∀ a ∈ Aplus i, φ i a ∈ Lplus) (T : Finset L) (s : L) :

@@ -10,52 +10,62 @@ public import Mathlib.Geometry.RingedSpace.OpenImmersion
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Hom
 
 import TauCeti.Topology.Category.TopCat.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of pre-adic spaces to open subspaces
 
-For a pre-adic space `X` and an open embedding `f : U ⟶ X` of topological spaces, the
-restriction `X.restrict h` is the pre-adic space on `U` whose presheaf is the restriction of
-the presheaf of `X`. Its stalk at `x` is the stalk of `X` at `f x`, and its valuation at `x` is
-the valuation of `X` at `f x`, transported along this identification. The canonical morphism
-`X.ofRestrict h : X.restrict h ⟶ X` is a morphism of pre-adic spaces.
+For a pre-adic space $`X` and an open embedding $`f : U \longrightarrow X` of topological spaces,
+the restriction {forward}`TauCeti.PreAdicSpace.restrict` of $`X` along $`h` is the pre-adic space on
+$`U` whose presheaf is the restriction of the presheaf of $`X`. Its stalk at $`x` is the stalk of
+$`X` at $`f(x)`, and its valuation at $`x` is the valuation of $`X` at $`f(x)`, transported along
+this identification. The canonical morphism
+$`\operatorname{ofRestrict}(X, h) : \operatorname{restrict}(X, h) \longrightarrow X` is a morphism
+of pre-adic spaces.
 
-Restrictions are the infrastructure for the locally affinoid condition, which is not defined
-here: an adic space will be a pre-adic space admitting an open cover whose members, with the
-restricted structure, are isomorphic in `𝒱^pre` to affinoid pre-adic spaces. A general
-`PreAdicSpace` carries no such cover. The canonical morphism is a monomorphism whose stalk maps
-are isomorphisms, and the restriction of `X` to the whole space is isomorphic to `X`, because
-the forgetful functor to presheafed spaces reflects isomorphisms. An isomorphism `X ≅ Y` carries
-the restriction of `X` to an open `U` isomorphically onto the restriction of `Y` to the image of
-`U`: the two open immersions into `Y` have the same range, so Mathlib's
-`PresheafedSpace.IsOpenImmersion.isoOfRangeEq` identifies the underlying presheafed spaces, and the
-identification is a morphism of pre-adic spaces because it factors one through the other.
+Restrictions are the infrastructure for the locally affinoid condition, which is not defined here:
+an adic space will be a pre-adic space admitting an open cover whose members, with the restricted
+structure, are isomorphic in $`\mathcal{V}^{\mathrm{pre}}` to affinoid pre-adic spaces. A general
+{forward_lean (ns := TauCeti.PreAdicSpace)}`PreAdicSpace` carries no such cover. The canonical
+morphism is a monomorphism whose stalk maps are isomorphisms, and the restriction of $`X` to the
+whole space is isomorphic to $`X`, because the forgetful functor to presheafed spaces reflects
+isomorphisms. An isomorphism $`X \cong Y` carries the restriction of $`X` to an open $`U`
+isomorphically onto the restriction of $`Y` to the image of $`U`: the two open immersions into $`Y`
+have the same range, so Mathlib's
+{name (full := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.isoOfRangeEq)}`PresheafedSpace.IsOpenImmersion.isoOfRangeEq`
+identifies the underlying presheafed spaces, and the identification is a morphism of pre-adic spaces
+because it factors one through the other.
 
-For an object property `P`, `X.propOpens P` is the set of opens `U` with `P (X|_U)`; the open
-affinoid subspaces are the case `P = isAffinoid`. When `P` is closed under isomorphisms, the
-transport of restrictions along isomorphisms shows that these opens are carried along
-isomorphisms (`map_hom_base_mem_propOpens_iff`), and the whole space belongs to them exactly when
-`X` satisfies `P` (`top_mem_propOpens_iff`).
+For an object property $`P`, {forward}`TauCeti.PreAdicSpace.propOpens` of $`X` and $`P` is the set
+of opens $`U` with $`P (X|_U)`; the open affinoid subspaces are the case
+$`P = \operatorname{isAffinoid}`. When $`P` is closed under isomorphisms, the transport of
+restrictions along isomorphisms shows that these opens are carried along isomorphisms
+({forward (full := TauCeti.PreAdicSpace.map_hom_base_mem_propOpens_iff)}`map_hom_base_mem_propOpens_iff`),
+and the whole space belongs to them exactly when $`X` satisfies $`P`
+({forward (full := TauCeti.PreAdicSpace.top_mem_propOpens_iff)}`top_mem_propOpens_iff`).
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.restrict`: the restriction of a pre-adic space along an open embedding.
-* `TauCeti.PreAdicSpace.ofRestrict`: the canonical morphism from the restriction.
-* `TauCeti.PreAdicSpace.restrictStalkIso`: the stalk of the restriction at `x` is the stalk of
-  `X` at `f x`.
-* `TauCeti.PreAdicSpace.restrictTopIso`: the restriction to the whole space is isomorphic to
-  `X`.
-* `TauCeti.PreAdicSpace.restrictIso`: the transport of a restriction along an isomorphism.
-* `TauCeti.PreAdicSpace.restrictIsoOfRangeEq`: restrictions along two open embeddings with the same
-  range are isomorphic.
-* `TauCeti.PreAdicSpace.propOpens`: the opens of a pre-adic space on which the restriction
+* {forward}`TauCeti.PreAdicSpace.restrict`: the restriction of a pre-adic space along an open
+  embedding.
+* {forward}`TauCeti.PreAdicSpace.ofRestrict`: the canonical morphism from the restriction.
+* {forward}`TauCeti.PreAdicSpace.restrictStalkIso`: the stalk of the restriction at $`x` is the
+  stalk of $`X` at $`f(x)`.
+* {forward}`TauCeti.PreAdicSpace.restrictTopIso`: the restriction to the whole space is isomorphic
+  to $`X`.
+* {forward}`TauCeti.PreAdicSpace.restrictIso`: the transport of a restriction along an isomorphism.
+* {forward}`TauCeti.PreAdicSpace.restrictIsoOfRangeEq`: restrictions along two open embeddings with
+  the same range are isomorphic.
+* {forward}`TauCeti.PreAdicSpace.propOpens`: the opens of a pre-adic space on which the restriction
   satisfies a given object property.
 
-The design follows `AlgebraicGeometry.LocallyRingedSpace.restrict`.
+The design follows {name}`AlgebraicGeometry.LocallyRingedSpace.restrict`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.1.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.1.
 -/
 
 public section
@@ -70,8 +80,8 @@ namespace ValuationSpectrum
 
 variable {P Q : PresheafedSpace CommRingCat.{u}}
 
-/-- Pulling a valuation on a stalk of `P` back along the stalk map of `P.ofRestrict h` and then
-along the stalk identification of the restriction returns the valuation. -/
+/-- Pulling a valuation on a stalk of {lean}`P` back along the stalk map of {lean}`P.ofRestrict h`
+and then along the stalk identification of the restriction returns the valuation. -/
 theorem comap_stalkMap_ofRestrict_comap_restrictStalkIso {U : TopCat.{u}}
     {f : U ⟶ (P : TopCat.{u})} (h : IsOpenEmbedding f) (x : U)
     (v : Spv (P.presheaf.stalk (f x))) :
@@ -94,10 +104,10 @@ variable {U : TopCat.{u}} (X : PreAdicSpace.{u}) {f : U ⟶ X.toTopCat} (h : IsO
 -- unfold to a point of `U` for statements about the restriction to typecheck.
 @[expose] public section RestrictDef
 
-/-- The restriction of a pre-adic space along an open embedding `f : U ⟶ X`. The presheaf is
-the restriction of the presheaf of `X`; the stalk at `x` is identified with the stalk of `X` at
-`f x`, and the valuation at `x` is the valuation of `X` at `f x` transported along this
-identification. -/
+/-- The restriction of a pre-adic space along an open embedding $`f : U \longrightarrow X`. The
+presheaf is the restriction of the presheaf of {lean}`X`; the stalk at $`x` is identified with the
+stalk of {lean}`X` at $`f(x)`, and the valuation at $`x` is the valuation of {lean}`X` at $`f(x)`
+transported along this identification. -/
 noncomputable def restrict : PreAdicSpace.{u} where
   toPresheafedSpace := X.toPresheafedSpace.restrict h
   isLocalRing x :=
@@ -126,7 +136,7 @@ theorem restrict_toRingPresheafedSpace :
     (X.restrict h).toRingPresheafedSpace = X.toRingPresheafedSpace.restrict h := by
   rfl
 
-/-- The stalk of the restriction at `x` is the stalk of `X` at `f x`. -/
+/-- The stalk of the restriction at {lean}`x` is the stalk of {lean}`X` at {lean}`f x`. -/
 noncomputable def restrictStalkIso (x : X.restrict h) :
     (X.restrict h).toRingPresheafedSpace.presheaf.stalk x ≅
       X.toRingPresheafedSpace.presheaf.stalk (f x) :=
@@ -137,8 +147,8 @@ theorem restrictStalkIso_def (x : X.restrict h) :
     X.restrictStalkIso h x = X.toRingPresheafedSpace.restrictStalkIso h x := by
   rfl
 
-/-- The valuation of the restriction at `x` is the valuation of `X` at `f x`, pulled back along
-the residue-field map of the stalk identification. -/
+/-- The valuation of the restriction at {lean}`x` is the valuation of {lean}`X` at {lean}`f x`,
+pulled back along the residue-field map of the stalk identification. -/
 @[simp]
 theorem valuation_restrict (x : X.restrict h) :
     (X.restrict h).valuation x =
@@ -146,8 +156,8 @@ theorem valuation_restrict (x : X.restrict h) :
         (X.valuation (f x)) := by
   rfl
 
-/-- The stalk valuation of the restriction at `x` is the stalk valuation of `X` at `f x`,
-pulled back along the stalk identification. -/
+/-- The stalk valuation of the restriction at {lean}`x` is the stalk valuation of {lean}`X` at
+{lean}`f x`, pulled back along the stalk identification. -/
 @[simp]
 theorem stalkValuation_restrict (x : X.restrict h) :
     (X.restrict h).stalkValuation x =
@@ -185,13 +195,13 @@ theorem ofRestrict_toHom : (X.ofRestrict h).toHom = X.toPresheafedSpace.ofRestri
 theorem ofRestrict_base : (X.ofRestrict h).base = f := by
   rfl
 
-/-- The inverse of the stalk identification is the stalk map of `X.ofRestrict h`. -/
+/-- The inverse of the stalk identification is the stalk map of {lean}`X.ofRestrict h`. -/
 theorem restrictStalkIso_inv_eq_ofRestrict (x : X.restrict h) :
     (X.restrictStalkIso h x).inv = (X.ofRestrict h).stalkMap x := by
   rw [Hom.stalkMap_def, restrictStalkIso_def]
   exact PresheafedSpace.restrictStalkIso_inv_eq_ofRestrict X.toRingPresheafedSpace h x
 
-/-- The stalk maps of `X.ofRestrict h` are isomorphisms. -/
+/-- The stalk maps of {lean}`X.ofRestrict h` are isomorphisms. -/
 instance (x : X.restrict h) : IsIso ((X.ofRestrict h).stalkMap x) :=
   restrictStalkIso_inv_eq_ofRestrict X h x ▸ (X.restrictStalkIso h x).isIso_inv
 
@@ -234,8 +244,9 @@ private theorem range_ofRestrict_comp_base :
   rw [Set.range_comp, Opens.set_range_inclusion', Opens.set_range_inclusion', Opens.map_coe]
   exact (TopCat.homeoOfIso (forgetToTop.mapIso e)).image_eq_preimage_symm (U : Set X)
 
-/-- The underlying isomorphism of presheafed spaces of `restrictIso`: the two open immersions
-`X.restrict U ⟶ X ⟶ Y` and `Y.restrict e(U) ⟶ Y` have the same range. -/
+/-- The underlying isomorphism of presheafed spaces of {forward}`restrictIso`: the two open
+immersions $`\operatorname{restrict}(X, U) \longrightarrow X \longrightarrow Y` and
+$`\operatorname{restrict}(Y, e(U)) \longrightarrow Y` have the same range. -/
 private noncomputable def restrictIsoPresheafedSpace :
     X.toPresheafedSpace.restrict U.isOpenEmbedding ≅
       Y.toPresheafedSpace.restrict ((Opens.map e.inv.base).obj U).isOpenEmbedding :=
@@ -262,10 +273,10 @@ private theorem restrictHom_toHom :
     (restrictHom e U).toHom = (restrictIsoPresheafedSpace e U).hom :=
   Hom.ofFac_toHom _ _ _ _
 
-/-- An isomorphism `e : X ≅ Y` of pre-adic spaces restricts to an isomorphism from the
-restriction of `X` to an open `U` onto the restriction of `Y` to the image of `U`. It is the
-unique morphism compatible with the canonical morphisms from the restrictions
-(`restrictIso_hom_ofRestrict`). -/
+/-- An isomorphism $`e : X \cong Y` of pre-adic spaces restricts to an isomorphism from the
+restriction of {lean}`X` to an open {lean}`U` onto the restriction of {lean}`Y` to the image of
+{lean}`U`. It is the unique morphism compatible with the canonical morphisms from the restrictions
+({forward}`restrictIso_hom_ofRestrict`). -/
 noncomputable def restrictIso :
     X.restrict U.isOpenEmbedding ≅ Y.restrict ((Opens.map e.inv.base).obj U).isOpenEmbedding :=
   haveI := isIso_of_isIso_toHom (restrictHom e U)
@@ -275,7 +286,7 @@ noncomputable def restrictIso :
 private theorem restrictIso_hom : (restrictIso e U).hom = restrictHom e U := rfl
 
 /-- The transported restriction composed with the canonical morphism from the restriction of
-`Y` is the canonical morphism from the restriction of `X` followed by `e`. -/
+{lean}`Y` is the canonical morphism from the restriction of {lean}`X` followed by {lean}`e`. -/
 @[reassoc (attr := simp)]
 theorem restrictIso_hom_ofRestrict :
     (restrictIso e U).hom ≫ Y.ofRestrict ((Opens.map e.inv.base).obj U).isOpenEmbedding =
@@ -285,7 +296,8 @@ theorem restrictIso_hom_ofRestrict :
   exact restrictIsoPresheafedSpace_hom_ofRestrict e U
 
 /-- The inverse of the transported restriction composed with the canonical morphism from the
-restriction of `X` is the canonical morphism from the restriction of `Y` followed by `e⁻¹`. -/
+restriction of {lean}`X` is the canonical morphism from the restriction of {lean}`Y` followed by
+$`e^{-1}`. -/
 @[reassoc (attr := simp)]
 theorem restrictIso_inv_ofRestrict :
     (restrictIso e U).inv ≫ X.ofRestrict U.isOpenEmbedding =
@@ -323,9 +335,9 @@ private theorem restrictHomOfRangeEq_toHom :
     (restrictHomOfRangeEq X hf hg e).toHom = (restrictIsoOfRangeEqPresheafedSpace X hf hg e).hom :=
   Hom.ofFac_toHom _ _ _ _
 
-/-- The restrictions of a pre-adic space `X` along two open embeddings with the same range are
+/-- The restrictions of a pre-adic space {lean}`X` along two open embeddings with the same range are
 isomorphic. The isomorphism is the unique morphism compatible with the canonical morphisms to
-`X` (`restrictIsoOfRangeEq_hom_ofRestrict`). -/
+{lean}`X` ({forward}`restrictIsoOfRangeEq_hom_ofRestrict`). -/
 noncomputable def restrictIsoOfRangeEq : X.restrict hf ≅ X.restrict hg :=
   haveI := isIso_of_isIso_toHom (restrictHomOfRangeEq X hf hg e)
     (hf := restrictHomOfRangeEq_toHom X hf hg e ▸
@@ -336,7 +348,7 @@ private theorem restrictIsoOfRangeEq_hom :
     (X.restrictIsoOfRangeEq hf hg e).hom = restrictHomOfRangeEq X hf hg e := rfl
 
 /-- The isomorphism of restrictions with the same range commutes with the canonical morphisms
-to `X`. -/
+to {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem restrictIsoOfRangeEq_hom_ofRestrict :
     (X.restrictIsoOfRangeEq hf hg e).hom ≫ X.ofRestrict hg = X.ofRestrict hf := by
@@ -352,27 +364,29 @@ section PropOpens
 
 variable (X : PreAdicSpace.{u})
 
-/-- The opens `U` of an object `X` of `𝒱^pre` such that `X` restricted to `U` satisfies the
-object property `P`. For `P = isAffinoid` these are the open affinoid subspaces. -/
+/-- The opens $`U` of an object {lean}`X` of $`\mathcal{V}^{\mathrm{pre}}` such that {lean}`X`
+restricted to $`U` satisfies the object property {lean}`P`. For $`P = \operatorname{isAffinoid}`
+these are the open affinoid subspaces.
+-/
 def propOpens (P : ObjectProperty PreAdicSpace.{u}) : Set (Opens X) :=
   {U | P (X.restrict U.isOpenEmbedding)}
 
 variable {X} in
-/-- Unfolding lemma for `TauCeti.PreAdicSpace.propOpens`. -/
+/-- Unfolding lemma for {name}`TauCeti.PreAdicSpace.propOpens`. -/
 theorem mem_propOpens_iff (P : ObjectProperty PreAdicSpace.{u}) {U : Opens X} :
     U ∈ X.propOpens P ↔ P (X.restrict U.isOpenEmbedding) :=
   Iff.rfl
 
-/-- The whole space is in `X.propOpens P` exactly when `X` satisfies `P`. -/
+/-- The whole space is in {lean}`X.propOpens P` exactly when {lean}`X` satisfies {lean}`P`. -/
 @[simp]
 theorem top_mem_propOpens_iff (P : ObjectProperty PreAdicSpace.{u})
     [P.IsClosedUnderIsomorphisms] : ⊤ ∈ X.propOpens P ↔ P X :=
   ObjectProperty.prop_iff_of_iso P X.restrictTopIso
 
 variable {X} in
-/-- An open `U` of `Y` is in `Y.propOpens P` exactly when its preimage under an isomorphism
-`e : X ≅ Y` is in `X.propOpens P`: `e` carries `X` restricted to `e⁻¹(U)` isomorphically onto `Y`
-restricted to `U`. -/
+/-- An open {lean}`U` of {lean}`Y` is in {lean}`Y.propOpens P` exactly when its preimage under an
+isomorphism $`e : X \cong Y` is in {lean}`X.propOpens P`: {lean}`e` carries {lean}`X` restricted to
+$`e^{-1}(U)` isomorphically onto {lean}`Y` restricted to {lean}`U`. -/
 @[simp]
 theorem map_hom_base_mem_propOpens_iff (P : ObjectProperty PreAdicSpace.{u})
     [P.IsClosedUnderIsomorphisms] {Y : PreAdicSpace.{u}} (e : X ≅ Y) {U : Opens Y} :
@@ -385,8 +399,8 @@ theorem map_hom_base_mem_propOpens_iff (P : ObjectProperty PreAdicSpace.{u})
   exact ObjectProperty.prop_of_iso P (restrictIso e.symm U) hU
 
 variable {X} in
-/-- Being covered by opens in `propOpens P` is invariant under isomorphism: an isomorphism
-`e : X ≅ Y` pulls such opens of `Y` back to such opens of `X`. -/
+/-- Being covered by opens in {forward_lean}`propOpens P` is invariant under isomorphism: an
+isomorphism $`e : X \cong Y` pulls such opens of {lean}`Y` back to such opens of {lean}`X`. -/
 theorem exists_mem_propOpens_of_iso (P : ObjectProperty PreAdicSpace.{u})
     [P.IsClosedUnderIsomorphisms] {Y : PreAdicSpace.{u}} (e : X ≅ Y)
     (hY : ∀ y : Y, ∃ V ∈ Y.propOpens P, y ∈ V) (x : X) : ∃ U ∈ X.propOpens P, x ∈ U :=
@@ -394,7 +408,7 @@ theorem exists_mem_propOpens_of_iso (P : ObjectProperty PreAdicSpace.{u})
   ⟨_, (map_hom_base_mem_propOpens_iff P e).mpr hV, hxV⟩
 
 variable {X} in
-/-- If `X.propOpens P` is a basis of the topology, it covers `X`. -/
+/-- If {lean}`X.propOpens P` is a basis of the topology, it covers {lean}`X`. -/
 theorem exists_mem_propOpens_of_isBasis {P : ObjectProperty PreAdicSpace.{u}}
     (hB : Opens.IsBasis (X.propOpens P)) (x : X) : ∃ U ∈ X.propOpens P, x ∈ U :=
   let ⟨U, hU, hx, _⟩ := Opens.isBasis_iff_nbhd.mp hB (Opens.mem_top x)

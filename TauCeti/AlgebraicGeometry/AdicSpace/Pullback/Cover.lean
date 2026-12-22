@@ -6,49 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.GlueMorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre products of adic spaces are local on the source
 
-Let `f : X ⟶ S` and `g : Y ⟶ S` be morphisms of adic spaces, and let `j i : U i ⟶ X` be open
-immersions of adic spaces whose images cover `X`. If every fibre product `U i ×_S Y` exists in the
-category `(Adic)` of adic spaces, then so does `X ×_S Y`
-(`TauCeti.AdicSpace.hasPullback_of_cover`). This is the reduction step of the existence of fibre
-products of adic spaces (Huber 1994, Proposition 3.7; Huber 1996, Proposition 1.2.2) to the case
-of an affinoid source, as for schemes (Mathlib's
-`AlgebraicGeometry.Scheme.Pullback.hasPullback_of_cover`).
+Let $`f : X \longrightarrow S` and $`g : Y \longrightarrow S` be morphisms of adic spaces, and let
+$`j i : U i \longrightarrow X` be open immersions of adic spaces whose images cover $`X`. If every
+fibre product $`U(i) \times_S Y` exists in the category $`(\mathrm{Adic})` of adic spaces, then so
+does $`X \times_S Y` ({forward}`TauCeti.AdicSpace.hasPullback_of_cover`). This is the reduction step
+of the existence of fibre products of adic spaces (Huber 1994, Proposition 3.7; Huber 1996,
+Proposition 1.2.2) to the case of an affinoid source, as for schemes (Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.Pullbacks")}`AlgebraicGeometry.Scheme.Pullback.hasPullback_of_cover`).
 
 ## Construction
 
-Write `P i = U i ×_S Y`, with projections `p i : P i ⟶ X` (through `j i`) and `q i : P i ⟶ Y`.
-Morphisms from an adic space into `P i` are determined by their composites with `p i` and `q i`,
-since `j i` is a monomorphism. The overlap `V i k` is the pullback of the open immersion `j k`
-along `p i`, an open subspace of `P i`, and the transition morphism `V i k ⟶ V k i` is induced by
-the universal property of `P k`. The gluing axioms are checked after composing with `p` and `q`,
-so the `P i` glue along the `V i k` to a pre-adic space, which is an adic space because every
-`P i` is (`TauCeti.PreAdicSpace.GlueData.isAdic_glued_iff`). The projections glue to morphisms to
-`X` and `Y`.
+Write $`P(i) = U(i) \times_S Y`, with projections $`p i : P i \longrightarrow X` (through $`j(i)`)
+and $`q i : P i \longrightarrow Y`. Morphisms from an adic space into $`P(i)` are determined by
+their composites with $`p(i)` and $`q(i)`, since $`j(i)` is a monomorphism. The overlap $`V(i, k)`
+is the pullback of the open immersion $`j(k)` along $`p(i)`, an open subspace of $`P(i)`, and the
+transition morphism $`V i k \longrightarrow V k i` is induced by the universal property of $`P(k)`.
+The gluing axioms are checked after composing with $`p` and $`q`, so the $`P(i)` glue along the
+$`V(i, k)` to a pre-adic space, which is an adic space because every $`P(i)` is
+({name}`TauCeti.PreAdicSpace.GlueData.isAdic_glued_iff`). The projections glue to morphisms to $`X`
+and $`Y`.
 
-The universal property is tested against adic spaces `W` only, as the fibre product is taken in
-`(Adic)`: since `W` is sheafy, morphisms out of `W` glue along open covers
-(`TauCeti.PreAdicSpace.glueMorphisms`). Given `a : W ⟶ X` and `b : W ⟶ Y` over `S`, the
-restriction of `W` to `a⁻¹(j i (U i))` maps to `P i`, and these local morphisms agree on overlaps
-because they factor through the overlaps `V i k` of the glue data. Uniqueness holds because the
-chart `P i` of the glued space is the preimage of `j i (U i)` under the first projection, so any
-morphism into the glued space restricts over `a⁻¹(j i (U i))` to a morphism into `P i`.
+The universal property is tested against adic spaces $`W` only, as the fibre product is taken in
+$`(\mathrm{Adic})`: since $`W` is sheafy, morphisms out of $`W` glue along open covers
+({name}`TauCeti.PreAdicSpace.glueMorphisms`). Given $`a : W \longrightarrow X` and
+$`b : W \longrightarrow Y` over $`S`, the restriction of $`W` to $`a^{-1}(j(i)(U(i)))` maps to
+$`P(i)`, and these local morphisms agree on overlaps because they factor through the overlaps
+$`V(i, k)` of the glue data. Uniqueness holds because the chart $`P(i)` of the glued space is the
+preimage of $`j(i)(U(i))` under the first projection, so any morphism into the glued space restricts
+over $`a^{-1}(j(i)(U(i)))` to a morphism into $`P(i)`.
 
 ## Main results
 
-* `TauCeti.AdicSpace.hasPullback_of_cover`: fibre products of adic spaces exist once they exist
-  over the members of an open cover of the source.
+* {forward}`TauCeti.AdicSpace.hasPullback_of_cover`: fibre products of adic spaces exist once they
+  exist over the members of an open cover of the source.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, Proposition 3.7.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.2, Proposition 1.2.2.
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.6, Theorem 8.56.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.6, Theorem 8.56.
 -/
 
 public section
@@ -66,14 +71,14 @@ variable {X Y S : AdicSpace.{u}} (f : X ⟶ S) (g : Y ⟶ S) {ι : Type u} {U : 
 
 namespace PullbackCover
 
-/-- The fibre product `U i ×_S Y`, as a pre-adic space. -/
+/-- The fibre product $`U(i) \times_S Y`, as a pre-adic space. -/
 private noncomputable abbrev P (i : ι) : PreAdicSpace.{u} := (pullback (j i ≫ f) g).obj
 
-/-- The projection `U i ×_S Y ⟶ X`. -/
+/-- The projection $`U(i) \times_S Y \longrightarrow X`. -/
 private noncomputable def p (i : ι) : P f g j i ⟶ X.obj :=
   (pullback.fst (j i ≫ f) g).hom ≫ (j i).hom
 
-/-- The projection `U i ×_S Y ⟶ Y`. -/
+/-- The projection $`U(i) \times_S Y \longrightarrow Y`. -/
 private noncomputable def q (i : ι) : P f g j i ⟶ Y.obj :=
   (pullback.snd (j i ≫ f) g).hom
 
@@ -83,7 +88,7 @@ private theorem p_comp (i : ι) : p f g j i ≫ f.hom = q f g j i ≫ g.hom := b
   simpa only [p_eq, q, Category.assoc, ObjectProperty.FullSubcategory.comp_hom] using
     congrArg InducedCategory.Hom.hom (pullback.condition (f := j i ≫ f) (g := g))
 
-/-- The morphism from an adic space into `U i ×_S Y` with given components. -/
+/-- The morphism from an adic space into $`U(i) \times_S Y` with given components. -/
 private noncomputable def liftP {i : ι} {T : PreAdicSpace.{u}} (hT : isAdic T)
     (a : T ⟶ (U i).obj) (b : T ⟶ Y.obj) (h : a ≫ (j i).hom ≫ f.hom = b ≫ g.hom) :
     T ⟶ P f g j i :=
@@ -116,8 +121,8 @@ private theorem liftP_q {i : ι} {T : PreAdicSpace.{u}} (hT : isAdic T)
 
 variable [∀ i, IsOpenImmersion (j i).hom]
 
-/-- Morphisms from an adic space into `U i ×_S Y` are determined by their composites with the
-projections to `X` and `Y`, since `j i` is a monomorphism. -/
+/-- Morphisms from an adic space into $`U(i) \times_S Y` are determined by their composites with the
+projections to {lean}`X` and {lean}`Y`, since {lean}`j i` is a monomorphism. -/
 private theorem P_hom_ext {i : ι} {T : PreAdicSpace.{u}} (hT : isAdic T) {a b : T ⟶ P f g j i}
     (hp : a ≫ p f g j i = b ≫ p f g j i) (hq : a ≫ q f g j i = b ≫ q f g j i) : a = b := by
   have h₁ : a ≫ (pullback.fst (j i ≫ f) g).hom = b ≫ (pullback.fst (j i ≫ f) g).hom :=
@@ -126,10 +131,10 @@ private theorem P_hom_ext {i : ι} {T : PreAdicSpace.{u}} (hT : isAdic T) {a b :
     (pullback.hom_ext (W := (⟨T, hT⟩ : AdicSpace.{u})) (k := ObjectProperty.homMk a)
       (l := ObjectProperty.homMk b) (by ext1; simpa using h₁) (by ext1; simpa [q] using hq))
 
-/-- The overlap `V i k`: the open subspace of `U i ×_S Y` lying over `j k (U k)`. -/
+/-- The overlap $`V(i, k)`: the open subspace of $`U(i) \times_S Y` lying over $`j(k)(U(k))`. -/
 private noncomputable abbrev V (i k : ι) : PreAdicSpace.{u} := pullback (p f g j i) (j k).hom
 
-/-- The inclusion of the overlap `V i k` into `U i ×_S Y`. -/
+/-- The inclusion of the overlap $`V(i, k)` into $`U(i) \times_S Y`. -/
 private noncomputable def fV (i k : ι) : V f g j i k ⟶ P f g j i := pullback.fst _ _
 
 private theorem fV_eq (i k : ι) : fV f g j i k = pullback.fst _ _ := rfl
@@ -137,7 +142,7 @@ private theorem fV_eq (i k : ι) : fV f g j i k = pullback.fst _ _ := rfl
 private instance (i k : ι) : IsOpenImmersion (fV f g j i k) := by
   rw [fV_eq]; infer_instance
 
-/-- The overlap `V i k` lies over `j k (U k)`. -/
+/-- The overlap $`V(i, k)` lies over $`j(k)(U(k))`. -/
 @[reassoc]
 private theorem fV_p (i k : ι) :
     fV f g j i k ≫ p f g j i = pullback.snd (p f g j i) (j k).hom ≫ (j k).hom :=
@@ -146,7 +151,7 @@ private theorem fV_p (i k : ι) :
 private theorem isAdic_V (i k : ι) : isAdic (V f g j i k) :=
   PreAdicSpace.isAdic_of_isOpenImmersion (pullback (j i ≫ f) g).property (fV f g j i k)
 
-/-- The transition morphism `V i k ⟶ V k i`. -/
+/-- The transition morphism $`V i k \longrightarrow V k i`. -/
 private noncomputable def tV (i k : ι) : V f g j i k ⟶ V f g j k i :=
   pullback.lift
     (liftP f g j (isAdic_V f g j i k) (pullback.snd _ _) (pullback.fst _ _ ≫ q f g j i) (by
@@ -191,7 +196,7 @@ private instance (i : ι) : IsIso (fV f g j i i) := by
   exact CategoryTheory.Limits.pullback_fst_iso_of_left_factors_mono (pullback.fst (j i ≫ f) g).hom
     (j i).hom
 
-/-- The glue data of the fibre products `U i ×_S Y` along the overlaps `V i k`. -/
+/-- The glue data of the fibre products $`U(i) \times_S Y` along the overlaps $`V(i, k)`. -/
 private noncomputable def glueData : PreAdicSpace.GlueData.{u} where
   J := ι
   U := P f g j
@@ -215,7 +220,7 @@ private noncomputable def glueData : PreAdicSpace.GlueData.{u} where
 /-- The glued space. -/
 private noncomputable abbrev G : PreAdicSpace.{u} := (glueData f g j).toGlueData.glued
 
-/-- The chart `U i ×_S Y ⟶ G` of the glued space. -/
+/-- The chart $`U(i) \times_S Y \longrightarrow G` of the glued space. -/
 private noncomputable def ιP (i : ι) : P f g j i ⟶ G f g j := (glueData f g j).toGlueData.ι i
 
 private theorem ιP_eq (i : ι) :
@@ -233,12 +238,12 @@ private theorem ιP_jointly_surjective (z : G f g j) :
     ∃ (i : ι) (y : P f g j i), (ιP f g j i).base y = z :=
   (glueData f g j).ι_jointly_surjective z
 
-/-- The first projection of the glued space, glued from the `p i`. -/
+/-- The first projection of the glued space, glued from the $`p(i)`. -/
 private noncomputable def πX : G f g j ⟶ X.obj :=
   Multicoequalizer.desc (glueData f g j).toGlueData.diagram _ (p f g j) fun ik ↦
     (tV_fV_p f g j ik.1 ik.2).symm
 
-/-- The second projection of the glued space, glued from the `q i`. -/
+/-- The second projection of the glued space, glued from the $`q(i)`. -/
 private noncomputable def πY : G f g j ⟶ Y.obj :=
   Multicoequalizer.desc (glueData f g j).toGlueData.diagram _ (q f g j) fun ik ↦
     (tV_fV_q f g j ik.1 ik.2).symm
@@ -259,8 +264,9 @@ private theorem πX_comp : πX f g j ≫ f.hom = πY f g j ≫ g.hom :=
     exact (ιP_πX_assoc f g j i f.hom).trans
       ((p_comp f g j i).trans (ιP_πY_assoc f g j i g.hom).symm)
 
-/-- Morphisms from an adic space into `U i ×_S Y` and `U k ×_S Y` with the same projections to
-`X` and `Y` have the same image in the glued space: they factor through the overlap `V i k`. -/
+/-- Morphisms from an adic space into $`U(i) \times_S Y` and $`U(k) \times_S Y` with the same
+projections to {lean}`X` and {lean}`Y` have the same image in the glued space: they factor through
+the overlap $`V(i, k)`. -/
 private theorem comp_ιP_eq {i k : ι} {T : PreAdicSpace.{u}} (hT : isAdic T)
     (m : T ⟶ P f g j i) (m' : T ⟶ P f g j k)
     (hp : m ≫ p f g j i = m' ≫ p f g j k) (hq : m ≫ q f g j i = m' ≫ q f g j k) :
@@ -275,7 +281,8 @@ private theorem comp_ιP_eq {i k : ι} {T : PreAdicSpace.{u}} (hT : isAdic T)
   rw [← hn, ← hn']
   simp only [Category.assoc, glue_condition]
 
-/-- The chart `U i ×_S Y` of the glued space contains every point lying over `j i (U i)`. -/
+/-- The chart $`U(i) \times_S Y` of the glued space contains every point lying over $`j(i)(U(i))`.
+-/
 private theorem mem_range_ιP {i : ι} (z : G f g j)
     (hz : (πX f g j).base z ∈ Set.range (j i).hom.base) : z ∈ Set.range (ιP f g j i).base := by
   obtain ⟨k, y, rfl⟩ := ιP_jointly_surjective f g j z
@@ -288,7 +295,9 @@ private theorem mem_range_ιP {i : ι} (z : G f g j)
   refine ⟨(fV f g j i k).base ((tV f g j k i).base v), ?_⟩
   exact ConcreteCategory.congr_hom (congrArg (fun φ ↦ φ.base) (glue_condition f g j k i)) v
 
-/-- The open of a pre-adic space `W` lying over `j i (U i)` under `a : W ⟶ X`. -/
+/-- The open of a pre-adic space {lean}`W` lying over $`j(i)(U(i))` under
+$`a : W \longrightarrow X`.
+-/
 private def O {W : PreAdicSpace.{u}} (a : W ⟶ X.obj) (i : ι) : Opens W :=
   (Opens.map a.base).obj ⟨_, (j i).hom.isOpenEmbedding.isOpenMap.isOpen_range⟩
 
@@ -333,7 +342,8 @@ variable (hj : ∀ x : X.obj, ∃ (i : ι) (y : (U i).obj), (j i).hom.base y = x
   {W : PreAdicSpace.{u}} (hW : isAdic W) (a : W ⟶ X.obj) (b : W ⟶ Y.obj)
   (h : a ≫ f.hom = b ≫ g.hom)
 
-/-- Over the open `a⁻¹(j i (U i))`, a cone from an adic space `W` maps to `U i ×_S Y`. -/
+/-- Over the open $`a^{-1}(j(i)(U(i)))`, a cone from an adic space {lean}`W` maps to
+$`U(i) \times_S Y`. -/
 private noncomputable def liftO (i : ι) : W.restrict (O j a i).isOpenEmbedding ⟶ P f g j i :=
   liftP f g j (PreAdicSpace.isAdic_restrict _ hW)
     (PreAdicSpace.IsOpenImmersion.lift (j i).hom _ (range_O j a i))
@@ -351,7 +361,7 @@ private theorem liftO_q (i : ι) :
   simp [liftO]
 
 include hW in
-/-- The local morphisms `liftO` agree on the overlaps. -/
+/-- The local morphisms {name}`liftO` agree on the overlaps. -/
 private theorem liftO_compatible (i k : ι) :
     pullback.fst (W.ofRestrict (O j a i).isOpenEmbedding)
         (W.ofRestrict (O j a k).isOpenEmbedding) ≫ liftO hW a b h i ≫ ιP f g j i =
@@ -363,8 +373,8 @@ private theorem liftO_compatible (i k : ι) :
     (by rw [Category.assoc, Category.assoc, liftO_p, liftO_p, pullback.condition_assoc])
     (by rw [Category.assoc, Category.assoc, liftO_q, liftO_q, pullback.condition_assoc])
 
-/-- The morphism from an adic space into the glued space induced by a cone over `f` and `g`,
-glued from the local morphisms `liftO`. -/
+/-- The morphism from an adic space into the glued space induced by a cone over {lean}`f` and
+{lean}`g`, glued from the local morphisms {name}`liftO`. -/
 private noncomputable def lift : W ⟶ G f g j :=
   PreAdicSpace.glueMorphisms hW.isSheafy (O j a) (iSup_O j hj a)
     (fun i ↦ liftO hW a b h i ≫ ιP f g j i) (liftO_compatible hW a b h)
@@ -384,7 +394,7 @@ variable (f g j) in
 private noncomputable abbrev Gadic : AdicSpace.{u} :=
   ⟨G f g j, (glueData f g j).isAdic_glued_iff.mpr fun (i : ι) ↦ (pullback (j i ≫ f) g).property⟩
 
-/-- The glued space with its two projections is a fibre product in `(Adic)`. -/
+/-- The glued space with its two projections is a fibre product in $`(\mathrm{Adic})`. -/
 private noncomputable def isLimit
     (hj : ∀ x : X.obj, ∃ (i : ι) (y : (U i).obj), (j i).hom.base y = x) :
     IsLimit (PullbackCone.mk (W := Gadic f g j) (ObjectProperty.homMk (πX f g j))
@@ -406,10 +416,11 @@ end PullbackCover
 
 variable [∀ i, IsOpenImmersion (j i).hom]
 
-/-- **Fibre products of adic spaces are local on the source.** Let `f : X ⟶ S` and `g : Y ⟶ S`
-be morphisms of adic spaces and `j i : U i ⟶ X` open immersions whose images cover `X`. If every
-fibre product `U i ×_S Y` exists in the category `(Adic)` of adic spaces, then so does `X ×_S Y`:
-the `U i ×_S Y` glue along their open subspaces lying over `j k (U k)`. -/
+/-- *Fibre products of adic spaces are local on the source.* Let $`f : X \longrightarrow S` and
+$`g : Y \longrightarrow S` be morphisms of adic spaces and $`j i : U i \longrightarrow X` open
+immersions whose images cover {lean}`X`. If every fibre product $`U(i) \times_S Y` exists in the
+category $`(\mathrm{Adic})` of adic spaces, then so does $`X \times_S Y`: the $`U(i) \times_S Y`
+glue along their open subspaces lying over $`j(k)(U(k))`. -/
 theorem hasPullback_of_cover
     (hj : ∀ x : X.obj, ∃ (i : ι) (y : (U i).obj), (j i).hom.base y = x) : HasPullback f g :=
   ⟨⟨⟨_, PullbackCover.isLimit hj⟩⟩⟩

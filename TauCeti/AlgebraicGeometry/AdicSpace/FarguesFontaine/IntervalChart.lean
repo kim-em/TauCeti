@@ -11,77 +11,88 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Strongly
 public import TauCeti.RingTheory.WittVector.Window.Localization
 
 import TauCeti.RingTheory.WittVector.IntervalRing.StronglyNoetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Windows of `𝒴` are the affinoid spectra `Spa(B^I, B^{I,+})`
+# Windows of $`\mathcal{Y}` are the affinoid spectra $`\operatorname{Spa}(B^I, B^{I,+})`
 
-Let `O` be the ring of integers of a valuation `v : Valuation K ℝ≥0` on a field `K`, perfect of
-characteristic `p`, and let `ϖ ∈ O` be a pseudouniformiser, `0 < v(ϖ) < 1`; for instance
-`O = 𝒪_F` for a perfect nonarchimedean field `F` of characteristic `p`, so that `𝕎 O = A_inf`.
-Give `𝕎 O` its `(p, [ϖ])`-adic topology. For nonnegative rationals `q = a / b ≠ 0` and
-`q' = a' / b'` in lowest terms, the window `W = {v ∈ 𝒴 : q ≤ κ(v) ≤ q'}` of the Fargues–Fontaine
-curve is a rational subset of `Spa(𝕎 O, 𝕎 O)`, and this file identifies the pre-adic space it
-carries with the affinoid pre-adic space of the interval ring `B^I`, for the radii
-`ρ₁ = v(ϖ) ^ (1 / q)` and `ρ₂ = v(ϖ) ^ (1 / q')`:
+Let $`O` be the ring of integers of a valuation $`v \colon K \to \mathbb{R}_{\ge 0}` on a field
+$`K`, perfect of characteristic $`p`, and let $`\varpi \in O` be a pseudouniformiser,
+$`0 < v(\varpi) < 1`; for instance $`O = \mathcal{O}_F` for a perfect nonarchimedean field $`F` of
+characteristic $`p`, so that $`\mathbb{W} O = A_{\mathrm{inf}}`. Give $`\mathbb{W} O` its
+$`(p, [\varpi])`-adic topology. For nonnegative rationals $`q = a / b \ne 0` and $`q' = a' / b'` in
+lowest terms, the window $`W = \{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}` of the
+Fargues–Fontaine curve is a rational subset of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`,
+and this file identifies the pre-adic space it carries with the affinoid pre-adic space of the
+interval ring $`B^I`, for the radii $`\rho_1 = v(\varpi)^{1 / q}` and
+$`\rho_2 = v(\varpi)^{1 / q'}`:
 
-```text
+```
 W ≅ Spa(B^I, B^{I,+}).
 ```
 
-The Frobenius windows `U_n` and `V_n` are the windows `q = p ^ n`, `q' = c p ^ n` and
-`q = c p ^ n`, `q' = p ^ (n + 1)`, with `c = (p + 1) / 2`.
+The Frobenius windows $`U_n` and $`V_n` are the windows $`q = p^n`, $`q' = c p^n` and
+$`q = c p^n`, $`q' = p^{n + 1}`, with $`c = (p + 1) / 2`.
 
-* The window is the rational subset `R(T/s)` presented by `T = {[ϖ] ^ (b + b'), p ^ (a + a')}` and
-  `s = p ^ a [ϖ] ^ b'` (`TauCeti.WittVector.windowNumerators`,
-  `TauCeti.WittVector.windowDenominator`): over `s`, the two numerators give the fractions
-  `[ϖ] ^ b / p ^ a` and `p ^ a' / [ϖ] ^ b'`, which are at most `1` exactly on the window.
-  Hence the open embedding `j : Spa(𝕎 O⟨T/s⟩, A_U⁺) → Spa(𝕎 O, 𝕎 O)` induced by the rational
-  localisation has image `W`.
-* Wedhorn's Remark 8.8 (`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceLocIso`) identifies
-  the restriction of `Spa(𝕎 O, 𝕎 O)` along `j` with `Spa(𝕎 O⟨T/s⟩, A_U⁺)`.
-* The isomorphism `𝕎 O⟨T/s⟩ ≃+* B^I` of complete topological rings
-  (`TauCeti.WittVector.completionLocRingEquivIntervalRing`) carries `A_U⁺` onto
-  `B^{I,+}` (`TauCeti.WittVector.map_completedPlusSubring_windowNumerators`), so it is an
+* The window is the rational subset $`R(T/s)` presented by $`T = \{[\varpi]^{b + b'}, p^{a + a'}\}`
+  and $`s = p^a [\varpi]^{b'}` ({name}`TauCeti.WittVector.windowNumerators`,
+  {name}`TauCeti.WittVector.windowDenominator`): over $`s`, the two numerators give the fractions
+  $`[\varpi]^b / p^a` and $`p^{a'} / [\varpi]^{b'}`, which are at most $`1` exactly on the window.
+  Hence the open embedding
+  $`j \colon \operatorname{Spa}(\mathbb{W} O\langle T/s\rangle, A_U^+) \to \operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`
+  induced by the rational localisation has image $`W`.
+* Wedhorn's Remark 8.8 ({name}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceLocIso`)
+  identifies the restriction of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` along $`j` with
+  $`\operatorname{Spa}(\mathbb{W} O\langle T/s\rangle, A_U^+)`.
+* The isomorphism $`\mathbb{W} O\langle T/s\rangle \simeq_{+*} B^I` of complete topological rings
+  ({name}`TauCeti.WittVector.completionLocRingEquivIntervalRing`) carries $`A_U^+` onto
+  $`B^{I,+}` ({name}`TauCeti.WittVector.map_completedPlusSubring_windowNumerators`), so it is an
   isomorphism of Huber pairs and induces an isomorphism of pre-adic spaces
-  (`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComapIso`). Neither step needs a
+  ({name}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComapIso`). Neither step needs a
   sheaf condition.
 
-The pair of definition of `B^I` used to form its pre-adic space is arbitrary; any one of them gives
+The pair of definition of $`B^I` used to form its pre-adic space is arbitrary; any one of them gives
 the same space up to this isomorphism.
 
-Sheafiness transfers along the isomorphism. The interval ring `B^I` is strongly noetherian
-(`TauCeti.WittVector.isStronglyNoetherian_intervalRing`, Kedlaya's Theorem 4.10), so by Wedhorn's
-Theorem 8.28(b) the pair `(B^I, B^{I,+})` is sheafy and, by Wedhorn's Corollary 8.35, `B^I` is
-stably sheafy. Hence the window is an adic space, and the structure presheaf `𝒪_𝒴` of `𝒴` is a
-sheaf on every open of `𝒴` contained in the window. The sheaf property of `𝒴`, and so of the
-Fargues–Fontaine curve `𝒳 = 𝒴 / φ^ℤ`, is assembled from these charts.
+Sheafiness transfers along the isomorphism. The interval ring $`B^I` is strongly noetherian
+({name}`TauCeti.WittVector.isStronglyNoetherian_intervalRing`, Kedlaya's Theorem 4.10), so by
+Wedhorn's Theorem 8.28(b) the pair $`(B^I, B^{I,+})` is sheafy and, by Wedhorn's Corollary 8.35,
+$`B^I` is stably sheafy. Hence the window is an adic space, and the structure presheaf
+$`\mathcal{O}_{\mathcal{Y}}` of $`\mathcal{Y}` is a sheaf on every open of $`\mathcal{Y}` contained
+in the window. The sheaf property of $`\mathcal{Y}`, and so of the Fargues–Fontaine curve
+$`\mathcal{X} = \mathcal{Y} / \varphi^{\mathbb{Z}}`, is assembled from these charts.
 
 ## Main results
 
-* `TauCeti.FarguesFontaine.rationalSubset_windowNumerators` : the window `{q ≤ κ ≤ q'}` is the
-  rational subset `R(T/s)`.
-* `TauCeti.FarguesFontaine.range_spaComapLoc_windowNumerators` : the open embedding
-  `j : Spa(𝕎 O⟨T/s⟩, A_U⁺) → Spa(𝕎 O, 𝕎 O)` has image the window.
-* `TauCeti.FarguesFontaine.spaYInclusion_mem_range_spaComapLocHom` : a point of `𝒴` in the window
-  lies in the image of `j`.
-* `TauCeti.FarguesFontaine.windowPreAdicSpaceIso` : the restriction of `Spa(𝕎 O, 𝕎 O)` along `j`
-  is isomorphic in `𝒱^pre` to `Spa(B^I, B^{I,+})`; on points it is pullback along
-  `B^I ≃+* 𝕎 O⟨T/s⟩` (`windowPreAdicSpaceIso_hom_base_apply`).
-* `TauCeti.WittVector.isStablySheafyRing_intervalRing` : the interval ring `B^I` is stably
+* {forward}`TauCeti.FarguesFontaine.rationalSubset_windowNumerators` : the window
+  $`\{q \le \kappa \le q'\}` is the rational subset $`R(T/s)`.
+* {forward}`TauCeti.FarguesFontaine.range_spaComapLoc_windowNumerators` : the open embedding
+  $`j \colon \operatorname{Spa}(\mathbb{W} O\langle T/s\rangle, A_U^+) \to \operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`
+  has image the window.
+* {forward}`TauCeti.FarguesFontaine.spaYInclusion_mem_range_spaComapLocHom` : a point of
+  $`\mathcal{Y}` in the window lies in the image of $`j`.
+* {forward}`TauCeti.FarguesFontaine.windowPreAdicSpaceIso` : the restriction of
+  $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` along $`j` is isomorphic in
+  $`\mathcal{V}^{\mathrm{pre}}` to $`\operatorname{Spa}(B^I, B^{I,+})`; on points it is pullback
+  along $`B^I \simeq_{+*} \mathbb{W} O\langle T/s\rangle`
+  ({forward (full := TauCeti.FarguesFontaine.windowPreAdicSpaceIso_hom_base_apply)}`windowPreAdicSpaceIso_hom_base_apply`).
+* {forward}`TauCeti.WittVector.isStablySheafyRing_intervalRing` : the interval ring $`B^I` is stably
   sheafy.
-* `TauCeti.FarguesFontaine.isAdic_spaPreAdicSpace_restrict_windowNumerators` : the restriction of
-  `Spa(𝕎 O, 𝕎 O)` along `j` is an adic space.
-* `TauCeti.FarguesFontaine.isSheafy_spaYPreAdicSpace_restrict` : the restriction of `𝒴` to any
-  open inside the window is sheafy.
+* {forward}`TauCeti.FarguesFontaine.isAdic_spaPreAdicSpace_restrict_windowNumerators` : the
+  restriction of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` along $`j` is an adic space.
+* {forward}`TauCeti.FarguesFontaine.isSheafy_spaYPreAdicSpace_restrict` : the restriction of
+  $`\mathcal{Y}` to any open inside the window is sheafy.
 
 ## References
 
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, lecture notes, Arizona Winter School 2017,
-  §3.1, for the interval rings `B^I` and the windows.
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016, no. 8,
-  2544–2567; arXiv:1410.5160v3, Theorem 4.10, for the strong noetherianness of `B^I`.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 8.8, Definition 8.22,
-  Theorem 8.28(b) and Corollary 8.35.
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, lecture notes, Arizona Winter School 2017,
+  §3.1, for the interval rings $`B^I` and the windows.
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016, no. 8,
+  2544–2567; arXiv:1410.5160v3, Theorem 4.10, for the strong noetherianness of $`B^I`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 8.8, Definition
+  8.22, Theorem 8.28(b) and Corollary 8.35.
 -/
 
 public noncomputable section
@@ -103,11 +114,11 @@ section Rational
 
 variable {R : Type u} [CommRing R] [TopologicalSpace (WittVector p R)] {ϖ : R} {q q' : ℚ≥0}
 
-/-- **The window `{v ∈ 𝒴 : q ≤ κ(v) ≤ q'}` is the rational subset `R(T/s)`**, for `q ≠ 0`, where
-`T = {[ϖ] ^ (b + b'), p ^ (a + a')}` and `s = p ^ a [ϖ] ^ b'` for `q = a / b` and `q' = a' / b'` in
-lowest terms. Off the support of `s`, the inequalities `v([ϖ] ^ (b + b')) ≤ v(s)` and
-`v(p ^ (a + a')) ≤ v(s)` are the radius bounds `v([ϖ]) ^ b ≤ v(p) ^ a` and
-`v(p) ^ a' ≤ v([ϖ]) ^ b'`. -/
+/-- *The window $`\{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}` is the rational subset $`R(T/s)`*,
+for $`q \ne 0`, where $`T = \{[\varpi]^{b + b'}, p^{a + a'}\}` and $`s = p^a [\varpi]^{b'}` for
+$`q = a / b` and $`q' = a' / b'` in lowest terms. Off the support of $`s`, the inequalities
+$`v([\varpi]^{b + b'}) \le v(s)` and $`v(p^{a + a'}) \le v(s)` are the radius bounds
+$`v([\varpi])^b \le v(p)^a` and $`v(p)^{a'} \le v([\varpi])^{b'}`. -/
 theorem rationalSubset_windowNumerators (hq : q ≠ 0) :
     rationalSubset (⊤ : Subring (WittVector p R)) (windowNumerators p ϖ q q')
         (windowDenominator p ϖ q q') =
@@ -142,9 +153,10 @@ theorem rationalSubset_windowNumerators (hq : q ≠ 0) :
   · rwa [pow_add, windowDenominator_def,
       ValuativeRel.mul_vle_mul_iff_right ((hpos ha).mpr hp)]
 
-/-- **The rational localisation at the window has image the window**: for `q ≠ 0`, the open
-embedding `j : Spa(𝕎 R⟨T/s⟩, A_U⁺) → Spa(𝕎 R, 𝕎 R)` induced by the structure map has image
-`{v ∈ 𝒴 : q ≤ κ(v) ≤ q'}`. -/
+/-- *The rational localisation at the window has image the window*: for $`q \ne 0`, the open
+embedding
+$`j \colon \operatorname{Spa}(\mathbb{W} R\langle T/s\rangle, A_U^+) \to \operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`
+induced by the structure map has image $`\{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}`. -/
 theorem range_spaComapLoc_windowNumerators [IsTopologicalRing (WittVector p R)]
     (P : PairOfDefinition (WittVector p R)) (S : Type u) [CommRing S] [Algebra (WittVector p R) S]
     [IsLocalization.Away (windowDenominator p ϖ q q') S]
@@ -159,9 +171,10 @@ theorem range_spaComapLoc_windowNumerators [IsTopologicalRing (WittVector p R)]
   rw [range_spaComapLoc P ⊤ le_top, ← rationalSubset_windowNumerators hq]
   exact Set.ext fun _ ↦ mem_spaBasicOpen
 
-/-- **Points of `𝒴` in the window lie in the image of `j`**: for `q ≠ 0`, a point of `𝒴` with
-`q ≤ κ ≤ q'` lies in the image of the open embedding `j : Spa(𝕎 R⟨T/s⟩, A_U⁺) → Spa(𝕎 R, 𝕎 R)`
-(`range_spaComapLoc_windowNumerators`). -/
+/-- *Points of $`\mathcal{Y}` in the window lie in the image of $`j`*: for $`q \ne 0`, a point of
+$`\mathcal{Y}` with $`q \le \kappa \le q'` lies in the image of the open embedding
+$`j \colon \operatorname{Spa}(\mathbb{W} R\langle T/s\rangle, A_U^+) \to \operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`
+({name}`range_spaComapLoc_windowNumerators`). -/
 theorem spaYInclusion_mem_range_spaComapLocHom [IsTopologicalRing (WittVector p R)]
     (P : PairOfDefinition (WittVector p R)) (S : Type u) [CommRing S] [Algebra (WittVector p R) S]
     [IsLocalization.Away (windowDenominator p ϖ q q') S]
@@ -187,12 +200,12 @@ variable {O : Type u} [CommRing O] {ϖ : O} {K : Type*} [Field K] [Algebra O K]
   {v : Valuation K ℝ≥0} [CharP O p] [PerfectRing O p]
 
 variable (p) in
-/-- **The interval ring `B^I` is stably sheafy** for all radii `0 < ρ₁ ≤ ρ₂ < 1`: every complete
-Hausdorff Huber ring topologically of finite type over `B^I` is sheafy. The ring `B^I` is a
-complete Hausdorff Tate ring that is strongly noetherian by Kedlaya's Theorem 4.10
-(`TauCeti.WittVector.isStronglyNoetherian_intervalRing`), so this is Wedhorn's Corollary 8.35
-(`TauCeti.Huber.isStablySheafyRing_of_isStronglyNoetherian`). In particular `B^I` is sheafy
-(`TauCeti.Huber.IsStablySheafyRing.isSheafyRing`). -/
+/-- *The interval ring $`B^I` is stably sheafy* for all radii $`0 < \rho_1 \le \rho_2 < 1`: every
+complete Hausdorff Huber ring topologically of finite type over $`B^I` is sheafy. The ring $`B^I` is
+a complete Hausdorff Tate ring that is strongly noetherian by Kedlaya's Theorem 4.10
+({name}`TauCeti.WittVector.isStronglyNoetherian_intervalRing`), so this is Wedhorn's Corollary 8.35
+({name}`TauCeti.Huber.isStablySheafyRing_of_isStronglyNoetherian`). In particular $`B^I` is sheafy
+({name}`TauCeti.Huber.IsStablySheafyRing.isSheafyRing`). -/
 theorem _root_.TauCeti.WittVector.isStablySheafyRing_intervalRing (hv : v.Integers O)
     (hϖ : ϖ ≠ 0) (hϖ' : v (algebraMap O K ϖ) < 1) {ρ₁ ρ₂ : ℝ≥0} (hρ₁ : ρ₁ ∈ Set.Ioo 0 1)
     (hρ₂ : ρ₂ ∈ Set.Ioo 0 1) (hρ : ρ₁ ≤ ρ₂) :
@@ -219,15 +232,18 @@ variable {O : Type u} [CommRing O] {ϖ : O} {q q' : ℚ≥0} {K : Type*} [Field 
 
 local notation "L" => IntervalLocalization p hv hϖ hϖ' hρ₁ hρ₂
 
-/-- **A window of `𝒴` is the affinoid pre-adic space `Spa(B^I, B^{I,+})`**: the restriction of
-`Spa(𝕎 O, 𝕎 O)` along the open embedding `j : Spa(𝕎 O⟨T/s⟩, A_U⁺) → Spa(𝕎 O, 𝕎 O)`, whose image
-is the window `{q ≤ κ ≤ q'}` (`range_spaComapLoc_windowNumerators`), is isomorphic in `𝒱^pre` to
-the pre-adic space of the interval ring `B^I` with plus ring `B^{I,+} = (B^I)°`, for the radii
-`ρ₁ ^ a = v(ϖ) ^ b`, `ρ₂ ^ a' = v(ϖ) ^ b'`, `ρ₁ ≤ ρ₂` matching the window. It is Wedhorn's
-Remark 8.8 for the window followed by the isomorphism of Huber pairs
-`(𝕎 O⟨T/s⟩, A_U⁺) ≅ (B^I, B^{I,+})`. Here `P'` is any pair of definition of `B^I`. The hypothesis
-that `𝕎 O[1/(p [ϖ])]` is a localisation away from `s = p ^ a [ϖ] ^ b'` holds when `q ≠ 0`
-(`TauCeti.WittVector.isLocalization_away_windowDenominator`). -/
+/-- *A window of $`\mathcal{Y}` is the affinoid pre-adic space $`\operatorname{Spa}(B^I, B^{I,+})`*:
+the restriction of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` along the open embedding
+$`j \colon \operatorname{Spa}(\mathbb{W} O\langle T/s\rangle, A_U^+) \to \operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`,
+whose image is the window $`\{q \le \kappa \le q'\}` ({name}`range_spaComapLoc_windowNumerators`),
+is isomorphic in $`\mathcal{V}^{\mathrm{pre}}` to the pre-adic space of the interval ring $`B^I`
+with plus ring $`B^{I,+} = (B^I)^\circ`, for the radii $`\rho_1^a = v(\varpi)^b`,
+$`\rho_2^{a'} = v(\varpi)^{b'}`, $`\rho_1 \le \rho_2` matching the window. It is Wedhorn's Remark
+8.8 for the window followed by the isomorphism of Huber pairs
+$`(\mathbb{W} O\langle T/s\rangle, A_U^+) \cong (B^I, B^{I,+})`. Here {lean}`P'` is any pair of
+definition of $`B^I`. The hypothesis that $`\mathbb{W} O[1/(p [\varpi])]` is a localisation away
+from $`s = p^a [\varpi]^{b'}` holds when $`q \ne 0`
+({name}`TauCeti.WittVector.isLocalization_away_windowDenominator`). -/
 def windowPreAdicSpaceIso (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den)
     (h₂ : ρ₂ ^ q'.num = v (algebraMap O K ϖ) ^ q'.den) (h₁₂ : ρ₁ ≤ ρ₂)
     (P' : PairOfDefinition (IntervalRing p hv hϖ hϖ' hρ₁ hρ₂)) :
@@ -268,9 +284,12 @@ def windowPreAdicSpaceIso (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den)
       (PairOfDefinition.completionLocalization_ringOfDefinition_le_completedPlusSubring P ⊤ le_top
         _ _ L hden)
 
-/-- **On points, `windowPreAdicSpaceIso` is pullback along `B^I ≃+* 𝕎 O⟨T/s⟩`**: a point `x` of
-`Spa(𝕎 O⟨T/s⟩, A_U⁺)`, the source of `j`, goes to the valuation `x ∘ e⁻¹` of `B^I`, where
-`e : 𝕎 O⟨T/s⟩ ≃+* B^I` is `completionLocRingEquivIntervalRing`. -/
+/-- *On points, {name}`windowPreAdicSpaceIso` is pullback along
+$`B^I \simeq_{+*} \mathbb{W} O\langle T/s\rangle`*: a point {lean}`x` of
+$`\operatorname{Spa}(\mathbb{W} O\langle T/s\rangle, A_U^+)`, the source of $`j`, goes to the
+valuation $`x \circ e^{-1}` of $`B^I`, where
+$`e \colon \mathbb{W} O\langle T/s\rangle \simeq_{+*} B^I` is
+{name}`completionLocRingEquivIntervalRing`. -/
 theorem windowPreAdicSpaceIso_hom_base_apply (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den)
     (h₂ : ρ₂ ^ q'.num = v (algebraMap O K ϖ) ^ q'.den) (h₁₂ : ρ₁ ≤ ρ₂)
     (P' : PairOfDefinition (IntervalRing p hv hϖ hϖ' hρ₁ hρ₂)) :
@@ -295,8 +314,9 @@ theorem windowPreAdicSpaceIso_hom_base_apply (h₁ : ρ₁ ^ q.num = v (algebraM
   erw [presentationLimitPreAdicSpaceComapIso_hom_base, _root_.CategoryTheory.Category.id_comp]
   exact spaComap_val ..
 
-/-- On points, the inverse window chart is pullback along `𝕎 O⟨T/s⟩ ≃+* B^I`.
-This is the inverse formula to `windowPreAdicSpaceIso_hom_base_apply`. -/
+/-- On points, the inverse window chart is pullback along
+$`\mathbb{W} O\langle T/s\rangle \simeq_{+*} B^I`. This is the inverse formula to
+{name}`windowPreAdicSpaceIso_hom_base_apply`. -/
 @[simp]
 theorem windowPreAdicSpaceIso_inv_base_apply
     (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den)
@@ -331,13 +351,15 @@ theorem windowPreAdicSpaceIso_inv_base_apply
   simpa only [RingEquiv.toRingHom_eq_coe, ← Function.comp_apply (f := comap _),
     ← comap_comp, RingEquiv.symm_comp, comap_id, id_eq] using h.symm
 
-/-- **A window of `𝒴` is an adic space**: the window `{q ≤ κ ≤ q'}` of `Spa(𝕎 O, 𝕎 O)`, the
-restriction along the open embedding `j : Spa(𝕎 O⟨T/s⟩, A_U⁺) → Spa(𝕎 O, 𝕎 O)`, is isomorphic to
-`Spa(B^I, B^{I,+})` (`windowPreAdicSpaceIso`), for the interval ring `B^I` with its plus ring
-`B^{I,+} = (B^I)°`. The structure presheaf of `Spa(B^I, B^{I,+})` is a sheaf by Wedhorn's
-Theorem 8.28(b)
-(`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_of_isStronglyNoetherian`), since
-`B^I` is a strongly noetherian Tate ring (`TauCeti.WittVector.isStronglyNoetherian_intervalRing`).
+/-- *A window of $`\mathcal{Y}` is an adic space*: the window $`\{q \le \kappa \le q'\}` of
+$`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`, the restriction along the open embedding
+$`j \colon \operatorname{Spa}(\mathbb{W} O\langle T/s\rangle, A_U^+) \to \operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`,
+is isomorphic to $`\operatorname{Spa}(B^I, B^{I,+})` ({name}`windowPreAdicSpaceIso`), for the
+interval ring $`B^I` with its plus ring $`B^{I,+} = (B^I)^\circ`. The structure presheaf of
+$`\operatorname{Spa}(B^I, B^{I,+})` is a sheaf by Wedhorn's Theorem 8.28(b)
+({name}`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_of_isStronglyNoetherian`), since
+$`B^I` is a strongly noetherian Tate ring
+({name}`TauCeti.WittVector.isStronglyNoetherian_intervalRing`).
 -/
 theorem isAdic_spaPreAdicSpace_restrict_windowNumerators
     (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den)
@@ -359,7 +381,7 @@ theorem isAdic_spaPreAdicSpace_restrict_windowNumerators
 
 end Chart
 
-/-! ### Sheafiness of `𝒴` over a window -/
+/-! ### Sheafiness of $`\mathcal{Y}` over a window -/
 
 section Sheafy
 
@@ -372,12 +394,12 @@ variable {O : Type u} [CommRing O] {ϖ : O} {q q' : ℚ≥0} {K : Type*} [Field 
   {P : PairOfDefinition (WittVector p O)}
 
 include hv hϖ hϖ' hρ₁ hρ₂ in
-/-- **`𝒪_𝒴` is a sheaf over every open contained in a window**: let `q = a / b` and `q' = a' / b'`
-in lowest terms, with radii `ρ₁ ^ a = v(ϖ) ^ b`, `ρ₂ ^ a' = v(ϖ) ^ b'` and `ρ₁ ≤ ρ₂`. Then the
-restriction of the pre-adic space `𝒴` along any open embedding whose image lies in the window
-`{q ≤ κ ≤ q'}` is sheafy. The window is an adic space
-(`isAdic_spaPreAdicSpace_restrict_windowNumerators`), and sheafiness passes to its open
-subspaces. -/
+/-- *$`\mathcal{O}_{\mathcal{Y}}` is a sheaf over every open contained in a window*: let
+$`q = a / b` and $`q' = a' / b'` in lowest terms, with radii $`\rho_1^a = v(\varpi)^b`,
+$`\rho_2^{a'} = v(\varpi)^{b'}` and $`\rho_1 \le \rho_2`. Then the restriction of the pre-adic space
+$`\mathcal{Y}` along any open embedding whose image lies in the window $`\{q \le \kappa \le q'\}` is
+sheafy. The window is an adic space ({name}`isAdic_spaPreAdicSpace_restrict_windowNumerators`), and
+sheafiness passes to its open subspaces. -/
 theorem isSheafy_spaYPreAdicSpace_restrict {U : TopCat.{u}}
     {f : U ⟶ (spaYPreAdicSpace P hI).toTopCat} (hf : IsOpenEmbedding f)
     (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den)

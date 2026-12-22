@@ -14,47 +14,66 @@ public import Mathlib.Topology.KrullDimension
 public import TauCeti.AlgebraicGeometry.RationalPoint.Basic
 public import TauCeti.AlgebraicGeometry.Geometrically.Irreducible
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian varieties
 
-This file defines an **abelian variety** over a field `K`.
+This file defines an *abelian variety* over a field $`K`.
 
-An abelian variety is bundled as a proper geometrically integral group scheme over `K`. From
+An abelian variety is bundled as a proper geometrically integral group scheme over $`K`. From
 geometric integrality and the group-scheme smoothness theorem we derive that it is smooth and
 geometrically connected, while Mathlib's rigidity theorem gives commutativity.
 
-We bundle the data as a structure `AbelianVariety K`, so that an abelian variety `A` is a single
-term, with underlying scheme `A.toScheme` and base changes `A.baseChange L`. From the bundled
+We bundle the data as a structure {forward}`TauCeti.AlgebraicGeometry.AbelianVariety` $`K`, so that
+an abelian variety $`A` is a single term, with underlying scheme
+{forward}`TauCeti.AlgebraicGeometry.AbelianVariety.toScheme` of $`A` and base changes
+{forward}`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange` of $`A` to $`L`. From the bundled
 hypotheses we derive:
 
-* `AbelianVariety.isCommMonObj`: the group law is commutative, straight from Mathlib's rigidity
-  theorem `AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`;
-* `AbelianVariety.isIntegral`: the underlying scheme is integral;
-* `AbelianVariety.smooth` and `AbelianVariety.geometricallyConnected`: the structure morphism is
-  smooth and geometrically connected, derived from geometric integrality;
-* `AbelianVariety.isLocallyNoetherian`: the underlying scheme is locally Noetherian, since the
-  structure morphism is locally of finite type; this is what makes the tangent space at the
-  identity finite-dimensional downstream;
-* `AbelianVariety.dim`: the topological Krull dimension of the underlying scheme;
-* `AbelianVariety.ofGeometricallyIntegral`: a constructor from the geometrically integral package
-  used by Mathlib's rigidity theorem;
-* `AbelianVariety.baseChange`: the base change of an abelian variety along a field extension
-  `K → L` is again an abelian variety, since properness and geometric integrality are stable under
-  base change and the monoidal pullback functor carries the group-object structure.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj)}`AbelianVariety.isCommMonObj`:
+  the group law is commutative, straight from Mathlib's rigidity theorem
+  {name}`AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isIntegral)}`AbelianVariety.isIntegral`:
+  the underlying scheme is integral;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.smooth)}`AbelianVariety.smooth` and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.geometricallyConnected)}`AbelianVariety.geometricallyConnected`:
+  the structure morphism is smooth and geometrically connected, derived from geometric integrality;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isLocallyNoetherian)}`AbelianVariety.isLocallyNoetherian`:
+  the underlying scheme is locally Noetherian, since the structure morphism is locally of finite
+  type; this is what makes the tangent space at the identity finite-dimensional downstream;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.dim)}`AbelianVariety.dim`: the
+  topological Krull dimension of the underlying scheme;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral)}`AbelianVariety.ofGeometricallyIntegral`:
+  a constructor from the geometrically integral package used by Mathlib's rigidity theorem;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.baseChange)}`AbelianVariety.baseChange`:
+  the base change of an abelian variety along a field extension $`K \to L` is again an abelian
+  variety, since properness and geometric integrality are stable under base change and the monoidal
+  pullback functor carries the group-object structure.
 
-The unit of the group law is a `K`-rational point, so the file also records the identity-point
+The unit of the group law is a $`K`-rational point, so the file also records the identity-point
 interface used by every later construction at the identity — the zero section
-`AbelianVariety.zeroSection`, the identity point `AbelianVariety.zeroPoint`, which is a closed
-point (`AbelianVariety.isClosed_singleton_zeroPoint`), and the resulting
-identification `AbelianVariety.zeroResidueFieldRingEquiv : κ(0) ≃+* K` of the residue field there
-with the ground field, with its `K`-algebra instance. These specialize the rational-point API of
-`TauCeti.AlgebraicGeometry.RationalPoint.Basic` at the unit section; the tangent space built on
-them lives in `TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace`.
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.zeroSection)}`AbelianVariety.zeroSection`,
+the identity point
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.zeroPoint)}`AbelianVariety.zeroPoint`,
+which is a closed point
+({forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isClosed_singleton_zeroPoint)}`AbelianVariety.isClosed_singleton_zeroPoint`),
+and the resulting identification
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.zeroResidueFieldRingEquiv)}`AbelianVariety.zeroResidueFieldRingEquiv`,
+a ring isomorphism $`\kappa(0) \simeq_{+*} K` of the residue field there with the ground field,
+with its $`K`-algebra instance. These specialize the rational-point API of
+{module}`TauCeti.AlgebraicGeometry.RationalPoint.Basic` at the unit section; the tangent
+space built on them lives in
+{module -checked}`TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace`.
 
-No external mathematics is vendored; the proofs reuse Mathlib's `Over`/`GrpObj` monoidal API, the
-`GeometricallyIntegral`/`IsProper` morphism-property instances, and the commutativity theorem in
-`Mathlib.AlgebraicGeometry.Group.Abelian`.
+No external mathematics is vendored; the proofs reuse Mathlib's
+{name (full := CategoryTheory.Over)}`Over`/{name (full := CategoryTheory.GrpObj)}`GrpObj` monoidal
+API, the
+{name (full := AlgebraicGeometry.GeometricallyIntegral)}`GeometricallyIntegral` and
+{name (full := AlgebraicGeometry.IsProper)}`IsProper` morphism-property instances, and the
+commutativity theorem in {module}`Mathlib.AlgebraicGeometry.Group.Abelian`.
 -/
 
 public section
@@ -67,22 +86,30 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- An **abelian variety** over a field `K`: a proper geometrically integral group scheme over
-`Spec K`.
+/-- An *abelian variety* over a field {lean}`K`: a proper geometrically integral group scheme over
+$`\operatorname{Spec} K`.
 
-The group-object structure lives on `toOver : Over (Spec (.of K))`; the underlying scheme is
-`toScheme = toOver.left`. The fields are the standing hypotheses of the theory: `grpObj` is the
-group law, `isProper` says the structure morphism to `Spec K` is proper, and
-`geometricallyIntegral` records the geometric hypothesis from which smoothness, geometric
-connectedness, absolute integrality, and commutativity are derived. -/
+The group-object structure lives on
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.toOver)}`toOver` :
+{lean}`Over (Spec (.of K))`; the underlying scheme
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.toScheme)}`toScheme` is the left
+component of {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.toOver)}`toOver`. The
+fields are the standing hypotheses of the theory:
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.grpObj)}`grpObj` is the group law,
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isProper)}`isProper` says the structure
+morphism to $`\operatorname{Spec} K` is proper, and
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.geometricallyIntegral)}`geometricallyIntegral`
+records the geometric hypothesis from which smoothness, geometric connectedness, absolute
+integrality, and commutativity are derived. -/
 structure AbelianVariety (K : Type u) [Field K] where
-  /-- The underlying group scheme over `Spec K`. -/
+  /-- The underlying group scheme over $`\operatorname{Spec} K`. -/
   toOver : Over (Spec (.of K))
-  /-- The group-object structure on `toOver`. -/
+  /-- The group-object structure on
+  {name (full := TauCeti.AlgebraicGeometry.AbelianVariety.toOver)}`toOver`. -/
   grpObj : GrpObj toOver
-  /-- The structure morphism to `Spec K` is proper. -/
+  /-- The structure morphism to $`\operatorname{Spec} K` is proper. -/
   isProper : IsProper toOver.hom
-  /-- The structure morphism to `Spec K` is geometrically integral. -/
+  /-- The structure morphism to $`\operatorname{Spec} K` is geometrically integral. -/
   geometricallyIntegral : GeometricallyIntegral toOver.hom
 
 namespace AbelianVariety
@@ -115,7 +142,8 @@ instance smooth (A : AbelianVariety K) : Smooth A.toOver.hom := by
 instance isLocallyNoetherian (A : AbelianVariety K) : IsLocallyNoetherian A.toScheme :=
   LocallyOfFiniteType.isLocallyNoetherian A.toOver.hom
 
-/-- The underlying scheme of an abelian variety is quasi-compact: it is proper over `Spec K`. -/
+/-- The underlying scheme of an abelian variety is quasi-compact: it is proper over
+$`\operatorname{Spec} K`. -/
 instance compactSpace_toScheme (A : AbelianVariety K) : CompactSpace A.toScheme :=
   QuasiCompact.compactSpace_of_compactSpace A.toOver.hom
 
@@ -124,48 +152,52 @@ instance geometricallyConnected (A : AbelianVariety K) :
     GeometricallyConnected A.toOver.hom :=
   inferInstance
 
-/-- The group law of an abelian variety is commutative: a proper geometrically integral group
-scheme over a field is a commutative group object. This is the abstract rigidity theorem
-`AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`, packaged for the bundled
-`AbelianVariety`. -/
+/-- The group law of an abelian variety is commutative: a proper geometrically integral group scheme
+over a field is a commutative group object. This is the abstract rigidity theorem
+{name}`AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`, packaged for the
+bundled {name}`AbelianVariety`. -/
 instance isCommMonObj (A : AbelianVariety K) : IsCommMonObj A.toOver :=
   isCommMonObj_of_isProper_of_geometricallyIntegral A.toOver
 
 /-- The underlying scheme of an abelian variety is integral: geometric integrality over the
-one-point base `Spec K` descends to absolute integrality. In particular the underlying space is
-nonempty, irreducible, and reduced. -/
+one-point base $`\operatorname{Spec} K` descends to absolute integrality. In particular the
+underlying space is nonempty, irreducible, and reduced. -/
 instance isIntegral (A : AbelianVariety K) : IsIntegral A.toScheme :=
   GeometricallyIntegral.isIntegral_of_subsingleton A.toOver.hom
 
-/-! ### The identity point
+/-! ## The identity point
 
-The unit of the group law is a section `Spec K ⟶ A` of the structure morphism, so it is a
-`K`-rational point of `A` and the residue field there is canonically the ground field. Following
-the additive convention for abelian varieties, these carry the `zero` stem. -/
+The unit of the group law is a section $`\operatorname{Spec} K \longrightarrow A` of the structure
+morphism, so it is a $`K`-rational point of $`A` and the residue field there is canonically the
+ground field. Following the additive convention for abelian varieties, these carry the
+{lit}`zero` stem.
+-/
 
-/-- The zero section `Spec K ⟶ A` of an abelian variety, that is, the unit of its group law. -/
+/-- The zero section $`\operatorname{Spec} K \longrightarrow A` of an abelian variety, that is, the
+unit of its group law. -/
 noncomputable abbrev zeroSection (A : AbelianVariety K) : Spec (.of K) ⟶ A.toScheme :=
   η[A.toOver].left
 
-/-- The zero section is a section of the structure morphism of `A`. -/
+/-- The zero section is a section of the structure morphism of {lean}`A`. -/
 lemma zeroSection_comp_toOver_hom (A : AbelianVariety K) :
     A.zeroSection ≫ A.toOver.hom = 𝟙 (Spec (.of K)) := by
   simpa only [Over.tensorUnit_hom] using η[A.toOver].w
 
-/-- The identity point `0` of an abelian variety, obtained by evaluating the zero section at the
-unique point of `Spec K`. Its implementation is kept opaque; use `zeroPoint_def` to rewrite it
-explicitly. -/
+/-- The identity point $`0` of an abelian variety, obtained by evaluating the zero section at the
+unique point of $`\operatorname{Spec} K`. Its implementation is kept opaque; use
+{forward}`zeroPoint_def` to rewrite it explicitly. -/
 noncomputable def zeroPoint (A : AbelianVariety K) : A.toScheme :=
   A.zeroSection (IsLocalRing.closedPoint K)
 
-/-- The identity point is the value of the zero section. Not a simp lemma: the simp normal form
-of the structure morphism at the identity point is `toOver_hom_zeroPoint`, whose left-hand side
-this equation would rewrite. -/
+/-- The identity point is the value of the zero section. Not a simp lemma: the simp normal form of
+the structure morphism at the identity point is {forward}`toOver_hom_zeroPoint`, whose left-hand
+side this equation would rewrite. -/
 lemma zeroPoint_def (A : AbelianVariety K) :
     A.zeroPoint = A.zeroSection (IsLocalRing.closedPoint K) :=
   (rfl)
 
-/-- The structure morphism sends the identity point to the unique point of `Spec K`. -/
+/-- The structure morphism sends the identity point to the unique point of $`\operatorname{Spec} K`.
+-/
 @[simp]
 lemma toOver_hom_zeroPoint (A : AbelianVariety K) :
     A.toOver.hom A.zeroPoint = IsLocalRing.closedPoint K := by
@@ -178,14 +210,14 @@ lemma isClosed_singleton_zeroPoint (A : AbelianVariety K) : IsClosed {A.zeroPoin
   rw [zeroPoint_def]
   exact isClosed_singleton_of_section (zeroSection_comp_toOver_hom A)
 
-/-- The residue field of an abelian variety at its identity is canonically the ground field `K`,
-through the evaluation map of the zero section. -/
+/-- The residue field of an abelian variety at its identity is canonically the ground field
+{lean}`K`, through the evaluation map of the zero section. -/
 noncomputable def zeroResidueFieldRingEquiv (A : AbelianVariety K) :
     IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint) ≃+* K :=
   residueFieldRingEquivOfSection (zeroSection_comp_toOver_hom A)
 
-/-- `zeroResidueFieldRingEquiv` is the evaluation map of the identity point. The argument is
-transported explicitly from `zeroPoint` to the value of the zero section. -/
+/-- {name}`zeroResidueFieldRingEquiv` is the evaluation map of the identity point. The argument is
+transported explicitly from {name}`zeroPoint` to the value of the zero section. -/
 @[simp]
 lemma zeroResidueFieldRingEquiv_apply (A : AbelianVariety K)
     (z : IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint)) :
@@ -210,13 +242,14 @@ lemma zeroResidueFieldRingEquiv_residue (D : AbelianVariety K)
     congrArg (fun (F : _ ⟶ CommRingCat.of K) ↦
       F ((D.toScheme.presheaf.stalkCongr (.of_eq D.zeroPoint_def)).hom a)) h
 
-/-- The residue field at the identity is a `K`-algebra through `zeroResidueFieldRingEquiv`. -/
+/-- The residue field at the identity is a {lean}`K`-algebra through
+{name}`zeroResidueFieldRingEquiv`. -/
 noncomputable instance algebraZeroResidueField (A : AbelianVariety K) :
     Algebra K (IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint)) :=
   A.zeroResidueFieldRingEquiv.symm.toRingHom.toAlgebra
 
-/-- The structure map of the `K`-algebra `κ(0)` is the inverse of
-`zeroResidueFieldRingEquiv`. -/
+/-- The structure map of the {lean}`K`-algebra $`\kappa(0)` is the inverse of
+{name}`zeroResidueFieldRingEquiv`. -/
 @[simp]
 lemma algebraMap_zeroResidueField (A : AbelianVariety K) (k : K) :
     algebraMap K (IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint)) k =
@@ -236,7 +269,7 @@ lemma ofGeometricallyIntegral_toOver (G : Over (Spec (.of K))) [GrpObj G]
     [IsProper G.hom] [GeometricallyIntegral G.hom] : (ofGeometricallyIntegral G).toOver = G :=
   (rfl)
 
-/-- The unit of `ofGeometricallyIntegral G` is the unit of `G`. -/
+/-- The unit of {lean}`ofGeometricallyIntegral G` is the unit of {lean}`G`. -/
 @[simp]
 lemma ofGeometricallyIntegral_one (G : Over (Spec (.of K))) [GrpObj G]
     [IsProper G.hom] [GeometricallyIntegral G.hom] :
@@ -245,7 +278,7 @@ lemma ofGeometricallyIntegral_one (G : Over (Spec (.of K))) [GrpObj G]
   unfold ofGeometricallyIntegral
   simp
 
-/-- The multiplication of `ofGeometricallyIntegral G` is the multiplication of `G`. -/
+/-- The multiplication of {lean}`ofGeometricallyIntegral G` is the multiplication of {lean}`G`. -/
 @[simp]
 lemma ofGeometricallyIntegral_mul (G : Over (Spec (.of K))) [GrpObj G]
     [IsProper G.hom] [GeometricallyIntegral G.hom] :
@@ -259,7 +292,7 @@ lemma ofGeometricallyIntegral_mul (G : Over (Spec (.of K))) [GrpObj G]
   change μ[G] = (𝟙 G ⊗ₘ 𝟙 G) ≫ μ[G]
   simp
 
-/-- The inverse of `ofGeometricallyIntegral G` is the inverse of `G`. -/
+/-- The inverse of {lean}`ofGeometricallyIntegral G` is the inverse of {lean}`G`. -/
 @[simp]
 lemma ofGeometricallyIntegral_inv (G : Over (Spec (.of K))) [GrpObj G]
     [IsProper G.hom] [GeometricallyIntegral G.hom] :
@@ -273,11 +306,11 @@ lemma ofGeometricallyIntegral_inv (G : Over (Spec (.of K))) [GrpObj G]
 
 /-! ### Base change along a field extension -/
 
-/-- The base change of an abelian variety along a field extension `K → L`, obtained by pulling
-back the group scheme along `Spec L → Spec K`.
+/-- The base change of an abelian variety along a field extension $`K \to L`, obtained by pulling
+back the group scheme along $`\operatorname{Spec} L \to \operatorname{Spec} K`.
 
 Properness and geometric integrality are stable under base change, and the monoidal pullback
-functor carries the group-object structure (`Functor.grpObjObj`), so the result is again an
+functor carries the group-object structure ({name}`Functor.grpObjObj`), so the result is again an
 abelian variety. -/
 noncomputable def baseChange (A : AbelianVariety K) (L : Type u) [Field L]
     [Algebra K L] : AbelianVariety L where
@@ -295,7 +328,7 @@ lemma baseChange_toOver (A : AbelianVariety K) (L : Type u) [Field L] [Algebra K
       (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap K L)))).obj A.toOver :=
   (rfl)
 
-/-- Bundling the underlying `Over` object of a base change with `CommGrp.mk` gives the
+/-- Bundling the underlying {name}`Over` object of a base change with {name}`CommGrp.mk` gives the
 commutative group object obtained by applying pullback. -/
 lemma commGrpMk_baseChange_toOver (A : AbelianVariety K) (L : Type u) [Field L] [Algebra K L] :
     CommGrp.mk (A.baseChange L).toOver =
@@ -305,7 +338,7 @@ lemma commGrpMk_baseChange_toOver (A : AbelianVariety K) (L : Type u) [Field L] 
   rfl
 
 /-- The unit of a base-changed abelian variety is the pullback of the original unit, with the
-monoidal comparison for `Over.pullback`. -/
+monoidal comparison for {name}`Over.pullback`. -/
 @[simp]
 lemma baseChange_one (A : AbelianVariety K) (L : Type u) [Field L] [Algebra K L] :
     η[(A.baseChange L).toOver] ≫ eqToHom (baseChange_toOver A L) =
@@ -317,7 +350,7 @@ lemma baseChange_one (A : AbelianVariety K) (L : Type u) [Field L] [Algebra K L]
     simp
 
 /-- The multiplication of a base-changed abelian variety is the pullback of the original
-multiplication, with the monoidal comparison for `Over.pullback`. -/
+multiplication, with the monoidal comparison for {name}`Over.pullback`. -/
 @[simp]
 lemma baseChange_mul (A : AbelianVariety K) (L : Type u) [Field L] [Algebra K L] :
     μ[(A.baseChange L).toOver] ≫ eqToHom (baseChange_toOver A L) =
@@ -345,7 +378,7 @@ lemma baseChange_inv (A : AbelianVariety K) (L : Type u) [Field L] [Algebra K L]
     simp
 
 /-- The underlying scheme of a base change is the fibre product of the abelian variety with
-`Spec L` over `Spec K`. -/
+$`\operatorname{Spec} L` over $`\operatorname{Spec} K`. -/
 @[simp]
 lemma baseChange_toScheme (A : AbelianVariety K) (L : Type u) [Field L] [Algebra K L] :
     (A.baseChange L).toScheme =

@@ -9,59 +9,69 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.FarguesFontaine.IntervalChart
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Plus.PreAdicSpace
 
 import TauCeti.Analysis.SpecialFunctions.Pow.NNRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Images of windows in `𝒳` are the affinoid spectra `Spa(B^I, B^{I,+})`
+# Images of windows in $`\mathcal{X}` are the affinoid spectra $`\operatorname{Spa}(B^I, B^{I,+})`
 
-Let `O` be the ring of integers of a valuation `v : Valuation K ℝ≥0` on a field `K`, perfect of
-characteristic `p`, with a pseudouniformiser `ϖ`, `0 < v(ϖ) < 1`; for `O = 𝒪_F` this makes
-`𝕎 O = A_inf`. Give `𝕎 O` its `(p, [ϖ])`-adic topology and suppose that the structure presheaf
-`𝒪_𝒴` of `𝒴 = D(p) ∩ D([ϖ]) ⊆ Spa(𝕎 O, 𝕎 O)` is a sheaf, so that the Frobenius orbit space
-`𝒳 = 𝒴 / φ^ℤ` is a pre-adic space (`TauCeti.FarguesFontaine.spaXPreAdicSpace`). This file shows that
-the image in `𝒳` of a window
+Let $`O` be the ring of integers of a valuation $`v : K \to \mathbb{R}_{\ge 0}` on a field $`K`,
+perfect of characteristic $`p`, with a pseudouniformiser $`\varpi`, $`0 < v(\varpi) < 1`; for
+$`O = \mathcal{O}_F` this makes $`\mathbb{W} O = A_{\mathrm{inf}}`. Give $`\mathbb{W} O` its
+$`(p, [\varpi])`-adic topology and suppose that the structure presheaf $`\mathcal{O}_{\mathcal{Y}}`
+of $`\mathcal{Y} = D(p) \cap D([\varpi]) \subseteq \operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`
+is a sheaf, so that the Frobenius orbit space $`\mathcal{X} = \mathcal{Y} / \varphi^{\mathbb{Z}}` is
+a pre-adic space ({name}`TauCeti.FarguesFontaine.spaXPreAdicSpace`). This file shows that the image
+in $`\mathcal{X}` of a window
 
-```text
+```
 W = {v ∈ 𝒴 : q ≤ κ(v) ≤ q'},        0 < q ≤ q',
 ```
 
-meeting none of its nontrivial Frobenius translates, such as the windows `U_n` and `V_n`, is an
-open affinoid subspace of `𝒳`, isomorphic in `𝒱^pre` to `Spa(B^I, B^{I,+})` for the interval ring
-`B^I` of the radii `ρ₁ = v(ϖ) ^ (1 / q)` and `ρ₂ = v(ϖ) ^ (1 / q')`.
+meeting none of its nontrivial Frobenius translates, such as the windows $`U_n` and $`V_n`, is an
+open affinoid subspace of $`\mathcal{X}`, isomorphic in $`\mathcal{V}^{\mathrm{pre}}` to
+$`\operatorname{Spa}(B^I, B^{I,+})` for the interval ring $`B^I` of the radii
+$`\rho_1 = v(\varpi)^{1 / q}` and $`\rho_2 = v(\varpi)^{1 / q'}`.
 
-Two identifications already describe the pieces. `TauCeti.FarguesFontaine.windowPreAdicSpaceIso`
-identifies the window, as a restriction of `Spa(𝕎 O, 𝕎 O)`, with `Spa(B^I, B^{I,+})`, and
-`TauCeti.FarguesFontaine.isOpenImmersion_ofRestrict_comp_quotientPreAdicHom` makes `V → 𝒳` an open
-immersion for every wandering open `V ⊆ 𝒴`. The window restriction of `Spa(𝕎 O, 𝕎 O)` and the
-restriction of `𝒴` to `W` are open subspaces of `Spa(𝕎 O, 𝕎 O)` with the same image, hence
-isomorphic, and composing gives the chart `Spa(B^I, B^{I,+}) ⟶ 𝒳` with image `q(W)`.
+Two identifications already describe the pieces.
+{name}`TauCeti.FarguesFontaine.windowPreAdicSpaceIso` identifies the window, as a restriction of
+$`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`, with $`\operatorname{Spa}(B^I, B^{I,+})`, and
+{name}`TauCeti.FarguesFontaine.isOpenImmersion_ofRestrict_comp_quotientPreAdicHom` makes
+$`V \to \mathcal{X}` an open immersion for every wandering open $`V \subseteq \mathcal{Y}`. The
+window restriction of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` and the restriction of
+$`\mathcal{Y}` to $`W` are open subspaces of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` with
+the same image, hence isomorphic, and composing gives the chart
+$`\operatorname{Spa}(B^I, B^{I,+}) \longrightarrow \mathcal{X}` with image $`q(W)`.
 
-Since the images of `U_0` and `V_0` cover `𝒳`
-(`TauCeti.FarguesFontaine.image_windowU_zero_union_image_windowV_zero`), `𝒳` is covered by two open
-affinoid subspaces, each isomorphic to the adic spectrum of an interval ring.
+Since the images of $`U_0` and $`V_0` cover $`\mathcal{X}`
+({name}`TauCeti.FarguesFontaine.image_windowU_zero_union_image_windowV_zero`), $`\mathcal{X}` is
+covered by two open affinoid subspaces, each isomorphic to the adic spectrum of an interval ring.
 
 ## Main definitions
 
-* `TauCeti.FarguesFontaine.spaXWindowChart` : the chart `Spa(B^I, B^{I,+}) ⟶ 𝒳` of a window.
+* {forward}`TauCeti.FarguesFontaine.spaXWindowChart` : the chart
+  $`\operatorname{Spa}(B^I, B^{I,+}) \longrightarrow \mathcal{X}` of a window.
 
 ## Main results
 
-* `TauCeti.FarguesFontaine.isOpenImmersion_spaXWindowChart` : for a wandering window the chart is
-  an open immersion.
-* `TauCeti.FarguesFontaine.range_spaXWindowChart_base` : the image of the chart is `q(W)`.
-* `TauCeti.FarguesFontaine.comap_presentationLimitPlusSubring_spaXWindowChart` : over an open of
-  `q(W)`, the chart identifies the integral sections `𝒪_𝒳⁺` with the plus subrings of
-  `Spa(B^I, B^{I,+})`.
-* `TauCeti.FarguesFontaine.quotientMap_image_window_mem_affinoidOpens` : the image `q(W)` of a
-  wandering window is an open affinoid subspace of `𝒳`.
-* `TauCeti.FarguesFontaine.quotientMap_image_windowU_mem_affinoidOpens` and
-  `TauCeti.FarguesFontaine.quotientMap_image_windowV_mem_affinoidOpens` : the same for the
-  Frobenius windows `U_n` and `V_n`.
+* {forward}`TauCeti.FarguesFontaine.isOpenImmersion_spaXWindowChart` : for a wandering window the
+  chart is an open immersion.
+* {forward}`TauCeti.FarguesFontaine.range_spaXWindowChart_base` : the image of the chart is $`q(W)`.
+* {forward}`TauCeti.FarguesFontaine.comap_presentationLimitPlusSubring_spaXWindowChart` : over an
+  open of $`q(W)`, the chart identifies the integral sections $`\mathcal{O}_{\mathcal{X}}^+` with
+  the plus subrings of $`\operatorname{Spa}(B^I, B^{I,+})`.
+* {forward}`TauCeti.FarguesFontaine.quotientMap_image_window_mem_affinoidOpens` : the image $`q(W)`
+  of a wandering window is an open affinoid subspace of $`\mathcal{X}`.
+* {forward}`TauCeti.FarguesFontaine.quotientMap_image_windowU_mem_affinoidOpens` and
+  {forward}`TauCeti.FarguesFontaine.quotientMap_image_windowV_mem_affinoidOpens` : the same for the
+  Frobenius windows $`U_n` and $`V_n`.
 
 ## References
 
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, lecture notes, Arizona Winter School 2017,
-  §3.1, for the interval rings `B^I`, the windows and the charts of the Fargues–Fontaine curve.
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, lecture notes, Arizona Winter School 2017,
+  §3.1, for the interval rings $`B^I`, the windows and the charts of the Fargues–Fontaine curve.
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), Chapter 1.
 -/
 
@@ -93,7 +103,8 @@ variable {O : Type u} [CommRing O] {ϖ : O} {q q' : ℚ≥0} {K : Type*} [Field 
 local notation "L" => IntervalLocalization p hv hϖ hϖ' hρ₁ hρ₂
 
 include hϖ' in
-/-- The radius equation `ρ₁ ^ a = v(ϖ) ^ b` for `q = a / b` forces `q ≠ 0`, as `v(ϖ) ≠ 1`. -/
+/-- The radius equation $`\rho_1^a = v(\varpi)^b` for $`q = a / b` forces $`q \ne 0`, as
+$`v(\varpi) \ne 1`. -/
 private theorem ne_zero_of_pow_num_eq (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den) :
     q ≠ 0 := by
   rintro rfl
@@ -101,7 +112,8 @@ private theorem ne_zero_of_pow_num_eq (h₁ : ρ₁ ^ q.num = v (algebraMap O K 
   exact hϖ'.ne h₁.symm
 
 include hv hϖ hϖ' hρ₁ hρ₂ in
-/-- The window restriction of `Spa(𝕎 O, 𝕎 O)` lands in the window `{q ≤ κ ≤ q'}`. -/
+/-- The window restriction of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` lands in the window
+$`\{q \le \kappa \le q'\}`. -/
 private theorem val_ofRestrict_window_base_mem (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den) :
     letI := P.locUniformSpace (windowNumerators p ϖ q q') (windowDenominator p ϖ q q') L hden
     letI := P.isUniformAddGroup_locUniformSpace _ _ L hden
@@ -117,7 +129,8 @@ private theorem val_ofRestrict_window_base_mem (h₁ : ρ₁ ^ q.num = v (algebr
     (windowDenominator p ϖ q q') L hden) x] at hx
 
 include hv hϖ hϖ' hρ₁ hρ₂ in
-/-- The window restriction of `Spa(𝕎 O, 𝕎 O)` maps into `𝒴`. -/
+/-- The window restriction of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` maps into
+$`\mathcal{Y}`. -/
 private theorem range_ofRestrict_window_subset (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den) :
     letI := P.locUniformSpace (windowNumerators p ϖ q q') (windowDenominator p ϖ q q') L hden
     letI := P.isUniformAddGroup_locUniformSpace _ _ L hden
@@ -130,8 +143,8 @@ private theorem range_ofRestrict_window_subset (h₁ : ρ₁ ^ q.num = v (algebr
     Subtype.ext (spaYInclusion_apply_val ϖ _)⟩
 
 include hv hϖ hϖ' hρ₁ hρ₂ in
-/-- Every point of `𝒴` in the window `{q ≤ κ ≤ q'}` is in the image of the window restriction of
-`Spa(𝕎 O, 𝕎 O)`. -/
+/-- Every point of $`\mathcal{Y}` in the window $`\{q \le \kappa \le q'\}` is in the image of the
+window restriction of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`. -/
 private theorem exists_ofRestrict_window_eq (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den)
     (y : spaY p ϖ)
     (hy : y.val ∈ {v | v ∈ spaY p ϖ ∧ IsRadiusLowerBound p ϖ q v ∧ IsRadiusUpperBound p ϖ q' v}) :
@@ -156,13 +169,16 @@ variable [CharP O p] [PerfectRing O p] (hY : (spaYPresheaf P ϖ).IsSheaf)
   (h₂ : ρ₂ ^ q'.num = v (algebraMap O K ϖ) ^ q'.den) (h₁₂ : ρ₁ ≤ ρ₂)
   (P' : PairOfDefinition (IntervalRing p hv hϖ hϖ' hρ₁ hρ₂))
 
-/-- **The chart of `𝒳` on a window.** For the window `W = {v ∈ 𝒴 : q ≤ κ(v) ≤ q'}` and radii
-`ρ₁ ^ a = v(ϖ) ^ b`, `ρ₂ ^ a' = v(ϖ) ^ b'` with `ρ₁ ≤ ρ₂`, where `q = a / b` and `q' = a' / b'` in
-lowest terms, this is the morphism of pre-adic spaces `Spa(B^I, B^{I,+}) ⟶ 𝒳` obtained by
-identifying `Spa(B^I, B^{I,+})` with `W` (`windowPreAdicSpaceIso`) and composing the inclusion
-`W → 𝒴` with the projection `q : 𝒴 → 𝒳`. It needs `𝒪_𝒴` to be a sheaf, as `𝒳` does. When `W`
-wanders it is an open immersion (`isOpenImmersion_spaXWindowChart`) with image `q(W)`
-(`range_spaXWindowChart_base`). Here `P'` is any pair of definition of `B^I`. -/
+/-- *The chart of $`\mathcal{X}` on a window.* For the window
+$`W = \{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}` and radii $`\rho_1^a = v(\varpi)^b`,
+$`\rho_2^{a'} = v(\varpi)^{b'}` with $`\rho_1 \le \rho_2`, where $`q = a / b` and $`q' = a' / b'` in
+lowest terms, this is the morphism of pre-adic spaces
+$`\operatorname{Spa}(B^I, B^{I,+}) \longrightarrow \mathcal{X}` obtained by identifying
+$`\operatorname{Spa}(B^I, B^{I,+})` with $`W` ({name}`windowPreAdicSpaceIso`) and composing the
+inclusion $`W \to \mathcal{Y}` with the projection $`q : \mathcal{Y} \to \mathcal{X}`. It needs
+$`\mathcal{O}_{\mathcal{Y}}` to be a sheaf, as $`\mathcal{X}` does. When $`W` wanders it is an open
+immersion ({forward}`isOpenImmersion_spaXWindowChart`) with image $`q(W)`
+({forward}`range_spaXWindowChart_base`). Here {lean}`P'` is any pair of definition of $`B^I`. -/
 def spaXWindowChart :
     presentationLimitPreAdicSpace P' (powerBoundedSubring (IntervalRing p hv hϖ hϖ' hρ₁ hρ₂))
         (fun _ ha ↦ mem_powerBoundedSubring.mp ha) P'.le_powerBoundedSubring ⟶
@@ -180,10 +196,11 @@ def spaXWindowChart :
       (range_ofRestrict_window_subset hv hϖ hϖ' hρ₁ hρ₂ hI P hden h₁) ≫
     quotientPreAdicHom P hI hY
 
-/-- **The window chart of `𝒳` is an open immersion** when the window `W = {q ≤ κ ≤ q'}` wanders,
-that is, meets none of its nontrivial integer Frobenius translates, as the Frobenius windows `U_n`
-and `V_n` do. It is then an isomorphism of `Spa(B^I, B^{I,+})` onto the restriction of `𝒳` to the
-open image `q(W)` (`PreAdicSpace.IsOpenImmersion.isoRestrict`). -/
+/-- *The window chart of $`\mathcal{X}` is an open immersion* when the window
+$`W = \{q \le \kappa \le q'\}` wanders, that is, meets none of its nontrivial integer Frobenius
+translates, as the Frobenius windows $`U_n` and $`V_n` do. It is then an isomorphism of
+$`\operatorname{Spa}(B^I, B^{I,+})` onto the restriction of $`\mathcal{X}` to the open image $`q(W)`
+({name}`PreAdicSpace.IsOpenImmersion.isoRestrict`). -/
 theorem isOpenImmersion_spaXWindowChart
     (hW : ∀ k : ℤ, k ≠ 0 → Disjoint (⇑(frobeniusHomeomorph hI ^ k) ⁻¹' (Subtype.val ⁻¹'
         {v | v ∈ spaY p ϖ ∧ IsRadiusLowerBound p ϖ q v ∧ IsRadiusUpperBound p ϖ q' v} :
@@ -236,8 +253,8 @@ theorem isOpenImmersion_spaXWindowChart
   rw [hlift]
   exact @PreAdicSpace.IsOpenImmersion.comp _ _ _ _ _ (PreAdicSpace.IsOpenImmersion.of_isIso _) h₃
 
-/-- **The image of the window chart is the image `q(W)` of the window** `W = {q ≤ κ ≤ q'}` under the
-projection `q : 𝒴 → 𝒳`. -/
+/-- *The image of the window chart is the image $`q(W)` of the window*
+$`W = \{q \le \kappa \le q'\}` under the projection $`q : \mathcal{Y} \to \mathcal{X}`. -/
 theorem range_spaXWindowChart_base :
     Set.range (spaXWindowChart hv hϖ hϖ' hρ₁ hρ₂ hI P hden hY h₁ h₂ h₁₂ P').base =
       quotientMap hI '' (Subtype.val ⁻¹'
@@ -277,11 +294,13 @@ theorem range_spaXWindowChart_base :
     -- the chart is `i.inv ≫ l ≫ q`, and its base is the composite of the bases
     exact congrArg (fun z ↦ (quotientPreAdicHom P hI hY).base (l.base z)) hix
 
-/-- **The window chart identifies integral sections.** Over an open `V ⊆ q(W)` of `𝒳`, a section of
-`𝒪_𝒳` over `V` lies in `𝒪_𝒳⁺(V)` exactly when its pullback along the chart lies in the plus subring
-`𝒪⁺(V')` of `Spa(B^I, B^{I,+})` over the preimage `V'` of `V`. On a rational open `V'` this plus
-subring is the plus ring of the rational localisation of `(B^I, B^{I,+})`, by Wedhorn's
-Proposition 8.16 (`map_completedPlusSubring_eq_presentationLimitPlusSubring`). -/
+/-- *The window chart identifies integral sections.* Over an open $`V \subseteq q(W)` of
+$`\mathcal{X}`, a section of $`\mathcal{O}_{\mathcal{X}}` over {lean}`V` lies in
+$`\mathcal{O}_{\mathcal{X}}^+(V)` exactly when its pullback along the chart lies in the plus subring
+$`\mathcal{O}^+(V')` of $`\operatorname{Spa}(B^I, B^{I,+})` over the preimage $`V'` of {lean}`V`. On
+a rational open $`V'` this plus subring is the plus ring of the rational localisation of
+$`(B^I, B^{I,+})`, by Wedhorn's Proposition 8.16
+({name}`map_completedPlusSubring_eq_presentationLimitPlusSubring`). -/
 theorem comap_presentationLimitPlusSubring_spaXWindowChart {V : Opens (spaXPreAdicSpace P hI hY)}
     (hV : (V : Set (spaXPreAdicSpace P hI hY)) ⊆ quotientMap hI '' (Subtype.val ⁻¹'
         {v | v ∈ spaY p ϖ ∧ IsRadiusLowerBound p ϖ q v ∧ IsRadiusUpperBound p ϖ q' v})) :
@@ -311,12 +330,13 @@ variable {O : Type u} [CommRing O] {ϖ : O} {q q' : ℚ≥0} {K : Type*} [Field 
   {P : PairOfDefinition (WittVector p O)} (hY : (spaYPresheaf P ϖ).IsSheaf)
 
 include hv hϖ hϖ' in
-/-- **The image in `𝒳` of a wandering window is an open affinoid subspace.** Let `O` be the ring of
-integers of `v`, perfect of characteristic `p`, with pseudouniformiser `ϖ`, and suppose `𝒪_𝒴` is a
-sheaf. If `0 < q ≤ q'` and the window `W = {v ∈ 𝒴 : q ≤ κ(v) ≤ q'}` meets none of its nontrivial
-integer Frobenius translates, then `𝒳` restricted to `q(W)` is affinoid: it is isomorphic to
-`Spa(B^I, B^{I,+})` for the interval `I = [v(ϖ) ^ (1 / q), v(ϖ) ^ (1 / q')]`, through the window
-chart `spaXWindowChart`. -/
+/-- *The image in $`\mathcal{X}` of a wandering window is an open affinoid subspace.* Let {lean}`O`
+be the ring of integers of {lean}`v`, perfect of characteristic {lean}`p`, with pseudouniformiser
+{lean}`ϖ`, and suppose $`\mathcal{O}_{\mathcal{Y}}` is a sheaf. If $`0 < q \le q'` and the window
+$`W = \{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}` meets none of its nontrivial integer Frobenius
+translates, then $`\mathcal{X}` restricted to $`q(W)` is affinoid: it is isomorphic to
+$`\operatorname{Spa}(B^I, B^{I,+})` for the interval $`I = [v(\varpi)^{1 / q}, v(\varpi)^{1 / q'}]`,
+through the window chart {name}`spaXWindowChart`. -/
 theorem quotientMap_image_window_mem_affinoidOpens (hq : q ≠ 0) (hqq' : q ≤ q')
     (hW : ∀ k : ℤ, k ≠ 0 → Disjoint (⇑(frobeniusHomeomorph hI ^ k) ⁻¹' (Subtype.val ⁻¹'
         {v | v ∈ spaY p ϖ ∧ IsRadiusLowerBound p ϖ q v ∧ IsRadiusUpperBound p ϖ q' v} :
@@ -365,9 +385,9 @@ theorem quotientMap_image_window_mem_affinoidOpens (hq : q ≠ 0) (hqq' : q ≤ 
   exact hU ▸ hmem
 
 include hv hϖ hϖ' in
-/-- **The image of the window `U_n = {p ^ n ≤ κ ≤ c p ^ n}` in `𝒳` is an open affinoid
-subspace**, isomorphic to `Spa(B^I, B^{I,+})` for the matching interval `I`, when `𝒪_𝒴` is a
-sheaf. -/
+/-- *The image of the window $`U_n = \{p^n \le \kappa \le c p^n\}` in $`\mathcal{X}` is an open
+affinoid subspace*, isomorphic to $`\operatorname{Spa}(B^I, B^{I,+})` for the matching interval
+$`I`, when $`\mathcal{O}_{\mathcal{Y}}` is a sheaf. -/
 theorem quotientMap_image_windowU_mem_affinoidOpens (n : ℤ) :
     (⟨quotientMap hI '' (Subtype.val ⁻¹' windowU p ϖ n),
       (isOpenQuotientMap_quotientMap hI).isOpenMap _ (isOpen_val_preimage_windowU hI n)⟩ :
@@ -385,9 +405,9 @@ theorem quotientMap_image_windowU_mem_affinoidOpens (n : ℤ) :
     (le_mul_of_one_le_left zero_le hc) hW
 
 include hv hϖ hϖ' in
-/-- **The image of the window `V_n = {c p ^ n ≤ κ ≤ p ^ (n + 1)}` in `𝒳` is an open affinoid
-subspace**, isomorphic to `Spa(B^I, B^{I,+})` for the matching interval `I`, when `𝒪_𝒴` is a
-sheaf. -/
+/-- *The image of the window $`V_n = \{c p^n \le \kappa \le p^{n + 1}\}` in $`\mathcal{X}` is an
+open affinoid subspace*, isomorphic to $`\operatorname{Spa}(B^I, B^{I,+})` for the matching interval
+$`I`, when $`\mathcal{O}_{\mathcal{Y}}` is a sheaf. -/
 theorem quotientMap_image_windowV_mem_affinoidOpens (n : ℤ) :
     (⟨quotientMap hI '' (Subtype.val ⁻¹' windowV p ϖ n),
       (isOpenQuotientMap_quotientMap hI).isOpenMap _ (isOpen_val_preimage_windowV hI n)⟩ :

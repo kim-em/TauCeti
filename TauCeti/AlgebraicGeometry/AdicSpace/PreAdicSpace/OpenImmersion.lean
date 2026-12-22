@@ -9,93 +9,115 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Restrict
 public import TauCeti.Geometry.RingedSpace.OpenImmersion
 
 import TauCeti.Topology.Category.TopCat.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open immersions of pre-adic spaces
 
-A morphism `f : X ⟶ Y` of pre-adic spaces is an *open immersion* when its underlying morphism of
-presheafed spaces of complete separated topological rings is one: its continuous map is an open
-embedding and, over every open of the image, the comparison map of structure presheaves is an
-isomorphism. Since `f` is a morphism of `𝒱^pre`, its stalk maps are then isomorphisms compatible
-with the stalk valuations, so `f` identifies `X` with the restriction of `Y` to the open image
-`f(X)` as an object of `𝒱^pre` (`isoRestrict`): open immersions are the morphisms inducing an
-isomorphism onto an open subspace.
+A morphism $`f : X \longrightarrow Y` of pre-adic spaces is an _open immersion_ when its underlying
+morphism of presheafed spaces of complete separated topological rings is one: its continuous map is
+an open embedding and, over every open of the image, the comparison map of structure presheaves is
+an isomorphism. Since $`f` is a morphism of $`\mathcal{V}^{\mathrm{pre}}`, its stalk maps are then
+isomorphisms compatible with the stalk valuations, so $`f` identifies $`X` with the restriction of
+$`Y` to the open image $`f(X)` as an object of $`\mathcal{V}^{\mathrm{pre}}`
+({forward (full := TauCeti.PreAdicSpace.IsOpenImmersion.isoRestrict)}`isoRestrict`): open immersions
+are the morphisms inducing an isomorphism onto an open subspace.
 
 The canonical morphism from a restriction is an open immersion, open immersions compose, and
-isomorphisms are open immersions. An open immersion `f : X ⟶ Z` has the universal property of
-the open subspace it defines: every morphism `g : Y ⟶ Z` whose image lies in the image of `f`
-factors uniquely through `f` (`lift`), so two open immersions with the same image have
-isomorphic sources (`isoOfRangeEq`). The lifts are those of the underlying presheafed spaces,
-promoted to `𝒱^pre` by `TauCeti.PreAdicSpace.Hom.ofFac`.
+isomorphisms are open immersions. An open immersion $`f : X \longrightarrow Z` has the universal
+property of the open subspace it defines: every morphism $`g : Y \longrightarrow Z` whose image lies
+in the image of $`f` factors uniquely through $`f`
+({forward (full := TauCeti.PreAdicSpace.IsOpenImmersion.lift)}`lift`), so two open immersions with
+the same image have isomorphic sources
+({forward (full := TauCeti.PreAdicSpace.IsOpenImmersion.isoOfRangeEq)}`isoOfRangeEq`). The lifts are
+those of the underlying presheafed spaces, promoted to $`\mathcal{V}^{\mathrm{pre}}` by
+{name}`TauCeti.PreAdicSpace.Hom.ofFac`.
 
-Pullbacks of open immersions exist in `𝒱^pre`. The pullback of an open immersion `f : X ⟶ Z`
-along any `g : Y ⟶ Z` is the restriction of `Y` to the open preimage `g⁻¹(f(X))`
-(`pullbackConeOfLeft`): a cone over `cospan f g` factors through it by the universal property of
-the open immersion `Y.restrict _ ⟶ Y`, whose image is that preimage. So open immersions are stable
-under base change, and the forgetful functor to presheafed spaces preserves these pullbacks, the
-image of `pullbackConeOfLeft` being Mathlib's pullback cone of presheafed spaces
-(`PresheafedSpace.IsOpenImmersion.pullbackConeOfLeft`). These are the pullbacks required by
-`CategoryTheory.GlueData`, whose gluing maps are open immersions with pullbacks along one another,
-and the preservation statement is what carries a family of glue data in `𝒱^pre` to glue data of
-presheafed spaces (`CategoryTheory.GlueData.mapGlueData`).
+Pullbacks of open immersions exist in $`\mathcal{V}^{\mathrm{pre}}`. The pullback of an open
+immersion $`f : X \longrightarrow Z` along any $`g : Y \longrightarrow Z` is the restriction of $`Y`
+to the open preimage $`g^{-1}(f(X))`
+({forward (full := TauCeti.PreAdicSpace.IsOpenImmersion.pullbackConeOfLeft)}`pullbackConeOfLeft`): a
+cone over $`\operatorname{cospan}(f, g)` factors through it by the universal property of the open
+immersion $`Y|_{g^{-1}(f(X))} \longrightarrow Y`, whose image is that preimage. So open immersions
+are stable under base change, and the forgetful functor to presheafed spaces preserves these
+pullbacks, the image of
+{forward (full := TauCeti.PreAdicSpace.IsOpenImmersion.pullbackConeOfLeft)}`pullbackConeOfLeft`
+being Mathlib's pullback cone of presheafed spaces
+({name (full := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.pullbackConeOfLeft)}`PresheafedSpace.IsOpenImmersion.pullbackConeOfLeft`).
+These are the pullbacks required by
+{name (scope := "Mathlib.CategoryTheory.GlueData")}`CategoryTheory.GlueData`, whose gluing maps are
+open immersions with pullbacks along one another, and the preservation statement is what carries a
+family of glue data in $`\mathcal{V}^{\mathrm{pre}}` to glue data of presheafed spaces
+({name (scope := "Mathlib.CategoryTheory.GlueData")}`CategoryTheory.GlueData.mapGlueData`).
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.IsOpenImmersion`: open immersions of pre-adic spaces.
-* `TauCeti.PreAdicSpace.IsOpenImmersion.lift`: the factorisation of a morphism with image inside
-  the image of an open immersion.
-* `TauCeti.PreAdicSpace.IsOpenImmersion.isoOfRangeEq`: two open immersions with the same image
-  have isomorphic sources.
-* `TauCeti.PreAdicSpace.IsOpenImmersion.isoRestrict`: an open immersion identifies its source
-  with the restriction of its target to its image.
-* `TauCeti.PreAdicSpace.IsOpenImmersion.isoRestrictOfRangeEq`: an open immersion with image
-  equal to an open `O` identifies its source with the restriction to `O`.
-* `TauCeti.PreAdicSpace.IsOpenImmersion.pullbackConeOfLeft`: the pullback of an open immersion
-  along a morphism, with `pullbackConeOfLeftIsLimit` proving that it is a pullback.
-* `TauCeti.PreAdicSpace.Hom.restrictPreimage`, `TauCeti.PreAdicSpace.Hom.liftRestrict`,
-  `TauCeti.PreAdicSpace.Hom.liftToRestrict`: a morphism restricted over an open of its target,
-  lifted from an open mapped into it, or lifted into an open containing its image.
-* `TauCeti.PreAdicSpace.restrictRestrictIso`: restricting a restriction is restricting to the
-  image.
-* `TauCeti.PreAdicSpace.pullbackOfRestrictIso`: the pullback of two open restrictions is the
-  restriction to their intersection.
+* {forward}`TauCeti.PreAdicSpace.IsOpenImmersion`: open immersions of pre-adic spaces.
+* {forward}`TauCeti.PreAdicSpace.IsOpenImmersion.lift`: the factorisation of a morphism with image
+  inside the image of an open immersion.
+* {forward}`TauCeti.PreAdicSpace.IsOpenImmersion.isoOfRangeEq`: two open immersions with the same
+  image have isomorphic sources.
+* {forward}`TauCeti.PreAdicSpace.IsOpenImmersion.isoRestrict`: an open immersion identifies its
+  source with the restriction of its target to its image.
+* {forward}`TauCeti.PreAdicSpace.IsOpenImmersion.isoRestrictOfRangeEq`: an open immersion with image
+  equal to an open $`O` identifies its source with the restriction to $`O`.
+* {forward}`TauCeti.PreAdicSpace.IsOpenImmersion.pullbackConeOfLeft`: the pullback of an open
+  immersion along a morphism, with
+  {forward (full := TauCeti.PreAdicSpace.IsOpenImmersion.pullbackConeOfLeftIsLimit)}`pullbackConeOfLeftIsLimit`
+  proving that it is a pullback.
+* {forward}`TauCeti.PreAdicSpace.Hom.restrictPreimage`,
+  {forward}`TauCeti.PreAdicSpace.Hom.liftRestrict`,
+  {forward}`TauCeti.PreAdicSpace.Hom.liftToRestrict`: a morphism restricted over an open of its
+  target, lifted from an open mapped into it, or lifted into an open containing its image.
+* {forward}`TauCeti.PreAdicSpace.restrictRestrictIso`: restricting a restriction is restricting to
+  the image.
+* {forward}`TauCeti.PreAdicSpace.pullbackOfRestrictIso`: the pullback of two open restrictions is
+  the restriction to their intersection.
 
 ## Main results
 
-* `TauCeti.PreAdicSpace.IsOpenImmersion.hasPullback_of_left`: pullbacks of open immersions exist.
-* `TauCeti.PreAdicSpace.IsOpenImmersion.pullback_snd_of_left`: open immersions are stable under
-  base change.
-* `TauCeti.PreAdicSpace.IsOpenImmersion.range_pullback_snd_of_left`: the base change of an open
-  immersion `f` along `g` has image `g⁻¹(f(X))`.
-* `TauCeti.PreAdicSpace.IsOpenImmersion.forgetToPresheafedSpace_preservesPullback_of_left`: the
-  forgetful functor to presheafed spaces preserves pullbacks of open immersions.
-* `TauCeti.PreAdicSpace.IsOpenImmersion.isPullback`: a commutative square with an open immersion
-  opposite a monomorphism is a pullback once the preimage of the image of the monomorphism lies in
-  the image of the open immersion.
-* `TauCeti.PreAdicSpace.Hom.isPullback_restrictPreimage`: for any `f : X ⟶ Y` and open `V ⊆ Y`,
-  the open subspace `f⁻¹(V)` is the pullback of `V ⟶ Y` along `f`.
-* `TauCeti.PreAdicSpace.Hom.prop_restrictPreimage_iff_of_isOpenImmersion`: a morphism that
-  becomes the restriction of `f` over `V` after composing with open immersions onto `V` and onto
-  `f⁻¹(V)` has the same isomorphism-invariant properties as that restriction.
-* `TauCeti.PreAdicSpace.Hom.prop_restrictPreimage_restrictPreimage_iff`: restricting over an open
-  and then over an open of it is restricting over the image of the second open.
-* `TauCeti.PreAdicSpace.Hom.prop_restrictPreimage_of_forall_exists_le`: a property that descends
-  along open covers of the target holds over an open once it holds over a neighbourhood inside it
-  of each of its points.
-* `TauCeti.PreAdicSpace.mem_propOpens_restrict_iff`: for an isomorphism-closed object property
-  `P`, an open of `X|_U` has `P` on its restriction exactly when its image in `X` does.
-* `TauCeti.PreAdicSpace.isBasis_propOpens`: the opens with an isomorphism-closed property `P` of a
-  space covered by them form a basis, if every object with `P` has a basis of such opens.
+* {forward}`TauCeti.PreAdicSpace.IsOpenImmersion.hasPullback_of_left`: pullbacks of open immersions
+  exist.
+* {forward}`TauCeti.PreAdicSpace.IsOpenImmersion.pullback_snd_of_left`: open immersions are stable
+  under base change.
+* {forward}`TauCeti.PreAdicSpace.IsOpenImmersion.range_pullback_snd_of_left`: the base change of an
+  open immersion $`f` along $`g` has image $`g^{-1}(f(X))`.
+* {forward}`TauCeti.PreAdicSpace.IsOpenImmersion.forgetToPresheafedSpace_preservesPullback_of_left`:
+  the forgetful functor to presheafed spaces preserves pullbacks of open immersions.
+* {forward}`TauCeti.PreAdicSpace.IsOpenImmersion.isPullback`: a commutative square with an open
+  immersion opposite a monomorphism is a pullback once the preimage of the image of the monomorphism
+  lies in the image of the open immersion.
+* {forward}`TauCeti.PreAdicSpace.Hom.isPullback_restrictPreimage`: for any
+  $`f : X \longrightarrow Y` and open $`V \subseteq Y`, the open subspace $`f^{-1}(V)` is the
+  pullback of $`V \longrightarrow Y` along $`f`.
+* {forward}`TauCeti.PreAdicSpace.Hom.prop_restrictPreimage_iff_of_isOpenImmersion`: a morphism that
+  becomes the restriction of $`f` over $`V` after composing with open immersions onto $`V` and onto
+  $`f^{-1}(V)` has the same isomorphism-invariant properties as that restriction.
+* {forward}`TauCeti.PreAdicSpace.Hom.prop_restrictPreimage_restrictPreimage_iff`: restricting over
+  an open and then over an open of it is restricting over the image of the second open.
+* {forward}`TauCeti.PreAdicSpace.Hom.prop_restrictPreimage_of_forall_exists_le`: a property that
+  descends along open covers of the target holds over an open once it holds over a neighbourhood
+  inside it of each of its points.
+* {forward}`TauCeti.PreAdicSpace.mem_propOpens_restrict_iff`: for an isomorphism-closed object
+  property $`P`, an open of $`X|_U` has $`P` on its restriction exactly when its image in $`X` does.
+* {forward}`TauCeti.PreAdicSpace.isBasis_propOpens`: the opens with an isomorphism-closed property
+  $`P` of a space covered by them form a basis, if every object with $`P` has a basis of such opens.
 
-The design follows `AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion`, including its
-construction of pullbacks along open immersions. The pullback criterion `IsOpenImmersion.isPullback`
-and the restrictions `Hom.restrictPreimage` follow the scheme-level
-`AlgebraicGeometry.IsOpenImmersion.isPullback`, `AlgebraicGeometry.isPullback_morphismRestrict`,
-`AlgebraicGeometry.morphismRestrict_id` and `AlgebraicGeometry.morphismRestrict_comp`.
+The design follows {name}`AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion`, including its
+construction of pullbacks along open immersions. The pullback criterion
+{forward (full := TauCeti.PreAdicSpace.IsOpenImmersion.isPullback)}`IsOpenImmersion.isPullback` and
+the restrictions {forward (full := TauCeti.PreAdicSpace.Hom.restrictPreimage)}`Hom.restrictPreimage`
+follow the scheme-level
+{name (scope := "Mathlib.AlgebraicGeometry.OpenImmersion")}`AlgebraicGeometry.IsOpenImmersion.isPullback`,
+{name (scope := "Mathlib.AlgebraicGeometry.Restrict")}`AlgebraicGeometry.isPullback_morphismRestrict`,
+{name (scope := "Mathlib.AlgebraicGeometry.Restrict")}`AlgebraicGeometry.morphismRestrict_id` and
+{name (scope := "Mathlib.AlgebraicGeometry.Restrict")}`AlgebraicGeometry.morphismRestrict_comp`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.2.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.2.
 -/
 
 public section
@@ -158,9 +180,10 @@ section Lift
 
 variable (f : X ⟶ Z) [IsOpenImmersion f] (g : Y ⟶ Z)
 
-/-- For an open immersion `f : X ⟶ Z` and a morphism `g : Y ⟶ Z` whose image is contained in the
-image of `f`, the morphism `Y ⟶ X` through which `g` factors. It is the lift of the underlying
-morphisms of presheafed spaces, and is unique (`lift_uniq`). -/
+/-- For an open immersion $`f : X \longrightarrow Z` and a morphism $`g : Y \longrightarrow Z` whose
+image is contained in the image of {lean}`f`, the morphism $`Y \longrightarrow X` through which
+{lean}`g` factors. It is the lift of the underlying morphisms of presheafed spaces, and is unique
+({forward}`lift_uniq`). -/
 noncomputable def lift (H : Set.range g.base ⊆ Set.range f.base) : Y ⟶ X :=
   Hom.ofFac g f (PresheafedSpace.IsOpenImmersion.lift f.toHom g.toHom H)
     (PresheafedSpace.IsOpenImmersion.lift_fac f.toHom g.toHom H)
@@ -187,8 +210,8 @@ section IsoOfRangeEq
 variable (f : X ⟶ Z) (g : Y ⟶ Z) [IsOpenImmersion f] [IsOpenImmersion g]
   (e : Set.range f.base = Set.range g.base)
 
-/-- Two open immersions into `Z` with the same image have isomorphic sources. The isomorphism is
-the unique morphism compatible with the two immersions (`isoOfRangeEq_hom_comp`). -/
+/-- Two open immersions into {lean}`Z` with the same image have isomorphic sources. The isomorphism
+is the unique morphism compatible with the two immersions ({forward}`isoOfRangeEq_hom_comp`). -/
 noncomputable def isoOfRangeEq : X ≅ Y where
   hom := lift g f e.le
   inv := lift f g e.ge
@@ -205,8 +228,8 @@ theorem isoOfRangeEq_inv_comp : (isoOfRangeEq f g e).inv ≫ f = g :=
 
 end IsoOfRangeEq
 
-/-- Restricting the source of an open immersion to an open `U` has the same image as the
-inclusion of the image of `U` in the target. -/
+/-- Restricting the source of an open immersion to an open {lean}`U` has the same image as the
+inclusion of the image of {lean}`U` in the target. -/
 theorem range_ofRestrict_comp_base (g : X ⟶ Y) [IsOpenImmersion g] (U : Opens X) :
     Set.range (X.ofRestrict U.isOpenEmbedding ≫ g).base =
       Set.range (Y.ofRestrict
@@ -224,9 +247,9 @@ section IsoRestrict
 
 variable (f : X ⟶ Y) [IsOpenImmersion f]
 
-/-- An open immersion `f : X ⟶ Y` identifies `X` with the restriction of `Y` to the open image
-of `f`: open immersions are the morphisms of `𝒱^pre` inducing an isomorphism onto an open
-subspace. -/
+/-- An open immersion $`f : X \longrightarrow Y` identifies {lean}`X` with the restriction of
+{lean}`Y` to the open image of {lean}`f`: open immersions are the morphisms of
+$`\mathcal{V}^{\mathrm{pre}}` inducing an isomorphism onto an open subspace. -/
 noncomputable def isoRestrict : X ≅ Y.restrict f.isOpenEmbedding :=
   isoOfRangeEq f (Y.ofRestrict f.isOpenEmbedding) rfl
 
@@ -246,19 +269,20 @@ section IsoRestrictOfRangeEq
 variable {W Z : PreAdicSpace.{u}} (m : W ⟶ Z) [IsOpenImmersion m] {O : Opens Z}
   (hm : Set.range m.base = (O : Set Z))
 
-/-- An open immersion `m : W ⟶ Z` whose image equals an open `O` of `Z` identifies `W` with the
-restriction `Z|_O`. -/
+/-- An open immersion $`m : W \longrightarrow Z` whose image equals an open {lean}`O` of {lean}`Z`
+identifies {lean}`W` with the restriction $`Z|_O`. -/
 noncomputable def isoRestrictOfRangeEq : W ≅ Z.restrict O.isOpenEmbedding :=
   isoOfRangeEq m (Z.ofRestrict O.isOpenEmbedding)
     (hm.trans (Opens.set_range_inclusion' O).symm)
 
-/-- The forward isomorphism of `isoRestrictOfRangeEq` commutes with the inclusion of `O`. -/
+/-- The forward isomorphism of {name}`isoRestrictOfRangeEq` commutes with the inclusion of
+{lean}`O`. -/
 @[reassoc (attr := simp)]
 theorem isoRestrictOfRangeEq_hom_ofRestrict :
     (isoRestrictOfRangeEq m hm).hom ≫ Z.ofRestrict O.isOpenEmbedding = m :=
   isoOfRangeEq_hom_comp _ _ _
 
-/-- The inverse isomorphism of `isoRestrictOfRangeEq` commutes with `m`. -/
+/-- The inverse isomorphism of {name}`isoRestrictOfRangeEq` commutes with {lean}`m`. -/
 @[reassoc (attr := simp)]
 theorem isoRestrictOfRangeEq_inv_comp :
     (isoRestrictOfRangeEq m hm).inv ≫ m = Z.ofRestrict O.isOpenEmbedding :=
@@ -276,10 +300,10 @@ variable (f : X ⟶ Z) [H : IsOpenImmersion f] (g : Y ⟶ Z)
 -- that its second leg is the canonical morphism `Y.ofRestrict _` (`pullbackConeOfLeft_snd`).
 @[expose] public section PullbackConeOfLeftDef
 
-/-- The pullback cone of an open immersion `f : X ⟶ Z` along a morphism `g : Y ⟶ Z`: its point is
-the restriction of `Y` to the open preimage `g⁻¹(f(X))`, its second leg is the canonical open
-immersion of that restriction into `Y`, and its first leg is the factorisation through `f` of the
-restriction of `g`. -/
+/-- The pullback cone of an open immersion $`f : X \longrightarrow Z` along a morphism
+$`g : Y \longrightarrow Z`: its point is the restriction of {lean}`Y` to the open preimage
+$`g^{-1}(f(X))`, its second leg is the canonical open immersion of that restriction into {lean}`Y`,
+and its first leg is the factorisation through {lean}`f` of the restriction of {lean}`g`. -/
 noncomputable def pullbackConeOfLeft : PullbackCone f g :=
   PullbackCone.mk
     (lift f (Y.ofRestrict (TopCat.snd_isOpenEmbedding_of_left H.base_open g.base) ≫ g)
@@ -291,20 +315,20 @@ noncomputable def pullbackConeOfLeft : PullbackCone f g :=
 
 end PullbackConeOfLeftDef
 
-/-- The second leg of `pullbackConeOfLeft` is the canonical open immersion of the restriction of
-`Y` to `g⁻¹(f(X))`. -/
+/-- The second leg of {name}`pullbackConeOfLeft` is the canonical open immersion of the restriction
+of {lean}`Y` to $`g^{-1}(f(X))`. -/
 @[simp]
 theorem pullbackConeOfLeft_snd :
     (pullbackConeOfLeft f g).snd =
       Y.ofRestrict (TopCat.snd_isOpenEmbedding_of_left H.base_open g.base) :=
   rfl
 
-/-- The second leg of `pullbackConeOfLeft` is an open immersion. -/
+/-- The second leg of {name}`pullbackConeOfLeft` is an open immersion. -/
 instance : IsOpenImmersion (pullbackConeOfLeft f g).snd :=
   pullbackConeOfLeft_snd f g ▸ ofRestrict Y _
 
-/-- `pullbackConeOfLeft` is a limit cone: a cone over `cospan f g` factors uniquely through the
-open immersion `(pullbackConeOfLeft f g).snd`, whose image is `g⁻¹(f(X))`. -/
+/-- {name}`pullbackConeOfLeft` is a limit cone: a cone over {lean}`cospan f g` factors uniquely
+through the open immersion {lean}`(pullbackConeOfLeft f g).snd`, whose image is $`g^{-1}(f(X))`. -/
 noncomputable def pullbackConeOfLeftIsLimit : IsLimit (pullbackConeOfLeft f g) :=
   PullbackCone.isLimitAux' _ fun s =>
     have hs : Set.range s.snd.base ⊆ Set.range (pullbackConeOfLeft f g).snd.base := by
@@ -316,8 +340,8 @@ noncomputable def pullbackConeOfLeftIsLimit : IsLimit (pullbackConeOfLeft f g) :
         s.condition],
       lift_fac _ _ _, fun {m} _ hm => lift_uniq _ _ _ m hm⟩
 
-/-- The first leg of `pullbackConeOfLeft` is the factorisation through `f` of the restriction of
-`g` to `g⁻¹(f(X))`. -/
+/-- The first leg of {name}`pullbackConeOfLeft` is the factorisation through {lean}`f` of the
+restriction of {lean}`g` to $`g^{-1}(f(X))`. -/
 @[simp]
 theorem pullbackConeOfLeft_fst :
     (pullbackConeOfLeft f g).fst =
@@ -327,8 +351,9 @@ theorem pullbackConeOfLeft_fst :
           exact ⟨pullback.fst f.base g.base p, CategoryTheory.congr_fun pullback.condition p⟩) :=
   rfl
 
-/-- The first leg of `pullbackConeOfLeft` is the first leg of Mathlib's pullback cone of presheafed
-spaces, both factoring the restriction of `g` through the monomorphism `f`. -/
+/-- The first leg of {name}`pullbackConeOfLeft` is the first leg of Mathlib's pullback cone of
+presheafed spaces, both factoring the restriction of {lean}`g` through the monomorphism {lean}`f`.
+-/
 theorem pullbackConeOfLeft_fst_toHom :
     (pullbackConeOfLeft f g).fst.toHom =
       PresheafedSpace.IsOpenImmersion.pullbackConeOfLeftFst f.toHom g.toHom :=
@@ -361,8 +386,8 @@ instance pullback_fst_of_right : IsOpenImmersion (pullback.fst g f) := by
   rw [← pullbackSymmetry_hom_comp_snd]
   infer_instance
 
-/-- The image of the base change of an open immersion `f` along `g` is the preimage under `g` of
-the image of `f`. -/
+/-- The image of the base change of an open immersion {lean}`f` along {lean}`g` is the preimage
+under {lean}`g` of the image of {lean}`f`. -/
 theorem range_pullback_snd_of_left :
     Set.range (pullback.snd f g).base = g.base ⁻¹' Set.range f.base := by
   rw [← (IsPullback.of_isLimit (pullbackConeOfLeftIsLimit f g)).isoPullback_inv_snd, comp_base,
@@ -370,16 +395,16 @@ theorem range_pullback_snd_of_left :
   · exact TopCat.pullback_snd_range f.base g.base
   · exact (TopCat.homeoOfIso (forgetToTop.mapIso _).symm).surjective
 
-/-- The image of the base change of an open immersion `f` along `g` is the preimage under `g` of
-the image of `f`. -/
+/-- The image of the base change of an open immersion {lean}`f` along {lean}`g` is the preimage
+under {lean}`g` of the image of {lean}`f`. -/
 theorem range_pullback_fst_of_right :
     Set.range (pullback.fst g f).base = g.base ⁻¹' Set.range f.base := by
   rw [← pullbackSymmetry_hom_comp_snd, comp_base, TopCat.coe_comp,
     Function.Surjective.range_comp ?_, range_pullback_snd_of_left]
   exact (TopCat.homeoOfIso (forgetToTop.mapIso (pullbackSymmetry g f))).surjective
 
-/-- The image in `Z` of the pullback of an open immersion `f` along `g` is the intersection of the
-images of `f` and `g`. -/
+/-- The image in {lean}`Z` of the pullback of an open immersion {lean}`f` along {lean}`g` is the
+intersection of the images of {lean}`f` and {lean}`g`. -/
 theorem range_pullback_to_base_of_left :
     Set.range (pullback.fst f g ≫ f).base = Set.range f.base ∩ Set.range g.base := by
   rw [pullback.condition, comp_base, TopCat.coe_comp, Set.range_comp, range_pullback_snd_of_left,
@@ -393,7 +418,7 @@ instance pullback_to_base_isOpenImmersion [IsOpenImmersion g] :
   infer_instance
 
 /-- The forgetful functor to presheafed spaces preserves pullbacks of open immersions: the image
-of `pullbackConeOfLeft` is Mathlib's pullback cone of presheafed spaces. -/
+of {name}`pullbackConeOfLeft` is Mathlib's pullback cone of presheafed spaces. -/
 instance forgetToPresheafedSpace_preservesPullback_of_left :
     PreservesLimit (cospan f g) forgetToPresheafedSpace :=
   -- The point of the image cone is `(Y.restrict _).toPresheafedSpace`, which is by definition
@@ -422,11 +447,13 @@ section IsPullback
 
 open Limits
 
-/-- **Pullback criterion along an open immersion.** A commutative square whose left side `iU` is
-an open immersion and whose right side `iV` is a monomorphism is a pullback square as soon as
-every point of `X` mapped by `g` into the image of `iV` lies in the image of `iU`. This is the
-analogue of `AlgebraicGeometry.IsOpenImmersion.isPullback` for schemes, with `iV` only a
-monomorphism and the preimage of its image only contained in the image of `iU`. -/
+/-- *Pullback criterion along an open immersion.* A commutative square whose left side {lean}`iU` is
+an open immersion and whose right side {lean}`iV` is a monomorphism is a pullback square as soon as
+every point of {lean}`X` mapped by {lean}`g` into the image of {lean}`iV` lies in the image of
+{lean}`iU`. This is the analogue of
+{name (scope := "Mathlib.AlgebraicGeometry.OpenImmersion")}`AlgebraicGeometry.IsOpenImmersion.isPullback`
+for schemes, with {lean}`iV` only a monomorphism and the preimage of its image only contained in the
+image of {lean}`iU`. -/
 theorem isPullback {U V X Y : PreAdicSpace.{u}} (f : U ⟶ V) (iU : U ⟶ X) (iV : V ⟶ Y)
     (g : X ⟶ Y) [IsOpenImmersion iU] [Mono iV] (w : f ≫ iV = iU ≫ g)
     (hrange : g.base ⁻¹' Set.range iV.base ⊆ Set.range iU.base) : IsPullback f iU iV g := by
@@ -455,10 +482,11 @@ section Restrict
 
 variable {U : TopCat.{u}} (X : PreAdicSpace.{u}) {f : U ⟶ X.toTopCat} (h : IsOpenEmbedding f)
 
-/-- Restricting a restriction is restricting to the image: `X` restricted to `U` and then to an
-open `V` of `U` is isomorphic in `𝒱^pre` to `X` restricted to the image of `V` in `X`, both being
-open subspaces of `X` with the same image. The isomorphism is compatible with the canonical
-morphisms to `X` (`restrictRestrictIso_hom_ofRestrict`). -/
+/-- Restricting a restriction is restricting to the image: {lean}`X` restricted to {lean}`U` and
+then to an open {lean}`V` of {lean}`U` is isomorphic in $`\mathcal{V}^{\mathrm{pre}}` to {lean}`X`
+restricted to the image of {lean}`V` in {lean}`X`, both being open subspaces of {lean}`X` with the
+same image. The isomorphism is compatible with the canonical morphisms to {lean}`X`
+({forward}`restrictRestrictIso_hom_ofRestrict`). -/
 noncomputable def restrictRestrictIso (V : Opens (X.restrict h)) :
     (X.restrict h).restrict V.isOpenEmbedding ≅
       X.restrict (h.isOpenMap.functor.obj V).isOpenEmbedding :=
@@ -472,7 +500,8 @@ theorem restrictRestrictIso_hom_ofRestrict (V : Opens (X.restrict h)) :
       (X.restrict h).ofRestrict V.isOpenEmbedding ≫ X.ofRestrict h :=
   IsOpenImmersion.isoOfRangeEq_hom_comp _ _ _
 
-/-- The inverse nested-restriction isomorphism commutes with the canonical morphisms to `X`. -/
+/-- The inverse nested-restriction isomorphism commutes with the canonical morphisms to {lean}`X`.
+-/
 @[reassoc (attr := simp)]
 theorem restrictRestrictIso_inv_ofRestrict (V : Opens (X.restrict h)) :
     (restrictRestrictIso X h V).inv ≫ (X.restrict h).ofRestrict V.isOpenEmbedding ≫
@@ -488,17 +517,19 @@ section RestrictPropOpens
 variable {U : TopCat.{u}} (X : PreAdicSpace.{u}) {f : U ⟶ X.toTopCat} (h : IsOpenEmbedding f)
   (P : ObjectProperty PreAdicSpace.{u}) [P.IsClosedUnderIsomorphisms]
 
-/-- An open `V` of the restriction of `X` along an open embedding is in the restriction's
-`propOpens P` exactly when its image in `X` is in `X.propOpens P`. For `P = isAffinoid`: the open
-affinoid subspaces of the restriction are the open affinoid subspaces of `X` inside the image. -/
+/-- An open {lean}`V` of the restriction of {lean}`X` along an open embedding is in the
+restriction's {forward_lean}`propOpens P` exactly when its image in {lean}`X` is in
+{lean}`X.propOpens P`. For $`P = \operatorname{isAffinoid}`: the open affinoid subspaces of the
+restriction are the open affinoid subspaces of {lean}`X` inside the image. -/
 theorem mem_propOpens_restrict_iff (V : Opens (X.restrict h)) :
     V ∈ (X.restrict h).propOpens P ↔ h.isOpenMap.functor.obj V ∈ X.propOpens P :=
   (mem_propOpens_iff P).trans <|
     (ObjectProperty.prop_iff_of_iso P (restrictRestrictIso X h V)).trans (mem_propOpens_iff P).symm
 
 variable {X} in
-/-- If `X.propOpens P` is a basis of the topology, the restriction of `X` along an open embedding
-is covered by its `propOpens P`: the opens of `X.propOpens P` inside the image cover it. -/
+/-- If {lean}`X.propOpens P` is a basis of the topology, the restriction of {lean}`X` along an open
+embedding is covered by its {forward_lean}`propOpens P`: the opens of {lean}`X.propOpens P` inside
+the image cover it. -/
 theorem exists_mem_propOpens_restrict (hB : Opens.IsBasis (X.propOpens P)) (x : U) :
     ∃ V ∈ (X.restrict h).propOpens P, x ∈ V := by
   obtain ⟨V, hV, hxV, hVf⟩ := Opens.isBasis_iff_nbhd.mp hB
@@ -516,7 +547,8 @@ section IsBasis
 variable (P : ObjectProperty PreAdicSpace.{u}) [P.IsClosedUnderIsomorphisms]
 
 /-- A basis of opens with an isomorphism-closed property is carried along an isomorphism
-`e : X ≅ Y`: the preimages under `e` of the opens in `Y.propOpens P` form a basis of `X`. -/
+$`e : X \cong Y`: the preimages under {lean}`e` of the opens in {lean}`Y.propOpens P` form a basis
+of {lean}`X`. -/
 theorem isBasis_propOpens_of_iso {X Y : PreAdicSpace.{u}} (e : X ≅ Y)
     (hY : Opens.IsBasis (Y.propOpens P)) : Opens.IsBasis (X.propOpens P) := by
   refine Opens.isBasis_iff_nbhd.mpr fun {W x} hxW ↦ ?_
@@ -528,10 +560,10 @@ theorem isBasis_propOpens_of_iso {X Y : PreAdicSpace.{u}} (e : X ≅ Y)
   exact ⟨(Opens.map e.hom.base).obj V, (map_hom_base_mem_propOpens_iff P e).mpr hV, hxV,
     ((Opens.map e.hom.base).monotone hVW).trans hW.le⟩
 
-/-- **Opens with a property form a basis of a space covered by them**, provided every object with
-the property has a basis of such opens. Every point `x` of an open `W` lies in an open `U` of
-`X.propOpens P`, whose restriction has a basis of opens with `P`; one of them between `x` and
-`W ∩ U` is carried to an open of `X.propOpens P`. -/
+/-- *Opens with a property form a basis of a space covered by them*, provided every object with the
+property has a basis of such opens. Every point $`x` of an open $`W` lies in an open $`U` of
+{lean}`X.propOpens P`, whose restriction has a basis of opens with {lean}`P`; one of them between
+$`x` and $`W \cap U` is carried to an open of {lean}`X.propOpens P`. -/
 theorem isBasis_propOpens (hP : ∀ Y : PreAdicSpace.{u}, P Y → Opens.IsBasis (Y.propOpens P))
     {X : PreAdicSpace.{u}} (hX : ∀ x : X, ∃ U ∈ X.propOpens P, x ∈ U) :
     Opens.IsBasis (X.propOpens P) := by
@@ -551,8 +583,8 @@ namespace Hom
 
 variable (f : X ⟶ Y) (V : Opens Y)
 
-/-- Restrict a morphism over an open of its target: `f⁻¹(V) → V`, with the restricted pre-adic
-structures. It is the unique morphism commuting with the inclusions into `X` and `Y`. -/
+/-- Restrict a morphism over an open of its target: $`f^{-1}(V) \to V`, with the restricted pre-adic
+structures. It is the unique morphism commuting with the inclusions into {lean}`X` and {lean}`Y`. -/
 noncomputable def restrictPreimage :
     X.restrict ((Opens.map f.base).obj V).isOpenEmbedding ⟶ Y.restrict V.isOpenEmbedding :=
   IsOpenImmersion.lift (Y.ofRestrict V.isOpenEmbedding)
@@ -577,7 +609,7 @@ theorem restrictPreimage_uniq
   unfold restrictPreimage
   exact IsOpenImmersion.lift_uniq _ _ _ g hg
 
-/-- On points, the restricted morphism is the original map with codomain restricted to `V`. -/
+/-- On points, the restricted morphism is the original map with codomain restricted to {lean}`V`. -/
 @[simp]
 theorem restrictPreimage_base_apply
     (x : X.restrict ((Opens.map f.base).obj V).isOpenEmbedding) :
@@ -596,10 +628,12 @@ theorem restrictPreimage_comp (g : Y ⟶ Z) (W : Opens Z) :
       f.restrictPreimage ((Opens.map g.base).obj W) ≫ g.restrictPreimage W :=
   (restrictPreimage_uniq _ _ _ (by simp)).symm
 
-/-- **Pullback along an open subspace.** For a morphism `f : X ⟶ Y` of pre-adic spaces and an open
-`V ⊆ Y`, the open subspace `f⁻¹(V)` with the restriction `f⁻¹(V) ⟶ V` and its inclusion into `X` is
-the pullback of `V ⟶ Y` along `f`, with no hypothesis on `f`. This is the analogue of
-`AlgebraicGeometry.isPullback_morphismRestrict` for schemes. -/
+/-- *Pullback along an open subspace.* For a morphism $`f : X \longrightarrow Y` of pre-adic spaces
+and an open $`V \subseteq Y`, the open subspace $`f^{-1}(V)` with the restriction
+$`f^{-1}(V) \longrightarrow V` and its inclusion into {lean}`X` is the pullback of
+$`V \longrightarrow Y` along {lean}`f`, with no hypothesis on {lean}`f`. This is the analogue of
+{name (scope := "Mathlib.AlgebraicGeometry.Restrict")}`AlgebraicGeometry.isPullback_morphismRestrict`
+for schemes. -/
 theorem isPullback_restrictPreimage :
     IsPullback (f.restrictPreimage V) (X.ofRestrict ((Opens.map f.base).obj V).isOpenEmbedding)
       (Y.ofRestrict V.isOpenEmbedding) f :=
@@ -619,7 +653,8 @@ instance [IsOpenImmersion f] : IsOpenImmersion (f.restrictPreimage V) := by
   rw [← (f.isPullback_restrictPreimage V).isoPullback_hom_fst]
   infer_instance
 
-/-- Lift the restriction of a morphism `f : X ⟶ Y` to `O ≤ f⁻¹(U)` across `Y.ofRestrict U`. -/
+/-- Lift the restriction of a morphism $`f : X \longrightarrow Y` to $`O \le f^{-1}(U)` across
+{lean}`Y.ofRestrict U.isOpenEmbedding`. -/
 noncomputable def liftRestrict {O : Opens X} {U : Opens Y}
     (hOU : O ≤ (Opens.map f.base).obj U) :
     X.restrict O.isOpenEmbedding ⟶ Y.restrict U.isOpenEmbedding :=
@@ -627,7 +662,7 @@ noncomputable def liftRestrict {O : Opens X} {U : Opens Y}
     (X.ofRestrict O.isOpenEmbedding ≫ f)
     (by rintro _ ⟨x, rfl⟩; exact ⟨⟨f.base x.val, hOU x.property⟩, rfl⟩)
 
-/-- `liftRestrict` commutes with the open subspace inclusions into `X` and `Y`. -/
+/-- {name}`liftRestrict` commutes with the open subspace inclusions into {lean}`X` and {lean}`Y`. -/
 @[reassoc (attr := simp)]
 theorem liftRestrict_ofRestrict {O : Opens X} {U : Opens Y}
     (hOU : O ≤ (Opens.map f.base).obj U) :
@@ -635,7 +670,8 @@ theorem liftRestrict_ofRestrict {O : Opens X} {U : Opens Y}
       X.ofRestrict O.isOpenEmbedding ≫ f :=
   IsOpenImmersion.lift_fac _ _ _
 
-/-- Uniqueness of `liftRestrict` as the morphism commuting with the open subspace inclusions. -/
+/-- Uniqueness of {name}`liftRestrict` as the morphism commuting with the open subspace inclusions.
+-/
 theorem liftRestrict_uniq {O : Opens X} {U : Opens Y}
     (hOU : O ≤ (Opens.map f.base).obj U)
     (g : X.restrict O.isOpenEmbedding ⟶ Y.restrict U.isOpenEmbedding)
@@ -643,7 +679,8 @@ theorem liftRestrict_uniq {O : Opens X} {U : Opens Y}
     g = f.liftRestrict hOU :=
   IsOpenImmersion.lift_uniq _ _ _ g hg
 
-/-- On points, `liftRestrict` evaluates as `f.base` with codomain restricted to `U`. -/
+/-- On points, {name}`liftRestrict` evaluates as {lean}`f.base` with codomain restricted to
+{lean}`U`. -/
 @[simp]
 theorem liftRestrict_base_apply {O : Opens X} {U : Opens Y}
     (hOU : O ≤ (Opens.map f.base).obj U) (x : X.restrict O.isOpenEmbedding) :
@@ -651,28 +688,29 @@ theorem liftRestrict_base_apply {O : Opens X} {U : Opens Y}
   apply Subtype.ext
   exact congrArg (fun g ↦ g.base x) (f.liftRestrict_ofRestrict hOU)
 
-/-- Lift a morphism `f : X ⟶ Y` whose image lies in an open `O` of `Y` across
-`Y.ofRestrict O.isOpenEmbedding`. -/
+/-- Lift a morphism $`f : X \longrightarrow Y` whose image lies in an open {lean}`O` of {lean}`Y`
+across {lean}`Y.ofRestrict O.isOpenEmbedding`. -/
 noncomputable def liftToRestrict {O : Opens Y} (hf : Set.range f.base ⊆ (O : Set Y)) :
     X ⟶ Y.restrict O.isOpenEmbedding :=
   IsOpenImmersion.lift (Y.ofRestrict O.isOpenEmbedding) f
     (hf.trans (Opens.set_range_inclusion' O).ge)
 
-/-- `liftToRestrict` commutes with the open subspace inclusion into `Y`. -/
+/-- {name}`liftToRestrict` commutes with the open subspace inclusion into {lean}`Y`. -/
 @[reassoc (attr := simp)]
 theorem liftToRestrict_ofRestrict {O : Opens Y} (hf : Set.range f.base ⊆ (O : Set Y)) :
     f.liftToRestrict hf ≫ Y.ofRestrict O.isOpenEmbedding = f :=
   IsOpenImmersion.lift_fac _ _ _
 
-/-- Uniqueness of `liftToRestrict` as the morphism commuting with
-`Y.ofRestrict O.isOpenEmbedding`. -/
+/-- Uniqueness of {name}`liftToRestrict` as the morphism commuting with
+{lean}`Y.ofRestrict O.isOpenEmbedding`. -/
 theorem liftToRestrict_uniq {O : Opens Y} (hf : Set.range f.base ⊆ (O : Set Y))
     (g : X ⟶ Y.restrict O.isOpenEmbedding)
     (hg : g ≫ Y.ofRestrict O.isOpenEmbedding = f) :
     g = f.liftToRestrict hf :=
   IsOpenImmersion.lift_uniq _ _ _ g hg
 
-/-- On points, `liftToRestrict` evaluates as `f.base` with codomain restricted to `O`. -/
+/-- On points, {name}`liftToRestrict` evaluates as {lean}`f.base` with codomain restricted to
+{lean}`O`. -/
 @[simp]
 theorem liftToRestrict_base_apply {O : Opens Y} (hf : Set.range f.base ⊆ (O : Set Y))
     (x : X) :
@@ -680,7 +718,7 @@ theorem liftToRestrict_base_apply {O : Opens Y} (hf : Set.range f.base ⊆ (O : 
   apply Subtype.ext
   exact congrArg (fun g ↦ g.base x) (f.liftToRestrict_ofRestrict hf)
 
-/-- The image of `liftToRestrict` is the preimage in `Y|_O` of the image of `f`. -/
+/-- The image of {name}`liftToRestrict` is the preimage in $`Y|_O` of the image of {lean}`f`. -/
 theorem range_liftToRestrict {O : Opens Y} (hf : Set.range f.base ⊆ (O : Set Y)) :
     Set.range (f.liftToRestrict hf).base =
       (Y.ofRestrict O.isOpenEmbedding).base ⁻¹' Set.range f.base := by
@@ -690,8 +728,8 @@ theorem range_liftToRestrict {O : Opens Y} (hf : Set.range f.base ⊆ (O : Set Y
     exact ⟨x, by rw [← comp_base_apply, liftToRestrict_ofRestrict]⟩
   · rw [← comp_base_apply, liftToRestrict_ofRestrict, hx]
 
-/-- Composing `liftToRestrict` into `O` with the inclusion `liftRestrict (𝟙 Y) hOO'` for `O ≤ O'`
-recovers `liftToRestrict` into `O'`. -/
+/-- Composing {name}`liftToRestrict` into {lean}`O` with the inclusion
+{lean}`liftRestrict (𝟙 Y) hOO'` for $`O \le O'` recovers {name}`liftToRestrict` into {lean}`O'`. -/
 @[reassoc (attr := simp)]
 theorem liftToRestrict_comp_liftRestrict {O O' : Opens Y} (hOO' : O ≤ O')
     (hf : Set.range f.base ⊆ (O : Set Y)) (hf' : Set.range f.base ⊆ (O' : Set Y)) :
@@ -709,12 +747,13 @@ instance isOpenImmersion_liftToRestrict [IsOpenImmersion f] {O : Opens Y}
   IsOpenImmersion.isOpenImmersion_lift _ _ _
 
 
-/-- **Restrictions of a morphism can be recognized through open immersions.** Let `f : X ⟶ Y` be
-a morphism of pre-adic spaces and `V` an open of `Y`. If open immersions `v : Y' ⟶ Y` and
-`u : X' ⟶ X` have images `V` and `f⁻¹(V)`, and `f' : X' ⟶ Y'` satisfies `f' ≫ v = u ≫ f`, then
-`f'` is the restriction `f⁻¹(V) → V` of `f` up to the isomorphisms of `X'` and `Y'` with the open
-subspaces. So every isomorphism-invariant property holds for one exactly when it holds for the
-other. -/
+/-- *Restrictions of a morphism can be recognized through open immersions.* Let
+$`f : X \longrightarrow Y` be a morphism of pre-adic spaces and {lean}`V` an open of {lean}`Y`. If
+open immersions $`v : Y' \longrightarrow Y` and $`u : X' \longrightarrow X` have images {lean}`V`
+and $`f^{-1}(V)`, and $`f' : X' \longrightarrow Y'` satisfies $`f' \gg v = u \gg f`, then {lean}`f'`
+is the restriction $`f^{-1}(V) \to V` of {lean}`f` up to the isomorphisms of {lean}`X'` and
+{lean}`Y'` with the open subspaces. So every isomorphism-invariant property holds for one exactly
+when it holds for the other. -/
 theorem prop_restrictPreimage_iff_of_isOpenImmersion (P : MorphismProperty PreAdicSpace.{u})
     [P.RespectsIso] {X' Y' : PreAdicSpace.{u}} (f' : X' ⟶ Y') (u : X' ⟶ X) (v : Y' ⟶ Y)
     [IsOpenImmersion u] [IsOpenImmersion v] (hv : Set.range v.base = V)
@@ -742,10 +781,10 @@ theorem prop_restrictPreimage_iff_of_isOpenImmersion (P : MorphismProperty PreAd
   rw [← MorphismProperty.cancel_left_of_respectsIso P eX.hom, ← hsq,
     MorphismProperty.cancel_right_of_respectsIso P f' eY.hom]
 
-/-- **Restricting twice is restricting once**: for a morphism `f : X ⟶ Y`, an open `W` of `Y` and
-an open `O` of the restriction of `Y` to `W`, an isomorphism-invariant property holds for `f`
-restricted over `W` and then over `O` exactly when it holds for `f` restricted over the image of
-`O` in `Y`. -/
+/-- *Restricting twice is restricting once*: for a morphism $`f : X \longrightarrow Y`, an open
+{lean}`W` of {lean}`Y` and an open {lean}`O` of the restriction of {lean}`Y` to {lean}`W`, an
+isomorphism-invariant property holds for {lean}`f` restricted over {lean}`W` and then over {lean}`O`
+exactly when it holds for {lean}`f` restricted over the image of {lean}`O` in {lean}`Y`. -/
 theorem prop_restrictPreimage_restrictPreimage_iff (P : MorphismProperty PreAdicSpace.{u})
     [P.RespectsIso] (W : Opens Y) (O : Opens (Y.restrict W.isOpenEmbedding)) :
     P ((f.restrictPreimage W).restrictPreimage O) ↔
@@ -776,10 +815,10 @@ theorem prop_restrictPreimage_restrictPreimage_iff (P : MorphismProperty PreAdic
       exact ⟨⟨x', Opens.mem_map.mpr (heq.symm ▸ hz)⟩, rfl⟩
   · simp
 
-/-- **Restricting over an open covered by good opens**: let `P` be an isomorphism-invariant
-property of morphisms that descends along open covers of the target. If every point of an open `W`
-of `Y` has an open neighbourhood `V ≤ W` over which the restriction of `f` has `P`, then so does
-the restriction `f⁻¹(W) → W`. -/
+/-- *Restricting over an open covered by good opens*: let {lean}`P` be an isomorphism-invariant
+property of morphisms that descends along open covers of the target. If every point of an open
+{lean}`W` of {lean}`Y` has an open neighbourhood $`V \le W` over which the restriction of {lean}`f`
+has {lean}`P`, then so does the restriction $`f^{-1}(W) \to W`. -/
 theorem prop_restrictPreimage_of_forall_exists_le (P : MorphismProperty PreAdicSpace.{u})
     [P.RespectsIso]
     (hP : ∀ {X' Y' : PreAdicSpace.{u}} (g : X' ⟶ Y') {ι : Type u} (V : ι → Opens Y'),
@@ -799,8 +838,8 @@ theorem prop_restrictPreimage_of_forall_exists_le (P : MorphismProperty PreAdicS
 
 end Hom
 
-/-- The chart square: restricting `q` over `R` and mapping into `Y` through the chart `v`
-agrees with mapping the restricted source chart `u` through `f`. -/
+/-- The chart square: restricting {lean}`q` over {lean}`R` and mapping into {lean}`Y` through the
+chart $`v` agrees with mapping the restricted source chart $`u` through {lean}`f`. -/
 theorem restrictPreimage_comp_eq_of_chart {f : X ⟶ Y} {U : Opens X} {V : Opens Y}
     {XA YA : PreAdicSpace.{u}} (eU : X.restrict U.isOpenEmbedding ≅ XA)
     (eV : Y.restrict V.isOpenEmbedding ≅ YA) {q : XA ⟶ YA}
@@ -813,11 +852,12 @@ theorem restrictPreimage_comp_eq_of_chart {f : X ⟶ Y} {U : Opens X} {V : Opens
   rw [Hom.restrictPreimage_ofRestrict_assoc]
   simp only [hfac, Category.assoc, Iso.inv_hom_id_assoc]
 
-/-- **Restricting a morphism that factors through an isomorphism over an open.** Let
-`f : X ⟶ Y`, let `V ⊆ Y` be open, and suppose `f` restricts over `V` to `q : Z' ⟶ Z`, up to the
-isomorphisms `eU : f⁻¹(V) ≅ Z'` and `eV : V ≅ Z`. For an open `R ⊆ Z`, let `v : R ⟶ Y` and
-`u : q⁻¹(R) ⟶ X` be the open immersions induced by the isomorphisms. Then the image of `u`
-is the preimage under `f` of the image of `v`. -/
+/-- *Restricting a morphism that factors through an isomorphism over an open.* Let
+$`f : X \longrightarrow Y`, let $`V \subseteq Y` be open, and suppose {lean}`f` restricts over
+{lean}`V` to $`q : Z' \longrightarrow Z`, up to the isomorphisms $`\mathit{eU} : f^{-1}(V) \cong Z'`
+and {lean}`eV` $`: V \cong Z`. For an open $`R \subseteq Z`, let $`v : R \longrightarrow Y` and
+$`u : q^{-1}(R) \longrightarrow X` be the open immersions induced by the isomorphisms. Then the
+image of $`u` is the preimage under {lean}`f` of the image of $`v`. -/
 theorem range_restrictPreimage_comp_eq_preimage_range {f : X ⟶ Y} {V : Opens Y}
     {Z Z' : PreAdicSpace.{u}} {eV : Y.restrict V.isOpenEmbedding ≅ Z}
     {eU : X.restrict ((Opens.map f.base).obj V).isOpenEmbedding ≅ Z'} {q : Z' ⟶ Z}
@@ -846,8 +886,8 @@ theorem range_restrictPreimage_comp_eq_preimage_range {f : X ⟶ Y} {V : Opens Y
       Opens.mem_map.mpr (Eq.mpr (congrArg (· ∈ R) (hinj hfx)) r.property)
     exact ⟨⟨eU.hom.base x', hzR⟩, congrArg (fun g ↦ (g.base x').val) eU.hom_inv_id⟩
 
-/-- The open of `Y` cut out by `W` inside the chart `V` has the same image as the chart
-restricted over the pullback of `W`. -/
+/-- The open of {lean}`Y` cut out by {lean}`W` inside the chart {lean}`V` has the same image as the
+chart restricted over the pullback of {lean}`W`. -/
 theorem range_restrict_chart_target_eq {V W : Opens Y} {YA : PreAdicSpace.{u}}
     (eV : Y.restrict V.isOpenEmbedding ≅ YA) :
     Set.range (((Y.restrict W.isOpenEmbedding).ofRestrict
@@ -866,7 +906,8 @@ theorem range_restrict_chart_target_eq {V W : Opens Y} {YA : PreAdicSpace.{u}}
   · rintro ⟨r, rfl⟩
     exact ⟨⟨⟨_, Opens.mem_map.mp (Opens.mem_map.mp r.property)⟩, (eV.inv.base r.val).property⟩, rfl⟩
 
-/-- The source analogue of `range_restrict_chart_target_eq`, for a chart square `hfac`. -/
+/-- The source analogue of {name}`range_restrict_chart_target_eq`, for a chart square {lean}`hfac`.
+-/
 theorem range_restrict_chart_source_eq {f : X ⟶ Y} {W : Opens Y} {U : Opens X}
     {V : Opens Y} {XA YA : PreAdicSpace.{u}} (eU : X.restrict U.isOpenEmbedding ≅ XA)
     (eV : Y.restrict V.isOpenEmbedding ≅ YA) {q : XA ⟶ YA}
@@ -898,8 +939,8 @@ section PullbackOfRestrict
 
 open Limits
 
-/-- The pullback of the restrictions of a pre-adic space `X` to two opens `U` and `V` is
-isomorphic to the restriction of `X` to their intersection `U ⊓ V`. -/
+/-- The pullback of the restrictions of a pre-adic space {lean}`X` to two opens {lean}`U` and
+{lean}`V` is isomorphic to the restriction of {lean}`X` to their intersection $`U \sqcap V`. -/
 noncomputable def pullbackOfRestrictIso (X : PreAdicSpace.{u}) (U V : Opens X) :
     pullback (X.ofRestrict U.isOpenEmbedding) (X.ofRestrict V.isOpenEmbedding) ≅
       X.restrict (U ⊓ V).isOpenEmbedding :=
@@ -911,7 +952,7 @@ noncomputable def pullbackOfRestrictIso (X : PreAdicSpace.{u}) (U V : Opens X) :
       ((congrArg₂ (· ∩ ·) (Opens.set_range_inclusion' U) (Opens.set_range_inclusion' V)).trans
         (Opens.set_range_inclusion' (U ⊓ V)).symm))
 
-/-- `pullbackOfRestrictIso` commutes with the canonical open immersions into `X`. -/
+/-- {name}`pullbackOfRestrictIso` commutes with the canonical open immersions into {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem pullbackOfRestrictIso_hom_ofRestrict (X : PreAdicSpace.{u}) (U V : Opens X) :
     (X.pullbackOfRestrictIso U V).hom ≫ X.ofRestrict (U ⊓ V).isOpenEmbedding =
@@ -919,7 +960,8 @@ theorem pullbackOfRestrictIso_hom_ofRestrict (X : PreAdicSpace.{u}) (U V : Opens
         X.ofRestrict U.isOpenEmbedding :=
   IsOpenImmersion.isoOfRangeEq_hom_comp _ _ _
 
-/-- The inverse of `pullbackOfRestrictIso` commutes with the canonical open immersions into `X`. -/
+/-- The inverse of {name}`pullbackOfRestrictIso` commutes with the canonical open immersions into
+{lean}`X`. -/
 @[reassoc]
 theorem pullbackOfRestrictIso_inv_ofRestrict (X : PreAdicSpace.{u}) (U V : Opens X) :
     (X.pullbackOfRestrictIso U V).inv ≫
@@ -928,8 +970,8 @@ theorem pullbackOfRestrictIso_inv_ofRestrict (X : PreAdicSpace.{u}) (U V : Opens
       X.ofRestrict (U ⊓ V).isOpenEmbedding :=
   IsOpenImmersion.isoOfRangeEq_inv_comp _ _ _
 
-/-- The first projection under `(pullbackOfRestrictIso X U V).inv` is the restriction inclusion
-`X|_{U ⊓ V} ⟶ X|_U`. -/
+/-- The first projection under {lean}`(pullbackOfRestrictIso X U V).inv` is the restriction
+inclusion $`X|_{U \sqcap V} \longrightarrow X|_U`. -/
 @[reassoc (attr := simp)]
 theorem pullbackOfRestrictIso_inv_fst (X : PreAdicSpace.{u}) (U V : Opens X) :
     (X.pullbackOfRestrictIso U V).inv ≫
@@ -938,8 +980,8 @@ theorem pullbackOfRestrictIso_inv_fst (X : PreAdicSpace.{u}) (U V : Opens X) :
   Hom.liftRestrict_uniq (𝟙 X) (inf_le_left : U ⊓ V ≤ U) _
     (by rw [Category.assoc, pullbackOfRestrictIso_inv_ofRestrict, Category.comp_id])
 
-/-- The second projection under `(pullbackOfRestrictIso X U V).inv` is the restriction inclusion
-`X|_{U ⊓ V} ⟶ X|_V`. -/
+/-- The second projection under {lean}`(pullbackOfRestrictIso X U V).inv` is the restriction
+inclusion $`X|_{U \sqcap V} \longrightarrow X|_V`. -/
 @[reassoc (attr := simp)]
 theorem pullbackOfRestrictIso_inv_snd (X : PreAdicSpace.{u}) (U V : Opens X) :
     (X.pullbackOfRestrictIso U V).inv ≫

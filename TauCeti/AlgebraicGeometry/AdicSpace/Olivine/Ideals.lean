@@ -9,48 +9,55 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Olivine.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Specialization
 
 import TauCeti.RingTheory.Huber.OpenIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The deformation ideal of the olivine spectrum
 
-A point `x = (|·|ʰ, |·|ᵃ)` of Gleason's olivine spectrum `Spo(A, A⁺)` carries two prime ideals
-(Gleason, Definition 2.4):
+A point $`x = (|\cdot|^h, |\cdot|^a)` of Gleason's olivine spectrum $`\operatorname{Spo}(A, A^+)`
+carries two prime ideals (Gleason, Definition 2.4):
 
-* the *specialization ideal* `sp(x) = {b ∈ A⁺ : |b|ʰ < 1}`. It depends only on the image `h(x)`
-  in `Spa(A, A⁺)`, and is `TauCeti.ValuationSpectrum.specialization x.toSpa`, a point of the
-  reduction spectrum `V(A°° ∩ A⁺) ⊆ Spec A⁺`;
-* for `x` in the bounded locus `Spo(A, A⁺)†`, where `|A|ᵃ ≤ 1`, the *deformation ideal*
-  `def(x) = {b ∈ A : |b|ᵃ < 1}`, the centre of the rank-at-most-one component on `A`. This file
-  constructs it.
+* the _specialization ideal_ $`\operatorname{sp}(x) = \{b \in A^+ : |b|^h < 1\}`. It depends only on
+  the image $`h(x)` in $`\operatorname{Spa}(A, A^+)`, and is
+  {name}`TauCeti.ValuationSpectrum.specialization` applied to {name}`TauCeti.OlivineSpectrum.toSpa`
+  of $`x`, a point of the reduction spectrum
+  $`V(A^{\circ\circ} \cap A^+) \subseteq \operatorname{Spec} A^+`;
+* for $`x` in the bounded locus $`\operatorname{Spo}(A, A^+)^\dagger`, where $`|A|^a \le 1`, the
+  _deformation ideal_ $`\operatorname{def}(x) = \{b \in A : |b|^a < 1\}`, the centre of the
+  rank-at-most-one component on $`A`. This file constructs it.
 
-A bounded point is discrete or formal (`TauCeti.OlivineSpectrum.IsFormal`, that is, d-analytic).
-The deformation ideal tells the two kinds apart: it is the support of `x` exactly when `x` is
-discrete.
-It always contains the topologically nilpotent elements, so over a Huber ring it is an open prime
-of `A`. Its trace on `A⁺` lies in `sp(x)`, because a strict inequality at the vertical generization
-`|·|ᵃ` persists at `|·|ʰ`. The locus where `b ∈ def(x)` is the trace on the bounded locus of the
-analytic localization `N(b ≪ 1)`, so it is open. The deformation ideal is natural in the pair
-`(A, A⁺)`.
+A bounded point is discrete or formal ({name}`TauCeti.OlivineSpectrum.IsFormal`, that is,
+d-analytic). The deformation ideal tells the two kinds apart: it is the support of $`x` exactly when
+$`x` is discrete. It always contains the topologically nilpotent elements, so over a Huber ring it
+is an open prime of $`A`. Its trace on $`A^+` lies in $`\operatorname{sp}(x)`, because a strict
+inequality at the vertical generization $`|\cdot|^a` persists at $`|\cdot|^h`. The locus where
+$`b \in \operatorname{def}(x)` is the trace on the bounded locus of the analytic localization
+$`N(b \ll 1)`, so it is open. The deformation ideal is natural in the pair $`(A, A^+)`.
 
 ## Main definitions
 
-* `TauCeti.OlivineSpectrum.deformation`: the deformation ideal `def : Spo(A, A⁺)† → Spec A`.
+* {forward}`TauCeti.OlivineSpectrum.deformation`: the deformation ideal
+  $`\operatorname{def} : \operatorname{Spo}(A, A^+)^\dagger \to \operatorname{Spec} A`.
 
 ## Main results
 
-* `TauCeti.OlivineSpectrum.deformation_asIdeal_eq_supp_iff`: `def(x)` is the support of `x`
-  exactly when `x` is discrete.
-* `TauCeti.OlivineSpectrum.isFormal_iff_deformation_asIdeal_ne_supp`: a bounded point is formal
-  exactly when `def(x)` is strictly larger than its support.
-* `TauCeti.OlivineSpectrum.isOpen_deformation_asIdeal`: over a Huber ring `def(x)` is open.
-* `TauCeti.OlivineSpectrum.deformation_asIdeal_comap_le_specialization`: `def(x) ∩ A⁺ ⊆ sp(x)`.
-* `TauCeti.OlivineSpectrum.deformation_preimage_zeroLocus_singleton`: the locus `b ∈ def(x)` is
-  the trace of `N(b ≪ 1)` on the bounded locus.
-* `TauCeti.OlivineSpectrum.deformation_comap`: naturality of `def`.
+* {forward}`TauCeti.OlivineSpectrum.deformation_asIdeal_eq_supp_iff`: $`\operatorname{def}(x)` is
+  the support of $`x` exactly when $`x` is discrete.
+* {forward}`TauCeti.OlivineSpectrum.isFormal_iff_deformation_asIdeal_ne_supp`: a bounded point is
+  formal exactly when $`\operatorname{def}(x)` is strictly larger than its support.
+* {forward}`TauCeti.OlivineSpectrum.isOpen_deformation_asIdeal`: over a Huber ring
+  $`\operatorname{def}(x)` is open.
+* {forward}`TauCeti.OlivineSpectrum.deformation_asIdeal_comap_le_specialization`:
+  $`\operatorname{def}(x) \cap A^+ \subseteq sp(x)`.
+* {forward}`TauCeti.OlivineSpectrum.deformation_preimage_zeroLocus_singleton`: the locus
+  $`b \in \operatorname{def}(x)` is the trace of $`N(b \ll 1)` on the bounded locus.
+* {forward}`TauCeti.OlivineSpectrum.deformation_comap`: naturality of $`\operatorname{def}`.
 
 ## References
 
-* I. Gleason, *Specialization maps for Scholze's category of diamonds*, arXiv:2012.05483,
+* I. Gleason, _Specialization maps for Scholze's category of diamonds_, arXiv:2012.05483,
   §2.1, Definition 2.4.
 -/
 
@@ -66,22 +73,22 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] {Aplus : Subring A}
 
 /-! ### The deformation ideal -/
 
-/-- The **deformation ideal** `def(x) = {b ∈ A : |b|ᵃ < 1}` of a bounded point `x` of the olivine
-spectrum (Gleason, Definition 2.4): the centre on `A` of its rank-at-most-one component, a prime of
-`A` because `|A|ᵃ ≤ 1`. -/
+/-- The *deformation ideal* $`\operatorname{def}(x) = \{b \in A : |b|^a < 1\}` of a bounded point
+{lean}`x` of the olivine spectrum (Gleason, Definition 2.4): the centre on {lean}`A` of its
+rank-at-most-one component, a prime of {lean}`A` because $`|A|^a \le 1`. -/
 noncomputable def deformation (x : boundedLocus Aplus) : PrimeSpectrum A :=
   ⟨Valuation.centerIdeal A (x : OlivineSpectrum Aplus).generization.valuation
       (mem_boundedLocus_iff.mp x.property),
     Valuation.isPrime_centerIdeal _⟩
 
-/-- `b ∈ def(x)` exactly when `|b|ᵃ < 1`. -/
+/-- $`b \in \operatorname{def}(x)` exactly when $`|b|^a < 1`. -/
 @[simp]
 theorem mem_deformation_asIdeal_iff (x : boundedLocus Aplus) (b : A) :
     b ∈ (deformation x).asIdeal ↔ (x : OlivineSpectrum Aplus).generization.valuation b < 1 :=
   Valuation.mem_centerIdeal
 
 /-- Off the deformation ideal, the rank-at-most-one component of a bounded point takes the
-value `1`. -/
+value $`1`. -/
 theorem notMem_deformation_asIdeal_iff (x : boundedLocus Aplus) (b : A) :
     b ∉ (deformation x).asIdeal ↔ (x : OlivineSpectrum Aplus).generization.valuation b = 1 :=
   Valuation.notMem_centerIdeal_iff
@@ -93,7 +100,7 @@ theorem supp_le_deformation_asIdeal (x : boundedLocus Aplus) :
   rw [mem_deformation_asIdeal_iff, hb]
   exact zero_lt_one
 
-/-- **The deformation ideal detects discreteness.** It is the support of a bounded point exactly
+/-- *The deformation ideal detects discreteness.* It is the support of a bounded point exactly
 when the point is discrete; at a formal point it is strictly larger. -/
 theorem deformation_asIdeal_eq_supp_iff (x : boundedLocus Aplus) :
     (deformation x).asIdeal = (x : OlivineSpectrum Aplus).point.supp ↔
@@ -110,13 +117,13 @@ theorem deformation_asIdeal_eq_supp_iff (x : boundedLocus Aplus) :
     exact (h b).resolve_right ((mem_deformation_asIdeal_iff x b).mp hb).ne
 
 /-- The deformation ideal of a bounded point contains every topologically nilpotent element of
-`A`, since the rank-at-most-one component is continuous. -/
+{lean}`A`, since the rank-at-most-one component is continuous. -/
 theorem mem_deformation_asIdeal_of_isTopologicallyNilpotent (x : boundedLocus Aplus) {b : A}
     (hb : IsTopologicallyNilpotent b) : b ∈ (deformation x).asIdeal :=
   (mem_deformation_asIdeal_iff x b).mpr <|
     (x : OlivineSpectrum Aplus).generization_valuation_lt_one_of_isTopologicallyNilpotent hb
 
-/-- **Over a Huber ring the deformation ideal is open**: it is a prime containing every
+/-- *Over a Huber ring the deformation ideal is open*: it is a prime containing every
 topologically nilpotent element. -/
 theorem isOpen_deformation_asIdeal [IsTopologicalRing A] [IsHuberRing A] (x : boundedLocus Aplus) :
     IsOpen ((deformation x).asIdeal : Set A) :=
@@ -124,8 +131,9 @@ theorem isOpen_deformation_asIdeal [IsTopologicalRing A] [IsHuberRing A] (x : bo
     (deformation x).isPrime.isRadical).mpr fun _ hb ↦
       mem_deformation_asIdeal_of_isTopologicallyNilpotent x hb
 
-/-- **The deformation ideal lies under the specialization ideal**: `def(x) ∩ A⁺ ⊆ sp(x)`. A strict
-inequality `|b|ᵃ < 1` at the vertical generization persists at `|·|ʰ`. -/
+/-- *The deformation ideal lies under the specialization ideal*:
+$`\operatorname{def}(x) \cap A^+ \subseteq sp(x)`. A strict inequality $`|b|^a < 1` at the vertical
+generization persists at $`|\cdot|^h`. -/
 theorem deformation_asIdeal_comap_le_specialization (x : boundedLocus Aplus) :
     (deformation x).asIdeal.comap Aplus.subtype ≤
       (specialization (x : OlivineSpectrum Aplus).toSpa : PrimeSpectrum Aplus).asIdeal := by
@@ -139,8 +147,8 @@ theorem deformation_asIdeal_comap_le_specialization (x : boundedLocus Aplus) :
   rw [map_one] at this
   exact this.not_gt hb
 
-/-- **The locus `b ∈ def(x)` is the analytic localization `N(b ≪ 1)`**, traced on the bounded
-locus. In particular it is open. -/
+/-- *The locus $`b \in \operatorname{def}(x)` is the analytic localization $`N(b \ll 1)`*, traced on
+the bounded locus. In particular it is open. -/
 theorem deformation_preimage_zeroLocus_singleton (b : A) :
     deformation ⁻¹' PrimeSpectrum.zeroLocus {b} =
       (Subtype.val ⁻¹' analyticLocalization Aplus b 1 : Set (boundedLocus Aplus)) := by
@@ -148,7 +156,7 @@ theorem deformation_preimage_zeroLocus_singleton (b : A) :
   rw [Set.mem_preimage, PrimeSpectrum.mem_zeroLocus, Set.singleton_subset_iff, SetLike.mem_coe,
     mem_deformation_asIdeal_iff, Set.mem_preimage, mem_analyticLocalization_iff, map_one]
 
-/-- The points of the bounded locus whose deformation ideal contains `b` form an open set. -/
+/-- The points of the bounded locus whose deformation ideal contains {lean}`b` form an open set. -/
 theorem isOpen_deformation_preimage_zeroLocus_singleton (b : A) :
     IsOpen (deformation ⁻¹' PrimeSpectrum.zeroLocus {b} : Set (boundedLocus Aplus)) := by
   rw [deformation_preimage_zeroLocus_singleton]
@@ -167,8 +175,8 @@ section Functoriality
 
 variable {B : Type*} [CommRing B] [TopologicalSpace B] {Bplus : Subring B}
 
-/-- **Naturality of the deformation ideal**: `def(Spo(φ)(y))` is the pullback of `def(y)` along
-`φ`. -/
+/-- *Naturality of the deformation ideal*: $`\operatorname{def}(\operatorname{Spo}(\varphi)(y))` is
+the pullback of $`\operatorname{def}(y)` along {lean}`φ`. -/
 theorem deformation_comap (φ : A →+* B) (hφ : Continuous φ) (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     (y : boundedLocus Bplus) :
     deformation ⟨comap φ hφ hplus y, comap_mem_boundedLocus φ hφ hplus y.property⟩ =

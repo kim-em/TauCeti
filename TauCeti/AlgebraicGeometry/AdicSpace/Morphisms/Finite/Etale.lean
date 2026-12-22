@@ -13,82 +13,95 @@ import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Emptiness
 import TauCeti.RingTheory.Huber.ModuleTopology.FiniteEtale
 import TauCeti.RingTheory.Huber.ModuleTopology.NaturallyComplete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale morphisms of adic spaces
 
-A morphism `f : X ⟶ Y` of adic spaces is *finite étale* (Kedlaya–Liu, Definition 8.2.16) if every
-point of `Y` has an open neighbourhood `V` such that `V ≅ Spa(A, A⁺)` for a complete Hausdorff Tate
-Huber pair and `f⁻¹(V) ≅ Spa(B, B⁺)` for a complete Hausdorff Huber pair, under which `f`
-restricted to `f⁻¹(V) → V` is the morphism induced by a finite étale morphism of Huber pairs
-`φ : (A, A⁺) → (B, B⁺)` (`TauCeti.Huber.Pair.Hom.IsFiniteEtale`): `B` is a finite étale
-`A`-algebra with its natural topology and `B⁺` is the integral closure of the image of `A⁺`.
+A morphism $`f : X \longrightarrow Y` of adic spaces is _finite étale_ (Kedlaya–Liu, Definition
+8.2.16) if every point of $`Y` has an open neighbourhood
+{forward (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart.V)}`V` such that
+$`V \cong \operatorname{Spa}(A, A^+)` for a complete Hausdorff Tate Huber pair and
+$`f^{-1}(V) \cong \operatorname{Spa}(B, B^+)` for a complete Hausdorff Huber pair, under which $`f`
+restricted to $`f^{-1}(V) \to V` is the morphism induced by a finite étale morphism of Huber pairs
+$`\varphi : (A, A^+) \to (B, B^+)` ({name}`TauCeti.Huber.Pair.Hom.IsFiniteEtale`): $`B` is a finite
+étale $`A`-algebra with its natural topology and $`B^+` is the integral closure of the image of
+$`A^+`.
 
 This is the notion of finite étale morphism for analytic adic spaces that need not be locally
 noetherian, where Huber's infinitesimal definition is not available. The condition is local on the
 target, and no particular cover is fixed. The plus ring is part of the condition: for a finite étale
-`A`-algebra `B` the pair `(B, B°)` is in general not the one attached to `B`. The Tate charts force
-both spaces to be analytic. Sheafiness is not automatic: the definition asks that `Spa(B, B⁺)` be an
-adic space, and that `Spa(A, A⁺)` be one follows from its being an open subspace of `Y`.
+$`A`-algebra $`B` the pair $`(B, B^\circ)` is in general not the one attached to $`B`. The Tate
+charts force both spaces to be analytic. Sheafiness is not automatic: the definition asks that
+$`\operatorname{Spa}(B, B^+)` be an adic space, and that $`\operatorname{Spa}(A, A^+)` be one
+follows from its being an open subspace of $`Y`.
 
 A finite étale morphism of Huber pairs over a complete Hausdorff Tate ring is finite
-(`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isFinite`), so finite étale morphisms of adic spaces are
-finite in Huber's sense (`TauCeti.AdicSpace.IsFinite`), hence quasi-compact
-(`TauCeti.AdicSpace.IsFinite.quasiCompact`) and of weakly finite type
-(`TauCeti.AdicSpace.IsFinite.isWeaklyFiniteType`). The fibres of `Spa(B, B⁺) → Spa(A, A⁺)` have
-at most as many points as the local rank of `B`
-(`TauCeti.Huber.Pair.Hom.IsFiniteEtale.finite_fibre`), so finite étale morphisms have finite
-fibres.
+({name}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isFinite`), so finite étale morphisms of adic spaces
+are finite in Huber's sense ({name}`TauCeti.AdicSpace.IsFinite`), hence quasi-compact
+({name}`TauCeti.AdicSpace.IsFinite.quasiCompact`) and of weakly finite type
+({name}`TauCeti.AdicSpace.IsFinite.isWeaklyFiniteType`). The fibres of
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` have at most as many points as the
+local rank of $`B` ({name}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.finite_fibre`), so finite étale
+morphisms have finite fibres.
 
 ## Main definitions
 
-* `TauCeti.AdicSpace.IsFiniteEtale`: finite étale morphisms of adic spaces.
-* `TauCeti.AdicSpace.IsFiniteEtale.OfPairData`: finite étale pair data for complete Hausdorff Tate
-  sheafy Huber pairs.
-* `TauCeti.AdicSpace.IsFiniteEtale.OfPairChart`: local `AdicSpace.ofPair`-based charts.
+* {forward}`TauCeti.AdicSpace.IsFiniteEtale`: finite étale morphisms of adic spaces.
+* {forward}`TauCeti.AdicSpace.IsFiniteEtale.OfPairData`: finite étale pair data for complete
+  Hausdorff Tate sheafy Huber pairs.
+* {forward}`TauCeti.AdicSpace.IsFiniteEtale.OfPairChart`: local
+  {name (full := TauCeti.AdicSpace.ofPair)}`AdicSpace.ofPair`-based charts.
 
 ## Main results
 
-* `TauCeti.AdicSpace.isFiniteEtale_presentationLimitPreAdicSpaceComap` and
-  `TauCeti.AdicSpace.isFiniteEtale_comapOfPair`: the morphism `Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced
-  by a finite étale morphism of complete Hausdorff Huber pairs over a Tate ring, both of whose
-  spectra are adic spaces, is finite étale.
-* `TauCeti.AdicSpace.IsFiniteEtale.exists_ofPair_chart`: local refinement to `ofPair` charts.
-* `TauCeti.AdicSpace.IsFiniteEtale.isFinite`: finite étale morphisms are finite.
-* `TauCeti.AdicSpace.IsFiniteEtale.finite_preimage_singleton`: finite étale morphisms have finite
-  fibres.
-* `TauCeti.AdicSpace.IsFiniteEtale.isAnalytic_source`,
-  `TauCeti.AdicSpace.IsFiniteEtale.isAnalytic_target`,
-  `TauCeti.AdicSpace.IsFiniteEtale.isLocallyNoetherianAnalytic_source`: analyticity and locally
-  noetherian analyticity properties.
-* `TauCeti.AdicSpace.IsFiniteEtale.of_iSup_eq_top`: being finite étale descends along open covers
-  of the target.
-* `TauCeti.AdicSpace.IsFiniteEtale.respectsIso`: being finite étale is invariant under isomorphisms
-  of the source and of the target.
-* `TauCeti.AdicSpace.isFiniteEtale_id`, `TauCeti.AdicSpace.isFiniteEtale_id_iff`,
-  `TauCeti.AdicSpace.isFiniteEtale_of_isIso`, `TauCeti.AdicSpace.isFiniteEtale_iff_of_isIso`,
-  `TauCeti.AdicSpace.IsFiniteEtale.of_isEmpty`, and
-  `TauCeti.AdicSpace.isFiniteEtale_iff_of_isEmpty`: characterizations for identities,
+* {forward}`TauCeti.AdicSpace.isFiniteEtale_presentationLimitPreAdicSpaceComap` and
+  {forward}`TauCeti.AdicSpace.isFiniteEtale_comapOfPair`: the morphism
+  $`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by a finite étale
+  morphism of complete Hausdorff Huber pairs over a Tate ring, both of whose spectra are adic
+  spaces, is finite étale.
+* {forward}`TauCeti.AdicSpace.IsFiniteEtale.exists_ofPair_chart`: local refinement to
+  {name (full := TauCeti.AdicSpace.ofPair)}`ofPair` charts.
+* {forward}`TauCeti.AdicSpace.IsFiniteEtale.isFinite`: finite étale morphisms are finite.
+* {forward}`TauCeti.AdicSpace.IsFiniteEtale.finite_preimage_singleton`: finite étale morphisms have
+  finite fibres.
+* {forward}`TauCeti.AdicSpace.IsFiniteEtale.isAnalytic_source`,
+  {forward}`TauCeti.AdicSpace.IsFiniteEtale.isAnalytic_target`,
+  {forward}`TauCeti.AdicSpace.IsFiniteEtale.isLocallyNoetherianAnalytic_source`: analyticity and
+  locally noetherian analyticity properties.
+* {forward}`TauCeti.AdicSpace.IsFiniteEtale.of_iSup_eq_top`: being finite étale descends along open
+  covers of the target.
+* {forward}`TauCeti.AdicSpace.IsFiniteEtale.respectsIso`: being finite étale is invariant under
+  isomorphisms of the source and of the target.
+* {forward}`TauCeti.AdicSpace.isFiniteEtale_id`, {forward}`TauCeti.AdicSpace.isFiniteEtale_id_iff`,
+  {forward}`TauCeti.AdicSpace.isFiniteEtale_of_isIso`,
+  {forward}`TauCeti.AdicSpace.isFiniteEtale_iff_of_isIso`,
+  {forward}`TauCeti.AdicSpace.IsFiniteEtale.of_isEmpty`, and
+  {forward}`TauCeti.AdicSpace.isFiniteEtale_iff_of_isEmpty`: characterizations for identities,
   isomorphisms, and empty sources.
-* `TauCeti.AdicSpace.IsFiniteEtale.isClopen_range` and
-  `TauCeti.AdicSpace.IsFiniteEtale.surjective_of_nonempty_of_preconnectedSpace`: clopen image and
-  surjectivity onto preconnected targets.
+* {forward}`TauCeti.AdicSpace.IsFiniteEtale.isClopen_range` and
+  {forward}`TauCeti.AdicSpace.IsFiniteEtale.surjective_of_nonempty_of_preconnectedSpace`: clopen
+  image and surjectivity onto preconnected targets.
 
 ## Implementation notes
 
-`IsFiniteEtale` is the target-local property `TauCeti.AdicSpace.targetLocally` attached to the
-finite étale morphisms of Huber pairs `(A, A⁺) → (B, B⁺)` with `A` a Tate ring, the same shape as
-`TauCeti.AdicSpace.IsFinite` (`Morphisms/Finite/Basic.lean`). Descent along open covers, the
-affinoid case, isomorphism invariance and the identity are specializations of the general results
-for `targetLocally`, and `IsFiniteEtale.isFinite` is its monotonicity in the property of Huber
-pairs.
+{forward (full := TauCeti.AdicSpace.IsFiniteEtale)}`IsFiniteEtale` is the target-local property
+{name}`TauCeti.AdicSpace.targetLocally` attached to the finite étale morphisms of Huber pairs
+$`(A, A^+) \to (B, B^+)` with $`A` a Tate ring, the same shape as {name}`TauCeti.AdicSpace.IsFinite`
+({module}`TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.Finite.Basic`). Descent along open covers,
+the affinoid case, isomorphism invariance and the identity are specializations of the general
+results for {forward_lean (ns := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart)}`targetLocally`, and
+{forward (full := TauCeti.AdicSpace.IsFiniteEtale.isFinite)}`IsFiniteEtale.isFinite` is its
+monotonicity in the property of Huber pairs.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §8.2, Definition 8.2.16.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §7, Definition 7.1(ii).
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry*, Annals of Mathematics
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §7, Definition 7.1(ii).
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_, Annals of Mathematics
   Studies 207 (2020), Lecture 7, Definition 7.5.1(1).
 -/
 
@@ -106,34 +119,37 @@ namespace AdicSpace
 
 open PreAdicSpace ValuationSpectrum
 
-/-- **Finite étale morphisms** (Kedlaya–Liu, Definition 8.2.16): a morphism `f : X ⟶ Y` of adic
-spaces is *finite étale* when every point `y` of `Y` has an open neighbourhood `V` together with a
-complete Hausdorff Tate Huber pair `(A, A⁺)`, a complete Hausdorff Huber pair `(B, B⁺)` such that
-`Spa(B, B⁺)` has a sheaf as structure presheaf, a finite étale morphism `φ : (A, A⁺) → (B, B⁺)` of
-Huber pairs, and isomorphisms identifying `Y` restricted to `V` with `Spa(A, A⁺)` and `X` restricted
-to `f⁻¹(V)` with `Spa(B, B⁺)`, under which `f` becomes the morphism induced by `φ`. -/
+/-- *Finite étale morphisms* (Kedlaya–Liu, Definition 8.2.16): a morphism $`f : X \longrightarrow Y`
+of adic spaces is _finite étale_ when every point $`y` of {lean}`Y` has an open neighbourhood
+{forward (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart.V)}`V` together with a complete
+Hausdorff Tate Huber pair $`(A, A^+)`, a complete Hausdorff Huber pair $`(B, B^+)` such that
+$`\operatorname{Spa}(B, B^+)` has a sheaf as structure presheaf, a finite étale morphism
+$`\varphi : (A, A^+) \to (B, B^+)` of Huber pairs, and isomorphisms identifying {lean}`Y` restricted
+to {forward (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart.V)}`V` with
+$`\operatorname{Spa}(A, A^+)` and {lean}`X` restricted to $`f^{-1}(V)` with
+$`\operatorname{Spa}(B, B^+)`, under which {lean}`f` becomes the morphism induced by $`\varphi`. -/
 def IsFiniteEtale {X Y : AdicSpace.{u}} (f : X ⟶ Y) : Prop :=
   targetLocally (@fun A _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ ↦ IsTateRing A ∧ φ.IsFiniteEtale) f
 
 variable {X Y : AdicSpace.{u}}
 
-/-- Unfolding lemma for `TauCeti.AdicSpace.IsFiniteEtale`: being finite étale is the target-local
-property attached to finite étale morphisms of Huber pairs over Tate rings. -/
+/-- Unfolding lemma for {name}`TauCeti.AdicSpace.IsFiniteEtale`: being finite étale is the
+target-local property attached to finite étale morphisms of Huber pairs over Tate rings. -/
 theorem isFiniteEtale_iff (f : X ⟶ Y) : IsFiniteEtale f ↔
     targetLocally (@fun A _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ ↦ IsTateRing A ∧ φ.IsFiniteEtale) f :=
   Iff.rfl
 
 /-! ### Finite étale morphisms are finite -/
 
-/-- **Finite étale morphisms are finite**: over a complete Hausdorff Tate ring, a finite étale
-morphism of Huber pairs is finite (`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isFinite`). -/
+/-- *Finite étale morphisms are finite*: over a complete Hausdorff Tate ring, a finite étale
+morphism of Huber pairs is finite ({name}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isFinite`). -/
 theorem IsFiniteEtale.isFinite {f : X ⟶ Y} (hf : IsFiniteEtale f) : IsFinite f :=
   (isFinite_iff f).mpr <|
     targetLocally_mono (fun _ ⟨_, hφ⟩ ↦ hφ.isFinite) ((isFiniteEtale_iff f).mp hf)
 
 /-! ### Finite étale morphisms have analytic source and target -/
 
-/-- **The target of a finite étale morphism is analytic**: the neighbourhoods supplied by the
+/-- *The target of a finite étale morphism is analytic*: the neighbourhoods supplied by the
 definition are open Tate affinoid subspaces. -/
 theorem IsFiniteEtale.isAnalytic_target {f : X ⟶ Y} (hf : IsFiniteEtale f) : Y.IsAnalytic :=
   isAnalytic_iff.mpr fun y ↦ by
@@ -143,7 +159,7 @@ theorem IsFiniteEtale.isAnalytic_target {f : X ⟶ Y} (hf : IsFiniteEtale f) : Y
       inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, hA, S, P, hP,
       ⟨eV⟩⟩, hy⟩
 
-/-- **The source of a finite étale morphism is analytic**: the preimages of the neighbourhoods
+/-- *The source of a finite étale morphism is analytic*: the preimages of the neighbourhoods
 supplied by the definition are open Tate affinoid subspaces, a finite algebra over a Tate ring being
 Tate. -/
 theorem IsFiniteEtale.isAnalytic_source {f : X ⟶ Y} (hf : IsFiniteEtale f) : X.IsAnalytic :=
@@ -157,10 +173,12 @@ theorem IsFiniteEtale.isAnalytic_source {f : X ⟶ Y} (hf : IsFiniteEtale f) : X
 
 /-! ### Descent along open covers of the target -/
 
-/-- **Being finite étale descends along open covers of the target**: if `Y` is covered by opens
-`V i` over which the restrictions `f⁻¹(V i) → V i` of `f` are finite étale, then `f` is finite
-étale. A neighbourhood supplied by a restriction is an open of `V i`, hence an open of `Y`, with the
-same preimage in `X`. -/
+/-- *Being finite étale descends along open covers of the target*: if {lean}`Y` is covered by opens
+{forward_lean (ns := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart)}`V i` over which the restrictions
+$`f^{-1}(V i) \to V i` of {lean}`f` are finite étale, then {lean}`f` is finite étale. A
+neighbourhood supplied by a restriction is an open of
+{forward_lean (ns := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart)}`V i`, hence an open of {lean}`Y`,
+with the same preimage in {lean}`X`. -/
 theorem IsFiniteEtale.of_iSup_eq_top {f : X ⟶ Y} {ι : Type*} (V : ι → Opens Y.obj)
     (hV : iSup V = ⊤)
     (hf : ∀ i, IsFiniteEtale
@@ -172,10 +190,11 @@ theorem IsFiniteEtale.of_iSup_eq_top {f : X ⟶ Y} {ι : Type*} (V : ι → Open
 
 /-! ### Affinoid morphisms, identities and isomorphisms -/
 
-/-- **Affinoid morphisms**: for a finite étale morphism of Huber pairs `φ : (A, A⁺) → (B, B⁺)`
-between complete Hausdorff pairs, with `A` a Tate ring and both adic spectra adic spaces, the
-morphism `Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced by `φ` is finite étale, witnessed over the whole of
-`Spa(A, A⁺)`. -/
+/-- *Affinoid morphisms*: for a finite étale morphism of Huber pairs
+$`\varphi : (A, A^+) \to (B, B^+)` between complete Hausdorff pairs, with {lean}`A` a Tate ring and
+both adic spectra adic spaces, the morphism
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by {lean}`φ` is
+finite étale, witnessed over the whole of $`\operatorname{Spa}(A, A^+)`. -/
 theorem isFiniteEtale_presentationLimitPreAdicSpaceComap {A : Type u} [CommRing A]
     [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [CompleteSpace A] [T2Space A]
     [IsTateRing A] {B : Type u} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
@@ -194,15 +213,15 @@ theorem isFiniteEtale_presentationLimitPreAdicSpaceComap {A : Type u} [CommRing 
         T.isRingOfIntegralElements.isPowerBounded_of_mem hP hP' hsheaf)) :=
   targetLocally_presentationLimitPreAdicSpaceComap P P' hP hP' hsheaf hA φ ⟨inferInstance, hφ⟩
 
-/-- **Being finite étale is invariant under isomorphisms** of the source and of the target. -/
+/-- *Being finite étale is invariant under isomorphisms* of the source and of the target. -/
 instance IsFiniteEtale.respectsIso : MorphismProperty.RespectsIso @IsFiniteEtale.{u} :=
   targetLocally_respectsIso
 
-/-- **The identity of an analytic adic space is finite étale**: every point has an open Tate
-affinoid neighbourhood `Spa(A, A⁺)`, over which the identity is the morphism induced by the
-identity of `(A, A⁺)`, a finite étale morphism of Huber pairs. Analyticity is necessary, since the
+/-- *The identity of an analytic adic space is finite étale*: every point has an open Tate affinoid
+neighbourhood $`\operatorname{Spa}(A, A^+)`, over which the identity is the morphism induced by the
+identity of $`(A, A^+)`, a finite étale morphism of Huber pairs. Analyticity is necessary, since the
 target of a finite étale morphism is analytic
-(`TauCeti.AdicSpace.IsFiniteEtale.isAnalytic_target`). -/
+({name}`TauCeti.AdicSpace.IsFiniteEtale.isAnalytic_target`). -/
 theorem isFiniteEtale_id (hX : X.IsAnalytic) : IsFiniteEtale (𝟙 X) :=
   targetLocally_id fun y ↦ by
     obtain ⟨V, hV, hyV⟩ := isAnalytic_iff.mp hX y
@@ -211,25 +230,27 @@ theorem isFiniteEtale_id (hX : X.IsAnalytic) : IsFiniteEtale (𝟙 X) :=
     exact ⟨V, hyV, A, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
       inferInstance, inferInstance, S, P, hP, ⟨inferInstance, Pair.Hom.isFiniteEtale_id S⟩, eV⟩
 
-/-- **Isomorphisms onto analytic adic spaces are finite étale.** -/
+/-- *Isomorphisms onto analytic adic spaces are finite étale.* -/
 theorem isFiniteEtale_of_isIso (f : X ⟶ Y) [IsIso f] (hY : Y.IsAnalytic) : IsFiniteEtale f := by
   simpa using MorphismProperty.RespectsIso.precomp @IsFiniteEtale.{u} f (𝟙 Y)
     (isFiniteEtale_id hY)
 
-/-- **The identity of an adic space `X` is finite étale if and only if `X` is analytic.** -/
+/-- *The identity of an adic space {lean}`X` is finite étale if and only if {lean}`X` is analytic.*
+-/
 @[simp]
 theorem isFiniteEtale_id_iff {X : AdicSpace.{u}} : IsFiniteEtale (𝟙 X) ↔ X.IsAnalytic :=
   ⟨IsFiniteEtale.isAnalytic_target, isFiniteEtale_id⟩
 
-/-- **An isomorphism in `AdicSpace` is finite étale if and only if its target is analytic.** -/
+/-- *An isomorphism in {name}`AdicSpace` is finite étale if and only if its target is analytic.* -/
 theorem isFiniteEtale_iff_of_isIso (f : X ⟶ Y) [IsIso f] : IsFiniteEtale f ↔ Y.IsAnalytic :=
   ⟨IsFiniteEtale.isAnalytic_target, isFiniteEtale_of_isIso f⟩
 
-/-! ### `ofPair` charts and affinoid `comapOfPair` -/
+/-! ### {name}`ofPair` charts and affinoid {name}`comapOfPair` -/
 
 /-- A finite étale morphism of complete Hausdorff Tate sheafy Huber pairs, serving as the common
-affinoid model data for `IsFiniteEtale.OfPairChart` and
-`IsEtaleLocalDescription.AffinoidFactorization`. -/
+affinoid model data for {forward}`IsFiniteEtale.OfPairChart` and
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.Etale")}`TauCeti.AdicSpace.IsEtaleLocalDescription.AffinoidFactorization`.
+-/
 structure IsFiniteEtale.OfPairData : Type (u + 1) where
   /-- Target coefficient ring. -/
   Target : Type u
@@ -242,7 +263,8 @@ structure IsFiniteEtale.OfPairData : Type (u + 1) where
   [isTateRingTarget : IsTateRing Target]
   /-- Target Huber pair. -/
   targetPair : Pair Target
-  /-- Sheafiness of `targetPair`. -/
+  /-- Sheafiness of
+  {name (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairData.targetPair)}`targetPair`. -/
   isSheafyTarget : IsSheafyForEveryPresentation targetPair.plus
   /-- Source coefficient ring. -/
   Source : Type u
@@ -255,11 +277,13 @@ structure IsFiniteEtale.OfPairData : Type (u + 1) where
   [isTateRingSource : IsTateRing Source]
   /-- Source Huber pair. -/
   sourcePair : Pair Source
-  /-- Sheafiness of `sourcePair`. -/
+  /-- Sheafiness of
+  {name (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairData.sourcePair)}`sourcePair`. -/
   isSheafySource : IsSheafyForEveryPresentation sourcePair.plus
   /-- Underlying finite étale morphism of Huber pairs. -/
   pairHom : Pair.Hom targetPair sourcePair
-  /-- Proof that `pairHom` is finite étale. -/
+  /-- Proof that {name (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairData.pairHom)}`pairHom` is
+  finite étale. -/
   isFiniteEtale : pairHom.IsFiniteEtale
 
 attribute [instance] IsFiniteEtale.OfPairData.commRingTarget
@@ -271,30 +295,40 @@ attribute [instance] IsFiniteEtale.OfPairData.commRingTarget
   IsFiniteEtale.OfPairData.isTopologicalRingSource IsFiniteEtale.OfPairData.completeSpaceSource
   IsFiniteEtale.OfPairData.t2SpaceSource IsFiniteEtale.OfPairData.isTateRingSource
 
-/-- A local `AdicSpace.ofPair`-based chart for `IsFiniteEtale f` around `y : Y.obj`. -/
+/-- A local {name}`AdicSpace.ofPair`-based chart for {lean}`IsFiniteEtale f` around
+{lean}`y : Y.obj`. -/
 structure IsFiniteEtale.OfPairChart {X Y : AdicSpace.{u}} (f : X ⟶ Y) (y : Y.obj) :
     Type (u + 1) where
-  /-- Open neighbourhood of `y` in the target. -/
+  /-- Open neighbourhood of {lean}`y` in the target. -/
   V : Opens Y.obj
-  /-- Membership of `y` in `V`. -/
+  /-- Membership of {lean}`y` in {name (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart.V)}`V`.
+-/
   mem : y ∈ V
   /-- Underlying finite étale morphism of complete Hausdorff Tate sheafy Huber pairs. -/
   data : IsFiniteEtale.OfPairData.{u}
-  /-- Identification of `Y|_V` with `(ofPair data.targetPair data.isSheafyTarget).obj`. -/
+  /-- Identification of $`Y|_V` with the adic space
+  {name (full := TauCeti.AdicSpace.ofPair)}`ofPair` built from the target pair of
+  {name (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart.data)}`data` and its sheafiness. -/
   targetIso : Y.obj.restrict V.isOpenEmbedding ≅
     (ofPair data.targetPair data.isSheafyTarget).obj
-  /-- Identification of `X|_{f⁻¹(V)}` with `(ofPair data.sourcePair data.isSheafySource).obj`. -/
+  /-- Identification of $`X|_{f^{-1}(V)}` with the adic space
+  {name (full := TauCeti.AdicSpace.ofPair)}`ofPair` built from the source pair of
+  {name (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart.data)}`data` and its sheafiness.
+-/
   sourceIso : X.obj.restrict ((Opens.map f.hom.base).obj V).isOpenEmbedding ≅
     (ofPair data.sourcePair data.isSheafySource).obj
-  /-- Compatibility of `f` over `V` with
-  `comapOfPair data.isSheafyTarget data.isSheafySource data.pairHom`. -/
+  /-- Compatibility of {lean}`f` over
+  {name (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart.V)}`V` with the morphism
+  {name (full := TauCeti.AdicSpace.comapOfPair)}`comapOfPair` induced by the pair morphism of
+  {name (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart.data)}`data`. -/
   fac : X.obj.ofRestrict _ ≫ f.hom =
     sourceIso.hom ≫ (comapOfPair data.isSheafyTarget data.isSheafySource data.pairHom).hom ≫
       targetIso.inv ≫ Y.obj.ofRestrict _
 
-/-- Around every point `y : Y.obj`, a finite étale morphism `f : X ⟶ Y` admits an open
-neighbourhood `V` of `y` over which `f` is modelled by `AdicSpace.comapOfPair` for a finite étale
-morphism `φ : (A, A⁺) → (B, B⁺)` between complete Hausdorff Tate sheafy Huber pairs. -/
+/-- Around every point {lean}`y : Y.obj`, a finite étale morphism $`f : X \longrightarrow Y` admits
+an open neighbourhood {name (full := TauCeti.AdicSpace.IsFiniteEtale.OfPairChart.V)}`V` of {lean}`y`
+over which {lean}`f` is modelled by {name}`AdicSpace.comapOfPair` for a finite étale morphism
+$`\varphi : (A, A^+) \to (B, B^+)` between complete Hausdorff Tate sheafy Huber pairs. -/
 theorem IsFiniteEtale.exists_ofPair_chart {f : X ⟶ Y} (hf : IsFiniteEtale f) (y : Y.obj) :
     Nonempty (IsFiniteEtale.OfPairChart f y) := by
   obtain ⟨V, hy, A, _, _, _, _, _, _, _, S, P, hP, B, _, _, _, _, _, _, _, T, P', hP', φ,
@@ -340,24 +374,25 @@ theorem IsFiniteEtale.exists_ofPair_chart {f : X ⟶ Y} (hf : IsFiniteEtale f) (
   rw [hfac, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv]
   simp only [Category.assoc, ← reassoc_of% hcomp_pre]
 
-/-- Homeomorphism identifying the source chart domain `f⁻¹(c.V)` with
-`spa c.data.sourcePair.plus`. -/
+/-- Homeomorphism identifying the source chart domain $`f^{-1}(V)`, where $`V` is {lean}`c.V`, with
+{lean}`spa c.data.sourcePair.plus`. -/
 noncomputable def IsFiniteEtale.OfPairChart.sourceHomeomorph
     {f : X ⟶ Y} {y : Y.obj} (c : IsFiniteEtale.OfPairChart f y) :
     ↥((Opens.map f.hom.base).obj c.V) ≃ₜ spa c.data.sourcePair.plus :=
   (TopCat.homeoOfIso (forgetToTop.mapIso c.sourceIso)).trans
     (ofPairHomeomorph c.data.sourcePair c.data.isSheafySource)
 
-/-- Homeomorphism identifying the target chart neighbourhood `c.V` with
-`spa c.data.targetPair.plus`. -/
+/-- Homeomorphism identifying the target chart neighbourhood {lean}`c.V` with
+{lean}`spa c.data.targetPair.plus`. -/
 noncomputable def IsFiniteEtale.OfPairChart.targetHomeomorph
     {f : X ⟶ Y} {y : Y.obj} (c : IsFiniteEtale.OfPairChart f y) :
     ↥c.V ≃ₜ spa c.data.targetPair.plus :=
   (TopCat.homeoOfIso (forgetToTop.mapIso c.targetIso)).trans
     (ofPairHomeomorph c.data.targetPair c.data.isSheafyTarget)
 
-/-- On points, a finite étale chart `c` intertwines the restriction of `f` to `f⁻¹(c.V) → c.V`
-with `c.data.pairHom.spaComap` via `c.sourceHomeomorph` and `c.targetHomeomorph`. -/
+/-- On points, a finite étale chart {lean}`c` intertwines the restriction of {lean}`f` to
+$`f^{-1}(V) \to V`, where $`V` is {lean}`c.V`, with {lean}`c.data.pairHom.spaComap` via
+{lean}`c.sourceHomeomorph` and {lean}`c.targetHomeomorph`. -/
 @[simp]
 theorem IsFiniteEtale.OfPairChart.targetHomeomorph_restrictPreimage
     {f : X ⟶ Y} {y : Y.obj} (c : IsFiniteEtale.OfPairChart f y)
@@ -397,8 +432,8 @@ theorem IsFiniteEtale.OfPairChart.targetHomeomorph_restrictPreimage
       (ht.trans (hpt.trans (congrArg _ hs.symm)))).trans
     (ofPairHomeomorph_comapOfPair_apply _ _ _ _)
 
-/-- **`Spa(φ)` is finite étale for a finite étale morphism of sheafy Huber pairs** over a complete
-Hausdorff Tate ring (`AdicSpace.comapOfPair`). -/
+/-- *$`\operatorname{Spa}(\varphi)` is finite étale for a finite étale morphism of sheafy Huber
+pairs* over a complete Hausdorff Tate ring ({name}`AdicSpace.comapOfPair`). -/
 theorem isFiniteEtale_comapOfPair {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [CompleteSpace A] [T0Space A] [IsTateRing A] {B : Type u} [CommRing B]
     [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B] {S : Pair A} {T : Pair B}
@@ -425,10 +460,10 @@ theorem isFiniteEtale_comapOfPair {A : Type u} [CommRing A] [UniformSpace A] [Is
 
 /-! ### Finite fibres, empty sources, locally noetherian ascent, and clopen image -/
 
-/-- **The fibres of a finite étale morphism are finite.** Over a chart neighbourhood supplied by
-`IsFiniteEtale.exists_ofPair_chart`, the restricted map agrees under chart homeomorphisms with
-`Pair.Hom.spaComap`, whose fibres are finite
-(`TauCeti.Huber.Pair.Hom.IsFiniteEtale.finite_fibre`). -/
+/-- *The fibres of a finite étale morphism are finite.* Over a chart neighbourhood supplied by
+{name}`IsFiniteEtale.exists_ofPair_chart`, the restricted map agrees under chart homeomorphisms with
+{name}`Pair.Hom.spaComap`, whose fibres are finite
+({name}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.finite_fibre`). -/
 theorem IsFiniteEtale.finite_preimage_singleton {f : X ⟶ Y} (hf : IsFiniteEtale f) (y : Y.obj) :
     (f.hom.base ⁻¹' {y}).Finite := by
   obtain ⟨c⟩ := hf.exists_ofPair_chart y
@@ -485,7 +520,7 @@ private theorem isFiniteEtale_of_isEmpty_of_isTateAffinoid (f : X ⟶ Y) [IsEmpt
   exact MorphismProperty.RespectsIso.precomp @IsFiniteEtale.{u} _ _
     (MorphismProperty.RespectsIso.postcomp @IsFiniteEtale.{u} _ _ hbase)
 
-/-- **Every morphism from an empty adic space into an analytic adic space is finite étale.** -/
+/-- *Every morphism from an empty adic space into an analytic adic space is finite étale.* -/
 theorem IsFiniteEtale.of_isEmpty (f : X ⟶ Y) [IsEmpty X.obj] (hY : Y.IsAnalytic) :
     IsFiniteEtale f := by
   -- Cover `Y` by Tate affinoid opens; over each, both the restriction of `f` and the map from
@@ -503,13 +538,13 @@ theorem IsFiniteEtale.of_isEmpty (f : X ⟶ Y) [IsEmpty X.obj] (hY : Y.IsAnalyti
       (Y := ⟨_, isAdic_restrict V.val.isOpenEmbedding Y.property⟩)
       (ObjectProperty.homMk (f.hom.restrictPreimage V.val)) V.property
 
-/-- **A morphism from an empty adic space into `Y` is finite étale if and only if `Y` is
-analytic.** -/
+/-- *A morphism from an empty adic space into {lean}`Y` is finite étale if and only if {lean}`Y` is
+analytic.* -/
 theorem isFiniteEtale_iff_of_isEmpty (f : X ⟶ Y) [IsEmpty X.obj] :
     IsFiniteEtale f ↔ Y.IsAnalytic :=
   ⟨IsFiniteEtale.isAnalytic_target, IsFiniteEtale.of_isEmpty f⟩
 
-/-- **Locally noetherian analytic structure ascends along finite étale morphisms.** -/
+/-- *Locally noetherian analytic structure ascends along finite étale morphisms.* -/
 theorem IsFiniteEtale.isLocallyNoetherianAnalytic_source {f : X ⟶ Y} (hf : IsFiniteEtale f)
     (hY : Y.IsLocallyNoetherianAnalytic) : X.IsLocallyNoetherianAnalytic :=
   isLocallyNoetherianAnalytic_iff.mpr
@@ -517,7 +552,7 @@ theorem IsFiniteEtale.isLocallyNoetherianAnalytic_source {f : X ⟶ Y} (hf : IsF
         hf.isFinite.locallyOfFiniteType.locallyOfWeaklyFiniteType,
       hf.isAnalytic_source⟩
 
-/-- **The image of a finite étale morphism of adic spaces is clopen.** -/
+/-- *The image of a finite étale morphism of adic spaces is clopen.* -/
 theorem IsFiniteEtale.isClopen_range {f : X ⟶ Y} (hf : IsFiniteEtale f) :
     IsClopen (Set.range f.hom.base) := by
   have hlocal (y : Y.obj) : ∃ V : Opens Y.obj,
@@ -540,7 +575,7 @@ theorem IsFiniteEtale.isClopen_range {f : X ⟶ Y} (hf : IsFiniteEtale f) :
   exact ⟨hcov.isClosed_iff_coe_preimage.mpr fun y ↦ (hcl y).1,
     hcov.isOpen_iff_coe_preimage.mpr fun y ↦ (hcl y).2⟩
 
-/-- **A finite étale morphism from a nonempty source into a preconnected target is surjective.** -/
+/-- *A finite étale morphism from a nonempty source into a preconnected target is surjective.* -/
 theorem IsFiniteEtale.surjective_of_nonempty_of_preconnectedSpace {f : X ⟶ Y}
     (hf : IsFiniteEtale f) [Nonempty X.obj] [PreconnectedSpace Y.obj] :
     Function.Surjective f.hom.base :=

@@ -7,53 +7,57 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyNoetherian
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.StronglySheafy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally strongly sheafy adic spaces
 
-An adic space is *locally strongly sheafy* (`TauCeti.AdicSpace.IsLocallyStronglySheafy`) when every
-point has an open Tate affinoid neighbourhood `Spa(A, A⁺)` whose coordinate ring `A` is a complete
-Hausdorff strongly sheafy Tate ring (`TauCeti.PreAdicSpace.stronglySheafyAffinoidOpens`,
-Hansen–Kedlaya, Definition 4.1), so that its coordinate ring remains sheafy under restricted
-power-series extensions.
+An adic space is _locally strongly sheafy_ ({forward}`TauCeti.AdicSpace.IsLocallyStronglySheafy`)
+when every point has an open Tate affinoid neighbourhood $`\operatorname{Spa}(A, A^+)` whose
+coordinate ring $`A` is a complete Hausdorff strongly sheafy Tate ring
+({forward}`TauCeti.PreAdicSpace.stronglySheafyAffinoidOpens`, Hansen–Kedlaya, Definition 4.1), so
+that its coordinate ring remains sheafy under restricted power-series extensions.
 
 Since strongly noetherian Tate rings are strongly sheafy
-(`TauCeti.Huber.IsStronglySheafy.of_isStronglyNoetherian`), every strongly noetherian Tate affinoid
-is a strongly sheafy Tate affinoid and every locally noetherian analytic adic space
-(`TauCeti.AdicSpace.IsLocallyNoetherianAnalytic`) is locally strongly sheafy
-(`TauCeti.AdicSpace.IsLocallyNoetherianAnalytic.isLocallyStronglySheafy`). Conversely, every locally
-strongly sheafy adic space is analytic (`TauCeti.AdicSpace.IsLocallyStronglySheafy.isAnalytic`).
-Moreover, by complete-model invariance
-(`TauCeti.PreAdicSpace.isStronglySheafyAffinoid_presentationLimitPreAdicSpace`), for any strongly
-sheafy Tate Huber pair `(A, A⁺)` (without completeness or Hausdorffness hypotheses on `A`),
-`Spa(A, A⁺)` is an adic space and is locally strongly sheafy
-(`TauCeti.AdicSpace.IsLocallyStronglySheafy.spa`).
+({name}`TauCeti.Huber.IsStronglySheafy.of_isStronglyNoetherian`), every strongly noetherian Tate
+affinoid is a strongly sheafy Tate affinoid and every locally noetherian analytic adic space
+({name}`TauCeti.AdicSpace.IsLocallyNoetherianAnalytic`) is locally strongly sheafy
+({forward}`TauCeti.AdicSpace.IsLocallyNoetherianAnalytic.isLocallyStronglySheafy`). Conversely,
+every locally strongly sheafy adic space is analytic
+({forward}`TauCeti.AdicSpace.IsLocallyStronglySheafy.isAnalytic`). Moreover, by complete-model
+invariance ({forward}`TauCeti.PreAdicSpace.isStronglySheafyAffinoid_presentationLimitPreAdicSpace`),
+for any strongly sheafy Tate Huber pair $`(A, A^+)` (without completeness or Hausdorffness
+hypotheses on $`A`), $`\operatorname{Spa}(A, A^+)` is an adic space and is locally strongly sheafy
+({forward}`TauCeti.AdicSpace.IsLocallyStronglySheafy.spa`).
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.isStronglySheafyAffinoid`,
-  `TauCeti.PreAdicSpace.stronglySheafyAffinoidOpens`: strongly sheafy Tate affinoids and open
-  subspaces.
-* `TauCeti.AdicSpace.IsLocallyStronglySheafy`: locally strongly sheafy analytic adic spaces.
+* {forward}`TauCeti.PreAdicSpace.isStronglySheafyAffinoid`,
+  {forward}`TauCeti.PreAdicSpace.stronglySheafyAffinoidOpens`: strongly sheafy Tate affinoids and
+  open subspaces.
+* {forward}`TauCeti.AdicSpace.IsLocallyStronglySheafy`: locally strongly sheafy analytic adic
+  spaces.
 
 ## Main results
 
-* `TauCeti.PreAdicSpace.isStronglySheafyAffinoid_presentationLimitPreAdicSpace`: for any strongly
-  sheafy Tate Huber pair `(A, A⁺)`, `Spa(A, A⁺)` is a strongly sheafy Tate affinoid, without
-  completeness or Hausdorffness hypotheses on `A`.
-* `TauCeti.AdicSpace.IsLocallyNoetherianAnalytic.isLocallyStronglySheafy`: locally noetherian
-  analytic adic spaces are locally strongly sheafy.
-* `TauCeti.AdicSpace.IsLocallyStronglySheafy.isAnalytic`: locally strongly sheafy adic spaces are
-  analytic.
-* `TauCeti.AdicSpace.IsLocallyStronglySheafy.spa`: for any strongly sheafy Tate Huber pair
-  `(A, A⁺)`, `Spa(A, A⁺)` is locally strongly sheafy, without completeness or Hausdorffness
-  hypotheses on `A`.
+* {forward}`TauCeti.PreAdicSpace.isStronglySheafyAffinoid_presentationLimitPreAdicSpace`: for any
+  strongly sheafy Tate Huber pair $`(A, A^+)`, $`\operatorname{Spa}(A, A^+)` is a strongly sheafy
+  Tate affinoid, without completeness or Hausdorffness hypotheses on $`A`.
+* {forward}`TauCeti.AdicSpace.IsLocallyNoetherianAnalytic.isLocallyStronglySheafy`: locally
+  noetherian analytic adic spaces are locally strongly sheafy.
+* {forward}`TauCeti.AdicSpace.IsLocallyStronglySheafy.isAnalytic`: locally strongly sheafy adic
+  spaces are analytic.
+* {forward}`TauCeti.AdicSpace.IsLocallyStronglySheafy.spa`: for any strongly sheafy Tate Huber pair
+  $`(A, A^+)`, $`\operatorname{Spa}(A, A^+)` is locally strongly sheafy, without completeness or
+  Hausdorffness hypotheses on $`A`.
 
 ## References
 
-* [D. Hansen and K. S. Kedlaya, *Sheafiness criteria for Huber rings*], §4, Definition 4.1.
-* [K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*], §8.2, Remark 8.2.18.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Definition 8.26 and
+* \[D. Hansen and K. S. Kedlaya, _Sheafiness criteria for Huber rings_\], §4, Definition 4.1.
+* \[K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_\], §8.2, Remark 8.2.18.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Definition 8.26 and
   Corollary 8.35.
 -/
 
@@ -71,9 +75,10 @@ universe u
 
 namespace PreAdicSpace
 
-/-- An object of `𝒱^pre` is a *strongly sheafy Tate affinoid* when it is isomorphic to the
-presentation-limit pre-adic space `Spa(A, A⁺)` of a complete Hausdorff Tate Huber pair `(A, A⁺)`
-whose ring `A` is strongly sheafy (`TauCeti.Huber.IsStronglySheafy`). -/
+/-- An object of $`\mathcal{V}^{\mathrm{pre}}` is a _strongly sheafy Tate affinoid_ when it is
+isomorphic to the presentation-limit pre-adic space $`\operatorname{Spa}(A, A^+)` of a complete
+Hausdorff Tate Huber pair $`(A, A^+)` whose ring $`A` is strongly sheafy
+({name}`TauCeti.Huber.IsStronglySheafy`). -/
 def isStronglySheafyAffinoid : ObjectProperty PreAdicSpace.{u} := fun X ↦
   ∃ (A : Type u) (_ : CommRing A) (_ : UniformSpace A) (_ : IsUniformAddGroup A)
     (_ : IsTopologicalRing A) (_ : CompleteSpace A) (_ : T2Space A) (_ : IsTateRing A)
@@ -82,7 +87,7 @@ def isStronglySheafyAffinoid : ObjectProperty PreAdicSpace.{u} := fun X ↦
     Nonempty (X ≅ presentationLimitPreAdicSpace P S.plus
       S.isRingOfIntegralElements.isPowerBounded_of_mem hP)
 
-/-- Unfolding lemma for `TauCeti.PreAdicSpace.isStronglySheafyAffinoid`. -/
+/-- Unfolding lemma for {name}`TauCeti.PreAdicSpace.isStronglySheafyAffinoid`. -/
 theorem isStronglySheafyAffinoid_iff (X : PreAdicSpace.{u}) :
     isStronglySheafyAffinoid X ↔
       ∃ (A : Type u) (_ : CommRing A) (_ : UniformSpace A) (_ : IsUniformAddGroup A)
@@ -93,7 +98,8 @@ theorem isStronglySheafyAffinoid_iff (X : PreAdicSpace.{u}) :
           S.isRingOfIntegralElements.isPowerBounded_of_mem hP) :=
   (Iff.rfl)
 
-/-- Being a strongly sheafy Tate affinoid is invariant under isomorphism in `𝒱^pre`. -/
+/-- Being a strongly sheafy Tate affinoid is invariant under isomorphism in
+$`\mathcal{V}^{\mathrm{pre}}`. -/
 instance isStronglySheafyAffinoid.instIsClosedUnderIsomorphisms :
     isStronglySheafyAffinoid.{u}.IsClosedUnderIsomorphisms where
   of_iso e := fun ⟨A, iA, uA, hgA, htA, hcA, h2A, hA, hssA, S, P, hP, ⟨e'⟩⟩ ↦
@@ -112,7 +118,7 @@ theorem isStronglySheafyAffinoid.isAffinoid {X : PreAdicSpace.{u}}
   hX.isTateAffinoid.isAffinoid
 
 /-- A strongly noetherian Tate affinoid is a strongly sheafy Tate affinoid
-(`TauCeti.Huber.IsStronglySheafy.of_isStronglyNoetherian`). -/
+({name}`TauCeti.Huber.IsStronglySheafy.of_isStronglyNoetherian`). -/
 theorem isStronglyNoetherianAffinoid.isStronglySheafyAffinoid {X : PreAdicSpace.{u}}
     (hX : isStronglyNoetherianAffinoid X) : isStronglySheafyAffinoid X := by
   obtain ⟨A, _, _, _, _, _, _, _, _, S, P, hP, e⟩ := (isStronglyNoetherianAffinoid_iff X).mp hX
@@ -128,9 +134,9 @@ private theorem isStronglySheafyAffinoid_presentationLimitPreAdicSpace_of_comple
   ⟨A, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, hA, S, P, hP, ⟨Iso.refl _⟩⟩
 
-/-- **Complete-model invariance for strongly sheafy Tate pairs**: the presentation-limit pre-adic
-space of any strongly sheafy Tate Huber pair `(A, A⁺)` is a strongly sheafy Tate affinoid, without
-completeness or Hausdorffness hypotheses on `A`. -/
+/-- *Complete-model invariance for strongly sheafy Tate pairs*: the presentation-limit pre-adic
+space of any strongly sheafy Tate Huber pair $`(A, A^+)` is a strongly sheafy Tate affinoid, without
+completeness or Hausdorffness hypotheses on {lean}`A`. -/
 theorem isStronglySheafyAffinoid_presentationLimitPreAdicSpace {A : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A] (hA : IsStronglySheafy A)
     (S : Pair A) (P : PairOfDefinition A) (hP : P.ringOfDefinition ≤ S.plus) :
@@ -158,8 +164,9 @@ theorem isStronglySheafyAffinoid_presentationLimitPreAdicSpace {A : Type u} [Com
 
 variable (X : PreAdicSpace.{u})
 
-/-- The *open strongly sheafy Tate affinoids* of an object `X` of `𝒱^pre`: the opens `U` such that
-`X` restricted to `U` is a strongly sheafy Tate affinoid. -/
+/-- The _open strongly sheafy Tate affinoids_ of an object {lean}`X` of
+$`\mathcal{V}^{\mathrm{pre}}`: the opens $`U` such that {lean}`X` restricted to $`U` is a strongly
+sheafy Tate affinoid. -/
 abbrev stronglySheafyAffinoidOpens : Set (Opens X) :=
   X.propOpens isStronglySheafyAffinoid
 
@@ -183,22 +190,22 @@ namespace AdicSpace
 
 open PreAdicSpace
 
-/-- **Locally strongly sheafy analytic adic spaces** (Hansen–Kedlaya, §4): an adic space `X` is
-*locally strongly sheafy* when every point has an open strongly sheafy Tate affinoid neighbourhood,
-that is, an open `U` with `X|_U ≅ Spa(A, A⁺)` for a complete Hausdorff Tate Huber pair `(A, A⁺)`
-with `A` strongly sheafy. -/
+/-- *Locally strongly sheafy analytic adic spaces* (Hansen–Kedlaya, §4): an adic space {lean}`X` is
+_locally strongly sheafy_ when every point has an open strongly sheafy Tate affinoid neighbourhood,
+that is, an open $`U` with $`X|_U \cong \operatorname{Spa}(A, A^+)` for a complete Hausdorff Tate
+Huber pair $`(A, A^+)` with $`A` strongly sheafy. -/
 def IsLocallyStronglySheafy (X : AdicSpace.{u}) : Prop :=
   ∀ x : X.obj, ∃ U ∈ X.obj.stronglySheafyAffinoidOpens, x ∈ U
 
 variable {X Y : AdicSpace.{u}}
 
-/-- Unfolding lemma for `TauCeti.AdicSpace.IsLocallyStronglySheafy`. -/
+/-- Unfolding lemma for {name}`TauCeti.AdicSpace.IsLocallyStronglySheafy`. -/
 theorem isLocallyStronglySheafy_iff :
     X.IsLocallyStronglySheafy ↔ ∀ x : X.obj, ∃ U ∈ X.obj.stronglySheafyAffinoidOpens, x ∈ U :=
   (Iff.rfl)
 
-/-- **Locally noetherian analytic adic spaces are locally strongly sheafy**: every strongly
-noetherian Tate ring is strongly sheafy (`TauCeti.Huber.IsStronglySheafy.of_isStronglyNoetherian`).
+/-- *Locally noetherian analytic adic spaces are locally strongly sheafy*: every strongly noetherian
+Tate ring is strongly sheafy ({name}`TauCeti.Huber.IsStronglySheafy.of_isStronglyNoetherian`).
 -/
 theorem IsLocallyNoetherianAnalytic.isLocallyStronglySheafy
     (h : X.IsLocallyNoetherianAnalytic) : X.IsLocallyStronglySheafy :=
@@ -225,8 +232,8 @@ theorem isLocallyStronglySheafy_of_isEmpty (X : AdicSpace.{u}) [IsEmpty X.obj] :
     X.IsLocallyStronglySheafy :=
   fun x ↦ IsEmpty.elim ‹IsEmpty X.obj› x
 
-/-- **`Spa(A, A⁺)` is locally strongly sheafy** for every strongly sheafy Tate Huber pair
-`(A, A⁺)`. Neither completeness nor Hausdorffness of `A` is required. -/
+/-- *$`\operatorname{Spa}(A, A^+)` is locally strongly sheafy* for every strongly sheafy Tate Huber
+pair $`(A, A^+)`. Neither completeness nor Hausdorffness of {lean}`A` is required. -/
 theorem IsLocallyStronglySheafy.spa {A : Type u} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsTateRing A] (hA : IsStronglySheafy A) (S : Pair A)
     (P : PairOfDefinition A) (hP : P.ringOfDefinition ≤ S.plus) :

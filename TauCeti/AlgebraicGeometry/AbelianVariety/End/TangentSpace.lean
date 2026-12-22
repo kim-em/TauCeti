@@ -10,44 +10,59 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Coefficient
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.TangentSpace
 public import Mathlib.RingTheory.TensorProduct.Basic
 import TauCeti.LinearAlgebra.Dimension.DivisionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of endomorphisms on the tangent space
 
-An endomorphism of an abelian variety `A` over a field `K` acts on the tangent space `T₀A` at the
-identity through its differential. Since the differential is additive
-(`AbelianVariety.tangentSpaceMap_mul`) and turns composition into composition, this is a ring
-homomorphism `End A →+* Module.End K T₀A`, which extends `K`-linearly to the algebra
-`K ⊗[ℤ] End A` of endomorphisms with coefficients in `K`. For `K = ℚ` that algebra is the rational
-endomorphism algebra `End0 A = ℚ ⊗[ℤ] End A`, so endomorphisms up to isogeny act on `T₀A`. More
-generally, homomorphisms `A ⟶ B` with coefficients in `K` act as `K`-linear maps `T₀A → T₀B`,
-compatibly with composition, so that intertwining relations between them can be read on tangent
-spaces.
+An endomorphism of an abelian variety $`A` over a field $`K` acts on the tangent space $`T_0A` at
+the identity through its differential. Since the differential is additive
+({name (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_mul)}`AbelianVariety.tangentSpaceMap_mul`)
+and turns composition into composition, this is a ring homomorphism from $`\operatorname{End} A` to
+the $`K`-linear endomorphisms $`\operatorname{End}_K(T_0A)` of $`T_0A`, which extends $`K`-linearly
+to the algebra $`K \otimes_{\mathbb{Z}} \operatorname{End} A` of endomorphisms with coefficients in
+$`K`. For $`K = \mathbb{Q}` that algebra is the rational endomorphism algebra
+$`\operatorname{End}^0 A = \mathbb{Q} \otimes_{\mathbb{Z}} \operatorname{End} A`, so endomorphisms
+up to isogeny act on $`T_0A`. More generally, homomorphisms $`A \longrightarrow B` with coefficients
+in $`K` act as $`K`-linear maps $`T_0A \to T_0B`, compatibly with composition, so that intertwining
+relations between them can be read on tangent spaces.
 
-Consequently `T₀A` is a module over every division `K`-algebra `D` acting unitally through
-`K ⊗[ℤ] End A`, and the tower law shows that the `K`-dimension of `D` divides the dimension of
-`T₀A`, which is the dimension of `A` (`AbelianVariety.finrank_tangentSpace_eq_dim`); the linear
-algebra is `AlgHom.finrank_dvd_finrank`. Over `ℚ` this
-says that the degree of a division algebra acting on `A` up to isogeny divides `dim A`. In
-characteristic `p` the rational algebra `End0 A` cannot act on the nonzero `K`-vector space `T₀A`,
-since `p` is zero there, and the statement concerns `K ⊗[ℤ] End A` instead.
+Consequently $`T_0A` is a module over every division $`K`-algebra $`D` acting unitally through
+$`K \otimes_{\mathbb{Z}} \operatorname{End} A`, and the tower law shows that the $`K`-dimension of
+$`D` divides the dimension of $`T_0A`, which is the dimension of $`A`
+({name (full := TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_dim)}`AbelianVariety.finrank_tangentSpace_eq_dim`);
+the linear algebra is {name}`AlgHom.finrank_dvd_finrank`. Over $`\mathbb{Q}` this says that the
+degree of a division algebra acting on $`A` up to isogeny divides $`\dim A`. In characteristic $`p`
+the rational algebra $`\operatorname{End}^0 A` cannot act on the nonzero $`K`-vector space $`T_0A`,
+since $`p` is zero there, and the statement concerns $`K \otimes_{\mathbb{Z}} \operatorname{End} A`
+instead.
 
 ## Main declarations
 
-* `AbelianVariety.tangentSpaceMap_mulBy`: `[n]` acts on the tangent space as `n`.
-* `AbelianVariety.End.tangentSpaceRingHom`: the ring homomorphism `End A →+* Module.End K T₀A`.
-* `AbelianVariety.End.tangentSpaceAlgHom`: its `K`-linear extension
-  `K ⊗[ℤ] End A →ₐ[K] Module.End K T₀A`.
-* `AbelianVariety.CoefficientHom.tangentSpaceMap`: the `K`-linear extension
-  `CoefficientHom K A B →ₗ[K] (T₀A →ₗ[K] T₀B)` of the differential, which turns composition into
-  composition (`AbelianVariety.CoefficientHom.tangentSpaceMap_comp`) and agrees with
-  `AbelianVariety.End.tangentSpaceAlgHom` on endomorphisms.
-* `AbelianVariety.finrank_dvd_finrank_tangentSpace`: if a division `K`-algebra `D` maps unitally to
-  `K ⊗[ℤ] End A`, then `dim_K D` divides `dim_K T₀A`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_mulBy)}`AbelianVariety.tangentSpaceMap_mulBy`:
+  $`[n]` acts on the tangent space as $`n`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.tangentSpaceRingHom)}`AbelianVariety.End.tangentSpaceRingHom`:
+  the ring homomorphism from $`\operatorname{End} A` to the $`K`-linear endomorphisms
+  $`\operatorname{End}_K(T_0A)` of $`T_0A`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.tangentSpaceAlgHom)}`AbelianVariety.End.tangentSpaceAlgHom`:
+  its $`K`-linear extension (a $`K`-algebra homomorphism from
+  $`K \otimes_{\mathbb{Z}} \operatorname{End} A` to $`\operatorname{End}_K(T_0A)`).
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom.tangentSpaceMap)}`AbelianVariety.CoefficientHom.tangentSpaceMap`:
+  the $`K`-linear extension (a $`K`-linear map from $`\operatorname{CoefficientHom}(K, A, B)` to the
+  $`K`-linear maps $`T_0A \to T_0B`) of the differential, which turns composition into composition
+  ({forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom.tangentSpaceMap_comp)}`AbelianVariety.CoefficientHom.tangentSpaceMap_comp`)
+  and agrees with
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.tangentSpaceAlgHom)}`AbelianVariety.End.tangentSpaceAlgHom`
+  on endomorphisms.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.finrank_dvd_finrank_tangentSpace)}`AbelianVariety.finrank_dvd_finrank_tangentSpace`:
+  if a division $`K`-algebra $`D` maps unitally to $`K \otimes_{\mathbb{Z}} \operatorname{End} A`,
+  then $`\dim_K D` divides $`\dim_K T_0A`.
 
 ## References
 
-* K. A. Ribet, *Abelian varieties over ℚ and modular forms*, §2.
+* K. A. Ribet, _Abelian varieties over ℚ and modular forms_, §2.
 -/
 
 public section
@@ -64,13 +79,14 @@ namespace AbelianVariety
 
 variable {K : Type u} [Field K]
 
-/-- Multiplication by `n` acts on the tangent space at the identity as multiplication by `n`. -/
+/-- Multiplication by {lean}`n` acts on the tangent space at the identity as multiplication by
+{lean}`n`. -/
 @[simp]
 lemma tangentSpaceMap_mulBy (A : AbelianVariety K) (n : ℤ) :
     tangentSpaceMap (mulBy A n) = n • LinearMap.id := by
   rw [mulBy_eq_zpow, tangentSpaceMap_zpow, tangentSpaceMap_id]
 
-/-- Multiplication by `n` sends a tangent vector `v` at the identity to `n • v`. -/
+/-- Multiplication by {lean}`n` sends a tangent vector {lean}`v` at the identity to $`n \cdot v`. -/
 lemma tangentSpaceMap_mulBy_apply (A : AbelianVariety K) (n : ℤ) (v : A.TangentSpace) :
     tangentSpaceMap (mulBy A n) v = n • v := by
   rw [tangentSpaceMap_mulBy, LinearMap.smul_apply, LinearMap.id_apply]
@@ -93,15 +109,16 @@ lemma tangentSpaceRingHom_apply (A : AbelianVariety K) (x : End A) :
     tangentSpaceRingHom A x = tangentSpaceMap (toHom x) :=
   (rfl)
 
-/-- The `K`-linear extension of the action of the endomorphism ring on the tangent space to the
-endomorphisms with coefficients in `K`. For `K = ℚ` this is the action of the rational
-endomorphism algebra `End0 A = ℚ ⊗[ℤ] End A`. -/
+/-- The {lean}`K`-linear extension of the action of the endomorphism ring on the tangent space to
+the endomorphisms with coefficients in {lean}`K`. For $`K = \mathbb{Q}` this is the action of the
+rational endomorphism algebra {lean}`End0 A = ℚ ⊗[ℤ] End A`. -/
 noncomputable def tangentSpaceAlgHom (A : AbelianVariety K) :
     K ⊗[ℤ] End A →ₐ[K] Module.End K A.TangentSpace :=
   AlgHom.liftEquiv ℤ K (End A) (Module.End K A.TangentSpace)
     (tangentSpaceRingHom A).toIntAlgHom
 
-/-- The pure tensor `k ⊗ x` acts on the tangent space as `k` times the differential of `x`. -/
+/-- The pure tensor $`k \otimes x` acts on the tangent space as {lean}`k` times the differential of
+{lean}`x`. -/
 @[simp]
 lemma tangentSpaceAlgHom_tmul (A : AbelianVariety K) (k : K) (x : End A) :
     tangentSpaceAlgHom A (k ⊗ₜ x) = k • tangentSpaceMap (toHom x) :=
@@ -115,13 +132,14 @@ open scoped Hom
 
 variable {A B C : AbelianVariety K}
 
-/-- A homomorphism with coefficients in `K` acts on the tangent spaces at the identity through the
-`K`-linear extension of the differential. -/
+/-- A homomorphism with coefficients in {lean}`K` acts on the tangent spaces at the identity through
+the {lean}`K`-linear extension of the differential. -/
 noncomputable def tangentSpaceMap :
     CoefficientHom K A B →ₗ[K] A.TangentSpace →ₗ[K] B.TangentSpace :=
   (tangentSpaceMapAddHom A B).toIntLinearMap.liftBaseChange K
 
-/-- The pure tensor `k ⊗ f` acts on tangent spaces as `k` times the differential of `f`. -/
+/-- The pure tensor $`k \otimes f` acts on tangent spaces as {lean}`k` times the differential of
+{lean}`f`. -/
 @[simp]
 lemma tangentSpaceMap_tmul (k : K) (f : A ⟶ B) :
     tangentSpaceMap (k ⊗ₜ[ℤ] Additive.ofMul f) = k • AbelianVariety.tangentSpaceMap f := by
@@ -157,8 +175,8 @@ lemma tangentSpaceMap_comp (f : CoefficientHom K A B) (g : CoefficientHom K B C)
         AbelianVariety.tangentSpaceMap_comp, LinearMap.smul_comp, LinearMap.comp_smul, smul_smul,
         mul_comm]
 
-/-- An endomorphism with coefficients in `K` acts on the tangent space as the corresponding
-element of `K ⊗[ℤ] End A` does under `End.tangentSpaceAlgHom`. -/
+/-- An endomorphism with coefficients in {lean}`K` acts on the tangent space as the corresponding
+element of {lean}`K ⊗[ℤ] End A` does under {name}`End.tangentSpaceAlgHom`. -/
 @[simp]
 lemma tangentSpaceMap_endEquiv_symm (α : K ⊗[ℤ] End A) :
     tangentSpaceMap ((endEquiv K A).symm α) = End.tangentSpaceAlgHom A α := by
@@ -171,10 +189,12 @@ lemma tangentSpaceMap_endEquiv_symm (α : K ⊗[ℤ] End A) :
 
 end CoefficientHom
 
-/-- **The dimension of an acting division algebra divides the dimension of the tangent space.**
-If a division `K`-algebra `D` maps unitally into the endomorphisms of `A` with coefficients in
-`K`, then `dim_K D` divides `dim_K T₀A`, which is `dim A` by `finrank_tangentSpace_eq_dim`. For
-`K = ℚ` the map is a unital action `D →ₐ[ℚ] End0 A` of `D` by endomorphisms up to isogeny. -/
+/-- *The dimension of an acting division algebra divides the dimension of the tangent space.* If a
+division {lean}`K`-algebra {lean}`D` maps unitally into the endomorphisms of {lean}`A` with
+coefficients in {lean}`K`, then $`\dim_K D` divides $`\dim_K T_0A`, which is {lean}`dim A` by
+{name}`finrank_tangentSpace_eq_dim`. For $`K = \mathbb{Q}` the map is a unital action (a
+$`\mathbb{Q}`-algebra homomorphism from $`D` to $`\operatorname{End}^0 A`) of {lean}`D` by
+endomorphisms up to isogeny. -/
 theorem finrank_dvd_finrank_tangentSpace (A : AbelianVariety K) {D : Type*} [DivisionRing D]
     [Algebra K D] (ι : D →ₐ[K] K ⊗[ℤ] End A) :
     Module.finrank K D ∣ Module.finrank K A.TangentSpace :=

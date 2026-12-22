@@ -7,30 +7,37 @@ module
 
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Basic
 public import TauCeti.AlgebraicGeometry.Rigidity.GroupScheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of abelian varieties preserving the identity are homomorphisms
 
-A morphism `f : A.toOver ⟶ B.toOver` of the underlying schemes over `Spec K` that sends the
-identity of `A` to the identity of `B` is automatically a homomorphism of group schemes
-(`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom`, proved in
-`TauCeti.AlgebraicGeometry.Rigidity.GroupScheme` as a specialization of the relative theorem over an
-arbitrary base scheme).
+A morphism $`f : A \longrightarrow B` of the underlying schemes over $`\operatorname{Spec} K` that
+sends the identity of $`A` to the identity of $`B` is automatically a homomorphism of group schemes
+({name}`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom`, proved in
+{module}`TauCeti.AlgebraicGeometry.Rigidity.GroupScheme` as a specialization of the relative theorem
+over an arbitrary base scheme).
 
-Consequently the homomorphisms `A ⟶ B` of abelian varieties are exactly the pointed morphisms
-`A.toOver ⟶ B.toOver` over `Spec K`. This is how morphisms of abelian varieties arise in
-practice, for instance from the universal property of the Jacobian, where a morphism of schemes
-is produced first and only then recognised as a homomorphism.
+Consequently the homomorphisms $`A \longrightarrow B` of abelian varieties are exactly the pointed
+morphisms from {name}`TauCeti.AlgebraicGeometry.AbelianVariety.toOver` of $`A` to
+{name}`TauCeti.AlgebraicGeometry.AbelianVariety.toOver` of $`B` over $`\operatorname{Spec} K`. This
+is how morphisms of abelian varieties arise in practice, for instance from the universal property of
+the Jacobian, where a morphism of schemes is produced first and only then recognised as a
+homomorphism.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.AbelianVariety.Hom.equivPointed`: homomorphisms `A ⟶ B` are
-  equivalent to the morphisms `A.toOver ⟶ B.toOver` preserving the identity.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianVariety.Hom.equivPointed`: homomorphisms
+  $`A \longrightarrow B` are equivalent to the morphisms from
+  {name}`TauCeti.AlgebraicGeometry.AbelianVariety.toOver` of $`A` to
+  {name}`TauCeti.AlgebraicGeometry.AbelianVariety.toOver` of $`B` preserving the identity.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, Section 4, Corollary 1 to the rigidity lemma.
-* J. S. Milne, *Abelian Varieties*, Corollary 1.2.
+* D. Mumford, _Abelian Varieties_, Section 4, Corollary 1 to the rigidity lemma.
+* J. S. Milne, _Abelian Varieties_, Corollary 1.2.
 -/
 
 public section
@@ -54,7 +61,7 @@ namespace AbelianVariety
 namespace Hom
 
 /-- Homomorphisms of abelian varieties are exactly the morphisms of the underlying schemes over
-`Spec K` preserving the identity. -/
+$`\operatorname{Spec} K` preserving the identity. -/
 noncomputable def equivPointed (A B : AbelianVariety K) :
     (A ⟶ B) ≃ {f : A.toOver ⟶ B.toOver // η[A.toOver] ≫ f = η[B.toOver]} where
   toFun f := ⟨toOverHom f, one_hom f⟩
@@ -63,7 +70,7 @@ noncomputable def equivPointed (A B : AbelianVariety K) :
   right_inv _ := Subtype.ext (toOverHom_mk' _ _ _)
 
 /-- The homomorphism attached to a pointed morphism has that morphism as its morphism over
-`Spec K`. -/
+$`\operatorname{Spec} K`. -/
 @[simp]
 lemma toOverHom_equivPointed_symm_apply {A B : AbelianVariety K}
     (f : {f : A.toOver ⟶ B.toOver // η[A.toOver] ≫ f = η[B.toOver]}) :
@@ -72,7 +79,7 @@ lemma toOverHom_equivPointed_symm_apply {A B : AbelianVariety K}
 
 end Hom
 
-/-- The pointed morphism underlying a homomorphism is its morphism over `Spec K`. -/
+/-- The pointed morphism underlying a homomorphism is its morphism over $`\operatorname{Spec} K`. -/
 @[simp]
 lemma coe_equivPointed_apply {A B : AbelianVariety K} (f : A ⟶ B) :
     (Hom.equivPointed A B f : A.toOver ⟶ B.toOver) = Hom.toOverHom f :=

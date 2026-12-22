@@ -10,42 +10,54 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 public import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
 public import TauCeti.AlgebraicGeometry.TangentSpace.Basic
 public import TauCeti.RingTheory.Ideal.Cotangent.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent space of an abelian variety at the identity
 
-The identity of an abelian variety `A/K` is a section `Spec K ⟶ A` of its structure morphism, so
-the residue field `κ(0)` at the identity point is canonically the ground field; that
-identification is `AbelianVariety.zeroResidueFieldRingEquiv`, built in
-`TauCeti.AlgebraicGeometry.AbelianVariety.Basic`. It must be made explicit, because `κ(0)` and `K`
-are not definitionally equal.
+The identity of an abelian variety $`A/K` is a section $`\operatorname{Spec} K \longrightarrow A` of
+its structure morphism, so the residue field $`\kappa(0)` at the identity point is canonically the
+ground field; that identification is
+{name (full := TauCeti.AlgebraicGeometry.AbelianVariety.zeroResidueFieldRingEquiv)}`AbelianVariety.zeroResidueFieldRingEquiv`,
+built in {module}`TauCeti.AlgebraicGeometry.AbelianVariety.Basic`. It must be made explicit, because
+$`\kappa(0)` and $`K` are not definitionally equal.
 
 This file uses it to regard the Zariski tangent space at the identity as a vector space over the
-ground field, and computes its dimension: it is the dimension of the abelian variety. Indeed `A`
-is smooth over `K`, so its local ring at the identity is regular and its cotangent space
-`𝔪₀ / 𝔪₀²` has dimension the Krull dimension of that local ring; and since the identity is a closed
-point of the integral scheme `A`, locally of finite type over `K`, that local ring has the
-dimension of `A`.
+ground field, and computes its dimension: it is the dimension of the abelian variety. Indeed $`A` is
+smooth over $`K`, so its local ring at the identity is regular and its cotangent space
+$`\mathfrak{m}_0 / \mathfrak{m}_0^2` has dimension the Krull dimension of that local ring; and since
+the identity is a closed point of the integral scheme $`A`, locally of finite type over $`K`, that
+local ring has the dimension of $`A`.
 
 ## Main declarations
 
-* `AbelianVariety.TangentSpace A` is `T₀A`, the Zariski tangent space at the identity together
-  with its `K`-vector-space structure;
-* `AbelianVariety.finrank_tangentSpace_eq_finrank_cotangentSpace` computes its dimension as the
-  dimension of `𝔪₀ / 𝔪₀²` over `κ(0)`;
-* `AbelianVariety.finrank_tangentSpace_eq_dim`: `dim_K T₀A = dim A`;
-* `AbelianVariety.tangentSpaceMap` dualizes the local ring `IsLocalRing.cotangentSpaceMap`
-  for a homomorphism of abelian varieties, with identity and composition laws
-  `AbelianVariety.tangentSpaceMap_id` and `AbelianVariety.tangentSpaceMap_comp`;
-* `AbelianVariety.tangentSpaceMap_injective`: a homomorphism that is surjective on stalks, such as
-  a closed immersion, has injective differential.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace)}`AbelianVariety.TangentSpace`
+  of $`A` is $`T_0A`, the Zariski tangent space at the identity together with its $`K`-vector-space
+  structure;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_finrank_cotangentSpace)}`AbelianVariety.finrank_tangentSpace_eq_finrank_cotangentSpace`
+  computes its dimension as the dimension of $`\mathfrak{m}_0 / \mathfrak{m}_0^2` over $`\kappa(0)`;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_dim)}`AbelianVariety.finrank_tangentSpace_eq_dim`:
+  $`\dim_K T_0A = \dim A`;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap)}`AbelianVariety.tangentSpaceMap`
+  dualizes the local ring {name}`IsLocalRing.cotangentSpaceMap` for a homomorphism of abelian
+  varieties, with identity and composition laws
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_id)}`AbelianVariety.tangentSpaceMap_id`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_comp)}`AbelianVariety.tangentSpaceMap_comp`;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_injective)}`AbelianVariety.tangentSpaceMap_injective`:
+  a homomorphism that is surjective on stalks, such as a closed immersion, has injective
+  differential.
 
-For an *affine* group scheme the same tangent space is described in Hopf-algebra terms elsewhere
-in the library: `TauCeti.Bialgebra.CotangentSpace` in
-`TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent` is the augmentation ideal modulo its square,
-and `TauCeti.Algebra.AlgebraicGroup.Tangent.Basic` describes the tangent space at the identity by
-counit-valued derivations. The construction here is the scheme-level Zariski tangent space at a
-point, which applies to an abelian variety, and no comparison between the two is made.
+For an _affine_ group scheme the same tangent space is described in Hopf-algebra terms elsewhere in
+the library:
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent")}`TauCeti.Bialgebra.CotangentSpace`
+in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent` is the augmentation ideal
+modulo its square, and {module -checked}`TauCeti.Algebra.AlgebraicGroup.Tangent.Basic` describes the
+tangent space at the identity by counit-valued derivations. The construction here is the
+scheme-level Zariski tangent space at a point, which applies to an abelian variety, and no
+comparison between the two is made.
 
 -/
 
@@ -65,8 +77,9 @@ variable {K : Type u} [Field K]
 
 noncomputable section
 
-/-- The residue field at the identity has dimension one over the ground field, since the
-structure map of the `K`-algebra `κ(0)` is the bijection `zeroResidueFieldRingEquiv.symm`. -/
+/-- The residue field at the identity has dimension one over the ground field, since the structure
+map of the {lean}`K`-algebra $`\kappa(0)` is the bijection {lean}`A.zeroResidueFieldRingEquiv.symm`.
+-/
 @[simp]
 lemma finrank_residueField_stalk_zeroPoint (A : AbelianVariety K) :
     Module.finrank K (IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint)) = 1 :=
@@ -74,20 +87,20 @@ lemma finrank_residueField_stalk_zeroPoint (A : AbelianVariety K) :
     rw [RingHom.algebraMap_toAlgebra]
     exact A.zeroResidueFieldRingEquiv.symm.bijective
 
-/-- The residue field at the identity is a finite-dimensional `K`-vector space. -/
+/-- The residue field at the identity is a finite-dimensional {lean}`K`-vector space. -/
 instance finiteDimensional_residueField_stalk_zeroPoint (A : AbelianVariety K) :
     FiniteDimensional K (IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint)) :=
   .of_finrank_eq_succ (n := 0) A.finrank_residueField_stalk_zeroPoint
 
-/-- The tangent space `T₀A` of an abelian variety at its identity: the Zariski tangent space of
-the underlying scheme at `zeroPoint`, carrying the `K`-vector-space structure transported along
-`zeroResidueFieldRingEquiv`.
+/-- The tangent space $`T_0A` of an abelian variety at its identity: the Zariski tangent space of
+the underlying scheme at {name}`zeroPoint`, carrying the {lean}`K`-vector-space structure
+transported along {name}`zeroResidueFieldRingEquiv`.
 
 This is a type synonym rather than an abbreviation, so that the residue-field action, the
 ground-field action and their scalar tower are declared together on one type — the arrangement
-Mathlib recommends, and the reason `Module.compHom` is registered here rather than on the
-underlying `Module.Dual`. The equivalence `tangentSpaceLinearEquiv` is the public interface to
-the underlying Zariski tangent space. -/
+Mathlib recommends, and the reason {name}`Module.compHom` is registered here rather than on the
+underlying {name}`Module.Dual`. The equivalence {forward}`tangentSpaceLinearEquiv` is the public
+interface to the underlying Zariski tangent space. -/
 def TangentSpace (A : AbelianVariety K) : Type u :=
   ZariskiTangentSpace A.toScheme A.zeroPoint
 
@@ -99,7 +112,7 @@ instance tangentSpaceModuleResidueField (A : AbelianVariety K) :
   inferInstanceAs (Module (IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint))
     (ZariskiTangentSpace A.toScheme A.zeroPoint))
 
-/-- The canonical residue-field-linear identification of `T₀A` with the underlying Zariski
+/-- The canonical residue-field-linear identification of $`T_0A` with the underlying Zariski
 tangent space. -/
 noncomputable def tangentSpaceLinearEquiv (A : AbelianVariety K) :
     A.TangentSpace ≃ₗ[IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint)]
@@ -118,21 +131,21 @@ lemma tangentSpaceLinearEquiv_apply (A : AbelianVariety K) (v : A.TangentSpace) 
   unfold tangentSpaceLinearEquiv TangentSpace
   rfl
 
-/-- Evaluate a tangent vector in `T₀A` on a Zariski cotangent vector through the canonical
-identification `tangentSpaceLinearEquiv`. -/
+/-- Evaluate a tangent vector in $`T_0A` on a Zariski cotangent vector through the canonical
+identification {name}`tangentSpaceLinearEquiv`. -/
 noncomputable def tangentSpaceEval (A : AbelianVariety K) (v : A.TangentSpace)
     (m : ZariskiCotangentSpace A.toScheme A.zeroPoint) :
     IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint) :=
   A.tangentSpaceLinearEquiv v m
 
-/-- Evaluation in `T₀A` is application of the underlying Zariski tangent vector. -/
+/-- Evaluation in $`T_0A` is application of the underlying Zariski tangent vector. -/
 @[simp]
 lemma tangentSpaceEval_apply (A : AbelianVariety K) (v : A.TangentSpace)
     (m : ZariskiCotangentSpace A.toScheme A.zeroPoint) :
     A.tangentSpaceEval v m = A.tangentSpaceLinearEquiv v m :=
   by rw [tangentSpaceEval]
 
-/-- Restrict scalars on `T₀A` from `κ(0)` to `K` along the canonical residue-field
+/-- Restrict scalars on $`T_0A` from $`\kappa(0)` to {lean}`K` along the canonical residue-field
 equivalence. -/
 instance tangentSpaceModule (A : AbelianVariety K) : Module K A.TangentSpace :=
   Module.compHom A.TangentSpace A.zeroResidueFieldRingEquiv.symm.toRingHom
@@ -143,11 +156,11 @@ instance isScalarTower_tangentSpace (A : AbelianVariety K) : IsScalarTower K
     (IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint)) A.TangentSpace :=
   IsScalarTower.of_compHom K _ _
 
-/-- Ground-field scalar multiplication on `T₀A` is restriction of the residue-field action.
+/-- Ground-field scalar multiplication on $`T_0A` is restriction of the residue-field action.
 
-Not a simp lemma: with `algebraMap_zeroResidueField` the right-hand side is the ground-field
-scalar `algebraMap K κ(0) k • v`, which Mathlib's `algebraMap_smul` rewrites back to the left-hand
-side. -/
+Not a simp lemma: with {name}`algebraMap_zeroResidueField` the right-hand side is the ground-field
+scalar $`\operatorname{algebraMap}(K, \kappa(0), k) \cdot v`, which Mathlib's
+{name}`algebraMap_smul` rewrites back to the left-hand side. -/
 lemma tangentSpace_smul_def (A : AbelianVariety K) (k : K) (v : A.TangentSpace) :
     k • v = A.zeroResidueFieldRingEquiv.symm k • v :=
   (rfl)
@@ -165,7 +178,7 @@ instance finiteDimensional_tangentSpace (A : AbelianVariety K) :
   Module.Finite.trans
     (IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint)) A.TangentSpace
 
-/-- The residue-field dimension of `T₀A` is that of the underlying Zariski tangent space: the
+/-- The residue-field dimension of $`T_0A` is that of the underlying Zariski tangent space: the
 type synonym carries exactly the residue-field structure of the latter. -/
 lemma finrank_residueField_tangentSpace (A : AbelianVariety K) :
     Module.finrank (IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint))
@@ -174,8 +187,8 @@ lemma finrank_residueField_tangentSpace (A : AbelianVariety K) :
         (ZariskiTangentSpace A.toScheme A.zeroPoint) :=
   A.tangentSpaceLinearEquiv.finrank_eq
 
-/-- Computing the dimension of `T₀A` over `K` is the same as computing it over the canonically
-identified residue field `κ(0)`. -/
+/-- Computing the dimension of $`T_0A` over {lean}`K` is the same as computing it over the
+canonically identified residue field $`\kappa(0)`. -/
 lemma finrank_tangentSpace_eq_finrank_residueField_tangentSpace (A : AbelianVariety K) :
     Module.finrank K A.TangentSpace =
       Module.finrank (IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint))
@@ -184,8 +197,8 @@ lemma finrank_tangentSpace_eq_finrank_residueField_tangentSpace (A : AbelianVari
     (IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint)) A.TangentSpace
   simpa only [finrank_residueField_stalk_zeroPoint A, Nat.one_mul] using h.symm
 
-/-- The dimension of the tangent space of an abelian variety over `K` is the dimension of the
-cotangent space `𝔪₀ / 𝔪₀²` over `κ(0)`. -/
+/-- The dimension of the tangent space of an abelian variety over {lean}`K` is the dimension of the
+cotangent space $`\mathfrak{m}_0 / \mathfrak{m}_0^2` over $`\kappa(0)`. -/
 lemma finrank_tangentSpace_eq_finrank_cotangentSpace (A : AbelianVariety K) :
     Module.finrank K A.TangentSpace =
       Module.finrank (IsLocalRing.ResidueField (A.toScheme.presheaf.stalk A.zeroPoint))
@@ -211,9 +224,9 @@ theorem dim_nonneg (A : AbelianVariety K) : 0 ≤ A.dim := by
 
 end
 
-/-- The differential on `TangentSpace` of an abelian variety homomorphism at the identity.
-It is dual to `IsLocalRing.cotangentSpaceMap` for `stalkMapZeroPoint f`, with the residue
-fields identified with `K` by `zeroResidueFieldRingEquiv`. -/
+/-- The differential on {name}`TangentSpace` of an abelian variety homomorphism at the identity. It
+is dual to {name}`IsLocalRing.cotangentSpaceMap` for {lean}`stalkMapZeroPoint f`, with the residue
+fields identified with {lean}`K` by {name}`zeroResidueFieldRingEquiv`. -/
 noncomputable def tangentSpaceMap {A B : AbelianVariety K} (f : A ⟶ B) :
     A.TangentSpace →ₗ[K] B.TangentSpace where
   toFun v := B.tangentSpaceLinearEquiv.symm
@@ -238,7 +251,7 @@ noncomputable def tangentSpaceMap {A B : AbelianVariety K} (f : A ⟶ B) :
       smul_eq_mul, map_mul, RingEquiv.apply_symm_apply, RingHom.id_apply]
 
 /-- Evaluate the differential by pulling back the cotangent vector and identifying both
-residue fields with `K`. -/
+residue fields with {lean}`K`. -/
 @[simp]
 lemma tangentSpaceMap_apply {A B : AbelianVariety K} (f : A ⟶ B)
     (v : A.TangentSpace) (m : ZariskiCotangentSpace B.toScheme B.zeroPoint) :

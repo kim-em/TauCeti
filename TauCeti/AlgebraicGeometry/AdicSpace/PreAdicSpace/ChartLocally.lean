@@ -7,42 +7,48 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Adic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of pre-adic spaces chart-locally induced by morphisms of Huber pairs
 
-Given a property `Q` of morphisms of Huber pairs, a morphism `f : X ⟶ Y` of pre-adic spaces is
-*chart-locally `Q`* when every point of `X` has an open neighbourhood `U` mapped by `f` into an
-open `V ⊆ Y` such that `U ≅ Spa(B, B⁺)` and `V ≅ Spa(A, A⁺)` for Huber pairs, `B` complete and
-Hausdorff, under which `f` restricted to `U → V` is the morphism induced by a morphism of Huber
-pairs `(A, A⁺) → (B, B⁺)` satisfying `Q`. This is the shape of Wedhorn's Definition 8.48 and of
+Given a property $`Q` of morphisms of Huber pairs, a morphism $`f : X \longrightarrow Y` of pre-adic
+spaces is _chart-locally $`Q`_ when every point of $`X` has an open neighbourhood $`U` mapped by
+$`f` into an open $`V \subseteq Y` such that $`U \cong \operatorname{Spa}(B, B^+)` and
+$`V \cong \operatorname{Spa}(A, A^+)` for Huber pairs, $`B` complete and Hausdorff, under which $`f`
+restricted to $`U \to V` is the morphism induced by a morphism of Huber pairs
+$`(A, A^+) \to (B, B^+)` satisfying $`Q`. This is the shape of Wedhorn's Definition 8.48 and of
 Huber's definition of adic morphisms (Huber 1994, §3); the name follows Mathlib's
-`AlgebraicGeometry.affineLocally` for schemes.
+{name (scope := "Mathlib.AlgebraicGeometry.Morphisms.RingHomProperties")}`AlgebraicGeometry.affineLocally`
+for schemes.
 
-The morphism `Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced by a morphism of Huber pairs needs the structure
-presheaf of `Spa(B, B⁺)` to be a sheaf, which is part of the data of the definition.
+The morphism $`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by a
+morphism of Huber pairs needs the structure presheaf of $`\operatorname{Spa}(B, B^+)` to be a sheaf,
+which is part of the data of the definition.
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.chartLocally`: the morphisms chart-locally induced by morphisms of Huber
-  pairs satisfying a given property.
+* {forward}`TauCeti.PreAdicSpace.chartLocally`: the morphisms chart-locally induced by morphisms of
+  Huber pairs satisfying a given property.
 
 ## Main results
 
-* `TauCeti.PreAdicSpace.chartLocally_mono`: a weaker property of morphisms of Huber pairs gives a
-  weaker chart-local property, with the same charts.
-* `TauCeti.PreAdicSpace.chartLocally_respectsIso`: every chart-local property is invariant under
-  isomorphisms of the source and of the target.
-* `TauCeti.PreAdicSpace.chartLocally_of_iSup_eq_top`: a chart-local property can be checked on an
-  open cover of the source.
-* `TauCeti.ValuationSpectrum.chartLocally_presentationLimitPreAdicSpaceComap`: the morphism
-  `Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced by a morphism of Huber pairs satisfying `Q` is chart-locally
-  `Q`.
+* {forward}`TauCeti.PreAdicSpace.chartLocally_mono`: a weaker property of morphisms of Huber pairs
+  gives a weaker chart-local property, with the same charts.
+* {forward}`TauCeti.PreAdicSpace.chartLocally_respectsIso`: every chart-local property is invariant
+  under isomorphisms of the source and of the target.
+* {forward}`TauCeti.PreAdicSpace.chartLocally_of_iSup_eq_top`: a chart-local property can be checked
+  on an open cover of the source.
+* {forward}`TauCeti.ValuationSpectrum.chartLocally_presentationLimitPreAdicSpaceComap`: the morphism
+  $`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by a morphism of
+  Huber pairs satisfying $`Q` is chart-locally $`Q`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 8.48.
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 8.48.
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3.
 -/
 
@@ -60,13 +66,14 @@ namespace PreAdicSpace
 
 open ValuationSpectrum
 
-/-- A morphism `f : X ⟶ Y` of pre-adic spaces is *chart-locally `Q`*, for a property `Q` of
-morphisms of Huber pairs, when every point `x` of `X` has an open neighbourhood `U`, mapped by `f`
-into an open `V` of `Y`, together with Huber pairs `(A, A⁺)` and `(B, B⁺)`, `B` complete and
-Hausdorff with `Spa(B, B⁺)` having a sheaf as structure presheaf, a morphism
-`φ : (A, A⁺) → (B, B⁺)` satisfying `Q`, and isomorphisms identifying `X` restricted to `U` with
-`Spa(B, B⁺)` and `Y` restricted to `V` with `Spa(A, A⁺)`, under which `f` becomes the morphism
-induced by `φ`. -/
+/-- A morphism $`f : X \longrightarrow Y` of pre-adic spaces is _chart-locally $`Q`_, for a property
+$`Q` of morphisms of Huber pairs, when every point $`x` of {lean}`X` has an open neighbourhood $`U`,
+mapped by $`f` into an open $`V` of {lean}`Y`, together with Huber pairs $`(A, A^+)` and
+$`(B, B^+)`, $`B` complete and Hausdorff with $`\operatorname{Spa}(B, B^+)` having a sheaf as
+structure presheaf, a morphism $`\varphi : (A, A^+) \to (B, B^+)` satisfying $`Q`, and isomorphisms
+identifying {lean}`X` restricted to $`U` with $`\operatorname{Spa}(B, B^+)` and {lean}`Y` restricted
+to $`V` with $`\operatorname{Spa}(A, A^+)`, under which $`f` becomes the morphism induced by
+$`\varphi`. -/
 def chartLocally
     (Q : ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
       {B : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
@@ -91,7 +98,7 @@ def chartLocally
         S.isRingOfIntegralElements.isPowerBounded_of_mem
         T.isRingOfIntegralElements.isPowerBounded_of_mem hP hP' hsheaf ≫ eV.inv ≫ Y.ofRestrict _
 
-/-- Unfolding lemma for `TauCeti.PreAdicSpace.chartLocally`. -/
+/-- Unfolding lemma for {name}`TauCeti.PreAdicSpace.chartLocally`. -/
 theorem chartLocally_iff
     {Q : ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
       {B : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
@@ -126,8 +133,8 @@ variable {Q Q' : ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologic
   [IsHuberRing A] {B : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
   [IsHuberRing B] {S : Pair A} {T : Pair B}, Pair.Hom S T → Prop}
 
-/-- **Monotonicity**: if every morphism of Huber pairs satisfying `Q` satisfies `Q'`, then every
-chart-locally `Q` morphism is chart-locally `Q'`, with the same charts. -/
+/-- *Monotonicity*: if every morphism of Huber pairs satisfying $`Q` satisfies $`Q'`, then every
+chart-locally $`Q` morphism is chart-locally $`Q'`, with the same charts. -/
 theorem chartLocally_mono
     (h : ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
       {B : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
@@ -142,8 +149,9 @@ theorem chartLocally_mono
 
 variable {X Y : PreAdicSpace.{u}}
 
-/-- Precomposing a chart-locally `Q` morphism with an isomorphism gives a chart-locally `Q`
-morphism: over the same opens of the target, `e` identifies the restrictions of the two sources. -/
+/-- Precomposing a chart-locally $`Q` morphism with an isomorphism gives a chart-locally $`Q`
+morphism: over the same opens of the target, {lean}`e` identifies the restrictions of the two
+sources. -/
 private theorem chartLocally_iso_hom_comp {X' : PreAdicSpace.{u}} (e : X' ≅ X) {f : X ⟶ Y}
     (hf : chartLocally Q f) : chartLocally Q (e.hom ≫ f) := by
   refine (chartLocally_iff _).mpr fun x ↦ ?_
@@ -158,9 +166,9 @@ private theorem chartLocally_iso_hom_comp {X' : PreAdicSpace.{u}} (e : X' ≅ X)
   -- to, so `rw` cannot rewrite it on one side only
   rfl
 
-/-- Postcomposing a chart-locally `Q` morphism with an isomorphism `e : Y ≅ Y'` gives a
-chart-locally `Q` morphism: `e` carries the opens of the definition to opens of `Y'`, identifying
-the restrictions of `Y` and `Y'` to them. -/
+/-- Postcomposing a chart-locally $`Q` morphism with an isomorphism $`e : Y \cong Y'` gives a
+chart-locally $`Q` morphism: {lean}`e` carries the opens of the definition to opens of {lean}`Y'`,
+identifying the restrictions of {lean}`Y` and {lean}`Y'` to them. -/
 private theorem chartLocally_comp_iso_hom {Y' : PreAdicSpace.{u}} (e : Y ≅ Y') {f : X ⟶ Y}
     (hf : chartLocally Q f) : chartLocally Q (f ≫ e.hom) := by
   refine (chartLocally_iff _).mpr fun x ↦ ?_
@@ -179,15 +187,15 @@ private theorem chartLocally_comp_iso_hom {Y' : PreAdicSpace.{u}} (e : Y ≅ Y')
   · rw [reassoc_of% hfac]
     simp
 
-/-- **Being chart-locally `Q` is invariant under isomorphisms** of the source and of the target,
-for every property `Q` of morphisms of Huber pairs. -/
+/-- *Being chart-locally $`Q` is invariant under isomorphisms* of the source and of the target,
+for every property $`Q` of morphisms of Huber pairs. -/
 instance chartLocally_respectsIso : MorphismProperty.RespectsIso (chartLocally.{u} Q) :=
   MorphismProperty.RespectsIso.mk _ (fun e _ hf ↦ chartLocally_iso_hom_comp e hf)
     (fun e _ hf ↦ chartLocally_comp_iso_hom e hf)
 
-/-- **Being chart-locally `Q` can be checked on an open cover of the source**: if `X` is covered
-by opens `Uᵢ` such that every restriction `Uᵢ → X → Y` of `f` is chart-locally `Q`, then so is
-`f`. -/
+/-- *Being chart-locally $`Q` can be checked on an open cover of the source*: if {lean}`X` is
+covered by opens $`U_i` such that every restriction $`U_i \to X \to Y` of {lean}`f` is chart-locally
+$`Q`, then so is {lean}`f`. -/
 theorem chartLocally_of_iSup_eq_top {f : X ⟶ Y} {ι : Type*} (U : ι → Opens X)
     (hU : iSup U = ⊤) (h : ∀ i, chartLocally Q (X.ofRestrict (U i).isOpenEmbedding ≫ f)) :
     chartLocally Q f := by
@@ -222,9 +230,10 @@ variable {Q : ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalR
   (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa T.plus))
     (presentationLimitPresheaf P' T.plus))
 
-/-- **The morphism of adic spectra induced by a morphism of Huber pairs satisfying `Q` is
-chart-locally `Q`**, witnessed over the whole of `Spa(B, B⁺)` and `Spa(A, A⁺)`, for `B` complete
-and Hausdorff with sheafy structure presheaf. -/
+/-- *The morphism of adic spectra induced by a morphism of Huber pairs satisfying $`Q` is
+chart-locally $`Q`*, witnessed over the whole of $`\operatorname{Spa}(B, B^+)` and
+$`\operatorname{Spa}(A, A^+)`, for {lean}`B` complete and Hausdorff with sheafy structure presheaf.
+-/
 theorem chartLocally_presentationLimitPreAdicSpaceComap (φ : Pair.Hom S T) (hφ : Q φ) :
     chartLocally Q (presentationLimitPreAdicSpaceComap φ.toRingHom φ.continuous_toRingHom
       φ.map_mem_plus

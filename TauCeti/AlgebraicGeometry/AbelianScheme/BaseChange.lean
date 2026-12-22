@@ -17,9 +17,9 @@ set_option doc.verso true
 /-!
 # Base change of commutative abelian schemes and their global functions
 
-A commutative group scheme over $`S` is a commutative group object of `Over S`, and an action of a
-commutative ring $`O` on it is a ring homomorphism from $`O` to its endomorphism ring, which is a
-ring because commutative group objects form a preadditive category
+A commutative group scheme over $`S` is a commutative group object of $`\operatorname{Over}(S)`, and
+an action of a commutative ring $`O` on it is a ring homomorphism from $`O` to its endomorphism
+ring, which is a ring because commutative group objects form a preadditive category
 ({name}`CategoryTheory.CommGrp.instPreadditive`). This file shows that both pass to base change
 along any $`f : T \longrightarrow S`:
 
@@ -28,13 +28,15 @@ along any $`f : T \longrightarrow S`:
   that of $`A` under the pullback functor
   ({forward}`TauCeti.AlgebraicGeometry.AbelianScheme.commGrpMk_baseChange_toOver`);
 * {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.endBaseChange`: base change is a ring
-  homomorphism `End A →+* End (A.baseChange f)` of endomorphism rings, so an action
-  `ρ : O →+* End A` induces the action `(A.endBaseChange f).comp ρ` on the base change.
+  homomorphism from $`\operatorname{End}(A)` to
+  $`\operatorname{End}(\operatorname{baseChange}(A, f))` of endomorphism rings, so an action
+  $`\rho`, a ring homomorphism from $`O` to $`\operatorname{End}(A)`, induces the action
+  $`\operatorname{endBaseChange}(A, f) \circ \rho` on the base change.
 
-It also shows that a regular function on the base change `A ×_K T` of an abelian scheme $`A` over a
-field $`K` takes equal values at any two points of `A ×_K T` with the same image in $`T`
-({forward}`TauCeti.AlgebraicGeometry.AbelianScheme.appTop_eq_of_comp_snd_eq`). This is the case of
-{name}`TauCeti.AlgebraicGeometry.appTop_eq_of_comp_snd_eq`, for quasi-compact quasi-separated
+It also shows that a regular function on the base change $`A \times_K T` of an abelian scheme $`A`
+over a field $`K` takes equal values at any two points of $`A \times_K T` with the same image in
+$`T` ({forward}`TauCeti.AlgebraicGeometry.AbelianScheme.appTop_eq_of_comp_snd_eq`). This is the case
+of {name}`TauCeti.AlgebraicGeometry.appTop_eq_of_comp_snd_eq`, for quasi-compact quasi-separated
 schemes over a field with constant global functions: the structure morphism of $`A` is proper, and
 smooth with geometrically connected fibres, hence geometrically integral, so the global functions of
 $`A` are constant
@@ -42,9 +44,11 @@ $`A` are constant
 
 ## References
 
-* The statements follow the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207 (`New.ModuleObj`, `New.IsAbelianScheme`,
-  `New.Variety.hasConstFunctions_of_isPullback`).
+* The statements follow the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207 (the
+  source's module objects, the source's abelian scheme class, the source's lemma that varieties
+  obtained by pullback have constant functions).
 -/
 
 public section
@@ -77,10 +81,11 @@ lemma commGrpMk_baseChange_toOver (A : AbelianScheme S) [IsCommMonObj A.toOver] 
 
 /-- Base change along $`f : T \longrightarrow S` as a ring homomorphism from the endomorphism ring
 of a commutative abelian scheme {lean}`A` over {lean}`S` to that of {lean}`A.baseChange f`. An
-action `ρ : O →+* End (CommGrp.mk A.toOver)` of a commutative ring $`O` on {lean}`A` thus induces
-the action `(A.endBaseChange f).comp ρ` of $`O` on the base change. It is
-{name}`Functor.mapEndRingHom` of the pullback functor on commutative group objects, whose target is
-{lean}`End (CommGrp.mk (A.baseChange f).toOver)` by {name}`commGrpMk_baseChange_toOver`. -/
+action $`\rho`, a ring homomorphism from $`O` to {lean}`End (CommGrp.mk A.toOver)`, of a commutative
+ring $`O` on {lean}`A` thus induces the action $`\operatorname{endBaseChange}(A, f) \circ \rho` of
+$`O` on the base change. It is {name}`Functor.mapEndRingHom` of the pullback functor on commutative
+group objects, whose target is {lean}`End (CommGrp.mk (A.baseChange f).toOver)` by
+{name}`commGrpMk_baseChange_toOver`. -/
 noncomputable def endBaseChange (A : AbelianScheme S) [IsCommMonObj A.toOver] (f : T ⟶ S) :
     End (CommGrp.mk A.toOver) →+* End (CommGrp.mk (A.baseChange f).toOver) :=
   -- The target is `End ((Over.pullback f).mapCommGrp.obj _)` by `commGrpMk_baseChange_toOver`.
@@ -99,8 +104,8 @@ lemma endBaseChange_apply_asHom_hom_hom_hom (A : AbelianScheme S) [IsCommMonObj 
 
 /-- *Regular functions on the base change of an abelian scheme over a field are constant along the
 fibres.* For an abelian scheme {lean}`A` over a field {lean}`K` and a scheme {lean}`T` over
-{lean}`K`, a regular function on `A ×_K T` takes equal values at any two points with the same image
-in {lean}`T`. -/
+{lean}`K`, a regular function on $`A \times_K T` takes equal values at any two points with the same
+image in {lean}`T`. -/
 theorem appTop_eq_of_comp_snd_eq {K : Type u} [Field K] (A : AbelianScheme (Spec (.of K)))
     {T Y : Scheme.{u}} (g : T ⟶ Spec (.of K)) {u v : Y ⟶ pullback A.toOver.hom g}
     (h : u ≫ pullback.snd A.toOver.hom g = v ≫ pullback.snd A.toOver.hom g)

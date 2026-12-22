@@ -8,63 +8,78 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.FarguesFontaine.Adic
 public import TauCeti.RingTheory.WittVector.AdicTopology
 public import TauCeti.Topology.Algebra.Valued.NormedValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of the pseudouniformiser
 
-The space `𝒴 = D(p) ∩ D([ϖ]) ⊆ Spa(𝕎 R, 𝕎 R)`, its Frobenius action and the orbit space
-`𝒳 = 𝒴 / φ^ℤ` are defined in terms of a chosen element `ϖ : R`, which for `R = 𝒪_F` is a
-pseudouniformiser of a complete perfect nonarchimedean field `F` of characteristic `p`. None of
-these depends on that choice. Let `ϖ, ϖ' : R` generate ideals with the same radical, as any two
-pseudouniformisers of `𝒪_F` do (`Valuation.Integers.radical_span_singleton_eq_of_norm_lt_one`).
-Then the ideals `(p, [ϖ])` and `(p, [ϖ'])` define the same adic topology on `𝕎 R`
-(`TauCeti.WittVector.isAdic_span_p_teichmuller_iff`), and this file shows the following.
+The space
+$`\mathcal{Y} = D(p) \cap D([\varpi]) \subseteq \operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`, its
+Frobenius action and the orbit space $`\mathcal{X} = \mathcal{Y} / \varphi^{\mathbb{Z}}` are defined
+in terms of a chosen element $`\varpi : R`, which for $`R = \mathcal{O}_F` is a pseudouniformiser of
+a complete perfect nonarchimedean field $`F` of characteristic $`p`. None of these depends on that
+choice. Let $`\varpi, \varpi' : R` generate ideals with the same radical, as any two
+pseudouniformisers of $`\mathcal{O}_F` do
+({name}`Valuation.Integers.radical_span_singleton_eq_of_norm_lt_one`). Then the ideals
+$`(p, [\varpi])` and $`(p, [\varpi'])` define the same adic topology on $`\mathbb{W} R`
+({name}`TauCeti.WittVector.isAdic_span_p_teichmuller_iff`), and this file shows the following.
 
-* The subsets `𝒴` defined by `ϖ` and by `ϖ'` coincide, since a prime ideal contains `[ϖ]` exactly
-  when it contains `[ϖ']`.
+* The subsets $`\mathcal{Y}` defined by $`\varpi` and by $`\varpi'` coincide, since a prime ideal
+  contains $`[\varpi]` exactly when it contains $`[\varpi']`.
 * The Frobenius actions on them agree, since both are pullback along the Witt-vector Frobenius.
-* Consequently the two orbit spaces `𝒳` are homeomorphic, compatibly with the projections
-  from `𝒴`.
-* As pre-adic spaces, the two restrictions `𝒴` of `Spa(𝕎 R, 𝕎 R)` are isomorphic in `𝒱^pre`,
-  compatibly with their Frobenius endomorphisms. When `𝒪_𝒴` is a sheaf, so that `𝒳` is a pre-adic
-  space, this descends through the universal property of the quotient
-  (`TauCeti.FarguesFontaine.isColimitQuotientPreAdicCofork`) to an isomorphism in `𝒱^pre` of the
-  two pre-adic spaces `𝒳`, which on points is the homeomorphism of orbit spaces.
-* Both isomorphisms lift to the category `(Adic)` of adic spaces, where they identify the adic
-  spaces `𝒴` compatibly with Frobenius and the adic spaces `𝒳` compatibly with the projections
-  `𝒴 → 𝒳`. When `R` is perfect of characteristic `p` and is the ring of integers of a valuation
-  `v` on a field, and `0 < v(ϖ) < 1`, `𝒪_𝒴` is a sheaf
-  (`TauCeti.FarguesFontaine.isSheaf_spaYPresheaf`), so the adic Fargues–Fontaine curve
-  `𝒳 = 𝒴 / φ^ℤ` does not depend on the pseudouniformiser.
+* Consequently the two orbit spaces $`\mathcal{X}` are homeomorphic, compatibly with the projections
+  from $`\mathcal{Y}`.
+* As pre-adic spaces, the two restrictions $`\mathcal{Y}` of
+  $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` are isomorphic in $`\mathcal{V}^{\mathrm{pre}}`,
+  compatibly with their Frobenius endomorphisms. When $`\mathcal{O}_{\mathcal{Y}}` is a sheaf, so
+  that $`\mathcal{X}` is a pre-adic space, this descends through the universal property of the
+  quotient ({name}`TauCeti.FarguesFontaine.isColimitQuotientPreAdicCofork`) to an isomorphism in
+  $`\mathcal{V}^{\mathrm{pre}}` of the two pre-adic spaces $`\mathcal{X}`, which on points is the
+  homeomorphism of orbit spaces.
+* Both isomorphisms lift to the category $`(\mathrm{Adic})` of adic spaces, where they identify the
+  adic spaces $`\mathcal{Y}` compatibly with Frobenius and the adic spaces $`\mathcal{X}` compatibly
+  with the projections $`\mathcal{Y} \to \mathcal{X}`. When $`R` is perfect of characteristic $`p`
+  and is the ring of integers of a valuation $`v` on a field, and $`0 < v(\varpi) < 1`,
+  $`\mathcal{O}_{\mathcal{Y}}` is a sheaf ({name}`TauCeti.FarguesFontaine.isSheaf_spaYPresheaf`), so
+  the adic Fargues–Fontaine curve $`\mathcal{X} = \mathcal{Y} / \varphi^{\mathbb{Z}}` does not
+  depend on the pseudouniformiser.
 
 ## Main results
 
-* `TauCeti.FarguesFontaine.spaY_eq_of_radical_eq` : `𝒴` depends only on the radical of `(ϖ)`.
-* `TauCeti.FarguesFontaine.frobeniusHomeomorph_zpow_apply_val_eq` : the integer powers of
-  Frobenius on `𝒴` do not depend on the element used to define `𝒴`.
-* `TauCeti.FarguesFontaine.spaXCongr` : the homeomorphism between the orbit spaces defined by two
-  elements with the same `𝒴`.
-* `TauCeti.FarguesFontaine.spaYPreAdicSpaceCongr` and
-  `TauCeti.FarguesFontaine.spaYPreAdicSpaceCongr_hom_comp_spaYFrobenius` : the isomorphism of the
-  pre-adic spaces `𝒴`, which intertwines Frobenius.
-* `TauCeti.FarguesFontaine.isSheaf_spaYPresheaf_of_spaY_eq` : the sheaf condition on `𝒪_𝒴` depends
-  only on the subset `𝒴`.
-* `TauCeti.FarguesFontaine.spaXPreAdicSpaceCongr` : the isomorphism in `𝒱^pre` of the pre-adic
-  spaces `𝒳`, with `quotientPreAdicHom_comp_spaXPreAdicSpaceCongr_hom` and
-  `spaXPreAdicSpaceCongr_hom_base` describing it.
-* `TauCeti.FarguesFontaine.spaYAdicSpaceCongr` and
-  `TauCeti.FarguesFontaine.spaYAdicSpaceCongr_hom_comp_spaYAdicFrobenius` : the isomorphism of the
-  adic spaces `𝒴`, which intertwines Frobenius.
-* `TauCeti.FarguesFontaine.spaXAdicSpaceCongr` : the isomorphism of the adic spaces `𝒳`, with
-  `quotientAdicHom_comp_spaXAdicSpaceCongr_hom` describing it.
+* {forward}`TauCeti.FarguesFontaine.spaY_eq_of_radical_eq` : $`\mathcal{Y}` depends only on the
+  radical of $`(\varpi)`.
+* {forward}`TauCeti.FarguesFontaine.frobeniusHomeomorph_zpow_apply_val_eq` : the integer powers of
+  Frobenius on $`\mathcal{Y}` do not depend on the element used to define $`\mathcal{Y}`.
+* {forward}`TauCeti.FarguesFontaine.spaXCongr` : the homeomorphism between the orbit spaces defined
+  by two elements with the same $`\mathcal{Y}`.
+* {forward}`TauCeti.FarguesFontaine.spaYPreAdicSpaceCongr` and
+  {forward}`TauCeti.FarguesFontaine.spaYPreAdicSpaceCongr_hom_comp_spaYFrobenius` : the isomorphism
+  of the pre-adic spaces $`\mathcal{Y}`, which intertwines Frobenius.
+* {forward}`TauCeti.FarguesFontaine.isSheaf_spaYPresheaf_of_spaY_eq` : the sheaf condition on
+  $`\mathcal{O}_{\mathcal{Y}}` depends only on the subset $`\mathcal{Y}`.
+* {forward}`TauCeti.FarguesFontaine.spaXPreAdicSpaceCongr` : the isomorphism in
+  $`\mathcal{V}^{\mathrm{pre}}` of the pre-adic spaces $`\mathcal{X}`, with
+  {forward (full := TauCeti.FarguesFontaine.quotientPreAdicHom_comp_spaXPreAdicSpaceCongr_hom)}`quotientPreAdicHom_comp_spaXPreAdicSpaceCongr_hom`
+  and
+  {forward (full := TauCeti.FarguesFontaine.spaXPreAdicSpaceCongr_hom_base)}`spaXPreAdicSpaceCongr_hom_base`
+  describing it.
+* {forward}`TauCeti.FarguesFontaine.spaYAdicSpaceCongr` and
+  {forward}`TauCeti.FarguesFontaine.spaYAdicSpaceCongr_hom_comp_spaYAdicFrobenius` : the isomorphism
+  of the adic spaces $`\mathcal{Y}`, which intertwines Frobenius.
+* {forward}`TauCeti.FarguesFontaine.spaXAdicSpaceCongr` : the isomorphism of the adic spaces
+  $`\mathcal{X}`, with
+  {forward (full := TauCeti.FarguesFontaine.quotientAdicHom_comp_spaXAdicSpaceCongr_hom)}`quotientAdicHom_comp_spaXAdicSpaceCongr_hom`
+  describing it.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018).
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, lecture notes, Arizona Winter School 2017, §3.1.
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.1 and Definition 8.22, for the categories
-  `𝒱^pre` and `(Adic)`.
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, lecture notes, Arizona Winter School 2017, §3.1.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.1 and Definition 8.22, for the categories
+  $`\mathcal{V}^{\mathrm{pre}}` and $`(\mathrm{Adic})`.
 -/
 
 public section
@@ -79,8 +94,8 @@ open TauCeti.Huber TauCeti.ValuationSpectrum _root_.WittVector
 
 variable {p : ℕ} [Fact p.Prime] {R : Type v} [CommRing R] {ϖ ϖ' : R}
 
-/-- If `ϖ` lies in the radical of `(ϖ')`, then every prime ideal of `𝕎 R` containing `[ϖ']`
-contains `[ϖ]`. -/
+/-- If {lean}`ϖ` lies in the radical of $`(\varpi')`, then every prime ideal of $`\mathbb{W} R`
+containing $`[\varpi']` contains $`[\varpi]`. -/
 private theorem teichmuller_mem_supp_of_mem_radical (h : ϖ ∈ (Ideal.span {ϖ'}).radical)
     {v : Spv (WittVector p R)} (hv : teichmuller p ϖ' ∈ v.supp) : teichmuller p ϖ ∈ v.supp :=
   (Ideal.IsPrime.radical_le_iff inferInstance).mpr ((Ideal.span_singleton_le_iff_mem _).mpr hv)
@@ -88,9 +103,10 @@ private theorem teichmuller_mem_supp_of_mem_radical (h : ϖ ∈ (Ideal.span {ϖ'
 
 variable [TopologicalSpace (WittVector p R)]
 
-/-- **`𝒴` depends only on the radical of `(ϖ)`.** If `ϖ` and `ϖ'` generate ideals with the same
-radical, for instance if they are two pseudouniformisers of `𝒪_F`, then
-`D(p) ∩ D([ϖ]) = D(p) ∩ D([ϖ'])` in `Spa(𝕎 R, 𝕎 R)`. -/
+/-- *$`\mathcal{Y}` depends only on the radical of $`(\varpi)`.* If {lean}`ϖ` and {lean}`ϖ'`
+generate ideals with the same radical, for instance if they are two pseudouniformisers of
+$`\mathcal{O}_F`, then $`D(p) \cap D([\varpi]) = D(p) \cap D([\varpi'])` in
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`. -/
 theorem spaY_eq_of_radical_eq (h : (Ideal.span {ϖ}).radical = (Ideal.span {ϖ'}).radical) :
     spaY p ϖ = spaY p ϖ' := by
   have hϖ : ϖ ∈ (Ideal.span {ϖ'}).radical :=
@@ -106,7 +122,8 @@ section SpaYPreAdic
 
 open AlgebraicGeometry _root_.CategoryTheory
 
-/-- The range of the inclusion of `𝒴` into `Spa(𝕎 R, 𝕎 R)` consists of the points of `𝒴`. -/
+/-- The range of the inclusion of $`\mathcal{Y}` into
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` consists of the points of $`\mathcal{Y}`. -/
 private theorem range_spaYInclusion (ϖ : R) :
     Set.range (spaYInclusion p ϖ) = {w | w.val ∈ spaY p ϖ} := by
   ext w
@@ -115,8 +132,9 @@ private theorem range_spaYInclusion (ϖ : R) :
   rw [Set.mem_ofPred_eq, spaYInclusion_apply_val]
   exact v.property
 
-/-- The inclusions into `Spa(𝕎 R, 𝕎 R)` of the subsets `𝒴` defined by `ϖ` and by `ϖ'` have the
-same range when the two subsets agree. -/
+/-- The inclusions into $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` of the subsets
+$`\mathcal{Y}` defined by {lean}`ϖ` and by {lean}`ϖ'` have the same range when the two subsets
+agree. -/
 private theorem range_spaYInclusion_eq (h : spaY p ϖ = spaY p ϖ') :
     Set.range (spaYInclusion p ϖ) = Set.range (spaYInclusion p ϖ') := by
   rw [range_spaYInclusion, range_spaYInclusion, h]
@@ -125,17 +143,20 @@ variable [IsTopologicalRing (WittVector p R)] (P : PairOfDefinition (WittVector 
   (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
   (hI' : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ'}))
 
-/-- **`𝒴` as a pre-adic space depends only on the subset `𝒴`.** If `ϖ` and `ϖ'` define the same
-subset `𝒴` of `Spa(𝕎 R, 𝕎 R)`, the two restrictions of the pre-adic space `Spa(𝕎 R, 𝕎 R)` to it
-are isomorphic in `𝒱^pre`, compatibly with the inclusions into `Spa(𝕎 R, 𝕎 R)`
-(`spaYPreAdicSpaceCongr_hom_ofRestrict`). -/
+/-- *$`\mathcal{Y}` as a pre-adic space depends only on the subset $`\mathcal{Y}`.* If {lean}`ϖ` and
+{lean}`ϖ'` define the same subset $`\mathcal{Y}` of
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`, the two restrictions of the pre-adic space
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` to it are isomorphic in
+$`\mathcal{V}^{\mathrm{pre}}`, compatibly with the inclusions into
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` ({forward}`spaYPreAdicSpaceCongr_hom_ofRestrict`).
+-/
 def spaYPreAdicSpaceCongr (h : spaY p ϖ = spaY p ϖ') :
     spaYPreAdicSpace P hI ≅ spaYPreAdicSpace P hI' :=
   (spaPreAdicSpace P hI).restrictIsoOfRangeEq (isOpenEmbedding_spaYInclusion p ϖ)
     (isOpenEmbedding_spaYInclusion p ϖ') (range_spaYInclusion_eq h)
 
-/-- The isomorphism `spaYPreAdicSpaceCongr` commutes with the inclusions into
-`Spa(𝕎 R, 𝕎 R)`. -/
+/-- The isomorphism {name}`spaYPreAdicSpaceCongr` commutes with the inclusions into
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`. -/
 @[simp, reassoc]
 theorem spaYPreAdicSpaceCongr_hom_ofRestrict (h : spaY p ϖ = spaY p ϖ') :
     (spaYPreAdicSpaceCongr P hI hI' h).hom ≫
@@ -143,7 +164,7 @@ theorem spaYPreAdicSpaceCongr_hom_ofRestrict (h : spaY p ϖ = spaY p ϖ') :
       (spaPreAdicSpace P hI).ofRestrict (isOpenEmbedding_spaYInclusion p ϖ) :=
   PreAdicSpace.restrictIsoOfRangeEq_hom_ofRestrict ..
 
-/-- On points, `spaYPreAdicSpaceCongr` does not change the underlying valuation. -/
+/-- On points, {name}`spaYPreAdicSpaceCongr` does not change the underlying valuation. -/
 @[simp]
 theorem spaYPreAdicSpaceCongr_hom_base_val (h : spaY p ϖ = spaY p ϖ') (v : spaY p ϖ) :
     ((spaYPreAdicSpaceCongr P hI hI' h).hom.base v : spaY p ϖ').val = v.val := by
@@ -159,8 +180,9 @@ theorem spaYPreAdicSpaceCongr_hom_base_val (h : spaY p ϖ = spaY p ϖ') (v : spa
       (spaYInclusion_apply_val ϖ₀ w)
   exact (hι ϖ' hI' _).symm.trans (hc.trans (hι ϖ hI v))
 
-/-- **The sheaf condition on `𝒪_𝒴` depends only on the subset `𝒴`.** Both presheaves restrict the
-structure presheaf of `Spa(𝕎 R, 𝕎 R)` to the same open subset. -/
+/-- *The sheaf condition on $`\mathcal{O}_{\mathcal{Y}}` depends only on the subset $`\mathcal{Y}`.*
+Both presheaves restrict the structure presheaf of $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`
+to the same open subset. -/
 theorem isSheaf_spaYPresheaf_of_spaY_eq (h : spaY p ϖ = spaY p ϖ')
     (hY : (spaYPresheaf P ϖ).IsSheaf) : (spaYPresheaf P ϖ').IsSheaf :=
   -- `Spa(𝕎 R, 𝕎 R)` with its structure presheaf, as a presheafed space
@@ -172,7 +194,7 @@ theorem isSheaf_spaYPresheaf_of_spaY_eq (h : spaY p ϖ = spaY p ϖ')
 
 end SpaYPreAdic
 
-/-! ### The adic spaces `𝒴` -/
+/-! ### The adic spaces $`\mathcal{Y}` -/
 
 section SpaYAdic
 
@@ -182,24 +204,27 @@ variable [IsTopologicalRing (WittVector p R)] (P : PairOfDefinition (WittVector 
   (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
   (hI' : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ'}))
 
-/-- **The adic spaces `𝒴` for two pseudouniformisers are isomorphic.** If `ϖ` and `ϖ'` define the
-same subset `𝒴` of `Spa(𝕎 R, 𝕎 R)` and `𝒪_𝒴` is a sheaf, the isomorphism `spaYPreAdicSpaceCongr` of
-pre-adic spaces is an isomorphism in the full subcategory `(Adic)`. For perfect `R` it
-intertwines Frobenius (`spaYAdicSpaceCongr_hom_comp_spaYAdicFrobenius`). -/
+/-- *The adic spaces $`\mathcal{Y}` for two pseudouniformisers are isomorphic.* If {lean}`ϖ` and
+{lean}`ϖ'` define the same subset $`\mathcal{Y}` of
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` and $`\mathcal{O}_{\mathcal{Y}}` is a sheaf, the
+isomorphism {name}`spaYPreAdicSpaceCongr` of pre-adic spaces is an isomorphism in the full
+subcategory $`(\mathrm{Adic})`. For perfect {lean}`R` it intertwines Frobenius
+({forward}`spaYAdicSpaceCongr_hom_comp_spaYAdicFrobenius`). -/
 def spaYAdicSpaceCongr (h : spaY p ϖ = spaY p ϖ') (hY : (spaYPresheaf P ϖ).IsSheaf) :
     spaYAdicSpace P hI hY ≅
       spaYAdicSpace P hI' (isSheaf_spaYPresheaf_of_spaY_eq P h hY) :=
   ObjectProperty.isoMk _ (spaYPreAdicSpaceCongr P hI hI' h)
 
-/-- The morphism of pre-adic spaces underlying `spaYAdicSpaceCongr` is `spaYPreAdicSpaceCongr`. -/
+/-- The morphism of pre-adic spaces underlying {name}`spaYAdicSpaceCongr` is
+{name}`spaYPreAdicSpaceCongr`. -/
 @[simp]
 theorem spaYAdicSpaceCongr_hom_hom (h : spaY p ϖ = spaY p ϖ')
     (hY : (spaYPresheaf P ϖ).IsSheaf) :
     (spaYAdicSpaceCongr P hI hI' h hY).hom.hom = (spaYPreAdicSpaceCongr P hI hI' h).hom :=
   (rfl)
 
-/-- The morphism of pre-adic spaces underlying the inverse of `spaYAdicSpaceCongr` is the inverse
-of `spaYPreAdicSpaceCongr`. -/
+/-- The morphism of pre-adic spaces underlying the inverse of {name}`spaYAdicSpaceCongr` is the
+inverse of {name}`spaYPreAdicSpaceCongr`. -/
 @[simp]
 theorem spaYAdicSpaceCongr_inv_hom (h : spaY p ϖ = spaY p ϖ')
     (hY : (spaYPresheaf P ϖ).IsSheaf) :
@@ -210,10 +235,10 @@ end SpaYAdic
 
 variable [CharP R p] [PerfectRing R p]
 
-/-- **The Frobenius actions on `𝒴` do not depend on the pseudouniformiser.** For points of the
-subsets `𝒴` defined by `ϖ` and by `ϖ'` with the same underlying valuation, every integer power of
-Frobenius gives the same valuation: on either subset, Frobenius is pullback along the Witt-vector
-Frobenius. -/
+/-- *The Frobenius actions on $`\mathcal{Y}` do not depend on the pseudouniformiser.* For points of
+the subsets $`\mathcal{Y}` defined by {lean}`ϖ` and by {lean}`ϖ'` with the same underlying
+valuation, every integer power of Frobenius gives the same valuation: on either subset, Frobenius is
+pullback along the Witt-vector Frobenius. -/
 theorem frobeniusHomeomorph_zpow_apply_val_eq
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     (hI' : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ'})) (n : ℤ)
@@ -228,8 +253,9 @@ theorem frobeniusHomeomorph_zpow_apply_val_eq
     rw [zpow_sub_one, zpow_sub_one, Homeomorph.mul_apply, Homeomorph.mul_apply]
     exact ih (by simp [h])
 
-/-- The map of orbit spaces induced by the identity of `𝒴`, when `ϖ` and `ϖ'` define the same
-subset `𝒴`. It is well defined because the two Frobenius actions agree. -/
+/-- The map of orbit spaces induced by the identity of $`\mathcal{Y}`, when {lean}`ϖ` and {lean}`ϖ'`
+define the same subset $`\mathcal{Y}`. It is well defined because the two Frobenius actions agree.
+-/
 private def spaXMap (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     (hI' : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ'}))
     (h : spaY p ϖ = spaY p ϖ') : spaX hI → spaX hI' :=
@@ -264,10 +290,11 @@ private theorem spaXMap_spaXMap
   induction x using spaX.inductionOn with
   | h v => rw [spaXMap_quotientMap, spaXMap_quotientMap]
 
-/-- **The orbit spaces `𝒴 / φ^ℤ` for two pseudouniformisers are homeomorphic.** If `ϖ` and `ϖ'`
-define the same subset `𝒴` of `Spa(𝕎 R, 𝕎 R)`, as they do when they generate ideals with the same
-radical (`spaY_eq_of_radical_eq`), then the identity of `𝒴` descends to a homeomorphism of the
-Frobenius orbit spaces, because the two Frobenius actions agree. -/
+/-- *The orbit spaces $`\mathcal{Y} / \varphi^{\mathbb{Z}}` for two pseudouniformisers are
+homeomorphic.* If {lean}`ϖ` and {lean}`ϖ'` define the same subset $`\mathcal{Y}` of
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`, as they do when they generate ideals with the
+same radical ({name}`spaY_eq_of_radical_eq`), then the identity of $`\mathcal{Y}` descends to a
+homeomorphism of the Frobenius orbit spaces, because the two Frobenius actions agree. -/
 def spaXCongr (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
     (hI' : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ'}))
     (h : spaY p ϖ = spaY p ϖ') : spaX hI ≃ₜ spaX hI' where
@@ -278,7 +305,7 @@ def spaXCongr (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ})
   continuous_toFun := continuous_spaXMap hI hI' h
   continuous_invFun := continuous_spaXMap hI' hI h.symm
 
-/-- The homeomorphism of orbit spaces sends the orbit of a point of `𝒴` to its orbit. -/
+/-- The homeomorphism of orbit spaces sends the orbit of a point of $`\mathcal{Y}` to its orbit. -/
 @[simp]
 theorem spaXCongr_quotientMap
     (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
@@ -294,7 +321,7 @@ theorem spaXCongr_symm
     (hI' : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ'}))
     (h : spaY p ϖ = spaY p ϖ') : (spaXCongr hI hI' h).symm = spaXCongr hI' hI h.symm := (rfl)
 
-/-! ### The pre-adic spaces `𝒳` -/
+/-! ### The pre-adic spaces $`\mathcal{X}` -/
 
 section SpaXPreAdic
 
@@ -304,8 +331,10 @@ variable [IsTopologicalRing (WittVector p R)] (P : PairOfDefinition (WittVector 
   (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
   (hI' : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ'}))
 
-/-- **The identification of the two pre-adic spaces `𝒴` intertwines their Frobenius
-endomorphisms**: both are restrictions of the automorphism of `Spa(𝕎 R, 𝕎 R)` induced by `φ`. -/
+/-- *The identification of the two pre-adic spaces $`\mathcal{Y}` intertwines their Frobenius
+endomorphisms*: both are restrictions of the automorphism of
+$`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)` induced by $`\varphi`.
+-/
 @[reassoc]
 theorem spaYPreAdicSpaceCongr_hom_comp_spaYFrobenius (h : spaY p ϖ = spaY p ϖ') :
     (spaYPreAdicSpaceCongr P hI hI' h).hom ≫ spaYFrobenius P hI' =
@@ -326,7 +355,7 @@ theorem spaYPreAdicSpaceCongr_hom_comp_spaYFrobenius (h : spaY p ϖ = spaY p ϖ'
             (congrArg (_ ≫ ·) (spaYPreAdicSpaceCongr_hom_ofRestrict P hI hI' h).symm).trans
               (Category.assoc _ _ _).symm)
 
-/-- The inverse of `spaYPreAdicSpaceCongr` also intertwines the Frobenius endomorphisms. -/
+/-- The inverse of {name}`spaYPreAdicSpaceCongr` also intertwines the Frobenius endomorphisms. -/
 @[reassoc]
 theorem spaYPreAdicSpaceCongr_inv_comp_spaYFrobenius (h : spaY p ϖ = spaY p ϖ') :
     (spaYPreAdicSpaceCongr P hI hI' h).inv ≫ spaYFrobenius P hI =
@@ -334,12 +363,14 @@ theorem spaYPreAdicSpaceCongr_inv_comp_spaYFrobenius (h : spaY p ϖ = spaY p ϖ'
   rw [Iso.inv_comp_eq, spaYPreAdicSpaceCongr_hom_comp_spaYFrobenius_assoc, Iso.hom_inv_id,
     Category.comp_id]
 
-/-- **The pre-adic spaces `𝒳 = 𝒴 / φ^ℤ` for two pseudouniformisers are isomorphic.** If `ϖ` and
-`ϖ'` define the same subset `𝒴` of `Spa(𝕎 R, 𝕎 R)`, as they do when they generate ideals with the
-same radical (`spaY_eq_of_radical_eq`), and `𝒪_𝒴` is a sheaf, then the identification
-`spaYPreAdicSpaceCongr` of the two pre-adic spaces `𝒴` descends to an isomorphism in `𝒱^pre` of the
-Frobenius quotients, by their universal property (`isColimitQuotientPreAdicCofork`). On points it is
-the homeomorphism `spaXCongr` (`spaXPreAdicSpaceCongr_hom_base`). -/
+/-- *The pre-adic spaces $`\mathcal{X} = \mathcal{Y} / \varphi^{\mathbb{Z}}` for two
+pseudouniformisers are isomorphic.* If {lean}`ϖ` and {lean}`ϖ'` define the same subset
+$`\mathcal{Y}` of $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`, as they do when they generate
+ideals with the same radical ({name}`spaY_eq_of_radical_eq`), and $`\mathcal{O}_{\mathcal{Y}}` is a
+sheaf, then the identification {name}`spaYPreAdicSpaceCongr` of the two pre-adic spaces
+$`\mathcal{Y}` descends to an isomorphism in $`\mathcal{V}^{\mathrm{pre}}` of the Frobenius
+quotients, by their universal property ({name}`isColimitQuotientPreAdicCofork`). On points it is the
+homeomorphism {name}`spaXCongr` ({forward}`spaXPreAdicSpaceCongr_hom_base`). -/
 def spaXPreAdicSpaceCongr (h : spaY p ϖ = spaY p ϖ')
     (hY : (spaYPresheaf P ϖ).IsSheaf) :
     spaXPreAdicSpace P hI hY ≅
@@ -353,8 +384,8 @@ def spaXPreAdicSpaceCongr (h : spaY p ϖ = spaY p ϖ')
   hom_inv_id := quotientPreAdicHom_hom_ext (by simp)
   inv_hom_id := quotientPreAdicHom_hom_ext (by simp)
 
-/-- The isomorphism of the pre-adic spaces `𝒳` is induced by the identification of the pre-adic
-spaces `𝒴`. -/
+/-- The isomorphism of the pre-adic spaces $`\mathcal{X}` is induced by the identification of the
+pre-adic spaces $`\mathcal{Y}`. -/
 @[reassoc (attr := simp)]
 theorem quotientPreAdicHom_comp_spaXPreAdicSpaceCongr_hom (h : spaY p ϖ = spaY p ϖ')
     (hY : (spaYPresheaf P ϖ).IsSheaf) :
@@ -362,8 +393,8 @@ theorem quotientPreAdicHom_comp_spaXPreAdicSpaceCongr_hom (h : spaY p ϖ = spaY 
       (spaYPreAdicSpaceCongr P hI hI' h).hom ≫ quotientPreAdicHom P hI' _ :=
   quotientPreAdicHom_comp_quotientPreAdicDesc ..
 
-/-- On points, the isomorphism of the pre-adic spaces `𝒳` is the homeomorphism `spaXCongr` of the
-orbit spaces. -/
+/-- On points, the isomorphism of the pre-adic spaces $`\mathcal{X}` is the homeomorphism
+{name}`spaXCongr` of the orbit spaces. -/
 @[simp]
 theorem spaXPreAdicSpaceCongr_hom_base (h : spaY p ϖ = spaY p ϖ')
     (hY : (spaYPresheaf P ϖ).IsSheaf) (x : spaX hI) :
@@ -380,7 +411,7 @@ theorem spaXPreAdicSpaceCongr_hom_base (h : spaY p ϖ = spaY p ϖ')
 
 end SpaXPreAdic
 
-/-! ### Frobenius on the adic spaces `𝒴`, and the adic spaces `𝒳` -/
+/-! ### Frobenius on the adic spaces $`\mathcal{Y}`, and the adic spaces $`\mathcal{X}` -/
 
 section Adic
 
@@ -390,7 +421,7 @@ variable [IsTopologicalRing (WittVector p R)] (P : PairOfDefinition (WittVector 
   (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
   (hI' : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ'}))
 
-/-- **The identification of the two adic spaces `𝒴` intertwines Frobenius.** -/
+/-- *The identification of the two adic spaces $`\mathcal{Y}` intertwines Frobenius.* -/
 @[reassoc]
 theorem spaYAdicSpaceCongr_hom_comp_spaYAdicFrobenius (h : spaY p ϖ = spaY p ϖ')
     (hY : (spaYPresheaf P ϖ).IsSheaf) :
@@ -401,7 +432,7 @@ theorem spaYAdicSpaceCongr_hom_comp_spaYAdicFrobenius (h : spaY p ϖ = spaY p ϖ
       spaYAdicSpaceCongr_hom_hom]
     exact spaYPreAdicSpaceCongr_hom_comp_spaYFrobenius P hI hI' h)
 
-/-- The inverse of `spaYAdicSpaceCongr` also intertwines Frobenius. -/
+/-- The inverse of {name}`spaYAdicSpaceCongr` also intertwines Frobenius. -/
 @[reassoc]
 theorem spaYAdicSpaceCongr_inv_comp_spaYAdicFrobenius (h : spaY p ϖ = spaY p ϖ')
     (hY : (spaYPresheaf P ϖ).IsSheaf) :
@@ -410,38 +441,42 @@ theorem spaYAdicSpaceCongr_inv_comp_spaYAdicFrobenius (h : spaY p ϖ = spaY p ϖ
   rw [Iso.inv_comp_eq, spaYAdicSpaceCongr_hom_comp_spaYAdicFrobenius_assoc, Iso.hom_inv_id,
     Category.comp_id]
 
-/-- **The adic Fargues–Fontaine curves `𝒳 = 𝒴 / φ^ℤ` for two pseudouniformisers are isomorphic.**
-If `ϖ` and `ϖ'` define the same subset `𝒴` of `Spa(𝕎 R, 𝕎 R)`, as they do when they generate ideals
-with the same radical (`spaY_eq_of_radical_eq`), and `𝒪_𝒴` is a sheaf, then the isomorphism
-`spaXPreAdicSpaceCongr` of pre-adic spaces is an isomorphism in the full subcategory `(Adic)`. It is
-the isomorphism induced by `spaYAdicSpaceCongr` on the quotients by Frobenius
-(`quotientAdicHom_comp_spaXAdicSpaceCongr_hom`), and on points it is the homeomorphism
-`spaXCongr` of orbit spaces (`spaXPreAdicSpaceCongr_hom_base`). When `R` is perfect of
-characteristic `p` and is the ring of integers of a valuation `v` on a field, and `0 < v(ϖ) < 1`,
-`𝒪_𝒴` is a sheaf by `isSheaf_spaYPresheaf`. -/
+/-- *The adic Fargues–Fontaine curves $`\mathcal{X} = \mathcal{Y} / \varphi^{\mathbb{Z}}` for two
+pseudouniformisers are isomorphic.* If {lean}`ϖ` and {lean}`ϖ'` define the same subset
+$`\mathcal{Y}` of $`\operatorname{Spa}(\mathbb{W} R, \mathbb{W} R)`, as they do when they generate
+ideals with the same radical ({name}`spaY_eq_of_radical_eq`), and $`\mathcal{O}_{\mathcal{Y}}` is a
+sheaf, then the isomorphism {name}`spaXPreAdicSpaceCongr` of pre-adic spaces is an isomorphism in
+the full subcategory $`(\mathrm{Adic})`. It is the isomorphism induced by {name}`spaYAdicSpaceCongr`
+on the quotients by Frobenius ({forward}`quotientAdicHom_comp_spaXAdicSpaceCongr_hom`), and on
+points it is the homeomorphism {name}`spaXCongr` of orbit spaces
+({name}`spaXPreAdicSpaceCongr_hom_base`). When {lean}`R` is perfect of characteristic {lean}`p` and
+is the ring of integers of a valuation $`v` on a field, and $`0 < v(\varpi) < 1`,
+$`\mathcal{O}_{\mathcal{Y}}` is a sheaf by {name}`isSheaf_spaYPresheaf`. -/
 def spaXAdicSpaceCongr (h : spaY p ϖ = spaY p ϖ') (hY : (spaYPresheaf P ϖ).IsSheaf) :
     spaXAdicSpace P hI hY ≅
       spaXAdicSpace P hI' (isSheaf_spaYPresheaf_of_spaY_eq P h hY) :=
   ObjectProperty.isoMk _ (spaXPreAdicSpaceCongr P hI hI' h hY)
 
-/-- The morphism of pre-adic spaces underlying `spaXAdicSpaceCongr` is `spaXPreAdicSpaceCongr`. -/
+/-- The morphism of pre-adic spaces underlying {name}`spaXAdicSpaceCongr` is
+{name}`spaXPreAdicSpaceCongr`. -/
 @[simp]
 theorem spaXAdicSpaceCongr_hom_hom (h : spaY p ϖ = spaY p ϖ')
     (hY : (spaYPresheaf P ϖ).IsSheaf) :
     (spaXAdicSpaceCongr P hI hI' h hY).hom.hom = (spaXPreAdicSpaceCongr P hI hI' h hY).hom :=
   (rfl)
 
-/-- The morphism of pre-adic spaces underlying the inverse of `spaXAdicSpaceCongr` is the inverse
-of `spaXPreAdicSpaceCongr`. -/
+/-- The morphism of pre-adic spaces underlying the inverse of {name}`spaXAdicSpaceCongr` is the
+inverse of {name}`spaXPreAdicSpaceCongr`. -/
 @[simp]
 theorem spaXAdicSpaceCongr_inv_hom (h : spaY p ϖ = spaY p ϖ')
     (hY : (spaYPresheaf P ϖ).IsSheaf) :
     (spaXAdicSpaceCongr P hI hI' h hY).inv.hom = (spaXPreAdicSpaceCongr P hI hI' h hY).inv :=
   (rfl)
 
-/-- **The isomorphism of the adic spaces `𝒳` is induced by the identification of the adic spaces
-`𝒴`**: it commutes with the projections `𝒴 → 𝒳`. Together with the universal property of `𝒳`
-(`isColimitQuotientAdicCofork`) this determines it. -/
+/-- *The isomorphism of the adic spaces $`\mathcal{X}` is induced by the identification of the adic
+spaces $`\mathcal{Y}`*: it commutes with the projections $`\mathcal{Y} \to \mathcal{X}`. Together
+with the universal property of $`\mathcal{X}` ({name}`isColimitQuotientAdicCofork`) this determines
+it. -/
 @[reassoc (attr := simp)]
 theorem quotientAdicHom_comp_spaXAdicSpaceCongr_hom (h : spaY p ϖ = spaY p ϖ')
     (hY : (spaYPresheaf P ϖ).IsSheaf) :

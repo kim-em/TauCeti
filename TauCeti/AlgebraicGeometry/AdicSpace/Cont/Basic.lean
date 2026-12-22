@@ -8,84 +8,106 @@ module
 public import Mathlib.Topology.Algebra.Ring.Ideal
 public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Basic
 public import TauCeti.RingTheory.Valuation.Continuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The space `Cont A` of continuous valuations
+# The space $`\operatorname{Cont}(A)` of continuous valuations
 
-**Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), Definition 7.7 and Remark 7.9.**
+*Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), Definition 7.7 and Remark 7.9.*
 
-`Cont A` is the subspace of `Spv A` cut out by continuity. Wedhorn defines it in one line —
-"the subspace of `Spv (A)` of continuous valuations" — but that line only makes sense because
-continuity is a property of the *equivalence class*, not of a chosen representative. That is
-what this file supplies, and it is the reason the definition is meaningful at all. Two further
-results of Wedhorn's come with it: the discrete case (Remark 7.8(2)) and the pullback along a
-continuous ring homomorphism (Remark 7.9).
+$`\operatorname{Cont}(A)` is the subspace of $`\operatorname{Spv}(A)` cut out by continuity. Wedhorn
+defines it in one line — "the subspace of $`\operatorname{Spv}(A)` of continuous valuations" — but
+that line only makes sense because continuity is a property of the _equivalence class_, not of a
+chosen representative. That is what this file supplies, and it is the reason the definition is
+meaningful at all. Two further results of Wedhorn's come with it: the discrete case (Remark 7.8(2))
+and the pullback along a continuous ring homomorphism (Remark 7.9).
 
 ## Why this is not automatic
 
-A point of `Spv A` is a valuative relation, so a predicate on valuations descends to it only if
-equivalent valuations agree on the predicate. For continuity as Wedhorn states it — the
-quantifier running over the value group `Γ_v` — that holds, and
-`Valuation.IsEquiv.isContinuous_iff` says so. Had continuity instead been asked of every
-`γ` in the ambient codomain, it would **not** descend, and `Cont A` would not be well defined;
-the module docstring of `TauCeti.RingTheory.Valuation.Continuous.Basic` carries the
-counterexample.
+A point of $`\operatorname{Spv}(A)` is a valuative relation, so a predicate on valuations descends
+to it only if equivalent valuations agree on the predicate. For continuity as Wedhorn states it —
+the quantifier running over the value group $`\Gamma_v` — that holds, and
+{name}`Valuation.IsEquiv.isContinuous_iff` says so. Had continuity instead been asked of every
+$`\gamma` in the ambient codomain, it would *not* descend, and $`\operatorname{Cont}(A)` would not
+be well defined; the module docstring of {module}`TauCeti.RingTheory.Valuation.Continuous.Basic`
+carries the counterexample.
 
-So `IsContinuous` is defined here by testing the *canonical* valuation of the point, and
-`isContinuous_ofValuation_iff` says the test may equally be run on any representative.
+So {forward (full := TauCeti.ValuationSpectrum.IsContinuous)}`IsContinuous` is defined here by
+testing the _canonical_ valuation of the point, and
+{forward (full := TauCeti.ValuationSpectrum.isContinuous_ofValuation_iff)}`isContinuous_ofValuation_iff`
+says the test may equally be run on any representative.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.IsContinuous` : continuity of a point of `Spv A`, in the
-  attained-value sense.
-* `TauCeti.ValuationSpectrum.cont` : **Wedhorn's `Cont A`**, the set of continuous points, cut
-  out by the attained-value test — see its docstring for how that relates to Wedhorn's
-  value-group quantifier.
+* {forward}`TauCeti.ValuationSpectrum.IsContinuous` : continuity of a point of
+  $`\operatorname{Spv}(A)`, in the attained-value sense.
+* {forward}`TauCeti.ValuationSpectrum.cont` : *Wedhorn's $`\operatorname{Cont}(A)`*, the set of
+  continuous points, cut out by the attained-value test — see its docstring for how that relates to
+  Wedhorn's value-group quantifier.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isContinuous_ofValuation_iff` : continuity may be tested on any
-  representative, not only the canonical one — the well-definedness making `cont` meaningful.
-  Membership `ofValuation w ∈ cont A` reduces to it through the `@[simp]` `mem_cont_iff`.
-* `TauCeti.ValuationSpectrum.isContinuous_trivialSection_iff` : the trivial valuation of a
-  prime is a continuous point exactly when that prime is open — **Remark 4.6**, and the
+* {forward}`TauCeti.ValuationSpectrum.isContinuous_ofValuation_iff` : continuity may be tested on
+  any representative, not only the canonical one — the well-definedness making
+  {forward (full := TauCeti.ValuationSpectrum.cont)}`cont` meaningful. Membership
+  $`\operatorname{ofValuation}(w) \in \operatorname{cont}(A)` reduces to it through the
+  {attr}`@[simp]` {forward (full := TauCeti.ValuationSpectrum.mem_cont_iff)}`mem_cont_iff`.
+* {forward}`TauCeti.ValuationSpectrum.isContinuous_trivialSection_iff` : the trivial valuation of a
+  prime is a continuous point exactly when that prime is open — *Remark 4.6*, and the
   continuity input to Proposition 7.51.
-* `TauCeti.ValuationSpectrum.IsContinuous.comap` : **Remark 7.9**, that a continuous ring
-  homomorphism pulls continuous points back to continuous points. Combined with `mem_cont_iff`
-  this is exactly the statement that `comap φ` restricts to a map `Cont B → Cont A`; no separate
-  set-level lemma is kept for it, since that would be this one after unfolding.
-* `TauCeti.ValuationSpectrum.IsContinuous.quotientLift` : continuity descends to the canonical
-  lift through a quotient.
-* `TauCeti.ValuationSpectrum.isContinuous_of_isOpen_supp` : a point with open support is
+* {forward}`TauCeti.ValuationSpectrum.IsContinuous.comap` : *Remark 7.9*, that a continuous ring
+  homomorphism pulls continuous points back to continuous points. Combined with
+  {forward (full := TauCeti.ValuationSpectrum.mem_cont_iff)}`mem_cont_iff` this is exactly the
+  statement that $`\operatorname{comap}(\varphi)` restricts to a map
+  $`\operatorname{Cont}(B) \to \operatorname{Cont}(A)`; no separate set-level lemma is kept for it,
+  since that would be this one after unfolding.
+* {forward}`TauCeti.ValuationSpectrum.IsContinuous.quotientLift` : continuity descends to the
+  canonical lift through a quotient.
+* {forward}`TauCeti.ValuationSpectrum.isContinuous_of_isOpen_supp` : a point with open support is
   continuous.
-* `TauCeti.ValuationSpectrum.IsContinuous.isClosed_supp` : the support of a continuous point is
-  closed.
-* `TauCeti.ValuationSpectrum.IsContinuous.of_specializes_of_supp_eq` : a specialization of a
-  continuous point with the same support is continuous.
-* `TauCeti.ValuationSpectrum.closure_zero_subset_supp_of_isContinuous`,
-  `closure_zero_le_supp_of_isContinuous`: every continuous valuation kills the closure of zero.
-* `TauCeti.ValuationSpectrum.cont_eq_univ` : **Remark 7.8(2)**, `Cont A = Spv A` for discrete `A`.
-* `TauCeti.ValuationSpectrum.cont_eq_empty_of_one_mem_closure_zero` : if `1` belongs to the
-  closure of zero, then `Cont A` is empty.
+* {forward}`TauCeti.ValuationSpectrum.IsContinuous.isClosed_supp` : the support of a continuous
+  point is closed.
+* {forward}`TauCeti.ValuationSpectrum.IsContinuous.of_specializes_of_supp_eq` : a specialization of
+  a continuous point with the same support is continuous.
+* {forward}`TauCeti.ValuationSpectrum.closure_zero_subset_supp_of_isContinuous`,
+  {forward (full := TauCeti.ValuationSpectrum.closure_zero_le_supp_of_isContinuous)}`closure_zero_le_supp_of_isContinuous`:
+  every continuous valuation kills the closure of zero.
+* {forward}`TauCeti.ValuationSpectrum.cont_eq_univ` : *Remark 7.8(2)*,
+  $`\operatorname{Cont}(A) = \operatorname{Spv}(A)` for discrete $`A`.
+* {forward}`TauCeti.ValuationSpectrum.cont_eq_empty_of_one_mem_closure_zero` : if $`1` belongs to
+  the closure of zero, then $`\operatorname{Cont}(A)` is empty.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 7.7 and Remarks 7.8, 7.9; Remark
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 7.7 and Remarks 7.8, 7.9; Remark
   4.6 and Proposition 7.51 for the trivial valuation of an open prime.
 
 ## Provenance
 
-The corresponding development in AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), branch
-`dev/adic-spaces` at commit `37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`, project
-`projects/AdicSpaces/`, file `Adic spaces/ContinuousValuations.lean`, was consulted rather than
-copied. Its `ValuationSpectrum.IsContinuous` also tests the canonical valuation, but because its
-valuation-level predicate quantifies over the ambient codomain it can only offer the one-way
-`isContinuous_ofValuation_of`; the `↔` here is what makes `cont` well defined.
+The corresponding development in AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0),
+branch dev/adic-spaces at commit [37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae],
+project
+[projects/AdicSpaces/](https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces),
+file [Adic
+spaces/ContinuousValuations.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/ContinuousValuations.lean),
+was consulted rather than copied. Its
+{forward (full := TauCeti.ValuationSpectrum.IsContinuous)}`ValuationSpectrum.IsContinuous` also
+tests the canonical valuation, but because its valuation-level predicate quantifies over the ambient
+codomain it can only offer the one-way implication from a continuous representative to a continuous
+point; the $`\leftrightarrow` here is what makes
+{forward (full := TauCeti.ValuationSpectrum.cont)}`cont` well defined.
 
-`isContinuous_trivialSection_iff` comes from a second file of that same project,
-`Adic spaces/AdicSpectrum.lean`, section `Prop752`, which runs the argument inline for maximal
-ideals on the way to Wedhorn 7.52(2). It is stated here for prime ideals as a named
-characterisation, so that the downstream development can cite it instead of repeating it.
+{forward (full := TauCeti.ValuationSpectrum.isContinuous_trivialSection_iff)}`isContinuous_trivialSection_iff`
+comes from a second file of that same project, [Adic
+spaces/AdicSpectrum.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/AdicSpectrum.lean),
+section Prop752, which runs the argument inline for maximal ideals on the way to Wedhorn 7.52(2). It
+is stated here for prime ideals as a named characterisation, so that the downstream development can
+cite it instead of repeating it.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 public section
@@ -96,12 +118,12 @@ open TauCeti Valuation
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A]
 
-/-- **Continuity of a point of `Spv A`.** A point is *continuous* when its canonical valuation
-is, in the attained-value sense of `Valuation.IsContinuous`. Any representative would do
-— that is `isContinuous_ofValuation_iff` — but the canonical one makes the definition depend on
-nothing chosen.
+/-- *Continuity of a point of {lean}`Spv A`.* A point is _continuous_ when its canonical valuation
+is, in the attained-value sense of {name}`Valuation.IsContinuous`. Any representative would do —
+that is {forward}`isContinuous_ofValuation_iff` — but the canonical one makes the definition depend
+on nothing chosen.
 
-Under `[ContinuousConstSMul Aᵐᵒᵖ A]` this is Wedhorn's Definition 7.7; see `cont`. -/
+Under {lean}`[ContinuousConstSMul Aᵐᵒᵖ A]` this is Wedhorn's Definition 7.7; see {forward}`cont`. -/
 def IsContinuous (v : Spv A) : Prop :=
   v.valuation.IsContinuous
 
@@ -110,41 +132,43 @@ def IsContinuous (v : Spv A) : Prop :=
 theorem isContinuous_def (v : Spv A) : v.IsContinuous ↔ v.valuation.IsContinuous :=
   Iff.rfl
 
-/-- **Wedhorn's `Cont A`**: the continuous points of `Spv A`, as a `Set (Spv A)`. Wedhorn calls
-it a subspace; here it is the underlying set, and the subspace topology is the one the *coercion*
-`↥(cont A)` carries as a subtype of `Spv A`.
+/-- *Wedhorn's $`\operatorname{Cont}(A)`*: the continuous points of {lean}`Spv A`, as a
+{lean}`Set (Spv A)`. Wedhorn calls it a subspace; here it is the underlying set, and the subspace
+topology is the one the _coercion_ {lean}`↥(cont A)` carries as a subtype of {lean}`Spv A`.
 
-Membership is the attained-value test of `Valuation.IsContinuous`, which is Wedhorn's
+Membership is the attained-value test of {name}`Valuation.IsContinuous`, which is Wedhorn's
 Definition 7.7 once right multiplication is continuous —
-`isContinuous_iff_forall_isOpen_lt_div` is that step, and it is where
-`[ContinuousConstSMul Aᵐᵒᵖ A]` is asked for. It is *not* asked for
-here: an unused instance argument is a lint violation, and every setting `Cont A` is used in — a
-Huber ring, and `Spa` beyond it — is a topological ring, which supplies it at the point of use. -/
+{name}`isContinuous_iff_forall_isOpen_lt_div` is that step, and it is where
+{lean}`[ContinuousConstSMul Aᵐᵒᵖ A]` is asked for. It is _not_ asked for here: an unused instance
+argument is a lint violation, and every setting $`\operatorname{Cont}(A)` is used in — a Huber ring,
+and $`\operatorname{Spa}` beyond it — is a topological ring, which supplies it at the point of use.
+-/
 def cont (A : Type*) [CommRing A] [TopologicalSpace A] : Set (Spv A) :=
   {v : Spv A | v.IsContinuous}
 
 @[simp]
 theorem mem_cont_iff (v : Spv A) : v ∈ cont A ↔ v.IsContinuous := Iff.rfl
 
-/-- **Continuity may be tested on any representative.** This is what makes `cont` well defined:
-the point `ofValuation w` is continuous exactly when `w` is, for every `w` in the class, not
-merely for the canonical one. It rests on `Valuation.IsEquiv.isContinuous_iff`, and
+/-- *Continuity may be tested on any representative.* This is what makes {name}`cont` well defined:
+the point {lean}`ofValuation w` is continuous exactly when {lean}`w` is, for every {lean}`w` in the
+class, not merely for the canonical one. It rests on {name}`Valuation.IsEquiv.isContinuous_iff`, and
 would fail for a continuity predicate quantified over the ambient codomain.
 
-Not `@[simp]`: `isContinuous_def` already rewrites the left-hand side, so this would not be in
-simp-normal form. -/
+Not {attr}`@[simp]`: {name}`isContinuous_def` already rewrites the left-hand side, so this would not
+be in simp-normal form. -/
 theorem isContinuous_ofValuation_iff {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     (w : Valuation A Γ₀) : (ofValuation w).IsContinuous ↔ w.IsContinuous :=
   (isEquiv_valuation_ofValuation w).isContinuous_iff
 
-/-- **A trivial-valuation point is continuous exactly when its prime ideal is open.** Every
-value set of `trivialSection p` is `∅` (testing below a vanishing value) or `p.asIdeal` itself
-(testing below a surviving value), so continuity amounts to openness of the prime; conversely
-the test below `1` recovers the ideal. This is the continuity interface of the sealed
-`trivialSection` — it rests on `trivialSection_vle_iff`, not on the definition's body.
+/-- *A trivial-valuation point is continuous exactly when its prime ideal is open.* Every value set
+of {lean}`trivialSection p` is {lean}`(∅ : Set A)` (testing below a vanishing value) or
+{lean}`p.asIdeal` itself (testing below a surviving value), so continuity amounts to openness of the
+prime; conversely the test below $`1` recovers the ideal. This is the continuity interface of the
+sealed {name}`trivialSection` — it rests on {name}`trivialSection_vle_iff`, not on the definition's
+body.
 
-This is the continuity half of **Wedhorn Remark 4.6**, and the input Proposition 7.51 needs to
-exhibit an open prime as a support. The argument is AINTLIB's, from the `Prop752` section cited
+This is the continuity half of *Wedhorn Remark 4.6*, and the input Proposition 7.51 needs to
+exhibit an open prime as a support. The argument is AINTLIB's, from the Prop752 section cited
 in this file's Provenance, separated out here as a standalone characterisation. -/
 theorem isContinuous_trivialSection_iff (p : PrimeSpectrum A) :
     (trivialSection p).IsContinuous ↔ IsOpen (p.asIdeal : Set A) := by
@@ -169,7 +193,7 @@ theorem isContinuous_trivialSection_iff (p : PrimeSpectrum A) :
     · exact isOpen_empty
     · exact hp
 
-/-- **Wedhorn Remark 7.8(2).** Over a discrete ring every point is continuous. -/
+/-- *Wedhorn Remark 7.8(2).* Over a discrete ring every point is continuous. -/
 @[simp]
 theorem cont_eq_univ [DiscreteTopology A] : cont A = Set.univ :=
   Set.eq_univ_of_forall fun v ↦
@@ -179,20 +203,22 @@ section SeparatelyContinuousAdd
 
 variable [SeparatelyContinuousAdd A]
 
-/-- The support of a continuous point of `Spv A` is closed. -/
+/-- The support of a continuous point of {lean}`Spv A` is closed. -/
 theorem IsContinuous.isClosed_supp {v : Spv A} (hv : v.IsContinuous) :
     IsClosed (v.supp : Set A) :=
   v.supp_eq_valuation_supp ▸ ((isContinuous_def v).mp hv).isClosed_supp
 
 /-- The support of every continuous valuation contains the closure of zero. This is the set-level
 form, needing only separately continuous addition; over a topological ring,
-`closure_zero_le_supp_of_isContinuous` states it for the ideal `Ideal.closure ⊥`. -/
+{forward}`closure_zero_le_supp_of_isContinuous` states it for the ideal
+$`\operatorname{closure}(\bot)`. -/
 theorem closure_zero_subset_supp_of_isContinuous {v : Spv A} (hv : v.IsContinuous) :
     closure ({0} : Set A) ⊆ v.supp :=
   closure_minimal (by simp) hv.isClosed_supp
 
-/-- **The `1 ∈ closure {0} → Cont A = ∅` half of Wedhorn Proposition 7.49(1).** If `1 ∈ closure {0}`
-in a commutative ring `A` with separately continuous addition, then `Cont A = ∅`. -/
+/-- *The $`1 \in \operatorname{closure}\{0\} \to \operatorname{Cont}(A) = \emptyset` half of Wedhorn
+Proposition 7.49(1).* If {lean}`1 ∈ closure {0}` in a commutative ring {lean}`A` with separately
+continuous addition, then $`\operatorname{Cont}(A) = \emptyset`. -/
 theorem cont_eq_empty_of_one_mem_closure_zero (h : (1 : A) ∈ closure ({0} : Set A)) :
     cont A = ∅ := by
   ext v
@@ -201,15 +227,16 @@ theorem cont_eq_empty_of_one_mem_closure_zero (h : (1 : A) ∈ closure ({0} : Se
   exact (inferInstance : v.supp.IsPrime).ne_top ((Ideal.eq_top_iff_one _).mpr
     (closure_zero_subset_supp_of_isContinuous hv h))
 
-/-- **A point with open support is continuous**, by `Valuation.isContinuous_of_isOpen_supp` applied
-to its canonical valuation. -/
+/-- *A point with open support is continuous*, by {name}`Valuation.isContinuous_of_isOpen_supp`
+applied to its canonical valuation. -/
 theorem isContinuous_of_isOpen_supp {v : Spv A} (hv : IsOpen (v.supp : Set A)) :
     v.IsContinuous :=
   (isContinuous_def v).mpr (Valuation.isContinuous_of_isOpen_supp (supp_eq_valuation_supp v ▸ hv))
 
-/-- **Same-support specializations of continuous points are continuous.** If `x` is continuous
-and specializes to `x'` with the same support, then `x'` refines `x`: `x(a) < x(b)` forces
-`x'(a) < x'(b)`. So `x'` is continuous by `Valuation.IsContinuous.of_lt_imp_lt`. -/
+/-- *Same-support specializations of continuous points are continuous.* If {lean}`x` is continuous
+and specializes to {lean}`x'` with the same support, then {lean}`x'` refines {lean}`x`:
+$`x(a) < x(b)` forces $`x'(a) < x'(b)`. So {lean}`x'` is continuous by
+{name}`Valuation.IsContinuous.of_lt_imp_lt`. -/
 theorem IsContinuous.of_specializes_of_supp_eq {x x' : Spv A} (hx : x.IsContinuous)
     (h : x ⤳ x') (hs : x'.supp = x.supp) : x'.IsContinuous := by
   have h0 := valuation_eq_zero_iff_of_supp_eq hs
@@ -236,14 +263,14 @@ theorem closure_zero_le_supp_of_isContinuous {v : Spv A} (hv : v.IsContinuous) :
 
 end TopologicalRing
 
-/-- **Wedhorn Remark 7.9.** A continuous ring homomorphism pulls continuous points back to
-continuous points, so it restricts to a map `Cont B → Cont A`. -/
+/-- *Wedhorn Remark 7.9.* A continuous ring homomorphism pulls continuous points back to
+continuous points, so it restricts to a map $`\operatorname{Cont}(B) \to \operatorname{Cont}(A)`. -/
 theorem IsContinuous.comap {B : Type*} [CommRing B] [TopologicalSpace B] {φ : A →+* B}
     (hφ : Continuous φ) {v : Spv B} (hv : v.IsContinuous) : (comap φ v).IsContinuous := by
   rw [← ofValuation_valuation v, comap_ofValuation, isContinuous_ofValuation_iff]
   exact (isContinuous_def v |>.mp hv).comap hφ
 
-/-- Continuity of the lifted valuation on the quotient ring `A ⧸ J`. -/
+/-- Continuity of the lifted valuation on the quotient ring $`A / J`. -/
 theorem IsContinuous.quotientLift (J : Ideal A) ⦃v : Spv A⦄ (hJ : J ≤ v.supp)
     (hv : v.IsContinuous) : (TauCeti.ValuationSpectrum.quotientLift J hJ).IsContinuous := by
   have hv_cont : Valuation.IsContinuous v.valuation := (isContinuous_def v).mp hv

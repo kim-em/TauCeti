@@ -15,47 +15,56 @@ set_option doc.verso true
 /-!
 # The polynomial beta-gamma vertex algebra
 
-Fix a type `ι` of beta-gamma pairs; in the free-field realization of an affine algebra these
+Fix a type $`\iota` of beta-gamma pairs; in the free-field realization of an affine algebra these
 are the positive roots. The carrier is the polynomial algebra on the variables
-`(a, Sum.inl k)` and `(a, Sum.inr k)` for `a : ι` and `k : ℕ`: the beta and gamma creation
-variables of the pair `a` at creation level `k`. Beta modes create at negative indices and gamma
-modes create at nonpositive indices; the physical gamma index is shifted by one from the
-normalized state-field index.
+{forward_lean}`((a, Sum.inl k) : ι × (ℕ ⊕ ℕ))` and {forward_lean}`((a, Sum.inr k) : ι × (ℕ ⊕ ℕ))`
+for $`a \in \iota` and $`k \in \mathbb{N}`: the beta and gamma creation variables of the pair $`a`
+at creation level $`k`. Beta modes create at negative indices and gamma modes create at
+nonpositive indices; the physical gamma index is shifted by one from the normalized state-field
+index.
 
-The modes satisfy the Weyl relations `[β_(a,m), γ_(b,n)] = δ_(a,b) δ_(m+n,0)`, all other modes
-commuting. The fields are local and translation covariant, and, when the polynomial carrier has
-torsion-free additive group (`HasUniqueDiv`), reconstruct the full formal vertex algebra
-`TauCeti.BetaGamma.formalVertexAxioms` with vacuum 1. The translation derivation raises each
-creation level with its natural multiplicity. The products of the generating states are the
+The modes satisfy the Weyl relations
+$`[\beta_{a,m}, \gamma_{b,n}] = \delta_{a,b} \delta_{m+n,0}`, all other modes commuting. The
+fields are local and translation covariant, and, when the polynomial carrier has torsion-free
+additive group
+({name}`HasUniqueDiv`), reconstruct the full formal vertex algebra
+{forward}`TauCeti.BetaGamma.formalVertexAxioms` with vacuum 1. The translation derivation raises
+each creation level with its natural multiplicity. The products of the generating states are the
 ordered singular parts
 
-`β_a(z) γ_b(w) ∼ δ_(a,b) / (z - w)`, `γ_b(z) β_a(w) ∼ -δ_(a,b) / (z - w)`,
+$`\beta_a(z) \gamma_b(w) \sim \delta_{a,b} / (z - w)`,
+$`\gamma_b(z) \beta_a(w) \sim -\delta_{a,b} / (z - w)`,
 
 with beta-beta and gamma-gamma products regular
-(`TauCeti.BetaGamma.ncoeff_natCast_betaField_X_inr_zero` and its three companions).
+({forward}`TauCeti.BetaGamma.ncoeff_natCast_betaField_X_inr_zero` and its three companions).
 
 ## Main definitions
 
-* `TauCeti.BetaGamma.betaMode`, `TauCeti.BetaGamma.gammaMode`: the physical modes of one pair.
-* `TauCeti.BetaGamma.betaField`, `TauCeti.BetaGamma.gammaField`: the fields of one pair.
-* `TauCeti.BetaGamma.translation`: the translation derivation.
-* `TauCeti.BetaGamma.formalVertexAxioms`: the beta-gamma vertex algebra.
+* {forward}`TauCeti.BetaGamma.betaMode`, {forward}`TauCeti.BetaGamma.gammaMode`: the physical
+  modes of one pair.
+* {forward}`TauCeti.BetaGamma.betaField`, {forward}`TauCeti.BetaGamma.gammaField`: the fields of
+  one pair.
+* {forward}`TauCeti.BetaGamma.translation`: the translation derivation.
+* {forward}`TauCeti.BetaGamma.formalVertexAxioms`: the beta-gamma vertex algebra.
 
 ## Main results
 
-* `TauCeti.BetaGamma.betaMode_gammaMode_sub_gammaMode_betaMode`: the Weyl relations.
-* `TauCeti.BetaGamma.formalVertexAxioms_field_X_inl_zero`,
-  `TauCeti.BetaGamma.formalVertexAxioms_field_X_inr_zero`: the creation states of a pair have
-  the beta and gamma fields of that pair.
-* `TauCeti.BetaGamma.eq_formalVertexAxioms`: uniqueness of the beta-gamma vertex algebra.
+* {forward}`TauCeti.BetaGamma.betaMode_gammaMode_sub_gammaMode_betaMode`: the Weyl relations.
+* {forward}`TauCeti.BetaGamma.formalVertexAxioms_field_X_inl_zero`,
+  {forward}`TauCeti.BetaGamma.formalVertexAxioms_field_X_inr_zero`: the creation states of a pair
+  have the beta and gamma fields of that pair.
+* {forward}`TauCeti.BetaGamma.eq_formalVertexAxioms`: uniqueness of the beta-gamma vertex
+  algebra.
 
 ## References
 
 * Fedor K. Popov, [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA), revision
-  faedf8eb9e3fe275d3ac09e645aac694e496e965, `VOA/Examples/BetaGammaField.lean`,
+  faedf8eb9e3fe275d3ac09e645aac694e496e965, [VOA/Examples/BetaGammaField.lean][BetaGammaField],
   for the one-pair formalization, with Leonardo Rastelli's informal mathematical contribution.
 * E. Frenkel, _Langlands Correspondence for Loop Groups_, Cambridge University Press (2007),
   §5.3.3 and §5.4.1, for the Weyl algebra of the positive roots and its Fock module.
+
+[BetaGammaField]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/BetaGammaField.lean
 -/
 
 public section

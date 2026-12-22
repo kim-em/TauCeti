@@ -13,8 +13,9 @@ set_option doc.verso true
 /-!
 # Functoriality of word-filtration associated gradeds
 
-Let the $`R`-linear map $`f` from $`M` to $`A` and the $`R`-linear map $`f'` from $`N` to $`B` generate word filtrations of two $`R`-algebras. An algebra
-homomorphism $`g` from $`A` to $`B` over $`R` sending every generator $`f(m)` into the first target step
+Let the $`R`-linear map $`f` from $`M` to $`A` and the $`R`-linear map $`f'` from $`N` to $`B`
+generate word filtrations of two $`R`-algebras. An algebra homomorphism $`g` from $`A` to $`B` over
+$`R` sending every generator $`f(m)` into the first target step
 $`\operatorname{wordFiltration}(f', 1)` preserves every filtration step
 ({name}`TauCeti.Algebra.map_mem_wordFiltration`), and also every preceding step
 ({name}`TauCeti.Algebra.map_mem_wordFiltrationPrevious`). It therefore induces linear maps of the
@@ -27,8 +28,10 @@ acting on universal enveloping algebras.
 
 The construction generalizes the one first written for universal enveloping algebras in
 {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Functoriality`;
-{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Functoriality")}`TauCeti.UniversalEnvelopingAlgebra.mapGradedPiece` and
-{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Functoriality")}`TauCeti.UniversalEnvelopingAlgebra.mapAssociatedGraded` are now its specializations.
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Functoriality")}`TauCeti.UniversalEnvelopingAlgebra.mapGradedPiece`
+and
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Functoriality")}`TauCeti.UniversalEnvelopingAlgebra.mapAssociatedGraded`
+are now its specializations.
 
 ## Main definitions
 

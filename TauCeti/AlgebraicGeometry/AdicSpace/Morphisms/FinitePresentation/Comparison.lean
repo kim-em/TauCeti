@@ -15,42 +15,56 @@ import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Complete.Chart
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Discreteness
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Emptiness
 import TauCeti.RingTheory.Huber.NoetherianType.TopologicallyFiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Analytic, noetherian, and discrete affinoid comparisons for `LocallyOfFinitePresentation`
+# Analytic, noetherian, and discrete affinoid comparisons for
+{forward_lean (ns := TauCeti.AdicSpace.LocallyOfFiniteType)}`LocallyOfFinitePresentation`
 
-Compares `LocallyOfFinitePresentation` with `LocallyOfFiniteType` and establishes analytic base
-change as well as affinoid and discrete criteria:
+Compares {forward_lean (ns := TauCeti.AdicSpace.LocallyOfFiniteType)}`LocallyOfFinitePresentation`
+with {forward_lean (ns := TauCeti.AdicSpace.LocallyOfFiniteType)}`LocallyOfFiniteType` and
+establishes analytic base change as well as affinoid and discrete criteria:
 
-* Over `Y.IsLocallyHuberStandard`, `LocallyOfFinitePresentation f ↔ LocallyOfFiniteType f` when
-  every discrete complete affinoid open of `Y` is noetherian, in particular when `Y` is analytic;
-  consequently `LocallyOfFinitePresentation` is stable under adic base change over an analytic
-  stably sheafy target (in particular over any locally noetherian analytic target).
-* Over `IsHuberStandard A`, `comapOfPresentation` and `comapOfPair` are locally of finite
-  presentation under `φ.IsTopologicallyFiniteType` and
-  `DiscreteTopology A → φ.toRingHom.FinitePresentation` (automatic over strongly noetherian Tate
-  rings).
-* For `Pair.discrete`,
-  `LocallyOfFinitePresentation (comapOfPair hS hT φ) ↔ φ.toRingHom.FinitePresentation`.
+* Over {name}`TauCeti.AdicSpace.IsLocallyHuberStandard` of $`Y`,
+  {forward_lean (ns := TauCeti.AdicSpace.LocallyOfFiniteType)}`LocallyOfFinitePresentation f ↔ LocallyOfFiniteType f`
+  when every discrete complete affinoid open of $`Y` is noetherian, in particular when $`Y` is
+  analytic; consequently
+  {forward_lean (ns := TauCeti.AdicSpace.LocallyOfFiniteType)}`LocallyOfFinitePresentation` is
+  stable under adic base change over an analytic stably sheafy target (in particular over any
+  locally noetherian analytic target).
+* Over {name (full := TauCeti.Huber.IsHuberStandard)}`IsHuberStandard` of $`A`,
+  {name}`TauCeti.AdicSpace.comapOfPresentation` and {name}`TauCeti.AdicSpace.comapOfPair` are
+  locally of finite presentation under $`\varphi` being topologically of finite type and $`A`
+  discrete ({name}`DiscreteTopology`) implies that the underlying ring map of $`\varphi` is
+  {name}`RingHom.FinitePresentation` (automatic over strongly noetherian Tate rings).
+* For {name (full := TauCeti.Huber.Pair.discrete)}`Pair.discrete`, the morphism
+  {name}`TauCeti.AdicSpace.comapOfPair` built from $`hS`, $`hT` and $`\varphi` is
+  {forward_lean (ns := TauCeti.AdicSpace.LocallyOfFiniteType)}`LocallyOfFinitePresentation` iff the
+  underlying ring map of $`\varphi` is {name}`RingHom.FinitePresentation`.
 
 ## Main results
 
-* `locallyOfFinitePresentation_iff_locallyOfFiniteType_of_forall_discrete_isNoetherianRing`,
-  `locallyOfFinitePresentation_iff_locallyOfFiniteType_of_analyticPoints_eq_univ`,
-  `locallyOfFinitePresentation_iff_locallyOfFiniteType_of_isAnalytic`, and `IsLocallyNoetherian`
+* {forward (full := TauCeti.AdicSpace.locallyOfFinitePresentation_iff_locallyOfFiniteType_of_forall_discrete_isNoetherianRing)}`locallyOfFinitePresentation_iff_locallyOfFiniteType_of_forall_discrete_isNoetherianRing`,
+  {forward_lean (ns := TauCeti.AdicSpace.LocallyOfFiniteType)}`locallyOfFinitePresentation_iff_locallyOfFiniteType_of_analyticPoints_eq_univ`,
+  {forward_lean (ns := TauCeti.AdicSpace.LocallyOfFiniteType)}`locallyOfFinitePresentation_iff_locallyOfFiniteType_of_isAnalytic`,
+  and {forward_lean (ns := TauCeti.AdicSpace.LocallyOfFiniteType)}`IsLocallyNoetherian`
   counterparts.
-* `LocallyOfFiniteType.locallyOfFinitePresentation_analyticLocusMap`.
-* `LocallyOfFinitePresentation.of_isPullback_of_isAnalytic`,
-  `IsLocallyNoetherian.locallyOfFinitePresentation_of_isPullback_of_isAnalytic`.
-* `locallyOfFinitePresentation_comapOfPresentation`, `locallyOfFinitePresentation_comapOfPair`,
-  `locallyOfFinitePresentation_comapOfPair_of_isTateRing`.
-* `LocallyOfFinitePresentation.finitePresentation_of_discreteTopology`,
-  `locallyOfFinitePresentation_comapOfPair_discrete_iff`.
+* {forward (full := TauCeti.AdicSpace.LocallyOfFiniteType.locallyOfFinitePresentation_analyticLocusMap)}`LocallyOfFiniteType.locallyOfFinitePresentation_analyticLocusMap`.
+* {forward (full := TauCeti.AdicSpace.LocallyOfFinitePresentation.of_isPullback_of_isAnalytic)}`LocallyOfFinitePresentation.of_isPullback_of_isAnalytic`,
+  {forward (full := TauCeti.AdicSpace.IsLocallyNoetherian.locallyOfFinitePresentation_of_isPullback_of_isAnalytic)}`IsLocallyNoetherian.locallyOfFinitePresentation_of_isPullback_of_isAnalytic`.
+* {forward (full := TauCeti.AdicSpace.locallyOfFinitePresentation_comapOfPresentation)}`locallyOfFinitePresentation_comapOfPresentation`,
+  {forward (full := TauCeti.AdicSpace.locallyOfFinitePresentation_comapOfPair)}`locallyOfFinitePresentation_comapOfPair`,
+  {forward (full := TauCeti.AdicSpace.locallyOfFinitePresentation_comapOfPair_of_isTateRing)}`locallyOfFinitePresentation_comapOfPair_of_isTateRing`.
+* {forward (full := TauCeti.AdicSpace.LocallyOfFinitePresentation.finitePresentation_of_discreteTopology)}`LocallyOfFinitePresentation.finitePresentation_of_discreteTopology`,
+  {forward (full := TauCeti.AdicSpace.locallyOfFinitePresentation_comapOfPair_discrete_iff)}`locallyOfFinitePresentation_comapOfPair_discrete_iff`.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces* (1996), §1.1–1.2.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 6.37, Definition 8.48.
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_ (1996), §1.1–1.2.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 6.37, Definition
+  8.48.
 -/
 
 public section
@@ -65,10 +79,10 @@ universe u
 
 variable {X Y Z S : AdicSpace.{u}}
 
-/-- **Discrete-noetherian criterion comparing `LocallyOfFinitePresentation` and
-`LocallyOfFiniteType`**: over `Y.IsLocallyHuberStandard`, `f` is locally of finite presentation
-iff it is locally of finite type whenever every discrete complete affinoid open of `Y` is
-noetherian. -/
+/-- *Discrete-noetherian criterion comparing {name}`LocallyOfFinitePresentation` and
+{name}`LocallyOfFiniteType`*: over {lean}`Y.IsLocallyHuberStandard`, {lean}`f` is locally of finite
+presentation iff it is locally of finite type whenever every discrete complete affinoid open of
+{lean}`Y` is noetherian. -/
 theorem locallyOfFinitePresentation_iff_locallyOfFiniteType_of_forall_discrete_isNoetherianRing
     {f : X ⟶ Y} (hY : Y.IsLocallyHuberStandard)
     (hnoeth : ∀ (A : Type u) [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
@@ -101,9 +115,9 @@ theorem locallyOfFinitePresentation_iff_locallyOfFiniteType_of_forall_discrete_i
   exact RingHom.FinitePresentation.of_finiteType.mp
     hβ.isTopologicallyFiniteType_toRingHom.finiteType
 
-/-- **Over an analytic target locally of Huber's standing class, `LocallyOfFinitePresentation` and
-`LocallyOfFiniteType` coincide** (Huber 1996, §1.2): every discrete complete affinoid open of `Y`
-is empty, hence has subsingleton (therefore noetherian) coordinate ring. -/
+/-- *Over an analytic target locally of Huber's standing class, {name}`LocallyOfFinitePresentation`
+and {name}`LocallyOfFiniteType` coincide* (Huber 1996, §1.2): every discrete complete affinoid open
+of {lean}`Y` is empty, hence has subsingleton (therefore noetherian) coordinate ring. -/
 theorem locallyOfFinitePresentation_iff_locallyOfFiniteType_of_analyticPoints_eq_univ
     {f : X ⟶ Y} (hY : Y.IsLocallyHuberStandard) (ha : Y.obj.analyticPoints = Set.univ) :
     LocallyOfFinitePresentation f ↔ LocallyOfFiniteType f := by
@@ -124,18 +138,19 @@ theorem locallyOfFinitePresentation_iff_locallyOfFiniteType_of_analyticPoints_eq
     (spa_eq_empty_iff_subsingleton S.plus S.isRingOfIntegralElements).mp hspa_empty
   infer_instance
 
-/-- **Over an analytic target locally of Huber's standing class (`Y.IsAnalytic`),
-`LocallyOfFinitePresentation` and `LocallyOfFiniteType` coincide** (Huber 1996, §1.2). -/
+/-- *Over an analytic target locally of Huber's standing class ({lean}`Y.IsAnalytic`),
+{name}`LocallyOfFinitePresentation` and {name}`LocallyOfFiniteType` coincide* (Huber 1996, §1.2). -/
 theorem locallyOfFinitePresentation_iff_locallyOfFiniteType_of_isAnalytic {f : X ⟶ Y}
     (hY : Y.IsLocallyHuberStandard) (ha : Y.IsAnalytic) :
     LocallyOfFinitePresentation f ↔ LocallyOfFiniteType f :=
   locallyOfFinitePresentation_iff_locallyOfFiniteType_of_analyticPoints_eq_univ hY
     ha.analyticPoints_eq_univ
 
-/-- **Adic base-change stability of `LocallyOfFinitePresentation` over an analytic target**: in any
-pullback square `IsPullback p q f g` in `AdicSpace`, if `f : X ⟶ S` is locally of finite
-presentation, `g : Y ⟶ S` is adic, and `Y` is analytic, locally stably sheafy, and locally of
-Huber's standing class, then `q : Z ⟶ Y` is locally of finite presentation. -/
+/-- *Adic base-change stability of {name}`LocallyOfFinitePresentation` over an analytic target*: in
+any pullback square {lean}`IsPullback p q f g` in {name}`AdicSpace`, if $`f : X \longrightarrow S`
+is locally of finite presentation, $`g : Y \longrightarrow S` is adic, and {lean}`Y` is analytic,
+locally stably sheafy, and locally of Huber's standing class, then $`q : Z \longrightarrow Y` is
+locally of finite presentation. -/
 theorem LocallyOfFinitePresentation.of_isPullback_of_isAnalytic {p : Z ⟶ X} {q : Z ⟶ Y}
     {f : X ⟶ S} {g : Y ⟶ S} (hs : IsPullback p q f g) (hf : LocallyOfFinitePresentation f)
     (hg : IsAdic g) (hY : Y.IsLocallyHuberStandard) (ha : Y.IsAnalytic)
@@ -145,26 +160,27 @@ theorem LocallyOfFinitePresentation.of_isPullback_of_isAnalytic {p : Z ⟶ X} {q
 
 namespace IsLocallyNoetherian
 
-/-- **Over a locally noetherian target whose points are all analytic, `LocallyOfFinitePresentation`
-and `LocallyOfFiniteType` coincide**. -/
+/-- *Over a locally noetherian target whose points are all analytic,
+{name}`LocallyOfFinitePresentation` and {name}`LocallyOfFiniteType` coincide*. -/
 theorem locallyOfFinitePresentation_iff_locallyOfFiniteType_of_analyticPoints_eq_univ
     {f : X ⟶ Y} (hY : Y.IsLocallyNoetherian) (ha : Y.obj.analyticPoints = Set.univ) :
     LocallyOfFinitePresentation f ↔ LocallyOfFiniteType f :=
   AdicSpace.locallyOfFinitePresentation_iff_locallyOfFiniteType_of_analyticPoints_eq_univ
     (hY.isLocallyHuberStandard_of_analyticPoints_eq_univ ha) ha
 
-/-- **Over a locally noetherian analytic target (`Y.IsAnalytic`), `LocallyOfFinitePresentation` and
-`LocallyOfFiniteType` coincide.** -/
+/-- *Over a locally noetherian analytic target ({lean}`Y.IsAnalytic`),
+{name}`LocallyOfFinitePresentation` and {name}`LocallyOfFiniteType` coincide.* -/
 theorem locallyOfFinitePresentation_iff_locallyOfFiniteType_of_isAnalytic {f : X ⟶ Y}
     (hY : Y.IsLocallyNoetherian) (ha : Y.IsAnalytic) :
     LocallyOfFinitePresentation f ↔ LocallyOfFiniteType f :=
   hY.locallyOfFinitePresentation_iff_locallyOfFiniteType_of_analyticPoints_eq_univ
     ha.analyticPoints_eq_univ
 
-/-- **Adic base-change stability of `LocallyOfFinitePresentation` over a locally noetherian
-analytic target**: in any pullback square `IsPullback p q f g` in `AdicSpace`, if `f : X ⟶ S` is
-locally of finite presentation, `g : Y ⟶ S` is adic, and `Y` is locally noetherian and analytic,
-then `q : Z ⟶ Y` is locally of finite presentation. -/
+/-- *Adic base-change stability of {name}`LocallyOfFinitePresentation` over a locally noetherian
+analytic target*: in any pullback square {lean}`IsPullback p q f g` in {name}`AdicSpace`, if
+$`f : X \longrightarrow S` is locally of finite presentation, $`g : Y \longrightarrow S` is adic,
+and {lean}`Y` is locally noetherian and analytic, then $`q : Z \longrightarrow Y` is locally of
+finite presentation. -/
 theorem locallyOfFinitePresentation_of_isPullback_of_isAnalytic {p : Z ⟶ X} {q : Z ⟶ Y}
     {f : X ⟶ S} {g : Y ⟶ S} (hs : IsPullback p q f g) (hf : LocallyOfFinitePresentation f)
     (hg : IsAdic g) (hY : Y.IsLocallyNoetherian) (ha : Y.IsAnalytic) :
@@ -176,8 +192,8 @@ theorem locallyOfFinitePresentation_of_isPullback_of_isAnalytic {p : Z ⟶ X} {q
 
 end IsLocallyNoetherian
 
-/-- **Analytic-locus upgrade**: if `f : X ⟶ Y` is locally of finite type and `Y` is locally
-noetherian, then `hf.isAdic.analyticLocusMap` is locally of finite presentation. -/
+/-- *Analytic-locus upgrade*: if $`f : X \longrightarrow Y` is locally of finite type and {lean}`Y`
+is locally noetherian, then {lean}`hf.isAdic.analyticLocusMap` is locally of finite presentation. -/
 theorem LocallyOfFiniteType.locallyOfFinitePresentation_analyticLocusMap {f : X ⟶ Y}
     (hf : LocallyOfFiniteType f) (hY : Y.IsLocallyNoetherian) :
     LocallyOfFinitePresentation hf.isAdic.analyticLocusMap :=
@@ -188,9 +204,10 @@ theorem LocallyOfFiniteType.locallyOfFinitePresentation_analyticLocusMap {f : X 
 
 section Affinoid
 
-/-- **Affinoid sufficient condition (presentation level)**: `comapOfPresentation ... φ` is locally
-of finite presentation under `IsHuberStandard A`, `φ.IsTopologicallyFiniteType`, and
-`DiscreteTopology A → φ.toRingHom.FinitePresentation`. -/
+/-- *Affinoid sufficient condition (presentation level)*: the morphism {name}`comapOfPresentation`
+built from {lean}`φ` is locally of finite presentation under {lean}`IsHuberStandard A`,
+{lean}`φ.IsTopologicallyFiniteType`, and
+{lean}`DiscreteTopology A → φ.toRingHom.FinitePresentation`. -/
 theorem locallyOfFinitePresentation_comapOfPresentation {A B : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A] [IsHuberStandard A] [CommRing B]
     [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
@@ -242,9 +259,9 @@ theorem locallyOfFinitePresentation_comapOfPresentation {A B : Type u} [CommRing
     eX.hom _).mp (hsq ▸ (MorphismProperty.cancel_right_of_respectsIso
       @LocallyOfFinitePresentation.{u} _ eY.hom).mpr hg)
 
-/-- **Affinoid sufficient condition**: `comapOfPair hS hT φ` is locally of finite presentation
-under `IsHuberStandard A`, `φ.IsTopologicallyFiniteType`, and
-`DiscreteTopology A → φ.toRingHom.FinitePresentation`. -/
+/-- *Affinoid sufficient condition*: {lean}`comapOfPair hS hT φ` is locally of finite presentation
+under {lean}`IsHuberStandard A`, {lean}`φ.IsTopologicallyFiniteType`, and
+{lean}`DiscreteTopology A → φ.toRingHom.FinitePresentation`. -/
 theorem locallyOfFinitePresentation_comapOfPair {A B : Type u} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsHuberRing A] [IsHuberStandard A] [CommRing B] [TopologicalSpace B]
     [IsTopologicalRing B] [IsHuberRing B] {S : Pair A} {T : Pair B}
@@ -257,9 +274,9 @@ theorem locallyOfFinitePresentation_comapOfPair {A B : Type u} [CommRing A] [Top
   exact (comapOfPair_iff_comapOfPresentation LocallyOfFinitePresentation hS hT P hP P' hP' φ).mpr
     (locallyOfFinitePresentation_comapOfPresentation _ _ _ _ _ _ _ _ φ hφ hfp)
 
-/-- **Affinoid sufficient condition over a Tate ring in Huber's standing class**: for `A` Tate in
-Huber's standing class and `φ` topologically of finite type, `comapOfPair hS hT φ` is locally of
-finite presentation. -/
+/-- *Affinoid sufficient condition over a Tate ring in Huber's standing class*: for {lean}`A` Tate
+in Huber's standing class and {lean}`φ` topologically of finite type, {lean}`comapOfPair hS hT φ` is
+locally of finite presentation. -/
 theorem locallyOfFinitePresentation_comapOfPair_of_isTateRing {A B : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A] [IsHuberStandard A]
     [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
@@ -277,8 +294,9 @@ theorem locallyOfFinitePresentation_comapOfPair_of_isTateRing {A B : Type u} [Co
       S.isRingOfIntegralElements.isPowerBounded_of_mem hP)).mpr
     (locallyOfFiniteType_comapOfPresentation S P hP _ T P' hP' _ φ hφ)
 
-/-- **Discrete descent for `LocallyOfFinitePresentation`**: over discrete rings, if
-`comapOfPair hS hT φ` is locally of finite presentation then `φ.toRingHom.FinitePresentation`. -/
+/-- *Discrete descent for {name}`LocallyOfFinitePresentation`*: over discrete rings, if
+{lean}`comapOfPair hS hT φ` is locally of finite presentation then
+{lean}`φ.toRingHom.FinitePresentation`. -/
 theorem LocallyOfFinitePresentation.finitePresentation_of_discreteTopology {A B : Type u}
     [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [DiscreteTopology A] [CommRing B]
     [TopologicalSpace B] [IsTopologicalRing B] [DiscreteTopology B] {S : Pair A} {T : Pair B}
@@ -307,9 +325,9 @@ theorem LocallyOfFinitePresentation.finitePresentation_of_discreteTopology {A B 
   exact ⟨TA, sA, hTA, CX, hβ.isTopologicallyFiniteType_toRingHom.discreteTopology, β, hβ_fp hDisc₁,
     c₀, hc₀, hsq⟩
 
-/-- **Discrete affinoid comparison for `LocallyOfFinitePresentation`**:
-`LocallyOfFinitePresentation (comapOfPair hS hT φ) ↔ φ.toRingHom.FinitePresentation` for
-`Pair.discrete A` and `Pair.discrete B`. -/
+/-- *Discrete affinoid comparison for {name}`LocallyOfFinitePresentation`*:
+{lean}`LocallyOfFinitePresentation (comapOfPair hS hT φ) ↔ φ.toRingHom.FinitePresentation` for
+{lean}`Pair.discrete A` and {lean}`Pair.discrete B`. -/
 @[simp]
 theorem locallyOfFinitePresentation_comapOfPair_discrete_iff {A B : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [DiscreteTopology A] [CommRing B]

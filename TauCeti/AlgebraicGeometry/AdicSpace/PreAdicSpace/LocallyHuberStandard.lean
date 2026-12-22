@@ -11,72 +11,86 @@ public import TauCeti.RingTheory.Huber.NoetherianType.HuberStandard
 
 import TauCeti.RingTheory.Huber.LocalizationTopology.Noetherian
 import TauCeti.RingTheory.Huber.NoetherianType.Tate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic spaces locally of Huber's standing class
 
 Huber's theory of unramified, smooth, and étale morphisms of adic spaces is developed over adic
 spaces covered by open affinoids whose coordinate rings belong to Huber's standing class
-(`TauCeti.Huber.IsHuberStandard`, Huber 1996, (1.1.1)): Huber rings that are finite type over a
-noetherian ring of definition, are strongly noetherian Tate rings, or carry the discrete topology.
+({name}`TauCeti.Huber.IsHuberStandard`, Huber 1996, (1.1.1)): Huber rings that are finite type over
+a noetherian ring of definition, are strongly noetherian Tate rings, or carry the discrete topology.
 No condition is placed on the plus rings beyond being rings of integral elements.
 
-An object of `𝒱^pre` is an *affinoid of Huber's standing class*
-(`TauCeti.PreAdicSpace.isHuberStandardAffinoid`) when it is isomorphic to `Spa(A, A⁺)` for a
-complete Hausdorff Huber pair with `A` in Huber's standing class (completeness and Hausdorffness are
-imposed by this affinoid predicate rather than by `IsHuberStandard`), and an adic space `X` is
-*locally of Huber's standing class* (`TauCeti.AdicSpace.IsLocallyHuberStandard`) when every point of
-`X` has an open neighbourhood of this form (`TauCeti.PreAdicSpace.huberStandardAffinoidOpens`).
+An object of $`\mathcal{V}^{\mathrm{pre}}` is an _affinoid of Huber's standing class_
+({forward}`TauCeti.PreAdicSpace.isHuberStandardAffinoid`) when it is isomorphic to
+$`\operatorname{Spa}(A, A^+)` for a complete Hausdorff Huber pair with $`A` in Huber's standing
+class (completeness and Hausdorffness are imposed by this affinoid predicate rather than by
+{name (full := TauCeti.Huber.IsHuberStandard)}`IsHuberStandard`), and an adic space $`X` is _locally
+of Huber's standing class_ ({forward}`TauCeti.AdicSpace.IsLocallyHuberStandard`) when every point of
+$`X` has an open neighbourhood of this form
+({forward}`TauCeti.PreAdicSpace.huberStandardAffinoidOpens`).
 
 Since Huber's standing class is contained in the class of rings of noetherian type, every adic space
 locally of Huber's standing class is locally noetherian. Rational localisation preserves Huber's
 standing class
-(`TauCeti.Huber.PairOfDefinition.isHuberStandard_completion_locTopology_of_isHuberStandard`), so the
-open affinoids of Huber's standing class form a basis of `Spa(A, A⁺)` when `A` is in Huber's
-standing class, and therefore form a basis of every adic space locally of Huber's standing class.
-Open subspaces of adic spaces locally of Huber's standing class remain locally of Huber's standing
-class.
+({name}`TauCeti.Huber.PairOfDefinition.isHuberStandard_completion_locTopology_of_isHuberStandard`),
+so the open affinoids of Huber's standing class form a basis of $`\operatorname{Spa}(A, A^+)` when
+$`A` is in Huber's standing class, and therefore form a basis of every adic space locally of Huber's
+standing class. Open subspaces of adic spaces locally of Huber's standing class remain locally of
+Huber's standing class.
 
 Around an analytic point, the two finiteness conditions agree. Any analytic point of a
-noetherian-type adic spectrum `Spa(A, A⁺)` lies in a standard rational chart `R(G/g)` where `g`
-becomes a pseudouniformiser, so `A⟨G/g⟩` is a Tate ring of noetherian type and therefore belongs to
-Huber's standing class (`TauCeti.Huber.isHuberStandard_iff_isNoetherianType`). Consequently, on an
-analytic adic space `IsLocallyHuberStandard` and `IsLocallyNoetherian` are equivalent, and the
-analytic locus `X_a` of any locally noetherian adic space `X` is locally of Huber's standing class.
+noetherian-type adic spectrum $`\operatorname{Spa}(A, A^+)` lies in a standard rational chart
+$`R(G/g)` where $`g` becomes a pseudouniformiser, so $`A\langle G/g\rangle` is a Tate ring of
+noetherian type and therefore belongs to Huber's standing class
+({name}`TauCeti.Huber.isHuberStandard_iff_isNoetherianType`). Consequently, on an analytic adic
+space {forward (full := TauCeti.AdicSpace.IsLocallyHuberStandard)}`IsLocallyHuberStandard` and
+{forward_lean (ns := TauCeti.AdicSpace.IsLocallyHuberStandard)}`IsLocallyNoetherian` are equivalent,
+and the analytic locus $`X_a` of any locally noetherian adic space $`X` is locally of Huber's
+standing class.
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.isHuberStandardAffinoid`: the objects of `𝒱^pre` isomorphic to `Spa(A, A⁺)`
-  for a complete Hausdorff Huber pair with `A` in Huber's standing class.
-* `TauCeti.PreAdicSpace.huberStandardAffinoidOpens`: the open affinoids of Huber's standing class.
-* `TauCeti.AdicSpace.IsLocallyHuberStandard`: adic spaces locally of Huber's standing class.
+* {forward}`TauCeti.PreAdicSpace.isHuberStandardAffinoid`: the objects of
+  $`\mathcal{V}^{\mathrm{pre}}` isomorphic to $`\operatorname{Spa}(A, A^+)` for a complete Hausdorff
+  Huber pair with $`A` in Huber's standing class.
+* {forward}`TauCeti.PreAdicSpace.huberStandardAffinoidOpens`: the open affinoids of Huber's standing
+  class.
+* {forward}`TauCeti.AdicSpace.IsLocallyHuberStandard`: adic spaces locally of Huber's standing
+  class.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isBasis_huberStandardAffinoidOpens_presentationLimitPreAdicSpace`: for
-  `A` in Huber's standing class, the open affinoids of Huber's standing class form a basis of
-  `Spa(A, A⁺)`.
-* `TauCeti.AdicSpace.IsLocallyHuberStandard.isLocallyNoetherian`: every adic space locally of
-  Huber's standing class is locally noetherian.
-* `TauCeti.AdicSpace.IsLocallyHuberStandard.isBasis_huberStandardAffinoidOpens` and
-  `TauCeti.AdicSpace.isLocallyHuberStandard_iff_isBasis_huberStandardAffinoidOpens`: on an adic
-  space locally of Huber's standing class, the open affinoids of Huber's standing class form a basis
-  of the topology, and conversely.
-* `TauCeti.AdicSpace.IsLocallyHuberStandard.of_isOpenImmersion`: the source of an open immersion
-  into an adic space locally of Huber's standing class is locally of Huber's standing class.
-* `TauCeti.AdicSpace.IsLocallyHuberStandard.spa`: sheafy `Spa(A, A⁺)` is locally of Huber's
-  standing class when `A` is in Huber's standing class.
-* `TauCeti.AdicSpace.isLocallyHuberStandard_iff_isLocallyNoetherian_of_analyticPoints_eq_univ`: on
-  an analytic adic space, `IsLocallyHuberStandard` and `IsLocallyNoetherian` agree.
-* `TauCeti.AdicSpace.IsLocallyNoetherian.isLocallyHuberStandard_analyticLocus`: the analytic locus
-  of a locally noetherian adic space is locally of Huber's standing class.
+* {forward}`TauCeti.ValuationSpectrum.isBasis_huberStandardAffinoidOpens_presentationLimitPreAdicSpace`:
+  for $`A` in Huber's standing class, the open affinoids of Huber's standing class form a basis of
+  $`\operatorname{Spa}(A, A^+)`.
+* {forward}`TauCeti.AdicSpace.IsLocallyHuberStandard.isLocallyNoetherian`: every adic space locally
+  of Huber's standing class is locally noetherian.
+* {forward}`TauCeti.AdicSpace.IsLocallyHuberStandard.isBasis_huberStandardAffinoidOpens` and
+  {forward}`TauCeti.AdicSpace.isLocallyHuberStandard_iff_isBasis_huberStandardAffinoidOpens`: on an
+  adic space locally of Huber's standing class, the open affinoids of Huber's standing class form a
+  basis of the topology, and conversely.
+* {forward}`TauCeti.AdicSpace.IsLocallyHuberStandard.of_isOpenImmersion`: the source of an open
+  immersion into an adic space locally of Huber's standing class is locally of Huber's standing
+  class.
+* {forward}`TauCeti.AdicSpace.IsLocallyHuberStandard.spa`: sheafy $`\operatorname{Spa}(A, A^+)` is
+  locally of Huber's standing class when $`A` is in Huber's standing class.
+* {forward}`TauCeti.AdicSpace.isLocallyHuberStandard_iff_isLocallyNoetherian_of_analyticPoints_eq_univ`:
+  on an analytic adic space,
+  {forward (full := TauCeti.AdicSpace.IsLocallyHuberStandard)}`IsLocallyHuberStandard` and
+  {forward_lean (ns := TauCeti.AdicSpace.IsLocallyHuberStandard)}`IsLocallyNoetherian` agree.
+* {forward}`TauCeti.AdicSpace.IsLocallyNoetherian.isLocallyHuberStandard_analyticLocus`: the
+  analytic locus of a locally noetherian adic space is locally of Huber's standing class.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), (1.1.1) and §1.1.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 6.37, Remark 8.8, and
-  Remark 8.37.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 6.37, Remark 8.8,
+  and Remark 8.37.
 -/
 
 public section
@@ -93,9 +107,10 @@ namespace PreAdicSpace
 
 /-! ### Affinoids of Huber's standing class -/
 
-/-- An object of `𝒱^pre` is an *affinoid of Huber's standing class* when it is isomorphic to the
-presentation-limit pre-adic space `Spa(A, A⁺)` of a complete Hausdorff Huber pair whose ring `A`
-belongs to Huber's standing class (`TauCeti.Huber.IsHuberStandard`). -/
+/-- An object of $`\mathcal{V}^{\mathrm{pre}}` is an _affinoid of Huber's standing class_ when it is
+isomorphic to the presentation-limit pre-adic space $`\operatorname{Spa}(A, A^+)` of a complete
+Hausdorff Huber pair whose ring $`A` belongs to Huber's standing class
+({name}`TauCeti.Huber.IsHuberStandard`). -/
 def isHuberStandardAffinoid : ObjectProperty PreAdicSpace.{u} := fun X ↦
   ∃ (A : Type u) (_ : CommRing A) (_ : UniformSpace A) (_ : IsUniformAddGroup A)
     (_ : IsTopologicalRing A) (_ : CompleteSpace A) (_ : T2Space A) (_ : IsHuberRing A)
@@ -104,7 +119,7 @@ def isHuberStandardAffinoid : ObjectProperty PreAdicSpace.{u} := fun X ↦
     Nonempty (X ≅ presentationLimitPreAdicSpace P S.plus
       S.isRingOfIntegralElements.isPowerBounded_of_mem hP)
 
-/-- Unfolding lemma for `TauCeti.PreAdicSpace.isHuberStandardAffinoid`. -/
+/-- Unfolding lemma for {name}`TauCeti.PreAdicSpace.isHuberStandardAffinoid`. -/
 theorem isHuberStandardAffinoid_iff (X : PreAdicSpace.{u}) : isHuberStandardAffinoid X ↔
     ∃ (A : Type u) (_ : CommRing A) (_ : UniformSpace A) (_ : IsUniformAddGroup A)
       (_ : IsTopologicalRing A) (_ : CompleteSpace A) (_ : T2Space A) (_ : IsHuberRing A)
@@ -114,7 +129,8 @@ theorem isHuberStandardAffinoid_iff (X : PreAdicSpace.{u}) : isHuberStandardAffi
         S.isRingOfIntegralElements.isPowerBounded_of_mem hP) :=
   Iff.rfl
 
-/-- Being an affinoid of Huber's standing class is invariant under isomorphism in `𝒱^pre`. -/
+/-- Being an affinoid of Huber's standing class is invariant under isomorphism in
+$`\mathcal{V}^{\mathrm{pre}}`. -/
 instance isHuberStandardAffinoid.instIsClosedUnderIsomorphisms :
     isHuberStandardAffinoid.{u}.IsClosedUnderIsomorphisms where
   of_iso e := fun ⟨A, iA, uA, hgA, htA, hcA, h2A, hA, hsA, S, P, hP, ⟨e'⟩⟩ ↦
@@ -146,8 +162,9 @@ theorem isHuberStandardAffinoid_presentationLimitPreAdicSpace {A : Type u} [Comm
 
 variable (X : PreAdicSpace.{u})
 
-/-- The *open affinoids of Huber's standing class* of an object `X` of `𝒱^pre`: the opens `U` such
-that `X` restricted to `U` is an affinoid of Huber's standing class. -/
+/-- The _open affinoids of Huber's standing class_ of an object {lean}`X` of
+$`\mathcal{V}^{\mathrm{pre}}`: the opens $`U` such that {lean}`X` restricted to $`U` is an affinoid
+of Huber's standing class. -/
 abbrev huberStandardAffinoidOpens : Set (Opens X) :=
   X.propOpens isHuberStandardAffinoid
 
@@ -177,10 +194,11 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
   [IsHuberStandard A] (P : PairOfDefinition A) (Aplus : Subring A)
   (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (hP : P.ringOfDefinition ≤ Aplus)
 
-/-- **Rational subsets of `Spa(A, A⁺)` for `A` in Huber's standing class are open affinoids of
-Huber's standing class.** For `T` spanning an open ideal, the restriction of `Spa(A, A⁺)` to
-`R(T/s)` is `Spa(A⟨T/s⟩, A_U⁺)` (`restrictSpaBasicOpenIso`), and `A⟨T/s⟩` is a complete Hausdorff
-Huber ring in Huber's standing class. The ring `A` itself need not be complete. -/
+/-- *Rational subsets of $`\operatorname{Spa}(A, A^+)` for {lean}`A` in Huber's standing class are
+open affinoids of Huber's standing class.* For {lean}`T` spanning an open ideal, the restriction of
+$`\operatorname{Spa}(A, A^+)` to $`R(T/s)` is $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`
+({name}`restrictSpaBasicOpenIso`), and $`A\langle T/s\rangle` is a complete Hausdorff Huber ring in
+Huber's standing class. The ring {lean}`A` itself need not be complete. -/
 theorem spaBasicOpen_mem_huberStandardAffinoidOpens {T : Finset A} {s : A}
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) :
     spaBasicOpen Aplus T s ∈
@@ -193,8 +211,8 @@ theorem spaBasicOpen_mem_huberStandardAffinoidOpens {T : Finset A} {s : A}
   exact PreAdicSpace.isHuberStandardAffinoid_presentationLimitPreAdicSpace _ _
     (completionLocalization_ringOfDefinition_le_completedPlusPair P Aplus hAplus hP T s _ hden)
 
-/-- **The open affinoids of Huber's standing class form a basis of `Spa(A, A⁺)`** when `A` is in
-Huber's standing class, since the rational opens do. -/
+/-- *The open affinoids of Huber's standing class form a basis of $`\operatorname{Spa}(A, A^+)`*
+when {lean}`A` is in Huber's standing class, since the rational opens do. -/
 theorem isBasis_huberStandardAffinoidOpens_presentationLimitPreAdicSpace :
     Opens.IsBasis (presentationLimitPreAdicSpace P Aplus hAplus hP).huberStandardAffinoidOpens :=
   isBasis_propOpens_presentationLimitPreAdicSpace P Aplus hAplus hP
@@ -209,10 +227,11 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
   [IsNoetherianType A] (P : PairOfDefinition A) (Aplus : Subring A)
   (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (hP : P.ringOfDefinition ≤ Aplus)
 
-/-- **Every analytic point of a noetherian-type `Spa(A, A⁺)` has an open affinoid neighbourhood of
-Huber's standing class.** An analytic point lies in a standard rational chart `R(G/g)` with `g` in
-an ideal of definition; the completed localisation `A⟨G/g⟩` is then a Tate ring of noetherian type,
-hence in Huber's standing class (`isHuberStandard_iff_isNoetherianType`). -/
+/-- *Every analytic point of a noetherian-type $`\operatorname{Spa}(A, A^+)` has an open affinoid
+neighbourhood of Huber's standing class.* An analytic point lies in a standard rational chart
+$`R(G/g)` with $`g` in an ideal of definition; the completed localisation $`A\langle G/g\rangle` is
+then a Tate ring of noetherian type, hence in Huber's standing class
+({name}`isHuberStandard_iff_isNoetherianType`). -/
 theorem exists_mem_huberStandardAffinoidOpens_of_mem_analyticPoints_presentationLimitPreAdicSpace
     {x : presentationLimitPreAdicSpace P Aplus hAplus hP}
     (hx : x ∈ (presentationLimitPreAdicSpace P Aplus hAplus hP).analyticPoints) :
@@ -239,8 +258,8 @@ end ValuationSpectrum
 
 namespace PreAdicSpace
 
-/-- **On an affinoid of Huber's standing class the open affinoids of Huber's standing class form a
-basis.** -/
+/-- *On an affinoid of Huber's standing class the open affinoids of Huber's standing class form a
+basis.* -/
 theorem isHuberStandardAffinoid.isBasis_huberStandardAffinoidOpens {X : PreAdicSpace.{u}}
     (hX : isHuberStandardAffinoid X) : Opens.IsBasis X.huberStandardAffinoidOpens :=
   let ⟨_, _, _, _, _, _, _, _, _, S, P, hP, ⟨e⟩⟩ := hX
@@ -256,28 +275,29 @@ namespace AdicSpace
 
 open PreAdicSpace
 
-/-- **Adic spaces locally of Huber's standing class** (Huber 1996, (1.1.1) and §1.1): an adic space
-`X` is *locally of Huber's standing class* when every point has an open affinoid neighbourhood of
-Huber's standing class, that is, an open `U` with `X|_U ≅ Spa(A, A⁺)` for a complete Hausdorff Huber
-pair with `A` in Huber's standing class (`TauCeti.Huber.IsHuberStandard`). -/
+/-- *Adic spaces locally of Huber's standing class* (Huber 1996, (1.1.1) and §1.1): an adic space
+{lean}`X` is _locally of Huber's standing class_ when every point has an open affinoid neighbourhood
+of Huber's standing class, that is, an open $`U` with $`X|_U \cong \operatorname{Spa}(A, A^+)` for a
+complete Hausdorff Huber pair with $`A` in Huber's standing class
+({name}`TauCeti.Huber.IsHuberStandard`). -/
 def IsLocallyHuberStandard (X : AdicSpace.{u}) : Prop :=
   ∀ x : X.obj, ∃ U ∈ X.obj.huberStandardAffinoidOpens, x ∈ U
 
 variable {X Y : AdicSpace.{u}}
 
-/-- Unfolding lemma for `TauCeti.AdicSpace.IsLocallyHuberStandard`. -/
+/-- Unfolding lemma for {name}`TauCeti.AdicSpace.IsLocallyHuberStandard`. -/
 theorem isLocallyHuberStandard_iff :
     X.IsLocallyHuberStandard ↔ ∀ x : X.obj, ∃ U ∈ X.obj.huberStandardAffinoidOpens, x ∈ U :=
   Iff.rfl
 
-/-- **Every adic space locally of Huber's standing class is locally noetherian.** -/
+/-- *Every adic space locally of Huber's standing class is locally noetherian.* -/
 theorem IsLocallyHuberStandard.isLocallyNoetherian (hX : X.IsLocallyHuberStandard) :
     X.IsLocallyNoetherian :=
   isLocallyNoetherian_iff.mpr fun x ↦
     let ⟨U, hU, hxU⟩ := hX x
     ⟨U, huberStandardAffinoidOpens_subset_noetherianAffinoidOpens hU, hxU⟩
 
-/-- **The open affinoids of Huber's standing class form a basis of the topology** on an adic space
+/-- *The open affinoids of Huber's standing class form a basis of the topology* on an adic space
 locally of Huber's standing class. -/
 theorem IsLocallyHuberStandard.isBasis_huberStandardAffinoidOpens
     (hX : X.IsLocallyHuberStandard) : Opens.IsBasis X.obj.huberStandardAffinoidOpens :=
@@ -290,8 +310,8 @@ theorem isLocallyHuberStandard_iff_isBasis_huberStandardAffinoidOpens :
     X.IsLocallyHuberStandard ↔ Opens.IsBasis X.obj.huberStandardAffinoidOpens :=
   ⟨IsLocallyHuberStandard.isBasis_huberStandardAffinoidOpens, exists_mem_propOpens_of_isBasis⟩
 
-/-- **Open subspaces of adic spaces locally of Huber's standing class are locally of Huber's
-standing class**: the source of an open immersion into an adic space locally of Huber's standing
+/-- *Open subspaces of adic spaces locally of Huber's standing class are locally of Huber's
+standing class*: the source of an open immersion into an adic space locally of Huber's standing
 class is locally of Huber's standing class. In particular, being locally of Huber's standing class
 is invariant under isomorphism. -/
 theorem IsLocallyHuberStandard.of_isOpenImmersion (f : Y ⟶ X) [IsOpenImmersion f.hom]
@@ -306,9 +326,10 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
   [IsHuberStandard A] (P : PairOfDefinition A) (Aplus : Subring A)
   (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (hP : P.ringOfDefinition ≤ Aplus)
 
-/-- **`Spa(A, A⁺)` is locally of Huber's standing class** when `A` is in Huber's standing class and
-the structure presheaf is a sheaf. Neither completeness of `A` nor any condition on `A⁺` beyond
-being a plus ring of power-bounded elements containing a ring of definition is needed. -/
+/-- *$`\operatorname{Spa}(A, A^+)` is locally of Huber's standing class* when {lean}`A` is in
+Huber's standing class and the structure presheaf is a sheaf. Neither completeness of {lean}`A` nor
+any condition on $`A^+` beyond being a plus ring of power-bounded elements containing a ring of
+definition is needed. -/
 theorem IsLocallyHuberStandard.spa
     (hs : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Aplus))
       (presentationLimitPresheaf P Aplus)) :
@@ -321,9 +342,10 @@ end Spa
 
 /-! ### Comparison on analytic points and the analytic locus -/
 
-/-- **Every analytic point of a locally noetherian adic space has an open affinoid neighbourhood of
-Huber's standing class.** Choosing a noetherian affinoid chart around `x` reduces to
-`exists_mem_huberStandardAffinoidOpens_of_mem_analyticPoints_presentationLimitPreAdicSpace`. -/
+/-- *Every analytic point of a locally noetherian adic space has an open affinoid neighbourhood of
+Huber's standing class.* Choosing a noetherian affinoid chart around {lean}`x` reduces to
+{name}`exists_mem_huberStandardAffinoidOpens_of_mem_analyticPoints_presentationLimitPreAdicSpace`.
+-/
 theorem IsLocallyNoetherian.exists_mem_huberStandardAffinoidOpens_of_mem_analyticPoints
     (hX : X.IsLocallyNoetherian) {x : X.obj} (hx : x ∈ X.obj.analyticPoints) :
     ∃ V ∈ X.obj.huberStandardAffinoidOpens, x ∈ V := by
@@ -345,25 +367,26 @@ theorem IsLocallyNoetherian.exists_mem_huberStandardAffinoidOpens_of_mem_analyti
     (mem_propOpens_restrict_iff X.obj U.isOpenEmbedding isHuberStandardAffinoid _).mp hW',
     ⟨x, hxU⟩, hxW, rfl⟩
 
-/-- **An analytic locally noetherian adic space is locally of Huber's standing class.** When every
-point of `X` is analytic (`X.obj.analyticPoints = Set.univ`), every point has a Tate rational
-affinoid neighbourhood of noetherian type, whose coordinate ring is strongly noetherian and hence in
-Huber's standing class. -/
+/-- *An analytic locally noetherian adic space is locally of Huber's standing class.* When every
+point of {lean}`X` is analytic ({lean}`X.obj.analyticPoints = Set.univ`), every point has a Tate
+rational affinoid neighbourhood of noetherian type, whose coordinate ring is strongly noetherian and
+hence in Huber's standing class. -/
 theorem IsLocallyNoetherian.isLocallyHuberStandard_of_analyticPoints_eq_univ
     (ha : X.obj.analyticPoints = Set.univ) (hX : X.IsLocallyNoetherian) :
     X.IsLocallyHuberStandard :=
   fun x ↦ hX.exists_mem_huberStandardAffinoidOpens_of_mem_analyticPoints (ha ▸ Set.mem_univ x)
 
-/-- **On an analytic adic space, `IsLocallyHuberStandard` and `IsLocallyNoetherian` coincide.** -/
+/-- *On an analytic adic space, {name}`IsLocallyHuberStandard` and {name}`IsLocallyNoetherian`
+coincide.* -/
 theorem isLocallyHuberStandard_iff_isLocallyNoetherian_of_analyticPoints_eq_univ
     (ha : X.obj.analyticPoints = Set.univ) :
     X.IsLocallyHuberStandard ↔ X.IsLocallyNoetherian :=
   ⟨IsLocallyHuberStandard.isLocallyNoetherian,
     IsLocallyNoetherian.isLocallyHuberStandard_of_analyticPoints_eq_univ ha⟩
 
-/-- **The analytic locus of a locally noetherian adic space is locally of Huber's standing class.**
-The analytic locus `X_a` is an open subspace of `X`, hence locally noetherian, and all of its points
-are analytic (`analyticPoints_analyticLocus`). -/
+/-- *The analytic locus of a locally noetherian adic space is locally of Huber's standing class.*
+The analytic locus $`X_a` is an open subspace of {lean}`X`, hence locally noetherian, and all of its
+points are analytic ({name}`analyticPoints_analyticLocus`). -/
 theorem IsLocallyNoetherian.isLocallyHuberStandard_analyticLocus (hX : X.IsLocallyNoetherian) :
     X.analyticLocus.IsLocallyHuberStandard :=
   (hX.of_isOpenImmersion (analyticLocus.ι X)).isLocallyHuberStandard_of_analyticPoints_eq_univ

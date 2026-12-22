@@ -8,45 +8,54 @@ module
 public import TauCeti.AlgebraicGeometry.AbelianScheme.RelativeDimension
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Mon
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Mon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of abelian schemes
 
-For abelian schemes `A` and `B` over a scheme `S`, the fibre product `A ×_S B` with the
-componentwise group law is again an abelian scheme `A.prod B`: properness and smoothness are
-stable under base change and composition, and geometric connectedness is stable under composition
-of universally open morphisms. With its two projections it is the categorical product in the
-category of abelian schemes over `S`, whose terminal object is the identity abelian scheme `S`.
+For abelian schemes $`A` and $`B` over a scheme $`S`, the fibre product $`A \times_S B` with the
+componentwise group law is again an abelian scheme
+{forward}`TauCeti.AlgebraicGeometry.AbelianScheme.prod` of $`A` and $`B`: properness and smoothness
+are stable under base change and composition, and geometric connectedness is stable under
+composition of universally open morphisms. With its two projections it is the categorical product in
+the category of abelian schemes over $`S`, whose terminal object is the identity abelian scheme
+$`S`.
 
-Products commute with base change: for `f : T ⟶ S`, the canonical comparison
-`(A ×_S B)_T ⟶ A_T ×_T B_T` built from the pulled-back projections preserves the group laws and
-is an isomorphism of abelian schemes (`AbelianScheme.baseChangeProdIso`). Relative dimensions add,
-`g_{A ×_S B} = g_A + g_B` (`AbelianScheme.relativeDimension_prod`): over the residue field of a
-point the two factors are smooth of constant relative dimension, and a fibre product of smooth
-morphisms of relative dimensions `m` and `n` is smooth of relative dimension `m + n`. The product
-with the identity abelian scheme is canonically the other factor.
+Products commute with base change: for $`f : T \longrightarrow S`, the canonical comparison
+$`(A \times_S B)_T \longrightarrow A_T \times_T B_T` built from the pulled-back projections
+preserves the group laws and is an isomorphism of abelian schemes
+({forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.baseChangeProdIso)}`AbelianScheme.baseChangeProdIso`).
+Relative dimensions add, $`g_{A \times_S B} = g_A + g_B`
+({forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_prod)}`AbelianScheme.relativeDimension_prod`):
+over the residue field of a point the two factors are smooth of constant relative dimension, and a
+fibre product of smooth morphisms of relative dimensions $`m` and $`n` is smooth of relative
+dimension $`m + n`. The product with the identity abelian scheme is canonically the other factor.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.AbelianScheme.prod`: the product `A ×_S B`.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.prod.isLimit`: the product with its projections is a
-  limit cone, so abelian schemes over `S` have finite products.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.identityIsTerminal`: the identity abelian scheme is
-  terminal.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.prodPointsAddEquiv`: the points of `A ×_S B` are the
-  pairs of points of `A` and `B`.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.pow`: the fibre power `Aⁿ`, with its projections
-  `TauCeti.AlgebraicGeometry.AbelianScheme.powProj`.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.baseChangeProdIso`: `(A ×_S B)_T ≅ A_T ×_T B_T`.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_prod`: relative dimensions add.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.prodIdentityIso` and
-  `TauCeti.AlgebraicGeometry.AbelianScheme.identityProdIso`: `A ×_S S ≅ A ≅ S ×_S A`, given by
-  the projections to `A`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.prod`: the product $`A \times_S B`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.prod.isLimit`: the product with its projections
+  is a limit cone, so abelian schemes over $`S` have finite products.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.identityIsTerminal`: the identity abelian scheme
+  is terminal.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.prodPointsAddEquiv`: the points of
+  $`A \times_S B` are the pairs of points of $`A` and $`B`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.pow`: the fibre power $`A^n`, with its
+  projections {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.powProj`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.baseChangeProdIso`:
+  $`(A \times_S B)_T \cong A_T \times_T B_T`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_prod`: relative dimensions
+  add.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.prodIdentityIso` and
+  {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.identityProdIso`:
+  $`A \times_S S \cong A \cong S \times_S A`, given by the projections to $`A`.
 
 ## References
 
-* G. Faltings and C.-L. Chai, *Degeneration of abelian varieties*, Chapter I, §1.
-* J. S. Milne, *Abelian varieties* (2022 revision), §20.
+* G. Faltings and C.-L. Chai, _Degeneration of abelian varieties_, Chapter I, §1.
+* J. S. Milne, _Abelian varieties_ (2022 revision), §20.
 -/
 
 public section
@@ -67,14 +76,16 @@ variable {S T : Scheme.{u}}
 
 noncomputable section
 
-/-- The **product** `A ×_S B` of two abelian schemes over `S`: the fibre product of the
-underlying schemes over `S`, with the componentwise group law.
+/-- The *product* $`A \times_S B` of two abelian schemes over {lean}`S`: the fibre product of the
+underlying schemes over {lean}`S`, with the componentwise group law.
 
-Its structure morphism is the base change `A ×_S B ⟶ A` of `B ⟶ S` followed by `A ⟶ S`, a
-composite of proper smooth morphisms with geometrically connected fibres.
+Its structure morphism is the base change $`A \times_S B \longrightarrow A` of
+$`B \longrightarrow S` followed by $`A \longrightarrow S`, a composite of proper smooth morphisms
+with geometrically connected fibres.
 
 It is reducible so that instance search sees the componentwise group law of
-`A.toOver ⊗ B.toOver` on `(A.prod B).toOver`, which the projections and the pairing need. -/
+{lean}`A.toOver ⊗ B.toOver` on {lean}`(A.prod B).toOver`, which the projections and the pairing
+need. -/
 @[expose, reducible] def prod (A B : AbelianScheme S) : AbelianScheme S where
   toOver := A.toOver ⊗ B.toOver
   grpObj := inferInstance
@@ -93,13 +104,13 @@ lemma prod_toOver (A B : AbelianScheme S) : (A.prod B).toOver = A.toOver ⊗ B.t
   (rfl)
 
 /-- The underlying scheme of a product is the fibre product of the underlying schemes over
-`S`. -/
+{lean}`S`. -/
 lemma prod_toScheme (A B : AbelianScheme S) :
     (A.prod B).toScheme = pullback A.toOver.hom B.toOver.hom :=
   (rfl)
 
-/-- If `A` and `B` are smooth of relative dimensions `m` and `n` over `S`, their product is smooth
-of relative dimension `m + n`. -/
+/-- If {lean}`A` and {lean}`B` are smooth of relative dimensions {lean}`m` and {lean}`n` over
+{lean}`S`, their product is smooth of relative dimension $`m + n`. -/
 instance smoothOfRelativeDimension_prod (A B : AbelianScheme S) (m n : ℕ)
     [SmoothOfRelativeDimension m A.toOver.hom] [SmoothOfRelativeDimension n B.toOver.hom] :
     SmoothOfRelativeDimension (m + n) (A.prod B).toOver.hom := by
@@ -108,19 +119,19 @@ instance smoothOfRelativeDimension_prod (A B : AbelianScheme S) (m n : ℕ)
 
 namespace prod
 
-/-- The first projection `A ×_S B ⟶ A`, a homomorphism of abelian schemes. -/
+/-- The first projection $`A \times_S B \longrightarrow A`, a homomorphism of abelian schemes. -/
 def fst (A B : AbelianScheme S) : A.prod B ⟶ A :=
   homMk (CartesianMonoidalCategory.fst A.toOver B.toOver)
     (IsMonHom.one_hom (CartesianMonoidalCategory.fst A.toOver B.toOver))
     (IsMonHom.mul_hom (CartesianMonoidalCategory.fst A.toOver B.toOver))
 
-/-- The second projection `A ×_S B ⟶ B`, a homomorphism of abelian schemes. -/
+/-- The second projection $`A \times_S B \longrightarrow B`, a homomorphism of abelian schemes. -/
 def snd (A B : AbelianScheme S) : A.prod B ⟶ B :=
   homMk (CartesianMonoidalCategory.snd A.toOver B.toOver)
     (IsMonHom.one_hom (CartesianMonoidalCategory.snd A.toOver B.toOver))
     (IsMonHom.mul_hom (CartesianMonoidalCategory.snd A.toOver B.toOver))
 
-/-- The homomorphism `C ⟶ A ×_S B` with components `f` and `g`. -/
+/-- The homomorphism $`C \longrightarrow A \times_S B` with components {lean}`f` and {lean}`g`. -/
 def lift {A B C : AbelianScheme S} (f : C ⟶ A) (g : C ⟶ B) : C ⟶ A.prod B :=
   homMk (CartesianMonoidalCategory.lift (toOverHom f) (toOverHom g))
     (IsMonHom.one_hom (CartesianMonoidalCategory.lift (toOverHom f) (toOverHom g)))
@@ -172,8 +183,8 @@ lemma lift_comp_fst_snd {A B C : AbelianScheme S} (f : C ⟶ A.prod B) :
     lift (f ≫ fst A B) (f ≫ snd A B) = f := by
   apply hom_ext <;> simp
 
-/-- The product `A ×_S B` with its two projections is a product in the category of abelian
-schemes over `S`. -/
+/-- The product $`A \times_S B` with its two projections is a product in the category of abelian
+schemes over {lean}`S`. -/
 def isLimit (A B : AbelianScheme S) : IsLimit (BinaryFan.mk (fst A B) (snd A B)) :=
   BinaryFan.IsLimit.mk _ lift lift_fst lift_snd
     fun f g _ hfst hsnd ↦ hom_ext (by simpa using hfst) (by simpa using hsnd)
@@ -186,14 +197,14 @@ instance hasBinaryProduct (A B : AbelianScheme S) : HasBinaryProduct A B :=
 instance hasBinaryProducts : HasBinaryProducts (AbelianScheme S) :=
   hasBinaryProducts_of_hasLimit_pair _
 
-/-- The identity abelian scheme `S` is a terminal object: the unique homomorphism from `A` is its
-structure morphism. -/
+/-- The identity abelian scheme {lean}`S` is a terminal object: the unique homomorphism from $`A` is
+its structure morphism. -/
 def identityIsTerminal : IsTerminal (identity S) :=
   IsTerminal.ofUniqueHom (fun A ↦ homMk (toUnit A.toOver) (IsMonHom.one_hom (toUnit A.toOver))
     (IsMonHom.mul_hom (toUnit A.toOver))) fun _ _ ↦ toOverHom_injective (toUnit_unique _ _)
 
-/-- An `S`-scheme has exactly one point in the identity abelian scheme `S`, its structure
-morphism: the group of points of the identity abelian scheme is trivial. -/
+/-- An {lean}`S`-scheme has exactly one point in the identity abelian scheme {lean}`S`, its
+structure morphism: the group of points of the identity abelian scheme is trivial. -/
 instance subsingleton_hom_identity_toOver (T : Over S) :
     Subsingleton (T ⟶ (identity S).toOver) :=
   ⟨toUnit_unique (C := Over S)⟩
@@ -206,13 +217,13 @@ instance hasFiniteProducts : HasFiniteProducts (AbelianScheme S) :=
 
 /-! ### Points of products -/
 
-/-- The points of `A ×_S B` with values in an `S`-scheme `T`, written additively, are the pairs
-of points of `A` and `B`: a point goes to its two projections. -/
+/-- The points of $`A \times_S B` with values in an {lean}`S`-scheme {lean}`T`, written additively,
+are the pairs of points of {lean}`A` and {lean}`B`: a point goes to its two projections. -/
 def prodPointsAddEquiv (A B : AbelianScheme S) (T : Over S) :
     Additive (T ⟶ (A.prod B).toOver) ≃+ Additive (T ⟶ A.toOver) × Additive (T ⟶ B.toOver) :=
   (homMulEquivToProd T A.toOver B.toOver).toAdditive.trans (AddEquiv.prodAdditive _ _)
 
-/-- A point of `A ×_S B` corresponds to its two projections. -/
+/-- A point of $`A \times_S B` corresponds to its two projections. -/
 @[simp]
 lemma prodPointsAddEquiv_apply (A B : AbelianScheme S) (T : Over S)
     (x : Additive (T ⟶ (A.prod B).toOver)) :
@@ -220,7 +231,8 @@ lemma prodPointsAddEquiv_apply (A B : AbelianScheme S) (T : Over S)
       (.ofMul (x.toMul ≫ fst A.toOver B.toOver), .ofMul (x.toMul ≫ snd A.toOver B.toOver)) := by
   simp [prodPointsAddEquiv]
 
-/-- A pair of points of `A` and `B` corresponds to the point of `A ×_S B` that they lift to. -/
+/-- A pair of points of {lean}`A` and {lean}`B` corresponds to the point of $`A \times_S B` that
+they lift to. -/
 @[simp]
 lemma prodPointsAddEquiv_symm_apply (A B : AbelianScheme S) (T : Over S)
     (p : Additive (T ⟶ A.toOver) × Additive (T ⟶ B.toOver)) :
@@ -229,16 +241,16 @@ lemma prodPointsAddEquiv_symm_apply (A B : AbelianScheme S) (T : Over S)
 
 /-! ### Fibre powers -/
 
-/-- The **`n`-fold fibre power** `Aⁿ = A ×_S ⋯ ×_S A` of an abelian scheme: the identity abelian
-scheme `S` for `n = 0`, and `A ×_S Aⁿ` for `n + 1`. -/
+/-- The *$`n`-fold fibre power* $`A^n = A \times_S \cdots \times_S A` of an abelian scheme: the
+identity abelian scheme {lean}`S` for $`n = 0`, and $`A \times_S A^n` for $`n + 1`. -/
 -- Exposed so that `A.pow (n + 1)` unfolds to `A.prod (A.pow n)` in the statements about it.
 @[expose] def pow (A : AbelianScheme S) : ℕ → AbelianScheme S
   | 0 => identity S
   | n + 1 => A.prod (A.pow n)
 
-/-- The `i`-th projection `Aⁿ ⟶ A` of the fibre power, a homomorphism of abelian schemes: the
-first projection of `A ×_S Aⁿ` for `i = 0`, and the second projection followed by the `j`-th
-projection of `Aⁿ` for `i = j + 1`. -/
+/-- The $`i`-th projection $`A^n \longrightarrow A` of the fibre power, a homomorphism of abelian
+schemes: the first projection of $`A \times_S A^n` for $`i = 0`, and the second projection followed
+by the $`j`-th projection of $`A^n` for $`i = j + 1`. -/
 def powProj (A : AbelianScheme S) : {n : ℕ} → Fin n → (A.pow n ⟶ A)
   | n + 1, i => Fin.cases (motive := fun _ ↦ A.pow (n + 1) ⟶ A) (prod.fst A (A.pow n))
       (fun j ↦ prod.snd A (A.pow n) ≫ A.powProj j) i
@@ -253,16 +265,17 @@ lemma powProj_succ (A : AbelianScheme S) {n : ℕ} (j : Fin n) :
     A.powProj j.succ = prod.snd A (A.pow n) ≫ A.powProj j :=
   (rfl)
 
-/-- On underlying morphisms over `S`, the first projection of `Aⁿ⁺¹ = A ×_S Aⁿ` is the cartesian
-first projection. -/
+/-- On underlying morphisms over {lean}`S`, the first projection of $`A^{n+1} = A \times_S A^n` is
+the cartesian first projection. -/
 lemma toOverHom_powProj_zero (A : AbelianScheme S) (n : ℕ) :
     toOverHom (A.powProj (0 : Fin (n + 1))) =
       CartesianMonoidalCategory.fst A.toOver (A.pow n).toOver := by
   rw [powProj_zero]
   exact prod.toOverHom_fst A (A.pow n)
 
-/-- On underlying morphisms over `S`, the `(j + 1)`-th projection of `Aⁿ⁺¹ = A ×_S Aⁿ` is the
-cartesian second projection followed by the `j`-th projection of `Aⁿ`. -/
+/-- On underlying morphisms over {lean}`S`, the $`(j + 1)`-th projection of
+$`A^{n+1} = A \times_S A^n` is the cartesian second projection followed by the {lean}`j`-th
+projection of $`A^n`. -/
 lemma toOverHom_powProj_succ (A : AbelianScheme S) {n : ℕ} (j : Fin n) :
     toOverHom (A.powProj j.succ) =
       CartesianMonoidalCategory.snd A.toOver (A.pow n).toOver ≫ toOverHom (A.powProj j) := by
@@ -274,8 +287,9 @@ lemma toOverHom_powProj_succ (A : AbelianScheme S) {n : ℕ} (j : Fin n) :
 
 /-! ### Base change of products -/
 
-/-- The comparison `(A ×_S B)_T ⟶ A_T ×_T B_T` is the pairing of the images of the two
-projections under the monoidal pullback functor, each of which preserves the group laws. -/
+/-- The comparison $`(A \times_S B)_T \longrightarrow A_T \times_T B_T` is the pairing of the images
+of the two projections under the monoidal pullback functor, each of which preserves the group laws.
+-/
 private lemma isMonHom_prodComparison (f : T ⟶ S) (A B : AbelianScheme S) :
     IsMonHom (M := ((A.prod B).baseChange f).toOver)
       (N := ((A.baseChange f).prod (B.baseChange f)).toOver)
@@ -288,8 +302,8 @@ private lemma isMonHom_prodComparison (f : T ⟶ S) (A B : AbelianScheme S) :
     ((Over.pullback f).map (CartesianMonoidalCategory.fst A.toOver B.toOver))
     ((Over.pullback f).map (CartesianMonoidalCategory.snd A.toOver B.toOver))))
 
-/-- The comparison `(A ×_S B)_T ⟶ A_T ×_T B_T` built from the pulled-back projections is an
-isomorphism of abelian schemes over `T`. -/
+/-- The comparison $`(A \times_S B)_T \longrightarrow A_T \times_T B_T` built from the pulled-back
+projections is an isomorphism of abelian schemes over {lean}`T`. -/
 def baseChangeProdIso (f : T ⟶ S) (A B : AbelianScheme S) :
     (A.prod B).baseChange f ≅ (A.baseChange f).prod (B.baseChange f) :=
   @isoMk _ _ _ (prodComparisonIso (Over.pullback f) A.toOver B.toOver)
@@ -324,8 +338,8 @@ lemma baseChangeProdIso_hom_snd (f : T ⟶ S) (A B : AbelianScheme S) :
 
 /-! ### Relative dimension -/
 
-/-- **Relative dimensions add**: the relative dimension of `A ×_S B` at `s` is the sum of the
-relative dimensions of `A` and `B` at `s`. -/
+/-- *Relative dimensions add*: the relative dimension of $`A \times_S B` at {lean}`s` is the sum of
+the relative dimensions of {lean}`A` and {lean}`B` at {lean}`s`. -/
 @[simp]
 theorem relativeDimension_prod (A B : AbelianScheme S) (s : S) :
     (A.prod B).relativeDimension s = A.relativeDimension s + B.relativeDimension s := by
@@ -344,49 +358,49 @@ theorem relativeDimension_prod (A B : AbelianScheme S) (s : S) :
 
 /-! ### Products with the identity abelian scheme -/
 
-/-- The product of `A` with the identity abelian scheme is canonically `A`, through the first
-projection, since the identity abelian scheme is terminal (`identityIsTerminal`). -/
+/-- The product of {lean}`A` with the identity abelian scheme is canonically {lean}`A`, through the
+first projection, since the identity abelian scheme is terminal ({name}`identityIsTerminal`). -/
 def prodIdentityIso (A : AbelianScheme S) : A.prod (identity S) ≅ A :=
   BinaryFan.rightUnitor identityIsTerminal (prod.isLimit A (identity S))
 
-/-- The isomorphism `A ×_S S ≅ A` is the first projection. -/
+/-- The isomorphism $`A \times_S S \cong A` is the first projection. -/
 @[simp]
 lemma prodIdentityIso_hom (A : AbelianScheme S) :
     (prodIdentityIso A).hom = prod.fst A (identity S) :=
   (rfl)
 
-/-- On underlying schemes over `S`, the isomorphism `A ×_S S ≅ A` is the right unitor of
-`Over S`, whose unit is `(identity S).toOver` (`identity_toOver`). -/
+/-- On underlying schemes over {lean}`S`, the isomorphism $`A \times_S S \cong A` is the right
+unitor of {lean}`Over S`, whose unit is {lean}`(identity S).toOver` ({name}`identity_toOver`). -/
 lemma toOverHom_prodIdentityIso_hom (A : AbelianScheme S) :
     toOverHom (prodIdentityIso A).hom = (ρ_ A.toOver).hom := by
   rw [rightUnitor_hom]
   exact prod.toOverHom_fst A (identity S)
 
-/-- The inverse of `A ×_S S ≅ A` is the section of the first projection. -/
+/-- The inverse of $`A \times_S S \cong A` is the section of the first projection. -/
 @[reassoc (attr := simp)]
 lemma prodIdentityIso_inv_fst (A : AbelianScheme S) :
     (prodIdentityIso A).inv ≫ prod.fst A (identity S) = 𝟙 A := by
   rw [← prodIdentityIso_hom, Iso.inv_hom_id]
 
-/-- The product of the identity abelian scheme with `A` is canonically `A`, through the second
-projection, since the identity abelian scheme is terminal (`identityIsTerminal`). -/
+/-- The product of the identity abelian scheme with {lean}`A` is canonically {lean}`A`, through the
+second projection, since the identity abelian scheme is terminal ({name}`identityIsTerminal`). -/
 def identityProdIso (A : AbelianScheme S) : (identity S).prod A ≅ A :=
   BinaryFan.leftUnitor identityIsTerminal (prod.isLimit (identity S) A)
 
-/-- The isomorphism `S ×_S A ≅ A` is the second projection. -/
+/-- The isomorphism $`S \times_S A \cong A` is the second projection. -/
 @[simp]
 lemma identityProdIso_hom (A : AbelianScheme S) :
     (identityProdIso A).hom = prod.snd (identity S) A :=
   (rfl)
 
-/-- On underlying schemes over `S`, the isomorphism `S ×_S A ≅ A` is the left unitor of
-`Over S`, whose unit is `(identity S).toOver` (`identity_toOver`). -/
+/-- On underlying schemes over {lean}`S`, the isomorphism $`S \times_S A \cong A` is the left unitor
+of {lean}`Over S`, whose unit is {lean}`(identity S).toOver` ({name}`identity_toOver`). -/
 lemma toOverHom_identityProdIso_hom (A : AbelianScheme S) :
     toOverHom (identityProdIso A).hom = (λ_ A.toOver).hom := by
   rw [leftUnitor_hom]
   exact prod.toOverHom_snd (identity S) A
 
-/-- The inverse of `S ×_S A ≅ A` is the section of the second projection. -/
+/-- The inverse of $`S \times_S A \cong A` is the section of the second projection. -/
 @[reassoc (attr := simp)]
 lemma identityProdIso_inv_snd (A : AbelianScheme S) :
     (identityProdIso A).inv ≫ prod.snd (identity S) A = 𝟙 A := by

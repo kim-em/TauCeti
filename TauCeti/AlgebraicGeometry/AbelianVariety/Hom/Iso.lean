@@ -7,19 +7,23 @@ module
 
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # Isomorphisms of abelian varieties
 
-This file supplies the scheme-level interface to isomorphisms in the category of abelian
-varieties. An isomorphism `e : A ≅ B` forgets first to an isomorphism of schemes over `Spec K`,
-then to an isomorphism of the underlying schemes.
+This file supplies the scheme-level interface to isomorphisms in the category of abelian varieties.
+An isomorphism $`e : A \cong B` forgets first to an isomorphism of schemes over
+$`\operatorname{Spec} K`, then to an isomorphism of the underlying schemes.
 
 As a first geometric consequence, isomorphic abelian varieties have the same dimension. This is
 the interface needed to compare constructions characterized by the Jacobian's universal property
 and to state its base-change compatibility as an isomorphism of abelian varieties.
 
-No external mathematics is vendored. The implementation reuses Mathlib's `Functor.mapIso`,
-`Over.forget.mapIso`, and invariance of topological Krull dimension under homeomorphism.
+No external mathematics is vendored. The implementation reuses Mathlib's
+{name (full := CategoryTheory.Functor.mapIso)}`Functor.mapIso` (in particular for the functor
+{name (full := CategoryTheory.Over.forget)}`Over.forget`), and invariance of topological Krull
+dimension under homeomorphism.
 -/
 
 public section
@@ -38,7 +42,8 @@ variable {K : Type u} [Field K]
 
 noncomputable section
 
-/-- The isomorphism of schemes over `Spec K` underlying an isomorphism of abelian varieties. -/
+/-- The isomorphism of schemes over $`\operatorname{Spec} K` underlying an isomorphism of abelian
+varieties. -/
 def isoToOver {A B : AbelianVariety K} (e : A ≅ B) : A.toOver ≅ B.toOver :=
   Hom.toOverFunctor.mapIso e
 
@@ -46,7 +51,7 @@ def isoToOver {A B : AbelianVariety K} (e : A ≅ B) : A.toOver ≅ B.toOver :=
 def isoToScheme {A B : AbelianVariety K} (e : A ≅ B) : A.toScheme ≅ B.toScheme :=
   (Over.forget (Spec (.of K))).mapIso (isoToOver e)
 
-/-- The forward map of the underlying `Over` isomorphism is the underlying homomorphism. -/
+/-- The forward map of the underlying {name}`Over` isomorphism is the underlying homomorphism. -/
 @[simp]
 lemma isoToOver_hom {A B : AbelianVariety K} (e : A ≅ B) :
     (isoToOver e).hom = Hom.toOverHom e.hom := by
@@ -56,7 +61,7 @@ lemma isoToOver_hom {A B : AbelianVariety K} (e : A ≅ B) :
   -- agree only by unfolding `toOverFunctor`.
   rfl
 
-/-- The inverse map of the underlying `Over` isomorphism is the underlying homomorphism. -/
+/-- The inverse map of the underlying {name}`Over` isomorphism is the underlying homomorphism. -/
 @[simp]
 lemma isoToOver_inv {A B : AbelianVariety K} (e : A ≅ B) :
     (isoToOver e).inv = Hom.toOverHom e.inv := by
@@ -76,7 +81,7 @@ lemma isoToScheme_inv {A B : AbelianVariety K} (e : A ≅ B) :
     (isoToScheme e).inv = Hom.toSchemeHom e.inv := by
   simp [isoToScheme]
 
-/-- The underlying `Over` isomorphism of the identity isomorphism is the identity. -/
+/-- The underlying {name}`Over` isomorphism of the identity isomorphism is the identity. -/
 @[simp]
 lemma isoToOver_refl (A : AbelianVariety K) :
     isoToOver (Iso.refl A) = Iso.refl A.toOver :=
@@ -121,9 +126,10 @@ lemma dim_eq_of_iso {A B : AbelianVariety K} (e : A ≅ B) :
     A.dim = B.dim :=
   (isoToScheme e).hom.homeomorph.isHomeomorph.topologicalKrullDim_eq
 
-/-- Forgetting an abelian variety to its underlying scheme over `Spec K` reflects isomorphisms:
-`Hom.toOverFunctor` is the fully faithful inclusion into commutative group objects followed by
-the forgetful functors of `CommGrp`, `Grp` and `Mon`, the last of which reflects isomorphisms. -/
+/-- Forgetting an abelian variety to its underlying scheme over $`\operatorname{Spec} K` reflects
+isomorphisms: {name}`Hom.toOverFunctor` is the fully faithful inclusion into commutative group
+objects followed by the forgetful functors of {name}`CommGrp`, {name}`Grp` and {name}`Mon`, the last
+of which reflects isomorphisms. -/
 instance : (Hom.toOverFunctor (K := K)).ReflectsIsomorphisms :=
   inferInstanceAs (inducedFunctor (fun A : AbelianVariety K ↦ CommGrp.mk A.toOver) ⋙
     CommGrp.forget₂Grp _ ⋙ Grp.forget₂Mon _ ⋙ Mon.forget _).ReflectsIsomorphisms

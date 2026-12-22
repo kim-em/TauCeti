@@ -9,50 +9,57 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.FarguesFontaine.StructurePresh
 public import TauCeti.Topology.Category.TopCommRingCat.Sheaf
 
 import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sections of `𝒪_𝒳` over the image of a wandering open
+# Sections of $`\mathcal{O}_{\mathcal{X}}` over the image of a wandering open
 
-Let `q : 𝒴 → 𝒳 = 𝒴 / φ^ℤ` be the projection onto the Frobenius orbit space, and let `𝒪_𝒳` be its
-structure presheaf, whose sections over `U ⊆ 𝒳` are the Frobenius-invariant sections of `𝒪_𝒴`
-over `q⁻¹U` (`TauCeti.FarguesFontaine.spaXPresheaf`). An open `V ⊆ 𝒴` *wanders* when it meets none
-of its nontrivial integer Frobenius translates `φ⁻ᵏ V`; the Frobenius windows `U_n` and `V_n`, and
-hence all their open subsets, wander. This file shows that over the image of a wandering open,
-`𝒪_𝒳` is computed by `𝒪_𝒴`:
+Let $`q : \mathcal{Y} \to \mathcal{X} = \mathcal{Y} / \varphi^{\mathbb{Z}}` be the projection onto
+the Frobenius orbit space, and let $`\mathcal{O}_{\mathcal{X}}` be its structure presheaf, whose
+sections over $`U \subseteq \mathcal{X}` are the Frobenius-invariant sections of
+$`\mathcal{O}_{\mathcal{Y}}` over $`q^{-1}U` ({name}`TauCeti.FarguesFontaine.spaXPresheaf`). An open
+$`V \subseteq \mathcal{Y}` _wanders_ when it meets none of its nontrivial integer Frobenius
+translates $`\varphi^{-k} V`; the Frobenius windows $`U_n` and $`V_n`, and hence all their open
+subsets, wander. This file shows that over the image of a wandering open,
+$`\mathcal{O}_{\mathcal{X}}` is computed by $`\mathcal{O}_{\mathcal{Y}}`:
 
-```text
+```
 𝒪_𝒳(q V) ≅ 𝒪_𝒴(V),
 ```
 
-as complete separated topological rings, by restriction, provided `𝒪_𝒴` is a sheaf. The preimage
-`q⁻¹(q V)` is the disjoint union of the translates `φ⁻ᵏ V`
-(`TauCeti.FarguesFontaine.quotientMap_preimage_image` and
-`TauCeti.FarguesFontaine.pairwise_disjoint_preimage_zpow`), and Frobenius carries the sections over
-one translate isomorphically onto those over the next. So a Frobenius-invariant section over
-`q⁻¹(q V)` is determined by its restriction to `V`, and every section over `V` is such a
-restriction, glued from its Frobenius transports to the translates. The topologies agree because
-the topology of a sheaf of topological rings is induced from the product over a cover
-(`TauCeti.TopCommRingCat.isInducing_restrictionMap_of_isSheafFor`).
+as complete separated topological rings, by restriction, provided $`\mathcal{O}_{\mathcal{Y}}` is a
+sheaf. The preimage $`q^{-1}(q V)` is the disjoint union of the translates $`\varphi^{-k} V`
+({name}`TauCeti.FarguesFontaine.quotientMap_preimage_image` and
+{name}`TauCeti.FarguesFontaine.pairwise_disjoint_preimage_zpow`), and Frobenius carries the sections
+over one translate isomorphically onto those over the next. So a Frobenius-invariant section over
+$`q^{-1}(q V)` is determined by its restriction to $`V`, and every section over $`V` is such a
+restriction, glued from its Frobenius transports to the translates. The topologies agree because the
+topology of a sheaf of topological rings is induced from the product over a cover
+({name}`TauCeti.TopCommRingCat.isInducing_restrictionMap_of_isSheafFor`).
 
-Together with the open embeddings of the windows into `𝒳`, this identifies the restriction of
-`𝒪_𝒳` to the image of a window with the restriction of `𝒪_𝒴` to the window, on sections.
+Together with the open embeddings of the windows into $`\mathcal{X}`, this identifies the
+restriction of $`\mathcal{O}_{\mathcal{X}}` to the image of a window with the restriction of
+$`\mathcal{O}_{\mathcal{Y}}` to the window, on sections.
 
 ## Main definitions
 
-* `TauCeti.FarguesFontaine.spaXPresheafRestrict` : the restriction `𝒪_𝒳(q V) → 𝒪_𝒴(V)`.
+* {forward}`TauCeti.FarguesFontaine.spaXPresheafRestrict` : the restriction
+  $`\mathcal{O}_{\mathcal{X}}(q V) \to \mathcal{O}_{\mathcal{Y}}(V)`.
 
 ## Main results
 
-* `TauCeti.FarguesFontaine.isIso_spaXPresheafRestrict` : for a wandering open `V`, restriction
-  `𝒪_𝒳(q V) → 𝒪_𝒴(V)` is an isomorphism of complete separated topological rings when `𝒪_𝒴` is a
-  sheaf.
-* `TauCeti.FarguesFontaine.isIso_spaXPresheafRestrict_of_subset_windowU` and its `V` analogue :
-  the same for every open subset of a Frobenius window.
+* {forward}`TauCeti.FarguesFontaine.isIso_spaXPresheafRestrict` : for a wandering open $`V`,
+  restriction $`\mathcal{O}_{\mathcal{X}}(q V) \to \mathcal{O}_{\mathcal{Y}}(V)` is an isomorphism
+  of complete separated topological rings when $`\mathcal{O}_{\mathcal{Y}}` is a sheaf.
+* {forward}`TauCeti.FarguesFontaine.isIso_spaXPresheafRestrict_of_subset_windowU` and its $`V`
+  analogue : the same for every open subset of a Frobenius window.
 
 ## References
 
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, Arizona Winter School 2017 notes, §3.1.
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, Arizona Winter School 2017 notes, §3.1.
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), Chapter 1.
 -/
 
@@ -76,7 +83,9 @@ section Translate
 
 variable (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
 
-/-- The integer Frobenius translate `φ⁻ᵏ V = {v | φᵏ v ∈ V}` of an open `V ⊆ 𝒴`. -/
+/-- The integer Frobenius translate $`\varphi^{-k} V = \{v \mid \varphi^k v \in V\}` of an open
+$`V \subseteq \mathcal{Y}`.
+-/
 private def translate (V : Opens (spaY p ϖ)) (k : ℤ) : Opens (spaY p ϖ) :=
   ⟨⇑(frobeniusHomeomorph hI ^ k) ⁻¹' V, (frobeniusHomeomorph hI ^ k).continuous.isOpen_preimage _
     V.isOpen⟩
@@ -91,11 +100,13 @@ private theorem translate_add_one (V : Opens (spaY p ϖ)) (k : ℤ) :
     ext v
     simp [translate, zpow_add_one, Homeomorph.mul_apply]
 
-/-- The image `q V` of an open `V ⊆ 𝒴` in `𝒳`, an open since `q` is an open map. -/
+/-- The image $`q V` of an open $`V \subseteq \mathcal{Y}` in $`\mathcal{X}`, an open since $`q` is
+an open map. -/
 private abbrev quotientImage (V : Opens (spaY p ϖ)) : Opens (spaX hI) :=
   (IsOpenMap.functor (f := quotientTopHom hI) (isOpenQuotientMap_quotientMap hI).isOpenMap).obj V
 
-/-- The open subset `q⁻¹(q V)` of `𝒴`, over which the sections of `𝒪_𝒳` on `q V` live. -/
+/-- The open subset $`q^{-1}(q V)` of $`\mathcal{Y}`, over which the sections of
+$`\mathcal{O}_{\mathcal{X}}` on $`q V` live. -/
 private abbrev saturation (V : Opens (spaY p ϖ)) : Opens (spaY p ϖ) :=
   (Opens.map (quotientTopHom hI)).obj (quotientImage hI V)
 
@@ -121,21 +132,22 @@ section Wandering
 variable [IsTopologicalRing (WittVector p R)] (P : PairOfDefinition (WittVector p R))
   (hI : IsAdic (Ideal.span {(p : WittVector p R), teichmuller p ϖ}))
 
-/-- Restriction from `q⁻¹(q V)` to a Frobenius translate of `V`. -/
+/-- Restriction from $`q^{-1}(q V)` to a Frobenius translate of {lean}`V`. -/
 private abbrev restrictTranslate (V : Opens (spaY p ϖ)) (k : ℤ) :
     (spaYPresheaf P ϖ).obj (op (saturation hI V)) ⟶
       (spaYPresheaf P ϖ).obj (op (translate hI V k)) :=
   (spaYPresheaf P ϖ).map (homOfLE (translate_le_saturation hI V k)).op
 
-/-- Frobenius identifies the sections over consecutive translates of `V`. -/
+/-- Frobenius identifies the sections over consecutive translates of {lean}`V`. -/
 private def stepIso (V : Opens (spaY p ϖ)) (k l : ℤ) (hkl : l = k + 1) :
     (spaYPresheaf P ϖ).obj (op (translate hI V k)) ≅
       (spaYPresheaf P ϖ).obj (op (translate hI V l)) :=
   asIso ((spaYPresheafFrobenius P hI).app (op (translate hI V k))) ≪≫
     (spaYPresheaf P ϖ).mapIso (eqToIso (congrArg op (hkl ▸ translate_add_one hI V k).symm))
 
-/-- **Frobenius on `q⁻¹(q V)` shifts the translates of `V`**: restricting the Frobenius image of a
-section to `φ⁻ˡ V` is applying Frobenius to its restriction to `φ⁻ᵏ V`, for `l = k + 1`. -/
+/-- *Frobenius on $`q^{-1}(q V)` shifts the translates of {lean}`V`*: restricting the Frobenius
+image of a section to $`\varphi^{-l} V` is applying Frobenius to its restriction to
+$`\varphi^{-k} V`, for $`l = k + 1`. -/
 private theorem pushforwardSpaYPresheafFrobenius_comp_restrictTranslate (V : Opens (spaY p ϖ))
     (k l : ℤ) (hkl : l = k + 1) :
     (pushforwardSpaYPresheafFrobenius P hI).app
@@ -148,8 +160,8 @@ private theorem pushforwardSpaYPresheafFrobenius_comp_restrictTranslate (V : Ope
     ← Functor.map_comp]
   congr 2
 
-/-- The composite of the Frobenius steps, identifying the sections over `V` with those over its
-`k`-th Frobenius translate. -/
+/-- The composite of the Frobenius steps, identifying the sections over {lean}`V` with those over
+its {lean}`k`-th Frobenius translate. -/
 private def translateIso (V : Opens (spaY p ϖ)) (k : ℤ) :
     (spaYPresheaf P ϖ).obj (op V) ≅ (spaYPresheaf P ϖ).obj (op (translate hI V k)) :=
   Int.inductionOn' (motive := fun k ↦
@@ -174,8 +186,8 @@ private theorem translateIso_add_one (V : Opens (spaY p ϖ)) (k l : ℤ) (hkl : 
       Int.inductionOn'_sub_one (by omega)
     rw [h, Iso.trans_assoc, Iso.symm_self_id, Iso.trans_refl]
 
-/-- **An invariant section is determined by its restriction to `V`**: its restriction to each
-Frobenius translate of `V` is the Frobenius transport of its restriction to `V`. -/
+/-- *An invariant section is determined by its restriction to {lean}`V`*: its restriction to each
+Frobenius translate of {lean}`V` is the Frobenius transport of its restriction to {lean}`V`. -/
 private theorem spaXPresheafι_app_comp_restrictTranslate (V : Opens (spaY p ϖ)) (k : ℤ) :
     (spaXPresheafι P hI).app
         (op (quotientImage hI V)) ≫
@@ -201,8 +213,9 @@ private theorem spaXPresheafι_app_comp_restrictTranslate (V : Opens (spaY p ϖ)
       ← hstep, ih, Category.assoc, Category.assoc, ← Iso.trans_hom,
       ← translateIso_add_one]
 
-/-- When `𝒪_𝒴` is a sheaf, the sections over `q⁻¹(q V)` carry the topology induced by their
-restrictions to the Frobenius translates of `V`, which cover `q⁻¹(q V)`. -/
+/-- When $`\mathcal{O}_{\mathcal{Y}}` is a sheaf, the sections over $`q^{-1}(q V)` carry the
+topology induced by their restrictions to the Frobenius translates of {lean}`V`, which cover
+$`q^{-1}(q V)`. -/
 private theorem isInducing_restrictTranslate (h : (spaYPresheaf P ϖ).IsSheaf)
     (V : Opens (spaY p ϖ)) :
     IsInducing fun (s : (spaYPresheaf P ϖ).obj (op (saturation hI V))) (k : ℤ) ↦
@@ -217,10 +230,10 @@ private theorem isInducing_restrictTranslate (h : (spaYPresheaf P ϖ).IsSheaf)
   exact (TopCommRingCat.isInducing_restrictionMap_ofArrows_iff _ _ _).mp
     (TopCommRingCat.isInducing_restrictionMap_of_isSheafFor _ S.arrows fun E ↦ hO E S hS)
 
-/-- **Gluing the Frobenius transports.** When `𝒪_𝒴` is a sheaf and `V` wanders, every section `y`
-over `V` is the restriction of a Frobenius-invariant section over `q⁻¹(q V)`: its Frobenius
-transports to the translates of `V` are compatible, as the translates are disjoint, and glue to an
-invariant section. -/
+/-- *Gluing the Frobenius transports.* When $`\mathcal{O}_{\mathcal{Y}}` is a sheaf and {lean}`V`
+wanders, every section {lean}`y` over {lean}`V` is the restriction of a Frobenius-invariant section
+over $`q^{-1}(q V)`: its Frobenius transports to the translates of {lean}`V` are compatible, as the
+translates are disjoint, and glue to an invariant section. -/
 private theorem exists_spaXPresheafι_app_comp_eq (h : (spaYPresheaf P ϖ).IsSheaf)
     {V : Opens (spaY p ϖ)}
     (hV : ∀ k : ℤ, k ≠ 0 → Disjoint (⇑(frobeniusHomeomorph hI ^ k) ⁻¹' (V : Set (spaY p ϖ))) V)
@@ -284,9 +297,10 @@ private theorem exists_spaXPresheafι_app_comp_eq (h : (spaYPresheaf P ϖ).IsShe
         by rw [hx, hs' 0]; dsimp only [sf]; rw [translateIso_zero]; rfl
     _ = y := congrArg (fun m ↦ m.hom.val y) e₁
 
-/-- **Restriction from `𝒪_𝒳(q V)` to `𝒪_𝒴(V)`** for an open `V ⊆ 𝒴`: a section of `𝒪_𝒳` over
-the open image `q V` is a Frobenius-invariant section of `𝒪_𝒴` over `q⁻¹(q V) ⊇ V`, and this map
-restricts it to `V`. -/
+/-- *Restriction from $`\mathcal{O}_{\mathcal{X}}(q V)` to $`\mathcal{O}_{\mathcal{Y}}(V)`* for an
+open $`V \subseteq \mathcal{Y}`: a section of $`\mathcal{O}_{\mathcal{X}}` over the open image
+$`q V` is a Frobenius-invariant section of $`\mathcal{O}_{\mathcal{Y}}` over
+$`q^{-1}(q V) \supseteq V`, and this map restricts it to {lean}`V`. -/
 def spaXPresheafRestrict (V : Opens (spaY p ϖ)) :
     (spaXPresheaf P hI).obj (op ((IsOpenMap.functor (f := quotientTopHom hI)
       (isOpenQuotientMap_quotientMap hI).isOpenMap).obj V)) ⟶ (spaYPresheaf P ϖ).obj (op V) :=
@@ -294,19 +308,23 @@ def spaXPresheafRestrict (V : Opens (spaY p ϖ)) :
     (spaYPresheaf P ϖ).map ((IsOpenMap.adjunction (f := quotientTopHom hI)
       (isOpenQuotientMap_quotientMap hI).isOpenMap).unit.app V).op
 
-/-- `spaXPresheafRestrict` is the inclusion `𝒪_𝒳(q V) → 𝒪_𝒴(q⁻¹(q V))` followed by restriction
-to `V`. -/
+/-- {name}`spaXPresheafRestrict` is the inclusion
+$`\mathcal{O}_{\mathcal{X}}(q V) \to \mathcal{O}_{\mathcal{Y}}(q^{-1}(q V))` followed by restriction
+to {lean}`V`. -/
 theorem spaXPresheafRestrict_def (V : Opens (spaY p ϖ)) :
     spaXPresheafRestrict P hI V = (spaXPresheafι P hI).app _ ≫
       (spaYPresheaf P ϖ).map ((IsOpenMap.adjunction (f := quotientTopHom hI)
       (isOpenQuotientMap_quotientMap hI).isOpenMap).unit.app V).op := (rfl)
 
-/-- **Sections of `𝒪_𝒳` over the image of a wandering open.** Let `V ⊆ 𝒴` be an open set meeting
-none of its nontrivial integer Frobenius translates, and suppose that `𝒪_𝒴` is a sheaf. Then
-restriction `𝒪_𝒳(q V) → 𝒪_𝒴(V)` is an isomorphism of complete separated topological rings.
+/-- *Sections of $`\mathcal{O}_{\mathcal{X}}` over the image of a wandering open.* Let
+$`V \subseteq \mathcal{Y}` be an open set meeting none of its nontrivial integer Frobenius
+translates, and suppose that $`\mathcal{O}_{\mathcal{Y}}` is a sheaf. Then restriction
+$`\mathcal{O}_{\mathcal{X}}(q V) \to \mathcal{O}_{\mathcal{Y}}(V)` is an isomorphism of complete
+separated topological rings.
 
-Indeed `q⁻¹(q V)` is the disjoint union of the translates `φ⁻ᵏ V`, and a Frobenius-invariant
-section over it is the same as a section over `V`, transported to each translate by Frobenius. -/
+Indeed $`q^{-1}(q V)` is the disjoint union of the translates $`\varphi^{-k} V`, and a
+Frobenius-invariant section over it is the same as a section over {lean}`V`, transported to each
+translate by Frobenius. -/
 theorem isIso_spaXPresheafRestrict (h : (spaYPresheaf P ϖ).IsSheaf) {V : Opens (spaY p ϖ)}
     (hV : ∀ k : ℤ, k ≠ 0 → Disjoint (⇑(frobeniusHomeomorph hI ^ k) ⁻¹' (V : Set (spaY p ϖ))) V) :
     IsIso (spaXPresheafRestrict P hI V) := by
@@ -342,18 +360,20 @@ theorem isIso_spaXPresheafRestrict (h : (spaYPresheaf P ϖ).IsSheaf) {V : Opens 
   have : IsIso (TopCommRingCat.isCompleteSeparated.ι.map (spaXPresheafRestrict P hI V)) := this
   exact isIso_of_fully_faithful TopCommRingCat.isCompleteSeparated.ι _
 
-/-- **Sections of `𝒪_𝒳` over the image of an open inside a `U` window.** If `𝒪_𝒴` is a sheaf and
-`V ⊆ U_n` is open, restriction `𝒪_𝒳(q V) → 𝒪_𝒴(V)` is an isomorphism of complete separated
-topological rings. -/
+/-- *Sections of $`\mathcal{O}_{\mathcal{X}}` over the image of an open inside a $`U` window.* If
+$`\mathcal{O}_{\mathcal{Y}}` is a sheaf and $`V \subseteq U_n` is open, restriction
+$`\mathcal{O}_{\mathcal{X}}(q V) \to \mathcal{O}_{\mathcal{Y}}(V)` is an isomorphism of complete
+separated topological rings. -/
 theorem isIso_spaXPresheafRestrict_of_subset_windowU (h : (spaYPresheaf P ϖ).IsSheaf) (n : ℤ)
     {V : Opens (spaY p ϖ)} (hV : (V : Set (spaY p ϖ)) ⊆ Subtype.val ⁻¹' windowU p ϖ n) :
     IsIso (spaXPresheafRestrict P hI V) :=
   isIso_spaXPresheafRestrict P hI h fun _ hk ↦
     (disjoint_preimage_zpow_windowU hI n hk).mono (Set.preimage_mono hV) hV
 
-/-- **Sections of `𝒪_𝒳` over the image of an open inside a `V` window.** If `𝒪_𝒴` is a sheaf and
-`V ⊆ V_n` is open, restriction `𝒪_𝒳(q V) → 𝒪_𝒴(V)` is an isomorphism of complete separated
-topological rings. -/
+/-- *Sections of $`\mathcal{O}_{\mathcal{X}}` over the image of an open inside a {lean}`V` window.*
+If $`\mathcal{O}_{\mathcal{Y}}` is a sheaf and $`V \subseteq V_n` is open, restriction
+$`\mathcal{O}_{\mathcal{X}}(q V) \to \mathcal{O}_{\mathcal{Y}}(V)` is an isomorphism of complete
+separated topological rings. -/
 theorem isIso_spaXPresheafRestrict_of_subset_windowV (h : (spaYPresheaf P ϖ).IsSheaf) (n : ℤ)
     {V : Opens (spaY p ϖ)} (hV : (V : Set (spaY p ϖ)) ⊆ Subtype.val ⁻¹' windowV p ϖ n) :
     IsIso (spaXPresheafRestrict P hI V) :=

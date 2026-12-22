@@ -12,59 +12,67 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.MorphismSpectral
 public import TauCeti.Topology.Spectral.LocallySpectral
 
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Complete.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic morphisms of adic spaces
 
-A morphism `f : X ⟶ Y` of adic spaces is *adic* (Huber 1994, §3) if every point of `X` has an
-open neighbourhood `U`, mapped by `f` into an open `V` of `Y`, such that `U ≅ Spa(B, B⁺)` and
-`V ≅ Spa(A, A⁺)` for Huber pairs, `B` complete and Hausdorff, under which `f` restricted to
-`U → V` is the morphism induced by a morphism of Huber pairs `(A, A⁺) → (B, B⁺)` whose ring
-homomorphism is adic (`TauCeti.Huber.IsAdicHom`). This is `TauCeti.PreAdicSpace.chartLocally`
-for adic homomorphisms, the chart construction that also defines
-`TauCeti.PreAdicSpace.LocallyOfFiniteType` with topological finite type in place of adicness.
+A morphism $`f : X \longrightarrow Y` of adic spaces is _adic_ (Huber 1994, §3) if every point of
+$`X` has an open neighbourhood $`U`, mapped by $`f` into an open $`V` of $`Y`, such that
+$`U \cong \operatorname{Spa}(B, B^+)` and $`V \cong \operatorname{Spa}(A, A^+)` for Huber pairs,
+$`B` complete and Hausdorff, under which $`f` restricted to $`U \to V` is the morphism induced by a
+morphism of Huber pairs $`(A, A^+) \to (B, B^+)` whose ring homomorphism is adic
+({name}`TauCeti.Huber.IsAdicHom`). This is {name}`TauCeti.PreAdicSpace.chartLocally` for adic
+homomorphisms, the chart construction that also defines
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyOfFiniteType.Basic")}`TauCeti.PreAdicSpace.LocallyOfFiniteType`
+with topological finite type in place of adicness.
 
 The main theorem identifies adic morphisms with the morphisms sending analytic points to analytic
 points (Huber 1994, Proposition 3.2(ii); Wedhorn, Proposition 8.39). On an affinoid chart this is
-Wedhorn's Lemma 7.46: the morphism `Spa(φ)` induced by `φ : (A, A⁺) → (B, B⁺)`, with `B` complete,
-sends analytic points to analytic points exactly when `φ` is adic
-(`TauCeti.ValuationSpectrum.mapsTo_analyticPoints_presentationLimitPreAdicSpaceComap_iff`).
+Wedhorn's Lemma 7.46: the morphism $`\operatorname{Spa}(\varphi)` induced by
+$`\varphi : (A, A^+) \to (B, B^+)`, with $`B` complete, sends analytic points to analytic points
+exactly when $`\varphi` is adic
+({name}`TauCeti.ValuationSpectrum.mapsTo_analyticPoints_presentationLimitPreAdicSpaceComap_iff`).
 Globally, a morphism sending analytic points to analytic points restricts, over affinoid opens
-`U ⊆ f⁻¹(V)` with complete models, to the morphism induced by its global-sections map, which is
-then adic.
+$`U \subseteq f^{-1}(V)` with complete models, to the morphism induced by its global-sections map,
+which is then adic.
 
 Since every morphism of pre-adic spaces pulls analytic points back to analytic points, the
 characterisation gives the formal properties at once: adic morphisms contain the identities, the
 open immersions and every morphism into a space all of whose points are analytic (for instance
-`Spa(ℚ_p, ℤ_p)`), and are stable under composition; if `f ≫ g` is adic then so is `f`. A morphism
-of affinoid adic spaces induced by a morphism of Huber pairs is adic exactly when its ring
-homomorphism is. Adic morphisms are thus the morphisms that restrict to the analytic loci
-(`TauCeti.PreAdicSpace.analyticLocusMap`).
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`), and are stable under composition; if $`f \gg g`
+is adic then so is $`f`. A morphism of affinoid adic spaces induced by a morphism of Huber pairs is
+adic exactly when its ring homomorphism is. Adic morphisms are thus the morphisms that restrict to
+the analytic loci ({name}`TauCeti.PreAdicSpace.analyticLocusMap`).
 
 ## Main definitions
 
-* `TauCeti.AdicSpace.IsAdic`: adic morphisms of adic spaces.
+* {forward}`TauCeti.AdicSpace.IsAdic`: adic morphisms of adic spaces.
 
 ## Main results
 
-* `TauCeti.AdicSpace.isAdic_iff_mapsTo_analyticPoints`: a morphism of adic spaces is adic exactly
-  when it sends analytic points to analytic points.
-* `TauCeti.AdicSpace.IsAdic.isMultiplicative`, `TauCeti.AdicSpace.IsAdic.respectsIso`: identities
-  are adic, composites of adic morphisms are adic, and adicness is invariant under isomorphisms.
-* `TauCeti.AdicSpace.IsAdic.of_isOpenImmersion`: open immersions are adic.
-* `TauCeti.AdicSpace.IsAdic.of_comp`: if `f ≫ g` is adic, then `f` is adic.
-* `TauCeti.AdicSpace.IsAdic.of_analyticPoints_eq_univ`, `TauCeti.AdicSpace.IsAdic.of_isAnalytic`:
-  every morphism into an analytic adic space is adic.
-* `TauCeti.AdicSpace.IsAdic.iff_isAdicHom`: a morphism of affinoid adic spaces induced by a
+* {forward}`TauCeti.AdicSpace.isAdic_iff_mapsTo_analyticPoints`: a morphism of adic spaces is adic
+  exactly when it sends analytic points to analytic points.
+* {forward}`TauCeti.AdicSpace.IsAdic.isMultiplicative`,
+  {forward}`TauCeti.AdicSpace.IsAdic.respectsIso`: identities are adic, composites of adic morphisms
+  are adic, and adicness is invariant under isomorphisms.
+* {forward}`TauCeti.AdicSpace.IsAdic.of_isOpenImmersion`: open immersions are adic.
+* {forward}`TauCeti.AdicSpace.IsAdic.of_comp`: if $`f \gg g` is adic, then $`f` is adic.
+* {forward}`TauCeti.AdicSpace.IsAdic.of_analyticPoints_eq_univ`,
+  {forward}`TauCeti.AdicSpace.IsAdic.of_isAnalytic`: every morphism into an analytic adic space is
+  adic.
+* {forward}`TauCeti.AdicSpace.IsAdic.iff_isAdicHom`: a morphism of affinoid adic spaces induced by a
   morphism of Huber pairs is adic exactly when its ring homomorphism is.
-* `TauCeti.AdicSpace.IsAdic.isLocallySpectralMap`: the underlying map of an adic morphism is
-  locally spectral.
+* {forward}`TauCeti.AdicSpace.IsAdic.isLocallySpectralMap`: the underlying map of an adic morphism
+  is locally spectral.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, definition of adic morphisms and Proposition 3.2.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Lemma 7.46 and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Lemma 7.46 and
   Proposition 8.39.
 -/
 
@@ -82,21 +90,22 @@ namespace AdicSpace
 
 open PreAdicSpace ValuationSpectrum
 
-/-- **Adic morphisms** (Huber 1994, §3): a morphism `f : X ⟶ Y` of adic spaces is *adic* when
-every point `x` of `X` has an open neighbourhood `U`, mapped by `f` into an open `V` of `Y`,
-together with Huber pairs `(A, A⁺)` and `(B, B⁺)`, `B` complete and Hausdorff with `Spa(B, B⁺)`
-having a sheaf as structure presheaf, a morphism `φ : (A, A⁺) → (B, B⁺)` whose ring homomorphism
-is adic, and isomorphisms identifying `X` restricted to `U` with `Spa(B, B⁺)` and `Y` restricted
-to `V` with `Spa(A, A⁺)`, under which `f` becomes the morphism induced by `φ`; that is, `f` is
-chart-locally adic (`TauCeti.PreAdicSpace.chartLocally`). By
-`isAdic_iff_mapsTo_analyticPoints` these are the morphisms sending analytic points to analytic
-points. -/
+/-- *Adic morphisms* (Huber 1994, §3): a morphism $`f : X \longrightarrow Y` of adic spaces is
+_adic_ when every point $`x` of {lean}`X` has an open neighbourhood $`U`, mapped by $`f` into an
+open $`V` of {lean}`Y`, together with Huber pairs $`(A, A^+)` and $`(B, B^+)`, $`B` complete and
+Hausdorff with $`\operatorname{Spa}(B, B^+)` having a sheaf as structure presheaf, a morphism
+$`\varphi : (A, A^+) \to (B, B^+)` whose ring homomorphism is adic, and isomorphisms identifying
+{lean}`X` restricted to $`U` with $`\operatorname{Spa}(B, B^+)` and {lean}`Y` restricted to $`V`
+with $`\operatorname{Spa}(A, A^+)`, under which $`f` becomes the morphism induced by $`\varphi`;
+that is, $`f` is chart-locally adic ({name}`TauCeti.PreAdicSpace.chartLocally`). By
+{forward}`isAdic_iff_mapsTo_analyticPoints` these are the morphisms sending analytic points to
+analytic points. -/
 def IsAdic : MorphismProperty AdicSpace.{u} := fun _ _ f ↦
   chartLocally (fun φ ↦ IsAdicHom φ.toRingHom) f.hom
 
 variable {X Y Z : AdicSpace.{u}}
 
-/-- Unfolding lemma for `TauCeti.AdicSpace.IsAdic`. -/
+/-- Unfolding lemma for {name}`TauCeti.AdicSpace.IsAdic`. -/
 theorem isAdic_iff_chartLocally (f : X ⟶ Y) :
     IsAdic f ↔ chartLocally (fun φ ↦ IsAdicHom φ.toRingHom) f.hom :=
   Iff.rfl
@@ -126,7 +135,7 @@ private theorem IsAdic.mapsTo_analyticPoints {f : X ⟶ Y} (hf : IsAdic f) :
   exact h hx'
 
 /-- A morphism sending analytic points to analytic points is adic: over affinoid opens
-`U ⊆ f⁻¹(V)` with complete models, its restriction is the morphism induced by its
+$`U \subseteq f^{-1}(V)` with complete models, its restriction is the morphism induced by its
 global-sections map, which is adic by Wedhorn's Lemma 7.46. -/
 private theorem isAdic_of_mapsTo_analyticPoints {f : X ⟶ Y}
     (hf : Set.MapsTo f.hom.base X.obj.analyticPoints Y.obj.analyticPoints) : IsAdic f := by
@@ -183,50 +192,51 @@ private theorem isAdic_of_mapsTo_analyticPoints {f : X ⟶ Y}
     rw [hg]
     simp [g, hl]
 
-/-- **Adic morphisms are the morphisms preserving analytic points** (Huber 1994, Proposition
+/-- *Adic morphisms are the morphisms preserving analytic points* (Huber 1994, Proposition
 3.2(ii); Wedhorn, Proposition 8.39): a morphism of adic spaces is adic exactly when it sends
 analytic points to analytic points. -/
 theorem isAdic_iff_mapsTo_analyticPoints (f : X ⟶ Y) :
     IsAdic f ↔ Set.MapsTo f.hom.base X.obj.analyticPoints Y.obj.analyticPoints :=
   ⟨IsAdic.mapsTo_analyticPoints, isAdic_of_mapsTo_analyticPoints⟩
 
-/-- **Identities are adic and composites of adic morphisms are adic.** -/
+/-- *Identities are adic and composites of adic morphisms are adic.* -/
 instance IsAdic.isMultiplicative : IsAdic.{u}.IsMultiplicative where
   id_mem _ := (isAdic_iff_mapsTo_analyticPoints _).mpr (Set.mapsTo_id _)
   comp_mem f g hf hg := (isAdic_iff_mapsTo_analyticPoints _).mpr
     (((isAdic_iff_mapsTo_analyticPoints g).mp hg).comp ((isAdic_iff_mapsTo_analyticPoints f).mp hf))
 
-/-- **Open immersions are adic.** -/
+/-- *Open immersions are adic.* -/
 theorem IsAdic.of_isOpenImmersion (f : X ⟶ Y) [PreAdicSpace.IsOpenImmersion f.hom] : IsAdic f :=
   (isAdic_iff_mapsTo_analyticPoints f).mpr (mapsTo_analyticPoints_of_isOpenImmersion f.hom)
 
-/-- **Being adic is invariant under isomorphisms.** -/
+/-- *Being adic is invariant under isomorphisms.* -/
 instance IsAdic.respectsIso : IsAdic.{u}.RespectsIso :=
   MorphismProperty.respectsIso_of_isStableUnderComposition fun _ _ f (_ : IsIso f) ↦
     have : IsIso f.hom := (ObjectProperty.ι _).map_isIso f
     IsAdic.of_isOpenImmersion f
 
-/-- **Cancellation**: if `f ≫ g` is adic, then so is `f`. -/
+/-- *Cancellation*: if $`f \gg g` is adic, then so is {lean}`f`. -/
 theorem IsAdic.of_comp {f : X ⟶ Y} {g : Y ⟶ Z} (h : IsAdic (f ≫ g)) : IsAdic f :=
   (isAdic_iff_mapsTo_analyticPoints f).mpr fun _ hx ↦ preimage_analyticPoints_subset g.hom
     ((isAdic_iff_mapsTo_analyticPoints (f ≫ g)).mp h hx)
 
-/-- **Every morphism into an analytic adic space is adic**: if every point of `Y` is analytic, for
-instance if `Y` is the adic spectrum of a Tate ring such as `Spa(ℚ_p, ℤ_p)`
-(`TauCeti.ValuationSpectrum.analyticPoints_presentationLimitPreAdicSpace_of_isTateRing`), then
-every morphism `X ⟶ Y` is adic. -/
+/-- *Every morphism into an analytic adic space is adic*: if every point of {lean}`Y` is analytic,
+for instance if {lean}`Y` is the adic spectrum of a Tate ring such as
+$`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)`
+({name}`TauCeti.ValuationSpectrum.analyticPoints_presentationLimitPreAdicSpace_of_isTateRing`), then
+every morphism $`X \longrightarrow Y` is adic. -/
 theorem IsAdic.of_analyticPoints_eq_univ (f : X ⟶ Y) (hY : Y.obj.analyticPoints = Set.univ) :
     IsAdic f :=
   (isAdic_iff_mapsTo_analyticPoints f).mpr fun _ _ ↦ hY ▸ Set.mem_univ _
 
-/-- **Every morphism into an analytic adic space is adic** (Huber 1996, §1.2). -/
+/-- *Every morphism into an analytic adic space is adic* (Huber 1996, §1.2). -/
 theorem IsAdic.of_isAnalytic (f : X ⟶ Y) (hY : Y.IsAnalytic) : IsAdic f :=
   of_analyticPoints_eq_univ f hY.analyticPoints_eq_univ
 
-/-- **Affinoid morphisms**: for a morphism of Huber pairs `φ : (A, A⁺) → (B, B⁺)` with `B`
-complete and Hausdorff, between pairs whose adic spectra are adic spaces, the morphism
-`Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced by `φ` is adic exactly when the ring homomorphism of `φ` is
-adic. -/
+/-- *Affinoid morphisms*: for a morphism of Huber pairs $`\varphi : (A, A^+) \to (B, B^+)` with
+{lean}`B` complete and Hausdorff, between pairs whose adic spectra are adic spaces, the morphism
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by {lean}`φ` is
+adic exactly when the ring homomorphism of {lean}`φ` is adic. -/
 theorem IsAdic.iff_isAdicHom {A : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A] {B : Type u} [CommRing B]
     [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B] [CompleteSpace B] [T2Space B]
@@ -245,10 +255,10 @@ theorem IsAdic.iff_isAdicHom {A : Type u} [CommRing A]
   (isAdic_iff_mapsTo_analyticPoints _).trans
     (mapsTo_analyticPoints_presentationLimitPreAdicSpaceComap_iff P _ hP P' _ hP' hsheaf _ _ _)
 
-/-- **Adic morphisms are locally spectral**: the restriction of an adic morphism between spectral
+/-- *Adic morphisms are locally spectral*: the restriction of an adic morphism between spectral
 open subspaces is a spectral map. On an affinoid chart the morphism is induced by an adic
 homomorphism of Huber pairs, and the induced map of adic spectra pulls rational subsets back to
-rational subsets (`TauCeti.Huber.Pair.Hom.isSpectralMap_spaComap`). -/
+rational subsets ({name}`TauCeti.Huber.Pair.Hom.isSpectralMap_spaComap`). -/
 theorem IsAdic.isLocallySpectralMap {f : X ⟶ Y} (hf : IsAdic f) :
     IsLocallySpectralMap f.hom.base := by
   refine .of_forall_exists fun x ↦ ?_

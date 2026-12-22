@@ -9,78 +9,83 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Comap
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Plus
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Restriction
 import TauCeti.RingTheory.Huber.LocalizationTopology.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adic spectrum of a rational localisation lies over the rational subset
 
-To a rational subset `U = R(T/s)` of `X = Spa(A, A⁺)` one attaches the complete topological
-coordinate ring `A_U = A⟨T/s⟩` together with its ring of integral elements `A_U⁺`, and Wedhorn's
-Proposition 8.2 (2) gives a natural homeomorphism
+To a rational subset $`U = R(T/s)` of `X = Spa(A, A⁺)` one attaches the complete topological
+coordinate ring $`A_U = A\langle T/s\rangle` together with its ring of integral elements $`A_U^+`,
+and Wedhorn's Proposition 8.2 (2) gives a natural homeomorphism
 
-```text
+```
 Spa (A_U, A_U⁺) ≃ U.
 ```
 
-This file builds the map underlying that homeomorphism and proves that it lands in `U`. The
-structure map `A → A⟨T/s⟩` is continuous and carries `A⁺` into `A_U⁺`, so
-`TauCeti.ValuationSpectrum.spaComap` already gives a continuous map
+This file builds the map underlying that homeomorphism and proves that it lands in $`U`. The
+structure map $`A \to A\langle T/s\rangle` is continuous and carries $`A^+` into $`A_U^+`, so
+{name}`TauCeti.ValuationSpectrum.spaComap` already gives a continuous map
 
-```text
+```
 Spa (A_U, A_U⁺) → Spa (A, A⁺),
 ```
 
-and the content here is that its image is contained in `R(T/s)`, so that it corestricts to a
+and the content here is that its image is contained in $`R(T/s)`, so that it corestricts to a
 continuous map into the rational subset.
 
-The two valuation-theoretic conditions cutting out `R(T/s)` come from the two defining features
-of the localisation. The denominator `s` becomes a *unit* in `A⟨T/s⟩`, so no point of
-`Spa (A_U, A_U⁺)` has it in its support; and each fraction `t/s` lies in `A_U⁺`, so every point
-is sub-unit on it, which after clearing the denominator says `v(t) ≤ v(s)`. Neither uses a Huber
+The two valuation-theoretic conditions cutting out $`R(T/s)` come from the two defining features
+of the localisation. The denominator $`s` becomes a _unit_ in $`A\langle T/s\rangle`, so no point of
+`Spa (A_U, A_U⁺)` has it in its support; and each fraction $`t/s` lies in $`A_U^+`, so every point
+is sub-unit on it, which after clearing the denominator says $`v(t) \le v(s)`. Neither uses a Huber
 hypothesis, so both are extracted first as a statement about an arbitrary continuous
-homomorphism inverting `s`.
+homomorphism inverting $`s`.
 
-The reverse map — extending a point of `R(T/s)` to a continuous valuation on the *completed*
+The reverse map — extending a point of $`R(T/s)` to a continuous valuation on the _completed_
 localisation — is not constructed here. Its pre-completion form is
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Surjective`, which extends a point of
-`R(T/s)` to the *uncompleted* localisation `Aₛ` and so identifies the image of `Spa (Aₛ, Aₛ⁺)`
-with `R(T/s)`. The homeomorphism itself, for `A₀ ≤ A⁺`, is `spaCompletedLocalizationHomeomorph`
-in `TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.CompletedHomeomorph`.
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Surjective`, which extends a
+point of $`R(T/s)` to the _uncompleted_ localisation $`A_s` and so identifies the image of
+`Spa (Aₛ, Aₛ⁺)` with $`R(T/s)`. The homeomorphism itself, for $`A_0 \le A^+`, is
+`spaCompletedLocalizationHomeomorph` in
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.CompletedHomeomorph`.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.spaComapLoc` : the map `Spa (A_U, A_U⁺) → Spa (A, A⁺)` induced by
-  the structure map `A → A⟨T/s⟩`.
-* `TauCeti.ValuationSpectrum.spaLocToRationalSubset` : its corestriction to `R(T/s)`.
+* {forward}`TauCeti.ValuationSpectrum.spaComapLoc` : the map `Spa (A_U, A_U⁺) → Spa (A, A⁺)` induced
+  by the structure map $`A \to A\langle T/s\rangle`.
+* {forward}`TauCeti.ValuationSpectrum.spaLocToRationalSubset` : its corestriction to $`R(T/s)`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.spaComapLoc_eq_comp` : pullback along the structure map is
+* {forward}`TauCeti.ValuationSpectrum.spaComapLoc_eq_comp` : pullback along the structure map is
   pullback along the completion map followed by pullback along the localisation map.
-* `TauCeti.ValuationSpectrum.spaComapLoc_mem_rationalSubset` and
-  `TauCeti.ValuationSpectrum.range_spaComapLoc_subset` : the rational localisation satisfies that
-  criterion, so `Spa (A_U, A_U⁺)` lies over `R(T/s)`.
-* `TauCeti.ValuationSpectrum.completedPlusSubring_eq_completionPlus` : `A_U⁺` is the completion
-  plus ring of `C`.
-* `TauCeti.ValuationSpectrum.comap_mem_spa_completedPlusSubring` : a continuous valuation pulled
-  back along a continuous map out of `A⟨T/s⟩` is a point of `Spa (A⟨T/s⟩, A_U⁺)` once its
-  pullback to `A` lies in `R(T/s)`.
-* `TauCeti.ValuationSpectrum.continuous_spaLocToRationalSubset` : the corestriction is continuous.
-* `TauCeti.ValuationSpectrum.rationalSubset_image_toCompletionLoc_eq_spa` : over `A_U` the
-  conditions defining `R(T/s)` become vacuous — the rational subset presented by the images of
-  `T` and `s` is all of `Spa (A_U, A_U⁺)`.
-* `TauCeti.ValuationSpectrum.spa_completedPlusSubring_eq_empty_of_rationalSubset_eq_empty` : an
-  empty rational subset has a coordinate ring with empty adic spectrum.
+* {forward}`TauCeti.ValuationSpectrum.spaComapLoc_mem_rationalSubset` and
+  {forward}`TauCeti.ValuationSpectrum.range_spaComapLoc_subset` : the rational localisation
+  satisfies that criterion, so `Spa (A_U, A_U⁺)` lies over $`R(T/s)`.
+* {forward}`TauCeti.ValuationSpectrum.completedPlusSubring_eq_completionPlus` : $`A_U^+` is the
+  completion plus ring of $`C`.
+* {forward}`TauCeti.ValuationSpectrum.comap_mem_spa_completedPlusSubring` : a continuous valuation
+  pulled back along a continuous map out of $`A\langle T/s\rangle` is a point of
+  `Spa (A⟨T/s⟩, A_U⁺)` once its pullback to $`A` lies in $`R(T/s)`.
+* {forward}`TauCeti.ValuationSpectrum.continuous_spaLocToRationalSubset` : the corestriction is
+  continuous.
+* {forward}`TauCeti.ValuationSpectrum.rationalSubset_image_toCompletionLoc_eq_spa` : over $`A_U` the
+  conditions defining $`R(T/s)` become vacuous — the rational subset presented by the images of
+  $`T` and $`s` is all of `Spa (A_U, A_U⁺)`.
+* {forward}`TauCeti.ValuationSpectrum.spa_completedPlusSubring_eq_empty_of_rationalSubset_eq_empty`:
+  an empty rational subset has a coordinate ring with empty adic spectrum.
 
 ## Provenance
 
 The mathematics is Wedhorn's §8.1 description of the coordinate ring of a rational subset; the
 proofs here are direct and follow no existing formalisation. AINTLIB, a prior formalisation of
-this material, was **not** consulted for this file: no checkout of it was available in the
+this material, was *not* consulted for this file: no checkout of it was available in the
 authoring environment. Nothing is ported.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], arXiv:1910.05934v1, Definition 7.29 and §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], arXiv:1910.05934v1, Definition 7.29 and §8.1.
 -/
 
 public section
@@ -93,18 +98,19 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A]
 
 /-! ### The rational localisation
 
-Throughout this section `S` is an algebraic localisation of `A` away from `s`, carrying the
-localisation topology of `TauCeti.Huber.PairOfDefinition.locTopology`, and `A⟨T/s⟩` is its
-separated completion. The three `letI`s that name the uniformity and its two companions are the
-ones every statement about `A⟨T/s⟩` carries. -/
+Throughout this section $`S` is an algebraic localisation of $`A` away from $`s`, carrying the
+localisation topology of {name}`TauCeti.Huber.PairOfDefinition.locTopology`, and
+$`A\langle T/s\rangle` is its separated completion. The three {tactic}`letI`s that name the
+uniformity and its two companions are the ones every statement about $`A\langle T/s\rangle` carries.
+-/
 
 open TauCeti.Huber TauCeti.Huber.PairOfDefinition
 
 variable [IsTopologicalRing A]
 
-/-- The map `Spa (A_U, A_U⁺) → Spa (A, A⁺)` induced by the structure map `A → A⟨T/s⟩`: the
-structure map is continuous and carries `A⁺` into `A_U⁺`, which is all
-`TauCeti.ValuationSpectrum.spaComap` needs. -/
+/-- The map $`\operatorname{Spa}(A_U, A_U^+) \to \operatorname{Spa}(A, A^+)` induced by the
+structure map $`A \to A\langle T/s\rangle`: the structure map is continuous and carries $`A^+` into
+$`A_U^+`, which is all {name}`TauCeti.ValuationSpectrum.spaComap` needs. -/
 noncomputable def spaComapLoc (P : PairOfDefinition A) (Aplus : Subring A) (T : Finset A) (s : A)
     (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -119,7 +125,7 @@ noncomputable def spaComapLoc (P : PairOfDefinition A) (Aplus : Subring A) (T : 
     (completedPlusSubring P Aplus T s S hden)
     fun _ ha ↦ toCompletionLoc_mem_completedPlusSubring P Aplus T s S hden ha
 
-/-- The underlying point of `spaComapLoc` is the pullback along the structure map. The body is
+/-- The underlying point of {name}`spaComapLoc` is the pullback along the structure map. The body is
 sealed across the module boundary, so this is how a consumer computes with it. -/
 @[simp]
 theorem spaComapLoc_val (P : PairOfDefinition A) (Aplus : Subring A) (T : Finset A) (s : A)
@@ -135,7 +141,7 @@ theorem spaComapLoc_val (P : PairOfDefinition A) (Aplus : Subring A) (T : Finset
   have _ := isTopologicalRing_locUniformSpace P T s S hden
   exact fun v ↦ spaComap_val _ _ _ _ _ v
 
-/-- `spaComapLoc` is continuous. -/
+/-- {name}`spaComapLoc` is continuous. -/
 theorem continuous_spaComapLoc (P : PairOfDefinition A) (Aplus : Subring A) (T : Finset A) (s : A)
     (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -148,16 +154,17 @@ theorem continuous_spaComapLoc (P : PairOfDefinition A) (Aplus : Subring A) (T :
   have _ := isTopologicalRing_locUniformSpace P T s S hden
   exact continuous_spaComap _ _ _ _ _
 
-/-- **Pullback along the structure map factors through the uncompleted localization.** The
-structure map `ρ : A → A⟨T/s⟩` is the localization map `A → Aₛ` followed by the completion map
-`Aₛ → A⟨T/s⟩`, so `spaComapLoc` is the composite of the two induced maps of adic spectra.
+/-- *Pullback along the structure map factors through the uncompleted localization.* The structure
+map $`\rho : A \to A\langle T/s\rangle` is the localization map $`A \to A_s` followed by the
+completion map $`A_s \to A\langle T/s\rangle`, so {name}`spaComapLoc` is the composite of the two
+induced maps of adic spectra.
 
-Both factors are ordinary `spaComap`s with a visible plus ring, which is what makes the generic
-descent results for a localization and for a map with dense range applicable; neither is
-available for `ρ` itself.
+Both factors are ordinary {name}`spaComap`s with a visible plus ring, which is what makes the
+generic descent results for a localization and for a map with dense range applicable; neither is
+available for $`\rho` itself.
 
 The two continuity proofs and the two plus-ring conditions are quantified rather than fixed, so
-that a consumer can supply exactly the proofs its own `spaComap` was built from. -/
+that a consumer can supply exactly the proofs its own {name}`spaComap` was built from. -/
 theorem spaComapLoc_eq_comp (P : PairOfDefinition A) (Aplus : Subring A) (T : Finset A) (s : A)
     (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -188,11 +195,12 @@ theorem spaComapLoc_eq_comp (P : PairOfDefinition A) (Aplus : Subring A) (T : Fi
   rw [← spaComap_comp hloc hcpl Aplus _ _ hlocp hcplp, spaComapLoc]
   congr 1
 
-/-- **Every point of `Spa (A_U, A_U⁺)` lies over the rational subset `R(T/s)`** — the half of the
-homeomorphism `Spa (A_U, A_U⁺) ≃ R(T/s)` that the localisation supplies directly.
+/-- *Every point of $`\operatorname{Spa}(A_U, A_U^+)` lies over the rational subset $`R(T/s)`* — the
+half of the homeomorphism $`\operatorname{Spa}(A_U, A_U^+) \simeq R(T/s)` that the localisation
+supplies directly.
 
-The denominator is inverted in `A⟨T/s⟩`, so it is off the support of every point, and each
-`t/s` lies in `A_U⁺`, so every point is sub-unit on it. -/
+The denominator is inverted in $`A\langle T/s\rangle`, so it is off the support of every point, and
+each $`t/s` lies in $`A_U^+`, so every point is sub-unit on it. -/
 theorem spaComapLoc_mem_rationalSubset (P : PairOfDefinition A) (Aplus : Subring A)
     (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -246,10 +254,10 @@ private theorem vle_one_of_mem_integralClosure_adjoin_plus {B : Type*} [CommRing
     (fun a ha ↦ (key _).mpr (hψ a ▸ hA a ha))
     (fun t ht ↦ (key _).mpr (hT t ht)) hx)
 
-/-- **`A_U⁺` is the completion plus ring of `C`.** Both are the closure, in `A⟨T/s⟩`, of the image
-of the integral closure `C` of `A⁺[T/s]` in `A(T/s)`, so the plus ring that `completedPlusSubring`
-puts on the completed localization is the one `completionPlus` builds from `C` — the plus ring of
-Wedhorn's Proposition 7.48. -/
+/-- *$`A_U^+` is the completion plus ring of $`C`.* Both are the closure, in $`A\langle T/s\rangle`,
+of the image of the integral closure $`C` of $`A^+[T/s]` in $`A(T/s)`, so the plus ring that
+{name}`completedPlusSubring` puts on the completed localization is the one {name}`completionPlus`
+builds from $`C` — the plus ring of Wedhorn's Proposition 7.48. -/
 theorem completedPlusSubring_eq_completionPlus (P : PairOfDefinition A) (Aplus : Subring A)
     (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -267,12 +275,13 @@ theorem completedPlusSubring_eq_completionPlus (P : PairOfDefinition A) (Aplus :
     rw [coe_completedPlusSubring, completionPlus_def,
       UniformSpace.Completion.coe_topologicalClosure_map_coeRingHom, Subalgebra.coe_toSubring]
 
-/-- **A criterion for a pullback to lie in `Spa (A⟨T/s⟩, A_U⁺)`.** Let `σ : A⟨T/s⟩ → B` be a
-continuous ring homomorphism and `w` a continuous valuation on `B` whose pullback to `A` along
-`σ ∘ ρ`, where `ρ : A → A⟨T/s⟩` is the structure map, lies in `R(T/s)`. Then the pullback of `w`
-along `σ` is a point of `Spa (A⟨T/s⟩, A_U⁺)`. The sub-unit condition on `A_U⁺` itself is not
-asked: it follows from the sub-unit condition on `A⁺` and on the fractions `t/s`, both of which
-hold because the pullback lies in `R(T/s)`. -/
+/-- *A criterion for a pullback to lie in $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`.* Let
+$`\sigma : A\langle T/s\rangle \to B` be a continuous ring homomorphism and {lean}`w` a continuous
+valuation on {lean}`B` whose pullback to {lean}`A` along $`\sigma \circ \rho`, where
+$`\rho : A \to A\langle T/s\rangle` is the structure map, lies in $`R(T/s)`. Then the pullback of
+{lean}`w` along {lean}`σ` is a point of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`. The
+sub-unit condition on $`A_U^+` itself is not asked: it follows from the sub-unit condition on $`A^+`
+and on the fractions $`t/s`, both of which hold because the pullback lies in $`R(T/s)`. -/
 theorem comap_mem_spa_completedPlusSubring (P : PairOfDefinition A)
     (Aplus : Subring A) (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
     [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S) {B : Type*} [CommRing B]
@@ -308,8 +317,8 @@ theorem comap_mem_spa_completedPlusSubring (P : PairOfDefinition A)
       (fun t ht ↦ (map_divBy_eq_mul_inv (S := S) t s hψ).symm ▸
         vle_one_of_comap_mem_rationalSubset hu hfac ht) hx
 
-/-- The range of `spaComapLoc` is contained in the rational subset `R(T/s)`, as a subset of the
-subtype `↥(Spa (A, A⁺))`. -/
+/-- The range of {name}`spaComapLoc` is contained in the rational subset $`R(T/s)`, as a subset of
+the subtype $`\uparrow\operatorname{Spa}(A, A^+)`. -/
 theorem range_spaComapLoc_subset (P : PairOfDefinition A) (Aplus : Subring A) (T : Finset A)
     (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -324,9 +333,9 @@ theorem range_spaComapLoc_subset (P : PairOfDefinition A) (Aplus : Subring A) (T
   rintro _ ⟨v, rfl⟩
   exact spaComapLoc_mem_rationalSubset P Aplus T s S hden v
 
-/-- **The canonical map `Spa (A_U, A_U⁺) → R(T/s)`**: `spaComapLoc` corestricted to the rational
-subset it lands in. This is the map that Wedhorn's Proposition 8.2 (2) shows to be a
-homeomorphism. -/
+/-- *The canonical map $`\operatorname{Spa}(A_U, A_U^+) \to R(T/s)`*: {name}`spaComapLoc`
+corestricted to the rational subset it lands in. This is the map that Wedhorn's Proposition 8.2 (2)
+shows to be a homeomorphism. -/
 noncomputable def spaLocToRationalSubset (P : PairOfDefinition A) (Aplus : Subring A)
     (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -341,7 +350,7 @@ noncomputable def spaLocToRationalSubset (P : PairOfDefinition A) (Aplus : Subri
   Set.codRestrict (spaComapLoc P Aplus T s S hden) _
     fun v ↦ spaComapLoc_mem_rationalSubset P Aplus T s S hden v
 
-/-- The corestriction forgets to `spaComapLoc`. -/
+/-- The corestriction forgets to {name}`spaComapLoc`. -/
 @[simp]
 theorem spaLocToRationalSubset_val (P : PairOfDefinition A) (Aplus : Subring A) (T : Finset A)
     (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
@@ -370,14 +379,14 @@ theorem continuous_spaLocToRationalSubset (P : PairOfDefinition A) (Aplus : Subr
   Continuous.codRestrict (continuous_spaComapLoc P Aplus T s S hden) _
 
 open scoped Classical in
-/-- **In the coordinate ring of `U = R(T/s)`, the rational subset cut out by the images of the
-defining data is the whole adic spectrum.**
+/-- *In the coordinate ring of $`U = R(T/s)`, the rational subset cut out by the images of the
+defining data is the whole adic spectrum.*
 
-This is the point of passing to `A_U`: the conditions `v(t) ≤ v(s) ≠ 0` that carve `U` out of
-`Spa (A, A⁺)` become vacuous over `A⟨T/s⟩`, because there `s` is a unit and each `t/s` is a
-sub-unit. It is the degenerate case of Wedhorn's comparison of rational subsets of `U` with
-rational subsets of `X` (§8.2), and it is what makes `Spa (A_U, A_U⁺)` a candidate for `U`
-rather than for a proper subset of it. -/
+This is the point of passing to $`A_U`: the conditions $`v(t) \le v(s) \ne 0` that carve $`U` out of
+$`\operatorname{Spa}(A, A^+)` become vacuous over $`A\langle T/s\rangle`, because there {lean}`s` is
+a unit and each $`t/s` is a sub-unit. It is the degenerate case of Wedhorn's comparison of rational
+subsets of $`U` with rational subsets of $`X` (§8.2), and it is what makes
+$`\operatorname{Spa}(A_U, A_U^+)` a candidate for $`U` rather than for a proper subset of it. -/
 theorem rationalSubset_image_toCompletionLoc_eq_spa (P : PairOfDefinition A) (Aplus : Subring A)
     (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -400,9 +409,9 @@ theorem rationalSubset_image_toCompletionLoc_eq_spa (P : PairOfDefinition A) (Ap
   rw [toCompletionLoc_mul_unit_inv_eq_divBy P T s S hden t hu]
   exact divBy_mem_completedPlusSubring P Aplus T s S hden ht
 
-/-- **The coordinate ring of an empty rational subset has empty adic spectrum.** Every point of
-`Spa (A_U, A_U⁺)` lies over a point of `R(T/s)`, so there is none to have when `R(T/s)` is
-empty. -/
+/-- *The coordinate ring of an empty rational subset has empty adic spectrum.* Every point of
+$`\operatorname{Spa}(A_U, A_U^+)` lies over a point of $`R(T/s)`, so there is none to have when
+$`R(T/s)` is empty. -/
 theorem spa_completedPlusSubring_eq_empty_of_rationalSubset_eq_empty (P : PairOfDefinition A)
     (Aplus : Subring A) (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
     [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S)

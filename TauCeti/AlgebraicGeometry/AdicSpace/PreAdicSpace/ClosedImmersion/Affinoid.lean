@@ -7,28 +7,33 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Comap
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The factorisation property of closed immersions, for affinoid sources
 
-Let `(A, A⁺)` and `(B, B⁺)` be Huber pairs with `A` and `B` complete and Hausdorff, and `J ⊆ A` an
-ideal, and suppose the structure presheaves of `Spa(B, B⁺)` and `Spa(A ⧸ J, (A ⧸ J)⁺)` are
-sheaves. A morphism `Spa(B, B⁺) ⟶ Spa(A, A⁺)` whose global-sections map kills `J` factors through
-the quotient morphism
-`Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)`. This is the existence half of the factorisation property of
-closed immersions, for affinoid sources: the global-sections map factors through `A ⧸ J`, and a
-morphism of affinoid pre-adic spectra is determined by its global-sections map
-(`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace_hom_ext`).
+Let $`(A, A^+)` and $`(B, B^+)` be Huber pairs with $`A` and $`B` complete and Hausdorff, and
+$`J \subseteq A` an ideal, and suppose the structure presheaves of $`\operatorname{Spa}(B, B^+)` and
+$`\operatorname{Spa}(A / J, (A / J)^+)` are sheaves. A morphism
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` whose global-sections map kills $`J`
+factors through the quotient morphism
+$`\operatorname{Spa}(A / J, (A / J)^+) \to \operatorname{Spa}(A, A^+)`. This is the existence half
+of the factorisation property of closed immersions, for affinoid sources: the global-sections map
+factors through $`A / J`, and a morphism of affinoid pre-adic spectra is determined by its
+global-sections map ({name}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace_hom_ext`).
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_comp_presentationLimitPreAdicSpaceQuotientComap_eq`:
-  when the structure presheaves of the source and of `Spa(A ⧸ J, (A ⧸ J)⁺)` are sheaves, a
-  morphism whose global-sections map kills `J` factors through the quotient morphism by `J`.
+* {forward}`TauCeti.ValuationSpectrum.exists_comp_presentationLimitPreAdicSpaceQuotientComap_eq`:
+  when the structure presheaves of the source and of $`\operatorname{Spa}(A / J, (A / J)^+)` are
+  sheaves, a morphism whose global-sections map kills $`J` factors through the quotient morphism by
+  $`J`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1 and Proposition 7.38.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1 and Proposition 7.38.
 -/
 
 public section
@@ -50,11 +55,13 @@ variable {B : Type u} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
 variable [IsHuberRing A] [IsHuberRing B] (S : Pair A) (T : Pair B)
   (hS : P.ringOfDefinition ≤ S.plus) (hT : P'.ringOfDefinition ≤ T.plus) (J : Ideal A)
 
-/-- **The factorisation property of the quotient morphism, for affinoid sources**: for complete
-Hausdorff `A` and `B`, a morphism `f : Spa(B, B⁺) ⟶ Spa(A, A⁺)` of pre-adic spaces whose
-global-sections map kills `J` factors through the quotient morphism
-`Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)`. The structure presheaves of `Spa(B, B⁺)` and
-`Spa(A ⧸ J, (A ⧸ J)⁺)` are assumed to be sheaves. -/
+/-- *The factorisation property of the quotient morphism, for affinoid sources*: for complete
+Hausdorff {lean}`A` and {lean}`B`, a morphism
+$`f : \operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` of pre-adic spaces whose
+global-sections map kills {lean}`J` factors through the quotient morphism
+$`\operatorname{Spa}(A / J, (A / J)^+) \to \operatorname{Spa}(A, A^+)`. The structure presheaves of
+$`\operatorname{Spa}(B, B^+)` and $`\operatorname{Spa}(A / J, (A / J)^+)` are assumed to be sheaves.
+-/
 theorem exists_comp_presentationLimitPreAdicSpaceQuotientComap_eq
     (hsheafJ : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa (S.quotient J).plus))
       (presentationLimitPresheaf (P.quotient J) (S.quotient J).plus))

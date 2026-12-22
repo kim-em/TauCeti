@@ -6,38 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProperty.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric base change of rational-localisation Huber pairs
 
 This file provides geometric base change between rational-localisation Huber pairs: a morphism
-`f : (A, A⁺) → (B, B⁺)` whose induced map on `Spa` carries `U = R(T'/s') ⊆ Spa(B, B⁺)` into
-`W = R(T/s) ⊆ Spa(A, A⁺)` induces a unique compatible morphism of rational-localisation Huber pairs
-`(A⟨T/s⟩, A_W⁺) → (B⟨T'/s'⟩, B_U⁺)`, which is adic whenever `f` is adic.
+$`f : (A, A^+) \to (B, B^+)` whose induced map on $`\operatorname{Spa}` carries
+$`U = R(T'/s') \subseteq \operatorname{Spa}(B, B^+)` into
+$`W = R(T/s) \subseteq \operatorname{Spa}(A, A^+)` induces a unique compatible morphism of
+rational-localisation Huber pairs
+$`(A\langle T/s\rangle, A_W^+) \to (B\langle T'/s'\rangle, B_U^+)`, which is adic whenever $`f` is
+adic.
 
-See `TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProperty.Pair` for the
+See {module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProperty.Pair` for the
 underlying bundled universal property into any complete separated target Huber pair.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.pairHomOfSpaComapImageSubset`: unique compatible morphism of
-  rational-localisation Huber pairs `(A⟨T/s⟩, A_W⁺) → (B⟨T'/s'⟩, B_U⁺)` when `Spa(f)(U) ⊆ W`.
+* {forward}`TauCeti.Huber.PairOfDefinition.pairHomOfSpaComapImageSubset`: unique compatible morphism
+  of rational-localisation Huber pairs
+  $`(A\langle T/s\rangle, A_W^+) \to (B\langle T'/s'\rangle, B_U^+)` when
+  $`\operatorname{Spa}(f)(U) \subseteq W`.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.pairHomOfSpaComapImageSubset_comp_toCompletionLocHom`,
-  `TauCeti.Huber.PairOfDefinition.toRingHom_pairHomOfSpaComapImageSubset_comp_toCompletionLoc`:
+* {forward}`TauCeti.Huber.PairOfDefinition.pairHomOfSpaComapImageSubset_comp_toCompletionLocHom`,
+  {forward}`TauCeti.Huber.PairOfDefinition.toRingHom_pairHomOfSpaComapImageSubset_comp_toCompletionLoc`:
   compatibility with the structure morphisms.
-* `TauCeti.Huber.PairOfDefinition.eq_pairHomOfSpaComapImageSubset`: uniqueness of the localised
-  Huber-pair morphism.
-* `TauCeti.Huber.PairOfDefinition.isAdicHom_pairHomOfSpaComapImageSubset`: adicness is preserved
-  under passage to rational localisations.
+* {forward}`TauCeti.Huber.PairOfDefinition.eq_pairHomOfSpaComapImageSubset`: uniqueness of the
+  localised Huber-pair morphism.
+* {forward}`TauCeti.Huber.PairOfDefinition.isAdicHom_pairHomOfSpaComapImageSubset`: adicness is
+  preserved under passage to rational localisations.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217 (1994),
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217 (1994),
   §1, Lemma 1.5.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1, Lemma 8.1 and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1, Lemma 8.1 and
   Proposition 8.2.
 -/
 
@@ -72,10 +80,12 @@ variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [
     Subtype.val ⁻¹' rationalSubset UA.plus T s)
 
 include f hf in
-/-- **Geometric base change between rational-localisation Huber pairs.** Given
-`f : (A, A⁺) → (B, B⁺)` such that `Spa(f)` carries `U = R(T'/s') ⊆ Spa(B, B⁺)` into
-`W = R(T/s) ⊆ Spa(A, A⁺)`, the unique compatible morphism of rational-localisation Huber pairs
-`(A⟨T/s⟩, A_W⁺) → (B⟨T'/s'⟩, B_U⁺)`. -/
+/-- *Geometric base change between rational-localisation Huber pairs.* Given
+$`f : (A, A^+) \to (B, B^+)` such that $`\operatorname{Spa}(f)` carries
+$`U = R(T'/s') \subseteq \operatorname{Spa}(B, B^+)` into
+$`W = R(T/s) \subseteq \operatorname{Spa}(A, A^+)`, the unique compatible morphism of
+rational-localisation Huber pairs
+$`(A\langle T/s\rangle, A_W^+) \to (B\langle T'/s'\rangle, B_U^+)`. -/
 noncomputable def pairHomOfSpaComapImageSubset :
     withLocHuber PA T s S hden in withLocHuber PB T' s' S' hden' in
     Pair.Hom (rationalLocalizationPair PA UA hPA T s S hden)
@@ -92,8 +102,8 @@ noncomputable def pairHomOfSpaComapImageSubset :
       ← spaComapLoc_val PB UB.plus T' s' S' hden' ⟨w.val, hw⟩] using
       spaComapLoc_mem_rationalSubset PB UB.plus T' s' S' hden' ⟨w.val, hw⟩
 
-/-- `pairHomOfSpaComapImageSubset` commutes with the structure morphisms from `(A, A⁺)` and
-`(B, B⁺)`. -/
+/-- {name}`pairHomOfSpaComapImageSubset` commutes with the structure morphisms from $`(A, A^+)` and
+$`(B, B^+)`. -/
 @[simp] theorem pairHomOfSpaComapImageSubset_comp_toCompletionLocHom :
     withLocHuber PA T s S hden in withLocHuber PB T' s' S' hden' in
     (pairHomOfSpaComapImageSubset PA UA hPA T s S hden PB UB hPB T' s' S' hden' f hf).comp
@@ -102,7 +112,8 @@ noncomputable def pairHomOfSpaComapImageSubset :
   withLocHuber PA T s S hden in withLocHuber PB T' s' S' hden' in
     pairHomOfForallSpaComapMemRationalSubset_comp_toCompletionLocHom PA UA hPA T s S hden _ _
 
-/-- Ring-homomorphism compatibility of `pairHomOfSpaComapImageSubset` with `toCompletionLoc`. -/
+/-- Ring-homomorphism compatibility of {name}`pairHomOfSpaComapImageSubset` with
+{name}`toCompletionLoc`. -/
 @[simp] theorem toRingHom_pairHomOfSpaComapImageSubset_comp_toCompletionLoc :
     withLocHuber PA T s S hden in withLocHuber PB T' s' S' hden' in
     (pairHomOfSpaComapImageSubset PA UA hPA T s S hden PB UB hPB T' s' S' hden' f hf).toRingHom.comp
@@ -114,9 +125,9 @@ noncomputable def pairHomOfSpaComapImageSubset :
         (pairHomOfSpaComapImageSubset_comp_toCompletionLocHom PA UA hPA T s S hden PB UB hPB
           T' s' S' hden' f hf)
 
-/-- Uniqueness of `pairHomOfSpaComapImageSubset`: any morphism of Huber pairs out of
-`rationalLocalizationPair PA UA hPA T s S hden` commuting with `toCompletionLocHom` equals
-`pairHomOfSpaComapImageSubset`. -/
+/-- Uniqueness of {name}`pairHomOfSpaComapImageSubset`: any morphism of Huber pairs out of
+{lean}`rationalLocalizationPair PA UA hPA T s S hden` commuting with {name}`toCompletionLocHom`
+equals {name}`pairHomOfSpaComapImageSubset`. -/
 theorem eq_pairHomOfSpaComapImageSubset :
     withLocHuber PA T s S hden in withLocHuber PB T' s' S' hden' in
     ∀ k : Pair.Hom (rationalLocalizationPair PA UA hPA T s S hden)
@@ -137,7 +148,8 @@ theorem eq_pairHomOfSpaComapImageSubset :
       (toRingHom_pairHomOfSpaComapImageSubset_comp_toCompletionLoc PA UA hPA T s S hden PB UB hPB
         T' s' S' hden' f hf).symm
 
-/-- When `f` is adic, the localised Huber-pair morphism `pairHomOfSpaComapImageSubset` is adic. -/
+/-- When {lean}`f` is adic, the localised Huber-pair morphism {name}`pairHomOfSpaComapImageSubset`
+is adic. -/
 theorem isAdicHom_pairHomOfSpaComapImageSubset [IsAdicHom f.toRingHom] :
     withLocHuber PA T s S hden in withLocHuber PB T' s' S' hden' in
     IsAdicHom

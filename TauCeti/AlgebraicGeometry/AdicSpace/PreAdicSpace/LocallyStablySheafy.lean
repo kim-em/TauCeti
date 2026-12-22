@@ -9,78 +9,87 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Complete
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyStronglySheafy
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.StablySheafy
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Cancel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally stably sheafy adic spaces
 
-An object of `𝒱^pre` is a *stably sheafy affinoid* (`TauCeti.PreAdicSpace.isStablySheafyAffinoid`)
-when it is isomorphic to the presentation-limit pre-adic space `Spa(A, A⁺)` of a complete Hausdorff
-Huber pair `(A, A⁺)` whose coordinate ring `A` is stably sheafy (`TauCeti.Huber.IsStablySheafyRing`,
-Wedhorn, Definition 8.26), and an adic space `X` is *locally stably sheafy*
-(`TauCeti.AdicSpace.IsLocallyStablySheafy`) when every point of `X` has an open stably sheafy
-affinoid neighbourhood (`TauCeti.PreAdicSpace.stablySheafyAffinoidOpens`). Unlike
-`TauCeti.AdicSpace.IsLocallyStronglySheafy`, neither `IsTateRing` nor analyticity is required on the
-coordinate rings, so formal schemes and discrete adic spaces covered by stably sheafy affinoids are
-included alongside analytic spaces.
+An object of $`\mathcal{V}^{\mathrm{pre}}` is a _stably sheafy affinoid_
+({forward}`TauCeti.PreAdicSpace.isStablySheafyAffinoid`) when it is isomorphic to the
+presentation-limit pre-adic space $`\operatorname{Spa}(A, A^+)` of a complete Hausdorff Huber pair
+$`(A, A^+)` whose coordinate ring $`A` is stably sheafy ({name}`TauCeti.Huber.IsStablySheafyRing`,
+Wedhorn, Definition 8.26), and an adic space $`X` is _locally stably sheafy_
+({forward}`TauCeti.AdicSpace.IsLocallyStablySheafy`) when every point of $`X` has an open stably
+sheafy affinoid neighbourhood ({forward}`TauCeti.PreAdicSpace.stablySheafyAffinoidOpens`). Unlike
+{name}`TauCeti.AdicSpace.IsLocallyStronglySheafy`, neither
+{name (full := TauCeti.Huber.IsTateRing)}`IsTateRing` nor analyticity is required on the coordinate
+rings, so formal schemes and discrete adic spaces covered by stably sheafy affinoids are included
+alongside analytic spaces.
 
 Since completed rational localisations preserve stable sheafiness
-(`TauCeti.Huber.PairOfDefinition.isStablySheafyRing_completion_locTopology`), the open stably sheafy
-affinoids form a basis of `Spa(A, A⁺)` for any stably sheafy Huber pair `(A, A⁺)` without
-completeness or Hausdorffness hypotheses on `A`, and therefore form a basis of every locally stably
-sheafy adic space (`TauCeti.AdicSpace.IsLocallyStablySheafy.isBasis_stablySheafyAffinoidOpens`).
-Open subspaces of locally stably sheafy adic spaces remain locally stably sheafy
-(`TauCeti.AdicSpace.IsLocallyStablySheafy.of_isOpenImmersion`).
+({name}`TauCeti.Huber.PairOfDefinition.isStablySheafyRing_completion_locTopology`), the open stably
+sheafy affinoids form a basis of $`\operatorname{Spa}(A, A^+)` for any stably sheafy Huber pair
+$`(A, A^+)` without completeness or Hausdorffness hypotheses on $`A`, and therefore form a basis of
+every locally stably sheafy adic space
+({forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.isBasis_stablySheafyAffinoidOpens`). Open
+subspaces of locally stably sheafy adic spaces remain locally stably sheafy
+({forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.of_isOpenImmersion`).
 
 Locally stably sheafy adic spaces serve as the base-change factors for fibre products of adic spaces
 along morphisms locally of weakly finite type and adic base-change morphisms (Wedhorn, Theorem 8.56
 and Remark 8.57(1)). Every locally noetherian analytic adic space is locally stably sheafy
-(`TauCeti.AdicSpace.IsLocallyNoetherianAnalytic.isLocallyStablySheafy`), and conversely any analytic
-locally stably sheafy adic space is locally strongly sheafy
-(`TauCeti.AdicSpace.IsLocallyStablySheafy.isLocallyStronglySheafy_of_isAnalytic`).
+({forward}`TauCeti.AdicSpace.IsLocallyNoetherianAnalytic.isLocallyStablySheafy`), and conversely any
+analytic locally stably sheafy adic space is locally strongly sheafy
+({forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.isLocallyStronglySheafy_of_isAnalytic`).
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.isStablySheafyAffinoid`: objects of `𝒱^pre` isomorphic to `Spa(A, A⁺)` for a
-  complete Hausdorff Huber pair with `A` stably sheafy.
-* `TauCeti.PreAdicSpace.stablySheafyAffinoidOpens`: the open stably sheafy affinoids.
-* `TauCeti.AdicSpace.IsLocallyStablySheafy`: locally stably sheafy adic spaces.
+* {forward}`TauCeti.PreAdicSpace.isStablySheafyAffinoid`: objects of $`\mathcal{V}^{\mathrm{pre}}`
+  isomorphic to $`\operatorname{Spa}(A, A^+)` for a complete Hausdorff Huber pair with $`A` stably
+  sheafy.
+* {forward}`TauCeti.PreAdicSpace.stablySheafyAffinoidOpens`: the open stably sheafy affinoids.
+* {forward}`TauCeti.AdicSpace.IsLocallyStablySheafy`: locally stably sheafy adic spaces.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.spaBasicOpen_mem_stablySheafyAffinoidOpens` and
-  `TauCeti.ValuationSpectrum.isBasis_stablySheafyAffinoidOpens_presentationLimitPreAdicSpace`: for a
-  stably sheafy Huber ring `A`, rational subsets of `Spa(A, A⁺)` are open stably sheafy affinoids
-  and the open stably sheafy affinoids form a basis of `Spa(A, A⁺)`.
-* `spaBasicOpen_mem_stronglySheafyAffinoidOpens_of_isTopologicallyNilpotent` (in
-  `TauCeti.ValuationSpectrum`): rational subsets of `Spa(A, A⁺)` at a topologically nilpotent
-  denominator over a stably sheafy Huber ring `A` are open strongly sheafy Tate affinoids.
-* `TauCeti.PreAdicSpace.isStablySheafyAffinoid_presentationLimitPreAdicSpace`: for any stably sheafy
-  Huber pair `(A, A⁺)`, `Spa(A, A⁺)` is a stably sheafy affinoid, without completeness or
-  Hausdorffness hypotheses on `A`.
-* `TauCeti.AdicSpace.IsLocallyStablySheafy.isBasis_stablySheafyAffinoidOpens` and
-  `TauCeti.AdicSpace.isLocallyStablySheafy_iff_isBasis_stablySheafyAffinoidOpens`: on a locally
-  stably sheafy adic space, the open stably sheafy affinoids form a basis of the topology, and
-  conversely.
-* `TauCeti.AdicSpace.IsLocallyStablySheafy.exists_rationalLocalization_isStablySheafyRing`: in a
-  locally stably sheafy adic space, every complete affinoid open is covered by rational subsets
+* {forward}`TauCeti.ValuationSpectrum.spaBasicOpen_mem_stablySheafyAffinoidOpens` and
+  {forward}`TauCeti.ValuationSpectrum.isBasis_stablySheafyAffinoidOpens_presentationLimitPreAdicSpace`:
+  for a stably sheafy Huber ring $`A`, rational subsets of $`\operatorname{Spa}(A, A^+)` are open
+  stably sheafy affinoids and the open stably sheafy affinoids form a basis of
+  $`\operatorname{Spa}(A, A^+)`.
+* {forward (full := TauCeti.ValuationSpectrum.spaBasicOpen_mem_stronglySheafyAffinoidOpens_of_isTopologicallyNilpotent)}`spaBasicOpen_mem_stronglySheafyAffinoidOpens_of_isTopologicallyNilpotent`
+  (in {name}`TauCeti.ValuationSpectrum`): rational subsets of $`\operatorname{Spa}(A, A^+)` at a
+  topologically nilpotent denominator over a stably sheafy Huber ring $`A` are open strongly sheafy
+  Tate affinoids.
+* {forward}`TauCeti.PreAdicSpace.isStablySheafyAffinoid_presentationLimitPreAdicSpace`: for any
+  stably sheafy Huber pair $`(A, A^+)`, $`\operatorname{Spa}(A, A^+)` is a stably sheafy affinoid,
+  without completeness or Hausdorffness hypotheses on $`A`.
+* {forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.isBasis_stablySheafyAffinoidOpens` and
+  {forward}`TauCeti.AdicSpace.isLocallyStablySheafy_iff_isBasis_stablySheafyAffinoidOpens`: on a
+  locally stably sheafy adic space, the open stably sheafy affinoids form a basis of the topology,
+  and conversely.
+* {forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.exists_rationalLocalization_isStablySheafyRing`:
+  in a locally stably sheafy adic space, every complete affinoid open is covered by rational subsets
   with stably sheafy coordinate rings.
-* `TauCeti.AdicSpace.IsLocallyStablySheafy.of_isOpenImmersion`: open immersions into locally stably
-  sheafy adic spaces have locally stably sheafy sources.
-* `TauCeti.AdicSpace.IsLocallyStablySheafy.spa`: `Spa(A, A⁺)` is locally stably sheafy for any
-  stably sheafy Huber pair `(A, A⁺)`.
-* `TauCeti.AdicSpace.IsLocallyNoetherianAnalytic.isLocallyStablySheafy` and
-  `TauCeti.AdicSpace.IsLocallyNoetherian.isLocallyStablySheafy_analyticLocus`: locally noetherian
-  analytic adic spaces, and the analytic locus of any locally noetherian adic space, are locally
-  stably sheafy.
-* `TauCeti.AdicSpace.IsLocallyStablySheafy.isLocallyStronglySheafy_of_isAnalytic` and
-  `TauCeti.AdicSpace.IsLocallyStablySheafy.isLocallyStronglySheafy_analyticLocus`: an analytic
-  locally stably sheafy adic space (in particular, the analytic locus of any locally stably sheafy
-  adic space) is locally strongly sheafy.
+* {forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.of_isOpenImmersion`: open immersions into
+  locally stably sheafy adic spaces have locally stably sheafy sources.
+* {forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.spa`: $`\operatorname{Spa}(A, A^+)` is locally
+  stably sheafy for any stably sheafy Huber pair $`(A, A^+)`.
+* {forward}`TauCeti.AdicSpace.IsLocallyNoetherianAnalytic.isLocallyStablySheafy` and
+  {forward}`TauCeti.AdicSpace.IsLocallyNoetherian.isLocallyStablySheafy_analyticLocus`: locally
+  noetherian analytic adic spaces, and the analytic locus of any locally noetherian adic space, are
+  locally stably sheafy.
+* {forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.isLocallyStronglySheafy_of_isAnalytic` and
+  {forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.isLocallyStronglySheafy_analyticLocus`: an
+  analytic locally stably sheafy adic space (in particular, the analytic locus of any locally stably
+  sheafy adic space) is locally strongly sheafy.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Definition 8.26, Remark 8.27,
-  Corollary 8.35, Definition 8.54, Theorem 8.56, and Remark 8.57(1).
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Definition 8.26, Remark
+  8.27, Corollary 8.35, Definition 8.54, Theorem 8.56, and Remark 8.57(1).
 -/
 
 public section
@@ -97,9 +106,10 @@ namespace PreAdicSpace
 
 /-! ### Stably sheafy affinoids -/
 
-/-- An object of `𝒱^pre` is a *stably sheafy affinoid* when it is isomorphic to the
-presentation-limit pre-adic space `Spa(A, A⁺)` of a complete Hausdorff Huber pair `(A, A⁺)` whose
-coordinate ring `A` is stably sheafy (`TauCeti.Huber.IsStablySheafyRing`). -/
+/-- An object of $`\mathcal{V}^{\mathrm{pre}}` is a _stably sheafy affinoid_ when it is isomorphic
+to the presentation-limit pre-adic space $`\operatorname{Spa}(A, A^+)` of a complete Hausdorff Huber
+pair $`(A, A^+)` whose coordinate ring $`A` is stably sheafy
+({name}`TauCeti.Huber.IsStablySheafyRing`). -/
 def isStablySheafyAffinoid : ObjectProperty PreAdicSpace.{u} := fun X ↦
   ∃ (A : Type u) (_ : CommRing A) (_ : UniformSpace A) (_ : IsUniformAddGroup A)
     (_ : IsTopologicalRing A) (_ : CompleteSpace A) (_ : T2Space A) (_ : IsHuberRing A)
@@ -108,7 +118,7 @@ def isStablySheafyAffinoid : ObjectProperty PreAdicSpace.{u} := fun X ↦
     Nonempty (X ≅ presentationLimitPreAdicSpace P S.plus
       S.isRingOfIntegralElements.isPowerBounded_of_mem hP)
 
-/-- Unfolding lemma for `TauCeti.PreAdicSpace.isStablySheafyAffinoid`. -/
+/-- Unfolding lemma for {name}`TauCeti.PreAdicSpace.isStablySheafyAffinoid`. -/
 theorem isStablySheafyAffinoid_iff (X : PreAdicSpace.{u}) :
     isStablySheafyAffinoid X ↔
       ∃ (A : Type u) (_ : CommRing A) (_ : UniformSpace A) (_ : IsUniformAddGroup A)
@@ -119,7 +129,8 @@ theorem isStablySheafyAffinoid_iff (X : PreAdicSpace.{u}) :
           S.isRingOfIntegralElements.isPowerBounded_of_mem hP) :=
   (Iff.rfl)
 
-/-- Being a stably sheafy affinoid is invariant under isomorphism in `𝒱^pre`. -/
+/-- Being a stably sheafy affinoid is invariant under isomorphism in $`\mathcal{V}^{\mathrm{pre}}`.
+-/
 instance isStablySheafyAffinoid.instIsClosedUnderIsomorphisms :
     isStablySheafyAffinoid.{u}.IsClosedUnderIsomorphisms where
   of_iso e := fun ⟨A, iA, uA, hgA, htA, hcA, h2A, hA, hssA, S, P, hP, ⟨e'⟩⟩ ↦
@@ -133,7 +144,7 @@ theorem isStablySheafyAffinoid.isAffinoid {X : PreAdicSpace.{u}}
     ⟨A, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
       inferInstance, S, P, hP, e⟩
 
-/-- Every stably sheafy affinoid is an adic space (`isAdic`). -/
+/-- Every stably sheafy affinoid is an adic space ({name}`isAdic`). -/
 theorem isStablySheafyAffinoid.isAdic {X : PreAdicSpace.{u}}
     (hX : isStablySheafyAffinoid X) : isAdic X := by
   obtain ⟨_, _, _, _, _, _, _, _, hA, S, P, hP, ⟨e⟩⟩ := hX
@@ -142,7 +153,7 @@ theorem isStablySheafyAffinoid.isAdic {X : PreAdicSpace.{u}}
       hA.isSheafyRing)
 
 /-- A strongly noetherian Tate affinoid is a stably sheafy affinoid
-(`TauCeti.Huber.isStablySheafyRing_of_isStronglyNoetherian`). -/
+({name}`TauCeti.Huber.isStablySheafyRing_of_isStronglyNoetherian`). -/
 theorem isStronglyNoetherianAffinoid.isStablySheafyAffinoid {X : PreAdicSpace.{u}}
     (hX : isStronglyNoetherianAffinoid X) : isStablySheafyAffinoid X := by
   obtain ⟨A, _, _, _, _, _, _, _, _, S, P, hP, e⟩ := (isStronglyNoetherianAffinoid_iff X).mp hX
@@ -160,8 +171,8 @@ private theorem isStablySheafyAffinoid_presentationLimitPreAdicSpace_of_complete
 
 variable (X : PreAdicSpace.{u})
 
-/-- The *open stably sheafy affinoids* of an object `X` of `𝒱^pre`: the opens `U` such that `X`
-restricted to `U` is a stably sheafy affinoid. -/
+/-- The _open stably sheafy affinoids_ of an object {lean}`X` of $`\mathcal{V}^{\mathrm{pre}}`: the
+opens $`U` such that {lean}`X` restricted to $`U` is a stably sheafy affinoid. -/
 abbrev stablySheafyAffinoidOpens : Set (Opens X) :=
   X.propOpens isStablySheafyAffinoid
 
@@ -189,11 +200,12 @@ variable {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTop
   [IsHuberRing A] (P : PairOfDefinition A) (Aplus : Subring A)
   (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (hP : P.ringOfDefinition ≤ Aplus)
 
-/-- **Rational subsets of `Spa(A, A⁺)` over a stably sheafy Huber ring `A` are open stably sheafy
-affinoids.** For `T` spanning an open ideal, the restriction of `Spa(A, A⁺)` to `R(T/s)` is
-`Spa(A⟨T/s⟩, A_U⁺)` (`restrictSpaBasicOpenIso`), and `A⟨T/s⟩` is a complete Hausdorff stably sheafy
-Huber ring (`isStablySheafyRing_completion_locTopology`). Neither completeness nor Hausdorffness of
-`A` is required. -/
+/-- *Rational subsets of $`\operatorname{Spa}(A, A^+)` over a stably sheafy Huber ring {lean}`A` are
+open stably sheafy affinoids.* For {lean}`T` spanning an open ideal, the restriction of
+$`\operatorname{Spa}(A, A^+)` to $`R(T/s)` is $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`
+({name}`restrictSpaBasicOpenIso`), and $`A\langle T/s\rangle` is a complete Hausdorff stably sheafy
+Huber ring ({name}`isStablySheafyRing_completion_locTopology`). Neither completeness nor
+Hausdorffness of {lean}`A` is required. -/
 theorem spaBasicOpen_mem_stablySheafyAffinoidOpens (hA : IsStablySheafyRing.{u, u} A)
     {T : Finset A} {s : A} (hT : IsOpen (Ideal.span (T : Set A) : Set A)) :
     spaBasicOpen Aplus T s ∈
@@ -206,8 +218,8 @@ theorem spaBasicOpen_mem_stablySheafyAffinoidOpens (hA : IsStablySheafyRing.{u, 
   exact PreAdicSpace.isStablySheafyAffinoid_presentationLimitPreAdicSpace_of_completeSpace hss _ _
     (completionLocalization_ringOfDefinition_le_completedPlusPair P Aplus hAplus hP T s _ hden)
 
-/-- **The open stably sheafy affinoids form a basis of `Spa(A, A⁺)`** when `A` is stably sheafy,
-since the rational opens do. -/
+/-- *The open stably sheafy affinoids form a basis of $`\operatorname{Spa}(A, A^+)`* when {lean}`A`
+is stably sheafy, since the rational opens do. -/
 theorem isBasis_stablySheafyAffinoidOpens_presentationLimitPreAdicSpace
     (hA : IsStablySheafyRing.{u, u} A) :
     Opens.IsBasis (presentationLimitPreAdicSpace P Aplus hAplus hP).stablySheafyAffinoidOpens :=
@@ -215,11 +227,12 @@ theorem isBasis_stablySheafyAffinoidOpens_presentationLimitPreAdicSpace
     PreAdicSpace.isStablySheafyAffinoid
     fun hT ↦ spaBasicOpen_mem_stablySheafyAffinoidOpens P Aplus hAplus hP hA hT
 
-/-- **Rational subsets at a topologically nilpotent denominator over a stably sheafy Huber ring `A`
-are open strongly sheafy Tate affinoids.** If `T` spans an open ideal and `s` is topologically
-nilpotent, `A⟨T/s⟩` is both Tate (`isTateRing_completion_locTopology_of_isTopologicallyNilpotent`)
-and stably sheafy (`isStablySheafyRing_completion_locTopology`), hence strongly sheafy
-(`IsStronglySheafy.of_isStablySheafyRing`). -/
+/-- *Rational subsets at a topologically nilpotent denominator over a stably sheafy Huber ring
+{lean}`A` are open strongly sheafy Tate affinoids.* If {lean}`T` spans an open ideal and {lean}`s`
+is topologically nilpotent, $`A\langle T/s\rangle` is both Tate
+({name}`isTateRing_completion_locTopology_of_isTopologicallyNilpotent`) and stably sheafy
+({name}`isStablySheafyRing_completion_locTopology`), hence strongly sheafy
+({name}`IsStronglySheafy.of_isStablySheafyRing`). -/
 theorem spaBasicOpen_mem_stronglySheafyAffinoidOpens_of_isTopologicallyNilpotent
     (hA : IsStablySheafyRing.{u, u} A) {T : Finset A} {s : A}
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) (hs : IsTopologicallyNilpotent s) :
@@ -238,10 +251,10 @@ theorem spaBasicOpen_mem_stronglySheafyAffinoidOpens_of_isTopologicallyNilpotent
     (.of_isStablySheafyRing hss) _ _
     (completionLocalization_ringOfDefinition_le_completedPlusPair P Aplus hAplus hP T s _ hden)
 
-/-- **Every analytic point of `Spa(A, A⁺)` over a stably sheafy Huber ring `A` has an open strongly
-sheafy Tate affinoid neighbourhood.** An analytic point lies in a rational subset `R(T/g)` with `g`
-topologically nilpotent, so `A⟨T/g⟩` is both Tate and stably sheafy, hence strongly sheafy
-(`IsStronglySheafy.of_isStablySheafyRing`). -/
+/-- *Every analytic point of $`\operatorname{Spa}(A, A^+)` over a stably sheafy Huber ring {lean}`A`
+has an open strongly sheafy Tate affinoid neighbourhood.* An analytic point lies in a rational
+subset $`R(T/g)` with $`g` topologically nilpotent, so $`A\langle T/g\rangle` is both Tate and
+stably sheafy, hence strongly sheafy ({name}`IsStronglySheafy.of_isStablySheafyRing`). -/
 theorem exists_mem_stronglySheafyAffinoidOpens_of_mem_analyticPoints_presentationLimitPreAdicSpace
     (hA : IsStablySheafyRing.{u, u} A)
     {x : presentationLimitPreAdicSpace P Aplus hAplus hP}
@@ -257,9 +270,9 @@ end ValuationSpectrum
 
 namespace PreAdicSpace
 
-/-- **Complete-model invariance for stably sheafy Huber pairs**: the presentation-limit pre-adic
-space of any stably sheafy Huber pair `(A, A⁺)` is a stably sheafy affinoid, without completeness or
-Hausdorffness hypotheses on `A`. -/
+/-- *Complete-model invariance for stably sheafy Huber pairs*: the presentation-limit pre-adic space
+of any stably sheafy Huber pair $`(A, A^+)` is a stably sheafy affinoid, without completeness or
+Hausdorffness hypotheses on {lean}`A`. -/
 theorem isStablySheafyAffinoid_presentationLimitPreAdicSpace {A : Type u} [CommRing A]
     [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsHuberRing A]
     (hA : IsStablySheafyRing.{u, u} A) (S : Pair A) (P : PairOfDefinition A)
@@ -271,7 +284,7 @@ theorem isStablySheafyAffinoid_presentationLimitPreAdicSpace {A : Type u} [CommR
       S.isRingOfIntegralElements.isPowerBounded_of_mem hP isStablySheafyAffinoid
       fun hT ↦ spaBasicOpen_mem_stablySheafyAffinoidOpens P S.plus _ hP hA hT
 
-/-- **On a stably sheafy affinoid the open stably sheafy affinoids form a basis.** -/
+/-- *On a stably sheafy affinoid the open stably sheafy affinoids form a basis.* -/
 theorem isStablySheafyAffinoid.isBasis_stablySheafyAffinoidOpens {X : PreAdicSpace.{u}}
     (hX : isStablySheafyAffinoid X) : Opens.IsBasis X.stablySheafyAffinoidOpens :=
   let ⟨_, _, _, _, _, _, _, _, hA, S, P, hP, ⟨e⟩⟩ := hX
@@ -287,21 +300,23 @@ namespace AdicSpace
 
 open PreAdicSpace
 
-/-- **Locally stably sheafy adic spaces** (Wedhorn, Definition 8.26, Definition 8.54, Theorem 8.56,
-and Remark 8.57(1)): an adic space `X` is *locally stably sheafy* when every point has an open
-stably sheafy affinoid neighbourhood, that is, an open `U` with `X|_U ≅ Spa(A, A⁺)` for a complete
-Hausdorff Huber pair `(A, A⁺)` with `A` stably sheafy (`TauCeti.Huber.IsStablySheafyRing`). -/
+/-- *Locally stably sheafy adic spaces* (Wedhorn, Definition 8.26, Definition 8.54, Theorem 8.56,
+and Remark 8.57(1)): an adic space {lean}`X` is _locally stably sheafy_ when every point has an open
+stably sheafy affinoid neighbourhood, that is, an open $`U` with
+$`X|_U \cong \operatorname{Spa}(A, A^+)` for a complete Hausdorff Huber pair $`(A, A^+)` with $`A`
+stably sheafy ({name}`TauCeti.Huber.IsStablySheafyRing`).
+-/
 def IsLocallyStablySheafy (X : AdicSpace.{u}) : Prop :=
   ∀ x : X.obj, ∃ U ∈ X.obj.stablySheafyAffinoidOpens, x ∈ U
 
 variable {X Y : AdicSpace.{u}}
 
-/-- Unfolding lemma for `TauCeti.AdicSpace.IsLocallyStablySheafy`. -/
+/-- Unfolding lemma for {name}`TauCeti.AdicSpace.IsLocallyStablySheafy`. -/
 theorem isLocallyStablySheafy_iff :
     X.IsLocallyStablySheafy ↔ ∀ x : X.obj, ∃ U ∈ X.obj.stablySheafyAffinoidOpens, x ∈ U :=
   (Iff.rfl)
 
-/-- **The open stably sheafy affinoids form a basis of the topology** on a locally stably sheafy
+/-- *The open stably sheafy affinoids form a basis of the topology* on a locally stably sheafy
 adic space. -/
 theorem IsLocallyStablySheafy.isBasis_stablySheafyAffinoidOpens (hX : X.IsLocallyStablySheafy) :
     Opens.IsBasis X.obj.stablySheafyAffinoidOpens :=
@@ -314,9 +329,10 @@ theorem isLocallyStablySheafy_iff_isBasis_stablySheafyAffinoidOpens :
     X.IsLocallyStablySheafy ↔ Opens.IsBasis X.obj.stablySheafyAffinoidOpens :=
   ⟨IsLocallyStablySheafy.isBasis_stablySheafyAffinoidOpens, exists_mem_propOpens_of_isBasis⟩
 
-/-- **Stably sheafy rational subsets of affinoid charts.** If `X` is locally stably sheafy, every
-point of a complete affinoid open `Spa(B, B⁺) ⟶ X` lies in a rational subset `R(T/s)` of
-`Spa(B, B⁺)` whose completed coordinate ring `B⟨T/s⟩` is stably sheafy. -/
+/-- *Stably sheafy rational subsets of affinoid charts.* If {lean}`X` is locally stably sheafy,
+every point of a complete affinoid open $`\operatorname{Spa}(B, B^+) \longrightarrow X` lies in a
+rational subset $`R(T/s)` of $`\operatorname{Spa}(B, B^+)` whose completed coordinate ring
+$`B\langle T/s\rangle` is stably sheafy. -/
 theorem IsLocallyStablySheafy.exists_rationalLocalization_isStablySheafyRing
     (hX : X.IsLocallyStablySheafy) (CX : CompleteAffinoidOpen X.obj) {x : X.obj}
     (hx : x ∈ Set.range CX.hom.base) :
@@ -357,7 +373,7 @@ theorem IsLocallyStablySheafy.exists_rationalLocalization_isStablySheafyRing
   exact (CompleteAffinoidOpen.isTopologicallyFiniteType_toRationalLocalizationHom
     CX.pairOfDefinition CX.le_plus CX.isSheaf CX.hom T s hT).isTopologicallyFiniteType_toRingHom
 
-/-- **Open subspaces of locally stably sheafy adic spaces are locally stably sheafy**: the source of
+/-- *Open subspaces of locally stably sheafy adic spaces are locally stably sheafy*: the source of
 an open immersion into a locally stably sheafy adic space is locally stably sheafy. -/
 theorem IsLocallyStablySheafy.of_isOpenImmersion (f : Y ⟶ X) [IsOpenImmersion f.hom]
     (hX : X.IsLocallyStablySheafy) : Y.IsLocallyStablySheafy :=
@@ -380,8 +396,8 @@ theorem isLocallyStablySheafy_of_isEmpty (X : AdicSpace.{u}) [IsEmpty X.obj] :
     X.IsLocallyStablySheafy :=
   fun x ↦ IsEmpty.elim ‹IsEmpty X.obj› x
 
-/-- **`Spa(A, A⁺)` is locally stably sheafy** for every stably sheafy Huber pair `(A, A⁺)`. Neither
-completeness nor Hausdorffness of `A` is required. -/
+/-- *$`\operatorname{Spa}(A, A^+)` is locally stably sheafy* for every stably sheafy Huber pair
+$`(A, A^+)`. Neither completeness nor Hausdorffness of {lean}`A` is required. -/
 theorem IsLocallyStablySheafy.spa {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsHuberRing A] (hA : IsStablySheafyRing.{u, u} A) (S : Pair A)
     (P : PairOfDefinition A) (hP : P.ringOfDefinition ≤ S.plus) :
@@ -395,20 +411,20 @@ theorem IsLocallyStablySheafy.spa {A : Type u} [CommRing A] [UniformSpace A] [Is
 
 /-! ### Comparison with locally noetherian analytic and locally strongly sheafy adic spaces -/
 
-/-- **Locally noetherian analytic adic spaces are locally stably sheafy**: every strongly noetherian
-Tate ring is stably sheafy (`TauCeti.Huber.isStablySheafyRing_of_isStronglyNoetherian`). -/
+/-- *Locally noetherian analytic adic spaces are locally stably sheafy*: every strongly noetherian
+Tate ring is stably sheafy ({name}`TauCeti.Huber.isStablySheafyRing_of_isStronglyNoetherian`). -/
 theorem IsLocallyNoetherianAnalytic.isLocallyStablySheafy
     (h : X.IsLocallyNoetherianAnalytic) : X.IsLocallyStablySheafy :=
   fun x ↦ let ⟨U, hU, hxU⟩ := isLocallyNoetherianAnalytic_def.mp h x
     ⟨U, stronglyNoetherianAffinoidOpens_subset_stablySheafyAffinoidOpens hU, hxU⟩
 
-/-- **The analytic locus of a locally noetherian adic space is locally stably sheafy.** -/
+/-- *The analytic locus of a locally noetherian adic space is locally stably sheafy.* -/
 theorem IsLocallyNoetherian.isLocallyStablySheafy_analyticLocus (hX : X.IsLocallyNoetherian) :
     X.analyticLocus.IsLocallyStablySheafy :=
   hX.isLocallyNoetherianAnalytic_analyticLocus.isLocallyStablySheafy
 
-/-- **Every analytic point of a locally stably sheafy adic space has an open strongly sheafy Tate
-affinoid neighbourhood.** -/
+/-- *Every analytic point of a locally stably sheafy adic space has an open strongly sheafy Tate
+affinoid neighbourhood.* -/
 theorem IsLocallyStablySheafy.exists_mem_stronglySheafyAffinoidOpens_of_mem_analyticPoints
     (hX : X.IsLocallyStablySheafy) {x : X.obj} (hx : x ∈ X.obj.analyticPoints) :
     ∃ V ∈ X.obj.stronglySheafyAffinoidOpens, x ∈ V := by
@@ -420,14 +436,14 @@ theorem IsLocallyStablySheafy.exists_mem_stronglySheafyAffinoidOpens_of_mem_anal
       spaBasicOpen_mem_stronglySheafyAffinoidOpens_of_isTopologicallyNilpotent P S.plus _ hP hA hT
         hs
 
-/-- **An analytic locally stably sheafy adic space is locally strongly sheafy**: every point is
+/-- *An analytic locally stably sheafy adic space is locally strongly sheafy*: every point is
 analytic and therefore admits a strongly sheafy Tate affinoid neighbourhood. -/
 theorem IsLocallyStablySheafy.isLocallyStronglySheafy_of_isAnalytic
     (ha : X.IsAnalytic) (hX : X.IsLocallyStablySheafy) : X.IsLocallyStronglySheafy :=
   isLocallyStronglySheafy_iff.mpr fun x ↦
     hX.exists_mem_stronglySheafyAffinoidOpens_of_mem_analyticPoints (ha.mem_analyticPoints x)
 
-/-- **The analytic locus of a locally stably sheafy adic space is locally strongly sheafy.** -/
+/-- *The analytic locus of a locally stably sheafy adic space is locally strongly sheafy.* -/
 theorem IsLocallyStablySheafy.isLocallyStronglySheafy_analyticLocus
     (hX : X.IsLocallyStablySheafy) : X.analyticLocus.IsLocallyStronglySheafy :=
   (hX.of_isOpenImmersion (analyticLocus.ι X)).isLocallyStronglySheafy_of_isAnalytic

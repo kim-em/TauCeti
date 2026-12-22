@@ -11,6 +11,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
 import TauCeti.CategoryTheory.Comma.Over
 
+set_option doc.verso true
+
 /-!
 # Fibrewise rigidity of homomorphisms of abelian schemes
 

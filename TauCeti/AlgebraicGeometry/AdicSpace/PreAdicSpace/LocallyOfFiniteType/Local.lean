@@ -7,13 +7,15 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyOfFiniteType.Refine
 
+set_option doc.verso true
+
 /-!
 # Open restriction of morphisms locally of finite type
 
 Finite-type affinoid charts can be refined by rational subsets of the source, by
-`TauCeti.ValuationSpectrum.locallyOfFiniteType_ofRestrict_comp_presentationLimitPreAdicSpaceComap`.
-This file passes from that chart-level result to source restrictions of arbitrary morphisms
-locally of finite type. Consequently the property can be tested on any open cover of the source,
+{name}`TauCeti.ValuationSpectrum.locallyOfFiniteType_ofRestrict_comp_presentationLimitPreAdicSpaceComap`.
+This file passes from that chart-level result to source restrictions of arbitrary morphisms locally
+of finite type. Consequently the property can be tested on any open cover of the source,
 independently of the neighbourhoods used in its definition.
 
 The source restriction theorem needs neither adicness nor a Tate hypothesis: the sheafy
@@ -21,7 +23,7 @@ affinoid source charts in the definition suffice.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definitions 8.42 and 8.48 and Proposition 8.46.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definitions 8.42 and 8.48 and Proposition 8.46.
 -/
 
 public section

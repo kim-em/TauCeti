@@ -11,23 +11,26 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso true
+
 /-!
 # Coefficient homomorphisms of abelian varieties
 
-For a commutative ring `R`, `CoefficientHom R A B` is the tensor product over `ℤ` of `R`
-with the additive group of homomorphisms of abelian varieties. Composition extends the native
-composition by bilinearity. In particular `CoefficientHom ℚ A B` is the rational Hom space,
-and every rational homomorphism admits an integral numerator with one nonzero denominator.
+For a commutative ring $`R`, $`\operatorname{CoefficientHom}(R, A, B)` is the tensor product over
+$`\mathbb{Z}` of $`R` with the additive group of homomorphisms of abelian varieties. Composition
+extends the native composition by bilinearity. In particular
+$`\operatorname{CoefficientHom}(\mathbb{Q}, A, B)` is the rational Hom space, and every rational
+homomorphism admits an integral numerator with one nonzero denominator.
 
 On endomorphisms, this composition agrees with multiplication in the tensor product algebra,
 in the convention that the right-hand factor acts first. See Kisin, Madapusi Pera and Shin,
-[*Honda–Tate theory for Shimura varieties*, §2.1.3](https://math.berkeley.edu/~swshin/HT.pdf)
+[_Honda–Tate theory for Shimura varieties_, §2.1.3](https://math.berkeley.edu/~swshin/HT.pdf)
 for the use of the units of the rational endomorphism algebra.
 
-The `R`-linear category `WithCoefficients R K` uses these Hom spaces, so invertible
-coefficient homomorphisms are isomorphisms in the usual categorical sense. Over a localization
-of `ℤ`, an integral homomorphism becomes invertible exactly when it has a two-sided integral
-inverse up to multiplication by a common denominator.
+The $`R`-linear category $`\operatorname{WithCoefficients}(R, K)` uses these Hom spaces, so
+invertible coefficient homomorphisms are isomorphisms in the usual categorical sense. Over a
+localization of $`\mathbb{Z}`, an integral homomorphism becomes invertible exactly when it has a
+two-sided integral inverse up to multiplication by a common denominator.
 -/
 
 public section
@@ -42,7 +45,7 @@ variable {K : Type u} [Field K]
 
 open scoped Hom nonZeroDivisors
 
-/-- Homomorphisms of abelian varieties with coefficients in `R`. The homomorphism group is
+/-- Homomorphisms of abelian varieties with coefficients in {lean}`R`. The homomorphism group is
 reindexed additively before tensoring, since the native pointwise group law is multiplicative. -/
 abbrev CoefficientHom (R : Type v) [CommRing R] (A B : AbelianVariety K) :=
   R ⊗[ℤ] Additive (A ⟶ B)
@@ -57,7 +60,8 @@ variable {A B C D : AbelianVariety K}
 
 noncomputable section
 
-/-- Regard a native homomorphism as a homomorphism with coefficients via `f ↦ 1 ⊗ f`. -/
+/-- Regard a native homomorphism as a homomorphism with coefficients via $`f \mapsto 1 \otimes f`.
+-/
 def ofHom (R : Type v) [CommRing R] (f : A ⟶ B) : CoefficientHom R A B :=
   1 ⊗ₜ[ℤ] Additive.ofMul f
 
@@ -230,22 +234,22 @@ left factor acting second. -/
   rw [LinearEquiv.symm_apply_eq, endEquiv_comp, LinearEquiv.apply_symm_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- `n • α` is the canonical image of an integral endomorphism `a` exactly when `n` times the
-self-homomorphism of `α` is `a`. -/
+/-- $`n \cdot \alpha` is the canonical image of an integral endomorphism {lean}`a` exactly when
+{lean}`n` times the self-homomorphism of {lean}`α` is {lean}`a`. -/
 lemma one_tmul_ofHom_eq_zsmul_iff {n : ℤ} {α : R ⊗[ℤ] End A} {a : A ⟶ A} :
     (1 : R) ⊗ₜ[ℤ] End.ofHom a = n • α ↔ n • (endEquiv R A).symm α = ofHom R a := by
   rw [← (endEquiv R A).symm.injective.eq_iff, endEquiv_symm_one_tmul, map_zsmul, eq_comm]
 
-/-- If `n • α` is the canonical image of an integral endomorphism `a`, then `n` times the
-self-homomorphism of `α` is `a`. -/
+/-- If $`n \cdot \alpha` is the canonical image of an integral endomorphism {lean}`a`, then
+{lean}`n` times the self-homomorphism of {lean}`α` is {lean}`a`. -/
 lemma intCast_smul_endEquiv_symm_eq_ofHom {n : ℤ} {α : R ⊗[ℤ] End A} {a : A ⟶ A}
     (ha : (1 : R) ⊗ₜ[ℤ] End.ofHom a = n • α) :
     (n : R) • (endEquiv R A).symm α = ofHom R a := by
   rw [Int.cast_smul_eq_zsmul]
   exact one_tmul_ofHom_eq_zsmul_iff.mp ha
 
-/-- If `n • α` is the canonical image of an integral endomorphism `a`, then `(m * n) • α` is the
-image of the pointwise power `a ^ m`. -/
+/-- If $`n \cdot \alpha` is the canonical image of an integral endomorphism {lean}`a`, then
+$`(m \cdot n) \cdot \alpha` is the image of the pointwise power $`a^m`. -/
 lemma one_tmul_ofHom_zpow {n : ℤ} {α : R ⊗[ℤ] End A} {a : A ⟶ A}
     (ha : (1 : R) ⊗ₜ[ℤ] End.ofHom a = n • α) (m : ℤ) :
     (1 : R) ⊗ₜ[ℤ] End.ofHom (a ^ m) = (m * n) • α := by
@@ -304,7 +308,7 @@ section FieldBaseChange
 
 variable (L : Type u) [Field L] [Algebra K L]
 
-/-- Base change of the ground field on coefficient homomorphisms. This is `R`-linear and is
+/-- Base change of the ground field on coefficient homomorphisms. This is {lean}`R`-linear and is
 induced by base change on the integral homomorphism groups. -/
 def baseChange : CoefficientHom R A B →ₗ[R] CoefficientHom R (A.baseChange L) (B.baseChange L) :=
   (MonoidHom.toAdditive (Hom.baseChangeMonoidHom A B L)).toIntLinearMap.baseChange R
@@ -405,10 +409,10 @@ end
 
 end CoefficientHom
 
-/-- Abelian varieties over `K` with homomorphisms taken with coefficients in `R`. -/
+/-- Abelian varieties over {lean}`K` with homomorphisms taken with coefficients in {lean}`R`. -/
 @[ext]
 structure WithCoefficients (R : Type v) [CommRing R] (K : Type u) [Field K] where
-  /-- The underlying abelian variety over `K`. -/
+  /-- The underlying abelian variety over {lean}`K`. -/
   toAbelianVariety : AbelianVariety K
 
 namespace WithCoefficients

@@ -13,9 +13,9 @@ set_option doc.verso true
 /-!
 # Finite products of weak Hopf algebras
 
-If every $`A_i` is a weak Hopf algebra, then the finite product weak bialgebra $`\prod_i A_i` is a weak
-Hopf algebra, with the antipode applied componentwise. In particular the algebra $`n \to R` of
-functions on a finite type, the algebra of the discrete groupoid with object set $`n`, is a weak
+If every $`A_i` is a weak Hopf algebra, then the finite product weak bialgebra $`\prod_i A_i` is
+a weak Hopf algebra, with the antipode applied componentwise. In particular the algebra $`n \to R`
+of functions on a finite type, the algebra of the discrete groupoid with object set $`n`, is a weak
 Hopf algebra whose antipode is the identity.
 
 ## Main results

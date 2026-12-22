@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.BaseChange
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Rigidity
 public import TauCeti.CategoryTheory.Monoidal.Grp.Translation
 
+set_option doc.verso true
+
 /-!
 # Morphisms of abelian varieties as translated homomorphisms
 
@@ -20,7 +22,7 @@ first translation point under the second homomorphism, and field extension acts 
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, §2, Corollary 2.2.
+* J. S. Milne, _Abelian Varieties_, §2, Corollary 2.2.
 -/
 
 public section
@@ -36,8 +38,9 @@ universe u
 
 variable {K : Type u} [Field K] {A B C : AbelianVariety K}
 
-/-- A morphism of abelian varieties as schemes over `K` is uniquely a homomorphism followed by
-left translation by a `K`-point. This decomposition is multiplicative for the pointwise laws. -/
+/-- A morphism of abelian varieties as schemes over {lean}`K` is uniquely a homomorphism followed by
+left translation by a {lean}`K`-point. This decomposition is multiplicative for the pointwise laws.
+-/
 noncomputable def translationMulEquiv (A B : AbelianVariety K) :
     (A.toOver ⟶ B.toOver) ≃* (A ⟶ B) × (𝟙_ (Over (Spec (.of K))) ⟶ B.toOver) :=
   MulEquiv.symm

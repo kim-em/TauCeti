@@ -19,18 +19,22 @@ import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.StablySheafy
 import TauCeti.RingTheory.Huber.NoetherianType.TopologicallyFiniteType
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Cancel
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of adic spaces locally of weakly finite type and of weakly finite type
 
-A morphism `f : X ⟶ Y` of adic spaces is *locally of weakly finite type* (Wedhorn, Definition
-8.48(1); Huber 1994, §3) if every point of `X` has an open neighbourhood `U`, mapped by `f` into
-an open `V` of `Y`, such that `U ≅ Spa(B, B⁺)` and `V ≅ Spa(A, A⁺)` for Huber pairs, `B` complete
-and Hausdorff, under which `f` restricted to `U → V` is the morphism induced by a morphism of
-Huber pairs `(A, A⁺) → (B, B⁺)` whose ring homomorphism `A → B` is topologically of finite type
-(`TauCeti.Huber.IsTopologicallyFiniteType`). No condition is put on the plus rings: this is what
-distinguishes it from `TauCeti.PreAdicSpace.LocallyOfFiniteType`, which asks the morphism of
-pairs itself to be topologically of finite type (Wedhorn, Definition 8.42).
+A morphism $`f : X \longrightarrow Y` of adic spaces is _locally of weakly finite type_ (Wedhorn,
+Definition 8.48(1); Huber 1994, §3) if every point of $`X` has an open neighbourhood $`U`, mapped by
+$`f` into an open $`V` of $`Y`, such that $`U \cong \operatorname{Spa}(B, B^+)` and
+$`V \cong \operatorname{Spa}(A, A^+)` for Huber pairs, $`B` complete and Hausdorff, under which $`f`
+restricted to $`U \to V` is the morphism induced by a morphism of Huber pairs
+$`(A, A^+) \to (B, B^+)` whose ring homomorphism $`A \to B` is topologically of finite type
+({name}`TauCeti.Huber.IsTopologicallyFiniteType`). No condition is put on the plus rings: this is
+what distinguishes it from {name}`TauCeti.PreAdicSpace.LocallyOfFiniteType`, which asks the morphism
+of pairs itself to be topologically of finite type (Wedhorn, Definition 8.42).
 
 The class sits in Huber's hierarchy of finiteness conditions (Huber 1996, §1.2): a morphism
 locally of finite type is locally of weakly finite type, and a morphism locally of weakly finite
@@ -42,75 +46,79 @@ homomorphism of an affinoid morphism locally of weakly finite type need not be t
 finite type (Wedhorn, Remark 8.52), so the last statement has no converse. Composites of
 morphisms locally of weakly finite type are locally of weakly finite type.
 
-A morphism is *of weakly finite type* if it is locally of weakly finite type and quasi-compact
-(`TauCeti.AdicSpace.QuasiCompact`; Wedhorn, Definition 8.48(1)). Identities, open immersions with
-quasi-compact source into a quasi-separated adic space, and morphisms out of the empty adic space
-are of weakly finite type, as is the morphism of affinoid adic spaces induced by a morphism of
+A morphism is _of weakly finite type_ if it is locally of weakly finite type and quasi-compact
+({name}`TauCeti.AdicSpace.QuasiCompact`; Wedhorn, Definition 8.48(1)). Identities, open immersions
+with quasi-compact source into a quasi-separated adic space, and morphisms out of the empty adic
+space are of weakly finite type, as is the morphism of affinoid adic spaces induced by a morphism of
 Huber pairs whose ring homomorphism is topologically of finite type.
 
 Because noetherian type, Huber's standing class, and stable sheafiness ascend along ring
 homomorphisms topologically of finite type
-(`TauCeti.Huber.IsNoetherianType.of_isTopologicallyFiniteType`,
-`TauCeti.Huber.IsHuberStandard.of_isTopologicallyFiniteType`,
-`TauCeti.Huber.IsStablySheafyRing.of_isTopologicallyFiniteType`), and topological finite type
+({name}`TauCeti.Huber.IsNoetherianType.of_isTopologicallyFiniteType`,
+{name}`TauCeti.Huber.IsHuberStandard.of_isTopologicallyFiniteType`,
+{name}`TauCeti.Huber.IsStablySheafyRing.of_isTopologicallyFiniteType`), and topological finite type
 cancels on the right along continuous ring homomorphisms
-(`TauCeti.Huber.IsTopologicallyFiniteType.of_comp`), `TauCeti.AdicSpace.IsLocallyNoetherian`,
-`TauCeti.AdicSpace.IsLocallyHuberStandard`, and `TauCeti.AdicSpace.IsLocallyStablySheafy` ascend
-from the target of a morphism locally of weakly finite type (and hence of a morphism locally of
-finite type) to its source.
+({name}`TauCeti.Huber.IsTopologicallyFiniteType.of_comp`),
+{name}`TauCeti.AdicSpace.IsLocallyNoetherian`, {name}`TauCeti.AdicSpace.IsLocallyHuberStandard`, and
+{name}`TauCeti.AdicSpace.IsLocallyStablySheafy` ascend from the target of a morphism locally of
+weakly finite type (and hence of a morphism locally of finite type) to its source.
 
 ## Main definitions
 
-* `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType`: morphisms of adic spaces locally of weakly finite
-  type.
-* `TauCeti.AdicSpace.IsWeaklyFiniteType`: morphisms of adic spaces of weakly finite type.
+* {forward}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType`: morphisms of adic spaces locally of weakly
+  finite type.
+* {forward}`TauCeti.AdicSpace.IsWeaklyFiniteType`: morphisms of adic spaces of weakly finite type.
 
 ## Main results
 
-* `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.isAdic`: a morphism locally of weakly finite type
-  is adic.
-* `TauCeti.AdicSpace.LocallyOfFiniteType.locallyOfWeaklyFiniteType`: a morphism locally of
+* {forward}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.isAdic`: a morphism locally of weakly finite
+  type is adic.
+* {forward}`TauCeti.AdicSpace.LocallyOfFiniteType.locallyOfWeaklyFiniteType`: a morphism locally of
   finite type is locally of weakly finite type.
-* `TauCeti.AdicSpace.LocallyOfFiniteType.isAdic`: a morphism locally of finite type is adic.
-* `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.of_isOpenImmersion`: open immersions are locally of
+* {forward}`TauCeti.AdicSpace.LocallyOfFiniteType.isAdic`: a morphism locally of finite type is
+  adic.
+* {forward}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.of_isOpenImmersion`: open immersions are
+  locally of weakly finite type.
+* {forward}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.containsIdentities`,
+  {forward}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.respectsIso`: identities are locally of
+  weakly finite type, and the property is invariant under isomorphisms of the source and of the
+  target; so isomorphisms are locally of weakly finite type
+  ({name}`CategoryTheory.MorphismProperty.of_isIso`).
+* {forward}`TauCeti.AdicSpace.locallyOfWeaklyFiniteType_presentationLimitPreAdicSpaceComap`: the
+  morphism $`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by a
+  morphism of Huber pairs whose ring homomorphism is topologically of finite type is locally of
   weakly finite type.
-* `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.containsIdentities`,
-  `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.respectsIso`: identities are locally of weakly finite
-  type, and the property is invariant under isomorphisms of the source and of the target; so
-  isomorphisms are locally of weakly finite type (`CategoryTheory.MorphismProperty.of_isIso`).
-* `TauCeti.AdicSpace.locallyOfWeaklyFiniteType_presentationLimitPreAdicSpaceComap`: the morphism
-  `Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced by a morphism of Huber pairs whose ring homomorphism is
-  topologically of finite type is locally of weakly finite type.
-* `TauCeti.AdicSpace.IsWeaklyFiniteType.isAdic`: a morphism of weakly finite type is adic.
-* `TauCeti.AdicSpace.IsWeaklyFiniteType.of_isOpenImmersion`: an open immersion with quasi-compact
-  source into a quasi-separated adic space is of weakly finite type.
-* `TauCeti.AdicSpace.isWeaklyFiniteType_presentationLimitPreAdicSpaceComap`: the morphism of
-  affinoid adic spaces induced by a morphism of Huber pairs whose ring homomorphism is
+* {forward}`TauCeti.AdicSpace.IsWeaklyFiniteType.isAdic`: a morphism of weakly finite type is adic.
+* {forward}`TauCeti.AdicSpace.IsWeaklyFiniteType.of_isOpenImmersion`: an open immersion with
+  quasi-compact source into a quasi-separated adic space is of weakly finite type.
+* {forward}`TauCeti.AdicSpace.isWeaklyFiniteType_presentationLimitPreAdicSpaceComap`: the morphism
+  of affinoid adic spaces induced by a morphism of Huber pairs whose ring homomorphism is
   topologically of finite type is of weakly finite type.
-* `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.exists_complete_chart`: morphisms locally of weakly
-  finite type admit charts whose target and source rings are both complete and Hausdorff.
-* `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.exists_completeAffinoidOpen_isStablySheafyRing`: if
-  moreover the source is locally stably sheafy, the source rings of these charts can be taken
+* {forward}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.exists_complete_chart`: morphisms locally of
+  weakly finite type admit charts whose target and source rings are both complete and Hausdorff.
+* {forward}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.exists_completeAffinoidOpen_isStablySheafyRing`:
+  if moreover the source is locally stably sheafy, the source rings of these charts can be taken
   stably sheafy.
-* `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.comp`,
-  `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.isMultiplicative`: morphisms locally of weakly
-  finite type are stable under composition.
-* `TauCeti.AdicSpace.IsLocallyNoetherian.of_locallyOfWeaklyFiniteType` and
-  `TauCeti.AdicSpace.IsLocallyNoetherian.of_locallyOfFiniteType`: locally noetherian structure
+* {forward}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.comp`,
+  {forward}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.isMultiplicative`: morphisms locally of
+  weakly finite type are stable under composition.
+* {forward}`TauCeti.AdicSpace.IsLocallyNoetherian.of_locallyOfWeaklyFiniteType` and
+  {forward}`TauCeti.AdicSpace.IsLocallyNoetherian.of_locallyOfFiniteType`: locally noetherian
+  structure ascends along morphisms locally of weakly finite type and locally of finite type.
+* {forward}`TauCeti.AdicSpace.IsLocallyHuberStandard.of_locallyOfWeaklyFiniteType` and
+  {forward}`TauCeti.AdicSpace.IsLocallyHuberStandard.of_locallyOfFiniteType`: being locally of
+  Huber's standing class ascends along morphisms locally of weakly finite type and locally of finite
+  type.
+* {forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.of_locallyOfWeaklyFiniteType` and
+  {forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.of_locallyOfFiniteType`: local stable sheafiness
   ascends along morphisms locally of weakly finite type and locally of finite type.
-* `TauCeti.AdicSpace.IsLocallyHuberStandard.of_locallyOfWeaklyFiniteType` and
-  `TauCeti.AdicSpace.IsLocallyHuberStandard.of_locallyOfFiniteType`: being locally of Huber's
-  standing class ascends along morphisms locally of weakly finite type and locally of finite type.
-* `TauCeti.AdicSpace.IsLocallyStablySheafy.of_locallyOfWeaklyFiniteType` and
-  `TauCeti.AdicSpace.IsLocallyStablySheafy.of_locallyOfFiniteType`: local stable sheafiness ascends
-  along morphisms locally of weakly finite type and locally of finite type.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definitions 8.42 and 8.48, Remark 8.52.
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definitions 8.42 and 8.48, Remark 8.52.
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), (1.1.1) and §1.2.
 -/
 
@@ -128,33 +136,35 @@ namespace AdicSpace
 
 open PreAdicSpace ValuationSpectrum
 
-/-- **Morphisms locally of weakly finite type** (Wedhorn, Definition 8.48(1)): a morphism
-`f : X ⟶ Y` of adic spaces is *locally of weakly finite type* when every point `x` of `X` has an
-open neighbourhood `U`, mapped by `f` into an open `V` of `Y`, together with Huber pairs `(A, A⁺)`
-and `(B, B⁺)`, `B` complete and Hausdorff with `Spa(B, B⁺)` having a sheaf as structure presheaf,
-a morphism `φ : (A, A⁺) → (B, B⁺)` whose ring homomorphism is topologically of finite type, and
-isomorphisms identifying `X` restricted to `U` with `Spa(B, B⁺)` and `Y` restricted to `V` with
-`Spa(A, A⁺)`, under which `f` becomes the morphism induced by `φ`; that is, `f` is chart-locally
-topologically of finite type on rings (`TauCeti.PreAdicSpace.chartLocally`). -/
+/-- *Morphisms locally of weakly finite type* (Wedhorn, Definition 8.48(1)): a morphism
+$`f : X \longrightarrow Y` of adic spaces is _locally of weakly finite type_ when every point $`x`
+of {lean}`X` has an open neighbourhood $`U`, mapped by $`f` into an open $`V` of {lean}`Y`, together
+with Huber pairs $`(A, A^+)` and $`(B, B^+)`, $`B` complete and Hausdorff with
+$`\operatorname{Spa}(B, B^+)` having a sheaf as structure presheaf, a morphism
+$`\varphi : (A, A^+) \to (B, B^+)` whose ring homomorphism is topologically of finite type, and
+isomorphisms identifying {lean}`X` restricted to $`U` with $`\operatorname{Spa}(B, B^+)` and
+{lean}`Y` restricted to $`V` with $`\operatorname{Spa}(A, A^+)`, under which $`f` becomes the
+morphism induced by $`\varphi`; that is, $`f` is chart-locally topologically of finite type on rings
+({name}`TauCeti.PreAdicSpace.chartLocally`). -/
 def LocallyOfWeaklyFiniteType : MorphismProperty AdicSpace.{u} := fun _ _ f ↦
   chartLocally (fun φ ↦ IsTopologicallyFiniteType φ.toRingHom) f.hom
 
 variable {X Y : AdicSpace.{u}}
 
-/-- Unfolding lemma for `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType`. -/
+/-- Unfolding lemma for {name}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType`. -/
 theorem locallyOfWeaklyFiniteType_iff_chartLocally (f : X ⟶ Y) :
     LocallyOfWeaklyFiniteType f ↔
       chartLocally (fun φ ↦ IsTopologicallyFiniteType φ.toRingHom) f.hom :=
   Iff.rfl
 
-/-- **A morphism locally of weakly finite type is adic** (Huber 1996, §1.2): on each chart it is
+/-- *A morphism locally of weakly finite type is adic* (Huber 1996, §1.2): on each chart it is
 induced by a homomorphism topologically of finite type, which is adic. -/
 theorem LocallyOfWeaklyFiniteType.isAdic {f : X ⟶ Y} (hf : LocallyOfWeaklyFiniteType f) :
     IsAdic f :=
   (isAdic_iff_chartLocally f).mpr <| chartLocally_mono (fun _ hφ ↦ hφ.isAdicHom)
     ((locallyOfWeaklyFiniteType_iff_chartLocally f).mp hf)
 
-/-- **A morphism of adic spaces locally of finite type is locally of weakly finite type**
+/-- *A morphism of adic spaces locally of finite type is locally of weakly finite type*
 (Huber 1996, §1.2; Wedhorn, Definition 8.48): the ring homomorphism of a morphism of Huber pairs
 topologically of finite type is topologically of finite type. -/
 theorem LocallyOfFiniteType.locallyOfWeaklyFiniteType {f : X ⟶ Y} (hf : LocallyOfFiniteType f) :
@@ -163,21 +173,21 @@ theorem LocallyOfFiniteType.locallyOfWeaklyFiniteType {f : X ⟶ Y} (hf : Locall
     chartLocally_mono (fun _ hφ ↦ hφ.isTopologicallyFiniteType_toRingHom)
       ((locallyOfFiniteType_iff_chartLocally f).mp hf)
 
-/-- **A morphism of adic spaces locally of finite type is adic** (Huber 1996, §1.2). -/
+/-- *A morphism of adic spaces locally of finite type is adic* (Huber 1996, §1.2). -/
 theorem LocallyOfFiniteType.isAdic {f : X ⟶ Y} (hf : LocallyOfFiniteType f) : IsAdic f :=
   hf.locallyOfWeaklyFiniteType.isAdic
 
-/-- **Open immersions are locally of weakly finite type**: they are locally of finite type. -/
+/-- *Open immersions are locally of weakly finite type*: they are locally of finite type. -/
 theorem LocallyOfWeaklyFiniteType.of_isOpenImmersion (f : X ⟶ Y)
     [PreAdicSpace.IsOpenImmersion f.hom] : LocallyOfWeaklyFiniteType f :=
   (LocallyOfFiniteType.of_isOpenImmersion f).locallyOfWeaklyFiniteType
 
-/-- **Identities are locally of weakly finite type.** -/
+/-- *Identities are locally of weakly finite type.* -/
 instance LocallyOfWeaklyFiniteType.containsIdentities :
     LocallyOfWeaklyFiniteType.{u}.ContainsIdentities where
   id_mem X := of_isOpenImmersion (𝟙 X)
 
-/-- **Being locally of weakly finite type is invariant under isomorphisms** of the source and of
+/-- *Being locally of weakly finite type is invariant under isomorphisms* of the source and of
 the target: it is the inverse image of a chart-local property along the inclusion of adic spaces
 into pre-adic spaces. -/
 instance LocallyOfWeaklyFiniteType.respectsIso :
@@ -186,11 +196,12 @@ instance LocallyOfWeaklyFiniteType.respectsIso :
     (chartLocally fun φ ↦ IsTopologicallyFiniteType φ.toRingHom)
     (ObjectProperty.ι PreAdicSpace.isAdic)
 
-/-- **Affinoid morphisms**: for a morphism of Huber pairs `φ : (A, A⁺) → (B, B⁺)` with `B`
-complete and Hausdorff, between pairs whose adic spectra are adic spaces, the morphism
-`Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced by `φ` is locally of weakly finite type as soon as the ring
-homomorphism of `φ` is topologically of finite type, witnessed over the whole of both spectra.
-The converse fails in general (Wedhorn, Remark 8.52). -/
+/-- *Affinoid morphisms*: for a morphism of Huber pairs $`\varphi : (A, A^+) \to (B, B^+)` with
+{lean}`B` complete and Hausdorff, between pairs whose adic spectra are adic spaces, the morphism
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by {lean}`φ` is
+locally of weakly finite type as soon as the ring homomorphism of {lean}`φ` is topologically of
+finite type, witnessed over the whole of both spectra. The converse fails in general (Wedhorn,
+Remark 8.52). -/
 theorem locallyOfWeaklyFiniteType_presentationLimitPreAdicSpaceComap {A : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A] {B : Type u} [CommRing B]
     [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B] [CompleteSpace B] [T2Space B]
@@ -211,12 +222,12 @@ theorem locallyOfWeaklyFiniteType_presentationLimitPreAdicSpaceComap {A : Type u
 
 /-! ### Morphisms of weakly finite type -/
 
-/-- **Morphisms of weakly finite type** (Wedhorn, Definition 8.48(1)): a morphism of adic spaces
-is *of weakly finite type* when it is locally of weakly finite type and quasi-compact. -/
+/-- *Morphisms of weakly finite type* (Wedhorn, Definition 8.48(1)): a morphism of adic spaces
+is _of weakly finite type_ when it is locally of weakly finite type and quasi-compact. -/
 def IsWeaklyFiniteType : MorphismProperty AdicSpace.{u} := fun _ _ f ↦
   LocallyOfWeaklyFiniteType f ∧ QuasiCompact f
 
-/-- Unfolding lemma for `TauCeti.AdicSpace.IsWeaklyFiniteType`. -/
+/-- Unfolding lemma for {name}`TauCeti.AdicSpace.IsWeaklyFiniteType`. -/
 theorem isWeaklyFiniteType_iff (f : X ⟶ Y) :
     IsWeaklyFiniteType f ↔ LocallyOfWeaklyFiniteType f ∧ QuasiCompact f :=
   Iff.rfl
@@ -231,23 +242,23 @@ theorem IsWeaklyFiniteType.quasiCompact {f : X ⟶ Y} (hf : IsWeaklyFiniteType f
     QuasiCompact f :=
   hf.2
 
-/-- **A morphism of weakly finite type is adic.** -/
+/-- *A morphism of weakly finite type is adic.* -/
 theorem IsWeaklyFiniteType.isAdic {f : X ⟶ Y} (hf : IsWeaklyFiniteType f) : IsAdic f :=
   hf.locallyOfWeaklyFiniteType.isAdic
 
-/-- **Identities are of weakly finite type**, including the identity of an adic space that is
+/-- *Identities are of weakly finite type*, including the identity of an adic space that is
 not quasi-compact. -/
 instance IsWeaklyFiniteType.containsIdentities :
     IsWeaklyFiniteType.{u}.ContainsIdentities where
   id_mem X := ⟨LocallyOfWeaklyFiniteType.id_mem X, QuasiCompact.id_mem X⟩
 
-/-- **Being of weakly finite type is invariant under isomorphisms** of the source and of the
+/-- *Being of weakly finite type is invariant under isomorphisms* of the source and of the
 target. -/
 instance IsWeaklyFiniteType.respectsIso : IsWeaklyFiniteType.{u}.RespectsIso :=
   MorphismProperty.RespectsIso.inf LocallyOfWeaklyFiniteType QuasiCompact
 
-/-- **An open immersion with quasi-compact source into a quasi-separated adic space is of weakly
-finite type.** -/
+/-- *An open immersion with quasi-compact source into a quasi-separated adic space is of weakly
+finite type.* -/
 theorem IsWeaklyFiniteType.of_isOpenImmersion (f : X ⟶ Y) [PreAdicSpace.IsOpenImmersion f.hom]
     [CompactSpace X.obj] [QuasiSeparatedSpace Y.obj] : IsWeaklyFiniteType f :=
   ⟨LocallyOfWeaklyFiniteType.of_isOpenImmersion f, QuasiCompact.of_isOpenImmersion f⟩
@@ -257,11 +268,11 @@ theorem IsWeaklyFiniteType.of_isEmpty (f : X ⟶ Y) [IsEmpty X.obj] : IsWeaklyFi
   ⟨(locallyOfWeaklyFiniteType_iff_chartLocally f).mpr <| (chartLocally_iff _).mpr fun x ↦
     isEmptyElim x, QuasiCompact.of_isEmpty f⟩
 
-/-- **Affinoid morphisms**: for a morphism of Huber pairs `φ : (A, A⁺) → (B, B⁺)` with `B`
-complete and Hausdorff, between pairs whose adic spectra are adic spaces, the morphism
-`Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced by `φ` is of weakly finite type as soon as the ring
-homomorphism of `φ` is topologically of finite type. Such a homomorphism is adic, so rational
-subsets pull back to rational subsets. -/
+/-- *Affinoid morphisms*: for a morphism of Huber pairs $`\varphi : (A, A^+) \to (B, B^+)` with
+{lean}`B` complete and Hausdorff, between pairs whose adic spectra are adic spaces, the morphism
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by {lean}`φ` is of
+weakly finite type as soon as the ring homomorphism of {lean}`φ` is topologically of finite type.
+Such a homomorphism is adic, so rational subsets pull back to rational subsets. -/
 theorem isWeaklyFiniteType_presentationLimitPreAdicSpaceComap {A : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A] {B : Type u} [CommRing B]
     [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B] [CompleteSpace B] [T2Space B]
@@ -288,8 +299,9 @@ section Ascent
 open PairOfDefinition
 
 /-- Every point of the source of a morphism locally of weakly finite type admits an affinoid chart
-in which *both* the target ring `A` and the source ring `B` are complete and Hausdorff, and
-`φ : (A, A⁺) → (B, B⁺)` has `φ.toRingHom` topologically of finite type. -/
+in which _both_ the target ring $`A` and the source ring $`B` are complete and Hausdorff, and
+$`\varphi : (A, A^+) \to (B, B^+)` has its ring homomorphism $`A \to B` topologically of finite
+type. -/
 theorem LocallyOfWeaklyFiniteType.exists_complete_chart {f : X ⟶ Y}
     (hf : LocallyOfWeaklyFiniteType f) (x : X.obj) :
     ∃ (U : Opens X.obj) (_ : x ∈ U) (V : Opens Y.obj) (_ : U ≤ (Opens.map f.hom.base).obj V)
@@ -399,10 +411,11 @@ private theorem LocallyOfWeaklyFiniteType.forall_exists_mem_propOpens {f : X ⟶
   exact ⟨U.isOpenEmbedding.isOpenMap.functor.obj ((Opens.map eU.hom.base).obj _),
     (mem_propOpens_restrict_iff X.obj U.isOpenEmbedding Q _).mp hUmem, ⟨x, hxU⟩, hxR, rfl⟩
 
-/-- **Charts with stably sheafy source**: if `f : X ⟶ Y` is locally of weakly finite type and `X`
-is locally stably sheafy, every point of `X` lies in a complete affinoid chart `Spa(B, B⁺) ⟶ X`
-with `B` stably sheafy, mapped by `f` into a complete affinoid chart `Spa(A, A⁺) ⟶ Y`, such that
-`f` is induced there by a morphism of Huber pairs `(A, A⁺) → (B, B⁺)` whose ring homomorphism is
+/-- *Charts with stably sheafy source*: if $`f : X \longrightarrow Y` is locally of weakly finite
+type and {lean}`X` is locally stably sheafy, every point of {lean}`X` lies in a complete affinoid
+chart $`\operatorname{Spa}(B, B^+) \longrightarrow X` with $`B` stably sheafy, mapped by {lean}`f`
+into a complete affinoid chart $`\operatorname{Spa}(A, A^+) \longrightarrow Y`, such that {lean}`f`
+is induced there by a morphism of Huber pairs $`(A, A^+) \to (B, B^+)` whose ring homomorphism is
 topologically of finite type. -/
 theorem LocallyOfWeaklyFiniteType.exists_completeAffinoidOpen_isStablySheafyRing {f : X ⟶ Y}
     (hf : LocallyOfWeaklyFiniteType f) (hX : X.IsLocallyStablySheafy) (x : X.obj) :
@@ -433,9 +446,9 @@ theorem LocallyOfWeaklyFiniteType.exists_completeAffinoidOpen_isStablySheafyRing
       CompleteAffinoidOpen.ofRationalLocalization_hom, Category.assoc,
       ← CompleteAffinoidOpen.pairComap_rationalLocalizationHom]
 
-/-- **Locally noetherian structure ascends along morphisms locally of weakly finite type**
-(Huber 1994, §3; Wedhorn, Proposition 6.35 and Definition 8.48): if `f : X ⟶ Y` is locally of
-weakly finite type and `Y` is locally noetherian, then `X` is locally noetherian. -/
+/-- *Locally noetherian structure ascends along morphisms locally of weakly finite type* (Huber
+1994, §3; Wedhorn, Proposition 6.35 and Definition 8.48): if $`f : X \longrightarrow Y` is locally
+of weakly finite type and {lean}`Y` is locally noetherian, then {lean}`X` is locally noetherian. -/
 theorem IsLocallyNoetherian.of_locallyOfWeaklyFiniteType {f : X ⟶ Y}
     (hf : LocallyOfWeaklyFiniteType f) (hY : Y.IsLocallyNoetherian) : X.IsLocallyNoetherian := by
   refine isLocallyNoetherian_iff.mpr <|
@@ -447,15 +460,16 @@ theorem IsLocallyNoetherian.of_locallyOfWeaklyFiniteType {f : X ⟶ Y}
   have := IsNoetherianType.of_isTopologicallyFiniteType hβ
   exact isNoetherianAffinoid_presentationLimitPreAdicSpace SD PD hPD
 
-/-- **Locally noetherian structure ascends along morphisms locally of finite type.** -/
+/-- *Locally noetherian structure ascends along morphisms locally of finite type.* -/
 theorem IsLocallyNoetherian.of_locallyOfFiniteType {f : X ⟶ Y}
     (hf : LocallyOfFiniteType f) (hY : Y.IsLocallyNoetherian) :
     X.IsLocallyNoetherian :=
   hY.of_locallyOfWeaklyFiniteType hf.locallyOfWeaklyFiniteType
 
-/-- **Being locally of Huber's standing class ascends along morphisms locally of weakly finite
-type** (Huber 1996, (1.1.1) and §1.2): if `f : X ⟶ Y` is locally of weakly finite type and `Y` is
-locally of Huber's standing class, then `X` is locally of Huber's standing class. -/
+/-- *Being locally of Huber's standing class ascends along morphisms locally of weakly finite type*
+(Huber 1996, (1.1.1) and §1.2): if $`f : X \longrightarrow Y` is locally of weakly finite type and
+{lean}`Y` is locally of Huber's standing class, then {lean}`X` is locally of Huber's standing class.
+-/
 theorem IsLocallyHuberStandard.of_locallyOfWeaklyFiniteType {f : X ⟶ Y}
     (hf : LocallyOfWeaklyFiniteType f) (hY : Y.IsLocallyHuberStandard) :
     X.IsLocallyHuberStandard := by
@@ -468,15 +482,15 @@ theorem IsLocallyHuberStandard.of_locallyOfWeaklyFiniteType {f : X ⟶ Y}
   have := IsHuberStandard.of_isTopologicallyFiniteType hβ
   exact isHuberStandardAffinoid_presentationLimitPreAdicSpace SD PD hPD
 
-/-- **Being locally of Huber's standing class ascends along morphisms locally of finite type.** -/
+/-- *Being locally of Huber's standing class ascends along morphisms locally of finite type.* -/
 theorem IsLocallyHuberStandard.of_locallyOfFiniteType {f : X ⟶ Y}
     (hf : LocallyOfFiniteType f) (hY : Y.IsLocallyHuberStandard) :
     X.IsLocallyHuberStandard :=
   hY.of_locallyOfWeaklyFiniteType hf.locallyOfWeaklyFiniteType
 
-/-- **Local stable sheafiness ascends along morphisms locally of weakly finite type** (Wedhorn,
-Proposition 6.33 and Definition 8.26): if `f : X ⟶ Y` is locally of weakly finite type and `Y` is
-locally stably sheafy, then `X` is locally stably sheafy. -/
+/-- *Local stable sheafiness ascends along morphisms locally of weakly finite type* (Wedhorn,
+Proposition 6.33 and Definition 8.26): if $`f : X \longrightarrow Y` is locally of weakly finite
+type and {lean}`Y` is locally stably sheafy, then {lean}`X` is locally stably sheafy. -/
 theorem IsLocallyStablySheafy.of_locallyOfWeaklyFiniteType {f : X ⟶ Y}
     (hf : LocallyOfWeaklyFiniteType f) (hY : Y.IsLocallyStablySheafy) :
     X.IsLocallyStablySheafy := by
@@ -489,7 +503,7 @@ theorem IsLocallyStablySheafy.of_locallyOfWeaklyFiniteType {f : X ⟶ Y}
   exact isStablySheafyAffinoid_presentationLimitPreAdicSpace
     (hCA.of_isTopologicallyFiniteType hβ) SD PD hPD
 
-/-- **Local stable sheafiness ascends along morphisms locally of finite type.** -/
+/-- *Local stable sheafiness ascends along morphisms locally of finite type.* -/
 theorem IsLocallyStablySheafy.of_locallyOfFiniteType {f : X ⟶ Y}
     (hf : LocallyOfFiniteType f) (hY : Y.IsLocallyStablySheafy) :
     X.IsLocallyStablySheafy :=
@@ -505,8 +519,9 @@ open CompleteAffinoidOpen
 
 variable {Z : AdicSpace.{u}}
 
-/-- **Composition of morphisms locally of weakly finite type** (Huber 1996, §1.2): if
-`f : X ⟶ Y` and `g : Y ⟶ Z` are locally of weakly finite type, then so is `f ≫ g`. -/
+/-- *Composition of morphisms locally of weakly finite type* (Huber 1996, §1.2): if
+$`f : X \longrightarrow Y` and $`g : Y \longrightarrow Z` are locally of weakly finite type, then so
+is $`f \gg g`. -/
 theorem LocallyOfWeaklyFiniteType.comp {f : X ⟶ Y} {g : Y ⟶ Z}
     (hf : LocallyOfWeaklyFiniteType f) (hg : LocallyOfWeaklyFiniteType g) :
     LocallyOfWeaklyFiniteType (f ≫ g) :=
@@ -522,12 +537,12 @@ theorem LocallyOfWeaklyFiniteType.comp {f : X ⟶ Y} {g : Y ⟶ Z}
     ((locallyOfWeaklyFiniteType_iff_chartLocally f).mp hf)
     ((locallyOfWeaklyFiniteType_iff_chartLocally g).mp hg)
 
-/-- `LocallyOfWeaklyFiniteType` is stable under composition. -/
+/-- {name}`LocallyOfWeaklyFiniteType` is stable under composition. -/
 instance LocallyOfWeaklyFiniteType.isStableUnderComposition :
     LocallyOfWeaklyFiniteType.{u}.IsStableUnderComposition where
   comp_mem _ _ hf hg := hf.comp hg
 
-/-- `LocallyOfWeaklyFiniteType` is multiplicative: it contains identities and is stable under
+/-- {name}`LocallyOfWeaklyFiniteType` is multiplicative: it contains identities and is stable under
 composition. -/
 instance LocallyOfWeaklyFiniteType.isMultiplicative :
     LocallyOfWeaklyFiniteType.{u}.IsMultiplicative where

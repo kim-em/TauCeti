@@ -11,19 +11,22 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.NormedField
 public import TauCeti.Analysis.Normed.Field.CompletedAlgClosure.Galois
 public import TauCeti.RingTheory.Huber.Pair.PowerBounded
 
+set_option doc.verso true
+
 /-!
 # Automorphisms of the completed algebraic closure as an adic space
 
-For a complete nontrivially normed ultrametric field `K`, let `C` be its completed algebraic
-closure. Each element of the absolute Galois group acts on `Spa(C, C°)` over `Spa(K, K°)`
-through `Field.absoluteGaloisGroup.toContinuousAlgEquiv`. The affinoid morphism correspondence
-`AdicSpace.ofPairHomEquiv` identifies every endomorphism over the base with one of these maps.
-The resulting anti-isomorphism gives the right action on this adic space used to construct
-the left action on cohomology.
+For a complete nontrivially normed ultrametric field $`K`, let $`C` be its completed algebraic
+closure. Each element of the absolute Galois group acts on $`\operatorname{Spa}(C, C^\circ)` over
+$`\operatorname{Spa}(K, K^\circ)` through {name}`Field.absoluteGaloisGroup.toContinuousAlgEquiv`.
+The affinoid morphism correspondence
+{name (full := TauCeti.AdicSpace.ofPairHomEquiv)}`AdicSpace.ofPairHomEquiv` identifies every
+endomorphism over the base with one of these maps. The resulting anti-isomorphism gives the right
+action on this adic space used to construct the left action on cohomology.
 
 ## References
 
-* A. J. de Jong and M. van der Put, *Étale cohomology of rigid analytic spaces*,
+* A. J. de Jong and M. van der Put, _Étale cohomology of rigid analytic spaces_,
   Documenta Math. 1 (1996), §3.6.
 -/
 
@@ -38,15 +41,15 @@ universe u
 
 variable {K : Type u} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
-/-- The structure map `Spa(C, C°) ⟶ Spa(K, K°)` induced by the inclusion of the base field into
-its completed algebraic closure. -/
+/-- The structure map $`\operatorname{Spa}(C, C^\circ) \to \operatorname{Spa}(K, K^\circ)` induced
+by the inclusion of the base field into its completed algebraic closure. -/
 def TauCeti.CompletedAlgClosure.adicPoint (K : Type u) [NontriviallyNormedField K]
     [IsUltrametricDist K] [CompleteSpace K] :
     ofNormedField (CompletedAlgClosure K) ⟶ ofNormedField K :=
   comapOfPair _ _ (Pair.powerBoundedHom (algebraMap K (CompletedAlgClosure K))
     (continuous_algebraMap K (CompletedAlgClosure K)))
 
-/-- The structure map induces the inclusion `K → C` on the rings of the affinoid pairs. -/
+/-- The structure map induces the inclusion $`K \to C` on the rings of the affinoid pairs. -/
 @[simp]
 theorem TauCeti.CompletedAlgClosure.ofPairHomEquiv_adicPoint :
     (ofPairHomEquiv _ _ (adicPoint K)).toRingHom = algebraMap K (CompletedAlgClosure K) := by
@@ -54,14 +57,15 @@ theorem TauCeti.CompletedAlgClosure.ofPairHomEquiv_adicPoint :
 
 namespace Field.absoluteGaloisGroup
 
-/-- The map of `Spa(C, C°)` induced contravariantly by the continuous extension of a Galois
-automorphism to `C`. -/
+/-- The map of $`\operatorname{Spa}(C, C^\circ)` induced contravariantly by the continuous extension
+of a Galois automorphism to $`C`. -/
 def toAdicPointHom (σ : Field.absoluteGaloisGroup K) :
     ofNormedField (CompletedAlgClosure K) ⟶ ofNormedField (CompletedAlgClosure K) :=
   comapOfPair _ _ (Pair.powerBoundedHom σ.toContinuousAlgEquiv.toAlgEquiv.toRingHom
     σ.toContinuousAlgEquiv.continuous)
 
-/-- Recovering the ring map of `σ.toAdicPointHom` gives the continuous extension of `σ`. -/
+/-- Recovering the ring map of {lean}`σ.toAdicPointHom` gives the continuous extension of {lean}`σ`.
+-/
 @[simp]
 theorem ofPairHomEquiv_toAdicPointHom (σ : Field.absoluteGaloisGroup K) :
     (ofPairHomEquiv _ _ σ.toAdicPointHom).toRingHom =
@@ -116,8 +120,8 @@ namespace TauCeti.CompletedAlgClosure
 
 open Field.absoluteGaloisGroup
 
-/-- Every endomorphism of `Spa(C, C°)` over `Spa(K, K°)` comes from a unique element of the
-absolute Galois group of `K`. -/
+/-- Every endomorphism of $`\operatorname{Spa}(C, C^\circ)` over $`\operatorname{Spa}(K, K^\circ)`
+comes from a unique element of the absolute Galois group of {lean}`K`. -/
 theorem existsUnique_toAdicPointHom
     (f : ofNormedField (CompletedAlgClosure K) ⟶ ofNormedField (CompletedAlgClosure K))
     (hf : f ≫ adicPoint K = adicPoint K) :
@@ -138,8 +142,9 @@ theorem existsUnique_toAdicPointHom
       exact (congrFun hσ x).symm)
   exact ⟨σ, heq, fun τ hτ ↦ toAdicPointHom_injective (hτ.trans heq.symm)⟩
 
-/-- The absolute Galois group is anti-isomorphic to the group of automorphisms of the adic
-geometric point over `Spa(K, K°)`. Its elements act through their continuous extensions. -/
+/-- The absolute Galois group is anti-isomorphic to the group of automorphisms of the adic geometric
+point over $`\operatorname{Spa}(K, K^\circ)`. Its elements act through their continuous extensions.
+-/
 def adicPointAutMulEquiv (K : Type u) [NontriviallyNormedField K] [IsUltrametricDist K]
     [CompleteSpace K] : Field.absoluteGaloisGroup K ≃* (Aut (Over.mk (adicPoint K)))ᵐᵒᵖ := by
   let act : Field.absoluteGaloisGroup K →* (Aut (Over.mk (adicPoint K)))ᵐᵒᵖ :=

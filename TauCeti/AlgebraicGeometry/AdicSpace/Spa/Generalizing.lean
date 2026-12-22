@@ -11,34 +11,38 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Spectral
 public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.VerticalGeneralization
 public import TauCeti.Topology.Spectral.ProConstructible
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of adic spectra out of a Tate pair are generalizing
 
-Let `f : (A, A⁺) → (B, B⁺)` be a morphism of Huber pairs with `A` a Tate ring. This file shows that
-`Spa(B, B⁺) → Spa(A, A⁺)` lifts generizations
-(`TauCeti.Huber.Pair.Hom.generalizingMap_spaComap_of_isTateRing`). Since the map is spectral, it is
-then a quotient map as soon as it is surjective
-(`TauCeti.Huber.Pair.Hom.isQuotientMap_spaComap_of_isTateRing`).
+Let $`f : (A, A^+) \to (B, B^+)` be a morphism of Huber pairs with $`A` a Tate ring. This file shows
+that $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` lifts generizations
+({forward}`TauCeti.Huber.Pair.Hom.generalizingMap_spaComap_of_isTateRing`). Since the map is
+spectral, it is then a quotient map as soon as it is surjective
+({forward}`TauCeti.Huber.Pair.Hom.isQuotientMap_spaComap_of_isTateRing`).
 
-Over a Tate ring every generization in `Spa(A, A⁺)` is vertical: a continuous point that
-specializes to an analytic point has the same support
-(`TauCeti.ValuationSpectrum.IsContinuous.supp_eq_of_specializes`, in `Spa/Analytic.lean`).
-Vertical generizations lift along any ring map to coarsenings
-(`TauCeti.ValuationSpectrum.comap_ofValuation_coarsenByUnits_eq`). The coarsening is by a proper
-convex subgroup of the value group, because the generization is again analytic, so it stays in
-`Spa(B, B⁺)` (`TauCeti.ValuationSpectrum.ofValuation_coarsenByUnits_restrict_mem_spa`).
+Over a Tate ring every generization in $`\operatorname{Spa}(A, A^+)` is vertical: a continuous point
+that specializes to an analytic point has the same support
+({name}`TauCeti.ValuationSpectrum.IsContinuous.supp_eq_of_specializes`, in
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Analytic`). Vertical generizations lift along any
+ring map to coarsenings ({name}`TauCeti.ValuationSpectrum.comap_ofValuation_coarsenByUnits_eq`). The
+coarsening is by a proper convex subgroup of the value group, because the generization is again
+analytic, so it stays in $`\operatorname{Spa}(B, B^+)`
+({name}`TauCeti.ValuationSpectrum.ofValuation_coarsenByUnits_restrict_mem_spa`).
 
 ## Main results
 
-* `TauCeti.Huber.Pair.Hom.generalizingMap_spaComap_of_isTateRing`: a morphism of Huber pairs out
-  of a Tate pair induces a generalizing map of adic spectra.
-* `TauCeti.Huber.Pair.Hom.isQuotientMap_spaComap_of_isTateRing`: if it is moreover surjective, it
-  is a quotient map.
+* {forward}`TauCeti.Huber.Pair.Hom.generalizingMap_spaComap_of_isTateRing`: a morphism of Huber
+  pairs out of a Tate pair induces a generalizing map of adic spectra.
+* {forward}`TauCeti.Huber.Pair.Hom.isQuotientMap_spaComap_of_isTateRing`: if it is moreover
+  surjective, it is a quotient map.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 7.11 (coarsenings of
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 7.11 (coarsenings of
   continuous valuations) and Remark 7.40 (analytic points).
 -/
 
@@ -52,9 +56,9 @@ variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B] {S : Pair A}
   {T : Pair B}
 
-/-- **Morphisms out of a Tate pair lift generizations.** For a morphism of Huber pairs
-`f : (A, A⁺) → (B, B⁺)` with `A` a Tate ring, every generization of the image of a point `y` of
-`Spa(B, B⁺)` is the image of a generization of `y`. -/
+/-- *Morphisms out of a Tate pair lift generizations.* For a morphism of Huber pairs
+$`f : (A, A^+) \to (B, B^+)` with {lean}`A` a Tate ring, every generization of the image of a point
+$`y` of $`\operatorname{Spa}(B, B^+)` is the image of a generization of $`y`. -/
 theorem generalizingMap_spaComap_of_isTateRing (f : Hom S T) : GeneralizingMap f.spaComap := by
   intro y x h
   have hxy : x.val ⤳ comap f.toRingHom y.val := by
@@ -88,9 +92,10 @@ theorem generalizingMap_spaComap_of_isTateRing (f : Hom S T) : GeneralizingMap f
   · rw [spaComap_val]
     exact hH
 
-/-- **Surjective morphisms out of a Tate pair are quotient maps on adic spectra.** If
-`f : (A, A⁺) → (B, B⁺)` is a morphism of Huber pairs with `A` a Tate ring and `Spa(f)` is
-surjective, then `Spa(A, A⁺)` carries the quotient topology of `Spa(B, B⁺)`. -/
+/-- *Surjective morphisms out of a Tate pair are quotient maps on adic spectra.* If
+$`f : (A, A^+) \to (B, B^+)` is a morphism of Huber pairs with {lean}`A` a Tate ring and
+$`\operatorname{Spa}(f)` is surjective, then $`\operatorname{Spa}(A, A^+)` carries the quotient
+topology of $`\operatorname{Spa}(B, B^+)`. -/
 theorem isQuotientMap_spaComap_of_isTateRing (f : Hom S T)
     (hf : Function.Surjective f.spaComap) : Topology.IsQuotientMap f.spaComap :=
   f.isSpectralMap_spaComap_of_isTateRing.isQuotientMap_of_generalizingMap

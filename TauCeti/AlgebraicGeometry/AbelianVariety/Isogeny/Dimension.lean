@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.Flat.Dimension
 import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
 
+set_option doc.verso true
+
 /-!
 # Isogenies and the dimension of abelian varieties
 
@@ -22,7 +24,7 @@ if the source dimension is at least the target dimension.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (2022), §8, Proposition 8.1.
+* J. S. Milne, _Abelian Varieties_ (2022), §8, Proposition 8.1.
 -/
 
 public section

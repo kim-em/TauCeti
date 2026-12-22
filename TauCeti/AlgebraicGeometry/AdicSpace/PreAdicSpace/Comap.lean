@@ -9,53 +9,62 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.PresentationLimit
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Hom
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Comap
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of presentation-limit pre-adic spaces
 
-A continuous map of Huber rings carrying `A⁺` into `B⁺` induces a morphism
-`Spa(B, B⁺) ⟶ Spa(A, A⁺)`. This file packages the existing morphism of presentation-limit
-structure presheaves as a morphism of pre-adic spaces. The main point is compatibility with the
-canonical stalk valuations, proved on rational germs using base change for completed rational
-localizations.
+A continuous map of Huber rings carrying $`A^+` into $`B^+` induces a morphism
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)`. This file packages the
+existing morphism of presentation-limit structure presheaves as a morphism of pre-adic spaces. The
+main point is compatibility with the canonical stalk valuations, proved on rational germs using base
+change for completed rational localizations.
 
-Like `presentationLimitPresheafComap`, the construction assumes that the structure presheaf of
-`Spa(B, B⁺)` is a sheaf, and nothing more: `φ` need not be adic. Every point of `Spa(B, B⁺)` over a
-rational open `R(T/s)` of `Spa(A, A⁺)` has a rational neighbourhood `R(q)` inside the preimage of
-`R(T/s)`, and the stalk valuations are compared through the geometric base change
-`A⟨T/s⟩ → B⟨q⟩`.
+Like
+{name (full := TauCeti.ValuationSpectrum.presentationLimitPresheafComap)}`presentationLimitPresheafComap`,
+the construction assumes that the structure presheaf of $`\operatorname{Spa}(B, B^+)` is a sheaf,
+and nothing more: $`\varphi` need not be adic. Every point of $`\operatorname{Spa}(B, B^+)` over a
+rational open $`R(T/s)` of $`\operatorname{Spa}(A, A^+)` has a rational neighbourhood $`R(q)` inside
+the preimage of $`R(T/s)`, and the stalk valuations are compared through the geometric base change
+$`A\langle T/s\rangle \to B\langle q\rangle`.
 
 The comparison of stalk valuations only uses that the map of sections is the geometric base change
-`A⟨T/s⟩ → B⟨q⟩` on rational opens. For mutually inverse continuous ring homomorphisms the
-transport `presentationLimitPresheafIsoPushforward` of the structure presheaf has this property
-without any sheaf condition, so an isomorphism of Huber pairs induces an isomorphism of pre-adic
-spaces. This applies, for instance, to the Frobenius automorphism of `Spa(A_inf, A_inf)`, where
-`A_inf` is not a Tate ring, so that Tate acyclicity does not make its structure presheaf a sheaf.
+$`A\langle T/s\rangle \to B\langle q\rangle` on rational opens. For mutually inverse continuous ring
+homomorphisms the transport
+{name (full := TauCeti.ValuationSpectrum.presentationLimitPresheafIsoPushforward)}`presentationLimitPresheafIsoPushforward`
+of the structure presheaf has this property without any sheaf condition, so an isomorphism of Huber
+pairs induces an isomorphism of pre-adic spaces. This applies, for instance, to the Frobenius
+automorphism of $`\operatorname{Spa}(A_{\inf}, A_{\inf})`, where $`A_{\inf}` is not a Tate ring, so
+that Tate acyclicity does not make its structure presheaf a sheaf.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.presentationLimitPresheafedSpaceComap`: the underlying morphism of
-  presheafed spaces.
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap`: the induced morphism of
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPresheafedSpaceComap`: the underlying
+  morphism of presheafed spaces.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap`: the induced morphism of
   pre-adic spaces.
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComapIso`: the isomorphism of pre-adic
-  spaces induced by mutually inverse continuous ring homomorphisms.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComapIso`: the isomorphism of
+  pre-adic spaces induced by mutually inverse continuous ring homomorphisms.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_id`,
-  `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_comp`: the construction is
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_id`,
+  {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_comp`: the construction is
   contravariantly functorial.
-* `presentationLimitRationalGerm_comp_stalkMap_presentationLimitPreAdicSpaceComap`: on the germs
-  of a rational open, the stalk maps are the base change of completed rational localisations.
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComapIso_hom_toHom`: the isomorphism is
-  the map of adic spectra on points and the transport of the structure presheaf on sections.
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComapIso_inv_base`: on points, its inverse
-  is the map of adic spectra induced by `ψ`.
+* {forward (full := TauCeti.ValuationSpectrum.presentationLimitRationalGerm_comp_stalkMap_presentationLimitPreAdicSpaceComap)}`presentationLimitRationalGerm_comp_stalkMap_presentationLimitPreAdicSpaceComap`:
+  on the germs of a rational open, the stalk maps are the base change of completed rational
+  localisations.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComapIso_hom_toHom`: the
+  isomorphism is the map of adic spectra on points and the transport of the structure presheaf on
+  sections.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComapIso_inv_base`: on points,
+  its inverse is the map of adic spectra induced by $`\psi`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.1.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.1.
 -/
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
@@ -73,7 +82,8 @@ variable {B : Type v} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
   {P' : PairOfDefinition B} {Bplus : Subring B}
 
 /-- The ring homomorphism of completed rational localizations underlying a morphism
-`g : A⟨p⟩ ⟶ B⟨q⟩`, transported along `Presentation.completionLocObjCommRingCatIso`. -/
+$`g : A\langle p\rangle \longrightarrow B\langle q\rangle`, transported along
+{name}`Presentation.completionLocObjCommRingCatIso`. -/
 private noncomputable def completionLocRingHom {p : Presentation P} {q : Presentation P'}
     (g : p.completionLocObj ⟶ q.completionLocObj) :
     letI := locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -94,8 +104,8 @@ private noncomputable def completionLocRingHom {p : Presentation P} {q : Present
     (TopCommRingCat.isCompleteSeparated.ι ⋙ forget₂ TopCommRingCat CommRingCat).map g ≫
     (Presentation.completionLocObjCommRingCatIso q).hom).hom
 
-/-- `completionLocRingHom g` is the ring map underlying `g`, transported along
-`completionLocObj_obj` in `TopCommRingCat`. -/
+/-- {lean}`completionLocRingHom g` is the ring map underlying {lean}`g`, transported along
+{name}`completionLocObj_obj` in {name}`TopCommRingCat`. -/
 private theorem completionLocRingHom_eq {p : Presentation P} {q : Presentation P'}
     (g : p.completionLocObj ⟶ q.completionLocObj) :
     letI := locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -135,8 +145,8 @@ private theorem continuous_completionLocRingHom {p : Presentation P} {q : Presen
   exact (eqToHom (completionLocObj_obj P p.num p.den _ p.hasDenominatorPower).symm ≫ g.hom ≫
     eqToHom (completionLocObj_obj P' q.num q.den _ q.hasDenominatorPower)).property
 
-/-- A morphism `g : A⟨p⟩ ⟶ B⟨q⟩` carrying the structure map of `p` to that of `q` after `φ` does so
-on underlying ring homomorphisms. -/
+/-- A morphism $`g : A\langle p\rangle \longrightarrow B\langle q\rangle` carrying the structure map
+of {lean}`p` to that of {lean}`q` after {lean}`φ` does so on underlying ring homomorphisms. -/
 private theorem completionLocRingHom_comp_toCompletionLoc (φ : A →+* B) (hφ : Continuous φ)
     {p : Presentation P} {q : Presentation P'} (g : p.completionLocObj ⟶ q.completionLocObj)
     (hg : p.toCompletionLocTopHom ≫ g.hom =
@@ -162,8 +172,8 @@ private theorem completionLocRingHom_comp_toCompletionLoc (φ : A →+* B) (hφ 
   rw [completionLocRingHom_eq]
   exact congrArg Subtype.val h
 
-/-- Composing with `Presentation.completionLocObjCommRingCatIso` turns a morphism `g` into
-`completionLocRingHom g`. -/
+/-- Composing with {name}`Presentation.completionLocObjCommRingCatIso` turns a morphism {lean}`g`
+into {lean}`completionLocRingHom g`. -/
 private theorem completionLocObjCommRingCatIso_hom_comp_ofHom_completionLocRingHom
     {p : Presentation P} {q : Presentation P'} (g : p.completionLocObj ⟶ q.completionLocObj) :
     letI := locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -178,8 +188,8 @@ private theorem completionLocObjCommRingCatIso_hom_comp_ofHom_completionLocRingH
         (Presentation.completionLocObjCommRingCatIso q).hom := by
   rw [completionLocRingHom, CommRingCat.ofHom_hom, Iso.hom_inv_id_assoc]
 
-/-- The point of `Spa(A⟨p⟩, A⟨p⟩⁺)` attached to `x ∈ R(p)` pulls back along the structure
-map to `x`. -/
+/-- The point of $`\operatorname{Spa}(A\langle p\rangle, A\langle p\rangle^+)` attached to
+$`x \in R(p)` pulls back along the structure map to {lean}`x`. -/
 private theorem comap_toCompletionLoc_spaCompletedLocalizationHomeomorph_symm
     (hP : P.ringOfDefinition ≤ Aplus) (p : Presentation P) (x : spa Aplus)
     (hx : x ∈ spaBasicOpen Aplus p.num p.den) :
@@ -200,10 +210,10 @@ private theorem comap_toCompletionLoc_spaCompletedLocalizationHomeomorph_symm
   simp only [spaLocToRationalSubset_val, spaComapLoc_val] at hxw
   exact hxw.symm
 
-/-- Pulling a rational-localization point back along a morphism `g : A⟨p⟩ ⟶ B⟨q⟩` of completed
-rational localizations over `φ` gives the rational-localization point attached to the pulled-back
-valuation. This applies to the base changes `Presentation.mapHom` and
-`Presentation.mapHomOfSubset`. -/
+/-- Pulling a rational-localization point back along a morphism
+$`g : A\langle p\rangle \longrightarrow B\langle q\rangle` of completed rational localizations over
+{lean}`φ` gives the rational-localization point attached to the pulled-back valuation. This applies
+to the base changes {name}`Presentation.mapHom` and {name}`Presentation.mapHomOfSubset`. -/
 theorem comap_map_rationalLocalizationPoint (φ : A →+* B) (hφ : Continuous φ)
     (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
     (hP : P.ringOfDefinition ≤ Aplus) (hP' : P'.ringOfDefinition ≤ Bplus)
@@ -266,8 +276,8 @@ ring homomorphism preserving the chosen rings of integral elements. -/
   base := spaComapTopHom φ hφ hplus
   c := presentationLimitPresheafComap φ hφ hplus hBplus hsheaf
 
-/-- The continuous map underlying `presentationLimitPresheafedSpaceComap` is the induced map
-`spaComapTopHom` of adic spectra. -/
+/-- The continuous map underlying {name}`presentationLimitPresheafedSpaceComap` is the induced map
+{name}`spaComapTopHom` of adic spectra. -/
 @[simp]
 theorem presentationLimitPresheafedSpaceComap_base
     (φ : A →+* B) (hφ : Continuous φ)
@@ -281,8 +291,8 @@ theorem presentationLimitPresheafedSpaceComap_base
       spaComapTopHom φ hφ hplus :=
   rfl
 
-/-- The map of structure presheaves underlying `presentationLimitPresheafedSpaceComap` is
-`presentationLimitPresheafComap`. -/
+/-- The map of structure presheaves underlying {name}`presentationLimitPresheafedSpaceComap` is
+{name}`presentationLimitPresheafComap`. -/
 @[simp]
 theorem presentationLimitPresheafedSpaceComap_c
     (φ : A →+* B) (hφ : Continuous φ)
@@ -299,15 +309,19 @@ theorem presentationLimitPresheafedSpaceComap_c
 /-! ### Compatibility with the stalk valuations
 
 The stalk valuations are compared on rational germs, and the comparison only uses one property of
-the map of sections: restricted from a rational open `R(p)` of `Spa(A, A⁺)` to a rational open
-`R(q)` of `Spa(B, B⁺)` inside its preimage, it is the geometric base change `A⟨p⟩ → B⟨q⟩`. The
-argument is therefore carried out for an arbitrary morphism of presheaves
-`c : 𝒪_{Spa A} ⟶ f_* 𝒪_{Spa B}` with this property (`IsBaseChangeOnRational`). It applies to
-`presentationLimitPresheafComap`, and to the transport `presentationLimitPresheafIsoPushforward`
-along an isomorphism, which needs no sheaf condition.
+the map of sections: restricted from a rational open $`R(p)` of $`\operatorname{Spa}(A, A^+)` to a
+rational open $`R(q)` of $`\operatorname{Spa}(B, B^+)` inside its preimage, it is the geometric base
+change $`A\langle p\rangle \to B\langle q\rangle`. The argument is therefore carried out for an
+arbitrary morphism of presheaves
+$`c : \mathcal{O}_{\operatorname{Spa} A} \longrightarrow f_* \mathcal{O}_{\operatorname{Spa} B}`
+with this property ({forward}`TauCeti.ValuationSpectrum.IsBaseChangeOnRational`). It applies to
+{name}`presentationLimitPresheafComap`, and to the transport
+{name}`presentationLimitPresheafIsoPushforward` along an isomorphism, which needs no sheaf
+condition.
 
-Every point `x` of `Spa(B, B⁺)` over a rational open `R(p)` has a rational neighbourhood `R(q)`
-inside the preimage of `R(p)`, so no condition on `φ` beyond continuity is needed. -/
+Every point $`x` of $`\operatorname{Spa}(B, B^+)` over a rational open $`R(p)` has a rational
+neighbourhood $`R(q)` inside the preimage of $`R(p)`, so no condition on $`\varphi` beyond
+continuity is needed. -/
 
 section StalkValuation
 
@@ -320,8 +334,8 @@ variable (φ : A →+* B) (hφ : Continuous φ)
     (TopCat.Presheaf.pushforward _ (spaComapTopHom φ hφ hplus)).obj
       (presentationLimitPresheaf P' Bplus))
 
-/-- The morphism of presheafed spaces of rings with underlying map `spaComapTopHom φ` and map of
-sections `c`, after forgetting the topology on sections. -/
+/-- The morphism of presheafed spaces of rings with underlying map {lean}`spaComapTopHom φ` and map
+of sections {lean}`c`, after forgetting the topology on sections. -/
 private noncomputable def ringPresheafedSpaceHom :
     ({ carrier := TopCat.of ↥(spa Bplus)
        presheaf := presentationLimitPresheafInCommRingCat P' Bplus } :
@@ -349,10 +363,11 @@ private theorem ringPresheafedSpaceHom_c_app (U : (Opens ↥(spa Aplus))ᵒᵖ) 
     Functor.whiskerRight_app]
   simp only [Functor.map_comp, eqToHom_map, Category.assoc, eqToHom_trans_assoc, eqToHom_trans]
 
-/-- The map of sections `c` is the geometric base change on rational opens: for a rational open
-`R(p)` of `Spa(A, A⁺)` and a rational open `R(q)` of `Spa(B, B⁺)` inside its preimage, the
-component of `c` on `R(p)`, restricted to `R(q)`, is the geometric base change `A⟨p⟩ → B⟨q⟩` under
-the rational comparison isomorphisms. -/
+/-- The map of sections {lean}`c` is the geometric base change on rational opens: for a rational
+open $`R(p)` of $`\operatorname{Spa}(A, A^+)` and a rational open $`R(q)` of
+$`\operatorname{Spa}(B, B^+)` inside its preimage, the component of {lean}`c` on $`R(p)`, restricted
+to $`R(q)`, is the geometric base change $`A\langle p\rangle \to B\langle q\rangle` under the
+rational comparison isomorphisms. -/
 private def IsBaseChangeOnRational : Prop :=
   ∀ (p : Presentation P) (hp : IsOpen (Ideal.span (p.num : Set A) : Set A))
     (q : Presentation P') (hq : IsOpen (Ideal.span (q.num : Set B) : Set B))
@@ -369,9 +384,9 @@ private def IsBaseChangeOnRational : Prop :=
 
 variable {φ hφ hplus hAplus hBplus c}
 
-/-- After forgetting topology, the component of `ringPresheafedSpaceHom` on `R(p)`, restricted to a
-rational open `R(q)` inside its preimage, is the geometric base change `A⟨p⟩ → B⟨q⟩`, under the
-rational comparison isomorphisms. -/
+/-- After forgetting topology, the component of {name}`ringPresheafedSpaceHom` on $`R(p)`,
+restricted to a rational open $`R(q)` inside its preimage, is the geometric base change
+$`A\langle p\rangle \to B\langle q\rangle`, under the rational comparison isomorphisms. -/
 private theorem IsBaseChangeOnRational.rationalIsoInCommRingCat_inv_comp_c_app_comp_map
     (hc : IsBaseChangeOnRational φ hφ hplus hAplus hBplus c)
     (p : Presentation P) (hp : IsOpen (Ideal.span (p.num : Set A) : Set A))
@@ -401,9 +416,9 @@ private theorem IsBaseChangeOnRational.rationalIsoInCommRingCat_inv_comp_c_app_c
       (fun k ↦ (TopCommRingCat.isCompleteSeparated.ι ⋙
         forget₂ TopCommRingCat CommRingCat).map k) (hc p hp q hq hpq)
 
-/-- The stalk map of `ringPresheafedSpaceHom` carries the germ of the rational open `R(p)` to the
-germ of a rational open `R(q)` inside its preimage after the geometric base change
-`A⟨p⟩ → B⟨q⟩`. -/
+/-- The stalk map of {name}`ringPresheafedSpaceHom` carries the germ of the rational open $`R(p)` to
+the germ of a rational open $`R(q)` inside its preimage after the geometric base change
+$`A\langle p\rangle \to B\langle q\rangle`. -/
 private theorem IsBaseChangeOnRational.presentationLimitRationalGerm_comp_stalkMap
     (hc : IsBaseChangeOnRational φ hφ hplus hAplus hBplus c)
     (p : Presentation P) (hp : IsOpen (Ideal.span (p.num : Set A) : Set A))
@@ -427,8 +442,8 @@ private theorem IsBaseChangeOnRational.presentationLimitRationalGerm_comp_stalkM
 
 variable (φ hφ hplus c) in
 /-- Forgetting the topology on sections of the morphism of presheafed spaces with underlying map
-`spaComapTopHom φ` and map of sections `c` gives `ringPresheafedSpaceHom`, so the two pull the
-canonical stalk valuation back in the same way. -/
+{lean}`spaComapTopHom φ` and map of sections {lean}`c` gives {name}`ringPresheafedSpaceHom`, so the
+two pull the canonical stalk valuation back in the same way. -/
 private theorem comap_stalkMap_toRingPresheafedSpaceHom (x : spa Bplus) :
     comap ((TauCeti.PreAdicSpace.toRingPresheafedSpaceHom
         ({ base := spaComapTopHom φ hφ hplus, c := c } :
@@ -442,10 +457,10 @@ private theorem comap_stalkMap_toRingPresheafedSpaceHom (x : spa Bplus) :
   -- `ringPresheafedSpaceHom` is built from `c`.
   rfl
 
-/-- **A map of sections that is the base change on rational opens preserves the canonical stalk
-valuations**: through the stalk map at `x`, the morphism of presheafed spaces with underlying map
-`spaComapTopHom φ` and map of sections `c` pulls the stalk valuation at `x` back to the stalk
-valuation at its image. -/
+/-- *A map of sections that is the base change on rational opens preserves the canonical stalk
+valuations*: through the stalk map at {lean}`x`, the morphism of presheafed spaces with underlying
+map {lean}`spaComapTopHom φ` and map of sections {lean}`c` pulls the stalk valuation at {lean}`x`
+back to the stalk valuation at its image. -/
 private theorem IsBaseChangeOnRational.stalkValuation_eq
     (hc : IsBaseChangeOnRational φ hφ hplus hAplus hBplus c) (x : spa Bplus) :
     (presentationLimitPreAdicSpace P Aplus hAplus hP).stalkValuation
@@ -475,7 +490,7 @@ private theorem IsBaseChangeOnRational.stalkValuation_eq
 
 end StalkValuation
 
-/-- `presentationLimitPresheafComap` is the base change on rational opens. -/
+/-- {name}`presentationLimitPresheafComap` is the base change on rational opens. -/
 private theorem isBaseChangeOnRational_presentationLimitPresheafComap
     (φ : A →+* B) (hφ : Continuous φ)
     (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
@@ -529,8 +544,8 @@ noncomputable def presentationLimitPreAdicSpaceComap
     presentationLimitPresheafedSpaceComap_stalkValuation φ hφ hplus hAplus hBplus
       hP hP' hsheaf x
 
-/-- The morphism of presheafed spaces underlying `presentationLimitPreAdicSpaceComap` is
-`presentationLimitPresheafedSpaceComap`. -/
+/-- The morphism of presheafed spaces underlying {name}`presentationLimitPreAdicSpaceComap` is
+{name}`presentationLimitPresheafedSpaceComap`. -/
 @[simp]
 theorem presentationLimitPreAdicSpaceComap_toHom
     (φ : A →+* B) (hφ : Continuous φ)
@@ -544,8 +559,8 @@ theorem presentationLimitPreAdicSpaceComap_toHom
       presentationLimitPresheafedSpaceComap φ hφ hplus hAplus hBplus hP hP' hsheaf := by
   rw [presentationLimitPreAdicSpaceComap]
 
-/-- On points, the morphism `Spa(φ)` of adic spectra induced by `φ` is pullback of valuations
-along `φ`. -/
+/-- On points, the morphism $`\operatorname{Spa}(\varphi)` of adic spectra induced by {lean}`φ` is
+pullback of valuations along {lean}`φ`. -/
 theorem presentationLimitPreAdicSpaceComap_base_val
     (φ : A →+* B) (hφ : Continuous φ)
     (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
@@ -560,10 +575,11 @@ theorem presentationLimitPreAdicSpaceComap_base_val
   rw [presentationLimitPreAdicSpaceComap_toHom, presentationLimitPresheafedSpaceComap_base]
   exact spaComap_val φ hφ Aplus Bplus hplus x
 
-/-- **The stalk maps on rational germs.** Let `R(p)` be a rational open of `Spa(A, A⁺)` and `R(q)` a
-rational open of `Spa(B, B⁺)` inside its preimage. At a point `x` of `R(q)`, the stalk map of the
-morphism induced by `φ` carries the germ of an element of `A⟨p⟩` to the germ of its image under the
-geometric base change `A⟨p⟩ → B⟨q⟩`. -/
+/-- *The stalk maps on rational germs.* Let $`R(p)` be a rational open of
+$`\operatorname{Spa}(A, A^+)` and $`R(q)` a rational open of $`\operatorname{Spa}(B, B^+)` inside
+its preimage. At a point {lean}`x` of $`R(q)`, the stalk map of the morphism induced by {lean}`φ`
+carries the germ of an element of $`A\langle p\rangle` to the germ of its image under the geometric
+base change $`A\langle p\rangle \to B\langle q\rangle`. -/
 theorem presentationLimitRationalGerm_comp_stalkMap_presentationLimitPreAdicSpaceComap
     (φ : A →+* B) (hφ : Continuous φ)
     (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
@@ -595,7 +611,9 @@ theorem presentationLimitRationalGerm_comp_stalkMap_presentationLimitPreAdicSpac
 
 /-! ### Functoriality -/
 
-/-- `presentationLimitPreAdicSpaceComap` depends on `(φ, hφ, hplus)` only through `φ`. -/
+/-- {name}`presentationLimitPreAdicSpaceComap` depends on
+$`(\varphi, \mathrm{h}\varphi, \mathrm{hplus})` only through $`\varphi`.
+-/
 theorem presentationLimitPreAdicSpaceComap_congr
     {φ₁ φ₂ : A →+* B} (h : φ₁ = φ₂)
     (hφ₁ : Continuous φ₁) (hφ₂ : Continuous φ₂)
@@ -610,7 +628,7 @@ theorem presentationLimitPreAdicSpaceComap_congr
   subst h
   rfl
 
-/-- **The identity of `A` induces the identity morphism** of `Spa(A, A⁺)`. -/
+/-- *The identity of {lean}`A` induces the identity morphism* of $`\operatorname{Spa}(A, A^+)`. -/
 @[simp]
 theorem presentationLimitPreAdicSpaceComap_id (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
     (hP : P.ringOfDefinition ≤ Aplus)
@@ -628,9 +646,11 @@ section Comp
 variable {C : Type v} [CommRing C] [TopologicalSpace C] [IsTopologicalRing C]
   {P'' : PairOfDefinition C} {Cplus : Subring C}
 
-/-- **The morphisms are contravariantly functorial**: for continuous homomorphisms
-`φ : A → B` and `ψ : B → C` of Huber rings, the morphism `Spa(C, C⁺) ⟶ Spa(A, A⁺)` induced by
-`ψ ∘ φ` is the morphism induced by `ψ` followed by the morphism induced by `φ`. -/
+/-- *The morphisms are contravariantly functorial*: for continuous homomorphisms
+$`\varphi : A \to B` and $`\psi : B \to C` of Huber rings, the morphism
+$`\operatorname{Spa}(C, C^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by
+$`\psi \circ \varphi` is the morphism induced by {lean}`ψ` followed by the morphism induced by
+{lean}`φ`. -/
 theorem presentationLimitPreAdicSpaceComap_comp
     (φ : A →+* B) (hφ : Continuous φ)
     (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus)
@@ -660,10 +680,11 @@ end Comp
 
 /-! ### Isomorphisms
 
-Mutually inverse continuous ring homomorphisms `φ : A → B` and `ψ : B → A` carrying the plus rings
-into each other induce an isomorphism `Spa(B, B⁺) ≅ Spa(A, A⁺)` of pre-adic spaces. Its map of
-sections is the transport `presentationLimitPresheafIsoPushforward`, so unlike
-`presentationLimitPreAdicSpaceComap` it needs no sheaf condition on either side. -/
+Mutually inverse continuous ring homomorphisms $`\varphi : A \to B` and $`\psi : B \to A` carrying
+the plus rings into each other induce an isomorphism
+$`\operatorname{Spa}(B, B^+) \cong \operatorname{Spa}(A, A^+)` of pre-adic spaces. Its map of
+sections is the transport {name}`presentationLimitPresheafIsoPushforward`, so unlike
+{forward}`presentationLimitPreAdicSpaceComap` it needs no sheaf condition on either side. -/
 
 section Iso
 
@@ -704,9 +725,9 @@ private theorem isBaseChangeOnRational_presentationLimitPresheafIsoPushforward :
       Presentation.toCompletionLocTopHom_comp_mapHom,
       Presentation.toCompletionLocTopHom_comp_mapHomOfSubset]
 
-/-- The morphism of pre-adic spaces underlying `presentationLimitPreAdicSpaceComapIso`: the map of
-adic spectra induced by `φ`, with the transport of the structure presheaf along `φ` and `ψ` on
-sections. -/
+/-- The morphism of pre-adic spaces underlying {forward}`presentationLimitPreAdicSpaceComapIso`: the
+map of adic spectra induced by {lean}`φ`, with the transport of the structure presheaf along
+{lean}`φ` and {lean}`ψ` on sections. -/
 private noncomputable def presentationLimitPreAdicSpaceComapIsoHom :
     presentationLimitPreAdicSpace P' Bplus hBplus hP' ⟶
       presentationLimitPreAdicSpace P Aplus hAplus hP where
@@ -718,9 +739,9 @@ private noncomputable def presentationLimitPreAdicSpaceComapIsoHom :
     (isBaseChangeOnRational_presentationLimitPresheafIsoPushforward φ hφ hplus ψ hψ hψφ hφψ hplus'
       hAplus hBplus).stalkValuation_eq hP hP' x
 
-/-- The underlying morphism of presheafed spaces of `presentationLimitPreAdicSpaceComapIsoHom` is
-an isomorphism: its map of spaces is the homeomorphism `spaComapTopIso` and its map of sections is
-the transport isomorphism. -/
+/-- The underlying morphism of presheafed spaces of {name}`presentationLimitPreAdicSpaceComapIsoHom`
+is an isomorphism: its map of spaces is the homeomorphism {name}`spaComapTopIso` and its map of
+sections is the transport isomorphism. -/
 private theorem isIso_presentationLimitPreAdicSpaceComapIsoHom_toHom :
     IsIso (X := (presentationLimitPreAdicSpace P' Bplus hBplus hP').toPresheafedSpace)
       (Y := (presentationLimitPreAdicSpace P Aplus hAplus hP).toPresheafedSpace)
@@ -738,16 +759,17 @@ private theorem isIso_presentationLimitPreAdicSpaceComapIsoHom_toHom :
     hφ hplus ψ hψ hψφ hφψ hplus')
   exact PresheafedSpace.isIso_of_components f
 
-/-- **An isomorphism of Huber pairs induces an isomorphism of pre-adic spaces.** Let `φ : A → B`
-and `ψ : B → A` be mutually inverse continuous ring homomorphisms carrying `A⁺` into `B⁺` and `B⁺`
-into `A⁺`, where the plus rings consist of power-bounded elements and contain the rings of
-definition of the pairs of definition `P` and `P'`. Then `Spa(B, B⁺)` and `Spa(A, A⁺)` are
-isomorphic in `𝒱^pre`: on points the isomorphism is the map `v ↦ v ∘ φ` of adic spectra
-(`presentationLimitPreAdicSpaceComapIso_hom_base`), on sections it is the transport
-`presentationLimitPresheafIsoPushforward` (`presentationLimitPreAdicSpaceComapIso_hom_toHom`), and
-it matches the stalk valuations. No sheaf condition is assumed. The two pairs of definition are
-arbitrary; for `φ = ψ = id` this compares the pre-adic spaces of two pairs of definition of one
-Huber ring. -/
+/-- *An isomorphism of Huber pairs induces an isomorphism of pre-adic spaces.* Let
+$`\varphi : A \to B` and $`\psi : B \to A` be mutually inverse continuous ring homomorphisms
+carrying $`A^+` into $`B^+` and $`B^+` into $`A^+`, where the plus rings consist of power-bounded
+elements and contain the rings of definition of the pairs of definition {lean}`P` and {lean}`P'`.
+Then $`\operatorname{Spa}(B, B^+)` and $`\operatorname{Spa}(A, A^+)` are isomorphic in
+$`\mathcal{V}^{\mathrm{pre}}`: on points the isomorphism is the map $`v \mapsto v \circ \varphi` of
+adic spectra ({forward}`presentationLimitPreAdicSpaceComapIso_hom_base`), on sections it is the
+transport {name}`presentationLimitPresheafIsoPushforward`
+({forward}`presentationLimitPreAdicSpaceComapIso_hom_toHom`), and it matches the stalk valuations.
+No sheaf condition is assumed. The two pairs of definition are arbitrary; for $`\varphi = \psi = id`
+this compares the pre-adic spaces of two pairs of definition of one Huber ring. -/
 noncomputable def presentationLimitPreAdicSpaceComapIso :
     presentationLimitPreAdicSpace P' Bplus hBplus hP' ≅
       presentationLimitPreAdicSpace P Aplus hAplus hP :=
@@ -758,16 +780,16 @@ noncomputable def presentationLimitPreAdicSpaceComapIso :
   asIso (presentationLimitPreAdicSpaceComapIsoHom φ hφ hplus ψ hψ hψφ hφψ hplus' hAplus hBplus hP
     hP')
 
-/-- On points, `presentationLimitPreAdicSpaceComapIso` is the map of adic spectra induced by
-`φ`. -/
+/-- On points, {name}`presentationLimitPreAdicSpaceComapIso` is the map of adic spectra induced by
+{lean}`φ`. -/
 @[simp]
 theorem presentationLimitPreAdicSpaceComapIso_hom_base :
     (presentationLimitPreAdicSpaceComapIso φ hφ hplus ψ hψ hψφ hφψ hplus' hAplus hBplus hP
       hP').hom.base = spaComapTopHom φ hφ hplus :=
   (rfl)
 
-/-- On points, the inverse of `presentationLimitPreAdicSpaceComapIso` is the map of adic spectra
-induced by `ψ`. -/
+/-- On points, the inverse of {name}`presentationLimitPreAdicSpaceComapIso` is the map of adic
+spectra induced by {lean}`ψ`. -/
 @[simp]
 theorem presentationLimitPreAdicSpaceComapIso_inv_base :
     (presentationLimitPreAdicSpaceComapIso φ hφ hplus ψ hψ hψφ hφψ hplus' hAplus hBplus hP
@@ -781,10 +803,10 @@ theorem presentationLimitPreAdicSpaceComapIso_inv_base :
   rw [← spaComapTopIso_inv φ hφ hplus ψ hψ hψφ hφψ hplus', ← h, Functor.mapIso_inv,
     PreAdicSpace.forgetToTop_map]
 
-/-- The underlying morphism of presheafed spaces of `presentationLimitPreAdicSpaceComapIso` is the
-map of adic spectra induced by `φ` on points, with the transport
-`presentationLimitPresheafIsoPushforward` of the structure presheaf along `φ` and `ψ` on
-sections. -/
+/-- The underlying morphism of presheafed spaces of {name}`presentationLimitPreAdicSpaceComapIso` is
+the map of adic spectra induced by {lean}`φ` on points, with the transport
+{name}`presentationLimitPresheafIsoPushforward` of the structure presheaf along {lean}`φ` and
+{lean}`ψ` on sections. -/
 theorem presentationLimitPreAdicSpaceComapIso_hom_toHom :
     (presentationLimitPreAdicSpaceComapIso φ hφ hplus ψ hψ hψφ hφψ hplus' hAplus hBplus hP
       hP').hom.toHom =

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.RationalOpen
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Pair
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Adic
 
+set_option doc.verso true
+
 /-!
 # Complete models of affinoid pre-adic spaces
 
@@ -19,7 +21,7 @@ maps of complete Huber pairs, even when the original affinoid presentation was i
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Remarks 8.4 and 8.8.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Remarks 8.4 and 8.8.
 -/
 
 public section

@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.BaseChange
 import TauCeti.AlgebraicGeometry.Descent.MorphismProperty
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogenies of abelian varieties
@@ -17,23 +20,29 @@ An isogeny of abelian varieties is a homomorphism whose underlying scheme morphi
 surjective. This definition works over an arbitrary field: it does not impose separability, so it
 includes inseparable isogenies in positive characteristic.
 
-Rather than duplicate Mathlib's two scheme-morphism properties, `AbelianVariety.isogenies K` is
-their infimum pulled back along `AbelianVariety.Hom.toSchemeFunctor`. Consequently identities,
-composites, and morphisms isomorphic to isogenies are handled by Mathlib's generic
-`MorphismProperty` API. The abbreviation `AbelianVariety.IsIsogeny f` gives the usual predicate on
-a homomorphism.
+Rather than duplicate Mathlib's two scheme-morphism properties,
+{forward}`TauCeti.AlgebraicGeometry.AbelianVariety.isogenies` applied to $`K` is their infimum
+pulled back along
+{name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toSchemeFunctor)}`AbelianVariety.Hom.toSchemeFunctor`.
+Consequently identities, composites, and morphisms isomorphic to isogenies are handled by Mathlib's
+generic {name}`CategoryTheory.MorphismProperty` API. The abbreviation
+{forward}`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny` applied to $`f` gives the usual
+predicate on a homomorphism.
 
 ## Main results
 
-* `AbelianVariety.IsIsogeny.comp` composes isogenies;
-* `AbelianVariety.isIsogeny_baseChange_iff` shows that field extension preserves and reflects
-  isogenies;
-* `AbelianVariety.isIsogeny_mulBy_neg_one` supplies the multiplication-by-negative-one isogeny.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.comp)}`AbelianVariety.IsIsogeny.comp`
+  composes isogenies;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_baseChange_iff)}`AbelianVariety.isIsogeny_baseChange_iff`
+  shows that field extension preserves and reflects isogenies;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_mulBy_neg_one)}`AbelianVariety.isIsogeny_mulBy_neg_one`
+  supplies the multiplication-by-negative-one isogeny.
 
-That multiplication by every nonzero integer `n` is an isogeny requires torsion theory that is
-not formalized here, and is not asserted. No external formalization is vendored. The definition
-and closure proofs reuse Mathlib's `AlgebraicGeometry.IsFinite` and `AlgebraicGeometry.Surjective`
-morphism properties, including their stability under composition, isomorphism, and base change.
+That multiplication by every nonzero integer $`n` is an isogeny requires torsion theory that is not
+formalized here, and is not asserted. No external formalization is vendored. The definition and
+closure proofs reuse Mathlib's {name}`AlgebraicGeometry.IsFinite` and
+{name}`AlgebraicGeometry.Surjective` morphism properties, including their stability under
+composition, isomorphism, and base change.
 -/
 
 public section
@@ -52,7 +61,7 @@ variable {K : Type u} [Field K]
 
 noncomputable section
 
-/-- The morphism property of being an isogeny of abelian varieties over `K`: the underlying
+/-- The morphism property of being an isogeny of abelian varieties over {lean}`K`: the underlying
 scheme morphism is finite and surjective. -/
 def isogenies (K : Type u) [Field K] : MorphismProperty (AbelianVariety K) :=
   (@IsFinite ⊓ @Surjective : MorphismProperty Scheme).inverseImage Hom.toSchemeFunctor
@@ -124,7 +133,7 @@ end IsIsogeny
 
 /-- A homomorphism of abelian varieties is an isogeny exactly when its base change along a field
 extension is an isogeny. Finiteness descends by
-`IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`. -/
+{name}`IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`. -/
 @[simp high]
 lemma isIsogeny_baseChange_iff {A B : AbelianVariety K} (f : A ⟶ B)
     (L : Type u) [Field L] [Algebra K L] : IsIsogeny (Hom.baseChange f L) ↔ IsIsogeny f := by

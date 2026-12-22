@@ -8,35 +8,48 @@ module
 public import TauCeti.AlgebraicGeometry.AbelianVariety.MorphismGroup
 public import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of abelian-variety homomorphisms
 
 The point-group comparison is adapted from Axel Delaval, Jie Xu, and Shitan Xu's Jacobian library,
-release `baef7723da528551b7d2f93bd9a9a53303b04dbc`,
-`Jacobian/AlgebraicGeometry/BaseChange/GroupPoints.lean`, declarations
-`AlgebraicGeometry.baseChangeHomMulEquiv` and `AlgebraicGeometry.baseChangeHomMulEquiv_postcomp`.
-It reuses the general group-scheme equivalence on Tau Ceti's native abelian-variety carrier.
+release baef7723da528551b7d2f93bd9a9a53303b04dbc, the file
+Jacobian/AlgebraicGeometry/BaseChange/GroupPoints.lean, declarations the source's
+AlgebraicGeometry.baseChangeHomMulEquiv and the source's
+AlgebraicGeometry.baseChangeHomMulEquiv\_postcomp. It reuses the general group-scheme equivalence on
+Tau Ceti's native abelian-variety carrier.
 
-This file makes extension of the base field functorial on abelian varieties. For a field
-extension `K → L`, pullback from schemes over `Spec K` to schemes over `Spec L` carries an
-abelian-variety homomorphism `A ⟶ B` to a homomorphism `A.baseChange L ⟶ B.baseChange L`.
-These maps assemble into `AbelianVariety.baseChangeFunctor`.
+This file makes extension of the base field functorial on abelian varieties. For a field extension
+$`K \to L`, pullback from schemes over $`\operatorname{Spec} K` to schemes over
+$`\operatorname{Spec} L` carries an abelian-variety homomorphism $`A \longrightarrow B` to a
+homomorphism $`\operatorname{baseChange}(A, L) \longrightarrow \operatorname{baseChange}(B, L)`.
+These maps assemble into
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.baseChangeFunctor)}`AbelianVariety.baseChangeFunctor`.
 
 Base change also respects the pointwise group law on homomorphisms of
-`TauCeti.AlgebraicGeometry.AbelianVariety.MorphismGroup`:
-`AbelianVariety.Hom.baseChangeMonoidHom` bundles it as a homomorphism
-`(A ⟶ B) →* (A.baseChange L ⟶ B.baseChange L)` of the homomorphism groups, with
-`AbelianVariety.Hom.baseChange_one`, `baseChange_mul`, `baseChange_inv`, `baseChange_div` and
-`baseChange_zpow` its unbundled forms.
+{module}`TauCeti.AlgebraicGeometry.AbelianVariety.MorphismGroup`:
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.baseChangeMonoidHom)}`AbelianVariety.Hom.baseChangeMonoidHom`
+bundles it as a homomorphism from $`A \longrightarrow B` to
+$`\operatorname{baseChange}(A, L) \longrightarrow \operatorname{baseChange}(B, L)` of the
+homomorphism groups, with
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.baseChange_one)}`AbelianVariety.Hom.baseChange_one`,
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.baseChange_mul)}`baseChange_mul`,
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.baseChange_inv)}`baseChange_inv`,
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.baseChange_div)}`baseChange_div` and
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.baseChange_zpow)}`baseChange_zpow`
+its unbundled forms.
 
 This lets base-change comparisons of abelian varieties be stated as isomorphisms of abelian
 varieties, not merely as isomorphisms of their underlying schemes.
 
-No external mathematics is vendored. The implementation uses Mathlib's lax monoidal pullback
-functor on `Over` categories, whose action on group objects proves that the pulled-back morphism
-preserves the unit and multiplication, together with Mathlib's multiplicativity of a monoidal
-functor on morphisms into a monoid object (`CategoryTheory.Functor.map_mul`).
+No external mathematics is vendored. The implementation uses Mathlib's lax monoidal pullback functor
+on {name (full := CategoryTheory.Over)}`Over` categories, whose action on group objects proves that
+the pulled-back morphism preserves the unit and multiplication, together with Mathlib's
+multiplicativity of a monoidal functor on morphisms into a monoid object
+({name}`CategoryTheory.Functor.map_mul`).
 -/
 
 public section
@@ -58,7 +71,7 @@ noncomputable section
 
 /-- Base change of a homomorphism of abelian varieties along a field extension.
 
-This is the morphism obtained by applying pullback in the appropriate `Over` category. The
+This is the morphism obtained by applying pullback in the appropriate {name}`Over` category. The
 monoidal structure on pullback ensures that it is again a group-scheme homomorphism. -/
 noncomputable def Hom.baseChange {A B : AbelianVariety K} (f : A ⟶ B)
     (L : Type u) [Field L] [Algebra K L] : A.baseChange L ⟶ B.baseChange L := by
@@ -87,8 +100,8 @@ lemma forget₂Grp_map_baseChange {A B : AbelianVariety K} (f : A ⟶ B)
   -- also agree only up to this unfolding, so no rewrite lemma can replace `rfl` here.
   rfl
 
-/-- The underlying morphism over `Spec L` of a base-changed homomorphism is the pullback of its
-underlying morphism over `Spec K`. -/
+/-- The underlying morphism over $`\operatorname{Spec} L` of a base-changed homomorphism is the
+pullback of its underlying morphism over $`\operatorname{Spec} K`. -/
 @[simp]
 lemma Hom.toOverHom_baseChange {A B : AbelianVariety K} (f : A ⟶ B)
     (L : Type u) [Field L] [Algebra K L] :
@@ -107,7 +120,7 @@ lemma Hom.toOverHom_baseChange {A B : AbelianVariety K} (f : A ⟶ B)
   rfl
 
 /-- The underlying scheme morphism of a base-changed homomorphism is the left component of the
-pulled-back morphism in the `Over` category. -/
+pulled-back morphism in the {name}`Over` category. -/
 @[simp]
 lemma Hom.toSchemeHom_baseChange {A B : AbelianVariety K} (f : A ⟶ B)
     (L : Type u) [Field L] [Algebra K L] :
@@ -206,8 +219,8 @@ lemma Hom.baseChange_comp {A B C : AbelianVariety K} (f : A ⟶ B) (g : B ⟶ C)
 
 /-- Extension of the base field defines a functor between the categories of abelian varieties.
 
-Its action is characterized by `AbelianVariety.baseChangeFunctor_obj` and
-`AbelianVariety.baseChangeFunctor_map`. -/
+Its action is characterized by {forward}`AbelianVariety.baseChangeFunctor_obj` and
+{forward}`AbelianVariety.baseChangeFunctor_map`. -/
 noncomputable def baseChangeFunctor (L : Type u) [Field L] [Algebra K L] :
     AbelianVariety K ⥤ AbelianVariety L where
   obj A := A.baseChange L
@@ -227,21 +240,22 @@ lemma baseChangeFunctor_map {A B : AbelianVariety K} (L : Type u) [Field L] [Alg
         eqToHom (baseChangeFunctor_obj L B).symm :=
   (rfl)
 
-/-! ### Compatibility with the pointwise group law
+/-! ## Compatibility with the pointwise group law
 
 Base change is a homomorphism for the pointwise group law of
-`TauCeti.AlgebraicGeometry.AbelianVariety.MorphismGroup`, not merely a functor. The two
-instances below say that the transport isomorphism `eqToHom (baseChange_toOver A L)` between the
-group scheme underlying `A.baseChange L` and the pullback of the one underlying `A` is an
+{module}`TauCeti.AlgebraicGeometry.AbelianVariety.MorphismGroup`, not merely a functor. The two
+instances below say that the transport isomorphism, {name}`eqToHom` applied to
+{name}`AbelianVariety.baseChange_toOver` at $`A` and $`L`, between the group scheme underlying
+$`\operatorname{baseChange}(A, L)` and the pullback of the one underlying $`A` is an
 isomorphism of monoid objects. Together with Mathlib's multiplicativity of a monoidal functor on
 morphisms into a monoid object they give the two lemmas that follow, and they let a morphism into
-the pullback of `A` be read as a homomorphism into `A.baseChange L`. -/
+the pullback of $`A` be read as a homomorphism into $`\operatorname{baseChange}(A, L)`. -/
 
 open scoped Hom
 
-/-- The transport isomorphism identifying the group scheme underlying `A.baseChange L` with the
-pullback of the group scheme underlying `A` preserves the unit and the multiplication: by
-construction, those of the base change *are* the pulled-back ones. -/
+/-- The transport isomorphism identifying the group scheme underlying {lean}`A.baseChange L` with
+the pullback of the group scheme underlying {lean}`A` preserves the unit and the multiplication: by
+construction, those of the base change _are_ the pulled-back ones. -/
 instance isMonHom_eqToHom_baseChange_toOver (A : AbelianVariety K) (L : Type u) [Field L]
     [Algebra K L] :
     IsMonHom (eqToHom (baseChange_toOver A L)) where
@@ -326,7 +340,7 @@ def baseChangePointMulEquiv (A : AbelianVariety K) (L : Type u) [Field L] [Algeb
       (Spec.map (CommRingCat.ofHom (algebraMap K L))) (Grp.mk A.toOver) T)
 
 /-- The point comparison is the pullback-adjunction equivalence after transport to the
-underlying pullback over `Spec L`. -/
+underlying pullback over $`\operatorname{Spec} L`. -/
 lemma baseChangePointMulEquiv_apply (A : AbelianVariety K)
     (L : Type u) [Field L] [Algebra K L] (T : Over (Spec (.of L)))
     (p : T ⟶ (A.baseChange L).toOver) :

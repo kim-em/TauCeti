@@ -8,50 +8,59 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Hom
 
 import Mathlib.RingTheory.Valuation.Integers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral sections `𝒪_X⁺` of a pre-adic space
+# The integral sections $`\mathcal{O}_X^+` of a pre-adic space
 
-Every point `x` of a pre-adic space `X` carries the stalk valuation `v_x` on `𝒪_{X,x}`. Following
-Wedhorn, the *integral sections* over an open `U ⊆ X` are
+Every point $`x` of a pre-adic space $`X` carries the stalk valuation $`v_x` on
+$`\mathcal{O}_{X,x}`. Following Wedhorn, the _integral sections_ over an open $`U \subseteq X` are
 
-```text
+```
 𝒪_X⁺(U) = { f ∈ 𝒪_X(U) : v_x(f_x) ≤ 1 for every x ∈ U },
 ```
 
-where `f_x` is the germ of `f` at `x`. This file defines `𝒪_X⁺(U)` as a subring of `𝒪_X(U)` and
-shows that it is functorial in the category `𝒱^pre` of pre-adic spaces: restriction maps carry
-`𝒪_X⁺(U)` into `𝒪_X⁺(V)` for `V ⊆ U`, which packages `𝒪_X⁺` as a presheaf of commutative rings
-with a monomorphism `𝒪_X⁺ ⟶ 𝒪_X`, and for a morphism `f : X ⟶ Y` the map on sections
-`𝒪_Y(V) → 𝒪_X(f⁻¹V)` carries `𝒪_Y⁺(V)` into `𝒪_X⁺(f⁻¹V)`. Over an open `V` contained in the image
-of `f` the preimage of `𝒪_X⁺(f⁻¹V)` is exactly `𝒪_Y⁺(V)`; this applies to every isomorphism and
-to every open immersion over its image. So the plus subrings are determined by the stalk
-valuations, and a morphism of `𝒱^pre` which is an isomorphism, or an open immersion, identifies
-them.
+where $`f_x` is the germ of $`f` at $`x`. This file defines $`\mathcal{O}_X^+(U)` as a subring of
+$`\mathcal{O}_X(U)` and shows that it is functorial in the category $`\mathcal{V}^{\mathrm{pre}}` of
+pre-adic spaces: restriction maps carry $`\mathcal{O}_X^+(U)` into $`\mathcal{O}_X^+(V)` for
+$`V \subseteq U`, which packages $`\mathcal{O}_X^+` as a presheaf of commutative rings with a
+monomorphism $`\mathcal{O}_X^+ \longrightarrow \mathcal{O}_X`, and for a morphism
+$`f : X \longrightarrow Y` the map on sections $`\mathcal{O}_Y(V) \to \mathcal{O}_X(f^{-1}V)`
+carries $`\mathcal{O}_Y^+(V)` into $`\mathcal{O}_X^+(f^{-1}V)`. Over an open $`V` contained in the
+image of $`f` the preimage of $`\mathcal{O}_X^+(f^{-1}V)` is exactly $`\mathcal{O}_Y^+(V)`; this
+applies to every isomorphism and to every open immersion over its image. So the plus subrings are
+determined by the stalk valuations, and a morphism of $`\mathcal{V}^{\mathrm{pre}}` which is an
+isomorphism, or an open immersion, identifies them.
 
-For the pre-adic space `Spa(A, A⁺)` of a Huber pair, `𝒪_X⁺(U)` is the plus subring
-`TauCeti.ValuationSpectrum.presentationLimitPlusSubring`
-(`Spa/StructurePresheaf/Plus/PreAdicSpace.lean`).
+For the pre-adic space $`\operatorname{Spa}(A, A^+)` of a Huber pair, $`\mathcal{O}_X^+(U)` is the
+plus subring
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Plus.Basic")}`TauCeti.ValuationSpectrum.presentationLimitPlusSubring`
+({module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Plus.PreAdicSpace`).
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.plusSubring`: the subring `𝒪_X⁺(U)` of `𝒪_X(U)`.
-* `TauCeti.PreAdicSpace.plusPresheaf`: `𝒪_X⁺` as a presheaf of commutative rings on `X`.
-* `TauCeti.PreAdicSpace.plusPresheafι`: the inclusion `𝒪_X⁺ ⟶ 𝒪_X`, a monomorphism.
+* {forward}`TauCeti.PreAdicSpace.plusSubring`: the subring $`\mathcal{O}_X^+(U)` of
+  $`\mathcal{O}_X(U)`.
+* {forward}`TauCeti.PreAdicSpace.plusPresheaf`: $`\mathcal{O}_X^+` as a presheaf of commutative
+  rings on $`X`.
+* {forward}`TauCeti.PreAdicSpace.plusPresheafι`: the inclusion
+  $`\mathcal{O}_X^+ \longrightarrow \mathcal{O}_X`, a monomorphism.
 
 ## Main results
 
-* `TauCeti.PreAdicSpace.mem_plusSubring_iff`: a section lies in `𝒪_X⁺(U)` exactly when its germ at
-  every point of `U` is sub-unit for the stalk valuation.
-* `TauCeti.PreAdicSpace.plusSubring_le_comap`: restriction preserves integral sections.
-* `TauCeti.PreAdicSpace.Hom.plusSubring_le_comap`: morphisms of pre-adic spaces preserve integral
-  sections.
-* `TauCeti.PreAdicSpace.Hom.comap_plusSubring_of_subset_range`: over an open in the image of a
-  morphism, a section is integral exactly when its pullback is.
+* {forward}`TauCeti.PreAdicSpace.mem_plusSubring_iff`: a section lies in $`\mathcal{O}_X^+(U)`
+  exactly when its germ at every point of $`U` is sub-unit for the stalk valuation.
+* {forward}`TauCeti.PreAdicSpace.plusSubring_le_comap`: restriction preserves integral sections.
+* {forward}`TauCeti.PreAdicSpace.Hom.plusSubring_le_comap`: morphisms of pre-adic spaces preserve
+  integral sections.
+* {forward}`TauCeti.PreAdicSpace.Hom.comap_plusSubring_of_subset_range`: over an open in the image
+  of a morphism, a section is integral exactly when its pullback is.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1.
 -/
 
 public section
@@ -66,9 +75,10 @@ namespace PreAdicSpace
 
 variable (X : PreAdicSpace.{u})
 
-/-- **The integral sections `𝒪_X⁺(U)`** of a pre-adic space over an open `U`: the sections whose
-germ at every point `x ∈ U` is sub-unit for the stalk valuation `v_x`. It is the intersection over
-`x ∈ U` of the preimages, under the germ maps, of the valuation rings of the stalk valuations. -/
+/-- *The integral sections $`\mathcal{O}_X^+(U)`* of a pre-adic space over an open {lean}`U`: the
+sections whose germ at every point $`x \in U` is sub-unit for the stalk valuation $`v_x`. It is the
+intersection over $`x \in U` of the preimages, under the germ maps, of the valuation rings of the
+stalk valuations. -/
 noncomputable def plusSubring (U : Opens X) :
     Subring (X.toRingPresheafedSpace.presheaf.obj (op U)) :=
   ⨅ x : U, (X.stalkValuation x.val).valuation.integer.comap
@@ -76,8 +86,8 @@ noncomputable def plusSubring (U : Opens X) :
 
 variable {X}
 
-/-- **Membership in `𝒪_X⁺(U)`**: a section over `U` is integral exactly when its germ at every
-point `x ∈ U` is sub-unit for the stalk valuation at `x`. -/
+/-- *Membership in $`\mathcal{O}_X^+(U)`*: a section over {lean}`U` is integral exactly when its
+germ at every point $`x \in U` is sub-unit for the stalk valuation at $`x`. -/
 @[simp]
 theorem mem_plusSubring_iff {U : Opens X} {f : X.toRingPresheafedSpace.presheaf.obj (op U)} :
     f ∈ X.plusSubring U ↔ ∀ (x : X) (hx : x ∈ U),
@@ -88,8 +98,9 @@ theorem mem_plusSubring_iff {U : Opens X} {f : X.toRingPresheafedSpace.presheaf.
   rw [Subring.mem_comap, Valuation.mem_integer_iff, ← map_one (X.stalkValuation x).valuation,
     ValuationSpectrum.valuation_le_iff]
 
-/-- **Restriction preserves integral sections**: for opens `V ⊆ U`, the restriction map
-`𝒪_X(U) → 𝒪_X(V)` carries `𝒪_X⁺(U)` into `𝒪_X⁺(V)`. -/
+/-- *Restriction preserves integral sections*: for opens $`V \subseteq U`, the restriction map
+$`\mathcal{O}_X(U) \to \mathcal{O}_X(V)` carries $`\mathcal{O}_X^+(U)` into $`\mathcal{O}_X^+(V)`.
+-/
 theorem plusSubring_le_comap {U V : Opens X} (i : V ⟶ U) :
     X.plusSubring U ≤ (X.plusSubring V).comap (X.toRingPresheafedSpace.presheaf.map i.op).hom := by
   intro f hf
@@ -105,9 +116,9 @@ theorem plusSubring_le_comap {U V : Opens X} (i : V ⟶ U) :
 /-! ### The presheaf of integral sections -/
 
 variable (X) in
-/-- **The presheaf of integral sections `𝒪_X⁺`** of a pre-adic space: the presheaf of commutative
-rings whose sections over `U` are the subring `𝒪_X⁺(U)` of `𝒪_X(U)`, with the restriction maps of
-`𝒪_X`. -/
+/-- *The presheaf of integral sections $`\mathcal{O}_X^+`* of a pre-adic space: the presheaf of
+commutative rings whose sections over $`U` are the subring $`\mathcal{O}_X^+(U)` of
+$`\mathcal{O}_X(U)`, with the restriction maps of $`\mathcal{O}_X`. -/
 noncomputable def plusPresheaf : X.toTopCat.Presheaf CommRingCat.{u} where
   obj U := CommRingCat.of (X.plusSubring U.unop)
   map i := CommRingCat.ofHom
@@ -122,14 +133,15 @@ noncomputable def plusPresheaf : X.toTopCat.Presheaf CommRingCat.{u} where
     RingHom.congr_fun (congrArg CommRingCat.Hom.hom
       (X.toRingPresheafedSpace.presheaf.map_comp i j)) f.val
 
-/-- The sections of `𝒪_X⁺` over `U` are the subring `𝒪_X⁺(U)`. -/
+/-- The sections of $`\mathcal{O}_X^+` over {lean}`U` are the subring $`\mathcal{O}_X^+(U)`. -/
 @[simp]
 theorem plusPresheaf_obj (U : (Opens X)ᵒᵖ) :
     X.plusPresheaf.obj U = CommRingCat.of (X.plusSubring U.unop) := by
   rfl
 
-/-- The restriction maps of `𝒪_X⁺` are those of `𝒪_X`, restricted to the integral sections. The
-equality transports account for the evaluation theorem `plusPresheaf_obj`. -/
+/-- The restriction maps of $`\mathcal{O}_X^+` are those of $`\mathcal{O}_X`, restricted to the
+integral sections. The equality transports account for the evaluation theorem
+{name}`plusPresheaf_obj`. -/
 @[simp]
 theorem plusPresheaf_map {U V : (Opens X)ᵒᵖ} (i : U ⟶ V) :
     X.plusPresheaf.map i ≫ eqToHom (plusPresheaf_obj V) =
@@ -139,31 +151,36 @@ theorem plusPresheaf_map {U V : (Opens X)ᵒᵖ} (i : U ⟶ V) :
   rfl
 
 variable (X) in
-/-- **The inclusion `𝒪_X⁺ ⟶ 𝒪_X`** of the integral sections into the sections. -/
+/-- *The inclusion $`\mathcal{O}_X^+ \longrightarrow \mathcal{O}_X`* of the integral sections into
+the sections. -/
 noncomputable def plusPresheafι : X.plusPresheaf ⟶ X.toRingPresheafedSpace.presheaf where
   app U := CommRingCat.ofHom (X.plusSubring U.unop).subtype
   naturality _ _ _ := CommRingCat.hom_ext <| RingHom.ext fun _ ↦ rfl
 
-/-- The inclusion `𝒪_X⁺ ⟶ 𝒪_X` is, over each open `U`, the inclusion of the subring `𝒪_X⁺(U)`.
-The equality transport accounts for the evaluation theorem `plusPresheaf_obj`. -/
+/-- The inclusion $`\mathcal{O}_X^+ \longrightarrow \mathcal{O}_X` is, over each open {lean}`U`, the
+inclusion of the subring $`\mathcal{O}_X^+(U)`. The equality transport accounts for the evaluation
+theorem {name}`plusPresheaf_obj`. -/
 @[simp]
 theorem plusPresheafι_app (U : (Opens X)ᵒᵖ) :
     X.plusPresheafι.app U =
       eqToHom (plusPresheaf_obj U) ≫ CommRingCat.ofHom (X.plusSubring U.unop).subtype := by
   rfl
 
-/-- Over each open `U`, the inclusion `𝒪_X⁺(U) → 𝒪_X(U)` is injective. -/
+/-- Over each open {lean}`U`, the inclusion $`\mathcal{O}_X^+(U) \to \mathcal{O}_X(U)` is injective.
+-/
 theorem plusPresheafι_app_injective (U : (Opens X)ᵒᵖ) :
     Function.Injective (X.plusPresheafι.app U) :=
   Subring.subtype_injective (X.plusSubring U.unop)
 
-/-- Over each open `U`, the image of the inclusion `𝒪_X⁺(U) → 𝒪_X(U)` is the subring `𝒪_X⁺(U)`.
-Not `@[simp]`: `plusPresheafι_app` rewrites the left-hand side first. -/
+/-- Over each open {lean}`U`, the image of the inclusion $`\mathcal{O}_X^+(U) \to \mathcal{O}_X(U)`
+is the subring $`\mathcal{O}_X^+(U)`. Not {attr}`@[simp]`: {name}`plusPresheafι_app` rewrites the
+left-hand side first. -/
 theorem range_plusPresheafι_app (U : (Opens X)ᵒᵖ) :
     (X.plusPresheafι.app U).hom.range = X.plusSubring U.unop :=
   Subring.range_subtype (X.plusSubring U.unop)
 
-/-- The inclusion `𝒪_X⁺ ⟶ 𝒪_X` is a monomorphism: `𝒪_X⁺` is a sub-presheaf of `𝒪_X`. -/
+/-- The inclusion $`\mathcal{O}_X^+ \longrightarrow \mathcal{O}_X` is a monomorphism:
+$`\mathcal{O}_X^+` is a sub-presheaf of $`\mathcal{O}_X`. -/
 instance : Mono X.plusPresheafι :=
   haveI : ∀ U, Mono (X.plusPresheafι.app U) := fun U ↦
     ConcreteCategory.mono_of_injective _ (X.plusPresheafι_app_injective U)
@@ -173,9 +190,9 @@ namespace Hom
 
 variable {Y : PreAdicSpace.{u}} (f : X ⟶ Y)
 
-/-- At a point `x` over `V`, the pullback of a section `s` of `𝒪_Y` over `V` is sub-unit at `x`
-exactly when `s` is sub-unit at `f x`: the stalk valuation at `f x` is the pullback of the one at
-`x` along the stalk map. -/
+/-- At a point {lean}`x` over {lean}`V`, the pullback of a section {lean}`s` of $`\mathcal{O}_Y`
+over {lean}`V` is sub-unit at {lean}`x` exactly when {lean}`s` is sub-unit at {lean}`f.base x`: the
+stalk valuation at {lean}`f.base x` is the pullback of the one at {lean}`x` along the stalk map. -/
 theorem vle_germ_c_app_iff (V : Opens Y) (x : X) (hx : f.base x ∈ V)
     (s : Y.toRingPresheafedSpace.presheaf.obj (op V)) :
     (X.stalkValuation x).toValuativeRel.vle
@@ -187,8 +204,10 @@ theorem vle_germ_c_app_iff (V : Opens Y) (x : X) (hx : f.base x ∈ V)
   convert Iff.rfl using 2
   exact PresheafedSpace.stalkMap_germ_apply (toRingPresheafedSpaceHom f.toHom) V x hx s
 
-/-- **Morphisms preserve integral sections**: for a morphism `f : X ⟶ Y` of pre-adic spaces and an
-open `V ⊆ Y`, the map on sections `𝒪_Y(V) → 𝒪_X(f⁻¹V)` carries `𝒪_Y⁺(V)` into `𝒪_X⁺(f⁻¹V)`. -/
+/-- *Morphisms preserve integral sections*: for a morphism $`f : X \longrightarrow Y` of pre-adic
+spaces and an open $`V \subseteq Y`, the map on sections
+$`\mathcal{O}_Y(V) \to \mathcal{O}_X(f^{-1}V)` carries $`\mathcal{O}_Y^+(V)` into
+$`\mathcal{O}_X^+(f^{-1}V)`. -/
 theorem plusSubring_le_comap (V : Opens Y) :
     Y.plusSubring V ≤ (X.plusSubring ((Opens.map f.base).obj V)).comap
       ((toRingPresheafedSpaceHom f.toHom).c.app (op V)).hom := by
@@ -202,10 +221,10 @@ theorem appTop_mem_plusSubring {s : (Y.toPresheafedSpace.presheaf.obj (op ⊤)).
   rw [appTop_def]
   exact f.plusSubring_le_comap ⊤ hs
 
-/-- **Over the image of a morphism, integrality is detected after pullback**: if the open `V ⊆ Y`
-lies in the image of `f : X ⟶ Y`, a section of `𝒪_Y` over `V` is integral exactly when its pullback
-to `f⁻¹V` is. This applies to an isomorphism, and to an open immersion over an open of its
-image. -/
+/-- *Over the image of a morphism, integrality is detected after pullback*: if the open
+$`V \subseteq Y` lies in the image of $`f : X \longrightarrow Y`, a section of $`\mathcal{O}_Y` over
+{lean}`V` is integral exactly when its pullback to $`f^{-1}V` is. This applies to an isomorphism,
+and to an open immersion over an open of its image. -/
 theorem comap_plusSubring_of_subset_range {V : Opens Y} (hV : (V : Set Y) ⊆ Set.range f.base) :
     (X.plusSubring ((Opens.map f.base).obj V)).comap
         ((toRingPresheafedSpaceHom f.toHom).c.app (op V)).hom = Y.plusSubring V := by

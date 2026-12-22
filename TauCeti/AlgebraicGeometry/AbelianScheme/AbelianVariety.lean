@@ -18,8 +18,8 @@ set_option doc.verso true
 
 Over $`\operatorname{Spec} K` for a field $`K`, the abelian schemes of
 {name}`TauCeti.AlgebraicGeometry.AbelianScheme` and Tau Ceti's abelian varieties
-`TauCeti.AlgebraicGeometry.AbelianVariety K` are the same objects. An abelian variety is a proper
-geometrically integral group scheme; it is smooth by the group-scheme smoothness theorem and
+{name}`TauCeti.AlgebraicGeometry.AbelianVariety` $`K` are the same objects. An abelian variety is a
+proper geometrically integral group scheme; it is smooth by the group-scheme smoothness theorem and
 geometrically connected because it is geometrically irreducible. Conversely a smooth morphism with
 geometrically connected fibres is geometrically integral
 ({name}`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`): after base change to a field its
@@ -155,9 +155,12 @@ lemma toAbelianVariety_baseChange (A : AbelianScheme (Spec (.of K))) (L : Type u
 
 /-! ### The equivalence of categories
 
-The adapters are exposed so that `A.toAbelianVariety.toOver` and `(ofAbelianVariety A).toOver`
-are definitionally the underlying group scheme `A.toOver`; this is what lets the two functors
-below act as the identity on underlying morphisms. -/
+The adapters are exposed so that {name}`TauCeti.AlgebraicGeometry.AbelianVariety.toOver` of
+{forward}`TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety` of $`A` and
+{name}`TauCeti.AlgebraicGeometry.AbelianScheme.toOver` of
+{forward}`TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety` of $`A` are definitionally the
+underlying group scheme {name}`TauCeti.AlgebraicGeometry.AbelianVariety.toOver` of $`A`; this is
+what lets the two functors below act as the identity on underlying morphisms. -/
 
 noncomputable section
 

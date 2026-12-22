@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.TateModule.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic
 import TauCeti.Algebra.Module.Torsion.Basic
 
+set_option doc.verso true
+
 /-!
 # Scheme-theoretic torsion levels of an abelian variety
 
@@ -16,7 +18,7 @@ The points of the scheme-theoretic torsion over the separable closure form the c
 torsion subgroup of the abelian variety's geometric points. These identifications intertwine
 the multiplication transitions and maps of abelian varieties.
 They use the group of points of a scheme-theoretic kernel via
-`TauCeti.GroupScheme.torsionPointsMulEquiv`.
+{name}`TauCeti.GroupScheme.torsionPointsMulEquiv`.
 -/
 
 public section
@@ -30,8 +32,8 @@ universe u
 
 variable {K : Type u} [Field K]
 
-/-- The points of the scheme-theoretic `ℓ ^ n`-torsion over the separable closure form the
-`n`-th torsion level of the Tate module. -/
+/-- The points of the scheme-theoretic $`\mathcal{l}^n`-torsion over the separable closure form the
+{lean}`n`-th torsion level of the Tate module. -/
 noncomputable def tateModuleLevelEquiv (A : AbelianVariety K) (ℓ n : ℕ) :
     Additive (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K (SeparableClosure K)))) ⟶
       (GroupScheme.torsion (CommGrp.mk A.toOver) ((ℓ : ℤ) ^ n)).X) ≃+
@@ -64,7 +66,7 @@ theorem tateModuleLevelEquiv_symm_apply_torsionι (A : AbelianVariety K) (ℓ n 
         (x : A.geometricPoints).toMul := by
   rw [← coe_tateModuleLevelEquiv_apply, AddEquiv.apply_symm_apply]
 
-/-- The transition on Tate levels is the map on points induced by multiplication by `ℓ` on
+/-- The transition on Tate levels is the map on points induced by multiplication by {lean}`ℓ` on
 the torsion schemes. -/
 theorem tateModuleLevelEquiv_symm_transition (A : AbelianVariety K) (ℓ n : ℕ)
     (x : TateModuleLevel ℓ A.geometricPoints (n + 1)) :

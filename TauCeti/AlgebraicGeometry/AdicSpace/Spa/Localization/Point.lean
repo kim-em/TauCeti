@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.PlusComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points on completed rational localizations
 
-A point of a rational subset of `Spa(A,A⁺)` determines a point of its completed rational
-localization through Wedhorn's Proposition 8.2(2). These points agree along the comparison maps
-of Proposition 8.2(1).
+A point of a rational subset of $`\operatorname{Spa}(A, A^+)` determines a point of its completed
+rational localization through Wedhorn's Proposition 8.2(2). These points agree along the comparison
+maps of Proposition 8.2(1).
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.rationalLocalizationPoint`: the point of `A⟨p⟩` determined by
-  `x ∈ R(p)`.
+* {forward}`TauCeti.ValuationSpectrum.rationalLocalizationPoint`: the point of $`A\langle p\rangle`
+  determined by $`x \in R(p)`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.rationalLocalizationPoint_def`: the defining formula.
-* `TauCeti.ValuationSpectrum.comap_rationalLocalizationPoint`: the rational point lies over `x`.
-* `TauCeti.ValuationSpectrum.comap_homOfRationalSubsetSubset_rationalLocalizationPoint`: the
-  rational points agree along comparison maps.
+* {forward}`TauCeti.ValuationSpectrum.rationalLocalizationPoint_def`: the defining formula.
+* {forward}`TauCeti.ValuationSpectrum.comap_rationalLocalizationPoint`: the rational point lies over
+  $`x`.
+* {forward}`TauCeti.ValuationSpectrum.comap_homOfRationalSubsetSubset_rationalLocalizationPoint`:
+  the rational points agree along comparison maps.
 -/
 
 namespace TauCeti.ValuationSpectrum
@@ -39,9 +43,10 @@ universe v
 variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   {P : PairOfDefinition A} {Aplus : Subring A}
 
-/-- The point of the rational coordinate ring `A⟨p⟩` determined by a point `x` of the rational
-subset `R(p)`: the preimage of `x` under the homeomorphism `Spa (A⟨p⟩, A_p⁺) ≃ₜ R(p)` of
-Wedhorn's Proposition 8.2(2), read on the underlying ring of `p.completionLocObj`. -/
+/-- The point of the rational coordinate ring $`A\langle p\rangle` determined by a point {lean}`x`
+of the rational subset $`R(p)`: the preimage of {lean}`x` under the homeomorphism
+$`\operatorname{Spa}(A\langle p\rangle, A_p^+) \simeq_{t} R(p)` of Wedhorn's Proposition 8.2(2),
+read on the underlying ring of {lean}`p.completionLocObj`. -/
 noncomputable def rationalLocalizationPoint (hP : P.ringOfDefinition ≤ Aplus) (p : Presentation P)
     (x : spa Aplus) (hx : x ∈ spaBasicOpen Aplus p.num p.den) :
     Spv ((TopCommRingCat.isCompleteSeparated.ι ⋙ forget₂ TopCommRingCat CommRingCat).obj
@@ -53,8 +58,10 @@ noncomputable def rationalLocalizationPoint (hP : P.ringOfDefinition ≤ Aplus) 
     ((spaCompletedLocalizationHomeomorph P Aplus hP p.num p.den _ p.hasDenominatorPower).symm
       ⟨x, mem_spaBasicOpen.mp hx⟩).val
 
-/-- The point of `A⟨p⟩` determined by `x ∈ R(p)` is the preimage of `x` under
-`spaCompletedLocalizationHomeomorph`, pulled back along `completionLocObjCommRingCatIso`. -/
+/-- The point of $`A\langle p\rangle` determined by $`x \in R(p)` is the preimage of {lean}`x` under
+{name}`spaCompletedLocalizationHomeomorph`, pulled back along
+{name (full := TauCeti.Huber.PairOfDefinition.Presentation.completionLocObjCommRingCatIso)}`completionLocObjCommRingCatIso`.
+-/
 theorem rationalLocalizationPoint_def (hP : P.ringOfDefinition ≤ Aplus) (p : Presentation P)
     (x : spa Aplus) (hx : x ∈ spaBasicOpen Aplus p.num p.den) :
     letI := locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -66,8 +73,9 @@ theorem rationalLocalizationPoint_def (hP : P.ringOfDefinition ≤ Aplus) (p : P
           ⟨x, mem_spaBasicOpen.mp hx⟩).val := by
   rw [rationalLocalizationPoint]
 
-/-- **The rational point lies over `x`**: pulled back along the structure map `A → A⟨p⟩`, the
-point of `A⟨p⟩` determined by `x ∈ R(p)` is `x` itself. -/
+/-- *The rational point lies over {lean}`x`*: pulled back along the structure map
+$`A \to A\langle p\rangle`, the point of $`A\langle p\rangle` determined by $`x \in R(p)` is
+{lean}`x` itself. -/
 @[simp]
 theorem comap_rationalLocalizationPoint (hP : P.ringOfDefinition ≤ Aplus) (p : Presentation P)
     (x : spa Aplus) (hx : x ∈ spaBasicOpen Aplus p.num p.den) :
@@ -93,9 +101,10 @@ theorem comap_rationalLocalizationPoint (hP : P.ringOfDefinition ≤ Aplus) (p :
   simp only [spaLocToRationalSubset_val, spaComapLoc_val] at hxw
   exact hxw.symm
 
-/-- The comparison map `A⟨p⟩ → A⟨q⟩` of a containment `R(q) ⊆ R(p)` pulls the point of `A⟨q⟩`
-determined by `x ∈ R(q)` back to the point of `A⟨p⟩` determined by `x`. This is
-`spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset` read through the
+/-- The comparison map $`A\langle p\rangle \to A\langle q\rangle` of a containment
+$`R(q) \subseteq R(p)` pulls the point of $`A\langle q\rangle` determined by $`x \in R(q)` back to
+the point of $`A\langle p\rangle` determined by {lean}`x`. This is
+{name}`spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset` read through the
 inverse homeomorphisms. -/
 private theorem comap_ringHomOfRationalSubsetSubset_symm (hP : P.ringOfDefinition ≤ Aplus)
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (p q : Presentation P)
@@ -128,9 +137,10 @@ private theorem comap_ringHomOfRationalSubsetSubset_symm (hP : P.ringOfDefinitio
   rw [Homeomorph.apply_symm_apply, ← Homeomorph.eq_symm_apply] at key
   rw [← key, Huber.Pair.Hom.spaComap_val, pairHomOfRationalSubsetSubset_toRingHom]
 
-/-- **The rational points are compatible with the comparison maps**: for a containment
-`R(q) ⊆ R(p)` and `x ∈ R(q)`, the comparison map `A⟨p⟩ → A⟨q⟩` pulls the point of `A⟨q⟩`
-determined by `x` back to the point of `A⟨p⟩` determined by `x`. -/
+/-- *The rational points are compatible with the comparison maps*: for a containment
+$`R(q) \subseteq R(p)` and $`x \in R(q)`, the comparison map
+$`A\langle p\rangle \to A\langle q\rangle` pulls the point of $`A\langle q\rangle` determined by
+{lean}`x` back to the point of $`A\langle p\rangle` determined by {lean}`x`. -/
 @[simp]
 theorem comap_homOfRationalSubsetSubset_rationalLocalizationPoint (hP : P.ringOfDefinition ≤ Aplus)
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (p q : Presentation P)

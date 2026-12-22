@@ -8,61 +8,79 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Basic
 public import TauCeti.Topology.Spectral.ProConstructible
 import TauCeti.Topology.Spectral.PatchCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The patch presentation of the valuation spectrum
 
-Following Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), proof of Proposition 4.7: the map
-sending a point of `Spv A` to the boolean table of its relation embeds `Spv A` into the
-compact product `(A × A) → Bool`, with closed image; the basic opens of `Spv A` are clopen
-for the induced compact topology. This is the presentation that the patch criterion for
-spectral spaces consumes to prove `Spv A` spectral.
+Following Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), proof of Proposition 4.7: the map sending a
+point of $`\operatorname{Spv}(A)` to the boolean table of its relation embeds
+$`\operatorname{Spv}(A)` into the compact product {forward_lean}`(A × A) → Bool`, with closed image;
+the basic opens of $`\operatorname{Spv}(A)` are clopen for the induced compact topology. This is the
+presentation that the patch criterion for spectral spaces consumes to prove $`\operatorname{Spv}(A)`
+spectral.
 
-It also settles quasi-compactness of the generating family of `Spv A`, by instantiating the patch
-criterion's `isCompact_of_isClosed_generateFrom` at `patchTopology A`: the mechanism lives once,
-in `TauCeti/Topology/Spectral/PatchCriterion.lean`, and is specialised here. That is the part of
+It also settles quasi-compactness of the generating family of $`\operatorname{Spv}(A)`, by
+instantiating the patch criterion's
+{name (full := TauCeti.isCompact_of_isClosed_generateFrom)}`isCompact_of_isClosed_generateFrom` at
+{forward_lean (ns := TauCeti.ValuationSpectrum)}`patchTopology A`: the mechanism lives once, in
+{module}`TauCeti.Topology.Spectral.PatchCriterion`, and is specialised here. That is the part of
 Wedhorn's Theorem 4.9 which says the family consists of quasi-compact opens, as opposed to merely
-generating the topology. It says nothing about Lemma 7.5(1), whose family lives in `Spv (A, I)`:
-these statements do not transfer to the traces along the inclusion. That side is proved separately
-in `SpvOfIdeal/Spectral.lean`, by the same criterion applied to the witness topology coinduced
-along `r_I`. Nor is the *basis* property proved here — only quasi-compactness of the individual
-members.
+generating the topology. It says nothing about Lemma
+7.5(1), whose family lives in $`\operatorname{Spv}(A, I)`: these statements do not transfer to the
+traces along the inclusion. That side is proved separately in
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.Spectral`, by the same criterion
+applied to the witness topology coinduced along $`r_I`. Nor is the _basis_ property proved here —
+only quasi-compactness of the individual members.
 
-The quasi-compactness of the basic opens also yields, by stability of pro-constructibility
-under intersections, that the sub-unit locus `{v | ∀ a ∈ S, v(a) ≤ 1}` is pro-constructible in
-`Spv A`. Like everything above this is a statement about `Spv A` itself, subject to the same
-non-transfer caveat: the `Spv (A, IA)` analogue that Theorem 7.35 consumes is proved on that
-side (`isProConstructible_val_preimage_setOfPred_forall_vle_one`), not by restriction.
+The quasi-compactness of the basic opens also yields, by stability of pro-constructibility under
+intersections, that the sub-unit locus $`\{v \mid \forall a \in S,\ v(a) \le 1\}` is
+pro-constructible in $`\operatorname{Spv}(A)`. Like everything above this is a statement about
+$`\operatorname{Spv}(A)` itself, subject to the same non-transfer caveat: the
+$`\operatorname{Spv}(A, IA)` analogue that Theorem 7.35 consumes is proved on that side
+({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.Spectral")}`TauCeti.ValuationSpectrum.isProConstructible_val_preimage_setOfPred_forall_vle_one`),
+not by restriction.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.toPatch` : The relation table `Spv A → (A × A) → Bool`.
-* `TauCeti.ValuationSpectrum.patchTopology` : The compact witness topology on `Spv A`
-  induced from the product.
+* {forward}`TauCeti.ValuationSpectrum.toPatch` : The relation table
+  $`\operatorname{Spv}(A) \to (A \times A) \to \mathrm{Bool}`.
+* {forward}`TauCeti.ValuationSpectrum.patchTopology` : The compact witness topology on
+  $`\operatorname{Spv}(A)` induced from the product.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isClosedEmbedding_toPatch` : The table is a closed embedding
+* {forward}`TauCeti.ValuationSpectrum.isClosedEmbedding_toPatch` : The table is a closed embedding
   of the witness topology into the product.
-* `TauCeti.ValuationSpectrum.compactSpace_patchTopology` : The witness topology is compact.
-* `TauCeti.ValuationSpectrum.isClopen_patchTopology_basicOpen` : Basic opens are clopen for
+* {forward}`TauCeti.ValuationSpectrum.compactSpace_patchTopology` : The witness topology is compact.
+* {forward}`TauCeti.ValuationSpectrum.isClopen_patchTopology_basicOpen` : Basic opens are clopen for
   the witness topology.
-* `TauCeti.ValuationSpectrum.isCompact_of_isClosed_patchTopology` : a patch-closed subset is
-  quasi-compact, with `TauCeti.ValuationSpectrum.isCompact_basicOpen` and
-  `TauCeti.ValuationSpectrum.isCompact_basicOpenFinset` its two instances.
-* `TauCeti.ValuationSpectrum.isProConstructible_setOfPred_forall_vle_one` : the locus
-  `v ≤ 1` on a set of ring elements is pro-constructible **in `Spv A`** — the `Spv A`-level
-  shape of the sub-unit condition of `Spa (A, A⁺)`; the `Spv (A, IA)` statement that Wedhorn's
-  Theorem 7.35 consumes is `isProConstructible_val_preimage_setOfPred_forall_vle_one`
-  (`SpvOfIdeal/Spectral.lean`), proved there since the inclusion is not spectral.
+* {forward}`TauCeti.ValuationSpectrum.isCompact_of_isClosed_patchTopology` : a patch-closed subset
+  is quasi-compact, with {forward}`TauCeti.ValuationSpectrum.isCompact_basicOpen` and
+  {forward}`TauCeti.ValuationSpectrum.isCompact_basicOpenFinset` its two instances.
+* {forward}`TauCeti.ValuationSpectrum.isProConstructible_setOfPred_forall_vle_one` : the locus
+  $`v \le 1` on a set of ring elements is pro-constructible *in $`\operatorname{Spv}(A)`* — the
+  $`\operatorname{Spv}(A)`-level shape of the sub-unit condition of $`\operatorname{Spa}(A, A^+)`;
+  the $`\operatorname{Spv}(A, IA)` statement that Wedhorn's Theorem 7.35 consumes is
+  {name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.Spectral")}`TauCeti.ValuationSpectrum.isProConstructible_val_preimage_setOfPred_forall_vle_one`
+  ({module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.Spectral`), proved there since
+  the inclusion is not spectral.
 
 ## Provenance
 
-The corresponding development in AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`, project `projects/AdicSpaces/`, reaches spectrality
-through `isSpectralSpace_of_qcKolmogorov_oc_basis` and `Spv.isSpectralSpace`, which return a
-`CompactSpace ∧ T0Space ∧ QuasiSober` conjunction; it has no counterpart to an isolated
-quasi-compactness statement about a single rational subset. Nothing was copied.
+The corresponding development in AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at
+commit [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], project
+[projects/AdicSpaces/](https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/AdicSpaces),
+reaches spectrality through the source's lemma deriving spectrality from a quasi-compact Kolmogorov
+space with a basis of quasi-compact opens and the source's spectrality theorem for the valuation
+spectrum, which return a {name}`CompactSpace` ∧ {name}`T0Space` ∧ {name}`QuasiSober` conjunction; it
+has no counterpart to an isolated quasi-compactness statement about a single rational subset.
+Nothing was copied.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -74,24 +92,24 @@ open TopologicalSpace Set Topology
 variable {A : Type*} [CommRing A]
 
 open scoped Classical in
-/-- The relation table of a point of `Spv A`: the boolean function recording, for each pair
-`(f, s)`, whether `v(f) ≤ v(s)`. -/
+/-- The relation table of a point of {lean}`Spv A`: the boolean function recording, for each pair
+$`(f, s)`, whether $`v(f) \le v(s)`. -/
 noncomputable def toPatch (v : Spv A) : A × A → Bool :=
   fun p ↦ decide (v.toValuativeRel.vle p.1 p.2)
 
 open scoped Classical in
-/-- A coordinate of the relation table is `true` exactly when the relation holds there. -/
+/-- A coordinate of the relation table is {name}`true` exactly when the relation holds there. -/
 @[simp]
 lemma toPatch_eq_true_iff (v : Spv A) (p : A × A) :
     toPatch v p = true ↔ v.toValuativeRel.vle p.1 p.2 := by
   simp [toPatch]
 
-/-- The relation table determines the point: `toPatch` is injective. -/
+/-- The relation table determines the point: {name}`toPatch` is injective. -/
 lemma toPatch_injective : Function.Injective (toPatch (A := A)) := fun _ _ h ↦
   ext' fun x y ↦ decide_eq_decide.mp (congrFun h (x, y))
 
-/-- The compact witness topology on `Spv A`: the topology induced from the product
-`(A × A) → Bool` of discrete factors along the relation table. -/
+/-- The compact witness topology on {lean}`Spv A`: the topology induced from the product
+{lean}`(A × A) → Bool` of discrete factors along the relation table. -/
 @[instance_reducible]
 noncomputable def patchTopology (A : Type*) [CommRing A] : TopologicalSpace (Spv A) :=
   TopologicalSpace.induced toPatch inferInstance
@@ -104,7 +122,7 @@ private lemma isClosed_coord (p : A × A) (b : Bool) :
 
 open scoped Classical in
 /-- The range of the relation table is exactly the set of tables satisfying the
-`ValuativeRel` axioms pointwise. -/
+{name}`ValuativeRel` axioms pointwise. -/
 lemma range_toPatch_eq :
     Set.range (toPatch (A := A)) =
       {g : A × A → Bool |
@@ -155,7 +173,7 @@ private lemma isClosed_setOf_coord_imp {P : (A × A → Bool) → Prop} (p : A �
   rw [h]
   exact (isClosed_coord p (!b)).union hP
 
-/-- The range of the relation table is closed: each axiom of `ValuativeRel` is a closed
+/-- The range of the relation table is closed: each axiom of {name}`ValuativeRel` is a closed
 condition on tables. -/
 lemma isClosed_range_toPatch : IsClosed (Set.range (toPatch (A := A))) := by
   rw [range_toPatch_eq]
@@ -191,7 +209,7 @@ lemma isClosedEmbedding_toPatch :
   @Topology.IsClosedEmbedding.mk (Spv A) (A × A → Bool) (patchTopology A) _ toPatch
     toPatch_injective.isEmbedding_induced isClosed_range_toPatch
 
-/-- The patch topology is compact: the table embeds `Spv A` as a closed subspace of a
+/-- The patch topology is compact: the table embeds {lean}`Spv A` as a closed subspace of a
 compact product. -/
 lemma compactSpace_patchTopology : @CompactSpace (Spv A) (patchTopology A) :=
   @Topology.IsClosedEmbedding.compactSpace (Spv A) (A × A → Bool) (patchTopology A) _ _
@@ -219,9 +237,9 @@ lemma isClopen_patchTopology_basicOpen (f s : A) :
     @IsOpen.preimage (Spv A) _ (patchTopology A) _ toPatch continuous_induced_dom _
       hcl.isOpen⟩
 
-/-- **Spectrality of the valuation spectrum** (Wedhorn, *Adic Spaces*, Theorem 4.9, via
-Propositions 4.7 and 3.31): the spectral topology of `Spv A` is generated by the basic
-opens, which are clopen for the compact patch topology, and is T0 — so `Spv A` is
+/-- *Spectrality of the valuation spectrum* (Wedhorn, _Adic Spaces_, Theorem 4.9, via
+Propositions 4.7 and 3.31): the spectral topology of {lean}`Spv A` is generated by the basic
+opens, which are clopen for the compact patch topology, and is T0 — so {lean}`Spv A` is
 spectral by the patch criterion. -/
 instance : SpectralSpace (Spv A) :=
   spectralSpace_of_isClopen_generateFrom instTopologicalSpace_eq_generateFrom
@@ -230,8 +248,8 @@ instance : SpectralSpace (Spv A) :=
       obtain ⟨f, s, rfl⟩ := hU
       exact isClopen_patchTopology_basicOpen f s)
 
-/-- `Spv(A)(T/s)` is clopen for the patch topology: a finite intersection of patch-clopen basic
-opens. This is the input the patch criterion consumes. -/
+/-- $`\operatorname{Spv}(A)(T/s)` is clopen for the patch topology: a finite intersection of
+patch-clopen basic opens. This is the input the patch criterion consumes. -/
 lemma isClopen_patchTopology_basicOpenFinset (T : Finset A) (s : A) :
     @IsClopen (Spv A) (patchTopology A) (basicOpenFinset T s) := by
   rw [basicOpenFinset_eq_biInter]
@@ -248,8 +266,8 @@ private lemma isClopen_patchTopology_of_mem_basicOpens :
   rintro _ ⟨f, s, rfl⟩
   exact isClopen_patchTopology_basicOpen f s
 
-/-- Any patch-closed subset of `Spv A` is quasi-compact — the patch criterion's
-`isCompact_of_isClosed_generateFrom`, instantiated at the patch presentation. -/
+/-- Any patch-closed subset of {lean}`Spv A` is quasi-compact — the patch criterion's
+{name}`isCompact_of_isClosed_generateFrom`, instantiated at the patch presentation. -/
 lemma isCompact_of_isClosed_patchTopology {U : Set (Spv A)}
     (hU : @IsClosed (Spv A) (patchTopology A) U) : IsCompact U :=
   isCompact_of_isClosed_generateFrom (t' := patchTopology A) instTopologicalSpace_eq_generateFrom
@@ -258,26 +276,30 @@ lemma isCompact_of_isClosed_patchTopology {U : Set (Spv A)}
       (isClopen_patchTopology_of_mem_basicOpens u hu))
     hU
 
-/-- A basic open of `Spv A` is quasi-compact. -/
+/-- A basic open of {lean}`Spv A` is quasi-compact. -/
 lemma isCompact_basicOpen (f s : A) : IsCompact (basicOpen f s) :=
   isCompact_of_isClosed_patchTopology
     (@IsClopen.isClosed (Spv A) (patchTopology A) _ (isClopen_patchTopology_basicOpen f s))
 
-/-- `Spv(A)(T/s)` is quasi-compact: a finite intersection of patch-clopen basic opens is
-patch-clopen. -/
+/-- $`\operatorname{Spv}(A)(T/s)` is quasi-compact: a finite intersection of patch-clopen basic
+opens is patch-clopen. -/
 lemma isCompact_basicOpenFinset (T : Finset A) (s : A) : IsCompact (basicOpenFinset T s) :=
   isCompact_of_isClosed_patchTopology
     (@IsClopen.isClosed (Spv A) (patchTopology A) _ (isClopen_patchTopology_basicOpenFinset T s))
 
 /-! ### The sub-unit locus is pro-constructible -/
 
-/-- **The locus `v ≤ 1` on a set of ring elements is pro-constructible in `Spv A`.**
+/-- *The locus $`v \le 1` on a set of ring elements is pro-constructible in {lean}`Spv A`.*
 
-At `S = A⁺` this is the `Spv A`-level shape of the sub-unit condition cutting `Spa (A, A⁺)`
-out of `Cont A` (`spa_def`). Wedhorn's Theorem 7.35 consumes the corresponding statement in
-`Spv (A, IA)`, which does not follow from this one by restriction — the inclusion
-`Spv(A,I) → Spv A` is not spectral — and is instead proved from the rational family as
-`isProConstructible_val_preimage_setOfPred_forall_vle_one` in `SpvOfIdeal/Spectral.lean`. -/
+At $`S = A^+` this is the {lean}`Spv A`-level shape of the sub-unit condition cutting
+$`\operatorname{Spa}(A, A^+)` out of $`\operatorname{Cont}(A)`
+({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Basic")}`TauCeti.ValuationSpectrum.spa_def`).
+Wedhorn's Theorem 7.35 consumes the corresponding statement in $`\operatorname{Spv}(A, IA)`, which
+does not follow from this one by restriction — the inclusion
+$`\operatorname{Spv}(A, I) \to \operatorname{Spv}(A)` is not spectral — and is instead proved from
+the rational family as
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.Spectral")}`TauCeti.ValuationSpectrum.isProConstructible_val_preimage_setOfPred_forall_vle_one`
+in {module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.Spectral`. -/
 theorem isProConstructible_setOfPred_forall_vle_one (S : Set A) :
     IsProConstructible {v : Spv A | ∀ a ∈ S, v.toValuativeRel.vle a 1} := by
   have h : {v : Spv A | ∀ a ∈ S, v.toValuativeRel.vle a 1} = ⋂ a ∈ S, basicOpen a 1 := by

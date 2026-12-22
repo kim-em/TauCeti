@@ -9,38 +9,42 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.FaithfullyFlat
 public import TauCeti.AlgebraicGeometry.GroupScheme.Isogeny.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjective homomorphisms of abelian varieties are faithfully flat
 
-Every surjective homomorphism `f : A ⟶ B` of abelian varieties over a field `K` is faithfully
-flat, with no hypothesis on the dimensions of `A` and `B`
-(`TauCeti.AlgebraicGeometry.AbelianVariety.flat_of_surjective`). This is the case of group
+Every surjective homomorphism $`f : A \longrightarrow B` of abelian varieties over a field $`K` is
+faithfully flat, with no hypothesis on the dimensions of $`A` and $`B`
+({forward}`TauCeti.AlgebraicGeometry.AbelianVariety.flat_of_surjective`). This is the case of group
 schemes of finite type with geometrically reduced target,
-`TauCeti.GroupScheme.flat_of_surjective`: the homomorphism is proper, hence of finite type,
+{name}`TauCeti.GroupScheme.flat_of_surjective`: the homomorphism is proper, hence of finite type,
 and the target is smooth, hence geometrically reduced.
 
-In particular an isogeny of abelian varieties, defined as a finite surjective homomorphism, is
-flat (`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.flat`). So over a field the definition
-of `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, finite and surjective, agrees with the
-definition `TauCeti.GroupScheme.IsIsogeny` of isogenies of group schemes over an arbitrary base,
-finite, flat and surjective
-(`TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_groupScheme_isIsogeny`).
+In particular an isogeny of abelian varieties, defined as a finite surjective homomorphism, is flat
+({forward}`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.flat`). So over a field the definition
+of {name}`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, finite and surjective, agrees with
+the definition {name}`TauCeti.GroupScheme.IsIsogeny` of isogenies of group schemes over an arbitrary
+base, finite, flat and surjective
+({forward}`TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_groupScheme_isIsogeny`).
 
 ## Main results
 
-In the namespace `TauCeti.AlgebraicGeometry.AbelianVariety`:
+In the namespace {name}`TauCeti.AlgebraicGeometry.AbelianVariety`:
 
-* `flat_of_surjective`: a surjective homomorphism of abelian varieties is flat, hence
-  faithfully flat.
-* `IsIsogeny.flat`: an isogeny of abelian varieties is flat.
-* `isIsogeny_iff_groupScheme_isIsogeny`: a homomorphism of abelian varieties is an isogeny
-  exactly when the underlying homomorphism of group schemes over `Spec K` is a group-scheme
-  isogeny.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.flat_of_surjective)}`flat_of_surjective`:
+  a surjective homomorphism of abelian varieties is flat, hence faithfully flat.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.flat)}`IsIsogeny.flat`: an
+  isogeny of abelian varieties is flat.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_groupScheme_isIsogeny)}`isIsogeny_iff_groupScheme_isIsogeny`:
+  a homomorphism of abelian varieties is an isogeny exactly when the underlying homomorphism of
+  group schemes over $`\operatorname{Spec} K` is a group-scheme isogeny.
 
 ## References
 
-* G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Ergebnisse der Mathematik (3)
+* G. Faltings and C.-L. Chai, _Degeneration of Abelian Varieties_, Ergebnisse der Mathematik (3)
   22, Springer, 1990, Chapter I, §1, p. 5, for isogenies of abelian schemes.
 * The Stacks Project, Tag 0529, generic flatness over a reduced locally Noetherian base.
 -/
@@ -55,7 +59,7 @@ universe u
 
 variable {K : Type u} [Field K] {A B : AbelianVariety K}
 
-/-- **Surjective homomorphisms of abelian varieties are flat.** -/
+/-- *Surjective homomorphisms of abelian varieties are flat.* -/
 theorem flat_of_surjective (f : A ⟶ B) [Surjective (Hom.toSchemeHom f)] :
     Flat (Hom.toSchemeHom f) := by
   exact GroupScheme.flat_of_surjective (Hom.toOverHom f)
@@ -65,9 +69,9 @@ theorem IsIsogeny.flat {f : A ⟶ B} (hf : IsIsogeny f) : Flat (Hom.toSchemeHom 
   have := hf.surjective
   flat_of_surjective f
 
-/-- **Isogenies of abelian varieties are group-scheme isogenies.** A homomorphism of abelian
+/-- *Isogenies of abelian varieties are group-scheme isogenies.* A homomorphism of abelian
 varieties is an isogeny, finite and surjective, exactly when the underlying homomorphism of group
-schemes over `Spec K` is finite, flat and surjective. -/
+schemes over $`\operatorname{Spec} K` is finite, flat and surjective. -/
 theorem isIsogeny_iff_groupScheme_isIsogeny (f : A ⟶ B) :
     IsIsogeny f ↔ GroupScheme.IsIsogeny ((CommGrp.forget₂Grp _).map f.hom) := by
   rw [GroupScheme.isIsogeny_iff, isIsogeny_iff, ← toOverHom_eq_forget₂Grp_map]

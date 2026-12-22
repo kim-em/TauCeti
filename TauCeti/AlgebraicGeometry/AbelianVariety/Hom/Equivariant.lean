@@ -8,52 +8,68 @@ module
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Coefficient
 import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Torsion
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant homomorphisms for actions through endomorphisms with coefficients
 
-An action of an `R`-algebra `E` on an abelian variety `A` through endomorphisms with
-coefficients in `R` is an `R`-algebra homomorphism `E →ₐ[R] R ⊗[ℤ] End A`. For `R = ℚ` its
-target is the rational endomorphism algebra `End0 A`, and such actions are the field actions
-that define abelian varieties of `GL₂`-type. A homomorphism with coefficients between two
-abelian varieties carrying actions of the same algebra is equivariant when it intertwines
-them. This file develops that notion.
+An action of an $`R`-algebra $`E` on an abelian variety $`A` through endomorphisms with coefficients
+in $`R` is an $`R`-algebra homomorphism from $`E` to
+$`R \otimes_{\mathbb{Z}} \operatorname{End}(A)`. For $`R = \mathbb{Q}` its target is the rational
+endomorphism algebra $`\operatorname{End}^0(A)`, and such actions are the field actions that define
+abelian varieties of $`\operatorname{GL}_2`-type. A homomorphism with coefficients between two
+abelian varieties carrying actions of the same algebra is equivariant when it intertwines them. This
+file develops that notion.
 
-A rational homomorphism `f : A → B` intertwines `α ∈ End0 A` and `β ∈ End0 B` when
-`f ∘ α = β ∘ f`, which in categorical order reads `α ≫ f = f ≫ β`. Intertwining is compatible
-with identities, composition and inverses, and is closed under the algebra operations on both
-sides, so equivariance can be checked on generators of the acting algebra.
+A rational homomorphism $`f : A \to B` intertwines $`\alpha \in \operatorname{End}^0(A)` and
+$`\beta \in \operatorname{End}^0(B)` when $`f \circ \alpha = \beta \circ f`, which in categorical
+order reads $`\alpha \gg f = f \gg \beta`. Intertwining is compatible with identities, composition
+and inverses, and is closed under the algebra operations on both sides, so equivariance can be
+checked on generators of the acting algebra.
 
-For a native homomorphism `f`, rational intertwining is the classical condition with a common
-denominator: some nonzero integer `n` makes `n • α` and `n • β` integral endomorphisms `a` and
-`b`, and `a ≫ f = f ≫ b`. The condition does not depend on the denominator up to torsion: for
-every other choice of `n`, `a` and `b`, the integral homomorphisms `a ≫ f` and `f ≫ b` agree
-after raising to a nonzero integer power, so their quotient is torsion in the pointwise
-homomorphism group. That group is torsion-free in every characteristic (Milne, Lemma 12.2),
-but what is proved here is only that it has no torsion of order nonzero in `K`
-(`AbelianVariety.Hom.zpow_left_injective`). In characteristic zero this gives `a ≫ f = f ≫ b`
-for every choice. In characteristic `p` the nonzero exponent given by
-`CoefficientHom.Intertwines.exists_zpow_comp_eq` may be divisible by `p`, so this file
-concludes `a ≫ f = f ≫ b` only after raising to such a power.
-The excluded denominator `n = 0` would make every homomorphism equivariant.
+For a native homomorphism $`f`, rational intertwining is the classical condition with a common
+denominator: some nonzero integer $`n` makes $`n \cdot \alpha` and $`n \cdot \beta` integral
+endomorphisms $`a` and $`b`, and $`a \gg f = f \gg b`. The condition does not depend on the
+denominator up to torsion: for every other choice of $`n`, $`a` and $`b`, the integral homomorphisms
+$`a \gg f` and $`f \gg b` agree after raising to a nonzero integer power, so their quotient is
+torsion in the pointwise homomorphism group. That group is torsion-free in every characteristic
+(Milne, Lemma 12.2), but what is proved here is only that it has no torsion of order nonzero in $`K`
+({name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.zpow_left_injective)}`AbelianVariety.Hom.zpow_left_injective`).
+In characteristic zero this gives $`a \gg f = f \gg b` for every choice. In characteristic $`p` the
+nonzero exponent given by
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom.Intertwines.exists_zpow_comp_eq)}`CoefficientHom.Intertwines.exists_zpow_comp_eq`
+may be divisible by $`p`, so this file concludes $`a \gg f = f \gg b` only after raising to such a
+power. The excluded denominator $`n = 0` would make every homomorphism equivariant.
 
 ## Main declarations
 
-* `CoefficientHom.Intertwines f α β`: the coefficient homomorphism `f` intertwines `α` and `β`.
-* `CoefficientHom.IsEquivariant f ιA ιB`: `f` intertwines the two actions `ιA` and `ιB`.
-* `CoefficientHom.intertwines_ofHom_iff`: rational intertwining of a native homomorphism is
-  integral intertwining with a common nonzero denominator.
-* `CoefficientHom.Intertwines.exists_zpow_comp_eq`: independence of the chosen denominator, up
-  to torsion; `CoefficientHom.Intertwines.comp_eq` removes the torsion in characteristic zero.
-* `CoefficientHom.IsEquivariant.comp` and `CoefficientHom.IsEquivariant.inverse`: equivariance
-  is preserved by composition and by inverses of rational isomorphisms.
-* `CoefficientHom.isEquivariant_of_adjoin_eq_top`: equivariance on generators suffices.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom.Intertwines)}`CoefficientHom.Intertwines`
+  for $`f`, $`\alpha` and $`\beta`: the coefficient homomorphism $`f` intertwines $`\alpha`
+  and $`\beta`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom.IsEquivariant)}`CoefficientHom.IsEquivariant`
+  for $`f`, $`\iota_A` and $`\iota_B`: $`f` intertwines the two actions $`\iota_A` and $`\iota_B`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom.intertwines_ofHom_iff)}`CoefficientHom.intertwines_ofHom_iff`:
+  rational intertwining of a native homomorphism is integral intertwining with a common nonzero
+  denominator.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom.Intertwines.exists_zpow_comp_eq)}`CoefficientHom.Intertwines.exists_zpow_comp_eq`:
+  independence of the chosen denominator, up to torsion;
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom.Intertwines.comp_eq)}`CoefficientHom.Intertwines.comp_eq`
+  removes the torsion in characteristic zero.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom.IsEquivariant.comp)}`CoefficientHom.IsEquivariant.comp`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom.IsEquivariant.inverse)}`CoefficientHom.IsEquivariant.inverse`:
+  equivariance is preserved by composition and by inverses of rational isomorphisms.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom.isEquivariant_of_adjoin_eq_top)}`CoefficientHom.isEquivariant_of_adjoin_eq_top`:
+  equivariance on generators suffices.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, revised 2022 version of the article in *Arithmetic Geometry*
-  (Cornell–Silverman), Lemma 12.2: `Hom(A, B)` is torsion-free in every characteristic.
-* K. A. Ribet, *Abelian varieties over `ℚ` and modular forms*, Algebra and Topology 1992
+* J. S. Milne, _Abelian Varieties_, revised 2022 version of the article in _Arithmetic Geometry_
+  (Cornell–Silverman), Lemma 12.2: $`\operatorname{Hom}(A, B)` is torsion-free in every
+  characteristic.
+* K. A. Ribet, _Abelian varieties over $`\mathbb{Q}` and modular forms_, Algebra and Topology 1992
   (Taejon), §2, proof of Theorem 2.1.
 -/
 
@@ -75,9 +91,10 @@ variable {R : Type v} [CommRing R] {A B C : AbelianVariety K}
 
 /-! ### Intertwining -/
 
-/-- A homomorphism `f : A → B` with coefficients in `R` intertwines `α` and `β`, endomorphisms
-of `A` and of `B` with coefficients in `R`, when `f ∘ α = β ∘ f`. In the categorical order of
-`CoefficientHom.comp` this reads `α ≫ f = f ≫ β`. -/
+/-- A homomorphism $`f : A \to B` with coefficients in {lean}`R` intertwines {lean}`α` and
+{lean}`β`, endomorphisms of {lean}`A` and of {lean}`B` with coefficients in {lean}`R`, when
+$`f \circ \alpha = \beta \circ f`. In the categorical order of {name}`CoefficientHom.comp` this
+reads $`\alpha \gg f = f \gg \beta`. -/
 def Intertwines (f : CoefficientHom R A B) (α : R ⊗[ℤ] End A) (β : R ⊗[ℤ] End B) : Prop :=
   comp ((endEquiv R A).symm α) f = comp f ((endEquiv R B).symm β)
 
@@ -138,21 +155,24 @@ lemma Intertwines.smul_left {f : CoefficientHom R A B} {α : R ⊗[ℤ] End A}
     Intertwines (0 : CoefficientHom R A B) α β := by
   simp only [intertwines_iff, map_zero, LinearMap.zero_apply]
 
-/-- If `f` intertwines `α` with `β` and `α'` with `β'`, it intertwines their sums. -/
+/-- If {lean}`f` intertwines {lean}`α` with {lean}`β` and {lean}`α'` with {lean}`β'`, it intertwines
+their sums. -/
 lemma Intertwines.add_right {f : CoefficientHom R A B} {α α' : R ⊗[ℤ] End A}
     {β β' : R ⊗[ℤ] End B} (h : Intertwines f α β) (h' : Intertwines f α' β') :
     Intertwines f (α + α') (β + β') := by
   rw [intertwines_iff] at h h' ⊢
   rw [map_add, map_add, map_add, map_add, LinearMap.add_apply, h, h']
 
-/-- If `f` intertwines `α` with `β` and `α'` with `β'`, it intertwines their products. -/
+/-- If {lean}`f` intertwines {lean}`α` with {lean}`β` and {lean}`α'` with {lean}`β'`, it intertwines
+their products. -/
 lemma Intertwines.mul_right {f : CoefficientHom R A B} {α α' : R ⊗[ℤ] End A}
     {β β' : R ⊗[ℤ] End B} (h : Intertwines f α β) (h' : Intertwines f α' β') :
     Intertwines f (α * α') (β * β') := by
   rw [intertwines_iff] at h h' ⊢
   rw [endEquiv_symm_mul, endEquiv_symm_mul, comp_assoc, h, ← comp_assoc, h', comp_assoc]
 
-/-- If `f` intertwines `α` with `β`, it intertwines their multiples by the same scalar. -/
+/-- If {lean}`f` intertwines {lean}`α` with {lean}`β`, it intertwines their multiples by the same
+scalar. -/
 lemma Intertwines.smul_right {f : CoefficientHom R A B} {α : R ⊗[ℤ] End A}
     {β : R ⊗[ℤ] End B} (h : Intertwines f α β) (r : R) :
     Intertwines f (r • α) (r • β) := by
@@ -165,9 +185,10 @@ lemma Intertwines.smul_right {f : CoefficientHom R A B} {α : R ⊗[ℤ] End A}
 
 /-! ### Rational intertwining of native homomorphisms -/
 
-/-- If a native homomorphism `f` rationally intertwines `α` and `β`, then for every choice of
-integer `n` with `n • α` and `n • β` the images of integral endomorphisms `a` and `b`, the
-composites `a ≫ f` and `f ≫ b` have the same rational homomorphism. -/
+/-- If a native homomorphism {lean}`f` rationally intertwines {lean}`α` and {lean}`β`, then for
+every choice of integer {lean}`n` with $`n \cdot \alpha` and $`n \cdot \beta` the images of integral
+endomorphisms {lean}`a` and {lean}`b`, the composites $`a \gg f` and $`f \gg b` have the same
+rational homomorphism. -/
 lemma Intertwines.ofHom_comp_eq {f : A ⟶ B} {α : End0 A} {β : End0 B}
     (h : Intertwines (ofHom ℚ f) α β) {n : ℤ} {a : A ⟶ A} {b : B ⟶ B}
     (ha : (1 : ℚ) ⊗ₜ[ℤ] End.ofHom a = n • α) (hb : (1 : ℚ) ⊗ₜ[ℤ] End.ofHom b = n • β) :
@@ -176,28 +197,29 @@ lemma Intertwines.ofHom_comp_eq {f : A ⟶ B} {α : End0 A} {β : End0 B}
   rw [← comp_ofHom, ← comp_ofHom, ← intCast_smul_endEquiv_symm_eq_ofHom ha,
     ← intCast_smul_endEquiv_symm_eq_ofHom hb, map_smul, map_smul, LinearMap.smul_apply, h]
 
-/-- Independence of the chosen denominator, up to torsion: if a native homomorphism `f`
-rationally intertwines `α` and `β`, then for every integer `n` with `n • α` and `n • β` the
-images of integral endomorphisms `a` and `b`, the homomorphisms `a ≫ f` and `f ≫ b` agree after
-raising to some nonzero integer power. -/
+/-- Independence of the chosen denominator, up to torsion: if a native homomorphism {lean}`f`
+rationally intertwines {lean}`α` and {lean}`β`, then for every integer {lean}`n` with
+$`n \cdot \alpha` and $`n \cdot \beta` the images of integral endomorphisms {lean}`a` and {lean}`b`,
+the homomorphisms $`a \gg f` and $`f \gg b` agree after raising to some nonzero integer power. -/
 lemma Intertwines.exists_zpow_comp_eq {f : A ⟶ B} {α : End0 A} {β : End0 B}
     (h : Intertwines (ofHom ℚ f) α β) {n : ℤ} {a : A ⟶ A} {b : B ⟶ B}
     (ha : (1 : ℚ) ⊗ₜ[ℤ] End.ofHom a = n • α) (hb : (1 : ℚ) ⊗ₜ[ℤ] End.ofHom b = n • β) :
     ∃ m : ℤ, m ≠ 0 ∧ (a ≫ f) ^ m = (f ≫ b) ^ m :=
   ofHom_eq_ofHom_iff.mp (h.ofHom_comp_eq ha hb)
 
-/-- In characteristic zero, if a native homomorphism `f` rationally intertwines `α` and `β`, then
-for every integer `n` with `n • α` and `n • β` the images of integral endomorphisms `a` and `b`,
-the integral homomorphisms satisfy `a ≫ f = f ≫ b`. -/
+/-- In characteristic zero, if a native homomorphism {lean}`f` rationally intertwines {lean}`α` and
+{lean}`β`, then for every integer {lean}`n` with $`n \cdot \alpha` and $`n \cdot \beta` the images
+of integral endomorphisms {lean}`a` and {lean}`b`, the integral homomorphisms satisfy
+$`a \gg f = f \gg b`. -/
 lemma Intertwines.comp_eq [CharZero K] {f : A ⟶ B} {α : End0 A} {β : End0 B}
     (h : Intertwines (ofHom ℚ f) α β) {n : ℤ} {a : A ⟶ A} {b : B ⟶ B}
     (ha : (1 : ℚ) ⊗ₜ[ℤ] End.ofHom a = n • α) (hb : (1 : ℚ) ⊗ₜ[ℤ] End.ofHom b = n • β) :
     a ≫ f = f ≫ b :=
   ofHom_injective (h.ofHom_comp_eq ha hb)
 
-/-- A native homomorphism `f` rationally intertwines `α` and `β` exactly when some nonzero
-integer `n` makes `n • α` and `n • β` the images of integral endomorphisms `a` and `b` with
-`a ≫ f = f ≫ b`. -/
+/-- A native homomorphism {lean}`f` rationally intertwines {lean}`α` and {lean}`β` exactly when some
+nonzero integer $`n` makes $`n \cdot \alpha` and $`n \cdot \beta` the images of integral
+endomorphisms $`a` and $`b` with $`a \gg f = f \gg b`. -/
 theorem intertwines_ofHom_iff {f : A ⟶ B} {α : End0 A} {β : End0 B} :
     Intertwines (ofHom ℚ f) α β ↔ ∃ n : ℤ, n ≠ 0 ∧ ∃ (a : A ⟶ A) (b : B ⟶ B),
       (1 : ℚ) ⊗ₜ[ℤ] End.ofHom a = n • α ∧ (1 : ℚ) ⊗ₜ[ℤ] End.ofHom b = n • β ∧
@@ -227,9 +249,9 @@ theorem intertwines_ofHom_iff {f : A ⟶ B} {α : End0 A} {β : End0 B} :
 
 variable {E : Type w} [Semiring E] [Algebra R E]
 
-/-- A homomorphism `f : A → B` with coefficients in `R` is equivariant for actions `ιA` and `ιB`
-of an `R`-algebra `E` on `A` and on `B` when it intertwines `ιA x` and `ιB x` for every
-`x : E`. -/
+/-- A homomorphism $`f : A \to B` with coefficients in {lean}`R` is equivariant for actions
+{lean}`ιA` and {lean}`ιB` of an {lean}`R`-algebra {lean}`E` on {lean}`A` and on {lean}`B` when it
+intertwines $`\iota_A(x)` and $`\iota_B(x)` for every $`x : E`. -/
 def IsEquivariant (f : CoefficientHom R A B) (ιA : E →ₐ[R] R ⊗[ℤ] End A)
     (ιB : E →ₐ[R] R ⊗[ℤ] End B) : Prop :=
   ∀ x : E, Intertwines f (ιA x) (ιB x)
@@ -288,7 +310,8 @@ lemma isEquivariant_ofHom_mulBy (ι : E →ₐ[R] R ⊗[ℤ] End A) (n : ℤ) :
   rw [ofHom_mulBy, ← Int.cast_smul_eq_zsmul R]
   exact (isEquivariant_id ι).smul (n : R)
 
-/-- Every homomorphism with coefficients in `R` is equivariant for the scalar actions of `R`. -/
+/-- Every homomorphism with coefficients in {lean}`R` is equivariant for the scalar actions of
+{lean}`R`. -/
 @[simp] lemma isEquivariant_ofId (f : CoefficientHom R A B) :
     IsEquivariant f (Algebra.ofId R (R ⊗[ℤ] End A)) (Algebra.ofId R (R ⊗[ℤ] End B)) :=
   fun r => by
@@ -315,9 +338,10 @@ theorem isEquivariant_of_adjoin_eq_top {f : CoefficientHom R A B}
     rw [map_mul, map_mul]
     exact hx.mul_right hy
 
-/-- A native homomorphism `f` is equivariant for rational actions `ιA` and `ιB` exactly when
-for every `x : E` some nonzero integer `n` makes `n • ιA x` and `n • ιB x` the images of
-integral endomorphisms `a` and `b` with `a ≫ f = f ≫ b`. -/
+/-- A native homomorphism {lean}`f` is equivariant for rational actions {lean}`ιA` and {lean}`ιB`
+exactly when for every $`x : E` some nonzero integer $`n` makes $`n \cdot \iota_A(x)` and
+$`n \cdot \iota_B(x)` the images of integral endomorphisms $`a` and $`b` with $`a \gg f = f \gg b`.
+-/
 theorem isEquivariant_ofHom_iff {E : Type w} [Semiring E] [Algebra ℚ E] {f : A ⟶ B}
     {ιA : E →ₐ[ℚ] End0 A} {ιB : E →ₐ[ℚ] End0 B} :
     IsEquivariant (ofHom ℚ f) ιA ιB ↔ ∀ x : E, ∃ n : ℤ, n ≠ 0 ∧ ∃ (a : A ⟶ A) (b : B ⟶ B),

@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Descent
 public import TauCeti.Geometry.RingedSpace.PresheafedSpace.Gluing
 public import TauCeti.Geometry.RingedSpace.PresheafedSpace.HasColimits
 public import TauCeti.Topology.Category.TopCommRingCat.CompleteSeparated.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing pre-adic spaces
@@ -20,65 +23,69 @@ morphism of presheafed spaces obtained by gluing chartwise morphisms lift unique
 pre-adic spaces. Consequently, a cocone of pre-adic spaces with jointly surjective legs is a
 colimit whenever its underlying cocone of presheafed spaces is a colimit.
 
-This gives gluing in the category `𝒱^pre` of pre-adic spaces. Glue data in `𝒱^pre`
-(`TauCeti.PreAdicSpace.GlueData`) consist of pre-adic spaces `U i`, open immersions
-`f i j : V i j ⟶ U i` and transition morphisms `t i j : V i j ⟶ V j i` of pre-adic spaces
-satisfying the cocycle condition. Their underlying presheafed spaces of complete separated
-topological rings glue (`AlgebraicGeometry.PresheafedSpace.GlueData`), and the charts of the glued
-presheafed space are open immersions, so its stalks are those of the `U i`. Two points of the
-charts with the same image come from a point of an overlap `V i j`, where the transition
-morphisms are compatible with the stalk valuations; so the stalk valuations of the `U i` descend
-to the glued space (`TauCeti.PreAdicSpace.descend`). The resulting pre-adic space, with the charts
-as legs, is a colimit in `𝒱^pre` by the lifting statement above. As for schemes, the glued object
-is then `CategoryTheory.GlueData.glued`, its charts `ι i` are open immersions which are jointly
-surjective, and `V i j` is the intersection of the images of `U i` and `U j`.
+This gives gluing in the category $`\mathcal{V}^{\mathrm{pre}}` of pre-adic spaces. Glue data in
+$`\mathcal{V}^{\mathrm{pre}}` ({forward}`TauCeti.PreAdicSpace.GlueData`) consist of pre-adic spaces
+$`U i`, open immersions $`f i j : V i j \longrightarrow U i` and transition morphisms
+$`t i j : V i j \longrightarrow V j i` of pre-adic spaces satisfying the cocycle condition. Their
+underlying presheafed spaces of complete separated topological rings glue
+({name}`AlgebraicGeometry.PresheafedSpace.GlueData`), and the charts of the glued presheafed space
+are open immersions, so its stalks are those of the $`U i`. Two points of the charts with the same
+image come from a point of an overlap $`V i j`, where the transition morphisms are compatible with
+the stalk valuations; so the stalk valuations of the $`U i` descend to the glued space
+({name}`TauCeti.PreAdicSpace.descend`). The resulting pre-adic space, with the charts as legs, is a
+colimit in $`\mathcal{V}^{\mathrm{pre}}` by the lifting statement above. As for schemes, the glued
+object is then {name}`CategoryTheory.GlueData.glued`, its charts $`\iota i` are open immersions
+which are jointly surjective, and $`V i j` is the intersection of the images of $`U i` and $`U j`.
 
 Gluing adic spaces gives an adic space. The glued space is sheafy because a colimit of presheafed
 spaces with sheaf structure presheaves has a sheaf structure presheaf
-(`AlgebraicGeometry.PresheafedSpace.isSheaf_of_isColimit`). It is locally affinoid because its
-charts are open immersions covering it. Conversely its charts are open adic subspaces, so the
-glued space is adic exactly when every piece is (`TauCeti.PreAdicSpace.GlueData.isAdic_glued_iff`).
-Since `(Adic)` is a full subcategory of `𝒱^pre`, the glued adic space is then a colimit of the
-gluing diagram in `(Adic)`.
+({name}`AlgebraicGeometry.PresheafedSpace.isSheaf_of_isColimit`). It is locally affinoid because its
+charts are open immersions covering it. Conversely its charts are open adic subspaces, so the glued
+space is adic exactly when every piece is
+({forward}`TauCeti.PreAdicSpace.GlueData.isAdic_glued_iff`). Since $`(\mathrm{Adic})` is a full
+subcategory of $`\mathcal{V}^{\mathrm{pre}}`, the glued adic space is then a colimit of the gluing
+diagram in $`(\mathrm{Adic})`.
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.Hom.ofCover`: lift a presheafed-space morphism from its chartwise
+* {forward}`TauCeti.PreAdicSpace.Hom.ofCover`: lift a presheafed-space morphism from its chartwise
   lifts, for a jointly surjective family.
-* `TauCeti.PreAdicSpace.isColimitOfIsColimitForgetToPresheafedSpace`: lift an underlying
+* {forward}`TauCeti.PreAdicSpace.isColimitOfIsColimitForgetToPresheafedSpace`: lift an underlying
   colimit cocone with jointly surjective legs.
-* `TauCeti.PreAdicSpace.GlueData`: glue data of pre-adic spaces along open immersions.
-* `TauCeti.PreAdicSpace.GlueData.isoPresheafedSpace`: the underlying presheafed space of the glued
-  pre-adic space is the glued presheafed space.
-* `TauCeti.PreAdicSpace.GlueData.vPullbackConeIsLimit`: `V i j` is the pullback of the charts
-  `U i` and `U j` of the glued space.
-* `TauCeti.PreAdicSpace.GlueData.gluedAdicι`: for adic pieces, the charts of the glued adic
-  space, as a natural transformation out of the gluing diagram in `(Adic)`.
-* `TauCeti.PreAdicSpace.GlueData.isColimitGluedAdicCocone`: the universal property of the glued
-  adic space in `(Adic)`.
+* {forward}`TauCeti.PreAdicSpace.GlueData`: glue data of pre-adic spaces along open immersions.
+* {forward}`TauCeti.PreAdicSpace.GlueData.isoPresheafedSpace`: the underlying presheafed space of
+  the glued pre-adic space is the glued presheafed space.
+* {forward}`TauCeti.PreAdicSpace.GlueData.vPullbackConeIsLimit`: $`V i j` is the pullback of the
+  charts $`U i` and $`U j` of the glued space.
+* {forward}`TauCeti.PreAdicSpace.GlueData.gluedAdicι`: for adic pieces, the charts of the glued adic
+  space, as a natural transformation out of the gluing diagram in $`(\mathrm{Adic})`.
+* {forward}`TauCeti.PreAdicSpace.GlueData.isColimitGluedAdicCocone`: the universal property of the
+  glued adic space in $`(\mathrm{Adic})`.
 
 ## Main results
 
-* The `HasMulticoequalizer` instance for `TauCeti.PreAdicSpace.GlueData`: glue data of pre-adic
-  spaces have a glued pre-adic space `CategoryTheory.GlueData.glued`, and the forgetful functor to
-  presheafed spaces preserves it.
-* `TauCeti.PreAdicSpace.GlueData.ι_isOpenImmersion`: the charts of the glued space are open
+* The {name (full := CategoryTheory.Limits.HasMulticoequalizer)}`HasMulticoequalizer` instance for
+  {forward}`TauCeti.PreAdicSpace.GlueData`: glue data of pre-adic spaces have a glued pre-adic space
+  {name}`CategoryTheory.GlueData.glued`, and the forgetful functor to presheafed spaces preserves
+  it.
+* {forward}`TauCeti.PreAdicSpace.GlueData.ι_isOpenImmersion`: the charts of the glued space are open
   immersions.
-* `TauCeti.PreAdicSpace.GlueData.ι_jointly_surjective`: the charts of the glued space are jointly
-  surjective.
-* `TauCeti.PreAdicSpace.GlueData.ι_eq_iff_rel`: two points of the charts have the same image in
-  the glued space exactly when they come from a common point of an overlap.
-* `TauCeti.PreAdicSpace.GlueData.isSheafy_glued_iff`,
-  `TauCeti.PreAdicSpace.GlueData.isLocallyAffinoid_glued_iff`,
-  `TauCeti.PreAdicSpace.GlueData.isAdic_glued_iff`: the glued space is sheafy, locally affinoid,
-  or adic exactly when every piece is.
+* {forward}`TauCeti.PreAdicSpace.GlueData.ι_jointly_surjective`: the charts of the glued space are
+  jointly surjective.
+* {forward}`TauCeti.PreAdicSpace.GlueData.ι_eq_iff_rel`: two points of the charts have the same
+  image in the glued space exactly when they come from a common point of an overlap.
+* {forward}`TauCeti.PreAdicSpace.GlueData.isSheafy_glued_iff`,
+  {forward}`TauCeti.PreAdicSpace.GlueData.isLocallyAffinoid_glued_iff`,
+  {forward}`TauCeti.PreAdicSpace.GlueData.isAdic_glued_iff`: the glued space is sheafy, locally
+  affinoid, or adic exactly when every piece is.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.1 and §8.3.
-* Mathlib's `AlgebraicGeometry.PresheafedSpace.GlueData` provides the underlying gluing;
-  `CategoryTheory.Limits.IsColimit.ofFaithful` lifts its universal property. The construction of
-  the glued object follows `AlgebraicGeometry.Scheme.GlueData`.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.1 and §8.3.
+* Mathlib's {name}`AlgebraicGeometry.PresheafedSpace.GlueData` provides the underlying gluing;
+  {name}`CategoryTheory.Limits.IsColimit.ofFaithful` lifts its universal property. The construction
+  of the glued object follows
+  {name (scope := "Mathlib.AlgebraicGeometry.Gluing")}`AlgebraicGeometry.Scheme.GlueData`.
 -/
 
 public section
@@ -129,7 +136,7 @@ theorem Hom.comp_ofCover (j : ∀ i, U i ⟶ X)
   apply Hom.ext'
   simpa using hfac i
 
-/-- **The universal property of gluing lifts to pre-adic spaces.** A cocone whose legs are
+/-- *The universal property of gluing lifts to pre-adic spaces.* A cocone whose legs are
 jointly surjective is a colimit if its underlying cocone of presheafed spaces is a colimit. In
 particular, once the glued object and its chart inclusions have been equipped
 with their pre-adic structures, no further valuation condition is needed for the universal
@@ -156,8 +163,8 @@ theorem isColimitOfIsColimitForgetToPresheafedSpace_desc_toHom
 
 /-! ### Glue data of pre-adic spaces -/
 
-/-- **Glue data of pre-adic spaces**: glue data in the category `𝒱^pre` whose gluing maps
-`f i j : V i j ⟶ U i` are open immersions of pre-adic spaces. -/
+/-- *Glue data of pre-adic spaces*: glue data in the category $`\mathcal{V}^{\mathrm{pre}}` whose
+gluing maps $`f i j : V i j \longrightarrow U i` are open immersions of pre-adic spaces. -/
 structure GlueData extends CategoryTheory.GlueData PreAdicSpace.{u} where
   /-- The gluing maps are open immersions. -/
   f_open : ∀ i j, IsOpenImmersion (f i j)
@@ -191,7 +198,7 @@ private theorem toHom_glue_condition (i j : D.J) :
 /-- Points of charts with the same image in the glued presheafed space come from a point of an
 overlap, where the transition morphisms of pre-adic spaces are compatible with the stalk
 valuations. So the valuations they induce on the stalk of the glued presheafed space agree: the
-compatibility hypothesis of `descend` for the charts. -/
+compatibility hypothesis of {name}`descend` for the charts. -/
 private theorem comap_stalkMap_ι_eq (i j : D.J) (x : D.U i) (x' : D.U j)
     (h : (𝖣'.ι i).base x = (𝖣'.ι j).base x') :
     ValuationSpectrum.comap ((toRingPresheafedSpaceHom (X := D.U j) (𝖣'.ι j)).stalkMap x').hom
@@ -221,7 +228,7 @@ private noncomputable def gluedPreAdicSpace : PreAdicSpace.{u} :=
 private noncomputable def ιGlued (i : D.J) : D.U i ⟶ D.gluedPreAdicSpace :=
   toDescend (X := D.U) (π := fun k ↦ 𝖣'.ι k) _ _ D.comap_stalkMap_ι_eq i
 
-/-- The underlying morphism of presheafed spaces of `ιGlued i` is the chart `𝖣'.ι i`. -/
+/-- The underlying morphism of presheafed spaces of {lean}`D.ιGlued i` is the chart $`\iota i`. -/
 private theorem ιGlued_toHom (i : D.J) : (D.ιGlued i).toHom = 𝖣'.ι i :=
   toDescend_toHom (X := D.U) (π := fun k ↦ 𝖣'.ι k) ..
 
@@ -247,8 +254,8 @@ private noncomputable def isColimitMapCocone :
       -- `GlueData.mapGlueData`, so the legs are compared definitionally rather than by rewriting
       (Multicofork.ext (Iso.refl _) fun _ ↦ (Category.comp_id _).trans (Category.id_comp _).symm))
 
-/-- The glued pre-adic space is a colimit of the gluing diagram in `𝒱^pre`, since its charts are
-jointly surjective and its underlying multicofork is a colimit. -/
+/-- The glued pre-adic space is a colimit of the gluing diagram in $`\mathcal{V}^{\mathrm{pre}}`,
+since its charts are jointly surjective and its underlying multicofork is a colimit. -/
 private noncomputable def isColimitGluedMulticofork : IsColimit D.gluedMulticofork :=
   isColimitOfIsColimitForgetToPresheafedSpace _ (fun x ↦
     have ⟨i, y, hy⟩ := D.toPresheafedSpaceGlueData.ι_jointly_surjective x
@@ -256,9 +263,9 @@ private noncomputable def isColimitGluedMulticofork : IsColimit D.gluedMulticofo
     ⟨.right i, y, (congrArg (fun g ↦ g.base y) (D.ιGlued_toHom i)).trans hy⟩)
     D.isColimitMapCocone
 
-/-- **Glue data of pre-adic spaces glue**: the gluing diagram has a colimit in `𝒱^pre`. Its
-underlying presheafed space is the glued presheafed space, with the stalk valuations of the
-charts. -/
+/-- *Glue data of pre-adic spaces glue*: the gluing diagram has a colimit in
+$`\mathcal{V}^{\mathrm{pre}}`. Its underlying presheafed space is the glued presheafed space, with
+the stalk valuations of the charts. -/
 instance : HasMulticoequalizer 𝖣.diagram :=
   ⟨⟨⟨_, D.isColimitGluedMulticofork⟩⟩⟩
 
@@ -270,26 +277,26 @@ instance : PreservesColimit 𝖣.diagram.multispan forgetToPresheafedSpace :=
 noncomputable abbrev isoPresheafedSpace : 𝖣.glued.toPresheafedSpace ≅ 𝖣'.glued :=
   𝖣.gluedIso forgetToPresheafedSpace
 
-/-- Under `isoPresheafedSpace`, the charts of the glued pre-adic space are those of the glued
+/-- Under {name}`isoPresheafedSpace`, the charts of the glued pre-adic space are those of the glued
 presheafed space. -/
 @[reassoc]
 theorem ι_isoPresheafedSpace_inv (i : D.J) :
     𝖣'.ι i ≫ D.isoPresheafedSpace.inv = (𝖣.ι i).toHom :=
   𝖣.ι_gluedIso_inv forgetToPresheafedSpace i
 
-/-- **The charts of a glued pre-adic space are open immersions.** -/
+/-- *The charts of a glued pre-adic space are open immersions.* -/
 instance ι_isOpenImmersion (i : D.J) : IsOpenImmersion (𝖣.ι i) := by
   rw [IsOpenImmersion, ← D.ι_isoPresheafedSpace_inv]
   exact PresheafedSpace.IsOpenImmersion.comp (H := D.toPresheafedSpaceGlueData.ιIsOpenImmersion i)
     _ _
 
-/-- On points, the chart `ι k` of the glued pre-adic space is the chart of the glued presheafed
-space followed by `isoPresheafedSpace.inv`. -/
+/-- On points, the chart $`\iota k` of the glued pre-adic space is the chart of the glued presheafed
+space followed by {lean}`D.isoPresheafedSpace.inv`. -/
 private theorem isoPresheafedSpace_inv_base_ι (k : D.J) (z : D.U k) :
     D.isoPresheafedSpace.inv.base ((𝖣'.ι k).base z) = (𝖣.ι k).base z :=
   ConcreteCategory.congr_hom (congrArg PresheafedSpace.Hom.base (D.ι_isoPresheafedSpace_inv k)) z
 
-/-- **The charts of a glued pre-adic space are jointly surjective.** -/
+/-- *The charts of a glued pre-adic space are jointly surjective.* -/
 theorem ι_jointly_surjective (x : 𝖣.glued) : ∃ (i : D.J) (y : D.U i), (𝖣.ι i).base y = x :=
   -- the image of the cospan of open immersions `f i j`, `f i k` is again such a cospan, whose
   -- pullback is preserved by the forgetful functor to topological spaces
@@ -302,9 +309,9 @@ theorem ι_jointly_surjective (x : 𝖣.glued) : ∃ (i : D.J) (y : D.U i), (�
   𝖣.ι_jointly_surjective
     (forgetToPresheafedSpace ⋙ PresheafedSpace.forget _ ⋙ CategoryTheory.forget TopCat) x
 
-/-- **Points with the same image in a glued pre-adic space.** Points `x` of `U i` and `y` of
-`U j` have the same image in the glued space if and only if there is a point `z` of `V i j` with
-`f i j z = x` and `f j i (t i j z) = y`. -/
+/-- *Points with the same image in a glued pre-adic space.* Points {lean}`x` of $`U i` and {lean}`y`
+of $`U j` have the same image in the glued space if and only if there is a point $`z` of $`V i j`
+with $`f i j z = x` and $`f j i (t i j z) = y`. -/
 theorem ι_eq_iff_rel (i j : D.J) (x : D.U i) (y : D.U j) :
     (𝖣.ι i).base x = (𝖣.ι j).base y ↔
       D.toPresheafedSpaceGlueData.toTopGlueData.Rel ⟨i, x⟩ ⟨j, y⟩ := by
@@ -312,9 +319,9 @@ theorem ι_eq_iff_rel (i j : D.J) (x : D.U i) (y : D.U j) :
   exact ((TopCat.mono_iff_injective _).mp inferInstance).eq_iff.trans
     (D.toPresheafedSpaceGlueData.ι_eq_iff_rel i j x y)
 
-/-- **`V i j` is the intersection of the charts `U i` and `U j`**: the square formed by
-`f i j : V i j ⟶ U i`, `t i j ≫ f j i : V i j ⟶ U j` and the charts of the glued pre-adic space is
-a pullback in `𝒱^pre`. -/
+/-- *$`V i j` is the intersection of the charts $`U i` and $`U j`*: the square formed by
+$`f i j : V i j \longrightarrow U i`, $`t i j \gg f j i : V i j \longrightarrow U j` and the charts
+of the glued pre-adic space is a pullback in $`\mathcal{V}^{\mathrm{pre}}`. -/
 noncomputable def vPullbackConeIsLimit (i j : D.J) : IsLimit (𝖣.vPullbackCone i j) :=
   -- pullbacks along open immersions exist in `𝒱^pre` and are preserved by the forgetful functor,
   -- which reflects isomorphisms, so it reflects them
@@ -325,10 +332,10 @@ noncomputable def vPullbackConeIsLimit (i j : D.J) : IsLimit (𝖣.vPullbackCone
 
 /-! ### Gluing adic spaces -/
 
-/-- **A glued pre-adic space is sheafy exactly when the pieces are.** The overlaps `V i j` are
-sheafy as open subspaces of the `U i`, and the underlying presheafed space of the glued space is a
+/-- *A glued pre-adic space is sheafy exactly when the pieces are.* The overlaps $`V i j` are
+sheafy as open subspaces of the $`U i`, and the underlying presheafed space of the glued space is a
 colimit of the gluing diagram among presheafed spaces, whose structure presheaf is a limit of
-pushforwards of the structure sheaves of the `U i` and `V i j`. Conversely each `U i` is an open
+pushforwards of the structure sheaves of the $`U i` and $`V i j`. Conversely each $`U i` is an open
 subspace of the glued space. -/
 @[simp]
 theorem isSheafy_glued_iff : isSheafy 𝖣.glued ↔ ∀ i, isSheafy (D.U i) :=
@@ -340,7 +347,7 @@ theorem isSheafy_glued_iff : isSheafy 𝖣.glued ↔ ∀ i, isSheafy (D.U i) :=
         | .right i => hU i)
       (isColimitOfPreserves forgetToPresheafedSpace (colimit.isColimit 𝖣.diagram.multispan))⟩
 
-/-- **A glued pre-adic space is locally affinoid exactly when the pieces are**, since the charts
+/-- *A glued pre-adic space is locally affinoid exactly when the pieces are*, since the charts
 of the glued space are open immersions covering it. -/
 @[simp]
 theorem isLocallyAffinoid_glued_iff :
@@ -348,26 +355,27 @@ theorem isLocallyAffinoid_glued_iff :
   ⟨fun h i ↦ isLocallyAffinoid_of_isOpenImmersion h (𝖣.ι i), fun hU ↦
     isLocallyAffinoid_of_jointly_surjective 𝖣.ι hU D.ι_jointly_surjective⟩
 
-/-- **A glued pre-adic space is an adic space exactly when the pieces are**: gluing adic spaces
-gives an adic space, and conversely each `U i` is an open adic subspace of the glued space. -/
+/-- *A glued pre-adic space is an adic space exactly when the pieces are*: gluing adic spaces
+gives an adic space, and conversely each $`U i` is an open adic subspace of the glued space. -/
 @[simp]
 theorem isAdic_glued_iff : isAdic 𝖣.glued ↔ ∀ i, isAdic (D.U i) := by
   simp only [isAdic_iff, isSheafy_glued_iff, isLocallyAffinoid_glued_iff, forall_and]
 
-/-- **The gluing diagram of adic pieces lies in `(Adic)`**: if every piece `U i` is an adic
-space, then so is every object of the gluing diagram, the overlaps `V i j` being open adic
-subspaces of the `U i`. So the gluing diagram lifts to `(Adic)` as
-`isAdic.lift 𝖣.diagram.multispan (D.isAdic_multispan_obj hU)`. -/
+/-- *The gluing diagram of adic pieces lies in $`(\mathrm{Adic})`*: if every piece $`U i` is an adic
+space, then so is every object of the gluing diagram, the overlaps $`V i j` being open adic
+subspaces of the $`U i`. So the gluing diagram lifts to $`(\mathrm{Adic})`, by applying
+{name}`CategoryTheory.ObjectProperty.lift` for {name}`TauCeti.PreAdicSpace.isAdic` to the
+multispan functor of the gluing diagram and this lemma. -/
 theorem isAdic_multispan_obj (hU : ∀ i, isAdic (D.U i)) :
     ∀ j, isAdic (𝖣.diagram.multispan.obj j)
   | .left (⟨i, j⟩ : D.J × D.J) =>
     (isAdic_of_isOpenImmersion (hU i) (D.f i j) : isAdic (D.V (i, j)))
   | .right i => hU i
 
-/-- The charts of the glued adic space of glue data of pre-adic spaces whose pieces are adic
-spaces, as a natural transformation from the gluing diagram in `(Adic)` to the constant diagram
-at the glued adic space. Its legs are described by `gluedAdicι_app_right_hom` and
-`gluedAdicι_app_left_hom`. -/
+/-- The charts of the glued adic space of glue data of pre-adic spaces whose pieces are adic spaces,
+as a natural transformation from the gluing diagram in $`(\mathrm{Adic})` to the constant diagram at
+the glued adic space. Its legs are described by {forward}`gluedAdicι_app_right_hom` and
+{forward}`gluedAdicι_app_left_hom`. -/
 noncomputable def gluedAdicι (hU : ∀ i, isAdic (D.U i)) :
     isAdic.lift 𝖣.diagram.multispan (D.isAdic_multispan_obj hU) ⟶
       (Functor.const _).obj (⟨𝖣.glued, D.isAdic_glued_iff.mpr hU⟩ : AdicSpace.{u}) where
@@ -375,20 +383,20 @@ noncomputable def gluedAdicι (hU : ∀ i, isAdic (D.U i)) :
   naturality _ _ f := ObjectProperty.hom_ext (P := isAdic)
     ((colimit.w 𝖣.diagram.multispan f).trans (Category.comp_id _).symm)
 
-/-- The leg of `gluedAdicι` at `U i` is the chart `ι i` of the glued pre-adic space. -/
+/-- The leg of {name}`gluedAdicι` at $`U i` is the chart $`\iota i` of the glued pre-adic space. -/
 @[simp]
 theorem gluedAdicι_app_right_hom (hU : ∀ i, isAdic (D.U i)) (i : D.J) :
     ((D.gluedAdicι hU).app (.right i)).hom = 𝖣.ι i := (rfl)
 
-/-- The leg of `gluedAdicι` at `V i j` is `f i j ≫ ι i`. -/
+/-- The leg of {name}`gluedAdicι` at $`V i j` is $`f i j \gg \iota i`. -/
 @[simp]
 theorem gluedAdicι_app_left_hom (hU : ∀ i, isAdic (D.U i)) (i j : D.J) :
     ((D.gluedAdicι hU).app (.left (i, j))).hom = D.f i j ≫ 𝖣.ι i :=
   (congrArg (·.hom) ((Cocone.mk _ (D.gluedAdicι hU)).w (.fst (i, j)))).symm
 
-/-- **The universal property of the glued adic space**: gluing adic spaces along open immersions
-gives a colimit of the gluing diagram in the category `(Adic)` of adic spaces, with the charts
-`gluedAdicι` as legs. -/
+/-- *The universal property of the glued adic space*: gluing adic spaces along open immersions gives
+a colimit of the gluing diagram in the category $`(\mathrm{Adic})` of adic spaces, with the charts
+{name}`gluedAdicι` as legs. -/
 noncomputable def isColimitGluedAdicCocone (hU : ∀ i, isAdic (D.U i)) :
     IsColimit (Cocone.mk _ (D.gluedAdicι hU)) :=
   -- the image of this cocone in `𝒱^pre` is the colimit cocone of the gluing diagram, up to the

@@ -9,30 +9,35 @@ public import Mathlib.Topology.Sheaves.Functors
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Hom.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Sheaf
 
+set_option doc.verso true
+
 /-!
 # Global sections determine maps into affinoid spectra
 
-For an arbitrary pre-adic space `X`, a morphism `X → Spa(A, A⁺)` induces a continuous ring map
-`A → 𝒪_X(X)` carrying `A⁺` into `𝒪_X⁺(X)`; this map and its basic properties are in
-`Affinoid/Hom/Basic.lean`. Its composite with the germ at a point recovers the valuation of the
-image point, without choosing a representative value group.
+For an arbitrary pre-adic space $`X`, a morphism $`X \to \operatorname{Spa}(A, A^+)` induces a
+continuous ring map $`A \to \mathcal{O}_X(X)` carrying $`A^+` into $`\mathcal{O}_X^+(X)`; this map
+and its basic properties are in
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Hom.Basic`. Its composite with
+the germ at a point recovers the valuation of the image point, without choosing a representative
+value group.
 
-If the structure presheaf of `X` is a sheaf, this global-sections map determines the entire
+If the structure presheaf of $`X` is a sheaf, this global-sections map determines the entire
 morphism, not just its map on points. On each rational open of the target, the universal property
-of completed rational localisation determines the map on sections from its values on `A`.
+of completed rational localisation determines the map on sections from its values on $`A`.
 The sheaf property of the source then gives equality on all opens. In particular this applies
 to every adic source, without affinoidness or quasi-compactness assumptions.
 
-This proves the injectivity direction of the correspondence between morphisms into affinoids
-and continuous, integral-section-preserving maps on global sections. The converse construction of
-a morphism from such a ring map, for an adic source, is `TauCeti.AdicSpace.homSpaEquiv` in
-`Affinoid/Hom/Spa.lean`.
+This proves the injectivity direction of the correspondence between morphisms into affinoids and
+continuous, integral-section-preserving maps on global sections. The converse construction of a
+morphism from such a ring map, for an adic source, is
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Hom.Spa")}`TauCeti.AdicSpace.homSpaEquiv`
+in {module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Hom.Spa`.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217 (1994),
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217 (1994),
   513–551, Proposition 2.1(ii).
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1.
 -/
 
 public section
@@ -129,10 +134,11 @@ theorem presentationLimitAppTop_injective (hX : PreAdicSpace.isSheafy X) :
           X.toPresheafedSpace.presheaf).map (homOfLE le_top).op) htop)
       (toPresentationLimit_comp_app_spaBasicOpen P Aplus fb _ gc i).symm)
 
-/-- **Morphisms into `Spa(A, A⁺)` are determined on a dense set**: two morphisms from a sheafy
-pre-adic space `X` to `Spa(A, A⁺)` are equal as soon as their global-sections maps `A → 𝒪_X(X)`
-agree on the image of a map `d : D → A` with dense range. The global-sections maps determine the
-morphisms, and they are continuous ring homomorphisms into a Hausdorff ring. -/
+/-- *Morphisms into $`\operatorname{Spa}(A, A^+)` are determined on a dense set*: two morphisms from
+a sheafy pre-adic space {lean}`X` to $`\operatorname{Spa}(A, A^+)` are equal as soon as their
+global-sections maps $`A \to \mathcal{O}_X(X)` agree on the image of a map $`d : D \to A` with dense
+range. The global-sections maps determine the morphisms, and they are continuous ring homomorphisms
+into a Hausdorff ring. -/
 theorem presentationLimitPreAdicSpace_hom_ext_of_denseRange {D : Type*} {d : D → A}
     (hd : DenseRange d) (hX : PreAdicSpace.isSheafy X)
     {f g : X ⟶ presentationLimitPreAdicSpace P Aplus hAplus hP}
@@ -144,10 +150,11 @@ theorem presentationLimitPreAdicSpace_hom_ext_of_denseRange {D : Type*} {d : D �
     exact RingHom.ext <| congrFun <| hd.equalizer (continuous_presentationLimitAppTop _ _ _ _ f)
       (continuous_presentationLimitAppTop _ _ _ _ g) (funext h)
 
-/-- **Morphisms into `Spa(A, A⁺)` are unique when `ℤ` is dense in `A`**: a sheafy pre-adic space
-`X` has at most one morphism to `Spa(A, A⁺)`, since every ring homomorphism agrees on the image
-of `ℤ` (`presentationLimitPreAdicSpace_hom_ext_of_denseRange`). This applies to `ℤ_p`, and to
-every `A` that is a quotient of `ℤ`. -/
+/-- *Morphisms into $`\operatorname{Spa}(A, A^+)` are unique when $`\mathbb{Z}` is dense in
+{lean}`A`*: a sheafy pre-adic space {lean}`X` has at most one morphism to
+$`\operatorname{Spa}(A, A^+)`, since every ring homomorphism agrees on the image of $`\mathbb{Z}`
+({name}`presentationLimitPreAdicSpace_hom_ext_of_denseRange`). This applies to $`\mathbb{Z}_p`, and
+to every {lean}`A` that is a quotient of $`\mathbb{Z}`. -/
 theorem subsingleton_hom_presentationLimitPreAdicSpace_of_denseRange_intCast
     (hA : DenseRange (Int.cast : ℤ → A)) (hX : PreAdicSpace.isSheafy X) :
     Subsingleton (X ⟶ presentationLimitPreAdicSpace P Aplus hAplus hP) :=

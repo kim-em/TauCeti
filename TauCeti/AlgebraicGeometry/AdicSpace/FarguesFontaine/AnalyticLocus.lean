@@ -6,44 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.FarguesFontaine.GaussPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Analytic points of `Spa(A_inf, A_inf)` outside `𝒴`
+# Analytic points of $`\operatorname{Spa}(A_{\mathrm{inf}}, A_{\mathrm{inf}})` outside
+$`\mathcal{Y}`
 
-Let `O` be the ring of integers of a valuation `v : Valuation K ℝ≥0` on a field `K`, perfect of
-characteristic `p`, let `ϖ ∈ O` be nonzero with `v(ϖ) < 1`, and give `𝕎 O` the `(p, [ϖ])`-adic
-topology; for `O = 𝒪_F` and a pseudouniformiser `ϖ` this is `A_inf`. The analytic locus of
-`Spa(𝕎 O, 𝕎 O)` is `D(p) ∪ D([ϖ])` (`TauCeti.FarguesFontaine.mem_spaAnalytic_iff_of_isAdic`),
-and it contains `𝒴 = D(p) ∩ D([ϖ])`. This file shows that the containment is strict, with an
-analytic point outside `𝒴` on either side.
+Let $`O` be the ring of integers of a valuation $`v : K \to \mathbb{R}_{\ge 0}` on a field $`K`,
+perfect of characteristic $`p`, let $`\varpi \in O` be nonzero with $`v(\varpi) < 1`, and give
+$`\mathbb{W} O` the $`(p, [\varpi])`-adic topology; for $`O = \mathcal{O}_F` and a pseudouniformiser
+$`\varpi` this is $`A_{\mathrm{inf}}`. The analytic locus of
+$`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` is $`D(p) \cup D([\varpi])`
+({name}`TauCeti.FarguesFontaine.mem_spaAnalytic_iff_of_isAdic`), and it contains
+$`\mathcal{Y} = D(p) \cap D([\varpi])`. This file shows that the containment is strict, with an
+analytic point outside $`\mathcal{Y}` on either side.
 
-* The Gauss point `η_0` of radius `0`, `∑ₙ [xₙ] pⁿ ↦ v(x₀)`, is the valuation `v` pulled back along
-  the projection `𝕎 O → O` to the first coordinate. Its support is `p 𝕎 O`
-  (`TauCeti.FarguesFontaine.supp_gaussPoint_zero`), so it kills `p` but not `[ϖ]`, and lies in
-  `D([ϖ]) \ 𝒴`.
-* A maximal ideal `𝔪` of `O` contains `ϖ`, which is not a unit, and the residue field `k = O ⧸ 𝔪`
-  is perfect of characteristic `p`. This part only uses that `O` is perfect of characteristic `p`
-  and that `ϖ` is not a unit. The `p`-adic valuation of `𝕎 k`, pulled back along
-  `𝕎 O → 𝕎 k`, kills `[ϖ]` but not `p`, so it lies in `D(p) \ 𝒴`. The `p`-adic valuation
-  `x ↦ ρ ^ (ord_p x)` of `𝕎 k` is the Gauss valuation `λ_ρ` for the trivial valuation of `k`
-  (`Valuation.integers_self_iff`).
+* The Gauss point $`\eta_0` of radius $`0`, $`\sum_n [x_n] p^n \mapsto v(x_0)`, is the valuation
+  $`v` pulled back along the projection $`\mathbb{W} O \to O` to the first coordinate. Its support
+  is $`p \mathbb{W} O` ({name}`TauCeti.FarguesFontaine.supp_gaussPoint_zero`), so it kills $`p` but
+  not $`[\varpi]`, and lies in $`D([\varpi]) \setminus \mathcal{Y}`.
+* A maximal ideal $`\mathfrak{m}` of $`O` contains $`\varpi`, which is not a unit, and the residue
+  field $`k = O / \mathfrak{m}` is perfect of characteristic $`p`. This part only uses that $`O` is
+  perfect of characteristic $`p` and that $`\varpi` is not a unit. The $`p`-adic valuation of
+  $`\mathbb{W} k`, pulled back along $`\mathbb{W} O \to \mathbb{W} k`, kills $`[\varpi]` but not
+  $`p`, so it lies in $`D(p) \setminus \mathcal{Y}`. The $`p`-adic valuation
+  $`x \mapsto \rho^{\operatorname{ord}_p x}` of $`\mathbb{W} k` is the Gauss valuation
+  $`\lambda_\rho` for the trivial valuation of $`k` ({name}`Valuation.integers_self_iff`).
 
-In the usual picture of `Spa(A_inf, A_inf)` these are the points written `x_L` and `x_crys`.
+In the usual picture of $`\operatorname{Spa}(A_{\mathrm{inf}}, A_{\mathrm{inf}})` these are the
+points written $`x_L` and $`x_{\mathrm{crys}}`.
 
 ## Main results
 
-* `TauCeti.FarguesFontaine.gaussPoint_zero_mem_spaAnalytic` and
-  `TauCeti.FarguesFontaine.gaussPoint_zero_notMem_spaY` : `η_0` is an analytic point outside `𝒴`.
-* `TauCeti.FarguesFontaine.exists_mem_spa_natCast_notMem_supp_teichmuller_mem_supp` : some point
-  of `Spa(𝕎 O, 𝕎 O)` kills `[ϖ]` but not `p`.
-* `TauCeti.FarguesFontaine.spaY_ssubset_spaAnalytic` : `𝒴` is strictly contained in the analytic
-  locus.
+* {forward}`TauCeti.FarguesFontaine.gaussPoint_zero_mem_spaAnalytic` and
+  {forward}`TauCeti.FarguesFontaine.gaussPoint_zero_notMem_spaY` : $`\eta_0` is an analytic point
+  outside $`\mathcal{Y}`.
+* {forward}`TauCeti.FarguesFontaine.exists_mem_spa_natCast_notMem_supp_teichmuller_mem_supp` : some
+  point of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` kills $`[\varpi]` but not $`p`.
+* {forward}`TauCeti.FarguesFontaine.spaY_ssubset_spaAnalytic` : $`\mathcal{Y}` is strictly contained
+  in the analytic locus.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), Chapter 1.
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry*, Lecture 12.
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_, Lecture 12.
 -/
 
 public section
@@ -57,8 +66,9 @@ open TauCeti.ValuationSpectrum _root_.WittVector TauCeti.WittVector
 variable {p : ℕ} [Fact p.Prime] {K O : Type*} [Field K] [CommRing O] [Algebra O K] [CharP O p]
   [PerfectRing O p] {v : Valuation K ℝ≥0} [TopologicalSpace (WittVector p O)] {ϖ : O}
 
-/-- **The Gauss point `η_0` of radius `0` is analytic**: it lies in `Spa(𝕎 O, 𝕎 O)` and does not
-kill `[ϖ]`, for a nonzero `ϖ` with `v(ϖ) < 1` and the `(p, [ϖ])`-adic topology on `𝕎 O`. -/
+/-- *The Gauss point $`\eta_0` of radius $`0` is analytic*: it lies in
+$`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` and does not kill $`[\varpi]`, for a nonzero
+{lean}`ϖ` with $`v(\varpi) < 1` and the $`(p, [\varpi])`-adic topology on $`\mathbb{W} O`. -/
 theorem gaussPoint_zero_mem_spaAnalytic
     (hI : IsAdic (Ideal.span {(p : WittVector p O), teichmuller p ϖ})) (hv : v.Integers O)
     (hϖ₀ : ϖ ≠ 0) (hϖ : v (algebraMap O K ϖ) < 1) :
@@ -68,15 +78,16 @@ theorem gaussPoint_zero_mem_spaAnalytic
   rw [mem_supp_iff, gaussPoint_vle_iff]
   simp [map_eq_zero_iff _ hv.hom_inj, hϖ₀]
 
-/-- **The Gauss point `η_0` of radius `0` is not in `𝒴`**: it kills `p`. -/
+/-- *The Gauss point $`\eta_0` of radius $`0` is not in $`\mathcal{Y}`*: it kills {lean}`p`. -/
 theorem gaussPoint_zero_notMem_spaY (hv : v.Integers O) :
     gaussPoint p hv 0 zero_lt_one ∉ spaY p ϖ := fun h ↦
   ((mem_spaY_iff p ϖ _).mp h).2.1 (supp_gaussPoint_zero hv ▸ Ideal.mem_span_singleton_self _)
 
 omit [CharP O p] [PerfectRing O p] in
-/-- The point of `Spa(𝕎 O, 𝕎 O)` attached to a ring homomorphism `φ : O → k` into a perfect field
-of characteristic `p` killing `ϖ`: the `p`-adic valuation `λ_{1/2}(x) = 2 ^ (-ord_p x)` of `𝕎 k`,
-pulled back along `𝕎 O → 𝕎 k`, kills `[ϖ]` but not `p`. -/
+/-- The point of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` attached to a ring homomorphism
+$`\varphi : O \to k` into a perfect field of characteristic {lean}`p` killing {lean}`ϖ`: the
+{lean}`p`-adic valuation $`\lambda_{1/2}(x) = 2^{-\operatorname{ord}_p(x)}` of $`\mathbb{W} k`,
+pulled back along $`\mathbb{W} O \to \mathbb{W} k`, kills $`[\varpi]` but not {lean}`p`. -/
 private theorem exists_mem_spa_natCast_notMem_supp_teichmuller_mem_supp_of_ringHom {k : Type*}
     [Field k] [CharP k p] [PerfectRing k p] (φ : O →+* k) (hφ : φ ϖ = 0)
     (hI : IsAdic (Ideal.span {(p : WittVector p O), teichmuller p ϖ})) :
@@ -96,10 +107,12 @@ private theorem exists_mem_spa_natCast_notMem_supp_teichmuller_mem_supp_of_ringH
   · simp [w]
   · simp [w, hφ]
 
-/-- **A point of `Spa(𝕎 O, 𝕎 O)` killing `[ϖ]` but not `p`**, for a perfect ring `O` of
-characteristic `p`, a nonunit `ϖ ∈ O` (for instance `v(ϖ) < 1` when `O` is a ring of integers of
-`v`), and the `(p, [ϖ])`-adic topology on `𝕎 O`: the `p`-adic valuation of the Witt vectors of a
-residue field of `O`, pulled back to `𝕎 O`. It is an analytic point outside `𝒴`, in `D(p) \ 𝒴`. -/
+/-- *A point of $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)` killing $`[\varpi]` but not
+{lean}`p`*, for a perfect ring {lean}`O` of characteristic {lean}`p`, a nonunit $`\varpi \in O` (for
+instance $`v(\varpi) < 1` when {lean}`O` is a ring of integers of $`v`), and the
+$`(p, [\varpi])`-adic topology on $`\mathbb{W} O`: the {lean}`p`-adic valuation of the Witt vectors
+of a residue field of {lean}`O`, pulled back to $`\mathbb{W} O`. It is an analytic point outside
+$`\mathcal{Y}`, in $`D(p) \setminus \mathcal{Y}`. -/
 theorem exists_mem_spa_natCast_notMem_supp_teichmuller_mem_supp
     (hI : IsAdic (Ideal.span {(p : WittVector p O), teichmuller p ϖ})) (hϖ : ¬IsUnit ϖ) :
     ∃ x ∈ spa (⊤ : Subring (WittVector p O)),
@@ -116,10 +129,11 @@ theorem exists_mem_spa_natCast_notMem_supp_teichmuller_mem_supp
   exact exists_mem_spa_natCast_notMem_supp_teichmuller_mem_supp_of_ringHom (Ideal.Quotient.mk 𝔪)
     (Ideal.Quotient.eq_zero_iff_mem.mpr (hϖ𝔪 (Ideal.mem_span_singleton_self ϖ))) hI
 
-/-- **`𝒴` is strictly contained in the analytic locus** of `Spa(𝕎 O, 𝕎 O)`, for a nonzero `ϖ` with
-`v(ϖ) < 1` and the `(p, [ϖ])`-adic topology on `𝕎 O`: the Gauss point `η_0` is analytic and not in
-`𝒴`. (`exists_mem_spa_natCast_notMem_supp_teichmuller_mem_supp` gives a second such point, on the
-other side.) -/
+/-- *$`\mathcal{Y}` is strictly contained in the analytic locus* of
+$`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`, for a nonzero {lean}`ϖ` with $`v(\varpi) < 1` and
+the $`(p, [\varpi])`-adic topology on $`\mathbb{W} O`: the Gauss point $`\eta_0` is analytic and not
+in $`\mathcal{Y}`. ({name}`exists_mem_spa_natCast_notMem_supp_teichmuller_mem_supp` gives a second
+such point, on the other side.) -/
 theorem spaY_ssubset_spaAnalytic
     (hI : IsAdic (Ideal.span {(p : WittVector p O), teichmuller p ϖ})) (hv : v.Integers O)
     (hϖ₀ : ϖ ≠ 0) (hϖ : v (algebraMap O K ϖ) < 1) :

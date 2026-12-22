@@ -14,28 +14,32 @@ import TauCeti.AlgebraicGeometry.AbelianVariety.DimensionZero
 import TauCeti.AlgebraicGeometry.AbelianVariety.FaithfullyFlat
 import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Criteria
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Flat.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of homomorphisms of abelian varieties
 
-The degree of an isogeny is its rank at the identity of the target. This rank is constant and
-equals both the rank of the scheme-theoretic kernel and the degree of the induced extension of
-function fields, including its inseparable part. The comparisons use
-`TauCeti.GroupScheme.degree` (via `TauCeti.GroupScheme.finrank_kernel_hom`) and
-`Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap`.
+The degree of an isogeny is its rank at the identity of the target. This rank is constant and equals
+both the rank of the scheme-theoretic kernel and the degree of the induced extension of function
+fields, including its inseparable part. The comparisons use {name}`TauCeti.GroupScheme.degree` (via
+{name}`TauCeti.GroupScheme.finrank_kernel_hom`) and
+{name (full := AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap)}`Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap`.
 We extend the degree to all homomorphisms by assigning degree zero to non-isogenies.
 
 The resulting degree is multiplicative on isogenies, and more generally on composites
-`A ⟶ B ⟶ C` with `dim B ≤ dim A` (`TauCeti.AlgebraicGeometry.AbelianVariety.deg_comp`), since such
-a composite is an isogeny exactly when both factors are. It is invariant under field extension.
-Isomorphisms are exactly the homomorphisms of degree one. Pointwise inversion preserves degree.
-Every endomorphism in dimension zero has degree one, and the zero endomorphism in positive
-dimension has degree zero.
+$`A \longrightarrow B \longrightarrow C` with $`\dim B \le \dim A`
+({forward}`TauCeti.AlgebraicGeometry.AbelianVariety.deg_comp`), since such a composite is an isogeny
+exactly when both factors are. It is invariant under field extension. Isomorphisms are exactly the
+homomorphisms of degree one. Pointwise inversion preserves degree. Every endomorphism in dimension
+zero has degree one, and the zero endomorphism in positive dimension has degree zero.
 
 ## References
 
-* J. S. Milne, [*Abelian Varieties*, §8](https://www.jmilne.org/math/xnotes/AVs.pdf#page=12).
-* J. S. Milne, [*Abelian Varieties*, course notes, §10](https://www.jmilne.org/math/CourseNotes/AV.pdf#page=52).
+* J. S. Milne, [_Abelian Varieties_, §8](https://www.jmilne.org/math/xnotes/AVs.pdf#page=12).
+* J. S. Milne, [_Abelian Varieties_, course notes,
+  §10](https://www.jmilne.org/math/CourseNotes/AV.pdf#page=52).
 -/
 
 public section
@@ -62,7 +66,7 @@ theorem IsIsogeny.deg_eq_groupScheme_degree {f : A ⟶ B} (hf : IsIsogeny f) (s 
     deg f = GroupScheme.degree ((CommGrp.forget₂Grp _).map f.hom) s := by
   rw [Subsingleton.elim s (IsLocalRing.closedPoint K), deg, ite_eq_left hf]
 
-/-- An isogeny of abelian varieties is a group-scheme isogeny of degree `deg f`. -/
+/-- An isogeny of abelian varieties is a group-scheme isogeny of degree {lean}`deg f`. -/
 theorem IsIsogeny.isogenyOfDegree_deg {f : A ⟶ B} (hf : IsIsogeny f) :
     GroupScheme.IsogenyOfDegree ((CommGrp.forget₂Grp _).map f.hom) (deg f) :=
   ⟨(isIsogeny_iff_groupScheme_isIsogeny f).mp hf, fun s ↦ (hf.deg_eq_groupScheme_degree s).symm⟩
@@ -116,11 +120,12 @@ theorem deg_comp_of_isIsogeny {f : A ⟶ B} {g : B ⟶ C} (hf : IsIsogeny f) (hg
   rw [(hf.comp hg).deg_eq_groupScheme_degree s, InducedCategory.comp_hom, Functor.map_comp]
   exact (hf.isogenyOfDegree_deg.comp hg.isogenyOfDegree_deg).degree_eq s
 
-/-- The degree is multiplicative on a composite `A ⟶ B ⟶ C` whose middle variety `B` has
-dimension at most that of the source `A`, in particular on composites of homomorphisms between
-abelian varieties of equal dimension. Without the dimension hypothesis this fails: for the trivial
-abelian variety `0` and a positive-dimensional `B`, the composite `0 ⟶ B ⟶ 0` is the identity, of
-degree one, while `0 ⟶ B` is not an isogeny and has degree zero. -/
+/-- The degree is multiplicative on a composite $`A \longrightarrow B \longrightarrow C` whose
+middle variety {lean}`B` has dimension at most that of the source {lean}`A`, in particular on
+composites of homomorphisms between abelian varieties of equal dimension. Without the dimension
+hypothesis this fails: for the trivial abelian variety $`0` and a positive-dimensional {lean}`B`,
+the composite $`0 \longrightarrow B \longrightarrow 0` is the identity, of degree one, while
+$`0 \longrightarrow B` is not an isogeny and has degree zero. -/
 theorem deg_comp (f : A ⟶ B) (g : B ⟶ C) (hdim : B.dim ≤ A.dim) :
     deg (f ≫ g) = deg f * deg g := by
   by_cases h : IsIsogeny f ∧ IsIsogeny g

@@ -8,57 +8,70 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Adic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Complete.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral stalks `𝒪⁺_{X,x}` of a pre-adic space
+# The integral stalks $`\mathcal{O}^+_{X,x}` of a pre-adic space
 
-For a point `x` of a pre-adic space `X`, the *integral stalk* `𝒪⁺_{X,x}` is the stalk at `x` of the
-presheaf `𝒪_X⁺` of integral sections. Since stalks of presheaves of rings are filtered colimits,
-the inclusion `𝒪_X⁺ ⟶ 𝒪_X` induces an injection `𝒪⁺_{X,x} → 𝒪_{X,x}`, and this file treats
-`𝒪⁺_{X,x}` as its image: the subring of germs at `x` of integral sections near `x`.
+For a point $`x` of a pre-adic space $`X`, the _integral stalk_ $`\mathcal{O}^+_{X,x}` is the stalk
+at $`x` of the presheaf $`\mathcal{O}_X^+` of integral sections. Since stalks of presheaves of rings
+are filtered colimits, the inclusion $`\mathcal{O}_X^+ \longrightarrow \mathcal{O}_X` induces an
+injection $`\mathcal{O}^+_{X,x} \to \mathcal{O}_{X,x}`, and this file treats $`\mathcal{O}^+_{X,x}`
+as its image: the subring of germs at $`x` of integral sections near $`x`.
 
-Every germ in `𝒪⁺_{X,x}` is sub-unit for the stalk valuation `v_x`. When `X` is locally affinoid
-the converse holds:
+Every germ in $`\mathcal{O}^+_{X,x}` is sub-unit for the stalk valuation $`v_x`. When $`X` is
+locally affinoid the converse holds:
 
-```text
+```
 𝒪⁺_{X,x} = { f ∈ 𝒪_{X,x} : v_x(f) ≤ 1 }.
 ```
 
-The input is that for a section `s` over an open `U` the locus `{y ∈ U : v_y(s_y) ≤ 1}` is open: on
-an open affinoid `Spa(A, A⁺)` inside `U` the section is an element `a` of `A`, and the locus is
-the rational subset `{|a| ≤ 1}`.
+The input is that for a section $`s` over an open $`U` the locus $`\{y \in U : v_y(s_y) \le 1\}` is
+open: on an open affinoid $`\operatorname{Spa}(A, A^+)` inside $`U` the section is an element $`a`
+of $`A`, and the locus is the rational subset $`\{|a| \le 1\}`.
 
-Consequently the maximal ideal `𝔪_x` of `𝒪_{X,x}`, the support of `v_x`, lies in `𝒪⁺_{X,x}`, and the
-residue map identifies `𝒪⁺_{X,x}/𝔪_x` with the valuation ring `k(x)⁺` of `v_x` on the residue field
-`k(x)`. If `ϖ ∈ 𝒪⁺_{X,x}` is a unit of `𝒪_{X,x}`, for instance the germ of a topologically nilpotent
-unit of an affinoid neighbourhood, then `𝔪_x ⊆ ϖⁿ𝒪⁺_{X,x}` for every `n`, so that reduction modulo
-`ϖⁿ` does not see `𝔪_x`: the residue map induces `𝒪⁺_{X,x}/ϖⁿ ≅ k(x)⁺/ϖⁿ`. So the integral stalks
-modulo `ϖⁿ` depend only on the valued residue field `(k(x), k(x)⁺)`.
+Consequently the maximal ideal $`\mathfrak{m}_x` of $`\mathcal{O}_{X,x}`, the support of $`v_x`,
+lies in $`\mathcal{O}^+_{X,x}`, and the residue map identifies $`\mathcal{O}^+_{X,x}/\mathfrak{m}_x`
+with the valuation ring $`k(x)^+` of $`v_x` on the residue field $`k(x)`. If
+$`\varpi \in \mathcal{O}^+_{X,x}` is a unit of $`\mathcal{O}_{X,x}`, for instance the germ of a
+topologically nilpotent unit of an affinoid neighbourhood, then
+$`\mathfrak{m}_x \subseteq \varpi^n\mathcal{O}^+_{X,x}` for every $`n`, so that reduction modulo
+$`\varpi^n` does not see $`\mathfrak{m}_x`: the residue map induces
+$`\mathcal{O}^+_{X,x}/\varpi^n \cong k(x)^+/\varpi^n`. So the integral stalks modulo $`\varpi^n`
+depend only on the valued residue field $`(k(x), k(x)^+)`.
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.plusStalk`: the integral stalk `𝒪⁺_{X,x}`, a subring of `𝒪_{X,x}`.
-* `TauCeti.PreAdicSpace.plusStalkResidue`: the residue map `𝒪⁺_{X,x} → k(x)⁺`.
-* `TauCeti.PreAdicSpace.plusStalkQuotientMaximalIdealEquiv`: `𝒪⁺_{X,x}/𝔪_x ≅ k(x)⁺`.
-* `TauCeti.PreAdicSpace.plusStalkQuotientEquiv`: `𝒪⁺_{X,x}/ϖⁿ ≅ k(x)⁺/ϖⁿ` for a unit `ϖ`.
+* {forward}`TauCeti.PreAdicSpace.plusStalk`: the integral stalk $`\mathcal{O}^+_{X,x}`, a subring of
+  $`\mathcal{O}_{X,x}`.
+* {forward}`TauCeti.PreAdicSpace.plusStalkResidue`: the residue map
+  $`\mathcal{O}^+_{X,x} \to k(x)^+`.
+* {forward}`TauCeti.PreAdicSpace.plusStalkQuotientMaximalIdealEquiv`:
+  $`\mathcal{O}^+_{X,x}/\mathfrak{m}_x \cong k(x)^+`.
+* {forward}`TauCeti.PreAdicSpace.plusStalkQuotientEquiv`:
+  $`\mathcal{O}^+_{X,x}/\varpi^n \cong k(x)^+/\varpi^n` for a unit $`\varpi`.
 
 ## Main results
 
-* `TauCeti.PreAdicSpace.stalkFunctor_map_plusPresheafι_injective`: the stalk of `𝒪_X⁺` at `x`
-  injects into `𝒪_{X,x}`, with image `plusStalk X x`.
-* `TauCeti.PreAdicSpace.mem_plusStalk_iff`: the elements of `𝒪⁺_{X,x}` are the germs of integral
-  sections.
-* `TauCeti.PreAdicSpace.Hom.plusStalk_le_comap_stalkMap`: stalk maps of morphisms carry integral
-  germs to integral germs.
-* `TauCeti.PreAdicSpace.isOpen_setOf_vle_germ_one`: on a locally affinoid pre-adic space, the locus
-  where a section is sub-unit is open.
-* `TauCeti.PreAdicSpace.plusStalk_eq`: on a locally affinoid pre-adic space,
-  `𝒪⁺_{X,x} = {f : v_x(f) ≤ 1}`.
-* `TauCeti.PreAdicSpace.maximalIdeal_comap_le_span_pow`: `𝔪_x ⊆ ϖⁿ𝒪⁺_{X,x}` for a unit `ϖ`.
+* {forward}`TauCeti.PreAdicSpace.stalkFunctor_map_plusPresheafι_injective`: the stalk of
+  $`\mathcal{O}_X^+` at $`x` injects into $`\mathcal{O}_{X,x}`, with image
+  {forward_lean (ns := TauCeti.PreAdicSpace.Hom)}`plusStalk X x`.
+* {forward}`TauCeti.PreAdicSpace.mem_plusStalk_iff`: the elements of $`\mathcal{O}^+_{X,x}` are the
+  germs of integral sections.
+* {forward}`TauCeti.PreAdicSpace.Hom.plusStalk_le_comap_stalkMap`: stalk maps of morphisms carry
+  integral germs to integral germs.
+* {forward}`TauCeti.PreAdicSpace.isOpen_setOf_vle_germ_one`: on a locally affinoid pre-adic space,
+  the locus where a section is sub-unit is open.
+* {forward}`TauCeti.PreAdicSpace.plusStalk_eq`: on a locally affinoid pre-adic space,
+  $`\mathcal{O}^+_{X,x} = \{f : v_x(f) \le 1\}`.
+* {forward}`TauCeti.PreAdicSpace.maximalIdeal_comap_le_span_pow`:
+  $`\mathfrak{m}_x \subseteq \varpi^n\mathcal{O}^+_{X,x}` for a unit $`\varpi`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1.
 -/
 
 public section
@@ -75,20 +88,22 @@ variable (X : PreAdicSpace.{u}) (x : X)
 
 /-! ### The integral stalk -/
 
-/-- **The integral stalk `𝒪⁺_{X,x}`**: the image in the stalk `𝒪_{X,x}` of the stalk at `x` of the
-presheaf of integral sections, under the map induced by the inclusion `𝒪_X⁺ ⟶ 𝒪_X`. This map is
-injective (`stalkFunctor_map_plusPresheafι_injective`), and its image consists of the germs of
-integral sections (`mem_plusStalk_iff`). -/
+/-- *The integral stalk $`\mathcal{O}^+_{X,x}`*: the image in the stalk $`\mathcal{O}_{X,x}` of the
+stalk at {lean}`x` of the presheaf of integral sections, under the map induced by the inclusion
+$`\mathcal{O}_X^+ \longrightarrow \mathcal{O}_X`. This map is injective
+({forward}`stalkFunctor_map_plusPresheafι_injective`), and its image consists of the germs of
+integral sections ({forward}`mem_plusStalk_iff`). -/
 noncomputable def plusStalk : Subring (X.toRingPresheafedSpace.presheaf.stalk x) :=
   ((TopCat.Presheaf.stalkFunctor CommRingCat x).map X.plusPresheafι).hom.range
 
-/-- The integral stalk is the image of the stalk of `𝒪_X⁺` in the stalk of `𝒪_X`. -/
+/-- The integral stalk is the image of the stalk of $`\mathcal{O}_X^+` in the stalk of
+$`\mathcal{O}_X`. -/
 theorem plusStalk_def :
     X.plusStalk x = ((TopCat.Presheaf.stalkFunctor CommRingCat x).map X.plusPresheafι).hom.range :=
   (rfl)
 
-/-- The stalk of `𝒪_X⁺` at `x` injects into `𝒪_{X,x}`: stalks are filtered colimits, which
-preserve the injections `𝒪_X⁺(U) → 𝒪_X(U)`. -/
+/-- The stalk of $`\mathcal{O}_X^+` at {lean}`x` injects into $`\mathcal{O}_{X,x}`: stalks are
+filtered colimits, which preserve the injections $`\mathcal{O}_X^+(U) \to \mathcal{O}_X(U)`. -/
 theorem stalkFunctor_map_plusPresheafι_injective :
     Function.Injective ((TopCat.Presheaf.stalkFunctor CommRingCat x).map X.plusPresheafι) :=
   TopCat.Presheaf.stalkFunctor_map_injective_of_app_injective
@@ -96,9 +111,9 @@ theorem stalkFunctor_map_plusPresheafι_injective :
 
 variable {X x}
 
-/-- **The integral stalk consists of the germs of integral sections**: an element of `𝒪_{X,x}`
-lies in `𝒪⁺_{X,x}` exactly when it is the germ at `x` of an integral section over some open
-neighbourhood of `x`. -/
+/-- *The integral stalk consists of the germs of integral sections*: an element of
+$`\mathcal{O}_{X,x}` lies in $`\mathcal{O}^+_{X,x}` exactly when it is the germ at {lean}`x` of an
+integral section over some open neighbourhood of {lean}`x`. -/
 theorem mem_plusStalk_iff {f : X.toRingPresheafedSpace.presheaf.stalk x} :
     f ∈ X.plusStalk x ↔ ∃ (U : Opens X) (hx : x ∈ U) (s : X.toRingPresheafedSpace.presheaf.obj
       (op U)), s ∈ X.plusSubring U ∧ X.toRingPresheafedSpace.presheaf.germ U x hx s = f := by
@@ -121,14 +136,16 @@ theorem germ_mem_plusStalk {U : Opens X} (hx : x ∈ U)
     X.toRingPresheafedSpace.presheaf.germ U x hx s ∈ X.plusStalk x :=
   mem_plusStalk_iff.mpr ⟨U, hx, s, hs, rfl⟩
 
-/-- **Integral germs are sub-unit**: every element of `𝒪⁺_{X,x}` has stalk valuation at most `1`. -/
+/-- *Integral germs are sub-unit*: every element of $`\mathcal{O}^+_{X,x}` has stalk valuation at
+most $`1`. -/
 theorem vle_one_of_mem_plusStalk {f : X.toRingPresheafedSpace.presheaf.stalk x}
     (hf : f ∈ X.plusStalk x) : (X.stalkValuation x).toValuativeRel.vle f 1 := by
   obtain ⟨U, hx, s, hs, rfl⟩ := mem_plusStalk_iff.mp hf
   exact mem_plusSubring_iff.mp hs x hx
 
-/-- **Stalk maps preserve integral germs**: for a morphism `f : X ⟶ Y` of pre-adic spaces, the
-stalk map `𝒪_{Y,f(x)} → 𝒪_{X,x}` carries `𝒪⁺_{Y,f(x)}` into `𝒪⁺_{X,x}`. -/
+/-- *Stalk maps preserve integral germs*: for a morphism $`f : X \longrightarrow Y` of pre-adic
+spaces, the stalk map $`\mathcal{O}_{Y,f(x)} \to \mathcal{O}_{X,x}` carries
+$`\mathcal{O}^+_{Y,f(x)}` into $`\mathcal{O}^+_{X,x}`. -/
 theorem Hom.plusStalk_le_comap_stalkMap {Y : PreAdicSpace.{u}} (f : X ⟶ Y) (x : X) :
     Y.plusStalk (f.base x) ≤ (X.plusStalk x).comap (f.stalkMap x).hom := by
   intro g hg
@@ -143,9 +160,10 @@ section Affinoid
 
 open Huber ValuationSpectrum
 
-/-- On the pre-adic spectrum `M` of a complete Hausdorff Huber pair `(A, A⁺)`, the pullback of a
-section of `𝒪_X` along a morphism `g : M ⟶ X` landing in its domain is given by an element `a` of
-`A`, so its sub-unit locus is the rational subset `{|a| ≤ 1}`. -/
+/-- On the pre-adic spectrum $`M` of a complete Hausdorff Huber pair $`(A, A^+)`, the pullback of a
+section of $`\mathcal{O}_X` along a morphism $`g : M \longrightarrow X` landing in its domain is
+given by an element $`a` of {lean}`A`, so its sub-unit locus is the rational subset
+$`\{|a| \le 1\}`. -/
 private theorem exists_vle_germ_one_iff {A : Type u} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [CompleteSpace A] [T0Space A]
     {P : PairOfDefinition A} {Aplus : Subring A} {hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a}
@@ -172,10 +190,11 @@ private theorem exists_vle_germ_one_iff {A : Type u} [CommRing A] [UniformSpace 
   exact (congrArg (fun f ↦ (_ : PreAdicSpace).stalkValuation z |>.toValuativeRel.vle f 1)
     (TopCat.Presheaf.germ_res_apply _ (homOfLE hU) z (Opens.mem_top z) _)).to_iff.symm
 
-/-- **The sub-unit locus of a section is open** on a locally affinoid pre-adic space: for a section
-`s` over an open `U`, the points `y ∈ U` at which the germ of `s` has stalk valuation at most `1`
-form an open set. Near a point of `U` choose an open affinoid `Spa(A, A⁺)` inside `U`; there `s` is
-an element `a` of `A` and the locus is the rational subset `{|a| ≤ 1}`. -/
+/-- *The sub-unit locus of a section is open* on a locally affinoid pre-adic space: for a section
+{lean}`s` over an open {lean}`U`, the points $`y \in U` at which the germ of {lean}`s` has stalk
+valuation at most $`1` form an open set. Near a point of {lean}`U` choose an open affinoid
+$`\operatorname{Spa}(A, A^+)` inside {lean}`U`; there {lean}`s` is an element $`a` of $`A` and the
+locus is the rational subset $`\{|a| \le 1\}`. -/
 theorem isOpen_setOf_vle_germ_one (hX : isLocallyAffinoid X) (U : Opens X)
     (s : X.toRingPresheafedSpace.presheaf.obj (op U)) :
     IsOpen {y : X | ∃ hy : y ∈ U, (X.stalkValuation y).toValuativeRel.vle
@@ -203,9 +222,9 @@ theorem isOpen_setOf_vle_germ_one (hX : isLocallyAffinoid X) (U : Opens X)
 
 end Affinoid
 
-/-- On a locally affinoid pre-adic space, a germ lies in `𝒪⁺_{X,x}` exactly when its stalk
-valuation is at most `1`. A sub-unit germ is the germ of a section `s` over some `U`, and `s` is
-integral on the open sub-unit locus of `s` in `U`. -/
+/-- On a locally affinoid pre-adic space, a germ lies in $`\mathcal{O}^+_{X,x}` exactly when its
+stalk valuation is at most $`1`. A sub-unit germ is the germ of a section $`s` over some $`U`, and
+$`s` is integral on the open sub-unit locus of $`s` in $`U`. -/
 theorem mem_plusStalk_iff_vle_one (hX : isLocallyAffinoid X)
     {f : X.toRingPresheafedSpace.presheaf.stalk x} :
     f ∈ X.plusStalk x ↔ (X.stalkValuation x).toValuativeRel.vle f 1 := by
@@ -223,16 +242,16 @@ theorem mem_plusStalk_iff_vle_one (hX : isLocallyAffinoid X)
   exact (congrArg (fun f ↦ (X.stalkValuation y).toValuativeRel.vle f 1)
     (TopCat.Presheaf.germ_res_apply _ (homOfLE hWU) y hy s)).mpr hy'
 
-/-- **Integral germs are exactly the sub-unit germs**: on a locally
-affinoid pre-adic space, `𝒪⁺_{X,x} = {f ∈ 𝒪_{X,x} : v_x(f) ≤ 1}`. -/
+/-- *Integral germs are exactly the sub-unit germs*: on a locally
+affinoid pre-adic space, $`\mathcal{O}^+_{X,x} = \{f \in \mathcal{O}_{X,x} : v_x(f) \le 1\}`. -/
 theorem plusStalk_eq (hX : isLocallyAffinoid X) (x : X) :
     X.plusStalk x = (X.stalkValuation x).valuation.integer := by
   ext f
   rw [mem_plusStalk_iff_vle_one hX, Valuation.mem_integer_iff,
     ← ValuationSpectrum.valuation_le_iff, map_one]
 
-/-- On a locally affinoid pre-adic space, the maximal ideal `𝔪_x` of `𝒪_{X,x}` lies in `𝒪⁺_{X,x}`:
-it is the support of `v_x`. -/
+/-- On a locally affinoid pre-adic space, the maximal ideal $`\mathfrak{m}_x` of
+$`\mathcal{O}_{X,x}` lies in $`\mathcal{O}^+_{X,x}`: it is the support of $`v_x`. -/
 theorem mem_plusStalk_of_mem_maximalIdeal (hX : isLocallyAffinoid X)
     {f : X.toRingPresheafedSpace.presheaf.stalk x} (hf : f ∈ IsLocalRing.maximalIdeal _) :
     f ∈ X.plusStalk x := by
@@ -244,21 +263,22 @@ theorem mem_plusStalk_of_mem_maximalIdeal (hX : isLocallyAffinoid X)
 /-! ### The residue map -/
 
 variable (X x) in
-/-- **The residue map `𝒪⁺_{X,x} → k(x)⁺`**: reduction modulo `𝔪_x` carries integral germs into the
-valuation ring `k(x)⁺` of the valuation of the residue field `k(x)`. -/
+/-- *The residue map $`\mathcal{O}^+_{X,x} \to k(x)^+`*: reduction modulo $`\mathfrak{m}_x` carries
+integral germs into the valuation ring $`k(x)^+` of the valuation of the residue field $`k(x)`. -/
 noncomputable def plusStalkResidue :
     X.plusStalk x →+* (X.valuation x).valuation.valuationSubring :=
   ((IsLocalRing.residue _).comp (X.plusStalk x).subtype).codRestrict _ fun f ↦
     (X.residue_mem_valuationSubring_iff x f.val).mpr (vle_one_of_mem_plusStalk f.property)
 
-/-- The residue map sends an integral germ to its residue in `k(x)`.
-Not `@[simp]`: `simp` rewrites the type of the stalk of `toRingPresheafedSpace`, so the
-left-hand side is not in simp normal form. -/
+/-- The residue map sends an integral germ to its residue in $`k(x)`. Not {attr}`@[simp]`:
+{tactic}`simp` rewrites the type of the stalk of {name}`toRingPresheafedSpace`, so the left-hand
+side is not in simp normal form. -/
 theorem coe_plusStalkResidue (f : X.plusStalk x) :
     (X.plusStalkResidue x f : IsLocalRing.ResidueField _) = IsLocalRing.residue _ f.val :=
   (rfl)
 
-/-- On a locally affinoid pre-adic space, the residue map `𝒪⁺_{X,x} → k(x)⁺` is surjective. -/
+/-- On a locally affinoid pre-adic space, the residue map $`\mathcal{O}^+_{X,x} \to k(x)^+` is
+surjective. -/
 theorem plusStalkResidue_surjective (hX : isLocallyAffinoid X) :
     Function.Surjective (X.plusStalkResidue x) := by
   rintro ⟨b, hb⟩
@@ -266,7 +286,7 @@ theorem plusStalkResidue_surjective (hX : isLocallyAffinoid X) :
   exact ⟨⟨f, (mem_plusStalk_iff_vle_one hX).mpr
     ((X.residue_mem_valuationSubring_iff x f).mp hb)⟩, rfl⟩
 
-/-- The kernel of the residue map `𝒪⁺_{X,x} → k(x)⁺` is `𝔪_x`. -/
+/-- The kernel of the residue map $`\mathcal{O}^+_{X,x} \to k(x)^+` is $`\mathfrak{m}_x`. -/
 theorem ker_plusStalkResidue :
     RingHom.ker (X.plusStalkResidue x) =
       (IsLocalRing.maximalIdeal _).comap (X.plusStalk x).subtype := by
@@ -275,27 +295,28 @@ theorem ker_plusStalkResidue :
   exact IsLocalRing.residue_eq_zero_iff _
 
 variable (X x) in
-/-- **`𝒪⁺_{X,x}/𝔪_x ≅ k(x)⁺`**: on a locally affinoid pre-adic space, the residue map identifies
-the quotient of the integral stalk by the maximal ideal of `𝒪_{X,x}` with the valuation ring of
-the residue field. -/
+/-- *$`\mathcal{O}^+_{X,x}/\mathfrak{m}_x \cong k(x)^+`*: on a locally affinoid pre-adic space, the
+residue map identifies the quotient of the integral stalk by the maximal ideal of
+$`\mathcal{O}_{X,x}` with the valuation ring of the residue field. -/
 noncomputable def plusStalkQuotientMaximalIdealEquiv (hX : isLocallyAffinoid X) :
     X.plusStalk x ⧸ (IsLocalRing.maximalIdeal _).comap (X.plusStalk x).subtype ≃+*
       (X.valuation x).valuation.valuationSubring :=
   (Ideal.quotEquivOfEq ker_plusStalkResidue.symm).trans
     (RingHom.quotientKerEquivOfSurjective (plusStalkResidue_surjective hX))
 
-/-- The isomorphism `𝒪⁺_{X,x}/𝔪_x ≅ k(x)⁺` sends the class of `f` to its residue.
-Not `@[simp]`: `simp` rewrites the type of the stalk of `toRingPresheafedSpace`, so the
-left-hand side is not in simp normal form. -/
+/-- The isomorphism $`\mathcal{O}^+_{X,x}/\mathfrak{m}_x \cong k(x)^+` sends the class of {lean}`f`
+to its residue. Not {attr}`@[simp]`: {tactic}`simp` rewrites the type of the stalk of
+{name}`toRingPresheafedSpace`, so the left-hand side is not in simp normal form. -/
 theorem plusStalkQuotientMaximalIdealEquiv_mk (hX : isLocallyAffinoid X) (f : X.plusStalk x) :
     X.plusStalkQuotientMaximalIdealEquiv x hX (Ideal.Quotient.mk _ f) = X.plusStalkResidue x f :=
   (rfl)
 
 /-! ### Reduction modulo a unit -/
 
-/-- **`𝔪_x ⊆ ϖⁿ𝒪⁺_{X,x}`**: on a locally affinoid pre-adic space, if `ϖ ∈ 𝒪⁺_{X,x}` is a unit of
-`𝒪_{X,x}`, then every element of `𝔪_x` is divisible in `𝒪⁺_{X,x}` by every power of `ϖ`, since
-`𝔪_x` is an ideal of `𝒪_{X,x}` contained in `𝒪⁺_{X,x}`. -/
+/-- *$`\mathfrak{m}_x \subseteq \varpi^n\mathcal{O}^+_{X,x}`*: on a locally affinoid pre-adic space,
+if $`\varpi \in \mathcal{O}^+_{X,x}` is a unit of $`\mathcal{O}_{X,x}`, then every element of
+$`\mathfrak{m}_x` is divisible in $`\mathcal{O}^+_{X,x}` by every power of {lean}`ϖ`, since
+$`\mathfrak{m}_x` is an ideal of $`\mathcal{O}_{X,x}` contained in $`\mathcal{O}^+_{X,x}`. -/
 theorem maximalIdeal_comap_le_span_pow (hX : isLocallyAffinoid X) {ϖ : X.plusStalk x}
     (hϖ : IsUnit ϖ.val) (n : ℕ) :
     (IsLocalRing.maximalIdeal _).comap (X.plusStalk x).subtype ≤ Ideal.span {ϖ ^ n} := by
@@ -307,7 +328,8 @@ theorem maximalIdeal_comap_le_span_pow (hX : isLocallyAffinoid X) {ϖ : X.plusSt
   push_cast
   simp only [mul_assoc, ← mul_pow, hϖ.val_inv_mul, one_pow, mul_one]
 
-/-- The ideal `ϖⁿ𝒪⁺_{X,x}` contains the kernel of the residue map, and maps onto `ϖⁿk(x)⁺`. -/
+/-- The ideal $`\varpi^n\mathcal{O}^+_{X,x}` contains the kernel of the residue map, and maps onto
+$`\varpi^nk(x)^+`. -/
 private theorem comap_span_pow_plusStalkResidue (hX : isLocallyAffinoid X) {ϖ : X.plusStalk x}
     (hϖ : IsUnit ϖ.val) (n : ℕ) :
     (Ideal.span {X.plusStalkResidue x ϖ ^ n}).comap (X.plusStalkResidue x) =
@@ -318,9 +340,10 @@ private theorem comap_span_pow_plusStalkResidue (hX : isLocallyAffinoid X) {ϖ :
   exact maximalIdeal_comap_le_span_pow hX hϖ n
 
 variable (X x) in
-/-- **`𝒪⁺_{X,x}/ϖⁿ ≅ k(x)⁺/ϖⁿ`**: on a locally affinoid pre-adic space, for `ϖ ∈ 𝒪⁺_{X,x}` a unit
-of `𝒪_{X,x}` and every `n`, the residue map induces an isomorphism from `𝒪⁺_{X,x}/ϖⁿ` onto the
-quotient of the valuation ring `k(x)⁺` by the image of `ϖⁿ`. -/
+/-- *$`\mathcal{O}^+_{X,x}/\varpi^n \cong k(x)^+/\varpi^n`*: on a locally affinoid pre-adic space,
+for $`\varpi \in \mathcal{O}^+_{X,x}` a unit of $`\mathcal{O}_{X,x}` and every {lean}`n`, the
+residue map induces an isomorphism from $`\mathcal{O}^+_{X,x}/\varpi^n` onto the quotient of the
+valuation ring $`k(x)^+` by the image of $`\varpi^n`. -/
 noncomputable def plusStalkQuotientEquiv (hX : isLocallyAffinoid X) {ϖ : X.plusStalk x}
     (hϖ : IsUnit ϖ.val) (n : ℕ) :
     X.plusStalk x ⧸ Ideal.span {ϖ ^ n} ≃+*
@@ -332,9 +355,9 @@ noncomputable def plusStalkQuotientEquiv (hX : isLocallyAffinoid X) {ϖ : X.plus
       (Ideal.span {X.plusStalkResidue x ϖ ^ n})).comp (X.plusStalkResidue x))
       (Ideal.Quotient.mk_surjective.comp (plusStalkResidue_surjective hX)))
 
-/-- The isomorphism `𝒪⁺_{X,x}/ϖⁿ ≅ k(x)⁺/ϖⁿ` sends the class of `f` to the class of its residue.
-Not `@[simp]`: `simp` rewrites the type of the stalk of `toRingPresheafedSpace`, so the
-left-hand side is not in simp normal form. -/
+/-- The isomorphism $`\mathcal{O}^+_{X,x}/\varpi^n \cong k(x)^+/\varpi^n` sends the class of
+{lean}`f` to the class of its residue. Not {attr}`@[simp]`: {tactic}`simp` rewrites the type of the
+stalk of {name}`toRingPresheafedSpace`, so the left-hand side is not in simp normal form. -/
 theorem plusStalkQuotientEquiv_mk (hX : isLocallyAffinoid X) {ϖ : X.plusStalk x}
     (hϖ : IsUnit ϖ.val) (n : ℕ) (f : X.plusStalk x) :
     X.plusStalkQuotientEquiv x hX hϖ n (Ideal.Quotient.mk _ f) =

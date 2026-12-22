@@ -7,17 +7,20 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Stalk.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presentation-limit pre-adic space
 
-The adic spectrum with its presentation-limit presheaf is a pre-adic space when the plus
-subring consists of power-bounded elements and contains a ring of definition.
-This packages the structure presheaf, local stalks, and residue valuations into a
-pre-adic-space object on the adic spectrum for later morphism and sheafiness constructions. Its
-stalk valuation at `x` is `presentationLimitStalkValuation`
-(`presentationLimitPreAdicSpace_stalkValuation`), so the characterisation of that valuation by
-its rational germs applies to it.
+The adic spectrum with its presentation-limit presheaf is a pre-adic space when the plus subring
+consists of power-bounded elements and contains a ring of definition. This packages the structure
+presheaf, local stalks, and residue valuations into a pre-adic-space object on the adic spectrum for
+later morphism and sheafiness constructions. Its stalk valuation at $`x` is
+{name (full := TauCeti.ValuationSpectrum.presentationLimitStalkValuation)}`presentationLimitStalkValuation`
+({forward (full := TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace_stalkValuation)}`presentationLimitPreAdicSpace_stalkValuation`),
+so the characterisation of that valuation by its rational germs applies to it.
 -/
 
 public section
@@ -108,9 +111,9 @@ theorem presentationLimitPreAdicSpace_valuation {A : Type u} [CommRing A]
     cases e
     exact HEq.rfl
 
-/-- The stalk valuation of the presentation-limit pre-adic space at `x` is
-`presentationLimitStalkValuation`, the valuation `v_x` on the stalk glued from the points of the
-rational coordinate rings determined by `x`. -/
+/-- The stalk valuation of the presentation-limit pre-adic space at {lean}`x` is
+{name}`presentationLimitStalkValuation`, the valuation $`v_x` on the stalk glued from the points of
+the rational coordinate rings determined by {lean}`x`. -/
 theorem presentationLimitPreAdicSpace_stalkValuation {A : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] (P : PairOfDefinition A) (Aplus : Subring A)
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)

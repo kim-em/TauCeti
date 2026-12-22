@@ -11,33 +11,41 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Complete
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Complete.Chart
 import TauCeti.RingTheory.Huber.NoetherianType.TopologicallyFiniteType
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Cancel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart refinement and composition for morphisms locally of finite presentation
 
-A morphism `f : X ⟶ Y` of adic spaces is *locally of finite presentation*
-(`TauCeti.AdicSpace.LocallyOfFinitePresentation`, Huber 1996, (1.1.1) and Definition 1.2.1(v);
-Wedhorn, Remark 6.37 and Definition 8.48) when locally it comes from `φ : (A, A⁺) → (B, B⁺)`
-with `B` complete Hausdorff, `IsHuberStandard A`, `φ.IsTopologicallyFiniteType`, and
-`DiscreteTopology A → φ.toRingHom.FinitePresentation`. Completing the target via `{1} / 1` equates
-this to the pointwise chart condition `TauCeti.AdicSpace.LocallyOfFinitePresentationAt`.
+A morphism $`f : X \longrightarrow Y` of adic spaces is _locally of finite presentation_
+({name}`TauCeti.AdicSpace.LocallyOfFinitePresentation`, Huber 1996, (1.1.1) and Definition 1.2.1(v);
+Wedhorn, Remark 6.37 and Definition 8.48) when locally it comes from
+$`\varphi : (A, A^+) \to (B, B^+)` with $`B` complete Hausdorff,
+$`\operatorname{IsHuberStandard}(A)`, $`\varphi` topologically of finite type, and $`A` discrete
+({name}`DiscreteTopology`) implying that the ring map of $`\varphi` is
+{name}`RingHom.FinitePresentation`. Completing the target via $`\{1\} / 1` equates this to the
+pointwise chart condition {forward}`TauCeti.AdicSpace.LocallyOfFinitePresentationAt`.
 
 ## Main definitions
 
-* `TauCeti.AdicSpace.LocallyOfFinitePresentationAt`: pointwise complete Hausdorff chart condition.
+* {forward}`TauCeti.AdicSpace.LocallyOfFinitePresentationAt`: pointwise complete Hausdorff chart
+  condition.
 
 ## Main results
 
-* `locallyOfFinitePresentation_iff`,
-  `isTopologicallyFiniteType_and_finitePresentation_of_comp_rationalLocalization`.
-* `LocallyOfFinitePresentation.exists_openImmersion_over_rationalLocalization`, `.comp`,
-  `.isStableUnderComposition`.
+* {forward (full := TauCeti.AdicSpace.locallyOfFinitePresentation_iff)}`locallyOfFinitePresentation_iff`,
+  {forward (full := TauCeti.AdicSpace.isTopologicallyFiniteType_and_finitePresentation_of_comp_rationalLocalization)}`isTopologicallyFiniteType_and_finitePresentation_of_comp_rationalLocalization`.
+* {forward (full := TauCeti.AdicSpace.LocallyOfFinitePresentation.exists_openImmersion_over_rationalLocalization)}`LocallyOfFinitePresentation.exists_openImmersion_over_rationalLocalization`,
+  {forward}`TauCeti.AdicSpace.LocallyOfFinitePresentation.comp`,
+  {forward}`TauCeti.AdicSpace.LocallyOfFinitePresentation.isStableUnderComposition`.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces* (1996), (1.1.1),
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_ (1996), (1.1.1),
   Definition 1.2.1(v).
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 6.37, Definition 8.48.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 6.37, Definition
+  8.48.
 -/
 
 public section
@@ -56,11 +64,15 @@ open PreAdicSpace CompleteAffinoidOpen
 
 variable {X Y Z : AdicSpace.{u}}
 
-/-- **Pointwise chart condition for `TauCeti.AdicSpace.LocallyOfFinitePresentation`** at
-`x : X.obj`: there exist complete Hausdorff affinoid open immersions `CX` into `X` covering `x`
-and `CY` into `Y` with `IsHuberStandard CY.Ring`, together with a morphism `φ : CY.pair → CX.pair`
-topologically of finite type whose ring map is algebraically of finite presentation whenever
-`CY.Ring` is discrete, forming a commuting square `CY.pairComap CX φ ≫ CY.hom = CX.hom ≫ f.hom`. -/
+/-- *Pointwise chart condition for {name}`TauCeti.AdicSpace.LocallyOfFinitePresentation`* at
+{lean}`x : X.obj`: there exist complete Hausdorff affinoid open immersions $`CX` into {lean}`X`
+covering {lean}`x` and $`CY` into {lean}`Y` with the ring ({name}`CompleteAffinoidOpen.Ring`) of
+$`CY` satisfying {name}`IsHuberStandard`, together with a morphism $`\varphi` from
+{name}`CompleteAffinoidOpen.pair` of $`CY` to that of $`CX` topologically of finite type whose ring
+map is algebraically of finite presentation whenever the ring ({name}`CompleteAffinoidOpen.Ring`) of
+$`CY` is discrete, forming a commuting square in which {name}`CompleteAffinoidOpen.pairComap` of
+$`CY`, $`CX`, $`\varphi` followed by {name}`CompleteAffinoidOpen.hom` of $`CY` equals
+{name}`CompleteAffinoidOpen.hom` of $`CX` followed by {lean}`f.hom`. -/
 @[expose] def LocallyOfFinitePresentationAt (f : X ⟶ Y) (x : X.obj) : Prop :=
   ∃ (CY : CompleteAffinoidOpen Y.obj) (CX : CompleteAffinoidOpen X.obj)
     (_ : IsHuberStandard CY.Ring) (φ : Pair.Hom CY.pair CX.pair)
@@ -68,8 +80,8 @@ topologically of finite type whose ring map is algebraically of finite presentat
     (_ : DiscreteTopology CY.Ring → φ.toRingHom.FinitePresentation) (b₀ : CX.space),
     CX.hom.base b₀ = x ∧ CY.pairComap CX φ ≫ CY.hom = CX.hom ≫ f.hom
 
-/-- Characterisation of `TauCeti.AdicSpace.LocallyOfFinitePresentation` in terms of complete
-Hausdorff pointwise charts `LocallyOfFinitePresentationAt`. -/
+/-- Characterisation of {name}`TauCeti.AdicSpace.LocallyOfFinitePresentation` in terms of complete
+Hausdorff pointwise charts {name}`LocallyOfFinitePresentationAt`. -/
 theorem locallyOfFinitePresentation_iff (f : X ⟶ Y) :
     LocallyOfFinitePresentation f ↔ ∀ x : X.obj, LocallyOfFinitePresentationAt f x := by
   constructor
@@ -93,7 +105,7 @@ theorem locallyOfFinitePresentation_iff (f : X ⟶ Y) :
     exact ⟨CY, CX, φ, ⟨hφ, hStd, hfp⟩, b₀, hb₀, hsq⟩
 
 /-- Transfer of topological finite type and conditional algebraic finite presentation along a
-chart factorisation `φ.comp ψ = (CX₀.rationalLocalizationHom TC sC hTC).comp χ`. -/
+chart factorisation {lean}`φ.comp ψ = (CX₀.rationalLocalizationHom TC sC hTC).comp χ`. -/
 theorem isTopologicallyFiniteType_and_finitePresentation_of_comp_rationalLocalization
     {X₀ Y₀ Z₀ : PreAdicSpace.{u}} {CZ : CompleteAffinoidOpen Z₀} [IsHuberStandard CZ.Ring]
     {CY : CompleteAffinoidOpen Y₀} {CX₀ : CompleteAffinoidOpen X₀} {TC : Finset CX₀.Ring}
@@ -114,10 +126,11 @@ theorem isTopologicallyFiniteType_and_finitePresentation_of_comp_rationalLocaliz
   exact (finitePresentation_toRationalLocalizationHom
     CX₀.pairOfDefinition CX₀.le_plus CX₀.isSheaf CX₀.hom TC sC hTC).comp (hχ_fp hDiscA)
 
-/-- **Chart refinement over a prescribed target open for `LocallyOfFinitePresentation`**: refines
-an arbitrary complete affinoid open `CY` of `Y` to a rational localisation `CY₁` containing `a₀`
-with `IsHuberStandard CY₁.Ring`, together with a compatible source chart containing `x` that maps
-into `CY₁` over `f`. -/
+/-- *Chart refinement over a prescribed target open for {name}`LocallyOfFinitePresentation`*:
+refines an arbitrary complete affinoid open {lean}`CY` of {lean}`Y` to a rational localisation
+$`CY_1` containing {lean}`a₀` with the ring ({name}`CompleteAffinoidOpen.Ring`) of $`CY_1`
+satisfying {name}`IsHuberStandard`, together with a compatible source chart containing {lean}`x`
+that maps into $`CY_1` over {lean}`f`. -/
 theorem LocallyOfFinitePresentation.exists_openImmersion_over_rationalLocalization {f : X ⟶ Y}
     (hf : LocallyOfFinitePresentation f) (CY : CompleteAffinoidOpen Y.obj) (x : X.obj)
     {a₀ : CY.space} (ha₀ : CY.hom.base a₀ = f.hom.base x) : ∃ (TA : Finset CY.Ring) (sA : CY.Ring)
@@ -165,9 +178,9 @@ theorem LocallyOfFinitePresentation.exists_openImmersion_over_rationalLocalizati
     .of_isTopologicallyFiniteType hψ₀_tft.isTopologicallyFiniteType_toRingHom,
     CX₀.rationalLocalization TC sC hTC, β, hβ_tft, hβ_fp, c₁, hc₁, hsq⟩
 
-/-- **Composition of morphisms locally of finite presentation** (Huber 1996, §1.2): if `f : X ⟶ Y`
-and `g : Y ⟶ Z` are locally of finite presentation, then `f ≫ g` is locally of finite
-presentation. -/
+/-- *Composition of morphisms locally of finite presentation* (Huber 1996, §1.2): if
+$`f : X \longrightarrow Y` and $`g : Y \longrightarrow Z` are locally of finite presentation, then
+$`f \gg g` is locally of finite presentation. -/
 theorem LocallyOfFinitePresentation.comp {f : X ⟶ Y} {g : Y ⟶ Z}
     (hf : LocallyOfFinitePresentation f) (hg : LocallyOfFinitePresentation g) :
     LocallyOfFinitePresentation (f ≫ g) := (locallyOfFinitePresentation_iff (f ≫ g)).mpr fun x ↦ by
@@ -189,7 +202,7 @@ theorem LocallyOfFinitePresentation.comp {f : X ⟶ Y} {g : Y ⟶ Z}
     rw [ObjectProperty.FullSubcategory.comp_hom]
     exact CZ.pairComap_comp_rationalLocalization_sq CY hTB CX ψ β hsq_g hsq_f⟩
 
-/-- `LocallyOfFinitePresentation` is stable under composition. -/
+/-- {name}`LocallyOfFinitePresentation` is stable under composition. -/
 instance LocallyOfFinitePresentation.isStableUnderComposition :
     LocallyOfFinitePresentation.{u}.IsStableUnderComposition where comp_mem _ _ hf hg := hf.comp hg
 

@@ -12,52 +12,62 @@ import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Center
 import TauCeti.RingTheory.Valuation.Continuous.Horizontal
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
 import TauCeti.Topology.Algebra.Ring.Subring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of an adic spectrum with prescribed centre
 
-A point `x` of `Spa(A, A⁺)` is bounded by `1` on `A⁺`, so the elements of `A⁺` of value strictly
-below `1` at `x` form a prime ideal of `A⁺`, the *centre* of `x`. A continuous valuation is
-strictly below `1` at every topologically nilpotent element, so the centre contains every element
-of `A⁺` that is topologically nilpotent in `A`. The centre map `x ↦ {a ∈ A⁺ : |a(x)| < 1}` is the
-specialization map `Spa(A, A⁺) → Spec(A⁺ ⧸ A°°)` of Gleason, Definition 4.1.
+A point $`x` of $`\operatorname{Spa}(A, A^+)` is bounded by $`1` on $`A^+`, so the elements of
+$`A^+` of value strictly below $`1` at $`x` form a prime ideal of $`A^+`, the _centre_ of $`x`. A
+continuous valuation is strictly below $`1` at every topologically nilpotent element, so the centre
+contains every element of $`A^+` that is topologically nilpotent in $`A`. The centre map
+$`x \mapsto \{a \in A^+ : |a(x)| < 1\}` is the specialization map
+$`\operatorname{Spa}(A, A^+) \to \operatorname{Spec}(A^+ / A^{\circ\circ})` of Gleason, Definition
+4.1.
 
-This file shows that for a Tate ring the centre map is onto: every prime ideal `𝔭` of `A⁺` that
-contains the topologically nilpotent elements of `A⁺` is the centre of a point of `Spa(A, A⁺)`
-(`TauCeti.ValuationSpectrum.forall_isTopologicallyNilpotent_mem_iff_exists_mem_spa`). The
-construction needs only that `A⁺` is an open subring containing a pseudouniformiser `ϖ ∈ 𝔭`
-(`TauCeti.ValuationSpectrum.exists_mem_spa_forall_valuation_lt_one_iff_mem`).
+This file shows that for a Tate ring the centre map is onto: every prime ideal $`\mathfrak{p}` of
+$`A^+` that contains the topologically nilpotent elements of $`A^+` is the centre of a point of
+$`\operatorname{Spa}(A, A^+)`
+({forward}`TauCeti.ValuationSpectrum.forall_isTopologicallyNilpotent_mem_iff_exists_mem_spa`). The
+construction needs only that $`A^+` is an open subring containing a pseudouniformiser
+$`\varpi \in \mathfrak{p}`
+({forward}`TauCeti.ValuationSpectrum.exists_mem_spa_forall_valuation_lt_one_iff_mem`).
 
 ## The construction
 
-* Since `ϖ` is a unit of `A`, it is a non-zero-divisor of `A⁺`, so a minimal prime `𝔮 ⊆ 𝔭` of
-  `A⁺` does not contain it.
-* Some point `v` of `Spv A⁺`, bounded by `1` on `A⁺`, has support `𝔮` and centre `𝔭`
-  (`TauCeti.ValuationSpectrum.exists_supp_eq_and_valuation_lt_one_iff_mem`).
-* Inverting `ϖ` in the open subring `A⁺` recovers `A` (`Subring.isLocalizationAway_of_isOpen`),
-  and `ϖ ∉ supp v`, so `v` extends to a point `w` of `Spv A`.
-* The value `w(ϖ) < 1` need not be cofinal in the value group of `w`, so `w` need not be
-  continuous. Restricting `w` to its characteristic subgroup discards the values below every
-  power of `w(ϖ)`. This keeps every value `≥ 1` and every comparison with `1`, and the result is
-  continuous because its open unit ball contains the neighbourhood `ϖ A⁺` of `0`
-  (`Valuation.isContinuous_restrictToIdeal_top`).
+* Since $`\varpi` is a unit of $`A`, it is a non-zero-divisor of $`A^+`, so a minimal prime
+  $`\mathfrak{q} \subseteq \mathfrak{p}` of $`A^+` does not contain it.
+* Some point $`v` of $`\operatorname{Spv} A^+`, bounded by $`1` on $`A^+`, has support
+  $`\mathfrak{q}` and centre $`\mathfrak{p}`
+  ({name}`TauCeti.ValuationSpectrum.exists_supp_eq_and_valuation_lt_one_iff_mem`).
+* Inverting $`\varpi` in the open subring $`A^+` recovers $`A`
+  ({name}`Subring.isLocalizationAway_of_isOpen`), and $`\varpi \notin \operatorname{supp}(v)`, so
+  $`v` extends to a point $`w` of $`\operatorname{Spv} A`.
+* The value $`w(\varpi) < 1` need not be cofinal in the value group of $`w`, so $`w` need not be
+  continuous. Restricting $`w` to its characteristic subgroup discards the values below every power
+  of $`w(\varpi)`. This keeps every value $`\ge 1` and every comparison with $`1`, and the result is
+  continuous because its open unit ball contains the neighbourhood $`\varpi A^+` of $`0`
+  ({name}`Valuation.isContinuous_restrictToIdeal_top`).
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.exists_mem_spa_forall_valuation_lt_one_iff_mem`: for an open
-  subring `A⁺` containing a pseudouniformiser `ϖ`, every prime `𝔭` of `A⁺` with `ϖ ∈ 𝔭` is the
-  centre of a point of `Spa(A, A⁺)`.
-* `TauCeti.ValuationSpectrum.forall_isTopologicallyNilpotent_mem_iff_exists_mem_spa`: for a
-  Huber pair `(A, A⁺)` with `A` a Tate ring, a prime of `A⁺` is the centre of a point of
-  `Spa(A, A⁺)` exactly when it contains every element of `A⁺` topologically nilpotent in `A`.
+* {forward}`TauCeti.ValuationSpectrum.exists_mem_spa_forall_valuation_lt_one_iff_mem`: for an open
+  subring $`A^+` containing a pseudouniformiser $`\varpi`, every prime $`\mathfrak{p}` of $`A^+`
+  with $`\varpi \in \mathfrak{p}` is the centre of a point of $`\operatorname{Spa}(A, A^+)`.
+* {forward}`TauCeti.ValuationSpectrum.forall_isTopologicallyNilpotent_mem_iff_exists_mem_spa`: for a
+  Huber pair $`(A, A^+)` with $`A` a Tate ring, a prime of $`A^+` is the centre of a point of
+  $`\operatorname{Spa}(A, A^+)` exactly when it contains every element of $`A^+` topologically
+  nilpotent in $`A`.
 
 ## References
 
-* I. Gleason, *Specialization maps for Scholze's category of diamonds*, arXiv:2012.05483,
+* I. Gleason, _Specialization maps for Scholze's category of diamonds_, arXiv:2012.05483,
   Definition 4.1 (the specialization map) and Proposition 4.2 (its surjectivity).
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, Remark 7.4.12.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §7.1.2 and Theorem 7.10, for
-  the restriction to the characteristic subgroup.
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, Remark 7.4.12.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §7.1.2 and Theorem 7.10,
+  for the restriction to the characteristic subgroup.
 -/
 
 public section
@@ -68,9 +78,10 @@ namespace TauCeti.ValuationSpectrum
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- **Every prime of `A⁺` containing a pseudouniformiser is a centre.** Let `A⁺` be an open
-subring of `A` containing a pseudouniformiser `ϖ` of `A`. Every prime ideal `𝔭` of `A⁺` with
-`ϖ ∈ 𝔭` is the centre `{a ∈ A⁺ : |a(x)| < 1}` of some point `x` of `Spa(A, A⁺)`. -/
+/-- *Every prime of $`A^+` containing a pseudouniformiser is a centre.* Let $`A^+` be an open
+subring of {lean}`A` containing a pseudouniformiser {lean}`ϖ` of {lean}`A`. Every prime ideal
+{lean}`𝔭` of $`A^+` with $`\varpi \in \mathfrak{p}` is the centre $`\{a \in A^+ : |a(x)| < 1\}` of
+some point $`x` of $`\operatorname{Spa}(A, A^+)`. -/
 theorem exists_mem_spa_forall_valuation_lt_one_iff_mem {Aplus : Subring A}
     (hopen : IsOpen (Aplus : Set A)) {ϖ : Aplus} (hϖ : IsPseudoUniformizer (ϖ : A))
     (𝔭 : Ideal Aplus) [𝔭.IsPrime] (hϖ𝔭 : ϖ ∈ 𝔭) :
@@ -112,11 +123,13 @@ theorem exists_mem_spa_forall_valuation_lt_one_iff_mem {Aplus : Subring A}
   · rw [vle_ofValuation, w.valuation.restrictToIdeal_le_iff]
     exact Or.inr ⟨hr1, by simpa using hwle ⟨a, ha⟩⟩
 
-/-- **The centres of points of `Spa(A, A⁺)` for a Tate ring.** For a Huber pair `(A, A⁺)` with
-`A` a Tate ring, a prime ideal `𝔭` of `A⁺` contains every element of `A⁺` that is topologically
-nilpotent in `A` exactly when it is the centre `{a ∈ A⁺ : |a(x)| < 1}` of some point `x` of
-`Spa(A, A⁺)`. These primes form the closed subset `V(A°°) = Spec(A⁺ ⧸ A°°)` of `Spec A⁺`, so the
-specialization map `Spa(A, A⁺) → Spec(A⁺ ⧸ A°°)` is onto. -/
+/-- *The centres of points of $`\operatorname{Spa}(A, A^+)` for a Tate ring.* For a Huber pair
+$`(A, A^+)` with {lean}`A` a Tate ring, a prime ideal {lean}`𝔭` of $`A^+` contains every element of
+$`A^+` that is topologically nilpotent in {lean}`A` exactly when it is the centre
+$`\{a \in A^+ : |a(x)| < 1\}` of some point $`x` of $`\operatorname{Spa}(A, A^+)`. These primes form
+the closed subset $`V(A^{\circ\circ}) = \operatorname{Spec}(A^+ / A^{\circ\circ})` of
+$`\operatorname{Spec} A^+`, so the specialization map
+$`\operatorname{Spa}(A, A^+) \to \operatorname{Spec}(A^+ / A^{\circ\circ})` is onto. -/
 theorem forall_isTopologicallyNilpotent_mem_iff_exists_mem_spa [IsTateRing A] (P : Pair A)
     (𝔭 : Ideal P.plus) [𝔭.IsPrime] :
     (∀ a : P.plus, IsTopologicallyNilpotent (a : A) → a ∈ 𝔭) ↔

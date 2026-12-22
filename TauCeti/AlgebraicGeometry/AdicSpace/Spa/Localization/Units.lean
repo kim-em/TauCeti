@@ -9,36 +9,41 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.CompletedRati
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.PlusComparison
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units of a rational coordinate ring near a point
 
-Let `U = R(T/s)` be a rational subset of `Spa (A, A⁺)` with coordinate ring `A⟨T/s⟩`. For a point
-`x ∈ U`, write `x_U` for the point of `Spa (A⟨T/s⟩, A_U⁺)` lying over `x` under the homeomorphism
-`spaCompletedLocalizationHomeomorph` of Wedhorn's Proposition 8.2 (2). This file proves that
-`f ∈ A⟨T/s⟩` does not vanish at `x_U`, that is `f ∉ supp x_U`, exactly when `f` becomes a unit in
-the coordinate ring of some rational neighbourhood `R(T'/s') ⊆ R(T/s)` of `x`.
+Let $`U = R(T/s)` be a rational subset of $`\operatorname{Spa}(A, A^+)` with coordinate ring $`A\langle T/s\rangle`.
+For a point $`x \in U`, write $`x_U` for the point of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` lying over $`x` under the
+homeomorphism {forward}`TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph` of Wedhorn's Proposition 8.2 (2). This file
+proves that $`f \in A\langle T/s\rangle` does not vanish at $`x_U`, that is
+$`f \notin \operatorname{supp}(x_U)`, exactly when $`f` becomes a unit in the coordinate ring of
+some rational neighbourhood $`R(T'/s') \subseteq R(T/s)` of $`x`.
 
 This criterion supplies the local unit calculation for proving that the stalk of the structure
-presheaf at `x` is a local ring whose maximal ideal is the support of the point valuation.
+presheaf at $`x` is a local ring whose maximal ideal is the support of the point valuation.
 
 ## Main results
 
-* `ringHomOfRationalSubsetSubset_mem_supp_iff`: vanishing at `x` is compatible with restriction —
-  for `R(T'/s') ⊆ R(T/s)`, `f` vanishes at `x_U` exactly when its image in `A⟨T'/s'⟩` vanishes
-  at `x_U'`.
-* `notMem_supp_of_isUnit_ringHomOfRationalSubsetSubset`: an element that
-  becomes a unit on a rational neighbourhood of `x` does not vanish at `x`.
-* `notMem_supp_iff_exists_isUnit_ringHomOfRationalSubsetSubset`: the
-  criterion — `f` does not vanish at `x` exactly when it becomes a unit on a rational
-  neighbourhood of `x`, which may be taken with an admissible presentation.
-* `isUnit_toCompletionLoc_iff_forall_notMem_supp`: an element of `A` becomes a unit in
-  `A⟨T/s⟩` exactly when it vanishes at no point of `R(T/s)`.
+* {forward (full := TauCeti.ValuationSpectrum.ringHomOfRationalSubsetSubset_mem_supp_iff)}`ringHomOfRationalSubsetSubset_mem_supp_iff`:
+  vanishing at $`x` is compatible with restriction — for $`R(T'/s') \subseteq R(T/s)`, $`f` vanishes
+  at $`x_U` exactly when its image in $`A\langle T'/s'\rangle` vanishes at $`x_U'`.
+* {forward (full := TauCeti.ValuationSpectrum.notMem_supp_of_isUnit_ringHomOfRationalSubsetSubset)}`notMem_supp_of_isUnit_ringHomOfRationalSubsetSubset`:
+  an element that becomes a unit on a rational neighbourhood of $`x` does not vanish at $`x`.
+* {forward (full := TauCeti.ValuationSpectrum.notMem_supp_iff_exists_isUnit_ringHomOfRationalSubsetSubset)}`notMem_supp_iff_exists_isUnit_ringHomOfRationalSubsetSubset`:
+  the criterion — $`f` does not vanish at $`x` exactly when it becomes a unit on a rational
+  neighbourhood of $`x`, which may be taken with an admissible presentation.
+* {forward (full := TauCeti.ValuationSpectrum.isUnit_toCompletionLoc_iff_forall_notMem_supp)}`isUnit_toCompletionLoc_iff_forall_notMem_supp`:
+  an element of $`A` becomes a unit in $`A\langle T/s\rangle` exactly when it vanishes at no point
+  of $`R(T/s)`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Propositions 7.52 and 8.2, and
-  §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Propositions 7.52 and 8.2,
+  and §8.1.
 -/
 
 public section
@@ -49,12 +54,13 @@ open TauCeti.Huber TauCeti.Huber.PairOfDefinition UniformSpace
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- The points over `x` are compatible with restriction: for a containment `R(T'/s') ⊆ R(T/s)`
-and a point `x ∈ R(T'/s')`, the map of adic spectra induced by the comparison map
-`A⟨T/s⟩ → A⟨T'/s'⟩` sends the point of `Spa (A⟨T'/s'⟩, A_U'⁺)` over `x` to the point of
-`Spa (A⟨T/s⟩, A_U⁺)` over `x`. This is
-`spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset` read through the
-inverse homeomorphisms, in the form `ringHomOfRationalSubsetSubset_mem_supp_iff` consumes. -/
+/-- The points over {lean}`x` are compatible with restriction: for a containment
+$`R(T'/s') \subseteq R(T/s)` and a point $`x \in R(T'/s')`, the map of adic spectra induced by the
+comparison map $`A\langle T/s\rangle \to A\langle T'/s'\rangle` sends the point of
+$`\operatorname{Spa}(A\langle T'/s'\rangle, A_{U'}^+)` over {lean}`x` to the point of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` over {lean}`x`. This is
+{name}`spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset` read through the
+inverse homeomorphisms, in the form {forward}`ringHomOfRationalSubsetSubset_mem_supp_iff` consumes.
+-/
 private theorem spaComap_pairHomOfRationalSubsetSubset_spaCompletedLocalizationHomeomorph_symm
     (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus)
@@ -87,9 +93,10 @@ private theorem spaComap_pairHomOfRationalSubsetSubset_spaCompletedLocalizationH
     spaCompletedLocalizationHomeomorph_spaComap_pairHomOfRationalSubsetSubset,
     Homeomorph.apply_symm_apply]
 
-/-- **Vanishing at `x` is compatible with restriction.** For a containment `R(T'/s') ⊆ R(T/s)` and
-a point `x ∈ R(T'/s')`, the image of `f ∈ A⟨T/s⟩` in `A⟨T'/s'⟩` lies in the support of the point
-over `x` exactly when `f` does. -/
+/-- *Vanishing at {lean}`x` is compatible with restriction.* For a containment
+$`R(T'/s') \subseteq R(T/s)` and a point $`x \in R(T'/s')`, the image of
+$`f \in A\langle T/s\rangle` in $`A\langle T'/s'\rangle` lies in the support of the point over
+{lean}`x` exactly when {lean}`f` does. -/
 @[simp] theorem ringHomOfRationalSubsetSubset_mem_supp_iff
     (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus)
@@ -122,8 +129,8 @@ over `x` exactly when `f` does. -/
       hAplus T s S hden T' s' S' hden' hsub x, Huber.Pair.Hom.spaComap_val, comap_vle, map_zero,
     pairHomOfRationalSubsetSubset_toRingHom]
 
-/-- If `f ∈ A⟨T/s⟩` becomes a unit in the coordinate ring of a rational subset `R(T'/s') ⊆ R(T/s)`,
-then `f` vanishes at no point of `R(T'/s')`. -/
+/-- If $`f \in A\langle T/s\rangle` becomes a unit in the coordinate ring of a rational subset
+$`R(T'/s') \subseteq R(T/s)`, then {lean}`f` vanishes at no point of $`R(T'/s')`. -/
 theorem notMem_supp_of_isUnit_ringHomOfRationalSubsetSubset
     (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus)
@@ -154,7 +161,8 @@ theorem notMem_supp_of_isUnit_ringHomOfRationalSubsetSubset
   exact (Ideal.IsPrime.ne_top inferInstance) (Ideal.eq_top_of_isUnit_mem _
     ((mem_supp_iff _ _).mpr hval') hf)
 
-/-- The nontrivial direction of `notMem_supp_iff_exists_isUnit_ringHomOfRationalSubsetSubset`. -/
+/-- The nontrivial direction of
+{forward}`notMem_supp_iff_exists_isUnit_ringHomOfRationalSubsetSubset`. -/
 private theorem exists_isUnit_ringHomOfRationalSubsetSubset_of_notMem_supp
     (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus)
@@ -228,11 +236,12 @@ private theorem exists_isUnit_ringHomOfRationalSubsetSubset_of_notMem_supp
   rw [hincl] at hfu
   exact hWN huW hfu
 
-/-- **An element of `A⟨T/s⟩` is nonzero at `x` exactly when it is a unit near `x`.** Let
-`R(T/s)` be a rational subset of `Spa (A, A⁺)` with open numerator ideal and `x ∈ R(T/s)`. Then
-`f ∈ A⟨T/s⟩` lies outside the support of the point of `Spa (A⟨T/s⟩, A_U⁺)` over `x` if and only if
-there is a rational subset `R(q) ⊆ R(T/s)` containing `x`, presented by an admissible presentation
-`q`, such that the image of `f` in `A⟨q⟩` is a unit. -/
+/-- *An element of $`A\langle T/s\rangle` is nonzero at {lean}`x` exactly when it is a unit near
+{lean}`x`.* Let $`R(T/s)` be a rational subset of $`\operatorname{Spa}(A, A^+)` with open numerator ideal and
+$`x \in R(T/s)`. Then $`f \in A\langle T/s\rangle` lies outside the support of the point of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` over {lean}`x` if and only if there is a rational subset
+$`R(q) \subseteq R(T/s)` containing {lean}`x`, presented by an admissible presentation $`q`, such
+that the image of {lean}`f` in $`A\langle q\rangle` is a unit. -/
 theorem notMem_supp_iff_exists_isUnit_ringHomOfRationalSubsetSubset
     (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus)
@@ -261,9 +270,9 @@ theorem notMem_supp_iff_exists_isUnit_ringHomOfRationalSubsetSubset
   exact notMem_supp_of_isUnit_ringHomOfRationalSubsetSubset P Aplus hP hAplus T s S hden q.num
     q.den _ q.hasDenominatorPower hsub ⟨x.val, hxq⟩ f hunit
 
-/-- An element of `A` is invertible on `R(T/s)` exactly when its support misses that rational
-subset. This transfers the unit criterion for the complete Huber pair `A⟨T/s⟩` across the
-homeomorphism of its spectrum with `R(T/s)`. -/
+/-- An element of {lean}`A` is invertible on $`R(T/s)` exactly when its support misses that rational
+subset. This transfers the unit criterion for the complete Huber pair $`A\langle T/s\rangle` across
+the homeomorphism of its spectrum with $`R(T/s)`. -/
 theorem isUnit_toCompletionLoc_iff_forall_notMem_supp
     (P : PairOfDefinition A) (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus)
     (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (T : Finset A) (s : A)

@@ -14,46 +14,54 @@ public import TauCeti.RingTheory.Huber.StronglyNoetherian
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Proper
 import TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Flat
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful flatness of a rational cover
 
-**Wedhorn's Corollary 8.32**: let `A` be a complete Hausdorff strongly noetherian Tate ring and let
-the rational subsets `R(Tᵢ/sᵢ)` of a finite family cover `Spa(A, A⁺)`. Then the map
+*Wedhorn's Corollary 8.32*: let $`A` be a complete Hausdorff strongly noetherian Tate ring and let
+the rational subsets $`R(T_i/s_i)` of a finite family cover `Spa(A, A⁺)`. Then the map
 `A → ∏ᵢ A⟨Tᵢ/sᵢ⟩` into the product of the rational localisations is faithfully flat, and in
 particular injective.
 
-Each factor is flat by `TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc`. For faithfulness, a
-maximal ideal of `A` is the support of a point of `Spa(A, A⁺)`
-(`TauCeti.ValuationSpectrum.exists_mem_spa_supp_eq_of_isMaximal`). That point lies in some
-`R(Tᵢ/sᵢ)`, and its support stays proper in `A⟨Tᵢ/sᵢ⟩` by
-`TauCeti.ValuationSpectrum.map_supp_toCompletionLoc_ne_top`. These are the two hypotheses of
-`RingHom.FaithfullyFlat.pi_of_exists_map_ne_top`, the faithful-flatness criterion for a finite
+Each factor is flat by {name}`TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc`. For
+faithfulness, a maximal ideal of $`A` is the support of a point of `Spa(A, A⁺)`
+({name}`TauCeti.ValuationSpectrum.exists_mem_spa_supp_eq_of_isMaximal`). That point lies in some
+$`R(T_i/s_i)`, and its support stays proper in $`A\langle T_i/s_i\rangle` by
+{name}`TauCeti.ValuationSpectrum.map_supp_toCompletionLoc_ne_top`. These are the two hypotheses of
+{name}`RingHom.FaithfullyFlat.pi_of_exists_map_ne_top`, the faithful-flatness criterion for a finite
 product of flat ring homomorphisms.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.faithfullyFlat_pi_toCompletionLoc`: the map into the product over a
-  finite rational cover is faithfully flat.
-* `TauCeti.ValuationSpectrum.pi_toCompletionLoc_injective`: that map is injective.
-* `TauCeti.ValuationSpectrum.faithfullyFlat_rationalLocalizationPiHom_of_span_eq_top` and
-  `TauCeti.ValuationSpectrum.rationalLocalizationPiHom_injective_of_span_eq_top`: the same for the
-  standard rational cover `(R(T/t))_{t ∈ T}` of a set `T` generating the unit ideal.
+* {forward}`TauCeti.ValuationSpectrum.faithfullyFlat_pi_toCompletionLoc`: the map into the product
+  over a finite rational cover is faithfully flat.
+* {forward}`TauCeti.ValuationSpectrum.pi_toCompletionLoc_injective`: that map is injective.
+* {forward}`TauCeti.ValuationSpectrum.faithfullyFlat_rationalLocalizationPiHom_of_span_eq_top` and
+  {forward}`TauCeti.ValuationSpectrum.rationalLocalizationPiHom_injective_of_span_eq_top`: the same
+  for the standard rational cover $`(R(T/t))_{t \in T}` of a set $`T` generating the unit ideal.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Corollary 8.32.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Corollary 8.32.
 
 ## Provenance
 
-AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), branch `dev/adic-spaces` at commit
-`37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`, was consulted. Its file
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0), branch `dev/adic-spaces` at commit
+[37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae], was consulted. Its file
 `projects/AdicSpaces/Adic spaces/Cor832.lean` proves the maximal-ideal criterion for a finite
-product of flat algebras (`faithfullyFlat_pi_of_maximal_ne_top`) and states the corollary with
-chart flatness and prime lifting as hypotheses. `AuditCleanWrappers.lean` (`cor_8_32_clean_proof`)
-discharges these for its presheaf values by lifting primes to points of `Spa`, through lemmas
-that are still sorried there. The argument here has the same shape, but its inputs are Tau Ceti's
-own flatness and support lemmas, and no code is ported.
+product of flat algebras (`faithfullyFlat_pi_of_maximal_ne_top`) and states the corollary with chart
+flatness and prime lifting as hypotheses.
+[AuditCleanWrappers.lean][AINTLIB-AuditClean] (`cor_8_32_clean_proof`) discharges these for its presheaf values by
+lifting primes to points of `Spa`, through lemmas that are still sorried there. The argument here
+has the same shape, but its inputs are Tau Ceti's own flatness and support lemmas, and no code is
+ported.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-AuditClean]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/AuditCleanWrappers.lean
 -/
 
 public section
@@ -65,12 +73,13 @@ open TauCeti.Huber TauCeti.Huber.PairOfDefinition
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [CompleteSpace A] [T0Space A] [IsTateRing A] [IsStronglyNoetherian A]
 
-/-- **Wedhorn's Corollary 8.32, faithful flatness.** If the rational subsets `R(Tᵢ/sᵢ)` of a finite
-family cover `Spa(A, A⁺)`, then the map `A → ∏ᵢ A⟨Tᵢ/sᵢ⟩` into the product of the rational
-localisations is faithfully flat. Here `A` is a complete Hausdorff strongly noetherian Tate ring,
-and `A⁺` is a ring of integral elements containing the chosen ring of definition. For the standard
-rational cover of a set generating the unit ideal, where no `A⁺` has to be chosen, see
-`faithfullyFlat_rationalLocalizationPiHom_of_span_eq_top`. -/
+/-- *Wedhorn's Corollary 8.32, faithful flatness.* If the rational subsets $`R(T_i/s_i)` of a finite
+family cover $`\operatorname{Spa}(A, A^+)`, then the map $`A \to \prod_i A\langle T_i/s_i\rangle`
+into the product of the rational localisations is faithfully flat. Here {lean}`A` is a complete
+Hausdorff strongly noetherian Tate ring, and $`A^+` is a ring of integral elements containing the
+chosen ring of definition. For the standard rational cover of a set generating the unit ideal, where
+no $`A^+` has to be chosen, see {forward}`faithfullyFlat_rationalLocalizationPiHom_of_span_eq_top`.
+-/
 theorem faithfullyFlat_pi_toCompletionLoc (P : PairOfDefinition A) (Aplus : Subring A)
     (hplus : IsRingOfIntegralElements Aplus) (hP : P.ringOfDefinition ≤ Aplus) {ι : Type*}
     [Finite ι] (T : ι → Finset A) (s : ι → A) (S : ι → Type*) [∀ i, CommRing (S i)]
@@ -94,10 +103,11 @@ theorem faithfullyFlat_pi_toCompletionLoc (P : PairOfDefinition A) (Aplus : Subr
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hcov hv)
   exact ⟨i, map_supp_toCompletionLoc_ne_top P Aplus hP (T i) (s i) (S i) (hden i) hi⟩
 
-/-- **Wedhorn's Corollary 8.32, injectivity.** If the rational subsets `R(Tᵢ/sᵢ)` of a finite
-family cover `Spa(A, A⁺)`, then the map `A → ∏ᵢ A⟨Tᵢ/sᵢ⟩` is injective. It is even faithfully flat
-(`faithfullyFlat_pi_toCompletionLoc`); for the standard rational cover of a set generating the unit
-ideal, see `rationalLocalizationPiHom_injective_of_span_eq_top`. -/
+/-- *Wedhorn's Corollary 8.32, injectivity.* If the rational subsets $`R(T_i/s_i)` of a finite
+family cover $`\operatorname{Spa}(A, A^+)`, then the map $`A \to \prod_i A\langle T_i/s_i\rangle` is
+injective. It is even faithfully flat ({name}`faithfullyFlat_pi_toCompletionLoc`); for the standard
+rational cover of a set generating the unit ideal, see
+{forward}`rationalLocalizationPiHom_injective_of_span_eq_top`. -/
 theorem pi_toCompletionLoc_injective (P : PairOfDefinition A) (Aplus : Subring A)
     (hplus : IsRingOfIntegralElements Aplus) (hP : P.ringOfDefinition ≤ Aplus) {ι : Type*}
     [Finite ι] (T : ι → Finset A) (s : ι → A) (S : ι → Type*) [∀ i, CommRing (S i)]
@@ -115,10 +125,11 @@ theorem pi_toCompletionLoc_injective (P : PairOfDefinition A) (Aplus : Subring A
   have _ (i : ι) := isTopologicalRing_locUniformSpace P (T i) (s i) (S i) (hden i)
   exact (faithfullyFlat_pi_toCompletionLoc P Aplus hplus hP T s S hden hcov).injective
 
-/-- **Corollary 8.32 for a standard rational cover.** When `T` generates the unit ideal, the
-structure map `A → ∏_{t ∈ T} A⟨T/t⟩` into the family of rational localisations is faithfully flat.
-This is `faithfullyFlat_pi_toCompletionLoc` for the family `(R(T/t))_{t ∈ T}`; the unit-ideal
-condition on `T` takes the place of its ring of integral elements `A⁺` and covering hypothesis. -/
+/-- *Corollary 8.32 for a standard rational cover.* When {lean}`T` generates the unit ideal, the
+structure map $`A \to \prod_{t \in T} A\langle T/t\rangle` into the family of rational localisations
+is faithfully flat. This is {name}`faithfullyFlat_pi_toCompletionLoc` for the family
+$`(R(T/t))_{t \in T}`; the unit-ideal condition on {lean}`T` takes the place of its ring of integral
+elements $`A^+` and covering hypothesis. -/
 theorem faithfullyFlat_rationalLocalizationPiHom_of_span_eq_top (P : PairOfDefinition A)
     {T : Finset A} (hT : Ideal.span (T : Set A) = ⊤) (S : ∀ _ : T, Type*) [∀ t : T, CommRing (S t)]
     [∀ t : T, Algebra A (S t)] [∀ t : T, IsLocalization.Away (t : A) (S t)]
@@ -136,10 +147,10 @@ theorem faithfullyFlat_rationalLocalizationPiHom_of_span_eq_top (P : PairOfDefin
     ((spa_eq_biUnion_rationalSubset_of_span_eq_top _ hT).trans iSup_subtype').le using 1
   exact RingHom.ext fun a ↦ funext (rationalLocalizationPiHom_apply P T S hden a)
 
-/-- **Corollary 8.32 for a standard rational cover, injectivity.** When `T` generates the unit
-ideal, the structure map `A → ∏_{t ∈ T} A⟨T/t⟩` is injective. It is even faithfully flat
-(`faithfullyFlat_rationalLocalizationPiHom_of_span_eq_top`); for an arbitrary finite rational cover
-of `Spa(A, A⁺)`, see `pi_toCompletionLoc_injective`. -/
+/-- *Corollary 8.32 for a standard rational cover, injectivity.* When {lean}`T` generates the unit
+ideal, the structure map $`A \to \prod_{t \in T} A\langle T/t\rangle` is injective. It is even
+faithfully flat ({name}`faithfullyFlat_rationalLocalizationPiHom_of_span_eq_top`); for an arbitrary
+finite rational cover of $`\operatorname{Spa}(A, A^+)`, see {name}`pi_toCompletionLoc_injective`. -/
 theorem rationalLocalizationPiHom_injective_of_span_eq_top (P : PairOfDefinition A) {T : Finset A}
     (hT : Ideal.span (T : Set A) = ⊤) (S : ∀ _ : T, Type*) [∀ t : T, CommRing (S t)]
     [∀ t : T, Algebra A (S t)] [∀ t : T, IsLocalization.Away (t : A) (S t)]

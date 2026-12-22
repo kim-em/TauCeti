@@ -10,42 +10,48 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.Image
 import TauCeti.AlgebraicGeometry.AbelianVariety.DimensionZero
 import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Dimension
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogenies detected by the differential at the identity
 
-A homomorphism `f : A ⟶ B` of abelian varieties over a field `K` whose differential
-`T₀A → T₀B` at the identity is injective is a finite morphism. Indeed `f` factors through its
-image `C` as a faithfully flat homomorphism `A ⟶ C` followed by a closed immersion. The
-differential of `A ⟶ C` is still injective, so `dim A = dim T₀A ≤ dim T₀C = dim C`; a proper,
-flat morphism whose source has dimension at most that of its integral target has finite fibres,
-hence is finite. If moreover `dim B ≤ dim A`, then `f` is an isogeny.
+A homomorphism $`f : A \longrightarrow B` of abelian varieties over a field $`K` whose differential
+$`T_0A \to T_0B` at the identity is injective is a finite morphism. Indeed $`f` factors through its
+image $`C` as a faithfully flat homomorphism $`A \longrightarrow C` followed by a closed immersion.
+The differential of $`A \longrightarrow C` is still injective, so
+$`\dim A = \dim T_0A \le \dim T_0C = \dim C`; a proper, flat morphism whose source has dimension at
+most that of its integral target has finite fibres, hence is finite. If moreover
+$`\dim B \le \dim A`, then $`f` is an isogeny.
 
-Multiplication by an integer `n` acts on `T₀A` as `n`, so `[n]` is an isogeny as soon as `n` is
-nonzero in `K`, with no polarization or theorem of the cube. In particular, over a field of
-characteristic zero every `[n]` with `n ≠ 0` is an isogeny. Combined with
-`AbelianVariety.isIsogeny_iff_dim_eq_and_isFinite_kernel`, the scheme-theoretic kernel `A[n]` is
-then finite over `K`. On a positive-dimensional `A` such an `[n]` is not the zero homomorphism,
-which is not an isogeny there.
+Multiplication by an integer $`n` acts on $`T_0A` as $`n`, so $`[n]` is an isogeny as soon as $`n`
+is nonzero in $`K`, with no polarization or theorem of the cube. In particular, over a field of
+characteristic zero every $`[n]` with $`n \ne 0` is an isogeny. Combined with
+{name (scope := "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Criteria")}`AbelianVariety.isIsogeny_iff_dim_eq_and_isFinite_kernel`,
+the scheme-theoretic kernel $`A[n]` is then finite over $`K`. On a positive-dimensional $`A` such an
+$`[n]` is not the zero homomorphism, which is not an isogeny there.
 
-The hypothesis that `n` is nonzero in `K` cannot be dropped from the argument: in characteristic
-`p` the differential of `[p]` vanishes, and so does that of the relative Frobenius of an
+The hypothesis that $`n` is nonzero in $`K` cannot be dropped from the argument: in characteristic
+$`p` the differential of $`[p]` vanishes, and so does that of the relative Frobenius of an
 elliptic curve, which is nevertheless an isogeny. The converse of the finiteness criterion fails
 for the same reason.
 
 ## Main results
 
-* `AbelianVariety.isFinite_of_injective_tangentSpaceMap`: a homomorphism with injective
-  differential at the identity is finite.
-* `AbelianVariety.isIsogeny_of_injective_tangentSpaceMap`: such a homomorphism is an isogeny if
-  the target has dimension at most that of the source.
-* `AbelianVariety.isIsogeny_mulBy_of_ne_zero`: `[n]` is an isogeny when `(n : K) ≠ 0`.
-* `AbelianVariety.mulBy_ne_one`: in positive dimension, `[n]` is nonzero when `n` is nonzero in `K`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isFinite_of_injective_tangentSpaceMap)}`AbelianVariety.isFinite_of_injective_tangentSpaceMap`:
+  a homomorphism with injective differential at the identity is finite.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_of_injective_tangentSpaceMap)}`AbelianVariety.isIsogeny_of_injective_tangentSpaceMap`:
+  such a homomorphism is an isogeny if the target has dimension at most that of the source.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_mulBy_of_ne_zero)}`AbelianVariety.isIsogeny_mulBy_of_ne_zero`:
+  $`[n]` is an isogeny when $`(n : K) \ne 0`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.mulBy_ne_one)}`AbelianVariety.mulBy_ne_one`:
+  in positive dimension, $`[n]` is nonzero when $`n` is nonzero in $`K`.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (2008), I §7, Theorem 7.2, which proves that `[n]` is an
-  isogeny for every `n ≠ 0` with an ample symmetric line bundle instead.
+* J. S. Milne, _Abelian Varieties_ (2008), I §7, Theorem 7.2, which proves that $`[n]` is an
+  isogeny for every $`n \ne 0` with an ample symmetric line bundle instead.
 -/
 
 public section
@@ -85,8 +91,8 @@ theorem isIsogeny_of_injective_tangentSpaceMap (f : A ⟶ B)
   have := isFinite_of_injective_tangentSpaceMap f hf
   exact isIsogeny_of_isFinite f hdim
 
-/-- Multiplication by an integer `n` on an abelian variety is an isogeny when `n` is nonzero in
-the ground field. -/
+/-- Multiplication by an integer {lean}`n` on an abelian variety is an isogeny when {lean}`n` is
+nonzero in the ground field. -/
 theorem isIsogeny_mulBy_of_ne_zero (A : AbelianVariety K) {n : ℤ} (hn : (n : K) ≠ 0) :
     IsIsogeny (mulBy A n) := by
   refine isIsogeny_of_injective_tangentSpaceMap _ (fun v w h ↦ ?_) le_rfl
@@ -96,9 +102,9 @@ theorem isIsogeny_mulBy_of_ne_zero (A : AbelianVariety K) {n : ℤ} (hn : (n : K
 
 open scoped Hom
 
-/-- On an abelian variety of nonzero dimension, multiplication by an integer `n` that is nonzero in
-`K` is not the zero homomorphism, written `1`: it is an isogeny, which the zero homomorphism is not
-in positive dimension. -/
+/-- On an abelian variety of nonzero dimension, multiplication by an integer {lean}`n` that is
+nonzero in {lean}`K` is not the zero homomorphism, written $`1`: it is an isogeny, which the zero
+homomorphism is not in positive dimension. -/
 theorem mulBy_ne_one (hA : A.dim ≠ 0) {n : ℤ} (hn : (n : K) ≠ 0) : mulBy A n ≠ 1 :=
   fun h ↦ not_isIsogeny_one hA (h ▸ isIsogeny_mulBy_of_ne_zero A hn)
 

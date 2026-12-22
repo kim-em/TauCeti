@@ -10,55 +10,63 @@ public import TauCeti.RingTheory.Huber.Uniform
 
 import Mathlib.Topology.UniformSpace.CompleteSeparated
 import TauCeti.RingTheory.Adjoin.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laurent cover of a uniform Tate ring
 
-Let `A` be a complete Hausdorff Tate ring and `f ∈ A`. The rational subsets
+Let $`A` be a complete Hausdorff Tate ring and $`f \in A`. The rational subsets
 
-```text
+```
 U₁ = R({f, 1}/1) = {|f| ≤ 1},      U₂ = R({1}/f) = {|f| ≥ 1},      U₁ ∩ U₂ = R({f², f, 1}/(1 · f))
 ```
 
-cover `Spa(A, A⁺)`. When `A` is uniform, that is, when its power-bounded elements form a bounded
-set, the augmented Čech sequence of this cover,
+cover $`\operatorname{Spa}(A, A^+)`. When $`A` is uniform, that is, when its power-bounded elements
+form a bounded set, the augmented Čech sequence of this cover,
 
-```text
+```
 A → A⟨U₁⟩ × A⟨U₂⟩ → A⟨U₁ ∩ U₂⟩,      a ↦ (a, a),      (x, y) ↦ x|U₁∩U₂ - y|U₁∩U₂,
 ```
 
 is exact, and its first map is a closed embedding. These are the injectivity and the exactness in
 the middle in Corollary 4 of Buzzard–Verberkmoes, the case of a Laurent cover in their theorem that
-stably uniform Tate rings are sheafy (their Theorem 7); Corollary 4 also asserts that the second
-map is surjective, which is not part of the results here. The statements have the same form as
-`laurentCover_exact` and `isClosedEmbedding_laurentCover`, which assume strong noetherianness
-instead of uniformity.
+stably uniform Tate rings are sheafy (their Theorem 7); Corollary 4 also asserts that the second map
+is surjective, which is not part of the results here. The statements have the same form as
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.LaurentCover.Basic")}`TauCeti.ValuationSpectrum.laurentCover_exact`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.LaurentCover.Topology")}`TauCeti.ValuationSpectrum.isClosedEmbedding_laurentCover`,
+which assume strong noetherianness instead of uniformity.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isPowerBounded_of_algebraMap_mem_locSubring_laurentCover`: an
-  element of `A₀[f]` whose image in `A[1/f]` lies in `A₀[1/f]` is power-bounded.
-* `TauCeti.ValuationSpectrum.isClosedEmbedding_laurentCover_of_isUniform`: for uniform `A` the map
-  `A → A⟨U₁⟩ × A⟨U₂⟩` is a closed embedding.
-* `TauCeti.ValuationSpectrum.laurentCover_exact_of_isUniform`: for uniform `A` the kernel of the
-  difference of restrictions `A⟨U₁⟩ × A⟨U₂⟩ → A⟨U₁ ∩ U₂⟩` is the image of `A`.
+* {forward}`TauCeti.ValuationSpectrum.isPowerBounded_of_algebraMap_mem_locSubring_laurentCover`: an
+  element of $`A_0[f]` whose image in $`A[1/f]` lies in $`A_0[1/f]` is power-bounded.
+* {forward}`TauCeti.ValuationSpectrum.isClosedEmbedding_laurentCover_of_isUniform`: for uniform $`A`
+  the map $`A \to A\langle U_1\rangle \times A\langle U_2\rangle` is a closed embedding.
+* {forward}`TauCeti.ValuationSpectrum.laurentCover_exact_of_isUniform`: for uniform $`A` the kernel
+  of the difference of restrictions
+  $`A\langle U_1\rangle \times A\langle U_2\rangle \to A\langle U_1 \cap U_2\rangle` is the image of
+  $`A`.
 
 ## Implementation notes
 
-The rings of definition of the three localisations are `D₁ = A₀[f]`, `D₂ = A₀[1/f]` and
-`D₁₂ = A₀[f, 1/f]`. The first result is Buzzard–Verberkmoes's Lemma 3 for the cover `{1, f}`: an
-element of `D₁ ∩ D₂` is, up to a power of `f`, a polynomial in `f` of bounded degree on both sides,
-so its powers all lie in one finitely generated `A₀`-submodule. With uniformity it bounds the
-elements of `A` lying in `ϖⁿ D₁` and in `ϖⁿ D₂` by `ϖⁿ A°`, so `A` carries the topology induced
-from `A⟨U₁⟩ × A⟨U₂⟩`, and the image of the complete ring `A` is closed. Since `D₁₂ = D₁ + D₂`, the
-difference map is strict before completion, which makes every pair agreeing on `U₁ ∩ U₂` a limit
-of pairs coming from `A`. Buzzard–Verberkmoes's Lemma 2 obtains this step from the general fact
-that completion preserves exact sequences of strict maps; here it is proved directly for this
-sequence.
+The rings of definition of the three localisations are $`D_1 = A_0[f]`, $`D_2 = A_0[1/f]` and
+$`D_{12} = A_0[f, 1/f]`. The first result is Buzzard–Verberkmoes's Lemma 3 for the cover
+$`\{1, f\}`: an element of $`D_1 \cap D_2` is, up to a power of $`f`, a polynomial in $`f` of
+bounded degree on both sides, so its powers all lie in one finitely generated $`A_0`-submodule. With
+uniformity it bounds the elements of $`A` lying in $`\varpi^n D_1` and in $`\varpi^n D_2` by
+$`\varpi^n A^\circ`, so $`A` carries the topology induced from
+$`A\langle U_1\rangle \times A\langle U_2\rangle`, and the image of the complete ring $`A` is
+closed. Since $`D_{12} = D_1 + D_2`, the difference map is strict before completion, which makes
+every pair agreeing on $`U_1 \cap U_2` a limit of pairs coming from $`A`. Buzzard–Verberkmoes's
+Lemma 2 obtains this step from the general fact that completion preserves exact sequences of strict
+maps; here it is proved directly for this sequence.
 
 ## References
 
-* K. Buzzard, A. Verberkmoes, *Stably uniform affinoids are sheafy*, J. reine angew. Math. 740
+* K. Buzzard, A. Verberkmoes, _Stably uniform affinoids are sheafy_, J. reine angew. Math. 740
   (2018), 25–39 (arXiv:1404.7020), Lemmas 2 and 3 and Corollary 4.
 -/
 
@@ -188,11 +196,12 @@ private theorem exists_pow_mul_mem_monomialSpan {T : Finset A} {s : A} {S : Type
 
 variable [IsTopologicalRing A]
 
-/-- **Buzzard–Verberkmoes, Lemma 3, for the Laurent cover of `f`.** Let `A₀` be the ring of
-definition of a pair of definition of `A`, and `f ∈ A`. If `a ∈ A` lies in `A₀[f]`, the ring of
-definition of `R({f, 1}/1) = {|f| ≤ 1}`, and its image in `A[1/f]` lies in `A₀[1/f]`, the ring of
-definition of `R({1}/f) = {|f| ≥ 1}`, then `a` is power-bounded in `A`. Compare
-`isPowerBounded_of_mem_locSubring`, which concerns power-boundedness in a localisation `Aₛ`. -/
+/-- *Buzzard–Verberkmoes, Lemma 3, for the Laurent cover of {lean}`f`.* Let $`A_0` be the ring of
+definition of a pair of definition of {lean}`A`, and $`f \in A`. If $`a \in A` lies in $`A_0[f]`,
+the ring of definition of $`R(\{f, 1\}/1) = \{|f| \le 1\}`, and its image in $`A[1/f]` lies in
+$`A_0[1/f]`, the ring of definition of $`R(\{1\}/f) = \{|f| \ge 1\}`, then {lean}`a` is
+power-bounded in {lean}`A`. Compare {name}`isPowerBounded_of_mem_locSubring`, which concerns
+power-boundedness in a localisation $`A_s`. -/
 theorem isPowerBounded_of_algebraMap_mem_locSubring_laurentCover (f : A) {S₁ S₂ : Type*}
     [CommRing S₁] [Algebra A S₁] [IsLocalization.Away (1 : A) S₁] [CommRing S₂] [Algebra A S₂]
     [IsLocalization.Away f S₂] {a : A}
@@ -511,12 +520,14 @@ private theorem comap_laurentCover_nhds_zero_le :
 
 variable [CompleteSpace A] [T0Space A]
 
-/-- **Buzzard–Verberkmoes, Lemma 2 and Corollary 4, strictness.** Let `A` be a complete Hausdorff
-uniform Tate ring and `f ∈ A`. The map `A → A⟨U₁⟩ × A⟨U₂⟩`, `a ↦ (a, a)`, into the coordinate
-rings of `U₁ = R({f, 1}/1) = {|f| ≤ 1}` and `U₂ = R({1}/f) = {|f| ≥ 1}` is a closed embedding:
-it is injective, its image is closed, and the topology of `A` is the one induced from the
-product. This is `isClosedEmbedding_laurentCover` with uniformity in place of strong
-noetherianness. -/
+/-- *Buzzard–Verberkmoes, Lemma 2 and Corollary 4, strictness.* Let {lean}`A` be a complete
+Hausdorff uniform Tate ring and $`f \in A`. The map
+$`A \to A\langle U_1\rangle \times A\langle U_2\rangle`, $`a \mapsto (a, a)`, into the coordinate
+rings of $`U_1 = R(\{f, 1\}/1) = \{|f| \le 1\}` and $`U_2 = R(\{1\}/f) = \{|f| \ge 1\}` is a closed
+embedding: it is injective, its image is closed, and the topology of {lean}`A` is the one induced
+from the product. This is
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.LaurentCover.Topology")}`TauCeti.ValuationSpectrum.isClosedEmbedding_laurentCover`
+with uniformity in place of strong noetherianness. -/
 theorem isClosedEmbedding_laurentCover_of_isUniform :
     letI hden₁ := hasDenominatorPower_denom_one P ({f, 1} : Finset A) S₁
     letI := locUniformSpace P ({f, 1} : Finset A) 1 S₁ hden₁
@@ -547,21 +558,23 @@ theorem isClosedEmbedding_laurentCover_of_isUniform :
 
 variable (S₁₂ : Type*) [CommRing S₁₂] [Algebra A S₁₂] [IsLocalization.Away (1 * f) S₁₂]
 
-/-- **Buzzard–Verberkmoes, Corollary 4, exactness in the middle.** Let `A` be a complete Hausdorff
-uniform Tate ring and `f ∈ A`, and let `U₁ = R({f, 1}/1)`, `U₂ = R({1}/f)` and
-`U₁ ∩ U₂ = R({f², f, 1}/(1 · f))`. In
+/-- *Buzzard–Verberkmoes, Corollary 4, exactness in the middle.* Let {lean}`A` be a complete
+Hausdorff uniform Tate ring and $`f \in A`, and let $`U_1 = R(\{f, 1\}/1)`, $`U_2 = R(\{1\}/f)` and
+$`U_1 \cap U_2 = R(\{f^2, f, 1\}/(1 \cdot f))`. In
 
-```text
+```
 A → A⟨U₁⟩ × A⟨U₂⟩ → A⟨U₁ ∩ U₂⟩,      a ↦ (a, a),      (x, y) ↦ x|U₁∩U₂ - y|U₁∩U₂,
 ```
 
 the kernel of the second map is the image of the first. The restriction maps are those of the
-refinements with cofactors `f` and `1`. The first map is injective, and even a closed embedding
-(`isClosedEmbedding_laurentCover_of_isUniform`). Only `U₂` comes with a standing hypothesis: the
-one for `U₁` is automatic at the denominator `1`
-(`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_denom_one`), and the one for `U₁ ∩ U₂` is
-built from those two by `TauCeti.Huber.PairOfDefinition.hasDenominatorPower_mul`. This is
-`laurentCover_exact` with uniformity in place of strong noetherianness. -/
+refinements with cofactors {lean}`f` and $`1`. The first map is injective, and even a closed
+embedding ({name}`isClosedEmbedding_laurentCover_of_isUniform`). Only $`U_2` comes with a standing
+hypothesis: the one for $`U_1` is automatic at the denominator $`1`
+({name}`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_denom_one`), and the one for
+$`U_1 \cap U_2` is built from those two by
+{name}`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_mul`. This is
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.LaurentCover.Basic")}`TauCeti.ValuationSpectrum.laurentCover_exact`
+with uniformity in place of strong noetherianness. -/
 theorem laurentCover_exact_of_isUniform :
     letI hden₁ := hasDenominatorPower_denom_one P ({f, 1} : Finset A) S₁
     letI hden₁₂ := hasDenominatorPower_mul P ({f, 1} : Finset A) ({1} : Finset A)

@@ -9,58 +9,71 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.CompletedHome
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.RationalSubset
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.DenseRange
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational subsets of the completed rational localization
 
-For a rational subset `R(T/s)` of `Spa (A, A⁺)`, `spaCompletedLocalizationHomeomorph` identifies
-`Spa (A⟨T/s⟩, A_U⁺)` with `R(T/s)`. This file shows that the identification matches rational
-subsets: pullback along the structure map `ρ : A → A⟨T/s⟩` is a bijection between the rational
-subsets of `Spa (A, A⁺)` contained in `R(T/s)` and the rational subsets of `Spa (A⟨T/s⟩, A_U⁺)`.
-That is the second assertion of Wedhorn, *Adic Spaces*, Proposition 8.2 (2); the first assertion
-is the homeomorphism itself.
+For a rational subset $`R(T/s)` of $`\operatorname{Spa}(A, A^+)`,
+{name}`TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph` identifies
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` with $`R(T/s)`. This file shows that the
+identification matches rational subsets: pullback along the structure map
+$`\rho : A \to A\langle T/s\rangle` is a bijection between the rational subsets of
+$`\operatorname{Spa}(A, A^+)` contained in $`R(T/s)` and the rational subsets of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`. That is the second assertion of Wedhorn, _Adic
+Spaces_, Proposition 8.2 (2); the first assertion is the homeomorphism itself.
 
-The argument factors the *ring* homomorphism rather than the homeomorphism. The structure map is
-the composite `A → Aₛ → A⟨T/s⟩` of the localization map with the completion map, so `spaComapLoc`
-is the composite of the two corresponding `spaComap`s — this is
-`TauCeti.ValuationSpectrum.spaComapLoc_eq_comp` in `Spa/Localization/Basic.lean`, and it is what
-the two descent results below rewrite with. Each factor carries rational subsets in both
-directions: the localization factor by clearing denominators, the completion factor because the
-completion map has dense range. The structure map itself need not have dense range — `A` is in
-general not dense in `Aₛ` — so the factorization is not a convenience but the route.
+The argument factors the _ring_ homomorphism rather than the homeomorphism. The structure map is the
+composite $`A \to A_s \to A\langle T/s\rangle` of the localization map with the completion map, so
+{name}`TauCeti.ValuationSpectrum.spaComapLoc` is the composite of the two corresponding
+{name (full := TauCeti.ValuationSpectrum.spaComap)}`spaComap`s — this is
+{name}`TauCeti.ValuationSpectrum.spaComapLoc_eq_comp` in
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Basic`, and it is what the two descent
+results below rewrite with. Each factor carries rational subsets in both directions: the
+localization factor by clearing denominators, the completion factor because the completion map has
+dense range. The structure map itself need not have dense range — $`A` is in general not dense in
+$`A_s` — so the factorization is not a convenience but the route.
 
-No completeness, Tate or Noetherian hypothesis is needed, and `A⁺` is an arbitrary subring
-subject only to the hypothesis `A₀ ≤ A⁺` that the homeomorphism already carries.
+No completeness, Tate or Noetherian hypothesis is needed, and $`A^+` is an arbitrary subring
+subject only to the hypothesis $`A_0 \le A^+` that the homeomorphism already carries.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.locOpensComap`: the pullback of an open of `Spa (A, A⁺)` along
-  `spaComapLoc`, as an open of `Spa (A⟨T/s⟩, A_U⁺)`.
+* {forward}`TauCeti.ValuationSpectrum.locOpensComap`: the pullback of an open of
+  $`\operatorname{Spa}(A, A^+)` along {name}`TauCeti.ValuationSpectrum.spaComapLoc`, as an open of
+  $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.locOpensComap_spaBasicOpen`: the pullback of the basic open
-  `R(T'/s')` is `R(ρ(T')/ρ(s'))`; the pullback of `R(T/s)` itself is the whole spectrum
-  (`TauCeti.ValuationSpectrum.locOpensComap_spaBasicOpen_self`), that is, `R(ρ(T)/ρ(s))` is all
-  of `Spa (A⟨T/s⟩, A_U⁺)` (`TauCeti.ValuationSpectrum.spaBasicOpen_image_toCompletionLoc_eq_top`).
-* `TauCeti.ValuationSpectrum.spaComapLoc_preimage_mem_spaRationalFamily` and
-  `TauCeti.ValuationSpectrum.exists_mem_spaRationalFamily_spaComapLoc_preimage_eq`: the rational
-  subsets of `Spa (A⟨T/s⟩, A_U⁺)` are exactly the preimages under `ρ` of the rational subsets of
-  `Spa (A, A⁺)`.
-* `TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph_preimage_mem_spaRationalFamily`,
-  `exists_mem_spaRationalFamily_spaCompletedLocalizationHomeomorph_preimage_eq` and
-  `TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph_image_mem_spaRationalFamily`: the
-  same two statements phrased through the homeomorphism, together with the image form.
-* `TauCeti.ValuationSpectrum.bijOn_preimage_spaCompletedLocalizationHomeomorph_spaRationalFamily`:
+* {forward}`TauCeti.ValuationSpectrum.locOpensComap_spaBasicOpen`: the pullback of the basic open
+  $`R(T'/s')` is $`R(\rho(T')/\rho(s'))`; the pullback of $`R(T/s)` itself is the whole spectrum
+  ({forward}`TauCeti.ValuationSpectrum.locOpensComap_spaBasicOpen_self`), that is,
+  $`R(\rho(T)/\rho(s))` is all of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`
+  ({forward}`TauCeti.ValuationSpectrum.spaBasicOpen_image_toCompletionLoc_eq_top`).
+* {forward}`TauCeti.ValuationSpectrum.spaComapLoc_preimage_mem_spaRationalFamily` and
+  {forward}`TauCeti.ValuationSpectrum.exists_mem_spaRationalFamily_spaComapLoc_preimage_eq`: the
+  rational subsets of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` are exactly the preimages
+  under $`\rho` of the rational subsets of $`\operatorname{Spa}(A, A^+)`.
+* {forward}`TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph_preimage_mem_spaRationalFamily`,
+  {forward (full := TauCeti.ValuationSpectrum.exists_mem_spaRationalFamily_spaCompletedLocalizationHomeomorph_preimage_eq)}`exists_mem_spaRationalFamily_spaCompletedLocalizationHomeomorph_preimage_eq`
+  and
+  {forward}`TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph_image_mem_spaRationalFamily`:
+  the same two statements phrased through the homeomorphism, together with the image form.
+* {forward}`TauCeti.ValuationSpectrum.bijOn_preimage_spaCompletedLocalizationHomeomorph_spaRationalFamily`:
   Wedhorn Proposition 8.2 (2), second assertion — the bijection between the rational subsets of
-  `Spa (A, A⁺)` contained in `R(T/s)` and the rational subsets of `Spa (A⟨T/s⟩, A_U⁺)`.
-* `TauCeti.ValuationSpectrum.exists_mem_spaRationalOpens_locOpensComap_eq`: its surjectivity half
-  for `Opens`, for every subring `A⁺` — each rational open of `Spa (A⟨T/s⟩, A_U⁺)` is
-  `locOpensComap` of a rational open of `Spa (A, A⁺)` contained in `R(T/s)`.
+  $`\operatorname{Spa}(A, A^+)` contained in $`R(T/s)` and the rational subsets of
+  $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`.
+* {forward}`TauCeti.ValuationSpectrum.exists_mem_spaRationalOpens_locOpensComap_eq`: its
+  surjectivity half for {name}`TopologicalSpace.Opens`, for every subring $`A^+` — each rational
+  open of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is
+  {forward (full := TauCeti.ValuationSpectrum.locOpensComap)}`locOpensComap` of a rational open of
+  $`\operatorname{Spa}(A, A^+)` contained in $`R(T/s)`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 8.2 (2), second
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 8.2 (2), second
   assertion.
 -/
 
@@ -72,9 +85,10 @@ open TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Localization UniformSp
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- **Rational subsets pull back to rational subsets along the structure map.** The preimage
-under `ρ : A → A⟨T/s⟩` of a member of the rational family of `Spa (A, A⁺)` is a member of the
-rational family of `Spa (A⟨T/s⟩, A_U⁺)`. -/
+/-- *Rational subsets pull back to rational subsets along the structure map.* The preimage under
+$`\rho : A \to A\langle T/s\rangle` of a member of the rational family of
+$`\operatorname{Spa}(A, A^+)` is a member of the rational family of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`. -/
 theorem spaComapLoc_preimage_mem_spaRationalFamily (P : PairOfDefinition A) (Aplus : Subring A)
     (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) {W : Set (spa Aplus)}
@@ -107,11 +121,12 @@ theorem spaComapLoc_preimage_mem_spaRationalFamily (P : PairOfDefinition A) (Apl
     (fun _ h ↦ isOpen_map_coeRingHom h)
     (spaComap_preimage_mem_spaRationalFamily _ _ _ _ _ hlocOpen hW)
 
-/-- **Every rational subset of `Spa (A⟨T/s⟩, A_U⁺)` is pulled back from one of `Spa (A, A⁺)`.**
-This is the substantial direction of Wedhorn Proposition 8.2 (2).
+/-- *Every rational subset of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is pulled back from
+one of $`\operatorname{Spa}(A, A^+)`.* This is the substantial direction of Wedhorn Proposition 8.2
+(2).
 
-The rational subset obtained downstairs need not be contained in `R(T/s)`; only its trace on
-`R(T/s)` is determined. -/
+The rational subset obtained downstairs need not be contained in $`R(T/s)`; only its trace on
+$`R(T/s)` is determined. -/
 theorem exists_mem_spaRationalFamily_spaComapLoc_preimage_eq (P : PairOfDefinition A)
     (Aplus : Subring A) (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
     [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S) :
@@ -147,9 +162,10 @@ theorem exists_mem_spaRationalFamily_spaComapLoc_preimage_eq (P : PairOfDefiniti
       fun _ hx ↦ coeRingHom_mem_completedPlusSubring P Aplus T s S hden hx,
     Set.preimage_comp, hWV, hVU]
 
-/-- **Rational subsets pull back to rational subsets through the homeomorphism.** The preimage
-under `spaCompletedLocalizationHomeomorph` of the trace on `R(T/s)` of a member of the rational
-family of `Spa (A, A⁺)` is a member of the rational family of `Spa (A⟨T/s⟩, A_U⁺)`. -/
+/-- *Rational subsets pull back to rational subsets through the homeomorphism.* The preimage under
+{name}`spaCompletedLocalizationHomeomorph` of the trace on $`R(T/s)` of a member of the rational
+family of $`\operatorname{Spa}(A, A^+)` is a member of the rational family of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`. -/
 theorem spaCompletedLocalizationHomeomorph_preimage_mem_spaRationalFamily (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A) (S : Type*)
     [CommRing S] [Algebra A S] [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S)
@@ -165,8 +181,9 @@ theorem spaCompletedLocalizationHomeomorph_preimage_mem_spaRationalFamily (P : P
   rw [← Set.preimage_comp, val_comp_spaCompletedLocalizationHomeomorph]
   exact spaComapLoc_preimage_mem_spaRationalFamily P Aplus T s S hden hW
 
-/-- **Every rational subset of `Spa (A⟨T/s⟩, A_U⁺)` is pulled back through the homeomorphism.**
-The homeomorphism-phrased form of `exists_mem_spaRationalFamily_spaComapLoc_preimage_eq`. -/
+/-- *Every rational subset of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is pulled back
+through the homeomorphism.* The homeomorphism-phrased form of
+{name}`exists_mem_spaRationalFamily_spaComapLoc_preimage_eq`. -/
 theorem exists_mem_spaRationalFamily_spaCompletedLocalizationHomeomorph_preimage_eq
     (P : PairOfDefinition A) (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A)
     (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
@@ -187,12 +204,13 @@ theorem exists_mem_spaRationalFamily_spaCompletedLocalizationHomeomorph_preimage
   rw [← Set.preimage_comp, val_comp_spaCompletedLocalizationHomeomorph]
   exact hWU
 
-/-- **Rational subsets push forward to rational subsets through the homeomorphism.** The image in
-`Spa (A, A⁺)` of a member of the rational family of `Spa (A⟨T/s⟩, A_U⁺)` is a member of the
-rational family of `Spa (A, A⁺)`.
+/-- *Rational subsets push forward to rational subsets through the homeomorphism.* The image in
+$`\operatorname{Spa}(A, A^+)` of a member of the rational family of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is a member of the rational family of
+$`\operatorname{Spa}(A, A^+)`.
 
-The image is automatically contained in `R(T/s)`, and it is the openness of the numerator ideal
-of `R(T/s)` that keeps the intersection with `R(T/s)` inside the rational family. -/
+The image is automatically contained in $`R(T/s)`, and it is the openness of the numerator ideal
+of $`R(T/s)` that keeps the intersection with $`R(T/s)` inside the rational family. -/
 theorem spaCompletedLocalizationHomeomorph_image_mem_spaRationalFamily (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A)
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) (S : Type*) [CommRing S] [Algebra A S]
@@ -218,16 +236,18 @@ theorem spaCompletedLocalizationHomeomorph_image_mem_spaRationalFamily (P : Pair
   exact inter_mem_spaRationalFamily_of_pairOfDefinition P
     (mem_spaRationalFamily_iff.mpr ⟨T, s, hT, rfl⟩) hW
 
-/-- **Wedhorn, *Adic Spaces*, Proposition 8.2 (2), second assertion.** Pullback along the
-structure map `ρ : A → A⟨T/s⟩` is a bijection between the rational subsets of `Spa (A, A⁺)`
-contained in `R(T/s)` and the rational subsets of `Spa (A⟨T/s⟩, A_U⁺)`.
+/-- *Wedhorn, _Adic Spaces_, Proposition 8.2 (2), second assertion.* Pullback along the structure
+map $`\rho : A \to A\langle T/s\rangle` is a bijection between the rational subsets of
+$`\operatorname{Spa}(A, A^+)` contained in $`R(T/s)` and the rational subsets of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`.
 
-The statement is a `Set.BijOn` rather than an `Iff` between memberships because the codomain of
-the homeomorphism is the *subtype* `↥R(T/s)`: pullback is not injective on all subsets of
-`Spa (A, A⁺)`, since two rational subsets with the same trace on `R(T/s)` have the same preimage.
-Restricting the domain to the rational subsets contained in `R(T/s)` is what makes it injective,
-and every rational subset of `Spa (A⟨T/s⟩, A_U⁺)` is still hit, because a rational subset may be
-intersected with `R(T/s)` without changing its preimage. -/
+The statement is a {name}`Set.BijOn` rather than an {name}`Iff` between memberships because the
+codomain of the homeomorphism is the _subtype_ $`{\uparrow} R(T/s)`: pullback is not injective on
+all subsets of $`\operatorname{Spa}(A, A^+)`, since two rational subsets with the same trace on
+$`R(T/s)` have the same preimage. Restricting the domain to the rational subsets contained in
+$`R(T/s)` is what makes it injective, and every rational subset of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is still hit, because a rational subset may be
+intersected with $`R(T/s)` without changing its preimage. -/
 theorem bijOn_preimage_spaCompletedLocalizationHomeomorph_spaRationalFamily
     (P : PairOfDefinition A) (Aplus : Subring A)
     (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A)
@@ -277,9 +297,10 @@ open _root_.TopologicalSpace
 variable (P : PairOfDefinition A) (Aplus : Subring A) (T : Finset A) (s : A) (S : Type*)
   [CommRing S] [Algebra A S] [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S)
 
-/-- **The pullback of an open along `Spa` of the structure map**: for an open `V` of `Spa (A, A⁺)`,
-the open `j⁻¹(V)` of `Spa (A⟨T/s⟩, A_U⁺)`, where `j = spaComapLoc` is induced by the structure map
-`A → A⟨T/s⟩`. Membership is `mem_locOpensComap`. -/
+/-- *The pullback of an open along $`\operatorname{Spa}` of the structure map*: for an open
+{lean}`V` of $`\operatorname{Spa}(A, A^+)`, the open $`j^{-1}(V)` of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`, where $`j` = {name}`spaComapLoc` is induced by
+the structure map $`A \to A\langle T/s\rangle`. Membership is {forward}`mem_locOpensComap`. -/
 noncomputable def locOpensComap (V : Opens ↥(spa Aplus)) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -290,8 +311,9 @@ noncomputable def locOpensComap (V : Opens ↥(spa Aplus)) :
   letI := isTopologicalRing_locUniformSpace P T s S hden
   Opens.comap ⟨spaComapLoc P Aplus T s S hden, continuous_spaComapLoc P Aplus T s S hden⟩ V
 
-/-- A point of `Spa (A⟨T/s⟩, A_U⁺)` lies in `locOpensComap … V` exactly when its image under
-`spaComapLoc` lies in `V`. -/
+/-- A point of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` lies in
+{lean}`locOpensComap P Aplus T s S hden V` exactly when its image under {name}`spaComapLoc` lies in
+{lean}`V`. -/
 @[simp]
 theorem mem_locOpensComap (V : Opens ↥(spa Aplus)) :
     letI := locUniformSpace P T s S hden
@@ -301,7 +323,7 @@ theorem mem_locOpensComap (V : Opens ↥(spa Aplus)) :
       v ∈ locOpensComap P Aplus T s S hden V ↔ spaComapLoc P Aplus T s S hden v ∈ V :=
   fun _ ↦ Iff.rfl
 
-/-- Pulling back along `spaComapLoc` preserves containment of opens. -/
+/-- Pulling back along {name}`spaComapLoc` preserves containment of opens. -/
 theorem locOpensComap_mono {V V' : Opens ↥(spa Aplus)} (h : V' ≤ V) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -310,8 +332,9 @@ theorem locOpensComap_mono {V V' : Opens ↥(spa Aplus)} (h : V' ≤ V) :
   fun _ hv ↦ h hv
 
 open scoped Classical in
-/-- **The pullback of a basic open**: pulling `R(T'/s')` back along `spaComapLoc` gives the basic
-open `R(ρ(T')/ρ(s'))` of `Spa (A⟨T/s⟩, A_U⁺)`, where `ρ : A → A⟨T/s⟩` is the structure map. -/
+/-- *The pullback of a basic open*: pulling $`R(T'/s')` back along {name}`spaComapLoc` gives the
+basic open $`R(\rho(T')/\rho(s'))` of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`, where
+$`\rho : A \to A\langle T/s\rangle` is the structure map. -/
 @[simp]
 theorem locOpensComap_spaBasicOpen (T' : Finset A) (s' : A) :
     letI := locUniformSpace P T s S hden
@@ -330,7 +353,7 @@ theorem locOpensComap_spaBasicOpen (T' : Finset A) (s' : A) :
     fun _ ha ↦ toCompletionLoc_mem_completedPlusSubring P Aplus T s S hden ha]
   exact ⟨fun h ↦ ⟨h, v.property⟩, And.left⟩
 
-/-- Pulling back along `spaComapLoc` commutes with intersections of opens. -/
+/-- Pulling back along {name}`spaComapLoc` commutes with intersections of opens. -/
 @[simp]
 theorem locOpensComap_inf (V V' : Opens ↥(spa Aplus)) :
     letI := locUniformSpace P T s S hden
@@ -340,9 +363,10 @@ theorem locOpensComap_inf (V V' : Opens ↥(spa Aplus)) :
       locOpensComap P Aplus T s S hden V ⊓ locOpensComap P Aplus T s S hden V' :=
   SetLike.ext fun _ ↦ by simp
 
-/-- **The pullback of `R(T/s)` is the whole spectrum.** Every point of `Spa (A⟨T/s⟩, A_U⁺)` lies
-over `R(T/s)` (`spaComapLoc_mem_rationalSubset`), so pulling `R(T/s)` back along `spaComapLoc`
-gives all of `Spa (A⟨T/s⟩, A_U⁺)`. -/
+/-- *The pullback of $`R(T/s)` is the whole spectrum.* Every point of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` lies over $`R(T/s)`
+({name}`spaComapLoc_mem_rationalSubset`), so pulling $`R(T/s)` back along {name}`spaComapLoc` gives
+all of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`. -/
 theorem locOpensComap_spaBasicOpen_self :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -352,9 +376,10 @@ theorem locOpensComap_spaBasicOpen_self :
     mem_spaBasicOpen.2 <| spaComapLoc_mem_rationalSubset P Aplus T s S hden v
 
 open scoped Classical in
-/-- **`R(ρ(T)/ρ(s))` is all of `Spa (A⟨T/s⟩, A_U⁺)`**, where `ρ : A → A⟨T/s⟩` is the structure
-map. This is `locOpensComap_spaBasicOpen_self` with its left side in the form to which
-`locOpensComap_spaBasicOpen` rewrites the pullback of `R(T/s)`. -/
+/-- *$`R(\rho(T)/\rho(s))` is all of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`*, where
+$`\rho : A \to A\langle T/s\rangle` is the structure map. This is
+{name}`locOpensComap_spaBasicOpen_self` with its left side in the form to which
+{name}`locOpensComap_spaBasicOpen` rewrites the pullback of $`R(T/s)`. -/
 @[simp]
 theorem spaBasicOpen_image_toCompletionLoc_eq_top :
     letI := locUniformSpace P T s S hden
@@ -364,14 +389,15 @@ theorem spaBasicOpen_image_toCompletionLoc_eq_top :
       (algebraMap A S s : UniformSpace.Completion S) = ⊤ := by
   simpa using locOpensComap_spaBasicOpen_self P Aplus T s S hden
 
-/-- **Every rational open of `Spa (A⟨T/s⟩, A_U⁺)` is the pullback of a rational open of
-`Spa (A, A⁺)` contained in `R(T/s)`**, when `T` spans an open ideal. This is the surjectivity half
-of Wedhorn's Proposition 8.2 (2)
-(`bijOn_preimage_spaCompletedLocalizationHomeomorph_spaRationalFamily`), stated for `Opens` and
-for the pullback `locOpensComap` along `spaComapLoc`; unlike that statement, it holds for every
-subring `A⁺`, with no hypothesis `P.ringOfDefinition ≤ A⁺`. In contrast to the set-level
-`exists_mem_spaRationalFamily_spaComapLoc_preimage_eq`, the rational open it provides in
-`Spa (A, A⁺)` lies inside `R(T/s)`. -/
+/-- *Every rational open of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is the pullback of a
+rational open of $`\operatorname{Spa}(A, A^+)` contained in $`R(T/s)`*, when {lean}`T` spans an open
+ideal. This is the surjectivity half of Wedhorn's Proposition 8.2 (2)
+({name}`bijOn_preimage_spaCompletedLocalizationHomeomorph_spaRationalFamily`), stated for
+{name}`Opens` and for the pullback {name}`locOpensComap` along {name}`spaComapLoc`; unlike that
+statement, it holds for every subring $`A^+`, with no hypothesis
+{lean}`P.ringOfDefinition ≤ Aplus`. In contrast to the set-level
+{name}`exists_mem_spaRationalFamily_spaComapLoc_preimage_eq`, the rational open it provides
+in $`\operatorname{Spa}(A, A^+)` lies inside $`R(T/s)`. -/
 theorem exists_mem_spaRationalOpens_locOpensComap_eq
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) :
     letI := locUniformSpace P T s S hden

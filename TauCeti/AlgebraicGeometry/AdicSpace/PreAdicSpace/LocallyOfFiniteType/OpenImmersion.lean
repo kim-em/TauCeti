@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyOfFiniteType.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Complete.Basic
 
+set_option doc.verso true
+
 /-!
 # Open immersions are locally of finite type
 
@@ -19,7 +21,7 @@ The target may be any pre-adic space.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definitions 8.42 and 8.48.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definitions 8.42 and 8.48.
 -/
 
 public section

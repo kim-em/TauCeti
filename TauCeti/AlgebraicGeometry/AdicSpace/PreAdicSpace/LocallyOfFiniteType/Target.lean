@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyOfFiniteType.Restrict
 
+set_option doc.verso true
+
 /-!
 # Target locality of morphisms locally of finite type
 
@@ -20,7 +22,7 @@ descent theorem then gives the result for arbitrary morphisms.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 8.48 and Propositions 8.46 and 8.50.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 8.48 and Propositions 8.46 and 8.50.
 -/
 
 public section
@@ -35,8 +37,9 @@ universe u
 
 variable {X Y : PreAdicSpace.{u}}
 
-/-- If `q` restricted over the pullback of `W` to a chart is locally of finite type, so is the
-restriction of `f` over `W` to the part of the source chart `U` lying over `W`. -/
+/-- If {lean}`q` restricted over the pullback of {lean}`W` to a chart is locally of finite type, so
+is the restriction of {lean}`f` over {lean}`W` to the part of the source chart {lean}`U` lying over
+{lean}`W`. -/
 private theorem locallyOfFiniteType_restrict_chart {f : X ⟶ Y} {W : Opens Y} {U : Opens X}
     {V : Opens Y} {XA YA : PreAdicSpace.{u}} (eU : X.restrict U.isOpenEmbedding ≅ XA)
     (eV : Y.restrict V.isOpenEmbedding ≅ YA) {q : XA ⟶ YA}

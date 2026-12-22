@@ -20,70 +20,77 @@ public import TauCeti.RingTheory.Huber.OpenIdeal
 import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Microbial
 import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.VerticalGeneralization
 public import TauCeti.RingTheory.Valuation.Microbial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Analytic points and the analytic locus of `Spa(A, A⁺)`
+# Analytic points and the analytic locus of $`\operatorname{Spa}(A, A^+)`
 
-**Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), Definition 7.39, Remark 7.40(1), (2), (3), (5),
-Remark 7.42(2), Lemma 7.46(1), and Proposition 7.49.**
+*Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), Definition 7.39, Remark 7.40(1), (2), (3), (5),
+Remark 7.42(2), Lemma 7.46(1), and Proposition 7.49.*
 
-This file formalizes the analytic locus of the adic spectrum `Spa(A, A⁺)`.
+This file formalizes the analytic locus of the adic spectrum $`\operatorname{Spa}(A, A^+)`.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.IsAnalyticPoint` : extends Wedhorn's analytic-point predicate from
-  `Cont A` to `Spv A`; on continuous points it is Definition 7.39.
-* `TauCeti.ValuationSpectrum.spaAnalytic` : **Wedhorn's `Spa(A, A⁺)ᵃ`**, the analytic locus of
-  `Spa(A, A⁺)` as a `Set (Spv A)`.
-* `TauCeti.ValuationSpectrum.spaAnalytic_def` : the analytic locus as a set intersection.
+* {forward}`TauCeti.ValuationSpectrum.IsAnalyticPoint` : extends Wedhorn's analytic-point
+  predicate from $`\operatorname{Cont}(A)` to $`\operatorname{Spv}(A)`; on continuous points it is
+  Definition 7.39.
+* {forward}`TauCeti.ValuationSpectrum.spaAnalytic` : *Wedhorn's $`\operatorname{Spa}(A, A^+)^a`*,
+  the analytic locus of $`\operatorname{Spa}(A, A^+)` as a set of points of
+  $`\operatorname{Spv}(A)`.
+* {forward}`TauCeti.ValuationSpectrum.spaAnalytic_def` : the analytic locus as a set intersection.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isAnalyticPoint_of_isTateRing` : over a Tate ring every point of
-  `Spv A` (and hence `Spa(A, A⁺)`) is analytic.
-* `TauCeti.ValuationSpectrum.spaAnalytic_eq_spa_of_isTateRing` : **Wedhorn Remark 7.40(3)**,
-  for a Tate ring `A`, the analytic locus is the entire adic spectrum.
-* `TauCeti.ValuationSpectrum.isAnalyticPoint_iff_not_le_supp_of_isAdic` : in an `I`-adic ring a
-  point is analytic exactly when its support does not contain `I`.
-* `TauCeti.ValuationSpectrum.isAnalyticPoint_iff_exists_isTopologicallyNilpotent_notMem_supp` :
-  **Wedhorn Remark 7.40(1)**, over a Huber ring a point is analytic exactly when some
-  topologically nilpotent element is outside its support.
-* `TauCeti.ValuationSpectrum.IsContinuous.supp_eq_of_specializes` : generizations of analytic
-  points are vertical: a continuous point that specializes to an analytic point has the same
-  support.
-* `TauCeti.ValuationSpectrum.isOpen_val_preimage_spaAnalytic` : the analytic locus is open.
-* `TauCeti.ValuationSpectrum.isCompact_val_preimage_spaAnalytic` : **Wedhorn Remark 7.40(2)**,
-  the analytic locus is quasi-compact; with the previous result, open and quasi-compact.
-* `TauCeti.ValuationSpectrum.IsAnalyticPoint.isMicrobial` : **Wedhorn Remark 7.40(5)**, every
+* {forward}`TauCeti.ValuationSpectrum.isAnalyticPoint_of_isTateRing` : over a Tate ring every point
+  of $`\operatorname{Spv}(A)` (and hence $`\operatorname{Spa}(A, A^+)`) is analytic.
+* {forward}`TauCeti.ValuationSpectrum.spaAnalytic_eq_spa_of_isTateRing` : *Wedhorn Remark 7.40(3)*,
+  for a Tate ring $`A`, the analytic locus is the entire adic spectrum.
+* {forward}`TauCeti.ValuationSpectrum.isAnalyticPoint_iff_not_le_supp_of_isAdic` : in an $`I`-adic
+  ring a point is analytic exactly when its support does not contain $`I`.
+* {forward}`TauCeti.ValuationSpectrum.isAnalyticPoint_iff_exists_isTopologicallyNilpotent_notMem_supp`
+  is *Wedhorn Remark 7.40(1)*: over a Huber ring a point is analytic exactly when some topologically
+  nilpotent element is outside its support.
+* {forward}`TauCeti.ValuationSpectrum.IsContinuous.supp_eq_of_specializes` : generizations of
+  analytic points are vertical: a continuous point that specializes to an analytic point has the
+  same support.
+* {forward}`TauCeti.ValuationSpectrum.isOpen_val_preimage_spaAnalytic` : the analytic locus is open.
+* {forward}`TauCeti.ValuationSpectrum.isCompact_val_preimage_spaAnalytic` : *Wedhorn Remark
+  7.40(2)*, the analytic locus is quasi-compact; with the previous result, open and quasi-compact.
+* {forward}`TauCeti.ValuationSpectrum.IsAnalyticPoint.isMicrobial` : *Wedhorn Remark 7.40(5)*, every
   continuous analytic point of a Huber ring is microbial.
-* `TauCeti.ValuationSpectrum.ofValuation_coarsenByUnits_restrict_mem_spa` : coarsening a point of
-  `Spa(A, A⁺)` by a proper convex subgroup stays in `Spa(A, A⁺)`.
-* `TauCeti.ValuationSpectrum.mem_spa_of_specializes_of_supp_eq` : a vertical generization of a
-  point of `Spa(A, A⁺)` that is not a trivial valuation lies in `Spa(A, A⁺)`.
-* `TauCeti.ValuationSpectrum.IsAnalyticPoint.exists_coarsenByUnits_mem_spaAnalytic` :
-  **Wedhorn Remark 7.42(2)**, an analytic point has a height-one vertical generization in every
+* {forward}`TauCeti.ValuationSpectrum.ofValuation_coarsenByUnits_restrict_mem_spa` : coarsening a
+  point of $`\operatorname{Spa}(A, A^+)` by a proper convex subgroup stays in
+  $`\operatorname{Spa}(A, A^+)`.
+* {forward}`TauCeti.ValuationSpectrum.mem_spa_of_specializes_of_supp_eq` : a vertical generization
+  of a point of $`\operatorname{Spa}(A, A^+)` that is not a trivial valuation lies in
+  $`\operatorname{Spa}(A, A^+)`.
+* {forward}`TauCeti.ValuationSpectrum.IsAnalyticPoint.exists_coarsenByUnits_mem_spaAnalytic` :
+  *Wedhorn Remark 7.42(2)*, an analytic point has a height-one vertical generization in every
   adic spectrum containing it.
-* `TauCeti.ValuationSpectrum.spaAnalytic_eq_biUnion_rationalSubset` : generators of an ideal of
-  definition give a finite rational cover of the analytic locus.
-* `TauCeti.ValuationSpectrum.exists_mem_rationalSubset_isTopologicallyNilpotent_of_mem_spaAnalytic`:
+* {forward}`TauCeti.ValuationSpectrum.spaAnalytic_eq_biUnion_rationalSubset` : generators of an
+  ideal of definition give a finite rational cover of the analytic locus.
+* {forward}`TauCeti.ValuationSpectrum.exists_mem_rationalSubset_isTopologicallyNilpotent_of_mem_spaAnalytic`:
   every analytic point lies in a rational subset with open numerator ideal and topologically
   nilpotent denominator.
-* `TauCeti.ValuationSpectrum.isTateRing_completion_locTopology_of_mem_generators` : the completed
-  coordinate ring of each chart in that cover is Tate.
-* `TauCeti.ValuationSpectrum.IsAnalyticPoint.comap` : the pullback of an analytic point along an
-  adic homomorphism is analytic.
-* `TauCeti.ValuationSpectrum.IsAnalyticPoint.of_comap` : a point whose pullback along a
+* {forward}`TauCeti.ValuationSpectrum.isTateRing_completion_locTopology_of_mem_generators` : the
+  completed coordinate ring of each chart in that cover is Tate.
+* {forward}`TauCeti.ValuationSpectrum.IsAnalyticPoint.comap` : the pullback of an analytic point
+  along an adic homomorphism is analytic.
+* {forward}`TauCeti.ValuationSpectrum.IsAnalyticPoint.of_comap` : a point whose pullback along a
   continuous homomorphism is analytic is itself analytic.
-* `TauCeti.ValuationSpectrum.mapsTo_comap_spa_diff_spaAnalytic` : **Wedhorn Lemma 7.46(1)**, the
-  non-analytic locus maps into the non-analytic locus.
-* `TauCeti.Huber.IsAdicHom.mapsTo_spaAnalytic` : **Wedhorn Lemma 7.46(1)**, for an adic
+* {forward}`TauCeti.ValuationSpectrum.mapsTo_comap_spa_diff_spaAnalytic` : *Wedhorn Lemma 7.46(1)*,
+  the non-analytic locus maps into the non-analytic locus.
+* {forward}`TauCeti.Huber.IsAdicHom.mapsTo_spaAnalytic` : *Wedhorn Lemma 7.46(1)*, for an adic
   homomorphism the analytic locus maps into the analytic locus.
-* `TauCeti.ValuationSpectrum.rationalSubset_subset_spaAnalytic_of_isTateRing` : conversely, a
-  rational subset whose completed coordinate ring is Tate consists of analytic points.
+* {forward}`TauCeti.ValuationSpectrum.rationalSubset_subset_spaAnalytic_of_isTateRing` : conversely,
+  a rational subset whose completed coordinate ring is Tate consists of analytic points.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 7.39, Remark 7.40(1), (2), (3), (5),
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 7.39, Remark 7.40(1), (2), (3), (5),
   Remark 7.42(2), Lemma 7.46(1), and Proposition 7.49.
 -/
 
@@ -95,13 +102,14 @@ open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition Valuation
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A]
 
-/-- **Analytic points of `Spv A`.** A point `v : Spv A` is *analytic* if its support `v.supp` is
-not an open ideal of `A`. This extends Wedhorn's Definition 7.39 from `Cont A` to all of `Spv A`;
-its restriction to continuous points is his predicate. -/
+/-- *Analytic points of {lean}`Spv A`.* A point {lean}`v : Spv A` is _analytic_ if its support
+{lean}`v.supp` is not an open ideal of {lean}`A`. This extends Wedhorn's Definition 7.39 from
+$`\operatorname{Cont}(A)` to all of {lean}`Spv A`; its restriction to continuous points is his
+predicate. -/
 def IsAnalyticPoint (v : Spv A) : Prop :=
   ¬ IsOpen (v.supp : Set A)
 
-/-- A point of `Spv A` is analytic exactly when its support is not open. -/
+/-- A point of {lean}`Spv A` is analytic exactly when its support is not open. -/
 @[simp]
 theorem isAnalyticPoint_def (v : Spv A) :
     IsAnalyticPoint v ↔ ¬ IsOpen (v.supp : Set A) :=
@@ -113,14 +121,14 @@ theorem not_isAnalyticPoint_of_discreteTopology [DiscreteTopology A] (v : Spv A)
   rw [isAnalyticPoint_def, not_not]
   exact isOpen_discrete _
 
-/-- The trivial valuation with the support of `v` lies in `Spa(A, A⁺)` exactly when `v` is not
-analytic. -/
+/-- The trivial valuation with the support of {lean}`v` lies in $`\operatorname{Spa}(A, A^+)`
+exactly when {lean}`v` is not analytic. -/
 theorem trivialSection_suppFun_mem_spa_iff (Aplus : Subring A) (v : Spv A) :
     trivialSection (suppFun v) ∈ spa Aplus ↔ ¬ IsAnalyticPoint v := by
   rw [trivialSection_mem_spa_iff, suppFun_asIdeal, isAnalyticPoint_def, not_not]
 
-/-- **Wedhorn's Analytic Locus `Spa(A, A⁺)ᵃ`**: the subset of `spa Aplus` consisting of analytic
-points (Definition 7.39). -/
+/-- *Wedhorn's Analytic Locus $`\operatorname{Spa}(A, A^+)^a`*: the subset of {lean}`spa Aplus`
+consisting of analytic points (Definition 7.39). -/
 def spaAnalytic (Aplus : Subring A) : Set (Spv A) :=
   spa Aplus ∩ {v : Spv A | IsAnalyticPoint v}
 
@@ -128,8 +136,8 @@ def spaAnalytic (Aplus : Subring A) : Set (Spv A) :=
 theorem spaAnalytic_def (Aplus : Subring A) :
     spaAnalytic Aplus = spa Aplus ∩ {v : Spv A | IsAnalyticPoint v} := (rfl)
 
-/-- Membership in the analytic locus: `v ∈ Spa(A, A⁺)ᵃ` iff `v ∈ Spa(A, A⁺)` and `v` is an
-analytic point. -/
+/-- Membership in the analytic locus: $`v \in \operatorname{Spa}(A, A^+)^a` iff
+$`v \in \operatorname{Spa}(A, A^+)` and {lean}`v` is an analytic point. -/
 @[simp]
 theorem mem_spaAnalytic_iff (Aplus : Subring A) (v : Spv A) :
     v ∈ spaAnalytic Aplus ↔ v ∈ spa Aplus ∧ IsAnalyticPoint v :=
@@ -144,15 +152,15 @@ theorem spaAnalytic_subset_spa (Aplus : Subring A) :
 theorem spaAnalytic_antitone : Antitone (spaAnalytic (A := A)) := fun _ _ hle ↦
   Set.inter_subset_inter_left _ (spa_antitone hle)
 
-/-- In a ring whose topology is `I`-adic, a point is analytic exactly when its support does not
-contain `I`. -/
+/-- In a ring whose topology is {lean}`I`-adic, a point is analytic exactly when its support does
+not contain {lean}`I`. -/
 theorem isAnalyticPoint_iff_not_le_supp_of_isAdic {I : Ideal A} (hI : IsAdic I) (v : Spv A) :
     IsAnalyticPoint v ↔ ¬ I ≤ v.supp := by
   rw [isAnalyticPoint_def, not_iff_not]
   exact hI.isOpen_iff_le_of_isRadical (Ideal.IsPrime.isRadical inferInstance)
 
-/-- **Analytic points pull back along adic homomorphisms**: if `φ : A → B` is adic and `w` is an
-analytic point of `Spv B`, then its pullback to `Spv A` is analytic. -/
+/-- *Analytic points pull back along adic homomorphisms*: if $`\varphi : A \to B` is adic and
+{lean}`w` is an analytic point of {lean}`Spv B`, then its pullback to {lean}`Spv A` is analytic. -/
 theorem IsAnalyticPoint.comap {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
     {φ : A →+* B} (hφ : IsAdicHom φ) {w : Spv B} (hw : IsAnalyticPoint w) :
     IsAnalyticPoint (comap φ w) := by
@@ -160,8 +168,8 @@ theorem IsAnalyticPoint.comap {B : Type*} [CommRing B] [TopologicalSpace B] [IsT
   rw [supp_comap] at h
   exact hw (Submodule.isOpen_mono Ideal.map_comap_le (hφ.isOpen_map h))
 
-/-- **A point whose pullback is analytic is analytic**, for a continuous homomorphism `φ`.
-Equivalently, pullback along `φ` preserves non-analytic points. -/
+/-- *A point whose pullback is analytic is analytic*, for a continuous homomorphism {lean}`φ`.
+Equivalently, pullback along {lean}`φ` preserves non-analytic points. -/
 theorem IsAnalyticPoint.of_comap {B : Type*} [CommRing B] [TopologicalSpace B] {φ : A →+* B}
     (hφ : Continuous φ) {v : Spv B} (hv : IsAnalyticPoint (ValuationSpectrum.comap φ v)) :
     IsAnalyticPoint v := by
@@ -170,9 +178,9 @@ theorem IsAnalyticPoint.of_comap {B : Type*} [CommRing B] [TopologicalSpace B] {
   rw [supp_comap, Ideal.coe_comap]
   exact h.preimage hφ
 
-/-- **Wedhorn Lemma 7.46(1), the non-analytic locus.** If `φ : A → B` is continuous and carries
-`A⁺` into `B⁺`, then `Spa(φ)` maps the non-analytic points of `Spa(B, B⁺)` to non-analytic points
-of `Spa(A, A⁺)`. -/
+/-- *Wedhorn Lemma 7.46(1), the non-analytic locus.* If $`\varphi : A \to B` is continuous and
+carries $`A^+` into $`B^+`, then $`\operatorname{Spa}(\varphi)` maps the non-analytic points of
+$`\operatorname{Spa}(B, B^+)` to non-analytic points of $`\operatorname{Spa}(A, A^+)`. -/
 theorem mapsTo_comap_spa_diff_spaAnalytic {B : Type*} [CommRing B] [TopologicalSpace B]
     {φ : A →+* B} (hφ : Continuous φ) {Aplus : Subring A} {Bplus : Subring B}
     (hplus : ∀ a ∈ Aplus, φ a ∈ Bplus) :
@@ -196,10 +204,10 @@ theorem isAnalyticPoint_iff_exists_mem_extendedIdealOfDefinition_notMem_supp
   rw [hsupp]
   exact Set.not_subset
 
-/-- **Wedhorn Remark 7.40(1).** Over a Huber ring, a point is analytic exactly when some
-topologically nilpotent element is outside its support. Unlike
-`isAnalyticPoint_iff_exists_mem_extendedIdealOfDefinition_notMem_supp`, no pair of definition is
-chosen. -/
+/-- *Wedhorn Remark 7.40(1).* Over a Huber ring, a point is analytic exactly when some topologically
+nilpotent element is outside its support. Unlike
+{name}`isAnalyticPoint_iff_exists_mem_extendedIdealOfDefinition_notMem_supp`, no pair of definition
+is chosen. -/
 theorem isAnalyticPoint_iff_exists_isTopologicallyNilpotent_notMem_supp [IsHuberRing A]
     (v : Spv A) : IsAnalyticPoint v ↔ ∃ a : A, IsTopologicallyNilpotent a ∧ a ∉ v.supp := by
   rw [isAnalyticPoint_def,
@@ -207,8 +215,8 @@ theorem isAnalyticPoint_iff_exists_isTopologicallyNilpotent_notMem_supp [IsHuber
       (inferInstance : v.supp.IsPrime).isRadical]
   exact Set.not_subset
 
-/-- **Generizations of analytic points are vertical.** A continuous point `x` of `Spv A` that
-specializes to an analytic point `x'` has the same support. -/
+/-- *Generizations of analytic points are vertical.* A continuous point {lean}`x` of {lean}`Spv A`
+that specializes to an analytic point {lean}`x'` has the same support. -/
 theorem IsContinuous.supp_eq_of_specializes [IsHuberRing A] {x x' : Spv A} (hx : x.IsContinuous)
     (hx' : IsAnalyticPoint x') (h : x ⤳ x') : x.supp = x'.supp := by
   obtain ⟨t, ht, htx'⟩ :=
@@ -250,7 +258,7 @@ theorem IsAnalyticPoint.exists_mem_idealOfDefinition_notMem_supp
     exact fun b hb ↦ h b hb
   exact hsupp haI
 
-/-- **Wedhorn Remark 7.40(5).** Every continuous analytic point of a Huber ring is microbial. -/
+/-- *Wedhorn Remark 7.40(5).* Every continuous analytic point of a Huber ring is microbial. -/
 theorem IsAnalyticPoint.isMicrobial [IsHuberRing A] {v : Spv A} (hana : IsAnalyticPoint v)
     (hcont : v.IsContinuous) : v.valuation.IsMicrobial := by
   obtain ⟨P⟩ := IsHuberRing.nonempty_pairOfDefinition (A := A)
@@ -262,8 +270,9 @@ theorem IsAnalyticPoint.isMicrobial [IsHuberRing A] {v : Spv A} (hana : IsAnalyt
     (((isContinuous_def v).mp hcont).cofinalValue_of_isTopologicallyNilpotent
       (P.isTopologicallyNilpotent_of_mem_idealOfDefinition hbI))
 
-/-- **Coarsenings stay in the adic spectrum.** Coarsening a point of `Spa(A, A⁺)` by a proper
-convex subgroup of the units of its value monoid gives a point of `Spa(A, A⁺)`. -/
+/-- *Coarsenings stay in the adic spectrum.* Coarsening a point of $`\operatorname{Spa}(A, A^+)` by
+a proper convex subgroup of the units of its value monoid gives a point of
+$`\operatorname{Spa}(A, A^+)`. -/
 theorem ofValuation_coarsenByUnits_restrict_mem_spa [IsHuberRing A] {Aplus : Subring A}
     {v : Spv A} (hv : v ∈ spa Aplus) {H : TauCeti.ConvexSubgroup (v.valuation.ValueGroup₀)ˣ}
     (hH : H ≠ ⊤) : ofValuation (v.valuation.restrict.coarsenByUnits H) ∈ spa Aplus := by
@@ -274,9 +283,9 @@ theorem ofValuation_coarsenByUnits_restrict_mem_spa [IsHuberRing A] {Aplus : Sub
   exact coarsenMapOfValueGroup_monotone H
     (v.valuation.restrict_le_iff.mpr (by rw [map_one]; exact valuation_le_one_of_mem_spa hv hb))
 
-/-- **Nontrivial vertical generizations stay in the adic spectrum.** Over a Huber ring, a vertical
-generization of a point of `Spa(A, A⁺)` that is not a trivial valuation lies in `Spa(A, A⁺)`: it is
-a coarsening by a proper convex subgroup. -/
+/-- *Nontrivial vertical generizations stay in the adic spectrum.* Over a Huber ring, a vertical
+generization of a point of $`\operatorname{Spa}(A, A^+)` that is not a trivial valuation lies in
+$`\operatorname{Spa}(A, A^+)`: it is a coarsening by a proper convex subgroup. -/
 theorem mem_spa_of_specializes_of_supp_eq [IsHuberRing A] {Aplus : Subring A} {v a : Spv A}
     (hv : v ∈ spa Aplus) (h : a ⤳ v) (hsupp : a.supp = v.supp)
     (ha : a ∉ Set.range trivialSection) : a ∈ spa Aplus := by
@@ -284,8 +293,8 @@ theorem mem_spa_of_specializes_of_supp_eq [IsHuberRing A] {Aplus : Subring A} {v
   exact ofValuation_coarsenByUnits_restrict_mem_spa hv
     ((ofValuation_coarsenByUnits_restrict_mem_range_trivialSection_iff _ H).not.mp ha)
 
-/-- **Wedhorn Remark 7.42(2).** A continuous analytic point has a height-one vertical
-generization in `Spa(A, A⁺)` whenever `A⁺` consists of power-bounded elements; in particular,
+/-- *Wedhorn Remark 7.42(2).* A continuous analytic point has a height-one vertical generization in
+$`\operatorname{Spa}(A, A^+)` whenever $`A^+` consists of power-bounded elements; in particular,
 this applies to every ring of integral elements. -/
 theorem IsAnalyticPoint.exists_coarsenByUnits_mem_spaAnalytic [IsHuberRing A]
     {v : Spv A} (hana : IsAnalyticPoint v) (Aplus : Subring A)
@@ -360,8 +369,8 @@ theorem rationalSubset_subset_spaAnalytic_of_mem_extendedIdealOfDefinition
     ((inferInstance : v.supp.IsPrime).mem_of_pow_mem n (hle (Ideal.pow_mem_pow hs n))))
 
 open scoped Classical in
-/-- **A finite rational cover of the analytic locus.** If `T` generates the extended ideal of
-definition, then the rational subsets `R(T/t)`, for `t ∈ T`, cover exactly the analytic locus.
+/-- *A finite rational cover of the analytic locus.* If {lean}`T` generates the extended ideal of
+definition, then the rational subsets $`R(T/t)`, for $`t \in T`, cover exactly the analytic locus.
 This is the cover in Wedhorn Proposition 7.49(2). -/
 theorem spaAnalytic_eq_biUnion_rationalSubset_of_span_eq_extendedIdealOfDefinition
     (P : PairOfDefinition A) (Aplus : Subring A) (T : Finset A)
@@ -394,8 +403,8 @@ theorem spaAnalytic_eq_biUnion_rationalSubset_of_span_eq_extendedIdealOfDefiniti
     exact Ideal.subset_span (Finset.mem_coe.mpr ht)
 
 open scoped Classical in
-/-- **The finite standard rational cover of the analytic locus.** If `G` generates an ideal of
-definition, then the rational subsets `R(G/g)`, for `g ∈ G`, cover exactly the analytic locus.
+/-- *The finite standard rational cover of the analytic locus.* If {lean}`G` generates an ideal of
+definition, then the rational subsets $`R(G/g)`, for $`g \in G`, cover exactly the analytic locus.
 This is the cover in Wedhorn Proposition 7.49(2). -/
 theorem spaAnalytic_eq_biUnion_rationalSubset (P : PairOfDefinition A) (Aplus : Subring A)
     (G : Finset P.ringOfDefinition)
@@ -419,10 +428,11 @@ theorem spaAnalytic_eq_biUnion_rationalSubset (P : PairOfDefinition A) (Aplus : 
       simpa only [T] using Finset.mem_image.mpr ⟨g, hg, rfl⟩
     exact Set.subset_iUnion₂_of_subset (g : A) hg' Set.Subset.rfl
 
-/-- **Every analytic point lies in a rational subset with topologically nilpotent denominator**:
-from a finite generating set `G` of an ideal of definition, an analytic point `v ∈ Spa(A, A⁺)_a`
-lies in a chart `R(G/g)` with `g ∈ G`, whose numerator ideal is the open extended ideal of
-definition and whose denominator `g` is topologically nilpotent. -/
+/-- *Every analytic point lies in a rational subset with topologically nilpotent denominator*: from
+a finite generating set $`G` of an ideal of definition, an analytic point
+$`v \in \operatorname{Spa}(A, A^+)_a` lies in a chart $`R(G/g)` with $`g \in G`, whose numerator
+ideal is the open extended ideal of definition and whose denominator $`g` is topologically
+nilpotent. -/
 theorem exists_mem_rationalSubset_isTopologicallyNilpotent_of_mem_spaAnalytic
     (P : PairOfDefinition A) (Aplus : Subring A) {v : Spv A} (hv : v ∈ spaAnalytic Aplus) :
     ∃ (T : Finset A) (g : A), IsOpen (Ideal.span (T : Set A) : Set A) ∧
@@ -476,14 +486,15 @@ theorem isTateRing_completion_locTopology_of_mem_generators (P : PairOfDefinitio
     (P.isTopologicallyNilpotent_of_mem_idealOfDefinition
       (hG ▸ Ideal.subset_span (Finset.mem_coe.mpr hg)))
 
-/-- **Wedhorn Remark 7.40(2).** The analytic locus is quasi-compact. A finite generating set of
-the extended ideal of definition gives a finite rational cover of it, and each rational subset in
-that cover is quasi-compact, so their union is. Together with `isOpen_val_preimage_spaAnalytic`
-this is the whole of 7.40(2): the analytic locus is an open quasi-compact subset of `Spa(A, A⁺)`.
+/-- *Wedhorn Remark 7.40(2).* The analytic locus is quasi-compact. A finite generating set of the
+extended ideal of definition gives a finite rational cover of it, and each rational subset in that
+cover is quasi-compact, so their union is. Together with {name}`isOpen_val_preimage_spaAnalytic`
+this is the whole of 7.40(2): the analytic locus is an open quasi-compact subset of
+$`\operatorname{Spa}(A, A^+)`.
 
-Stated for the preimage in `spa Aplus` rather than for `spaAnalytic Aplus : Set (Spv A)`, matching
-`isOpen_val_preimage_spaAnalytic`, because quasi-compactness of a rational subset is available in
-that form. -/
+Stated for the preimage in {lean}`spa Aplus` rather than for
+{lean}`spaAnalytic Aplus : Set (Spv A)`, matching {name}`isOpen_val_preimage_spaAnalytic`, because
+quasi-compactness of a rational subset is available in that form. -/
 theorem isCompact_val_preimage_spaAnalytic (P : PairOfDefinition A) (Aplus : Subring A) :
     IsCompact (Subtype.val ⁻¹' spaAnalytic Aplus : Set (spa Aplus)) := by
   obtain ⟨T, hT⟩ := P.fg_extendedIdealOfDefinition
@@ -502,13 +513,13 @@ section TateRing
 
 variable [IsTopologicalRing A] [IsTateRing A]
 
-/-- Over a Tate ring, every point of `Spv A` is analytic, extending Wedhorn Remark 7.40(3) beyond
-continuous points. -/
+/-- Over a Tate ring, every point of {lean}`Spv A` is analytic, extending Wedhorn Remark 7.40(3)
+beyond continuous points. -/
 theorem isAnalyticPoint_of_isTateRing (v : Spv A) : IsAnalyticPoint v :=
   fun h ↦ (instIsPrimeSupp v).ne_top (IsTateRing.eq_top_of_isOpen h)
 
-/-- **Wedhorn Remark 7.40(3).** Over a Tate ring, the analytic locus is the entire adic
-spectrum: `Spa (A, A⁺)ᵃ = Spa (A, A⁺)`. -/
+/-- *Wedhorn Remark 7.40(3).* Over a Tate ring, the analytic locus is the entire adic
+spectrum: $`\operatorname{Spa}(A, A^+)^a = \operatorname{Spa}(A, A^+)`. -/
 @[simp]
 theorem spaAnalytic_eq_spa_of_isTateRing (Aplus : Subring A) :
     spaAnalytic Aplus = spa Aplus := by
@@ -522,10 +533,10 @@ section TopologicalRing
 
 variable [IsTopologicalRing A]
 
-/-- **A rational subset with Tate coordinate ring consists of analytic points.** Let `R(T/s)` be a
-rational subset of `Spa(A, A⁺)`, where `A⁺` contains the ring of definition of `P`. If
-`A⟨T/s⟩` is a Tate ring, then every point of `R(T/s)` is analytic. This is a partial converse of
-`isTateRing_completion_locTopology_of_mem_generators`. -/
+/-- *A rational subset with Tate coordinate ring consists of analytic points.* Let $`R(T/s)` be a
+rational subset of $`\operatorname{Spa}(A, A^+)`, where $`A^+` contains the ring of definition of
+{lean}`P`. If $`A\langle T/s\rangle` is a Tate ring, then every point of $`R(T/s)` is analytic. This
+is a partial converse of {name}`isTateRing_completion_locTopology_of_mem_generators`. -/
 theorem rationalSubset_subset_spaAnalytic_of_isTateRing (P : PairOfDefinition A)
     {Aplus : Subring A} (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A) (S : Type*)
     [CommRing S] [Algebra A S] [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S) :
@@ -559,9 +570,9 @@ namespace TauCeti.Huber
 
 open TauCeti.ValuationSpectrum
 
-/-- **Wedhorn Lemma 7.46(1), the analytic locus.** If `φ : A → B` is adic and carries `A⁺` into
-`B⁺`, then `Spa(φ)` maps the analytic points of `Spa(B, B⁺)` to analytic points of
-`Spa(A, A⁺)`. -/
+/-- *Wedhorn Lemma 7.46(1), the analytic locus.* If $`\varphi : A \to B` is adic and carries $`A^+`
+into $`B^+`, then $`\operatorname{Spa}(\varphi)` maps the analytic points of
+$`\operatorname{Spa}(B, B^+)` to analytic points of $`\operatorname{Spa}(A, A^+)`. -/
 theorem IsAdicHom.mapsTo_spaAnalytic {A B : Type*} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
     {φ : A →+* B} (hφ : IsAdicHom φ) {Aplus : Subring A} {Bplus : Subring B}

@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.TateModule.Basic
 public import TauCeti.AlgebraicGeometry.RationalPoint.Galois
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Galois action on the Tate module of an abelian variety
 
@@ -19,7 +21,7 @@ for the Krull and inverse-limit topologies, and homomorphisms of abelian varieti
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (2022), Remark 8.4.
+* J. S. Milne, _Abelian Varieties_ (2022), Remark 8.4.
 -/
 
 public section
@@ -48,7 +50,7 @@ private lemma geometricPointsGaloisMap_apply
 
 variable (A) (ℓ : ℕ) [Fact ℓ.Prime]
 
-/-- The absolute Galois representation on the integral `ℓ`-adic Tate module. -/
+/-- The absolute Galois representation on the integral {lean}`ℓ`-adic Tate module. -/
 noncomputable def tateModuleGaloisRepresentation :
     Representation ℤ_[ℓ] (AbsoluteGaloisGroup K) (A.tateModule ℓ) where
   toFun σ := TateModule.mapLinearMap (geometricPointsGaloisMap A σ)
@@ -63,7 +65,7 @@ noncomputable def tateModuleGaloisRepresentation :
 
 variable {A}
 
-/-- On the `n`-th torsion level the Galois representation acts on the geometric point. -/
+/-- On the {lean}`n`-th torsion level the Galois representation acts on the geometric point. -/
 @[simp]
 theorem coe_proj_tateModuleGaloisRepresentation
     (σ : AbsoluteGaloisGroup K) (x : A.tateModule ℓ) (n : ℕ) :

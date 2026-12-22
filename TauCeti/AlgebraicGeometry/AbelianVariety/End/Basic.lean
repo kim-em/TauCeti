@@ -12,44 +12,69 @@ public import Mathlib.CategoryTheory.Conj
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.CommGrp
 import Mathlib.Algebra.Group.TransferInstance
 import Mathlib.Data.Int.Cast.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endomorphism ring of an abelian variety
 
-The endomorphisms of an abelian variety `A` over a field `K` form a ring: addition is the
-pointwise group law of `A`, multiplication is composition. This file constructs that ring and the
-multiplication-by-`n` endomorphism `[n] : A ⟶ A` as the image of `n : ℤ` in it.
+The endomorphisms of an abelian variety $`A` over a field $`K` form a ring: addition is the
+pointwise group law of $`A`, multiplication is composition. This file constructs that ring and the
+multiplication-by-$`n` endomorphism $`[n] : A \longrightarrow A` as the image of $`n : \mathbb{Z}`
+in it.
 
-The pointwise group law on homomorphisms of abelian varieties is written *multiplicatively* in
-`TauCeti.AlgebraicGeometry.AbelianVariety.MorphismGroup`, matching the multiplicative encoding
-(`GrpObj`, `μ`, `η`, `ι`) of a group object. A ring is written additively, so the endomorphism ring
-is the additive reindexing `Additive (A ⟶ A)` of that group rather than the hom-set itself; this
-keeps the multiplicative convention on all hom-sets intact while giving the endomorphism ring its
-additive notation. The multiplicative monoid transports Mathlib's `CategoryTheory.End A`, and
-conjugation by an isomorphism transports Mathlib's `CategoryTheory.Iso.conj`.
-`AbelianVariety.End.toHom` and `AbelianVariety.End.ofHom` translate between the two views, and the
-`toHom_*` lemmas turn every ring operation into a group or categorical operation on morphisms.
+The pointwise group law on homomorphisms of abelian varieties is written _multiplicatively_ in
+{module}`TauCeti.AlgebraicGeometry.AbelianVariety.MorphismGroup`, matching the multiplicative
+encoding ({name (full := CategoryTheory.GrpObj)}`GrpObj`, $`\mu`, $`\eta`, $`\iota`) of a group
+object. A ring is written additively, so the endomorphism ring is the additive reindexing
+{name}`Additive` applied to the hom-set $`A \longrightarrow A` of that group rather than the hom-set
+itself; this keeps the multiplicative convention on all hom-sets intact while giving the
+endomorphism ring its additive notation. The multiplicative monoid transports Mathlib's
+{name}`CategoryTheory.End` of $`A`, and conjugation by an isomorphism transports Mathlib's
+{name}`CategoryTheory.Iso.conj`.
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.toHom)}`AbelianVariety.End.toHom` and
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.ofHom)}`AbelianVariety.End.ofHom`
+translate between the two views, and the lemmas
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.toHom_zero)}`toHom_zero`,
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.toHom_add)}`toHom_add`,
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.toHom_neg)}`toHom_neg`,
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.toHom_one)}`toHom_one`,
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.toHom_mul)}`toHom_mul` and their
+companions turn every ring operation into a group or categorical operation on morphisms.
 
-* `AbelianVariety.End A`: the endomorphism ring, with `AbelianVariety.End.instRing`, and
-  `AbelianVariety.End.instUnique` recognizing it as the zero ring when `A` has one endomorphism;
-* `AbelianVariety.mulBy A n`: the endomorphism `[n]`, with `AbelianVariety.mulBy_eq_zpow`
-  identifying it with the `n`-th power map, `AbelianVariety.mulBy_comp` recording that every
-  homomorphism of abelian varieties commutes with it,
-  `AbelianVariety.intCast_asHom_eq_mulBy_hom` identifying it with the integer `n` in the
-  endomorphism ring of `A` as a commutative group scheme, and
-  `AbelianVariety.comp_toOverHom_mulBy` sending each point `x` to `x ^ n`;
-* `AbelianVariety.End.congr`: an isomorphism of abelian varieties conjugates one endomorphism ring
-  isomorphically onto the other.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End)}`AbelianVariety.End` of $`A`: the
+  endomorphism ring, with
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.instRing)}`AbelianVariety.End.instRing`,
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.instUnique)}`AbelianVariety.End.instUnique`
+  recognizing it as the zero ring when $`A` has one endomorphism;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.mulBy)}`AbelianVariety.mulBy` applied
+  to $`A` and $`n`: the endomorphism $`[n]`, with
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.mulBy_eq_zpow)}`AbelianVariety.mulBy_eq_zpow`
+  identifying it with the $`n`-th power map,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.mulBy_comp)}`AbelianVariety.mulBy_comp`
+  recording that every homomorphism of abelian varieties commutes with it,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.intCast_asHom_eq_mulBy_hom)}`AbelianVariety.intCast_asHom_eq_mulBy_hom`
+  identifying it with the integer $`n` in the endomorphism ring of $`A` as a commutative group
+  scheme, and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.comp_toOverHom_mulBy)}`AbelianVariety.comp_toOverHom_mulBy`
+  sending each point $`x` to $`x^n`;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.congr)}`AbelianVariety.End.congr`:
+  an isomorphism of abelian varieties conjugates one endomorphism ring isomorphically onto the
+  other.
 
 The specialization to the trivial abelian variety is in
-`TauCeti.AlgebraicGeometry.AbelianVariety.End.Trivial`, which is where the trivial-variety theory
-gets imported.
+{module -checked}`TauCeti.AlgebraicGeometry.AbelianVariety.End.Trivial`, which is where the
+trivial-variety theory gets imported.
 
-The endomorphism ring packages multiplication-by-integer maps and provides a common codomain
-for comparing homomorphisms obtained from the universal property of the Abel–Jacobi map. Proving
-that `[n]` is an isogeny additionally requires dimension and torsion results. The ring uses
-Tau Ceti's homomorphism-group API and Mathlib's `Additive` type synonym, with distributivity
-supplied by `AbelianVariety.Hom.mul_comp` and `AbelianVariety.Hom.comp_mul`.
+The endomorphism ring packages multiplication-by-integer maps and provides a common codomain for
+comparing homomorphisms obtained from the universal property of the Abel–Jacobi map. Proving that
+$`[n]` is an isogeny additionally requires dimension and torsion results. The ring uses Tau Ceti's
+homomorphism-group API and Mathlib's {name}`Additive` type synonym, with distributivity supplied by
+{name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.mul_comp)}`AbelianVariety.Hom.mul_comp`
+and
+{name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.comp_mul)}`AbelianVariety.Hom.comp_mul`.
 -/
 
 public section
@@ -68,13 +93,14 @@ open scoped Hom
 
 variable {K : Type u} [Field K]
 
-/-- The endomorphism ring of an abelian variety `A`: the endomorphisms of `A`, with addition the
-pointwise group law of `A` and multiplication composition.
+/-- The endomorphism ring of an abelian variety {lean}`A`: the endomorphisms of {lean}`A`, with
+addition the pointwise group law of {lean}`A` and multiplication composition.
 
-Since the pointwise group law on `A ⟶ A` is written multiplicatively (see
-`AbelianVariety.Hom.instCommGroup`) while a ring is written additively, this is the additive
-reindexing of the group `A ⟶ A`; use `AbelianVariety.End.toHom` and `AbelianVariety.End.ofHom` to
-pass between an element of the ring and the endomorphism it denotes. -/
+Since the pointwise group law on $`A \longrightarrow A` is written multiplicatively (see
+{name}`AbelianVariety.Hom.instCommGroup`) while a ring is written additively, this is the additive
+reindexing of the group $`A \longrightarrow A`; use {forward}`AbelianVariety.End.toHom` and
+{forward}`AbelianVariety.End.ofHom` to pass between an element of the ring and the endomorphism it
+denotes. -/
 def End (A : AbelianVariety K) : Type u := Additive (A ⟶ A)
 
 namespace End
@@ -83,10 +109,10 @@ variable {A B C : AbelianVariety K}
 
 noncomputable section
 
-/-- The endomorphism of `A` denoted by an element of the endomorphism ring `End A`. -/
+/-- The endomorphism of {lean}`A` denoted by an element of the endomorphism ring {lean}`End A`. -/
 def toHom (x : End A) : A ⟶ A := Additive.toMul x
 
-/-- An endomorphism of `A`, viewed as an element of the endomorphism ring `End A`. -/
+/-- An endomorphism of {lean}`A`, viewed as an element of the endomorphism ring {lean}`End A`. -/
 def ofHom (f : A ⟶ A) : End A := Additive.ofMul f
 
 @[simp] lemma toHom_ofHom (f : A ⟶ A) : toHom (ofHom f) = f := (rfl)
@@ -100,10 +126,10 @@ lemma toHom_injective : Function.Injective (toHom : End A → (A ⟶ A)) := fun 
 
 @[simp] lemma toHom_inj {x y : End A} : toHom x = toHom y ↔ x = y := toHom_injective.eq_iff
 
-/-! ### The additive group
+/-! ## The additive group
 
-Addition in `End A` is the pointwise group law of the target, so each additive operation
-translates into the corresponding multiplicative one on morphisms. -/
+Addition in $`\operatorname{End} A` is the pointwise group law of the target, so each additive
+operation translates into the corresponding multiplicative one on morphisms. -/
 
 instance instAddCommGroup (A : AbelianVariety K) : AddCommGroup (End A) :=
   inferInstanceAs (AddCommGroup (Additive (A ⟶ A)))
@@ -122,10 +148,12 @@ instance instAddCommGroup (A : AbelianVariety K) : AddCommGroup (End A) :=
     toHom (∑ i ∈ s, x i) = ∏ i ∈ s, toHom (x i) :=
   _root_.toMul_sum s x
 
-/-! The two scalar-multiplication lemmas are deliberately not `@[simp]`, unlike the rest of this
-section: `simp` rewrites a scalar multiple in a ring to a product (`nsmul_eq_mul`, `zsmul_eq_mul`),
-so their left-hand sides are not in `simp` normal form. Use `AbelianVariety.End.toHom_natCast` or
-`AbelianVariety.End.toHom_intCast` together with `AbelianVariety.End.toHom_mul` instead. -/
+/-! The two scalar-multiplication lemmas are deliberately not {attr}`@[simp]`, unlike the rest of
+this section: {tactic}`simp` rewrites a scalar multiple in a ring to a product
+({name}`nsmul_eq_mul`, {name}`zsmul_eq_mul`), so their left-hand sides are not in {tactic}`simp`
+normal form. Use {forward}`AbelianVariety.End.toHom_natCast` or
+{forward}`AbelianVariety.End.toHom_intCast` together with {forward}`AbelianVariety.End.toHom_mul`
+instead. -/
 
 lemma toHom_nsmul (n : ℕ) (x : End A) : toHom (n • x) = toHom x ^ n :=
   _root_.toMul_nsmul n x
@@ -135,8 +163,9 @@ lemma toHom_zsmul (n : ℤ) (x : End A) : toHom (n • x) = toHom x ^ n :=
 
 /-! ### The multiplicative monoid
 
-Multiplication in `End A` is composition, in the order of `Function.comp` rather than of
-`CategoryTheory.CategoryStruct.comp`, matching Mathlib's `CategoryTheory.End.monoid`. -/
+Multiplication in $`\operatorname{End} A` is composition, in the order of {name}`Function.comp`
+rather than of {name}`CategoryTheory.CategoryStruct.comp`, matching Mathlib's
+{name}`CategoryTheory.End.monoid`. -/
 
 /-- The additive reindexing of an abelian variety's endomorphisms is equivalent to its
 categorical endomorphisms. This equivalence transports the composition monoid and conjugation. -/
@@ -166,8 +195,8 @@ lemma ofHom_comp (f g : A ⟶ A) : ofHom (f ≫ g) = ofHom g * ofHom f := by ext
 /-! ### The ring
 
 Composition of homomorphisms of abelian varieties is bimultiplicative for the pointwise group law
-(`AbelianVariety.Hom.mul_comp` and `AbelianVariety.Hom.comp_mul`), which is exactly
-distributivity of multiplication over addition in `End A`. -/
+({name}`AbelianVariety.Hom.mul_comp` and {name}`AbelianVariety.Hom.comp_mul`), which is exactly
+distributivity of multiplication over addition in $`\operatorname{End} A`. -/
 
 instance instSemiring (A : AbelianVariety K) : Semiring (End A) :=
   { instMonoid A with
@@ -182,32 +211,32 @@ instance instRing (A : AbelianVariety K) : Ring (End A) :=
 
 /-- An abelian variety with only one endomorphism has the zero ring as its endomorphism ring.
 
-This is Mathlib's `Unique (Additive α)` instance; it is stated here, rather than reproved wherever a
-hom-set is known to be a singleton, because unfolding `End A` to `Additive (A ⟶ A)` is only possible
-in this module. -/
+This is Mathlib's {forward_lean}`Unique (Additive α)` instance; it is stated here, rather than
+reproved wherever a hom-set is known to be a singleton, because unfolding {lean}`End A` to
+{lean}`Additive (A ⟶ A)` is only possible in this module. -/
 instance instUnique [Unique (A ⟶ A)] : Unique (End A) :=
   inferInstanceAs (Unique (Additive (A ⟶ A)))
 
-/-- The natural number `n` acts in the endomorphism ring as the `n`-th power of the identity for
-the pointwise group law. -/
+/-- The natural number {lean}`n` acts in the endomorphism ring as the {lean}`n`-th power of the
+identity for the pointwise group law. -/
 lemma toHom_natCast (n : ℕ) : toHom (n : End A) = 𝟙 A ^ n := by
   have hn : (n : End A) = n • (1 : End A) := by rw [nsmul_eq_mul, mul_one]
   rw [hn, toHom_nsmul, toHom_one]
 
-/-- The integer `n` acts in the endomorphism ring as the `n`-th power of the identity for the
-pointwise group law. -/
+/-- The integer {lean}`n` acts in the endomorphism ring as the {lean}`n`-th power of the identity
+for the pointwise group law. -/
 lemma toHom_intCast (n : ℤ) : toHom (n : End A) = 𝟙 A ^ n := by
   have hn : (n : End A) = n • (1 : End A) := by rw [zsmul_eq_mul, mul_one]
   rw [hn, toHom_zsmul, toHom_one]
 
 /-! ### Transport along an isomorphism -/
 
-/-- Conjugation by an isomorphism `e : A ≅ B` of abelian varieties, as an isomorphism of
-endomorphism rings `End A ≃+* End B`.
+/-- Conjugation by an isomorphism $`e : A \cong B` of abelian varieties, as an isomorphism of
+endomorphism rings {lean}`End A ≃+* End B`.
 
-The multiplicative equivalence transports Mathlib's `CategoryTheory.Iso.conj` through
-`categoryEndEquiv`. Additivity, that conjugation respects the pointwise group law, follows from
-`Hom.mul_comp` and `Hom.comp_mul`. -/
+The multiplicative equivalence transports Mathlib's {name}`CategoryTheory.Iso.conj` through
+{name}`categoryEndEquiv`. Additivity, that conjugation respects the pointwise group law, follows
+from {name}`Hom.mul_comp` and {name}`Hom.comp_mul`. -/
 def congr (e : A ≅ B) : End A ≃+* End B :=
   { ((categoryEndEquiv A).mulEquiv.trans e.conj).trans (categoryEndEquiv B).mulEquiv.symm with
     map_add' x y := by ext; simp }
@@ -236,35 +265,35 @@ end End
 
 noncomputable section
 
-/-- The multiplication-by-`n` endomorphism `[n] : A ⟶ A` of an abelian variety, that is, the image
-of `n : ℤ` in the endomorphism ring `AbelianVariety.End A`.
+/-- The multiplication-by-{lean}`n` endomorphism $`[n] : A \longrightarrow A` of an abelian variety,
+that is, the image of $`n : \mathbb{Z}` in the endomorphism ring {lean}`AbelianVariety.End A`.
 
 The name is the standard one for abelian varieties, whose group law is conventionally written
-additively. Here the group law on morphisms is written multiplicatively, so `[n]` is concretely the
-`n`-th power map for that law: see `AbelianVariety.mulBy_eq_zpow`. -/
+additively. Here the group law on morphisms is written multiplicatively, so $`[n]` is concretely the
+{lean}`n`-th power map for that law: see {forward}`AbelianVariety.mulBy_eq_zpow`. -/
 def mulBy (A : AbelianVariety K) (n : ℤ) : A ⟶ A := End.toHom (n : End A)
 
-/-- Viewed back in the endomorphism ring, `[n]` is the integer `n`. -/
+/-- Viewed back in the endomorphism ring, $`[n]` is the integer {lean}`n`. -/
 @[simp] lemma End.ofHom_mulBy (A : AbelianVariety K) (n : ℤ) :
     End.ofHom (mulBy A n) = (n : End A) :=
   End.ofHom_toHom _
 
 variable {A B : AbelianVariety K}
 
-/-- `[n]` is the `n`-th power map for the pointwise group law on endomorphisms. -/
+/-- $`[n]` is the {lean}`n`-th power map for the pointwise group law on endomorphisms. -/
 lemma mulBy_eq_zpow (A : AbelianVariety K) (n : ℤ) : mulBy A n = 𝟙 A ^ n :=
   End.toHom_intCast n
 
-/-- `[0]` is the constant endomorphism through the unit section, the identity of the pointwise
+/-- $`[0]` is the constant endomorphism through the unit section, the identity of the pointwise
 group law. -/
 @[simp] lemma mulBy_zero (A : AbelianVariety K) : mulBy A 0 = 1 := by
   simp [mulBy]
 
-/-- `[1]` is the identity. -/
+/-- $`[1]` is the identity. -/
 @[simp] lemma mulBy_one (A : AbelianVariety K) : mulBy A 1 = 𝟙 A := by
   simp [mulBy]
 
-/-- `[m + n]` is the pointwise product of `[m]` and `[n]`. -/
+/-- $`[m + n]` is the pointwise product of $`[m]` and $`[n]`. -/
 @[simp] lemma mulBy_add (A : AbelianVariety K) (m n : ℤ) :
     mulBy A (m + n) = mulBy A m * mulBy A n := by
   simp [mulBy]
@@ -272,17 +301,17 @@ group law. -/
 @[simp] lemma mulBy_neg (A : AbelianVariety K) (n : ℤ) : mulBy A (-n) = (mulBy A n)⁻¹ := by
   simp [mulBy]
 
-/-- `[m - n]` is the pointwise quotient of `[m]` and `[n]`. -/
+/-- $`[m - n]` is the pointwise quotient of $`[m]` and $`[n]`. -/
 @[simp] lemma mulBy_sub (A : AbelianVariety K) (m n : ℤ) :
     mulBy A (m - n) = mulBy A m / mulBy A n := by
   simp [mulBy]
 
-/-- `[m * n]` is `[m]` composed with `[n]`. -/
+/-- $`[m \cdot n]` is $`[m]` composed with $`[n]`. -/
 @[simp] lemma mulBy_mul (A : AbelianVariety K) (m n : ℤ) :
     mulBy A (m * n) = mulBy A n ≫ mulBy A m := by
   simp [mulBy]
 
-/-- Multiplication by `n ^ r` inherits from multiplication by `n` every property of scheme
+/-- Multiplication by $`n^r` inherits from multiplication by {lean}`n` every property of scheme
 morphisms that holds for identities and is stable under composition, such as surjectivity and
 étaleness. -/
 theorem toSchemeHom_mulBy_pow_mem (P : MorphismProperty Scheme.{u})
@@ -296,14 +325,15 @@ theorem toSchemeHom_mulBy_pow_mem (P : MorphismProperty Scheme.{u})
     rw [pow_succ, mulBy_mul, Hom.toSchemeHom_comp]
     exact P.comp_mem _ _ h ih
 
-/-- Every homomorphism of abelian varieties commutes with multiplication by `n`. -/
+/-- Every homomorphism of abelian varieties commutes with multiplication by {lean}`n`. -/
 lemma mulBy_comp (n : ℤ) (f : A ⟶ B) : mulBy A n ≫ f = f ≫ mulBy B n := by
   simp [mulBy_eq_zpow]
 
 open scoped CategoryTheory.MonObj in
-/-- The integer `n` of the endomorphism ring of `A`, regarded as a commutative group object of
-schemes over `K`, is multiplication by `n`. This takes priority over the general
-`CategoryTheory.CommGrp.intCast_hom_hom_hom`, so that `mulBy A n` is the simp normal form. -/
+/-- The integer {lean}`n` of the endomorphism ring of {lean}`A`, regarded as a commutative group
+object of schemes over {lean}`K`, is multiplication by {lean}`n`. This takes priority over the
+general {name}`CategoryTheory.CommGrp.intCast_hom_hom_hom`, so that {lean}`mulBy A n` is the simp
+normal form. -/
 @[simp high]
 lemma intCast_asHom_eq_mulBy_hom (A : AbelianVariety K) (n : ℤ) :
     (n : CategoryTheory.End (CommGrp.mk A.toOver)).asHom = (mulBy A n).hom := by
@@ -314,8 +344,8 @@ lemma intCast_asHom_eq_mulBy_hom (A : AbelianVariety K) (n : ℤ) :
     _ = _ := by rw [toOverHom_eq_forget₂Grp_map, CommGrp.forget₂Grp_map_hom]
 
 open scoped CategoryTheory.MonObj in
-/-- The integer `n` in the commutative group endomorphism ring maps to multiplication by
-`n` in the category of group schemes over `Spec K`. -/
+/-- The integer {lean}`n` in the commutative group endomorphism ring maps to multiplication by
+{lean}`n` in the category of group schemes over $`\operatorname{Spec} K`. -/
 lemma forget₂Grp_map_intCast (A : AbelianVariety K) (n : ℤ) :
     (CommGrp.forget₂Grp (Over (Spec (.of K)))).map
         (n : CategoryTheory.End (CommGrp.mk A.toOver)).asHom =
@@ -324,24 +354,25 @@ lemma forget₂Grp_map_intCast (A : AbelianVariety K) (n : ℤ) :
   apply Grp.hom_ext
   rw [Grp.ofHom_hom_hom, toOverHom_eq_forget₂Grp_map]
 
-/-- The natural number `n` of the endomorphism ring of `A`, regarded as a commutative group object
-of schemes over `K`, is multiplication by `n`. -/
+/-- The natural number {lean}`n` of the endomorphism ring of {lean}`A`, regarded as a commutative
+group object of schemes over {lean}`K`, is multiplication by {lean}`n`. -/
 lemma natCast_asHom_eq_mulBy_hom (A : AbelianVariety K) (n : ℕ) :
     (n : CategoryTheory.End (CommGrp.mk A.toOver)).asHom = (mulBy A n).hom := by
   rw [← Int.cast_natCast, intCast_asHom_eq_mulBy_hom]
 
 open scoped CategoryTheory.MonObj in
-/-- Composing a point `x` of `A`, with values in a scheme over `K`, with `[n]` gives the `n`-th
-power `x ^ n` for the group law on points. -/
+/-- Composing a point {lean}`x` of {lean}`A`, with values in a scheme over {lean}`K`, with $`[n]`
+gives the {lean}`n`-th power $`x^n` for the group law on points. -/
 lemma comp_toOverHom_mulBy {T : Over (Spec (.of K))} (x : T ⟶ A.toOver) (n : ℤ) :
     x ≫ Hom.toOverHom (mulBy A n) = x ^ n := by
   rw [toOverHom_eq_forget₂Grp_map, CommGrp.forget₂Grp_map_hom, ← intCast_asHom_eq_mulBy_hom,
     CommGrp.intCast_hom_hom_hom, GrpObj.comp_zpow, Category.comp_id]
 
-/-- Conjugating `[n]` by an isomorphism of abelian varieties gives `[n]`.
+/-- Conjugating $`[n]` by an isomorphism of abelian varieties gives $`[n]`.
 
-Deliberately not `@[simp]`: `AbelianVariety.End.ofHom_mulBy` rewrites both sides to an integer cast,
-so this left-hand side is not in `simp` normal form, and what is left is Mathlib's `map_intCast`. -/
+Deliberately not {attr}`@[simp]`: {name}`AbelianVariety.End.ofHom_mulBy` rewrites both sides to an
+integer cast, so this left-hand side is not in {tactic}`simp` normal form, and what is left is
+Mathlib's {name}`map_intCast`. -/
 lemma congr_ofHom_mulBy (e : A ≅ B) (n : ℤ) :
     End.congr e (End.ofHom (mulBy A n)) = End.ofHom (mulBy B n) := by
   simp

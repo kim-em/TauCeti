@@ -8,14 +8,17 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.PresentationLimit
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Hom
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Spectral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affinoid pre-adic spaces
 
-An affinoid pre-adic space is an object of `𝒱^pre` isomorphic, in that category, to the adic
-spectrum of a Huber pair with its presentation-limit structure presheaf and point valuations.
-The isomorphism therefore remembers the complete topological rings on every open and the
-residue-field valuations, not only a homeomorphism of the underlying spaces.
+An affinoid pre-adic space is an object of $`\mathcal{V}^{\mathrm{pre}}` isomorphic, in that
+category, to the adic spectrum of a Huber pair with its presentation-limit structure presheaf and
+point valuations. The isomorphism therefore remembers the complete topological rings on every open
+and the residue-field valuations, not only a homeomorphism of the underlying spaces.
 
 The predicate is independent of the chosen representative by construction and is registered as
 closed under isomorphisms. Canonical presentation-limit spectra are affinoid, and every affinoid
@@ -29,17 +32,18 @@ subspaces. That condition is not imposed here.
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.isAffinoidModel`: the object property of being a presentation-limit
+* {forward}`TauCeti.PreAdicSpace.isAffinoidModel`: the object property of being a presentation-limit
   pre-adic space of a Huber pair.
-* `TauCeti.PreAdicSpace.isAffinoid`: the isomorphism closure of `isAffinoidModel`, the
+* {forward}`TauCeti.PreAdicSpace.isAffinoid`: the isomorphism closure of
+  {forward (full := TauCeti.PreAdicSpace.isAffinoidModel)}`isAffinoidModel`, the
   isomorphism-invariant object property of being an affinoid pre-adic space.
-* `TauCeti.AffinoidPreAdicSpace`: the full subcategory of affinoid pre-adic spaces.
-* `TauCeti.AffinoidPreAdicSpace.ofPresentation`: the canonical affinoid object attached to a
-  Huber pair, a compatible pair of definition, and its presentation-limit presheaf.
+* {forward}`TauCeti.AffinoidPreAdicSpace`: the full subcategory of affinoid pre-adic spaces.
+* {forward}`TauCeti.AffinoidPreAdicSpace.ofPresentation`: the canonical affinoid object attached to
+  a Huber pair, a compatible pair of definition, and its presentation-limit presheaf.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Remark and Definition 8.10.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Remark and Definition 8.10.
 -/
 
 public section
@@ -54,27 +58,29 @@ universe u
 
 namespace PreAdicSpace
 
-/-- The presentation-limit pre-adic spaces of Huber pairs, as an object property of `𝒱^pre`.
-The affinoid pre-adic spaces are the objects isomorphic to one of these. -/
+/-- The presentation-limit pre-adic spaces of Huber pairs, as an object property of
+$`\mathcal{V}^{\mathrm{pre}}`. The affinoid pre-adic spaces are the objects isomorphic to one of
+these. -/
 def isAffinoidModel : ObjectProperty PreAdicSpace.{u} := fun X ↦
   ∃ (A : Type u) (_ : CommRing A) (_ : TopologicalSpace A) (_ : IsTopologicalRing A)
     (_ : IsHuberRing A) (S : Pair A) (P : PairOfDefinition A)
     (hP : P.ringOfDefinition ≤ S.plus),
     X = presentationLimitPreAdicSpace P S.plus S.isRingOfIntegralElements.isPowerBounded_of_mem hP
 
-/-- An object of `𝒱^pre` is affinoid when it is isomorphic to the presentation-limit pre-adic
-space of a Huber pair. The pair of definition is required to lie in the plus ring, as in the
-construction of `presentationLimitPreAdicSpace`.
+/-- An object of $`\mathcal{V}^{\mathrm{pre}}` is affinoid when it is isomorphic to the
+presentation-limit pre-adic space of a Huber pair. The pair of definition is required to lie in the
+plus ring, as in the construction of {name}`presentationLimitPreAdicSpace`.
 
 The existentially quantified type carries all of its topological-ring and Huber instances. This
-keeps the property at the natural universe of `PreAdicSpace` and does not choose a global plus
+keeps the property at the natural universe of {name}`PreAdicSpace` and does not choose a global plus
 ring or pair of definition. The definition is reducible so that the instances of
-`ObjectProperty.isoClosure`, in particular closure under isomorphisms, apply to `isAffinoid`. -/
+{name}`ObjectProperty.isoClosure`, in particular closure under isomorphisms, apply to
+{name}`isAffinoid`. -/
 abbrev isAffinoid : ObjectProperty PreAdicSpace.{u} :=
   isAffinoidModel.isoClosure
 
 /-- Characterisation of an affinoid pre-adic space by an affinoid presentation and an
-isomorphism in `𝒱^pre`. -/
+isomorphism in $`\mathcal{V}^{\mathrm{pre}}`. -/
 theorem isAffinoid_iff (X : PreAdicSpace.{u}) : isAffinoid X ↔
     ∃ (A : Type u) (_ : CommRing A) (_ : TopologicalSpace A) (_ : IsTopologicalRing A)
       (_ : IsHuberRing A) (S : Pair A) (P : PairOfDefinition A)

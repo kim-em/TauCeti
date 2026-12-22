@@ -8,33 +8,38 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.PresentationIndependence
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Discrete
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison maps of rational subsets of a discrete Huber pair
 
-Let `A` be a ring with the discrete topology. For every presentation `(T, s)` the completed
-localisation `A⟨T/s⟩` is the discrete ring `A_s` itself
-(`TauCeti.Huber.PairOfDefinition.completionLocEquivOfDiscreteTopology`). This file identifies the
-comparison maps between these rings. If `R(T'/s') ⊆ R(T/s)` in `Spa(A, A⁺)`, then `s` is a unit
-of `A_{s'}` (`TauCeti.ValuationSpectrum.isUnit_algebraMap_of_rationalSubset_subset`, every prime
-of a discrete ring being open), so there is a localisation map `A_s → A_{s'}` over `A`. Wedhorn's
-comparison map `A⟨T/s⟩ → A⟨T'/s'⟩` of Proposition 8.2(1) is this localisation map.
+Let $`A` be a ring with the discrete topology. For every presentation $`(T, s)` the completed
+localisation $`A\langle T/s\rangle` is the discrete ring $`A_s` itself
+({name}`TauCeti.Huber.PairOfDefinition.completionLocEquivOfDiscreteTopology`). This file identifies
+the comparison maps between these rings. If $`R(T'/s') \subseteq R(T/s)` in
+$`\operatorname{Spa}(A, A^+)`, then $`s` is a unit of $`A_{s'}`
+({name}`TauCeti.ValuationSpectrum.isUnit_algebraMap_of_rationalSubset_subset`, every prime of a
+discrete ring being open), so there is a localisation map $`A_s \to A_{s'}` over $`A`. Wedhorn's
+comparison map $`A\langle T/s\rangle \to A\langle T'/s'\rangle` of Proposition 8.2(1) is this
+localisation map.
 
-Together, these say that on the rational subsets of a discrete Huber pair, the coordinate rings
-and their comparison maps are those of the presheaf `D(s) ↦ A_s` of `Spec A`. This is the
-description used in Wedhorn's proof of Theorem 8.28 for discrete Huber pairs, which reduces
-sheafiness on rational covers to the exactness of Čech complexes of localisations
-(`TauCeti.cechComplexLocalization_exact`).
+Together, these say that on the rational subsets of a discrete Huber pair, the coordinate rings and
+their comparison maps are those of the presheaf $`D(s) \mapsto A_s` of $`\operatorname{Spec} A`.
+This is the description used in Wedhorn's proof of Theorem 8.28 for discrete Huber pairs, which
+reduces sheafiness on rational covers to the exactness of Čech complexes of localisations
+({name (scope := "TauCeti.Algebra.Module.LocalizedModule.Cech")}`TauCeti.cechComplexLocalization_exact`).
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.ringHomOfRationalSubsetSubset_coe_of_discreteTopology`: over a
-  discrete ring, the comparison map `A⟨T/s⟩ → A⟨T'/s'⟩` sends the image of `x ∈ A_s` to the image
-  of its localisation in `A_{s'}`.
+* {forward}`TauCeti.ValuationSpectrum.ringHomOfRationalSubsetSubset_coe_of_discreteTopology`: over a
+  discrete ring, the comparison map $`A\langle T/s\rangle \to A\langle T'/s'\rangle` sends the image
+  of $`x \in A_s` to the image of its localisation in $`A_{s'}`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 8.2(1) and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 8.2(1) and
   Theorem 8.28, case (c).
 -/
 
@@ -46,11 +51,13 @@ open TauCeti.Huber TauCeti.Huber.PairOfDefinition
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [DiscreteTopology A]
 
-/-- **Over a discrete ring the comparison map is the localisation map.** Let `A` be discrete and
-`R(T'/s') ⊆ R(T/s)` in `Spa(A, A⁺)`. Then `s` is a unit of `A_{s'}`, and the comparison map
-`A⟨T/s⟩ → A⟨T'/s'⟩` of Wedhorn's Proposition 8.2(1) sends the image of `x ∈ A_s` to the image of
-`IsLocalization.Away.lift s _ x ∈ A_{s'}`. Since `A_s → A⟨T/s⟩` is bijective
-(`completionLocEquivOfDiscreteTopology`), this determines the comparison map. -/
+/-- *Over a discrete ring the comparison map is the localisation map.* Let {lean}`A` be discrete and
+$`R(T'/s') \subseteq R(T/s)` in $`\operatorname{Spa}(A, A^+)`. Then {lean}`s` is a unit of
+$`A_{s'}`, and the comparison map $`A\langle T/s\rangle \to A\langle T'/s'\rangle` of Wedhorn's
+Proposition 8.2(1) sends the image of $`x \in A_s` to the image of
+{lean}`(IsLocalization.Away.lift (g := algebraMap A S') s _ x : S')`
+$`\in A_{s'}`. Since $`A_s \to A\langle T/s\rangle` is bijective
+({name}`completionLocEquivOfDiscreteTopology`), this determines the comparison map. -/
 @[simp]
 theorem ringHomOfRationalSubsetSubset_coe_of_discreteTopology (P : PairOfDefinition A)
     (Aplus : Subring A) (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (T : Finset A) (s : A)

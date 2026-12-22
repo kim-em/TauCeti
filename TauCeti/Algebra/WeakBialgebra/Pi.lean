@@ -13,24 +13,27 @@ set_option doc.verso true
 /-!
 # Finite products of weak bialgebras
 
-A finite product `Π i, A i` of weak bialgebras, with the pointwise algebra structure and Mathlib's
-product coalgebra structure `Δ(single i a) = (single i ⊗ single i) (Δ a)`, is a weak bialgebra.
-Its counital maps are computed componentwise.
+A finite product $`\prod_i A_i` of weak bialgebras, with the pointwise algebra structure and
+Mathlib's product coalgebra structure
+$`\Delta(\operatorname{single}_i(a)) = (\operatorname{single}_i \otimes \operatorname{single}_i)(\Delta(a))`,
+is a weak bialgebra. Its counital maps are computed componentwise.
 
-Taking every factor to be the bialgebra `R` gives the algebra `n → R` of functions on a finite
-type. It is the algebra of the discrete groupoid with object set `n`, whose only morphisms are
-identities: its unit is the sum of the identities and `Δ(1) = ∑ i, eᵢ ⊗ eᵢ`, which differs from
-`1 ⊗ 1` as soon as `n` has two elements and `R` is nontrivial (`Pi.comul_one_ne_one`). So for
-such `n` and `R` this comultiplication does not make `n → R` a bialgebra. Both counital maps of
-`n → R` are the identity.
+Taking every factor to be the bialgebra $`R` gives the algebra $`n \to R` of functions on a finite
+type. It is the algebra of the discrete groupoid with object set $`n`, whose only morphisms are
+identities: its unit is the sum of the identities and $`\Delta(1) = \sum_i e_i \otimes e_i`, which
+differs from $`1 \otimes 1` as soon as $`n` has two elements and $`R` is nontrivial
+({name}`Pi.comul_one_ne_one`). So for such $`n` and $`R` this comultiplication does not make
+$`n \to R` a bialgebra. Both counital maps of $`n \to R` are the identity.
 
 ## Main results
 
-* `TauCeti.WeakBialgebra.instPi`: the weak bialgebra structure on a finite product.
-* `TauCeti.WeakBialgebra.targetCounit_pi_apply`, `TauCeti.WeakBialgebra.sourceCounit_pi_apply`:
-  the counital maps of a finite product are computed componentwise.
-* `TauCeti.WeakBialgebra.targetCounit_fun`, `TauCeti.WeakBialgebra.sourceCounit_fun`: both
-  counital maps of `n → R` are the identity.
+* {forward}`TauCeti.WeakBialgebra.instPi`: the weak bialgebra structure on a finite product.
+* {forward}`TauCeti.WeakBialgebra.targetCounit_pi_apply`,
+  {forward}`TauCeti.WeakBialgebra.sourceCounit_pi_apply`: the counital maps of a finite product
+  are computed componentwise.
+* {forward}`TauCeti.WeakBialgebra.targetCounit_fun`,
+  {forward}`TauCeti.WeakBialgebra.sourceCounit_fun`: both counital maps of $`n \to R` are the
+  identity.
 
 ## References
 

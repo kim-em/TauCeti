@@ -8,43 +8,50 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.Cont.Basic
 import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.VerticalGeneralization
 import TauCeti.RingTheory.Valuation.ValuativeRel.ValueGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous points along a ring map with dense image
 
-Let `φ : A →+* B` be a ring homomorphism with dense image into a ring `B` whose addition is
-separately continuous, the prototype being the completion map `A → Â`. A continuous point `w` of
-`Spv B` is locally constant off its support, so each nonzero value of `w` is already attained on
-the image of `φ` (`TauCeti.ValuationSpectrum.IsContinuous.exists_valuation_map_eq`). This file
-draws two consequences, comparing `w` with its pullback `comap φ w`.
+Let $`\varphi \colon A \to B` be a ring homomorphism with dense image into a ring $`B` whose
+addition is separately continuous, the prototype being the completion map {forward_lean}`A → Â`. A
+continuous point $`w` of $`\operatorname{Spv}(B)` is locally constant off its support, so each
+nonzero value of $`w` is already attained on the image of $`\varphi`
+({forward}`TauCeti.ValuationSpectrum.IsContinuous.exists_valuation_map_eq`). This file draws two
+consequences, comparing $`w` with its pullback $`\operatorname{comap}(\varphi, w)`.
 
-* **Rank.** If `comap φ w` has rank at most one, so does `w`
-  (`TauCeti.ValuationSpectrum.isRankLeOne_of_isRankLeOne_comap`): the map from the value group
-  of the pullback to that of `w` is onto, as every value of `w` is a value on the image of `φ`.
-* **Supports.** If `w ⤳ w'` are continuous and their pullbacks have the same support, then `w`
-  and `w'` have the same support (`TauCeti.ValuationSpectrum.supp_eq_of_specializes_of_denseRange`).
-  Suppose `w'(y) = 0 ≠ w(y)`. Approximating `y` from the image of `φ` keeps `w(y)` and makes `w'`
-  as small as desired, and `comap φ w` coarsens `comap φ w'`; this forces `w(φ c) ≥ 1` whenever
-  `w(φ c) ≠ 0`. Then `w` vanishes on the open set `{z : w(z) < 1}`, and an element `φ b` with
-  `w(φ b - y) < 1` has `w(φ b) = w(y) ≠ 0` but `w'(φ b) = 0`, against the equality of supports
-  on `A`.
+* *Rank.* If $`\operatorname{comap}(\varphi, w)` has rank at most one, so does $`w`
+  ({forward}`TauCeti.ValuationSpectrum.isRankLeOne_of_isRankLeOne_comap`): the map from the value
+  group of the pullback to that of $`w` is onto, as every value of $`w` is a value on the image of
+  $`\varphi`.
+* *Supports.* If $`w \rightsquigarrow w'` are continuous and their pullbacks have the same support,
+  then $`w` and $`w'` have the same support
+  ({forward}`TauCeti.ValuationSpectrum.supp_eq_of_specializes_of_denseRange`). Suppose
+  $`w'(y) = 0 \ne w(y)`. Approximating $`y` from the image of $`\varphi` keeps $`w(y)` and makes
+  $`w'` as small as desired, and $`\operatorname{comap}(\varphi, w)` coarsens
+  $`\operatorname{comap}(\varphi, w')`; this forces $`w(\varphi c) \ge 1` whenever
+  $`w(\varphi c) \ne 0`. Then $`w` vanishes on the open set $`\{z : w(z) < 1\}`, and an element
+  $`\varphi b` with $`w(\varphi b - y) < 1` has $`w(\varphi b) = w(y) \ne 0` but
+  $`w'(\varphi b) = 0`, against the equality of supports on $`A`.
 
-Both facts are what is needed to see that a vertical generization of rank at most one of a point
-of `Spa(A, A⁺)` lifts to `Spa(Â, Â⁺)` with the same properties, so that Gleason's olivine
-spectrum is unchanged by completion.
+Both facts are what is needed to see that a vertical generization of rank at most one of a point of
+$`\operatorname{Spa}(A, A^+)` lifts to $`\operatorname{Spa}(\hat{A}, \hat{A}^+)` with the same
+properties, so that Gleason's olivine spectrum is unchanged by completion.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.IsContinuous.exists_valuation_map_eq`: a nonzero value of a
-  continuous point is attained on the image of `φ`, arbitrarily close to any given element.
-* `TauCeti.ValuationSpectrum.isRankLeOne_of_isRankLeOne_comap`: rank at most one ascends from the
-  pullback.
-* `TauCeti.ValuationSpectrum.supp_eq_of_specializes_of_denseRange`: equality of supports ascends
-  from the pullbacks of a specialization of continuous points.
+* {forward}`TauCeti.ValuationSpectrum.IsContinuous.exists_valuation_map_eq`: a nonzero value of a
+  continuous point is attained on the image of $`\varphi`, arbitrarily close to any given element.
+* {forward}`TauCeti.ValuationSpectrum.isRankLeOne_of_isRankLeOne_comap`: rank at most one ascends
+  from the pullback.
+* {forward}`TauCeti.ValuationSpectrum.supp_eq_of_specializes_of_denseRange`: equality of supports
+  ascends from the pullbacks of a specialization of continuous points.
 
 ## References
 
-* I. Gleason, *Specialization maps for Scholze's category of diamonds*, arXiv:2012.05483,
+* I. Gleason, _Specialization maps for Scholze's category of diamonds_, arXiv:2012.05483,
   §2.2, Proposition 2.10.
 -/
 
@@ -57,9 +64,9 @@ open Topology
 variable {A B : Type*} [CommRing A] [CommRing B] [TopologicalSpace B] [SeparatelyContinuousAdd B]
   {φ : A →+* B}
 
-/-- **A continuous point takes its nonzero values on a dense image.** If `w(b) ≠ 0`, every
-neighbourhood of `b` contains an element `φ a` of the image of a ring map with dense image with
-`w(φ a) = w(b)`. -/
+/-- *A continuous point takes its nonzero values on a dense image.* If $`w(b) \ne 0`, every
+neighbourhood of {lean}`b` contains an element $`\varphi a` of the image of a ring map with dense
+image with $`w(\varphi a) = w(b)`. -/
 theorem IsContinuous.exists_valuation_map_eq {w : Spv B} (hw : w.IsContinuous)
     (hφ : DenseRange φ) {b : B} (hb : w.valuation b ≠ 0) {N : Set B} (hN : N ∈ 𝓝 b) :
     ∃ a : A, φ a ∈ N ∧ w.valuation (φ a) = w.valuation b := by
@@ -67,9 +74,9 @@ theorem IsContinuous.exists_valuation_map_eq {w : Spv B} (hw : w.IsContinuous)
     (Filter.inter_mem hN (((isContinuous_def w).mp hw).eventually_eq hb))
   exact ⟨a, haN, ha⟩
 
-/-- **Rank at most one ascends along a map with dense image.** A continuous point of `Spv B`
+/-- *Rank at most one ascends along a map with dense image.* A continuous point of {lean}`Spv B`
 whose pullback along a ring map with dense image has rank at most one has rank at most one
-itself. This is a converse of `TauCeti.ValuationSpectrum.isRankLeOne_comap`. -/
+itself. This is a converse of {name}`TauCeti.ValuationSpectrum.isRankLeOne_comap`. -/
 theorem isRankLeOne_of_isRankLeOne_comap (hφ : DenseRange φ) {w : Spv B} (hw : w.IsContinuous)
     (h : @ValuativeRel.IsRankLeOne A _ (comap φ w).toValuativeRel) :
     @ValuativeRel.IsRankLeOne B _ w.toValuativeRel := by
@@ -87,9 +94,9 @@ theorem isRankLeOne_of_isRankLeOne_comap (hφ : DenseRange φ) {w : Spv B} (hw :
   · obtain ⟨a, -, ha⟩ := hw.exists_valuation_map_eq hφ hb Filter.univ_mem
     exact ⟨a, ha⟩
 
-/-- **Equality of supports ascends along a map with dense image.** If `w ⤳ w'` are continuous
-points of `Spv B` whose pullbacks along a ring map with dense image have the same support, then
-`w` and `w'` have the same support. -/
+/-- *Equality of supports ascends along a map with dense image.* If {lean}`w ⤳ w'` are continuous
+points of {lean}`Spv B` whose pullbacks along a ring map with dense image have the same support,
+then {lean}`w` and {lean}`w'` have the same support. -/
 theorem supp_eq_of_specializes_of_denseRange (hφ : DenseRange φ) {w w' : Spv B}
     (hw : w.IsContinuous) (hw' : w'.IsContinuous) (h : w ⤳ w')
     (hsupp : (comap φ w).supp = (comap φ w').supp) : w.supp = w'.supp := by

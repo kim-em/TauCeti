@@ -13,70 +13,85 @@ public import TauCeti.RingTheory.Huber.TensorProduct.Pushout
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.GlueMorphisms
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.TensorProduct.Points
 import TauCeti.RingTheory.Huber.TensorProduct.TopologicallyFiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre products of affinoid adic spaces
 
-Let `(A, A⁺)`, `(B, B⁺)` and `(C, C⁺)` be complete Hausdorff Huber pairs whose adic spectra are
-sheafy, and let `(E, E⁺)` be a sheafy complete Hausdorff Huber pair fitting into a completed pushout
-square `TauCeti.Huber.IsCompletedPushout f g i j` (in particular, Huber's completed tensor product
-`(B, B⁺) ⊗̂_A (C, C⁺)` along adic structure maps). This file proves that `Spa(E, E⁺)` is a
-pullback of `Spa(B, B⁺) ⟶ Spa(A, A⁺)` and `Spa(C, C⁺) ⟶ Spa(A, A⁺)` in Wedhorn's category
-`TauCeti.AdicSpace` of adic spaces (`TauCeti.AdicSpace.isPullback_ofPair_of_isCompletedPushout`,
-`TauCeti.AdicSpace.affinoid_isPullback`).
+Let $`(A, A^+)`, $`(B, B^+)` and $`(C, C^+)` be complete Hausdorff Huber pairs whose adic spectra
+are sheafy, and let $`(E, E^+)` be a sheafy complete Hausdorff Huber pair fitting into a completed
+pushout square {name}`TauCeti.Huber.IsCompletedPushout` $`f`, $`g`, $`i`, $`j` (in particular,
+Huber's completed tensor product $`(B, B^+) \widehat{\otimes}_A (C, C^+)` along adic structure
+maps). This file proves that $`\operatorname{Spa}(E, E^+)` is a pullback of
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` and
+$`\operatorname{Spa}(C, C^+) \to \operatorname{Spa}(A, A^+)` in Wedhorn's category
+{name}`TauCeti.AdicSpace` of adic spaces
+({forward}`TauCeti.AdicSpace.isPullback_ofPair_of_isCompletedPushout`,
+{forward}`TauCeti.AdicSpace.affinoid_isPullback`).
 
-The universal property is tested against arbitrary adic spaces `X`, not only affinoid ones:
+The universal property is tested against arbitrary adic spaces $`X`, not only affinoid ones:
 
-1. **Affinoid test objects**: when `X = Spa(D, D⁺)` with `D` complete and Hausdorff (`T0Space D`)
-   and sheafy structure presheaf, Huber's global-sections bijection
-   (`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceHomEquiv`) translates compatible cones
-   into compatible morphisms of Huber pairs into `(D, D⁺)`, where `IsCompletedPushout` supplies a
-   unique common extension.
-2. **Joint monomorphicity**: for an arbitrary adic space `X`, two morphisms `X ⟶ Spa(E, E⁺)` with
-   equal compositions to `Spa(B, B⁺)` and `Spa(C, C⁺)` agree on every open affinoid subspace
-   `U ⊆ X` by choosing a complete Hausdorff sheafy model of `X|_U`
-   (`TauCeti.PreAdicSpace.isSheafy.exists_complete_isSheaf_of_mem_affinoidOpens`), hence agree
-   globally because `X` is sheafy (`TauCeti.PreAdicSpace.hom_ext_of_ofRestrict`).
-3. **Gluing local lifts**: local lifts over the open affinoid cover of `X` agree on overlaps
-   `X|_{U₁} ×_X X|_{U₂}`, because the overlap maps to `X` by an open immersion and is therefore
-   again an adic space (`TauCeti.PreAdicSpace.isAdic_of_isOpenImmersion`), so joint monomorphicity
-   applies on the overlap and `TauCeti.PreAdicSpace.glueMorphisms` produces the global lift.
+1. *Affinoid test objects*: when $`X = \operatorname{Spa}(D, D^+)` with $`D` complete and Hausdorff
+   ({name}`T0Space` $`D`) and sheafy structure presheaf, Huber's global-sections bijection
+   ({name}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceHomEquiv`) translates compatible
+   cones into compatible morphisms of Huber pairs into $`(D, D^+)`, where
+   {name (full := TauCeti.Huber.IsCompletedPushout)}`IsCompletedPushout` supplies a unique common
+   extension.
+2. *Joint monomorphicity*: for an arbitrary adic space $`X`, two morphisms
+   $`X \to \operatorname{Spa}(E, E^+)` with equal compositions to $`\operatorname{Spa}(B, B^+)` and
+   $`\operatorname{Spa}(C, C^+)` agree on every open affinoid subspace $`U \subseteq X` by choosing
+   a complete Hausdorff sheafy model of $`X|_U`
+   ({name}`TauCeti.PreAdicSpace.isSheafy.exists_complete_isSheaf_of_mem_affinoidOpens`), hence agree
+   globally because $`X` is sheafy ({name}`TauCeti.PreAdicSpace.hom_ext_of_ofRestrict`).
+3. *Gluing local lifts*: local lifts over the open affinoid cover of $`X` agree on overlaps
+   $`X|_{U_1} \times_X X|_{U_2}`, because the overlap maps to $`X` by an open immersion and is
+   therefore again an adic space ({name}`TauCeti.PreAdicSpace.isAdic_of_isOpenImmersion`), so joint
+   monomorphicity applies on the overlap and {name}`TauCeti.PreAdicSpace.glueMorphisms` produces the
+   global lift.
 
-When one of `B` or `C` is stably sheafy (`TauCeti.Huber.IsStablySheafyRing`) and the other structure
-map is topologically of finite type (`TauCeti.Huber.IsTopologicallyFiniteType`), the completed
-tensor product is automatically sheafy
-(`TauCeti.Huber.isSheafyForEveryPresentation_completedTensor_of_isStablySheafyRing_left`), giving an
-unconditional affinoid fibre product
-(`TauCeti.AdicSpace.affinoid_isPullback_of_isStablySheafyRing_left`, the local step of Wedhorn's
-Theorem 8.56). Over a Tate base (`TauCeti.Huber.IsTateRing A`), compatible points of the two factors
-lift to a point of the fibre product (`TauCeti.AdicSpace.exists_ofPair_completedTensor_point`).
+When one of $`B` or $`C` is stably sheafy ({name}`TauCeti.Huber.IsStablySheafyRing`) and the other
+structure map is topologically of finite type ({name}`TauCeti.Huber.IsTopologicallyFiniteType`), the
+completed tensor product is automatically sheafy
+({name}`TauCeti.Huber.isSheafyForEveryPresentation_completedTensor_of_isStablySheafyRing_left`),
+giving an unconditional affinoid fibre product
+({forward}`TauCeti.AdicSpace.affinoid_isPullback_of_isStablySheafyRing_left`, the local step of
+Wedhorn's Theorem 8.56). Over a Tate base ({name}`TauCeti.Huber.IsTateRing` $`A`), compatible points
+of the two factors lift to a point of the fibre product
+({forward}`TauCeti.AdicSpace.exists_ofPair_completedTensor_point`).
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.existsUnique_presentationLimitPreAdicSpace_lift_of_isCompletedPushout`:
-  the pre-adic universal property of a completed pushout against any adic test space `X`.
-* `TauCeti.AdicSpace.isPullback_ofPresentation_of_isCompletedPushout`,
-  `TauCeti.AdicSpace.isPullback_ofPair_of_isCompletedPushout`: any sheafy complete Hausdorff
-  completed pushout gives a pullback square in `AdicSpace`.
-* `TauCeti.AdicSpace.affinoid_isPullback`: `Spa((B, B⁺) ⊗̂_A (C, C⁺))` is the pullback of
-  `Spa(B, B⁺)` and `Spa(C, C⁺)` over `Spa(A, A⁺)` in `AdicSpace` whenever it is sheafy.
-* `TauCeti.AdicSpace.affinoid_isPullback_of_isStablySheafyRing_left`,
-  `TauCeti.AdicSpace.affinoid_isPullback_of_isStablySheafyRing_right`: unconditional pullback in
-  `AdicSpace` when one factor is stably sheafy and the opposite structure map is topologically of
-  finite type.
-* `TauCeti.AdicSpace.isAdic_comapOfPair_completedTensor_inl`,
-  `TauCeti.AdicSpace.locallyOfWeaklyFiniteType_comapOfPair_completedTensor_inl` (and `_inr`):
+* {forward}`TauCeti.ValuationSpectrum.existsUnique_presentationLimitPreAdicSpace_lift_of_isCompletedPushout`:
+  the pre-adic universal property of a completed pushout against any adic test space $`X`.
+* {forward}`TauCeti.AdicSpace.isPullback_ofPresentation_of_isCompletedPushout`,
+  {forward}`TauCeti.AdicSpace.isPullback_ofPair_of_isCompletedPushout`: any sheafy complete
+  Hausdorff completed pushout gives a pullback square in
+  {forward_lean (ns := TauCeti.AdicSpace)}`AdicSpace`.
+* {forward}`TauCeti.AdicSpace.affinoid_isPullback`:
+  $`\operatorname{Spa}((B, B^+) \widehat{\otimes}_A (C, C^+))` is the pullback of
+  $`\operatorname{Spa}(B, B^+)` and $`\operatorname{Spa}(C, C^+)` over $`\operatorname{Spa}(A, A^+)`
+  in {forward_lean (ns := TauCeti.AdicSpace)}`AdicSpace` whenever it is sheafy.
+* {forward}`TauCeti.AdicSpace.affinoid_isPullback_of_isStablySheafyRing_left`,
+  {forward}`TauCeti.AdicSpace.affinoid_isPullback_of_isStablySheafyRing_right`: unconditional
+  pullback in {forward_lean (ns := TauCeti.AdicSpace)}`AdicSpace` when one factor is stably sheafy
+  and the opposite structure map is topologically of finite type.
+* {forward}`TauCeti.AdicSpace.isAdic_comapOfPair_completedTensor_inl`,
+  {forward}`TauCeti.AdicSpace.isAdic_comapOfPair_completedTensor_inr`,
+  {forward}`TauCeti.AdicSpace.locallyOfWeaklyFiniteType_comapOfPair_completedTensor_inl`,
+  {forward}`TauCeti.AdicSpace.locallyOfWeaklyFiniteType_comapOfPair_completedTensor_inr`:
   preservation of adicness and local weak finite type on projections.
-* `TauCeti.AdicSpace.exists_ofPair_completedTensor_point`: lifting compatible points over a Tate
-  base to the affinoid fibre product.
+* {forward}`TauCeti.AdicSpace.exists_ofPair_completedTensor_point`: lifting compatible points over a
+  Tate base to the affinoid fibre product.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, Proposition 3.7 and Lemma 3.9(i).
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.2, Proposition 1.2.2.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.6, Theorem 8.56.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.6, Theorem 8.56.
 -/
 
 public section
@@ -150,8 +165,9 @@ variable {A B C E : Type u}
   (hpush : IsCompletedPushout f g i j)
 
 include hpush in
-/-- **Affinoid test case**: compatible morphisms from a sheafy complete Hausdorff affinoid spectrum
-`Spa(D, D⁺)` into `Spa(B, B⁺)` and `Spa(C, C⁺)` factor uniquely through `Spa(E, E⁺)`. -/
+/-- *Affinoid test case*: compatible morphisms from a sheafy complete Hausdorff affinoid spectrum
+$`\operatorname{Spa}(D, D^+)` into $`\operatorname{Spa}(B, B^+)` and $`\operatorname{Spa}(C, C^+)`
+factor uniquely through $`\operatorname{Spa}(E, E^+)`. -/
 theorem existsUnique_presentationLimitPreAdicSpacePairComap_of_isCompletedPushout
     {D : Type u} [CommRing D] [UniformSpace D] [IsUniformAddGroup D] [IsTopologicalRing D]
     [CompleteSpace D] [T0Space D] [IsHuberRing D]
@@ -208,8 +224,9 @@ theorem existsUnique_presentationLimitPreAdicSpacePairComap_of_isCompletedPushou
       exact hj.trans (hpush.desc_comp_right a b hab).symm
 
 include hA hsheafB hsheafC hpush in
-/-- **Joint monomorphicity out of any adic space**: two morphisms `X ⟶ Spa(E, E⁺)` out of an adic
-space `X` whose compositions to `Spa(B, B⁺)` and `Spa(C, C⁺)` agree are equal. -/
+/-- *Joint monomorphicity out of any adic space*: two morphisms $`X \to \operatorname{Spa}(E, E^+)`
+out of an adic space {lean}`X` whose compositions to $`\operatorname{Spa}(B, B^+)` and
+$`\operatorname{Spa}(C, C^+)` agree are equal. -/
 theorem presentationLimitPreAdicSpace_hom_ext_of_isCompletedPushout
     {X : PreAdicSpace.{u}} (hX : isAdic X)
     {l₁ l₂ : X ⟶ presentationLimitPreAdicSpace PE W.plus
@@ -243,9 +260,9 @@ theorem presentationLimitPreAdicSpace_hom_ext_of_isCompletedPushout
     ⟨by simp only [Category.assoc, hi], by simp only [Category.assoc, hj]⟩ ⟨rfl, rfl⟩
 
 include hpush in
-/-- **Universal property of a completed pushout against any adic space**: compatible morphisms from
-an adic space `X` into `Spa(B, B⁺)` and `Spa(C, C⁺)` over `Spa(A, A⁺)` lift uniquely to a morphism
-`X ⟶ Spa(E, E⁺)`. -/
+/-- *Universal property of a completed pushout against any adic space*: compatible morphisms from an
+adic space {lean}`X` into $`\operatorname{Spa}(B, B^+)` and $`\operatorname{Spa}(C, C^+)` over
+$`\operatorname{Spa}(A, A^+)` lift uniquely to a morphism $`X \to \operatorname{Spa}(E, E^+)`. -/
 theorem existsUnique_presentationLimitPreAdicSpace_lift_of_isCompletedPushout
     {X : PreAdicSpace.{u}} (hX : isAdic X)
     (u : X ⟶ presentationLimitPreAdicSpace PB T.plus
@@ -329,8 +346,8 @@ variable {A B C E : Type u}
   [CommRing E] [UniformSpace E] [IsUniformAddGroup E] [IsTopologicalRing E]
   [CompleteSpace E] [T0Space E] [IsHuberRing E]
 
-/-- **Pullback square in `AdicSpace` for explicit presentations**: any completed pushout square of
-complete Hausdorff sheafy Huber pairs induces a pullback square of their presentation-limit adic
+/-- *Pullback square in {name}`AdicSpace` for explicit presentations*: any completed pushout square
+of complete Hausdorff sheafy Huber pairs induces a pullback square of their presentation-limit adic
 spaces. -/
 theorem isPullback_ofPresentation_of_isCompletedPushout
     {S : Pair A} {T : Pair B} {U : Pair C} {W : Pair E}
@@ -382,9 +399,9 @@ theorem isPullback_ofPresentation_of_isCompletedPushout
     · simpa only [ObjectProperty.FullSubcategory.comp_hom, PullbackCone.mk_snd,
         comapOfPresentation_hom] using congrArg InducedCategory.Hom.hom hm₂
 
-/-- **Pullback square in `AdicSpace` for a completed pushout of Huber pairs**: any completed pushout
-square `IsCompletedPushout f g i j` between complete Hausdorff sheafy Huber pairs induces a
-pullback square in `AdicSpace`. -/
+/-- *Pullback square in {name}`AdicSpace` for a completed pushout of Huber pairs*: any completed
+pushout square {lean}`IsCompletedPushout f g i j` between complete Hausdorff sheafy Huber pairs
+induces a pullback square in {name}`AdicSpace`. -/
 theorem isPullback_ofPair_of_isCompletedPushout
     {S : Pair A} {T : Pair B} {U : Pair C} {W : Pair E}
     (hS : IsSheafyForEveryPresentation S.plus)
@@ -425,9 +442,10 @@ variable {A B C : Type u}
   [Algebra A B] [Algebra A C]
   [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
 
-/-- **Affinoid fibre products in `AdicSpace` for explicit presentations**: when the completed tensor
-product `(B, B⁺) ⊗̂_A (C, C⁺)` along adic structure maps is sheafy, its presentation-limit adic
-space is a pullback of `Spa(B, B⁺)` and `Spa(C, C⁺)` over `Spa(A, A⁺)`. -/
+/-- *Affinoid fibre products in {name}`AdicSpace` for explicit presentations*: when the completed
+tensor product $`(B, B^+) \widehat{\otimes}_A (C, C^+)` along adic structure maps is sheafy, its
+presentation-limit adic space is a pullback of $`\operatorname{Spa}(B, B^+)` and
+$`\operatorname{Spa}(C, C^+)` over $`\operatorname{Spa}(A, A^+)`. -/
 theorem isPullback_ofPresentation_completedTensor
     {S : Pair A} {T : Pair B} {U : Pair C}
     (PA : PairOfDefinition A) (PB : PairOfDefinition B)
@@ -455,12 +473,13 @@ theorem isPullback_ofPresentation_completedTensor
   isPullback_ofPresentation_of_isCompletedPushout PA PB PC PE hA hB hC hE
     hsheafA hsheafB hsheafC hsheafE (Pair.completedTensor.isCompletedPushout f g hf hg)
 
-/-- **Fibre product of affinoid adic spaces** (Huber 1994, Proposition 3.7; Huber 1996,
-Proposition 1.2.2; Wedhorn, Theorem 8.56): let `(A, A⁺)`, `(B, B⁺)` and `(C, C⁺)` be sheafy
-complete Hausdorff Huber pairs and `f : (A, A⁺) → (B, B⁺)`, `g : (A, A⁺) → (C, C⁺)` adic morphisms
-of Huber pairs. Whenever the completed tensor product `(B, B⁺) ⊗̂_A (C, C⁺)` is sheafy, its adic
-spectrum is the pullback of `Spa(B, B⁺) ⟶ Spa(A, A⁺)` and `Spa(C, C⁺) ⟶ Spa(A, A⁺)` in
-`AdicSpace`. -/
+/-- *Fibre product of affinoid adic spaces* (Huber 1994, Proposition 3.7; Huber 1996, Proposition
+1.2.2; Wedhorn, Theorem 8.56): let $`(A, A^+)`, $`(B, B^+)` and $`(C, C^+)` be sheafy complete
+Hausdorff Huber pairs and $`f : (A, A^+) \to (B, B^+)`, $`g : (A, A^+) \to (C, C^+)` adic morphisms
+of Huber pairs. Whenever the completed tensor product $`(B, B^+) \widehat{\otimes}_A (C, C^+)` is
+sheafy, its adic spectrum is the pullback of
+$`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` and
+$`\operatorname{Spa}(C, C^+) \to \operatorname{Spa}(A, A^+)` in {name}`AdicSpace`. -/
 theorem affinoid_isPullback
     {S : Pair A} {T : Pair B} {U : Pair C}
     (hS : IsSheafyForEveryPresentation S.plus)
@@ -477,10 +496,10 @@ theorem affinoid_isPullback
   isPullback_ofPair_of_isCompletedPushout hS hT hU hTU
     (Pair.completedTensor.isCompletedPushout f g hf hg)
 
-/-- **Unconditional affinoid fibre product over a stably sheafy left factor** (Wedhorn,
-Theorem 8.56): when `B` is stably sheafy and `A → C` is topologically of finite type, the completed
-tensor product `(B, B⁺) ⊗̂_A (C, C⁺)` is automatically sheafy and gives a pullback square in
-`AdicSpace`. -/
+/-- *Unconditional affinoid fibre product over a stably sheafy left factor* (Wedhorn, Theorem 8.56):
+when {lean}`B` is stably sheafy and $`A \to C` is topologically of finite type, the completed tensor
+product $`(B, B^+) \widehat{\otimes}_A (C, C^+)` is automatically sheafy and gives a pullback square
+in {name}`AdicSpace`. -/
 theorem affinoid_isPullback_of_isStablySheafyRing_left
     {S : Pair A} {T : Pair B} {U : Pair C}
     (hS : IsSheafyForEveryPresentation S.plus)
@@ -502,9 +521,9 @@ theorem affinoid_isPullback_of_isStablySheafyRing_left
       (comapOfPair hS hU g) :=
   affinoid_isPullback hS _ hU _ f g hf hg
 
-/-- **Unconditional affinoid fibre product over a stably sheafy right factor**: symmetric form of
-`affinoid_isPullback_of_isStablySheafyRing_left` when `C` is stably sheafy and `A → B` is
-topologically of finite type. -/
+/-- *Unconditional affinoid fibre product over a stably sheafy right factor*: symmetric form of
+{name}`affinoid_isPullback_of_isStablySheafyRing_left` when {lean}`C` is stably sheafy and
+$`A \to B` is topologically of finite type. -/
 theorem affinoid_isPullback_of_isStablySheafyRing_right
     {S : Pair A} {T : Pair B} {U : Pair C}
     (hS : IsSheafyForEveryPresentation S.plus)
@@ -537,7 +556,9 @@ variable {A B C : Type u}
   [Algebra A B] [Algebra A C]
   [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
 
-/-- The first projection `Spa((B, B⁺) ⊗̂_A (C, C⁺)) ⟶ Spa(B, B⁺)` is an adic morphism. -/
+/-- The first projection
+$`\operatorname{Spa}((B, B^+) \widehat{\otimes}_A (C, C^+)) \to \operatorname{Spa}(B, B^+)` is an
+adic morphism. -/
 theorem isAdic_comapOfPair_completedTensor_inl {T : Pair B} {U : Pair C}
     (hT : IsSheafyForEveryPresentation T.plus)
     (hTU : IsSheafyForEveryPresentation (T.completedTensor A U).plus) :
@@ -545,7 +566,9 @@ theorem isAdic_comapOfPair_completedTensor_inl {T : Pair B} {U : Pair C}
   rw [isAdic_comapOfPair_iff, Pair.completedTensor.toRingHom_inl]
   exact CompletedTensor.isAdicHom_inl A B C
 
-/-- The second projection `Spa((B, B⁺) ⊗̂_A (C, C⁺)) ⟶ Spa(C, C⁺)` is an adic morphism. -/
+/-- The second projection
+$`\operatorname{Spa}((B, B^+) \widehat{\otimes}_A (C, C^+)) \to \operatorname{Spa}(C, C^+)` is an
+adic morphism. -/
 theorem isAdic_comapOfPair_completedTensor_inr {T : Pair B} {U : Pair C}
     (hU : IsSheafyForEveryPresentation U.plus)
     (hTU : IsSheafyForEveryPresentation (T.completedTensor A U).plus) :
@@ -553,8 +576,9 @@ theorem isAdic_comapOfPair_completedTensor_inr {T : Pair B} {U : Pair C}
   rw [isAdic_comapOfPair_iff, Pair.completedTensor.toRingHom_inr]
   exact CompletedTensor.isAdicHom_inr A B C
 
-/-- If `A → C` is topologically of finite type, the first projection
-`Spa((B, B⁺) ⊗̂_A (C, C⁺)) ⟶ Spa(B, B⁺)` is locally of weakly finite type. -/
+/-- If $`A \to C` is topologically of finite type, the first projection
+$`\operatorname{Spa}((B, B^+) \widehat{\otimes}_A (C, C^+)) \to \operatorname{Spa}(B, B^+)` is
+locally of weakly finite type. -/
 theorem locallyOfWeaklyFiniteType_comapOfPair_completedTensor_inl [IsHuberRing A]
     {T : Pair B} {U : Pair C}
     (hT : IsSheafyForEveryPresentation T.plus)
@@ -565,8 +589,9 @@ theorem locallyOfWeaklyFiniteType_comapOfPair_completedTensor_inl [IsHuberRing A
     rw [Pair.completedTensor.toRingHom_inl]
     exact CompletedTensor.isTopologicallyFiniteType_inl hC
 
-/-- If `A → B` is topologically of finite type, the second projection
-`Spa((B, B⁺) ⊗̂_A (C, C⁺)) ⟶ Spa(C, C⁺)` is locally of weakly finite type. -/
+/-- If $`A \to B` is topologically of finite type, the second projection
+$`\operatorname{Spa}((B, B^+) \widehat{\otimes}_A (C, C^+)) \to \operatorname{Spa}(C, C^+)` is
+locally of weakly finite type. -/
 theorem locallyOfWeaklyFiniteType_comapOfPair_completedTensor_inr [IsHuberRing A]
     {T : Pair B} {U : Pair C}
     (hU : IsSheafyForEveryPresentation U.plus)
@@ -577,9 +602,10 @@ theorem locallyOfWeaklyFiniteType_comapOfPair_completedTensor_inr [IsHuberRing A
     rw [Pair.completedTensor.toRingHom_inr]
     exact CompletedTensor.isTopologicallyFiniteType_inr hB
 
-/-- **Surjectivity onto compatible points over a Tate base**: when `A` is a Tate ring, any two
-points of `Spa(B, B⁺)` and `Spa(C, C⁺)` with the same image in `Spa(A, A⁺)` lift to a point of
-`Spa((B, B⁺) ⊗̂_A (C, C⁺))` under the two projections. -/
+/-- *Surjectivity onto compatible points over a Tate base*: when {lean}`A` is a Tate ring, any two
+points of $`\operatorname{Spa}(B, B^+)` and $`\operatorname{Spa}(C, C^+)` with the same image in
+$`\operatorname{Spa}(A, A^+)` lift to a point of
+$`\operatorname{Spa}((B, B^+) \widehat{\otimes}_A (C, C^+))` under the two projections. -/
 theorem exists_ofPair_completedTensor_point [IsTateRing A]
     {S : Pair A} {T : Pair B} {U : Pair C}
     (hS : IsSheafyForEveryPresentation S.plus)

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of pre-adic spaces
@@ -13,37 +16,41 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Basic
 A morphism of pre-adic spaces is a morphism of the underlying presheafed spaces of complete
 separated topological rings which, on the stalk at every point, pulls the stalk valuation of
 that point back to the stalk valuation of its image. With these morphisms, pre-adic spaces
-form Wedhorn's category `𝒱^pre`.
+form Wedhorn's category $`\mathcal{V}^{\mathrm{pre}}`.
 
-Wedhorn requires only compatibility of the stalk valuations: locality of the induced stalk
-maps follows, because the support of each stalk valuation is the maximal ideal of the stalk.
-This is `PreAdicSpace.isLocalHom_stalkMap`, and the corresponding compatibility of the
-residue-field valuations is `PreAdicSpace.Hom.valuation_eq_comap`.
+Wedhorn requires only compatibility of the stalk valuations: locality of the induced stalk maps
+follows, because the support of each stalk valuation is the maximal ideal of the stalk. This is
+{forward (full := TauCeti.PreAdicSpace.isLocalHom_stalkMap)}`PreAdicSpace.isLocalHom_stalkMap`, and
+the corresponding compatibility of the residue-field valuations is
+{forward (full := TauCeti.PreAdicSpace.Hom.valuation_eq_comap)}`PreAdicSpace.Hom.valuation_eq_comap`.
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.Hom`: morphisms of pre-adic spaces, making `PreAdicSpace` a category.
-* `TauCeti.PreAdicSpace.Hom.stalkMap`: the ring homomorphism induced on stalks.
-* `TauCeti.PreAdicSpace.Hom.residueFieldMap`: the homomorphism induced on residue fields.
-* `TauCeti.PreAdicSpace.Hom.appTop`: the ring homomorphism induced on global sections.
-* `TauCeti.PreAdicSpace.Hom.ofFac`: a morphism of presheafed spaces factoring a morphism of
+* {forward}`TauCeti.PreAdicSpace.Hom`: morphisms of pre-adic spaces, making
+  {forward_lean (ns := TauCeti.PreAdicSpace.Hom)}`PreAdicSpace` a category.
+* {forward}`TauCeti.PreAdicSpace.Hom.stalkMap`: the ring homomorphism induced on stalks.
+* {forward}`TauCeti.PreAdicSpace.Hom.residueFieldMap`: the homomorphism induced on residue fields.
+* {forward}`TauCeti.PreAdicSpace.Hom.appTop`: the ring homomorphism induced on global sections.
+* {forward}`TauCeti.PreAdicSpace.Hom.ofFac`: a morphism of presheafed spaces factoring a morphism of
   pre-adic spaces through one whose stalk maps over its image are isomorphisms is a morphism of
   pre-adic spaces.
-* `TauCeti.PreAdicSpace.Hom.ofFacOfSurjective`: dually, a morphism of presheafed spaces out of
-  the target of a morphism of pre-adic spaces surjective on points, whose composite with it is a
+* {forward}`TauCeti.PreAdicSpace.Hom.ofFacOfSurjective`: dually, a morphism of presheafed spaces out
+  of the target of a morphism of pre-adic spaces surjective on points, whose composite with it is a
   morphism of pre-adic spaces, is a morphism of pre-adic spaces.
-* `TauCeti.PreAdicSpace.forgetToPresheafedSpace`, `TauCeti.PreAdicSpace.forgetToTop`: the
-  forgetful functors to presheafed spaces and to topological spaces. The first is faithful and
-  reflects isomorphisms: the inverse of an isomorphism of presheafed spaces is automatically
-  compatible with the stalk valuations, as the case of `Hom.ofFac` in which it factors the
-  identity through the isomorphism.
+* {forward}`TauCeti.PreAdicSpace.forgetToPresheafedSpace`,
+  {forward}`TauCeti.PreAdicSpace.forgetToTop`: the forgetful functors to presheafed spaces and to
+  topological spaces. The first is faithful and reflects isomorphisms: the inverse of an isomorphism
+  of presheafed spaces is automatically compatible with the stalk valuations, as the case of
+  {forward (full := TauCeti.PreAdicSpace.Hom.ofFac)}`Hom.ofFac` in which it factors the identity
+  through the isomorphism.
 
-The design follows `AlgebraicGeometry.LocallyRingedSpace`, with the valuation compatibility in
-place of the locality condition.
+The design follows
+{name (scope := "Mathlib.Geometry.RingedSpace.LocallyRingedSpace")}`AlgebraicGeometry.LocallyRingedSpace`,
+with the valuation compatibility in place of the locality condition.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.1.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.1.
 -/
 
 public section
@@ -66,8 +73,8 @@ variable {X Y Z : PreAdicSpace.{u}}
 
 /-- The morphism of presheafed spaces of rings obtained from a morphism of presheafed spaces of
 complete separated topological rings by forgetting the topology on sections. The target is any
-presheafed space; when it is the presheafed space of a pre-adic space `Y`, the codomain is
-`Y.toRingPresheafedSpace`. -/
+presheafed space; when it is the presheafed space of a pre-adic space $`Y`, the codomain is
+{name}`TauCeti.PreAdicSpace.toRingPresheafedSpace` of $`Y`. -/
 noncomputable abbrev toRingPresheafedSpaceHom
     {W : PresheafedSpace CompleteSeparatedTopCommRingCat.{u}} (f : X.toPresheafedSpace ⟶ W) :
     X.toRingPresheafedSpace ⟶
@@ -76,14 +83,14 @@ noncomputable abbrev toRingPresheafedSpaceHom
   (TopCommRingCat.isCompleteSeparated.ι ⋙ forget₂ TopCommRingCat CommRingCat).mapPresheaf.map f
 
 /-- A morphism of pre-adic spaces is a morphism of presheafed spaces of complete separated
-topological rings whose induced map on the stalk at every point `x` pulls the stalk valuation
-at `x` back to the stalk valuation at the image of `x`. -/
+topological rings whose induced map on the stalk at every point $`x` pulls the stalk valuation
+at $`x` back to the stalk valuation at the image of $`x`. -/
 structure Hom (X Y : PreAdicSpace.{u}) : Type u
     extends X.toPresheafedSpace.Hom Y.toPresheafedSpace where
-  /-- The stalk valuation at the image of `x` is the pullback of the stalk valuation at `x`
-  along the induced map on stalks. The point ranges over the presheafed space of rings so that
-  both sides have the same type without unfolding `Functor.mapPresheaf`; the form with a point
-  of `X` is `PreAdicSpace.Hom.stalkValuation_eq_comap`. -/
+  /-- The stalk valuation at the image of {lean}`x` is the pullback of the stalk valuation at
+  {lean}`x` along the induced map on stalks. The point ranges over the presheafed space of rings so
+  that both sides have the same type without unfolding {name}`Functor.mapPresheaf`; the form with a
+  point of {lean}`X` is {forward}`PreAdicSpace.Hom.stalkValuation_eq_comap`. -/
   stalkValuation_eq : ∀ x : X.toRingPresheafedSpace,
     Y.stalkValuation ((toRingPresheafedSpaceHom toHom).base x) =
       ValuationSpectrum.comap ((toRingPresheafedSpaceHom toHom).stalkMap x).hom
@@ -115,7 +122,7 @@ def comp (f : Hom X Y) (g : Hom Y Z) : Hom X Z where
       ((congrArg (ValuationSpectrum.comap _) (f.stalkValuation_eq x)).trans
         (ValuationSpectrum.comap_hom_comap_hom _ _ _))
 
-/-- The category `𝒱^pre` of pre-adic spaces. -/
+/-- The category $`\mathcal{V}^{\mathrm{pre}}` of pre-adic spaces. -/
 instance : Category PreAdicSpace.{u} where
   Hom := Hom
   id := id
@@ -138,7 +145,7 @@ theorem comp_toHom (f : X ⟶ Y) (g : Y ⟶ Z) :
 
 theorem comp_base (f : X ⟶ Y) (g : Y ⟶ Z) : (f ≫ g).base = f.base ≫ g.base := rfl
 
-/-- The point map of a composite sends `x` to `g.base (f.base x)`. -/
+/-- The point map of a composite sends {lean}`x` to {lean}`g.base (f.base x)`. -/
 @[simp]
 theorem comp_base_apply (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) : (f ≫ g).base x = g.base (f.base x) :=
   rfl
@@ -182,8 +189,8 @@ theorem Hom.stalkMap_def (f : X ⟶ Y) (x : X) :
     f.stalkMap x = (toRingPresheafedSpaceHom f.toHom).stalkMap x := by
   rfl
 
-/-- The stalk map at `x` sends the germ at `f(x)` of a section over `U` to the germ at `x` of its
-pullback over `f⁻¹(U)`. -/
+/-- The stalk map at {lean}`x` sends the germ at $`f(x)` of a section over {lean}`U` to the germ at
+{lean}`x` of its pullback over $`f^{-1}(U)`. -/
 theorem Hom.stalkMap_germ_apply (f : X ⟶ Y) (U : Opens Y) (x : X) (hx : f.base x ∈ U)
     (s : Y.toRingPresheafedSpace.presheaf.obj (Opposite.op U)) :
     f.stalkMap x (Y.toRingPresheafedSpace.presheaf.germ U (f.base x) hx s) =
@@ -192,9 +199,9 @@ theorem Hom.stalkMap_germ_apply (f : X ⟶ Y) (U : Opens Y) (x : X) (hx : f.base
   (ConcreteCategory.congr_hom (f.stalkMap_def x) _).trans
     (PresheafedSpace.stalkMap_germ_apply (toRingPresheafedSpaceHom f.toHom) U x hx s)
 
-/-- The stalk maps commute with the specialization maps: for `x ⤳ x'`, specializing from
-`f(x')` to `f(x)` and then applying the stalk map at `x` agrees with applying the stalk map at
-`x'` and then specializing from `x'` to `x`. -/
+/-- The stalk maps commute with the specialization maps: for {lean}`x ⤳ x'`, specializing from
+$`f(x')` to $`f(x)` and then applying the stalk map at {lean}`x` agrees with applying the stalk map
+at {lean}`x'` and then specializing from {lean}`x'` to {lean}`x`. -/
 theorem Hom.stalkSpecializes_stalkMap_apply (f : X ⟶ Y) {x x' : X} (h : x ⤳ x')
     (a : Y.toRingPresheafedSpace.presheaf.stalk (f.base x')) :
     f.stalkMap x
@@ -205,7 +212,8 @@ theorem Hom.stalkSpecializes_stalkMap_apply (f : X ⟶ Y) {x x' : X} (h : x ⤳ 
       (toRingPresheafedSpaceHom f.toHom) h a).trans
       (congrArg _ (ConcreteCategory.congr_hom (f.stalkMap_def x') a).symm))
 
-/-- The stalk valuation at the image of `x` is the pullback of the stalk valuation at `x`. -/
+/-- The stalk valuation at the image of {lean}`x` is the pullback of the stalk valuation at
+{lean}`x`. -/
 theorem Hom.stalkValuation_eq_comap (f : X ⟶ Y) (x : X) :
     Y.stalkValuation (f.base x) =
       ValuationSpectrum.comap (f.stalkMap x).hom (X.stalkValuation x) :=
@@ -253,8 +261,8 @@ theorem Hom.residueFieldMap_def (x : X) :
     f.residueFieldMap x = IsLocalRing.ResidueField.map (f.stalkMap x).hom := by
   rfl
 
-/-- The residue square: the residue-field map composed with the residue map at the image of `x`
-is the residue map at `x` composed with the stalk map. -/
+/-- The residue square: the residue-field map composed with the residue map at the image of
+{lean}`x` is the residue map at {lean}`x` composed with the stalk map. -/
 theorem Hom.residueFieldMap_comp_residue (x : X) :
     (f.residueFieldMap x).comp (IsLocalRing.residue _) =
       (IsLocalRing.residue _).comp (f.stalkMap x).hom :=
@@ -284,8 +292,8 @@ theorem residueFieldMap_comp (x : X) :
   simp only [Hom.residueFieldMap_def, stalkMap_comp]
   exact IsLocalRing.ResidueField.map_comp (g.stalkMap (f.base x)).hom (f.stalkMap x).hom
 
-/-- The residue-field valuation at the image of `x` is the pullback of the residue-field
-valuation at `x` along the induced map on residue fields. -/
+/-- The residue-field valuation at the image of {lean}`x` is the pullback of the residue-field
+valuation at {lean}`x` along the induced map on residue fields. -/
 theorem Hom.valuation_eq_comap (x : X) :
     Y.valuation (f.base x) = ValuationSpectrum.comap (f.residueFieldMap x) (X.valuation x) := by
   refine (Y.valuation_eq_of_comap_residue_eq (f.base x) ?_).symm
@@ -293,9 +301,9 @@ theorem Hom.valuation_eq_comap (x : X) :
     Hom.residueFieldMap_comp_residue, ValuationSpectrum.comap_comp, Function.comp_apply,
     ← X.stalkValuation_def x, f.stalkValuation_eq_comap x]
 
-/-- The contraction of the valuation subring `k(x)⁺` of the valuation at `x` along the
-residue-field map at `x` is the valuation subring `k(f(x))⁺` of the valuation at the image of
-`x`. -/
+/-- The contraction of the valuation subring $`k(x)^+` of the valuation at {lean}`x` along the
+residue-field map at {lean}`x` is the valuation subring $`k(f(x))^+` of the valuation at the image
+of {lean}`x`. -/
 @[simp]
 theorem Hom.valuationSubring_comap_residueFieldMap (x : X) :
     (X.valuation x).valuation.valuationSubring.comap (f.residueFieldMap x) =
@@ -317,15 +325,15 @@ section AppTop
 
 variable {V W : PreAdicSpace.{u}}
 
-/-- The map `𝒪_X(X) → 𝒪_W(W)` on global sections of a morphism `h : W ⟶ X` of pre-adic
-spaces. -/
+/-- The map $`\mathcal{O}_X(X) \to \mathcal{O}_W(W)` on global sections of a morphism
+$`h : W \longrightarrow X` of pre-adic spaces. -/
 noncomputable def Hom.appTop (h : W ⟶ X) :
     (X.toPresheafedSpace.presheaf.obj (Opposite.op ⊤)).obj →+*
       (W.toPresheafedSpace.presheaf.obj (Opposite.op ⊤)).obj :=
   (TopCommRingCat.isCompleteSeparated.ι.map
     (PresheafedSpace.Γ.map (forgetToPresheafedSpace.map h).op)).val
 
-/-- The global-sections map is the component of `h` on the whole space. -/
+/-- The global-sections map is the component of {lean}`h` on the whole space. -/
 theorem Hom.appTop_def (h : W ⟶ X) :
     h.appTop = (TopCommRingCat.isCompleteSeparated.ι.map
       (PresheafedSpace.Γ.map (forgetToPresheafedSpace.map h).op)).val :=
@@ -354,10 +362,11 @@ section OfFac
 
 variable {X Y Z : PreAdicSpace.{u}}
 
-/-- A morphism of presheafed spaces `g` with `g ≫ j = i`, for morphisms `i : X ⟶ Z` and
-`j : Y ⟶ Z` of pre-adic spaces such that the stalk maps of `j` at the points of the image of `g`
-are isomorphisms, is a morphism of pre-adic spaces: pulling back along those invertible stalk maps
-recovers the compatibility of `g` with the stalk valuations from that of `i` and `j`. -/
+/-- A morphism of presheafed spaces {lean}`g` with $`g \gg j = i`, for morphisms
+$`i : X \longrightarrow Z` and $`j : Y \longrightarrow Z` of pre-adic spaces such that the stalk
+maps of {lean}`j` at the points of the image of {lean}`g` are isomorphisms, is a morphism of
+pre-adic spaces: pulling back along those invertible stalk maps recovers the compatibility of
+{lean}`g` with the stalk valuations from that of {lean}`i` and {lean}`j`. -/
 def Hom.ofFac (i : X ⟶ Z) (j : Y ⟶ Z) (g : X.toPresheafedSpace ⟶ Y.toPresheafedSpace)
     [hj : ∀ x : X, IsIso (j.stalkMap (g.base x))] (h : g ≫ j.toHom = i.toHom) : X ⟶ Y where
   toHom := g
@@ -390,12 +399,14 @@ theorem Hom.ofFac_toHom (i : X ⟶ Z) (j : Y ⟶ Z) (g : X.toPresheafedSpace ⟶
     (Hom.ofFac i j g h).toHom = g := by
   rfl
 
-/-- A morphism of presheafed spaces `g` with `j ≫ g = i`, for morphisms `i : X ⟶ Z` and
-`j : X ⟶ Y` of pre-adic spaces with `j` surjective on points, is a morphism of pre-adic spaces:
-at `j x`, the stalk valuation of `Z` pulls back along the stalk maps of `g` and then of `j` to
-the stalk valuation of `X` at `x`, and the stalk valuation of `Y` at `j x` is the pullback along
-the stalk map of `j` alone. This is how morphisms out of a quotient such as
-`PreAdicSpace.descend` are built. -/
+/-- A morphism of presheafed spaces {lean}`g` with $`j \gg g = i`, for morphisms
+$`i : X \longrightarrow Z` and $`j : X \longrightarrow Y` of pre-adic spaces with {lean}`j`
+surjective on points, is a morphism of pre-adic spaces: at $`j(x)`, the stalk valuation of {lean}`Z`
+pulls back along the stalk maps of {lean}`g` and then of {lean}`j` to the stalk valuation of
+{lean}`X` at $`x`, and the stalk valuation of {lean}`Y` at $`j(x)` is the pullback along the stalk
+map of {lean}`j` alone. This is how morphisms out of a quotient such as
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Descent")}`TauCeti.PreAdicSpace.descend`
+are built. -/
 def Hom.ofFacOfSurjective (i : X ⟶ Z) (j : X ⟶ Y)
     (g : Y.toPresheafedSpace ⟶ Z.toPresheafedSpace) (hj : Function.Surjective j.base)
     (h : j.toHom ≫ g = i.toHom) : Y ⟶ Z where
@@ -433,15 +444,15 @@ end OfFac
 section ReflectsIsomorphisms
 
 /-- The underlying morphism of presheafed spaces of an isomorphism of pre-adic spaces is an
-isomorphism. Instance search does not see `forgetToPresheafedSpace.map f` as `f.toHom`, so
-Mathlib's `Functor.map_isIso` does not supply this. -/
+isomorphism. Instance search does not see {lean}`forgetToPresheafedSpace.map f` as {lean}`f.toHom`,
+so Mathlib's {name}`Functor.map_isIso` does not supply this. -/
 instance isIso_toHom (f : X ⟶ Y) [IsIso f] :
     IsIso (X := X.toPresheafedSpace) (Y := Y.toPresheafedSpace) f.toHom :=
   (forgetToPresheafedSpace.mapIso (asIso f)).isIso_hom
 
 /-- The forgetful functor to presheafed spaces reflects isomorphisms: the inverse of the
-underlying isomorphism of presheafed spaces factors the identity through `f`, whose stalk maps
-are isomorphisms, so it is a morphism of pre-adic spaces by `Hom.ofFac`. -/
+underlying isomorphism of presheafed spaces factors the identity through $`f`, whose stalk maps
+are isomorphisms, so it is a morphism of pre-adic spaces by {name}`Hom.ofFac`. -/
 instance : forgetToPresheafedSpace.{u}.ReflectsIsomorphisms where
   reflects {X Y} f hf := by
     obtain ⟨g, hg₁, hg₂⟩ := hf.out
@@ -452,7 +463,7 @@ instance : forgetToPresheafedSpace.{u}.ReflectsIsomorphisms where
     exact ⟨⟨Hom.ofFac (𝟙 Y) f g hg₂, Hom.ext' hg₁, Hom.ext' hg₂⟩⟩
 
 /-- A morphism of pre-adic spaces whose underlying morphism of presheafed spaces is an
-isomorphism is an isomorphism: the converse of `isIso_toHom`, by reflection of isomorphisms
+isomorphism is an isomorphism: the converse of {name}`isIso_toHom`, by reflection of isomorphisms
 along the forgetful functor. -/
 theorem isIso_of_isIso_toHom (f : X ⟶ Y)
     [hf : IsIso (X := X.toPresheafedSpace) (Y := Y.toPresheafedSpace) f.toHom] : IsIso f :=

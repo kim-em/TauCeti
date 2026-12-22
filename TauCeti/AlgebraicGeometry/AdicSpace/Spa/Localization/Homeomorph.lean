@@ -6,43 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adic spectrum of a topological localization
 
-For a rational subset `R(T/s)` of `Spa(A, A⁺)`, Wedhorn first equips the algebraic localization
-`Aₛ` with a topology for which the fractions `t/s` are power-bounded. Its plus ring is the
-integral closure of `A⁺[T/s]` in `Aₛ`. This file identifies the adic spectrum of that topological
-localization with the rational subset:
+For a rational subset $`R(T/s)` of $`\operatorname{Spa}(A, A^+)`, Wedhorn first equips the algebraic
+localization $`A_s` with a topology for which the fractions $`t/s` are power-bounded. Its plus ring
+is the integral closure of $`A^+[T/s]` in $`A_s`. This file identifies the adic spectrum of that
+topological localization with the rational subset:
 
-```text
+```
 Spa(A(T/s), A(T/s)⁺) ≃ₜ R(T/s).
 ```
 
-Pullback along `A → Aₛ` is an embedding because pullback embeds the whole valuation spectrum of a
-localization. Surjectivity is the extension theorem from `Localization.Surjective`. The completed
-coordinate ring `A⟨T/s⟩` requires a further extension of continuous valuations along the dense
+Pullback along $`A \to A_s` is an embedding because pullback embeds the whole valuation spectrum of
+a localization. Surjectivity is the extension theorem from
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Surjective`. The completed coordinate
+ring $`A\langle T/s\rangle` requires a further extension of continuous valuations along the dense
 completion map and is intentionally not identified here.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.spaLocalizationToRationalSubset`: pullback from the adic spectrum of
-  `A(T/s)` to `R(T/s)`.
-* `TauCeti.ValuationSpectrum.spaLocalizationHomeomorph`: the resulting canonical homeomorphism.
+* {forward}`TauCeti.ValuationSpectrum.spaLocalizationToRationalSubset`: pullback from the adic
+  spectrum of $`A(T/s)` to $`R(T/s)`.
+* {forward}`TauCeti.ValuationSpectrum.spaLocalizationHomeomorph`: the resulting canonical
+  homeomorphism.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.spaLocalizationHomeomorph_apply_val`: the forward map is pullback
-  along `A → A(T/s)`.
-* `TauCeti.ValuationSpectrum.val_comp_spaLocalizationHomeomorph`: composing the homeomorphism
-  with the inclusion into `Spa(A, A⁺)` is `spaComap`.
-* `TauCeti.ValuationSpectrum.comap_spaLocalizationHomeomorph_symm_apply`: the inverse extends a
-  point of the rational subset.
+* {forward}`TauCeti.ValuationSpectrum.spaLocalizationHomeomorph_apply_val`: the forward map is
+  pullback along $`A \to A(T/s)`.
+* {forward}`TauCeti.ValuationSpectrum.val_comp_spaLocalizationHomeomorph`: composing the
+  homeomorphism with the inclusion into $`\operatorname{Spa}(A, A^+)` is
+  {name (full := TauCeti.ValuationSpectrum.spaComap)}`spaComap`.
+* {forward}`TauCeti.ValuationSpectrum.comap_spaLocalizationHomeomorph_symm_apply`: the inverse
+  extends a point of the rational subset.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], arXiv:1910.05934v1, Proposition and Definition 5.51
-  and §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], arXiv:1910.05934v1, Proposition and Definition
+  5.51 and §8.1.
 
 ## Provenance
 
@@ -61,8 +67,8 @@ variable {A S : Type*} [CommRing A] [CommRing S] [Algebra A S]
 variable [TopologicalSpace A] [IsTopologicalRing A]
 
 open scoped Classical in
-/-- Pullback along `A → A(T/s)`, corestricted from the adic spectrum of the topological
-localization to the rational subset `R(T/s)`. -/
+/-- Pullback along $`A \to A(T/s)`, corestricted from the adic spectrum of the topological
+localization to the rational subset $`R(T/s)`. -/
 noncomputable def spaLocalizationToRationalSubset (P : PairOfDefinition A) (Aplus : Subring A)
     (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -84,7 +90,7 @@ noncomputable def spaLocalizationToRationalSubset (P : PairOfDefinition A) (Aplu
       ⟨v.val, v.property, rfl⟩
     simpa only [Set.mem_preimage, f, spaComap_val] using hv
 
-/-- The map to the rational subset is pullback along `A → A(T/s)` on underlying valuations. -/
+/-- The map to the rational subset is pullback along $`A \to A(T/s)` on underlying valuations. -/
 @[simp]
 theorem spaLocalizationToRationalSubset_apply_val (P : PairOfDefinition A)
     (Aplus : Subring A) (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
@@ -115,7 +121,7 @@ theorem isEmbedding_spaLocalizationToRationalSubset (P : PairOfDefinition A)
   apply (isEmbedding_spaComap _ _ _ _ _
     (localization_comap_isEmbedding (Submonoid.powers s) S)).codRestrict
 
-/-- Every point of `R(T/s)` is extended by the canonical map from the localization spectrum. -/
+/-- Every point of $`R(T/s)` is extended by the canonical map from the localization spectrum. -/
 theorem surjective_spaLocalizationToRationalSubset (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A)
     (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
@@ -131,10 +137,10 @@ theorem surjective_spaLocalizationToRationalSubset (P : PairOfDefinition A)
   refine ⟨⟨w, hwspa⟩, Subtype.ext ?_⟩
   exact Subtype.ext (by rw [spaLocalizationToRationalSubset_apply_val]; exact hcomp)
 
-/-- The adic spectrum of the topological localization `A(T/s)`, with plus ring the integral
-closure of `A⁺[T/s]`, is canonically homeomorphic to the rational subset `R(T/s)`.
+/-- The adic spectrum of the topological localization $`A(T/s)`, with plus ring the integral
+closure of $`A^+[T/s]`, is canonically homeomorphic to the rational subset $`R(T/s)`.
 
-The hypothesis `A₀ ≤ A⁺` ensures that extending a continuous valuation to the localization is
+The hypothesis $`A_0 \le A^+` ensures that extending a continuous valuation to the localization is
 continuous; a pair of definition satisfying it exists for every ring of integral elements. -/
 noncomputable def spaLocalizationHomeomorph (P : PairOfDefinition A) (Aplus : Subring A)
     (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A)
@@ -149,7 +155,7 @@ noncomputable def spaLocalizationHomeomorph (P : PairOfDefinition A) (Aplus : Su
   exact (isEmbedding_spaLocalizationToRationalSubset P Aplus T s S hden).toHomeomorphOfSurjective
     (surjective_spaLocalizationToRationalSubset P Aplus hP T s S hden)
 
-/-- The forward map of `spaLocalizationHomeomorph` is pullback along `A → A(T/s)`. -/
+/-- The forward map of {name}`spaLocalizationHomeomorph` is pullback along $`A \to A(T/s)`. -/
 @[simp]
 theorem spaLocalizationHomeomorph_apply_val (P : PairOfDefinition A) (Aplus : Subring A)
     (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A)
@@ -166,8 +172,8 @@ theorem spaLocalizationHomeomorph_apply_val (P : PairOfDefinition A) (Aplus : Su
   rw [spaLocalizationHomeomorph, Topology.IsEmbedding.toHomeomorphOfSurjective_apply]
   exact spaLocalizationToRationalSubset_apply_val P Aplus T s S hden v
 
-/-- The homeomorphism of `spaLocalizationHomeomorph`, followed by the inclusion of `R(T/s)` into
-`Spa(A, A⁺)`, is pullback along `A → A(T/s)`. -/
+/-- The homeomorphism of {name}`spaLocalizationHomeomorph`, followed by the inclusion of $`R(T/s)`
+into $`\operatorname{Spa}(A, A^+)`, is pullback along $`A \to A(T/s)`. -/
 lemma val_comp_spaLocalizationHomeomorph (P : PairOfDefinition A) (Aplus : Subring A)
     (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A)
     [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S) :
@@ -181,8 +187,8 @@ lemma val_comp_spaLocalizationHomeomorph (P : PairOfDefinition A) (Aplus : Subri
   rw [spaComap_val]
   exact spaLocalizationHomeomorph_apply_val P Aplus hP T s S hden v
 
-/-- Pulling the valuation supplied by the inverse homeomorphism back to `A` recovers the
-original point of `R(T/s)`. -/
+/-- Pulling the valuation supplied by the inverse homeomorphism back to {lean}`A` recovers the
+original point of $`R(T/s)`. -/
 @[simp]
 theorem comap_spaLocalizationHomeomorph_symm_apply (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A)

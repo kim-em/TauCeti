@@ -10,48 +10,69 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.MorphismGroup
 public import TauCeti.AlgebraicGeometry.Morphisms.OverTensorUnit
 import Mathlib.RingTheory.KrullDimension.Field
 import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trivial abelian variety
 
-The base `Spec K` itself, with its unique group-scheme structure, is an abelian variety over `K`.
-This file constructs it as `AbelianVariety.trivial K` and identifies it as the zero object of the
-category of abelian varieties over `K`.
+The base $`\operatorname{Spec} K` itself, with its unique group-scheme structure, is an abelian
+variety over $`K`. This file constructs it as
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.trivial)}`AbelianVariety.trivial` applied
+to $`K` and identifies it as the zero object of the category of abelian varieties over $`K`.
 
-* `AbelianVariety.trivial`: the trivial abelian variety, carried by the monoidal unit
-  `𝟙_ (Over (Spec K))`, whose underlying scheme is `Spec K`;
-* `AbelianVariety.dim_trivial`: its dimension is `0`;
-* `AbelianVariety.isTerminalTrivial`, `AbelianVariety.isInitialTrivial`,
-  `AbelianVariety.isZeroTrivial`: it is a zero object, so there is exactly one homomorphism in
-  either direction between it and any abelian variety;
-* `AbelianVariety.toTrivial_comp_fromTrivial`: the composite `A ⟶ trivial K ⟶ B` is the identity
-  element of the group `A ⟶ B` of `MorphismGroup.lean`, so the zero object of the category and the
-  neutral element of the pointwise group law agree;
-* `AbelianVariety.baseChangeTrivialIso`: base change along `K → L` carries the trivial abelian
-  variety over `K` to the trivial abelian variety over `L`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.trivial)}`AbelianVariety.trivial`: the
+  trivial abelian variety, carried by the monoidal unit
+  $`\mathbb{1}_{\operatorname{Over}(\operatorname{Spec} K)}`, whose underlying scheme is
+  $`\operatorname{Spec} K`;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.dim_trivial)}`AbelianVariety.dim_trivial`:
+  its dimension is $`0`;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isTerminalTrivial)}`AbelianVariety.isTerminalTrivial`,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isInitialTrivial)}`AbelianVariety.isInitialTrivial`,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isZeroTrivial)}`AbelianVariety.isZeroTrivial`:
+  it is a zero object, so there is exactly one homomorphism in either direction between it and any
+  abelian variety;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.toTrivial_comp_fromTrivial)}`AbelianVariety.toTrivial_comp_fromTrivial`:
+  the composite $`A \longrightarrow \operatorname{trivial}(K) \longrightarrow B` is the identity
+  element of the group $`A \longrightarrow B` of
+  {module}`TauCeti.AlgebraicGeometry.AbelianVariety.MorphismGroup`, so the zero object of the
+  category and the neutral element of the pointwise group law agree;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.baseChangeTrivialIso)}`AbelianVariety.baseChangeTrivialIso`:
+  base change along $`K \to L` carries the trivial abelian variety over $`K` to the trivial abelian
+  variety over $`L`.
 
 Mathematically this is the degenerate case of the Jacobian (not formalized here): a curve of genus
-`0` has trivial Jacobian, and there the equality `dim (Jac X) = genus X` reads
-`dim (trivial K) = 0`. No external
-mathematics is vendored; the proofs reuse Mathlib's group-object structure on the monoidal unit
-together with its uniqueness API for the trivial group object (`CommGrp.uniqueHomFromTrivial`,
-`Grp.uniqueHomToTrivial`), the terminal object of `Over S`, preservation of terminal objects by
-the right adjoint `Over.pullback`, and `TauCeti.AlgebraicGeometry.topologicalKrullDim_Spec`
-together with `ringKrullDim_eq_zero_of_field`.
-The properness and geometric-integrality inputs are the instances of
-`TauCeti.AlgebraicGeometry.Morphisms.OverTensorUnit`.
-The abelian variety itself is assembled by the existing constructor
-`AbelianVariety.ofGeometricallyIntegral`; its characteristic lemmas identify the underlying group
-scheme and operations without exposing the constructor's implementation.
+$`0` has trivial Jacobian, and there the equality
+$`\dim(\operatorname{Jac} X) = \operatorname{genus}(X)` reads
+$`\dim(\operatorname{trivial}(K)) = 0`. No external mathematics is vendored; the proofs reuse
+Mathlib's group-object structure on the monoidal unit together with its uniqueness API for the
+trivial group object
+({name (full := CategoryTheory.CommGrp.uniqueHomFromTrivial)}`CommGrp.uniqueHomFromTrivial`,
+{name (full := CategoryTheory.Grp.uniqueHomToTrivial)}`Grp.uniqueHomToTrivial`), the terminal object
+of $`\operatorname{Over}(S)`, preservation of terminal objects by the right adjoint
+{name (full := CategoryTheory.Over.pullback)}`Over.pullback`, and
+{name}`TauCeti.AlgebraicGeometry.topologicalKrullDim_Spec` together with
+{name}`ringKrullDim_eq_zero_of_field`. The properness and geometric-integrality inputs are the
+instances of {module}`TauCeti.AlgebraicGeometry.Morphisms.OverTensorUnit`. The abelian variety
+itself is assembled by the existing constructor
+{name (full := TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral)}`AbelianVariety.ofGeometricallyIntegral`;
+its characteristic lemmas identify the underlying group scheme and operations without exposing the
+constructor's implementation.
 
 This file follows the overall design of an earlier, unmerged Tau Ceti formalization of the trivial
-abelian variety, [PR #1030](https://github.com/TauCetiProject/TauCeti/pull/1030): the same
-carrier `𝟙_ (Over (Spec K))` passed to `ofGeometricallyIntegral`, the same `trivial_toOver` /
-`trivial_toScheme` / `isTerminalTrivialToOver` interface, and its
-`geometricallyIntegral_of_isIso` (revised here from a low-priority instance to a plain lemma, and
-placed in `TauCeti.AlgebraicGeometry.Geometrically.Integral`). It is extended here beyond
-terminality to the full zero-object statement, the compatibility with the pointwise group law on
-hom-sets, and the behaviour under base change.
+abelian variety, [PR #1030](https://github.com/TauCetiProject/TauCeti/pull/1030): the same carrier
+$`\mathbb{1}_{\operatorname{Over}(\operatorname{Spec} K)}` passed to
+{name (full := TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral)}`ofGeometricallyIntegral`,
+the same {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.trivial_toOver)}`trivial_toOver`
+/ {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.trivial_toScheme)}`trivial_toScheme` /
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isTerminalTrivialToOver)}`isTerminalTrivialToOver`
+interface, and its
+{name (full := TauCeti.AlgebraicGeometry.geometricallyIntegral_of_isIso)}`geometricallyIntegral_of_isIso`
+(revised here from a low-priority instance to a plain lemma, and placed in
+{module}`TauCeti.AlgebraicGeometry.Geometrically.Integral`). It is extended here beyond terminality
+to the full zero-object statement, the compatibility with the pointwise group law on hom-sets, and
+the behaviour under base change.
 -/
 
 public section
@@ -72,31 +93,31 @@ noncomputable section
 
 variable (K : Type u) [Field K]
 
-/-- The **trivial abelian variety** over `K`: the base `Spec K` regarded as a group scheme over
-itself.
+/-- The *trivial abelian variety* over {lean}`K`: the base $`\operatorname{Spec} K` regarded as a
+group scheme over itself.
 
-It is carried by the monoidal unit `𝟙_ (Over (Spec K))`, which is a group object because it is
-terminal, and whose structure morphism is proper and geometrically integral by the instances
-`TauCeti.AlgebraicGeometry.isProper_tensorUnit_hom` and
-`TauCeti.AlgebraicGeometry.geometricallyIntegral_tensorUnit_hom`. Those are exactly the
-hypotheses of `AbelianVariety.ofGeometricallyIntegral`, which assembles them. -/
+It is carried by the monoidal unit {forward_lean}`𝟙_ (Over (Spec K))`, which is a group object
+because it is terminal, and whose structure morphism is proper and geometrically integral by the
+instances {name}`TauCeti.AlgebraicGeometry.isProper_tensorUnit_hom` and
+{name}`TauCeti.AlgebraicGeometry.geometricallyIntegral_tensorUnit_hom`. Those are exactly the
+hypotheses of {name}`AbelianVariety.ofGeometricallyIntegral`, which assembles them. -/
 def trivial : AbelianVariety K :=
   ofGeometricallyIntegral (𝟙_ (Over (Spec (.of K))))
 
 /-- The group scheme underlying the trivial abelian variety is the monoidal unit of
-`Over (Spec K)`. -/
+{forward_lean}`Over (Spec K)`. -/
 @[simp]
 lemma trivial_toOver : (trivial K).toOver = 𝟙_ (Over (Spec (.of K))) := by
   unfold trivial
   exact ofGeometricallyIntegral_toOver _
 
-/-- The scheme underlying the trivial abelian variety is `Spec K`. -/
+/-- The scheme underlying the trivial abelian variety is $`\operatorname{Spec} K`. -/
 @[simp]
 lemma trivial_toScheme : (trivial K).toScheme = Spec (.of K) := by
   simp only [toScheme, trivial_toOver, Over.tensorUnit_left]
 
-/-- The scheme over `Spec K` underlying the trivial abelian variety is terminal: it is the
-monoidal unit of `Over (Spec K)`. -/
+/-- The scheme over $`\operatorname{Spec} K` underlying the trivial abelian variety is terminal: it
+is the monoidal unit of {forward_lean}`Over (Spec K)`. -/
 def isTerminalTrivialToOver : IsTerminal (trivial K).toOver :=
   IsTerminal.ofIso isTerminalTensorUnit (eqToIso (trivial_toOver K).symm)
 
@@ -126,18 +147,19 @@ lemma trivial_inv :
   unfold trivial
   exact ofGeometricallyIntegral_inv _
 
-/-- The trivial abelian variety has dimension `0`. -/
+/-- The trivial abelian variety has dimension $`0`. -/
 @[simp]
 lemma dim_trivial : (trivial K).dim = 0 := by
   rw [dim_def, trivial_toScheme, topologicalKrullDim_Spec, ringKrullDim_eq_zero_of_field]
 
 variable {K}
 
-/-! ### The zero object -/
+/-! ## The zero object -/
 
 /-- There is exactly one homomorphism from an abelian variety to the trivial one. Since
-`(trivial K).toOver` is the monoidal unit, this is Mathlib's `Grp.uniqueHomToTrivial`, transported
-through the hom equivalences of the induced categories `AbelianVariety K`, `CommGrp` and `Grp`. -/
+{lean}`(trivial K).toOver` is the monoidal unit, this is Mathlib's {name}`Grp.uniqueHomToTrivial`,
+transported through the hom equivalences of the induced categories {lean}`AbelianVariety K`,
+{name}`CommGrp` and {name}`Grp`. -/
 instance uniqueHomToTrivial (A : AbelianVariety K) : Unique (A ⟶ trivial K) :=
   -- `InducedCategory.homEquiv : (X ⟶ Y) ≃ (F X ⟶ F Y)` leaves the inducing map `F` implicit, and
   -- neither the expected type `Unique (A ⟶ trivial K)` nor `Equiv.trans` determines it. Each
@@ -152,10 +174,10 @@ instance uniqueHomToTrivial (A : AbelianVariety K) : Unique (A ⟶ trivial K) :=
       (show _ ≃ (Grp.mk A.toOver ⟶ Grp.trivial (Over (Spec (.of K)))) from
         InducedCategory.homEquiv))).unique
 
-/-- There is exactly one homomorphism from the trivial abelian variety to an abelian variety.
-Since `(trivial K).toOver` is the monoidal unit, this is Mathlib's
-`CommGrp.uniqueHomFromTrivial`, transported through the hom equivalence of the induced category
-`AbelianVariety K`. -/
+/-- There is exactly one homomorphism from the trivial abelian variety to an abelian variety. Since
+{lean}`(trivial K).toOver` is the monoidal unit, this is Mathlib's
+{name}`CommGrp.uniqueHomFromTrivial`, transported through the hom equivalence of the induced
+category {lean}`AbelianVariety K`. -/
 instance uniqueHomFromTrivial (A : AbelianVariety K) : Unique (trivial K ⟶ A) :=
   -- As in `uniqueHomToTrivial`, the `show` names the codomain hom-type to fix the inducing map
   -- implicit in `InducedCategory.homEquiv`; one layer suffices here because `CommGrp` already has
@@ -166,21 +188,21 @@ instance uniqueHomFromTrivial (A : AbelianVariety K) : Unique (trivial K ⟶ A) 
       InducedCategory.homEquiv).trans
     (e.homCongr (Iso.refl _))).unique
 
-/-- The homomorphism from an abelian variety to the trivial one, namely the identity element of
-the group `A ⟶ trivial K`. Its underlying morphism over `Spec K` is the structure morphism of
-`A`. -/
+/-- The homomorphism from an abelian variety to the trivial one, namely the identity element of the
+group {lean}`A ⟶ trivial K`. Its underlying morphism over $`\operatorname{Spec} K` is the structure
+morphism of {lean}`A`. -/
 def toTrivial (A : AbelianVariety K) : A ⟶ trivial K :=
   1
 
-/-- The morphism over `Spec K` underlying `toTrivial A` is the structure morphism of `A`, after
-transporting its codomain along `trivial_toOver`. -/
+/-- The morphism over $`\operatorname{Spec} K` underlying {lean}`toTrivial A` is the structure
+morphism of {lean}`A`, after transporting its codomain along {name}`trivial_toOver`. -/
 @[simp]
 lemma toOverHom_toTrivial (A : AbelianVariety K) :
     Hom.toOverHom (toTrivial A) ≫ eqToHom (trivial_toOver K) = toUnit A.toOver :=
   isTerminalTensorUnit.hom_ext _ _
 
-/-- The scheme morphism underlying `toTrivial A` is the structure morphism of `A`, after
-transporting its codomain to `Spec K`. -/
+/-- The scheme morphism underlying {lean}`toTrivial A` is the structure morphism of {lean}`A`, after
+transporting its codomain to $`\operatorname{Spec} K`. -/
 @[simp]
 lemma toSchemeHom_toTrivial (A : AbelianVariety K) :
     Hom.toSchemeHom (toTrivial A) ≫ eqToHom (trivial_toScheme K) = A.toOver.hom := by
@@ -192,14 +214,14 @@ lemma toSchemeHom_toTrivial (A : AbelianVariety K) :
   exact congrArg Over.Hom.left (toOverHom_toTrivial A)
 
 /-- The homomorphism from the trivial abelian variety to an abelian variety, namely the identity
-element of the group `trivial K ⟶ A`. Its underlying morphism over `Spec K` is the unit section
-of `A`. -/
+element of the group {lean}`trivial K ⟶ A`. Its underlying morphism over $`\operatorname{Spec} K` is
+the unit section of {lean}`A`. -/
 def fromTrivial (A : AbelianVariety K) : trivial K ⟶ A :=
   1
 
-/-- The identity element of `trivial K ⟶ A` is the unit section of `A`: it is
-`toUnit (trivial K).toOver ≫ η[A.toOver]`, and the first factor is an endomorphism of a terminal
-object, hence the identity. -/
+/-- The identity element of {lean}`trivial K ⟶ A` is the unit section of {lean}`A`: it is
+{lean}`toUnit (trivial K).toOver ≫ η[A.toOver]`, and the first factor is an endomorphism of a
+terminal object, hence the identity. -/
 @[simp]
 lemma toOverHom_fromTrivial (A : AbelianVariety K) :
     eqToHom (trivial_toOver K).symm ≫ Hom.toOverHom (fromTrivial A) = η[A.toOver] := by
@@ -207,8 +229,8 @@ lemma toOverHom_fromTrivial (A : AbelianVariety K) :
   congr 1
   exact (isTerminalTrivialToOver K).hom_ext _ _
 
-/-- The scheme morphism underlying `fromTrivial A` is the zero section of `A`, after transporting
-its domain from `Spec K`. -/
+/-- The scheme morphism underlying {lean}`fromTrivial A` is the zero section of {lean}`A`, after
+transporting its domain from $`\operatorname{Spec} K`. -/
 @[simp]
 lemma toSchemeHom_fromTrivial (A : AbelianVariety K) :
     eqToHom (trivial_toScheme K).symm ≫ Hom.toSchemeHom (fromTrivial A) =
@@ -219,17 +241,18 @@ lemma toSchemeHom_fromTrivial (A : AbelianVariety K) :
   exact congrArg Over.Hom.left (toOverHom_fromTrivial A)
 
 /-- The trivial abelian variety is terminal: the only homomorphism to it from an abelian variety
-over `K` is that variety's structure morphism to `Spec K`. -/
+over {lean}`K` is that variety's structure morphism to $`\operatorname{Spec} K`. -/
 def isTerminalTrivial (K : Type u) [Field K] : IsTerminal (trivial K) :=
   IsTerminal.ofUnique _
 
 /-- The trivial abelian variety is initial: the only homomorphism from it to an abelian variety
-over `K` is that variety's unit section, because a homomorphism of group schemes preserves the
+over {lean}`K` is that variety's unit section, because a homomorphism of group schemes preserves the
 unit and the unit of the trivial group scheme is the identity. -/
 def isInitialTrivial (K : Type u) [Field K] : IsInitial (trivial K) :=
   IsInitial.ofUnique _
 
-/-- The trivial abelian variety is a zero object of the category of abelian varieties over `K`. -/
+/-- The trivial abelian variety is a zero object of the category of abelian varieties over
+{lean}`K`. -/
 lemma isZeroTrivial (K : Type u) [Field K] : IsZero (trivial K) where
   unique_to A := nonempty_unique (trivial K ⟶ A)
   unique_from A := nonempty_unique (A ⟶ trivial K)
@@ -238,8 +261,8 @@ instance (K : Type u) [Field K] : HasZeroObject (AbelianVariety K) :=
   ⟨trivial K, isZeroTrivial K⟩
 
 /-- Factoring through the trivial abelian variety gives the identity element of the group of
-homomorphisms `A ⟶ B`: the zero object of the category and the neutral element of the pointwise
-group law agree. -/
+homomorphisms $`A \longrightarrow B`: the zero object of the category and the neutral element of the
+pointwise group law agree. -/
 @[simp]
 lemma toTrivial_comp_fromTrivial (A B : AbelianVariety K) :
     toTrivial A ≫ fromTrivial B = 1 :=
@@ -249,9 +272,10 @@ lemma toTrivial_comp_fromTrivial (A B : AbelianVariety K) :
 
 variable (K)
 
-/-- The scheme over `Spec L` underlying the base change of the trivial abelian variety is
-terminal, because pulling back along `Spec L ⟶ Spec K` is a right adjoint and so preserves the
-terminal object of `Over (Spec K)`. -/
+/-- The scheme over $`\operatorname{Spec} L` underlying the base change of the trivial abelian
+variety is terminal, because pulling back along
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K` is a right adjoint and so preserves
+the terminal object of {forward_lean}`Over (Spec K)`. -/
 private def isTerminalBaseChangeTrivialToOver (L : Type u) [Field L] [Algebra K L] :
     IsTerminal ((trivial K).baseChange L).toOver :=
   IsTerminal.ofIso
@@ -259,8 +283,8 @@ private def isTerminalBaseChangeTrivialToOver (L : Type u) [Field L] [Algebra K 
       (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap K L)))))
     (eqToIso (baseChange_toOver (trivial K) L).symm)
 
-/-- The base change of the trivial abelian variety along `K → L` is terminal in the category of
-abelian varieties over `L`. -/
+/-- The base change of the trivial abelian variety along $`K \to L` is terminal in the category of
+abelian varieties over {lean}`L`. -/
 def isTerminalBaseChangeTrivial (L : Type u) [Field L] [Algebra K L] :
     IsTerminal ((trivial K).baseChange L) :=
   IsTerminal.ofUniqueHom
@@ -270,14 +294,14 @@ def isTerminalBaseChangeTrivial (L : Type u) [Field L] [Algebra K L] :
     fun _ _ ↦ Hom.ext (congrArg Over.Hom.left
       ((isTerminalBaseChangeTrivialToOver K L).hom_ext _ _))
 
-/-- Base change along a field extension `K → L` carries the trivial abelian variety over `K` to
-the trivial abelian variety over `L`: both are terminal in the category of abelian varieties
-over `L`. -/
+/-- Base change along a field extension $`K \to L` carries the trivial abelian variety over
+{lean}`K` to the trivial abelian variety over {lean}`L`: both are terminal in the category of
+abelian varieties over {lean}`L`. -/
 def baseChangeTrivialIso (L : Type u) [Field L] [Algebra K L] :
     (trivial K).baseChange L ≅ trivial L :=
   (isTerminalBaseChangeTrivial K L).uniqueUpToIso (isTerminalTrivial L)
 
-/-- The base change of the trivial abelian variety still has dimension `0`. -/
+/-- The base change of the trivial abelian variety still has dimension $`0`. -/
 -- Not `@[simp]`: `baseChange_dim` already rewrites the left-hand side. It does not, however,
 -- prove this lemma: `baseChange_dim` computes no dimension, it only replaces the left-hand side
 -- by `topologicalKrullDim (pullback (trivial K).toOver.hom (Spec.map (algebraMap K L)))`, a goal

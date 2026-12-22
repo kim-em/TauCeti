@@ -7,47 +7,56 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Adic
 public import TauCeti.RingTheory.Huber.LocalizationTopology.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting induced morphisms over rational subsets
 
-Let `φ : (A, A⁺) → (B, B⁺)` be a morphism of Huber pairs with `Spa(B, B⁺)` sheafy, so that it
-induces a morphism of pre-adic spaces `Spa(φ) : Spa(B, B⁺) ⟶ Spa(A, A⁺)`. For a rational subset
-`R(T/s)` of `Spa(A, A⁺)`, its preimage under `Spa(φ)` is `R(φ(T)/φ(s))` (Wedhorn, Lemma 7.46(3)),
-which is again a rational subset when `φ` carries open ideals to ideals generating open ideals.
-By Wedhorn's Remark 8.8 the two rational subsets are then the adic spectra of `(A⟨T/s⟩, A_U⁺)` and
-`(B⟨φ(T)/φ(s)⟩, B_V⁺)`, and under these identifications the restriction of `Spa(φ)` over `R(T/s)`
-is the morphism induced by the base change `(A⟨T/s⟩, A_U⁺) → (B⟨φ(T)/φ(s)⟩, B_V⁺)` of `φ`
-(`TauCeti.Huber.PairOfDefinition.completionLocPairMap`).
+Let $`\varphi : (A, A^+) \to (B, B^+)` be a morphism of Huber pairs with
+$`\operatorname{Spa}(B, B^+)` sheafy, so that it induces a morphism of pre-adic spaces
+$`\operatorname{Spa}(\varphi) : \operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)`. For a
+rational subset $`R(T/s)` of $`\operatorname{Spa}(A, A^+)`, its preimage under
+$`\operatorname{Spa}(\varphi)` is $`R(\varphi(T)/\varphi(s))` (Wedhorn, Lemma 7.46(3)), which is
+again a rational subset when $`\varphi` carries open ideals to ideals generating open ideals. By
+Wedhorn's Remark 8.8 the two rational subsets are then the adic spectra of
+$`(A\langle T/s\rangle, A_U^+)` and $`(B\langle\varphi(T)/\varphi(s)\rangle, B_V^+)`, and under
+these identifications the restriction of $`\operatorname{Spa}(\varphi)` over $`R(T/s)` is the
+morphism induced by the base change
+$`(A\langle T/s\rangle, A_U^+) \to (B\langle\varphi(T)/\varphi(s)\rangle, B_V^+)` of $`\varphi`
+({name}`TauCeti.Huber.PairOfDefinition.completionLocPairMap`).
 
 The precise statement is that the square of pre-adic spaces
 
-```text
+```
 Spa(B⟨φ(T)/φ(s)⟩) ⟶ Spa(A⟨T/s⟩)
         ↓                  ↓
    Spa(B, B⁺)     ⟶   Spa(A, A⁺)
 ```
 
 induced by the square of Huber pairs commutes, and its vertical sides are open immersions onto
-`R(φ(T)/φ(s))` and `R(T/s)`. Every isomorphism-invariant property of morphisms therefore holds for
-the restriction `Spa(φ)⁻¹(R(T/s)) → R(T/s)` exactly when it holds for the morphism induced by the
-base change. This is how a property of morphisms stated through affinoid charts, such as being
-locally of finite type, is carried to smaller charts of the target.
+$`R(\varphi(T)/\varphi(s))` and $`R(T/s)`. Every isomorphism-invariant property of morphisms
+therefore holds for the restriction $`\operatorname{Spa}(\varphi)^{-1}(R(T/s)) \to R(T/s)` exactly
+when it holds for the morphism induced by the base change. This is how a property of morphisms
+stated through affinoid charts, such as being locally of finite type, is carried to smaller charts
+of the target.
 
-The vertical side over `A` is the morphism induced by `A → A⟨T/s⟩`, which needs the structure
-presheaf of `Spa(A⟨T/s⟩, A_U⁺)` to be a sheaf; that is the one sheaf condition on the target side.
+The vertical side over $`A` is the morphism induced by $`A \to A\langle T/s\rangle`, which needs the
+structure presheaf of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` to be a sheaf; that is the
+one sheaf condition on the target side.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_completionLocPairMap_comp`: the
-  square above commutes.
-* `TauCeti.ValuationSpectrum.prop_restrictPreimage_presentationLimitPreAdicSpaceComap_iff`: an
-  isomorphism-invariant property holds for the restriction of `Spa(φ)` over `R(T/s)` exactly when
-  it holds for the morphism induced by the base change of `φ`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_completionLocPairMap_comp`:
+  the square above commutes.
+* {forward}`TauCeti.ValuationSpectrum.prop_restrictPreimage_presentationLimitPreAdicSpaceComap_iff`:
+  an isomorphism-invariant property holds for the restriction of $`\operatorname{Spa}(\varphi)` over
+  $`R(T/s)` exactly when it holds for the morphism induced by the base change of $`\varphi`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Proposition and Definition 5.51, Lemma 7.46,
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Proposition and Definition 5.51, Lemma 7.46,
   Remark 8.8 and §8.1.
 -/
 
@@ -73,10 +82,11 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
   (L' : Type u) [CommRing L'] [Algebra B L'] [IsLocalization.Away (φ.toRingHom s) L']
 
 open scoped Classical in
-/-- **The square induced by a base change of rational localisations commutes**: the morphism
-`Spa(B⟨φ(T)/φ(s)⟩, B_V⁺) ⟶ Spa(A⟨T/s⟩, A_U⁺)` induced by the base change of `φ`, followed by the
-morphism induced by `A → A⟨T/s⟩`, is the morphism induced by `B → B⟨φ(T)/φ(s)⟩` followed by
-`Spa(φ)`. -/
+/-- *The square induced by a base change of rational localisations commutes*: the morphism
+$`\operatorname{Spa}(B\langle\varphi(T)/\varphi(s)\rangle, B_V^+) \to \operatorname{Spa}(A\langle T/s\rangle, A_U^+)`
+induced by the base change of {lean}`φ`, followed by the morphism induced by
+$`A \to A\langle T/s\rangle`, is the morphism induced by
+$`B \to B\langle\varphi(T)/\varphi(s)\rangle` followed by $`\operatorname{Spa}(\varphi)`. -/
 theorem presentationLimitPreAdicSpaceComap_completionLocPairMap_comp
     (hden' : P'.HasDenominatorPower (T.image φ.toRingHom) (φ.toRingHom s) L')
     (hsheafU : letI := P.locUniformSpace T s L hden
@@ -167,15 +177,19 @@ theorem presentationLimitPreAdicSpaceComap_completionLocPairMap_comp
     completionLocPairMap_comp_toCompletionLocHom]
 
 open scoped Classical in
-/-- **Restricting an induced morphism over a rational subset is inducing the base change.** Let
-`φ : (A, A⁺) → (B, B⁺)` induce `Spa(φ) : Spa(B, B⁺) ⟶ Spa(A, A⁺)`, let `T` span an open ideal of
-`A`, and let the structure presheaf of `Spa(A⟨T/s⟩, A_U⁺)` be a sheaf. Then an
-isomorphism-invariant property of morphisms of pre-adic spaces holds for the restriction
-`Spa(φ)⁻¹(R(T/s)) → R(T/s)` exactly when it holds for the morphism
-`Spa(B⟨φ(T)/φ(s)⟩, B_V⁺) ⟶ Spa(A⟨T/s⟩, A_U⁺)` induced by the base change of `φ`.
+/-- *Restricting an induced morphism over a rational subset is inducing the base change.* Let
+$`\varphi : (A, A^+) \to (B, B^+)` induce
+$`\operatorname{Spa}(\varphi) : \operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)`, let
+{lean}`T` span an open ideal of {lean}`A`, and let the structure presheaf of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` be a sheaf. Then an isomorphism-invariant property
+of morphisms of pre-adic spaces holds for the restriction
+$`\operatorname{Spa}(\varphi)^{-1}(R(T/s)) \to R(T/s)` exactly when it holds for the morphism
+$`\operatorname{Spa}(B\langle\varphi(T)/\varphi(s)\rangle, B_V^+) \to \operatorname{Spa}(A\langle T/s\rangle, A_U^+)`
+induced by the base change of {lean}`φ`.
 
-The structure presheaf of `Spa(B⟨φ(T)/φ(s)⟩, B_V⁺)` is a sheaf because that of `Spa(B, B⁺)` is
-(`isSheaf_presentationLimitPresheaf_completionLocalization`). -/
+The structure presheaf of $`\operatorname{Spa}(B\langle\varphi(T)/\varphi(s)\rangle, B_V^+)` is a
+sheaf because that of $`\operatorname{Spa}(B, B^+)` is
+({name}`isSheaf_presentationLimitPresheaf_completionLocalization`). -/
 theorem prop_restrictPreimage_presentationLimitPreAdicSpaceComap_iff
     (MP : MorphismProperty PreAdicSpace.{u}) [MP.RespectsIso]
     (hden' : P'.HasDenominatorPower (T.image φ.toRingHom) (φ.toRingHom s) L')

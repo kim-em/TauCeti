@@ -12,36 +12,48 @@ public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Pair.Basic
 
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProperty.Pair
 import TauCeti.RingTheory.Huber.LocalizationTopology.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Completed presentations via `{1} / 1`
+# Completed presentations via $`\{1\} / 1`
 
-This module packages the `{1} / 1` completion of a sheafy presentation `(P, S)` into the
-`CompleteAffinoidOpen` API (`PreAdicSpace.Affinoid.Complete.Open`), and uses it to replace the
-target of any chart-local morphism of adic spaces with a complete Hausdorff affinoid chart:
+This module packages the $`\{1\} / 1` completion of a sheafy presentation $`(P, S)` into the
+{forward_lean (ns := TauCeti.PreAdicSpace.CompleteAffinoidOpen)}`CompleteAffinoidOpen` API
+({module}`TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Complete.Open`), and uses it to
+replace the target of any chart-local morphism of adic spaces with a complete Hausdorff affinoid
+chart:
 
-* `CompleteAffinoidOpen.ofCompletion` and `toCompletionHom`: complete Hausdorff affinoid chart
-  isomorphic to `Spa(A, A⁺)`, with `existsUnique_pairHom_comp_toCompletionHom` and
-  `isTopologicallyFiniteType_toCompletionHom`.
-* `CompleteAffinoidOpen.ofCompletionMap`: functorial `{1} / 1` completion of `φ : S → T`, with
-  `pairComap_ofCompletionMap_comp_hom` and `isTopologicallyFiniteType_ofCompletionMap`.
-* `TauCeti.AdicSpace.exists_complete_chart_of_chartLocally`: when `Q` cancels on the right into
-  complete Hausdorff Huber pairs, every point of the source of a chart-locally `Q` morphism of adic
-  spaces admits an affinoid chart in which both the target and source rings are complete and
+* {forward (full := TauCeti.PreAdicSpace.CompleteAffinoidOpen.ofCompletion)}`CompleteAffinoidOpen.ofCompletion`
+  and
+  {forward (full := TauCeti.PreAdicSpace.CompleteAffinoidOpen.toCompletionHom)}`toCompletionHom`:
+  complete Hausdorff affinoid chart isomorphic to $`\operatorname{Spa}(A, A^+)`, with
+  {forward (full := TauCeti.PreAdicSpace.CompleteAffinoidOpen.existsUnique_pairHom_comp_toCompletionHom)}`existsUnique_pairHom_comp_toCompletionHom`
+  and
+  {forward (full := TauCeti.PreAdicSpace.CompleteAffinoidOpen.isTopologicallyFiniteType_toCompletionHom)}`isTopologicallyFiniteType_toCompletionHom`.
+* {forward (full := TauCeti.PreAdicSpace.CompleteAffinoidOpen.ofCompletionMap)}`CompleteAffinoidOpen.ofCompletionMap`:
+  functorial $`\{1\} / 1` completion of $`\varphi : S \to T`, with
+  {forward (full := TauCeti.PreAdicSpace.CompleteAffinoidOpen.pairComap_ofCompletionMap_comp_hom)}`pairComap_ofCompletionMap_comp_hom`
+  and
+  {forward (full := TauCeti.PreAdicSpace.CompleteAffinoidOpen.isTopologicallyFiniteType_ofCompletionMap)}`isTopologicallyFiniteType_ofCompletionMap`.
+* {forward}`TauCeti.AdicSpace.exists_complete_chart_of_chartLocally`: when $`Q` cancels on the right
+  into complete Hausdorff Huber pairs, every point of the source of a chart-locally $`Q` morphism of
+  adic spaces admits an affinoid chart in which both the target and source rings are complete and
   Hausdorff.
-* `TauCeti.AdicSpace.exists_complete_openImmersion_chart_of_chartLocally` and
-  `TauCeti.PreAdicSpace.chartLocally_of_forall_openImmersion_sq`: chart-local morphisms are
+* {forward}`TauCeti.AdicSpace.exists_complete_openImmersion_chart_of_chartLocally` and
+  {forward}`TauCeti.PreAdicSpace.chartLocally_of_forall_openImmersion_sq`: chart-local morphisms are
   described by squares of complete affinoid open immersions.
-* `TauCeti.AdicSpace.exists_openImmersion_over_rationalLocalization_of_chartLocally` and
-  `TauCeti.AdicSpace.chartLocally_comp`: when `Q` is stable under composition, holds for rational
-  localisations and cancels on the right, chart-locally `Q` morphisms of adic spaces admit charts
-  over rational localisations of any target chart and are stable under composition.
+* {forward}`TauCeti.AdicSpace.exists_openImmersion_over_rationalLocalization_of_chartLocally` and
+  {forward}`TauCeti.AdicSpace.chartLocally_comp`: when $`Q` is stable under composition, holds for
+  rational localisations and cancels on the right, chart-locally $`Q` morphisms of adic spaces admit
+  charts over rational localisations of any target chart and are stable under composition.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2–§3.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remarks 8.4 and 8.8, and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remarks 8.4 and 8.8, and
   Definition 8.48.
 -/
 
@@ -62,23 +74,26 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
   (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa S.plus))
     (presentationLimitPresheaf P S.plus))
 
-/-- Complete Hausdorff affinoid open `Spa(A⟨{1}/1⟩, A⟨{1}/1⟩⁺) ⟶ Spa(A, A⁺)` obtained by completing
-a sheafy presentation `(P, S)` via the trivial rational localisation `R({1} / 1)`. -/
+/-- Complete Hausdorff affinoid open
+$`\operatorname{Spa}(A\langle \{1\}/1\rangle, A\langle \{1\}/1\rangle^+) \longrightarrow \operatorname{Spa}(A, A^+)`
+obtained by completing a sheafy presentation $`(P, S)` via the trivial rational localisation
+$`R(\{1\} / 1)`. -/
 @[expose] noncomputable def ofCompletion : CompleteAffinoidOpen (presentationLimitPreAdicSpace
     P S.plus S.isRingOfIntegralElements.isPowerBounded_of_mem hP) :=
   ofRationalLocalization P hP hsheaf (𝟙 _) ({1} : Finset A) 1 (by simp)
 
-/-- Canonical Huber-pair morphism `S → (ofCompletion P hP hsheaf).pair` from a sheafy
-presentation into its `{1} / 1` completion. -/
+/-- Canonical Huber-pair morphism {lean}`Pair.Hom S (ofCompletion P hP hsheaf).pair` from a sheafy
+presentation into its $`\{1\} / 1` completion. -/
 noncomputable def toCompletionHom : Pair.Hom S (ofCompletion P hP hsheaf).pair :=
   toRationalLocalizationHom P hP hsheaf (𝟙 _) ({1} : Finset A) 1 (by simp)
 
-/-- Unfolding lemma for `CompleteAffinoidOpen.toCompletionHom`. -/
+/-- Unfolding lemma for {name}`CompleteAffinoidOpen.toCompletionHom`. -/
 theorem toCompletionHom_def : toCompletionHom P hP hsheaf =
     toRationalLocalizationHom P hP hsheaf (𝟙 _) ({1} : Finset A) 1 (by simp) := by
   unfold toCompletionHom; rfl
 
-/-- The structure morphism of `ofCompletion` is the morphism induced by `toCompletionHom`. -/
+/-- The structure morphism of {name}`ofCompletion` is the morphism induced by
+{name}`toCompletionHom`. -/
 @[reassoc] theorem ofCompletion_hom : (ofCompletion P hP hsheaf).hom =
     presentationLimitPreAdicSpacePairComap P (ofCompletion P hP hsheaf).pairOfDefinition hP
       (ofCompletion P hP hsheaf).le_plus (ofCompletion P hP hsheaf).isSheaf
@@ -86,7 +101,7 @@ theorem toCompletionHom_def : toCompletionHom P hP hsheaf =
   unfold ofCompletion toCompletionHom
   rw [ofRationalLocalization_hom, Category.comp_id, toRationalLocalizationComap_def]
 
-/-- The structure morphism of `ofCompletion` is an isomorphism of pre-adic spaces. -/
+/-- The structure morphism of {name}`ofCompletion` is an isomorphism of pre-adic spaces. -/
 instance isIso_ofCompletion_hom : IsIso (ofCompletion P hP hsheaf).hom := by
   let L := Localization.Away (1 : A)
   have hden := P.hasDenominatorPower_of_isOpen_span ({1} : Finset A) 1 L (by simp)
@@ -103,8 +118,8 @@ instance isIso_ofCompletion_hom : IsIso (ofCompletion P hP hsheaf).hom := by
       toRationalLocalizationHom_def]; rfl
   exact hhom ▸ (inferInstance : IsIso e.hom)
 
-/-- Universal property of the `{1} / 1` completion for morphisms into complete separated Huber
-pairs: every `φ : S → T` factors uniquely through `toCompletionHom`. -/
+/-- Universal property of the $`\{1\} / 1` completion for morphisms into complete separated Huber
+pairs: every $`\varphi : S \to T` factors uniquely through {name}`toCompletionHom`. -/
 theorem existsUnique_pairHom_comp_toCompletionHom
     {B : Type u} [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
     [IsHuberRing B] [CompleteSpace B] [T0Space B] {T : Pair B} (φ : Pair.Hom S T) :
@@ -121,7 +136,7 @@ theorem existsUnique_pairHom_comp_toCompletionHom
       rw [Set.mem_preimage, rationalSubset_singleton_one]
       exact (φ.spaComap w).property
 
-/-- The canonical completion morphism `toCompletionHom` is topologically of finite type. -/
+/-- The canonical completion morphism {name}`toCompletionHom` is topologically of finite type. -/
 theorem isTopologicallyFiniteType_toCompletionHom :
     (toCompletionHom P hP hsheaf).IsTopologicallyFiniteType :=
   isTopologicallyFiniteType_toRationalLocalizationHom P hP hsheaf (𝟙 _) ({1} : Finset A) 1 (by simp)
@@ -138,8 +153,8 @@ variable {A B : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] 
     (presentationLimitPresheaf P' T.plus))
 
 /-- Canonical morphism of completed Huber pairs
-`(ofCompletion P hP hsheafA).pair → (ofCompletion P' hP' hsheafB).pair` induced by a Huber-pair
-morphism `φ : S → T` via `{1} / 1` rational base change. -/
+{lean}`Pair.Hom (ofCompletion P hP hsheafA).pair (ofCompletion P' hP' hsheafB).pair` induced by a
+Huber-pair morphism $`\varphi : S \to T` via $`\{1\} / 1` rational base change. -/
 noncomputable def ofCompletionMap (φ : Pair.Hom S T) :
     Pair.Hom (ofCompletion P hP hsheafA).pair (ofCompletion P' hP' hsheafB).pair :=
   P.completionLocPairMap S hP ({1} : Finset A) 1 (Localization.Away (1 : A))
@@ -147,8 +162,8 @@ noncomputable def ofCompletionMap (φ : Pair.Hom S T) :
     (Localization.Away (1 : B)) (P'.hasDenominatorPower_of_isOpen_span _ 1 _ (by simp))
     (map_one φ.toRingHom) (by simp)
 
-/-- Naturality of `toCompletionHom` with respect to `ofCompletionMap` at the level of Huber
-pairs. -/
+/-- Naturality of {name}`toCompletionHom` with respect to {name}`ofCompletionMap` at the level of
+Huber pairs. -/
 theorem ofCompletionMap_comp_toCompletionHom (φ : Pair.Hom S T) :
     (ofCompletionMap P hP hsheafA P' hP' hsheafB φ).comp (toCompletionHom P hP hsheafA) =
       (toCompletionHom P' hP' hsheafB).comp φ := by
@@ -158,8 +173,9 @@ theorem ofCompletionMap_comp_toCompletionHom (φ : Pair.Hom S T) :
     ({1} : Finset B) 1 (Localization.Away (1 : B))
     (P'.hasDenominatorPower_of_isOpen_span _ 1 _ (by simp)) (map_one φ.toRingHom) (by simp)
 
-/-- **Commuting completion square**: `pairComap` of `ofCompletionMap` intertwines the completion
-isomorphisms `(ofCompletion ...).hom` with `presentationLimitPreAdicSpacePairComap`. -/
+/-- *Commuting completion square*: {name}`pairComap` of {name}`ofCompletionMap` intertwines the
+completion isomorphisms {name (full := TauCeti.PreAdicSpace.CompleteAffinoidOpen.hom)}`hom` of
+{name}`ofCompletion` with {name}`presentationLimitPreAdicSpacePairComap`. -/
 @[reassoc] theorem pairComap_ofCompletionMap_comp_hom (φ : Pair.Hom S T) :
     (ofCompletion P hP hsheafA).pairComap (ofCompletion P' hP' hsheafB)
         (ofCompletionMap P hP hsheafA P' hP' hsheafB φ) ≫ (ofCompletion P hP hsheafA).hom =
@@ -169,7 +185,7 @@ isomorphisms `(ofCompletion ...).hom` with `presentationLimitPreAdicSpacePairCom
     ← presentationLimitPreAdicSpacePairComap_comp, ← presentationLimitPreAdicSpacePairComap_comp,
     ofCompletionMap_comp_toCompletionHom]
 
-/-- `ofCompletionMap` preserves `Pair.Hom.IsTopologicallyFiniteType`. -/
+/-- {name}`ofCompletionMap` preserves {name}`Pair.Hom.IsTopologicallyFiniteType`. -/
 theorem isTopologicallyFiniteType_ofCompletionMap (φ : Pair.Hom S T)
     (hφ : φ.IsTopologicallyFiniteType) :
     (ofCompletionMap P hP hsheafA P' hP' hsheafB φ).IsTopologicallyFiniteType :=
@@ -186,13 +202,14 @@ open Huber PairOfDefinition PreAdicSpace ValuationSpectrum
 
 universe u
 
-/-- **Complete Hausdorff charts for chart-local morphisms of adic spaces**: if `Q` is a property of
+/-- *Complete Hausdorff charts for chart-local morphisms of adic spaces*: if $`Q` is a property of
 morphisms of Huber pairs that cancels on the right along morphisms topologically of finite type
-(`ιA.IsTopologicallyFiniteType → Q (φ₁.comp ιA) → Q φ₁`) whenever `S₁` and `T` are complete
-Hausdorff Huber pairs, then every point `x` of the source of a morphism `f : X ⟶ Y` of adic spaces
-satisfying `chartLocally Q f.hom` admits an affinoid chart `(U, V)` around `x` in which both the
-target ring `A` and the source ring `B` are complete and Hausdorff and the inducing Huber pair
-morphism satisfies `Q`. -/
+($`\iota_A \text{ topologically of finite type} \to Q(\varphi_1 \circ \iota_A) \to Q(\varphi_1)`)
+whenever $`S_1` and $`T` are complete Hausdorff Huber pairs, then every point {lean}`x` of the
+source of a morphism $`f : X \longrightarrow Y` of adic spaces satisfying
+{lean}`chartLocally Q f.hom` admits an affinoid chart $`(U, V)` around {lean}`x` in which both the
+target ring $`A` and the source ring $`B` are complete and Hausdorff and the inducing Huber pair
+morphism satisfies $`Q`. -/
 theorem exists_complete_chart_of_chartLocally
     (Q : ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
       {B : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
@@ -270,10 +287,11 @@ open Huber ValuationSpectrum
 
 universe u
 
-/-- **Open-immersion chart criterion for `chartLocally`**: a morphism `f : X ⟶ Y` of pre-adic
-spaces is chart-locally `Q` if every point `x` of `X` lies in a complete affinoid open immersion
-`CX` mapped by `f` into a complete affinoid open immersion `CY`, over which `f` is induced by a
-morphism of Huber pairs `CY.pair → CX.pair` satisfying `Q`. -/
+/-- *Open-immersion chart criterion for {name}`chartLocally`*: a morphism $`f : X \longrightarrow Y`
+of pre-adic spaces is chart-locally $`Q` if every point {lean}`x` of {lean}`X` lies in a complete
+affinoid open immersion $`CX` mapped by {lean}`f` into a complete affinoid open immersion $`CY`,
+over which {lean}`f` is induced by a morphism of Huber pairs from the pair of $`CY` to the pair of
+$`CX` satisfying $`Q`. -/
 theorem chartLocally_of_forall_openImmersion_sq
     {Q : ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
       {B : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
@@ -318,11 +336,12 @@ variable (Q : ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalR
   [IsHuberRing A] {B : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
   [IsHuberRing B] {S : Pair A} {T : Pair B}, Pair.Hom S T → Prop)
 
-/-- **Open-immersion charts of chart-local morphisms of adic spaces**: if `Q` cancels on the right
-as in `TauCeti.AdicSpace.exists_complete_chart_of_chartLocally`, then every point `x` of the source
-of a chart-locally `Q` morphism `f : X ⟶ Y` lies in a complete affinoid open immersion `CX` mapped
-by `f` into a complete affinoid open immersion `CY`, over which `f` is induced by a morphism of
-Huber pairs `CY.pair → CX.pair` satisfying `Q`. -/
+/-- *Open-immersion charts of chart-local morphisms of adic spaces*: if $`Q` cancels on the right as
+in {name}`TauCeti.AdicSpace.exists_complete_chart_of_chartLocally`, then every point {lean}`x` of
+the source of a chart-locally $`Q` morphism $`f : X \longrightarrow Y` lies in a complete affinoid
+open immersion $`CX` mapped by {lean}`f` into a complete affinoid open immersion $`CY`, over which
+{lean}`f` is induced by a morphism of Huber pairs from the pair of $`CY` to the pair of $`CX`
+satisfying $`Q`. -/
 theorem exists_complete_openImmersion_chart_of_chartLocally
     (hQ : ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
       {S : Pair A}
@@ -358,13 +377,14 @@ variable {Q}
     [IsHuberRing C] {U : Pair C} {α : Pair.Hom S T} {β : Pair.Hom T U}, Q (β.comp α) → Q β)
 include hQcomp hQloc hQc
 
-/-- **Chart refinement over a prescribed target chart**: let `Q` be stable under composition,
+/-- *Chart refinement over a prescribed target chart*: let $`Q` be stable under composition,
 satisfied by the canonical maps to rational localisations of complete affinoid charts, and
-cancelling on the right into complete Hausdorff Huber pairs. Given a chart-locally `Q` morphism
-`f : X ⟶ Y` of adic spaces, a complete affinoid open `CY` of `Y` and a point `x` of `X` with
-`f(x)` the image of `a₀ ∈ CY.space`, there are a rational localisation `CY₁` of `CY` containing
-`a₀` and a complete affinoid open `CX` of `X` containing `x` over which `f` is induced by a
-morphism of Huber pairs `CY₁.pair → CX.pair` satisfying `Q`. -/
+cancelling on the right into complete Hausdorff Huber pairs. Given a chart-locally $`Q` morphism
+$`f : X \longrightarrow Y` of adic spaces, a complete affinoid open {lean}`CY` of {lean}`Y` and a
+point {lean}`x` of {lean}`X` with $`f(x)` the image of {lean}`(a₀ : CY.space)`, there are a rational
+localisation $`CY_1` of {lean}`CY` containing {lean}`a₀` and a complete affinoid open $`CX` of
+{lean}`X` containing {lean}`x` over which {lean}`f` is induced by a morphism of Huber pairs
+from the pair of $`CY_1` to the pair of $`CX` satisfying $`Q`. -/
 theorem exists_openImmersion_over_rationalLocalization_of_chartLocally {X Y : AdicSpace.{u}}
     {f : X ⟶ Y} (hf : chartLocally Q f.hom) (CY : CompleteAffinoidOpen Y.obj) (x : X.obj)
     {a₀ : CY.space} (ha₀ : CY.hom.base a₀ = f.hom.base x) : ∃ (TA : Finset CY.Ring) (sA : CY.Ring)
@@ -385,10 +405,10 @@ theorem exists_openImmersion_over_rationalLocalization_of_chartLocally {X Y : Ad
   exact ⟨TA, sA, hTA, ha₀R, CX₀.rationalLocalization TC sC hTC, β,
     hQc (hβα ▸ hQcomp hφ' (hQloc CX₀ TC sC hTC)), c₁, hc₁, hsq⟩
 
-/-- **Composition of chart-local morphisms of adic spaces**: if `Q` is stable under composition,
-satisfied by the canonical maps to rational localisations of complete affinoid charts, and
-cancels on the right into complete Hausdorff Huber pairs, then the composite of chart-locally `Q`
-morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of adic spaces is chart-locally `Q`. -/
+/-- *Composition of chart-local morphisms of adic spaces*: if $`Q` is stable under composition,
+satisfied by the canonical maps to rational localisations of complete affinoid charts, and cancels
+on the right into complete Hausdorff Huber pairs, then the composite of chart-locally $`Q` morphisms
+$`f : X \longrightarrow Y` and $`g : Y \longrightarrow Z` of adic spaces is chart-locally $`Q`. -/
 theorem chartLocally_comp {X Y Z : AdicSpace.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
     (hf : chartLocally Q f.hom) (hg : chartLocally Q g.hom) : chartLocally Q (f ≫ g).hom := by
   refine chartLocally_of_forall_openImmersion_sq fun x ↦ ?_

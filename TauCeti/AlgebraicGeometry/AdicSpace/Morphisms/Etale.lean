@@ -11,46 +11,58 @@ import TauCeti.AlgebraicGeometry.AdicSpace.Affinoid.QuotientSquare
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.GlueMorphisms
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyOfFiniteType.Local
 import TauCeti.RingTheory.Huber.ModuleTopology.FiniteEtale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale morphisms of analytic adic spaces
 
-A morphism `f : Y ⟶ X` of analytic adic spaces is *étale* in the local-factorization sense of
-Kedlaya–Liu and Scholze (`TauCeti.AdicSpace.IsEtaleLocalDescription`) when `X` and `Y` are analytic
-and every point of `Y` has an open neighbourhood `U` over which `f` factors as an open immersion
-`j : U ⟶ W`, followed by a finite étale morphism `g : W ⟶ V`, followed by an open immersion
-`i : V ⟶ X`. Neither locally noetherian hypotheses nor separatedness are imposed; the name
-`IsEtaleLocalDescription` distinguishes this notion from Huber's infinitesimal criterion on locally
-noetherian spaces.
+A morphism $`f : Y \longrightarrow X` of analytic adic spaces is _étale_ in the local-factorization
+sense of Kedlaya–Liu and Scholze ({forward}`TauCeti.AdicSpace.IsEtaleLocalDescription`) when $`X`
+and $`Y` are analytic and every point of $`Y` has an open neighbourhood
+{forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.AffinoidFactorization.U)}`U` over which
+$`f` factors as an open immersion $`j : U \longrightarrow W`, followed by a finite étale morphism
+$`g : W \longrightarrow V`, followed by an open immersion $`i : V \longrightarrow X`. Neither
+locally noetherian hypotheses nor separatedness are imposed; the name
+{forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription)}`IsEtaleLocalDescription` distinguishes
+this notion from Huber's infinitesimal criterion on locally noetherian spaces.
 
 ## Main definitions and results
 
-* `TauCeti.AdicSpace.IsEtaleLocalDescription`, `IsEtaleLocalDescription.of_isFiniteEtale`,
-  `IsEtaleLocalDescription.of_isOpenImmersion` (into analytic targets), and characterizations of
-  `𝟙 X`, isomorphisms, and empty sources.
-* `IsEtaleLocalDescription.respectsIso`, `IsEtaleLocalDescription.isOpenImmersion_comp`,
-  `IsEtaleLocalDescription.comp_isOpenImmersion` (into analytic targets), source locality
-  (`isEtaleLocalDescription_iff_of_jointly_surjective`,
-  `isEtaleLocalDescription_iff_of_iSup_eq_top_source`, into analytic targets), and target-cover
-  descent (`IsEtaleLocalDescription.of_iSup_eq_top`).
-* `IsEtaleLocalDescription.AffinoidFactorization` and
-  `IsEtaleLocalDescription.exists_affinoid_factorization`: refinement of the middle finite étale
-  factor to complete Hausdorff Tate affinoid charts via `comapOfPair`.
-* `IsEtaleLocalDescription.locallyOfFiniteType`,
-  `IsEtaleLocalDescription.isLocallyNoetherianAnalytic_source`.
-* `IsEtaleLocalDescription.eq_of_sqZero_quotient`,
-  `IsEtaleLocalDescription.exists_of_sqZero_quotient`,
-  `IsEtaleLocalDescription.existsUnique_of_sqZero_quotient`: unique infinitesimal lifting along
-  square-zero quotients (`I ^ 2 = ⊥`) of sheafy Huber pairs `(C, R)` with sheafy quotient pair
-  `R.quotient I`.
+* {forward}`TauCeti.AdicSpace.IsEtaleLocalDescription`,
+  {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.of_isFiniteEtale)}`IsEtaleLocalDescription.of_isFiniteEtale`,
+  {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.of_isOpenImmersion)}`IsEtaleLocalDescription.of_isOpenImmersion`
+  (into analytic targets), and characterizations of the identity morphism $`\mathbb{1}_X`,
+  isomorphisms, and empty sources.
+* {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.respectsIso)}`IsEtaleLocalDescription.respectsIso`,
+  {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.isOpenImmersion_comp)}`IsEtaleLocalDescription.isOpenImmersion_comp`,
+  {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.comp_isOpenImmersion)}`IsEtaleLocalDescription.comp_isOpenImmersion`
+  (into analytic targets), source locality
+  ({forward (full := TauCeti.AdicSpace.isEtaleLocalDescription_iff_of_jointly_surjective)}`isEtaleLocalDescription_iff_of_jointly_surjective`,
+  {forward (full := TauCeti.AdicSpace.isEtaleLocalDescription_iff_of_iSup_eq_top_source)}`isEtaleLocalDescription_iff_of_iSup_eq_top_source`,
+  into analytic targets), and target-cover descent
+  ({forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.of_iSup_eq_top)}`IsEtaleLocalDescription.of_iSup_eq_top`).
+* {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.AffinoidFactorization)}`IsEtaleLocalDescription.AffinoidFactorization`
+  and
+  {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.exists_affinoid_factorization)}`IsEtaleLocalDescription.exists_affinoid_factorization`:
+  refinement of the middle finite étale factor to complete Hausdorff Tate affinoid charts via
+  {name (full := TauCeti.AdicSpace.comapOfPair)}`comapOfPair`.
+* {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.locallyOfFiniteType)}`IsEtaleLocalDescription.locallyOfFiniteType`,
+  {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.isLocallyNoetherianAnalytic_source)}`IsEtaleLocalDescription.isLocallyNoetherianAnalytic_source`.
+* {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.eq_of_sqZero_quotient)}`IsEtaleLocalDescription.eq_of_sqZero_quotient`,
+  {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.exists_of_sqZero_quotient)}`IsEtaleLocalDescription.exists_of_sqZero_quotient`,
+  {forward (full := TauCeti.AdicSpace.IsEtaleLocalDescription.existsUnique_of_sqZero_quotient)}`IsEtaleLocalDescription.existsUnique_of_sqZero_quotient`:
+  unique infinitesimal lifting along square-zero quotients ($`I^2 = \bot`) of sheafy Huber pairs
+  $`(C, R)` with sheafy quotient pair $`\operatorname{quotient}(R, I)`.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §8.2, Definition 8.2.16.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §7, Definition 7.1(iii).
-* P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343, §6, Definition 6.2(ii).
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of Mathematics
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §7, Definition 7.1(iii).
+* P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343, §6, Definition 6.2(ii).
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of Mathematics
   E30 (1996), §1.6–1.7.
 -/
 
@@ -68,11 +80,13 @@ variable {X Y Z : AdicSpace.{u}}
 
 /-! ### Definition and basic constructors -/
 
-/-- **Étale morphisms of analytic adic spaces** (Kedlaya–Liu I, Definition 8.2.16; Scholze,
-*Étale cohomology of diamonds*, Definition 6.2(ii)): a morphism `f : Y ⟶ X` in `AdicSpace` satisfies
-`IsEtaleLocalDescription` when `X` and `Y` are analytic and every point `y` of `Y` lies in the image
-of an open immersion `u : U ⟶ Y` such that `u ≫ f` factors as `j ≫ g ≫ i` for open immersions
-`j : U ⟶ W` and `i : V ⟶ X` and a finite étale morphism `g : W ⟶ V`. -/
+/-- *Étale morphisms of analytic adic spaces* (Kedlaya–Liu I, Definition 8.2.16; Scholze, _Étale
+cohomology of diamonds_, Definition 6.2(ii)): a morphism $`f : Y \longrightarrow X` in
+{name}`AdicSpace` satisfies {name}`IsEtaleLocalDescription` when {lean}`X` and {lean}`Y` are
+analytic and every point $`y` of {lean}`Y` lies in the image of an open immersion
+$`u : U \longrightarrow Y` such that $`u \gg f` factors as $`j \gg g \gg i` for open immersions
+$`j : U \longrightarrow W` and $`i : V \longrightarrow X` and a finite étale morphism
+$`g : W \longrightarrow V`. -/
 def IsEtaleLocalDescription : MorphismProperty AdicSpace.{u} := fun Y X f ↦
   X.IsAnalytic ∧ Y.IsAnalytic ∧ ∀ y : Y.obj,
     ∃ (U V W : AdicSpace.{u}) (u : U ⟶ Y) (i : V ⟶ X) (j : U ⟶ W) (g : W ⟶ V),
@@ -80,7 +94,7 @@ def IsEtaleLocalDescription : MorphismProperty AdicSpace.{u} := fun Y X f ↦
         PreAdicSpace.IsOpenImmersion i.hom ∧ PreAdicSpace.IsOpenImmersion j.hom ∧
         IsFiniteEtale g ∧ u ≫ f = j ≫ g ≫ i
 
-/-- Unfolding lemma for `TauCeti.AdicSpace.IsEtaleLocalDescription`. -/
+/-- Unfolding lemma for {name}`TauCeti.AdicSpace.IsEtaleLocalDescription`. -/
 theorem isEtaleLocalDescription_iff (f : Y ⟶ X) : IsEtaleLocalDescription f ↔
     X.IsAnalytic ∧ Y.IsAnalytic ∧ ∀ y : Y.obj,
       ∃ (U V W : AdicSpace.{u}) (u : U ⟶ Y) (i : V ⟶ X) (j : U ⟶ W) (g : W ⟶ V),
@@ -96,53 +110,54 @@ theorem IsEtaleLocalDescription.isAnalytic_target {f : Y ⟶ X} (hf : IsEtaleLoc
 theorem IsEtaleLocalDescription.isAnalytic_source {f : Y ⟶ X} (hf : IsEtaleLocalDescription f) :
     Y.IsAnalytic := hf.2.1
 
-/-- **Every finite étale morphism is étale.** -/
+/-- *Every finite étale morphism is étale.* -/
 theorem IsEtaleLocalDescription.of_isFiniteEtale {f : Y ⟶ X} (hf : IsFiniteEtale f) :
     IsEtaleLocalDescription f :=
   ⟨hf.isAnalytic_target, hf.isAnalytic_source, fun y ↦
     ⟨Y, X, Y, 𝟙 Y, 𝟙 X, 𝟙 Y, f, inferInstance, ⟨y, rfl⟩, inferInstance, inferInstance, hf, by simp⟩⟩
 
-/-- **Every open immersion into an analytic adic space is étale.** -/
+/-- *Every open immersion into an analytic adic space is étale.* -/
 theorem IsEtaleLocalDescription.of_isOpenImmersion (f : Y ⟶ X)
     [PreAdicSpace.IsOpenImmersion f.hom] (hX : X.IsAnalytic) : IsEtaleLocalDescription f :=
   ⟨hX, hX.of_isOpenImmersion f, fun y ↦ ⟨Y, X, X, 𝟙 Y, 𝟙 X, f, 𝟙 X, inferInstance, ⟨y, rfl⟩,
     inferInstance, inferInstance, isFiniteEtale_id hX, by simp⟩⟩
 
-/-- **An open immersion in `AdicSpace` is étale if and only if its target is analytic.** -/
+/-- *An open immersion in {name}`AdicSpace` is étale if and only if its target is analytic.* -/
 theorem isEtaleLocalDescription_iff_of_isOpenImmersion (f : Y ⟶ X)
     [PreAdicSpace.IsOpenImmersion f.hom] : IsEtaleLocalDescription f ↔ X.IsAnalytic :=
   ⟨IsEtaleLocalDescription.isAnalytic_target, IsEtaleLocalDescription.of_isOpenImmersion f⟩
 
-/-- **The identity of an analytic adic space is étale.** -/
+/-- *The identity of an analytic adic space is étale.* -/
 theorem IsEtaleLocalDescription.id {X : AdicSpace.{u}} (hX : X.IsAnalytic) :
     IsEtaleLocalDescription (𝟙 X) := .of_isFiniteEtale (isFiniteEtale_id hX)
 
-/-- **The identity of an adic space `X` is étale if and only if `X` is analytic.** -/
+/-- *The identity of an adic space {lean}`X` is étale if and only if {lean}`X` is analytic.* -/
 @[simp] theorem isEtaleLocalDescription_id_iff {X : AdicSpace.{u}} :
     IsEtaleLocalDescription (𝟙 X) ↔ X.IsAnalytic :=
   ⟨IsEtaleLocalDescription.isAnalytic_target, IsEtaleLocalDescription.id⟩
 
-/-- **An isomorphism onto an analytic adic space is étale.** -/
+/-- *An isomorphism onto an analytic adic space is étale.* -/
 theorem IsEtaleLocalDescription.of_isIso (f : Y ⟶ X) [IsIso f] (hX : X.IsAnalytic) :
     IsEtaleLocalDescription f := .of_isFiniteEtale (isFiniteEtale_of_isIso f hX)
 
-/-- **An isomorphism in `AdicSpace` is étale if and only if its target is analytic.** -/
+/-- *An isomorphism in {name}`AdicSpace` is étale if and only if its target is analytic.* -/
 theorem isEtaleLocalDescription_iff_of_isIso (f : Y ⟶ X) [IsIso f] :
     IsEtaleLocalDescription f ↔ X.IsAnalytic :=
   ⟨IsEtaleLocalDescription.isAnalytic_target, IsEtaleLocalDescription.of_isIso f⟩
 
-/-- **Every morphism from an empty adic space into an analytic adic space is étale.** -/
+/-- *Every morphism from an empty adic space into an analytic adic space is étale.* -/
 theorem IsEtaleLocalDescription.of_isEmpty (f : Y ⟶ X) [IsEmpty Y.obj] (hX : X.IsAnalytic) :
     IsEtaleLocalDescription f := .of_isFiniteEtale (IsFiniteEtale.of_isEmpty f hX)
 
-/-- **A morphism from an empty adic space into `X` is étale if and only if `X` is analytic.** -/
+/-- *A morphism from an empty adic space into {lean}`X` is étale if and only if {lean}`X` is
+analytic.* -/
 theorem isEtaleLocalDescription_iff_of_isEmpty (f : Y ⟶ X) [IsEmpty Y.obj] :
     IsEtaleLocalDescription f ↔ X.IsAnalytic :=
   ⟨IsEtaleLocalDescription.isAnalytic_target, IsEtaleLocalDescription.of_isEmpty f⟩
 
 /-! ### Stability under open immersions, isomorphisms, and covers -/
 
-/-- **Precomposing an étale morphism with an open immersion gives an étale morphism.** -/
+/-- *Precomposing an étale morphism with an open immersion gives an étale morphism.* -/
 theorem IsEtaleLocalDescription.isOpenImmersion_comp {f : Y ⟶ X}
     (hf : IsEtaleLocalDescription f) (v : Z ⟶ Y) [PreAdicSpace.IsOpenImmersion v.hom] :
     IsEtaleLocalDescription (v ≫ f) := by
@@ -161,8 +176,8 @@ theorem IsEtaleLocalDescription.isOpenImmersion_comp {f : Y ⟶ X}
     exact pullback.condition.symm
   simp only [reassoc_of% huv, hfac, Category.assoc]
 
-/-- **Postcomposing an étale morphism with an open immersion into an analytic target gives an étale
-morphism.** -/
+/-- *Postcomposing an étale morphism with an open immersion into an analytic target gives an étale
+morphism.* -/
 theorem IsEtaleLocalDescription.comp_isOpenImmersion {f : Y ⟶ X} (hf : IsEtaleLocalDescription f)
     (v : X ⟶ Z) [PreAdicSpace.IsOpenImmersion v.hom] (hZ : Z.IsAnalytic) :
     IsEtaleLocalDescription (f ≫ v) := by
@@ -170,16 +185,18 @@ theorem IsEtaleLocalDescription.comp_isOpenImmersion {f : Y ⟶ X} (hf : IsEtale
   obtain ⟨U, V, W, u, i, j, g, hu, hy, hi, hj, hg, hfac⟩ := hf.2.2 y
   exact ⟨U, V, W, u, i ≫ v, j, g, hu, hy, inferInstance, hj, hg, by simp only [reassoc_of% hfac]⟩
 
-/-- Being étale (`IsEtaleLocalDescription`) is invariant under isomorphisms of source and target. -/
+/-- Being étale ({name}`IsEtaleLocalDescription`) is invariant under isomorphisms of source and
+target. -/
 instance IsEtaleLocalDescription.respectsIso :
     MorphismProperty.RespectsIso (@IsEtaleLocalDescription.{u}) :=
   MorphismProperty.RespectsIso.mk _
     (fun e _ hf ↦ hf.isOpenImmersion_comp e.hom)
     (fun e _ hf ↦ hf.comp_isOpenImmersion e.hom (hf.isAnalytic_target.of_iso e.symm))
 
-/-- **Source locality of étale morphisms.** Let `f : Y ⟶ X` be a morphism into an analytic adic
-space `X`. If open immersions `u k : U k ⟶ Y` jointly cover `Y` and every composite `u k ≫ f`
-satisfies `IsEtaleLocalDescription`, then `f` satisfies `IsEtaleLocalDescription`. -/
+/-- *Source locality of étale morphisms.* Let $`f : Y \longrightarrow X` be a morphism into an
+analytic adic space {lean}`X`. If open immersions $`u k : U k \longrightarrow Y` jointly cover
+{lean}`Y` and every composite $`u k \gg f` satisfies {name}`IsEtaleLocalDescription`, then {lean}`f`
+satisfies {name}`IsEtaleLocalDescription`. -/
 theorem IsEtaleLocalDescription.of_jointly_surjective {f : Y ⟶ X} (hX : X.IsAnalytic) {ι : Type*}
     {U : ι → AdicSpace.{u}} (u : ∀ k, U k ⟶ Y) [∀ k, PreAdicSpace.IsOpenImmersion (u k).hom]
     (hcov : ∀ y : Y.obj, ∃ (k : ι) (z : (U k).obj), (u k).hom.base z = y)
@@ -190,8 +207,8 @@ theorem IsEtaleLocalDescription.of_jointly_surjective {f : Y ⟶ X} (hX : X.IsAn
   refine ⟨U', V', W', u' ≫ u k, i, j, g, inferInstance, ⟨q, by simp [hq]⟩, hi, hj, hg, ?_⟩
   rw [Category.assoc, hfac]
 
-/-- Being étale (`IsEtaleLocalDescription`) can be tested on any jointly surjective family of open
-immersions into the source, provided the target `X` is analytic. -/
+/-- Being étale ({name}`IsEtaleLocalDescription`) can be tested on any jointly surjective family of
+open immersions into the source, provided the target {lean}`X` is analytic. -/
 theorem isEtaleLocalDescription_iff_of_jointly_surjective {f : Y ⟶ X} (hX : X.IsAnalytic)
     {ι : Type*} {U : ι → AdicSpace.{u}} (u : ∀ k, U k ⟶ Y)
     [∀ k, PreAdicSpace.IsOpenImmersion (u k).hom]
@@ -199,9 +216,11 @@ theorem isEtaleLocalDescription_iff_of_jointly_surjective {f : Y ⟶ X} (hX : X.
     IsEtaleLocalDescription f ↔ ∀ k, IsEtaleLocalDescription (u k ≫ f) :=
   ⟨fun hf k ↦ hf.isOpenImmersion_comp (u k), .of_jointly_surjective hX u hcov⟩
 
-/-- **Source-cover descent along opens of `Y`.** If `X` is analytic, `U : ι → Opens Y.obj` covers
-`Y`, and the restriction of `f : Y ⟶ X` to each `U k` satisfies `IsEtaleLocalDescription`, then `f`
-satisfies `IsEtaleLocalDescription`. -/
+/-- *Source-cover descent along opens of {lean}`Y`.* If {lean}`X` is analytic,
+{lean}`U : ι → Opens Y.obj` covers {lean}`Y`, and the restriction of $`f : Y \longrightarrow X` to
+each {forward_lean (ns := TauCeti.AdicSpace.IsEtaleLocalDescription.AffinoidFactorization)}`U k`
+satisfies {name}`IsEtaleLocalDescription`, then {lean}`f` satisfies {name}`IsEtaleLocalDescription`.
+-/
 theorem IsEtaleLocalDescription.of_iSup_eq_top_source {f : Y ⟶ X} (hX : X.IsAnalytic) {ι : Type*}
     (U : ι → Opens Y.obj) (hU : iSup U = ⊤)
     (hf : ∀ k, IsEtaleLocalDescription (Y.ofRestrict (U k) ≫ f)) :
@@ -211,16 +230,16 @@ theorem IsEtaleLocalDescription.of_iSup_eq_top_source {f : Y ⟶ X} (hX : X.IsAn
       ⟨k, ⟨y, hk⟩, Y.ofRestrict_base_apply (U k) ⟨y, hk⟩⟩)
     hf
 
-/-- Being étale (`IsEtaleLocalDescription`) is local on the source for morphisms into an analytic
-target `X`. -/
+/-- Being étale ({name}`IsEtaleLocalDescription`) is local on the source for morphisms into an
+analytic target {lean}`X`. -/
 theorem isEtaleLocalDescription_iff_of_iSup_eq_top_source {f : Y ⟶ X} (hX : X.IsAnalytic)
     {ι : Type*} (U : ι → Opens Y.obj) (hU : iSup U = ⊤) :
     IsEtaleLocalDescription f ↔ ∀ k, IsEtaleLocalDescription (Y.ofRestrict (U k) ≫ f) :=
   ⟨fun hf _ ↦ hf.isOpenImmersion_comp _, .of_iSup_eq_top_source hX U hU⟩
 
-/-- **Target-cover descent for étale morphisms.** If `V : ι → Opens X.obj` covers `X` and the
-preimage restriction of `f : Y ⟶ X` over every `V k` satisfies `IsEtaleLocalDescription`, then `f`
-satisfies `IsEtaleLocalDescription`. -/
+/-- *Target-cover descent for étale morphisms.* If {lean}`V : ι → Opens X.obj` covers {lean}`X` and
+the preimage restriction of $`f : Y \longrightarrow X` over every $`V(k)` satisfies
+{name}`IsEtaleLocalDescription`, then {lean}`f` satisfies {name}`IsEtaleLocalDescription`. -/
 theorem IsEtaleLocalDescription.of_iSup_eq_top {f : Y ⟶ X} {ι : Type*} (V : ι → Opens X.obj)
     (hV : iSup V = ⊤) (hf : ∀ k, IsEtaleLocalDescription (AdicSpace.restrictPreimage f (V k))) :
     IsEtaleLocalDescription f := by
@@ -238,27 +257,32 @@ theorem IsEtaleLocalDescription.of_iSup_eq_top {f : Y ⟶ X} {ι : Type*} (V : �
 
 /-! ### Refinement to affinoid middle factors and finiteness properties -/
 
-/-- A local factorization of an étale morphism `f : Y ⟶ X` around `y : Y.obj` through a finite
-étale morphism `comapOfPair data.isSheafyTarget data.isSheafySource data.pairHom` of complete
-Hausdorff Tate affinoid adic spaces. -/
+/-- A local factorization of an étale morphism $`f : Y \longrightarrow X` around {lean}`y : Y.obj`
+through a finite étale morphism $`\operatorname{comapOfPair}(\ldots)`
+of complete Hausdorff Tate affinoid adic spaces. -/
 structure IsEtaleLocalDescription.AffinoidFactorization {Y X : AdicSpace.{u}} (f : Y ⟶ X)
     (y : Y.obj) : Type (u + 1) where
   /-- Underlying finite étale morphism of complete Hausdorff Tate sheafy Huber pairs. -/
   data : IsFiniteEtale.OfPairData.{u}
-  /-- Open neighbourhood around `y`. -/
+  /-- Open neighbourhood around {lean}`y`. -/
   U : AdicSpace.{u}
-  /-- Open immersion from `U` into `Y`. -/
+  /-- Open immersion from
+  {name (full := TauCeti.AdicSpace.IsEtaleLocalDescription.AffinoidFactorization.U)}`U` into
+  {lean}`Y`. -/
   u : U ⟶ Y
-  /-- Open immersion from `U` into the middle source affinoid. -/
+  /-- Open immersion from
+  {name (full := TauCeti.AdicSpace.IsEtaleLocalDescription.AffinoidFactorization.U)}`U` into the
+  middle source affinoid. -/
   j : U ⟶ ofPair data.sourcePair data.isSheafySource
-  /-- Open immersion from the middle target affinoid into `X`. -/
+  /-- Open immersion from the middle target affinoid into {lean}`X`. -/
   i : ofPair data.targetPair data.isSheafyTarget ⟶ X
   [isOpenImmersion_u : PreAdicSpace.IsOpenImmersion u.hom]
-  /-- Membership of `y` in the image of `u`. -/
+  /-- Membership of {lean}`y` in the image of
+  {name (full := TauCeti.AdicSpace.IsEtaleLocalDescription.AffinoidFactorization.u)}`u`. -/
   mem : y ∈ Set.range u.hom.base
   [isOpenImmersion_j : PreAdicSpace.IsOpenImmersion j.hom]
   [isOpenImmersion_i : PreAdicSpace.IsOpenImmersion i.hom]
-  /-- Factorization equation `u ≫ f = j ≫ comapOfPair ... ≫ i`. -/
+  /-- Factorization equation $`u \gg f = j \gg \operatorname{comapOfPair}(\ldots) \gg i`. -/
   fac : u ≫ f =
     j ≫ comapOfPair data.isSheafyTarget data.isSheafySource data.pairHom ≫ i
 
@@ -266,8 +290,8 @@ attribute [instance] IsEtaleLocalDescription.AffinoidFactorization.isOpenImmersi
   IsEtaleLocalDescription.AffinoidFactorization.isOpenImmersion_j
   IsEtaleLocalDescription.AffinoidFactorization.isOpenImmersion_i
 
-/-- **Refinement of local factorizations of an étale morphism to complete Hausdorff Tate affinoid
-middle factors** via `comapOfPair`. -/
+/-- *Refinement of local factorizations of an étale morphism to complete Hausdorff Tate affinoid
+middle factors* via {name}`comapOfPair`. -/
 theorem IsEtaleLocalDescription.exists_affinoid_factorization {f : Y ⟶ X}
     (hf : IsEtaleLocalDescription f) (y : Y.obj) :
     Nonempty (IsEtaleLocalDescription.AffinoidFactorization f y) := by
@@ -299,7 +323,7 @@ theorem IsEtaleLocalDescription.exists_affinoid_factorization {f : Y ⟶ X}
   rw [h1, ← pullback.condition_assoc]
   simp only [w, reassoc_of% c.fac]
 
-/-- **An étale morphism of analytic adic spaces is locally of finite type.** -/
+/-- *An étale morphism of analytic adic spaces is locally of finite type.* -/
 theorem IsEtaleLocalDescription.locallyOfFiniteType {f : Y ⟶ X} (hf : IsEtaleLocalDescription f) :
     LocallyOfFiniteType f := by
   refine (locallyOfFiniteType_iff f).mpr ?_
@@ -318,7 +342,7 @@ theorem IsEtaleLocalDescription.locallyOfFiniteType {f : Y ⟶ X} (hf : IsEtaleL
     MorphismProperty.cancel_left_of_respectsIso @PreAdicSpace.LocallyOfFiniteType.{u}]
   exact huf
 
-/-- **Locally noetherian analytic structure ascends along étale morphisms.** -/
+/-- *Locally noetherian analytic structure ascends along étale morphisms.* -/
 theorem IsEtaleLocalDescription.isLocallyNoetherianAnalytic_source {f : Y ⟶ X}
     (hf : IsEtaleLocalDescription f) (hX : X.IsLocallyNoetherianAnalytic) :
     Y.IsLocallyNoetherianAnalytic :=
@@ -434,11 +458,12 @@ end AffinoidChart
 
 variable {C : Type u} [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsHuberRing C]
 
-/-- **Formal unramifiedness of étale morphisms along square-zero quotients.** Let `f : Y ⟶ X`
-satisfy `IsEtaleLocalDescription`, and let `(C, R)` be a sheafy Huber pair and `I : Ideal C` a
-square-zero ideal (`I ^ 2 = ⊥`) whose quotient Huber pair `R.quotient I` is sheafy. Any two
-morphisms `g₁, g₂ : Spa(C, R⁺) ⟶ Y` that agree after composing with `f` and after restricting to
-`Spa(C ⧸ I, (R.quotient I)⁺)` are equal. -/
+/-- *Formal unramifiedness of étale morphisms along square-zero quotients.* Let
+$`f : Y \longrightarrow X` satisfy {name}`IsEtaleLocalDescription`, and let $`(C, R)` be a sheafy
+Huber pair and {lean}`I : Ideal C` a square-zero ideal ($`I^2 = \bot`) whose quotient Huber pair
+{lean}`R.quotient I` is sheafy. Any two morphisms
+$`g_1, g_2 : \operatorname{Spa}(C, R^+) \longrightarrow Y` that agree after composing with {lean}`f`
+and after restricting to $`\operatorname{Spa}(C / I, \operatorname{quotient}(R, I)^+)` are equal. -/
 theorem IsEtaleLocalDescription.eq_of_sqZero_quotient {f : Y ⟶ X} (hf : IsEtaleLocalDescription f)
     (R : Pair C) (hR : IsSheafyForEveryPresentation R.plus) (I : Ideal C) (hI : I ^ 2 = ⊥)
     (hRI : IsSheafyForEveryPresentation (R.quotient I).plus) {g₁ g₂ : ofPair R hR ⟶ Y}
@@ -590,8 +615,9 @@ private theorem pullback_fst_comp_eq_of_sqZero_quotient (hf : IsEtaleLocalDescri
 
 end SqZeroLift
 
-/-- **Infinitesimal lifting (existence) for étale morphisms along square-zero quotients**
-(`I ^ 2 = ⊥`) of sheafy Huber pairs `(C, R)` whose quotient Huber pair `R.quotient I` is sheafy. -/
+/-- *Infinitesimal lifting (existence) for étale morphisms along square-zero quotients*
+($`I^2 = \bot`) of sheafy Huber pairs $`(C, R)` whose quotient Huber pair {lean}`R.quotient I` is
+sheafy. -/
 theorem IsEtaleLocalDescription.exists_of_sqZero_quotient {f : Y ⟶ X}
     (hf : IsEtaleLocalDescription f) (R : Pair C) (hR : IsSheafyForEveryPresentation R.plus)
     (I : Ideal C) (hI : I ^ 2 = ⊥) (hRI : IsSheafyForEveryPresentation (R.quotient I).plus)
@@ -617,8 +643,9 @@ theorem IsEtaleLocalDescription.exists_of_sqZero_quotient {f : Y ⟶ X}
   · simp [ObjectProperty.FullSubcategory.comp_hom, g,
       PreAdicSpace.ofRestrict_glueMorphisms_assoc, hgO_f]
 
-/-- **Unique infinitesimal lifting for étale morphisms of analytic adic spaces** along square-zero
-quotients (`I ^ 2 = ⊥`) of sheafy Huber pairs `(C, R)` with sheafy quotient pair `R.quotient I`. -/
+/-- *Unique infinitesimal lifting for étale morphisms of analytic adic spaces* along square-zero
+quotients ($`I^2 = \bot`) of sheafy Huber pairs $`(C, R)` with sheafy quotient pair
+{lean}`R.quotient I`. -/
 theorem IsEtaleLocalDescription.existsUnique_of_sqZero_quotient {f : Y ⟶ X}
     (hf : IsEtaleLocalDescription f) (R : Pair C) (hR : IsSheafyForEveryPresentation R.plus)
     (I : Ideal C) (hI : I ^ 2 = ⊥) (hRI : IsSheafyForEveryPresentation (R.quotient I).plus)

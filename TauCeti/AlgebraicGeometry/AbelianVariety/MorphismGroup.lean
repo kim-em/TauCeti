@@ -7,40 +7,62 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of homomorphisms of abelian varieties
 
-For abelian varieties `A B : AbelianVariety K`, the homomorphisms `A ⟶ B` form a commutative
-group under the pointwise group law of the target: since the group scheme underlying `B` is
-commutative, the pointwise product `f * g := lift f g ≫ μ[B]` of two homomorphisms is again a
-homomorphism. This file transports Mathlib's group structure on morphisms into a commutative group
-object (`CategoryTheory.MonObj.Hom.commGroup`, applied in the category of group objects over
-`Spec K`) onto `A ⟶ B`, and records how the underlying morphism over `Spec K` interacts with the
-group operations.
+For abelian varieties $`A`, $`B` of type
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`AbelianVariety K`, the homomorphisms
+$`A \longrightarrow B` form a commutative group under the pointwise group law of the target: since
+the group scheme underlying $`B` is commutative, the pointwise product
+$`f * g := \operatorname{lift}(f, g) \gg \mu[B]` of two homomorphisms is again a homomorphism. This
+file transports Mathlib's group structure on morphisms into a commutative group object
+({name (scope := "Mathlib.CategoryTheory.Monoidal.Cartesian.Grp")}`CategoryTheory.MonObj.Hom.commGroup`,
+applied in the category of group objects over $`\operatorname{Spec} K`) onto $`A \longrightarrow B`,
+and records how the underlying morphism over $`\operatorname{Spec} K` interacts with the group
+operations.
 
-The group law is written **multiplicatively**, matching the multiplicative encoding
-(`GrpObj`, `μ`, `η`, `ι`) of the group-object structure carried by an `AbelianVariety`; for the
+The group law is written *multiplicatively*, matching the multiplicative encoding
+({name (full := CategoryTheory.GrpObj)}`GrpObj`, $`\mu`, $`\eta`, $`\iota`) of the group-object
+structure carried by an
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AbelianVariety.Hom)}`AbelianVariety`; for the
 Jacobian this pointwise product is the tensor product of line bundles.
 
-* `AbelianVariety.Hom.instCommGroup`: the commutative group structure on `A ⟶ B`
-  (a `scoped instance`);
-* `AbelianVariety.Hom.homMulEquiv`: the identification of `A ⟶ B` with homomorphisms of the
-  underlying commutative group objects as a multiplicative equivalence;
-* `AbelianVariety.Hom.toOverHom_mul`, `toOverHom_one`, `toOverHom_inv`, `toOverHom_div`, and
-  `AbelianVariety.toOverHom_zpow`: the underlying morphism over `Spec K` is a homomorphism of
-  these groups;
-* `AbelianVariety.Hom.toSchemeHom_one`: the underlying scheme morphism of the identity element of
-  `A ⟶ B` is the structure morphism of `A` followed by the zero section of `B`;
-* `AbelianVariety.Hom.mul_comp` and `AbelianVariety.Hom.comp_mul`: composition is bimultiplicative,
-  so `AbelianVariety K` behaves like a preadditive category with respect to this group law;
-* `AbelianVariety.Hom.leftComp` and `AbelianVariety.Hom.rightComp`: the same bimultiplicativity in
-  bundled form, as homomorphisms of the homomorphism groups, with `Hom.comp_zpow` and
-  `Hom.zpow_comp` the resulting integer-power laws.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.instCommGroup)}`AbelianVariety.Hom.instCommGroup`:
+  the commutative group structure on $`A \longrightarrow B` (a scoped instance);
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.homMulEquiv)}`AbelianVariety.Hom.homMulEquiv`:
+  the identification of $`A \longrightarrow B` with homomorphisms of the underlying commutative
+  group objects as a multiplicative equivalence;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toOverHom_mul)}`AbelianVariety.Hom.toOverHom_mul`,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toOverHom_one)}`toOverHom_one`,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toOverHom_inv)}`toOverHom_inv`,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toOverHom_div)}`toOverHom_div`, and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.toOverHom_zpow)}`AbelianVariety.toOverHom_zpow`:
+  the underlying morphism over $`\operatorname{Spec} K` is a homomorphism of these groups;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toSchemeHom_one)}`AbelianVariety.Hom.toSchemeHom_one`:
+  the underlying scheme morphism of the identity element of $`A \longrightarrow B` is the structure
+  morphism of $`A` followed by the zero section of $`B`;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.mul_comp)}`AbelianVariety.Hom.mul_comp`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.comp_mul)}`AbelianVariety.Hom.comp_mul`:
+  composition is bimultiplicative, so
+  {name (full := TauCeti.AlgebraicGeometry.AbelianVariety)}`AbelianVariety` over $`K` behaves like a
+  preadditive category with respect to this group law;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.leftComp)}`AbelianVariety.Hom.leftComp`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.rightComp)}`AbelianVariety.Hom.rightComp`:
+  the same bimultiplicativity in bundled form, as homomorphisms of the homomorphism groups, with
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.comp_zpow)}`Hom.comp_zpow` and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.zpow_comp)}`Hom.zpow_comp` the
+  resulting integer-power laws.
 
 No external mathematics is vendored; the group structure is transported from Mathlib's
-`CategoryTheory.MonObj.Hom.commGroup` on morphisms into a commutative group object, via the
-existing Tau Ceti abelian-variety homomorphism API.
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Cartesian.Grp")}`CategoryTheory.MonObj.Hom.commGroup`
+on morphisms into a commutative group object, via the existing Tau Ceti abelian-variety homomorphism
+API.
 -/
 
 public section
@@ -63,9 +85,9 @@ noncomputable section
 
 namespace Hom
 
-/-- Homomorphisms of abelian varieties over `K` form a commutative group under the pointwise group
-law of the target, transported from Mathlib's group structure on morphisms into a commutative group
-object. -/
+/-- Homomorphisms of abelian varieties over {lean}`K` form a commutative group under the pointwise
+group law of the target, transported from Mathlib's group structure on morphisms into a commutative
+group object. -/
 scoped instance instCommGroup (A B : AbelianVariety K) : CommGroup (A ⟶ B) :=
   (InducedCategory.homEquiv.trans InducedCategory.homEquiv).commGroup
 
@@ -86,52 +108,52 @@ homomorphism. -/
   unfold homMulEquiv
   rfl
 
-/-- The underlying morphism over `Spec K` of a homomorphism of abelian varieties is the underlying
-morphism of the corresponding commutative-group-object homomorphism. -/
+/-- The underlying morphism over $`\operatorname{Spec} K` of a homomorphism of abelian varieties is
+the underlying morphism of the corresponding commutative-group-object homomorphism. -/
 private lemma toOverHom_eq_homMulEquiv (f : A ⟶ B) :
     toOverHom f = (homMulEquiv A B f).hom.hom := by
   rw [homMulEquiv_apply, toOverHom_eq_forget₂Grp_map, CommGrp.forget₂Grp_map_hom]
 
-/-- The underlying morphism over `Spec K` sends the product of two homomorphisms to the pointwise
-product. -/
+/-- The underlying morphism over $`\operatorname{Spec} K` sends the product of two homomorphisms to
+the pointwise product. -/
 @[simp] lemma toOverHom_mul (f g : A ⟶ B) :
     toOverHom (f * g) = toOverHom f * toOverHom g := by
   rw [toOverHom_eq_homMulEquiv, toOverHom_eq_homMulEquiv,
     toOverHom_eq_homMulEquiv, map_mul]
   simp only [Grp.Hom.hom_mul, Mon.Hom.hom_mul]
 
-/-- The underlying morphism over `Spec K` sends the identity of the group of homomorphisms to the
-identity element `toUnit A.toOver ≫ η[B.toOver]` (the constant homomorphism through the unit
-section). -/
+/-- The underlying morphism over $`\operatorname{Spec} K` sends the identity of the group of
+homomorphisms to the identity element {lean}`toUnit A.toOver ≫ η[B.toOver]` (the constant
+homomorphism through the unit section). -/
 @[simp] lemma toOverHom_one :
     toOverHom (1 : A ⟶ B) = 1 := by
   rw [toOverHom_eq_homMulEquiv, map_one]
   simp only [Grp.Hom.hom_one, Mon.Hom.hom_one]
 
-/-- The scheme morphism underlying the identity element of the group `A ⟶ B` is the constant
-morphism through the zero section of `B`: the structure morphism of `A` followed by the zero
-section. -/
+/-- The scheme morphism underlying the identity element of the group $`A \longrightarrow B` is the
+constant morphism through the zero section of {lean}`B`: the structure morphism of {lean}`A`
+followed by the zero section. -/
 @[simp] lemma toSchemeHom_one (A B : AbelianVariety K) :
     toSchemeHom (1 : A ⟶ B) = A.toOver.hom ≫ B.zeroSection := by
   rw [toSchemeHom, toOverHom_one, CategoryTheory.Hom.one_def, Over.comp_left,
     Over.toUnit_left]
 
-/-- The underlying morphism over `Spec K` sends the inverse of a homomorphism to the pointwise
-inverse. -/
+/-- The underlying morphism over $`\operatorname{Spec} K` sends the inverse of a homomorphism to the
+pointwise inverse. -/
 @[simp] lemma toOverHom_inv (f : A ⟶ B) :
     toOverHom f⁻¹ = (toOverHom f)⁻¹ := by
   rw [toOverHom_eq_homMulEquiv, toOverHom_eq_homMulEquiv, map_inv]
   simp only [Grp.Hom.hom_hom_inv]
 
-/-- The underlying morphism over `Spec K` sends the quotient of two homomorphisms to the pointwise
-quotient. -/
+/-- The underlying morphism over $`\operatorname{Spec} K` sends the quotient of two homomorphisms to
+the pointwise quotient. -/
 @[simp] lemma toOverHom_div (f g : A ⟶ B) :
     toOverHom (f / g) = toOverHom f / toOverHom g := by
   rw [toOverHom_eq_homMulEquiv, toOverHom_eq_homMulEquiv,
     toOverHom_eq_homMulEquiv, map_div]
   simp only [Grp.Hom.hom_hom_div]
 
-/-! ### Bilinearity of composition -/
+/-! ## Bilinearity of composition -/
 
 /-- Composition of homomorphisms of abelian varieties distributes over the pointwise product on the
 right: post-composition by a homomorphism is multiplicative. -/
@@ -183,16 +205,16 @@ left: pre-composition by a homomorphism is multiplicative. -/
   simp only [Hom.toOverHom_comp, Hom.toOverHom_div, GrpObj.comp_div]
 
 /-- Pre-composition by a fixed homomorphism, bundled as a homomorphism of the pointwise
-homomorphism groups. This is `Hom.comp_mul` in bundled form; the name follows Mathlib's
-`CategoryTheory.Preadditive.leftComp`. -/
+homomorphism groups. This is {name}`Hom.comp_mul` in bundled form; the name follows Mathlib's
+{name}`CategoryTheory.Preadditive.leftComp`. -/
 def leftComp {A B : AbelianVariety K} (C : AbelianVariety K) (f : A ⟶ B) : (B ⟶ C) →* (A ⟶ C) where
   toFun g := f ≫ g
   map_one' := comp_one f
   map_mul' g h := comp_mul f g h
 
 /-- Post-composition by a fixed homomorphism, bundled as a homomorphism of the pointwise
-homomorphism groups. This is `Hom.mul_comp` in bundled form; the name follows Mathlib's
-`CategoryTheory.Preadditive.rightComp`. -/
+homomorphism groups. This is {name}`Hom.mul_comp` in bundled form; the name follows Mathlib's
+{name}`CategoryTheory.Preadditive.rightComp`. -/
 def rightComp (A : AbelianVariety K) {B C : AbelianVariety K} (g : B ⟶ C) : (A ⟶ B) →* (A ⟶ C) where
   toFun f := f ≫ g
   map_one' := one_comp g
@@ -220,8 +242,9 @@ end Hom
 
 open scoped Hom
 
-/-- The underlying morphism over `Spec K` sends the `n`-th power of a homomorphism to the pointwise
-`n`-th power, completing `Hom.toOverHom_mul`, `Hom.toOverHom_inv` and `Hom.toOverHom_div`. -/
+/-- The underlying morphism over $`\operatorname{Spec} K` sends the {lean}`n`-th power of a
+homomorphism to the pointwise {lean}`n`-th power, completing {name}`Hom.toOverHom_mul`,
+{name}`Hom.toOverHom_inv` and {name}`Hom.toOverHom_div`. -/
 @[simp] lemma toOverHom_zpow {A B : AbelianVariety K} (f : A ⟶ B) (n : ℤ) :
     Hom.toOverHom (f ^ n) = Hom.toOverHom f ^ n := by
   rw [Hom.toOverHom_eq_homMulEquiv, Hom.toOverHom_eq_homMulEquiv, map_zpow]

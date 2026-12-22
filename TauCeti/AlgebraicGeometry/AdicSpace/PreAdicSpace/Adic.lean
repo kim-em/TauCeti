@@ -8,92 +8,110 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.OpenImmersion
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.RationalOpen
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SheafyRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic spaces and open adic subspaces
 
-An *adic space* is an object of `𝒱`, a pre-adic space whose structure presheaf is a sheaf, that
-admits an open cover by affinoid adic spaces; since the restriction of a sheaf to an open subspace
-is a sheaf, this is the condition that the object is sheafy and locally affinoid. Their full
-subcategory of `𝒱^pre` is Wedhorn's category `(Adic)`, here `TauCeti.AdicSpace`.
+An _adic space_ is an object of $`\mathcal{V}`, a pre-adic space whose structure presheaf is a
+sheaf, that admits an open cover by affinoid adic spaces; since the restriction of a sheaf to an
+open subspace is a sheaf, this is the condition that the object is sheafy and locally affinoid.
+Their full subcategory of $`\mathcal{V}^{\mathrm{pre}}` is Wedhorn's category $`(\mathrm{Adic})`,
+here {forward}`TauCeti.AdicSpace`.
 
-This file proves that the adic-space structure passes to open subspaces. The open affinoid
-subspaces of a restriction `X|_U` are the open affinoid subspaces of `X` contained in `U`: the
-restriction of `X|_U` to an open `V` of `U` is the restriction of `X` to the image of `V`, since
-both are open subspaces of `X` with the same image (`restrictRestrictIso`). From this and the fact
-that rational subsets are open affinoid subspaces of an affinoid pre-adic space, the open affinoid
-subspaces of a locally affinoid object form a basis of its topology (`isBasis_affinoidOpens`), so
-the restriction of a locally affinoid object to an open is locally affinoid, and the restriction of
-an adic space to an open, or more generally the source of an open immersion into an adic space, is
-an adic space: the *open adic subspaces*.
+This file proves that the adic-space structure passes to open subspaces. The open affinoid subspaces
+of a restriction $`X|_U` are the open affinoid subspaces of $`X` contained in $`U`: the restriction
+of $`X|_U` to an open $`V` of $`U` is the restriction of $`X` to the image of $`V`, since both are
+open subspaces of $`X` with the same image
+({forward (full := TauCeti.AdicSpace.restrictRestrictIso)}`restrictRestrictIso`). From this and the
+fact that rational subsets are open affinoid subspaces of an affinoid pre-adic space, the open
+affinoid subspaces of a locally affinoid object form a basis of its topology
+({forward (full := TauCeti.PreAdicSpace.isBasis_affinoidOpens)}`isBasis_affinoidOpens`), so the
+restriction of a locally affinoid object to an open is locally affinoid, and the restriction of an
+adic space to an open, or more generally the source of an open immersion into an adic space, is an
+adic space: the _open adic subspaces_.
 
-In `(Adic)` the open adic subspace `X.restrict U` comes with its inclusion `X.ofRestrict U`, and a
-morphism `f : X ⟶ Y` restricts to `restrictPreimage f V : f⁻¹(V) ⟶ V` over each open `V ⊆ Y`.
-A morphism of adic spaces factors through an open immersion exactly when its image lies in the
-image of the open immersion (`liftOfIsOpenImmersion`), and a commutative square with an open
-immersion opposite a monomorphism is a pullback once the preimage of the image of the monomorphism
-lies in the image of the open immersion (`isPullback_of_isOpenImmersion`). As for pre-adic
-spaces, this follows Mathlib's scheme-level `AlgebraicGeometry.IsOpenImmersion.isPullback`, and
-`restrictPreimage_id` and `restrictPreimage_comp` follow `AlgebraicGeometry.morphismRestrict_id`
-and `AlgebraicGeometry.morphismRestrict_comp`.
+In $`(\mathrm{Adic})` the open adic subspace {forward_lean (ns := TauCeti.AdicSpace)}`restrict X U`
+comes with its inclusion {forward_lean (ns := TauCeti.AdicSpace)}`ofRestrict X U`, and a morphism
+$`f : X \longrightarrow Y` restricts to
+$`\operatorname{restrictPreimage}(f, V) : f^{-1}(V) \longrightarrow V` over each open
+$`V \subseteq Y`. A morphism of adic spaces factors through an open immersion exactly when its image
+lies in the image of the open immersion
+({forward (full := TauCeti.AdicSpace.liftOfIsOpenImmersion)}`liftOfIsOpenImmersion`), and a
+commutative square with an open immersion opposite a monomorphism is a pullback once the preimage of
+the image of the monomorphism lies in the image of the open immersion
+({forward (full := TauCeti.AdicSpace.isPullback_of_isOpenImmersion)}`isPullback_of_isOpenImmersion`).
+As for pre-adic spaces, this follows Mathlib's scheme-level
+{name (scope := "Mathlib.AlgebraicGeometry.OpenImmersion")}`AlgebraicGeometry.IsOpenImmersion.isPullback`,
+and {forward (full := TauCeti.AdicSpace.restrictPreimage_id)}`restrictPreimage_id` and
+{forward (full := TauCeti.AdicSpace.restrictPreimage_comp)}`restrictPreimage_comp` follow
+{name (scope := "Mathlib.AlgebraicGeometry.Restrict")}`AlgebraicGeometry.morphismRestrict_id` and
+{name (scope := "Mathlib.AlgebraicGeometry.Restrict")}`AlgebraicGeometry.morphismRestrict_comp`.
 
 The basis theorem also discharges the basis hypothesis of
-`TauCeti.PreAdicSpace.isSheafy_of_isAdapted_of_isSheaf_affinoidOpens`: a pre-adic space in
+{name}`TauCeti.PreAdicSpace.isSheafy_of_isAdapted_of_isSheaf_affinoidOpens`: a pre-adic space in
 Wedhorn's sense is sheafy exactly when its structure presheaf is a sheaf on its open affinoid
-subspaces (`isPreAdic.isSheafy_iff`), the mechanism of Wedhorn's Remark 8.27.
+subspaces ({forward (full := TauCeti.PreAdicSpace.isPreAdic.isSheafy_iff)}`isPreAdic.isSheafy_iff`),
+the mechanism of Wedhorn's Remark 8.27.
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.isAdic`: the adic spaces among the objects of `𝒱^pre`.
-* `TauCeti.AdicSpace`: Wedhorn's category `(Adic)`, the full subcategory of `𝒱^pre` of adic
-  spaces.
-* `TauCeti.AdicSpace.liftOfIsOpenImmersion`: the factorisation of a morphism of adic spaces
+* {forward}`TauCeti.PreAdicSpace.isAdic`: the adic spaces among the objects of
+  $`\mathcal{V}^{\mathrm{pre}}`.
+* {forward}`TauCeti.AdicSpace`: Wedhorn's category $`(\mathrm{Adic})`, the full subcategory of
+  $`\mathcal{V}^{\mathrm{pre}}` of adic spaces.
+* {forward}`TauCeti.AdicSpace.liftOfIsOpenImmersion`: the factorisation of a morphism of adic spaces
   through an open immersion whose image contains the image of the morphism.
-* `TauCeti.AdicSpace.restrict`, `TauCeti.AdicSpace.ofRestrict`,
-  `TauCeti.AdicSpace.restrictPreimage`, `TauCeti.AdicSpace.liftRestrict`: open adic subspaces
-  `X.restrict U`, their canonical open immersions `X.ofRestrict U`, and restrictions of morphisms
-  in `AdicSpace`.
+* {forward}`TauCeti.AdicSpace.restrict`, {forward}`TauCeti.AdicSpace.ofRestrict`,
+  {forward}`TauCeti.AdicSpace.restrictPreimage`, {forward}`TauCeti.AdicSpace.liftRestrict`: open
+  adic subspaces {forward_lean (ns := TauCeti.AdicSpace)}`restrict X U`, their canonical open
+  immersions {forward_lean (ns := TauCeti.AdicSpace)}`ofRestrict X U`, and restrictions of morphisms
+  in {forward (full := TauCeti.AdicSpace)}`AdicSpace`.
 
 ## Main results
 
-* `TauCeti.PreAdicSpace.isBasis_affinoidOpens`: the open affinoid subspaces of a locally affinoid
-  object form a basis of its topology.
-* `TauCeti.PreAdicSpace.isLocallyAffinoid_restrict`, `TauCeti.PreAdicSpace.isSheafy_restrict`,
-  `TauCeti.PreAdicSpace.isAdic_restrict`: being locally affinoid, sheafy, or adic passes to
-  restrictions to opens, and `TauCeti.PreAdicSpace.isAdic_of_isOpenImmersion`: to the source of
-  an open immersion.
-* `TauCeti.PreAdicSpace.isSheafy_restrict_of_range_subset`: if the restriction of `X` to an open
-  is sheafy, so is its restriction to every smaller open.
-* `TauCeti.AdicSpace.isPullback_of_isOpenImmersion`: a commutative square of adic spaces with an
-  open immersion opposite a monomorphism is a pullback once the preimage of the image of the
+* {forward}`TauCeti.PreAdicSpace.isBasis_affinoidOpens`: the open affinoid subspaces of a locally
+  affinoid object form a basis of its topology.
+* {forward}`TauCeti.PreAdicSpace.isLocallyAffinoid_restrict`,
+  {forward}`TauCeti.PreAdicSpace.isSheafy_restrict`,
+  {forward}`TauCeti.PreAdicSpace.isAdic_restrict`: being locally affinoid, sheafy, or adic passes to
+  restrictions to opens, and {forward}`TauCeti.PreAdicSpace.isAdic_of_isOpenImmersion`: to the
+  source of an open immersion.
+* {forward}`TauCeti.PreAdicSpace.isSheafy_restrict_of_range_subset`: if the restriction of $`X` to
+  an open is sheafy, so is its restriction to every smaller open.
+* {forward}`TauCeti.AdicSpace.isPullback_of_isOpenImmersion`: a commutative square of adic spaces
+  with an open immersion opposite a monomorphism is a pullback once the preimage of the image of the
   monomorphism lies in the image of the open immersion.
-* `TauCeti.PreAdicSpace.isPreAdic_restrict`: the restriction of a pre-adic space to an open is
-  pre-adic.
-* `TauCeti.PreAdicSpace.isLocallyAffinoid_of_jointly_surjective`: an object covered by open
+* {forward}`TauCeti.PreAdicSpace.isPreAdic_restrict`: the restriction of a pre-adic space to an open
+  is pre-adic.
+* {forward}`TauCeti.PreAdicSpace.isLocallyAffinoid_of_jointly_surjective`: an object covered by open
   immersions from locally affinoid objects is locally affinoid.
-* `TauCeti.PreAdicSpace.isPreAdic.isSheafy_iff`: a pre-adic space is sheafy exactly when its
-  structure presheaf is a sheaf on its open affinoid subspaces.
-* `TauCeti.PreAdicSpace.isPreAdic.isSheafy_of_forall_exists_le`,
-  `TauCeti.PreAdicSpace.isPreAdic.isSheafy_of_directed`: a pre-adic space is sheafy if each open
-  affinoid subspace lies in a sheafy open, for instance if it is exhausted by a directed family of
-  sheafy opens.
-* `TauCeti.ValuationSpectrum.isAdic_presentationLimitPreAdicSpace` and
-  `TauCeti.ValuationSpectrum.isAdic_presentationLimitPreAdicSpace_of_isSheafyRing`: `Spa(A, A⁺)`
-  with a sheaf structure presheaf — in particular, the adic spectrum of a sheafy Huber pair — is
-  an adic space.
-* `TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_completionLocalization`: if the
-  structure presheaf of `Spa(A, A⁺)` is a sheaf, so is that of every rational localisation
-  `Spa(A⟨T/s⟩, A_U⁺)`.
-* `TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_rationalLocalizationPair`: the same,
-  for the rational localisation as a pair.
-* `TauCeti.Huber.isSheafyForEveryPresentation_rationalLocalizationPair`: rational localisation
-  preserves `TauCeti.Huber.IsSheafyForEveryPresentation`.
-* `TauCeti.PreAdicSpace.isSheaf_of_restrict_iso`, `TauCeti.AdicSpace.isSheaf_of_restrict_iso`:
-  transferring sheafiness from an open subspace across a chart isomorphism.
+* {forward}`TauCeti.PreAdicSpace.isPreAdic.isSheafy_iff`: a pre-adic space is sheafy exactly when
+  its structure presheaf is a sheaf on its open affinoid subspaces.
+* {forward}`TauCeti.PreAdicSpace.isPreAdic.isSheafy_of_forall_exists_le`,
+  {forward}`TauCeti.PreAdicSpace.isPreAdic.isSheafy_of_directed`: a pre-adic space is sheafy if each
+  open affinoid subspace lies in a sheafy open, for instance if it is exhausted by a directed family
+  of sheafy opens.
+* {forward}`TauCeti.ValuationSpectrum.isAdic_presentationLimitPreAdicSpace` and
+  {forward}`TauCeti.ValuationSpectrum.isAdic_presentationLimitPreAdicSpace_of_isSheafyRing`:
+  $`\operatorname{Spa}(A, A^+)` with a sheaf structure presheaf — in particular, the adic spectrum
+  of a sheafy Huber pair — is an adic space.
+* {forward}`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_completionLocalization`: if
+  the structure presheaf of $`\operatorname{Spa}(A, A^+)` is a sheaf, so is that of every rational
+  localisation $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`.
+* {forward}`TauCeti.ValuationSpectrum.isSheaf_presentationLimitPresheaf_rationalLocalizationPair`:
+  the same, for the rational localisation as a pair.
+* {forward}`TauCeti.Huber.isSheafyForEveryPresentation_rationalLocalizationPair`: rational
+  localisation preserves {name}`TauCeti.Huber.IsSheafyForEveryPresentation`.
+* {forward}`TauCeti.PreAdicSpace.isSheaf_of_restrict_iso`,
+  {forward}`TauCeti.AdicSpace.isSheaf_of_restrict_iso`: transferring sheafiness from an open
+  subspace across a chart isomorphism.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 8.22, Definition 8.26, Remark 8.27
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 8.22, Definition 8.26, Remark 8.27
   and §8.2.
 -/
 
@@ -109,10 +127,11 @@ namespace PreAdicSpace
 
 /-! ### Open subspaces of locally affinoid and sheafy objects -/
 
-/-- **The open affinoid subspaces of a locally affinoid object form a basis of its topology.**
-Every point lies in an open affinoid subspace `U`, which is isomorphic to some `Spa(A, A⁺)`, and
-the open affinoid subspaces of `Spa(A, A⁺)` form a basis of its topology; they are carried to open
-affinoid subspaces of `X` contained in `U`. -/
+/-- *The open affinoid subspaces of a locally affinoid object form a basis of its topology.* Every
+point lies in an open affinoid subspace $`U`, which is isomorphic to some
+$`\operatorname{Spa}(A, A^+)`, and the open affinoid subspaces of $`\operatorname{Spa}(A, A^+)` form
+a basis of its topology; they are carried to open affinoid subspaces of {lean}`X` contained in $`U`.
+-/
 theorem isBasis_affinoidOpens {X : PreAdicSpace.{u}} (hX : isLocallyAffinoid X) :
     Opens.IsBasis X.affinoidOpens :=
   isBasis_propOpens isAffinoid (fun _ hY ↦
@@ -122,22 +141,23 @@ theorem isBasis_affinoidOpens {X : PreAdicSpace.{u}} (hX : isLocallyAffinoid X) 
 
 variable {U : TopCat.{u}} {X : PreAdicSpace.{u}} {f : U ⟶ X.toTopCat} (h : IsOpenEmbedding f)
 
-/-- The restriction of a locally affinoid object of `𝒱^pre` to an open is locally affinoid: the
-open affinoid subspaces of `X` contained in the image of the open cover it. -/
+/-- The restriction of a locally affinoid object of $`\mathcal{V}^{\mathrm{pre}}` to an open is
+locally affinoid: the open affinoid subspaces of {lean}`X` contained in the image of the open cover
+it. -/
 theorem isLocallyAffinoid_restrict (hX : isLocallyAffinoid X) :
     isLocallyAffinoid (X.restrict h) :=
   exists_mem_propOpens_restrict h isAffinoid (isBasis_affinoidOpens hX)
 
-/-- The restriction of a sheafy object of `𝒱^pre` to an open is sheafy, since the restriction of a
-sheaf to an open subspace is a sheaf. -/
+/-- The restriction of a sheafy object of $`\mathcal{V}^{\mathrm{pre}}` to an open is sheafy, since
+the restriction of a sheaf to an open subspace is a sheaf. -/
 theorem isSheafy_restrict (hX : isSheafy X) : isSheafy (X.restrict h) := by
   unfold isSheafy
   rw [restrict_toPresheafedSpace, PresheafedSpace.restrict_presheaf]
   exact TopCat.Presheaf.isSheaf_of_isOpenEmbedding h hX
 
-/-- If the restriction of `X` along an open embedding `g` is sheafy, then so is its restriction
-along every open embedding `f` whose image lies in the image of `g`: `X|_f` is the restriction of
-`X|_g` to the preimage of the image of `f`. -/
+/-- If the restriction of {lean}`X` along an open embedding {lean}`g` is sheafy, then so is its
+restriction along every open embedding {lean}`f` whose image lies in the image of {lean}`g`: $`X|_f`
+is the restriction of $`X|_g` to the preimage of the image of {lean}`f`. -/
 theorem isSheafy_restrict_of_range_subset {V : TopCat.{u}} {g : V ⟶ X.toTopCat}
     (hg : IsOpenEmbedding g) (hfg : Set.range f ⊆ Set.range g) (hX : isSheafy (X.restrict hg)) :
     isSheafy (X.restrict h) := by
@@ -155,9 +175,9 @@ theorem isSheafy_restrict_of_range_subset {V : TopCat.{u}} {g : V ⟶ X.toTopCat
     (restrictRestrictIso X hg W ≪≫ X.restrictIsoOfRangeEq _ h hW)
     (isSheafy_restrict W.isOpenEmbedding hX)
 
-/-- **The restriction of a pre-adic space to an open is pre-adic.** It is locally affinoid, and its
-open affinoid subspaces are the opens whose images are open affinoid subspaces of `X`, to which
-the restricted structure presheaf is adapted (`TopCat.Presheaf.IsAdapted.restrict`). -/
+/-- *The restriction of a pre-adic space to an open is pre-adic.* It is locally affinoid, and its
+open affinoid subspaces are the opens whose images are open affinoid subspaces of {lean}`X`, to
+which the restricted structure presheaf is adapted ({name}`TopCat.Presheaf.IsAdapted.restrict`). -/
 theorem isPreAdic_restrict (hX : isPreAdic X) : isPreAdic (X.restrict h) := by
   refine ⟨isLocallyAffinoid_restrict h hX.isLocallyAffinoid, ?_⟩
   rw [show (X.restrict h).affinoidOpens = h.functor.obj ⁻¹' X.affinoidOpens from
@@ -173,9 +193,9 @@ theorem isLocallyAffinoid_of_isOpenImmersion {Y : PreAdicSpace.{u}} (hX : isLoca
   ObjectProperty.prop_of_iso isLocallyAffinoid (IsOpenImmersion.isoRestrict f).symm
     (isLocallyAffinoid_restrict f.isOpenEmbedding hX)
 
-/-- **An object of `𝒱^pre` covered by open immersions from locally affinoid objects is locally
-affinoid.** A point `x = f i y` has an open affinoid neighbourhood in `U i`, which `f i` identifies
-with an open affinoid subspace of `X` containing `x`. -/
+/-- *An object of $`\mathcal{V}^{\mathrm{pre}}` covered by open immersions from locally affinoid
+objects is locally affinoid.* A point $`x = f_i(y)` has an open affinoid neighbourhood in $`U_i`,
+which $`f_i` identifies with an open affinoid subspace of {lean}`X` containing {lean}`x`. -/
 theorem isLocallyAffinoid_of_jointly_surjective {ι : Type*} {U : ι → PreAdicSpace.{u}}
     (f : ∀ i, U i ⟶ X) [∀ i, IsOpenImmersion (f i)] (hU : ∀ i, isLocallyAffinoid (U i))
     (hf : ∀ x : X, ∃ (i : ι) (y : U i), (f i).base y = x) : isLocallyAffinoid X := by
@@ -191,8 +211,8 @@ theorem isSheafy_of_isOpenImmersion {Y : PreAdicSpace.{u}} (hX : isSheafy X) (f 
   ObjectProperty.prop_of_iso isSheafy (IsOpenImmersion.isoRestrict f).symm
     (isSheafy_restrict f.isOpenEmbedding hX)
 
-/-- **A pre-adic space is sheafy exactly when its structure presheaf is a sheaf on its open
-affinoid subspaces**, for the topology restricted to them: the open affinoid subspaces form a basis
+/-- *A pre-adic space is sheafy exactly when its structure presheaf is a sheaf on its open
+affinoid subspaces*, for the topology restricted to them: the open affinoid subspaces form a basis
 to which the structure presheaf is adapted. This is the mechanism of Wedhorn's Remark 8.27, which
 produces adic spaces from pre-adic spaces covered by sheafy affinoids. -/
 theorem isPreAdic.isSheafy_iff (hX : isPreAdic X) :
@@ -204,11 +224,11 @@ theorem isPreAdic.isSheafy_iff (hX : isPreAdic X) :
   TopCat.Presheaf.isSheaf_iff_of_isAdapted _ _ (isBasis_affinoidOpens hX.isLocallyAffinoid)
     hX.isAdapted
 
-/-- **A pre-adic space is sheafy if each open affinoid subspace lies in a sheafy open.** If every
-open affinoid subspace `V` of the pre-adic space `X` is contained in an open `U` with `X|_U`
-sheafy, then `X` is sheafy. The structure presheaf is determined by its values on the open affinoid
-subspaces, and the sheaf condition for a cover of `V` by open affinoid subspaces holds inside the
-sheafy open `U`. -/
+/-- *A pre-adic space is sheafy if each open affinoid subspace lies in a sheafy open.* If every open
+affinoid subspace $`V` of the pre-adic space {lean}`X` is contained in an open $`U` with $`X|_U`
+sheafy, then {lean}`X` is sheafy. The structure presheaf is determined by its values on the open
+affinoid subspaces, and the sheaf condition for a cover of $`V` by open affinoid subspaces holds
+inside the sheafy open $`U`. -/
 theorem isPreAdic.isSheafy_of_forall_exists_le (hX : isPreAdic X)
     (h : ∀ V ∈ X.affinoidOpens, ∃ U : Opens X, V ≤ U ∧ isSheafy (X.restrict U.isOpenEmbedding)) :
     isSheafy X :=
@@ -217,9 +237,9 @@ theorem isPreAdic.isSheafy_of_forall_exists_le (hX : isPreAdic X)
   TopCat.Presheaf.isSheaf_of_isAdapted_of_forall_exists_le _ _
     (isBasis_affinoidOpens hX.isLocallyAffinoid) hX.isAdapted h
 
-/-- **A pre-adic space exhausted by sheafy opens is sheafy.** If a directed family of opens `U i`
-covers the pre-adic space `X` and every `X|_{U i}` is sheafy, then `X` is sheafy: an open affinoid
-subspace is quasi-compact, so it lies in a single `U i`. -/
+/-- *A pre-adic space exhausted by sheafy opens is sheafy.* If a directed family of opens $`U_i`
+covers the pre-adic space {lean}`X` and every $`X|_{U i}` is sheafy, then {lean}`X` is sheafy: an
+open affinoid subspace is quasi-compact, so it lies in a single $`U_i`. -/
 theorem isPreAdic.isSheafy_of_directed {ι : Type*} [Nonempty ι] (hX : isPreAdic X)
     {U : ι → Opens X} (hU : Directed (· ≤ ·) U) (hcov : iSup U = ⊤)
     (h : ∀ i, isSheafy (X.restrict (U i).isOpenEmbedding)) : isSheafy X := by
@@ -232,11 +252,13 @@ theorem isPreAdic.isSheafy_of_directed {ι : Type*} [Nonempty ι] (hX : isPreAdi
 
 /-! ### Adic spaces -/
 
-/-- **Adic spaces** (Wedhorn, Definition 8.22): the objects of `𝒱`, the sheafy objects of
-`𝒱^pre`, that admit an open cover by affinoid adic spaces. Since the restriction of a sheafy object
-to an open is sheafy (`isSheafy_restrict`), an open cover by affinoid adic spaces is the same as an
-open cover by open affinoid subspaces: an adic space is a sheafy locally affinoid object of
-`𝒱^pre`. Their full subcategory of `𝒱^pre` is Wedhorn's category `(Adic)`, `TauCeti.AdicSpace`. -/
+/-- *Adic spaces* (Wedhorn, Definition 8.22): the objects of $`\mathcal{V}`, the sheafy objects of
+$`\mathcal{V}^{\mathrm{pre}}`, that admit an open cover by affinoid adic spaces. Since the
+restriction of a sheafy object to an open is sheafy ({name}`isSheafy_restrict`), an open cover by
+affinoid adic spaces is the same as an open cover by open affinoid subspaces: an adic space is a
+sheafy locally affinoid object of $`\mathcal{V}^{\mathrm{pre}}`. Their full subcategory of
+$`\mathcal{V}^{\mathrm{pre}}` is Wedhorn's category $`(\mathrm{Adic})`,
+{forward}`TauCeti.AdicSpace`. -/
 def isAdic : ObjectProperty PreAdicSpace.{u} :=
   fun X ↦ isSheafy X ∧ isLocallyAffinoid X
 
@@ -250,7 +272,7 @@ theorem isAdic_le_isSheafy : isAdic.{u} ≤ isSheafy := fun _ hX ↦ hX.1
 
 theorem isAdic_le_isLocallyAffinoid : isAdic.{u} ≤ isLocallyAffinoid := fun _ hX ↦ hX.2
 
-/-- Being an adic space is invariant under isomorphism in `𝒱^pre`. -/
+/-- Being an adic space is invariant under isomorphism in $`\mathcal{V}^{\mathrm{pre}}`. -/
 instance isAdic.instIsClosedUnderIsomorphisms : isAdic.{u}.IsClosedUnderIsomorphisms where
   of_iso e hX :=
     ⟨ObjectProperty.prop_of_iso PreAdicSpace.isSheafy e hX.1,
@@ -260,7 +282,7 @@ instance isAdic.instIsClosedUnderIsomorphisms : isAdic.{u}.IsClosedUnderIsomorph
 theorem isAdic_of_isAffinoid (hX : isAffinoid X) (hs : isSheafy X) : isAdic X :=
   ⟨hs, isLocallyAffinoid_of_isAffinoid hX⟩
 
-/-- **The restriction of an adic space to an open is an adic space**: the open adic subspaces of
+/-- *The restriction of an adic space to an open is an adic space*: the open adic subspaces of
 an adic space are its open subsets with the restricted structure. -/
 theorem isAdic_restrict (hX : isAdic X) : isAdic (X.restrict h) :=
   ⟨isSheafy_restrict h hX.1, isLocallyAffinoid_restrict h hX.2⟩
@@ -270,49 +292,52 @@ theorem isAdic_of_isOpenImmersion {Y : PreAdicSpace.{u}} (hX : isAdic X) (f : Y 
     [IsOpenImmersion f] : isAdic Y :=
   ⟨isSheafy_of_isOpenImmersion hX.1 f, isLocallyAffinoid_of_isOpenImmersion hX.2 f⟩
 
-/-- **Every morphism of sheafy pre-adic spaces out of an empty space is an open immersion.** -/
+/-- *Every morphism of sheafy pre-adic spaces out of an empty space is an open immersion.* -/
 theorem isOpenImmersion_of_isEmpty {X Y : PreAdicSpace.{u}} (f : Y ⟶ X) [IsEmpty Y]
     (hY : isSheafy Y) (hX : isSheafy X) : IsOpenImmersion f :=
   AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.isOpenImmersion_of_isEmpty f.toHom hY hX
 
 end PreAdicSpace
 
-/-- Wedhorn's category `(Adic)` of adic spaces: the full subcategory of `𝒱^pre` whose objects are
-the sheafy locally affinoid objects (`PreAdicSpace.isAdic`). -/
+/-- Wedhorn's category $`(\mathrm{Adic})` of adic spaces: the full subcategory of
+$`\mathcal{V}^{\mathrm{pre}}` whose objects are the sheafy locally affinoid objects
+({name}`PreAdicSpace.isAdic`). -/
 abbrev AdicSpace : Type (u + 1) :=
   PreAdicSpace.isAdic.{u}.FullSubcategory
 
 namespace AdicSpace
 
-/-- Adic spaces are objects of `𝒱`: the full inclusion of `(Adic)` into the category of sheafy
-pre-adic spaces. -/
+/-- Adic spaces are objects of $`\mathcal{V}`: the full inclusion of $`(\mathrm{Adic})` into the
+category of sheafy pre-adic spaces. -/
 abbrev toSheafyPreAdicSpace : AdicSpace.{u} ⥤ SheafyPreAdicSpace.{u} :=
   ObjectProperty.ιOfLE PreAdicSpace.isAdic_le_isSheafy
 
 variable {X Y Z : AdicSpace.{u}}
 
-/-- `ObjectProperty.homMk` preserves open immersions of underlying pre-adic spaces. -/
+/-- {name}`ObjectProperty.homMk` preserves open immersions of underlying pre-adic spaces. -/
 instance isOpenImmersion_homMk (m : X.obj ⟶ Y.obj) [PreAdicSpace.IsOpenImmersion m] :
     PreAdicSpace.IsOpenImmersion (ObjectProperty.homMk m : X ⟶ Y).hom :=
   inferInstanceAs (PreAdicSpace.IsOpenImmersion m)
 
-/-- Every morphism in `AdicSpace` out of an empty adic space is an open immersion. -/
+/-- Every morphism in {name}`AdicSpace` out of an empty adic space is an open immersion. -/
 instance (priority := 100) isOpenImmersion_of_isEmpty (f : Y ⟶ X) [IsEmpty Y.obj] :
     PreAdicSpace.IsOpenImmersion f.hom :=
   PreAdicSpace.isOpenImmersion_of_isEmpty f.hom Y.property.isSheafy X.property.isSheafy
 
-/-- The open subspace `X|_U` of an adic space `X` associated to an open `U : Opens X.obj`, packaged
-as an object of `AdicSpace`. Marked `abbrev` so `(X.restrict U).obj` reduces definitionally to
-`X.obj.restrict U.isOpenEmbedding`. -/
+/-- The open subspace $`X|_U` of an adic space {lean}`X` associated to an open
+{lean}`U : Opens X.obj`, packaged as an object of {name}`AdicSpace`. Declared as an
+abbreviation (a reducible definition) so {lean}`(X.restrict U).obj` reduces
+definitionally to {lean}`X.obj.restrict U.isOpenEmbedding`. -/
 noncomputable abbrev restrict (X : AdicSpace.{u}) (U : Opens X.obj) : AdicSpace.{u} :=
   ⟨X.obj.restrict U.isOpenEmbedding, PreAdicSpace.isAdic_restrict U.isOpenEmbedding X.property⟩
 
-/-- The underlying pre-adic space of `X.restrict U` is `X.obj.restrict U.isOpenEmbedding`. -/
+/-- The underlying pre-adic space of {lean}`X.restrict U` is
+{lean}`X.obj.restrict U.isOpenEmbedding`. -/
 theorem restrict_obj (X : AdicSpace.{u}) (U : Opens X.obj) :
     (X.restrict U).obj = X.obj.restrict U.isOpenEmbedding :=
   (rfl)
 
-/-- The canonical open immersion `X.restrict U ⟶ X` in `AdicSpace`. -/
+/-- The canonical open immersion {lean}`X.restrict U ⟶ X` in {name}`AdicSpace`. -/
 noncomputable def ofRestrict (X : AdicSpace.{u}) (U : Opens X.obj) : X.restrict U ⟶ X :=
   ObjectProperty.homMk (X.obj.ofRestrict U.isOpenEmbedding)
 
@@ -321,12 +346,13 @@ theorem ofRestrict_hom (X : AdicSpace.{u}) (U : Opens X.obj) :
     (X.ofRestrict U).hom = X.obj.ofRestrict U.isOpenEmbedding :=
   (rfl)
 
-/-- On underlying topological spaces, `X.ofRestrict U` is the open inclusion `U.inclusion'`. -/
+/-- On underlying topological spaces, {lean}`X.ofRestrict U` is the open inclusion
+{lean}`U.inclusion'`. -/
 theorem ofRestrict_base (X : AdicSpace.{u}) (U : Opens X.obj) :
     (X.ofRestrict U).hom.base = U.inclusion' := by
   rw [ofRestrict_hom, PreAdicSpace.ofRestrict_base]
 
-/-- On points, `X.ofRestrict U` is the subtype coercion `U → X.obj`. -/
+/-- On points, {lean}`X.ofRestrict U` is the subtype coercion {lean}`U → X.obj`. -/
 theorem ofRestrict_base_apply (X : AdicSpace.{u}) (U : Opens X.obj) (x : (X.restrict U).obj) :
     (X.ofRestrict U).hom.base x = x.val :=
   (congrArg (fun f ↦ f x) (ofRestrict_base X U)).trans (congrFun Opens.coe_inclusion' x)
@@ -335,17 +361,17 @@ instance (X : AdicSpace.{u}) (U : Opens X.obj) :
     PreAdicSpace.IsOpenImmersion (X.ofRestrict U).hom :=
   PreAdicSpace.IsOpenImmersion.ofRestrict X.obj U.isOpenEmbedding
 
-/-- Any morphism in `AdicSpace` whose underlying morphism of pre-adic spaces is an open immersion is
-a monomorphism in `AdicSpace`. -/
+/-- Any morphism in {name}`AdicSpace` whose underlying morphism of pre-adic spaces is an open
+immersion is a monomorphism in {name}`AdicSpace`. -/
 instance mono_of_isOpenImmersion (i : X ⟶ Y) [PreAdicSpace.IsOpenImmersion i.hom] : Mono i :=
   (ObjectProperty.ι PreAdicSpace.isAdic).mono_of_mono_map (inferInstanceAs (Mono i.hom))
 
-/-- On underlying spaces, composition in `AdicSpace` is function composition. -/
+/-- On underlying spaces, composition in {name}`AdicSpace` is function composition. -/
 theorem comp_hom_base (f : X ⟶ Y) (g : Y ⟶ Z) :
     ⇑(f ≫ g).hom.base = g.hom.base ∘ f.hom.base := by
   rw [ObjectProperty.FullSubcategory.comp_hom, PreAdicSpace.comp_base, TopCat.coe_comp]
 
-/-- On underlying points, composition in `AdicSpace` is function composition. -/
+/-- On underlying points, composition in {name}`AdicSpace` is function composition. -/
 @[simp]
 theorem comp_hom_base_apply (f : X ⟶ Y) (g : Y ⟶ Z) (x : X.obj) :
     (f ≫ g).hom.base x = g.hom.base (f.hom.base x) := by
@@ -356,8 +382,8 @@ theorem isHomeomorph_hom_base_of_isIso (f : X ⟶ Y) [IsIso f] : IsHomeomorph f.
   have : IsIso f.hom := (ObjectProperty.ι PreAdicSpace.isAdic).map_isIso f
   PreAdicSpace.isHomeomorph_base_of_isIso f.hom
 
-/-- The restriction `X|_{f⁻¹(V)} ⟶ Y|_V` of a morphism `f : X ⟶ Y` of adic spaces over an open
-`V : Opens Y.obj`. -/
+/-- The restriction $`X|_{f^{-1}(V)} \longrightarrow Y|_V` of a morphism $`f : X \longrightarrow Y`
+of adic spaces over an open {lean}`V : Opens Y.obj`. -/
 noncomputable def restrictPreimage (f : X ⟶ Y) (V : Opens Y.obj) :
     X.restrict ((Opens.map f.hom.base).obj V) ⟶ Y.restrict V :=
   ObjectProperty.homMk (f.hom.restrictPreimage V)
@@ -374,7 +400,8 @@ theorem restrictPreimage_ofRestrict (f : X ⟶ Y) (V : Opens Y.obj) :
   ext1
   exact f.hom.restrictPreimage_ofRestrict V
 
-/-- Uniqueness of `restrictPreimage f V` as the morphism commuting with the open inclusions. -/
+/-- Uniqueness of {lean}`restrictPreimage f V` as the morphism commuting with the open inclusions.
+-/
 theorem restrictPreimage_uniq (f : X ⟶ Y) (V : Opens Y.obj)
     (g : X.restrict ((Opens.map f.hom.base).obj V) ⟶ Y.restrict V)
     (hg : g ≫ Y.ofRestrict V = X.ofRestrict ((Opens.map f.hom.base).obj V) ≫ f) :
@@ -382,16 +409,18 @@ theorem restrictPreimage_uniq (f : X ⟶ Y) (V : Opens Y.obj)
   ext1
   exact f.hom.restrictPreimage_uniq V g.hom (congrArg InducedCategory.Hom.hom hg)
 
-/-- On points, `restrictPreimage f V` evaluates as `f.hom.base` with codomain restricted to `V`. -/
+/-- On points, {lean}`restrictPreimage f V` evaluates as {lean}`f.hom.base` with codomain restricted
+to {lean}`V`. -/
 theorem restrictPreimage_base_apply (f : X ⟶ Y) (V : Opens Y.obj)
     (x : (X.restrict ((Opens.map f.hom.base).obj V)).obj) :
     (restrictPreimage f V).hom.base x = ⟨f.hom.base x.val, Opens.mem_map.mp x.property⟩ := by
   rw [restrictPreimage_hom, PreAdicSpace.Hom.restrictPreimage_base_apply]
 
-/-- Compatibility of `restrictPreimage` with a commutative square `k ≫ v = u ≫ ι` in `AdicSpace`:
-factorizations `vO` and `uO` of `v.hom` and `u.hom` through `Z.obj.ofRestrict O` and
-`Z₀.obj.ofRestrict ((Opens.map ι.hom.base).obj O)` satisfy
-`k.hom ≫ vO = uO ≫ ι.hom.restrictPreimage O`. -/
+/-- Compatibility of {name}`restrictPreimage` with a commutative square $`k \gg v = u \gg \iota` in
+{name}`AdicSpace`: factorizations {lean}`vO` and {lean}`uO` of {lean}`v.hom` and {lean}`u.hom`
+through {lean}`Z.obj.ofRestrict O.isOpenEmbedding` and
+{lean}`Z₀.obj.ofRestrict ((Opens.map ι.hom.base).obj O).isOpenEmbedding` satisfy
+{lean}`k.hom ≫ vO = uO ≫ ι.hom.restrictPreimage O`. -/
 theorem comm_restrictPreimage_of_square {W W₀ Z Z₀ : AdicSpace.{u}}
     {k : W₀ ⟶ W} {v : W ⟶ Z} {u : W₀ ⟶ Z₀} {ι : Z₀ ⟶ Z} (hsq : k ≫ v = u ≫ ι)
     (O : Opens Z.obj) {vO : W.obj ⟶ Z.obj.restrict O.isOpenEmbedding}
@@ -404,8 +433,8 @@ theorem comm_restrictPreimage_of_square {W W₀ Z Z₀ : AdicSpace.{u}}
     PreAdicSpace.Hom.restrictPreimage_ofRestrict, reassoc_of% huO] using
     congrArg InducedCategory.Hom.hom hsq
 
-/-- Lifting a morphism `f : X ⟶ Y` restricted to `O ≤ f⁻¹(U)` across `Y.ofRestrict U` in
-`AdicSpace`. -/
+/-- Lifting a morphism $`f : X \longrightarrow Y` restricted to $`O \le f^{-1}(U)` across
+{lean}`Y.ofRestrict U` in {name}`AdicSpace`. -/
 noncomputable def liftRestrict (f : X ⟶ Y) {O : Opens X.obj} {U : Opens Y.obj}
     (hOU : O ≤ (Opens.map f.hom.base).obj U) :
     X.restrict O ⟶ Y.restrict U :=
@@ -424,7 +453,7 @@ theorem liftRestrict_ofRestrict (f : X ⟶ Y) {O : Opens X.obj} {U : Opens Y.obj
   ext1
   exact f.hom.liftRestrict_ofRestrict hOU
 
-/-- Uniqueness of `liftRestrict f hOU` as the morphism commuting with the open inclusions. -/
+/-- Uniqueness of {lean}`liftRestrict f hOU` as the morphism commuting with the open inclusions. -/
 theorem liftRestrict_uniq (f : X ⟶ Y) {O : Opens X.obj} {U : Opens Y.obj}
     (hOU : O ≤ (Opens.map f.hom.base).obj U) (g : X.restrict O ⟶ Y.restrict U)
     (hg : g ≫ Y.ofRestrict U = X.ofRestrict O ≫ f) :
@@ -432,7 +461,8 @@ theorem liftRestrict_uniq (f : X ⟶ Y) {O : Opens X.obj} {U : Opens Y.obj}
   ext1
   exact f.hom.liftRestrict_uniq hOU g.hom (congrArg InducedCategory.Hom.hom hg)
 
-/-- On points, `liftRestrict f hOU` evaluates as `f.hom.base` with codomain restricted to `U`. -/
+/-- On points, {lean}`liftRestrict f hOU` evaluates as {lean}`f.hom.base` with codomain restricted
+to {lean}`U`. -/
 theorem liftRestrict_base_apply (f : X ⟶ Y) {O : Opens X.obj} {U : Opens Y.obj}
     (hOU : O ≤ (Opens.map f.hom.base).obj U) (x : (X.restrict O).obj) :
     (liftRestrict f hOU).hom.base x = ⟨f.hom.base x.val, hOU x.property⟩ := by
@@ -447,8 +477,8 @@ theorem liftRestrict_comp_liftRestrict (f : X ⟶ Y) (g : Y ⟶ Z) {O : Opens X.
       liftRestrict (f ≫ g) (hOU.trans ((Opens.map f.hom.base).monotone hUV)) :=
   liftRestrict_uniq _ _ _ (by simp)
 
-/-- If `g` is a left inverse of `f`, then the restriction of `g` is a left inverse of the
-restriction of `f`. -/
+/-- If {lean}`g` is a left inverse of {lean}`f`, then the restriction of {lean}`g` is a left inverse
+of the restriction of {lean}`f`. -/
 theorem liftRestrict_comp_liftRestrict_eq_id (f : X ⟶ Y) (g : Y ⟶ X) (hfg : f ≫ g = 𝟙 X)
     {O : Opens X.obj} {U : Opens Y.obj} (hOU : O ≤ (Opens.map f.hom.base).obj U)
     (hUO : U ≤ (Opens.map g.hom.base).obj O) :
@@ -469,9 +499,9 @@ section Lift
 
 variable {X Y Z : AdicSpace.{u}} (f : X ⟶ Z) [PreAdicSpace.IsOpenImmersion f.hom] (g : Y ⟶ Z)
 
-/-- For a morphism `f : X ⟶ Z` of adic spaces whose underlying morphism is an open immersion and a
-morphism `g : Y ⟶ Z` whose image lies in the image of `f`, the morphism `Y ⟶ X` through which `g`
-factors. -/
+/-- For a morphism $`f : X \longrightarrow Z` of adic spaces whose underlying morphism is an open
+immersion and a morphism $`g : Y \longrightarrow Z` whose image lies in the image of {lean}`f`, the
+morphism $`Y \longrightarrow X` through which {lean}`g` factors. -/
 noncomputable def liftOfIsOpenImmersion (H : Set.range g.hom.base ⊆ Set.range f.hom.base) :
     Y ⟶ X :=
   ObjectProperty.homMk (PreAdicSpace.IsOpenImmersion.lift f.hom g.hom H)
@@ -513,11 +543,12 @@ theorem exists_comp_eq_iff_of_isOpenImmersion :
 
 end Lift
 
-/-- **Pullback criterion along an open immersion of adic spaces.** A commutative square of adic
-spaces whose left side `iU` is an open immersion and whose right side `iV` is a monomorphism is a
-pullback square as soon as every point of `X` mapped by `g` into the image of `iV` lies in the
-image of `iU`. This is the analogue of `AlgebraicGeometry.IsOpenImmersion.isPullback` for
-schemes. -/
+/-- *Pullback criterion along an open immersion of adic spaces.* A commutative square of adic spaces
+whose left side {lean}`iU` is an open immersion and whose right side {lean}`iV` is a monomorphism is
+a pullback square as soon as every point of {lean}`X` mapped by {lean}`g` into the image of
+{lean}`iV` lies in the image of {lean}`iU`. This is the analogue of
+{name (scope := "Mathlib.AlgebraicGeometry.OpenImmersion")}`AlgebraicGeometry.IsOpenImmersion.isPullback`
+for schemes. -/
 theorem isPullback_of_isOpenImmersion {U V X Y : AdicSpace.{u}} (f : U ⟶ V) (iU : U ⟶ X)
     (iV : V ⟶ Y) (g : X ⟶ Y) [PreAdicSpace.IsOpenImmersion iU.hom] [Mono iV]
     (w : f ≫ iV = iU ≫ g)
@@ -547,20 +578,20 @@ theorem range_ofRestrict : Set.range (X.ofRestrict U).hom.base = U := by
 noncomputable def restrictTopIso : X.restrict ⊤ ≅ X :=
   ObjectProperty.isoMk _ X.obj.restrictTopIso
 
-/-- The isomorphism `restrictTopIso` is the inclusion of the open adic subspace. -/
+/-- The isomorphism {name}`restrictTopIso` is the inclusion of the open adic subspace. -/
 @[simp]
 theorem restrictTopIso_hom : X.restrictTopIso.hom = X.ofRestrict ⊤ := by
   ext1
   exact X.obj.restrictTopIso_hom
 
-/-- The inverse of `restrictTopIso` followed by the inclusion of the open adic subspace on `⊤` is
-the identity of `X`. -/
+/-- The inverse of {name}`restrictTopIso` followed by the inclusion of the open adic subspace on
+{lean}`(⊤ : Opens X.obj)` is the identity of {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem restrictTopIso_inv_ofRestrict : X.restrictTopIso.inv ≫ X.ofRestrict ⊤ = 𝟙 X := by
   rw [← restrictTopIso_hom, Iso.inv_hom_id]
 
-/-- The inclusion of the open adic subspace on `⊤` followed by the inverse of `restrictTopIso` is
-the identity of `X.restrict ⊤`. -/
+/-- The inclusion of the open adic subspace on {lean}`(⊤ : Opens X.obj)` followed by the inverse of
+{name}`restrictTopIso` is the identity of {lean}`X.restrict ⊤`. -/
 @[reassoc (attr := simp)]
 theorem ofRestrict_restrictTopIso_inv : X.ofRestrict ⊤ ≫ X.restrictTopIso.inv = 𝟙 _ := by
   rw [← restrictTopIso_hom, Iso.hom_inv_id]
@@ -569,25 +600,25 @@ instance : IsIso (X.ofRestrict ⊤) := by
   rw [← restrictTopIso_hom]
   infer_instance
 
-/-- Restricting an open adic subspace `X|_U` to an open `V` of `U` is restricting `X` to the image
-of `V` in `X`. -/
+/-- Restricting an open adic subspace $`X|_U` to an open {lean}`V` of {lean}`U` is restricting
+{lean}`X` to the image of {lean}`V` in {lean}`X`. -/
 noncomputable def restrictRestrictIso (V : Opens (X.restrict U).obj) :
     (X.restrict U).restrict V ≅ X.restrict (U.isOpenEmbedding.isOpenMap.functor.obj V) :=
   ObjectProperty.isoMk _ (X.obj.restrictRestrictIso U.isOpenEmbedding V)
 
-/-- The underlying isomorphism of pre-adic spaces of `restrictRestrictIso`. -/
+/-- The underlying isomorphism of pre-adic spaces of {name}`restrictRestrictIso`. -/
 @[simp]
 theorem restrictRestrictIso_hom_hom (V : Opens (X.restrict U).obj) :
     (X.restrictRestrictIso U V).hom.hom = (X.obj.restrictRestrictIso U.isOpenEmbedding V).hom :=
   (rfl)
 
-/-- The underlying isomorphism of pre-adic spaces of `restrictRestrictIso`. -/
+/-- The underlying isomorphism of pre-adic spaces of {name}`restrictRestrictIso`. -/
 @[simp]
 theorem restrictRestrictIso_inv_hom (V : Opens (X.restrict U).obj) :
     (X.restrictRestrictIso U V).inv.hom = (X.obj.restrictRestrictIso U.isOpenEmbedding V).inv :=
   (rfl)
 
-/-- The nested-restriction isomorphism commutes with the inclusions into `X`. -/
+/-- The nested-restriction isomorphism commutes with the inclusions into {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem restrictRestrictIso_hom_ofRestrict (V : Opens (X.restrict U).obj) :
     (X.restrictRestrictIso U V).hom ≫ X.ofRestrict _ =
@@ -595,7 +626,7 @@ theorem restrictRestrictIso_hom_ofRestrict (V : Opens (X.restrict U).obj) :
   ext1
   exact X.obj.restrictRestrictIso_hom_ofRestrict U.isOpenEmbedding V
 
-/-- The inverse nested-restriction isomorphism commutes with the inclusions into `X`. -/
+/-- The inverse nested-restriction isomorphism commutes with the inclusions into {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem restrictRestrictIso_inv_ofRestrict (V : Opens (X.restrict U).obj) :
     (X.restrictRestrictIso U V).inv ≫ (X.restrict U).ofRestrict V ≫ X.ofRestrict U =
@@ -604,8 +635,8 @@ theorem restrictRestrictIso_inv_ofRestrict (V : Opens (X.restrict U).obj) :
 
 variable {X} {T : AdicSpace.{u}}
 
-/-- A morphism factors through the open adic subspace on `U` exactly when its image lies in
-`U`. -/
+/-- A morphism factors through the open adic subspace on {lean}`U` exactly when its image lies in
+{lean}`U`. -/
 theorem exists_comp_ofRestrict_eq_iff (g : T ⟶ X) :
     (∃ l : T ⟶ X.restrict U, l ≫ X.ofRestrict U = g) ↔ Set.range g.hom.base ⊆ U := by
   rw [exists_comp_eq_iff_of_isOpenImmersion, range_ofRestrict]
@@ -657,7 +688,7 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (P : PairOfDefinition A) (Aplus : Subring A) (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
   (hP : P.ringOfDefinition ≤ Aplus)
 
-/-- The presentation-limit pre-adic space of `(A, A⁺)` is sheafy exactly when its
+/-- The presentation-limit pre-adic space of $`(A, A^+)` is sheafy exactly when its
 presentation-limit presheaf is a sheaf. -/
 theorem isSheafy_presentationLimitPreAdicSpace_iff :
     PreAdicSpace.isSheafy (presentationLimitPreAdicSpace P Aplus hAplus hP) ↔
@@ -665,8 +696,8 @@ theorem isSheafy_presentationLimitPreAdicSpace_iff :
         (presentationLimitPresheaf P Aplus) :=
   Iff.rfl
 
-/-- **`Spa(A, A⁺)` with a sheaf structure presheaf is an adic space**, an affinoid adic space: it
-is locally affinoid, being a pre-adic space. -/
+/-- *$`\operatorname{Spa}(A, A^+)` with a sheaf structure presheaf is an adic space*, an affinoid
+adic space: it is locally affinoid, being a pre-adic space. -/
 theorem isAdic_presentationLimitPreAdicSpace
     (hs : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Aplus))
       (presentationLimitPresheaf P Aplus)) :
@@ -674,11 +705,12 @@ theorem isAdic_presentationLimitPreAdicSpace
   ⟨hs, (isPreAdic_presentationLimitPreAdicSpace P Aplus hAplus hP).isLocallyAffinoid⟩
 
 include hAplus hP in
-/-- **Rational localisation preserves the sheaf condition**: if the structure presheaf of
-`Spa(A, A⁺)` is a sheaf and `T` spans an open ideal, then the structure presheaf of
-`Spa(A⟨T/s⟩, A_U⁺)` is a sheaf. By Wedhorn's Remark 8.8
-(`presentationLimitPreAdicSpaceLocIso`), `Spa(A⟨T/s⟩, A_U⁺)` is isomorphic in `𝒱^pre` to the
-restriction of `Spa(A, A⁺)` to `R(T/s)`, and the restriction of a sheaf to an open is a sheaf. -/
+/-- *Rational localisation preserves the sheaf condition*: if the structure presheaf of
+$`\operatorname{Spa}(A, A^+)` is a sheaf and {lean}`T` spans an open ideal, then the structure
+presheaf of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is a sheaf. By Wedhorn's Remark 8.8
+({name}`presentationLimitPreAdicSpaceLocIso`), $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is
+isomorphic in $`\mathcal{V}^{\mathrm{pre}}` to the restriction of $`\operatorname{Spa}(A, A^+)` to
+$`R(T/s)`, and the restriction of a sheaf to an open is a sheaf. -/
 theorem isSheaf_presentationLimitPresheaf_completionLocalization (T : Finset A) (s : A)
     (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : P.HasDenominatorPower T s S) (hT : IsOpen (Ideal.span (T : Set A) : Set A))
@@ -701,9 +733,9 @@ theorem isSheaf_presentationLimitPresheaf_completionLocalization (T : Finset A) 
 end
 
 open Huber.PairOfDefinition PreAdicSpace in
-/-- If `T` spans an open ideal and the structure presheaf of `Spa(A, A⁺)` is a sheaf, then so is the
-structure presheaf of `Spa` of the rational localisation `(A⟨T/s⟩, A_U⁺)`, as a pair
-(`PairOfDefinition.rationalLocalizationPair`). -/
+/-- If {lean}`T` spans an open ideal and the structure presheaf of $`\operatorname{Spa}(A, A^+)` is
+a sheaf, then so is the structure presheaf of $`\operatorname{Spa}` of the rational localisation
+$`(A\langle T/s\rangle, A_U^+)`, as a pair ({name}`PairOfDefinition.rationalLocalizationPair`). -/
 theorem isSheaf_presentationLimitPresheaf_rationalLocalizationPair {A : Type u}
     [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
     (P : PairOfDefinition A) (U : Pair A) (hP : P.ringOfDefinition ≤ U.plus) (T : Finset A) (s : A)
@@ -727,7 +759,7 @@ theorem isSheaf_presentationLimitPresheaf_rationalLocalizationPair {A : Type u}
   exact isSheaf_presentationLimitPresheaf_completionLocalization P U.plus
     U.isRingOfIntegralElements.isPowerBounded_of_mem hP T s L hden hT hsheaf
 
-/-- Rational localisation preserves `TauCeti.Huber.IsSheafyForEveryPresentation`. -/
+/-- Rational localisation preserves {name}`TauCeti.Huber.IsSheafyForEveryPresentation`. -/
 theorem _root_.TauCeti.Huber.isSheafyForEveryPresentation_rationalLocalizationPair {A : Type u}
     [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A] (P : PairOfDefinition A)
     (S : Pair A) (hP : P.ringOfDefinition ≤ S.plus) (T : Finset A) (s : A) (L : Type u)
@@ -747,7 +779,7 @@ theorem _root_.TauCeti.Huber.isSheafyForEveryPresentation_rationalLocalizationPa
       isSheaf_presentationLimitPresheaf_rationalLocalizationPair P S hP T s L hden hT
         (hS.isSheaf P hP)⟩
 
-/-- **The adic spectrum of a sheafy Huber pair is an affinoid adic space.** The ring need not be
+/-- *The adic spectrum of a sheafy Huber pair is an affinoid adic space.* The ring need not be
 complete, Hausdorff, or Tate. -/
 theorem isAdic_presentationLimitPreAdicSpace_of_isSheafyRing {A : Type u} [CommRing A]
     [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsHuberRing A]
@@ -764,8 +796,8 @@ namespace PreAdicSpace
 
 open Huber ValuationSpectrum
 
-/-- Transfer sheafiness from a sheafy pre-adic space `X` restricted to `V` across a `PreAdicSpace`
-chart isomorphism `X.restrict V ≅ Spa(A, A⁺)`. -/
+/-- Transfer sheafiness from a sheafy pre-adic space {lean}`X` restricted to {lean}`V` across a
+{name}`PreAdicSpace` chart isomorphism $`X|_V \cong \operatorname{Spa}(A, A^+)`. -/
 theorem isSheaf_of_restrict_iso {X : PreAdicSpace.{u}} {V : Opens X} (hX : isSheafy X)
     {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
     {SA : Pair A} (PA : PairOfDefinition A) (hPA : PA.ringOfDefinition ≤ SA.plus)
@@ -784,8 +816,8 @@ namespace AdicSpace
 
 open Huber PreAdicSpace ValuationSpectrum
 
-/-- Transfer sheafiness from an open adic subspace `S.restrict V` across a `PreAdicSpace` chart
-isomorphism `S.obj.restrict V ≅ Spa(A, A⁺)`. -/
+/-- Transfer sheafiness from an open adic subspace $`S|_V` across a {name}`PreAdicSpace`
+chart isomorphism $`S|_V \cong \operatorname{Spa}(A, A^+)`. -/
 theorem isSheaf_of_restrict_iso {S : AdicSpace.{u}} {V : Opens S.obj}
     {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
     {SA : Pair A} (PA : PairOfDefinition A) (hPA : PA.ringOfDefinition ≤ SA.plus)

@@ -12,6 +12,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral
 import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.Topology.NoetherianSpace.ConnectedComponents
 
+set_option doc.verso true
+
 /-!
 # The identity component of the closure of a subgroup of abelian variety points
 
@@ -19,7 +21,7 @@ For an abelian variety over a perfect field, the reduced Zariski closure of a su
 rational points has finitely many connected components. Its identity component is an abelian
 variety, and the inclusion into the original variety is a closed immersion. Applied to the
 subgroup of prime-power torsion points, this supplies the abelian subvariety used in the
-dimension comparison in Milne, *Abelian Varieties* (2022), §12, in the lemma on torsion density.
+dimension comparison in Milne, _Abelian Varieties_ (2022), §12, in the lemma on torsion density.
 -/
 
 public section
@@ -56,7 +58,8 @@ theorem pointSubgroupClosureIdentityComponent_toOver :
   (rfl)
 
 /-- The group-scheme isomorphism from the bundled abelian variety
-`A.pointSubgroupClosureIdentityComponent H` to the identity component of the reduced closure. -/
+{lean}`A.pointSubgroupClosureIdentityComponent H` to the identity component of the reduced closure.
+-/
 def pointSubgroupClosureIdentityComponentIso :
     Grp.mk (A.pointSubgroupClosureIdentityComponent H).toOver ≅
       ((ClosedSubgroupScheme.ofPointSubgroup (G := Grp.mk A.toOver) H).val :
@@ -71,8 +74,8 @@ def pointSubgroupClosureIdentityComponentι : A.pointSubgroupClosureIdentityComp
       (ClosedSubgroupScheme.ofPointSubgroup (G := Grp.mk A.toOver) H).val.arrow
   Hom.mk' f.hom.hom f.hom.isMonHom_hom.one_hom f.hom.isMonHom_hom.mul_hom
 
-/-- The inclusion over `Spec K` is the composite of the comparison isomorphism with the
-identity-component inclusion of the reduced closure. -/
+/-- The inclusion over $`\operatorname{Spec} K` is the composite of the comparison isomorphism with
+the identity-component inclusion of the reduced closure. -/
 @[simp]
 theorem toOverHom_pointSubgroupClosureIdentityComponentι :
     Hom.toOverHom (A.pointSubgroupClosureIdentityComponentι H) =

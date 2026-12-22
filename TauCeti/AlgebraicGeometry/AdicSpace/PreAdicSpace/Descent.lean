@@ -7,46 +7,57 @@ module
 
 public import Mathlib.Algebra.Category.Ring.Instances
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descending a pre-adic structure along a jointly surjective family
 
-Let `X i` be a family of pre-adic spaces, `Z` a presheafed space of complete separated topological
-rings and `π i : X i ⟶ Z` morphisms of presheafed spaces which are jointly surjective on points
-and induce isomorphisms on all stalks. Then every stalk of `Z` is local, being isomorphic to a
-stalk of some `X i`, and each point `π i x` of `Z` receives a valuation, the pullback of the stalk
-valuation of `X i` at `x` along the stalk map. If these valuations agree for any two points with
-the same image, they make `Z` a pre-adic space `descend X π`, and every `π i` a morphism of
-pre-adic spaces `X i ⟶ descend X π`.
+Let $`X(i)` be a family of pre-adic spaces, $`Z` a presheafed space of complete separated
+topological rings and $`\pi i : X i \longrightarrow Z` morphisms of presheafed spaces which are
+jointly surjective on points and induce isomorphisms on all stalks. Then every stalk of $`Z` is
+local, being isomorphic to a stalk of some $`X(i)`, and each point $`\pi i x` of $`Z` receives a
+valuation, the pullback of the stalk valuation of $`X(i)` at $`x` along the stalk map. If these
+valuations agree for any two points with the same image, they make $`Z` a pre-adic space
+{forward_lean (ns := TauCeti.PreAdicSpace)}`descend X π`, and every $`\pi i` a morphism of pre-adic
+spaces $`X(i) \longrightarrow \operatorname{descend}(X, \pi)`.
 
 The agreement hypothesis holds as soon as any two points with the same image come from a common
-point `w` of a pre-adic space `W`, through morphisms of pre-adic spaces `g₁ : W ⟶ X i` and
-`g₂ : W ⟶ X j` with `g₁ ≫ π i = g₂ ≫ π j` (`comap_stalkMap_base_eq_of_comp_eq`). Two cases of
-this are the following.
+point $`w` of a pre-adic space $`W`, through morphisms of pre-adic spaces
+$`g_1 : W \longrightarrow X i` and $`g_2 : W \longrightarrow X j` with
+$`g_1 \gg \pi i = g_2 \gg \pi j`
+({forward (full := TauCeti.PreAdicSpace.comap_stalkMap_base_eq_of_comp_eq)}`comap_stalkMap_base_eq_of_comp_eq`).
+Two cases of this are the following.
 
-* A single surjection `π : X ⟶ Z`, the family indexed by `Unit`, with a group of automorphisms
-  `g` of `X` acting transitively on the fibres of `π` and satisfying `g ≫ π = π`. This is how a
-  quotient of a pre-adic space by a group acting with wandering neighbourhoods, such as the adic
-  Fargues–Fontaine curve, becomes a pre-adic space.
-* The charts `U i ⟶ Z` of a presheafed space glued from pre-adic spaces along open immersions,
-  where two points with the same image come from a point of an overlap `V i j`. This is how glued
-  pre-adic spaces are constructed (`TauCeti.PreAdicSpace.GlueData`).
+* A single surjection $`\pi : X \longrightarrow Z`, the family indexed by {name}`Unit`, with a group
+  of automorphisms $`g` of $`X` acting transitively on the fibres of $`\pi` and satisfying
+  $`g \gg \pi = \pi`. This is how a quotient of a pre-adic space by a group acting with wandering
+  neighbourhoods, such as the adic Fargues–Fontaine curve, becomes a pre-adic space.
+* The charts $`U i \longrightarrow Z` of a presheafed space glued from pre-adic spaces along open
+  immersions, where two points with the same image come from a point of an overlap $`V(i, j)`. This
+  is how glued pre-adic spaces are constructed
+  ({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Gluing")}`TauCeti.PreAdicSpace.GlueData`).
 
 ## Main definitions
 
-* `TauCeti.PreAdicSpace.descend`: the pre-adic space with underlying presheafed space `Z`.
-* `TauCeti.PreAdicSpace.toDescend`: `π i` as a morphism of pre-adic spaces `X i ⟶ descend X π`.
+* {forward}`TauCeti.PreAdicSpace.descend`: the pre-adic space with underlying presheafed space $`Z`.
+* {forward}`TauCeti.PreAdicSpace.toDescend`: $`\pi i` as a morphism of pre-adic spaces
+  $`X(i) \longrightarrow \operatorname{descend}(X, \pi)`.
 
 ## Main results
 
-* `TauCeti.PreAdicSpace.stalkValuation_descend_base`: the stalk valuation of `descend X π` at
-  `π i x` is the pullback of the stalk valuation of `X i` at `x`.
-* `TauCeti.PreAdicSpace.comap_stalkMap_base_eq_of_comp_eq`: points with the same image under `π`
-  that come from a common point through morphisms of pre-adic spaces induce the same valuation.
+* {forward}`TauCeti.PreAdicSpace.stalkValuation_descend_base`: the stalk valuation of
+  {forward_lean (ns := TauCeti.PreAdicSpace)}`descend X π` at $`\pi i x` is the pullback of the
+  stalk valuation of $`X(i)` at $`x`.
+* {forward}`TauCeti.PreAdicSpace.comap_stalkMap_base_eq_of_comp_eq`: points with the same image
+  under $`\pi` that come from a common point through morphisms of pre-adic spaces induce the same
+  valuation.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.1, for the category `𝒱^pre`.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.1, for the category
+  $`\mathcal{V}^{\mathrm{pre}}`.
 -/
 
 public section
@@ -80,9 +91,9 @@ variable (hsurj : ∀ z : Z, ∃ (i : ι) (x : X i), (π i).base x = z)
 -- descended space to typecheck.
 @[expose] public section DescendDef
 
-/-- The stalk of `Z` at `z` is identified with the stalk of `X i` at a chosen preimage `x` of `z`,
-`π i x = z`, through the stalk map of `π i`. This is the identification through which `descend`
-transports local rings and valuations. -/
+/-- The stalk of {lean}`Z` at {lean}`z` is identified with the stalk of $`X(i)` at a chosen preimage
+$`x` of {lean}`z`, $`\pi i x = z`, through the stalk map of $`\pi i`. This is the identification
+through which {forward}`descend` transports local rings and valuations. -/
 noncomputable def descendStalkIso (z : Z) :
     ((forgetTop).mapPresheaf.obj Z).presheaf.stalk z ≅
       (X (hsurj z).choose).toRingPresheafedSpace.presheaf.stalk (hsurj z).choose_spec.choose :=
@@ -92,13 +103,14 @@ noncomputable def descendStalkIso (z : Z) :
       (hiso _ _)
 
 variable (X π) in
-/-- **The pre-adic structure descended along `π`.** For morphisms of presheafed spaces
-`π i : X i ⟶ Z` from pre-adic spaces, jointly surjective on points and with invertible stalk
-maps, the presheafed space `Z` with its stalks, local through `descendStalkIso`, and the valuation
-at `z` descended from a chosen preimage of `z`. When two points with the same image induce the
-same valuation on the stalk of `Z` (`hcompat`), the valuation at `π i x` is the one descended from
-`x` (`stalkValuation_descend_base`), and every `π i` is a morphism of pre-adic spaces
-(`toDescend`). -/
+/-- *The pre-adic structure descended along {lean}`π`.* For morphisms of presheafed spaces
+$`\pi i : X i \longrightarrow Z` from pre-adic spaces, jointly surjective on points and with
+invertible stalk maps, the presheafed space {lean}`Z` with its stalks, local through
+{name}`descendStalkIso`, and the valuation at $`z` descended from a chosen preimage of $`z`. When
+two points with the same image induce the same valuation on the stalk of {lean}`Z` (the
+compatibility hypothesis), the valuation at $`\pi i x` is the one descended from $`x`
+({forward}`stalkValuation_descend_base`), and every $`\pi i` is a morphism of pre-adic spaces
+({forward}`toDescend`). -/
 noncomputable def descend : PreAdicSpace.{u} where
   toPresheafedSpace := Z
   isLocalRing z := by
@@ -115,8 +127,8 @@ noncomputable def descend : PreAdicSpace.{u} where
 
 end DescendDef
 
-/-- `descendStalkIso` is the identification of the stalks at `z` and at `π i` of its chosen
-preimage, followed by the stalk map of `π i`. -/
+/-- {name}`descendStalkIso` is the identification of the stalks at {lean}`z` and at $`\pi i` of its
+chosen preimage, followed by the stalk map of $`\pi i`. -/
 theorem descendStalkIso_hom (z : Z) :
     (descendStalkIso hsurj hiso z).hom =
       eqToHom (congrArg ((forgetTop).mapPresheaf.obj Z).presheaf.stalk
@@ -124,14 +136,14 @@ theorem descendStalkIso_hom (z : Z) :
         (toRingPresheafedSpaceHom (π _)).stalkMap (hsurj z).choose_spec.choose :=
   (rfl)
 
-/-- The presheafed space underlying the descended pre-adic space is `Z`. -/
+/-- The presheafed space underlying the descended pre-adic space is {lean}`Z`. -/
 @[simp]
 theorem descend_toPresheafedSpace :
     (descend X π hsurj hiso).toPresheafedSpace = Z :=
   (rfl)
 
-/-- The stalk valuation of the descended space at `z` is the stalk valuation of `X i` at the
-chosen preimage of `z`, pulled back to the stalk of `Z`. -/
+/-- The stalk valuation of the descended space at {lean}`z` is the stalk valuation of $`X(i)` at the
+chosen preimage of {lean}`z`, pulled back to the stalk of {lean}`Z`. -/
 private theorem stalkValuation_descend (z : descend X π hsurj hiso) :
     (descend X π hsurj hiso).stalkValuation z =
       ValuationSpectrum.comap (descendStalkIso hsurj hiso z).hom.hom
@@ -141,11 +153,13 @@ private theorem stalkValuation_descend (z : descend X π hsurj hiso) :
     (descendStalkIso hsurj hiso z).symm.commRingCatIsoToRingEquiv.isLocalRing _ _
     (isLocalHom_of_isIso _) _
 
-/-- **Points coming from a common point induce the same valuation.** If morphisms of pre-adic
-spaces `g₁ : W ⟶ X i` and `g₂ : W ⟶ X j` satisfy `g₁ ≫ π i = g₂ ≫ π j`, then for every point `w`
-of `W` the valuations on the stalk of `Z` at `π i (g₁ w) = π j (g₂ w)` descended from `g₁ w` and
-from `g₂ w` agree. This supplies the compatibility hypothesis of `descend`: for a group of
-automorphisms of a single `X` over `Z` with `g₁ = 𝟙`, and for glued spaces with `W` an overlap. -/
+/-- *Points coming from a common point induce the same valuation.* If morphisms of pre-adic spaces
+{lean}`g₁ : W ⟶ X i` and {lean}`g₂ : W ⟶ X j` satisfy $`g_1 \gg \pi i = g_2 \gg \pi j`, then for
+every point {lean}`w` of {lean}`W` the valuations on the stalk of {lean}`Z` at
+{lean}`(π i).base (g₁.base w) = (π j).base (g₂.base w)` descended from $`g_1 w` and from $`g_2 w`
+agree. This supplies the compatibility hypothesis of {name}`descend`: for a group of automorphisms
+of a single {lean}`X` over {lean}`Z` with $`g_1 = 𝟙`, and for glued spaces with {lean}`W` an
+overlap. -/
 theorem comap_stalkMap_base_eq_of_comp_eq {W : PreAdicSpace.{u}} {i j : ι} (g₁ : W ⟶ X i)
     (g₂ : W ⟶ X j) (hg : g₁.toHom ≫ π i = g₂.toHom ≫ π j) (w : W)
     (h : (π i).base (g₁.base w) = (π j).base (g₂.base w)) :
@@ -182,8 +196,8 @@ theorem comap_stalkMap_base_eq_of_comp_eq {W : PreAdicSpace.{u}} {i j : ι} (g�
               (congrArg (ValuationSpectrum.comap _) (g₁.stalkValuation_eq w).symm)))))
 
 include hcompat in
-/-- **The stalk valuation of the descended space at `π i x`** is the stalk valuation of `X i` at
-`x`, pulled back along the stalk map of `π i`. -/
+/-- *The stalk valuation of the descended space at {lean}`π i x`* is the stalk valuation of
+{lean}`X i` at {lean}`x`, pulled back along the stalk map of {lean}`π i`. -/
 theorem stalkValuation_descend_base (i : ι) (x : X i) :
     (descend X π hsurj hiso).stalkValuation ((π i).base x) =
       ValuationSpectrum.comap ((toRingPresheafedSpaceHom (π i)).stalkMap x).hom
@@ -195,12 +209,12 @@ theorem stalkValuation_descend_base (i : ι) (x : X i) :
 -- The morphism is exposed, as `descend` is: its underlying morphism must be definitionally `π i`
 -- where a diagram of these morphisms is compared with the diagram of the `π i` in presheafed
 -- spaces, as for the charts of glued spaces, and `toDescend_toHom` cannot be rewritten there.
-/-- **`π i` as a morphism of pre-adic spaces** into the descended space. -/
+/-- *{lean}`π i` as a morphism of pre-adic spaces* into the descended space. -/
 @[expose] noncomputable def toDescend (i : ι) : X i ⟶ descend X π hsurj hiso where
   toHom := π i
   stalkValuation_eq x := stalkValuation_descend_base hsurj hiso hcompat i x
 
-/-- The morphism of presheafed spaces underlying `toDescend` is `π i`. -/
+/-- The morphism of presheafed spaces underlying {name}`toDescend` is {lean}`π i`. -/
 @[simp]
 theorem toDescend_toHom (i : ι) : (toDescend hsurj hiso hcompat i).toHom = π i :=
   (rfl)

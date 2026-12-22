@@ -8,44 +8,55 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Completion.Homeomorph
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Homeomorph
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The adic spectrum of `A⟨T/s⟩` is the rational subset
+# The adic spectrum of $`A\langle T/s\rangle` is the rational subset
 
-For a rational subset `R(T/s)` of `Spa (A, A⁺)`, pullback along the structure map
-`ρ : A → A⟨T/s⟩` is a homeomorphism
+For a rational subset $`R(T/s)` of $`\operatorname{Spa}(A, A^+)`, pullback along the structure map
+$`\rho : A \to A\langle T/s\rangle` is a homeomorphism
 
-```text
+```
 Spa (A⟨T/s⟩, A_U⁺) ≃ₜ R(T/s).
 ```
 
-Here `A_U⁺` is the plus ring `completedPlusSubring` puts on `A⟨T/s⟩`: the closure of the image of
-`C`, the integral closure of `A⁺[T/s]` in `A(T/s)`. It agrees with the plus ring Proposition 7.48
-puts on a completion, which is what `completedPlusSubring_eq_completionPlus` records.
+Here $`A_U^+` is the plus ring
+{name (full := TauCeti.Huber.PairOfDefinition.completedPlusSubring)}`completedPlusSubring` puts on
+$`A\langle T/s\rangle`: the closure of the image of $`C`, the integral closure of $`A^+[T/s]` in
+$`A(T/s)`. It agrees with the plus ring Proposition 7.48 puts on a completion, which is what
+{name (full := TauCeti.ValuationSpectrum.completedPlusSubring_eq_completionPlus)}`completedPlusSubring_eq_completionPlus`
+records.
 
-`Spa.Localization.Homeomorph` treats the *uncompleted* topological localization `A(T/s)`; this
-file supplies the completed coordinate ring, and with it the first assertion of Proposition
-8.2 (2).
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Homeomorph` treats the _uncompleted_
+topological localization $`A(T/s)`; this file supplies the completed coordinate ring, and with it
+the first assertion of Proposition 8.2 (2).
 
-No completeness, Tate or Noetherian hypothesis is needed, and `A⁺` is an arbitrary subring
-subject only to the hypothesis `A₀ ≤ A⁺` that `spaLocalizationHomeomorph` already carries.
+No completeness, Tate or Noetherian hypothesis is needed, and $`A^+` is an arbitrary subring subject
+only to the hypothesis $`A_0 \le A^+` that
+{name (full := TauCeti.ValuationSpectrum.spaLocalizationHomeomorph)}`spaLocalizationHomeomorph`
+already carries.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph`: the homeomorphism
-  `Spa (A⟨T/s⟩, A_U⁺) ≃ₜ R(T/s)`.
+* {forward}`TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph`: the homeomorphism
+  between $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` and $`R(T/s)`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph_apply` and
-  `TauCeti.ValuationSpectrum.coe_spaCompletedLocalizationHomeomorph`: the homeomorphism is the
-  canonical map `spaLocToRationalSubset`, so it is that map which is a homeomorphism.
-* `TauCeti.ValuationSpectrum.val_comp_spaCompletedLocalizationHomeomorph`: composing the
-  homeomorphism with the inclusion of `R(T/s)` into `Spa (A, A⁺)` is `spaComapLoc`.
+* {forward}`TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph_apply` and
+  {forward}`TauCeti.ValuationSpectrum.coe_spaCompletedLocalizationHomeomorph`: the homeomorphism is
+  the canonical map
+  {name (full := TauCeti.ValuationSpectrum.spaLocToRationalSubset)}`spaLocToRationalSubset`, so it
+  is that map which is a homeomorphism.
+* {forward}`TauCeti.ValuationSpectrum.val_comp_spaCompletedLocalizationHomeomorph`: composing the
+  homeomorphism with the inclusion of $`R(T/s)` into $`\operatorname{Spa}(A, A^+)` is
+  {name (full := TauCeti.ValuationSpectrum.spaComapLoc)}`spaComapLoc`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 8.2 (2), first
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 8.2 (2), first
   assertion, and Proposition 7.48.
 -/
 
@@ -57,9 +68,9 @@ open TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Localization UniformSp
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- **The adic spectrum of `A⟨T/s⟩` is the rational subset `R(T/s)`** — Wedhorn Proposition
-8.2 (2), first assertion. Pullback along the structure map `A → A⟨T/s⟩` is a homeomorphism onto
-`R(T/s)`. -/
+/-- *The adic spectrum of $`A\langle T/s\rangle` is the rational subset $`R(T/s)`* — Wedhorn
+Proposition 8.2 (2), first assertion. Pullback along the structure map $`A \to A\langle T/s\rangle`
+is a homeomorphism onto $`R(T/s)`. -/
 noncomputable def spaCompletedLocalizationHomeomorph (P : PairOfDefinition A) (Aplus : Subring A)
     (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
     [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S) :
@@ -83,9 +94,10 @@ noncomputable def spaCompletedLocalizationHomeomorph (P : PairOfDefinition A) (A
       (Homeomorph.setCongr (by rw [locUniformSpace_toTopologicalSpace])).trans
         (spaLocalizationHomeomorph P Aplus hP T s S hden)
 
-/-- The homeomorphism is the canonical map `spaLocToRationalSubset`: pullback along the structure
-map `ρ : A → A⟨T/s⟩`. This is what makes `spaCompletedLocalizationHomeomorph` a statement about
-`A⟨T/s⟩` itself rather than about some homeomorphic replacement of it. -/
+/-- The homeomorphism is the canonical map {name}`spaLocToRationalSubset`: pullback along the
+structure map $`\rho : A \to A\langle T/s\rangle`. This is what makes
+{name}`spaCompletedLocalizationHomeomorph` a statement about $`A\langle T/s\rangle` itself rather
+than about some homeomorphic replacement of it. -/
 @[simp]
 theorem spaCompletedLocalizationHomeomorph_apply (P : PairOfDefinition A) (Aplus : Subring A)
     (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
@@ -107,9 +119,10 @@ theorem spaCompletedLocalizationHomeomorph_apply (P : PairOfDefinition A) (Aplus
   refine fun v ↦ Subtype.ext <| Subtype.ext ?_
   simp [spaCompletedLocalizationHomeomorph, hrho]
 
-/-- The homeomorphism, as a function, is pullback along the structure map `ρ : A → A⟨T/s⟩`. This is
-the functional companion of the pointwise `spaCompletedLocalizationHomeomorph_apply`, in the form
-that rewrites under `Set.preimage` and `Set.image`. -/
+/-- The homeomorphism, as a function, is pullback along the structure map
+$`\rho : A \to A\langle T/s\rangle`. This is the functional companion of the pointwise
+{name}`spaCompletedLocalizationHomeomorph_apply`, in the form that rewrites under
+{name}`Set.preimage` and {name}`Set.image`. -/
 @[simp]
 theorem coe_spaCompletedLocalizationHomeomorph (P : PairOfDefinition A) (Aplus : Subring A)
     (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
@@ -124,10 +137,10 @@ theorem coe_spaCompletedLocalizationHomeomorph (P : PairOfDefinition A) (Aplus :
   have _ := isTopologicalRing_locUniformSpace P T s S hden
   funext (spaCompletedLocalizationHomeomorph_apply P Aplus hP T s S hden)
 
-/-- The homeomorphism, followed by the inclusion of `R(T/s)` into `Spa (A, A⁺)`, is pullback
-along the structure map `ρ : A → A⟨T/s⟩`. This is the form that turns a statement about the
-homeomorphism into one about `spaComapLoc`, where the plus ring is visible and the map factors
-through the uncompleted localization. -/
+/-- The homeomorphism, followed by the inclusion of $`R(T/s)` into $`\operatorname{Spa}(A, A^+)`, is
+pullback along the structure map $`\rho : A \to A\langle T/s\rangle`. This is the form that turns a
+statement about the homeomorphism into one about {name}`spaComapLoc`, where the plus ring is visible
+and the map factors through the uncompleted localization. -/
 theorem val_comp_spaCompletedLocalizationHomeomorph (P : PairOfDefinition A) (Aplus : Subring A)
     (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
     [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S) :
@@ -142,8 +155,10 @@ theorem val_comp_spaCompletedLocalizationHomeomorph (P : PairOfDefinition A) (Ap
   funext v
   rw [Function.comp_apply, coe_spaCompletedLocalizationHomeomorph, spaLocToRationalSubset_val]
 
-/-- The inverse of the homeomorphism, followed by `spaComapLoc`, is the inclusion of `R(T/s)` into
-`Spa (A, A⁺)`: the point of `Spa (A⟨T/s⟩, A_U⁺)` lying over `x` pulls back to `x`. -/
+/-- The inverse of the homeomorphism, followed by {name}`spaComapLoc`, is the inclusion of $`R(T/s)`
+into $`\operatorname{Spa}(A, A^+)`: the point of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`
+lying over {lean}`x` pulls back to {lean}`x`.
+-/
 @[simp]
 theorem spaComapLoc_spaCompletedLocalizationHomeomorph_symm (P : PairOfDefinition A)
     (Aplus : Subring A) (hP : P.ringOfDefinition ≤ Aplus) (T : Finset A) (s : A) (S : Type*)

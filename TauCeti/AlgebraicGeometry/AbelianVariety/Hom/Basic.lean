@@ -6,24 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms of abelian varieties
 
 This file supplies the morphism part of the basic abelian-variety API. A homomorphism of abelian
-varieties over `K` is a morphism over `Spec K` preserving the unit and multiplication of the
-underlying group schemes. Such morphisms form the category `AbelianVariety K`, inherited from
-Mathlib's category of commutative group objects.
+varieties over $`K` is a morphism over $`\operatorname{Spec} K` preserving the unit and
+multiplication of the underlying group schemes. Such morphisms form the category
+$`\operatorname{AbelianVariety}(K)`, inherited from Mathlib's category of commutative group objects.
 
-The category morphism type `A ⟶ B` is the type required by the Jacobian's universal property: the
-factorization from the Jacobian to another abelian variety must preserve the group law, rather than
-being only a morphism of the underlying schemes. The characteristic lemmas expose preservation of
-the unit, multiplication, and inverse, as well as the forgetful functors to schemes over `Spec K`
-and to schemes. The pullback `stalkMapZeroPoint` at the identity also respects evaluation
-along the zero section and the identification of the residue field with `K`.
+The category morphism type $`A \longrightarrow B` is the type required by the Jacobian's universal
+property: the factorization from the Jacobian to another abelian variety must preserve the group
+law, rather than being only a morphism of the underlying schemes. The characteristic lemmas expose
+preservation of the unit, multiplication, and inverse, as well as the forgetful functors to schemes
+over $`\operatorname{Spec} K` and to schemes. The pullback
+{forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.stalkMapZeroPoint)}`stalkMapZeroPoint` at
+the identity also respects evaluation along the zero section and the identification of the residue
+field with $`K`.
 
-No external mathematics is vendored; the implementation reuses Mathlib's `CommGrp` category and
-its `IsMonHom` API for group objects in a cartesian monoidal category.
+No external mathematics is vendored; the implementation reuses Mathlib's
+{name}`CategoryTheory.CommGrp` category and its {name}`CategoryTheory.IsMonHom` API for group
+objects in a cartesian monoidal category.
 -/
 
 public section
@@ -46,41 +52,44 @@ noncomputable section
 noncomputable instance : Category (AbelianVariety K) :=
   inferInstanceAs (Category (InducedCategory _ (fun A ↦ CommGrp.mk A.toOver)))
 
-/-- Construct a homomorphism of abelian varieties from a morphism over `Spec K` and proofs that it
-preserves the unit and multiplication. -/
+/-- Construct a homomorphism of abelian varieties from a morphism over $`\operatorname{Spec} K` and
+proofs that it preserves the unit and multiplication. -/
 def Hom.mk' {A B : AbelianVariety K} (f : A.toOver ⟶ B.toOver)
     (one_f : η[A.toOver] ≫ f = η[B.toOver] := by cat_disch)
     (mul_f : μ[A.toOver] ≫ f = (f ⊗ₘ f) ≫ μ[B.toOver] := by cat_disch) : A ⟶ B :=
   InducedCategory.homMk (InducedCategory.homMk (Grp.homMk'' f one_f mul_f))
 
-/-- The forgetful functor from abelian varieties to schemes over `Spec K`. -/
+/-- The forgetful functor from abelian varieties to schemes over $`\operatorname{Spec} K`. -/
 @[expose] noncomputable def Hom.toOverFunctor :
     AbelianVariety K ⥤ Over (Spec (.of K)) :=
   inducedFunctor (fun A : AbelianVariety K ↦ CommGrp.mk A.toOver) ⋙
     CommGrp.forget (Over (Spec (.of K)))
 
-/-- The underlying morphism of group schemes over `Spec K`. -/
+/-- The underlying morphism of group schemes over $`\operatorname{Spec} K`. -/
 abbrev Hom.toOverHom {A B : AbelianVariety K} (f : A ⟶ B) : A.toOver ⟶ B.toOver :=
   (Hom.toOverFunctor).map f
 
-/-- `toOverHom` sends the identity homomorphism to the identity over `Spec K`. -/
+/-- {name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toOverHom)}`toOverHom` sends the
+identity homomorphism to the identity over $`\operatorname{Spec} K`. -/
 lemma Hom.toOverHom_id (A : AbelianVariety K) : Hom.toOverHom (𝟙 A) = 𝟙 A.toOver :=
   (Hom.toOverFunctor).map_id A
 
-/-- `toOverHom` sends composition to composition over `Spec K`. -/
+/-- {name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toOverHom)}`toOverHom` sends
+composition to composition over $`\operatorname{Spec} K`. -/
 @[reassoc]
 lemma Hom.toOverHom_comp {A B C : AbelianVariety K} (f : A ⟶ B) (g : B ⟶ C) :
     Hom.toOverHom (f ≫ g) = Hom.toOverHom f ≫ Hom.toOverHom g :=
   (Hom.toOverFunctor).map_comp f g
 
-/-- `toOverHom` is definitionally the iterated underlying-morphism projection through the two
-induced categories, `CommGrp`, and `Grp`. -/
+/-- {name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toOverHom)}`toOverHom` is
+definitionally the iterated underlying-morphism projection through the two induced categories,
+{name}`CommGrp`, and {name}`Grp`. -/
 private lemma Hom.toOverHom_def {A B : AbelianVariety K} (f : A ⟶ B) :
     Hom.toOverHom f = f.hom.hom.hom.hom :=
   rfl
 
-/-- The underlying morphism over `Spec K` of a homomorphism of abelian varieties is that of the
-underlying homomorphism of group objects, `(CommGrp.forget₂Grp _).map f.hom`. -/
+/-- The underlying morphism over $`\operatorname{Spec} K` of a homomorphism of abelian varieties is
+that of the underlying homomorphism of group objects, {lean}`(CommGrp.forget₂Grp _).map f.hom`. -/
 lemma toOverHom_eq_forget₂Grp_map {A B : AbelianVariety K} (f : A ⟶ B) :
     Hom.toOverHom f = ((CommGrp.forget₂Grp _).map f.hom).hom.hom :=
   (rfl)
@@ -90,8 +99,8 @@ structure. -/
 instance {A B : AbelianVariety K} (f : A ⟶ B) : IsMonHom (Hom.toOverHom f) :=
   Hom.toOverHom_def f ▸ inferInstance
 
-/-- The underlying morphism over `Spec K` of a homomorphism built by `Hom.mk'` is the supplied
-morphism. -/
+/-- The underlying morphism over $`\operatorname{Spec} K` of a homomorphism built by {name}`Hom.mk'`
+is the supplied morphism. -/
 @[simp]
 lemma Hom.toOverHom_mk' {A B : AbelianVariety K} (f : A.toOver ⟶ B.toOver)
     (one_f : η[A.toOver] ≫ f = η[B.toOver] := by cat_disch)
@@ -127,7 +136,7 @@ lemma Hom.inv_hom {A B : AbelianVariety K} (f : A ⟶ B) :
 noncomputable def Hom.toSchemeFunctor : AbelianVariety K ⥤ Scheme :=
   Hom.toOverFunctor ⋙ Over.forget (Spec (.of K))
 
-/-- The object map of `Hom.toSchemeFunctor` returns the underlying scheme. -/
+/-- The object map of {name}`Hom.toSchemeFunctor` returns the underlying scheme. -/
 @[simp]
 lemma Hom.toSchemeFunctor_obj (A : AbelianVariety K) :
     (Hom.toSchemeFunctor (K := K)).obj A = A.toScheme :=
@@ -138,14 +147,14 @@ abbrev Hom.toSchemeHom {A B : AbelianVariety K} (f : A ⟶ B) : A.toScheme ⟶ B
   (Hom.toOverHom f).left
 
 /-- The underlying scheme morphism of a homomorphism of abelian varieties is that of its underlying
-homomorphism of group objects `f.hom.hom`, the form in which group-scheme results such as kernel
-criteria apply. -/
+homomorphism of group objects {lean}`f.hom.hom`, the form in which group-scheme results such as
+kernel criteria apply. -/
 lemma toSchemeHom_eq_hom_hom_hom_hom_left {A B : AbelianVariety K} (f : A ⟶ B) :
     Hom.toSchemeHom f = f.hom.hom.hom.hom.left :=
   (rfl)
 
-/-- The morphism map of `Hom.toSchemeFunctor` returns the underlying scheme morphism, transported
-along its object-map equalities. -/
+/-- The morphism map of {name}`Hom.toSchemeFunctor` returns the underlying scheme morphism,
+transported along its object-map equalities. -/
 @[simp]
 lemma Hom.toSchemeFunctor_map {A B : AbelianVariety K} (f : A ⟶ B) :
     (Hom.toSchemeFunctor (K := K)).map f =
@@ -153,8 +162,8 @@ lemma Hom.toSchemeFunctor_map {A B : AbelianVariety K} (f : A ⟶ B) :
         eqToHom (Hom.toSchemeFunctor_obj B).symm :=
   (rfl)
 
-/-- The underlying scheme morphism of a homomorphism built by `Hom.mk'` is the supplied morphism's
-left component. -/
+/-- The underlying scheme morphism of a homomorphism built by {name}`Hom.mk'` is the supplied
+morphism's left component. -/
 @[simp]
 lemma Hom.toSchemeHom_mk' {A B : AbelianVariety K} (f : A.toOver ⟶ B.toOver)
     (one_f : η[A.toOver] ≫ f = η[B.toOver] := by cat_disch)
@@ -162,13 +171,15 @@ lemma Hom.toSchemeHom_mk' {A B : AbelianVariety K} (f : A.toOver ⟶ B.toOver)
     Hom.toSchemeHom (Hom.mk' f one_f mul_f) = f.left := by
   exact congrArg Over.Hom.left (Hom.toOverHom_mk' f one_f mul_f)
 
-/-- `toSchemeHom` sends the identity homomorphism to the identity scheme morphism. -/
+/-- {name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toSchemeHom)}`toSchemeHom` sends the
+identity homomorphism to the identity scheme morphism. -/
 @[simp]
 lemma Hom.toSchemeHom_id (A : AbelianVariety K) :
     Hom.toSchemeHom (𝟙 A) = 𝟙 A.toScheme :=
   congrArg Over.Hom.left (Hom.toOverHom_id A)
 
-/-- `toSchemeHom` sends composition to composition of scheme morphisms. -/
+/-- {name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toSchemeHom)}`toSchemeHom` sends
+composition to composition of scheme morphisms. -/
 @[simp, reassoc]
 lemma Hom.toSchemeHom_comp {A B C : AbelianVariety K} (f : A ⟶ B) (g : B ⟶ C) :
     Hom.toSchemeHom (f ≫ g) = Hom.toSchemeHom f ≫ Hom.toSchemeHom g :=
@@ -184,13 +195,13 @@ lemma toSchemeHom_zeroPoint {A B : AbelianVariety K} (f : A ⟶ B) :
   exact (Scheme.Hom.comp_apply A.zeroSection (Hom.toSchemeHom f)
     (IsLocalRing.closedPoint K)).symm
 
-/-- Pull back germs at the identity along an abelian variety homomorphism `f`. -/
+/-- Pull back germs at the identity along an abelian variety homomorphism {lean}`f`. -/
 noncomputable def stalkMapZeroPoint {A B : AbelianVariety K} (f : A ⟶ B) :
     B.toScheme.presheaf.stalk B.zeroPoint ⟶ A.toScheme.presheaf.stalk A.zeroPoint :=
   (B.toScheme.presheaf.stalkCongr (.of_eq (toSchemeHom_zeroPoint f).symm)).hom ≫
     (Hom.toSchemeHom f).stalkMap A.zeroPoint
 
-/-- `stalkMapZeroPoint` is the pullback on stalks after identifying the image of the identity.
+/-- {name}`stalkMapZeroPoint` is the pullback on stalks after identifying the image of the identity.
 This is not a simp rule, so that the identity and composition rules can simplify pullbacks
 without exposing the point transport. -/
 lemma stalkMapZeroPoint_eq_stalkCongr_comp {A B : AbelianVariety K} (f : A ⟶ B) :
@@ -228,8 +239,8 @@ lemma stalkMapZeroPoint_comp {A B C : AbelianVariety K} (f : A ⟶ B) (g : B ⟶
   exact (TopCat.Presheaf.stalkSpecializes_comp_assoc _ _ _ _).trans
     (TopCat.Presheaf.stalkSpecializes_comp_assoc _ _ _ _).symm
 
-/-- `stalkMapZeroPoint f` followed by evaluation along the source zero section is evaluation
-along the target zero section, with the stalks identified by `zeroPoint_def`. -/
+/-- {lean}`stalkMapZeroPoint f` followed by evaluation along the source zero section is evaluation
+along the target zero section, with the stalks identified by {name}`zeroPoint_def`. -/
 lemma stalkMapZeroPoint_stalkClosedPointTo {A B : AbelianVariety K} (f : A ⟶ B) :
     stalkMapZeroPoint f ≫
         (A.toScheme.presheaf.stalkCongr (.of_eq A.zeroPoint_def)).hom ≫
@@ -247,9 +258,9 @@ lemma stalkMapZeroPoint_stalkClosedPointTo {A B : AbelianVariety K} (f : A ⟶ B
   exact (TopCat.Presheaf.stalkSpecializes_comp_assoc _ _ _ _).trans
     (TopCat.Presheaf.stalkSpecializes_comp_assoc _ _ _ _).symm
 
-/-- Under `zeroResidueFieldRingEquiv`, the residue field map induced by `stalkMapZeroPoint f`
-is the identity on the ground field `K`. This rule simplifies the composite before
-`zeroResidueFieldRingEquiv_apply` expands the evaluation map. -/
+/-- Under {name}`zeroResidueFieldRingEquiv`, the residue field map induced by
+{lean}`stalkMapZeroPoint f` is the identity on the ground field {lean}`K`. This rule simplifies the
+composite before {name}`zeroResidueFieldRingEquiv_apply` expands the evaluation map. -/
 @[simp↓]
 lemma zeroResidueFieldRingEquiv_map_stalkMapZeroPoint {A B : AbelianVariety K} (f : A ⟶ B)
     (r : IsLocalRing.ResidueField (B.toScheme.presheaf.stalk B.zeroPoint)) :
@@ -262,7 +273,7 @@ lemma zeroResidueFieldRingEquiv_map_stalkMapZeroPoint {A B : AbelianVariety K} (
     congrArg (fun (F : _ ⟶ CommRingCat.of K) ↦ F x) (stalkMapZeroPoint_stalkClosedPointTo f)
 
 /-- The underlying scheme morphism of an abelian-variety homomorphism commutes with the structure
-morphisms to `Spec K`. -/
+morphisms to $`\operatorname{Spec} K`. -/
 -- Not `@[simp]`: `CategoryTheory.Over.w` is already a simp lemma and discharges this goal.
 @[reassoc]
 lemma Hom.toSchemeHom_comp_hom {A B : AbelianVariety K} (f : A ⟶ B) :
@@ -287,13 +298,13 @@ lemma Hom.ext {A B : AbelianVariety K} {f g : A ⟶ B}
   apply CommGrp.hom_ext
   exact Over.OverMorphism.ext h
 
-/-- Forgetting an abelian-variety homomorphism to its underlying morphism over `Spec K` is
-faithful. -/
+/-- Forgetting an abelian-variety homomorphism to its underlying morphism over
+$`\operatorname{Spec} K` is faithful. -/
 instance : (Hom.toOverFunctor (K := K)).Faithful where
   map_injective h := Hom.ext (congrArg Over.Hom.left h)
 
-/-- Two homomorphisms of abelian varieties with the same underlying morphism over `Spec K` are
-equal. -/
+/-- Two homomorphisms of abelian varieties with the same underlying morphism over
+$`\operatorname{Spec} K` are equal. -/
 lemma Hom.toOverHom_injective {A B : AbelianVariety K} {f g : A ⟶ B}
     (h : Hom.toOverHom f = Hom.toOverHom g) : f = g :=
   Hom.toOverFunctor.map_injective h

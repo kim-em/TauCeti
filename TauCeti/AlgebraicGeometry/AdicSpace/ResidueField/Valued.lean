@@ -8,33 +8,38 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.Cont.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.ResidueField.Basic
 public import Mathlib.Topology.Algebra.Valued.WithVal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valued residue field of a point and its completion
 
-`residueFieldValuation v` topologises the residue field `κ(v)` of a point `v : Spv A`, through
-Mathlib's type synonym `WithVal`. This file describes the canonical map `A → κ(v)` for that
-topology: the valuation it computes, and its continuity when `v` is a continuous point.
+$`\operatorname{residueFieldValuation}(v)` topologises the residue field $`\kappa(v)` of a point
+$`v \in \operatorname{Spv}(A)`, through Mathlib's type synonym {name}`WithVal`. This file describes
+the canonical map $`A \to \kappa(v)` for that topology: the valuation it computes, and its
+continuity when $`v` is a continuous point.
 
-The algebraic content of `κ(v)` — the residue ring, the three valuations and their characteristic
-equations — is in `TauCeti.AlgebraicGeometry.AdicSpace.ResidueField.Basic`, which carries no
-topology. This file is where the topology enters, so that a consumer of `κ(v)` as a field need not
-depend on the continuous-valuation API.
+The algebraic content of $`\kappa(v)` — the residue ring, the three valuations and their
+characteristic equations — is in {module}`TauCeti.AlgebraicGeometry.AdicSpace.ResidueField.Basic`,
+which carries no topology. This file is where the topology enters, so that a consumer of
+$`\kappa(v)` as a field need not depend on the continuous-valuation API.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.valued_algebraMap_residueFieldValuation`: the valuation topologising
-  `κ(v)` takes the image of `a : A` to `v.valuation a`.
-* `TauCeti.ValuationSpectrum.continuous_algebraMap_residueFieldValuation`: for a continuous point
-  of a ring with separately continuous operations, `A → κ(v)` is continuous.
-* `TauCeti.ValuationSpectrum.valued_residueFieldCompletionMap` and
-  `TauCeti.ValuationSpectrum.valued_comap_residueFieldCompletionMap`: the canonical map to the
-  completed residue field still computes the original valuation, pointwise and as a valuation.
+* {forward}`TauCeti.ValuationSpectrum.valued_algebraMap_residueFieldValuation`: the valuation
+  topologising $`\kappa(v)` takes the image of $`a : A` to $`v(a)`, the value of the valuation of
+  $`v` at $`a`.
+* {forward}`TauCeti.ValuationSpectrum.continuous_algebraMap_residueFieldValuation`: for a continuous
+  point of a ring with separately continuous operations, $`A \to \kappa(v)` is continuous.
+* {forward}`TauCeti.ValuationSpectrum.valued_residueFieldCompletionMap` and
+  {forward}`TauCeti.ValuationSpectrum.valued_comap_residueFieldCompletionMap`: the canonical map to
+  the completed residue field still computes the original valuation, pointwise and as a valuation.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §2.4 for the residue field and
-  Definition 7.7 for continuity of a valuation.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §2.4 for the residue field
+  and Definition 7.7 for continuity of a valuation.
 -/
 
 public section
@@ -45,12 +50,12 @@ namespace ValuationSpectrum
 
 variable {A : Type*} [CommRing A]
 
-/-- **The valuation topologising `κ(v)` takes the image of `a : A` to `v.valuation a`.** The
-residue field carries the topology of `residueFieldValuation v` through Mathlib's type synonym
-`WithVal`, and `Valued.v` is that valuation.
+/-- *The valuation topologising $`\kappa(v)` takes the image of $`a : A` to {lean}`v.valuation a`.*
+The residue field carries the topology of {lean}`residueFieldValuation v` through Mathlib's type
+synonym {name}`WithVal`, and {name}`Valued.v` is that valuation.
 
-This is the characteristic equation of `residueFieldValuation` at the level of `A` itself,
-rather than of the residue ring `A ⧸ supp v`. -/
+This is the characteristic equation of {name}`residueFieldValuation` at the level of {lean}`A`
+itself, rather than of the residue ring {lean}`A ⧸ supp v`. -/
 @[simp]
 theorem valued_algebraMap_residueFieldValuation (v : Spv A) (a : A) :
     Valued.v (algebraMap A (WithVal (residueFieldValuation v)) a) = v.valuation a := by
@@ -58,13 +63,13 @@ theorem valued_algebraMap_residueFieldValuation (v : Spv A) (a : A) :
   exact (residueFieldValuation_algebraMap v (Ideal.Quotient.mk _ a)).trans <|
     DFunLike.congr_fun (quotientValuation_comap_quotientMk v) a
 
-/-- **A continuous point maps continuously to its residue field.** If `v : Spv A` is continuous
-then the canonical map `A → WithVal (residueFieldValuation v)` is continuous, `κ(v)` carrying
-the topology of `residueFieldValuation v`.
+/-- *A continuous point maps continuously to its residue field.* If {lean}`v : Spv A` is continuous
+then the canonical map {lean}`A → WithVal (residueFieldValuation v)` is continuous, $`\kappa(v)`
+carrying the topology of {lean}`residueFieldValuation v`.
 
-Separate continuity of the ring operations is enough: the topology and the ring structure of `A`
-are related only through translations and multiplication by a constant. Continuity is what lets
-the map be extended along a completion of `A`. -/
+Separate continuity of the ring operations is enough: the topology and the ring structure of
+{lean}`A` are related only through translations and multiplication by a constant. Continuity is what
+lets the map be extended along a completion of {lean}`A`. -/
 theorem continuous_algebraMap_residueFieldValuation [TopologicalSpace A]
     [IsSemitopologicalRing A] {v : Spv A} (hv : v.IsContinuous) :
     Continuous (algebraMap A (WithVal (residueFieldValuation v))) := by
@@ -88,7 +93,7 @@ theorem continuous_algebraMap_residueFieldValuation [TopologicalSpace A]
     (by simp [← hemb, pos_iff_ne_zero])] with z hz
   rwa [Valuation.restrict_lt_iff_lt_embedding, valued_algebraMap_residueFieldValuation, hemb]
 
-/-- The canonical ring map from `A` to the completed valued residue field at `v`. -/
+/-- The canonical ring map from {lean}`A` to the completed valued residue field at {lean}`v`. -/
 noncomputable def residueFieldCompletionMap (v : Spv A) :
     A →+* (residueFieldValuation v).Completion :=
   UniformSpace.Completion.coeRingHom.comp (algebraMap A (WithVal (residueFieldValuation v)))

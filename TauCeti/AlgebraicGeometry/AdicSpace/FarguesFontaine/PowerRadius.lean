@@ -8,21 +8,24 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.FarguesFontaine.GaussPoint
 public import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 
+set_option doc.verso true
+
 /-!
 # The reciprocal radius parameter of a Gauss point
 
-Write the valuation of a pseudouniformiser as `p ^ (-α)` and the Gauss radius as `p ^ (-r)`,
-where `r > 0`. The order-theoretic radius of the resulting Gauss point is `α / r`: its lower
-and upper rational radius bounds are exactly the rational bounds on that real number. Thus a
-window `a ≤ κ ≤ b` selects the interval `a ≤ α / r ≤ b` in the reciprocal radius parameter.
+Write the valuation of a pseudouniformiser as $`p^{-\alpha}` and the Gauss radius as $`p^{-r}`,
+where $`r > 0`. The order-theoretic radius of the resulting Gauss point is $`\alpha / r`: its lower
+and upper rational radius bounds are exactly the rational bounds on that real number. Thus a window
+$`a \le \kappa \le b` selects the interval $`a \le \alpha / r \le b` in the reciprocal radius
+parameter.
 
 This is the change of variables used when identifying Frobenius windows with affinoid spectra
-of the interval rings `B^I`; it does not assign a real radius to arbitrary higher-rank points.
+of the interval rings $`B^I`; it does not assign a real radius to arbitrary higher-rank points.
 
 ## References
 
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, Arizona Winter School 2017 notes, §3.1.
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016, §4.
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, Arizona Winter School 2017 notes, §3.1.
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016, §4.
 -/
 
 public section
@@ -39,8 +42,8 @@ variable {p : ℕ} [Fact p.Prime] {K O : Type*} [Field K] [CommRing O] [Algebra 
 private theorem one_lt_prime_nnreal : (1 : ℝ≥0) < p := by
   exact_mod_cast (Fact.out : p.Prime).one_lt
 
-/-- For `v(ϖ) = p ^ (-α)` and Gauss radius `ρ = p ^ (-r)`, `q` is a lower radius bound of
-the Gauss point exactly when `q ≤ α / r`. -/
+/-- For $`v(\varpi) = p^{-\alpha}` and Gauss radius $`\rho = p^{-r}`, {lean}`q` is a lower radius
+bound of the Gauss point exactly when $`q \le \alpha / r`. -/
 theorem isRadiusLowerBound_gaussPoint_pPower_iff (hv : v.Integers O) (ϖ : O)
     (r α : ℝ) (hr : 0 < r) (hϖ : v (algebraMap O K ϖ) = (p : ℝ≥0) ^ (-α))
     (q : ℚ≥0) :
@@ -52,8 +55,8 @@ theorem isRadiusLowerBound_gaussPoint_pPower_iff (hv : v.Integers O) (ϖ : O)
   rw [isRadiusLowerBound_gaussPoint_iff, hϖ]
   exact NNReal.rpow_num_den_le_iff one_lt_prime_nnreal r hr α q
 
-/-- For `v(ϖ) = p ^ (-α)` and Gauss radius `ρ = p ^ (-r)`, `q` is an upper radius bound of
-the Gauss point exactly when `α / r ≤ q`. -/
+/-- For $`v(\varpi) = p^{-\alpha}` and Gauss radius $`\rho = p^{-r}`, {lean}`q` is an upper radius
+bound of the Gauss point exactly when $`\alpha / r \le q`. -/
 theorem isRadiusUpperBound_gaussPoint_pPower_iff (hv : v.Integers O) (ϖ : O)
     (r α : ℝ) (hr : 0 < r) (hϖ : v (algebraMap O K ϖ) = (p : ℝ≥0) ^ (-α))
     (q : ℚ≥0) :

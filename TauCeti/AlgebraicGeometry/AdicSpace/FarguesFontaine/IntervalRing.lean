@@ -8,62 +8,74 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.FarguesFontaine.GaussPoint
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProperty.Basic
 public import TauCeti.RingTheory.WittVector.IntervalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adic spectrum of an interval ring lies over a window
 
-Let `O` be the ring of integers of a valuation `v : Valuation K ℝ≥0` on a field `K`, perfect of
-characteristic `p`, let `ϖ ∈ O` be a pseudouniformiser, and give `𝕎 O` the `(p, [ϖ])`-adic
-topology. For radii `ρ₁, ρ₂ ∈ (0, 1)` the interval ring `B^I` is the completion of
-`𝕎 O[1/(p [ϖ])]` for the norm `λ_I = max(λ_{ρ₁}, λ_{ρ₂})`
-(`TauCeti.WittVector.IntervalRing`), and its unit ball `B^{I,+}` is its power-bounded subring.
+Let $`O` be the ring of integers of a valuation $`v \colon K \to \mathbb{R}_{\ge 0}` on a field
+$`K`, perfect of characteristic $`p`, let $`\varpi \in O` be a pseudouniformiser, and give
+$`\mathbb{W} O` the $`(p, [\varpi])`-adic topology. For radii $`\rho_1, \rho_2 \in (0, 1)` the
+interval ring $`B^I` is the completion of $`\mathbb{W} O[1/(p [\varpi])]` for the norm
+$`\lambda_I = \max(\lambda_{\rho_1}, \lambda_{\rho_2})` ({name}`TauCeti.WittVector.IntervalRing`),
+and its unit ball $`B^{I,+}` is its power-bounded subring.
 
-This file compares `B^I` with the Frobenius windows of `𝒴 ⊆ Spa(𝕎 O, 𝕎 O)`. The structure map
-`𝕎 O → B^I` is continuous and carries `𝕎 O` into `B^{I,+}`, so pullback along it sends
-`Spa(B^I, B^{I,+})` into `Spa(𝕎 O, 𝕎 O)`; it lands in `𝒴` because `p` and `[ϖ]` are units of
-`B^I`. The radius `κ` of a pulled-back point is bounded by the radii of the two Gauss points
-`η_{ρ₁}` and `η_{ρ₂}`: if `q ≤ κ(η_{ρᵢ})` for `i = 1, 2`, then `[ϖ] ^ b = z p ^ a` in `B^I` with
-`λ_I(z) ≤ 1`, where `q = a / b`, so every point `w` of `Spa(B^I, B^{I,+})` has
-`w([ϖ] ^ b) ≤ w(p ^ a)`, that is, `q ≤ κ(w)`; likewise for upper bounds. Hence if both Gauss
-points lie in a radius band `{v ∈ 𝒴 : q ≤ κ(v) ≤ q'}`, such as a window `U_n` or `V_n`, so does
-the whole image of `Spa(B^I, B^{I,+})`. By
-`TauCeti.FarguesFontaine.isRadiusLowerBound_gaussPoint_iff_rpow` and its upper analogue, when
-`q ≠ 0` and `q' ≠ 0` this happens exactly when both radii lie in
-`[v(ϖ) ^ (1 / q), v(ϖ) ^ (1 / q')]`.
+This file compares $`B^I` with the Frobenius windows of
+$`\mathcal{Y} \subseteq \operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`. The structure map
+$`\mathbb{W} O \to B^I` is continuous and carries $`\mathbb{W} O` into $`B^{I,+}`, so pullback along
+it sends $`\operatorname{Spa}(B^I, B^{I,+})` into $`\operatorname{Spa}(\mathbb{W} O, \mathbb{W} O)`;
+it lands in $`\mathcal{Y}` because $`p` and $`[\varpi]` are units of $`B^I`. The radius $`\kappa`
+of a pulled-back point is bounded by the radii of the two Gauss points $`\eta_{\rho_1}` and
+$`\eta_{\rho_2}`: if $`q \le \kappa(\eta_{\rho_i})` for $`i = 1, 2`, then $`[\varpi]^b = z p^a` in
+$`B^I` with $`\lambda_I(z) \le 1`, where $`q = a / b`, so every point $`w` of
+$`\operatorname{Spa}(B^I, B^{I,+})` has $`w([\varpi]^b) \le w(p^a)`, that is, $`q \le \kappa(w)`;
+likewise for upper bounds. Hence if both Gauss points lie in a radius band
+$`\{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}`, such as a window $`U_n` or $`V_n`, so does the
+whole image of $`\operatorname{Spa}(B^I, B^{I,+})`. By
+{name}`TauCeti.FarguesFontaine.isRadiusLowerBound_gaussPoint_iff_rpow` and its upper analogue, when
+$`q \ne 0` and $`q' \ne 0` this happens exactly when both radii lie in
+$`[v(\varpi)^{1 / q}, v(\varpi)^{1 / q'}]`.
 
 Wedhorn's Lemma 8.1,
-`TauCeti.ValuationSpectrum.existsUnique_continuous_ringHom_of_forall_comap_mem_rationalSubset`,
-then turns this into the comparison map of rings: for every presentation `R(T/s)` of a rational
-subset containing the band, `𝕎 O → B^I` extends uniquely to a continuous ring homomorphism
-`𝕎 O⟨T/s⟩ → B^I` out of the coordinate ring of the rational subset.
+{name}`TauCeti.ValuationSpectrum.existsUnique_continuous_ringHom_of_forall_comap_mem_rationalSubset`,
+then turns this into the comparison map of rings: for every presentation $`R(T/s)` of a rational
+subset containing the band, $`\mathbb{W} O \to B^I` extends uniquely to a continuous ring
+homomorphism $`\mathbb{W} O\langle T/s\rangle \to B^I` out of the coordinate ring of the rational
+subset.
 
 ## Main results
 
-* `TauCeti.FarguesFontaine.comap_algebraMap_intervalRing_mem_spaY` : pullback along
-  `𝕎 O → B^I` sends `Spa(B^I, B^{I,+})` into `𝒴`.
-* `TauCeti.FarguesFontaine.isRadiusLowerBound_comap_algebraMap_intervalRing` and its upper
-  analogue : a radius bound satisfied by both Gauss points `η_{ρ₁}`, `η_{ρ₂}` holds on the image of
-  `Spa(B^I, B^{I,+})`.
-* `TauCeti.FarguesFontaine.comap_algebraMap_intervalRing_mem_radiusBand` : if both Gauss points
-  lie in a radius band `q ≤ κ ≤ q'`, the image of `Spa(B^I, B^{I,+})` lies in it;
-  `TauCeti.FarguesFontaine.comap_algebraMap_intervalRing_mem_windowU` and its `V` analogue are
-  the cases of the windows.
-* `TauCeti.FarguesFontaine.existsUnique_continuous_ringHom_intervalRing_of_radiusBand_subset` :
-  the structure map extends uniquely to a continuous ring homomorphism into `B^I` from the
-  coordinate ring `𝕎 O⟨T/s⟩` of any rational subset `R(T/s)` containing such a band;
-  `TauCeti.FarguesFontaine.existsUnique_continuous_ringHom_intervalRing_of_windowU_subset` and
-  its `V` analogue are the cases of the windows.
-* `TauCeti.FarguesFontaine.ringHomIntervalRing` : that comparison map `𝕎 O⟨T/s⟩ → B^I`, with
-  `continuous_ringHomIntervalRing`, `ringHomIntervalRing_comp_toCompletionLoc` and
-  `eq_ringHomIntervalRing`.
+* {forward}`TauCeti.FarguesFontaine.comap_algebraMap_intervalRing_mem_spaY` : pullback along
+  $`\mathbb{W} O \to B^I` sends $`\operatorname{Spa}(B^I, B^{I,+})` into $`\mathcal{Y}`.
+* {forward}`TauCeti.FarguesFontaine.isRadiusLowerBound_comap_algebraMap_intervalRing` and its upper
+  analogue : a radius bound satisfied by both Gauss points $`\eta_{\rho_1}`, $`\eta_{\rho_2}` holds
+  on the image of $`\operatorname{Spa}(B^I, B^{I,+})`.
+* {forward}`TauCeti.FarguesFontaine.comap_algebraMap_intervalRing_mem_radiusBand` : if both Gauss
+  points lie in a radius band $`q \le \kappa \le q'`, the image of
+  $`\operatorname{Spa}(B^I, B^{I,+})` lies in it;
+  {forward}`TauCeti.FarguesFontaine.comap_algebraMap_intervalRing_mem_windowU` and its $`V` analogue
+  are the cases of the windows.
+* {forward}`TauCeti.FarguesFontaine.existsUnique_continuous_ringHom_intervalRing_of_radiusBand_subset`
+  states that the structure map extends uniquely to a continuous ring homomorphism into $`B^I` from
+  the coordinate ring $`\mathbb{W} O\langle T/s\rangle` of any rational subset $`R(T/s)` containing
+  such a band;
+  {forward}`TauCeti.FarguesFontaine.existsUnique_continuous_ringHom_intervalRing_of_windowU_subset`
+  and its $`V` analogue are the cases of the windows.
+* {forward}`TauCeti.FarguesFontaine.ringHomIntervalRing` : that comparison map
+  $`\mathbb{W} O\langle T/s\rangle \to B^I`, with
+  {forward (full := TauCeti.FarguesFontaine.continuous_ringHomIntervalRing)}`continuous_ringHomIntervalRing`,
+  {forward (full := TauCeti.FarguesFontaine.ringHomIntervalRing_comp_toCompletionLoc)}`ringHomIntervalRing_comp_toCompletionLoc`
+  and {forward (full := TauCeti.FarguesFontaine.eq_ringHomIntervalRing)}`eq_ringHomIntervalRing`.
 
 ## References
 
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, lecture notes, Arizona Winter School 2017,
-  §3.1, for the windows and the rings `B^I`.
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016, no. 8,
-  2544–2567, for the rings `B^I`.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Lemma 8.1.
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, lecture notes, Arizona Winter School 2017,
+  §3.1, for the windows and the rings $`B^I`.
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016, no. 8,
+  2544–2567, for the rings $`B^I`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Lemma 8.1.
 -/
 
 public section
@@ -83,8 +95,10 @@ local notation "𝕎" => _root_.WittVector p
 
 local notation "B^I" => IntervalRing p hv hϖ hϖ' hρ₁ hρ₂
 
-/-- **`Spa(B^I, B^{I,+})` lies over `𝒴`**: pulling a point of `Spa(B^I, B^{I,+})` back along
-`𝕎 O → B^I` gives a point of `𝒴 = D(p) ∩ D([ϖ])`, for the `(p, [ϖ])`-adic topology on `𝕎 O`. -/
+/-- *$`\operatorname{Spa}(B^I, B^{I,+})` lies over $`\mathcal{Y}`*: pulling a point of
+$`\operatorname{Spa}(B^I, B^{I,+})` back along $`\mathbb{W} O \to B^I` gives a point of
+$`\mathcal{Y} = D(p) \cap D([\varpi])`, for the $`(p, [\varpi])`-adic topology on $`\mathbb{W} O`.
+-/
 theorem comap_algebraMap_intervalRing_mem_spaY [TopologicalSpace (𝕎 O)]
     (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ})) {w : Spv B^I}
     (hw : w ∈ spa (powerBoundedSubring B^I)) :
@@ -98,8 +112,8 @@ theorem comap_algebraMap_intervalRing_mem_spaY [TopologicalSpace (𝕎 O)]
     hunit (isPseudoUniformizer_natCast_intervalRing p hv hϖ hϖ' hρ₁ hρ₂).isUnit,
     hunit (isPseudoUniformizer_teichmuller_intervalRing p hv hϖ hϖ' hρ₁ hρ₂).isUnit⟩
 
-/-- If `x = z y` in `B^I` with `z` in the unit ball, then `w(x) ≤ w(y)` at every point `w` of
-`Spa(B^I, B^{I,+})`. -/
+/-- If $`x = z y` in $`B^I` with $`z` in the unit ball, then $`w(x) \le w(y)` at every point
+{lean}`w` of $`\operatorname{Spa}(B^I, B^{I,+})`. -/
 private theorem comap_vle_of_exists_norm_le_one {x y : 𝕎 O} {w : Spv B^I}
     (hw : w ∈ spa (powerBoundedSubring B^I))
     (h : ∃ z : B^I, ‖z‖ ≤ 1 ∧ algebraMap (𝕎 O) B^I x = z * algebraMap (𝕎 O) B^I y) :
@@ -112,9 +126,10 @@ private theorem comap_vle_of_exists_norm_le_one {x y : 𝕎 O} {w : Spv B^I}
   rw [← valuation_le_iff, map_one] at hz'
   exact mul_le_of_le_one_left' hz'
 
-/-- **Lower radius bounds pass from the Gauss points to `Spa(B^I, B^{I,+})`**: if `q ≤ κ(η_{ρ₁})`
-and `q ≤ κ(η_{ρ₂})`, then `q ≤ κ(w)` for the pullback of every point `w` of
-`Spa(B^I, B^{I,+})` along `𝕎 O → B^I`. -/
+/-- *Lower radius bounds pass from the Gauss points to $`\operatorname{Spa}(B^I, B^{I,+})`*: if
+$`q \le \kappa(\eta_{\rho_1})` and $`q \le \kappa(\eta_{\rho_2})`, then $`q \le \kappa(w)` for the
+pullback of every point {lean}`w` of $`\operatorname{Spa}(B^I, B^{I,+})` along
+$`\mathbb{W} O \to B^I`. -/
 theorem isRadiusLowerBound_comap_algebraMap_intervalRing {q : ℚ≥0}
     (h₁ : IsRadiusLowerBound p ϖ q (gaussPoint p hv ρ₁ hρ₁.2))
     (h₂ : IsRadiusLowerBound p ϖ q (gaussPoint p hv ρ₂ hρ₂.2)) {w : Spv B^I}
@@ -128,9 +143,10 @@ theorem isRadiusLowerBound_comap_algebraMap_intervalRing {q : ℚ≥0}
   rw [map_pow, map_natCast]
   exact (IntervalLocalization.isUnit_natCast p hv hϖ hϖ' hρ₁ hρ₂).pow _
 
-/-- **Upper radius bounds pass from the Gauss points to `Spa(B^I, B^{I,+})`**: if `κ(η_{ρ₁}) ≤ q`
-and `κ(η_{ρ₂}) ≤ q`, then `κ(w) ≤ q` for the pullback of every point `w` of
-`Spa(B^I, B^{I,+})` along `𝕎 O → B^I`. -/
+/-- *Upper radius bounds pass from the Gauss points to $`\operatorname{Spa}(B^I, B^{I,+})`*: if
+$`\kappa(\eta_{\rho_1}) \le q` and $`\kappa(\eta_{\rho_2}) \le q`, then $`\kappa(w) \le q` for the
+pullback of every point {lean}`w` of $`\operatorname{Spa}(B^I, B^{I,+})` along
+$`\mathbb{W} O \to B^I`. -/
 theorem isRadiusUpperBound_comap_algebraMap_intervalRing {q : ℚ≥0}
     (h₁ : IsRadiusUpperBound p ϖ q (gaussPoint p hv ρ₁ hρ₁.2))
     (h₂ : IsRadiusUpperBound p ϖ q (gaussPoint p hv ρ₂ hρ₂.2)) {w : Spv B^I}
@@ -148,10 +164,11 @@ variable [TopologicalSpace (WittVector p O)]
   (hI : IsAdic (Ideal.span {(p : WittVector p O), teichmuller p ϖ}))
 
 include hI in
-/-- **`Spa(B^I, B^{I,+})` lies over the radius band containing its Gauss points**: if
-`q ≤ κ(η_{ρᵢ}) ≤ q'` for `i = 1, 2`, then pulling a point of `Spa(B^I, B^{I,+})` back along
-`𝕎 O → B^I` gives a point of the band `{v ∈ 𝒴 : q ≤ κ(v) ≤ q'}`. (The Gauss points lie in `𝒴`
-automatically, by `gaussPoint_mem_spaY`.) The windows `U_n` and `V_n` are such bands. -/
+/-- *$`\operatorname{Spa}(B^I, B^{I,+})` lies over the radius band containing its Gauss points*: if
+$`q \le \kappa(\eta_{\rho_i}) \le q'` for $`i = 1, 2`, then pulling a point of
+$`\operatorname{Spa}(B^I, B^{I,+})` back along $`\mathbb{W} O \to B^I` gives a point of the band
+$`\{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}`. (The Gauss points lie in $`\mathcal{Y}`
+automatically, by {name}`gaussPoint_mem_spaY`.) The windows $`U_n` and $`V_n` are such bands. -/
 theorem comap_algebraMap_intervalRing_mem_radiusBand {q q' : ℚ≥0}
     (h₁ : IsRadiusLowerBound p ϖ q (gaussPoint p hv ρ₁ hρ₁.2) ∧
       IsRadiusUpperBound p ϖ q' (gaussPoint p hv ρ₁ hρ₁.2))
@@ -165,9 +182,9 @@ theorem comap_algebraMap_intervalRing_mem_radiusBand {q q' : ℚ≥0}
     isRadiusUpperBound_comap_algebraMap_intervalRing hv hϖ hϖ' hρ₁ hρ₂ h₁.2 h₂.2 hw⟩
 
 include hI in
-/-- **`Spa(B^I, B^{I,+})` lies over the window `U_n` containing its Gauss points**: if
-`η_{ρ₁}, η_{ρ₂} ∈ U_n`, then pulling a point of `Spa(B^I, B^{I,+})` back along `𝕎 O → B^I`
-gives a point of `U_n`. -/
+/-- *$`\operatorname{Spa}(B^I, B^{I,+})` lies over the window $`U_n` containing its Gauss points*:
+if $`\eta_{\rho_1}, \eta_{\rho_2} \in U_n`, then pulling a point of
+$`\operatorname{Spa}(B^I, B^{I,+})` back along $`\mathbb{W} O \to B^I` gives a point of $`U_n`. -/
 theorem comap_algebraMap_intervalRing_mem_windowU {n : ℤ}
     (h₁ : gaussPoint p hv ρ₁ hρ₁.2 ∈ windowU p ϖ n) (h₂ : gaussPoint p hv ρ₂ hρ₂.2 ∈ windowU p ϖ n)
     {w : Spv B^I} (hw : w ∈ spa (powerBoundedSubring B^I)) :
@@ -176,9 +193,9 @@ theorem comap_algebraMap_intervalRing_mem_windowU {n : ℤ}
     ((mem_windowU_iff _ _).mp h₁).2 ((mem_windowU_iff _ _).mp h₂).2 hw
 
 include hI in
-/-- **`Spa(B^I, B^{I,+})` lies over the window `V_n` containing its Gauss points**: if
-`η_{ρ₁}, η_{ρ₂} ∈ V_n`, then pulling a point of `Spa(B^I, B^{I,+})` back along `𝕎 O → B^I`
-gives a point of `V_n`. -/
+/-- *$`\operatorname{Spa}(B^I, B^{I,+})` lies over the window $`V_n` containing its Gauss points*:
+if $`\eta_{\rho_1}, \eta_{\rho_2} \in V_n`, then pulling a point of
+$`\operatorname{Spa}(B^I, B^{I,+})` back along $`\mathbb{W} O \to B^I` gives a point of $`V_n`. -/
 theorem comap_algebraMap_intervalRing_mem_windowV {n : ℤ}
     (h₁ : gaussPoint p hv ρ₁ hρ₁.2 ∈ windowV p ϖ n) (h₂ : gaussPoint p hv ρ₂ hρ₂.2 ∈ windowV p ϖ n)
     {w : Spv B^I} (hw : w ∈ spa (powerBoundedSubring B^I)) :
@@ -202,11 +219,12 @@ variable {q q' : ℚ≥0}
     IsRadiusUpperBound p ϖ q' (gaussPoint p hv ρ₂ hρ₂.2))
 
 include hI hW h₁ h₂ in
-/-- **The coordinate ring of a rational subset containing a radius band maps to `B^I`.** If the
-Gauss points satisfy `q ≤ κ(η_{ρᵢ}) ≤ q'` and the band `{v ∈ 𝒴 : q ≤ κ(v) ≤ q'}` lies in
-`R(T/s)`, then `𝕎 O → B^I` extends in exactly one way to a continuous ring homomorphism
-`𝕎 O⟨T/s⟩ → B^I`. The windows `U_n` and `V_n` are the cases
-`existsUnique_continuous_ringHom_intervalRing_of_windowU_subset` and its `V` analogue. -/
+/-- *The coordinate ring of a rational subset containing a radius band maps to $`B^I`.* If the Gauss
+points satisfy $`q \le \kappa(\eta_{\rho_i}) \le q'` and the band
+$`\{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}` lies in $`R(T/s)`, then $`\mathbb{W} O \to B^I`
+extends in exactly one way to a continuous ring homomorphism
+$`\mathbb{W} O\langle T/s\rangle \to B^I`. The windows $`U_n` and $`V_n` are the cases
+{forward}`existsUnique_continuous_ringHom_intervalRing_of_windowU_subset` and its $`V` analogue. -/
 theorem existsUnique_continuous_ringHom_intervalRing_of_radiusBand_subset :
     haveI : IsTopologicalRing (𝕎 O) := hI ▸ (Ideal.span _).nonarchimedean.toIsTopologicalRing
     letI := PairOfDefinition.locUniformSpace P T s S hden
@@ -223,13 +241,14 @@ theorem existsUnique_continuous_ringHom_intervalRing_of_radiusBand_subset :
     fun _ hw ↦ hW (comap_algebraMap_intervalRing_mem_radiusBand hv hϖ hϖ' hρ₁ hρ₂ hI h₁ h₂ hw)
 
 include hI hW h₁ h₂ in
-/-- **The comparison map `𝕎 O⟨T/s⟩ → B^I`** for a rational subset `R(T/s)` containing a radius
-band `{v ∈ 𝒴 : q ≤ κ(v) ≤ q'}` (such as a window `U_n` or `V_n`) whose bounds both Gauss points
-`η_{ρ₁}, η_{ρ₂}` satisfy: the continuous ring homomorphism extending `𝕎 O → B^I`, unique by
-`existsUnique_continuous_ringHom_intervalRing_of_radiusBand_subset`.
+/-- *The comparison map $`\mathbb{W} O\langle T/s\rangle \to B^I`* for a rational subset $`R(T/s)`
+containing a radius band $`\{v \in \mathcal{Y} : q \le \kappa(v) \le q'\}` (such as a window $`U_n`
+or $`V_n`) whose bounds both Gauss points $`\eta_{\rho_1}, \eta_{\rho_2}` satisfy: the continuous
+ring homomorphism extending $`\mathbb{W} O \to B^I`, unique by
+{name}`existsUnique_continuous_ringHom_intervalRing_of_radiusBand_subset`.
 
-The body is not exported: consumers use `continuous_ringHomIntervalRing`,
-`ringHomIntervalRing_comp_toCompletionLoc` and `eq_ringHomIntervalRing`. -/
+The body is not exported: consumers use {forward}`continuous_ringHomIntervalRing`,
+{forward}`ringHomIntervalRing_comp_toCompletionLoc` and {forward}`eq_ringHomIntervalRing`. -/
 noncomputable def ringHomIntervalRing :
     haveI : IsTopologicalRing (𝕎 O) := hI ▸ (Ideal.span _).nonarchimedean.toIsTopologicalRing
     letI := PairOfDefinition.locUniformSpace P T s S hden
@@ -241,7 +260,7 @@ noncomputable def ringHomIntervalRing :
   (existsUnique_continuous_ringHom_intervalRing_of_radiusBand_subset hv hϖ hϖ' hρ₁ hρ₂ hI P T s S
     hden hW h₁ h₂).choose
 
-/-- The comparison map `𝕎 O⟨T/s⟩ → B^I` is continuous. -/
+/-- The comparison map $`\mathbb{W} O\langle T/s\rangle \to B^I` is continuous. -/
 theorem continuous_ringHomIntervalRing :
     haveI : IsTopologicalRing (𝕎 O) := hI ▸ (Ideal.span _).nonarchimedean.toIsTopologicalRing
     letI := PairOfDefinition.locUniformSpace P T s S hden
@@ -251,7 +270,8 @@ theorem continuous_ringHomIntervalRing :
   (existsUnique_continuous_ringHom_intervalRing_of_radiusBand_subset hv hϖ hϖ' hρ₁ hρ₂ hI P T s S
     hden hW h₁ h₂).choose_spec.1.1
 
-/-- The comparison map `𝕎 O⟨T/s⟩ → B^I` is compatible with the structure maps from `𝕎 O`. -/
+/-- The comparison map $`\mathbb{W} O\langle T/s\rangle \to B^I` is compatible with the structure
+maps from $`\mathbb{W} O`. -/
 @[simp]
 theorem ringHomIntervalRing_comp_toCompletionLoc :
     haveI : IsTopologicalRing (𝕎 O) := hI ▸ (Ideal.span _).nonarchimedean.toIsTopologicalRing
@@ -263,8 +283,9 @@ theorem ringHomIntervalRing_comp_toCompletionLoc :
   (existsUnique_continuous_ringHom_intervalRing_of_radiusBand_subset hv hϖ hϖ' hρ₁ hρ₂ hI P T s S
     hden hW h₁ h₂).choose_spec.1.2
 
-/-- **Uniqueness of the comparison map**: `ringHomIntervalRing` is the only continuous ring
-homomorphism `𝕎 O⟨T/s⟩ → B^I` compatible with the structure maps from `𝕎 O`. -/
+/-- *Uniqueness of the comparison map*: {name}`ringHomIntervalRing` is the only continuous ring
+homomorphism $`\mathbb{W} O\langle T/s\rangle \to B^I` compatible with the structure maps from
+$`\mathbb{W} O`. -/
 theorem eq_ringHomIntervalRing :
     haveI : IsTopologicalRing (𝕎 O) := hI ▸ (Ideal.span _).nonarchimedean.toIsTopologicalRing
     letI := PairOfDefinition.locUniformSpace P T s S hden
@@ -279,9 +300,10 @@ theorem eq_ringHomIntervalRing :
 end RadiusBand
 
 include hI in
-/-- **The coordinate ring of a rational subset containing `U_n` maps to `B^I`.** If the Gauss
-points `η_{ρ₁}, η_{ρ₂}` lie in the window `U_n` and `U_n ⊆ R(T/s)`, then `𝕎 O → B^I` extends in
-exactly one way to a continuous ring homomorphism `𝕎 O⟨T/s⟩ → B^I`. -/
+/-- *The coordinate ring of a rational subset containing $`U_n` maps to $`B^I`.* If the Gauss points
+$`\eta_{\rho_1}, \eta_{\rho_2}` lie in the window $`U_n` and $`U_n \subseteq R(T/s)`, then
+$`\mathbb{W} O \to B^I` extends in exactly one way to a continuous ring homomorphism
+$`\mathbb{W} O\langle T/s\rangle \to B^I`. -/
 theorem existsUnique_continuous_ringHom_intervalRing_of_windowU_subset {n : ℤ}
     (hU : windowU p ϖ n ⊆ rationalSubset ⊤ T s) (h₁ : gaussPoint p hv ρ₁ hρ₁.2 ∈ windowU p ϖ n)
     (h₂ : gaussPoint p hv ρ₂ hρ₂.2 ∈ windowU p ϖ n) :
@@ -297,9 +319,10 @@ theorem existsUnique_continuous_ringHom_intervalRing_of_windowU_subset {n : ℤ}
     ((mem_windowU_iff _ _).mp h₂).2
 
 include hI in
-/-- **The coordinate ring of a rational subset containing `V_n` maps to `B^I`.** If the Gauss
-points `η_{ρ₁}, η_{ρ₂}` lie in the window `V_n` and `V_n ⊆ R(T/s)`, then `𝕎 O → B^I` extends in
-exactly one way to a continuous ring homomorphism `𝕎 O⟨T/s⟩ → B^I`. -/
+/-- *The coordinate ring of a rational subset containing $`V_n` maps to $`B^I`.* If the Gauss points
+$`\eta_{\rho_1}, \eta_{\rho_2}` lie in the window $`V_n` and $`V_n \subseteq R(T/s)`, then
+$`\mathbb{W} O \to B^I` extends in exactly one way to a continuous ring homomorphism
+$`\mathbb{W} O\langle T/s\rangle \to B^I`. -/
 theorem existsUnique_continuous_ringHom_intervalRing_of_windowV_subset {n : ℤ}
     (hV : windowV p ϖ n ⊆ rationalSubset ⊤ T s) (h₁ : gaussPoint p hv ρ₁ hρ₁.2 ∈ windowV p ϖ n)
     (h₂ : gaussPoint p hv ρ₂ hρ₂.2 ∈ windowV p ϖ n) :

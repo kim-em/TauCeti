@@ -16,86 +16,108 @@ import TauCeti.RingTheory.Huber.LocalizationTopology.StronglyNoetherian
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Laurent.Cover
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness for a two-piece Laurent cover
 
-Let `A` be a complete Hausdorff strongly noetherian Tate ring and `f ∈ A`. The rational subsets
+Let $`A` be a complete Hausdorff strongly noetherian Tate ring and $`f \in A`. The rational subsets
 
-```text
+```
 U₁ = R({f, 1}/1) = {|f| ≤ 1},      U₂ = R({1}/f) = {|f| ≥ 1},      U₁ ∩ U₂ = R({f², f, 1}/(1 · f))
 ```
 
-cover `Spa(A, A⁺)`; the presentation of `U₁ ∩ U₂` is the one `rationalSubset_inter` produces.
-**Wedhorn's Lemma 8.33** says that the augmented Čech complex of the structure presheaf on this
-cover is exact:
+cover $`\operatorname{Spa}(A, A^+)`; the presentation of $`U_1 \cap U_2` is the one
+{name (full := TauCeti.ValuationSpectrum.rationalSubset_inter)}`rationalSubset_inter` produces.
+*Wedhorn's Lemma 8.33* says that the augmented Čech complex of the structure presheaf on this cover
+is exact:
 
-```text
+```
 0 → A → A⟨U₁⟩ × A⟨U₂⟩ → A⟨U₁ ∩ U₂⟩ → 0,      a ↦ (a, a),      (x, y) ↦ x|U₁∩U₂ - y|U₁∩U₂.
 ```
 
-Here `A⟨U⟩` is the completed rational localisation `UniformSpace.Completion S` of a presentation,
-the first map is the product of the structure maps `toCompletionLoc`, and the restrictions are the
-maps `restrictionRingHom` of the refinements `1 · f = 1 · f` (cofactor `f`) and `1 · f = f · 1`
-(cofactor `1`). Each presentation carries its own localisation `S`, but only `U₂` needs a
-`HasDenominatorPower` hypothesis: the one for `U₁` is automatic at the denominator `1`
-(`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_denom_one`), and the one for `U₁ ∩ U₂` is
-built from those two by `TauCeti.Huber.PairOfDefinition.hasDenominatorPower_mul`.
+Here $`A\langle U\rangle` is the completed rational localisation {name}`UniformSpace.Completion`
+$`S` of a presentation, the first map is the product of the structure maps
+{name (full := TauCeti.Huber.PairOfDefinition.toCompletionLoc)}`toCompletionLoc`, and the
+restrictions are the maps
+{name (full := TauCeti.Huber.PairOfDefinition.restrictionRingHom)}`restrictionRingHom` of the
+refinements $`1 \cdot f = 1 \cdot f` (cofactor $`f`) and $`1 \cdot f = f \cdot 1` (cofactor $`1`).
+Each presentation carries its own localisation $`S`, but only $`U_2` needs a
+{name (full := TauCeti.Huber.PairOfDefinition.HasDenominatorPower)}`HasDenominatorPower` hypothesis:
+the one for $`U_1` is automatic at the denominator $`1`
+({name}`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_denom_one`), and the one for
+$`U_1 \cap U_2` is built from those two by
+{name}`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_mul`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.laurentCover_injective`: `A → A⟨U₁⟩ × A⟨U₂⟩` is injective.
-* `TauCeti.ValuationSpectrum.laurentCover_exact`: the kernel of the difference of restrictions
-  `A⟨U₁⟩ × A⟨U₂⟩ → A⟨U₁ ∩ U₂⟩` is the image of `A`.
-* `TauCeti.ValuationSpectrum.laurentCover_surjective`: the difference of restrictions is
+* {forward}`TauCeti.ValuationSpectrum.laurentCover_injective`:
+  $`A \to A\langle U_1\rangle \times A\langle U_2\rangle` is injective.
+* {forward}`TauCeti.ValuationSpectrum.laurentCover_exact`: the kernel of the difference of
+  restrictions $`A\langle U_1\rangle \times A\langle U_2\rangle \to A\langle U_1 \cap U_2\rangle` is
+  the image of $`A`.
+* {forward}`TauCeti.ValuationSpectrum.laurentCover_surjective`: the difference of restrictions is
   surjective.
-* `TauCeti.ValuationSpectrum.spa_subset_iUnion_laurentCover`: the geometric half — the two
-  pieces really do cover `Spa(A, A⁺)`.
+* {forward}`TauCeti.ValuationSpectrum.spa_subset_iUnion_laurentCover`: the geometric half — the two
+  pieces really do cover $`\operatorname{Spa}(A, A^+)`.
 
 ## Implementation notes
 
 As in Wedhorn's (8.2.1), the coordinate rings are presented as quotients of restricted power
-series by `TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv`, for `U₂` at the single
-numerator `1` over the denominator `f`:
+series by {name}`TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv`, for $`U_2` at the single
+numerator $`1` over the denominator $`f`:
 
-```text
+```
 A⟨U₁⟩ = A⟨X⟩ ⧸ (f - X),   A⟨U₂⟩ = A⟨Y⟩ ⧸ (1 - f Y),   A⟨U₁ ∩ U₂⟩ = A⟨X, Y⟩ ⧸ (f² - f X, 1 - f Y).
 ```
 
-The last ideal lies in `(f - X, 1 - XY)`, and under these presentations the two restriction maps
-are induced by the embeddings `A⟨T⟩ → A⟨X, Y⟩`, `T ↦ X` and `T ↦ Y`. The diagram chase then
-reduces surjectivity to `TauCeti.Huber.laurentDiff_surjective` on `A⟨ζ, ζ⁻¹⟩ = A⟨X, Y⟩ ⧸ (1 - XY)`,
-and exactness to `TauCeti.Huber.exact_algebraMap_laurentCoverDiff` on the quotient presentations
-of the cover. Transporting the latter needs only that the presentation maps factor through those
-quotients, which is what the relation hypotheses say; no isomorphism between them is required.
-Injectivity is Corollary 8.32 for the pair `(A, A°)`.
+The last ideal lies in $`(f - X, 1 - XY)`, and under these presentations the two restriction maps
+are induced by the embeddings $`A\langle T\rangle \to A\langle X, Y\rangle`, $`T \mapsto X` and
+$`T \mapsto Y`. The diagram chase then reduces surjectivity to
+{name}`TauCeti.Huber.laurentDiff_surjective` on
+$`A\langle \zeta, \zeta^{-1}\rangle = A\langle X, Y\rangle / (1 - XY)`, and exactness to
+{name}`TauCeti.Huber.exact_algebraMap_laurentCoverDiff` on the quotient presentations of the cover.
+Transporting the latter needs only that the presentation maps factor through those quotients, which
+is what the relation hypotheses say; no isomorphism between them is required. Injectivity is
+Corollary 8.32 for the pair $`(A, A^\circ)`.
 
 The localisation construction accepts arbitrary numerator sets, but the numerator sets here are
-written as `Finset` literals, coerced to sets: that is the form in which rational subsets and their
-presentations take numerators, so the results apply to the pieces `R({f, 1}/1)` and `R({1}/f)` as
-they occur there. Writing a `Finset` literal down needs decidable equality on `A`. That is an
-artefact of the notation rather than a hypothesis of the mathematics, so the public
-results take their instance from `Classical.decEq` instead of assuming `DecidableEq A`; the
-private helpers below stay polymorphic in the instance.
+written as {name}`Finset` literals, coerced to sets: that is the form in which rational subsets and
+their presentations take numerators, so the results apply to the pieces $`R(\{f, 1\}/1)` and
+$`R(\{1\}/f)` as they occur there. Writing a {name}`Finset` literal down needs decidable equality on
+$`A`. That is an artefact of the notation rather than a hypothesis of the mathematics, so the public
+results take their instance from {name}`Classical.decEq` instead of assuming
+{forward_lean}`DecidableEq A`; the private helpers below stay polymorphic in the instance.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), (8.2.1) and Lemma 8.33.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), (8.2.1) and Lemma 8.33.
 
 ## Provenance
 
-AINTLIB (`github.com/CBirkbeck/AINTLIB`, branch `dev/adic-spaces`, commit `37bbdaeb9`,
-Apache-2.0), `projects/AdicSpaces/Adic spaces/LaurentCoverExact.lean`, proves the lemma for its
-quotient rings `B₁_gen f = A⟨X⟩ ⧸ (f - X)`, `B₂_gen f = A⟨X⟩ ⧸ (1 - f X)` and
-`B₁₂_gen f = A⟨ζ, ζ⁻¹⟩ ⧸ (f - ζ)`, over its own `TateAlgebra` and
-`LaurentTateAlgebra A = TateAlgebra₂ A ⧸ (XY - 1)`. The exactness and surjectivity are
-`ker_deltaMap_gen_le_range_epsilonHom_gen` and `deltaMap_gen_surjective` (bundled in `row3_exact`),
-by a chase through `ker_lambdaMap_le_range_iotaHom` (`row2_exact_at_middle`) and
-`lambdaMap_surjective`; its injectivity, `epsilonHom_gen_injective`, is proved for a noetherian
-domain and a non-unit `f` by the Krull intersection theorem. The chase here has the same shape.
-The statements differ: they concern the completed rational localisations and their restriction
-maps, reached through Example 6.38, and injectivity comes from Corollary 8.32 without a domain
-hypothesis. No AINTLIB code is copied.
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], branch
+[dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces), commit
+[37bbdaeb9][AINTLIB-37bbdae], Apache-2.0), [projects/AdicSpaces/Adic
+spaces/LaurentCoverExact.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9/projects/AdicSpaces/Adic%20spaces/LaurentCoverExact.lean),
+proves the lemma for its quotient rings $`\operatorname{B_1\_gen}(f) = A\langle X\rangle / (f - X)`,
+$`\operatorname{B_2\_gen}(f) = A\langle X\rangle / (1 - f X)` and
+$`\operatorname{B_{12}\_gen}(f) = A\langle \zeta, \zeta^{-1}\rangle / (f - \zeta)`, over its own
+Tate algebra and
+$`\operatorname{LaurentTateAlgebra}(A) = \operatorname{TateAlgebra_2}(A) / (XY - 1)`. The exactness
+and surjectivity are the source's lemma that the kernel of the delta map lies in the range of the
+epsilon map and its surjectivity lemma for the delta map (bundled in its exactness lemma for the
+third row), by a chase through its lemma that the kernel of the lambda map lies in the range of the
+iota map (its exactness lemma for the middle of the second row) and `lambdaMap_surjective`; its
+injectivity, `epsilonHom_gen_injective`, is proved for a noetherian domain and a non-unit $`f` by
+the Krull intersection theorem. The chase here has the same shape. The statements differ: they
+concern the completed rational localisations and their restriction maps, reached through Example
+6.38, and injectivity comes from Corollary 8.32 without a domain hypothesis. No AINTLIB code is
+copied.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 open scoped Uniformity
@@ -560,20 +582,21 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopo
   (S₁₂ : Type*) [CommRing S₁₂] [Algebra A S₁₂] [IsLocalization.Away (1 * f) S₁₂]
   (hden₂ : HasDenominatorPower P ({1} : Finset A) f S₂)
 
-/-- **Wedhorn's Lemma 8.33, exactness in the middle.** Let `A` be a complete Hausdorff strongly
-noetherian Tate ring and `f ∈ A`, and let `U₁ = R({f, 1}/1)`, `U₂ = R({1}/f)` and
-`U₁ ∩ U₂ = R({f², f, 1}/(1 · f))`. In
+/-- *Wedhorn's Lemma 8.33, exactness in the middle.* Let {lean}`A` be a complete Hausdorff strongly
+noetherian Tate ring and $`f \in A`, and let $`U_1 = R(\{f, 1\}/1)`, $`U_2 = R(\{1\}/f)` and
+$`U_1 \cap U_2 = R(\{f^2, f, 1\}/(1 \cdot f))`. In
 
-```text
+```
 A → A⟨U₁⟩ × A⟨U₂⟩ → A⟨U₁ ∩ U₂⟩,      a ↦ (a, a),      (x, y) ↦ x|U₁∩U₂ - y|U₁∩U₂,
 ```
 
 the kernel of the second map is the image of the first. The restriction maps are those of the
-refinements with cofactors `f` and `1`. The first map is injective (`laurentCover_injective`) and
-the second surjective (`laurentCover_surjective`). Only `U₂` comes with a standing hypothesis: the
-one for `U₁` is automatic at the denominator `1`
-(`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_denom_one`), and the one for `U₁ ∩ U₂` is
-built from those two by `TauCeti.Huber.PairOfDefinition.hasDenominatorPower_mul`. -/
+refinements with cofactors {lean}`f` and $`1`. The first map is injective
+({forward}`laurentCover_injective`) and the second surjective ({forward}`laurentCover_surjective`).
+Only $`U_2` comes with a standing hypothesis: the one for $`U_1` is automatic at the denominator
+$`1` ({name}`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_denom_one`), and the one for
+$`U_1 \cap U_2` is built from those two by
+{name}`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_mul`. -/
 theorem laurentCover_exact :
     letI hden₁ := hasDenominatorPower_denom_one P ({f, 1} : Finset A) S₁
     letI hden₁₂ := hasDenominatorPower_mul P ({f, 1} : Finset A) ({1} : Finset A)
@@ -623,17 +646,17 @@ theorem laurentCover_exact :
   · rintro ⟨a, rfl, rfl⟩
     simp only [← RingHom.comp_apply, restrictionRingHom_comp_toCompletionLoc, sub_self]
 
-/-- **Wedhorn's Lemma 8.33, surjectivity.** In the notation of `laurentCover_exact`, the
+/-- *Wedhorn's Lemma 8.33, surjectivity.* In the notation of {name}`laurentCover_exact`, the
 difference of restrictions
 
-```text
+```
 A⟨U₁⟩ × A⟨U₂⟩ → A⟨U₁ ∩ U₂⟩,      (x, y) ↦ x|U₁∩U₂ - y|U₁∩U₂
 ```
 
-is surjective. As in `laurentCover_exact`, only `U₂` comes with a standing hypothesis: the one for
-`U₁` is automatic at the denominator `1` and the one for `U₁ ∩ U₂` is built from those two.
-Exactness in the middle and injectivity of `a ↦ (a, a)` are `laurentCover_exact` and
-`laurentCover_injective`. -/
+is surjective. As in {name}`laurentCover_exact`, only $`U_2` comes with a standing hypothesis: the
+one for $`U_1` is automatic at the denominator $`1` and the one for $`U_1 \cap U_2` is built from
+those two. Exactness in the middle and injectivity of $`a \mapsto (a, a)` are
+{name}`laurentCover_exact` and {forward}`laurentCover_injective`. -/
 theorem laurentCover_surjective :
     letI hden₁ := hasDenominatorPower_denom_one P ({f, 1} : Finset A) S₁
     letI hden₁₂ := hasDenominatorPower_mul P ({f, 1} : Finset A) ({1} : Finset A)
@@ -686,13 +709,13 @@ attribute [local instance] Classical.decEq
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A]
 
-/-- **The two Laurent pieces cover the adic spectrum.** For `f ∈ A`, every point of
-`Spa(A, A⁺)` lies in `U₁ = R({f, 1}/1)` or in `U₂ = R({1}/f)`, indexed here by `Bool` so that
-the two pieces form a single family. Every point lies in `R({f, 1}/f)` or in `R({f, 1}/1)`, and
-the first of these lies in `R({1}/f)`.
+/-- *The two Laurent pieces cover the adic spectrum.* For $`f \in A`, every point of
+$`\operatorname{Spa}(A, A^+)` lies in $`U_1 = R(\{f, 1\}/1)` or in $`U_2 = R(\{1\}/f)`, indexed here
+by {name}`Bool` so that the two pieces form a single family. Every point lies in $`R(\{f, 1\}/f)` or
+in $`R(\{f, 1\}/1)`, and the first of these lies in $`R(\{1\}/f)`.
 
-This is the geometric half of the two-piece Laurent cover; `laurentCover_exact`,
-`laurentCover_surjective` and `laurentCover_injective` are the algebraic half. -/
+This is the geometric half of the two-piece Laurent cover; {name}`laurentCover_exact`,
+{name}`laurentCover_surjective` and {forward}`laurentCover_injective` are the algebraic half. -/
 theorem spa_subset_iUnion_laurentCover (Aplus : Subring A) (f : A) :
     spa Aplus ⊆ ⋃ b : Bool, rationalSubset Aplus (cond b ({f, 1} : Finset A) ({1} : Finset A))
         (cond b 1 f) := by
@@ -718,12 +741,13 @@ attribute [local instance] Classical.decEq
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [CompleteSpace A] [T0Space A] [IsTateRing A] [IsStronglyNoetherian A]
 
-/-- **Wedhorn's Lemma 8.33, injectivity.** Let `A` be a complete Hausdorff strongly noetherian
-Tate ring and `f ∈ A`. The map `A → A⟨U₁⟩ × A⟨U₂⟩`, `a ↦ (a, a)`, into the coordinate rings of
-`U₁ = R({f, 1}/1)` and `U₂ = R({1}/f)` is injective. Unlike the other two results of this file it
-needs no presentation of `U₁ ∩ U₂`, and no ring of integral elements has to be chosen.
-The two localisations may lie in independent universes. Exactness in the middle and
-surjectivity are `laurentCover_exact` and `laurentCover_surjective`. -/
+/-- *Wedhorn's Lemma 8.33, injectivity.* Let {lean}`A` be a complete Hausdorff strongly noetherian
+Tate ring and $`f \in A`. The map $`A \to A\langle U_1\rangle \times A\langle U_2\rangle`,
+$`a \mapsto (a, a)`, into the coordinate rings of $`U_1 = R(\{f, 1\}/1)` and $`U_2 = R(\{1\}/f)` is
+injective. Unlike the other two results of this file it needs no presentation of $`U_1 \cap U_2`,
+and no ring of integral elements has to be chosen. The two localisations may lie in independent
+universes. Exactness in the middle and surjectivity are {name}`laurentCover_exact` and
+{name}`laurentCover_surjective`. -/
 theorem laurentCover_injective (P : PairOfDefinition A) (f : A) (S₁ S₂ : Type*) [CommRing S₁]
     [Algebra A S₁] [IsLocalization.Away (1 : A) S₁] [CommRing S₂] [Algebra A S₂]
     [IsLocalization.Away f S₂] (hden₂ : HasDenominatorPower P ({1} : Finset A) f S₂) :

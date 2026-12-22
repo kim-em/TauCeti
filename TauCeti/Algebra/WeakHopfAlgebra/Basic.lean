@@ -13,21 +13,23 @@ set_option doc.verso true
 /-!
 # Weak Hopf algebras
 
-A weak Hopf algebra is a weak bialgebra with an antipode `S` satisfying
-`a₁ S(a₂) = ε_t(a)`, `S(a₁) a₂ = ε_s(a)` and `S(a₁) a₂ S(a₃) = S(a)`, where `ε_t` and `ε_s` are
-the target and source counital maps. When the comultiplication is unital, `ε_t` and `ε_s` are
-both `a ↦ ε(a) 1` and these become the antipode axioms of a Hopf algebra.
+A weak Hopf algebra is a weak bialgebra with an antipode $`S` satisfying
+$`a_1 S(a_2) = \varepsilon_t(a)`, $`S(a_1) a_2 = \varepsilon_s(a)` and
+$`S(a_1) a_2 S(a_3) = S(a)`, where $`\varepsilon_t` and $`\varepsilon_s` are the target and source
+counital maps. When the comultiplication is unital, $`\varepsilon_t` and $`\varepsilon_s` are both
+$`a \mapsto \varepsilon(a) 1` and these become the antipode axioms of a Hopf algebra.
 
 ## Main definitions
 
-* `TauCeti.WeakHopfAlgebra R A`: the structure of a weak Hopf algebra on the `R`-algebra `A`.
-* `TauCeti.WeakHopfAlgebra.toHopfAlgebra`: a weak Hopf algebra with unital comultiplication and
-  counit is a Hopf algebra with the same antipode.
+* {forward_lean}`TauCeti.WeakHopfAlgebra R A`: the structure of a weak Hopf algebra on the
+  $`R`-algebra $`A`.
+* {forward}`TauCeti.WeakHopfAlgebra.toHopfAlgebra`: a weak Hopf algebra with unital
+  comultiplication and counit is a Hopf algebra with the same antipode.
 
 ## Main results
 
-* `TauCeti.WeakHopfAlgebra.ofHopfAlgebra`: every Hopf algebra is a weak Hopf algebra, with the
-  same antipode (`TauCeti.WeakHopfAlgebra.antipode_eq_hopfAlgebra_antipode`).
+* {forward}`TauCeti.WeakHopfAlgebra.ofHopfAlgebra`: every Hopf algebra is a weak Hopf algebra,
+  with the same antipode ({forward}`TauCeti.WeakHopfAlgebra.antipode_eq_hopfAlgebra_antipode`).
 
 ## References
 

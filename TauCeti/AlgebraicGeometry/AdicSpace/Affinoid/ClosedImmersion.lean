@@ -7,25 +7,28 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Affinoid.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed immersions of affinoid adic spaces from quotient mappings
 
-Let `φ : (A, A⁺) → (B, B⁺)` be a quotient mapping of sheafy Huber pairs, that is, an open
-surjection with `B⁺` the integral closure of the image of `A⁺`, and suppose its kernel is closed.
-Then `Spa(B, B⁺) ⟶ Spa(A, A⁺)` is a closed immersion of adic spaces. This is the `ofPair` form of
-the presentation-level criterion
-`ValuationSpectrum.isClosedImmersion_presentationLimitPreAdicSpaceComap_of_isQuotientMapping`,
+Let $`\varphi : (A, A^+) \to (B, B^+)` be a quotient mapping of sheafy Huber pairs, that is, an open
+surjection with $`B^+` the integral closure of the image of $`A^+`, and suppose its kernel is
+closed. Then $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is a closed immersion of
+adic spaces. This is the {name}`TauCeti.AdicSpace.ofPair` form of the presentation-level criterion
+{name (full := TauCeti.ValuationSpectrum.isClosedImmersion_presentationLimitPreAdicSpaceComap_of_isQuotientMapping)}`ValuationSpectrum.isClosedImmersion_presentationLimitPreAdicSpaceComap_of_isQuotientMapping`,
 transported along the comparison isomorphisms with chosen sheafy presentations.
 
 ## Main results
 
-* `TauCeti.AdicSpace.isClosedImmersion_comapOfPair_of_isQuotientMapping`: a quotient mapping of
-  sheafy Huber pairs with closed kernel induces a closed immersion of adic spectra.
+* {forward}`TauCeti.AdicSpace.isClosedImmersion_comapOfPair_of_isQuotientMapping`: a quotient
+  mapping of sheafy Huber pairs with closed kernel induces a closed immersion of adic spectra.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.2 and Proposition 1.2.2.
 -/
 
@@ -43,9 +46,10 @@ variable {A B : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] 
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
 
 open ValuationSpectrum in
-/-- **A quotient mapping of sheafy Huber pairs induces a closed immersion.** If
-`φ : (A, A⁺) → (B, B⁺)` is an open surjection with closed kernel and `B⁺` the integral closure of
-the image of `A⁺`, then `Spa(B, B⁺) ⟶ Spa(A, A⁺)` is a closed immersion. -/
+/-- *A quotient mapping of sheafy Huber pairs induces a closed immersion.* If
+$`\varphi : (A, A^+) \to (B, B^+)` is an open surjection with closed kernel and $`B^+` the integral
+closure of the image of $`A^+`, then $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is
+a closed immersion. -/
 theorem isClosedImmersion_comapOfPair_of_isQuotientMapping {S : Pair A} {T : Pair B}
     (hS : IsSheafyForEveryPresentation S.plus) (hT : IsSheafyForEveryPresentation T.plus)
     {φ : Pair.Hom S T} (hφ : φ.IsQuotientMapping)

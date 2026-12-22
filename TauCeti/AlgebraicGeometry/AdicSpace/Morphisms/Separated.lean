@@ -7,58 +7,67 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Pullback.Diagonal
 public import TauCeti.AlgebraicGeometry.AdicSpace.Pullback.WeaklyFiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separated morphisms of adic spaces
 
 Fibre products of adic spaces need not exist, so Huber's definition of separatedness (Huber 1996,
-Definition 1.3.1) is made inside the class of morphisms for which the self-product `X ×_Y X` is
-known to exist. A morphism `f : X ⟶ Y` of adic spaces is *separated*
-(`TauCeti.AdicSpace.IsSeparated`) if it is locally of weakly finite type, `X` is locally stably
-sheafy, and the image of the diagonal `X ⟶ X ×_Y X` is closed in the underlying space of the fibre
-product of adic spaces. The first two conditions make `X ×_Y X` exist
-(`TauCeti.AdicSpace.hasPullback_self_of_locallyOfWeaklyFiniteType`, in
-`TauCeti.AlgebraicGeometry.AdicSpace.Pullback.WeaklyFiniteType`): a morphism locally of weakly
-finite type is adic, so this is the case of `hasPullback_of_locallyOfWeaklyFiniteType_left` with
-both factors equal to `f`. Huber works under his standing hypothesis (1.1.1), which supplies
-these fibre products; here the hypotheses that do so are part of the definition, which is
-therefore false outside that class.
+Definition 1.3.1) is made inside the class of morphisms for which the self-product $`X \times_Y X`
+is known to exist. A morphism $`f : X \longrightarrow Y` of adic spaces is _separated_
+({forward}`TauCeti.AdicSpace.IsSeparated`) if it is locally of weakly finite type, $`X` is locally
+stably sheafy, and the image of the diagonal $`X \longrightarrow X \times_Y X` is closed in the
+underlying space of the fibre product of adic spaces. The first two conditions make $`X \times_Y X`
+exist ({name}`TauCeti.AdicSpace.hasPullback_self_of_locallyOfWeaklyFiniteType`, in
+{module}`TauCeti.AlgebraicGeometry.AdicSpace.Pullback.WeaklyFiniteType`): a morphism locally of
+weakly finite type is adic, so this is the case of
+{name (full := TauCeti.AdicSpace.hasPullback_of_locallyOfWeaklyFiniteType_left)}`hasPullback_of_locallyOfWeaklyFiniteType_left`
+with both factors equal to $`f`. Huber works under his standing hypothesis (1.1.1), which supplies
+these fibre products; here the hypotheses that do so are part of the definition, which is therefore
+false outside that class.
 
-The closedness is tested in the fibre product of adic spaces, never in the topological fibre
-product `|X| ×_{|Y|} |X|`: the comparison map between the two is surjective but in general not
-injective, and the topological diagonal of the closed unit disc over a field is not closed,
-although the disc is separated. The condition does not depend on the chosen fibre product: for
-any pullback square `IsPullback p q f f`, the diagonal is the morphism `X ⟶ P` with both
-components `𝟙 X`, and its image is closed exactly when that of `pullback.diagonal f` is
-(`TauCeti.AdicSpace.isSeparated_iff_of_isPullback`).
+The closedness is tested in the fibre product of adic spaces, never in the topological fibre product
+$`|X| \times_{|Y|} |X|`: the comparison map between the two is surjective but in general not
+injective, and the topological diagonal of the closed unit disc over a field is not closed, although
+the disc is separated. The condition does not depend on the chosen fibre product: for any pullback
+square $`\operatorname{IsPullback}(p, q, f, f)`, the diagonal is the morphism $`X \longrightarrow P`
+with both components {name}`CategoryTheory.CategoryStruct.id` of $`X`, and its image is closed
+exactly when that of
+{name (full := CategoryTheory.Limits.pullback.diagonal)}`pullback.diagonal` applied to $`f` is
+({forward}`TauCeti.AdicSpace.isSeparated_iff_of_isPullback`).
 
 ## Main definitions
 
-* `TauCeti.AdicSpace.IsSeparated`: separated morphisms of adic spaces.
+* {forward}`TauCeti.AdicSpace.IsSeparated`: separated morphisms of adic spaces.
 
 ## Main results
 
-* `TauCeti.AdicSpace.isSeparated_iff`, `TauCeti.AdicSpace.isSeparated_iff_of_isPullback`: the
-  defining condition, read in `pullback f f` or in any fibre product square.
-* `TauCeti.AdicSpace.IsSeparated.isClosed_range_diagonal`,
-  `TauCeti.AdicSpace.IsSeparated.isClosed_range_lift`: the diagonal of a separated morphism has
-  closed image.
-* `TauCeti.AdicSpace.IsSeparated.respectsIso`: separatedness is invariant under isomorphisms of
-  the source and of the target.
-* `TauCeti.AdicSpace.IsSeparated.of_mono`, `TauCeti.AdicSpace.IsSeparated.of_isOpenImmersion`,
-  `TauCeti.AdicSpace.isSeparated_id_iff`: a monomorphism locally of weakly finite type out of a
-  locally stably sheafy space is separated, since its diagonal is an isomorphism; in particular so
-  are open immersions and identities of such spaces.
-* `TauCeti.AdicSpace.isSeparated_comapOfPair`: for a morphism of complete Hausdorff Huber pairs
-  `(A, A⁺) → (B, B⁺)` topologically of finite type with `B` stably sheafy, the morphism
-  `Spa(B, B⁺) ⟶ Spa(A, A⁺)` is separated, because its diagonal is the closed immersion cut out by
-  the kernel of the multiplication `B ⊗̂_A B → B`.
+* {forward}`TauCeti.AdicSpace.isSeparated_iff`,
+  {forward}`TauCeti.AdicSpace.isSeparated_iff_of_isPullback`: the defining condition, read in
+  $`\operatorname{pullback}(f, f)` or in any fibre product square.
+* {forward}`TauCeti.AdicSpace.IsSeparated.isClosed_range_diagonal`,
+  {forward}`TauCeti.AdicSpace.IsSeparated.isClosed_range_lift`: the diagonal of a separated morphism
+  has closed image.
+* {forward}`TauCeti.AdicSpace.IsSeparated.respectsIso`: separatedness is invariant under
+  isomorphisms of the source and of the target.
+* {forward}`TauCeti.AdicSpace.IsSeparated.of_mono`,
+  {forward}`TauCeti.AdicSpace.IsSeparated.of_isOpenImmersion`,
+  {forward}`TauCeti.AdicSpace.isSeparated_id_iff`: a monomorphism locally of weakly finite type out
+  of a locally stably sheafy space is separated, since its diagonal is an isomorphism; in particular
+  so are open immersions and identities of such spaces.
+* {forward}`TauCeti.AdicSpace.isSeparated_comapOfPair`: for a morphism of complete Hausdorff Huber
+  pairs $`(A, A^+) \to (B, B^+)` topologically of finite type with $`B` stably sheafy, the morphism
+  $`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` is separated, because its
+  diagonal is the closed immersion cut out by the kernel of the multiplication
+  $`B \hat{\otimes}_A B \to B`.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.3, Definition 1.3.1.
-* B. Zavyalov, *Quotients of admissible formal schemes and adic spaces by finite groups*,
+* B. Zavyalov, _Quotients of admissible formal schemes and adic spaces by finite groups_,
   arXiv:2102.02762v2, Appendix B.7, Definition B.7.1 and Remark B.7.2.
 -/
 
@@ -74,12 +83,13 @@ universe u
 
 variable {X Y : AdicSpace.{u}}
 
-/-- **Separated morphisms of adic spaces** (Huber 1996, Definition 1.3.1): `f : X ⟶ Y` is
-*separated* if it is locally of weakly finite type, `X` is locally stably sheafy, so that the
-fibre product `X ×_Y X` exists in `AdicSpace`, and the image of the diagonal `X ⟶ X ×_Y X` is a
-closed subset of the underlying space of that fibre product of adic spaces.
+/-- *Separated morphisms of adic spaces* (Huber 1996, Definition 1.3.1): $`f : X \longrightarrow Y`
+is _separated_ if it is locally of weakly finite type, {lean}`X` is locally stably sheafy, so that
+the fibre product $`X \times_Y X` exists in {name}`AdicSpace`, and the image of the diagonal
+$`X \longrightarrow X \times_Y X` is a closed subset of the underlying space of that fibre product
+of adic spaces.
 
-The type is `MorphismProperty AdicSpace` written out, so that `IsSeparated` is visibly
+The type is {lean}`MorphismProperty AdicSpace` written out, so that {name}`IsSeparated` is visibly
 proposition-valued and its namespace hosts the dot-notation API below. -/
 def IsSeparated : ∀ ⦃X Y : AdicSpace.{u}⦄, (X ⟶ Y) → Prop := fun X _ f ↦
   LocallyOfWeaklyFiniteType f ∧ X.IsLocallyStablySheafy ∧
@@ -103,19 +113,21 @@ theorem IsSeparated.isAdic {f : X ⟶ Y} (hf : IsSeparated f) : IsAdic f :=
 theorem IsSeparated.hasPullback {f : X ⟶ Y} (hf : IsSeparated f) : HasPullback f f :=
   hf.2.2.1
 
-/-- The defining condition of separatedness, read in the chosen fibre product `pullback f f`. -/
+/-- The defining condition of separatedness, read in the chosen fibre product {lean}`pullback f f`.
+-/
 theorem isSeparated_iff (f : X ⟶ Y) [HasPullback f f] :
     IsSeparated f ↔ LocallyOfWeaklyFiniteType f ∧ X.IsLocallyStablySheafy ∧
       IsClosed (Set.range (pullback.diagonal f).hom.base) :=
   ⟨fun ⟨h₁, h₂, _, h₃⟩ ↦ ⟨h₁, h₂, h₃⟩, fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, h₂, inferInstance, h₃⟩⟩
 
-/-- **The diagonal of a separated morphism has closed image** in `pullback f f`. -/
+/-- *The diagonal of a separated morphism has closed image* in {lean}`pullback f f`. -/
 theorem IsSeparated.isClosed_range_diagonal {f : X ⟶ Y} [HasPullback f f] (hf : IsSeparated f) :
     IsClosed (Set.range (pullback.diagonal f).hom.base) :=
   ((isSeparated_iff f).mp hf).2.2
 
-/-- In a pullback square `IsPullback p q f f`, the morphism `X ⟶ P` with both components `𝟙 X`
-has closed image exactly when the diagonal `X ⟶ pullback f f` does. -/
+/-- In a pullback square {lean}`IsPullback p q f f`, the morphism $`X \longrightarrow P` with both
+components {lean}`𝟙 X` has closed image exactly when the diagonal
+$`X \longrightarrow \operatorname{pullback}(f, f)` does. -/
 theorem isClosed_range_lift_id_id_iff {P : AdicSpace.{u}} {p q : P ⟶ X} {f : X ⟶ Y}
     (hs : IsPullback p q f f) :
     IsClosed (Set.range (hs.lift (𝟙 X) (𝟙 X) rfl).hom.base) ↔
@@ -128,9 +140,10 @@ theorem isClosed_range_lift_id_id_iff {P : AdicSpace.{u}} {p q : P ⟶ X} {f : X
   exact (isHomeomorph_hom_base_of_isIso hs.isoPullback.hom).isClosedEmbedding
     |>.isClosed_iff_image_isClosed
 
-/-- **Separatedness in any fibre product square.** For a pullback square `IsPullback p q f f`,
-`f` is separated exactly when it is locally of weakly finite type, `X` is locally stably sheafy,
-and the morphism `X ⟶ P` with both components `𝟙 X` has closed image. -/
+/-- *Separatedness in any fibre product square.* For a pullback square {lean}`IsPullback p q f f`,
+{lean}`f` is separated exactly when it is locally of weakly finite type, {lean}`X` is locally stably
+sheafy, and the morphism $`X \longrightarrow P` with both components {lean}`𝟙 X` has closed image.
+-/
 theorem isSeparated_iff_of_isPullback {P : AdicSpace.{u}} {p q : P ⟶ X} {f : X ⟶ Y}
     (hs : IsPullback p q f f) :
     IsSeparated f ↔ LocallyOfWeaklyFiniteType f ∧ X.IsLocallyStablySheafy ∧
@@ -138,8 +151,8 @@ theorem isSeparated_iff_of_isPullback {P : AdicSpace.{u}} {p q : P ⟶ X} {f : X
   have := hs.hasPullback
   rw [isSeparated_iff, isClosed_range_lift_id_id_iff hs]
 
-/-- **The diagonal of a separated morphism has closed image** in every fibre product square
-`IsPullback p q f f`. -/
+/-- *The diagonal of a separated morphism has closed image* in every fibre product square
+{lean}`IsPullback p q f f`. -/
 theorem IsSeparated.isClosed_range_lift {P : AdicSpace.{u}} {p q : P ⟶ X} {f : X ⟶ Y}
     (hf : IsSeparated f) (hs : IsPullback p q f f) :
     IsClosed (Set.range (hs.lift (𝟙 X) (𝟙 X) rfl).hom.base) :=
@@ -170,7 +183,7 @@ instance IsSeparated.respectsIso : MorphismProperty.RespectsIso IsSeparated.{u} 
     exact ⟨MorphismProperty.RespectsIso.postcomp _ e.hom f hf.locallyOfWeaklyFiniteType,
       hf.isLocallyStablySheafy, hf.isClosed_range_diagonal⟩
 
-/-- **Monomorphisms are separated.** A monomorphism locally of weakly finite type out of a locally
+/-- *Monomorphisms are separated.* A monomorphism locally of weakly finite type out of a locally
 stably sheafy adic space is separated: its diagonal is an isomorphism, hence surjective. -/
 theorem IsSeparated.of_mono (f : X ⟶ Y) [Mono f] (hf : LocallyOfWeaklyFiniteType f)
     (hX : X.IsLocallyStablySheafy) : IsSeparated f := by
@@ -179,7 +192,7 @@ theorem IsSeparated.of_mono (f : X ⟶ Y) [Mono f] (hf : LocallyOfWeaklyFiniteTy
   rw [(isHomeomorph_hom_base_of_isIso (pullback.diagonal f)).surjective.range_eq]
   exact isClosed_univ
 
-/-- **Open immersions are separated.** An open immersion out of a locally stably sheafy adic space
+/-- *Open immersions are separated.* An open immersion out of a locally stably sheafy adic space
 is separated: it is a monomorphism locally of weakly finite type. -/
 theorem IsSeparated.of_isOpenImmersion (f : X ⟶ Y) [PreAdicSpace.IsOpenImmersion f.hom]
     (hX : X.IsLocallyStablySheafy) : IsSeparated f :=
@@ -199,11 +212,12 @@ variable {A B : Type u}
   [CompleteSpace B] [T0Space B] [IsHuberRing B]
   {S : Pair A} {T : Pair B}
 
-/-- **Affinoid morphisms of topologically finite type are separated.** Let
-`φ : (A, A⁺) → (B, B⁺)` be a morphism of complete Hausdorff Huber pairs whose ring homomorphism is
-topologically of finite type, with `B` stably sheafy. Then `Spa(B, B⁺) ⟶ Spa(A, A⁺)` is
-separated: its diagonal is `Spa` of the multiplication `(B, B⁺) ⊗̂_A (B, B⁺) → (B, B⁺)`, a closed
-immersion. -/
+/-- *Affinoid morphisms of topologically finite type are separated.* Let
+$`\varphi : (A, A^+) \to (B, B^+)` be a morphism of complete Hausdorff Huber pairs whose ring
+homomorphism is topologically of finite type, with {lean}`B` stably sheafy. Then
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` is separated: its diagonal
+is $`\operatorname{Spa}` of the multiplication $`(B, B^+) \hat{\otimes}_A (B, B^+) \to (B, B^+)`, a
+closed immersion. -/
 theorem isSeparated_comapOfPair (hS : IsSheafyForEveryPresentation S.plus)
     (hT : IsSheafyForEveryPresentation T.plus) (hB : IsStablySheafyRing.{u, u} B)
     (φ : Pair.Hom S T) (hφ : IsTopologicallyFiniteType φ.toRingHom) :

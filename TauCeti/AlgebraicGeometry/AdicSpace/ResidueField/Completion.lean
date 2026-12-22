@@ -12,22 +12,25 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.HuberPair
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.ValuedField
 import TauCeti.RingTheory.Huber.ValuedField
 
+set_option doc.verso true
+
 /-!
 # The completed residue pair at an analytic point
 
-At a continuous analytic valuation `v` of a Huber ring, the completed residue field
-`(residueFieldValuation v).Completion` is a Tate field. The valuation ring of the completed
-valuation is the closure of the original valuation ring, with the full valuation retained.
-It gives a complete Huber pair, and if `v ∈ Spa(A,A⁺)` the canonical map from `A` is a morphism
-of pairs. The closed point of the completed residue spectrum maps to `v`.
+At a continuous analytic valuation $`v` of a Huber ring, the completed residue field
+{forward_lean (ns := TauCeti.ValuationSpectrum)}`(residueFieldValuation v).Completion` is a Tate
+field. The valuation ring of the completed valuation is the closure of the original valuation
+ring, with the full valuation retained. It gives a complete Huber pair, and if
+$`v \in \operatorname{Spa}(A, A^+)` the canonical map from $`A` is a morphism of pairs.
+The closed point of the completed residue spectrum maps to $`v`.
 
 This is the valued field pair to which one can extend the valuation when constructing
-a geometric point over `v`.
+a geometric point over $`v`.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, §2.5.
-* P. Scholze, [*Étale cohomology of diamonds*](https://arxiv.org/abs/1709.07343), §7.
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, §2.5.
+* P. Scholze, [_Étale cohomology of diamonds_](https://arxiv.org/abs/1709.07343), §7.
 -/
 
 public section
@@ -104,9 +107,9 @@ section
 variable [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
   (S : Pair A) (x : spa S.plus) [IsHuberRing (residueFieldValuation x.val).Completion]
 
-/-- The canonical morphism from `(A,A⁺)` to the completed residue pair at a point of its adic
+/-- The canonical morphism from $`(A,A^+)` to the completed residue pair at a point of its adic
 spectrum. At an analytic point the target is a Tate field by
-`IsAnalyticPoint.isTateRing_residueFieldCompletion`. -/
+{name}`IsAnalyticPoint.isTateRing_residueFieldCompletion`. -/
 noncomputable def residueFieldCompletionHom : S.Hom (residueFieldCompletionPair x.val) where
   toRingHom := residueFieldCompletionMap x.val
   continuous_toRingHom := continuous_residueFieldCompletionMap ((mem_spa_iff _ _).mp x.property).1

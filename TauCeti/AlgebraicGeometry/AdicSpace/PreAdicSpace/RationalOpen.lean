@@ -10,83 +10,100 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Comap
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyAffinoid
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.OpenImmersion
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational subsets are open affinoid subspaces
 
-Let `X = Spa(A, A⁺)` be the presentation-limit pre-adic space of `A` with a plus ring `A⁺` of
-power-bounded elements containing the ring of definition, let `U = R(T/s)` be a rational subset with
-`T` spanning an open ideal, and let `j : Spa(A⟨T/s⟩, A_U⁺) → X` be the open embedding induced by the
-structure map `A → A⟨T/s⟩`. This file proves that the restriction of `X` along `j` is isomorphic in
-`𝒱^pre` to the pre-adic space `Spa(A⟨T/s⟩, A_U⁺)`, Wedhorn's Remark 8.8. The underlying isomorphism
-of presheafed spaces is Wedhorn's Remark 8.4, `presentationLimitPresheafLocIso`; what is added here
-is the compatibility of the stalk valuations, which makes it an isomorphism of pre-adic spaces.
+Let $`X = \operatorname{Spa}(A, A^+)` be the presentation-limit pre-adic space of $`A` with a plus
+ring $`A^+` of power-bounded elements containing the ring of definition, let $`U = R(T/s)` be a
+rational subset with $`T` spanning an open ideal, and let
+$`j : \operatorname{Spa}(A\langle T/s\rangle, A_U^+) \to X` be the open embedding induced by the
+structure map $`A \to A\langle T/s\rangle`. This file proves that the restriction of $`X` along $`j`
+is isomorphic in $`\mathcal{V}^{\mathrm{pre}}` to the pre-adic space
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`, Wedhorn's Remark 8.8. The underlying isomorphism
+of presheafed spaces is Wedhorn's Remark 8.4,
+{name (full := TauCeti.ValuationSpectrum.presentationLimitPresheafLocIso)}`presentationLimitPresheafLocIso`;
+what is added here is the compatibility of the stalk valuations, which makes it an isomorphism of
+pre-adic spaces.
 
-When the structure presheaf of `Spa(A⟨T/s⟩, A_U⁺)` is a sheaf, the structure map `A → A⟨T/s⟩`
-induces a morphism of pre-adic spaces `Spa(A⟨T/s⟩, A_U⁺) ⟶ X`. It is this isomorphism followed by
-the inclusion of the restriction, so it is an open immersion with image `U`. This is the form in
-which morphisms of adic spectra induced by rational localisations are compared with restrictions
-to rational subsets.
+When the structure presheaf of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is a sheaf, the
+structure map $`A \to A\langle T/s\rangle` induces a morphism of pre-adic spaces
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+) \longrightarrow X`. It is this isomorphism followed
+by the inclusion of the restriction, so it is an open immersion with image $`U`. This is the form in
+which morphisms of adic spectra induced by rational localisations are compared with restrictions to
+rational subsets.
 
-Consequently every rational open of `X` is an open affinoid subspace, and when `A` is a Huber ring
-the open affinoid subspaces of `X` form a basis of its topology. That is the basis hypothesis of
-`TauCeti.PreAdicSpace.isSheafy_of_isAdapted_of_isSheaf_affinoidOpens`, under which the sheaf
+Consequently every rational open of $`X` is an open affinoid subspace, and when $`A` is a Huber ring
+the open affinoid subspaces of $`X` form a basis of its topology. That is the basis hypothesis of
+{name}`TauCeti.PreAdicSpace.isSheafy_of_isAdapted_of_isSheaf_affinoidOpens`, under which the sheaf
 condition can be checked on open affinoid subspaces. Since the whole space is rational and the
 structure presheaf is adapted to the rational opens, hence to the larger family of open affinoid
-subspaces, `X` is a pre-adic space in Wedhorn's sense.
+subspaces, $`X` is a pre-adic space in Wedhorn's sense.
 
 ## The stalk valuations
 
 The valuation on the stalk at a point is determined by its pullbacks along the germ maps of the
-rational neighbourhoods of the point (`eq_presentationLimitStalkValuation`). For a rational
-neighbourhood `R(p')` of `y` in `Spa(A⟨T/s⟩, A_U⁺)`, present `j(R(p'))` by `p`. The germ maps of
-`R(p')` at `y` and of `R(p)` at `j(y)` correspond under the ring isomorphism
-`A⟨p⟩ ≅ A⟨T/s⟩⟨p'⟩` of Remark 8.4, and that isomorphism matches the points of the two coordinate
-rings determined by `j(y)` and by `y` (`comap_presentationLimitLocIso_rationalLocalizationPoint`).
+rational neighbourhoods of the point
+({name (full := TauCeti.ValuationSpectrum.eq_presentationLimitStalkValuation)}`eq_presentationLimitStalkValuation`).
+For a rational neighbourhood $`R(p')` of $`y` in $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`,
+present $`j(R(p'))` by $`p`. The germ maps of $`R(p')` at $`y` and of $`R(p)` at $`j(y)` correspond
+under the ring isomorphism $`A\langle p\rangle \cong A\langle T/s\rangle\langle p'\rangle` of Remark
+8.4, and that isomorphism matches the points of the two coordinate rings determined by $`j(y)` and
+by $`y`
+({name (full := TauCeti.ValuationSpectrum.comap_presentationLimitLocIso_rationalLocalizationPoint)}`comap_presentationLimitLocIso_rationalLocalizationPoint`).
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceLocIso`: the isomorphism in `𝒱^pre`
-  between the restriction of `Spa(A, A⁺)` along `j` and `Spa(A⟨T/s⟩, A_U⁺)`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceLocIso`: the isomorphism in
+  $`\mathcal{V}^{\mathrm{pre}}` between the restriction of $`\operatorname{Spa}(A, A^+)` along $`j`
+  and $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_toCompletionLoc`: the morphism
-  induced by the structure map `A → A⟨T/s⟩` is `presentationLimitPreAdicSpaceLocIso` followed by
-  the inclusion of the restriction of `X` along `j`.
-* `TauCeti.ValuationSpectrum.isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLoc`:
-  that morphism is an open immersion, with image `R(T/s)`
-  (`TauCeti.ValuationSpectrum.range_presentationLimitPreAdicSpaceComap_toCompletionLoc_base`).
-* `TauCeti.ValuationSpectrum.isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLocHom`
-  and `TauCeti.ValuationSpectrum.range_presentationLimitPreAdicSpaceComap_toCompletionLocHom_base`:
-  the same for the structure morphism `(A, A⁺) → (A⟨T/s⟩, A_U⁺)` of the rational localisation
-  pair, the form in which it is composed with other morphisms of Huber pairs; when `R(T/s)` covers
-  `Spa(A, A⁺)`, this open immersion is an isomorphism
-  (`exists_iso_presentationLimitPreAdicSpaceComap_toCompletionLocHom_of_forall_mem`).
-* `TauCeti.ValuationSpectrum.isAffinoid_restrict_spaComapLocHom`: the restriction of `Spa(A, A⁺)`
-  along `j` is an affinoid pre-adic space.
-* `TauCeti.ValuationSpectrum.restrictSpaBasicOpenIso`: the restriction of `Spa(A, A⁺)` to the
-  rational subset `R(T/s)` is isomorphic to `Spa(A⟨T/s⟩, A_U⁺)`; on points, its inverse followed
-  by the inclusion of `R(T/s)` is `j` (`restrictSpaBasicOpenIso_inv_base_inclusion'`).
-* `TauCeti.ValuationSpectrum.spaBasicOpen_mem_propOpens`,
-  `TauCeti.ValuationSpectrum.spaRationalOpens_subset_propOpens`,
-  `TauCeti.ValuationSpectrum.isBasis_propOpens_presentationLimitPreAdicSpace`,
-  `TauCeti.ValuationSpectrum.top_mem_propOpens_presentationLimitPreAdicSpace`: generic transport of
-  an isomorphism-closed property `Q` from completed rational localisations to `propOpens Q`, its
-  basis property, and `⊤ ∈ propOpens Q`.
-* `TauCeti.ValuationSpectrum.spaBasicOpen_mem_affinoidOpens`,
-  `TauCeti.ValuationSpectrum.spaRationalOpens_subset_affinoidOpens`: rational subsets are open
-  affinoid subspaces.
-* `TauCeti.ValuationSpectrum.isBasis_affinoidOpens_presentationLimitPreAdicSpace`: the open
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_toCompletionLoc`: the
+  morphism induced by the structure map $`A \to A\langle T/s\rangle` is
+  {forward (full := TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceLocIso)}`presentationLimitPreAdicSpaceLocIso`
+  followed by the inclusion of the restriction of $`X` along $`j`.
+* {forward}`TauCeti.ValuationSpectrum.isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLoc`:
+  that morphism is an open immersion, with image $`R(T/s)`
+  ({forward}`TauCeti.ValuationSpectrum.range_presentationLimitPreAdicSpaceComap_toCompletionLoc_base`).
+* {forward}`TauCeti.ValuationSpectrum.isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLocHom`
+  and
+  {forward}`TauCeti.ValuationSpectrum.range_presentationLimitPreAdicSpaceComap_toCompletionLocHom_base`:
+  the same for the structure morphism $`(A, A^+) \to (A\langle T/s\rangle, A_U^+)` of the rational
+  localisation pair, the form in which it is composed with other morphisms of Huber pairs; when
+  $`R(T/s)` covers $`\operatorname{Spa}(A, A^+)`, this open immersion is an isomorphism
+  ({forward (full := TauCeti.ValuationSpectrum.exists_iso_presentationLimitPreAdicSpaceComap_toCompletionLocHom_of_forall_mem)}`exists_iso_presentationLimitPreAdicSpaceComap_toCompletionLocHom_of_forall_mem`).
+* {forward}`TauCeti.ValuationSpectrum.isAffinoid_restrict_spaComapLocHom`: the restriction of
+  $`\operatorname{Spa}(A, A^+)` along $`j` is an affinoid pre-adic space.
+* {forward}`TauCeti.ValuationSpectrum.restrictSpaBasicOpenIso`: the restriction of
+  $`\operatorname{Spa}(A, A^+)` to the rational subset $`R(T/s)` is isomorphic to
+  $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`; on points, its inverse followed by the
+  inclusion of $`R(T/s)` is $`j`
+  ({forward (full := TauCeti.ValuationSpectrum.restrictSpaBasicOpenIso_inv_base_inclusion')}`restrictSpaBasicOpenIso_inv_base_inclusion'`).
+* {forward}`TauCeti.ValuationSpectrum.spaBasicOpen_mem_propOpens`,
+  {forward}`TauCeti.ValuationSpectrum.spaRationalOpens_subset_propOpens`,
+  {forward}`TauCeti.ValuationSpectrum.isBasis_propOpens_presentationLimitPreAdicSpace`,
+  {forward}`TauCeti.ValuationSpectrum.top_mem_propOpens_presentationLimitPreAdicSpace`: generic
+  transport of an isomorphism-closed property $`Q` from completed rational localisations to
+  {forward_lean (ns := TauCeti.PreAdicSpace)}`propOpens Q`, its basis property, and
+  $`\top \in \operatorname{propOpens}(Q)`.
+* {forward}`TauCeti.ValuationSpectrum.spaBasicOpen_mem_affinoidOpens`,
+  {forward}`TauCeti.ValuationSpectrum.spaRationalOpens_subset_affinoidOpens`: rational subsets are
+  open affinoid subspaces.
+* {forward}`TauCeti.ValuationSpectrum.isBasis_affinoidOpens_presentationLimitPreAdicSpace`: the open
   affinoid subspaces form a basis of the topology.
-* `TauCeti.ValuationSpectrum.isPreAdic_presentationLimitPreAdicSpace`,
-  `TauCeti.PreAdicSpace.isPreAdic_of_isAffinoid`: `Spa(A, A⁺)`, and hence every affinoid pre-adic
-  space, is a pre-adic space, Wedhorn's Remark and Definition 8.10.
+* {forward}`TauCeti.ValuationSpectrum.isPreAdic_presentationLimitPreAdicSpace`,
+  {forward}`TauCeti.PreAdicSpace.isPreAdic_of_isAffinoid`: $`\operatorname{Spa}(A, A^+)`, and hence
+  every affinoid pre-adic space, is a pre-adic space, Wedhorn's Remark and Definition 8.10.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remarks 8.4 and 8.8 and Remark
-  and Definition 8.10.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remarks 8.4 and 8.8 and
+  Remark and Definition 8.10.
 -/
 
 public section
@@ -362,13 +379,15 @@ private noncomputable def restrictLocHom :
       exact (congrArg _ (presentationLimitPreAdicSpace_stalkValuation P Aplus hAplus hP
         (spaComapLocHom P Aplus T s S hden x)).symm).trans h1.symm }
 
-/-- **Wedhorn's Remark 8.8 for the presentation-limit pre-adic spaces.** Let `U = R(T/s)` be a
-rational subset of `X = Spa(A, A⁺)`, where `T` spans an open ideal, `A⁺` consists of power-bounded
-elements and contains the ring of definition, and let `j : Spa(A⟨T/s⟩, A_U⁺) → X` be the open
-embedding induced by the structure map. The restriction of the pre-adic space `X` along `j` is
-isomorphic in `𝒱^pre` to the pre-adic space `Spa(A⟨T/s⟩, A_U⁺)`: the isomorphism is the identity
-on points, it is `presentationLimitPresheafLocIso` on sections
-(`presentationLimitPreAdicSpaceLocIso_hom_toHom`), and it matches the stalk valuations. -/
+/-- *Wedhorn's Remark 8.8 for the presentation-limit pre-adic spaces.* Let $`U = R(T/s)` be a
+rational subset of $`X = \operatorname{Spa}(A, A^+)`, where {lean}`T` spans an open ideal, $`A^+`
+consists of power-bounded elements and contains the ring of definition, and let
+$`j : \operatorname{Spa}(A\langle T/s\rangle, A_U^+) \to X` be the open embedding induced by the
+structure map. The restriction of the pre-adic space $`X` along $`j` is isomorphic in
+$`\mathcal{V}^{\mathrm{pre}}` to the pre-adic space
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`: the isomorphism is the identity on points, it is
+{name}`presentationLimitPresheafLocIso` on sections
+({forward}`presentationLimitPreAdicSpaceLocIso_hom_toHom`), and it matches the stalk valuations. -/
 noncomputable def presentationLimitPreAdicSpaceLocIso :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -386,7 +405,7 @@ noncomputable def presentationLimitPreAdicSpaceLocIso :
     (hf := (restrictLocPresheafedSpaceIso P Aplus T s S hden hAplus hP hT).isIso_hom)
   asIso (restrictLocHom P Aplus T s S hden hAplus hP hT)
 
-/-- On points, `presentationLimitPreAdicSpaceLocIso` is the identity. -/
+/-- On points, {name}`presentationLimitPreAdicSpaceLocIso` is the identity. -/
 @[simp]
 theorem presentationLimitPreAdicSpaceLocIso_hom_base :
     letI := locUniformSpace P T s S hden
@@ -395,9 +414,9 @@ theorem presentationLimitPreAdicSpaceLocIso_hom_base :
     (presentationLimitPreAdicSpaceLocIso P Aplus T s S hden hAplus hP hT).hom.base = 𝟙 _ :=
   (rfl)
 
-/-- The underlying isomorphism of presheafed spaces of `presentationLimitPreAdicSpaceLocIso` is the
-identity on points together with `presentationLimitPresheafLocIso`, Wedhorn's Remark 8.4 for the
-presentation-limit presheaves, on sections. -/
+/-- The underlying isomorphism of presheafed spaces of {name}`presentationLimitPreAdicSpaceLocIso`
+is the identity on points together with {name}`presentationLimitPresheafLocIso`, Wedhorn's Remark
+8.4 for the presentation-limit presheaves, on sections. -/
 theorem presentationLimitPreAdicSpaceLocIso_hom_toHom :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -415,9 +434,10 @@ theorem presentationLimitPreAdicSpaceLocIso_hom_toHom :
   (rfl)
 
 include hT in
-/-- **The restriction of `Spa(A, A⁺)` along `j : Spa(A⟨T/s⟩, A_U⁺) → Spa(A, A⁺)` is an affinoid
-pre-adic space**, isomorphic in `𝒱^pre` to the pre-adic space of the Huber pair
-`(A⟨T/s⟩, A_U⁺)`. -/
+/-- *The restriction of $`\operatorname{Spa}(A, A^+)` along
+$`j : \operatorname{Spa}(A\langle T/s\rangle, A_U^+) \to \operatorname{Spa}(A, A^+)` is an affinoid
+pre-adic space*, isomorphic in $`\mathcal{V}^{\mathrm{pre}}` to the pre-adic space of the Huber pair
+$`(A\langle T/s\rangle, A_U^+)`. -/
 theorem isAffinoid_restrict_spaComapLocHom :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -436,9 +456,12 @@ theorem isAffinoid_restrict_spaComapLocHom :
     (PreAdicSpace.isAffinoid_presentationLimitPreAdicSpace S' (completionLocalization P T s S hden)
       (completionLocalization_ringOfDefinition_le_completedPlusSubring P Aplus hP T s S hden))
 
-/-- **The restriction of `Spa(A, A⁺)` to a rational subset `R(T/s)` is `Spa(A⟨T/s⟩, A_U⁺)`**, for
-`T` spanning an open ideal: `R(T/s)` is the image of `j : Spa(A⟨T/s⟩, A_U⁺) → Spa(A, A⁺)`, and the
-restriction along `j` is `Spa(A⟨T/s⟩, A_U⁺)` by `presentationLimitPreAdicSpaceLocIso`. -/
+/-- *The restriction of $`\operatorname{Spa}(A, A^+)` to a rational subset $`R(T/s)` is
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)`*, for {lean}`T` spanning an open ideal: $`R(T/s)`
+is the image of
+$`j : \operatorname{Spa}(A\langle T/s\rangle, A_U^+) \to \operatorname{Spa}(A, A^+)`, and the
+restriction along $`j` is $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` by
+{name}`presentationLimitPreAdicSpaceLocIso`. -/
 noncomputable def restrictSpaBasicOpenIso :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -462,9 +485,9 @@ noncomputable def restrictSpaBasicOpenIso :
           range_spaComapLoc P Aplus hP T s S hden]) ≪≫
     presentationLimitPreAdicSpaceLocIso P Aplus T s S hden hAplus hP hT
 
-/-- `restrictSpaBasicOpenIso` is compatible with the canonical morphisms to `Spa(A, A⁺)`: its
-inverse followed by the inclusion of `R(T/s)` is the inverse of
-`presentationLimitPreAdicSpaceLocIso` followed by the restriction morphism along `j`. -/
+/-- {name}`restrictSpaBasicOpenIso` is compatible with the canonical morphisms to
+$`\operatorname{Spa}(A, A^+)`: its inverse followed by the inclusion of $`R(T/s)` is the inverse of
+{name}`presentationLimitPreAdicSpaceLocIso` followed by the restriction morphism along $`j`. -/
 @[reassoc (attr := simp)]
 theorem restrictSpaBasicOpenIso_inv_ofRestrict :
     letI := locUniformSpace P T s S hden
@@ -481,8 +504,8 @@ theorem restrictSpaBasicOpenIso_inv_ofRestrict :
   rw [Iso.inv_comp_eq]
   exact (PreAdicSpace.restrictIsoOfRangeEq_hom_ofRestrict _ _ _ _).symm
 
-/-- On points, the inverse of `restrictSpaBasicOpenIso` followed by the inclusion of `R(T/s)` is
-`j : Spa(A⟨T/s⟩, A_U⁺) → Spa(A, A⁺)`. -/
+/-- On points, the inverse of {name}`restrictSpaBasicOpenIso` followed by the inclusion of $`R(T/s)`
+is $`j : \operatorname{Spa}(A\langle T/s\rangle, A_U^+) \to \operatorname{Spa}(A, A^+)`. -/
 @[simp]
 theorem restrictSpaBasicOpenIso_inv_base_inclusion' :
     letI := locUniformSpace P T s S hden
@@ -507,10 +530,11 @@ theorem restrictSpaBasicOpenIso_inv_base_inclusion' :
   rw [PreAdicSpace.comp_base, PreAdicSpace.comp_base, hinv] at h
   exact h.trans (Category.id_comp _)
 
-/-- **Rational subsets into `propOpens`**: for any isomorphism-closed property `Q` of objects of
-`𝒱^pre` and any rational subset `R(T/s)` with `T` spanning an open ideal, if `Q` holds on the
-presentation-limit pre-adic space `Spa(A⟨T/s⟩, A_U⁺)` of the completed localisation, then `R(T/s)`
-belongs to `propOpens Q`. -/
+/-- *Rational subsets into {forward_lean (ns := TauCeti.PreAdicSpace)}`propOpens`*: for any
+isomorphism-closed property {lean}`Q` of objects of $`\mathcal{V}^{\mathrm{pre}}` and any rational
+subset $`R(T/s)` with {lean}`T` spanning an open ideal, if {lean}`Q` holds on the presentation-limit
+pre-adic space $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` of the completed localisation, then
+$`R(T/s)` belongs to {forward_lean (ns := TauCeti.PreAdicSpace)}`propOpens Q`. -/
 theorem spaBasicOpen_mem_propOpens (Q : ObjectProperty PreAdicSpace.{u})
     [Q.IsClosedUnderIsomorphisms] {T : Finset A} {s : A}
     (hT : IsOpen (Ideal.span (T : Set A) : Set A))
@@ -539,8 +563,9 @@ theorem spaBasicOpen_mem_propOpens (Q : ObjectProperty PreAdicSpace.{u})
   exact (PreAdicSpace.mem_propOpens_iff _).mpr <|
     ObjectProperty.prop_of_iso Q (restrictSpaBasicOpenIso P Aplus T s _ hden hAplus hP hT).symm hQ'
 
-/-- If `Q` holds on every rational open `R(T/s)` with `T` spanning an open ideal, then every
-rational open of `Spa(A, A⁺)` lies in `propOpens Q`. -/
+/-- If {lean}`Q` holds on every rational open $`R(T/s)` with $`T` spanning an open ideal, then every
+rational open of $`\operatorname{Spa}(A, A^+)` lies in
+{forward_lean (ns := TauCeti.PreAdicSpace)}`propOpens Q`. -/
 theorem spaRationalOpens_subset_propOpens (Q : ObjectProperty PreAdicSpace.{u})
     (hQ : ∀ {T : Finset A} {s : A}, IsOpen (Ideal.span (T : Set A) : Set A) →
       spaBasicOpen Aplus T s ∈ (presentationLimitPreAdicSpace P Aplus hAplus hP).propOpens Q) :
@@ -549,8 +574,10 @@ theorem spaRationalOpens_subset_propOpens (Q : ObjectProperty PreAdicSpace.{u})
   obtain ⟨T, s, hT, rfl⟩ := mem_spaRationalOpens_iff_exists_spaBasicOpen.mp hU
   exact hQ hT
 
-/-- If every rational open `R(T/s)` with `T` spanning an open ideal lies in `propOpens Q`, then
-`propOpens Q` forms a basis of the topology of `Spa(A, A⁺)`. -/
+/-- If every rational open $`R(T/s)` with $`T` spanning an open ideal lies in
+{forward_lean (ns := TauCeti.PreAdicSpace)}`propOpens Q`, then
+{forward_lean (ns := TauCeti.PreAdicSpace)}`propOpens Q` forms a basis of the topology of
+$`\operatorname{Spa}(A, A^+)`. -/
 theorem isBasis_propOpens_presentationLimitPreAdicSpace (Q : ObjectProperty PreAdicSpace.{u})
     (hQ : ∀ {T : Finset A} {s : A}, IsOpen (Ideal.span (T : Set A) : Set A) →
       spaBasicOpen Aplus T s ∈ (presentationLimitPreAdicSpace P Aplus hAplus hP).propOpens Q) :
@@ -560,18 +587,19 @@ theorem isBasis_propOpens_presentationLimitPreAdicSpace (Q : ObjectProperty PreA
   obtain ⟨V, hV, hxV, hVU⟩ := Opens.isBasis_iff_nbhd.mp (isBasis_spaRationalOpens Aplus) hx
   exact ⟨V, spaRationalOpens_subset_propOpens P Aplus hAplus hP Q hQ hV, hxV, hVU⟩
 
-/-- If every rational open `R(T/s)` with `T` spanning an open ideal lies in `propOpens Q`, then
-the whole space `⊤ = R({1}/1)` lies in `propOpens Q`. -/
+/-- If every rational open $`R(T/s)` with $`T` spanning an open ideal lies in
+{forward_lean (ns := TauCeti.PreAdicSpace)}`propOpens Q`, then the whole space $`\top = R(\{1\}/1)`
+lies in {forward_lean (ns := TauCeti.PreAdicSpace)}`propOpens Q`. -/
 theorem top_mem_propOpens_presentationLimitPreAdicSpace (Q : ObjectProperty PreAdicSpace.{u})
     (hQ : ∀ {T : Finset A} {s : A}, IsOpen (Ideal.span (T : Set A) : Set A) →
       spaBasicOpen Aplus T s ∈ (presentationLimitPreAdicSpace P Aplus hAplus hP).propOpens Q) :
     ⊤ ∈ (presentationLimitPreAdicSpace P Aplus hAplus hP).propOpens Q :=
   spaBasicOpen_singleton_one Aplus ▸ hQ (by simp)
 
-/-- **Rational subsets are open affinoid subspaces.** For `T` spanning an open ideal, the rational
-subset `R(T/s)` of the presentation-limit pre-adic space `Spa(A, A⁺)` is an open affinoid subspace:
-the restriction to it is isomorphic in `𝒱^pre` to `Spa(A⟨T/s⟩, A_U⁺)`
-(`restrictSpaBasicOpenIso`). -/
+/-- *Rational subsets are open affinoid subspaces.* For {lean}`T` spanning an open ideal, the
+rational subset $`R(T/s)` of the presentation-limit pre-adic space $`\operatorname{Spa}(A, A^+)` is
+an open affinoid subspace: the restriction to it is isomorphic in $`\mathcal{V}^{\mathrm{pre}}` to
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` ({name}`restrictSpaBasicOpenIso`). -/
 theorem spaBasicOpen_mem_affinoidOpens {T : Finset A} {s : A}
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) :
     spaBasicOpen Aplus T s ∈ (presentationLimitPreAdicSpace P Aplus hAplus hP).affinoidOpens := by
@@ -581,25 +609,25 @@ theorem spaBasicOpen_mem_affinoidOpens {T : Finset A} {s : A}
     (completionLocalization_ringOfDefinition_le_completedPlusPair P Aplus hAplus hP T s _
       (hasDenominatorPower_of_isOpen_span P T s _ hT))
 
-/-- **Every rational open is an open affinoid subspace** of the presentation-limit pre-adic space
-`Spa(A, A⁺)`. -/
+/-- *Every rational open is an open affinoid subspace* of the presentation-limit pre-adic space
+$`\operatorname{Spa}(A, A^+)`. -/
 theorem spaRationalOpens_subset_affinoidOpens :
     spaRationalOpens Aplus ⊆ (presentationLimitPreAdicSpace P Aplus hAplus hP).affinoidOpens :=
   spaRationalOpens_subset_propOpens P Aplus hAplus hP PreAdicSpace.isAffinoid
     fun hT ↦ spaBasicOpen_mem_affinoidOpens P Aplus hAplus hP hT
 
-/-- **The open affinoid subspaces of `Spa(A, A⁺)` form a basis of its topology**, since the
-rational opens do. This is the basis hypothesis of
-`TauCeti.PreAdicSpace.isSheafy_of_isAdapted_of_isSheaf_affinoidOpens`. -/
+/-- *The open affinoid subspaces of $`\operatorname{Spa}(A, A^+)` form a basis of its topology*,
+since the rational opens do. This is the basis hypothesis of
+{name}`TauCeti.PreAdicSpace.isSheafy_of_isAdapted_of_isSheaf_affinoidOpens`. -/
 theorem isBasis_affinoidOpens_presentationLimitPreAdicSpace :
     Opens.IsBasis (presentationLimitPreAdicSpace P Aplus hAplus hP).affinoidOpens :=
   isBasis_propOpens_presentationLimitPreAdicSpace P Aplus hAplus hP PreAdicSpace.isAffinoid
     fun hT ↦ spaBasicOpen_mem_affinoidOpens P Aplus hAplus hP hT
 
-/-- **`Spa(A, A⁺)` is a pre-adic space** (Wedhorn, Remark and Definition 8.10): the
-presentation-limit pre-adic space of `A` with a plus ring `A⁺` of power-bounded elements containing
-the ring of definition is locally affinoid, since the whole space is a rational open and so an
-open affinoid subspace, and its structure presheaf is adapted to the open affinoid subspaces,
+/-- *$`\operatorname{Spa}(A, A^+)` is a pre-adic space* (Wedhorn, Remark and Definition 8.10): the
+presentation-limit pre-adic space of {lean}`A` with a plus ring $`A^+` of power-bounded elements
+containing the ring of definition is locally affinoid, since the whole space is a rational open and
+so an open affinoid subspace, and its structure presheaf is adapted to the open affinoid subspaces,
 since it is adapted to the rational opens, which are among them. -/
 theorem isPreAdic_presentationLimitPreAdicSpace :
     PreAdicSpace.isPreAdic (presentationLimitPreAdicSpace P Aplus hAplus hP) :=
@@ -804,13 +832,15 @@ private theorem presentationLimitPreAdicSpaceLocIso_hom_comp_comap
     rw [comp_eqToHom_iff, Category.assoc, eqToHom_trans, eqToHom_presentationLimit hW,
       presentationLimitMap_comp]
 
-/-- **The morphism induced by the structure map `A → A⟨T/s⟩` is the open immersion of `R(T/s)`**
-(Wedhorn, Remark 8.8). Let `U = R(T/s)` be a rational subset of `X = Spa(A, A⁺)`, where `T` spans
-an open ideal, `A⁺` consists of power-bounded elements and contains the ring of definition, and
-the structure presheaf of `Spa(A⟨T/s⟩, A_U⁺)` is a sheaf. Then the morphism of pre-adic spaces
-`Spa(A⟨T/s⟩, A_U⁺) ⟶ X` induced by the structure map is the isomorphism
-`presentationLimitPreAdicSpaceLocIso` with the restriction of `X` along
-`j : Spa(A⟨T/s⟩, A_U⁺) → X`, followed by the inclusion of that restriction. -/
+/-- *The morphism induced by the structure map $`A \to A\langle T/s\rangle` is the open immersion of
+$`R(T/s)`* (Wedhorn, Remark 8.8). Let $`U = R(T/s)` be a rational subset of
+$`X = \operatorname{Spa}(A, A^+)`, where {lean}`T` spans an open ideal, $`A^+` consists of
+power-bounded elements and contains the ring of definition, and the structure presheaf of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is a sheaf. Then the morphism of pre-adic spaces
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+) \longrightarrow X` induced by the structure map is
+the isomorphism {name}`presentationLimitPreAdicSpaceLocIso` with the restriction of $`X` along
+$`j : \operatorname{Spa}(A\langle T/s\rangle, A_U^+) \to X`, followed by the inclusion of that
+restriction. -/
 theorem presentationLimitPreAdicSpaceComap_toCompletionLoc
     (hsheaf : letI := locUniformSpace P T s S hden
       letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -834,10 +864,12 @@ theorem presentationLimitPreAdicSpaceComap_toCompletionLoc
     Iso.inv_hom_id_assoc]
 
 include hT in
-/-- **The morphism induced by the structure map `A → A⟨T/s⟩` is an open immersion** of pre-adic
-spaces `Spa(A⟨T/s⟩, A_U⁺) ⟶ Spa(A, A⁺)`, with image the rational subset `R(T/s)`
-(`TauCeti.ValuationSpectrum.range_spaComapLoc`), when `T` spans an open ideal and the structure
-presheaf of `Spa(A⟨T/s⟩, A_U⁺)` is a sheaf. -/
+/-- *The morphism induced by the structure map $`A \to A\langle T/s\rangle` is an open immersion* of
+pre-adic spaces
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+) \longrightarrow \operatorname{Spa}(A, A^+)`, with
+image the rational subset $`R(T/s)` ({name}`TauCeti.ValuationSpectrum.range_spaComapLoc`), when
+{lean}`T` spans an open ideal and the structure presheaf of
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is a sheaf. -/
 theorem isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLoc
     (hsheaf : letI := locUniformSpace P T s S hden
       letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -860,9 +892,10 @@ theorem isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLoc
   exact PreAdicSpace.IsOpenImmersion.comp _ _
 
 
-/-- **The image of the morphism induced by the structure map `A → A⟨T/s⟩` is `R(T/s)`**: on
-points, the morphism `Spa(A⟨T/s⟩, A_U⁺) ⟶ Spa(A, A⁺)` is `j`, whose image is the rational subset
-(`TauCeti.ValuationSpectrum.range_spaComapLoc`). -/
+/-- *The image of the morphism induced by the structure map $`A \to A\langle T/s\rangle` is
+$`R(T/s)`*: on points, the morphism
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+) \longrightarrow \operatorname{Spa}(A, A^+)` is
+$`j`, whose image is the rational subset ({name}`TauCeti.ValuationSpectrum.range_spaComapLoc`). -/
 theorem range_presentationLimitPreAdicSpaceComap_toCompletionLoc_base
     (hsheaf : letI := locUniformSpace P T s S hden
       letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -932,11 +965,12 @@ private theorem isOpenImmersion_and_range_comap_of_eq :
     range_presentationLimitPreAdicSpaceComap_toCompletionLoc_base P U.plus T s L hden
       U.isRingOfIntegralElements.isPowerBounded_of_mem hP hsB⟩
 
-/-- **The structure morphism of a rational localisation pair induces an open immersion**: the
-morphism `Spa(A⟨T/s⟩, A_U⁺) ⟶ Spa(A, A⁺)` induced by `(A, A⁺) → (A⟨T/s⟩, A_U⁺)` is an open
-immersion, when `T` spans an open ideal and the structure presheaf of `Spa(A⟨T/s⟩, A_U⁺)` is a
-sheaf. This is `isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLoc` for the
-morphism of Huber pairs `TauCeti.Huber.PairOfDefinition.toCompletionLocHom`. -/
+/-- *The structure morphism of a rational localisation pair induces an open immersion*: the morphism
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced
+by $`(A, A^+) \to (A\langle T/s\rangle, A_U^+)` is an open immersion, when {lean}`T` spans an open
+ideal and the structure presheaf of $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` is a sheaf.
+This is {name}`isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLoc` for the morphism
+of Huber pairs {name}`TauCeti.Huber.PairOfDefinition.toCompletionLocHom`. -/
 theorem isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLocHom
     (hT : IsOpen (Ideal.span (T : Set A) : Set A))
     (hsheafU : letI := P.locUniformSpace T s L hden
@@ -969,9 +1003,9 @@ theorem isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLocHom
   (isOpenImmersion_and_range_comap_of_eq P hP T s L hden _ (toRingHom_toCompletionLocHom ..) _
     (rationalLocalizationPair_plus ..) _ _ _ _ _).1 hT
 
-/-- **The image of the morphism induced by the structure morphism of a rational localisation pair
-is `R(T/s)`**. This is `range_presentationLimitPreAdicSpaceComap_toCompletionLoc_base` for the
-morphism of Huber pairs `TauCeti.Huber.PairOfDefinition.toCompletionLocHom`. -/
+/-- *The image of the morphism induced by the structure morphism of a rational localisation pair
+is $`R(T/s)`*. This is {name}`range_presentationLimitPreAdicSpaceComap_toCompletionLoc_base` for the
+morphism of Huber pairs {name}`TauCeti.Huber.PairOfDefinition.toCompletionLocHom`. -/
 theorem range_presentationLimitPreAdicSpaceComap_toCompletionLocHom_base
     (hsheafU : letI := P.locUniformSpace T s L hden
       letI := P.isUniformAddGroup_locUniformSpace T s L hden
@@ -1003,9 +1037,11 @@ theorem range_presentationLimitPreAdicSpaceComap_toCompletionLocHom_base
   (isOpenImmersion_and_range_comap_of_eq P hP T s L hden _ (toRingHom_toCompletionLocHom ..) _
     (rationalLocalizationPair_plus ..) _ _ _ _ _).2
 
-/-- **When `R(T/s)` covers `Spa(A, A⁺)`, the structure morphism of the rational localisation pair
-induces an isomorphism** `Spa(A⟨T/s⟩, A_U⁺) ≅ Spa(A, A⁺)` in `𝒱^pre`: it is an open immersion whose
-topological image is the whole space. -/
+/-- *When $`R(T/s)` covers $`\operatorname{Spa}(A, A^+)`, the structure morphism of the rational
+localisation pair induces an isomorphism*
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+) \cong \operatorname{Spa}(A, A^+)` in
+$`\mathcal{V}^{\mathrm{pre}}`: it is an open immersion whose topological image is the whole space.
+-/
 theorem exists_iso_presentationLimitPreAdicSpaceComap_toCompletionLocHom_of_forall_mem
     (hT : IsOpen (Ideal.span (T : Set A) : Set A))
     (huniv : ∀ y : spa U.plus, y.val ∈ rationalSubset U.plus T s)
@@ -1068,9 +1104,9 @@ namespace TauCeti.PreAdicSpace
 
 universe u
 
-/-- **Affinoid pre-adic spaces are pre-adic spaces** (Wedhorn, Remark and Definition 8.10): an
-object of `𝒱^pre` isomorphic to some `Spa(A, A⁺)` is locally affinoid with structure presheaf
-adapted to its open affinoid subspaces. -/
+/-- *Affinoid pre-adic spaces are pre-adic spaces* (Wedhorn, Remark and Definition 8.10): an object
+of $`\mathcal{V}^{\mathrm{pre}}` isomorphic to some $`\operatorname{Spa}(A, A^+)` is locally
+affinoid with structure presheaf adapted to its open affinoid subspaces. -/
 theorem isPreAdic_of_isAffinoid {X : PreAdicSpace.{u}} (hX : isAffinoid X) : isPreAdic X := by
   rw [isAffinoid_iff] at hX
   obtain ⟨A, _, _, _, _, S, P, hP, ⟨e⟩⟩ := hX

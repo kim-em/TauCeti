@@ -9,14 +9,16 @@ public import TauCeti.AlgebraicGeometry.AbelianVariety.FaithfullyFlat
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Degree
 import TauCeti.AlgebraicGeometry.GroupScheme.Isogeny.FactorisationDual
 
+set_option doc.verso true
+
 /-!
 # Integral quasi-inverses of isogenies
 
-An isogeny of abelian varieties admits a reverse homomorphism whose two composites with the
-isogeny are multiplication by its degree. The construction uses
-`GroupScheme.factorisationDual`, which descends multiplication through the scheme-theoretic
-kernel and thus applies to inseparable isogenies. See Milne, *Abelian Varieties* (2008),
-Chapter I, Remark 8.6 and §10.
+An isogeny of abelian varieties admits a reverse homomorphism whose two composites with the isogeny
+are multiplication by its degree. The construction uses
+{name (full := TauCeti.GroupScheme.factorisationDual)}`GroupScheme.factorisationDual`, which
+descends multiplication through the scheme-theoretic kernel and thus applies to inseparable
+isogenies. See Milne, _Abelian Varieties_ (2008), Chapter I, Remark 8.6 and §10.
 -/
 
 public section

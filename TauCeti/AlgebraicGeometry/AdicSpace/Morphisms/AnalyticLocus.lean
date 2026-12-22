@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.Adic
 
+set_option doc.verso true
+
 /-!
 # Restricting adic morphisms to analytic loci
 
@@ -21,9 +23,9 @@ adic spaces, not just maps of their underlying topological spaces.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, §3,
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, §3,
   Proposition 3.2.
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Remark 8.37 and Proposition 8.39.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Remark 8.37 and Proposition 8.39.
 -/
 
 public section
@@ -79,7 +81,7 @@ theorem IsAdic.isPullback_analyticLocusMap {f : X ⟶ Y} (hf : IsAdic f) :
     rw [analyticLocus.range_ι, analyticLocus.range_ι, hf.preimage_analyticPoints]
 
 /-- A map from an analytic source factors through the analytic locus of the target exactly
-when it is adic. Uniqueness is `analyticLocus.lift_uniq`. -/
+when it is adic. Uniqueness is {name}`analyticLocus.lift_uniq`. -/
 theorem isAdic_iff_exists_comp_analyticLocus_ι_eq (g : T ⟶ X)
     (hT : T.obj.analyticPoints = Set.univ) :
     IsAdic g ↔ ∃ l : T ⟶ X.analyticLocus, l ≫ analyticLocus.ι X = g := by

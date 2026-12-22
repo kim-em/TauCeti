@@ -8,65 +8,74 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.TargetLocally
 public import TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.WeaklyFiniteType
 public import TauCeti.RingTheory.Huber.Pair.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite morphisms of adic spaces
 
-A morphism `f : X ⟶ Y` of adic spaces is *finite* (Huber 1996, (1.4.4)) if every point of `Y` has
-an open neighbourhood `V` such that `V ≅ Spa(A, A⁺)` and `f⁻¹(V) ≅ Spa(B, B⁺)` for complete
-Hausdorff Huber pairs, under which `f` restricted to `f⁻¹(V) → V` is the morphism induced by a
-finite morphism of Huber pairs `φ : (A, A⁺) → (B, B⁺)` (`TauCeti.Huber.Pair.Hom.IsFinite`):
-`φ` is topologically of finite type and the ring maps `A → B` and `A⁺ → B⁺` are integral.
+A morphism $`f : X \longrightarrow Y` of adic spaces is _finite_ (Huber 1996, (1.4.4)) if every
+point of $`Y` has an open neighbourhood $`V` such that $`V \cong \operatorname{Spa}(A, A^+)` and
+$`f^{-1}(V) \cong \operatorname{Spa}(B, B^+)` for complete Hausdorff Huber pairs, under which $`f`
+restricted to $`f^{-1}(V) \to V` is the morphism induced by a finite morphism of Huber pairs
+$`\varphi : (A, A^+) \to (B, B^+)` ({name}`TauCeti.Huber.Pair.Hom.IsFinite`): $`\varphi` is
+topologically of finite type and the ring maps $`A \to B` and $`A^+ \to B^+` are integral.
 
-Unlike the chart-local finiteness conditions (`TauCeti.PreAdicSpace.chartLocally`), which are
-local on the source, finiteness is local on the target: the whole preimage of `V` is required to be
+Unlike the chart-local finiteness conditions ({name}`TauCeti.PreAdicSpace.chartLocally`), which are
+local on the source, finiteness is local on the target: the whole preimage of $`V` is required to be
 affinoid, and finiteness descends along open covers of the target. That the preimage of every open
-affinoid of `Y` is then affinoid and finite over it needs hypotheses on `Y`: Huber's standing class
-(1.1.1) (`TauCeti.Huber.IsHuberStandard`), or strongly noetherian complete Tate affinoids
-(Zavyalov, Theorem B.2.18). This is why, on general adic spaces, `IsFinite` is defined locally on
-the target.
+affinoid of $`Y` is then affinoid and finite over it needs hypotheses on $`Y`: Huber's standing
+class (1.1.1) ({name}`TauCeti.Huber.IsHuberStandard`), or strongly noetherian complete Tate
+affinoids (Zavyalov, Theorem B.2.18). This is why, on general adic spaces,
+{forward (full := TauCeti.AdicSpace.IsFinite)}`IsFinite` is defined locally on the target.
 
-Over each such `V` a finite morphism is in particular the morphism induced by a morphism of Huber
+Over each such $`V` a finite morphism is in particular the morphism induced by a morphism of Huber
 pairs topologically of finite type, so finite morphisms are locally of finite type. The preimage of
-a quasi-compact open subset of `V` is quasi-compact, since a morphism of Huber pairs topologically
+a quasi-compact open subset of $`V` is quasi-compact, since a morphism of Huber pairs topologically
 of finite type is adic and rational subsets pull back to rational subsets; hence finite morphisms
 are quasi-compact, and so of weakly finite type. The identity of every adic space is finite, as
 every point has an open affinoid neighbourhood with a complete model, and finiteness is invariant
 under isomorphisms of the source and of the target; so isomorphisms are finite
-(`CategoryTheory.MorphismProperty.of_isIso`).
+({name}`CategoryTheory.MorphismProperty.of_isIso`).
 
 ## Main definitions
 
-* `TauCeti.AdicSpace.IsFinite`: finite morphisms of adic spaces.
+* {forward}`TauCeti.AdicSpace.IsFinite`: finite morphisms of adic spaces.
 
 ## Main results
 
-* `TauCeti.AdicSpace.isFinite_presentationLimitPreAdicSpaceComap`: the morphism
-  `Spa(B, B⁺) ⟶ Spa(A, A⁺)` induced by a finite morphism of complete Hausdorff Huber pairs is
-  finite.
-* `TauCeti.AdicSpace.IsFinite.chartLocally`: a finite morphism is chart-locally induced by finite
-  morphisms of Huber pairs.
-* `TauCeti.AdicSpace.IsFinite.locallyOfFiniteType`: finite morphisms are locally of finite type.
-* `TauCeti.AdicSpace.IsFinite.quasiCompact`: finite morphisms are quasi-compact.
-* `TauCeti.AdicSpace.IsFinite.isWeaklyFiniteType`: finite morphisms are of weakly finite type.
-* `TauCeti.AdicSpace.IsFinite.of_iSup_eq_top`: finiteness descends along open covers of the
+* {forward}`TauCeti.AdicSpace.isFinite_presentationLimitPreAdicSpaceComap`: the morphism
+  $`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by a finite
+  morphism of complete Hausdorff Huber pairs is finite.
+* {forward}`TauCeti.AdicSpace.IsFinite.chartLocally`: a finite morphism is chart-locally induced by
+  finite morphisms of Huber pairs.
+* {forward}`TauCeti.AdicSpace.IsFinite.locallyOfFiniteType`: finite morphisms are locally of finite
+  type.
+* {forward}`TauCeti.AdicSpace.IsFinite.quasiCompact`: finite morphisms are quasi-compact.
+* {forward}`TauCeti.AdicSpace.IsFinite.isWeaklyFiniteType`: finite morphisms are of weakly finite
+  type.
+* {forward}`TauCeti.AdicSpace.IsFinite.of_iSup_eq_top`: finiteness descends along open covers of the
   target.
-* `TauCeti.AdicSpace.IsFinite.containsIdentities`, `TauCeti.AdicSpace.IsFinite.respectsIso`:
-  identities are finite, and finiteness is invariant under isomorphisms of the source and of the
-  target.
+* {forward}`TauCeti.AdicSpace.IsFinite.containsIdentities`,
+  {forward}`TauCeti.AdicSpace.IsFinite.respectsIso`: identities are finite, and finiteness is
+  invariant under isomorphisms of the source and of the target.
 
 ## Implementation notes
 
-`IsFinite` is the target-local property `TauCeti.AdicSpace.targetLocally` attached to finite
-morphisms of Huber pairs, so its descent along open covers (`IsFinite.of_iSup_eq_top`), the affinoid
-case, the isomorphism invariance and the finiteness of identities are specializations of the
-general results for `targetLocally` (`Morphisms/TargetLocally.lean`).
+{forward (full := TauCeti.AdicSpace.IsFinite)}`IsFinite` is the target-local property
+{name}`TauCeti.AdicSpace.targetLocally` attached to finite morphisms of Huber pairs, so its descent
+along open covers
+({forward (full := TauCeti.AdicSpace.IsFinite.of_iSup_eq_top)}`IsFinite.of_iSup_eq_top`), the
+affinoid case, the isomorphism invariance and the finiteness of identities are specializations of
+the general results for {forward_lean (ns := TauCeti.AdicSpace.IsFinite)}`targetLocally`
+({module}`TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.TargetLocally`).
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.4, (1.4.2) and (1.4.4).
-* B. Zavyalov, *Quotients of admissible formal schemes and adic spaces by finite groups*,
+* B. Zavyalov, _Quotients of admissible formal schemes and adic spaces by finite groups_,
   Appendix B.2, Definition B.2.12 and Theorem B.2.18.
 -/
 
@@ -84,27 +93,28 @@ namespace AdicSpace
 
 open PreAdicSpace ValuationSpectrum
 
-/-- **Finite morphisms** (Huber 1996, (1.4.4)): a morphism `f : X ⟶ Y` of adic spaces is *finite*
-when every point `y` of `Y` has an open neighbourhood `V` together with complete Hausdorff Huber
-pairs `(A, A⁺)` and `(B, B⁺)`, `Spa(B, B⁺)` having a sheaf as structure presheaf, a finite
-morphism `φ : (A, A⁺) → (B, B⁺)` of Huber pairs, and isomorphisms identifying `Y` restricted to
-`V` with `Spa(A, A⁺)` and `X` restricted to `f⁻¹(V)` with `Spa(B, B⁺)`, under which `f` becomes the
-morphism induced by `φ`. -/
+/-- *Finite morphisms* (Huber 1996, (1.4.4)): a morphism $`f : X \longrightarrow Y` of adic spaces
+is _finite_ when every point $`y` of {lean}`Y` has an open neighbourhood $`V` together with complete
+Hausdorff Huber pairs $`(A, A^+)` and $`(B, B^+)`, $`\operatorname{Spa}(B, B^+)` having a sheaf as
+structure presheaf, a finite morphism $`\varphi : (A, A^+) \to (B, B^+)` of Huber pairs, and
+isomorphisms identifying {lean}`Y` restricted to $`V` with $`\operatorname{Spa}(A, A^+)` and
+{lean}`X` restricted to $`f^{-1}(V)` with $`\operatorname{Spa}(B, B^+)`, under which {lean}`f`
+becomes the morphism induced by $`\varphi`. -/
 def IsFinite {X Y : AdicSpace.{u}} (f : X ⟶ Y) : Prop :=
   targetLocally (fun φ ↦ φ.IsFinite) f
 
 variable {X Y : AdicSpace.{u}}
 
-/-- Unfolding lemma for `TauCeti.AdicSpace.IsFinite`: finiteness is the target-local property
+/-- Unfolding lemma for {name}`TauCeti.AdicSpace.IsFinite`: finiteness is the target-local property
 attached to finite morphisms of Huber pairs. -/
 theorem isFinite_iff (f : X ⟶ Y) : IsFinite f ↔ targetLocally (fun φ ↦ φ.IsFinite) f :=
   Iff.rfl
 
 /-! ### Finite morphisms are of weakly finite type -/
 
-/-- **A finite morphism is chart-locally finite**: every point `x` of the source lies in the
-preimage `f⁻¹(V)` of a neighbourhood `V` of `f x` supplied by the definition, and these form a
-chart of `f` at `x`. -/
+/-- *A finite morphism is chart-locally finite*: every point {lean}`x` of the source lies in the
+preimage $`f^{-1}(V)` of a neighbourhood $`V` of $`f(x)` supplied by the definition, and these form
+a chart of {lean}`f` at {lean}`x`. -/
 theorem IsFinite.chartLocally {f : X ⟶ Y} (hf : IsFinite f) :
     PreAdicSpace.chartLocally (fun φ ↦ φ.IsFinite) f.hom := by
   refine (chartLocally_iff _).mpr fun x ↦ ?_
@@ -116,15 +126,15 @@ theorem IsFinite.chartLocally {f : X ⟶ Y} (hf : IsFinite f) :
     inferInstance, inferInstance, inferInstance, inferInstance, T, P', hP', φ, hφ, hsheaf, eU, eV,
     hfac⟩
 
-/-- **Finite morphisms are locally of finite type**: a finite morphism of Huber pairs is
+/-- *Finite morphisms are locally of finite type*: a finite morphism of Huber pairs is
 topologically of finite type. -/
 theorem IsFinite.locallyOfFiniteType {f : X ⟶ Y} (hf : IsFinite f) :
     LocallyOfFiniteType f :=
   (locallyOfFiniteType_iff_chartLocally f).mpr <|
     chartLocally_mono (fun _ hφ ↦ hφ.isTopologicallyFiniteType) hf.chartLocally
 
-/-- Over each neighbourhood `V` supplied by the definition, the preimage under a finite morphism
-of a quasi-compact open subset of `V` is quasi-compact: over `V` the morphism is, up to
+/-- Over each neighbourhood $`V` supplied by the definition, the preimage under a finite morphism
+of a quasi-compact open subset of $`V` is quasi-compact: over $`V` the morphism is, up to
 isomorphisms, the morphism induced by a finite morphism of Huber pairs, whose map of adic spectra
 is spectral. -/
 private theorem IsFinite.exists_isCompact_preimage {f : X ⟶ Y} (hf : IsFinite f) (y : Y.obj) :
@@ -166,7 +176,7 @@ private theorem IsFinite.exists_isCompact_preimage {f : X ⟶ Y} (hf : IsFinite 
   exact (hg.isCompact_preimage_of_isOpen (W.isOpen.preimage V.inclusion'.hom.continuous)
     hWc).image ((Opens.map f.hom.base).obj V).inclusion'.hom.continuous
 
-/-- **Finite morphisms are quasi-compact**: the quasi-compact opens lying in a neighbourhood
+/-- *Finite morphisms are quasi-compact*: the quasi-compact opens lying in a neighbourhood
 supplied by the definition form a basis of the target, and their preimages are quasi-compact. -/
 theorem IsFinite.quasiCompact {f : X ⟶ Y} (hf : IsFinite f) : QuasiCompact f := by
   choose V hV hpre using hf.exists_isCompact_preimage
@@ -182,7 +192,7 @@ theorem IsFinite.quasiCompact {f : X ⟶ Y} (hf : IsFinite f) : QuasiCompact f :
   · rintro _ ⟨W, y, rfl, hWV, hW⟩
     exact hpre y W hWV hW
 
-/-- **Finite morphisms are of weakly finite type**: they are locally of finite type and
+/-- *Finite morphisms are of weakly finite type*: they are locally of finite type and
 quasi-compact. -/
 theorem IsFinite.isWeaklyFiniteType {f : X ⟶ Y} (hf : IsFinite f) : IsWeaklyFiniteType f :=
   (isWeaklyFiniteType_iff f).mpr
@@ -190,10 +200,10 @@ theorem IsFinite.isWeaklyFiniteType {f : X ⟶ Y} (hf : IsFinite f) : IsWeaklyFi
 
 /-! ### Descent along open covers of the target -/
 
-/-- **Finiteness descends along open covers of the target**: if `Y` is covered by opens `V i`
-over which the restrictions `f⁻¹(V i) → V i` of `f` are finite, then `f` is finite. A
-neighbourhood supplied by a restriction is an open of `V i`, hence an open of `Y`, with the same
-preimage in `X`. -/
+/-- *Finiteness descends along open covers of the target*: if {lean}`Y` is covered by opens $`V(i)`
+over which the restrictions $`f^{-1}(V i) \to V i` of {lean}`f` are finite, then {lean}`f` is
+finite. A neighbourhood supplied by a restriction is an open of $`V(i)`, hence an open of {lean}`Y`,
+with the same preimage in {lean}`X`. -/
 theorem IsFinite.of_iSup_eq_top {f : X ⟶ Y} {ι : Type*} (V : ι → Opens Y.obj)
     (hV : iSup V = ⊤)
     (hf : ∀ i, IsFinite
@@ -205,9 +215,11 @@ theorem IsFinite.of_iSup_eq_top {f : X ⟶ Y} {ι : Type*} (V : ι → Opens Y.o
 
 /-! ### Affinoid morphisms, identities and isomorphisms -/
 
-/-- **Affinoid morphisms**: for a finite morphism of Huber pairs `φ : (A, A⁺) → (B, B⁺)` between
-complete Hausdorff pairs whose adic spectra are adic spaces, the morphism `Spa(B, B⁺) ⟶ Spa(A, A⁺)`
-induced by `φ` is finite, witnessed over the whole of `Spa(A, A⁺)`. -/
+/-- *Affinoid morphisms*: for a finite morphism of Huber pairs $`\varphi : (A, A^+) \to (B, B^+)`
+between complete Hausdorff pairs whose adic spectra are adic spaces, the morphism
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` induced by {lean}`φ` is
+finite, witnessed over the whole of $`\operatorname{Spa}(A, A^+)`.
+-/
 theorem isFinite_presentationLimitPreAdicSpaceComap {A : Type u} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [CompleteSpace A] [T2Space A] [IsHuberRing A]
     {B : Type u} [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
@@ -226,14 +238,14 @@ theorem isFinite_presentationLimitPreAdicSpaceComap {A : Type u} [CommRing A] [U
         T.isRingOfIntegralElements.isPowerBounded_of_mem hP hP' hsheaf)) :=
   targetLocally_presentationLimitPreAdicSpaceComap P P' hP hP' hsheaf hA φ hφ
 
-/-- **Being finite is invariant under isomorphisms** of the source and of the target. -/
+/-- *Being finite is invariant under isomorphisms* of the source and of the target. -/
 instance IsFinite.respectsIso : MorphismProperty.RespectsIso @IsFinite.{u} :=
   targetLocally_respectsIso
 
-/-- **Identities are finite**: every point of an adic space has an open affinoid neighbourhood
-with a complete model `Spa(A, A⁺)`, over which the identity is the morphism induced by the identity
-of `(A, A⁺)`, a finite morphism of Huber pairs. So isomorphisms are finite
-(`CategoryTheory.MorphismProperty.of_isIso`). -/
+/-- *Identities are finite*: every point of an adic space has an open affinoid neighbourhood with a
+complete model $`\operatorname{Spa}(A, A^+)`, over which the identity is the morphism induced by the
+identity of $`(A, A^+)`, a finite morphism of Huber pairs. So isomorphisms are finite
+({name}`CategoryTheory.MorphismProperty.of_isIso`). -/
 instance IsFinite.containsIdentities : MorphismProperty.ContainsIdentities @IsFinite.{u} where
   id_mem X := targetLocally_id fun y ↦ by
     obtain ⟨V, hV, hyV⟩ := X.property.isLocallyAffinoid y

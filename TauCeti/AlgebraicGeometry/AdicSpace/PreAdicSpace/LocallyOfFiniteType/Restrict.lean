@@ -8,39 +8,46 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.BaseChange
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyOfFiniteType.Basic
 public import TauCeti.RingTheory.Huber.LocalizationTopology.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting morphisms locally of finite type over opens of the target
 
-A morphism `f : X ⟶ Y` of pre-adic spaces is locally of finite type
-(`TauCeti.PreAdicSpace.LocallyOfFiniteType`, Wedhorn, Definition 8.48) when it is, near every
+A morphism $`f : X \longrightarrow Y` of pre-adic spaces is locally of finite type
+({name}`TauCeti.PreAdicSpace.LocallyOfFiniteType`, Wedhorn, Definition 8.48) when it is, near every
 point, the morphism of adic spectra induced by a morphism of Huber pairs topologically of finite
 type. This file shows how such charts behave when the target chart is shrunk.
 
 A chart morphism restricts over rational subsets of its target. Let
-`φ : (A, A⁺) → (B, B⁺)` be topologically of finite type, with `Spa(B, B⁺)` sheafy. The restriction
-of `Spa(φ) : Spa(B, B⁺) ⟶ Spa(A, A⁺)` over a rational subset `R(T/s)` is the morphism induced by
-the base change `(A⟨T/s⟩, A_U⁺) → (B⟨φ(T)/φ(s)⟩, B_V⁺)`
-(`TauCeti.ValuationSpectrum.prop_restrictPreimage_presentationLimitPreAdicSpaceComap_iff`). When
-`A` is a Huber ring, this base change is again topologically of finite type
-(`TauCeti.Huber.PairOfDefinition.isTopologicallyFiniteType_completionLocPairMap`), so the
-restriction is locally of finite type. Rational subsets form a basis of `Spa(A, A⁺)`, and being
-locally of finite type can be checked over an open cover of the target
-(`TauCeti.PreAdicSpace.LocallyOfFiniteType.of_iSup_eq_top_restrictPreimage`), which gives the same
-over every open of the target. The chart rings `B⟨φ(T)/φ(s)⟩` are completions, so `B` itself need
-not be complete. No Tate hypothesis is needed.
+$`\varphi : (A, A^+) \to (B, B^+)` be topologically of finite type, with
+$`\operatorname{Spa}(B, B^+)` sheafy. The restriction of
+$`\operatorname{Spa}(\varphi) : \operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` over a
+rational subset $`R(T/s)` is the morphism induced by the base change
+$`(A\langle T/s\rangle, A_U^+) \to (B\langle\varphi(T)/\varphi(s)\rangle, B_V^+)`
+({name}`TauCeti.ValuationSpectrum.prop_restrictPreimage_presentationLimitPreAdicSpaceComap_iff`).
+When $`A` is a Huber ring, this base change is again topologically of finite type
+({name}`TauCeti.Huber.PairOfDefinition.isTopologicallyFiniteType_completionLocPairMap`), so the
+restriction is locally of finite type. Rational subsets form a basis of
+$`\operatorname{Spa}(A, A^+)`, and being locally of finite type can be checked over an open cover of
+the target ({name}`TauCeti.PreAdicSpace.LocallyOfFiniteType.of_iSup_eq_top_restrictPreimage`), which
+gives the same over every open of the target. The chart rings
+$`B\langle\varphi(T)/\varphi(s)\rangle` are completions, so $`B` itself need not be complete. No
+Tate hypothesis is needed.
 
 ## Main results
 
-* `locallyOfFiniteType_restrictPreimage_presentationLimitPreAdicSpaceComap_spaBasicOpen`:
-  over a Huber ring `A`, the morphism induced by a morphism of Huber pairs topologically of finite
-  type restricts to a morphism locally of finite type over every rational subset of `Spa(A, A⁺)`.
-* `locallyOfFiniteType_restrictPreimage_presentationLimitPreAdicSpaceComap`: the same over
-  every open of a sheafy `Spa(A, A⁺)`.
+* {forward (full := TauCeti.ValuationSpectrum.locallyOfFiniteType_restrictPreimage_presentationLimitPreAdicSpaceComap_spaBasicOpen)}`locallyOfFiniteType_restrictPreimage_presentationLimitPreAdicSpaceComap_spaBasicOpen`:
+  over a Huber ring $`A`, the morphism induced by a morphism of Huber pairs topologically of finite
+  type restricts to a morphism locally of finite type over every rational subset of
+  $`\operatorname{Spa}(A, A^+)`.
+* {forward (full := TauCeti.ValuationSpectrum.locallyOfFiniteType_restrictPreimage_presentationLimitPreAdicSpaceComap)}`locallyOfFiniteType_restrictPreimage_presentationLimitPreAdicSpaceComap`:
+  the same over every open of a sheafy $`\operatorname{Spa}(A, A^+)`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Lemma 7.46, Remark 8.8, Definitions 8.42 and
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Lemma 7.46, Remark 8.8, Definitions 8.42 and
   8.48, and Proposition 8.46.
 -/
 
@@ -67,13 +74,15 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
     (presentationLimitPresheaf P' U'.plus))
 
 include hφ in
-/-- **A finite-type morphism over a Huber ring restricts over rational subsets**: let
-`φ : (A, A⁺) → (B, B⁺)` be topologically of finite type, with `A` a Huber ring and `Spa(B, B⁺)`
-sheafy. For a rational subset `R(T/s)` of `Spa(A, A⁺)`, with `T`
-spanning an open ideal and `Spa(A⟨T/s⟩, A_U⁺)` sheafy, the restriction of
-`Spa(φ) : Spa(B, B⁺) ⟶ Spa(A, A⁺)` over `R(T/s)` is locally of finite type. It is the morphism
-induced by the base change `(A⟨T/s⟩, A_U⁺) → (B⟨φ(T)/φ(s)⟩, B_V⁺)`, which is topologically of
-finite type. -/
+/-- *A finite-type morphism over a Huber ring restricts over rational subsets*: let
+$`\varphi : (A, A^+) \to (B, B^+)` be topologically of finite type, with {lean}`A` a Huber ring and
+$`\operatorname{Spa}(B, B^+)` sheafy. For a rational subset $`R(T/s)` of
+$`\operatorname{Spa}(A, A^+)`, with {lean}`T` spanning an open ideal and
+$`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` sheafy, the restriction of
+$`\operatorname{Spa}(\varphi) : \operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` over
+$`R(T/s)` is locally of finite type. It is the morphism induced by the base change
+$`(A\langle T/s\rangle, A_U^+) \to (B\langle\varphi(T)/\varphi(s)\rangle, B_V^+)`, which is
+topologically of finite type. -/
 theorem locallyOfFiniteType_restrictPreimage_presentationLimitPreAdicSpaceComap_spaBasicOpen
     {T : Finset A} {s : A} (hT : IsOpen (Ideal.span (T : Set A) : Set A)) (L : Type u)
     [CommRing L] [Algebra A L] [IsLocalization.Away s L] (hden : P.HasDenominatorPower T s L)
@@ -116,12 +125,14 @@ theorem locallyOfFiniteType_restrictPreimage_presentationLimitPreAdicSpaceComap_
   exact locallyOfFiniteType_presentationLimitPreAdicSpaceComap _ _ _ _ _ _ hψ
 
 include hφ in
-/-- **A finite-type morphism over a Huber ring restricts over every open of a sheafy target**: let
-`φ : (A, A⁺) → (B, B⁺)` be topologically of finite type, with `A` a Huber ring and both `Spa(A, A⁺)`
-and `Spa(B, B⁺)` sheafy. Then for every open `W` of `Spa(A, A⁺)`, the restriction
-`Spa(φ)⁻¹(W) → W` of `Spa(φ) : Spa(B, B⁺) ⟶ Spa(A, A⁺)` is locally of finite type. The open `W`
-is covered by rational subsets, over each of which this is
-`locallyOfFiniteType_restrictPreimage_presentationLimitPreAdicSpaceComap_spaBasicOpen`. -/
+/-- *A finite-type morphism over a Huber ring restricts over every open of a sheafy target*: let
+$`\varphi : (A, A^+) \to (B, B^+)` be topologically of finite type, with {lean}`A` a Huber ring and
+both $`\operatorname{Spa}(A, A^+)` and $`\operatorname{Spa}(B, B^+)` sheafy. Then for every open
+{lean}`W` of $`\operatorname{Spa}(A, A^+)`, the restriction
+$`\operatorname{Spa}(\varphi)^{-1}(W) \to W` of
+$`\operatorname{Spa}(\varphi) : \operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is
+locally of finite type. The open {lean}`W` is covered by rational subsets, over each of which this
+is {name}`locallyOfFiniteType_restrictPreimage_presentationLimitPreAdicSpaceComap_spaBasicOpen`. -/
 theorem locallyOfFiniteType_restrictPreimage_presentationLimitPreAdicSpaceComap
     (hsheafA : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa U.plus))
       (presentationLimitPresheaf P U.plus))

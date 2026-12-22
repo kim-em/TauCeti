@@ -10,13 +10,16 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Strongly
 public import TauCeti.RingTheory.Huber.Normed
 public import TauCeti.RingTheory.Huber.Restricted.Noetherian
 
+set_option doc.verso true
+
 /-!
 # The affinoid adic space of a complete ultrametric field
 
-The closed unit ball of a complete nontrivially normed ultrametric field `K` is the
-power-bounded subring. Strong noetherianness makes this pair sheafy, so
-`AdicSpace.ofNormedField K` presents the affinoid adic space `Spa(K, K°)` without an explicit
-pair of definition. Its morphisms can be computed using `AdicSpace.ofPairHomEquiv`.
+The closed unit ball of a complete nontrivially normed ultrametric field $`K` is the power-bounded
+subring. Strong noetherianness makes this pair sheafy, so {forward}`TauCeti.AdicSpace.ofNormedField`
+applied to $`K` presents the affinoid adic space $`\operatorname{Spa}(K, K^\circ)` without an
+explicit pair of definition. Its morphisms can be computed using
+{name (full := TauCeti.AdicSpace.ofPairHomEquiv)}`AdicSpace.ofPairHomEquiv`.
 -/
 
 public section
@@ -25,8 +28,8 @@ namespace TauCeti.AdicSpace
 
 open Huber
 
-/-- The affinoid adic space `Spa(K, K°)` of a complete nontrivially normed ultrametric field, with
-the closed unit ball as its ring of integral elements. -/
+/-- The affinoid adic space $`\operatorname{Spa}(K, K^\circ)` of a complete nontrivially normed
+ultrametric field, with the closed unit ball as its ring of integral elements. -/
 noncomputable abbrev ofNormedField (K : Type*) [NontriviallyNormedField K] [IsUltrametricDist K]
     [CompleteSpace K] : AdicSpace :=
   ofPair (Pair.powerBounded K)

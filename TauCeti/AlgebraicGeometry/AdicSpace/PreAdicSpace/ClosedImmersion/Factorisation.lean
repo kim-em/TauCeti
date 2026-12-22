@@ -9,45 +9,51 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.Complete
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Affinoid
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Mono
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.GlueMorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The factorisation property of closed immersions
 
-Let `(A, A⁺)` be a Huber pair with `A` complete and Hausdorff, `J ⊆ A` a closed ideal, and
-suppose the structure presheaves of `Spa(A, A⁺)` and `Spa(A ⧸ J, (A ⧸ J)⁺)` are sheaves, so that
-the quotient morphism `i : Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)` is a closed immersion of adic
-spaces. This file proves its universal property: a morphism `f : X ⟶ Spa(A, A⁺)` out of an adic
-space `X` factors through `i` exactly when its global-sections map `A → 𝒪_X(X)`
-(`TauCeti.ValuationSpectrum.presentationLimitAppTop`) kills `J`, and the factorisation is then
-unique. This is the closed-subspace counterpart of the universal property of `Spec (A ⧸ J)` in
-algebraic geometry.
+Let $`(A, A^+)` be a Huber pair with $`A` complete and Hausdorff, $`J \subseteq A` a closed ideal,
+and suppose the structure presheaves of $`\operatorname{Spa}(A, A^+)` and
+$`\operatorname{Spa}(A / J, (A / J)^+)` are sheaves, so that the quotient morphism
+$`i : \operatorname{Spa}(A / J, (A / J)^+) \to \operatorname{Spa}(A, A^+)` is a closed immersion of
+adic spaces. This file proves its universal property: a morphism
+$`f : X \to \operatorname{Spa}(A, A^+)` out of an adic space $`X` factors through $`i` exactly when
+its global-sections map $`A \to \mathcal{O}_X(X)`
+({name}`TauCeti.ValuationSpectrum.presentationLimitAppTop`) kills $`J`, and the factorisation is
+then unique. This is the closed-subspace counterpart of the universal property of
+$`\operatorname{Spec} (A / J)` in algebraic geometry.
 
-* Necessity holds for every source: the global-sections map of `i` is the quotient map
-  `A → A ⧸ J` up to the identification of `A ⧸ J` with the global sections of
-  `Spa(A ⧸ J, (A ⧸ J)⁺)`, so it kills `J`, and so does that of every `g ≫ i`.
-* Uniqueness holds because `i` is a monomorphism of sheafy pre-adic spaces
-  (`TauCeti.SheafyPreAdicSpace.mono_of_isClosedImmersion`).
-* For existence, cover `X` by its open affinoid subspaces `U ≅ Spa(B, B⁺)`, with `B` complete and
-  Hausdorff (`TauCeti.PreAdicSpace.isAffinoid_iff_exists_complete`). The restriction of `f` to
-  `U` is a morphism of affinoid spectra whose ring map `A → B` kills `J`, so it factors through
-  `i` (`TauCeti.ValuationSpectrum.exists_comp_presentationLimitPreAdicSpaceQuotientComap_eq`).
-  Since `i` is a monomorphism, these local factorisations glue
-  (`TauCeti.SheafyPreAdicSpace.exists_comp_eq_of_iSup_eq_top`).
+* Necessity holds for every source: the global-sections map of $`i` is the quotient map
+  $`A \to A / J` up to the identification of $`A / J` with the global sections of
+  $`\operatorname{Spa}(A / J, (A / J)^+)`, so it kills $`J`, and so does that of every $`g \gg i`.
+* Uniqueness holds because $`i` is a monomorphism of sheafy pre-adic spaces
+  ({name}`TauCeti.SheafyPreAdicSpace.mono_of_isClosedImmersion`).
+* For existence, cover $`X` by its open affinoid subspaces $`U \cong \operatorname{Spa}(B, B^+)`,
+  with $`B` complete and Hausdorff ({name}`TauCeti.PreAdicSpace.isAffinoid_iff_exists_complete`).
+  The restriction of $`f` to $`U` is a morphism of affinoid spectra whose ring map $`A \to B` kills
+  $`J`, so it factors through $`i`
+  ({name}`TauCeti.ValuationSpectrum.exists_comp_presentationLimitPreAdicSpaceQuotientComap_eq`).
+  Since $`i` is a monomorphism, these local factorisations glue
+  ({name}`TauCeti.SheafyPreAdicSpace.exists_comp_eq_of_iSup_eq_top`).
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.le_ker_presentationLimitAppTop_comp_quotientComap`: the
-  global-sections map of a morphism factoring through `i` kills `J`.
-* `TauCeti.ValuationSpectrum.existsUnique_comp_presentationLimitPreAdicSpaceQuotientComap_eq`:
-  a morphism out of an adic space whose global-sections map kills `J` factors uniquely through
-  `i`.
-* `TauCeti.ValuationSpectrum.exists_comp_presentationLimitPreAdicSpaceQuotientComap_eq_iff`: a
-  morphism out of an adic space factors through `i` exactly when its global-sections map
-  kills `J`.
+* {forward}`TauCeti.ValuationSpectrum.le_ker_presentationLimitAppTop_comp_quotientComap`: the
+  global-sections map of a morphism factoring through $`i` kills $`J`.
+* {forward}`TauCeti.ValuationSpectrum.existsUnique_comp_presentationLimitPreAdicSpaceQuotientComap_eq`:
+  a morphism out of an adic space whose global-sections map kills $`J` factors uniquely through
+  $`i`.
+* {forward}`TauCeti.ValuationSpectrum.exists_comp_presentationLimitPreAdicSpaceQuotientComap_eq_iff`:
+  a morphism out of an adic space factors through $`i` exactly when its global-sections map kills
+  $`J`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 7.38, §8.1 and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 7.38, §8.1 and
   §8.3.
 -/
 
@@ -72,10 +78,10 @@ variable [IsHuberRing A] (P : PairOfDefinition A) (S : Pair A)
     (presentationLimitPresheaf (P.quotient J) (S.quotient J).plus))
 
 include hJ in
-/-- **A morphism factoring through the quotient morphism kills `J` on global sections.** For a
-closed ideal `J` of a complete Hausdorff Huber ring `A`, the global-sections map
-`A → 𝒪_X(X)` of `g ≫ i`, for the quotient morphism `i : Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)`, kills
-`J`. -/
+/-- *A morphism factoring through the quotient morphism kills {lean}`J` on global sections.* For a
+closed ideal {lean}`J` of a complete Hausdorff Huber ring {lean}`A`, the global-sections map
+$`A \to \mathcal{O}_X(X)` of $`g \gg i`, for the quotient morphism
+$`i : \operatorname{Spa}(A / J, (A / J)^+) \to \operatorname{Spa}(A, A^+)`, kills {lean}`J`. -/
 theorem le_ker_presentationLimitAppTop_comp_quotientComap
     (g : X ⟶ presentationLimitPreAdicSpace (P.quotient J) (S.quotient J).plus
       (S.quotient J).isRingOfIntegralElements.isPowerBounded_of_mem
@@ -93,10 +99,12 @@ theorem le_ker_presentationLimitAppTop_comp_quotientComap
     presentationLimitHomRingHom_presentationLimitPreAdicSpaceComap, Ideal.mk_ker]
 
 include hJ in
-/-- **The factorisation property of the quotient morphism.** Let `A` be a complete Hausdorff Huber
-ring and `J` a closed ideal, and suppose `Spa(A, A⁺)` and `Spa(A ⧸ J, (A ⧸ J)⁺)` are sheafy. Then
-a morphism `f : X ⟶ Spa(A, A⁺)` out of an adic space whose global-sections map `A → 𝒪_X(X)` kills
-`J` factors uniquely through the quotient morphism `Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)`. -/
+/-- *The factorisation property of the quotient morphism.* Let {lean}`A` be a complete Hausdorff
+Huber ring and {lean}`J` a closed ideal, and suppose $`\operatorname{Spa}(A, A^+)` and
+$`\operatorname{Spa}(A / J, (A / J)^+)` are sheafy. Then a morphism
+$`f : X \to \operatorname{Spa}(A, A^+)` out of an adic space whose global-sections map
+$`A \to \mathcal{O}_X(X)` kills {lean}`J` factors uniquely through the quotient morphism
+$`\operatorname{Spa}(A / J, (A / J)^+) \to \operatorname{Spa}(A, A^+)`. -/
 theorem existsUnique_comp_presentationLimitPreAdicSpaceQuotientComap_eq
     (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa S.plus))
       (presentationLimitPresheaf P S.plus))
@@ -144,12 +152,13 @@ theorem existsUnique_comp_presentationLimitPreAdicSpaceQuotientComap_eq
   exact congrArg InducedCategory.Hom.hom ((cancel_mono i').mp h)
 
 include hJ in
-/-- **Morphisms into the closed subspace cut out by `J`.** Let `A` be a complete Hausdorff Huber
-ring and `J` a closed ideal, and suppose `Spa(A, A⁺)` and `Spa(A ⧸ J, (A ⧸ J)⁺)` are sheafy. A
-morphism `f : X ⟶ Spa(A, A⁺)` out of an adic space factors through the quotient morphism
-`Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)` exactly when its global-sections map `A → 𝒪_X(X)` kills `J`;
-the factorisation is then unique
-(`existsUnique_comp_presentationLimitPreAdicSpaceQuotientComap_eq`). -/
+/-- *Morphisms into the closed subspace cut out by {lean}`J`.* Let {lean}`A` be a complete Hausdorff
+Huber ring and {lean}`J` a closed ideal, and suppose $`\operatorname{Spa}(A, A^+)` and
+$`\operatorname{Spa}(A / J, (A / J)^+)` are sheafy. A morphism
+$`f : X \to \operatorname{Spa}(A, A^+)` out of an adic space factors through the quotient morphism
+$`\operatorname{Spa}(A / J, (A / J)^+) \to \operatorname{Spa}(A, A^+)` exactly when its
+global-sections map $`A \to \mathcal{O}_X(X)` kills {lean}`J`; the factorisation is then unique
+({name}`existsUnique_comp_presentationLimitPreAdicSpaceQuotientComap_eq`). -/
 theorem exists_comp_presentationLimitPreAdicSpaceQuotientComap_eq_iff
     (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa S.plus))
       (presentationLimitPresheaf P S.plus))

@@ -17,74 +17,86 @@ import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Support
 import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
 import TauCeti.RingTheory.Valuation.Integral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adic spectrum of a finite algebra over a Tate ring
 
-Let `A` be a Tate ring, `A⁺ ⊆ A` a subring, and `B` a finite `A`-algebra with its natural
-topology (`IsModuleTopology A B`). Write `B⁺` for the integral closure of the image of `A⁺` in
-`B`, the plus ring of `TauCeti.Huber.Pair.finiteAlgebra` when `A⁺` is open. This file shows that a
-point `w` of `Spv B` lies in `Spa(B, B⁺)` exactly when its pullback lies in `Spa(A, A⁺)`; in other
-words `Spa(B, B⁺)` is the full preimage of `Spa(A, A⁺)` in `Spv B`. Combined with the lifting of
-points of valuation spectra along primes lying over their supports
-(`TauCeti.ValuationSpectrum.exists_supp_eq_comap_eq`), it follows that
-`Spa(B, B⁺) → Spa(A, A⁺)` hits every point whose support is the contraction of a prime of `B`
-(`TauCeti.Huber.Pair.Hom.range_spaComap_of_finite`). In particular, for a finite étale morphism of
-Huber pairs over a Tate ring, combining `Module.exists_isIdempotentElem_basicOpen_eq_support` with
-`PrimeSpectrum.rankAtStalk_pos_iff_mem_range_comap` shows that the image of `Spa(B, B⁺)` in
-`Spa(A, A⁺)` is cut out by the nonvanishing of an idempotent of `A` and is therefore clopen, and
-the map is surjective when `B` is faithfully flat over `A`, which is the surjectivity clause
-of the Huber pair of a finite étale algebra. Over a complete Hausdorff Tate ring every maximal
-ideal of `A` is the support of a point of `Spa(A, A⁺)`
-(`TauCeti.ValuationSpectrum.exists_mem_spa_supp_eq_of_isMaximal`), so for a flat (for example
+Let $`A` be a Tate ring, $`A^+ \subseteq A` a subring, and $`B` a finite $`A`-algebra with its
+natural topology ({name}`IsModuleTopology` for $`A` and $`B`). Write $`B^+` for the integral closure
+of the image of $`A^+` in $`B`, the plus ring of {name}`TauCeti.Huber.Pair.finiteAlgebra` when
+$`A^+` is open. This file shows that a point $`w` of $`\operatorname{Spv}(B)` lies in
+$`\operatorname{Spa}(B, B^+)` exactly when its pullback lies in $`\operatorname{Spa}(A, A^+)`; in
+other words $`\operatorname{Spa}(B, B^+)` is the full preimage of $`\operatorname{Spa}(A, A^+)` in
+$`\operatorname{Spv}(B)`. Combined with the lifting of points of valuation spectra along primes
+lying over their supports ({name}`TauCeti.ValuationSpectrum.exists_supp_eq_comap_eq`), it follows
+that $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` hits every point whose support is
+the contraction of a prime of $`B` ({forward}`TauCeti.Huber.Pair.Hom.range_spaComap_of_finite`). In
+particular, for a finite étale morphism of Huber pairs over a Tate ring, combining
+{name}`Module.exists_isIdempotentElem_basicOpen_eq_support` with
+{name}`PrimeSpectrum.rankAtStalk_pos_iff_mem_range_comap` shows that the image of
+$`\operatorname{Spa}(B, B^+)` in $`\operatorname{Spa}(A, A^+)` is cut out by the nonvanishing of an
+idempotent of $`A` and is therefore clopen, and the map is surjective when $`B` is faithfully flat
+over $`A`, which is the surjectivity clause of the Huber pair of a finite étale algebra. Over a
+complete Hausdorff Tate ring every maximal ideal of $`A` is the support of a point of
+$`\operatorname{Spa}(A, A^+)`
+({name}`TauCeti.ValuationSpectrum.exists_mem_spa_supp_eq_of_isMaximal`), so for a flat (for example
 finite étale) morphism, surjectivity on adic spectra forces faithful flatness
-(`TauCeti.Huber.Pair.Hom.faithfullyFlat_of_surjective_spaComap`). Hence a finite étale morphism of
-Huber pairs over such a base is surjective on adic spectra exactly when it is faithfully flat.
+({name}`TauCeti.Huber.Pair.Hom.faithfullyFlat_of_surjective_spaComap`). Hence a finite étale
+morphism of Huber pairs over such a base is surjective on adic spectra exactly when it is faithfully
+flat.
 
-The content is the continuity of `w` given that of its pullback. Fix a pseudouniformiser `ϖ` of
-`A`. The integers of the pullback of `w` form an open subring of `A`, so the integral closure `C`
-of their image is open in `B` (`TauCeti.Huber.isOpen_integralClosure_map_algebraMap`) and `w ≤ 1`
-on it. Hence the translates of `ϖᴺ C` are neighbourhoods on which `w` is at most `w(ϖ)ᴺ`. It
-remains to see that the powers of `w(ϖ)` are cofinal at every `c ∈ B` with `w(c) ≠ 0`, which
-holds because `B` is integral over `A` (`Valuation.exists_pow_lt_of_isIntegral`).
+The content is the continuity of $`w` given that of its pullback. Fix a pseudouniformiser $`\varpi`
+of $`A`. The integers of the pullback of $`w` form an open subring of $`A`, so the integral closure
+$`C` of their image is open in $`B` ({name}`TauCeti.Huber.isOpen_integralClosure_map_algebraMap`)
+and $`w \le 1` on it. Hence the translates of $`\varpi^N C` are neighbourhoods on which $`w` is at
+most $`w(\varpi)^N`. It remains to see that the powers of $`w(\varpi)` are cofinal at every
+$`c \in B` with $`w(c) \ne 0`, which holds because $`B` is integral over $`A`
+({name}`Valuation.exists_pow_lt_of_isIntegral`).
 
-Separately, the fibres of a finite étale morphism are finite, with at most as many points over `x`
-as the rank of `B` at the support of `x`. Over any base, `Spa(B, B⁺)` sits inside `Spv B`, so this
-is the fibre bound for valuation spectra along finite flat ring maps
-(`TauCeti.ValuationSpectrum.ncard_preimage_comap_singleton_le_rankAtStalk`).
+Separately, the fibres of a finite étale morphism are finite, with at most as many points over $`x`
+as the rank of $`B` at the support of $`x`. Over any base, $`\operatorname{Spa}(B, B^+)` sits inside
+$`\operatorname{Spv}(B)`, so this is the fibre bound for valuation spectra along finite flat ring
+maps ({name}`TauCeti.ValuationSpectrum.ncard_preimage_comap_singleton_le_rankAtStalk`).
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isContinuous_of_isContinuous_comap`: a valuation on `B` whose pullback
-  to `A` is continuous is continuous.
-* `TauCeti.ValuationSpectrum.mem_spa_integralClosure_iff`: `w ∈ Spa(B, B⁺)` iff its pullback lies
-  in `Spa(A, A⁺)`.
-* `AlgHom.comap_mem_spa_integralClosure`: an `A`-algebra map `B → C` of finite
-  algebras pulls `Spa(C, C⁺)` back into `Spa(B, B⁺)`; in particular the `A`-algebra
-  automorphisms of `B` act on `Spa(B, B⁺)`.
-* `TauCeti.ValuationSpectrum.exists_mem_spa_supp_eq_comap_eq`: a point of `Spa(A, A⁺)` lifts to
-  `Spa(B, B⁺)` with any prescribed support lying over its own.
-* `TauCeti.Huber.Pair.Hom.range_spaComap_of_finite`: the image on adic spectra of a module-finite
-  Huber-pair morphism with integral-closure plus ring is the preimage under `suppFun` of the image
-  of `PrimeSpectrum.comap`.
-* `TauCeti.Huber.Pair.Hom.IsFiniteEtale.exists_isIdempotentElem_range_spaComap` and
-  `TauCeti.Huber.Pair.Hom.IsFiniteEtale.isClopen_range_spaComap`: the image on adic spectra of a
-  finite étale morphism of Huber pairs over a Tate ring is cut out by an idempotent and is clopen.
-* `TauCeti.Huber.Pair.Hom.IsFiniteEtale.surjective_spaComap`: a faithfully flat finite étale
-  morphism of Huber pairs over a Tate ring is surjective on adic spectra.
-* `TauCeti.Huber.Pair.Hom.IsFiniteEtale.surjective_spaComap_iff`: over a complete Hausdorff Tate
-  ring, a finite étale morphism of Huber pairs is surjective on adic spectra if and only if it is
-  faithfully flat.
-* `TauCeti.Huber.Pair.Hom.IsFiniteEtale.finite_fibre`: the fibre of a finite étale morphism of
-  Huber pairs over a point `x` is finite, of cardinality at most the rank of `B` at `supp x`.
+* {forward}`TauCeti.ValuationSpectrum.isContinuous_of_isContinuous_comap`: a valuation on $`B` whose
+  pullback to $`A` is continuous is continuous.
+* {forward}`TauCeti.ValuationSpectrum.mem_spa_integralClosure_iff`:
+  $`w \in \operatorname{Spa}(B, B^+)` iff its pullback lies in $`\operatorname{Spa}(A, A^+)`.
+* {forward}`AlgHom.comap_mem_spa_integralClosure`: an $`A`-algebra map $`B \to C` of finite algebras
+  pulls $`\operatorname{Spa}(C, C^+)` back into $`\operatorname{Spa}(B, B^+)`; in particular the
+  $`A`-algebra automorphisms of $`B` act on $`\operatorname{Spa}(B, B^+)`.
+* {forward}`TauCeti.ValuationSpectrum.exists_mem_spa_supp_eq_comap_eq`: a point of
+  $`\operatorname{Spa}(A, A^+)` lifts to $`\operatorname{Spa}(B, B^+)` with any prescribed support
+  lying over its own.
+* {forward}`TauCeti.Huber.Pair.Hom.range_spaComap_of_finite`: the image on adic spectra of a
+  module-finite Huber-pair morphism with integral-closure plus ring is the preimage under
+  {name (full := TauCeti.ValuationSpectrum.suppFun)}`suppFun` of the image of
+  {name}`PrimeSpectrum.comap`.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.exists_isIdempotentElem_range_spaComap` and
+  {forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isClopen_range_spaComap`: the image on adic spectra
+  of a finite étale morphism of Huber pairs over a Tate ring is cut out by an idempotent and is
+  clopen.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.surjective_spaComap`: a faithfully flat finite
+  étale morphism of Huber pairs over a Tate ring is surjective on adic spectra.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.surjective_spaComap_iff`: over a complete Hausdorff
+  Tate ring, a finite étale morphism of Huber pairs is surjective on adic spectra if and only if it
+  is faithfully flat.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.finite_fibre`: the fibre of a finite étale morphism
+  of Huber pairs over a point $`x` is finite, of cardinality at most the rank of $`B` at
+  $`\operatorname{supp}(x)`.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.4, Remark 2.4.2.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §7, Definition 7.1 and
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §7, Definition 7.1 and
   Lemma 7.3.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Definition 7.23.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Definition 7.23.
 -/
 
 public section
@@ -99,9 +111,9 @@ variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [
   [CommRing B] [TopologicalSpace B] [Algebra A B] [Module.Finite A B] [IsModuleTopology A B]
   {Aplus : Subring A}
 
-/-- **Continuity of a valuation on a finite algebra over a Tate ring.** If `B` is a finite
-`A`-algebra with its natural topology and the pullback of `w ∈ Spv B` to `A` is continuous, then
-`w` is continuous. -/
+/-- *Continuity of a valuation on a finite algebra over a Tate ring.* If {lean}`B` is a finite
+{lean}`A`-algebra with its natural topology and the pullback of {lean}`(w : Spv B)` to {lean}`A` is
+continuous, then {lean}`w` is continuous. -/
 theorem isContinuous_of_isContinuous_comap {w : Spv B}
     (hw : (comap (algebraMap A B) w).IsContinuous) : w.IsContinuous := by
   have : IsTopologicalRing B := IsModuleTopology.isTopologicalRing A B
@@ -152,10 +164,10 @@ theorem isContinuous_of_isContinuous_comap {w : Spv B}
   rw [← add_sub_cancel b₀ x]
   exact V.map_add_lt hb₀ (hx'.trans_lt hN)
 
-/-- **The adic spectrum of a finite algebra is the preimage of the base.** For a finite
-`A`-algebra `B` with its natural topology over a Tate ring and a subring `A⁺`, a point
-`w ∈ Spv B` lies in `Spa(B, B⁺)`, with `B⁺` the integral closure of the image of `A⁺`, exactly when
-its pullback lies in `Spa(A, A⁺)`. -/
+/-- *The adic spectrum of a finite algebra is the preimage of the base.* For a finite
+{lean}`A`-algebra {lean}`B` with its natural topology over a Tate ring and a subring $`A^+`, a point
+{lean}`(w : Spv B)` lies in $`\operatorname{Spa}(B, B^+)`, with $`B^+` the integral closure of the
+image of $`A^+`, exactly when its pullback lies in $`\operatorname{Spa}(A, A^+)`. -/
 theorem mem_spa_integralClosure_iff {w : Spv B} :
     w ∈ spa (integralClosure (Aplus.map (algebraMap A B)) B).toSubring ↔
       comap (algebraMap A B) w ∈ spa Aplus := by
@@ -165,10 +177,12 @@ theorem mem_spa_integralClosure_iff {w : Spv B} :
   exact (mem_spa_map_iff (continuous_algebraMap A B) Aplus
     (isContinuous_of_isContinuous_comap ((mem_spa_iff _ _).mp hw).1)).mpr hw
 
-/-- **Lifting points of the adic spectrum to a finite algebra.** Over a Tate ring with a subring
-`A⁺`, a point `v ∈ Spa(A, A⁺)` is the pullback of a point of `Spa(B, B⁺)` with support any
-prime `𝔮` of `B` lying over `supp v`, where `B` is a finite `A`-algebra with its natural topology
-and `B⁺` the integral closure of the image of `A⁺`. -/
+/-- *Lifting points of the adic spectrum to a finite algebra.* Over a Tate ring with a subring
+$`A^+`, a point $`v \in \operatorname{Spa}(A, A^+)` is the pullback of a point of
+$`\operatorname{Spa}(B, B^+)` with support any prime $`\mathfrak{q}` of {lean}`B` lying over
+{lean}`supp v`, where {lean}`B` is a finite {lean}`A`-algebra with its natural topology and $`B^+`
+the integral closure of the image of $`A^+`.
+-/
 theorem exists_mem_spa_supp_eq_comap_eq {v : Spv A} (hv : v ∈ spa Aplus) (q : Ideal B) [q.IsPrime]
     (hq : q.comap (algebraMap A B) = v.supp) :
     ∃ w ∈ spa (integralClosure (Aplus.map (algebraMap A B)) B).toSubring,
@@ -186,11 +200,11 @@ variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B] {S : Pair A}
   {T : Pair B}
 
-/-- **The image on adic spectra of a module-finite Huber-pair morphism with integral-closure plus
-ring.** Over a Tate ring `A`, if `φ : (A, A⁺) → (B, B⁺)` makes `B` a finite `A`-module with its
-natural topology and `B⁺` is the integral closure of `φ(A⁺)`, then `Set.range φ.spaComap` consists
-of the points `x ∈ Spa(A, A⁺)` whose support lies in
-`Set.range (PrimeSpectrum.comap φ.toRingHom)`. -/
+/-- *The image on adic spectra of a module-finite Huber-pair morphism with integral-closure plus
+ring.* Over a Tate ring {lean}`A`, if $`\varphi : (A, A^+) \to (B, B^+)` makes {lean}`B` a finite
+{lean}`A`-module with its natural topology and $`B^+` is the integral closure of $`\varphi(A^+)`,
+then {lean}`Set.range φ.spaComap` consists of the points $`x \in \operatorname{Spa}(A, A^+)` whose
+support lies in {lean}`Set.range (PrimeSpectrum.comap φ.toRingHom)`. -/
 theorem range_spaComap_of_finite {φ : Hom S T} (hfin : φ.toRingHom.Finite)
     (hmod : letI := φ.toRingHom.toAlgebra; IsModuleTopology A B)
     (hplus : T.plus = (integralClosure (S.plus.map φ.toRingHom) B).toSubring) :
@@ -206,20 +220,22 @@ theorem range_spaComap_of_finite {φ : Hom S T} (hfin : φ.toRingHom.Finite)
       (by rw [← suppFun_asIdeal]; exact congrArg PrimeSpectrum.asIdeal hq)
     exact ⟨⟨w, hplus ▸ hw⟩, Subtype.ext <| by rw [spaComap_val]; exact hwx⟩
 
-/-- **A faithfully flat finite étale morphism of Huber pairs is surjective on adic spectra.** If
-`φ : (A, A⁺) → (B, B⁺)` is finite étale over a Tate ring `A` and `B` is faithfully flat over `A`,
-then `Spa(B, B⁺) → Spa(A, A⁺)` is surjective; `A` need not be complete. For finite algebras that
-need not be étale or flat, `TauCeti.Huber.Pair.Hom.range_spaComap_of_finite` identifies the image
-with the points whose support is contracted from a prime of `B`. -/
+/-- *A faithfully flat finite étale morphism of Huber pairs is surjective on adic spectra.* If
+$`\varphi : (A, A^+) \to (B, B^+)` is finite étale over a Tate ring {lean}`A` and {lean}`B` is
+faithfully flat over {lean}`A`, then $`\operatorname{Spa}(B, B^+) \to \operatorname{Spa}(A, A^+)` is
+surjective; {lean}`A` need not be complete. For finite algebras that need not be étale or flat,
+{name}`TauCeti.Huber.Pair.Hom.range_spaComap_of_finite` identifies the image with the points whose
+support is contracted from a prime of {lean}`B`. -/
 theorem IsFiniteEtale.surjective_spaComap {φ : Hom S T} (hφ : φ.IsFiniteEtale)
     (hff : φ.toRingHom.FaithfullyFlat) : Function.Surjective φ.spaComap := by
   rw [← Set.range_eq_univ, range_spaComap_of_finite hφ.finite hφ.isModuleTopology hφ.plus_eq,
     Set.eq_univ_iff_forall]
   exact fun x ↦ (RingHom.FaithfullyFlat.iff_flat_and_comap_surjective.mp hff).2 (suppFun x.val)
 
-/-- **The image on adic spectra of a finite étale morphism is cut out by an idempotent.** For a
-finite étale morphism `φ : (A, A⁺) → (B, B⁺)` over a Tate ring `A`, there is an idempotent `e : A`
-such that `Set.range φ.spaComap` consists of the points `x ∈ Spa(A, A⁺)` with `e ∉ supp x`. -/
+/-- *The image on adic spectra of a finite étale morphism is cut out by an idempotent.* For a finite
+étale morphism $`\varphi : (A, A^+) \to (B, B^+)` over a Tate ring {lean}`A`, there is an idempotent
+$`e : A` such that {lean}`Set.range φ.spaComap` consists of the points
+$`x \in \operatorname{Spa}(A, A^+)` with $`e \notin \operatorname{supp}(x)`. -/
 theorem IsFiniteEtale.exists_isIdempotentElem_range_spaComap {φ : Hom S T} (hφ : φ.IsFiniteEtale) :
     ∃ e : A, IsIdempotentElem e ∧ Set.range φ.spaComap = {x : spa S.plus | e ∉ x.val.supp} := by
   let _ : Algebra A B := φ.toRingHom.toAlgebra
@@ -235,7 +251,7 @@ theorem IsFiniteEtale.exists_isIdempotentElem_range_spaComap {φ : Hom S T} (hφ
     at hx
   exact hx.symm
 
-/-- **The image on adic spectra of a finite étale morphism over a Tate ring is clopen.** -/
+/-- *The image on adic spectra of a finite étale morphism over a Tate ring is clopen.* -/
 theorem IsFiniteEtale.isClopen_range_spaComap {φ : Hom S T} (hφ : φ.IsFiniteEtale) :
     IsClopen (Set.range φ.spaComap) := by
   obtain ⟨e, he, hrange⟩ := hφ.exists_isIdempotentElem_range_spaComap
@@ -251,9 +267,9 @@ variable {A B : Type*} [CommRing A] [UniformSpace A] [T2Space A] [CompleteSpace 
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B] {S : Pair A}
   {T : Pair B}
 
-/-- **Surjectivity criterion for finite étale morphisms of Huber pairs.** A finite étale morphism
-`φ : (A, A⁺) → (B, B⁺)` over a complete Hausdorff Tate ring `A` is surjective on adic spectra
-exactly when `B` is faithfully flat over `A`. -/
+/-- *Surjectivity criterion for finite étale morphisms of Huber pairs.* A finite étale morphism
+$`\varphi : (A, A^+) \to (B, B^+)` over a complete Hausdorff Tate ring {lean}`A` is surjective on
+adic spectra exactly when {lean}`B` is faithfully flat over {lean}`A`. -/
 theorem IsFiniteEtale.surjective_spaComap_iff {φ : Hom S T} (hφ : φ.IsFiniteEtale) :
     Function.Surjective φ.spaComap ↔ φ.toRingHom.FaithfullyFlat :=
   ⟨faithfullyFlat_of_surjective_spaComap
@@ -271,9 +287,10 @@ variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B] {S : Pair A}
   {T : Pair B}
 
-/-- **The fibres of a finite étale morphism of Huber pairs.** If `φ : (A, A⁺) → (B, B⁺)` is finite
-étale, the points of `Spa(B, B⁺)` over a point `x` of `Spa(A, A⁺)` form a finite set with at most
-`rank_x B` elements, the rank of the finite projective `A`-module `B` at the support of `x`. -/
+/-- *The fibres of a finite étale morphism of Huber pairs.* If $`\varphi : (A, A^+) \to (B, B^+)` is
+finite étale, the points of $`\operatorname{Spa}(B, B^+)` over a point {lean}`x` of
+$`\operatorname{Spa}(A, A^+)` form a finite set with at most $`\operatorname{rank}_x B` elements,
+the rank of the finite projective {lean}`A`-module {lean}`B` at the support of {lean}`x`. -/
 theorem IsFiniteEtale.finite_fibre {φ : Hom S T} (hφ : φ.IsFiniteEtale) (x : spa S.plus) :
     (φ.spaComap ⁻¹' {x}).Finite ∧
       Nat.card (φ.spaComap ⁻¹' {x}) ≤
@@ -309,10 +326,10 @@ variable {A B C : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [CommRing C] [TopologicalSpace C] [Algebra A C] [Module.Finite A C] [IsModuleTopology A C]
   {Aplus : Subring A}
 
-/-- **`A`-algebra maps between finite algebras act on adic spectra.** If `B` and `C` are finite
-`A`-algebras with their natural topologies over a Tate ring, an `A`-algebra map `σ : B → C` pulls
-`Spa(C, C⁺)` back into `Spa(B, B⁺)`, where `B⁺` and `C⁺` are the integral closures of the image of
-`A⁺`. -/
+/-- *{lean}`A`-algebra maps between finite algebras act on adic spectra.* If {lean}`B` and {lean}`C`
+are finite {lean}`A`-algebras with their natural topologies over a Tate ring, an {lean}`A`-algebra
+map $`\sigma : B \to C` pulls $`\operatorname{Spa}(C, C^+)` back into $`\operatorname{Spa}(B, B^+)`,
+where $`B^+` and $`C^+` are the integral closures of the image of $`A^+`. -/
 theorem comap_mem_spa_integralClosure (σ : B →ₐ[A] C) {w : Spv C}
     (hw : w ∈ spa (integralClosure (Aplus.map (algebraMap A C)) C).toSubring) :
     ValuationSpectrum.comap (σ : B →+* C) w ∈

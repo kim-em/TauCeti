@@ -13,50 +13,56 @@ public import TauCeti.RingTheory.Huber.QuotientMapping
 
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Sheaf
 import TauCeti.Topology.Category.TopCat.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed immersions of pre-adic spaces
 
-Let `(A, A⁺)` be a Huber pair and `J ⊆ A` an ideal. The quotient Huber pair `(A ⧸ J, (A ⧸ J)⁺)`
-has as plus ring the integral closure of the image of `A⁺`, and the quotient map induces a closed
-embedding `Spa(A ⧸ J, (A ⧸ J)⁺) → Spa(A, A⁺)` onto the points whose support contains `J` (Wedhorn,
-Proposition 7.38). When the structure presheaf of the quotient pair is a sheaf, this map underlies
-a morphism of pre-adic spaces, the *quotient morphism*.
+Let $`(A, A^+)` be a Huber pair and $`J \subseteq A` an ideal. The quotient Huber pair
+$`(A / J, (A / J)^+)` has as plus ring the integral closure of the image of $`A^+`, and the quotient
+map induces a closed embedding
+$`\operatorname{Spa}(A / J, (A / J)^+) \to \operatorname{Spa}(A, A^+)` onto the points whose support
+contains $`J` (Wedhorn, Proposition 7.38). When the structure presheaf of the quotient pair is a
+sheaf, this map underlies a morphism of pre-adic spaces, the _quotient morphism_.
 
-Closed immersions are defined affinoid-locally from these models: a morphism `f : X ⟶ Y` of
-pre-adic spaces is a closed immersion when every point of `Y` has an open neighbourhood `V` over
-which `f` is isomorphic to the quotient morphism of a Huber pair by a closed ideal with sheafy
-quotient. The ideal is required to be closed; for a complete Hausdorff Huber ring `A` this makes
-`A ⧸ J` complete and Hausdorff again.
+Closed immersions are defined affinoid-locally from these models: a morphism
+$`f : X \longrightarrow Y` of pre-adic spaces is a closed immersion when every point of $`Y` has an
+open neighbourhood $`V` over which $`f` is isomorphic to the quotient morphism of a Huber pair by a
+closed ideal with sheafy quotient. The ideal is required to be closed; for a complete Hausdorff
+Huber ring $`A` this makes $`A / J` complete and Hausdorff again.
 
 ## Main definitions
 
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceQuotientComap`: the quotient morphism
-  `Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)` of pre-adic spaces, for a sheafy quotient pair.
-* `TauCeti.PreAdicSpace.IsClosedImmersion`: a morphism of pre-adic spaces that is, locally on the
-  target, isomorphic to a quotient morphism by a closed ideal.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceQuotientComap`: the quotient
+  morphism $`\operatorname{Spa}(A / J, (A / J)^+) \longrightarrow \operatorname{Spa}(A, A^+)` of
+  pre-adic spaces, for a sheafy quotient pair.
+* {forward}`TauCeti.PreAdicSpace.IsClosedImmersion`: a morphism of pre-adic spaces that is, locally
+  on the target, isomorphic to a quotient morphism by a closed ideal.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.isClosedEmbedding_presentationLimitPreAdicSpaceQuotientComap_base`
-  and `TauCeti.ValuationSpectrum.range_presentationLimitPreAdicSpaceQuotientComap_base`: the
-  quotient morphism is a closed embedding of the underlying spaces, onto the points whose support
-  contains `J`.
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_quotientLift_comp_quotientComap`:
-  the morphism induced by a morphism of Huber pairs annihilating `J` factors through the quotient
+* {forward}`TauCeti.ValuationSpectrum.isClosedEmbedding_presentationLimitPreAdicSpaceQuotientComap_base`
+  and {forward}`TauCeti.ValuationSpectrum.range_presentationLimitPreAdicSpaceQuotientComap_base`:
+  the quotient morphism is a closed embedding of the underlying spaces, onto the points whose
+  support contains $`J`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_quotientLift_comp_quotientComap`:
+  the morphism induced by a morphism of Huber pairs annihilating $`J` factors through the quotient
   morphism.
-* `TauCeti.ValuationSpectrum.isClosedImmersion_presentationLimitPreAdicSpaceQuotientComap`: the
-  quotient morphism by a closed ideal is a closed immersion.
-* `isClosedImmersion_presentationLimitPreAdicSpaceComap_of_isQuotientMapping`: the morphism
-  induced by a quotient mapping of Huber pairs with closed kernel is a closed immersion.
-* `TauCeti.PreAdicSpace.IsClosedImmersion.isClosedEmbedding`: a closed immersion is a closed
-  embedding of the underlying topological spaces.
-* `TauCeti.PreAdicSpace.IsClosedImmersion.respectsIso`: being a closed immersion is invariant
-  under isomorphisms of the source and of the target.
+* {forward}`TauCeti.ValuationSpectrum.isClosedImmersion_presentationLimitPreAdicSpaceQuotientComap`:
+  the quotient morphism by a closed ideal is a closed immersion.
+* {forward (full := TauCeti.ValuationSpectrum.isClosedImmersion_presentationLimitPreAdicSpaceComap_of_isQuotientMapping)}`isClosedImmersion_presentationLimitPreAdicSpaceComap_of_isQuotientMapping`:
+  the morphism induced by a quotient mapping of Huber pairs with closed kernel is a closed
+  immersion.
+* {forward}`TauCeti.PreAdicSpace.IsClosedImmersion.isClosedEmbedding`: a closed immersion is a
+  closed embedding of the underlying topological spaces.
+* {forward}`TauCeti.PreAdicSpace.IsClosedImmersion.respectsIso`: being a closed immersion is
+  invariant under isomorphisms of the source and of the target.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 7.22, Proposition 7.38, and §8.1.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 7.22, Proposition 7.38, and §8.1.
 -/
 
 public section
@@ -76,9 +82,10 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
 
 variable (hP : P.ringOfDefinition ≤ S.plus) (J : Ideal A)
 
-/-- **The quotient morphism** `Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)` of pre-adic spaces, for a Huber
-pair `(A, A⁺)` and an ideal `J` whose quotient pair has a sheaf as structure presheaf. It is the
-morphism induced by the quotient map `A → A ⧸ J`. -/
+/-- *The quotient morphism*
+$`\operatorname{Spa}(A / J, (A / J)^+) \longrightarrow \operatorname{Spa}(A, A^+)` of pre-adic
+spaces, for a Huber pair $`(A, A^+)` and an ideal {lean}`J` whose quotient pair has a sheaf as
+structure presheaf. It is the morphism induced by the quotient map $`A \to A / J`. -/
 noncomputable def presentationLimitPreAdicSpaceQuotientComap
     (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa (S.quotient J).plus))
       (presentationLimitPresheaf (P.quotient J) (S.quotient J).plus)) :
@@ -97,7 +104,7 @@ variable (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa (S.quoti
   (presentationLimitPresheaf (P.quotient J) (S.quotient J).plus))
 
 /-- The quotient morphism is the morphism of pre-adic spaces induced by the quotient map
-`A → A ⧸ J`. -/
+$`A \to A / J`. -/
 theorem presentationLimitPreAdicSpaceQuotientComap_def :
     presentationLimitPreAdicSpaceQuotientComap S P hP J hsheaf =
       presentationLimitPreAdicSpaceComap (Ideal.Quotient.mk J)
@@ -109,7 +116,7 @@ theorem presentationLimitPreAdicSpaceQuotientComap_def :
   (rfl)
 
 /-- The map of underlying spaces of the quotient morphism pulls valuations back along the
-quotient map `A → A ⧸ J`. -/
+quotient map $`A \to A / J`. -/
 @[simp]
 theorem presentationLimitPreAdicSpaceQuotientComap_base_apply_val
     (x : presentationLimitPreAdicSpace (P.quotient J) (S.quotient J).plus
@@ -134,26 +141,27 @@ theorem coe_presentationLimitPreAdicSpaceQuotientComap_base :
           rw [Pair.Hom.toRingHom_quotientHom]
         _ = ((Pair.quotientHom S J).spaComap x).val := (Pair.Hom.spaComap_val _ x).symm
 
-/-- **Wedhorn Proposition 7.38 for pre-adic spaces:** the quotient morphism is a closed embedding
+/-- *Wedhorn Proposition 7.38 for pre-adic spaces:* the quotient morphism is a closed embedding
 of the underlying topological spaces. -/
 theorem isClosedEmbedding_presentationLimitPreAdicSpaceQuotientComap_base :
     IsClosedEmbedding (presentationLimitPreAdicSpaceQuotientComap S P hP J hsheaf).base := by
   rw [coe_presentationLimitPreAdicSpaceQuotientComap_base]
   exact Pair.Hom.isClosedEmbedding_spaComap_quotientHom S J
 
-/-- The image of the quotient morphism consists of the points of `Spa(A, A⁺)` whose support
-contains `J`. -/
+/-- The image of the quotient morphism consists of the points of $`\operatorname{Spa}(A, A^+)` whose
+support contains {lean}`J`. -/
 theorem range_presentationLimitPreAdicSpaceQuotientComap_base :
     Set.range (presentationLimitPreAdicSpaceQuotientComap S P hP J hsheaf).base =
       Subtype.val ⁻¹' {v : Spv A | J ≤ v.supp} := by
   rw [coe_presentationLimitPreAdicSpaceQuotientComap_base]
   exact Pair.Hom.range_spaComap_quotientHom S J
 
-/-- **The factorisation property of the quotient morphism** (Wedhorn, Proposition 7.38): if a
-morphism `f : (A, A⁺) → (B, B⁺)` of Huber pairs annihilates `J`, the morphism
-`Spa(B, B⁺) ⟶ Spa(A, A⁺)` of pre-adic spaces induced by `f` factors through the quotient
-morphism, as the morphism induced by the factorisation `(A ⧸ J, (A ⧸ J)⁺) → (B, B⁺)` of `f`
-(`TauCeti.Huber.Pair.Hom.quotientLift`) followed by the quotient morphism. -/
+/-- *The factorisation property of the quotient morphism* (Wedhorn, Proposition 7.38): if a morphism
+$`f : (A, A^+) \to (B, B^+)` of Huber pairs annihilates {lean}`J`, the morphism
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` of pre-adic spaces induced
+by {lean}`f` factors through the quotient morphism, as the morphism induced by the factorisation
+$`(A / J, (A / J)^+) \to (B, B^+)` of {lean}`f` ({name}`TauCeti.Huber.Pair.Hom.quotientLift`)
+followed by the quotient morphism. -/
 theorem presentationLimitPreAdicSpaceComap_quotientLift_comp_quotientComap {B : Type u}
     [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B] {T : Pair B}
     (P' : PairOfDefinition B) (hP' : P'.ringOfDefinition ≤ T.plus) (f : Pair.Hom S T)
@@ -182,12 +190,14 @@ open ValuationSpectrum
 
 variable {X Y : PreAdicSpace.{u}}
 
-/-- A morphism `f : X ⟶ Y` of pre-adic spaces is a **closed immersion** when it is, locally on
-`Y`, the quotient morphism of a Huber pair by a closed ideal with sheafy quotient: every point of
-`Y` has an open neighbourhood `V` together with a Huber pair `(A, A⁺)`, a closed ideal `J ⊆ A` for
-which `Spa(A ⧸ J, (A ⧸ J)⁺)` has a sheaf as structure presheaf, and isomorphisms identifying `Y`
-restricted to `V` with `Spa(A, A⁺)` and `X` restricted to `f⁻¹(V)` with `Spa(A ⧸ J, (A ⧸ J)⁺)`,
-under which `f` becomes `presentationLimitPreAdicSpaceQuotientComap`. -/
+/-- A morphism $`f : X \longrightarrow Y` of pre-adic spaces is a *closed immersion* when it is,
+locally on {lean}`Y`, the quotient morphism of a Huber pair by a closed ideal with sheafy quotient:
+every point of {lean}`Y` has an open neighbourhood $`V` together with a Huber pair $`(A, A^+)`, a
+closed ideal $`J \subseteq A` for which $`\operatorname{Spa}(A / J, (A / J)^+)` has a sheaf as
+structure presheaf, and isomorphisms identifying {lean}`Y` restricted to $`V` with
+$`\operatorname{Spa}(A, A^+)` and {lean}`X` restricted to $`f^{-1}(V)` with
+$`\operatorname{Spa}(A / J, (A / J)^+)`, under which {lean}`f` becomes
+{name}`presentationLimitPreAdicSpaceQuotientComap`. -/
 def IsClosedImmersion (f : X ⟶ Y) : Prop :=
   ∀ y : Y, ∃ (V : Opens Y) (_ : y ∈ V) (A : Type u) (_ : CommRing A) (_ : TopologicalSpace A)
     (_ : IsTopologicalRing A) (_ : IsHuberRing A) (S : Pair A) (P : PairOfDefinition A)
@@ -204,7 +214,7 @@ def IsClosedImmersion (f : X ⟶ Y) : Prop :=
       eU.hom ≫ presentationLimitPreAdicSpaceQuotientComap S P hP J hsheaf ≫ eV.inv ≫
         Y.ofRestrict _
 
-/-- Unfolding lemma for `TauCeti.PreAdicSpace.IsClosedImmersion`. -/
+/-- Unfolding lemma for {name}`TauCeti.PreAdicSpace.IsClosedImmersion`. -/
 theorem isClosedImmersion_iff (f : X ⟶ Y) : IsClosedImmersion f ↔
     ∀ y : Y, ∃ (V : Opens Y) (_ : y ∈ V) (A : Type u) (_ : CommRing A) (_ : TopologicalSpace A)
       (_ : IsTopologicalRing A) (_ : IsHuberRing A) (S : Pair A) (P : PairOfDefinition A)
@@ -223,8 +233,8 @@ theorem isClosedImmersion_iff (f : X ⟶ Y) : IsClosedImmersion f ↔
           Y.ofRestrict _ :=
   Iff.rfl
 
-/-- Over each neighbourhood `V` supplied by the definition, a closed immersion restricts to a
-closed embedding `f⁻¹(V) → V`: there it is the quotient morphism, up to homeomorphisms. -/
+/-- Over each neighbourhood $`V` supplied by the definition, a closed immersion restricts to a
+closed embedding $`f^{-1}(V) \to V`: there it is the quotient morphism, up to homeomorphisms. -/
 private theorem IsClosedImmersion.exists_isClosedEmbedding_restrictPreimage {f : X ⟶ Y}
     (hf : IsClosedImmersion f) (y : Y) :
     ∃ V : Opens Y, y ∈ V ∧ IsClosedEmbedding ((V : Set Y).restrictPreimage f.base) := by
@@ -245,7 +255,7 @@ private theorem IsClosedImmersion.exists_isClosedEmbedding_restrictPreimage {f :
   rw [heq]
   exact hV.comp (hq.comp hU)
 
-/-- **A closed immersion is a closed embedding** of the underlying topological spaces. Being a
+/-- *A closed immersion is a closed embedding* of the underlying topological spaces. Being a
 closed embedding is local on the target, and over each neighbourhood supplied by the definition
 the morphism is the quotient morphism, which is a closed embedding by Wedhorn's Proposition
 7.38. -/
@@ -257,7 +267,7 @@ theorem IsClosedImmersion.isClosedEmbedding {f : X ⟶ Y} (hf : IsClosedImmersio
   exact (hcov.isClosedEmbedding_iff_restrictPreimage f.base.hom.continuous).mpr hemb
 
 /-- Precomposing a closed immersion with an isomorphism gives a closed immersion: over the same
-neighbourhoods, `e` identifies the restrictions of the two sources. -/
+neighbourhoods, {lean}`e` identifies the restrictions of the two sources. -/
 private theorem IsClosedImmersion.iso_hom_comp {X' : PreAdicSpace.{u}} (e : X' ≅ X) {f : X ⟶ Y}
     (hf : IsClosedImmersion f) : IsClosedImmersion (e.hom ≫ f) := by
   intro y
@@ -277,9 +287,9 @@ private theorem IsClosedImmersion.iso_hom_comp {X' : PreAdicSpace.{u}} (e : X' �
       (Opens.isOpenEmbedding _) hr, Category.assoc, hfac]
   simp
 
-/-- Postcomposing a closed immersion with an isomorphism `e : Y ≅ Y'` gives a closed immersion:
-`e` carries the neighbourhoods of the definition to neighbourhoods in `Y'`, identifying the
-restrictions of `Y` and `Y'` to them. -/
+/-- Postcomposing a closed immersion with an isomorphism $`e : Y \cong Y'` gives a closed immersion:
+{lean}`e` carries the neighbourhoods of the definition to neighbourhoods in {lean}`Y'`, identifying
+the restrictions of {lean}`Y` and {lean}`Y'` to them. -/
 private theorem IsClosedImmersion.comp_iso_hom {Y' : PreAdicSpace.{u}} (e : Y ≅ Y') {f : X ⟶ Y}
     (hf : IsClosedImmersion f) : IsClosedImmersion (f ≫ e.hom) := by
   intro y
@@ -315,8 +325,8 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
   (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa (S.quotient J).plus))
     (presentationLimitPresheaf (P.quotient J) (S.quotient J).plus))
 
-/-- **The quotient morphism by a closed ideal is a closed immersion**, witnessed over the whole
-of `Spa(A, A⁺)`. -/
+/-- *The quotient morphism by a closed ideal is a closed immersion*, witnessed over the whole
+of $`\operatorname{Spa}(A, A^+)`. -/
 theorem isClosedImmersion_presentationLimitPreAdicSpaceQuotientComap
     (hJ : IsClosed (J : Set A)) :
     IsClosedImmersion (presentationLimitPreAdicSpaceQuotientComap S P hP J hsheaf) := by
@@ -327,12 +337,13 @@ theorem isClosedImmersion_presentationLimitPreAdicSpaceQuotientComap
   · rw [← restrictTopIso_hom, Iso.inv_hom_id, Category.comp_id, Iso.trans_hom, restrictTopIso_hom,
       Category.assoc, restrictIsoOfRangeEq_hom_ofRestrict_assoc]
 
-/-- **A quotient mapping of Huber pairs induces a closed immersion.** Let
-`f : (A, A⁺) → (B, B⁺)` be a quotient mapping (an open surjection with `B⁺` the integral closure of
-the image of `A⁺`) whose kernel is closed, and suppose the structure presheaf of `Spa(B, B⁺)` is a
-sheaf. Then the induced morphism `Spa(B, B⁺) ⟶ Spa(A, A⁺)` is a closed immersion: through the
-inverse of the factorisation `(A ⧸ ker f, (A ⧸ ker f)⁺) → (B, B⁺)`, it is the quotient morphism by
-`ker f`. -/
+/-- *A quotient mapping of Huber pairs induces a closed immersion.* Let $`f : (A, A^+) \to (B, B^+)`
+be a quotient mapping (an open surjection with $`B^+` the integral closure of the image of $`A^+`)
+whose kernel is closed, and suppose the structure presheaf of $`\operatorname{Spa}(B, B^+)` is a
+sheaf. Then the induced morphism
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` is a closed immersion:
+through the inverse of the factorisation $`(A / \ker f, (A / \ker f)^+) \to (B, B^+)`, it is the
+quotient morphism by $`\ker f`. -/
 theorem isClosedImmersion_presentationLimitPreAdicSpaceComap_of_isQuotientMapping {B : Type u}
     [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B] {T : Pair B}
     (P' : PairOfDefinition B) (hP' : P'.ringOfDefinition ≤ T.plus) (f : Pair.Hom S T)

@@ -17,16 +17,20 @@ Every state is its own creation mode applied to the vacuum. Consequently a morph
 from the adjoint weak module is determined by its vacuum value, and a stable submodule
 of the adjoint action containing the vacuum is the whole state space.
 
-The stable-submodule proof adapts `VOA.LogTensor.generates_adjoint_vacuum` from
-`VOA/Modules/LogTensorUnit.lean` in Leonardo Rastelli and Fedor K. Popov's Lean\_VOA, at
-faedf8eb9e3fe275d3ac09e645aac694e496e965. That lemma supplies the generation step for its
-logarithmic tensor unit. The evaluation results are consequences of the source creation law
-`VOA.PreVertexAlgebra.smul_vacuum_neg_one` in `VOA/Core/VertexAlgebra.lean` and the
-morphism/adjoint definitions in `VOA/Modules/WeakModule.lean`.
+The stable-submodule proof adapts the lemma VOA.LogTensor.generates\_adjoint\_vacuum from
+[VOA/Modules/LogTensorUnit.lean][LogTensorUnit] in Leonardo Rastelli and Fedor K. Popov's
+Lean\_VOA, at faedf8eb9e3fe275d3ac09e645aac694e496e965. That lemma supplies the generation step
+for its logarithmic tensor unit. The evaluation results are consequences of the source creation
+law VOA.PreVertexAlgebra.smul\_vacuum\_neg\_one in [VOA/Core/VertexAlgebra.lean][VertexAlgebra]
+and the morphism/adjoint definitions in [VOA/Modules/WeakModule.lean][WeakModule].
 
 Only creation and mode preservation are used here; no logarithmic intertwining operator,
 grading or finite-dimensional hypothesis is needed. The native adjoint construction
-requires `HasUniqueDiv` on the state space.
+requires {name}`HasUniqueDiv` on the state space.
+
+[LogTensorUnit]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/LogTensorUnit.lean
+[VertexAlgebra]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/VertexAlgebra.lean
+[WeakModule]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/WeakModule.lean
 -/
 
 public section

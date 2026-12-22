@@ -7,27 +7,36 @@ module
 
 public import TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the endomorphism ring of an abelian variety
 
-Extending the base field along `K → L` sends an endomorphism of an abelian variety `A` over `K`
-to an endomorphism of `A.baseChange L`. This assignment is a ring homomorphism
-`AbelianVariety.End.baseChange : End A →+* End (A.baseChange L)`: it is additive because base
-change respects the pointwise group law on homomorphisms
-(`AbelianVariety.Hom.baseChangeMonoidHom`), and multiplicative because it is functorial
-(`AbelianVariety.Hom.baseChange_comp`).
+Extending the base field along $`K \to L` sends an endomorphism of an abelian variety $`A` over $`K`
+to an endomorphism of the base change of $`A` to $`L`. This assignment is a ring homomorphism
+{forward}`TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange` from $`\operatorname{End}(A)` to
+the endomorphisms of {name}`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange` of $`A` to $`L`: it
+is additive because base change respects the pointwise group law on homomorphisms
+({name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.baseChangeMonoidHom)}`AbelianVariety.Hom.baseChangeMonoidHom`),
+and multiplicative because it is functorial
+({name (full := TauCeti.AlgebraicGeometry.AbelianVariety.Hom.baseChange_comp)}`AbelianVariety.Hom.baseChange_comp`).
 
-* `AbelianVariety.End.baseChange`: the ring homomorphism, with
-  `AbelianVariety.End.toHom_baseChange` translating it back into base change of morphisms;
-* `AbelianVariety.End.baseChange_congr`: base change commutes with the identification of
-  endomorphism rings along an isomorphism of abelian varieties;
-* `AbelianVariety.baseChange_mulBy`: multiplication by `n` base changes to multiplication by `n`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange)}`AbelianVariety.End.baseChange`:
+  the ring homomorphism, with
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.toHom_baseChange)}`AbelianVariety.End.toHom_baseChange`
+  translating it back into base change of morphisms;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange_congr)}`AbelianVariety.End.baseChange_congr`:
+  base change commutes with the identification of endomorphism rings along an isomorphism of abelian
+  varieties;
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.baseChange_mulBy)}`AbelianVariety.baseChange_mulBy`:
+  multiplication by $`n` base changes to multiplication by $`n`.
 
-The last statement is the concrete check that the ring homomorphism is the expected one: `[n]` is
-the image of the integer `n` in the endomorphism ring, and a ring homomorphism preserves integers,
-so `[n]` is intrinsic to the abelian variety and does not depend on the base field. This is what
-allows a statement about `[n]` being an isogeny to be checked after base change to an algebraic
+The last statement is the concrete check that the ring homomorphism is the expected one: $`[n]` is
+the image of the integer $`n` in the endomorphism ring, and a ring homomorphism preserves integers,
+so $`[n]` is intrinsic to the abelian variety and does not depend on the base field. This is what
+allows a statement about $`[n]` being an isogeny to be checked after base change to an algebraic
 closure; that statement is not formalized here.
 
 No external mathematics is vendored. The ring structure is Mathlib's, transported along the
@@ -56,15 +65,15 @@ namespace End
 
 variable (A : AbelianVariety K) (L : Type u) [Field L] [Algebra K L]
 
-/-- Extension of the base field along `K → L`, as a ring homomorphism between endomorphism rings.
+/-- Extension of the base field along $`K \to L`, as a ring homomorphism between endomorphism rings.
 
 Addition in an endomorphism ring is the pointwise group law of the abelian variety and
-multiplication is composition, so additivity is `AbelianVariety.Hom.baseChange_mul` and
-multiplicativity is `AbelianVariety.Hom.baseChange_comp` (composition being taken in the reversed
-order in which `AbelianVariety.End` multiplies).
+multiplication is composition, so additivity is {name}`AbelianVariety.Hom.baseChange_mul` and
+multiplicativity is {name}`AbelianVariety.Hom.baseChange_comp` (composition being taken in the
+reversed order in which {name}`AbelianVariety.End` multiplies).
 
-The action is characterized by `AbelianVariety.End.toHom_baseChange` and
-`AbelianVariety.End.baseChange_ofHom`, so the implementation is not exposed. -/
+The action is characterized by {forward}`AbelianVariety.End.toHom_baseChange` and
+{forward}`AbelianVariety.End.baseChange_ofHom`, so the implementation is not exposed. -/
 def baseChange : End A →+* End (A.baseChange L) where
   toFun x := ofHom (Hom.baseChange (toHom x) L)
   map_one' := by
@@ -100,10 +109,12 @@ variable {B : AbelianVariety K}
 
 /-- Base change commutes with conjugation by an isomorphism of abelian varieties: conjugating and
 then extending the base field is the same as extending the base field and conjugating by the
-base-changed isomorphism, `CategoryTheory.Functor.mapIso` for `AbelianVariety.baseChangeFunctor`.
+base-changed isomorphism, {name}`CategoryTheory.Functor.mapIso` for
+{name}`AbelianVariety.baseChangeFunctor`.
 
-`Functor.mapIso` produces an isomorphism `(baseChangeFunctor L).obj A ≅ (baseChangeFunctor L).obj B`
-and `AbelianVariety.baseChangeFunctor_obj` identifies its endpoints with the base changes, so the
+{name}`Functor.mapIso` produces an isomorphism
+{lean}`(baseChangeFunctor L).obj A ≅ (baseChangeFunctor L).obj B` and
+{name}`AbelianVariety.baseChangeFunctor_obj` identifies its endpoints with the base changes, so the
 conjugating isomorphism is the composite of the three; writing it that way keeps the statement
 type-correct without unfolding the functor. -/
 @[simp]
@@ -118,11 +129,11 @@ lemma baseChange_congr (e : A ≅ B) (L : Type u) [Field L] [Algebra K L] (x : E
 
 end End
 
-/-! ### Multiplication by `n` -/
+/-! ## Multiplication by $`n` -/
 
 variable (A : AbelianVariety K) (L : Type u) [Field L] [Algebra K L]
 
-/-- Multiplication by `n` is compatible with extension of the base field. -/
+/-- Multiplication by {lean}`n` is compatible with extension of the base field. -/
 @[simp]
 lemma baseChange_mulBy (n : ℤ) :
     Hom.baseChange (mulBy A n) L = mulBy (A.baseChange L) n := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.OpenImmersion
 
+set_option doc.verso true
+
 /-!
 # Descent of closed immersions along open target covers
 
@@ -16,16 +18,16 @@ of the target are closed immersions. The local quotient models on the cover give
 models on the original target: an open of a restricted space is identified with its open image,
 and the same identification applies to its inverse image in the source.
 
-This allows closed subspaces specified on affinoid charts to be recognized globally. No
-finiteness condition on the cover, or Tate, noetherianity, or sheafiness assumption on the
-ambient spaces, is needed; the local models already include closed ideals and sheafy quotients.
-The result is descent along a cover. Stability under restricting a closed immersion to an
-arbitrary target open, for sheafy targets, is
-`TauCeti.PreAdicSpace.IsClosedImmersion.restrictPreimage`.
+This allows closed subspaces specified on affinoid charts to be recognized globally. No finiteness
+condition on the cover, or Tate, noetherianity, or sheafiness assumption on the ambient spaces, is
+needed; the local models already include closed ideals and sheafy quotients. The result is descent
+along a cover. Stability under restricting a closed immersion to an arbitrary target open, for
+sheafy targets, is
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Restrict")}`TauCeti.PreAdicSpace.IsClosedImmersion.restrictPreimage`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Proposition 7.38 and §8.3.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Proposition 7.38 and §8.3.
 -/
 
 public section

@@ -11,6 +11,9 @@ import TauCeti.AlgebraicGeometry.AbelianVariety.DimensionZero
 import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Rigidity
 import TauCeti.AlgebraicGeometry.GroupScheme.Image
 import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.GeometricallyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of homomorphisms of abelian varieties
@@ -22,15 +25,18 @@ underlying morphism factors, and extending the ground field preserves the factor
 
 ## Main declarations
 
-* `AbelianVariety.image`, `AbelianVariety.toImage`, `AbelianVariety.imageι`:
-  the image and its factorization.
-* `AbelianVariety.imageLift`: the inclusion into any abelian subvariety through which
-  the homomorphism factors.
-* `AbelianVariety.imageBaseChangeIso`: the image comparison over a field extension.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.image)}`AbelianVariety.image`,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.toImage)}`AbelianVariety.toImage`,
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.imageι)}`AbelianVariety.imageι`: the
+  image and its factorization.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.imageLift)}`AbelianVariety.imageLift`:
+  the inclusion into any abelian subvariety through which the homomorphism factors.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.imageBaseChangeIso)}`AbelianVariety.imageBaseChangeIso`:
+  the image comparison over a field extension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, Theorem 5.39 and Remark 5.42, for the image of a group
+* J. S. Milne, _Algebraic Groups_, Theorem 5.39 and Remark 5.42, for the image of a group
   homomorphism.
 * The Stacks Project, Lemma 29.26.16, Tag 081I, for flat base change of scheme-theoretic images.
 -/
@@ -266,7 +272,7 @@ theorem toImage_imageBaseChangeIso_hom (f : A ⟶ B) :
 end BaseChange
 
 /-- A nonzero homomorphism into an abelian variety whose only abelian subvarieties
-are zero and itself is surjective. The zero homomorphism is written as `1`. -/
+are zero and itself is surjective. The zero homomorphism is written as $`1`. -/
 theorem surjective_of_ne_one_of_dim_eq_zero_or_isIso (f : A ⟶ B) (hf : f ≠ 1)
     (hB : ∀ {D : AbelianVariety K} (i : D ⟶ B), IsClosedImmersion (Hom.toSchemeHom i) →
       D.dim = 0 ∨ IsIso i) : Surjective (Hom.toSchemeHom f) := by

@@ -10874,3 +10874,270 @@ TauCeti/AlgebraicGeometry/FiniteEtale/Map.lean: {'math': 37, 'todo': 18, 'name':
 TauCeti/AlgebraicGeometry/FiniteEtale/Purity.lean: {'math': 35, 'name': 5, 'todo': 2, 'forward': 3, 'lean': 11} tables=0 remaining=0 todo=2 long=0
 TauCeti/AlgebraicGeometry/FiniteEtale/HartogsExtension.lean: {'math': 61, 'name': 5, 'forward': 8, 'todo': 1, 'lean': 32} tables=0 remaining=1 todo=1 long=0
 TauCeti/AlgebraicGeometry/FiniteEtale/Galois/Kummer.lean: {'math': 83, 'name': 7, 'forward_lean': 1, 'todo': 5, 'forward': 17, 'lean': 47} tables=0 remaining=3 todo=5 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/Sections.lean: {'math': 35, 'name': 2, 'forward': 4, 'lean': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/Sheaf/LocallyConstant.lean: {'math': 12, 'todo': 1, 'forward': 2, 'name': 3, 'forward_lean': 1, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/Lefschetz.lean: {'math': 129, 'name': 14, 'forward_lean': 2, 'todo': 3, 'forward': 5, 'link': 2, 'module': 1, 'lean': 48} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/Quotient.lean: {'math': 51, 'todo': 13, 'forward_lean': 1, 'module-unchecked': 1, 'module': 2, 'name': 7, 'forward': 5, 'lean': 16} tables=0 remaining=11 todo=13 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/Kummer.lean: {'math': 132, 'name': 4, 'forward': 26, 'todo': 2, 'lean': 85} tables=0 remaining=2 todo=2 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/Sheaf/Basic.lean: {'math': 34, 'todo': 11, 'forward': 15, 'name': 7, 'forward_lean': 6, 'lean': 51} tables=0 remaining=7 todo=11 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/RegularDivisor.lean: {'math': 77, 'name': 4, 'todo': 3, 'forward': 3, 'lean': 49} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicGeometry/EnriquesSurface/Basic.lean: {'math': 42, 'forward': 8, 'name': 2, 'todo': 2, 'lean': 12, 'module': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/AlgebraicGeometry/EnriquesSurface/BaseChange.lean: {'todo': 3, 'math': 25, 'name': 2, 'forward': 2, 'module-unchecked': 1, 'lean': 10} tables=0 remaining=1 todo=3 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/Galois/MultiplicativeGroup.lean: {'math': 109, 'todo': 31, 'forward': 15, 'module': 3, 'forward_lean': 2, 'name': 14, 'lean': 49} tables=0 remaining=10 todo=31 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Gluing.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FinitelyPresentedSheaf/Pushforward.lean: {'module': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FinitelyPresentedSheaf/Pullback.lean: {'name': 1, 'forward_lean': 1, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FinitelyPresentedSheaf/Basic.lean: {'forward_lean': 1, 'todo': 1, 'forward': 1, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/GlueMorphisms.lean: {'todo': 2, 'math': 2, 'forward': 2, 'name': 4, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Basic.lean: {'name': 2, 'lean': 16, 'todo': 1, 'math': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicGeometry/FinitelyPresentedSheaf/Affine.lean: {'math': 3, 'forward': 3, 'todo': 3, 'module-unchecked': 1, 'name': 1, 'lean': 6} tables=0 remaining=1 todo=3 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/Small.lean: {'forward_lean': 3, 'todo': 9, 'math': 7, 'forward': 3, 'name': 8, 'module': 2, 'lean': 1} tables=0 remaining=7 todo=9 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/Splitting.lean: {'math': 37, 'lean': 9, 'name': 5, 'todo': 4, 'forward': 1} tables=0 remaining=3 todo=4 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/ZariskiLocal.lean: {'math': 23, 'todo': 2, 'forward': 1, 'lean': 37, 'name': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/Sheaf/Pullback.lean: {'name': 7, 'module': 1, 'math': 11, 'todo': 7, 'forward': 4, 'forward_lean': 1, 'lean': 26} tables=0 remaining=2 todo=7 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Quotient.lean: {'math': 20, 'forward': 2, 'name': 1, 'todo': 4, 'lean': 7} tables=0 remaining=4 todo=4 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Restrict.lean: {'math': 5, 'forward': 3, 'name': 3, 'todo': 7, 'forward_lean': 2, 'lean': 13} tables=0 remaining=4 todo=7 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Morphism.lean: {'todo': 14, 'math': 16, 'forward': 6, 'name': 8, 'forward_lean': 1, 'lean': 25} tables=0 remaining=12 todo=14 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/IdealSheaf.lean: {'math': 55, 'forward': 15, 'name': 6, 'forward_lean': 3, 'todo': 9, 'lean': 54} tables=0 remaining=6 todo=9 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Regular.lean: {'forward': 11, 'math': 15, 'todo': 8, 'name': 3, 'lean': 10} tables=0 remaining=8 todo=8 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/SpreadingOut.lean: {'math': 58, 'todo': 6, 'forward': 7, 'name': 7, 'lean': 29} tables=0 remaining=1 todo=6 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Codimension.lean: {'math': 58, 'forward_lean': 2, 'todo': 21, 'name': 2, 'forward': 10, 'lean': 30} tables=0 remaining=19 todo=21 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Noetherian.lean: {'math': 29, 'todo': 11, 'name': 3, 'forward': 12, 'lean': 16} tables=0 remaining=9 todo=11 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Dimension.lean: {'math': 43, 'todo': 21, 'name': 4, 'forward': 13, 'lean': 31} tables=0 remaining=20 todo=21 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/SchemeOverSpf/Basic.lean: {'math': 34, 'name': 5, 'todo': 26, 'forward': 8, 'lean': 28} tables=0 remaining=26 todo=26 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/Discrete.lean: {'math': 4, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/Basic.lean: {'math': 46, 'todo': 20, 'name': 8, 'forward': 12, 'lean': 45} tables=0 remaining=7 todo=20 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Modules.lean: {'math': 41, 'forward': 8, 'todo': 18, 'forward_lean': 10, 'name': 17, 'lean': 33} tables=0 remaining=9 todo=18 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/Carrier.lean: {'math': 63, 'todo': 26, 'forward': 16, 'lean': 62, 'name': 6} tables=0 remaining=25 todo=26 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/Functoriality.lean: {'forward': 6, 'todo': 1, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/FiniteEtale/Sheaf/Representability.lean: {'math': 41, 'forward': 4, 'name': 15, 'todo': 4, 'lean': 94} tables=0 remaining=3 todo=4 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/CompletedNeighbourhood.lean: {'math': 70, 'todo': 16, 'forward': 2, 'lean': 20} tables=0 remaining=12 todo=16 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/IdealIndependence.lean: {'todo': 8, 'math': 24, 'name': 3, 'forward': 8, 'lean': 30} tables=0 remaining=4 todo=8 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/CompletedNeighbourhood/Noetherian.lean: {'math': 12, 'todo': 6, 'name': 1, 'forward': 1, 'lean': 2} tables=0 remaining=3 todo=6 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/HomEquiv.lean: {'forward_lean': 2, 'math': 2, 'todo': 9, 'forward': 7, 'lean': 24, 'name': 9} tables=0 remaining=7 todo=9 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/SectionsTopology.lean: {'math': 50, 'todo': 18, 'forward': 10, 'name': 21, 'lean': 58, 'forward_lean': 3} tables=0 remaining=12 todo=18 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Morphisms/RegularImmersion.lean: {'math': 83, 'forward_lean': 2, 'todo': 13, 'forward': 10, 'lean': 41} tables=0 remaining=13 todo=13 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/CompletedAtPrime/Completion.lean: {'math': 40, 'todo': 34, 'name': 5, 'forward': 6, 'lean': 6} tables=0 remaining=10 todo=34 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/Morphism.lean: {'forward': 3, 'name': 3, 'lean': 12, 'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/CompletedAtPrime/Stalk.lean: {'math': 22, 'todo': 37, 'name': 4, 'forward': 7, 'lean': 12} tables=0 remaining=14 todo=37 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/Quotient.lean: {'math': 6, 'todo': 3, 'name': 4, 'lean': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/Pullback.lean: {'math': 24, 'todo': 21, 'name': 7, 'forward': 3, 'lean': 4} tables=0 remaining=7 todo=21 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Coherence.lean: {'name': 2, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/CompletedAtPrime/Basic.lean: {'math': 65, 'todo': 47, 'name': 3, 'forward': 6, 'lean': 10} tables=0 remaining=26 todo=47 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Congruence.lean: {'math': 9, 'lean': 23, 'todo': 5, 'name': 2} tables=0 remaining=6 todo=5 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/Restrict.lean: {'math': 43, 'todo': 38, 'name': 6, 'forward': 8, 'lean': 8} tables=0 remaining=8 todo=38 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/Morphism/Stalk.lean: {'math': 40, 'todo': 18, 'forward': 8, 'name': 2, 'lean': 20} tables=0 remaining=11 todo=18 long=0
+TauCeti/AlgebraicGeometry/Frobenius/FieldPoints.lean: {'math': 20, 'name': 2, 'lean': 12} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Basic.lean: {'math': 42, 'forward': 10, 'todo': 3, 'module-unchecked': 1, 'name': 2, 'lean': 27} tables=0 remaining=1 todo=3 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Finite.lean: {'math': 16, 'forward': 1, 'name': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/ThickeningIdeal.lean: {'forward': 9, 'todo': 10, 'name': 5, 'math': 38, 'lean': 20} tables=0 remaining=8 todo=10 long=0
+TauCeti/AlgebraicGeometry/Frobenius/FiniteField.lean: {'math': 10, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/Map.lean: {'math': 71, 'todo': 39, 'name': 4, 'forward': 13, 'lean': 34} tables=0 remaining=20 todo=39 long=0
+TauCeti/AlgebraicGeometry/Frobenius/FixedPoints.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/SchemeOverSpf/Cohomology.lean: {'math': 43, 'todo': 10, 'name': 2, 'forward': 3, 'lean': 15} tables=0 remaining=8 todo=10 long=0
+TauCeti/AlgebraicGeometry/Frobenius/AffineSpace.lean: {'math': 41, 'todo': 15, 'name': 8, 'forward': 7, 'lean': 24} tables=0 remaining=6 todo=15 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Etale.lean: {'math': 39, 'todo': 3, 'forward': 6, 'lean': 17} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Product.lean: {'todo': 2, 'name': 1, 'forward': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Thickening.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Iterate.lean: {'math': 23, 'forward': 8, 'todo': 3, 'forward_lean': 2, 'name': 5, 'lean': 10} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicGeometry/Frobenius/UniversalHomeomorphism.lean: {'math': 26, 'forward_lean': 1, 'name': 1, 'forward': 11, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Perfect.lean: {'math': 37, 'todo': 3, 'name': 4, 'forward': 9, 'lean': 11} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Smooth.lean: {'math': 32, 'todo': 3, 'name': 3, 'forward': 4, 'lean': 5} tables=0 remaining=0 todo=3 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/AffineHom.lean: {'math': 14, 'todo': 5, 'forward': 4, 'name': 6, 'lean': 1} tables=0 remaining=3 todo=5 long=0
+TauCeti/AlgebraicGeometry/Frobenius/GroupScheme.lean: {'math': 63, 'name': 1, 'todo': 8, 'forward': 2, 'lean': 31, 'forward_lean': 3} tables=0 remaining=8 todo=8 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/AffineSpace.lean: {'math': 23, 'todo': 10, 'forward': 4, 'lean': 4, 'attr': 1, 'tactic': 1} tables=0 remaining=10 todo=10 long=0
+TauCeti/AlgebraicGeometry/FullSetOfSections/Locus.lean: {'math': 21, 'todo': 4, 'forward_lean': 1, 'forward': 5, 'lean': 6, 'name': 2} tables=0 remaining=4 todo=4 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/Stalk.lean: {'math': 65, 'todo': 26, 'name': 1, 'forward': 8, 'lean': 24} tables=0 remaining=2 todo=26 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Relative.lean: {'math': 64, 'todo': 22, 'forward': 11, 'lean': 46} tables=0 remaining=18 todo=22 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Comparison/Fpqc/Basic.lean: {'module': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Twist.lean: {'math': 82, 'todo': 21, 'module': 1, 'forward': 11, 'lean': 69} tables=0 remaining=12 todo=21 long=0
+TauCeti/AlgebraicGeometry/FullSetOfSections/Basic.lean: {'math': 59, 'todo': 14, 'forward_lean': 1, 'forward': 19, 'name': 5, 'lean': 31} tables=0 remaining=8 todo=14 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/AffineSubfunctor/Zariski.lean: {'math': 59, 'todo': 1, 'forward': 5, 'name': 1, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Comparison/PointsFunctor/Ring.lean: {'math': 20, 'forward_lean': 3, 'todo': 2, 'link': 2, 'lean': 5} tables=0 remaining=1 todo=2 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/BaseChange.lean: {'todo': 20, 'math': 60, 'forward_lean': 3, 'name': 1, 'forward': 3, 'lean': 22} tables=0 remaining=4 todo=20 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/SectionsTopology.lean: {'math': 50, 'todo': 70, 'name': 31, 'forward': 44, 'forward_lean': 1, 'lean': 94} tables=0 remaining=32 todo=70 long=0
+TauCeti/AlgebraicGeometry/FormalScheme/Spf/StructureSheaf.lean: {'math': 184, 'todo': 61, 'name': 20, 'forward': 40, 'lean': 39, 'attr': 1} tables=0 remaining=37 todo=61 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Comparison/PointsFunctor/Proper.lean: {'math': 25, 'todo': 3, 'name': 3, 'forward': 1, 'link': 2, 'lean': 4} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/AffineSubfunctor/Basic.lean: {'math': 133, 'todo': 8, 'forward': 23, 'module-unchecked': 3, 'lean': 12} tables=0 remaining=8 todo=8 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Comparison/PointsFunctor/Basic.lean: {'math': 43, 'todo': 4, 'forward': 8, 'forward_lean': 3, 'name': 13, 'lean': 17} tables=0 remaining=4 todo=4 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Comparison/PointsFunctor/Examples.lean: {'name': 15, 'math': 45, 'forward': 8, 'todo': 3, 'forward_lean': 5, 'lean': 22} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Comparison/PointsFunctor/Sheaf.lean: {'math': 9, 'todo': 3, 'forward': 1, 'lean': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Comparison/OpenSubfunctor.lean: {'math': 47, 'lean': 56, 'todo': 7} tables=0 remaining=13 todo=7 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Comparison/PointsFunctor/Separated.lean: {'math': 27, 'todo': 3, 'name': 2, 'forward': 2, 'link': 2, 'lean': 8} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Comparison/Zariski/Basic.lean: {'todo': 5, 'math': 14, 'forward': 4, 'lean': 6, 'name': 5} tables=0 remaining=5 todo=5 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Comparison/Zariski/SheafEquiv.lean: {'math': 15, 'todo': 4, 'name': 5, 'forward_lean': 2, 'forward': 2, 'lean': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Comparison/PointsFunctor/Charted.lean: {'math': 52, 'todo': 11, 'forward': 4, 'name': 4, 'link': 2, 'lean': 35} tables=0 remaining=9 todo=11 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Infinitesimal/BaseChange.lean: {'math': 17, 'todo': 3, 'forward': 4, 'lean': 6} tables=0 remaining=1 todo=3 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Infinitesimal/AffineSpace.lean: {'math': 36, 'todo': 3, 'forward': 3, 'lean': 13} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Infinitesimal/FormalLifting/Examples.lean: {'name': 3, 'forward': 2, 'math': 36, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Grassmannian.lean: {'math': 28, 'todo': 13, 'name': 2, 'forward': 6, 'lean': 11} tables=0 remaining=10 todo=13 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Infinitesimal/Tangent/Family.lean: {'math': 21, 'todo': 8, 'forward': 2, 'link': 1, 'lean': 9} tables=0 remaining=6 todo=8 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/LocallyRepresentable/Absolute.lean: {'lean': 10, 'name': 2, 'forward': 3, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Infinitesimal/Tangent/Functor.lean: {'math': 40, 'todo': 11, 'forward': 3, 'lean': 13, 'name': 3} tables=0 remaining=9 todo=11 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/LocallyRepresentable/Subfunctor.lean: {'math': 13, 'todo': 1, 'forward': 6} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/LocallyRepresentable/Basic.lean: {'math': 13, 'todo': 8, 'forward': 5, 'lean': 10} tables=0 remaining=6 todo=8 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Infinitesimal/Jacobian.lean: {'math': 42, 'todo': 8, 'forward': 3, 'lean': 26, 'name': 5} tables=0 remaining=7 todo=8 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Infinitesimal/FormalLifting/Basic.lean: {'math': 59, 'todo': 16, 'forward': 17, 'name': 3, 'lean': 38} tables=0 remaining=13 todo=16 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/LocallyRepresentable/Pullback.lean: {'math': 16, 'todo': 11, 'forward': 2, 'lean': 7} tables=0 remaining=10 todo=11 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/BaseChange.lean: {'math': 11, 'todo': 4, 'name': 5, 'forward': 4, 'lean': 6} tables=0 remaining=1 todo=4 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Infinitesimal/InfinitesimallyLinear.lean: {'math': 69, 'name': 3, 'todo': 9, 'forward': 7, 'lean': 34} tables=0 remaining=7 todo=9 long=0
+TauCeti/AlgebraicGeometry/FullSetOfSections/Curve.lean: {'math': 28, 'todo': 6, 'forward': 12, 'forward_lean': 3, 'lean': 6} tables=0 remaining=3 todo=6 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/Affine.lean: {'math': 27, 'todo': 14, 'forward': 1, 'name': 5, 'lean': 20} tables=0 remaining=7 todo=14 long=0
+TauCeti/AlgebraicGeometry/Frobenius/Perfection.lean: {'math': 77, 'todo': 96, 'name': 37, 'forward_lean': 4, 'forward': 29, 'lean': 82, 'tactic': 1} tables=0 remaining=91 todo=96 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/Compatibility.lean: {'math': 2, 'name': 1, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Infinitesimal/Tangent/Polynomial.lean: {'math': 57, 'todo': 24, 'forward': 7, 'link': 1, 'lean': 13, 'name': 2} tables=0 remaining=15 todo=24 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/Colimits.lean: {'math': 7, 'forward_lean': 3, 'todo': 4, 'forward': 11, 'lean': 11} tables=0 remaining=4 todo=4 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Infinitesimal/Tangent/Space.lean: {'todo': 13, 'math': 46, 'forward_lean': 1, 'name': 6, 'forward': 9, 'lean': 37} tables=0 remaining=12 todo=13 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/FaithfullyFlatDescent.lean: {'math': 13, 'todo': 6, 'forward': 4, 'name': 5, 'lean': 8} tables=0 remaining=3 todo=6 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/Family.lean: {'todo': 13, 'math': 14, 'name': 8, 'forward': 3, 'lean': 5} tables=0 remaining=10 todo=13 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/FpqcStack.lean: {'math': 10, 'todo': 8, 'forward': 2, 'name': 5, 'lean': 4} tables=0 remaining=1 todo=8 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/Basic.lean: {'todo': 21, 'math': 43, 'forward': 5, 'name': 9, 'forward_lean': 1, 'lean': 23} tables=0 remaining=11 todo=21 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/Monoidal.lean: {'math': 6, 'todo': 8, 'forward_lean': 2, 'forward': 5, 'lean': 2} tables=0 remaining=6 todo=8 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Moduli/WeilRestriction/Sheaf.lean: {'math': 12, 'todo': 1, 'forward': 3, 'lean': 2, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/Preadditive.lean: {'math': 1, 'module': 1, 'forward_lean': 1, 'forward': 3, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/ProductDescent.lean: {'math': 17, 'todo': 5, 'forward_lean': 2, 'forward': 2, 'name': 2, 'module-unchecked': 1, 'lean': 2} tables=0 remaining=1 todo=5 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/EtaleChart.lean: {'math': 123, 'todo': 9, 'forward': 22, 'name': 12, 'lean': 75, 'tactic': 4} tables=0 remaining=6 todo=9 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/LocallyFree.lean: {'math': 21, 'forward': 13, 'todo': 3, 'name': 1, 'lean': 27} tables=0 remaining=1 todo=3 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/OpenClosed/Sheaf.lean: {'math': 3, 'todo': 3, 'forward': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Moduli/WeilRestriction/Subfunctor.lean: {'math': 41, 'todo': 1, 'name': 4, 'forward': 4, 'forward_lean': 1, 'lean': 20} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/OpenClosed/Composition.lean: {'math': 38, 'todo': 7, 'forward': 8, 'lean': 27, 'name': 1} tables=0 remaining=7 todo=7 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/StrongTrans.lean: {'todo': 14, 'math': 11, 'name': 11, 'forward': 6, 'forward_lean': 3, 'tactic': 1, 'lean': 17} tables=0 remaining=10 todo=14 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/Finiteness.lean: {'forward': 30, 'todo': 7, 'math': 20, 'lean': 32} tables=0 remaining=3 todo=7 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/OpenClosed/ResidueField.lean: {'math': 20, 'todo': 4, 'forward': 5, 'lean': 20} tables=0 remaining=4 todo=4 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Site/Fppf.lean: {'math': 2, 'todo': 4, 'forward': 6, 'lean': 2} tables=0 remaining=1 todo=4 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Site/Zariski/Absolute.lean: {'math': 1, 'lean': 8, 'name': 3, 'forward': 4, 'forward_lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/OpenClosed/Covering.lean: {'math': 19, 'todo': 13, 'name': 2, 'forward': 3, 'lean': 2} tables=0 remaining=10 todo=13 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Site/Fpqc/Basic.lean: {'math': 10, 'todo': 6, 'forward': 7, 'name': 1, 'module-unchecked': 2, 'lean': 3} tables=0 remaining=2 todo=6 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Site/Fpqc/Examples.lean: {'math': 19, 'name': 2, 'forward': 4, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Site/Zariski/FlatEpi.lean: {'forward': 2, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Site/Zariski/Subcanonical.lean: {'math': 11, 'name': 1, 'todo': 1, 'forward': 2, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Site/Zariski/Basic.lean: {'math': 21, 'todo': 3, 'forward': 12, 'name': 3, 'lean': 6} tables=0 remaining=1 todo=3 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/Moduli/WeilRestriction/Basic.lean: {'math': 75, 'todo': 23, 'name': 17, 'forward': 8, 'lean': 41, 'attr': 2, 'tactic': 1} tables=0 remaining=21 todo=23 long=0
+TauCeti/AlgebraicGeometry/Geometrically/Integral.lean: {'name': 5, 'forward': 6, 'todo': 3, 'math': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/ProjectiveSpaceAtlas.lean: {'math': 40, 'todo': 7, 'name': 1, 'forward': 8, 'link': 2, 'lean': 16} tables=0 remaining=4 todo=7 long=0
+TauCeti/AlgebraicGeometry/Gluing/AffinePushout/Recognition.lean: {'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Gluing/AffinePushout/Basic.lean: {'math': 9, 'todo': 3, 'lean': 3, 'name': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicGeometry/Geometrically/Reduced.lean: {'name': 3, 'todo': 3, 'forward': 6, 'math': 6, 'lean': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicGeometry/Gluing/AffinePushout/Sections.lean: {'forward': 2, 'name': 2, 'math': 4, 'lean': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/Gluing/AffinePushout/UniversalProperty.lean: {'math': 16, 'forward': 2, 'todo': 5, 'name': 6} tables=0 remaining=5 todo=5 long=0
+TauCeti/AlgebraicGeometry/Geometrically/Connected.lean: {'math': 33, 'todo': 2, 'name': 1, 'forward': 4, 'lean': 14} tables=0 remaining=1 todo=2 long=0
+TauCeti/AlgebraicGeometry/FunctorOfPoints/OpenClosed/Subfunctor.lean: {'math': 104, 'todo': 6, 'forward': 21, 'lean': 10, 'name': 2} tables=0 remaining=4 todo=6 long=0
+TauCeti/AlgebraicGeometry/Geometrically/Opens.lean: {'math': 39, 'todo': 8, 'name': 2, 'forward': 4, 'lean': 18} tables=0 remaining=3 todo=8 long=0
+TauCeti/AlgebraicGeometry/Geometrically/GlobalSections.lean: {'math': 2, 'name': 4, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Geometrically/Irreducible.lean: {'math': 41, 'name': 3, 'forward': 8, 'todo': 5, 'lean': 16} tables=0 remaining=2 todo=5 long=0
+TauCeti/AlgebraicGeometry/Gluing/Boundary.lean: {'math': 18, 'lean': 11} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Geometrically/Descent.lean: {'math': 19, 'forward_lean': 2, 'todo': 3, 'forward': 4, 'lean': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicGeometry/Gluing/Double.lean: {'math': 20, 'todo': 6, 'forward': 4, 'lean': 15, 'name': 1} tables=0 remaining=6 todo=6 long=0
+TauCeti/AlgebraicGeometry/Gluing/Relative.lean: {'math': 19, 'name': 2, 'forward': 2, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Gluing/Separated.lean: {'math': 21, 'todo': 5, 'forward': 1, 'lean': 6, 'name': 1} tables=0 remaining=3 todo=5 long=0
+TauCeti/AlgebraicGeometry/Gluing/Pushout.lean: {'math': 21, 'lean': 30} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Gluing/Extension.lean: {'math': 51, 'forward': 2, 'lean': 25} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Arnold.lean: {'math': 5, 'forward': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GoodReduction/AbelianVariety.lean: {'math': 38, 'forward': 5, 'todo': 4, 'lean': 13, 'forward_lean': 1} tables=0 remaining=2 todo=4 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Comap.lean: {'todo': 2, 'math': 11, 'name': 1, 'forward': 5, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/AlgebraicGeometry/Geometrically/FunctionField.lean: {'math': 77, 'todo': 7, 'name': 6, 'forward': 8, 'module': 2, 'lean': 34} tables=0 remaining=6 todo=7 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Intersection.lean: {'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Congr.lean: {'math': 30, 'todo': 4, 'forward': 11, 'name': 8, 'lean': 19} tables=0 remaining=3 todo=4 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Fiber.lean: {'math': 16, 'forward': 2, 'forward_lean': 1, 'name': 1, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Basic.lean: {'math': 34, 'todo': 28, 'name': 6, 'module': 2, 'forward': 9, 'lean': 20} tables=0 remaining=24 todo=28 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/CompatiblePoints.lean: {'math': 65, 'todo': 6, 'name': 7, 'forward': 6, 'lean': 13} tables=0 remaining=4 todo=6 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Dual.lean: {'math': 31, 'todo': 9, 'forward': 10, 'name': 7, 'lean': 14} tables=0 remaining=1 todo=9 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/BaseChange.lean: {'math': 85, 'todo': 12, 'forward': 13, 'name': 20, 'module-unchecked': 1, 'lean': 25} tables=0 remaining=6 todo=12 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Isotropic/Intersection.lean: {'lean': 3, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Isotropic/Chart.lean: {'forward': 4, 'math': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GoodReduction/Subscheme.lean: {'math': 81, 'todo': 3, 'name': 5, 'forward': 10, 'lean': 26} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicGeometry/GoodReduction/Witt.lean: {'math': 87, 'todo': 10, 'forward_lean': 1, 'forward': 10, 'name': 2, 'lean': 23} tables=0 remaining=10 todo=10 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Isotropic/Prod.lean: {'forward': 4, 'lean': 4, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Map.lean: {'math': 5, 'name': 2, 'todo': 1, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/FiniteLocallyFree.lean: {'math': 56, 'todo': 16, 'name': 5, 'forward': 13, 'module-unchecked': 1, 'lean': 16} tables=0 remaining=7 todo=16 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Isotropic/Lagrangian.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Projective.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/HopfIdeal.lean: {'math': 80, 'todo': 10, 'name': 8, 'forward': 10, 'lean': 38} tables=0 remaining=7 todo=10 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Prod.lean: {'math': 29, 'todo': 9, 'name': 4, 'forward': 8, 'lean': 13} tables=0 remaining=1 todo=9 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Proper.lean: {'math': 28, 'todo': 3, 'forward': 10, 'lean': 11} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Relative/BaseChange.lean: {'math': 10, 'todo': 8, 'name': 4, 'forward': 4, 'lean': 7} tables=0 remaining=0 todo=8 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Plucker.lean: {'math': 37, 'todo': 28, 'name': 14, 'forward': 13, 'lean': 13} tables=0 remaining=7 todo=28 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/IdealLocus.lean: {'math': 110, 'todo': 18, 'name': 8, 'forward': 23, 'lean': 30} tables=0 remaining=13 todo=18 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Isotropic/Basic.lean: {'math': 90, 'todo': 13, 'name': 7, 'forward': 12, 'lean': 42} tables=0 remaining=9 todo=13 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/RankOne/BaseChange.lean: {'math': 51, 'todo': 5, 'name': 9, 'forward': 3, 'lean': 9} tables=0 remaining=3 todo=5 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Quotient/Points.lean: {'math': 48, 'todo': 13, 'forward': 12, 'name': 5, 'lean': 29} tables=0 remaining=5 todo=13 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Relative/Free.lean: {'math': 11, 'name': 3, 'todo': 9, 'forward': 2} tables=0 remaining=3 todo=9 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Quotient/BaseChange.lean: {'math': 61, 'todo': 21, 'forward': 6, 'name': 1, 'lean': 32} tables=0 remaining=4 todo=21 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/RankOne.lean: {'math': 79, 'todo': 22, 'name': 12, 'forward': 14, 'lean': 24} tables=0 remaining=17 todo=22 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Relative/Quotient.lean: {'math': 7, 'forward': 4, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Relative/Comap.lean: {'math': 57, 'todo': 3, 'name': 3, 'forward_lean': 1, 'forward': 10, 'lean': 17} tables=0 remaining=1 todo=3 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Relative/Tilde.lean: {'math': 13, 'todo': 14, 'forward': 6, 'name': 4, 'lean': 9} tables=0 remaining=3 todo=14 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/RankLocus.lean: {'math': 63, 'todo': 32, 'forward': 13, 'name': 2, 'forward_lean': 2, 'module-unchecked': 1, 'lean': 38} tables=0 remaining=27 todo=32 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Points.lean: {'math': 100, 'todo': 22, 'forward': 24, 'name': 9, 'lean': 88} tables=0 remaining=18 todo=22 long=0
+TauCeti/AlgebraicGeometry/GenusOneFibration/Basic.lean: {'math': 41, 'todo': 3, 'name': 4, 'forward': 12, 'lean': 20} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Relative/Basic.lean: {'math': 82, 'todo': 14, 'forward': 18, 'name': 26, 'lean': 38, 'forward_lean': 1} tables=0 remaining=12 todo=14 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Quotient/Bundle.lean: {'math': 84, 'todo': 35, 'forward': 16, 'name': 11, 'forward_lean': 3, 'lean': 38} tables=0 remaining=6 todo=35 long=0
+TauCeti/AlgebraicGeometry/EllipticCurve/TateCurve/QExpansion.lean: {'math': 133, 'name': 31, 'todo': 17, 'forward': 18, 'forward_lean': 1, 'lean': 32} tables=0 remaining=5 todo=17 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Relative/Properties.lean: {'math': 32, 'todo': 1, 'name': 1, 'forward': 8, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Relative/IdealLocus.lean: {'math': 50, 'todo': 17, 'name': 6, 'forward_lean': 1, 'forward': 9, 'lean': 14} tables=0 remaining=12 todo=17 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Relative/HopfIdeal.lean: {'math': 62, 'todo': 25, 'forward': 10, 'name': 12, 'lean': 39} tables=0 remaining=14 todo=25 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/StableIsotropic.lean: {'math': 15, 'todo': 1, 'name': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Schubert.lean: {'math': 43, 'forward_lean': 1, 'todo': 29, 'name': 19, 'forward': 22, 'lean': 41} tables=0 remaining=25 todo=29 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/Relative/UniversalSubgroup.lean: {'math': 79, 'name': 6, 'todo': 38, 'forward': 14, 'lean': 21} tables=0 remaining=6 todo=38 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/StableLocus/Projective.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/StableLocus/VaryingRank.lean: {'forward': 6, 'math': 11, 'lean': 28} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/StableLocus/Basic.lean: {'math': 122, 'todo': 12, 'name': 11, 'forward': 16, 'lean': 49} tables=0 remaining=7 todo=12 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/SubgroupScheme.lean: {'math': 58, 'todo': 9, 'forward': 8, 'name': 5, 'lean': 25} tables=0 remaining=7 todo=9 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/UniversalQuotient.lean: {'math': 65, 'todo': 33, 'name': 6, 'forward': 9, 'module-unchecked': 1, 'lean': 52} tables=0 remaining=13 todo=33 long=0
+TauCeti/AlgebraicGeometry/Group/Cartier.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/Grassmannian/UniversalSubgroup.lean: {'math': 70, 'name': 13, 'todo': 31, 'forward': 14, 'module-unchecked': 1, 'lean': 14} tables=0 remaining=9 todo=31 long=0
+TauCeti/AlgebraicGeometry/GroupAction/ClosedOrbit.lean: {'math': 23, 'todo': 1, 'name': 1, 'forward': 7, 'lean': 19} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupAction/GaloisCovering.lean: {'math': 17, 'todo': 3, 'forward': 4, 'link': 1, 'lean': 18} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicGeometry/GroupAction/GlobalSections.lean: {'math': 7, 'todo': 1, 'name': 3, 'forward': 1, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/Group/Coset.lean: {'math': 60, 'name': 2, 'forward': 3, 'todo': 3, 'lean': 20} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicGeometry/GroupAction/InvariantOpen.lean: {'math': 21, 'todo': 5, 'name': 3, 'forward': 6, 'module-unchecked': 1, 'lean': 10} tables=0 remaining=2 todo=5 long=0
+TauCeti/AlgebraicGeometry/GroupAction/LocallyClosed.lean: {'math': 21, 'todo': 4, 'forward': 1, 'name': 4, 'lean': 19} tables=0 remaining=4 todo=4 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Linearization.lean: {'math': 48, 'todo': 22, 'name': 3, 'forward': 4, 'lean': 19} tables=0 remaining=10 todo=22 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Inertia.lean: {'math': 112, 'todo': 24, 'forward': 28, 'name': 7, 'module': 1, 'lean': 98} tables=0 remaining=16 todo=24 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Basic.lean: {'math': 11, 'forward': 3, 'name': 2, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Action.lean: {'todo': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/BaseChange.lean: {'math': 5, 'lean': 1, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Closure/Finiteness.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Closure/Basic.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Closure/Bounds.lean: {'lean': 1, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/FixedPoint.lean: {'math': 13, 'name': 1, 'forward': 8, 'lean': 3, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Flat.lean: {'math': 4, 'name': 2, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Functoriality.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Proper.lean: {'module-unchecked': 1, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Scheme.lean: {'name': 1, 'todo': 1, 'module-unchecked': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Dimension.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Smooth.lean: {'math': 3, 'name': 2, 'todo': 4, 'lean': 1} tables=0 remaining=3 todo=4 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Translation.lean: {'name': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Stabilizer.lean: {'todo': 1, 'math': 2, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Orbit/Transitive.lean: {'math': 5, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Stabilizer.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupAction/Transporter.lean: {'math': 14, 'lean': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/BaseChange/Monoid.lean: {'todo': 16, 'math': 5, 'lean': 8} tables=0 remaining=13 todo=16 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/BaseChange.lean: {'math': 10, 'forward': 10, 'todo': 6, 'name': 3, 'lean': 13} tables=0 remaining=5 todo=6 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/CentralIsogeny/BaseChange.lean: {'name': 1, 'forward': 4, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/BarsottiTate/Basic.lean: {'math': 89, 'forward_lean': 1, 'forward': 10, 'todo': 1, 'lean': 15} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/CentralIsogeny/Basic.lean: {'name': 1, 'forward': 7, 'todo': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/BaseChange/Sheaf.lean: {'math': 33, 'todo': 5, 'name': 16, 'forward': 3, 'lean': 21} tables=0 remaining=5 todo=5 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/CentralIsogeny/Coordinate.lean: {'math': 6, 'name': 3, 'forward_lean': 1, 'todo': 2, 'forward': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/CentralIsogeny/Isomorphism.lean: {'name': 2, 'todo': 4, 'forward': 6, 'lean': 3} tables=0 remaining=4 todo=4 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/ClosedSubgroup/Basic.lean: {'forward': 6, 'name': 2, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/ClosedSubgroup/Closure.lean: {'todo': 1, 'lean': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/ClosedSubgroup/BaseChange.lean: {'math': 50, 'todo': 10, 'forward': 7, 'module-unchecked': 1, 'forward_lean': 1, 'lean': 22} tables=0 remaining=6 todo=10 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/ClosedSubgroup/Criterion.lean: {'forward': 4, 'math': 8, 'name': 2, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/ClosedSubgroup/Descent.lean: {'math': 6, 'todo': 1, 'name': 2, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/ClassifyingStack.lean: {'math': 68, 'todo': 21, 'name': 38, 'module': 1, 'forward': 9, 'lean': 69} tables=0 remaining=21 todo=21 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/ClosedSubgroup/FlatDescent.lean: {'math': 33, 'name': 4, 'forward': 1, 'todo': 3, 'lean': 4} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Cokernel.lean: {'forward': 1, 'name': 1, 'lean': 6, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/ClosedSubgroup/Limit.lean: {'math': 24, 'todo': 5, 'name': 2, 'forward': 1, 'lean': 2} tables=0 remaining=0 todo=5 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Conormal.lean: {'math': 3, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Constant.lean: {'math': 73, 'name': 20, 'todo': 8, 'forward': 13, 'forward_lean': 4, 'lean': 17} tables=0 remaining=7 todo=8 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Degree.lean: {'math': 61, 'name': 6, 'todo': 1, 'forward': 13, 'forward_lean': 3, 'lean': 53} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Diagonalizable/Exact.lean: {'math': 46, 'name': 4, 'todo': 4, 'forward': 5, 'lean': 4} tables=0 remaining=3 todo=4 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/ContractedProduct.lean: {'math': 72, 'todo': 31, 'name': 13, 'forward': 11, 'lean': 112, 'forward_lean': 2} tables=0 remaining=9 todo=31 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Diagonalizable.lean: {'math': 104, 'name': 19, 'todo': 15, 'forward': 26, 'tactic': 3, 'lean': 14} tables=0 remaining=8 todo=15 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Diagonalizable/Field.lean: {'forward': 1, 'lean': 1, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Diagonalizable/Hom.lean: {'math': 62, 'todo': 6, 'name': 5, 'forward': 5, 'lean': 13} tables=0 remaining=6 todo=6 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Diagonalizable/Product.lean: {'math': 16, 'todo': 15, 'name': 5, 'forward': 3, 'lean': 2} tables=0 remaining=8 todo=15 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Diagonalizable/Quotient.lean: {'forward': 1, 'name': 1, 'lean': 3, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Etale.lean: {'todo': 1, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicGeometry/GroupScheme/Diagonalizable/MultiplicativeType.lean: {'math': 59, 'name': 11, 'todo': 8, 'module': 1, 'forward': 23, 'lean': 26} tables=0 remaining=6 todo=8 long=0

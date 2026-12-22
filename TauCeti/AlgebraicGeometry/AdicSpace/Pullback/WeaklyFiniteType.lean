@@ -15,90 +15,114 @@ import TauCeti.AlgebraicGeometry.AdicSpace.Spa.TensorProduct.Sheafy
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Mono
 import TauCeti.RingTheory.Huber.TensorProduct.TopologicallyFiniteType
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Cancel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence and base-change stability of fibre products of adic spaces
 
-In the category `(Adic)` of adic spaces (`TauCeti.AdicSpace`), fibre products do not exist in full
-generality because completed tensor products of sheafy Huber rings need not be sheafy. Following
-Huber (1994, Proposition 3.7; 1996, Proposition 1.2.2(b) and Corollary 1.2.3) and Wedhorn
+In the category $`(\mathrm{Adic})` of adic spaces ({name}`TauCeti.AdicSpace`), fibre products do not
+exist in full generality because completed tensor products of sheafy Huber rings need not be sheafy.
+Following Huber (1994, Proposition 3.7; 1996, Proposition 1.2.2(b) and Corollary 1.2.3) and Wedhorn
 (§8.6, Theorem 8.56 and Remark 8.57(1)), this file establishes the existence of the fibre product
-`X ×_S Y` and its base-change stability whenever one morphism is locally of weakly finite type
-(`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType`), the other morphism is adic
-(`TauCeti.AdicSpace.IsAdic`), and the adic factor is locally stably sheafy
-(`TauCeti.AdicSpace.IsLocallyStablySheafy` — for instance, any locally noetherian analytic adic
-space).
+$`X \times_S Y` and its base-change stability whenever one morphism is locally of weakly finite type
+({name}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType`), the other morphism is adic
+({name}`TauCeti.AdicSpace.IsAdic`), and the adic factor is locally stably sheafy
+({name}`TauCeti.AdicSpace.IsLocallyStablySheafy` — for instance, any locally noetherian analytic
+adic space).
 
 ## Existence
 
-1. **Open subspaces and open-immersion pullbacks**: an open `U` of an adic space `X` restricts to an
-   adic space `X.restrict U` with canonical open immersion `X.ofRestrict U : X.restrict U ⟶ X`, and
-   open immersions admit pullbacks along arbitrary morphisms in `AdicSpace`
-   (`TauCeti.AdicSpace.isPullback_restrictPreimage`,
-   `TauCeti.AdicSpace.hasPullback_of_isOpenImmersion_left`, from
-   `TauCeti.AlgebraicGeometry.AdicSpace.Pullback.OpenImmersion`).
-2. **Global gluing**: given `f : X ⟶ S` locally of weakly finite type and `g : Y ⟶ S` adic with `Y`
-   locally stably sheafy, `X` is covered by complete Hausdorff affinoid charts `(U_x, V_x)` of `f`
-   (`LocallyOfWeaklyFiniteType.exists_complete_chart`). Since fibre products in `AdicSpace` are
-   local on the source (`hasPullback_of_cover`), existence reduces to each chart `U_x ⟶ V_x` after
-   base-changing `g` to `g⁻¹(V_x)` (`IsPullback.paste_vert`). Covering `g⁻¹(V_x)` by stably sheafy
-   open affinoids `W_y` and applying `hasPullback_of_cover` in the symmetric variable reduces to
-   the affinoid completed tensor product `Spa((C, C⁺) ⊗̂_A (B, B⁺))`
-   (`isPullback_ofPresentation_completedTensor`,
-   `isSheafyForEveryPresentation_completedTensor_of_isStablySheafyRing_right`).
+1. *Open subspaces and open-immersion pullbacks*: an open $`U` of an adic space $`X` restricts to an
+   adic space {name}`TauCeti.AdicSpace.restrict` of $`X` to $`U` with canonical open immersion
+   $`\operatorname{ofRestrict}(X, U) : X|_U \longrightarrow X`, and open immersions admit pullbacks
+   along arbitrary morphisms in
+   {forward_lean (ns := TauCeti.AdicSpace.IsLocallyStablySheafy)}`AdicSpace`
+   ({name}`TauCeti.AdicSpace.isPullback_restrictPreimage`,
+   {name}`TauCeti.AdicSpace.hasPullback_of_isOpenImmersion_left`, from
+   {module}`TauCeti.AlgebraicGeometry.AdicSpace.Pullback.OpenImmersion`).
+2. *Global gluing*: given $`f : X \longrightarrow S` locally of weakly finite type and
+   $`g : Y \longrightarrow S` adic with $`Y` locally stably sheafy, $`X` is covered by complete
+   Hausdorff affinoid charts $`(U_x, V_x)` of $`f`
+   ({name (full := TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.exists_complete_chart)}`LocallyOfWeaklyFiniteType.exists_complete_chart`).
+   Since fibre products in {forward_lean (ns := TauCeti.AdicSpace.IsLocallyStablySheafy)}`AdicSpace`
+   are local on the source
+   ({forward_lean (ns := TauCeti.AdicSpace.IsLocallyStablySheafy)}`hasPullback_of_cover`), existence
+   reduces to each chart $`U_x \longrightarrow V_x` after base-changing $`g` to $`g^{-1}(V_x)`
+   ({name (full := CategoryTheory.IsPullback.paste_vert)}`IsPullback.paste_vert`). Covering
+   $`g^{-1}(V_x)` by stably sheafy open affinoids $`W_y` and applying
+   {forward_lean (ns := TauCeti.AdicSpace.IsLocallyStablySheafy)}`hasPullback_of_cover` in the
+   symmetric variable reduces to the affinoid completed tensor product
+   $`\operatorname{Spa}((C, C^+) \mathbin{\widehat{\otimes}}_A (B, B^+))`
+   ({name (full := TauCeti.AdicSpace.isPullback_ofPresentation_completedTensor)}`isPullback_ofPresentation_completedTensor`,
+   {name (full := TauCeti.Huber.isSheafyForEveryPresentation_completedTensor_of_isStablySheafyRing_right)}`isSheafyForEveryPresentation_completedTensor_of_isStablySheafyRing_right`).
 
 ## Base-change stability
 
-Given *any* pullback square `IsPullback p q f g` in `AdicSpace` with `f : X ⟶ S` chart-locally `Q`,
-`g : Y ⟶ S` adic, and `Y` locally stably sheafy, around any point `z` of `Z` one chooses a complete
-chart `U ⊆ X`, `V ⊆ S` of `f` at `p(z)` and a stably sheafy affinoid open `W ⊆ g⁻¹(V)` of `Y` at
-`q(z)`. Both `Z|_{p⁻¹(U) ∩ q⁻¹(W)}` (`isPullback_restrict_inf_of_isPullback`) and
-`Spa((C, C⁺) ⊗̂_A (B, B⁺))` are pullbacks of the restricted cospan `(X|_U ⟶ S, Y|_W ⟶ S)`, so
-uniqueness of pullbacks (`IsPullback.isoIsPullback`) identifies `q` locally with `Spa(inr)`. From
-the ring- and pair-level base-change theorems
-(`TauCeti.Huber.CompletedTensor.isTopologicallyFiniteType_inr`,
-`TauCeti.Huber.Pair.completedTensor.isPlusWeaklyFiniteType_inr`,
-`TauCeti.Huber.Pair.completedTensor.isTopologicallyFiniteType_inr`), this yields base-change
+Given _any_ pullback square {name (full := CategoryTheory.IsPullback)}`IsPullback` for $`p`, $`q`,
+$`f`, $`g` in {forward_lean (ns := TauCeti.AdicSpace.IsLocallyStablySheafy)}`AdicSpace` with
+$`f : X \longrightarrow S` chart-locally $`Q`, $`g : Y \longrightarrow S` adic, and $`Y` locally
+stably sheafy, around any point $`z` of $`Z` one chooses a complete chart $`U \subseteq X`,
+$`V \subseteq S` of $`f` at $`p(z)` and a stably sheafy affinoid open $`W \subseteq g^{-1}(V)` of
+$`Y` at $`q(z)`. Both $`Z|_{p^{-1}(U) \cap q^{-1}(W)}`
+({name (full := TauCeti.AdicSpace.isPullback_restrict_inf_of_isPullback)}`isPullback_restrict_inf_of_isPullback`)
+and $`\operatorname{Spa}((C, C^+) \mathbin{\widehat{\otimes}}_A (B, B^+))` are pullbacks of the
+restricted cospan $`(X|_U \longrightarrow S, Y|_W \longrightarrow S)`, so uniqueness of pullbacks
+({name (full := CategoryTheory.IsPullback.isoIsPullback)}`IsPullback.isoIsPullback`) identifies $`q`
+locally with $`\operatorname{Spa}(\operatorname{inr})`. From the ring- and pair-level base-change
+theorems ({name}`TauCeti.Huber.CompletedTensor.isTopologicallyFiniteType_inr`,
+{name}`TauCeti.Huber.Pair.completedTensor.isPlusWeaklyFiniteType_inr`,
+{name}`TauCeti.Huber.Pair.completedTensor.isTopologicallyFiniteType_inr`), this yields base-change
 stability of:
 
-* `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType`,
-* `TauCeti.AdicSpace.LocallyOfPlusWeaklyFiniteType`, and
-* `TauCeti.AdicSpace.LocallyOfFiniteType` (along adic base change).
+* {name}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType`,
+* {name}`TauCeti.AdicSpace.LocallyOfPlusWeaklyFiniteType`, and
+* {name}`TauCeti.AdicSpace.LocallyOfFiniteType` (along adic base change).
 
-Base-change stability of `TauCeti.AdicSpace.IsAdic` along morphisms locally of weakly finite type
-then follows directly from `LocallyOfWeaklyFiniteType.of_isPullback` via composition
-(`IsAdic.isMultiplicative`) and cancellation (`IsAdic.of_comp`). Permanence of
-`TauCeti.AdicSpace.IsLocallyStablySheafy`, `TauCeti.AdicSpace.IsLocallyNoetherian`, and
-`TauCeti.AdicSpace.IsLocallyHuberStandard` on the fibre product likewise follows immediately from
-`LocallyOfWeaklyFiniteType.of_isPullback`.
+Base-change stability of {name}`TauCeti.AdicSpace.IsAdic` along morphisms locally of weakly finite
+type then follows directly from
+{forward (full := TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.of_isPullback)}`LocallyOfWeaklyFiniteType.of_isPullback`
+via composition
+({name (full := TauCeti.AdicSpace.IsAdic.isMultiplicative)}`IsAdic.isMultiplicative`) and
+cancellation ({name (full := TauCeti.AdicSpace.IsAdic.of_comp)}`IsAdic.of_comp`). Permanence of
+{name}`TauCeti.AdicSpace.IsLocallyStablySheafy`, {name}`TauCeti.AdicSpace.IsLocallyNoetherian`, and
+{name}`TauCeti.AdicSpace.IsLocallyHuberStandard` on the fibre product likewise follows immediately
+from
+{forward (full := TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.of_isPullback)}`LocallyOfWeaklyFiniteType.of_isPullback`.
 
 ## Main results
 
-* `TauCeti.AdicSpace.hasPullback_of_locallyOfWeaklyFiniteType_left`,
-  `TauCeti.AdicSpace.hasPullback_of_locallyOfWeaklyFiniteType_right`: existence of `X ×_S Y` in
-  `AdicSpace`, together with specializations to `+`weakly finite type, finite type, analytic bases,
-  and locally noetherian analytic factors.
-* `TauCeti.AdicSpace.hasPullback_self_of_locallyOfWeaklyFiniteType`: existence of the self-product
-  `X ×_S X` of a morphism locally of weakly finite type out of a locally stably sheafy space.
-* `TauCeti.AdicSpace.hasPullback_snd_comp`, `TauCeti.AdicSpace.hasPullback_fst_comp`: existence of
-  the iterated fibre products `(X ×_S Y) ×_S Z` and `X ×_S (Y ×_S Z)`.
-* `TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.of_isPullback`,
-  `TauCeti.AdicSpace.LocallyOfPlusWeaklyFiniteType.of_isPullback`,
-  `TauCeti.AdicSpace.locallyOfFiniteType_of_isPullback`,
-  `TauCeti.AdicSpace.IsAdic.of_isPullback_of_locallyOfWeaklyFiniteType`: base-change stability on
-  arbitrary pullback squares (and `pullback.fst` / `pullback.snd` corollaries).
-* `TauCeti.AdicSpace.IsLocallyStablySheafy.of_isPullback_of_locallyOfWeaklyFiniteType`,
-  `TauCeti.AdicSpace.IsLocallyNoetherian.of_isPullback_of_locallyOfWeaklyFiniteType`,
-  `TauCeti.AdicSpace.IsLocallyHuberStandard.of_isPullback_of_locallyOfWeaklyFiniteType`: permanence
-  of local sheafiness and finiteness properties on fibre products.
+* {forward}`TauCeti.AdicSpace.hasPullback_of_locallyOfWeaklyFiniteType_left`,
+  {forward}`TauCeti.AdicSpace.hasPullback_of_locallyOfWeaklyFiniteType_right`: existence of
+  $`X \times_S Y` in {forward_lean (ns := TauCeti.AdicSpace.IsLocallyStablySheafy)}`AdicSpace`,
+  together with specializations to $`+`weakly finite type, finite type, analytic bases, and locally
+  noetherian analytic factors.
+* {forward}`TauCeti.AdicSpace.hasPullback_self_of_locallyOfWeaklyFiniteType`: existence of the
+  self-product $`X \times_S X` of a morphism locally of weakly finite type out of a locally stably
+  sheafy space.
+* {forward}`TauCeti.AdicSpace.hasPullback_snd_comp`,
+  {forward}`TauCeti.AdicSpace.hasPullback_fst_comp`: existence of the iterated fibre products
+  $`(X \times_S Y) \times_S Z` and $`X \times_S (Y \times_S Z)`.
+* {forward}`TauCeti.AdicSpace.LocallyOfWeaklyFiniteType.of_isPullback`,
+  {forward}`TauCeti.AdicSpace.LocallyOfPlusWeaklyFiniteType.of_isPullback`,
+  {forward}`TauCeti.AdicSpace.locallyOfFiniteType_of_isPullback`,
+  {forward}`TauCeti.AdicSpace.IsAdic.of_isPullback_of_locallyOfWeaklyFiniteType`: base-change
+  stability on arbitrary pullback squares (and
+  {name (full := CategoryTheory.Limits.pullback.fst)}`pullback.fst` /
+  {name (full := CategoryTheory.Limits.pullback.snd)}`pullback.snd` corollaries).
+* {forward}`TauCeti.AdicSpace.IsLocallyStablySheafy.of_isPullback_of_locallyOfWeaklyFiniteType`,
+  {forward}`TauCeti.AdicSpace.IsLocallyNoetherian.of_isPullback_of_locallyOfWeaklyFiniteType`,
+  {forward}`TauCeti.AdicSpace.IsLocallyHuberStandard.of_isPullback_of_locallyOfWeaklyFiniteType`:
+  permanence of local sheafiness and finiteness properties on fibre products.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, Proposition 3.7.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.2, Proposition 1.2.2 and Corollary 1.2.3.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.6, Definition 8.54,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.6, Definition 8.54,
   Theorem 8.56, and Remark 8.57(1).
 -/
 
@@ -116,8 +140,8 @@ universe u
 
 section Helpers
 
-/-- Lift a `PreAdicSpace` affinoid chart equation for `f : X ⟶ S` to an `AdicSpace` factorization
-through `comapOfPresentation`. -/
+/-- Lift a {name}`PreAdicSpace` affinoid chart equation for $`f : X \longrightarrow S` to an
+{name}`AdicSpace` factorization through {name}`comapOfPresentation`. -/
 private theorem ofRestrict_comp_eq_comapOfPresentation {X S : AdicSpace.{u}} {f : X ⟶ S}
     {U : Opens X.obj} {V : Opens S.obj}
     {A C : Type u}
@@ -153,8 +177,8 @@ private theorem ofRestrict_comp_eq_comapOfPresentation {X S : AdicSpace.{u}} {f 
     ObjectProperty.homMk_hom]
   exact hfac
 
-/-- Project an `AdicSpace` factorization through `comapOfPresentation` back to the underlying
-`PreAdicSpace` chart equation consumed by `chartLocally`. -/
+/-- Project an {name}`AdicSpace` factorization through {name}`comapOfPresentation` back to the
+underlying {name}`PreAdicSpace` chart equation consumed by {name}`chartLocally`. -/
 private theorem ofRestrict_comp_hom_of_comapOfPresentation {Z Y : AdicSpace.{u}} {q : Z ⟶ Y}
     {O : Opens Z.obj} {W : Opens Y.obj}
     {B E : Type u}
@@ -187,10 +211,13 @@ private theorem ofRestrict_comp_hom_of_comapOfPresentation {Z Y : AdicSpace.{u}}
     comapOfPresentation_eq_homMk_presentationLimitPreAdicSpaceComap,
     ObjectProperty.homMk_hom] at h
 
-/-- Core affinoid pullback construction: given `φ : (A, A⁺) → (C, C⁺)` with `A → C` topologically of
-finite type and an adic morphism `g₀ : Spa(B, B⁺) ⟶ Spa(A, A⁺)` with `B` stably sheafy (all three
-rings complete and Hausdorff), `g₀` comes from an adic Huber-pair morphism `ψ : (A, A⁺) → (B, B⁺)`
-and `Spa((C, C⁺) ⊗̂_A (B, B⁺))` forms a pullback square of `(Spa(φ), g₀)` in `AdicSpace`. -/
+/-- Core affinoid pullback construction: given $`\varphi : (A, A^+) \to (C, C^+)` with $`A \to C`
+topologically of finite type and an adic morphism
+$`g_0 : \operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` with {lean}`B` stably
+sheafy (all three rings complete and Hausdorff), {lean}`g₀` comes from an adic Huber-pair morphism
+$`\psi : (A, A^+) \to (B, B^+)` and
+$`\operatorname{Spa}((C, C^+) \mathbin{\widehat{\otimes}}_A (B, B^+))` forms a pullback square of
+$`(\operatorname{Spa}(\varphi), g_0)` in {name}`AdicSpace`. -/
 private theorem exists_completedTensor_isPullback_of_isStablySheafyRing
     {A B C : Type u}
     [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
@@ -259,8 +286,10 @@ end Helpers
 section Existence
 
 /-- Local existence step: the fibre product of an explicit complete Hausdorff affinoid morphism
-`Spa(C, C⁺) ⟶ Spa(A, A⁺)` (with `A → C` topologically of finite type) along any adic morphism
-`g : Y ⟶ Spa(A, A⁺)` out of a locally stably sheafy adic space `Y` exists in `AdicSpace`. -/
+$`\operatorname{Spa}(C, C^+) \longrightarrow \operatorname{Spa}(A, A^+)` (with $`A \to C`
+topologically of finite type) along any adic morphism
+$`g : Y \longrightarrow \operatorname{Spa}(A, A^+)` out of a locally stably sheafy adic space
+{lean}`Y` exists in {name}`AdicSpace`. -/
 private theorem hasPullback_comapOfPresentation_of_isLocallyStablySheafy
     {A C : Type u}
     [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
@@ -305,10 +334,10 @@ private theorem hasPullback_comapOfPresentation_of_isLocallyStablySheafy
 
 variable {X Y S : AdicSpace.{u}}
 
-/-- **Existence of fibre products of adic spaces in the adic case** (Huber 1994, Proposition 3.7;
-Huber 1996, Proposition 1.2.2(b); Wedhorn, Theorem 8.56): if `f : X ⟶ S` is locally of weakly finite
-type, `g : Y ⟶ S` is adic, and `Y` is locally stably sheafy, then the fibre product `X ×_S Y` exists
-in the category `AdicSpace`. -/
+/-- *Existence of fibre products of adic spaces in the adic case* (Huber 1994, Proposition 3.7;
+Huber 1996, Proposition 1.2.2(b); Wedhorn, Theorem 8.56): if $`f : X \longrightarrow S` is locally
+of weakly finite type, $`g : Y \longrightarrow S` is adic, and {lean}`Y` is locally stably sheafy,
+then the fibre product $`X \times_S Y` exists in the category {name}`AdicSpace`. -/
 theorem hasPullback_of_locallyOfWeaklyFiniteType_left {f : X ⟶ S} {g : Y ⟶ S}
     (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g) (hY : Y.IsLocallyStablySheafy) :
     HasPullback f g := by
@@ -349,74 +378,76 @@ theorem hasPullback_of_locallyOfWeaklyFiniteType_left {f : X ⟶ S} {g : Y ⟶ S
   exact hasPullback_of_cover f g (fun x ↦ X.ofRestrict (U x))
     fun x ↦ ⟨x, ⟨x, hxU x⟩, ofRestrict_base_apply X (U x) ⟨x, hxU x⟩⟩
 
-/-- **Symmetric form of `hasPullback_of_locallyOfWeaklyFiniteType_left`**: if `f : X ⟶ S` is adic,
-`g : Y ⟶ S` is locally of weakly finite type, and `X` is locally stably sheafy, then `X ×_S Y`
-exists in `AdicSpace`. -/
+/-- *Symmetric form of {name}`hasPullback_of_locallyOfWeaklyFiniteType_left`*: if
+$`f : X \longrightarrow S` is adic, $`g : Y \longrightarrow S` is locally of weakly finite type, and
+{lean}`X` is locally stably sheafy, then $`X \times_S Y` exists in {name}`AdicSpace`. -/
 theorem hasPullback_of_locallyOfWeaklyFiniteType_right {f : X ⟶ S} {g : Y ⟶ S}
     (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g) (hX : X.IsLocallyStablySheafy) :
     HasPullback f g :=
   have := hasPullback_of_locallyOfWeaklyFiniteType_left hg hf hX
   hasPullback_symmetry g f
 
-/-- **The self-product of a morphism locally of weakly finite type exists.** If `f : X ⟶ S` is
-locally of weakly finite type and `X` is locally stably sheafy, then `X ×_S X` exists in
-`AdicSpace` (Huber 1996, Proposition 1.2.2(b)), since `f` is adic. -/
+/-- *The self-product of a morphism locally of weakly finite type exists.* If
+$`f : X \longrightarrow S` is locally of weakly finite type and {lean}`X` is locally stably sheafy,
+then $`X \times_S X` exists in {name}`AdicSpace` (Huber 1996, Proposition 1.2.2(b)), since {lean}`f`
+is adic. -/
 theorem hasPullback_self_of_locallyOfWeaklyFiniteType {f : X ⟶ S}
     (hf : LocallyOfWeaklyFiniteType f) (hX : X.IsLocallyStablySheafy) : HasPullback f f :=
   hasPullback_of_locallyOfWeaklyFiniteType_left hf hf.isAdic hX
 
-/-- Existence of `X ×_S Y` when `f` is locally of +weakly finite type, `g` is adic, and `Y` is
-locally stably sheafy. -/
+/-- Existence of $`X \times_S Y` when {lean}`f` is locally of +weakly finite type, {lean}`g` is
+adic, and {lean}`Y` is locally stably sheafy. -/
 theorem hasPullback_of_locallyOfPlusWeaklyFiniteType_left {f : X ⟶ S} {g : Y ⟶ S}
     (hf : LocallyOfPlusWeaklyFiniteType f) (hg : IsAdic g) (hY : Y.IsLocallyStablySheafy) :
     HasPullback f g :=
   hasPullback_of_locallyOfWeaklyFiniteType_left hf.locallyOfWeaklyFiniteType hg hY
 
-/-- Existence of `X ×_S Y` when `f` is adic, `g` is locally of +weakly finite type, and `X` is
-locally stably sheafy. -/
+/-- Existence of $`X \times_S Y` when {lean}`f` is adic, {lean}`g` is locally of +weakly finite
+type, and {lean}`X` is locally stably sheafy. -/
 theorem hasPullback_of_locallyOfPlusWeaklyFiniteType_right {f : X ⟶ S} {g : Y ⟶ S}
     (hf : IsAdic f) (hg : LocallyOfPlusWeaklyFiniteType g) (hX : X.IsLocallyStablySheafy) :
     HasPullback f g :=
   hasPullback_of_locallyOfWeaklyFiniteType_right hf hg.locallyOfWeaklyFiniteType hX
 
-/-- Existence of `X ×_S Y` when `f` is locally of finite type, `g` is adic, and `Y` is locally
-stably sheafy. -/
+/-- Existence of $`X \times_S Y` when {lean}`f` is locally of finite type, {lean}`g` is adic, and
+{lean}`Y` is locally stably sheafy. -/
 theorem hasPullback_of_locallyOfFiniteType_left {f : X ⟶ S} {g : Y ⟶ S}
     (hf : LocallyOfFiniteType f) (hg : IsAdic g) (hY : Y.IsLocallyStablySheafy) :
     HasPullback f g :=
   hasPullback_of_locallyOfWeaklyFiniteType_left hf.locallyOfWeaklyFiniteType hg hY
 
-/-- Existence of `X ×_S Y` when `f` is adic, `g` is locally of finite type, and `X` is locally
-stably sheafy. -/
+/-- Existence of $`X \times_S Y` when {lean}`f` is adic, {lean}`g` is locally of finite type, and
+{lean}`X` is locally stably sheafy. -/
 theorem hasPullback_of_locallyOfFiniteType_right {f : X ⟶ S} {g : Y ⟶ S}
     (hf : IsAdic f) (hg : LocallyOfFiniteType g) (hX : X.IsLocallyStablySheafy) :
     HasPullback f g :=
   hasPullback_of_locallyOfWeaklyFiniteType_right hf hg.locallyOfWeaklyFiniteType hX
 
-/-- **Existence of fibre products over an analytic base**: over an analytic adic space `S`, every
-morphism `g : Y ⟶ S` is automatically adic (`IsAdic.of_isAnalytic`), so `X ×_S Y` exists whenever
-`f : X ⟶ S` is locally of weakly finite type and `Y` is locally stably sheafy. -/
+/-- *Existence of fibre products over an analytic base*: over an analytic adic space {lean}`S`,
+every morphism $`g : Y \longrightarrow S` is automatically adic ({name}`IsAdic.of_isAnalytic`), so
+$`X \times_S Y` exists whenever $`f : X \longrightarrow S` is locally of weakly finite type and
+{lean}`Y` is locally stably sheafy. -/
 theorem hasPullback_of_locallyOfWeaklyFiniteType_left_of_isAnalytic {f : X ⟶ S} (g : Y ⟶ S)
     (hf : LocallyOfWeaklyFiniteType f) (hS : S.IsAnalytic) (hY : Y.IsLocallyStablySheafy) :
     HasPullback f g :=
   hasPullback_of_locallyOfWeaklyFiniteType_left hf (.of_isAnalytic g hS) hY
 
-/-- Symmetric form of `hasPullback_of_locallyOfWeaklyFiniteType_left_of_isAnalytic`. -/
+/-- Symmetric form of {name}`hasPullback_of_locallyOfWeaklyFiniteType_left_of_isAnalytic`. -/
 theorem hasPullback_of_locallyOfWeaklyFiniteType_right_of_isAnalytic (f : X ⟶ S) {g : Y ⟶ S}
     (hg : LocallyOfWeaklyFiniteType g) (hS : S.IsAnalytic) (hX : X.IsLocallyStablySheafy) :
     HasPullback f g :=
   hasPullback_of_locallyOfWeaklyFiniteType_right (.of_isAnalytic f hS) hg hX
 
-/-- **Huber 1996, Proposition 1.2.2(b) over locally noetherian analytic spaces**: if
-`f : X ⟶ S` is locally of weakly finite type, `g : Y ⟶ S` is adic, and `Y` is locally noetherian
-analytic, then `X ×_S Y` exists in `AdicSpace`. -/
+/-- *Huber 1996, Proposition 1.2.2(b) over locally noetherian analytic spaces*: if
+$`f : X \longrightarrow S` is locally of weakly finite type, $`g : Y \longrightarrow S` is adic, and
+{lean}`Y` is locally noetherian analytic, then $`X \times_S Y` exists in {name}`AdicSpace`. -/
 theorem hasPullback_of_locallyOfWeaklyFiniteType_left_of_isLocallyNoetherianAnalytic
     {f : X ⟶ S} {g : Y ⟶ S} (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g)
     (hY : Y.IsLocallyNoetherianAnalytic) : HasPullback f g :=
   hasPullback_of_locallyOfWeaklyFiniteType_left hf hg hY.isLocallyStablySheafy
 
 /-- Symmetric form of
-`hasPullback_of_locallyOfWeaklyFiniteType_left_of_isLocallyNoetherianAnalytic`. -/
+{name}`hasPullback_of_locallyOfWeaklyFiniteType_left_of_isLocallyNoetherianAnalytic`. -/
 theorem hasPullback_of_locallyOfWeaklyFiniteType_right_of_isLocallyNoetherianAnalytic
     {f : X ⟶ S} {g : Y ⟶ S} (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g)
     (hX : X.IsLocallyNoetherianAnalytic) : HasPullback f g :=
@@ -430,9 +461,9 @@ section BaseChange
 
 variable {Z X Y S : AdicSpace.{u}}
 
-/-- Parametric base-change stability of `chartLocally Q` along adic morphisms out of locally stably
-sheafy adic spaces whenever `Q` implies topological finite type on rings, cancels on the right, and
-passes to `Pair.completedTensor.inr`. -/
+/-- Parametric base-change stability of {lean}`chartLocally Q` along adic morphisms out of locally
+stably sheafy adic spaces whenever $`Q` implies topological finite type on rings, cancels on the
+right, and passes to {name}`Pair.completedTensor.inr`. -/
 private theorem chartLocally_of_isPullback
     (Q : ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
       {B : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
@@ -542,10 +573,11 @@ private theorem chartLocally_of_isPullback
     (ObjectProperty.ι PreAdicSpace.isAdic).mapIso eO, eW₀,
     ofRestrict_comp_hom_of_comapOfPresentation PB PE hPB hPE hsheafB hsheafE _ eO eW₀ heO_q⟩
 
-/-- **Base-change stability of `LocallyOfWeaklyFiniteType`** (Huber 1996, Corollary 1.2.3(iii)(a);
-Wedhorn, Remark 8.57(1)): in any pullback square `IsPullback p q f g` in `AdicSpace`, if `f : X ⟶ S`
-is locally of weakly finite type, `g : Y ⟶ S` is adic, and `Y` is locally stably sheafy, then
-`q : Z ⟶ Y` is locally of weakly finite type. -/
+/-- *Base-change stability of {name}`LocallyOfWeaklyFiniteType`* (Huber 1996, Corollary
+1.2.3(iii)(a); Wedhorn, Remark 8.57(1)): in any pullback square {lean}`IsPullback p q f g` in
+{name}`AdicSpace`, if $`f : X \longrightarrow S` is locally of weakly finite type,
+$`g : Y \longrightarrow S` is adic, and {lean}`Y` is locally stably sheafy, then
+$`q : Z \longrightarrow Y` is locally of weakly finite type. -/
 theorem LocallyOfWeaklyFiniteType.of_isPullback {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S}
     (hs : IsPullback p q f g) (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g)
     (hY : Y.IsLocallyStablySheafy) : LocallyOfWeaklyFiniteType q :=
@@ -559,32 +591,35 @@ theorem LocallyOfWeaklyFiniteType.of_isPullback {p : Z ⟶ X} {q : Z ⟶ Y} {f :
         exact CompletedTensor.isTopologicallyFiniteType_inr (hφA ▸ hφ))
       hs ((locallyOfWeaklyFiniteType_iff_chartLocally f).mp hf) hg hY
 
-/-- Symmetric form of `LocallyOfWeaklyFiniteType.of_isPullback`: if `g : Y ⟶ S` is locally of
-weakly finite type, `f : X ⟶ S` is adic, and `X` is locally stably sheafy, then `p : Z ⟶ X` is
-locally of weakly finite type. -/
+/-- Symmetric form of {name}`LocallyOfWeaklyFiniteType.of_isPullback`: if $`g : Y \longrightarrow S`
+is locally of weakly finite type, $`f : X \longrightarrow S` is adic, and {lean}`X` is locally
+stably sheafy, then $`p : Z \longrightarrow X` is locally of weakly finite type. -/
 theorem LocallyOfWeaklyFiniteType.of_isPullback_flip {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S}
     {g : Y ⟶ S} (hs : IsPullback p q f g) (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g)
     (hX : X.IsLocallyStablySheafy) : LocallyOfWeaklyFiniteType p :=
   hg.of_isPullback hs.flip hf hX
 
-/-- The second projection `pullback.snd f g : X ×_S Y ⟶ Y` is locally of weakly finite type when
-`f` is locally of weakly finite type, `g` is adic, and `Y` is locally stably sheafy. -/
+/-- The second projection $`\operatorname{snd}(f, g) : X \times_S Y \longrightarrow Y` is locally of
+weakly finite type when {lean}`f` is locally of weakly finite type, {lean}`g` is adic, and {lean}`Y`
+is locally stably sheafy. -/
 theorem LocallyOfWeaklyFiniteType.pullback_snd {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g]
     (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g) (hY : Y.IsLocallyStablySheafy) :
     LocallyOfWeaklyFiniteType (pullback.snd f g) :=
   hf.of_isPullback (.of_hasPullback f g) hg hY
 
-/-- The first projection `pullback.fst f g : X ×_S Y ⟶ X` is locally of weakly finite type when
-`f` is adic, `g` is locally of weakly finite type, and `X` is locally stably sheafy. -/
+/-- The first projection $`\operatorname{fst}(f, g) : X \times_S Y \longrightarrow X` is locally of
+weakly finite type when {lean}`f` is adic, {lean}`g` is locally of weakly finite type, and {lean}`X`
+is locally stably sheafy. -/
 theorem LocallyOfWeaklyFiniteType.pullback_fst {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g]
     (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g) (hX : X.IsLocallyStablySheafy) :
     LocallyOfWeaklyFiniteType (pullback.fst f g) :=
   hg.of_isPullback_flip (.of_hasPullback f g) hf hX
 
-/-- **Base-change stability of `LocallyOfPlusWeaklyFiniteType`** (Huber 1996,
-Corollary 1.2.3(ii)): in any pullback square `IsPullback p q f g` in `AdicSpace`, if `f : X ⟶ S` is
-locally of +weakly finite type, `g : Y ⟶ S` is adic, and `Y` is locally stably sheafy, then
-`q : Z ⟶ Y` is locally of +weakly finite type. -/
+/-- *Base-change stability of {name}`LocallyOfPlusWeaklyFiniteType`* (Huber 1996, Corollary
+1.2.3(ii)): in any pullback square {lean}`IsPullback p q f g` in {name}`AdicSpace`, if
+$`f : X \longrightarrow S` is locally of +weakly finite type, $`g : Y \longrightarrow S` is adic,
+and {lean}`Y` is locally stably sheafy, then $`q : Z \longrightarrow Y` is locally of +weakly finite
+type. -/
 theorem LocallyOfPlusWeaklyFiniteType.of_isPullback {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S}
     {g : Y ⟶ S} (hs : IsPullback p q f g) (hf : LocallyOfPlusWeaklyFiniteType f) (hg : IsAdic g)
     (hY : Y.IsLocallyStablySheafy) : LocallyOfPlusWeaklyFiniteType q :=
@@ -596,30 +631,32 @@ theorem LocallyOfPlusWeaklyFiniteType.of_isPullback {p : Z ⟶ X} {q : Z ⟶ Y} 
       (fun hplus hφ hφA ↦ Pair.completedTensor.isPlusWeaklyFiniteType_inr _ hplus hφ hφA)
       hs ((locallyOfPlusWeaklyFiniteType_iff_chartLocally f).mp hf) hg hY
 
-/-- Symmetric form of `LocallyOfPlusWeaklyFiniteType.of_isPullback`. -/
+/-- Symmetric form of {name}`LocallyOfPlusWeaklyFiniteType.of_isPullback`. -/
 theorem LocallyOfPlusWeaklyFiniteType.of_isPullback_flip {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S}
     {g : Y ⟶ S} (hs : IsPullback p q f g) (hf : IsAdic f) (hg : LocallyOfPlusWeaklyFiniteType g)
     (hX : X.IsLocallyStablySheafy) : LocallyOfPlusWeaklyFiniteType p :=
   hg.of_isPullback hs.flip hf hX
 
-/-- The second projection `pullback.snd f g : X ×_S Y ⟶ Y` is locally of +weakly finite type when
-`f` is locally of +weakly finite type, `g` is adic, and `Y` is locally stably sheafy. -/
+/-- The second projection $`\operatorname{snd}(f, g) : X \times_S Y \longrightarrow Y` is locally of
++weakly finite type when {lean}`f` is locally of +weakly finite type, {lean}`g` is adic, and
+{lean}`Y` is locally stably sheafy. -/
 theorem LocallyOfPlusWeaklyFiniteType.pullback_snd {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g]
     (hf : LocallyOfPlusWeaklyFiniteType f) (hg : IsAdic g) (hY : Y.IsLocallyStablySheafy) :
     LocallyOfPlusWeaklyFiniteType (pullback.snd f g) :=
   hf.of_isPullback (.of_hasPullback f g) hg hY
 
-/-- The first projection `pullback.fst f g : X ×_S Y ⟶ X` is locally of +weakly finite type when
-`f` is adic, `g` is locally of +weakly finite type, and `X` is locally stably sheafy. -/
+/-- The first projection $`\operatorname{fst}(f, g) : X \times_S Y \longrightarrow X` is locally of
++weakly finite type when {lean}`f` is adic, {lean}`g` is locally of +weakly finite type, and
+{lean}`X` is locally stably sheafy. -/
 theorem LocallyOfPlusWeaklyFiniteType.pullback_fst {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g]
     (hf : IsAdic f) (hg : LocallyOfPlusWeaklyFiniteType g) (hX : X.IsLocallyStablySheafy) :
     LocallyOfPlusWeaklyFiniteType (pullback.fst f g) :=
   hg.of_isPullback_flip (.of_hasPullback f g) hf hX
 
-/-- **Adic base-change stability of `LocallyOfFiniteType`** (Huber 1996, Corollary 1.2.3(i);
-Wedhorn, Remark 8.57(1)): in any pullback square `IsPullback p q f g` in `AdicSpace`, if `f : X ⟶ S`
-is locally of finite type, `g : Y ⟶ S` is adic, and `Y` is locally stably sheafy, then
-`q : Z ⟶ Y` is locally of finite type. -/
+/-- *Adic base-change stability of {name}`LocallyOfFiniteType`* (Huber 1996, Corollary 1.2.3(i);
+Wedhorn, Remark 8.57(1)): in any pullback square {lean}`IsPullback p q f g` in {name}`AdicSpace`, if
+$`f : X \longrightarrow S` is locally of finite type, $`g : Y \longrightarrow S` is adic, and
+{lean}`Y` is locally stably sheafy, then $`q : Z \longrightarrow Y` is locally of finite type. -/
 theorem locallyOfFiniteType_of_isPullback {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S}
     (hs : IsPullback p q f g) (hf : LocallyOfFiniteType f) (hg : IsAdic g)
     (hY : Y.IsLocallyStablySheafy) : LocallyOfFiniteType q :=
@@ -631,30 +668,33 @@ theorem locallyOfFiniteType_of_isPullback {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶
       (fun hplus hφ hφA ↦ Pair.completedTensor.isTopologicallyFiniteType_inr _ hplus hφ hφA)
       hs ((AdicSpace.locallyOfFiniteType_iff_chartLocally f).mp hf) hg hY
 
-/-- Symmetric form of `locallyOfFiniteType_of_isPullback`. -/
+/-- Symmetric form of {name}`locallyOfFiniteType_of_isPullback`. -/
 theorem locallyOfFiniteType_of_isPullback_flip {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S}
     (hs : IsPullback p q f g) (hf : IsAdic f) (hg : LocallyOfFiniteType g)
     (hX : X.IsLocallyStablySheafy) : LocallyOfFiniteType p :=
   locallyOfFiniteType_of_isPullback hs.flip hg hf hX
 
-/-- The second projection `pullback.snd f g : X ×_S Y ⟶ Y` is locally of finite type when `f` is
-locally of finite type, `g` is adic, and `Y` is locally stably sheafy. -/
+/-- The second projection $`\operatorname{snd}(f, g) : X \times_S Y \longrightarrow Y` is locally of
+finite type when {lean}`f` is locally of finite type, {lean}`g` is adic, and {lean}`Y` is locally
+stably sheafy. -/
 theorem locallyOfFiniteType_pullback_snd {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g]
     (hf : LocallyOfFiniteType f) (hg : IsAdic g) (hY : Y.IsLocallyStablySheafy) :
     LocallyOfFiniteType (pullback.snd f g) :=
   locallyOfFiniteType_of_isPullback (.of_hasPullback f g) hf hg hY
 
-/-- The first projection `pullback.fst f g : X ×_S Y ⟶ X` is locally of finite type when `f` is
-adic, `g` is locally of finite type, and `X` is locally stably sheafy. -/
+/-- The first projection $`\operatorname{fst}(f, g) : X \times_S Y \longrightarrow X` is locally of
+finite type when {lean}`f` is adic, {lean}`g` is locally of finite type, and {lean}`X` is locally
+stably sheafy. -/
 theorem locallyOfFiniteType_pullback_fst {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g]
     (hf : IsAdic f) (hg : LocallyOfFiniteType g) (hX : X.IsLocallyStablySheafy) :
     LocallyOfFiniteType (pullback.fst f g) :=
   locallyOfFiniteType_of_isPullback_flip (.of_hasPullback f g) hf hg hX
 
-/-- **Base-change stability of `IsAdic` along morphisms locally of weakly finite type** (Huber 1994,
-Proposition 3.7; Huber 1996, Corollary 1.2.3(iii)(a); Wedhorn, Remark 8.57(1)): in any pullback
-square `IsPullback p q f g` in `AdicSpace`, if `f : X ⟶ S` is locally of weakly finite type,
-`g : Y ⟶ S` is adic, and `Y` is locally stably sheafy, then `p : Z ⟶ X` is adic. -/
+/-- *Base-change stability of {name}`IsAdic` along morphisms locally of weakly finite type* (Huber
+1994, Proposition 3.7; Huber 1996, Corollary 1.2.3(iii)(a); Wedhorn, Remark 8.57(1)): in any
+pullback square {lean}`IsPullback p q f g` in {name}`AdicSpace`, if $`f : X \longrightarrow S` is
+locally of weakly finite type, $`g : Y \longrightarrow S` is adic, and {lean}`Y` is locally stably
+sheafy, then $`p : Z \longrightarrow X` is adic. -/
 theorem IsAdic.of_isPullback_of_locallyOfWeaklyFiniteType {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S}
     {g : Y ⟶ S} (hs : IsPullback p q f g) (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g)
     (hY : Y.IsLocallyStablySheafy) : IsAdic p := by
@@ -662,23 +702,25 @@ theorem IsAdic.of_isPullback_of_locallyOfWeaklyFiniteType {p : Z ⟶ X} {q : Z �
   rw [hs.w]
   exact IsAdic.isMultiplicative.comp_mem _ _ (hf.of_isPullback hs hg hY).isAdic hg
 
-/-- Symmetric form of `IsAdic.of_isPullback_of_locallyOfWeaklyFiniteType`: if `f : X ⟶ S` is adic,
-`g : Y ⟶ S` is locally of weakly finite type, and `X` is locally stably sheafy, then `q : Z ⟶ Y` is
-adic. -/
+/-- Symmetric form of {name}`IsAdic.of_isPullback_of_locallyOfWeaklyFiniteType`: if
+$`f : X \longrightarrow S` is adic, $`g : Y \longrightarrow S` is locally of weakly finite type, and
+{lean}`X` is locally stably sheafy, then $`q : Z \longrightarrow Y` is adic. -/
 theorem IsAdic.of_isPullback_of_locallyOfWeaklyFiniteType_flip {p : Z ⟶ X} {q : Z ⟶ Y}
     {f : X ⟶ S} {g : Y ⟶ S} (hs : IsPullback p q f g) (hf : IsAdic f)
     (hg : LocallyOfWeaklyFiniteType g) (hX : X.IsLocallyStablySheafy) : IsAdic q :=
   of_isPullback_of_locallyOfWeaklyFiniteType hs.flip hg hf hX
 
-/-- The first projection `pullback.fst f g : X ×_S Y ⟶ X` is adic when `f` is locally of weakly
-finite type, `g` is adic, and `Y` is locally stably sheafy. -/
+/-- The first projection $`\operatorname{fst}(f, g) : X \times_S Y \longrightarrow X` is adic when
+{lean}`f` is locally of weakly finite type, {lean}`g` is adic, and {lean}`Y` is locally stably
+sheafy. -/
 theorem IsAdic.pullback_fst_of_locallyOfWeaklyFiniteType {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g]
     (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g) (hY : Y.IsLocallyStablySheafy) :
     IsAdic (pullback.fst f g) :=
   of_isPullback_of_locallyOfWeaklyFiniteType (.of_hasPullback f g) hf hg hY
 
-/-- The second projection `pullback.snd f g : X ×_S Y ⟶ Y` is adic when `f` is adic, `g` is locally
-of weakly finite type, and `X` is locally stably sheafy. -/
+/-- The second projection $`\operatorname{snd}(f, g) : X \times_S Y \longrightarrow Y` is adic when
+{lean}`f` is adic, {lean}`g` is locally of weakly finite type, and {lean}`X` is locally stably
+sheafy. -/
 theorem IsAdic.pullback_snd_of_locallyOfWeaklyFiniteType {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g]
     (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g) (hX : X.IsLocallyStablySheafy) :
     IsAdic (pullback.snd f g) :=
@@ -686,38 +728,40 @@ theorem IsAdic.pullback_snd_of_locallyOfWeaklyFiniteType {f : X ⟶ S} {g : Y �
 
 /-! ### Permanence of local sheafiness and finiteness properties on fibre products -/
 
-/-- **Fibre products inherit local stable sheafiness**: in any pullback square `IsPullback p q f g`
-in `AdicSpace` with `f` locally of weakly finite type, `g` adic, and `Y` locally stably sheafy, the
-fibre product `Z` is locally stably sheafy. -/
+/-- *Fibre products inherit local stable sheafiness*: in any pullback square
+{lean}`IsPullback p q f g` in {name}`AdicSpace` with {lean}`f` locally of weakly finite type,
+{lean}`g` adic, and {lean}`Y` locally stably sheafy, the fibre product {lean}`Z` is locally stably
+sheafy. -/
 theorem IsLocallyStablySheafy.of_isPullback_of_locallyOfWeaklyFiniteType
     {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S} (hs : IsPullback p q f g)
     (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g) (hY : Y.IsLocallyStablySheafy) :
     Z.IsLocallyStablySheafy :=
   hY.of_locallyOfWeaklyFiniteType (hf.of_isPullback hs hg hY)
 
-/-- Symmetric form of `IsLocallyStablySheafy.of_isPullback_of_locallyOfWeaklyFiniteType`. -/
+/-- Symmetric form of {name}`IsLocallyStablySheafy.of_isPullback_of_locallyOfWeaklyFiniteType`. -/
 theorem IsLocallyStablySheafy.of_isPullback_of_locallyOfWeaklyFiniteType_flip
     {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S} (hs : IsPullback p q f g)
     (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g) (hX : X.IsLocallyStablySheafy) :
     Z.IsLocallyStablySheafy :=
   hX.of_isPullback_of_locallyOfWeaklyFiniteType hs.flip hg hf
 
-/-- `pullback f g` is locally stably sheafy when `f` is locally of weakly finite type, `g` is adic,
-and `Y` is locally stably sheafy. -/
+/-- {lean}`pullback f g` is locally stably sheafy when {lean}`f` is locally of weakly finite type,
+{lean}`g` is adic, and {lean}`Y` is locally stably sheafy. -/
 theorem isLocallyStablySheafy_pullback_of_locallyOfWeaklyFiniteType_left
     {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g] (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g)
     (hY : Y.IsLocallyStablySheafy) : (pullback f g).IsLocallyStablySheafy :=
   hY.of_isPullback_of_locallyOfWeaklyFiniteType (.of_hasPullback f g) hf hg
 
-/-- `pullback f g` is locally stably sheafy when `f` is adic, `g` is locally of weakly finite type,
-and `X` is locally stably sheafy. -/
+/-- {lean}`pullback f g` is locally stably sheafy when {lean}`f` is adic, {lean}`g` is locally of
+weakly finite type, and {lean}`X` is locally stably sheafy. -/
 theorem isLocallyStablySheafy_pullback_of_locallyOfWeaklyFiniteType_right
     {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g] (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g)
     (hX : X.IsLocallyStablySheafy) : (pullback f g).IsLocallyStablySheafy :=
   hX.of_isPullback_of_locallyOfWeaklyFiniteType_flip (.of_hasPullback f g) hf hg
 
-/-- The iterated fibre product `(X ×_S Y) ×_S Z` exists when `f` is adic, `g`, `h` are locally of
-weakly finite type and `X` is locally stably sheafy; so does the inner `X ×_S Y`. -/
+/-- The iterated fibre product $`(X \times_S Y) \times_S Z` exists when {lean}`f` is adic,
+{lean}`g`, {lean}`h` are locally of weakly finite type and {lean}`X` is locally stably sheafy; so
+does the inner $`X \times_S Y`. -/
 theorem hasPullback_snd_comp {f : X ⟶ S} {g : Y ⟶ S} {h : Z ⟶ S}
     (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g) (hh : LocallyOfWeaklyFiniteType h)
     (hX : X.IsLocallyStablySheafy) :
@@ -729,8 +773,9 @@ theorem hasPullback_snd_comp {f : X ⟶ S} {g : Y ⟶ S} {h : Z ⟶ S}
       (IsAdic.pullback_snd_of_locallyOfWeaklyFiniteType hf hg hX) hg.isAdic) hh
     (isLocallyStablySheafy_pullback_of_locallyOfWeaklyFiniteType_right hf hg hX)
 
-/-- The iterated fibre product `X ×_S (Y ×_S Z)` exists when `f`, `g` are locally of weakly finite
-type, `h` is adic and `Z` is locally stably sheafy; so does the inner `Y ×_S Z`. -/
+/-- The iterated fibre product $`X \times_S (Y \times_S Z)` exists when {lean}`f`, {lean}`g` are
+locally of weakly finite type, {lean}`h` is adic and {lean}`Z` is locally stably sheafy; so does the
+inner $`Y \times_S Z`. -/
 theorem hasPullback_fst_comp {f : X ⟶ S} {g : Y ⟶ S} {h : Z ⟶ S}
     (hf : LocallyOfWeaklyFiniteType f) (hg : LocallyOfWeaklyFiniteType g) (hh : IsAdic h)
     (hZ : Z.IsLocallyStablySheafy) :
@@ -742,41 +787,43 @@ theorem hasPullback_fst_comp {f : X ⟶ S} {g : Y ⟶ S} {h : Z ⟶ S}
       (IsAdic.pullback_fst_of_locallyOfWeaklyFiniteType hg hh hZ) hg.isAdic)
     (isLocallyStablySheafy_pullback_of_locallyOfWeaklyFiniteType_left hg hh hZ)
 
-/-- **Fibre products over a locally noetherian factor inherit `IsLocallyNoetherian`** (Huber 1994,
-Proposition 3.7): if `f` is locally of weakly finite type, `g` is adic, and `Y` is both locally
-stably sheafy and locally noetherian, then `Z` is locally noetherian. -/
+/-- *Fibre products over a locally noetherian factor inherit {name}`IsLocallyNoetherian`* (Huber
+1994, Proposition 3.7): if {lean}`f` is locally of weakly finite type, {lean}`g` is adic, and
+{lean}`Y` is both locally stably sheafy and locally noetherian, then {lean}`Z` is locally
+noetherian. -/
 theorem IsLocallyNoetherian.of_isPullback_of_locallyOfWeaklyFiniteType
     {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S} (hs : IsPullback p q f g)
     (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g) (hYss : Y.IsLocallyStablySheafy)
     (hY : Y.IsLocallyNoetherian) : Z.IsLocallyNoetherian :=
   hY.of_locallyOfWeaklyFiniteType (hf.of_isPullback hs hg hYss)
 
-/-- Symmetric form of `IsLocallyNoetherian.of_isPullback_of_locallyOfWeaklyFiniteType`. -/
+/-- Symmetric form of {name}`IsLocallyNoetherian.of_isPullback_of_locallyOfWeaklyFiniteType`. -/
 theorem IsLocallyNoetherian.of_isPullback_of_locallyOfWeaklyFiniteType_flip
     {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S} (hs : IsPullback p q f g)
     (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g) (hXss : X.IsLocallyStablySheafy)
     (hX : X.IsLocallyNoetherian) : Z.IsLocallyNoetherian :=
   hX.of_isPullback_of_locallyOfWeaklyFiniteType hs.flip hg hf hXss
 
-/-- `pullback f g` is locally noetherian when `f` is locally of weakly finite type, `g` is adic, and
-`Y` is locally stably sheafy and locally noetherian. -/
+/-- {lean}`pullback f g` is locally noetherian when {lean}`f` is locally of weakly finite type,
+{lean}`g` is adic, and {lean}`Y` is locally stably sheafy and locally noetherian. -/
 theorem isLocallyNoetherian_pullback_of_locallyOfWeaklyFiniteType_left
     {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g] (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g)
     (hYss : Y.IsLocallyStablySheafy) (hY : Y.IsLocallyNoetherian) :
     (pullback f g).IsLocallyNoetherian :=
   hY.of_isPullback_of_locallyOfWeaklyFiniteType (.of_hasPullback f g) hf hg hYss
 
-/-- `pullback f g` is locally noetherian when `f` is adic, `g` is locally of weakly finite type, and
-`X` is locally stably sheafy and locally noetherian. -/
+/-- {lean}`pullback f g` is locally noetherian when {lean}`f` is adic, {lean}`g` is locally of
+weakly finite type, and {lean}`X` is locally stably sheafy and locally noetherian. -/
 theorem isLocallyNoetherian_pullback_of_locallyOfWeaklyFiniteType_right
     {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g] (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g)
     (hXss : X.IsLocallyStablySheafy) (hX : X.IsLocallyNoetherian) :
     (pullback f g).IsLocallyNoetherian :=
   hX.of_isPullback_of_locallyOfWeaklyFiniteType_flip (.of_hasPullback f g) hf hg hXss
 
-/-- **Fibre products over a factor locally of Huber's standing class inherit
-`IsLocallyHuberStandard`**: if `f` is locally of weakly finite type, `g` is adic, and `Y` is locally
-stably sheafy and locally of Huber's standing class, then `Z` is locally of Huber's standing class.
+/-- *Fibre products over a factor locally of Huber's standing class inherit
+{name}`IsLocallyHuberStandard`*: if {lean}`f` is locally of weakly finite type, {lean}`g` is adic,
+and {lean}`Y` is locally stably sheafy and locally of Huber's standing class, then {lean}`Z` is
+locally of Huber's standing class.
 -/
 theorem IsLocallyHuberStandard.of_isPullback_of_locallyOfWeaklyFiniteType
     {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S} (hs : IsPullback p q f g)
@@ -784,23 +831,25 @@ theorem IsLocallyHuberStandard.of_isPullback_of_locallyOfWeaklyFiniteType
     (hY : Y.IsLocallyHuberStandard) : Z.IsLocallyHuberStandard :=
   hY.of_locallyOfWeaklyFiniteType (hf.of_isPullback hs hg hYss)
 
-/-- Symmetric form of `IsLocallyHuberStandard.of_isPullback_of_locallyOfWeaklyFiniteType`. -/
+/-- Symmetric form of {name}`IsLocallyHuberStandard.of_isPullback_of_locallyOfWeaklyFiniteType`. -/
 theorem IsLocallyHuberStandard.of_isPullback_of_locallyOfWeaklyFiniteType_flip
     {p : Z ⟶ X} {q : Z ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S} (hs : IsPullback p q f g)
     (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g) (hXss : X.IsLocallyStablySheafy)
     (hX : X.IsLocallyHuberStandard) : Z.IsLocallyHuberStandard :=
   hX.of_isPullback_of_locallyOfWeaklyFiniteType hs.flip hg hf hXss
 
-/-- `pullback f g` is locally of Huber's standing class when `f` is locally of weakly finite type,
-`g` is adic, and `Y` is locally stably sheafy and locally of Huber's standing class. -/
+/-- {lean}`pullback f g` is locally of Huber's standing class when {lean}`f` is locally of weakly
+finite type, {lean}`g` is adic, and {lean}`Y` is locally stably sheafy and locally of Huber's
+standing class. -/
 theorem isLocallyHuberStandard_pullback_of_locallyOfWeaklyFiniteType_left
     {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g] (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g)
     (hYss : Y.IsLocallyStablySheafy) (hY : Y.IsLocallyHuberStandard) :
     (pullback f g).IsLocallyHuberStandard :=
   hY.of_isPullback_of_locallyOfWeaklyFiniteType (.of_hasPullback f g) hf hg hYss
 
-/-- `pullback f g` is locally of Huber's standing class when `f` is adic, `g` is locally of weakly
-finite type, and `X` is locally stably sheafy and locally of Huber's standing class. -/
+/-- {lean}`pullback f g` is locally of Huber's standing class when {lean}`f` is adic, {lean}`g` is
+locally of weakly finite type, and {lean}`X` is locally stably sheafy and locally of Huber's
+standing class. -/
 theorem isLocallyHuberStandard_pullback_of_locallyOfWeaklyFiniteType_right
     {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g] (hf : IsAdic f) (hg : LocallyOfWeaklyFiniteType g)
     (hXss : X.IsLocallyStablySheafy) (hX : X.IsLocallyHuberStandard) :

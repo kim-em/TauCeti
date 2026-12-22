@@ -8,33 +8,39 @@ module
 public import Mathlib.Algebra.Ring.Action.Invariant
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.HuberPair
 public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group actions on the adic spectrum
 
-Let a group `G` act on a topological ring `A` by continuous ring automorphisms preserving a
-subring `A⁺` (`IsInvariantSubring G A⁺`). The action `(g • v)(a) = v(g⁻¹ • a)` of `G` on `Spv A`
-then preserves `Spa(A, A⁺)` (`TauCeti.ValuationSpectrum.smul_mem_spa_iff`), so `G` acts on
-`Spa(A, A⁺)` by homeomorphisms.
+Let a group $`G` act on a topological ring $`A` by continuous ring automorphisms preserving a
+subring $`A^+` ({name}`IsInvariantSubring` for $`G` and $`A^+`). The action
+$`(g \cdot v)(a) = v(g^{-1} \cdot a)` of $`G` on $`\operatorname{Spv}(A)` then preserves
+$`\operatorname{Spa}(A, A^+)` ({forward}`TauCeti.ValuationSpectrum.smul_mem_spa_iff`), so $`G` acts
+on $`\operatorname{Spa}(A, A^+)` by homeomorphisms.
 
-For a morphism of Huber pairs `φ : (R, R⁺) → (A, A⁺)`, the induced map `Spa(A, A⁺) → Spa(R, R⁺)`
-is equivariant when `φ` is (`TauCeti.Huber.Pair.Hom.spaComap_smul`), and constant on `G`-orbits
-when the image of `φ` is fixed by `G` (`TauCeti.Huber.Pair.Hom.spaComap_smul_eq_spaComap`).
+For a morphism of Huber pairs $`\varphi : (R, R^+) \to (A, A^+)`, the induced map
+$`\operatorname{Spa}(A, A^+) \to \operatorname{Spa}(R, R^+)` is equivariant when $`\varphi` is
+({forward}`TauCeti.Huber.Pair.Hom.spaComap_smul`), and constant on $`G`-orbits when the image of
+$`\varphi` is fixed by $`G` ({forward}`TauCeti.Huber.Pair.Hom.spaComap_smul_eq_spaComap`).
 
 ## Main definitions
 
-* The `MulAction G (spa A⁺)` and `ContinuousConstSMul G (spa A⁺)` instances.
+* The {name}`MulAction` instance of $`G` on $`\operatorname{spa}(A^+)` and
+  {name}`ContinuousConstSMul` instance of $`G` on $`\operatorname{spa}(A^+)` instances.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.smul_mem_spa_iff`: `G` preserves `Spa(A, A⁺)` when it preserves
-  `A⁺`.
-* `TauCeti.ValuationSpectrum.smul_mem_rationalSubset_iff`: a rational subset `U(T / s)` is
-  stable under every `g` fixing `s` and the elements of `T`.
-* `TauCeti.Huber.Pair.Hom.spaComap_smul`: the map of adic spectra induced by an equivariant
+* {forward}`TauCeti.ValuationSpectrum.smul_mem_spa_iff`: $`G` preserves
+  $`\operatorname{Spa}(A, A^+)` when it preserves $`A^+`.
+* {forward}`TauCeti.ValuationSpectrum.smul_mem_rationalSubset_iff`: a rational subset $`U(T / s)` is
+  stable under every $`g` fixing $`s` and the elements of $`T`.
+* {forward}`TauCeti.Huber.Pair.Hom.spaComap_smul`: the map of adic spectra induced by an equivariant
   morphism of Huber pairs is equivariant.
-* `TauCeti.Huber.Pair.Hom.spaComap_smul_eq_spaComap`: the map of adic spectra induced by a
-  morphism of Huber pairs with `G`-fixed image is constant on `G`-orbits.
+* {forward}`TauCeti.Huber.Pair.Hom.spaComap_smul_eq_spaComap`: the map of adic spectra induced by a
+  morphism of Huber pairs with $`G`-fixed image is constant on $`G`-orbits.
 -/
 
 public section
@@ -44,8 +50,8 @@ namespace TauCeti.ValuationSpectrum
 variable {G A : Type*} [Group G] [CommRing A] [TopologicalSpace A] [MulSemiringAction G A]
   [ContinuousConstSMul G A] {Aplus : Subring A} [IsInvariantSubring G Aplus]
 
-/-- A group acting on `A` by continuous ring automorphisms preserving `A⁺` preserves
-`Spa(A, A⁺)`. -/
+/-- A group acting on {lean}`A` by continuous ring automorphisms preserving $`A^+` preserves
+$`\operatorname{Spa}(A, A^+)`. -/
 theorem smul_mem_spa_iff (g : G) {v : Spv A} : g • v ∈ spa Aplus ↔ v ∈ spa Aplus := by
   have key (g : G) {v : Spv A} (hv : v ∈ spa Aplus) : g • v ∈ spa Aplus := by
     rw [smul_def]
@@ -53,8 +59,9 @@ theorem smul_mem_spa_iff (g : G) {v : Spv A} : g • v ∈ spa Aplus ↔ v ∈ s
       hv
   exact ⟨fun h ↦ inv_smul_smul g v ▸ key g⁻¹ h, key g⟩
 
-/-- **Rational subsets cut out by fixed elements are stable.** If `g` fixes `s` and every element
-of `T`, then `g • v` lies in the rational subset `U(T / s)` exactly when `v` does. -/
+/-- *Rational subsets cut out by fixed elements are stable.* If {lean}`g` fixes {lean}`s` and every
+element of {lean}`T`, then $`g \cdot v` lies in the rational subset $`U(T / s)` exactly when
+{lean}`v` does. -/
 theorem smul_mem_rationalSubset_iff {g : G} {T : Finset A} {s : A} (hT : ∀ t ∈ T, g • t = t)
     (hs : g • s = s) {v : Spv A} :
     g • v ∈ rationalSubset Aplus T s ↔ v ∈ rationalSubset Aplus T s := by
@@ -63,21 +70,22 @@ theorem smul_mem_rationalSubset_iff {g : G} {T : Finset A} {s : A} (hT : ∀ t �
   simp +contextual only [comap_vle, MulSemiringAction.toRingHom_apply, hinv hs, hinv (hT _ _),
     smul_zero]
 
-/-- The action of `G` on `Spa(A, A⁺)` for an action on `A` by continuous ring automorphisms
-preserving `A⁺`: `(g • v)(a) = v(g⁻¹ • a)`. -/
+/-- The action of {lean}`G` on $`\operatorname{Spa}(A, A^+)` for an action on {lean}`A` by
+continuous ring automorphisms preserving $`A^+`: $`(g \cdot v)(a) = v(g^{-1} \cdot a)`. -/
 instance : SMul G (spa Aplus) :=
   ⟨fun g v ↦ ⟨g • v.val, (smul_mem_spa_iff g).mpr v.property⟩⟩
 
-/-- The underlying point of `g • v` in `Spv A`. -/
+/-- The underlying point of $`g \cdot v` in {lean}`Spv A`. -/
 @[simp]
 theorem val_smul (g : G) (v : spa Aplus) : (g • v : spa Aplus).val = g • v.val :=
   (rfl)
 
-/-- The action of `G` on `Spa(A, A⁺)` is the restriction of its action on `Spv A`. -/
+/-- The action of {lean}`G` on $`\operatorname{Spa}(A, A^+)` is the restriction of its action on
+{lean}`Spv A`. -/
 instance : MulAction G (spa Aplus) :=
   Subtype.val_injective.mulAction _ val_smul
 
-/-- `G` acts on `Spa(A, A⁺)` by homeomorphisms. -/
+/-- {lean}`G` acts on $`\operatorname{Spa}(A, A^+)` by homeomorphisms. -/
 instance : ContinuousConstSMul G (spa Aplus) :=
   Topology.IsInducing.subtypeVal.continuousConstSMul id fun {g v} ↦ val_smul g v
 
@@ -92,17 +100,17 @@ variable {R A : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [
   {G : Type*} [Group G] [MulSemiringAction G A] [ContinuousConstSMul G A]
   {S : Pair R} {T : Pair A} [IsInvariantSubring G T.plus]
 
-/-- **Restriction along a morphism with `G`-fixed image is constant on orbits.** If every element
-in the image of `φ : (R, R⁺) → (A, A⁺)` is fixed by `G`, then `φ.spaComap (g • x) = φ.spaComap x`.
-No finiteness hypothesis is needed. -/
+/-- *Restriction along a morphism with {lean}`G`-fixed image is constant on orbits.* If every
+element in the image of $`\varphi : (R, R^+) \to (A, A^+)` is fixed by {lean}`G`, then
+{lean}`φ.spaComap (g • x) = φ.spaComap x`. No finiteness hypothesis is needed. -/
 theorem spaComap_smul_eq_spaComap (φ : Hom S T)
     (hφ : ∀ (g : G) (r : R), g • φ.toRingHom r = φ.toRingHom r) (g : G) (x : spa T.plus) :
     φ.spaComap (g • x) = φ.spaComap x :=
   Subtype.ext <| by rw [spaComap_val, spaComap_val, val_smul, comap_smul_eq_comap _ hφ]
 
-/-- **Restriction along an equivariant morphism is equivariant.** If `G` acts on both Huber pairs
-and `φ : (R, R⁺) → (A, A⁺)` commutes with the actions, then
-`φ.spaComap (g • x) = g • φ.spaComap x`. -/
+/-- *Restriction along an equivariant morphism is equivariant.* If {lean}`G` acts on both Huber
+pairs and $`\varphi : (R, R^+) \to (A, A^+)` commutes with the actions, then
+{lean}`φ.spaComap (g • x) = g • φ.spaComap x`. -/
 theorem spaComap_smul [MulSemiringAction G R] [ContinuousConstSMul G R]
     [IsInvariantSubring G S.plus] (φ : Hom S T)
     (hφ : ∀ (g : G) (r : R), φ.toRingHom (g • r) = g • φ.toRingHom r) (g : G) (x : spa T.plus) :

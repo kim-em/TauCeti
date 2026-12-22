@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.GlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affinoid morphisms are induced by their maps of global sections
 
-Let `(A, A⁺)` and `(B, B⁺)` be Huber pairs with `A` and `B` complete and Hausdorff, and suppose the
-structure presheaf of `Spa(B, B⁺)` is a sheaf. A morphism of pre-adic spaces
-`f : Spa(B, B⁺) ⟶ Spa(A, A⁺)` gives a continuous ring homomorphism `A → B` by pullback on global
-sections (`presentationLimitHomRingHom`). This file shows that `f` is determined by it, and that it
-recovers `φ` from the morphism `Spa(φ)` induced by a continuous ring homomorphism `φ`. Hence `f` is
-the morphism induced by its global-sections map. This is the affinoid case of the universal
-property of `Spa(A, A⁺)`.
+Let $`(A, A^+)` and $`(B, B^+)` be Huber pairs with $`A` and $`B` complete and Hausdorff, and
+suppose the structure presheaf of $`\operatorname{Spa}(B, B^+)` is a sheaf. A morphism of pre-adic
+spaces $`f : \operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` gives a
+continuous ring homomorphism $`A \to B` by pullback on global sections
+({name}`TauCeti.ValuationSpectrum.presentationLimitHomRingHom`). This file shows that $`f` is
+determined by it, and that it recovers $`\varphi` from the morphism $`\operatorname{Spa}(\varphi)`
+induced by a continuous ring homomorphism $`\varphi`. Hence $`f` is the morphism induced by its
+global-sections map. This is the affinoid case of the universal property of
+$`\operatorname{Spa}(A, A^+)`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace_hom_ext`: two morphisms
-  `Spa(B, B⁺) ⟶ Spa(A, A⁺)` with the same global-sections map are equal.
-* `TauCeti.ValuationSpectrum.presentationLimitHomRingHom_presentationLimitPreAdicSpaceComap`: the
-  global-sections map of `Spa(φ)` is `φ`.
-* `TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_presentationLimitHomRingHom`: a
-  morphism is `Spa` of its global-sections map.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpace_hom_ext`: two morphisms
+  $`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` with the same
+  global-sections map are equal.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitHomRingHom_presentationLimitPreAdicSpaceComap`:
+  the global-sections map of $`\operatorname{Spa}(\varphi)` is $`\varphi`.
+* {forward}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_presentationLimitHomRingHom`:
+  a morphism is $`\operatorname{Spa}` of its global-sections map.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217 (1994),
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217 (1994),
   513–551, Proposition 2.1.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1.
 -/
 
 public section
@@ -56,10 +62,11 @@ variable {B : Type u} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
   (P' : PairOfDefinition B) (Bplus : Subring B)
   (hBplus : ∀ ⦃b⦄, b ∈ Bplus → IsPowerBounded b) (hP' : P'.ringOfDefinition ≤ Bplus)
 
-/-- **A morphism into an affinoid pre-adic spectrum is determined by its map of global sections**:
-for complete Hausdorff `A` and `B`, two morphisms `Spa(B, B⁺) ⟶ Spa(A, A⁺)` of pre-adic spaces
-with the same global-sections map `A → B` are equal, provided the structure presheaf of
-`Spa(B, B⁺)` is a sheaf. -/
+/-- *A morphism into an affinoid pre-adic spectrum is determined by its map of global sections*: for
+complete Hausdorff {lean}`A` and {lean}`B`, two morphisms
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` of pre-adic spaces with the
+same global-sections map $`A \to B` are equal, provided the structure presheaf of
+$`\operatorname{Spa}(B, B^+)` is a sheaf. -/
 theorem presentationLimitPreAdicSpace_hom_ext
     (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Bplus))
       (presentationLimitPresheaf P' Bplus))
@@ -75,9 +82,10 @@ theorem presentationLimitPreAdicSpace_hom_ext
     (presentationLimitPreAdicSpaceTopIso P' Bplus hBplus hP').inv.val) fun b ↦
       Iso.hom_inv_id_apply (presentationLimitPreAdicSpaceTopIso P' Bplus hBplus hP') b)).mp h
 
-/-- **The global-sections map of `Spa(φ)` is `φ`**: for complete Hausdorff `A` and `B`, pullback on
-global sections recovers a continuous ring homomorphism `φ : A → B` from the morphism
-`Spa(B, B⁺) ⟶ Spa(A, A⁺)` it induces. -/
+/-- *The global-sections map of $`\operatorname{Spa}(\varphi)` is {lean}`φ`*: for complete Hausdorff
+{lean}`A` and {lean}`B`, pullback on global sections recovers a continuous ring homomorphism
+$`\varphi : A \to B` from the morphism
+$`\operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` it induces. -/
 @[simp]
 theorem presentationLimitHomRingHom_presentationLimitPreAdicSpaceComap
     (φ : A →+* B) (hφ : Continuous φ)
@@ -133,10 +141,12 @@ theorem presentationLimitHomRingHom_presentationLimitPreAdicSpaceComap
   -- forgetting continuity of `⟨φ, hφ⟩` gives back `φ`
   rfl
 
-/-- **A morphism into an affinoid pre-adic spectrum is induced by its map of global sections**:
-for complete Hausdorff `A` and `B` and `Spa(B, B⁺)` with a sheaf as structure presheaf, a morphism
-`f : Spa(B, B⁺) ⟶ Spa(A, A⁺)` is the morphism induced by its global-sections map. The plus rings
-are preserved when `B⁺` is open and integrally closed (`presentationLimitHomRingHom_mem_plus`). -/
+/-- *A morphism into an affinoid pre-adic spectrum is induced by its map of global sections*: for
+complete Hausdorff {lean}`A` and {lean}`B` and $`\operatorname{Spa}(B, B^+)` with a sheaf as
+structure presheaf, a morphism
+$`f : \operatorname{Spa}(B, B^+) \longrightarrow \operatorname{Spa}(A, A^+)` is the morphism induced
+by its global-sections map. The plus rings are preserved when $`B^+` is open and integrally closed
+({name}`presentationLimitHomRingHom_mem_plus`). -/
 theorem presentationLimitPreAdicSpaceComap_presentationLimitHomRingHom
     (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Bplus))
       (presentationLimitPresheaf P' Bplus))

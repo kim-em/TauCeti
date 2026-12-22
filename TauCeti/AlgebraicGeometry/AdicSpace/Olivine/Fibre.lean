@@ -7,51 +7,57 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Olivine.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.ValuationSpectrum.Microbial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibres of the olivine projection
 
-Let `h : Spo(A, A⁺) → Spa(A, A⁺)` be the first projection of Gleason's olivine spectrum,
-`TauCeti.OlivineSpectrum.toSpa`. A point of a fibre `h⁻¹(z)` is either discrete or d-analytic, and
-there is at most one of each kind (`TauCeti.OlivineSpectrum.eq_of_point_eq`). A discrete point lies
-over `z` exactly when `z` is not analytic (`TauCeti.OlivineSpectrum.exists_isDiscrete_iff`). This
-file shows that, over a Huber ring, a d-analytic point lies over `z` exactly when `z` is microbial
-in Wedhorn's sense: some convex subgroup of its value group has a nontrivial archimedean quotient.
-Indeed the rank-at-most-one component of a d-analytic point is a nontrivial vertical generization
-of `z` of rank at most one, and these exist exactly over microbial points
-(`TauCeti.ValuationSpectrum.isMicrobial_iff_exists_specializes`).
+Let $`h : \operatorname{Spo}(A, A^+) \to \operatorname{Spa}(A, A^+)` be the first projection of
+Gleason's olivine spectrum, {name}`TauCeti.OlivineSpectrum.toSpa`. A point of a fibre $`h^{-1}(z)`
+is either discrete or d-analytic, and there is at most one of each kind
+({name}`TauCeti.OlivineSpectrum.eq_of_point_eq`). A discrete point lies over $`z` exactly when $`z`
+is not analytic ({name}`TauCeti.OlivineSpectrum.exists_isDiscrete_iff`). This file shows that, over
+a Huber ring, a d-analytic point lies over $`z` exactly when $`z` is microbial in Wedhorn's sense:
+some convex subgroup of its value group has a nontrivial archimedean quotient. Indeed the
+rank-at-most-one component of a d-analytic point is a nontrivial vertical generization of $`z` of
+rank at most one, and these exist exactly over microbial points
+({name}`TauCeti.ValuationSpectrum.isMicrobial_iff_exists_specializes`).
 
-Hence every fibre of `h` has one or two points, and it has two exactly over the points of
-`Spa(A, A⁺)` that are not analytic but are microbial. Over such a point the d-analytic point is
-*meromorphic*: d-analytic, but over a point that is not analytic. For example, for `𝔽_p[[u]]` with
-the discrete topology the `u`-adic point is such a point, and its fibre consists of a discrete
-point and a meromorphic one (Gleason, Example 2.8). Every point of the adic spectrum of a Tate
-ring is analytic, so there all fibres are singletons and no point is meromorphic.
+Hence every fibre of $`h` has one or two points, and it has two exactly over the points of
+$`\operatorname{Spa}(A, A^+)` that are not analytic but are microbial. Over such a point the
+d-analytic point is _meromorphic_: d-analytic, but over a point that is not analytic. For example,
+for $`\mathbb{F}_p[[u]]` with the discrete topology the $`u`-adic point is such a point, and its
+fibre consists of a discrete point and a meromorphic one (Gleason, Example 2.8). Every point of the
+adic spectrum of a Tate ring is analytic, so there all fibres are singletons and no point is
+meromorphic.
 
 ## Main definitions
 
-* `TauCeti.OlivineSpectrum.IsMeromorphic`: a d-analytic point over a point that is not analytic.
+* {forward}`TauCeti.OlivineSpectrum.IsMeromorphic`: a d-analytic point over a point that is not
+  analytic.
 
 ## Main results
 
-* `TauCeti.OlivineSpectrum.isMicrobial_of_not_isDiscrete`: a d-analytic point lies over a
+* {forward}`TauCeti.OlivineSpectrum.isMicrobial_of_not_isDiscrete`: a d-analytic point lies over a
   microbial point.
-* `TauCeti.OlivineSpectrum.exists_not_isDiscrete_iff`: over a Huber ring, a d-analytic point lies
-  over `z` exactly when `z` is microbial.
-* `TauCeti.OlivineSpectrum.encard_preimage_toSpa_le_two`: a fibre of the projection has at most
-  two points.
-* `TauCeti.OlivineSpectrum.encard_preimage_toSpa_eq_two_iff`: over a Huber ring, a fibre has two
-  points exactly over a point that is not analytic but is microbial.
-* `TauCeti.OlivineSpectrum.encard_preimage_toSpa_eq_one_iff`: over a Huber ring, every other fibre
-  has exactly one point.
-* `TauCeti.OlivineSpectrum.exists_isMeromorphic_iff`: over a Huber ring, a meromorphic point lies
-  over `z` exactly when `z` is not analytic but is microbial.
+* {forward}`TauCeti.OlivineSpectrum.exists_not_isDiscrete_iff`: over a Huber ring, a d-analytic
+  point lies over $`z` exactly when $`z` is microbial.
+* {forward}`TauCeti.OlivineSpectrum.encard_preimage_toSpa_le_two`: a fibre of the projection has at
+  most two points.
+* {forward}`TauCeti.OlivineSpectrum.encard_preimage_toSpa_eq_two_iff`: over a Huber ring, a fibre
+  has two points exactly over a point that is not analytic but is microbial.
+* {forward}`TauCeti.OlivineSpectrum.encard_preimage_toSpa_eq_one_iff`: over a Huber ring, every
+  other fibre has exactly one point.
+* {forward}`TauCeti.OlivineSpectrum.exists_isMeromorphic_iff`: over a Huber ring, a meromorphic
+  point lies over $`z` exactly when $`z` is not analytic but is microbial.
 
 ## References
 
-* I. Gleason, *Specialization maps for Scholze's category of diamonds*, arXiv:2012.05483,
+* I. Gleason, _Specialization maps for Scholze's category of diamonds_, arXiv:2012.05483,
   §2.1–2.2, Definitions 2.1, 2.2 and 2.4, Remark 2.3 and Example 2.8.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Definition 5.46(v).
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Definition 5.46(v).
 -/
 
 public section
@@ -62,14 +68,14 @@ open ValuationSpectrum Huber
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] {Aplus : Subring A}
 
-/-- **A d-analytic point lies over a microbial point.** Its rank-at-most-one component is a
+/-- *A d-analytic point lies over a microbial point.* Its rank-at-most-one component is a
 nontrivial vertical generization of rank at most one. -/
 theorem isMicrobial_of_not_isDiscrete {x : OlivineSpectrum Aplus} (hx : ¬ x.IsDiscrete) :
     x.point.valuation.IsMicrobial :=
   isMicrobial_iff_exists_specializes.mpr ⟨x.generization, x.generization_specializes,
     x.supp_generization, x.isRankLeOne_generization, (isDiscrete_iff x).not.mp hx⟩
 
-/-- **The points of a fibre are determined by discreteness.** -/
+/-- *The points of a fibre are determined by discreteness.* -/
 theorem injOn_isDiscrete_preimage_toSpa (z : spa Aplus) :
     Set.InjOn IsDiscrete (toSpa ⁻¹' {z} : Set (OlivineSpectrum Aplus)) := fun x hx y hy hxy ↦
   eq_of_point_eq (by
@@ -77,7 +83,7 @@ theorem injOn_isDiscrete_preimage_toSpa (z : spa Aplus) :
       Set.mem_singleton_iff.mp (Set.mem_preimage.mp hy)])
     (Iff.of_eq hxy)
 
-/-- **A fibre of the projection has at most two points**: at most one discrete and at most one
+/-- *A fibre of the projection has at most two points*: at most one discrete and at most one
 d-analytic point. -/
 theorem encard_preimage_toSpa_le_two (z : spa Aplus) :
     (toSpa ⁻¹' {z} : Set (OlivineSpectrum Aplus)).encard ≤ 2 := by
@@ -88,7 +94,7 @@ section Huber
 
 variable [IsTopologicalRing A] [IsHuberRing A]
 
-/-- **D-analytic points lie exactly over the microbial points** of the adic spectrum of a Huber
+/-- *D-analytic points lie exactly over the microbial points* of the adic spectrum of a Huber
 ring. -/
 theorem exists_not_isDiscrete_iff (z : spa Aplus) :
     (∃ x : OlivineSpectrum Aplus, x.toSpa = z ∧ ¬ x.IsDiscrete) ↔ z.val.valuation.IsMicrobial := by
@@ -98,9 +104,9 @@ theorem exists_not_isDiscrete_iff (z : spa Aplus) :
     exact isMicrobial_of_not_isDiscrete hx
   · exact exists_not_isDiscrete_of_isMicrobial z
 
-/-- **A fibre has two points exactly over the discrete microbial points.** Over a Huber ring, the
-fibre of the projection over `z` has two points exactly when `z` is not analytic but is microbial:
-then it consists of the discrete point and a d-analytic point. -/
+/-- *A fibre has two points exactly over the discrete microbial points.* Over a Huber ring, the
+fibre of the projection over {lean}`z` has two points exactly when {lean}`z` is not analytic but is
+microbial: then it consists of the discrete point and a d-analytic point. -/
 theorem encard_preimage_toSpa_eq_two_iff (z : spa Aplus) :
     (toSpa ⁻¹' {z} : Set (OlivineSpectrum Aplus)).encard = 2 ↔
       ¬ IsAnalyticPoint z.val ∧ z.val.valuation.IsMicrobial := by
@@ -128,8 +134,8 @@ theorem encard_preimage_toSpa_eq_two_iff (z : spa Aplus) :
     · exact Or.inl (injOn_isDiscrete_preimage_toSpa z hw hx (by simp [hwd, hxd]))
     · exact Or.inr (injOn_isDiscrete_preimage_toSpa z hw hy (by simp [hwd, hyd]))
 
-/-- **Every other fibre is a single point.** Over a Huber ring, the fibre of the projection over
-`z` has exactly one point when `z` is analytic or not microbial. -/
+/-- *Every other fibre is a single point.* Over a Huber ring, the fibre of the projection over
+{lean}`z` has exactly one point when {lean}`z` is analytic or not microbial. -/
 theorem encard_preimage_toSpa_eq_one_iff (z : spa Aplus) :
     (toSpa ⁻¹' {z} : Set (OlivineSpectrum Aplus)).encard = 1 ↔
       IsAnalyticPoint z.val ∨ ¬ z.val.valuation.IsMicrobial := by
@@ -150,8 +156,8 @@ end Huber
 
 /-! ### Meromorphic points -/
 
-/-- A point of the olivine spectrum is *meromorphic* when it is d-analytic but its image in
-`Spa(A, A⁺)` is not analytic. -/
+/-- A point of the olivine spectrum is _meromorphic_ when it is d-analytic but its image in
+$`\operatorname{Spa}(A, A^+)` is not analytic. -/
 def IsMeromorphic (x : OlivineSpectrum Aplus) : Prop :=
   ¬ x.IsDiscrete ∧ ¬ IsAnalyticPoint x.point
 
@@ -164,7 +170,7 @@ theorem IsMeromorphic.isMicrobial {x : OlivineSpectrum Aplus} (hx : x.IsMeromorp
     x.point.valuation.IsMicrobial :=
   isMicrobial_of_not_isDiscrete hx.1
 
-/-- **Meromorphic points lie exactly over the discrete microbial points** of the adic spectrum of
+/-- *Meromorphic points lie exactly over the discrete microbial points* of the adic spectrum of
 a Huber ring, which are the points with a two-point fibre. -/
 theorem exists_isMeromorphic_iff [IsTopologicalRing A] [IsHuberRing A] (z : spa Aplus) :
     (∃ x : OlivineSpectrum Aplus, x.toSpa = z ∧ x.IsMeromorphic) ↔

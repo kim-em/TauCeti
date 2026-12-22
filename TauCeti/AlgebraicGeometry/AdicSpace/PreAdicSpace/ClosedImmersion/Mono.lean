@@ -8,42 +8,46 @@ module
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Adic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.ClosedImmersion.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed immersions are monomorphisms
 
-Let `(A, A⁺)` be a Huber pair and `J ⊆ A` an ideal. Over a rational open `R(T/s)` of
-`Spa(A, A⁺)`, the coordinate ring of its preimage in `Spa(A ⧸ J, (A ⧸ J)⁺)` is the quotient
-`(A ⧸ J)⟨q(T)/q(s)⟩` of `A⟨T/s⟩`
-(`TauCeti.Huber.PairOfDefinition.Presentation.mapHom_quotientMk_surjective`). Since the rational
-opens of `Spa(A ⧸ J, (A ⧸ J)⁺)` of this form are a basis, every germ of the structure presheaf
-of `Spa(A ⧸ J, (A ⧸ J)⁺)` comes from a germ of that of `Spa(A, A⁺)`: the stalk maps of the
-quotient morphism are surjective. A closed immersion is locally on the target a quotient
-morphism, so its stalk maps are surjective as well.
+Let $`(A, A^+)` be a Huber pair and $`J \subseteq A` an ideal. Over a rational open $`R(T/s)` of
+$`\operatorname{Spa}(A, A^+)`, the coordinate ring of its preimage in
+$`\operatorname{Spa}(A / J, (A / J)^+)` is the quotient $`(A / J)\langle q(T)/q(s)\rangle` of
+$`A\langle T/s\rangle`
+({name}`TauCeti.Huber.PairOfDefinition.Presentation.mapHom_quotientMk_surjective`). Since the
+rational opens of $`\operatorname{Spa}(A / J, (A / J)^+)` of this form are a basis, every germ of
+the structure presheaf of $`\operatorname{Spa}(A / J, (A / J)^+)` comes from a germ of that of
+$`\operatorname{Spa}(A, A^+)`: the stalk maps of the quotient morphism are surjective. A closed
+immersion is locally on the target a quotient morphism, so its stalk maps are surjective as well.
 
 A morphism of sheafed spaces which is injective on points and has surjective stalk maps is a
-monomorphism (Mathlib's `AlgebraicGeometry.SheafedSpace.mono_of_base_injective_of_stalk_epi`), as
-two morphisms into its source with the same composite agree on points and on stalks, and sections
-of a sheaf are determined by their germs. So closed immersions are
-monomorphisms among sheafy pre-adic spaces and among adic spaces. This is the uniqueness half of
-the universal property of a closed immersion: a morphism into the target factors through it in at
-most one way. For affinoid sources and morphisms induced by morphisms of Huber pairs killing `J`,
-the factorisation exists by
-`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_quotientLift_comp_quotientComap`.
+monomorphism (Mathlib's {name}`AlgebraicGeometry.SheafedSpace.mono_of_base_injective_of_stalk_epi`),
+as two morphisms into its source with the same composite agree on points and on stalks, and sections
+of a sheaf are determined by their germs. So closed immersions are monomorphisms among sheafy
+pre-adic spaces and among adic spaces. This is the uniqueness half of the universal property of a
+closed immersion: a morphism into the target factors through it in at most one way. For affinoid
+sources and morphisms induced by morphisms of Huber pairs killing $`J`, the factorisation exists by
+{name}`TauCeti.ValuationSpectrum.presentationLimitPreAdicSpaceComap_quotientLift_comp_quotientComap`.
 
 ## Main results
 
-* `TauCeti.ValuationSpectrum.stalkMap_presentationLimitPreAdicSpaceQuotientComap_surjective`: the
-  stalk maps of the quotient morphism `Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)` are surjective.
-* `TauCeti.PreAdicSpace.IsClosedImmersion.stalkMap_surjective`: the stalk maps of a closed
+* {forward}`TauCeti.ValuationSpectrum.stalkMap_presentationLimitPreAdicSpaceQuotientComap_surjective`:
+  the stalk maps of the quotient morphism
+  $`\operatorname{Spa}(A / J, (A / J)^+) \to \operatorname{Spa}(A, A^+)` are surjective.
+* {forward}`TauCeti.PreAdicSpace.IsClosedImmersion.stalkMap_surjective`: the stalk maps of a closed
   immersion are surjective.
-* `TauCeti.SheafyPreAdicSpace.mono_of_isClosedImmersion` and
-  `TauCeti.AdicSpace.mono_of_isClosedImmersion`: closed immersions are monomorphisms in the
+* {forward}`TauCeti.SheafyPreAdicSpace.mono_of_isClosedImmersion` and
+  {forward}`TauCeti.AdicSpace.mono_of_isClosedImmersion`: closed immersions are monomorphisms in the
   categories of sheafy pre-adic spaces and of adic spaces.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Proposition 7.38 and §8.1.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Proposition 7.38 and §8.1.
 -/
 
 public section
@@ -61,9 +65,11 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
   (hsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa (S.quotient J).plus))
     (presentationLimitPresheaf (P.quotient J) (S.quotient J).plus))
 
-/-- **The stalk maps of the quotient morphism `Spa(A ⧸ J, (A ⧸ J)⁺) ⟶ Spa(A, A⁺)` are
-surjective**: every germ at `x` is the germ of an element of `(A ⧸ J)⟨q(T)/q(s)⟩` for a rational
-neighbourhood `R(T/s)` of the image of `x`, and such elements lift to `A⟨T/s⟩`. -/
+/-- *The stalk maps of the quotient morphism
+$`\operatorname{Spa}(A / J, (A / J)^+) \to \operatorname{Spa}(A, A^+)` are surjective*: every germ
+at {lean}`x` is the germ of an element of $`(A / J)\langle q(T)/q(s)\rangle` for a rational
+neighbourhood $`R(T/s)` of the image of {lean}`x`, and such elements lift to $`A\langle T/s\rangle`.
+-/
 theorem stalkMap_presentationLimitPreAdicSpaceQuotientComap_surjective
     (x : presentationLimitPreAdicSpace (P.quotient J) (S.quotient J).plus
       (S.quotient J).isRingOfIntegralElements.isPowerBounded_of_mem
@@ -135,7 +141,7 @@ universe u
 
 variable {X Y : PreAdicSpace.{u}}
 
-/-- **The stalk maps of a closed immersion are surjective**: around each point of the target, the
+/-- *The stalk maps of a closed immersion are surjective*: around each point of the target, the
 closed immersion is a quotient morphism up to isomorphisms and restrictions to opens, all of which
 have bijective stalk maps. -/
 theorem IsClosedImmersion.stalkMap_surjective {f : X ⟶ Y} (hf : IsClosedImmersion f) (x : X) :
@@ -166,7 +172,7 @@ open PreAdicSpace
 
 universe u
 
-/-- **Closed immersions of sheafy pre-adic spaces are monomorphisms**: a closed immersion is
+/-- *Closed immersions of sheafy pre-adic spaces are monomorphisms*: a closed immersion is
 injective on points and has surjective stalk maps, so it is a monomorphism of the underlying
 sheafed spaces of rings, to which morphisms of sheafy pre-adic spaces are faithfully sent. -/
 theorem SheafyPreAdicSpace.mono_of_isClosedImmersion {X Y : SheafyPreAdicSpace.{u}} (f : X ⟶ Y)
@@ -180,7 +186,7 @@ theorem SheafyPreAdicSpace.mono_of_isClosedImmersion {X Y : SheafyPreAdicSpace.{
         (Hom.stalkMap_def f.hom x ▸ hf.stalkMap_surjective x)
   forgetToRingSheafedSpace.mono_of_mono_map this
 
-/-- **Closed immersions of adic spaces are monomorphisms**: a morphism into an adic space factors
+/-- *Closed immersions of adic spaces are monomorphisms*: a morphism into an adic space factors
 through a closed immersion in at most one way. -/
 theorem AdicSpace.mono_of_isClosedImmersion {X Y : AdicSpace.{u}} (f : X ⟶ Y)
     (hf : IsClosedImmersion f.hom) : Mono f :=

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Module.Torsion.TateModule
 public import TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic
 public import Mathlib.FieldTheory.SeparableClosure
 
+set_option doc.verso true
+
 /-!
 # The Tate module of an abelian variety over a field
 
@@ -19,7 +21,7 @@ inverse limit.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (2022), Remark 8.4.
+* J. S. Milne, _Abelian Varieties_ (2022), Remark 8.4.
 -/
 
 public section
@@ -38,8 +40,8 @@ field. -/
 noncomputable abbrev geometricPoints (A : AbelianVariety K) :=
   Additive (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K (SeparableClosure K)))) ⟶ A.toOver)
 
-/-- The integral `ℓ`-adic Tate module, formed from the `ℓ`-power torsion in the points of `A`
-over the separable closure. -/
+/-- The integral {lean}`ℓ`-adic Tate module, formed from the {lean}`ℓ`-power torsion in the points
+of {lean}`A` over the separable closure. -/
 noncomputable abbrev tateModule (A : AbelianVariety K) (ℓ : ℕ) :=
   TateModule ℓ A.geometricPoints
 
@@ -52,7 +54,7 @@ noncomputable def tateMap (f : A ⟶ B) :
     A.tateModule ℓ →ₗ[ℤ_[ℓ]] B.tateModule ℓ :=
   TateModule.mapLinearMap (IsMonHom.monoidHom (Hom.toOverHom f) _).toAdditive
 
-/-- On the `n`-th torsion level, the Tate map is postcomposition with the homomorphism. -/
+/-- On the {lean}`n`-th torsion level, the Tate map is postcomposition with the homomorphism. -/
 @[simp]
 theorem coe_proj_tateMap (f : A ⟶ B) (x : A.tateModule ℓ) (n : ℕ) :
     (TateModule.proj n (tateMap ℓ f x) : B.geometricPoints).toMul =
@@ -154,7 +156,8 @@ theorem tateMap_zpow (f : A ⟶ B) (m : ℤ) :
   simpa only [tateMapAddMonoidHom_apply, toMul_zsmul, toMul_ofMul] using
     map_zsmul (tateMapAddMonoidHom (A := A) (B := B) ℓ) m (Additive.ofMul f)
 
-/-- Multiplication by `n` on an abelian variety acts on its Tate module as multiplication by `n`. -/
+/-- Multiplication by {lean}`n` on an abelian variety acts on its Tate module as multiplication by
+{lean}`n`. -/
 @[simp]
 theorem tateMap_mulBy (A : AbelianVariety K) (n : ℤ) :
     tateMap ℓ (mulBy A n) = n • LinearMap.id := by
