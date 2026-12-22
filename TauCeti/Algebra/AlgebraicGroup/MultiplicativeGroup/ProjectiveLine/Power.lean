@@ -8,27 +8,29 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.ProjectiveLine.Basic
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.ProjectiveOrbit
 
+set_option doc.verso true
+
 /-!
 # Power-twisted scaling has the same projective orbits
 
-Restricting a representation of the multiplicative group along `t ↦ tⁿ`, for `n > 0`,
+Restricting a representation of the multiplicative group along $`t \mapsto t^n`, for $`n > 0`,
 preserves the full images of its projective orbit morphisms. The power morphism is
 surjective on spectra by integrality and lying over; surjectivity on rational points
 is neither assumed nor needed.
 
-For the scaling representation on two coordinates this gives `t • [u : v] = [tⁿ u : v]`.
-Its orbit of `[1 : 1]` is the complement of the two coordinate points, with those two
-points as its boundary. In characteristic `p`, take `n = p`: the orbit is unchanged even
+For the scaling representation on two coordinates this gives $`t \cdot [u : v] = [t^n u : v]`.
+Its orbit of $`[1 : 1]` is the complement of the two coordinate points, with those two
+points as its boundary. In characteristic $`p`, take $`n = p`: the orbit is unchanged even
 though the orbit map can be inseparable. These are statements about all scheme points,
 not just closed or rational points. No smoothness assertion about stabilizers follows.
 
-The restriction uses the existing `Comodule.Corestrict` construction rather than a
-second diagonal representation.
+The restriction uses the existing {name (full := TauCeti.Comodule.Corestrict)}`Comodule.Corestrict`
+construction rather than a second diagonal representation.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f and §12.c.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §§1.8 and 6.7.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f and §12.c.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §§1.8 and 6.7.
 -/
 
 public section
@@ -43,8 +45,8 @@ variable (R : Type u) [CommRing R]
 
 attribute [local instance] scalingComodule
 
-/-- The restriction of the standard scaling representation along `t ↦ tⁿ` acts by
-`(u, v) ↦ (tⁿ u, v)`. This formula also includes the trivial action at `n = 0`. -/
+/-- The restriction of the standard scaling representation along $`t \mapsto t^n` acts by
+$`(u, v) \mapsto (t^n u, v)`. This formula also includes the trivial action at $`n = 0`. -/
 theorem basePointsRepresentation_corestrict_power (n : ℕ) (t : Rˣ) (v : Fin 2 → R) :
     (letI : Comodule R R[T;T⁻¹] (Fin 2 → R) := Corestrict
         (AddMonoidAlgebra.mapDomainBialgHom R (AddMonoidHom.mulRight (n : ℤ))).toCoalgHom
@@ -67,8 +69,8 @@ section Field
 
 variable (k : Type u) [Field k] {n : ℕ}
 
-/-- Under `t • [u : v] = [tⁿ u : v]`, for `n > 0`, the orbit of `[1 : 1]` is exactly
-the complement of the two coordinate points. This includes `n = p` in characteristic `p`. -/
+/-- Under $`t \cdot [u : v] = [t^n u : v]`, for $`n > 0`, the orbit of $`[1 : 1]` is exactly
+the complement of the two coordinate points. This includes $`n = p` in characteristic $`p`. -/
 theorem range_projectiveOrbitMap_one_corestrict_power (hn : 0 < n) :
     (letI : Comodule k k[T;T⁻¹] (Fin 2 → k) := Corestrict
         (AddMonoidAlgebra.mapDomainBialgHom k (AddMonoidHom.mulRight (n : ℤ))).toCoalgHom

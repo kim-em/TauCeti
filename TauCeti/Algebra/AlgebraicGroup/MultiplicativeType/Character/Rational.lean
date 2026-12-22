@@ -8,41 +8,46 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Character.SeparableDescent
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.CharacterLattice
 public import TauCeti.Algebra.Bialgebra.GroupLike.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational characters and split groups of multiplicative type
 
-A character of an affine group `G` over a field `k` that is defined over `k` is a group-like
-element of the coordinate algebra `O(G)`. Extending scalars sends it to a geometric character,
-a group-like element of `AlgebraicClosure k ⊗[k] O(G)`, fixed by the absolute Galois group. For
-a group of multiplicative type the converse holds over every field: a Galois-fixed geometric
-character is defined over `k`, so the characters over `k` are exactly the Galois-fixed geometric
-characters.
+A character of an affine group $`G` over a field $`k` that is defined over $`k` is a group-like
+element of the coordinate algebra $`O(G)`. Extending scalars sends it to a geometric character, a
+group-like element of $`\operatorname{AlgebraicClosure}(k) \otimes_k O(G)`, fixed by the absolute
+Galois group. For a group of multiplicative type the converse holds over every field: a Galois-fixed
+geometric character is defined over $`k`, so the characters over $`k` are exactly the Galois-fixed
+geometric characters.
 
-Consequently a group of multiplicative type is diagonalizable over `k` exactly when the absolute
+Consequently a group of multiplicative type is diagonalizable over $`k` exactly when the absolute
 Galois group acts trivially on its geometric characters. The corresponding criteria for split tori
-are in `TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.Rational`.
+are in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.Rational`.
 
-No perfectness of `k` is assumed. A fixed geometric character `χ` determines the equivariant map
-from the characters of the diagonalizable group `D(⟨χ⟩)` sending the tautological character to
-`χ`; descent of character maps between groups of multiplicative type over an arbitrary field
-(`existsUnique_geometricCharacterMap_eq_of_multiplicativeType`) produces a Hopf morphism
-`k[⟨χ⟩] → O(G)`, and the image of the tautological monomial is a character over `k` extending
-to `χ`.
+No perfectness of $`k` is assumed. A fixed geometric character $`\chi` determines the equivariant
+map from the characters of the diagonalizable group $`D(\langle\chi\rangle)` sending the
+tautological character to $`\chi`; descent of character maps between groups of multiplicative type
+over an arbitrary field
+({name (full := TauCeti.multiplicativeTypeCommHopfAlgProperty.existsUnique_geometricCharacterMap_eq_of_multiplicativeType)}`existsUnique_geometricCharacterMap_eq_of_multiplicativeType`)
+produces a Hopf morphism $`k[\langle\chi\rangle] \to O(G)`, and the image of the tautological
+monomial is a character over $`k` extending to $`\chi`.
 
 ## Main declarations
 
-* `TauCeti.multiplicativeTypeCommHopfAlgProperty.exists_groupLikeBaseChange_eq_iff`: a geometric
-  character of a group of multiplicative type is defined over `k` exactly when it is Galois-fixed.
-* `TauCeti.multiplicativeTypeCommHopfAlgProperty.groupLikeEquivFixedPoints`: the characters over
-  `k` are isomorphic to the Galois-fixed geometric characters.
-* `TauCeti.multiplicativeTypeCommHopfAlgProperty.groupLikeSpannedProperty_iff_forall_smul_eq`: a
-  group of multiplicative type is diagonalizable exactly when the Galois action on its geometric
+* {forward}`TauCeti.multiplicativeTypeCommHopfAlgProperty.exists_groupLikeBaseChange_eq_iff`: a
+  geometric character of a group of multiplicative type is defined over $`k` exactly when it is
+  Galois-fixed.
+* {forward}`TauCeti.multiplicativeTypeCommHopfAlgProperty.groupLikeEquivFixedPoints`: the characters
+  over $`k` are isomorphic to the Galois-fixed geometric characters.
+* {forward}`TauCeti.multiplicativeTypeCommHopfAlgProperty.groupLikeSpannedProperty_iff_forall_smul_eq`:
+  a group of multiplicative type is diagonalizable exactly when the Galois action on its geometric
   characters is trivial.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.g, Theorem 12.23 and Corollary 12.24.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.g, Theorem 12.23 and Corollary 12.24.
 -/
 
 public section
@@ -58,8 +63,8 @@ namespace multiplicativeTypeCommHopfAlgProperty
 
 variable {k : Type u} [Field k] {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **A Galois-fixed geometric character of a group of multiplicative type is defined over the
-ground field.** No perfectness of `k` is needed. -/
+/-- *A Galois-fixed geometric character of a group of multiplicative type is defined over the
+ground field.* No perfectness of {lean}`k` is needed. -/
 theorem exists_groupLikeBaseChange_eq_of_forall_smul_eq
     (hH : multiplicativeTypeCommHopfAlgProperty k H)
     {χ : CommHopfAlgCat.geometricCharacterGroup H.obj}
@@ -89,8 +94,8 @@ theorem exists_groupLikeBaseChange_eq_of_forall_smul_eq
   rw [← CommHopfAlgCat.geometricCharacterMap_groupLikeBaseChange, hφ, hx₀]
   simp [f]
 
-/-- **Characters over the ground field are the Galois-fixed geometric characters.** A geometric
-character of a group of multiplicative type is the scalar extension of a character over `k`
+/-- *Characters over the ground field are the Galois-fixed geometric characters.* A geometric
+character of a group of multiplicative type is the scalar extension of a character over {lean}`k`
 exactly when it is fixed by the absolute Galois group. -/
 theorem exists_groupLikeBaseChange_eq_iff (hH : multiplicativeTypeCommHopfAlgProperty k H)
     (χ : CommHopfAlgCat.geometricCharacterGroup H.obj) :
@@ -116,7 +121,7 @@ noncomputable def groupLikeEquivFixedPoints (hH : multiplicativeTypeCommHopfAlgP
       let ⟨g, hg⟩ := hH.exists_groupLikeBaseChange_eq_of_forall_smul_eq χ.property
       ⟨g, Subtype.ext hg⟩⟩
 
-/-- The identification of characters over `k` with Galois-fixed geometric characters is scalar
+/-- The identification of characters over {lean}`k` with Galois-fixed geometric characters is scalar
 extension. -/
 @[simp]
 theorem coe_groupLikeEquivFixedPoints_apply (hH : multiplicativeTypeCommHopfAlgProperty k H)
@@ -126,8 +131,8 @@ theorem coe_groupLikeEquivFixedPoints_apply (hH : multiplicativeTypeCommHopfAlgP
   rw [groupLikeEquivFixedPoints]
   rfl
 
-/-- The inverse of `groupLikeEquivFixedPoints` descends a Galois-fixed geometric character to the
-character over `k` whose scalar extension it is. -/
+/-- The inverse of {name}`groupLikeEquivFixedPoints` descends a Galois-fixed geometric character to
+the character over {lean}`k` whose scalar extension it is. -/
 @[simp]
 theorem groupLikeBaseChange_groupLikeEquivFixedPoints_symm
     (hH : multiplicativeTypeCommHopfAlgProperty k H)
@@ -137,8 +142,8 @@ theorem groupLikeBaseChange_groupLikeEquivFixedPoints_symm
       (χ : CommHopfAlgCat.geometricCharacterGroup H.obj) := by
   rw [← hH.coe_groupLikeEquivFixedPoints_apply, MulEquiv.apply_symm_apply]
 
-/-- **A group of multiplicative type is diagonalizable exactly when the absolute Galois group
-acts trivially on its geometric characters.** This holds over every field. -/
+/-- *A group of multiplicative type is diagonalizable exactly when the absolute Galois group
+acts trivially on its geometric characters.* This holds over every field. -/
 theorem groupLikeSpannedProperty_iff_forall_smul_eq
     (hH : multiplicativeTypeCommHopfAlgProperty k H) :
     DiagonalizableGroup.groupLikeSpannedProperty k H ↔

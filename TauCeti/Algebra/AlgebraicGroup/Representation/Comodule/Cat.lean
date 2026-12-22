@@ -6,27 +6,31 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of point representations
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`. This file bundles natural
-actions of the affine group represented by `H` into a category. Morphisms are linear maps whose
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`. This file bundles natural
+actions of the affine group represented by $`H` into a category. Morphisms are linear maps whose
 scalar extensions intertwine every algebra-valued point action.
 
 The objects and the value-algebra category used by their actions live in the maximum universe of
-`R`, `H`, and the underlying module. In particular, morphisms here relate representations whose
+$`R`, $`H`, and the underlying module. In particular, morphisms here relate representations whose
 underlying modules lie in the same universe.
 
 ## Main declarations
 
-* `TauCeti.PointRepresentationCat`: the category of natural point representations.
-* `TauCeti.PointRepresentationCat.Hom`: equivariant linear maps between point representations.
+* {forward}`TauCeti.PointRepresentationCat`: the category of natural point representations.
+* {forward}`TauCeti.PointRepresentationCat.Hom`: equivariant linear maps between point
+  representations.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter VIII, §§2, 4, and 6.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4(a), Remark 4.1.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter VIII, §§2, 4, and 6.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4(a), Remark 4.1.
 -/
 
 public section
@@ -40,10 +44,10 @@ universe u v w
 variable (R : Type u) [CommRing R]
 variable (H : Type v) [CommRing H] [HopfAlgebra R H]
 
-/-- The category of natural point representations of the affine group represented by `H`.
+/-- The category of natural point representations of the affine group represented by {lean}`H`.
 
-An object is an `R`-module together with a natural action of the represented point groups on all
-of its scalar extensions. -/
+An object is an {lean}`R`-module together with a natural action of the represented point groups on
+all of its scalar extensions. -/
 structure PointRepresentationCat extends SemimoduleCat.{w} R where
   /-- The natural point action on the underlying module. -/
   representation : HopfAlgebra.PointRepresentation (R := R) (H := H) (V := carrier)
@@ -63,7 +67,7 @@ instance (V : PointRepresentationCat.{u, v, w} R H) : Module R V :=
 instance (V : PointRepresentationCat.{u, v, w} R H) : AddCommGroup V :=
   Module.addCommMonoidToAddCommGroup R
 
-/-- Bundle a natural point representation on an `R`-module. -/
+/-- Bundle a natural point representation on an {lean}`R`-module. -/
 abbrev of (V : Type w) [AddCommMonoid V] [Module R V]
     (Theta : HopfAlgebra.PointRepresentation (R := R) (H := H) (V := V)) :
     PointRepresentationCat.{u, v, w} R H where
@@ -71,7 +75,7 @@ abbrev of (V : Type w) [AddCommMonoid V] [Module R V]
   representation := Theta
 
 /-- A morphism of point representations is a linear map whose scalar extensions intertwine every
-algebra-valued point action in `CommAlgCat.{max u v w} R`. -/
+algebra-valued point action in {lean}`CommAlgCat.{max u v w} R`. -/
 structure Hom (V W : PointRepresentationCat.{u, v, w} R H) where
   /-- The underlying linear map. -/
   toLinearMap : V →ₗ[R] W
@@ -128,7 +132,8 @@ instance {V W : PointRepresentationCat.{u, v, w} R H} : FunLike (Hom R H V W) V 
   coe_injective _ _ h :=
     Hom.ext R H <| LinearMap.ext fun v ↦ congrFun h v
 
-/-- `PointRepresentationCat` is concrete, with concrete morphisms the equivariant linear maps. -/
+/-- {name}`PointRepresentationCat` is concrete, with concrete morphisms the equivariant linear maps.
+-/
 instance concreteCategory :
     ConcreteCategory (PointRepresentationCat.{u, v, w} R H) (Hom R H) where
   hom f := f

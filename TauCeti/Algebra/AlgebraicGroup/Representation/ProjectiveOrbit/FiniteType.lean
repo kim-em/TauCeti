@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Constructibility of projective orbit images
 
@@ -22,13 +24,15 @@ including nonclosed points; it is not merely the orbit of the base-field-valued 
 No smoothness, reducedness, or characteristic assumption is made. Local closedness and
 identification with a homogeneous quotient are separate assertions.
 
-The construction combines `Comodule.projectiveOrbitMap`, the structural morphism
-`SymmetricAlgebra.projToSpec`, and Mathlib's scheme-theoretic Chevalley theorem
-`Scheme.Hom.isConstructible_image`.
+The construction combines
+{name (full := TauCeti.Comodule.projectiveOrbitMap)}`Comodule.projectiveOrbitMap`, the structural
+morphism {name (full := TauCeti.SymmetricAlgebra.projToSpec)}`SymmetricAlgebra.projToSpec`, and
+Mathlib's scheme-theoretic Chevalley theorem
+{name (full := AlgebraicGeometry.Scheme.Hom.isConstructible_image)}`Scheme.Hom.isConstructible_image`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
 -/
 
 public section

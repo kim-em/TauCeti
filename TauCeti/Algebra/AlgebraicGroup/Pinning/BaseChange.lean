@@ -8,70 +8,79 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Pinning.Isomorphism
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of pinnings
 
-Let `P` be a pinning (`TauCeti.Pinning`) of a smooth affine group `G = Spec H` over a ring `R`
-with connected spectrum, and let `R → S` be an injective map to a ring with connected spectrum.
-This file constructs the base-changed pinning `P.baseChange S` of `G_S = Spec (S ⊗[R] H)`:
+Let $`P` be a pinning ({name}`TauCeti.Pinning`) of a smooth affine group
+$`G = \operatorname{Spec} H` over a ring $`R` with connected spectrum, and let $`R \to S` be an
+injective map to a ring with connected spectrum. This file constructs the base-changed pinning
+$`P_S` ({forward}`TauCeti.Pinning.baseChange`) of $`G_S = \operatorname{Spec} (S \otimes_{R} H)`:
 
-* its split maximal torus is the base change of the torus of `P`
-  (`TauCeti.SplitMaximalTorus.baseChange`);
-* its Borel subgroup is the base change of the Borel subgroup of `P`
-  (`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal`, a Borel by
-  `TauCeti.HopfIdeal.IsBorelOver.baseChange`);
-* its simple roots are those of `P`, and its root vector at a simple root `α` is the scalar
-  extension `1 ⊗ X_α` of the root vector `X_α` of `P`, read in the Lie algebra of `G_S` through
-  `Derivation.cotangentDualBaseChangeEquiv`.
+* its split maximal torus is the base change of the torus of $`P`
+  ({name}`TauCeti.SplitMaximalTorus.baseChange`);
+* its Borel subgroup is the base change of the Borel subgroup of $`P`
+  ({name}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal`, a Borel by
+  {name}`TauCeti.HopfIdeal.IsBorelOver.baseChange`);
+* its simple roots are those of $`P`, and its root vector at a simple root $`\alpha` is the scalar
+  extension $`1 \otimes X_{\alpha}` of the root vector $`X_{\alpha}` of $`P`, read in the Lie
+  algebra of $`G_S` through {name}`Derivation.cotangentDualBaseChangeEquiv`.
 
-The substance is that base change does not change the simple roots. The simple roots are not
-part of the data of a pinning but are read off from the torus and the Borel subgroup: they are
-the positive roots, the nontrivial adjoint weights whose root space lies in the Lie algebra of the
-Borel subgroup, which are not sums of two positive roots. Each root space is a direct summand of
-the Lie algebra, which is projective, so along an injective map `R → S` it vanishes after base
-change only if it vanishes (`Derivation.nontrivialAdjointWeights_baseChange`); and a tangent
-vector `x` lies in the Lie algebra of the Borel subgroup exactly when `1 ⊗ x` lies in the Lie
-algebra of its base change (`TauCeti.CommHopfAlgCat` lemma
-`cotangentDualBaseChangeEquiv_one_tmul_mem_lieSubalgebra_baseChangeHopfIdeal_iff`).
-Injectivity of `R → S`, as the class `FaithfulSMul R S`, holds for every faithfully flat map
-(`Module.FaithfullyFlat.faithfulSMul`), in particular every field extension, and for the map from
-`ℤ` to a ring of characteristic zero, which is how a pinning of a Chevalley group over `ℤ` gives a
-pinning over a field of characteristic zero.
+The substance is that base change does not change the simple roots. The simple roots are not part of
+the data of a pinning but are read off from the torus and the Borel subgroup: they are the positive
+roots, the nontrivial adjoint weights whose root space lies in the Lie algebra of the Borel
+subgroup, which are not sums of two positive roots. Each root space is a direct summand of the Lie
+algebra, which is projective, so along an injective map $`R \to S` it vanishes after base change
+only if it vanishes ({name}`Derivation.nontrivialAdjointWeights_baseChange`); and a tangent vector
+$`x` lies in the Lie algebra of the Borel subgroup exactly when $`1 \otimes x` lies in the Lie
+algebra of its base change (lemma
+{name (full := TauCeti.CommHopfAlgCat.cotangentDualBaseChangeEquiv_one_tmul_mem_lieSubalgebra_baseChangeHopfIdeal_iff)}`cotangentDualBaseChangeEquiv_one_tmul_mem_lieSubalgebra_baseChangeHopfIdeal_iff`).
+Injectivity of $`R \to S`, as the class {name}`FaithfulSMul` $`R` $`S`, holds for every faithfully
+flat map ({name}`Module.FaithfullyFlat.faithfulSMul`), in particular every field extension, and for
+the map from $`\mathbb{Z}` to a ring of characteristic zero, which is how a pinning of a Chevalley
+group over $`\mathbb{Z}` gives a pinning over a field of characteristic zero.
 
 Base change of pinnings is compatible with the identity, with composites of ring maps and with
-transport along isomorphisms of coordinate algebras (`TauCeti.Pinning.comapOfIso`). Pinnings with
-the same torus and Borel subgroup are equal once their root vectors agree
-(`TauCeti.Pinning.ext_rootVector`), so these laws reduce to statements about tori, Borel
+transport along isomorphisms of coordinate algebras ({name}`TauCeti.Pinning.comapOfIso`). Pinnings
+with the same torus and Borel subgroup are equal once their root vectors agree
+({name}`TauCeti.Pinning.ext_rootVector`), so these laws reduce to statements about tori, Borel
 subgroups and root vectors.
 
-For two independently given pinnings, `TauCeti.Pinning.rootSpaceBaseChangeEquiv` compares the
-scalar extension of a simple root space of the first with a simple root space of the second
-through the chosen generators. For a pinning and its base change this comparison is the
-geometric comparison of root spaces `Derivation.adjointWeightSpaceBaseChangeEquiv`
-(`TauCeti.Pinning.coe_rootSpaceBaseChangeEquiv_baseChange_apply`). For the standard pinnings of
-`GL_{r+1}`, `SL_{r+1}` and `Sp_{2m}`, the base change is the standard pinning over the new ring
-(`GeneralLinear.comapOfIso_baseChange_standardPinning` and its special-linear and symplectic
-counterparts), each checked through `TauCeti.Pinning.comapOfIso_baseChange_eq`, which recognizes
-a base change transported along an isomorphism from its torus, Borel subgroup and root vectors.
+For two independently given pinnings, {forward}`TauCeti.Pinning.rootSpaceBaseChangeEquiv` compares
+the scalar extension of a simple root space of the first with a simple root space of the second
+through the chosen generators. For a pinning and its base change this comparison is the geometric
+comparison of root spaces {name}`Derivation.adjointWeightSpaceBaseChangeEquiv`
+({forward}`TauCeti.Pinning.coe_rootSpaceBaseChangeEquiv_baseChange_apply`). For the standard
+pinnings of $`\operatorname{GL}_{r+1}`, $`\operatorname{SL}_{r+1}` and $`\operatorname{Sp}_{2m}`,
+the base change is the standard pinning over the new ring
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Pinning.BaseChange")}`TauCeti.GeneralLinear.comapOfIso_baseChange_standardPinning`
+and its special-linear and symplectic counterparts), each checked through
+{forward}`TauCeti.Pinning.comapOfIso_baseChange_eq`, which recognizes a base change transported
+along an isomorphism from its torus, Borel subgroup and root vectors.
 
 ## Main declarations
 
-* `TauCeti.SplitMaximalTorus.isPositiveRoot_baseChange_iff` and
-  `TauCeti.SplitMaximalTorus.isSimpleRoot_baseChange_iff`: positive and simple roots are invariant
-  under base change along an injective map.
-* `TauCeti.Pinning.baseChange`: the base change of a pinning, with simple roots those of the
-  original pinning (`TauCeti.Pinning.isSimpleRoot_baseChange_iff`).
-* `TauCeti.Pinning.baseChange_rootVector`: its root vectors are the scalar extensions `1 ⊗ X_α`.
-* `TauCeti.Pinning.comapOfIso_baseChange_self`, `TauCeti.Pinning.baseChange_baseChange` and
-  `TauCeti.Pinning.baseChange_comapOfIso`: the laws for the identity, for composites and for
-  transport along isomorphisms.
-* `TauCeti.Pinning.comapOfIso_baseChange_eq`: recognizing a transported base change of a pinning.
+* {forward}`TauCeti.SplitMaximalTorus.isPositiveRoot_baseChange_iff` and
+  {forward}`TauCeti.SplitMaximalTorus.isSimpleRoot_baseChange_iff`: positive and simple roots are
+  invariant under base change along an injective map.
+* {forward}`TauCeti.Pinning.baseChange`: the base change of a pinning, with simple roots those of
+  the original pinning ({forward}`TauCeti.Pinning.isSimpleRoot_baseChange_iff`).
+* {forward}`TauCeti.Pinning.baseChange_rootVector`: its root vectors are the scalar extensions
+  $`1 \otimes X_{\alpha}`.
+* {forward}`TauCeti.Pinning.comapOfIso_baseChange_self`,
+  {forward}`TauCeti.Pinning.baseChange_baseChange` and
+  {forward}`TauCeti.Pinning.baseChange_comapOfIso`: the laws for the identity, for composites and
+  for transport along isomorphisms.
+* {forward}`TauCeti.Pinning.comapOfIso_baseChange_eq`: recognizing a transported base change of a
+  pinning.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definition 6.1.1 and Remark 6.1.2.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1 (positive and simple roots).
+* B. Conrad, _Reductive Group Schemes_ (2014), Definition 6.1.1 and Remark 6.1.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1 (positive and simple roots).
 -/
 
 public section
@@ -144,7 +153,7 @@ variable (S : Type u) [CommRing S] [Algebra R S] [FaithfulSMul R S]
   [Module.Projective S (Bialgebra.CotangentSpace S (S ⊗[R] H))]
 
 open _root_.TauCeti.CommHopfAlgCat in
-/-- **Positive roots are invariant under base change along an injective map** `R → S`: a
+/-- *Positive roots are invariant under base change along an injective map* $`R \to S`: a
 character is a positive root for the base-changed torus and the base-changed subgroup exactly
 when it is one for the original torus and subgroup. -/
 @[simp]
@@ -173,7 +182,7 @@ theorem isPositiveRoot_baseChange_iff (T : SplitMaximalTorus R H r) (B : HopfIde
       rw [map_smul, LinearEquiv.map_smul]
       exact SMulMemClass.smul_mem c hz
 
-/-- **Simple roots are invariant under base change along an injective map** `R → S`. -/
+/-- *Simple roots are invariant under base change along an injective map* $`R \to S`. -/
 @[simp]
 theorem isSimpleRoot_baseChange_iff (T : SplitMaximalTorus R H r) (B : HopfIdeal R H)
     (α : ULift.{u} (Fin r) →₀ ℤ) :
@@ -190,11 +199,11 @@ variable [Algebra.Smooth R H] [ConnectedSpace (PrimeSpectrum R)]
 variable (S : Type u) [CommRing S] [Algebra R S] [FaithfulSMul R S]
   [ConnectedSpace (PrimeSpectrum S)]
 
-/-- **Base change of a pinning** along an injective map `R → S` to a ring with connected
+/-- *Base change of a pinning* along an injective map $`R \to S` to a ring with connected
 spectrum. The torus and the Borel subgroup are base-changed, and the trivialization of each simple
 root space is the scalar extension of the original one, read in the Lie algebra of the
 base-changed group. The simple roots are those of the original pinning
-(`TauCeti.Pinning.isSimpleRoot_baseChange_iff`). -/
+({forward}`TauCeti.Pinning.isSimpleRoot_baseChange_iff`). -/
 noncomputable def baseChange (P : Pinning R H r) :
     Pinning S (CommHopfAlgCat.baseChange (K := S) H) r where
   reductive := P.reductive.baseChange S
@@ -230,8 +239,8 @@ theorem isSimpleRoot_baseChange_iff (P : Pinning R H r) (α : ULift.{u} (Fin r) 
       P.torus.IsSimpleRoot P.borel α := by
   rw [baseChange_torus, baseChange_borel, SplitMaximalTorus.isSimpleRoot_baseChange_iff]
 
-/-- The trivializations of a base-changed pinning send `c` to the scalar extension `c ⊗ X_α` of
-the root vector of the original pinning at the same simple root. -/
+/-- The trivializations of a base-changed pinning send {lean}`c` to the scalar extension
+$`c \otimes X_{\alpha}` of the root vector of the original pinning at the same simple root. -/
 @[simp]
 theorem coe_baseChange_rootSpaceEquiv_apply (P : Pinning R H r)
     (α : {α // (P.baseChange S).torus.IsSimpleRoot (P.baseChange S).borel α}) (c : S) :
@@ -246,8 +255,8 @@ theorem coe_baseChange_rootSpaceEquiv_apply (P : Pinning R H r)
   exact (Derivation.coe_adjointWeightSpaceBaseChangeEquiv_tmul _ _ _ _ _ _).trans
     (by rw [rootVector_def]; rfl)
 
-/-- **The root vectors of a base-changed pinning** are the scalar extensions `1 ⊗ X_α` of the root
-vectors of the original pinning, at the same simple roots. -/
+/-- *The root vectors of a base-changed pinning* are the scalar extensions $`1 \otimes X_{\alpha}`
+of the root vectors of the original pinning, at the same simple roots. -/
 theorem baseChange_rootVector (P : Pinning R H r)
     (α : {α // (P.baseChange S).torus.IsSimpleRoot (P.baseChange S).borel α}) :
     (P.baseChange S).rootVector α =
@@ -255,10 +264,11 @@ theorem baseChange_rootVector (P : Pinning R H r)
         (1 ⊗ₜ P.rootVector ⟨α.val, (P.isSimpleRoot_baseChange_iff S _).mp α.property⟩) := by
   rw [rootVector_def, coe_baseChange_rootSpaceEquiv_apply]
 
-/-- **Base change of a pinning identifies root spaces geometrically**: the comparison
-`TauCeti.Pinning.rootSpaceBaseChangeEquiv` of a simple root space of `P`, extended to `S`, with the
-simple root space of `P.baseChange S` at the same root is the comparison of root spaces induced by
-the comparison of Lie algebras, `Derivation.adjointWeightSpaceBaseChangeEquiv`. -/
+/-- *Base change of a pinning identifies root spaces geometrically*: the comparison
+{name}`TauCeti.Pinning.rootSpaceBaseChangeEquiv` of a simple root space of {lean}`P`, extended to
+{lean}`S`, with the simple root space of {lean}`P.baseChange S` at the same root is the comparison
+of root spaces induced by the comparison of Lie algebras,
+{name}`Derivation.adjointWeightSpaceBaseChangeEquiv`. -/
 theorem coe_rootSpaceBaseChangeEquiv_baseChange_apply (P : Pinning R H r)
     (α : {α // P.torus.IsSimpleRoot P.borel α})
     (x : S ⊗[R] Derivation.adjointWeightSpace P.torus.coordinateMap.hom
@@ -281,8 +291,8 @@ theorem coe_rootSpaceBaseChangeEquiv_baseChange_apply (P : Pinning R H r)
     congr 2
     rw [Algebra.smul_def, mul_comm]
 
-/-- **Base change of a pinning along the identity is trivial**: the base change of `P` along
-`R → R`, transported along `H ≅ R ⊗[R] H`, is `P`. -/
+/-- *Base change of a pinning along the identity is trivial*: the base change of {lean}`P` along
+$`R \to R`, transported along $`H \cong R \otimes_{R} H`, is {lean}`P`. -/
 @[simp]
 theorem comapOfIso_baseChange_self (P : Pinning R H r) :
     (P.baseChange R).comapOfIso (CommHopfAlgCat.baseChangeSelfIso H).symm = P := by
@@ -295,9 +305,10 @@ theorem comapOfIso_baseChange_self (P : Pinning R H r) :
       Derivation.dualCotangentMap_lid_symm_cotangentDualBaseChangeEquiv, TensorProduct.lid_tmul,
       one_smul]
 
-/-- **Base change of pinnings composes in stages**: for a tower `R → S → S'` of injective maps,
-base-changing `P` to `S` and then to `S'` gives its base change to `S'`, transported along the
-tower identification `S' ⊗[S] (S ⊗[R] H) ≅ S' ⊗[R] H`. -/
+/-- *Base change of pinnings composes in stages*: for a tower $`R \to S \to S'` of injective maps,
+base-changing {lean}`P` to {lean}`S` and then to {lean}`S'` gives its base change to {lean}`S'`,
+transported along the tower identification
+$`S' \otimes_{S} (S \otimes_{R} H) \cong S' \otimes_{R} H`. -/
 theorem baseChange_baseChange (S' : Type u) [CommRing S'] [Algebra R S'] [Algebra S S']
     [IsScalarTower R S S'] [FaithfulSMul S S'] [ConnectedSpace (PrimeSpectrum S')]
     (P : Pinning R H r) :
@@ -315,10 +326,11 @@ theorem baseChange_baseChange (S' : Type u) [CommRing S'] [Algebra R S'] [Algebr
     exact (Derivation.dualCotangentMap_baseChangeTowerBialgEquiv_cotangentDualBaseChangeEquiv_tmul
       (T := S') 1 _).symm
 
-/-- **Recognizing a transported base change of a pinning.** For an isomorphism
-`e : S ⊗[R] H ≅ L` and a pinning `Q` of `L`, the base change of `P` transported along `e` is `Q`
-once the transported torus and Borel subgroup are those of `Q` and the differential of `e⁻¹` sends
-each extended root vector `1 ⊗ X_α` of `P` to the root vector of `Q` at the same simple root. -/
+/-- *Recognizing a transported base change of a pinning.* For an isomorphism
+$`e : S \otimes_{R} H \cong L` and a pinning {lean}`Q` of {lean}`L`, the base change of {lean}`P`
+transported along {lean}`e` is {lean}`Q` once the transported torus and Borel subgroup are those of
+{lean}`Q` and the differential of $`e^{-1}` sends each extended root vector $`1 \otimes X_{\alpha}`
+of {lean}`P` to the root vector of {lean}`Q` at the same simple root. -/
 theorem comapOfIso_baseChange_eq {L : CommHopfAlgCat.{u} S} [Algebra.FiniteType S L]
     [Algebra.Smooth S L] (P : Pinning R H r) (Q : Pinning S L r)
     (e : CommHopfAlgCat.baseChange (K := S) H ≅ L)
@@ -346,9 +358,9 @@ noncomputable example {H : CommHopfAlgCat.{0} ℤ} [Algebra.FiniteType ℤ H] [A
 
 variable {L : CommHopfAlgCat.{u} R} [Algebra.FiniteType R L] [Algebra.Smooth R L]
 
-/-- **Base change of pinnings commutes with transport along isomorphisms**: base-changing the
-transport of `P` along `e : H ≅ L` gives the transport of the base change of `P` along the base
-change of `e`. -/
+/-- *Base change of pinnings commutes with transport along isomorphisms*: base-changing the
+transport of {lean}`P` along $`e : H \cong L` gives the transport of the base change of {lean}`P`
+along the base change of {lean}`e`. -/
 theorem baseChange_comapOfIso (P : Pinning R L r) (e : H ≅ L) :
     (P.comapOfIso e).baseChange S =
       (P.baseChange S).comapOfIso ((CommHopfAlgCat.baseChangeFunctor (K := S)).mapIso e) := by

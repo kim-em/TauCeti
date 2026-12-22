@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Groups of multiplicative type
@@ -15,29 +18,29 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage
 A finite-type affine group over a field is of multiplicative type when it becomes diagonalizable
 after extending scalars to an algebraic closure. On coordinate Hopf algebras, diagonalizability is
 the intrinsic condition that the group-like elements span the algebra. Thus a finite-type
-commutative Hopf algebra `H` over `k` is of multiplicative type exactly when the group-like
-elements span `AlgebraicClosure k ⊗[k] H`.
+commutative Hopf algebra $`H` over $`k` is of multiplicative type exactly when the group-like
+elements span $`\operatorname{AlgebraicClosure}(k) \otimes_k H`.
 
 The essential-image characterization of diagonalizable coordinate rings identifies this intrinsic
-definition with the usual one: after base change, the Hopf algebra is isomorphic to `k̄[M]` for a
-finitely generated commutative group `M`. In particular, every coordinate ring arising from
-`FGCommGrpCat` is of multiplicative type.
+definition with the usual one: after base change, the Hopf algebra is isomorphic to $`\bar{k}[M]`
+for a finitely generated commutative group $`M`. In particular, every coordinate ring arising from
+{forward_lean (ns := TauCeti.DiagonalizableGroup)}`FGCommGrpCat` is of multiplicative type.
 
 ## Main declarations
 
-* `TauCeti.multiplicativeTypeCommHopfAlgProperty`: the multiplicative-type object property on
-  finite-type commutative Hopf algebras over a field.
-* `TauCeti.multiplicativeTypeCommHopfAlgProperty_iff_exists_iso_coordinateRing`: the
+* {forward}`TauCeti.multiplicativeTypeCommHopfAlgProperty`: the multiplicative-type object property
+  on finite-type commutative Hopf algebras over a field.
+* {forward}`TauCeti.multiplicativeTypeCommHopfAlgProperty_iff_exists_iso_coordinateRing`: the
   characterization by becoming a diagonalizable coordinate ring over an algebraic closure.
-* `TauCeti.DiagonalizableGroup.multiplicativeType_coordinateRing`: every finite-type
+* {forward}`TauCeti.DiagonalizableGroup.multiplicativeType_coordinateRing`: every finite-type
   diagonalizable coordinate Hopf algebra is of multiplicative type.
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat`: the full subcategory of coordinate Hopf algebras of
-  multiplicative-type groups.
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat`: the full subcategory of coordinate Hopf
+  algebras of multiplicative-type groups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definition 12.14.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Definition 12.14.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -76,8 +79,8 @@ instance (k : Type u) [Field k] :
     unfold multiplicativeTypeCommHopfAlgProperty
     infer_instance
 
-/-- **A finite-type commutative Hopf algebra is of multiplicative type exactly when its base
-change to an algebraic closure is the coordinate Hopf algebra of a diagonalizable group.** -/
+/-- *A finite-type commutative Hopf algebra is of multiplicative type exactly when its base
+change to an algebraic closure is the coordinate Hopf algebra of a diagonalizable group.* -/
 theorem multiplicativeTypeCommHopfAlgProperty_iff_exists_iso_coordinateRing
     (k : Type u) [Field k] (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     multiplicativeTypeCommHopfAlgProperty k H ↔

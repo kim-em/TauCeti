@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Orbit.Map
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Naturality
 import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.DominantPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit comparison under restriction of representations
@@ -18,17 +21,17 @@ field, for groups of finite type, it also identifies rational orbits and their c
 orders. This applies to isogenies, including inseparable isogenies: the comparison uses
 surjectivity on spectra, rather than an isomorphism of tangent spaces.
 
-`BialgHom.vectorOrbitOrderIsoCorestrict` is the order isomorphism. Its forward and inverse
+{forward}`BialgHom.vectorOrbitOrderIsoCorestrict` is the order isomorphism. Its forward and inverse
 maps both send the orbit of a vector to the orbit of the same vector in the other action.
-`BialgHom.image_vectorOrbitOrderIsoCorestrict` identifies the geometric images, so that
+{forward}`BialgHom.image_vectorOrbitOrderIsoCorestrict` identifies the geometric images, so that
 the comparison retains orbit closures, boundaries and dimensions in the same ambient
 projective completion. The underlying rational-orbit equivalence is available whenever
 the morphism is surjective on rational points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   §1.3, for the application to adjoint orbits under central isogenies.
 -/
 

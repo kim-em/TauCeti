@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.ClosedSubgroup
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 
+set_option doc.verso true
+
 /-!
 # Closed subgroups of groups of multiplicative type
 
@@ -22,7 +24,7 @@ smoothness, or reducedness assumption is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.
 -/
 
 public section

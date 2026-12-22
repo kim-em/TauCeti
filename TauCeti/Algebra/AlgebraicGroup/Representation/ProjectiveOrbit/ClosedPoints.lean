@@ -13,6 +13,9 @@ import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ClosedPoints
 import TauCeti.AlgebraicGeometry.RationalPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed points of a projective orbit image
@@ -26,32 +29,33 @@ This is the closed-point lifting input for realizing homogeneous spaces as local
 projective orbits. The full image may also include nonclosed points. No smoothness or
 reducedness hypothesis is imposed on the group.
 
-The comparison uses `range_kernelPoint_eq_closedPoints` and the closed-point image theorem
-for locally finite-type morphisms. Together with
-`projectiveOrbitMap_kernelPoint_eq_iff_span_eq`, it identifies closed orbit images with
-the lines through translated vectors.
+The comparison uses
+{name (full := TauCeti.range_kernelPoint_eq_closedPoints)}`range_kernelPoint_eq_closedPoints` and
+the closed-point image theorem for locally finite-type morphisms. Together with
+{name (full := TauCeti.Comodule.projectiveOrbitMap_kernelPoint_eq_iff_span_eq)}`projectiveOrbitMap_kernelPoint_eq_iff_span_eq`,
+it identifies closed orbit images with the lines through translated vectors.
 
-The closed points of the whole projective space of lines are likewise the lines `k ∙ m` for
-nonzero vectors `m`, that is, the images of the identity point under the orbit morphisms of
-nonzero vectors. One direction applies the description of closed points of `Proj (Sym N)` by
-nonzero functionals to `N = M∨`
-(`ProjectiveSpectrum.exists_ne_zero_forall_mem_symmetricAlgebra_iff_of_isClosed`); the other
+The closed points of the whole projective space of lines are likewise the lines $`k \cdot m` for
+nonzero vectors $`m`, that is, the images of the identity point under the orbit morphisms of nonzero
+vectors. One direction applies the description of closed points of
+$`\operatorname{Proj}(\operatorname{Sym} N)` by nonzero functionals to $`N = M\lor`
+({name}`ProjectiveSpectrum.exists_ne_zero_forall_mem_symmetricAlgebra_iff_of_isClosed`); the other
 holds over any field, because the image of a rational group point is the image of a section of
-projective space over `Spec k`, which is a closed immersion. This part needs neither finite
-generation nor reducedness of the Hopf algebra.
+projective space over $`\operatorname{Spec} k`, which is a closed immersion. This part needs neither
+finite generation nor reducedness of the Hopf algebra.
 
 ## Main declarations
 
-* `TauCeti.Comodule.projectiveOrbitMap_kernelPoint_mem_closedPoints`: over any field, images of
-  rational group points are closed.
-* `ProjectiveSpectrum.mem_closedPoints_iff_exists_projectiveOrbitMap_eq`: the closed points of
-  projective space are the identity images of orbit morphisms of nonzero vectors.
-* `TauCeti.Comodule.range_projectiveOrbitMap_kernelPoint_eq_range_inter_closedPoints`: the
+* {forward}`TauCeti.Comodule.projectiveOrbitMap_kernelPoint_mem_closedPoints`: over any field,
+  images of rational group points are closed.
+* {forward}`ProjectiveSpectrum.mem_closedPoints_iff_exists_projectiveOrbitMap_eq`: the closed points
+  of projective space are the identity images of orbit morphisms of nonzero vectors.
+* {forward}`TauCeti.Comodule.range_projectiveOrbitMap_kernelPoint_eq_range_inter_closedPoints`: the
   rational orbit images are the closed points of the orbit.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
 -/
 
 public section
@@ -65,8 +69,8 @@ universe u
 variable {k H M : Type u} [Field k] [CommRing H] [HopfAlgebra k H]
   [AddCommGroup M] [Module k M] [Comodule k H M] [Module.Finite k M]
 
-/-- Over any field, the image of a rational point of the group under a projective orbit morphism
-is a closed point: it is the image of a section of projective space over `Spec k`. -/
+/-- Over any field, the image of a rational point of the group under a projective orbit morphism is
+a closed point: it is the image of a section of projective space over $`\operatorname{Spec} k`. -/
 theorem projectiveOrbitMap_kernelPoint_mem_closedPoints (m : M) (hm : Module.IsUnimodular k m)
     (g : H →ₐ[k] k) :
     projectiveOrbitMap (H := H) m hm (AlgHom.kernelPoint g) ∈ closedPoints _ := by
@@ -98,7 +102,7 @@ variable [IsAlgClosed k]
 
 /-- Over an algebraically closed field, the closed points of the projective space of lines in a
 finite-dimensional representation are exactly the images of the identity point under the
-projective orbit morphisms of its nonzero vectors, that is, the lines `k ∙ m`. Neither finite
+projective orbit morphisms of its nonzero vectors, that is, the lines $`k \cdot m`. Neither finite
 generation nor reducedness of the Hopf algebra is needed. -/
 theorem _root_.ProjectiveSpectrum.mem_closedPoints_iff_exists_projectiveOrbitMap_eq
     (x : Proj (TauCeti.SymmetricAlgebra.homogeneousSubmodule k (Module.Dual k M))) :

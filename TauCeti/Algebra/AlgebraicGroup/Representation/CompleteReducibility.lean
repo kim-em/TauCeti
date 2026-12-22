@@ -12,45 +12,48 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.LieStable
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange
 public import TauCeti.Algebra.Lie.HighestWeight.CompleteReducibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete reducibility from a semisimple Lie algebra in characteristic zero
 
-Let `G` be a connected affine group of finite type over an algebraically closed field `k` of
-characteristic zero. If the Lie algebra `Lie(G)` has nondegenerate Killing form, equivalently
-(by Cartan's criterion) `Lie(G)` is semisimple, then every finite-dimensional representation of
-`G` is completely reducible, so `G` is linearly reductive.
+Let $`G` be a connected affine group of finite type over an algebraically closed field $`k` of
+characteristic zero. If the Lie algebra $`\operatorname{Lie}(G)` has nondegenerate Killing form,
+equivalently (by Cartan's criterion) $`\operatorname{Lie}(G)` is semisimple, then every
+finite-dimensional representation of $`G` is completely reducible, so $`G` is linearly reductive.
 
-A representation `M` of `G` differentiates to a representation of `Lie(G)`. By Weyl's complete
-reducibility theorem every `Lie(G)`-submodule of `M` has a `Lie(G)`-stable complement. In
-characteristic zero, for connected `G`, the `Lie(G)`-stable subspaces of `M` are exactly its
-subrepresentations, so these complements are subrepresentations. Connectedness is used only in
-that identification; characteristic zero is used there, through Cartier's theorem, and in Weyl's
-theorem.
+A representation $`M` of $`G` differentiates to a representation of $`\operatorname{Lie}(G)`. By
+Weyl's complete reducibility theorem every $`\operatorname{Lie}(G)`-submodule of $`M` has a
+$`\operatorname{Lie}(G)`-stable complement. In characteristic zero, for connected $`G`, the
+$`\operatorname{Lie}(G)`-stable subspaces of $`M` are exactly its subrepresentations, so these
+complements are subrepresentations. Connectedness is used only in that identification;
+characteristic zero is used there, through Cartier's theorem, and in Weyl's theorem.
 
-Over an arbitrary field of characteristic zero the same holds for geometrically connected `G`:
+Over an arbitrary field of characteristic zero the same holds for geometrically connected $`G`:
 nondegeneracy of the Killing form survives extension to an algebraic closure, and linear
 reductivity descends from it.
 
 ## Main declarations
 
-* `TauCeti.Comodule.isCompletelyReducible_of_isKilling`: over an algebraically closed field, a
-  finite-dimensional representation of a connected group whose Lie algebra has nondegenerate
-  Killing form is completely reducible.
-* `TauCeti.Coalgebra.isLinearlyReductive_of_isKilling` and
-  `TauCeti.linearlyReductiveCommHopfAlgProperty.of_isKilling`: such a group is linearly
+* {forward}`TauCeti.Comodule.isCompletelyReducible_of_isKilling`: over an algebraically closed
+  field, a finite-dimensional representation of a connected group whose Lie algebra has
+  nondegenerate Killing form is completely reducible.
+* {forward}`TauCeti.Coalgebra.isLinearlyReductive_of_isKilling` and
+  {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.of_isKilling`: such a group is linearly
   reductive.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.of_geometricallyConnected_of_isKilling`: over any
-  field of characteristic zero, a geometrically connected finite-type affine group whose Lie
-  algebra has nondegenerate Killing form is linearly reductive.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.of_finiteType_of_connected_of_isKilling`: the
-  same, for a commutative Hopf algebra together with a proof that it is of finite type.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.of_geometricallyConnected_of_isKilling`:
+  over any field of characteristic zero, a geometrically connected finite-type affine group whose
+  Lie algebra has nondegenerate Killing form is linearly reductive.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.of_finiteType_of_connected_of_isKilling`:
+  the same, for a commutative Hopf algebra together with a proof that it is of finite type.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §22.42.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13 (characteristic zero theory).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §6.3, for Weyl's
+* J. S. Milne, _Algebraic Groups_ (2017), §22.42.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13 (characteristic zero theory).
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §6.3, for Weyl's
   theorem.
 -/
 
@@ -71,7 +74,7 @@ variable [LieAlgebra.IsKilling k (Derivation k H (Bialgebra.CounitAlgebra k H k)
 
 namespace Comodule
 
-/-- **Weyl's theorem for algebraic groups.** Over an algebraically closed field of characteristic
+/-- *Weyl's theorem for algebraic groups.* Over an algebraically closed field of characteristic
 zero, every finite-dimensional representation of a connected group whose Lie algebra has
 nondegenerate Killing form is completely reducible. -/
 theorem isCompletelyReducible_of_isKilling
@@ -112,7 +115,7 @@ theorem linearlyReductiveCommHopfAlgProperty.of_isKilling :
 
 end AlgClosed
 
-/-- **Lie-semisimple groups are linearly reductive in characteristic zero.** Over a field of
+/-- *Lie-semisimple groups are linearly reductive in characteristic zero.* Over a field of
 characteristic zero, a geometrically connected finite-type affine group whose Lie algebra has
 nondegenerate Killing form is linearly reductive. -/
 theorem linearlyReductiveCommHopfAlgProperty.of_geometricallyConnected_of_isKilling
@@ -126,9 +129,10 @@ theorem linearlyReductiveCommHopfAlgProperty.of_geometricallyConnected_of_isKill
   exact linearlyReductiveCommHopfAlgProperty.of_baseChange (AlgebraicClosure k)
     (linearlyReductiveCommHopfAlgProperty.of_isKilling (H := HK))
 
-/-- `linearlyReductiveCommHopfAlgProperty.of_geometricallyConnected_of_isKilling` for a commutative
-Hopf algebra given together with a proof that it is of finite type. This applies directly to
-coordinate Hopf algebras whose packaged finite-type form is only propositionally equal to them. -/
+/-- {name}`linearlyReductiveCommHopfAlgProperty.of_geometricallyConnected_of_isKilling` for a
+commutative Hopf algebra given together with a proof that it is of finite type. This applies
+directly to coordinate Hopf algebras whose packaged finite-type form is only propositionally equal
+to them. -/
 theorem linearlyReductiveCommHopfAlgProperty.of_finiteType_of_connected_of_isKilling
     {k : Type u} [Field k] [CharZero k] {H : CommHopfAlgCat.{u} k}
     (hft : finiteTypeCommHopfAlgProperty k H)

@@ -10,32 +10,34 @@ public import TauCeti.Algebra.Group.NormalizerQuotient.Surjective
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.InnerAut
 
+set_option doc.verso true
+
 /-!
 # The projective diagonal torus normalizer
 
-The diagonal torus of `PGLₙ` is the image of the diagonal torus of `GLₙ` in the
-automorphism group of the matrix algebra. Its full inverse image in `GLₙ` is
-the diagonal torus: the scalar kernel of conjugation is already diagonal.
-Over a local ring, every matrix-algebra automorphism is inner, so conjugation
-induces an isomorphism between the two normalizer quotients.
+The diagonal torus of $`\operatorname{PGL}_n` is the image of the diagonal torus of
+$`\operatorname{GL}_n` in the automorphism group of the matrix algebra. Its full inverse image in
+$`\operatorname{GL}_n` is the diagonal torus: the scalar kernel of conjugation is already diagonal.
+Over a local ring, every matrix-algebra automorphism is inner, so conjugation induces an isomorphism
+between the two normalizer quotients.
 
 Over a field with at least two units, the projective normalizer therefore
 consists exactly of conjugations by monomial matrices, and its quotient by
 the diagonal torus is the symmetric group. The equivalence sends the class
 of a permutation-matrix conjugation to that permutation. In particular this
 computes the geometric torus normalizer quotient in every characteristic.
-The nontrivial-units hypothesis matters for rational points: over `𝔽₂` the
+The nontrivial-units hypothesis matters for rational points: over $`\mathbb{F}_2` the
 rational diagonal torus is trivial.
 
-The calculation reuses `Matrix.GeneralLinearGroup.innerAut_surjective`, the
+The calculation reuses {name}`Matrix.GeneralLinearGroup.innerAut_surjective`, the
 general-linear diagonal normalizer calculation, and
-`Subgroup.normalizerQuotientEquivOfComapEq`. The point-membership theorem connects
+{name}`Subgroup.normalizerQuotientEquivOfComapEq`. The point-membership theorem connects
 the automorphism-group model to the closed torus in Hopf coordinates.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §§16.1 and 26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §§16.1 and 26.3.
 -/
 
 public section
@@ -50,7 +52,7 @@ noncomputable section
 
 variable (n : ℕ) (R : Type u) [CommRing R]
 
-/-- Diagonal conjugations in the matrix-algebra model of `PGLₙ`. -/
+/-- Diagonal conjugations in the matrix-algebra model of $`\operatorname{PGL}_n`. -/
 def diagonalAutSubgroup : Subgroup (Matrix (Fin n) (Fin n) R ≃ₐ[R]
     Matrix (Fin n) (Fin n) R) :=
   (TauCeti.diagonalTorus R n).map Matrix.GeneralLinearGroup.innerAut
@@ -69,7 +71,7 @@ theorem mem_diagonalAutSubgroup_iff
     exact ⟨GeneralLinearGroup.diagonal d, mem_diagonalTorus_iff_exists_diagGL.mpr ⟨d, rfl⟩, rfl⟩
 
 /-- The full inverse image of the projective diagonal torus is the diagonal
-torus of `GLₙ`, over every commutative ring. -/
+torus of $`\operatorname{GL}_n`, over every commutative ring. -/
 @[simp]
 theorem comap_diagonalAutSubgroup_innerAut :
     (diagonalAutSubgroup n R).comap Matrix.GeneralLinearGroup.innerAut =

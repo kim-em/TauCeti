@@ -7,56 +7,64 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
 public import TauCeti.RingTheory.LaurentSeries.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pole-bounded formal loops
 
-Let `H` be a Hopf algebra over a commutative semiring `k`, so that for every commutative
-`k`-algebra `R` the convolution group `G(R⸨X⸩) = WithConv (H →ₐ[k] R⸨X⸩)` is the group of formal
-loops of `G = Spec H` with coefficients in `R`. Here `R⸨X⸩` carries the coefficientwise `k`-algebra
-structure `HahnSeries.instAlgebra`, under which `algebraMap k R⸨X⸩` is
-`HahnSeries.C ∘ algebraMap k R`; instance search would otherwise find the structure routed
-through `R⟦X⟧`, which agrees with it only propositionally. Files using these declarations
-select it with `attribute [local instance 1100] HahnSeries.instAlgebra`.
+Let $`H` be a Hopf algebra over a commutative semiring $`k`, so that for every commutative
+$`k`-algebra $`R` the convolution group
+$`G(R(\!(X)\!)) = \operatorname{WithConv}(H \to_{k\text{-alg}} R(\!(X)\!))` is the group of formal
+loops of $`G = \operatorname{Spec} H` with coefficients in $`R`. Here $`R(\!(X)\!)` carries the
+coefficientwise $`k`-algebra structure {name}`HahnSeries.instAlgebra`, under which
+{name}`algebraMap` from $`k` to $`R(\!(X)\!)` is {name}`HahnSeries.C` composed with
+{name}`algebraMap` from $`k` to $`R`; instance search would otherwise find the structure routed
+through $`R[\![X]\!]`, which agrees with it only propositionally. Files using these declarations
+select it with {lit}`attribute [local instance 1100] HahnSeries.instAlgebra`.
 
-Fix a family `x : ι → H`, for instance a finite family of algebra generators. A loop `g` is
-**pole-bounded of level `N`** for `x` when `g` and its inverse `g⁻¹ = g ∘ S` send every `x i`
-into the lattice `X^(-N) R⟦X⟧`. For a finite generating family these are the pieces `LG_(≤N)(R)`
-of the ind-affine presentation of the loop group; for an infinite family the pieces need not
-exhaust the loop group. Both bounds are needed: for `𝔾ₘ` with the generator `T`, the
-loop `X^M` sends `T` into `R⟦X⟧` for every `M ≥ 0`, while its inverse has a pole of order `M`.
+Fix a family $`x : \iota \to H`, for instance a finite family of algebra generators. A loop $`g` is
+*pole-bounded of level $`N`* for $`x` when $`g` and its inverse $`g^{-1} = g \circ S` send every
+$`x(i)` into the lattice $`X^{-N} R[\![X]\!]`. For a finite generating family these are the pieces
+$`LG_{\le N}(R)` of the ind-affine presentation of the loop group; for an infinite family the pieces
+need not exhaust the loop group. Both bounds are needed: for $`\mathbb{G}_m` with the generator
+$`T`, the loop $`X^M` sends $`T` into $`R[\![X]\!]` for every $`M \ge 0`, while its inverse has a
+pole of order $`M`.
 
 This file proves the properties of the pieces that do not depend on a representing algebra:
 
-* the pieces increase with `N` and are stable under inversion;
-* they are stable under coefficient maps `R → S`;
-* the piece of level `0` consists of the positive loops `G(R⟦X⟧)`, when `x` generates `H`;
+* the pieces increase with $`N` and are stable under inversion;
+* they are stable under coefficient maps $`R \to S`;
+* the piece of level $`0` consists of the positive loops $`G(R[\![X]\!])`, when $`x` generates $`H`;
 * for a finite family, every loop lies in some piece;
-* if `x` generates `H`, each piece for `x` is contained in a piece for any finite family `y`, of
-  a level depending only on the families, not on `R`; so the pieces of two finite generating
+* if $`x` generates $`H`, each piece for $`x` is contained in a piece for any finite family $`y`, of
+  a level depending only on the families, not on $`R`; so the pieces of two finite generating
   families are cofinal in each other.
 
 ## Main definitions
 
-* `TauCeti.HopfAlgebra.poleBoundedLoops k x R N`: the loops `g` with `g (x i)` and `g⁻¹ (x i)`
-  in `X^(-N) R⟦X⟧` for every `i`.
+* {forward}`TauCeti.HopfAlgebra.poleBoundedLoops` $`k` $`x` $`R` $`N`: the loops $`g` with
+  $`g(x(i))` and $`g^{-1}(x(i))` in $`X^{-N} R[\![X]\!]` for every $`i`.
 
 ## Main results
 
-* `TauCeti.HopfAlgebra.mem_poleBoundedLoops_iff_antipode`: the bound on `g⁻¹` is a bound on the
-  values of `g` at the antipodes `S (x i)`.
-* `TauCeti.HopfAlgebra.poleBoundedLoops_mono`, `inv_mem_poleBoundedLoops_iff`.
-* `TauCeti.HopfAlgebra.mem_poleBoundedLoops_of_map`: stability under coefficient maps.
-* `TauCeti.HopfAlgebra.poleBoundedLoops_zero`: `LG_(≤0)(R)` is the image of `G(R⟦X⟧)`.
-* `TauCeti.HopfAlgebra.iUnion_poleBoundedLoops`: for a finite family, `LG(R)` is the union of
-  the `LG_(≤N)(R)`.
-* `TauCeti.HopfAlgebra.exists_poleBoundedLoops_subset`: the pieces for a generating family lie
-  in pieces for any finite family, so the pieces of two finite generating families are cofinal
+* {forward}`TauCeti.HopfAlgebra.mem_poleBoundedLoops_iff_antipode`: the bound on $`g^{-1}` is a
+  bound on the values of $`g` at the antipodes $`S(x(i))`.
+* {forward}`TauCeti.HopfAlgebra.poleBoundedLoops_mono`,
+  {forward (full := TauCeti.HopfAlgebra.inv_mem_poleBoundedLoops_iff)}`inv_mem_poleBoundedLoops_iff`.
+* {forward}`TauCeti.HopfAlgebra.mem_poleBoundedLoops_of_map`: stability under coefficient maps.
+* {forward}`TauCeti.HopfAlgebra.poleBoundedLoops_zero`: $`LG_{\le 0}(R)` is the image of
+  $`G(R[\![X]\!])`.
+* {forward}`TauCeti.HopfAlgebra.iUnion_poleBoundedLoops`: for a finite family, $`LG(R)` is the union
+  of the $`LG_{\le N}(R)`.
+* {forward}`TauCeti.HopfAlgebra.exists_poleBoundedLoops_subset`: the pieces for a generating family
+  lie in pieces for any finite family, so the pieces of two finite generating families are cofinal
   in each other.
 
 ## References
 
-* E. Frenkel, *Langlands correspondence for loop groups*, Cambridge Univ. Press (2007), §1.3.1.
+* E. Frenkel, _Langlands correspondence for loop groups_, Cambridge Univ. Press (2007), §1.3.1.
 -/
 
 public section
@@ -80,24 +88,24 @@ section Pieces
 
 variable (k) (R : Type w) [CommSemiring R] [Algebra k R]
 
-/-- The pole-bounded loops of level `N` for a family `x : ι → H`: the points
-`g : H →ₐ[k] R⸨X⸩` such that `g` and its convolution inverse `g⁻¹` send every `x i` into the
-lattice `X^(-N) R⟦X⟧`. For a finite generating family these are the `R`-points of the piece
-`LG_(≤N)` of the loop group. -/
+/-- The pole-bounded loops of level {lean}`N` for a family $`x : \iota \to H`: the points $`g` in
+{lean}`H →ₐ[k] R⸨X⸩` such that $`g` and its convolution inverse $`g^{-1}` send every $`x(i)` into
+the lattice $`X^{-N} R[\![X]\!]`. For a finite generating family these are the {lean}`R`-points of
+the piece $`LG_{\le N}` of the loop group. -/
 def poleBoundedLoops (N : ℕ) : Set (WithConv (H →ₐ[k] R⸨X⸩)) :=
   {g | ∀ i, g.ofConv (x i) ∈ lattice R R (-N) ∧ g⁻¹.ofConv (x i) ∈ lattice R R (-N)}
 
 variable {k x R}
 
-/-- A loop is pole-bounded of level `N` when it and its inverse send every `x i` into
-`X^(-N) R⟦X⟧`. -/
+/-- A loop is pole-bounded of level {lean}`N` when it and its inverse send every $`x(i)` into
+$`X^{-N} R[\![X]\!]`. -/
 theorem mem_poleBoundedLoops_iff {N : ℕ} {g : WithConv (H →ₐ[k] R⸨X⸩)} :
     g ∈ poleBoundedLoops k x R N ↔ ∀ i, g.ofConv (x i) ∈ lattice R R (-N) ∧
       g⁻¹.ofConv (x i) ∈ lattice R R (-N) :=
   Iff.rfl
 
-/-- A loop is pole-bounded of level `N` when it sends every `x i` and every `S (x i)` into
-`X^(-N) R⟦X⟧`, where `S` is the antipode. -/
+/-- A loop is pole-bounded of level {lean}`N` when it sends every $`x(i)` and every $`S(x(i))` into
+$`X^{-N} R[\![X]\!]`, where $`S` is the antipode. -/
 theorem mem_poleBoundedLoops_iff_antipode {N : ℕ} {g : WithConv (H →ₐ[k] R⸨X⸩)} :
     g ∈ poleBoundedLoops k x R N ↔ ∀ i, g.ofConv (x i) ∈ lattice R R (-N) ∧
       g.ofConv (antipode k (x i)) ∈ lattice R R (-N) := by
@@ -116,9 +124,9 @@ theorem poleBoundedLoops_mono : Monotone (poleBoundedLoops k x R) := by
   have hle : lattice R R (-N) ≤ lattice R R (-M) := lattice_antitone (by omega)
   exact ⟨hle (hg i).1, hle (hg i).2⟩
 
-/-- The pieces are stable under coefficient maps: if `g'` is obtained from `g` by applying a
-`k`-algebra map `φ : R → S` to every coefficient, and `g` is pole-bounded of level `N`, so is
-`g'`. -/
+/-- The pieces are stable under coefficient maps: if {lean}`g'` is obtained from {lean}`g` by
+applying a {lean}`k`-algebra map $`\varphi : R \to S` to every coefficient, and {lean}`g` is
+pole-bounded of level {lean}`N`, so is {lean}`g'`. -/
 theorem mem_poleBoundedLoops_of_map {S : Type*} [CommSemiring S] [Algebra k S] (φ : R →ₐ[k] S)
     {N : ℕ} {g : WithConv (H →ₐ[k] R⸨X⸩)} {g' : WithConv (H →ₐ[k] S⸨X⸩)}
     (hg' : ∀ h, g'.ofConv h = (g.ofConv h).map φ) (hg : g ∈ poleBoundedLoops k x R N) :
@@ -134,8 +142,8 @@ section Generated
 
 variable (R : Type w) [CommSemiring R] [Algebra k R]
 
-/-- For a generating family, the pole-bounded loops of level `0` are the positive loops: the
-image of `G(R⟦X⟧)` in `G(R⸨X⸩)`. -/
+/-- For a generating family, the pole-bounded loops of level $`0` are the positive loops: the
+image of $`G(R[\![X]\!])` in $`G(R(\!(X)\!))`. -/
 theorem poleBoundedLoops_zero (hx : Algebra.adjoin k (Set.range x) = ⊤) :
     poleBoundedLoops k x R 0 =
       Set.range (AlgHom.mapValue (H := H) (HahnSeries.ofPowerSeriesAlg ℤ k :
@@ -152,8 +160,8 @@ theorem poleBoundedLoops_zero (hx : Algebra.adjoin k (Set.range x) = ⊤) :
   obtain ⟨d, hd⟩ := exists_forall_apply_mem_lattice x hx 0 h
   simpa using hd R g.ofConv fun i ↦ by simpa using (hg i).1
 
-/-- For a finite family, every loop is pole-bounded of some level: `LG(R)` is the union of the
-pieces `LG_(≤N)(R)`. No generation hypothesis is needed. -/
+/-- For a finite family, every loop is pole-bounded of some level: $`LG(R)` is the union of the
+pieces $`LG_{\le N}(R)`. No generation hypothesis is needed. -/
 theorem iUnion_poleBoundedLoops [Finite ι] : ⋃ N, poleBoundedLoops k x R N = Set.univ := by
   refine Set.eq_univ_of_forall fun g ↦ Set.mem_iUnion.2 ?_
   -- Every Laurent series lies in the lattice of its order, hence in that of level `-(-ord).toNat`.
@@ -168,10 +176,10 @@ theorem iUnion_poleBoundedLoops [Finite ι] : ⋃ N, poleBoundedLoops k x R N = 
     simp only [max_le_iff] at this
     omega
 
-/-- If `x` generates `H` and `y` is a finite family, each piece of level `N` for `x` lies in a
-piece for `y`, of a level `M` depending only on `x`, `y` and `N`, not on the coefficient algebra.
-Applied in both directions, the pieces of two finite generating families are cofinal in each
-other. -/
+/-- If {lean}`x` generates {lean}`H` and {lean}`y` is a finite family, each piece of level {lean}`N`
+for {lean}`x` lies in a piece for {lean}`y`, of a level $`M` depending only on {lean}`x`, {lean}`y`
+and {lean}`N`, not on the coefficient algebra. Applied in both directions, the pieces of two finite
+generating families are cofinal in each other. -/
 theorem exists_poleBoundedLoops_subset (hx : Algebra.adjoin k (Set.range x) = ⊤) {κ : Type*}
     [Finite κ] (y : κ → H) (N : ℕ) :
     ∃ M : ℕ, ∀ (R : Type w) [CommSemiring R] [Algebra k R],

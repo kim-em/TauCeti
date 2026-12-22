@@ -8,18 +8,20 @@ module
 public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-!
 # The affine scheme of matrices commuting with a fixed matrix
 
-The entries of `YX - XY`, with `Y` the generic matrix, are linear polynomial equations
-defining the commuting-matrix scheme of `X`. Their ideal describes commuting matrices
+The entries of $`YX - XY`, with $`Y` the generic matrix, are linear polynomial equations
+defining the commuting-matrix scheme of $`X`. Their ideal describes commuting matrices
 over every commutative value algebra, including nonreduced ones. Inverting the determinant
 in this coordinate ring gives the group centralizer in the general linear group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   §6.1.
 -/
 
@@ -31,7 +33,7 @@ namespace Matrix
 
 variable {R ι : Type*} [CommRing R] [Fintype ι]
 
-/-- The linear equations defining the affine scheme of matrices commuting with `X`. -/
+/-- The linear equations defining the affine scheme of matrices commuting with {lean}`X`. -/
 def centralizerIdeal (X : Matrix ι ι R) : Ideal (MvPolynomial (ι × ι) R) :=
   Ideal.span (Set.range fun ij : ι × ι ↦
     (Matrix.mvPolynomialX ι ι R * X.map (MvPolynomial.C : R →+* MvPolynomial (ι × ι) R) -
@@ -45,7 +47,7 @@ theorem centralizerIdeal_def (X : Matrix ι ι R) :
         X.map MvPolynomial.C * Matrix.mvPolynomialX ι ι R :
         Matrix ι ι (MvPolynomial (ι × ι) R)) ij.1 ij.2) := (rfl)
 
-/-- Each entry of the generic commutator `YX - XY` lies in the centralizer ideal of `X`. -/
+/-- Each entry of the generic commutator $`YX - XY` lies in the centralizer ideal of {lean}`X`. -/
 theorem commutator_entry_mem_centralizerIdeal (X : Matrix ι ι R) (i j : ι) :
     (Matrix.mvPolynomialX ι ι R * X.map (MvPolynomial.C : R →+* MvPolynomial (ι × ι) R) -
       X.map MvPolynomial.C * Matrix.mvPolynomialX ι ι R :
@@ -53,7 +55,7 @@ theorem commutator_entry_mem_centralizerIdeal (X : Matrix ι ι R) (i j : ι) :
   Ideal.subset_span ⟨(i, j), rfl⟩
 
 /-- A polynomial point satisfies the centralizer equations exactly when its matrix commutes
-with the base change of `X`. No reducedness assumption is imposed on the value algebra. -/
+with the base change of {lean}`X`. No reducedness assumption is imposed on the value algebra. -/
 theorem centralizerIdeal_le_ker_iff {A : Type*} [CommRing A] [Algebra R A]
     (X : Matrix ι ι R) (f : MvPolynomial (ι × ι) R →ₐ[R] A) :
     centralizerIdeal X ≤ RingHom.ker (f : MvPolynomial (ι × ι) R →+* A) ↔

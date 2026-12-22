@@ -12,36 +12,40 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.Faithful.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Faithful
 import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Ascent.CharZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A faithful completely reducible representation makes a group reductive
 
-Over a field `k` of characteristic zero, a geometrically connected affine group of finite type
+Over a field $`k` of characteristic zero, a geometrically connected affine group of finite type
 which has a faithful completely reducible finite-dimensional representation is reductive.
 
 Smoothness is Cartier's theorem. After extension to an algebraic closure the representation stays
 faithful, and in characteristic zero it stays completely reducible
-(`TauCeti.Comodule.IsCompletelyReducible.baseChange`). A normal smooth unipotent subgroup of the
-geometric fibre then acts trivially on every simple summand, and faithfulness makes it trivial
-(`TauCeti.HopfIdeal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_isFaithful`).
+({name}`TauCeti.Comodule.IsCompletelyReducible.baseChange`). A normal smooth unipotent subgroup of
+the geometric fibre then acts trivially on every simple summand, and faithfulness makes it trivial
+({name}`TauCeti.HopfIdeal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_isFaithful`).
 
-Characteristic zero is needed. For a purely inseparable extension `k'/k` of degree `p`, the Weil
-restriction of `𝔾_m` from `k'` to `k` acts faithfully and irreducibly on `k'` by multiplication,
-but it is not reductive: its geometric fibre has a nontrivial unipotent radical. The hypothesis
-enters through Cartier's theorem and through the ascent of complete reducibility. Geometric
-connectedness is needed because reductive groups are connected by definition here: the constant
-group `ℤ/2ℤ` acting on `k` by a sign is faithful and completely reducible but not reductive.
+Characteristic zero is needed. For a purely inseparable extension $`k'/k` of degree $`p`, the Weil
+restriction of $`\mathbb{G}_m` from $`k'` to $`k` acts faithfully and irreducibly on $`k'` by
+multiplication, but it is not reductive: its geometric fibre has a nontrivial unipotent radical. The
+hypothesis enters through Cartier's theorem and through the ascent of complete reducibility.
+Geometric connectedness is needed because reductive groups are connected by definition here: the
+constant group $`\mathbb{Z}/2\mathbb{Z}` acting on $`k` by a sign is faithful and completely
+reducible but not reductive.
 
 ## Main results
 
-* `TauCeti.reductiveCommHopfAlgProperty_of_isFaithful_of_isCompletelyReducible`: a geometrically
-  connected affine group of finite type over a field of characteristic zero with a faithful
-  completely reducible representation is reductive.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty_of_isFaithful_of_isCompletelyReducible`: a
+  geometrically connected affine group of finite type over a field of characteristic zero with a
+  faithful completely reducible representation is reductive.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§4.a, 19.b and 22.
-* J. S. Milne, *Shimura varieties and moduli*, proof of Corollary 6.5.
+* J. S. Milne, _Algebraic Groups_ (2017), §§4.a, 19.b and 22.
+* J. S. Milne, _Shimura varieties and moduli_, proof of Corollary 6.5.
 -/
 
 public section
@@ -52,7 +56,7 @@ namespace TauCeti
 
 universe u
 
-/-- **A faithful completely reducible representation makes a connected group reductive.** Over a
+/-- *A faithful completely reducible representation makes a connected group reductive.* Over a
 field of characteristic zero, a geometrically connected affine group of finite type with a
 faithful completely reducible representation is reductive. -/
 theorem reductiveCommHopfAlgProperty_of_isFaithful_of_isCompletelyReducible

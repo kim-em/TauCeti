@@ -11,31 +11,36 @@ public import TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.Diagonal
 public import TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.SchurAlgebra
 public import TauCeti.Algebra.Coalgebra.Comodule.Convolution.Basic
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight idempotents of the Schur algebra
 
-For a weak composition `α : ι →₀ ℕ` of `d`, the weight idempotent `e_α` of the Schur algebra
-`S_R(ι, d)` is the element of the dual monomial basis dual to the diagonal monomial
-`∏ₐ Xₐₐ^{αₐ}`. Equivalently, `e_α` restricts a homogeneous coordinate of degree `d` to the
-diagonal matrices and takes the coefficient of `tᵅ`: it is the pullback of the coefficient
-functional of `tᵅ` on `R[ℕ^ι]` along the diagonal coordinate map
-`TauCeti.MatrixMonoid.homogeneousDiagonalCoalgHom`. We take the second description as the
-definition, for every `α`; then `e_α = 0` unless `α` has degree `d`.
+For a weak composition {forward_lean}`(α : ι →₀ ℕ)` of $`d`, the weight idempotent $`e_{\alpha}` of
+the Schur algebra $`S_R(\iota, d)` is the element of the dual monomial basis dual to the diagonal
+monomial $`\prod_a X_{aa}^{\alpha_a}`. Equivalently, $`e_{\alpha}` restricts a homogeneous
+coordinate of degree $`d` to the diagonal matrices and takes the coefficient of $`t^{\alpha}`: it is
+the pullback of the coefficient functional of $`t^{\alpha}` on $`R[\mathbb{N}^{\iota}]` along the
+diagonal coordinate map {name}`TauCeti.MatrixMonoid.homogeneousDiagonalCoalgHom`. We take the second
+description as the definition, for every $`\alpha`; then $`e_{\alpha} = 0` unless $`\alpha` has
+degree $`d`.
 
-Since every `tᵅ` is group-like, the coefficient functionals are orthogonal idempotents for
-convolution, and pulling back along a coalgebra map preserves convolution. Hence the `e_α` are
-pairwise orthogonal idempotents
-(`TauCeti.DiagonalizableGroup.orthogonalIdempotents_convPrecomp_monoidCoeff`). Since the counit
-of `R[ℕ^ι]` is the sum of all coefficients, the `e_α` with `α` of degree `d` sum to the identity
-of `S_R(ι, d)`.
+Since every $`t^{\alpha}` is group-like, the coefficient functionals are orthogonal idempotents for
+convolution, and pulling back along a coalgebra map preserves convolution. Hence the $`e_{\alpha}`
+are pairwise orthogonal idempotents
+({name}`TauCeti.DiagonalizableGroup.orthogonalIdempotents_convPrecomp_monoidCoeff`). Since the
+counit of $`R[\mathbb{N}^{\iota}]` is the sum of all coefficients, the $`e_{\alpha}` with $`\alpha`
+of degree $`d` sum to the identity of $`S_R(\iota, d)`.
 
-On a polynomial representation `M` of degree `d`, that is a right comodule over the homogeneous
-coordinates of degree `d`, the Schur algebra acts by contraction of the coaction. There `e_α`
-acts as the projection onto the weight space of weight `α` for the diagonal matrices, so its
-image is that weight space. This is the case `π = homogeneousDiagonalCoalgHom` of the
-corresponding statements for an arbitrary coalgebra map `π` to a monoid algebra, such as
-`TauCeti.DiagonalizableGroup.range_convolutionAction_convPrecomp_monoidCoeff`.
+On a polynomial representation $`M` of degree $`d`, that is a right comodule over the homogeneous
+coordinates of degree $`d`, the Schur algebra acts by contraction of the coaction. There
+$`e_{\alpha}` acts as the projection onto the weight space of weight $`\alpha` for the diagonal
+matrices, so its image is that weight space. This is the case $`\pi` $`=`
+{name}`TauCeti.MatrixMonoid.homogeneousDiagonalCoalgHom` of the corresponding statements for an
+arbitrary coalgebra map $`\pi` to a monoid algebra, such as
+{name}`TauCeti.DiagonalizableGroup.range_convolutionAction_convPrecomp_monoidCoeff`.
 
 The weight spaces here are defined by the coaction corestricted along the diagonal coordinate map,
 not by the action of points. Everything holds over an arbitrary commutative ring, including a
@@ -44,18 +49,18 @@ distinct weights.
 
 ## Main declarations
 
-* `TauCeti.SchurAlgebra.weightIdempotent`: the weight idempotent `e_α`.
-* `TauCeti.SchurAlgebra.weightIdempotent_eq_basis`: for `α` of degree `d`, `e_α` is the dual
-  basis element of the diagonal monomial `∏ₐ Xₐₐ^{αₐ}`.
-* `TauCeti.SchurAlgebra.completeOrthogonalIdempotents_weightIdempotent`: the `e_α` with `α` of
-  degree `d` form a complete family of orthogonal idempotents.
-* `TauCeti.SchurAlgebra.range_convolutionAction_weightIdempotent`: on a polynomial
-  representation of degree `d`, the image of `e_α` is the `α`-weight space of the diagonal
-  matrices.
+* {forward}`TauCeti.SchurAlgebra.weightIdempotent`: the weight idempotent $`e_{\alpha}`.
+* {forward}`TauCeti.SchurAlgebra.weightIdempotent_eq_basis`: for $`\alpha` of degree $`d`,
+  $`e_{\alpha}` is the dual basis element of the diagonal monomial $`\prod_a X_{aa}^{\alpha_a}`.
+* {forward}`TauCeti.SchurAlgebra.completeOrthogonalIdempotents_weightIdempotent`: the $`e_{\alpha}`
+  with $`\alpha` of degree $`d` form a complete family of orthogonal idempotents.
+* {forward}`TauCeti.SchurAlgebra.range_convolutionAction_weightIdempotent`: on a polynomial
+  representation of degree $`d`, the image of $`e_{\alpha}` is the $`\alpha`-weight space of the
+  diagonal matrices.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, Lecture Notes in Math. 830, Chapter 3.
+* J. A. Green, _Polynomial Representations of GLₙ_, Lecture Notes in Math. 830, Chapter 3.
 -/
 
 public section
@@ -68,20 +73,21 @@ open MatrixMonoid
 
 variable (R : Type*) [CommRing R] (ι : Type*) [Fintype ι] [DecidableEq ι] (d : ℕ)
 
-/-- The weight idempotent `e_α` of the Schur algebra: restrict a homogeneous coordinate to the
-diagonal matrices and take the coefficient of `tᵅ`. It is zero unless `α` has degree `d`. -/
+/-- The weight idempotent $`e_{\alpha}` of the Schur algebra: restrict a homogeneous coordinate to
+the diagonal matrices and take the coefficient of $`t^{\alpha}`. It is zero unless {lean}`α` has
+degree {lean}`d`. -/
 noncomputable def weightIdempotent (α : ι →₀ ℕ) : SchurAlgebra R ι d :=
   (homogeneousDiagonalCoalgHom R ι d).convPrecomp
     (toConv (Comodule.monoidCoeff R (Multiplicative (ι →₀ ℕ)) (.ofAdd α)))
 
-/-- The weight idempotent `e_α` evaluates a homogeneous coordinate by restricting it to the
-diagonal matrices and taking the coefficient of `tᵅ`. -/
+/-- The weight idempotent $`e_{\alpha}` evaluates a homogeneous coordinate by restricting it to the
+diagonal matrices and taking the coefficient of $`t^{\alpha}`. -/
 theorem weightIdempotent_apply (α : ι →₀ ℕ) (x : (homogeneousSubcoalgebra R ι d).toSubmodule) :
     weightIdempotent R ι d α x = (diagonalBialgHom R ι x).coeff (.ofAdd α) := by
   simp [weightIdempotent]
 
-/-- The weight idempotent `e_α` takes the value `1` on the diagonal monomial `∏ₐ Xₐₐ^{αₐ}`
-and `0` on every other matrix monomial. -/
+/-- The weight idempotent $`e_{\alpha}` takes the value $`1` on the diagonal monomial
+$`\prod_a X_{aa}^{\alpha_a}` and $`0` on every other matrix monomial. -/
 @[simp]
 theorem weightIdempotent_apply_basis (α : ι →₀ ℕ) (s : {s : ι × ι →₀ ℕ // s.degree = d}) :
     weightIdempotent R ι d α (homogeneousSubcoalgebraBasis R ι d s) =
@@ -93,8 +99,8 @@ theorem weightIdempotent_apply_basis (α : ι →₀ ℕ) (s : {s : ι × ι →
   · simp only [eq_false hd, Finsupp.eq_mapDomain_diag_iff, false_and, ite_false]
     simp
 
-/-- For `α` of degree `d`, the weight idempotent `e_α` is the element of the Schur basis dual to
-the diagonal monomial `∏ₐ Xₐₐ^{αₐ}`. -/
+/-- For {lean}`α` of degree {lean}`d`, the weight idempotent $`e_{\alpha}` is the element of the
+Schur basis dual to the diagonal monomial $`\prod_a X_{aa}^{\alpha_a}`. -/
 theorem weightIdempotent_eq_basis {α : ι →₀ ℕ} (hα : α.degree = d) :
     weightIdempotent R ι d α =
       basis R ι d ⟨α.mapDomain (fun i ↦ (i, i)), by simpa using hα⟩ := by
@@ -102,7 +108,7 @@ theorem weightIdempotent_eq_basis {α : ι →₀ ℕ} (hα : α.degree = d) :
   rw [basis_repr_apply, basis_repr_apply, weightIdempotent_apply_basis, basis_apply]
   simp [Subtype.ext_iff]
 
-/-- The weight idempotent `e_α` vanishes unless `α` has degree `d`. -/
+/-- The weight idempotent $`e_{\alpha}` vanishes unless {lean}`α` has degree {lean}`d`. -/
 @[simp]
 theorem weightIdempotent_eq_zero {α : ι →₀ ℕ} (hα : α.degree ≠ d) :
     weightIdempotent R ι d α = 0 := by
@@ -112,7 +118,7 @@ theorem weightIdempotent_eq_zero {α : ι →₀ ℕ} (hα : α.degree ≠ d) :
   intro h
   exact absurd (by simpa [h] using s.property) hα
 
-/-- **The weight idempotents are orthogonal idempotents.** -/
+/-- *The weight idempotents are orthogonal idempotents.* -/
 theorem orthogonalIdempotents_weightIdempotent :
     OrthogonalIdempotents (weightIdempotent R ι d) :=
   (DiagonalizableGroup.orthogonalIdempotents_convPrecomp_monoidCoeff
@@ -125,7 +131,7 @@ theorem weightIdempotent_mul_weightIdempotent (α β : ι →₀ ℕ) :
       if α = β then weightIdempotent R ι d α else 0 :=
   (orthogonalIdempotents_weightIdempotent R ι d).mul_eq α β
 
-/-- **The weight idempotents of the weights of degree `d` sum to the identity.** -/
+/-- *The weight idempotents of the weights of degree {lean}`d` sum to the identity.* -/
 theorem sum_weightIdempotent :
     ∑ α ∈ Finset.univ.finsuppAntidiag d, weightIdempotent R ι d α = 1 := by
   refine (basis R ι d).ext_elem fun s ↦ ?_
@@ -143,8 +149,8 @@ theorem sum_weightIdempotent :
   · simp only [eq_false hs, false_and, ite_false]
     simp
 
-/-- **The weight idempotents of the weights of degree `d` form a complete family of orthogonal
-idempotents in the Schur algebra.** -/
+/-- *The weight idempotents of the weights of degree {lean}`d` form a complete family of orthogonal
+idempotents in the Schur algebra.* -/
 theorem completeOrthogonalIdempotents_weightIdempotent :
     CompleteOrthogonalIdempotents
       fun α : (Finset.univ : Finset ι).finsuppAntidiag d ↦ weightIdempotent R ι d α.val :=
@@ -159,37 +165,38 @@ section Comodule
 variable {R ι d} {M : Type*} [AddCommMonoid M] [Module R M]
   [Comodule R (homogeneousSubcoalgebra R ι d).toSubmodule M]
 
-/-- On a polynomial representation of degree `d`, the weight idempotent `e_α` acts as the
-projection onto the `α`-weight component for the diagonal matrices. -/
+/-- On a polynomial representation of degree {lean}`d`, the weight idempotent $`e_{\alpha}` acts as
+the projection onto the {lean}`α`-weight component for the diagonal matrices. -/
 theorem convolutionAction_weightIdempotent_eq_weightProj (α : ι →₀ ℕ) :
     letI := Comodule.Corestrict (M := M) (homogeneousDiagonalCoalgHom R ι d)
     Comodule.convolutionAction (M := M) (weightIdempotent R ι d α) =
       Comodule.weightProj R (Multiplicative (ι →₀ ℕ)) M (.ofAdd α) :=
   DiagonalizableGroup.convolutionAction_convPrecomp_monoidCoeff M _ _
 
-/-- The weight idempotent `e_α` maps a polynomial representation of degree `d` into its
-`α`-weight space for the diagonal matrices. -/
+/-- The weight idempotent $`e_{\alpha}` maps a polynomial representation of degree {lean}`d` into
+its {lean}`α`-weight space for the diagonal matrices. -/
 theorem convolutionAction_weightIdempotent_mem_weightSpace (α : ι →₀ ℕ) (m : M) :
     Comodule.convolutionAction (weightIdempotent R ι d α) m ∈
       DiagonalizableGroup.weightSpace M (homogeneousDiagonalCoalgHom R ι d) (.ofAdd α) :=
   DiagonalizableGroup.convolutionAction_convPrecomp_monoidCoeff_mem_weightSpace _ _ m
 
-/-- The weight idempotent `e_α` fixes the `α`-weight space for the diagonal matrices. -/
+/-- The weight idempotent $`e_{\alpha}` fixes the {lean}`α`-weight space for the diagonal matrices.
+-/
 theorem convolutionAction_weightIdempotent_of_mem {α : ι →₀ ℕ} {m : M}
     (hm : m ∈ DiagonalizableGroup.weightSpace M (homogeneousDiagonalCoalgHom R ι d) (.ofAdd α)) :
     Comodule.convolutionAction (weightIdempotent R ι d α) m = m :=
   DiagonalizableGroup.convolutionAction_convPrecomp_monoidCoeff_of_mem hm
 
-/-- The weight idempotent `e_α` kills the `β`-weight space for the diagonal matrices when
-`β ≠ α`. -/
+/-- The weight idempotent $`e_{\alpha}` kills the {lean}`β`-weight space for the diagonal matrices
+when $`\beta \ne \alpha`. -/
 theorem convolutionAction_weightIdempotent_of_mem_of_ne {α β : ι →₀ ℕ} (hne : α ≠ β) {m : M}
     (hm : m ∈ DiagonalizableGroup.weightSpace M (homogeneousDiagonalCoalgHom R ι d) (.ofAdd β)) :
     Comodule.convolutionAction (weightIdempotent R ι d α) m = 0 :=
   DiagonalizableGroup.convolutionAction_convPrecomp_monoidCoeff_of_mem_of_ne
     (Multiplicative.ofAdd.injective.ne hne) hm
 
-/-- **On a polynomial representation of degree `d`, the image of the weight idempotent `e_α` is
-the `α`-weight space for the diagonal matrices.** -/
+/-- *On a polynomial representation of degree {lean}`d`, the image of the weight idempotent
+$`e_{\alpha}` is the {lean}`α`-weight space for the diagonal matrices.* -/
 theorem range_convolutionAction_weightIdempotent (α : ι →₀ ℕ) :
     LinearMap.range (Comodule.convolutionAction (M := M) (weightIdempotent R ι d α)) =
       DiagonalizableGroup.weightSpace M (homogeneousDiagonalCoalgHom R ι d) (.ofAdd α) :=

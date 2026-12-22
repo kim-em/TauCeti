@@ -7,39 +7,45 @@ module
 
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal matrices in the matrix monoid
 
-The diagonal matrices indexed by a finite type `ι` form the commutative monoid `𝔸^ι` under
-entrywise multiplication. Its coordinate bialgebra is `R[t_i] = R[ℕ^ι]`, the monoid algebra of
-`ι →₀ ℕ` in which every monomial `tᵅ` is group-like. The inclusion `𝔸^ι → M_ι` has coordinate map
+The diagonal matrices indexed by a finite type $`\iota` form the commutative monoid
+$`\mathbb{A}^{\iota}` under entrywise multiplication. Its coordinate bialgebra is
+$`R[t_i] = R[\mathbb{N}^{\iota}]`, the monoid algebra of {forward_lean}`ι →₀ ℕ` in which every
+monomial $`t^{\alpha}` is group-like. The inclusion $`\mathbb{A}^{\iota} \to M_{\iota}` has
+coordinate map
 
-`π : Xᵢⱼ ↦ if i = j then tᵢ else 0`,
+$`\pi : X_{ij} \mapsto \begin{cases} t_i & \text{if } i = j \\ 0 & \text{otherwise} \end{cases}`,
 
-`TauCeti.MatrixMonoid.diagonalBialgHom`, a morphism of bialgebras in the opposite direction,
-pulling coordinate functions on the matrices back to the diagonal matrices. It sends the matrix
-monomial `x^s = ∏ Xᵢⱼ^{s(i,j)}` to zero unless `s` is supported on the diagonal, in which case it
-sends it to `t^{s₁}`, where `s₁` is the row content of `s` (its pushforward along `Prod.fst`).
+{forward}`TauCeti.MatrixMonoid.diagonalBialgHom`, a morphism of bialgebras in the opposite
+direction, pulling coordinate functions on the matrices back to the diagonal matrices. It sends the
+matrix monomial $`x^s = \prod X_{ij}^{s(i,j)}` to zero unless $`s` is supported on the diagonal, in
+which case it sends it to $`t^{s_1}`, where $`s_1` is the row content of $`s` (its pushforward along
+{name}`Prod.fst`).
 
-Restricted to the homogeneous coordinates of degree `d`, this is the coalgebra morphism
-`TauCeti.MatrixMonoid.homogeneousDiagonalCoalgHom`. Corestricting the coaction of a polynomial
-representation of degree `d` along it restricts the representation to the diagonal matrices. The
-resulting weight spaces are the subject of
-`TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.WeightIdempotent`.
+Restricted to the homogeneous coordinates of degree $`d`, this is the coalgebra morphism
+{forward}`TauCeti.MatrixMonoid.homogeneousDiagonalCoalgHom`. Corestricting the coaction of a
+polynomial representation of degree $`d` along it restricts the representation to the diagonal
+matrices. The resulting weight spaces are the subject of
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.WeightIdempotent`.
 
 Everything holds over an arbitrary commutative ring, including an empty index type.
 
 ## Main declarations
 
-* `TauCeti.MatrixMonoid.diagonalBialgHom`: the coordinate map of the diagonal matrices.
-* `TauCeti.MatrixMonoid.diagonalBialgHom_monomial`: its value on a matrix monomial.
-* `TauCeti.MatrixMonoid.homogeneousDiagonalCoalgHom`: its restriction to the homogeneous
-  coordinates of degree `d`.
+* {forward}`TauCeti.MatrixMonoid.diagonalBialgHom`: the coordinate map of the diagonal matrices.
+* {forward}`TauCeti.MatrixMonoid.diagonalBialgHom_monomial`: its value on a matrix monomial.
+* {forward}`TauCeti.MatrixMonoid.homogeneousDiagonalCoalgHom`: its restriction to the homogeneous
+  coordinates of degree $`d`.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, Lecture Notes in Math. 830, Chapter 3.
+* J. A. Green, _Polynomial Representations of GLₙ_, Lecture Notes in Math. 830, Chapter 3.
 -/
 
 public section
@@ -51,7 +57,7 @@ namespace TauCeti.MatrixMonoid
 
 variable (R : Type*) [CommRing R] (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- The value of the diagonal coordinate map on the matrix-entry coordinate `Xᵢⱼ`. -/
+/-- The value of the diagonal coordinate map on the matrix-entry coordinate $`X_{ij}`. -/
 private noncomputable def diagonalEntry (ij : ι × ι) : MonoidAlgebra R (Multiplicative (ι →₀ ℕ)) :=
   if ij.1 = ij.2 then MonoidAlgebra.single (.ofAdd (Finsupp.single ij.1 1)) 1 else 0
 
@@ -65,9 +71,9 @@ private theorem diagonalAlgHom_apply (x : CoordinateRing R ι) :
   simp [diagonalAlgHom]
 
 /-- The coordinate map of the diagonal matrices: pullback of coordinate functions along the
-inclusion of the monoid `𝔸^ι` of diagonal matrices, under entrywise multiplication, into the
-monoid of matrices. The diagonal coordinate `Xᵢᵢ` goes to the variable `tᵢ` of `R[ℕ^ι]` and the
-other coordinates go to `0`. -/
+inclusion of the monoid $`\mathbb{A}^{\iota}` of diagonal matrices, under entrywise multiplication,
+into the monoid of matrices. The diagonal coordinate $`X_{ii}` goes to the variable $`t_i` of
+$`R[\mathbb{N}^{\iota}]` and the other coordinates go to $`0`. -/
 noncomputable def diagonalBialgHom :
     coordinateBialgebra R ι →ₐc[R] MonoidAlgebra R (Multiplicative (ι →₀ ℕ)) :=
   BialgHom.ofAlgHom (diagonalAlgHom R ι)
@@ -82,15 +88,15 @@ private theorem diagonalBialgHom_apply (x : CoordinateRing R ι) :
     diagonalBialgHom R ι (coordinateBialgebraAlgEquiv R ι x) = aeval (diagonalEntry R ι) x :=
   diagonalAlgHom_apply R ι x
 
-/-- The diagonal matrices have diagonal coordinates `tᵢ` and off-diagonal coordinates `0`. -/
+/-- The diagonal matrices have diagonal coordinates $`t_i` and off-diagonal coordinates $`0`. -/
 @[simp]
 theorem diagonalBialgHom_X (i j : ι) :
     diagonalBialgHom R ι (coordinateBialgebraAlgEquiv R ι (X (i, j))) =
       if i = j then MonoidAlgebra.single (.ofAdd (Finsupp.single i 1)) 1 else 0 := by
   simp [diagonalBialgHom_apply, diagonalEntry]
 
-/-- The diagonal coordinate map sends the matrix monomial `x^s` to `t^{s₁}`, where `s₁` is the
-row content of `s`, if `s` is supported on the diagonal, and to `0` otherwise. -/
+/-- The diagonal coordinate map sends the matrix monomial $`x^s` to $`t^{s_1}`, where $`s_1` is the
+row content of {lean}`s`, if {lean}`s` is supported on the diagonal, and to $`0` otherwise. -/
 @[simp]
 theorem diagonalBialgHom_monomial (s : ι × ι →₀ ℕ) :
     diagonalBialgHom R ι (coordinateBialgebraAlgEquiv R ι (monomial s 1)) =
@@ -108,9 +114,9 @@ theorem diagonalBialgHom_monomial (s : ι × ι →₀ ℕ) :
     exact Finset.prod_eq_zero hij (by
       simp [diagonalEntry, hne, zero_pow (Finsupp.mem_support_iff.mp hij)])
 
-/-- The coordinate map of the diagonal matrices on the homogeneous coordinates of degree `d`.
-Corestricting the coaction of a polynomial representation of degree `d` along this coalgebra map
-restricts the representation to the diagonal matrices. -/
+/-- The coordinate map of the diagonal matrices on the homogeneous coordinates of degree {lean}`d`.
+Corestricting the coaction of a polynomial representation of degree {lean}`d` along this coalgebra
+map restricts the representation to the diagonal matrices. -/
 noncomputable def homogeneousDiagonalCoalgHom (d : ℕ) :
     (homogeneousSubcoalgebra R ι d).toSubmodule →ₗc[R]
       MonoidAlgebra R (Multiplicative (ι →₀ ℕ)) :=

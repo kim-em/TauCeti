@@ -12,6 +12,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Reductive.Differential
 public import TauCeti.Algebra.AlgebraicGroup.Representation.LieStable
 import TauCeti.Algebra.Lie.Reductive.CompleteReducibility
 
+set_option doc.verso true
+
 /-!
 # Complete reducibility for reductive affine groups
 
@@ -27,16 +29,20 @@ groups, this gives the equivalence between reductivity and linear reductivity in
 zero. Every rational representation, including an infinite-dimensional one, is therefore
 completely reducible.
 
-The Lie-algebra inputs are `reductiveCommHopfAlgProperty.hasCentralRadical_lieAlgebra` and
-`reductiveCommHopfAlgProperty.isSemisimple_differential_of_mem_center`. The passage back to
-comodules uses `Comodule.isCompletelyReducible_iff_forall_differential_mem`. The differentiated
-Lie action is assembled as in `TauCeti.Algebra.AlgebraicGroup.Representation.CompleteReducibility`.
+The Lie-algebra inputs are
+{name (full := TauCeti.reductiveCommHopfAlgProperty.hasCentralRadical_lieAlgebra)}`reductiveCommHopfAlgProperty.hasCentralRadical_lieAlgebra`
+and
+{name (full := TauCeti.reductiveCommHopfAlgProperty.isSemisimple_differential_of_mem_center)}`reductiveCommHopfAlgProperty.isSemisimple_differential_of_mem_center`.
+The passage back to comodules uses
+{name (full := TauCeti.Comodule.isCompletelyReducible_iff_forall_differential_mem)}`Comodule.isCompletelyReducible_iff_forall_differential_mem`.
+The differentiated Lie action is assembled as in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Representation.CompleteReducibility`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 22.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
-* `TauCeti.Algebra.Lie.Reductive.CompleteReducibility`, for complete reducibility with
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 22.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
+* {module}`TauCeti.Algebra.Lie.Reductive.CompleteReducibility`, for complete reducibility with
   semisimple central action.
 -/
 

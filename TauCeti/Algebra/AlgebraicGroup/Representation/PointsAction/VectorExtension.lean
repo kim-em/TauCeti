@@ -11,6 +11,8 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.Coalgebra.Comodule.Cohomology.Points
 public import TauCeti.GroupTheory.GroupExtension.Gauge
 
+set_option doc.verso true
+
 /-!
 # Regular factor sets of vector extensions
 
@@ -19,18 +21,18 @@ set is a regular two-cochain. The group-extension cocycle identity identifies th
 as closed for the given linear quotient action. A regular primitive corrects the section
 to a group-scheme section, by multiplication on the left with the negative primitive.
 
-The vector kernel is presented as `Spec (Sym P)`, for a finite projective module `P`.
-Its coefficient module is `P*`, and all calculations take place on points over arbitrary
-commutative algebras. No diagonalizability hypothesis is needed for this calculation;
+The vector kernel is presented as $`\operatorname{Spec}(\operatorname{Sym} P)`, for a finite
+projective module $`P`. Its coefficient module is $`P^*`, and all calculations take place on points
+over arbitrary commutative algebras. No diagonalizability hypothesis is needed for this calculation;
 such a hypothesis can supply a primitive by averaging in applications.
 
-The factor-set and gauge calculations reuse `TauCeti.GroupExtension.factorSetFun` and
-`TauCeti.GroupExtension.isMulCocycle₂_factorSetFun`, and
-`GroupExtension.Section.factorSetFun_gauge` gives the correction law.
+The factor-set and gauge calculations reuse {name}`TauCeti.GroupExtension.factorSetFun` and
+{name}`TauCeti.GroupExtension.isMulCocycle₂_factorSetFun`, and
+{name}`GroupExtension.Section.factorSetFun_gauge` gives the correction law.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§15.9–15.10 and Proposition 15.31.
+* J. S. Milne, _Algebraic Groups_ (2017), §§15.9–15.10 and Proposition 15.31.
 -/
 
 public section
@@ -129,7 +131,7 @@ theorem rTensor_vectorPointsSection_factorSet {A B : CommAlgCat.{u} R} (φ : A �
     map_mul, map_inv, mapValue_vectorPointsSection]
 
 /-- The regular two-cochain of the factor set of a section, read off at the universal pair.
-The convention is `s(g)s(j) = i(c(g,j))s(gj)`. -/
+The convention is $`s(g)s(j) = i(c(g,j))s(gj)`. -/
 noncomputable def vectorFactorSet :
     (Module.Dual R P ⊗[R] D) ⊗[R] D :=
   (TensorProduct.assoc R (Module.Dual R P) D D).symm
@@ -213,7 +215,7 @@ theorem hochschildDifferential_vectorFactorSet :
   simp only [WithConv.points_smul_def, toAdd_ofAdd] at hadd
   linear_combination (norm := module) -hadd
 
-/-- Changing a regular section by a regular one-cochain changes its factor set by `db`.
+/-- Changing a regular section by a regular one-cochain changes its factor set by $`db`.
 The gauge multiplies on the left, fixing the sign of the subsequent correction. -/
 theorem factorSetFun_gauge_pointCochain (b : Module.Dual R P ⊗[R] D)
     (A : CommAlgCat.{u} R) (g j : WithConv (D →ₐ[R] A)) :

@@ -18,8 +18,8 @@ set_option doc.verso true
 For a morphism $`f : H \longrightarrow K` of commutative Hopf algebras, its scheme-theoretic image
 has coordinate algebra {forward}`CommHopfAlgCat.image` of $`f`, that is $`H / \ker f`; finite type
 of $`K` makes the canonical inclusion {name}`TauCeti.CommHopfAlgCat.imageι`, of type
-$`\operatorname{image} f \longrightarrow K`, finite type. If this inclusion is faithfully flat, every algebraically closed point of the image lifts to a point of
-$`\operatorname{Spec} K`.
+$`\operatorname{image} f \longrightarrow K`, finite type. If this inclusion is faithfully flat,
+every algebraically closed point of the image lifts to a point of $`\operatorname{Spec} K`.
 
 There are two ways to descend unipotence from $`\operatorname{Spec} K` to the image. A faithfully
 flat inclusion lifts every geometric point of the image to the source. More directly, when $`K` is

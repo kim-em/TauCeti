@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Isogeny.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.RingTheory.Etale.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale kernels of isogenies in characteristic zero
@@ -20,16 +23,18 @@ finite type.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.IsIsogeny.algebraEtale_quotient_kernelHopfIdeal_of_charZero`: in
+* {forward}`TauCeti.CommHopfAlgCat.IsIsogeny.algebraEtale_quotient_kernelHopfIdeal_of_charZero`: in
   characteristic zero the kernel of an isogeny is étale.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 3 (Cartier's theorem).
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §11.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 3 (Cartier's theorem).
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §11.4.
 
-The proof combines `moduleFinite_quotient_kernelHopfIdeal`, `HopfAlgebra.isReduced_of_charZero`
-and `algebraEtale_iff_finite_and_isReduced`.
+The proof combines
+{name (full := TauCeti.CommHopfAlgCat.moduleFinite_quotient_kernelHopfIdeal)}`moduleFinite_quotient_kernelHopfIdeal`,
+{name (full := TauCeti.HopfAlgebra.isReduced_of_charZero)}`HopfAlgebra.isReduced_of_charZero` and
+{name (full := TauCeti.algebraEtale_iff_finite_and_isReduced)}`algebraEtale_iff_finite_and_isReduced`.
 -/
 
 public section

@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Categorical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized points of Hopf-ideal quotient inclusions
@@ -17,8 +20,8 @@ Hopf-ideal quotient with the usual precomposition map on algebra-valued points.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.grpObjPointsMulEquiv_comp_quotientGrpObjInclusion`: the represented
-  quotient inclusion acts on generalized points by the quotient-points homomorphism.
+* {forward}`TauCeti.CommHopfAlgCat.grpObjPointsMulEquiv_comp_quotientGrpObjInclusion`: the
+  represented quotient inclusion acts on generalized points by the quotient-points homomorphism.
 
 ## References
 

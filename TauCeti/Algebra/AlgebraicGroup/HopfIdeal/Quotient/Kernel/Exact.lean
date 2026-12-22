@@ -15,76 +15,92 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Finiteness
 import TauCeti.RingTheory.Flat.Descent
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short exact sequences of affine groups
 
-A sequence of affine groups `1 → N → G → Q → 1` is **exact** when `G → Q` is faithfully flat (a
-quotient map) and `N → G` is a closed immersion identifying `N` with the scheme-theoretic kernel
-of `G → Q` (Milne, *Algebraic Groups*, §5.c). In coordinate Hopf algebras the arrows reverse:
-such a sequence is a pair of morphisms
+A sequence of affine groups $`1 \to N \to G \to Q \to 1` is *exact* when $`G \to Q` is faithfully
+flat (a quotient map) and $`N \to G` is a closed immersion identifying $`N` with the
+scheme-theoretic kernel of $`G \to Q` (Milne, _Algebraic Groups_, §5.c). In coordinate Hopf algebras
+the arrows reverse: such a sequence is a pair of morphisms
 
-```text
+```
 O(Q) --p--> O(G) --i--> O(N)
 ```
 
-of commutative Hopf algebras with `p` faithfully flat, `i` surjective, and `ker i` equal to the
-kernel Hopf ideal `O(G) · p(O(Q)⁺)`. This file records that notion,
-`TauCeti.CommHopfAlgCat.IsShortExact`, over an arbitrary commutative base ring, with no
+of commutative Hopf algebras with $`p` faithfully flat, $`i` surjective, and $`\ker i` equal to the
+kernel Hopf ideal $`O(G) \cdot p(O(Q)^+)`. This file records that notion,
+{forward}`TauCeti.CommHopfAlgCat.IsShortExact`, over an arbitrary commutative base ring, with no
 smoothness, reducedness or finite-type hypotheses, and derives its basic consequences.
 
 * Up to isomorphism, the closed subgroup in a short exact sequence is the scheme-theoretic kernel:
-  `p` together with the quotient map by `kernelHopfIdeal p` is short exact, and every short exact
-  sequence is isomorphic to this one (`isShortExact_iff_exists_iso`).
-* The quotient is recovered from the subgroup: the functions on `G` invariant under `N` are
-  exactly the functions pulled back from `Q` (`IsShortExact.coinvariants_eq_range`).
-* On `A`-points, for every commutative `R`-algebra `A`, the sequence
-  `N(A) → G(A) → Q(A)` is exact at `G(A)` (`IsShortExact.ker_mapPointsFunctor_app_eq_range`),
-  so the points of `N` map to the identity of `Q(A)`
-  (`IsShortExact.mapDomain_hom_mapDomain_hom_eq_one`), and `N(A) → G(A)` is injective
-    (`CommHopfAlgCat.Hom.mapPointsFunctor_app_injective_of_surjective`). In general
-  `G(A) → Q(A)` is surjective only after a faithfully flat extension of `A`; it is surjective when
-  `A` is an algebraically closed field and `p` is of finite type
-  (`mapPointsFunctor_app_surjective_of_faithfullyFlat`).
+  $`p` together with the quotient map by $`\operatorname{kernelHopfIdeal}(p)` is short exact, and
+  every short exact sequence is isomorphic to this one
+  ({forward (full := TauCeti.CommHopfAlgCat.isShortExact_iff_exists_iso)}`isShortExact_iff_exists_iso`).
+* The quotient is recovered from the subgroup: the functions on $`G` invariant under $`N` are
+  exactly the functions pulled back from $`Q`
+  ({forward (full := TauCeti.CommHopfAlgCat.IsShortExact.coinvariants_eq_range)}`IsShortExact.coinvariants_eq_range`).
+* On $`A`-points, for every commutative $`R`-algebra $`A`, the sequence $`N(A) \to G(A) \to Q(A)` is
+  exact at $`G(A)`
+  ({forward (full := TauCeti.CommHopfAlgCat.IsShortExact.ker_mapPointsFunctor_app_eq_range)}`IsShortExact.ker_mapPointsFunctor_app_eq_range`),
+  so the points of $`N` map to the identity of $`Q(A)`
+  ({forward (full := TauCeti.CommHopfAlgCat.IsShortExact.mapDomain_hom_mapDomain_hom_eq_one)}`IsShortExact.mapDomain_hom_mapDomain_hom_eq_one`),
+  and $`N(A) \to G(A)` is injective
+  ({name}`CommHopfAlgCat.Hom.mapPointsFunctor_app_injective_of_surjective`). In general
+  $`G(A) \to Q(A)` is surjective only after a faithfully flat extension of $`A`; it is surjective
+  when $`A` is an algebraically closed field and $`p` is of finite type
+  ({name (full := TauCeti.CommHopfAlgCat.mapPointsFunctor_app_surjective_of_faithfullyFlat)}`mapPointsFunctor_app_surjective_of_faithfullyFlat`).
 * The quotient map is an isogeny exactly when the subgroup is finite
-  (`IsShortExact.isIsogeny_iff_moduleFinite`).
-* When `G` is finite projective over the base and `Q` is of finite type, the quotient map
-  `G → Q` is finite locally free (`IsShortExact.moduleProjective`).
-* Short exact sequences are stable under arbitrary base change (`IsShortExact.baseChange`), and
-  short exactness descends along a faithfully flat one (`isShortExact_baseChangeMap_iff`): the
-  proof descends faithful flatness, surjectivity and the equality of kernel Hopf ideals, so it
-  keeps the full scheme-theoretic kernel and needs neither smoothness nor finite type. Over a
-  field, exactness can thus be checked after any field extension, such as an algebraic closure.
+  ({forward (full := TauCeti.CommHopfAlgCat.IsShortExact.isIsogeny_iff_moduleFinite)}`IsShortExact.isIsogeny_iff_moduleFinite`).
+* When $`G` is finite projective over the base and $`Q` is of finite type, the quotient map
+  $`G \to Q` is finite locally free
+  ({forward (full := TauCeti.CommHopfAlgCat.IsShortExact.moduleProjective)}`IsShortExact.moduleProjective`).
+* Short exact sequences are stable under arbitrary base change
+  ({forward (full := TauCeti.CommHopfAlgCat.IsShortExact.baseChange)}`IsShortExact.baseChange`), and
+  short exactness descends along a faithfully flat one
+  ({forward (full := TauCeti.CommHopfAlgCat.isShortExact_baseChangeMap_iff)}`isShortExact_baseChangeMap_iff`):
+  the proof descends faithful flatness, surjectivity and the equality of kernel Hopf ideals, so it
+  keeps the full scheme-theoretic kernel and needs neither smoothness nor finite type. Over a field,
+  exactness can thus be checked after any field extension, such as an algebraic closure.
 * Short exactness is invariant under bialgebra equivalences of the three coordinate algebras
-  intertwining two sequences, also across universes (`isShortExact_iff_of_bialgEquiv`), and in
-  particular under isomorphisms of the coordinate algebras (`isShortExact_iso_iff`).
+  intertwining two sequences, also across universes
+  ({forward (full := TauCeti.CommHopfAlgCat.isShortExact_iff_of_bialgEquiv)}`isShortExact_iff_of_bialgEquiv`),
+  and in particular under isomorphisms of the coordinate algebras
+  ({forward (full := TauCeti.CommHopfAlgCat.isShortExact_iso_iff)}`isShortExact_iso_iff`).
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.IsShortExact`: short exactness of `O(Q) ⟶ O(G) ⟶ O(N)`.
-* `TauCeti.CommHopfAlgCat.IsShortExact.comp_eq_unit_comp_counit`: the composite `N → Q` is
-  trivial.
-* `TauCeti.CommHopfAlgCat.IsShortExact.kernelIso`: the identification of `N` with the kernel.
-* `TauCeti.CommHopfAlgCat.isShortExact_mkQuotient_kernelHopfIdeal`: the canonical short exact
-  sequence of a faithfully flat morphism.
-* `TauCeti.CommHopfAlgCat.isShortExact_iff_exists_iso`: short exact sequences are, up to
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact`: short exactness of
+  $`O(Q) \longrightarrow O(G) \longrightarrow O(N)`.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.comp_eq_unit_comp_counit`: the composite $`N \to Q`
+  is trivial.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.kernelIso`: the identification of $`N` with the
+  kernel.
+* {forward}`TauCeti.CommHopfAlgCat.isShortExact_mkQuotient_kernelHopfIdeal`: the canonical short
+  exact sequence of a faithfully flat morphism.
+* {forward}`TauCeti.CommHopfAlgCat.isShortExact_iff_exists_iso`: short exact sequences are, up to
   isomorphism, the canonical ones.
-* `TauCeti.CommHopfAlgCat.IsShortExact.coinvariants_eq_range`: `O(Q) = O(G)^N`.
-* `TauCeti.CommHopfAlgCat.IsShortExact.ker_mapPointsFunctor_app_eq_range`: exactness on points.
-* `TauCeti.CommHopfAlgCat.IsShortExact.isIsogeny_iff_moduleFinite`: finite kernels and isogenies.
-* `TauCeti.CommHopfAlgCat.IsShortExact.moduleProjective`: the quotient map of finite projective
-  groups is finite locally free.
-* `TauCeti.CommHopfAlgCat.IsShortExact.baseChange`: base change of short exact sequences.
-* `TauCeti.CommHopfAlgCat.isShortExact_iff_of_bialgEquiv`: invariance under bialgebra equivalences
-  of the coordinate algebras.
-* `TauCeti.CommHopfAlgCat.isShortExact_iso_iff`: invariance under coordinate isomorphisms.
-* `TauCeti.CommHopfAlgCat.isShortExact_baseChangeMap_iff`: faithfully flat descent of short exact
-  sequences.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.coinvariants_eq_range`: $`O(Q) = O(G)^N`.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.ker_mapPointsFunctor_app_eq_range`: exactness on
+  points.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.isIsogeny_iff_moduleFinite`: finite kernels and
+  isogenies.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.moduleProjective`: the quotient map of finite
+  projective groups is finite locally free.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.baseChange`: base change of short exact sequences.
+* {forward}`TauCeti.CommHopfAlgCat.isShortExact_iff_of_bialgEquiv`: invariance under bialgebra
+  equivalences of the coordinate algebras.
+* {forward}`TauCeti.CommHopfAlgCat.isShortExact_iso_iff`: invariance under coordinate isomorphisms.
+* {forward}`TauCeti.CommHopfAlgCat.isShortExact_baseChangeMap_iff`: faithfully flat descent of short
+  exact sequences.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.c, exact sequences of algebraic groups.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15--16.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c, exact sequences of algebraic groups.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15--16.
 -/
 
 public section
@@ -99,16 +115,16 @@ universe u v w
 
 variable {R : Type u} [CommRing R] {Q G N : _root_.CommHopfAlgCat.{v} R}
 
-/-- Coordinate morphisms `p : O(Q) ⟶ O(G)` and `i : O(G) ⟶ O(N)` form a **short exact
-sequence** of affine groups `1 → N → G → Q → 1` when `G → Q` is faithfully flat, `N → G` is a
-closed immersion, and `N` is the scheme-theoretic kernel of `G → Q`: the ideal cutting out `N`
-is the kernel Hopf ideal of `p`. -/
+/-- Coordinate morphisms $`p : O(Q) \longrightarrow O(G)` and $`i : O(G) \longrightarrow O(N)` form
+a *short exact sequence* of affine groups $`1 \to N \to G \to Q \to 1` when $`G \to Q` is faithfully
+flat, $`N \to G` is a closed immersion, and {lean}`N` is the scheme-theoretic kernel of $`G \to Q`:
+the ideal cutting out {lean}`N` is the kernel Hopf ideal of {lean}`p`. -/
 structure IsShortExact (p : Q ⟶ G) (i : G ⟶ N) : Prop where
-  /-- The quotient map `G → Q` is faithfully flat. -/
+  /-- The quotient map $`G \to Q` is faithfully flat. -/
   faithfullyFlat : p.hom.toAlgHom.toRingHom.FaithfullyFlat
-  /-- The map `N → G` is a closed immersion. -/
+  /-- The map $`N \to G` is a closed immersion. -/
   surjective : Function.Surjective i.hom
-  /-- The closed subgroup `N` of `G` is the kernel of `G → Q`. -/
+  /-- The closed subgroup {lean}`N` of {lean}`G` is the kernel of $`G \to Q`. -/
   ker_eq : RingHom.ker i.hom.toAlgHom.toRingHom = (kernelHopfIdeal p).toIdeal
 
 namespace IsShortExact
@@ -123,7 +139,7 @@ theorem kerOfSurjective_eq_kernelHopfIdeal (h : IsShortExact p i) :
   rw [HopfIdeal.mem_kerOfSurjective, ← HopfIdeal.mem_toIdeal, ← h.ker_eq, RingHom.mem_ker,
     AlgHom.toRingHom_eq_coe, RingHom.coe_coe, BialgHom.coe_toAlgHom]
 
-/-- The composite `N → G → Q` of a short exact sequence is the trivial homomorphism. -/
+/-- The composite $`N \to G \to Q` of a short exact sequence is the trivial homomorphism. -/
 @[reassoc (attr := simp)]
 theorem comp_eq_unit_comp_counit (h : IsShortExact p i) :
     p ≫ i = _root_.CommHopfAlgCat.ofHom
@@ -131,11 +147,12 @@ theorem comp_eq_unit_comp_counit (h : IsShortExact p i) :
   (comp_eq_unit_comp_counit_iff p i).mpr h.ker_eq.ge
 
 /-- The subgroup in a short exact sequence is isomorphic to the scheme-theoretic kernel of the
-quotient map, compatibly with the inclusions into `G` (`mkQuotient_comp_kernelIso_hom`). -/
+quotient map, compatibly with the inclusions into {lean}`G`
+({forward}`mkQuotient_comp_kernelIso_hom`). -/
 noncomputable def kernelIso (h : IsShortExact p i) : quotient G (kernelHopfIdeal p) ≅ N :=
   quotientIsoOfKerOfSurjectiveEq i h.surjective h.kerOfSurjective_eq_kernelHopfIdeal
 
-/-- The identification of the subgroup with the kernel respects the inclusions into `G`. -/
+/-- The identification of the subgroup with the kernel respects the inclusions into {lean}`G`. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_kernelIso_hom (h : IsShortExact p i) :
     mkQuotient G (kernelHopfIdeal p) ≫ h.kernelIso.hom = i :=
@@ -143,21 +160,22 @@ theorem mkQuotient_comp_kernelIso_hom (h : IsShortExact p i) :
     h.kerOfSurjective_eq_kernelHopfIdeal
 
 /-- The inverse identification of the subgroup with the kernel respects the inclusions into
-`G`. -/
+{lean}`G`. -/
 @[reassoc (attr := simp)]
 theorem comp_kernelIso_inv (h : IsShortExact p i) :
     i ≫ h.kernelIso.inv = mkQuotient G (kernelHopfIdeal p) :=
   comp_quotientIsoOfKerOfSurjectiveEq_inv i h.surjective h.kerOfSurjective_eq_kernelHopfIdeal
 
-/-- The functions on `G` invariant under the subgroup `N` of a short exact sequence are exactly
-the functions pulled back from the quotient `Q`. -/
+/-- The functions on {lean}`G` invariant under the subgroup {lean}`N` of a short exact sequence are
+exactly the functions pulled back from the quotient {lean}`Q`. -/
 theorem coinvariants_eq_range (h : IsShortExact p i) :
     (HopfIdeal.kerOfSurjective i.hom h.surjective).coinvariants = p.hom.toAlgHom.range := by
   rw [h.kerOfSurjective_eq_kernelHopfIdeal]
   exact coinvariants_kernelHopfIdeal_eq_range p h.faithfullyFlat
 
-/-- Exactness on points: for every commutative `R`-algebra `A`, an `A`-point of `G` maps to the
-identity of `Q(A)` exactly when it comes from an `A`-point of `N`. -/
+/-- Exactness on points: for every commutative {lean}`R`-algebra {lean}`A`, an {lean}`A`-point of
+{lean}`G` maps to the identity of $`Q(A)` exactly when it comes from an {lean}`A`-point of
+{lean}`N`. -/
 theorem ker_mapPointsFunctor_app_eq_range (h : IsShortExact p i) (A : CommAlgCat.{w} R) :
     ((CommHopfAlgCat.Hom.mapPointsFunctor p).app A).hom.ker =
       ((CommHopfAlgCat.Hom.mapPointsFunctor i).app A).hom.range := by
@@ -165,8 +183,8 @@ theorem ker_mapPointsFunctor_app_eq_range (h : IsShortExact p i) (A : CommAlgCat
     h.kerOfSurjective_eq_kernelHopfIdeal,
     quotientPointsSubgroup_kernelHopfIdeal_eq_ker_mapPointsFunctor]
 
-/-- The points of the closed subgroup `N` of a short exact sequence map to the identity of the
-quotient `Q`. -/
+/-- The points of the closed subgroup {lean}`N` of a short exact sequence map to the identity of the
+quotient {lean}`Q`. -/
 theorem mapDomain_hom_mapDomain_hom_eq_one (h : IsShortExact p i) {A : Type w} [CommRing A]
     [Algebra R A] (n : WithConv (N →ₐ[R] A)) :
     BialgHom.mapDomain p.hom (BialgHom.mapDomain i.hom n) = 1 :=
@@ -181,8 +199,9 @@ theorem isIsogeny_iff_moduleFinite (h : IsShortExact p i) : IsIsogeny p ↔ Modu
   let e := (CommHopfAlgCat.ofIso h.kernelIso).toAlgEquiv.toLinearEquiv
   exact ⟨fun _ ↦ Module.Finite.equiv e, fun _ ↦ Module.Finite.equiv e.symm⟩
 
-/-- The quotient map `G → Q` of a short exact sequence is finite locally free when `G` is finite
-projective over the base and `Q` is of finite type: `O(G)` is a projective `O(Q)`-module. -/
+/-- The quotient map $`G \to Q` of a short exact sequence is finite locally free when {lean}`G` is
+finite projective over the base and {lean}`Q` is of finite type: $`O(G)` is a projective
+$`O(Q)`-module. -/
 theorem moduleProjective [Algebra.FiniteType R Q] [Module.Projective R G] [Module.Finite R G]
     (h : IsShortExact p i) :
     letI := p.hom.toAlgHom.toAlgebra
@@ -199,8 +218,8 @@ theorem moduleProjective [Algebra.FiniteType R Q] [Module.Projective R G] [Modul
     Module.FinitePresentation.of_finite_of_finitePresentation Q G
   exact Module.Flat.projective_of_finitePresentation
 
-/-- A short exact sequence of affine groups `1 → N → G → Q → 1` remains short exact after an
-arbitrary base change `R → T`. -/
+/-- A short exact sequence of affine groups $`1 \to N \to G \to Q \to 1` remains short exact after
+an arbitrary base change $`R \to T`. -/
 theorem baseChange (h : IsShortExact p i) (T : Type w) [CommRing T] [Algebra R T] :
     IsShortExact (baseChangeMap (K := T) p) (baseChangeMap (K := T) i) := by
   -- Elaborating the three fields against the expected structure type unfolds the base changes

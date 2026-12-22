@@ -14,23 +14,32 @@ import TauCeti.Algebra.AlgebraicGroup.Isogeny.Etale
 import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.FormallySmooth
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentials of affine isogenies
 
-The differential of an isogeny with étale scheme-theoretic kernel is bijective, over any
-commutative base ring, with values in any coefficient algebra, and with no smoothness or
-finiteness hypothesis on either group: the coordinate map is then étale. The differential
-therefore gives a Lie algebra equivalence `lieEquivOfEtaleKernel` over any coefficient algebra,
-and `cotangentDualLieEquivOfEtaleKernel` on the cotangent-dual Lie algebras. The kernel need not be
-trivial: this comparison applies, for example, to central isogenies with nontrivial étale kernel.
+The differential of an isogeny with étale scheme-theoretic kernel is bijective, over any commutative
+base ring, with values in any coefficient algebra, and with no smoothness or finiteness hypothesis
+on either group: the coordinate map is then étale. The differential therefore gives a Lie algebra
+equivalence
+{forward (full := TauCeti.CommHopfAlgCat.IsIsogeny.lieEquivOfEtaleKernel)}`lieEquivOfEtaleKernel`
+over any coefficient algebra, and
+{forward (full := TauCeti.CommHopfAlgCat.IsIsogeny.cotangentDualLieEquivOfEtaleKernel)}`cotangentDualLieEquivOfEtaleKernel`
+on the cotangent-dual Lie algebras. The kernel need not be trivial: this comparison applies, for
+example, to central isogenies with nontrivial étale kernel.
 
 Over a field the converse holds too: the differential of an isogeny is bijective exactly when its
 kernel is étale, which distinguishes separable from inseparable isogenies in positive
 characteristic. The converse uses the identification of the Lie algebra of the kernel with the
 kernel of the differential. In characteristic zero the kernel of every isogeny is étale, by
-Cartier's theorem (`IsIsogeny.algebraEtale_quotient_kernelHopfIdeal_of_charZero`), so
-`cotangentDualLieEquivOfCharZero` supplies the equivalence without any kernel hypothesis.
+Cartier's theorem
+({name (full := TauCeti.CommHopfAlgCat.IsIsogeny.algebraEtale_quotient_kernelHopfIdeal_of_charZero)}`IsIsogeny.algebraEtale_quotient_kernelHopfIdeal_of_charZero`),
+so
+{forward (full := TauCeti.CommHopfAlgCat.IsIsogeny.cotangentDualLieEquivOfCharZero)}`cotangentDualLieEquivOfCharZero`
+supplies the equivalence without any kernel hypothesis.
 
 An isogeny from a smooth affine group over a field preserves Lie dimension, with no hypothesis on
 the target. Smoothness identifies Lie dimension with the Krull dimension of the coordinate ring,
@@ -40,15 +49,19 @@ characteristic is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2 and 10.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§6 and 11.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2 and 10.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§6 and 11.
 
-The étale-kernel results build on `CommHopfAlgCat.etale_iff_algebraEtale_quotient_kernelHopfIdeal`
-and `BialgHom.derivationCompLieHom_bijective_of_formallyEtale`, and the converse over a field on
-`CommHopfAlgCat.finrank_kernelLie`; the Lie dimension comparison uses
-`HopfAlgebra.smooth_iff_finrank_lie_eq_ringKrullDim` and `IsIsogeny.ringKrullDim_eq`, and
-descends smoothness with `IsIsogeny.finiteType_source` and
-`AlgHom.smoothCommHopfAlgProperty_of_injective`.
+The étale-kernel results build on
+{name}`CommHopfAlgCat.etale_iff_algebraEtale_quotient_kernelHopfIdeal` and
+{name}`BialgHom.derivationCompLieHom_bijective_of_formallyEtale`, and the converse over a field on
+{name (full := TauCeti.CommHopfAlgCat.finrank_kernelLie)}`CommHopfAlgCat.finrank_kernelLie`; the Lie
+dimension comparison uses
+{name (full := TauCeti.HopfAlgebra.smooth_iff_finrank_lie_eq_ringKrullDim)}`HopfAlgebra.smooth_iff_finrank_lie_eq_ringKrullDim`
+and {name (full := TauCeti.CommHopfAlgCat.IsIsogeny.ringKrullDim_eq)}`IsIsogeny.ringKrullDim_eq`,
+and descends smoothness with
+{name (full := TauCeti.CommHopfAlgCat.IsIsogeny.finiteType_source)}`IsIsogeny.finiteType_source` and
+{name}`AlgHom.smoothCommHopfAlgProperty_of_injective`.
 -/
 
 public section
@@ -95,9 +108,9 @@ theorem lieEquivOfEtaleKernel_toLieHom (hf : IsIsogeny f)
   ext d a
   rfl
 
-/-- The Lie equivalence acts by precomposition of counit-valued derivations with the
-coordinate map. Use `rw` with this lemma: registering it for `simp` would prevent cancellation
-of the equivalence with its inverse. -/
+/-- The Lie equivalence acts by precomposition of counit-valued derivations with the coordinate map.
+Use {tactic}`rw` with this lemma: registering it for {tactic}`simp` would prevent cancellation of
+the equivalence with its inverse. -/
 theorem lieEquivOfEtaleKernel_apply (hf : IsIsogeny f)
     (hker : Algebra.Etale R (K ⧸ (kernelHopfIdeal f).toIdeal))
     (d : Derivation R K (Bialgebra.CounitAlgebra R K B)) :
@@ -108,7 +121,7 @@ theorem lieEquivOfEtaleKernel_apply (hf : IsIsogeny f)
     _ = derivationComp (B := B) f.hom d := derivationCompLieHom_apply _ _
 
 /-- The Lie equivalence acts pointwise by precomposition, transporting the resulting value
-between the two counit coefficient algebras through the coefficient algebra `B`. -/
+between the two counit coefficient algebras through the coefficient algebra {lean}`B`. -/
 @[simp]
 theorem lieEquivOfEtaleKernel_apply_apply (hf : IsIsogeny f)
     (hker : Algebra.Etale R (K ⧸ (kernelHopfIdeal f).toIdeal))
@@ -131,7 +144,7 @@ noncomputable def cotangentDualLieEquivOfEtaleKernel (hf : IsIsogeny f)
     ((hf.lieEquivOfEtaleKernel (B := R) hker).trans
       (Derivation.cotangentDualLieEquiv (R := R) (H := H)).symm)
 
-/-- The cotangent-dual Lie equivalence acts by the existing differential. Use `rw`:
+/-- The cotangent-dual Lie equivalence acts by the existing differential. Use {tactic}`rw`:
 a simp rule here would prevent cancellation with the inverse equivalence. -/
 theorem cotangentDualLieEquivOfEtaleKernel_apply (hf : IsIsogeny f)
     (hker : Algebra.Etale R (K ⧸ (kernelHopfIdeal f).toIdeal))
@@ -180,9 +193,10 @@ theorem algebraEtale_quotient_kernelHopfIdeal_iff_bijective_derivationCompLieHom
     (LieHom.ker_eq_bot _).mpr hbij.1]
   exact Module.finrank_zero_of_subsingleton
 
-/-- An isogeny from a smooth affine group over any field preserves Lie dimension: the Lie
-algebras of the source `Spec K` and the target `Spec H` have the same dimension, with no
-hypothesis on the target. The coordinate arrow reverses the group-scheme arrow. -/
+/-- An isogeny from a smooth affine group over any field preserves Lie dimension: the Lie algebras
+of the source $`\operatorname{Spec} K` and the target $`\operatorname{Spec} H` have the same
+dimension, with no hypothesis on the target. The coordinate arrow reverses the group-scheme arrow.
+-/
 theorem finrank_lie_eq [Algebra.Smooth k K] (hf : IsIsogeny f) :
     Module.finrank k (Derivation k K (Bialgebra.CounitAlgebra k K k)) =
       Module.finrank k (Derivation k H (Bialgebra.CounitAlgebra k H k)) := by
@@ -208,7 +222,7 @@ noncomputable def cotangentDualLieEquivOfCharZero (hf : IsIsogeny f) :
   hf.cotangentDualLieEquivOfEtaleKernel hf.algebraEtale_quotient_kernelHopfIdeal_of_charZero
 
 /-- The characteristic-zero Lie equivalence acts by the differential on cotangent duals.
-Use `rw` to retain cancellation of the equivalence and its inverse during simplification. -/
+Use {tactic}`rw` to retain cancellation of the equivalence and its inverse during simplification. -/
 theorem cotangentDualLieEquivOfCharZero_apply (hf : IsIsogeny f)
     (x : Module.Dual k (Bialgebra.CotangentSpace k K)) :
     hf.cotangentDualLieEquivOfCharZero x = Derivation.dualCotangentMap f.hom x := by

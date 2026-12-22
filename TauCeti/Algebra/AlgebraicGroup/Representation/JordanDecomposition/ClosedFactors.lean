@@ -14,6 +14,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Reduced
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.ClosedSubgroup
 import TauCeti.Algebra.AlgebraicGroup.Smooth.PerfectField
 import TauCeti.Algebra.Coalgebra.Cocommutative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed Jordan factors of commutative affine groups
@@ -31,13 +34,15 @@ The test-algebra universe is independent of the base-field and coordinate-algebr
 For nonreduced test algebras, these are scheme-theoretic Jordan factors; no assertion of
 operator semisimplicity over such algebras is made.
 
-The construction uses the regular projections `semisimplePartBialgHom` and
-`unipotentPartBialgHom` and the coordinate image factorization `CommHopfAlgCat.image`.
+The construction uses the regular projections
+{forward_lean (ns := TauCeti.HopfAlgebra.Point)}`semisimplePartBialgHom` and
+{forward_lean (ns := TauCeti.HopfAlgebra.Point)}`unipotentPartBialgHom` and the coordinate image
+factorization {name (full := TauCeti.CommHopfAlgCat.image)}`CommHopfAlgCat.image`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §4.7.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.4 and 3.1.
+* A. Borel, _Linear Algebraic Groups_, §4.7.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.4 and 3.1.
 -/
 
 public section

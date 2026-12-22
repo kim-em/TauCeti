@@ -7,23 +7,28 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Basic
 
+set_option doc.verso true
+
 /-!
 # The kernel pair of an affine group homomorphism in coordinates
 
-For a coordinate morphism `f : H ⟶ K`, the kernel pair of `Spec K → Spec H` is
-isomorphic to `Spec K × ker f`. On points the isomorphism sends `(g, n)` to `(g, g n)`;
-its inverse sends `(g, h)` to `(g, g⁻¹ h)`. This file constructs the corresponding
-`K`-algebra equivalence `K ⊗[H] K ≃ₐ[K] K ⊗[R] (K ⧸ kernelHopfIdeal f)`.
+For a coordinate morphism $`f : H \longrightarrow K`, the kernel pair of
+$`\operatorname{Spec} K \to \operatorname{Spec} H` is isomorphic to
+$`\operatorname{Spec} K \times \ker f`. On points the isomorphism sends $`(g, n)` to $`(g, g n)`;
+its inverse sends $`(g, h)` to $`(g, g^{-1} h)`. This file constructs the corresponding $`K`-algebra
+equivalence
+$`K \otimes_H K \simeq_{K\text{-alg}} K \otimes_R (K / \operatorname{kernelHopfIdeal}(f))`.
 
 No flatness or surjectivity hypothesis is needed. The isomorphism supplies the kernel-pair
-calculation used to descend properties of affine-group morphisms from their kernels.
-The construction uses `kernelHopfIdeal_toIdeal_le_ker_iff` and the convolution functoriality
-of `BialgHom.mapDomain` and `AlgHom.mapValue`.
+calculation used to descend properties of affine-group morphisms from their kernels. The
+construction uses
+{name (full := TauCeti.CommHopfAlgCat.kernelHopfIdeal_toIdeal_le_ker_iff)}`kernelHopfIdeal_toIdeal_le_ker_iff`
+and the convolution functoriality of {name}`BialgHom.mapDomain` and {name}`AlgHom.mapValue`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §14.
-* J. S. Milne, *Algebraic Groups* (2017), §5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.
 -/
 
 public section
@@ -40,7 +45,7 @@ variable {R : Type u} [CommRing R] {H K : _root_.CommHopfAlgCat.{v} R}
 noncomputable section
 
 /-- The product of the universal source point and universal kernel point, as a map of
-`H`-algebras. -/
+{lean}`H`-algebras. -/
 private def kernelPairRight (f : H ⟶ K) :
     letI := f.hom.toAlgHom.toAlgebra
     K →ₐ[H] K ⊗[R] (K ⧸ (kernelHopfIdeal f).toIdeal) := by
@@ -68,7 +73,7 @@ private def kernelPairRight (f : H ⟶ K) :
     { (ofConv (toConv l * toConv r)).toRingHom with
       commutes' h := AlgHom.congr_fun he h }
 
-/-- The coordinate map of `(g,n) ↦ (g,gn)`. -/
+/-- The coordinate map of $`(g,n) \mapsto (g,gn)`. -/
 private def kernelPairForward (f : H ⟶ K) :
     letI := f.hom.toAlgHom.toAlgebra
     K ⊗[H] K →ₐ[K] K ⊗[R] (K ⧸ (kernelHopfIdeal f).toIdeal) := by
@@ -101,7 +106,7 @@ private def kernelPairRatio (f : H ⟶ K) :
   simpa only [BialgHom.mapDomain_apply, AlgHom.convOne_def, ofConv_toConv] using
     congrArg ofConv hratio
 
-/-- The coordinate map of `(g,h) ↦ (g,g⁻¹h)`. -/
+/-- The coordinate map of $`(g,h) \mapsto (g,g^{-1}h)`. -/
 private def kernelPairBackward (f : H ⟶ K) :
     letI := f.hom.toAlgHom.toAlgebra
     K ⊗[R] (K ⧸ (kernelHopfIdeal f).toIdeal) →ₐ[K] K ⊗[H] K := by
@@ -237,7 +242,7 @@ private theorem kernelPairForward_comp_backward (f : H ⟶ K) :
 
 /-- The coordinate algebra of the kernel pair of an affine group homomorphism is the tensor
 product of the source coordinate algebra with that of its scheme-theoretic kernel.
-The map on points is `(g,n) ↦ (g,gn)`. -/
+The map on points is $`(g,n) \mapsto (g,gn)`. -/
 def kernelPairTensorEquiv (f : H ⟶ K) :
     letI := f.hom.toAlgHom.toAlgebra
     K ⊗[H] K ≃ₐ[K] K ⊗[R] (K ⧸ (kernelHopfIdeal f).toIdeal) := by
@@ -275,7 +280,7 @@ theorem kernelPairTensorEquiv_tmul (f : H ⟶ K) (x y : K) :
       (Ideal.Quotient.mkₐ R (kernelHopfIdeal f).toIdeal))) y
 
 /-- On a quotient representative, the inverse kernel-pair equivalence uses the antipode
-in the first leg of comultiplication and then balances the tensor product over `H`. -/
+in the first leg of comultiplication and then balances the tensor product over {lean}`H`. -/
 @[simp]
 theorem kernelPairTensorEquiv_symm_tmul_mk (f : H ⟶ K) (x y : K) :
     letI := f.hom.toAlgHom.toAlgebra

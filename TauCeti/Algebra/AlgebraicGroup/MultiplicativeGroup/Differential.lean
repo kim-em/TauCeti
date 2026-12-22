@@ -8,29 +8,34 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Differential
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Tangent
 import TauCeti.Algebra.Bialgebra.MonoidAlgebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiated actions of cocharacters
 
-For a cocharacter `l : H →ₐc[R] R[T;T⁻¹]` of a bialgebra `H` over a characteristic-zero domain `R`,
-the unit tangent vector `(MultiplicativeGroup.tangentLinearEquiv).symm 1` of `𝔾ₘ` separates integer
-characters `m ↦ (m : R)`. Consequently, on every torsion-free `H`-comodule `V`, the `m`-weight
-space of `l` (transported to `R[Multiplicative ℤ]` via
-`AddMonoidAlgebra.toMultiplicativeBialgEquiv`) equals the `(m : R)`-eigenspace of the unit tangent
-differential of `l`.
+For a cocharacter $`l`, a bialgebra homomorphism over $`R` from $`H` to $`R[T;T^{-1}]` of a
+bialgebra $`H` over a characteristic-zero domain $`R`, the unit tangent vector of
+$`\mathbb{G}_m` (the preimage of $`1` under {name}`TauCeti.MultiplicativeGroup.tangentLinearEquiv`)
+separates integer characters $`m \mapsto (m : R)`. Consequently, on every torsion-free
+$`H`-comodule $`V`, the $`m`-weight space of $`l` (transported to
+$`R[\operatorname{Multiplicative}\,\mathbb{Z}]` via
+{name}`AddMonoidAlgebra.toMultiplicativeBialgEquiv`) equals the $`(m : R)`-eigenspace of the unit
+tangent differential of $`l`.
 
-This requires neither an antipode on `H` nor finiteness on `V`.
+This requires neither an antipode on $`H` nor finiteness on $`V`.
 
 ## Main declarations
 
-* `BialgHom.weightSpace_cocharacter_eq_eigenspace`: over a characteristic-zero domain, cocharacter
-  weight spaces on torsion-free comodules coincide with eigenspaces of the unit tangent
+* {forward}`BialgHom.weightSpace_cocharacter_eq_eigenspace`: over a characteristic-zero domain,
+  cocharacter weight spaces on torsion-free comodules coincide with eigenspaces of the unit tangent
   differential.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and I.7.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12 and 22.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and I.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12 and 22.
 -/
 
 public section
@@ -40,8 +45,9 @@ open scoped LaurentPolynomial
 
 namespace BialgHom
 
-/-- Over a characteristic-zero domain `R`, the `m`-weight space of `l : H →ₐc[R] R[T;T⁻¹]` on any
-torsion-free `H`-comodule `V` equals the `(m : R)`-eigenspace of its unit tangent differential. -/
+/-- Over a characteristic-zero domain {lean}`R`, the {lean}`m`-weight space of
+{lean}`l : H →ₐc[R] R[T;T⁻¹]` on any torsion-free {lean}`H`-comodule {lean}`V` equals the
+$`(m : R)`-eigenspace of its unit tangent differential. -/
 theorem weightSpace_cocharacter_eq_eigenspace {R H : Type*} [CommRing R] [IsDomain R] [CharZero R]
     [CommRing H] [Bialgebra R H] (l : H →ₐc[R] LaurentPolynomial R) (V : Type*) [AddCommGroup V]
     [Module R V] [Module.IsTorsionFree R V] [Comodule R H V] (m : ℤ) :

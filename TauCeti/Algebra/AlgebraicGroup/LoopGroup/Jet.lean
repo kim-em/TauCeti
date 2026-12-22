@@ -12,75 +12,99 @@ public import TauCeti.RingTheory.PowerSeries.Jet
 public import TauCeti.Algebra.HopfAlgebra.DirectLimit
 import TauCeti.Algebra.Coalgebra.Convolution
 import TauCeti.RingTheory.PowerSeries.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jet groups and the positive loop group
 
-Let `H` be a commutative Hopf algebra over a commutative ring `k`, the coordinate ring of an affine
-group `G`. For a commutative `k`-algebra `R`, the positive loop group is `L⁺G(R) = G(R⟦X⟧)`, the
-convolution group `WithConv (H →ₐ[k] R⟦X⟧)` of points of `H` in `R⟦X⟧`. This file presents it as
-the inverse limit of the jet groups, as affine group functors.
+Let $`H` be a commutative Hopf algebra over a commutative ring $`k`, the coordinate ring of an
+affine group $`G`. For a commutative $`k`-algebra $`R`, the positive loop group is
+$`L^+G(R) = G(R[\![X]\!])`, the convolution group {name}`WithConv` of the $`k`-algebra maps
+$`H \to R[\![X]\!]`, the points of $`H` in $`R[\![X]\!]`. This file presents it as the inverse
+limit of the jet groups, as affine group functors.
 
-The **jet group of level `N`** is the affine group `J_N G = Res_{k[X]/(X ^ N) / k} G`, the Weil
-restriction along `k[X]/(X ^ N)` of the base change of `G`. Its coordinate ring is the commutative
-Hopf `k`-algebra `jetHopfAlgebra k H N`, and its points are `J_N G(R) = G(R[X]/(X ^ N))`
-(`jetPointsMulEquiv`). Truncation `R[X]/(X ^ (N + 1)) → R[X]/(X ^ N)` is induced by the Hopf
-algebra map `jetTruncation k H N`, and taking jets of coefficients gives the projections
-`jetProjection N : G(R⟦X⟧) → J_N G(R)`. They identify `L⁺G(R)` with the group `jetLimit k H R` of
-compatible sequences of jets (`positiveLoopJetLimitMulEquiv`), naturally in `R`, and the kernel of
-the `N`-th projection is the congruence subgroup `K_N(R)` of level `(X ^ N)`.
+The *jet group of level $`N`* is the affine group $`J_N G = \operatorname{Res}_{k[X]/(X^N) / k} G`,
+the Weil restriction along $`k[X]/(X^N)` of the base change of $`G`. Its coordinate ring is the
+commutative Hopf $`k`-algebra
+{forward (full := TauCeti.HopfAlgebra.jetHopfAlgebra)}`jetHopfAlgebra` of $`k`, $`H` and $`N`, and
+its points are $`J_N G(R) = G(R[X]/(X^N))`
+({forward (full := TauCeti.HopfAlgebra.jetPointsMulEquiv)}`jetPointsMulEquiv`). Truncation
+$`R[X]/(X^{N + 1}) \to R[X]/(X^N)` is induced by the Hopf algebra map
+{forward (full := TauCeti.HopfAlgebra.jetTruncation)}`jetTruncation` of $`k`, $`H` and $`N`, and
+taking jets of coefficients gives the projections
+{forward (full := TauCeti.HopfAlgebra.jetProjection)}`jetProjection`
+$`N : G(R[\![X]\!]) \to J_N G(R)`. They identify $`L^+G(R)` with the group
+{forward (full := TauCeti.HopfAlgebra.jetLimit)}`jetLimit` of $`k`, $`H` and $`R` of compatible
+sequences of jets
+({forward (full := TauCeti.HopfAlgebra.positiveLoopJetLimitMulEquiv)}`positiveLoopJetLimitMulEquiv`),
+naturally in $`R`, and the kernel of the $`N`-th projection is the congruence subgroup $`K_N(R)` of
+level $`(X^N)`.
 
-As an affine group, `L⁺G` is represented by the directed colimit `positiveLoopHopfAlgebra k H` of
-the jet Hopf algebras along the truncations, a commutative Hopf `k`-algebra
-(`DirectLimit.instHopfAlgebra`): its points over `R` are `L⁺G(R)`
-(`positiveLoopPointsMulEquiv`), naturally in `R` and compatibly with the projections to the jet
-groups. For the trivial group it is `k` (`positiveLoopHopfAlgebraSelfAlgEquiv`).
+As an affine group, $`L^+G` is represented by the directed colimit
+{forward (full := TauCeti.HopfAlgebra.positiveLoopHopfAlgebra)}`positiveLoopHopfAlgebra` of $`k`
+and $`H` of the jet Hopf algebras along the truncations, a commutative Hopf $`k`-algebra
+({name}`DirectLimit.instHopfAlgebra`): its points over $`R` are $`L^+G(R)`
+({forward (full := TauCeti.HopfAlgebra.positiveLoopPointsMulEquiv)}`positiveLoopPointsMulEquiv`),
+naturally in $`R` and compatibly with the projections to the jet groups. For the trivial group it is
+$`k`
+({forward (full := TauCeti.HopfAlgebra.positiveLoopHopfAlgebraSelfAlgEquiv)}`positiveLoopHopfAlgebraSelfAlgEquiv`).
 
-Everything holds for every commutative `k`-algebra `R`, nonreduced ones included, and over any
-commutative ring `k`. When `H` is of finite type or smooth over `k`, so is each
-`jetHopfAlgebra k H N`, by the instances `WeilRestriction.instFiniteType` and
-`WeilRestriction.instSmooth`; so for `H` of finite type the jet groups are algebraic groups and
-this is the presentation of `L⁺G` as a proalgebraic group.
+Everything holds for every commutative $`k`-algebra $`R`, nonreduced ones included, and over any
+commutative ring $`k`. When $`H` is of finite type or smooth over $`k`, so is each
+{forward (full := TauCeti.HopfAlgebra.jetHopfAlgebra)}`jetHopfAlgebra` of $`k`, $`H` and $`N`, by
+the instances
+{name (full := TauCeti.Algebra.WeilRestriction.instFiniteType)}`WeilRestriction.instFiniteType` and
+{name (scope := "TauCeti.RingTheory.WeilRestriction.Smooth")}`TauCeti.Algebra.WeilRestriction.instSmooth`;
+so for $`H` of finite type the jet groups are algebraic groups and this is the presentation of
+$`L^+G` as a proalgebraic group.
 
 ## Main definitions
 
-* `TauCeti.HopfAlgebra.jetHopfAlgebra k H N`: the coordinate Hopf algebra of the jet group of
-  level `N`.
-* `TauCeti.HopfAlgebra.jetPointsMulEquiv`: the group isomorphism `J_N G(R) ≃* G(R[X]/(X ^ N))`.
-* `TauCeti.HopfAlgebra.jetTruncation k H N`: the Hopf algebra map inducing the truncation
-  `J_(N+1) G → J_N G`.
-* `TauCeti.HopfAlgebra.jetProjection`: the projection `L⁺G(R) → J_N G(R)`.
-* `TauCeti.HopfAlgebra.jetLimit`: the inverse limit of the groups `J_N G(R)` along the
+* {forward}`TauCeti.HopfAlgebra.jetHopfAlgebra` of $`k`, $`H` and $`N`: the coordinate Hopf algebra
+  of the jet group of level $`N`.
+* {forward}`TauCeti.HopfAlgebra.jetPointsMulEquiv`: the group isomorphism
+  $`J_N G(R) \simeq_{*} G(R[X]/(X^N))`.
+* {forward}`TauCeti.HopfAlgebra.jetTruncation` of $`k`, $`H` and $`N`: the Hopf algebra map inducing
+  the truncation $`J_{N+1} G \to J_N G`.
+* {forward}`TauCeti.HopfAlgebra.jetProjection`: the projection $`L^+G(R) \to J_N G(R)`.
+* {forward}`TauCeti.HopfAlgebra.jetLimit`: the inverse limit of the groups $`J_N G(R)` along the
   truncations.
-* `TauCeti.HopfAlgebra.positiveLoopJetLimitMulEquiv`: the isomorphism of `L⁺G(R)` with that
-  inverse limit.
-* `TauCeti.HopfAlgebra.positiveLoopHopfAlgebra`: the coordinate Hopf algebra of `L⁺G`, the
-  directed colimit of the jet Hopf algebras.
-* `TauCeti.HopfAlgebra.positiveLoopPointsMulEquiv`: its points are the positive loops.
-* `TauCeti.HopfAlgebra.positiveLoopHopfAlgebraSelfAlgEquiv`: for the trivial group it is `k`.
-* `TauCeti.HopfAlgebra.positiveLoopEvalZero` and `TauCeti.HopfAlgebra.constantPositiveLoop`:
-  evaluation `L⁺G(R) → G(R)` at `X = 0` and the constant loops, a section of it.
+* {forward}`TauCeti.HopfAlgebra.positiveLoopJetLimitMulEquiv`: the isomorphism of $`L^+G(R)` with
+  that inverse limit.
+* {forward}`TauCeti.HopfAlgebra.positiveLoopHopfAlgebra`: the coordinate Hopf algebra of $`L^+G`,
+  the directed colimit of the jet Hopf algebras.
+* {forward}`TauCeti.HopfAlgebra.positiveLoopPointsMulEquiv`: its points are the positive loops.
+* {forward}`TauCeti.HopfAlgebra.positiveLoopHopfAlgebraSelfAlgEquiv`: for the trivial group it is
+  $`k`.
+* {forward}`TauCeti.HopfAlgebra.positiveLoopEvalZero` and
+  {forward}`TauCeti.HopfAlgebra.constantPositiveLoop`: evaluation $`L^+G(R) \to G(R)` at $`X = 0`
+  and the constant loops, a section of it.
 
 ## Main results
 
-* `TauCeti.HopfAlgebra.jetPointsMulEquiv_mapDomain_jetTruncation`: on points, `jetTruncation` is
-  truncation of the coefficients.
-* `TauCeti.HopfAlgebra.ker_jetProjection`: the kernel of the `N`-th projection is the congruence
-  subgroup `K_N(R)` of level `(X ^ N)`.
-* `TauCeti.HopfAlgebra.positiveLoopJetLimitMulEquiv_naturality`: the isomorphism with the inverse
-  limit is natural in `R`.
-* `TauCeti.HopfAlgebra.positiveLoopEvalZero_naturality`: evaluation at `X = 0` is natural in `R`.
-* `TauCeti.HopfAlgebra.ker_positiveLoopEvalZero`: the kernel of evaluation at `X = 0` is `K_1(R)`.
-* `TauCeti.HopfAlgebra.jetProjection_positiveLoopPointsMulEquiv` and
-  `TauCeti.HopfAlgebra.positiveLoopPointsMulEquiv_naturality`: the points of
-  `positiveLoopHopfAlgebra k H` are compatible with the projections to the jet groups and natural
-  in `R`.
+* {forward}`TauCeti.HopfAlgebra.jetPointsMulEquiv_mapDomain_jetTruncation`: on points,
+  {forward (full := TauCeti.HopfAlgebra.jetTruncation)}`jetTruncation` is truncation of the
+  coefficients.
+* {forward}`TauCeti.HopfAlgebra.ker_jetProjection`: the kernel of the $`N`-th projection is the
+  congruence subgroup $`K_N(R)` of level $`(X^N)`.
+* {forward}`TauCeti.HopfAlgebra.positiveLoopJetLimitMulEquiv_naturality`: the isomorphism with the
+  inverse limit is natural in $`R`.
+* {forward}`TauCeti.HopfAlgebra.positiveLoopEvalZero_naturality`: evaluation at $`X = 0` is natural
+  in $`R`.
+* {forward}`TauCeti.HopfAlgebra.ker_positiveLoopEvalZero`: the kernel of evaluation at $`X = 0` is
+  $`K_1(R)`.
+* {forward}`TauCeti.HopfAlgebra.jetProjection_positiveLoopPointsMulEquiv` and
+  {forward}`TauCeti.HopfAlgebra.positiveLoopPointsMulEquiv_naturality`: the points of
+  {forward (full := TauCeti.HopfAlgebra.positiveLoopHopfAlgebra)}`positiveLoopHopfAlgebra` of
+  $`k` and $`H` are compatible with the projections to the jet groups and natural in $`R`.
 
 ## References
 
-* E. Frenkel, *Langlands correspondence for loop groups*, Cambridge Studies in Advanced
+* E. Frenkel, _Langlands correspondence for loop groups_, Cambridge Studies in Advanced
   Mathematics 103 (2007), §1.3.1.
-* J. S. Milne, *Algebraic Groups* (2017), §2.i.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.i.
 -/
 
 public section
@@ -92,10 +116,10 @@ namespace TauCeti.HopfAlgebra
 
 variable (k : Type*) [CommRing k] (H : Type*) [CommRing H] [_root_.HopfAlgebra k H]
 
-/-- **The jet group of level `N`.** The coordinate Hopf algebra of the affine group
-`J_N G = Res_{k[X]/(X ^ N) / k} G`, the Weil restriction along the truncated polynomial algebra
-`k[X]/(X ^ N)` of the base change of `G = Spec H`. Its points over `R` are `G(R[X]/(X ^ N))`
-(`jetPointsMulEquiv`). -/
+/-- *The jet group of level {lean}`N`.* The coordinate Hopf algebra of the affine group
+$`J_N G = \operatorname{Res}_{k[X]/(X^N) / k} G`, the Weil restriction along the truncated
+polynomial algebra $`k[X]/(X^N)` of the base change of $`G = \operatorname{Spec} H`. Its points over
+$`R` are $`G(R[X]/(X^N))` ({forward}`jetPointsMulEquiv`). -/
 abbrev jetHopfAlgebra (N : ℕ) : Type _ :=
   Algebra.WeilRestriction k (AdjoinRoot (Polynomial.X ^ N : k[X]))
     (AdjoinRoot (Polynomial.X ^ N : k[X]) ⊗[k] H)
@@ -104,11 +128,12 @@ section Points
 
 variable (R : Type*) [CommRing R] [Algebra k R]
 
-/-- **The points of the jet group.** The group isomorphism `J_N G(R) ≃* G(R[X]/(X ^ N))`: the
-points of the Weil restriction (`WeilRestriction.pointsMulEquiv`) are the points of the base
-change of `G` in `k[X]/(X ^ N) ⊗[k] R`, which are points of `G` in that algebra
-(`AlgHom.baseChangePointsMulEquiv`), and `k[X]/(X ^ N) ⊗[k] R = R[X]/(X ^ N)`
-(`AdjoinRoot.tensorXPowAlgEquiv`). -/
+/-- *The points of the jet group.* The group isomorphism $`J_N G(R) \simeq_{*} G(R[X]/(X^N))`: the
+points of the Weil restriction
+({name (full := TauCeti.Algebra.WeilRestriction.pointsMulEquiv)}`WeilRestriction.pointsMulEquiv`)
+are the points of the base change of $`G` in $`k[X]/(X^N) \otimes_{k} R`, which are points of $`G`
+in that algebra ({name}`AlgHom.baseChangePointsMulEquiv`), and
+$`k[X]/(X^N) \otimes_{k} R = R[X]/(X^N)` ({name}`AdjoinRoot.tensorXPowAlgEquiv`). -/
 noncomputable def jetPointsMulEquiv (N : ℕ) :
     WithConv (jetHopfAlgebra k H N →ₐ[k] R) ≃*
       WithConv (H →ₐ[k] AdjoinRoot (Polynomial.X ^ N : R[X])) :=
@@ -122,8 +147,9 @@ noncomputable def jetPointsMulEquiv (N : ℕ) :
 
 variable {k H R}
 
-/-- The point of `G(R[X]/(X ^ N))` attached to a point of the jet group takes `h` to the image of
-`1 ⊗ h` under the point of the base change classified by `WeilRestriction.homEquiv`. -/
+/-- The point of $`G(R[X]/(X^N))` attached to a point of the jet group takes {lean}`h` to the image
+of $`1 \otimes h` under the point of the base change classified by
+{name (full := TauCeti.Algebra.WeilRestriction.homEquiv)}`WeilRestriction.homEquiv`. -/
 @[simp]
 theorem jetPointsMulEquiv_apply_apply {N : ℕ} (f : WithConv (jetHopfAlgebra k H N →ₐ[k] R))
     (h : H) :
@@ -132,9 +158,9 @@ theorem jetPointsMulEquiv_apply_apply {N : ℕ} (f : WithConv (jetHopfAlgebra k 
         (Algebra.WeilRestriction.homEquiv k _ _ R f.ofConv (1 ⊗ₜ h)) := by
   simp [jetPointsMulEquiv]
 
-/-- **Naturality of `jetPointsMulEquiv` in `R`.** A map `φ : R →ₐ[k] S` acts on the points of
-the jet group by post-composition, and on `G(R[X]/(X ^ N))` through the coefficientwise map
-`R[X]/(X ^ N) → S[X]/(X ^ N)`. -/
+/-- *Naturality of {name}`jetPointsMulEquiv` in {lean}`R`.* A map {lean}`φ : R →ₐ[k] S` acts on the
+points of the jet group by post-composition, and on $`G(R[X]/(X^N))` through the coefficientwise map
+$`R[X]/(X^N) \to S[X]/(X^N)`. -/
 theorem jetPointsMulEquiv_naturality {S : Type*} [CommRing S] [Algebra k S] (φ : R →ₐ[k] S)
     {N : ℕ} (f : WithConv (jetHopfAlgebra k H N →ₐ[k] R)) :
     jetPointsMulEquiv k H S N (AlgHom.mapValue φ f) =
@@ -206,10 +232,10 @@ private theorem toConv_comp_jetTruncationAlgHom_mul
 
 variable (k H)
 
-/-- **Truncation of jets.** The Hopf algebra map `jetHopfAlgebra k H N → jetHopfAlgebra k H (N + 1)`
-of the truncation homomorphism `J_(N+1) G → J_N G`; on points it is the map
-`G(R[X]/(X ^ (N + 1))) → G(R[X]/(X ^ N))` induced by truncation
-(`jetPointsMulEquiv_mapDomain_jetTruncation`). -/
+/-- *Truncation of jets.* The Hopf algebra map
+{lean}`jetHopfAlgebra k H N → jetHopfAlgebra k H (N + 1)` of the truncation homomorphism
+$`J_{N+1} G \to J_N G`; on points it is the map $`G(R[X]/(X^{N + 1})) \to G(R[X]/(X^N))` induced by
+truncation ({forward}`jetPointsMulEquiv_mapDomain_jetTruncation`). -/
 noncomputable def jetTruncation : jetHopfAlgebra k H N →ₐc[k] jetHopfAlgebra k H (N + 1) :=
   .ofAlgHom (jetTruncationAlgHom k H N)
     (by
@@ -221,8 +247,9 @@ noncomputable def jetTruncation : jetHopfAlgebra k H N →ₐc[k] jetHopfAlgebra
 
 variable {k H}
 
-/-- **`jetTruncation` on points.** Under `jetPointsMulEquiv`, pre-composition with
-`jetTruncation k H N` is the map `G(T[X]/(X ^ (N + 1))) → G(T[X]/(X ^ N))` induced by truncation. -/
+/-- *{name}`jetTruncation` on points.* Under {name}`jetPointsMulEquiv`, pre-composition with
+{lean}`jetTruncation k H N` is the map $`G(T[X]/(X^{N + 1})) \to G(T[X]/(X^N))` induced by
+truncation. -/
 theorem jetPointsMulEquiv_mapDomain_jetTruncation
     (f : WithConv (jetHopfAlgebra k H (N + 1) →ₐ[k] T)) :
     jetPointsMulEquiv k H T N (BialgHom.mapDomain (jetTruncation k H N) f) =
@@ -239,9 +266,9 @@ section Limit
 
 variable (R : Type*) [CommRing R] [Algebra k R]
 
-/-- **The projection of the positive loop group to the jet group of level `N`.** The homomorphism
-`L⁺G(R) = G(R⟦X⟧) → J_N G(R)` taking the `N`-jets `R⟦X⟧ → R[X]/(X ^ N)` of the values of a
-point. -/
+/-- *The projection of the positive loop group to the jet group of level {lean}`N`.* The
+homomorphism $`L^+G(R) = G(R[\![X]\!]) \to J_N G(R)` taking the {lean}`N`-jets
+$`R[\![X]\!] \to R[X]/(X^N)` of the values of a point. -/
 noncomputable def jetProjection (N : ℕ) :
     WithConv (H →ₐ[k] R⟦X⟧) →* WithConv (jetHopfAlgebra k H N →ₐ[k] R) :=
   (jetPointsMulEquiv k H R N).symm.toMonoidHom.comp
@@ -249,14 +276,15 @@ noncomputable def jetProjection (N : ℕ) :
 
 variable {k H R}
 
-/-- Under `jetPointsMulEquiv`, the `N`-th projection takes the `N`-jets of the values. -/
+/-- Under {name}`jetPointsMulEquiv`, the {lean}`N`-th projection takes the {lean}`N`-jets of the
+values. -/
 @[simp]
 theorem jetPointsMulEquiv_jetProjection {N : ℕ} (g : WithConv (H →ₐ[k] R⟦X⟧)) :
     jetPointsMulEquiv k H R N (jetProjection k H R N g) =
       AlgHom.mapValue ((PowerSeries.jet R N).restrictScalars k) g := by
   rw [jetProjection, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.apply_symm_apply]
 
-/-- The projections are compatible with the truncations `J_(N+1) G → J_N G`. -/
+/-- The projections are compatible with the truncations $`J_{N+1} G \to J_N G`. -/
 theorem mapDomain_jetTruncation_jetProjection {N : ℕ} (g : WithConv (H →ₐ[k] R⟦X⟧)) :
     BialgHom.mapDomain (jetTruncation k H N) (jetProjection k H R (N + 1) g) =
       jetProjection k H R N g := by
@@ -266,8 +294,8 @@ theorem mapDomain_jetTruncation_jetProjection {N : ℕ} (g : WithConv (H →ₐ[
   congr 2
   exact AlgHom.ext fun f ↦ PowerSeries.algHomOfDvd_jet N.le_succ f
 
-/-- **The kernel of the `N`-th projection is the congruence subgroup `K_N(R)`** of level
-`(X ^ N)`: a loop has trivial `N`-jet exactly when it is the identity modulo `X ^ N`. -/
+/-- *The kernel of the {lean}`N`-th projection is the congruence subgroup $`K_N(R)`* of level
+$`(X^N)`: a loop has trivial {lean}`N`-jet exactly when it is the identity modulo $`X^N`. -/
 theorem ker_jetProjection (N : ℕ) :
     (jetProjection k H R N).ker = congruenceSubgroup k H (Ideal.span {PowerSeries.X ^ N}) := by
   have hker : RingHom.ker
@@ -283,8 +311,8 @@ theorem ker_jetProjection (N : ℕ) :
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, map_one]⟩
   simpa using congrArg (jetPointsMulEquiv k H R N) h
 
-/-- **Naturality of the projections in `R`.** For `φ : R →ₐ[k] S`, projecting the coefficientwise
-image of a loop is mapping its projection along `φ`. -/
+/-- *Naturality of the projections in {lean}`R`.* For {lean}`φ : R →ₐ[k] S`, projecting the
+coefficientwise image of a loop is mapping its projection along {lean}`φ`. -/
 theorem jetProjection_naturality {S : Type*} [CommRing S] [Algebra k S] (φ : R →ₐ[k] S) {N : ℕ}
     (g : WithConv (H →ₐ[k] R⟦X⟧)) :
     jetProjection k H S N (AlgHom.mapValue (PowerSeries.mapAlgHom φ) g) =
@@ -299,8 +327,8 @@ theorem jetProjection_naturality {S : Type*} [CommRing S] [Algebra k S] (φ : R 
 
 variable (k H R)
 
-/-- **The inverse limit of the jet groups.** The subgroup of `∏ N, J_N G(R)` of sequences
-compatible with the truncations `J_(N+1) G(R) → J_N G(R)`. -/
+/-- *The inverse limit of the jet groups.* The subgroup of $`\prod_N J_N G(R)` of sequences
+compatible with the truncations $`J_{N+1} G(R) \to J_N G(R)`. -/
 def jetLimit : Subgroup (∀ N, WithConv (jetHopfAlgebra k H N →ₐ[k] R)) where
   carrier := {g | ∀ N, BialgHom.mapDomain (jetTruncation k H N) (g (N + 1)) = g N}
   mul_mem' {a b} ha hb N := by rw [Pi.mul_apply, map_mul, ha N, hb N, Pi.mul_apply]
@@ -336,9 +364,9 @@ private theorem exists_forall_jetProjection_eq {c : ∀ N, WithConv (jetHopfAlge
 
 variable (k H R)
 
-/-- **The positive loop group is the inverse limit of the jet groups.** The projections
-`L⁺G(R) → J_N G(R)` identify `L⁺G(R) = G(R⟦X⟧)` with the group of compatible sequences of jets;
-this is natural in `R` (`positiveLoopJetLimitMulEquiv_naturality`). -/
+/-- *The positive loop group is the inverse limit of the jet groups.* The projections
+$`L^+G(R) \to J_N G(R)` identify $`L^+G(R) = G(R[\![X]\!])` with the group of compatible sequences
+of jets; this is natural in {lean}`R` ({forward}`positiveLoopJetLimitMulEquiv_naturality`). -/
 noncomputable def positiveLoopJetLimitMulEquiv :
     WithConv (H →ₐ[k] R⟦X⟧) ≃* jetLimit k H R :=
   MulEquiv.ofBijective
@@ -349,14 +377,14 @@ noncomputable def positiveLoopJetLimitMulEquiv :
 
 variable {k H R}
 
-/-- The `N`-th term of the sequence of jets of a loop is its `N`-th projection. -/
+/-- The {lean}`N`-th term of the sequence of jets of a loop is its {lean}`N`-th projection. -/
 @[simp]
 theorem positiveLoopJetLimitMulEquiv_apply (g : WithConv (H →ₐ[k] R⟦X⟧)) (N : ℕ) :
     (↑(positiveLoopJetLimitMulEquiv k H R g) : ∀ N, WithConv (jetHopfAlgebra k H N →ₐ[k] R)) N =
       jetProjection k H R N g := (rfl)
 
-/-- **Naturality of `positiveLoopJetLimitMulEquiv` in `R`.** For `φ : R →ₐ[k] S`, the jets of
-the coefficientwise image of a loop are the images of its jets. -/
+/-- *Naturality of {name}`positiveLoopJetLimitMulEquiv` in {lean}`R`.* For {lean}`φ : R →ₐ[k] S`,
+the jets of the coefficientwise image of a loop are the images of its jets. -/
 theorem positiveLoopJetLimitMulEquiv_naturality {S : Type*} [CommRing S] [Algebra k S]
     (φ : R →ₐ[k] S) (g : WithConv (H →ₐ[k] R⟦X⟧)) (N : ℕ) :
     (↑(positiveLoopJetLimitMulEquiv k H S (AlgHom.mapValue (PowerSeries.mapAlgHom φ) g)) :
@@ -373,21 +401,21 @@ section EvalZero
 
 variable (R : Type*) [CommRing R] [Algebra k R]
 
-/-- **Evaluation of loops at `X = 0`**, the homomorphism `L⁺G(R) = G(R⟦X⟧) → G(R)` induced by the
-constant coefficient. The constant loops are a section of it
-(`positiveLoopEvalZero_constantPositiveLoop`), and its kernel is `K_1(R)`
-(`ker_positiveLoopEvalZero`). -/
+/-- *Evaluation of loops at $`X = 0`*, the homomorphism $`L^+G(R) = G(R[\![X]\!]) \to G(R)` induced
+by the constant coefficient. The constant loops are a section of it
+({forward}`positiveLoopEvalZero_constantPositiveLoop`), and its kernel is $`K_1(R)`
+({forward}`ker_positiveLoopEvalZero`). -/
 noncomputable def positiveLoopEvalZero : WithConv (H →ₐ[k] R⟦X⟧) →* WithConv (H →ₐ[k] R) :=
   AlgHom.mapValue (PowerSeries.constantCoeffAlgHom k)
 
-/-- **The constant loops**, the homomorphism `G(R) → L⁺G(R) = G(R⟦X⟧)` induced by the inclusion
-of constant power series. -/
+/-- *The constant loops*, the homomorphism $`G(R) \to L^+G(R) = G(R[\![X]\!])` induced by the
+inclusion of constant power series. -/
 noncomputable def constantPositiveLoop : WithConv (H →ₐ[k] R) →* WithConv (H →ₐ[k] R⟦X⟧) :=
   AlgHom.mapValue (IsScalarTower.toAlgHom k R R⟦X⟧)
 
 variable {k H R}
 
-/-- Evaluating a loop at `X = 0` takes the constant coefficient of each of its values. -/
+/-- Evaluating a loop at $`X = 0` takes the constant coefficient of each of its values. -/
 @[simp]
 theorem ofConv_positiveLoopEvalZero_apply (g : WithConv (H →ₐ[k] R⟦X⟧)) (h : H) :
     (positiveLoopEvalZero k H R g).ofConv h = PowerSeries.constantCoeff (g.ofConv h) := by
@@ -401,14 +429,14 @@ theorem ofConv_constantPositiveLoop_apply (g : WithConv (H →ₐ[k] R)) (h : H)
   rw [constantPositiveLoop, AlgHom.mapValue_apply, ofConv_toConv, AlgHom.comp_apply,
     IsScalarTower.coe_toAlgHom', PowerSeries.algebraMap_eq]
 
-/-- The constant loops are a section of evaluation at `X = 0`. -/
+/-- The constant loops are a section of evaluation at $`X = 0`. -/
 @[simp]
 theorem positiveLoopEvalZero_constantPositiveLoop (g : WithConv (H →ₐ[k] R)) :
     positiveLoopEvalZero k H R (constantPositiveLoop k H R g) = g := by
   rw [positiveLoopEvalZero, constantPositiveLoop, ← MonoidHom.comp_apply, ← AlgHom.mapValue_comp,
     PowerSeries.constantCoeffAlgHom_comp_toAlgHom, AlgHom.mapValue_id, MonoidHom.id_apply]
 
-/-- The kernel of evaluation at `X = 0` is the congruence subgroup `K_1(R)` of level `(X)`. -/
+/-- The kernel of evaluation at $`X = 0` is the congruence subgroup $`K_1(R)` of level $`(X)`. -/
 theorem ker_positiveLoopEvalZero :
     (positiveLoopEvalZero k H R).ker = congruenceSubgroup k H (Ideal.span {PowerSeries.X}) := by
   rw [positiveLoopEvalZero, ker_mapValue_eq_congruenceSubgroup, ← PowerSeries.ker_constantCoeff]
@@ -416,8 +444,8 @@ theorem ker_positiveLoopEvalZero :
   ext f
   rw [RingHom.mem_ker, RingHom.mem_ker, RingHom.coe_coe, PowerSeries.constantCoeffAlgHom_apply]
 
-/-- **Naturality of reduction modulo `t`.** For `φ : R →ₐ[k] S`, reducing the coefficientwise
-image of a positive loop under `φ` is mapping its reduction along `φ`. -/
+/-- *Naturality of reduction modulo $`t`.* For {lean}`φ : R →ₐ[k] S`, reducing the coefficientwise
+image of a positive loop under {lean}`φ` is mapping its reduction along {lean}`φ`. -/
 theorem positiveLoopEvalZero_naturality {S : Type*} [CommRing S] [Algebra k S]
     (φ : R →ₐ[k] S) (g : WithConv (H →ₐ[k] R⟦X⟧)) :
     positiveLoopEvalZero k H S (AlgHom.mapValue (PowerSeries.mapAlgHom φ) g) =
@@ -429,10 +457,12 @@ end EvalZero
 
 section Colimit
 
-/-- **The coordinate Hopf algebra of the positive loop group.** The directed colimit of the jet
-Hopf algebras `jetHopfAlgebra k H N` along the truncations `jetTruncation k H N`, the coordinate
-ring of the inverse limit `L⁺G = lim_N J_N G` of the jet groups. Its points over `R` are
-`L⁺G(R) = G(R⟦X⟧)` (`positiveLoopPointsMulEquiv`). -/
+/-- *The coordinate Hopf algebra of the positive loop group.* The directed colimit of the jet Hopf
+algebras {forward (full := TauCeti.HopfAlgebra.jetHopfAlgebra)}`jetHopfAlgebra` of $`k`, $`H` and
+$`N` along the truncations {forward (full := TauCeti.HopfAlgebra.jetTruncation)}`jetTruncation` of
+$`k`, $`H` and $`N`, the coordinate ring of the inverse limit $`L^+G = \lim_N J_N G` of the jet
+groups. Its points over $`R` are $`L^+G(R) = G(R[\![X]\!])` ({forward}`positiveLoopPointsMulEquiv`).
+-/
 abbrev positiveLoopHopfAlgebra : Type _ :=
   DirectLimit (jetHopfAlgebra k H) (BialgHom.natLERec (jetTruncation k H))
 
@@ -445,12 +475,14 @@ private theorem pointsLimit_eq_jetLimit :
   ext x
   exact BialgHom.mem_pointsLimit_natLERec_iff _
 
-/-- **The points of `positiveLoopHopfAlgebra k H` are the positive loops.** The group
-isomorphism `Hom(positiveLoopHopfAlgebra k H, R) ≃* L⁺G(R) = G(R⟦X⟧)`: a point of the colimit is a
-compatible sequence of points of the jet groups (`DirectLimit.pointsMulEquiv`), which is the
-sequence of jets of a unique positive loop (`positiveLoopJetLimitMulEquiv`). It is natural in `R`
-(`positiveLoopPointsMulEquiv_naturality`) and compatible with the projections to the jet groups
-(`jetProjection_positiveLoopPointsMulEquiv`). -/
+/-- *The points of {lean}`positiveLoopHopfAlgebra k H` are the positive loops.* The group
+isomorphism
+$`\operatorname{Hom}(\operatorname{positiveLoopHopfAlgebra}(k, H), R) \simeq_{*} L^+G(R) = G(R[\![X]\!])`:
+a point of the colimit is a compatible sequence of points of the jet groups
+({name}`DirectLimit.pointsMulEquiv`), which is the sequence of jets of a unique positive loop
+({name}`positiveLoopJetLimitMulEquiv`). It is natural in {lean}`R`
+({forward}`positiveLoopPointsMulEquiv_naturality`) and compatible with the projections to the jet
+groups ({forward}`jetProjection_positiveLoopPointsMulEquiv`). -/
 noncomputable def positiveLoopPointsMulEquiv :
     WithConv (positiveLoopHopfAlgebra k H →ₐ[k] R) ≃* WithConv (H →ₐ[k] R⟦X⟧) :=
   (DirectLimit.pointsMulEquiv _ R).trans <|
@@ -459,8 +491,9 @@ noncomputable def positiveLoopPointsMulEquiv :
 
 variable {k H R}
 
-/-- **Compatibility with the projections to the jet groups.** The `N`-jet of the loop attached to
-a point of `positiveLoopHopfAlgebra k H` is the restriction of the point to the `N`-th stage. -/
+/-- *Compatibility with the projections to the jet groups.* The {lean}`N`-jet of the loop attached
+to a point of {lean}`positiveLoopHopfAlgebra k H` is the restriction of the point to the
+{lean}`N`-th stage. -/
 @[simp]
 theorem jetProjection_positiveLoopPointsMulEquiv
     (x : WithConv (positiveLoopHopfAlgebra k H →ₐ[k] R)) (N : ℕ) :
@@ -470,16 +503,17 @@ theorem jetProjection_positiveLoopPointsMulEquiv
     MulEquiv.trans_apply, MulEquiv.apply_symm_apply]
   exact DirectLimit.pointsMulEquiv_apply x N
 
-/-- The restriction to the `N`-th stage of the point of `positiveLoopHopfAlgebra k H` attached to
-a positive loop is the `N`-jet of the loop. -/
+/-- The restriction to the {lean}`N`-th stage of the point of {lean}`positiveLoopHopfAlgebra k H`
+attached to a positive loop is the {lean}`N`-jet of the loop. -/
 theorem mapDomain_of_positiveLoopPointsMulEquiv_symm (g : WithConv (H →ₐ[k] R⟦X⟧)) (N : ℕ) :
     BialgHom.mapDomain (DirectLimit.Bialgebra.of _ _ N)
         ((positiveLoopPointsMulEquiv k H R).symm g) =
       jetProjection k H R N g := by
   rw [← jetProjection_positiveLoopPointsMulEquiv, MulEquiv.apply_symm_apply]
 
-/-- **Naturality of `positiveLoopPointsMulEquiv` in `R`.** For `φ : R →ₐ[k] S`, the loop attached
-to the image of a point under `φ` is the coefficientwise image under `φ` of its loop. -/
+/-- *Naturality of {name}`positiveLoopPointsMulEquiv` in {lean}`R`.* For {lean}`φ : R →ₐ[k] S`, the
+loop attached to the image of a point under {lean}`φ` is the coefficientwise image under {lean}`φ`
+of its loop. -/
 theorem positiveLoopPointsMulEquiv_naturality {S : Type*} [CommRing S] [Algebra k S]
     (φ : R →ₐ[k] S) (x : WithConv (positiveLoopHopfAlgebra k H →ₐ[k] R)) :
     positiveLoopPointsMulEquiv k H S (AlgHom.mapValue φ x) =
@@ -502,8 +536,9 @@ private theorem subsingleton_positiveLoopHopfAlgebra_self_algHom :
   ⟨fun _ _ ↦ WithConv.toConv_injective <| (positiveLoopPointsMulEquiv k k R).injective <|
     WithConv.ofConv_injective (Subsingleton.elim _ _)⟩
 
-/-- **The positive loop group of the trivial group.** For the trivial group `G = Spec k`, the
-coordinate Hopf algebra `positiveLoopHopfAlgebra k k` of `L⁺G` is `k`, through its counit. -/
+/-- *The positive loop group of the trivial group.* For the trivial group
+$`G = \operatorname{Spec} k`, the coordinate Hopf algebra {lean}`positiveLoopHopfAlgebra k k` of
+$`L^+G` is {lean}`k`, through its counit. -/
 noncomputable def positiveLoopHopfAlgebraSelfAlgEquiv : positiveLoopHopfAlgebra k k ≃ₐ[k] k :=
   have := subsingleton_positiveLoopHopfAlgebra_self_algHom k (positiveLoopHopfAlgebra k k)
   AlgEquiv.ofAlgHom (Bialgebra.counitAlgHom k _) (Algebra.ofId k _) (Subsingleton.elim _ _)

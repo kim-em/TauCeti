@@ -8,28 +8,33 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Congruence.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the transport of orthogonal group schemes along isometries
 
-For an isometry `P` from `q` to `q₀`, conjugation by `P` identifies the coordinate Hopf algebras
-of `O(q)` and `O(q₀)` (`TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraCongr`). This coordinate
-isomorphism is natural in the base ring: along the base-change isomorphisms
-`TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraBaseChangeIso`, the scalar extension of the
-coordinate isomorphism for `P` is the coordinate isomorphism for the image of `P` over `K`
-(`TauCeti.QuadraticOrthogonal.baseChangeMap_coordinateHopfAlgebraCongr_hom_comp`). The same holds
-for the group-scheme isomorphism `TauCeti.QuadraticOrthogonal.groupSchemeCongr` along the
-base-change isomorphisms `TauCeti.QuadraticOrthogonal.groupSchemeBaseChangeIso`
-(`TauCeti.QuadraticOrthogonal.map_groupSchemeCongr_hom_comp_groupSchemeBaseChangeIso_hom`),
+For an isometry $`P` from $`q` to $`q_0`, conjugation by $`P` identifies the coordinate Hopf
+algebras of $`O(q)` and $`O(q_0)` ({name}`TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraCongr`).
+This coordinate isomorphism is natural in the base ring: along the base-change isomorphisms
+{name}`TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraBaseChangeIso`, the scalar extension of the
+coordinate isomorphism for $`P` is the coordinate isomorphism for the image of $`P` over $`K`
+({forward}`TauCeti.QuadraticOrthogonal.baseChangeMap_coordinateHopfAlgebraCongr_hom_comp`). The same
+holds for the group-scheme isomorphism {name}`TauCeti.QuadraticOrthogonal.groupSchemeCongr` along
+the base-change isomorphisms {name}`TauCeti.QuadraticOrthogonal.groupSchemeBaseChangeIso`
+({forward}`TauCeti.QuadraticOrthogonal.map_groupSchemeCongr_hom_comp_groupSchemeBaseChangeIso_hom`),
 obtained from the coordinate form by
-`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso_trans_hom_naturality_inv`.
+{name}`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso_trans_hom_naturality_inv`.
 
-The proofs follow `TauCeti.ConstantForm.baseChangeMap_coordinateHopfAlgebraCongr_hom_comp` and
-`TauCeti.ConstantForm.map_groupSchemeCongr_hom_comp_groupSchemeBaseChangeIso_hom`: the naturality
-of quotient isomorphisms under base change
-(`TauCeti.CommHopfAlgCat.baseChangeMap_quotientIsoOfComapEq_hom_comp`) specializes to the
-naturality of conjugation on `GLₙ`
-(`TauCeti.GeneralLinear.baseChangeMap_conjCoordinateIso_hom_comp`).
+The proofs follow
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.ConstantForm.Congruence.BaseChange")}`TauCeti.ConstantForm.baseChangeMap_coordinateHopfAlgebraCongr_hom_comp`
+and
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.ConstantForm.Congruence.BaseChange")}`TauCeti.ConstantForm.map_groupSchemeCongr_hom_comp_groupSchemeBaseChangeIso_hom`:
+the naturality of quotient isomorphisms under base change
+({name}`TauCeti.CommHopfAlgCat.baseChangeMap_quotientIsoOfComapEq_hom_comp`) specializes to the
+naturality of conjugation on $`\operatorname{GL}_n`
+({name}`TauCeti.GeneralLinear.baseChangeMap_conjCoordinateIso_hom_comp`).
 -/
 
 public section
@@ -46,10 +51,11 @@ section Coordinate
 variable {R : Type u} {K : Type max u v} [CommRing R] [CommRing K] [Algebra R K] {n : ℕ}
 variable {q : QuadraticForm R (Fin n → R)}
 
-/-- **The coordinate isomorphism of an isometry is natural in the base ring.** If `P` is an
-isometry from `q` to `q₀` over `R`, and `q`, `q₀` have the coefficients of `q₁`, `q₂` over `K`,
-then along the base-change isomorphisms the scalar extension of the coordinate isomorphism for `P`
-is the coordinate isomorphism for the image of `P`, an isometry from `q₁` to `q₂`. -/
+/-- *The coordinate isomorphism of an isometry is natural in the base ring.* If {lean}`P` is an
+isometry from {lean}`q` to {lean}`q₀` over {lean}`R`, and {lean}`q`, {lean}`q₀` have the
+coefficients of {lean}`q₁`, {lean}`q₂` over {lean}`K`, then along the base-change isomorphisms the
+scalar extension of the coordinate isomorphism for {lean}`P` is the coordinate isomorphism for the
+image of {lean}`P`, an isometry from {lean}`q₁` to {lean}`q₂`. -/
 @[reassoc]
 theorem baseChangeMap_coordinateHopfAlgebraCongr_hom_comp {q₀ : QuadraticForm R (Fin n → R)}
     {q₁ q₂ : QuadraticForm K (Fin n → K)} (P : GL (Fin n) R)
@@ -78,10 +84,11 @@ section GroupScheme
 variable {R K : Type u} [CommRing R] [CommRing K] [Algebra R K] {n : ℕ}
 variable {q : QuadraticForm R (Fin n → R)}
 
-/-- **The isomorphism of orthogonal group schemes of an isometry is natural in the base ring.**
-If `P` is an isometry from `q` to `q₀` over `R`, and `q`, `q₀` have the coefficients of `q₁`, `q₂`
-over `K`, then along the base-change isomorphisms the base change of `groupSchemeCongr P` is
-`groupSchemeCongr` of the image of `P`. -/
+/-- *The isomorphism of orthogonal group schemes of an isometry is natural in the base ring.* If
+{lean}`P` is an isometry from {lean}`q` to {lean}`q₀` over {lean}`R`, and {lean}`q`, {lean}`q₀` have
+the coefficients of {lean}`q₁`, {lean}`q₂` over {lean}`K`, then along the base-change isomorphisms
+the base change of {lean}`groupSchemeCongr P` is {name}`groupSchemeCongr` of the image of {lean}`P`.
+-/
 @[reassoc]
 theorem map_groupSchemeCongr_hom_comp_groupSchemeBaseChangeIso_hom
     {q₀ : QuadraticForm R (Fin n → R)} {q₁ q₂ : QuadraticForm K (Fin n → K)} (P : GL (Fin n) R)

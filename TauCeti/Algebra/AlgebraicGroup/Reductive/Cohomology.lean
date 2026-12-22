@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.CompleteReducibility
 public import TauCeti.Algebra.Coalgebra.Comodule.Cohomology.Averaging
 
+set_option doc.verso true
+
 /-!
 # Vanishing of algebraic cohomology for reductive groups in characteristic zero
 

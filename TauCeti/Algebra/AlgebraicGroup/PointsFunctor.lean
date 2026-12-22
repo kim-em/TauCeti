@@ -8,32 +8,40 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.Algebra.Category.Grp.Basic
 public import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor of points of a Hopf algebra
 
-This file packages the convolution group of algebra homomorphisms out of a Hopf algebra as a
-functor from commutative algebras to groups. For a Hopf algebra `H` over `R`, an object
-`A : CommAlgCat R` is sent to the convolution group on `H →ₐ[R] A`; a morphism
-`φ : A ⟶ B` acts by post-composition with `φ`.
+This file packages the convolution group of algebra homomorphisms out of a Hopf algebra as a functor
+from commutative algebras to groups. For a Hopf algebra $`H` over $`R`, an object $`A` of
+{name}`CommAlgCat` $`R` is sent to the convolution group on
+$`\operatorname{Hom}_{R\text{-alg}}(H, A)`; a morphism $`\varphi : A \longrightarrow B` acts by
+post-composition with $`\varphi`.
 
-When `H` is commutative, this is the functor of points of the affine group scheme that `H`
-represents: its values are `A ↦ (H →ₐ[R] A)`, with the convolution group law.
+When $`H` is commutative, this is the functor of points of the affine group scheme that $`H`
+represents: its values are $`A \mapsto \operatorname{Hom}_{R\text{-alg}}(H, A)`, with the
+convolution group law.
 
 ## Main definitions
 
-* `TauCeti.HopfAlgebra.points`: the bundled group of `A`-points.
-* `TauCeti.HopfAlgebra.extendPoint`: extension of ground-ring-valued points to a value algebra.
-* `TauCeti.HopfAlgebra.mapPoints`: the group homomorphism induced by post-composition in the value
+* {forward}`TauCeti.HopfAlgebra.points`: the bundled group of $`A`-points.
+* {forward}`TauCeti.HopfAlgebra.extendPoint`: extension of ground-ring-valued points to a value
   algebra.
-* `TauCeti.HopfAlgebra.pointsFunctor`: the functor `CommAlgCat R ⥤ GrpCat`.
-* `TauCeti.HopfAlgebra.subgroupFunctor`: the functor of a family of point subgroups stable under
-  change of value algebra, with its natural inclusion `TauCeti.HopfAlgebra.subgroupFunctorIncl`.
+* {forward}`TauCeti.HopfAlgebra.mapPoints`: the group homomorphism induced by post-composition in
+  the value algebra.
+* {forward}`TauCeti.HopfAlgebra.pointsFunctor`: the functor from {name}`CommAlgCat` $`R` to
+  {name}`GrpCat`.
+* {forward}`TauCeti.HopfAlgebra.subgroupFunctor`: the functor of a family of point subgroups stable
+  under change of value algebra, with its natural inclusion
+  {forward}`TauCeti.HopfAlgebra.subgroupFunctorIncl`.
 
 ## References
 
 The construction builds on Mathlib's convolution monoid for algebra homomorphisms and on the
-convolution-group inverse of `TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints`.
+convolution-group inverse of {module}`TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints`.
 -/
 
 public section
@@ -48,15 +56,16 @@ universe u v w x
 
 variable {R : Type u} [CommRing R] {H : Type v} [Semiring H] [_root_.HopfAlgebra R H]
 
-/-- The group of `A`-points of a Hopf algebra `H`; when `H` is commutative, these are the
-`A`-points of the affine group scheme it represents.
+/-- The group of {lean}`A`-points of a Hopf algebra {lean}`H`; when {lean}`H` is commutative, these
+are the {lean}`A`-points of the affine group scheme it represents.
 
-The underlying type is `WithConv (H →ₐ[R] A)`: algebra homomorphisms from `H` to `A`, with
-the convolution group structure supplied by the antipode of `H`. -/
+The underlying type is {lean}`WithConv (H →ₐ[R] A)`: algebra homomorphisms from {lean}`H` to
+{lean}`A`, with the convolution group structure supplied by the antipode of {lean}`H`. -/
 noncomputable abbrev points (A : CommAlgCat.{w} R) : GrpCat.{max v w} :=
   GrpCat.of (WithConv (H →ₐ[R] A))
 
-/-- Extension of ground-ring-valued points to `A`-valued points along the structure map of `A`. -/
+/-- Extension of ground-ring-valued points to {lean}`A`-valued points along the structure map of
+{lean}`A`. -/
 noncomputable def extendPoint (H : Type v) [Semiring H] [_root_.HopfAlgebra R H]
     (A : CommAlgCat.{w} R) :
     points (H := H) (CommAlgCat.of R R) →* points (H := H) A :=
@@ -94,13 +103,14 @@ theorem mapValue_extendPoint (H : Type v) [Semiring H] [_root_.HopfAlgebra R H]
 
 /-- The group homomorphism on points induced by a morphism of value algebras.
 
-It sends an `A`-point `f : H →ₐ[R] A` to the `B`-point `φ ∘ f`. The generic lemmas
-`map_one`, `map_mul`, and `map_inv` express preservation of the group operations. -/
+It sends an {lean}`A`-point $`f \in \operatorname{Hom}_{R\text{-alg}}(H, A)` to the {lean}`B`-point
+$`\varphi \circ f`. The generic lemmas {name}`map_one`, {name}`map_mul`, and {name}`map_inv` express
+preservation of the group operations. -/
 @[expose] noncomputable def mapPoints {A B : CommAlgCat.{w} R} (φ : A ⟶ B) :
     points (H := H) A ⟶ points (H := H) B :=
   GrpCat.ofHom (AlgHom.mapValue (H := H) φ.hom)
 
-/-- On points, `mapPoints` is post-composition with the algebra homomorphism `φ`. -/
+/-- On points, {name}`mapPoints` is post-composition with the algebra homomorphism {lean}`φ`. -/
 -- Not `@[simp]`: `simp` never matches its left-hand side (the carrier `points A` is reduced first);
 -- use it by name.
 lemma mapPoints_apply {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
@@ -108,20 +118,20 @@ lemma mapPoints_apply {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
     mapPoints (H := H) φ f = toConv (φ.hom.comp f.ofConv) :=
   AlgHom.mapValue_apply φ.hom f
 
-/-- On the point given by an algebra homomorphism `f`, `mapPoints` is post-composition with the
-algebra homomorphism `φ`. -/
+/-- On the point given by an algebra homomorphism {lean}`f`, {name}`mapPoints` is post-composition
+with the algebra homomorphism {lean}`φ`. -/
 -- Not `@[simp]`, for the same reason as `mapPoints_apply`; use it by name.
 lemma mapPoints_toConv {A B : CommAlgCat.{w} R} (φ : A ⟶ B) (f : H →ₐ[R] A) :
     mapPoints (H := H) φ (toConv f) = toConv (φ.hom.comp f) := by
   rw [mapPoints_apply, ofConv_toConv]
 
-/-- `mapPoints` preserves identity morphisms of value algebras. -/
+/-- {name}`mapPoints` preserves identity morphisms of value algebras. -/
 @[simp]
 lemma mapPoints_id (A : CommAlgCat.{w} R) :
     mapPoints (H := H) (𝟙 A) = 𝟙 (points (H := H) A) := by
   simp only [mapPoints, CommAlgCat.hom_id, AlgHom.mapValue_id, GrpCat.ofHom_id]
 
-/-- `mapPoints` preserves composition of morphisms of value algebras. -/
+/-- {name}`mapPoints` preserves composition of morphisms of value algebras. -/
 @[simp]
 lemma mapPoints_comp {A B C : CommAlgCat.{w} R} (φ : A ⟶ B) (ψ : B ⟶ C) :
     mapPoints (H := H) (φ ≫ ψ) = mapPoints (H := H) φ ≫ mapPoints (H := H) ψ := by
@@ -135,11 +145,12 @@ theorem mapPoints_extendPoint {A B : CommAlgCat.{w} R} (f : A ⟶ B)
     mapPoints (H := H) f (extendPoint H A g) = extendPoint H B g :=
   mapValue_extendPoint H f.hom g
 
-/-- The functor of points of a Hopf algebra; when `H` is commutative, it is the functor of points
-of the affine group scheme `H` represents.
+/-- The functor of points of a Hopf algebra; when {lean}`H` is commutative, it is the functor of
+points of the affine group scheme {lean}`H` represents.
 
-It maps a commutative `R`-algebra `A` to the convolution group on algebra homomorphisms
-`H →ₐ[R] A`, and maps `φ : A ⟶ B` to post-composition with `φ`. -/
+It maps a commutative {lean}`R`-algebra $`A` to the convolution group on algebra homomorphisms
+$`\operatorname{Hom}_{R\text{-alg}}(H, A)`, and maps $`\varphi : A \longrightarrow B` to
+post-composition with $`\varphi`. -/
 @[expose] noncomputable def pointsFunctor : CommAlgCat.{w} R ⥤ GrpCat.{max v w} where
   obj A := points (H := H) A
   map φ := mapPoints (H := H) φ
@@ -156,17 +167,17 @@ theorem pointsFunctor_hom_ext {K : Type v} [Semiring K] [_root_.HopfAlgebra R K]
   funext A
   exact GrpCat.ext (h A)
 
-/-- The object part of `pointsFunctor` is the convolution group of algebra homomorphisms. -/
+/-- The object part of {name}`pointsFunctor` is the convolution group of algebra homomorphisms. -/
 lemma pointsFunctor_obj (A : CommAlgCat.{w} R) :
     (pointsFunctor (H := H)).obj A = GrpCat.of (WithConv (H →ₐ[R] A)) :=
   rfl
 
-/-- The morphism part of `pointsFunctor` is post-composition in the value algebra. -/
+/-- The morphism part of {name}`pointsFunctor` is post-composition in the value algebra. -/
 lemma pointsFunctor_map {A B : CommAlgCat.{w} R} (φ : A ⟶ B) :
     (pointsFunctor (H := H)).map φ = mapPoints (H := H) φ :=
   rfl
 
-/-- The map of `pointsFunctor`, transported along its concrete object presentations, is the
+/-- The map of {name}`pointsFunctor`, transported along its concrete object presentations, is the
 corresponding map on points. -/
 lemma pointsFunctor_map_eqToHom {A B : CommAlgCat.{w} R} (φ : A ⟶ B) :
     eqToHom (pointsFunctor_obj (H := H) A).symm ≫
@@ -174,7 +185,8 @@ lemma pointsFunctor_map_eqToHom {A B : CommAlgCat.{w} R} (φ : A ⟶ B) :
       mapPoints (H := H) φ ≫ eqToHom (pointsFunctor_obj (H := H) B).symm :=
   rfl
 
-/-- The pointwise value of the image of an `A`-point under `pointsFunctor.map φ`. -/
+/-- The pointwise value of the image of an {lean}`A`-point under
+{lean}`(pointsFunctor (H := H)).map φ`. -/
 @[simp]
 lemma pointsFunctor_map_apply_apply {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
     (f : WithConv (H →ₐ[R] A)) (h : H) :
@@ -183,8 +195,8 @@ lemma pointsFunctor_map_apply_apply {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
   erw [pointsFunctor_map, mapPoints_apply]
   rw [WithConv.ofConv_toConv, AlgHom.comp_apply]
 
-/-- The image of an `A`-point under `pointsFunctor.map φ` is its image under change of the value
-algebra along `φ`. -/
+/-- The image of an {lean}`A`-point under {lean}`(pointsFunctor (H := H)).map φ` is its image under
+change of the value algebra along {lean}`φ`. -/
 lemma pointsFunctor_map_eq_mapValue {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
     (f : points (H := H) A) :
     (pointsFunctor (H := H)).map φ f = AlgHom.mapValue φ.hom f := by
@@ -193,8 +205,8 @@ lemma pointsFunctor_map_eq_mapValue {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
   rw [pointsFunctor_map_apply_apply, AlgHom.mapValue_apply, WithConv.ofConv_toConv,
     AlgHom.comp_apply]
 
-/-- A natural transformation `α` of functors to commutative algebras, whiskered by
-`pointsFunctor`, acts at `X` by post-composition with the component `α.app X`. -/
+/-- A natural transformation {lean}`α` of functors to commutative algebras, whiskered by
+{name}`pointsFunctor`, acts at {lean}`X` by post-composition with the component {lean}`α.app X`. -/
 lemma whiskerRight_pointsFunctor_app_hom {C : Type*} [Category C] {F G : C ⥤ CommAlgCat.{w} R}
     (α : F ⟶ G) (X : C) :
     ((Functor.whiskerRight α (pointsFunctor (H := H))).app X).hom =
@@ -202,17 +214,17 @@ lemma whiskerRight_pointsFunctor_app_hom {C : Type*} [Category C] {F G : C ⥤ C
   -- The component of the whiskered transformation is `mapPoints (α.app X)` by definition.
   rfl
 
-/-- Whiskering by `pointsFunctor` preserves injectivity of components: points are determined by
-their images under an injective algebra homomorphism. -/
+/-- Whiskering by {name}`pointsFunctor` preserves injectivity of components: points are determined
+by their images under an injective algebra homomorphism. -/
 lemma whiskerRight_pointsFunctor_app_injective {C : Type*} [Category C]
     {F G : C ⥤ CommAlgCat.{w} R} {α : F ⟶ G} {X : C} (hα : Function.Injective (α.app X).hom) :
     Function.Injective ((Functor.whiskerRight α (pointsFunctor (H := H))).app X) := by
   -- The coercion of a `GrpCat` morphism is the coercion of its underlying monoid homomorphism.
   exact (whiskerRight_pointsFunctor_app_hom (H := H) α X ▸ AlgHom.mapValue_injective hα :)
 
-/-- The group-valued functor of a family of point subgroups stable under change of value
-algebra: every value-algebra morphism `φ : A ⟶ B` maps `S A` into `S B`, and the functor acts on
-`S A` by the restriction of the point map. -/
+/-- The group-valued functor of a family of point subgroups stable under change of value algebra:
+every value-algebra morphism $`\varphi : A \longrightarrow B` maps $`S(A)` into $`S(B)`, and the
+functor acts on $`S(A)` by the restriction of the point map. -/
 @[expose] noncomputable def subgroupFunctor
     (S : (A : CommAlgCat.{w} R) → Subgroup (points (H := H) A))
     (hS : ∀ {A B : CommAlgCat.{w} R} (φ : A ⟶ B),

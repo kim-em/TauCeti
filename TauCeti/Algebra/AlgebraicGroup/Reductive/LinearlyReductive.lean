@@ -11,27 +11,30 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.Invariants
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.LinearlyReductive
 import TauCeti.Algebra.Coalgebra.Subcomodule.PointSeparation
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal unipotent subgroups of linearly reductive affine groups
 
-Let `H` be a reduced, finite-type coordinate Hopf algebra of an affine group over an
-algebraically closed field `k`, and let `I` be a normal Hopf ideal cutting out a closed subgroup
-`N` whose coordinate ring is reduced, of finite type, and has only unipotent points. If `H` is
-linearly reductive then `N` is the identity subgroup, that is, `I` is the augmentation ideal.
+Let $`H` be a reduced, finite-type coordinate Hopf algebra of an affine group over an
+algebraically closed field $`k`, and let $`I` be a normal Hopf ideal cutting out a closed subgroup
+$`N` whose coordinate ring is reduced, of finite type, and has only unipotent points. If $`H` is
+linearly reductive then $`N` is the identity subgroup, that is, $`I` is the augmentation ideal.
 
-The argument is the standard one. Fix a representation `V` of the ambient group. Its
-`N`-invariants are stable under the ambient group because `I` is normal, and geometric
-point separation promotes that stable subspace to a subcomodule of `V`. Complete reducibility
-supplies an ambient complement, which then contains no nonzero `N`-fixed vector; Kolchin's
-theorem, already available for unipotent groups, forces such a complement to vanish. So `N` acts
-trivially on every representation of the ambient group. Applying this to the regular
-representation shows that the quotient morphism `H ⟶ H ⧸ I` sends `h` to `ε h • 1`, hence that `I`
+The argument is the standard one. Fix a representation $`V` of the ambient group. Its
+$`N`-invariants are stable under the ambient group because $`I` is normal, and geometric point
+separation promotes that stable subspace to a subcomodule of $`V`. Complete reducibility supplies an
+ambient complement, which then contains no nonzero $`N`-fixed vector; Kolchin's theorem, already
+available for unipotent groups, forces such a complement to vanish. So $`N` acts trivially on every
+representation of the ambient group. Applying this to the regular representation shows that the
+quotient morphism $`H \longrightarrow H / I` sends $`h` to $`\varepsilon h \cdot 1`, hence that $`I`
 is the kernel of the counit.
 
 The whole-group case — a linearly reductive unipotent group is trivial — is
-`TauCeti.HopfAlgebra.counitBialgEquivOfIsLinearlyReductiveOfForallIsUnipotentPoint`, and it does
-not suffice here: a closed subgroup of a linearly reductive group is not visibly linearly
+{name}`TauCeti.HopfAlgebra.counitBialgEquivOfIsLinearlyReductiveOfForallIsUnipotentPoint`, and it
+does not suffice here: a closed subgroup of a linearly reductive group is not visibly linearly
 reductive. Complete reducibility is therefore used on representations of the ambient group, and
 normality is what makes the invariants of the subgroup an ambient subrepresentation.
 
@@ -42,26 +45,26 @@ characteristic zero is not proved here.
 
 ## Main declarations
 
-* `mkQuotient_coact_eq_tmul_one_of_isNormal_of_forall_isUnipotentPoint_of_isCompletelyReducible`:
+* {forward (full := TauCeti.HopfIdeal.mkQuotient_coact_eq_tmul_one_of_isNormal_of_forall_isUnipotentPoint_of_isCompletelyReducible)}`mkQuotient_coact_eq_tmul_one_of_isNormal_of_forall_isUnipotentPoint_of_isCompletelyReducible`:
   over an algebraically closed field, a normal unipotent closed subgroup of a reduced finite-type
   affine group acts trivially on every completely reducible representation.
-* `mkQuotient_eq_counit_smul_one_of_isNormal_of_forall_isUnipotentPoint_of_isLinearlyReductive`:
+* {forward (full := TauCeti.HopfIdeal.mkQuotient_eq_counit_smul_one_of_isNormal_of_forall_isUnipotentPoint_of_isLinearlyReductive)}`mkQuotient_eq_counit_smul_one_of_isNormal_of_forall_isUnipotentPoint_of_isLinearlyReductive`:
   under the same hypotheses, the quotient morphism of a linearly reductive group is
-  `h ↦ ε h • 1`.
-* `eq_augmentation_of_isNormal_of_forall_isUnipotentPoint_of_isLinearlyReductive`:
-  **such a normal unipotent closed subgroup is trivial.**
-* `quotientCounitBialgEquivOfIsNormalOfForallIsUnipotentPointOfIsLinearlyReductive`:
+  $`h \mapsto \varepsilon h \cdot 1`.
+* {forward (full := TauCeti.HopfIdeal.eq_augmentation_of_isNormal_of_forall_isUnipotentPoint_of_isLinearlyReductive)}`eq_augmentation_of_isNormal_of_forall_isUnipotentPoint_of_isLinearlyReductive`:
+  *such a normal unipotent closed subgroup is trivial.*
+* {forward (full := TauCeti.HopfIdeal.quotientCounitBialgEquivOfIsNormalOfForallIsUnipotentPointOfIsLinearlyReductive)}`quotientCounitBialgEquivOfIsNormalOfForallIsUnipotentPointOfIsLinearlyReductive`:
   the same conclusion as a bialgebra equivalence between the subgroup's coordinate ring and the
   ground field.
-* `of_smooth_of_geometricallyConnected_of_baseChange_linearlyReductive`:
-  a smooth, geometrically connected finite-type affine group with linearly reductive geometric
-  fibre is reductive.
+* {forward (full := TauCeti.reductiveCommHopfAlgProperty.of_smooth_of_geometricallyConnected_of_baseChange_linearlyReductive)}`of_smooth_of_geometricallyConnected_of_baseChange_linearlyReductive`:
+  a smooth, geometrically connected finite-type affine group with linearly reductive geometric fibre
+  is reductive.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 12.45 and §22.42.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2 and §8.3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 12.45 and §22.42.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2 and §8.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 -/
 
 public section
@@ -158,7 +161,7 @@ variable (hlr : Coalgebra.IsLinearlyReductive.{u, v, u} k H)
 include hI hu hlr in
 /-- Over an algebraically closed field, the regular representation of a linearly reductive,
 reduced finite-type affine group is fixed by a normal unipotent closed subgroup: comultiplication
-followed by the quotient morphism in the second factor sends `h` to `h ⊗ 1`.
+followed by the quotient morphism in the second factor sends {lean}`h` to $`h \otimes 1`.
 
 This is the previous theorem applied to the regular comodule. -/
 theorem mkQuotient_comul_eq_tmul_one_of_isNormal_of_forall_isUnipotentPoint_of_isLinearlyReductive
@@ -174,7 +177,8 @@ theorem mkQuotient_comul_eq_tmul_one_of_isNormal_of_forall_isUnipotentPoint_of_i
 
 include hI hu hlr in
 /-- Over an algebraically closed field, the quotient morphism of a linearly reductive, reduced
-finite-type affine group by a normal unipotent closed subgroup is `h ↦ ε h • 1`.
+finite-type affine group by a normal unipotent closed subgroup is
+$`h \mapsto \varepsilon h \cdot 1`.
 
 Contracting the previous identity against the counit in the first factor removes
 comultiplication. -/
@@ -237,8 +241,8 @@ theorem mkQuotient_eq_counit_smul_one_of_isNormal_of_forall_isUnipotentPoint_of_
     _ = _ := by simp
 
 include hI hu hlr in
-/-- **Over an algebraically closed field, a linearly reductive affine group with reduced,
-finite-type coordinate ring has no nontrivial normal unipotent closed subgroup.**
+/-- *Over an algebraically closed field, a linearly reductive affine group with reduced,
+finite-type coordinate ring has no nontrivial normal unipotent closed subgroup.*
 
 A normal Hopf ideal whose quotient coordinate ring is reduced, of finite type and has only
 unipotent points is the augmentation ideal; contravariantly, the closed subgroup it cuts out is
@@ -270,8 +274,8 @@ theorem quotient_augmentation_eq_bot_of_isNormal_of_forall_isUnipotentPoint_of_i
     hI hu hlr x, hy, zero_smul]
 
 include hI hu hlr in
-/-- **Over an algebraically closed field, a normal unipotent closed subgroup of a linearly
-reductive affine group with reduced, finite-type coordinate ring is trivial**: its coordinate
+/-- *Over an algebraically closed field, a normal unipotent closed subgroup of a linearly
+reductive affine group with reduced, finite-type coordinate ring is trivial*: its coordinate
 Hopf algebra is bialgebra-equivalent to the ground field via the counit. -/
 def quotientCounitBialgEquivOfIsNormalOfForallIsUnipotentPointOfIsLinearlyReductive :
     CommHopfAlgCat.quotient (_root_.CommHopfAlgCat.of k H) I ≃ₐc[k] k :=
@@ -309,8 +313,8 @@ namespace reductiveCommHopfAlgProperty
 
 variable {k : Type u} [Field k] {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **A smooth, geometrically connected finite-type affine group whose geometric fibre is
-linearly reductive is reductive.**
+/-- *A smooth, geometrically connected finite-type affine group whose geometric fibre is
+linearly reductive is reductive.*
 
 This is the implication from linear reductivity to reductivity. Linear reductivity is asked of
 the geometric fibre because reductivity is defined after extension to an algebraic closure. -/

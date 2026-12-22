@@ -9,32 +9,35 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Char
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.LocalFibers
 import TauCeti.LinearAlgebra.Unimodular
 import Mathlib.RingTheory.LocalProperties.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibers of projective orbit morphisms
 
 Two algebra-valued group points have the same image under a projective orbit morphism
-exactly when their matrix coefficients at the chosen vector differ by one *global* unit
+exactly when their matrix coefficients at the chosen vector differ by one _global_ unit
 of the value algebra. Combined with Chevalley's coset criterion, which detects the left
 cosets of a closed subgroup by exactly this unit proportionality, the fibers of the orbit
 map of a Chevalley line are the left cosets of the subgroup. This is the fiber half of the
 comparison between the projective orbit and the homogeneous quotient.
 
 Equality of scheme morphisms is local, so the chart criterion only gives unit
-proportionality locally. The local proportionality says that all `2 × 2` minors of the
+proportionality locally. The local proportionality says that all $`2 \times 2` minors of the
 two coordinate families vanish, which is a condition on the value algebra itself; two
 coordinate families generating the unit ideal with vanishing minors are unit multiples of
-one another (`TauCeti.forall_mul_eq_mul_iff_exists_units`). The value algebra may be
+one another ({name}`TauCeti.forall_mul_eq_mul_iff_exists_units`). The value algebra may be
 nonreduced, and no field hypothesis is imposed on the base ring.
 
 ## Main declarations
 
-* `Comodule.projectiveOrbitMap_SpecMap_eq_iff_exists_units_matrixCoefficient`: equality of
-  algebra-valued orbit maps is global unit proportionality of matrix coefficients.
+* {forward (full := TauCeti.Comodule.projectiveOrbitMap_SpecMap_eq_iff_exists_units_matrixCoefficient)}`Comodule.projectiveOrbitMap_SpecMap_eq_iff_exists_units_matrixCoefficient`:
+  equality of algebra-valued orbit maps is global unit proportionality of matrix coefficients.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f.
 -/
 
 public section
@@ -49,7 +52,7 @@ variable {R H M A : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H]
   [AddCommMonoid M] [Module R M] [Comodule R H M]
   [Module.Finite R M] [Module.Projective R M] [CommRing A] [Algebra R A]
 
-/-- **Fibers of algebra-valued orbit maps.** Two algebra-valued group points have the same
+/-- *Fibers of algebra-valued orbit maps.* Two algebra-valued group points have the same
 image in projective space exactly when their matrix coefficients at the chosen vector differ
 by one global unit of the value algebra. The value algebra may be nonreduced. -/
 theorem projectiveOrbitMap_SpecMap_eq_iff_exists_units_matrixCoefficient (m : M)

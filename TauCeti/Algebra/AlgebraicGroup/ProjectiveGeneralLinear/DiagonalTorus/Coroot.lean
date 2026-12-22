@@ -9,30 +9,36 @@ public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.RootSubgrou
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Scheme
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.RootDatum.Basic
 
+set_option doc.verso true
+
 /-!
 # Coroot morphisms of the projective general linear group
 
-The coroot for the elementary root indexed by `(i,j)` is conjugation by the
-matrix with diagonal entries `u` at `i`, `u⁻¹` at `j`, and one elsewhere.
+The coroot for the elementary root indexed by $`(i,j)` is conjugation by the
+matrix with diagonal entries $`u` at $`i`, $`u^{-1}` at $`j`, and one elsewhere.
 In the normalized projective torus its exponents are obtained by subtracting
-the last diagonal exponent. In particular the coroot of `PGL₂` is the square
+the last diagonal exponent. In particular the coroot of $`\operatorname{PGL}_2` is the square
 map into its diagonal torus, as required for the adjoint root datum.
 
 We construct these cocharacters as group-scheme morphisms and as natural maps
 on convolution points. The point formula computes their conjugation action on
 every elementary root subgroup, with the integral type-A Cartan exponent.
-The chosen root is rescaled by `u²`. These formulas provide the coroot maps
+The chosen root is rescaled by $`u^2`. These formulas provide the coroot maps
 and their root normalization equations for pinnings over arbitrary base rings.
 
-The construction uses `SplitTorus.coordinateCoroot`, `SplitTorus.cocharEquiv`,
-`SplitTorus.cocharacterGroupSchemeMap`, and the projective diagonal-torus and
-root-subgroup maps. The coordinate convention is the one used by
-`GeneralLinear.diagonalCorootCocharacter`, followed by normalization of the last entry.
+The construction uses
+{name (full := TauCeti.SplitTorus.coordinateCoroot)}`SplitTorus.coordinateCoroot`,
+{name (full := TauCeti.SplitTorus.cocharEquiv)}`SplitTorus.cocharEquiv`,
+{name (full := TauCeti.SplitTorus.cocharacterGroupSchemeMap)}`SplitTorus.cocharacterGroupSchemeMap`,
+and the projective diagonal-torus and root-subgroup maps. The coordinate convention is the one used
+by
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Datum")}`TauCeti.GeneralLinear.diagonalCorootCocharacter`,
+followed by normalization of the last entry.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
 -/
 
 public section
@@ -48,7 +54,7 @@ noncomputable section
 variable {r : ℕ}
 
 /-- The cocharacter of the normalized projective diagonal torus associated to
-`(i,j)`. Its coordinate exponents are `δₖᵢ - δₖⱼ - δᵣᵢ + δᵣⱼ`. -/
+$`(i,j)`. Its coordinate exponents are $`\delta_{ki} - \delta_{kj} - \delta_{ri} + \delta_{rj}`. -/
 def diagonalCorootCocharacter (i j : Fin (r + 1)) :
     Multiplicative (ULift.{u} (Fin r) →₀ ℤ) →* Multiplicative ℤ :=
   SplitTorus.cocharEquiv.symm fun k ↦
@@ -70,7 +76,8 @@ theorem cocharEquiv_diagonalCorootCocharacter (i j : Fin (r + 1))
 
 variable (R : Type u) [CommRing R]
 
-/-- The coroot `𝔾ₘ → PGL_{r+1}`, factoring through the normalized diagonal torus. -/
+/-- The coroot $`\mathbb{G}_m \to \operatorname{PGL}_{r+1}`, factoring through the normalized
+diagonal torus. -/
 def coroot (i j : Fin (r + 1)) :
     DiagonalizableGroup.multiplicativeGroupScheme R ⟶ groupScheme (r + 1) R :=
   SplitTorus.cocharacterGroupSchemeMap (R := R) (diagonalCorootCocharacter.{u} i j) ≫
@@ -126,7 +133,7 @@ private theorem normalized_coroot_diagonal (A : CommAlgCat.{v} R) (i j k : Fin (
     exact coroot_torus_coordinate A i j p (ULift.up a)
 
 /-- The projective coroot is conjugation by the normalized diagonal matrix
-whose entries are `u^(δₖᵢ - δₖⱼ - δᵣᵢ + δᵣⱼ)`. -/
+whose entries are $`u^{\delta_{ki} - \delta_{kj} - \delta_{ri} + \delta_{rj}}`. -/
 theorem pointsMulEquiv_corootPoints (A : CommAlgCat.{v} R) (i j : Fin (r + 1))
     (p : WithConv (MonoidAlgebra R (Multiplicative ℤ) →ₐ[R] A)) :
     pointsMulEquiv (r + 1) R A (corootPoints A i j p) =
@@ -148,7 +155,7 @@ theorem pointsMulEquiv_corootPoints (A : CommAlgCat.{v} R) (i j : Fin (r + 1))
   split_ifs at hk ⊢ <;> exact hk
 
 /-- Evaluating an elementary root character on a coroot gives the unit raised
-to the type-A Cartan integer `δₖᵢ - δₖⱼ - δₗᵢ + δₗⱼ`. -/
+to the type-A Cartan integer $`\delta_{ki} - \delta_{kj} - \delta_{li} + \delta_{lj}`. -/
 theorem torusCharacter_diagonalCorootCocharacter (A : CommAlgCat.{v} R)
     (i j k l : Fin (r + 1))
     (p : WithConv (MonoidAlgebra R (Multiplicative ℤ) →ₐ[R] A)) :

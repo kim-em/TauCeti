@@ -10,59 +10,75 @@ public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.DiscrNondegenerate
 import TauCeti.LinearAlgebra.Matrix.Congruence
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal similitude group scheme of a quadratic form
 
-For a commutative ring `R`, `n : ℕ` and a quadratic form `q` on `Rⁿ = Fin n → R`, the
-*orthogonal similitude group scheme* `GO(q)` is the closed subgroup scheme of `GLₙ × 𝔾_m` whose
-points over a commutative `R`-algebra `A` are the pairs `(g, c)` of an invertible matrix and a unit
-with `q_A(g x) = c · q_A(x)` for all `x ∈ Aⁿ`, where `q_A` is the form with the same coefficients
-(`QuadraticForm.baseChangeForm`). The unit `c` is the *multiplier*; the pairs with multiplier `1`
-are the points of the orthogonal group scheme `O(q)` (`TauCeti.QuadraticOrthogonal`), so `O(q)` is
-the kernel of the multiplier on points
-(`TauCeti.QuadraticSimilitude.kerMultiplierPointsMulEquiv`).
-Nothing here assumes `2` invertible, and nothing is assumed of `q` except, for the uniqueness of
-the multiplier, nondegeneracy in positive rank (`QuadraticForm.IsDiscrNondegenerate`).
+For a commutative ring $`R`, $`n : \mathbb{N}` and a quadratic form $`q` on
+$`R^n = \operatorname{Fin}(n) \to R`, the _orthogonal similitude group scheme_
+$`\operatorname{GO}(q)` is the closed subgroup scheme of $`\operatorname{GL}_n \times \mathbb{G}_m`
+whose points over a commutative $`R`-algebra $`A` are the pairs $`(g, c)` of an invertible matrix
+and a unit with $`q_A(g x) = c \cdot q_A(x)` for all $`x \in A^n`, where $`q_A` is the form with the
+same coefficients ({name}`QuadraticForm.baseChangeForm`). The unit $`c` is the _multiplier_; the
+pairs with multiplier $`1` are the points of the orthogonal group scheme $`O(q)`
+({name}`TauCeti.QuadraticOrthogonal.groupScheme`), so $`O(q)` is the kernel of the multiplier on
+points ({forward}`TauCeti.QuadraticSimilitude.kerMultiplierPointsMulEquiv`). Nothing here assumes
+$`2` invertible, and nothing is assumed of $`q` except, for the uniqueness of the multiplier,
+nondegeneracy in positive rank ({name}`QuadraticForm.IsDiscrNondegenerate`).
 
-Its coordinate Hopf algebra is the quotient of the coordinate Hopf algebra `O(GLₙ) ⊗[R] R[T;T⁻¹]`
-of `GLₙ × 𝔾_m` (`TauCeti.ConstantFormSimilitude.ambientHopfAlgebra`) by the coefficients of the
-polynomial identity `q(X x) - r q(x) = xᵀ (Xᵀ M X - r M) x` in the coordinates of `x`, for `X` the
-generic matrix, `r` the multiplier coordinate and `M` the coefficient matrix of `q`: the diagonal
-entries and the symmetric sums of `N = Xᵀ M X - r M` (`Matrix.altRelationSet`), as for
-`TauCeti.QuadraticOrthogonal`. The three Hopf-ideal closure conditions follow from `N` being
-alternating modulo the ideal (`Matrix.IsAltMod`), through the framing identities
+Its coordinate Hopf algebra is the quotient of the coordinate Hopf algebra
+$`O(\operatorname{GL}_n) \otimes_R R[T;T^{-1}]` of $`\operatorname{GL}_n \times \mathbb{G}_m`
+({name}`TauCeti.ConstantFormSimilitude.ambientHopfAlgebra`) by the coefficients of the polynomial
+identity $`q(X x) - r\, q(x) = x^T (X^T M X - r M) x` in the coordinates of $`x`, for $`X` the
+generic matrix, $`r` the multiplier coordinate and $`M` the coefficient matrix of $`q`: the diagonal
+entries and the symmetric sums of $`N = X^T M X - r M` ({name}`Matrix.altRelationSet`), as for
+{name}`TauCeti.QuadraticOrthogonal.groupScheme`. The three Hopf-ideal closure conditions follow from
+$`N` being alternating modulo the ideal ({name}`Matrix.IsAltMod`), through the framing identities
 
-```text
+```
 (Y Z)ᵀ M (Y Z) - r₁ r₂ M = Zᵀ (Yᵀ M Y - r₁ M) Z + r₁ (Zᵀ M Z - r₂ M),
 Wᵀ M W - s M = -(s Wᵀ (Xᵀ M X - r M) W)    (W X = 1, s r = 1).
 ```
 
 ## Main declarations
 
-* `TauCeti.QuadraticSimilitude.definingHopfIdeal`: the Hopf ideal of `GO(q)` in `O(GLₙ × 𝔾_m)`.
-* `TauCeti.QuadraticSimilitude.groupScheme` and `TauCeti.QuadraticSimilitude.inclusion`: the
-  orthogonal similitude group scheme and its closed immersion into `GLₙ × 𝔾_m`.
-* `TauCeti.QuadraticSimilitude.multiplier`: the multiplier character `GO(q) → 𝔾_m`.
-* `TauCeti.QuadraticSimilitude.pointsSubgroup` and `TauCeti.QuadraticSimilitude.pointsMulEquiv`:
-  the points are the pairs `(g, c)` with `q_A(g x) = c · q_A(x)`, with `pointsMulEquiv_fst`,
-  `pointsMulEquiv_snd` and the naturality `pointsMulEquiv_mapValue`, all instances of the
-  general `TauCeti.ConstantFormSimilitude.quotientPointsMulEquiv` at the membership criterion
-  `mem_definingPointsSubgroup_iff`.
-* `TauCeti.QuadraticSimilitude.coordinateMap_eq_zero_of_mem_relationSet` and
-  `TauCeti.QuadraticSimilitude.isAltMod_map_coordinateMap`: the relations hold in the coordinate
-  Hopf algebra of `GO(q)`.
-* `TauCeti.QuadraticSimilitude.multiplierPoints`: the multiplier on points, `(g, c) ↦ c`, which is
-  the multiplier character under the points identification (`multiplierPoints_pointsMulEquiv`).
-* `TauCeti.QuadraticSimilitude.snd_eq_of_fst_eq` and `TauCeti.QuadraticSimilitude.fst_injective`:
-  for a nondegenerate form of positive rank, `g` determines the multiplier `c`.
-* `TauCeti.QuadraticSimilitude.kerMultiplierPointsMulEquiv`: the kernel of the multiplier on points
-  is the group of points of `O(q)`, a pair `(g, 1)` being a similitude exactly when `g` is a point
-  of `O(q)` (`mk_one_mem_pointsSubgroup_iff`).
+* {forward}`TauCeti.QuadraticSimilitude.definingHopfIdeal`: the Hopf ideal of
+  $`\operatorname{GO}(q)` in $`O(\operatorname{GL}_n \times \mathbb{G}_m)`.
+* {forward}`TauCeti.QuadraticSimilitude.groupScheme` and
+  {forward}`TauCeti.QuadraticSimilitude.inclusion`: the orthogonal similitude group scheme and its
+  closed immersion into $`\operatorname{GL}_n \times \mathbb{G}_m`.
+* {forward}`TauCeti.QuadraticSimilitude.multiplier`: the multiplier character
+  $`\operatorname{GO}(q) \to \mathbb{G}_m`.
+* {forward}`TauCeti.QuadraticSimilitude.pointsSubgroup` and
+  {forward}`TauCeti.QuadraticSimilitude.pointsMulEquiv`: the points are the pairs $`(g, c)` with
+  $`q_A(g x) = c \cdot q_A(x)`, with
+  {forward (full := TauCeti.QuadraticSimilitude.pointsMulEquiv_fst)}`pointsMulEquiv_fst`,
+  {forward (full := TauCeti.QuadraticSimilitude.pointsMulEquiv_snd)}`pointsMulEquiv_snd` and the
+  naturality
+  {forward (full := TauCeti.QuadraticSimilitude.pointsMulEquiv_mapValue)}`pointsMulEquiv_mapValue`,
+  all instances of the general {name}`TauCeti.ConstantFormSimilitude.quotientPointsMulEquiv` at the
+  membership criterion
+  {forward (full := TauCeti.QuadraticSimilitude.mem_definingPointsSubgroup_iff)}`mem_definingPointsSubgroup_iff`.
+* {forward}`TauCeti.QuadraticSimilitude.coordinateMap_eq_zero_of_mem_relationSet` and
+  {forward}`TauCeti.QuadraticSimilitude.isAltMod_map_coordinateMap`: the relations hold in the
+  coordinate Hopf algebra of $`\operatorname{GO}(q)`.
+* {forward}`TauCeti.QuadraticSimilitude.multiplierPoints`: the multiplier on points,
+  $`(g, c) \mapsto c`, which is the multiplier character under the points identification
+  ({forward (full := TauCeti.QuadraticSimilitude.multiplierPoints_pointsMulEquiv)}`multiplierPoints_pointsMulEquiv`).
+* {forward}`TauCeti.QuadraticSimilitude.snd_eq_of_fst_eq` and
+  {forward}`TauCeti.QuadraticSimilitude.fst_injective`: for a nondegenerate form of positive rank,
+  $`g` determines the multiplier $`c`.
+* {forward}`TauCeti.QuadraticSimilitude.kerMultiplierPointsMulEquiv`: the kernel of the multiplier
+  on points is the group of points of $`O(q)`, a pair $`(g, 1)` being a similitude exactly when $`g`
+  is a point of $`O(q)`
+  ({forward (full := TauCeti.QuadraticSimilitude.mk_one_mem_pointsSubgroup_iff)}`mk_one_mem_pointsSubgroup_iff`).
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C, for orthogonal group schemes of quadratic
+* B. Conrad, _Reductive group schemes_, Appendix C, for orthogonal group schemes of quadratic
   spaces over rings in every characteristic.
 -/
 
@@ -81,8 +97,9 @@ variable (R : Type u) [CommRing R] (n : ℕ) (q : QuadraticForm R (Fin n → R))
 
 /-! ### The defining relations -/
 
-/-- **The matrix of defining relations** of `GO(q)`: `Xᵀ M X - r M` over the coordinate Hopf
-algebra of `GLₙ × 𝔾_m`, for `M` the coefficient matrix of `q`. -/
+/-- *The matrix of defining relations* of $`\operatorname{GO}(q)`: $`X^T M X - r M` over the
+coordinate Hopf algebra of $`\operatorname{GL}_n \times \mathbb{G}_m`, for $`M` the coefficient
+matrix of {lean}`q`. -/
 noncomputable def relationMatrix : Matrix (Fin n) (Fin n) (ambientHopfAlgebra R n) :=
   (matrixCoord R n)ᵀ *
       (coefficientMatrix q (Pi.basisFun R (Fin n))).map (algebraMap R (ambientHopfAlgebra R n)) *
@@ -90,7 +107,7 @@ noncomputable def relationMatrix : Matrix (Fin n) (Fin n) (ambientHopfAlgebra R 
     multiplierCoord R n •
       (coefficientMatrix q (Pi.basisFun R (Fin n))).map (algebraMap R (ambientHopfAlgebra R n))
 
-/-- The relation matrix is `Xᵀ M X - r M`. -/
+/-- The relation matrix is $`X^T M X - r M`. -/
 theorem relationMatrix_def :
     relationMatrix R n q =
       (matrixCoord R n)ᵀ *
@@ -102,9 +119,9 @@ theorem relationMatrix_def :
             (algebraMap R (ambientHopfAlgebra R n)) := by
   rw [relationMatrix]
 
-/-- **The defining relations** of `GO(q)`: the coefficients of `q(X x) - r q(x)`, namely the
-diagonal entries `N i i` and the symmetric sums `N i j + N j i` of the relation matrix `N`. The
-sums with `i ≥ j` are redundant. -/
+/-- *The defining relations* of $`\operatorname{GO}(q)`: the coefficients of $`q(X x) - r\, q(x)`,
+namely the diagonal entries $`N_{i i}` and the symmetric sums $`N_{i j} + N_{j i}` of the relation
+matrix $`N`. The sums with $`i \ge j` are redundant. -/
 noncomputable def relationSet : Set (ambientHopfAlgebra R n) :=
   (relationMatrix R n q).altRelationSet
 
@@ -133,8 +150,8 @@ private theorem counit_relationMatrix :
   rw [relationMatrix_map, map_counit_matrixCoord, counit_multiplierCoord, Matrix.transpose_one,
     Matrix.one_mul, Matrix.mul_one, one_smul, sub_self]
 
-/-- **The comultiplication of the relation matrix**:
-`(Y Z)ᵀ M (Y Z) - r₁ r₂ M = Zᵀ (Yᵀ M Y - r₁ M) Z + r₁ (Zᵀ M Z - r₂ M)`. -/
+/-- *The comultiplication of the relation matrix*:
+$`(Y Z)^T M (Y Z) - r_1 r_2 M = Z^T (Y^T M Y - r_1 M) Z + r_1 (Z^T M Z - r_2 M)`. -/
 private theorem relationMatrix_map_comul :
     (relationMatrix R n q).map (Bialgebra.comulAlgHom R (ambientHopfAlgebra R n)) =
       ((matrixCoord R n).map (rightCopy R n))ᵀ * (relationMatrix R n q).map (leftCopy R n) *
@@ -168,8 +185,8 @@ private theorem comul_relation_mem {x : ambientHopfAlgebra R n} (hx : x ∈ rela
   rw [relationSet_def] at hx
   simpa only [Bialgebra.comulAlgHom_apply] using hcomul.apply_mem_of_map hx
 
-/-- **The antipode of the relation matrix**: for `W = S(X)` and `s = S(r)`,
-`Wᵀ M W - s M = -(s Wᵀ (Xᵀ M X - r M) W)`. -/
+/-- *The antipode of the relation matrix*: for $`W = S(X)` and $`s = S(r)`,
+$`W^T M W - s M = -(s W^T (X^T M X - r M) W)`. -/
 private theorem relationMatrix_map_antipode :
     (relationMatrix R n q).map
         (HopfAlgebra.antipodeAlgHom (R := R) (A := ambientHopfAlgebra R n)) =
@@ -208,8 +225,8 @@ private theorem antipode_relation_mem {x : ambientHopfAlgebra R n} (hx : x ∈ r
 
 /-! ### The defining Hopf ideal and the group scheme -/
 
-/-- **The Hopf ideal of `GO(q)`**: the ideal of the coordinate Hopf algebra of `GLₙ × 𝔾_m`
-generated by the coefficients of `q(X x) - r q(x)`. -/
+/-- *The Hopf ideal of $`\operatorname{GO}(q)`*: the ideal of the coordinate Hopf algebra of
+$`\operatorname{GL}_n \times \mathbb{G}_m` generated by the coefficients of $`q(X x) - r\, q(x)`. -/
 noncomputable def definingHopfIdeal : HopfIdeal R (ambientHopfAlgebra R n) :=
   HopfIdeal.ofSpan (relationSet R n q)
     (fun _ hx => comul_relation_mem R n q hx)
@@ -229,9 +246,9 @@ theorem definingHopfIdeal_toIdeal :
     (definingHopfIdeal R n q).toIdeal = Ideal.span (relationSet R n q) := by
   rw [definingHopfIdeal, HopfIdeal.ofSpan_toIdeal]
 
-/-- **A coordinate morphism kills the defining ideal exactly when the images `X'` of the generic
-matrix and `r'` of the multiplier coordinate make `X'ᵀ M X' - r' M` alternating**, that is
-`q(X' x) = r' q(x)` on coefficients. -/
+/-- *A coordinate morphism kills the defining ideal exactly when the images $`X'` of the generic
+matrix and $`r'` of the multiplier coordinate make $`X'^T M X' - r' M` alternating*, that is
+$`q(X' x) = r' q(x)` on coefficients. -/
 theorem definingHopfIdeal_toIdeal_le_ker_iff {T : Type*} [CommRing T] [Algebra R T]
     (phi : ambientHopfAlgebra R n →ₐ[R] T) :
     (definingHopfIdeal R n q).toIdeal ≤ RingHom.ker (phi : _ →+* T) ↔
@@ -240,12 +257,12 @@ theorem definingHopfIdeal_toIdeal_le_ker_iff {T : Type*} [CommRing T] [Algebra R
   simp only [isAltMod_iff, Matrix.map_apply, RingHom.mem_ker, Ideal.mem_bot, AlgHom.coe_toRingHom,
     map_add]
 
-/-- The coordinate Hopf algebra of `GO(q)`. -/
+/-- The coordinate Hopf algebra of $`\operatorname{GO}(q)`. -/
 noncomputable abbrev coordinateHopfAlgebra : _root_.CommHopfAlgCat.{u} R :=
   CommHopfAlgCat.quotient (ambientHopfAlgebra R n) (definingHopfIdeal R n q)
 
-/-- The quotient coordinate morphism from `O(GLₙ × 𝔾_m)` to the coordinate Hopf algebra of
-`GO(q)`. -/
+/-- The quotient coordinate morphism from $`O(\operatorname{GL}_n \times \mathbb{G}_m)` to the
+coordinate Hopf algebra of $`\operatorname{GO}(q)`. -/
 noncomputable def coordinateMap : ambientHopfAlgebra R n ⟶ coordinateHopfAlgebra R n q :=
   CommHopfAlgCat.mkQuotient (ambientHopfAlgebra R n) (definingHopfIdeal R n q)
 
@@ -262,15 +279,15 @@ theorem coordinateMap_apply (h : ambientHopfAlgebra R n) :
   unfold coordinateMap
   exact CommHopfAlgCat.mkQuotient_apply (ambientHopfAlgebra R n) (definingHopfIdeal R n q) h
 
-/-- Every defining relation vanishes in the coordinate Hopf algebra of `GO(q)`. -/
+/-- Every defining relation vanishes in the coordinate Hopf algebra of $`\operatorname{GO}(q)`. -/
 theorem coordinateMap_eq_zero_of_mem_relationSet {x : ambientHopfAlgebra R n}
     (hx : x ∈ relationSet R n q) : (coordinateMap R n q).hom x = 0 := by
   rw [coordinateMap_def]
   exact (CommHopfAlgCat.mkQuotient_eq_zero_iff _ _ _).mpr
     (HopfIdeal.mem_toIdeal.mp (definingHopfIdeal_toIdeal R n q ▸ Ideal.subset_span hx))
 
-/-- The image of the relation matrix in the coordinate Hopf algebra of `GO(q)` is alternating:
-`q(X x) = r q(x)` holds there. -/
+/-- The image of the relation matrix in the coordinate Hopf algebra of $`\operatorname{GO}(q)` is
+alternating: $`q(X x) = r\, q(x)` holds there. -/
 theorem isAltMod_map_coordinateMap :
     IsAltMod ⊥ ((relationMatrix R n q).map (coordinateMap R n q).hom) :=
   (isAltMod_span_altRelationSet (relationMatrix R n q)).map _ <|
@@ -278,8 +295,9 @@ theorem isAltMod_map_coordinateMap :
       Ideal.mem_comap.mpr (Ideal.mem_bot.mpr (coordinateMap_eq_zero_of_mem_relationSet R n q
         ((relationSet_def R n q).symm ▸ hx)))
 
-/-- **The orthogonal similitude group scheme `GO(q)`** of a quadratic form on `Rⁿ`: the closed
-subgroup scheme of `GLₙ × 𝔾_m` of pairs `(g, c)` with `q(g x) = c q(x)`. -/
+/-- *The orthogonal similitude group scheme $`\operatorname{GO}(q)`* of a quadratic form on $`R^n`:
+the closed subgroup scheme of $`\operatorname{GL}_n \times \mathbb{G}_m` of pairs $`(g, c)` with
+$`q(g x) = c\, q(x)`. -/
 noncomputable abbrev groupScheme :=
   CommHopfAlgCat.quotientSpec (ambientHopfAlgebra R n) (definingHopfIdeal R n q)
 
@@ -290,7 +308,8 @@ theorem groupScheme_def :
       CommHopfAlgCat.quotientSpec (ambientHopfAlgebra R n) (definingHopfIdeal R n q) :=
   rfl
 
-/-- The closed-subgroup inclusion of `GO(q)` into `GLₙ × 𝔾_m`. -/
+/-- The closed-subgroup inclusion of $`\operatorname{GO}(q)` into
+$`\operatorname{GL}_n \times \mathbb{G}_m`. -/
 noncomputable def inclusion :
     groupScheme R n q ⟶
       (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj
@@ -304,14 +323,16 @@ theorem inclusion_def :
   unfold inclusion
   rfl
 
-/-- The inclusion of `GO(q)` into `GLₙ × 𝔾_m` is a closed immersion. -/
+/-- The inclusion of $`\operatorname{GO}(q)` into $`\operatorname{GL}_n \times \mathbb{G}_m` is a
+closed immersion.
+-/
 instance isClosedImmersion_inclusion :
     AlgebraicGeometry.IsClosedImmersion (inclusion R n q).hom.hom.left := by
   rw [inclusion_def]
   infer_instance
 
-/-- The coordinate morphism `O(𝔾_m) ⟶ O(GO(q))` of the **multiplier character**
-`ν : (g, c) ↦ c`: the right tensor inclusion followed by the quotient map. -/
+/-- The coordinate morphism $`O(\mathbb{G}_m) \to O(\operatorname{GO}(q))` of the *multiplier
+character* $`\nu : (g, c) \mapsto c`: the right tensor inclusion followed by the quotient map. -/
 noncomputable def multiplierCoordinateMap :
     _root_.CommHopfAlgCat.of R R[T;T⁻¹] ⟶ coordinateHopfAlgebra R n q :=
   inr R n ≫ coordinateMap R n q
@@ -323,14 +344,16 @@ theorem multiplierCoordinateMap_def :
   unfold multiplierCoordinateMap
   rfl
 
-/-- **The multiplier character** `ν : GO(q) ⟶ 𝔾_m` of group schemes over `R`. -/
+/-- *The multiplier character* $`\nu : \operatorname{GO}(q) \to \mathbb{G}_m` of group schemes over
+{lean}`R`. -/
 noncomputable def multiplier :
     groupScheme R n q ⟶
       (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj
         (Opposite.op (_root_.CommHopfAlgCat.of R R[T;T⁻¹])) :=
   (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).map (multiplierCoordinateMap R n q).op
 
-/-- The multiplier character is the image under `hopfSpec` of its coordinate morphism. -/
+/-- The multiplier character is the image under
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` of its coordinate morphism. -/
 theorem multiplier_def :
     multiplier R n q =
       (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).map (multiplierCoordinateMap R n q).op := by
@@ -343,8 +366,8 @@ section Points
 
 variable {A : Type w} [CommRing A] [Algebra R A]
 
-/-- **The group `GO(q)(A)`**: pairs `(g, c)` of an invertible matrix and a unit with
-`q_A(g x) = c q_A(x)` for every `x ∈ Aⁿ`. -/
+/-- *The group $`\operatorname{GO}(q)(A)`*: pairs $`(g, c)` of an invertible matrix and a unit with
+$`q_A(g x) = c q_A(x)` for every $`x \in A^n`. -/
 def pointsSubgroup (A : Type w) [CommRing A] [Algebra R A] : Subgroup (GL (Fin n) A × Aˣ) where
   carrier := {p | ∀ x, baseChangeForm q A ((p.1 : Matrix (Fin n) (Fin n) A) *ᵥ x) =
     (p.2 : A) * baseChangeForm q A x}
@@ -359,7 +382,7 @@ def pointsSubgroup (A : Type w) [CommRing A] [Algebra R A] : Subgroup (GL (Fin n
       Matrix.GeneralLinearGroup.coe_one, Matrix.one_mulVec] at h
     rw [h, ← mul_assoc, Units.inv_mul, one_mul]
 
-/-- Membership in `GO(q)(A)`. -/
+/-- Membership in $`\operatorname{GO}(q)(A)`. -/
 @[simp]
 theorem mem_pointsSubgroup_iff (p : GL (Fin n) A × Aˣ) :
     p ∈ pointsSubgroup R n q A ↔
@@ -367,7 +390,7 @@ theorem mem_pointsSubgroup_iff (p : GL (Fin n) A × Aˣ) :
         (p.2 : A) * baseChangeForm q A x :=
   Iff.rfl
 
-/-- A pair `(g, c)` is a similitude exactly when `gᵀ M g - c M` is alternating. -/
+/-- A pair $`(g, c)` is a similitude exactly when $`g^T M g - c M` is alternating. -/
 theorem mem_pointsSubgroup_iff_isAltMod (p : GL (Fin n) A × Aˣ) :
     p ∈ pointsSubgroup R n q A ↔
       IsAltMod ⊥ ((p.1 : Matrix (Fin n) (Fin n) A)ᵀ *
@@ -378,14 +401,15 @@ theorem mem_pointsSubgroup_iff_isAltMod (p : GL (Fin n) A × Aˣ) :
     dotProduct_sub, Matrix.dotProduct_transpose_mul_mul_mulVec, Matrix.smul_mulVec,
     dotProduct_smul, smul_eq_mul, sub_eq_zero]
 
-/-- **Similitudes with multiplier `1`**: a pair `(g, 1)` is a similitude exactly when `g` is a
+/-- *Similitudes with multiplier $`1`*: a pair $`(g, 1)` is a similitude exactly when {lean}`g` is a
 point of the orthogonal group scheme. -/
 theorem mk_one_mem_pointsSubgroup_iff (g : GL (Fin n) A) :
     (g, 1) ∈ pointsSubgroup R n q A ↔ g ∈ QuadraticOrthogonal.pointsSubgroup R n q A := by
   simp
 
-/-- **The ambient membership criterion**: an ambient point of `GLₙ × 𝔾_m` belongs to the subgroup
-cut out by the defining Hopf ideal exactly when its pair `(g, c)` is a similitude of `q`. -/
+/-- *The ambient membership criterion*: an ambient point of
+$`\operatorname{GL}_n \times \mathbb{G}_m` belongs to the subgroup cut out by the defining Hopf
+ideal exactly when its pair $`(g, c)` is a similitude of {lean}`q`. -/
 theorem mem_definingPointsSubgroup_iff
     (g : HopfAlgebra.points (R := R) (H := ambientHopfAlgebra R n) (CommAlgCat.of R A)) :
     g ∈ CommHopfAlgCat.quotientPointsSubgroup (ambientHopfAlgebra R n)
@@ -396,8 +420,8 @@ theorem mem_definingPointsSubgroup_iff
     ← definingHopfIdeal_toIdeal_le_ker_iff]
   exact ⟨fun h x hx => h x (HopfIdeal.mem_toIdeal.mp hx), fun h x hx => h hx⟩
 
-/-- **The points identification**: the group of algebra-valued points of the coordinate Hopf
-algebra of `GO(q)` is the group of similitudes `(g, c)` of `q_A`. -/
+/-- *The points identification*: the group of algebra-valued points of the coordinate Hopf
+algebra of $`\operatorname{GO}(q)` is the group of similitudes $`(g, c)` of $`q_A`. -/
 noncomputable def pointsMulEquiv :
     HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n q) (CommAlgCat.of R A) ≃*
       pointsSubgroup R n q A :=
@@ -405,7 +429,7 @@ noncomputable def pointsMulEquiv :
     (mem_definingPointsSubgroup_iff R n q)
 
 /-- Under the points identifications, the quotient-point inclusion is the inclusion of
-`GO(q)(A)` into `GLₙ(A) × Aˣ`. -/
+$`\operatorname{GO}(q)(A)` into $`\operatorname{GL}_n(A) \times A^x`. -/
 theorem pointsMulEquiv_coe
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n q) (CommAlgCat.of R A)) :
     ambientPointsMulEquiv R n A
@@ -433,7 +457,7 @@ theorem pointsMulEquiv_fst
   rw [pointsMulEquiv, quotientPointsMulEquiv_fst, coordinateMap_def]
 
 variable (A) in
-/-- **The multiplier on points**, `(g, c) ↦ c`, on the similitudes of `q`. -/
+/-- *The multiplier on points*, $`(g, c) \mapsto c`, on the similitudes of {lean}`q`. -/
 def multiplierPoints : pointsSubgroup R n q A →* Aˣ :=
   (MonoidHom.snd _ _).comp (pointsSubgroup R n q A).subtype
 
@@ -451,14 +475,14 @@ theorem multiplierPoints_pointsMulEquiv
       f.ofConv ((multiplierCoordinateMap R n q).hom (LaurentPolynomial.T 1)) := by
   rw [multiplierPoints_apply, pointsMulEquiv_snd]
 
-/-- A similitude lies in the kernel of the multiplier exactly when its multiplier is `1`. -/
+/-- A similitude lies in the kernel of the multiplier exactly when its multiplier is $`1`. -/
 theorem mem_ker_multiplierPoints_iff (p : pointsSubgroup R n q A) :
     p ∈ (multiplierPoints R n q A).ker ↔ (p : GL (Fin n) A × Aˣ).2 = 1 := by
   rw [MonoidHom.mem_ker, multiplierPoints_apply]
 
-/-- **For a nondegenerate form of positive rank, `g` determines the multiplier**: if `(g, c)` and
-`(g, c')` are similitudes of `q_A`, then `c = c'`. Nondegeneracy is in the sense of
-`QuadraticForm.IsDiscrNondegenerate`, with no assumption on `2`. -/
+/-- *For a nondegenerate form of positive rank, $`g` determines the multiplier*: if $`(g, c)` and
+$`(g, c')` are similitudes of $`q_A`, then $`c = c'`. Nondegeneracy is in the sense of
+{name}`QuadraticForm.IsDiscrNondegenerate`, with no assumption on $`2`. -/
 theorem snd_eq_of_fst_eq (hn : 0 < n) (hq : IsDiscrNondegenerate q)
     {p p' : GL (Fin n) A × Aˣ} (hp : p ∈ pointsSubgroup R n q A)
     (hp' : p' ∈ pointsSubgroup R n q A) (h : p.1 = p'.1) : p.2 = p'.2 := by
@@ -469,14 +493,15 @@ theorem snd_eq_of_fst_eq (hn : 0 < n) (hq : IsDiscrNondegenerate q)
   rw [sub_mul, ← hp x, ← hp' x, h, sub_self]
 
 /-- For a nondegenerate form of positive rank, a similitude is determined by its matrix: the
-projection `GO(q)(A) → GL_n(A)` is injective. -/
+projection $`\operatorname{GO}(q)(A) \to \operatorname{GL}_n(A)` is injective. -/
 theorem fst_injective (hn : 0 < n) (hq : IsDiscrNondegenerate q) :
     Function.Injective fun p : pointsSubgroup R n q A ↦ (p : GL (Fin n) A × Aˣ).1 :=
   fun p p' h ↦ Subtype.ext (Prod.ext h (snd_eq_of_fst_eq R n q hn hq p.property p'.property h))
 
 variable (A) in
-/-- **`O(q)` is the kernel of the multiplier on points**: `(g, 1) ↦ g` identifies the kernel of
-the multiplier on `GO(q)(A)` with the group of points of the orthogonal group scheme. -/
+/-- *$`O(q)` is the kernel of the multiplier on points*: $`(g, 1) \mapsto g` identifies the kernel
+of the multiplier on $`\operatorname{GO}(q)(A)` with the group of points of the orthogonal group
+scheme. -/
 def kerMultiplierPointsMulEquiv :
     (multiplierPoints R n q A).ker ≃* QuadraticOrthogonal.pointsSubgroup R n q A where
   toFun p := ⟨((p : pointsSubgroup R n q A) : GL (Fin n) A × Aˣ).1, by
@@ -491,7 +516,7 @@ def kerMultiplierPointsMulEquiv :
   right_inv _ := rfl
   map_mul' _ _ := rfl
 
-/-- The point of `O(q)` attached to a similitude with multiplier `1` is its matrix. -/
+/-- The point of $`O(q)` attached to a similitude with multiplier $`1` is its matrix. -/
 @[simp]
 theorem coe_kerMultiplierPointsMulEquiv (p : (multiplierPoints R n q A).ker) :
     (kerMultiplierPointsMulEquiv R n q A p : GL (Fin n) A) =
@@ -499,7 +524,7 @@ theorem coe_kerMultiplierPointsMulEquiv (p : (multiplierPoints R n q A).ker) :
   unfold kerMultiplierPointsMulEquiv
   rfl
 
-/-- The similitude attached to a point `g` of `O(q)` is `(g, 1)`. -/
+/-- The similitude attached to a point {lean}`g` of $`O(q)` is $`(g, 1)`. -/
 @[simp]
 theorem coe_kerMultiplierPointsMulEquiv_symm (g : QuadraticOrthogonal.pointsSubgroup R n q A) :
     (((kerMultiplierPointsMulEquiv R n q A).symm g : pointsSubgroup R n q A) :
@@ -509,8 +534,9 @@ theorem coe_kerMultiplierPointsMulEquiv_symm (g : QuadraticOrthogonal.pointsSubg
 
 variable {B : Type*} [CommRing B] [Algebra R B]
 
-/-- **Change of value algebra on similitudes**: an algebra morphism `phi : A → B` sends a
-similitude `(g, c)` of `q_A` to the similitude `(phi g, phi c)` of `q_B`. -/
+/-- *Change of value algebra on similitudes*: an algebra morphism {lean}`phi : A → B` sends a
+similitude $`(g, c)` of $`q_A` to the similitude $`(\operatorname{phi}(g), \operatorname{phi}(c))`
+of $`q_B`. -/
 def pointsSubgroupMap (phi : A →ₐ[R] B) : pointsSubgroup R n q A →* pointsSubgroup R n q B :=
   ((MonoidHom.prodMap (Matrix.GeneralLinearGroup.map (phi : A →+* B))
       (Units.map (phi : A →* B))).comp (pointsSubgroup R n q A).subtype).codRestrict _
@@ -523,7 +549,8 @@ def pointsSubgroupMap (phi : A →ₐ[R] B) : pointsSubgroup R n q A →* points
         Matrix.GeneralLinearGroup.val_map_apply, RingHom.coe_coe]
       exact h
 
-/-- The similitude `pointsSubgroupMap phi p` is `p` with `phi` applied to both components. -/
+/-- The similitude {lean}`pointsSubgroupMap R n q phi p` is {lean}`p` with {lean}`phi` applied to
+both components. -/
 @[simp]
 theorem coe_pointsSubgroupMap (phi : A →ₐ[R] B) (p : pointsSubgroup R n q A) :
     (pointsSubgroupMap R n q phi p : GL (Fin n) B × Bˣ) =
@@ -532,8 +559,8 @@ theorem coe_pointsSubgroupMap (phi : A →ₐ[R] B) (p : pointsSubgroup R n q A)
   unfold pointsSubgroupMap
   rfl
 
-/-- **The points identification is natural in the value algebra**: post-composing a point with
-`phi` maps its similitude componentwise by `phi`. -/
+/-- *The points identification is natural in the value algebra*: post-composing a point with
+{lean}`phi` maps its similitude componentwise by {lean}`phi`. -/
 theorem pointsMulEquiv_mapValue (phi : A →ₐ[R] B)
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n q) (CommAlgCat.of R A)) :
     pointsMulEquiv R n q (A := B) (AlgHom.mapValue (H := coordinateHopfAlgebra R n q) phi f) =

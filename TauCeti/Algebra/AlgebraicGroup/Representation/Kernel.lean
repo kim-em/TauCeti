@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Differential
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Tangent
 
+set_option doc.verso true
+
 /-!
 # The Lie algebra of a representation kernel
 
@@ -22,10 +24,10 @@ morphism to the general linear group; the vanishing criterion is intrinsic to th
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 4 and 10.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 4 and 10.
 
-The proof combines `Derivation.apply_matrixCoefficient`, the tangent-matrix equivalence for
-the general linear group, and `TauCeti.CommHopfAlgCat.lieSubalgebra_kernelHopfIdeal`.
+The proof combines {name}`Derivation.apply_matrixCoefficient`, the tangent-matrix equivalence for
+the general linear group, and {name}`TauCeti.CommHopfAlgCat.lieSubalgebra_kernelHopfIdeal`.
 -/
 
 public section

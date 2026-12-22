@@ -9,28 +9,33 @@ public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic
 
+set_option doc.verso true
+
 /-!
 # The diagonal split torus of the projective general linear group
 
-The rank-`r` split torus embeds in `PGL_{r+1}` by conjugation with
-`diag(s₀, …, s_{r-1}, 1)`. Fixing the last diagonal entry removes the scalar kernel
-of the diagonal torus of `GL_{r+1}`. This construction works over every commutative
-base ring, and its coordinate morphism is surjective.
+The rank-$`r` split torus embeds in $`\operatorname{PGL}_{r+1}` by conjugation with
+$`\operatorname{diag}(s_0, \ldots, s_{r-1}, 1)`. Fixing the last diagonal entry removes the scalar
+kernel of the diagonal torus of $`\operatorname{GL}_{r+1}`. This construction works over every
+commutative base ring, and its coordinate morphism is surjective.
 
-In the matrix-unit representation of `PGL`, the torus is diagonal: the weight at
-`Eᵢⱼ` is `εᵢ - εⱼ`, with `εᵣ = 0`. These weights span the full character lattice,
-since the weights at `Eᵢᵣ` are the coordinate basis. This supplies the torus and
-its explicit characters for the root datum of the projective general linear group.
+In the matrix-unit representation of $`\operatorname{PGL}`, the torus is diagonal: the weight at
+$`E_{ij}` is $`\varepsilon_i - \varepsilon_j`, with $`\varepsilon_r = 0`. These weights span the
+full character lattice, since the weights at $`E_{ir}` are the coordinate basis. This supplies the
+torus and its explicit characters for the root datum of the projective general linear group.
 Maximality and the identification of its adjoint roots are separate assertions.
 
-The construction reuses `ProjectiveGeneralLinear.conjugationMap` and
-`GeneralLinear.weightTorusCoordinateMap`. Its organization follows the
-special-linear diagonal torus in `SpecialLinear.DiagonalTorus.Basic`.
+The construction reuses
+{name (full := TauCeti.ProjectiveGeneralLinear.conjugationMap)}`ProjectiveGeneralLinear.conjugationMap`
+and
+{name (full := TauCeti.GeneralLinear.weightTorusCoordinateMap)}`GeneralLinear.weightTorusCoordinateMap`.
+Its organization follows the special-linear diagonal torus in the module on the special-linear
+diagonal torus.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§12 and 21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §§16.1 and 26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §§12 and 21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §§16.1 and 26.3.
 -/
 
 public section
@@ -54,7 +59,7 @@ def diagonalTorusWeight (r : ℕ) (a : Fin ((r + 1) * (r + 1))) :
   diagonalLiftWeight r (finProdFinEquiv.symm a).1 -
     diagonalLiftWeight r (finProdFinEquiv.symm a).2
 
-/-- The weight at `Eᵢⱼ` is the difference of the two coordinate characters;
+/-- The weight at $`E_{ij}` is the difference of the two coordinate characters;
 the last coordinate character is zero. -/
 @[simp]
 theorem diagonalTorusWeight_apply (r : ℕ) (a : Fin ((r + 1) * (r + 1)))
@@ -76,8 +81,8 @@ theorem span_range_diagonalTorusWeight_eq_top (r : ℕ) :
 
 variable (r : ℕ) (R : Type u) [CommRing R]
 
-/-- The coordinate morphism of the rank-`r` diagonal torus in `PGL_{r+1}`:
-conjugation by `diag(s₀, …, s_{r-1}, 1)`. -/
+/-- The coordinate morphism of the rank-{lean}`r` diagonal torus in $`\operatorname{PGL}_{r+1}`:
+conjugation by $`\operatorname{diag}(s_0, \ldots, s_{r-1}, 1)`. -/
 def diagonalTorusCoordinateMap :
     coordinateHopfAlgebra (r + 1) R ⟶
       (DiagonalizableGroup.coordinateRing R
@@ -185,7 +190,7 @@ private theorem torusCharacter_diagonalLiftWeight {A : Type v} [CommRing A]
       simp [diagonalLiftWeight, Pi.single_apply, ← ULift.down_inj, eq_comm]
     simp [hweight]
 
-/-- The character at `Eᵢⱼ` evaluates to the ratio of the normalized diagonal
+/-- The character at $`E_{ij}` evaluates to the ratio of the normalized diagonal
 coordinates. The last coordinate is one, so this includes roots involving it. -/
 @[simp]
 theorem torusCharacter_diagonalTorusWeight {A : Type v} [CommRing A]
@@ -198,7 +203,7 @@ theorem torusCharacter_diagonalTorusWeight {A : Type v} [CommRing A]
     torusCharacter_diagonalLiftWeight]
 
 /-- On algebra-valued points, the projective diagonal torus acts on the matrix
-algebra by conjugation with `diag(s₀, …, s_{r-1}, 1)`. -/
+algebra by conjugation with $`\operatorname{diag}(s_0, \ldots, s_{r-1}, 1)`. -/
 @[simp]
 theorem pointsMulEquiv_mapPointsFunctor_diagonalTorusCoordinateMap
     (A : CommAlgCat.{v} R)
@@ -219,7 +224,7 @@ theorem pointsMulEquiv_mapPointsFunctor_diagonalTorusCoordinateMap
   funext k
   exact torusCharacter_diagonalLiftWeight r _ k
 
-/-- The rank-`r` diagonal split torus as a morphism into `PGL_{r+1}`. -/
+/-- The rank-{lean}`r` diagonal split torus as a morphism into $`\operatorname{PGL}_{r+1}`. -/
 def diagonalTorus :
     SplitTorus.groupScheme R (ULift.{u} (Fin r)) ⟶ groupScheme (r + 1) R :=
   eqToHom (DiagonalizableGroup.groupScheme_def R
@@ -237,7 +242,7 @@ theorem diagonalTorus_def :
           (diagonalTorusCoordinateMap r R).op :=
   (rfl)
 
-/-- The diagonal split torus embeds as a closed subgroup of `PGL_{r+1}` over
+/-- The diagonal split torus embeds as a closed subgroup of $`\operatorname{PGL}_{r+1}` over
 every commutative base ring. -/
 instance isClosedImmersion_diagonalTorus :
     AlgebraicGeometry.IsClosedImmersion (diagonalTorus r R).hom.hom.left := by
@@ -248,7 +253,7 @@ instance isClosedImmersion_diagonalTorus :
         (SplitTorus.characterGroup (ULift.{u} (Fin r)))) rfl
       (diagonalTorusCoordinateMap r R)).mpr (diagonalTorusCoordinateMap_surjective r R)
 
-/-- The diagonal split torus, bundled as a closed subgroup scheme of `PGL_{r+1}`. -/
+/-- The diagonal split torus, bundled as a closed subgroup scheme of $`\operatorname{PGL}_{r+1}`. -/
 def diagonalTorusClosedSubgroup :
     ClosedSubgroupScheme (groupScheme (r + 1) R) :=
   ClosedSubgroupScheme.mk (diagonalTorus r R)

@@ -13,66 +13,74 @@ public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Split.Determinant
 public import TauCeti.LinearAlgebra.QuadraticForm.Split
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dickson invariant of the split orthogonal group scheme
 
-Let `R` be a commutative ring, `n ≥ 1`, and `q_{2n}(x) = Σ_{i < n} x_i x_{2n-1-i}` the standard
-split form on `R^{2n}` (`TauCeti.QuadraticForm.splitForm`). This file constructs the Dickson
-invariant of its orthogonal group scheme `O(q_{2n})` (`TauCeti.QuadraticOrthogonal`) as a
-homomorphism of group schemes
-```text
+Let $`R` be a commutative ring, $`n \ge 1`, and $`q_{2n}(x) = \Sigma_{i < n} x_i x_{2n-1-i}` the
+standard split form on $`R^{2n}` ({name}`TauCeti.QuadraticForm.splitForm`). This file constructs the
+Dickson invariant of its orthogonal group scheme $`O(q_{2n})`
+({forward}`TauCeti.QuadraticOrthogonal`) as a homomorphism of group schemes
+```
 D_q : O(q_{2n}) → ℤ/2ℤ
 ```
-to the constant group, and proves that it is surjective and that `det = (-1)^{D_q}`. Nothing is
-assumed of `2`.
+to the constant group, and proves that it is surjective and that $`\det = (-1)^{D_q}`. Nothing is
+assumed of $`2`.
 
-In the basis `e₁, …, eₙ, fₙ, …, f₁` of the split even space `M* × M`, `M = Rⁿ`, where `eᵢ` is the
-`i`-th dual coordinate functional and `fᵢ` the `i`-th coordinate vector, `q_{2n}` is the form
-`TauCeti.splitEvenForm R n` (`TauCeti.splitFormIsometryEquiv`). So the points of `O(q_{2n})` with
-values in an `R`-algebra `A` are the orthogonal automorphisms `g` of `TauCeti.splitEvenForm A n`
-(`TauCeti.QuadraticOrthogonal.splitPointsMulEquiv`), and each has a Dickson invariant
-`TauCeti.splitEvenDickson g`, an idempotent of `A`. A point of the constant group `ℤ/2ℤ` with values
-in `A` is the same as an idempotent of `A`, the value of the indicator function of the nontrivial
-element, and the group law is `(d, d') ↦ d + d' - 2dd'`
-(`TauCeti.ConstantGroup.zmodTwoPointsEquiv`). Since the Dickson invariant is multiplicative in this
-sense and compatible with base change, it is a natural transformation of the functors of points,
-hence a morphism of group schemes (`CommHopfAlgCat.homOfPointsMap`).
+In the basis $`e_1, \ldots, e_n, f_n, \ldots, f_1` of the split even space $`M^* \times M`,
+$`M = R^n`, where $`e_i` is the $`i`-th dual coordinate functional and $`f_i` the $`i`-th coordinate
+vector, $`q_{2n}` is the form {name}`TauCeti.splitEvenForm` of $`R` and $`n`
+({name}`TauCeti.splitFormIsometryEquiv`). So the points of $`O(q_{2n})` with values in an
+$`R`-algebra $`A` are the orthogonal automorphisms $`g` of the form
+{name}`TauCeti.splitEvenForm` of $`A` and $`n`
+({forward}`TauCeti.QuadraticOrthogonal.splitPointsMulEquiv`), and each has a Dickson invariant
+{name}`TauCeti.splitEvenDickson` of $`g`, an idempotent of $`A`. A point of the constant group
+$`\mathbb{Z}/2\mathbb{Z}` with values in $`A` is the same as an idempotent of $`A`, the value of the
+indicator function of the nontrivial element, and the group law is $`(d, d') \mapsto d + d' - 2dd'`
+({name}`TauCeti.ConstantGroup.zmodTwoPointsEquiv`). Since the Dickson invariant is multiplicative in
+this sense and compatible with base change, it is a natural transformation of the functors of
+points, hence a morphism of group schemes
+({name (full := TauCeti.CommHopfAlgCat.homOfPointsMap)}`CommHopfAlgCat.homOfPointsMap`).
 
-The swap of `e₁` and `f₁` is an orthogonal automorphism with Dickson invariant `1`, and for an
-idempotent `d` the automorphism equal to the swap where `d = 1` and to the identity where `d = 0`
-has Dickson invariant `d` (`TauCeti.splitEvenDickson_splitEvenMixedSwap`). So `D_q` is surjective
-on points with values in every `R`-algebra.
+The swap of $`e_1` and $`f_1` is an orthogonal automorphism with Dickson invariant $`1`, and for an
+idempotent $`d` the automorphism equal to the swap where $`d = 1` and to the identity where $`d = 0`
+has Dickson invariant $`d` ({name}`TauCeti.splitEvenDickson_splitEvenMixedSwap`). So $`D_q` is
+surjective on points with values in every $`R`-algebra.
 
 ## Main definitions
 
-* `TauCeti.QuadraticOrthogonal.splitPointsMulEquiv`: the points of `O(q_{2n})` with values in `A`
-  are the orthogonal automorphisms of `TauCeti.splitEvenForm A n`.
-* `TauCeti.QuadraticOrthogonal.splitDicksonMap`: the coordinate morphism
-  `O(ℤ/2ℤ) ⟶ O(O(q_{2n}))` of the Dickson invariant.
+* {forward}`TauCeti.QuadraticOrthogonal.splitPointsMulEquiv`: the points of $`O(q_{2n})` with values
+  in $`A` are the orthogonal automorphisms of the form {name}`TauCeti.splitEvenForm` of $`A` and
+  $`n`.
+* {forward}`TauCeti.QuadraticOrthogonal.splitDicksonMap`: the coordinate morphism
+  $`O(\mathbb{Z}/2\mathbb{Z}) \longrightarrow O(O(q_{2n}))` of the Dickson invariant.
 
 ## Main results
 
-* `TauCeti.QuadraticOrthogonal.splitPointsMulEquiv_baseChangePointsMulEquiv`: the orthogonal
-  automorphism of a point does not change under base change of the coefficient ring.
-* `TauCeti.QuadraticOrthogonal.splitPointsMulEquiv_eq_splitEvenSwap`: a point of `O(q₂)` whose
-  matrix is the swap of the two coordinates is the swap `TauCeti.splitEvenSwap`.
-* `TauCeti.QuadraticOrthogonal.splitDicksonMap_delta`: on a point `g` of `O(q_{2n})`, the indicator
-  function of the nontrivial element of `ℤ/2ℤ` pulls back to the Dickson invariant of `g`.
-* `TauCeti.QuadraticOrthogonal.mapDomain_splitDicksonMap_surjective`: `D_q` is surjective on points
-  with values in every `R`-algebra.
-* `TauCeti.QuadraticOrthogonal.mapDomain_splitDicksonMap_eq_one_iff`: a point lies in the kernel of
-  `D_q` exactly when its Dickson invariant is `0`.
-* `TauCeti.QuadraticOrthogonal.det_eq_one_sub_two_mul_splitDicksonMap_delta`: `det = (-1)^{D_q}`,
-  that is `det g = 1 - 2 D_q(g)`.
-* `TauCeti.QuadraticOrthogonal.splitDicksonMap_delta_eq_invOf_two_mul`: when `2` is invertible,
-  `D_q(g) = (1 - det g) / 2`, so `D_q` is determined by `det`.
+* {forward}`TauCeti.QuadraticOrthogonal.splitPointsMulEquiv_baseChangePointsMulEquiv`: the
+  orthogonal automorphism of a point does not change under base change of the coefficient ring.
+* {forward}`TauCeti.QuadraticOrthogonal.splitPointsMulEquiv_eq_splitEvenSwap`: a point of $`O(q_2)`
+  whose matrix is the swap of the two coordinates is the swap {name}`TauCeti.splitEvenSwap`.
+* {forward}`TauCeti.QuadraticOrthogonal.splitDicksonMap_delta`: on a point $`g` of $`O(q_{2n})`, the
+  indicator function of the nontrivial element of $`\mathbb{Z}/2\mathbb{Z}` pulls back to the
+  Dickson invariant of $`g`.
+* {forward}`TauCeti.QuadraticOrthogonal.mapDomain_splitDicksonMap_surjective`: $`D_q` is surjective
+  on points with values in every $`R`-algebra.
+* {forward}`TauCeti.QuadraticOrthogonal.mapDomain_splitDicksonMap_eq_one_iff`: a point lies in the
+  kernel of $`D_q` exactly when its Dickson invariant is $`0`.
+* {forward}`TauCeti.QuadraticOrthogonal.det_eq_one_sub_two_mul_splitDicksonMap_delta`:
+  $`\det = (-1)^{D_q}`, that is $`\det g = 1 - 2 D_q(g)`.
+* {forward}`TauCeti.QuadraticOrthogonal.splitDicksonMap_delta_eq_invOf_two_mul`: when $`2` is
+  invertible, $`D_q(g) = (1 - \det g) / 2`, so $`D_q` is determined by $`\det`.
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C: the definition (C.2.2) of `D_q` on p. 313,
-  Proposition C.2.8 (p. 316), Corollary C.3.2 (p. 320), `det = (-1)^{D_q}`, and Remark C.3.3
-  (p. 320), the swap has Dickson invariant `1`.
+* B. Conrad, _Reductive group schemes_, Appendix C: the definition (C.2.2) of $`D_q` on p. 313,
+  Proposition C.2.8 (p. 316), Corollary C.3.2 (p. 320), $`\det = (-1)^{D_q}`, and Remark C.3.3
+  (p. 320), the swap has Dickson invariant $`1`.
 -/
 
 public section
@@ -92,10 +100,10 @@ section Points
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- **The points of `O(q_{2n})` are the orthogonal automorphisms of the split even form.** For an
-`R`-algebra `A`, a point of the orthogonal group scheme of the standard split form `q_{2n}` with
-values in `A`, transported along `TauCeti.splitFormIsometryEquiv`, is an orthogonal automorphism
-of `TauCeti.splitEvenForm A n`. -/
+/-- *The points of $`O(q_{2n})` are the orthogonal automorphisms of the split even form.* For an
+{lean}`R`-algebra {lean}`A`, a point of the orthogonal group scheme of the standard split form
+$`q_{2n}` with values in {lean}`A`, transported along {name}`TauCeti.splitFormIsometryEquiv`, is an
+orthogonal automorphism of {lean}`TauCeti.splitEvenForm A n`. -/
 noncomputable def splitPointsMulEquiv (A : Type w) [CommRing A] [Algebra R A] :
     HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
         (CommAlgCat.of R A) ≃*
@@ -107,8 +115,8 @@ noncomputable def splitPointsMulEquiv (A : Type w) [CommRing A] [Algebra R A] :
 
 variable {R n} {A : Type w} [CommRing A] [Algebra R A]
 
-/-- A point of `O(q_{2n})` acts on the split even space by its matrix, in the coordinates of
-`TauCeti.splitFormIsometryEquiv`. -/
+/-- A point of $`O(q_{2n})` acts on the split even space by its matrix, in the coordinates of
+{name}`TauCeti.splitFormIsometryEquiv`. -/
 theorem splitPointsMulEquiv_apply
     (p : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
       (CommAlgCat.of R A)) (v : SplitEvenSpace A n) :
@@ -120,8 +128,8 @@ theorem splitPointsMulEquiv_apply
     QuadraticMap.IsometryEquiv.coe_orthogonalGroupCongr_apply, MulEquiv.subgroupCongr_apply,
     pointsMulEquivOrthogonalGroup_apply]
 
-/-- A point of `O(q₂)` whose matrix is the swap of the two coordinates acts on the split even
-space as the swap `TauCeti.splitEvenSwap` of `(δ₁*, 0)` and `(0, δ₁)`. -/
+/-- A point of $`O(q_2)` whose matrix is the swap of the two coordinates acts on the split even
+space as the swap {name}`TauCeti.splitEvenSwap` of $`(\delta_1^*, 0)` and $`(0, \delta_1)`. -/
 theorem splitPointsMulEquiv_eq_splitEvenSwap
     (s : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * 1) (splitForm R (2 * 1)))
       (CommAlgCat.of R A))
@@ -152,7 +160,7 @@ theorem splitPointsMulEquiv_eq_splitEvenSwap
     QuadraticMap.IsometryEquiv.coe_toLinearEquiv, hs']
   fin_cases k <;> simp [m0, m1, e0, e1]
 
-/-- The determinant of a point of `O(q_{2n})` is the determinant of its orthogonal automorphism of
+/-- The determinant of a point of $`O(q_{2n})` is the determinant of its orthogonal automorphism of
 the split even space. -/
 theorem det_pointsMulEquiv_eq_det_splitPointsMulEquiv
     (p : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
@@ -172,10 +180,10 @@ theorem det_pointsMulEquiv_eq_det_splitPointsMulEquiv
     LinearMap.ext fun v ↦ splitPointsMulEquiv_apply p v
   rw [h, LinearMap.det_conj, Matrix.det_mulVecLin]
 
-/-- **The orthogonal automorphism of a point of `O(q_{2n})` commutes with base change.** For an
-`A`-algebra `B` over `R`, the automorphism of the image of a point `p` in the points with values in
-`B` is the base change of the automorphism of `p`, along
-`TauCeti.splitEvenSpaceBaseChange A B n`. -/
+/-- *The orthogonal automorphism of a point of $`O(q_{2n})` commutes with base change.* For an
+{lean}`A`-algebra {lean}`B` over {lean}`R`, the automorphism of the image of a point {lean}`p` in
+the points with values in {lean}`B` is the base change of the automorphism of {lean}`p`, along
+{lean}`TauCeti.splitEvenSpaceBaseChange A B n`. -/
 theorem splitEvenSpaceBaseChange_splitPointsMulEquiv {B : Type*} [CommRing B] [Algebra R B]
     [Algebra A B] [IsScalarTower R A B]
     (p : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
@@ -207,10 +215,10 @@ section BaseChange
 
 variable (R : Type u) (S : Type max u v) [CommRing R] [CommRing S] [Algebra R S] (n : ℕ)
 
-/-- **The orthogonal automorphism of a point is unchanged by base change of the coefficient
-ring.** A point of `O(q_{2n})` over `S` and the point over `R` it restricts to along the
-base-change isomorphism of `O(q_{2n})`
-(`TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraBaseChangeIso`) have the same orthogonal
+/-- *The orthogonal automorphism of a point is unchanged by base change of the coefficient
+ring.* A point of $`O(q_{2n})` over {lean}`S` and the point over {lean}`R` it restricts to along the
+base-change isomorphism of $`O(q_{2n})`
+({name}`TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraBaseChangeIso`) have the same orthogonal
 automorphism of the split even space. -/
 theorem splitPointsMulEquiv_baseChangePointsMulEquiv (A : CommAlgCat.{w} S)
     (p : HopfAlgebra.points (R := S) (H := coordinateHopfAlgebra S (2 * n) (splitForm S (2 * n)))
@@ -254,8 +262,8 @@ local notation "τ" => Multiplicative.ofAdd (1 : ZMod 2)
 
 variable (R : Type u) [CommRing R] (n : ℕ) [NeZero n]
 
-/-- The Dickson invariant on the points of `O(q_{2n})` with values in `A`, as a homomorphism to
-the points of the constant group `ℤ/2ℤ`. -/
+/-- The Dickson invariant on the points of $`O(q_{2n})` with values in {lean}`A`, as a homomorphism
+to the points of the constant group $`\mathbb{Z}/2\mathbb{Z}`. -/
 private noncomputable def splitDicksonPointsHom (A : Type w) [CommRing A] [Algebra R A] :
     HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
         (CommAlgCat.of R A) →*
@@ -304,7 +312,7 @@ private theorem mapValue_splitDicksonPointsHom {A : Type w} [CommRing A] [Algebr
   rw [hφ] at h
   exact h.symm
 
-/-- The Dickson invariant, naturally on the functor of points of `O(q_{2n})`. -/
+/-- The Dickson invariant, naturally on the functor of points of $`O(q_{2n})`. -/
 private noncomputable def splitDicksonPointsMap :
     HopfAlgebra.pointsFunctor.{u, u, u} (R := R)
         (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n))) ⟶
@@ -322,8 +330,8 @@ private noncomputable def splitDicksonPointsMap :
       ((mapValue_splitDicksonPointsHom R n f.hom p).symm.trans
         (HopfAlgebra.pointsFunctor_map_eq_mapValue f (splitDicksonPointsHom R n A p)).symm)
 
-/-- On a point with values in `A`, the natural transformation `splitDicksonPointsMap` is the
-homomorphism `splitDicksonPointsHom` at `A`. -/
+/-- On a point with values in {lean}`A`, the natural transformation {name}`splitDicksonPointsMap` is
+the homomorphism {name}`splitDicksonPointsHom` at {lean}`A`. -/
 private theorem splitDicksonPointsMap_app_apply (A : CommAlgCat.{u} R)
     (p : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
       A) :
@@ -333,11 +341,12 @@ private theorem splitDicksonPointsMap_app_apply (A : CommAlgCat.{u} R)
   -- `GrpCat.ofHom_apply`, while elaborating it against the goal unfolds the component.
   GrpCat.ofHom_apply _ _
 
-/-- **The Dickson invariant of the split orthogonal group scheme.** For `n ≥ 1`, the coordinate
-morphism `O(ℤ/2ℤ) ⟶ O(O(q_{2n}))` of the homomorphism of group schemes `D_q : O(q_{2n}) → ℤ/2ℤ` to
-the constant group, which sends a point `g` to its Dickson invariant `TauCeti.splitEvenDickson`:
-the indicator function of the nontrivial element of `ℤ/2ℤ` pulls back to the Dickson invariant
-(`TauCeti.QuadraticOrthogonal.splitDicksonMap_delta`). -/
+/-- *The Dickson invariant of the split orthogonal group scheme.* For $`n \ge 1`, the coordinate
+morphism $`O(\mathbb{Z}/2\mathbb{Z}) \longrightarrow O(O(q_{2n}))` of the homomorphism of group
+schemes $`D_q : O(q_{2n}) \to \mathbb{Z}/2\mathbb{Z}` to the constant group, which sends a point
+$`g` to its Dickson invariant {name}`TauCeti.splitEvenDickson`: the indicator function of the
+nontrivial element of $`\mathbb{Z}/2\mathbb{Z}` pulls back to the Dickson invariant
+({forward}`TauCeti.QuadraticOrthogonal.splitDicksonMap_delta`). -/
 noncomputable def splitDicksonMap :
     _root_.CommHopfAlgCat.of R (ConstantGroup.coordinateRing R (Multiplicative (ZMod 2))) ⟶
       coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)) :=
@@ -345,10 +354,10 @@ noncomputable def splitDicksonMap :
 
 variable {R n} {A : Type w} [CommRing A] [Algebra R A]
 
-/-- **On points, `D_q` is the Dickson invariant**: for a point `g` of `O(q_{2n})` with values in an
-`R`-algebra `A` in any universe, the indicator function of the nontrivial element of `ℤ/2ℤ`, pulled
-back along `D_q` and evaluated at `g`, is the Dickson invariant of the orthogonal automorphism of
-the split even space given by `g`. -/
+/-- *On points, $`D_q` is the Dickson invariant*: for a point $`g` of $`O(q_{2n})` with values in an
+{lean}`R`-algebra {lean}`A` in any universe, the indicator function of the nontrivial element of
+$`\mathbb{Z}/2\mathbb{Z}`, pulled back along $`D_q` and evaluated at $`g`, is the Dickson invariant
+of the orthogonal automorphism of the split even space given by $`g`. -/
 @[simp]
 theorem splitDicksonMap_delta
     (p : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
@@ -367,9 +376,9 @@ theorem splitDicksonMap_delta
   rw [← CommHopfAlgCat.Hom.mapPointsFunctor_app_apply_apply, hp, splitDicksonPointsHom_delta]
   simp [AlgHom.mapValue_apply]
 
-/-- **`det = (-1)^{D_q}` on `O(q_{2n})`**: the determinant of a point `g` of `O(q_{2n})` with values
-in any `R`-algebra is `1 - 2 D_q(g)`, with `D_q(g)` the idempotent of
-`TauCeti.QuadraticOrthogonal.splitDicksonMap_delta`. Nothing is assumed of `2`. -/
+/-- *$`\det = (-1)^{D_q}` on $`O(q_{2n})`*: the determinant of a point $`g` of $`O(q_{2n})` with
+values in any {lean}`R`-algebra is $`1 - 2 D_q(g)`, with $`D_q(g)` the idempotent of
+{name}`TauCeti.QuadraticOrthogonal.splitDicksonMap_delta`. Nothing is assumed of $`2`. -/
 theorem det_eq_one_sub_two_mul_splitDicksonMap_delta
     (p : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
       (CommAlgCat.of R A)) :
@@ -380,8 +389,8 @@ theorem det_eq_one_sub_two_mul_splitDicksonMap_delta
   rw [det_pointsMulEquiv_eq_det_splitPointsMulEquiv, det_eq_one_sub_two_mul_splitEvenDickson,
     splitDicksonMap_delta]
 
-/-- **When `2` is invertible, `D_q` is determined by `det`**: for a point `g` of `O(q_{2n})` with
-values in an `R`-algebra in which `2` is invertible, `D_q(g) = (1 - det g) / 2`. -/
+/-- *When $`2` is invertible, $`D_q` is determined by {name}`det`*: for a point $`g` of $`O(q_{2n})`
+with values in an {lean}`R`-algebra in which $`2` is invertible, $`D_q(g) = (1 - \det g) / 2`. -/
 theorem splitDicksonMap_delta_eq_invOf_two_mul [Invertible (2 : A)]
     (p : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
       (CommAlgCat.of R A)) :
@@ -391,9 +400,9 @@ theorem splitDicksonMap_delta_eq_invOf_two_mul [Invertible (2 : A)]
   rw [det_eq_one_sub_two_mul_splitDicksonMap_delta]
   simp
 
-/-- **The kernel of `D_q` on points**: a point `g` of `O(q_{2n})` with values in an `R`-algebra is
-sent by `D_q` to the identity of `ℤ/2ℤ` exactly when the Dickson invariant of its orthogonal
-automorphism of the split even space is `0`. -/
+/-- *The kernel of $`D_q` on points*: a point $`g` of $`O(q_{2n})` with values in an
+{lean}`R`-algebra is sent by $`D_q` to the identity of $`\mathbb{Z}/2\mathbb{Z}` exactly when the
+Dickson invariant of its orthogonal automorphism of the split even space is $`0`. -/
 theorem mapDomain_splitDicksonMap_eq_one_iff
     (p : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
       (CommAlgCat.of R A)) :
@@ -413,10 +422,11 @@ section Surjective
 
 variable {A : Type w} [CommRing A] {n : ℕ} [NeZero n]
 
-/-- **`D_q` is surjective**: for `n ≥ 1`, the Dickson invariant `O(q_{2n}) → ℤ/2ℤ` is surjective on
-points with values in every `R`-algebra. The point of `ℤ/2ℤ` given by an idempotent `ε` is the image
-of the orthogonal automorphism that swaps `e₁` and `f₁` where `ε = 1` and is the identity where
-`ε = 0` (`TauCeti.splitEvenMixedSwap`). -/
+/-- *$`D_q` is surjective*: for $`n \ge 1`, the Dickson invariant
+$`O(q_{2n}) \to \mathbb{Z}/2\mathbb{Z}` is surjective on points with values in every
+{lean}`R`-algebra. The point of $`\mathbb{Z}/2\mathbb{Z}` given by an idempotent $`\varepsilon` is
+the image of the orthogonal automorphism that swaps $`e_1` and $`f_1` where $`\varepsilon = 1` and
+is the identity where $`\varepsilon = 0` ({name}`TauCeti.splitEvenMixedSwap`). -/
 theorem mapDomain_splitDicksonMap_surjective {R : Type u} [CommRing R] [Algebra R A] :
     Function.Surjective (BialgHom.mapDomain (A := A) (splitDicksonMap R n).hom) := by
   intro x

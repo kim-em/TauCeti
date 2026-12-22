@@ -12,22 +12,25 @@ public import TauCeti.Algebra.AlgebraicGroup.LinearlyReductive
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Reductive.CompleteReducibility
 import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Cocentral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central subgroups of linearly reductive groups are of multiplicative type
 
-Let `G = Spec H` be a linearly reductive affine group of finite type over a field `k`, and let
-`Z` be a central closed subgroup scheme of `G`, cut out by a central Hopf ideal `I`. Then `Z` is
-of multiplicative type. In particular the scheme-theoretic center `Z(G)` is of multiplicative
-type, and so is `G` itself when it is commutative. No smoothness, reducedness, or connectedness
-hypothesis is needed, and the characteristic is arbitrary.
+Let $`G = \operatorname{Spec} H` be a linearly reductive affine group of finite type over a field
+$`k`, and let $`Z` be a central closed subgroup scheme of $`G`, cut out by a central Hopf ideal
+$`I`. Then $`Z` is of multiplicative type. In particular the scheme-theoretic center $`Z(G)` is of
+multiplicative type, and so is $`G` itself when it is commutative. No smoothness, reducedness, or
+connectedness hypothesis is needed, and the characteristic is arbitrary.
 
 Over an algebraically closed field the proof is the central character argument. The quotient
-morphism `H ⟶ H ⧸ I` is cocentral
-(`TauCeti.HopfIdeal.IsCentral.map_mkQuotient_comul_eq`), so `Z` acts on every simple
-representation of `G` through a character. Since the regular representation of `G` is a sum of
-simple subrepresentations, the coordinate ring of `Z` is spanned by characters, that is, by
-group-like elements: `Z` is diagonalizable. Over a general field, linear reductivity and
+morphism $`H \longrightarrow H / I` is cocentral
+({name}`TauCeti.HopfIdeal.IsCentral.map_mkQuotient_comul_eq`), so $`Z` acts on every simple
+representation of $`G` through a character. Since the regular representation of $`G` is a sum of
+simple subrepresentations, the coordinate ring of $`Z` is spanned by characters, that is, by
+group-like elements: $`Z` is diagonalizable. Over a general field, linear reductivity and
 centrality both pass to an algebraic closure, which is where multiplicative type is tested.
 
 A reductive group over a field of characteristic zero is linearly reductive, so its center is of
@@ -36,21 +39,21 @@ when it is a torus, and this file says nothing about the center there.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsCentral.groupLikeSetSpan_quotient_eq_top`: over an algebraically closed
-  field, a central closed subgroup of a linearly reductive affine group is diagonalizable.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.multiplicativeType_quotient`: **a central closed
-  subgroup of a linearly reductive affine group over a field is of multiplicative type.**
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.multiplicativeType_center`: the center of a
+* {forward}`TauCeti.HopfIdeal.IsCentral.groupLikeSetSpan_quotient_eq_top`: over an algebraically
+  closed field, a central closed subgroup of a linearly reductive affine group is diagonalizable.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.multiplicativeType_quotient`: *a central
+  closed subgroup of a linearly reductive affine group over a field is of multiplicative type.*
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.multiplicativeType_center`: the center of a
   linearly reductive affine group is of multiplicative type.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.multiplicativeType_of_isCocomm`: a commutative
-  linearly reductive affine group is of multiplicative type.
-* `TauCeti.reductiveCommHopfAlgProperty.multiplicativeType_center`: the center of a reductive
-  group over a field of characteristic zero is of multiplicative type.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.multiplicativeType_of_isCocomm`: a
+  commutative linearly reductive affine group is of multiplicative type.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.multiplicativeType_center`: the center of a
+  reductive group over a field of characteristic zero is of multiplicative type.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 12.54, for the commutative case.
-* B. Conrad, *Reductive group schemes*, Theorem 3.3.4, for the center of a reductive group.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 12.54, for the commutative case.
+* B. Conrad, _Reductive group schemes_, Theorem 3.3.4, for the center of a reductive group.
 -/
 
 public section
@@ -66,8 +69,8 @@ namespace HopfIdeal
 variable {k : Type u} [Field k] [IsAlgClosed k] {H : _root_.CommHopfAlgCat.{v} k}
   {I : HopfIdeal k H}
 
-/-- **A central closed subgroup of a linearly reductive affine group over an algebraically
-closed field is diagonalizable**: its coordinate Hopf algebra is spanned by its group-like
+/-- *A central closed subgroup of a linearly reductive affine group over an algebraically
+closed field is diagonalizable*: its coordinate Hopf algebra is spanned by its group-like
 elements. -/
 theorem IsCentral.groupLikeSetSpan_quotient_eq_top (hI : I.IsCentral)
     (hH : linearlyReductiveCommHopfAlgProperty k H) :
@@ -83,8 +86,8 @@ namespace linearlyReductiveCommHopfAlgProperty
 
 variable {k : Type u} [Field k] {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **A central closed subgroup of a linearly reductive affine group of finite type over a field
-is of multiplicative type**, in every characteristic. -/
+/-- *A central closed subgroup of a linearly reductive affine group of finite type over a field
+is of multiplicative type*, in every characteristic. -/
 theorem multiplicativeType_quotient (hH : linearlyReductiveCommHopfAlgProperty k H.obj)
     {I : HopfIdeal k H.obj} (hI : I.IsCentral) :
     multiplicativeTypeCommHopfAlgProperty k (FiniteTypeCommHopfAlgCat.quotient H I) := by
@@ -100,16 +103,17 @@ theorem multiplicativeType_quotient (hH : linearlyReductiveCommHopfAlgProperty k
   exact ((CommHopfAlgCat.isCentral_baseChangeHopfIdeal_iff (K := K) I).mpr
     hI).groupLikeSetSpan_quotient_eq_top (hH.baseChange K)
 
-/-- **The center of a linearly reductive affine group of finite type over a field is of
-multiplicative type**, in every characteristic. -/
+/-- *The center of a linearly reductive affine group of finite type over a field is of
+multiplicative type*, in every characteristic. -/
 theorem multiplicativeType_center (hH : linearlyReductiveCommHopfAlgProperty k H.obj) :
     multiplicativeTypeCommHopfAlgProperty k
       (FiniteTypeCommHopfAlgCat.quotient H (CommHopfAlgCat.centerDefiningIdeal H.obj)) :=
   hH.multiplicativeType_quotient (CommHopfAlgCat.isCentral_centerDefiningIdeal H.obj)
 
-/-- **A commutative linearly reductive affine group of finite type over a field is of
-multiplicative type.** This is the converse of
-`TauCeti.multiplicativeTypeCommHopfAlgProperty.linearlyReductive`. -/
+/-- *A commutative linearly reductive affine group of finite type over a field is of multiplicative
+type.* This is the converse of
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.LinearlyReductive")}`TauCeti.multiplicativeTypeCommHopfAlgProperty.linearlyReductive`.
+-/
 theorem multiplicativeType_of_isCocomm [_root_.Coalgebra.IsCocomm k H]
     (hH : linearlyReductiveCommHopfAlgProperty k H.obj) :
     multiplicativeTypeCommHopfAlgProperty k H :=
@@ -119,8 +123,8 @@ theorem multiplicativeType_of_isCocomm [_root_.Coalgebra.IsCocomm k H]
 
 end linearlyReductiveCommHopfAlgProperty
 
-/-- **The center of a reductive group over a field of characteristic zero is of multiplicative
-type.** -/
+/-- *The center of a reductive group over a field of characteristic zero is of multiplicative
+type.* -/
 theorem reductiveCommHopfAlgProperty.multiplicativeType_center {k : Type u} [Field k]
     [CharZero k] {H : FiniteTypeCommHopfAlgCat.{u, u} k}
     (hH : reductiveCommHopfAlgProperty k H) :

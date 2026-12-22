@@ -9,34 +9,40 @@ public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.WeilRestriction
 public import TauCeti.Algebra.AlgebraicGroup.Connected.AlgebraicallyClosed
 import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.WeilRestriction.Coordinate
 import TauCeti.Algebra.AlgebraicGroup.UnitGroup.Geometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectedness of the Weil restriction of the multiplicative group
 
-Let `B` be a finite-dimensional commutative algebra over a field `k`. The Weil restriction
-`Res_{B/k} 𝔾ₘ`, with coordinate Hopf algebra `WeilRestriction k B B[T;T⁻¹]`, is geometrically
-connected. This applies in particular to `B = K` for a finite field extension `K / k`. Together
-with smoothness and commutativity (`WeilRestriction.instSmooth`, `WeilRestriction.instIsCocomm`),
-`Res_{K/k} 𝔾ₘ` is then a smooth connected commutative group. For `K / k` purely inseparable and
-nontrivial it is the standard example of a pseudo-reductive group which is not reductive; neither
-of these two properties is proved here.
+Let $`B` be a finite-dimensional commutative algebra over a field $`k`. The Weil restriction
+$`\operatorname{Res}_{B/k} \mathbb{G}_m`, with coordinate Hopf algebra
+$`\operatorname{WeilRestriction}(k, B, B[T;T^{-1}])`, is geometrically connected. This applies in
+particular to $`B = K` for a finite field extension $`K / k`. Together with smoothness and
+commutativity
+({name (full := TauCeti.Algebra.WeilRestriction.instSmooth)}`WeilRestriction.instSmooth`,
+{name (full := TauCeti.Algebra.WeilRestriction.instIsCocomm)}`WeilRestriction.instIsCocomm`),
+$`\operatorname{Res}_{K/k} \mathbb{G}_m` is then a smooth connected commutative group. For $`K / k`
+purely inseparable and nontrivial it is the standard example of a pseudo-reductive group which is
+not reductive; neither of these two properties is proved here.
 
 ## Main declarations
 
-* `TauCeti.Algebra.WeilRestriction.geometricallyConnectedCommHopfAlgProperty_multiplicativeGroup`:
-  the Weil restriction of `𝔾ₘ` along a finite-dimensional algebra over a field is geometrically
-  connected.
+* {forward}`TauCeti.Algebra.WeilRestriction.geometricallyConnectedCommHopfAlgProperty_multiplicativeGroup`:
+  the Weil restriction of $`\mathbb{G}_m` along a finite-dimensional algebra over a field is
+  geometrically connected.
 
 ## Proof
 
-The comparison `multiplicativeGroupUnitEquiv` identifies the Weil restriction with
-the principal open defined by the norm form. After scalar extension to a field its
-spectrum is irreducible by `TauCeti.UnitGroup.irreducibleSpace_baseChange_iff`.
+The comparison {forward}`TauCeti.Algebra.WeilRestriction.multiplicativeGroupUnitEquiv` identifies
+the Weil restriction with the principal open defined by the norm form. After scalar extension to a
+field its spectrum is irreducible by {name}`TauCeti.UnitGroup.irreducibleSpace_baseChange_iff`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, 2nd ed. (2015), §1.1 and §A.5.
-* J. S. Milne, *Algebraic Groups* (2017), §2.i.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, 2nd ed. (2015), §1.1 and §A.5.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.i.
 -/
 
 public section
@@ -49,9 +55,10 @@ universe u
 
 variable {k : Type u} {B : Type*} [Field k] [CommRing B] [Algebra k B] [Module.Finite k B]
 
-/-- **The Weil restriction of `𝔾ₘ` is geometrically connected.** For a finite-dimensional
-commutative algebra `B` over a field `k`, the coordinate Hopf algebra
-`WeilRestriction k B B[T;T⁻¹]` of `Res_{B/k} 𝔾ₘ` stays connected after every extension of `k`. -/
+/-- *The Weil restriction of $`\mathbb{G}_m` is geometrically connected.* For a finite-dimensional
+commutative algebra {lean}`B` over a field {lean}`k`, the coordinate Hopf algebra
+{lean}`WeilRestriction k B B[T;T⁻¹]` of $`\operatorname{Res}_{B/k} \mathbb{G}_m` stays connected
+after every extension of {lean}`k`. -/
 theorem geometricallyConnectedCommHopfAlgProperty_multiplicativeGroup :
     geometricallyConnectedCommHopfAlgProperty k
       (CommHopfAlgCat.of k (WeilRestriction k B B[T;T⁻¹])) := by

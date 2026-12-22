@@ -8,28 +8,30 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.DiagonalTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.RootSubgroup.Basic
 
+set_option doc.verso true
+
 /-!
 # The diagonal torus action on projective root subgroups
 
-The diagonal torus of `PGL_{r+1}` conjugates the elementary root subgroup `xᵢⱼ`
-by rescaling its additive parameter with the character `εᵢ - εⱼ`, where the last
-coordinate character is zero. This relates the closed root maps to the specified
-torus, including the roots involving the normalized last diagonal entry.
+The diagonal torus of $`\operatorname{PGL}_{r+1}` conjugates the elementary root subgroup $`x_{ij}`
+by rescaling its additive parameter with the character $`\varepsilon_i - \varepsilon_j`, where the
+last coordinate character is zero. This relates the closed root maps to the specified torus,
+including the roots involving the normalized last diagonal entry.
 
 The equation holds on points over every commutative value algebra over every
 commutative base ring. In particular it retains the scheme-theoretic information
-over nonreduced rings and in characteristics dividing `r + 1`. It supplies the
+over nonreduced rings and in characteristics dividing $`r + 1`. It supplies the
 root-character conjugation equation used in a pinning; no identification of the
 full adjoint root spaces is asserted here.
 
-The proof transports `TauCeti.diagGL_mul_transvectionUnit_mul_inv` through the
+The proof transports {name}`TauCeti.diagGL_mul_transvectionUnit_mul_inv` through the
 projective points equivalence, using the torus and root point formulas in the
 two imported modules.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
 -/
 
 public section

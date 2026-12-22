@@ -12,6 +12,9 @@ import TauCeti.Algebra.AlgebraicGroup.Reductive.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.Radical
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Reductive
 import TauCeti.Algebra.AlgebraicGroup.Torus.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvable reductive groups are tori
@@ -19,24 +22,24 @@ import TauCeti.Algebra.AlgebraicGroup.Torus.AlgebraicallyClosed
 A reductive group with solvable geometric points is a torus, over every field and in every
 characteristic. The torus need not split over the ground field.
 
-Pass to the geometric fibre `G` over an algebraic closure. It is smooth and connected, and it is
-commutative by `TauCeti.reductiveCommHopfAlgProperty.isCocomm_of_geometricallySolvable`. For a
+Pass to the geometric fibre $`G` over an algebraic closure. It is smooth and connected, and it is
+commutative by {name}`TauCeti.reductiveCommHopfAlgProperty.isCocomm_of_geometricallySolvable`. For a
 reduced connected commutative group, the unipotent radical is the closed unipotent Jordan factor,
 whose rational points are exactly the unipotent points
-(`TauCeti.HopfAlgebra.Point.mem_quotientPointsSubgroup_unipotentRadical_iff`). Reductivity makes
-this radical trivial, so the unipotent part of every rational point of `G` is the identity: every
-point is semisimple. The diagonalization criterion
-`TauCeti.torusCommHopfAlgProperty_of_isSemisimplePoint` then identifies `G` as a split torus.
+({name}`TauCeti.HopfAlgebra.Point.mem_quotientPointsSubgroup_unipotentRadical_iff`). Reductivity
+makes this radical trivial, so the unipotent part of every rational point of $`G` is the identity:
+every point is semisimple. The diagonalization criterion
+{name}`TauCeti.torusCommHopfAlgProperty_of_isSemisimplePoint` then identifies $`G` as a split torus.
 
 ## Main declarations
 
-* `TauCeti.reductiveCommHopfAlgProperty.torus_of_geometricallySolvable`: a solvable reductive
-  group is a torus.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.torus_of_geometricallySolvable`: a solvable
+  reductive group is a torus.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §§4.7, 10.6 and 11.5.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 16.13 and Chapter 19.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §§4.7, 10.6 and 11.5.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 16.13 and Chapter 19.
 -/
 
 public section
@@ -77,7 +80,7 @@ private theorem isSemisimplePoint_geometricFiber_of_geometricallySolvable
     hG.geometricallyConnected, hG.unipotentRadicalDefiningIdeal_eq_augmentation] at hv
   exact CommHopfAlgCat.eq_one_of_mem_quotientPointsSubgroup_augmentation _ _ hv
 
-/-- **A reductive group with solvable geometric points is a torus**, over every field and in
+/-- *A reductive group with solvable geometric points is a torus*, over every field and in
 every characteristic. The torus need not split over the ground field. -/
 theorem torus_of_geometricallySolvable
     (hH : reductiveCommHopfAlgProperty k H)

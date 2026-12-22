@@ -8,53 +8,58 @@ module
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The orthogonal subgroup scheme of `GLₙ`
+# The orthogonal subgroup scheme of $`\operatorname{GL}_n`
 
-For a commutative ring `R` and `n : ℕ`, the orthogonal subgroup scheme `Oₙ` of `GL n` is the
-subgroup scheme preserving the constant form `1`: the specialization of
-`TauCeti.ConstantForm` at `C = 1`, cut out of `GL n` by the entries of
+For a commutative ring $`R` and $`n : \mathbb{N}`, the orthogonal subgroup scheme $`O_n` of
+$`\operatorname{GL} n` is the subgroup scheme preserving the constant form $`1`: the specialization
+of the general constant-form construction at $`C = 1`, cut out of $`\operatorname{GL} n` by the
+entries of
 
-```text
+```
 X Xᵀ - 1
 ```
 
-for `X` the localized generic matrix. On every commutative `R`-algebra `A`, its group of points
-is Mathlib's existing group `Matrix.orthogonalGroup (Fin n) A` of matrices with `M * Mᵀ = 1`,
-and that identification is what this file adds to the general construction.
+for $`X` the localized generic matrix. On every commutative $`R`-algebra $`A`, its group of points
+is Mathlib's existing group {forward_lean}`Matrix.orthogonalGroup (Fin n) A` of matrices with
+$`M \cdot M^T = 1`, and that identification is what this file adds to the general construction.
 
-This is the orthogonal group of the **standard symmetric bilinear form**, the scheme of the functor
-`A ↦ {M | M Mᵀ = 1}` over every commutative ring. It is the classical worked example in every
-characteristic except two, where the bilinear-form and quadratic-form orthogonal groups differ and
-smoothness becomes sensitive to the rank and regularity of the form; no smoothness is claimed here,
-so the construction is stated over an arbitrary commutative ring without restriction. The
-determinant-one cut `SOₙ` is built on top of this file in `TauCeti.SpecialOrthogonal`.
+This is the orthogonal group of the *standard symmetric bilinear form*, the scheme of the functor
+$`A \mapsto \{M \mid M M^T = 1\}` over every commutative ring. It is the classical worked example in
+every characteristic except two, where the bilinear-form and quadratic-form orthogonal groups differ
+and smoothness becomes sensitive to the rank and regularity of the form; no smoothness is claimed
+here, so the construction is stated over an arbitrary commutative ring without restriction. The
+determinant-one cut $`\operatorname{SO}_n` is built on top of this file in the special orthogonal
+module.
 
-The Hopf-ideal closure conditions, the quotient, the group scheme with its closed immersion
-into `GLₙ`, and the ambient membership criterion `M C Mᵀ = C` all come from
-`TauCeti.ConstantForm`, which proves them for an arbitrary constant matrix `C` (local finite
-type is the generic instance for Hopf-ideal quotients of the `GLₙ` coordinate algebra); the
-specializations below fix `C = 1` and the constant form becomes the identity matrix in every
-value algebra. The construction includes `n = 0` and the zero ring.
+The Hopf-ideal closure conditions, the quotient, the group scheme with its closed immersion into
+$`\operatorname{GL}_n`, and the ambient membership criterion $`M C M^T = C` all come from the
+general constant-form construction, which proves them for an arbitrary constant matrix $`C` (local
+finite type is the generic instance for Hopf-ideal quotients of the $`\operatorname{GL}_n`
+coordinate algebra); the specializations below fix $`C = 1` and the constant form becomes the
+identity matrix in every value algebra. The construction includes $`n = 0` and the zero ring.
 
 ## Main declarations
 
-* `TauCeti.Orthogonal.relationMatrix`: the matrix of defining relations `X Xᵀ - 1`.
-* `TauCeti.Orthogonal.definingHopfIdeal`: the Hopf ideal its entries generate.
-* `TauCeti.Orthogonal.coordinateHopfAlgebra`: the orthogonal coordinate Hopf algebra, the
+* {forward}`TauCeti.Orthogonal.relationMatrix`: the matrix of defining relations $`X X^T - 1`.
+* {forward}`TauCeti.Orthogonal.definingHopfIdeal`: the Hopf ideal its entries generate.
+* {forward}`TauCeti.Orthogonal.coordinateHopfAlgebra`: the orthogonal coordinate Hopf algebra, the
   quotient by the defining Hopf ideal.
-* `TauCeti.Orthogonal.groupScheme` and `TauCeti.Orthogonal.inclusion`: the orthogonal subgroup
-  scheme and its closed immersion into the general linear group scheme.
-* `TauCeti.Orthogonal.pointsMulEquiv`: the group of algebra-valued points of the orthogonal
-  coordinate Hopf algebra is `Matrix.orthogonalGroup (Fin n) A`.
+* {forward}`TauCeti.Orthogonal.groupScheme` and {forward}`TauCeti.Orthogonal.inclusion`: the
+  orthogonal subgroup scheme and its closed immersion into the general linear group scheme.
+* {forward}`TauCeti.Orthogonal.pointsMulEquiv`: the group of algebra-valued points of the orthogonal
+  coordinate Hopf algebra is {name}`Matrix.orthogonalGroup` of $`\operatorname{Fin}(n)` over $`A`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.3, where `Oₙ` is introduced among the basic
-  examples of algebraic groups as the subgroup of `GLₙ` cut out by the entries of the standard
-  form relation.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes* (1979), Chapter 1, for the
+* J. S. Milne, _Algebraic Groups_ (2017), §2.3, where $`O_n` is introduced among the basic examples
+  of algebraic groups as the subgroup of $`\operatorname{GL}_n` cut out by the entries of the
+  standard form relation.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_ (1979), Chapter 1, for the
   orthogonal group as a representable functor on commutative rings.
 * The Stacks Project, [Tag 022W](https://stacks.math.columbia.edu/tag/022W), for the ambient
   general linear group scheme.
@@ -72,8 +77,8 @@ variable (R : Type u) [CommRing R] (n : ℕ)
 
 /-! ### The orthogonal specialization of the constant-form construction -/
 
-/-- **The matrix of defining relations** of the orthogonal subgroup scheme: `X Xᵀ - 1` over the
-coordinate Hopf algebra of `GL n`, the constant-form relation matrix at `C = 1`. -/
+/-- *The matrix of defining relations* of the orthogonal subgroup scheme: $`X X^T - 1` over the
+coordinate Hopf algebra of $`\operatorname{GL} n`, the constant-form relation matrix at $`C = 1`. -/
 noncomputable abbrev relationMatrix :
     Matrix (Fin n) (Fin n) (GeneralLinear.coordinateHopfAlgebra R n) :=
   ConstantForm.relationMatrix R n 1
@@ -82,17 +87,17 @@ noncomputable abbrev relationMatrix :
 noncomputable abbrev relationSet : Set (GeneralLinear.coordinateHopfAlgebra R n) :=
   ConstantForm.relationSet R n 1
 
-/-- **The orthogonal Hopf ideal**: the ideal of the coordinate Hopf algebra of `GL n` generated
-by the entries of `X Xᵀ - 1`. -/
+/-- *The orthogonal Hopf ideal*: the ideal of the coordinate Hopf algebra of $`\operatorname{GL} n`
+generated by the entries of $`X X^T - 1`. -/
 noncomputable abbrev definingHopfIdeal :
     HopfIdeal R (GeneralLinear.coordinateHopfAlgebra R n) :=
   ConstantForm.definingHopfIdeal R n 1
 
-/-- The coordinate Hopf algebra of the orthogonal subgroup scheme of `GL n`. -/
+/-- The coordinate Hopf algebra of the orthogonal subgroup scheme of $`\operatorname{GL} n`. -/
 noncomputable abbrev coordinateHopfAlgebra : _root_.CommHopfAlgCat.{u} R :=
   ConstantForm.coordinateHopfAlgebra R n 1
 
-/-- The orthogonal subgroup scheme of `GL n`. -/
+/-- The orthogonal subgroup scheme of $`\operatorname{GL} n`. -/
 noncomputable abbrev groupScheme := ConstantForm.groupScheme R n 1
 
 /-- The closed-subgroup inclusion from the orthogonal subgroup scheme into the named general
@@ -112,7 +117,7 @@ variable {A : Type w} [CommRing A] [Algebra R A]
 
 /-- An ambient point belongs to the subgroup cut out by the orthogonal Hopf ideal exactly when
 its matrix is orthogonal. This is the ambient membership criterion that further cuts consume;
-the determinant-one cut (`TauCeti.SpecialOrthogonal`) combines it with the special-linear
+the determinant-one cut (the special orthogonal module) combines it with the special-linear
 one. -/
 @[simp↓]
 theorem mem_definingPointsSubgroup_iff
@@ -136,7 +141,7 @@ private noncomputable def pointsSubgroupToOrthogonalGroup
     (mem_definingPointsSubgroup_iff R n g.val).mp g.property⟩
 
 /-- Regard an orthogonal matrix as a point in the cut-out ambient subgroup, through the unit
-`Unitary.toUnits` it defines in the matrix ring. -/
+{name}`Unitary.toUnits` it defines in the matrix ring. -/
 private noncomputable def orthogonalGroupToPointsSubgroup
     (g : Matrix.orthogonalGroup (Fin n) A) :
     CommHopfAlgCat.quotientPointsSubgroup
@@ -155,8 +160,8 @@ theorem toUnits_mk (M : GL (Fin n) A)
         Matrix.orthogonalGroup (Fin n) A) = M :=
   Units.ext (Unitary.val_toUnits_apply _)
 
-/-- The subgroup of `GL n (A)` cut out by the orthogonal Hopf ideal is
-`Matrix.orthogonalGroup (Fin n) A`. -/
+/-- The subgroup of $`\operatorname{GL}(n, A)` cut out by the orthogonal Hopf ideal is
+{lean}`Matrix.orthogonalGroup (Fin n) A`. -/
 private noncomputable def definingPointsSubgroupMulEquiv :
     CommHopfAlgCat.quotientPointsSubgroup
         (GeneralLinear.coordinateHopfAlgebra R n) (definingHopfIdeal R n)
@@ -179,7 +184,7 @@ private noncomputable def definingPointsSubgroupMulEquiv :
     Subtype.ext (congrArg (fun M : GL (Fin n) A => (M : Matrix (Fin n) (Fin n) A))
       (map_mul (GeneralLinear.pointsMulEquiv (R := R) (A := A) n) g.val h.val))
 
-/-- **The points identification**: the group of algebra-valued points of the orthogonal
+/-- *The points identification*: the group of algebra-valued points of the orthogonal
 coordinate Hopf algebra is the orthogonal group of the value algebra. -/
 noncomputable def pointsMulEquiv :
     HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) (CommAlgCat.of R A) ≃*
@@ -201,7 +206,7 @@ private theorem pointsMulEquiv_apply_eq
   rfl
 
 /-- Under the orthogonal and general-linear point equivalences, the quotient-point inclusion is
-the ordinary inclusion of orthogonal matrices into `GL n`. -/
+the ordinary inclusion of orthogonal matrices into $`\operatorname{GL} n`. -/
 theorem pointsMulEquiv_coe
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) (CommAlgCat.of R A)) :
     ((GeneralLinear.pointsMulEquiv n

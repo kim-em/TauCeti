@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
 
+set_option doc.verso true
+
 /-!
 # Rational fibers of projective orbit morphisms
 
@@ -21,12 +23,14 @@ the rational fibers used in the construction of homogeneous spaces from projecti
 The result concerns points of the underlying projective spectrum. It does not identify
 scheme-theoretic fibers or a quotient scheme. No smoothness or reducedness is required.
 
-The construction uses `Comodule.projectiveOrbitMap`, its standard-open formulas, and
-`Comodule.basePointsRepresentation`.
+The construction uses
+{name (full := TauCeti.Comodule.projectiveOrbitMap)}`Comodule.projectiveOrbitMap`, its standard-open
+formulas, and
+{name (full := TauCeti.Comodule.basePointsRepresentation)}`Comodule.basePointsRepresentation`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f.
 -/
 
 public section
@@ -134,9 +138,10 @@ theorem projectiveOrbitMap_kernelPoint_eq_one_iff (m : M) (hm : Module.IsUnimodu
   rw [haction] at h
   simpa [Submodule.map_span, AlgHom.convOne_def] using h
 
-/-- Two rational points have the same projective orbit image exactly when their matrix
-coefficients at `m` are proportional by one nonzero scalar. This is the rational-point form of
-`projectiveOrbitMap_SpecMap_eq_iff_exists_units_matrixCoefficient`. -/
+/-- Two rational points have the same projective orbit image exactly when their matrix coefficients
+at {lean}`m` are proportional by one nonzero scalar. This is the rational-point form of
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Fibers")}`TauCeti.Comodule.projectiveOrbitMap_SpecMap_eq_iff_exists_units_matrixCoefficient`.
+-/
 theorem projectiveOrbitMap_kernelPoint_eq_iff_exists_units_matrixCoefficient
     (m : M) (hm : Module.IsUnimodular k m) (g h : WithConv (H →ₐ[k] k)) :
     projectiveOrbitMap (H := H) m hm (AlgHom.kernelPoint g.ofConv) =

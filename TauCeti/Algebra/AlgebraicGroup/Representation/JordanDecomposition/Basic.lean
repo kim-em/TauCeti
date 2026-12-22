@@ -8,46 +8,51 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Equivalence
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.JordanDecomposition
 public import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan decomposition of algebraic-group points
 
-Let `H` be a commutative Hopf algebra over a field `k`, and let `K` be a perfect extension
-field. Every `K`-valued point `g` of the affine group represented by `H` acts on each
-finite-dimensional `H`-comodule. The multiplicative Jordan decompositions of these actions are
+Let $`H` be a commutative Hopf algebra over a field $`k`, and let $`K` be a perfect extension
+field. Every $`K`-valued point $`g` of the affine group represented by $`H` acts on each
+finite-dimensional $`H`-comodule. The multiplicative Jordan decompositions of these actions are
 natural in the comodule and compatible with tensor products, so Tannakian reconstruction turns
-their semisimple and unipotent factors back into `K`-valued points of the original group.
+their semisimple and unipotent factors back into $`K`-valued points of the original group.
 
-This file defines those two reconstructed points. They commute, their product is `g`, and their
+This file defines those two reconstructed points. They commute, their product is $`g`, and their
 actions in every finite-dimensional representation are exactly the semisimple and unipotent parts
-of the action of `g`. Thus the decomposition stays inside the affine group rather than merely
+of the action of $`g`. Thus the decomposition stays inside the affine group rather than merely
 inside each ambient general linear group.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.Point.semisimplePart`: the semisimple part of an algebraic-group point.
-* `TauCeti.HopfAlgebra.Point.unipotentPart`: the unipotent part of an algebraic-group point.
-* `TauCeti.HopfAlgebra.Point.jordanDecomposition`: the ordered pair of the two parts.
-* `TauCeti.HopfAlgebra.Point.jordanDecomposition_spec`: the defining properties of the ordered
-  decomposition.
-* `TauCeti.HopfAlgebra.Point.isSemisimple_isUnipotent_unique`: uniqueness of a commuting
-  semisimple-unipotent factorization.
-* `TauCeti.HopfAlgebra.Point.eq_jordanDecomposition_iff`: characterization of the canonical
-  ordered pair.
-* `TauCeti.HopfAlgebra.Point.commute_semisimplePart_unipotentPart`: the two parts commute.
-* `TauCeti.HopfAlgebra.Point.semisimplePart_mul_unipotentPart`: their product is the original
+* {forward}`TauCeti.HopfAlgebra.Point.semisimplePart`: the semisimple part of an algebraic-group
   point.
-* `TauCeti.HopfAlgebra.Point.endOfPoint_semisimplePart` and
-  `TauCeti.HopfAlgebra.Point.endOfPoint_unipotentPart`: every finite-dimensional representation
-  sees the corresponding linear Jordan factors.
-* `TauCeti.HopfAlgebra.Point.isUnipotentPoint_iff_unipotentPart_eq_self` and
-  `TauCeti.HopfAlgebra.Point.isUnipotentPoint_iff_semisimplePart_eq_one`: pointwise
+* {forward}`TauCeti.HopfAlgebra.Point.unipotentPart`: the unipotent part of an algebraic-group
+  point.
+* {forward}`TauCeti.HopfAlgebra.Point.jordanDecomposition`: the ordered pair of the two parts.
+* {forward}`TauCeti.HopfAlgebra.Point.jordanDecomposition_spec`: the defining properties of the
+  ordered decomposition.
+* {forward}`TauCeti.HopfAlgebra.Point.isSemisimple_isUnipotent_unique`: uniqueness of a commuting
+  semisimple-unipotent factorization.
+* {forward}`TauCeti.HopfAlgebra.Point.eq_jordanDecomposition_iff`: characterization of the canonical
+  ordered pair.
+* {forward}`TauCeti.HopfAlgebra.Point.commute_semisimplePart_unipotentPart`: the two parts commute.
+* {forward}`TauCeti.HopfAlgebra.Point.semisimplePart_mul_unipotentPart`: their product is the
+  original point.
+* {forward}`TauCeti.HopfAlgebra.Point.endOfPoint_semisimplePart` and
+  {forward}`TauCeti.HopfAlgebra.Point.endOfPoint_unipotentPart`: every finite-dimensional
+  representation sees the corresponding linear Jordan factors.
+* {forward}`TauCeti.HopfAlgebra.Point.isUnipotentPoint_iff_unipotentPart_eq_self` and
+  {forward}`TauCeti.HopfAlgebra.Point.isUnipotentPoint_iff_semisimplePart_eq_one`: pointwise
   characterizations of unipotence by the Jordan factors.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section

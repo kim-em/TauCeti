@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Radical.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
 import TauCeti.Algebra.AlgebraicGroup.Smooth.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductive affine groups
@@ -18,9 +21,9 @@ smooth unipotent closed subgroup. In coordinate-Hopf-algebra terms, a closed sub
 geometric fibre is a Hopf-ideal quotient. The subgroup is trivial exactly when its defining Hopf
 ideal is the augmentation ideal.
 
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Basic` proves this formulation
-equivalent to triviality of the geometric unipotent radical. The formulation also avoids asserting
-descent of the geometric unipotent radical over an imperfect field.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Basic` proves this
+formulation equivalent to triviality of the geometric unipotent radical. The formulation also avoids
+asserting descent of the geometric unipotent radical over an imperfect field.
 
 Instantiating the definition at the zero Hopf ideal—the whole geometric fibre as a subgroup of
 itself—shows that if the geometric fibre of a reductive group is itself unipotent, its coordinate
@@ -29,25 +32,25 @@ the precise affine-group statement that the geometric fibre is the trivial group
 
 ## Main declarations
 
-* `TauCeti.reductiveCommHopfAlgProperty`: reductivity for finite-type commutative Hopf algebras
-  over a field.
-* `TauCeti.ReductiveCommHopfAlgCat`: the corresponding full subcategory.
-* `TauCeti.reductiveCommHopfAlgProperty_of_geometricFiber_iso`: establish reductivity using an
-  isomorphic direct model of the geometric fibre.
-* `TauCeti.reductiveCommHopfAlgProperty_of_geometricFiber_iso_of_smooth_connected`: establish
-  reductivity from a smooth, geometrically connected direct model of the geometric fibre.
-* `TauCeti.reductiveCommHopfAlgProperty.eq_augmentation`: every connected normal smooth
+* {forward}`TauCeti.reductiveCommHopfAlgProperty`: reductivity for finite-type commutative Hopf
+  algebras over a field.
+* {forward}`TauCeti.ReductiveCommHopfAlgCat`: the corresponding full subcategory.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty_of_geometricFiber_iso`: establish reductivity using
+  an isomorphic direct model of the geometric fibre.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty_of_geometricFiber_iso_of_smooth_connected`:
+  establish reductivity from a smooth, geometrically connected direct model of the geometric fibre.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.eq_augmentation`: every connected normal smooth
   unipotent closed subgroup of a reductive group's geometric fibre is trivial.
-* `TauCeti.reductiveCommHopfAlgProperty.bot_eq_augmentation`: the zero Hopf ideal of a reductive
-  group with unipotent geometric fibre is its augmentation ideal.
-* `TauCeti.reductiveCommHopfAlgProperty.geometricFiberCounitBialgEquiv`: a reductive group with
-  geometrically unipotent geometric fibre has trivial geometric fibre.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.bot_eq_augmentation`: the zero Hopf ideal of a
+  reductive group with unipotent geometric fibre is its augmentation ideal.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.geometricFiberCounitBialgEquiv`: a reductive group
+  with geometrically unipotent geometric fibre has trivial geometric fibre.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6.46 and §19.b.
-* T. A. Springer, *Linear Algebraic Groups*, Chapter 8.
-* B. Conrad, *Reductive Group Schemes*, Section 3.
+* J. S. Milne, _Algebraic Groups_ (2017), §6.46 and §19.b.
+* T. A. Springer, _Linear Algebraic Groups_, Chapter 8.
+* B. Conrad, _Reductive Group Schemes_, Section 3.
 -/
 
 public section
@@ -66,8 +69,8 @@ noncomputable section
 
 The first two conjuncts express smoothness and geometric connectedness of the ambient group. The
 last says that every connected normal smooth unipotent closed subgroup of the geometric fibre is
-the identity subgroup. A Hopf ideal `I` cuts out that subgroup contravariantly, so identity means
-`I` is the augmentation ideal, not the zero ideal. -/
+the identity subgroup. A Hopf ideal $`I` cuts out that subgroup contravariantly, so identity means
+$`I` is the augmentation ideal, not the zero ideal. -/
 def reductiveCommHopfAlgProperty (k : Type u) [Field k] :
     ObjectProperty (FiniteTypeCommHopfAlgCat.{u, u} k) :=
   geometricNormalSubgroupFreeCommHopfAlgProperty k

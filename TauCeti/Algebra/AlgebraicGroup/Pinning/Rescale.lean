@@ -7,59 +7,65 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Pinning.BaseChange
 import TauCeti.Algebra.Module.LinearMap.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling the root vectors of a pinning
 
-A pinning (`TauCeti.Pinning`) of a reductive group `G` over a ring `R` with connected spectrum
-consists of a split maximal torus `T`, a Borel subgroup `B ⊇ T` and, for every simple root `α` of
-`(T, B)`, a generator `X_α` of the root space `𝔤_α`, which is free of rank one. This file
-describes all the pinnings with a given torus and Borel subgroup: they differ by a unit of `R` at
-each simple root.
+A pinning ({name}`TauCeti.Pinning`) of a reductive group $`G` over a ring $`R` with connected
+spectrum consists of a split maximal torus $`T`, a Borel subgroup $`B \supseteq T` and, for every
+simple root $`\alpha` of $`(T, B)`, a generator $`X_{\alpha}` of the root space
+$`\mathfrak{g}_{\alpha}`, which is free of rank one. This file describes all the pinnings with a
+given torus and Borel subgroup: they differ by a unit of $`R` at each simple root.
 
-For a family `c` of units of `R`, `P.rescale c` is the pinning with the torus and the Borel
-subgroup of `P` and with root vectors `c α • X_α`. The family is indexed by all the characters of
-the torus, although only its values at the simple roots matter
-(`TauCeti.Pinning.rescale_eq_rescale_iff`): the simple roots of a pinning are read off from its
-torus and its Borel subgroup, so a family indexed by them would have a type depending on the
-pinning, whereas a family on the character lattice can be composed, transported and base-changed
-without change of index. The values `χ ↦ χ(t)` of the characters at a point `t` of the torus are
-such a family.
+For a family $`c` of units of $`R`, {forward}`TauCeti.Pinning.rescale` applied to $`P` and $`c` is
+the pinning with the torus and the Borel subgroup of $`P` and with root vectors
+$`c \alpha \cdot X_{\alpha}`. The family is indexed by all the characters of the torus, although
+only its values at the simple roots matter ({forward}`TauCeti.Pinning.rescale_eq_rescale_iff`): the
+simple roots of a pinning are read off from its torus and its Borel subgroup, so a family indexed by
+them would have a type depending on the pinning, whereas a family on the character lattice can be
+composed, transported and base-changed without change of index. The values $`\chi \mapsto \chi(t)`
+of the characters at a point $`t` of the torus are such a family.
 
-* Rescaling is an action of the group of unit families: `P.rescale 1 = P` and
-  `(P.rescale c).rescale d = P.rescale (c * d)`.
-* It is free and transitive on the pinnings with a given torus and Borel subgroup, up to the
-  values of the family away from the simple roots: `P.rescale c = P.rescale d` exactly when `c`
-  and `d` agree at the simple roots, and every pinning `Q` with the torus and the Borel subgroup
-  of `P` is `P.rescale c` for some `c` (`TauCeti.Pinning.exists_rescale_eq`).
-* Only units occur: for scalars `a α` in `R`, the vectors `a α • X_α` are the root vectors of a
-  pinning with the torus and the Borel subgroup of `P` exactly when `a α` is a unit for every
-  simple root `α` (`TauCeti.Pinning.exists_rootVector_eq_smul_iff`). So, when there is a simple
-  root, doubling the root vectors gives a different pinning over a ring in which `2` is invertible
-  and different from `1`, while over a ring in which `2` is not invertible the doubled root
-  vectors are those of no pinning.
+* Rescaling is an action of the group of unit families: $`\operatorname{rescale}(P, 1) = P` and
+  $`\operatorname{rescale}(\operatorname{rescale}(P, c), d) = \operatorname{rescale}(P, c \cdot d)`.
+* It is free and transitive on the pinnings with a given torus and Borel subgroup, up to the values
+  of the family away from the simple roots:
+  $`\operatorname{rescale}(P, c) = \operatorname{rescale}(P, d)` exactly when $`c` and $`d` agree at
+  the simple roots, and every pinning $`Q` with the torus and the Borel subgroup of $`P` is
+  {forward}`TauCeti.Pinning.rescale` applied to $`P` and $`c` for some $`c`
+  ({forward}`TauCeti.Pinning.exists_rescale_eq`).
+* Only units occur: for scalars $`a \alpha` in $`R`, the vectors $`a \alpha \cdot X_{\alpha}` are
+  the root vectors of a pinning with the torus and the Borel subgroup of $`P` exactly when
+  $`a \alpha` is a unit for every simple root $`\alpha`
+  ({forward}`TauCeti.Pinning.exists_rootVector_eq_smul_iff`). So, when there is a simple root,
+  doubling the root vectors gives a different pinning over a ring in which $`2` is invertible and
+  different from $`1`, while over a ring in which $`2` is not invertible the doubled root vectors
+  are those of no pinning.
 * Rescaling commutes with transport along isomorphisms of coordinate Hopf algebras
-  (`TauCeti.Pinning.comapOfIso_rescale`) and with base change, where the units are mapped to the
-  new base ring (`TauCeti.Pinning.baseChange_rescale`).
+  ({forward}`TauCeti.Pinning.comapOfIso_rescale`) and with base change, where the units are mapped
+  to the new base ring ({forward}`TauCeti.Pinning.baseChange_rescale`).
 
 ## Main declarations
 
-* `TauCeti.Pinning.rescale`: the pinning with rescaled root vectors, with
-  `TauCeti.Pinning.rescale_rootVector`.
-* `TauCeti.Pinning.rescale_one` and `TauCeti.Pinning.rescale_rescale`: rescaling is a group
-  action.
-* `TauCeti.Pinning.rescale_eq_rescale_iff`: rescaling depends exactly on the units at the simple
-  roots.
-* `TauCeti.Pinning.exists_rescale_eq`: two pinnings with the same torus and Borel subgroup differ
-  by a rescaling.
-* `TauCeti.Pinning.exists_rootVector_eq_smul_iff`: multiples of the root vectors are the root
-  vectors of a pinning exactly when the scalars are units.
-* `TauCeti.Pinning.comapOfIso_rescale` and `TauCeti.Pinning.baseChange_rescale`: compatibility
-  with transport along isomorphisms and with base change.
+* {forward}`TauCeti.Pinning.rescale`: the pinning with rescaled root vectors, with
+  {forward}`TauCeti.Pinning.rescale_rootVector`.
+* {forward}`TauCeti.Pinning.rescale_one` and {forward}`TauCeti.Pinning.rescale_rescale`: rescaling
+  is a group action.
+* {forward}`TauCeti.Pinning.rescale_eq_rescale_iff`: rescaling depends exactly on the units at the
+  simple roots.
+* {forward}`TauCeti.Pinning.exists_rescale_eq`: two pinnings with the same torus and Borel subgroup
+  differ by a rescaling.
+* {forward}`TauCeti.Pinning.exists_rootVector_eq_smul_iff`: multiples of the root vectors are the
+  root vectors of a pinning exactly when the scalars are units.
+* {forward}`TauCeti.Pinning.comapOfIso_rescale` and {forward}`TauCeti.Pinning.baseChange_rescale`:
+  compatibility with transport along isomorphisms and with base change.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definition 6.1.1 and Remark 6.1.2.
+* B. Conrad, _Reductive Group Schemes_ (2014), Definition 6.1.1 and Remark 6.1.2.
 * SGA 3, Exposé XXIII, 1.1 (épinglages).
 -/
 
@@ -77,10 +83,10 @@ namespace Pinning
 variable {R : Type u} [CommRing R] {H : CommHopfAlgCat.{u} R} [Algebra.FiniteType R H]
   [Algebra.Smooth R H] [ConnectedSpace (PrimeSpectrum R)] {r : ℕ}
 
-/-- **Rescaling a pinning** by a family `c` of units of the base ring, indexed by the characters
+/-- *Rescaling a pinning* by a family {lean}`c` of units of the base ring, indexed by the characters
 of the torus: the torus and the Borel subgroup are unchanged, and the root vector at a simple root
-`α` is multiplied by `c α`. Only the values of `c` at the simple roots matter
-(`TauCeti.Pinning.rescale_eq_rescale_iff`). -/
+$`\alpha` is multiplied by $`c \alpha`. Only the values of {lean}`c` at the simple roots matter
+({forward}`TauCeti.Pinning.rescale_eq_rescale_iff`). -/
 noncomputable def rescale (P : Pinning R H r) (c : (ULift.{u} (Fin r) →₀ ℤ) → Rˣ) :
     Pinning R H r where
   reductive := P.reductive
@@ -108,7 +114,7 @@ theorem isSimpleRoot_rescale_iff (P : Pinning R H r) (c : (ULift.{u} (Fin r) →
     (P.rescale c).torus.IsSimpleRoot (P.rescale c).borel α ↔ P.torus.IsSimpleRoot P.borel α := by
   rw [rescale_torus, rescale_borel]
 
-/-- **The root vectors of a rescaled pinning** are the root vectors of the original pinning, at
+/-- *The root vectors of a rescaled pinning* are the root vectors of the original pinning, at
 the same simple roots, multiplied by the given units. -/
 theorem rescale_rootVector (P : Pinning R H r) (c : (ULift.{u} (Fin r) →₀ ℤ) → Rˣ)
     (α : {α // (P.rescale c).torus.IsSimpleRoot (P.rescale c).borel α}) :
@@ -147,7 +153,7 @@ theorem rescale_rescale (P : Pinning R H r) (c d : (ULift.{u} (Fin r) →₀ ℤ
       rw [rescale_rootVector, rescale_rootVector, rescale_rootVector, Pi.mul_apply, smul_smul,
         mul_comm]
 
-/-- **Rescaling depends exactly on the units at the simple roots**: two families of units rescale
+/-- *Rescaling depends exactly on the units at the simple roots*: two families of units rescale
 a pinning to the same pinning if and only if they agree at every simple root. -/
 theorem rescale_eq_rescale_iff (P : Pinning R H r) (c d : (ULift.{u} (Fin r) →₀ ℤ) → Rˣ) :
     P.rescale c = P.rescale d ↔ ∀ α, P.torus.IsSimpleRoot P.borel α → c α = d α := by
@@ -160,9 +166,9 @@ theorem rescale_eq_rescale_iff (P : Pinning R H r) (c d : (ULift.{u} (Fin r) →
       (by rw [rescale_borel, rescale_borel]) fun α hc _ ↦ ?_
     rw [rescale_rootVector, rescale_rootVector, h α ((P.isSimpleRoot_rescale_iff c α).mp hc)]
 
-/-- **Two pinnings with the same torus and the same Borel subgroup differ by a rescaling.** By
-`TauCeti.Pinning.rescale_eq_rescale_iff` the units of the rescaling are determined at the simple
-roots. -/
+/-- *Two pinnings with the same torus and the same Borel subgroup differ by a rescaling.* By
+{name}`TauCeti.Pinning.rescale_eq_rescale_iff` the units of the rescaling are determined at the
+simple roots. -/
 theorem exists_rescale_eq {P Q : Pinning R H r} (htorus : P.torus = Q.torus)
     (hborel : P.borel = Q.borel) : ∃ c : (ULift.{u} (Fin r) →₀ ℤ) → Rˣ, P.rescale c = Q := by
   classical
@@ -179,10 +185,11 @@ theorem exists_rescale_eq {P Q : Pinning R H r} (htorus : P.torus = Q.torus)
     ← coe_rootSpaceEquiv_apply, rootVector_def, LinearEquiv.trans_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- **Multiples of the root vectors of a pinning are the root vectors of a pinning exactly when
-the scalars are units.** Let `a` be a family of elements of the base ring indexed by the characters
-of the torus. There is a pinning with the torus and the Borel subgroup of `P` whose root vector at
-every simple root `α` is `a α • X_α` if and only if `a α` is a unit for every simple root `α`. -/
+/-- *Multiples of the root vectors of a pinning are the root vectors of a pinning exactly when the
+scalars are units.* Let {lean}`a` be a family of elements of the base ring indexed by the characters
+of the torus. There is a pinning with the torus and the Borel subgroup of {lean}`P` whose root
+vector at every simple root $`\alpha` is $`a \alpha \cdot X_{\alpha}` if and only if $`a \alpha` is
+a unit for every simple root $`\alpha`. -/
 theorem exists_rootVector_eq_smul_iff (P : Pinning R H r) (a : (ULift.{u} (Fin r) →₀ ℤ) → R) :
     (∃ Q : Pinning R H r, P.torus = Q.torus ∧ P.borel = Q.borel ∧
         ∀ α (hQ : Q.torus.IsSimpleRoot Q.borel α) (hP : P.torus.IsSimpleRoot P.borel α),
@@ -201,7 +208,7 @@ theorem exists_rootVector_eq_smul_iff (P : Pinning R H r) (a : (ULift.{u} (Fin r
       (rescale_torus P _).symm, (rescale_borel P _).symm, fun α hQ hP ↦ ?_⟩
     rw [rescale_rootVector, dite_eq_left hP, Units.smul_def, IsUnit.unit_spec]
 
-/-- **Rescaling commutes with transport along isomorphisms** of coordinate Hopf algebras, with the
+/-- *Rescaling commutes with transport along isomorphisms* of coordinate Hopf algebras, with the
 same family of units: the simple roots of the transported pinning are those of the original
 pinning. -/
 theorem comapOfIso_rescale {L : CommHopfAlgCat.{u} R} [Algebra.FiniteType R L]
@@ -212,9 +219,9 @@ theorem comapOfIso_rescale {L : CommHopfAlgCat.{u} R} [Algebra.FiniteType R L]
       rw [comapOfIso_rootVector, rescale_rootVector, rescale_rootVector, comapOfIso_rootVector,
         Units.smul_def, Units.smul_def, map_smul]
 
-/-- **Rescaling commutes with base change** along an injective map `R → S` to a ring with
+/-- *Rescaling commutes with base change* along an injective map $`R \to S` to a ring with
 connected spectrum: the base change of a rescaled pinning is the base-changed pinning, rescaled by
-the images in `S` of the units. -/
+the images in {lean}`S` of the units. -/
 theorem baseChange_rescale (S : Type u) [CommRing S] [Algebra R S] [FaithfulSMul R S]
     [ConnectedSpace (PrimeSpectrum S)] (P : Pinning R H r)
     (c : (ULift.{u} (Fin r) →₀ ℤ) → Rˣ) :

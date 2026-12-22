@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChang
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Tensor
 public import Mathlib.RingTheory.Finiteness.Descent
 
+set_option doc.verso true
+
 /-!
 # Finiteness of affine group morphisms detected on the kernel
 
@@ -27,8 +29,8 @@ isogenies among faithfully flat homomorphisms.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §14.
-* J. S. Milne, *Algebraic Groups* (2017), §5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.
 -/
 
 public section

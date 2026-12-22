@@ -8,17 +8,20 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.SemisimplePoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of Jordan decomposition for algebraic-group points
 
-For a morphism `f : K →ₐ[k] L` between perfect value fields, postcomposition sends the
-Jordan decomposition of a `K`-valued point to the Jordan decomposition of its resulting
-`L`-valued point. The proof compares point actions before and after scalar extension. Their
-underlying endomorphisms are related by `Module.End.mapValue`, so semisimplicity is preserved by
-the corresponding linear Jordan–Chevalley theorem. Unipotence is already natural in the value
-algebra. The point-level result then follows from uniqueness of the commuting
-semisimple–unipotent factorization.
+For a morphism $`f` of $`k`-algebras from $`K` to $`L` between perfect value fields, postcomposition
+sends the Jordan decomposition of a $`K`-valued point to the Jordan decomposition of its resulting
+$`L`-valued point. The proof compares point actions before and after scalar extension. Their
+underlying endomorphisms are related by {name}`Module.End.mapValue`, so semisimplicity is preserved
+by the corresponding linear Jordan–Chevalley theorem. Unipotence is already natural in the value
+algebra. The point-level result then follows from uniqueness of the commuting semisimple–unipotent
+factorization.
 
 Together with coordinate-domain naturality, this supplies both variances needed to compare
 geometric Jordan decompositions across affine-group morphisms and extensions of geometric point
@@ -26,17 +29,20 @@ fields.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.Point.jordanDecomposition_mapValue`: point-level Jordan decomposition
-  commutes with extension between perfect value fields.
-* `TauCeti.HopfAlgebra.Point.semisimplePart_mapValue` and
-  `TauCeti.HopfAlgebra.Point.unipotentPart_mapValue`: the component formulas, with
-  `jordanDecomposition_toConv_algHom_comp`, `semisimplePart_toConv_algHom_comp`, and
-  `unipotentPart_toConv_algHom_comp` as the simp-normal forms.
+* {forward}`TauCeti.HopfAlgebra.Point.jordanDecomposition_mapValue`: point-level Jordan
+  decomposition commutes with extension between perfect value fields.
+* {forward}`TauCeti.HopfAlgebra.Point.semisimplePart_mapValue` and
+  {forward}`TauCeti.HopfAlgebra.Point.unipotentPart_mapValue`: the component formulas, with
+  {forward (full := TauCeti.HopfAlgebra.Point.jordanDecomposition_toConv_algHom_comp)}`jordanDecomposition_toConv_algHom_comp`,
+  {forward (full := TauCeti.HopfAlgebra.Point.semisimplePart_toConv_algHom_comp)}`semisimplePart_toConv_algHom_comp`,
+  and
+  {forward (full := TauCeti.HopfAlgebra.Point.unipotentPart_toConv_algHom_comp)}`unipotentPart_toConv_algHom_comp`
+  as the simp-normal forms.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section
@@ -98,8 +104,8 @@ theorem unipotentPart_mapValue (f : K →ₐ[k] L)
   simpa only [jordanDecomposition_snd] using
     congrArg Prod.snd (jordanDecomposition_mapValue f g)
 
-/-- Simp-normal form of `jordanDecomposition_mapValue`, with each postcomposed point written
-after normalization by `AlgHom.mapValue_apply`. -/
+/-- Simp-normal form of {name}`jordanDecomposition_mapValue`, with each postcomposed point written
+after normalization by {name}`AlgHom.mapValue_apply`. -/
 @[simp]
 theorem jordanDecomposition_toConv_algHom_comp (f : K →ₐ[k] L)
     (g : WithConv (H →ₐ[k] K)) :
@@ -108,8 +114,8 @@ theorem jordanDecomposition_toConv_algHom_comp (f : K →ₐ[k] L)
         toConv (f.comp (unipotentPart k H K g).ofConv)) := by
   simpa only [AlgHom.mapValue_apply] using jordanDecomposition_mapValue f g
 
-/-- Simp-normal form of `semisimplePart_mapValue`, written after normalization by
-`AlgHom.mapValue_apply`. -/
+/-- Simp-normal form of {name}`semisimplePart_mapValue`, written after normalization by
+{name}`AlgHom.mapValue_apply`. -/
 @[simp]
 theorem semisimplePart_toConv_algHom_comp (f : K →ₐ[k] L)
     (g : WithConv (H →ₐ[k] K)) :
@@ -117,8 +123,8 @@ theorem semisimplePart_toConv_algHom_comp (f : K →ₐ[k] L)
       toConv (f.comp (semisimplePart k H K g).ofConv) := by
   simpa only [AlgHom.mapValue_apply] using semisimplePart_mapValue f g
 
-/-- Simp-normal form of `unipotentPart_mapValue`, written after normalization by
-`AlgHom.mapValue_apply`. -/
+/-- Simp-normal form of {name}`unipotentPart_mapValue`, written after normalization by
+{name}`AlgHom.mapValue_apply`. -/
 @[simp]
 theorem unipotentPart_toConv_algHom_comp (f : K →ₐ[k] L)
     (g : WithConv (H →ₐ[k] K)) :

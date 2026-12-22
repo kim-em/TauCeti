@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Fixe
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.ClosedOrbit
 import TauCeti.Algebra.AlgebraicGroup.Connected.Irreducible
 
+set_option doc.verso true
+
 /-!
 # Borel fixed points in projective representations
 
@@ -29,8 +31,8 @@ and the fixed projective point, respectively.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §10.4.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 17.5.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §10.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 17.5.
 -/
 
 public section
@@ -46,7 +48,7 @@ variable {k H M : Type u} [Field k] [IsAlgClosed k] [CommRing H] [HopfAlgebra k 
   [Group.IsSolvable (WithConv (H →ₐ[k] k))]
   [AddCommGroup M] [Module k M] [Comodule k H M] [Module.Finite k M]
 
-/-- **Borel fixed-point theorem, orbit form.** Every nonempty closed invariant subset
+/-- *Borel fixed-point theorem, orbit form.* Every nonempty closed invariant subset
 of projective space contains a rational line whose full scheme-point orbit is a singleton. -/
 theorem exists_projectiveOrbitMap_eq_identity_of_isClosed_of_isSolvable
     {Z : Set (Proj (SymmetricAlgebra.homogeneousSubmodule k (Module.Dual k M)))}
@@ -67,7 +69,7 @@ theorem exists_projectiveOrbitMap_eq_identity_of_isClosed_of_isSolvable
   exact ⟨m, hm, hsub (Set.mem_range_self _),
     projectiveOrbitMap_eq_identity_of_isClosed_of_isSolvable m hm hclosed⟩
 
-/-- **Borel fixed-point theorem, projective form.** Every nonempty closed invariant subset
+/-- *Borel fixed-point theorem, projective form.* Every nonempty closed invariant subset
 of a projective representation of a reduced connected solvable affine group contains a
 closed point fixed by every rational group translation. -/
 theorem exists_fixed_mem_of_isClosed_of_isSolvable

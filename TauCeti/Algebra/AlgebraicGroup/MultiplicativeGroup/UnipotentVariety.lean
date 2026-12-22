@@ -11,21 +11,24 @@ public import TauCeti.Algebra.DualNumber.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.GroupLike
 import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Character
 
+set_option doc.verso true
+
 /-!
 # The reduced unipotent variety of the multiplicative group
 
-The unipotent variety of `𝔾ₘ` is the identity scheme: its ideal is `(T - 1)` and its
+The unipotent variety of $`\mathbb{G}_m` is the identity scheme: its ideal is $`(T - 1)` and its
 points over every coefficient algebra consist only of the identity. This is stronger
 than a field-valued assertion.
 
-The universal matrices of the faithful representations `t ↦ t` and
-`t ↦ diag(t, t⁻¹)` have characteristic-polynomial ideals `(T - 1)` and
-`((T - 1)²)`, respectively. Their radicals agree, but their points over the dual
-numbers do not: `t = 1 + ε` satisfies the latter equations and not the former.
+The universal matrices of the faithful representations $`t \mapsto t` and
+$`t \mapsto \operatorname{diag}(t, t^{-1})` have characteristic-polynomial ideals $`(T - 1)` and
+$`((T - 1)^2)`, respectively. Their radicals agree, but their points over the dual
+numbers do not: $`t = 1 + \varepsilon` satisfies the latter equations and not the former.
 Thus taking the radical before evaluating on a nonreduced algebra is essential.
 
-We use the intrinsic ideal `HopfAlgebra.unipotentVarietyIdeal`, not a new reduction
-after extension of the coefficient algebra.
+We use the intrinsic ideal
+{name (full := TauCeti.HopfAlgebra.unipotentVarietyIdeal)}`HopfAlgebra.unipotentVarietyIdeal`, not a
+new reduction after extension of the coefficient algebra.
 
 ## References
 
@@ -56,7 +59,7 @@ theorem unipotentVarietyIdeal_eq_span :
     have h := hg.apply_groupLike_eq_one (groupLikeT k)
     simpa [sub_eq_zero] using h
 
-/-- Laurent evaluation annihilates the fixed reduced unipotent variety ideal of `𝔾ₘ`
+/-- Laurent evaluation annihilates the fixed reduced unipotent variety ideal of $`\mathbb{G}_m`
 exactly at the identity unit, over any value algebra. -/
 @[simp]
 theorem unipotentVarietyIdeal_le_ker_laurentEval_iff {A : Type v} [Ring A] [Algebra k A]
@@ -71,7 +74,7 @@ theorem unipotentVarietyIdeal_le_ker_laurentEval_iff {A : Type v} [Ring A] [Alge
   · rintro rfl
     rfl
 
-/-- Over any commutative value algebra, the fixed reduced unipotent variety of `𝔾ₘ`
+/-- Over any commutative value algebra, the fixed reduced unipotent variety of $`\mathbb{G}_m`
 contains only the identity point. -/
 @[simp]
 theorem unipotentVarietyIdeal_le_ker_iff {A : Type v} [CommRing A] [Algebra k A]
@@ -87,7 +90,7 @@ section Equations
 variable {R : Type*} [CommRing R]
 
 /-- The characteristic-polynomial equations of the one-dimensional faithful character
-of `𝔾ₘ` generate `(T - 1)`. -/
+of $`\mathbb{G}_m` generate $`(T - 1)`. -/
 theorem contentIdeal_charpoly_standard :
     ((Matrix.diagonal (fun _ : Fin 1 ↦ (T 1 : R[T;T⁻¹]))).charpoly -
       (Polynomial.X - 1) ^ 1).contentIdeal = Ideal.span {(T 1 - 1 : R[T;T⁻¹])} := by
@@ -96,8 +99,8 @@ theorem contentIdeal_charpoly_standard :
     simp [Matrix.charpoly_diagonal]
   rw [hpoly, Polynomial.contentIdeal_C, Ideal.span_singleton_neg]
 
-/-- The characteristic-polynomial equations of `t ↦ diag(t, t⁻¹)` generate
-`((T - 1)²)`, with their nonreduced scheme structure retained. -/
+/-- The characteristic-polynomial equations of $`t \mapsto \operatorname{diag}(t, t^{-1})` generate
+$`((T - 1)^2)`, with their nonreduced scheme structure retained. -/
 theorem contentIdeal_charpoly_paired :
     ((Matrix.diagonal ![(T 1 : R[T;T⁻¹]), T (-1)]).charpoly -
       (Polynomial.X - 1) ^ 2).contentIdeal = Ideal.span {((T 1 - 1 : R[T;T⁻¹]) ^ 2)} := by
@@ -143,13 +146,14 @@ noncomputable def standardComodule : Comodule R R[T;T⁻¹] (Fin 1 → R) :=
   Comodule.ofGroupLike (Pi.basisFun R (Fin 1)) (fun _ ↦ (T 1 : R[T;T⁻¹]))
     (fun _ ↦ by simpa using (groupLikeT R).isGroupLikeElem_val)
 
-/-- The rank-two comodule of the characters `T` and `T⁻¹` of the multiplicative group. -/
+/-- The rank-two comodule of the characters {name}`T` and $`T^{-1}` of the multiplicative group. -/
 @[instance_reducible]
 noncomputable def pairedComodule : Comodule R R[T;T⁻¹] (Fin 2 → R) :=
   Comodule.ofGroupLike (Pi.basisFun R (Fin 2)) ![(T 1 : R[T;T⁻¹]), T (-1)]
     (fun i ↦ ⟨by fin_cases i <;> simp, by fin_cases i <;> simp [LaurentPolynomial.comul_T]⟩)
 
-/-- In the standard basis, the standard comodule has coefficient matrix `diag(T)`. -/
+/-- In the standard basis, the standard comodule has coefficient matrix $`\operatorname{diag}(T)`.
+-/
 @[simp]
 theorem coefficientMatrix_standardComodule :
     letI := standardComodule R
@@ -157,7 +161,8 @@ theorem coefficientMatrix_standardComodule :
       Matrix.diagonal (fun _ ↦ T 1) := by
   exact Comodule.coefficientMatrix_ofGroupLike _ _ _
 
-/-- In the standard basis, the paired comodule has coefficient matrix `diag(T, T⁻¹)`. -/
+/-- In the standard basis, the paired comodule has coefficient matrix
+$`\operatorname{diag}(T, T^{-1})`. -/
 @[simp]
 theorem coefficientMatrix_pairedComodule :
     letI := pairedComodule R
@@ -167,7 +172,8 @@ theorem coefficientMatrix_pairedComodule :
 
 variable {R : Type*} [CommRing R]
 
-/-- For the native rank-one comodule with character `T`, the unipotence ideal is `(T - 1)`. -/
+/-- For the native rank-one comodule with character {name}`T`, the unipotence ideal is $`(T - 1)`.
+-/
 theorem unipotenceIdeal_standard :
     letI := standardComodule R
     Comodule.unipotenceIdeal R R[T;T⁻¹] (Fin 1 → R) = Ideal.span {(T 1 - 1 : R[T;T⁻¹])} := by
@@ -179,8 +185,8 @@ theorem unipotenceIdeal_standard :
     coefficientMatrix_standardComodule, Module.finrank_fin_fun]
   exact contentIdeal_charpoly_standard
 
-/-- For the native comodule with characters `T` and `T⁻¹`, the unipotence ideal is
-`((T - 1)²)`. In particular the unreduced ideal really depends on the representation. -/
+/-- For the native comodule with characters {name}`T` and $`T^{-1}`, the unipotence ideal is
+$`((T - 1)^2)`. In particular the unreduced ideal really depends on the representation. -/
 theorem unipotenceIdeal_paired :
     letI := pairedComodule R
     Comodule.unipotenceIdeal R R[T;T⁻¹] (Fin 2 → R) =

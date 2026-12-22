@@ -10,53 +10,59 @@ public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.Polynomial
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
 public import TauCeti.RingTheory.LaurentSeries.Basic
 import TauCeti.RingTheory.LaurentSeries.LaurentPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The loops `t^λ` of cocharacters
+# The loops $`t^{\lambda}` of cocharacters
 
-Let `G` be the affine group over a commutative ring `k` with coordinate Hopf algebra `H`, and let
-`λ : 𝔾ₘ → G` be a cocharacter, presented as a bialgebra map `l : H →ₐc[k] k[T;T⁻¹]`. For a
-commutative `k`-algebra `R`, the point
+Let $`G` be the affine group over a commutative ring $`k` with coordinate Hopf algebra $`H`, and let
+$`\lambda : \mathbb{G}_m \to G` be a cocharacter, presented as a bialgebra map $`l` from $`H` to
+$`k[T;T^{-1}]`. For a commutative $`k`-algebra $`R`, the point
 
-  `t^λ = λ(t) ∈ G(R⸨t⸩) = LG(R)`
+  $`t^{\lambda} = \lambda(t) \in G(R(\!(t)\!)) = LG(R)`
 
-is the image under `λ` of the unit `t` of `R⸨t⸩`. These loops index the orbits of the positive
-loop group on the loop Grassmannian. This file defines them and computes them for diagonalizable
-groups and split tori. Here `R⸨t⸩` carries its coefficientwise `k`-algebra structure, as for
-`TauCeti.HopfAlgebra.loopGroup`.
+is the image under $`\lambda` of the unit $`t` of $`R(\!(t)\!)`. These loops index the orbits of the
+positive loop group on the loop Grassmannian. This file defines them and computes them for
+diagonalizable groups and split tori. Here $`R(\!(t)\!)` carries its coefficientwise $`k`-algebra
+structure, as for {name}`TauCeti.HopfAlgebra.loopGroup`.
 
-* `t^λ` is natural in `R`, it is the polynomial loop `λ(t) ∈ G(R[t, t⁻¹])` viewed as a formal
-  loop, and a group homomorphism `φ : G → G'` sends `t^λ` to `t^(φ ∘ λ)`.
-* For a group morphism `π : D(M) → G` from the diagonalizable group of a commutative group `M`,
-  `ψ ↦ t^(π ∘ ψ)` is a group homomorphism from the cocharacters of `D(M)` to `LG(R)`. On
-  `D(M)` itself the character `m` takes the value `t^⟨m, ψ⟩` on `t^ψ`, so for nontrivial `R`
-  the map `ψ ↦ t^ψ` is injective.
-* Over a nontrivial ring `R`, a loop of `D(M)` is `t^ψ g` for at most one cocharacter `ψ` and one
-  positive loop `g`. Over an integral domain every loop has this form; this is proved in
-  `TauCeti.Algebra.AlgebraicGroup.LoopGroup.DiagonalizableGroup`.
+* $`t^{\lambda}` is natural in $`R`, it is the polynomial loop $`\lambda(t) \in G(R[t, t^{-1}])`
+  viewed as a formal loop, and a group homomorphism $`\varphi : G \to G'` sends $`t^{\lambda}` to
+  $`t^{\varphi \circ \lambda}`.
+* For a group morphism $`\pi : D(M) \to G` from the diagonalizable group of a commutative group
+  $`M`, $`\psi \mapsto t^{\pi \circ \psi}` is a group homomorphism from the cocharacters of $`D(M)`
+  to $`LG(R)`. On $`D(M)` itself the character $`m` takes the value $`t^{\langle m, \psi \rangle}`
+  on $`t^{\psi}`, so for nontrivial $`R` the map $`\psi \mapsto t^{\psi}` is injective.
+* Over a nontrivial ring $`R`, a loop of $`D(M)` is $`t^{\psi} g` for at most one cocharacter
+  $`\psi` and one positive loop $`g`. Over an integral domain every loop has this form; this is
+  proved in {module -checked}`TauCeti.Algebra.AlgebraicGroup.LoopGroup.DiagonalizableGroup`.
 
 ## Main definitions
 
-* `TauCeti.Cocharacter.loopPoint R l`: the loop `t^λ` of a cocharacter `l` over `R`.
-* `BialgHom.cocharacterLoopHom π R`: the homomorphism `ψ ↦ t^(π ∘ ψ)` from the cocharacters of
-  `D(M)`.
+* {forward}`TauCeti.Cocharacter.loopPoint` $`R` $`l`: the loop $`t^{\lambda}` of a cocharacter $`l`
+  over $`R`.
+* {forward}`BialgHom.cocharacterLoopHom` $`R` $`\pi`: the homomorphism
+  $`\psi \mapsto t^{\pi \circ \psi}` from the cocharacters of $`D(M)`.
 
 ## Main results
 
-* `TauCeti.Cocharacter.mapValue_loopPoint` and `TauCeti.Cocharacter.loopGroup_map_loopPoint`:
-  naturality in `R`.
-* `TauCeti.Cocharacter.polynomialLoopToLoop_app_genericPoint`: `t^λ` is the polynomial loop
-  `λ(t)`.
-* `TauCeti.Cocharacter.mapDomain_loopPoint`: functoriality in the group.
-* `TauCeti.DiagonalizableGroup.pointsMulEquiv_loopPoint`: the character `m` of `D(M)` takes the
-  value `t^⟨m, ψ⟩` on `t^ψ`, and `TauCeti.DiagonalizableGroup.loopPoint_injective`.
-* `TauCeti.DiagonalizableGroup.loopPoint_mul_eq_loopPoint_mul_iff`: uniqueness of the decomposition
-  `g = t^ψ g⁺` of a loop of `D(M)`.
+* {forward}`TauCeti.Cocharacter.mapValue_loopPoint` and
+  {forward}`TauCeti.Cocharacter.loopGroup_map_loopPoint`: naturality in $`R`.
+* {forward}`TauCeti.Cocharacter.polynomialLoopToLoop_app_genericPoint`: $`t^{\lambda}` is the
+  polynomial loop $`\lambda(t)`.
+* {forward}`TauCeti.Cocharacter.mapDomain_loopPoint`: functoriality in the group.
+* {forward}`TauCeti.DiagonalizableGroup.pointsMulEquiv_loopPoint`: the character $`m` of $`D(M)`
+  takes the value $`t^{\langle m, \psi \rangle}` on $`t^{\psi}`, and
+  {forward}`TauCeti.DiagonalizableGroup.loopPoint_injective`.
+* {forward}`TauCeti.DiagonalizableGroup.loopPoint_mul_eq_loopPoint_mul_iff`: uniqueness of the
+  decomposition $`g = t^{\psi} g^+` of a loop of $`D(M)`.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, in
-  *Geometry of Moduli Spaces and Representation Theory*, IAS/Park City Math. Ser. 24 (2017),
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, in
+  _Geometry of Moduli Spaces and Representation Theory_, IAS/Park City Math. Ser. 24 (2017),
   display (2.1.2) and §2.1.
 -/
 
@@ -80,20 +86,22 @@ variable {k : Type u} [CommSemiring k] {H : Type v} [Semiring H] [Bialgebra k H]
 
 variable (R : Type w) [CommSemiring R] [Algebra k R]
 
-/-- The loop `t^λ = λ(t)` of a cocharacter `λ`, presented by `l : H →ₐc[k] k[T;T⁻¹]`: the image
-under `λ` of the unit `t` of `R⸨t⸩`, a point of `G(R⸨t⸩) = LG(R)`. -/
+/-- The loop $`t^{\lambda} = \lambda(t)` of a cocharacter $`\lambda`, presented by
+{lean}`l : H →ₐc[k] k[T;T⁻¹]`: the image under $`\lambda` of the unit $`t` of $`R(\!(t)\!)`, a point
+of $`G(R(\!(t)\!)) = LG(R)`. -/
 noncomputable def loopPoint (l : H →ₐc[k] k[T;T⁻¹]) : WithConv (H →ₐ[k] R⸨X⸩) :=
   pointsHom R⸨X⸩ l LaurentSeries.unitX
 
-/-- `t^λ` is the image of the unit `t` under the map `pointsHom` of the cocharacter. -/
+/-- $`t^{\lambda}` is the image of the unit $`t` under the map {name}`pointsHom` of the cocharacter.
+-/
 theorem loopPoint_def (l : H →ₐc[k] k[T;T⁻¹]) :
     loopPoint R l = pointsHom R⸨X⸩ l LaurentSeries.unitX :=
   (rfl)
 
 variable {R} {S : Type x} [CommSemiring S] [Algebra k S]
 
-/-- **`t^λ` is natural in `R`.** Applying an algebra map `f : R →ₐ[k] S` to the coefficients of
-`t^λ` over `R` gives `t^λ` over `S`. -/
+/-- *$`t^{\lambda}` is natural in {lean}`R`.* Applying an algebra map {lean}`f : R →ₐ[k] S` to the
+coefficients of $`t^{\lambda}` over {lean}`R` gives $`t^{\lambda}` over {lean}`S`. -/
 theorem mapValue_loopPoint (f : R →ₐ[k] S) (l : H →ₐc[k] k[T;T⁻¹]) :
     AlgHom.mapValue (HahnSeries.mapAlgHom f) (loopPoint R l) = loopPoint S l := by
   rw [loopPoint, loopPoint, mapValue_pointsHom]
@@ -102,8 +110,8 @@ theorem mapValue_loopPoint (f : R →ₐ[k] S) (l : H →ₐc[k] k[T;T⁻¹]) :
 
 variable (R)
 
-/-- **`t^λ` is a polynomial loop.** Viewing the coefficients of the point `λ(t)` of
-`G(R[t, t⁻¹])`, the generic point of the cocharacter, as Laurent series gives `t^λ`. -/
+/-- *$`t^{\lambda}` is a polynomial loop.* Viewing the coefficients of the point $`\lambda(t)` of
+$`G(R[t, t^{-1}])`, the generic point of the cocharacter, as Laurent series gives $`t^{\lambda}`. -/
 theorem mapValue_toLaurentSeriesAlgHom_genericPoint (l : H →ₐc[k] k[T;T⁻¹]) :
     AlgHom.mapValue (LaurentPolynomial.toLaurentSeriesAlgHom k) (genericPoint R l) =
       loopPoint R l := by
@@ -112,16 +120,17 @@ theorem mapValue_toLaurentSeriesAlgHom_genericPoint (l : H →ₐc[k] k[T;T⁻¹
   exact Units.ext (by simp [LaurentPolynomial.genericUnit_val,
     LaurentPolynomial.toLaurentSeries_T])
 
-/-- **`t^λ` under a group homomorphism.** A homomorphism `φ : G → G'`, presented by
-`φ : K →ₐc[k] H`, sends `t^λ` to `t^(φ ∘ λ)`. -/
+/-- *$`t^{\lambda}` under a group homomorphism.* A homomorphism $`\varphi : G \to G'`, presented by
+{lean}`φ : K →ₐc[k] H`, sends $`t^{\lambda}` to $`t^{\varphi \circ \lambda}`. -/
 theorem mapDomain_loopPoint {K : Type*} [Semiring K] [Bialgebra k K] (φ : K →ₐc[k] H)
     (l : H →ₐc[k] k[T;T⁻¹]) :
     BialgHom.mapDomain φ (loopPoint R l) = loopPoint R (l.comp φ) := by
   rw [loopPoint, loopPoint, pointsHom_apply, pointsHom_apply, ← MonoidHom.comp_apply,
     ← BialgHom.mapDomain_comp]
 
-/-- **The loops of the multiplicative group.** For `𝔾ₘ` and its cocharacter `t ↦ tⁿ`, the
-`n`-th power of the identity, the loop `t^λ` is the unit `tⁿ` of `R⸨t⸩`. -/
+/-- *The loops of the multiplicative group.* For $`\mathbb{G}_m` and its cocharacter
+$`t \mapsto t^n`, the {lean}`n`-th power of the identity, the loop $`t^{\lambda}` is the unit $`t^n`
+of $`R(\!(t)\!)`. -/
 theorem _root_.TauCeti.MultiplicativeGroup.pointsMulEquiv_loopPoint_powCocharacter (n : ℤ) :
     MultiplicativeGroup.pointsMulEquiv
         (loopPoint R ((BialgHom.id k k[T;T⁻¹]).powCocharacter n)) =
@@ -135,13 +144,13 @@ section HopfAlgebra
 
 variable {k : Type u} [CommRing k] {H : Type v} [Semiring H] [HopfAlgebra k H]
 
-/-- **`t^λ` is natural in `R`**, as a section of the loop group functor. -/
+/-- *$`t^{\lambda}` is natural in {lean}`R`*, as a section of the loop group functor. -/
 theorem loopGroup_map_loopPoint {R S : CommAlgCat.{w} k} (f : R ⟶ S) (l : H →ₐc[k] k[T;T⁻¹]) :
     (HopfAlgebra.loopGroup k H).map f (loopPoint R l) = loopPoint S l :=
   (HopfAlgebra.loopGroup_map_apply k H f _).trans (mapValue_loopPoint f.hom l)
 
-/-- **`t^λ` is a polynomial loop.** It is the image in `G(R⸨t⸩)` of the point `λ(t)` of
-`G(R[t, t⁻¹])`, the generic point of the cocharacter. -/
+/-- *$`t^{\lambda}` is a polynomial loop.* It is the image in $`G(R(\!(t)\!))` of the point
+$`\lambda(t)` of $`G(R[t, t^{-1}])`, the generic point of the cocharacter. -/
 theorem polynomialLoopToLoop_app_genericPoint (R : CommAlgCat.{w} k) (l : H →ₐc[k] k[T;T⁻¹]) :
     (HopfAlgebra.polynomialLoopToLoop k H).app R (genericPoint R l) = loopPoint R l :=
   (DFunLike.congr_fun (HopfAlgebra.polynomialLoopToLoop_app_hom k H R) _).trans
@@ -166,26 +175,28 @@ section Bialgebra
 
 variable [Bialgebra k H] (π : H →ₐc[k] MonoidAlgebra k M)
 
-/-- The loop of the product of two cocharacters of `D(M)` is the product of their loops. -/
+/-- The loop of the product of two cocharacters of $`D(M)` is the product of their loops. -/
 theorem loopPoint_cocharacter_mul (ψ ψ' : M →* Multiplicative ℤ) :
     loopPoint R (π.cocharacter (ψ * ψ')) =
       loopPoint R (π.cocharacter ψ) * loopPoint R (π.cocharacter ψ') :=
   pointsHom_cocharacter_mul π ψ ψ' _
 
-/-- The loop of the trivial cocharacter is `1`. -/
+/-- The loop of the trivial cocharacter is $`1`. -/
 @[simp]
 theorem loopPoint_cocharacter_one : loopPoint R (π.cocharacter 1) = 1 :=
   pointsHom_cocharacter_one π _
 
-/-- The homomorphism `ψ ↦ t^(π ∘ ψ)` from the cocharacters of the diagonalizable group `D(M)` to
-the loops `G(R⸨t⸩)`, where `π` presents a group morphism `D(M) → G`. -/
+/-- The homomorphism $`\psi \mapsto t^{\pi \circ \psi}` from the cocharacters of the diagonalizable
+group $`D(M)` to the loops $`G(R(\!(t)\!))`, where {lean}`π` presents a group morphism
+$`D(M) \to G`. -/
 noncomputable def cocharacterLoopHom :
     (M →* Multiplicative ℤ) →* WithConv (H →ₐ[k] R⸨X⸩) where
   toFun ψ := loopPoint R (π.cocharacter ψ)
   map_one' := loopPoint_cocharacter_one R π
   map_mul' := loopPoint_cocharacter_mul R π
 
-/-- The homomorphism `cocharacterLoopHom` sends a cocharacter `ψ` of `D(M)` to `t^(π ∘ ψ)`. -/
+/-- The homomorphism {name}`cocharacterLoopHom` sends a cocharacter {lean}`ψ` of $`D(M)` to
+$`t^{\pi \circ \psi}`. -/
 @[simp]
 theorem cocharacterLoopHom_apply (ψ : M →* Multiplicative ℤ) :
     cocharacterLoopHom R π ψ = loopPoint R (π.cocharacter ψ) :=
@@ -206,8 +217,8 @@ namespace DiagonalizableGroup
 variable {k : Type u} {M : Type w} [CommRing k] [CommGroup M]
   (R : Type x) [CommRing R] [Algebra k R]
 
-/-- **Characters on the loops of cocharacters.** The character `m` of `D(M)` takes the value
-`t^⟨m, ψ⟩` on the loop `t^ψ` of a cocharacter `ψ`. -/
+/-- *Characters on the loops of cocharacters.* The character {lean}`m` of $`D(M)` takes the value
+$`t^{\langle m, \psi \rangle}` on the loop $`t^{\psi}` of a cocharacter {lean}`ψ`. -/
 -- Not `@[simp]`: `pointsMulEquiv_apply` already simplifies the left-hand side.
 theorem pointsMulEquiv_loopPoint (ψ : M →* Multiplicative ℤ) (m : M) :
     pointsMulEquiv (loopPoint R ((BialgHom.id k (MonoidAlgebra k M)).cocharacter ψ)) m =
@@ -216,7 +227,8 @@ theorem pointsMulEquiv_loopPoint (ψ : M →* Multiplicative ℤ) (m : M) :
     pointsMulEquiv_cocharPoints]
   simp [pairing_def]
 
-/-- Over a nontrivial ring `R`, the loop `t^ψ` of `D(M)` determines the cocharacter `ψ`. -/
+/-- Over a nontrivial ring {lean}`R`, the loop $`t^{\psi}` of $`D(M)` determines the cocharacter
+$`\psi`. -/
 theorem loopPoint_injective [Nontrivial R] :
     Function.Injective fun ψ : M →* Multiplicative ℤ ↦
       loopPoint R ((BialgHom.id k (MonoidAlgebra k M)).cocharacter ψ) := by
@@ -226,8 +238,8 @@ theorem loopPoint_injective [Nontrivial R] :
   simp only [pointsMulEquiv_loopPoint, pairing_def] at hm
   exact LaurentSeries.unitX_zpow_injective hm
 
-/-- The character `m` takes on a positive loop of `D(M)`, viewed as a loop, the image in `R⸨t⸩` of
-its value on the positive loop. -/
+/-- The character {lean}`m` takes on a positive loop of $`D(M)`, viewed as a loop, the image in
+$`R(\!(t)\!)` of its value on the positive loop. -/
 theorem pointsMulEquiv_mapValue_ofPowerSeriesAlg {k : Type u} {M : Type w} [CommSemiring k]
     [CommGroup M] (R : Type x) [CommSemiring R] [Algebra k R]
     (p : WithConv (MonoidAlgebra k M →ₐ[k] R⟦X⟧)) (m : M) :
@@ -235,9 +247,11 @@ theorem pointsMulEquiv_mapValue_ofPowerSeriesAlg {k : Type u} {M : Type w} [Comm
       Units.map (HahnSeries.ofPowerSeries ℤ R : R⟦X⟧ →* R⸨X⸩) (pointsMulEquiv p m) :=
   DFunLike.congr_fun (pointsMulEquiv_mapValue _ p) m
 
-/-- **Uniqueness of the decomposition `t^ψ g`.** Over a nontrivial ring, the products `t^ψ g` of
-the loop of a cocharacter `ψ` of `D(M)` and a positive loop `g` determine `ψ` and `g`: for each
-character, `t ^ n` is the image of a unit of `R⟦t⟧` only for `n = 0`. -/
+/-- *Uniqueness of the decomposition $`t^{\psi} g`.* Over a nontrivial ring, the products
+$`t^{\psi} g` of the loop of a cocharacter {lean}`ψ` of $`D(M)` and a positive loop $`g` determine
+{lean}`ψ` and $`g`: for each character, $`t^n` is the image of a unit of $`R[\![t]\!]` only for
+$`n = 0`.
+-/
 theorem loopPoint_mul_eq_loopPoint_mul_iff [Nontrivial R] {ψ ψ' : M →* Multiplicative ℤ}
     {p p' : WithConv (MonoidAlgebra k M →ₐ[k] R⟦X⟧)} :
     loopPoint R ((BialgHom.id k (MonoidAlgebra k M)).cocharacter ψ) *
@@ -269,8 +283,9 @@ section Points
 
 variable (R : Type w) [CommRing R] [Algebra k R]
 
-/-- The coordinates of the loop `t^ψ` of a cocharacter `ψ` of the split torus are the powers
-`t ^ ψᵢ` of `t`, for the coordinates `ψᵢ = cocharEquiv ψ i` of `ψ`. -/
+/-- The coordinates of the loop $`t^{\psi}` of a cocharacter {lean}`ψ` of the split torus are the
+powers $`t^{\psi}_i` of $`t`, for the coordinates {forward_lean}`ψᵢ = cocharEquiv ψ i` of {lean}`ψ`.
+-/
 @[simp]
 theorem pointsMulEquiv_loopPoint (ψ : Multiplicative (σ →₀ ℤ) →* Multiplicative ℤ) (i : σ) :
     pointsMulEquiv (loopPoint R ((BialgHom.id k _).cocharacter ψ)) i =

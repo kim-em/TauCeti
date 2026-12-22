@@ -6,22 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Pinning.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of pinnings across isomorphisms
 
-An isomorphism `e : H ≅ L` of coordinate Hopf algebras identifies the affine group schemes
-`Spec L` and `Spec H`. This file transports a pinning of `L` to a pinning of `H`: the split
-maximal torus and the Borel subgroup are pulled back along `e`, and each simple root space
-trivialization is followed by the differential of `e`.
+An isomorphism $`e : H \cong L` of coordinate Hopf algebras identifies the affine group schemes
+$`\operatorname{Spec} L` and $`\operatorname{Spec} H`. This file transports a pinning of $`L` to a
+pinning of $`H`: the split maximal torus and the Borel subgroup are pulled back along $`e`, and each
+simple root space trivialization is followed by the differential of $`e`.
 
 The simple roots of a pinning are not chosen data but are read off from the torus and the Borel
 subgroup. The substance of the transport is therefore that the pulled-back torus and Borel subgroup
 have the same positive and simple roots. This rests on two compatibilities of the differential of
-`e`: it carries each adjoint weight space onto the weight space of the same character for the
-pulled-back torus (`Derivation.map_dualCotangentMap_adjointWeightSpace`), and it carries the
+$`e`: it carries each adjoint weight space onto the weight space of the same character for the
+pulled-back torus ({name}`Derivation.map_dualCotangentMap_adjointWeightSpace`), and it carries the
 tangent Lie algebra of the Borel subgroup onto that of its pullback
-(`TauCeti.HopfIdeal.derivationComp_mem_lieSubalgebra_comapOfSurjective_iff`).
+({name}`TauCeti.HopfIdeal.derivationComp_mem_lieSubalgebra_comapOfSurjective_iff`).
 
 This lets a pinning constructed for one presentation of a group scheme be used for every
 isomorphic presentation, for instance for an explicitly constructed Chevalley group identified
@@ -29,18 +32,18 @@ with a classical group.
 
 ## Main declarations
 
-* `TauCeti.SplitMaximalTorus.isPositiveRoot_comapOfIso_iff` and
-  `TauCeti.SplitMaximalTorus.isSimpleRoot_comapOfIso_iff`: positive and simple roots are invariant
-  under transport across an isomorphism.
-* `TauCeti.Pinning.comapOfIso`: the transported pinning, with the same simple roots
-  (`TauCeti.Pinning.isSimpleRoot_comapOfIso_iff`).
-* `TauCeti.Pinning.comapOfIso_rootVector`: its root vectors are the images of the original root
-  vectors under the differential of the isomorphism.
+* {forward}`TauCeti.SplitMaximalTorus.isPositiveRoot_comapOfIso_iff` and
+  {forward}`TauCeti.SplitMaximalTorus.isSimpleRoot_comapOfIso_iff`: positive and simple roots are
+  invariant under transport across an isomorphism.
+* {forward}`TauCeti.Pinning.comapOfIso`: the transported pinning, with the same simple roots
+  ({forward}`TauCeti.Pinning.isSimpleRoot_comapOfIso_iff`).
+* {forward}`TauCeti.Pinning.comapOfIso_rootVector`: its root vectors are the images of the original
+  root vectors under the differential of the isomorphism.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
 -/
 
 public section
@@ -96,9 +99,9 @@ namespace Pinning
 
 variable [Algebra.Smooth R H] [Algebra.Smooth R L] [ConnectedSpace (PrimeSpectrum R)]
 
-/-- **Transport of a pinning across an isomorphism** `e : H ≅ L` of coordinate Hopf algebras.
-The torus and the Borel subgroup of `L` are pulled back along `e`, and each simple root space
-trivialization is followed by the differential of `e`. -/
+/-- *Transport of a pinning across an isomorphism* $`e : H \cong L` of coordinate Hopf algebras. The
+torus and the Borel subgroup of {lean}`L` are pulled back along {lean}`e`, and each simple root
+space trivialization is followed by the differential of {lean}`e`. -/
 noncomputable def comapOfIso (P : Pinning R L r) (e : H ≅ L) : Pinning R H r where
   reductive := (reductiveCommHopfAlgPropertyOver R).prop_of_iso
     (ObjectProperty.isoMk _ e).symm P.reductive
@@ -149,7 +152,7 @@ theorem coe_comapOfIso_rootSpaceEquiv_apply (P : Pinning R L r) (e : H ≅ L)
   -- is not reducibly `P.torus.comapOfIso e`, so `exact` unfolds the chain instead.
   exact Derivation.coe_adjointWeightSpaceEquiv_apply _ _ _ _
 
-/-- **The root vectors of a transported pinning** are the images of the root vectors of the
+/-- *The root vectors of a transported pinning* are the images of the root vectors of the
 original pinning, at the same simple roots, under the differential of the isomorphism. -/
 theorem comapOfIso_rootVector (P : Pinning R L r) (e : H ≅ L)
     (α : {α // (P.comapOfIso e).torus.IsSimpleRoot (P.comapOfIso e).borel α}) :

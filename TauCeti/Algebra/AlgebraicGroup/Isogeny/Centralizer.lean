@@ -12,12 +12,14 @@ import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.RingTheory.RingHom.Quotient
 import Mathlib.RingTheory.RingHom.Finite
 
+set_option doc.verso true
+
 /-!
 # Centralizers under separable isogenies
 
-For an isogeny `π : G → G'` of smooth affine groups with étale kernel, the differential
-identifies their Lie algebras. The centralizer of `x` in `G` is the scheme-theoretic inverse
-image of the centralizer of `dπ(x)` in `G'`. This gives a comparison of the actual defining
+For an isogeny $`\pi : G \to G'` of smooth affine groups with étale kernel, the differential
+identifies their Lie algebras. The centralizer of $`x` in $`G` is the scheme-theoretic inverse
+image of the centralizer of $`d\pi(x)` in $`G'`. This gives a comparison of the actual defining
 ideals, and therefore of their points over every coefficient algebra.
 
 In characteristic zero, Cartier's theorem supplies smoothness and reducedness of the finite
@@ -25,16 +27,16 @@ kernel, so no smoothness or étale-kernel hypothesis is required. Centrality, co
 semisimplicity are not needed either. In particular the comparison applies to central
 isogenies of semisimple complex groups.
 
-The restricted map `BialgHom.centralizerMap` is itself an isogeny: it is the base change of
-`π` along the closed immersion of the target centralizer. This does not identify the two
+The restricted map {name}`BialgHom.centralizerMap` is itself an isogeny: it is the base change of
+$`\pi` along the closed immersion of the target centralizer. This does not identify the two
 centralizers or their component groups, and does not assert an isomorphism. In particular,
 surjectivity on points follows over algebraically closed fields, not over arbitrary value
 algebras.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 18.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 18.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   Van Nostrand Reinhold, 1993, §1.3.
 -/
 
@@ -48,9 +50,9 @@ universe u
 
 variable {k : Type u} [Field k] {H K : _root_.CommHopfAlgCat.{u} k} {f : H ⟶ K}
 
-/-- An isogeny of smooth affine groups with étale kernel pulls a Lie algebra centralizer
-back to the centralizer of the corresponding source element, including its scheme structure.
-The coordinate arrow `f : H ⟶ K` represents `Spec K → Spec H`. -/
+/-- An isogeny of smooth affine groups with étale kernel pulls a Lie algebra centralizer back to the
+centralizer of the corresponding source element, including its scheme structure. The coordinate
+arrow $`f : H \longrightarrow K` represents $`\operatorname{Spec} K \to \operatorname{Spec} H`. -/
 theorem map_centralizerHopfIdeal_of_etaleKernel
     [Algebra.Smooth k H] [Algebra.Smooth k K] (hf : IsIsogeny f)
     (hker : Algebra.Etale k (K ⧸ (kernelHopfIdeal f).toIdeal))
@@ -62,8 +64,8 @@ theorem map_centralizerHopfIdeal_of_etaleKernel
 
 /-- In characteristic zero, every finite-type affine isogeny pulls back centralizers of
 Lie algebra elements. In particular this applies to semisimple central isogenies, without
-asserting that centralizers or component groups are invariant. Finite type of `K` follows
-from finite type of `H` and finiteness of the isogeny. -/
+asserting that centralizers or component groups are invariant. Finite type of {lean}`K` follows
+from finite type of {lean}`H` and finiteness of the isogeny. -/
 theorem map_centralizerHopfIdeal_of_charZero [CharZero k]
     [Algebra.FiniteType k H] (hf : IsIsogeny f)
     (x : Module.Dual k (Bialgebra.CotangentSpace k K)) :

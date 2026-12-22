@@ -9,41 +9,49 @@ public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal group scheme of a quadratic form and of its polar form
 
-Let `q` be a quadratic form on `Rⁿ` with coefficient matrix `M`, so `q(x) = xᵀ M x`, and let
-`B = LinearMap.BilinForm.toMatrix (Pi.basisFun R (Fin n)) q.polarBilin` be the Gram matrix of its
-polar form `b_q(x, y) = q(x + y) - q(x) - q(y)` (Mathlib's `QuadraticMap.polarBilin`), which is
-`M + Mᵀ` (`QuadraticForm.toMatrix_polarBilin_eq_coefficientMatrix_add_transpose`). Every point of
-`O(q)` preserves `b_q`: if `gᵀ M g - M` is alternating, then `gᵀ B g - B`, its sum with its
-transpose, vanishes. When `2` is invertible the converse holds, since then `q(x) = ½ b_q(x, x)`.
+Let $`q` be a quadratic form on $`R^n` with coefficient matrix $`M`, so $`q(x) = x^T M x`, and let
+$`B` = {name}`LinearMap.BilinForm.toMatrix` with respect to {name}`Pi.basisFun` $`R`
+$`(\operatorname{Fin} n)` of {name}`QuadraticMap.polarBilin` of $`q` be the Gram matrix of its polar
+form $`b_q(x, y) = q(x + y) - q(x) - q(y)` (Mathlib's {name}`QuadraticMap.polarBilin`), which is
+$`M + M^T` ({name}`QuadraticForm.toMatrix_polarBilin_eq_coefficientMatrix_add_transpose`). Every
+point of $`O(q)` preserves $`b_q`: if $`g^T M g - M` is alternating, then $`g^T B g - B`, its sum
+with its transpose, vanishes. When $`2` is invertible the converse holds, since then
+$`q(x) = \tfrac{1}{2} b_q(x, x)`.
 
-When `B` is invertible with inverse `C`, a matrix `g` satisfies `gᵀ B g = B` exactly when
-`g C gᵀ = C` (`Matrix.GeneralLinearGroup.mul_mul_transpose_eq_iff_transpose_mul_mul_eq`), the
-defining relation of the constant-form subgroup scheme `TauCeti.ConstantForm.groupScheme R n C` in
-Tau Ceti's row convention. So `O(q)` is a closed subgroup scheme of
-`ConstantForm.groupScheme R n C` (`TauCeti.QuadraticOrthogonal.constantForm_definingHopfIdeal_le`),
-and the two coincide when `2` is invertible in `R`
-(`TauCeti.QuadraticOrthogonal.groupScheme_eq_constantForm`). In characteristic two the inclusion is
-strict in general: over `𝔽₂`, for `q(x, y) = x y` the Gram matrix `B = [[0, 1], [1, 0]]` is its own
-inverse, and `g = [[1, 1], [0, 1]]` satisfies `g B gᵀ = B` but sends `q` to `x y + y²`.
+When $`B` is invertible with inverse $`C`, a matrix $`g` satisfies $`g^T B g = B` exactly when
+$`g C g^T = C` ({name}`Matrix.GeneralLinearGroup.mul_mul_transpose_eq_iff_transpose_mul_mul_eq`),
+the defining relation of the constant-form subgroup scheme {name}`TauCeti.ConstantForm.groupScheme`
+applied to $`R`, $`n` and $`C` in Tau Ceti's row convention. So $`O(q)` is a closed subgroup scheme
+of this constant-form group scheme for $`R`, $`n` and $`C`
+({forward}`TauCeti.QuadraticOrthogonal.constantForm_definingHopfIdeal_le`), and the two coincide
+when $`2` is invertible in $`R`
+({forward}`TauCeti.QuadraticOrthogonal.groupScheme_eq_constantForm`). In characteristic two the
+inclusion is strict in general: over $`\mathbb{F}_2`, for $`q(x, y) = x y` the Gram matrix
+$`B = [[0, 1], [1, 0]]` is its own inverse, and $`g = [[1, 1], [0, 1]]` satisfies $`g B g^T = B` but
+sends $`q` to $`x y + y^2`.
 
 ## Main declarations
 
-* `TauCeti.QuadraticOrthogonal.transpose_mul_polarBilin_mul_of_mem`: points of `O(q)` preserve
-  the polar form.
-* `TauCeti.QuadraticOrthogonal.mem_pointsSubgroup_iff_transpose_mul_polarBilin_mul`: with `2`
-  invertible, preserving the polar form characterizes `O(q)(A)`.
-* `TauCeti.QuadraticOrthogonal.constantForm_definingHopfIdeal_le`: `O(q)` is a closed subgroup
-  scheme of the subgroup scheme preserving `C = B⁻¹`.
-* `TauCeti.QuadraticOrthogonal.definingHopfIdeal_eq_constantForm`,
-  `TauCeti.QuadraticOrthogonal.groupScheme_eq_constantForm`: with `2` invertible, they coincide.
+* {forward}`TauCeti.QuadraticOrthogonal.transpose_mul_polarBilin_mul_of_mem`: points of $`O(q)`
+  preserve the polar form.
+* {forward}`TauCeti.QuadraticOrthogonal.mem_pointsSubgroup_iff_transpose_mul_polarBilin_mul`: with
+  $`2` invertible, preserving the polar form characterizes $`O(q)(A)`.
+* {forward}`TauCeti.QuadraticOrthogonal.constantForm_definingHopfIdeal_le`: $`O(q)` is a closed
+  subgroup scheme of the subgroup scheme preserving $`C = B^{-1}`.
+* {forward}`TauCeti.QuadraticOrthogonal.definingHopfIdeal_eq_constantForm`,
+  {forward}`TauCeti.QuadraticOrthogonal.groupScheme_eq_constantForm`: with $`2` invertible, they
+  coincide.
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C, §C.1.
+* B. Conrad, _Reductive group schemes_, Appendix C, §C.1.
 -/
 
 public section
@@ -62,7 +70,7 @@ variable {R : Type u} [CommRing R] {n : ℕ}
 
 variable {q : QuadraticForm R (Fin n → R)} {A : Type w} [CommRing A] [Algebra R A]
 
-/-- `gᵀ B g - B` is the sum of `gᵀ M g - M` and its transpose. -/
+/-- $`g^T B g - B` is the sum of $`g^T M g - M` and its transpose. -/
 private theorem polar_relation (g : Matrix (Fin n) (Fin n) A) :
     gᵀ * (LinearMap.BilinForm.toMatrix (Pi.basisFun R (Fin n)) q.polarBilin).map (algebraMap R A) *
           g -
@@ -76,8 +84,8 @@ private theorem polar_relation (g : Matrix (Fin n) (Fin n) A) :
     transpose_transpose, transpose_map, Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc]
   abel
 
-/-- **Points of `O(q)` preserve the polar form**: if `g ∈ O(q)(A)`, then `gᵀ B g = B` for `B` the
-Gram matrix of `QuadraticMap.polarBilin q`. -/
+/-- *Points of $`O(q)` preserve the polar form*: if $`g \in O(q)(A)`, then $`g^T B g = B` for $`B`
+the Gram matrix of {lean}`QuadraticMap.polarBilin q`. -/
 theorem transpose_mul_polarBilin_mul_of_mem {g : GL (Fin n) A}
     (hg : g ∈ pointsSubgroup R n q A) :
     (g : Matrix (Fin n) (Fin n) A)ᵀ *
@@ -91,8 +99,8 @@ theorem transpose_mul_polarBilin_mul_of_mem {g : GL (Fin n) A}
   rw [Matrix.add_apply, transpose_apply, Matrix.zero_apply]
   exact (Submodule.mem_bot A).mp (h.add_transpose_mem i j)
 
-/-- **With `2` invertible, `O(q)(A)` is the group preserving the polar form**: `g ∈ O(q)(A)`
-exactly when `gᵀ B g = B`, for `B` the Gram matrix of `QuadraticMap.polarBilin q`. -/
+/-- *With $`2` invertible, $`O(q)(A)` is the group preserving the polar form*: $`g \in O(q)(A)`
+exactly when $`g^T B g = B`, for $`B` the Gram matrix of {lean}`QuadraticMap.polarBilin q`. -/
 theorem mem_pointsSubgroup_iff_transpose_mul_polarBilin_mul [Invertible (2 : R)]
     (g : GL (Fin n) A) :
     g ∈ pointsSubgroup R n q A ↔
@@ -120,8 +128,9 @@ theorem mem_pointsSubgroup_iff_transpose_mul_polarBilin_mul [Invertible (2 : R)]
 
 /-! ### Comparison with the constant-form subgroup scheme -/
 
-/-- For `C` inverse to the Gram matrix `B` of the polar form, an ambient point lies in the subgroup
-cut out by the Hopf ideal preserving `C` exactly when its matrix `g` satisfies `gᵀ B g = B`. -/
+/-- For {lean}`C` inverse to the Gram matrix $`B` of the polar form, an ambient point lies in the
+subgroup cut out by the Hopf ideal preserving {lean}`C` exactly when its matrix {lean}`g` satisfies
+$`g^T B g = B`. -/
 private theorem mem_constantForm_definingPointsSubgroup_iff {C : Matrix (Fin n) (Fin n) R}
     (hC : C * LinearMap.BilinForm.toMatrix (Pi.basisFun R (Fin n)) q.polarBilin = 1)
     (g : HopfAlgebra.points (R := R)
@@ -143,9 +152,10 @@ private theorem mem_constantForm_definingPointsSubgroup_iff {C : Matrix (Fin n) 
 
 variable (q)
 
-/-- **`O(q)` is a closed subgroup scheme of the group preserving the polar form**: if `C` is
-inverse to the Gram matrix `B` of the polar form, the Hopf ideal of the subgroup scheme preserving
-`C` (in the row convention `g C gᵀ = C`, that is `gᵀ B g = B`) is contained in that of `O(q)`. -/
+/-- *$`O(q)` is a closed subgroup scheme of the group preserving the polar form*: if {lean}`C` is
+inverse to the Gram matrix $`B` of the polar form, the Hopf ideal of the subgroup scheme preserving
+{lean}`C` (in the row convention $`g C g^T = C`, that is $`g^T B g = B`) is contained in that of
+$`O(q)`. -/
 theorem constantForm_definingHopfIdeal_le {C : Matrix (Fin n) (Fin n) R}
     (hC : C * LinearMap.BilinForm.toMatrix (Pi.basisFun R (Fin n)) q.polarBilin = 1) :
     ConstantForm.definingHopfIdeal R n C ≤ definingHopfIdeal R n q := by
@@ -154,9 +164,9 @@ theorem constantForm_definingHopfIdeal_le {C : Matrix (Fin n) (Fin n) R}
   rw [mem_constantForm_definingPointsSubgroup_iff hC]
   exact transpose_mul_polarBilin_mul_of_mem ((mem_definingPointsSubgroup_iff R n q A x).mp hx)
 
-/-- **With `2` invertible, `O(q)` is the group preserving the polar form**: if `C` is inverse to
-the Gram matrix `B` of the polar form, the Hopf ideal of `O(q)` is that of the subgroup scheme
-preserving `C`. -/
+/-- *With $`2` invertible, $`O(q)` is the group preserving the polar form*: if {lean}`C` is inverse
+to the Gram matrix $`B` of the polar form, the Hopf ideal of $`O(q)` is that of the subgroup scheme
+preserving {lean}`C`. -/
 theorem definingHopfIdeal_eq_constantForm [Invertible (2 : R)] {C : Matrix (Fin n) (Fin n) R}
     (hC : C * LinearMap.BilinForm.toMatrix (Pi.basisFun R (Fin n)) q.polarBilin = 1) :
     definingHopfIdeal R n q = ConstantForm.definingHopfIdeal R n C := by
@@ -166,9 +176,9 @@ theorem definingHopfIdeal_eq_constantForm [Invertible (2 : R)] {C : Matrix (Fin 
   rw [mem_definingPointsSubgroup_iff, mem_pointsSubgroup_iff_transpose_mul_polarBilin_mul]
   exact (mem_constantForm_definingPointsSubgroup_iff hC x).mp hx
 
-/-- **With `2` invertible, `O(q)` is the subgroup scheme preserving `C = B⁻¹`**, for `B` the Gram
-matrix of the polar form: as closed subgroup schemes of `GLₙ`, `O(q)` and
-`ConstantForm.groupScheme R n C` are equal. -/
+/-- *With $`2` invertible, $`O(q)` is the subgroup scheme preserving $`C = B^{-1}`*, for $`B` the
+Gram matrix of the polar form: as closed subgroup schemes of $`\operatorname{GL}_n`, $`O(q)` and
+{lean}`ConstantForm.groupScheme R n C` are equal. -/
 theorem groupScheme_eq_constantForm [Invertible (2 : R)] {C : Matrix (Fin n) (Fin n) R}
     (hC : C * LinearMap.BilinForm.toMatrix (Pi.basisFun R (Fin n)) q.polarBilin = 1) :
     groupScheme R n q = ConstantForm.groupScheme R n C := by

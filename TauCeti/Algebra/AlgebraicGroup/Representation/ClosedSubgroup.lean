@@ -8,15 +8,18 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Faithful.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful representations of closed subgroups
 
-Let `M` be a finite free comodule over a commutative Hopf algebra `H`. Corestricting its coaction
-along a surjective bialgebra morphism `H ⟶ K` restricts the corresponding representation to the
-closed subgroup represented by `K`. Its coordinate morphism is the composite
+Let $`M` be a finite free comodule over a commutative Hopf algebra $`H`. Corestricting its coaction
+along a surjective bialgebra morphism $`H \longrightarrow K` restricts the corresponding
+representation to the closed subgroup represented by $`K`. Its coordinate morphism is the composite
 
-```text
+```
 O(GL(M)) ⟶ H ⟶ K.
 ```
 
@@ -25,24 +28,24 @@ that restricted representation is trivial, faithfulness forces the subgroup itse
 identity subgroup. The final Hopf-ideal form says that a closed subgroup acting trivially through
 a faithful ambient representation is cut out by the augmentation ideal.
 
-This is the kernel-elimination input for the direct proof that `GLₙ` is reductive. For a connected
-normal smooth unipotent closed subgroup, the normal-invariants argument makes its fixed vectors an
-ambient subrepresentation; simplicity of the standard representation makes every vector fixed,
-and the result here then identifies the subgroup with the identity.
+This is the kernel-elimination input for the direct proof that $`\operatorname{GL}_n` is reductive.
+For a connected normal smooth unipotent closed subgroup, the normal-invariants argument makes its
+fixed vectors an ambient subrepresentation; simplicity of the standard representation makes every
+vector fixed, and the result here then identifies the subgroup with the identity.
 
 ## Main declarations
 
-* `TauCeti.Comodule.augmentation_eq_bot_of_isFaithful_of_coact_eq_tmul_one`: a Hopf algebra with
-  a faithful trivial representation is trivial.
-* `TauCeti.Comodule.eq_augmentation_of_isFaithful_of_quotient_coact_eq_tmul_one`: a closed
+* {forward}`TauCeti.Comodule.augmentation_eq_bot_of_isFaithful_of_coact_eq_tmul_one`: a Hopf algebra
+  with a faithful trivial representation is trivial.
+* {forward}`TauCeti.Comodule.eq_augmentation_of_isFaithful_of_quotient_coact_eq_tmul_one`: a closed
   subgroup acting trivially in a faithful representation is the identity subgroup.
-* `TauCeti.Comodule.eq_augmentation_of_isFaithful_of_subsingleton`: a faithful representation on
-  a subsingleton module makes every closed subgroup the identity subgroup.
+* {forward}`TauCeti.Comodule.eq_augmentation_of_isFaithful_of_subsingleton`: a faithful
+  representation on a subsingleton module makes every closed subgroup the identity subgroup.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §4.a and §5.
-* T. A. Springer, *Linear Algebraic Groups*, §2.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §4.a and §5.
+* T. A. Springer, _Linear Algebraic Groups_, §2.2.
 
 This file supplies the faithful-representation step used after normal-subgroup invariants and
 Kolchin's fixed-vector theorem.

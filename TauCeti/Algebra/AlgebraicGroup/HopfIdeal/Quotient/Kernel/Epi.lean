@@ -6,45 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms with trivial kernel are monomorphisms
 
-A homomorphism of affine groups has trivial scheme-theoretic kernel exactly when it is injective
-on points over every algebra, exactly when it is a monomorphism of affine groups, and exactly when
-it is a monomorphism of affine schemes. In coordinates, for a morphism `f : H ⟶ K` of commutative
-Hopf algebras the following are equivalent:
+A homomorphism of affine groups has trivial scheme-theoretic kernel exactly when it is injective on
+points over every algebra, exactly when it is a monomorphism of affine groups, and exactly when it
+is a monomorphism of affine schemes. In coordinates, for a morphism $`f : H \longrightarrow K` of
+commutative Hopf algebras the following are equivalent:
 
-* the kernel Hopf ideal of `f` is the augmentation ideal of `K`;
-* `f` induces an injective map on points over every algebra;
-* `f` is an epimorphism of commutative Hopf algebras;
-* `f` is an epimorphism of commutative rings.
+* the kernel Hopf ideal of $`f` is the augmentation ideal of $`K`;
+* $`f` induces an injective map on points over every algebra;
+* $`f` is an epimorphism of commutative Hopf algebras;
+* $`f` is an epimorphism of commutative rings.
 
 The kernel is tested on all algebras, so this sees infinitesimal kernels. No finiteness hypothesis
 and no field base is needed.
 
 Combined with a finiteness input, or with a field base, this gives the trivial-kernel criteria for
-closed immersions in `Kernel/Finite.lean` and `Kernel/ClosedImmersion.lean`.
+closed immersions in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Finite` and
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.ClosedImmersion`.
 
 ## Main declarations
 
-In the `CommHopfAlgCat.Hom` namespace:
+In the {name}`CommHopfAlgCat.Hom` namespace:
 
-* `mapPointsFunctor_app_injective_of_kernelHopfIdeal_eq_augmentation`: trivial kernel gives
-  injectivity on points over every algebra.
-* `epi_ofHom_of_mapPointsFunctor_app_injective`: injectivity on points over every algebra gives an
-  epimorphism of coordinate rings.
-* `epi_of_epi_ofHom`: an epimorphism of coordinate rings is an epimorphism of commutative Hopf
-  algebras.
-* `kernelHopfIdeal_eq_augmentation_of_epi`: an epimorphism of commutative Hopf algebras has
-  trivial kernel Hopf ideal.
-* `epi_iff_kernelHopfIdeal_eq_augmentation`, `epi_ofHom_iff_kernelHopfIdeal_eq_augmentation` and
-  `forall_mapPointsFunctor_app_injective_iff_kernelHopfIdeal_eq_augmentation`: the three
-  characterizations of trivial kernel.
+* {forward (full := CommHopfAlgCat.Hom.mapPointsFunctor_app_injective_of_kernelHopfIdeal_eq_augmentation)}`mapPointsFunctor_app_injective_of_kernelHopfIdeal_eq_augmentation`:
+  trivial kernel gives injectivity on points over every algebra.
+* {forward (full := CommHopfAlgCat.Hom.epi_ofHom_of_mapPointsFunctor_app_injective)}`epi_ofHom_of_mapPointsFunctor_app_injective`:
+  injectivity on points over every algebra gives an epimorphism of coordinate rings.
+* {forward (full := CommHopfAlgCat.Hom.epi_of_epi_ofHom)}`epi_of_epi_ofHom`: an epimorphism of
+  coordinate rings is an epimorphism of commutative Hopf algebras.
+* {forward (full := CommHopfAlgCat.Hom.kernelHopfIdeal_eq_augmentation_of_epi)}`kernelHopfIdeal_eq_augmentation_of_epi`:
+  an epimorphism of commutative Hopf algebras has trivial kernel Hopf ideal.
+* {forward (full := CommHopfAlgCat.Hom.epi_iff_kernelHopfIdeal_eq_augmentation)}`epi_iff_kernelHopfIdeal_eq_augmentation`,
+  {forward (full := CommHopfAlgCat.Hom.epi_ofHom_iff_kernelHopfIdeal_eq_augmentation)}`epi_ofHom_iff_kernelHopfIdeal_eq_augmentation`
+  and
+  {forward (full := CommHopfAlgCat.Hom.forall_mapPointsFunctor_app_injective_iff_kernelHopfIdeal_eq_augmentation)}`forall_mapPointsFunctor_app_injective_iff_kernelHopfIdeal_eq_augmentation`:
+  the three characterizations of trivial kernel.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.
 -/
 
 public section
@@ -118,7 +125,7 @@ theorem epi_of_epi_ofHom (f : H ⟶ K) [Epi (CommRingCat.ofHom f.hom.toAlgHom.to
 
 /-- A monomorphism of affine groups has trivial scheme-theoretic kernel: the kernel Hopf ideal of
 an epimorphism of commutative Hopf algebras is the augmentation ideal. Both the quotient by the
-kernel Hopf ideal and the trivial morphism restrict along `f` to the trivial morphism. -/
+kernel Hopf ideal and the trivial morphism restrict along {lean}`f` to the trivial morphism. -/
 theorem kernelHopfIdeal_eq_augmentation_of_epi (f : H ⟶ K) [Epi f] :
     kernelHopfIdeal f = HopfIdeal.augmentation R K := by
   apply le_antisymm (HopfIdeal.le_augmentation (R := R) K (kernelHopfIdeal f)) fun x hx ↦ ?_

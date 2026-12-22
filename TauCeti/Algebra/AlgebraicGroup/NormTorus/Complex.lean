@@ -8,22 +8,27 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.NormTorus.Basic
 public import TauCeti.RingTheory.Norm.Complex
 public import Mathlib.Analysis.Complex.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The norm torus of `ℂ/ℝ` on real points
+# The norm torus of $`\mathbb{C}/\mathbb{R}` on real points
 
-The real points of `Res_{ℂ/ℝ} 𝔾ₘ` are the units of `ℂ ⊗[ℝ] ℝ ≃ ℂ`. On them, the norm
-`TauCeti.NormTorus.norm ℝ ℂ ℝ` is the squared modulus `x + iy ↦ x² + y²`, so the real points of the
-norm-one torus of `ℂ/ℝ` are the unit circle. The norm `ℂˣ → ℝˣ` is not surjective on real points:
-its image is the group of positive reals.
+The real points of $`\operatorname{Res}_{\mathbb{C}/\mathbb{R}} \mathbb{G}_m` are the units of
+$`\mathbb{C} \otimes_{\mathbb{R}} \mathbb{R} \simeq \mathbb{C}`. On them, the norm
+{lean}`TauCeti.NormTorus.norm ℝ ℂ ℝ` is the squared modulus $`x + iy \mapsto x^2 + y^2`, so the real
+points of the norm-one torus of $`\mathbb{C}/\mathbb{R}` are the unit circle. The norm
+$`\mathbb{C}^x \to \mathbb{R}^x` is not surjective on real points: its image is the group of
+positive reals.
 
 ## Main results
 
-* `TauCeti.NormTorus.coe_norm_complex`: on real points, the norm is `Complex.normSq`.
-* `TauCeti.NormTorus.mem_normOne_complex_iff`: a real point has norm one exactly when it lies on the
-  unit circle.
-* `TauCeti.NormTorus.range_norm_complex`: the image of the norm on real points is the subgroup of
-  positive reals.
+* {forward}`TauCeti.NormTorus.coe_norm_complex`: on real points, the norm is {name}`Complex.normSq`.
+* {forward}`TauCeti.NormTorus.mem_normOne_complex_iff`: a real point has norm one exactly when it
+  lies on the unit circle.
+* {forward}`TauCeti.NormTorus.range_norm_complex`: the image of the norm on real points is the
+  subgroup of positive reals.
 -/
 
 public section
@@ -32,21 +37,24 @@ open scoped TensorProduct
 
 namespace TauCeti.NormTorus
 
-/-- On real points of `Res_{ℂ/ℝ} 𝔾ₘ`, read in `ℂ` through `ℂ ⊗[ℝ] ℝ ≃ ℂ`, the norm is the squared
-modulus. -/
+/-- On real points of $`\operatorname{Res}_{\mathbb{C}/\mathbb{R}} \mathbb{G}_m`, read in
+$`\mathbb{C}` through $`\mathbb{C} \otimes_{\mathbb{R}} \mathbb{R} \simeq \mathbb{C}`, the norm is
+the squared modulus. -/
 theorem coe_norm_complex (u : (ℂ ⊗[ℝ] ℝ)ˣ) :
     (norm ℝ ℂ ℝ u : ℝ) = Complex.normSq (Algebra.TensorProduct.rid ℝ ℝ ℂ u) := by
   rw [norm_eq_normUnits, Algebra.coe_normUnits, Units.coe_map, MonoidHom.coe_ofClass,
     Algebra.norm_complex_apply]
 
-/-- The real points of the norm-one torus of `ℂ/ℝ` are the points of the unit circle. -/
+/-- The real points of the norm-one torus of $`\mathbb{C}/\mathbb{R}` are the points of the unit
+circle. -/
 theorem mem_normOne_complex_iff {u : (ℂ ⊗[ℝ] ℝ)ˣ} :
     u ∈ normOne ℝ ℂ ℝ ↔ ‖Algebra.TensorProduct.rid ℝ ℝ ℂ u‖ = 1 := by
   rw [mem_normOne, Units.ext_iff, coe_norm_complex, Units.val_one, Complex.normSq_eq_norm_sq,
     pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero]
 
-/-- The image of the norm on real points of `Res_{ℂ/ℝ} 𝔾ₘ` is the group of positive reals; in
-particular `-1` is not a norm. -/
+/-- The image of the norm on real points of
+$`\operatorname{Res}_{\mathbb{C}/\mathbb{R}} \mathbb{G}_m` is the group of positive reals; in
+particular $`-1` is not a norm. -/
 theorem range_norm_complex : (norm ℝ ℂ ℝ).range = Units.posSubgroup ℝ := by
   -- `ℂ ⊗[ℝ] ℝ ≃ ℂ` identifies the norm with the field norm, whose image is the norm group
   rw [← normGroup_real_complex]

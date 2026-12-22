@@ -21,41 +21,45 @@ import TauCeti.Algebra.Coalgebra.Comodule.Evaluation
 import TauCeti.Algebra.Coalgebra.Subcomodule.PointSeparation
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 import TauCeti.LinearAlgebra.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The points action of a comodule, by automorphisms
 
-Over a Hopf algebra the points form a group under convolution — the points of the
-corresponding affine group scheme, when `H` is commutative — so the points action of
-a comodule (`TauCeti.Comodule.endOfPoint`,
-`TauCeti.Comodule.pointsRepresentation`) lands in the units of the endomorphism
-monoid: the action upgrades to linear automorphisms of the scalar extension via
-`Representation.asGroupHom`, with inverses provided by the group structure rather
-than by an antipode computation. For points valued in the base ring, the scalar-extension
-action transports across `R ⊗[R] V ≃ₗ[R] V` to a representation on `V` itself.
+Over a Hopf algebra the points form a group under convolution — the points of the corresponding
+affine group scheme, when $`H` is commutative — so the points action of a comodule
+({name}`TauCeti.Comodule.endOfPoint`, {name}`TauCeti.Comodule.pointsRepresentation`) lands in the
+units of the endomorphism monoid: the action upgrades to linear automorphisms of the scalar
+extension via {name}`Representation.asGroupHom`, with inverses provided by the group structure
+rather than by an antipode computation. For points valued in the base ring, the scalar-extension
+action transports across the $`R`-linear equivalence $`R \otimes_R V \simeq V` to a representation
+on $`V` itself.
 
 ## Main declarations
 
-* `TauCeti.Comodule.pointsAction`: the action of the group of points by linear
-  automorphisms of `A ⊗[R] V`.
-* `TauCeti.Comodule.pointsAction_corestrict`: compatibility of point actions with
+* {forward}`TauCeti.Comodule.pointsAction`: the action of the group of points by linear
+  automorphisms of $`A \otimes_{R} V`.
+* {forward}`TauCeti.Comodule.pointsAction_corestrict`: compatibility of point actions with
   corestriction and precomposition, also provided for bundled finite comodules by
-  `TauCeti.Comodule.pointsAction_corestrict_obj`.
-* `TauCeti.Comodule.basePointsRepresentation` and
-  `TauCeti.Comodule.basePointsRepresentation_apply_eq_tensorComponent`: the action of base-valued
-  points on the original comodule, computed by contracting the coefficient leg of the coaction.
-* `TauCeti.Comodule.basePointsRepresentation_apply_of_mem_weightSpace`: base-valued points act on
-  a weight vector through the value of the point on its weight.
-* `TauCeti.Comodule.coact_eq_tmul_one_iff_forall_pointsAction_tmul_eq`: geometric fixed-vector
-  detection in terms of the convolution-group action.
-* `TauCeti.Comodule.coact_eq_tmul_one_iff_forall_basePointsRepresentation_eq`: base-valued points
-  detect fixed vectors over an algebraically closed base field.
-* `TauCeti.Subcomodule.ofBasePointsStable`: over an algebraically closed field, a subspace stable
-  under every base-valued point, as a subcomodule.
-* `Submodule.exists_mem_groupLikeWeightSpace_of_basePointsRepresentation_stable` and
-  `TauCeti.Comodule.hasNonzeroWeightVector_of_basePointsRepresentation_stable`: a nonzero vector
-  spanning a point-stable line is a weight vector.
-* `TauCeti.Comodule.iSup_groupLikeWeightSpace_eq_top_of_isSemisimple`: a finite-dimensional
+  {forward}`TauCeti.Comodule.pointsAction_corestrict_obj`.
+* {forward}`TauCeti.Comodule.basePointsRepresentation` and
+  {forward}`TauCeti.Comodule.basePointsRepresentation_apply_eq_tensorComponent`: the action of
+  base-valued points on the original comodule, computed by contracting the coefficient leg of the
+  coaction.
+* {forward}`TauCeti.Comodule.basePointsRepresentation_apply_of_mem_weightSpace`: base-valued points
+  act on a weight vector through the value of the point on its weight.
+* {forward}`TauCeti.Comodule.coact_eq_tmul_one_iff_forall_pointsAction_tmul_eq`: geometric
+  fixed-vector detection in terms of the convolution-group action.
+* {forward}`TauCeti.Comodule.coact_eq_tmul_one_iff_forall_basePointsRepresentation_eq`: base-valued
+  points detect fixed vectors over an algebraically closed base field.
+* {forward}`TauCeti.Subcomodule.ofBasePointsStable`: over an algebraically closed field, a subspace
+  stable under every base-valued point, as a subcomodule.
+* {forward}`Submodule.exists_mem_groupLikeWeightSpace_of_basePointsRepresentation_stable` and
+  {forward}`TauCeti.Comodule.hasNonzeroWeightVector_of_basePointsRepresentation_stable`: a nonzero
+  vector spanning a point-stable line is a weight vector.
+* {forward}`TauCeti.Comodule.iSup_groupLikeWeightSpace_eq_top_of_isSemisimple`: a finite-dimensional
   comodule on which the base-valued points act by commuting semisimple operators is spanned by
   its weight spaces.
 -/
@@ -103,8 +107,8 @@ variable [CommSemiring R] [Semiring H] [HopfAlgebra R H]
 
 /-- The representation of the group of base-valued points on the original comodule.
 
-`pointsRepresentation` acts on `R ⊗[R] M`; this is its transport across the canonical
-equivalence `R ⊗[R] M ≃ₗ[R] M`. -/
+{name}`pointsRepresentation` acts on $`R \otimes_{R} M`; this is its transport across the canonical
+equivalence {lean}`R ⊗[R] M ≃ₗ[R] M`. -/
 noncomputable def basePointsRepresentation
     (M : Type w) [AddCommMonoid M] [Module R M] [Comodule R H M] :=
   (TensorProduct.lid R M).conjRingEquiv.toMonoidHom.comp
@@ -112,7 +116,7 @@ noncomputable def basePointsRepresentation
 
 variable {M : Type w} [AddCommMonoid M] [Module R M] [Comodule R H M]
 
-/-- A base-valued point acts on `m` by contracting the coefficient leg of its coaction. -/
+/-- A base-valued point acts on {lean}`m` by contracting the coefficient leg of its coaction. -/
 theorem basePointsRepresentation_apply (g : WithConv (H →ₐ[R] R)) (m : M) :
     basePointsRepresentation (H := H) M g m =
       TensorProduct.lid R M (endOfPoint M g.ofConv (1 ⊗ₜ[R] m)) := by
@@ -122,8 +126,8 @@ theorem basePointsRepresentation_apply (g : WithConv (H →ₐ[R] R)) (m : M) :
   rw [LinearEquiv.conj_apply_apply, pointsRepresentation_apply]
   simp
 
-/-- A base-valued point acts on `m` by contracting the right factor of `coact m` via
-`LinearMap.tensorComponent`. -/
+/-- A base-valued point acts on {lean}`m` by contracting the right factor of
+$`\operatorname{coact}(m)` via {name}`LinearMap.tensorComponent`. -/
 theorem basePointsRepresentation_apply_eq_tensorComponent
     (g : WithConv (H →ₐ[R] R)) (m : M) :
     basePointsRepresentation (H := H) M g m =
@@ -150,7 +154,8 @@ theorem isUnimodular_basePointsRepresentation_iff
       (Representation.asGroupHom
         (basePointsRepresentation (R := R) (H := H) M) g)).isUnimodular_apply_iff (m := m)
 
-/-- A base-valued point acts on a vector of group-like weight `c` by the scalar `g c`. -/
+/-- A base-valued point acts on a vector of group-like weight {lean}`c` by the scalar {lean}`g c`.
+-/
 theorem basePointsRepresentation_apply_of_mem_weightSpace (g : WithConv (H →ₐ[R] R))
     {c : _root_.GroupLike R H} {m : M} (hm : m ∈ _root_.GroupLike.weightSpace (M := M) c) :
     basePointsRepresentation (H := H) M g m = g.ofConv c • m := by
@@ -404,8 +409,8 @@ theorem pointsAction_corestrict (φ : H₁ →ₐc[R] H₂)
           exact (pointsAction_toLinearMap V
             (toConv (g.ofConv.comp (φ : H₁ →ₐ[R] H₂)))).symm)
 
-/-- Simp-normal form of `pointsAction_corestrict`, with the precomposed point written
-after normalization by `BialgHom.mapDomain_apply`. -/
+/-- Simp-normal form of {name}`pointsAction_corestrict`, with the precomposed point written
+after normalization by {name}`BialgHom.mapDomain_apply`. -/
 @[simp]
 theorem pointsAction_corestrict_toConv_comp (φ : H₁ →ₐc[R] H₂)
     (g : WithConv (H₂ →ₐ[R] A)) :
@@ -414,7 +419,7 @@ theorem pointsAction_corestrict_toConv_comp (φ : H₁ →ₐc[R] H₂)
       pointsAction V (toConv (g.ofConv.comp (φ : H₁ →ₐ[R] H₂))) := by
   simpa only [BialgHom.mapDomain_apply] using pointsAction_corestrict φ g
 
-/-- Bundled finite-comodule form of `pointsAction_corestrict`. This avoids exposing the
+/-- Bundled finite-comodule form of {name}`pointsAction_corestrict`. This avoids exposing the
 definitionally equal comodule instance carried by the corestricted object to callers. -/
 theorem pointsAction_corestrict_obj (φ : H₁ →ₐc[R] H₂)
     (M : FGComoduleCat.{u, v, y} R H₁) (g : WithConv (H₂ →ₐ[R] A)) :
@@ -426,8 +431,8 @@ theorem pointsAction_corestrict_obj (φ : H₁ →ₐc[R] H₂)
     pointsAction M g) = pointsAction M (BialgHom.mapDomain φ g)
   exact pointsAction_corestrict φ g
 
-/-- Simp-normal form of `pointsAction_corestrict_obj`, with the precomposed point written
-after normalization by `BialgHom.mapDomain_apply`. -/
+/-- Simp-normal form of {name}`pointsAction_corestrict_obj`, with the precomposed point written
+after normalization by {name}`BialgHom.mapDomain_apply`. -/
 -- Prefer this bundled normal form before `corestrict_obj_coe` exposes the carrier.
 @[simp↓ high]
 theorem pointsAction_corestrict_obj_toConv_comp (φ : H₁ →ₐc[R] H₂)

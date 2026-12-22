@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.OfEquivalence
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Equivalence
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Rigid
 
+set_option doc.verso true
+
 /-!
 # The monoidal point-representation--comodule equivalence
 
@@ -22,19 +24,19 @@ over a field rigidity transports back along the monoidal equivalence.
 
 ## Main declarations
 
-* `MonoidalCategory (TauCeti.FGPointRepresentationCat R H)`: the monoidal category of finite
-  natural point representations.
-* `TauCeti.fgPointRepresentationCategoryEquivalence`: now a monoidal equivalence with finite
+* {name}`CategoryTheory.MonoidalCategory` on {forward}`TauCeti.FGPointRepresentationCat` for $`R`
+  and $`H`: the monoidal category of finite natural point representations.
+* {name}`TauCeti.fgPointRepresentationCategoryEquivalence`: now a monoidal equivalence with finite
   comodules.
-* `SymmetricCategory (TauCeti.FGPointRepresentationCat R H)`: the symmetry that exchanges tensor
-  factors.
-* `RigidCategory (TauCeti.FGPointRepresentationCat k H)`: the rigid category of
-  finite-dimensional point representations over a field.
+* {name}`CategoryTheory.SymmetricCategory` on {forward}`TauCeti.FGPointRepresentationCat` for $`R`
+  and $`H`: the symmetry that exchanges tensor factors.
+* {name}`CategoryTheory.RigidCategory` on {forward}`TauCeti.FGPointRepresentationCat` for $`k` and
+  $`H`: the rigid category of finite-dimensional point representations over a field.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter VIII, §§2, 4, and 6.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4(a), Remark 4.1 and Proposition 9.44.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter VIII, §§2, 4, and 6.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4(a), Remark 4.1 and Proposition 9.44.
 -/
 
 public section

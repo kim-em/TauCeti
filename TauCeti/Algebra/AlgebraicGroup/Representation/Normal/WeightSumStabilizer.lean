@@ -8,27 +8,31 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ExteriorStabilizer.Character
 import Mathlib.RingTheory.FiniteType
 
+set_option doc.verso true
+
 /-!
 # A Chevalley line in the weight-sum representation
 
-Let `N` be a normal closed subgroup of a reduced affine group of finite type over an
-algebraically closed field. Chevalley's theorem realizes `N` as the stabilizer of a line
-in a finite-dimensional representation. That line lies in one character space of `N`,
+Let $`N` be a normal closed subgroup of a reduced affine group of finite type over an
+algebraically closed field. Chevalley's theorem realizes $`N` as the stabilizer of a line
+in a finite-dimensional representation. That line lies in one character space of $`N`,
 hence in the subrepresentation spanned by all its character spaces. Restricting to this
 subrepresentation preserves the line and its stabilizer over every commutative value
 algebra, including nonreduced ones.
 
-The resulting representation is spanned by its `N`-weight spaces and contains a line
-whose stabilizer is exactly `N`. These are the inputs to the construction of a
-representation with kernel `N`, by conjugation on block-diagonal endomorphisms.
+The resulting representation is spanned by its $`N`-weight spaces and contains a line
+whose stabilizer is exactly $`N`. These are the inputs to the construction of a
+representation with kernel $`N`, by conjugation on block-diagonal endomorphisms.
 
-The construction uses `HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`
-and `HopfIdeal.IsNormal.iSupWeightSpaceSubcomodule`.
+The construction uses
+{name (full := TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer)}`HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`
+and
+{name (full := TauCeti.HopfIdeal.IsNormal.iSupWeightSpaceSubcomodule)}`HopfIdeal.IsNormal.iSupWeightSpaceSubcomodule`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §11.5.
-* A. Borel, *Linear Algebraic Groups*, §5.5.
+* J. E. Humphreys, _Linear Algebraic Groups_, §11.5.
+* A. Borel, _Linear Algebraic Groups_, §5.5.
 -/
 
 public section

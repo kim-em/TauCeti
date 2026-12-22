@@ -11,6 +11,9 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Image
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Smooth
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Unipotent
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of reductive affine groups
@@ -26,13 +29,13 @@ retains normality and is valid in every characteristic.
 
 ## Main declaration
 
-* `TauCeti.reductiveCommHopfAlgProperty.tensorProduct`: direct products of reductive finite-type
-  affine groups are reductive.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.tensorProduct`: direct products of reductive
+  finite-type affine groups are reductive.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 19.b.
-* T. A. Springer, *Linear Algebraic Groups*, Chapter 8.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 19.b.
+* T. A. Springer, _Linear Algebraic Groups_, Chapter 8.
 -/
 
 public section
@@ -111,7 +114,7 @@ private theorem ker_projection_eq_augmentation
     himageSmoothUnipotent
   exact h
 
-/-- **A direct product of reductive finite-type affine groups is reductive.** -/
+/-- *A direct product of reductive finite-type affine groups is reductive.* -/
 theorem tensorProduct (H K : FiniteTypeCommHopfAlgCat.{u, u} k)
     (hH : reductiveCommHopfAlgProperty k H)
     (hK : reductiveCommHopfAlgProperty k K) :

@@ -12,47 +12,52 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Basic
 import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
 import TauCeti.LinearAlgebra.TensorProduct.Intersection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of the kernel of a short exact sequence
 
-Let `1 → N → G → Q → 1` be a short exact sequence of affine groups over a field `k`, given on
-coordinate Hopf algebras by `p : O(Q) → O(G)` and `i : O(G) → O(N)`
-(`TauCeti.CommHopfAlgCat.IsShortExact`). For a representation `M` of `G`, with coaction `ρ`, this
-file shows that the vectors fixed by `N`, those with `(id ⊗ i) (ρ m) = m ⊗ 1`, form a
-subrepresentation `M^N` of `G` on which `G` acts through `Q`.
+Let $`1 \to N \to G \to Q \to 1` be a short exact sequence of affine groups over a field $`k`, given
+on coordinate Hopf algebras by $`p : O(Q) \to O(G)` and $`i : O(G) \to O(N)`
+({name}`TauCeti.CommHopfAlgCat.IsShortExact`). For a representation $`M` of $`G`, with coaction
+$`\rho`, this file shows that the vectors fixed by $`N`, those with
+$`(id \otimes i) (\rho m) = m \otimes 1`, form a subrepresentation $`M^N` of $`G` on which $`G` acts
+through $`Q`.
 
 Two coassociativity computations show:
 
-* the coaction of an `N`-fixed vector has coefficients in the coinvariants `O(G)^N`, which the
-  short exact sequence identifies with `p (O(Q))`
-  (`TauCeti.CommHopfAlgCat.IsShortExact.coinvariants_eq_range`);
-* a vector whose coaction has coefficients in `p (O(Q))` has its coaction in `M^N ⊗ O(G)`,
-  since `i ∘ p` is the trivial homomorphism.
+* the coaction of an $`N`-fixed vector has coefficients in the coinvariants $`O(G)^N`, which the
+  short exact sequence identifies with $`p(O(Q))`
+  ({name}`TauCeti.CommHopfAlgCat.IsShortExact.coinvariants_eq_range`);
+* a vector whose coaction has coefficients in $`p(O(Q))` has its coaction in $`M^N \otimes O(G)`,
+  since $`i \circ p` is the trivial homomorphism.
 
-Over a field the two conditions together place `ρ (M^N)` in `M^N ⊗ p (O(Q))`, so `M^N` is a
-subcomodule whose coaction descends along the injective coalgebra map `p`
-(`CoalgHom.existsUnique_comoduleFactor_iff`).
+Over a field the two conditions together place $`\rho (M^N)` in $`M^N \otimes p (O(Q))`, so $`M^N`
+is a subcomodule whose coaction descends along the injective coalgebra map $`p`
+({name}`CoalgHom.existsUnique_comoduleFactor_iff`).
 
-No smoothness, reducedness or finite type is assumed; in particular `M^N` is built here from the
-short exact sequence alone, whereas `TauCeti.HopfIdeal.IsNormal.weightSpaceOneSubcomodule`
-constructs the invariants of a normal subgroup for reduced finite-type groups over an
-algebraically closed field.
+No smoothness, reducedness or finite type is assumed; in particular $`M^N` is built here from the
+short exact sequence alone, whereas
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Representation.Normal.Invariants")}`TauCeti.HopfIdeal.IsNormal.weightSpaceOneSubcomodule`
+constructs the invariants of a normal subgroup for reduced finite-type groups over an algebraically
+closed field.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.IsShortExact.fixedSubcomodule`: the vectors fixed by `N`, as a
-  subrepresentation of `G`.
-* `TauCeti.CommHopfAlgCat.IsShortExact.mem_fixedSubcomodule_iff`: membership is the fixed-vector
-  condition `(id ⊗ i) (ρ m) = m ⊗ 1`.
-* `TauCeti.CommHopfAlgCat.IsShortExact.mem_fixedSubcomodule_iff_mem_corestrict`: these are the
-  vectors of `TauCeti.Comodule.fixedSubcomodule` for the coaction corestricted along `i`.
-* `TauCeti.CommHopfAlgCat.IsShortExact.existsUnique_comoduleFactor`: the coaction on the vectors
-  fixed by `N` descends uniquely along `p` to a representation of `Q`.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.fixedSubcomodule`: the vectors fixed by $`N`, as a
+  subrepresentation of $`G`.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.mem_fixedSubcomodule_iff`: membership is the
+  fixed-vector condition $`(id \otimes i) (\rho m) = m \otimes 1`.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.mem_fixedSubcomodule_iff_mem_corestrict`: these are
+  the vectors of {name}`TauCeti.Comodule.fixedSubcomodule` for the coaction corestricted along $`i`.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.existsUnique_comoduleFactor`: the coaction on the
+  vectors fixed by $`N` descends uniquely along $`p` to a representation of $`Q`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), proof of Corollary 14.7, p. 282.
+* J. S. Milne, _Algebraic Groups_ (2017), proof of Corollary 14.7, p. 282.
 -/
 
 public section
@@ -73,24 +78,24 @@ section Computations
 
 variable (i : G ⟶ N) {M : Type w} [AddCommGroup M] [Module k M] [Comodule k G M]
 
-/-- The defect `m ↦ (id ⊗ i) (ρ m) - m ⊗ 1` of being fixed by the subgroup `i`; its kernel
-consists of the vectors fixed by that subgroup. -/
+/-- The defect $`m \mapsto (id \otimes i) (\rho m) - m \otimes 1` of being fixed by the subgroup
+{lean}`i`; its kernel consists of the vectors fixed by that subgroup. -/
 private noncomputable def subgroupFixedDefect : M →ₗ[k] M ⊗[k] N :=
   (i.hom : G →ₗ[k] N).lTensor M ∘ₗ coact (R := k) (C := G) (M := M) -
     (TensorProduct.mk k M N).flip 1
 
-/-- The defect `h ↦ (id ⊗ i) (Δ h) - h ⊗ 1` of being invariant under right translation by the
-subgroup `i`. -/
+/-- The defect $`h \mapsto (id \otimes i) (\Delta h) - h \otimes 1` of being invariant under right
+translation by the subgroup {lean}`i`. -/
 private noncomputable def rightTranslationDefect : G →ₗ[k] G ⊗[k] N :=
   (i.hom : G →ₗ[k] N).lTensor G ∘ₗ Coalgebra.comul - (TensorProduct.mk k G N).flip 1
 
-/-- The defect `h ↦ (i ⊗ id) (Δ h) - 1 ⊗ h` of being invariant under left translation by the
-subgroup `i`. -/
+/-- The defect $`h \mapsto (i \otimes id) (\Delta h) - 1 \otimes h` of being invariant under left
+translation by the subgroup {lean}`i`. -/
 private noncomputable def leftTranslationDefect : G →ₗ[k] N ⊗[k] G :=
   (i.hom : G →ₗ[k] N).rTensor G ∘ₗ Coalgebra.comul - TensorProduct.mk k N G 1
 
 /-- Coassociativity relates the two right defects: applying the coefficientwise right defect to
-`ρ m` is applying `ρ` to the subgroup defect of `m`. -/
+$`\rho m` is applying $`\rho` to the subgroup defect of {lean}`m`. -/
 private theorem lTensor_rightTranslationDefect_coact (m : M) :
     (rightTranslationDefect i).lTensor M (coact (R := k) (C := G) m) =
       TensorProduct.assoc k M G N
@@ -119,7 +124,7 @@ private theorem lTensor_rightTranslationDefect_coact (m : M) :
     TensorProduct.mk_apply, map_sub, LinearMap.rTensor_tmul, hcomm, hassoc, coassoc_apply, hone]
 
 /-- Coassociativity relates the subgroup defect to the left defect: applying the subgroup defect
-coefficientwise to `ρ m` is applying the left defect to the coefficients of `ρ m`. -/
+coefficientwise to $`\rho m` is applying the left defect to the coefficients of $`\rho m`. -/
 private theorem rTensor_subgroupFixedDefect_coact (m : M) :
     (subgroupFixedDefect i).rTensor G (coact (R := k) (C := G) m) =
       (TensorProduct.assoc k M N G).symm
@@ -145,8 +150,8 @@ namespace CommHopfAlgCat.IsShortExact
 
 variable {p : Q ⟶ G} {i : G ⟶ N}
 
-/-- In a short exact sequence the functions on `G` invariant under right translation by `N` are
-exactly those pulled back from `Q`. -/
+/-- In a short exact sequence the functions on {lean}`G` invariant under right translation by
+{lean}`N` are exactly those pulled back from {lean}`Q`. -/
 private theorem ker_rightTranslationDefect (h : IsShortExact p i) :
     LinearMap.ker (rightTranslationDefect i) = LinearMap.range (p.hom : Q →ₗ[k] G) := by
   ext x
@@ -166,7 +171,7 @@ private theorem ker_rightTranslationDefect (h : IsShortExact p i) :
   simp
 
 /-- The composite of the subgroup inclusion and the quotient map kills the left defect: the
-functions pulled back from `Q` are invariant under left translation by `N`. -/
+functions pulled back from {lean}`Q` are invariant under left translation by {lean}`N`. -/
 private theorem leftTranslationDefect_comp (h : IsShortExact p i) :
     leftTranslationDefect i ∘ₗ (p.hom : Q →ₗ[k] G) = 0 := by
   have hpi (q : Q) : i.hom (p.hom q) = algebraMap k N (Coalgebra.counit (R := k) q) := by
@@ -189,7 +194,7 @@ private theorem leftTranslationDefect_comp (h : IsShortExact p i) :
 
 variable {M : Type w} [AddCommGroup M] [Module k M] [Comodule k G M]
 
-/-- The coaction of a vector fixed by `N` lies in `M^N ⊗ p (O(Q))`. -/
+/-- The coaction of a vector fixed by {lean}`N` lies in $`M^N \otimes p (O(Q))`. -/
 private theorem coact_mem_range_map_of_mem_ker (h : IsShortExact p i) {m : M}
     (hm : m ∈ LinearMap.ker (subgroupFixedDefect (M := M) i)) :
     coact (R := k) (C := G) m ∈ LinearMap.range (TensorProduct.map
@@ -216,16 +221,18 @@ private theorem coact_mem_range_map_of_mem_ker (h : IsShortExact p i) {m : M}
   exact ⟨hA, hB⟩
 
 variable (M) in
-/-- The vectors of a representation `M` of `G` fixed by the kernel `N` of a short exact sequence,
-those with `(id ⊗ i) (ρ m) = m ⊗ 1`, form a subrepresentation of `G`.
+/-- The vectors of a representation {lean}`M` of {lean}`G` fixed by the kernel {lean}`N` of a short
+exact sequence, those with $`(id \otimes i) (\rho m) = m \otimes 1`, form a subrepresentation of
+{lean}`G`.
 
-As a set these are the vectors of `TauCeti.Comodule.fixedSubcomodule` for the coaction of `N`
-corestricted along `i`; the content here is that they are stable under the coaction of `G`. -/
+As a set these are the vectors of {name}`TauCeti.Comodule.fixedSubcomodule` for the coaction of
+{lean}`N` corestricted along {lean}`i`; the content here is that they are stable under the coaction
+of {lean}`G`. -/
 noncomputable def fixedSubcomodule (h : IsShortExact p i) : Subcomodule k G M :=
   .ofSubmodule (LinearMap.ker (subgroupFixedDefect (M := M) i)) fun _ hm ↦
     TensorProduct.range_map_mono le_rfl (by simp) (h.coact_mem_range_map_of_mem_ker hm)
 
-/-- A vector lies in `h.fixedSubcomodule M` exactly when it is fixed by `N`. -/
+/-- A vector lies in {lean}`h.fixedSubcomodule M` exactly when it is fixed by {lean}`N`. -/
 @[simp]
 theorem mem_fixedSubcomodule_iff (h : IsShortExact p i) {m : M} :
     m ∈ h.fixedSubcomodule M ↔
@@ -234,8 +241,9 @@ theorem mem_fixedSubcomodule_iff (h : IsShortExact p i) {m : M} :
     LinearMap.sub_apply, sub_eq_zero, LinearMap.comp_apply, LinearMap.flip_apply,
     TensorProduct.mk_apply]
 
-/-- The vectors of `h.fixedSubcomodule M` are those of `TauCeti.Comodule.fixedSubcomodule` for
-the coaction of `N` corestricted along `i`. -/
+/-- The vectors of {lean}`h.fixedSubcomodule M` are those of
+{name}`TauCeti.Comodule.fixedSubcomodule` for the coaction of {lean}`N` corestricted along
+{lean}`i`. -/
 theorem mem_fixedSubcomodule_iff_mem_corestrict (h : IsShortExact p i) {m : M} :
     m ∈ h.fixedSubcomodule M ↔
       letI : Comodule k N M := Corestrict i.hom.toCoalgHom
@@ -245,7 +253,8 @@ theorem mem_fixedSubcomodule_iff_mem_corestrict (h : IsShortExact p i) {m : M} :
     ← LinearMap.lTensor_def,
     show i.hom.toCoalgHom.toLinearMap = i.hom from LinearMap.ext fun _ ↦ by simp]
 
-/-- `G` acts on the vectors fixed by `N` through `Q`: their coaction lands in `M^N ⊗ p (O(Q))`. -/
+/-- {lean}`G` acts on the vectors fixed by {lean}`N` through {lean}`Q`: their coaction lands in
+$`M^N \otimes p (O(Q))`. -/
 theorem coact_mem_range_lTensor (h : IsShortExact p i) (x : h.fixedSubcomodule M) :
     coact (R := k) (C := G) x ∈
       LinearMap.range ((p.hom : Q →ₗ[k] G).lTensor (h.fixedSubcomodule M)) := by
@@ -257,8 +266,8 @@ theorem coact_mem_range_lTensor (h : IsShortExact p i) (x : h.fixedSubcomodule M
   exact LinearMap.congr_fun (LinearMap.rTensor_comp_lTensor
     (f := SMulMemClass.subtype (h.fixedSubcomodule M)) (g := (p.hom : Q →ₗ[k] G))) y
 
-/-- The vectors fixed by `N` form a representation of `Q`: the coaction of
-`h.fixedSubcomodule M` descends uniquely along `p`. -/
+/-- The vectors fixed by {lean}`N` form a representation of {lean}`Q`: the coaction of
+{lean}`h.fixedSubcomodule M` descends uniquely along {lean}`p`. -/
 theorem existsUnique_comoduleFactor (h : IsShortExact p i) :
     ∃! σ : Comodule k Q (h.fixedSubcomodule M),
       p.hom.toCoalgHom.toLinearMap.lTensor (h.fixedSubcomodule M) ∘ₗ σ.coact =

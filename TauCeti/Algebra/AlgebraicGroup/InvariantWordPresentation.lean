@@ -12,16 +12,21 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.GroupTheory.FreeGroup.Basic
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant functions and word relations
 
-Let `N` be a group functor on commutative `k`-algebras with an action of an abstract group `Q`, and
-let `q : Γ →* Q` be a homomorphism of groups. This file presents a commutative `k`-algebra by
-generators and relations. A generator is a tuple `γ : Fin n → Γ` with a natural function `f` on
-`n`-tuples in `N ⋊ Q` that is invariant under simultaneous conjugation by `N`. The relations say
-that a generator is a `k`-algebra homomorphism in `f`, and that substitution of words in the
-tuple agrees with substitution in the function, on the component of `(N ⋊ Q)ⁿ` given by `q ∘ γ`.
+Let $`N` be a group functor on commutative $`k`-algebras with an action of an abstract group $`Q`,
+and let $`q` from $`\Gamma` to $`Q` be a homomorphism of groups. This file presents a commutative
+$`k`-algebra by generators and relations. A generator is a tuple
+$`\gamma : \operatorname{Fin}(n) \to \Gamma` with a natural function $`f` on $`n`-tuples in
+$`N \rtimes Q` that is invariant under simultaneous conjugation by $`N`. The relations say that a
+generator is a $`k`-algebra homomorphism in $`f`, and that substitution of words in the tuple agrees
+with substitution in the function, on the component of $`(N \rtimes Q)^n` given by
+$`q \circ \gamma`.
 
 This is a presentation by invariant functions on points. It is meant to model the algebra of
 excursion operators of V. Lafforgue that Fargues and Scholze use. This file does not prove the
@@ -30,26 +35,29 @@ homomorphisms on invariant functions.
 
 ## Main results
 
-* `TauCeti.InvariantWordAlgebra.points`: the functor of points of the semidirect product.
-* `TauCeti.InvariantWordAlgebra.invariants`: the algebra of natural invariant functions.
-* `TauCeti.InvariantWordAlgebra.mem_invariants`: the two conditions on an invariant function.
-* `TauCeti.InvariantWordAlgebra`: the presented quotient algebra, with its `CommRing` and
-  `Algebra k` instances.
-* `TauCeti.InvariantWordAlgebra.ι`: the algebra homomorphism at a tuple.
-* `TauCeti.InvariantWordAlgebra.ι_freeGroupLift_comp_eq`: compatibility with word substitution.
-* `TauCeti.InvariantWordAlgebra.ι_comp_eq`: compatibility with reindexing.
-* `TauCeti.InvariantWordAlgebra.reindex` and `TauCeti.InvariantWordAlgebra.ι_reindex`: the pullback
-  of invariant functions along a reindexing as a homomorphism of algebras, and its class.
-* `TauCeti.InvariantWordAlgebra.lift`: the homomorphism induced by a compatible family.
-* `TauCeti.InvariantWordAlgebra.lift_ι` and `TauCeti.InvariantWordAlgebra.lift_comp_ι`: its value on
-  generator classes.
-* `TauCeti.InvariantWordAlgebra.hom_ext`: uniqueness of maps given their generator values.
+* {forward}`TauCeti.InvariantWordAlgebra.points`: the functor of points of the semidirect product.
+* {forward}`TauCeti.InvariantWordAlgebra.invariants`: the algebra of natural invariant functions.
+* {forward}`TauCeti.InvariantWordAlgebra.mem_invariants`: the two conditions on an invariant
+  function.
+* {forward}`TauCeti.InvariantWordAlgebra`: the presented quotient algebra, with its {name}`CommRing`
+  and {forward_lean}`Algebra k` instances.
+* {forward}`TauCeti.InvariantWordAlgebra.ι`: the algebra homomorphism at a tuple.
+* {forward}`TauCeti.InvariantWordAlgebra.ι_freeGroupLift_comp_eq`: compatibility with word
+  substitution.
+* {forward}`TauCeti.InvariantWordAlgebra.ι_comp_eq`: compatibility with reindexing.
+* {forward}`TauCeti.InvariantWordAlgebra.reindex` and
+  {forward}`TauCeti.InvariantWordAlgebra.ι_reindex`: the pullback of invariant functions along a
+  reindexing as a homomorphism of algebras, and its class.
+* {forward}`TauCeti.InvariantWordAlgebra.lift`: the homomorphism induced by a compatible family.
+* {forward}`TauCeti.InvariantWordAlgebra.lift_ι` and
+  {forward}`TauCeti.InvariantWordAlgebra.lift_comp_ι`: its value on generator classes.
+* {forward}`TauCeti.InvariantWordAlgebra.hom_ext`: uniqueness of maps given their generator values.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459, Section VIII.3 and Definition VIII.3.4.
-* V. Lafforgue, *Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale*,
+* V. Lafforgue, _Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale_,
   J. Amer. Math. Soc. 31 (2018), 719-891.
 -/
 
@@ -71,12 +79,12 @@ variable (hφ : ∀ ⦃R T : CommAlgCat.{a} k⦄ (a : R ⟶ T) (q : Q) (n : N.ob
 
 namespace InvariantWordAlgebra
 
-/-- The functor of points of the semidirect product of `N` by the constant group `Q`. -/
+/-- The functor of points of the semidirect product of {lean}`N` by the constant group {lean}`Q`. -/
 abbrev points : CommAlgCat.{a} k ⥤ GrpCat.{max b v} :=
   GrpCat.semidirectProductFunctor N
     ((Functor.const (CommAlgCat.{a} k)).obj (GrpCat.of Q)) φ fun _ _ a q n ↦ hφ a q n
 
-/-- Natural functions on tuples invariant under simultaneous conjugation by points of `N`. -/
+/-- Natural functions on tuples invariant under simultaneous conjugation by points of {lean}`N`. -/
 def invariants (n : ℕ) :
     Subalgebra k (∀ R : CommAlgCat.{a} k, (Fin n → (points N φ hφ).obj R) → R) where
   carrier := {f | (∀ {R S : CommAlgCat.{a} k} (a : R ⟶ S) x,
@@ -94,7 +102,7 @@ def invariants (n : ℕ) :
 
 variable {N φ hφ} in
 /-- A function on tuples is invariant if it is natural in the algebra and unchanged by simultaneous
-conjugation by points of `N`. -/
+conjugation by points of {lean}`N`. -/
 @[simp]
 theorem mem_invariants {n : ℕ}
     {f : ∀ R : CommAlgCat.{a} k, (Fin n → (points N φ hφ).obj R) → R} :
@@ -105,8 +113,8 @@ theorem mem_invariants {n : ℕ}
   Iff.rfl
 
 /-- The index type of the generators: a tuple in the group together with an invariant function on
-tuples of that length. It is an implementation detail of `TauCeti.InvariantWordAlgebra`. Its body is
-exposed because the compiler needs it for that definition. -/
+tuples of that length. It is an implementation detail of {forward}`TauCeti.InvariantWordAlgebra`.
+Its body is exposed because the compiler needs it for that definition. -/
 abbrev Generator (Γ : Type w) : Type _ := Σ n : ℕ, (Fin n → Γ) × invariants N φ hφ n
 
 /-- Algebra relations and word substitution relations on the prescribed quotient component. -/
@@ -124,16 +132,17 @@ private inductive Relation (q : Γ →* Q) : MvPolynomial (Generator N φ hφ Γ
       Relation q (X ⟨m, FreeGroup.lift γ ∘ t, f⟩ - X ⟨n, γ, h⟩)
 
 /-- The ideal that the algebra and word substitution relations generate. It is an implementation
-detail of `TauCeti.InvariantWordAlgebra`. -/
+detail of {forward}`TauCeti.InvariantWordAlgebra`. -/
 def relIdeal (q : Γ →* Q) : Ideal (MvPolynomial (Generator N φ hφ Γ) k) :=
   Ideal.span {p | Relation N φ hφ q p}
 
 end InvariantWordAlgebra
 
 /-- The polynomial algebra modulo the algebra and word substitution relations. The definition and
-its ring and algebra structures are exposed, so that for `k = ℤ` the algebra structure agrees by
-definition with the one of a ring over `ℤ`. Use `ι`, `induction_on` and `lift` in place of the
-presentation. -/
+its ring and algebra structures are exposed, so that for $`k = \mathbb{Z}` the algebra structure
+agrees by definition with the one of a ring over $`\mathbb{Z}`. Use
+{forward (full := TauCeti.InvariantWordAlgebra.ι)}`ι`, {name}`induction_on` and
+{forward (full := TauCeti.InvariantWordAlgebra.lift)}`lift` in place of the presentation. -/
 @[expose] def InvariantWordAlgebra (q : Γ →* Q) : Type _ :=
   MvPolynomial (InvariantWordAlgebra.Generator N φ hφ Γ) k ⧸ InvariantWordAlgebra.relIdeal N φ hφ q
 
@@ -149,8 +158,9 @@ namespace InvariantWordAlgebra
 
 variable {m n : ℕ} {q : Γ →* Q}
 
-/-- The quotient map of the presentation. The type `InvariantWordAlgebra` is this quotient by
-definition. The map is private: it defines `ι` and proves the lemmas on `ι` and `lift`. -/
+/-- The quotient map of the presentation. The type {name}`InvariantWordAlgebra` is this quotient by
+definition. The map is private: it defines {forward}`ι` and proves the lemmas on {forward}`ι` and
+{forward}`lift`. -/
 private def mk (q : Γ →* Q) :
     MvPolynomial (Generator N φ hφ Γ) k →ₐ[k] InvariantWordAlgebra N φ hφ q :=
   Ideal.Quotient.mkₐ k (relIdeal N φ hφ q)
@@ -194,7 +204,7 @@ theorem ι_freeGroupLift_comp_eq (γ : Fin n → Γ) (t : Fin m → FreeGroup (F
 
 variable {N φ hφ} in
 /-- Compatible reindexing preserves generator classes. The two functions have to agree only on the
-tuples with the prescribed components in `Q`. -/
+tuples with the prescribed components in {lean}`Q`. -/
 theorem ι_comp_eq (γ : Fin n → Γ) (g : Fin m → Fin n) (f : invariants N φ hφ m)
     (h : invariants N φ hφ n)
     (pull : ∀ R (x : Fin n → (points N φ hφ).obj R), (∀ i, (x i).right = q (γ i)) →
@@ -219,14 +229,15 @@ theorem reindex_apply (g : Fin m → Fin n) (f : invariants N φ hφ m) (R : Com
     (x : Fin n → (points N φ hφ).obj R) : (reindex N φ hφ g f).val R x = f.val R (x ∘ g) :=
   (rfl)
 
-/-- The class of the pullback of `f` along `g` at `γ` is the class of `f` at `γ ∘ g`. -/
+/-- The class of the pullback of {lean}`f` along {lean}`g` at {lean}`γ` is the class of {lean}`f` at
+$`\gamma \circ g`. -/
 @[simp]
 theorem ι_reindex (γ : Fin n → Γ) (g : Fin m → Fin n) (f : invariants N φ hφ m) :
     ι N φ hφ q γ (reindex N φ hφ g f) = ι N φ hφ q (γ ∘ g) f :=
   (ι_comp_eq γ g f _ fun _ _ _ ↦ rfl).symm
 
 /-- The pullback of invariant functions along a substitution of words, as a homomorphism of
-algebras: the value at a tuple `x` is the value of the function at the words `t` in `x`. -/
+algebras: the value at a tuple $`x` is the value of the function at the words {lean}`t` in $`x`. -/
 def substitute (t : Fin m → FreeGroup (Fin n)) :
     invariants N φ hφ m →ₐ[k] invariants N φ hφ n where
   toFun f := ⟨fun R x ↦ f.val R (FreeGroup.lift x ∘ t),
@@ -247,8 +258,8 @@ theorem substitute_apply (t : Fin m → FreeGroup (Fin n)) (f : invariants N φ 
     (substitute N φ hφ t f).val R x = f.val R (FreeGroup.lift x ∘ t) :=
   (rfl)
 
-/-- The class of the pullback of `f` along the words `t` at `γ` is the class of `f` at the values
-of the words in `γ`. -/
+/-- The class of the pullback of {lean}`f` along the words {lean}`t` at {lean}`γ` is the class of
+{lean}`f` at the values of the words in {lean}`γ`. -/
 @[simp]
 theorem ι_substitute (γ : Fin n → Γ) (t : Fin m → FreeGroup (Fin n)) (f : invariants N φ hφ m) :
     ι N φ hφ q γ (substitute N φ hφ t f) = ι N φ hφ q (FreeGroup.lift γ ∘ t) f :=
@@ -262,7 +273,8 @@ theorem substitute_of_comp (g : Fin m → Fin n) :
   rw [substitute_apply, reindex_apply]
   exact congrArg (f.val R) (funext fun i ↦ FreeGroup.lift_apply_of)
 
-/-- Two classes have the form `ι γ f` and `ι γ f'` with one common tuple `γ`. -/
+/-- Two classes have the form $`\iota \gamma f` and $`\iota \gamma f'` with one common tuple
+$`\gamma`. -/
 private theorem exists_ι_eq_ι {n₁ n₂ : ℕ} (γ₁ : Fin n₁ → Γ) (γ₂ : Fin n₂ → Γ)
     (f₁ : invariants N φ hφ n₁) (f₂ : invariants N φ hφ n₂) :
     ∃ (γ : Fin (n₁ + n₂) → Γ) (f f' : invariants N φ hφ (n₁ + n₂)),
@@ -294,8 +306,8 @@ theorem exists_ι_eq (x : InvariantWordAlgebra N φ hφ q) :
     exact ⟨_, γ, f * f', by rw [map_mul, map_mul, h, h', h₁, ι_apply]⟩
 
 variable {N φ hφ} in
-/-- Induction on the elements of the presentation: a property that holds for the classes `ι γ f`
-holds for all elements. -/
+/-- Induction on the elements of the presentation: a property that holds for the classes
+$`\iota \gamma f` holds for all elements. -/
 @[elab_as_elim]
 theorem induction_on {motive : InvariantWordAlgebra N φ hφ q → Prop}
     (x : InvariantWordAlgebra N φ hφ q)
@@ -304,7 +316,7 @@ theorem induction_on {motive : InvariantWordAlgebra N φ hφ q → Prop}
   obtain ⟨_, γ, f, rfl⟩ := exists_ι_eq x
   exact ι γ f
 
-/-- The classes `ι γ f` generate the presentation as an algebra. -/
+/-- The classes $`\iota \gamma f` generate the presentation as an algebra. -/
 @[simp]
 theorem adjoin_range_ι (q : Γ →* Q) :
     Algebra.adjoin k (⋃ (n : ℕ) (γ : Fin n → Γ), Set.range (ι N φ hφ q γ)) = ⊤ := by

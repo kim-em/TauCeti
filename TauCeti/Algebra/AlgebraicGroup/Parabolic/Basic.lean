@@ -11,21 +11,24 @@ import TauCeti.Algebra.AlgebraicGroup.Borel.Conjugacy.Existence
 import TauCeti.Algebra.AlgebraicGroup.Borel.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.Borel.Existence
 import TauCeti.Algebra.AlgebraicGroup.Smooth.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic subgroups in Hopf coordinates
 
-A closed subgroup `P` of an affine group `G` of finite type over a field `k` is **parabolic** when
+A closed subgroup $`P` of an affine group $`G` of finite type over a field $`k` is *parabolic* when
 it is smooth and its base change to an algebraic closure contains a Borel subgroup of the
-geometric fibre. For smooth `G` this is the classical characterization of the smooth closed
-subgroups `P` for which `G/P` is proper, and it is the notion of parabolic `k`-subgroup used in
+geometric fibre. For smooth $`G` this is the classical characterization of the smooth closed
+subgroups $`P` for which $`G/P` is proper, and it is the notion of parabolic $`k`-subgroup used in
 the structure theory of reductive groups over arbitrary fields. Containment of a Borel subgroup
 is taken as the definition because it is stated purely in terms of closed subgroups, without a
-represented quotient `G/P`.
+represented quotient $`G/P`.
 
 Smoothness is imposed explicitly: in positive characteristic a closed subgroup scheme containing
 a Borel subgroup need not be reduced. As for Borel subgroups, Hopf ideals reverse inclusion, so
-the subgroup cut out by `I` contains the Borel subgroup cut out by `J` exactly when `I ≤ J`.
+the subgroup cut out by $`I` contains the Borel subgroup cut out by $`J` exactly when $`I \le J`.
 
 Over an algebraically closed field, conjugacy of Borel subgroups shows that every parabolic
 subgroup is conjugate to one containing a prescribed Borel subgroup. The parabolic subgroups are
@@ -33,38 +36,38 @@ therefore exactly the smooth closed subgroups having a conjugate that contains t
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsParabolicOverAlgClosed`: the parabolic-subgroup predicate over an
+* {forward}`TauCeti.HopfIdeal.IsParabolicOverAlgClosed`: the parabolic-subgroup predicate over an
   algebraically closed field.
-* `TauCeti.HopfIdeal.IsBorelOverAlgClosed.isParabolicOverAlgClosed`: Borel subgroups are
+* {forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.isParabolicOverAlgClosed`: Borel subgroups are
   parabolic.
-* `TauCeti.HopfIdeal.IsParabolicOverAlgClosed.of_le`: a smooth closed subgroup containing a
+* {forward}`TauCeti.HopfIdeal.IsParabolicOverAlgClosed.of_le`: a smooth closed subgroup containing a
   parabolic subgroup is parabolic.
-* `TauCeti.HopfIdeal.isParabolicOverAlgClosed_bot_iff`: the whole group is parabolic in itself
-  exactly when it is smooth.
-* `TauCeti.HopfIdeal.IsParabolicOverAlgClosed.comapOfIso_iff`: parabolicity is invariant under
-  an ambient Hopf-algebra isomorphism.
-* `TauCeti.HopfIdeal.isParabolicOverAlgClosed_conjugate_iff`: parabolicity is invariant under
-  conjugation by a rational point.
-* `TauCeti.HopfIdeal.IsParabolicOverAlgClosed.exists_conjugate_le` and
-  `TauCeti.HopfIdeal.isParabolicOverAlgClosed_iff_exists_conjugate_le`: every parabolic subgroup
-  has a conjugate containing a prescribed Borel subgroup, and this characterizes parabolics among
-  smooth closed subgroups.
-* `TauCeti.HopfIdeal.IsParabolic`: the parabolic-subgroup predicate over an arbitrary field,
-  tested after base change to an algebraic closure.
-* `TauCeti.HopfIdeal.isParabolic_iff`: a closed subgroup is parabolic exactly when it is smooth
-  over the base field and its base change to an algebraic closure contains a Borel subgroup.
-* `TauCeti.HopfIdeal.IsBorel.isParabolic`, `TauCeti.HopfIdeal.IsParabolic.smooth`,
-  `TauCeti.HopfIdeal.IsParabolic.exists_le_isBorelOverAlgClosed`,
-  `TauCeti.HopfIdeal.IsParabolic.of_le`, `TauCeti.HopfIdeal.isParabolic_bot_iff`,
-  `TauCeti.HopfIdeal.IsParabolic.comapOfIso_iff` and
-  `TauCeti.HopfIdeal.isParabolic_conjugate_iff`: the corresponding statements over an arbitrary
-  field.
+* {forward}`TauCeti.HopfIdeal.isParabolicOverAlgClosed_bot_iff`: the whole group is parabolic in
+  itself exactly when it is smooth.
+* {forward}`TauCeti.HopfIdeal.IsParabolicOverAlgClosed.comapOfIso_iff`: parabolicity is invariant
+  under an ambient Hopf-algebra isomorphism.
+* {forward}`TauCeti.HopfIdeal.isParabolicOverAlgClosed_conjugate_iff`: parabolicity is invariant
+  under conjugation by a rational point.
+* {forward}`TauCeti.HopfIdeal.IsParabolicOverAlgClosed.exists_conjugate_le` and
+  {forward}`TauCeti.HopfIdeal.isParabolicOverAlgClosed_iff_exists_conjugate_le`: every parabolic
+  subgroup has a conjugate containing a prescribed Borel subgroup, and this characterizes parabolics
+  among smooth closed subgroups.
+* {forward}`TauCeti.HopfIdeal.IsParabolic`: the parabolic-subgroup predicate over an arbitrary
+  field, tested after base change to an algebraic closure.
+* {forward}`TauCeti.HopfIdeal.isParabolic_iff`: a closed subgroup is parabolic exactly when it is
+  smooth over the base field and its base change to an algebraic closure contains a Borel subgroup.
+* {forward}`TauCeti.HopfIdeal.IsBorel.isParabolic`, {forward}`TauCeti.HopfIdeal.IsParabolic.smooth`,
+  {forward}`TauCeti.HopfIdeal.IsParabolic.exists_le_isBorelOverAlgClosed`,
+  {forward}`TauCeti.HopfIdeal.IsParabolic.of_le`, {forward}`TauCeti.HopfIdeal.isParabolic_bot_iff`,
+  {forward}`TauCeti.HopfIdeal.IsParabolic.comapOfIso_iff` and
+  {forward}`TauCeti.HopfIdeal.isParabolic_conjugate_iff`: the corresponding statements over an
+  arbitrary field.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §11.2.
-* J. S. Milne, *Algebraic Groups* (2017), §17.c.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.2.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §11.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §17.c.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.2.
 -/
 
 public section
@@ -75,10 +78,10 @@ namespace TauCeti.HopfIdeal
 
 universe u v
 
-/-- Over an algebraically closed field, a Hopf ideal defines a **parabolic subgroup** when its
+/-- Over an algebraically closed field, a Hopf ideal defines a *parabolic subgroup* when its
 quotient coordinate algebra is smooth and the closed subgroup it cuts out contains a Borel
-subgroup. In the contravariant Hopf-ideal order, containing the Borel subgroup cut out by `J` is
-the inequality `I ≤ J`. -/
+subgroup. In the contravariant Hopf-ideal order, containing the Borel subgroup cut out by $`J` is
+the inequality $`I \le J`. -/
 def IsParabolicOverAlgClosed (k : Type u) [Field k]
     (H : FiniteTypeCommHopfAlgCat.{u, v} k) (I : HopfIdeal k H) : Prop :=
   IsAlgClosed k ∧ smoothCommHopfAlgProperty k (FiniteTypeCommHopfAlgCat.quotient H I).obj ∧
@@ -160,8 +163,9 @@ theorem IsBorelOverAlgClosed.isParabolicOverAlgClosed {k : Type u} [Field k]
 /-- Over an algebraically closed field, the whole group is a parabolic subgroup of itself exactly
 when it is smooth. The whole group is cut out by the zero Hopf ideal.
 
-This is not a `simp` lemma: `isParabolicOverAlgClosed_iff` unfolds `IsParabolicOverAlgClosed` on
-the left-hand side, so the statement is never in `simp`-normal form. -/
+This is not a {tactic}`simp` lemma: {name}`isParabolicOverAlgClosed_iff` unfolds
+{name}`IsParabolicOverAlgClosed` on the left-hand side, so the statement is never in
+{tactic}`simp`-normal form. -/
 theorem isParabolicOverAlgClosed_bot_iff {k : Type u} [Field k]
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     IsParabolicOverAlgClosed k H ⊥ ↔ IsAlgClosed k ∧ smoothCommHopfAlgProperty k H.obj := by
@@ -193,8 +197,9 @@ theorem IsParabolicOverAlgClosed.conjugate {I : HopfIdeal k H}
 /-- The algebraically closed parabolic property is invariant under conjugation by a rational
 point.
 
-This is not a `simp` lemma: `isParabolicOverAlgClosed_iff` unfolds `IsParabolicOverAlgClosed` on
-the left-hand side, so the statement is never in `simp`-normal form. -/
+This is not a {tactic}`simp` lemma: {name}`isParabolicOverAlgClosed_iff` unfolds
+{name}`IsParabolicOverAlgClosed` on the left-hand side, so the statement is never in
+{tactic}`simp`-normal form. -/
 theorem isParabolicOverAlgClosed_conjugate_iff (I : HopfIdeal k H)
     (g : WithConv (H →ₐ[k] k)) :
     IsParabolicOverAlgClosed k (FiniteTypeCommHopfAlgCat.of k H) (I.conjugate g) ↔
@@ -211,9 +216,9 @@ section StandardParabolic
 variable {k : Type u} [Field k]
 variable {H : Type u} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
 
-/-- **Every parabolic subgroup has a conjugate containing a prescribed Borel subgroup.** Over an
-algebraically closed field, if `I` cuts out a parabolic subgroup and `J` a Borel subgroup, some
-rational point conjugates the parabolic to a subgroup containing the Borel. -/
+/-- *Every parabolic subgroup has a conjugate containing a prescribed Borel subgroup.* Over an
+algebraically closed field, if {lean}`I` cuts out a parabolic subgroup and {lean}`J` a Borel
+subgroup, some rational point conjugates the parabolic to a subgroup containing the Borel. -/
 theorem IsParabolicOverAlgClosed.exists_conjugate_le {I J : HopfIdeal k H}
     (hI : IsParabolicOverAlgClosed k (FiniteTypeCommHopfAlgCat.of k H) I)
     (hJ : IsBorelOverAlgClosed k (FiniteTypeCommHopfAlgCat.of k H) J) :
@@ -223,7 +228,7 @@ theorem IsParabolicOverAlgClosed.exists_conjugate_le {I J : HopfIdeal k H}
   obtain ⟨g, rfl⟩ := hB.exists_conjugate_eq hJ
   exact ⟨g, conjugate_mono g hIB⟩
 
-/-- **Parabolic subgroups relative to a fixed Borel subgroup.** Over an algebraically closed
+/-- *Parabolic subgroups relative to a fixed Borel subgroup.* Over an algebraically closed
 field, a closed subgroup is parabolic exactly when it is smooth and one of its conjugates by a
 rational point contains the prescribed Borel subgroup. -/
 theorem isParabolicOverAlgClosed_iff_exists_conjugate_le {I J : HopfIdeal k H}
@@ -240,11 +245,11 @@ theorem isParabolicOverAlgClosed_iff_exists_conjugate_le {I J : HopfIdeal k H}
 
 end StandardParabolic
 
-/-- A Hopf ideal defines a **parabolic subgroup** when its base change to an algebraic closure
+/-- A Hopf ideal defines a *parabolic subgroup* when its base change to an algebraic closure
 defines a smooth closed subgroup of the geometric fibre containing a Borel subgroup.
 
-The order is contravariant: `I ≤ J` says that the subgroup cut out by `I` contains the subgroup
-cut out by `J`. -/
+The order is contravariant: $`I \le J` says that the subgroup cut out by {lean}`I` contains the
+subgroup cut out by $`J`. -/
 def IsParabolic (k : Type u) [Field k] (H : _root_.CommHopfAlgCat.{v} k)
     [Algebra.FiniteType k H] (I : HopfIdeal k H) : Prop :=
   let K := AlgebraicClosure k
@@ -379,8 +384,8 @@ theorem isParabolic_iff (k : Type u) [Field k] (H : _root_.CommHopfAlgCat.{v} k)
 /-- The whole group is a parabolic subgroup of itself exactly when it is smooth. The whole group
 is cut out by the zero Hopf ideal.
 
-This is not a `simp` lemma: `isParabolic_iff` unfolds `IsParabolic` on the left-hand side, so the
-statement is never in `simp`-normal form. -/
+This is not a {tactic}`simp` lemma: {name}`isParabolic_iff` unfolds {name}`IsParabolic` on the
+left-hand side, so the statement is never in {tactic}`simp`-normal form. -/
 theorem isParabolic_bot_iff {k : Type u} [Field k] (H : _root_.CommHopfAlgCat.{u} k)
     [Algebra.FiniteType k H] :
     IsParabolic k H ⊥ ↔ smoothCommHopfAlgProperty k H := by
@@ -411,8 +416,8 @@ theorem IsParabolic.conjugate {I : HopfIdeal k H}
 
 /-- Parabolicity is invariant under conjugation by a rational point.
 
-This is not a `simp` lemma: `isParabolic_iff` unfolds `IsParabolic` on the left-hand side, so the
-statement is never in `simp`-normal form. -/
+This is not a {tactic}`simp` lemma: {name}`isParabolic_iff` unfolds {name}`IsParabolic` on the
+left-hand side, so the statement is never in {tactic}`simp`-normal form. -/
 theorem isParabolic_conjugate_iff (I : HopfIdeal k H) (g : WithConv (H →ₐ[k] k)) :
     IsParabolic k (_root_.CommHopfAlgCat.of k H) (I.conjugate g) ↔
       IsParabolic k (_root_.CommHopfAlgCat.of k H) I := by

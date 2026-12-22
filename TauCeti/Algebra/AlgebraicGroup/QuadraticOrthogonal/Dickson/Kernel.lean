@@ -11,63 +11,68 @@ public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Dickson.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Coordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special orthogonal group scheme of the split form of even rank
 
-Let `R` be a commutative ring, `n ≥ 1`, and `q_{2n}` the standard split form on `R^{2n}`
-(`TauCeti.QuadraticForm.splitForm`). The special orthogonal group scheme of a nondegenerate
-quadratic form of even rank `2n ≥ 2` is the kernel of its Dickson invariant. This file constructs
-```text
+Let $`R` be a commutative ring, $`n \ge 1`, and $`q_{2n}` the standard split form on $`R^{2n}`
+({name}`TauCeti.QuadraticForm.splitForm`). The special orthogonal group scheme of a nondegenerate
+quadratic form of even rank $`2n \ge 2` is the kernel of its Dickson invariant. This file constructs
+```
 SO(q_{2n}) = ker (D_q : O(q_{2n}) → ℤ/2ℤ)
 ```
-as the kernel closed subgroup scheme (`TauCeti.CommHopfAlgCat.kernelSpec`) of the Dickson invariant
-`TauCeti.QuadraticOrthogonal.splitDicksonMap`, a closed subgroup scheme of `O(q_{2n})`. Its points
-with values in an `R`-algebra `A` are the orthogonal automorphisms of the split even space over `A`
-with Dickson invariant `0` (`TauCeti.splitEvenDicksonKernel`), and its formation commutes with
-base change along every `R → S`. Nothing is assumed of `2`.
+as the kernel closed subgroup scheme ({name}`TauCeti.CommHopfAlgCat.kernelSpec`) of the Dickson
+invariant {name}`TauCeti.QuadraticOrthogonal.splitDicksonMap`, a closed subgroup scheme of
+$`O(q_{2n})`. Its points with values in an $`R`-algebra $`A` are the orthogonal automorphisms of the
+split even space over $`A` with Dickson invariant $`0` ({name}`TauCeti.splitEvenDicksonKernel`), and
+its formation commutes with base change along every $`R \to S`. Nothing is assumed of $`2`.
 
-Since `det = 1 - 2 D_q`, the points of `SO(q_{2n})` have determinant `1`
-(`TauCeti.splitEvenDicksonKernel_le_specialOrthogonalGroup_subgroupOf`), and when multiplication by
-`2` is injective they are exactly the points of determinant `1`
-(`TauCeti.splitEvenDicksonKernel_eq_specialOrthogonalGroup_subgroupOf`). In characteristic two
-`det` is trivial on `O(q_{2n})` but `D_q` is not: over `𝔽₂` the swap of the coordinates preserves
-`q₂ = xy` and has determinant `1` and Dickson invariant `1`.
+Since $`\det = 1 - 2 D_q`, the points of $`\operatorname{SO}(q_{2n})` have determinant $`1`
+({name}`TauCeti.splitEvenDicksonKernel_le_specialOrthogonalGroup_subgroupOf`), and when
+multiplication by $`2` is injective they are exactly the points of determinant $`1`
+({name}`TauCeti.splitEvenDicksonKernel_eq_specialOrthogonalGroup_subgroupOf`). In characteristic two
+$`\det` is trivial on $`O(q_{2n})` but $`D_q` is not: over $`\mathbb{F}_2` the swap of the
+coordinates preserves $`q_2 = xy` and has determinant $`1` and Dickson invariant $`1`.
 
 The base change is computed on points. A Hopf ideal is determined by the points it cuts out
-(`TauCeti.HopfIdeal.eq_of_forall_quotientPointsSubgroup_eq`), and a point of `O(q_{2n})` over an
-`S`-algebra has the same matrix as the point over `R` it restricts to, hence the same orthogonal
-automorphism of the split even space and the same Dickson invariant.
+({name}`TauCeti.HopfIdeal.eq_of_forall_quotientPointsSubgroup_eq`), and a point of $`O(q_{2n})` over
+an $`S`-algebra has the same matrix as the point over $`R` it restricts to, hence the same
+orthogonal automorphism of the split even space and the same Dickson invariant.
 
 ## Main definitions
 
-* `TauCeti.QuadraticOrthogonal.splitDicksonKernelHopfIdeal`: the Hopf ideal of `SO(q_{2n})` in the
-  coordinate Hopf algebra of `O(q_{2n})`.
-* `TauCeti.QuadraticOrthogonal.splitDicksonKernelGroupScheme` and
-  `TauCeti.QuadraticOrthogonal.splitDicksonKernelInclusion`: the group scheme `SO(q_{2n})` and its
-  closed immersion into `O(q_{2n})`.
-* `TauCeti.QuadraticOrthogonal.splitDicksonKernelPointsMulEquiv`: the points of `SO(q_{2n})` with
-  values in `A` are the orthogonal automorphisms of the split even space over `A` with Dickson
-  invariant `0`.
-* `TauCeti.QuadraticOrthogonal.splitDicksonKernelCoordinateHopfAlgebraBaseChangeIso` and
-  `TauCeti.QuadraticOrthogonal.splitDicksonKernelGroupSchemeBaseChangeIso`: the base change of
-  `SO(q_{2n})` along `R → S` is `SO(q_{2n})` over `S`.
+* {forward}`TauCeti.QuadraticOrthogonal.splitDicksonKernelHopfIdeal`: the Hopf ideal of
+  $`\operatorname{SO}(q_{2n})` in the coordinate Hopf algebra of $`O(q_{2n})`.
+* {forward}`TauCeti.QuadraticOrthogonal.splitDicksonKernelGroupScheme` and
+  {forward}`TauCeti.QuadraticOrthogonal.splitDicksonKernelInclusion`: the group scheme
+  $`\operatorname{SO}(q_{2n})` and its closed immersion into $`O(q_{2n})`.
+* {forward}`TauCeti.QuadraticOrthogonal.splitDicksonKernelPointsMulEquiv`: the points of
+  $`\operatorname{SO}(q_{2n})` with values in $`A` are the orthogonal automorphisms of the split
+  even space over $`A` with Dickson invariant $`0`.
+* {forward}`TauCeti.QuadraticOrthogonal.splitDicksonKernelCoordinateHopfAlgebraBaseChangeIso` and
+  {forward}`TauCeti.QuadraticOrthogonal.splitDicksonKernelGroupSchemeBaseChangeIso`: the base change
+  of $`\operatorname{SO}(q_{2n})` along $`R \to S` is $`\operatorname{SO}(q_{2n})` over $`S`.
 
 ## Main results
 
-* `TauCeti.QuadraticOrthogonal.mem_quotientPointsSubgroup_splitDicksonKernelHopfIdeal_iff`: a point
-  of `O(q_{2n})` lies in `SO(q_{2n})` exactly when its Dickson invariant is `0`.
-* `TauCeti.QuadraticOrthogonal.map_baseChangeHopfIdeal_splitDicksonKernelHopfIdeal`: the
-  base-change isomorphism of `O(q_{2n})` carries the base change of the Hopf ideal of `SO(q_{2n})`
-  over `R` onto the Hopf ideal of `SO(q_{2n})` over `S`.
-* `TauCeti.QuadraticOrthogonal.map_splitDicksonKernelInclusion_comp_groupSchemeBaseChangeIso_hom`:
-  along the base-change isomorphisms, the base change of the inclusion of `SO(q_{2n})` into
-  `O(q_{2n})` is the inclusion over `S`.
+* {forward}`TauCeti.QuadraticOrthogonal.mem_quotientPointsSubgroup_splitDicksonKernelHopfIdeal_iff`:
+  a point of $`O(q_{2n})` lies in $`\operatorname{SO}(q_{2n})` exactly when its Dickson invariant is
+  $`0`.
+* {forward}`TauCeti.QuadraticOrthogonal.map_baseChangeHopfIdeal_splitDicksonKernelHopfIdeal`: the
+  base-change isomorphism of $`O(q_{2n})` carries the base change of the Hopf ideal of
+  $`\operatorname{SO}(q_{2n})` over $`R` onto the Hopf ideal of $`\operatorname{SO}(q_{2n})` over
+  $`S`.
+* {forward}`TauCeti.QuadraticOrthogonal.map_splitDicksonKernelInclusion_comp_groupSchemeBaseChangeIso_hom`:
+  along the base-change isomorphisms, the base change of the inclusion of
+  $`\operatorname{SO}(q_{2n})` into $`O(q_{2n})` is the inclusion over $`S`.
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C: the definition (C.2.2) of `D_q` on p. 313, and
-  Definition C.2.10 (p. 317), `SO(q) = ker D_q` in even rank.
+* B. Conrad, _Reductive group schemes_, Appendix C: the definition (C.2.2) of $`D_q` on p. 313, and
+  Definition C.2.10 (p. 317), $`\operatorname{SO}(q) = \ker D_q` in even rank.
 -/
 
 public section
@@ -85,35 +90,35 @@ section GroupScheme
 
 variable (R : Type u) [CommRing R] (n : ℕ) [NeZero n]
 
-/-- **The Hopf ideal of `SO(q_{2n})`**: the kernel Hopf ideal of the Dickson invariant
-`D_q : O(q_{2n}) → ℤ/2ℤ`, in the coordinate Hopf algebra of `O(q_{2n})`. -/
+/-- *The Hopf ideal of $`\operatorname{SO}(q_{2n})`*: the kernel Hopf ideal of the Dickson invariant
+$`D_q : O(q_{2n}) \to \mathbb{Z}/2\mathbb{Z}`, in the coordinate Hopf algebra of $`O(q_{2n})`. -/
 noncomputable abbrev splitDicksonKernelHopfIdeal :
     HopfIdeal R (coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n))) :=
   CommHopfAlgCat.kernelHopfIdeal (splitDicksonMap R n)
 
-/-- The coordinate Hopf algebra of `SO(q_{2n})`. -/
+/-- The coordinate Hopf algebra of $`\operatorname{SO}(q_{2n})`. -/
 noncomputable abbrev splitDicksonKernelCoordinateHopfAlgebra : _root_.CommHopfAlgCat.{u} R :=
   CommHopfAlgCat.quotient (coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
     (splitDicksonKernelHopfIdeal R n)
 
-/-- **The special orthogonal group scheme `SO(q_{2n})`** of the split form of rank `2n ≥ 2`: the
-kernel of the Dickson invariant `D_q : O(q_{2n}) → ℤ/2ℤ`, a closed subgroup scheme of
-`O(q_{2n})`. -/
+/-- *The special orthogonal group scheme $`\operatorname{SO}(q_{2n})`* of the split form of rank
+$`2n \ge 2`: the kernel of the Dickson invariant $`D_q : O(q_{2n}) \to \mathbb{Z}/2\mathbb{Z}`, a
+closed subgroup scheme of $`O(q_{2n})`. -/
 noncomputable abbrev splitDicksonKernelGroupScheme :=
   CommHopfAlgCat.kernelSpec (splitDicksonMap R n)
 
-/-- The closed-subgroup inclusion of `SO(q_{2n})` into `O(q_{2n})`. -/
+/-- The closed-subgroup inclusion of $`\operatorname{SO}(q_{2n})` into $`O(q_{2n})`. -/
 noncomputable def splitDicksonKernelInclusion :
     splitDicksonKernelGroupScheme R n ⟶ groupScheme R (2 * n) (splitForm R (2 * n)) :=
   CommHopfAlgCat.kernelSpecι (splitDicksonMap R n)
 
-/-- The inclusion of `SO(q_{2n})` into `O(q_{2n})` is the inclusion of the kernel of the Dickson
-invariant, so the API of `TauCeti.CommHopfAlgCat.kernelSpecι` applies to it. -/
+/-- The inclusion of $`\operatorname{SO}(q_{2n})` into $`O(q_{2n})` is the inclusion of the kernel
+of the Dickson invariant, so the API of {name}`TauCeti.CommHopfAlgCat.kernelSpecι` applies to it. -/
 theorem splitDicksonKernelInclusion_def :
     splitDicksonKernelInclusion R n = CommHopfAlgCat.kernelSpecι (splitDicksonMap R n) :=
   (rfl)
 
-/-- The inclusion of `SO(q_{2n})` into `O(q_{2n})` is a closed immersion. -/
+/-- The inclusion of $`\operatorname{SO}(q_{2n})` into $`O(q_{2n})` is a closed immersion. -/
 instance isClosedImmersion_splitDicksonKernelInclusion :
     AlgebraicGeometry.IsClosedImmersion (splitDicksonKernelInclusion R n).hom.hom.left := by
   rw [splitDicksonKernelInclusion, CommHopfAlgCat.kernelSpecι_def]
@@ -127,9 +132,10 @@ section Points
 
 variable {R : Type u} [CommRing R] {n : ℕ} [NeZero n] {A : Type w} [CommRing A] [Algebra R A]
 
-/-- **The points of `SO(q_{2n})` among those of `O(q_{2n})`**: a point of `O(q_{2n})` with values in
-an `R`-algebra lies in the subgroup cut out by the Hopf ideal of `SO(q_{2n})` exactly when the
-Dickson invariant of its orthogonal automorphism of the split even space is `0`. -/
+/-- *The points of $`\operatorname{SO}(q_{2n})` among those of $`O(q_{2n})`*: a point of
+$`O(q_{2n})` with values in an {lean}`R`-algebra lies in the subgroup cut out by the Hopf ideal of
+$`\operatorname{SO}(q_{2n})` exactly when the Dickson invariant of its orthogonal automorphism of
+the split even space is $`0`. -/
 @[simp]
 theorem mem_quotientPointsSubgroup_splitDicksonKernelHopfIdeal_iff
     (p : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R (2 * n) (splitForm R (2 * n)))
@@ -141,8 +147,8 @@ theorem mem_quotientPointsSubgroup_splitDicksonKernelHopfIdeal_iff
     BialgHom.mapDomain_apply]
 
 variable (R n A) in
-/-- The points of `O(q_{2n})` cut out by the Hopf ideal of `SO(q_{2n})` are, as orthogonal
-automorphisms of the split even space, the kernel of the Dickson invariant. -/
+/-- The points of $`O(q_{2n})` cut out by the Hopf ideal of $`\operatorname{SO}(q_{2n})` are, as
+orthogonal automorphisms of the split even space, the kernel of the Dickson invariant. -/
 theorem map_splitPointsMulEquiv_quotientPointsSubgroup :
     (CommHopfAlgCat.quotientPointsSubgroup _ (splitDicksonKernelHopfIdeal R n)
         (CommAlgCat.of R A)).map (splitPointsMulEquiv R n A : _ →* _) =
@@ -152,8 +158,9 @@ theorem map_splitPointsMulEquiv_quotientPointsSubgroup :
     mem_quotientPointsSubgroup_splitDicksonKernelHopfIdeal_iff (A := A)]
 
 variable (R n A) in
-/-- **The points of `SO(q_{2n})`**: a point with values in an `R`-algebra `A` is an orthogonal
-automorphism of the split even space over `A` with Dickson invariant `0`. -/
+/-- *The points of $`\operatorname{SO}(q_{2n})`*: a point with values in an {lean}`R`-algebra
+{lean}`A` is an orthogonal automorphism of the split even space over {lean}`A` with Dickson
+invariant $`0`. -/
 noncomputable def splitDicksonKernelPointsMulEquiv :
     HopfAlgebra.points (R := R) (H := splitDicksonKernelCoordinateHopfAlgebra R n)
         (CommAlgCat.of R A) ≃*
@@ -163,8 +170,8 @@ noncomputable def splitDicksonKernelPointsMulEquiv :
     (Subgroup.congrOfMapEq (splitPointsMulEquiv R n A)
       (map_splitPointsMulEquiv_quotientPointsSubgroup R n A))
 
-/-- Under the points identifications, the inclusion of `SO(q_{2n})` into `O(q_{2n})` is the
-inclusion of the kernel of the Dickson invariant into the orthogonal group. -/
+/-- Under the points identifications, the inclusion of $`\operatorname{SO}(q_{2n})` into
+$`O(q_{2n})` is the inclusion of the kernel of the Dickson invariant into the orthogonal group. -/
 @[simp]
 theorem coe_splitDicksonKernelPointsMulEquiv
     (p : HopfAlgebra.points (R := R) (H := splitDicksonKernelCoordinateHopfAlgebra R n)
@@ -189,9 +196,9 @@ section BaseChangeCoordinate
 variable (R : Type u) (S : Type max u v) [CommRing R] [CommRing S] [Algebra R S] (n : ℕ)
   [NeZero n]
 
-/-- **Base change of the Hopf ideal of `SO(q_{2n})`**: the base-change isomorphism of `O(q_{2n})`
-carries the base change of the Hopf ideal of `SO(q_{2n})` over `R` onto the Hopf ideal of
-`SO(q_{2n})` over `S`. -/
+/-- *Base change of the Hopf ideal of $`\operatorname{SO}(q_{2n})`*: the base-change isomorphism of
+$`O(q_{2n})` carries the base change of the Hopf ideal of $`\operatorname{SO}(q_{2n})` over
+{lean}`R` onto the Hopf ideal of $`\operatorname{SO}(q_{2n})` over {lean}`S`. -/
 theorem map_baseChangeHopfIdeal_splitDicksonKernelHopfIdeal :
     (CommHopfAlgCat.baseChangeHopfIdeal (K := S) (splitDicksonKernelHopfIdeal R n)).map
         (coordinateHopfAlgebraBaseChangeIso
@@ -206,8 +213,9 @@ theorem map_baseChangeHopfIdeal_splitDicksonKernelHopfIdeal :
   rw [splitPointsMulEquiv_baseChangePointsMulEquiv]
   exact (mem_quotientPointsSubgroup_splitDicksonKernelHopfIdeal_iff (A := A) p).symm
 
-/-- **Base change of the coordinate Hopf algebra of `SO(q_{2n})`**: its scalar extension along
-`R → S` is the coordinate Hopf algebra of `SO(q_{2n})` over `S`. -/
+/-- *Base change of the coordinate Hopf algebra of $`\operatorname{SO}(q_{2n})`*: its scalar
+extension along $`R \to S` is the coordinate Hopf algebra of $`\operatorname{SO}(q_{2n})` over
+{lean}`S`. -/
 noncomputable def splitDicksonKernelCoordinateHopfAlgebraBaseChangeIso :
     CommHopfAlgCat.baseChange (K := S) (splitDicksonKernelCoordinateHopfAlgebra R n) ≅
       splitDicksonKernelCoordinateHopfAlgebra S n :=
@@ -215,8 +223,8 @@ noncomputable def splitDicksonKernelCoordinateHopfAlgebraBaseChangeIso :
     (coordinateHopfAlgebraBaseChangeIso (coefficientMatrix_splitForm_map R (2 * n) S))
     (map_baseChangeHopfIdeal_splitDicksonKernelHopfIdeal R S n)
 
-/-- The base-change isomorphism of the coordinate Hopf algebra of `SO(q_{2n})` is compatible with
-the quotient morphisms from the coordinate Hopf algebras of `O(q_{2n})`. -/
+/-- The base-change isomorphism of the coordinate Hopf algebra of $`\operatorname{SO}(q_{2n})` is
+compatible with the quotient morphisms from the coordinate Hopf algebras of $`O(q_{2n})`. -/
 @[simp]
 theorem baseChangeMap_mkQuotient_comp_splitDicksonKernelCoordinateHopfAlgebraBaseChangeIso_hom :
     CommHopfAlgCat.baseChangeMap (K := S)
@@ -229,8 +237,9 @@ theorem baseChangeMap_mkQuotient_comp_splitDicksonKernelCoordinateHopfAlgebraBas
   CommHopfAlgCat.baseChangeMap_mkQuotient_comp_quotientBaseChangeIsoOfMapEq_hom _ _ _
     (map_baseChangeHopfIdeal_splitDicksonKernelHopfIdeal R S n)
 
-/-- The inverse base-change isomorphism of the coordinate Hopf algebra of `SO(q_{2n})` is
-compatible with the quotient morphisms from the coordinate Hopf algebras of `O(q_{2n})`. -/
+/-- The inverse base-change isomorphism of the coordinate Hopf algebra of
+$`\operatorname{SO}(q_{2n})` is compatible with the quotient morphisms from the coordinate Hopf
+algebras of $`O(q_{2n})`. -/
 @[reassoc]
 theorem mkQuotient_comp_splitDicksonKernelCoordinateHopfAlgebraBaseChangeIso_inv :
     CommHopfAlgCat.mkQuotient (coordinateHopfAlgebra S (2 * n) (splitForm S (2 * n)))
@@ -253,8 +262,8 @@ are applied with `v = u` written out (`.{u, u}`): left implicit, the level const
 
 variable (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] (n : ℕ) [NeZero n]
 
-/-- **Base change of `SO(q_{2n})`**: the base change of `SO(q_{2n})` along `R → S` is
-`SO(q_{2n})` over `S`. -/
+/-- *Base change of $`\operatorname{SO}(q_{2n})`*: the base change of $`\operatorname{SO}(q_{2n})`
+along $`R \to S` is $`\operatorname{SO}(q_{2n})` over {lean}`S`. -/
 noncomputable def splitDicksonKernelGroupSchemeBaseChangeIso :
     (Over.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)))).mapGrp.obj
         (splitDicksonKernelGroupScheme R n) ≅
@@ -264,8 +273,8 @@ noncomputable def splitDicksonKernelGroupSchemeBaseChangeIso :
     (AlgebraicGeometry.hopfSpec (CommRingCat.of S)).mapIso
       (splitDicksonKernelCoordinateHopfAlgebraBaseChangeIso.{u, u} R S n).symm.op
 
-/-- The base-change isomorphism of `SO(q_{2n})` is the comparison of Hopf spectra followed by the
-spectrum of the inverse base-change isomorphism of coordinate Hopf algebras. -/
+/-- The base-change isomorphism of $`\operatorname{SO}(q_{2n})` is the comparison of Hopf spectra
+followed by the spectrum of the inverse base-change isomorphism of coordinate Hopf algebras. -/
 theorem splitDicksonKernelGroupSchemeBaseChangeIso_def :
     splitDicksonKernelGroupSchemeBaseChangeIso R S n =
       AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso (S := S)
@@ -274,9 +283,10 @@ theorem splitDicksonKernelGroupSchemeBaseChangeIso_def :
           (splitDicksonKernelCoordinateHopfAlgebraBaseChangeIso.{u, u} R S n).symm.op :=
   (rfl)
 
-/-- **Base change of `SO(q_{2n})` is compatible with the inclusions.** Along the base-change
-isomorphisms of `SO(q_{2n})` and `O(q_{2n})`, the base change of the inclusion of `SO(q_{2n})` into
-`O(q_{2n})` over `R` is the inclusion over `S`. -/
+/-- *Base change of $`\operatorname{SO}(q_{2n})` is compatible with the inclusions.* Along the
+base-change isomorphisms of $`\operatorname{SO}(q_{2n})` and $`O(q_{2n})`, the base change of the
+inclusion of $`\operatorname{SO}(q_{2n})` into $`O(q_{2n})` over {lean}`R` is the inclusion over
+{lean}`S`. -/
 @[reassoc]
 theorem map_splitDicksonKernelInclusion_comp_groupSchemeBaseChangeIso_hom :
     (Over.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)))).mapGrp.map

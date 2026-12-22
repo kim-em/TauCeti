@@ -14,23 +14,27 @@ import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.FaithfullyFlatPoints
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Reduced
 import TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular
 
+set_option doc.verso true
+
 /-!
 # Geometry and geometric points of the projective upper-triangular subgroup
 
-The closed image of the general-linear upper-triangular group in `PGLₙ` is smooth,
+The closed image of the general-linear upper-triangular group in $`\operatorname{PGL}_n` is smooth,
 geometrically connected, and geometrically solvable over every field. Its geometric
 points are exactly conjugations by upper-triangular invertible matrices. In particular,
 this is a Borel candidate with the expected points, in every characteristic and rank.
 The point characterization is stated over algebraically closed value fields: over a
 general value algebra the image of a group-scheme morphism need not be its pointwise image.
 
-The proofs descend the three geometric properties along `CommHopfAlgCat.imageι`,
-and use `CommHopfAlgCat.faithfullyFlat_imageι` to lift geometric points.
+The proofs descend the three geometric properties along
+{name (full := TauCeti.CommHopfAlgCat.imageι)}`CommHopfAlgCat.imageι`, and use
+{name (full := TauCeti.CommHopfAlgCat.faithfullyFlat_imageι)}`CommHopfAlgCat.faithfullyFlat_imageι`
+to lift geometric points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 5.a and 17.a.
-* A. Borel, *Linear Algebraic Groups*, second edition, Section 11.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 5.a and 17.a.
+* A. Borel, _Linear Algebraic Groups_, second edition, Section 11.
 -/
 
 public section

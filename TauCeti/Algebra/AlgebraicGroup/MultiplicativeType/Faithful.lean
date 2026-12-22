@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Geometric characters determine morphisms to groups of multiplicative type
 

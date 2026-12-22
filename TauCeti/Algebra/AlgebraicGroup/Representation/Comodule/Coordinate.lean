@@ -8,20 +8,23 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 public import TauCeti.Algebra.Coalgebra.Comodule.Transport
 
+set_option doc.verso true
+
 /-!
 # Comodule structures and coordinate representation maps
 
-For a module with a specified finite basis, right comodule structures over a commutative
-Hopf algebra `H` correspond to Hopf algebra maps `O(GLₙ) → H`. The inverse corestricts the
-standard comodule of `GLₙ` and transports it along the basis identification. Both inverse
-identities hold over arbitrary commutative base rings, including in rank zero.
+For a module with a specified finite basis, right comodule structures over a commutative Hopf
+algebra $`H` correspond to Hopf algebra maps $`O(\operatorname{GL}_n) \to H`. The inverse
+corestricts the standard comodule of $`\operatorname{GL}_n` and transports it along the basis
+identification. Both inverse identities hold over arbitrary commutative base rings, including in
+rank zero.
 
-This uses `TauCeti.Comodule.coordinateBialgHom`, `TauCeti.GeneralLinear.standardComodule`
-and transport of comodules along linear equivalences.
+This uses {name}`TauCeti.Comodule.coordinateBialgHom`,
+{name}`TauCeti.GeneralLinear.standardComodule` and transport of comodules along linear equivalences.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4(a), especially Remark 4.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4(a), especially Remark 4.1.
 -/
 
 public section
@@ -37,7 +40,7 @@ variable {R : Type u} {H : Type v} {M : Type w} {n : ℕ}
 variable [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable [AddCommMonoid M] [Module R M]
 
-/-- The comodule associated to a coordinate representation map, expressed in the basis `b`. -/
+/-- The comodule associated to a coordinate representation map, expressed in the basis {lean}`b`. -/
 @[instance_reducible]
 noncomputable def comoduleOfCoordinateBialgHom (b : Basis (Fin n) R M)
     (f : GeneralLinear.coordinateHopfAlgebra R n →ₐc[R] H) : Comodule R H M :=
@@ -111,7 +114,7 @@ theorem comoduleOfCoordinateBialgHom_coordinateBialgHom (b : Basis (Fin n) R M)
   rw [GeneralLinear.genericMatrix_apply, Comodule.coordinateBialgHom_X]
 
 /-- Comodule structures on a finite free module correspond to coordinate representation maps.
-The chosen basis specifies the identification of its linear group with `GLₙ`. -/
+The chosen basis specifies the identification of its linear group with $`\operatorname{GL}_n`. -/
 noncomputable def comoduleEquivCoordinateBialgHom (b : Basis (Fin n) R M) :
     Comodule R H M ≃ (GeneralLinear.coordinateHopfAlgebra R n →ₐc[R] H) where
   toFun rho := letI := rho; Comodule.coordinateBialgHom (H := H) b

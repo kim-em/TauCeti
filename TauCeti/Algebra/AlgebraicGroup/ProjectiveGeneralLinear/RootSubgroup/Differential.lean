@@ -9,23 +9,27 @@ public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.RootSubgrou
 public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Tangent.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Differential
 
+set_option doc.verso true
+
 /-!
 # Differentials of projective elementary root subgroups
 
-The differential of `xᵢⱼ : 𝔾ₐ → PGLₙ` sends a tangent parameter `c` to the inner
-derivation `X ↦ (c Eᵢⱼ) X - X (c Eᵢⱼ)` of the matrix algebra. This identifies the
-normalized vector supplied by the root parametrization in the faithful tangent
-representation of `PGLₙ`, as needed to compare root vectors with a pinning.
-The image of the differential is characterized by these commutator endomorphisms.
+The differential of $`x_{ij} : \mathbb{G}_a \to \operatorname{PGL}_n` sends a tangent parameter $`c`
+to the inner derivation $`X \mapsto (c E_{ij}) X - X (c E_{ij})` of the matrix algebra. This
+identifies the normalized vector supplied by the root parametrization in the faithful tangent
+representation of $`\operatorname{PGL}_n`, as needed to compare root vectors with a pinning. The
+image of the differential is characterized by these commutator endomorphisms.
 
-The calculation combines `tangentEnd_derivationComp_conjugationMap` with
-`GeneralLinear.tangentMatrix_derivationComp_rootSubgroup`. It works over arbitrary
-commutative base rings and coefficient algebras, including in characteristics
-dividing `n`.
+The calculation combines
+{name (full := TauCeti.ProjectiveGeneralLinear.tangentEnd_derivationComp_conjugationMap)}`tangentEnd_derivationComp_conjugationMap`
+with
+{name (full := TauCeti.GeneralLinear.tangentMatrix_derivationComp_rootSubgroup)}`GeneralLinear.tangentMatrix_derivationComp_rootSubgroup`.
+It works over arbitrary commutative base rings and coefficient algebras, including in
+characteristics dividing $`n`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10 and §21.
+* J. S. Milne, _Algebraic Groups_ (2017), §10 and §21.
 -/
 
 public section
@@ -52,8 +56,8 @@ theorem tangentMatrix_quotientLieHom_derivationComp_rootSubgroup (hij : i ≠ j)
     LinearMap.comp_apply, tangentMatrix_quotientLieHom_derivationComp_conjugationMap,
     GeneralLinear.tangentMatrix_derivationComp_rootSubgroup]
 
-/-- The differential of an elementary root map into `PGLₙ` acts on the matrix algebra
-by commutator with `c Eᵢⱼ`, where `c` is the additive tangent parameter. -/
+/-- The differential of an elementary root map into $`\operatorname{PGL}_n` acts on the matrix
+algebra by commutator with $`c E_{ij}`, where $`c` is the additive tangent parameter. -/
 @[simp]
 theorem tangentEnd_derivationComp_rootSubgroup (hij : i ≠ j)
     (d : Derivation R (AdditiveGroup.coordinateHopfAlgebra R)
@@ -65,8 +69,8 @@ theorem tangentEnd_derivationComp_rootSubgroup (hij : i ≠ j)
   simp only [map_sub, toLinAlgEquiv_conjugationMatrix,
     LinearMap.mulLeft_one, LinearMap.mulRight_one, LinearMap.comp_id, LinearMap.id_comp]
 
-/-- A tangent vector lies in the differential image of `xᵢⱼ` exactly when its
-action on the matrix algebra is commutator with a scalar multiple of `Eᵢⱼ`. -/
+/-- A tangent vector lies in the differential image of $`x_{ij}` exactly when its
+action on the matrix algebra is commutator with a scalar multiple of $`E_{ij}`. -/
 theorem mem_range_derivationCompLieHom_rootSubgroup_iff (hij : i ≠ j)
     (d : Derivation R (coordinateHopfAlgebra n R)
       (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra n R) B)) :

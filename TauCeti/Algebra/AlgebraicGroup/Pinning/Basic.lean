@@ -11,6 +11,9 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Maximal
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Smooth
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pinnings with a chosen split maximal torus over a connected base
@@ -24,16 +27,16 @@ not an independently supplied root system. The base spectrum is required to be c
 on a disconnected base different components can select opposite positive systems, so global
 characters alone need not index all fiberwise simple roots.
 
-`Pinning` records generators as linear equivalences from the base ring onto the simple
-root spaces. This expresses generation and freeness, rather than merely choosing nonzero
-vectors, which would be insufficient over a ring. Smoothness and finite type remain
-explicit hypotheses; reductivity over the base is certified by the data. A pinning is determined
-by its torus, its Borel subgroup and its root vectors (`TauCeti.Pinning.ext_rootVector`).
+{forward (full := TauCeti.Pinning)}`Pinning` records generators as linear equivalences from the base
+ring onto the simple root spaces. This expresses generation and freeness, rather than merely
+choosing nonzero vectors, which would be insufficient over a ring. Smoothness and finite type remain
+explicit hypotheses; reductivity over the base is certified by the data. A pinning is determined by
+its torus, its Borel subgroup and its root vectors ({forward}`TauCeti.Pinning.ext_rootVector`).
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1 (positive and simple roots).
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1 (positive and simple roots).
 -/
 
 public section
@@ -107,7 +110,7 @@ namespace Pinning
 
 variable [Algebra.Smooth R H] [ConnectedSpace (PrimeSpectrum R)]
 
-/-- The chosen root vector is the image of `1` in the trivialized simple root space. -/
+/-- The chosen root vector is the image of $`1` in the trivialized simple root space. -/
 noncomputable def rootVector (P : Pinning R H r)
     (α : {α // P.torus.IsSimpleRoot P.borel α}) :
     Module.Dual R (Bialgebra.CotangentSpace R H) :=
@@ -127,8 +130,8 @@ theorem rootVector_mem (P : Pinning R H r)
       Derivation.adjointWeightSpace P.torus.coordinateMap.hom (Multiplicative.ofAdd α.val) :=
   (P.rootSpaceEquiv α 1).property
 
-/-- The trivialization of a simple root space sends a scalar `c` to the multiple `c • X_α` of the
-chosen root vector. -/
+/-- The trivialization of a simple root space sends a scalar {lean}`c` to the multiple
+$`c \cdot X_{\alpha}` of the chosen root vector. -/
 theorem coe_rootSpaceEquiv_apply (P : Pinning R H r)
     (α : {α // P.torus.IsSimpleRoot P.borel α}) (c : R) :
     (P.rootSpaceEquiv α c : Module.Dual R (Bialgebra.CotangentSpace R H)) =
@@ -153,7 +156,7 @@ theorem rootVector_congr {P Q : Pinning R H r} (h : P = Q) (α : ULift.{u} (Fin 
   subst h
   rfl
 
-/-- **Pinnings are determined by their torus, Borel subgroup and root vectors.** The simple roots
+/-- *Pinnings are determined by their torus, Borel subgroup and root vectors.* The simple roots
 indexing the root vectors are read off from the torus and the Borel subgroup, so they agree once
 these do. -/
 theorem ext_rootVector {P Q : Pinning R H r} (htorus : P.torus = Q.torus)

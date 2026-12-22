@@ -7,24 +7,26 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.CompleteReducibility
 
+set_option doc.verso true
+
 /-!
 # Reductivity of quotient images in characteristic zero
 
 The target of a schematically dominant homomorphism from a reductive finite-type affine
 group over a characteristic-zero field is reductive. Coordinate arrows reverse direction:
-an injective morphism `O(Q) → O(G)` carries reductivity from `G` to `Q`. In particular, this
+an injective morphism $`O(Q) \to O(G)` carries reductivity from $`G` to $`Q`. In particular, this
 applies to affine quotient projections and to isogenies, without any condition on the kernel.
 
-The proof uses the characteristic-zero equivalence between reductivity and linear
-reductivity from `Reductive.CompleteReducibility`. Linear reductivity and geometric
-connectedness descend along the injective coordinate map; Cartier's theorem supplies
-smoothness. This argument does not establish quotient-image reductivity in positive
-characteristic, where reductivity does not imply linear reductivity.
+The proof uses the characteristic-zero equivalence between reductivity and linear reductivity from
+{module}`TauCeti.Algebra.AlgebraicGroup.Reductive.CompleteReducibility`. Linear reductivity and
+geometric connectedness descend along the injective coordinate map; Cartier's theorem supplies
+smoothness. This argument does not establish quotient-image reductivity in positive characteristic,
+where reductivity does not imply linear reductivity.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 19 and 22.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§13 and 19.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 19 and 22.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§13 and 19.
 -/
 
 public section
@@ -39,7 +41,7 @@ variable {k : Type u} [Field k] [CharZero k]
 variable {Q G : FiniteTypeCommHopfAlgCat.{u, u} k}
 
 /-- The target of a schematically dominant homomorphism from a reductive affine group
-in characteristic zero is reductive. The coordinate morphism points from `Q` to `G`;
+in characteristic zero is reductive. The coordinate morphism points from {lean}`Q` to {lean}`G`;
 neither finiteness nor centrality of the kernel is required. -/
 theorem of_injective (hG : reductiveCommHopfAlgProperty k G)
     (f : Q.obj ⟶ G.obj) (hf : Function.Injective f.hom) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial point representations
@@ -20,16 +23,17 @@ comodule. No finiteness, freeness, projectivity, flatness, or nontriviality hypo
 
 ## Main declarations
 
-* `HopfAlgebra.PointRepresentation.trivial`: the identity action on scalar extensions of an
-  arbitrary module.
-* `HopfAlgebra.PointRepresentation.ofComodule_trivial` and
-  `HopfAlgebra.PointRepresentation.toComodule_trivial`: compatibility with the trivial
-  comodule in both directions.
+* {forward (full := TauCeti.HopfAlgebra.PointRepresentation.trivial)}`HopfAlgebra.PointRepresentation.trivial`:
+  the identity action on scalar extensions of an arbitrary module.
+* {forward (full := TauCeti.HopfAlgebra.PointRepresentation.ofComodule_trivial)}`HopfAlgebra.PointRepresentation.ofComodule_trivial`
+  and
+  {forward (full := TauCeti.HopfAlgebra.PointRepresentation.toComodule_trivial)}`HopfAlgebra.PointRepresentation.toComodule_trivial`:
+  compatibility with the trivial comodule in both directions.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4(a), Remark 4.1.
-* J. S. Milne, *Reductive Groups*, §§5.1--5.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4(a), Remark 4.1.
+* J. S. Milne, _Reductive Groups_, §§5.1--5.4.
 -/
 
 public section

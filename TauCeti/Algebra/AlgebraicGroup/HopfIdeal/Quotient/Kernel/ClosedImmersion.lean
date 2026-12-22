@@ -24,8 +24,9 @@ a homomorphism of affine groups over a field is a closed immersion exactly when 
 monomorphism. No reducedness or finiteness hypothesis is needed: the statement covers nonreduced
 groups such as $`\mu_p` and $`\alpha_p` in characteristic $`p`.
 
-The proof factors $`f` through its image. The factor {name (full := TauCeti.CommHopfAlgCat.imageι)}`imageι` $`f : H / \ker f \longrightarrow K` is injective, so it
-is faithfully flat
+The proof factors $`f` through its image. The factor
+{name (full := TauCeti.CommHopfAlgCat.imageι)}`imageι` $`f : H / \ker f \longrightarrow K` is
+injective, so it is faithfully flat
 ({name (full := TauCeti.CommHopfAlgCat.faithfullyFlat_imageι)}`faithfullyFlat_imageι`), and hence a
 regular monomorphism of commutative rings. Its kernel is the kernel of $`f`, which is trivial, so it
 is injective on points over every algebra and hence an epimorphism of commutative rings. A regular

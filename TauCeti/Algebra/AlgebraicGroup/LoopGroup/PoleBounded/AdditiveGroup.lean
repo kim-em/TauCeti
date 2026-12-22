@@ -9,28 +9,34 @@ public import Mathlib.Algebra.DualNumber
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.PoleBounded.Representable
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pole-bounded loops of the additive group
 
-For `𝔾ₐ = Spec k[x]`, with `k[x] = SymmetricAlgebra k k` and `x = ι k k 1`, a loop is a Laurent
-series `f = g (x)` (`TauCeti.AdditiveGroup.gaPointsMulEquiv`), and its inverse is `-f`. This
-file computes the pieces of pole-bounded loops for two presentations.
+For $`\mathbb{G}_a = \operatorname{Spec} k[x]`, with $`k[x]` =
+{forward_lean (ns := TauCeti.AdditiveGroup)}`SymmetricAlgebra k k` and $`x = \iota k k 1`, a loop is
+a Laurent series $`f = g(x)` ({name}`TauCeti.AdditiveGroup.gaPointsMulEquiv`), and its inverse is
+$`-f`. This file computes the pieces of pole-bounded loops for two presentations.
 
-* For the generator `x`, the piece `LG_(≤N)(R)` is the lattice `X^(-N) R⟦X⟧`.
-* For the generators `x, x²`, a loop lies in the piece of level `1` exactly when
-  `f = a₋₁ X⁻¹ + a₀ + a₁ X + ⋯` with `a₋₁² = 0`: the piece is `Spec k[a₋₁, a₀, a₁, …] ⧸ (a₋₁²)`.
-  Its representing algebra `poleBoundedAlgebra k ![x, x²] 1` is therefore not reduced when `k` is
-  nonzero, although `𝔾ₐ` is smooth: the pieces of an ind-affine presentation need not be reduced,
-  and depend on the presentation.
+* For the generator $`x`, the piece $`LG_{\le N}(R)` is the lattice $`X^{-N} R[[X]]`.
+* For the generators $`x, x^2`, a loop lies in the piece of level $`1` exactly when
+  $`f = a_{-1} X^{-1} + a_0 + a_1 X + \cdots` with $`a_{-1}^2 = 0`: the piece is
+  $`\operatorname{Spec} k[a_{-1}, a_0, a_1, \ldots] / (a_{-1}^2)`. Its representing algebra
+  $`\operatorname{poleBoundedAlgebra}(k, [x, x^2], 1)` is therefore not reduced when $`k` is
+  nonzero, although $`\mathbb{G}_a` is smooth: the pieces of an ind-affine presentation need not be
+  reduced, and depend on the presentation.
 
 ## Main results
 
-* `TauCeti.AdditiveGroup.poleBoundedLoopsEquivLattice`: `LG_(≤N)(R) ≃ X^(-N) R⟦X⟧` for the
-  generator `x`.
-* `TauCeti.AdditiveGroup.mem_poleBoundedLoops_ι_sq_iff`: the piece of level `1` for `x, x²`.
-* `TauCeti.AdditiveGroup.not_isReduced_poleBoundedAlgebra_ι_sq`: its representing algebra is not
-  reduced.
+* {forward}`TauCeti.AdditiveGroup.poleBoundedLoopsEquivLattice`:
+  $`LG_{\le N}(R) \simeq X^{-N} R[[X]]` for the generator $`x`.
+* {forward}`TauCeti.AdditiveGroup.mem_poleBoundedLoops_ι_sq_iff`: the piece of level $`1` for
+  $`x, x^2`.
+* {forward}`TauCeti.AdditiveGroup.not_isReduced_poleBoundedAlgebra_ι_sq`: its representing algebra
+  is not reduced.
 -/
 
 public section
@@ -48,21 +54,21 @@ variable {k : Type*} [CommRing k]
 
 variable {R : Type*} [CommRing R] [Algebra k R]
 
-/-- The inverse of a loop `f` of `𝔾ₐ` is `-f`. -/
+/-- The inverse of a loop $`f` of $`\mathbb{G}_a` is $`-f`. -/
 private theorem inv_ofConv_ι_one (g : WithConv (SymmetricAlgebra k k →ₐ[k] R⸨X⸩)) :
     g⁻¹.ofConv (ι k k 1) = -g.ofConv (ι k k 1) := by
   rw [← toAdd_gaPointsMulEquiv, ← toAdd_gaPointsMulEquiv, toAdd_gaPointsMulEquiv_inv]
 
-/-- For the generator `x` of `𝔾ₐ`, a loop lies in `LG_(≤N)(R)` exactly when it sends `x` into
-`X^(-N) R⟦X⟧`. -/
+/-- For the generator $`x` of $`\mathbb{G}_a`, a loop lies in $`LG_{\le N}(R)` exactly when it sends
+$`x` into $`X^{-N} R[[X]]`. -/
 theorem mem_poleBoundedLoops_ι_iff {N : ℕ} {g : WithConv (SymmetricAlgebra k k →ₐ[k] R⸨X⸩)} :
     g ∈ poleBoundedLoops k ![ι k k 1] R N ↔ g.ofConv (ι k k 1) ∈ lattice R R (-N) := by
   simp only [mem_poleBoundedLoops_iff, Fin.forall_fin_one, Matrix.cons_val_zero,
     inv_ofConv_ι_one, neg_mem_iff, and_self]
 
 variable (k R) in
-/-- For the generator `x` of `𝔾ₐ`, the piece `LG_(≤N)(R)` is the lattice `X^(-N) R⟦X⟧`, through
-the value of a loop at `x`. -/
+/-- For the generator $`x` of $`\mathbb{G}_a`, the piece $`LG_{\le N}(R)` is the lattice
+$`X^{-N} R[[X]]`, through the value of a loop at $`x`. -/
 noncomputable def poleBoundedLoopsEquivLattice (N : ℕ) :
     poleBoundedLoops k ![ι k k 1] R N ≃ lattice R R (-N) :=
   (gaPointsMulEquiv.toEquiv.trans Multiplicative.toAdd).subtypeEquiv fun g ↦ by
@@ -74,8 +80,8 @@ theorem coe_poleBoundedLoopsEquivLattice_apply {N : ℕ} (g : poleBoundedLoops k
     (poleBoundedLoopsEquivLattice k R N g : R⸨X⸩) = g.val.ofConv (ι k k 1) := by
   simp [poleBoundedLoopsEquivLattice]
 
-/-- **The piece of level `1` for the generators `x, x²` of `𝔾ₐ`.** A loop `f` lies in it exactly
-when `f = a₋₁ X⁻¹ + a₀ + a₁ X + ⋯` with `a₋₁² = 0`. -/
+/-- *The piece of level $`1` for the generators $`x, x^2` of $`\mathbb{G}_a`.* A loop $`f` lies in
+it exactly when $`f = a_{-1} X^{-1} + a_0 + a_1 X + \cdots` with $`a_{-1}^2 = 0`. -/
 theorem mem_poleBoundedLoops_ι_sq_iff {g : WithConv (SymmetricAlgebra k k →ₐ[k] R⸨X⸩)} :
     g ∈ poleBoundedLoops k ![ι k k 1, ι k k 1 ^ 2] R 1 ↔
       g.ofConv (ι k k 1) ∈ lattice R R (-1) ∧ (g.ofConv (ι k k 1)).coeff (-1) ^ 2 = 0 := by
@@ -90,14 +96,15 @@ theorem mem_poleBoundedLoops_ι_sq_iff {g : WithConv (SymmetricAlgebra k k →�
   have hsq := (sq_mem_lattice_neg_one_iff h.1).2 h.2
   exact ⟨⟨h.1, h.1⟩, hsq, hsq⟩
 
-/-- The generators `x, x²` generate `k[x]`. -/
+/-- The generators $`x, x^2` generate $`k[x]`. -/
 theorem adjoin_range_ι_sq : Algebra.adjoin k (Set.range ![ι k k 1, ι k k 1 ^ 2]) = ⊤ :=
   adjoin_eq_top_of_ι_one_mem ⟨0, rfl⟩
 
-/-- **The piece of level `1` for `x, x²` is not reduced.** Over a nonzero ring `k`, the algebra
-representing the pole-bounded loops of level `1` of `𝔾ₐ` for the generators `x, x²` is not
-reduced: the coefficient `a₋₁` of the universal loop is a nonzero element with `a₋₁² = 0`. It is
-nonzero because the loop `ε X⁻¹` over the dual numbers `k[ε]` lies in the piece. -/
+/-- *The piece of level $`1` for $`x, x^2` is not reduced.* Over a nonzero ring {lean}`k`, the
+algebra representing the pole-bounded loops of level $`1` of $`\mathbb{G}_a` for the generators
+$`x, x^2` is not reduced: the coefficient $`a_{-1}` of the universal loop is a nonzero element with
+$`a_{-1}^2 = 0`. It is nonzero because the loop $`\varepsilon X^{-1}` over the dual numbers
+$`k[\varepsilon]` lies in the piece. -/
 theorem not_isReduced_poleBoundedAlgebra_ι_sq [Nontrivial k] :
     ¬ IsReduced (poleBoundedAlgebra k ![ι k k 1, ι k k 1 ^ 2] 1) := by
   intro hred

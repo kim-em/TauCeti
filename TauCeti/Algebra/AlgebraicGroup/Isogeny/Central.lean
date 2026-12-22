@@ -11,6 +11,8 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Isogeny.Etale
 import Mathlib.RingTheory.Unramified.Field
 
+set_option doc.verso true
+
 /-!
 # Connected affine isogenies with reduced kernel are central
 
@@ -19,12 +21,13 @@ kernel is reduced. The kernel is finite and normal, and a finite reduced group s
 field is étale. The finite normal-subgroup centrality theorem therefore applies over imperfect
 fields as well.
 
-For a coordinate morphism `f : H ⟶ K`, the source group is `Spec K`, so the connectedness
-assumption is on `K`. In characteristic zero, Cartier's theorem gives the required reducedness.
+For a coordinate morphism $`f : H \longrightarrow K`, the source group is $`\operatorname{Spec} K`,
+so the connectedness assumption is on $`K`. In characteristic zero, Cartier's theorem gives the
+required reducedness.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Remark 12.39(a) and Chapter 3 (Cartier's theorem).
+* J. S. Milne, _Algebraic Groups_ (2017), Remark 12.39(a) and Chapter 3 (Cartier's theorem).
 -/
 
 public section

@@ -9,42 +9,47 @@ public import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.IdentityComponent
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.UnipotentRadical
 import TauCeti.Algebra.AlgebraicGroup.Borel.Conjugacy.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horospherical subgroups
 
-Let `G` be an affine group of finite type over a field `k` and `B` a closed subgroup, in practice
-a Borel subgroup. A closed subgroup `H` of `G` is *standard horospherical* (with respect to `B`)
-if it contains the unipotent radical `U = R_u(B)`, and *horospherical* if it contains a conjugate
-`gUg⁻¹` by a rational point `g`.
+Let $`G` be an affine group of finite type over a field $`k` and $`B` a closed subgroup, in practice
+a Borel subgroup. A closed subgroup $`H` of $`G` is _standard horospherical_ (with respect to $`B`)
+if it contains the unipotent radical $`U = R_u(B)`, and _horospherical_ if it contains a conjugate
+$`gUg^{-1}` by a rational point $`g`.
 
-Closed subgroups are represented contravariantly by Hopf ideals, so "`H` contains `U`" reads
-`H ≤ U` on defining ideals, where `U` is cut out by `TauCeti.HopfIdeal.unipotentRadical`.
-Standard horospherical subgroups need not contain `B`: for `G = SL₂` and `B` upper triangular,
-`U` itself is one. For connected reductive `G` over an algebraically closed field of
-characteristic zero, Pasquier classifies the standard horospherical subgroups by pairs of a set of
-simple roots and a lattice of characters, with exactly one standard subgroup in each conjugacy
-class of horospherical subgroups.
+Closed subgroups are represented contravariantly by Hopf ideals, so "$`H` contains $`U`" reads
+$`H \le U` on defining ideals, where $`U` is cut out by {name}`TauCeti.HopfIdeal.unipotentRadical`.
+Standard horospherical subgroups need not contain $`B`: for $`G = \operatorname{SL}_2` and $`B`
+upper triangular, $`U` itself is one. For connected reductive $`G` over an algebraically closed
+field of characteristic zero, Pasquier classifies the standard horospherical subgroups by pairs of a
+set of simple roots and a lattice of characters, with exactly one standard subgroup in each
+conjugacy class of horospherical subgroups.
 
 This file proves the basic theory of these notions: an ideal criterion for standardness,
-monotonicity, invariance under conjugation of the subgroup and of `B`, that every horospherical
+monotonicity, invariance under conjugation of the subgroup and of $`B`, that every horospherical
 subgroup has a standard rational conjugate, and that the identity component of a standard
 horospherical subgroup is again standard horospherical. Over an algebraically closed field,
 Borel conjugacy shows that being horospherical does not depend on the chosen Borel subgroup.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsStandardHorospherical` and `TauCeti.HopfIdeal.IsHorospherical`.
-* `TauCeti.HopfIdeal.isStandardHorospherical_iff_map_le`: the ideal inclusion criterion.
-* `TauCeti.HopfIdeal.isHorospherical_iff_exists_isStandardHorospherical_conjugate`: a subgroup is
-  horospherical exactly when it has a standard rational conjugate.
-* `TauCeti.HopfIdeal.isHorospherical_iff_of_isBorelOverAlgClosed`: over an algebraically closed
-  field, horosphericity is independent of the Borel subgroup.
-* `TauCeti.HopfIdeal.IsStandardHorospherical.identityComponent`: `U ⊆ H°` for standard `H`.
+* {forward}`TauCeti.HopfIdeal.IsStandardHorospherical` and
+  {forward}`TauCeti.HopfIdeal.IsHorospherical`.
+* {forward}`TauCeti.HopfIdeal.isStandardHorospherical_iff_map_le`: the ideal inclusion criterion.
+* {forward}`TauCeti.HopfIdeal.isHorospherical_iff_exists_isStandardHorospherical_conjugate`: a
+  subgroup is horospherical exactly when it has a standard rational conjugate.
+* {forward}`TauCeti.HopfIdeal.isHorospherical_iff_of_isBorelOverAlgClosed`: over an algebraically
+  closed field, horosphericity is independent of the Borel subgroup.
+* {forward}`TauCeti.HopfIdeal.IsStandardHorospherical.identityComponent`: $`U \subseteq H^\circ` for
+  standard $`H`.
 
 ## References
 
-* B. Pasquier, *Variétés horosphériques de Fano*, thesis, Université Joseph Fourier (Grenoble I),
+* B. Pasquier, _Variétés horosphériques de Fano_, thesis, Université Joseph Fourier (Grenoble I),
   2006, Definition 1.1, p. 12, and Proposition 1.6, pp. 13--14.
 -/
 
@@ -61,15 +66,15 @@ noncomputable section
 variable {k : Type u} [Field k] {G : FiniteTypeCommHopfAlgCat.{u, u} k}
 
 variable (G) in
-/-- A closed subgroup `H` is *standard horospherical* with respect to `B` if it contains the
-unipotent radical `R_u(B)`. Since defining ideals reverse inclusion, this reads
-`H ≤ B.unipotentRadical`. -/
+/-- A closed subgroup {lean}`H` is _standard horospherical_ with respect to {lean}`B` if it contains
+the unipotent radical $`R_u(B)`. Since defining ideals reverse inclusion, this reads
+{lean}`H ≤ B.unipotentRadical`. -/
 def IsStandardHorospherical (B H : HopfIdeal k G) : Prop :=
   H ≤ B.unipotentRadical
 
 variable (G) in
-/-- A closed subgroup `H` is *horospherical* with respect to `B` if it contains a conjugate
-`g R_u(B) g⁻¹` of the unipotent radical of `B` by a rational point `g`. -/
+/-- A closed subgroup {lean}`H` is _horospherical_ with respect to {lean}`B` if it contains a
+conjugate $`g R_u(B) g^{-1}` of the unipotent radical of {lean}`B` by a rational point $`g`. -/
 def IsHorospherical (B H : HopfIdeal k G) : Prop :=
   ∃ g : WithConv (G →ₐ[k] k), H ≤ B.unipotentRadical.conjugate g
 
@@ -83,8 +88,9 @@ theorem isHorospherical_iff (B H : HopfIdeal k G) :
     IsHorospherical G B H ↔ ∃ g : WithConv (G →ₐ[k] k), H ≤ B.unipotentRadical.conjugate g :=
   Iff.rfl
 
-/-- **Ideal criterion for standardness.** `H` contains `R_u(B)` exactly when the image of the
-defining ideal of `H` in `O(B)` lies in the defining ideal of the unipotent radical of `B`. -/
+/-- *Ideal criterion for standardness.* {lean}`H` contains $`R_u(B)` exactly when the image of the
+defining ideal of {lean}`H` in $`O(B)` lies in the defining ideal of the unipotent radical of
+{lean}`B`. -/
 theorem isStandardHorospherical_iff_map_le (B H : HopfIdeal k G) :
     IsStandardHorospherical G B H ↔
       Ideal.map (CommHopfAlgCat.mkQuotient G.obj B).hom H.toIdeal ≤
@@ -119,7 +125,8 @@ theorem IsStandardHorospherical.isHorospherical {B H : HopfIdeal k G}
     (hH : IsStandardHorospherical G B H) : IsHorospherical G B H :=
   ⟨1, by rwa [conjugate_one]⟩
 
-/-- Conjugating both the subgroup and `B` by the same rational point preserves standardness. -/
+/-- Conjugating both the subgroup and {lean}`B` by the same rational point preserves standardness.
+-/
 @[simp]
 theorem isStandardHorospherical_conjugate_conjugate_iff (B H : HopfIdeal k G)
     (g : WithConv (G →ₐ[k] k)) :
@@ -128,8 +135,8 @@ theorem isStandardHorospherical_conjugate_conjugate_iff (B H : HopfIdeal k G)
   rw [isStandardHorospherical_iff, unipotentRadical_conjugate, conjugate_le_conjugate_iff,
     isStandardHorospherical_iff]
 
-/-- The conjugate of `H` by `g` is standard horospherical exactly when `H` contains
-`g⁻¹ R_u(B) g`. -/
+/-- The conjugate of {lean}`H` by {lean}`g` is standard horospherical exactly when {lean}`H`
+contains $`g^{-1} R_u(B) g`. -/
 theorem isStandardHorospherical_conjugate_iff_le (B H : HopfIdeal k G)
     (g : WithConv (G →ₐ[k] k)) :
     IsStandardHorospherical G B (H.conjugate g) ↔ H ≤ B.unipotentRadical.conjugate g⁻¹ := by
@@ -146,7 +153,8 @@ theorem IsHorospherical.conjugate {B H : HopfIdeal k G} (hH : IsHorospherical G 
     (g : WithConv (G →ₐ[k] k)) : IsHorospherical G B (H.conjugate g) :=
   exists_le_conjugate_conjugate hH g
 
-/-- Horosphericity with respect to `B` is invariant under conjugating `B` by a rational point. -/
+/-- Horosphericity with respect to {lean}`B` is invariant under conjugating {lean}`B` by a rational
+point. -/
 @[simp]
 theorem isHorospherical_conjugate_left_iff (B H : HopfIdeal k G) (g : WithConv (G →ₐ[k] k)) :
     IsHorospherical G (B.conjugate g) H ↔ IsHorospherical G B H := by
@@ -157,7 +165,7 @@ theorem isHorospherical_conjugate_left_iff (B H : HopfIdeal k G) (g : WithConv (
   · rintro ⟨h, hh⟩
     exact ⟨h * g⁻¹, by rwa [inv_mul_cancel_right]⟩
 
-/-- **Standardization.** A horospherical subgroup has a standard horospherical conjugate by a
+/-- *Standardization.* A horospherical subgroup has a standard horospherical conjugate by a
 rational point. -/
 theorem IsHorospherical.exists_isStandardHorospherical_conjugate {B H : HopfIdeal k G}
     (hH : IsHorospherical G B H) :
@@ -174,7 +182,7 @@ theorem isHorospherical_iff_exists_isStandardHorospherical_conjugate (B H : Hopf
   rintro ⟨g, hg⟩
   exact (isHorospherical_conjugate_iff B H g).mp hg.isHorospherical
 
-/-- **Independence of the Borel subgroup.** Over an algebraically closed field, a closed subgroup
+/-- *Independence of the Borel subgroup.* Over an algebraically closed field, a closed subgroup
 is horospherical with respect to one Borel subgroup exactly when it is horospherical with respect
 to any other, since any two Borel subgroups are rationally conjugate. -/
 theorem isHorospherical_iff_of_isBorelOverAlgClosed {B B' : HopfIdeal k G}
@@ -183,8 +191,8 @@ theorem isHorospherical_iff_of_isBorelOverAlgClosed {B B' : HopfIdeal k G}
   obtain ⟨g, rfl⟩ := hB.exists_conjugate_eq hB'
   exact (isHorospherical_conjugate_left_iff B H g).symm
 
-/-- **The identity component of a standard horospherical subgroup is standard horospherical.**
-Since `R_u(B)` is connected, `R_u(B) ⊆ H` forces `R_u(B) ⊆ H°`. -/
+/-- *The identity component of a standard horospherical subgroup is standard horospherical.*
+Since $`R_u(B)` is connected, $`R_u(B) \subseteq H` forces $`R_u(B) \subseteq H^\circ`. -/
 theorem IsStandardHorospherical.identityComponent {B H : HopfIdeal k G}
     (hH : IsStandardHorospherical G B H) :
     IsStandardHorospherical G B H.identityComponent :=

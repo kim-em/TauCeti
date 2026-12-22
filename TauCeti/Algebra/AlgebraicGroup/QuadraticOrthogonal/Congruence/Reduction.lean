@@ -8,10 +8,12 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Reduction
 public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Congruence.Basic
 
+set_option doc.verso true
+
 /-!
 # Change of basis for the reduced quadratic orthogonal group
 
-An isometry from `q` to `q'` identifies the reduced coordinate Hopf algebras of their
+An isometry from $`q` to $`q'` identifies the reduced coordinate Hopf algebras of their
 orthogonal groups. The isomorphism and its inverse commute with the nilradical quotient
 maps and act on matrices of points by conjugation after extending scalars.
 -/
@@ -34,7 +36,7 @@ variable [let H := coordinateHopfAlgebra k n q'
           IsReduced ((H ⧸ nilradical H) ⊗[k] (H ⧸ nilradical H))]
 
 /-- An isometry of forms identifies the reduced coordinate Hopf algebras by descending
-`coordinateHopfAlgebraCongr` through the nilradical quotients. -/
+{name}`coordinateHopfAlgebraCongr` through the nilradical quotients. -/
 noncomputable def reducedCoordinateHopfAlgebraCongr (P : GL (Fin n) k)
     (hP : ∀ x, q' ((P : Matrix (Fin n) (Fin n) k) *ᵥ x) = q x) :
     reducedCoordinateHopfAlgebra k n q ≅ reducedCoordinateHopfAlgebra k n q' :=
@@ -63,7 +65,7 @@ theorem mkQuotient_comp_reducedCoordinateHopfAlgebraCongr_inv (P : GL (Fin n) k)
   rw [reducedCoordinateHopfAlgebraCongr, CommHopfAlgCat.mkQuotient_comp_quotientIsoOfComapEq_inv]
 
 /-- Pulling a point of the reduction back along the coordinate isomorphism conjugates its
-matrix by `P⁻¹` after extending scalars. -/
+matrix by $`P^{-1}` after extending scalars. -/
 theorem reducedPointsHom_mapPointsFunctor_reducedCoordinateHopfAlgebraCongr (P : GL (Fin n) k)
     (hP : ∀ x, q' ((P : Matrix (Fin n) (Fin n) k) *ᵥ x) = q x)
     (p : HopfAlgebra.points (R := k) (H := reducedCoordinateHopfAlgebra k n q')
@@ -82,7 +84,7 @@ theorem reducedPointsHom_mapPointsFunctor_reducedCoordinateHopfAlgebraCongr (P :
   exact pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraCongr A P hP _
 
 /-- Pulling a point of the reduction back along the inverse coordinate isomorphism conjugates
-its matrix by `P` after extending scalars. -/
+its matrix by {lean}`P` after extending scalars. -/
 theorem reducedPointsHom_mapPointsFunctor_reducedCoordinateHopfAlgebraCongr_inv (P : GL (Fin n) k)
     (hP : ∀ x, q' ((P : Matrix (Fin n) (Fin n) k) *ᵥ x) = q x)
     (p : HopfAlgebra.points (R := k) (H := reducedCoordinateHopfAlgebra k n q)

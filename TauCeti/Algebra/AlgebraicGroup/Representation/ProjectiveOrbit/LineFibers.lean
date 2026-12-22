@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Stabilizer
 import TauCeti.Algebra.Coalgebra.Comodule.Evaluation
 public import TauCeti.LinearAlgebra.Unimodular
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients detect Chevalley-line cosets
@@ -20,16 +23,18 @@ line realizing a closed subgroup as a stabilizer, this is precisely equality of 
 cosets. The criterion holds over arbitrary commutative value rings, including nonreduced
 rings; checking only field-valued points would lose the infinitesimal fiber relation.
 
-The construction uses `HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`,
-`Comodule.pointsAction`, and scalar-extended dual evaluation. It supplies the algebraic
-fiber relation used to compare a projective orbit with a homogeneous quotient.
+The construction uses
+{name (full := TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer)}`HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`,
+{name (full := TauCeti.Comodule.pointsAction)}`Comodule.pointsAction`, and scalar-extended dual
+evaluation. It supplies the algebraic fiber relation used to compare a projective orbit with a
+homogeneous quotient.
 
-Over a field the same criterion applies to the stabilizer of any unimodular line `k ∙ m`
-(`Comodule.coset_stabilizerHopfIdeal_span_singleton_eq_iff_exists_units_matrixCoefficient`).
+Over a field the same criterion applies to the stabilizer of any unimodular line $`k \cdot m`
+({forward (full := TauCeti.Comodule.coset_stabilizerHopfIdeal_span_singleton_eq_iff_exists_units_matrixCoefficient)}`Comodule.coset_stabilizerHopfIdeal_span_singleton_eq_iff_exists_units_matrixCoefficient`).
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 4.27 and §§7.d–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 4.27 and §§7.d–7.f.
 -/
 
 public section
@@ -108,7 +113,7 @@ theorem coset_eq_iff_exists_units_matrixCoefficient (I : HopfIdeal R H)
 
 attribute [local instance] Comodule.exteriorPower
 
-/-- **Chevalley's coset criterion.** A closed subgroup with finitely generated defining ideal
+/-- *Chevalley's coset criterion.* A closed subgroup with finitely generated defining ideal
 admits a finite exterior-power representation and a unimodular vector whose matrix coefficients
 detect its left cosets over every commutative value algebra, including nonreduced algebras. -/
 theorem exists_finite_subcomodule_exteriorPower_coset_matrixCoefficient
@@ -152,10 +157,10 @@ universe u v w x
 variable {k : Type u} [Field k] {H : _root_.CommHopfAlgCat.{v} k}
   {M : Type w} [AddCommGroup M] [Module k M] [Comodule k H M]
 
-/-- **Matrix coefficients of `m` detect the cosets of the stabilizer of `k ∙ m`.** Two
-algebra-valued points lie in the same left coset of the stabilizer of the line `k ∙ m` exactly
-when the matrix coefficients of the unimodular vector `m` at them differ by one common unit. The
-value algebra may be nonreduced. -/
+/-- *Matrix coefficients of {lean}`m` detect the cosets of the stabilizer of $`k \cdot m`.* Two
+algebra-valued points lie in the same left coset of the stabilizer of the line $`k \cdot m` exactly
+when the matrix coefficients of the unimodular vector {lean}`m` at them differ by one common unit.
+The value algebra may be nonreduced. -/
 theorem coset_stabilizerHopfIdeal_span_singleton_eq_iff_exists_units_matrixCoefficient (m : M)
     (hm : Module.IsUnimodular k m) (A : CommAlgCat.{x} k)
     (g h : HopfAlgebra.points (R := k) (H := H) A) :

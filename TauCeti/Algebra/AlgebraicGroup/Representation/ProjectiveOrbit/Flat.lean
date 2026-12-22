@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Homogeneous
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Equivariance
 
+set_option doc.verso true
+
 /-!
 # Faithfully flat projective orbit morphisms
 
@@ -22,12 +24,14 @@ to any other. Their translates of the flat open cover the Jacobson orbit scheme,
 holds at every stalk, including nonclosed points. No connectedness or characteristic-zero
 assumption is needed. Reducedness is used to apply generic flatness to the orbit scheme.
 
-The proof combines `Comodule.exists_projectiveOrbitTranslation_eq_of_mem_closedPoints` and
-`Scheme.Hom.flat_of_transitive_closedPoints_of_finiteType`.
+The proof combines
+{name (full := TauCeti.Comodule.exists_projectiveOrbitTranslation_eq_of_mem_closedPoints)}`Comodule.exists_projectiveOrbitTranslation_eq_of_mem_closedPoints`
+and
+{name (full := AlgebraicGeometry.Scheme.Hom.flat_of_transitive_closedPoints_of_finiteType)}`Scheme.Hom.flat_of_transitive_closedPoints_of_finiteType`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
 -/
 
 public section

@@ -11,57 +11,62 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.SubgroupWeights
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of normal closed subgroups
 
-Let `H` be a commutative Hopf algebra and `M` an `H`-comodule. A point of the affine group
-represented by `H` acts naturally on `M` itself when its value algebra is the base ring. For a
-Hopf ideal `I`, this file defines the submodule fixed by the base-valued points of the closed
-subgroup cut out by `I`.
+Let $`H` be a commutative Hopf algebra and $`M` an $`H`-comodule. A point of the affine group
+represented by $`H` acts naturally on $`M` itself when its value algebra is the base ring. For a
+Hopf ideal $`I`, this file defines the submodule fixed by the base-valued points of the closed
+subgroup cut out by $`I`.
 
-When `I` is normal, its point subgroup is normal over every value algebra. The standard theorem
-that the invariants of a normal subgroup form a subrepresentation therefore shows that this
-fixed submodule is preserved by every ambient point. This is the pointwise algebraic-group input
-to the direct proof that `GLₙ` is reductive: the fixed vectors of a normal unipotent subgroup in
-the standard representation form an ambient subrepresentation.
+When $`I` is normal, its point subgroup is normal over every value algebra. The standard theorem
+that the invariants of a normal subgroup form a subrepresentation therefore shows that this fixed
+submodule is preserved by every ambient point. This is the pointwise algebraic-group input to the
+direct proof that $`\operatorname{GL}_n` is reductive: the fixed vectors of a normal unipotent
+subgroup in the standard representation form an ambient subrepresentation.
 
-The definition deliberately says `basePointFixedSubmodule`: without a point-separation
-hypothesis, base-valued points need not detect scheme-theoretic invariants. The normality and
-stability results require no reducedness, finite-type, or field hypotheses.
+The definition deliberately says
+{forward (full := TauCeti.HopfIdeal.basePointFixedSubmodule)}`basePointFixedSubmodule`: without a
+point-separation hypothesis, base-valued points need not detect scheme-theoretic invariants. The
+normality and stability results require no reducedness, finite-type, or field hypotheses.
 
 For a reduced ambient group of finite type over an algebraically closed field,
-`HopfIdeal.IsNormal.weightSpaceOneSubcomodule` instead constructs the scheme-theoretic invariant
-representation. It is the subgroup's trivial-character weight space, which normality makes
-ambient-stable. The subgroup itself need not be reduced. Its points over every commutative
-value algebra act trivially on these invariant vectors.
+{forward (full := TauCeti.HopfIdeal.IsNormal.weightSpaceOneSubcomodule)}`HopfIdeal.IsNormal.weightSpaceOneSubcomodule`
+instead constructs the scheme-theoretic invariant representation. It is the subgroup's
+trivial-character weight space, which normality makes ambient-stable. The subgroup itself need not
+be reduced. Its points over every commutative value algebra act trivially on these invariant
+vectors.
 
-The group-representation step is Mathlib's `Representation.toInvariants`; this file adds the
+The group-representation step is Mathlib's {name}`Representation.toInvariants`; this file adds the
 Hopf-ideal and comodule interface around it rather than repeating the normal-subgroup conjugation
 argument.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.basePointFixedSubmodule`: the vectors fixed by the base-valued points cut out
-  by a Hopf ideal.
-* `TauCeti.HopfIdeal.mem_basePointFixedSubmodule_iff_quotient_coact_eq_tmul_one`: geometric-point
-  detection identifies the pointwise and scheme-theoretic fixed-vector conditions.
-* `TauCeti.HopfIdeal.IsNormal.basePointFixedSubrepresentation`: Mathlib's representation on the
-  invariants of the point subgroup cut out by a normal Hopf ideal.
-* `TauCeti.HopfIdeal.IsNormal.basePointsRepresentation_mem_basePointFixedSubmodule`: the ambient
-  base-point action preserves the base-point-fixed submodule.
-* `TauCeti.HopfIdeal.IsNormal.endOfPoint_one_tmul_mem_basePointFixedSubmodule_baseChange`:
+* {forward}`TauCeti.HopfIdeal.basePointFixedSubmodule`: the vectors fixed by the base-valued points
+  cut out by a Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.mem_basePointFixedSubmodule_iff_quotient_coact_eq_tmul_one`:
+  geometric-point detection identifies the pointwise and scheme-theoretic fixed-vector conditions.
+* {forward}`TauCeti.HopfIdeal.IsNormal.basePointFixedSubrepresentation`: Mathlib's representation on
+  the invariants of the point subgroup cut out by a normal Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.IsNormal.basePointsRepresentation_mem_basePointFixedSubmodule`: the
+  ambient base-point action preserves the base-point-fixed submodule.
+* {forward}`TauCeti.HopfIdeal.IsNormal.endOfPoint_one_tmul_mem_basePointFixedSubmodule_baseChange`:
   pointwise
   stability in the scalar-extension form used to detect subcomodules.
-* `TauCeti.HopfIdeal.IsNormal.weightSpaceOneSubcomodule`: the scheme-theoretic invariant
+* {forward}`TauCeti.HopfIdeal.IsNormal.weightSpaceOneSubcomodule`: the scheme-theoretic invariant
   representation, admitting nonreduced normal subgroups.
-* `TauCeti.HopfIdeal.IsNormal.mem_weightSpaceOneSubcomodule_iff_coact_corestrict`: such an
+* {forward}`TauCeti.HopfIdeal.IsNormal.mem_weightSpaceOneSubcomodule_iff_coact_corestrict`: such an
   invariant vector is one fixed by the coaction of the quotient Hopf algebra.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.2.
 -/
 
 public section
@@ -83,7 +88,7 @@ variable [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable [AddCommGroup M] [Module R M] [Comodule R H M]
 
 variable (M) in
-/-- The submodule fixed by all base-valued points of the closed subgroup cut out by `I`. -/
+/-- The submodule fixed by all base-valued points of the closed subgroup cut out by {lean}`I`. -/
 def basePointFixedSubmodule (I : HopfIdeal R H) : Submodule R M :=
   Representation.invariants
     ((Comodule.basePointsRepresentation (R := R) (H := H) M).comp
@@ -112,7 +117,7 @@ theorem mem_basePointFixedSubmodule (I : HopfIdeal R H) (m : M) :
   rfl
 
 /-- A vector fixed by the quotient coaction is fixed by every base-valued point of the closed
-subgroup cut out by `I`. This direction requires no point-separation hypotheses. -/
+subgroup cut out by {lean}`I`. This direction requires no point-separation hypotheses. -/
 theorem mem_basePointFixedSubmodule_of_quotient_coact_eq_tmul_one
     (I : HopfIdeal R H) (m : M)
     (hm : TensorProduct.map LinearMap.id
@@ -276,7 +281,8 @@ theorem basePointsRepresentation_mem_basePointFixedSubmodule (hI : I.IsNormal)
 
 variable (M) in
 /-- The representation of the full group of base-valued points on the vectors fixed by the point
-subgroup cut out by the normal Hopf ideal `I`. Normality makes this submodule ambient-stable. -/
+subgroup cut out by the normal Hopf ideal {lean}`I`. Normality makes this submodule ambient-stable.
+-/
 noncomputable abbrev basePointFixedSubrepresentation (hI : I.IsNormal) :
     Representation R
       (HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R))

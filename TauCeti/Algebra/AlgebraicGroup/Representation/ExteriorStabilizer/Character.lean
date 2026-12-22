@@ -10,6 +10,8 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.DefiningSubcomodule
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.SubgroupWeights
 import TauCeti.Algebra.Coalgebra.Subcomodule.ExteriorPower
 
+set_option doc.verso true
+
 /-!
 # The subgroup character of a Chevalley line
 
@@ -19,19 +21,22 @@ restriction to the subgroup, so the subgroup acts on it by a unique character. H
 are group-like elements of the quotient coordinate Hopf algebra; no reducedness, smoothness,
 or algebraic closure is needed.
 
-The character places the Chevalley line inside the sum of the subgroup's weight spaces. For a
-normal subgroup this sum is an ambient subrepresentation under the hypotheses of
-`HopfIdeal.IsNormal.iSupWeightSpaceSubcomodule`. Its block-diagonal endomorphisms are the next
-representation used to realize the normal subgroup as a kernel.
+The character places the Chevalley line inside the sum of the subgroup's weight spaces. For a normal
+subgroup this sum is an ambient subrepresentation under the hypotheses of
+{name (full := TauCeti.HopfIdeal.IsNormal.iSupWeightSpaceSubcomodule)}`HopfIdeal.IsNormal.iSupWeightSpaceSubcomodule`.
+Its block-diagonal endomorphisms are the next representation used to realize the normal subgroup as
+a kernel.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 4.27 and Lemma 4.28.
-* J. E. Humphreys, *Linear Algebraic Groups*, §11.5.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 4.27 and Lemma 4.28.
+* J. E. Humphreys, _Linear Algebraic Groups_, §11.5.
 
-The exterior-line construction uses `Subcomodule.exists_line_corestrict_exteriorPower` and
-`HopfIdeal.definingSubcomodule`; its stabilizer is detected by
-`HopfIdeal.mem_quotientPointsSubgroup_iff_map_baseChange_range_exteriorPowerMap_eq`.
+The exterior-line construction uses
+{name (full := TauCeti.Subcomodule.exists_line_corestrict_exteriorPower)}`Subcomodule.exists_line_corestrict_exteriorPower`
+and {name (full := TauCeti.HopfIdeal.definingSubcomodule)}`HopfIdeal.definingSubcomodule`; its
+stabilizer is detected by
+{name (full := TauCeti.HopfIdeal.mem_quotientPointsSubgroup_iff_map_baseChange_range_exteriorPowerMap_eq)}`HopfIdeal.mem_quotientPointsSubgroup_iff_map_baseChange_range_exteriorPowerMap_eq`.
 -/
 
 public section
@@ -49,7 +54,7 @@ attribute [local instance] Comodule.exteriorPower
 
 /-- The top exterior line of the defining subspace of a closed subgroup transforms by a
 unique character of that subgroup. No finiteness is needed: for an infinite-dimensional defining
-subspace the junk value `Module.finrank = 0` makes the line the zeroth exterior power. -/
+subspace the junk value {lean}`Module.finrank = 0` makes the line the zeroth exterior power. -/
 theorem existsUnique_topExteriorLine_le_weightSpace (I : HopfIdeal k H)
     (V : Subcomodule k H H) :
     letI : AddCommGroup V := Module.addCommMonoidToAddCommGroup k
@@ -91,7 +96,7 @@ theorem existsUnique_topExteriorLine_le_weightSpace (I : HopfIdeal k H)
   rw [hW'] at hP
   exact hP
 
-/-- **Chevalley's theorem with the subgroup character.** A closed subgroup with finitely
+/-- *Chevalley's theorem with the subgroup character.* A closed subgroup with finitely
 generated defining ideal is the stabilizer, over every commutative value algebra, of a line in
 a finite-dimensional exterior-power representation. The line lies in the weight space of a
 unique character of the subgroup, including when the subgroup is nonreduced. -/

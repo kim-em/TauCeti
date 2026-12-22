@@ -8,53 +8,62 @@ module
 public import Mathlib.LinearAlgebra.Matrix.StdBasis
 public import TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective general linear group scheme as automorphisms of a matrix algebra
 
-For a commutative ring `R` and a natural number `n`, this file constructs the affine group scheme
-`PGLₙ` over `R` as the automorphism group scheme of the matrix algebra `Mₙ`: the closed subgroup
-scheme of `GL_{n²}` of invertible linear maps of `Mₙ` that are multiplicative. Over every
-commutative `R`-algebra `A` its points are exactly the `A`-algebra automorphisms of `Mₙ(A)`.
+For a commutative ring $`R` and a natural number $`n`, this file constructs the affine group scheme
+$`\operatorname{PGL}_n` over $`R` as the automorphism group scheme of the matrix algebra $`M_n`: the
+closed subgroup scheme of $`\operatorname{GL}_{n^2}` of invertible linear maps of $`M_n` that are
+multiplicative. Over every commutative $`R`-algebra $`A` its points are exactly the $`A`-algebra
+automorphisms of $`M_n(A)`.
 
-Concretely, `Mₙ(R)` is free on the matrix units, numbered by `Fin (n * n)` through
-`finProdFinEquiv`. The structure matrices of `Mₙ(R)` in this basis are the left multiplication
-matrices of the matrix units, and `TauCeti.ConstantMultiplication` provides the Hopf ideal of
-`O(GL_{n²})` cutting out the matrices preserving that multiplication. A bijective multiplicative
-linear map of a unital algebra automatically preserves the identity, so these matrices are
-exactly the matrices of algebra automorphisms.
+Concretely, $`M_n(R)` is free on the matrix units, numbered by {forward_lean}`Fin (n * n)` through
+{name}`finProdFinEquiv`. The structure matrices of $`M_n(R)` in this basis are the left
+multiplication matrices of the matrix units, and {module -checked}`TauCeti.ConstantMultiplication`
+provides the Hopf ideal of $`O(\operatorname{GL}_{n^2})` cutting out the matrices preserving that
+multiplication. A bijective multiplicative linear map of a unital algebra automatically preserves
+the identity, so these matrices are exactly the matrices of algebra automorphisms.
 
 This is the representing object for the projective general linear group: the conjugation
-homomorphism `GLₙ → PGLₙ`, its kernel and its surjectivity on field-valued points are in
-`TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Conjugation`. The pointwise quotient
-`A ↦ GLₙ(A) / Z(GLₙ(A))` of `TauCeti.GeneralLinear.pglPointsFunctor` maps injectively into the
-points of `PGLₙ` by conjugation (`Matrix.ProjGenLinGroup.innerAut_injective`), and bijectively
-over a field.
+homomorphism $`\operatorname{GL}_n \to \operatorname{PGL}_n`, its kernel and its surjectivity on
+field-valued points are in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Conjugation`. The pointwise
+quotient $`A \mapsto \operatorname{GL}_n(A) / Z(\operatorname{GL}_n(A))` of
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Projective")}`TauCeti.GeneralLinear.pglPointsFunctor`
+maps injectively into the points of $`\operatorname{PGL}_n` by conjugation
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut")}`Matrix.ProjGenLinGroup.innerAut_injective`),
+and bijectively over a field.
 
 ## Main declarations
 
-* `TauCeti.ProjectiveGeneralLinear.matrixUnitBasis`: the basis of matrix units of `Mₙ(S)`,
-  indexed by `Fin (n * n)`.
-* `TauCeti.ProjectiveGeneralLinear.structureMatrix`: the structure matrices of `Mₙ(R)` in that
-  basis.
-* `TauCeti.ProjectiveGeneralLinear.definingHopfIdeal`,
-  `TauCeti.ProjectiveGeneralLinear.coordinateHopfAlgebra` and
-  `TauCeti.ProjectiveGeneralLinear.groupScheme`: the closed subgroup scheme `PGLₙ` of `GL_{n²}`.
-* `TauCeti.ProjectiveGeneralLinear.autToGeneralLinear`: the matrix of an algebra automorphism of
-  `Mₙ(A)` in the matrix-unit basis.
-* `TauCeti.ProjectiveGeneralLinear.hopfIdealPointsSubgroup_definingHopfIdeal`: the matrix points
-  of `PGLₙ` are exactly the matrices of algebra automorphisms.
-* `TauCeti.ProjectiveGeneralLinear.pointsMulEquiv`: the points of `PGLₙ` with values in `A` are
-  the group of `A`-algebra automorphisms of `Mₙ(A)`.
-* `TauCeti.ProjectiveGeneralLinear.pointsMulEquiv_mapPoints`: this identification is natural in
-  `A`: mapping a point along `A ⟶ B` extends its automorphism to `Mₙ(B)`.
+* {forward}`TauCeti.ProjectiveGeneralLinear.matrixUnitBasis`: the basis of matrix units of
+  $`M_n(S)`, indexed by {forward_lean}`Fin (n * n)`.
+* {forward}`TauCeti.ProjectiveGeneralLinear.structureMatrix`: the structure matrices of $`M_n(R)` in
+  that basis.
+* {forward}`TauCeti.ProjectiveGeneralLinear.definingHopfIdeal`,
+  {forward}`TauCeti.ProjectiveGeneralLinear.coordinateHopfAlgebra` and
+  {forward}`TauCeti.ProjectiveGeneralLinear.groupScheme`: the closed subgroup scheme
+  $`\operatorname{PGL}_n` of $`\operatorname{GL}_{n^2}`.
+* {forward}`TauCeti.ProjectiveGeneralLinear.autToGeneralLinear`: the matrix of an algebra
+  automorphism of $`M_n(A)` in the matrix-unit basis.
+* {forward}`TauCeti.ProjectiveGeneralLinear.hopfIdealPointsSubgroup_definingHopfIdeal`: the matrix
+  points of $`\operatorname{PGL}_n` are exactly the matrices of algebra automorphisms.
+* {forward}`TauCeti.ProjectiveGeneralLinear.pointsMulEquiv`: the points of $`\operatorname{PGL}_n`
+  with values in $`A` are the group of $`A`-algebra automorphisms of $`M_n(A)`.
+* {forward}`TauCeti.ProjectiveGeneralLinear.pointsMulEquiv_mapPoints`: this identification is
+  natural in $`A`: mapping a point along $`A \longrightarrow B` extends its automorphism to
+  $`M_n(B)`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), where `PGLₙ` is identified with the automorphism group
-  functor of the matrix algebra `Mₙ`.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes* (1979), Chapter 1, for closed
-  subgroups of `GLₙ` cut out by polynomial identities.
+* J. S. Milne, _Algebraic Groups_ (2017), where $`\operatorname{PGL}_n` is identified with the
+  automorphism group functor of the matrix algebra $`M_n`.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_ (1979), Chapter 1, for closed
+  subgroups of $`\operatorname{GL}_n` cut out by polynomial identities.
 -/
 
 public section
@@ -71,21 +80,22 @@ section MatrixUnits
 
 variable (n : ℕ) (S : Type v) [CommRing S]
 
-/-- The basis of `Matrix (Fin n) (Fin n) S` by matrix units, indexed by `Fin (n * n)` through
-`finProdFinEquiv`: the `k`th basis vector is `Matrix.single i j 1` for
-`(i, j) = finProdFinEquiv.symm k`. -/
+/-- The basis of {lean}`Matrix (Fin n) (Fin n) S` by matrix units, indexed by {lean}`Fin (n * n)`
+through {name}`finProdFinEquiv`: the $`k`th basis vector is
+{lean}`Matrix.single (n := Fin n) (m := Fin n) (α := S)` applied to $`i`, $`j` and $`1` for
+{forward_lean}`(i, j) = finProdFinEquiv.symm k`. -/
 def matrixUnitBasis : Module.Basis (Fin (n * n)) S (Matrix (Fin n) (Fin n) S) :=
   (Matrix.stdBasis S (Fin n) (Fin n)).reindex finProdFinEquiv
 
-/-- The `k`th matrix unit. -/
+/-- The {lean}`k`th matrix unit. -/
 @[simp]
 theorem matrixUnitBasis_apply (k : Fin (n * n)) :
     matrixUnitBasis n S k =
       Matrix.single (finProdFinEquiv.symm k).1 (finProdFinEquiv.symm k).2 1 := by
   rw [matrixUnitBasis, Module.Basis.reindex_apply, Matrix.stdBasis_eq_single]
 
-/-- The `k`th coordinate of a matrix in the matrix-unit basis is its entry at
-`finProdFinEquiv.symm k`. -/
+/-- The {lean}`k`th coordinate of a matrix in the matrix-unit basis is its entry at
+{lean}`finProdFinEquiv.symm k`. -/
 @[simp]
 theorem matrixUnitBasis_repr_apply (x : Matrix (Fin n) (Fin n) S) (k : Fin (n * n)) :
     (matrixUnitBasis n S).repr x k =
@@ -94,13 +104,13 @@ theorem matrixUnitBasis_repr_apply (x : Matrix (Fin n) (Fin n) S) (k : Fin (n * 
 
 variable (R : Type u) [CommRing R]
 
-/-- The structure matrices of the matrix algebra `Mₙ(R)`: the `k`th one is the matrix, in the
-matrix-unit basis, of left multiplication by the `k`th matrix unit. -/
+/-- The structure matrices of the matrix algebra $`M_n(R)`: the {lean}`k`th one is the matrix, in
+the matrix-unit basis, of left multiplication by the {lean}`k`th matrix unit. -/
 def structureMatrix (k : Fin (n * n)) : Matrix (Fin (n * n)) (Fin (n * n)) R :=
   Algebra.leftMulMatrix (matrixUnitBasis n R) (matrixUnitBasis n R k)
 
-/-- The structure matrices are defined over the base: read in any commutative `R`-algebra `S`,
-they are the structure matrices of `Mₙ(S)`. -/
+/-- The structure matrices are defined over the base: read in any commutative {lean}`R`-algebra
+{lean}`S`, they are the structure matrices of $`M_n(S)`. -/
 theorem toMatrix_mulLeft_matrixUnitBasis [Algebra R S] (k : Fin (n * n)) :
     LinearMap.toMatrix (matrixUnitBasis n S) (matrixUnitBasis n S)
         (LinearMap.mulLeft S (matrixUnitBasis n S k)) =
@@ -118,17 +128,19 @@ section Scheme
 
 variable (n : ℕ) (R : Type u) [CommRing R]
 
-/-- The Hopf ideal of `O(GL_{n²})` cutting out the invertible linear maps of `Mₙ` that are
-multiplicative. -/
+/-- The Hopf ideal of $`O(\operatorname{GL}_{n^2})` cutting out the invertible linear maps of $`M_n`
+that are multiplicative. -/
 abbrev definingHopfIdeal : HopfIdeal R (GeneralLinear.coordinateHopfAlgebra R (n * n)) :=
   ConstantMultiplication.definingHopfIdeal R (n * n) (structureMatrix n R)
 
-/-- The coordinate Hopf algebra of `PGLₙ`, the automorphism group scheme of `Mₙ`. -/
+/-- The coordinate Hopf algebra of $`\operatorname{PGL}_n`, the automorphism group scheme of $`M_n`.
+-/
 abbrev coordinateHopfAlgebra : _root_.CommHopfAlgCat.{u} R :=
   ConstantMultiplication.coordinateHopfAlgebra R (n * n) (structureMatrix n R)
 
-/-- The projective general linear group scheme `PGLₙ` over `R`, as the automorphism group scheme
-of the matrix algebra `Mₙ`, a closed subgroup scheme of `GL_{n²}`. -/
+/-- The projective general linear group scheme $`\operatorname{PGL}_n` over {lean}`R`, as the
+automorphism group scheme of the matrix algebra $`M_n`, a closed subgroup scheme of
+$`\operatorname{GL}_{n^2}`. -/
 abbrev groupScheme :=
   ConstantMultiplication.groupScheme R (n * n) (structureMatrix n R)
 
@@ -138,8 +150,8 @@ section Points
 
 variable (n : ℕ) {R : Type u} [CommRing R] (A : Type w) [CommRing A] [Algebra R A]
 
-/-- The matrix, in the matrix-unit basis, of an `A`-algebra automorphism of `Mₙ(A)`, as a
-homomorphism into `GL_{n²}(A)`. -/
+/-- The matrix, in the matrix-unit basis, of an {lean}`A`-algebra automorphism of $`M_n(A)`, as a
+homomorphism into $`\operatorname{GL}_{n^2}(A)`. -/
 def autToGeneralLinear :
     (Matrix (Fin n) (Fin n) A ≃ₐ[A] Matrix (Fin n) (Fin n) A) →*
       Matrix.GeneralLinearGroup (Fin (n * n)) A :=
@@ -148,8 +160,8 @@ def autToGeneralLinear :
 
 variable {A}
 
-/-- The underlying matrix of `autToGeneralLinear n A e` is the matrix of `e` in the matrix-unit
-basis. -/
+/-- The underlying matrix of {lean}`autToGeneralLinear n A e` is the matrix of {lean}`e` in the
+matrix-unit basis. -/
 @[simp]
 theorem coe_autToGeneralLinear (e : Matrix (Fin n) (Fin n) A ≃ₐ[A] Matrix (Fin n) (Fin n) A) :
     (autToGeneralLinear n A e : Matrix (Fin (n * n)) (Fin (n * n)) A) =
@@ -157,7 +169,7 @@ theorem coe_autToGeneralLinear (e : Matrix (Fin n) (Fin n) A ≃ₐ[A] Matrix (F
   ext i j
   simp [autToGeneralLinear, LinearMap.toMatrixAlgEquiv_apply, LinearMap.toMatrix_apply]
 
-/-- An algebra automorphism of `Mₙ(A)` is determined by its matrix. -/
+/-- An algebra automorphism of $`M_n(A)` is determined by its matrix. -/
 theorem autToGeneralLinear_injective : Function.Injective (autToGeneralLinear n A) := by
   intro e₁ e₂ h
   have h' := congrArg (fun g : Matrix.GeneralLinearGroup (Fin (n * n)) A =>
@@ -166,7 +178,7 @@ theorem autToGeneralLinear_injective : Function.Injective (autToGeneralLinear n 
   exact AlgEquiv.ext fun x => LinearMap.congr_fun h' x
 
 variable (R) in
-/-- The matrix in the matrix-unit basis of a linear endomorphism of `Mₙ(A)` preserves the
+/-- The matrix in the matrix-unit basis of a linear endomorphism of $`M_n(A)` preserves the
 multiplication exactly when the endomorphism is multiplicative. -/
 theorem preserves_toMatrix_iff (f : Matrix (Fin n) (Fin n) A →ₗ[A] Matrix (Fin n) (Fin n) A) :
     ConstantMultiplication.Preserves R (n * n) (structureMatrix n R)
@@ -176,8 +188,8 @@ theorem preserves_toMatrix_iff (f : Matrix (Fin n) (Fin n) A →ₗ[A] Matrix (F
     (matrixUnitBasis n A) (toMatrix_mulLeft_matrixUnitBasis n A R) f
 
 variable (R) in
-/-- **An invertible matrix preserves the multiplication of `Mₙ(A)` exactly when it is the matrix
-of an algebra automorphism.** Multiplicativity and bijectivity force the identity to be
+/-- *An invertible matrix preserves the multiplication of $`M_n(A)` exactly when it is the matrix
+of an algebra automorphism.* Multiplicativity and bijectivity force the identity to be
 preserved. -/
 theorem preserves_iff_mem_range_autToGeneralLinear
     (g : Matrix.GeneralLinearGroup (Fin (n * n)) A) :
@@ -209,9 +221,9 @@ theorem preserves_iff_mem_range_autToGeneralLinear
     exact fun x y => map_mul e x y
 
 variable (R) in
-/-- **The matrix points of `PGLₙ` are the matrices of algebra automorphisms**: the subgroup of
-`GL_{n²}(A)` cut out by the defining Hopf ideal is the image of the automorphism group of
-`Mₙ(A)`. -/
+/-- *The matrix points of $`\operatorname{PGL}_n` are the matrices of algebra automorphisms*: the
+subgroup of $`\operatorname{GL}_{n^2}(A)` cut out by the defining Hopf ideal is the image of the
+automorphism group of $`M_n(A)`. -/
 theorem hopfIdealPointsSubgroup_definingHopfIdeal (A : Type w) [CommRing A] [Algebra R A] :
     GeneralLinear.hopfIdealPointsSubgroup (n * n) (definingHopfIdeal n R) A =
       (autToGeneralLinear n A).range := by
@@ -224,9 +236,9 @@ theorem hopfIdealPointsSubgroup_definingHopfIdeal (A : Type w) [CommRing A] [Alg
   exact h
 
 variable (R) in
-/-- **The points of `PGLₙ` are the automorphisms of the matrix algebra**: for every commutative
-`R`-algebra `A`, the group of `A`-points of `PGLₙ` is the group of `A`-algebra automorphisms of
-`Mₙ(A)`. -/
+/-- *The points of $`\operatorname{PGL}_n` are the automorphisms of the matrix algebra*: for every
+commutative {lean}`R`-algebra {lean}`A`, the group of {lean}`A`-points of $`\operatorname{PGL}_n` is
+the group of {lean}`A`-algebra automorphisms of $`M_n(A)`. -/
 def pointsMulEquiv (A : CommAlgCat.{w} R) :
     HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra n R) A ≃*
       (Matrix (Fin n) (Fin n) A ≃ₐ[A] Matrix (Fin n) (Fin n) A) :=
@@ -234,9 +246,9 @@ def pointsMulEquiv (A : CommAlgCat.{w} R) :
     ((MulEquiv.subgroupCongr (hopfIdealPointsSubgroup_definingHopfIdeal n R A)).trans
       (MonoidHom.ofInjective (autToGeneralLinear_injective n (A := A))).symm)
 
-/-- The automorphism attached to a point of `PGLₙ` has, as its matrix, the invertible matrix of
-the underlying point of `GL_{n²}`. Together with `autToGeneralLinear_injective` this determines
-`pointsMulEquiv`. -/
+/-- The automorphism attached to a point of $`\operatorname{PGL}_n` has, as its matrix, the
+invertible matrix of the underlying point of $`\operatorname{GL}_{n^2}`. Together with
+{name}`autToGeneralLinear_injective` this determines {name}`pointsMulEquiv`. -/
 @[simp]
 theorem autToGeneralLinear_pointsMulEquiv (A : CommAlgCat.{w} R)
     (q : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra n R) A) :
@@ -247,9 +259,10 @@ theorem autToGeneralLinear_pointsMulEquiv (A : CommAlgCat.{w} R)
     MonoidHom.apply_ofInjective_symm, MulEquiv.subgroupCongr_apply,
     GeneralLinear.coe_hopfIdealPointsSubgroupMulEquiv_apply]
 
-/-- **Naturality of the automorphisms attached to points of `PGLₙ`**: the automorphism of `Mₙ(B)`
-attached to the image of a point along `φ : A ⟶ B` extends the automorphism of `Mₙ(A)` attached to
-the point, `e' (x.map φ) = (e x).map φ`. -/
+/-- *Naturality of the automorphisms attached to points of $`\operatorname{PGL}_n`*: the
+automorphism of $`M_n(B)` attached to the image of a point along $`\varphi : A \longrightarrow B`
+extends the automorphism of $`M_n(A)` attached to the point,
+$`e'(\operatorname{map}(\varphi, x)) = \operatorname{map}(\varphi, e(x))`. -/
 theorem pointsMulEquiv_mapPoints {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
     (q : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra n R) A)
     (x : Matrix (Fin n) (Fin n) A) :

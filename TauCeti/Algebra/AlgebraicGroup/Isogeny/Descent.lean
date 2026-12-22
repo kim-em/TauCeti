@@ -11,6 +11,8 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.BaseChange
 import TauCeti.RingTheory.TensorProduct.Descent
 import Mathlib.RingTheory.Finiteness.Descent
 
+set_option doc.verso true
+
 /-!
 # Descent of isogenies
 
@@ -23,16 +25,17 @@ Finiteness and faithful flatness descend as properties of ring homomorphisms. Ce
 descends because formation of the kernel Hopf ideal commutes with field extension, and a
 faithfully flat extension reflects centrality of Hopf ideals.
 
-The descent equivalences use a common universe for the base ring, extension ring, and
-coordinate Hopf algebras, as required by `IsIsogeny.baseChange` and
-`IsCentralIsogeny.baseChange`. On the reflection side, `RingHom.CodescendsAlong` quantifies its
-entire pushout square in one universe, as does `RingHom.CodescendsAlong.of_tensorProduct_map`.
-Algebraic closure stays in the universe of the field, so these restrictions still allow descent
-from an algebraic closure when the coordinate algebras lie in that universe.
+The descent equivalences use a common universe for the base ring, extension ring, and coordinate
+Hopf algebras, as required by {name}`TauCeti.CommHopfAlgCat.IsIsogeny.baseChange` and
+{name}`TauCeti.CommHopfAlgCat.IsCentralIsogeny.baseChange`. On the reflection side,
+{name}`RingHom.CodescendsAlong` quantifies its entire pushout square in one universe, as does
+{name}`RingHom.CodescendsAlong.of_tensorProduct_map`. Algebraic closure stays in the universe of the
+field, so these restrictions still allow descent from an algebraic closure when the coordinate
+algebras lie in that universe.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2 and 12.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2 and 12.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChang
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Tensor
 public import Mathlib.RingTheory.Etale.Descent
 
+set_option doc.verso true
+
 /-!
 # Smooth affine group homomorphisms detected on their kernels
 
@@ -18,16 +20,17 @@ and neither ambient group is required to be smooth or of finite type. This reduc
 smoothness of quotient homomorphisms to the geometry of their identity fibres.
 
 The forward implication identifies the kernel with the fibre over the identity using
-`CommHopfAlgCat.quotientKernelHopfIdealAlgEquiv`. For the converse,
-`CommHopfAlgCat.kernelPairTensorEquiv` identifies the source base change of the
-homomorphism with the projection from the source times the kernel. Smoothness of this
-projection descends along the faithfully flat coordinate map, using Mathlib's
-`Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat`.
+{name (full := TauCeti.CommHopfAlgCat.quotientKernelHopfIdealAlgEquiv)}`CommHopfAlgCat.quotientKernelHopfIdealAlgEquiv`.
+For the converse,
+{name (full := TauCeti.CommHopfAlgCat.kernelPairTensorEquiv)}`CommHopfAlgCat.kernelPairTensorEquiv`
+identifies the source base change of the homomorphism with the projection from the source times the
+kernel. Smoothness of this projection descends along the faithfully flat coordinate map, using
+Mathlib's {name}`Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §14.
-* J. S. Milne, *Algebraic Groups* (2017), §1.e.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.e.
 -/
 
 public section
@@ -71,8 +74,9 @@ theorem smooth_iff_algebraSmooth_quotient_kernelHopfIdeal (f : H ⟶ K)
   exact Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat K
 
 /-- Smoothness is closed under faithfully flat extensions of affine groups: if the target of a
-faithfully flat homomorphism and its scheme-theoretic kernel are smooth over the base, then so
-is its source. For the coordinate morphism `f : H ⟶ K`, the source group is `Spec K`. -/
+faithfully flat homomorphism and its scheme-theoretic kernel are smooth over the base, then so is
+its source. For the coordinate morphism $`f : H \longrightarrow K`, the source group is
+$`\operatorname{Spec} K`. -/
 theorem algebraSmooth_of_algebraSmooth_quotient_kernelHopfIdeal (f : H ⟶ K)
     (hf : f.hom.toAlgHom.toRingHom.FaithfullyFlat) [Algebra.Smooth R H]
     (hker : Algebra.Smooth R (K ⧸ (kernelHopfIdeal f).toIdeal)) :

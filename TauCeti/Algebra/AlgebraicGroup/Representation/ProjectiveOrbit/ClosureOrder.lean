@@ -10,28 +10,32 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Boundary
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.ClosedOrbit
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Dimension
 
+set_option doc.verso true
+
 /-!
 # The closure relation between projective orbits
 
-Let `G = Spec H` be an affine group of finite type over an algebraically closed field `k`, acting
-on a finite-dimensional representation `M`. For lines `[m]` and `[n]` in `P(M)` with orbits `Oₘ`
-and `Oₙ`, the full topological images of the projective orbit morphisms, this file compares
-`Oₙ` with the closure of `Oₘ`:
+Let $`G = \operatorname{Spec} H` be an affine group of finite type over an algebraically closed
+field $`k`, acting on a finite-dimensional representation $`M`. For lines $`[m]` and $`[n]` in
+$`P(M)` with orbits $`O_m` and $`O_n`, the full topological images of the projective orbit
+morphisms, this file compares $`O_n` with the closure of $`O_m`:
 
-* `Oₙ ⊆ closure Oₘ` exactly when the line `[n]` lies in `closure Oₘ`, because the closure is closed
-  and invariant under rational translations;
-* if `[n]` lies in `closure Oₘ`, then `dim Oₙ ≤ dim Oₘ`, with equality only when `Oₙ = Oₘ`;
-* consequently, if each of `[m]` and `[n]` lies in the closure of the orbit of the other, the two
+* $`O_n \subseteq \operatorname{closure}(O_m)` exactly when the line $`[n]` lies in
+  $`\operatorname{closure}(O_m)`, because the closure is closed and invariant under rational
+  translations;
+* if $`[n]` lies in $`\operatorname{closure}(O_m)`, then $`\dim O_n \le \dim O_m`, with equality
+  only when $`O_n = O_m`;
+* consequently, if each of $`[m]` and $`[n]` lies in the closure of the orbit of the other, the two
   orbits coincide.
 
-These are the reflexivity, transitivity and antisymmetry inputs for the closure order on orbits,
-in which `O ≤ O'` means `O ⊆ closure O'`. Neither connectedness, smoothness nor reducedness of the
-group is assumed.
+These are the reflexivity, transitivity and antisymmetry inputs for the closure order on orbits, in
+which $`O \le O'` means $`O \subseteq \operatorname{closure}(O')`. Neither connectedness, smoothness
+nor reducedness of the group is assumed.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., GTM 126, §1.8.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., GTM 126, §1.8.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   Van Nostrand Reinhold, 1993, §6.2.
 -/
 
@@ -47,8 +51,8 @@ variable {k H M : Type u} [Field k] [IsAlgClosed k] [CommRing H] [HopfAlgebra k 
   [Algebra.FiniteType k H] [AddCommGroup M] [Module k M] [Comodule k H M]
   [Module.Finite k M]
 
-/-- The orbit of the line `[n]` lies in the closure of the orbit of `[m]` exactly when the line
-`[n]` itself does. -/
+/-- The orbit of the line $`[n]` lies in the closure of the orbit of $`[m]` exactly when the line
+$`[n]` itself does. -/
 theorem range_projectiveOrbitMap_subset_closure_iff
     (m : M) (hm : Module.IsUnimodular k m) (n : M) (hn : Module.IsUnimodular k n) :
     Set.range (projectiveOrbitMap (H := H) n hn) ⊆
@@ -59,8 +63,8 @@ theorem range_projectiveOrbitMap_subset_closure_iff
     Set.mapsTo_iff_image_subset.mpr
       (image_projectivePointTranslation_closure_range_projectiveOrbitMap g m hm).subset
 
-/-- The closure of the orbit of the line `[n]` lies in the closure of the orbit of `[m]` exactly
-when the line `[n]` lies in the closure of the orbit of `[m]`. -/
+/-- The closure of the orbit of the line $`[n]` lies in the closure of the orbit of $`[m]` exactly
+when the line $`[n]` lies in the closure of the orbit of $`[m]`. -/
 theorem closure_range_projectiveOrbitMap_subset_closure_iff
     (m : M) (hm : Module.IsUnimodular k m) (n : M) (hn : Module.IsUnimodular k n) :
     closure (Set.range (projectiveOrbitMap (H := H) n hn)) ⊆
@@ -80,8 +84,8 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_le_of_mem_closure
   exact (Topology.IsEmbedding.inclusion ((range_projectiveOrbitMap_subset_closure_iff
     m hm n hn).mpr hnm)).isInducing.topologicalKrullDim_le
 
-/-- **An orbit in the closure of an orbit of no larger dimension is that orbit.** If the line
-`[n]` lies in the closure of the orbit of `[m]` and `dim Oₘ ≤ dim Oₙ`, then `Oₙ = Oₘ`. -/
+/-- *An orbit in the closure of an orbit of no larger dimension is that orbit.* If the line $`[n]`
+lies in the closure of the orbit of $`[m]` and $`\dim O_m \le \dim O_n`, then $`O_n = O_m`. -/
 theorem range_projectiveOrbitMap_eq_of_mem_closure_of_le
     {m : M} (hm : Module.IsUnimodular k m) {n : M} (hn : Module.IsUnimodular k n)
     (hnm : projectiveOrbitMap (H := H) n hn (AlgHom.kernelPoint (Bialgebra.counitAlgHom k H)) ∈
@@ -94,7 +98,7 @@ theorem range_projectiveOrbitMap_eq_of_mem_closure_of_le
   by_contra h
   exact (topologicalKrullDim_range_projectiveOrbitMap_lt hm hn ⟨hnm, h⟩).not_ge hdim
 
-/-- **Antisymmetry of the closure relation.** If each of the lines `[m]` and `[n]` lies in the
+/-- *Antisymmetry of the closure relation.* If each of the lines $`[m]` and $`[n]` lies in the
 closure of the orbit of the other, the two orbits coincide. -/
 theorem range_projectiveOrbitMap_eq_of_mem_closure_of_mem_closure
     {m : M} (hm : Module.IsUnimodular k m) {n : M} (hn : Module.IsUnimodular k n)

@@ -11,6 +11,8 @@ import TauCeti.Algebra.Bialgebra.GaloisDescent
 import TauCeti.Algebra.Bialgebra.GroupLike.Lift
 import Mathlib.FieldTheory.IsSepClosed
 
+set_option doc.verso true
+
 /-!
 # Descent of character maps between groups of multiplicative type
 
@@ -20,13 +22,13 @@ algebras split over the separable closure, which is Galois over the ground field
 This avoids assuming that the algebraic closure is separable.
 
 The separate perfect-field descent theorem
-(`TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Character.Descent`) allows an arbitrary
-target coordinate algebra. Here both coordinate algebras must be of multiplicative type. The
-torus character-lattice equivalence consumes this arbitrary-field form.
+({module -checked}`TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Character.Descent`) allows an
+arbitrary target coordinate algebra. Here both coordinate algebras must be of multiplicative type.
+The torus character-lattice equivalence consumes this arbitrary-field form.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 -/
 
 public section

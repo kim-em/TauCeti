@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Basic
 import TauCeti.Algebra.AlgebraicGroup.Connected.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Smooth.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductivity under extension of the base field
@@ -19,30 +22,30 @@ the extension may be transcendental or inseparable. In particular, a group is re
 it becomes reductive over some extension field, for instance over an algebraic closure or over a
 field where it splits.
 
-A group `G` over `k` is reductive when it is smooth and geometrically connected and the unipotent
-radical of `G` over `AlgebraicClosure k` is trivial. Smoothness and geometric connectedness are
-insensitive to field extension. For an extension `K / k`, the field `AlgebraicClosure K` is an
-extension of `AlgebraicClosure k`, which is perfect, and the unipotent radical commutes with
-every extension of a perfect field
-(`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_perfectField`). So
-the unipotent radical over `AlgebraicClosure K` is trivial exactly when the unipotent radical over
-`AlgebraicClosure k` is. The unipotent radical over the ground field itself need not commute with
-an inseparable extension; reductivity is a condition on the geometric fibre, which is why it
-does.
+A group $`G` over $`k` is reductive when it is smooth and geometrically connected and the unipotent
+radical of $`G` over {name}`AlgebraicClosure` of $`k` is trivial. Smoothness and geometric
+connectedness are insensitive to field extension. For an extension $`K / k`, the field
+{name}`AlgebraicClosure` of $`K` is an extension of {name}`AlgebraicClosure` of $`k`, which is
+perfect, and the unipotent radical commutes with every extension of a perfect field
+({name}`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_perfectField`).
+So the unipotent radical over {name}`AlgebraicClosure` of $`K` is trivial exactly when the unipotent
+radical over {name}`AlgebraicClosure` of $`k` is. The unipotent radical over the ground field itself
+need not commute with an inseparable extension; reductivity is a condition on the geometric fibre,
+which is why it does.
 
 ## Main declarations
 
-* `TauCeti.reductiveCommHopfAlgProperty.baseChange_iff`: a finite-type affine group is reductive
-  exactly when it becomes reductive after a field extension.
-* `TauCeti.reductiveCommHopfAlgProperty.baseChange`: preservation of reductivity.
-* `TauCeti.reductiveCommHopfAlgProperty.of_baseChange`: descent of reductivity.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.baseChange_iff`: a finite-type affine group is
+  reductive exactly when it becomes reductive after a field extension.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.baseChange`: preservation of reductivity.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.of_baseChange`: descent of reductivity.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definitions 6.44–6.46 and Chapter 19 (Proposition 19.9
+* J. S. Milne, _Algebraic Groups_ (2017), Definitions 6.44–6.46 and Chapter 19 (Proposition 19.9
   for the unipotent radical under separable extensions).
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, 2nd ed. (2015), Proposition 1.1.9.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, 2nd ed. (2015), Proposition 1.1.9.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 -/
 
 public section
@@ -56,7 +59,7 @@ variable {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
 -- The defining simp lemma `reductiveCommHopfAlgProperty_iff` already expands the left-hand side,
 -- so adding this equivalence to the simp set would violate simpNF.
-/-- **Reductivity is invariant under every field extension.** A finite-type affine group over a
+/-- *Reductivity is invariant under every field extension.* A finite-type affine group over a
 field is reductive exactly when it becomes reductive after a field extension, which may be
 transcendental or inseparable. -/
 theorem baseChange_iff (H : FiniteTypeCommHopfAlgCat.{u, u} k) :

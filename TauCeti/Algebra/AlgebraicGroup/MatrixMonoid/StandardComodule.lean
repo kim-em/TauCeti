@@ -9,34 +9,42 @@ public import TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.Representation
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.FromMatrix
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.PointAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the matrix monoid
 
-The generic matrix defines a coaction of the matrix-coordinate bialgebra `R[Xᵢⱼ]` on the column
-space `ι → R`: the `j`-th standard basis vector goes to the `j`-th column of the generic matrix,
-`eⱼ ↦ ∑ᵢ eᵢ ⊗ Xᵢⱼ`. This is the standard representation of the monoid scheme `Mat_ι`, the
-tautological action of `End(V)` on `V` for `V = Rⁱ` with its standard basis. Under the canonical
-identification `A ⊗[R] (ι → R) ≃ (ι → A)`, a matrix with entries in `A` acts by matrix-vector
-multiplication (`TauCeti.MatrixMonoid.piScalarRight_comp_matrixRepresentation_standardComodule`).
+The generic matrix defines a coaction of the matrix-coordinate bialgebra $`R[X_{ij}]` on the column
+space $`\iota \to R`: the $`j`-th standard basis vector goes to the $`j`-th column of the generic
+matrix, $`e_j \mapsto \sum_i e_i \otimes X_{ij}`. This is the standard representation of the monoid
+scheme $`\operatorname{Mat}_{\iota}`, the tautological action of $`\operatorname{End}(V)` on $`V`
+for $`V = R^i` with its standard basis. Under the canonical identification
+$`A \otimes_{R} (\iota \to R) \simeq (\iota \to A)`, a matrix with entries in $`A` acts by
+matrix-vector multiplication
+({forward}`TauCeti.MatrixMonoid.piScalarRight_comp_matrixRepresentation_standardComodule`).
 
-This follows the standard comodule `TauCeti.GeneralLinear.standardComodule` of `GLₙ` and its
-matrix action `TauCeti.GeneralLinear.piScalarRight_comp_endOfPoint`, with the coordinate
-bialgebra in place of the Hopf algebra; the matrix action is read off from the general
-computation `TauCeti.Comodule.piScalarRight_comp_endOfPoint` of point actions on column spaces.
+This follows the standard comodule
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule")}`TauCeti.GeneralLinear.standardComodule`
+of $`\operatorname{GL}_n` and its matrix action
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule")}`TauCeti.GeneralLinear.piScalarRight_comp_endOfPoint`,
+with the coordinate bialgebra in place of the Hopf algebra; the matrix action is read off from the
+general computation {name}`TauCeti.Comodule.piScalarRight_comp_endOfPoint` of point actions on
+column spaces.
 
 ## Main declarations
 
-* `TauCeti.MatrixMonoid.standardComodule`: the standard comodule of the matrix monoid.
-* `TauCeti.MatrixMonoid.coefficientMatrix_standardComodule`: its coefficient matrix in the
+* {forward}`TauCeti.MatrixMonoid.standardComodule`: the standard comodule of the matrix monoid.
+* {forward}`TauCeti.MatrixMonoid.coefficientMatrix_standardComodule`: its coefficient matrix in the
   standard basis is the generic matrix.
-* `TauCeti.MatrixMonoid.piScalarRight_comp_matrixRepresentation_standardComodule`: a matrix acts
-  on the standard representation by multiplication.
+* {forward}`TauCeti.MatrixMonoid.piScalarRight_comp_matrixRepresentation_standardComodule`: a matrix
+  acts on the standard representation by multiplication.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §4.a.
-* J. A. Green, *Polynomial Representations of GLₙ*, §2.
+* J. S. Milne, _Algebraic Groups_ (2017), §4.a.
+* J. A. Green, _Polynomial Representations of GLₙ_, §2.
 -/
 
 public section
@@ -59,7 +67,7 @@ private theorem counit_basisFun_genericMatrix (i j : ι) :
     (map_counitAlgHom_genericMatrix R ι) i j
 
 /-- The standard right comodule of the matrix-coordinate bialgebra on the column space: the
-`j`-th basis vector goes to the `j`-th column of the generic matrix. -/
+$`j`-th basis vector goes to the $`j`-th column of the generic matrix. -/
 @[instance_reducible]
 noncomputable def standardComodule : Comodule R (coordinateBialgebra R ι) (ι → R) :=
   Comodule.matrixComodule R (genericMatrix R ι) (map_comulAlgHom_genericMatrix R ι)
@@ -71,8 +79,8 @@ theorem standardComodule_coact :
   Comodule.matrixComodule_coact R (genericMatrix R ι) (map_comulAlgHom_genericMatrix R ι)
     (counit_basisFun_genericMatrix R ι)
 
-/-- The standard coaction sends the `j`-th basis vector to the `j`-th column of the generic
-matrix. -/
+/-- The standard coaction sends the {lean}`j`-th basis vector to the {lean}`j`-th column of the
+generic matrix. -/
 theorem standardComodule_coact_single (j : ι) :
     (standardComodule R ι).coact (Pi.single j 1) =
       ∑ i, (Pi.single i (1 : R) : ι → R) ⊗ₜ[R]
@@ -91,9 +99,9 @@ theorem coefficientMatrix_standardComodule :
 
 variable {R ι} {A : Type*} [CommSemiring A] [Algebra R A]
 
-/-- **Matrices act on the standard representation by multiplication.** Under the canonical
-identification `A ⊗[R] (ι → R) ≃ (ι → A)`, a matrix `g` with entries in `A` acts on the standard
-comodule as `v ↦ g *ᵥ v`. -/
+/-- *Matrices act on the standard representation by multiplication.* Under the canonical
+identification $`A \otimes_{R} (\iota \to R) \simeq (\iota \to A)`, a matrix {lean}`g` with entries
+in {lean}`A` acts on the standard comodule as {lean}`fun v : ι → A => g *ᵥ v`. -/
 theorem piScalarRight_comp_matrixRepresentation_standardComodule (g : Matrix ι ι A) :
     letI := standardComodule R ι
     (TensorProduct.piScalarRight R A A ι).toLinearMap ∘ₗ matrixRepresentation (ι → R) g =

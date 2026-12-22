@@ -8,49 +8,60 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.Bialgebra.TensorProduct
 public import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of convolution monoids of algebra maps
 
-For two bialgebras `H₁` and `H₂` over `R` and every commutative `R`-algebra `A`, the
-convolution monoid of algebra maps `(H₁ ⊗[R] H₂) →ₐ[R] A` is multiplicatively equivalent to
-the product of the convolution monoids `H₁ →ₐ[R] A` and `H₂ →ₐ[R] A` (`pointsMulEquiv`).
-The bialgebras need not be commutative. When they are Hopf algebras these convolution monoids
-are groups, so the equivalence is automatically a group isomorphism.
+For two bialgebras $`H_1` and $`H_2` over $`R` and every commutative $`R`-algebra $`A`, the
+convolution monoid of algebra maps $`\operatorname{Hom}_{R\text{-alg}}(H_1 \otimes_R H_2, A)` is
+multiplicatively equivalent to the product of the convolution monoids
+$`\operatorname{Hom}_{R\text{-alg}}(H_1, A)` and $`\operatorname{Hom}_{R\text{-alg}}(H_2, A)`
+({forward (full := TauCeti.AffineGroup.Product.pointsMulEquiv)}`pointsMulEquiv`). The bialgebras
+need not be commutative. When they are Hopf algebras these convolution monoids are groups, so the
+equivalence is automatically a group isomorphism.
 
-For commutative Hopf algebras, `H₁ ⊗[R] H₂` is the coordinate algebra of the direct product
-of the affine group schemes `Spec H₁` and `Spec H₂`. The equivalence identifies the points
-of this product group scheme with the product of the points of the two factors.
+For commutative Hopf algebras, $`H_1 \otimes_{R} H_2` is the coordinate algebra of the direct
+product of the affine group schemes $`\operatorname{Spec} H_1` and $`\operatorname{Spec} H_2`. The
+equivalence identifies the points of this product group scheme with the product of the points of the
+two factors.
 
-The equivalence sends a point `f : (H₁ ⊗[R] H₂) →ₐ[R] A` to its two restrictions
-`f ∘ (· ⊗ₜ 1)` and `f ∘ (1 ⊗ₜ ·)`; its inverse is Mathlib's tensor-product product map,
-`Algebra.TensorProduct.productMap f₁ f₂ : x ⊗ₜ y ↦ f₁ x * f₂ y`. Both restrictions are
-instances of pre-composition with the bialgebra morphisms from
-`TauCeti.Algebra.Bialgebra.TensorProduct`, so the restriction map is a monoid homomorphism by
-`BialgHom.mapDomain`; Mathlib's product map is its inverse by the universal property.
+The equivalence sends a point $`f \in \operatorname{Hom}_{R\text{-alg}}(H_1 \otimes_R H_2, A)` to
+its two restrictions $`f \circ (\cdot \otimes 1)` and $`f \circ (1 \otimes \cdot)`; its inverse is
+Mathlib's tensor-product product map,
+$`\operatorname{productMap}(f_1, f_2) : x \otimes y \mapsto f_1(x) \cdot f_2(y)`. Both restrictions
+are instances of pre-composition with the bialgebra morphisms from
+{module}`TauCeti.Algebra.Bialgebra.TensorProduct`, so the restriction map is a monoid homomorphism
+by {name}`BialgHom.mapDomain`; Mathlib's product map is its inverse by the universal property.
 
 ## Main definitions
 
-* `TauCeti.Bialgebra.TensorProduct.includeLeft` and
-  `TauCeti.Bialgebra.TensorProduct.includeRight`: the inclusions `x ↦ x ⊗ₜ 1` and
-  `y ↦ 1 ⊗ₜ y` packaged as bialgebra morphisms.
-* `TauCeti.AffineGroup.Product.pointsMulEquiv`: the convolution monoid isomorphism between
-  `(H₁ ⊗[R] H₂) →ₐ[R] A` and the product `(H₁ →ₐ[R] A) × (H₂ →ₐ[R] A)`. When `H₁` and `H₂` are
-  Hopf algebras these are convolution groups, so this is automatically a group isomorphism.
-* `TauCeti.AffineGroup.Product.mapDomain_projectLeft` and `mapDomain_projectRight`: precomposition
-  with a tensor-product projection inserts a point into the corresponding product factor.
-* `TauCeti.AffineGroup.Product.pointsMulEquiv_mapDomain_mulBialgHom_comp_map`:
+* {name}`TauCeti.Bialgebra.TensorProduct.includeLeft` and
+  {name}`TauCeti.Bialgebra.TensorProduct.includeRight`: the inclusions $`x \mapsto x \otimes 1` and
+  $`y \mapsto 1 \otimes y` packaged as bialgebra morphisms.
+* {forward}`TauCeti.AffineGroup.Product.pointsMulEquiv`: the convolution monoid isomorphism between
+  $`\operatorname{Hom}_{R\text{-alg}}(H_1 \otimes_R H_2, A)` and the product
+  $`\operatorname{Hom}_{R\text{-alg}}(H_1, A) \times \operatorname{Hom}_{R\text{-alg}}(H_2, A)`.
+  When $`H_1` and $`H_2` are Hopf algebras these are convolution groups, so this is automatically a
+  group isomorphism.
+* {forward}`TauCeti.AffineGroup.Product.mapDomain_projectLeft` and
+  {forward (full := TauCeti.AffineGroup.Product.mapDomain_projectRight)}`mapDomain_projectRight`:
+  precomposition with a tensor-product projection inserts a point into the corresponding product
+  factor.
+* {forward}`TauCeti.AffineGroup.Product.pointsMulEquiv_mapDomain_mulBialgHom_comp_map`:
   evaluation on a product morphism gives the pair of its images.
-* `TauCeti.AffineGroup.Product.pointsMulEquiv_mapValue`: the product-points equivalence is
+* {forward}`TauCeti.AffineGroup.Product.pointsMulEquiv_mapValue`: the product-points equivalence is
   natural in the value algebra.
 
 ## References
 
 The tensor-product bialgebra structure and its unit and identity
-isomorphisms are from Mathlib's `Mathlib.RingTheory.Bialgebra.TensorProduct`; the universal
-property `Algebra.TensorProduct.lift` is from Mathlib's
-`Mathlib.RingTheory.TensorProduct.Maps`. The convolution monoid and its contravariant
-functoriality `BialgHom.mapDomain` are Tau Ceti's existing functor-of-points
+isomorphisms are from Mathlib's {module}`Mathlib.RingTheory.Bialgebra.TensorProduct`; the universal
+property {name}`Algebra.TensorProduct.lift` is from Mathlib's
+{module}`Mathlib.RingTheory.TensorProduct.Maps`. The convolution monoid and its contravariant
+functoriality {name}`BialgHom.mapDomain` are Tau Ceti's existing functor-of-points
 infrastructure, built on the Mathlib convolution monoid of Yaël Dillies, Michał Mrugała and
 Yunzhou Xie.
 -/
@@ -69,9 +80,9 @@ variable {R H₁ H₂ A : Type*} [CommSemiring R]
 variable [Semiring H₁] [Semiring H₂] [_root_.Bialgebra R H₁] [_root_.Bialgebra R H₂]
 variable [CommSemiring A] [Algebra R A]
 
-/-- Restriction of an algebra map out of `H₁ ⊗[R] H₂` to its two factors, as a monoid
+/-- Restriction of an algebra map out of $`H_1 \otimes_{R} H_2` to its two factors, as a monoid
 homomorphism of convolution monoids. Its components are pre-composition with the bialgebra
-inclusions `includeLeft` and `includeRight`. -/
+inclusions {name}`includeLeft` and {name}`includeRight`. -/
 noncomputable def restrictHom :
     WithConv ((H₁ ⊗[R] H₂) →ₐ[R] A) →*
       WithConv (H₁ →ₐ[R] A) × WithConv (H₂ →ₐ[R] A) :=
@@ -81,13 +92,14 @@ noncomputable def restrictHom :
 theorem restrictHom_apply (f : WithConv ((H₁ ⊗[R] H₂) →ₐ[R] A)) :
     restrictHom f = (BialgHom.mapDomain includeLeft f, BialgHom.mapDomain includeRight f) := (rfl)
 
-/-- The convolution monoid of `R`-algebra homomorphisms out of a tensor product of
-bialgebras `H₁ ⊗[R] H₂` is the product of the convolution monoids out of `H₁` and `H₂`.
+/-- The convolution monoid of {lean}`R`-algebra homomorphisms out of a tensor product of bialgebras
+$`H_1 \otimes_{R} H_2` is the product of the convolution monoids out of {lean}`H₁` and {lean}`H₂`.
 
 For commutative bialgebras, this computes the functor of points of the direct product of
-`Spec H₁` and `Spec H₂`: Mathlib's product map sends `x ⊗ₜ y` to `f₁ x * f₂ y`, and
-convolution is computed componentwise. When `H₁` and `H₂` are Hopf algebras these convolution
-monoids are groups (`AlgHom.convGroupOfSemiring`), so this is automatically a group isomorphism. -/
+$`\operatorname{Spec} H_1` and $`\operatorname{Spec} H_2`: Mathlib's product map sends
+$`x \otimes y` to $`f_1(x) \cdot f_2(y)`, and convolution is computed componentwise. When {lean}`H₁`
+and {lean}`H₂` are Hopf algebras these convolution monoids are groups
+({name}`AlgHom.convGroupOfSemiring`), so this is automatically a group isomorphism. -/
 noncomputable def pointsMulEquiv :
     WithConv ((H₁ ⊗[R] H₂) →ₐ[R] A) ≃* WithConv (H₁ →ₐ[R] A) × WithConv (H₂ →ₐ[R] A) where
   toFun := restrictHom
@@ -155,7 +167,7 @@ variable {B : Type*} [CommSemiring B] [Algebra R B]
 
 /-- Restricting a product point to the two factors commutes with post-composition in the value
 algebra. This is the naturality square for the restriction homomorphism underlying
-`pointsMulEquiv`. -/
+{name}`pointsMulEquiv`. -/
 theorem restrictHom_mapValue (φ : A →ₐ[R] B)
     (f : WithConv ((H₁ ⊗[R] H₂) →ₐ[R] A)) :
     restrictHom (AlgHom.mapValue (H := H₁ ⊗[R] H₂) φ f) =
@@ -170,9 +182,9 @@ theorem restrictHom_mapValue (φ : A →ₐ[R] B)
 
 /-- The product-points equivalence is natural in the value algebra.
 
-Post-composing an algebra map `(H₁ ⊗[R] H₂) →ₐ[R] A` by `φ : A →ₐ[R] B`, then restricting
-to its two factors, gives the same pair as first restricting and then post-composing each
-factor map by `φ`. -/
+Post-composing an algebra map {lean}`(H₁ ⊗[R] H₂) →ₐ[R] A` by {lean}`φ : A →ₐ[R] B`, then
+restricting to its two factors, gives the same pair as first restricting and then post-composing
+each factor map by {lean}`φ`. -/
 theorem pointsMulEquiv_mapValue (φ : A →ₐ[R] B)
     (f : WithConv ((H₁ ⊗[R] H₂) →ₐ[R] A)) :
     pointsMulEquiv (A := B) (AlgHom.mapValue (H := H₁ ⊗[R] H₂) φ f) =
@@ -180,14 +192,14 @@ theorem pointsMulEquiv_mapValue (φ : A →ₐ[R] B)
         AlgHom.mapValue (H := H₂) φ (pointsMulEquiv f).2) :=
   restrictHom_mapValue φ f
 
-/-- First-component form of `pointsMulEquiv_mapValue`. -/
+/-- First-component form of {name}`pointsMulEquiv_mapValue`. -/
 theorem pointsMulEquiv_mapValue_fst (φ : A →ₐ[R] B)
     (f : WithConv ((H₁ ⊗[R] H₂) →ₐ[R] A)) :
     (pointsMulEquiv (A := B) (AlgHom.mapValue (H := H₁ ⊗[R] H₂) φ f)).1 =
       AlgHom.mapValue (H := H₁) φ (pointsMulEquiv f).1 := by
   rw [pointsMulEquiv_mapValue]
 
-/-- Second-component form of `pointsMulEquiv_mapValue`. -/
+/-- Second-component form of {name}`pointsMulEquiv_mapValue`. -/
 theorem pointsMulEquiv_mapValue_snd (φ : A →ₐ[R] B)
     (f : WithConv ((H₁ ⊗[R] H₂) →ₐ[R] A)) :
     (pointsMulEquiv (A := B) (AlgHom.mapValue (H := H₁ ⊗[R] H₂) φ f)).2 =
@@ -196,9 +208,9 @@ theorem pointsMulEquiv_mapValue_snd (φ : A →ₐ[R] B)
 
 /-- The inverse product-points map is natural in the value algebra.
 
-Assembling an `A`-valued product point from a pair of factor points and then post-composing by
-`φ : A →ₐ[R] B` is the same as post-composing both factor points by `φ` and then assembling the
-resulting `B`-valued product point. -/
+Assembling an {lean}`A`-valued product point from a pair of factor points and then post-composing by
+{lean}`φ : A →ₐ[R] B` is the same as post-composing both factor points by {lean}`φ` and then
+assembling the resulting {lean}`B`-valued product point. -/
 theorem mapValue_pointsMulEquiv_symm_apply (φ : A →ₐ[R] B)
     (p : WithConv (H₁ →ₐ[R] A) × WithConv (H₂ →ₐ[R] A)) :
     AlgHom.mapValue (H := H₁ ⊗[R] H₂) φ

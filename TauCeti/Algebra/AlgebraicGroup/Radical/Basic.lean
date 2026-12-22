@@ -11,31 +11,34 @@ public import TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric normal-subgroup-freeness properties
 
-This file packages the common construction behind the reductive and semisimple predicates. Given
-an isomorphism-invariant property `P` of finite-type commutative Hopf algebras over an algebraic
-closure, `geometricNormalSubgroupFreeCommHopfAlgProperty k P` says that the ambient group is
-smooth and geometrically connected and that every connected normal closed subgroup satisfying
-`P` is trivial.
+This file packages the common construction behind the reductive and semisimple predicates. Given an
+isomorphism-invariant property $`P` of finite-type commutative Hopf algebras over an algebraic
+closure, {forward}`geometricNormalSubgroupFreeCommHopfAlgProperty` applied to $`k` and $`P` says
+that the ambient group is smooth and geometrically connected and that every connected normal closed
+subgroup satisfying $`P` is trivial.
 
 The construction is invariant under isomorphism and can be established using an isomorphic
 coordinate model of the geometric fibre. Its shared API also shows that, when the whole
-geometric fibre satisfies `P`, its zero Hopf ideal is the augmentation ideal and its coordinate
+geometric fibre satisfies $`P`, its zero Hopf ideal is the augmentation ideal and its coordinate
 algebra is bialgebra-equivalent to the algebraic closure via the counit.
 
 ## Main declarations
 
-* `TauCeti.geometricNormalSubgroupFreeCommHopfAlgProperty`: the generic normal-subgroup-freeness
-  property.
-* `TauCeti.geometricNormalSubgroupFreeCommHopfAlgProperty_of_geometricFiber_iso`: establish the
-  property using an isomorphic coordinate model of the geometric fibre.
-* `TauCeti.geometricNormalSubgroupFreeCommHopfAlgProperty.eq_augmentation`: candidate normal
-  subgroups are trivial.
-* `TauCeti.geometricNormalSubgroupFreeCommHopfAlgProperty.geometricFiberCounitBialgEquiv`: a
-  geometric fibre satisfying the candidate property is trivial.
+* {forward}`TauCeti.geometricNormalSubgroupFreeCommHopfAlgProperty`: the generic
+  normal-subgroup-freeness property.
+* {forward}`TauCeti.geometricNormalSubgroupFreeCommHopfAlgProperty_of_geometricFiber_iso`: establish
+  the property using an isomorphic coordinate model of the geometric fibre.
+* {forward}`TauCeti.geometricNormalSubgroupFreeCommHopfAlgProperty.eq_augmentation`: candidate
+  normal subgroups are trivial.
+* {forward}`TauCeti.geometricNormalSubgroupFreeCommHopfAlgProperty.geometricFiberCounitBialgEquiv`:
+  a geometric fibre satisfying the candidate property is trivial.
 
 This is shared infrastructure for the definitions of reductive and semisimple groups.
 -/
@@ -51,10 +54,10 @@ universe u
 noncomputable section
 
 /-- The object property selecting smooth geometrically connected finite-type affine groups whose
-connected normal geometric subgroups satisfying `P` are all trivial.
+connected normal geometric subgroups satisfying {lean}`P` are all trivial.
 
-The candidate property `P` is imposed on the coordinate Hopf algebra of the subgroup, represented
-contravariantly as a quotient by a normal Hopf ideal. -/
+The candidate property {lean}`P` is imposed on the coordinate Hopf algebra of the subgroup,
+represented contravariantly as a quotient by a normal Hopf ideal. -/
 def geometricNormalSubgroupFreeCommHopfAlgProperty (k : Type u) [Field k]
     (P : ObjectProperty (FiniteTypeCommHopfAlgCat.{u, u} (AlgebraicClosure k))) :
     ObjectProperty (FiniteTypeCommHopfAlgCat.{u, u} k) :=
@@ -189,7 +192,8 @@ theorem geometricallyConnected (hH : geometricNormalSubgroupFreeCommHopfAlgPrope
     geometricallyConnectedCommHopfAlgProperty k H.obj :=
   hH.2.1
 
-/-- Every connected normal closed subgroup of the geometric fibre satisfying `P` is trivial. -/
+/-- Every connected normal closed subgroup of the geometric fibre satisfying {lean}`P` is trivial.
+-/
 theorem eq_augmentation (hH : geometricNormalSubgroupFreeCommHopfAlgProperty k P H)
     (I : HopfIdeal (AlgebraicClosure k)
       (FiniteTypeCommHopfAlgCat.baseChange (K := AlgebraicClosure k) H))
@@ -203,7 +207,8 @@ theorem eq_augmentation (hH : geometricNormalSubgroupFreeCommHopfAlgProperty k P
       (FiniteTypeCommHopfAlgCat.baseChange (K := AlgebraicClosure k) H) :=
   hH.2.2 I hI hconnected hP
 
-/-- If the whole geometric fibre satisfies `P`, its zero Hopf ideal is the augmentation ideal. -/
+/-- If the whole geometric fibre satisfies {lean}`P`, its zero Hopf ideal is the augmentation ideal.
+-/
 theorem bot_eq_augmentation [P.IsClosedUnderIsomorphisms]
     (hH : geometricNormalSubgroupFreeCommHopfAlgProperty k P H)
     (hP : P (FiniteTypeCommHopfAlgCat.baseChange (K := AlgebraicClosure k) H)) :
@@ -224,7 +229,7 @@ theorem bot_eq_augmentation [P.IsClosedUnderIsomorphisms]
         hH.geometricallyConnected)
   · exact P.prop_of_iso qIso.symm hP
 
-/-- If the whole geometric fibre satisfies `P`, its coordinate algebra is bialgebra-equivalent
+/-- If the whole geometric fibre satisfies {lean}`P`, its coordinate algebra is bialgebra-equivalent
 to the algebraic closure via the counit. -/
 noncomputable def geometricFiberCounitBialgEquiv [P.IsClosedUnderIsomorphisms]
     (hH : geometricNormalSubgroupFreeCommHopfAlgProperty k P H)

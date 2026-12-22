@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 
+set_option doc.verso true
+
 /-!
 # Conjugation by a rational point in a representation
 
-Let `g` be a rational point of an affine group `G` and `π` an algebra-valued point. In a
-representation `V` of `G`, the point `π` acts on `g v` as `g` acts on the result of letting the
-conjugate point `g⁻¹ π g` act on `v`. In particular, if the conjugate point scales `v`, then `π`
-scales `g v` by the same scalar. This is how rational points normalizing a subgroup permute its
-weight spaces: the subgroup's universal point `π` scales a weight vector by its character, and the
-conjugated character is read off from `g⁻¹ π g`.
+Let $`g` be a rational point of an affine group $`G` and $`\pi` an algebra-valued point. In a
+representation $`V` of $`G`, the point $`\pi` acts on $`g v` as $`g` acts on the result of letting
+the conjugate point $`g^{-1} \pi g` act on $`v`. In particular, if the conjugate point scales $`v`,
+then $`\pi` scales $`g v` by the same scalar. This is how rational points normalizing a subgroup
+permute its weight spaces: the subgroup's universal point $`\pi` scales a weight vector by its
+character, and the conjugated character is read off from $`g^{-1} \pi g`.
 
-No reducedness, finite type, or field hypothesis is needed, and the value algebra of `π` may be
+No reducedness, finite type, or field hypothesis is needed, and the value algebra of $`\pi` may be
 nonreduced.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 -/
 
 public section
@@ -37,8 +39,8 @@ namespace TauCeti.Comodule
 variable {R H V C : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
   [AddCommMonoid V] [Module R V] [Comodule R H V] [CommSemiring C] [Algebra R C]
 
-/-- If the conjugate `g⁻¹ π g` of an algebra-valued point `π` by a rational point `g` scales `v`
-by `y`, then `π` scales `g v` by `y`. -/
+/-- If the conjugate $`g^{-1} \pi g` of an algebra-valued point {lean}`π` by a rational point
+{lean}`g` scales {lean}`v` by {lean}`y`, then {lean}`π` scales $`g v` by {lean}`y`. -/
 theorem endOfPoint_one_tmul_basePointsRepresentation_of_conj (π : H →ₐ[R] C)
     (g : WithConv (H →ₐ[R] R)) {v : V} {y : C}
     (h : endOfPoint V (π.comp (HopfAlgebra.pointConjugationAlgHom g⁻¹)) (1 ⊗ₜ[R] v) =

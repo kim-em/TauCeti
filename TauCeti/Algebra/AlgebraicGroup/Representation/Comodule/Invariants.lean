@@ -6,44 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of point representations and comodules
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, representing an affine group
-`G`, and let `V` be an `R`-module. A natural point representation of `G` on `V` makes the group
-`G(A)` of points with values in a commutative `R`-algebra `A` act on the scalar extension
-`A ⊗[R] V`. Its invariants are the vectors `v : V` for which `1 ⊗ v` is fixed by `G(A)` for
-every `A`. They play the role for the group functor that Mathlib's `Representation.invariants`
-plays for a single group.
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, representing an affine group
+$`G`, and let $`V` be an $`R`-module. A natural point representation of $`G` on $`V` makes the group
+$`G(A)` of points with values in a commutative $`R`-algebra $`A` act on the scalar extension
+$`A \otimes_{R} V`. Its invariants are the vectors $`v : V` for which $`1 \otimes v` is fixed by
+$`G(A)` for every $`A`. They play the role for the group functor that Mathlib's
+{name (scope := "Mathlib.RepresentationTheory.Invariants")}`Representation.invariants` plays for a
+single group.
 
 This file defines these invariants and compares them with the invariants of the corresponding
-comodule, the vectors `v` with `coact v = v ⊗ 1`. Under the correspondence between natural point
-representations and right `H`-comodule structures on `V`, the two submodules of `V` are equal.
-Since the coaction is the action of the universal point, the identity of `H`, a vector is
-invariant as soon as the universal point fixes it. Neither `V` nor `H` is assumed flat or
-finite, and the test algebras include the nonreduced ones. A linear map whose scalar extensions
+comodule, the vectors $`v` with $`\operatorname{coact}(v) = v \otimes 1`. Under the correspondence
+between natural point representations and right $`H`-comodule structures on $`V`, the two submodules
+of $`V` are equal. Since the coaction is the action of the universal point, the identity of $`H`, a
+vector is invariant as soon as the universal point fixes it. Neither $`V` nor $`H` is assumed flat
+or finite, and the test algebras include the nonreduced ones. A linear map whose scalar extensions
 intertwine two point representations sends invariants to invariants.
 
 The comodule form of these statements, for an explicit comodule and with no antipode, is in
-`TauCeti.Algebra.Coalgebra.Comodule.PointsAction`.
+{module}`TauCeti.Algebra.Coalgebra.Comodule.PointsAction`.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.PointRepresentation.invariants`: the submodule of vectors fixed by every
-  point of every value algebra.
-* `TauCeti.HopfAlgebra.PointRepresentation.mem_invariants_iff_universal`: the universal point
-  detects the invariants.
-* `TauCeti.HopfAlgebra.PointRepresentation.invariants_ofComodule`: the invariants of the point
-  representation of a comodule are the fixed vectors of the comodule.
-* `TauCeti.HopfAlgebra.PointRepresentation.invariants_eq_toSubmodule_fixedSubcomodule`: the
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.invariants`: the submodule of vectors fixed by
+  every point of every value algebra.
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.mem_invariants_iff_universal`: the universal
+  point detects the invariants.
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.invariants_ofComodule`: the invariants of the
+  point representation of a comodule are the fixed vectors of the comodule.
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.invariants_eq_toSubmodule_fixedSubcomodule`: the
   invariants of a point representation are the fixed vectors of its comodule.
-* `TauCeti.HopfAlgebra.PointRepresentation.apply_mem_invariants`: equivariant linear maps
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.apply_mem_invariants`: equivariant linear maps
   preserve invariants.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.8 and I.2.10(1)–(2).
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.8 and I.2.10(1)–(2).
 -/
 
 public section
@@ -59,8 +63,8 @@ variable {R : Type u} {H : Type v} {V : Type w}
 variable [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable [AddCommMonoid V] [Module R V]
 
-/-- The invariants of a natural point representation on `V`: the vectors `v` whose scalar
-extension `1 ⊗ v` is fixed by every point with values in every commutative algebra. -/
+/-- The invariants of a natural point representation on {lean}`V`: the vectors $`v` whose scalar
+extension $`1 \otimes v` is fixed by every point with values in every commutative algebra. -/
 noncomputable def invariants (Theta : PointRepresentation (R := R) (H := H) (V := V)) :
     Submodule R V :=
   ⨅ (A : CommAlgCat.{max u v w} R) (x : points (H := H) A),
@@ -85,8 +89,9 @@ private theorem mem_fixedSubcomodule_of_ofComodule_action_universal (rho : Comod
   rw [ofComodule_action_val_eq_endOfPoint, ofConv_toConv] at hv
   exact (Comodule.mem_fixedSubcomodule_iff_endOfPoint_algEquiv ULift.algEquiv.symm).mpr hv
 
-/-- The invariants of the point representation of a comodule are the fixed vectors of the
-comodule: every point of every value algebra fixes `1 ⊗ v` exactly when `coact v = v ⊗ 1`. -/
+/-- The invariants of the point representation of a comodule are the fixed vectors of the comodule:
+every point of every value algebra fixes $`1 \otimes v` exactly when
+$`\operatorname{coact}(v) = v \otimes 1`. -/
 @[simp]
 theorem invariants_ofComodule (rho : Comodule R H V) :
     (ofComodule rho).invariants = (Comodule.fixedSubcomodule R H V).toSubmodule := by
@@ -107,7 +112,7 @@ theorem invariants_eq_toSubmodule_fixedSubcomodule
   simpa only [ofComodule_toComodule] using invariants_ofComodule (toComodule Theta)
 
 /-- The universal point detects the invariants of a natural point representation: a vector is
-invariant as soon as the universal point of `ULift H` fixes its scalar extension. -/
+invariant as soon as the universal point of {lean}`ULift H` fixes its scalar extension. -/
 theorem mem_invariants_iff_universal {Theta : PointRepresentation (R := R) (H := H) (V := V)}
     {v : V} :
     v ∈ Theta.invariants ↔

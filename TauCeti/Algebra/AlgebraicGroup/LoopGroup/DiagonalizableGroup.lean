@@ -7,43 +7,51 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.Coweight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The loop group of a diagonalizable group
 
-Let `D(M)` be the diagonalizable group with character group `M`, and let `R` be an integral domain.
-A loop `g` in `D(M)(R⸨t⸩)` gives a Laurent unit `g(m)` for each character `m`. The order of this
-unit is additive in `m`, so it defines a cocharacter `M →* ℤ`, the order of the loop.
+Let $`D(M)` be the diagonalizable group with character group $`M`, and let $`R` be an integral
+domain. A loop $`g` in $`D(M)(R⸨t⸩)` gives a Laurent unit $`g(m)` for each character $`m`. The order
+of this unit is additive in $`m`, so it defines a cocharacter a monoid homomorphism from $`M` to
+$`\mathbb{Z}`, the order of the loop.
 
 The loops of order zero are the positive loops, and each cocharacter is the order of a loop. Hence
-`LD(M)(R) / L⁺D(M)(R)` is the group of cocharacters of `D(M)`. This is the Cartan decomposition for
-`D(M)`: the group is commutative, so the double cosets of the positive loops are the cosets. A split
-torus of rank `n` is the case `M = ℤⁿ`. No finiteness or freeness condition on `M` is necessary.
+$`LD(M)(R) / L^{+}D(M)(R)` is the group of cocharacters of $`D(M)`. This is the Cartan decomposition
+for $`D(M)`: the group is commutative, so the double cosets of the positive loops are the cosets. A
+split torus of rank $`n` is the case $`M = \mathbb{Z}^n`. No finiteness or freeness condition on
+$`M` is necessary.
 
-Some condition on `R` is necessary: over a nonreduced ring existence fails. For a nonzero nilpotent
-`ε`, the loop `1 + ε t⁻¹` of `𝔾ₘ` is not a power of `t` times a positive loop
-(`TauCeti.MultiplicativeGroup.not_exists_eq_single_mul_ofPowerSeries`).
+Some condition on $`R` is necessary: over a nonreduced ring existence fails. For a nonzero nilpotent
+$`\varepsilon`, the loop $`1 + \varepsilon t^{-1}` of $`\mathbb{G}_m` is not a power of $`t` times a
+positive loop
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.LoopGroup.MultiplicativeGroup")}`TauCeti.MultiplicativeGroup.not_exists_eq_single_mul_ofPowerSeries`).
 
 ## Main definitions
 
-* `TauCeti.DiagonalizableGroup.loopOrder`: the order of a loop, as a homomorphism to cocharacters.
-* `TauCeti.DiagonalizableGroup.loopQuotientEquiv`: loops modulo positive loops are the cocharacters.
+* {forward}`TauCeti.DiagonalizableGroup.loopOrder`: the order of a loop, as a homomorphism to
+  cocharacters.
+* {forward}`TauCeti.DiagonalizableGroup.loopQuotientEquiv`: loops modulo positive loops are the
+  cocharacters.
 
 ## Main results
 
-* `TauCeti.DiagonalizableGroup.ker_loopOrder_eq_range_positiveLoopToLoop`: the loops of order zero
-  are the positive loops.
-* `TauCeti.DiagonalizableGroup.loopOrder_loopPoint`: the order of the loop `t^ψ` is `ψ`, so each
-  cocharacter is the order of a loop.
-* `TauCeti.DiagonalizableGroup.exists_eq_loopPoint_mul`: each loop is `t^ψ g` for a cocharacter `ψ`
-  and a positive loop `g`. The pair is unique by
-  `TauCeti.DiagonalizableGroup.loopPoint_mul_eq_loopPoint_mul_iff`.
+* {forward}`TauCeti.DiagonalizableGroup.ker_loopOrder_eq_range_positiveLoopToLoop`: the loops of
+  order zero are the positive loops.
+* {forward}`TauCeti.DiagonalizableGroup.loopOrder_loopPoint`: the order of the loop $`t^{\psi}` is
+  $`\psi`, so each cocharacter is the order of a loop.
+* {forward}`TauCeti.DiagonalizableGroup.exists_eq_loopPoint_mul`: each loop is $`t^{\psi} g` for a
+  cocharacter $`\psi` and a positive loop $`g`. The pair is unique by
+  {name}`TauCeti.DiagonalizableGroup.loopPoint_mul_eq_loopPoint_mul_iff`.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*,
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_,
   arXiv:1603.05593, Section 1.
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459, Chapter VI.1.
 -/
 
@@ -65,8 +73,8 @@ section Order
 variable (k : Type u) [CommSemiring k] (M : Type v) [CommGroup M]
 variable (R : Type w) [CommSemiring R] [NoZeroDivisors R] [Algebra k R]
 
-/-- The **order of a loop** in the diagonalizable group with character group `M`: the cocharacter
-which sends a character `m` to the order of the Laurent series `g(m)`. -/
+/-- The *order of a loop* in the diagonalizable group with character group {lean}`M`: the
+cocharacter which sends a character $`m` to the order of the Laurent series $`g(m)`. -/
 noncomputable def loopOrder :
     WithConv (MonoidAlgebra k M →ₐ[k] R⸨X⸩) →* (M →* Multiplicative ℤ) :=
   (pointsMulEquiv (R := k)).toMonoidHom.compr₂ (LaurentSeries.unitOrderHom R)
@@ -115,7 +123,7 @@ theorem ker_loopOrder [CommSemiring k] [Algebra k R] :
 
 variable [CommRing k] [Algebra k R]
 
-/-- The order of the loop `t^ψ` of a cocharacter `ψ` is `ψ`. -/
+/-- The order of the loop $`t^{\psi}` of a cocharacter {lean}`ψ` is {lean}`ψ`. -/
 @[simp]
 theorem loopOrder_loopPoint (ψ : M →* Multiplicative ℤ) :
     loopOrder k M R (loopPoint R ((BialgHom.id k (MonoidAlgebra k M)).cocharacter ψ)) = ψ := by
@@ -127,8 +135,8 @@ theorem loopOrder_loopPoint (ψ : M →* Multiplicative ℤ) :
 theorem loopOrder_surjective : Function.Surjective (loopOrder k M R) :=
   fun ψ ↦ ⟨_, loopOrder_loopPoint ψ⟩
 
-/-- **Loops of a diagonalizable group over a domain.** Every loop is `t^ψ g` for a cocharacter `ψ`
-and a positive loop `g`. -/
+/-- *Loops of a diagonalizable group over a domain.* Every loop is $`t^{\psi} g` for a cocharacter
+$`\psi` and a positive loop {lean}`g`. -/
 theorem exists_eq_loopPoint_mul (g : WithConv (MonoidAlgebra k M →ₐ[k] R⸨X⸩)) :
     ∃ (ψ : M →* Multiplicative ℤ) (p : WithConv (MonoidAlgebra k M →ₐ[k] R⟦X⟧)),
       g = loopPoint R ((BialgHom.id k (MonoidAlgebra k M)).cocharacter ψ) *
@@ -154,7 +162,7 @@ theorem ker_loopOrder_eq_range_positiveLoopToLoop :
   -- The two sides differ only in the bundling of the coefficient algebra `R`.
   rfl
 
-/-- **The Cartan decomposition for diagonalizable groups.** Over an integral domain, the loops
+/-- *The Cartan decomposition for diagonalizable groups.* Over an integral domain, the loops
 modulo the positive loops are the cocharacters. -/
 noncomputable def loopQuotientEquiv :
     (loopGroup k (MonoidAlgebra k M)).obj R ⧸
@@ -169,7 +177,8 @@ theorem loopQuotientEquiv_mk (g : (loopGroup k (MonoidAlgebra k M)).obj R) :
     loopQuotientEquiv k M R (QuotientGroup.mk g) = loopOrder k M R g :=
   QuotientGroup.liftEquiv_mk _ _ _ g
 
-/-- The inverse of the bijection sends a cocharacter `ψ` to the class of the loop `t^ψ`. -/
+/-- The inverse of the bijection sends a cocharacter {lean}`ψ` to the class of the loop $`t^{\psi}`.
+-/
 -- Not `@[simp]`: `Functor.comp_obj` already rewrites the type of the left-hand side.
 theorem loopQuotientEquiv_symm_apply (ψ : M →* Multiplicative ℤ) :
     (loopQuotientEquiv k M R).symm ψ =

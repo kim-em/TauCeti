@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Subgroup-trivial representations and coinvariants
 
@@ -24,13 +26,16 @@ defining that projection. In particular, subgroup-trivial representations are tr
 this kernel. This is the coordinate bridge used to calculate a normal quotient kernel from a
 representation that detects the subgroup. The subgroup and value algebras may be nonreduced.
 
-The coefficient calculation uses `Comodule.comul_matrixCoefficient`; detection of point
-actions uses `Comodule.endOfPoint_corestrict` and `Comodule.endOfPoint_trivial`.
+The coefficient calculation uses
+{name (full := TauCeti.Comodule.comul_matrixCoefficient)}`Comodule.comul_matrixCoefficient`;
+detection of point actions uses
+{name (full := TauCeti.Comodule.endOfPoint_corestrict)}`Comodule.endOfPoint_corestrict` and
+{name (full := TauCeti.Comodule.endOfPoint_trivial)}`Comodule.endOfPoint_trivial`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
-* J. E. Humphreys, *Linear Algebraic Groups*, §11.5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
+* J. E. Humphreys, _Linear Algebraic Groups_, §11.5.
 -/
 
 public section

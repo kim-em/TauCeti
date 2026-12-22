@@ -8,34 +8,38 @@ module
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pointwise quotient presheaf of an affine group
 
-A normal Hopf ideal `I` in a commutative Hopf algebra `H` cuts out a normal closed subgroup
-`V(I)(A) ≤ G(A)` over every commutative value algebra `A`. This file forms the pointwise quotient
+A normal Hopf ideal $`I` in a commutative Hopf algebra $`H` cuts out a normal closed subgroup
+$`V(I)(A) \le G(A)` over every commutative value algebra $`A`. This file forms the pointwise
+quotient
 
-`G(A) / V(I)(A)`
+$`G(A) / V(I)(A)`
 
 and packages it as a group-valued functor on commutative algebras. The quotient projections are
-natural in `A`. At every value algebra the resulting group satisfies the quotient universal
-property: a homomorphism out of `G(A)` descends uniquely when it kills `V(I)(A)`.
+natural in $`A`. At every value algebra the resulting group satisfies the quotient universal
+property: a homomorphism out of $`G(A)` descends uniquely when it kills $`V(I)(A)`.
 
 This is the presheaf quotient that precedes fppf sheafification. It is not asserted to be an fppf
 sheaf or representable; those are separate downstream steps with additional hypotheses.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.pointwiseQuotientGroup`: the group `G(A) / V(I)(A)`.
-* `TauCeti.CommHopfAlgCat.pointwiseQuotientFunctor`: the pointwise quotient presheaf.
-* `TauCeti.CommHopfAlgCat.pointwiseQuotientProjection`: the natural quotient projection.
-* `TauCeti.CommHopfAlgCat.pointwiseQuotientLift`: the quotient universal property at each value
-  algebra, with its factorization and uniqueness properties.
+* {forward}`TauCeti.CommHopfAlgCat.pointwiseQuotientGroup`: the group $`G(A) / V(I)(A)`.
+* {forward}`TauCeti.CommHopfAlgCat.pointwiseQuotientFunctor`: the pointwise quotient presheaf.
+* {forward}`TauCeti.CommHopfAlgCat.pointwiseQuotientProjection`: the natural quotient projection.
+* {forward}`TauCeti.CommHopfAlgCat.pointwiseQuotientLift`: the quotient universal property at each
+  value algebra, with its factorization and uniqueness properties.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Section 5, for quotient sheaves. The group quotient
-and its universal property use Mathlib's `QuotientGroup.map` and `QuotientGroup.lift`.
+See J. S. Milne, _Algebraic Groups_ (2017), Section 5, for quotient sheaves. The group quotient
+and its universal property use Mathlib's {name}`QuotientGroup.map` and {name}`QuotientGroup.lift`.
 -/
 
 public section
@@ -50,10 +54,10 @@ namespace CommHopfAlgCat
 
 variable {R : Type u} [CommRing R]
 
-/-- The pointwise quotient `G(A) / V(I)(A)` associated to a normal Hopf ideal `I`.
+/-- The pointwise quotient $`G(A) / V(I)(A)` associated to a normal Hopf ideal {lean}`I`.
 
-The denominator is the subgroup of `A`-points which vanish on `I`. Normality follows from the
-coordinate conjugation criterion `HopfIdeal.IsNormal`. -/
+The denominator is the subgroup of {lean}`A`-points which vanish on {lean}`I`. Normality follows
+from the coordinate conjugation criterion {name}`HopfIdeal.IsNormal`. -/
 noncomputable abbrev pointwiseQuotientGroup (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (hI : I.IsNormal) (A : CommAlgCat.{w} R) : GrpCat.{max v w} := by
   let _ : (quotientPointsSubgroup H I A).Normal :=
@@ -80,7 +84,7 @@ theorem pointwiseQuotientMk_apply (H : _root_.CommHopfAlgCat.{v} R)
       QuotientGroup.mk' (quotientPointsSubgroup H I A) g := by
   rfl
 
-/-- The kernel of the pointwise quotient projection is exactly the subgroup cut out by `I`. -/
+/-- The kernel of the pointwise quotient projection is exactly the subgroup cut out by {lean}`I`. -/
 theorem pointwiseQuotientMk_ker (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (hI : I.IsNormal) (A : CommAlgCat.{w} R) :
     let _ : (quotientPointsSubgroup H I A).Normal :=
@@ -92,7 +96,8 @@ theorem pointwiseQuotientMk_ker (H : _root_.CommHopfAlgCat.{v} R)
   simpa only [pointwiseQuotientMk, GrpCat.hom_ofHom] using
     QuotientGroup.ker_mk' (quotientPointsSubgroup H I A)
 
-/-- An ambient point maps to the identity exactly when it belongs to the subgroup cut out by `I`. -/
+/-- An ambient point maps to the identity exactly when it belongs to the subgroup cut out by
+{lean}`I`. -/
 @[simp]
 theorem pointwiseQuotientMk_eq_one_iff (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (hI : I.IsNormal) (A : CommAlgCat.{w} R)
@@ -142,7 +147,7 @@ theorem mapPointwiseQuotient_mk (H : _root_.CommHopfAlgCat.{v} R)
     (quotientPointsSubgroup H I B) (HopfAlgebra.mapPoints (H := H) χ).hom
       (fun _ hg => mapPoints_mem_quotientPointsSubgroup H I χ hg) g
 
-/-- The pointwise quotient presheaf `A ↦ G(A) / V(I)(A)`. -/
+/-- The pointwise quotient presheaf $`A \mapsto G(A) / V(I)(A)`. -/
 noncomputable def pointwiseQuotientFunctor (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (hI : I.IsNormal) :
     CommAlgCat.{w} R ⥤ GrpCat.{max v w} where
@@ -171,7 +176,7 @@ noncomputable def pointwiseQuotientFunctor (H : _root_.CommHopfAlgCat.{v} R)
         (fun _ hg => mapPoints_mem_quotientPointsSubgroup H I ψ hg)).symm
 
 /-- The object part of the pointwise quotient functor is the quotient group of ambient points by
-the subgroup cut out by `I`. -/
+the subgroup cut out by {lean}`I`. -/
 @[simp]
 theorem pointwiseQuotientFunctor_obj (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (hI : I.IsNormal) (A : CommAlgCat.{w} R) :

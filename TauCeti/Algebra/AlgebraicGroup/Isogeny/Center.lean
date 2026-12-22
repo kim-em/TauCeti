@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Isogeny.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Center.Basic
 
+set_option doc.verso true
+
 /-!
 # Central isogenies from groups with trivial center
 
@@ -16,14 +18,15 @@ isomorphism. In particular, adjoint semisimple groups admit no nontrivial centra
 quotients. The result itself needs neither semisimplicity, smoothness, nor finite type of
 the ambient groups.
 
-For a coordinate morphism `f : H ⟶ K`, the source group is `Spec K`: it is the center of
-`K` that must be trivial. Centrality puts the kernel inside that center, and the trivial-kernel
-criterion for isogenies then applies. Both the center and kernel are scheme-theoretic, so
-the statement also rules out infinitesimal central kernels in positive characteristic.
+For a coordinate morphism $`f : H \longrightarrow K`, the source group is $`\operatorname{Spec} K`:
+it is the center of $`K` that must be trivial. Centrality puts the kernel inside that center, and
+the trivial-kernel criterion for isogenies then applies. Both the center and kernel are
+scheme-theoretic, so the statement also rules out infinitesimal central kernels in positive
+characteristic.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
 -/
 
 public section
@@ -37,7 +40,7 @@ universe u v
 variable {k : Type u} [Field k] {H K : _root_.CommHopfAlgCat.{v} k} {f : H ⟶ K}
 
 /-- A central isogeny from an affine group with trivial scheme-theoretic center is an
-isomorphism. Coordinate arrows reverse, so the trivial-center hypothesis is on `K`. -/
+isomorphism. Coordinate arrows reverse, so the trivial-center hypothesis is on {lean}`K`. -/
 theorem IsCentralIsogeny.isIso_of_centerDefiningIdeal_eq_augmentation
     (hf : IsCentralIsogeny f)
     (hK : centerDefiningIdeal K = HopfIdeal.augmentation k K) : IsIso f := by

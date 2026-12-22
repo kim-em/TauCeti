@@ -7,34 +7,42 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Equalizer
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equalizer of two homomorphisms of affine group schemes
 
-Two morphisms `f g : H ⟶ K` of commutative Hopf algebras are, contravariantly, two homomorphisms
-`Spec K ⟶ Spec H` of affine group schemes. The quotient of `K` by
-`TauCeti.CommHopfAlgCat.equalizerHopfIdeal` represents the closed subgroup scheme of `Spec K` on
-which the two agree, and this file records the resulting cone.
+Two morphisms $`f g : H \longrightarrow K` of commutative Hopf algebras are, contravariantly, two
+homomorphisms $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H` of affine group
+schemes. The quotient of $`K` by {name}`TauCeti.CommHopfAlgCat.equalizerHopfIdeal` represents the
+closed subgroup scheme of $`\operatorname{Spec} K` on which the two agree, and this file records the
+resulting cone.
 
-`equalizerSpecι` is a closed immersion equalizing the two homomorphisms, and it is universal among
-homomorphisms of affine group schemes into `Spec K` that do so: such a homomorphism factors
-through `equalizerSpec` in exactly one way. The factorization is the image under `hopfSpec` of the
+{forward (full := TauCeti.CommHopfAlgCat.equalizerSpecι)}`equalizerSpecι` is a closed immersion
+equalizing the two homomorphisms, and it is universal among homomorphisms of affine group schemes
+into $`\operatorname{Spec} K` that do so: such a homomorphism factors through
+{forward (full := TauCeti.CommHopfAlgCat.equalizerSpec)}`equalizerSpec` in exactly one way. The
+factorization is the image under {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` of the
 coequalizer factorization on coordinate Hopf algebras, and its uniqueness comes from full
-faithfulness of `hopfSpec` together with uniqueness of that factorization.
+faithfulness of {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` together with uniqueness of
+that factorization.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.equalizerSpec` and `TauCeti.CommHopfAlgCat.equalizerSpecι`: the equalizer
-  as a closed subgroup scheme of `Spec K`, together with its closed immersion.
-* `TauCeti.CommHopfAlgCat.equalizerSpecι_comp_hopfSpec_map`: the equalizing equation.
-* `TauCeti.CommHopfAlgCat.liftEqualizerSpec`, with
-  `TauCeti.CommHopfAlgCat.liftEqualizerSpec_comp_equalizerSpecι` and
-  `TauCeti.CommHopfAlgCat.liftEqualizerSpec_unique`: the universal property of that cone among
-  affine group schemes.
+* {forward}`TauCeti.CommHopfAlgCat.equalizerSpec` and
+  {forward}`TauCeti.CommHopfAlgCat.equalizerSpecι`: the equalizer as a closed subgroup scheme of
+  $`\operatorname{Spec} K`, together with its closed immersion.
+* {forward}`TauCeti.CommHopfAlgCat.equalizerSpecι_comp_hopfSpec_map`: the equalizing equation.
+* {forward}`TauCeti.CommHopfAlgCat.liftEqualizerSpec`, with
+  {forward}`TauCeti.CommHopfAlgCat.liftEqualizerSpec_comp_equalizerSpecι` and
+  {forward}`TauCeti.CommHopfAlgCat.liftEqualizerSpec_unique`: the universal property of that cone
+  among affine group schemes.
 ## References
 
 The equalizer of two homomorphisms of group schemes is a closed subgroup scheme; see
-[Milne, *Algebraic Groups*][milne2017], §1.h, and Waterhouse, *Introduction to Affine Group
+{cite "milne2017"}[Milne, _Algebraic Groups_], §1.h, and Waterhouse, *Introduction to Affine Group
 Schemes*, §15.3.
 -/
 
@@ -52,22 +60,22 @@ namespace CommHopfAlgCat
 
 variable {R : Type u} [CommRing R] {H K Y : _root_.CommHopfAlgCat.{u} R}
 
-/-- The **equalizer group scheme** of two homomorphisms of affine group schemes: the closed
-subgroup scheme of `Spec K` cut out by the equalizer Hopf ideal. -/
+/-- The *equalizer group scheme* of two homomorphisms of affine group schemes: the closed
+subgroup scheme of $`\operatorname{Spec} K` cut out by the equalizer Hopf ideal. -/
 noncomputable abbrev equalizerSpec (f g : H ⟶ K) : Grp (Over (Spec (CommRingCat.of R))) :=
   quotientSpec K (equalizerHopfIdeal f g)
 
-/-- The inclusion of the equalizer group scheme into `Spec K`. -/
+/-- The inclusion of the equalizer group scheme into $`\operatorname{Spec} K`. -/
 noncomputable def equalizerSpecι (f g : H ⟶ K) :
     equalizerSpec f g ⟶ (hopfSpec (CommRingCat.of R)).obj (Opposite.op K) :=
   quotientSpecι K (equalizerHopfIdeal f g)
 
-/-- `equalizerSpecι` is the inclusion of the quotient by the equalizer Hopf ideal. -/
+/-- {name}`equalizerSpecι` is the inclusion of the quotient by the equalizer Hopf ideal. -/
 theorem equalizerSpecι_def (f g : H ⟶ K) :
     equalizerSpecι f g = quotientSpecι K (equalizerHopfIdeal f g) :=
   (rfl)
 
-/-- The equalizer is a *closed* subgroup scheme of `Spec K`. -/
+/-- The equalizer is a _closed_ subgroup scheme of $`\operatorname{Spec} K`. -/
 instance isClosedImmersion_equalizerSpecι (f g : H ⟶ K) :
     IsClosedImmersion (equalizerSpecι f g).hom.hom.left := by
   rw [equalizerSpecι_def]
@@ -80,8 +88,8 @@ theorem equalizerSpecι_comp_hopfSpec_map (f g : H ⟶ K) :
   rw [equalizerSpecι_def, quotientSpecι_def, ← Functor.map_comp, ← Functor.map_comp, ← op_comp,
     ← op_comp, comp_mkQuotient_equalizerHopfIdeal]
 
-/-- A homomorphism of affine group schemes into `Spec K` that equalizes `f` and `g` comes from a
-morphism of coordinate Hopf algebras coequalizing them. -/
+/-- A homomorphism of affine group schemes into $`\operatorname{Spec} K` that equalizes {lean}`f`
+and {lean}`g` comes from a morphism of coordinate Hopf algebras coequalizing them. -/
 private theorem comp_preimage_unop_eq (f g : H ⟶ K)
     (q : (hopfSpec (CommRingCat.of R)).obj (Opposite.op Y) ⟶
       (hopfSpec (CommRingCat.of R)).obj (Opposite.op K))
@@ -95,8 +103,9 @@ private theorem comp_preimage_unop_eq (f g : H ⟶ K)
     (hopfSpec.fullyFaithful (R := CommRingCat.of R)).map_preimage]
   exact hq
 
-/-- The universal property of the equalizer: a homomorphism of affine group schemes into `Spec K`
-equalizing `f` and `g` factors through the equalizer group scheme. -/
+/-- The universal property of the equalizer: a homomorphism of affine group schemes into
+$`\operatorname{Spec} K` equalizing {lean}`f` and {lean}`g` factors through the equalizer group
+scheme. -/
 noncomputable def liftEqualizerSpec (f g : H ⟶ K)
     (q : (hopfSpec (CommRingCat.of R)).obj (Opposite.op Y) ⟶
       (hopfSpec (CommRingCat.of R)).obj (Opposite.op K))
@@ -108,8 +117,8 @@ noncomputable def liftEqualizerSpec (f g : H ⟶ K)
       ((hopfSpec.fullyFaithful (R := CommRingCat.of R)).preimage q).unop
       (comp_preimage_unop_eq f g q hq)).op
 
-/-- The factorization law of the equalizer: `liftEqualizerSpec` followed by the inclusion of the
-equalizer is the original homomorphism. -/
+/-- The factorization law of the equalizer: {name}`liftEqualizerSpec` followed by the inclusion of
+the equalizer is the original homomorphism. -/
 @[simp]
 theorem liftEqualizerSpec_comp_equalizerSpecι (f g : H ⟶ K)
     (q : (hopfSpec (CommRingCat.of R)).obj (Opposite.op Y) ⟶
@@ -121,8 +130,8 @@ theorem liftEqualizerSpec_comp_equalizerSpecι (f g : H ⟶ K)
     mkQuotient_comp_liftEqualizer, Quiver.Hom.op_unop,
     (hopfSpec.fullyFaithful (R := CommRingCat.of R)).map_preimage]
 
-/-- The uniqueness law of the equalizer: `liftEqualizerSpec` is the only factorization of `q`
-through the inclusion of the equalizer group scheme. -/
+/-- The uniqueness law of the equalizer: {name}`liftEqualizerSpec` is the only factorization of
+{lean}`q` through the inclusion of the equalizer group scheme. -/
 theorem liftEqualizerSpec_unique (f g : H ⟶ K)
     (q : (hopfSpec (CommRingCat.of R)).obj (Opposite.op Y) ⟶
       (hopfSpec (CommRingCat.of R)).obj (Opposite.op K))

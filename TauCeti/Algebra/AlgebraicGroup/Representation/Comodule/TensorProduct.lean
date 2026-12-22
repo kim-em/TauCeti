@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of point representations
@@ -14,27 +17,28 @@ public import TauCeti.Algebra.Coalgebra.Comodule.TensorProduct
 This file synchronizes tensor-product operations across the fixed-object correspondence between
 point representations of an affine group and comodules over its commutative Hopf algebra.
 
-Two point representations on `V` and `W` have a tensor representation on `V ⊗ W`: at a value
-algebra `A`, its action is the tensor product of the two component automorphisms, transported
+Two point representations on $`V` and $`W` have a tensor representation on $`V \otimes W`: at a
+value algebra $`A`, its action is the tensor product of the two component automorphisms, transported
 across the canonical equivalence
 
-`A ⊗[R] (V ⊗[R] W) ≃ (A ⊗[R] V) ⊗[A] (A ⊗[R] W)`.
+$`A \otimes_{R} (V \otimes_{R} W) \simeq (A \otimes_{R} V) \otimes_{A} (A \otimes_{R} W)`.
 
 This construction agrees with the point representation induced by the diagonal tensor-product
 comodule. No finiteness, freeness, projectivity, flatness, or nontriviality hypothesis is used.
 
 ## Main declarations
 
-* `HopfAlgebra.PointRepresentation.tensor`: the diagonal action on the tensor product of two
-  modules.
-* `HopfAlgebra.PointRepresentation.ofComodule_tensor` and
-  `HopfAlgebra.PointRepresentation.toComodule_tensor`: compatibility with the tensor-product
-  comodule in both directions.
+* {forward (full := TauCeti.HopfAlgebra.PointRepresentation.tensor)}`HopfAlgebra.PointRepresentation.tensor`:
+  the diagonal action on the tensor product of two modules.
+* {forward (full := TauCeti.HopfAlgebra.PointRepresentation.ofComodule_tensor)}`HopfAlgebra.PointRepresentation.ofComodule_tensor`
+  and
+  {forward (full := TauCeti.HopfAlgebra.PointRepresentation.toComodule_tensor)}`HopfAlgebra.PointRepresentation.toComodule_tensor`:
+  compatibility with the tensor-product comodule in both directions.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 9.44.
-* J. S. Milne, *Reductive Groups*, §§5.1--5.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 9.44.
+* J. S. Milne, _Reductive Groups_, §§5.1--5.4.
 -/
 
 public section

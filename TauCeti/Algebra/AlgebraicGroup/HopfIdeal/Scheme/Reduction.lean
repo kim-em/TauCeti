@@ -10,11 +10,13 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Reduction
 public import TauCeti.AlgebraicGeometry.GroupScheme.Reduced
 public import TauCeti.RingTheory.TensorProduct.Reduced
 
+set_option doc.verso true
+
 /-!
 # Reduction of an affine group scheme
 
-Over a perfect field, the spectrum of the quotient by `TauCeti.HopfIdeal.reduction` is
-canonically isomorphic over the ambient group to `TauCeti.GroupScheme.reduced`. Both
+Over a perfect field, the spectrum of the quotient by {name}`TauCeti.HopfIdeal.reduction` is
+canonically isomorphic over the ambient group to {name}`TauCeti.GroupScheme.reduced`. Both
 inclusions are thickenings with reduced source, hence have the same ideal sheaf.
 -/
 

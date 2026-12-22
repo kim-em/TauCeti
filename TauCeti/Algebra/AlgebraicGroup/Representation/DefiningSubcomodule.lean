@@ -9,13 +9,15 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.SubspaceStabilizer
 public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Comap
 
+set_option doc.verso true
+
 /-!
 # The defining subspace as a subgroup representation
 
-Let `I` define a closed subgroup of an affine group with coordinate Hopf algebra `H`, and
-let `V` be a regular `H`-subcomodule. The subspace of functions in `V` vanishing on the
-subgroup is a subcomodule after corestriction to `H/I`. It is the kernel of restriction
-`V → H/I`, viewed as a morphism to the subgroup's regular comodule.
+Let $`I` define a closed subgroup of an affine group with coordinate Hopf algebra $`H`, and
+let $`V` be a regular $`H`-subcomodule. The subspace of functions in $`V` vanishing on the
+subgroup is a subcomodule after corestriction to $`H/I`. It is the kernel of restriction
+$`V \to H/I`, viewed as a morphism to the subgroup's regular comodule.
 
 This equips the defining subspace in Chevalley's stabilizer construction with its subgroup
 representation. It is intended as input to an exterior-power construction of an invariant
@@ -24,8 +26,8 @@ subcomodule construction itself requires no reducedness or smoothness.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 4.27 and Lemma 4.28.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 4.27 and Lemma 4.28.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
 -/
 
 public section
@@ -49,7 +51,7 @@ noncomputable def restrictionHom (I : HopfIdeal k H) (V : Subcomodule k H H) :
   letI : Comodule k (H ⧸ I.toIdeal) H := Comodule.Corestrict f
   exact f.toComoduleHom.comp g
 
-/-- The linear map underlying restriction is the quotient map after inclusion in `H`. -/
+/-- The linear map underlying restriction is the quotient map after inclusion in {lean}`H`. -/
 @[simp]
 theorem restrictionHom_toLinearMap (I : HopfIdeal k H) (V : Subcomodule k H H) :
     letI : Comodule k (H ⧸ I.toIdeal) V :=

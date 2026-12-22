@@ -14,47 +14,50 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.CharP
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Morphism
 import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Fixed
 import TauCeti.RingTheory.Invariant.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite subgroups of linearly reductive groups
 
-Let `H` be the coordinate Hopf algebra of an affine group over a field `k`. If the
-group is linearly reductive, then every finite subgroup `Γ` of its group of rational points has
-order invertible in `k`. Consequently every rational point of finite order is semisimple. If
-moreover the coordinate algebra is of finite type (an algebraic group) and the characteristic is
-`p`, a nonidentity unipotent rational point would have order a nontrivial power of `p`, so there is
-none; over a perfect field of characteristic `p` every rational point of a linearly reductive
-algebraic group is therefore semisimple.
+Let $`H` be the coordinate Hopf algebra of an affine group over a field $`k`. If the group is
+linearly reductive, then every finite subgroup $`\Gamma` of its group of rational points has order
+invertible in $`k`. Consequently every rational point of finite order is semisimple. If moreover the
+coordinate algebra is of finite type (an algebraic group) and the characteristic is $`p`, a
+nonidentity unipotent rational point would have order a nontrivial power of $`p`, so there is none;
+over a perfect field of characteristic $`p` every rational point of a linearly reductive algebraic
+group is therefore semisimple.
 
-Left translation by `Γ` is a free action on the coordinate algebra: a translate of a geometric
-point is the point itself only for the identity translation. By the theory of free actions of
-finite groups, some function `c` has orbit sum `∑ γ ∈ Γ, γ • c = 1`. The orbit sum is the
-regular matrix coefficient of the functional `∑ γ ∈ Γ, γ⁻¹`, a comodule endomorphism, so linear
-reductivity lifts the invariant `1` in its image to an invariant preimage.
-The only invariants of the regular comodule are the constants, and the orbit sum multiplies
-constants by the order of `Γ`. Hence that order is nonzero in `k`.
+Left translation by $`\Gamma` is a free action on the coordinate algebra: a translate of a geometric
+point is the point itself only for the identity translation. By the theory of free actions of finite
+groups, some function $`c` has orbit sum $`\sum_{\gamma \in \Gamma} \gamma \cdot c = 1`. The orbit
+sum is the regular matrix coefficient of the functional $`\sum_{\gamma \in \Gamma} \gamma^{-1}`, a
+comodule endomorphism, so linear reductivity lifts the invariant $`1` in its image to an invariant
+preimage. The only invariants of the regular comodule are the constants, and the orbit sum
+multiplies constants by the order of $`\Gamma`. Hence that order is nonzero in $`k`.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.natCast_card_ne_zero_of_isLinearlyReductive`: a finite subgroup of the
-  rational points of a linearly reductive group has order nonzero in the base
-  field.
-* `TauCeti.HopfAlgebra.natCast_orderOf_ne_zero_of_isLinearlyReductive`: the order of a
+* {forward}`TauCeti.HopfAlgebra.natCast_card_ne_zero_of_isLinearlyReductive`: a finite subgroup of
+  the rational points of a linearly reductive group has order nonzero in the base field.
+* {forward}`TauCeti.HopfAlgebra.natCast_orderOf_ne_zero_of_isLinearlyReductive`: the order of a
   finite-order rational point is nonzero in the base field.
-* `TauCeti.HopfAlgebra.isSemisimplePoint_of_isLinearlyReductive_of_isOfFinOrder`: every rational
-  point of finite order is semisimple.
-* `TauCeti.HopfAlgebra.IsUnipotentPoint.eq_one_of_isLinearlyReductive`: for a coordinate algebra
-  of finite type in characteristic `p`, the only unipotent rational point is the identity.
-* `TauCeti.HopfAlgebra.isSemisimplePoint_of_isLinearlyReductive_of_charP`: for a coordinate algebra
-  of finite type over a perfect field of characteristic `p`, every rational point is semisimple.
+* {forward}`TauCeti.HopfAlgebra.isSemisimplePoint_of_isLinearlyReductive_of_isOfFinOrder`: every
+  rational point of finite order is semisimple.
+* {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.eq_one_of_isLinearlyReductive`: for a coordinate
+  algebra of finite type in characteristic $`p`, the only unipotent rational point is the identity.
+* {forward}`TauCeti.HopfAlgebra.isSemisimplePoint_of_isLinearlyReductive_of_charP`: for a coordinate
+  algebra of finite type over a perfect field of characteristic $`p`, every rational point is
+  semisimple.
 
 ## References
 
-* M. Nagata, *Complete reducibility of rational representations of a matric group*,
-  J. Math. Kyoto Univ. **1** (1961), 87–99.
-* J. S. Milne, *Algebraic Groups* (2017), §12.g.
+* M. Nagata, _Complete reducibility of rational representations of a matric group_,
+  J. Math. Kyoto Univ. *1* (1961), 87–99.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.g.
 * S. U. Chase, D. K. Harrison and A. Rosenberg, *Galois theory and Galois cohomology of
-  commutative rings*, Mem. Amer. Math. Soc. **52** (1965), 15–33.
+  commutative rings*, Mem. Amer. Math. Soc. *52* (1965), 15–33.
 -/
 
 public section
@@ -75,8 +78,8 @@ private noncomputable def leftTranslationHom (Γ : Subgroup (WithConv (H →ₐ[
   map_one' := by simp
   map_mul' γ δ := by simp
 
-/-- **Finite subgroups of a linearly reductive group have invertible order.** If the affine group
-represented by `H` is linearly reductive, then the order of every finite subgroup
+/-- *Finite subgroups of a linearly reductive group have invertible order.* If the affine group
+represented by {lean}`H` is linearly reductive, then the order of every finite subgroup
 of its group of rational points is nonzero in the base field. -/
 theorem natCast_card_ne_zero_of_isLinearlyReductive
     (hH : Coalgebra.IsLinearlyReductive.{u, v, u} k H)
@@ -120,8 +123,8 @@ theorem natCast_card_ne_zero_of_isLinearlyReductive
   simpa using congrArg (Coalgebra.counit (R := k) (A := H)) hTm
 
 /-- The order of a finite-order rational point of a linearly reductive group is
-nonzero in the base field. In characteristic `p`, no rational point has order divisible by
-`p`. -/
+nonzero in the base field. In characteristic $`p`, no rational point has order divisible by
+$`p`. -/
 theorem natCast_orderOf_ne_zero_of_isLinearlyReductive
     (hH : Coalgebra.IsLinearlyReductive.{u, v, u} k H)
     {g : WithConv (H →ₐ[k] k)} (hg : IsOfFinOrder g) :
@@ -143,8 +146,8 @@ section CharP
 
 variable {k H : Type u} [Field k] [CommRing H] [_root_.HopfAlgebra k H] [Algebra.FiniteType k H]
 
-/-- In characteristic `p`, a linearly reductive group of finite type has no nonidentity unipotent
-rational point: such a point would have order a nontrivial power of `p`. -/
+/-- In characteristic {lean}`p`, a linearly reductive group of finite type has no nonidentity
+unipotent rational point: such a point would have order a nontrivial power of {lean}`p`. -/
 theorem IsUnipotentPoint.eq_one_of_isLinearlyReductive (p : ℕ) [Fact p.Prime] [CharP k p]
     (hH : Coalgebra.IsLinearlyReductive.{u, u, u} k H)
     {g : WithConv (H →ₐ[k] k)} (hg : IsUnipotentPoint g) : g = 1 := by
@@ -158,8 +161,8 @@ theorem IsUnipotentPoint.eq_one_of_isLinearlyReductive (p : ℕ) [Fact p.Prime] 
   · rwa [pow_zero, orderOf_eq_one_iff] at hj
   · exact absurd (zero_pow hjpos.ne') hord
 
-/-- **Over a perfect field of characteristic `p`, every rational point of a linearly reductive
-group of finite type is semisimple.** -/
+/-- *Over a perfect field of characteristic {lean}`p`, every rational point of a linearly reductive
+group of finite type is semisimple.* -/
 theorem isSemisimplePoint_of_isLinearlyReductive_of_charP (p : ℕ) [Fact p.Prime] [CharP k p]
     [PerfectField k] (hH : Coalgebra.IsLinearlyReductive.{u, u, u} k H)
     (g : WithConv (H →ₐ[k] k)) : IsSemisimplePoint g := by

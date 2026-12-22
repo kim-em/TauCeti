@@ -8,29 +8,33 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.FamilyLinearAction
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 
+set_option doc.verso true
+
 /-!
 # Universal projective translation of a Hopf comodule
 
-A comodule over a commutative Hopf `R`-algebra `H` gives a universal projective
-translation on `Proj(Sym_R M) ×_{Spec R} Spec H`. It is an isomorphism fixing the
-`Spec H` coordinate; projecting its output to projective space gives the family morphism.
-The inverse comes from the inverse of the universal point `id : H →ₐ[R] H`, hence
-from the antipode. This is a scheme construction, valid also for nonreduced groups.
+A comodule over a commutative Hopf $`R`-algebra $`H` gives a universal projective translation on
+$`\operatorname{Proj}(\operatorname{Sym}_R M) \times_{\operatorname{Spec} R} \operatorname{Spec} H`.
+It is an isomorphism fixing the $`\operatorname{Spec} H` coordinate; projecting its output to
+projective space gives the family morphism. The inverse comes from the inverse of the universal
+point $`\operatorname{id}`, the identity $`R`-algebra map from $`H` to $`H`, hence from the
+antipode. This is a scheme construction, valid also for nonreduced groups.
 
-The module `M` consists of homogeneous linear coordinates. For the projective space
-of lines in a finite projective representation `V`, use the dual comodule `M = V∨`.
-Inverse pullback then gives translation by the original representation on `V`.
+The module $`M` consists of homogeneous linear coordinates. For the projective space
+of lines in a finite projective representation $`V`, use the dual comodule $`M = V\lor`.
+Inverse pullback then gives translation by the original representation on $`V`.
 No flatness, finite-type, smoothness, or characteristic assumption is imposed.
 
-The construction uses `Comodule.pointsAction` and
-`Proj.symmetricAlgebraFamilyAut`. It supplies the universal family of translations;
-compatibility with change of parameter algebra and the scheme action diagrams are
-separate from the fixed-parameter group laws proved by the bundled homomorphism here.
+The construction uses {name (full := TauCeti.Comodule.pointsAction)}`Comodule.pointsAction` and
+{name (full := AlgebraicGeometry.Proj.symmetricAlgebraFamilyAut)}`Proj.symmetricAlgebraFamilyAut`.
+It supplies the universal family of translations; compatibility with change of parameter algebra and
+the scheme action diagrams are separate from the fixed-parameter group laws proved by the bundled
+homomorphism here.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f, projective actions and homogeneous spaces.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2, actions of algebra-valued points.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f, projective actions and homogeneous spaces.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2, actions of algebra-valued points.
 -/
 
 public section
@@ -75,8 +79,8 @@ theorem projectivePointsAction_hom_snd (g : WithConv (H →ₐ[R] S)) :
 
 end Parameter
 
-/-- The universal translation `(x, g) ↦ (g · x, g)` on the projective-space/group fiber
-product, obtained from the universal `H`-valued point. -/
+/-- The universal translation $`(x, g) \mapsto (g \cdot x, g)` on the projective-space/group fiber
+product, obtained from the universal {lean}`H`-valued point. -/
 noncomputable def projectiveUniversalTranslation :
     pullback (Proj.toSpecCoeff (homogeneousSubmodule R M))
         (Spec.map (CommRingCat.ofHom (algebraMap R H))) ≅

@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.ObjectProperty.CompleteLattice
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.Naturality
 public import TauCeti.Algebra.AlgebraicGroup.Representation.SemisimplePoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric semisimple points of affine groups
@@ -20,17 +23,17 @@ that this object property is invariant under isomorphisms and closed under tenso
 
 ## Main declarations
 
-* `TauCeti.geometricallySemisimplePointsCommHopfAlgProperty`: the object property asserting that
-  every algebraic-closure-valued point is semisimple.
-* `TauCeti.geometricallySemisimplePointsCommHopfAlgProperty_of_surjective`: closed subgroups of a
-  group with semisimple geometric points again have semisimple geometric points.
-* `TauCeti.geometricallySemisimplePointsCommHopfAlgProperty.tensorProduct`: geometric semisimplicity
-  is closed under direct products of affine groups.
+* {forward}`TauCeti.geometricallySemisimplePointsCommHopfAlgProperty`: the object property asserting
+  that every algebraic-closure-valued point is semisimple.
+* {forward}`TauCeti.geometricallySemisimplePointsCommHopfAlgProperty_of_surjective`: closed
+  subgroups of a group with semisimple geometric points again have semisimple geometric points.
+* {forward}`TauCeti.geometricallySemisimplePointsCommHopfAlgProperty.tensorProduct`: geometric
+  semisimplicity is closed under direct products of affine groups.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
-* J. S. Milne, *Algebraic Groups* (2017), §12.c.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.c.
 -/
 
 public section
@@ -53,8 +56,8 @@ def geometricallySemisimplePointsCommHopfAlgProperty :
   fun H ↦ ∀ g : WithConv (H →ₐ[k] AlgebraicClosure k),
     HopfAlgebra.IsSemisimplePoint g
 
-/-- Membership in `geometricallySemisimplePointsCommHopfAlgProperty` means that every geometric
-point is semisimple. -/
+/-- Membership in {name}`geometricallySemisimplePointsCommHopfAlgProperty` means that every
+geometric point is semisimple. -/
 @[simp]
 theorem geometricallySemisimplePointsCommHopfAlgProperty_iff
     (H : CommHopfAlgCat.{v} k) :

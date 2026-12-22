@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.PoleBounded.Basic
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pole-bounded loops of the multiplicative group
 
-For `𝔾ₘ = Spec k[T;T⁻¹]` a loop is a unit `u` of `R⸨X⸩`
-(`TauCeti.MultiplicativeGroup.pointsMulEquiv`). This file computes the pieces `LG_(≤N)(R)` of
-pole-bounded loops, both for the generators `T, T⁻¹` and for the single element `T`: in either
-case `u` lies in `LG_(≤N)(R)` exactly when `u` and `u⁻¹` lie in `X^(-N) R⟦X⟧`.
+For $`\mathbb{G}_m = \operatorname{Spec} k[T; T^{-1}]` a loop is a unit $`u` of $`R⸨X⸩`
+({name}`TauCeti.MultiplicativeGroup.pointsMulEquiv`). This file computes the pieces $`LG_{\le N}(R)`
+of pole-bounded loops, both for the generators $`T, T^{-1}` and for the single element $`T`: in
+either case $`u` lies in $`LG_{\le N}(R)` exactly when $`u` and $`u^{-1}` lie in $`X^{-N} R[[X]]`.
 
-The examples show that the pieces must bound the inverse loop as well as the loop. The loop `X^M`
-lies in `LG_(≤N)(R)` exactly when `|M| ≤ N`, so for `M ≥ 0` it sends `T` into `R⟦X⟧` but lies in
-no piece of level below `M`: the loops sending `T` into `R⟦X⟧` lie in no single piece. Over a
-ring with `ε² = 0`, the loop `1 + ε X^(-N)`, with inverse `1 - ε X^(-N)`, lies in `LG_(≤N)(R)`.
+The examples show that the pieces must bound the inverse loop as well as the loop. The loop $`X^M`
+lies in $`LG_{\le N}(R)` exactly when $`|M| \le N`, so for $`M \ge 0` it sends $`T` into $`R[[X]]`
+but lies in no piece of level below $`M`: the loops sending $`T` into $`R[[X]]` lie in no single
+piece. Over a ring with $`\varepsilon^2 = 0`, the loop $`1 + \varepsilon X^{-N}`, with inverse
+$`1 - \varepsilon X^{-N}`, lies in $`LG_{\le N}(R)`.
 
 ## Main results
 
-* `TauCeti.MultiplicativeGroup.mem_poleBoundedLoops_T_T_inv_iff`,
-  `TauCeti.MultiplicativeGroup.mem_poleBoundedLoops_T_iff`: the pieces of `𝔾ₘ`.
-* `TauCeti.MultiplicativeGroup.mem_poleBoundedLoops_iff_natAbs_le`: `X^M` lies in `LG_(≤N)` exactly
-  when `|M| ≤ N`.
-* `TauCeti.MultiplicativeGroup.exists_not_mem_poleBoundedLoops_T`: the loops sending `T` into
-  `R⟦X⟧` lie in no single piece.
-* `TauCeti.MultiplicativeGroup.mem_poleBoundedLoops_one_add_single`: the loop `1 + ε X^(-N)`.
+* {forward}`TauCeti.MultiplicativeGroup.mem_poleBoundedLoops_T_T_inv_iff`,
+  {forward}`TauCeti.MultiplicativeGroup.mem_poleBoundedLoops_T_iff`: the pieces of $`\mathbb{G}_m`.
+* {forward}`TauCeti.MultiplicativeGroup.mem_poleBoundedLoops_iff_natAbs_le`: $`X^M` lies in
+  $`LG_{\le N}` exactly when $`|M| \le N`.
+* {forward}`TauCeti.MultiplicativeGroup.exists_not_mem_poleBoundedLoops_T`: the loops sending $`T`
+  into $`R[[X]]` lie in no single piece.
+* {forward}`TauCeti.MultiplicativeGroup.mem_poleBoundedLoops_one_add_single`: the loop
+  $`1 + \varepsilon X^{-N}`.
 -/
 
 public section
@@ -49,18 +54,19 @@ section Semiring
 
 variable {R : Type*} [CommSemiring R] [Algebra k R]
 
-/-- The loop `g` of `𝔾ₘ` sends `T` to the unit `pointsMulEquiv g`. -/
+/-- The loop {lean}`g` of $`\mathbb{G}_m` sends {name}`T` to the unit {lean}`pointsMulEquiv g`. -/
 private theorem ofConv_T_one (g : WithConv (k[T;T⁻¹] →ₐ[k] R⸨X⸩)) :
     g.ofConv (T 1) = (pointsMulEquiv g : R⸨X⸩) := by
   rw [pointsMulEquiv_apply, laurentEvalEquiv_symm_apply]
 
-/-- The loop `g` of `𝔾ₘ` sends `T⁻¹` to the inverse of the unit `pointsMulEquiv g`. -/
+/-- The loop {lean}`g` of $`\mathbb{G}_m` sends $`T^{-1}` to the inverse of the unit
+{lean}`pointsMulEquiv g`. -/
 private theorem ofConv_T_neg_one (g : WithConv (k[T;T⁻¹] →ₐ[k] R⸨X⸩)) :
     g.ofConv (T (-1)) = ((pointsMulEquiv g)⁻¹ : R⸨X⸩ˣ) := by
   rw [pointsMulEquiv_apply, laurentEvalEquiv_symm_apply_inv]
 
-/-- For the generators `T, T⁻¹` of `𝔾ₘ`, a loop `u` lies in `LG_(≤N)(R)` exactly when `u` and
-`u⁻¹` lie in `X^(-N) R⟦X⟧`. -/
+/-- For the generators $`T, T^{-1}` of $`\mathbb{G}_m`, a loop $`u` lies in $`LG_{\le N}(R)` exactly
+when $`u` and $`u^{-1}` lie in $`X^{-N} R[[X]]`. -/
 theorem mem_poleBoundedLoops_T_T_inv_iff {N : ℕ} {g : WithConv (k[T;T⁻¹] →ₐ[k] R⸨X⸩)} :
     g ∈ poleBoundedLoops k ![T 1, T (-1)] R N ↔
       (pointsMulEquiv g : R⸨X⸩) ∈ lattice R R (-N) ∧
@@ -69,9 +75,9 @@ theorem mem_poleBoundedLoops_T_T_inv_iff {N : ℕ} {g : WithConv (k[T;T⁻¹] �
     Matrix.cons_val_one, ofConv_T_one, ofConv_T_neg_one, map_inv, inv_inv]
   tauto
 
-/-- For the single element `T` of `𝔾ₘ`, which does not generate `k[T;T⁻¹]` as an algebra, a loop
-`u` still lies in the piece of level `N` exactly when `u` and `u⁻¹` lie in `X^(-N) R⟦X⟧`: the
-bound on the inverse loop supplies the bound on `T⁻¹`. -/
+/-- For the single element {name}`T` of $`\mathbb{G}_m`, which does not generate {lean}`k[T;T⁻¹]` as
+an algebra, a loop $`u` still lies in the piece of level {lean}`N` exactly when $`u` and $`u^{-1}`
+lie in $`X^{-N} R[[X]]`: the bound on the inverse loop supplies the bound on $`T^{-1}`. -/
 theorem mem_poleBoundedLoops_T_iff {N : ℕ} {g : WithConv (k[T;T⁻¹] →ₐ[k] R⸨X⸩)} :
     g ∈ poleBoundedLoops k ![T 1] R N ↔
       (pointsMulEquiv g : R⸨X⸩) ∈ lattice R R (-N) ∧
@@ -79,7 +85,7 @@ theorem mem_poleBoundedLoops_T_iff {N : ℕ} {g : WithConv (k[T;T⁻¹] →ₐ[k
   simp only [mem_poleBoundedLoops_iff, Fin.forall_fin_one, Matrix.cons_val_zero,
     ofConv_T_one, map_inv]
 
-/-- The unit `X^M` of `R⸨X⸩`, with inverse `X^(-M)`. -/
+/-- The unit $`X^M` of {lean}`R⸨X⸩`, with inverse $`X^{-M}`. -/
 private noncomputable def singleUnit (M : ℤ) : R⸨X⸩ˣ where
   val := single M 1
   inv := single (-M) 1
@@ -93,9 +99,9 @@ private theorem val_inv_singleUnit (M : ℤ) :
     (((singleUnit M)⁻¹ : R⸨X⸩ˣ) : R⸨X⸩) = single (-M) 1 :=
   (rfl)
 
-/-- Over a nontrivial ring, the loop `X^M` of `𝔾ₘ` lies in `LG_(≤N)(R)`, for the generators
-`T, T⁻¹`, exactly when `|M| ≤ N`. In particular `X^(-N)`, with inverse `X^N`, lies in
-`LG_(≤N)(R)`. -/
+/-- Over a nontrivial ring, the loop $`X^M` of $`\mathbb{G}_m` lies in $`LG_{\le N}(R)`, for the
+generators $`T, T^{-1}`, exactly when $`|M| \le N`. In particular $`X^{-N}`, with inverse $`X^N`,
+lies in $`LG_{\le N}(R)`. -/
 theorem mem_poleBoundedLoops_iff_natAbs_le [Nontrivial R] {N : ℕ} {M : ℤ}
     {g : WithConv (k[T;T⁻¹] →ₐ[k] R⸨X⸩)} (hg : g.ofConv (T 1) = single M 1) :
     g ∈ poleBoundedLoops k ![T 1, T (-1)] R N ↔ M.natAbs ≤ N := by
@@ -105,15 +111,16 @@ theorem mem_poleBoundedLoops_iff_natAbs_le [Nontrivial R] {N : ℕ} {M : ℤ}
   simp only [single_mem_lattice_iff, one_ne_zero, false_or]
   omega
 
-/-- The loop `X^M` of `𝔾ₘ`, for `M : ℤ`. -/
+/-- The loop $`X^M` of $`\mathbb{G}_m`, for $`M : \mathbb{Z}`. -/
 theorem exists_ofConv_T_eq_single (M : ℤ) :
     ∃ g : WithConv (k[T;T⁻¹] →ₐ[k] R⸨X⸩), g.ofConv (T 1) = single M 1 :=
   ⟨pointsMulEquiv.symm (singleUnit M), by
     rw [ofConv_T_one, MulEquiv.apply_symm_apply, val_singleUnit]⟩
 
-/-- **The inverse bound is needed.** Over a nontrivial ring, for every `N` there is a loop of
-`𝔾ₘ` sending `T` into `R⟦X⟧` (namely `X^(N + 1)`) that does not lie in the piece of level `N` for
-`T`: the loops sending `T` into `R⟦X⟧` lie in no single piece. -/
+/-- *The inverse bound is needed.* Over a nontrivial ring, for every {lean}`N` there is a loop of
+$`\mathbb{G}_m` sending {name}`T` into $`R[[X]]` (namely $`X^{N + 1}`) that does not lie in the
+piece of level {lean}`N` for {name}`T`: the loops sending {name}`T` into $`R[[X]]` lie in no single
+piece. -/
 theorem exists_not_mem_poleBoundedLoops_T [Nontrivial R] (N : ℕ) :
     ∃ g : WithConv (k[T;T⁻¹] →ₐ[k] R⸨X⸩),
       g.ofConv (T 1) ∈ lattice R R 0 ∧ g ∉ poleBoundedLoops k ![T 1] R N := by
@@ -130,8 +137,9 @@ section Ring
 
 variable {R : Type*} [CommRing R] [Algebra k R]
 
-/-- **A nilpotent loop.** If `ε² = 0` in `R`, a loop of `𝔾ₘ` sending `T` to `1 + ε X^(-N)` sends
-`T⁻¹` to `1 - ε X^(-N)` and lies in `LG_(≤N)(R)`. -/
+/-- *A nilpotent loop.* If $`\varepsilon^2 = 0` in {lean}`R`, a loop of $`\mathbb{G}_m` sending
+{name}`T` to $`1 + \varepsilon X^{-N}` sends $`T^{-1}` to $`1 - \varepsilon X^{-N}` and lies in
+$`LG_{\le N}(R)`. -/
 theorem mem_poleBoundedLoops_one_add_single {N : ℕ} {ε : R} (hε : ε * ε = 0)
     {g : WithConv (k[T;T⁻¹] →ₐ[k] R⸨X⸩)} (hg : g.ofConv (T 1) = 1 + single (-(N : ℤ)) ε) :
     g.ofConv (T (-1)) = 1 - single (-(N : ℤ)) ε ∧ g ∈ poleBoundedLoops k ![T 1, T (-1)] R N := by

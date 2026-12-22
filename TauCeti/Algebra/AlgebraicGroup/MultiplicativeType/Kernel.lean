@@ -11,20 +11,22 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Fun
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChange
 import Mathlib.RingTheory.Finiteness.Descent
 
+set_option doc.verso true
+
 /-!
 # Kernels of homomorphisms of multiplicative-type groups
 
 For a homomorphism of groups of multiplicative type over a field, the geometric kernel
 has coordinate algebra the group algebra of the geometric character cokernel. In particular,
 the kernel over the original field is finite exactly when this cokernel is finite, and
-the `Module.finrank` of its coordinate algebra equals the `Nat.card` of the cokernel.
+the {name}`Module.finrank` of its coordinate algebra equals the {name}`Nat.card` of the cokernel.
 For a finite kernel, this is its dimension equal to the cokernel's cardinality; in the
 infinite case both quantities are zero. These statements apply to arbitrary homomorphisms,
 without an isogeny or smoothness hypothesis.
 
 The Hopf-algebra comparison retains the scheme structure of the kernel. Thus a finite kernel's rank
-counts infinitesimal structure as well as geometric points; for example, it gives rank `p`
-for the kernel `μ_p` of the `p`th power map in characteristic `p`.
+counts infinitesimal structure as well as geometric points; for example, it gives rank $`p`
+for the kernel $`\mu_p` of the $`p`th power map in characteristic $`p`.
 
 The intrinsic diagonalizable-kernel calculation and the quotient base-change comparison
 supply the geometric identification; faithful-flat descent transfers finiteness to the
@@ -32,8 +34,8 @@ original field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9(b) and §12.d.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9(b) and §12.d.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -154,8 +156,8 @@ theorem moduleFinite_kernelCoordinate_iff_finite_quotient :
     exact Module.Finite.of_finite_tensorProduct_of_faithfullyFlat L
 
 include hH hK in
-/-- The `Module.finrank` of a multiplicative-type kernel's coordinate algebra over the
-ground field equals the `Nat.card` of the geometric character cokernel. For a finite
+/-- The {name}`Module.finrank` of a multiplicative-type kernel's coordinate algebra over the
+ground field equals the {name}`Nat.card` of the geometric character cokernel. For a finite
 kernel, this is its dimension, or scheme-theoretic rank, even when the kernel is
 nonreduced; in the infinite case both quantities are zero. -/
 theorem finrank_kernelCoordinate :

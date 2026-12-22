@@ -9,42 +9,49 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.ScalarExtension
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 
 import TauCeti.Algebra.Coalgebra.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point representations and comodules
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, and let `V` be an
-`R`-module. This file identifies natural actions of the represented point groups
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, and let $`V` be an
+$`R`-module. This file identifies natural actions of the represented point groups
 
-`A ↦ Hom_{R-alg}(H, A)`
+$`A \mapsto \operatorname{Hom}_{R\text{-alg}}(H, A)`
 
-on the scalar extensions `A ⊗[R] V` with right `H`-comodule structures on `V`. The base ring,
-Hopf algebra, and module may lie in separate universes. The value-algebra category is placed in
-their maximum universe, so the universal values `H`, `R`, and `H ⊗[R] H` are accessed through
-their canonical universe lifts.
+on the scalar extensions $`A \otimes_{R} V` with right $`H`-comodule structures on $`V`. The base
+ring, Hopf algebra, and module may lie in separate universes. The value-algebra category is placed
+in their maximum universe, so the universal values $`H`, $`R`, and $`H \otimes_{R} H` are accessed
+through their canonical universe lifts.
 
-The action associated to a coaction `ρ(v) = ∑ v₀ ⊗ v₁` is characterized by
+The action associated to a coaction $`\rho(v) = \sum v_0 \otimes v_1` is characterized by
 
-`(a ⊗ v) ↦ ∑ a * x(v₁) ⊗ v₀`
+$`(a \otimes v) \mapsto \sum a \cdot x(v_1) \otimes v_0`
 
-at a point `x : H →ₐ[R] A`. Conversely, the coaction is recovered by evaluating at the
-universal point `id_H` and flipping the two tensor factors. The constructions are inverse without
-any finiteness, freeness, projectivity, flatness, or nontriviality hypothesis.
+at a point $`x`, an $`R`-algebra homomorphism from $`H` to $`A`. Conversely, the coaction is
+recovered by evaluating at the universal point $`id_H` and flipping the two tensor factors. The
+constructions are inverse without any finiteness, freeness, projectivity, flatness, or nontriviality
+hypothesis.
 
 ## Main declarations
 
-* `HopfAlgebra.PointRepresentation`: a natural action on the scalar extensions of `V`.
-* `HopfAlgebra.PointRepresentation.ofComodule`: the point representation induced by a coaction.
-* `HopfAlgebra.PointRepresentation.ofComodule_action_val_eq_endOfPoint`: identification of the
-  induced representation action with the underlying comodule point action.
-* `HopfAlgebra.PointRepresentation.toComodule`: recovery of a coaction from the universal point.
-* `HopfAlgebra.pointRepresentationEquivComodule`: the fixed-object representation--comodule
-  correspondence.
+* {forward (full := TauCeti.HopfAlgebra.PointRepresentation)}`HopfAlgebra.PointRepresentation`: a
+  natural action on the scalar extensions of $`V`.
+* {forward (full := TauCeti.HopfAlgebra.PointRepresentation.ofComodule)}`HopfAlgebra.PointRepresentation.ofComodule`:
+  the point representation induced by a coaction.
+* {forward (full := TauCeti.HopfAlgebra.PointRepresentation.ofComodule_action_val_eq_endOfPoint)}`HopfAlgebra.PointRepresentation.ofComodule_action_val_eq_endOfPoint`:
+  identification of the induced representation action with the underlying comodule point action.
+* {forward (full := TauCeti.HopfAlgebra.PointRepresentation.toComodule)}`HopfAlgebra.PointRepresentation.toComodule`:
+  recovery of a coaction from the universal point.
+* {forward (full := TauCeti.HopfAlgebra.pointRepresentationEquivComodule)}`HopfAlgebra.pointRepresentationEquivComodule`:
+  the fixed-object representation--comodule correspondence.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter VIII, §§2, 4, and 6.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4(a), Remark 4.1.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter VIII, §§2, 4, and 6.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4(a), Remark 4.1.
 -/
 
 public section
@@ -62,10 +69,11 @@ variable {R : Type u} {H : Type v} {V : Type w} [CommRing R] [CommRing H]
 variable [_root_.HopfAlgebra R H]
 variable [AddCommMonoid V] [Module R V]
 
-/-- A point representation of the affine group represented by `H` on an `R`-module `V`.
+/-- A point representation of the affine group represented by {lean}`H` on an {lean}`R`-module
+{lean}`V`.
 
-It is a natural family of group homomorphisms from the convolution group of `A`-points to the
-linear automorphisms of `A ⊗[R] V`, for every commutative `R`-algebra `A`. -/
+It is a natural family of group homomorphisms from the convolution group of $`A`-points to the
+linear automorphisms of $`A \otimes_{R} V`, for every commutative {lean}`R`-algebra $`A`. -/
 abbrev PointRepresentation :=
   (pointsFunctor (R := R) (H := H) :
       CommAlgCat.{max u v w} R ⥤ GrpCat.{max u v w}) ⟶
@@ -132,7 +140,7 @@ theorem action_naturality (Theta : PointRepresentation (R := R) (H := H) (V := V
     Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id] at h'
   exact (ConcreteCategory.congr_hom h'.symm x)
 
-/-- Naturality determines the action of a transported point on the elements `1 ⊗ v`. -/
+/-- Naturality determines the action of a transported point on the elements $`1 \otimes v`. -/
 @[simp↓]
 theorem action_mapPoints_one_tmul
     (Theta : PointRepresentation (R := R) (H := H) (V := V))
@@ -189,7 +197,7 @@ private theorem rawPointAction_naturality (rho : Comodule R H V)
   rw [hscalar, hpoint]
   simpa only [LinearMap.comp_apply, LinearMap.restrictScalars_apply] using h.symm
 
-/-- The natural point representation induced by a right `H`-comodule structure. -/
+/-- The natural point representation induced by a right {lean}`H`-comodule structure. -/
 noncomputable def ofComodule (rho : Comodule R H V) :
     PointRepresentation (R := R) (H := H) (V := V) where
   app A := rawPointAction rho A ≫
@@ -642,9 +650,9 @@ private theorem recoveredCoaction_coassoc
           (universalGeneratorDown Theta v)
       rw [hcomm]
 
-/-- Recover a right `H`-comodule structure from a natural point representation by evaluating at
-the universal point and flipping the tensor factors. The definition is intentionally opaque; use
-`toComodule_coact_apply` to expose its coaction. -/
+/-- Recover a right {lean}`H`-comodule structure from a natural point representation by evaluating
+at the universal point and flipping the tensor factors. The definition is intentionally opaque; use
+{forward}`toComodule_coact_apply` to expose its coaction. -/
 @[irreducible]
 noncomputable def toComodule
     (Theta : PointRepresentation (R := R) (H := H) (V := V)) : Comodule R H V where
@@ -732,8 +740,8 @@ theorem ofComodule_toComodule
 
 end PointRepresentation
 
-/-- Natural point representations on `V` are equivalent to right `H`-comodule structures on
-`V`. -/
+/-- Natural point representations on {lean}`V` are equivalent to right {lean}`H`-comodule structures
+on {lean}`V`. -/
 noncomputable def pointRepresentationEquivComodule :
     PointRepresentation (R := R) (H := H) (V := V) ≃ Comodule R H V where
   toFun := PointRepresentation.toComodule

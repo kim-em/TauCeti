@@ -14,17 +14,20 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Abelian
 -- `coe_toComodule_map` below).
 import all TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Equivalence
 import Mathlib.CategoryTheory.Abelian.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abelian category of point representations
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, representing an affine group
-`G`. The equivariant linear maps between two natural point representations of `G` form an
-additive group under pointwise addition, which makes `TauCeti.PointRepresentationCat R H` a
-preadditive category and the comodule functor `TauCeti.PointRepresentationCat.toComodule`
-additive. When `H` is flat over `R`, in particular over a field, the category is abelian, and
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, representing an affine group
+$`G`. The equivariant linear maps between two natural point representations of $`G` form an additive
+group under pointwise addition, which makes {name}`TauCeti.PointRepresentationCat` of $`R` and $`H`
+a preadditive category and the comodule functor {name}`TauCeti.PointRepresentationCat.toComodule`
+additive. When $`H` is flat over $`R`, in particular over a field, the category is abelian, and
 exactness is read off from the underlying linear maps: a sequence of representations is exact
-exactly when it is exact as a sequence of `R`-modules.
+exactly when it is exact as a sequence of $`R`-modules.
 
 Both structures are transported along the equivalence with comodules, so that the dictionary
 between representations and comodules is an exact equivalence of abelian categories. This is
@@ -33,27 +36,34 @@ maps, be stated for representations of the group.
 
 ## Main declarations
 
-* `TauCeti.PointRepresentationCat.preadditive`: the additive structure on equivariant maps. Sums,
-  negatives, differences, integer multiples and finite sums of morphisms are computed on the
-  underlying linear maps (`toLinearMap_add`, `toLinearMap_zero`, `toLinearMap_neg`,
-  `toLinearMap_sub`, `toLinearMap_nsmul`, `toLinearMap_zsmul`, `toLinearMap_sum`) and pointwise
-  (`add_apply`, `zero_apply`, `neg_apply`, `sub_apply`, `nsmul_apply`, `zsmul_apply`,
-  `sum_apply`).
-* `TauCeti.PointRepresentationCat.surjective_of_epi` and
-  `TauCeti.PointRepresentationCat.injective_of_mono`: epimorphisms are surjective, and over a flat
-  coordinate algebra monomorphisms are injective.
-* `TauCeti.PointRepresentationCat.abelian`: point representations of a flat affine group form an
-  abelian category.
-* `CategoryTheory.ShortComplex.pointRepresentationCat_exact_iff_function_exact`,
-  `CategoryTheory.ShortComplex.ShortExact.pointRepresentationCat_injective_f`,
-  `CategoryTheory.ShortComplex.ShortExact.pointRepresentationCat_surjective_g` and
-  `TauCeti.PointRepresentationCat.shortComplex_shortExact`: exactness in terms of the underlying
-  linear maps.
+* {forward}`TauCeti.PointRepresentationCat.preadditive`: the additive structure on equivariant maps.
+  Sums, negatives, differences, integer multiples and finite sums of morphisms are computed on the
+  underlying linear maps
+  ({forward (full := TauCeti.PointRepresentationCat.toLinearMap_add)}`toLinearMap_add`,
+  {forward (full := TauCeti.PointRepresentationCat.toLinearMap_zero)}`toLinearMap_zero`,
+  {forward (full := TauCeti.PointRepresentationCat.toLinearMap_neg)}`toLinearMap_neg`,
+  {forward (full := TauCeti.PointRepresentationCat.toLinearMap_sub)}`toLinearMap_sub`,
+  {forward (full := TauCeti.PointRepresentationCat.toLinearMap_nsmul)}`toLinearMap_nsmul`,
+  {forward (full := TauCeti.PointRepresentationCat.toLinearMap_zsmul)}`toLinearMap_zsmul`,
+  {forward (full := TauCeti.PointRepresentationCat.toLinearMap_sum)}`toLinearMap_sum`) and pointwise
+  ({name}`add_apply`, {name}`zero_apply`, {name}`neg_apply`, {name}`sub_apply`,
+  {forward (full := TauCeti.PointRepresentationCat.nsmul_apply)}`nsmul_apply`,
+  {forward (full := TauCeti.PointRepresentationCat.zsmul_apply)}`zsmul_apply`, {name}`sum_apply`).
+* {forward}`TauCeti.PointRepresentationCat.surjective_of_epi` and
+  {forward}`TauCeti.PointRepresentationCat.injective_of_mono`: epimorphisms are surjective, and over
+  a flat coordinate algebra monomorphisms are injective.
+* {forward}`TauCeti.PointRepresentationCat.abelian`: point representations of a flat affine group
+  form an abelian category.
+* {forward}`CategoryTheory.ShortComplex.pointRepresentationCat_exact_iff_function_exact`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.pointRepresentationCat_injective_f`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.pointRepresentationCat_surjective_g` and
+  {forward}`TauCeti.PointRepresentationCat.shortComplex_shortExact`: exactness in terms of the
+  underlying linear maps.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §§2.8–2.9.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4(a).
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §§2.8–2.9.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4(a).
 -/
 
 public section

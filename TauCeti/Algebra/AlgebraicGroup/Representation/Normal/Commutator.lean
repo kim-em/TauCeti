@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.Weights
 import Mathlib.LinearAlgebra.Determinant
 import TauCeti.RepresentationTheory.Charpoly
 
+set_option doc.verso true
+
 /-!
 # Joint weights of the commutator subgroup
 
@@ -24,8 +26,8 @@ the Lie--Kolchin induction; no characteristic-zero hypothesis is needed.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §10.5.
-* J. E. Humphreys, *Linear Algebraic Groups*, §17.6.
+* A. Borel, _Linear Algebraic Groups_, §10.5.
+* J. E. Humphreys, _Linear Algebraic Groups_, §17.6.
 -/
 
 public section

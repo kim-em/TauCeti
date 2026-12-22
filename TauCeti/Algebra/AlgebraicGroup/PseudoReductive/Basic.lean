@@ -18,48 +18,54 @@ import TauCeti.Algebra.AlgebraicGroup.Reductive.AlgebraicallyClosed
 import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Characteristic
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-reductive affine groups
 
-A smooth geometrically connected affine group of finite type over a field `k` is
-**pseudo-reductive** when its `k`-unipotent radical `R_{u,k}(G)`, the greatest smooth connected
-normal unipotent closed subgroup defined over `k`, is trivial. Reductivity asks instead for
+A smooth geometrically connected affine group of finite type over a field $`k` is
+*pseudo-reductive* when its $`k`-unipotent radical $`R_{u,k}(G)`, the greatest smooth connected
+normal unipotent closed subgroup defined over $`k`, is trivial. Reductivity asks instead for
 triviality of the unipotent radical of the geometric fibre. The geometric radical need not descend
-to `k` when `k` is imperfect, so a pseudo-reductive group need not be reductive; this is the class
+to $`k` when $`k` is imperfect, so a pseudo-reductive group need not be reductive; this is the class
 of groups studied by Conrad, Gabber and Prasad.
 
 This file defines the predicate and establishes its basic theory:
 
 * reductive groups are pseudo-reductive, over every field;
-* over a perfect field, pseudo-reductive and reductive groups coincide, since `AlgebraicClosure k`
-  is separable over `k` and the `k`-unipotent radical base-changes to the geometric unipotent
-  radical;
-* the affine quotient `G ⧸ R_{u,k}(G)` of a smooth connected group by its `k`-unipotent radical is
+* over a perfect field, pseudo-reductive and reductive groups coincide, since
+  {name}`AlgebraicClosure` of $`k` is separable over $`k` and the $`k`-unipotent radical
+  base-changes to the geometric unipotent radical;
+* the affine quotient $`G / R_{u,k}(G)` of a smooth connected group by its $`k`-unipotent radical is
   pseudo-reductive, and over a perfect field it is therefore reductive;
 * the additive group is not pseudo-reductive.
 
 ## Main declarations
 
-* `TauCeti.pseudoReductiveCommHopfAlgProperty`: pseudo-reductivity of finite-type commutative Hopf
-  algebras over a field.
-* `TauCeti.pseudoReductiveCommHopfAlgProperty.unipotentRadicalDefiningIdeal_eq_augmentation`:
-  the defining property, with the companion accessors `smooth` and `geometricallyConnected`.
-* `TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`: reductive groups are pseudo-reductive.
-* `TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive`: over a perfect field the two notions
-  agree.
-* `TauCeti.pseudoReductiveCommHopfAlgProperty_of_kernel_eq_unipotentRadical` and
-  `TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`: the quotient
-  by the `k`-unipotent radical is pseudo-reductive.
-* `TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical`: over a perfect field,
-  the quotient by the unipotent radical is reductive.
-* `TauCeti.AdditiveGroup.not_pseudoReductiveCommHopfAlgProperty_coordinateHopfAlgebra`: `𝔾ₐ` is
-  not pseudo-reductive.
+* {forward}`TauCeti.pseudoReductiveCommHopfAlgProperty`: pseudo-reductivity of finite-type
+  commutative Hopf algebras over a field.
+* {forward}`TauCeti.pseudoReductiveCommHopfAlgProperty.unipotentRadicalDefiningIdeal_eq_augmentation`:
+  the defining property, with the companion accessors
+  {forward (full := TauCeti.pseudoReductiveCommHopfAlgProperty.smooth)}`smooth` and
+  {forward (full := TauCeti.pseudoReductiveCommHopfAlgProperty.geometricallyConnected)}`geometricallyConnected`.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`: reductive groups are
+  pseudo-reductive.
+* {forward}`TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive`: over a perfect field the two
+  notions agree.
+* {forward}`TauCeti.pseudoReductiveCommHopfAlgProperty_of_kernel_eq_unipotentRadical` and
+  {forward}`TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`: the
+  quotient by the $`k`-unipotent radical is pseudo-reductive.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical`: over a
+  perfect field, the quotient by the unipotent radical is reductive.
+* {forward}`TauCeti.AdditiveGroup.not_pseudoReductiveCommHopfAlgProperty_coordinateHopfAlgebra`:
+  $`\mathbb{G}_a` is not pseudo-reductive.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, 2nd ed. (2015), §1.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§6.45–6.46, Proposition 19.11, and Chapter 19.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, 2nd ed. (2015), §1.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.45–6.46, Proposition 19.11, and Chapter 19.
 -/
 
 public section
@@ -128,7 +134,7 @@ theorem unipotentRadicalDefiningIdeal_eq_augmentation
 
 end pseudoReductiveCommHopfAlgProperty
 
-/-- **Reductive groups are pseudo-reductive**, over every field. -/
+/-- *Reductive groups are pseudo-reductive*, over every field. -/
 theorem reductiveCommHopfAlgProperty.pseudoReductive {H : FiniteTypeCommHopfAlgCat.{u, u} k}
     (hH : reductiveCommHopfAlgProperty k H) : pseudoReductiveCommHopfAlgProperty k H :=
   ⟨hH.smooth, hH.geometricallyConnected, hH.unipotentRadicalDefiningIdeal_eq_augmentation⟩
@@ -193,7 +199,7 @@ theorem pseudoReductive_coinvariants_unipotentRadical
     inferInstance hconnected
     (CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_eq_of_isGeometricallyReduced hR)
 
-/-- **The quotient by the unipotent radical is reductive.** Over a perfect field, the affine
+/-- *The quotient by the unipotent radical is reductive.* Over a perfect field, the affine
 quotient of a smooth geometrically connected group by its unipotent radical is reductive, in every
 characteristic. -/
 theorem reductive_coinvariants_unipotentRadical [PerfectField k]
@@ -213,7 +219,7 @@ end FiniteTypeCommHopfAlgCat
 
 namespace AdditiveGroup
 
-/-- **The additive group is not pseudo-reductive**: it is itself a nontrivial smooth connected
+/-- *The additive group is not pseudo-reductive*: it is itself a nontrivial smooth connected
 unipotent group, hence equal to its own unipotent radical. -/
 theorem not_pseudoReductiveCommHopfAlgProperty_coordinateHopfAlgebra :
     ¬ pseudoReductiveCommHopfAlgProperty k

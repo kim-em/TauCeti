@@ -11,45 +11,50 @@ public import TauCeti.Algebra.AlgebraicGroup.LinearlyReductive
 import Mathlib.LinearAlgebra.Projection
 import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Hom
 import TauCeti.RepresentationTheory.RelativeNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting linear reductivity from finite-index subgroups
 
-Let `H₁` be a reduced, finite-type commutative Hopf algebra over an algebraically closed field `k`,
-and let `f : H₁ →ₐc[k] H₂` be a bialgebra homomorphism into a Hopf algebra `H₂` such that the
-image `N` of `H₂(k) → H₁(k)` has finite index invertible in `k`. If a comodule `M` over `H₁`
-becomes completely reducible upon corestriction along `f`, then `M` is already completely reducible
-over `H₁`. Consequently, linear reductivity of `H₂` lifts to `H₁`.
+Let $`H_1` be a reduced, finite-type commutative Hopf algebra over an algebraically closed field
+$`k`, and let $`f` (a bialgebra homomorphism {name}`BialgHom` over $`k` from $`H_1` to $`H_2`) be a
+bialgebra homomorphism into a Hopf algebra $`H_2` such that the image $`N` of $`H_2(k) \to H_1(k)`
+has finite index invertible in $`k`. If a comodule $`M` over $`H_1` becomes completely reducible
+upon corestriction along $`f`, then $`M` is already completely reducible over $`H_1`. Consequently,
+linear reductivity of $`H_2` lifts to $`H_1`.
 
-The argument is Maschke averaging over left cosets `H₁(k) / N`. Given an `H₁`-subcomodule `W` of
-`M`, complete reducibility of the corestricted comodule supplies an `H₂`-comodule projection `π`
-onto `W`, which commutes with the action of every point in `N`. Applying the relative norm
-`Representation.relNorm` to the conjugation action of `H₁(k)` on `Module.End k M` averages `π`
-over a left transversal of `N`; normalizing by `[H₁(k) : N]⁻¹` produces an `H₁(k)`-equivariant
-linear projection onto `W`. Its kernel is an `H₁(k)`-stable complement of `W`, and geometric point
-separation for the reduced finite-type coordinate algebra `H₁` promotes that kernel to an
-`H₁`-subcomodule complement.
+The argument is Maschke averaging over left cosets $`H_1(k) / N`. Given an $`H_1`-subcomodule $`W`
+of $`M`, complete reducibility of the corestricted comodule supplies an $`H_2`-comodule projection
+$`\pi` onto $`W`, which commutes with the action of every point in $`N`. Applying the relative norm
+{name}`Representation.relNorm` to the conjugation action of $`H_1(k)` on {name}`Module.End` of $`M`
+over $`k` averages $`\pi` over a left transversal of $`N`; normalizing by $`[H_1(k) : N]^{-1}`
+produces an $`H_1(k)`-equivariant linear projection onto $`W`. Its kernel is an $`H_1(k)`-stable
+complement of $`W`, and geometric point separation for the reduced finite-type coordinate algebra
+$`H_1` promotes that kernel to an $`H_1`-subcomodule complement.
 
-No normality hypothesis on the subgroup `N` and no reducedness or finite-type hypothesis on `H₂`
-are needed. Specializing `f` to a Hopf-ideal quotient morphism lifts linear reductivity from any
+No normality hypothesis on the subgroup $`N` and no reducedness or finite-type hypothesis on $`H_2`
+are needed. Specializing $`f` to a Hopf-ideal quotient morphism lifts linear reductivity from any
 closed subgroup whose rational points have finite index prime to the characteristic.
 
 ## Main declarations
 
-* `TauCeti.Comodule.isCompletelyReducible_of_corestrict_finiteIndex`: lifting complete reducibility
-  of an individual comodule along a bialgebra morphism whose image on rational points has finite
-  index invertible in `k`.
-* `TauCeti.Coalgebra.IsLinearlyReductive.of_bialgHom_finiteIndex`: lifting linear reductivity along
-  such a bialgebra morphism.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.of_finiteIndex`: the bundled categorical form.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.of_quotient_finiteIndex`: lifting linear
+* {forward}`TauCeti.Comodule.isCompletelyReducible_of_corestrict_finiteIndex`: lifting complete
+  reducibility of an individual comodule along a bialgebra morphism whose image on rational points
+  has finite index invertible in $`k`.
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.of_bialgHom_finiteIndex`: lifting linear
+  reductivity along such a bialgebra morphism.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.of_finiteIndex`: the bundled categorical
+  form.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.of_quotient_finiteIndex`: lifting linear
   reductivity from a Hopf-ideal quotient whose rational-point subgroup has finite index invertible
-  in `k`.
+  in $`k`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 22.43.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 22.43.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 -/
 
 public section
@@ -68,11 +73,11 @@ variable {H₁ : Type v} [CommRing H₁] [_root_.HopfAlgebra k H₁]
   [Algebra.FiniteType k H₁] [IsReduced H₁]
 variable {H₂ : Type v'} [Semiring H₂] [_root_.HopfAlgebra k H₂]
 
-/-- **Finite-index lifting of complete reducibility.** Over an algebraically closed field `k`, let
-`H₁` be a reduced, finite-type coordinate Hopf algebra and `f : H₁ →ₐc[k] H₂` a bialgebra morphism
-whose image on `k`-points has index nonzero in `k` (in particular, finite index). If an
-`H₁`-comodule `M` is completely reducible after corestriction along `f`, then `M` is completely
-reducible over `H₁`. -/
+/-- *Finite-index lifting of complete reducibility.* Over an algebraically closed field {lean}`k`,
+let {lean}`H₁` be a reduced, finite-type coordinate Hopf algebra and {lean}`f : H₁ →ₐc[k] H₂` a
+bialgebra morphism whose image on {lean}`k`-points has index nonzero in {lean}`k` (in particular,
+finite index). If an {lean}`H₁`-comodule {lean}`M` is completely reducible after corestriction along
+{lean}`f`, then {lean}`M` is completely reducible over {lean}`H₁`. -/
 theorem Comodule.isCompletelyReducible_of_corestrict_finiteIndex
     (f : H₁ →ₐc[k] H₂)
     (hindex : ((BialgHom.mapDomain (A := k) f).range.index : k) ≠ 0)
@@ -125,10 +130,10 @@ theorem Comodule.isCompletelyReducible_of_corestrict_finiteIndex
   rw [Subcomodule.ofBasePointsStable_toSubmodule]
   exact hP.isCompl
 
-/-- **Finite-index lifting of linear reductivity.** Over an algebraically closed field `k`, if a
-bialgebra morphism `f : H₁ →ₐc[k] H₂` from a reduced finite-type commutative Hopf algebra `H₁`
-has rational-point image of index nonzero in `k` and `H₂` is linearly reductive, then `H₁` is
-linearly reductive. -/
+/-- *Finite-index lifting of linear reductivity.* Over an algebraically closed field {lean}`k`, if a
+bialgebra morphism {lean}`f : H₁ →ₐc[k] H₂` from a reduced finite-type commutative Hopf algebra
+{lean}`H₁` has rational-point image of index nonzero in {lean}`k` and {lean}`H₂` is linearly
+reductive, then {lean}`H₁` is linearly reductive. -/
 theorem Coalgebra.IsLinearlyReductive.of_bialgHom_finiteIndex
     (f : H₁ →ₐc[k] H₂)
     (hindex : ((BialgHom.mapDomain (A := k) f).range.index : k) ≠ 0)
@@ -145,9 +150,9 @@ section Bundled
 
 variable {k : Type u} [Field k] [IsAlgClosed k]
 
-/-- Bundled form of `Coalgebra.IsLinearlyReductive.of_bialgHom_finiteIndex`: linear reductivity
-lifts along a coordinate morphism of commutative Hopf algebras whose domain is reduced and of
-finite type and whose image on rational points has index nonzero in `k`. -/
+/-- Bundled form of {name}`Coalgebra.IsLinearlyReductive.of_bialgHom_finiteIndex`: linear
+reductivity lifts along a coordinate morphism of commutative Hopf algebras whose domain is reduced
+and of finite type and whose image on rational points has index nonzero in {lean}`k`. -/
 theorem linearlyReductiveCommHopfAlgProperty.of_finiteIndex
     {H₁ H₂ : _root_.CommHopfAlgCat.{v} k} [Algebra.FiniteType k H₁] [IsReduced H₁]
     (f : H₁ ⟶ H₂)
@@ -158,9 +163,9 @@ theorem linearlyReductiveCommHopfAlgProperty.of_finiteIndex
     Coalgebra.IsLinearlyReductive.of_bialgHom_finiteIndex f.hom hindex
       ((linearlyReductiveCommHopfAlgProperty_iff k H₂).mp hH₂)
 
-/-- Over an algebraically closed field `k`, a reduced finite-type affine group is linearly reductive
-whenever it has a linearly reductive closed subgroup whose rational points have index nonzero
-in `k`. -/
+/-- Over an algebraically closed field {lean}`k`, a reduced finite-type affine group is linearly
+reductive whenever it has a linearly reductive closed subgroup whose rational points have index
+nonzero in {lean}`k`. -/
 theorem linearlyReductiveCommHopfAlgProperty.of_quotient_finiteIndex
     {H : _root_.CommHopfAlgCat.{v} k} [Algebra.FiniteType k H] [IsReduced H]
     (I : HopfIdeal k H)

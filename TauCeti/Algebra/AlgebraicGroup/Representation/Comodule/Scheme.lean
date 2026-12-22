@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Coordinate
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.PointAction
 
+set_option doc.verso true
+
 /-!
 # Comodules and morphisms of group schemes into general linear groups
 
-A finite basis identifies right comodule structures over `H` with group-scheme morphisms
-`Spec H → GLₙ`. This is the coordinate correspondence transported through Mathlib's full
-faithfulness of `AlgebraicGeometry.hopfSpec`. The forward map is the existing
-`TauCeti.Comodule.coordinateGroupSchemeHom`; the inverse recovers an actual coaction.
+A finite basis identifies right comodule structures over $`H` with group-scheme morphisms
+$`\operatorname{Spec} H \to \operatorname{GL}_n`. This is the coordinate correspondence transported
+through Mathlib's full faithfulness of {name}`AlgebraicGeometry.hopfSpec`. The forward map is the
+existing {name}`TauCeti.Comodule.coordinateGroupSchemeHom`; the inverse recovers an actual coaction.
 
 The coefficient and point-action formulas identify this representation with the original
 coordinate morphism on every commutative value algebra, including nonreduced ones.
 Faithfulness of the recovered comodule is equivalent to the given morphism being a closed
-immersion. No field, finite-type or smoothness assumption on `H` is needed.
+immersion. No field, finite-type or smoothness assumption on $`H` is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4(a).
-* The affine dictionary uses Mathlib's `AlgebraicGeometry.hopfSpec.fullyFaithful`.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4(a).
+* The affine dictionary uses Mathlib's {name}`AlgebraicGeometry.hopfSpec.fullyFaithful`.
 -/
 
 public section
@@ -40,7 +42,8 @@ variable [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable [AddCommMonoid M] [Module R M]
 
 /-- Comodule structures correspond to morphisms from the represented group scheme into
-`GLₙ`, using the given basis to identify its representation space with column vectors. -/
+$`\operatorname{GL}_n`, using the given basis to identify its representation space with column
+vectors. -/
 noncomputable def comoduleEquivGroupSchemeHom (b : Basis (Fin n) R M) :
     Comodule R H M ≃
       ((hopfSpec (CommRingCat.of R)).obj (Opposite.op (CommHopfAlgCat.of R H)) ⟶

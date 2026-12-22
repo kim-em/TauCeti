@@ -11,6 +11,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.Image
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Reductivity of isogeny covers
 
@@ -32,8 +34,8 @@ smooth. Geometric connectedness of the source is still necessary: a nontrivial f
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 19.
-* A. Borel, *Linear Algebraic Groups*, §§11 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 19.
+* A. Borel, _Linear Algebraic Groups_, §§11 and 14.
 -/
 
 public section
@@ -72,7 +74,7 @@ namespace TauCeti
 
 /-- In characteristic zero, reductivity is invariant under an isogeny with geometrically
 connected source. Coordinate arrows reverse direction, so the source connectedness
-hypothesis is on `G`. No centrality assumption or separate smoothness hypothesis is needed. -/
+hypothesis is on {lean}`G`. No centrality assumption or separate smoothness hypothesis is needed. -/
 theorem reductiveCommHopfAlgProperty_iff_of_isIsogeny
     {k : Type u} [Field k] [CharZero k] {Q G : FiniteTypeCommHopfAlgCat.{u, u} k}
     (f : Q.obj ⟶ G.obj) (hf : CommHopfAlgCat.IsIsogeny f)

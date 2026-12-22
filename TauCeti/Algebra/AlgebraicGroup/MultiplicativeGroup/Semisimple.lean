@@ -6,16 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the multiplicative group are semisimple
 
-Transporting semisimplicity of points of the diagonalizable group `D(ℤ)` across the standard
-bialgebra isomorphism proves that every point of the multiplicative group `𝔾ₘ` is semisimple.
+Transporting semisimplicity of points of the diagonalizable group $`D(\mathbb{Z})` across the
+standard bialgebra isomorphism proves that every point of the multiplicative group $`\mathbb{G}_m`
+is semisimple.
 
 ## Main declarations
 
-* `TauCeti.MultiplicativeGroup.isSemisimplePoint`: every point of `𝔾ₘ` is semisimple.
+* {forward}`TauCeti.MultiplicativeGroup.isSemisimplePoint`: every point of $`\mathbb{G}_m` is
+  semisimple.
 -/
 
 public section
@@ -30,7 +35,7 @@ namespace MultiplicativeGroup
 
 variable {R : Type u} {K : Type x} [CommSemiring R] [Field K] [Algebra R K]
 
-/-- **Every point of the multiplicative group `𝔾ₘ` is a semisimple point.** -/
+/-- *Every point of the multiplicative group $`\mathbb{G}_m` is a semisimple point.* -/
 theorem isSemisimplePoint
     (g : WithConv (LaurentPolynomial R →ₐ[R] K)) :
     HopfAlgebra.IsSemisimplePoint g := by

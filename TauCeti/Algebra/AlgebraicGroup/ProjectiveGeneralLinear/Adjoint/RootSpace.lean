@@ -9,26 +9,28 @@ public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.RootSubgrou
 public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.DiagonalTorus.RootDatum
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 
+set_option doc.verso true
+
 /-!
 # Adjoint root spaces of the projective general linear group
 
-Relative to the normalized diagonal torus of `PGL_{r+1}`, the nontrivial adjoint
+Relative to the normalized diagonal torus of $`\operatorname{PGL}_{r+1}`, the nontrivial adjoint
 weights are exactly the roots of its adjoint type-A datum. Each root space is the
 line given by the differential of the corresponding elementary root subgroup.
-No assumption on the characteristic is needed, including when it divides `r+1`.
+No assumption on the characteristic is needed, including when it divides $`r+1`.
 The statements work over commutative rings with projective augmentation cotangent
 space; this hypothesis holds automatically over every field.
 
-The calculation uses the inner-derivation model of the tangent algebra. The ambient
-weight criterion from `HopfIdeal.Adjoint.WeightSpace` detects off-diagonal entries
-of an inner representative and differences of its diagonal entries. Scalar matrices
-act trivially, so this detects the whole root space without dividing by the rank.
-The characteristic API follows `SpecialLinear.Adjoint.Comodule`.
+The calculation uses the inner-derivation model of the tangent algebra. The ambient weight criterion
+from {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace` detects off-diagonal
+entries of an inner representative and differences of its diagonal entries. Scalar matrices act
+trivially, so this detects the whole root space without dividing by the rank. The characteristic API
+follows the special linear adjoint comodule module.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
 -/
 
 public section
@@ -123,7 +125,7 @@ theorem cotangentLinearEquiv_symm_derivationComp_rootSubgroup
   rw [map_smul, map_smul, rootVector]
 
 /-- The coefficient of a multiple of a root vector is recovered by applying it to
-`E_jj` and reading its `(i,j)` entry. -/
+$`E_{jj}` and reading its $`(i,j)` entry. -/
 @[simp]
 theorem tangentEnd_smul_rootVector_apply
     (p : SplitTorus.CoordinateRootIndex (Fin (r + 1))) (c : R) :
@@ -153,7 +155,7 @@ theorem rootVector_ne_zero [Nontrivial R]
 
 variable [Module.Projective R (Bialgebra.CotangentSpace R (coordinateHopfAlgebra (r + 1) R))]
 
-/-- A tangent vector has torus weight `α` exactly when its ambient matrix entries
+/-- A tangent vector has torus weight {lean}`α` exactly when its ambient matrix entries
 of every other character vanish. -/
 theorem mem_adjointWeightSpace_iff
     (α : Multiplicative (ULift.{u} (Fin r) →₀ ℤ))
@@ -313,7 +315,7 @@ def rootSpaceEquiv (p : SplitTorus.CoordinateRootIndex (Fin (r + 1))) :
       (LinearEquiv.ofEq _ _ (by
         rw [LinearMap.range_toSpanSingleton, adjointWeightSpace_root_eq_span]))
 
-/-- The root-space parametrization sends `c` to `c` times the normalized vector. -/
+/-- The root-space parametrization sends {lean}`c` to {lean}`c` times the normalized vector. -/
 @[simp]
 theorem rootSpaceEquiv_apply_coe
     (p : SplitTorus.CoordinateRootIndex (Fin (r + 1))) (c : R) :
@@ -323,7 +325,7 @@ theorem rootSpaceEquiv_apply_coe
   rw [rootSpaceEquiv, LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply]
   exact LinearEquiv.ofInjective_apply _ _
 
-/-- The inverse root-space coordinate is the distinguished entry of its action on `E_jj`. -/
+/-- The inverse root-space coordinate is the distinguished entry of its action on $`E_{jj}`. -/
 @[simp]
 theorem rootSpaceEquiv_symm_apply
     (p : SplitTorus.CoordinateRootIndex (Fin (r + 1)))
@@ -340,7 +342,7 @@ theorem rootSpaceEquiv_symm_apply
   rw [tangentEnd_smul_rootVector_apply] at he
   exact he
 
-/-- The nontrivial adjoint weights of `PGL` are exactly the roots of its normalized
+/-- The nontrivial adjoint weights of $`\operatorname{PGL}` are exactly the roots of its normalized
 diagonal root datum. The converse excludes every other character. -/
 theorem mem_nontrivialAdjointWeights_iff_exists_diagonalRoot [Nontrivial R]
     (α : Multiplicative (ULift.{u} (Fin r) →₀ ℤ)) :

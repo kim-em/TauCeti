@@ -11,6 +11,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.NilpotentCone
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Orbit
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Orbit.Map
 import TauCeti.Algebra.Lie.AdjointAction.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint orbits under affine isogenies
@@ -22,23 +25,23 @@ is a Lie algebra isomorphism, preserves and reflects ad-nilpotence, and preserve
 dimensions of the actual scheme-theoretic adjoint orbits. An isogeny with étale kernel, over any
 commutative base ring, also preserves and reflects ad-nilpotence.
 
-Over an algebraically closed field of characteristic zero the differential therefore identifies
-the sets of rational adjoint orbits (`TauCeti.CommHopfAlgCat.IsIsogeny.adjointOrbitOrderIso`).
-This identification is an order isomorphism for the closure order, so it matches orbit closures,
-and it matches nilpotent orbits with nilpotent orbits
-(`TauCeti.CommHopfAlgCat.IsIsogeny.isNilpotentAd_adjointOrbitOrderIso_iff`).
+Over an algebraically closed field of characteristic zero the differential therefore identifies the
+sets of rational adjoint orbits ({forward}`TauCeti.CommHopfAlgCat.IsIsogeny.adjointOrbitOrderIso`).
+This identification is an order isomorphism for the closure order, so it matches orbit closures, and
+it matches nilpotent orbits with nilpotent orbits
+({forward}`TauCeti.CommHopfAlgCat.IsIsogeny.isNilpotentAd_adjointOrbitOrderIso_iff`).
 
-The coordinate arrow `f : H ⟶ K` represents `Spec K → Spec H`, so the differential and
-orbit comparisons go from the cotangent dual of `K` to that of `H`. These results apply in
-particular to semisimple central isogenies. For a reductive group, the ad-nilpotent locus
-also contains the center; the ad-nilpotence comparison here does not identify that locus
-with the zero-central-coordinate nilpotent cone. Nor does an orbit comparison identify
-centralizers or their component groups.
+The coordinate arrow $`f : H \longrightarrow K` represents
+$`\operatorname{Spec} K \to \operatorname{Spec} H`, so the differential and orbit comparisons go
+from the cotangent dual of $`K` to that of $`H`. These results apply in particular to semisimple
+central isogenies. For a reductive group, the ad-nilpotent locus also contains the center; the
+ad-nilpotence comparison here does not identify that locus with the zero-central-coordinate
+nilpotent cone. Nor does an orbit comparison identify centralizers or their component groups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 18.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 18.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   Van Nostrand Reinhold, 1993, §1.3.
 -/
 
@@ -112,12 +115,13 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_eq_of_charZero (hf : IsIsog
 
 section OrbitOrder
 
-/-- **Adjoint orbits under an isogeny.** Over an algebraically closed field of characteristic
-zero, the differential of an affine isogeny `Spec K → Spec H` identifies the rational adjoint
-orbits of `Spec K` with those of `Spec H`, as ordered sets for the closure order: the orbit of
-`x` corresponds to the orbit of `dφ x`, and one orbit lies in the closure of another exactly when
-the same holds for the corresponding orbits. The finite type of `K` follows from that of `H`
-(`TauCeti.CommHopfAlgCat.IsIsogeny.finiteType_target`). -/
+/-- *Adjoint orbits under an isogeny.* Over an algebraically closed field of characteristic zero,
+the differential of an affine isogeny $`\operatorname{Spec} K \to \operatorname{Spec} H` identifies
+the rational adjoint orbits of $`\operatorname{Spec} K` with those of $`\operatorname{Spec} H`, as
+ordered sets for the closure order: the orbit of $`x` corresponds to the orbit of $`d\varphi(x)`,
+and one orbit lies in the closure of another exactly when the same holds for the corresponding
+orbits. The finite type of {lean}`K` follows from that of {lean}`H`
+({name}`TauCeti.CommHopfAlgCat.IsIsogeny.finiteType_target`). -/
 noncomputable def adjointOrbitOrderIso (hf : IsIsogeny f) :
     haveI := hf.finiteType_target
     Comodule.VectorOrbit k K (Module.Dual k (Bialgebra.CotangentSpace k K)) ≃o
@@ -128,7 +132,7 @@ noncomputable def adjointOrbitOrderIso (hf : IsIsogeny f) :
       simpa [cotangentDualLieEquivOfCharZero_apply] using
         f.hom.dualCotangentMap_basePointsRepresentation g x
 
-/-- The isogeny sends the adjoint orbit of `x` to the adjoint orbit of `dφ x`. -/
+/-- The isogeny sends the adjoint orbit of {lean}`x` to the adjoint orbit of $`d\varphi(x)`. -/
 @[simp]
 theorem adjointOrbitOrderIso_mk (hf : IsIsogeny f)
     (x : Module.Dual k (Bialgebra.CotangentSpace k K)) :
@@ -139,8 +143,8 @@ theorem adjointOrbitOrderIso_mk (hf : IsIsogeny f)
   rw [adjointOrbitOrderIso, Comodule.VectorOrbit.orderIsoOfSurjective_mk,
     LieEquiv.coe_toLinearEquiv, cotangentDualLieEquivOfCharZero_apply]
 
-/-- The inverse correspondence sends the adjoint orbit of `y` to the adjoint orbit of the
-unique preimage of `y` under the differential. -/
+/-- The inverse correspondence sends the adjoint orbit of {lean}`y` to the adjoint orbit of the
+unique preimage of {lean}`y` under the differential. -/
 @[simp]
 theorem adjointOrbitOrderIso_symm_mk (hf : IsIsogeny f)
     (y : Module.Dual k (Bialgebra.CotangentSpace k H)) :

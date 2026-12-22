@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.CharacterLattice
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character groups of groups of multiplicative type
@@ -18,16 +21,16 @@ then forces the group of group-like elements to be finitely generated.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.exists_geometricCharacterGroup_mulEquiv_of_multiplicativeType`: a
+* {forward}`TauCeti.CommHopfAlgCat.exists_geometricCharacterGroup_mulEquiv_of_multiplicativeType`: a
   multiplicative-type character group is equivalent to a finitely generated commutative group.
-* `TauCeti.CommHopfAlgCat.geometricCharacterGroup_fg_of_multiplicativeType`: the geometric
+* {forward}`TauCeti.CommHopfAlgCat.geometricCharacterGroup_fg_of_multiplicativeType`: the geometric
   character group of a group of multiplicative type is finitely generated.
-* `TauCeti.CommHopfAlgCat.additiveCharacterGroup_fg_of_multiplicativeType`: its additive form is
-  finitely generated.
+* {forward}`TauCeti.CommHopfAlgCat.additiveCharacterGroup_fg_of_multiplicativeType`: its additive
+  form is finitely generated.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definition 12.14.
+See J. S. Milne, _Algebraic Groups_ (2017), Definition 12.14.
 -/
 
 public section

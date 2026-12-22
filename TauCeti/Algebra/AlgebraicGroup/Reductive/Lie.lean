@@ -11,6 +11,8 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Tangent
 public import Mathlib.Algebra.Lie.Semisimple.Defs
 import TauCeti.Algebra.Lie.Solvable.Basic
 
+set_option doc.verso true
+
 /-!
 # The Lie algebra of a reductive group in characteristic zero
 
@@ -21,22 +23,23 @@ theorem. In particular the Lie algebra is the direct sum of its center and its d
 and that derived ideal has nondegenerate Killing form.
 
 The group radical is central by
-`TauCeti.reductiveCommHopfAlgProperty.isCentral_solvableRadicalDefiningIdeal`.
+{name}`TauCeti.reductiveCommHopfAlgProperty.isCentral_solvableRadicalDefiningIdeal`.
 Its Lie algebra is the Lie radical by
-`TauCeti.FiniteTypeCommHopfAlgCat.lieIdeal_solvableRadicalDefiningIdeal_eq_radical`.
+{name}`TauCeti.FiniteTypeCommHopfAlgCat.lieIdeal_solvableRadicalDefiningIdeal_eq_radical`.
 Centrality of the tangent image then gives the required inclusion; the center of any Lie
 algebra lies in its solvable radical.
 
-Import `TauCeti.Algebra.Lie.Reductive.Basic` and install `hG.hasCentralRadical_lieAlgebra` as a
-local instance to apply
-`TauCeti.isCompl_center_derivedSeries` and `TauCeti.isKilling_derivedSeries` to the tangent
-Lie algebra. These statements concern the derived ideal of the Lie algebra; comparison
-with the Lie algebra of the group-theoretic derived subgroup is a further step.
+Import {module -checked}`TauCeti.Algebra.Lie.Reductive.Basic` and install
+{forward}`TauCeti.IsReductive.hasCentralRadical_lieAlgebra` of $`hG` as a local instance to apply
+{name (scope := "TauCeti.Algebra.Lie.Reductive.Basic")}`TauCeti.isCompl_center_derivedSeries` and
+{name (scope := "TauCeti.Algebra.Lie.Reductive.Basic")}`TauCeti.isKilling_derivedSeries` to the
+tangent Lie algebra. These statements concern the derived ideal of the Lie algebra; comparison with
+the Lie algebra of the group-theoretic derived subgroup is a further step.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 19 and 22.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 19 and 22.
 -/
 
 public section
@@ -62,10 +65,10 @@ theorem hasCentralRadical_lieAlgebra (hH : reductiveCommHopfAlgProperty k H) :
     ((HopfIdeal.mem_lieSubalgebra_iff _ d).mpr
       ((HopfIdeal.IsNormal.mem_lieIdeal_iff _ d).mp hd))
 
-/-- The Lie algebra of a reductive affine group over an algebraically closed field of
-characteristic zero, in its cotangent-dual model `(ker ε / ker ε²)*`, has solvable radical equal to
-its center. This is the model on which the adjoint representation and the nilpotent cone are
-defined. -/
+/-- The Lie algebra of a reductive affine group over an algebraically closed field of characteristic
+zero, in its cotangent-dual model $`(\ker \varepsilon / \ker \varepsilon^2)^*`, has solvable radical
+equal to its center. This is the model on which the adjoint representation and the nilpotent cone
+are defined. -/
 theorem hasCentralRadical_dual_cotangentSpace (hH : reductiveCommHopfAlgProperty k H) :
     LieAlgebra.HasCentralRadical k (Module.Dual k (Bialgebra.CotangentSpace k H)) :=
   have := hH.hasCentralRadical_lieAlgebra

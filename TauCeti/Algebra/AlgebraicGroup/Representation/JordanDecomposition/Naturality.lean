@@ -8,37 +8,43 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.SemisimplePoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of Jordan decomposition for algebraic-group points
 
-A bialgebra morphism `φ : H₁ →ₐc[k] H₂` between coordinate Hopf algebras represents a
+A $`k`-bialgebra morphism $`\varphi : H_1 \to H_2` between coordinate Hopf algebras represents a
 homomorphism in the opposite direction between the corresponding affine groups. On points this
-homomorphism is precomposition, `BialgHom.mapDomain φ`.
+homomorphism is precomposition, {name}`BialgHom.mapDomain` applied to φ.
 
-This file proves that point-level Jordan decomposition is natural under these homomorphisms. The
-key compatibility is representation-theoretic: acting by the precomposed point on an
-`H₁`-comodule is the same as first corestricting that comodule along `φ` and then acting by the
-original `H₂`-point. The earlier point-action and semisimple-point APIs provide this compatibility;
+This file proves that point-level Jordan decomposition is natural under these homomorphisms. The key
+compatibility is representation-theoretic: acting by the precomposed point on an $`H_1`-comodule is
+the same as first corestricting that comodule along $`\varphi` and then acting by the original
+$`H_2`-point. The earlier point-action and semisimple-point APIs provide this compatibility;
 uniqueness of the commuting semisimple--unipotent factorization then identifies the images of both
 Jordan factors.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.Point.jordanDecomposition_mapDomain`: Jordan decomposition commutes with
-  a homomorphism of affine groups.
-* `TauCeti.HopfAlgebra.Point.semisimplePart_mapDomain` and
-  `TauCeti.HopfAlgebra.Point.unipotentPart_mapDomain`: the two component formulas, with
-  `semisimplePart_toConv_comp` and `unipotentPart_toConv_comp` as their simp-normal forms.
-* `TauCeti.HopfAlgebra.isSemisimplePoint_mapDomain_iff_of_surjective`: precomposition by a
+* {forward}`TauCeti.HopfAlgebra.Point.jordanDecomposition_mapDomain`: Jordan decomposition commutes
+  with a homomorphism of affine groups.
+* {forward}`TauCeti.HopfAlgebra.Point.semisimplePart_mapDomain` and
+  {forward}`TauCeti.HopfAlgebra.Point.unipotentPart_mapDomain`: the two component formulas, with
+  {forward (full := TauCeti.HopfAlgebra.Point.semisimplePart_toConv_comp)}`semisimplePart_toConv_comp`
+  and
+  {forward (full := TauCeti.HopfAlgebra.Point.unipotentPart_toConv_comp)}`unipotentPart_toConv_comp`
+  as their simp-normal forms.
+* {forward}`TauCeti.HopfAlgebra.isSemisimplePoint_mapDomain_iff_of_surjective`: precomposition by a
   surjective coordinate morphism detects semisimple points.
-* `TauCeti.HopfAlgebra.isSemisimplePoint_semisimplePart`: the semisimple part of a point is a
-  semisimple point.
+* {forward}`TauCeti.HopfAlgebra.isSemisimplePoint_semisimplePart`: the semisimple part of a point is
+  a semisimple point.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section
@@ -86,8 +92,8 @@ theorem jordanDecomposition_mapDomain (φ : H₁ →ₐc[k] H₂)
   · exact (commute_semisimplePart_unipotentPart k H₂ K g).map (BialgHom.mapDomain φ)
   · rw [← map_mul, semisimplePart_mul_unipotentPart]
 
-/-- Simp-normal form of `jordanDecomposition_mapDomain`, with each precomposed point written
-after normalization by `BialgHom.mapDomain_apply`. -/
+/-- Simp-normal form of {name}`jordanDecomposition_mapDomain`, with each precomposed point written
+after normalization by {name}`BialgHom.mapDomain_apply`. -/
 @[simp]
 theorem jordanDecomposition_toConv_comp (φ : H₁ →ₐc[k] H₂)
     (g : WithConv (H₂ →ₐ[k] K)) :
@@ -114,8 +120,9 @@ theorem unipotentPart_mapDomain (φ : H₁ →ₐc[k] H₂)
   simpa only [jordanDecomposition_snd] using
       congrArg Prod.snd (jordanDecomposition_mapDomain φ g)
 
-/-- Simp-normal form of `semisimplePart_mapDomain`: taking the semisimple part commutes
-with `BialgHom.mapDomain φ`, written after normalization by `BialgHom.mapDomain_apply`. -/
+/-- Simp-normal form of {name}`semisimplePart_mapDomain`: taking the semisimple part commutes with
+{name}`BialgHom.mapDomain` applied to φ, written after normalization by
+{name}`BialgHom.mapDomain_apply`. -/
 @[simp]
 theorem semisimplePart_toConv_comp (φ : H₁ →ₐc[k] H₂)
     (g : WithConv (H₂ →ₐ[k] K)) :
@@ -123,8 +130,9 @@ theorem semisimplePart_toConv_comp (φ : H₁ →ₐc[k] H₂)
       toConv ((semisimplePart k H₂ K g).ofConv.comp (φ : H₁ →ₐ[k] H₂)) := by
   simpa only [BialgHom.mapDomain_apply] using semisimplePart_mapDomain φ g
 
-/-- Simp-normal form of `unipotentPart_mapDomain`: taking the unipotent part commutes
-with `BialgHom.mapDomain φ`, written after normalization by `BialgHom.mapDomain_apply`. -/
+/-- Simp-normal form of {name}`unipotentPart_mapDomain`: taking the unipotent part commutes with
+{name}`BialgHom.mapDomain` applied to φ, written after normalization by
+{name}`BialgHom.mapDomain_apply`. -/
 @[simp]
 theorem unipotentPart_toConv_comp (φ : H₁ →ₐc[k] H₂)
     (g : WithConv (H₂ →ₐ[k] K)) :

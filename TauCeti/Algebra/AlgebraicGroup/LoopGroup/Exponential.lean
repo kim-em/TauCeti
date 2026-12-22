@@ -9,57 +9,67 @@ public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Exponential.Nilpotent
 import TauCeti.Algebra.Coalgebra.Convolution.PowerSeries
 import TauCeti.RingTheory.PowerSeries.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential of the congruence subgroups of the positive loop group
 
-Let `G` be the affine group over a commutative ring `k` with commutative coordinate Hopf algebra
-`H`, and let `R` be a commutative `k`-algebra which is a `ℚ`-algebra, possibly nonreduced. For
-`N ≥ 1` the congruence subgroup `K_N(R) ⊆ G(R⟦t⟧)` consists of the positive loops congruent to `1`
-modulo `t ^ N`, and the tangent vectors `t ^ N 𝔤_R⟦t⟧` at the identity of `G(R⟦t⟧)` with values in
-`(t ^ N)` are the congruence tangent vectors `TauCeti.Bialgebra.congruenceTangent k H (t ^ N)`.
+Let $`G` be the affine group over a commutative ring $`k` with commutative coordinate Hopf algebra
+$`H`, and let $`R` be a commutative $`k`-algebra which is a $`\mathbb{Q}`-algebra, possibly
+nonreduced. For $`N \ge 1` the congruence subgroup $`K_N(R) \subseteq G(R[\![t]\!])` consists of the
+positive loops congruent to $`1` modulo $`t^N`, and the tangent vectors
+$`t^N \mathfrak{g}_R[\![t]\!]` at the identity of $`G(R[\![t]\!])` with values in $`(t^N)` are the
+congruence tangent vectors {name}`TauCeti.Bialgebra.congruenceTangent` applied to $`k`, $`H` and
+$`(t^N)`.
 
-The **exponential** `exp_N : t ^ N 𝔤_R⟦t⟧ → K_N(R)` sends `d` to `exp δ = ∑ δⁿ / n!`, for `δ` the
-convolution element of `d`; the series converges `t`-adically because `δⁿ` has values in
-`(t ^ (N n))`. It is a bijection, with inverse the logarithm `log g = ∑ (-1)ⁿ⁺¹ (g - 1)ⁿ / n`
-(`TauCeti.HopfAlgebra.congruenceLoopExpEquiv`). Modulo `t ^ M` both series are finite, and the
-reduction of `exp_N d` is the exponential of the reduction of `d` in `G(R⟦t⟧ ⧸ (t ^ M))`
-(`convPostcomp_mkₐ_congruenceLoopExpEquiv_apply`). So all identities are checked at the finite
-levels, where the reduced convolution element is nilpotent and the finite exponential and
-logarithm of `TauCeti.Bialgebra.toConv_exp_comp_mul'` and `TauCeti.Bialgebra.toConv_log_comp_mul'`
-apply.
+The *exponential* $`\exp_N : t^N \mathfrak{g}_R[\![t]\!] \to K_N(R)` sends $`d` to
+$`\exp \delta = \sum \delta^n / n!`, for $`\delta` the convolution element of $`d`; the series
+converges $`t`-adically because $`\delta^n` has values in $`(t^{N n})`. It is a bijection, with
+inverse the logarithm $`\log g = \sum (-1)^{n+1} (g - 1)^n / n`
+({forward}`TauCeti.HopfAlgebra.congruenceLoopExpEquiv`). Modulo $`t^M` both series are finite, and
+the reduction of $`\exp_N d` is the exponential of the reduction of $`d` in $`G(R[\![t]\!] / (t^M))`
+({forward (full := TauCeti.HopfAlgebra.convPostcomp_mkₐ_congruenceLoopExpEquiv_apply)}`convPostcomp_mkₐ_congruenceLoopExpEquiv_apply`).
+So all identities are checked at the finite levels, where the reduced convolution element is
+nilpotent and the finite exponential and logarithm of {name}`TauCeti.Bialgebra.toConv_exp_comp_mul'`
+and {name}`TauCeti.Bialgebra.toConv_log_comp_mul'` apply.
 
-The exponential is natural in `R` (`mapValue_congruenceLoopExpEquiv`), independent of `N`
-(`congruenceLoopExpEquiv_apply_of_le`), takes commuting sums to products
-(`congruenceLoopExpEquiv_add_of_commute`), and has derivative the identity at `0`: `exp_N d`
-agrees with `1 + δ` modulo `t ^ (2 N)` (`X_pow_dvd_congruenceLoopExpEquiv_apply_sub`). It is not a
-group homomorphism for the additive group: the group law of `K_N(R)` corresponds to the
-Baker–Campbell–Hausdorff law on `t ^ N 𝔤_R⟦t⟧`. Characteristic zero is needed: for `G = 𝔾ₘ` the
-exponential of the tangent vector `x ↦ t` is the unit `x ↦ ∑ tⁿ / n!`, which does not exist over
-`𝔽_p`.
+The exponential is natural in $`R`
+({forward (full := TauCeti.HopfAlgebra.mapValue_congruenceLoopExpEquiv)}`mapValue_congruenceLoopExpEquiv`),
+independent of $`N`
+({forward (full := TauCeti.HopfAlgebra.congruenceLoopExpEquiv_apply_of_le)}`congruenceLoopExpEquiv_apply_of_le`),
+takes commuting sums to products
+({forward (full := TauCeti.HopfAlgebra.congruenceLoopExpEquiv_add_of_commute)}`congruenceLoopExpEquiv_add_of_commute`),
+and has derivative the identity at $`0`: $`\exp_N d` agrees with $`1 + \delta` modulo $`t^{2 N}`
+({forward (full := TauCeti.HopfAlgebra.X_pow_dvd_congruenceLoopExpEquiv_apply_sub)}`X_pow_dvd_congruenceLoopExpEquiv_apply_sub`).
+It is not a group homomorphism for the additive group: the group law of $`K_N(R)` corresponds to the
+Baker–Campbell–Hausdorff law on $`t^N \mathfrak{g}_R[\![t]\!]`. Characteristic zero is needed: for
+$`G = \mathbb{G}_m` the exponential of the tangent vector $`x \mapsto t` is the unit
+$`x \mapsto \sum t^n / n!`, which does not exist over $`\mathbb{F}_p`.
 
 ## Main definitions
 
-* `TauCeti.HopfAlgebra.congruenceLoopExpEquiv`: for `N ≠ 0`, the exponential bijection
-  `t ^ N 𝔤_R⟦t⟧ ≃ K_N(R)`, whose inverse is the logarithm.
+* {forward}`TauCeti.HopfAlgebra.congruenceLoopExpEquiv`: for $`N \ne 0`, the exponential bijection
+  $`t^N \mathfrak{g}_R[\![t]\!] \simeq K_N(R)`, whose inverse is the logarithm.
 
 ## Main results
 
-* `TauCeti.HopfAlgebra.coeff_congruenceLoopExpEquiv_apply` and
-  `TauCeti.HopfAlgebra.coeff_algEquivSelf_congruenceLoopExpEquiv_symm_apply`: the coefficients of
-  the exponential and the logarithm are finite partial sums of their series.
-* `TauCeti.HopfAlgebra.convPostcomp_mkₐ_congruenceLoopExpEquiv_apply` and
-  `TauCeti.HopfAlgebra.convPostcomp_mkₐ_congruenceLoopExpEquiv_symm_apply`: modulo `t ^ M` they are
-  the finite exponential and logarithm.
-* `TauCeti.HopfAlgebra.mapValue_congruenceLoopExpEquiv`: naturality in the coefficients.
-* `TauCeti.HopfAlgebra.X_pow_dvd_congruenceLoopExpEquiv_apply_sub`: the derivative at `0` is the
-  identity.
+* {forward}`TauCeti.HopfAlgebra.coeff_congruenceLoopExpEquiv_apply` and
+  {forward}`TauCeti.HopfAlgebra.coeff_algEquivSelf_congruenceLoopExpEquiv_symm_apply`: the
+  coefficients of the exponential and the logarithm are finite partial sums of their series.
+* {forward}`TauCeti.HopfAlgebra.convPostcomp_mkₐ_congruenceLoopExpEquiv_apply` and
+  {forward}`TauCeti.HopfAlgebra.convPostcomp_mkₐ_congruenceLoopExpEquiv_symm_apply`: modulo $`t^M`
+  they are the finite exponential and logarithm.
+* {forward}`TauCeti.HopfAlgebra.mapValue_congruenceLoopExpEquiv`: naturality in the coefficients.
+* {forward}`TauCeti.HopfAlgebra.X_pow_dvd_congruenceLoopExpEquiv_apply_sub`: the derivative at $`0`
+  is the identity.
 
 ## References
 
-* E. Frenkel, *Langlands correspondence for loop groups*, Cambridge Stud. Adv. Math. 103 (2007),
+* E. Frenkel, _Langlands correspondence for loop groups_, Cambridge Stud. Adv. Math. 103 (2007),
   §1.3.1.
-* M. Demazure and P. Gabriel, *Groupes algébriques*, Tome I, North-Holland (1970), Chapitre II,
+* M. Demazure and P. Gabriel, _Groupes algébriques_, Tome I, North-Holland (1970), Chapitre II,
   §6, no. 3.
 -/
 
@@ -80,8 +90,8 @@ section Exp
 variable [Algebra ℚ R]
 
 omit [Algebra ℚ R] in
-/-- The convolution element of a congruence tangent vector of level `t ^ N`, `N ≠ 0`, has values
-in `(t)`. -/
+/-- The convolution element of a congruence tangent vector of level $`t^N`, $`N \ne 0`, has values
+in $`(t)`. -/
 private theorem X_dvd_of_mem_congruenceTangent {N : ℕ} (hN : N ≠ 0)
     {d : Derivation k H (CounitAlgebra k H R⟦X⟧)}
     (hd : d ∈ congruenceTangent k H (Ideal.span {(X : R⟦X⟧) ^ N})) (h : H) :
@@ -90,8 +100,8 @@ private theorem X_dvd_of_mem_congruenceTangent {N : ℕ} (hN : N ≠ 0)
   (dvd_pow_self X hN).trans (Ideal.mem_span_singleton.1 (mem_congruenceTangent_iff_toConv.1 hd h))
 
 omit [Algebra ℚ R] in
-/-- For a point congruent to `1` modulo `t ^ N`, `N ≠ 0`, the linear map `g - 1` has values in
-`(t)`. -/
+/-- For a point congruent to $`1` modulo $`t^N`, $`N \ne 0`, the linear map $`g - 1` has values in
+$`(t)`. -/
 private theorem X_dvd_of_mem_congruenceSubgroup {N : ℕ} (hN : N ≠ 0)
     {g : WithConv (H →ₐ[k] R⟦X⟧)}
     (hg : g ∈ congruenceSubgroup k H (Ideal.span {(X : R⟦X⟧) ^ N})) (h : H) :
@@ -99,12 +109,13 @@ private theorem X_dvd_of_mem_congruenceSubgroup {N : ℕ} (hN : N ≠ 0)
   (dvd_pow_self X hN).trans
     (Ideal.mem_span_singleton.1 (mem_congruenceSubgroup_iff_toLinearMap_sub_one.1 hg h))
 
-/-- The exponential series of a tangent vector whose convolution element `δ` has values in `(t)`.
+/-- The exponential series of a tangent vector whose convolution element {lean}`δ` has values in
+$`(t)`.
 -/
 private noncomputable def expSeries (δ : WithConv (H →ₗ[k] R⟦X⟧)) : WithConv (H →ₗ[k] R⟦X⟧) :=
   convSeries (fun n => (n ! : ℚ)⁻¹) δ
 
-/-- Modulo `t ^ M`, the exponential series is the finite exponential. -/
+/-- Modulo $`t^M`, the exponential series is the finite exponential. -/
 private theorem convPostcomp_mkₐ_expSeries {δ : WithConv (H →ₗ[k] R⟦X⟧)}
     (hδ : ∀ h, X ∣ δ.ofConv h) (M : ℕ) :
     (Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).convPostcomp (expSeries δ) =
@@ -112,11 +123,11 @@ private theorem convPostcomp_mkₐ_expSeries {δ : WithConv (H →ₗ[k] R⟦X�
   rw [expSeries, convPostcomp_mkₐ_convSeries _ hδ, IsNilpotent.exp_eq_sum
     (convPostcomp_mkₐ_pow_eq_zero hδ M)]
 
-/-- The logarithm series of a point `g`, in terms of `γ = g - 1` with values in `(t)`. -/
+/-- The logarithm series of a point $`g`, in terms of $`\gamma = g - 1` with values in $`(t)`. -/
 private noncomputable def logSeries (γ : WithConv (H →ₗ[k] R⟦X⟧)) : WithConv (H →ₗ[k] R⟦X⟧) :=
   convSeries (fun n => (-1 : ℚ) ^ (n + 1) / n) γ
 
-/-- Modulo `t ^ M`, the logarithm series of `g` is the finite logarithm. -/
+/-- Modulo $`t^M`, the logarithm series of {lean}`g` is the finite logarithm. -/
 private theorem convPostcomp_mkₐ_logSeries {g : WithConv (H →ₗ[k] R⟦X⟧)}
     (hg : ∀ h, X ∣ (g - 1).ofConv h) (M : ℕ) :
     (Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).convPostcomp (logSeries (g - 1)) =
@@ -125,7 +136,7 @@ private theorem convPostcomp_mkₐ_logSeries {g : WithConv (H →ₗ[k] R⟦X⟧
   rw [map_sub, map_one] at hpow
   rw [logSeries, convPostcomp_mkₐ_convSeries _ hg, IsNilpotent.log_eq_sum hpow, map_sub, map_one]
 
-/-- **The Leibniz rule for the logarithm series**, glued from the finite levels, where it is the
+/-- *The Leibniz rule for the logarithm series*, glued from the finite levels, where it is the
 Leibniz rule of the finite logarithm. -/
 private theorem toConv_logSeries_comp_mul' (g : WithConv (H →ₐ[k] R⟦X⟧))
     (hg : ∀ h, X ∣ (toConv g.ofConv.toLinearMap - 1).ofConv h) :
@@ -140,7 +151,7 @@ private theorem toConv_logSeries_comp_mul' (g : WithConv (H →ₐ[k] R⟦X⟧))
     (AlgHom.toConv_toLinearMap_comp_mul'
       ((Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).comp g.ofConv))
 
-/-- **Multiplicativity of the exponential series**, glued from the finite levels, where it is the
+/-- *Multiplicativity of the exponential series*, glued from the finite levels, where it is the
 multiplicativity of the finite exponential. -/
 private theorem toConv_expSeries_comp_mul' {δ : WithConv (H →ₗ[k] R⟦X⟧)}
     (hδ : ∀ h, X ∣ δ.ofConv h)
@@ -153,8 +164,8 @@ private theorem toConv_expSeries_comp_mul' {δ : WithConv (H →ₗ[k] R⟦X⟧)
   exact toConv_exp_comp_mul' (isNilpotent_convPostcomp_mkₐ hδ M)
     ((Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).toConv_convPostcomp_comp_mul' hmul)
 
-/-- The exponential of a tangent vector whose convolution element has values in `(t)`, a point
-of `G(R⟦t⟧)`. Multiplicativity and unitality hold modulo every power of `t`. -/
+/-- The exponential of a tangent vector whose convolution element has values in $`(t)`, a point
+of $`G(R[\![t]\!])`. Multiplicativity and unitality hold modulo every power of $`t`. -/
 private noncomputable def expLoop (d : Derivation k H (CounitAlgebra k H R⟦X⟧))
     (hd : ∀ h, X ∣ (toConv ((CounitAlgebra.algEquivSelf k H R⟦X⟧).toLinearMap ∘ₗ
       (d : H →ₗ[k] CounitAlgebra k H R⟦X⟧))).ofConv h) :
@@ -176,7 +187,7 @@ private theorem toConv_expLoop (d : Derivation k H (CounitAlgebra k H R⟦X⟧))
         (d : H →ₗ[k] CounitAlgebra k H R⟦X⟧))) :=
   AlgHom.toConv_toLinearMap_ofConvMul _ _ _
 
-/-- The logarithm of a point `g` with `g - 1` valued in `(t)`, a tangent vector. -/
+/-- The logarithm of a point {lean}`g` with $`g - 1` valued in $`(t)`, a tangent vector. -/
 private noncomputable def logLoop (g : WithConv (H →ₐ[k] R⟦X⟧))
     (hg : ∀ h, X ∣ (toConv g.ofConv.toLinearMap - 1).ofConv h) :
     Derivation k H (CounitAlgebra k H R⟦X⟧) :=
@@ -189,7 +200,7 @@ private theorem toConv_logLoop (g : WithConv (H →ₐ[k] R⟦X⟧))
       logSeries (toConv g.ofConv.toLinearMap - 1) :=
   Derivation.toConv_algEquivSelf_comp_ofConvLeibniz _ _
 
-/-- Modulo `t ^ M`, `expLoop` is the finite exponential of the reduced tangent vector. -/
+/-- Modulo $`t^M`, {name}`expLoop` is the finite exponential of the reduced tangent vector. -/
 private theorem convPostcomp_mkₐ_toConv_expLoop (d : Derivation k H (CounitAlgebra k H R⟦X⟧))
     (hd : ∀ h, X ∣ (toConv ((CounitAlgebra.algEquivSelf k H R⟦X⟧).toLinearMap ∘ₗ
       (d : H →ₗ[k] CounitAlgebra k H R⟦X⟧))).ofConv h) (M : ℕ) :
@@ -200,7 +211,7 @@ private theorem convPostcomp_mkₐ_toConv_expLoop (d : Derivation k H (CounitAlg
           (d : H →ₗ[k] CounitAlgebra k H R⟦X⟧)))) := by
   rw [toConv_expLoop, convPostcomp_mkₐ_expSeries hd]
 
-/-- Modulo `t ^ M`, `logLoop` is the finite logarithm of the reduced point. -/
+/-- Modulo $`t^M`, {name}`logLoop` is the finite logarithm of the reduced point. -/
 private theorem convPostcomp_mkₐ_toConv_logLoop (g : WithConv (H →ₐ[k] R⟦X⟧))
     (hg : ∀ h, X ∣ (toConv g.ofConv.toLinearMap - 1).ofConv h) (M : ℕ) :
     (Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).convPostcomp
@@ -211,7 +222,7 @@ private theorem convPostcomp_mkₐ_toConv_logLoop (g : WithConv (H →ₐ[k] R�
   rw [toConv_logLoop, convPostcomp_mkₐ_logSeries hg]
 
 omit [Algebra ℚ R] in
-/-- A point of `G(R⟦t⟧)` is determined by its reductions modulo all powers of `t`. -/
+/-- A point of $`G(R[\![t]\!])` is determined by its reductions modulo all powers of $`t`. -/
 private theorem point_eq_of_forall_convPostcomp_mkₐ_eq {g g' : WithConv (H →ₐ[k] R⟦X⟧)}
     (h : ∀ M, (Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).convPostcomp
         (toConv g.ofConv.toLinearMap) =
@@ -220,8 +231,8 @@ private theorem point_eq_of_forall_convPostcomp_mkₐ_eq {g g' : WithConv (H →
   toConv_toLinearMap_injective (WithConv.eq_of_forall_convPostcomp_mkₐ_eq iInf_span_X_pow_eq_bot h)
 
 omit [Algebra ℚ R] in
-/-- A tangent vector with values in `R⟦t⟧` is determined by its reductions modulo all powers of
-`t`. -/
+/-- A tangent vector with values in $`R[\![t]\!]` is determined by its reductions modulo all powers
+of $`t`. -/
 private theorem derivation_eq_of_forall_convPostcomp_mkₐ_eq
     {d d' : Derivation k H (CounitAlgebra k H R⟦X⟧)}
     (h : ∀ M, (Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).convPostcomp
@@ -235,8 +246,8 @@ private theorem derivation_eq_of_forall_convPostcomp_mkₐ_eq
 
 variable {N : ℕ}
 
-/-- The exponential of a congruence tangent vector of level `t ^ N` is congruent to `1` modulo
-`t ^ N`: modulo `t ^ N` the tangent vector vanishes, so its exponential is `1`. -/
+/-- The exponential of a congruence tangent vector of level $`t^N` is congruent to $`1` modulo
+$`t^N`: modulo $`t^N` the tangent vector vanishes, so its exponential is $`1`. -/
 private theorem expLoop_mem (hN : N ≠ 0) {d : Derivation k H (CounitAlgebra k H R⟦X⟧)}
     (hd : d ∈ congruenceTangent k H (Ideal.span {(X : R⟦X⟧) ^ N})) :
     expLoop d (X_dvd_of_mem_congruenceTangent hN hd) ∈
@@ -246,8 +257,8 @@ private theorem expLoop_mem (hN : N ≠ 0) {d : Derivation k H (CounitAlgebra k 
     (Ideal.Quotient.convPostcomp_mkₐ_eq_zero_iff.1 ?_)
   rw [map_sub, map_one, convPostcomp_mkₐ_toConv_expLoop, h0, IsNilpotent.exp_zero, sub_self]
 
-/-- The logarithm of a point congruent to `1` modulo `t ^ N` has values in `(t ^ N)`: modulo
-`t ^ N` the point is `1`, so its logarithm vanishes. -/
+/-- The logarithm of a point congruent to $`1` modulo $`t^N` has values in $`(t^N)`: modulo
+$`t^N` the point is $`1`, so its logarithm vanishes. -/
 private theorem logLoop_mem (hN : N ≠ 0) {g : WithConv (H →ₐ[k] R⟦X⟧)}
     (hg : g ∈ congruenceSubgroup k H (Ideal.span {(X : R⟦X⟧) ^ N})) :
     logLoop g (X_dvd_of_mem_congruenceSubgroup hN hg) ∈
@@ -259,11 +270,12 @@ private theorem logLoop_mem (hN : N ≠ 0) {g : WithConv (H →ₐ[k] R⟦X⟧)}
   rw [convPostcomp_mkₐ_toConv_logLoop, h1, IsNilpotent.log_one]
 
 variable (k H R) in
-/-- **The exponential of the congruence subgroup `K_N` of the positive loop group.** For `N ≠ 0`
-and a commutative `ℚ`-algebra `R`, the exponential `d ↦ exp δ = ∑ δⁿ / n!`, a `t`-adically
-convergent series in the convolution algebra of linear maps `H → R⟦t⟧`, is a bijection from the
-tangent vectors `t ^ N 𝔤_R⟦t⟧` with values in `(t ^ N)` onto the congruence subgroup `K_N(R)` of
-`G(R⟦t⟧)`. Its inverse is the logarithm `g ↦ ∑ (-1)ⁿ⁺¹ (g - 1)ⁿ / n`. -/
+/-- *The exponential of the congruence subgroup $`K_N` of the positive loop group.* For $`N \ne 0`
+and a commutative $`\mathbb{Q}`-algebra {lean}`R`, the exponential
+$`d \mapsto \exp \delta = \sum \delta^n / n!`, a $`t`-adically convergent series in the convolution
+algebra of linear maps $`H \to R[\![t]\!]`, is a bijection from the tangent vectors
+$`t^N \mathfrak{g}_R[\![t]\!]` with values in $`(t^N)` onto the congruence subgroup $`K_N(R)` of
+$`G(R[\![t]\!])`. Its inverse is the logarithm $`g \mapsto \sum (-1)^{n+1} (g - 1)^n / n`. -/
 noncomputable def congruenceLoopExpEquiv (hN : N ≠ 0) :
     congruenceTangent k H (Ideal.span {(X : R⟦X⟧) ^ N}) ≃
       congruenceSubgroup k H (Ideal.span {(X : R⟦X⟧) ^ N}) where
@@ -276,23 +288,24 @@ noncomputable def congruenceLoopExpEquiv (hN : N ≠ 0) :
     rw [convPostcomp_mkₐ_toConv_expLoop, convPostcomp_mkₐ_toConv_logLoop, IsNilpotent.exp_log
       (isNilpotent_convPostcomp_mkₐ_sub_one (X_dvd_of_mem_congruenceSubgroup hN g.property) M)]
 
-/-- The exponential bijection is `expLoop` on the underlying tangent vector. -/
+/-- The exponential bijection is {name}`expLoop` on the underlying tangent vector. -/
 private theorem coe_congruenceLoopExpEquiv_apply (hN : N ≠ 0)
     (d : congruenceTangent k H (Ideal.span {(X : R⟦X⟧) ^ N})) :
     (congruenceLoopExpEquiv k H R hN d : WithConv (H →ₐ[k] R⟦X⟧)) =
       expLoop d (X_dvd_of_mem_congruenceTangent hN d.property) :=
   rfl
 
-/-- The inverse of the exponential bijection is `logLoop` on the underlying point. -/
+/-- The inverse of the exponential bijection is {name}`logLoop` on the underlying point. -/
 private theorem coe_congruenceLoopExpEquiv_symm_apply (hN : N ≠ 0)
     (g : congruenceSubgroup k H (Ideal.span {(X : R⟦X⟧) ^ N})) :
     ((congruenceLoopExpEquiv k H R hN).symm g : Derivation k H (CounitAlgebra k H R⟦X⟧)) =
       logLoop g (X_dvd_of_mem_congruenceSubgroup hN g.property) :=
   rfl
 
-/-- **The exponential series.** The `m`-th coefficient of the exponential of a congruence tangent
-vector `d` is that of the partial sum `∑_{n ≤ m} δⁿ / n!`, for `δ` the convolution element of
-`d`; the remaining terms of the series have values in `(t ^ (m + 1))`. -/
+/-- *The exponential series.* The {lean}`m`-th coefficient of the exponential of a congruence
+tangent vector {lean}`d` is that of the partial sum $`\sum_{n \le m} \delta^n / n!`, for $`\delta`
+the convolution element of {lean}`d`; the remaining terms of the series have values in
+$`(t^{m + 1})`. -/
 theorem coeff_congruenceLoopExpEquiv_apply (hN : N ≠ 0)
     (d : congruenceTangent k H (Ideal.span {(X : R⟦X⟧) ^ N})) (m : ℕ) (h : H) :
     coeff m ((congruenceLoopExpEquiv k H R hN d : WithConv (H →ₐ[k] R⟦X⟧)).ofConv h) =
@@ -304,8 +317,8 @@ theorem coeff_congruenceLoopExpEquiv_apply (hN : N ≠ 0)
     ← ofConv_toConv (AlgHom.toLinearMap _), toConv_expLoop]
   exact coeff_convSeries_apply _ _ m h
 
-/-- **The logarithm series.** The `m`-th coefficient of the logarithm of a point `g ∈ K_N(R)` is
-that of the partial sum `∑_{n ≤ m} (-1)ⁿ⁺¹ (g - 1)ⁿ / n`. -/
+/-- *The logarithm series.* The {lean}`m`-th coefficient of the logarithm of a point $`g \in K_N(R)`
+is that of the partial sum $`\sum_{n \le m} (-1)^{n+1} (g - 1)^n / n`. -/
 theorem coeff_algEquivSelf_congruenceLoopExpEquiv_symm_apply (hN : N ≠ 0)
     (g : congruenceSubgroup k H (Ideal.span {(X : R⟦X⟧) ^ N})) (m : ℕ) (h : H) :
     coeff m (CounitAlgebra.algEquivSelf k H R⟦X⟧
@@ -318,9 +331,9 @@ theorem coeff_algEquivSelf_congruenceLoopExpEquiv_symm_apply (hN : N ≠ 0)
   simp only [LinearMap.comp_apply, AlgEquiv.toLinearMap_apply, Derivation.coeFn_coe] at this
   exact this.trans (coeff_convSeries_apply _ _ m h)
 
-/-- **Reduction of the exponential.** Modulo `t ^ M`, the exponential of a congruence tangent
+/-- *Reduction of the exponential.* Modulo $`t^M`, the exponential of a congruence tangent
 vector is the finite exponential of its reduction, in the convolution algebra of linear maps
-`H → R⟦t⟧ ⧸ (t ^ M)`. -/
+$`H \to R[\![t]\!] / (t^M)`. -/
 theorem convPostcomp_mkₐ_congruenceLoopExpEquiv_apply (hN : N ≠ 0)
     (d : congruenceTangent k H (Ideal.span {(X : R⟦X⟧) ^ N})) (M : ℕ) :
     (Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).convPostcomp
@@ -331,7 +344,7 @@ theorem convPostcomp_mkₐ_congruenceLoopExpEquiv_apply (hN : N ≠ 0)
             H →ₗ[k] CounitAlgebra k H R⟦X⟧)))) :=
   convPostcomp_mkₐ_toConv_expLoop _ (X_dvd_of_mem_congruenceTangent hN d.property) M
 
-/-- **Reduction of the logarithm.** Modulo `t ^ M`, the logarithm of a point of `K_N(R)` is the
+/-- *Reduction of the logarithm.* Modulo $`t^M`, the logarithm of a point of $`K_N(R)` is the
 finite logarithm of its reduction. -/
 theorem convPostcomp_mkₐ_congruenceLoopExpEquiv_symm_apply (hN : N ≠ 0)
     (g : congruenceSubgroup k H (Ideal.span {(X : R⟦X⟧) ^ N})) (M : ℕ) :
@@ -343,8 +356,9 @@ theorem convPostcomp_mkₐ_congruenceLoopExpEquiv_symm_apply (hN : N ≠ 0)
         (toConv (g : WithConv (H →ₐ[k] R⟦X⟧)).ofConv.toLinearMap)) :=
   convPostcomp_mkₐ_toConv_logLoop _ (X_dvd_of_mem_congruenceSubgroup hN g.property) M
 
-/-- **Compatibility in `N`.** The exponential does not depend on the level: on `t ^ N' 𝔤_R⟦t⟧`
-with `N ≤ N'`, the exponential for `K_N'` is that for `K_N`. -/
+/-- *Compatibility in {lean}`N`.* The exponential does not depend on the level: on
+$`t^{N'} \mathfrak{g}_R[\![t]\!]` with $`N \le N'`, the exponential for $`K_N'` is that for $`K_N`.
+-/
 theorem congruenceLoopExpEquiv_apply_of_le {N' : ℕ} (hN : N ≠ 0) (hNN' : N ≤ N')
     (d : congruenceTangent k H (Ideal.span {(X : R⟦X⟧) ^ N'})) :
     (congruenceLoopExpEquiv k H R ((Nat.pos_of_ne_zero hN).trans_le hNN').ne' d :
@@ -368,9 +382,9 @@ theorem congruenceLoopExpEquiv_symm_one (hN : N ≠ 0) :
     (congruenceLoopExpEquiv k H R hN).symm 1 = 0 :=
   (Equiv.symm_apply_eq _).2 (Subtype.ext (congruenceLoopExpEquiv_zero hN).symm)
 
-/-- **The exponential takes commuting sums to products.** If the convolution elements of two
-tangent vectors in `t ^ N 𝔤_R⟦t⟧` commute, for instance when `G` is commutative or when they are
-multiples of one tangent vector, the exponential of their sum is the product of their
+/-- *The exponential takes commuting sums to products.* If the convolution elements of two tangent
+vectors in $`t^N \mathfrak{g}_R[\![t]\!]` commute, for instance when $`G` is commutative or when
+they are multiples of one tangent vector, the exponential of their sum is the product of their
 exponentials. -/
 theorem congruenceLoopExpEquiv_add_of_commute (hN : N ≠ 0)
     {d d' : congruenceTangent k H (Ideal.span {(X : R⟦X⟧) ^ N})}
@@ -387,9 +401,9 @@ theorem congruenceLoopExpEquiv_add_of_commute (hN : N ≠ 0)
     (isNilpotent_convPostcomp_mkₐ (X_dvd_of_mem_congruenceTangent hN d'.property) M)]
   simp [LinearMap.comp_add]
 
-/-- **The derivative of the exponential at `0` is the identity.** The exponential of a tangent
-vector `d ∈ t ^ N 𝔤_R⟦t⟧` agrees with `1 + δ` modulo `t ^ (2 N)`, for `δ` the convolution element
-of `d`. -/
+/-- *The derivative of the exponential at $`0` is the identity.* The exponential of a tangent vector
+$`d \in t^N \mathfrak{g}_R[\![t]\!]` agrees with $`1 + \delta` modulo $`t^{2 N}`, for $`\delta` the
+convolution element of {lean}`d`. -/
 theorem X_pow_dvd_congruenceLoopExpEquiv_apply_sub (hN : N ≠ 0)
     (d : congruenceTangent k H (Ideal.span {(X : R⟦X⟧) ^ N})) (h : H) :
     X ^ (2 * N) ∣ (congruenceLoopExpEquiv k H R hN d : WithConv (H →ₐ[k] R⟦X⟧)).ofConv h -
@@ -411,8 +425,9 @@ theorem X_pow_dvd_congruenceLoopExpEquiv_apply_sub (hN : N ≠ 0)
       simp [sum_range_succ]) h)
   simpa [hδ] using hdvd
 
-/-- **Naturality in the coefficients.** Along a homomorphism of `k`-algebras `f : R → S`, the
-exponential of the image of a tangent vector in `t ^ N 𝔤_R⟦t⟧` is the image of its exponential. -/
+/-- *Naturality in the coefficients.* Along a homomorphism of {lean}`k`-algebras $`f : R \to S`, the
+exponential of the image of a tangent vector in $`t^N \mathfrak{g}_R[\![t]\!]` is the image of its
+exponential. -/
 theorem mapValue_congruenceLoopExpEquiv (hN : N ≠ 0) {S : Type*} [CommRing S] [Algebra k S]
     [Algebra ℚ S] (f : R →ₐ[k] S) (d : congruenceTangent k H (Ideal.span {(X : R⟦X⟧) ^ N})) :
     AlgHom.mapValue (PowerSeries.mapAlgHom f)

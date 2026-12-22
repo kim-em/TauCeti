@@ -11,24 +11,29 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Basic
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Closed elementary root subgroups of the projective general linear group
 
-The elementary root map `xᵢⱼ : 𝔾ₐ → PGLₙ` acts on the matrix algebra by conjugation
-with `1 + c Eᵢⱼ`. It is a closed immersion over any commutative base ring: the
-coefficient of `Eᵢⱼ` in the image of `Eⱼⱼ` recovers the additive parameter. Thus
-passing from `GLₙ` to its adjoint group does not collapse these root subgroups, even
-in characteristics dividing `n` or over nonreduced rings.
+The elementary root map $`x_{ij} : \mathbb{G}_a \to \operatorname{PGL}_n` acts on the matrix algebra
+by conjugation with $`1 + c E_{ij}`. It is a closed immersion over any commutative base ring: the
+coefficient of $`E_{ij}` in the image of $`E_{jj}` recovers the additive parameter. Thus passing
+from $`\operatorname{GL}_n` to its adjoint group does not collapse these root subgroups, even in
+characteristics dividing $`n` or over nonreduced rings.
 
-The parametrized closed subgroups and their type-A Chevalley relations supply the
-root maps used to normalize a pinning of the adjoint group. The construction follows
-`GeneralLinear.rootSubgroupCoordinateMap` through `ProjectiveGeneralLinear.conjugationMap`;
-the closed-subgroup packaging follows `GeneralLinear.Root.ClosedImmersion`.
+The parametrized closed subgroups and their type-A Chevalley relations supply the root maps used to
+normalize a pinning of the adjoint group. The construction follows
+{name (full := TauCeti.GeneralLinear.rootSubgroupCoordinateMap)}`GeneralLinear.rootSubgroupCoordinateMap`
+through
+{name (full := TauCeti.ProjectiveGeneralLinear.conjugationMap)}`ProjectiveGeneralLinear.conjugationMap`;
+the closed-subgroup packaging follows the closed-immersion construction for the root subgroups of
+the general linear group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §11.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §11.3.
 -/
 
 public section
@@ -44,7 +49,7 @@ noncomputable section
 
 variable {R : Type u} [CommRing R] {n : ℕ} {i j k l : Fin n}
 
-/-- The coordinate morphism of the elementary root map to `PGLₙ`: compose the
+/-- The coordinate morphism of the elementary root map to $`\operatorname{PGL}_n`: compose the
 conjugation representation with the general-linear root map, contravariantly. -/
 def rootSubgroupCoordinateMap (hij : i ≠ j) :
     coordinateHopfAlgebra n R ⟶ AdditiveGroup.coordinateHopfAlgebra R :=
@@ -70,7 +75,7 @@ theorem mapPointsFunctor_rootSubgroupCoordinateMap_app (A : CommAlgCat.{w} R)
       rootSubgroupPoints A hij f := (rfl)
 
 /-- In the matrix-unit representation, a root map is the conjugation matrix of
-`1 + X Eᵢⱼ` and `1 - X Eᵢⱼ`. -/
+$`1 + X E_{ij}` and $`1 - X E_{ij}`. -/
 theorem map_genericMatrix_rootSubgroupCoordinateMap (hij : i ≠ j) :
     (GeneralLinear.genericMatrix R (n * n)).map
         (CommHopfAlgCat.mkQuotient _ (definingHopfIdeal n R) ≫
@@ -95,7 +100,7 @@ theorem map_genericMatrix_rootSubgroupCoordinateMap (hij : i ≠ j) :
   simp only [← BialgHom.coe_toAlgHom, GeneralLinear.map_inv_genericMatrix]
   simp only [BialgHom.coe_toAlgHom, hroot, hinv]
 
-/-- The coefficient taking `Eⱼⱼ` to `Eᵢⱼ` pulls back to the additive parameter.
+/-- The coefficient taking $`E_{jj}` to $`E_{ij}` pulls back to the additive parameter.
 This is the coordinate that proves the root map is a closed immersion. -/
 @[simp↓]
 theorem rootSubgroupCoordinateMap_parameter (hij : i ≠ j) :
@@ -123,7 +128,7 @@ theorem rootSubgroupPoints_apply_apply (A : CommAlgCat.{w} R) (hij : i ≠ j)
   CommHopfAlgCat.Hom.mapPointsFunctor_app_apply_apply _ _ _ _
 
 /-- On every value algebra, the projective root map is conjugation by the
-transvection of the additive parameter. Use `rw` with this formula; simplifier
+transvection of the additive parameter. Use {tactic}`rw` with this formula; simplifier
 matching of the bundled point presentations may require explicit arguments. -/
 theorem pointsMulEquiv_rootSubgroupPoints (A : CommAlgCat.{w} R) (hij : i ≠ j)
     (f : WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A)) :
@@ -172,8 +177,8 @@ theorem commute_rootSubgroupPoints (A : CommAlgCat.{w} R)
       (Multiplicative.toAdd (AdditiveGroup.gaPointsMulEquiv g))).map
         Matrix.GeneralLinearGroup.innerAut
 
-/-- The type-A Chevalley relation in `PGLₙ`: the commutator of `xᵢⱼ(c)` and
-`xⱼₗ(d)` is `xᵢₗ(cd)`. The parameter product is in the value algebra. -/
+/-- The type-A Chevalley relation in $`\operatorname{PGL}_n`: the commutator of $`x_{ij}(c)` and
+$`x_{jl}(d)` is $`x_{il}(cd)`. The parameter product is in the value algebra. -/
 theorem commutatorElement_rootSubgroupPoints (A : CommAlgCat.{w} R)
     (hij : i ≠ j) (hjl : j ≠ l) (hil : i ≠ l)
     (f g : WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A)) :
@@ -185,7 +190,8 @@ theorem commutatorElement_rootSubgroupPoints (A : CommAlgCat.{w} R)
     ← map_commutatorElement, commutatorElement_transvectionUnit hij hjl hil]
   simp only [AdditiveGroup.toAdd_gaPointsMulEquiv, AdditiveGroup.gaPointParamMul_apply_ι]
 
-/-- The elementary root map `𝔾ₐ → PGLₙ`, acting by conjugation with `1 + c Eᵢⱼ`. -/
+/-- The elementary root map $`\mathbb{G}_a \to \operatorname{PGL}_n`, acting by conjugation with
+$`1 + c E_{ij}`. -/
 def rootSubgroup (hij : i ≠ j) : AdditiveGroup.groupScheme R ⟶ groupScheme n R :=
   eqToHom (AdditiveGroup.groupScheme_def R) ≫
     (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).map (rootSubgroupCoordinateMap hij).op
@@ -198,14 +204,15 @@ theorem rootSubgroup_def (hij : i ≠ j) :
         (rootSubgroupCoordinateMap hij).op := (rfl)
 
 /-- Each elementary root map identifies the additive group with a closed subscheme
-of `PGLₙ`, over every commutative base ring. -/
+of $`\operatorname{PGL}_n`, over every commutative base ring. -/
 instance isClosedImmersion_rootSubgroup (hij : i ≠ j) :
     IsClosedImmersion (rootSubgroup (R := R) hij).hom.hom.left := by
   rw [rootSubgroup_def]
   exact (CommHopfAlgCat.isClosedImmersion_eqToHom_comp_hopfSpec_map_iff
     (AdditiveGroup.groupScheme_def R) _).mpr (rootSubgroupCoordinateMap_surjective hij)
 
-/-- The closed additive root subgroup of `PGLₙ` with its elementary parametrization. -/
+/-- The closed additive root subgroup of $`\operatorname{PGL}_n` with its elementary
+parametrization. -/
 def rootSubgroupClosedSubgroup (hij : i ≠ j) : ClosedSubgroupScheme (groupScheme n R) :=
   ClosedSubgroupScheme.mk (rootSubgroup hij)
 

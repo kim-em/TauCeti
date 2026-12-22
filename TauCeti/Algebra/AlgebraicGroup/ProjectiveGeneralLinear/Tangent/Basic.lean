@@ -9,25 +9,29 @@ public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Antipode
 public import TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Tangent
 public import TauCeti.LinearAlgebra.Matrix.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of the projective general linear group
 
-The tangent Lie algebra of `PGLₙ`, represented as the automorphism group of the matrix
-algebra, acts on that algebra by associative derivations. Every such derivation is inner.
+The tangent Lie algebra of $`\operatorname{PGL}_n`, represented as the automorphism group of the
+matrix algebra, acts on that algebra by associative derivations. Every such derivation is inner.
 Thus its image in the endomorphism algebra is exactly the space of commutators with matrices,
-without a restriction on the characteristic or on the rank. Coefficients may lie in any
-commutative algebra over the base ring.
+without a restriction on the characteristic or on the rank. Coefficients may lie in any commutative
+algebra over the base ring.
 
-The construction uses the closed-subgroup tangent equivalence and the tangent-matrix
-identification for `GL`. The linearized multiplication relations characterize its image.
-`tangentLieEquivInnerDerivations` identifies it with the range of the adjoint action on
-the matrix algebra, bundled as a Lie subalgebra of its endomorphisms.
+The construction uses the closed-subgroup tangent equivalence and the tangent-matrix identification
+for $`\operatorname{GL}`. The linearized multiplication relations characterize its image.
+{forward (full := TauCeti.ProjectiveGeneralLinear.tangentLieEquivInnerDerivations)}`tangentLieEquivInnerDerivations`
+identifies it with the range of the adjoint action on the matrix algebra, bundled as a Lie
+subalgebra of its endomorphisms.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10, tangent spaces of automorphism groups.
-* N. Jacobson, *Basic Algebra II*, inner derivations of matrix algebras.
+* J. S. Milne, _Algebraic Groups_ (2017), §10, tangent spaces of automorphism groups.
+* N. Jacobson, _Basic Algebra II_, inner derivations of matrix algebras.
 -/
 
 public section
@@ -45,7 +49,7 @@ noncomputable section
 variable (n : ℕ) {R : Type u} [CommRing R] {B : Type v} [CommRing B] [Algebra R B]
 
 /-- The tangent action of the projective general linear group on its matrix algebra.
-It is the differential of its defining inclusion into `GL_{n²}`, expressed in the
+It is the differential of its defining inclusion into $`\operatorname{GL}_{n^2}`, expressed in the
 matrix-unit basis. -/
 def tangentEnd :
     Derivation R (coordinateHopfAlgebra n R)
@@ -135,8 +139,8 @@ theorem tangentMatrix_quotientLieHom_derivationComp_conjugationMap
         conjugationMatrix 1 (GeneralLinear.tangentMatrix n d) := by
   rw [tangentMatrix_conjugationMap_eq_map, map_derivation_conjugationMatrix_genericMatrix]
 
-/-- The differential of `GLₙ → PGLₙ` sends a tangent matrix `X` to the inner
-derivation `Y ↦ X Y - Y X` of the matrix algebra. -/
+/-- The differential of $`\operatorname{GL}_n \to \operatorname{PGL}_n` sends a tangent matrix $`X`
+to the inner derivation $`Y \mapsto X Y - Y X` of the matrix algebra. -/
 @[simp]
 theorem tangentEnd_derivationComp_conjugationMap
     (d : Derivation R (GeneralLinear.coordinateHopfAlgebra R n)
@@ -154,8 +158,8 @@ theorem tangentEnd_injective : Function.Injective (tangentEnd (R := R) (B := B) 
     ((GeneralLinear.tangentLieEquivMatrix (R := R) (B := B) (n * n)).injective.comp
       (HopfIdeal.quotientLieHom_injective (B := B) (definingHopfIdeal n R)))
 
-/-- A linear endomorphism of the matrix algebra comes from a tangent vector of `PGLₙ`
-exactly when it satisfies the associative Leibniz rule. -/
+/-- A linear endomorphism of the matrix algebra comes from a tangent vector of
+$`\operatorname{PGL}_n` exactly when it satisfies the associative Leibniz rule. -/
 theorem mem_range_tangentEnd_iff_leibniz
     (f : Module.End B (Matrix (Fin n) (Fin n) B)) :
     f ∈ Set.range (tangentEnd (R := R) n) ↔
@@ -190,8 +194,8 @@ theorem mem_range_tangentEnd_iff_leibniz
     refine ⟨d, ?_⟩
     rw [tangentEnd_apply, ← GeneralLinear.tangentLieEquivMatrix_apply, hqd, hX, hf]
 
-/-- The tangent Lie algebra of `PGLₙ` consists exactly of inner associative derivations
-of the matrix algebra. This includes ranks zero and one and every characteristic. -/
+/-- The tangent Lie algebra of $`\operatorname{PGL}_n` consists exactly of inner associative
+derivations of the matrix algebra. This includes ranks zero and one and every characteristic. -/
 theorem mem_range_tangentEnd_iff
     (f : Module.End B (Matrix (Fin n) (Fin n) B)) :
     f ∈ Set.range (tangentEnd (R := R) n) ↔
@@ -200,8 +204,8 @@ theorem mem_range_tangentEnd_iff
   rw [mem_range_tangentEnd_iff_leibniz,
     LinearMap.leibniz_iff_exists_matrix_eq_mulLeft_sub_mulRight]
 
-/-- The tangent Lie algebra of `PGLₙ` is the Lie subalgebra of inner derivations of its
-matrix algebra, bundled as the range of `LieAlgebra.ad`. This holds over every commutative
+/-- The tangent Lie algebra of $`\operatorname{PGL}_n` is the Lie subalgebra of inner derivations of
+its matrix algebra, bundled as the range of {name}`LieAlgebra.ad`. This holds over every commutative
 coefficient algebra, in all ranks and characteristics. -/
 def tangentLieEquivInnerDerivations :
     Derivation R (coordinateHopfAlgebra n R)

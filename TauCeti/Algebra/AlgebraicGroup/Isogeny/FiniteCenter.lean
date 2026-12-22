@@ -19,6 +19,8 @@ import TauCeti.Algebra.AlgebraicGroup.Isogeny.Etale
 import TauCeti.RingTheory.Idempotents.Connected.ScalarExtension
 import Mathlib.RingTheory.Unramified.Field
 
+set_option doc.verso true
+
 /-!
 # Centers under isogenies with reduced kernel
 
@@ -33,7 +35,7 @@ In characteristic zero the reducedness of the kernel follows from Cartier's theo
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§12 and 21.
+* J. S. Milne, _Algebraic Groups_ (2017), §§12 and 21.
 -/
 
 public section

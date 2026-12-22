@@ -9,27 +9,30 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.BilinearForm.TotallyIsotropic
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subcomodules spanned by a subcomodule and a weight vector modulo it
 
-For a subcomodule `N` and a vector `v` that every base-valued point moves to a multiple of itself
-modulo `N`, the subspace `N + k v` is stable under base-valued points
-(`TauCeti.Comodule.basePointsRepresentation_mem_sup_span_singleton`), hence a subcomodule
-(`TauCeti.Subcomodule.ofBasePointsStable`) for a reduced Hopf algebra of finite type over an
-algebraically closed field. For a reflexive form `B`, if `N` is totally isotropic and `v ∉ N` is
-isotropic and orthogonal to `N`, this subcomodule is a larger totally isotropic one
-(`LinearMap.BilinForm.IsRefl.exists_subcomodule_gt_le_orthogonal`). This is the step that enlarges
-an invariant isotropic subspace in the construction of invariant Lagrangians and maximal isotropic
-subspaces for connected solvable groups.
+For a subcomodule $`N` and a vector $`v` that every base-valued point moves to a multiple of itself
+modulo $`N`, the subspace $`N + k v` is stable under base-valued points
+({forward}`TauCeti.Comodule.basePointsRepresentation_mem_sup_span_singleton`), hence a subcomodule
+({name}`TauCeti.Subcomodule.ofBasePointsStable`) for a reduced Hopf algebra of finite type over an
+algebraically closed field. For a reflexive form $`B`, if $`N` is totally isotropic and
+$`v \notin N` is isotropic and orthogonal to $`N`, this subcomodule is a larger totally isotropic
+one ({forward}`LinearMap.BilinForm.IsRefl.exists_subcomodule_gt_le_orthogonal`). This is the step
+that enlarges an invariant isotropic subspace in the construction of invariant Lagrangians and
+maximal isotropic subspaces for connected solvable groups.
 
 ## Main declarations
 
-* `TauCeti.Comodule.basePointsRepresentation_mem_sup_span_singleton`: `N + k v` is stable when
-  every base-valued point moves `v` to a multiple of `v` modulo the subcomodule `N`.
-* `LinearMap.BilinForm.IsRefl.exists_subcomodule_gt_le_orthogonal`: an isotropic weight vector
-  modulo a totally isotropic subcomodule `N`, orthogonal to `N` and outside it, enlarges `N` to a
-  larger totally isotropic subcomodule.
+* {forward}`TauCeti.Comodule.basePointsRepresentation_mem_sup_span_singleton`: $`N + k v` is stable
+  when every base-valued point moves $`v` to a multiple of $`v` modulo the subcomodule $`N`.
+* {forward}`LinearMap.BilinForm.IsRefl.exists_subcomodule_gt_le_orthogonal`: an isotropic weight
+  vector modulo a totally isotropic subcomodule $`N`, orthogonal to $`N` and outside it, enlarges
+  $`N` to a larger totally isotropic subcomodule.
 -/
 
 public section
@@ -43,8 +46,8 @@ namespace Comodule
 variable {k H M : Type*} [Field k] [CommRing H] [HopfAlgebra k H]
   [AddCommGroup M] [Module k M] [Comodule k H M]
 
-/-- If every base-valued point moves `v` to a multiple of `v` modulo the subcomodule `N`, then
-`N + k v` is stable under base-valued points. -/
+/-- If every base-valued point moves {lean}`v` to a multiple of {lean}`v` modulo the subcomodule
+{lean}`N`, then $`N + k v` is stable under base-valued points. -/
 theorem basePointsRepresentation_mem_sup_span_singleton (N : Subcomodule k H M) {v : M}
     {χ : WithConv (H →ₐ[k] k) → k}
     (hv : ∀ g, basePointsRepresentation (H := H) M g v - χ g • v ∈ N)
@@ -69,9 +72,9 @@ open TauCeti
 variable {k H M : Type*} [Field k] [IsAlgClosed k] [CommRing H] [HopfAlgebra k H]
   [Algebra.FiniteType k H] [IsReduced H] [AddCommGroup M] [Module k M] [Comodule k H M]
 
-/-- For a reflexive form, an isotropic `v ⊥ N` outside the totally isotropic subcomodule `N`,
-moved to a multiple of itself modulo `N` by every base-valued point, enlarges `N` to the larger
-totally isotropic subcomodule `N + k v`. -/
+/-- For a reflexive form, an isotropic $`v \bot N` outside the totally isotropic subcomodule
+{lean}`N`, moved to a multiple of itself modulo {lean}`N` by every base-valued point, enlarges
+{lean}`N` to the larger totally isotropic subcomodule $`N + k v`. -/
 theorem IsRefl.exists_subcomodule_gt_le_orthogonal {B : LinearMap.BilinForm k M} (hB : B.IsRefl)
     (N : Subcomodule k H M) (hN : N.toSubmodule ≤ B.orthogonal N.toSubmodule) {v : M}
     (hvN : v ∈ B.orthogonal N.toSubmodule) (hv : v ∉ N) (hvv : B v v = 0)

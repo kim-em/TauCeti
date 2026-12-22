@@ -9,31 +9,35 @@ public import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.Fiberwise
 import TauCeti.Algebra.AlgebraicGroup.Reductive.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Reductive.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductive affine group schemes over a ring
 
-A reductive affine group scheme over `Spec R` is smooth over `R` and has connected reductive
-geometric fibers. In Hopf coordinates, its geometric fibers are the scalar extensions
-`k ⊗[R] H` for algebraically closed fields `k` equipped with an `R`-algebra structure.
-The finite-type ambient category and smoothness give finite presentation; neither reducedness
-of `R` nor a field hypothesis on `R` is required.
+A reductive affine group scheme over $`\operatorname{Spec} R` is smooth over $`R` and has connected
+reductive geometric fibers. In Hopf coordinates, its geometric fibers are the scalar extensions
+$`k \otimes_{R} H` for algebraically closed fields $`k` equipped with an $`R`-algebra structure. The
+finite-type ambient category and smoothness give finite presentation; neither reducedness of $`R`
+nor a field hypothesis on $`R` is required.
 
-`reductiveCommHopfAlgPropertyOver` is `smoothFiberwiseCommHopfAlgPropertyOver` for the
-fieldwise reductive property. It keeps this condition separate from the ambient category and
-from the choice of a maximal torus. Its base-change theorem permits an integral group scheme
-and its specializations to be recognized using the same condition. Direct products of reductive
-group schemes are reductive, because scalar extension commutes with tensor products of
-coordinate Hopf algebras.
+{forward (full := TauCeti.reductiveCommHopfAlgPropertyOver)}`reductiveCommHopfAlgPropertyOver` is
+{forward_lean (ns := TauCeti.reductiveCommHopfAlgPropertyOver)}`smoothFiberwiseCommHopfAlgPropertyOver`
+for the fieldwise reductive property. It keeps this condition separate from the ambient category and
+from the choice of a maximal torus. Its base-change theorem permits an integral group scheme and its
+specializations to be recognized using the same condition. Direct products of reductive group
+schemes are reductive, because scalar extension commutes with tensor products of coordinate Hopf
+algebras.
 
 Reductivity over a field is invariant under every field extension
-(`TauCeti.reductiveCommHopfAlgProperty.baseChange_iff`). Hence every fiber of a reductive group
-scheme is reductive, not only the geometric ones, and reductivity over a ring descends along
+({name}`TauCeti.reductiveCommHopfAlgProperty.baseChange_iff`). Hence every fiber of a reductive
+group scheme is reductive, not only the geometric ones, and reductivity over a ring descends along
 faithfully flat ring maps, in every characteristic.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definition 3.1.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), Definition 3.1.1.
 -/
 
 public section
@@ -80,17 +84,18 @@ theorem baseChange (hH : reductiveCommHopfAlgPropertyOver R H)
     reductiveCommHopfAlgPropertyOver S (FiniteTypeCommHopfAlgCat.baseChange (K := S) H) :=
   smoothFiberwiseCommHopfAlgPropertyOver.baseChange hH S
 
-/-- **Every fiber of a reductive group scheme is reductive**, over any field `k` receiving an
-`R`-algebra structure, not only over algebraically closed ones: reductivity over `k` is tested
-after extension to `AlgebraicClosure k`, which is a geometric fiber. -/
+/-- *Every fiber of a reductive group scheme is reductive*, over any field {lean}`k` receiving an
+{lean}`R`-algebra structure, not only over algebraically closed ones: reductivity over {lean}`k` is
+tested after extension to {lean}`AlgebraicClosure k`, which is a geometric fiber. -/
 theorem fiber (hH : reductiveCommHopfAlgPropertyOver R H)
     (k : Type u) [Field k] [Algebra R k] :
     reductiveCommHopfAlgProperty k (FiniteTypeCommHopfAlgCat.baseChange (K := k) H) :=
   reductiveCommHopfAlgProperty.of_baseChange (K := AlgebraicClosure k)
     (((reductiveCommHopfAlgPropertyOver_iff k _).mp (hH.baseChange k)).2 (AlgebraicClosure k))
 
-/-- **Reductivity descends along faithfully flat base change.** If `R → S` is faithfully flat and
-`S ⊗[R] H` is reductive over `S`, then `H` is reductive over `R`, in every characteristic. -/
+/-- *Reductivity descends along faithfully flat base change.* If $`R \to S` is faithfully flat and
+$`S \otimes_{R} H` is reductive over {lean}`S`, then {lean}`H` is reductive over {lean}`R`, in every
+characteristic. -/
 theorem of_baseChange_of_faithfullyFlat (S : Type u) [CommRing S] [Algebra R S]
     [Module.FaithfullyFlat R S]
     (hH : reductiveCommHopfAlgPropertyOver S (FiniteTypeCommHopfAlgCat.baseChange (K := S) H)) :
@@ -98,7 +103,7 @@ theorem of_baseChange_of_faithfullyFlat (S : Type u) [CommRing S] [Algebra R S]
   smoothFiberwiseCommHopfAlgPropertyOver.of_baseChange_of_faithfullyFlat
     (fun _ _ _ _ _ _ _ _ ↦ reductiveCommHopfAlgProperty.of_baseChange) S hH
 
-/-- **A direct product of reductive group schemes over a ring is reductive.** The tensor product
+/-- *A direct product of reductive group schemes over a ring is reductive.* The tensor product
 is the coordinate Hopf algebra of the direct product of groups. -/
 theorem tensorProduct {K : FiniteTypeCommHopfAlgCat.{u, u} R}
     (hH : reductiveCommHopfAlgPropertyOver R H) (hK : reductiveCommHopfAlgPropertyOver R K) :

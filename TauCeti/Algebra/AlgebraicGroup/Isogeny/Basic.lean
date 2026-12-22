@@ -9,15 +9,18 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.FaithfullyFlatPoints
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Finite
 public import TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Coordinate
 import TauCeti.RingTheory.KrullDimension.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogenies of affine group schemes
 
-A morphism `f : H ⟶ K` of commutative Hopf algebras represents, contravariantly, a
-morphism `Spec K ⟶ Spec H` of affine group schemes. We call this morphism an isogeny when
-its coordinate map is finite and faithfully flat. These two conditions respectively say that
-the group-scheme morphism is finite and faithfully flat (hence fpqc-surjective). A central
-isogeny is an isogeny whose scheme-theoretic kernel is central.
+A morphism $`f : H \longrightarrow K` of commutative Hopf algebras represents, contravariantly, a
+morphism $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H` of affine group schemes. We
+call this morphism an isogeny when its coordinate map is finite and faithfully flat. These two
+conditions respectively say that the group-scheme morphism is finite and faithfully flat (hence
+fpqc-surjective). A central isogeny is an isogeny whose scheme-theoretic kernel is central.
 
 The definitions are stated over an arbitrary commutative base ring. Over a field, for affine
 algebraic groups of finite type, this is the coordinate-algebra form of the usual finite
@@ -26,30 +29,30 @@ surjectivity by a weaker statement about points over the base field.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.IsIsogeny`: a finite faithfully flat coordinate morphism.
-* `TauCeti.CommHopfAlgCat.IsCentralIsogeny`: an isogeny with central kernel Hopf ideal.
-* `TauCeti.CommHopfAlgCat.isIsogeny_iff_isIsogeny_hopfSpec_map`: the coordinate and
+* {forward}`TauCeti.CommHopfAlgCat.IsIsogeny`: a finite faithfully flat coordinate morphism.
+* {forward}`TauCeti.CommHopfAlgCat.IsCentralIsogeny`: an isogeny with central kernel Hopf ideal.
+* {forward}`TauCeti.CommHopfAlgCat.isIsogeny_iff_isIsogeny_hopfSpec_map`: the coordinate and
   group-scheme definitions agree over a commutative ring.
-* `TauCeti.CommHopfAlgCat.isCentralIsogeny_iff_isCentralIsogeny_hopfSpec_map`: the analogous
-  bridge for central isogenies.
-* `TauCeti.CommHopfAlgCat.IsIsogeny.mapPointsFunctor_app_surjective`: an isogeny is
+* {forward}`TauCeti.CommHopfAlgCat.isCentralIsogeny_iff_isCentralIsogeny_hopfSpec_map`: the
+  analogous bridge for central isogenies.
+* {forward}`TauCeti.CommHopfAlgCat.IsIsogeny.mapPointsFunctor_app_surjective`: an isogeny is
   surjective on points over algebraically closed fields.
-* `TauCeti.CommHopfAlgCat.IsIsogeny.isIso_iff_surjective`: an isogeny is an isomorphism
+* {forward}`TauCeti.CommHopfAlgCat.IsIsogeny.isIso_iff_surjective`: an isogeny is an isomorphism
   exactly when its coordinate map is surjective.
-* `TauCeti.CommHopfAlgCat.IsIsogeny.finiteType_source`: over a Noetherian base, an isogeny from
-  a group of finite type has target of finite type.
-* `TauCeti.CommHopfAlgCat.IsIsogeny.ringKrullDim_eq`: an isogeny preserves the Krull dimension
-  of the coordinate ring.
-* `TauCeti.CommHopfAlgCat.isCentralIsogeny_of_isIso`: every isomorphism is a central
+* {forward}`TauCeti.CommHopfAlgCat.IsIsogeny.finiteType_source`: over a Noetherian base, an isogeny
+  from a group of finite type has target of finite type.
+* {forward}`TauCeti.CommHopfAlgCat.IsIsogeny.ringKrullDim_eq`: an isogeny preserves the Krull
+  dimension of the coordinate ring.
+* {forward}`TauCeti.CommHopfAlgCat.isCentralIsogeny_of_isIso`: every isomorphism is a central
   isogeny.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definition 2.20 and §23.
+* J. S. Milne, _Algebraic Groups_ (2017), Definition 2.20 and §23.
 
 The isogeny and central-kernel interfaces and their proof organization are adapted from the prior
-formalizations in `TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Basic` and
-`TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Coordinate`.
+formalizations in {module}`TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Basic` and
+{module}`TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Coordinate`.
 
 This supplies the central-isogeny interface. It builds on the scheme-theoretic kernel and central
 Hopf-ideal APIs.
@@ -68,17 +71,18 @@ universe u v w
 variable {R : Type u} [CommRing R]
 variable {H K L : _root_.CommHopfAlgCat.{v} R}
 
-/-- A morphism of affine group schemes is an **isogeny** when its coordinate morphism is
+/-- A morphism of affine group schemes is an *isogeny* when its coordinate morphism is
 finite and faithfully flat.
 
-For `f : H ⟶ K`, this predicate concerns the contravariant group-scheme morphism
-`Spec K ⟶ Spec H`. Finiteness is therefore finiteness of `K` as an `H`-module through
-`f`, while faithful flatness is the scheme-theoretic surjectivity condition. -/
+For $`f : H \longrightarrow K`, this predicate concerns the contravariant group-scheme morphism
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H`. Finiteness is therefore finiteness
+of {lean}`K` as an {lean}`H`-module through {lean}`f`, while faithful flatness is the
+scheme-theoretic surjectivity condition. -/
 def IsIsogeny (f : H ⟶ K) : Prop :=
   f.hom.toAlgHom.Finite ∧ f.hom.toAlgHom.toRingHom.FaithfullyFlat
 
-/-- A **central isogeny** is an isogeny whose scheme-theoretic kernel is central. The kernel
-is represented by the quotient of `K` by `kernelHopfIdeal f`, so centrality is imposed on
+/-- A *central isogeny* is an isogeny whose scheme-theoretic kernel is central. The kernel is
+represented by the quotient of {lean}`K` by {lean}`kernelHopfIdeal f`, so centrality is imposed on
 that Hopf ideal. -/
 def IsCentralIsogeny (f : H ⟶ K) : Prop :=
   IsIsogeny f ∧ (kernelHopfIdeal f).IsCentral
@@ -290,7 +294,7 @@ private lemma unitBialgHom_faithfullyFlat (K : _root_.CommHopfAlgCat.{u} R)
 
 /-- The structure morphism from a finite faithfully flat commutative affine group scheme to the
 trivial group is a central isogeny. Its kernel is the whole source group, so nontrivial choices of
-`K` give central isogenies with nontrivial kernel. -/
+{lean}`K` give central isogenies with nontrivial kernel. -/
 theorem isCentralIsogeny_unit_of_isCocomm (K : _root_.CommHopfAlgCat.{u} R)
     [Module.Finite R K] [Module.FaithfullyFlat R K] [Coalgebra.IsCocomm R K] :
     IsCentralIsogeny

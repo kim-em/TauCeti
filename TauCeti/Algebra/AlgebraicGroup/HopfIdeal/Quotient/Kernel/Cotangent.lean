@@ -27,12 +27,14 @@ over an arbitrary commutative base ring. Faithful flatness of $`G \to Q` is not 
 is not injective in general: for $`1 \to \mu_p \to \mu_{p^2} \to \mu_p \to 1` over $`\mathbb{F}_p`
 it is zero, while $`\omega_{\mu_p} \cong \mathbb{F}_p`.
 
-This is the cotangent-space form of {name}`TauCeti.CommHopfAlgCat.kernelLieEquiv`, which identifies the
-Lie algebra of the kernel with the kernel of the differential. Over a general base ring the
-cotangent statement is the stronger one, since dualizing loses torsion: for a finite flat group
-over a domain whose fraction field has characteristic zero, such as the ring of integers $`O_K` of
-Fargues's theory, the generic fibre is étale, so $`\omega_G` is a torsion module and its $`R`-dual
-vanishes. Over a domain of characteristic $`p` this fails: $`\omega_{\mu_p}` is free of rank one.
+This is the cotangent-space form of
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Tangent")}`TauCeti.CommHopfAlgCat.kernelLieEquiv`,
+which identifies the Lie algebra of the kernel with the kernel of the differential. Over a general
+base ring the cotangent statement is the stronger one, since dualizing loses torsion: for a finite
+flat group over a domain whose fraction field has characteristic zero, such as the ring of integers
+$`O_K` of Fargues's theory, the generic fibre is étale, so $`\omega_G` is a torsion module and its
+$`R`-dual vanishes. Over a domain of characteristic $`p` this fails: $`\omega_{\mu_p}` is free of
+rank one.
 
 ## Main results
 

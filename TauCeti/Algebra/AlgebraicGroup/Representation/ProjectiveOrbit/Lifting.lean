@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Flat
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Lifting
 import Mathlib.AlgebraicGeometry.Group.Affine
 
+set_option doc.verso true
+
 /-!
 # Fppf-local lifts of projective orbit points
 
@@ -18,14 +20,16 @@ flat, finitely presented extension of the value algebra. No reducedness assumpti
 made on the value algebra. Thus the geometric orbit map supplies the local lifts needed
 to identify the orbit with the fppf homogeneous quotient by the line stabilizer.
 
-The orbit map is affine because its source is affine and its target is separated.
-Combine its flatness with `Scheme.Hom.exists_faithfullyFlat_lift`; the compatibility of
-the orbit map with the base field lets Mathlib's `Spec.mapMulEquiv` recover an
-algebra-valued group point from the lifted scheme morphism.
+The orbit map is affine because its source is affine and its target is separated. Combine its
+flatness with
+{name (full := AlgebraicGeometry.Scheme.Hom.exists_faithfullyFlat_lift)}`Scheme.Hom.exists_faithfullyFlat_lift`;
+the compatibility of the orbit map with the base field lets Mathlib's
+{name (full := AlgebraicGeometry.Spec.mapMulEquiv)}`Spec.mapMulEquiv` recover an algebra-valued
+group point from the lifted scheme morphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, homogeneous spaces.
 -/
 
 public section

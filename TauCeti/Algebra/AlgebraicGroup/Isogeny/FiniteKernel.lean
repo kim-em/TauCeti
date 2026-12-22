@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
 public import TauCeti.RingTheory.Finite.Connected
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of lifts through homomorphisms with finite kernel
 
@@ -16,19 +18,20 @@ finite scheme-theoretic kernel are equal. This works over every field, including
 kernels and inseparable isogenies. Neither group needs to be of finite type, and the homomorphism
 with finite kernel need not be finite, surjective, or central.
 
-In coordinate arrows, `f : H ⟶ K` and `g₁ g₂ : K ⟶ G` satisfy
-`f ≫ g₁ = f ≫ g₂`. Their pointwise quotient is a regular map from `Spec G` to the kernel
-of `f`. The finite-image constancy theorem `AlgHom.eq_algebraMap_comp_of_moduleFinite` makes
-this map constant; its value at the identity is one. Thus uniqueness of lifts through central
-isogenies also holds when differentials cannot detect the isogeny.
+In coordinate arrows, $`f : H \longrightarrow K` and $`g_1 g_2 : K \longrightarrow G` satisfy
+$`f \gg g_1 = f \gg g_2`. Their pointwise quotient is a regular map from $`\operatorname{Spec} G` to
+the kernel of $`f`. The finite-image constancy theorem
+{name}`AlgHom.eq_algebraMap_comp_of_moduleFinite` makes this map constant; its value at the identity
+is one. Thus uniqueness of lifts through central isogenies also holds when differentials cannot
+detect the isogeny.
 
-The kernel map uses `TauCeti.CommHopfAlgCat.mapPointsFunctor_app_eq_one_iff` and the
+The kernel map uses {name}`TauCeti.CommHopfAlgCat.mapPointsFunctor_app_eq_one_iff` and the
 quotient-point lift. No geometric reducedness or geometric connectedness assumption is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 6 and 21, finite kernels and isogenies.
-* T. A. Springer, *Linear Algebraic Groups*, §9.6, simply connected coverings.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 6 and 21, finite kernels and isogenies.
+* T. A. Springer, _Linear Algebraic Groups_, §9.6, simply connected coverings.
 -/
 
 public section

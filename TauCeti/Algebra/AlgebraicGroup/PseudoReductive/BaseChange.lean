@@ -11,40 +11,44 @@ public import TauCeti.Algebra.AlgebraicGroup.PseudoReductive.Basic
 import TauCeti.Algebra.AlgebraicGroup.Connected.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Smooth.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change and descent of pseudo-reductive affine groups
 
-Let `G` be a finite-type affine group over a field `k` with coordinate Hopf algebra `H`, and let
-`K / k` be a field extension.
+Let $`G` be a finite-type affine group over a field $`k` with coordinate Hopf algebra $`H`, and let
+$`K / k` be a field extension.
 
-* **Descent along arbitrary field extensions.** Smoothness, geometric connectedness, and triviality
-  of the unipotent radical are all reflected by arbitrary field extensions `K / k`, so
-  pseudo-reductivity of `G_K` over `K` implies pseudo-reductivity of `G` over `k`.
-* **Invariance along separable algebraic field extensions.** When `K / k` is separable algebraic,
-  the `k`-unipotent radical commutes with scalar extension to `K`
-  (`FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal`), so
-  pseudo-reductivity is preserved as well as reflected by `K / k`.
+* *Descent along arbitrary field extensions.* Smoothness, geometric connectedness, and triviality
+  of the unipotent radical are all reflected by arbitrary field extensions $`K / k`, so
+  pseudo-reductivity of $`G_K` over $`K` implies pseudo-reductivity of $`G` over $`k`.
+* *Invariance along separable algebraic field extensions.* When $`K / k` is separable algebraic, the
+  $`k`-unipotent radical commutes with scalar extension to $`K`
+  ({name (full := TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal)}`FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal`),
+  so pseudo-reductivity is preserved as well as reflected by $`K / k`.
 
 The separability hypothesis in the forward direction cannot be omitted: for a nontrivial finite
-purely inseparable extension `K / k`, the Weil restriction `Res_{K/k} 𝔾ₘ` is pseudo-reductive over
-`k` (`TauCeti.Algebra.WeilRestriction.pseudoReductive_multiplicativeGroup`), whereas its base
-change to `AlgebraicClosure k` fails to be pseudo-reductive
-(`WeilRestriction.not_pseudoReductive_baseChange_multiplicativeGroup_of_isPurelyInseparable`).
+purely inseparable extension $`K / k`, the Weil restriction $`\operatorname{Res}_{K/k} \mathbb{G}_m`
+is pseudo-reductive over $`k`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.WeilRestriction.PseudoReductive")}`TauCeti.Algebra.WeilRestriction.pseudoReductive_multiplicativeGroup`),
+whereas its base change to {name}`AlgebraicClosure` of $`k` fails to be pseudo-reductive
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.WeilRestriction.PseudoReductive")}`TauCeti.Algebra.WeilRestriction.not_pseudoReductive_baseChange_multiplicativeGroup_of_isPurelyInseparable`).
 
 ## Main declarations
 
-* `TauCeti.pseudoReductiveCommHopfAlgProperty.of_baseChange`: pseudo-reductivity descends along
-  arbitrary field extensions.
-* `TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange`: pseudo-reductivity is preserved along
-  separable algebraic field extensions.
-* `TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange_iff`: pseudo-reductivity is invariant
-  under separable algebraic field extensions.
+* {forward}`TauCeti.pseudoReductiveCommHopfAlgProperty.of_baseChange`: pseudo-reductivity descends
+  along arbitrary field extensions.
+* {forward}`TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange`: pseudo-reductivity is preserved
+  along separable algebraic field extensions.
+* {forward}`TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange_iff`: pseudo-reductivity is
+  invariant under separable algebraic field extensions.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, 2nd ed. (2015), Proposition 1.1.9(1).
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 19.9 and §19.b.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, 2nd ed. (2015), Proposition 1.1.9(1).
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 19.9 and §19.b.
 -/
 
 public section

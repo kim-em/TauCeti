@@ -13,41 +13,47 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Naturality
 public import TauCeti.Algebra.DualNumber.Basic
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent Lie algebra of the multiplicative group
 
 The tangent module at the identity of the multiplicative group is free of rank one. A tangent
-derivation of the Laurent polynomial Hopf algebra `R[T;T⁻¹]` is determined by its value on `T`,
-and every value in a coefficient ring `B` occurs. The resulting equivalence is `B`-linear,
-even when `B` is noncommutative. For commutative `B`, the tangent Lie bracket vanishes.
+derivation of the Laurent polynomial Hopf algebra $`R[T;T^{-1}]` is determined by its value on $`T`,
+and every value in a coefficient ring $`B` occurs. The resulting equivalence is $`B`-linear,
+even when $`B` is noncommutative. For commutative $`B`, the tangent Lie bracket vanishes.
 
 ## Main declarations
 
-* `TauCeti.MultiplicativeGroup.derivation_T_zsmul`: tangent derivations evaluate every
-  Laurent monomial by its exponent times their value on `T`.
-* `TauCeti.MultiplicativeGroup.tangentLinearEquiv`: the tangent space of `𝔾ₘ` is linearly
-  equivalent to `B`.
-* `TauCeti.MultiplicativeGroup.derivationToTrivSqZeroExtEquivLift_tangentLinearEquiv_symm` and
-  `TauCeti.MultiplicativeGroup.derivationMulEquivTangentKer_tangentLinearEquiv_symm`: the
-  dual-number point attached to `tangentLinearEquiv.symm b` is Laurent evaluation at the
-  dual-number unit `1 + ε b`.
-* `BialgHom.derivationMulEquivTangentKer_derivationComp_tangentLinearEquiv_symm`: the dual-number
-  tangent point of a cocharacter's differential at `b` is `Cocharacter.pointsHom` at `1 + ε b`.
-* `TauCeti.MultiplicativeGroup.tangent_bracket_eq_zero`: the tangent Lie bracket of `𝔾ₘ`
-  vanishes.
-* `TauCeti.MultiplicativeGroup.mapValue_derivationComp_tangentLinearEquiv_symm_one`:
+* {forward}`TauCeti.MultiplicativeGroup.derivation_T_zsmul`: tangent derivations evaluate every
+  Laurent monomial by its exponent times their value on $`T`.
+* {forward}`TauCeti.MultiplicativeGroup.tangentLinearEquiv`: the tangent space of $`\mathbb{G}_m` is
+  linearly equivalent to $`B`.
+* {forward}`TauCeti.MultiplicativeGroup.derivationToTrivSqZeroExtEquivLift_tangentLinearEquiv_symm`
+  and {forward}`TauCeti.MultiplicativeGroup.derivationMulEquivTangentKer_tangentLinearEquiv_symm`:
+  the dual-number point attached to the derivation that
+  {forward}`TauCeti.MultiplicativeGroup.tangentLinearEquiv` sends to $`b` is Laurent evaluation at
+  the dual-number unit $`1 + \varepsilon b`.
+* {forward}`BialgHom.derivationMulEquivTangentKer_derivationComp_tangentLinearEquiv_symm`: the
+  dual-number tangent point of a cocharacter's differential at $`b` is
+  {name (full := TauCeti.Cocharacter.pointsHom)}`Cocharacter.pointsHom` at $`1 + \varepsilon b`.
+* {forward}`TauCeti.MultiplicativeGroup.tangent_bracket_eq_zero`: the tangent Lie bracket of
+  $`\mathbb{G}_m` vanishes.
+* {forward}`TauCeti.MultiplicativeGroup.mapValue_derivationComp_tangentLinearEquiv_symm_one`:
   coefficient change preserves a cocharacter's unit tangent differential.
-* `TauCeti.MultiplicativeGroup.derivationComp_invert`: pulling a tangent derivation of `𝔾ₘ`
-  back along inversion `T ↦ T⁻¹` negates it.
+* {forward}`TauCeti.MultiplicativeGroup.derivationComp_invert`: pulling a tangent derivation of
+  $`\mathbb{G}_m` back along inversion $`T \mapsto T^{-1}` negates it.
 
 ## References
 
 The construction follows the formal pattern of
-`TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Tangent`.
-Laurent evaluation at a unit and the dual-number derivation dictionary construct the inverse
-equivalence. Laurent-polynomial induction and the counit formula for `T` come from Mathlib's
-`Mathlib.Algebra.Polynomial.Laurent` and `Mathlib.RingTheory.Bialgebra.MonoidAlgebra`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Tangent`. Laurent evaluation at a
+unit and the dual-number derivation dictionary construct the inverse equivalence. Laurent-polynomial
+induction and the counit formula for $`T` come from Mathlib's
+{module}`Mathlib.Algebra.Polynomial.Laurent` and
+{module}`Mathlib.RingTheory.Bialgebra.MonoidAlgebra`.
 -/
 
 public section
@@ -91,7 +97,7 @@ private lemma monomialValues_apply (d : Derivation R H C) (n : ℤ) :
     monomialValues d n = d (LaurentPolynomial.T n) :=
   rfl
 
-/-- Two tangent derivations of the Laurent polynomial algebra are equal if they agree on `T`. -/
+/-- Two tangent derivations of the Laurent polynomial algebra are equal if they agree on $`T`. -/
 @[ext]
 theorem derivation_ext {d e : Derivation R H C}
     (h : d (LaurentPolynomial.T 1) = e (LaurentPolynomial.T 1)) : d = e := by
@@ -123,7 +129,8 @@ section Ring
 
 variable [Ring B] [Algebra R B]
 
-/-- A tangent derivation takes `Tⁿ` to the integer multiple `n • d(T)` of its value on `T`. -/
+/-- A tangent derivation takes $`T^n` to the integer multiple $`n \cdot d(T)` of its value on $`T`.
+-/
 theorem derivation_T_zsmul (d : Derivation R H C) (n : ℤ) :
     d (LaurentPolynomial.T n) = n • d (LaurentPolynomial.T 1) := by
   simpa only [zsmul_one, Int.cast_id, monomialValues_apply] using
@@ -149,23 +156,23 @@ private theorem tangentCoordinate_surjective :
   simp only [q, laurentEval_T_one, coe_dualNumberUnit, snd_add, snd_one,
     snd_inr, zero_add, c, AlgEquiv.apply_symm_apply]
 
-/-- **The tangent module at the identity of `𝔾ₘ` is free of rank one.** The equivalence sends
-a counit-valued derivation to its value on the Laurent generator `T`. -/
+/-- *The tangent module at the identity of $`\mathbb{G}_m` is free of rank one.* The equivalence
+sends a counit-valued derivation to its value on the Laurent generator $`T`. -/
 noncomputable def tangentLinearEquiv : Derivation R H C ≃ₗ[B] B :=
   LinearEquiv.ofBijective tangentCoordinate
     ⟨fun _ _ h => derivation_ext ((CounitAlgebra.algEquivSelf R H B).injective h),
       tangentCoordinate_surjective⟩
 
-/-- The tangent equivalence evaluates a derivation on the Laurent generator `T`. -/
+/-- The tangent equivalence evaluates a derivation on the Laurent generator $`T`. -/
 @[simp]
 theorem tangentLinearEquiv_apply (d : Derivation R H C) :
     tangentLinearEquiv d =
       CounitAlgebra.algEquivSelf R H B (d (LaurentPolynomial.T 1)) := by
   rfl
 
-/-- The derivation corresponding to `b : B` takes the Laurent monomial `Tⁿ` to `n • b`.
-Values are transported to `B` through `CounitAlgebra.algEquivSelf`; in particular, the values
-on `T` and `T⁻¹` are `b` and `-b`. -/
+/-- The derivation corresponding to $`b : B` takes the Laurent monomial $`T^n` to $`n \cdot b`.
+Values are transported to {lean}`B` through {name}`CounitAlgebra.algEquivSelf`; in particular, the
+values on $`T` and $`T^{-1}` are {lean}`b` and $`-b`. -/
 -- Evaluate before simplification removes the coefficient equivalence or changes `T 0`.
 @[simp↓]
 theorem tangentLinearEquiv_symm_apply_T (b : B) (n : ℤ) :
@@ -178,7 +185,8 @@ theorem tangentLinearEquiv_symm_apply_T (b : B) (n : ℤ) :
   rw [derivation_T_zsmul, map_zsmul, h]
 
 /-- The dual-number algebra homomorphism corresponding to the tangent derivation
-`tangentLinearEquiv.symm b` of `𝔾ₘ` is Laurent evaluation at the dual-number unit `1 + ε b`. -/
+{lean}`(tangentLinearEquiv (R := R) (B := B)).symm b` of $`\mathbb{G}_m` is Laurent evaluation at
+the dual-number unit $`1 + \varepsilon b`. -/
 theorem derivationToTrivSqZeroExtEquivLift_tangentLinearEquiv_symm (b : B) :
     (derivationToTrivSqZeroExtEquivLift R H C
         ((tangentLinearEquiv (R := R) (B := B)).symm b)).val =
@@ -214,11 +222,13 @@ theorem mapValue_derivationComp_tangentLinearEquiv_symm_one
 
 end Ring
 
-/-- Applying `domCongrBialgEquiv` along `ℤ`-negation equals `LaurentPolynomial.invert`. -/
+/-- Applying {name (full := AddMonoidAlgebra.domCongrBialgEquiv)}`domCongrBialgEquiv` along
+$`\mathbb{Z}`-negation equals {name}`LaurentPolynomial.invert`. -/
 @[simp] theorem domCongrBialgEquiv_neg_apply {R : Type u} [CommSemiring R] (p : R[T;T⁻¹]) :
     AddMonoidAlgebra.domCongrBialgEquiv R R (AddEquiv.neg ℤ) p = LaurentPolynomial.invert p := rfl
 
-/-- Pulling a tangent derivation of `𝔾ₘ` back along inversion `T ↦ T⁻¹` negates it. -/
+/-- Pulling a tangent derivation of $`\mathbb{G}_m` back along inversion $`T \mapsto T^{-1}` negates
+it. -/
 theorem derivationComp_invert {R : Type u} [CommRing R] [Ring B] [Algebra R B]
     (d : Derivation R R[T;T⁻¹] (CounitAlgebra R R[T;T⁻¹] B)) :
     derivationComp (B := B)
@@ -233,8 +243,9 @@ section Lie
 
 variable [CommRing B] [Algebra R B]
 
-/-- The dual-number tangent point corresponding to `tangentLinearEquiv.symm b` on `𝔾ₘ` is
-Laurent evaluation at the dual-number unit `1 + ε b`. -/
+/-- The dual-number tangent point corresponding to
+{lean}`(tangentLinearEquiv (R := R) (B := B)).symm b` on $`\mathbb{G}_m` is Laurent evaluation at
+the dual-number unit $`1 + \varepsilon b`. -/
 theorem derivationMulEquivTangentKer_tangentLinearEquiv_symm (b : B) :
     (derivationMulEquivTangentKer R H B
         (Multiplicative.ofAdd ((tangentLinearEquiv (R := R) (B := B)).symm b))).val =
@@ -244,7 +255,7 @@ theorem derivationMulEquivTangentKer_tangentLinearEquiv_symm (b : B) :
     rw [derivationMulEquivTangentKer_apply_ofConv, WithConv.ofConv_toConv, toAdd_ofAdd]
     exact derivationToTrivSqZeroExtEquivLift_tangentLinearEquiv_symm b
 
-/-- **The tangent Lie algebra of `𝔾ₘ` is abelian.** -/
+/-- *The tangent Lie algebra of $`\mathbb{G}_m` is abelian.* -/
 @[simp]
 theorem tangent_bracket_eq_zero (d e : Derivation R H C) : ⁅d, e⁆ = 0 :=
   trivial_lie_zero _ _ d e
@@ -264,8 +275,9 @@ open TauCeti TauCeti.Cocharacter WithConv
 variable {R H B : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
   [CommRing B] [Algebra R B]
 
-/-- The dual-number tangent point attached to the differential of a cocharacter `l` on a tangent
-vector `b` of `𝔾ₘ` is the image of the dual-number unit `1 + ε b` under `l`. -/
+/-- The dual-number tangent point attached to the differential of a cocharacter {lean}`l` on a
+tangent vector {lean}`b` of $`\mathbb{G}_m` is the image of the dual-number unit
+$`1 + \varepsilon b` under {lean}`l`. -/
 theorem derivationMulEquivTangentKer_derivationComp_tangentLinearEquiv_symm
     (l : H →ₐc[R] LaurentPolynomial R) (b : B) :
     (derivationMulEquivTangentKer R H B

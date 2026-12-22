@@ -8,28 +8,32 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Basic
 public import TauCeti.Algebra.HopfAlgebra.Subalgebra
 import Mathlib.RingTheory.Noetherian.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal kernels of quotients by Hopf subalgebras
 
-Let `A` be a Hopf subalgebra of a commutative Hopf algebra `H` over a commutative ring `R`, with
-`H` and `A` flat over `R`, so that `A` is the coordinate ring of a quotient `Spec H → Spec A`. The
-kernel of this quotient map has coordinate ring `H ⧸ A⁺H`, where `A⁺` is the augmentation ideal of
-`A`.
+Let $`A` be a Hopf subalgebra of a commutative Hopf algebra $`H` over a commutative ring $`R`, with
+$`H` and $`A` flat over $`R`, so that $`A` is the coordinate ring of a quotient
+$`\operatorname{Spec} H \to \operatorname{Spec} A`. The kernel of this quotient map has coordinate
+ring $`H / A^+H`, where $`A^+` is the augmentation ideal of $`A`.
 
-If every element of the augmentation ideal of `H` has a positive power in `A`, then every element
-of the augmentation ideal of `H ⧸ A⁺H` is nilpotent: an element `x` of the augmentation ideal of
-`H` has a power `x ^ m` in `A⁺`, so its class in `H ⧸ A⁺H` is nilpotent. When the augmentation
-ideal of `H ⧸ A⁺H` is finitely generated, for instance when `H` is Noetherian, it is therefore a
+If every element of the augmentation ideal of $`H` has a positive power in $`A`, then every element
+of the augmentation ideal of $`H / A^+H` is nilpotent: an element $`x` of the augmentation ideal of
+$`H` has a power $`x^m` in $`A^+`, so its class in $`H / A^+H` is nilpotent. When the augmentation
+ideal of $`H / A^+H` is finitely generated, for instance when $`H` is Noetherian, it is therefore a
 nilpotent ideal, and the kernel is an infinitesimal group
-(`TauCeti.CommHopfAlgCat.isNilpotent_augmentation_quotient_kernelHopfIdeal_hopfSubalgebraι`).
+({forward}`TauCeti.CommHopfAlgCat.isNilpotent_augmentation_quotient_kernelHopfIdeal_hopfSubalgebraι`).
 
-This applies to the Hopf subalgebra of `p ^ n`-th powers in characteristic `p`, and supplies the
-nilpotence hypothesis of `CommHopfAlgCat.Hom.free_of_injective_of_isNilpotent_augmentation`.
+This applies to the Hopf subalgebra of $`p^n`-th powers in characteristic $`p`, and supplies the
+nilpotence hypothesis of
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.FaithfullyFlat")}`CommHopfAlgCat.Hom.free_of_injective_of_isNilpotent_augmentation`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes* (1979), §14.2 and Exercise 14.5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_ (1979), §14.2 and Exercise 14.5.
 -/
 
 public section
@@ -43,11 +47,11 @@ universe u v
 
 variable {R : Type u} [CommRing R] {H : _root_.CommHopfAlgCat.{v} R}
 
-/-- Let `A` be a Hopf subalgebra of a commutative Hopf algebra `H`, with `H` and `A` flat over the
-base ring, such that every element of the augmentation ideal of `H` has a positive power in `A`.
-If the augmentation ideal of the coordinate ring `H ⧸ A⁺H` of the kernel of `Spec H → Spec A` is
-finitely generated, as it is for Noetherian `H`, then it is nilpotent: the kernel is
-infinitesimal. -/
+/-- Let {lean}`A` be a Hopf subalgebra of a commutative Hopf algebra {lean}`H`, with {lean}`H` and
+{lean}`A` flat over the base ring, such that every element of the augmentation ideal of {lean}`H`
+has a positive power in {lean}`A`. If the augmentation ideal of the coordinate ring $`H / A^+H` of
+the kernel of $`\operatorname{Spec} H \to \operatorname{Spec} A` is finitely generated, as it is for
+Noetherian {lean}`H`, then it is nilpotent: the kernel is infinitesimal. -/
 theorem isNilpotent_augmentation_quotient_kernelHopfIdeal_hopfSubalgebraι {A : Subalgebra R H}
     [Module.Flat R H] [Module.Flat R A] (hA : A.IsHopfSubalgebra)
     (hfg : (HopfIdeal.augmentation R

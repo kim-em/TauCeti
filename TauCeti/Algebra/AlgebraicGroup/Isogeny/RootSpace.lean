@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Isogeny.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace
 
+set_option doc.verso true
+
 /-!
 # Adjoint weight spaces under separable isogenies
 
@@ -18,21 +20,24 @@ the sets of nontrivial adjoint weights agree when indexed by the characters of t
 diagonalizable group. For maximal tori in reductive groups, this is the comparison of root
 spaces used in studying central isogenies and root data.
 
-The coordinate arrow `f : H ⟶ K` represents `Spec K → Spec H`. A homomorphism from a
-diagonalizable group to `Spec K` is specified by `π : K →ₐc[k] k[M]`; composing with the isogeny
-gives `π.comp f.hom`. Neither maximality nor centrality is required for the weight comparison.
-The étale-kernel hypothesis is essential: a Frobenius isogeny can have zero differential.
-The comparison therefore applies in any characteristic, without asserting it for inseparable
-isogenies.
+The coordinate arrow $`f : H \longrightarrow K` represents
+$`\operatorname{Spec} K \to \operatorname{Spec} H`. A homomorphism from a diagonalizable group to
+$`\operatorname{Spec} K` is specified by a bialgebra homomorphism $`\pi` from $`K` to $`k[M]`;
+composing with the isogeny gives the composite $`\pi \circ f`, i.e. $`\pi` composed with the
+underlying bialgebra map of $`f`. Neither maximality nor centrality is required for the weight
+comparison. The étale-kernel hypothesis is essential: a Frobenius isogeny can have zero
+differential. The comparison therefore applies in any characteristic, without asserting it for
+inseparable isogenies.
 
-The Lie equivalence is `IsIsogeny.lieEquivOfEtaleKernel`, transported through cotangent
-duality. Weight compatibility uses equivariance over the universal point of the diagonalizable
-group, rather than testing just ground-field-valued points.
+The Lie equivalence is
+{name (full := TauCeti.CommHopfAlgCat.IsIsogeny.lieEquivOfEtaleKernel)}`IsIsogeny.lieEquivOfEtaleKernel`,
+transported through cotangent duality. Weight compatibility uses equivariance over the universal
+point of the diagonalizable group, rather than testing just ground-field-valued points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 21.1.
-* T. A. Springer, *Linear Algebraic Groups*, §9.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 21.1.
+* T. A. Springer, _Linear Algebraic Groups_, §9.6.
 -/
 
 public section

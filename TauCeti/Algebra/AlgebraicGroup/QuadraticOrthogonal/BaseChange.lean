@@ -9,43 +9,49 @@ public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the orthogonal group scheme of a quadratic form
 
-For a morphism of commutative rings `R → K` and a quadratic form `q` on `Rⁿ`, scalar extension
-of the coordinate Hopf algebra of `O(q)` (`TauCeti.QuadraticOrthogonal.groupScheme`) is the
-coordinate Hopf algebra of `O(q_K)`, for `q_K` the form on `Kⁿ` with the same coefficients
-(`QuadraticForm.baseChangeForm q K`). Nothing assumes `2` invertible.
+For a morphism of commutative rings $`R \to K` and a quadratic form $`q` on $`R^n`, scalar extension
+of the coordinate Hopf algebra of $`O(q)` ({name}`TauCeti.QuadraticOrthogonal.groupScheme`) is the
+coordinate Hopf algebra of $`O(q_K)`, for $`q_K` the form on $`K^n` with the same coefficients
+({name}`QuadraticForm.baseChangeForm` applied to $`q` and $`K`). Nothing assumes $`2` invertible.
 
-The coefficient matrix of `q_K` is that of `q` read in `K`
-(`QuadraticForm.coefficientMatrix_baseChangeForm`), since the coefficient matrix is upper
-triangular. The general-linear base-change isomorphism `K ⊗[R] O(GLₙ, R) ≅ O(GLₙ, K)` carries
-the generic matrix to the generic matrix, so it carries each scalar-extended entry of the relation
-matrix `Xᵀ M X - M` to the corresponding entry over `K`, the relation set onto the relation set,
-and the base-changed defining Hopf ideal onto the defining Hopf ideal over `K`; the general
-base-change theorem for Hopf-ideal quotients then gives the isomorphism, as for
-`TauCeti.Symplectic.coordinateHopfAlgebraBaseChangeIso`. The group-scheme base change follows
-`TauCeti.ConstantForm.groupSchemeBaseChangeIso`.
+The coefficient matrix of $`q_K` is that of $`q` read in $`K`
+({name}`QuadraticForm.coefficientMatrix_baseChangeForm`), since the coefficient matrix is upper
+triangular. The general-linear base-change isomorphism
+$`K \otimes_{R} O(\operatorname{GL}_n, R) \cong O(\operatorname{GL}_n, K)` carries the generic
+matrix to the generic matrix, so it carries each scalar-extended entry of the relation matrix
+$`X^T M X - M` to the corresponding entry over $`K`, the relation set onto the relation set, and the
+base-changed defining Hopf ideal onto the defining Hopf ideal over $`K`; the general base-change
+theorem for Hopf-ideal quotients then gives the isomorphism, as for
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Symplectic.BaseChange")}`TauCeti.Symplectic.coordinateHopfAlgebraBaseChangeIso`.
+The group-scheme base change follows
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.ConstantForm.BaseChange")}`TauCeti.ConstantForm.groupSchemeBaseChangeIso`.
 
 ## Main declarations
 
-* `TauCeti.QuadraticOrthogonal.map_baseChangeHopfIdeal_definingHopfIdeal`: transport of the
+* {forward}`TauCeti.QuadraticOrthogonal.map_baseChangeHopfIdeal_definingHopfIdeal`: transport of the
   defining Hopf ideal along the general-linear base-change isomorphism.
-* `TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraBaseChangeIso`: base change of the
-  coordinate Hopf algebra of `O(q)` is that of `O(q')` for any form `q'` over `K` with the
-  coefficients of `q`, in particular `q' = q_K`
-  (`TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraBaseChangeIsoBaseChangeForm`).
-* `TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraBaseChangeIso_hom_tmul_mkQuotient`: its value
-  on a pure tensor of a class of a general-linear function.
-* `TauCeti.QuadraticOrthogonal.groupSchemeBaseChangeIso`: base change of the group scheme `O(q)`,
-  compatible with the inclusions into `GLₙ` (`map_inclusion_comp_groupSchemeBaseChangeIso_hom`).
+* {forward}`TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraBaseChangeIso`: base change of the
+  coordinate Hopf algebra of $`O(q)` is that of $`O(q')` for any form $`q'` over $`K` with the
+  coefficients of $`q`, in particular $`q' = q_K`
+  ({forward}`TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraBaseChangeIsoBaseChangeForm`).
+* {forward}`TauCeti.QuadraticOrthogonal.coordinateHopfAlgebraBaseChangeIso_hom_tmul_mkQuotient`: its
+  value on a pure tensor of a class of a general-linear function.
+* {forward}`TauCeti.QuadraticOrthogonal.groupSchemeBaseChangeIso`: base change of the group scheme
+  $`O(q)`, compatible with the inclusions into $`\operatorname{GL}_n`
+  ({forward (full := TauCeti.QuadraticOrthogonal.map_inclusion_comp_groupSchemeBaseChangeIso_hom)}`map_inclusion_comp_groupSchemeBaseChangeIso_hom`).
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C, §C.1, for the orthogonal group scheme of a
+* B. Conrad, _Reductive group schemes_, Appendix C, §C.1, for the orthogonal group scheme of a
   quadratic space over a ring, in every characteristic.
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter IV, §1.8.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter IV, §1.8.
 -/
 
 public section
@@ -64,22 +70,23 @@ variable {R : Type u} {K : Type max u v} [CommRing R] [CommRing K] [Algebra R K]
 variable {q : QuadraticForm R (Fin n → R)} {q' : QuadraticForm K (Fin n → K)}
 
 variable (R K n) in
-/-- The ring morphism `x ↦ e (1 ⊗ x)` from `O(GLₙ, R)` to `O(GLₙ, K)`, for `e` the general-linear
-base-change isomorphism `K ⊗[R] O(GLₙ, R) ≅ O(GLₙ, K)`. -/
+/-- The ring morphism $`x \mapsto e (1 \otimes x)` from $`O(\operatorname{GL}_n, R)` to
+$`O(\operatorname{GL}_n, K)`, for $`e` the general-linear base-change isomorphism
+$`K \otimes_{R} O(\operatorname{GL}_n, R) \cong O(\operatorname{GL}_n, K)`. -/
 private noncomputable def oneTmulBaseChange :
     GeneralLinear.coordinateHopfAlgebra R n →+* GeneralLinear.coordinateHopfAlgebra K n :=
   (GeneralLinear.coordinateHopfAlgebraBaseChangeIso R K n).hom.hom.toAlgHom.toRingHom.comp
     Algebra.TensorProduct.includeRight.toRingHom
 
-/-- The morphism `oneTmulBaseChange R K n` sends `x` to `e (1 ⊗ x)`. -/
+/-- The morphism {lean}`oneTmulBaseChange R K n` sends {lean}`x` to $`e (1 \otimes x)`. -/
 private theorem oneTmulBaseChange_apply (x : GeneralLinear.coordinateHopfAlgebra R n) :
     oneTmulBaseChange R K n x =
       (GeneralLinear.coordinateHopfAlgebraBaseChangeIso R K n).hom.hom (1 ⊗ₜ[R] x) :=
   rfl
 
 /-- The general-linear base-change isomorphism carries each scalar-extended entry of the relation
-matrix `Xᵀ M X - M` of `q` to the corresponding entry for `q'`, when the coefficients of `q` map
-to those of `q'`. -/
+matrix $`X^T M X - M` of {lean}`q` to the corresponding entry for {lean}`q'`, when the coefficients
+of {lean}`q` map to those of {lean}`q'`. -/
 theorem coordinateHopfAlgebraBaseChangeIso_hom_relationMatrix
     (hq : (coefficientMatrix q (Pi.basisFun R (Fin n))).map (algebraMap R K) =
       coefficientMatrix q' (Pi.basisFun K (Fin n))) (i j : Fin n) :
@@ -106,8 +113,9 @@ theorem coordinateHopfAlgebraBaseChangeIso_hom_relationMatrix
       Matrix.transpose_map, hgeneric, hform]
   exact congrFun (congrFun hmatrix i) j
 
-/-- The general-linear base-change isomorphism carries the scalar-extended relation set of `q`
-onto the relation set of `q'`, when the coefficients of `q` map to those of `q'`. -/
+/-- The general-linear base-change isomorphism carries the scalar-extended relation set of {lean}`q`
+onto the relation set of {lean}`q'`, when the coefficients of {lean}`q` map to those of {lean}`q'`.
+-/
 theorem image_relationSet_baseChange
     (hq : (coefficientMatrix q (Pi.basisFun R (Fin n))).map (algebraMap R K) =
       coefficientMatrix q' (Pi.basisFun K (Fin n))) :
@@ -126,8 +134,8 @@ theorem image_relationSet_baseChange
   rw [hfun, relationSet_def, relationSet_def, ← hmatrix, Matrix.image_altRelationSet]
 
 /-- The general-linear base-change isomorphism carries the base-changed defining Hopf ideal of
-`O(q)` onto the defining Hopf ideal of `O(q')`, when the coefficients of `q` map to those of
-`q'`. -/
+$`O(q)` onto the defining Hopf ideal of $`O(q')`, when the coefficients of {lean}`q` map to those of
+{lean}`q'`. -/
 theorem map_baseChangeHopfIdeal_definingHopfIdeal
     (hq : (coefficientMatrix q (Pi.basisFun R (Fin n))).map (algebraMap R K) =
       coefficientMatrix q' (Pi.basisFun K (Fin n))) :
@@ -140,9 +148,9 @@ theorem map_baseChangeHopfIdeal_definingHopfIdeal
     (definingHopfIdeal_toIdeal R n q) (definingHopfIdeal_toIdeal K n q')
     (image_relationSet_baseChange hq)
 
-/-- **Base change of `O(q)`.** If the coefficients of `q` map to those of `q'` along `R → K`, the
-scalar extension of the coordinate Hopf algebra of `O(q)` is the coordinate Hopf algebra of
-`O(q')`. -/
+/-- *Base change of $`O(q)`.* If the coefficients of {lean}`q` map to those of {lean}`q'` along
+$`R \to K`, the scalar extension of the coordinate Hopf algebra of $`O(q)` is the coordinate Hopf
+algebra of $`O(q')`. -/
 noncomputable def coordinateHopfAlgebraBaseChangeIso
     (hq : (coefficientMatrix q (Pi.basisFun R (Fin n))).map (algebraMap R K) =
       coefficientMatrix q' (Pi.basisFun K (Fin n))) :
@@ -153,7 +161,7 @@ noncomputable def coordinateHopfAlgebraBaseChangeIso
     (GeneralLinear.coordinateHopfAlgebraBaseChangeIso R K n)
     (map_baseChangeHopfIdeal_definingHopfIdeal hq)
 
-/-- The base-change isomorphism of `O(q)` is compatible with the quotient morphisms from the
+/-- The base-change isomorphism of $`O(q)` is compatible with the quotient morphisms from the
 general-linear coordinate Hopf algebras. -/
 @[simp]
 theorem baseChangeMap_mkQuotient_comp_coordinateHopfAlgebraBaseChangeIso_hom
@@ -172,7 +180,7 @@ theorem baseChangeMap_mkQuotient_comp_coordinateHopfAlgebraBaseChangeIso_hom
     (map_baseChangeHopfIdeal_definingHopfIdeal hq)
 
 /-- On a pure tensor of a class of a general-linear function, the base-change isomorphism of
-`O(q)` is the general-linear isomorphism followed by the quotient map. -/
+$`O(q)` is the general-linear isomorphism followed by the quotient map. -/
 theorem coordinateHopfAlgebraBaseChangeIso_hom_tmul_mkQuotient
     (hq : (coefficientMatrix q (Pi.basisFun R (Fin n))).map (algebraMap R K) =
       coefficientMatrix q' (Pi.basisFun K (Fin n)))
@@ -190,24 +198,24 @@ theorem coordinateHopfAlgebraBaseChangeIso_hom_tmul_mkQuotient
   exact h
 
 variable (q K) in
-/-- **Base change of `O(q)` to `O(q_K)`**: the scalar extension of the coordinate Hopf algebra of
-`O(q)` along `R → K` is the coordinate Hopf algebra of `O(q_K)`, for `q_K` the form with the
-coefficients of `q`. -/
+/-- *Base change of $`O(q)` to $`O(q_K)`*: the scalar extension of the coordinate Hopf algebra of
+$`O(q)` along $`R \to K` is the coordinate Hopf algebra of $`O(q_K)`, for $`q_K` the form with the
+coefficients of {lean}`q`. -/
 noncomputable def coordinateHopfAlgebraBaseChangeIsoBaseChangeForm :
     CommHopfAlgCat.baseChange (K := K) (coordinateHopfAlgebra R n q) ≅
       coordinateHopfAlgebra K n (baseChangeForm q K) :=
   coordinateHopfAlgebraBaseChangeIso (QuadraticForm.coefficientMatrix_baseChangeForm q K).symm
 
 variable (q K) in
-/-- The base-change isomorphism to `O(q_K)` is the general base-change isomorphism for `q' = q_K`,
-so the compatibility lemmas for `coordinateHopfAlgebraBaseChangeIso` apply to it. -/
+/-- The base-change isomorphism to $`O(q_K)` is the general base-change isomorphism for $`q' = q_K`,
+so the compatibility lemmas for {name}`coordinateHopfAlgebraBaseChangeIso` apply to it. -/
 theorem coordinateHopfAlgebraBaseChangeIsoBaseChangeForm_def :
     coordinateHopfAlgebraBaseChangeIsoBaseChangeForm K q =
       coordinateHopfAlgebraBaseChangeIso
         (QuadraticForm.coefficientMatrix_baseChangeForm q K).symm :=
   (rfl)
 
-/-- The inverse base-change isomorphism of `O(q)` is compatible with the quotient morphisms from
+/-- The inverse base-change isomorphism of $`O(q)` is compatible with the quotient morphisms from
 the general-linear coordinate Hopf algebras. -/
 @[reassoc]
 theorem mkQuotient_comp_coordinateHopfAlgebraBaseChangeIso_inv
@@ -230,9 +238,9 @@ section GroupScheme
 variable {R K : Type u} [CommRing R] [CommRing K] [Algebra R K] {n : ℕ}
 variable {q : QuadraticForm R (Fin n → R)} {q' : QuadraticForm K (Fin n → K)}
 
-/-- **Base change of the group scheme `O(q)`.** If the coefficients of `q` map to those of `q'`
-along `R → K`, the base change of `O(q)` to `K` is `O(q')`: the Hopf-ideal base-change comparison
-of `GLₙ` at the defining Hopf ideals. -/
+/-- *Base change of the group scheme $`O(q)`.* If the coefficients of {lean}`q` map to those of
+{lean}`q'` along $`R \to K`, the base change of $`O(q)` to {lean}`K` is $`O(q')`: the Hopf-ideal
+base-change comparison of $`\operatorname{GL}_n` at the defining Hopf ideals. -/
 noncomputable def groupSchemeBaseChangeIso
     (hq : (coefficientMatrix q (Pi.basisFun R (Fin n))).map (algebraMap R K) =
       coefficientMatrix q' (Pi.basisFun K (Fin n))) :
@@ -241,8 +249,8 @@ noncomputable def groupSchemeBaseChangeIso
   GeneralLinear.hopfIdealBaseChangeIso R K n (definingHopfIdeal R n q) (definingHopfIdeal K n q')
     (coordinateHopfAlgebraBaseChangeIso hq).symm
 
-/-- The base-change isomorphism of `O(q)` is the Hopf-ideal base-change comparison of `GLₙ` for
-the inverse base-change isomorphism of coordinate Hopf algebras. -/
+/-- The base-change isomorphism of $`O(q)` is the Hopf-ideal base-change comparison of
+$`\operatorname{GL}_n` for the inverse base-change isomorphism of coordinate Hopf algebras. -/
 theorem groupSchemeBaseChangeIso_def
     (hq : (coefficientMatrix q (Pi.basisFun R (Fin n))).map (algebraMap R K) =
       coefficientMatrix q' (Pi.basisFun K (Fin n))) :
@@ -251,9 +259,9 @@ theorem groupSchemeBaseChangeIso_def
         (definingHopfIdeal K n q') (coordinateHopfAlgebraBaseChangeIso hq).symm :=
   (rfl)
 
-/-- **Base change of `O(q)` is compatible with the inclusions.** Along the base-change
-isomorphisms, the base change of the inclusion of `O(q)` into `GLₙ` is the inclusion of
-`O(q')`. -/
+/-- *Base change of $`O(q)` is compatible with the inclusions.* Along the base-change isomorphisms,
+the base change of the inclusion of $`O(q)` into $`\operatorname{GL}_n` is the inclusion of
+$`O(q')`. -/
 @[reassoc]
 theorem map_inclusion_comp_groupSchemeBaseChangeIso_hom
     (hq : (coefficientMatrix q (Pi.basisFun R (Fin n))).map (algebraMap R K) =

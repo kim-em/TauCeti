@@ -17,43 +17,50 @@ public import TauCeti.LinearAlgebra.Unimodular
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import TauCeti.AlgebraicGeometry.Pullback.Carrier
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of projective orbit morphisms
 
-Extending the coefficient Hopf algebra and its comodule along `R → S` preserves the
+Extending the coefficient Hopf algebra and its comodule along $`R \to S` preserves the
 projective orbit morphism of a unimodular vector. The comparison uses the canonical
 identification of the scalar-extended dual with the dual of the scalar-extended module.
 The result compares scheme morphisms, including their structure-sheaf maps, and applies
 to nonreduced groups and value rings. It is the compatibility needed to transport
 projective realizations of homogeneous spaces across extensions of the base field.
 
-The coordinate calculation uses `Comodule.matrixCoefficient_baseChange_tmul`.
-The projective comparison uses `TauCeti.Module.Dual.baseChangeEvaluationEquiv`,
-`Proj.symmetricAlgebraScalarTensorIso`, and `Proj.baseChangeProjection`.
+The coordinate calculation uses
+{name (full := TauCeti.Comodule.matrixCoefficient_baseChange_tmul)}`Comodule.matrixCoefficient_baseChange_tmul`.
+The projective comparison uses {name}`TauCeti.Module.Dual.baseChangeEvaluationEquiv`,
+{name (full := AlgebraicGeometry.Proj.symmetricAlgebraScalarTensorIso)}`Proj.symmetricAlgebraScalarTensorIso`,
+and {name (full := AlgebraicGeometry.Proj.baseChangeProjection)}`Proj.baseChangeProjection`.
 
-The scalar-extended orbit morphism is moreover the base change of the original one: the square
-it forms with the projection `Proj.symmetricAlgebraDualBaseChangeProjection` of projective spaces
-is cartesian, because projective space is compatible with base change
-(`Proj.isPullback_symmetricAlgebraDualBaseChangeProjection`). So its image is the
-preimage of the original image, and a closed orbit stays closed after extension of scalars.
-Finally, if the matrix coefficients at `m` detect the cosets of a closed subgroup, then those at
-`1 ⊗ m` detect the cosets of its base change. Together these transport a projective orbit that
-represents a homogeneous quotient `G/N` to one that represents `G_K/N_K`.
+The scalar-extended orbit morphism is moreover the base change of the original one: the square it
+forms with the projection
+{name (full := AlgebraicGeometry.Proj.symmetricAlgebraDualBaseChangeProjection)}`Proj.symmetricAlgebraDualBaseChangeProjection`
+of projective spaces is cartesian, because projective space is compatible with base change
+({name (full := AlgebraicGeometry.Proj.isPullback_symmetricAlgebraDualBaseChangeProjection)}`Proj.isPullback_symmetricAlgebraDualBaseChangeProjection`).
+So its image is the preimage of the original image, and a closed orbit stays closed after extension
+of scalars. Finally, if the matrix coefficients at $`m` detect the cosets of a closed subgroup, then
+those at $`1 \otimes m` detect the cosets of its base change. Together these transport a projective
+orbit that represents a homogeneous quotient $`G/N` to one that represents $`G_K/N_K`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.projectiveOrbitMap_baseChange`: the scalar-extended orbit morphism lies over
-  the original one.
-* `TauCeti.Comodule.isPullback_projectiveOrbitMap_baseChange`: it is the base change of the
+* {forward}`TauCeti.Comodule.projectiveOrbitMap_baseChange`: the scalar-extended orbit morphism lies
+  over the original one.
+* {forward}`TauCeti.Comodule.isPullback_projectiveOrbitMap_baseChange`: it is the base change of the
   original orbit morphism.
-* `TauCeti.Comodule.isClosed_range_projectiveOrbitMap_baseChange`: closed orbits stay closed.
-* `TauCeti.Comodule.coset_baseChangeHopfIdeal_eq_iff_exists_units_matrixCoefficient`: the coset
-  criterion of a vector survives extension of scalars.
+* {forward}`TauCeti.Comodule.isClosed_range_projectiveOrbitMap_baseChange`: closed orbits stay
+  closed.
+* {forward}`TauCeti.Comodule.coset_baseChangeHopfIdeal_eq_iff_exists_units_matrixCoefficient`: the
+  coset criterion of a vector survives extension of scalars.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f, projective orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f, projective orbits and homogeneous spaces.
 -/
 
 public section
@@ -96,7 +103,7 @@ variable {R S H M : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
 /-- Projection of the scalar-extended projective orbit morphism to the original projective
 space is the original orbit morphism pulled back along the group coefficient projection.
-No flatness assumption on `S` is needed for this equality. -/
+No flatness assumption on {lean}`S` is needed for this equality. -/
 @[reassoc]
 theorem projectiveOrbitMap_baseChange (m : M) (hm : Module.IsUnimodular R m) :
     letI := Comodule.baseChange (R := R) (H := H) (M := M) S
@@ -136,9 +143,10 @@ theorem projectiveOrbitMap_baseChange (m : M) (hm : Module.IsUnimodular R m) :
   erw [TensorProduct.scalarTensorGradedAlgHom_apply]
   exact hcoord
 
-/-- **The scalar-extended orbit morphism is a base change.** The projective orbit morphism of
-`1 ⊗ m` for the scalar-extended group is the base change of the projective orbit morphism of `m`
-along the projection `Proj.symmetricAlgebraDualBaseChangeProjection` of projective spaces. -/
+/-- *The scalar-extended orbit morphism is a base change.* The projective orbit morphism of
+$`1 \otimes m` for the scalar-extended group is the base change of the projective orbit morphism of
+{lean}`m` along the projection {name}`Proj.symmetricAlgebraDualBaseChangeProjection` of projective
+spaces. -/
 theorem isPullback_projectiveOrbitMap_baseChange (m : M) (hm : Module.IsUnimodular R m) :
     letI := Comodule.baseChange (R := R) (H := H) (M := M) S
     IsPullback (projectiveOrbitMap (H := S ⊗[R] H) (1 ⊗ₜ[R] m) hm.one_tmul)
@@ -162,8 +170,8 @@ theorem range_projectiveOrbitMap_baseChange (m : M) (hm : Module.IsUnimodular R 
   exact Scheme.Pullback.range_fst_of_isPullback
     (isPullback_projectiveOrbitMap_baseChange (S := S) (H := H) m hm)
 
-/-- If the orbit of `m` is closed in projective space, so is the orbit of `1 ⊗ m` after any
-extension of scalars. -/
+/-- If the orbit of {lean}`m` is closed in projective space, so is the orbit of $`1 \otimes m` after
+any extension of scalars. -/
 theorem isClosed_range_projectiveOrbitMap_baseChange (m : M) (hm : Module.IsUnimodular R m)
     (hclosed : IsClosed (Set.range (projectiveOrbitMap (H := H) m hm))) :
     letI := Comodule.baseChange (R := R) (H := H) (M := M) S
@@ -181,10 +189,11 @@ variable {k : Type u} {K : Type v} {M : Type w} [CommRing k] [CommRing K] [Algeb
   {H : _root_.CommHopfAlgCat.{x} k} [AddCommMonoid M] [Module k M] [Comodule k H M]
   [Module.Finite k M] [Module.Projective k M]
 
-/-- **Scalar extension preserves the coset criterion of a vector.** If the matrix coefficients
-at `m` detect the left cosets of the closed subgroup `N` cut out by `I`, on the points with values
-in every `k`-algebra, then the matrix coefficients at `1 ⊗ m` detect the left cosets of the
-scalar-extended subgroup `N_K` on the points of `G_K` with values in every `K`-algebra. -/
+/-- *Scalar extension preserves the coset criterion of a vector.* If the matrix coefficients at
+{lean}`m` detect the left cosets of the closed subgroup $`N` cut out by {lean}`I`, on the points
+with values in every {lean}`k`-algebra, then the matrix coefficients at $`1 \otimes m` detect the
+left cosets of the scalar-extended subgroup $`N_K` on the points of $`G_K` with values in every
+{lean}`K`-algebra. -/
 theorem coset_baseChangeHopfIdeal_eq_iff_exists_units_matrixCoefficient (I : HopfIdeal k H) (m : M)
     (hcoset : ∀ (A : CommAlgCat.{y} k) (g h : HopfAlgebra.points (R := k) (H := H) A),
       (QuotientGroup.mk g : HopfAlgebra.points (R := k) (H := H) A ⧸

@@ -8,40 +8,44 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant-one subgroup scheme of an orthogonal group scheme
 
-For a commutative ring `R` and a quadratic form `q` on `Rⁿ`, this file constructs the closed
-subgroup scheme `ker(det) ⊆ O(q)` of `GLₙ`, cut out by the join of the defining Hopf ideal of
-`O(q)` (`TauCeti.QuadraticOrthogonal.definingHopfIdeal`) and the determinant kernel
-(`TauCeti.SpecialLinear.definingHopfIdeal`), as `TauCeti.AntidiagonalSpecialOrthogonal` does for
-the antidiagonal constant form. Its points over a commutative `R`-algebra `A` are the
-determinant-one matrices preserving `q_A`.
+For a commutative ring $`R` and a quadratic form $`q` on $`R^n`, this file constructs the closed
+subgroup scheme $`\ker(\det) \subseteq O(q)` of $`\operatorname{GL}_n`, cut out by the join of the
+defining Hopf ideal of $`O(q)` ({name}`TauCeti.QuadraticOrthogonal.definingHopfIdeal`) and the
+determinant kernel ({name}`TauCeti.SpecialLinear.definingHopfIdeal`), as the antidiagonal special
+orthogonal construction does for the antidiagonal constant form. Its points over a commutative
+$`R`-algebra $`A` are the determinant-one matrices preserving $`q_A`.
 
-For `n` odd and `q` nondegenerate this is the special orthogonal group scheme `SO(q)`. For `n`
-even it is `SO(q)` only once `2` is invertible: in characteristic two `det` is trivial on `O(q)`,
-and `SO(q)` is instead the kernel of the Dickson invariant.
+For $`n` odd and $`q` nondegenerate this is the special orthogonal group scheme
+$`\operatorname{SO}(q)`. For $`n` even it is $`\operatorname{SO}(q)` only once $`2` is invertible:
+in characteristic two $`\det` is trivial on $`O(q)`, and $`\operatorname{SO}(q)` is instead the
+kernel of the Dickson invariant.
 
 ## Main declarations
 
-* `TauCeti.QuadraticOrthogonal.detKernelHopfIdeal`: the Hopf ideal of `ker(det) ⊆ O(q)` in
-  `O(GLₙ)`.
-* `TauCeti.QuadraticOrthogonal.detKernelGroupScheme` and
-  `TauCeti.QuadraticOrthogonal.detKernelInclusion`: the group scheme and its closed immersion into
-  `GLₙ`.
-* `TauCeti.QuadraticOrthogonal.detKernelPointsSubgroup`,
-  `TauCeti.QuadraticOrthogonal.hopfIdealPointsSubgroup_detKernelHopfIdeal` and
-  `TauCeti.QuadraticOrthogonal.detKernelPointsMulEquiv`: its points are the determinant-one
-  matrices preserving `q_A`.
-* `TauCeti.QuadraticOrthogonal.coe_detKernelPointsMulEquiv_mapValue`: the points identification
-  is natural in the value algebra.
-* `TauCeti.QuadraticOrthogonal.detKernelPointsSubgroup_fin_one_eq_bot`: in rank one the group is
-  trivial.
+* {forward}`TauCeti.QuadraticOrthogonal.detKernelHopfIdeal`: the Hopf ideal of
+  $`\ker(\det) \subseteq O(q)` in $`O(\operatorname{GL}_n)`.
+* {forward}`TauCeti.QuadraticOrthogonal.detKernelGroupScheme` and
+  {forward}`TauCeti.QuadraticOrthogonal.detKernelInclusion`: the group scheme and its closed
+  immersion into $`\operatorname{GL}_n`.
+* {forward}`TauCeti.QuadraticOrthogonal.detKernelPointsSubgroup`,
+  {forward}`TauCeti.QuadraticOrthogonal.hopfIdealPointsSubgroup_detKernelHopfIdeal` and
+  {forward}`TauCeti.QuadraticOrthogonal.detKernelPointsMulEquiv`: its points are the determinant-one
+  matrices preserving $`q_A`.
+* {forward}`TauCeti.QuadraticOrthogonal.coe_detKernelPointsMulEquiv_mapValue`: the points
+  identification is natural in the value algebra.
+* {forward}`TauCeti.QuadraticOrthogonal.detKernelPointsSubgroup_fin_one_eq_bot`: in rank one the
+  group is trivial.
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C, for orthogonal and special orthogonal group
+* B. Conrad, _Reductive group schemes_, Appendix C, for orthogonal and special orthogonal group
   schemes of quadratic spaces over rings.
 -/
 
@@ -55,36 +59,39 @@ universe u w
 
 variable (R : Type u) [CommRing R] (n : ℕ) (q : QuadraticForm R (Fin n → R))
 
-/-- **The Hopf ideal of `ker(det) ⊆ O(q)`**: the join of the defining Hopf ideal of `O(q)` and
-the determinant kernel. -/
+/-- *The Hopf ideal of $`\ker(\det) \subseteq O(q)`*: the join of the defining Hopf ideal of $`O(q)`
+and the determinant kernel. -/
 noncomputable def detKernelHopfIdeal : HopfIdeal R (GeneralLinear.coordinateHopfAlgebra R n) :=
   definingHopfIdeal R n q ⊔ SpecialLinear.definingHopfIdeal R n
 
-/-- The Hopf ideal of `ker(det) ⊆ O(q)` is the join of the form and determinant Hopf ideals. -/
+/-- The Hopf ideal of $`\ker(\det) \subseteq O(q)` is the join of the form and determinant Hopf
+ideals. -/
 theorem detKernelHopfIdeal_def :
     detKernelHopfIdeal R n q = definingHopfIdeal R n q ⊔ SpecialLinear.definingHopfIdeal R n :=
   (rfl)
 
-/-- The coordinate Hopf algebra of `ker(det) ⊆ O(q)`. -/
+/-- The coordinate Hopf algebra of $`\ker(\det) \subseteq O(q)`. -/
 noncomputable abbrev detKernelCoordinateHopfAlgebra : _root_.CommHopfAlgCat.{u} R :=
   CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra R n) (detKernelHopfIdeal R n q)
 
-/-- **The group scheme `ker(det) ⊆ O(q)`**, the closed subgroup scheme of `GLₙ` of
-determinant-one matrices preserving `q`. -/
+/-- *The group scheme $`\ker(\det) \subseteq O(q)`*, the closed subgroup scheme of
+$`\operatorname{GL}_n` of determinant-one matrices preserving {lean}`q`. -/
 noncomputable abbrev detKernelGroupScheme :=
   CommHopfAlgCat.quotientSpec (GeneralLinear.coordinateHopfAlgebra R n) (detKernelHopfIdeal R n q)
 
-/-- The closed-subgroup inclusion of `ker(det) ⊆ O(q)` into the general linear group scheme. -/
+/-- The closed-subgroup inclusion of $`\ker(\det) \subseteq O(q)` into the general linear group
+scheme. -/
 noncomputable def detKernelInclusion : detKernelGroupScheme R n q ⟶ GeneralLinear.groupScheme R n :=
   GeneralLinear.hopfIdealInclusion R n (detKernelHopfIdeal R n q)
 
-/-- The inclusion is the generic Hopf-ideal closed immersion at `detKernelHopfIdeal`, the Hopf
-ideal of `ker(det) ⊆ O(q)`. -/
+/-- The inclusion is the generic Hopf-ideal closed immersion at {name}`detKernelHopfIdeal`, the Hopf
+ideal of $`\ker(\det) \subseteq O(q)`. -/
 theorem detKernelInclusion_def :
     detKernelInclusion R n q = GeneralLinear.hopfIdealInclusion R n (detKernelHopfIdeal R n q) := by
   rw [detKernelInclusion]
 
-/-- The inclusion of `ker(det) ⊆ O(q)` into `GLₙ` is a closed immersion. -/
+/-- The inclusion of $`\ker(\det) \subseteq O(q)` into $`\operatorname{GL}_n` is a closed immersion.
+-/
 instance isClosedImmersion_detKernelInclusion :
     AlgebraicGeometry.IsClosedImmersion (detKernelInclusion R n q).hom.hom.left := by
   rw [detKernelInclusion_def]
@@ -96,12 +103,14 @@ section Points
 
 variable (A : Type w) [CommRing A] [Algebra R A]
 
-/-- The points of `ker(det) ⊆ O(q)` over `A`: the determinant-one matrices preserving `q_A`. -/
+/-- The points of $`\ker(\det) \subseteq O(q)` over {lean}`A`: the determinant-one matrices
+preserving $`q_A`. -/
 noncomputable def detKernelPointsSubgroup : Subgroup (GL (Fin n) A) :=
   pointsSubgroup R n q A ⊓ (Matrix.GeneralLinearGroup.det : GL (Fin n) A →* Aˣ).ker
 
 variable {R n q A} in
-/-- Membership in the points of `ker(det) ⊆ O(q)`: `g` preserves `q_A` and has determinant one. -/
+/-- Membership in the points of $`\ker(\det) \subseteq O(q)`: {lean}`g` preserves $`q_A` and has
+determinant one. -/
 @[simp]
 theorem mem_detKernelPointsSubgroup_iff (g : GL (Fin n) A) :
     g ∈ detKernelPointsSubgroup R n q A ↔
@@ -110,15 +119,15 @@ theorem mem_detKernelPointsSubgroup_iff (g : GL (Fin n) A) :
     Matrix.GeneralLinearGroup.val_det_apply, Units.val_one]
 
 variable {R n q A} in
-/-- Membership in the points of `ker(det) ⊆ O(q)`, in terms of the determinant character of
-`GLₙ(A)`: `g` preserves `q_A` and lies in its kernel. -/
+/-- Membership in the points of $`\ker(\det) \subseteq O(q)`, in terms of the determinant character
+of $`\operatorname{GL}_n(A)`: {lean}`g` preserves $`q_A` and lies in its kernel. -/
 theorem mem_detKernelPointsSubgroup_iff_det_eq_one (g : GL (Fin n) A) :
     g ∈ detKernelPointsSubgroup R n q A ↔
       g ∈ pointsSubgroup R n q A ∧ Matrix.GeneralLinearGroup.det g = 1 := by
   rw [detKernelPointsSubgroup, Subgroup.mem_inf, MonoidHom.mem_ker]
 
-/-- **In rank one, `ker(det) ⊆ O(q)` is trivial**: a `1 × 1` matrix of determinant one is the
-identity. -/
+/-- *In rank one, $`\ker(\det) \subseteq O(q)` is trivial*: a $`1 \times 1` matrix of determinant
+one is the identity. -/
 theorem detKernelPointsSubgroup_fin_one_eq_bot (q : QuadraticForm R (Fin 1 → R)) :
     detKernelPointsSubgroup R 1 q A = ⊥ := by
   rw [eq_bot_iff]
@@ -126,8 +135,8 @@ theorem detKernelPointsSubgroup_fin_one_eq_bot (q : QuadraticForm R (Fin 1 → R
   rw [Subgroup.mem_bot, Matrix.GeneralLinearGroup.eq_scalar_det g,
     ((mem_detKernelPointsSubgroup_iff_det_eq_one g).mp hg).2, map_one]
 
-/-- **The ambient membership criterion**: the subgroup of `GLₙ(A)` cut out by the Hopf ideal of
-`ker(det) ⊆ O(q)` is `detKernelPointsSubgroup R n q A`. -/
+/-- *The ambient membership criterion*: the subgroup of $`\operatorname{GL}_n(A)` cut out by the
+Hopf ideal of $`\ker(\det) \subseteq O(q)` is {lean}`detKernelPointsSubgroup R n q A`. -/
 theorem hopfIdealPointsSubgroup_detKernelHopfIdeal :
     GeneralLinear.hopfIdealPointsSubgroup n (detKernelHopfIdeal R n q) A =
       detKernelPointsSubgroup R n q A := by
@@ -135,8 +144,8 @@ theorem hopfIdealPointsSubgroup_detKernelHopfIdeal :
     hopfIdealPointsSubgroup_definingHopfIdeal,
     SpecialLinear.hopfIdealPointsSubgroup_definingHopfIdeal, detKernelPointsSubgroup]
 
-/-- **The points of `ker(det) ⊆ O(q)`**: the group of algebra-valued points of its coordinate Hopf
-algebra is `detKernelPointsSubgroup R n q A`. -/
+/-- *The points of $`\ker(\det) \subseteq O(q)`*: the group of algebra-valued points of its
+coordinate Hopf algebra is {lean}`detKernelPointsSubgroup R n q A`. -/
 noncomputable def detKernelPointsMulEquiv :
     HopfAlgebra.points (R := R) (H := detKernelCoordinateHopfAlgebra R n q)
         (CommAlgCat.of R A) ≃*
@@ -146,7 +155,7 @@ noncomputable def detKernelPointsMulEquiv :
     (MulEquiv.subgroupCongr (hopfIdealPointsSubgroup_detKernelHopfIdeal R n q A))
 
 /-- Under the points identifications, the quotient-point inclusion is the inclusion of
-`detKernelPointsSubgroup R n q A` into `GLₙ(A)`. -/
+{lean}`detKernelPointsSubgroup R n q A` into $`\operatorname{GL}_n(A)`. -/
 theorem detKernelPointsMulEquiv_coe
     (f : HopfAlgebra.points (R := R) (H := detKernelCoordinateHopfAlgebra R n q)
       (CommAlgCat.of R A)) :
@@ -157,9 +166,9 @@ theorem detKernelPointsMulEquiv_coe
   rw [detKernelPointsMulEquiv, MulEquiv.trans_apply, MulEquiv.subgroupCongr_apply,
     GeneralLinear.coe_hopfIdealPointsSubgroupMulEquiv_apply]
 
-/-- **Naturality of the points identification**: changing the value algebra of a point of
-`ker(det) ⊆ O(q)` along an algebra map `φ : A →ₐ[R] B`, with `B` in any universe, applies `φ` to
-the entries of its matrix. -/
+/-- *Naturality of the points identification*: changing the value algebra of a point of
+$`\ker(\det) \subseteq O(q)` along an algebra map {lean}`φ : A →ₐ[R] B`, with {lean}`B` in any
+universe, applies {lean}`φ` to the entries of its matrix. -/
 theorem coe_detKernelPointsMulEquiv_mapValue {B : Type*} [CommRing B] [Algebra R B]
     (φ : A →ₐ[R] B)
     (p : HopfAlgebra.points (R := R) (H := detKernelCoordinateHopfAlgebra R n q)

@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Basic
 
+set_option doc.verso true
+
 /-!
 # The unipotent radical of a commutative affine group
 
@@ -25,12 +27,13 @@ Reducedness of that subgroup is essential, since rational points do not detect i
 subgroups. Connectedness of the ambient group is used to make its Jordan factor connected.
 
 The construction reuses the regular Jordan projections and closed factors in
-`JordanDecomposition.ClosedFactors`, and the universal property of the unipotent radical.
+{module}`TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.ClosedFactors`, and the
+universal property of the unipotent radical.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §§4.7 and 11.21.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.4 and 3.1.
+* A. Borel, _Linear Algebraic Groups_, §§4.7 and 11.21.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.4 and 3.1.
 -/
 
 public section

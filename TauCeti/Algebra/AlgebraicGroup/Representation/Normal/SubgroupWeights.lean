@@ -12,51 +12,56 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Comul
 public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Space
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight spaces of a closed subgroup in a representation
 
-Let `H` be the coordinate Hopf algebra of an affine group `G`, let the Hopf ideal `I` cut out a
-closed subgroup `N`, and let `V` be a representation of `G`. A character of `N` is a group-like
-element `χ` of `H ⧸ I`, and the `χ`-weight space of `V` consists of the vectors on which `N` acts
-through `χ`: those whose coaction, restricted to `N`, is `v ↦ v ⊗ χ`. Characters and weight spaces
-are scheme-theoretic, so nonreduced subgroups such as `μ_p` are allowed. Matrix coefficients
-of a weight vector are right semi-invariants with the same character.
+Let $`H` be the coordinate Hopf algebra of an affine group $`G`, let the Hopf ideal $`I` cut out a
+closed subgroup $`N`, and let $`V` be a representation of $`G`. A character of $`N` is a group-like
+element $`\chi` of $`H / I`, and the $`\chi`-weight space of $`V` consists of the vectors on which
+$`N` acts through $`\chi`: those whose coaction, restricted to $`N`, is $`v \mapsto v \otimes \chi`.
+Characters and weight spaces are scheme-theoretic, so nonreduced subgroups such as $`\mu_p` are
+allowed. Matrix coefficients of a weight vector are right semi-invariants with the same character.
 
-A rational point `g` of `G` normalizing `N` restricts to an automorphism of `N`, whose coordinate
-map is a bialgebra endomorphism of `H ⧸ I`. Acting by `g` carries the `χ`-weight space into the
-weight space of the character `n ↦ χ (g⁻¹ n g)`. Every rational point normalizes a normal
-subgroup, so the sum of the weight spaces of a normal subgroup is stable under all rational
-points. Over an algebraically closed field and for reduced `H` of finite type, rational points
-detect subcomodules, so this sum is a subrepresentation of `V`; over a field the sum is direct.
+A rational point $`g` of $`G` normalizing $`N` restricts to an automorphism of $`N`, whose
+coordinate map is a bialgebra endomorphism of $`H / I`. Acting by $`g` carries the $`\chi`-weight
+space into the weight space of the character $`n \mapsto \chi(g^{-1} n g)`. Every rational point
+normalizes a normal subgroup, so the sum of the weight spaces of a normal subgroup is stable under
+all rational points. Over an algebraically closed field and for reduced $`H` of finite type,
+rational points detect subcomodules, so this sum is a subrepresentation of $`V`; over a field the
+sum is direct.
 
 This is the first step of the classical proof that a normal subgroup is the kernel of a
-representation: by Chevalley's theorem `N` is the stabilizer of a line, which lies in one weight
-space of `N`, and `G` acts on the block-diagonal endomorphisms of the sum of the weight spaces with
-kernel `N`.
+representation: by Chevalley's theorem $`N` is the stabilizer of a line, which lies in one weight
+space of $`N`, and $`G` acts on the block-diagonal endomorphisms of the sum of the weight spaces
+with kernel $`N`.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.weightSpace`: the weight space of a character of the closed subgroup.
-* `TauCeti.HopfIdeal.weightSpace_le_weightSpace_mapGroupLike`: a weight vector of a character of
-  the ambient group is a weight vector of its restriction to the subgroup.
-* `TauCeti.HopfIdeal.basePointsRepresentation_mem_weightSpace`: normalizing points permute the
-  weight spaces.
-* `TauCeti.HopfIdeal.IsNormal.map_basePointsRepresentation_weightSpace`: a rational point maps
-  each weight space of a normal subgroup onto the weight space of the conjugate character.
-* `TauCeti.HopfIdeal.IsNormal.iSupWeightSpaceSubcomodule`: the sum of the weight spaces of a
-  normal subgroup, as a subrepresentation.
-* `TauCeti.HopfIdeal.iSupIndep_weightSpace`: over a field the weight spaces are independent.
-* `TauCeti.HopfIdeal.weightSpace_subcomodule`: weight spaces restrict to subrepresentations
+* {forward}`TauCeti.HopfIdeal.weightSpace`: the weight space of a character of the closed subgroup.
+* {forward}`TauCeti.HopfIdeal.weightSpace_le_weightSpace_mapGroupLike`: a weight vector of a
+  character of the ambient group is a weight vector of its restriction to the subgroup.
+* {forward}`TauCeti.HopfIdeal.basePointsRepresentation_mem_weightSpace`: normalizing points permute
+  the weight spaces.
+* {forward}`TauCeti.HopfIdeal.IsNormal.map_basePointsRepresentation_weightSpace`: a rational point
+  maps each weight space of a normal subgroup onto the weight space of the conjugate character.
+* {forward}`TauCeti.HopfIdeal.IsNormal.iSupWeightSpaceSubcomodule`: the sum of the weight spaces of
+  a normal subgroup, as a subrepresentation.
+* {forward}`TauCeti.HopfIdeal.iSupIndep_weightSpace`: over a field the weight spaces are
+  independent.
+* {forward}`TauCeti.HopfIdeal.weightSpace_subcomodule`: weight spaces restrict to subrepresentations
   when the ambient and subgroup coordinate algebras are flat over the base.
-* `TauCeti.HopfIdeal.IsNormal.iSup_weightSpace_iSupWeightSpaceSubcomodule_eq_top`: the
+* {forward}`TauCeti.HopfIdeal.IsNormal.iSup_weightSpace_iSupWeightSpaceSubcomodule_eq_top`: the
   weight-sum subrepresentation is spanned by its own subgroup weight spaces.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §11.5.
-* A. Borel, *Linear Algebraic Groups*, §5.5.
-* J. S. Milne, *Algebraic Groups* (2017), §5.c.
+* J. E. Humphreys, _Linear Algebraic Groups_, §11.5.
+* A. Borel, _Linear Algebraic Groups_, §5.5.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c.
 -/
 
 public section
@@ -73,10 +78,10 @@ section Weights
 variable {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H]
 variable (I : HopfIdeal R H) (V : Type w) [AddCommMonoid V] [Module R V] [Comodule R H V]
 
-/-- The weight space of a character `χ` of the closed subgroup `N` cut out by `I` in a
-representation `V` of the ambient group: the vectors on which `N` acts through `χ`. In
-coordinates, `χ` is a group-like element of `H ⧸ I`, and the coaction of `V`, restricted to `N`,
-sends a weight vector `v` to `v ⊗ χ`. -/
+/-- The weight space of a character {lean}`χ` of the closed subgroup $`N` cut out by {lean}`I` in a
+representation {lean}`V` of the ambient group: the vectors on which $`N` acts through {lean}`χ`. In
+coordinates, {lean}`χ` is a group-like element of $`H / I`, and the coaction of {lean}`V`,
+restricted to $`N`, sends a weight vector $`v` to $`v \otimes \chi`. -/
 noncomputable def weightSpace (χ : GroupLike R (H ⧸ I.toIdeal)) : Submodule R V :=
   letI : Comodule R (H ⧸ I.toIdeal) V :=
     Comodule.Corestrict (Bialgebra.Quotient.mkBialgHom I.toIdeal).toCoalgHom
@@ -85,7 +90,7 @@ noncomputable def weightSpace (χ : GroupLike R (H ⧸ I.toIdeal)) : Submodule R
 variable {I V}
 
 /-- Membership in a weight space of a closed subgroup, in terms of the coaction of the ambient
-group: restricting the coefficients to the subgroup gives `v ⊗ χ`. -/
+group: restricting the coefficients to the subgroup gives $`v \otimes \chi`. -/
 @[simp]
 theorem mem_weightSpace {χ : GroupLike R (H ⧸ I.toIdeal)} {v : V} :
     v ∈ I.weightSpace V χ ↔
@@ -112,7 +117,7 @@ theorem map_comul_matrixCoefficient_of_mem_weightSpace
     TensorProduct.map_tmul, LinearMap.id_apply, Comodule.matrixCoefficientLinear_apply] using h
 
 /-- A weight vector of a closed subgroup is detected by the universal point of the subgroup, the
-quotient map `H → H ⧸ I`, even over a nonreduced base ring. -/
+quotient map $`H \to H / I`, even over a nonreduced base ring. -/
 theorem mem_weightSpace_iff_endOfPoint (χ : GroupLike R (H ⧸ I.toIdeal)) (v : V) :
     v ∈ I.weightSpace V χ ↔
       Comodule.endOfPoint V (Ideal.Quotient.mkₐ R I.toIdeal) (1 ⊗ₜ[R] v) = χ.val ⊗ₜ[R] v := by
@@ -124,7 +129,7 @@ theorem mem_weightSpace_iff_endOfPoint (χ : GroupLike R (H ⧸ I.toIdeal)) (v :
     apply (TensorProduct.comm R V (H ⧸ I.toIdeal)).injective
     simpa only [TensorProduct.comm_tmul] using h
 
-/-- A point of the closed subgroup acts on the `χ`-weight space by its value on `χ`. -/
+/-- A point of the closed subgroup acts on the {lean}`χ`-weight space by its value on {lean}`χ`. -/
 theorem endOfPoint_comp_mkₐ_tmul_of_mem_weightSpace {A : Type*} [CommSemiring A] [Algebra R A]
     (f : H ⧸ I.toIdeal →ₐ[R] A) (a : A) {χ : GroupLike R (H ⧸ I.toIdeal)} {v : V}
     (hv : v ∈ I.weightSpace V χ) :
@@ -136,18 +141,18 @@ theorem endOfPoint_comp_mkₐ_tmul_of_mem_weightSpace {A : Type*} [CommSemiring 
     LinearMap.comp_apply, h]
   simp [TensorProduct.smul_tmul']
 
-/-- **Restriction of a character to a closed subgroup.** If `G` acts on `v` through the character
-`c`, then the closed subgroup cut out by `I` acts on `v` through the restriction of `c`, the image
-of `c` in `H ⧸ I`. -/
+/-- *Restriction of a character to a closed subgroup.* If $`G` acts on $`v` through the character
+{lean}`c`, then the closed subgroup cut out by {lean}`I` acts on $`v` through the restriction of
+{lean}`c`, the image of {lean}`c` in $`H / I`. -/
 theorem weightSpace_le_weightSpace_mapGroupLike (I : HopfIdeal R H) (c : GroupLike R H) :
     c.weightSpace (M := V) ≤
       I.weightSpace V ((Bialgebra.Quotient.mkBialgHom I.toIdeal).mapGroupLike c) := by
   intro v hv
   simp [GroupLike.mem_weightSpace.mp hv]
 
-/-- **Normalizing points permute weight spaces.** If a rational point `g` normalizes the closed
-subgroup `N` cut out by `I`, then acting by `g` carries the `χ`-weight space of `N` into the weight
-space of the conjugate character `n ↦ χ (g⁻¹ n g)`. -/
+/-- *Normalizing points permute weight spaces.* If a rational point {lean}`g` normalizes the closed
+subgroup $`N` cut out by {lean}`I`, then acting by {lean}`g` carries the {lean}`χ`-weight space of
+$`N` into the weight space of the conjugate character $`n \mapsto \chi(g^{-1} n g)`. -/
 theorem basePointsRepresentation_mem_weightSpace (g : WithConv (H →ₐ[R] R))
     (hg : I ≤ I.conjugate g⁻¹) {χ : GroupLike R (H ⧸ I.toIdeal)} {v : V}
     (hv : v ∈ I.weightSpace V χ) :
@@ -173,9 +178,9 @@ theorem IsNormal.basePointsRepresentation_mem_iSup_weightSpace (hI : I.IsNormal)
       (basePointsRepresentation_mem_weightSpace g (hI.le_conjugate g⁻¹) hw)
   exact hle hv
 
-/-- **Rational points permute the weight spaces of a normal subgroup.** A rational point `g` maps
-the `χ`-weight space of a normal closed subgroup `N` onto the weight space of the conjugate
-character `n ↦ χ (g⁻¹ n g)`. -/
+/-- *Rational points permute the weight spaces of a normal subgroup.* A rational point {lean}`g`
+maps the {lean}`χ`-weight space of a normal closed subgroup $`N` onto the weight space of the
+conjugate character $`n \mapsto \chi(g^{-1} n g)`. -/
 theorem IsNormal.map_basePointsRepresentation_weightSpace (hI : I.IsNormal)
     (g : WithConv (H →ₐ[R] R)) (χ : GroupLike R (H ⧸ I.toIdeal)) :
     (I.weightSpace V χ).map (Comodule.basePointsRepresentation (H := H) V g) =
@@ -234,9 +239,9 @@ theorem iSupIndep_weightSpace : iSupIndep (I.weightSpace V) :=
 
 variable [IsAlgClosed k] [Algebra.FiniteType k H] [IsReduced H]
 
-/-- **The weight spaces of a normal subgroup span a subrepresentation.** For a normal closed
-subgroup `N` of a reduced affine group of finite type over an algebraically closed field, the sum
-of the weight spaces of `N` in a representation `V` is a subcomodule of `V`. -/
+/-- *The weight spaces of a normal subgroup span a subrepresentation.* For a normal closed
+subgroup $`N` of a reduced affine group of finite type over an algebraically closed field, the sum
+of the weight spaces of $`N` in a representation {lean}`V` is a subcomodule of {lean}`V`. -/
 noncomputable def IsNormal.iSupWeightSpaceSubcomodule {I : HopfIdeal k H} (hI : I.IsNormal) :
     Subcomodule k H V :=
   Subcomodule.ofBasePointsStable (⨆ χ, I.weightSpace V χ) fun g _ hm ↦

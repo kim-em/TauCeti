@@ -9,51 +9,61 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.EnoughInjec
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Invariants.Functor
 public import TauCeti.Algebra.Coalgebra.Comodule.Cohomology.Derived
 public import TauCeti.CategoryTheory.Abelian.RightDerived
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational cohomology of point representations
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, flat as an `R`-module, and let
-`G` be the affine group it represents. A natural point representation `V` of `G` has invariants
-`V^G`, the vectors fixed by every point of `G` with values in every commutative `R`-algebra, and
-`V ↦ V^G` is a left exact functor on the abelian category of point representations. Its right
-derived functors are the rational cohomology groups `Hⁿ(G, V)`.
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, flat as an $`R`-module, and let
+$`G` be the affine group it represents. A natural point representation $`V` of $`G` has invariants
+$`V^G`, the vectors fixed by every point of $`G` with values in every commutative $`R`-algebra, and
+$`V \mapsto V^G` is a left exact functor on the abelian category of point representations. Its right
+derived functors are the rational cohomology groups $`H^n(G, V)`.
 
-This file constructs them on the representation side of the dictionary between representations
-and comodules. The functor of invariants `TauCeti.PointRepresentationCat.invariantsFunctor` is
-defined in `TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Invariants.Functor`. The
-functor `Hⁿ(G, -)` is the Hochschild cohomology of the comodule of a representation, the
-cohomology of the complex `V → V ⊗ H → V ⊗ H ⊗ H → ⋯` of regular cochains. It is identified in
-degree zero with the invariants of the representation, naturally in `V`, and with the `n`-th
-right derived functor of the invariants in every degree. A short exact sequence of
-representations gives a long exact sequence with natural connecting maps, and an invariant vector
-of the quotient lifts to an invariant vector exactly when its connecting image vanishes.
+This file constructs them on the representation side of the dictionary between representations and
+comodules. The functor of invariants {name}`TauCeti.PointRepresentationCat.invariantsFunctor` is
+defined in {module}`TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Invariants.Functor`. The
+functor $`H^n(G, -)` is the Hochschild cohomology of the comodule of a representation, the
+cohomology of the complex $`V \to V \otimes H \to V \otimes H \otimes H \to \cdots` of regular
+cochains. It is identified in degree zero with the invariants of the representation, naturally in
+$`V`, and with the $`n`-th right derived functor of the invariants in every degree. A short exact
+sequence of representations gives a long exact sequence with natural connecting maps, and an
+invariant vector of the quotient lifts to an invariant vector exactly when its connecting image
+vanishes.
 
-Neither the representations nor `H` are assumed finite, and the test algebras of the invariants
+Neither the representations nor $`H` are assumed finite, and the test algebras of the invariants
 include the nonreduced ones.
 
 ## Main declarations
 
-* `TauCeti.PointRepresentationCat.cohomologyFunctor`: the rational cohomology `V ↦ Hⁿ(G, V)`.
-* `TauCeti.PointRepresentationCat.cohomologyFunctorZeroIso`: `H⁰(G, -)` is the functor of
+* {forward}`TauCeti.PointRepresentationCat.cohomologyFunctor`: the rational cohomology
+  $`V \mapsto H^n(G, V)`.
+* {forward}`TauCeti.PointRepresentationCat.cohomologyFunctorZeroIso`: $`H^0(G, -)` is the functor of
   invariants.
-* `TauCeti.PointRepresentationCat.δ`: the connecting map of a short exact sequence, with the
-  exactness statements `mapShortComplex₁_exact`, `mapShortComplex₂_exact` and
-  `mapShortComplex₃_exact` and its naturality `δ_naturality`.
-* `TauCeti.PointRepresentationCat.δ_zero_eq_zero_iff`: an invariant vector lifts to an invariant
-  vector exactly when its connecting image in `H¹` vanishes, and
-  `TauCeti.PointRepresentationCat.shortExact_map_invariantsFunctor`: invariants are exact on a
-  short exact sequence whose first term has no `H¹`.
-* `TauCeti.PointRepresentationCat.rightDerivedInvariantsFunctorIso`: `Hⁿ(G, V)` is the `n`-th
-  right derived functor of the invariants, evaluated at `V`. In every degree it is the comparison
-  of the derived functors of the two functors of invariants followed by the comparison for the
-  comodule of `V` (`TauCeti.PointRepresentationCat.rightDerivedInvariantsFunctorIso_hom`), and
-  `TauCeti.PointRepresentationCat.toRightDerivedZero_app_comp_rightDerivedInvariantsFunctorIso_hom`:
-  in degree zero it is the identification of `H⁰(G, V)` with the invariants.
+* {forward}`TauCeti.PointRepresentationCat.δ`: the connecting map of a short exact sequence, with
+  the exactness statements
+  {forward (full := TauCeti.PointRepresentationCat.mapShortComplex₁_exact)}`mapShortComplex₁_exact`,
+  {forward (full := TauCeti.PointRepresentationCat.mapShortComplex₂_exact)}`mapShortComplex₂_exact`
+  and
+  {forward (full := TauCeti.PointRepresentationCat.mapShortComplex₃_exact)}`mapShortComplex₃_exact`
+  and its naturality {forward (full := TauCeti.PointRepresentationCat.δ_naturality)}`δ_naturality`.
+* {forward}`TauCeti.PointRepresentationCat.δ_zero_eq_zero_iff`: an invariant vector lifts to an
+  invariant vector exactly when its connecting image in $`H^1` vanishes, and
+  {forward}`TauCeti.PointRepresentationCat.shortExact_map_invariantsFunctor`: invariants are exact
+  on a short exact sequence whose first term has no $`H^1`.
+* {forward}`TauCeti.PointRepresentationCat.rightDerivedInvariantsFunctorIso`: $`H^n(G, V)` is the
+  $`n`-th right derived functor of the invariants, evaluated at $`V`. In every degree it is the
+  comparison of the derived functors of the two functors of invariants followed by the comparison
+  for the comodule of $`V`
+  ({forward}`TauCeti.PointRepresentationCat.rightDerivedInvariantsFunctorIso_hom`), and
+  {forward}`TauCeti.PointRepresentationCat.toRightDerivedZero_app_comp_rightDerivedInvariantsFunctorIso_hom`:
+  in degree zero it is the identification of $`H^0(G, V)` with the invariants.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §§2.10, 4.2 and
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §§2.10, 4.2 and
   4.14–4.16.
 -/
 
@@ -69,15 +79,16 @@ variable (R : Type u) [CommRing R] (H : Type v) [CommRing H] [HopfAlgebra R H]
 
 /-! ### Rational cohomology -/
 
-/-- The rational cohomology `V ↦ Hⁿ(G, V)` of the natural point representations of the affine
-group `G` represented by `H`: the Hochschild cohomology of the comodule of `V`, that is the
-cohomology of the complex `V → V ⊗ H → V ⊗ H ⊗ H → ⋯` of regular cochains. -/
+/-- The rational cohomology $`V \mapsto H^n(G, V)` of the natural point representations of the
+affine group $`G` represented by {lean}`H`: the Hochschild cohomology of the comodule of $`V`, that
+is the cohomology of the complex $`V \to V \otimes H \to V \otimes H \otimes H \to \cdots` of
+regular cochains. -/
 noncomputable abbrev cohomologyFunctor (n : ℕ) :
     PointRepresentationCat.{u, v, max v w} R H ⥤ ModuleCat.{max v w} R :=
   toComodule R H ⋙ Comodule.Cohomology.cohomologyFunctor.{u, v, w} R H n
 
-/-- The rational cohomology in degree zero is the functor of invariants: `H⁰(G, V) = V^G`,
-naturally in `V`. -/
+/-- The rational cohomology in degree zero is the functor of invariants: $`H^0(G, V) = V^G`,
+naturally in $`V`. -/
 noncomputable def cohomologyFunctorZeroIso :
     cohomologyFunctor.{u, v, w} R H 0 ≅ invariantsFunctor R H :=
   Functor.isoWhiskerLeft (toComodule R H) (Comodule.Cohomology.cohomologyFunctorZeroIso R H) ≪≫
@@ -114,41 +125,47 @@ variable [Module.Flat R H] {X : ShortComplex (PointRepresentationCat.{u, v, max 
 
 include hX
 
-/-- The connecting map `Hⁱ(G, V₃) ⟶ Hʲ(G, V₁)` attached to a short exact sequence
-`0 ⟶ V₁ ⟶ V₂ ⟶ V₃ ⟶ 0` of point representations, for `i + 1 = j`. -/
+/-- The connecting map $`H^i(G, V_3) \longrightarrow H^j(G, V_1)` attached to a short exact sequence
+$`0 \longrightarrow V_1 \longrightarrow V_2 \longrightarrow V_3 \longrightarrow 0` of point
+representations, for $`i + 1 = j`. -/
 noncomputable abbrev δ (i j : ℕ) (hij : i + 1 = j) :
     (cohomologyFunctor.{u, v, w} R H i).obj X.X₃ ⟶ (cohomologyFunctor.{u, v, w} R H j).obj X.X₁ :=
   Comodule.Cohomology.δ (hX.map_of_exact (toComodule R H)) i j hij
 
-/-- The short complex `Hⁱ(G, V₃) ⟶ Hʲ(G, V₁) ⟶ Hʲ(G, V₂)` attached to a short exact sequence
-`0 ⟶ V₁ ⟶ V₂ ⟶ V₃ ⟶ 0` of point representations, for `i + 1 = j`. -/
+/-- The short complex $`H^i(G, V_3) \longrightarrow H^j(G, V_1) \longrightarrow H^j(G, V_2)`
+attached to a short exact sequence
+$`0 \longrightarrow V_1 \longrightarrow V_2 \longrightarrow V_3 \longrightarrow 0` of point
+representations, for $`i + 1 = j`. -/
 noncomputable abbrev mapShortComplex₁ {i j : ℕ} (hij : i + 1 = j) :
     ShortComplex (ModuleCat.{max v w} R) :=
   Comodule.Cohomology.mapShortComplex₁ (hX.map_of_exact (toComodule R H)) hij
 
 omit [Module.Flat R H] hX in
 variable (X) in
-/-- The short complex `Hⁱ(G, V₁) ⟶ Hⁱ(G, V₂) ⟶ Hⁱ(G, V₃)` attached to a short complex
-`V₁ ⟶ V₂ ⟶ V₃` of point representations. -/
+/-- The short complex $`H^i(G, V_1) \longrightarrow H^i(G, V_2) \longrightarrow H^i(G, V_3)`
+attached to a short complex $`V_1 \longrightarrow V_2 \longrightarrow V_3` of point representations.
+-/
 noncomputable abbrev mapShortComplex₂ (i : ℕ) : ShortComplex (ModuleCat.{max v w} R) :=
   X.map (cohomologyFunctor.{u, v, w} R H i)
 
-/-- The short complex `Hⁱ(G, V₂) ⟶ Hⁱ(G, V₃) ⟶ Hʲ(G, V₁)` attached to a short exact sequence
-`0 ⟶ V₁ ⟶ V₂ ⟶ V₃ ⟶ 0` of point representations, for `i + 1 = j`. -/
+/-- The short complex $`H^i(G, V_2) \longrightarrow H^i(G, V_3) \longrightarrow H^j(G, V_1)`
+attached to a short exact sequence
+$`0 \longrightarrow V_1 \longrightarrow V_2 \longrightarrow V_3 \longrightarrow 0` of point
+representations, for $`i + 1 = j`. -/
 noncomputable abbrev mapShortComplex₃ {i j : ℕ} (hij : i + 1 = j) :
     ShortComplex (ModuleCat.{max v w} R) :=
   Comodule.Cohomology.mapShortComplex₃ (hX.map_of_exact (toComodule R H)) hij
 
-/-- Exactness of `Hⁱ(G, V₃) ⟶ Hʲ(G, V₁) ⟶ Hʲ(G, V₂)`. -/
+/-- Exactness of $`H^i(G, V_3) \longrightarrow H^j(G, V_1) \longrightarrow H^j(G, V_2)`. -/
 theorem mapShortComplex₁_exact {i j : ℕ} (hij : i + 1 = j) :
     (mapShortComplex₁ hX hij).Exact :=
   Comodule.Cohomology.mapShortComplex₁_exact _ hij
 
-/-- Exactness of `Hⁱ(G, V₁) ⟶ Hⁱ(G, V₂) ⟶ Hⁱ(G, V₃)`. -/
+/-- Exactness of $`H^i(G, V_1) \longrightarrow H^i(G, V_2) \longrightarrow H^i(G, V_3)`. -/
 theorem mapShortComplex₂_exact (i : ℕ) : (mapShortComplex₂ X i).Exact :=
   Comodule.Cohomology.mapShortComplex₂_exact (hX.map_of_exact (toComodule R H)) i
 
-/-- Exactness of `Hⁱ(G, V₂) ⟶ Hⁱ(G, V₃) ⟶ Hʲ(G, V₁)`. -/
+/-- Exactness of $`H^i(G, V_2) \longrightarrow H^i(G, V_3) \longrightarrow H^j(G, V_1)`. -/
 theorem mapShortComplex₃_exact {i j : ℕ} (hij : i + 1 = j) :
     (mapShortComplex₃ hX hij).Exact :=
   Comodule.Cohomology.mapShortComplex₃_exact _ hij
@@ -162,8 +179,8 @@ theorem δ_naturality {X₁ X₂ : ShortComplex (PointRepresentationCat.{u, v, m
       (cohomologyFunctor.{u, v, w} R H i).map F.τ₃ ≫ δ hX₂ i j hij :=
   Comodule.Cohomology.δ_naturality _ _ ((toComodule R H).mapShortComplex.map F) i j hij
 
-/-- An invariant vector of `V₃` lifts to an invariant vector of `V₂` exactly when its image under
-the connecting map `H⁰(G, V₃) ⟶ H¹(G, V₁)` vanishes. -/
+/-- An invariant vector of $`V_3` lifts to an invariant vector of $`V_2` exactly when its image
+under the connecting map $`H^0(G, V_3) \longrightarrow H^1(G, V_1)` vanishes. -/
 theorem δ_zero_eq_zero_iff (z : X.X₃.representation.invariants) :
     (δ hX 0 1 rfl).hom (((cohomologyFunctorZeroIso R H).inv.app X.X₃).hom z) = 0 ↔
       ∃ y ∈ X.X₂.representation.invariants, X.g y = z := by
@@ -203,8 +220,9 @@ theorem δ_zero_eq_zero_iff (z : X.X₃.representation.invariants) :
 end LongExactSequence
 
 variable (R H) in
-/-- The functor of invariants is exact on a short exact sequence `0 ⟶ V₁ ⟶ V₂ ⟶ V₃ ⟶ 0` of point
-representations of a flat affine group when `H¹(G, V₁) = 0`. -/
+/-- The functor of invariants is exact on a short exact sequence
+$`0 \longrightarrow V_1 \longrightarrow V_2 \longrightarrow V_3 \longrightarrow 0` of point
+representations of a flat affine group when $`H^1(G, V_1) = 0`. -/
 theorem shortExact_map_invariantsFunctor [Module.Flat R H]
     (S : ShortComplex (PointRepresentationCat.{u, v, max v w} R H)) (hS : S.ShortExact)
     (h₁ : IsZero ((cohomologyFunctor.{u, v, w} R H 1).obj S.X₁)) :
@@ -220,10 +238,10 @@ section Derived
 
 variable (R H) [Module.Flat R H]
 
-/-- **Rational cohomology is the derived functor of invariants.** For a natural point
-representation `V` of a flat affine group `G`, the `n`-th right derived functor of the
-invariants `V ↦ V^G` is the rational cohomology `Hⁿ(G, V)`, the cohomology of the complex of
-regular cochains with values in `V`. -/
+/-- *Rational cohomology is the derived functor of invariants.* For a natural point representation
+{lean}`V` of a flat affine group $`G`, the {lean}`n`-th right derived functor of the invariants
+$`V \mapsto V^G` is the rational cohomology $`H^n(G, V)`, the cohomology of the complex of regular
+cochains with values in {lean}`V`. -/
 noncomputable def rightDerivedInvariantsFunctorIso
     (V : PointRepresentationCat.{u, v, max u v w} R H) (n : ℕ) :
     ((invariantsFunctor R H).rightDerived n).obj V ≅

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.LocallyClosed
 import TauCeti.AlgebraicGeometry.AugmentationPoint.Dense
 
+set_option doc.verso true
+
 /-!
 # Degeneration into the boundary of a projective orbit
 
@@ -25,7 +27,7 @@ Neither connectedness nor smoothness nor reducedness of the group is required.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §7.c, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §7.c, orbits and homogeneous spaces.
 -/
 
 public section

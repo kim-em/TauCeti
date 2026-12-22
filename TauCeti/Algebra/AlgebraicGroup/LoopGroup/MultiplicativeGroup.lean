@@ -9,39 +9,45 @@ public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.CongruenceSubgroup
 import Mathlib.Algebra.DualNumber
 import TauCeti.RingTheory.LaurentSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loops in the multiplicative group
 
-For the multiplicative group `𝔾ₘ`, with coordinate Hopf algebra `k[T, T⁻¹]`, the identification
-`TauCeti.MultiplicativeGroup.pointsMulEquiv` of points with units gives `LG(R) = R⸨t⸩ˣ` and
-`L⁺G(R) = R⟦t⟧ˣ`, and under it the congruence subgroup `K_N(R)` is the group of units of the
-form `1 + t ^ N f` with `f ∈ R⟦t⟧`. For `N ≥ 1` every such series is a unit, so
-`K_N(R) = 1 + t ^ N R⟦t⟧`, while `K_0(R) = R⟦t⟧ˣ`.
+For the multiplicative group $`\mathbb{G}_m`, with coordinate Hopf algebra $`k[T, T^{-1}]`, the
+identification {name}`TauCeti.MultiplicativeGroup.pointsMulEquiv` of points with units gives
+$`LG(R) = R(\!(t)\!)^\times` and $`L^+G(R) = R[\![t]\!]^\times`, and under it the congruence
+subgroup $`K_N(R)` is the group of units of the form $`1 + t^N f` with $`f \in R[\![t]\!]`. For
+$`N \ge 1` every such series is a unit, so $`K_N(R) = 1 + t^N R[\![t]\!]`, while
+$`K_0(R) = R[\![t]\!]^\times`.
 
-Over an integral domain `R` every loop has the form `a t ^ n u` with `a ∈ Rˣ`, `n ∈ ℤ` and
-`u ∈ K_1(R)`, since the leading coefficient of a unit of `R⸨t⸩` is a unit; over a field this is
-the valuation of `R⸨t⸩`. Over a nonreduced ring the description fails. If `ε ≠ 0` is
-nilpotent, `1 + ε t⁻¹` is a unit of `R⸨t⸩`, but it is not `t ^ n` times a unit of `R⟦t⟧` for any
-`n`, that is, not `t ^ n` times a positive loop; for `R = ℚ[ε] ⧸ (ε²)` its inverse is
-`1 - ε t⁻¹`. So the loop group of `𝔾ₘ` is not the
-functor `R ↦ Rˣ × ℤ × K_1(R)`, and it has to be defined on all commutative algebras by its
-points.
+Over an integral domain $`R` every loop has the form $`a t^n u` with $`a \in R^x`,
+$`n \in \mathbb{Z}` and $`u \in K_1(R)`, since the leading coefficient of a unit of $`R(\!(t)\!)` is
+a unit; over a field this is the valuation of $`R(\!(t)\!)`. Over a nonreduced ring the description
+fails. If $`\varepsilon \ne 0` is nilpotent, $`1 + \varepsilon t^{-1}` is a unit of $`R(\!(t)\!)`,
+but it is not $`t^n` times a unit of $`R[\![t]\!]` for any $`n`, that is, not $`t^n` times a
+positive loop; for $`R = \mathbb{Q}[\varepsilon] / (\varepsilon^2)` its inverse is
+$`1 - \varepsilon t^{-1}`. So the loop group of $`\mathbb{G}_m` is not the functor
+$`R \mapsto R^x \times \mathbb{Z} \times K_1(R)`, and it has to be defined on all commutative
+algebras by its points.
 
 ## Main results
 
-* `TauCeti.MultiplicativeGroup.mem_congruenceSubgroup_span_X_pow_iff`: a positive loop of `𝔾ₘ`
-  lies in `K_N(R)` exactly when its unit is `1 + t ^ N f` for some `f ∈ R⟦t⟧`.
-* `TauCeti.MultiplicativeGroup.exists_eq_single_mul_ofPowerSeries`: over an integral domain,
-  every loop of `𝔾ₘ` is `a t ^ n u` with `u ∈ K_1(R)`.
-* `TauCeti.MultiplicativeGroup.exists_pointsMulEquiv_eq_one_add_single_neg_one` and
-  `TauCeti.MultiplicativeGroup.not_exists_eq_single_mul_ofPowerSeries`: for a nonzero nilpotent
-  `ε`, the unit `1 + ε t⁻¹` of `R⸨t⸩` is a loop of `𝔾ₘ` that is not `t ^ n` times a positive
-  loop.
+* {forward}`TauCeti.MultiplicativeGroup.mem_congruenceSubgroup_span_X_pow_iff`: a positive loop of
+  $`\mathbb{G}_m` lies in $`K_N(R)` exactly when its unit is $`1 + t^N f` for some
+  $`f \in R[\![t]\!]`.
+* {forward}`TauCeti.MultiplicativeGroup.exists_eq_single_mul_ofPowerSeries`: over an integral
+  domain, every loop of $`\mathbb{G}_m` is $`a t^n u` with $`u \in K_1(R)`.
+* {forward}`TauCeti.MultiplicativeGroup.exists_pointsMulEquiv_eq_one_add_single_neg_one` and
+  {forward}`TauCeti.MultiplicativeGroup.not_exists_eq_single_mul_ofPowerSeries`: for a nonzero
+  nilpotent $`\varepsilon`, the unit $`1 + \varepsilon t^{-1}` of $`R(\!(t)\!)` is a loop of
+  $`\mathbb{G}_m` that is not $`t^n` times a positive loop.
 
 ## References
 
-* E. Frenkel, *Langlands correspondence for loop groups*, Cambridge Stud. Adv. Math. 103 (2007),
+* E. Frenkel, _Langlands correspondence for loop groups_, Cambridge Stud. Adv. Math. 103 (2007),
   §1.3.1, p. 19.
 -/
 
@@ -73,8 +79,9 @@ noncomputable example (R : CommAlgCat.{w} k) :
 
 variable {R : Type w} [CommRing R] [Algebra k R]
 
-/-- **Congruence subgroups of `𝔾ₘ`.** A positive loop of `𝔾ₘ` lies in `K_N(R)` exactly when the
-unit of `R⟦t⟧` it represents is `1 + t ^ N f` for some `f ∈ R⟦t⟧`. -/
+/-- *Congruence subgroups of $`\mathbb{G}_m`.* A positive loop of $`\mathbb{G}_m` lies in $`K_N(R)`
+exactly when the unit of $`R[\![t]\!]` it represents is $`1 + t^N f` for some $`f \in R[\![t]\!]`.
+-/
 theorem mem_congruenceSubgroup_span_X_pow_iff {N : ℕ} {x : WithConv (k[T;T⁻¹] →ₐ[k] R⟦X⟧)} :
     x ∈ HopfAlgebra.congruenceSubgroup k k[T;T⁻¹] (Ideal.span {(X : R⟦X⟧) ^ N}) ↔
       ∃ f : R⟦X⟧, ((pointsMulEquiv x : R⟦X⟧ˣ) : R⟦X⟧) = 1 + X ^ N * f := by
@@ -82,10 +89,10 @@ theorem mem_congruenceSubgroup_span_X_pow_iff {N : ℕ} {x : WithConv (k[T;T⁻�
   exact ⟨fun ⟨f, hf⟩ ↦ ⟨f, by rw [← hf, add_sub_cancel]⟩,
     fun ⟨f, hf⟩ ↦ ⟨f, by rw [hf, add_sub_cancel_left]⟩⟩
 
-/-- **Loops of `𝔾ₘ` over an integral domain.** Over an integral domain `R`, every loop of `𝔾ₘ` is
-`a t ^ n u` for a unit `a` of `R`, an integer `n` and a positive loop `u ∈ K_1(R)`: the unit `x`
-of `R⸨t⸩` it represents is `a t ^ n u` with `n` the order of `x` and `a` its leading
-coefficient, which is a unit. -/
+/-- *Loops of $`\mathbb{G}_m` over an integral domain.* Over an integral domain {lean}`R`, every
+loop of $`\mathbb{G}_m` is $`a t^n u` for a unit $`a` of {lean}`R`, an integer $`n` and a positive
+loop $`u \in K_1(R)`: the unit $`x` of $`R(\!(t)\!)` it represents is $`a t^n u` with $`n` the order
+of $`x` and $`a` its leading coefficient, which is a unit. -/
 theorem exists_eq_single_mul_ofPowerSeries [IsDomain R]
     (g : WithConv (k[T;T⁻¹] →ₐ[k] LaurentSeries R)) :
     ∃ (a : Rˣ) (n : ℤ) (u : WithConv (k[T;T⁻¹] →ₐ[k] R⟦X⟧)),
@@ -112,7 +119,8 @@ theorem exists_eq_single_mul_ofPowerSeries [IsDomain R]
       ← mul_assoc, single_mul_single, add_zero, Units.mul_inv]
 
 variable (k) in
-/-- For nilpotent `ε`, the Laurent series `1 + ε t⁻¹` is a unit of `R⸨t⸩`, hence a loop of `𝔾ₘ`. -/
+/-- For nilpotent {lean}`ε`, the Laurent series $`1 + \varepsilon t^{-1}` is a unit of
+$`R(\!(t)\!)`, hence a loop of $`\mathbb{G}_m`. -/
 theorem exists_pointsMulEquiv_eq_one_add_single_neg_one {ε : R} (hε : IsNilpotent ε) :
     ∃ g : WithConv (k[T;T⁻¹] →ₐ[k] LaurentSeries R),
       ((pointsMulEquiv g : (LaurentSeries R)ˣ) : LaurentSeries R) = 1 + single (-1) ε := by
@@ -121,9 +129,9 @@ theorem exists_pointsMulEquiv_eq_one_add_single_neg_one {ε : R} (hε : IsNilpot
     IsNilpotent.isUnit_one_add ⟨m, by rw [single_pow, hm, single_eq_zero]⟩
   exact ⟨pointsMulEquiv.symm hu.unit, by rw [MulEquiv.apply_symm_apply, IsUnit.unit_spec]⟩
 
-/-- **The valuation description fails over nonreduced rings.** For a nonzero nilpotent `ε`, the
-loop `1 + ε t⁻¹` of `𝔾ₘ` is not `t ^ n` times a positive loop for any integer `n`; in particular
-it is not `a t ^ n u` with `a ∈ Rˣ` and `u ∈ K_1(R)`. -/
+/-- *The valuation description fails over nonreduced rings.* For a nonzero nilpotent {lean}`ε`, the
+loop $`1 + \varepsilon t^{-1}` of $`\mathbb{G}_m` is not $`t^n` times a positive loop for any
+integer $`n`; in particular it is not $`a t^n u` with $`a \in R^x` and $`u \in K_1(R)`. -/
 theorem not_exists_eq_single_mul_ofPowerSeries {ε : R} (hε₀ : ε ≠ 0) (hε : IsNilpotent ε)
     {g : WithConv (k[T;T⁻¹] →ₐ[k] LaurentSeries R)}
     (hg : ((pointsMulEquiv g : (LaurentSeries R)ˣ) : LaurentSeries R) = 1 + single (-1) ε) :

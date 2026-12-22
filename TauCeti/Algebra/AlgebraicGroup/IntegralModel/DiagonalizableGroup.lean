@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.IntegralModel.Points
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral points of a diagonalizable group
 
-For a commutative group `G` and an algebra map `O → K`, the `K`-points of the base change
-`K ⊗[O] O[G]` of the diagonalizable group `D(G)` are the characters `G →* Kˣ`
-(`TauCeti.DiagonalizableGroup.baseChangePointsMulEquiv`). This file identifies the integral points
-among them: they are the characters that factor through `Oˣ → Kˣ`.
+For a commutative group $`G` and an algebra map $`O \to K`, the $`K`-points of the base change
+$`K \otimes_{O} O[G]` of the diagonalizable group $`D(G)` are the characters monoid homomorphisms
+from $`G` to $`K^\times` ({name}`TauCeti.DiagonalizableGroup.baseChangePointsMulEquiv`). This file
+identifies the integral points among them: they are the characters that factor through
+$`O^x \to K^x`.
 
 ## Main declarations
 
-* `TauCeti.IntegralModel.mem_integralPoints_monoidAlgebra_iff`: an integral point of the group
-  algebra `O[G]` is a point whose character factors through `Oˣ → Kˣ`.
+* {forward}`TauCeti.IntegralModel.mem_integralPoints_monoidAlgebra_iff`: an integral point of the
+  group algebra $`O[G]` is a point whose character factors through $`O^x \to K^x`.
 -/
 
 public section
@@ -31,8 +35,8 @@ namespace TauCeti.IntegralModel
 
 variable {O K : Type*} [CommSemiring O] [CommSemiring K] [Algebra O K] {G : Type*} [CommGroup G]
 
-/-- **Integral points of a diagonalizable group.** A point of `K ⊗[O] O[G]` over `K` is integral
-exactly when its character `G →* Kˣ` factors through `Oˣ → Kˣ`. -/
+/-- *Integral points of a diagonalizable group.* A point of $`K \otimes_{O} O[G]` over {lean}`K` is
+integral exactly when its character {lean}`G →* Kˣ` factors through $`O^x \to K^x`. -/
 theorem mem_integralPoints_monoidAlgebra_iff (φ : WithConv (K ⊗[O] MonoidAlgebra O G →ₐ[K] K)) :
     φ ∈ integralPoints O K (MonoidAlgebra O G) ↔
       ∃ χ : G →* Oˣ, (Units.map (algebraMap O K : O →* K)).comp χ =

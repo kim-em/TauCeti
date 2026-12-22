@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Parabolic.ProjectiveOrbit
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Projectivity
 
+set_option doc.verso true
+
 /-!
 # Projective quotients and parabolic subgroups
 
@@ -18,8 +20,8 @@ the native fppf quotient, and make no reductivity assumption on the ambient grou
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 17.16.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §21.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 17.16.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §21.3.
 -/
 
 public section

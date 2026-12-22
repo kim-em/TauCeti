@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.Invariants
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Fixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of a normal subgroup with linearly reductive quotient
 
-Let `I` be a normal Hopf ideal of a reduced finite-type commutative Hopf algebra `H` over an
+Let $`I` be a normal Hopf ideal of a reduced finite-type commutative Hopf algebra $`H` over an
 algebraically closed field. If the quotient Hopf algebra is linearly reductive, taking the
-scheme-theoretic invariants `HopfIdeal.IsNormal.weightSpaceOneSubcomodule` preserves surjections of
-`H`-comodules.
+scheme-theoretic invariants
+{name (full := TauCeti.HopfIdeal.IsNormal.weightSpaceOneSubcomodule)}`HopfIdeal.IsNormal.weightSpaceOneSubcomodule`
+preserves surjections of $`H`-comodules.
 
 ## Main declaration
 
-* `TauCeti.HopfIdeal.IsNormal.exists_surjective_hom_weightSpaceOneSubcomodule`: a surjection of
-  comodules restricts to a surjection of the invariants of a normal subgroup with linearly
-  reductive quotient.
+* {forward}`TauCeti.HopfIdeal.IsNormal.exists_surjective_hom_weightSpaceOneSubcomodule`: a
+  surjection of comodules restricts to a surjection of the invariants of a normal subgroup with
+  linearly reductive quotient.
 -/
 
 public section

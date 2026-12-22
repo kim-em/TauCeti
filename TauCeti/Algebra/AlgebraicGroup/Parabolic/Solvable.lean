@@ -11,22 +11,24 @@ import TauCeti.Algebra.AlgebraicGroup.Borel.Radical
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Characteristic
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Proper homogeneous quotients of solvable groups
 
-When the solvable radical of a reduced finite-type affine group `G` over an algebraically
-closed field is the whole group, `G` is its own unique Borel subgroup and its only parabolic
-subgroup. Consequently a homogeneous quotient of `G` is proper exactly when it is the
+When the solvable radical of a reduced finite-type affine group $`G` over an algebraically
+closed field is the whole group, $`G` is its own unique Borel subgroup and its only parabolic
+subgroup. Consequently a homogeneous quotient of $`G` is proper exactly when it is the
 quotient by the whole group. This applies in particular to tori.
 
 The properness characterization for arbitrary reduced ambient groups is in
-`Parabolic.ProjectiveOrbit`.
+{module}`TauCeti.Algebra.AlgebraicGroup.Parabolic.ProjectiveOrbit`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Corollary 11.2.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 17.16.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §21.3.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Corollary 11.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 17.16.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §21.3.
 -/
 
 public section
@@ -43,7 +45,7 @@ section Parabolic
 
 variable {k : Type u} [Field k] {G : FiniteTypeCommHopfAlgCat.{u, u} k} {I : HopfIdeal k G}
 
-/-- **A connected solvable group is its only parabolic subgroup.** If the solvable radical is the
+/-- *A connected solvable group is its only parabolic subgroup.* If the solvable radical is the
 whole group, that is, if the group is smooth, geometrically connected and geometrically solvable,
 then over an algebraically closed field the whole group, cut out by the zero Hopf ideal, is its
 only parabolic subgroup. -/
@@ -66,10 +68,10 @@ section Proper
 variable {k : Type u} [Field k] [IsAlgClosed k] {G : FiniteTypeCommHopfAlgCat.{u, u} k}
   {M : Type u} [AddCommGroup M] [Module k M] [Comodule k G M] [Module.Finite k M]
 
-/-- **The only proper homogeneous quotient of a connected solvable group is the point.** If the
+/-- *The only proper homogeneous quotient of a connected solvable group is the point.* If the
 solvable radical of an affine group of finite type over an algebraically closed field is the whole
-group, a projective orbit scheme representing `G/H` is proper over the base field exactly when the
-closed subgroup `H` cut out by `I` is the whole group. No smoothness of `H` is needed. -/
+group, a projective orbit scheme representing $`G/H` is proper over the base field exactly when the
+closed subgroup $`H` cut out by {lean}`I` is the whole group. No smoothness of $`H` is needed. -/
 theorem isProper_projectiveOrbitToSpec_iff_eq_bot_of_solvableRadicalDefiningIdeal_eq_bot
     (hG : FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal G = ⊥) (I : HopfIdeal k G)
     {m : M} {hm : Module.IsUnimodular k m}

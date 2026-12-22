@@ -9,41 +9,47 @@ public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Cat
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Morphism
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point-representation--comodule equivalence
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`. A point representation of the
-affine group represented by `H` is a natural action of every group of algebra-valued points on the
-corresponding scalar extension of a fixed `R`-module. The objects and their value-algebra category
-live in the maximum universe of `R`, `H`, and their shared underlying-module universe.
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`. A point representation of the
+affine group represented by $`H` is a natural action of every group of algebra-valued points on the
+corresponding scalar extension of a fixed $`R`-module. The objects and their value-algebra category
+live in the maximum universe of $`R`, $`H`, and their shared underlying-module universe.
 
 The fixed-module representation--comodule correspondence and its morphism criterion identify this
-category with the category of right `H`-comodules. Thus the functor-of-points and coordinate-Hopf-
+category with the category of right $`H`-comodules. Thus the functor-of-points and coordinate-Hopf-
 algebra descriptions agree not only on objects, but also on morphisms.
 
 ## Main declarations
 
-* `TauCeti.PointRepresentationCat.instComodule` and
-  `TauCeti.PointRepresentationCat.Hom.toComoduleHom`: the comodule structure on a point
+* {forward}`TauCeti.PointRepresentationCat.instComodule` and
+  {forward}`TauCeti.PointRepresentationCat.Hom.toComoduleHom`: the comodule structure on a point
   representation and the comodule morphism of an equivariant map.
-* `TauCeti.PointRepresentationCat.toComodule`: the functor recovering the associated comodule.
-* `TauCeti.pointRepresentationCategoryEquivalence`: the equivalence between point
+* {forward}`TauCeti.PointRepresentationCat.toComodule`: the functor recovering the associated
+  comodule.
+* {forward}`TauCeti.pointRepresentationCategoryEquivalence`: the equivalence between point
   representations and right comodules.
-* `TauCeti.FGPointRepresentationCat`: the finite-generation restriction, equivalent to
-  `FGComoduleCat` and hence the finite-dimensional representation category over a field.
-* `TauCeti.FGPointRepresentationCat.toComodule`: the finite-generation restriction of the
+* {forward}`TauCeti.FGPointRepresentationCat`: the finite-generation restriction, equivalent to
+  {forward_lean (ns := TauCeti.PointRepresentationCat.Hom)}`FGComoduleCat` and hence the
+  finite-dimensional representation category over a field.
+* {forward}`TauCeti.FGPointRepresentationCat.toComodule`: the finite-generation restriction of the
   comodule functor.
-* `TauCeti.fgPointRepresentationCategoryEquivalence`: the equivalence between finitely generated
-  point representations and finitely generated comodules.
+* {forward}`TauCeti.fgPointRepresentationCategoryEquivalence`: the equivalence between finitely
+  generated point representations and finitely generated comodules.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter VIII, §§2, 4, and 6.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4(a), Remark 4.1.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter VIII, §§2, 4, and 6.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4(a), Remark 4.1.
 
 This supplies the categorical form of the representation--comodule dictionary; its monoidal and
-rigid refinements are in `TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Monoidal`.
+rigid refinements are in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Monoidal`.
 -/
 
 public section
@@ -173,7 +179,8 @@ theorem ofComodule_action_val (M : ComoduleCat.{u, v, w} R H)
   heq_of_eq <| HopfAlgebra.PointRepresentation.ofComodule_action_val_eq_endOfPoint
     (inferInstance : Comodule R H M) A x
 
-/-- Recovering the comodule associated to `ofComodule` returns the original bundled comodule. -/
+/-- Recovering the comodule associated to {name}`ofComodule` returns the original bundled comodule.
+-/
 @[simp]
 theorem toComodule_obj_ofComodule (M : ComoduleCat.{u, v, w} R H) :
     (toComodule R H).obj (ofComodule R H M) = M := by
@@ -215,7 +222,7 @@ theorem pointRepresentationCategoryEquivalence_functor :
   rw [pointRepresentationCategoryEquivalence, Functor.asEquivalence_functor]
 
 /-- The inverse equivalence sends a comodule to its associated point representation, up to the
-canonical isomorphism selected by `Functor.inv`. -/
+canonical isomorphism selected by {name}`Functor.inv`. -/
 noncomputable def pointRepresentationCategoryEquivalence.inverseObjIsoOfComodule
     (M : ComoduleCat.{u, v, w} R H) :
     (pointRepresentationCategoryEquivalence R H).inverse.obj M ≅
@@ -252,7 +259,7 @@ theorem PointRepresentationCat.toComodule_obj_isFG_iff
   Iff.rfl
 
 /-- The category of finitely generated natural point representations. Over a field, this is the
-category of finite-dimensional representations of the affine group represented by `H`. -/
+category of finite-dimensional representations of the affine group represented by {lean}`H`. -/
 abbrev FGPointRepresentationCat :=
   (PointRepresentationCat.isFG (R := R) (H := H)).FullSubcategory
 
@@ -308,7 +315,7 @@ abbrev incl :
   (PointRepresentationCat.isFG (R := R) (H := H)).ι
 
 /-- Recover the finitely generated comodule underlying a finitely generated point
-representation. This is the forward functor of `fgPointRepresentationCategoryEquivalence`. -/
+representation. This is the forward functor of {name}`fgPointRepresentationCategoryEquivalence`. -/
 noncomputable abbrev toComodule :
     FGPointRepresentationCat.{u, v, w} R H ⥤ FGComoduleCat.{u, v, w} R H :=
   (fgPointRepresentationCategoryEquivalence R H).functor

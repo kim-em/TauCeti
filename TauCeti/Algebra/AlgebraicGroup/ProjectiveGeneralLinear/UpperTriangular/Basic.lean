@@ -10,24 +10,27 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Basic
 public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.DiagonalTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.RootSubgroup.Basic
 
+set_option doc.verso true
+
 /-!
-# The upper-triangular closed subgroup of `PGLₙ`
+# The upper-triangular closed subgroup of $`\operatorname{PGL}_n`
 
-Over a field, take the closed image of the upper-triangular subgroup of `GLₙ` under
-conjugation on the matrix algebra. Its coordinate algebra is the quotient of `O(PGLₙ)`
-by the kernel of restriction to the general-linear upper-triangular group. The positive
-root maps and the normalized diagonal torus factor through this quotient. These are
-scheme-theoretic factorizations, valid on all value algebras, including nonreduced ones.
+Over a field, take the closed image of the upper-triangular subgroup of $`\operatorname{GL}_n` under
+conjugation on the matrix algebra. Its coordinate algebra is the quotient of
+$`O(\operatorname{PGL}_n)` by the kernel of restriction to the general-linear upper-triangular
+group. The positive root maps and the normalized diagonal torus factor through this quotient. These
+are scheme-theoretic factorizations, valid on all value algebras, including nonreduced ones.
 
-This constructs the closed subgroup used for the standard Borel of the adjoint group;
-Borel maximality is a separate assertion. The construction uses
-`ProjectiveGeneralLinear.conjugationMap` and the quotient-by-kernel factorization
-`CommHopfAlgCat.image`.
+This constructs the closed subgroup used for the standard Borel of the adjoint group; Borel
+maximality is a separate assertion. The construction uses
+{name (full := TauCeti.ProjectiveGeneralLinear.conjugationMap)}`ProjectiveGeneralLinear.conjugationMap`
+and the quotient-by-kernel factorization
+{name (full := TauCeti.CommHopfAlgCat.image)}`CommHopfAlgCat.image`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 17 and 21.
-* A. Borel, *Linear Algebraic Groups*, second edition, Section 11.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 17 and 21.
+* A. Borel, _Linear Algebraic Groups_, second edition, Section 11.
 -/
 
 public section
@@ -123,7 +126,7 @@ abbrev coordinateMap : ProjectiveGeneralLinear.coordinateHopfAlgebra n k ⟶
     coordinateHopfAlgebra k n :=
   CommHopfAlgCat.mkQuotient _ (definingHopfIdeal k n)
 
-/-- The coordinate morphism `O(PBₙ) → O(Bₙ)` of the quotient map from the general-linear
+/-- The coordinate morphism $`O(PB_n) \to O(B_n)` of the quotient map from the general-linear
 upper-triangular group onto its projective image. -/
 abbrev conjugationMap : coordinateHopfAlgebra k n ⟶
     GeneralLinear.UpperTriangular.coordinateHopfAlgebra k n :=
@@ -138,7 +141,8 @@ theorem coordinateMap_comp_conjugationMap :
 
 variable {n} {i j : Fin n}
 
-/-- The defining ideal is killed by every positive elementary root map of `PGLₙ`. -/
+/-- The defining ideal is killed by every positive elementary root map of $`\operatorname{PGL}_n`.
+-/
 theorem definingHopfIdeal_le_ker_rootSubgroupCoordinateMap (hij : i < j) :
     (definingHopfIdeal k n).toIdeal ≤
       RingHom.ker
@@ -183,7 +187,7 @@ theorem conjugationMap_comp_rootSubgroupCoordinateMap (hij : i < j) :
     coordinateMap_comp_rootSubgroupCoordinateMap,
     ProjectiveGeneralLinear.rootSubgroupCoordinateMap_def]
 
-/-- The defining ideal is killed by the normalized diagonal torus of `PGL_{r+1}`. -/
+/-- The defining ideal is killed by the normalized diagonal torus of $`\operatorname{PGL}_{r+1}`. -/
 theorem definingHopfIdeal_le_ker_diagonalTorusCoordinateMap (r : ℕ) :
     (definingHopfIdeal k (r + 1)).toIdeal ≤
       RingHom.ker
@@ -192,7 +196,7 @@ theorem definingHopfIdeal_le_ker_diagonalTorusCoordinateMap (r : ℕ) :
   exact ProjectiveGeneralLinear.comap_upperTriangularIdeal_le_ker_diagonalTorusCoordinateMap
     r k ((mem_definingHopfIdeal k (r + 1) x).mp hx)
 
-/-- The coordinate morphism `O(PB_{r+1}) → O(T)` of the inclusion of the normalized
+/-- The coordinate morphism $`O(PB_{r+1}) \to O(T)` of the inclusion of the normalized
 diagonal torus into the projective upper-triangular group. -/
 def diagonalTorusCoordinateMap (r : ℕ) :
     coordinateHopfAlgebra k (r + 1) ⟶

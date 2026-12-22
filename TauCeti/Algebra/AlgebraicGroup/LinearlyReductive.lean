@@ -11,6 +11,9 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Ascent.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearly reductive commutative Hopf algebras
@@ -29,21 +32,21 @@ equivalent in characteristic zero.
 
 ## Main declarations
 
-* `TauCeti.linearlyReductiveCommHopfAlgProperty`: linear reductivity as an object property.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty_monoidAlgebra`: every commutative group algebra
-  has the property.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty_baseChange_iff`: the property is preserved
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty`: linear reductivity as an object property.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty_monoidAlgebra`: every commutative group
+  algebra has the property.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty_baseChange_iff`: the property is preserved
   and reflected by every field extension.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.of_injective`: the property descends along
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.of_injective`: the property descends along
   injective coordinate morphisms.
-* `TauCeti.LinearlyReductiveCommHopfAlgCat`: the corresponding full subcategory.
+* {forward}`TauCeti.LinearlyReductiveCommHopfAlgCat`: the corresponding full subcategory.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 3.2.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12.
 
-The organization follows `TauCeti/Algebra/AlgebraicGroup/Unipotent/Basic.lean`.
+The organization follows {module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic`.
 -/
 
 public section
@@ -87,8 +90,8 @@ theorem linearlyReductiveCommHopfAlgProperty_monoidAlgebra
   (linearlyReductiveCommHopfAlgProperty_iff k _).2
     (Coalgebra.isLinearlyReductive_monoidAlgebra k G)
 
-/-- **Linear reductivity descends along field extensions.** A commutative Hopf algebra over `k`
-is linearly reductive as soon as its scalar extension to some extension field `K` is. -/
+/-- *Linear reductivity descends along field extensions.* A commutative Hopf algebra over {lean}`k`
+is linearly reductive as soon as its scalar extension to some extension field {lean}`K` is. -/
 theorem linearlyReductiveCommHopfAlgProperty.of_baseChange {k : Type u} [Field k]
     (K : Type w) [Field K] [Algebra k K] {H : CommHopfAlgCat.{v} k}
     (hH : linearlyReductiveCommHopfAlgProperty K (CommHopfAlgCat.baseChange (K := K) H)) :
@@ -97,7 +100,7 @@ theorem linearlyReductiveCommHopfAlgProperty.of_baseChange {k : Type u} [Field k
     (Coalgebra.IsLinearlyReductive.of_baseChange K
       ((linearlyReductiveCommHopfAlgProperty_iff K _).1 hH))
 
-/-- **Linear reductivity ascends along field extensions.** Every finite-dimensional
+/-- *Linear reductivity ascends along field extensions.* Every finite-dimensional
 rational representation after extension of the ground field is completely reducible. -/
 theorem linearlyReductiveCommHopfAlgProperty.baseChange {k : Type u} [Field k]
     (K : Type w) [Field K] [Algebra k K] {H : CommHopfAlgCat.{v} k}

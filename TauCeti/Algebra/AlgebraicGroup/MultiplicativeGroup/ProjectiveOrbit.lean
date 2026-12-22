@@ -10,19 +10,21 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Natu
 import TauCeti.Algebra.Polynomial.Laurent.Power
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+
 /-!
 # Projective orbits under power restriction of the multiplicative group
 
-Restricting a representation of the multiplicative group along `t ↦ tⁿ`, for `n > 0`,
+Restricting a representation of the multiplicative group along $`t \mapsto t^n`, for $`n > 0`,
 preserves the full images of its projective orbit morphisms over any commutative base ring.
 The power morphism is surjective on spectra by integrality and lying over; surjectivity
 on rational points is neither assumed nor needed. Restriction uses the existing
-`Comodule.Corestrict` construction.
+{name (full := TauCeti.Comodule.Corestrict)}`Comodule.Corestrict` construction.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f and §12.c.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §§1.8 and 6.7.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f and §12.c.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §§1.8 and 6.7.
 -/
 
 public section

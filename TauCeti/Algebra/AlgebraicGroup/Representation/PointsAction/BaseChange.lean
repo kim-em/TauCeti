@@ -8,25 +8,32 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import TauCeti.Algebra.AlgebraicGroup.BaseChange.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point actions after base change
 
-Along any scalar tower `k → K → R`, the `R`-valued action of a base-changed point on `K ⊗[k] M`
-conjugates across `cancelBaseChange` to the original `R`-valued point action on `M`. Consequently,
-nilpotence after subtracting the identity is invariant under base change of points, and for `R = K`
-the base-valued action on `K ⊗[k] M` agrees directly with `endOfPoint M`.
+Along any scalar tower $`k \to K \to R`, the $`R`-valued action of a base-changed point on
+$`K \otimes_{k} M` conjugates across
+{name (full := TensorProduct.AlgebraTensorModule.cancelBaseChange)}`cancelBaseChange` to the
+original $`R`-valued point action on $`M`. Consequently, nilpotence after subtracting the identity
+is invariant under base change of points, and for $`R = K` the base-valued action on
+$`K \otimes_{k} M` agrees directly with $`\operatorname{endOfPoint}(M)`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.cancelBaseChange_conjRingEquiv_endOfPoint_liftEquiv`: conjugating the
-  scalar-extended action of a lifted point across `cancelBaseChange` recovers `endOfPoint M`;
-  `TauCeti.Comodule.cancelBaseChange_endOfPoint_liftEquiv` is its pointwise form.
-* `TauCeti.Comodule.isNilpotent_endOfPoint_liftEquiv_sub_one_iff` and
-  `TauCeti.Comodule.isNilpotent_endOfPoint_baseChangePointsMulEquiv_sub_one_iff`: nilpotence of a
-  point action minus the identity is invariant under base change of points.
-* `TauCeti.Comodule.basePointsRepresentation_baseChangePointsMulEquiv`: for `R = K`, the
-  base-valued action on `K ⊗[k] M` agrees with `endOfPoint M`.
+* {forward}`TauCeti.Comodule.cancelBaseChange_conjRingEquiv_endOfPoint_liftEquiv`: conjugating the
+  scalar-extended action of a lifted point across
+  {name (full := TensorProduct.AlgebraTensorModule.cancelBaseChange)}`cancelBaseChange` recovers
+  $`\operatorname{endOfPoint}(M)`; {forward}`TauCeti.Comodule.cancelBaseChange_endOfPoint_liftEquiv`
+  is its pointwise form.
+* {forward}`TauCeti.Comodule.isNilpotent_endOfPoint_liftEquiv_sub_one_iff` and
+  {forward}`TauCeti.Comodule.isNilpotent_endOfPoint_baseChangePointsMulEquiv_sub_one_iff`:
+  nilpotence of a point action minus the identity is invariant under base change of points.
+* {forward}`TauCeti.Comodule.basePointsRepresentation_baseChangePointsMulEquiv`: for $`R = K`, the
+  base-valued action on $`K \otimes_{k} M` agrees with $`\operatorname{endOfPoint}(M)`.
 -/
 
 public section
@@ -44,9 +51,10 @@ variable {k : Type u} {H : Type v} {M : Type w} {K : Type x}
 variable [CommSemiring k] [Semiring H] [Algebra k H] [Coalgebra k H] [CommSemiring K] [Algebra k K]
 variable [AddCommMonoid M] [Module k M] [Comodule k H M]
 
-/-- Under the base-change adjunction `AlgHom.liftEquiv` along `k → K → R`, the scalar-extended
-action of the lifted point on `K ⊗[k] M` conjugates across `cancelBaseChange` to the original
-point's action on `M`. -/
+/-- Under the base-change adjunction {name}`AlgHom.liftEquiv` along $`k \to K \to R`, the
+scalar-extended action of the lifted point on $`K \otimes_{k} M` conjugates across
+{name (full := TensorProduct.AlgebraTensorModule.cancelBaseChange)}`cancelBaseChange` to the
+original point's action on {lean}`M`. -/
 @[simp]
 theorem cancelBaseChange_conjRingEquiv_endOfPoint_liftEquiv
     {R : Type y} [CommSemiring R] [Algebra k R] [Algebra K R] [IsScalarTower k K R]
@@ -65,9 +73,9 @@ theorem cancelBaseChange_conjRingEquiv_endOfPoint_liftEquiv
   | add a b ha hb => simp_all only [TensorProduct.tmul_add, map_add, smul_add]
   | tmul n h => simp [TensorProduct.smul_tmul', smul_eq_mul]
 
-/-- Pointwise form of `cancelBaseChange_conjRingEquiv_endOfPoint_liftEquiv`: cancelling the base
-change after the scalar-extended action of the lifted point on `K ⊗[k] M` is the original point's
-action on `M` after cancelling the base change. -/
+/-- Pointwise form of {name}`cancelBaseChange_conjRingEquiv_endOfPoint_liftEquiv`: cancelling the
+base change after the scalar-extended action of the lifted point on $`K \otimes_{k} M` is the
+original point's action on {lean}`M` after cancelling the base change. -/
 @[simp]
 theorem cancelBaseChange_endOfPoint_liftEquiv
     {R : Type y} [CommSemiring R] [Algebra k R] [Algebra K R] [IsScalarTower k K R]
@@ -81,9 +89,9 @@ theorem cancelBaseChange_endOfPoint_liftEquiv
     (TensorProduct.AlgebraTensorModule.cancelBaseChange k K R R M y)
   rwa [LinearEquiv.conjRingEquiv_apply_apply, LinearEquiv.symm_apply_apply] at h
 
-/-- Under `AlgHom.liftEquiv` along `k → K → R`, subtracting the identity from the scalar-extended
-action on `K ⊗[k] M` is nilpotent if and only if subtracting the identity from the original action
-on `M` is nilpotent. -/
+/-- Under {name}`AlgHom.liftEquiv` along $`k \to K \to R`, subtracting the identity from the
+scalar-extended action on $`K \otimes_{k} M` is nilpotent if and only if subtracting the identity
+from the original action on {lean}`M` is nilpotent. -/
 @[simp]
 theorem isNilpotent_endOfPoint_liftEquiv_sub_one_iff
     {R : Type y} [CommRing R] [Algebra k R] [Algebra K R] [IsScalarTower k K R]
@@ -106,9 +114,9 @@ variable [AddCommMonoid M] [Module k M] [Comodule k H M]
 
 -- Not `@[simp]`: `AlgHom.baseChangePointsMulEquiv_apply_ofConv` simplifies the left-hand side to
 -- `isNilpotent_endOfPoint_liftEquiv_sub_one_iff`; kept for direct rewriting on `WithConv` points.
-/-- Under `AlgHom.baseChangePointsMulEquiv` along `k → K → R`, subtracting the identity from the
-scalar-extended action on `K ⊗[k] M` is nilpotent if and only if subtracting the identity from the
-original action on `M` is nilpotent. -/
+/-- Under {name}`AlgHom.baseChangePointsMulEquiv` along $`k \to K \to R`, subtracting the identity
+from the scalar-extended action on $`K \otimes_{k} M` is nilpotent if and only if subtracting the
+identity from the original action on {lean}`M` is nilpotent. -/
 theorem isNilpotent_endOfPoint_baseChangePointsMulEquiv_sub_one_iff
     {R : Type y} [CommRing R] [Algebra k R] [Algebra K R] [IsScalarTower k K R]
     (g : WithConv (H →ₐ[k] R)) :

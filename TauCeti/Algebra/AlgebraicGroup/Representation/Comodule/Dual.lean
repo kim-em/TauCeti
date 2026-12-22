@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Differential
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Antipode
 public import TauCeti.Algebra.Coalgebra.Comodule.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual comodules and point representations
@@ -19,28 +22,28 @@ representation--comodule dictionary. The point action on the dual is adjoint to 
 action at the inverse point, and acting by the same point on both inputs preserves evaluation.
 
 The underlying action-level results hold at semiring generality in
-`TauCeti.Algebra.Coalgebra.Comodule.Evaluation`; the corollaries here use the dictionary's current
-commutative-ring and commutative-Hopf-algebra interface.
+{module}`TauCeti.Algebra.Coalgebra.Comodule.Evaluation`; the corollaries here use the dictionary's
+current commutative-ring and commutative-Hopf-algebra interface.
 
 Infinitesimally, a tangent vector at the identity acts on the dual comodule by the negative
-transpose of its action on the comodule (`TauCeti.Comodule.differential_dual_apply`): the
-differential of inversion at the identity is `-1`.
+transpose of its action on the comodule ({forward}`TauCeti.Comodule.differential_dual_apply`): the
+differential of inversion at the identity is $`-1`.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.PointRepresentation.ofComodule_dual_action_evaluation_tmul`: evaluation of
-  a dual-action generator.
-* `TauCeti.HopfAlgebra.PointRepresentation.ofComodule_dual_action_evaluation`: adjointness in the
-  fixed-object dictionary.
-* `TauCeti.HopfAlgebra.PointRepresentation.ofComodule_dual_action_evaluation_invariant`:
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.ofComodule_dual_action_evaluation_tmul`:
+  evaluation of a dual-action generator.
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.ofComodule_dual_action_evaluation`: adjointness
+  in the fixed-object dictionary.
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.ofComodule_dual_action_evaluation_invariant`:
   same-point invariance of evaluation.
-* `TauCeti.Comodule.differential_dual_apply`: the differentiated dual representation.
+* {forward}`TauCeti.Comodule.differential_dual_apply`: the differentiated dual representation.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4(a) and the contragredient formula on
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4(a) and the contragredient formula on
   p. 471.
-* J. E. Humphreys, *Linear Algebraic Groups*, p. 60.
+* J. E. Humphreys, _Linear Algebraic Groups_, p. 60.
 -/
 
 public section
@@ -64,8 +67,9 @@ attribute [local instance] Comodule.dual
 /-- For the point action supplied by the representation--comodule dictionary, evaluation of a
 dual-action generator is inverse-point evaluation of the original matrix coefficient.
 
-This is not a simp lemma because `ofComodule_dual_action_evaluation` and `map_inv` simplify its
-left-hand side first, so the simp-normal-form linter rejects the specialized orientation. -/
+This is not a simp lemma because {forward}`ofComodule_dual_action_evaluation` and {name}`map_inv`
+simplify its left-hand side first, so the simp-normal-form linter rejects the specialized
+orientation. -/
 theorem ofComodule_dual_action_evaluation_tmul
     (A : CommAlgCat.{max u v w} R) (g : points (H := H) A)
     (a b : A) (φ : Module.Dual R M) (m : M) :
@@ -92,8 +96,9 @@ theorem ofComodule_dual_action_evaluation
 /-- In the fixed-object representation--comodule dictionary, applying the same point to a
 finite-projective comodule and its dual preserves scalar-extended evaluation.
 
-This is not a simp lemma because `ofComodule_dual_action_evaluation` and `map_inv` simplify its
-left-hand side first, so the simp-normal-form linter rejects the specialized orientation. -/
+This is not a simp lemma because {name}`ofComodule_dual_action_evaluation` and {name}`map_inv`
+simplify its left-hand side first, so the simp-normal-form linter rejects the specialized
+orientation. -/
 theorem ofComodule_dual_action_evaluation_invariant
     (A : CommAlgCat.{max u v w} R) (g : points (H := H) A)
     (ξ : A ⊗[R] Module.Dual R M) (z : A ⊗[R] M) :
@@ -115,9 +120,9 @@ variable [AddCommGroup M] [Module R M] [Comodule R H M] [Module.Finite R M] [Mod
 
 attribute [local instance] dual
 
-/-- **The differentiated contragredient representation.** A tangent vector at the identity acts
+/-- *The differentiated contragredient representation.* A tangent vector at the identity acts
 on the dual comodule by the negative transpose of its action on the comodule:
-`(d • φ) m = -φ (d • m)`. -/
+$`(d \cdot \varphi) m = -\varphi (d \cdot m)`. -/
 theorem differential_dual_apply (d : Derivation R H (Bialgebra.CounitAlgebra R H R))
     (φ : Module.Dual R M) (m : M) :
     differential (R := R) (H := H) (M := Module.Dual R M) d φ m =

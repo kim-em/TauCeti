@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChang
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Kernel
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.CartierDuality.Basic
 import Mathlib.CategoryTheory.Monoidal.Cartesian.GrpLimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of isogenies
@@ -25,15 +28,15 @@ and faithfully flat over the base, hence finite projective.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.IsIsogeny.isIsogeny_kernelSpec_to_trivial`: the structural
+* {forward}`TauCeti.CommHopfAlgCat.IsIsogeny.isIsogeny_kernelSpec_to_trivial`: the structural
   morphism from the represented kernel to the trivial group scheme is an isogeny.
-* `TauCeti.CommHopfAlgCat.IsCentralIsogeny.kernelFiniteLocallyFree`: over a Noetherian base
+* {forward}`TauCeti.CommHopfAlgCat.IsCentralIsogeny.kernelFiniteLocallyFree`: over a Noetherian base
   ring, the kernel of a central isogeny as a finite locally free bicommutative Hopf algebra.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 4.
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.21.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 4.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.21.
 -/
 
 public section

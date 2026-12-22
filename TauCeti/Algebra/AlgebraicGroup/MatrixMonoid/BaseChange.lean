@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Coalgebra.Hom
 import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Change of scalars for homogeneous matrix coordinates
 
@@ -21,7 +23,7 @@ These comparisons require no flatness assumption on the coefficient algebra.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, §2, homogeneous coordinate coalgebras.
+* J. A. Green, _Polynomial Representations of GLₙ_, §2, homogeneous coordinate coalgebras.
 -/
 
 public noncomputable section

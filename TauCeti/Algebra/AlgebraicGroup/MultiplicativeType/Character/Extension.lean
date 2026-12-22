@@ -9,23 +9,25 @@ public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Basic
 public import TauCeti.Algebra.Bialgebra.GroupLike.Lift
 
+set_option doc.verso true
+
 /-!
 # Extending geometric character maps
 
-A Galois-equivariant map on geometric characters, with multiplicative-type source
-coordinate algebra, extends uniquely to a Galois-equivariant bialgebra map over the
-algebraic closure. This supplies the map to which Galois descent applies over a perfect
-field, for an arbitrary target coordinate algebra
-(`TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Character.Descent`). Descent between two
-groups of multiplicative type over an arbitrary field does not use this extension: it lifts
-character maps over the separable closure
-(`TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Character.SeparableDescent`).
+A Galois-equivariant map on geometric characters, with multiplicative-type source coordinate
+algebra, extends uniquely to a Galois-equivariant bialgebra map over the algebraic closure. This
+supplies the map to which Galois descent applies over a perfect field, for an arbitrary target
+coordinate algebra
+({module -checked}`TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Character.Descent`). Descent
+between two groups of multiplicative type over an arbitrary field does not use this extension: it
+lifts character maps over the separable closure
+({module -checked}`TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Character.SeparableDescent`).
 
 The extension is over the algebraic closure; descent to the original field is a
 separate assertion. The target coordinate algebra need not be of multiplicative type
 or finite type, and the base field need not be perfect.
 
-See Milne, *Algebraic Groups* (2017), §12.
+See Milne, _Algebraic Groups_ (2017), §12.
 -/
 
 public section

@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Isogeny.Descent
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Geometric character criterion for isogenies of multiplicative-type groups
 
@@ -21,7 +23,7 @@ arbitrary ground field and includes nonsmooth groups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9.
 -/
 
 public section

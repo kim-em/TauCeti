@@ -8,34 +8,39 @@ module
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.Basic
 public import TauCeti.CategoryTheory.CosetPresheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cosets of the positive loop group
 
-Let `G` be the affine group over a commutative ring `k` with coordinate Hopf algebra `H`, with
-loop group `LG(R) = G(R⸨t⸩)` and positive loop group `L⁺G(R) = G(R⟦t⟧)`. The presheaf quotient
-`R ↦ LG(R) / L⁺G(R)` is `TauCeti.CategoryTheory.cosetPresheaf (positiveLoopToLoop k H)`, and the
-affine Grassmannian is its sheafification.
+Let $`G` be the affine group over a commutative ring $`k` with coordinate Hopf algebra $`H`, with
+loop group $`LG(R) = G(R(\!(t)\!))` and positive loop group $`L^+G(R) = G(R[\![t]\!])`. The presheaf
+quotient $`R \mapsto LG(R) / L^+G(R)` is
+{forward_lean (ns := TauCeti.HopfAlgebra)}`TauCeti.CategoryTheory.cosetPresheaf (positiveLoopToLoop k H)`,
+and the affine Grassmannian is its sheafification.
 
-This file proves that for an injective map `R → S`, the map `LG(R) / L⁺G(R) → LG(S) / L⁺G(S)` is
-injective. More generally, a jointly injective family of maps `R → Sᵢ` detects equality of cosets.
-Hence the presheaf is separated for each covering sieve that contains a jointly injective family
-of algebras, for example one faithfully flat map. Separatedness for a topology is not proved here.
+This file proves that for an injective map $`R \to S`, the map
+$`LG(R) / L^+G(R) \to LG(S) / L^+G(S)` is injective. More generally, a jointly injective family of
+maps $`R \to S_i` detects equality of cosets. Hence the presheaf is separated for each covering
+sieve that contains a jointly injective family of algebras, for example one faithfully flat map.
+Separatedness for a topology is not proved here.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.cosetPresheaf_positiveLoopToLoop_ext`: a jointly injective family of maps of
-  coefficient algebras detects equality of cosets.
-* `TauCeti.HopfAlgebra.cosetPresheaf_positiveLoopToLoop_map_injective`: an injective map of
+* {forward}`TauCeti.HopfAlgebra.cosetPresheaf_positiveLoopToLoop_ext`: a jointly injective family of
+  maps of coefficient algebras detects equality of cosets.
+* {forward}`TauCeti.HopfAlgebra.cosetPresheaf_positiveLoopToLoop_map_injective`: an injective map of
   coefficient algebras induces an injective map on the cosets.
-* `TauCeti.HopfAlgebra.cosetPresheaf_positiveLoopToLoop_ext_of_isReduced`: over a reduced algebra,
-  a coset is determined by its values at the residue fields.
+* {forward}`TauCeti.HopfAlgebra.cosetPresheaf_positiveLoopToLoop_ext_of_isReduced`: over a reduced
+  algebra, a coset is determined by its values at the residue fields.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*, §VI.1.
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, in
-  *Geometry of moduli spaces and representation theory*, IAS/Park City Math. Ser. 24 (2017), §1.2.
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_, §VI.1.
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, in
+  _Geometry of moduli spaces and representation theory_, IAS/Park City Math. Ser. 24 (2017), §1.2.
 -/
 
 public section
@@ -48,9 +53,9 @@ namespace TauCeti.HopfAlgebra
 
 variable {k : Type u} [CommRing k] {H : Type v} [Semiring H] [_root_.HopfAlgebra k H]
 
-/-- **A jointly injective family of coefficient maps detects the cosets `LG / L⁺G`**: two cosets
-over `R` are equal if their images along all maps `f i : R ⟶ S i` are equal. The maps need not be
-flat. -/
+/-- *A jointly injective family of coefficient maps detects the cosets $`LG / L^+G`*: two cosets
+over {lean}`R` are equal if their images along all maps $`f i : R \longrightarrow S i` are equal.
+The maps need not be flat. -/
 theorem cosetPresheaf_positiveLoopToLoop_ext {ι : Type*} {R : CommAlgCat.{w} k}
     {S : ι → CommAlgCat.{w} k} (f : ∀ i, R ⟶ S i) (hf : ∀ r : R, (∀ i, f i r = 0) → r = 0)
     {x y : (CategoryTheory.cosetPresheaf.{w'} (positiveLoopToLoop k H)).obj R}
@@ -71,7 +76,7 @@ theorem cosetPresheaf_positiveLoopToLoop_ext {ι : Type*} {R : CommAlgCat.{w} k}
   have h0 := mem_range_positiveLoopToLoop_app_iff.1 hpos a n hn
   rwa [coeff_loopGroup_map_apply] at h0
 
-/-- **Injectivity on the cosets `LG / L⁺G`**: an injective map of coefficient algebras induces an
+/-- *Injectivity on the cosets $`LG / L^+G`*: an injective map of coefficient algebras induces an
 injective map on the cosets. -/
 theorem cosetPresheaf_positiveLoopToLoop_map_injective {R S : CommAlgCat.{w} k} {f : R ⟶ S}
     (hf : Function.Injective f) :
@@ -79,10 +84,10 @@ theorem cosetPresheaf_positiveLoopToLoop_map_injective {R S : CommAlgCat.{w} k} 
   fun _ _ h ↦ cosetPresheaf_positiveLoopToLoop_ext (fun _ : Unit ↦ f)
     (fun _ hr ↦ hf ((hr ()).trans (map_zero f.hom).symm)) fun _ ↦ h
 
-/-- **Over a reduced algebra, a coset is determined by its values at the residue fields.** The maps
-to the residue fields are in general not flat. This is false for a nonreduced algebra: for
-`R = k[ε]` with `ε² = 0` and the additive group, the cosets of `ε t⁻¹` and `0` are different and
-have the same value at the residue field. -/
+/-- *Over a reduced algebra, a coset is determined by its values at the residue fields.* The maps to
+the residue fields are in general not flat. This is false for a nonreduced algebra: for
+$`R = k[\varepsilon]` with $`\varepsilon^2 = 0` and the additive group, the cosets of
+$`\varepsilon t^{-1}` and $`0` are different and have the same value at the residue field. -/
 theorem cosetPresheaf_positiveLoopToLoop_ext_of_isReduced {R : CommAlgCat.{w} k} [IsReduced R]
     {x y : (CategoryTheory.cosetPresheaf.{w'} (positiveLoopToLoop k H)).obj R}
     (h : ∀ (p : Ideal R) [p.IsPrime],

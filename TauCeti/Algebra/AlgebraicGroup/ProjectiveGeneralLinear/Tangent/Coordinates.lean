@@ -7,28 +7,30 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Tangent.Basic
 
+set_option doc.verso true
+
 /-!
 # Coordinates and a basis for the projective tangent Lie algebra
 
-The tangent Lie algebra of `PGL_{r+1}` has a basis indexed by all matrix units except
-`E_{rr}`. Its elements act on the matrix algebra by commutators with those matrix units.
-The coordinates of a commutator with `X` are the entries of `X - X_{rr} I`, omitting
-the zero last diagonal entry. Thus the tangent module is free over any commutative
-coefficient algebra. More generally, the tangent module of `PGL_n` is finite and free
-for every `n`. Over a nontrivial coefficient ring its rank is `n² - 1`, including
-in characteristics dividing `n`.
+The tangent Lie algebra of $`\operatorname{PGL}_{r+1}` has a basis indexed by all matrix units
+except $`E_{rr}`. Its elements act on the matrix algebra by commutators with those matrix units. The
+coordinates of a commutator with $`X` are the entries of $`X - X_{rr} I`, omitting the zero last
+diagonal entry. Thus the tangent module is free over any commutative coefficient algebra. More
+generally, the tangent module of $`\operatorname{PGL}_n` is finite and free for every $`n`. Over a
+nontrivial coefficient ring its rank is $`n^2 - 1`, including in characteristics dividing $`n`.
 
 These coordinates separate the off-diagonal directions from the diagonal directions
 without choosing trace-zero representatives. They provide a matrix model for computing
 the adjoint root spaces of the projective diagonal torus.
 
-The construction combines `ProjectiveGeneralLinear.tangentLieEquivInnerDerivations`
-with `Matrix.adRangeEquivPi`, the normalized coordinates for inner derivations.
+The construction combines
+{name (full := TauCeti.ProjectiveGeneralLinear.tangentLieEquivInnerDerivations)}`ProjectiveGeneralLinear.tangentLieEquivInnerDerivations`
+with {name}`Matrix.adRangeEquivPi`, the normalized coordinates for inner derivations.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.
-* N. Jacobson, *Basic Algebra II*, derivations of matrix algebras.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.
+* N. Jacobson, _Basic Algebra II_, derivations of matrix algebras.
 -/
 
 public section
@@ -45,8 +47,8 @@ noncomputable section
 
 variable (r : ℕ) {R : Type u} [CommRing R] {B : Type v} [CommRing B] [Algebra R B]
 
-/-- Coordinates on the tangent Lie algebra of `PGL_{r+1}`, obtained by setting the last
-diagonal entry of an inner-derivation representative to zero. -/
+/-- Coordinates on the tangent Lie algebra of $`\operatorname{PGL}_{r+1}`, obtained by setting the
+last diagonal entry of an inner-derivation representative to zero. -/
 def tangentEquivPi :
     Derivation R (coordinateHopfAlgebra (r + 1) R)
         (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra (r + 1) R) B) ≃ₗ[B]
@@ -87,7 +89,7 @@ theorem tangentEnd_tangentEquivPi_symm
     ← LieEquiv.coe_toLinearEquiv, LinearEquiv.apply_symm_apply,
     Matrix.adRangeEquivPi_symm_apply]
 
-/-- The matrix-unit basis of the projective tangent Lie algebra, omitting `E_{rr}`. -/
+/-- The matrix-unit basis of the projective tangent Lie algebra, omitting $`E_{rr}`. -/
 def tangentBasis :
     Module.Basis {ij : Fin (r + 1) × Fin (r + 1) // ij ≠ (Fin.last r, Fin.last r)} B
       (Derivation R (coordinateHopfAlgebra (r + 1) R)
@@ -103,7 +105,7 @@ theorem tangentBasis_repr_apply
     (tangentBasis r).repr d ij = tangentEquivPi r d ij :=
   Module.Basis.ofEquivFun_repr_apply _ _ _
 
-/-- The tangent basis vector indexed by `(i,j)` acts by commutation with `Eᵢⱼ`. -/
+/-- The tangent basis vector indexed by $`(i,j)` acts by commutation with $`E_{ij}`. -/
 @[simp]
 theorem tangentEnd_tangentBasis
     (ij : {ij : Fin (r + 1) × Fin (r + 1) // ij ≠ (Fin.last r, Fin.last r)}) :
@@ -130,7 +132,7 @@ instance moduleFinite_tangent :
       (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra n R) B)) :=
   Module.Finite.equiv (tangentLieEquivInnerDerivations (R := R) (B := B) n).toLinearEquiv.symm
 
-/-- The projective tangent module has rank `n² - 1`. In particular, this dimension
+/-- The projective tangent module has rank $`n^2 - 1`. In particular, this dimension
 formula does not require the matrix size to be invertible in the coefficient ring. -/
 @[simp]
 theorem finrank_tangent [Nontrivial B] :

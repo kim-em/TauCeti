@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.LocalEquality
 
+set_option doc.verso true
+
 /-!
 # Zariski-local fibers of projective orbit morphisms
 
@@ -24,7 +26,7 @@ and locally equal cosets of a line stabilizer.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f.
 -/
 
 public section
@@ -39,8 +41,8 @@ variable {R H M A : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H]
   [AddCommMonoid M] [Module R M] [Comodule R H M]
   [Module.Finite R M] [Module.Projective R M] [CommRing A] [Algebra R A]
 
-/-- If `m` is unimodular, the degree-one homogeneous coordinates pulled back along an algebra
-point `g` generate the unit ideal of the global sections of `Spec A`. -/
+/-- If {lean}`m` is unimodular, the degree-one homogeneous coordinates pulled back along an algebra
+point {lean}`g` generate the unit ideal of the global sections of $`\operatorname{Spec} A`. -/
 private theorem span_orbitCoordinates_degree_one_eq_top
     (m : M) (hm : Module.IsUnimodular R m) (g : H →ₐ[R] A) :
     Ideal.span (((Scheme.ΓSpecIso (.of A)).inv.hom.comp

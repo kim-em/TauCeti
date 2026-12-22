@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Product
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 
+set_option doc.verso true
+
 /-!
 # Differentials of projections of a closed subgroup of a product
 

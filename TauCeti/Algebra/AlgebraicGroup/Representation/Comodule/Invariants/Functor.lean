@@ -11,34 +11,38 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Fixed.Functor
 -- `toComodule` is not exposed. Its body is needed to read an invariant vector of a representation
 -- as a vector of the comodule of the representation (`invariantsEquivFixed` below).
 import all TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor of invariants of point representations
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, and let `G` be the affine group
-it represents. A natural point representation `V` of `G` has invariants `V^G`, the vectors fixed
-by every point of `G` with values in every commutative `R`-algebra. An equivariant linear map
-sends invariants to invariants, so `V ↦ V^G` is a functor from point representations to
-`R`-modules.
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, and let $`G` be the affine
+group it represents. A natural point representation $`V` of $`G` has invariants $`V^G`, the vectors
+fixed by every point of $`G` with values in every commutative $`R`-algebra. An equivariant linear
+map sends invariants to invariants, so $`V \mapsto V^G` is a functor from point representations to
+$`R`-modules.
 
 Under the dictionary between representations and comodules, this functor is the functor of
 invariants of comodules: the two are naturally isomorphic, by a comparison that does not change
-the underlying vector. It follows that the functor of invariants is additive and, when `H` is
-flat over `R`, left exact.
+the underlying vector. It follows that the functor of invariants is additive and, when $`H` is
+flat over $`R`, left exact.
 
 ## Main declarations
 
-* `TauCeti.PointRepresentationCat.invariantsFunctor`: the invariants `V ↦ V^G` as a functor.
-* `TauCeti.PointRepresentationCat.invariantsFunctorIso`: its comparison with the invariants of
-  comodules, which is the identity on underlying vectors
-  (`TauCeti.PointRepresentationCat.coe_invariantsFunctorIso_hom_app_apply` and
-  `TauCeti.PointRepresentationCat.coe_invariantsFunctorIso_inv_app_apply`).
+* {forward}`TauCeti.PointRepresentationCat.invariantsFunctor`: the invariants $`V \mapsto V^G` as a
+  functor.
+* {forward}`TauCeti.PointRepresentationCat.invariantsFunctorIso`: its comparison with the invariants
+  of comodules, which is the identity on underlying vectors
+  ({forward}`TauCeti.PointRepresentationCat.coe_invariantsFunctorIso_hom_app_apply` and
+  {forward}`TauCeti.PointRepresentationCat.coe_invariantsFunctorIso_inv_app_apply`).
 * The functor of invariants is additive, and preserves finite limits over a flat coordinate
   algebra.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §2.10.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §2.10.
 -/
 
 public section
@@ -51,8 +55,9 @@ universe u v w
 
 variable (R : Type u) [CommRing R] (H : Type v) [CommRing H] [HopfAlgebra R H]
 
-/-- The invariants `V ↦ V^G` of the natural point representations of the affine group `G`
-represented by `H`, as a functor to `R`-modules. An equivariant map acts by restriction. -/
+/-- The invariants $`V \mapsto V^G` of the natural point representations of the affine group $`G`
+represented by {lean}`H`, as a functor to {lean}`R`-modules. An equivariant map acts by restriction.
+-/
 -- Exposed so that its value on a representation unfolds to the module of invariants in the
 -- statements of downstream files.
 @[expose, simps obj]

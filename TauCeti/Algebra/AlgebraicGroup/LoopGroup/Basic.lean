@@ -15,59 +15,72 @@ import TauCeti.Algebra.AlgebraicGroup.Trivial
 import TauCeti.RingTheory.AdicCompletion.Pow
 import TauCeti.RingTheory.LaurentSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal loop groups and their congruence subgroups
 
-Let `G` be the affine group over a commutative ring `k` with coordinate Hopf algebra `H`, with
-points `G(A) = WithConv (H →ₐ[k] A)` (`TauCeti.HopfAlgebra.points`). For a commutative
-`k`-algebra `R`, the **formal loop group** and the **positive formal loop group** of `G` are
+Let $`G` be the affine group over a commutative ring $`k` with coordinate Hopf algebra $`H`, with
+points $`G(A)` = {name}`WithConv` of the $`k`-algebra homomorphisms from $`H` to $`A`
+({name}`TauCeti.HopfAlgebra.points`). For a commutative $`k`-algebra $`R`, the *formal loop group*
+and the *positive formal loop group* of $`G` are
 
-  `LG(R) = G(R⸨t⸩)`, `L⁺G(R) = G(R⟦t⟧)`,
+  $`LG(R) = G(R(\!(t)\!))`, $`L^+G(R) = G(R[\![t]\!])`,
 
-the points of `G` on the punctured formal disc and on the formal disc over `R`. Both are group
-functors of `R` on all commutative `k`-algebras, nonreduced ones included, and contravariant
-functors of `H`; the inclusion `R⟦t⟧ → R⸨t⸩` induces an injective natural homomorphism
-`L⁺G → LG`. Here `R⸨t⸩` carries its coefficientwise `k`-algebra structure, as in
-`CommAlgCat.laurentSeries`.
+the points of $`G` on the punctured formal disc and on the formal disc over $`R`. Both are group
+functors of $`R` on all commutative $`k`-algebras, nonreduced ones included, and contravariant
+functors of $`H`; the inclusion $`R[\![t]\!] \to R(\!(t)\!)` induces an injective natural
+homomorphism $`L^+G \to LG`. Here $`R(\!(t)\!)` carries its coefficientwise $`k`-algebra structure,
+as in {name}`CommAlgCat.laurentSeries`.
 
-For `N : ℕ` the **congruence subgroup** `K_N(R) ⊆ L⁺G(R)` is the kernel of reduction modulo
-`t ^ N`, the principal congruence subgroup `TauCeti.HopfAlgebra.congruenceSubgroup` of `G(R⟦t⟧)`
-for the ideal `(t ^ N)`. These form a decreasing sequence of normal subgroups of `L⁺G(R)`,
-natural in `R`, with trivial intersection. Reduction modulo `t ^ N` embeds `L⁺G(R) / K_N(R)` into
-the group `G(R⟦t⟧ ⧸ (t ^ N))` of points on the truncated disc `R⟦t⟧ ⧸ (t ^ N) ≅ R[t] ⧸ (t ^ N)`,
-and when `H` is formally smooth over `k` the embedding is onto, because `R⟦t⟧` is `t`-adically
-complete. For the trivial group all these groups are trivial.
+For $`N : \mathbb{N}` the *congruence subgroup* $`K_N(R) \subseteq L^+G(R)` is the kernel of
+reduction modulo $`t^N`, the principal congruence subgroup
+{name}`TauCeti.HopfAlgebra.congruenceSubgroup` of $`G(R[\![t]\!])` for the ideal $`(t^N)`. These
+form a decreasing sequence of normal subgroups of $`L^+G(R)`, natural in $`R`, with trivial
+intersection. Reduction modulo $`t^N` embeds $`L^+G(R) / K_N(R)` into the group
+$`G(R[\![t]\!] / (t^N))` of points on the truncated disc $`R[\![t]\!] / (t^N) \cong R[t] / (t^N)`,
+and when $`H` is formally smooth over $`k` the embedding is onto, because $`R[\![t]\!]` is
+$`t`-adically complete. For the trivial group all these groups are trivial.
 
 ## Main definitions
 
-* `TauCeti.HopfAlgebra.loopGroup k H`: the formal loop group `LG`, a functor
-  `CommAlgCat k ⥤ GrpCat`.
-* `TauCeti.HopfAlgebra.positiveLoopGroup k H`: the positive formal loop group `L⁺G`.
-* `TauCeti.HopfAlgebra.positiveLoopToLoop k H`: the natural homomorphism `L⁺G → LG`, injective
-  at every `R` (`positiveLoopToLoop_app_injective`).
-* `TauCeti.CommHopfAlgCat.loopGroupFunctor k`, `TauCeti.CommHopfAlgCat.positiveLoopGroupFunctor k`
-  and `TauCeti.CommHopfAlgCat.positiveLoopToLoop k`: the same, as functors and a natural
+* {forward}`TauCeti.HopfAlgebra.loopGroup` $`k` $`H`: the formal loop group $`LG`, a functor
+  from {name}`CommAlgCat` $`k` to {name}`GrpCat`.
+* {forward}`TauCeti.HopfAlgebra.positiveLoopGroup` $`k` $`H`: the positive formal loop group
+  $`L^+G`.
+* {forward}`TauCeti.HopfAlgebra.positiveLoopToLoop` $`k` $`H`: the natural homomorphism
+  $`L^+G \to LG`, injective at every $`R`
+  ({forward (full := TauCeti.HopfAlgebra.positiveLoopToLoop_app_injective)}`positiveLoopToLoop_app_injective`).
+* {forward}`TauCeti.CommHopfAlgCat.loopGroupFunctor` $`k`,
+  {forward}`TauCeti.CommHopfAlgCat.positiveLoopGroupFunctor` $`k` and
+  {forward}`TauCeti.CommHopfAlgCat.positiveLoopToLoop` $`k`: the same, as functors and a natural
   transformation in both the commutative Hopf algebra and the coefficient algebra.
-* `TauCeti.HopfAlgebra.congruenceLoopGroup k H N`: the congruence subgroup functor `K_N`, with
-  its inclusion `congruenceLoopGroupIncl` into `L⁺G`.
+* {forward}`TauCeti.HopfAlgebra.congruenceLoopGroup` $`k` $`H` $`N`: the congruence subgroup functor
+  $`K_N`, with its inclusion
+  {forward (full := TauCeti.HopfAlgebra.congruenceLoopGroupIncl)}`congruenceLoopGroupIncl` into
+  $`L^+G`.
 
 ## Main results
 
-* `TauCeti.HopfAlgebra.mem_range_positiveLoopToLoop_app_iff`,
-  `TauCeti.HopfAlgebra.map_mem_range_positiveLoopToLoop_app_iff`: a loop is positive exactly when
-  its values have no polar part, and this can be tested after an injective coefficient map.
-* `TauCeti.HopfAlgebra.congruenceSubgroup_span_X_pow_antitone`: `K_M(R) ⊆ K_N(R)` for `N ≤ M`.
-* `TauCeti.HopfAlgebra.iInf_congruenceSubgroup_span_X_pow`: `⋂ N, K_N(R) = 1`.
-* `TauCeti.HopfAlgebra.mkₐ_span_X_pow_comp_surjective`: for formally smooth `H`, every point of
-  `G(R⟦t⟧ ⧸ (t ^ N))` lifts to `L⁺G(R)`.
-* `TauCeti.HopfAlgebra.quotientCongruenceSubgroupHom_span_X_pow_bijective`: for formally smooth
-  `H`, reduction modulo `t ^ N` is an isomorphism `L⁺G(R) / K_N(R) ≅ G(R⟦t⟧ ⧸ (t ^ N))`; for
-  every `H` it is injective (`quotientCongruenceSubgroupHom_injective`).
+* {forward}`TauCeti.HopfAlgebra.mem_range_positiveLoopToLoop_app_iff`,
+  {forward}`TauCeti.HopfAlgebra.map_mem_range_positiveLoopToLoop_app_iff`: a loop is positive
+  exactly when its values have no polar part, and this can be tested after an injective coefficient
+  map.
+* {forward}`TauCeti.HopfAlgebra.congruenceSubgroup_span_X_pow_antitone`: $`K_M(R) \subseteq K_N(R)`
+  for $`N \le M`.
+* {forward}`TauCeti.HopfAlgebra.iInf_congruenceSubgroup_span_X_pow`: $`\bigcap N, K_N(R) = 1`.
+* {forward}`TauCeti.HopfAlgebra.mkₐ_span_X_pow_comp_surjective`: for formally smooth $`H`, every
+  point of $`G(R[\![t]\!] / (t^N))` lifts to $`L^+G(R)`.
+* {forward}`TauCeti.HopfAlgebra.quotientCongruenceSubgroupHom_span_X_pow_bijective`: for formally
+  smooth $`H`, reduction modulo $`t^N` is an isomorphism
+  $`L^+G(R) / K_N(R) \cong G(R[\![t]\!] / (t^N))`; for every $`H` it is injective
+  ({name (full := TauCeti.HopfAlgebra.quotientCongruenceSubgroupHom_injective)}`quotientCongruenceSubgroupHom_injective`).
 
 ## References
 
-* E. Frenkel, *Langlands correspondence for loop groups*, Cambridge Stud. Adv. Math. 103 (2007),
+* E. Frenkel, _Langlands correspondence for loop groups_, Cambridge Stud. Adv. Math. 103 (2007),
   §1.3.1, (1.3-1), p. 19.
 -/
 
@@ -88,51 +101,55 @@ section LoopGroups
 
 variable (k : Type u) [CommRing k] (H : Type v) [Semiring H] [_root_.HopfAlgebra k H]
 
-/-- The **formal loop group** `LG` of the affine group with coordinate Hopf algebra `H`: the
-group functor `R ↦ G(R⸨t⸩)` of points on the punctured formal disc, on commutative
-`k`-algebras `R`. -/
+/-- The *formal loop group* $`LG` of the affine group with coordinate Hopf algebra {lean}`H`: the
+group functor $`R \mapsto G(R(\!(t)\!))` of points on the punctured formal disc, on commutative
+{lean}`k`-algebras $`R`. -/
 noncomputable abbrev loopGroup : CommAlgCat.{w} k ⥤ GrpCat.{max v w} :=
   CommAlgCat.laurentSeries k ⋙ pointsFunctor (H := H)
 
-/-- The **positive formal loop group** `L⁺G` of the affine group with coordinate Hopf algebra
-`H`: the group functor `R ↦ G(R⟦t⟧)` of points on the formal disc, on commutative
-`k`-algebras `R`. -/
+/-- The *positive formal loop group* $`L^+G` of the affine group with coordinate Hopf algebra
+{lean}`H`: the group functor $`R \mapsto G(R[\![t]\!])` of points on the formal disc, on commutative
+{lean}`k`-algebras $`R`. -/
 noncomputable abbrev positiveLoopGroup : CommAlgCat.{w} k ⥤ GrpCat.{max v w} :=
   CommAlgCat.powerSeries k ⋙ pointsFunctor (H := H)
 
-/-- The group `LG(R)` is the group of points of `H` in `R⸨t⸩`. -/
+/-- The group $`LG(R)` is the group of points of {lean}`H` in $`R(\!(t)\!)`. -/
 lemma loopGroup_obj (R : CommAlgCat.{w} k) :
     (loopGroup k H).obj R = points (H := H) (CommAlgCat.of k (LaurentSeries R)) :=
   (rfl)
 
-/-- The group `L⁺G(R)` is the group of points of `H` in `R⟦t⟧`. -/
+/-- The group $`L^+G(R)` is the group of points of {lean}`H` in $`R[\![t]\!]`. -/
 lemma positiveLoopGroup_obj (R : CommAlgCat.{w} k) :
     (positiveLoopGroup k H).obj R = points (H := H) (CommAlgCat.of k (PowerSeries R)) :=
   (rfl)
 
-/-- A morphism `f : R ⟶ S` acts on loops by applying `f` to the coefficients of their values. -/
+/-- A morphism $`f : R \longrightarrow S` acts on loops by applying {lean}`f` to the coefficients of
+their values. -/
 lemma loopGroup_map_apply {R S : CommAlgCat.{w} k} (f : R ⟶ S) (g : (loopGroup k H).obj R) :
     (loopGroup k H).map f g = AlgHom.mapValue (HahnSeries.mapAlgHom f.hom) g :=
   (rfl)
 
-/-- A morphism `f : R ⟶ S` acts on positive loops by applying `f` to the coefficients of their
-values. -/
+/-- A morphism $`f : R \longrightarrow S` acts on positive loops by applying {lean}`f` to the
+coefficients of their values. -/
 lemma positiveLoopGroup_map_apply {R S : CommAlgCat.{w} k} (f : R ⟶ S)
     (g : (positiveLoopGroup k H).obj R) :
     (positiveLoopGroup k H).map f g = AlgHom.mapValue (PowerSeries.mapAlgHom f.hom) g :=
   (rfl)
 
-/-- The natural homomorphism `L⁺G → LG` induced by the inclusion `R⟦t⟧ → R⸨t⸩`. -/
+/-- The natural homomorphism $`L^+G \to LG` induced by the inclusion $`R[\![t]\!] \to R(\!(t)\!)`.
+-/
 noncomputable def positiveLoopToLoop : positiveLoopGroup.{u, v, w} k H ⟶ loopGroup k H :=
   Functor.whiskerRight (CommAlgCat.ofPowerSeries k) (pointsFunctor (H := H))
 
-/-- The homomorphism `L⁺G → LG` is the points functor whiskered with `R⟦t⟧ → R⸨t⸩`. -/
+/-- The homomorphism $`L^+G \to LG` is the points functor whiskered with
+$`R[\![t]\!] \to R(\!(t)\!)`. -/
 theorem positiveLoopToLoop_def :
     positiveLoopToLoop.{u, v, w} k H =
       Functor.whiskerRight (CommAlgCat.ofPowerSeries k) (pointsFunctor (H := H)) :=
   (rfl)
 
-/-- The homomorphism `L⁺G(R) → LG(R)` composes a positive loop with `R⟦t⟧ → R⸨t⸩`. -/
+/-- The homomorphism $`L^+G(R) \to LG(R)` composes a positive loop with
+$`R[\![t]\!] \to R(\!(t)\!)`. -/
 lemma positiveLoopToLoop_app_apply (R : CommAlgCat.{w} k) (g : (positiveLoopGroup k H).obj R) :
     (positiveLoopToLoop k H).app R g = AlgHom.mapValue (HahnSeries.ofPowerSeriesAlg ℤ k) g :=
   -- The component of the whiskered transformation is `mapPoints` of the inclusion.
@@ -140,7 +157,8 @@ lemma positiveLoopToLoop_app_apply (R : CommAlgCat.{w} k) (g : (positiveLoopGrou
     rw [CommAlgCat.ofPowerSeries_app_hom]
     exact (AlgHom.mapValue_apply _ g).symm
 
-/-- The homomorphism `L⁺G(R) → LG(R)` is the map of points induced by `R⟦t⟧ → R⸨t⸩`. -/
+/-- The homomorphism $`L^+G(R) \to LG(R)` is the map of points induced by
+$`R[\![t]\!] \to R(\!(t)\!)`. -/
 lemma positiveLoopToLoop_app_hom (R : CommAlgCat.{w} k) :
     ((positiveLoopToLoop k H).app R).hom = AlgHom.mapValue (HahnSeries.ofPowerSeriesAlg ℤ k) := by
   rw [positiveLoopToLoop_def, whiskerRight_pointsFunctor_app_hom, CommAlgCat.ofPowerSeries_app_hom]
@@ -176,8 +194,9 @@ theorem mem_range_positiveLoopToLoop_app_iff {R : CommAlgCat.{w} k}
       rw [AlgHom.mem_range', HahnSeries.coe_ofPowerSeriesAlg,
         LaurentSeries.mem_range_ofPowerSeries_iff]
 
-/-- A morphism `f : R ⟶ S` acts on a loop `g` by applying `f` to each coefficient of the Laurent
-series `g(h)`. This is not a `simp` lemma, because `simp` unfolds `loopGroup` first. -/
+/-- A morphism $`f : R \longrightarrow S` acts on a loop {lean}`g` by applying {lean}`f` to each
+coefficient of the Laurent series $`g(h)`. This is not a {tactic}`simp` lemma, because
+{tactic}`simp` unfolds {name}`loopGroup` first. -/
 theorem coeff_loopGroup_map_apply {R S : CommAlgCat.{w} k} (f : R ⟶ S) (g : (loopGroup k H).obj R)
     (h : H) (n : ℤ) :
     (((loopGroup k H).map f g).ofConv h).coeff n = f.hom ((g.ofConv h).coeff n) := by
@@ -188,8 +207,8 @@ theorem coeff_loopGroup_map_apply {R S : CommAlgCat.{w} k} (f : R ⟶ S) (g : (l
   rw [loopGroup_map_apply]
   exact (congrArg (HahnSeries.coeff · n) (h1 g)).trans (HahnSeries.coeff_mapAlgHom _ _ _)
 
-/-- **Positivity of a loop descends along injective maps.** If `R → S` is injective, then a loop
-over `R` is positive exactly when its image over `S` is positive. -/
+/-- *Positivity of a loop descends along injective maps.* If $`R \to S` is injective, then a loop
+over {lean}`R` is positive exactly when its image over {lean}`S` is positive. -/
 theorem map_mem_range_positiveLoopToLoop_app_iff {R S : CommAlgCat.{w} k} {f : R ⟶ S}
     (hf : Function.Injective f) {g : (loopGroup k H).obj R} :
     (loopGroup k H).map f g ∈ ((positiveLoopToLoop k H).app S).hom.range ↔
@@ -207,22 +226,22 @@ variable {k : Type u} [CommRing k] {H : Type v} [Semiring H] [_root_.HopfAlgebra
   (R : Type w) [CommRing R] [Algebra k R]
 
 variable (k H) in
-/-- The congruence subgroups `K_N(R)` of `L⁺G(R)` decrease with `N`: `K_M(R) ⊆ K_N(R)` for
-`N ≤ M`. -/
+/-- The congruence subgroups $`K_N(R)` of $`L^+G(R)` decrease with $`N`: $`K_M(R) \subseteq K_N(R)`
+for $`N \le M`. -/
 theorem congruenceSubgroup_span_X_pow_antitone :
     Antitone fun N : ℕ ↦ congruenceSubgroup k H (Ideal.span {(X : R⟦X⟧) ^ N}) :=
   fun _ _ hNM ↦ congruenceSubgroup_mono k H R⟦X⟧
     (Ideal.span_singleton_le_span_singleton.2 (pow_dvd_pow (X : R⟦X⟧) hNM))
 
 variable (k H) in
-/-- **Separation of the congruence filtration.** The congruence subgroups `K_N(R)` of `L⁺G(R)`
-intersect trivially: a positive loop congruent to `1` modulo every `t ^ N` is `1`. -/
+/-- *Separation of the congruence filtration.* The congruence subgroups $`K_N(R)` of $`L^+G(R)`
+intersect trivially: a positive loop congruent to $`1` modulo every $`t^N` is $`1`. -/
 theorem iInf_congruenceSubgroup_span_X_pow :
     ⨅ N : ℕ, congruenceSubgroup k H (Ideal.span {(X : R⟦X⟧) ^ N}) = ⊥ := by
   rw [← congruenceSubgroup_iInf, PowerSeries.iInf_span_X_pow_eq_bot, congruenceSubgroup_bot]
 
 variable {R} in
-/-- A coefficient map `f : R →ₐ[k] S` carries `K_N(R)` into `K_N(S)`. -/
+/-- A coefficient map {lean}`f : R →ₐ[k] S` carries $`K_N(R)` into $`K_N(S)`. -/
 theorem congruenceSubgroup_span_X_pow_le_comap_mapValue {S : Type*} [CommRing S] [Algebra k S]
     (f : R →ₐ[k] S) (N : ℕ) :
     congruenceSubgroup k H (Ideal.span {(X : R⟦X⟧) ^ N}) ≤
@@ -234,8 +253,8 @@ theorem congruenceSubgroup_span_X_pow_le_comap_mapValue {S : Type*} [CommRing S]
   exact Ideal.mem_span_singleton_self _
 
 variable (k H) in
-/-- The **congruence subgroup functor** `K_N`: the group functor `R ↦ K_N(R)` of positive loops
-congruent to `1` modulo `t ^ N`, on commutative `k`-algebras `R`. -/
+/-- The *congruence subgroup functor* $`K_N`: the group functor $`R \mapsto K_N(R)` of positive
+loops congruent to $`1` modulo $`t^N`, on commutative {lean}`k`-algebras $`R`. -/
 @[expose] noncomputable def congruenceLoopGroup (N : ℕ) : CommAlgCat.{w} k ⥤ GrpCat.{max v w} where
   obj R := GrpCat.of (congruenceSubgroup k H (Ideal.span {(X : R⟦X⟧) ^ N}))
   map {R S} f := GrpCat.ofHom
@@ -253,14 +272,14 @@ congruent to `1` modulo `t ^ N`, on commutative `k`-algebras `R`. -/
       exact congrArg _ (congrArg CommAlgCat.Hom.hom ((CommAlgCat.powerSeries k).map_comp f g))
     exact DFunLike.congr_fun key x.val
 
-/-- The group `K_N(R)` is the congruence subgroup of `G(R⟦t⟧)` of level `(t ^ N)`. -/
+/-- The group $`K_N(R)` is the congruence subgroup of $`G(R[\![t]\!])` of level $`(t^N)`. -/
 lemma congruenceLoopGroup_obj (N : ℕ) (R : CommAlgCat.{w} k) :
     (congruenceLoopGroup k H N).obj R =
       GrpCat.of (congruenceSubgroup k H (Ideal.span {(X : R⟦X⟧) ^ N})) :=
   (rfl)
 
-/-- A morphism `f : R ⟶ S` acts on `K_N` by applying `f` to the coefficients of the values of a
-positive loop. -/
+/-- A morphism $`f : R \longrightarrow S` acts on $`K_N` by applying {lean}`f` to the coefficients
+of the values of a positive loop. -/
 @[simp]
 lemma congruenceLoopGroup_map_apply (N : ℕ) {R S : CommAlgCat.{w} k} (f : R ⟶ S)
     (g : (congruenceLoopGroup k H N).obj R) :
@@ -269,13 +288,13 @@ lemma congruenceLoopGroup_map_apply (N : ℕ) {R S : CommAlgCat.{w} k} (f : R �
   (rfl)
 
 variable (k H) in
-/-- The natural inclusion `K_N → L⁺G`. -/
+/-- The natural inclusion $`K_N \to L^+G`. -/
 noncomputable def congruenceLoopGroupIncl (N : ℕ) :
     congruenceLoopGroup.{u, v, w} k H N ⟶ positiveLoopGroup k H where
   app _ := GrpCat.ofHom (Subgroup.subtype _)
   naturality _ _ _ := rfl
 
-/-- The component of `congruenceLoopGroupIncl` at `R` is the subgroup inclusion. -/
+/-- The component of {name}`congruenceLoopGroupIncl` at {lean}`R` is the subgroup inclusion. -/
 @[simp]
 lemma congruenceLoopGroupIncl_app (N : ℕ) (R : CommAlgCat.{w} k) :
     (congruenceLoopGroupIncl k H N).app R =
@@ -290,9 +309,9 @@ variable {k : Type u} [CommRing k] {H : Type v} [CommRing H] [_root_.HopfAlgebra
   (R : Type w) [CommRing R] [Algebra k R]
 
 variable (H) in
-/-- **Lifting jets of formally smooth groups.** If `H` is formally smooth over `k`, every point of
-`G(R⟦t⟧ ⧸ (t ^ N))` lifts to a positive loop in `G(R⟦t⟧)`: `R⟦t⟧` is complete for the ideal
-`(t ^ N) = (t) ^ N`. -/
+/-- *Lifting jets of formally smooth groups.* If {lean}`H` is formally smooth over {lean}`k`, every
+point of $`G(R[\![t]\!] / (t^N))` lifts to a positive loop in $`G(R[\![t]\!])`: $`R[\![t]\!]` is
+complete for the ideal $`(t^N) = (t)^N`. -/
 theorem mkₐ_span_X_pow_comp_surjective [Algebra.FormallySmooth k H] (N : ℕ) :
     Function.Surjective
       ((Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ N})).comp :
@@ -308,11 +327,11 @@ theorem mkₐ_span_X_pow_comp_surjective [Algebra.FormallySmooth k H] (N : ℕ) 
       exact IsAdicComplete.pow hN.ne'
     exact Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete
 
-/-- **Positive loops modulo `K_N` are jets.** If `H` is formally smooth over `k`, reduction modulo
-`t ^ N` is an isomorphism `L⁺G(R) / K_N(R) ≅ G(R⟦t⟧ ⧸ (t ^ N))`; the corresponding
-multiplicative equivalence is `quotientCongruenceSubgroupEquiv` applied to
-`mkₐ_span_X_pow_comp_surjective`. Without smoothness the map is still injective,
-`quotientCongruenceSubgroupHom_injective`. -/
+/-- *Positive loops modulo $`K_N` are jets.* If {lean}`H` is formally smooth over {lean}`k`,
+reduction modulo $`t^N` is an isomorphism $`L^+G(R) / K_N(R) \cong G(R[\![t]\!] / (t^N))`; the
+corresponding multiplicative equivalence is {name}`quotientCongruenceSubgroupEquiv` applied to
+{name}`mkₐ_span_X_pow_comp_surjective`. Without smoothness the map is still injective,
+{name}`quotientCongruenceSubgroupHom_injective`. -/
 theorem quotientCongruenceSubgroupHom_span_X_pow_bijective [Algebra.FormallySmooth k H]
     (N : ℕ) :
     Function.Bijective
@@ -347,31 +366,32 @@ namespace CommHopfAlgCat
 
 variable (k : Type u) [CommRing k]
 
-/-- The formal loop group as a functor of the commutative Hopf algebra `H` and of the
-coefficient algebra `R`: `(H, R) ↦ LG(R) = G(R⸨t⸩)`, contravariant in `H`. -/
+/-- The formal loop group as a functor of the commutative Hopf algebra $`H` and of the
+coefficient algebra $`R`: $`(H, R) \mapsto LG(R) = G(R(\!(t)\!))`, contravariant in $`H`. -/
 @[expose] noncomputable def loopGroupFunctor :
     (_root_.CommHopfAlgCat.{v} k)ᵒᵖ ⥤ CommAlgCat.{w} k ⥤ GrpCat.{max v w} :=
   pointsFunctor ⋙ (Functor.whiskeringLeft _ _ _).obj (CommAlgCat.laurentSeries k)
 
-/-- The positive formal loop group as a functor of the commutative Hopf algebra `H` and of the
-coefficient algebra `R`: `(H, R) ↦ L⁺G(R) = G(R⟦t⟧)`, contravariant in `H`. -/
+/-- The positive formal loop group as a functor of the commutative Hopf algebra $`H` and of the
+coefficient algebra $`R`: $`(H, R) \mapsto L^+G(R) = G(R[\![t]\!])`, contravariant in $`H`. -/
 @[expose] noncomputable def positiveLoopGroupFunctor :
     (_root_.CommHopfAlgCat.{v} k)ᵒᵖ ⥤ CommAlgCat.{w} k ⥤ GrpCat.{max v w} :=
   pointsFunctor ⋙ (Functor.whiskeringLeft _ _ _).obj (CommAlgCat.powerSeries k)
 
-/-- The homomorphisms `L⁺G(R) → LG(R)`, natural in both `H` and `R`. -/
+/-- The homomorphisms $`L^+G(R) \to LG(R)`, natural in both $`H` and $`R`. -/
 noncomputable def positiveLoopToLoop :
     positiveLoopGroupFunctor.{u, v, w} k ⟶ loopGroupFunctor k :=
   Functor.whiskerLeft pointsFunctor
     ((Functor.whiskeringLeft _ _ _).map (CommAlgCat.ofPowerSeries k))
 
-/-- At a commutative Hopf algebra `H`, `loopGroupFunctor` is the loop group of `H`. -/
+/-- At a commutative Hopf algebra {lean}`H`, {name}`loopGroupFunctor` is the loop group of
+{lean}`H`. -/
 lemma loopGroupFunctor_obj (H : (_root_.CommHopfAlgCat.{v} k)ᵒᵖ) :
     (loopGroupFunctor.{u, v, w} k).obj H = HopfAlgebra.loopGroup k H.unop :=
   (rfl)
 
-/-- At a commutative Hopf algebra `H`, `positiveLoopGroupFunctor` is the positive loop group of
-`H`. -/
+/-- At a commutative Hopf algebra {lean}`H`, {name}`positiveLoopGroupFunctor` is the positive loop
+group of {lean}`H`. -/
 lemma positiveLoopGroupFunctor_obj (H : (_root_.CommHopfAlgCat.{v} k)ᵒᵖ) :
     (positiveLoopGroupFunctor.{u, v, w} k).obj H = HopfAlgebra.positiveLoopGroup k H.unop :=
   (rfl)
@@ -388,8 +408,8 @@ lemma positiveLoopGroupFunctor_map_app_apply {H K : (_root_.CommHopfAlgCat.{v} k
     ((positiveLoopGroupFunctor k).map φ).app R g = BialgHom.mapDomain φ.unop.hom g :=
   (rfl)
 
-/-- At a commutative Hopf algebra `H`, `positiveLoopToLoop` is
-`HopfAlgebra.positiveLoopToLoop`. -/
+/-- At a commutative Hopf algebra {lean}`H`, {name}`positiveLoopToLoop` is
+{name}`HopfAlgebra.positiveLoopToLoop`. -/
 lemma positiveLoopToLoop_app (H : (_root_.CommHopfAlgCat.{v} k)ᵒᵖ) :
     (positiveLoopToLoop.{u, v, w} k).app H = HopfAlgebra.positiveLoopToLoop k H.unop :=
   (rfl)

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Reductive
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.LieContainment
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Differential
 
+set_option doc.verso true
+
 /-!
 # The central action in differentiated reductive representations
 
@@ -19,16 +21,16 @@ This supplies the central-action condition in complete reducibility for reductiv
 arbitrary representations of a reductive Lie algebra need not satisfy that condition.
 
 The center is the Lie algebra of the solvable radical, which is a torus. The comparison uses
-`FiniteTypeCommHopfAlgCat.lieIdeal_solvableRadicalDefiningIdeal_eq_radical`,
+{name (full := TauCeti.FiniteTypeCommHopfAlgCat.lieIdeal_solvableRadicalDefiningIdeal_eq_radical)}`FiniteTypeCommHopfAlgCat.lieIdeal_solvableRadicalDefiningIdeal_eq_radical`,
 the inclusion of the Lie center in the Lie radical, and
-`reductiveCommHopfAlgProperty.torus_solvableRadical`. The torus weight decomposition then
-diagonalizes its differentiated action.
+{name (full := TauCeti.reductiveCommHopfAlgProperty.torus_solvableRadical)}`reductiveCommHopfAlgProperty.torus_solvableRadical`.
+The torus weight decomposition then diagonalizes its differentiated action.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 19 and 22.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and I.7.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 19 and 22.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and I.7.
 -/
 
 public section

@@ -11,47 +11,50 @@ import TauCeti.Algebra.AlgebraicGroup.Connected.Irreducible
 import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Coinvariants
 import TauCeti.Algebra.AlgebraicGroup.Parabolic.ProjectiveOrbit
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearly reductive subgroups containing a Borel subgroup
 
-Let `G` be a reduced affine group of finite type over an algebraically closed field `k` and let
-`N` be a closed subgroup, cut out by the Hopf ideal `I`. Write `O(G)^N` for the algebra of
-functions on `G` invariant under right translation by `N`.
+Let $`G` be a reduced affine group of finite type over an algebraically closed field $`k` and let
+$`N` be a closed subgroup, cut out by the Hopf ideal $`I`. Write $`O(G)^N` for the algebra of
+functions on $`G` invariant under right translation by $`N`.
 
-When `Spec O(G)^N` represents the homogeneous quotient `G/N`, that quotient is affine, and it is
-proper exactly when `N` contains a Borel subgroup of `G`. An affine scheme over `k` is proper
-exactly when its coordinate algebra is finite-dimensional, so `O(G)^N` is finite-dimensional
-exactly when `N` contains a Borel subgroup
-(`TauCeti.HopfIdeal.finite_coinvariants_iff_exists_le_isBorelOverAlgClosed`).
+When $`\operatorname{Spec} O(G)^N` represents the homogeneous quotient $`G/N`, that quotient is
+affine, and it is proper exactly when $`N` contains a Borel subgroup of $`G`. An affine scheme over
+$`k` is proper exactly when its coordinate algebra is finite-dimensional, so $`O(G)^N` is
+finite-dimensional exactly when $`N` contains a Borel subgroup
+({forward}`TauCeti.HopfIdeal.finite_coinvariants_iff_exists_le_isBorelOverAlgClosed`).
 
-The quotient by a linearly reductive subgroup `N` is of this kind. If moreover `G` is connected,
-its coordinate algebra is a domain, so a finite-dimensional algebra of invariant functions
-consists of the constants; and a linearly reductive subgroup with only constant invariant
-functions is the whole group. Hence a linearly reductive closed subgroup of a connected group
-that contains a Borel subgroup is the whole group
-(`TauCeti.HopfIdeal.IsBorelOverAlgClosed.eq_bot_of_le_of_isLinearlyReductive`). This applies to
-a Borel subgroup that is a torus, tori being linearly reductive.
+The quotient by a linearly reductive subgroup $`N` is of this kind. If moreover $`G` is connected,
+its coordinate algebra is a domain, so a finite-dimensional algebra of invariant functions consists
+of the constants; and a linearly reductive subgroup with only constant invariant functions is the
+whole group. Hence a linearly reductive closed subgroup of a connected group that contains a Borel
+subgroup is the whole group
+({forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.eq_bot_of_le_of_isLinearlyReductive`). This
+applies to a Borel subgroup that is a torus, tori being linearly reductive.
 
-As everywhere for closed subgroups in Hopf coordinates, the order is reversed: `I ≤ B` says that
-the subgroup cut out by `I` contains the subgroup cut out by `B`, and `I = ⊥` says that it is the
-whole group.
+As everywhere for closed subgroups in Hopf coordinates, the order is reversed: $`I \le B` says that
+the subgroup cut out by $`I` contains the subgroup cut out by $`B`, and $`I = \bot` says that it is
+the whole group.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.finite_coinvariants_iff_exists_le_isBorelOverAlgClosed`: when the spectrum
-  of the invariants represents `G/N`, the invariants are finite-dimensional exactly when `N`
-  contains a Borel subgroup.
-* `TauCeti.HopfIdeal.IsBorelOverAlgClosed.eq_bot_of_le_of_isLinearlyReductive`: a linearly
+* {forward}`TauCeti.HopfIdeal.finite_coinvariants_iff_exists_le_isBorelOverAlgClosed`: when the
+  spectrum of the invariants represents $`G/N`, the invariants are finite-dimensional exactly when
+  $`N` contains a Borel subgroup.
+* {forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.eq_bot_of_le_of_isLinearlyReductive`: a linearly
   reductive closed subgroup of a connected group that contains a Borel subgroup is the whole
   group.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §11.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §11.
 * M. Kohls, *A user friendly proof of Nagata's characterization of linearly reductive groups in
   positive characteristics*, Linear Multilinear Algebra 59 (2011), 271--278.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 17.9 and Chapter 12.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 17.9 and Chapter 12.
 -/
 
 public section
@@ -65,11 +68,12 @@ universe u
 variable {k : Type u} [Field k] [IsAlgClosed k] {G : FiniteTypeCommHopfAlgCat.{u, u} k}
   [IsReduced G] {I : HopfIdeal k G}
 
-/-- **An affine homogeneous quotient has finite-dimensional coordinate algebra exactly when the
-subgroup contains a Borel subgroup.** Let `G` be a reduced affine group of finite type over an
-algebraically closed field `k` and let `I` cut out a closed subgroup `N` such that the spectrum of
-the algebra `O(G)^N` of right `N`-invariant functions represents the homogeneous quotient `G/N`.
-Then `O(G)^N` is finite-dimensional over `k` exactly when `N` contains a Borel subgroup of `G`. -/
+/-- *An affine homogeneous quotient has finite-dimensional coordinate algebra exactly when the
+subgroup contains a Borel subgroup.* Let {lean}`G` be a reduced affine group of finite type over an
+algebraically closed field {lean}`k` and let {lean}`I` cut out a closed subgroup $`N` such that the
+spectrum of the algebra $`O(G)^N` of right $`N`-invariant functions represents the homogeneous
+quotient $`G/N`. Then $`O(G)^N` is finite-dimensional over {lean}`k` exactly when $`N` contains a
+Borel subgroup of {lean}`G`. -/
 theorem finite_coinvariants_iff_exists_le_isBorelOverAlgClosed
     [IsIso (I.fppfHomogeneousQuotientToCoinvariantsPoints (H := G.obj))] :
     Module.Finite k I.coinvariants ↔
@@ -88,14 +92,14 @@ theorem finite_coinvariants_iff_exists_le_isBorelOverAlgClosed
   exact ((IsProper.SpecMap_iff _).trans RingHom.finite_algebraMap).symm
 
 omit [IsAlgClosed k] in
-/-- **A linearly reductive closed subgroup of a connected group that contains a Borel subgroup
-is the whole group.** Let `G` be a reduced connected affine group of finite type over an
-algebraically closed field, and let `I` cut out a linearly reductive closed subgroup `N` that
-contains the Borel subgroup cut out by `B`. Then `I = ⊥`, that is `N = G`.
+/-- *A linearly reductive closed subgroup of a connected group that contains a Borel subgroup
+is the whole group.* Let {lean}`G` be a reduced connected affine group of finite type over an
+algebraically closed field, and let {lean}`I` cut out a linearly reductive closed subgroup $`N` that
+contains the Borel subgroup cut out by {lean}`B`. Then $`I = \bot`, that is $`N = G`.
 
-Taking `I = B`, a Borel subgroup of `G` that is linearly reductive, for instance a torus, is
-equal to `G`. Connectedness is needed: the trivial subgroup of a nontrivial finite constant group
-is linearly reductive and is a Borel subgroup. -/
+Taking $`I = B`, a Borel subgroup of {lean}`G` that is linearly reductive, for instance a torus, is
+equal to {lean}`G`. Connectedness is needed: the trivial subgroup of a nontrivial finite constant
+group is linearly reductive and is a Borel subgroup. -/
 theorem IsBorelOverAlgClosed.eq_bot_of_le_of_isLinearlyReductive
     [ConnectedSpace (PrimeSpectrum G)] {B : HopfIdeal k G} (hB : IsBorelOverAlgClosed k G B)
     (hIB : I ≤ B) (hlr : Coalgebra.IsLinearlyReductive.{u, u, u} k (G ⧸ I.toIdeal)) :

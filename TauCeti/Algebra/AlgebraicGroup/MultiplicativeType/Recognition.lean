@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Commutative
 public import TauCeti.Algebra.AlgebraicGroup.Representation.SemisimplePoint.BaseChange
 import TauCeti.Algebra.Coalgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing groups of multiplicative type from geometric points
@@ -18,20 +21,19 @@ For a geometrically reduced finite-type affine group, being of multiplicative ty
 equivalent to commutativity together with semisimplicity of every point of its geometric
 fibre. The original field need not be perfect.
 
-The statement uses `geometricallySemisimplePointsCommHopfAlgProperty`, testing points
-with values in the algebraic closure on the original group's finite-dimensional representations.
-This is the usual geometric criterion:
-after passage to an algebraic closure, commuting semisimple points give a diagonalizable group.
-The reducedness assumption keeps infinitesimal groups visible; without it even `αₚ` would
-pass the point test.
+The statement uses {forward_lean (ns := TauCeti)}`geometricallySemisimplePointsCommHopfAlgProperty`,
+testing points with values in the algebraic closure on the original group's finite-dimensional
+representations. This is the usual geometric criterion: after passage to an algebraic closure,
+commuting semisimple points give a diagonalizable group. The reducedness assumption keeps
+infinitesimal groups visible; without it even $`\alpha_p` would pass the point test.
 
 The recognition argument uses
-`DiagonalizableGroup.groupLikeSpannedProperty_iff_isCocomm_and_forall_isSemisimplePoint`.
+{name (full := TauCeti.DiagonalizableGroup.groupLikeSpannedProperty_iff_isCocomm_and_forall_isSemisimplePoint)}`DiagonalizableGroup.groupLikeSpannedProperty_iff_isCocomm_and_forall_isSemisimplePoint`.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §3.2.
-* J. S. Milne, *Algebraic Groups* (2017), §§12.c and 12.d.
+* T. A. Springer, _Linear Algebraic Groups_, §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §§12.c and 12.d.
 -/
 
 public section

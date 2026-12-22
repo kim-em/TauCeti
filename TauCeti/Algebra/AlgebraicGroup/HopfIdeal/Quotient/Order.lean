@@ -6,31 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point compatibility for order maps between Hopf-ideal quotients
 
-If `I ≤ J` are Hopf ideals in a commutative Hopf algebra `H`, then the quotient map
-`H ⟶ H ⧸ J` kills `I`, so it factors through a coordinate morphism
-`H ⧸ I ⟶ H ⧸ J`. Contravariantly, this is the map on closed-subgroup functors induced by
-the inclusion of the subgroup cut out by `J` into the subgroup cut out by `I`.
+If $`I \le J` are Hopf ideals in a commutative Hopf algebra $`H`, then the quotient map
+$`H \longrightarrow H / J` kills $`I`, so it factors through a coordinate morphism
+$`H / I \longrightarrow H / J`. Contravariantly, this is the map on closed-subgroup functors induced
+by the inclusion of the subgroup cut out by $`J` into the subgroup cut out by $`I`.
 
 This file records the compatibility of that quotient-to-quotient morphism with the
 already-defined point subgroup inclusions. The coordinate-level morphism itself is defined in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic`.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic`.
 
 ## Main declarations
 
-* `CommHopfAlgCat.quotientPointsHom_mapPointsFunctor_quotientMapOfLe_app`: on points,
-  precomposition with `quotientMapOfLe` is compatible with the ambient quotient-points
-  inclusions.
+* {forward}`CommHopfAlgCat.quotientPointsHom_mapPointsFunctor_quotientMapOfLe_app`: on points,
+  precomposition with {name (full := CommHopfAlgCat.quotientMapOfLe)}`quotientMapOfLe` is compatible
+  with the ambient quotient-points inclusions.
 
 ## References
 
 This is point-level bookkeeping for the correspondence between Hopf ideals and closed subgroup
 schemes. It uses the quotient universal property from
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic` and the cut-out subgroup order API from
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order`.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic` and the cut-out subgroup order API
+from {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order`.
 -/
 
 public section
@@ -47,11 +50,11 @@ namespace CommHopfAlgCat
 
 variable {R : Type u} [CommRing R]
 
-/-- On points, precomposition with `quotientMapOfLe` is compatible with the ambient
+/-- On points, precomposition with {name}`quotientMapOfLe` is compatible with the ambient
 quotient-points inclusions.
 
-Starting with a point of `H ⧸ J`, mapping it to a point of `H ⧸ I` and then including into
-ambient `H`-points gives the same ambient point as the direct inclusion from `H ⧸ J`. -/
+Starting with a point of $`H / J`, mapping it to a point of $`H / I` and then including into
+ambient {lean}`H`-points gives the same ambient point as the direct inclusion from $`H / J`. -/
 @[simp]
 lemma _root_.CommHopfAlgCat.quotientPointsHom_mapPointsFunctor_quotientMapOfLe_app
     (H : _root_.CommHopfAlgCat.{v} R) {I J : HopfIdeal R H} (hIJ : I ≤ J)
@@ -66,7 +69,7 @@ lemma _root_.CommHopfAlgCat.quotientPointsHom_mapPointsFunctor_quotientMapOfLe_a
     quotientMapOfLe_mk, quotientPointsHom_apply_apply]
 
 /-- The pointwise form of
-`CommHopfAlgCat.quotientPointsHom_mapPointsFunctor_quotientMapOfLe_app`. -/
+{name}`CommHopfAlgCat.quotientPointsHom_mapPointsFunctor_quotientMapOfLe_app`. -/
 @[simp]
 lemma _root_.CommHopfAlgCat.quotientPointsHom_mapPointsFunctor_quotientMapOfLe_app_apply
     (H : _root_.CommHopfAlgCat.{v} R) {I J : HopfIdeal R H} (hIJ : I ≤ J)
@@ -78,7 +81,7 @@ lemma _root_.CommHopfAlgCat.quotientPointsHom_mapPointsFunctor_quotientMapOfLe_a
   rw [quotientPointsHom_mapPointsFunctor_quotientMapOfLe_app, quotientPointsHom_apply_apply]
 
 /-- Under the quotient-point subgroup isomorphisms, the points map induced by
-`quotientMapOfLe` is exactly the subgroup inclusion attached to `I ≤ J`. -/
+{name}`quotientMapOfLe` is exactly the subgroup inclusion attached to $`I \le J`. -/
 @[simp]
 lemma _root_.CommHopfAlgCat.quotientPointsSubgroupIso_hom_mapPointsFunctor_quotientMapOfLe_app
     (H : _root_.CommHopfAlgCat.{v} R) {I J : HopfIdeal R H} (hIJ : I ≤ J)

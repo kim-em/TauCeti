@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected closed subgroups with zero Lie algebra
 
-Let `I` be a Hopf ideal of a commutative Hopf algebra `H` over a field `k`, cutting out a closed
-subgroup `N` of the affine group `G = Spec H`. The Lie algebra of `N` is the Lie subalgebra
-`I.lieSubalgebra` of `Lie G`. If `N` is connected and of finite type, then `Lie N = 0` exactly when
-`N` is the trivial subgroup, that is, when `I` is the augmentation ideal of `H`.
+Let $`I` be a Hopf ideal of a commutative Hopf algebra $`H` over a field $`k`, cutting out a closed
+subgroup $`N` of the affine group $`G = \operatorname{Spec} H`. The Lie algebra of $`N` is the Lie
+subalgebra {name (full := TauCeti.HopfIdeal.lieSubalgebra)}`lieSubalgebra` of $`I` in
+$`\operatorname{Lie} G`. If $`N` is connected and of finite type,
+then $`\operatorname{Lie} N = 0` exactly when $`N` is the trivial subgroup, that is, when $`I` is
+the augmentation ideal of $`H`.
 
 This is the closed-subgroup form of the fact that a connected affine group of finite type with zero
-tangent space is trivial (`TauCeti.HopfIdeal.augmentation_eq_bot_iff_finrank_lie_eq_zero`), applied
-to the coordinate ring `H ⧸ I` of `N`. Neither `N` nor `G` is assumed smooth or reduced, and `G`
-need not be connected or of finite type. It complements the criterion
-`TauCeti.HopfIdeal.eq_bot_of_lieSubalgebra_eq_top` for smooth closed subgroups with the full Lie
-algebra.
+tangent space is trivial ({name}`TauCeti.HopfIdeal.augmentation_eq_bot_iff_finrank_lie_eq_zero`),
+applied to the coordinate ring $`H / I` of $`N`. Neither $`N` nor $`G` is assumed smooth or reduced,
+and $`G` need not be connected or of finite type. It complements the criterion
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.LieAlgebra")}`TauCeti.HopfIdeal.eq_bot_of_lieSubalgebra_eq_top`
+for smooth closed subgroups with the full Lie algebra.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.lieSubalgebra_eq_bot_iff`: a closed subgroup with connected spectrum and
-  finitely generated augmentation ideal has zero Lie algebra exactly when it is trivial.
-* `TauCeti.HopfIdeal.lieSubalgebra_eq_bot_iff_of_geometricallyConnected`: the specialization to
-  geometrically connected closed subgroups of finite type.
+* {forward}`TauCeti.HopfIdeal.lieSubalgebra_eq_bot_iff`: a closed subgroup with connected spectrum
+  and finitely generated augmentation ideal has zero Lie algebra exactly when it is trivial.
+* {forward}`TauCeti.HopfIdeal.lieSubalgebra_eq_bot_iff_of_geometricallyConnected`: the
+  specialization to geometrically connected closed subgroups of finite type.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2.15--2.17 and Chapter 10.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2.15--2.17 and Chapter 10.
 -/
 
 public section
@@ -43,9 +48,9 @@ universe u v
 
 variable {k : Type u} [Field k]
 
-/-- **A connected closed subgroup with finitely generated augmentation ideal has zero Lie algebra
-exactly when it is trivial.** The closed subgroup cut out by `I` has coordinate ring `H ⧸ I`, and
-it is trivial when `I` is the augmentation ideal. -/
+/-- *A connected closed subgroup with finitely generated augmentation ideal has zero Lie algebra
+exactly when it is trivial.* The closed subgroup cut out by {lean}`I` has coordinate ring $`H / I`,
+and it is trivial when {lean}`I` is the augmentation ideal. -/
 theorem lieSubalgebra_eq_bot_iff {H : Type v} [CommRing H] [HopfAlgebra k H] (I : HopfIdeal k H)
     [ConnectedSpace (PrimeSpectrum (H ⧸ I.toIdeal))]
     (hfg : (Bialgebra.AugmentationIdeal k (H ⧸ I.toIdeal)).FG) :
@@ -58,8 +63,8 @@ theorem lieSubalgebra_eq_bot_iff {H : Type v} [CommRing H] [HopfAlgebra k H] (I 
   exact (augmentation_quotient_eq_bot_iff I).mp
     ((augmentation_eq_bot_iff_finrank_lie_eq_zero hfg).mpr Module.finrank_zero_of_subsingleton)
 
-/-- **A geometrically connected closed subgroup of finite type has zero Lie algebra exactly when
-it is trivial.** No smoothness is assumed, and the ambient group need not be connected or of
+/-- *A geometrically connected closed subgroup of finite type has zero Lie algebra exactly when
+it is trivial.* No smoothness is assumed, and the ambient group need not be connected or of
 finite type. -/
 theorem lieSubalgebra_eq_bot_iff_of_geometricallyConnected {K : _root_.CommHopfAlgCat.{v} k}
     (I : HopfIdeal k K) [Algebra.FiniteType k (K ⧸ I.toIdeal)]

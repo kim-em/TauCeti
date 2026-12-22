@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.Commutative
 public import TauCeti.Algebra.HopfAlgebra.Antipode
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unipotent-part endomorphism of a commutative affine group
@@ -15,17 +18,18 @@ import TauCeti.RingTheory.FiniteType.PointSeparation
 For a reduced commutative affine group of finite type over an algebraically closed field,
 Jordan decomposition is regular: both factors come from endomorphisms of the group scheme.
 This file constructs the unipotent projection as the convolution product of the inverse of
-the semisimple projection with the identity. Its action on base-valued points is `g ↦ g_u`.
+the semisimple projection with the identity. Its action on base-valued points is $`g \mapsto g_u`.
 
-The construction uses `semisimplePartBialgHom`, which already represents `g ↦ g_s`.
-The two endomorphisms are complementary idempotents. Their convolution product is the
-identity over every test algebra, including nonreduced algebras. These identities allow the
-semisimple and unipotent factors to be realized as closed subgroup schemes.
+The construction uses {forward_lean (ns := TauCeti.HopfAlgebra.Point)}`semisimplePartBialgHom`,
+which already represents $`g \mapsto g_s`. The two endomorphisms are complementary idempotents.
+Their convolution product is the identity over every test algebra, including nonreduced algebras.
+These identities allow the semisimple and unipotent factors to be realized as closed subgroup
+schemes.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §4.7.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.4 and 3.1.
+* A. Borel, _Linear Algebraic Groups_, §4.7.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.4 and 3.1.
 -/
 
 public section
@@ -75,7 +79,7 @@ theorem mapDomain_semisimplePartBialgHom_mul_mapDomain_unipotentPartBialgHom
         (toConv (semisimplePartBialgHom k H : H →ₐ[k] H))
   simp [hinv]
 
-/-- The unipotent-part endomorphism represents `g ↦ g_u` on base-valued points. -/
+/-- The unipotent-part endomorphism represents $`g \mapsto g_u` on base-valued points. -/
 theorem mapDomain_unipotentPartBialgHom (g : WithConv (H →ₐ[k] k)) :
     BialgHom.mapDomain (unipotentPartBialgHom k H) g = unipotentPart k H k g := by
   apply mul_left_cancel (a := semisimplePart k H k g)

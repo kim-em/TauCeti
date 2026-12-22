@@ -8,26 +8,34 @@ module
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.Jet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive loop group of the additive group
 
-For the additive group `𝔾ₐ = Spec (SymmetricAlgebra k k)` over a commutative ring `k`, the
-positive loop group is `L⁺𝔾ₐ(R) = 𝔾ₐ(R⟦X⟧) = (R⟦X⟧, +)`, and an arc `a = Σ aₙ Xⁿ` is the
-sequence of its coefficients `aₙ ∈ R`. So `L⁺𝔾ₐ` is the infinite-dimensional affine space with
-coordinates the coefficients of the arc: its coordinate Hopf algebra
-`positiveLoopHopfAlgebra k (SymmetricAlgebra k k)` is the polynomial algebra `MvPolynomial ℕ k`,
-the variable `Xₙ` being the function `arcCoeff k n` taking an arc to its `n`-th coefficient.
+For the additive group $`\mathbb{G}_a = \operatorname{Spec}(\operatorname{SymmetricAlgebra}(k, k))`
+over a commutative ring $`k`, the positive loop group is
+$`L^+\mathbb{G}_a(R) = \mathbb{G}_a(R[\![X]\!]) = (R[\![X]\!], +)`, and an arc $`a = \Sigma a_n X^n`
+is the sequence of its coefficients $`a_n \in R`. So $`L^+\mathbb{G}_a` is the infinite-dimensional
+affine space with coordinates the coefficients of the arc: its coordinate Hopf algebra
+{name (full := TauCeti.HopfAlgebra.positiveLoopHopfAlgebra)}`positiveLoopHopfAlgebra` of $`k` and
+{name}`SymmetricAlgebra` $`k` $`k` is the polynomial algebra
+$`\operatorname{MvPolynomial}(\mathbb{N}, k)`, the variable $`X_n` being the function
+$`\operatorname{arcCoeff}(k, n)` taking an arc to its $`n`-th coefficient.
 
 ## Main definitions
 
-* `TauCeti.AdditiveGroup.arcCoeff k n`: the `n`-th coefficient of the arc, a function on `L⁺𝔾ₐ`.
-* `TauCeti.AdditiveGroup.positiveLoopHopfAlgebraAlgEquiv`: the coordinate Hopf algebra of
-  `L⁺𝔾ₐ` is `MvPolynomial ℕ k`, with `arcCoeff k n ↦ Xₙ`.
+* {forward}`TauCeti.AdditiveGroup.arcCoeff` applied to $`k` and $`n`: the $`n`-th coefficient of the
+  arc, a function on $`L^+\mathbb{G}_a`.
+* {forward}`TauCeti.AdditiveGroup.positiveLoopHopfAlgebraAlgEquiv`: the coordinate Hopf algebra of
+  $`L^+\mathbb{G}_a` is $`\operatorname{MvPolynomial}(\mathbb{N}, k)`, with
+  $`\operatorname{arcCoeff}(k, n) \mapsto X_n`.
 
 ## References
 
-* E. Frenkel, *Langlands correspondence for loop groups*, Cambridge Studies in Advanced
+* E. Frenkel, _Langlands correspondence for loop groups_, Cambridge Studies in Advanced
   Mathematics 103 (2007), §1.3.1.
 -/
 
@@ -39,16 +47,18 @@ namespace TauCeti.AdditiveGroup
 
 variable (k : Type*) [CommRing k]
 
-/-- **The `n`-th coefficient of the arc**, the function on the positive loop group `L⁺𝔾ₐ` taking
-an arc `a ∈ R⟦X⟧` of `𝔾ₐ` to its `n`-th coefficient (`ofConv_apply_arcCoeff`): the `n`-th
-coefficient of the universal arc. -/
+/-- *The {lean}`n`-th coefficient of the arc*, the function on the positive loop group
+$`L^+\mathbb{G}_a` taking an arc $`a \in R[\![X]\!]` of $`\mathbb{G}_a` to its {lean}`n`-th
+coefficient ({forward}`ofConv_apply_arcCoeff`): the {lean}`n`-th coefficient of the universal arc.
+-/
 noncomputable def arcCoeff (n : ℕ) : positiveLoopHopfAlgebra k (SymmetricAlgebra k k) :=
   PowerSeries.coeff n
     ((positiveLoopPointsMulEquiv k _ _ (toConv (AlgHom.id k _))).ofConv (ι k k 1))
 
 variable {k}
 
-/-- A point of `L⁺𝔾ₐ` takes the value `aₙ` on `arcCoeff k n`, where `a ∈ R⟦X⟧` is its arc. -/
+/-- A point of $`L^+\mathbb{G}_a` takes the value $`a_n` on {lean}`arcCoeff k n`, where
+$`a \in R[\![X]\!]` is its arc. -/
 @[simp]
 theorem ofConv_apply_arcCoeff {R : Type*} [CommRing R] [Algebra k R]
     (x : WithConv (positiveLoopHopfAlgebra k (SymmetricAlgebra k k) →ₐ[k] R)) (n : ℕ) :
@@ -75,10 +85,11 @@ private theorem universalArcPoint_arcCoeff (n : ℕ) :
     toConv_ofConv, MulEquiv.apply_symm_apply, gaPointsMulEquiv_symm_apply_ι, toAdd_ofAdd,
     PowerSeries.coeff_mk]
 
-/-- **The coordinate Hopf algebra of `L⁺𝔾ₐ` is a polynomial algebra in the coefficients of the
-arc.** The positive loop group of `𝔾ₐ` is the affine space with coordinates the coefficients of
-the arc: `positiveLoopHopfAlgebra k (SymmetricAlgebra k k) ≃ₐ[k] MvPolynomial ℕ k`, taking the
-`n`-th coefficient `arcCoeff k n` to `Xₙ`. -/
+/-- *The coordinate Hopf algebra of $`L^+\mathbb{G}_a` is a polynomial algebra in the coefficients
+of the arc.* The positive loop group of $`\mathbb{G}_a` is the affine space with coordinates the
+coefficients of the arc:
+{lean}`positiveLoopHopfAlgebra k (SymmetricAlgebra k k) ≃ₐ[k] MvPolynomial ℕ k`, taking the $`n`-th
+coefficient $`\operatorname{arcCoeff}(k, n)` to $`X_n`. -/
 noncomputable def positiveLoopHopfAlgebraAlgEquiv :
     positiveLoopHopfAlgebra k (SymmetricAlgebra k k) ≃ₐ[k] MvPolynomial ℕ k :=
   AlgEquiv.ofAlgHom (universalArcPoint k) (MvPolynomial.aeval (arcCoeff k))

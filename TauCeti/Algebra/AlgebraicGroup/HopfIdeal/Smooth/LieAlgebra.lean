@@ -12,45 +12,49 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Dimension
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.RingTheory.Derivation.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth closed subgroups with the full Lie algebra
 
-Let `G` be a geometrically connected affine group of finite type over a field, and let
-`H ≤ G` be a smooth closed subgroup. If their Lie algebras agree, then `H = G`: a proper
+Let $`G` be a geometrically connected affine group of finite type over a field, and let
+$`H \le G` be a smooth closed subgroup. If their Lie algebras agree, then $`H = G`: a proper
 smooth closed subgroup has strictly smaller Lie dimension. The subgroup may be disconnected.
 In characteristic zero Cartier's theorem supplies subgroup smoothness automatically.
 
 The identity component also has the same Lie algebra as the group, because tangent vectors at
 the identity kill its defining idempotent.
 
-Applied inside the coordinate ring of a geometrically connected closed subgroup `A`, this gives
-the Lie inclusion criterion: in characteristic zero, `A` is contained in a closed subgroup `J`
-exactly when `Lie(A) ⊆ Lie(J)`. Indeed the image of `J` in `O(A)` cuts out `A ∩ J`, whose Lie
-algebra is `Lie(A) ∩ Lie(J) = Lie(A)`. Two geometrically connected closed subgroups with the same
-Lie algebra are therefore equal.
+Applied inside the coordinate ring of a geometrically connected closed subgroup $`A`, this gives the
+Lie inclusion criterion: in characteristic zero, $`A` is contained in a closed subgroup $`J` exactly
+when $`\operatorname{Lie}(A) \subseteq \operatorname{Lie}(J)`. Indeed the image of $`J` in $`O(A)`
+cuts out $`A \cap J`, whose Lie algebra is
+$`\operatorname{Lie}(A) \cap \operatorname{Lie}(J) = \operatorname{Lie}(A)`. Two geometrically
+connected closed subgroups with the same Lie algebra are therefore equal.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.lieSubalgebra_identityComponentHopfIdeal_eq_top`: the identity component
-  has the same Lie algebra as the group.
-* `TauCeti.HopfIdeal.eq_bot_of_lieSubalgebra_eq_top`: a smooth closed subgroup of a
+* {forward}`TauCeti.HopfIdeal.lieSubalgebra_identityComponentHopfIdeal_eq_top`: the identity
+  component has the same Lie algebra as the group.
+* {forward}`TauCeti.HopfIdeal.eq_bot_of_lieSubalgebra_eq_top`: a smooth closed subgroup of a
   geometrically connected finite-type affine group with the full Lie algebra is the whole group.
-* `TauCeti.HopfIdeal.eq_bot_of_lieSubalgebra_eq_top_of_charZero`: over any
+* {forward}`TauCeti.HopfIdeal.eq_bot_of_lieSubalgebra_eq_top_of_charZero`: over any
   characteristic-zero field, a closed subgroup scheme of a geometrically connected finite-type
   affine group with the full Lie algebra is the whole group.
-* `TauCeti.HopfIdeal.le_of_lieSubalgebra_le_of_geometricallyConnected`,
-  `TauCeti.HopfIdeal.le_iff_lieSubalgebra_le_of_geometricallyConnected`: over any
-  characteristic-zero field, a geometrically connected closed subgroup `A` of finite type lies in a
-  closed subgroup `J` exactly when `Lie(A) ⊆ Lie(J)`.
-* `TauCeti.HopfIdeal.eq_of_lieSubalgebra_eq_of_geometricallyConnected`: over any
+* {forward}`TauCeti.HopfIdeal.le_of_lieSubalgebra_le_of_geometricallyConnected`,
+  {forward}`TauCeti.HopfIdeal.le_iff_lieSubalgebra_le_of_geometricallyConnected`: over any
+  characteristic-zero field, a geometrically connected closed subgroup $`A` of finite type lies in a
+  closed subgroup $`J` exactly when $`\operatorname{Lie}(A) \subseteq \operatorname{Lie}(J)`.
+* {forward}`TauCeti.HopfIdeal.eq_of_lieSubalgebra_eq_of_geometricallyConnected`: over any
   characteristic-zero field, geometrically connected closed subgroups of finite type with the same
   Lie algebra are equal.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 -/
 
 public section
@@ -96,7 +100,7 @@ theorem eq_bot_of_lieSubalgebra_eq_top (hH : geometricallyConnectedCommHopfAlgPr
   exact lt_irrefl _ hlt
 
 /-- Over any field of characteristic zero, a closed subgroup scheme of a geometrically connected
-finite-type affine group with the full ambient Lie algebra is the whole group (`I = ⊥`). -/
+finite-type affine group with the full ambient Lie algebra is the whole group ($`I = \bot`). -/
 theorem eq_bot_of_lieSubalgebra_eq_top_of_charZero
     {k : Type u} [Field k] [CharZero k] {K : _root_.CommHopfAlgCat.{v} k} [Algebra.FiniteType k K]
     (hK : geometricallyConnectedCommHopfAlgProperty k K) (I : HopfIdeal k K)
@@ -109,13 +113,13 @@ section CharZero
 
 variable [CharZero k] {K : _root_.CommHopfAlgCat.{v} k}
 
-/-- **Lie inclusion criterion.** Over any field of characteristic zero, a geometrically connected
-closed subgroup `A` of finite type is contained in a closed subgroup `J` as soon as
-`Lie(A) ⊆ Lie(J)`. The subgroup `J` may be disconnected, and the ambient group need not be of
-finite type.
+/-- *Lie inclusion criterion.* Over any field of characteristic zero, a geometrically connected
+closed subgroup {lean}`A` of finite type is contained in a closed subgroup {lean}`J` as soon as
+$`\operatorname{Lie}(A) \subseteq \operatorname{Lie}(J)`. The subgroup {lean}`J` may be
+disconnected, and the ambient group need not be of finite type.
 
-The order on Hopf ideals reverses inclusion of closed subgroups, so `J ≤ A` says that the closed
-subgroup cut out by `A` lies in the one cut out by `J`. -/
+The order on Hopf ideals reverses inclusion of closed subgroups, so $`J \le A` says that the closed
+subgroup cut out by {lean}`A` lies in the one cut out by {lean}`J`. -/
 theorem le_of_lieSubalgebra_le_of_geometricallyConnected {A J : HopfIdeal k K}
     [Algebra.FiniteType k (K ⧸ A.toIdeal)]
     (hA : geometricallyConnectedCommHopfAlgProperty k (CommHopfAlgCat.quotient K A))
@@ -131,8 +135,9 @@ theorem le_of_lieSubalgebra_le_of_geometricallyConnected {A J : HopfIdeal k K}
   rwa [map_eq_bot_iff_le_ker _ _ (Bialgebra.Quotient.mkBialgHom_surjective A.toIdeal),
     kerOfSurjective_mkBialgHom] at hJ
 
-/-- Over any field of characteristic zero, a geometrically connected closed subgroup `A` of
-finite type is contained in a closed subgroup `J` exactly when `Lie(A) ⊆ Lie(J)`. -/
+/-- Over any field of characteristic zero, a geometrically connected closed subgroup {lean}`A` of
+finite type is contained in a closed subgroup {lean}`J` exactly when
+$`\operatorname{Lie}(A) \subseteq \operatorname{Lie}(J)`. -/
 theorem le_iff_lieSubalgebra_le_of_geometricallyConnected {A J : HopfIdeal k K}
     [Algebra.FiniteType k (K ⧸ A.toIdeal)]
     (hA : geometricallyConnectedCommHopfAlgProperty k (CommHopfAlgCat.quotient K A)) :

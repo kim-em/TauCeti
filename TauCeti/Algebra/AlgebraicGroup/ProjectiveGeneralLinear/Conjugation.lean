@@ -11,51 +11,62 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
 import TauCeti.LinearAlgebra.Matrix.Kronecker.MulLeftMulRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The conjugation homomorphism from `GLₙ` to `PGLₙ`
+# The conjugation homomorphism from $`\operatorname{GL}_n` to $`\operatorname{PGL}_n`
 
-An invertible matrix `g` acts on the matrix algebra `Mₙ` by the inner automorphism
-`x ↦ g x g⁻¹`. This file constructs the corresponding homomorphism of affine group schemes
-`GLₙ → PGLₙ` over a commutative ring `R`, where `PGLₙ` is the automorphism group scheme of `Mₙ`
-from `TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Basic`, and identifies:
+An invertible matrix $`g` acts on the matrix algebra $`M_n` by the inner automorphism
+$`x \mapsto g x g^{-1}`. This file constructs the corresponding homomorphism of affine group schemes
+$`\operatorname{GL}_n \to \operatorname{PGL}_n` over a commutative ring $`R`, where
+$`\operatorname{PGL}_n` is the automorphism group scheme of $`M_n` from
+{module}`TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Basic`, and identifies:
 
-* its effect on points: over every commutative `R`-algebra `A`, a point `g` of `GLₙ` goes to the
-  inner automorphism of `Mₙ(A)` defined by `g`;
+* its effect on points: over every commutative $`R`-algebra $`A`, a point $`g` of
+  $`\operatorname{GL}_n` goes to the inner automorphism of $`M_n(A)` defined by $`g`;
 * its kernel: a point lies in the scheme-theoretic kernel exactly when its matrix is central, and
-  over a field the kernel Hopf ideal is the defining ideal of the center `Z(GLₙ)` (which is
-  `𝔾ₘ` when `n > 0`, and trivial when `n = 0`);
+  over a field the kernel Hopf ideal is the defining ideal of the center $`Z(\operatorname{GL}_n)`
+  (which is $`\mathbb{G}_m` when $`n > 0`, and trivial when $`n = 0`);
 * its image on points with values in a local ring, in particular a field: by the Skolem–Noether
-  theorem every automorphism of `Mₙ(K)` over a local ring `K` is inner, so the map on `K`-points
-  is surjective. Together with the kernel computation, the `K`-points of `PGLₙ` are Mathlib's
-  `PGL(n, K) = GLₙ(K) / Z(GLₙ(K))` (`Matrix.ProjGenLinGroup.innerAut_bijective`).
+  theorem every automorphism of $`M_n(K)` over a local ring $`K` is inner, so the map on $`K`-points
+  is surjective. Together with the kernel computation, the $`K`-points of $`\operatorname{PGL}_n`
+  are Mathlib's $`\operatorname{PGL}(n, K) = \operatorname{GL}_n(K) / Z(\operatorname{GL}_n(K))`
+  ({name}`Matrix.ProjGenLinGroup.innerAut_bijective`).
 
-The pointwise facts about conjugation (`Matrix.GeneralLinearGroup.innerAut`, its kernel and its
-surjectivity over a local ring) are in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut`. In coordinates, the inner automorphism
-by `g` has, in the matrix-unit basis, the matrix whose entry at `((p, q), (i, j))` is
-`gₚᵢ (g⁻¹)ⱼq`. Over the coordinate algebra of `GLₙ`, this
-`conjugationMatrix` of the generic matrix is multiplicative, so it defines a coordinate morphism
-`O(GL_{n²}) → O(GLₙ)` which kills the defining ideal of `PGLₙ`.
+The pointwise facts about conjugation ({name}`Matrix.GeneralLinearGroup.innerAut`, its kernel and
+its surjectivity over a local ring) are in
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut`. In coordinates, the inner
+automorphism by $`g` has, in the matrix-unit basis, the matrix whose entry at $`((p, q), (i, j))` is
+$`g_{pi} (g^{-1})_jq`. Over the coordinate algebra of $`\operatorname{GL}_n`, this
+{forward (full := TauCeti.ProjectiveGeneralLinear.conjugationMatrix)}`conjugationMatrix` of the
+generic matrix is multiplicative, so it defines a coordinate morphism
+$`O(\operatorname{GL}_{n^2}) \to O(\operatorname{GL}_n)` which kills the defining ideal of
+$`\operatorname{PGL}_n`.
 
 ## Main declarations
 
-* `TauCeti.ProjectiveGeneralLinear.conjugationMatrix`: the matrix of `x ↦ X x Y` in the
-  matrix-unit basis.
-* `TauCeti.ProjectiveGeneralLinear.conjugationMap`: the coordinate morphism of `GLₙ → PGLₙ`.
-* `TauCeti.ProjectiveGeneralLinear.map_genericMatrix_conjugationMap`: in coordinates, it sends the
-  generic matrix of `GL_{n²}` to the conjugation matrix of the generic matrix of `GLₙ`.
-* `TauCeti.ProjectiveGeneralLinear.pointsMulEquiv_conjugationMap`: on points, it is
-  `Matrix.GeneralLinearGroup.innerAut`.
-* `TauCeti.ProjectiveGeneralLinear.mem_quotientPointsSubgroup_kernelHopfIdeal_conjugationMap_iff`
-  and `TauCeti.ProjectiveGeneralLinear.kernelHopfIdeal_conjugationMap`: its kernel is the center.
-* `TauCeti.ProjectiveGeneralLinear.mapPointsFunctor_conjugationMap_app_surjective`: it is
+* {forward}`TauCeti.ProjectiveGeneralLinear.conjugationMatrix`: the matrix of $`x \mapsto X x Y` in
+  the matrix-unit basis.
+* {forward}`TauCeti.ProjectiveGeneralLinear.conjugationMap`: the coordinate morphism of
+  $`\operatorname{GL}_n \to \operatorname{PGL}_n`.
+* {forward}`TauCeti.ProjectiveGeneralLinear.map_genericMatrix_conjugationMap`: in coordinates, it
+  sends the generic matrix of $`\operatorname{GL}_{n^2}` to the conjugation matrix of the generic
+  matrix of $`\operatorname{GL}_n`.
+* {forward}`TauCeti.ProjectiveGeneralLinear.pointsMulEquiv_conjugationMap`: on points, it is
+  {name}`Matrix.GeneralLinearGroup.innerAut`.
+* {forward}`TauCeti.ProjectiveGeneralLinear.mem_quotientPointsSubgroup_kernelHopfIdeal_conjugationMap_iff`
+  and {forward}`TauCeti.ProjectiveGeneralLinear.kernelHopfIdeal_conjugationMap`: its kernel is the
+  center.
+* {forward}`TauCeti.ProjectiveGeneralLinear.mapPointsFunctor_conjugationMap_app_surjective`: it is
   surjective on points with values in a local ring.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), where, for `n > 0`, `PGLₙ` is the quotient of `GLₙ` by
-  its center `𝔾ₘ` and is identified with the automorphism group functor of `Mₙ`.
+* J. S. Milne, _Algebraic Groups_ (2017), where, for $`n > 0`, $`\operatorname{PGL}_n` is the
+  quotient of $`\operatorname{GL}_n` by its center $`\mathbb{G}_m` and is identified with the
+  automorphism group functor of $`M_n`.
 -/
 
 public section
@@ -72,14 +83,14 @@ section ConjugationMatrix
 
 variable {n : ℕ} {S : Type v} [CommRing S]
 
-/-- The matrix, in the matrix-unit basis of `Mₙ(S)`, of the linear map `x ↦ X x Y`: the
-Kronecker product `X ⊗ Yᵀ`, reindexed along `finProdFinEquiv`. Its entry at `((p, q), (i, j))` is
-`Xₚᵢ Yⱼq`. -/
+/-- The matrix, in the matrix-unit basis of $`M_n(S)`, of the linear map $`x \mapsto X x Y`: the
+Kronecker product $`X \otimes Y^T`, reindexed along {name}`finProdFinEquiv`. Its entry at
+$`((p, q), (i, j))` is $`X_{pi} Y_jq`. -/
 def conjugationMatrix (X Y : Matrix (Fin n) (Fin n) S) : Matrix (Fin (n * n)) (Fin (n * n)) S :=
   Matrix.reindex finProdFinEquiv finProdFinEquiv (Matrix.kronecker X Yᵀ)
 
-/-- The entry of the conjugation matrix at `(a, c)` is `Xₚᵢ Yⱼq` for `(p, q)` and `(i, j)` the
-pairs numbered by `a` and `c`. -/
+/-- The entry of the conjugation matrix at $`(a, c)` is $`X_{pi} Y_jq` for $`(p, q)` and $`(i, j)`
+the pairs numbered by {lean}`a` and {lean}`c`. -/
 @[simp]
 theorem conjugationMatrix_apply (X Y : Matrix (Fin n) (Fin n) S) (a c : Fin (n * n)) :
     conjugationMatrix X Y a c = X (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm c).1 *
@@ -93,7 +104,7 @@ theorem conjugationMatrix_map {T : Type w} [CommRing T] {F : Type*} [FunLike F S
   ext a c
   simp [conjugationMatrix_apply]
 
-/-- `conjugationMatrix X Y` is the matrix of `x ↦ X x Y` in the matrix-unit basis. -/
+/-- {lean}`conjugationMatrix X Y` is the matrix of $`x \mapsto X x Y` in the matrix-unit basis. -/
 theorem toMatrix_mulLeft_comp_mulRight (X Y : Matrix (Fin n) (Fin n) S) :
     LinearMap.toMatrix (matrixUnitBasis n S) (matrixUnitBasis n S)
         (LinearMap.mulLeft S X ∘ₗ LinearMap.mulRight S Y) = conjugationMatrix X Y := by
@@ -116,7 +127,8 @@ theorem conjugationMatrix_one : conjugationMatrix (1 : Matrix (Fin n) (Fin n) S)
   rw [← toMatrix_mulLeft_comp_mulRight, LinearMap.mulLeft_one, LinearMap.mulRight_one,
     LinearMap.id_comp, LinearMap.toMatrix_id]
 
-/-- Composing `x ↦ X₂ x Y₂` with `x ↦ X₁ x Y₁` gives `x ↦ (X₁ X₂) x (Y₂ Y₁)`. -/
+/-- Composing $`x \mapsto X_2 x Y_2` with $`x \mapsto X_1 x Y_1` gives
+$`x \mapsto (X_1 X_2) x (Y_2 Y_1)`. -/
 theorem conjugationMatrix_mul (X₁ X₂ Y₁ Y₂ : Matrix (Fin n) (Fin n) S) :
     conjugationMatrix (X₁ * X₂) (Y₂ * Y₁) =
       conjugationMatrix X₁ Y₁ * conjugationMatrix X₂ Y₂ := by
@@ -126,8 +138,8 @@ theorem conjugationMatrix_mul (X₁ X₂ Y₁ Y₂ : Matrix (Fin n) (Fin n) S) :
   simp [Matrix.mul_assoc]
 
 variable (R : Type u) [CommRing R] [Algebra R S] in
-/-- Conjugation `x ↦ X x Y` by a matrix `X` with left inverse `Y` preserves matrix
-multiplication. -/
+/-- Conjugation $`x \mapsto X x Y` by a matrix {lean}`X` with left inverse {lean}`Y` preserves
+matrix multiplication. -/
 theorem preserves_conjugationMatrix {X Y : Matrix (Fin n) (Fin n) S} (h : Y * X = 1) :
     ConstantMultiplication.Preserves R (n * n) (structureMatrix n R) (conjugationMatrix X Y) := by
   rw [← toMatrix_mulLeft_comp_mulRight, preserves_toMatrix_iff n R]
@@ -143,7 +155,8 @@ section InnerAutMatrix
 
 variable {n : ℕ} {A : Type w} [CommRing A]
 
-/-- The matrix of the inner automorphism by `g` is the conjugation matrix of `g` and `g⁻¹`. -/
+/-- The matrix of the inner automorphism by {lean}`g` is the conjugation matrix of {lean}`g` and
+$`g^{-1}`. -/
 theorem coe_autToGeneralLinear_innerAut (g : Matrix.GeneralLinearGroup (Fin n) A) :
     (autToGeneralLinear n A (Matrix.GeneralLinearGroup.innerAut g) :
         Matrix (Fin (n * n)) (Fin (n * n)) A) =
@@ -159,7 +172,8 @@ section Coordinate
 
 variable (n : ℕ) (R : Type u) [CommRing R]
 
-/-- The invertible matrix of a point of `GLₘ` is the generic matrix evaluated at the point. -/
+/-- The invertible matrix of a point of $`\operatorname{GL}_m` is the generic matrix evaluated at
+the point. -/
 private theorem coe_pointsMulEquiv {m : ℕ} {A : Type w} [CommRing A] [Algebra R A]
     (p : WithConv (GeneralLinear.coordinateHopfAlgebra R m →ₐ[R] A)) :
     (GeneralLinear.pointsMulEquiv m p : Matrix (Fin m) (Fin m) A) =
@@ -184,8 +198,9 @@ private theorem map_counit_conjugationMatrix_genericMatrix :
         (Bialgebra.counitAlgHom R (GeneralLinear.coordinateHopfAlgebra R n)) = 1 := by
   simp [conjugationMatrix_map, GeneralLinear.map_inv_genericMatrix]
 
-/-- The coordinate morphism `O(GL_{n²}) → O(GLₙ)` of the conjugation representation of `GLₙ` on
-`Mₙ`, determined by the multiplicative conjugation matrix of the generic matrix. -/
+/-- The coordinate morphism $`O(\operatorname{GL}_{n^2}) \to O(\operatorname{GL}_n)` of the
+conjugation representation of $`\operatorname{GL}_n` on $`M_n`, determined by the multiplicative
+conjugation matrix of the generic matrix. -/
 private def conjugationBialgHom :
     GeneralLinear.coordinateHopfAlgebra R (n * n) →ₐc[R] GeneralLinear.coordinateHopfAlgebra R n :=
   GeneralLinear.coordinateBialgHomOfMultiplicative R (n * n)
@@ -206,17 +221,19 @@ private theorem definingHopfIdeal_le_ker_conjugationBialgHom :
   exact preserves_conjugationMatrix R
     (Matrix.nonsing_inv_mul _ (GeneralLinear.isUnit_det_genericMatrix R n))
 
-/-- **The conjugation homomorphism `GLₙ → PGLₙ`**, as a morphism of coordinate Hopf algebras
-`O(PGLₙ) → O(GLₙ)`: the conjugation representation `GLₙ → GL_{n²}` on `Mₙ` lands in the
-automorphism group scheme of `Mₙ`. -/
+/-- *The conjugation homomorphism $`\operatorname{GL}_n \to \operatorname{PGL}_n`*, as a morphism of
+coordinate Hopf algebras $`O(\operatorname{PGL}_n) \to O(\operatorname{GL}_n)`: the conjugation
+representation $`\operatorname{GL}_n \to \operatorname{GL}_{n^2}` on $`M_n` lands in the
+automorphism group scheme of $`M_n`. -/
 def conjugationMap : coordinateHopfAlgebra n R ⟶ GeneralLinear.coordinateHopfAlgebra R n :=
   CommHopfAlgCat.liftQuotient (definingHopfIdeal n R)
     (_root_.CommHopfAlgCat.ofHom (conjugationBialgHom n R))
     (definingHopfIdeal_le_ker_conjugationBialgHom n R)
 
-/-- **`GLₙ → PGLₙ` in coordinates**: the conjugation homomorphism sends the generic matrix of
-`GL_{n²}`, read in `O(PGLₙ)`, to the conjugation matrix of the generic matrix `X` of `GLₙ`, whose
-entry at `((p, q), (i, j))` is `Xₚᵢ (X⁻¹)ⱼq`. -/
+/-- *$`\operatorname{GL}_n \to \operatorname{PGL}_n` in coordinates*: the conjugation homomorphism
+sends the generic matrix of $`\operatorname{GL}_{n^2}`, read in $`O(\operatorname{PGL}_n)`, to the
+conjugation matrix of the generic matrix $`X` of $`\operatorname{GL}_n`, whose entry at
+$`((p, q), (i, j))` is $`X_{pi} (X^{-1})_jq`. -/
 theorem map_genericMatrix_conjugationMap :
     (GeneralLinear.genericMatrix R (n * n)).map
         (CommHopfAlgCat.mkQuotient _ (definingHopfIdeal n R) ≫ conjugationMap n R).hom =
@@ -224,8 +241,8 @@ theorem map_genericMatrix_conjugationMap :
   rw [conjugationMap, CommHopfAlgCat.mkQuotient_comp_liftQuotient, CommHopfAlgCat.hom_ofHom]
   exact map_genericMatrix_conjugationBialgHom n R
 
-/-- **On points, `GLₙ → PGLₙ` is conjugation**: a point `g` of `GLₙ` goes to the inner
-automorphism of `Mₙ(A)` by its invertible matrix. -/
+/-- *On points, $`\operatorname{GL}_n \to \operatorname{PGL}_n` is conjugation*: a point {lean}`g`
+of $`\operatorname{GL}_n` goes to the inner automorphism of $`M_n(A)` by its invertible matrix. -/
 @[simp]
 theorem pointsMulEquiv_conjugationMap (A : CommAlgCat.{w} R)
     (g : HopfAlgebra.points (R := R) (H := GeneralLinear.coordinateHopfAlgebra R n) A) :
@@ -255,8 +272,9 @@ section Kernel
 
 variable (n : ℕ)
 
-/-- **The kernel of `GLₙ → PGLₙ` on points**: a point of `GLₙ` lies in the scheme-theoretic
-kernel exactly when its invertible matrix is central. -/
+/-- *The kernel of $`\operatorname{GL}_n \to \operatorname{PGL}_n` on points*: a point of
+$`\operatorname{GL}_n` lies in the scheme-theoretic kernel exactly when its invertible matrix is
+central. -/
 theorem mem_quotientPointsSubgroup_kernelHopfIdeal_conjugationMap_iff {R : Type u} [CommRing R]
     (A : CommAlgCat.{w} R)
     (g : HopfAlgebra.points (R := R) (H := GeneralLinear.coordinateHopfAlgebra R n) A) :
@@ -267,8 +285,9 @@ theorem mem_quotientPointsSubgroup_kernelHopfIdeal_conjugationMap_iff {R : Type 
     ← Matrix.GeneralLinearGroup.innerAut_eq_one_iff,
     ← pointsMulEquiv_conjugationMap, MulEquiv.map_eq_one_iff]
 
-/-- **The kernel of `GLₙ → PGLₙ` is the center of `GLₙ`**: over a field, the kernel Hopf ideal
-of the conjugation homomorphism is the defining ideal of the center. -/
+/-- *The kernel of $`\operatorname{GL}_n \to \operatorname{PGL}_n` is the center of
+$`\operatorname{GL}_n`*: over a field, the kernel Hopf ideal of the conjugation homomorphism is the
+defining ideal of the center. -/
 theorem kernelHopfIdeal_conjugationMap (k : Type u) [Field k] :
     CommHopfAlgCat.kernelHopfIdeal (conjugationMap n k) =
       CommHopfAlgCat.centerDefiningIdeal (GeneralLinear.coordinateHopfAlgebra k n) := by
@@ -299,8 +318,9 @@ theorem kernelHopfIdeal_conjugationMap (k : Type u) [Field k] :
     intro A g hg
     exact (CommHopfAlgCat.mem_centerPointsSubgroup_iff _ A g).mp ((hmem A g).mp hg)
 
-/-- **`GLₙ → PGLₙ` is surjective on points with values in a local ring**, in particular in a
-field: by the Skolem–Noether theorem, every such point of `PGLₙ` comes from a point of `GLₙ`. -/
+/-- *$`\operatorname{GL}_n \to \operatorname{PGL}_n` is surjective on points with values in a local
+ring*, in particular in a field: by the Skolem–Noether theorem, every such point of
+$`\operatorname{PGL}_n` comes from a point of $`\operatorname{GL}_n`. -/
 theorem mapPointsFunctor_conjugationMap_app_surjective {R : Type u} [CommRing R] (K : Type w)
     [CommRing K] [IsLocalRing K] [Algebra R K] :
     Function.Surjective

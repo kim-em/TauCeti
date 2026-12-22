@@ -16,6 +16,8 @@ import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
 import TauCeti.Algebra.Lie.Submodule.Finrank
 import TauCeti.RingTheory.KrullDimension.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Geometric dimensions of scheme-theoretic kernels
 
@@ -31,13 +33,16 @@ differential; it detects inseparability even when both ambient groups are smooth
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.e, Proposition 1.63, and §10.a.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§11 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.e, Proposition 1.63, and §10.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§11 and 14.
 
 The dimension calculation uses Mathlib's
-`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown` at the augmentation ideals, together
-with `HopfAlgebra.ringKrullDim_eq_height_augmentation`. The smoothness criterion uses
-`CommHopfAlgCat.kernelLieEquiv` and `HopfAlgebra.smooth_iff_finrank_lie_eq_ringKrullDim`.
+{name}`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown` at the augmentation ideals, together
+with
+{name (full := TauCeti.HopfAlgebra.ringKrullDim_eq_height_augmentation)}`HopfAlgebra.ringKrullDim_eq_height_augmentation`.
+The smoothness criterion uses
+{name (full := TauCeti.CommHopfAlgCat.kernelLieEquiv)}`CommHopfAlgCat.kernelLieEquiv` and
+{name (full := TauCeti.HopfAlgebra.smooth_iff_finrank_lie_eq_ringKrullDim)}`HopfAlgebra.smooth_iff_finrank_lie_eq_ringKrullDim`.
 -/
 
 public section
@@ -53,10 +58,11 @@ universe u v
 
 variable {k : Type u} [Field k] {H K : _root_.CommHopfAlgCat.{v} k}
 
-/-- For a flat homomorphism of finite-type affine groups over an algebraically closed field,
-the dimension of the scheme-theoretic kernel plus that of the target is that of the source.
-The coordinate arrow `f : H ⟶ K` represents `Spec K → Spec H`; no smoothness or reducedness
-assumption is needed. -/
+/-- For a flat homomorphism of finite-type affine groups over an algebraically closed field, the
+dimension of the scheme-theoretic kernel plus that of the target is that of the source. The
+coordinate arrow $`f : H \longrightarrow K` represents
+$`\operatorname{Spec} K \to \operatorname{Spec} H`; no smoothness or reducedness assumption is
+needed. -/
 theorem ringKrullDim_kernel_add_eq_of_flat [IsAlgClosed k]
     [Algebra.FiniteType k H] [Algebra.FiniteType k K]
     (f : H ⟶ K) (hf : f.hom.toAlgHom.toRingHom.Flat) :

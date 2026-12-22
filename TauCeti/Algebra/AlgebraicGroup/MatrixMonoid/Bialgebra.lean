@@ -8,47 +8,53 @@ module
 public import Mathlib.Algebra.Category.CommBialgCat
 public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 public import Mathlib.RingTheory.Coalgebra.GroupLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix-monoid coordinate bialgebra
 
-For a commutative semiring `R` and a finite type `ι`, this file equips the polynomial coordinate
-algebra `R[Xᵢⱼ]` of square matrices indexed by `ι` with the explicit bialgebra structure dual to
-matrix multiplication. Its comultiplication and counit satisfy
+For a commutative semiring $`R` and a finite type $`\iota`, this file equips the polynomial
+coordinate algebra $`R[X_{ij}]` of square matrices indexed by $`\iota` with the explicit bialgebra
+structure dual to matrix multiplication. Its comultiplication and counit satisfy
 
-`Δ(Xᵢⱼ) = ∑ₖ Xᵢₖ ⊗ Xₖⱼ` and `ε(Xᵢⱼ) = if i = j then 1 else 0`.
+$`\Delta(X_{ij}) = \sum_k X_{ik} \otimes X_{kj}` and
+$`\varepsilon(X_{ij}) = \text{if } i = j \text{ then } 1 \text{ else } 0`.
 
-The structure is a named `Bialgebra` value rather than a global instance. This distinction is
-essential: `MvPolynomial` is definitionally an additive monoid algebra, and importing the
+The structure is a named {name}`Bialgebra` value rather than a global instance. This distinction is
+essential: {name}`MvPolynomial` is definitionally an additive monoid algebra, and importing the
 monoid-algebra bialgebra gives its variables a different, group-like comultiplication. Over a
-commutative ring, `coordinateBialgebra` locally selects the matrix-coordinate structure and
-stores it in a `CommBialgCat` object, providing a collision-free boundary for statements using
-typeclass-selected coalgebra operations.
+commutative ring, {forward (full := TauCeti.MatrixMonoid.coordinateBialgebra)}`coordinateBialgebra`
+locally selects the matrix-coordinate structure and stores it in a {name}`CommBialgCat` object,
+providing a collision-free boundary for statements using typeclass-selected coalgebra operations.
 
 The determinant of the generic matrix is group-like for this bundled structure. This is the
 algebraic input for subsequently localizing at the determinant to construct the coordinate Hopf
-algebra of `GLₙ`; localization and the antipode are deliberately not constructed here.
+algebra of $`\operatorname{GL}_n`; localization and the antipode are deliberately not constructed
+here.
 
 The construction allows an empty index type and requires no nontriviality hypothesis on the
 base.
 
 ## Main declarations
 
-* `TauCeti.MatrixMonoid.comul`: matrix-multiplication comultiplication on `R[Xᵢⱼ]`.
-* `TauCeti.MatrixMonoid.counit`: identity-matrix counit on `R[Xᵢⱼ]`.
-* `TauCeti.MatrixMonoid.map_comul_apply` and `TauCeti.MatrixMonoid.counit_apply`: the
-  comultiplication and the counit of a polynomial are its values at a product of two generic
+* {forward}`TauCeti.MatrixMonoid.comul`: matrix-multiplication comultiplication on $`R[X_{ij}]`.
+* {forward}`TauCeti.MatrixMonoid.counit`: identity-matrix counit on $`R[X_{ij}]`.
+* {forward}`TauCeti.MatrixMonoid.map_comul_apply` and {forward}`TauCeti.MatrixMonoid.counit_apply`:
+  the comultiplication and the counit of a polynomial are its values at a product of two generic
   matrices and at the identity matrix.
-* `TauCeti.MatrixMonoid.bialgebra`: the explicit matrix-coordinate bialgebra dictionary.
-* `TauCeti.MatrixMonoid.coordinateBialgebra`: the selected commutative bialgebra object.
-* `TauCeti.MatrixMonoid.isGroupLikeElem_determinant`: the generic determinant is group-like.
+* {forward}`TauCeti.MatrixMonoid.bialgebra`: the explicit matrix-coordinate bialgebra dictionary.
+* {forward}`TauCeti.MatrixMonoid.coordinateBialgebra`: the selected commutative bialgebra object.
+* {forward}`TauCeti.MatrixMonoid.isGroupLikeElem_determinant`: the generic determinant is
+  group-like.
 
 ## References
 
-The coordinate formulas are standard; see J. S. Milne, *Algebraic Groups*, §§3.3--3.6 and
+The coordinate formulas are standard; see J. S. Milne, _Algebraic Groups_, §§3.3--3.6 and
 4.2. The same construction appears in the Stacks Project, Example 39.5.4,
 [Tag 022W](https://stacks.math.columbia.edu/tag/022W). The role of determinant localization in
-constructing `GLₙ` is described in Milne, §2.8.
+constructing $`\operatorname{GL}_n` is described in Milne, §2.8.
 -/
 
 public section
@@ -63,7 +69,8 @@ open Algebra.TensorProduct
 
 universe u v
 
-/-- The polynomial coordinate algebra of the monoid of square matrices over `R` indexed by `ι`. -/
+/-- The polynomial coordinate algebra of the monoid of square matrices over {lean}`R` indexed by
+{lean}`ι`. -/
 abbrev CoordinateRing (R : Type u) [CommSemiring R] (ι : Type v) :=
   MvPolynomial (ι × ι) R
 
@@ -126,10 +133,10 @@ theorem map_comul_genericMatrix :
   simp [Matrix.mul_apply]
 
 omit [DecidableEq ι] in
-/-- **The comultiplication of a polynomial.** For algebra maps `f` and `g` out of the polynomial
-coordinate ring of the matrix monoid, the image under `f ⊗ g` of the comultiplication of a
-polynomial `p` is the value of `p` at the product of the images of the generic matrix under `f`
-and `g`: on points, `(Δ p) (x, y) = p (x y)`. -/
+/-- *The comultiplication of a polynomial.* For algebra maps {lean}`f` and {lean}`g` out of the
+polynomial coordinate ring of the matrix monoid, the image under $`f \otimes g` of the
+comultiplication of a polynomial {lean}`p` is the value of {lean}`p` at the product of the images of
+the generic matrix under {lean}`f` and {lean}`g`: on points, $`(\Delta p)(x, y) = p(x y)`. -/
 theorem map_comul_apply {A B : Type*} [CommSemiring A] [Algebra R A] [CommSemiring B]
     [Algebra R B] (f : CoordinateRing R ι →ₐ[R] A) (g : CoordinateRing R ι →ₐ[R] B)
     (p : CoordinateRing R ι) :
@@ -150,17 +157,17 @@ theorem map_comul_apply {A B : Type*} [CommSemiring A] [Algebra R A] [CommSemiri
       AlgHom.comp_apply])
 
 omit [Fintype ι] in
-/-- **The counit of a polynomial.** The counit of the polynomial coordinate ring of the matrix
-monoid sends a polynomial `p` to its value at the identity matrix. -/
+/-- *The counit of a polynomial.* The counit of the polynomial coordinate ring of the matrix
+monoid sends a polynomial {lean}`p` to its value at the identity matrix. -/
 theorem counit_apply (p : CoordinateRing R ι) :
     counit R ι p = MvPolynomial.eval (fun ij : ι × ι ↦ (1 : Matrix ι ι R) ij.1 ij.2) p := by
   rw [counit, MvPolynomial.aeval_eq_eval]
 
-/-- The matrix-coordinate bialgebra structure on the polynomial algebra `R[Xᵢⱼ]`.
+/-- The matrix-coordinate bialgebra structure on the polynomial algebra $`R[X_{ij}]`.
 
-This is intentionally a named value, not an instance. Callers that need typeclass-selected
-coalgebra operations should use `coordinateBialgebra`, or install this value in a deliberately
-local scope. -/
+This is intentionally a named value, not an instance. Callers that need typeclass-selected coalgebra
+operations should use {forward}`coordinateBialgebra`, or install this value in a deliberately local
+scope. -/
 @[instance_reducible]
 noncomputable def bialgebra : Bialgebra R (CoordinateRing R ι) :=
   Bialgebra.ofAlgHom (comul R ι) (counit R ι)
@@ -170,24 +177,25 @@ noncomputable def bialgebra : Bialgebra R (CoordinateRing R ι) :=
     (by ext ⟨i, j⟩; simp [TensorProduct.ite_tmul])
     (by ext ⟨i, j⟩; simp [TensorProduct.tmul_ite, eq_comm])
 
-/-- Selecting `bialgebra R ι` makes its comultiplication the explicit matrix-multiplication map
-`comul R ι`. The equality is heterogeneous because opacity also hides the dictionary's stored
-module structure. -/
+/-- Selecting {lean}`bialgebra R ι` makes its comultiplication the explicit matrix-multiplication
+map {lean}`comul R ι`. The equality is heterogeneous because opacity also hides the dictionary's
+stored module structure. -/
 theorem bialgebra_comul :
     HEq (letI : Module R (CoordinateRing R ι) := (bialgebra R ι).toAlgebra.toModule
       letI : Coalgebra R (CoordinateRing R ι) := (bialgebra R ι).toCoalgebra
       Coalgebra.comul (R := R) (A := CoordinateRing R ι)) (comul R ι).toLinearMap :=
   heq_of_eq rfl
 
-/-- Selecting `bialgebra R ι` makes its counit the explicit identity-matrix map `counit R ι`.
-As for `bialgebra_comul`, opacity makes the map equality heterogeneous. -/
+/-- Selecting {lean}`bialgebra R ι` makes its counit the explicit identity-matrix map
+{lean}`counit R ι`. As for {name}`bialgebra_comul`, opacity makes the map equality heterogeneous. -/
 theorem bialgebra_counit :
     HEq (letI : Module R (CoordinateRing R ι) := (bialgebra R ι).toAlgebra.toModule
       letI : Coalgebra R (CoordinateRing R ι) := (bialgebra R ι).toCoalgebra
       Coalgebra.counit (R := R) (A := CoordinateRing R ι)) (counit R ι).toLinearMap :=
   heq_of_eq rfl
 
-/-- Under `bialgebra R ι`, comultiplication has the matrix-multiplication formula on generators. -/
+/-- Under {lean}`bialgebra R ι`, comultiplication has the matrix-multiplication formula on
+generators. -/
 @[simp]
 theorem bialgebra_comul_X (i j : ι) :
     letI : Module R (CoordinateRing R ι) := (bialgebra R ι).toAlgebra.toModule
@@ -196,7 +204,7 @@ theorem bialgebra_comul_X (i j : ι) :
       ∑ k : ι, MvPolynomial.X (i, k) ⊗ₜ[R] MvPolynomial.X (k, j) := by
   rw [eq_of_heq (bialgebra_comul R ι), AlgHom.toLinearMap_apply, comul_X]
 
-/-- Under `bialgebra R ι`, the counit has the identity-matrix formula on generators. -/
+/-- Under {lean}`bialgebra R ι`, the counit has the identity-matrix formula on generators. -/
 @[simp]
 theorem bialgebra_counit_X (i j : ι) :
     letI : Module R (CoordinateRing R ι) := (bialgebra R ι).toAlgebra.toModule
@@ -229,8 +237,8 @@ theorem comul_determinant :
 /-- The polynomial coordinate algebra of the matrix monoid, bundled with the selected
 matrix-coordinate bialgebra structure.
 
-The object stores `bialgebra R ι`; it does not depend on whichever bialgebra instance may be
-available globally for the raw `MvPolynomial` carrier. -/
+The object stores {lean}`bialgebra R ι`; it does not depend on whichever bialgebra instance may be
+available globally for the raw {name}`MvPolynomial` carrier. -/
 noncomputable def coordinateBialgebra : CommBialgCat R :=
   letI : Bialgebra R (CoordinateRing R ι) := bialgebra R ι
   CommBialgCat.of R (CoordinateRing R ι)
@@ -242,11 +250,12 @@ noncomputable def coordinateBialgebraAlgEquiv :
   letI : Bialgebra R (CoordinateRing R ι) := bialgebra R ι
   AlgEquiv.refl
 
-/-- Mathlib has no `CommBialgCat.of_comul` lemma exposing the comultiplication stored by
-`CommBialgCat.of`. This bridge isolates the two definitional equalities needed here:
-`coordinateBialgebra` stores `(bialgebra R ι).toCoalgebra` on the raw coordinate ring, and
-`coordinateBialgebraAlgEquiv` is the identity algebra equivalence on that carrier. After those
-reductions, transporting the stored comultiplication is `Algebra.TensorProduct.map_id`. -/
+/-- Mathlib has no lemma exposing the comultiplication stored by
+{name}`CommBialgCat.of`. This bridge isolates the two definitional equalities needed here:
+{name}`coordinateBialgebra` stores {lean}`(bialgebra R ι).toCoalgebra` on the raw coordinate ring,
+and {name}`coordinateBialgebraAlgEquiv` is the identity algebra equivalence on that carrier. After
+those reductions, transporting the stored comultiplication is {name}`Algebra.TensorProduct.map_id`.
+-/
 private theorem coordinateBialgebra_comul_transport (x : CoordinateRing R ι) :
     Coalgebra.comul (R := R) (A := coordinateBialgebra R ι)
         (coordinateBialgebraAlgEquiv R ι x) =
@@ -255,10 +264,10 @@ private theorem coordinateBialgebra_comul_transport (x : CoordinateRing R ι) :
           ((bialgebra R ι).toCoalgebra.toCoalgebraStruct.comul x) :=
   (DFunLike.congr_fun Algebra.TensorProduct.map_id _).symm
 
-/-- Mathlib has no `CommBialgCat.of_counit` lemma exposing the counit stored by
-`CommBialgCat.of`. This bridge isolates the definitional equalities that `coordinateBialgebra`
-stores `(bialgebra R ι).toCoalgebra` on the raw coordinate ring and that
-`coordinateBialgebraAlgEquiv` is the identity algebra equivalence on that carrier. -/
+/-- Mathlib has no lemma exposing the counit stored by
+{name}`CommBialgCat.of`. This bridge isolates the definitional equalities that
+{name}`coordinateBialgebra` stores {lean}`(bialgebra R ι).toCoalgebra` on the raw coordinate ring
+and that {name}`coordinateBialgebraAlgEquiv` is the identity algebra equivalence on that carrier. -/
 private theorem coordinateBialgebra_counit_transport (x : CoordinateRing R ι) :
     Coalgebra.counit (R := R) (A := coordinateBialgebra R ι)
         (coordinateBialgebraAlgEquiv R ι x) =
@@ -266,7 +275,8 @@ private theorem coordinateBialgebra_counit_transport (x : CoordinateRing R ι) :
   rfl
 
 /-- Comultiplication on the bundled coordinate bialgebra agrees with the explicit
-matrix-multiplication comultiplication after transport through `coordinateBialgebraAlgEquiv`. -/
+matrix-multiplication comultiplication after transport through {name}`coordinateBialgebraAlgEquiv`.
+-/
 @[simp low]
 theorem coordinateBialgebra_comul_apply (x : CoordinateRing R ι) :
     Coalgebra.comul (R := R) (A := coordinateBialgebra R ι)
@@ -277,7 +287,7 @@ theorem coordinateBialgebra_comul_apply (x : CoordinateRing R ι) :
     AlgHom.toLinearMap_apply]
 
 /-- The counit on the bundled coordinate bialgebra agrees with the explicit identity-matrix
-counit after transport through `coordinateBialgebraAlgEquiv`. -/
+counit after transport through {name}`coordinateBialgebraAlgEquiv`. -/
 @[simp]
 theorem coordinateBialgebra_counit_apply (x : CoordinateRing R ι) :
     Coalgebra.counit (R := R) (A := coordinateBialgebra R ι)

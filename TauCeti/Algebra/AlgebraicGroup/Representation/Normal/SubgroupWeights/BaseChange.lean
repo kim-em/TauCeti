@@ -8,30 +8,35 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.SubgroupWeights
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors of a closed subgroup under base change
 
-Let `N` be the closed subgroup of `G = Spec H` cut out by a Hopf ideal `I`, and `V` a
-representation of `G` over `k`. The vectors fixed by `N` form the weight space of the trivial
-character of `N` (`TauCeti.HopfIdeal.weightSpace`); this is the scheme-theoretic notion, tested on
-the restricted coaction rather than on rational points. Along a faithfully flat `K / k`, for
-instance a field extension, the base change `N_K` (`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal`)
-fixes `1 ⊗ v ∈ K ⊗[k] V` exactly when `N` fixes `v`. No flatness of `V` is needed.
+Let $`N` be the closed subgroup of $`G = \operatorname{Spec} H` cut out by a Hopf ideal $`I`, and
+$`V` a representation of $`G` over $`k`. The vectors fixed by $`N` form the weight space of the
+trivial character of $`N` ({name}`TauCeti.HopfIdeal.weightSpace`); this is the scheme-theoretic
+notion, tested on the restricted coaction rather than on rational points. Along a faithfully flat
+$`K / k`, for instance a field extension, the base change $`N_K`
+({name}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal`) fixes $`1 \otimes v \in K \otimes_{k} V`
+exactly when $`N` fixes $`v`. No flatness of $`V` is needed.
 
-Fixed vectors are detected by the universal point of `N`, the quotient map `H → H ⧸ I`. The
-universal point of `N_K`, restricted to `H`, factors through `H ⧸ I`. After identifying
-`(K ⊗[k] H) ⧸ I_K` with `K ⊗[k] (H ⧸ I)`, tensoring the factorization with `V` becomes
-`x ↦ 1 ⊗ x` on `V ⊗[k] (H ⧸ I)`, which is injective by faithful flatness of `K`.
+Fixed vectors are detected by the universal point of $`N`, the quotient map $`H \to H / I`. The
+universal point of $`N_K`, restricted to $`H`, factors through $`H / I`. After identifying
+$`(K \otimes_{k} H) / I_K` with $`K \otimes_{k} (H / I)`, tensoring the factorization with $`V`
+becomes $`x \mapsto 1 \otimes x` on $`V \otimes_{k} (H / I)`, which is injective by faithful
+flatness of $`K`.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.one_tmul_mem_baseChangeHopfIdeal_weightSpace_one_iff`: `N_K` fixes `1 ⊗ v`
-  exactly when `N` fixes `v`.
+* {forward}`TauCeti.HopfIdeal.one_tmul_mem_baseChangeHopfIdeal_weightSpace_one_iff`: $`N_K` fixes
+  $`1 \otimes v` exactly when $`N` fixes $`v`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §4.e.
+* J. S. Milne, _Algebraic Groups_ (2017), §4.e.
 -/
 
 public section
@@ -50,9 +55,10 @@ variable {V : Type x} [AddCommGroup V] [Module k V] [Comodule k H V]
 attribute [local instance] Comodule.baseChange
 
 omit [Comodule k H V] in
-/-- A `k`-linear map `H ⧸ I → (K ⊗[k] H) ⧸ I_K` sending the class of `h` to the class of `1 ⊗ h`
-stays injective after tensoring with any `V`, when `K` is faithfully flat over `k`: up to the
-identification `(K ⊗[k] H) ⧸ I_K ≅ K ⊗[k] (H ⧸ I)` it becomes `x ↦ 1 ⊗ x`. -/
+/-- A {lean}`k`-linear map $`H / I \to (K \otimes_{k} H) / I_K` sending the class of $`h` to the
+class of $`1 \otimes h` stays injective after tensoring with any {lean}`V`, when {lean}`K` is
+faithfully flat over {lean}`k`: up to the identification
+$`(K \otimes_{k} H) / I_K \cong K \otimes_{k} (H / I)` it becomes $`x \mapsto 1 \otimes x`. -/
 private theorem lTensor_injective_of_apply_mk [Module.FaithfullyFlat k K] (I : HopfIdeal k H)
     (g : H ⧸ I.toIdeal →ₗ[k] K ⊗[k] H ⧸ (baseChangeHopfIdeal (K := K) I).toIdeal)
     (hg : ∀ h, g (Ideal.Quotient.mk I.toIdeal h) =
@@ -72,9 +78,9 @@ private theorem lTensor_injective_of_apply_mk [Module.FaithfullyFlat k K] (I : H
     (Module.FaithfullyFlat.one_tmul_eq_zero_iff k _ (A := K) x).mp ?_
   rw [← hι x, hx, map_zero, map_zero]
 
-/-- **Fixed vectors under faithfully flat base change.** For a faithfully flat `K / k`, such as a
-field extension, the closed subgroup cut out by `I` fixes `v` exactly when its base change fixes
-`1 ⊗ v`. -/
+/-- *Fixed vectors under faithfully flat base change.* For a faithfully flat $`K / k`, such as a
+field extension, the closed subgroup cut out by {lean}`I` fixes {lean}`v` exactly when its base
+change fixes $`1 \otimes v`. -/
 @[simp↓ high]
 theorem one_tmul_mem_baseChangeHopfIdeal_weightSpace_one_iff [Module.FaithfullyFlat k K]
     (I : HopfIdeal k H) (v : V) :

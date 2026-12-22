@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Continuous
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Cocharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous Galois modules attached to a group of multiplicative type
@@ -23,18 +26,18 @@ lies in the stabilizer of any prescribed cocharacter.
 
 ## Main declarations
 
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat.instDistribMulActionCocharacterLattice`: the
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat.instDistribMulActionCocharacterLattice`: the
   contragredient absolute-Galois action on cocharacters.
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat.smul_cocharacter_eq_of_forall_smul_eq`: a Galois
-  element fixing every character fixes every cocharacter.
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat.stabilizer_cocharacterLattice_isOpen`: every
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat.smul_cocharacter_eq_of_forall_smul_eq`: a
+  Galois element fixing every character fixes every cocharacter.
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat.stabilizer_cocharacterLattice_isOpen`: every
   cocharacter has open stabilizer.
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat.instContinuousSMulCocharacterLattice`: the
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat.instContinuousSMulCocharacterLattice`: the
   cocharacter group is a continuous discrete Galois module.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
+See J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
 
 For a torus these groups are finite free lattices with a perfect pairing.
 -/

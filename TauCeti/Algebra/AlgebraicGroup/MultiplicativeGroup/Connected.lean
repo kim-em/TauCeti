@@ -9,18 +9,22 @@ public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 public import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.SmoothConnected
 import TauCeti.Algebra.Bialgebra.MonoidAlgebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness of the multiplicative group
 
-The coordinate Hopf algebra `k[T;T⁻¹]` of `𝔾ₘ` is isomorphic to the group Hopf algebra
-`k[Multiplicative ℤ]` via `AddMonoidAlgebra.toMultiplicativeBialgEquiv`, and hence is
-geometrically connected over every field `k`.
+The coordinate Hopf algebra $`k[T;T^{-1}]` of $`\mathbb{G}_m` is isomorphic to the group Hopf
+algebra $`k[\operatorname{Multiplicative}(\mathbb{Z})]` via
+{name}`AddMonoidAlgebra.toMultiplicativeBialgEquiv`, and hence is geometrically connected over every
+field $`k`.
 
 ## Main declarations
 
-* `TauCeti.MultiplicativeGroup.geometricallyConnectedCommHopfAlgProperty_laurentPolynomial`:
-  `k[T;T⁻¹]` is geometrically connected over every field `k`.
+* {forward}`TauCeti.MultiplicativeGroup.geometricallyConnectedCommHopfAlgProperty_laurentPolynomial`:
+  $`k[T;T^{-1}]` is geometrically connected over every field $`k`.
 -/
 
 public section
@@ -32,7 +36,8 @@ namespace TauCeti.MultiplicativeGroup
 
 universe u
 
-/-- **The multiplicative group `𝔾ₘ = Spec k[T;T⁻¹]` is geometrically connected over every field.**
+/-- *The multiplicative group $`\mathbb{G}_m = \operatorname{Spec} k[T;T^{-1}]` is geometrically
+connected over every field.*
 -/
 theorem geometricallyConnectedCommHopfAlgProperty_laurentPolynomial (k : Type u) [Field k] :
     geometricallyConnectedCommHopfAlgProperty k

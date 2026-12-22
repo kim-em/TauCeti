@@ -9,28 +9,33 @@ public import TauCeti.Algebra.AlgebraicGroup.IntegralModel.DiagonalizableGroup
 public import TauCeti.Algebra.AlgebraicGroup.IntegralModel.Reductive
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Reductive.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard integral model of a split torus
 
-For a commutative ring `O` with an algebra map to a commutative ring `K`, the split torus
-`𝔾_m^n` over `O`, with coordinate algebra `O[ℤⁿ]`, is a smooth affine `O`-model of `𝔾_m^n` over
-`K` (`TauCeti.IntegralModel.SmoothModel.splitTorus`). When `O` is local and `K` is a field the
-model is reductive, so its integral points satisfy `TauCeti.IntegralModel.IsHyperspecialSubgroup`.
-Its integral points are the points of `𝔾_m^n` over `K` whose coordinates are units of `O`: when
-`O → K` is injective they form the group `(Oˣ)ⁿ`.
+For a commutative ring $`O` with an algebra map to a commutative ring $`K`, the split torus
+$`\mathbb{G}_m^n` over $`O`, with coordinate algebra $`O[\mathbb{Z}^n]`, is a smooth affine
+$`O`-model of $`\mathbb{G}_m^n` over $`K` ({forward}`TauCeti.IntegralModel.SmoothModel.splitTorus`).
+When $`O` is local and $`K` is a field the model is reductive, so its integral points satisfy
+{name}`TauCeti.IntegralModel.IsHyperspecialSubgroup`. Its integral points are the points of
+$`\mathbb{G}_m^n` over $`K` whose coordinates are units of $`O`: when $`O \to K` is injective they
+form the group $`(O^x)^n`.
 
 ## Main declarations
 
-* `TauCeti.IntegralModel.SmoothModel.splitTorus`: the standard model of `𝔾_m^n`.
-* `TauCeti.IntegralModel.SmoothModel.isReductive_splitTorus`: it is reductive over a local ring
-  with a field `K`.
-* `TauCeti.IntegralModel.SmoothModel.isHyperspecialSubgroup_splitTorus`: its integral points
-  satisfy `IsHyperspecialSubgroup`.
-* `TauCeti.IntegralModel.SmoothModel.mem_integralPoints_splitTorus_iff`: a point of `𝔾_m^n` over
-  `K` is integral for the standard model exactly when its coordinates come from `Oˣ`.
-* `TauCeti.IntegralModel.SmoothModel.integralPointsSplitTorusEquiv`: when `O → K` is injective,
-  the integral points of the standard model are `(Oˣ)ⁿ`.
+* {forward}`TauCeti.IntegralModel.SmoothModel.splitTorus`: the standard model of $`\mathbb{G}_m^n`.
+* {forward}`TauCeti.IntegralModel.SmoothModel.isReductive_splitTorus`: it is reductive over a local
+  ring with a field $`K`.
+* {forward}`TauCeti.IntegralModel.SmoothModel.isHyperspecialSubgroup_splitTorus`: its integral
+  points satisfy {forward_lean (ns := TauCeti.IntegralModel.SmoothModel)}`IsHyperspecialSubgroup`.
+* {forward}`TauCeti.IntegralModel.SmoothModel.mem_integralPoints_splitTorus_iff`: a point of
+  $`\mathbb{G}_m^n` over $`K` is integral for the standard model exactly when its coordinates come
+  from $`O^x`.
+* {forward}`TauCeti.IntegralModel.SmoothModel.integralPointsSplitTorusEquiv`: when $`O \to K` is
+  injective, the integral points of the standard model are $`(O^x)^n`.
 -/
 
 public section
@@ -45,8 +50,9 @@ section CommRing
 
 variable (O K : Type u) [CommRing O] [CommRing K] [Algebra O K]
 
-/-- The standard smooth model `𝔾_{m,O}^n` of `𝔾_{m,K}^n`, with coordinate algebra `O[ℤⁿ]` and
-generic fiber identified by `K ⊗[O] O[ℤⁿ] ≅ K[ℤⁿ]`. -/
+/-- The standard smooth model $`\mathbb{G}_{m,O}^n` of $`\mathbb{G}_{m,K}^n`, with coordinate
+algebra $`O[\mathbb{Z}^n]` and generic fiber identified by
+$`K \otimes_{O} O[\mathbb{Z}^n] \cong K[\mathbb{Z}^n]`. -/
 noncomputable def splitTorus (n : ℕ) :
     SmoothModel O K
       (DiagonalizableGroup.coordinateRing K (SplitTorus.characterGroup (ULift.{u} (Fin n)))) where
@@ -54,8 +60,8 @@ noncomputable def splitTorus (n : ℕ) :
   smooth := SplitTorus.algebraSmooth_coordinateRing O _
   genericFiberIso := DiagonalizableGroup.baseChangeCoordinateRingIso O K _
 
-/-- The coordinate algebra of the standard model is the coordinate algebra of `𝔾_m^n` over
-`O`. -/
+/-- The coordinate algebra of the standard model is the coordinate algebra of $`\mathbb{G}_m^n` over
+{lean}`O`. -/
 @[simp]
 theorem splitTorus_coord (n : ℕ) :
     (splitTorus O K n).coord =
@@ -63,7 +69,7 @@ theorem splitTorus_coord (n : ℕ) :
   (rfl)
 
 /-- The generic fiber isomorphism of the standard model is the base change isomorphism of the
-group algebra, transported along `splitTorus_coord`. -/
+group algebra, transported along {name}`splitTorus_coord`. -/
 @[simp]
 theorem splitTorus_genericFiberIso (n : ℕ) :
     (splitTorus O K n).genericFiberIso =
@@ -80,16 +86,18 @@ section LocalRing
 
 variable (O K : Type u) [CommRing O] [IsLocalRing O] [Field K] [Algebra O K]
 
-/-- **The standard model `𝔾_{m,O}^n` is a reductive model of `𝔾_{m,K}^n`.** -/
+/-- *The standard model $`\mathbb{G}_{m,O}^n` is a reductive model of $`\mathbb{G}_{m,K}^n`.* -/
 theorem isReductive_splitTorus (n : ℕ) : (splitTorus O K n).IsReductive :=
   isReductive_of_reductiveCommHopfAlgPropertyOver
     (SplitTorus.reductiveCommHopfAlgPropertyOver_coordinateRing O n)
 
-/-- The two selected base changes of the standard model of `𝔾_m^n` are geometrically connected. -/
+/-- The two selected base changes of the standard model of $`\mathbb{G}_m^n` are geometrically
+connected. -/
 theorem hasConnectedFibers_splitTorus (n : ℕ) : (splitTorus O K n).HasConnectedFibers :=
   (isReductive_splitTorus O K n).hasConnectedFibers
 
-/-- The integral points of the standard model `𝔾_{m,O}^n` satisfy `IsHyperspecialSubgroup O`. -/
+/-- The integral points of the standard model $`\mathbb{G}_{m,O}^n` satisfy
+{name}`IsHyperspecialSubgroup` over {lean}`O`. -/
 theorem isHyperspecialSubgroup_splitTorus (n : ℕ) :
     IsHyperspecialSubgroup O (splitTorus O K n).integralPoints :=
   (isReductive_splitTorus O K n).isHyperspecialSubgroup
@@ -100,9 +108,9 @@ section Points
 
 variable {O K : Type u} [CommRing O] [CommRing K] [Algebra O K] {n : ℕ}
 
-/-- **Integral points of the standard model of `𝔾_m^n`.** A `K`-point `g` of `𝔾_m^n` is integral
-for the standard model exactly when each of its coordinates `SplitTorus.pointsMulEquiv g i ∈ Kˣ` is
-the image of a unit of `O`. -/
+/-- *Integral points of the standard model of $`\mathbb{G}_m^n`.* A {lean}`K`-point {lean}`g` of
+$`\mathbb{G}_m^n` is integral for the standard model exactly when each of its coordinates
+{lean}`fun i => (SplitTorus.pointsMulEquiv g i : Kˣ)` is the image of a unit of {lean}`O`. -/
 theorem mem_integralPoints_splitTorus_iff
     (g : WithConv (DiagonalizableGroup.coordinateRing K
       (SplitTorus.characterGroup (ULift.{u} (Fin n))) →ₐ[K] K)) :
@@ -130,8 +138,8 @@ theorem mem_integralPoints_splitTorus_iff
 
 variable (O K n)
 
-/-- The `K`-points of `𝔾_m^n` with coordinates in `Oˣ`, as a homomorphism from `(Oˣ)ⁿ` into the
-integral points of the standard model. -/
+/-- The {lean}`K`-points of $`\mathbb{G}_m^n` with coordinates in $`O^x`, as a homomorphism from
+$`(O^x)^n` into the integral points of the standard model. -/
 noncomputable def unitsToIntegralPointsSplitTorus :
     (ULift.{u} (Fin n) → Oˣ) →* (splitTorus O K n).integralPoints :=
   ((SplitTorus.pointsMulEquiv (R := K) (A := K) (σ := ULift.{u} (Fin n))).symm.toMonoidHom.comp
@@ -140,7 +148,8 @@ noncomputable def unitsToIntegralPointsSplitTorus :
       simp only [MonoidHom.coe_comp, MulEquiv.coe_toMonoidHom, Function.comp_apply,
         MulEquiv.apply_symm_apply, MonoidHom.compLeft_apply]⟩
 
-/-- The coordinates of `unitsToIntegralPointsSplitTorus O K n u` are the images of `u` in `Kˣ`. -/
+/-- The coordinates of {lean}`unitsToIntegralPointsSplitTorus O K n u` are the images of {lean}`u`
+in $`K^x`. -/
 @[simp]
 theorem pointsMulEquiv_unitsToIntegralPointsSplitTorus (u : ULift.{u} (Fin n) → Oˣ)
     (i : ULift.{u} (Fin n)) :
@@ -152,8 +161,8 @@ theorem pointsMulEquiv_unitsToIntegralPointsSplitTorus (u : ULift.{u} (Fin n) �
 
 variable [FaithfulSMul O K]
 
-/-- When `O → K` is injective, `(Oˣ)ⁿ` maps isomorphically onto the integral points of the
-standard model of `𝔾_m^n`. -/
+/-- When $`O \to K` is injective, $`(O^x)^n` maps isomorphically onto the integral points of the
+standard model of $`\mathbb{G}_m^n`. -/
 theorem unitsToIntegralPointsSplitTorus_bijective :
     Function.Bijective (unitsToIntegralPointsSplitTorus O K n) := by
   have hinj : Function.Injective (Units.map (algebraMap O K : O →* K)) :=
@@ -166,20 +175,21 @@ theorem unitsToIntegralPointsSplitTorus_bijective :
     refine ⟨u, Subtype.ext (SplitTorus.pointsMulEquiv.injective (funext fun i ↦ ?_))⟩
     rw [pointsMulEquiv_unitsToIntegralPointsSplitTorus, hu]
 
-/-- **The integral points of `𝔾_{m,O}^n` are `(Oˣ)ⁿ`**, when `O → K` is injective: the
-coordinates of an integral point are units of `O`. -/
+/-- *The integral points of $`\mathbb{G}_{m,O}^n` are $`(O^x)^n`*, when $`O \to K` is injective: the
+coordinates of an integral point are units of {lean}`O`. -/
 noncomputable def integralPointsSplitTorusEquiv :
     (splitTorus O K n).integralPoints ≃* (ULift.{u} (Fin n) → Oˣ) :=
   (MulEquiv.ofBijective _ (unitsToIntegralPointsSplitTorus_bijective O K n)).symm
 
-/-- The inverse of `integralPointsSplitTorusEquiv` is `unitsToIntegralPointsSplitTorus`. -/
+/-- The inverse of {name}`integralPointsSplitTorusEquiv` is {name}`unitsToIntegralPointsSplitTorus`.
+-/
 @[simp]
 theorem integralPointsSplitTorusEquiv_symm_apply (u : ULift.{u} (Fin n) → Oˣ) :
     (integralPointsSplitTorusEquiv O K n).symm u = unitsToIntegralPointsSplitTorus O K n u :=
   (rfl)
 
-/-- The `i`-th coordinate of an integral point of `𝔾_{m,O}^n`, mapped to `Kˣ`, is its `i`-th
-coordinate as a point of `𝔾_m^n` over `K`. -/
+/-- The {lean}`i`-th coordinate of an integral point of $`\mathbb{G}_{m,O}^n`, mapped to $`K^x`, is
+its {lean}`i`-th coordinate as a point of $`\mathbb{G}_m^n` over {lean}`K`. -/
 @[simp]
 theorem unitsMap_integralPointsSplitTorusEquiv_apply (g : (splitTorus O K n).integralPoints)
     (i : ULift.{u} (Fin n)) :

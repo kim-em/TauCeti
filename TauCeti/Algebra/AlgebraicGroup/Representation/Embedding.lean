@@ -11,44 +11,47 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embedding a finite-type affine group in a general linear group
 
-Let `H` be a commutative Hopf algebra of finite type over a field `k`. The fundamental theorem
-of coalgebras places a finite set of algebra generators of `H` in a finite-dimensional
-subcomodule `M` of the regular comodule. The matrix coefficients of `M` then generate `H` as a
-`k`-algebra. After choosing a finite basis of `M`, every matrix coefficient is a linear
+Let $`H` be a commutative Hopf algebra of finite type over a field $`k`. The fundamental theorem
+of coalgebras places a finite set of algebra generators of $`H` in a finite-dimensional
+subcomodule $`M` of the regular comodule. The matrix coefficients of $`M` then generate $`H` as a
+$`k`-algebra. After choosing a finite basis of $`M`, every matrix coefficient is a linear
 combination of the entries of its coefficient matrix. Hence the associated coordinate morphism
 
-```text
+```
 O(GLₙ) ⟶ H
 ```
 
 is surjective. Contravariantly, its spectrum is a closed immersion of the affine group scheme
-represented by `H` into `GLₙ`.
+represented by $`H` into $`\operatorname{GL}_n`.
 
-The coordinate-algebra statement permits independent universes for `k` and `H`. The final
+The coordinate-algebra statement permits independent universes for $`k` and $`H`. The final
 group-scheme statement uses the same universe for them, as required by Mathlib's current
-`hopfSpec` construction.
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` construction.
 
 ## Main declarations
 
-* `TauCeti.Comodule.matrixCoefficientSubalgebra_le_coordinateBialgHom_range`: the matrix
+* {forward}`TauCeti.Comodule.matrixCoefficientSubalgebra_le_coordinateBialgHom_range`: the matrix
   coefficient subalgebra is contained in the range of the coordinate morphism.
-* `TauCeti.Comodule.exists_coordinateBialgHom_surjective`: a finite-type commutative Hopf
+* {forward}`TauCeti.Comodule.exists_coordinateBialgHom_surjective`: a finite-type commutative Hopf
   algebra over a field admits a finite-dimensional regular subcomodule whose coordinate
-  morphism from `O(GLₙ)` is surjective.
-* `TauCeti.Comodule.exists_isClosedImmersion_coordinateGroupSchemeHom`: the group scheme
+  morphism from $`O(\operatorname{GL}_n)` is surjective.
+* {forward}`TauCeti.Comodule.exists_isClosedImmersion_coordinateGroupSchemeHom`: the group scheme
   represented by a finite-type commutative Hopf algebra embeds as a closed subgroup of some
-  `GLₙ`.
-* `TauCeti.AffineGroupSchemeCat.exists_isClosedImmersion_generalLinear`: every finite-type
-  affine group scheme over a field embeds as a closed subgroup of some `GLₙ`.
+  $`\operatorname{GL}_n`.
+* {forward}`TauCeti.AffineGroupSchemeCat.exists_isClosedImmersion_generalLinear`: every finite-type
+  affine group scheme over a field embeds as a closed subgroup of some $`\operatorname{GL}_n`.
 
 ## References
 
 This is the coordinate-algebra form of the affine-group embedding theorem; see J. S. Milne,
-*Algebraic Groups* (2017), Proposition 4.7 and Theorem 4.9.
+_Algebraic Groups_ (2017), Proposition 4.7 and Theorem 4.9.
 -/
 
 public section
@@ -107,13 +110,13 @@ end Range
 
 variable [Field k] [CommRing H] [HopfAlgebra k H]
 
-/-- **A finite-type commutative Hopf algebra over a field is a quotient of the coordinate
-ring of some general linear group.** More precisely, it has a finite-dimensional subcomodule
+/-- *A finite-type commutative Hopf algebra over a field is a quotient of the coordinate
+ring of some general linear group.* More precisely, it has a finite-dimensional subcomodule
 of its regular comodule and a basis for which the associated coordinate bialgebra morphism
-`O(GLₙ) → H` is surjective.
+$`O(\operatorname{GL}_n) \to H` is surjective.
 
-Contravariantly, the affine group scheme represented by `H` embeds as a closed subgroup of
-`GLₙ`. -/
+Contravariantly, the affine group scheme represented by {lean}`H` embeds as a closed subgroup of
+$`\operatorname{GL}_n`. -/
 theorem exists_coordinateBialgHom_surjective [Algebra.FiniteType k H] :
     ∃ (M : Subcomodule k H H) (n : ℕ) (b : Basis (Fin n) k M),
       Function.Surjective (coordinateBialgHom (H := H) b) := by
@@ -147,11 +150,11 @@ variable {k H M : Type u} {n : ℕ}
 variable [CommRing k] [CommRing H] [HopfAlgebra k H]
 variable [AddCommMonoid M] [Module k M] [Comodule k H M]
 
-/-- The morphism from the affine group scheme represented by `H` to `GLₙ` associated to a
-comodule with a basis indexed by `Fin n`.
+/-- The morphism from the affine group scheme represented by {lean}`H` to $`\operatorname{GL}_n`
+associated to a comodule with a basis indexed by {lean}`Fin n`.
 
 This is relative spectrum applied contravariantly to the comodule's coordinate Hopf-algebra
-morphism `O(GLₙ) ⟶ H`. -/
+morphism $`O(\operatorname{GL}_n) \longrightarrow H`. -/
 noncomputable def coordinateGroupSchemeHom (b : Basis (Fin n) k M) :
     (hopfSpec (CommRingCat.of k)).obj (Opposite.op (CommHopfAlgCat.of k H)) ⟶
       GeneralLinear.groupScheme k n :=
@@ -159,8 +162,8 @@ noncomputable def coordinateGroupSchemeHom (b : Basis (Fin n) k M) :
       (CommHopfAlgCat.ofHom (coordinateBialgHom (H := H) b)).op ≫
     eqToHom (GeneralLinear.groupScheme_def k n).symm
 
-/-- The group-scheme morphism associated to a comodule is the relative spectrum of its
-coordinate Hopf-algebra morphism, followed by the defining identification of `GLₙ`. -/
+/-- The group-scheme morphism associated to a comodule is the relative spectrum of its coordinate
+Hopf-algebra morphism, followed by the defining identification of $`\operatorname{GL}_n`. -/
 theorem coordinateGroupSchemeHom_def (b : Basis (Fin n) k M) :
     coordinateGroupSchemeHom (H := H) b =
       (hopfSpec (CommRingCat.of k)).map
@@ -188,7 +191,8 @@ variable [Field k] [CommRing H] [HopfAlgebra k H]
 
 /-- The affine group scheme represented by a finite-type commutative Hopf algebra over a field
 embeds as a closed subgroup of some general linear group. More precisely, a finite-dimensional
-subcomodule of the regular comodule and a basis determine a closed immersion into `GLₙ`. -/
+subcomodule of the regular comodule and a basis determine a closed immersion into
+$`\operatorname{GL}_n`. -/
 theorem exists_isClosedImmersion_coordinateGroupSchemeHom [Algebra.FiniteType k H] :
     ∃ (M : Subcomodule k H H) (n : ℕ) (b : Basis (Fin n) k M),
       IsClosedImmersion (coordinateGroupSchemeHom (H := H) b).hom.hom.left := by
@@ -207,8 +211,8 @@ universe u
 
 variable {k : Type u} [Field k]
 
-/-- **Every finite-type affine group scheme over a field embeds as a closed subgroup of some
-general linear group.** -/
+/-- *Every finite-type affine group scheme over a field embeds as a closed subgroup of some
+general linear group.* -/
 theorem exists_isClosedImmersion_generalLinear
     (G : AffineGroupSchemeCat (CommRingCat.of k)) [LocallyOfFiniteType G.obj.X.hom] :
     ∃ (n : ℕ) (f : G.obj ⟶ GeneralLinear.groupScheme k n),

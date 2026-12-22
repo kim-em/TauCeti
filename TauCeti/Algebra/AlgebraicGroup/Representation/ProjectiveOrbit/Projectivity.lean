@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Quot
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 
+set_option doc.verso true
+
 /-!
 # Proper homogeneous quotients are projective
 
@@ -20,8 +22,8 @@ The subgroup need not be reduced or smooth.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 17.16.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §21.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 17.16.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §21.3.
 -/
 
 public section

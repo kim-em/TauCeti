@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Semisimple
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple points and closed subgroups of groups of multiplicative type
@@ -24,20 +27,20 @@ multiplicative type is trivial.
 
 ## Main declarations
 
-* `TauCeti.multiplicativeTypeCommHopfAlgProperty.geometricFiberSemisimplePoints`: the geometric
-  fibre of a group of multiplicative type has only semisimple geometric points.
-* `TauCeti.multiplicativeTypeCommHopfAlgProperty.geometricFiberQuotientSemisimplePoints`: every
-  closed subgroup of the geometric fibre has only semisimple geometric points.
-* `TauCeti.multiplicativeTypeCommHopfAlgProperty.eq_augmentation_of_geometricallyUnipotent`: a
-  reduced unipotent closed subgroup of the geometric fibre is trivial.
+* {forward}`TauCeti.multiplicativeTypeCommHopfAlgProperty.geometricFiberSemisimplePoints`: the
+  geometric fibre of a group of multiplicative type has only semisimple geometric points.
+* {forward}`TauCeti.multiplicativeTypeCommHopfAlgProperty.geometricFiberQuotientSemisimplePoints`:
+  every closed subgroup of the geometric fibre has only semisimple geometric points.
+* {forward}`TauCeti.multiplicativeTypeCommHopfAlgProperty.eq_augmentation_of_geometricallyUnipotent`:
+  a reduced unipotent closed subgroup of the geometric fibre is trivial.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 12.40.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 12.40.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 
 This supplies a prerequisite for the proof that tori are reductive in
-`TauCeti.Algebra.AlgebraicGroup.Torus.Reductive`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Torus.Reductive`.
 -/
 
 public section

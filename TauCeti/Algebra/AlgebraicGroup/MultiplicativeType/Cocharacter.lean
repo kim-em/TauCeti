@@ -9,15 +9,18 @@ public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Points
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.CharacterLattice
 import TauCeti.Algebra.Bialgebra.GroupLike.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocharacter lattices of groups of multiplicative type
 
-For a group `T` of multiplicative type over a field `k`, a geometric cocharacter is a group-scheme
-morphism `G_m → T` after extension to the chosen algebraic closure. Contravariantly, it is a
+For a group $`T` of multiplicative type over a field $`k`, a geometric cocharacter is a group-scheme
+morphism $`G_m \to T` after extension to the chosen algebraic closure. Contravariantly, it is a
 morphism of coordinate Hopf algebras
 
-```text
+```
 O(T_bar) → O(G_m).
 ```
 
@@ -29,26 +32,26 @@ dual description is specific to groups of multiplicative type: a semisimple grou
 character group and nontrivial cocharacters. For tori, the character lattice is finite free and the
 pairing is perfect; those consequences are proved in the torus module.
 
-The absolute Galois action on `X_*(T)` is the contragredient of its action on `X*(T)`. The
+The absolute Galois action on $`X_*(T)` is the contragredient of its action on $`X\cdot(T)`. The
 evaluation pairing is invariant under the diagonal action.
 
 ## Main declarations
 
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterLattice`: geometric group-scheme morphisms
-  `G_m → T_bar`.
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterLatticeLinearEquivDual`: the comparison
-  between geometric cocharacters and the integral character dual.
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat.geometricCharacterGroupSchemeMap`: the group-scheme
-  morphism attached to a geometric character.
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterGaloisRepresentation`: its contragredient
-  absolute Galois representation.
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat.characterCocharacterPairing`: the evaluation pairing
-  between characters and cocharacters, intrinsically characterized by composition of their
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterLattice`: geometric group-scheme
+  morphisms $`\mathbb{G}_m \to \bar{T}`.
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterLatticeLinearEquivDual`: the
+  comparison between geometric cocharacters and the integral character dual.
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat.geometricCharacterGroupSchemeMap`: the
+  group-scheme morphism attached to a geometric character.
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterGaloisRepresentation`: its
+  contragredient absolute Galois representation.
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat.characterCocharacterPairing`: the evaluation
+  pairing between characters and cocharacters, intrinsically characterized by composition of their
   group-scheme morphisms.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
+See J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
 -/
 
 public section
@@ -182,14 +185,14 @@ private noncomputable def geometricFiberGroupSchemeIso (T : MultiplicativeTypeCo
       (_root_.CommHopfAlgCat.{u} (AlgebraicClosure k))).mapIso
         (geometricCoordinateIso T)).op)
 
-/-- The geometric cocharacter lattice: group-scheme morphisms `G_m → T_bar` over
+/-- The geometric cocharacter lattice: group-scheme morphisms $`\mathbb{G}_m \to \bar{T}` over
 the chosen algebraic closure. -/
 abbrev cocharacterLattice (T : MultiplicativeTypeCommHopfAlgCat k) :=
   DiagonalizableGroup.multiplicativeGroupScheme (AlgebraicClosure k) ⟶
     geometricFiberGroupScheme T
 
 /-- A geometric character, as the corresponding group-scheme morphism from the geometric fibre
-of `T` to the multiplicative group. -/
+of {lean}`T` to the multiplicative group. -/
 noncomputable def geometricCharacterGroupSchemeMap (T : MultiplicativeTypeCommHopfAlgCat k)
     (x : CommHopfAlgCat.additiveCharacterGroup T.obj.obj) :
     geometricFiberGroupScheme T ⟶
@@ -270,7 +273,7 @@ private noncomputable def geometricFiberDiagonalizableIso (T : MultiplicativeTyp
       (geometricCharacterFG T)).symm
 
 /-- Group-like reconstruction identifies a geometric cocharacter with the corresponding
-homomorphism from the intrinsic character group to the character group of `G_m`. -/
+homomorphism from the intrinsic character group to the character group of $`G_m`. -/
 private noncomputable def cocharacterLatticeEquivFG (T : MultiplicativeTypeCommHopfAlgCat k) :
     cocharacterLattice T ≃
       (geometricCharacterFG T ⟶ DiagonalizableGroup.multiplicativeCharacterGroup) :=
@@ -357,8 +360,8 @@ private theorem pairing_cocharacterMonoidHom (T : MultiplicativeTypeCommHopfAlgC
   rw [DiagonalizableGroup.pairing_def]
   rfl
 
-/-- The contragredient absolute-Galois representation on the cocharacter lattice. Thus a
-Galois element `σ` sends a cocharacter functional `f` to `x ↦ f (σ⁻¹ • x)`. -/
+/-- The contragredient absolute-Galois representation on the cocharacter lattice. Thus a Galois
+element $`\sigma` sends a cocharacter functional $`f` to $`x \mapsto f (\sigma^{-1} \cdot x)`. -/
 noncomputable def cocharacterGaloisRepresentation (T : MultiplicativeTypeCommHopfAlgCat k) :
     Representation ℤ (Field.absoluteGaloisGroup k) (cocharacterLattice T) :=
   (cocharacterLatticeLinearEquivDual T).symm.conjRingEquiv.toMonoidHom.comp <|
@@ -385,7 +388,8 @@ theorem cocharacterGaloisRepresentation_apply_apply (T : MultiplicativeTypeCommH
   rfl
 
 /-- The character--cocharacter pairing transported through the canonical dual comparison. It is
-evaluation of a functional in `X_*(T) = Hom_ℤ(X*(T), ℤ)` on a character. -/
+evaluation of a functional in $`X_*(T) = \operatorname{Hom}_{\mathbb{Z}}(X^*(T), \mathbb{Z})` on a
+character. -/
 noncomputable def characterCocharacterPairing
     (T : MultiplicativeTypeCommHopfAlgCat k) :
     CommHopfAlgCat.additiveCharacterGroup T.obj.obj →ₗ[ℤ] cocharacterLattice T →ₗ[ℤ] ℤ :=

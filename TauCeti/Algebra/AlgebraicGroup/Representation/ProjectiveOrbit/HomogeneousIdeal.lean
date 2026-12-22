@@ -10,42 +10,49 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Weight
 public import TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Basic
 public import Mathlib.RingTheory.HopfAlgebra.GroupLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous ideals of projective orbit images
 
-Let `m` be a unimodular vector in a finite projective comodule `M` over a commutative Hopf
-algebra `H`. The projective orbit morphism `Spec H ⟶ Proj(Sym(M∨))` sends a point `x` of `Spec H`,
-including a nonclosed one, to the homogeneous prime ideal of those forms of positive degree whose
-orbit coordinate lies in `x`. This file records that description and three consequences.
+Let $`m` be a unimodular vector in a finite projective comodule $`M` over a commutative Hopf algebra
+$`H`. The projective orbit morphism
+$`\operatorname{Spec} H \longrightarrow \operatorname{Proj}(\operatorname{Sym}(M\lor))` sends a
+point $`x` of $`\operatorname{Spec} H`, including a nonclosed one, to the homogeneous prime ideal of
+those forms of positive degree whose orbit coordinate lies in $`x`. This file records that
+description and three consequences.
 
 * A form of positive degree whose orbit coordinate is a unit vanishes nowhere on the orbit, so a
   point of projective space at which that form vanishes lies outside the orbit.
-* If `m` is a weight vector, with coaction `m ↦ m ⊗ c` for a group-like `c`, the orbit coordinate
-  of a form `s` of degree `n` is `s(m) cⁿ`. Over a field the orbit of the line through `m` is then
-  a single point: lines spanned by weight vectors are fixed by the whole group scheme, not just by
-  its rational points.
-* If `H` is a domain and no nonzero form of positive degree has vanishing orbit coordinate, then
-  the image of the generic point of `Spec H` specializes to every point of projective space. More
-  generally, without assuming that `H` is a domain, the orbit is then dense.
+* If $`m` is a weight vector, with coaction $`m \mapsto m \otimes c` for a group-like $`c`, the
+  orbit coordinate of a form $`s` of degree $`n` is $`s(m) c^n`. Over a field the orbit of the line
+  through $`m` is then a single point: lines spanned by weight vectors are fixed by the whole group
+  scheme, not just by its rational points.
+* If $`H` is a domain and no nonzero form of positive degree has vanishing orbit coordinate, then
+  the image of the generic point of $`\operatorname{Spec} H` specializes to every point of
+  projective space. More generally, without assuming that $`H` is a domain, the orbit is then dense.
 
 These are the inputs for computing the orbits of explicit actions on projective space, such as
 the action of the multiplicative group on the projective line.
 
 ## Main results
 
-* `TauCeti.Comodule.mem_projectiveOrbitMap_iff`: the homogeneous ideal of the image of a point.
-* `TauCeti.Comodule.notMem_range_projectiveOrbitMap_of_isUnit`: points on the zero locus of a form
-  with invertible orbit coordinate lie outside the orbit.
-* `TauCeti.Comodule.orbitCoordinates_of_mem_weightSpace`: orbit coordinates of a weight vector.
-* `TauCeti.Comodule.range_projectiveOrbitMap_of_mem_weightSpace`: the orbit of the line through a
-  weight vector is a single point.
-* `TauCeti.Comodule.dense_range_projectiveOrbitMap`: an orbit whose coordinates satisfy no
+* {forward}`TauCeti.Comodule.mem_projectiveOrbitMap_iff`: the homogeneous ideal of the image of a
+  point.
+* {forward}`TauCeti.Comodule.notMem_range_projectiveOrbitMap_of_isUnit`: points on the zero locus of
+  a form with invertible orbit coordinate lie outside the orbit.
+* {forward}`TauCeti.Comodule.orbitCoordinates_of_mem_weightSpace`: orbit coordinates of a weight
+  vector.
+* {forward}`TauCeti.Comodule.range_projectiveOrbitMap_of_mem_weightSpace`: the orbit of the line
+  through a weight vector is a single point.
+* {forward}`TauCeti.Comodule.dense_range_projectiveOrbitMap`: an orbit whose coordinates satisfy no
   homogeneous relation is dense.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
 -/
 
 public section
@@ -61,8 +68,8 @@ section Bialgebra
 variable {R H M : Type*} [CommSemiring R] [CommSemiring H] [Bialgebra R H]
 variable [AddCommMonoid M] [Module R M] [Comodule R H M]
 
-/-- The orbit coordinates of a weight vector: a form `s` of degree `n` goes to `s(m) cⁿ`, where
-`c` is the weight of `m`. -/
+/-- The orbit coordinates of a weight vector: a form {lean}`s` of degree {lean}`n` goes to
+$`s(m) c^n`, where {lean}`c` is the weight of {lean}`m`. -/
 theorem orbitCoordinates_of_mem_weightSpace {c : GroupLike R H} {m : M}
     (hc : m ∈ GroupLike.weightSpace (M := M) c) {n : ℕ}
     {s : SymmetricAlgebra R (Module.Dual R M)}
@@ -84,8 +91,8 @@ variable {R H M : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable [AddCommMonoid M] [Module R M] [Comodule R H M]
 variable [Module.Finite R M] [Module.Projective R M]
 
-/-- A form of positive degree vanishes at the image of a point `x` of `Spec H` exactly when its
-orbit coordinate lies in `x`. This holds at every point, closed or not. -/
+/-- A form of positive degree vanishes at the image of a point {lean}`x` of $`\operatorname{Spec} H`
+exactly when its orbit coordinate lies in {lean}`x`. This holds at every point, closed or not. -/
 theorem mem_projectiveOrbitMap_iff (m : M) (hm : Module.IsUnimodular R m) (x : Spec (.of H))
     {s : SymmetricAlgebra R (Module.Dual R M)} {n : ℕ} (hn : 0 < n)
     (hs : s ∈ TauCeti.SymmetricAlgebra.homogeneousSubmodule R (Module.Dual R M) n) :
@@ -114,10 +121,10 @@ theorem notMem_range_projectiveOrbitMap_of_isUnit (m : M) (hm : Module.IsUnimodu
     ((mem_projectiveOrbitMap_iff m hm x hn hs).mp hy) hu)
 
 omit [Module.Finite R M] [Module.Projective R M] in
-/-- Let `t` be a form of positive degree outside the point `y` of projective space. If no nonzero
-form of positive degree has vanishing orbit coordinate, then a homogeneous form `a` such that
-`a * t` has nilpotent orbit coordinate lies in `y`: a power of `a * t` has vanishing orbit
-coordinate, so it is zero. -/
+/-- Let {lean}`t` be a form of positive degree outside the point {lean}`y` of projective space. If
+no nonzero form of positive degree has vanishing orbit coordinate, then a homogeneous form {lean}`a`
+such that $`a \cdot t` has nilpotent orbit coordinate lies in {lean}`y`: a power of $`a \cdot t` has
+vanishing orbit coordinate, so it is zero. -/
 private theorem mem_of_isNilpotent_orbitCoordinates_mul (m : M)
     (hrel : ∀ n > 0, ∀ s ∈ TauCeti.SymmetricAlgebra.homogeneousSubmodule R (Module.Dual R M) n,
       orbitCoordinates (H := H) m s = 0 → s = 0)
@@ -139,9 +146,9 @@ private theorem mem_of_isNilpotent_orbitCoordinates_mul (m : M)
     exact zero_mem _
   exact (y.isPrime.mem_or_mem (y.isPrime.mem_of_pow_mem _ hmem)).resolve_right hty
 
-/-- If `H` is a domain and no nonzero form of positive degree has vanishing orbit coordinate,
-then the image of the generic point of `Spec H` specializes to every point of projective
-space. -/
+/-- If {lean}`H` is a domain and no nonzero form of positive degree has vanishing orbit coordinate,
+then the image of the generic point of $`\operatorname{Spec} H` specializes to every point of
+projective space. -/
 theorem projectiveOrbitMap_bot_specializes [IsDomain H] (m : M) (hm : Module.IsUnimodular R m)
     (hrel : ∀ n > 0, ∀ s ∈ TauCeti.SymmetricAlgebra.homogeneousSubmodule R (Module.Dual R M) n,
       orbitCoordinates (H := H) m s = 0 → s = 0)
@@ -203,8 +210,8 @@ section Field
 variable {k H M : Type u} [Field k] [CommRing H] [HopfAlgebra k H]
 variable [AddCommGroup M] [Module k M] [Comodule k H M] [Module.Finite k M]
 
-/-- The orbit of the line through a weight vector is a single point: all points of `Spec H`,
-closed or not, have the same image. -/
+/-- The orbit of the line through a weight vector is a single point: all points of
+$`\operatorname{Spec} H`, closed or not, have the same image. -/
 theorem projectiveOrbitMap_eq_of_mem_weightSpace {c : GroupLike k H} {m : M}
     (hc : m ∈ GroupLike.weightSpace (M := M) c) (hm : Module.IsUnimodular k m)
     (x y : Spec (.of H)) :

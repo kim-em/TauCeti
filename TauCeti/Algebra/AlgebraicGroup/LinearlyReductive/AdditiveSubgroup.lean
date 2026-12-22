@@ -7,22 +7,24 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.LinearlyReductive.FiniteSubgroup
 
+set_option doc.verso true
+
 /-!
 # Additive subgroups obstruct linear reductivity in positive characteristic
 
 If the additive group of the ground field embeds in the rational points of a linearly
 reductive affine group, the field has characteristic zero. In characteristic
-`p`, the image of `1` would have order `p`, contradicting the invertibility of orders of finite
+$`p`, the image of $`1` would have order $`p`, contradicting the invertibility of orders of finite
 subgroups. No closedness or algebraicity assumption on the embedding is needed.
 
-This criterion applies to the elementary transvection subgroups of classical groups.
-It uses `HopfAlgebra.natCast_orderOf_ne_zero_of_isLinearlyReductive`.
+This criterion applies to the elementary transvection subgroups of classical groups. It uses
+{name (full := TauCeti.HopfAlgebra.natCast_orderOf_ne_zero_of_isLinearlyReductive)}`HopfAlgebra.natCast_orderOf_ne_zero_of_isLinearlyReductive`.
 
 ## References
 
-* M. Nagata, *Complete reducibility of rational representations of a matric group*,
-  J. Math. Kyoto Univ. **1** (1961), 87–99.
-* J. S. Milne, *Algebraic Groups* (2017), §12.g.
+* M. Nagata, _Complete reducibility of rational representations of a matric group_,
+  J. Math. Kyoto Univ. *1* (1961), 87–99.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.g.
 -/
 
 public section

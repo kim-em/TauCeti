@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Connected
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Basic
 
+set_option doc.verso true
+
 /-!
 # Normal unipotent subgroups of reductive groups in characteristic zero
 
@@ -21,7 +23,7 @@ have been constructed as smooth closed subgroup schemes.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 14 and 19.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 14 and 19.
 -/
 
 public section

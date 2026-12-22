@@ -9,13 +9,16 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.Containment
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Dimension
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing smooth connected closed subgroups by Lie dimension
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field. A closed
-subgroup is encoded contravariantly by a Hopf ideal, so `I ≤ J` says that the subgroup cut out by
-`I` contains the one cut out by `J`. Lie dimension is antitone in the defining ideal, and this
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field. A closed
+subgroup is encoded contravariantly by a Hopf ideal, so $`I \le J` says that the subgroup cut out by
+$`I` contains the one cut out by $`J`. Lie dimension is antitone in the defining ideal, and this
 file proves that it detects equality among smooth connected closed subgroups: an inclusion which
 does not drop the Lie dimension is an equality.
 
@@ -33,20 +36,20 @@ for the unipotent and solvable radicals, this gives maximality rather than a gre
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.injective_of_surjective_of_finrank_le`,
-  `TauCeti.CommHopfAlgCat.isIso_of_surjective_of_finrank_le`: a closed immersion of smooth
+* {forward}`TauCeti.CommHopfAlgCat.injective_of_surjective_of_finrank_le`,
+  {forward}`TauCeti.CommHopfAlgCat.isIso_of_surjective_of_finrank_le`: a closed immersion of smooth
   connected affine groups which does not drop the Lie dimension is an isomorphism.
-* `TauCeti.HopfIdeal.eq_of_le_of_finrank_quotientLie_le`: an inclusion of smooth connected closed
-  subgroups which does not drop the Lie dimension is an equality.
-* `TauCeti.HopfIdeal.minimal_of_finrank_quotientLie_maximal`: a maximal-dimensional member of a
-  family of smooth connected closed subgroups is a maximal member.
-* `TauCeti.HopfIdeal.exists_minimal_of_smooth_of_connected`: every nonempty family of smooth
-  connected closed subgroups has a maximal member.
+* {forward}`TauCeti.HopfIdeal.eq_of_le_of_finrank_quotientLie_le`: an inclusion of smooth connected
+  closed subgroups which does not drop the Lie dimension is an equality.
+* {forward}`TauCeti.HopfIdeal.minimal_of_finrank_quotientLie_maximal`: a maximal-dimensional member
+  of a family of smooth connected closed subgroups is a maximal member.
+* {forward}`TauCeti.HopfIdeal.exists_minimal_of_smooth_of_connected`: every nonempty family of
+  smooth connected closed subgroups has a maximal member.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and §§5.a, 6.a, 10.a.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and §§5.a, 6.a, 10.a.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 -/
 
 public section
@@ -61,11 +64,12 @@ namespace CommHopfAlgCat
 
 variable {k : Type u} [Field k] {H K : _root_.CommHopfAlgCat.{u} k}
 
-/-- **A closed immersion of smooth connected affine groups which does not drop the Lie dimension
-is an isomorphism.** If the coordinate map `f : H ⟶ K` is surjective, so that `Spec K` is a
-closed subgroup of `Spec H`, both are smooth and connected, and the Lie algebra of `Spec H` has
-dimension at most that of `Spec K`, then the coordinate map `f` is also injective. The
-isomorphism form is `isIso_of_surjective_of_finrank_le`. -/
+/-- *A closed immersion of smooth connected affine groups which does not drop the Lie dimension is
+an isomorphism.* If the coordinate map $`f : H \longrightarrow K` is surjective, so that
+$`\operatorname{Spec} K` is a closed subgroup of $`\operatorname{Spec} H`, both are smooth and
+connected, and the Lie algebra of $`\operatorname{Spec} H` has dimension at most that of
+$`\operatorname{Spec} K`, then the coordinate map {lean}`f` is also injective. The isomorphism form
+is {forward}`isIso_of_surjective_of_finrank_le`. -/
 theorem injective_of_surjective_of_finrank_le (f : H ⟶ K) (hf : Function.Surjective f.hom)
     (hH_smooth : smoothCommHopfAlgProperty k H) (hH_connected : ConnectedSpace (PrimeSpectrum H))
     (hK_smooth : smoothCommHopfAlgProperty k K) (hK_connected : ConnectedSpace (PrimeSpectrum K))
@@ -91,9 +95,11 @@ theorem injective_of_surjective_of_finrank_le (f : H ⟶ K) (hf : Function.Surje
       hH_smooth hH_connected hK_smooth hK_connected
       (HopfIdeal.conormalSubspace_ker_eq_bot_of_derivationCompLieHom_surjective q hbij.2))
 
-/-- **A closed immersion of smooth connected affine groups which does not drop the Lie dimension
-is an isomorphism**, in categorical form: a surjective coordinate map `f : H ⟶ K` between smooth
-connected affine groups with `dim Lie(Spec H) ≤ dim Lie(Spec K)` is an isomorphism. -/
+/-- *A closed immersion of smooth connected affine groups which does not drop the Lie dimension is
+an isomorphism*, in categorical form: a surjective coordinate map $`f : H \longrightarrow K` between
+smooth connected affine groups with
+$`\dim \operatorname{Lie}(\operatorname{Spec} H) \le \dim \operatorname{Lie}(\operatorname{Spec} K)`
+is an isomorphism. -/
 theorem isIso_of_surjective_of_finrank_le (f : H ⟶ K) (hf : Function.Surjective f.hom)
     (hH_smooth : smoothCommHopfAlgProperty k H) (hH_connected : ConnectedSpace (PrimeSpectrum H))
     (hK_smooth : smoothCommHopfAlgProperty k K) (hK_connected : ConnectedSpace (PrimeSpectrum K))
@@ -114,9 +120,9 @@ variable {k : Type u} [Field k] {H : FiniteTypeCommHopfAlgCat.{u, u} k} {I J : H
 /-- An inclusion of smooth connected closed subgroups which does not drop the Lie dimension is an
 equality.
 
-The order on Hopf ideals reverses inclusion of the represented closed subgroups, so `I ≤ J` says
-that the subgroup cut out by `I` contains the one cut out by `J`, and the dimension hypothesis is
-the reverse of the automatic inequality. -/
+The order on Hopf ideals reverses inclusion of the represented closed subgroups, so $`I \le J` says
+that the subgroup cut out by {lean}`I` contains the one cut out by {lean}`J`, and the dimension
+hypothesis is the reverse of the automatic inequality. -/
 theorem eq_of_le_of_finrank_quotientLie_le (hIJ : I ≤ J)
     (hI_smooth : smoothCommHopfAlgProperty k
       (_root_.CommHopfAlgCat.of k (H ⧸ I.toIdeal)))
@@ -140,7 +146,7 @@ theorem eq_of_le_of_finrank_quotientLie_le (hIJ : I ≤ J)
 /-- A member of maximal Lie dimension in a family of smooth connected closed subgroups is a
 maximal member of that family.
 
-Only the members containing the given subgroup (the Hopf ideals `K` with `K ≤ I`) need to be
+Only the members containing the given subgroup (the Hopf ideals $`K` with $`K \le I`) need to be
 dimension-dominated by it, which is what makes the statement usable for families cut out by an
 auxiliary containment condition. -/
 theorem minimal_of_finrank_quotientLie_maximal (P : HopfIdeal k H → Prop)

@@ -11,19 +11,23 @@ import Mathlib.RingTheory.LocalProperties.Basic
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.SmoothConnected
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Injectivity of projective conjugation coordinates
 
-The coordinate morphism of `GLₙ → PGLₙ` is injective over every commutative base ring.
-In particular, it detects nilpotent elements, which field-valued points alone cannot do.
+The coordinate morphism of $`\operatorname{GL}_n \to \operatorname{PGL}_n` is injective over every
+commutative base ring. In particular, it detects nilpotent elements, which field-valued points alone
+cannot do.
 
-Over a field, `O(PGLₙ)` is geometrically reduced. This allows algebraically closed points
-to detect coordinate identities when studying the homomorphism `SLₙ → PGLₙ`.
+Over a field, $`O(\operatorname{PGL}_n)` is geometrically reduced. This allows algebraically closed
+points to detect coordinate identities when studying the homomorphism
+$`\operatorname{SL}_n \to \operatorname{PGL}_n`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 5.49.
-* M.-A. Knus, M. Ojanguren, *Théorie de la descente et algèbres d'Azumaya*, Chapter IV.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 5.49.
+* M.-A. Knus, M. Ojanguren, _Théorie de la descente et algèbres d'Azumaya_, Chapter IV.
 -/
 
 public section
@@ -40,8 +44,8 @@ section Ring
 
 variable (R : Type u) [CommRing R]
 
-/-- The coordinate morphism of `GLₙ → PGLₙ` is injective, including over nonreduced bases
-and in rank zero. -/
+/-- The coordinate morphism of $`\operatorname{GL}_n \to \operatorname{PGL}_n` is injective,
+including over nonreduced bases and in rank zero. -/
 theorem conjugationMap_injective : Function.Injective (conjugationMap n R).hom := by
   intro x y hxy
   have hx : (conjugationMap n R).hom (x - y) = 0 := by simp [hxy]
@@ -63,7 +67,7 @@ end Ring
 
 variable (k : Type u) [Field k]
 
-/-- The coordinate algebra of `PGLₙ` is geometrically reduced over every field. -/
+/-- The coordinate algebra of $`\operatorname{PGL}_n` is geometrically reduced over every field. -/
 instance instIsGeometricallyReducedCoordinateHopfAlgebra :
     Algebra.IsGeometricallyReduced k (coordinateHopfAlgebra n k) :=
   Algebra.IsGeometricallyReduced.of_injective (conjugationMap n k).hom.toAlgHom

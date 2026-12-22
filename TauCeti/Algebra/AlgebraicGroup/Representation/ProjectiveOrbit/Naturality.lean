@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Translation
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Corestrict
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective orbit morphisms under restriction of representations
@@ -19,15 +22,15 @@ on rational points. It applies in particular to the restriction to a closed subg
 Projective translation by a point of the source group agrees with translation by its
 image in the original group. A morphism surjective on spectra preserves the entire
 projective orbit image under restriction, including its nonclosed points
-(`BialgHom.range_projectiveOrbitMap_corestrict`).
+({forward}`BialgHom.range_projectiveOrbitMap_corestrict`).
 
-The coordinate formula is `CoalgHom.matrixCoefficient_corestrict`. The scheme
-comparison combines `Comodule.projectiveOrbitMap` with
-`AlgebraicGeometry.Proj.fromOfGlobalSections_naturality`.
+The coordinate formula is {name}`CoalgHom.matrixCoefficient_corestrict`. The scheme comparison
+combines {name (full := TauCeti.Comodule.projectiveOrbitMap)}`Comodule.projectiveOrbitMap` with
+{name}`AlgebraicGeometry.Proj.fromOfGlobalSections_naturality`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f.
 -/
 
 public section

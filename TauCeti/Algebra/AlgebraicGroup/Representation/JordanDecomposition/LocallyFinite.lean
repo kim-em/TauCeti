@@ -9,48 +9,52 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.
 public import TauCeti.LinearAlgebra.JordanChevalley.LocallyFinite
 import TauCeti.Algebra.AlgebraicGroup.Representation.SemisimplePoint.Basic
 import TauCeti.LinearAlgebra.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan decomposition of points on arbitrary comodules
 
-Let `H` be a commutative Hopf algebra over a field `k`, let `K` be a perfect extension field and
-let `g` be a `K`-valued point of the affine group represented by `H`. The Jordan factors `g_s` and
-`g_u` of `g` are characterized by their actions on finite-dimensional comodules. This file
-describes their actions on an arbitrary comodule `M`, for instance on the regular comodule `H`,
+Let $`H` be a commutative Hopf algebra over a field $`k`, let $`K` be a perfect extension field and
+let $`g` be a $`K`-valued point of the affine group represented by $`H`. The Jordan factors $`g_s`
+and $`g_u` of $`g` are characterized by their actions on finite-dimensional comodules. This file
+describes their actions on an arbitrary comodule $`M`, for instance on the regular comodule $`H`,
 which is the regular representation of the group.
 
-The point `g` acts on `K ⊗[k] M` by a locally finite automorphism
-(`TauCeti.Comodule.isLocallyFinite_endOfPoint`). Because `M` is the union of its
-finite-dimensional subcomodules, semisimple points act semisimply
-(`TauCeti.HopfAlgebra.IsSemisimplePoint.isSemisimple_endOfPoint`) and unipotent points act
+The point $`g` acts on $`K \otimes_{k} M` by a locally finite automorphism
+({name (scope := "TauCeti.Algebra.Coalgebra.Comodule.LocallyFinite")}`TauCeti.Comodule.isLocallyFinite_endOfPoint`).
+Because $`M` is the union of its finite-dimensional subcomodules, semisimple points act semisimply
+({name}`TauCeti.HopfAlgebra.IsSemisimplePoint.isSemisimple_endOfPoint`) and unipotent points act
 locally unipotently
-(`TauCeti.HopfAlgebra.IsUnipotentPoint.exists_pow_endOfPoint_sub_one_apply_eq_zero`) on
-`K ⊗[k] M`. Hence the actions of `g_s` and `g_u` form the unique
-commuting factorization of the action of `g` into a semisimple and a locally unipotent
-automorphism, that is, its multiplicative Jordan–Chevalley decomposition, and they induce the
-Jordan factors of the action of `g` on every finite-dimensional stable subspace of `K ⊗[k] M`.
+({name}`TauCeti.HopfAlgebra.IsUnipotentPoint.exists_pow_endOfPoint_sub_one_apply_eq_zero`) on
+$`K \otimes_{k} M`. Hence the actions of $`g_s` and $`g_u` form the unique commuting factorization
+of the action of $`g` into a semisimple and a locally unipotent automorphism, that is, its
+multiplicative Jordan–Chevalley decomposition, and they induce the Jordan factors of the action of
+$`g` on every finite-dimensional stable subspace of $`K \otimes_{k} M`.
 
 ## Main results
 
-* `TauCeti.HopfAlgebra.Point.isSemisimple_ofLinearEquiv_pointsAction_semisimplePart`,
-  `TauCeti.HopfAlgebra.Point.exists_pow_pointsAction_unipotentPart_sub_one_apply_eq_zero`,
-  `TauCeti.HopfAlgebra.Point.commute_ofLinearEquiv_pointsAction_semisimplePart_unipotentPart` and
-  `TauCeti.HopfAlgebra.Point.ofLinearEquiv_pointsAction_semisimplePart_mul_unipotentPart`: the
-  actions of `g_s` and `g_u` on `K ⊗[k] M` are semisimple and locally unipotent, commute, and
-  multiply to the action of `g`.
-* `TauCeti.HopfAlgebra.Point.isSemisimple_locallyUnipotent_unique`: a commuting factorization of
-  the action of `g` on `K ⊗[k] M` into a semisimple and a locally unipotent automorphism consists
-  of the actions of `g_s` and `g_u`.
-* `TauCeti.HopfAlgebra.Point.coe_semisimplePart_apply_eq_endOfPoint` and
-  `TauCeti.HopfAlgebra.Point.coe_unipotentPart_apply_eq_endOfPoint`: on a finite-dimensional
-  stable subspace of `K ⊗[k] M`, the Jordan factors of the action of `g` are the actions of `g_s`
-  and `g_u`.
+* {forward}`TauCeti.HopfAlgebra.Point.isSemisimple_ofLinearEquiv_pointsAction_semisimplePart`,
+  {forward}`TauCeti.HopfAlgebra.Point.exists_pow_pointsAction_unipotentPart_sub_one_apply_eq_zero`,
+  {forward}`TauCeti.HopfAlgebra.Point.commute_ofLinearEquiv_pointsAction_semisimplePart_unipotentPart`
+  and
+  {forward}`TauCeti.HopfAlgebra.Point.ofLinearEquiv_pointsAction_semisimplePart_mul_unipotentPart`:
+  the actions of $`g_s` and $`g_u` on $`K \otimes_{k} M` are semisimple and locally unipotent,
+  commute, and multiply to the action of $`g`.
+* {forward}`TauCeti.HopfAlgebra.Point.isSemisimple_locallyUnipotent_unique`: a commuting
+  factorization of the action of $`g` on $`K \otimes_{k} M` into a semisimple and a locally
+  unipotent automorphism consists of the actions of $`g_s` and $`g_u`.
+* {forward}`TauCeti.HopfAlgebra.Point.coe_semisimplePart_apply_eq_endOfPoint` and
+  {forward}`TauCeti.HopfAlgebra.Point.coe_unipotentPart_apply_eq_endOfPoint`: on a
+  finite-dimensional stable subspace of $`K \otimes_{k} M`, the Jordan factors of the action of $`g`
+  are the actions of $`g_s` and $`g_u`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 9.17 and its application to the regular
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 9.17 and its application to the regular
   representation.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -113,11 +117,12 @@ theorem ofLinearEquiv_pointsAction_semisimplePart_mul_unipotentPart :
   rw [← LinearMap.GeneralLinearGroup.ofLinearEquiv_mul, ← map_mul,
     semisimplePart_mul_unipotentPart]
 
-/-- **Jordan decomposition on an arbitrary comodule.** Let `g` be a point of an affine group over
-a perfect extension field and let `M` be a comodule, not necessarily finite-dimensional. A
-commuting factorization of the action of `g` on `K ⊗[k] M` into a semisimple and a locally
-unipotent automorphism consists of the actions of the semisimple and unipotent parts of `g`.
-For the regular comodule this is the Jordan decomposition in the regular representation. -/
+/-- *Jordan decomposition on an arbitrary comodule.* Let {lean}`g` be a point of an affine group
+over a perfect extension field and let {lean}`M` be a comodule, not necessarily finite-dimensional.
+A commuting factorization of the action of {lean}`g` on $`K \otimes_{k} M` into a semisimple and a
+locally unipotent automorphism consists of the actions of the semisimple and unipotent parts of
+{lean}`g`. For the regular comodule this is the Jordan decomposition in the regular representation.
+-/
 theorem isSemisimple_locallyUnipotent_unique {s u : GeneralLinearGroup K (K ⊗[k] M)}
     (hs : GeneralLinearGroup.IsSemisimple s)
     (hu : ∀ z, ∃ n : ℕ, (((u : Module.End K (K ⊗[k] M)) - 1) ^ n) z = 0) (hc : Commute s u)
@@ -132,9 +137,10 @@ theorem isSemisimple_locallyUnipotent_unique {s u : GeneralLinearGroup K (K ⊗[
     (commute_ofLinearEquiv_pointsAction_semisimplePart_unipotentPart k H K g M)
     (h.trans (ofLinearEquiv_pointsAction_semisimplePart_mul_unipotentPart k H K g M).symm)
 
-/-- **Compatibility with finite-dimensional stable subspaces.** Let `gW` be the automorphism
-induced by a point `g` on a finite-dimensional stable subspace `W` of the scalar extension of a
-comodule. Then the semisimple part of `gW` is induced by the semisimple part of `g`. -/
+/-- *Compatibility with finite-dimensional stable subspaces.* Let {lean}`gW` be the automorphism
+induced by a point {lean}`g` on a finite-dimensional stable subspace {lean}`W` of the scalar
+extension of a comodule. Then the semisimple part of {lean}`gW` is induced by the semisimple part of
+{lean}`g`. -/
 theorem coe_semisimplePart_apply_eq_endOfPoint {W : Submodule K (K ⊗[k] M)}
     [FiniteDimensional K W] (gW : GeneralLinearGroup K W)
     (hgW : ∀ w : W, ((gW : Module.End K W) w : K ⊗[k] M) = Comodule.endOfPoint M g.ofConv w)
@@ -150,9 +156,10 @@ theorem coe_semisimplePart_apply_eq_endOfPoint {W : Submodule K (K ⊗[k] M)}
         LinearMap.GeneralLinearGroup.val_ofLinearEquiv, Comodule.pointsAction_toLinearMap]) w,
     LinearMap.GeneralLinearGroup.val_ofLinearEquiv, Comodule.pointsAction_toLinearMap]
 
-/-- **Compatibility with finite-dimensional stable subspaces.** Let `gW` be the automorphism
-induced by a point `g` on a finite-dimensional stable subspace `W` of the scalar extension of a
-comodule. Then the unipotent part of `gW` is induced by the unipotent part of `g`. -/
+/-- *Compatibility with finite-dimensional stable subspaces.* Let {lean}`gW` be the automorphism
+induced by a point {lean}`g` on a finite-dimensional stable subspace {lean}`W` of the scalar
+extension of a comodule. Then the unipotent part of {lean}`gW` is induced by the unipotent part of
+{lean}`g`. -/
 theorem coe_unipotentPart_apply_eq_endOfPoint {W : Submodule K (K ⊗[k] M)}
     [FiniteDimensional K W] (gW : GeneralLinearGroup K W)
     (hgW : ∀ w : W, ((gW : Module.End K W) w : K ⊗[k] M) = Comodule.endOfPoint M g.ofConv w)

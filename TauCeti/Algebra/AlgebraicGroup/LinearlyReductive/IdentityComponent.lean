@@ -21,58 +21,64 @@ import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Embedding
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.NormalSubgroup
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear reductivity and the identity component
 
-In characteristic zero, a finite-type affine group `G` over a field `k` — not assumed connected —
+In characteristic zero, a finite-type affine group $`G` over a field $`k` — not assumed connected —
 is linearly reductive if and only if its geometric identity component (the identity component after
-base change to `AlgebraicClosure k`) is reductive. Equivalently, every rational representation of
-`G` (finite- or infinite-dimensional) is completely reducible as soon as that geometric identity
-component is reductive.
+base change to {name}`AlgebraicClosure` of $`k`) is reductive. Equivalently, every rational
+representation of $`G` (finite- or infinite-dimensional) is completely reducible as soon as that
+geometric identity component is reductive.
 
-Several ingredients hold in arbitrary characteristic over an algebraically closed field `k`:
+Several ingredients hold in arbitrary characteristic over an algebraically closed field $`k`:
 
-* If `G` is reduced, `G⁰` is linearly reductive, and `|π₀(G)|` is invertible in `k`, then `G` is
-  linearly reductive (`linearlyReductiveCommHopfAlgProperty.of_identityComponent`), by finite-index
-  Maschke averaging (`linearlyReductiveCommHopfAlgProperty.of_quotient_finiteIndex`).
-* Conversely, if `G` is linearly reductive, then `|π₀(G)|` is invertible in `k` (without assuming
-  reducedness), by descending linear reductivity to the finite constant component group `π₀(G)`
-  along its injective coordinate morphism.
-* If `G` is reduced and linearly reductive, its unipotent radical is trivial without any
-  connectedness assumption, and hence its normal identity component `G⁰` is reductive.
+* If $`G` is reduced, $`G^0` is linearly reductive, and $`|\pi_0(G)|` is invertible in $`k`, then
+  $`G` is linearly reductive
+  ({forward (full := TauCeti.linearlyReductiveCommHopfAlgProperty.of_identityComponent)}`linearlyReductiveCommHopfAlgProperty.of_identityComponent`),
+  by finite-index Maschke averaging
+  ({name (full := TauCeti.linearlyReductiveCommHopfAlgProperty.of_quotient_finiteIndex)}`linearlyReductiveCommHopfAlgProperty.of_quotient_finiteIndex`).
+* Conversely, if $`G` is linearly reductive, then $`|\pi_0(G)|` is invertible in $`k` (without
+  assuming reducedness), by descending linear reductivity to the finite constant component group
+  $`\pi_0(G)` along its injective coordinate morphism.
+* If $`G` is reduced and linearly reductive, its unipotent radical is trivial without any
+  connectedness assumption, and hence its normal identity component $`G^0` is reductive.
 
 In characteristic zero, Cartier's theorem supplies reducedness, the finite component count is
-automatically nonzero in `k`, and reductivity of the connected group `G⁰` coincides with its linear
-reductivity. Combining both directions over `AlgebraicClosure k` and descending linear reductivity
-along `k ↪ AlgebraicClosure k` yields the full characteristic-zero equivalence.
+automatically nonzero in $`k`, and reductivity of the connected group $`G^0` coincides with its
+linear reductivity. Combining both directions over {name}`AlgebraicClosure` of $`k` and descending
+linear reductivity along $`k \hookrightarrow \operatorname{AlgebraicClosure}(k)` yields the full
+characteristic-zero equivalence.
 
 ## Main declarations
 
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.of_identityComponent`: over an algebraically closed
-  field, a reduced finite-type group is linearly reductive if its identity component is linearly
-  reductive and the number of connected components is invertible in `k`.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.natCast_card_connectedComponents_ne_zero`: over an
-  algebraically closed field, a linearly reductive finite-type group has component count invertible
-  in `k`.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.unipotentRadicalDefiningIdeal_eq_augmentation`:
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.of_identityComponent`: over an
+  algebraically closed field, a reduced finite-type group is linearly reductive if its identity
+  component is linearly reductive and the number of connected components is invertible in $`k`.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.natCast_card_connectedComponents_ne_zero`:
+  over an algebraically closed field, a linearly reductive finite-type group has component count
+  invertible in $`k`.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.unipotentRadicalDefiningIdeal_eq_augmentation`:
   over an algebraically closed field, a reduced linearly reductive finite-type group has trivial
   unipotent radical.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty.reductive_identityComponent`: over an algebraically
-  closed field, the identity component of a reduced linearly reductive finite-type group is
-  reductive.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty_iff_reductive_identityComponent_of_isAlgClosed`:
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty.reductive_identityComponent`: over an
+  algebraically closed field, the identity component of a reduced linearly reductive finite-type
+  group is reductive.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty_iff_reductive_identityComponent_of_isAlgClosed`:
   the equivalence over an algebraically closed field of characteristic zero.
-* `TauCeti.linearlyReductiveCommHopfAlgProperty_iff_reductive_identityComponent`: **over any field
-  of characteristic zero, a finite-type affine group is linearly reductive if and only if its
-  geometric identity component is reductive.**
-* `TauCeti.Comodule.isCompletelyReducible_of_reductive_identityComponent`: complete reducibility of
-  arbitrary comodules over such a group.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgProperty_iff_reductive_identityComponent`: *over any
+  field of characteristic zero, a finite-type affine group is linearly reductive if and only if its
+  geometric identity component is reductive.*
+* {forward}`TauCeti.Comodule.isCompletelyReducible_of_reductive_identityComponent`: complete
+  reducibility of arbitrary comodules over such a group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 22.43.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 22.43.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 -/
 
 public section
@@ -90,7 +96,7 @@ variable {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
 /-- Over an algebraically closed field, a reduced finite-type affine group is linearly reductive
 whenever its identity component is linearly reductive and the number of connected components is
-invertible in `k`. -/
+invertible in {lean}`k`. -/
 theorem linearlyReductiveCommHopfAlgProperty.of_identityComponent [IsReduced H]
     (hcard : (Nat.card (ConnectedComponents (PrimeSpectrum H)) : k) ≠ 0)
     (h0 : linearlyReductiveCommHopfAlgProperty k
@@ -115,7 +121,7 @@ theorem linearlyReductiveCommHopfAlgProperty.of_identityComponent [IsReduced H]
   exact linearlyReductiveCommHopfAlgProperty.of_quotient_finiteIndex I hindex h0
 
 /-- Over an algebraically closed field, the number of connected components of a linearly reductive
-finite-type affine group is invertible in `k`. No reducedness assumption is required. -/
+finite-type affine group is invertible in {lean}`k`. No reducedness assumption is required. -/
 theorem linearlyReductiveCommHopfAlgProperty.natCast_card_connectedComponents_ne_zero
     (hH : linearlyReductiveCommHopfAlgProperty k H.obj) :
     (Nat.card (ConnectedComponents (PrimeSpectrum H)) : k) ≠ 0 := by
@@ -190,7 +196,7 @@ section CharZero
 
 variable {k : Type u} [Field k] [CharZero k]
 
-/-- **Linear reductivity via the identity component in characteristic zero.** Over any field of
+/-- *Linear reductivity via the identity component in characteristic zero.* Over any field of
 characteristic zero, a finite-type affine group (not assumed connected) is linearly reductive if
 and only if its geometric identity component is reductive. -/
 theorem linearlyReductiveCommHopfAlgProperty_iff_reductive_identityComponent

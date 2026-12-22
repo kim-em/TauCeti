@@ -9,45 +9,50 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.Basic
 public import TauCeti.CategoryTheory.CosetPresheaf
 public import TauCeti.RingTheory.AffineGrassmannian.Lattice.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lattices of the loops of `GL_n`
+# The lattices of the loops of $`\operatorname{GL}_n`
 
-Let `R` be a commutative ring, `H` the coordinate Hopf algebra of `GL_n` over `R`
-(`TauCeti.GeneralLinear.coordinateHopfAlgebra`), and `A` a commutative `R`-algebra. Through
-`TauCeti.GeneralLinear.pointsMulEquiv`, a loop `g ∈ LG(A) = GL_n(A⸨X⸩)`
-(`TauCeti.HopfAlgebra.loopGroup`) is an invertible matrix over `A⸨X⸩`, and it sends the standard
-lattice `A⟦X⟧ⁿ` to the lattice `g • A⟦X⟧ⁿ` (`TauCeti.ProjectiveLattice`). This file proves, at
-each algebra `A`, that this is the map from the cosets `g L⁺G(A)` of the positive loops
-(`TauCeti.CategoryTheory.cosetPresheaf` of `TauCeti.HopfAlgebra.positiveLoopToLoop`) to the
-lattices that the loop Grassmannian of `GL_n` is built from:
+Let $`R` be a commutative ring, $`H` the coordinate Hopf algebra of $`\operatorname{GL}_n` over $`R`
+({name}`TauCeti.GeneralLinear.coordinateHopfAlgebra`), and $`A` a commutative $`R`-algebra. Through
+{name}`TauCeti.GeneralLinear.pointsMulEquiv`, a loop
+$`g \in LG(A) = \operatorname{GL}_n(A(\!(X)\!))` ({name}`TauCeti.HopfAlgebra.loopGroup`) is an
+invertible matrix over $`A(\!(X)\!)`, and it sends the standard lattice $`A[\![X]\!]^n` to the
+lattice $`g \cdot A[\![X]\!]^n` ({name}`TauCeti.ProjectiveLattice`). This file proves, at each
+algebra $`A`, that this is the map from the cosets $`g L^+G(A)` of the positive loops
+({name}`TauCeti.CategoryTheory.cosetPresheaf` of {name}`TauCeti.HopfAlgebra.positiveLoopToLoop`) to
+the lattices that the loop Grassmannian of $`\operatorname{GL}_n` is built from:
 
-* a positive loop has the matrix of its image in `GL_n(A⟦X⟧)`
-  (`TauCeti.GeneralLinear.pointsMulEquiv_positiveLoopToLoop_app`), and a loop is positive exactly
-  when its matrix comes from `GL_n(A⟦X⟧)`
-  (`TauCeti.GeneralLinear.pointsMulEquiv_mem_range_map_iff`);
-* the lattice of `g` does not change when `g` is multiplied on the right by a positive loop
-  (`TauCeti.GeneralLinear.pointsMulEquiv_mul_smul_standard_of_mem_range`), and two loops
+* a positive loop has the matrix of its image in $`\operatorname{GL}_n(A[\![X]\!])`
+  ({forward}`TauCeti.GeneralLinear.pointsMulEquiv_positiveLoopToLoop_app`), and a loop is positive
+  exactly when its matrix comes from $`\operatorname{GL}_n(A[\![X]\!])`
+  ({forward}`TauCeti.GeneralLinear.pointsMulEquiv_mem_range_map_iff`);
+* the lattice of $`g` does not change when $`g` is multiplied on the right by a positive loop
+  ({forward}`TauCeti.GeneralLinear.pointsMulEquiv_mul_smul_standard_of_mem_range`), and two loops
   have the same lattice exactly when they have the same coset
-  (`TauCeti.GeneralLinear.pointsMulEquiv_smul_standard_eq_iff`,
-  `TauCeti.GeneralLinear.cosetPresheaf_mk_eq_mk_iff_smul_standard_eq`);
-* every lattice is the lattice of a loop locally on `Spec A`: there are `f₁, …, f_r` generating
-  the unit ideal of `A` and loops `g_i` over `A_{f_i}` such that the base change of `Λ` to
-  `A_{f_i}` is the lattice of `g_i`
-  (`TauCeti.GeneralLinear.exists_finset_span_eq_top_pointsMulEquiv_smul_standard_eq_baseChange`).
+  ({forward}`TauCeti.GeneralLinear.pointsMulEquiv_smul_standard_eq_iff`,
+  {forward}`TauCeti.GeneralLinear.cosetPresheaf_mk_eq_mk_iff_smul_standard_eq`);
+* every lattice is the lattice of a loop locally on $`\operatorname{Spec} A`: there are
+  $`f_1, \ldots, f_r` generating the unit ideal of $`A` and loops $`g_i` over $`A_{f_i}` such that
+  the base change of $`\Lambda` to $`A_{f_i}` is the lattice of $`g_i`
+  ({forward}`TauCeti.GeneralLinear.exists_finset_span_eq_top_pointsMulEquiv_smul_standard_eq_baseChange`).
 
-The coefficient algebra `A` is arbitrary, nonreduced algebras included. The lattices of loops
-over `A` itself are exactly the lattices that are free over `A⟦X⟧`
-(`TauCeti.ProjectiveLattice.quotientEquivFree`).
+The coefficient algebra $`A` is arbitrary, nonreduced algebras included. The lattices of loops
+over $`A` itself are exactly the lattices that are free over $`A[\![X]\!]`
+({name}`TauCeti.ProjectiveLattice.quotientEquivFree`).
 
-As in `TauCeti.Algebra.AlgebraicGroup.LoopGroup.Basic`, the `R`-algebra structure of `A⸨X⸩` is the
-coefficientwise one. The lattices use Mathlib's `A⟦X⟧`-algebra structure on `A⸨X⸩`, which makes
-it the localization of `A⟦X⟧` at the powers of `X`, and between coefficient rings the
-coefficientwise maps of `TauCeti.RingTheory.AffineGrassmannian.Lattice.Bounded.BaseChange`.
+As in {module}`TauCeti.Algebra.AlgebraicGroup.LoopGroup.Basic`, the $`R`-algebra structure of
+$`A(\!(X)\!)` is the coefficientwise one. The lattices use Mathlib's $`A[\![X]\!]`-algebra structure
+on $`A(\!(X)\!)`, which makes it the localization of $`A[\![X]\!]` at the powers of $`X`, and
+between coefficient rings the coefficientwise maps of
+{module}`TauCeti.RingTheory.AffineGrassmannian.Lattice.Bounded.BaseChange`.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, §1.1.
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, §1.1.
 -/
 
 public section
@@ -70,7 +75,8 @@ open TauCeti.HopfAlgebra TauCeti.ProjectiveLattice
 
 variable {R : Type u} [CommRing R] {n : ℕ} (A : CommAlgCat.{w} R)
 
-/-- The matrix of a positive loop, viewed as a loop, is the image of its matrix over `A⟦X⟧`. -/
+/-- The matrix of a positive loop, viewed as a loop, is the image of its matrix over {lean}`A⟦X⟧`.
+-/
 theorem pointsMulEquiv_positiveLoopToLoop_app
     (p : WithConv (coordinateHopfAlgebra R n →ₐ[R] PowerSeries A)) :
     pointsMulEquiv n (((positiveLoopToLoop R (coordinateHopfAlgebra R n)).app A).hom p) =
@@ -78,7 +84,8 @@ theorem pointsMulEquiv_positiveLoopToLoop_app
   rw [positiveLoopToLoop_app_hom]
   exact pointsMulEquiv_mapValue n _ p
 
-/-- A loop of `GL_n` is a positive loop exactly when its matrix comes from `GL_n(A⟦X⟧)`. -/
+/-- A loop of $`\operatorname{GL}_n` is a positive loop exactly when its matrix comes from
+$`\operatorname{GL}_n(A[\![X]\!])`. -/
 theorem pointsMulEquiv_mem_range_map_iff
     (g : WithConv (coordinateHopfAlgebra R n →ₐ[R] LaurentSeries A)) :
     pointsMulEquiv n g ∈ (Matrix.GeneralLinearGroup.map (algebraMap A⟦X⟧ A⸨X⸩)).range ↔
@@ -98,8 +105,8 @@ theorem pointsMulEquiv_mul_smul_standard_of_mem_range
   obtain ⟨M, hM⟩ := (pointsMulEquiv_mem_range_map_iff A h).mpr hh
   rw [map_mul, ← hM, mul_map_smul_standard]
 
-/-- Two loops of `GL_n` have the same lattice exactly when they differ on the right by a positive
-loop. -/
+/-- Two loops of $`\operatorname{GL}_n` have the same lattice exactly when they differ on the right
+by a positive loop. -/
 theorem pointsMulEquiv_smul_standard_eq_iff
     {g g' : WithConv (coordinateHopfAlgebra R n →ₐ[R] LaurentSeries A)} :
     pointsMulEquiv n g • standard A⟦X⟧ A⸨X⸩ (Fin n) =
@@ -107,8 +114,8 @@ theorem pointsMulEquiv_smul_standard_eq_iff
       g⁻¹ * g' ∈ ((positiveLoopToLoop R (coordinateHopfAlgebra R n)).app A).hom.range := by
   rw [smul_standard_eq_smul_standard_iff, ← map_inv, ← map_mul, pointsMulEquiv_mem_range_map_iff]
 
-/-- Two loops of `GL_n` have the same coset modulo the positive loops exactly when they have the
-same lattice. -/
+/-- Two loops of $`\operatorname{GL}_n` have the same coset modulo the positive loops exactly when
+they have the same lattice. -/
 theorem cosetPresheaf_mk_eq_mk_iff_smul_standard_eq
     {g g' : WithConv (coordinateHopfAlgebra R n →ₐ[R] LaurentSeries A)} :
     CategoryTheory.cosetPresheaf.mk.{w'} (positiveLoopToLoop R (coordinateHopfAlgebra R n)) A g =
@@ -118,9 +125,10 @@ theorem cosetPresheaf_mk_eq_mk_iff_smul_standard_eq
   (CategoryTheory.cosetPresheaf.mk_eq_mk_iff _ A g g').trans
     (pointsMulEquiv_smul_standard_eq_iff A).symm
 
-/-- **Every lattice is the lattice of a loop locally on `Spec A`.** For every lattice `Λ` in
-`A⸨X⸩ⁿ` there are finitely many `f_i ∈ A` generating the unit ideal and loops `g_i` of `GL_n` over
-`A_{f_i}` such that the base change of `Λ` to `A_{f_i}` is the lattice of `g_i`. -/
+/-- *Every lattice is the lattice of a loop locally on $`\operatorname{Spec} A`.* For every lattice
+{lean}`Λ` in $`A(\!(X)\!)^n` there are finitely many $`f_i \in A` generating the unit ideal and
+loops $`g_i` of $`\operatorname{GL}_n` over $`A_{f_i}` such that the base change of {lean}`Λ` to
+$`A_{f_i}` is the lattice of $`g_i`. -/
 theorem exists_finset_span_eq_top_pointsMulEquiv_smul_standard_eq_baseChange
     (Λ : ProjectiveLattice A⟦X⟧ A⸨X⸩ (Fin n → A⸨X⸩)) :
     ∃ s : Finset A, Ideal.span (s : Set A) = ⊤ ∧ ∀ f ∈ s,

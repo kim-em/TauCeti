@@ -15,6 +15,9 @@ import TauCeti.LinearAlgebra.TensorProduct.Basic
 import TauCeti.RingTheory.Extension.Cotangent.Vanishing
 import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
 import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth connected closed subgroups with equal tangent spaces
@@ -31,13 +34,14 @@ of the source and the counit condition force it to be zero.
 
 ## Main declaration
 
-* `TauCeti.HopfIdeal.ker_eq_bot_of_smooth_of_connected_of_conormalSubspace_eq_bot`: a surjective
-  Hopf map between smooth connected affine groups is injective when its conormal space vanishes.
+* {forward}`TauCeti.HopfIdeal.ker_eq_bot_of_smooth_of_connected_of_conormalSubspace_eq_bot`: a
+  surjective Hopf map between smooth connected affine groups is injective when its conormal space
+  vanishes.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 5.a and 10.a.
-* A. Borel, *Linear Algebraic Groups*, Section 11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 5.a and 10.a.
+* A. Borel, _Linear Algebraic Groups_, Section 11.21.
 
 This is the global equality step for the unipotent radical. It upgrades the infinitesimal equality
 supplied by the maximal-dimension construction to equality of closed subgroups.

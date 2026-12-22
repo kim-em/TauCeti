@@ -12,48 +12,54 @@ public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PrimeWeilPoint
 public import TauCeti.Algebra.Coalgebra.Comodule.Weight.PointsAction
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime-Weil points of groups of multiplicative type
 
-Let `H` be a Hopf algebra over `ℚ`, the coordinate algebra of an affine group `G`, and let `l` be
-a natural number. Write `ℚ^al` for the algebraic closure of `ℚ`. A geometric character of `G` is a
-group-like element `χ` of `ℚ^al ⊗[ℚ] H`; its value at a rational point `γ ∈ G(ℚ)` is the value at
-the image of `γ` in `G(ℚ^al)`, a unit of `ℚ^al`.
+Let $`H` be a Hopf algebra over $`\mathbb{Q}`, the coordinate algebra of an affine group $`G`, and
+let $`l` be a natural number. Write $`\mathbb{Q}^{\mathrm{al}}` for the algebraic closure of
+$`\mathbb{Q}`. A geometric character of $`G` is a group-like element $`\chi` of
+$`\mathbb{Q}^{\mathrm{al}} \otimes_{\mathbb{Q}} H`; its value at a rational point
+$`\gamma \in G(\mathbb{Q})` is the value at the image of $`\gamma` in
+$`G(\mathbb{Q}^{\mathrm{al}})`, a unit of $`\mathbb{Q}^{\mathrm{al}}`.
 
-When `G` is of multiplicative type, for instance a torus, the geometric characters span
-`ℚ^al ⊗[ℚ] H`. This file proves that a rational point `γ` of such a group is an `l`-Weil point
-(`TauCeti.HopfAlgebra.IsPrimeWeilPoint`) exactly when the value of every geometric character at
-`γ` is an `l`-Weil number. The eigenvalues of `γ` in all finite-dimensional representations are
-exactly these character values: every eigenvalue is the value of a character on a weight space of
-the scalar-extended representation, and every character value is an eigenvalue on a
-finite-dimensional subrepresentation of the regular representation
-(`TauCeti.Comodule.exists_liftEquiv_eq_of_hasEigenvalue_endOfPoint` and
-`TauCeti.Comodule.exists_hasEigenvalue_endOfPoint_liftEquiv`). Since `l`-Weil numbers are
-preserved and reflected by field homomorphisms, reading eigenvalues in `ℚ^al` rather than `ℂ` makes
-no difference.
+When $`G` is of multiplicative type, for instance a torus, the geometric characters span
+$`\mathbb{Q}^{\mathrm{al}} \otimes_{\mathbb{Q}} H`. This file proves that a rational point $`\gamma`
+of such a group is an $`l`-Weil point ({name}`TauCeti.HopfAlgebra.IsPrimeWeilPoint`) exactly when
+the value of every geometric character at $`\gamma` is an $`l`-Weil number. The eigenvalues of
+$`\gamma` in all finite-dimensional representations are exactly these character values: every
+eigenvalue is the value of a character on a weight space of the scalar-extended representation, and
+every character value is an eigenvalue on a finite-dimensional subrepresentation of the regular
+representation ({name}`TauCeti.Comodule.exists_liftEquiv_eq_of_hasEigenvalue_endOfPoint` and
+{name}`TauCeti.Comodule.exists_hasEigenvalue_endOfPoint_liftEquiv`). Since $`l`-Weil numbers are
+preserved and reflected by field homomorphisms, reading eigenvalues in $`\mathbb{Q}^{\mathrm{al}}`
+rather than $`\mathbb{C}` makes no difference.
 
-On a torus over `ℚ` this is the criterion through which `l`-Weil points are compared with
-`l`-units: both conditions become conditions on the character values `χ(γ)`.
+On a torus over $`\mathbb{Q}` this is the criterion through which $`l`-Weil points are compared with
+$`l`-units: both conditions become conditions on the character values $`\chi(\gamma)`.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.isPrimeWeilPoint_iff_forall_characterValue`: when the group-like elements
-  span `ℚ^al ⊗[ℚ] H`, a rational point is an `l`-Weil point exactly when every geometric character
-  value at it is an `l`-Weil number.
-* `TauCeti.HopfAlgebra.isPrimeWeilPoint_iff_forall_characterValue_of_multiplicativeType`: the
-  same criterion for a finite-type group of multiplicative type, in particular for a torus.
-* `TauCeti.HopfAlgebra.IsPrimeWeilPoint.mul_of_groupLikeSetSpan`,
-  `TauCeti.HopfAlgebra.primeWeilPointSubgroup`: on such a group the `l`-Weil points are closed
-  under products, so they form a subgroup of the rational points. Without the spanning hypothesis
-  this can fail: in `GL₂(ℚ)` the unipotent matrices `[[1, 1], [0, 1]]` and `[[1, 0], [1, 1]]` are
-  `l`-Weil points, while their product has the eigenvalues `(3 ± √5) / 2`.
+* {forward}`TauCeti.HopfAlgebra.isPrimeWeilPoint_iff_forall_characterValue`: when the group-like
+  elements span $`\mathbb{Q}^{\mathrm{al}} \otimes_{\mathbb{Q}} H`, a rational point is an $`l`-Weil
+  point exactly when every geometric character value at it is an $`l`-Weil number.
+* {forward}`TauCeti.HopfAlgebra.isPrimeWeilPoint_iff_forall_characterValue_of_multiplicativeType`:
+  the same criterion for a finite-type group of multiplicative type, in particular for a torus.
+* {forward}`TauCeti.HopfAlgebra.IsPrimeWeilPoint.mul_of_groupLikeSetSpan`,
+  {forward}`TauCeti.HopfAlgebra.primeWeilPointSubgroup`: on such a group the $`l`-Weil points are
+  closed under products, so they form a subgroup of the rational points. Without the spanning
+  hypothesis this can fail: in $`\operatorname{GL}_2(\mathbb{Q})` the unipotent matrices
+  $`[[1, 1], [0, 1]]` and $`[[1, 0], [1, 1]]` are $`l`-Weil points, while their product has the
+  eigenvalues $`(3 \pm \sqrt{5}) / 2`.
 
 ## References
 
-* M. Kisin, K. Madapusi Pera, S. W. Shin, *Honda–Tate theory for Shimura varieties*, Duke Math.
+* M. Kisin, K. Madapusi Pera, S. W. Shin, _Honda–Tate theory for Shimura varieties_, Duke Math.
   J. 171 (2022), §2.2.1 and proof of Lemma 2.2.4.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12.
 -/
 
 public section
@@ -65,10 +71,12 @@ namespace TauCeti.HopfAlgebra
 
 variable {l : ℕ} {H : Type} [Ring H] [_root_.HopfAlgebra ℚ H]
 
-/-- **Prime-Weil points by character values.** Let `H` be a Hopf algebra over `ℚ` whose scalar
-extension `ℚ^al ⊗[ℚ] H` is spanned by its group-like elements, the geometric characters. A rational
-point `γ` is an `l`-Weil point exactly when the value of every geometric character at the image
-of `γ` in `G(ℚ^al)` is an `l`-Weil number, of a weight that may depend on the character. -/
+/-- *Prime-Weil points by character values.* Let {lean}`H` be a Hopf algebra over $`\mathbb{Q}`
+whose scalar extension $`\mathbb{Q}^{\mathrm{al}} \otimes_{\mathbb{Q}} H` is spanned by its
+group-like elements, the geometric characters. A rational point {lean}`γ` is an {lean}`l`-Weil point
+exactly when the value of every geometric character at the image of {lean}`γ` in
+$`G(\mathbb{Q}^{\mathrm{al}})` is an {lean}`l`-Weil number, of a weight that may depend on the
+character. -/
 theorem isPrimeWeilPoint_iff_forall_characterValue
     (hH : Subcoalgebra.groupLikeSetSpan (R := AlgebraicClosure ℚ)
       (C := AlgebraicClosure ℚ ⊗[ℚ] H) Set.univ = ⊤)
@@ -105,9 +113,10 @@ theorem isPrimeWeilPoint_iff_forall_characterValue
     obtain ⟨w, hw⟩ := hχ χ
     exact ⟨w, (isPrimeWeilNumber_map_iff ι).mpr hw⟩
 
-/-- **Prime-Weil points of a group of multiplicative type.** For a finite-type affine group `G`
-of multiplicative type over `ℚ`, for instance a torus, a rational point is an `l`-Weil point
-exactly when the value of every geometric character at it is an `l`-Weil number. -/
+/-- *Prime-Weil points of a group of multiplicative type.* For a finite-type affine group {lean}`G`
+of multiplicative type over $`\mathbb{Q}`, for instance a torus, a rational point is an
+{lean}`l`-Weil point exactly when the value of every geometric character at it is an {lean}`l`-Weil
+number. -/
 theorem isPrimeWeilPoint_iff_forall_characterValue_of_multiplicativeType
     {G : FiniteTypeCommHopfAlgCat.{0, 0} ℚ} (hG : multiplicativeTypeCommHopfAlgProperty ℚ G)
     {γ : WithConv (G.obj →ₐ[ℚ] ℚ)} :
@@ -119,9 +128,10 @@ theorem isPrimeWeilPoint_iff_forall_characterValue_of_multiplicativeType
     ((DiagonalizableGroup.groupLikeSpannedProperty_iff _ _).mp
       ((multiplicativeTypeCommHopfAlgProperty_iff ℚ G).mp hG))
 
-/-- On a group whose geometric characters span `ℚ^al ⊗[ℚ] H`, such as a group of multiplicative
-type, the product of two `l`-Weil points is an `l`-Weil point: character values are
-multiplicative in the point, and `l`-Weil numbers are closed under products. -/
+/-- On a group whose geometric characters span $`\mathbb{Q}^{\mathrm{al}} \otimes_{\mathbb{Q}} H`,
+such as a group of multiplicative type, the product of two {lean}`l`-Weil points is an
+{lean}`l`-Weil point: character values are multiplicative in the point, and {lean}`l`-Weil numbers
+are closed under products. -/
 theorem IsPrimeWeilPoint.mul_of_groupLikeSetSpan
     (hH : Subcoalgebra.groupLikeSetSpan (R := AlgebraicClosure ℚ)
       (C := AlgebraicClosure ℚ ⊗[ℚ] H) Set.univ = ⊤)
@@ -134,8 +144,9 @@ theorem IsPrimeWeilPoint.mul_of_groupLikeSetSpan
   exact ⟨w + w', by simpa only [map_mul, Units.val_mul] using hw.mul hw'⟩
 
 variable (l) in
-/-- The `l`-Weil points of a group whose geometric characters span `ℚ^al ⊗[ℚ] H`, such as a group of
-multiplicative type, form a subgroup of its rational points. -/
+/-- The {lean}`l`-Weil points of a group whose geometric characters span
+$`\mathbb{Q}^{\mathrm{al}} \otimes_{\mathbb{Q}} H`, such as a group of multiplicative type, form a
+subgroup of its rational points. -/
 def primeWeilPointSubgroup [Fact (1 < l)]
     (hH : Subcoalgebra.groupLikeSetSpan (R := AlgebraicClosure ℚ)
       (C := AlgebraicClosure ℚ ⊗[ℚ] H) Set.univ = ⊤) :
@@ -145,8 +156,8 @@ def primeWeilPointSubgroup [Fact (1 < l)]
   one_mem' := isPrimeWeilPoint_one Fact.out
   inv_mem' := IsPrimeWeilPoint.inv
 
-/-- A rational point lies in `primeWeilPointSubgroup l hH` exactly when it is an `l`-Weil
-point. -/
+/-- A rational point lies in {lean}`primeWeilPointSubgroup l hH` exactly when it is an
+{lean}`l`-Weil point. -/
 @[simp]
 theorem mem_primeWeilPointSubgroup [Fact (1 < l)]
     {hH : Subcoalgebra.groupLikeSetSpan (R := AlgebraicClosure ℚ)

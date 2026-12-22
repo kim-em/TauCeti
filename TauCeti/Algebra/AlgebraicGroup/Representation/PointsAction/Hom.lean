@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the base-point action in the comodule
 
-Morphisms of right `H`-comodules intertwine the action `TauCeti.Comodule.basePointsRepresentation`
-of base-valued points (`TauCeti.Comodule.Hom.comp_basePointsRepresentation` and
-`TauCeti.Comodule.Hom.map_basePointsRepresentation`), as well as the scalar-extended automorphism
-action `TauCeti.Comodule.pointsAction` (`TauCeti.Comodule.Hom.baseChange_pointsAction`). Applied
-to the inclusion of a subcomodule over a flat Hopf algebra, the induced base-point action on the
-subcomodule agrees with the ambient action (`TauCeti.Subcomodule.coe_basePointsRepresentation`).
+Morphisms of right $`H`-comodules intertwine the action
+{name}`TauCeti.Comodule.basePointsRepresentation` of base-valued points
+({forward}`TauCeti.Comodule.Hom.comp_basePointsRepresentation` and
+{forward}`TauCeti.Comodule.Hom.map_basePointsRepresentation`), as well as the scalar-extended
+automorphism action {name}`TauCeti.Comodule.pointsAction`
+({forward}`TauCeti.Comodule.Hom.baseChange_pointsAction`). Applied to the inclusion of a subcomodule
+over a flat Hopf algebra, the induced base-point action on the subcomodule agrees with the ambient
+action ({forward}`TauCeti.Subcomodule.coe_basePointsRepresentation`).
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* J. S. Milne, *Algebraic Groups* (2017), §4.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §4.a.
 -/
 
 public section
@@ -40,7 +45,7 @@ variable [CommSemiring R] [Semiring H] [HopfAlgebra R H]
 variable [AddCommMonoid M] [Module R M] [Comodule R H M]
 variable [AddCommMonoid N] [Module R N] [Comodule R H N]
 
-/-- Scalar extension of a comodule morphism intertwines the group action `pointsAction`. -/
+/-- Scalar extension of a comodule morphism intertwines the group action {name}`pointsAction`. -/
 theorem baseChange_pointsAction [CommSemiring A] [Algebra R A]
     (f : Hom R H M N) (g : WithConv (H →ₐ[R] A)) (z : A ⊗[R] M) :
     f.toLinearMap.baseChange A (pointsAction M g z) =

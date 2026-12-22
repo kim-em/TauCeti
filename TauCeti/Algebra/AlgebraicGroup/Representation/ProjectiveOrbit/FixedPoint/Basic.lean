@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Affi
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Scheme
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
+set_option doc.verso true
+
 /-!
 # Closed projective orbits of connected solvable groups
 
@@ -27,8 +29,8 @@ The conclusion applies to every scheme point of the group, not only to its ratio
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §10.4.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 17.5.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §10.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 17.5.
 -/
 
 public section

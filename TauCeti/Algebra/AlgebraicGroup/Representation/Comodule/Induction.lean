@@ -11,51 +11,60 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Induced.Adjunction
 public import Mathlib.CategoryTheory.Adjunction.Restrict
 
 import all TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and induction of point representations
 
-Let `q : H →ₐc[R] K` be a morphism of commutative Hopf algebras over a commutative ring `R`. It
-is the coordinate map of a homomorphism of affine groups from the group `G_K` represented by `K`
-to the group `G_H` represented by `H`; when `q` is surjective, `G_K` is a closed subgroup of
-`G_H`. This file restricts natural point representations of `G_H` to `G_K`, induces
-representations of `G_K` to `G_H` when `H` is flat over `R`, and proves Frobenius reciprocity:
-restriction is left adjoint to induction.
+Let $`q`, an $`R`-bialgebra morphism from $`H` to $`K`, be a morphism of commutative Hopf algebras
+over a commutative ring $`R`. It is the coordinate map of a homomorphism of affine groups from the
+group $`G_K` represented by $`K` to the group $`G_H` represented by $`H`; when $`q` is surjective,
+$`G_K` is a closed subgroup of $`G_H`. This file restricts natural point representations of $`G_H`
+to $`G_K`, induces representations of $`G_K` to $`G_H` when $`H` is flat over $`R`, and proves
+Frobenius reciprocity: restriction is left adjoint to induction.
 
-Restriction is defined on points: a point `x` of `G_K` acts through its image `x ∘ q` in `G_H`.
-Under the dictionary between point representations and comodules it is corestriction of
-comodules along `q`. The induced representation of `W` has underlying module the cotensor
-equalizer `TauCeti.Comodule.induced q W ⊆ W ⊗[R] H`, the algebraic form of the functions `F` on
-`G_H` with values in `W` such that `F((h ∘ q) g) = h • F(g)` for `h` in `G_K`, where `h ∘ q` is
-the image of `h` in `G_H`, and `G_H` acts on it through the comodule point action. The
-adjunction is the reciprocity adjunction of comodules, transported along the dictionary. Its
-counit is evaluation at the identity, by the counit of `H`, and its unit sends a vector to its
-coaction, the algebraic form of its orbit map.
+Restriction is defined on points: a point $`x` of $`G_K` acts through its image $`x \circ q` in
+$`G_H`. Under the dictionary between point representations and comodules it is corestriction of
+comodules along $`q`. The induced representation of $`W` has underlying module the cotensor
+equalizer {name}`TauCeti.Comodule.induced` of $`q` and $`W`, contained in $`W \otimes_{R} H`, the
+algebraic form of the functions $`F` on $`G_H` with values in $`W` such that
+$`F((h \circ q) g) = h \cdot F(g)` for $`h` in $`G_K`, where $`h \circ q` is the image of $`h` in
+$`G_H`, and $`G_H` acts on it through the comodule point action. The adjunction is the reciprocity
+adjunction of comodules, transported along the dictionary. Its counit is evaluation at the identity,
+by the counit of $`H`, and its unit sends a vector to its coaction, the algebraic form of its orbit
+map.
 
-No finiteness or flatness is required of the representations, `K` need not be flat, and `q`
+No finiteness or flatness is required of the representations, $`K` need not be flat, and $`q`
 need not be surjective. The two Hopf algebras lie in one universe, so that the two groups take
 their points in the same category of algebras, and an induced representation lies in a universe
-containing that of `H`, because its module is a submodule of `W ⊗[R] H`.
+containing that of $`H`, because its module is a submodule of $`W \otimes_{R} H`.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.PointRepresentation.restrict`: restriction of a natural point action along
-  a morphism of Hopf algebras, and `toComodule_restrict`: its comodule is the corestriction.
-* `TauCeti.PointRepresentationCat.restrict`: the restriction functor, and
-  `TauCeti.PointRepresentationCat.restrictCompToComoduleIso`: its comparison with
-  `TauCeti.ComoduleCat.corestrict`.
-* `TauCeti.PointRepresentationCat.inducedFunctor`: the induction functor, and
-  `TauCeti.PointRepresentationCat.inducedFunctorCompToComoduleIso`: its comparison with
-  `TauCeti.ComoduleCat.inducedFunctor`.
-* `TauCeti.PointRepresentationCat.inducedAdjunction`: restriction is left adjoint to induction,
-  with its unit, counit and both directions of its bijection on morphisms in
-  `coe_inducedAdjunction_unit_app_apply`, `inducedAdjunction_counit_app_apply`,
-  `coe_inducedAdjunction_homEquiv_apply` and `inducedAdjunction_homEquiv_symm_apply`.
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.restrict`: restriction of a natural point action
+  along a morphism of Hopf algebras, and
+  {forward (full := TauCeti.HopfAlgebra.PointRepresentation.toComodule_restrict)}`toComodule_restrict`:
+  its comodule is the corestriction.
+* {forward}`TauCeti.PointRepresentationCat.restrict`: the restriction functor, and
+  {forward}`TauCeti.PointRepresentationCat.restrictCompToComoduleIso`: its comparison with
+  {name}`TauCeti.ComoduleCat.corestrict`.
+* {forward}`TauCeti.PointRepresentationCat.inducedFunctor`: the induction functor, and
+  {forward}`TauCeti.PointRepresentationCat.inducedFunctorCompToComoduleIso`: its comparison with
+  {name}`TauCeti.ComoduleCat.inducedFunctor`.
+* {forward}`TauCeti.PointRepresentationCat.inducedAdjunction`: restriction is left adjoint to
+  induction, with its unit, counit and both directions of its bijection on morphisms in
+  {forward (full := TauCeti.PointRepresentationCat.coe_inducedAdjunction_unit_app_apply)}`coe_inducedAdjunction_unit_app_apply`,
+  {forward (full := TauCeti.PointRepresentationCat.inducedAdjunction_counit_app_apply)}`inducedAdjunction_counit_app_apply`,
+  {forward (full := TauCeti.PointRepresentationCat.coe_inducedAdjunction_homEquiv_apply)}`coe_inducedAdjunction_homEquiv_apply`
+  and
+  {forward (full := TauCeti.PointRepresentationCat.inducedAdjunction_homEquiv_symm_apply)}`inducedAdjunction_homEquiv_symm_apply`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.3.3–I.3.4.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4(a), Remark 4.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.3.3–I.3.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4(a), Remark 4.1.
 -/
 
 public section
@@ -73,9 +82,9 @@ namespace HopfAlgebra.PointRepresentation
 
 variable {V : Type w} [AddCommMonoid V] [Module R V]
 
-/-- The restriction of a natural point representation along a morphism `q : H →ₐc[R] K` of Hopf
-algebras: a point `x` of the group represented by `K` acts as its image `x ∘ q` in the group
-represented by `H`. -/
+/-- The restriction of a natural point representation along a morphism {lean}`q : H →ₐc[R] K` of
+Hopf algebras: a point $`x` of the group represented by {lean}`K` acts as its image $`x \circ q` in
+the group represented by {lean}`H`. -/
 noncomputable def restrict (q : H →ₐc[R] K)
     (Theta : PointRepresentation (R := R) (H := H) (V := V)) :
     PointRepresentation (R := R) (H := K) (V := V) :=
@@ -145,9 +154,9 @@ section Restrict
 
 variable (q : H →ₐc[R] K)
 
-/-- Restriction of natural point representations along a morphism `q : H →ₐc[R] K` of Hopf
-algebras, that is, along the homomorphism from the group represented by `K` to the group
-represented by `H`. It keeps the underlying module and linear maps. -/
+/-- Restriction of natural point representations along a morphism {lean}`q : H →ₐc[R] K` of Hopf
+algebras, that is, along the homomorphism from the group represented by {lean}`K` to the group
+represented by {lean}`H`. It keeps the underlying module and linear maps. -/
 -- Exposed so that the underlying module of a restricted representation is the original one.
 @[expose]
 noncomputable def restrict :
@@ -174,8 +183,8 @@ theorem restrict_map_toLinearMap {V W : PointRepresentationCat.{u, v, w} R H} (f
     ((restrict q).map f).toLinearMap = f.toLinearMap :=
   (rfl)
 
-/-- Under the dictionary between point representations and comodules, restriction along `q` is
-corestriction of comodules along `q`. The comparison is the identity on underlying modules. -/
+/-- Under the dictionary between point representations and comodules, restriction along {lean}`q` is
+corestriction of comodules along {lean}`q`. The comparison is the identity on underlying modules. -/
 noncomputable def restrictCompToComoduleIso :
     restrict q ⋙ toComodule R K ≅ toComodule R H ⋙ ComoduleCat.corestrict q.toCoalgHom :=
   NatIso.ofComponents
@@ -204,11 +213,11 @@ end Restrict
 
 variable [Module.Flat R H] (q : H →ₐc[R] K)
 
-/-- Induction of natural point representations along a morphism `q : H →ₐc[R] K` of Hopf
-algebras with `H` flat, from the group represented by `K` to the group represented by `H`. The
-underlying module of the induced representation of `W` is the cotensor equalizer
-`TauCeti.Comodule.induced q W` in `W ⊗[R] H`, on which points act through its comodule
-structure. -/
+/-- Induction of natural point representations along a morphism {lean}`q : H →ₐc[R] K` of Hopf
+algebras with {lean}`H` flat, from the group represented by {lean}`K` to the group represented by
+{lean}`H`. The underlying module of the induced representation of $`W` is the cotensor equalizer
+{name}`TauCeti.Comodule.induced` of $`q` and $`W` in $`W \otimes_{R} H`, on which points act through
+its comodule structure. -/
 -- Exposed so that the underlying module of an induced representation is the cotensor equalizer.
 @[expose]
 noncomputable def inducedFunctor :
@@ -244,15 +253,15 @@ theorem inducedFunctor_obj_action_val (W : PointRepresentationCat.{u, v, max v w
       Comodule.endOfPoint (Comodule.induced q.toCoalgHom W) x.ofConv :=
   HopfAlgebra.PointRepresentation.ofComodule_action_val_eq_endOfPoint _ A x
 
-/-- Induction acts on a morphism `f` by `f ⊗ id` on the ambient tensor products. -/
+/-- Induction acts on a morphism {lean}`f` by $`f \otimes id` on the ambient tensor products. -/
 @[simp]
 theorem coe_inducedFunctor_map_apply {W W' : PointRepresentationCat.{u, v, max v w} R K}
     (f : W ⟶ W') (t : Comodule.induced q.toCoalgHom W) :
     (((inducedFunctor q).map f t).val : W' ⊗[R] H) = f.toLinearMap.rTensor H (t : W ⊗[R] H) :=
   Comodule.coe_inducedMap_apply q.toCoalgHom (Hom.toComoduleHom f) t
 
-/-- Under the dictionary between point representations and comodules, induction along `q` is
-cotensor induction of comodules along `q`. The comparison is the identity on underlying
+/-- Under the dictionary between point representations and comodules, induction along {lean}`q` is
+cotensor induction of comodules along {lean}`q`. The comparison is the identity on underlying
 modules. -/
 noncomputable def inducedFunctorCompToComoduleIso :
     inducedFunctor q ⋙ toComodule R H ≅
@@ -282,10 +291,10 @@ theorem inducedFunctorCompToComoduleIso_hom_app_toLinearMap
       (LinearMap.id : Comodule.induced q.toCoalgHom W →ₗ[R] Comodule.induced q.toCoalgHom W) :=
   (HEq.rfl)
 
-/-- **Frobenius reciprocity for point representations.** Restriction along a morphism
-`q : H →ₐc[R] K` of Hopf algebras with `H` flat is left adjoint to induction. This is the
-reciprocity adjunction `TauCeti.ComoduleCat.inducedAdjunction` of comodules, transported along
-the dictionary between point representations and comodules. -/
+/-- *Frobenius reciprocity for point representations.* Restriction along a morphism
+{lean}`q : H →ₐc[R] K` of Hopf algebras with {lean}`H` flat is left adjoint to induction. This is
+the reciprocity adjunction {name}`TauCeti.ComoduleCat.inducedAdjunction` of comodules, transported
+along the dictionary between point representations and comodules. -/
 noncomputable def inducedAdjunction :
     restrict.{u, v, max v w} q ⊣ inducedFunctor.{u, v, w} q :=
   (ComoduleCat.inducedAdjunction q.toCoalgHom).restrictFullyFaithful
@@ -300,7 +309,7 @@ instance : (inducedFunctor.{u, v, w} q).IsRightAdjoint :=
 instance : (restrict.{u, v, max v w} q).IsLeftAdjoint :=
   (inducedAdjunction q).isLeftAdjoint
 
-/-- **Evaluation at the identity.** The counit of reciprocity applies the counit of `H` to the
+/-- *Evaluation at the identity.* The counit of reciprocity applies the counit of {lean}`H` to the
 second tensor factor of an element of the cotensor equalizer. -/
 -- Not `@[simp]`: the source of the counit component is `(inducedFunctor q ⋙ restrict q).obj W`,
 -- which `simp` rewrites by `Functor.comp_obj` before it could match this statement.
@@ -317,8 +326,8 @@ theorem inducedAdjunction_counit_app_apply (W : PointRepresentationCat.{u, v, ma
   -- the comodule counit.
   exact (DFunLike.congr_fun h t).trans (Comodule.inducedEval_apply (M := W) q.toCoalgHom t)
 
-/-- **The orbit map.** The unit of reciprocity sends a vector to its coaction, the function
-`g ↦ g • v` on the group. -/
+/-- *The orbit map.* The unit of reciprocity sends a vector to its coaction, the function
+$`g \mapsto g \cdot v` on the group. -/
 -- Not `@[simp]`, for the same reason as `inducedAdjunction_counit_app_apply`.
 theorem coe_inducedAdjunction_unit_app_apply (V : PointRepresentationCat.{u, v, max v w} R H)
     (v : V) :
@@ -339,8 +348,9 @@ theorem coe_inducedAdjunction_unit_app_apply (V : PointRepresentationCat.{u, v, 
         (congrArg _ (Comodule.coe_inducedLift_apply (N := V) q.toCoalgHom _ v)))
   rw [hv, LinearMap.rTensor_id_apply, LinearMap.rTensor_id_apply]
 
-/-- Reciprocity sends a morphism `g` out of a restricted representation to the morphism
-`v ↦ (g ⊗ id) (ρ v)` into the induced representation: the function `x ↦ g (x • v)`. -/
+/-- Reciprocity sends a morphism {lean}`g` out of a restricted representation to the morphism
+$`v \mapsto (g \otimes id) (\rho v)` into the induced representation: the function
+$`x \mapsto g (x \cdot v)`. -/
 theorem coe_inducedAdjunction_homEquiv_apply (V : PointRepresentationCat.{u, v, max v w} R H)
     (W : PointRepresentationCat.{u, v, max v w} R K) (g : (restrict q).obj V ⟶ W) (v : V) :
     (((inducedAdjunction q).homEquiv V W g v).val : W ⊗[R] H) =

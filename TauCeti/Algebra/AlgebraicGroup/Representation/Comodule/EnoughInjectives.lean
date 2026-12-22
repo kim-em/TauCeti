@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Abelian
 public import TauCeti.Algebra.Coalgebra.Comodule.EnoughInjectives
 
+set_option doc.verso true
+
 /-!
 # Enough injectives for point representations
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, flat as an `R`-module, and let
-`G` be the affine group it represents. The abelian category of natural point representations of
-`G` has enough injectives: every representation embeds in an injective one. This is transported
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, flat as an $`R`-module, and let
+$`G` be the affine group it represents. The abelian category of natural point representations of
+$`G` has enough injectives: every representation embeds in an injective one. This is transported
 from comodules along the equivalence between representations and comodules, where an injective
 presentation of the underlying module lifts through the cofree comodule functor. No finiteness
 condition is imposed on the representations.
@@ -23,7 +25,7 @@ representations, such as the invariants, computable from injective resolutions.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §3.9.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §3.9.
 -/
 
 public section

@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Etale.Descent
 import Mathlib.RingTheory.Unramified.Finite
 import TauCeti.Algebra.Lie.Submodule.Finrank
 
+set_option doc.verso true
+
 /-!
 # Étale kernels, homomorphisms, and injective differentials
 
@@ -26,15 +28,16 @@ exactly when its scheme-theoretic kernel is étale. Thus, over a field, a faithf
 homomorphism with finite-type source is étale exactly when its differential is injective.
 
 The Lie algebra of the kernel is identified with the kernel of the differential by
-`CommHopfAlgCat.kernelLieEquiv`. The zero-Lie-algebra criterion for étaleness then applies.
-The morphism criterion uses `CommHopfAlgCat.kernelPairTensorEquiv` and Mathlib's
-`Algebra.Etale.of_etale_tensorProduct_of_faithfullyFlat` to descend étaleness from the
-source base change of the homomorphism.
+{name (full := TauCeti.CommHopfAlgCat.kernelLieEquiv)}`CommHopfAlgCat.kernelLieEquiv`. The
+zero-Lie-algebra criterion for étaleness then applies. The morphism criterion uses
+{name (full := TauCeti.CommHopfAlgCat.kernelPairTensorEquiv)}`CommHopfAlgCat.kernelPairTensorEquiv`
+and Mathlib's {name}`Algebra.Etale.of_etale_tensorProduct_of_faithfullyFlat` to descend étaleness
+from the source base change of the homomorphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §14.
 -/
 
 public section
@@ -88,7 +91,7 @@ namespace TauCeti.CommHopfAlgCat
 variable {k : Type u} [Field k] {H K : _root_.CommHopfAlgCat.{u} k}
 
 /-- The kernel of an affine group morphism is étale exactly when its differential is injective.
-Only the source group scheme, represented by `K`, is required to be of finite type. -/
+Only the source group scheme, represented by {lean}`K`, is required to be of finite type. -/
 theorem algebraEtale_quotient_kernelHopfIdeal_iff [Algebra.FiniteType k K] (f : H ⟶ K) :
     Algebra.Etale k (K ⧸ (kernelHopfIdeal f).toIdeal) ↔
       Function.Injective (derivationCompLieHom (B := k) f.hom) := by

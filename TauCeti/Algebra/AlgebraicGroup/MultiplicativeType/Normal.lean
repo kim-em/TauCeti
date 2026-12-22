@@ -12,6 +12,8 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.BaseChange
 public import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Normal subgroups of multiplicative type are central
 
@@ -21,15 +23,15 @@ in a smooth geometrically connected affine group. The ground field may be imperf
 subgroup may be nonreduced. These statements concern the scheme-theoretic center.
 
 After extension to an algebraic closure the subgroup is diagonalizable, so
-`BialgHom.isCentral_kerOfSurjective_of_isNormal` applies. Formation of the center commutes with
-field extension, and faithful flatness reflects subgroup containment.
+{name}`BialgHom.isCentral_kerOfSurjective_of_isNormal` applies. Formation of the center commutes
+with field extension, and faithful flatness reflects subgroup containment.
 
 This centrality is the structural input needed once the solvable radical of a reductive group
 has been identified as a torus, in order to construct the semisimple central quotient.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 12.38.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 12.38.
 -/
 
 public section

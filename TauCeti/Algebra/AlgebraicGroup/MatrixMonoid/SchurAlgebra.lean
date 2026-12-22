@@ -8,26 +8,30 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.Homogeneous
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic
 import Mathlib.LinearAlgebra.Dual.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur algebras as duals of homogeneous matrix coordinates
 
-For a finite type `ι`, the Schur algebra `S_R(ι, d)` is the convolution dual of the degree-`d`
-coalgebra of coordinates on matrices indexed by `ι`. It is finite free over any commutative
-ring. Its basis is dual to the monomial basis of homogeneous coordinates, and its rank is
-`(|ι|²).multichoose d` over a ring with the strong rank condition. Green's `S(n, d)` is the case
-`ι = Fin n`.
+For a finite type $`\iota`, the Schur algebra $`S_R(\iota, d)` is the convolution dual of the
+degree-$`d` coalgebra of coordinates on matrices indexed by $`\iota`. It is finite free over any
+commutative ring. Its basis is dual to the monomial basis of homogeneous coordinates, and its rank
+is $`\operatorname{multichoose}(|\iota|^2, d)` over a ring with the strong rank condition. Green's
+$`S(n, d)` is the case {forward_lean}`ι = Fin n`.
 
-In degree one, evaluation on the matrix-entry coordinates identifies convolution with
-ordinary matrix multiplication. This gives `S_R(ι, 1) ≃ₐ[R] Matrix ι ι R`,
-including empty `ι`. No semisimplicity or characteristic hypothesis is used.
+In degree one, evaluation on the matrix-entry coordinates identifies convolution with ordinary
+matrix multiplication. This gives an $`R`-algebra isomorphism from $`S_R(\iota, 1)` to
+$`\operatorname{Matrix}(\iota, \iota, R)`, including empty $`\iota`. No semisimplicity or
+characteristic hypothesis is used.
 
-This uses the existing `ConvolutionDual` and its convolution algebra, rather than introducing
-a second multiplication on the linear dual.
+This uses the existing {forward_lean (ns := TauCeti.SchurAlgebra)}`ConvolutionDual` and its
+convolution algebra, rather than introducing a second multiplication on the linear dual.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, §2, the Schur algebra `S(n, d)`.
+* J. A. Green, _Polynomial Representations of GLₙ_, §2, the Schur algebra $`S(n, d)`.
 -/
 
 public section
@@ -54,7 +58,7 @@ private noncomputable def monomialIndexFintype :
     Fintype {s : (ι × ι) →₀ ℕ // s.degree = d} :=
   (Finsupp.finite_of_degree_eq d).fintype
 
-/-- The Schur basis is the basis dual to the degree-`d` matrix monomials. -/
+/-- The Schur basis is the basis dual to the degree-{lean}`d` matrix monomials. -/
 noncomputable def basis :
     Module.Basis {s : (ι × ι) →₀ ℕ // s.degree = d} R (SchurAlgebra R ι d) := by
   letI := monomialIndexFintype ι d
@@ -78,7 +82,7 @@ theorem basis_repr_apply (f : SchurAlgebra R ι d)
 
 instance : Module.Free R (SchurAlgebra R ι d) := Module.Free.of_basis (basis R ι d)
 
-/-- The rank of the Schur algebra equals the number of degree-`d` matrix monomials. -/
+/-- The rank of the Schur algebra equals the number of degree-{lean}`d` matrix monomials. -/
 @[simp]
 theorem finrank [StrongRankCondition R] :
     Module.finrank R (SchurAlgebra R ι d) = (Fintype.card ι * Fintype.card ι).multichoose d := by

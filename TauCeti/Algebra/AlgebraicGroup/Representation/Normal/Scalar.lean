@@ -11,6 +11,9 @@ public import Mathlib.GroupTheory.Solvable
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ClosedSubgroup
 import TauCeti.Algebra.AlgebraicGroup.Solvable.LieKolchin
 import TauCeti.RingTheory.FiniteType.FiniteRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar action of connected normal solvable subgroups
@@ -21,25 +24,27 @@ Lie--Kolchin supplies a joint eigenvector for the subgroup. The ambient group's 
 makes its joint weight space invariant, and simplicity makes that space the whole representation.
 This is the representation-theoretic step in eliminating solvable radicals of classical groups.
 
-The proof combines `Comodule.hasNonzeroWeightVector_of_isSolvable` with
-`Comodule.normalWeightSubcomodule`.
+The proof combines
+{name (full := TauCeti.Comodule.hasNonzeroWeightVector_of_isSolvable)}`Comodule.hasNonzeroWeightVector_of_isSolvable`
+with {name (full := TauCeti.Comodule.normalWeightSubcomodule)}`Comodule.normalWeightSubcomodule`.
 
-When the representation is moreover faithful and the scalars are confined to roots of unity of
-a fixed order, as the determinant forces for `SLₙ` and the alternating form for `Sp₂ₘ`, the
-subgroup is trivial: the scalar is a matrix coefficient with finite image on rational points,
-hence constant on the reduced connected subgroup, hence equal to its value one at the identity.
+When the representation is moreover faithful and the scalars are confined to roots of unity of a
+fixed order, as the determinant forces for $`\operatorname{SL}_n` and the alternating form for
+$`\operatorname{Sp}_{2m}`, the subgroup is trivial: the scalar is a matrix coefficient with finite
+image on rational points, hence constant on the reduced connected subgroup, hence equal to its value
+one at the identity.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.exists_basePointsRepresentation_eq_smul`: the scalar action.
-* `TauCeti.HopfIdeal.eq_augmentation_of_isFaithful_of_isNormal_of_isSolvable_of_pow_eq_one`:
-  a connected reduced normal solvable closed subgroup acting on a faithful simple representation
-  by roots of unity of bounded order is trivial.
+* {forward}`TauCeti.HopfIdeal.exists_basePointsRepresentation_eq_smul`: the scalar action.
+* {forward}`TauCeti.HopfIdeal.eq_augmentation_of_isFaithful_of_isNormal_of_isSolvable_of_pow_eq_one`:
+  a connected reduced normal solvable closed subgroup acting on a faithful simple representation by
+  roots of unity of bounded order is trivial.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§17.6 and 19.
-* A. Borel, *Linear Algebraic Groups*, §10.5.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§17.6 and 19.
+* A. Borel, _Linear Algebraic Groups_, §10.5.
 -/
 
 public section
@@ -123,10 +128,10 @@ variable {k H V : Type u} [Field k] [IsAlgClosed k] [CommRing H] [HopfAlgebra k 
   [IsSimpleOrder (Subcomodule k H V)]
 
 /-- A connected reduced normal solvable closed subgroup acting on a faithful simple
-finite-dimensional representation only by `N`-th roots of unity, for some fixed `N > 0`, is the
-identity subgroup. The scalar is the matrix coefficient of a vector against a functional taking
-the value one on it; its finite image on rational points makes it constant on the reduced
-connected subgroup, and its value at the identity is one. -/
+finite-dimensional representation only by {lean}`N`-th roots of unity, for some fixed $`N > 0`, is
+the identity subgroup. The scalar is the matrix coefficient of a vector against a functional taking
+the value one on it; its finite image on rational points makes it constant on the reduced connected
+subgroup, and its value at the identity is one. -/
 theorem eq_augmentation_of_isFaithful_of_isNormal_of_isSolvable_of_pow_eq_one
     (I : HopfIdeal k H) (hI : I.IsNormal)
     [IsReduced (CommHopfAlgCat.quotient (_root_.CommHopfAlgCat.of k H) I)]

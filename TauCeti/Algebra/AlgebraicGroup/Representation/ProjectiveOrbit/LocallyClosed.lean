@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.ClosedPoints
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Translation
 public import TauCeti.Topology.Algebra.MulAction.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective orbit images are locally closed
@@ -21,19 +24,22 @@ This supplies the locally closed subset on which to construct the orbit scheme, 
 model for the homogeneous space of the stabilizer of the chosen line. It does not identify
 scheme-theoretic fibers or prove flatness or representability of a quotient sheaf.
 
-The argument combines `isConstructible_range_projectiveOrbitMap`,
-`range_projectiveOrbitMap_kernelPoint_eq_range_inter_closedPoints`, translation invariance,
-and `isLocallyClosed_of_isConstructible_of_closedPoints_transitive`. Rational translations
-are transitive on the closed points of the image, even though they need not be transitive
-on all its points. Consequently the boundary `closure O \ O` of the orbit `O` is closed
-(`TauCeti.Comodule.isClosed_closure_diff_range_projectiveOrbitMap`).
+The argument combines
+{name (full := TauCeti.Comodule.isConstructible_range_projectiveOrbitMap)}`isConstructible_range_projectiveOrbitMap`,
+{name (full := TauCeti.Comodule.range_projectiveOrbitMap_kernelPoint_eq_range_inter_closedPoints)}`range_projectiveOrbitMap_kernelPoint_eq_range_inter_closedPoints`,
+translation invariance, and
+{name (full := TauCeti.isLocallyClosed_of_isConstructible_of_closedPoints_transitive)}`isLocallyClosed_of_isConstructible_of_closedPoints_transitive`.
+Rational translations are transitive on the closed points of the image, even though they need not be
+transitive on all its points. Consequently the boundary $`\operatorname{closure}(O) \setminus O` of
+the orbit $`O` is closed
+({forward}`TauCeti.Comodule.isClosed_closure_diff_range_projectiveOrbitMap`).
 
-The same transitivity shows that a line in the orbit `O` of `[m]` is a rational translate of `[m]`,
-so its orbit is `O` again (`TauCeti.Comodule.range_projectiveOrbitMap_eq_iff`).
+The same transitivity shows that a line in the orbit $`O` of $`[m]` is a rational translate of
+$`[m]`, so its orbit is $`O` again ({forward}`TauCeti.Comodule.range_projectiveOrbitMap_eq_iff`).
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
 -/
 
 public section
@@ -66,7 +72,7 @@ theorem exists_smul_eq_of_mem_range_projectiveOrbitMap_inter_closedPoints
   exact (projectivePointTranslation_projectiveOrbitMap_kernelPoint
     (h * g⁻¹) g m hm).trans (by simp)
 
-/-- A line whose image lies in the orbit of the line `[m]` is a rational translate of `[m]`. -/
+/-- A line whose image lies in the orbit of the line $`[m]` is a rational translate of $`[m]`. -/
 theorem exists_span_basePointsRepresentation_eq_of_mem_range
     (m : M) (hm : Module.IsUnimodular k m) (n : M) (hn : Module.IsUnimodular k n)
     (hnm : projectiveOrbitMap (H := H) n hn (AlgHom.kernelPoint (Bialgebra.counitAlgHom k H)) ∈
@@ -84,8 +90,8 @@ theorem exists_span_basePointsRepresentation_eq_of_mem_range
     (by simpa [AlgHom.convOne_def] using hg)
   simpa using h
 
-/-- **Orbits are equal or disjoint at lines.** The orbit of the line `[n]` equals the orbit of
-`[m]` exactly when `[n]` lies in the orbit of `[m]`. Both orbits are full topological images,
+/-- *Orbits are equal or disjoint at lines.* The orbit of the line $`[n]` equals the orbit of
+$`[m]` exactly when $`[n]` lies in the orbit of $`[m]`. Both orbits are full topological images,
 including nonclosed points. -/
 theorem range_projectiveOrbitMap_eq_iff
     (m : M) (hm : Module.IsUnimodular k m) (n : M) (hn : Module.IsUnimodular k n) :
@@ -111,8 +117,8 @@ theorem isLocallyClosed_range_projectiveOrbitMap (m : M) (hm : Module.IsUnimodul
   · intro x hx y hy
     exact exists_smul_eq_of_mem_range_projectiveOrbitMap_inter_closedPoints m hm hx hy
 
-/-- The boundary `closure O \ O` of the orbit `O` of a line is closed, because the orbit is
-locally closed. -/
+/-- The boundary $`\operatorname{closure}(O) \setminus O` of the orbit $`O` of a line is closed,
+because the orbit is locally closed. -/
 theorem isClosed_closure_diff_range_projectiveOrbitMap (m : M) (hm : Module.IsUnimodular k m) :
     IsClosed (closure (Set.range (projectiveOrbitMap (H := H) m hm)) \
       Set.range (projectiveOrbitMap (H := H) m hm)) :=

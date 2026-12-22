@@ -9,28 +9,30 @@ public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.DiagonalTor
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.RootDatum.WeylGroup
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ReflectionPerm
 
+set_option doc.verso true
+
 /-!
 # The Weyl group of the projective diagonal root datum
 
 The Weyl group of the adjoint type-A datum on the normalized diagonal torus of
-`PGL_{r+1}` is the symmetric group on the `r + 1` coordinate lines. Its reflections
-are transpositions, and a permutation `e` sends each basis character `ε_i - ε_r`
-to `ε_{e(i)} - ε_{e(r)}`. Thus the action permutes all coordinate differences.
-The last coordinate is normalized to zero, so a permutation moving it
-does not merely permute the remaining `r` coordinates.
+$`\operatorname{PGL}_{r+1}` is the symmetric group on the $`r + 1` coordinate lines. Its reflections
+are transpositions, and a permutation $`e` sends each basis character
+$`\varepsilon_i - \varepsilon_r` to $`\varepsilon_{e(i)} - \varepsilon_{e(r)}`. Thus the action
+permutes all coordinate differences. The last coordinate is normalized to zero, so a permutation
+moving it does not merely permute the remaining $`r` coordinates.
 
 The comparison uses the existing coordinate-difference Weyl-group computation:
 the full coordinate datum and the adjoint datum have the same reflection permutations,
 and their Weyl actions on root indices are faithful. The character action is then determined by
-the roots `ε_i - ε_r`, which form a basis of the adjoint character lattice.
+the roots $`\varepsilon_i - \varepsilon_r`, which form a basis of the adjoint character lattice.
 These are integral root-datum statements, including rank zero. They do not identify
 a normalizer quotient of rational points or a scheme-theoretic normalizer.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §§26–27.
-* `TauCeti.Algebra.AlgebraicGroup.SplitTorus.RootDatum.WeylGroup`,
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §§26–27.
+* {module}`TauCeti.Algebra.AlgebraicGroup.SplitTorus.RootDatum.WeylGroup`,
   for the symmetric-group identification for coordinate differences.
 -/
 
@@ -62,7 +64,7 @@ private def coordinateWeylGroupEquiv :
       (rootSpan_diagonalRootDatum_eq_top r))
 
 /-- The Weyl group of the projective diagonal root datum is the symmetric group on
-the `r + 1` coordinate lines. -/
+the $`r + 1` coordinate lines. -/
 def diagonalPermMulEquivWeylGroup (r : ℕ) :
     Equiv.Perm (Fin (r + 1)) ≃* (diagonalRootDatum.{u} r).weylGroup :=
   coordinatePermMulEquivWeylGroup.trans coordinateWeylGroupEquiv
@@ -100,8 +102,8 @@ theorem diagonalPermMulEquivWeylGroup_symm_ofIdx
   apply (diagonalPermMulEquivWeylGroup r).injective
   rw [MulEquiv.apply_symm_apply, diagonalPermMulEquivWeylGroup_swap _ _ p.property]
 
-/-- On a basis character `ε_i - ε_r`, a permutation gives `ε_{e(i)} - ε_{e(r)}`,
-expressed in the normalized projective coordinates. -/
+/-- On a basis character $`\varepsilon_i - \varepsilon_r`, a permutation gives
+$`\varepsilon_{e(i)} - \varepsilon_{e(r)}`, expressed in the normalized projective coordinates. -/
 @[simp]
 theorem diagonalPermMulEquivWeylGroup_smul_single
     (e : Equiv.Perm (Fin (r + 1))) (i : ULift.{u} (Fin r)) :
@@ -135,7 +137,7 @@ theorem diagonalPermMulEquivWeylGroup_smul_apply
       simp [diagonalRootDatum_root_apply, diagonalTorusWeight_apply,
         coordinatePermRootIndex_coe]
 
-/-- The projective diagonal Weyl group has order `(r + 1)!`, including rank zero. -/
+/-- The projective diagonal Weyl group has order $`(r + 1)!`, including rank zero. -/
 theorem card_weylGroup_diagonalRootDatum (r : ℕ) :
     Nat.card (diagonalRootDatum.{u} r).weylGroup = Nat.factorial (r + 1) := by
   rw [Nat.card_congr (diagonalPermMulEquivWeylGroup.{u} r).symm.toEquiv,

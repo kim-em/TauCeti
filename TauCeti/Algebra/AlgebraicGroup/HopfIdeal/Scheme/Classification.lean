@@ -12,49 +12,54 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
 public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 public import TauCeti.CategoryTheory.Subobject.FactorThru
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subgroup schemes and Hopf ideals
 
-For a commutative Hopf algebra `H` over a commutative ring `R`, this file classifies the closed
-subgroup subobjects of the affine group scheme `Spec H`. A closed subgroup scheme is an ordinary
-categorical subobject whose representative arrow is a closed immersion on underlying schemes.
-The closed-immersion condition is pulled back through the forgetful functors, so it is independent
-of the representative chosen for the subobject.
+For a commutative Hopf algebra $`H` over a commutative ring $`R`, this file classifies the closed
+subgroup subobjects of the affine group scheme $`\operatorname{Spec} H`. A closed subgroup scheme is
+an ordinary categorical subobject whose representative arrow is a closed immersion on underlying
+schemes. The closed-immersion condition is pulled back through the forgetful functors, so it is
+independent of the representative chosen for the subobject.
 
-A Hopf ideal `I` determines the closed subgroup `Spec (H ⧸ I) ⟶ Spec H`. Inclusion of Hopf ideals
+A Hopf ideal $`I` determines the closed subgroup
+$`\operatorname{Spec} (H / I) \longrightarrow \operatorname{Spec} H`. Inclusion of Hopf ideals
 reverses inclusion of closed subgroup schemes, and every closed subgroup arises in this way. The
-classification is therefore packaged as an order isomorphism from the order dual of the Hopf
-ideals of `H`.
+classification is therefore packaged as an order isomorphism from the order dual of the Hopf ideals
+of $`H`.
 
 ## Main declarations
 
-* `TauCeti.ClosedSubgroupScheme`: closed subgroup subobjects of a group scheme.
-* `TauCeti.CommHopfAlgCat.quotientClosedSubgroup`: the closed subgroup cut out by a Hopf ideal.
-* `TauCeti.CommHopfAlgCat.quotientClosedSubgroup_le_iff`: the order-reversing inclusion
+* {name}`TauCeti.ClosedSubgroupScheme`: closed subgroup subobjects of a group scheme.
+* {forward}`TauCeti.CommHopfAlgCat.quotientClosedSubgroup`: the closed subgroup cut out by a Hopf
+  ideal.
+* {forward}`TauCeti.CommHopfAlgCat.quotientClosedSubgroup_le_iff`: the order-reversing inclusion
   criterion.
-* `TauCeti.CommHopfAlgCat.quotientClosedSubgroup_factors_hopfSpec_map_iff`: the coordinate
+* {forward}`TauCeti.CommHopfAlgCat.quotientClosedSubgroup_factors_hopfSpec_map_iff`: the coordinate
   criterion for factoring through a quotient closed subgroup.
-* `TauCeti.CommHopfAlgCat.quotientClosedSubgroup_commonKernel_le_iff`: the minimality of the
-  quotient closed subgroup cut out by a common-kernel Hopf ideal.
-* `CommHopfAlgCat.mk_eq_quotientClosedSubgroup_kerOfSurjective`: a closed subgroup
+* {forward}`TauCeti.CommHopfAlgCat.quotientClosedSubgroup_commonKernel_le_iff`: the minimality of
+  the quotient closed subgroup cut out by a common-kernel Hopf ideal.
+* {forward}`CommHopfAlgCat.mk_eq_quotientClosedSubgroup_kerOfSurjective`: a closed subgroup
   scheme presented by a surjective map of Hopf algebras is cut out by its kernel.
-* `TauCeti.CommHopfAlgCat.mapIso_quotientClosedSubgroup`: transport of quotient closed subgroups
-  along isomorphisms of Hopf algebras.
-* `TauCeti.CommHopfAlgCat.mk_quotientSpecMapOfLe_eq_quotientClosedSubgroup`: the
+* {forward}`TauCeti.CommHopfAlgCat.mapIso_quotientClosedSubgroup`: transport of quotient closed
+  subgroups along isomorphisms of Hopf algebras.
+* {forward}`TauCeti.CommHopfAlgCat.mk_quotientSpecMapOfLe_eq_quotientClosedSubgroup`: the
   quotient-to-quotient presentation of a quotient closed subgroup.
-* `TauCeti.CommHopfAlgCat.hopfIdealOrderIsoClosedSubgroup`: the classification of closed
-  subgroup schemes of `Spec H` by Hopf ideals of `H`.
-* `TauCeti.CommHopfAlgCat.hopfIdealOrderIsoClosedSubgroup_symm_apply_eq_ker`: the inverse
+* {forward}`TauCeti.CommHopfAlgCat.hopfIdealOrderIsoClosedSubgroup`: the classification of closed
+  subgroup schemes of $`\operatorname{Spec} H` by Hopf ideals of $`H`.
+* {forward}`TauCeti.CommHopfAlgCat.hopfIdealOrderIsoClosedSubgroup_symm_apply_eq_ker`: the inverse
   classification computed from a surjective coordinate presentation.
-* `TauCeti.CommHopfAlgCat.finiteLocallyFree_quotientClosedSubgroup_iff`: the quotient closed
-  subgroup is finite locally free of constant rank `k` over `Spec R` exactly when `H ⧸ I` is
-  finite projective of constant rank `k` over `R`.
+* {forward}`TauCeti.CommHopfAlgCat.finiteLocallyFree_quotientClosedSubgroup_iff`: the quotient
+  closed subgroup is finite locally free of constant rank $`k` over $`\operatorname{Spec} R` exactly
+  when $`H / I` is finite projective of constant rank $`k` over $`R`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, Definition 3.10 and Propositions 3.12 and 3.15.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 16.
+* J. S. Milne, _Algebraic Groups_, Definition 3.10 and Propositions 3.12 and 3.15.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 16.
 
 The references state the classical correspondence. The proof here works over an arbitrary
 commutative base ring and uses categorical subobjects to identify isomorphic presentations.
@@ -76,22 +81,22 @@ namespace CommHopfAlgCat
 
 variable {R : Type u} [CommRing R]
 
-/-- The closed subgroup scheme of `Spec H` cut out by the Hopf ideal `I`. -/
+/-- The closed subgroup scheme of $`\operatorname{Spec} H` cut out by the Hopf ideal {lean}`I`. -/
 noncomputable def quotientClosedSubgroup (H : _root_.CommHopfAlgCat.{u} R)
     (I : HopfIdeal R H) :
     ClosedSubgroupScheme
       ((AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj (Opposite.op H)) :=
   ClosedSubgroupScheme.mk (quotientSpecι H I)
 
-/-- `quotientClosedSubgroup H I` is the closed subgroup scheme represented by the quotient closed
-immersion `Spec (H ⧸ I) ⟶ Spec H`. -/
+/-- {lean}`quotientClosedSubgroup H I` is the closed subgroup scheme represented by the quotient
+closed immersion $`\operatorname{Spec} (H / I) \longrightarrow \operatorname{Spec} H`. -/
 lemma _root_.CommHopfAlgCat.quotientClosedSubgroup_def
     (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H) :
     quotientClosedSubgroup H I = ClosedSubgroupScheme.mk (quotientSpecι H I) :=
   (rfl)
 
-/-- The subobject underlying `quotientClosedSubgroup` is represented by the quotient closed
-immersion `Spec (H ⧸ I) ⟶ Spec H`. -/
+/-- The subobject underlying {name}`quotientClosedSubgroup` is represented by the quotient closed
+immersion $`\operatorname{Spec} (H / I) \longrightarrow \operatorname{Spec} H`. -/
 @[simp]
 lemma quotientClosedSubgroup_coe (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H) :
     (quotientClosedSubgroup H I).val = Subobject.mk (quotientSpecι H I) :=
@@ -264,8 +269,8 @@ private theorem hopfIdealClosedSubgroupOrderEmbedding_surjective
   exact (quotientSubobject_ker_eq_mk H K f hf e P.val.arrow hmap_f).trans
     (Subobject.mk_arrow P.val)
 
-/-- Hopf ideals of `H`, ordered by reverse inclusion, are order-isomorphic to the closed subgroup
-schemes of `Spec H`. -/
+/-- Hopf ideals of {lean}`H`, ordered by reverse inclusion, are order-isomorphic to the closed
+subgroup schemes of $`\operatorname{Spec} H`. -/
 noncomputable def hopfIdealOrderIsoClosedSubgroup
     (H : _root_.CommHopfAlgCat.{u} R) :
     (HopfIdeal R H)ᵒᵈ ≃o
@@ -377,10 +382,11 @@ theorem quotientClosedSubgroup_commonKernel_le_iff
   rw [← hP, quotientClosedSubgroup_le_iff, le_commonKernelHopfIdeal_iff]
   simp only [quotientClosedSubgroup_factors_hopfSpec_map_iff]
 
-/-- **Closed subgroup schemes from surjective presentations.** Let `i : X ⟶ Spec H` be a closed
-immersion of group schemes, and suppose that `X ≅ Spec K` identifies `i` with the morphism induced
-by a surjective map of Hopf algebras `f : H ⟶ K`. Then the closed subgroup scheme represented by
-`i` is the one cut out by the kernel of `f`. -/
+/-- *Closed subgroup schemes from surjective presentations.* Let
+$`i : X \longrightarrow \operatorname{Spec} H` be a closed immersion of group schemes, and suppose
+that $`X \cong \operatorname{Spec} K` identifies {lean}`i` with the morphism induced by a surjective
+map of Hopf algebras $`f : H \longrightarrow K`. Then the closed subgroup scheme represented by
+{lean}`i` is the one cut out by the kernel of {lean}`f`. -/
 theorem _root_.CommHopfAlgCat.mk_eq_quotientClosedSubgroup_kerOfSurjective
     (H K : _root_.CommHopfAlgCat.{u} R)
     {X : Grp (Over (Spec (CommRingCat.of R)))}
@@ -406,9 +412,10 @@ theorem mk_quotientSpecMapOfLe_eq_quotientClosedSubgroup
     (quotientMapOfLe H hIJ) (quotientMapOfLe_surjective H hIJ)
     (by simp [quotientSpecMapOfLe_def])
 
-/-- **Transport of quotient closed subgroups along isomorphisms of Hopf algebras.** An isomorphism
-`φ : K ≅ K'` of Hopf algebras induces `Spec K ≅ Spec K'`, which carries the closed subgroup scheme
-cut out by a Hopf ideal `J` of `K` to the one cut out by its image `φ(J)`. -/
+/-- *Transport of quotient closed subgroups along isomorphisms of Hopf algebras.* An isomorphism
+$`\varphi : K \cong K'` of Hopf algebras induces
+$`\operatorname{Spec} K \cong \operatorname{Spec} K'`, which carries the closed subgroup scheme cut
+out by a Hopf ideal {lean}`J` of {lean}`K` to the one cut out by its image $`\varphi(J)`. -/
 theorem mapIso_quotientClosedSubgroup {K K' : _root_.CommHopfAlgCat.{u} R} (φ : K ≅ K')
     (J : HopfIdeal R K) :
     ClosedSubgroupScheme.mapIso
@@ -431,9 +438,9 @@ theorem mapIso_quotientClosedSubgroup {K K' : _root_.CommHopfAlgCat.{u} R} (φ :
     rintro ⟨y, hy, rfl⟩
     simpa using hy⟩
 
-/-- The closed subgroup scheme cut out by a Hopf ideal `I` of a commutative `R`-Hopf algebra `H`
-is finite locally free of constant rank `k` over `Spec R` exactly when `H ⧸ I` is finite projective
-of constant rank `k` over `R`. -/
+/-- The closed subgroup scheme cut out by a Hopf ideal {lean}`I` of a commutative {lean}`R`-Hopf
+algebra {lean}`H` is finite locally free of constant rank {lean}`k` over $`\operatorname{Spec} R`
+exactly when $`H / I` is finite projective of constant rank {lean}`k` over {lean}`R`. -/
 theorem finiteLocallyFree_quotientClosedSubgroup_iff (H : _root_.CommHopfAlgCat.{u} R)
     (I : HopfIdeal R H) {k : ℕ} :
     (IsFinite ((quotientClosedSubgroup H I).val : Grp (Over (Spec (CommRingCat.of R)))).X.hom ∧

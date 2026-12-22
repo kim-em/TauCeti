@@ -8,10 +8,12 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Orthogonal.Basic
 
+set_option doc.verso true
+
 /-!
 # The orthogonal tangent equation
 
-Specializing the constant-form tangent criterion to the identity form gives `X + Xᵀ = 0`
+Specializing the constant-form tangent criterion to the identity form gives $`X + X^T = 0`
 over every commutative coefficient algebra. This criterion also supplies the orthogonality
 part of the special-orthogonal tangent identification.
 -/

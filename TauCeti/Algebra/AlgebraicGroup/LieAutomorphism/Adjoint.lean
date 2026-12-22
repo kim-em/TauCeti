@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.LieAutomorphism.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Cotangent
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.PointAction
 
+set_option doc.verso true
+
 /-!
 # The adjoint morphism to the Lie automorphism group scheme
 

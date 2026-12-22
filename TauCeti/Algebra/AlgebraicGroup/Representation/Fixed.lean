@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.LieStable
 import TauCeti.Algebra.AlgebraicGroup.Connected.AlgebraicallyClosed
 import TauCeti.Algebra.Coalgebra.Comodule.Trivial
 
+set_option doc.verso true
+
 /-!
 # Fixed vectors and differentiation
 
@@ -26,12 +28,12 @@ vector criterion. In particular this allows infinitesimal invariants, such as th
 of the tangent Lie algebra, to be recognized as rational invariants.
 
 The graph argument uses
-`Submodule.coact_mem_range_of_forall_differential_mem_of_geometricallyConnected`.
+{name}`Submodule.coact_mem_range_of_forall_differential_mem_of_geometricallyConnected`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 -/
 
 public section

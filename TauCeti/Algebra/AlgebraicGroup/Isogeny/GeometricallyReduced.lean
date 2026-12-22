@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Isogeny.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.FaithfullyFlat
 
+set_option doc.verso true
+
 /-!
 # Finite dominant homomorphisms to geometrically reduced groups
 
@@ -18,7 +20,7 @@ quotient and isogeny constructions use geometric hypotheses instead of assuming 
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Propositions 1.65(a) and 1.70.
+* J. S. Milne, _Algebraic Groups_ (2017), Propositions 1.65(a) and 1.70.
 -/
 
 public section

@@ -15,6 +15,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 public import TauCeti.Algebra.Coalgebra.Comodule.Transport
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
 
+set_option doc.verso true
+
 /-!
 # Differentiating a comodule representation
 
@@ -33,8 +35,8 @@ reducibility arguments.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.7.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§3 and 12.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.7.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§3 and 12.
 -/
 
 public section
@@ -126,9 +128,9 @@ theorem Hom.map_differential (f : Hom R H M N)
     f.map_convolutionAction
       (toConv ((Bialgebra.CounitAlgebra.algEquivSelf R H R).toLinearMap ∘ₗ d.toLinearMap)) m
 
-/-- The coefficient of `ε` in the action of a tangent dual-number point on `1 ⊗ m`
-is the differentiated action on `m`. The counit coefficient algebra is identified with `R`
-by its canonical algebra equivalence. -/
+/-- The coefficient of $`\varepsilon` in the action of a tangent dual-number point on $`1 \otimes m`
+is the differentiated action on {lean}`m`. The counit coefficient algebra is identified with
+{lean}`R` by its canonical algebra equivalence. -/
 theorem snd_endOfPoint_derivationToTrivSqZeroExtEquivLift
     (d : Derivation R H (Bialgebra.CounitAlgebra R H R)) (m : M) :
     TensorProduct.lid R M
@@ -161,7 +163,7 @@ theorem differential_transport {P : Type*} [AddCommGroup P] [Module R P] (e : M 
   have h := (transportToHom (R := R) (C := H) e).map_differential d (e.symm p)
   simpa only [transportToHom_apply, LinearEquiv.apply_symm_apply] using h.symm
 
-/-- Differentiating the direct-sum comodule structure on `M × N` acts componentwise. -/
+/-- Differentiating the direct-sum comodule structure on $`M \times N` acts componentwise. -/
 theorem differential_prod
     (d : Derivation R H (Bialgebra.CounitAlgebra R H R)) (p : M × N) :
     letI : Comodule R H (M × N) := Prod
@@ -175,7 +177,7 @@ theorem differential_prod
   · simpa only [prodSnd_apply] using (prodSnd (R := R) (C := H) (M := M) (N := N)).map_differential
       d p
 
-/-- Differentiating `Comodule.pi` acts coordinatewise. -/
+/-- Differentiating {name}`Comodule.pi` acts coordinatewise. -/
 theorem differential_pi {ι : Type*} [Fintype ι] [DecidableEq ι] (B : ι → Type*)
     [∀ i, AddCommGroup (B i)] [∀ i, Module R (B i)] (c : ∀ i, Comodule R H (B i))
     (d : Derivation R H (Bialgebra.CounitAlgebra R H R)) (f : ∀ i, B i) (i : ι) :
@@ -193,8 +195,8 @@ open TauCeti
 variable {R H M : Type*} [CommRing R] [CommRing H] [Bialgebra R H]
 variable [AddCommGroup M] [Module R M] [Comodule R H M]
 
-/-- A tangent vector at the identity, applied to a matrix coefficient `c(φ, m)`, is the
-functional `φ` applied to the differentiated action of the tangent vector on `m`. -/
+/-- A tangent vector at the identity, applied to a matrix coefficient $`c(\varphi, m)`, is the
+functional {lean}`φ` applied to the differentiated action of the tangent vector on {lean}`m`. -/
 theorem apply_matrixCoefficient (d : Derivation R H (Bialgebra.CounitAlgebra R H R))
     (φ : Module.Dual R M) (m : M) :
     Bialgebra.CounitAlgebra.algEquivSelf R H R

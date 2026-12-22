@@ -8,44 +8,47 @@ module
 public import Mathlib.Algebra.Category.Grp.EpiMono
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Presheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise quotients by scheme-theoretic kernels
 
-For a morphism `f : H ⟶ K` of commutative Hopf algebras, the induced affine-group
-morphism goes in the opposite direction, from the group represented by `K` to the group
-represented by `H`. Its scheme-theoretic kernel is cut out by `kernelHopfIdeal f`.
+For a morphism $`f : H \longrightarrow K` of commutative Hopf algebras, the induced affine-group
+morphism goes in the opposite direction, from the group represented by $`K` to the group
+represented by $`H`. Its scheme-theoretic kernel is cut out by $`\operatorname{kernelHopfIdeal}(f)`.
 
 This file proves the pointwise first-isomorphism comparison. The kernel Hopf ideal is normal,
-so the pointwise quotient by it is defined. Precomposition with `f` then descends to a natural
+so the pointwise quotient by it is defined. Precomposition with $`f` then descends to a natural
 map
 
-```text
+```
 K(A) / ker(f)(A) ⟶ H(A),
 ```
 
-and this map is injective for every value algebra `A`. It is an isomorphism whenever the map
-on `A`-points is surjective. Thus the pointwise quotient identifies naturally with the image
+and this map is injective for every value algebra $`A`. It is an isomorphism whenever the map
+on $`A`-points is surjective. Thus the pointwise quotient identifies naturally with the image
 of the represented morphism; the remaining representability step in the fppf first
 isomorphism theorem is to prove local, rather than pointwise, surjectivity under the usual
 flatness hypotheses.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.isNormal_kernelHopfIdeal`: every scheme-theoretic kernel is normal.
-* `TauCeti.CommHopfAlgCat.kernelPointwiseQuotientMap`: the comparison from the pointwise
+* {name}`TauCeti.CommHopfAlgCat.isNormal_kernelHopfIdeal`: every scheme-theoretic kernel is normal.
+* {forward}`TauCeti.CommHopfAlgCat.kernelPointwiseQuotientMap`: the comparison from the pointwise
   quotient by the kernel to the target points.
-* `TauCeti.CommHopfAlgCat.kernelPointwiseQuotientNatTrans`: these comparisons, bundled as a
+* {forward}`TauCeti.CommHopfAlgCat.kernelPointwiseQuotientNatTrans`: these comparisons, bundled as a
   natural transformation.
-* `TauCeti.CommHopfAlgCat.kernelPointwiseQuotientMap_injective`: the comparison is
+* {forward}`TauCeti.CommHopfAlgCat.kernelPointwiseQuotientMap_injective`: the comparison is
   pointwise injective.
-* `TauCeti.CommHopfAlgCat.kernelPointwiseQuotientIso`: under pointwise surjectivity, the
+* {forward}`TauCeti.CommHopfAlgCat.kernelPointwiseQuotientIso`: under pointwise surjectivity, the
   comparison is an isomorphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 14--15.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 14--15.
 
 -/
 
@@ -60,8 +63,8 @@ universe u v w
 variable {R : Type u} [CommRing R]
 variable {H K : _root_.CommHopfAlgCat.{v} R}
 
-/-- At a value algebra `A`, precomposition with `f` descends from source points to the quotient
-by the scheme-theoretic kernel. -/
+/-- At a value algebra {lean}`A`, precomposition with {lean}`f` descends from source points to the
+quotient by the scheme-theoretic kernel. -/
 noncomputable def kernelPointwiseQuotientMap (f : H ⟶ K) (A : CommAlgCat.{w} R) :
     pointwiseQuotientGroup K (kernelHopfIdeal f) (isNormal_kernelHopfIdeal f) A ⟶
       HopfAlgebra.points (R := R) (H := H) A :=
@@ -69,7 +72,8 @@ noncomputable def kernelPointwiseQuotientMap (f : H ⟶ K) (A : CommAlgCat.{w} R
     (HopfAlgebra.points (R := R) (H := H) A) ((CommHopfAlgCat.Hom.mapPointsFunctor f).app A)
       (quotientPointsSubgroup_kernelHopfIdeal_eq_ker_mapPointsFunctor f A).le
 
-/-- The kernel-quotient comparison sends the class of a source point to its image under `f`. -/
+/-- The kernel-quotient comparison sends the class of a source point to its image under {lean}`f`.
+-/
 @[simp]
 theorem kernelPointwiseQuotientMap_mk (f : H ⟶ K) (A : CommAlgCat.{w} R)
     (g : HopfAlgebra.points (R := R) (H := K) A) :
@@ -219,7 +223,7 @@ theorem kernelPointwiseQuotientMap_surjective_iff (f : H ⟶ K) (A : CommAlgCat.
       rw [hcomp]
       rfl
 
-/-- The kernel-quotient comparison is an isomorphism exactly when `f` is surjective on points
+/-- The kernel-quotient comparison is an isomorphism exactly when {lean}`f` is surjective on points
 over the chosen value algebra. -/
 theorem kernelPointwiseQuotientMap_isIso_iff (f : H ⟶ K) (A : CommAlgCat.{w} R) :
     IsIso (kernelPointwiseQuotientMap f A) ↔
@@ -232,16 +236,16 @@ theorem kernelPointwiseQuotientMap_isIso_iff (f : H ⟶ K) (A : CommAlgCat.{w} R
     exact ⟨kernelPointwiseQuotientMap_injective f A,
       (kernelPointwiseQuotientMap_surjective_iff f A).2 hsurjective⟩
 
-/-- A surjective map on `A`-points induces an isomorphism from the pointwise kernel quotient to
-the target group of `A`-points. -/
+/-- A surjective map on {lean}`A`-points induces an isomorphism from the pointwise kernel quotient
+to the target group of {lean}`A`-points. -/
 theorem kernelPointwiseQuotientMap_isIso (f : H ⟶ K) (A : CommAlgCat.{w} R)
     (hsurj : Function.Surjective ((CommHopfAlgCat.Hom.mapPointsFunctor f).app A)) :
     IsIso (kernelPointwiseQuotientMap f A) :=
   (kernelPointwiseQuotientMap_isIso_iff f A).2 hsurj
 
-/-- **Pointwise first isomorphism theorem for affine groups.** If the morphism represented by
-`f` is surjective on `A`-points, the target group of points is isomorphic to the pointwise
-quotient of source points by the scheme-theoretic kernel. -/
+/-- *Pointwise first isomorphism theorem for affine groups.* If the morphism represented by
+{lean}`f` is surjective on {lean}`A`-points, the target group of points is isomorphic to the
+pointwise quotient of source points by the scheme-theoretic kernel. -/
 noncomputable def kernelPointwiseQuotientIso (f : H ⟶ K) (A : CommAlgCat.{w} R)
     (hsurj : Function.Surjective ((CommHopfAlgCat.Hom.mapPointsFunctor f).app A)) :
     pointwiseQuotientGroup K (kernelHopfIdeal f) (isNormal_kernelHopfIdeal f) A ≅

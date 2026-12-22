@@ -8,32 +8,38 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Points
 public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.Coweight.Basic
 public import TauCeti.RingTheory.AffineGrassmannian.Lattice.Cartan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The loops `t^λ` of the diagonal cocharacters of `GL_N`
+# The loops $`t^{\lambda}` of the diagonal cocharacters of $`\operatorname{GL}_N`
 
-For exponents `a : Fin N → ℤ`, the cocharacter `t ↦ diag(t^{a₀}, …, t^{a_{N-1}})` of `GL_N`
-through its diagonal torus is `TauCeti.GeneralLinear.weightCocharacter a`. Its loop `t^λ` over a
-commutative algebra `R` (`TauCeti.Cocharacter.loopPoint`) is the invertible diagonal matrix with
-entries `t^{aᵢ}` over `R⸨t⸩`, and it sends the standard lattice `R⟦t⟧ᴺ` to the diagonal lattice
-`⊕ t^{aᵢ} R⟦t⟧` (`TauCeti.ProjectiveLattice.diagonal`). These are the points of the loop
-Grassmannian of `GL_N` indexed by the coweights.
+For exponents $`a : \operatorname{Fin}(N) \to \mathbb{Z}`, the cocharacter
+$`t \mapsto \operatorname{diag}(t^{a_0}, \dots, t^{a_{N-1}})` of $`\operatorname{GL}_N` through its
+diagonal torus is {name}`TauCeti.GeneralLinear.weightCocharacter` applied to $`a`. Its loop
+$`t^{\lambda}` over a commutative algebra $`R` ({name}`TauCeti.Cocharacter.loopPoint`) is the
+invertible diagonal matrix with entries $`t^{a_i}` over $`R(\!(t)\!)`, and it sends the standard
+lattice $`R[\![t]\!]^N` to the diagonal lattice $`\bigoplus_i t^{a_i} R[\![t]\!]`
+({name}`TauCeti.ProjectiveLattice.diagonal`). These are the points of the loop Grassmannian of
+$`\operatorname{GL}_N` indexed by the coweights.
 
-The loop uses the coefficientwise algebra structure of `R⸨t⸩` over the base ring; the lattices use
-Mathlib's algebra structure of `R⸨t⸩` over `R⟦t⟧`, the localization at `t`. The two do not
-interact: the action of `GL_N(R⸨t⸩)` on lattices only uses the ring `R⸨t⸩`.
+The loop uses the coefficientwise algebra structure of $`R(\!(t)\!)` over the base ring; the
+lattices use Mathlib's algebra structure of $`R(\!(t)\!)` over $`R[\![t]\!]`, the localization at
+$`t`. The two do not interact: the action of $`\operatorname{GL}_N(R(\!(t)\!))` on lattices only
+uses the ring $`R(\!(t)\!)`.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.pointsMulEquiv_loopPoint_weightCocharacter`: `t^λ` is
-  `diag(t^{a₀}, …, t^{a_{N-1}})`.
-* `TauCeti.GeneralLinear.pointsMulEquiv_loopPoint_weightCocharacter_smul_standard`: `t^λ` sends
-  the standard lattice to the diagonal lattice of `a`.
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_loopPoint_weightCocharacter`: $`t^{\lambda}` is
+  $`\operatorname{diag}(t^{a_0}, \dots, t^{a_{N-1}})`.
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_loopPoint_weightCocharacter_smul_standard`:
+  $`t^{\lambda}` sends the standard lattice to the diagonal lattice of $`a`.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, in
-  *Geometry of Moduli Spaces and Representation Theory*, IAS/Park City Math. Ser. 24 (2017),
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, in
+  _Geometry of Moduli Spaces and Representation Theory_, IAS/Park City Math. Ser. 24 (2017),
   §1.1 and display (2.1.2).
 -/
 
@@ -51,18 +57,18 @@ namespace TauCeti.GeneralLinear
 
 variable {k : Type u} [CommRing k] {N : ℕ} (R : Type w) [CommRing R] [Algebra k R]
 
-/-- **The loop of a diagonal cocharacter of `GL_N`.** For exponents `a`, the loop `t^λ` of the
-cocharacter `t ↦ diag(t^{aᵢ})` is the invertible diagonal matrix with entries `t^{aᵢ}` over
-`R⸨t⸩`. -/
+/-- *The loop of a diagonal cocharacter of $`\operatorname{GL}_N`.* For exponents {lean}`a`, the
+loop $`t^{\lambda}` of the cocharacter $`t \mapsto \operatorname{diag}(t^{a_i})` is the invertible
+diagonal matrix with entries $`t^{a_i}` over $`R(\!(t)\!)`. -/
 theorem pointsMulEquiv_loopPoint_weightCocharacter (a : Fin N → ℤ) :
     pointsMulEquiv N (Cocharacter.loopPoint R (weightCocharacter (R := k) a)) =
       Matrix.GeneralLinearGroup.diagonal fun i ↦ LaurentSeries.unitX ^ a i := by
   rw [Cocharacter.loopPoint_def, pointsMulEquiv_pointsHom_weightCocharacter]
   exact congrArg _ (funext fun i ↦ weightDiagonalUnits_apply a _ i)
 
-/-- **The lattice of a coweight of `GL_N`.** For exponents `a`, the loop `t^λ` of the cocharacter
-`t ↦ diag(t^{aᵢ})` sends the standard lattice `R⟦t⟧ᴺ` to the diagonal lattice
-`⊕ t^{aᵢ} R⟦t⟧`. -/
+/-- *The lattice of a coweight of $`\operatorname{GL}_N`.* For exponents {lean}`a`, the loop
+$`t^{\lambda}` of the cocharacter $`t \mapsto \operatorname{diag}(t^{a_i})` sends the standard
+lattice $`R[\![t]\!]^N` to the diagonal lattice $`\bigoplus_i t^{a_i} R[\![t]\!]`. -/
 theorem pointsMulEquiv_loopPoint_weightCocharacter_smul_standard (a : Fin N → ℤ) :
     pointsMulEquiv N (Cocharacter.loopPoint R (weightCocharacter (R := k) a)) •
         ProjectiveLattice.standard R⟦X⟧ R⸨X⸩ (Fin N) =

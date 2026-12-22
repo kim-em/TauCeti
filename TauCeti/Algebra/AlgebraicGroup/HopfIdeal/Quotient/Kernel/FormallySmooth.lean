@@ -11,14 +11,19 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.FormallySmooth
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Smooth
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Zero
 import TauCeti.Algebra.Lie.Submodule.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie dimensions of kernels of formally smooth group morphisms
 
-For a formally smooth affine group morphism `G → H` with finite-dimensional tangent space
-at the identity of `G`, the dimensions satisfy `dim Lie(ker f) + dim Lie(H) = dim Lie(G)`.
-The groups themselves need not be smooth. Formal smoothness gives the surjectivity of the
-differential, and `CommHopfAlgCat.kernelLieEquiv` identifies its kernel.
+For a formally smooth affine group morphism $`G \to H` with finite-dimensional tangent space at the
+identity of $`G`, the dimensions satisfy
+$`\dim \operatorname{Lie}(\ker f) + \dim \operatorname{Lie}(H) = \dim \operatorname{Lie}(G)`. The
+groups themselves need not be smooth. Formal smoothness gives the surjectivity of the differential,
+and {name (full := TauCeti.CommHopfAlgCat.kernelLieEquiv)}`CommHopfAlgCat.kernelLieEquiv` identifies
+its kernel.
 
 A faithfully flat morphism with smooth kernel is formally smooth, and a connected group of finite
 type with zero Lie algebra is trivial. So the quotient by a nontrivial smooth connected subgroup has
@@ -26,15 +31,17 @@ a Lie algebra of smaller dimension.
 
 ## Main declarations
 
-In the `TauCeti.CommHopfAlgCat` namespace:
+In the TauCeti.CommHopfAlgCat namespace:
 
-* `finrank_kernelLie_add_finrank_lie_of_formallySmooth`: the dimension formula.
-* `finrank_lie_lt_of_kernelHopfIdeal_ne_augmentation`: the Lie algebra of the quotient by a
-  nontrivial smooth connected normal subgroup has smaller dimension.
+* {forward (full := TauCeti.CommHopfAlgCat.finrank_kernelLie_add_finrank_lie_of_formallySmooth)}`finrank_kernelLie_add_finrank_lie_of_formallySmooth`:
+  the dimension formula.
+* {forward (full := TauCeti.CommHopfAlgCat.finrank_lie_lt_of_kernelHopfIdeal_ne_augmentation)}`finrank_lie_lt_of_kernelHopfIdeal_ne_augmentation`:
+  the Lie algebra of the quotient by a nontrivial smooth connected normal subgroup has smaller
+  dimension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.e, Proposition 1.63, for the relation between
+* J. S. Milne, _Algebraic Groups_ (2017), §1.e, Proposition 1.63, for the relation between
   smoothness, differential surjectivity, and kernel dimensions for group varieties;
   §10.b, 10.6, and Appendix A.51 for the dual-number description of Lie and tangent spaces.
 -/
@@ -49,9 +56,10 @@ universe u v
 
 variable {k : Type u} [Field k] {H K : _root_.CommHopfAlgCat.{v} k}
 
-/-- For a formally smooth affine group morphism, the Lie dimensions of its kernel and target
-add to the Lie dimension of its source. Only the source tangent space must be finite-dimensional.
-The coordinate morphism `f : H ⟶ K` represents the group morphism `Spec K → Spec H`. -/
+/-- For a formally smooth affine group morphism, the Lie dimensions of its kernel and target add to
+the Lie dimension of its source. Only the source tangent space must be finite-dimensional. The
+coordinate morphism $`f : H \longrightarrow K` represents the group morphism
+$`\operatorname{Spec} K \to \operatorname{Spec} H`. -/
 theorem finrank_kernelLie_add_finrank_lie_of_formallySmooth
     [Module.Finite k (Derivation k K (Bialgebra.CounitAlgebra k K k))]
     (f : H ⟶ K) (hf : f.hom.toAlgHom.toRingHom.FormallySmooth) :
@@ -67,10 +75,11 @@ theorem finrank_kernelLie_add_finrank_lie_of_formallySmooth
   rw [finrank_kernelLie, ← LieSubmodule.finrank_toSubmodule, LieHom.ker_toSubmodule, add_comm]
   exact hrank
 
-/-- **A quotient by a nontrivial smooth connected subgroup has smaller Lie algebra.** If `G → Q` is
-a faithfully flat homomorphism of affine groups, `G` is of finite type, and the kernel is smooth,
-geometrically connected and nontrivial, then `dim Lie(Q) < dim Lie(G)`. The homomorphism is given
-in coordinates by `p : O(Q) ⟶ O(G)`. -/
+/-- *A quotient by a nontrivial smooth connected subgroup has smaller Lie algebra.* If $`G \to Q` is
+a faithfully flat homomorphism of affine groups, {lean}`G` is of finite type, and the kernel is
+smooth, geometrically connected and nontrivial, then
+$`\dim \operatorname{Lie}(Q) < \dim \operatorname{Lie}(G)`. The homomorphism is given in coordinates
+by $`p : O(Q) \longrightarrow O(G)`. -/
 theorem finrank_lie_lt_of_kernelHopfIdeal_ne_augmentation
     {Q G : _root_.CommHopfAlgCat.{u} k} [Algebra.FiniteType k G]
     (p : Q ⟶ G) (hp : p.hom.toAlgHom.toRingHom.FaithfullyFlat)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.SubgroupWeights
 public import TauCeti.LinearAlgebra.End.FamilyInvariant
 
+set_option doc.verso true
+
 /-!
 # Detecting a subgroup by endomorphisms preserving each character space
 
@@ -27,13 +29,14 @@ For the normal-subgroup kernel argument, the representation is the sum of the su
 spaces containing a Chevalley line. This file proves the centralizer criterion from the spanning
 and line-stabilizer properties; it does not construct that representation or its line.
 
-The character-space API is `HopfIdeal.weightSpace`; the linear-algebra argument is
-`Submodule.map_baseChange_eq_of_forall_commute_familyInvariant`.
+The character-space API is {name (full := TauCeti.HopfIdeal.weightSpace)}`HopfIdeal.weightSpace`;
+the linear-algebra argument is
+{name}`Submodule.map_baseChange_eq_of_forall_commute_familyInvariant`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §11.5.
-* A. Borel, *Linear Algebraic Groups*, §5.5.
+* J. E. Humphreys, _Linear Algebraic Groups_, §11.5.
+* A. Borel, _Linear Algebraic Groups_, §5.5.
 -/
 
 public section

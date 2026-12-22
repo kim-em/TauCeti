@@ -12,28 +12,31 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.InnerAut
 
+set_option doc.verso true
+
 /-!
 # Maximality of the projective diagonal torus
 
-The rank-`r` diagonal torus in `PGL_{r+1}` is a split maximal torus over every field.
-In fact, no reduced commutative closed subgroup properly contains it. This gives the
-maximality needed to use the normalized diagonal torus in the root datum of `PGL`.
+The rank-$`r` diagonal torus in $`\operatorname{PGL}_{r+1}` is a split maximal torus over every
+field. In fact, no reduced commutative closed subgroup properly contains it. This gives the
+maximality needed to use the normalized diagonal torus in the root datum of $`\operatorname{PGL}`.
 
 Over an algebraically closed extension, every matrix-algebra automorphism is inner.
 Commuting with the projective diagonal torus forces its conjugating matrix to be diagonal.
 Dividing its entries by its last entry puts it in the normalized projective torus.
 Reduced finite-type point separation then recovers the defining ideal. No restriction on
-the characteristic, including characteristics dividing `r + 1`, is necessary.
+the characteristic, including characteristics dividing $`r + 1`, is necessary.
 
 The kernel-quotient presentation follows the general-linear diagonal torus in
-`GeneralLinear.DiagonalTorus.Maximal`. The point calculation uses
-`Matrix.GeneralLinearGroup.isDiag_of_commute_innerAut_diagGL` and Skolem–Noether
-(`Matrix.GeneralLinearGroup.innerAut_surjective`).
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Maximal`.
+The point calculation uses
+{name}`Matrix.GeneralLinearGroup.isDiag_of_commute_innerAut_diagGL` and Skolem–Noether
+({name}`Matrix.GeneralLinearGroup.innerAut_surjective`).
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§12 and 21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §16.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§12 and 21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §16.1.
 -/
 
 public section
@@ -48,7 +51,7 @@ noncomputable section
 
 variable (r : ℕ) (R : Type u) [CommRing R]
 
-/-- The Hopf ideal cutting out the normalized diagonal torus in `PGL_{r+1}`. -/
+/-- The Hopf ideal cutting out the normalized diagonal torus in $`\operatorname{PGL}_{r+1}`. -/
 def diagonalTorusDefiningIdeal : HopfIdeal R (coordinateHopfAlgebra (r + 1) R) :=
   HopfIdeal.kerOfSurjective (diagonalTorusCoordinateMap r R).hom
     (diagonalTorusCoordinateMap_surjective r R)
@@ -60,7 +63,7 @@ theorem mem_diagonalTorusDefiningIdeal (x : coordinateHopfAlgebra (r + 1) R) :
     x ∈ diagonalTorusDefiningIdeal r R ↔ (diagonalTorusCoordinateMap r R).hom x = 0 := by
   rw [diagonalTorusDefiningIdeal, HopfIdeal.mem_kerOfSurjective]
 
-/-- The quotient by the diagonal-torus ideal is the standard rank-`r` Laurent Hopf algebra. -/
+/-- The quotient by the diagonal-torus ideal is the standard rank-{lean}`r` Laurent Hopf algebra. -/
 def diagonalTorusCoordinateIso :
     FiniteTypeCommHopfAlgCat.quotient
         (FiniteTypeCommHopfAlgCat.of R (coordinateHopfAlgebra (r + 1) R))
@@ -80,7 +83,7 @@ theorem mkQuotient_comp_diagonalTorusCoordinateIso_hom :
       ObjectProperty.homMk (diagonalTorusCoordinateMap r R) :=
   ObjectProperty.hom_ext _ (CommHopfAlgCat.Hom.mkQuotient_comp_quotientKerOfSurjectiveIso_hom _ _)
 
-/-- The projective diagonal-torus quotient is a split torus of rank `r`. -/
+/-- The projective diagonal-torus quotient is a split torus of rank {lean}`r`. -/
 theorem splitTorusCommHopfAlgProperty_quotient_diagonalTorusDefiningIdeal :
     splitTorusCommHopfAlgProperty R
       (FiniteTypeCommHopfAlgCat.quotient
@@ -128,7 +131,7 @@ theorem torusCommHopfAlgProperty_quotient_diagonalTorusDefiningIdeal :
   (splitTorusCommHopfAlgProperty_quotient_diagonalTorusDefiningIdeal r k).torus k _
 
 /-- No reduced commutative closed subgroup properly contains the diagonal torus of
-`PGL_{r+1}`, over any field. -/
+$`\operatorname{PGL}_{r+1}`, over any field. -/
 theorem eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm
     (I : HopfIdeal k (coordinateHopfAlgebra (r + 1) k))
     [IsReduced (CommHopfAlgCat.quotient (coordinateHopfAlgebra (r + 1) k) I)]
@@ -171,7 +174,8 @@ theorem eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm
   exact hg.symm.trans ((congrArg Matrix.GeneralLinearGroup.innerAut hd).symm.trans
     (Matrix.GeneralLinearGroup.innerAut_diagGL_normalize r d))
 
-/-- The normalized rank-`r` diagonal torus is a maximal torus in `PGL_{r+1}` over every field. -/
+/-- The normalized rank-{lean}`r` diagonal torus is a maximal torus in $`\operatorname{PGL}_{r+1}`
+over every field. -/
 @[grind =>]
 theorem isMaximalTorus_diagonalTorusDefiningIdeal :
     HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra (r + 1) k)

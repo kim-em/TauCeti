@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.Basic
 public import TauCeti.LinearAlgebra.JordanChevalley.Commuting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan decomposition of commuting algebraic-group points
@@ -21,25 +24,25 @@ pointwise Jordan decomposition.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.Point.commute_semisimplePart_left_of_commute` and
-  `TauCeti.HopfAlgebra.Point.commute_unipotentPart_left_of_commute`: each Jordan factor commutes
-  with every point commuting with the original point.
-* `TauCeti.HopfAlgebra.Point.commute_semisimplePart_semisimplePart_of_commute`: semisimple parts
-  of commuting points commute.
-* `TauCeti.HopfAlgebra.Point.commute_semisimplePart_unipotentPart_of_commute` and
-  `TauCeti.HopfAlgebra.Point.commute_unipotentPart_semisimplePart_of_commute`: the two
+* {forward}`TauCeti.HopfAlgebra.Point.commute_semisimplePart_left_of_commute` and
+  {forward}`TauCeti.HopfAlgebra.Point.commute_unipotentPart_left_of_commute`: each Jordan factor
+  commutes with every point commuting with the original point.
+* {forward}`TauCeti.HopfAlgebra.Point.commute_semisimplePart_semisimplePart_of_commute`: semisimple
+  parts of commuting points commute.
+* {forward}`TauCeti.HopfAlgebra.Point.commute_semisimplePart_unipotentPart_of_commute` and
+  {forward}`TauCeti.HopfAlgebra.Point.commute_unipotentPart_semisimplePart_of_commute`: the two
   cross-commutation statements.
-* `TauCeti.HopfAlgebra.Point.commute_unipotentPart_unipotentPart_of_commute`: unipotent parts of
-  commuting points commute.
-* `TauCeti.HopfAlgebra.Point.jordanDecomposition_mul_of_commute`: the ordered decomposition of a
-  commuting product is the componentwise product.
-* `TauCeti.HopfAlgebra.Point.semisimplePart_mul_of_commute` and
-  `TauCeti.HopfAlgebra.Point.unipotentPart_mul_of_commute`: the two factor formulas.
+* {forward}`TauCeti.HopfAlgebra.Point.commute_unipotentPart_unipotentPart_of_commute`: unipotent
+  parts of commuting points commute.
+* {forward}`TauCeti.HopfAlgebra.Point.jordanDecomposition_mul_of_commute`: the ordered decomposition
+  of a commuting product is the componentwise product.
+* {forward}`TauCeti.HopfAlgebra.Point.semisimplePart_mul_of_commute` and
+  {forward}`TauCeti.HopfAlgebra.Point.unipotentPart_mul_of_commute`: the two factor formulas.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section

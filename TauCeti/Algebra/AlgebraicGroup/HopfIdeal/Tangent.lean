@@ -14,49 +14,52 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Map
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Equalizer
 import TauCeti.RingTheory.Derivation.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of a closed affine subgroup
 
-A Hopf ideal `I` in a commutative Hopf algebra `H` presents the closed affine subgroup
-`Spec (H ⧸ I) ↪ Spec H`. The differential of this inclusion is contravariantly induced by the
-quotient bialgebra morphism `H → H ⧸ I`. This file identifies that differential as an injective
-Lie algebra morphism and characterizes its image: it consists exactly of the counit-valued
-derivations of `H` which vanish on `I`.
+A Hopf ideal $`I` in a commutative Hopf algebra $`H` presents the closed affine subgroup
+$`\operatorname{Spec} (H / I) \hookrightarrow \operatorname{Spec} H`. The differential of this
+inclusion is contravariantly induced by the quotient bialgebra morphism $`H \to H / I`. This file
+identifies that differential as an injective Lie algebra morphism and characterizes its image: it
+consists exactly of the counit-valued derivations of $`H` which vanish on $`I`.
 
 Thus the Lie algebra of the closed subgroup is canonically a Lie subalgebra of the Lie algebra of
 the ambient group.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.quotientLieHom`: the coefficient-linear differential of the closed-subgroup
-  inclusion.
-* `TauCeti.HopfIdeal.lieSubalgebra`: its image in the ambient Lie algebra.
-* `TauCeti.HopfIdeal.mem_lieSubalgebra_iff`,
-  `TauCeti.HopfIdeal.mem_lieSubalgebra_iff_of_toIdeal_eq_span`: membership means vanishing on the
-  Hopf ideal, or just on a chosen set of ideal generators.
-* `TauCeti.HopfIdeal.lieSubalgebra_antitone`: a smaller closed subgroup has a smaller Lie
+* {forward}`TauCeti.HopfIdeal.quotientLieHom`: the coefficient-linear differential of the
+  closed-subgroup inclusion.
+* {forward}`TauCeti.HopfIdeal.lieSubalgebra`: its image in the ambient Lie algebra.
+* {forward}`TauCeti.HopfIdeal.mem_lieSubalgebra_iff`,
+  {forward}`TauCeti.HopfIdeal.mem_lieSubalgebra_iff_of_toIdeal_eq_span`: membership means vanishing
+  on the Hopf ideal, or just on a chosen set of ideal generators.
+* {forward}`TauCeti.HopfIdeal.lieSubalgebra_antitone`: a smaller closed subgroup has a smaller Lie
   algebra.
-* `TauCeti.HopfIdeal.mapValueLinear_mem_lieSubalgebra`: changing coefficients along a linear map
-  preserves the tangent Lie algebra.
-* `TauCeti.HopfIdeal.mem_lieSubalgebra_sup_iff`: a derivation lies in the tangent Lie algebra
-  of an intersection of closed subgroups exactly when it lies in both tangent Lie algebras.
-* `TauCeti.HopfIdeal.mem_lieSubalgebra_equalizer_iff`: the Lie algebra of an equalizer is the
-  equalizer of the differentials.
-* `TauCeti.HopfIdeal.quotientLieEquiv`: the closed subgroup's Lie algebra is Lie-equivalent to
-  that image.
-* `TauCeti.HopfIdeal.lieSubalgebra_map`: tangent Lie algebras commute with inverse images of
-  closed subgroups under arbitrary group homomorphisms.
-* `TauCeti.HopfIdeal.derivationComp_mem_lieSubalgebra_comapOfSurjective_iff`: along a closed
-  immersion, the differential identifies the tangent Lie algebra of a closed subgroup with that of
-  its image.
+* {forward}`TauCeti.HopfIdeal.mapValueLinear_mem_lieSubalgebra`: changing coefficients along a
+  linear map preserves the tangent Lie algebra.
+* {forward}`TauCeti.HopfIdeal.mem_lieSubalgebra_sup_iff`: a derivation lies in the tangent Lie
+  algebra of an intersection of closed subgroups exactly when it lies in both tangent Lie algebras.
+* {forward}`TauCeti.HopfIdeal.mem_lieSubalgebra_equalizer_iff`: the Lie algebra of an equalizer is
+  the equalizer of the differentials.
+* {forward}`TauCeti.HopfIdeal.quotientLieEquiv`: the closed subgroup's Lie algebra is Lie-equivalent
+  to that image.
+* {forward}`TauCeti.HopfIdeal.lieSubalgebra_map`: tangent Lie algebras commute with inverse images
+  of closed subgroups under arbitrary group homomorphisms.
+* {forward}`TauCeti.HopfIdeal.derivationComp_mem_lieSubalgebra_comapOfSurjective_iff`: along a
+  closed immersion, the differential identifies the tangent Lie algebra of a closed subgroup with
+  that of its image.
 
 ## References
 
-This is the affine coordinate-ring description in J. S. Milne, *Algebraic Groups* (2017),
-§10.a: the tangent space of a closed subgroup is the subspace of tangent derivations annihilating
-its defining ideal. The Lie bracket and differential use Tau Ceti's convolution-derivation API;
-the quotient Hopf algebra itself is Mathlib's `Bialgebra.Quotient` construction.
+This is the affine coordinate-ring description in J. S. Milne, _Algebraic Groups_ (2017), §10.a: the
+tangent space of a closed subgroup is the subspace of tangent derivations annihilating its defining
+ideal. The Lie bracket and differential use Tau Ceti's convolution-derivation API; the quotient Hopf
+algebra itself is Mathlib's {module}`Mathlib.RingTheory.Bialgebra.Quotient` construction.
 -/
 
 public section
@@ -73,10 +76,10 @@ variable {R : Type u} {H : Type v} {B : Type w}
 variable [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable [CommRing B] [Algebra R B]
 
-/-- The differential of the closed-subgroup inclusion presented by a Hopf ideal `I`.
+/-- The differential of the closed-subgroup inclusion presented by a Hopf ideal {lean}`I`.
 
 On coordinate rings the inclusion is represented by the quotient bialgebra morphism
-`H → H ⧸ I`; the differential therefore sends a derivation of the quotient to its
+$`H \to H / I`; the differential therefore sends a derivation of the quotient to its
 precomposition with the quotient map. -/
 noncomputable def quotientLieHom (I : HopfIdeal R H) :
     Derivation R (H ⧸ I.toIdeal)
@@ -140,7 +143,7 @@ theorem quotientLieHom_injective (I : HopfIdeal R H) :
 /-- The Lie subalgebra of the ambient tangent Lie algebra cut out by a Hopf ideal.
 
 It is defined intrinsically as the range of the closed-subgroup differential; membership is
-characterized without reference to this range by `mem_lieSubalgebra_iff`. -/
+characterized without reference to this range by {forward}`mem_lieSubalgebra_iff`. -/
 noncomputable def lieSubalgebra (I : HopfIdeal R H) :
     LieSubalgebra B (Derivation R H (Bialgebra.CounitAlgebra R H B)) :=
   (quotientLieHom (B := B) I).range
@@ -149,7 +152,7 @@ noncomputable def lieSubalgebra (I : HopfIdeal R H) :
 theorem lieSubalgebra_eq_range (I : HopfIdeal R H) :
     I.lieSubalgebra (B := B) = (I.quotientLieHom (B := B)).range := (rfl)
 
-/-- The `R`-linear identification between the two copies of the coefficient ring used by the
+/-- The {lean}`R`-linear identification between the two copies of the coefficient ring used by the
 ambient Hopf algebra and its quotient. -/
 private noncomputable def coefficientLinearEquiv (I : HopfIdeal R H) :
     Bialgebra.CounitAlgebra R H B ≃ₗ[R]
@@ -199,11 +202,11 @@ private lemma coefficientLinearEquiv_smul (I : HopfIdeal R H) (x : H)
       rw [Bialgebra.CounitAlgebra.algEquivSelf_apply R (H ⧸ I.toIdeal) B
         (algebraMap R B (counit (R := R) (Ideal.Quotient.mkₐ R I.toIdeal x)))]
 
-/-- A derivation which vanishes on `I` descends to the quotient `H ⧸ I`.
+/-- A derivation which vanishes on {lean}`I` descends to the quotient $`H / I`.
 
-This is the linear quotient universal property together with the Leibniz rule on representatives.
-It is an implementation of the reverse implication in `mem_lieSubalgebra_iff`; the canonical
-public inverse is packaged by `quotientLieEquiv`. -/
+This is the linear quotient universal property together with the Leibniz rule on representatives. It
+is an implementation of the reverse implication in {forward}`mem_lieSubalgebra_iff`; the canonical
+public inverse is packaged by {forward}`quotientLieEquiv`. -/
 private noncomputable def descendDerivation (I : HopfIdeal R H)
     (d : Derivation R H (Bialgebra.CounitAlgebra R H B))
     (hd : ∀ x ∈ I.toIdeal, d x = 0) :
@@ -238,7 +241,7 @@ private lemma descendDerivation_mk (I : HopfIdeal R H)
     Bialgebra.CounitAlgebra.algEquivSelf R H B (d x)
   exact coefficientLinearEquiv_apply I (d x)
 
-/-- A tangent derivation belongs to the Lie algebra of the closed subgroup defined by `I`
+/-- A tangent derivation belongs to the Lie algebra of the closed subgroup defined by {lean}`I`
 exactly when it vanishes on the defining Hopf ideal. -/
 @[simp]
 theorem mem_lieSubalgebra_iff (I : HopfIdeal R H)
@@ -260,9 +263,9 @@ theorem mem_lieSubalgebra_iff (I : HopfIdeal R H)
     exact (descendDerivation_mk I d hd x).trans
       (Bialgebra.CounitAlgebra.algEquivSelf_apply R H B (d x))
 
-/-- Changing coefficients along a linear map preserves the tangent Lie algebra of a closed
-subgroup. For instance a `ℚ`-linear form `ℝ → ℚ` turns a real tangent vector of a closed subgroup
-over `ℚ` into a rational one. -/
+/-- Changing coefficients along a linear map preserves the tangent Lie algebra of a closed subgroup.
+For instance a $`\mathbb{Q}`-linear form $`\mathbb{R} \to \mathbb{Q}` turns a real tangent vector of
+a closed subgroup over $`\mathbb{Q}` into a rational one. -/
 theorem mapValueLinear_mem_lieSubalgebra (I : HopfIdeal R H)
     {C : Type*} [CommRing C] [Algebra R C] (f : B →ₗ[R] C)
     {d : Derivation R H (Bialgebra.CounitAlgebra R H B)}
@@ -331,8 +334,8 @@ theorem lieSubalgebra_augmentation :
     simp)
   simpa only [map_sub, d.map_algebraMap, sub_zero, _root_.zero_apply] using hx
 
-/-- The tangent Lie algebra is antitone in the defining Hopf ideal: if `I ≤ J`, then the closed
-subgroup cut out by `J` is contained in the one cut out by `I`, and so is its Lie algebra. -/
+/-- The tangent Lie algebra is antitone in the defining Hopf ideal: if $`I \le J`, then the closed
+subgroup cut out by $`J` is contained in the one cut out by $`I`, and so is its Lie algebra. -/
 theorem lieSubalgebra_antitone :
     Antitone fun I : HopfIdeal R H ↦ I.lieSubalgebra (B := B) := by
   intro I J hIJ d hd
@@ -354,8 +357,8 @@ theorem mem_lieSubalgebra_sup_iff (I J : HopfIdeal R H)
     obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp hx
     rw [map_add, hI y hy, hJ z hz, add_zero]
 
-/-- When a Hopf ideal is generated by `S`, membership in its tangent Lie subalgebra is equivalent
-to vanishing of the derivation on the generators in `S`. -/
+/-- When a Hopf ideal is generated by {lean}`S`, membership in its tangent Lie subalgebra is
+equivalent to vanishing of the derivation on the generators in {lean}`S`. -/
 theorem mem_lieSubalgebra_iff_of_toIdeal_eq_span (I : HopfIdeal R H) {S : Set H}
     (hI : I.toIdeal = Ideal.span S)
     (d : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
@@ -379,7 +382,7 @@ theorem mem_lieSubalgebra_iff_of_toIdeal_eq_span (I : HopfIdeal R H) {S : Set H}
 
 /-- The Lie algebra of the equalizer of two group homomorphisms is the equalizer of their
 differentials. This holds over any commutative base ring and with arbitrary coefficients.
-Use this as an explicit rewrite: the general `mem_lieSubalgebra_iff` already simplifies
+Use this as an explicit rewrite: the general {name}`mem_lieSubalgebra_iff` already simplifies
 membership in the tangent Lie algebra of any closed subgroup. -/
 theorem mem_lieSubalgebra_equalizer_iff {K : Type*} [CommRing K] [HopfAlgebra R K]
     (f g : K →ₐc[R] H) (d : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
@@ -417,9 +420,9 @@ theorem lieSubalgebra_map {K : Type*} [CommRing K] [HopfAlgebra R K]
   simp only [Set.forall_mem_image, derivationComp_apply]
   exact ⟨fun h x hx ↦ h hx, fun h x hx ↦ h x hx⟩
 
-/-- Along a closed immersion given by a surjective coordinate morphism `f`, precomposition with `f`
-identifies the tangent Lie algebra of a closed subgroup with that of its image (the subgroup cut
-out by `J.comapOfSurjective f`). -/
+/-- Along a closed immersion given by a surjective coordinate morphism {lean}`f`, precomposition
+with {lean}`f` identifies the tangent Lie algebra of a closed subgroup with that of its image (the
+subgroup cut out by {lean}`J.comapOfSurjective f`). -/
 theorem derivationComp_mem_lieSubalgebra_comapOfSurjective_iff {K : Type*} [CommRing K]
     [HopfAlgebra R K] (J : HopfIdeal R K) (f : H →ₐc[R] K) (hf : Function.Surjective f)
     (d : Derivation R K (Bialgebra.CounitAlgebra R K B)) :

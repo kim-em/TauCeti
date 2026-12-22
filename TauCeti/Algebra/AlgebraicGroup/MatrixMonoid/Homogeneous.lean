@@ -10,23 +10,27 @@ public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Structure
 public import TauCeti.RingTheory.MvPolynomial.Finrank
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
 
+set_option doc.verso true
+
 /-!
 # Homogeneous matrix-coordinate coalgebras
 
 Matrix multiplication is linear in each of its two factors. Consequently comultiplication
-carries a homogeneous polynomial of degree `d` to the tensor square of the degree-`d`
+carries a homogeneous polynomial of degree $`d` to the tensor square of the degree-$`d`
 polynomials. These finite free coalgebras are the coefficient coalgebras for homogeneous
 polynomial representations of the matrix monoid and the general linear group.
 
-The ambient bialgebra is `MatrixMonoid.coordinateBialgebra`, with matrix-multiplication
-comultiplication, rather than the group-like bialgebra on the underlying monoid algebra.
-The underlying modules and their monomial bases come from `homogeneousSubmodule` and
-`TauCeti.homogeneousMonomialBasis`. The construction works over arbitrary commutative rings,
+The ambient bialgebra is
+{name (full := TauCeti.MatrixMonoid.coordinateBialgebra)}`MatrixMonoid.coordinateBialgebra`, with
+matrix-multiplication comultiplication, rather than the group-like bialgebra on the underlying
+monoid algebra. The underlying modules and their monomial bases come from
+{name (full := MvPolynomial.homogeneousSubmodule)}`homogeneousSubmodule` and
+{name}`TauCeti.homogeneousMonomialBasis`. The construction works over arbitrary commutative rings,
 including an empty index type and degree zero.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, §1, the coalgebras `A(n, d)`.
+* J. A. Green, _Polynomial Representations of GLₙ_, §1, the coalgebras $`A(n, d)`.
 -/
 
 public section
@@ -88,7 +92,7 @@ section Ring
 
 variable (R : Type*) [CommRing R] (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- The subcoalgebra of homogeneous degree-`d` matrix coordinates. -/
+/-- The subcoalgebra of homogeneous degree-{lean}`d` matrix coordinates. -/
 noncomputable def homogeneousSubcoalgebra (d : ℕ) :
     Subcoalgebra R (coordinateBialgebra R ι) :=
   Subcoalgebra.ofSubmodule
@@ -194,7 +198,7 @@ theorem coe_homogeneousEntry (i j : ι) :
 /-- Degree-one matrix coordinates have the usual matrix-coalgebra comultiplication.
 
 Use this as an explicit rewrite: the generic subcoalgebra simp rule first expresses
-comultiplication as `Subcoalgebra.comulLinearMap`. -/
+comultiplication as {name}`Subcoalgebra.comulLinearMap`. -/
 theorem comul_homogeneousEntry (i j : ι) :
     Coalgebra.comul (R := R) (homogeneousEntry R ι i j) =
       ∑ k, homogeneousEntry R ι i k ⊗ₜ[R] homogeneousEntry R ι k j := by
@@ -206,7 +210,7 @@ theorem comul_homogeneousEntry (i j : ι) :
     Subtype.val_injective Subtype.val_injective
   simp
 
-/-- The rank of the degree-`d` matrix-coordinate coalgebra. -/
+/-- The rank of the degree-{lean}`d` matrix-coordinate coalgebra. -/
 @[simp]
 theorem finrank_homogeneousSubcoalgebra [StrongRankCondition R] (d : ℕ) :
     Module.finrank R (homogeneousSubcoalgebra R ι d).toSubmodule =

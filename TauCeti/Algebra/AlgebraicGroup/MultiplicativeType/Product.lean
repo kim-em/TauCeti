@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.Product
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Product
 
+set_option doc.verso true
+
 /-!
 # Products of groups of multiplicative type
 

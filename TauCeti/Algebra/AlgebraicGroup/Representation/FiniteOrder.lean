@@ -8,19 +8,21 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Semisimple
 import TauCeti.LinearAlgebra.End.FiniteOrder
 
+set_option doc.verso true
+
 /-!
 # Finite-order points of affine groups
 
 A point annihilated by a power prime to the characteristic of its value field is semisimple:
-each of its actions is annihilated by the separable polynomial `X ^ n - 1`.
+each of its actions is annihilated by the separable polynomial $`X^n - 1`.
 Consequently a unipotent point of such order is the identity. In characteristic zero this
 excludes every nonidentity torsion unipotent point, and applies in particular to the image of
 a unipotent point in a finite constant quotient.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
-* The operator criterion is `Module.End.isSemisimple_of_pow_eq_one`.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
+* The operator criterion is {name}`Module.End.isSemisimple_of_pow_eq_one`.
 -/
 
 public section
@@ -33,7 +35,7 @@ variable {k : Type u} {H : Type v} {K : Type w}
 variable [CommSemiring k] [Semiring H] [_root_.HopfAlgebra k H]
 variable [Field K] [Algebra k K]
 
-/-- A point whose `n`-th power is the identity is semisimple if `n` is nonzero in its
+/-- A point whose {lean}`n`-th power is the identity is semisimple if {lean}`n` is nonzero in its
 value field. Neither finite type nor reducedness is needed. -/
 theorem isSemisimplePoint_of_pow_eq_one {g : WithConv (H →ₐ[k] K)} {n : ℕ}
     (hn : (n : K) ≠ 0) (hg : g ^ n = 1) : IsSemisimplePoint g := by
@@ -58,8 +60,8 @@ universe u
 variable {k H K : Type u} [Field k] [CommRing H] [_root_.HopfAlgebra k H]
 variable [Field K] [Algebra k K]
 
-/-- A unipotent point whose `n`-th power is the identity is trivial when `n` is nonzero in
-the value field. -/
+/-- A unipotent point whose {lean}`n`-th power is the identity is trivial when {lean}`n` is nonzero
+in the value field. -/
 theorem eq_one_of_pow_eq_one
     {g : WithConv (H →ₐ[k] K)} (hg : IsUnipotentPoint g)
     {n : ℕ} (hn : (n : K) ≠ 0) (hpow : g ^ n = 1) : g = 1 :=

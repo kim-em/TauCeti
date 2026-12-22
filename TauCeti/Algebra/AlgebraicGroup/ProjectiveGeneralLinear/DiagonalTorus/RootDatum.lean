@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.RootSubgroup.Torus
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.RootDatum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint type-A datum on the projective diagonal torus
 
-The normalized diagonal torus of `PGL_{r+1}` has character lattice
-`ULift (Fin r) →₀ ℤ` and dual cocharacter lattice `ULift (Fin r) → ℤ`.
-Its root indexed by `(a,b)` is `ε_a - ε_b`, with `ε_r = 0`. Its coroot
-is the class of `e_a - e_b` modulo scalar cocharacters, represented by
-subtracting its last coordinate. These vectors form a reduced root datum,
-and the roots generate the entire character lattice.
+The normalized diagonal torus of $`\operatorname{PGL}_{r+1}` has character lattice
+{forward_lean}`ULift (Fin r) →₀ ℤ` and dual cocharacter lattice {forward_lean}`ULift (Fin r) → ℤ`.
+Its root indexed by $`(a,b)` is $`\varepsilon_a - \varepsilon_b`, with $`\varepsilon_r = 0`. Its
+coroot is the class of $`e_a - e_b` modulo scalar cocharacters, represented by subtracting its last
+coordinate. These vectors form a reduced root datum, and the roots generate the entire character
+lattice.
 
 The construction projects the roots and coroots of
-`TauCeti.SplitTorus.coordinateRootDatum`, reusing its reflection identities.
+{name}`TauCeti.SplitTorus.coordinateRootDatum`, reusing its reflection identities.
 The root characters are identified with the characters in the conjugation
 formula for the elementary projective root subgroups. Identification with all
 nonzero weights of the adjoint representation is a further assertion.
@@ -27,9 +30,9 @@ nonzero weights of the adjoint representation is a further assertion.
 ## References
 
 * The API layout and root-character identification follow
-  `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.RootDatum`.
-* J. S. Milne, *Algebraic Groups* (2017), §21.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §§26–27.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.RootDatum`.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §§26–27.
 -/
 
 public section
@@ -98,7 +101,7 @@ private lemma projected_coroot_injective : Function.Injective
   apply ((coordinateRootDatum (Fin (r + 1))).pairing_two_two_iff p q).mp
   exact ⟨ht.symm, (coordinateRootDatum_pairing_comm q p).trans ht.symm⟩
 
-/-- The reduced adjoint type-`A_r` datum on the character and cocharacter lattices of
+/-- The reduced adjoint type-$`A_r` datum on the character and cocharacter lattices of
 the normalized projective diagonal torus, indexed by distinct matrix indices. -/
 def diagonalRootDatum (r : ℕ) :
     RootDatum (CoordinateRootIndex (Fin (r + 1)))
@@ -175,7 +178,8 @@ instance isReduced_diagonalRootDatum (r : ℕ) : (diagonalRootDatum.{u} r).IsRed
   simp only [diagonalRootDatum_pairing_apply, eq_comm]
   ring
 
-/-- The root `ε_i - ε_r` is the corresponding basis character in normalized coordinates. -/
+/-- The root $`\varepsilon_i - \varepsilon_r` is the corresponding basis character in normalized
+coordinates. -/
 theorem diagonalRootDatum_root_castSucc_last (i : ULift.{u} (Fin r)) :
     (diagonalRootDatum.{u} r).root
         ⟨(i.down.castSucc, Fin.last r), (Fin.castSucc_lt_last i.down).ne⟩ =

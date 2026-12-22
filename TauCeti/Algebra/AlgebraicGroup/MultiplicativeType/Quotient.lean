@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.QuotientGroup
 
+set_option doc.verso true
+
 /-!
 # Quotients of groups of multiplicative type
 

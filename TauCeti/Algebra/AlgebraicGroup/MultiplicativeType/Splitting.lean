@@ -12,6 +12,8 @@ public import TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.Reconstruction
 public import Mathlib.FieldTheory.Galois.GaloisClosure
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Finite Galois splitting fields for groups of multiplicative type
 
@@ -24,7 +26,7 @@ of its characters over this splitting field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.
 -/
 
 public section

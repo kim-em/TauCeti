@@ -8,26 +8,34 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.Basic
 import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Differential of the central isogeny `SLₙ → PGLₙ` on `sl₂`
+# Differential of the central isogeny $`\operatorname{SL}_n \to \operatorname{PGL}_n` on $`sl_2`
 
-This file records the effect of the differential of `SL₂ ⟶ PGL₂`
-(`TauCeti.SpecialLinear.conjugationMap 2 R`) on the standard `sl₂` triple in `Lie(SL₂)`.
-When `2 ≠ 0` in the base ring, the Cartan element `E₀₀ - E₁₁` maps non-trivially into
-`Lie(PGL₂)`, so the standard `sl₂` triple pushes forward to an `sl₂` triple in `Lie(PGL₂)`
-(`TauCeti.SpecialLinear.isSl2Triple_derivationCompLieHom_conjugationMap`).
+This file records the effect of the differential of
+$`\operatorname{SL}_2 \longrightarrow \operatorname{PGL}_2`
+({name}`TauCeti.SpecialLinear.conjugationMap` applied to $`2` and $`R`) on the standard $`sl_2`
+triple in $`\operatorname{Lie}(\operatorname{SL}_2)`. When $`2 \ne 0` in the base ring, the Cartan
+element $`E_{00} - E_{11}` maps non-trivially into $`\operatorname{Lie}(\operatorname{PGL}_2)`, so
+the standard $`sl_2` triple pushes forward to an $`sl_2` triple in
+$`\operatorname{Lie}(\operatorname{PGL}_2)`
+({forward}`TauCeti.SpecialLinear.isSl2Triple_derivationCompLieHom_conjugationMap`).
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.derivationCompLieHom_conjugationMap_two_ne_zero`: the differential of
-  `SL₂ ⟶ PGL₂` does not annihilate `E₀₀ - E₁₁` when `2 ≠ 0`.
-* `TauCeti.SpecialLinear.isSl2Triple_derivationCompLieHom_conjugationMap`: the standard `sl₂`
-  triple in `Lie(PGL₂)`, pushed forward along `SL₂ ⟶ PGL₂`.
+* {forward}`TauCeti.SpecialLinear.derivationCompLieHom_conjugationMap_two_ne_zero`: the differential
+  of $`\operatorname{SL}_2 \longrightarrow \operatorname{PGL}_2` does not annihilate
+  $`E_{00} - E_{11}` when $`2 \ne 0`.
+* {forward}`TauCeti.SpecialLinear.isSl2Triple_derivationCompLieHom_conjugationMap`: the standard
+  $`sl_2` triple in $`\operatorname{Lie}(\operatorname{PGL}_2)`, pushed forward along
+  $`\operatorname{SL}_2 \longrightarrow \operatorname{PGL}_2`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 21.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 21.
 -/
 
 public section
@@ -40,8 +48,8 @@ universe u
 
 variable (R : Type u) [CommRing R] [NeZero (2 : R)]
 
-/-- The differential of `SL₂ ⟶ PGL₂` does not annihilate the standard Cartan element
-`E₀₀ - E₁₁` when `2 ≠ 0` in `R`. -/
+/-- The differential of $`\operatorname{SL}_2 \longrightarrow \operatorname{PGL}_2` does not
+annihilate the standard Cartan element $`E_{00} - E_{11}` when $`2 \ne 0` in {lean}`R`. -/
 theorem derivationCompLieHom_conjugationMap_two_ne_zero :
     derivationCompLieHom (B := R) (conjugationMap 2 R).hom ((tangentLieEquivSl (R := R)
       (B := R) 2).symm (LieAlgebra.SpecialLinear.singleSubSingle 0 1 1)) ≠ 0 := by
@@ -62,7 +70,8 @@ theorem derivationCompLieHom_conjugationMap_two_ne_zero :
       congr_fun (congr_fun (LinearMap.congr_fun hd (Matrix.single (0 : Fin 2) 1 (1 : R))) 0) 1
   exact NeZero.ne (2 : R) heval
 
-/-- **The standard `sl₂` triple in `Lie(PGL₂)`**, pushed forward along `SL₂ ⟶ PGL₂`. -/
+/-- *The standard $`sl_2` triple in $`\operatorname{Lie}(\operatorname{PGL}_2)`*, pushed forward
+along $`\operatorname{SL}_2 \longrightarrow \operatorname{PGL}_2`. -/
 theorem isSl2Triple_derivationCompLieHom_conjugationMap :
     IsSl2Triple
       (derivationCompLieHom (B := R) (conjugationMap 2 R).hom

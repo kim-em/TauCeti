@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of point representations and comodules
@@ -22,18 +25,18 @@ algebras, including nonreduced ones.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.PointRepresentation.map_coact_of_baseChange_comp_endOfPoint_universal`:
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.map_coact_of_baseChange_comp_endOfPoint_universal`:
   intertwining at the universal point alone already forces colinearity.
-* `TauCeti.HopfAlgebra.PointRepresentation.map_coact_iff_baseChange_comp_endOfPoint`: the
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.map_coact_iff_baseChange_comp_endOfPoint`: the
   fixed-morphism criterion for explicit comodules with carriers in independent universes.
-* `TauCeti.HopfAlgebra.PointRepresentation.map_coact_iff_baseChange_comp_action`: the
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.map_coact_iff_baseChange_comp_action`: the
   fixed-morphism representation--comodule dictionary for arbitrary point representations.
-* `TauCeti.HopfAlgebra.PointRepresentation.map_coact_iff_baseChange_comp_ofComodule_action`: the
-  specialization to point actions induced by explicit comodules.
+* {forward}`TauCeti.HopfAlgebra.PointRepresentation.map_coact_iff_baseChange_comp_ofComodule_action`:
+  the specialization to point actions induced by explicit comodules.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter VIII, §§2, 4, and 6.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter VIII, §§2, 4, and 6.
 -/
 
 public section
@@ -85,8 +88,8 @@ section IndependentCarrierUniverses
 
 variable {W : Type x} [AddCommMonoid W] [Module R W]
 
-/-- **Intertwining at the universal point suffices for colinearity.** A linear map between two
-right comodules is colinear as soon as its scalar extension to `ULift H` intertwines the point
+/-- *Intertwining at the universal point suffices for colinearity.* A linear map between two
+right comodules is colinear as soon as its scalar extension to {lean}`ULift H` intertwines the point
 actions of the universal point; no condition at other value algebras is needed. -/
 theorem map_coact_of_baseChange_comp_endOfPoint_universal
     (rho : Comodule R H V) (sigma : Comodule R H W) (f : V →ₗ[R] W)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.ClassFunction.Finite
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite restriction of class functions to groups of multiplicative type
 

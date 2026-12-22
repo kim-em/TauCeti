@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Conjugation
 public import TauCeti.LinearAlgebra.Matrix.AlgEquiv.Center
 
+set_option doc.verso true
+
 /-!
 # The scheme-theoretic center of the projective general linear group
 
-The center of `PGLₙ = Aut(Mₙ)` is trivial, in every rank and characteristic. We first prove
-that every universally central algebra-valued point is the identity, over an arbitrary
-commutative base ring. Over a field, the represented center is therefore the identity
-subgroup scheme. Testing dual-number-valued points retains the infinitesimal information
+The center of $`\operatorname{PGL}_n = \operatorname{Aut}(M_n)` is trivial, in every rank and
+characteristic. We first prove that every universally central algebra-valued point is the identity,
+over an arbitrary commutative base ring. Over a field, the represented center is therefore the
+identity subgroup scheme. Testing dual-number-valued points retains the infinitesimal information
 that would be lost by checking only points over fields.
 -/
 
@@ -52,8 +54,9 @@ theorem eq_one_of_isCentralPoint (A : CommAlgCat.{max u v} R)
       simpa only [p, MulEquiv.apply_symm_apply] using hc'
   exact (pointsMulEquiv n R A).injective (he.trans (map_one _).symm)
 
-/-- The full scheme-theoretic center of `PGLₙ` over a field is the identity subgroup.
-This also rules out nontrivial infinitesimal central subgroup schemes in positive characteristic. -/
+/-- The full scheme-theoretic center of $`\operatorname{PGL}_n` over a field is the identity
+subgroup. This also rules out nontrivial infinitesimal central subgroup schemes in positive
+characteristic. -/
 theorem centerDefiningIdeal_eq_augmentation (k : Type u) [Field k] :
     CommHopfAlgCat.centerDefiningIdeal (coordinateHopfAlgebra n k) =
       HopfIdeal.augmentation k (coordinateHopfAlgebra n k) := by

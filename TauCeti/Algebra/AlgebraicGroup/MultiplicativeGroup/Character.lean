@@ -7,36 +7,41 @@ module
 
 public import Mathlib.RingTheory.Bialgebra.Convolution
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters as homomorphisms to the multiplicative group
 
-A character of an affine group `G = Spec H` over `R` is a homomorphism `G → 𝔾ₘ`. Contravariantly
-it is a bialgebra map `R[T;T⁻¹] → H`, and such a map is determined by the image of `T`, which is a
-group-like element of `H`. Conversely, in a Hopf algebra every group-like element is invertible,
-so it is the image of `T` under a unique algebra map out of `R[T;T⁻¹]`, and this map respects the
-comultiplication and the counit because `T` is group-like.
+A character of an affine group $`G = \operatorname{Spec} H` over $`R` is a homomorphism
+$`G \to \mathbb{G}_m`. Contravariantly it is a bialgebra map $`R[T;T^{-1}] \to H`, and such a map is
+determined by the image of $`T`, which is a group-like element of $`H`. Conversely, in a Hopf
+algebra every group-like element is invertible, so it is the image of $`T` under a unique algebra
+map out of $`R[T;T^{-1}]`, and this map respects the comultiplication and the counit because $`T` is
+group-like.
 
-This file records the resulting identification of the group `GroupLike R H` of characters with the
-bialgebra maps `R[T;T⁻¹] → H` under the convolution product (`BialgHom.convMul_def`). The
-convolution of two such maps sends `T` to the product of the images of `T`, so the identification
-is multiplicative.
+This file records the resulting identification of the group $`\operatorname{GroupLike}(R, H)` of
+characters with the bialgebra maps $`R[T;T^{-1}] \to H` under the convolution product
+({name}`BialgHom.convMul_def`). The convolution of two such maps sends $`T` to the product of the
+images of $`T`, so the identification is multiplicative.
 
 ## Main declarations
 
-* `TauCeti.MultiplicativeGroup.groupLikeMulEquivBialgHom`: the multiplicative equivalence
-  `GroupLike R H ≃* WithConv (R[T;T⁻¹] →ₐc[R] H)`.
-* `TauCeti.MultiplicativeGroup.groupLikeMulEquivBialgHom_apply_T`: the map attached to `χ` sends
-  `T n` to `χ ^ n`; in particular it sends `T` to `χ`.
-* `TauCeti.MultiplicativeGroup.groupLikeMulEquivBialgHom_symm_apply`: the character attached to a
-  bialgebra map is the image of the coordinate character `T`.
-* `TauCeti.MultiplicativeGroup.groupLikeMulEquivBialgHom_groupLikeT`: the coordinate character of
-  `𝔾ₘ` corresponds to the identity of `R[T;T⁻¹]`.
+* {forward}`TauCeti.MultiplicativeGroup.groupLikeMulEquivBialgHom`: the multiplicative equivalence
+  $`\operatorname{GroupLike}(R, H) \simeq_{*} \operatorname{WithConv}(R[T;T^{-1}] \to_{\mathrm{a}c[R]} H)`.
+* {forward}`TauCeti.MultiplicativeGroup.groupLikeMulEquivBialgHom_apply_T`: the map attached to
+  $`\chi` sends {name (full := LaurentPolynomial.T)}`T` $`n` to $`\chi^n`; in particular it sends
+  $`T` to $`\chi`.
+* {forward}`TauCeti.MultiplicativeGroup.groupLikeMulEquivBialgHom_symm_apply`: the character
+  attached to a bialgebra map is the image of the coordinate character $`T`.
+* {forward}`TauCeti.MultiplicativeGroup.groupLikeMulEquivBialgHom_groupLikeT`: the coordinate
+  character of $`\mathbb{G}_m` corresponds to the identity of $`R[T;T^{-1}]`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.a.
-* J. Arthur, *An introduction to the trace formula*, Clay Math. Proc. 4 (2005), §3, p. 16.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.a.
+* J. Arthur, _An introduction to the trace formula_, Clay Math. Proc. 4 (2005), §3, p. 16.
 -/
 
 public section
@@ -50,7 +55,8 @@ open LaurentPolynomial
 
 variable {R H : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
 
-/-- The algebra map `R[T;T⁻¹] → H` sending `T` to a group-like element `χ` is a bialgebra map. -/
+/-- The algebra map {lean}`R[T;T⁻¹] → H` sending {name}`T` to a group-like element {lean}`χ` is a
+bialgebra map. -/
 private noncomputable def bialgHomOfGroupLike (χ : GroupLike R H) : R[T;T⁻¹] →ₐc[R] H :=
   .ofAlgHom (laurentEval (GroupLike.toUnits R χ))
     (algHom_ext <| by simp [χ.isGroupLikeElem_val.counit_eq_one])
@@ -60,10 +66,10 @@ private theorem bialgHomOfGroupLike_apply_T (χ : GroupLike R H) (n : ℤ) :
     bialgHomOfGroupLike χ (T n) = (χ ^ n).val := by
   simp [bialgHomOfGroupLike, ← map_zpow]
 
-/-- **Characters are bialgebra maps out of `R[T;T⁻¹]`.** The group of group-like elements of a
-commutative Hopf algebra `H` is multiplicatively equivalent to the bialgebra maps
-`R[T;T⁻¹] → H` under convolution; a character `χ` corresponds to the map sending `T` to `χ`
-(`TauCeti.MultiplicativeGroup.groupLikeMulEquivBialgHom_apply_T`). -/
+/-- *Characters are bialgebra maps out of {lean}`R[T;T⁻¹]`.* The group of group-like elements of a
+commutative Hopf algebra {lean}`H` is multiplicatively equivalent to the bialgebra maps
+{lean}`R[T;T⁻¹] → H` under convolution; a character $`\chi` corresponds to the map sending {name}`T`
+to $`\chi` ({forward}`TauCeti.MultiplicativeGroup.groupLikeMulEquivBialgHom_apply_T`). -/
 noncomputable def groupLikeMulEquivBialgHom :
     GroupLike R H ≃* WithConv (R[T;T⁻¹] →ₐc[R] H) where
   toFun χ := toConv (bialgHomOfGroupLike χ)
@@ -77,25 +83,27 @@ noncomputable def groupLikeMulEquivBialgHom :
       (toConv (bialgHomOfGroupLike ψ)))).ofConv (T 1))
     simp [h, AlgHom.convMul_apply, bialgHomOfGroupLike_apply_T]
 
-/-- The bialgebra map attached to a character `χ` sends `T n` to `χ ^ n`. -/
+/-- The bialgebra map attached to a character {lean}`χ` sends
+{name (full := LaurentPolynomial.T)}`T` $`n` to $`\chi^n`. -/
 @[simp]
 theorem groupLikeMulEquivBialgHom_apply_T (χ : GroupLike R H) (n : ℤ) :
     groupLikeMulEquivBialgHom χ (T n) = (χ ^ n).val :=
   bialgHomOfGroupLike_apply_T χ n
 
-/-- The bialgebra map attached to a character `χ` sends `T` to `χ`. -/
+/-- The bialgebra map attached to a character {lean}`χ` sends {name}`T` to {lean}`χ`. -/
 theorem groupLikeMulEquivBialgHom_apply_T_one (χ : GroupLike R H) :
     groupLikeMulEquivBialgHom χ (T 1) = χ.val := by
   simp
 
-/-- The character attached to a bialgebra map `R[T;T⁻¹] → H` is the image of the coordinate
-character `T`. -/
+/-- The character attached to a bialgebra map {lean}`R[T;T⁻¹] → H` is the image of the coordinate
+character {name}`T`. -/
 @[simp]
 theorem groupLikeMulEquivBialgHom_symm_apply (f : WithConv (R[T;T⁻¹] →ₐc[R] H)) :
     groupLikeMulEquivBialgHom.symm f = f.ofConv.mapGroupLike (groupLikeT R) :=
   (rfl)
 
-/-- The coordinate character `T` of `𝔾ₘ` corresponds to the identity map of `R[T;T⁻¹]`. -/
+/-- The coordinate character {name}`T` of $`\mathbb{G}_m` corresponds to the identity map of
+{lean}`R[T;T⁻¹]`. -/
 @[simp]
 theorem groupLikeMulEquivBialgHom_groupLikeT :
     groupLikeMulEquivBialgHom (groupLikeT R) = toConv (BialgHom.id R R[T;T⁻¹]) := by

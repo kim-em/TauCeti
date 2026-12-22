@@ -11,51 +11,56 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Stabilizer
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 import TauCeti.Algebra.AlgebraicGroup.Connected.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie-stable subspaces in characteristic zero
 
-Let `G` be a connected affine group of finite type over an algebraically closed field `k` of
-characteristic zero, and `M` a representation of `G`, that is, a comodule over its coordinate
-Hopf algebra `H`. A subspace `W ≤ M` is a subrepresentation exactly when it is stable under the
-differentiated action of the Lie algebra `Lie(G)` (and likewise over any characteristic-zero field
-when `G` is geometrically connected).
+Let $`G` be a connected affine group of finite type over an algebraically closed field $`k` of
+characteristic zero, and $`M` a representation of $`G`, that is, a comodule over its coordinate Hopf
+algebra $`H`. A subspace $`W \le M` is a subrepresentation exactly when it is stable under the
+differentiated action of the Lie algebra $`\operatorname{Lie}(G)` (and likewise over any
+characteristic-zero field when $`G` is geometrically connected).
 
-One direction holds over any base ring: subcomodules are stable under the differentiated action.
-For the converse, the Lie algebra of the stabilizer `G_W` of `W` consists of the tangent vectors
-preserving `W`, so `Lie(G_W) = Lie(G)`. In characteristic zero both groups are smooth, by
-Cartier's theorem, so `G_W = G` because `G` is connected.
+One direction holds over any base ring: subcomodules are stable under the differentiated action. For
+the converse, the Lie algebra of the stabilizer $`G_W` of $`W` consists of the tangent vectors
+preserving $`W`, so $`\operatorname{Lie}(G_W) = \operatorname{Lie}(G)`. In characteristic zero both
+groups are smooth, by Cartier's theorem, so $`G_W = G` because $`G` is connected.
 
-Both hypotheses are needed. In characteristic `p` the line spanned by `xᵖ` in the regular
-representation of `𝔾ₐ` is killed by `Lie(𝔾ₐ)`, but its coaction `xᵖ ⊗ 1 + 1 ⊗ xᵖ` does not lie
-in it. A nontrivial finite constant group has zero Lie algebra, so every subspace of its regular
-representation is `Lie`-stable.
+Both hypotheses are needed. In characteristic $`p` the line spanned by $`x^p` in the regular
+representation of $`\mathbb{G}_a` is killed by $`\operatorname{Lie}(\mathbb{G}_a)`, but its coaction
+$`x^p \otimes 1 + 1 \otimes x^p` does not lie in it. A nontrivial finite constant group has zero Lie
+algebra, so every subspace of its regular representation is $`\operatorname{Lie}`-stable.
 
-This is the bridge that lets complete reducibility of `Lie(G)`-representations be transported to
-representations of `G` in characteristic zero: a representation of `G` is completely reducible
-exactly when every `Lie(G)`-stable subspace has a `Lie(G)`-stable complement.
+This is the bridge that lets complete reducibility of $`\operatorname{Lie}(G)`-representations be
+transported to representations of $`G` in characteristic zero: a representation of $`G` is
+completely reducible exactly when every $`\operatorname{Lie}(G)`-stable subspace has a
+$`\operatorname{Lie}(G)`-stable complement.
 
 ## Main declarations
 
-* `Submodule.coact_mem_range_of_forall_differential_mem_of_geometricallyConnected`: over any
-  characteristic-zero field, the coaction of a vector of a `Lie(G)`-stable subspace `W` of a
-  representation of a geometrically connected finite-type affine group lies in `W ⊗ H`.
-* `Submodule.exists_subcomodule_iff_forall_differential_mem_of_geometricallyConnected`: over any
-  characteristic-zero field, a subspace of a representation of a geometrically connected
-  finite-type affine group is a subcomodule iff it is `Lie(G)`-stable.
-* `TauCeti.Comodule.isCompletelyReducible_iff_forall_differential_mem_of_geometricallyConnected`:
+* {forward}`Submodule.coact_mem_range_of_forall_differential_mem_of_geometricallyConnected`: over
+  any characteristic-zero field, the coaction of a vector of a $`\operatorname{Lie}(G)`-stable
+  subspace $`W` of a representation of a geometrically connected finite-type affine group lies in
+  $`W \otimes H`.
+* {forward}`Submodule.exists_subcomodule_iff_forall_differential_mem_of_geometricallyConnected`:
+  over any characteristic-zero field, a subspace of a representation of a geometrically connected
+  finite-type affine group is a subcomodule iff it is $`\operatorname{Lie}(G)`-stable.
+* {forward}`TauCeti.Comodule.isCompletelyReducible_iff_forall_differential_mem_of_geometricallyConnected`:
   over any characteristic-zero field, a representation of a geometrically connected finite-type
-  affine group is completely reducible iff its `Lie(G)`-stable subspaces have `Lie(G)`-stable
-  complements.
-* `Submodule.coact_mem_range_of_forall_differential_mem`,
-  `Submodule.exists_subcomodule_iff_forall_differential_mem`, and
-  `TauCeti.Comodule.isCompletelyReducible_iff_forall_differential_mem`: specializations to
+  affine group is completely reducible iff its $`\operatorname{Lie}(G)`-stable subspaces have
+  $`\operatorname{Lie}(G)`-stable complements.
+* {forward}`Submodule.coact_mem_range_of_forall_differential_mem`,
+  {forward}`Submodule.exists_subcomodule_iff_forall_differential_mem`, and
+  {forward}`TauCeti.Comodule.isCompletelyReducible_iff_forall_differential_mem`: specializations to
   connected finite-type affine groups over an algebraically closed field of characteristic zero.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13 (characteristic zero theory).
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13 (characteristic zero theory).
 -/
 
 public section
@@ -71,8 +76,9 @@ section GeometricallyConnected
 variable {k : Type u} [Field k] [CharZero k] {H : _root_.CommHopfAlgCat.{v} k}
   [Algebra.FiniteType k H] {M : Type w} [AddCommGroup M] [Module k M] [Comodule k H M]
 
-/-- Over any field of characteristic zero, the coaction of a vector of a `Lie(G)`-stable subspace of
-a representation of a geometrically connected finite-type affine group lies in `W ⊗ H`. -/
+/-- Over any field of characteristic zero, the coaction of a vector of a
+$`\operatorname{Lie}(G)`-stable subspace of a representation of a geometrically connected
+finite-type affine group lies in $`W \otimes H`. -/
 theorem coact_mem_range_of_forall_differential_mem_of_geometricallyConnected
     (hH : geometricallyConnectedCommHopfAlgProperty k H) (W : Submodule k M)
     (hW : ∀ d : Derivation k H (Bialgebra.CounitAlgebra k H k), ∀ w ∈ W,
@@ -84,7 +90,7 @@ theorem coact_mem_range_of_forall_differential_mem_of_geometricallyConnected
       (eq_top_iff.mpr fun d _ ↦ (mem_lieSubalgebra_stabilizerHopfIdeal_iff W d).mpr (hW d))) w hw
 
 /-- Over any field of characteristic zero, a subspace of a representation of a geometrically
-connected finite-type affine group is a subcomodule iff it is `Lie(G)`-stable. -/
+connected finite-type affine group is a subcomodule iff it is $`\operatorname{Lie}(G)`-stable. -/
 theorem exists_subcomodule_iff_forall_differential_mem_of_geometricallyConnected
     (hH : geometricallyConnectedCommHopfAlgProperty k H) (W : Submodule k M) :
     (∃ N : Subcomodule k H M, N.toSubmodule = W) ↔
@@ -132,8 +138,8 @@ variable {k : Type u} [Field k] [CharZero k] {H : _root_.CommHopfAlgCat.{v} k}
   [Algebra.FiniteType k H] {M : Type w} [AddCommGroup M] [Module k M] [Comodule k H M]
 
 /-- Over any field of characteristic zero, a representation of a geometrically connected finite-type
-affine group is completely reducible iff every `Lie(G)`-stable subspace has a `Lie(G)`-stable
-complement. -/
+affine group is completely reducible iff every $`\operatorname{Lie}(G)`-stable subspace has a
+$`\operatorname{Lie}(G)`-stable complement. -/
 theorem isCompletelyReducible_iff_forall_differential_mem_of_geometricallyConnected
     (hH : geometricallyConnectedCommHopfAlgProperty k H) :
     IsCompletelyReducible k H M ↔

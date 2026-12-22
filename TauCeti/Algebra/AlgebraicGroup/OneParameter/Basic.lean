@@ -9,10 +9,12 @@ public import Mathlib.RingTheory.Bialgebra.Convolution
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 import TauCeti.Algebra.Group.ForwardDiff
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of polynomial one-parameter subgroups
 
-Over a ring without additive torsion (for example a `ℚ`-algebra), a polynomial
+Over a ring without additive torsion (for example a $`\mathbb{Q}`-algebra), a polynomial
 one-parameter submonoid of an affine monoid is determined by its value at parameter one.
 Indeed, its values at positive natural-number parameters are powers of that point, and polynomial
 functions agreeing at these parameters agree identically. The conclusion is equality of
@@ -25,7 +27,7 @@ makes the polynomial identity argument work.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §17.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §17.
 -/
 
 public section

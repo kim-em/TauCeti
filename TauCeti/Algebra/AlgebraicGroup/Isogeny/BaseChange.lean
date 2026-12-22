@@ -10,36 +10,40 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Coordinate
 import TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.BaseChange
 import TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of isogenies in Hopf coordinates
 
-Let `f : H ⟶ K` be a morphism of commutative Hopf algebras over a commutative ring `k`.
-Scalar extension along `k → L` gives a coordinate morphism
-`L ⊗[k] H ⟶ L ⊗[k] K`. This file proves that isogenies and central isogenies remain so after
-this scalar extension.
+Let $`f : H \longrightarrow K` be a morphism of commutative Hopf algebras over a commutative ring
+$`k`. Scalar extension along $`k \to L` gives a coordinate morphism
+$`L \otimes_{k} H \longrightarrow L \otimes_{k} K`. This file proves that isogenies and central
+isogenies remain so after this scalar extension.
 
-The proof keeps the coordinate and scheme models synchronized. Hopf spectrum turns `f`
+The proof keeps the coordinate and scheme models synchronized. Hopf spectrum turns $`f`
 contravariantly into a morphism of affine group schemes; scheme-theoretic pullback preserves
 (central) isogenies, and the natural Hopf-spectrum base-change comparison identifies that
 pullback with the spectrum of the scalar-extended coordinate morphism.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.IsIsogeny.baseChange`: scalar extension preserves isogenies.
-* `TauCeti.CommHopfAlgCat.IsCentralIsogeny.baseChange`: scalar extension preserves central
+* {forward}`TauCeti.CommHopfAlgCat.IsIsogeny.baseChange`: scalar extension preserves isogenies.
+* {forward}`TauCeti.CommHopfAlgCat.IsCentralIsogeny.baseChange`: scalar extension preserves central
   isogenies.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 4 and 16.
-* J. S. Milne, *Algebraic Groups* (2017), Sections 1.f and 18.a.
-* The coordinate proof structure, including its use of `MorphismProperty.overPullbackMap`, is
-  adapted from `TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.BaseChange`.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 4 and 16.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 1.f and 18.a.
+* The coordinate proof structure, including its use of
+  {name (full := CategoryTheory.MorphismProperty.overPullbackMap)}`MorphismProperty.overPullbackMap`,
+  is adapted from {module}`TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.BaseChange`.
 
 This stability is used after passage to an algebraic closure, for instance in
-`TauCeti.Algebra.AlgebraicGroup.Semisimple.Isogeny.Basic` to show that the target of a central
-isogeny from a semisimple group, such as its adjoint quotient, is semisimple.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Semisimple.Isogeny.Basic` to show that the target
+of a central isogeny from a semisimple group, such as its adjoint quotient, is semisimple.
 -/
 
 public section

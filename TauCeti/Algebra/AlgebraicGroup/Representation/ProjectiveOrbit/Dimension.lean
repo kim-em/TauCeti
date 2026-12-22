@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Scheme
 import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of projective orbits
@@ -23,21 +26,21 @@ Thus these orbit dimension statements apply also to disconnected groups.
 
 ## Main declarations
 
-* `TauCeti.Comodule.topologicalKrullDim_projectiveOrbitScheme`: the orbit scheme has the Krull
-  dimension of the orbit.
-* `TauCeti.Comodule.topologicalKrullDim_range_projectiveOrbitMap_ne_top` and
-  `TauCeti.Comodule.exists_topologicalKrullDim_range_projectiveOrbitMap_eq_natCast`: the orbit
-  has finite Krull dimension, a natural number.
-* `TauCeti.Comodule.topologicalKrullDim_range_projectiveOrbitMap_add_one_le_finrank`: the orbit
-  of a line in `M` has Krull dimension at most `dim M - 1`.
-* `TauCeti.Comodule.topologicalKrullDim_closure_range_projectiveOrbitMap`: the orbit of a line
-  has the Krull dimension of its closure.
-* `TauCeti.Comodule.topologicalKrullDim_closure_diff_range_projectiveOrbitMap_lt`: its boundary
-  has strictly smaller Krull dimension.
+* {forward}`TauCeti.Comodule.topologicalKrullDim_projectiveOrbitScheme`: the orbit scheme has the
+  Krull dimension of the orbit.
+* {forward}`TauCeti.Comodule.topologicalKrullDim_range_projectiveOrbitMap_ne_top` and
+  {forward}`TauCeti.Comodule.exists_topologicalKrullDim_range_projectiveOrbitMap_eq_natCast`: the
+  orbit has finite Krull dimension, a natural number.
+* {forward}`TauCeti.Comodule.topologicalKrullDim_range_projectiveOrbitMap_add_one_le_finrank`: the
+  orbit of a line in $`M` has Krull dimension at most $`\dim M - 1`.
+* {forward}`TauCeti.Comodule.topologicalKrullDim_closure_range_projectiveOrbitMap`: the orbit of a
+  line has the Krull dimension of its closure.
+* {forward}`TauCeti.Comodule.topologicalKrullDim_closure_diff_range_projectiveOrbitMap_lt`: its
+  boundary has strictly smaller Krull dimension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
 -/
 
 public section
@@ -63,7 +66,7 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_ne_top
     (SymmetricAlgebra.projToSpec k (Module.Dual k M))) (topologicalKrullDim_subspace_le _ _)
 
 /-- The orbit of a line has the Krull dimension of a natural number: it is finite, and it is not
-`⊥` because the orbit is nonempty. -/
+{lean}`(⊥ : WithBot ℕ∞)` because the orbit is nonempty. -/
 theorem exists_topologicalKrullDim_range_projectiveOrbitMap_eq_natCast
     (m : M) (hm : Module.IsUnimodular k m) :
     ∃ n : ℕ, topologicalKrullDim (Set.range (projectiveOrbitMap (H := H) m hm)) = n := by
@@ -76,8 +79,8 @@ theorem exists_topologicalKrullDim_range_projectiveOrbitMap_eq_natCast
     rintro rfl; exact topologicalKrullDim_range_projectiveOrbitMap_ne_top (H := H) m hm hd.symm)
   exact ⟨n, hd.symm⟩
 
-/-- **Orbits have dimension at most that of the projective space.** The orbit of a line in `M`
-has Krull dimension at most `dim M - 1`. -/
+/-- *Orbits have dimension at most that of the projective space.* The orbit of a line in {lean}`M`
+has Krull dimension at most $`\dim M - 1`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_one_le_finrank
     (m : M) (hm : Module.IsUnimodular k m) :
     topologicalKrullDim (Set.range (projectiveOrbitMap (H := H) m hm)) + 1 ≤
@@ -109,8 +112,8 @@ theorem topologicalKrullDim_closure_range_projectiveOrbitMap
     (SymmetricAlgebra.projToSpec k (Module.Dual k M))
     (isLocallyClosed_range_projectiveOrbitMap m hm)
 
-/-- The boundary `closure O \ O` of the orbit `O` of a line has strictly smaller Krull
-dimension than `O`, including for disconnected groups. -/
+/-- The boundary $`\operatorname{closure}(O) \setminus O` of the orbit $`O` of a line has strictly
+smaller Krull dimension than $`O`, including for disconnected groups. -/
 theorem topologicalKrullDim_closure_diff_range_projectiveOrbitMap_lt
     (m : M) (hm : Module.IsUnimodular k m) :
     topologicalKrullDim ↥(closure (Set.range (projectiveOrbitMap (H := H) m hm)) \

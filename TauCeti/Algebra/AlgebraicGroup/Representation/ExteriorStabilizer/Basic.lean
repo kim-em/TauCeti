@@ -9,27 +9,30 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.SubspaceStabilizer
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.TopSubspace
 public import TauCeti.Algebra.Coalgebra.Comodule.ExteriorAlgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior-line detection of closed subgroups
 
-A finite-dimensional regular subcomodule containing generators of a closed subgroup's
-ideal realizes that subgroup as a subspace stabilizer. Over every commutative value algebra `A`,
-the top-exterior-line criterion in the exterior algebra over `A` of `A ⊗ V`, together with
-compatibility of the exterior point action with scalar extension, turns this into the stabilizer
-of a line in the finite-dimensional exterior-power comodule `⋀ᵈ V`, where `d` is the dimension of
-the defining subspace. This works for nonreduced value algebras and subgroup schemes. The
-existence of a stabilizing line, together with its unique subgroup character, is proved in
-`TauCeti.Algebra.AlgebraicGroup.Representation.ExteriorStabilizer.Character`.
+A finite-dimensional regular subcomodule containing generators of a closed subgroup's ideal realizes
+that subgroup as a subspace stabilizer. Over every commutative value algebra $`A`, the
+top-exterior-line criterion in the exterior algebra over $`A` of $`A \otimes V`, together with
+compatibility of the exterior point action with scalar extension, turns this into the stabilizer of
+a line in the finite-dimensional exterior-power comodule $`\bigwedge^d V`, where $`d` is the
+dimension of the defining subspace. This works for nonreduced value algebras and subgroup schemes.
+The existence of a stabilizing line, together with its unique subgroup character, is proved in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Representation.ExteriorStabilizer.Character`.
 
 ## Main statements
 
-* `TauCeti.Comodule.map_endOfPoint_baseChange_range_exteriorPowerMap_finrank_eq_iff`: a point
-  stabilizes the top exterior line of a subspace exactly when it stabilizes the subspace.
+* {forward}`TauCeti.Comodule.map_endOfPoint_baseChange_range_exteriorPowerMap_finrank_eq_iff`: a
+  point stabilizes the top exterior line of a subspace exactly when it stabilizes the subspace.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 4.27 and Lemma 4.28.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 4.27 and Lemma 4.28.
 -/
 
 public section
@@ -47,9 +50,10 @@ variable {k : Type u} [Field k] {H : Type v} [CommSemiring H] [HopfAlgebra k H]
 attribute [local instance] exteriorPower
 
 /-- Over a field, a point stabilizes the scalar extension of the top exterior line of a subspace
-`W` of a finite-dimensional representation `V` exactly when it stabilizes the scalar extension of
-`W`. The line is the image of `⋀ᵈ W` in the representation `⋀ᵈ V`, where `d = dim W`. This holds
-over every commutative value algebra, including nonreduced ones. -/
+{lean}`W` of a finite-dimensional representation {lean}`V` exactly when it stabilizes the scalar
+extension of {lean}`W`. The line is the image of $`\bigwedge^d W` in the representation
+$`\bigwedge^d V`, where $`d = \dim W`. This holds over every commutative value algebra, including
+nonreduced ones. -/
 theorem map_endOfPoint_baseChange_range_exteriorPowerMap_finrank_eq_iff (W : Submodule k V)
     (A : Type*) [CommRing A] [Algebra k A] (g : WithConv (H →ₐ[k] A)) :
     ((LinearMap.range (_root_.exteriorPower.map (Module.finrank k W) W.subtype)).baseChange A).map

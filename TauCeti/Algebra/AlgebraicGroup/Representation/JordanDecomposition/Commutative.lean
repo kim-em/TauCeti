@@ -19,58 +19,61 @@ import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
 import TauCeti.RingTheory.FiniteType.PointSeparation
 import TauCeti.RingTheory.FiniteType.Tensor.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semisimple-part endomorphism of a commutative affine group
 
-Let `H` be the coordinate Hopf algebra of an affine group over a field `k`. A character of the
-group, that is, a group-like element `c ∈ H`, cannot distinguish a point from its semisimple part:
-`c(g_s) = c(g)`. Indeed `c` is a homomorphism to a diagonalizable group, Jordan decomposition is
-natural, and every point of a diagonalizable group is semisimple.
+Let $`H` be the coordinate Hopf algebra of an affine group over a field $`k`. A character of the
+group, that is, a group-like element $`c \in H`, cannot distinguish a point from its semisimple
+part: $`c(g_s) = c(g)`. Indeed $`c` is a homomorphism to a diagonalizable group, Jordan
+decomposition is natural, and every point of a diagonalizable group is semisimple.
 
-Now let `k` be algebraically closed and let `H` be reduced, of finite type, and cocommutative, so
-that `H` represents a reduced commutative affine group `G`. In each finite-dimensional
+Now let $`k` be algebraically closed and let $`H` be reduced, of finite type, and cocommutative, so
+that $`H` represents a reduced commutative affine group $`G`. In each finite-dimensional
 representation the semisimple parts of the points form a commuting family of semisimple operators.
 Every joint eigenspace of this family is stable under all points, hence a subcomodule, hence
 contains a weight vector; so each joint eigenvalue function is a character. Thus every matrix
-coefficient of `g ↦ g_s` is a linear combination of characters, and in particular is a regular
-function on `G`. Since `H` is reduced, its points separate its elements, and these regular
-functions assemble into a bialgebra endomorphism `σ` of `H` with `g ∘ σ = g_s` for every point
-`g`: the map `g ↦ g_s` is an endomorphism of the affine group `G`.
+coefficient of $`g \mapsto g_s` is a linear combination of characters, and in particular is a
+regular function on $`G`. Since $`H` is reduced, its points separate its elements, and these regular
+functions assemble into a bialgebra endomorphism $`\sigma` of $`H` with $`g \circ \sigma = g_s` for
+every point $`g`: the map $`g \mapsto g_s` is an endomorphism of the affine group $`G`.
 
-The endomorphism `σ` is idempotent and its image is the span of the group-like elements, the
-coordinate ring of the diagonalizable quotient of `G`. On points it fixes exactly the semisimple
+The endomorphism $`\sigma` is idempotent and its image is the span of the group-like elements, the
+coordinate ring of the diagonalizable quotient of $`G`. On points it fixes exactly the semisimple
 points and kills exactly the unipotent points. It is the input for realizing the semisimple and
-unipotent points as closed subgroups `G_s` and `G_u` with `G ≅ G_s × G_u`.
+unipotent points as closed subgroups $`G_s` and $`G_u` with $`G \cong G_s \times G_u`.
 
-Reducedness is what makes points determine the endomorphism: in characteristic `p`, the only point
-of `αₚ` is the identity, so the identity and the trivial endomorphism of its coordinate ring both
-induce `g ↦ g_s`.
+Reducedness is what makes points determine the endomorphism: in characteristic $`p`, the only point
+of $`\alpha_p` is the identity, so the identity and the trivial endomorphism of its coordinate ring
+both induce $`g \mapsto g_s`.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.Point.semisimplePart_apply_of_isGroupLikeElem`: characters take the same
-  value on a point and on its semisimple part.
-* `TauCeti.HopfAlgebra.Point.iSup_iInf_eigenspace_semisimplePart_eq_top`: in a representation of a
-  reduced commutative affine group, the semisimple parts of the points are
+* {forward}`TauCeti.HopfAlgebra.Point.semisimplePart_apply_of_isGroupLikeElem`: characters take the
+  same value on a point and on its semisimple part.
+* {forward}`TauCeti.HopfAlgebra.Point.iSup_iInf_eigenspace_semisimplePart_eq_top`: in a
+  representation of a reduced commutative affine group, the semisimple parts of the points are
   simultaneously diagonalizable with characters as eigenvalues.
-* `TauCeti.HopfAlgebra.Point.exists_mem_groupLikeSetSpan_forall_apply_eq`: every coordinate
+* {forward}`TauCeti.HopfAlgebra.Point.exists_mem_groupLikeSetSpan_forall_apply_eq`: every coordinate
   function evaluated at semisimple parts is a linear combination of characters.
-* `TauCeti.HopfAlgebra.Point.semisimplePartBialgHom`: the semisimple-part endomorphism.
-* `TauCeti.HopfAlgebra.Point.mapDomain_semisimplePartBialgHom` and
-  `TauCeti.HopfAlgebra.Point.eq_semisimplePartBialgHom_iff`: its defining property on points and
-  the resulting characterization.
-* `TauCeti.HopfAlgebra.Point.range_semisimplePartBialgHom` and
-  `TauCeti.HopfAlgebra.Point.semisimplePartBialgHom_comp_self`: it is an idempotent projection
-  onto the span of the group-like elements.
-* `TauCeti.HopfAlgebra.Point.mapDomain_semisimplePartBialgHom_eq_self_iff` and
-  `TauCeti.HopfAlgebra.Point.mapDomain_semisimplePartBialgHom_eq_one_iff`: its fixed points are the
-  semisimple points and its kernel consists of the unipotent points.
+* {forward}`TauCeti.HopfAlgebra.Point.semisimplePartBialgHom`: the semisimple-part endomorphism.
+* {forward}`TauCeti.HopfAlgebra.Point.mapDomain_semisimplePartBialgHom` and
+  {forward}`TauCeti.HopfAlgebra.Point.eq_semisimplePartBialgHom_iff`: its defining property on
+  points and the resulting characterization.
+* {forward}`TauCeti.HopfAlgebra.Point.range_semisimplePartBialgHom` and
+  {forward}`TauCeti.HopfAlgebra.Point.semisimplePartBialgHom_comp_self`: it is an idempotent
+  projection onto the span of the group-like elements.
+* {forward}`TauCeti.HopfAlgebra.Point.mapDomain_semisimplePartBialgHom_eq_self_iff` and
+  {forward}`TauCeti.HopfAlgebra.Point.mapDomain_semisimplePartBialgHom_eq_one_iff`: its fixed points
+  are the semisimple points and its kernel consists of the unipotent points.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §4.7.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.4 and 3.1.
+* A. Borel, _Linear Algebraic Groups_, §4.7.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.4 and 3.1.
 -/
 
 public section
@@ -87,7 +90,7 @@ section Character
 variable (k H K : Type u) [Field k] [CommRing H] [_root_.HopfAlgebra k H]
   [Field K] [Algebra k K] [PerfectField K]
 
-/-- **Characters do not see unipotent parts.** A group-like element of the coordinate Hopf algebra
+/-- *Characters do not see unipotent parts.* A group-like element of the coordinate Hopf algebra
 takes the same value on a point and on its semisimple part. -/
 theorem semisimplePart_apply_of_isGroupLikeElem (g : WithConv (H →ₐ[k] K)) {c : H}
     (hc : IsGroupLikeElem k c) :
@@ -101,8 +104,8 @@ theorem semisimplePart_apply_of_isGroupLikeElem (g : WithConv (H →ₐ[k] K)) {
   simp only [BialgHom.mapDomain_apply, ofConv_toConv, AlgHom.comp_apply] at h'
   simpa [GroupLike.liftGroupLikeBialgHom_single] using h'.symm
 
-/-- The semisimple part of a base-valued point acts on a vector of group-like weight `c` by the
-scalar `g c`. -/
+/-- The semisimple part of a base-valued point acts on a vector of group-like weight {lean}`c` by
+the scalar {lean}`g c`. -/
 theorem basePointsRepresentation_semisimplePart_of_mem_weightSpace
     {M : Type u} [AddCommGroup M] [Module k M] [Comodule k H M] [PerfectField k]
     (g : WithConv (H →ₐ[k] k)) {c : GroupLike k H} {v : M}
@@ -119,8 +122,8 @@ section Commutative
 variable {k H : Type u} [Field k] [IsAlgClosed k] [CommRing H] [_root_.HopfAlgebra k H]
   [Algebra.FiniteType k H] [IsReduced H] [Coalgebra.IsCocomm k H]
 
-/-- The finite-dimensional case of `iSup_iInf_eigenspace_semisimplePart_eq_top`, for a comodule in
-the universe of `k`. -/
+/-- The finite-dimensional case of {forward}`iSup_iInf_eigenspace_semisimplePart_eq_top`, for a
+comodule in the universe of {lean}`k`. -/
 private theorem iSup_iInf_eigenspace_semisimplePart_eq_top_of_finiteDimensional
     (M : Type u) [AddCommGroup M] [Module k M] [Comodule k H M] [FiniteDimensional k M] :
     ⨆ c : GroupLike k H, ⨅ g : WithConv (H →ₐ[k] k),
@@ -170,10 +173,10 @@ private theorem iSup_iInf_eigenspace_semisimplePart_eq_top_of_finiteDimensional
   refine le_trans ?_ (le_iSup _ c)
   simp only [E, hχ, ρ, le_refl]
 
-/-- **Semisimple parts are simultaneously diagonalizable by characters.** In a representation of a
+/-- *Semisimple parts are simultaneously diagonalizable by characters.* In a representation of a
 reduced commutative affine group of finite type over an algebraically closed field, the
 representation is spanned by the joint eigenspaces of the semisimple parts of the points, and on
-each of them the semisimple part of `g` acts by `g c` for a character `c`. -/
+each of them the semisimple part of $`g` acts by $`g(c)` for a character $`c`. -/
 theorem iSup_iInf_eigenspace_semisimplePart_eq_top
     (M : Type*) [AddCommGroup M] [Module k M] [Comodule k H M] :
     ⨆ c : GroupLike k H, ⨅ g : WithConv (H →ₐ[k] k),
@@ -221,9 +224,9 @@ private theorem exists_mem_groupLikeSetSpan_forall_apply_matrixCoefficient
     Module.End.mem_eigenspace_iff.mp ((Submodule.mem_iInf _).mp hx g)]
   simp [mul_comm]
 
-/-- **The semisimple part is a regular function of the point.** For a reduced commutative affine
+/-- *The semisimple part is a regular function of the point.* For a reduced commutative affine
 group of finite type over an algebraically closed field, every coordinate function evaluated on
-semisimple parts, `g ↦ f(g_s)`, is given by an element of the span of the characters. -/
+semisimple parts, $`g \mapsto f(g_s)`, is given by an element of the span of the characters. -/
 theorem exists_mem_groupLikeSetSpan_forall_apply_eq (f : H) :
     ∃ h ∈ Subcoalgebra.groupLikeSetSpan (R := k) (C := H) Set.univ,
       ∀ g : WithConv (H →ₐ[k] k), g.ofConv h = (semisimplePart k H k g).ofConv f := by
@@ -232,7 +235,7 @@ theorem exists_mem_groupLikeSetSpan_forall_apply_eq (f : H) :
       (Coalgebra.counit (R := k) (A := H)) f
 
 omit [Coalgebra.IsCocomm k H] in
-/-- Points valued in the algebraically closed base field separate elements of `H`. -/
+/-- Points valued in the algebraically closed base field separate elements of {lean}`H`. -/
 private theorem eq_of_forall_point_apply_eq {x y : H}
     (h : ∀ g : WithConv (H →ₐ[k] k), g.ofConv x = g.ofConv y) : x = y :=
   eq_of_forall_algHom_apply_eq (K := k) fun f ↦ h (toConv f)
@@ -274,10 +277,10 @@ private theorem toConv_comp_semisimplePartAlgHom (g : WithConv (H →ₐ[k] k)) 
   rw [ofConv_toConv, AlgHom.comp_apply, semisimplePartAlgHom_apply, apply_semisimplePartFun]
 
 variable (k H) in
-/-- **The semisimple-part endomorphism of a commutative affine group.** For a reduced commutative
-affine group of finite type over an algebraically closed field, this is the bialgebra
-endomorphism of the coordinate Hopf algebra representing the group endomorphism `g ↦ g_s`; see
-`mapDomain_semisimplePartBialgHom`. -/
+/-- *The semisimple-part endomorphism of a commutative affine group.* For a reduced commutative
+affine group of finite type over an algebraically closed field, this is the bialgebra endomorphism
+of the coordinate Hopf algebra representing the group endomorphism $`g \mapsto g_s`; see
+{forward}`mapDomain_semisimplePartBialgHom`. -/
 noncomputable def semisimplePartBialgHom : H →ₐc[k] H :=
   BialgHom.ofAlgHom (semisimplePartAlgHom k H)
     (by
@@ -315,7 +318,7 @@ noncomputable def semisimplePartBialgHom : H →ₐc[k] H :=
         rw [semisimplePartAlgHom_apply, ← apply_semisimplePartFun, AlgHom.convMul_apply, ← hφ]
       simpa [Bialgebra.comulAlgHom_apply] using hl.trans hr.symm)
 
-/-- **The semisimple-part endomorphism represents `g ↦ g_s`.** -/
+/-- *The semisimple-part endomorphism represents $`g \mapsto g_s`.* -/
 @[simp]
 theorem apply_semisimplePartBialgHom (g : WithConv (H →ₐ[k] k)) (f : H) :
     g.ofConv (semisimplePartBialgHom k H f) = (semisimplePart k H k g).ofConv f :=
@@ -330,15 +333,15 @@ theorem mapDomain_semisimplePartBialgHom (g : WithConv (H →ₐ[k] k)) :
   rw [BialgHom.mapDomain_apply, ofConv_toConv, AlgHom.comp_apply, BialgHom.coe_toAlgHom,
     apply_semisimplePartBialgHom]
 
-/-- Simp-normal form of `mapDomain_semisimplePartBialgHom`, written after normalization by
-`BialgHom.mapDomain_apply`. -/
+/-- Simp-normal form of {name}`mapDomain_semisimplePartBialgHom`, written after normalization by
+{name}`BialgHom.mapDomain_apply`. -/
 @[simp]
 theorem toConv_comp_semisimplePartBialgHom (g : WithConv (H →ₐ[k] k)) :
     toConv (g.ofConv.comp (semisimplePartBialgHom k H : H →ₐ[k] H)) = semisimplePart k H k g := by
   simpa only [BialgHom.mapDomain_apply] using mapDomain_semisimplePartBialgHom g
 
 /-- The semisimple-part endomorphism is the unique bialgebra endomorphism representing
-`g ↦ g_s`. -/
+$`g \mapsto g_s`. -/
 theorem eq_semisimplePartBialgHom_iff (φ : H →ₐc[k] H) :
     φ = semisimplePartBialgHom k H ↔
       ∀ g : WithConv (H →ₐ[k] k), BialgHom.mapDomain φ g = semisimplePart k H k g := by
@@ -369,7 +372,7 @@ theorem semisimplePartBialgHom_apply_of_mem_groupLikeSetSpan {f : H}
   rintro _ ⟨c, -, rfl⟩
   exact semisimplePartBialgHom_apply_of_isGroupLikeElem (k := k) c.isGroupLikeElem_val
 
-/-- **The semisimple-part endomorphism projects onto the characters.** Its range is the span of
+/-- *The semisimple-part endomorphism projects onto the characters.* Its range is the span of
 the group-like elements, the coordinate ring of the diagonalizable quotient. -/
 theorem range_semisimplePartBialgHom :
     LinearMap.range (semisimplePartBialgHom k H : H →ₗ[k] H) =
@@ -378,7 +381,7 @@ theorem range_semisimplePartBialgHom :
   rintro _ ⟨f, rfl⟩
   exact semisimplePartBialgHom_mem_groupLikeSetSpan f
 
-/-- **The semisimple-part endomorphism is idempotent.** -/
+/-- *The semisimple-part endomorphism is idempotent.* -/
 @[simp]
 theorem semisimplePartBialgHom_comp_self :
     (semisimplePartBialgHom k H).comp (semisimplePartBialgHom k H) =

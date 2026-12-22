@@ -8,28 +8,31 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Faithful.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of faithful comodules
 
-Let `M` be a finite free comodule over a commutative Hopf algebra `H`. After extending both the
-coefficient Hopf algebra and `M` along a morphism of commutative rings, the coordinate morphism of
+Let $`M` be a finite free comodule over a commutative Hopf algebra $`H`. After extending both the
+coefficient Hopf algebra and $`M` along a morphism of commutative rings, the coordinate morphism of
 the extended comodule is the scalar extension of the original coordinate morphism, transported
-through the canonical base-change isomorphism for `O(GLₙ)`.
+through the canonical base-change isomorphism for $`O(\operatorname{GL}_n)`.
 
 Consequently, scalar extension preserves faithful comodules: surjectivity of the coordinate
 morphism survives base change.
 
 ## Main declarations
 
-* `TauCeti.Comodule.coordinateBialgHom_baseChange`: compatibility of the coordinate morphism with
-  scalar extension.
-* `TauCeti.Comodule.IsFaithful.baseChange`: a faithful finite free comodule remains faithful after
-  scalar extension.
+* {forward}`TauCeti.Comodule.coordinateBialgHom_baseChange`: compatibility of the coordinate
+  morphism with scalar extension.
+* {forward}`TauCeti.Comodule.IsFaithful.baseChange`: a faithful finite free comodule remains
+  faithful after scalar extension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Remarks 4.1 and 4.8.
+* J. S. Milne, _Algebraic Groups_ (2017), Remarks 4.1 and 4.8.
 
 This transports the faithful representation used to prove base-change invariance of geometric
 unipotence.
@@ -51,8 +54,8 @@ variable [CommRing H] [HopfAlgebra k H]
 variable [AddCommMonoid M] [Module k M] [Comodule k H M]
 
 /-- The coordinate morphism of a base-changed comodule is the scalar extension of its original
-coordinate morphism, after identifying the scalar extension of `O(GLₙ)` with `O(GLₙ)` over the
-new base. -/
+coordinate morphism, after identifying the scalar extension of $`O(\operatorname{GL}_n)` with
+$`O(\operatorname{GL}_n)` over the new base. -/
 theorem coordinateBialgHom_baseChange {d : ℕ} (b : Basis (Fin d) k M) :
     letI := Comodule.baseChange (R := k) (H := H) (M := M) K
     coordinateBialgHom (H := K ⊗[k] H) (b.baseChange K) =

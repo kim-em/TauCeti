@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Orbit
 public import TauCeti.Algebra.AlgebraicGroup.Parabolic.Projectivity
 
+set_option doc.verso true
+
 /-!
 # Stabilizers of proper homogeneous varieties
 
@@ -23,8 +25,8 @@ a proper homogeneous variety can have a non-smooth stabilizer.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Propositions 7.11 and 7.15, Theorem 17.16.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §§21–23.
+* J. S. Milne, _Algebraic Groups_ (2017), Propositions 7.11 and 7.15, Theorem 17.16.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §§21–23.
 -/
 
 public section

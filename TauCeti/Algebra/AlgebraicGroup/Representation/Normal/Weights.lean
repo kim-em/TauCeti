@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Normal.Finite
 public import TauCeti.RingTheory.FiniteType.FiniteRange
 
+set_option doc.verso true
+
 /-!
 # Connected affine groups preserve normal-subgroup weight spaces
 
@@ -16,15 +18,15 @@ Let a reduced connected affine group of finite type over an algebraically closed
 finite-dimensional comodule. Its rational points preserve every nonzero joint weight space for
 any normal subgroup of the rational point group. The normal subgroup need not be closed.
 
-Normality permutes the finitely many nonzero joint weights. For a weight vector `v`, choose a
-functional taking value one on `v`. Evaluating that functional on `g⁻¹ n g v` realizes the
-conjugated character at `n` as a regular function of `g`. Its finite image and connectedness make
+Normality permutes the finitely many nonzero joint weights. For a weight vector $`v`, choose a
+functional taking value one on $`v`. Evaluating that functional on $`g^{-1} n g v` realizes the
+conjugated character at $`n` as a regular function of $`g`. Its finite image and connectedness make
 it constant. This supplies the weight-space invariance used in the Lie--Kolchin induction.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §10.5.
-* J. E. Humphreys, *Linear Algebraic Groups*, §17.6.
+* A. Borel, _Linear Algebraic Groups_, §10.5.
+* J. E. Humphreys, _Linear Algebraic Groups_, §17.6.
 -/
 
 public section

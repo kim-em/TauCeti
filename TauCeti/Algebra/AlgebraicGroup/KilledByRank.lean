@@ -11,43 +11,57 @@ public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import Mathlib.RingTheory.TensorProduct.Free
 public import TauCeti.Algebra.AlgebraicGroup.BaseChange.Basic
 public import TauCeti.Algebra.HopfAlgebra.TensorShear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite flat commutative Hopf algebras are killed by their rank
 
-Let `H` be a commutative and cocommutative Hopf algebra over a commutative ring `R`, so that
-`Spec H` is a commutative affine group scheme over `R` whose group of `A`-valued points is the
-convolution group `WithConv (H →ₐ[R] A)`. If `H` is finite flat over `R` of constant stalk rank
-`n`, then every point is killed by `n`: `x ^ n = 1` for every commutative `R`-algebra `A` and every
-`x : WithConv (H →ₐ[R] A)`. This includes Deligne's theorem for finite locally free commutative
-group schemes. It is the input which turns a Drinfeld point of exact order `n` into an
-`n`-torsion section, and which makes the factorisation construction of dual isogenies possible.
+Let $`H` be a commutative and cocommutative Hopf algebra over a commutative ring $`R`, so that
+$`\operatorname{Spec} H` is a commutative affine group scheme over $`R` whose group of $`A`-valued
+points is the convolution group
+{lean}`fun (R H A : Type) [CommRing R] [CommRing H] [Algebra R H] [CommRing A] [Algebra R A] =>
+WithConv (H →ₐ[R] A)`. If $`H` is finite flat over $`R` of constant stalk rank $`n`, then every
+point is killed by $`n`: $`x^n = 1` for every commutative $`R`-algebra $`A` and every
+{lean}`fun (R H A : Type) [CommRing R] [CommRing H] [Algebra R H] [CommRing A] [Algebra R A]
+(x : WithConv (H →ₐ[R] A)) => x`. This includes Deligne's theorem for finite locally free
+commutative group schemes. It is the input which turns a Drinfeld point of exact order $`n` into an
+$`n`-torsion section, and which makes the factorisation construction of dual isogenies possible.
 
 ## Main results
 
-* `TauCeti.AlgHom.convPow_finrank_eq_one`: when `H` is free over `R`, every point
-  is killed by `Module.finrank R H`.
-* `TauCeti.AlgHom.convPow_eq_one_of_rankAtStalk`: when `H` is finite flat over `R` and its
-  rank at every prime is `n`, every point is killed by `n`.
+* {forward}`TauCeti.AlgHom.convPow_finrank_eq_one`: when $`H` is free over $`R`, every point
+  is killed by
+  {lean}`fun (R H : Type) [CommRing R] [CommRing H] [Algebra R H] => Module.finrank R H`.
+* {forward}`TauCeti.AlgHom.convPow_eq_one_of_rankAtStalk`: when $`H` is finite flat over $`R` and
+  its rank at every prime is $`n`, every point is killed by $`n`.
 
 ## Implementation notes
 
 The free case is the norm argument of Deligne, as presented by Tate and Oort. The convolution
-algebra of linear maps `H →ₗ[R] B` plays the role of the coordinate ring of the Cartier dual with
-coefficients in `B`. For `B = H` and `B' = H ⊗[R] H`, a basis of `H` over `R` makes the
-convolution algebra of `H →ₗ[R] B'` free of rank `n` over that of `H →ₗ[R] B`, so it has a norm.
-Write `ι₁` and `ι₂` for the two inclusions `H → H ⊗[R] H`. The shear automorphism
-`a ⊗ b ↦ (a ⊗ 1) Δ b` of `H ⊗[R] H` over its left factor preserves norms and sends `ι₂` to
-`Δ = ι₁ * ι₂`, where `ι₁` comes from the identity of `H`. Taking norms gives
-`N(ι₂) = id ^ n * N(ι₂)`, and `ι₂` is a unit, so `id ^ n = 1`. The universal point `id` then
-controls every point. The finite flat case follows by checking the resulting identity of
-elements of `H` after localizing at every maximal ideal of `R`, where finite flat modules are free.
+algebra of linear maps
+{lean}`fun (R H B : Type) [CommRing R] [CommRing H] [Algebra R H] [AddCommMonoid B]
+[Module R B] => H →ₗ[R] B` plays the role of the coordinate ring of the Cartier dual with
+coefficients in $`B`. For $`B = H` and $`B' = H \otimes_{R} H`, a basis of $`H` over $`R` makes
+the convolution algebra of
+{lean}`fun (R H B' : Type) [CommRing R] [CommRing H] [Algebra R H] [AddCommMonoid B']
+[Module R B'] => H →ₗ[R] B'` free of rank $`n` over that of
+{lean}`fun (R H B : Type) [CommRing R] [CommRing H] [Algebra R H] [AddCommMonoid B]
+[Module R B] => H →ₗ[R] B`, so it has a norm.
+Write $`\iota_1` and $`\iota_2` for the two inclusions $`H \to H \otimes_{R} H`. The shear
+automorphism $`a \otimes b \mapsto (a \otimes 1) \Delta b` of $`H \otimes_{R} H` over its left
+factor preserves norms and sends $`\iota_2` to $`\Delta = \iota_1 \cdot \iota_2`, where $`\iota_1`
+comes from the identity of $`H`. Taking norms gives $`N(\iota_2) = id^n \cdot N(\iota_2)`, and
+$`\iota_2` is a unit, so $`id^n = 1`. The universal point {name}`id` then controls every point. The
+finite flat case follows by checking the resulting identity of elements of $`H` after localizing at
+every maximal ideal of $`R`, where finite flat modules are free.
 
 ## References
 
-* J. Tate and F. Oort, *Group schemes of prime order*, Ann. Sci. École Norm. Sup. (4) 3 (1970),
+* J. Tate and F. Oort, _Group schemes of prime order_, Ann. Sci. École Norm. Sup. (4) 3 (1970),
   1–21, §1.
-* J. Tate, *Finite flat group schemes*, in *Modular Forms and Fermat's Last Theorem*, Springer,
+* J. Tate, _Finite flat group schemes_, in _Modular Forms and Fermat's Last Theorem_, Springer,
   1997.
 -/
 
@@ -62,22 +76,23 @@ variable {R H : Type*} [CommRing R] [CommRing H] [_root_.HopfAlgebra R H]
 
 section Free
 
-/-- The convolution algebra of linear maps `H → H ⊗[R] H` as an algebra over the convolution
-algebra of linear maps `H → H`, through the left tensor factor. -/
+/-- The convolution algebra of linear maps $`H \to H \otimes_{R} H` as an algebra over the
+convolution algebra of linear maps $`H \to H`, through the left tensor factor. -/
 private noncomputable abbrev convTensorAlgebra :
     Algebra (WithConv (H →ₗ[R] H)) (WithConv (H →ₗ[R] H ⊗[R] H)) :=
   ((IsScalarTower.toAlgHom R H (H ⊗[R] H)).convPostcomp (C := H)).toRingHom.toAlgebra
 
 attribute [local instance] convTensorAlgebra
 
-/-- The structure map of `convTensorAlgebra` is post-composition with the left inclusion. -/
+/-- The structure map of {name}`convTensorAlgebra` is post-composition with the left inclusion. -/
 private theorem algebraMap_convTensor (f : WithConv (H →ₗ[R] H)) :
     algebraMap (WithConv (H →ₗ[R] H)) (WithConv (H →ₗ[R] H ⊗[R] H)) f =
       (IsScalarTower.toAlgHom R H (H ⊗[R] H)).convPostcomp (C := H) f :=
   rfl
 
-/-- A basis of `H` over `R` gives a basis of the convolution algebra of `H → H ⊗[R] H` over the
-convolution algebra of `H → H`, by taking coordinates in the right tensor factor. -/
+/-- A basis of {lean}`H` over {lean}`R` gives a basis of the convolution algebra of
+$`H \to H \otimes_{R} H` over the convolution algebra of $`H \to H`, by taking coordinates in the
+right tensor factor. -/
 private noncomputable def convTensorBasis {ι : Type*} [Finite ι] (b : Module.Basis ι R H) :
     Module.Basis ι (WithConv (H →ₗ[R] H)) (WithConv (H →ₗ[R] H ⊗[R] H)) :=
   .ofEquivFun
@@ -86,8 +101,9 @@ private noncomputable def convTensorBasis {ι : Type*} [Finite ι] (b : Module.B
         simpa [Algebra.smul_def, algebraMap_convTensor] using
           (Algebra.TensorProduct.basis H b).convCoordEquiv_convPostcomp_mul f φ i }
 
-/-- Post-composition with the shear automorphism `a ⊗ b ↦ (a ⊗ 1) Δ b` of `H ⊗[R] H`, as an
-automorphism of the convolution algebra of `H → H ⊗[R] H` over that of `H → H`. -/
+/-- Post-composition with the shear automorphism $`a \otimes b \mapsto (a \otimes 1) \Delta b` of
+$`H \otimes_{R} H`, as an automorphism of the convolution algebra of $`H \to H \otimes_{R} H` over
+that of $`H \to H`. -/
 private noncomputable def convTensorShear :
     WithConv (H →ₗ[R] H ⊗[R] H) ≃ₐ[WithConv (H →ₗ[R] H)] WithConv (H →ₗ[R] H ⊗[R] H) :=
   .ofCommutes
@@ -151,8 +167,8 @@ private theorem convPow_id_eq_one [Module.Free R H] [Module.Finite R H] :
       (Algebra.norm (WithConv (H →ₗ[R] H)))).mul_eq_right] at hnorm
   rwa [Module.finrank_eq_card_chooseBasisIndex]
 
-/-- **Deligne's theorem, free case.** Every point of a commutative and cocommutative Hopf algebra
-which is free of rank `n` over `R` is killed by `n`. -/
+/-- *Deligne's theorem, free case.* Every point of a commutative and cocommutative Hopf algebra
+which is free of rank $`n` over {lean}`R` is killed by $`n`. -/
 theorem convPow_finrank_eq_one [Module.Free R H] {A : Type*}
     [CommSemiring A] [Algebra R A] (x : WithConv (H →ₐ[R] A)) :
     x ^ Module.finrank R H = 1 := by
@@ -173,8 +189,8 @@ theorem convPow_finrank_eq_one [Module.Free R H] {A : Type*}
 
 end Free
 
-/-- If `H` becomes free after base change to `S`, then every point of `H` with values in an
-`S`-algebra is killed by the rank of `S ⊗[R] H` over `S`. -/
+/-- If {lean}`H` becomes free after base change to {lean}`S`, then every point of {lean}`H` with
+values in an {lean}`S`-algebra is killed by the rank of $`S \otimes_{R} H` over {lean}`S`. -/
 private theorem convPow_eq_one_of_baseChange {S : Type*} [CommRing S] [Algebra R S]
     [Module.Free S (S ⊗[R] H)] {A : Type*} [CommSemiring A]
     [Algebra S A] [Algebra R A] [IsScalarTower R S A] (x : WithConv (H →ₐ[R] A)) :
@@ -182,8 +198,8 @@ private theorem convPow_eq_one_of_baseChange {S : Type*} [CommRing S] [Algebra R
   let e := baseChangePointsMulEquiv (k := R) (K := S) (A := H) (R := A)
   rw [← e.symm_apply_apply x, ← map_pow, convPow_finrank_eq_one, map_one]
 
-/-- **Deligne's theorem.** Every point of a commutative and cocommutative Hopf algebra which is
-finite flat of constant stalk rank `n` over `R` is killed by `n`. -/
+/-- *Deligne's theorem.* Every point of a commutative and cocommutative Hopf algebra which is
+finite flat of constant stalk rank {lean}`n` over {lean}`R` is killed by {lean}`n`. -/
 theorem convPow_eq_one_of_rankAtStalk [Module.Finite R H] [Module.Flat R H] {n : ℕ}
     (hn : ∀ p, Module.rankAtStalk (R := R) H p = n) {A : Type*} [CommSemiring A] [Algebra R A]
     (x : WithConv (H →ₐ[R] A)) : x ^ n = 1 := by

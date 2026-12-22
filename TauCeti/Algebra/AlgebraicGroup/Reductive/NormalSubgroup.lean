@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.BaseChange
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Normal closed subgroups of reductive groups
 
@@ -26,8 +28,8 @@ the reductivity step toward its semisimplicity.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §14.
-* J. S. Milne, *Algebraic Groups* (2017), §19.
+* A. Borel, _Linear Algebraic Groups_, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §19.
 -/
 
 public section

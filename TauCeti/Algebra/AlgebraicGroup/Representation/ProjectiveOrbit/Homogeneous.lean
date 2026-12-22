@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Action
 
+set_option doc.verso true
+
 /-!
 # Closed-point homogeneity of projective orbit schemes
 
@@ -18,12 +20,14 @@ for transporting flatness of the orbit morphism from a nonempty open to the whol
 The group need not be reduced or smooth. Transitivity is asserted on closed points;
 rational translations need not act transitively on all scheme points.
 
-The results use `Scheme.Hom.image_closedPoints_eq_range_inter_closedPoints`,
-`range_kernelPoint_eq_closedPoints`, and `Comodule.projectiveOrbitTranslation`.
+The results use
+{name (full := AlgebraicGeometry.Scheme.Hom.image_closedPoints_eq_range_inter_closedPoints)}`Scheme.Hom.image_closedPoints_eq_range_inter_closedPoints`,
+{name (full := TauCeti.range_kernelPoint_eq_closedPoints)}`range_kernelPoint_eq_closedPoints`, and
+{name (full := TauCeti.Comodule.projectiveOrbitTranslation)}`Comodule.projectiveOrbitTranslation`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
 -/
 
 public section

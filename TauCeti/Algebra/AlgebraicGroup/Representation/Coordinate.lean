@@ -11,41 +11,45 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 import TauCeti.Algebra.HopfAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate morphism of a finite free comodule
 
-A right comodule over a commutative Hopf algebra `H` with a basis indexed by `Fin n` has a
-coefficient matrix over `H`, whose determinant is a unit
-(`TauCeti.Comodule.isUnit_det_coefficientMatrix`). Evaluation on that matrix therefore extends
-from the matrix monoid coordinate ring to the coordinate ring of `GLₙ`, and the coalgebra
-identities satisfied by the coefficient matrix say exactly that the extension is a morphism of
-bialgebras
+A right comodule over a commutative Hopf algebra $`H` with a basis indexed by {forward_lean}`Fin n`
+has a coefficient matrix over $`H`, whose determinant is a unit
+({name}`TauCeti.Comodule.isUnit_det_coefficientMatrix`). Evaluation on that matrix therefore extends
+from the matrix monoid coordinate ring to the coordinate ring of $`\operatorname{GL}_n`, and the
+coalgebra identities satisfied by the coefficient matrix say exactly that the extension is a
+morphism of bialgebras
 
-```text
+```
 O(GLₙ) ⟶ H.
 ```
 
 This is the coordinate-ring morphism opposite to the representation of the affine group
-represented by `H` on the chosen basis. Its surjectivity is the algebraic condition which the
-faithful-representation criterion identifies with a closed immersion into `GLₙ`.
+represented by $`H` on the chosen basis. Its surjectivity is the algebraic condition which the
+faithful-representation criterion identifies with a closed immersion into $`\operatorname{GL}_n`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.coordinateBialgHom`: the induced morphism `O(GLₙ) ⟶ H`.
-* `TauCeti.Comodule.coordinateBialgHom_X`: the coordinate morphism sends the generic entry
-  `Xᵢⱼ` to the corresponding coefficient-matrix entry.
-* `AlgHom.pointsMulEquiv_comp_coordinateBialgHom`: evaluating the coordinate morphism
+* {forward}`TauCeti.Comodule.coordinateBialgHom`: the induced morphism
+  $`O(\operatorname{GL}_n) \longrightarrow H`.
+* {forward}`TauCeti.Comodule.coordinateBialgHom_X`: the coordinate morphism sends the generic entry
+  $`X_{ij}` to the corresponding coefficient-matrix entry.
+* {forward}`AlgHom.pointsMulEquiv_comp_coordinateBialgHom`: evaluating the coordinate morphism
   gives the coefficient matrix mapped through the evaluating algebra morphism.
-* `TauCeti.Comodule.coordinateBialgHom_antipode_X`: its value on the antipode generators.
-* `TauCeti.Comodule.coordinateBialgHom_corestrict`: its compatibility with corestriction.
-* `TauCeti.Comodule.coordinateBialgHom_eq_unit_comp_counit_of_coact_eq_tmul_one`: its value for
-  a trivial coaction.
+* {forward}`TauCeti.Comodule.coordinateBialgHom_antipode_X`: its value on the antipode generators.
+* {forward}`TauCeti.Comodule.coordinateBialgHom_corestrict`: its compatibility with corestriction.
+* {forward}`TauCeti.Comodule.coordinateBialgHom_eq_unit_comp_counit_of_coact_eq_tmul_one`: its value
+  for a trivial coaction.
 
 ## References
 
 This is the standard coordinate morphism of a finite free representation; see J. S. Milne,
-*Algebraic Groups* (2017), Chapter 4, especially Remark 4.1 and Theorem 4.9.
+_Algebraic Groups_ (2017), Chapter 4, especially Remark 4.1 and Theorem 4.9.
 -/
 
 public section
@@ -100,10 +104,10 @@ private theorem coordinateAlgHom_comul (b : Basis (Fin n) R M) :
   exact (comul_coefficientMatrix_eq_sum (C := H) b i j).symm
 
 /-- The coordinate Hopf-algebra morphism associated to a comodule with a basis indexed by
-`Fin n`.
+{lean}`Fin n`.
 
-Contravariantly, this is the morphism from the affine group represented by `H` to `GLₙ`
-defined by the corresponding representation. -/
+Contravariantly, this is the morphism from the affine group represented by {lean}`H` to
+$`\operatorname{GL}_n` defined by the corresponding representation. -/
 def coordinateBialgHom (b : Basis (Fin n) R M) :
     GeneralLinear.coordinateHopfAlgebra R n →ₐc[R] H :=
   BialgHom.ofAlgHom (coordinateAlgHom b) (coordinateAlgHom_counit b)
@@ -134,8 +138,8 @@ theorem _root_.AlgHom.pointsMulEquiv_comp_coordinateBialgHom
   erw [coordinateBialgHom_X]
   rw [Matrix.map_apply]
 
-/-- The coordinate Hopf-algebra morphism sends an antipode generator of `O(GLₙ)` — an entry of
-the inverse of the localized generic matrix — to the antipode of the corresponding
+/-- The coordinate Hopf-algebra morphism sends an antipode generator of $`O(\operatorname{GL}_n)` —
+an entry of the inverse of the localized generic matrix — to the antipode of the corresponding
 coefficient-matrix entry. -/
 @[simp]
 theorem coordinateBialgHom_antipode_X (b : Basis (Fin n) R M) (i j : Fin n) :
@@ -180,7 +184,7 @@ theorem coordinateBialgHom_corestrict (f : H →ₐc[R] K) (b : Basis (Fin n) R 
 end Corestrict
 
 /-- If every vector has trivial coaction, the coordinate morphism of the representation factors
-through the counit of `O(GLₙ)` and the unit of the coefficient Hopf algebra. -/
+through the counit of $`O(\operatorname{GL}_n)` and the unit of the coefficient Hopf algebra. -/
 @[simp]
 theorem coordinateBialgHom_eq_unit_comp_counit_of_coact_eq_tmul_one
     (b : Basis (Fin n) R M)

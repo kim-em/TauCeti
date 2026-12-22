@@ -7,49 +7,55 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.Bialgebra
 public import Mathlib.RingTheory.Bialgebra.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The points of the matrix monoid scheme
 
-Let `R` be a commutative ring and `ι` a finite type. The matrix-coordinate bialgebra
-`TauCeti.MatrixMonoid.coordinateBialgebra R ι` represents the monoid scheme `Mat_ι` of square
-matrices indexed by `ι`: for every commutative `R`-algebra `A`, an algebra morphism from the
-coordinate ring `R[Xᵢⱼ]` to `A` is the same as a matrix with entries in `A`, namely the image of
-the generic matrix. This file proves that this bijection carries the convolution product of points
-to the ordinary product of matrices, in the same order, and the convolution unit to the identity
-matrix, so that
+Let $`R` be a commutative ring and $`\iota` a finite type. The matrix-coordinate
+bialgebra {name}`TauCeti.MatrixMonoid.coordinateBialgebra` (for $`R` and $`\iota`)
+represents the monoid scheme $`\operatorname{Mat}_{\iota}` of square matrices indexed by $`\iota`:
+for every commutative $`R`-algebra $`A`, an algebra morphism from the coordinate ring
+$`R[X_{ij}]` to $`A` is the same as a matrix with entries in $`A`, namely the image of the generic
+matrix. This file proves that this bijection carries the convolution product of points to the
+ordinary product of matrices, in the same order, and the convolution unit to the identity matrix,
+so that
 
-```text
+```
 (R[Xᵢⱼ] →ₐ[R] A, convolution) ≃* Matrix ι ι A,
 ```
 
-naturally in `A` (`TauCeti.MatrixMonoid.pointsMulEquiv`). No hypothesis on `R`, `A` or `ι` is
-needed beyond finiteness of `ι`; the empty index type gives the one-point monoid.
+naturally in $`A` ({forward}`TauCeti.MatrixMonoid.pointsMulEquiv`). No hypothesis on $`R`, $`A` or
+$`\iota` is needed beyond finiteness of $`\iota`; the empty index type gives the one-point monoid.
 
-For a free module `V` with a basis indexed by `ι`, the matrices with entries in `A` are the
-`A`-linear endomorphisms of `A ⊗[R] V`, so this is the functor of points of the monoid scheme
-`End(V)` read in that basis.
+For a free module $`V` with a basis indexed by $`\iota`, the matrices with entries in $`A` are the
+$`A`-linear endomorphisms of $`A \otimes_{R} V`, so this is the functor of points of the monoid
+scheme $`\operatorname{End}(V)` read in that basis.
 
-This follows the point dictionary `TauCeti.GeneralLinear.pointsMulEquiv` for `GLₙ`, without the
-determinant localization.
+This follows the point dictionary
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints")}`TauCeti.GeneralLinear.pointsMulEquiv`
+for $`\operatorname{GL}_n`, without the determinant localization.
 
 ## Main declarations
 
-* `TauCeti.MatrixMonoid.genericMatrix`: the generic matrix in the bundled coordinate bialgebra,
-  whose comultiplication is `Δ X = (X ⊗ 1)(1 ⊗ X)` and whose counit is the identity matrix.
-* `TauCeti.MatrixMonoid.pointToMatrix` and `TauCeti.MatrixMonoid.matrixToPoint`: the two
-  directions of the bijection between points and matrices.
-* `TauCeti.MatrixMonoid.pointsMulEquiv`: the monoid of points is the monoid of matrices.
-* `TauCeti.MatrixMonoid.pointToMatrix_toConv_comp`: the identification is natural in the value
-  algebra.
-* `TauCeti.MatrixMonoid.algHom_ext_pointToMatrix` and
-  `TauCeti.MatrixMonoid.bialgEquiv_ext_genericMatrix`: morphisms out of the coordinate bialgebra
-  are determined by the image of the generic matrix.
+* {forward}`TauCeti.MatrixMonoid.genericMatrix`: the generic matrix in the bundled coordinate
+  bialgebra, whose comultiplication is $`\Delta X = (X \otimes 1)(1 \otimes X)` and whose counit is
+  the identity matrix.
+* {forward}`TauCeti.MatrixMonoid.pointToMatrix` and {forward}`TauCeti.MatrixMonoid.matrixToPoint`:
+  the two directions of the bijection between points and matrices.
+* {forward}`TauCeti.MatrixMonoid.pointsMulEquiv`: the monoid of points is the monoid of matrices.
+* {forward}`TauCeti.MatrixMonoid.pointToMatrix_toConv_comp`: the identification is natural in the
+  value algebra.
+* {forward}`TauCeti.MatrixMonoid.algHom_ext_pointToMatrix` and
+  {forward}`TauCeti.MatrixMonoid.bialgEquiv_ext_genericMatrix`: morphisms out of the coordinate
+  bialgebra are determined by the image of the generic matrix.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.c and 3.c, the monoid scheme of matrices.
-* J. A. Green, *Polynomial Representations of GLₙ*, §2.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.c and 3.c, the monoid scheme of matrices.
+* J. A. Green, _Polynomial Representations of GLₙ_, §2.
 -/
 
 public section
@@ -65,7 +71,7 @@ universe u v w
 variable (R : Type u) [CommRing R] (ι : Type v) [Fintype ι] [DecidableEq ι]
 
 /-- The generic matrix of the matrix monoid, read in the bundled coordinate bialgebra: its
-`(i, j)` entry is the coordinate function `Xᵢⱼ`. -/
+$`(i, j)` entry is the coordinate function $`X_{ij}`. -/
 noncomputable def genericMatrix : Matrix ι ι (coordinateBialgebra R ι) :=
   (Matrix.mvPolynomialX ι ι R).map (coordinateBialgebraAlgEquiv R ι)
 
@@ -76,7 +82,7 @@ theorem genericMatrix_apply (i j : ι) :
   rw [genericMatrix, Matrix.map_apply, Matrix.mvPolynomialX_apply]
 
 /-- The comultiplication sends the bundled generic matrix to the product of its two tensor
-inclusions: `Δ X = (X ⊗ 1)(1 ⊗ X)`. -/
+inclusions: $`\Delta X = (X \otimes 1)(1 \otimes X)`. -/
 @[simp]
 theorem map_comulAlgHom_genericMatrix :
     (genericMatrix R ι).map (Bialgebra.comulAlgHom R (coordinateBialgebra R ι)) =
@@ -93,9 +99,9 @@ theorem map_counitAlgHom_genericMatrix :
   simp [Matrix.one_apply]
 
 variable {R ι} in
-/-- Pushing the comultiplication of the generic matrix through `φ ⊗ φ`, for an algebra morphism
-`φ` out of the coordinate bialgebra, gives the product of the images of `X.map φ` under the two
-tensor inclusions. -/
+/-- Pushing the comultiplication of the generic matrix through $`\varphi \otimes \varphi`, for an
+algebra morphism {lean}`φ` out of the coordinate bialgebra, gives the product of the images of
+$`X` mapped entrywise by $`\varphi` under the two tensor inclusions. -/
 theorem map_tensorMap_comp_comulAlgHom_genericMatrix {B : Type*} [CommSemiring B]
     [Algebra R B] (φ : coordinateBialgebra R ι →ₐ[R] B) :
     (genericMatrix R ι).map
@@ -169,9 +175,9 @@ theorem pointToMatrix_one :
   by_cases h : i = j <;> simp [Matrix.one_apply, h]
 
 variable (R ι A) in
-/-- **The monoid of points of the matrix monoid scheme is the monoid of matrices.** A point
-`f : R[Xᵢⱼ] →ₐ[R] A` corresponds to the matrix `(f Xᵢⱼ)ᵢⱼ`, and convolution of points is matrix
-multiplication in the same order. -/
+/-- *The monoid of points of the matrix monoid scheme is the monoid of matrices.* A point $`f`, an
+$`R`-algebra morphism from $`R[X_{ij}]` to $`A`, corresponds to the matrix $`(f X_{ij})_{ij}`, and
+convolution of points is matrix multiplication in the same order. -/
 noncomputable def pointsMulEquiv :
     WithConv (coordinateBialgebra R ι →ₐ[R] A) ≃* Matrix ι ι A where
   toFun := pointToMatrix
@@ -180,13 +186,14 @@ noncomputable def pointsMulEquiv :
   right_inv := pointToMatrix_matrixToPoint
   map_mul' := pointToMatrix_mul
 
-/-- The forward map of `pointsMulEquiv` reads the matrix of a point. -/
+/-- The forward map of {name}`pointsMulEquiv` reads the matrix of a point. -/
 @[simp]
 theorem pointsMulEquiv_apply (f : WithConv (coordinateBialgebra R ι →ₐ[R] A)) :
     pointsMulEquiv R ι A f = pointToMatrix f :=
   (rfl)
 
-/-- The inverse map of `pointsMulEquiv` evaluates the coordinates at the entries of a matrix. -/
+/-- The inverse map of {name}`pointsMulEquiv` evaluates the coordinates at the entries of a matrix.
+-/
 @[simp]
 theorem pointsMulEquiv_symm_apply (g : Matrix ι ι A) :
     (pointsMulEquiv R ι A).symm g = matrixToPoint g :=
@@ -212,7 +219,7 @@ theorem pointToMatrix_toConv_id :
   simp
 
 /-- The matrix of a point composed with an algebra morphism of value algebras is the image of
-the matrix of the point. This is the naturality of `pointsMulEquiv` in the value algebra. -/
+the matrix of the point. This is the naturality of {name}`pointsMulEquiv` in the value algebra. -/
 @[simp]
 theorem pointToMatrix_toConv_comp {B : Type*} [CommSemiring B] [Algebra R B] (φ : A →ₐ[R] B)
     (f : WithConv (coordinateBialgebra R ι →ₐ[R] A)) :

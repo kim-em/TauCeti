@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Scheme
 public import TauCeti.AlgebraicGeometry.Morphisms.Immersion
 
+set_option doc.verso true
+
 /-!
 # Translations of projective orbit schemes
 
@@ -21,13 +23,14 @@ This provides the translations needed to transport local properties of the orbit
 between rational translates. It does not assert flatness or identify the orbit scheme
 with the fppf homogeneous quotient.
 
-The construction combines `Comodule.projectiveOrbitMap_leftTranslation`,
-`Comodule.toProjectiveOrbit`, and the lifting property of an immersion after a
-surjective, scheme-theoretically dominant morphism.
+The construction combines
+{name (full := TauCeti.Comodule.projectiveOrbitMap_leftTranslation)}`Comodule.projectiveOrbitMap_leftTranslation`,
+{name (full := TauCeti.Comodule.toProjectiveOrbit)}`Comodule.toProjectiveOrbit`, and the lifting
+property of an immersion after a surjective, scheme-theoretically dominant morphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
 -/
 
 public section

@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.FiniteType
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Descent
 import Mathlib.FieldTheory.IsSepClosed
 import TauCeti.FieldTheory.IsAlgClosed.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of radical families
@@ -19,18 +22,18 @@ preserved and reflected by field extensions. This file proves once, for every fa
 subgroups of this kind, that the subgroup commutes with separable algebraic field extensions, and
 with every field extension when the ground field is perfect.
 
-A *radical family* assigns to each affine group `G` of finite type over each field a closed
-subgroup `R(G)`, in such a way that isomorphisms preserve it, `R(G)_L` is contained in `R(G_L)`
-for every field extension `L`, and `R(G)` contains every closed subgroup of `G` whose base change
-is `R(G_L)`. For a radical family, `R(G_L)` is defined over the ground field exactly when it is
-`R(G)_L`. This holds along surjective field maps because every Hopf ideal descends
-(`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_surjective`), and along extensions `L / F` whose
-automorphism group has fixed field `F` because `R(G_L)` is stable under every automorphism
-(`TauCeti.CommHopfAlgCat.existsUnique_baseChangeHopfIdeal_eq_iff`). Such are the Galois extensions
-and the algebraically closed extensions of a perfect field. A radical family that commutes with an
-extension commutes with every intermediate extension, so it commutes with every separable
-algebraic extension, by passing to a separable closure, and with every extension of a perfect
-field, by passing to an algebraic closure of the extension field.
+A _radical family_ assigns to each affine group $`G` of finite type over each field a closed
+subgroup $`R(G)`, in such a way that isomorphisms preserve it, $`R(G)_L` is contained in $`R(G_L)`
+for every field extension $`L`, and $`R(G)` contains every closed subgroup of $`G` whose base change
+is $`R(G_L)`. For a radical family, $`R(G_L)` is defined over the ground field exactly when it is
+$`R(G)_L`. This holds along surjective field maps because every Hopf ideal descends
+({name}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_surjective`), and along extensions $`L / F` whose
+automorphism group has fixed field $`F` because $`R(G_L)` is stable under every automorphism
+({name}`TauCeti.CommHopfAlgCat.existsUnique_baseChangeHopfIdeal_eq_iff`). Such are the Galois
+extensions and the algebraically closed extensions of a perfect field. A radical family that
+commutes with an extension commutes with every intermediate extension, so it commutes with every
+separable algebraic extension, by passing to a separable closure, and with every extension of a
+perfect field, by passing to an algebraic closure of the extension field.
 
 Over an imperfect field the member of a radical family need not commute with an inseparable
 extension. Its triviality over an algebraic closure is nevertheless invariant under every
@@ -39,32 +42,31 @@ reductivity and of semisimplicity under field extension.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily`: the radical families of Hopf ideals.
-* `TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.exists_baseChangeHopfIdeal_eq_iff`: the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily`: the radical families of Hopf ideals.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.exists_baseChangeHopfIdeal_eq_iff`: the
   member of a radical family after a field extension descends exactly when it is the base change
   of the member over the ground field.
-* `TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_surjective`: a
-  radical family commutes with surjective field maps.
-* `TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.mapBaseChangeHopfIdeal_eq`: algebra
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_surjective`:
+  a radical family commutes with surjective field maps.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.mapBaseChangeHopfIdeal_eq`: algebra
   equivalences of extension fields preserve a radical family.
-* `TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_isInvariant`: a
-  radical family commutes with field extensions whose automorphism group has fixed field the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_isInvariant`:
+  a radical family commutes with field extensions whose automorphism group has fixed field the
   ground field.
-* `TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_isScalarTower`: a
-  radical family that commutes with a field extension commutes with every intermediate extension.
-* `TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq`: a radical family
-  commutes with separable algebraic field extensions.
-* `TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_perfectField`: a
-  radical family commutes with every extension of a perfect field.
-* `TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.
-    algebraicClosure_baseChange_eq_augmentation_iff`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_isScalarTower`:
+  a radical family that commutes with a field extension commutes with every intermediate extension.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq`: a radical
+  family commutes with separable algebraic field extensions.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_perfectField`:
+  a radical family commutes with every extension of a perfect field.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.algebraicClosure_baseChange_eq_augmentation_iff`:
   triviality of the member over an algebraic closure is invariant under every field extension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Propositions 19.1 and 19.9, for the solvable radical
+* J. S. Milne, _Algebraic Groups_ (2017), Propositions 19.1 and 19.9, for the solvable radical
   and the unipotent radical along a separable extension.
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, 2nd ed. (2015), Proposition 1.1.9,
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, 2nd ed. (2015), Proposition 1.1.9,
   for the unipotent radical along separable extensions, which include every extension of a
   perfect field.
 -/
@@ -77,10 +79,10 @@ open CategoryTheory
 
 universe u
 
-/-- A family of Hopf ideals `R F H`, one for each finite-type commutative Hopf algebra `H` over
-each field `F`, is a *radical family* when the closed subgroups `R(G)` it cuts out are preserved
-by isomorphisms, satisfy `R(G)_L ≤ R(G_L)` for every field extension `L / F`, and contain every
-closed subgroup of `G` whose base change to `L` is `R(G_L)`.
+/-- A family of Hopf ideals $`R(F, H)`, one for each finite-type commutative Hopf algebra $`H` over
+each field $`F`, is a _radical family_ when the closed subgroups $`R(G)` it cuts out are preserved
+by isomorphisms, satisfy $`R(G)_L \le R(G_L)` for every field extension $`L / F`, and contain every
+closed subgroup of $`G` whose base change to $`L` is $`R(G_L)`.
 
 The inequalities are stated for the Hopf ideals, so they are the reverse of the inclusions of
 closed subgroups. The unipotent radical and the solvable radical are radical families: each is
@@ -110,8 +112,9 @@ namespace IsRadicalFamily
 variable {R : ∀ (F : Type u) [Field F] (H : FiniteTypeCommHopfAlgCat.{u, u} F), HopfIdeal F H}
 variable {k K E : Type u} [Field k] [Field K] [Algebra k K] [Field E] [Algebra k E]
 
-/-- Along any field extension `K / k`, the member of a radical family for `K ⊗[k] H` descends to
-a Hopf ideal over `k` if and only if it is the base change of the member for `H`. -/
+/-- Along any field extension $`K / k`, the member of a radical family for $`K \otimes_{k} H`
+descends to a Hopf ideal over {lean}`k` if and only if it is the base change of the member for
+{lean}`H`. -/
 theorem exists_baseChangeHopfIdeal_eq_iff (hR : IsRadicalFamily R)
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     (∃ J : HopfIdeal k H,
@@ -128,8 +131,8 @@ theorem baseChangeHopfIdeal_eq_of_surjective (hR : IsRadicalFamily R)
   (hR.exists_baseChangeHopfIdeal_eq_iff H).mp
     (CommHopfAlgCat.baseChangeHopfIdeal_surjective (H := H.obj) h _)
 
-/-- A `k`-algebra equivalence between extension fields transports the member of a radical family
-over the source field to the member over the target field. -/
+/-- A {lean}`k`-algebra equivalence between extension fields transports the member of a radical
+family over the source field to the member over the target field. -/
 theorem mapBaseChangeHopfIdeal_eq (hR : IsRadicalFamily R) (e : K ≃ₐ[k] E)
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     CommHopfAlgCat.mapBaseChangeHopfIdeal e (R K (baseChange (K := K) H)) =
@@ -141,8 +144,8 @@ theorem mapBaseChangeHopfIdeal_eq (hR : IsRadicalFamily R) (e : K ≃ₐ[k] E)
     hR.baseChangeHopfIdeal_eq_of_surjective _ e.surjective]
   exact hR.comapOfSurjective_eq (baseChangeTowerIso (E := K) k E H).symm
 
-/-- A radical family commutes with base change along a field extension `K / k` whose automorphism
-group has fixed field `k`. Galois extensions are of this kind, and so is every algebraically
+/-- A radical family commutes with base change along a field extension $`K / k` whose automorphism
+group has fixed field {lean}`k`. Galois extensions are of this kind, and so is every algebraically
 closed extension of a perfect field. -/
 theorem baseChangeHopfIdeal_eq_of_isInvariant (hR : IsRadicalFamily R)
     [Algebra.IsInvariant k K (K ≃ₐ[k] K)] (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
@@ -151,8 +154,8 @@ theorem baseChangeHopfIdeal_eq_of_isInvariant (hR : IsRadicalFamily R)
     ((CommHopfAlgCat.existsUnique_baseChangeHopfIdeal_eq_iff (H := H.obj)
       (R K (baseChange (K := K) H))).mpr fun σ ↦ hR.mapBaseChangeHopfIdeal_eq σ H).exists
 
-/-- A radical family that commutes with a field extension `Ω / k` commutes with every intermediate
-extension `K / k`. -/
+/-- A radical family that commutes with a field extension $`\Omega / k` commutes with every
+intermediate extension $`K / k`. -/
 theorem baseChangeHopfIdeal_eq_of_isScalarTower (hR : IsRadicalFamily R)
     {Ω : Type u} [Field Ω] [Algebra k Ω] [Algebra K Ω] [IsScalarTower k K Ω]
     (H : FiniteTypeCommHopfAlgCat.{u, u} k)
@@ -168,7 +171,7 @@ theorem baseChangeHopfIdeal_eq_of_isScalarTower (hR : IsRadicalFamily R)
   exact CommHopfAlgCat.baseChangeHopfIdeal_injective (K := Ω) <|
     hΩ.trans ((hR.exists_baseChangeHopfIdeal_eq_iff _).mp ⟨_, hΩ⟩).symm
 
-/-- **A radical family commutes with separable algebraic field extensions.** -/
+/-- *A radical family commutes with separable algebraic field extensions.* -/
 theorem baseChangeHopfIdeal_eq (hR : IsRadicalFamily R) [Algebra.IsSeparable k K]
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     CommHopfAlgCat.baseChangeHopfIdeal (K := K) (R k H) = R K (baseChange (K := K) H) := by
@@ -180,7 +183,7 @@ theorem baseChangeHopfIdeal_eq (hR : IsRadicalFamily R) [Algebra.IsSeparable k K
   exact hR.baseChangeHopfIdeal_eq_of_isScalarTower H
     (hR.baseChangeHopfIdeal_eq_of_isInvariant (K := SeparableClosure k) H)
 
-/-- **A radical family commutes with every extension of a perfect field.** The extension `K / k`
+/-- *A radical family commutes with every extension of a perfect field.* The extension $`K / k`
 may be transcendental (not necessarily algebraic). -/
 theorem baseChangeHopfIdeal_eq_of_perfectField (hR : IsRadicalFamily R) [PerfectField k]
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
@@ -207,10 +210,10 @@ theorem baseChange_eq_augmentation_iff_of_perfectField (hR : IsRadicalFamily R) 
   rw [← hR.baseChangeHopfIdeal_eq_of_perfectField,
     CommHopfAlgCat.baseChangeHopfIdeal_eq_augmentation_iff]
 
-/-- **Geometric triviality of a radical family is invariant under every field extension.** For a
-field extension `K / k`, which may be transcendental or inseparable, the member over an algebraic
-closure of `K` of the group extended to `K` is trivial exactly when the member over an algebraic
-closure of `k` is. Neither `k` nor `K` needs to be perfect. -/
+/-- *Geometric triviality of a radical family is invariant under every field extension.* For a field
+extension $`K / k`, which may be transcendental or inseparable, the member over an algebraic closure
+of {lean}`K` of the group extended to {lean}`K` is trivial exactly when the member over an algebraic
+closure of {lean}`k` is. Neither {lean}`k` nor {lean}`K` needs to be perfect. -/
 theorem algebraicClosure_baseChange_eq_augmentation_iff (hR : IsRadicalFamily R)
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     R (AlgebraicClosure K) (baseChange (K := AlgebraicClosure K) (baseChange (K := K) H)) =

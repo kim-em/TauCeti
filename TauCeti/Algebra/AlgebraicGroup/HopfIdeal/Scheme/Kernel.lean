@@ -10,36 +10,41 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic
 import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 import Mathlib.CategoryTheory.Monoidal.Cartesian.GrpLimits
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of a morphism of affine group schemes
 
-A morphism `f : H ⟶ K` of commutative Hopf algebras induces contravariantly a morphism of
-affine group schemes `Spec K ⟶ Spec H` over `Spec R`. This file packages its kernel: the
-closed subgroup scheme of `Spec K` cut out by the kernel Hopf ideal
-(`TauCeti.CommHopfAlgCat.kernelHopfIdeal`, the extension `K·f(H⁺)` of the augmentation
+A morphism $`f : H \longrightarrow K` of commutative Hopf algebras induces contravariantly a
+morphism of affine group schemes $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H` over
+$`\operatorname{Spec} R`. This file packages its kernel: the closed subgroup scheme of
+$`\operatorname{Spec} K` cut out by the kernel Hopf ideal
+({name}`TauCeti.CommHopfAlgCat.kernelHopfIdeal`, the extension $`K\cdot f(H^+)` of the augmentation
 ideal, whose kernel semantics — the trivialization criterion — live in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel`). The inclusion is a closed
-immersion by `TauCeti.CommHopfAlgCat.isClosedImmersion_quotientSpecι`, and the
-scheme-level triangle here is the image of the coordinate-ring triangle under `hopfSpec`.
-The quotient--tensor identification presents this kernel as the scheme-theoretic fibre over
-the identity section, and the resulting pullback square lifts from schemes to group objects.
-The points-level kernel property is `TauCeti.CommHopfAlgCat.mapPointsFunctor_app_eq_one_iff` in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel`). The inclusion is a
+closed immersion by {name}`TauCeti.CommHopfAlgCat.isClosedImmersion_quotientSpecι`, and the
+scheme-level triangle here is the image of the coordinate-ring triangle under
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec`. The quotient--tensor identification presents
+this kernel as the scheme-theoretic fibre over the identity section, and the resulting pullback
+square lifts from schemes to group objects. The points-level kernel property is
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel")}`TauCeti.CommHopfAlgCat.mapPointsFunctor_app_eq_one_iff`
+in {module -checked}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel`.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.kernelSpec` and `TauCeti.CommHopfAlgCat.kernelSpecι`: the
-  kernel closed subgroup scheme and its inclusion.
-* `TauCeti.CommHopfAlgCat.kernelSpecι_comp`: the scheme-level triangle.
-* `TauCeti.CommHopfAlgCat.isPullback_kernelSpec`: the kernel square against the identity
+* {forward}`TauCeti.CommHopfAlgCat.kernelSpec` and {forward}`TauCeti.CommHopfAlgCat.kernelSpecι`:
+  the kernel closed subgroup scheme and its inclusion.
+* {forward}`TauCeti.CommHopfAlgCat.kernelSpecι_comp`: the scheme-level triangle.
+* {forward}`TauCeti.CommHopfAlgCat.isPullback_kernelSpec`: the kernel square against the identity
   section is a pullback of group schemes.
 
 ## References
 
-Milne, *Algebraic Groups*, Proposition 4.1. The same-universe restriction on the Hopf
-algebras is imposed by Mathlib's current `hopfSpec` construction, as in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic`.
+Milne, _Algebraic Groups_, Proposition 4.1. The same-universe restriction on the Hopf algebras is
+imposed by Mathlib's current {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` construction, as
+in {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic`.
 -/
 
 public section
@@ -66,13 +71,13 @@ noncomputable abbrev kernelSpec (f : H ⟶ K) :
 
 /-- The inclusion of the kernel into the source group scheme. Its underlying scheme
 morphism is a closed immersion by
-`TauCeti.CommHopfAlgCat.isClosedImmersion_quotientSpecι`. -/
+{name}`TauCeti.CommHopfAlgCat.isClosedImmersion_quotientSpecι`. -/
 noncomputable def kernelSpecι (f : H ⟶ K) :
     kernelSpec f ⟶
       (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj (Opposite.op K) :=
   quotientSpecι K (kernelHopfIdeal f)
 
-/-- `kernelSpecι` is the quotient inclusion at the kernel Hopf ideal. -/
+/-- {name}`kernelSpecι` is the quotient inclusion at the kernel Hopf ideal. -/
 theorem kernelSpecι_def (f : H ⟶ K) :
     kernelSpecι f = quotientSpecι K (kernelHopfIdeal f) := by
   -- `kernelSpecι` has no equation lemma to rewrite with; `change` spells out its
@@ -80,10 +85,12 @@ theorem kernelSpecι_def (f : H ⟶ K) :
   change quotientSpecι K (kernelHopfIdeal f) = _
   rfl
 
-/-- The scheme-level triangle: the composite of the kernel inclusion with the induced
-group-scheme morphism is the trivial morphism, the image under `hopfSpec` of the
-counit-unit composite. Not a `simp` lemma: Mathlib's simp set unfolds `hopfSpec.map`
-itself, so this left-hand side is not in simp-normal form. -/
+/-- The scheme-level triangle: the composite of the kernel inclusion with the induced group-scheme
+morphism is the trivial morphism, the image under
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` of the counit-unit composite. Not a
+{tactic}`simp` lemma: Mathlib's simp set unfolds
+{lean}`(AlgebraicGeometry.hopfSpec (CommRingCat.of R)).map` itself, so this left-hand side is not in
+simp-normal form. -/
 theorem kernelSpecι_comp (f : H ⟶ K) :
     kernelSpecι f ≫ (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).map f.op =
       (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).map
@@ -219,7 +226,7 @@ private lemma trivial_to_hopfSpec_underlying (H : _root_.CommHopfAlgCat.{u} R) :
 
 /-- The Hopf spectrum of the kernel quotient is the scheme-theoretic fibre over the identity.
 The horizontal maps are the kernel inclusion and the identity section; the vertical maps are the
-unique map to the trivial group scheme and the morphism induced by `f`, respectively. -/
+unique map to the trivial group scheme and the morphism induced by {lean}`f`, respectively. -/
 theorem isPullback_kernelSpec (f : H ⟶ K) :
     IsPullback (kernelSpecι f)
       (0 : kernelSpec f ⟶ Grp.trivial (Over (Spec (CommRingCat.of R))))

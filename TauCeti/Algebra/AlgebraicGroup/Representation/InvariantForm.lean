@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.InvariantForm
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 
+set_option doc.verso true
+
 /-!
 # Orthogonal subrepresentations
 
@@ -21,7 +23,7 @@ representations, including in characteristic two.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §16 (representations and Lie--Kolchin).
+* J. S. Milne, _Algebraic Groups_ (2017), §16 (representations and Lie--Kolchin).
 -/
 
 public section

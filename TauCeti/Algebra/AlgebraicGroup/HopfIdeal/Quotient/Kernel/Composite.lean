@@ -28,13 +28,15 @@ $`\ker(H \to Q)`.
 The restriction is also a base change of $`G \to H` in a second way. In coordinates, let
 $`f : H \longrightarrow K` and $`g : K \longrightarrow L`. The kernel-pair equivalence
 {name}`TauCeti.CommHopfAlgCat.kernelPairTensorEquiv` of $`f` base changes along $`g` to an
-equivalence of $`L`-algebras $`L \otimes_{H} K \simeq L \otimes_{R} (K / \operatorname{kernelHopfIdeal}(f))`
+equivalence of $`L`-algebras
+$`L \otimes_{H} K \simeq L \otimes_{R} (K / \operatorname{kernelHopfIdeal}(f))`
 ({forward}`TauCeti.CommHopfAlgCat.kernelPairMixedEquiv`). Together with the kernel-pair equivalence
 of $`f \gg g` it identifies the base change $`L \otimes_{H} g` of $`g` with the base change to $`L`
-of $`\operatorname{kernelCompositeMap}(f, g)` ({forward}`TauCeti.CommHopfAlgCat.kernelPairTensorEquiv_comp_lTensor`).
-Hence a property of $`g` that descends along $`H \to L` can be tested on the restriction to kernels.
-As a first consequence, the restriction is injective on coordinate algebras when $`g` is and $`L` is
-flat over $`H` ({forward}`CommHopfAlgCat.Hom.kernelCompositeMap_injective`).
+of $`\operatorname{kernelCompositeMap}(f, g)`
+({forward}`TauCeti.CommHopfAlgCat.kernelPairTensorEquiv_comp_lTensor`). Hence a property of $`g`
+that descends along $`H \to L` can be tested on the restriction to kernels. As a first consequence,
+the restriction is injective on coordinate algebras when $`g` is and $`L` is flat over $`H`
+({forward}`CommHopfAlgCat.Hom.kernelCompositeMap_injective`).
 
 ## References
 
@@ -143,10 +145,11 @@ section KernelPair
 
 variable (f : H ⟶ K) (g : K ⟶ L)
 
-/-- The coordinate algebra of $`\operatorname{Spec} L \times_{\operatorname{Spec} H} \operatorname{Spec} K` is the tensor product of {lean}`L` with the
-coordinate algebra of the kernel of $`\operatorname{Spec} K \to \operatorname{Spec} H`: the base
-change along {lean}`g` of the kernel-pair equivalence of {lean}`f`. On points it sends $`(x, n)` to
-$`(x, g(x) n)`. -/
+/-- The coordinate algebra of
+$`\operatorname{Spec} L \times_{\operatorname{Spec} H} \operatorname{Spec} K` is the tensor product
+of {lean}`L` with the coordinate algebra of the kernel of
+$`\operatorname{Spec} K \to \operatorname{Spec} H`: the base change along {lean}`g` of the
+kernel-pair equivalence of {lean}`f`. On points it sends $`(x, n)` to $`(x, g(x) n)`. -/
 noncomputable def kernelPairMixedEquiv :
     letI := f.hom.toAlgHom.toAlgebra
     letI := g.hom.toAlgHom.toAlgebra

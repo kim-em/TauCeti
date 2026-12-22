@@ -15,12 +15,11 @@ set_option doc.verso true
 # Points of the kernel of an affine group-scheme morphism
 
 For a morphism $`f : H \longrightarrow K` of commutative Hopf algebras, the kernel closed subgroup
-scheme of $`f`
-({name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Kernel")}
-`TauCeti.CommHopfAlgCat.kernelSpec`)
-is cut out by the kernel Hopf ideal. This file records its kernel semantics on functors of points: for every commutative
-$`R`-algebra $`A`, an $`A`-point of the source group scheme maps to the unit point exactly
-when it lies in the subgroup of points cut out by the kernel Hopf ideal — the $`A`-points
+scheme of $`f` (defined in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Kernel`) is cut out by the
+kernel Hopf ideal. This file records its kernel semantics on functors of points: for every
+commutative $`R`-algebra $`A`, an $`A`-point of the source group scheme maps to the unit point
+exactly when it lies in the subgroup of points cut out by the kernel Hopf ideal — the $`A`-points
 of the kernel. Since this holds for all test algebras, by Yoneda the kernel closed
 subgroup scheme represents the kernel of the induced morphism of group-valued points
 functors.

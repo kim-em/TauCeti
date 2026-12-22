@@ -14,51 +14,56 @@ public import TauCeti.Algebra.Bialgebra.GroupLike.Map
 
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real vector space of rational characters
 
-Let `G = Spec H` be an affine group scheme over a commutative ring `k`, given by a Hopf algebra
-`H`. Its characters defined over `k` are the group-like elements of `H`; they form the group
-`X*_k(G) = GroupLike k H`. The real vector space
+Let $`G = \operatorname{Spec} H` be an affine group scheme over a commutative ring $`k`, given by a
+Hopf algebra $`H`. Its characters defined over $`k` are the group-like elements of $`H`; they form
+the group $`X^*_k(G) = \operatorname{GroupLike}(k, H)`. The real vector space
 ```
 a_G = Hom_ℤ(X*_k(G), ℝ)
 ```
-(`TauCeti.RealCharacterSpace k H`) is the space in which the Harish-Chandra map of an adelic group
-takes its values: an element `a ∈ a_G` pairs with a character `χ` to the real number `a χ`, and
-the pairing is additive in `χ`. It carries the module topology, the finest topology making it a
-topological real vector space. When `X*_k(G)` is finitely generated, `a_G` is finite-dimensional
-and this is its topology as a finite-dimensional real vector space; when `X*_k(G)` is moreover
-free, the dimension of `a_G` is the rank of `X*_k(G)`.
+({forward}`TauCeti.RealCharacterSpace` of $`k` and $`H`) is the space in which the Harish-Chandra
+map of an adelic group takes its values: an element $`a \in a_G` pairs with a character $`\chi` to
+the real number $`a \chi`, and the pairing is additive in $`\chi`. It carries the module topology,
+the finest topology making it a topological real vector space. When $`X^*_k(G)` is finitely
+generated, $`a_G` is finite-dimensional and this is its topology as a finite-dimensional real vector
+space; when $`X^*_k(G)` is moreover free, the dimension of $`a_G` is the rank of $`X^*_k(G)`.
 
-A bialgebra map `φ : H' → H`, the coordinate map of a homomorphism `G → G'`, pulls characters of
-`G'` back to characters of `G`; precomposition with this pullback is the linear map
-`a(φ) : a_G → a_{G'}` (`TauCeti.RealCharacterSpace.map`), with `a(φ) a χ' = a (φ χ')`. It is
-functorial, covariantly in the group.
+A bialgebra map $`\varphi : H' \to H`, the coordinate map of a homomorphism $`G \to G'`, pulls
+characters of $`G'` back to characters of $`G`; precomposition with this pullback is the linear map
+$`a(\varphi) : a_G \to a_{G'}` ({forward}`TauCeti.RealCharacterSpace.map`), with
+$`a(\varphi)(a)(\chi') = a(\varphi(\chi'))`. It is functorial, covariantly in the group.
 
-When `X*_k(G)` is finitely generated, a map into `a_G` is continuous exactly when its pairing with
-each character is (`TauCeti.RealCharacterSpace.continuous_iff`): pairing with a finite generating
-set of characters is an injective linear map into a finite product of copies of `ℝ`, and a linear
-left inverse of it is continuous.
+When $`X^*_k(G)` is finitely generated, a map into $`a_G` is continuous exactly when its pairing
+with each character is ({forward}`TauCeti.RealCharacterSpace.continuous_iff`): pairing with a finite
+generating set of characters is an injective linear map into a finite product of copies of
+$`\mathbb{R}`, and a linear left inverse of it is continuous.
 
 ## Main declarations
 
-* `TauCeti.RealCharacterSpace`: the real vector space `a_G = Hom_ℤ(X*_k(G), ℝ)`, with its
-  pairing `a χ`, its constructor `TauCeti.RealCharacterSpace.mk` from an additive function of
-  characters, and `TauCeti.RealCharacterSpace.linearEquiv` to the additive homomorphisms
-  `Additive X*_k(G) →+ ℝ`.
-* `TauCeti.RealCharacterSpace.map`: the linear map `a(φ) : a_G → a_{G'}` of a bialgebra map
-  `φ : H' → H`, with `TauCeti.RealCharacterSpace.map_id` and
-  `TauCeti.RealCharacterSpace.map_comp`.
-* `TauCeti.RealCharacterSpace.pairing`: the pairing with a character, as a linear functional.
-* `TauCeti.RealCharacterSpace.continuous_iff`: continuity into `a_G` is tested on each
-  character, when the characters are finitely generated; `a_G` is then finite-dimensional.
-* `TauCeti.RealCharacterSpace.finrank_eq`: `a_G` has dimension the rank of `X*_k(G)`, when the
-  characters form a free abelian group of finite rank.
+* {forward}`TauCeti.RealCharacterSpace`: the real vector space
+  $`a_G = \operatorname{Hom}_{\mathbb{Z}}(X^*_k(G), \mathbb{R})`, with its pairing $`a \chi`, its
+  constructor {forward}`TauCeti.RealCharacterSpace.mk` from an additive function of characters, and
+  {forward}`TauCeti.RealCharacterSpace.linearEquiv` to the additive homomorphisms from
+  $`\operatorname{Additive}(X^*_k(G))` to $`\mathbb{R}`.
+* {forward}`TauCeti.RealCharacterSpace.map`: the linear map $`a(\varphi) : a_G \to a_{G'}` of a
+  bialgebra map $`\varphi : H' \to H`, with {forward}`TauCeti.RealCharacterSpace.map_id` and
+  {forward}`TauCeti.RealCharacterSpace.map_comp`.
+* {forward}`TauCeti.RealCharacterSpace.pairing`: the pairing with a character, as a linear
+  functional.
+* {forward}`TauCeti.RealCharacterSpace.continuous_iff`: continuity into $`a_G` is tested on each
+  character, when the characters are finitely generated; $`a_G` is then finite-dimensional.
+* {forward}`TauCeti.RealCharacterSpace.finrank_eq`: $`a_G` has dimension the rank of $`X^*_k(G)`,
+  when the characters form a free abelian group of finite rank.
 
 ## References
 
-* J. Arthur, *An introduction to the trace formula*, Clay Math. Proc. 4 (2005), §3, p. 16.
+* J. Arthur, _An introduction to the trace formula_, Clay Math. Proc. 4 (2005), §3, p. 16.
 -/
 
 public section
@@ -71,11 +76,13 @@ namespace TauCeti
 
 variable (k H : Type*) [CommSemiring k] [Semiring H] [HopfAlgebra k H]
 
-/-- The **real vector space of rational characters** `a_G = Hom_ℤ(X*_k(G), ℝ)` of the affine group
-scheme `G = Spec H`: the additive homomorphisms from the group of characters `X*_k(G)`, the
-group-like elements of `H`, to `ℝ`. An element `a` pairs with a character `χ` to `a χ`. It carries
-the module topology. Use `TauCeti.RealCharacterSpace.linearEquiv` to pass to the additive
-homomorphisms themselves. -/
+/-- The *real vector space of rational characters*
+$`a_G = \operatorname{Hom}_{\mathbb{Z}}(X^*_k(G), \mathbb{R})` of the affine group scheme
+$`G = \operatorname{Spec} H`: the additive homomorphisms from the group of characters $`X^*_k(G)`,
+the group-like elements of {lean}`H`, to $`\mathbb{R}`. An element $`a` pairs with a character
+$`\chi` to $`a \chi`. It carries the module topology. Use
+{forward}`TauCeti.RealCharacterSpace.linearEquiv` to pass to the additive homomorphisms themselves.
+-/
 def RealCharacterSpace : Type _ :=
   Additive (GroupLike k H) →+ ℝ
 
@@ -87,17 +94,18 @@ instance : AddCommGroup (RealCharacterSpace k H) :=
 instance : Module ℝ (RealCharacterSpace k H) :=
   inferInstanceAs (Module ℝ (Additive (GroupLike k H) →+ ℝ))
 
-/-- The real vector space `a_G` is the space of additive homomorphisms `Additive X*_k(G) →+ ℝ`. -/
+/-- The real vector space $`a_G` is the space of additive homomorphisms from
+$`\operatorname{Additive}(X^*_k(G))` to $`\mathbb{R}`. -/
 def linearEquiv : RealCharacterSpace k H ≃ₗ[ℝ] (Additive (GroupLike k H) →+ ℝ) :=
   LinearEquiv.refl ℝ _
 
-/-- An element `a` of `a_G` pairs with a character `χ` to the real number `a χ`. -/
+/-- An element $`a` of $`a_G` pairs with a character $`\chi` to the real number $`a \chi`. -/
 instance : FunLike (RealCharacterSpace k H) (GroupLike k H) ℝ where
   coe a χ := linearEquiv k H a (Additive.ofMul χ)
   coe_injective _ _ h :=
     (linearEquiv k H).injective <| AddMonoidHom.ext fun χ ↦ congr_fun h χ.toMul
 
-/-- The real vector space `a_G` carries the module topology, the finest topology making it a
+/-- The real vector space $`a_G` carries the module topology, the finest topology making it a
 topological real vector space. -/
 instance : TopologicalSpace (RealCharacterSpace k H) := moduleTopology ℝ _
 
@@ -110,7 +118,7 @@ instance : IsTopologicalAddGroup (RealCharacterSpace k H) :=
 
 variable {k H}
 
-/-- Two elements of `a_G` are equal when they pair equally with every character. -/
+/-- Two elements of $`a_G` are equal when they pair equally with every character. -/
 @[ext]
 theorem ext {a b : RealCharacterSpace k H} (h : ∀ χ, a χ = b χ) : a = b :=
   DFunLike.ext a b h
@@ -158,7 +166,7 @@ theorem smul_apply (c : ℝ) (a : RealCharacterSpace k H) (χ : GroupLike k H) :
     (c • a) χ = c * a χ :=
   (rfl)
 
-/-- The element of `a_G` given by a function of characters that is additive in the character. -/
+/-- The element of $`a_G` given by a function of characters that is additive in the character. -/
 def mk (f : GroupLike k H → ℝ) (hf : ∀ χ ψ, f (χ * ψ) = f χ + f ψ) : RealCharacterSpace k H :=
   (linearEquiv k H).symm <|
     AddMonoidHom.mk' (fun χ : Additive (GroupLike k H) ↦ f χ.toMul) fun χ ψ ↦ hf χ.toMul ψ.toMul
@@ -182,9 +190,9 @@ section map
 
 variable {H' H'' : Type*} [Semiring H'] [HopfAlgebra k H'] [Semiring H''] [HopfAlgebra k H'']
 
-/-- The linear map `a(φ) : a_G → a_{G'}` attached to a bialgebra map `φ : H' → H`, the coordinate
-map of a homomorphism `G → G'`: it pairs with a character `χ'` of `G'` by pairing with its
-pullback `φ χ'` to `G`. -/
+/-- The linear map $`a(\varphi) : a_G \to a_{G'}` attached to a bialgebra map $`\varphi : H' \to H`,
+the coordinate map of a homomorphism $`G \to G'`: it pairs with a character $`\chi'` of $`G'` by
+pairing with its pullback $`\varphi \chi'` to $`G`. -/
 def map (φ : H' →ₐc[k] H) : RealCharacterSpace k H →ₗ[ℝ] RealCharacterSpace k H' where
   toFun a := mk (fun χ' ↦ a (φ.mapGroupLike χ')) fun χ' ψ' ↦ by simp
   map_add' _ _ := (rfl)
@@ -196,17 +204,18 @@ theorem map_apply (φ : H' →ₐc[k] H) (a : RealCharacterSpace k H) (χ' : Gro
   (rfl)
 
 variable (k H) in
-/-- The identity bialgebra map induces the identity of `a_G`. -/
+/-- The identity bialgebra map induces the identity of $`a_G`. -/
 @[simp]
 theorem map_id : map (BialgHom.id k H) = LinearMap.id :=
   LinearMap.ext fun _ ↦ ext fun _ ↦ by simp
 
-/-- `a(φ ∘ ψ) = a(ψ) ∘ a(φ)` for bialgebra maps `ψ : H'' → H'` and `φ : H' → H`. -/
+/-- $`a(\varphi \circ \psi) = a(\psi) \circ a(\varphi)` for bialgebra maps $`\psi : H'' \to H'` and
+$`\varphi : H' \to H`. -/
 theorem map_comp (φ : H' →ₐc[k] H) (ψ : H'' →ₐc[k] H') :
     map (φ.comp ψ) = map ψ ∘ₗ map φ :=
   LinearMap.ext fun _ ↦ ext fun _ ↦ by simp
 
-/-- The map `a(φ)` is continuous, as is every linear map out of a space with the module
+/-- The map $`a(\varphi)` is continuous, as is every linear map out of a space with the module
 topology. -/
 @[fun_prop]
 theorem continuous_map (φ : H' →ₐc[k] H) : Continuous (map φ) :=
@@ -217,7 +226,7 @@ end map
 section pairing
 
 variable (H) in
-/-- The pairing `a ↦ a χ` with a character `χ`, as a linear functional on `a_G`. -/
+/-- The pairing $`a \mapsto a \chi` with a character {lean}`χ`, as a linear functional on $`a_G`. -/
 def pairing (χ : GroupLike k H) : RealCharacterSpace k H →ₗ[ℝ] ℝ where
   toFun a := a χ
   map_add' _ _ := (rfl)
@@ -227,7 +236,7 @@ def pairing (χ : GroupLike k H) : RealCharacterSpace k H →ₗ[ℝ] ℝ where
 theorem pairing_apply (χ : GroupLike k H) (a : RealCharacterSpace k H) : pairing H χ a = a χ :=
   (rfl)
 
-/-- The pairing with a finite generating set of characters is injective on `a_G`. -/
+/-- The pairing with a finite generating set of characters is injective on $`a_G`. -/
 private theorem ker_pi_pairing {s : Set (GroupLike k H)} (hs : Subgroup.closure s = ⊤) :
     LinearMap.ker (LinearMap.pi fun χ : s ↦ pairing H χ.val) = ⊥ := by
   refine LinearMap.ker_eq_bot'.2 fun a ha ↦ ext fun χ ↦ ?_
@@ -238,21 +247,21 @@ private theorem ker_pi_pairing {s : Set (GroupLike k H)} (hs : Subgroup.closure 
   | mul χ ψ _ _ hχ hψ => simp [hχ, hψ]
   | inv χ _ hχ => simp [hχ]
 
-/-- When the characters `X*_k(G)` are finitely generated, `a_G` is finite-dimensional: pairing
-with a finite generating set embeds it in a finite product of copies of `ℝ`. -/
+/-- When the characters $`X^*_k(G)` are finitely generated, $`a_G` is finite-dimensional: pairing
+with a finite generating set embeds it in a finite product of copies of $`\mathbb{R}`. -/
 instance [Group.FG (GroupLike k H)] : FiniteDimensional ℝ (RealCharacterSpace k H) := by
   obtain ⟨s, hs, hsfin⟩ := Group.fg_iff.1 ‹Group.FG (GroupLike k H)›
   have : Finite s := hsfin.to_subtype
   exact Module.Finite.of_injective _ (LinearMap.ker_eq_bot.1 (ker_pi_pairing hs))
 
-/-- The pairing with a character is continuous on `a_G`. -/
+/-- The pairing with a character is continuous on $`a_G`. -/
 @[fun_prop]
 theorem continuous_apply (χ : GroupLike k H) :
     Continuous fun a : RealCharacterSpace k H ↦ a χ :=
   IsModuleTopology.continuous_of_linearMap (pairing H χ)
 
-/-- **Continuity is tested on characters.** When the group of characters `X*_k(G)` is finitely
-generated, a map into `a_G` is continuous exactly when its pairing with each character is. -/
+/-- *Continuity is tested on characters.* When the group of characters $`X^*_k(G)` is finitely
+generated, a map into $`a_G` is continuous exactly when its pairing with each character is. -/
 theorem continuous_iff [Group.FG (GroupLike k H)] {X : Type*} [TopologicalSpace X]
     {f : X → RealCharacterSpace k H} : Continuous f ↔ ∀ χ, Continuous fun x ↦ f x χ := by
   refine ⟨fun hf χ ↦ (continuous_apply χ).comp hf, fun hf ↦ ?_⟩
@@ -274,15 +283,15 @@ variable {k H : Type*} [CommSemiring k] [CommSemiring H] [HopfAlgebra k H]
 
 variable [Module.Free ℤ (Additive (GroupLike k H))] [Module.Finite ℤ (Additive (GroupLike k H))]
 
-/-- A basis of the free abelian group `X*_k(G)` identifies `a_G` with the real functions on its
+/-- A basis of the free abelian group $`X^*_k(G)` identifies $`a_G` with the real functions on its
 index set. -/
 private def equivFun :
     RealCharacterSpace k H ≃ₗ[ℝ] (Free.ChooseBasisIndex ℤ (Additive (GroupLike k H)) → ℝ) :=
   (linearEquiv k H).trans ((addMonoidHomLequivInt ℝ).trans
     ((Free.chooseBasis ℤ (Additive (GroupLike k H))).constr ℝ).symm)
 
-/-- **The dimension of `a_G`.** When the characters `X*_k(G)` form a free abelian group of finite
-rank, `a_G` is a real vector space of dimension that rank. -/
+/-- *The dimension of $`a_G`.* When the characters $`X^*_k(G)` form a free abelian group of finite
+rank, $`a_G` is a real vector space of dimension that rank. -/
 theorem finrank_eq :
     finrank ℝ (RealCharacterSpace k H) = finrank ℤ (Additive (GroupLike k H)) := by
   rw [equivFun.finrank_eq, Module.finrank_pi, finrank_eq_card_chooseBasisIndex]

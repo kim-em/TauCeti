@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Epi
 public import Mathlib.Algebra.Category.Ring.Epi
 
+set_option doc.verso true
+
 /-!
 # Finite homomorphisms with trivial kernel
 
@@ -18,13 +20,13 @@ injectivity on field-valued points alone would not detect infinitesimal kernels.
 
 A homomorphism with trivial kernel is injective on points over every algebra, so its coordinate
 map is an epimorphism of commutative rings
-(`CommHopfAlgCat.Hom.epi_ofHom_of_kernelHopfIdeal_eq_augmentation`). The finite case then uses
+({name}`CommHopfAlgCat.Hom.epi_ofHom_of_kernelHopfIdeal_eq_augmentation`). The finite case then uses
 Mathlib's theorem that a finite ring epimorphism is surjective. This supplies the trivial-kernel
 criterion for isogenies without assuming smoothness or a field base.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.
 -/
 
 public section

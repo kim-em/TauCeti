@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Solvable.LieKolchin
 import TauCeti.LinearAlgebra.Unimodular
 import Mathlib.RingTheory.HopfAlgebra.GroupLike
 
+set_option doc.verso true
+
 /-!
 # Affine charts containing solvable projective orbits
 

@@ -17,57 +17,66 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.ClosedPoint
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ChartEquality
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Coordinate.Map
 import TauCeti.RingTheory.Spectrum.Prime.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of the multiplicative group on the projective line
 
-Let `𝔾ₘ = Spec R[T, T⁻¹]` act on `R²` by `t • (u, v) = (t u, v)`, and hence on the projective
-line `ℙ¹ = ℙ(R²)` by `t • [u : v] = [t u : v]`. This file computes the orbits of this action, as
-the full images of the projective orbit morphisms `𝔾ₘ ⟶ ℙ¹`, nonclosed points included. Over a
-field `k`:
+Let $`\mathbb{G}_m = \operatorname{Spec} R[T, T^{-1}]` act on $`R^2` by
+$`t \cdot (u, v) = (t u, v)`, and hence on the projective line $`\mathbb{P}^1 = \mathbb{P}(R^2)` by
+$`t \cdot [u : v] = [t u : v]`. This file computes the orbits of this action, as the full images of
+the projective orbit morphisms $`\mathbb{G}_m \longrightarrow \mathbb{P}^1`, nonclosed points
+included. Over a field $`k`:
 
-* the lines `[1 : 0]` and `[0 : 1]` through the two standard basis vectors are fixed by the whole
+* the lines $`[1 : 0]` and $`[0 : 1]` through the two standard basis vectors are fixed by the whole
   group scheme, so their orbits are single closed points;
-* the orbit of `[1 : 1]` is dense in `ℙ¹` (over any commutative ring) and consists of all points
-  except the two fixed points, so it is not closed;
+* the orbit of $`[1 : 1]` is dense in $`\mathbb{P}^1` (over any commutative ring) and consists of
+  all points except the two fixed points, so it is not closed;
 * hence the boundary of that orbit, its closure minus the orbit, is exactly the two fixed points.
 
-This is the standard example of the closed-orbit lemma: the open orbit has a boundary made of
-orbits of smaller dimension, and these are closed. Over `ℂ` the open orbit is `ℂ*`, embedded as
-`t ↦ [t : 1]`, and its boundary is the two closed fixed points `0` and `∞`.
+This is the standard example of the closed-orbit lemma: the open orbit has a boundary made of orbits
+of smaller dimension, and these are closed. Over $`\mathbb{C}` the open orbit is $`\mathbb{C}^*`,
+embedded as $`t \mapsto [t : 1]`, and its boundary is the two closed fixed points $`0` and
+$`\infty`.
 
-The fixed points are lines spanned by weight vectors. The orbit of `[1 : 1]` is dense because its
-orbit coordinates satisfy no homogeneous relation: after identifying the forms on `R²` with
-`R[X₀, X₁]`, they are the dehomogenization `f ↦ f(T, 1)`, which is injective on forms of each
-degree. The orbit itself is computed by identifying `ℙ(k²)` with the standard projective line
-`Proj k[X₀, X₁]` through the dual basis: the orbit morphism becomes the localization
-`Spec k[T, T⁻¹] ⟶ Spec k[X]` followed by the standard chart `D₊(X₁)`, so the orbit is the overlap
-`D₊(X₀) ∩ D₊(X₁)` of the two standard charts. Its complement is the two fixed points, over any
-field and including nonclosed points.
+The fixed points are lines spanned by weight vectors. The orbit of $`[1 : 1]` is dense because its
+orbit coordinates satisfy no homogeneous relation: after identifying the forms on $`R^2` with
+$`R[X_0, X_1]`, they are the dehomogenization $`f \mapsto f(T, 1)`, which is injective on forms of
+each degree. The orbit itself is computed by identifying $`\mathbb{P}(k^2)` with the standard
+projective line $`\operatorname{Proj} k[X_0, X_1]` through the dual basis: the orbit morphism
+becomes the localization
+$`\operatorname{Spec} k[T, T^{-1}] \longrightarrow \operatorname{Spec} k[X]` followed by the
+standard chart $`D_+(X_1)`, so the orbit is the overlap $`D_+(X_0) \cap D_+(X_1)` of the two
+standard charts. Its complement is the two fixed points, over any field and including nonclosed
+points.
 
 ## Main declarations
 
-* `TauCeti.MultiplicativeGroup.scalingComodule`: the representation `t • (u, v) = (t u, v)` of
-  `𝔾ₘ` on `R²`, over any commutative ring.
-* `TauCeti.MultiplicativeGroup.range_projectiveOrbitMap_single`: the orbits of `[1 : 0]` and
-  `[0 : 1]` are single points.
-* `TauCeti.MultiplicativeGroup.isClosed_range_projectiveOrbitMap_single`: these orbits are closed.
-* `TauCeti.MultiplicativeGroup.dense_range_projectiveOrbitMap_one`: the orbit of `[1 : 1]` is
-  dense.
-* `TauCeti.MultiplicativeGroup.projectiveOrbitMap_one_comp_symmetricAlgebraMapIso_hom`: on the
-  standard projective line, the orbit morphism of `[1 : 1]` is the chart `D₊(X₁)` on `D(X)`.
-* `TauCeti.MultiplicativeGroup.range_projectiveOrbitMap_one`: the orbit of `[1 : 1]` is the
-  complement of the two fixed points.
-* `TauCeti.MultiplicativeGroup.projectiveOrbitMap_single_notMem_range_one` and
-  `TauCeti.MultiplicativeGroup.not_isClosed_range_projectiveOrbitMap_one`: it misses both fixed
-  points, so it is not closed.
-* `TauCeti.MultiplicativeGroup.closure_diff_range_projectiveOrbitMap_one`: its boundary consists
-  of the two fixed points.
+* {forward}`TauCeti.MultiplicativeGroup.scalingComodule`: the representation
+  $`t \cdot (u, v) = (t u, v)` of $`\mathbb{G}_m` on $`R^2`, over any commutative ring.
+* {forward}`TauCeti.MultiplicativeGroup.range_projectiveOrbitMap_single`: the orbits of $`[1 : 0]`
+  and $`[0 : 1]` are single points.
+* {forward}`TauCeti.MultiplicativeGroup.isClosed_range_projectiveOrbitMap_single`: these orbits are
+  closed.
+* {forward}`TauCeti.MultiplicativeGroup.dense_range_projectiveOrbitMap_one`: the orbit of $`[1 : 1]`
+  is dense.
+* {forward}`TauCeti.MultiplicativeGroup.projectiveOrbitMap_one_comp_symmetricAlgebraMapIso_hom`: on
+  the standard projective line, the orbit morphism of $`[1 : 1]` is the chart $`D_+(X_1)` on
+  $`D(X)`.
+* {forward}`TauCeti.MultiplicativeGroup.range_projectiveOrbitMap_one`: the orbit of $`[1 : 1]` is
+  the complement of the two fixed points.
+* {forward}`TauCeti.MultiplicativeGroup.projectiveOrbitMap_single_notMem_range_one` and
+  {forward}`TauCeti.MultiplicativeGroup.not_isClosed_range_projectiveOrbitMap_one`: it misses both
+  fixed points, so it is not closed.
+* {forward}`TauCeti.MultiplicativeGroup.closure_diff_range_projectiveOrbitMap_one`: its boundary
+  consists of the two fixed points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., GTM 126, Springer (1991), §1.8.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., GTM 126, Springer (1991), §1.8.
 -/
 
 public section
@@ -82,7 +91,7 @@ section Ring
 
 variable (R : Type u) [CommRing R]
 
-/-- The weights `T` and `1` of the two standard basis vectors of `R²`. -/
+/-- The weights {name}`T` and $`1` of the two standard basis vectors of $`R^2`. -/
 noncomputable def scalingWeight : Fin 2 → GroupLike R R[T;T⁻¹] :=
   ![groupLikeT R, 1]
 
@@ -94,11 +103,12 @@ theorem scalingWeight_zero : scalingWeight R 0 = groupLikeT R :=
 theorem scalingWeight_one : scalingWeight R 1 = 1 :=
   (rfl)
 
-/-- The coefficient matrix `diag(T, 1)` of the representation `t • (u, v) = (t u, v)`. -/
+/-- The coefficient matrix $`\operatorname{diag}(T, 1)` of the representation
+$`t \cdot (u, v) = (t u, v)`. -/
 private noncomputable def scalingMatrix : Matrix (Fin 2) (Fin 2) R[T;T⁻¹] :=
   Matrix.diagonal fun i ↦ (scalingWeight R i).val
 
-/-- The diagonal matrix of group-like elements `diag(T, 1)` is multiplicative. -/
+/-- The diagonal matrix of group-like elements $`\operatorname{diag}(T, 1)` is multiplicative. -/
 private theorem map_comul_scalingMatrix :
     (scalingMatrix R).map (Bialgebra.comulAlgHom R R[T;T⁻¹]) =
       (scalingMatrix R).map (Algebra.TensorProduct.includeLeft (R := R) (S := R)) *
@@ -108,29 +118,30 @@ private theorem map_comul_scalingMatrix :
     simp [scalingMatrix, scalingWeight, Matrix.mul_apply, Fin.sum_univ_two, comul_T,
       Algebra.TensorProduct.one_def]
 
-/-- The counit sends `diag(T, 1)` to the identity matrix. -/
+/-- The counit sends $`\operatorname{diag}(T, 1)` to the identity matrix. -/
 private theorem counit_scalingMatrix (i j : Fin 2) :
     Coalgebra.counit (R := R) (scalingMatrix R i j) =
       (Pi.basisFun R (Fin 2)).repr ((Pi.basisFun R (Fin 2)) j) i := by
   fin_cases i <;> fin_cases j <;> simp [scalingMatrix, scalingWeight, counit_T]
 
-/-- The representation of `𝔾ₘ` on `R²` in which a point `t` acts by `(u, v) ↦ (t u, v)`: the
-first standard basis vector has weight `T` and the second has weight `1`. Install it with
-`attribute [local instance] TauCeti.MultiplicativeGroup.scalingComodule`. -/
+/-- The representation of $`\mathbb{G}_m` on $`R^2` in which a point $`t` acts by
+$`(u, v) \mapsto (t u, v)`: the first standard basis vector has weight {name}`T` and the second has
+weight $`1`. Install it with
+{lit}`attribute [local instance] TauCeti.MultiplicativeGroup.scalingComodule`. -/
 @[instance_reducible]
 noncomputable def scalingComodule : Comodule R R[T;T⁻¹] (Fin 2 → R) :=
   matrixComodule R (scalingMatrix R) (map_comul_scalingMatrix R) (counit_scalingMatrix R)
 
 attribute [local instance] scalingComodule
 
-/-- The `i`-th standard basis vector of `R²` has weight `scalingWeight R i`. -/
+/-- The {lean}`i`-th standard basis vector of $`R^2` has weight {lean}`scalingWeight R i`. -/
 theorem single_mem_weightSpace (i : Fin 2) :
     (Pi.single i 1 : Fin 2 → R) ∈ GroupLike.weightSpace (M := Fin 2 → R) (scalingWeight R i) := by
   rw [GroupLike.mem_weightSpace, scalingComodule, matrixComodule_coact, ← Pi.basisFun_apply,
     matrixCoact_apply_basisFun, Fin.sum_univ_two]
   fin_cases i <;> simp [scalingMatrix]
 
-/-- A rational point `t` of `𝔾ₘ` acts on `R²` by `(u, v) ↦ (t u, v)`. -/
+/-- A rational point {lean}`t` of $`\mathbb{G}_m` acts on $`R^2` by $`(u, v) \mapsto (t u, v)`. -/
 theorem basePointsRepresentation_pointsMulEquiv_symm (t : Rˣ) (v : Fin 2 → R) :
     basePointsRepresentation (H := R[T;T⁻¹]) (Fin 2 → R) (pointsMulEquiv.symm t) v =
       ![t * v 0, v 1] := by
@@ -147,12 +158,12 @@ theorem basePointsRepresentation_pointsMulEquiv_symm (t : Rˣ) (v : Fin 2 → R)
 theorem isUnimodular_single (i : Fin 2) : Module.IsUnimodular R (Pi.single i 1 : Fin 2 → R) :=
   Module.isUnimodular_of_apply_eq_one (f := LinearMap.proj i) (by simp)
 
-/-- The vector `(1, 1)` is unimodular. -/
+/-- The vector $`(1, 1)` is unimodular. -/
 theorem isUnimodular_one : Module.IsUnimodular R (1 : Fin 2 → R) :=
   Module.isUnimodular_of_apply_eq_one (f := LinearMap.proj 0) (by simp)
 
-/-- The matrix coefficients of `(1, 1)`: `φ ↦ φ(1, 0) T + φ(0, 1)`. These are the orbit
-coordinates of `[1 : 1]` on linear forms. -/
+/-- The matrix coefficients of $`(1, 1)`: $`\varphi \mapsto \varphi(1, 0) T + \varphi(0, 1)`. These
+are the orbit coordinates of $`[1 : 1]` on linear forms. -/
 theorem matrixCoefficient_one (φ : Module.Dual R (Fin 2 → R)) :
     matrixCoefficient (C := R[T;T⁻¹]) φ (1 : Fin 2 → R) =
       φ (Pi.single 0 1) • T 1 + φ (Pi.single 1 1) • 1 := by
@@ -164,8 +175,8 @@ theorem matrixCoefficient_one (φ : Module.Dual R (Fin 2 → R)) :
     GroupLike.matrixCoefficient_of_mem_weightSpace (single_mem_weightSpace R 1)]
   simp
 
-/-- After identifying the forms on `R²` with `R[X₀, X₁]` through the dual basis, the orbit
-coordinates of `(1, 1)` are the dehomogenization `f ↦ f(T, 1)`. -/
+/-- After identifying the forms on $`R^2` with $`R[X_0, X_1]` through the dual basis, the orbit
+coordinates of $`(1, 1)` are the dehomogenization $`f \mapsto f(T, 1)`. -/
 theorem orbitCoordinates_one_comp_map_toDual :
     (orbitCoordinates (H := R[T;T⁻¹]) (1 : Fin 2 → R)).comp
         (SymmetricAlgebra.map R (Pi.basisFun R (Fin 2)).toDual) =
@@ -182,7 +193,7 @@ theorem orbitCoordinates_one_comp_map_toDual :
     AlgebraicGeometry.projectiveLine.ι_eq_smul_coord_add_smul_coord R 1 (Pi.single i 1)]
   fin_cases i <;> simp [hX, hdual]
 
-/-- No nonzero form vanishes on the orbit coordinates of `(1, 1)`. -/
+/-- No nonzero form vanishes on the orbit coordinates of $`(1, 1)`. -/
 theorem eq_zero_of_orbitCoordinates_one_eq_zero {n : ℕ}
     {s : SymmetricAlgebra R (Module.Dual R (Fin 2 → R))}
     (hs : s ∈ TauCeti.SymmetricAlgebra.homogeneousSubmodule R (Module.Dual R (Fin 2 → R)) n)
@@ -204,7 +215,7 @@ theorem eq_zero_of_orbitCoordinates_one_eq_zero {n : ℕ}
     AlgebraicGeometry.projectiveLine.dehomogenize_eq_zero_iff R 1 hs'] at hcomp
   rw [← hss', hcomp, map_zero]
 
-/-- The orbit of `[1 : 1]` is dense in the projective line. -/
+/-- The orbit of $`[1 : 1]` is dense in the projective line. -/
 theorem dense_range_projectiveOrbitMap_one :
     Dense (Set.range (projectiveOrbitMap (H := R[T;T⁻¹]) (1 : Fin 2 → R) (isUnimodular_one R))) :=
   dense_range_projectiveOrbitMap _ _ fun _ _ _ hs ↦ eq_zero_of_orbitCoordinates_one_eq_zero R hs
@@ -217,7 +228,7 @@ variable (k : Type u) [Field k]
 
 attribute [local instance] scalingComodule
 
-/-- The orbits of the two lines `[1 : 0]` and `[0 : 1]` spanned by the standard basis vectors are
+/-- The orbits of the two lines $`[1 : 0]` and $`[0 : 1]` spanned by the standard basis vectors are
 single points: these lines are fixed by the whole group scheme. -/
 theorem range_projectiveOrbitMap_single (i : Fin 2) :
     Set.range (projectiveOrbitMap (H := k[T;T⁻¹]) (Pi.single i 1) (isUnimodular_single k i)) =
@@ -225,14 +236,14 @@ theorem range_projectiveOrbitMap_single (i : Fin 2) :
         (AlgHom.kernelPoint (Bialgebra.counitAlgHom k k[T;T⁻¹]))} :=
   range_projectiveOrbitMap_of_mem_weightSpace (single_mem_weightSpace k i) _
 
-/-- The orbits of `[1 : 0]` and `[0 : 1]` are closed. -/
+/-- The orbits of $`[1 : 0]` and $`[0 : 1]` are closed. -/
 theorem isClosed_range_projectiveOrbitMap_single (i : Fin 2) :
     IsClosed (Set.range
       (projectiveOrbitMap (H := k[T;T⁻¹]) (Pi.single i 1) (isUnimodular_single k i))) := by
   rw [range_projectiveOrbitMap_single, ← mem_closedPoints_iff]
   exact projectiveOrbitMap_kernelPoint_mem_closedPoints _ _ _
 
-/-- The fixed points `[1 : 0]` and `[0 : 1]` are not on the orbit of `[1 : 1]`. -/
+/-- The fixed points $`[1 : 0]` and $`[0 : 1]` are not on the orbit of $`[1 : 1]`. -/
 theorem projectiveOrbitMap_single_notMem_range_one (i : Fin 2) :
     projectiveOrbitMap (H := k[T;T⁻¹]) (Pi.single i 1) (isUnimodular_single k i)
         (AlgHom.kernelPoint (Bialgebra.counitAlgHom k k[T;T⁻¹])) ∉
@@ -250,7 +261,7 @@ theorem projectiveOrbitMap_single_notMem_range_one (i : Fin 2) :
       GroupLike.matrixCoefficient_of_mem_weightSpace (single_mem_weightSpace k i)]
     fin_cases i <;> simp [φ]
 
-/-- The orbit of `[1 : 1]` is not closed. -/
+/-- The orbit of $`[1 : 1]` is not closed. -/
 theorem not_isClosed_range_projectiveOrbitMap_one :
     ¬ IsClosed
       (Set.range (projectiveOrbitMap (H := k[T;T⁻¹]) (1 : Fin 2 → k) (isUnimodular_one k))) := by
@@ -259,9 +270,10 @@ theorem not_isClosed_range_projectiveOrbitMap_one :
   rw [← h.closure_eq, (dense_range_projectiveOrbitMap_one k).closure_eq]
   trivial
 
-/-- After identifying the projective line of lines in `k²` with the standard projective line
-`Proj k[X₀, X₁]` through the dual basis, the orbit morphism of `[1 : 1]` is the localization
-`Spec k[T, T⁻¹] ⟶ Spec k[X]` followed by the standard chart `D₊(X₁)`. -/
+/-- After identifying the projective line of lines in $`k^2` with the standard projective line
+$`\operatorname{Proj} k[X_0, X_1]` through the dual basis, the orbit morphism of $`[1 : 1]` is the
+localization $`\operatorname{Spec} k[T, T^{-1}] \longrightarrow \operatorname{Spec} k[X]` followed
+by the standard chart $`D_+(X_1)`. -/
 theorem projectiveOrbitMap_one_comp_symmetricAlgebraMapIso_hom :
     projectiveOrbitMap (H := k[T;T⁻¹]) (1 : Fin 2 → k) (isUnimodular_one k) ≫
         (Proj.symmetricAlgebraMapIso k (Pi.basisFun k (Fin 2)).toDualEquiv).hom =
@@ -305,7 +317,7 @@ theorem projectiveOrbitMap_one_comp_symmetricAlgebraMapIso_hom :
     AlgebraicGeometry.projectiveLine.awayEquivPolynomial_mk,
     AlgebraicGeometry.projectiveLine.dehomogenize_coord_self]
 
-/-- On the standard projective line, the fixed point `[eᵢ]` lies off the chart `D₊(X_{1-i})`. -/
+/-- On the standard projective line, the fixed point $`[e_i]` lies off the chart $`D_+(X_{1-i})`. -/
 private theorem symmetricAlgebraMapIso_hom_single_notMem_range (i : Fin 2) :
     (Proj.symmetricAlgebraMapIso k (Pi.basisFun k (Fin 2)).toDualEquiv).hom
         (projectiveOrbitMap (H := k[T;T⁻¹]) (Pi.single i 1) (isUnimodular_single k i)
@@ -328,8 +340,8 @@ private theorem symmetricAlgebraMapIso_hom_single_notMem_range (i : Fin 2) :
   · simpa using (Pi.basisFun k (Fin 2)).toDual_apply 1 0
   · simpa using (Pi.basisFun k (Fin 2)).toDual_apply 0 1
 
-/-- The orbit of `[1 : 1]` consists of all points of the projective line except the two fixed
-points `[1 : 0]` and `[0 : 1]`, nonclosed points included. -/
+/-- The orbit of $`[1 : 1]` consists of all points of the projective line except the two fixed
+points $`[1 : 0]` and $`[0 : 1]`, nonclosed points included. -/
 theorem range_projectiveOrbitMap_one :
     Set.range (projectiveOrbitMap (H := k[T;T⁻¹]) (1 : Fin 2 → k) (isUnimodular_one k)) =
       {projectiveOrbitMap (H := k[T;T⁻¹]) (Pi.single 0 1) (isUnimodular_single k 0)
@@ -384,8 +396,8 @@ theorem range_projectiveOrbitMap_one :
     (projectiveOrbitMap_one_comp_symmetricAlgebraMapIso_hom k)).trans
       ((congrArg _ hp).trans hq))⟩
 
-/-- The boundary of the orbit of `[1 : 1]` consists exactly of the two fixed points `[1 : 0]`
-and `[0 : 1]`. -/
+/-- The boundary of the orbit of $`[1 : 1]` consists exactly of the two fixed points $`[1 : 0]`
+and $`[0 : 1]`. -/
 theorem closure_diff_range_projectiveOrbitMap_one :
     closure (Set.range (projectiveOrbitMap (H := k[T;T⁻¹]) (1 : Fin 2 → k) (isUnimodular_one k))) \
         Set.range (projectiveOrbitMap (H := k[T;T⁻¹]) (1 : Fin 2 → k) (isUnimodular_one k)) =

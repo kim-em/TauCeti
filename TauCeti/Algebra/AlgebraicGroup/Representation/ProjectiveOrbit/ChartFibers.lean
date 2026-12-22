@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Basi
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Naturality
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ChartEquality
 
+set_option doc.verso true
+
 /-!
 # Algebra-valued fibers of projective orbit maps on standard charts
 
@@ -24,13 +26,15 @@ unimodular, and the chart is specified by a linear functional whose evaluated ma
 coefficient is a unit at one of the two points (equality of the morphisms then forces it at
 the other).
 
-The chart computation follows `Comodule.projectiveOrbitMap` and
-`Proj.fromOfGlobalSections_naturality`. Unit rescaling is tested by the degree-zero
-localization maps, rather than by the underlying homogeneous prime ideals.
+The chart computation follows
+{name (full := TauCeti.Comodule.projectiveOrbitMap)}`Comodule.projectiveOrbitMap` and
+{name (full := AlgebraicGeometry.Proj.fromOfGlobalSections_naturality)}`Proj.fromOfGlobalSections_naturality`.
+Unit rescaling is tested by the degree-zero localization maps, rather than by the underlying
+homogeneous prime ideals.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f.
 -/
 
 public section
@@ -46,7 +50,7 @@ variable {R H M A : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H]
   [Module.Finite R M] [Module.Projective R M] [CommRing A] [Algebra R A]
 
 /-- On a chart with a unit evaluated matrix coefficient, an algebra-valued orbit map
-is `Spec` of the degree-zero homogeneous coordinate map followed by the chart inclusion. -/
+is {name}`Spec` of the degree-zero homogeneous coordinate map followed by the chart inclusion. -/
 theorem projectiveOrbitMap_SpecMap_eq_awayLift (m : M) (hm : Module.IsUnimodular R m)
     (g : H →ₐ[R] A) (φ : Module.Dual R M) (hg : IsUnit (g (matrixCoefficient (C := H) φ m))) :
     Spec.map (CommRingCat.ofHom g.toRingHom) ≫ projectiveOrbitMap (H := H) m hm =

@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.Invariants
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearHom
 
+set_option doc.verso true
+
 /-!
 # Normal-subgroup equivariant linear maps
 
-For the normal closed subgroup cut out by a Hopf ideal `I` in a reduced finite-type
-Hopf algebra `H` over an algebraically closed field, the subgroup-invariant vectors in the
+For the normal closed subgroup cut out by a Hopf ideal $`I` in a reduced finite-type
+Hopf algebra $`H` over an algebraically closed field, the subgroup-invariant vectors in the
 linear Hom comodule form an ambient subcomodule. The source is finite-dimensional and the
 target is arbitrary; the Hom criteria work over any commutative base ring with a finite
 projective source. Its elements are exactly the maps intertwining the subgroup's actions over
@@ -24,14 +26,16 @@ conjugation representation on subgroup-equivariant endomorphisms. Such endomorph
 every character space. This representation is used to realize normal closed subgroups as
 kernels of representations.
 
-The construction uses `HopfIdeal.IsNormal.weightSpaceOneSubcomodule`, the existing
-`Comodule.linearHom` and its scalar-extension conjugation formula; subgroup invariance is detected
-at the universal subgroup point rather than at rational points of the subgroup.
+The construction uses
+{name (full := TauCeti.HopfIdeal.IsNormal.weightSpaceOneSubcomodule)}`HopfIdeal.IsNormal.weightSpaceOneSubcomodule`,
+the existing {name (full := TauCeti.Comodule.linearHom)}`Comodule.linearHom` and its
+scalar-extension conjugation formula; subgroup invariance is detected at the universal subgroup
+point rather than at rational points of the subgroup.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §11.5.
-* A. Borel, *Linear Algebraic Groups*, §5.5.
+* J. E. Humphreys, _Linear Algebraic Groups_, §11.5.
+* A. Borel, _Linear Algebraic Groups_, §5.5.
 -/
 
 public section

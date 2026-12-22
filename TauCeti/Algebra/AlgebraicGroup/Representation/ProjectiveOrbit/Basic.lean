@@ -8,31 +8,35 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Unimodular
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Grading
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective orbit morphisms of Hopf comodules
 
-For a unimodular vector `m` in a finite projective comodule `M` over a commutative Hopf
-algebra `H`, construct the scheme morphism
+For a unimodular vector $`m` in a finite projective comodule $`M` over a commutative Hopf
+algebra $`H`, construct the scheme morphism
 
-`Spec H ⟶ Proj(Sym(M∨))`
+$`\operatorname{Spec} H \longrightarrow \operatorname{Proj}(\operatorname{Sym}(M\lor))`
 
-with homogeneous coordinates `φ ↦ c(φ, m)`. On points this sends `g` to the line through
-`g · m`, using the original action on `M`, rather than its contragredient. The dual module
-appears because its elements are the linear homogeneous coordinates of projective space.
-Over a field, every nonzero vector is unimodular. Over a general ring, unimodularity
-ensures that the vector generates a direct summand of rank one.
+with homogeneous coordinates $`\varphi \mapsto c(\varphi, m)`. On points this sends $`g` to the line
+through $`g \cdot m`, using the original action on $`M`, rather than its contragredient. The dual
+module appears because its elements are the linear homogeneous coordinates of projective space. Over
+a field, every nonzero vector is unimodular. Over a general ring, unimodularity ensures that the
+vector generates a direct summand of rank one.
 
 The matrix coefficients generate the unit ideal by
-`Comodule.span_matrixCoefficient_eq_top_iff_isUnimodular`. The construction then uses
-Mathlib's `Proj.fromOfGlobalSections`, including its chart and base-morphism formulas.
-No smoothness, reducedness, or finite-type hypothesis on `H` is imposed. If the spectrum of `H`
-is irreducible, so is the image of the orbit morphism
-(`TauCeti.Comodule.isIrreducible_range_projectiveOrbitMap`).
+{name (full := TauCeti.Comodule.span_matrixCoefficient_eq_top_iff_isUnimodular)}`Comodule.span_matrixCoefficient_eq_top_iff_isUnimodular`.
+The construction then uses Mathlib's
+{name (full := AlgebraicGeometry.Proj.fromOfGlobalSections)}`Proj.fromOfGlobalSections`, including
+its chart and base-morphism formulas. No smoothness, reducedness, or finite-type hypothesis on $`H`
+is imposed. If the spectrum of $`H` is irreducible, so is the image of the orbit morphism
+({forward}`TauCeti.Comodule.isIrreducible_range_projectiveOrbitMap`).
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f, projective orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f, projective orbits and homogeneous spaces.
 -/
 
 public section
@@ -49,8 +53,8 @@ variable {R : Type u} {H : Type v} {M : Type w}
 variable [CommSemiring R] [CommSemiring H] [Bialgebra R H]
 variable [AddCommMonoid M] [Module R M] [Comodule R H M]
 
-/-- The homogeneous coordinate map of the orbit of a vector: the linear coordinate `φ`
-pulls back to the matrix coefficient `c(φ, m)`. -/
+/-- The homogeneous coordinate map of the orbit of a vector: the linear coordinate $`\varphi`
+pulls back to the matrix coefficient $`c(\varphi, m)`. -/
 noncomputable def orbitCoordinates (m : M) : SymmetricAlgebra R (Module.Dual R M) →ₐ[R] H :=
   SymmetricAlgebra.lift ((matrixCoefficientBilinear (C := H)).flip m)
 
@@ -61,7 +65,7 @@ theorem orbitCoordinates_ι (m : M) (φ : Module.Dual R M) :
       matrixCoefficient (C := H) φ m := by
   simp [orbitCoordinates]
 
-/-- Scaling a vector by `c` scales its degree-`n` orbit coordinates by `c ^ n`. -/
+/-- Scaling a vector by {lean}`c` scales its degree-{lean}`n` orbit coordinates by $`c^n`. -/
 theorem orbitCoordinates_smul_of_mem_homogeneousSubmodule (m : M) (c : R) {n : ℕ}
     {s : SymmetricAlgebra R (Module.Dual R M)}
     (hs : s ∈ SymmetricAlgebra.homogeneousSubmodule R (Module.Dual R M) n) :

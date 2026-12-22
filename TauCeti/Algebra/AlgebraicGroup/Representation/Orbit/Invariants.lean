@@ -10,39 +10,45 @@ public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.SymmetricAlgebra
 public import TauCeti.Algebra.Coalgebra.Comodule.Dual
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Points
 import TauCeti.Algebra.HopfAlgebra.Antipode
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant polynomial functions on rational orbits and their closures
 
-Let `M` be a finite projective comodule over a commutative Hopf algebra `H` over `R`. Equipping
-`Module.Dual R M` with the contragredient comodule structure (`TauCeti.Comodule.dual`) makes the
-polynomial algebra `Sym(M*)` an `H`-comodule algebra
-(`TauCeti.ComoduleAlgebra.symmetricAlgebra`).
+Let $`M` be a finite projective comodule over a commutative Hopf algebra $`H` over $`R`. Equipping
+the dual {name}`Module.Dual` of $`M` over $`R` with the contragredient comodule structure
+({name}`TauCeti.Comodule.dual`) makes the polynomial algebra $`\operatorname{Sym}(M^*)` an
+$`H`-comodule algebra ({name}`TauCeti.ComoduleAlgebra.symmetricAlgebra`).
 
-* On any coinvariant polynomial `p ∈ Sym(M*)^H`, the orbit coordinate map at `m ∈ M` takes the
-  constant value `algebraMap R H (p(m))` (`TauCeti.Comodule.orbitCoordinates_of_mem_coinvariants`),
-  so rational group translations preserve `p(m)`
-  (`TauCeti.Comodule.lift_eval_basePointsRepresentation_of_mem_coinvariants`).
-* Over an algebraically closed field `k`, when `H` is of finite type, every coinvariant polynomial
-  `p ∈ Sym(M*)^H` is constant across the closure order on `TauCeti.Comodule.VectorOrbit k H M`: if
-  `VectorOrbit.mk w ≤ VectorOrbit.mk v`, then `p(w) = p(v)`
-  (`TauCeti.Comodule.VectorOrbit.lift_eval_eq_of_mk_le_mk_of_mem_coinvariants`).
+* On any coinvariant polynomial $`p \in \operatorname{Sym}(M^*)^H`, the orbit coordinate map at
+  $`m \in M` takes the constant value {name}`algebraMap` from $`R` to $`H` applied to $`p(m)`
+  ({forward}`TauCeti.Comodule.orbitCoordinates_of_mem_coinvariants`), so rational group translations
+  preserve $`p(m)`
+  ({forward}`TauCeti.Comodule.lift_eval_basePointsRepresentation_of_mem_coinvariants`).
+* Over an algebraically closed field $`k`, when $`H` is of finite type, every coinvariant polynomial
+  $`p \in \operatorname{Sym}(M^*)^H` is constant across the closure order on
+  {forward}`TauCeti.Comodule.VectorOrbit` for $`k`, $`H` and $`M`: if
+  {forward}`TauCeti.Comodule.VectorOrbit.mk` of $`w` is at most
+  {forward}`TauCeti.Comodule.VectorOrbit.mk` of $`v`, then $`p(w) = p(v)`
+  ({forward}`TauCeti.Comodule.VectorOrbit.lift_eval_eq_of_mk_le_mk_of_mem_coinvariants`).
 
 ## Main results
 
-* `TauCeti.Comodule.orbitCoordinates_eq_lift_symmetricAlgebraCoact`: orbit coordinates expressed
-  through the contragredient symmetric-algebra coaction and the antipode.
-* `TauCeti.Comodule.orbitCoordinates_of_mem_coinvariants`: coinvariant polynomials have scalar orbit
-  coordinates.
-* `TauCeti.Comodule.lift_eval_basePointsRepresentation_of_mem_coinvariants`: coinvariant polynomials
-  are invariant on rational orbits.
-* `TauCeti.Comodule.VectorOrbit.lift_eval_eq_of_mk_le_mk_of_mem_coinvariants`: coinvariant
+* {forward}`TauCeti.Comodule.orbitCoordinates_eq_lift_symmetricAlgebraCoact`: orbit coordinates
+  expressed through the contragredient symmetric-algebra coaction and the antipode.
+* {forward}`TauCeti.Comodule.orbitCoordinates_of_mem_coinvariants`: coinvariant polynomials have
+  scalar orbit coordinates.
+* {forward}`TauCeti.Comodule.lift_eval_basePointsRepresentation_of_mem_coinvariants`: coinvariant
+  polynomials are invariant on rational orbits.
+* {forward}`TauCeti.Comodule.VectorOrbit.lift_eval_eq_of_mk_le_mk_of_mem_coinvariants`: coinvariant
   polynomials are constant on orbit closures.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups* (2nd ed.), Springer GTM 126, §1.8.
-* J. C. Jantzen, *Representations of Algebraic Groups* (2nd ed.), AMS, Part I, §2.10.
+* A. Borel, _Linear Algebraic Groups_ (2nd ed.), Springer GTM 126, §1.8.
+* J. C. Jantzen, _Representations of Algebraic Groups_ (2nd ed.), AMS, Part I, §2.10.
 -/
 
 public section
@@ -62,8 +68,8 @@ variable {R : Type u} {H : Type v} {M : Type w}
 
 attribute [local instance] dual ComoduleAlgebra.symmetricAlgebra
 
-/-- The orbit coordinate map at `m` factors through the contragredient symmetric-algebra coaction
-followed by evaluation at `m` on the polynomial leg and the antipode on `H`. -/
+/-- The orbit coordinate map at {lean}`m` factors through the contragredient symmetric-algebra
+coaction followed by evaluation at {lean}`m` on the polynomial leg and the antipode on {lean}`H`. -/
 theorem orbitCoordinates_eq_lift_symmetricAlgebraCoact (m : M)
     (p : SymmetricAlgebra R (Module.Dual R M)) :
     orbitCoordinates (H := H) m p =
@@ -93,7 +99,7 @@ theorem orbitCoordinates_eq_lift_symmetricAlgebraCoact (m : M)
   rw [key, _root_.HopfAlgebra.antipodeAlgHom_apply, dualTensorHom_dualCoact_apply]
   exact (TauCeti.HopfAlgebra.antipode_antipode _).symm
 
-/-- **Coinvariant polynomials have constant orbit coordinates.** -/
+/-- *Coinvariant polynomials have constant orbit coordinates.* -/
 theorem orbitCoordinates_of_mem_coinvariants (m : M)
     {p : SymmetricAlgebra R (Module.Dual R M)}
     (hp : p ∈ ComoduleAlgebra.coinvariants R H (SymmetricAlgebra R (Module.Dual R M))) :
@@ -104,7 +110,7 @@ theorem orbitCoordinates_of_mem_coinvariants (m : M)
   rw [orbitCoordinates_eq_lift_symmetricAlgebraCoact m p, hcoact]
   simp
 
-/-- **Coinvariant polynomials are invariant under rational group points.** -/
+/-- *Coinvariant polynomials are invariant under rational group points.* -/
 theorem lift_eval_basePointsRepresentation_of_mem_coinvariants (m : M)
     (g : WithConv (H →ₐ[R] R)) {p : SymmetricAlgebra R (Module.Dual R M)}
     (hp : p ∈ ComoduleAlgebra.coinvariants R H (SymmetricAlgebra R (Module.Dual R M))) :
@@ -124,9 +130,10 @@ namespace VectorOrbit
 variable {k H M : Type u} [Field k] [IsAlgClosed k] [CommRing H] [HopfAlgebra k H]
   [Algebra.FiniteType k H] [AddCommGroup M] [Module k M] [Comodule k H M] [Module.Finite k M]
 
-/-- **Coinvariant polynomials are constant on orbit closures.** Over an algebraically closed field,
-if the rational orbit of `w` lies in the closure of the rational orbit of `v`, then every
-`H`-coinvariant polynomial function on `M` takes the same value at `w` and at `v`. -/
+/-- *Coinvariant polynomials are constant on orbit closures.* Over an algebraically closed field, if
+the rational orbit of {lean}`w` lies in the closure of the rational orbit of {lean}`v`, then every
+{lean}`H`-coinvariant polynomial function on {lean}`M` takes the same value at {lean}`w` and at
+{lean}`v`. -/
 theorem lift_eval_eq_of_mk_le_mk_of_mem_coinvariants {v w : M}
     (h : (mk w : VectorOrbit k H M) ≤ mk v) {p : SymmetricAlgebra k (Module.Dual k M)}
     (hp : p ∈ ComoduleAlgebra.coinvariants k H (SymmetricAlgebra k (Module.Dual k M))) :

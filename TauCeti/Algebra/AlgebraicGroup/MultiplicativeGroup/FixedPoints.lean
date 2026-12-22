@@ -10,24 +10,29 @@ public import TauCeti.Algebra.AlgebraicGroup.FixedPoints.Involution
 public import TauCeti.Algebra.AlgebraicGroup.FixedPoints.Smooth
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Basic
 import TauCeti.Algebra.Polynomial.Laurent.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of inversion on the multiplicative group
 
-Under `CommHopfAlgCat.antipodeAction` on `𝔾ₘ = Spec R[T;T⁻¹]` (`[Coalgebra.IsCocomm R R[T;T⁻¹]]`),
-the fixed-point closed subgroup scheme is `μ₂`: its `A`-points are `{ u : Aˣ | u ^ 2 = 1 }`, and
-for `IsUnit (2 : R)` it is smooth over `R` yet has disconnected spectrum when `[Nontrivial R]`.
+Under {name}`CommHopfAlgCat.antipodeAction` on $`\mathbb{G}_m = \operatorname{Spec} R[T;T^{-1}]`
+(with {name}`Coalgebra.IsCocomm` for $`R[T;T^{-1}]` over $`R`), the fixed-point closed subgroup
+scheme is $`\mu_2`: its $`A`-points are $`\{ u : A^\times \mid u^2 = 1 \}`, and for {name}`IsUnit`
+$`(2 : R)` it is smooth over $`R` yet has disconnected spectrum when {forward_lean}`[Nontrivial R]`.
 
 ## Main declarations
 
-* `TauCeti.MultiplicativeGroup.smoothCommHopfAlgProperty_fixedPoints_antipodeAction`: smoothness of
-  `(𝔾ₘ)^{ℤ/2}` over `R` when `IsUnit (2 : R)`.
-* `TauCeti.MultiplicativeGroup.image_pointsMulEquiv_fixedPoints_antipodeAction`: on `A`-points,
-  `(𝔾ₘ)^{ℤ/2}` cuts out `{ u : Aˣ | u ^ 2 = 1 }`.
-* `TauCeti.MultiplicativeGroup.not_connectedSpace_primeSpectrum_fixedPoints_antipodeAction`,
-  `TauCeti.MultiplicativeGroup.not_geometricallyConnected_fixedPoints_antipodeAction`: for
-  `[Nontrivial R]` with `IsUnit (2 : R)` (and over any field `k` with `(2 : k) ≠ 0`), `(𝔾ₘ)^{ℤ/2}`
-  has disconnected spectrum and is not geometrically connected.
+* {forward}`TauCeti.MultiplicativeGroup.smoothCommHopfAlgProperty_fixedPoints_antipodeAction`:
+  smoothness of $`(\mathbb{G}_m)^{\mathbb{Z}/2}` over $`R` when {name}`IsUnit` $`(2 : R)`.
+* {forward}`TauCeti.MultiplicativeGroup.image_pointsMulEquiv_fixedPoints_antipodeAction`: on
+  $`A`-points, $`(\mathbb{G}_m)^{\mathbb{Z}/2}` cuts out $`\{ u : A^\times \mid u^2 = 1 \}`.
+* {forward}`TauCeti.MultiplicativeGroup.not_connectedSpace_primeSpectrum_fixedPoints_antipodeAction`,
+  {forward}`TauCeti.MultiplicativeGroup.not_geometricallyConnected_fixedPoints_antipodeAction`: for
+  {forward_lean}`[Nontrivial R]` with {name}`IsUnit` $`(2 : R)` (and over any field $`k` with
+  $`(2 : k) \ne 0`), $`(\mathbb{G}_m)^{\mathbb{Z}/2}` has disconnected spectrum and is not
+  geometrically connected.
 -/
 
 public section
@@ -49,7 +54,8 @@ private noncomputable abbrev invFixed (R : Type u) [CommRing R] :=
 private noncomputable abbrev mkInvFixed (R : Type u) [CommRing R] :=
   mkFixedPoints fun θ ↦ (antipodeAction (_root_.CommHopfAlgCat.of R R[T;T⁻¹]) θ).asIso.hom
 
-/-- When `2` is invertible in `R`, `(𝔾ₘ)^{ℤ/2}` under inversion is smooth over `R`. -/
+/-- When $`2` is invertible in {lean}`R`, $`(\mathbb{G}_m)^{\mathbb{Z}/2}` under inversion is smooth
+over {lean}`R`. -/
 theorem smoothCommHopfAlgProperty_fixedPoints_antipodeAction (h2 : IsUnit (2 : R)) :
     smoothCommHopfAlgProperty R
       (fixedPoints fun θ ↦ (antipodeAction (_root_.CommHopfAlgCat.of R R[T;T⁻¹]) θ).asIso.hom) := by
@@ -60,7 +66,8 @@ theorem smoothCommHopfAlgProperty_fixedPoints_antipodeAction (h2 : IsUnit (2 : R
     ((smoothCommHopfAlgProperty_iff _).mpr (inferInstanceAs (Algebra.Smooth R R[T;T⁻¹])))
     (antipodeAction (_root_.CommHopfAlgCat.of R R[T;T⁻¹])) (by rwa [hcard, Nat.cast_two])
 
-/-- Under `pointsMulEquiv`, inversion-fixed `A`-points of `𝔾ₘ` are `{ u : Aˣ | u ^ 2 = 1 }`. -/
+/-- Under {name}`pointsMulEquiv`, inversion-fixed {lean}`A`-points of $`\mathbb{G}_m` are
+{lean}`{ u : Aˣ | u ^ 2 = 1 }`. -/
 theorem image_pointsMulEquiv_fixedPoints_antipodeAction (A : Type w) [CommRing A] [Algebra R A] :
     pointsMulEquiv (R := R) (A := A) ''
         Set.range (BialgHom.mapDomain (A := A)
@@ -121,8 +128,8 @@ private theorem exists_nontrivial_idempotent_fixedPoints_antipodeAction [Nontriv
       smul_zero] at h2'
     exact zero_ne_one h2'
 
-/-- Over a nontrivial commutative ring `R` in which `2` is invertible, the fixed-point coordinate
-ring of `𝔾ₘ` under inversion has disconnected prime spectrum. -/
+/-- Over a nontrivial commutative ring {lean}`R` in which $`2` is invertible, the fixed-point
+coordinate ring of $`\mathbb{G}_m` under inversion has disconnected prime spectrum. -/
 theorem not_connectedSpace_primeSpectrum_fixedPoints_antipodeAction [Nontrivial R]
     (h2 : IsUnit (2 : R)) :
     ¬ ConnectedSpace (PrimeSpectrum
@@ -134,8 +141,8 @@ theorem not_connectedSpace_primeSpectrum_fixedPoints_antipodeAction [Nontrivial 
 
 end CommRing
 
-/-- Over any field `k` with `(2 : k) ≠ 0`, `(𝔾ₘ)^{ℤ/2}` under inversion is not geometrically
-connected. -/
+/-- Over any field {lean}`k` with $`(2 : k) \ne 0`, $`(\mathbb{G}_m)^{\mathbb{Z}/2}` under inversion
+is not geometrically connected. -/
 theorem not_geometricallyConnected_fixedPoints_antipodeAction {k : Type u} [Field k]
     (h2 : (2 : k) ≠ 0) :
     ¬ geometricallyConnectedCommHopfAlgProperty k

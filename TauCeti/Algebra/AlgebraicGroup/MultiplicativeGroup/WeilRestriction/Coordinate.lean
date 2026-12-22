@@ -11,75 +11,88 @@ public import TauCeti.RingTheory.Norm.CharP
 
 public import TauCeti.Algebra.AlgebraicGroup.UnitGroup.Points
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates on the Weil restriction of the multiplicative group
 
-Let `B` be a commutative `A`-algebra with a finite basis `b`. A point of `Res_{B/A} 𝔾ₘ` over a
-commutative `A`-algebra `R` is a unit `∑ᵢ bᵢ ⊗ xᵢ` of `B ⊗[A] R`
-(`TauCeti.Algebra.WeilRestriction.multiplicativeGroupPoints`). An element of `B ⊗[A] R` is a unit
-exactly when its norm over `R` is (`Algebra.isUnit_norm_iff`), and this norm is the norm form
-`N = Norm(∑ᵢ Xᵢ ⊗ bᵢ) ∈ A[X]` of `B` evaluated at the coordinates `x`. Hence `Res_{B/A} 𝔾ₘ` is the
-open complement of the hypersurface `N = 0` in the affine space of `B`:
+Let $`B` be a commutative $`A`-algebra with a finite basis $`b`. A point of
+$`\operatorname{Res}_{B/A} \mathbb{G}_m` over a commutative $`A`-algebra $`R` is a unit
+$`\sum_i b_i \otimes x_i` of $`B \otimes_{A} R`
+({name}`TauCeti.Algebra.WeilRestriction.multiplicativeGroupPoints`). An element of
+$`B \otimes_{A} R` is a unit exactly when its norm over $`R` is ({name}`Algebra.isUnit_norm_iff`),
+and this norm is the norm form $`N = \operatorname{Norm}(\sum_i X_i \otimes b_i) \in A[X]` of $`B`
+evaluated at the coordinates $`x`. Hence $`\operatorname{Res}_{B/A} \mathbb{G}_m` is the open
+complement of the hypersurface $`N = 0` in the affine space of $`B`:
 
-```text
+```
 Res_{B/A} 𝔾ₘ ≅ Spec A[X][1 / N],
 ```
 
-where `A[X]` is the polynomial ring on the coordinates `Xᵢ`. The isomorphism sends the `i`-th
-coefficient of the universal point to `Xᵢ`, and the norm morphism `Res_{B/A} 𝔾ₘ → 𝔾ₘ` becomes `N`
-in these coordinates.
+where $`A[X]` is the polynomial ring on the coordinates $`X_i`. The isomorphism sends the $`i`-th
+coefficient of the universal point to $`X_i`, and the norm morphism
+$`\operatorname{Res}_{B/A} \mathbb{G}_m \to \mathbb{G}_m` becomes $`N` in these coordinates.
 
-Let `k` be a field of characteristic `p` and `B` an algebra with power basis
-`1, α, …, α ^ (p - 1)` such that `α ^ p = a ∈ k`, for instance the purely inseparable extension
-`K = k(a ^ (1 / p))` when `a` is not a `p`-th power. Then the norm form is the diagonal form
-`N = ∑ᵢ aⁱ Xᵢ ^ p` (`PowerBasis.norm_sum_X_tmul_gen_pow`), so
+Let $`k` be a field of characteristic $`p` and $`B` an algebra with power basis
+$`1, \alpha, \ldots, \alpha^{p - 1}` such that $`\alpha^p = a \in k`, for instance the purely
+inseparable extension $`K = k(a^{1 / p})` when $`a` is not a $`p`-th power. Then the norm form is
+the diagonal form $`N = \sum_i a^i X_i^p` ({name}`PowerBasis.norm_sum_X_tmul_gen_pow`), so
 
-```text
+```
 Res_{K/k} 𝔾ₘ ≅ Spec k[X₀, …, X_{p-1}][1 / ∑ᵢ aⁱ Xᵢ ^ p],
 ```
 
-and the points over `R` are the tuples `x` for which `∑ᵢ aⁱ xᵢ ^ p` is a unit of `R`. Moreover the
-`p`-th power of every point is the image of its norm under the diagonal `𝔾ₘ → Res_{K/k} 𝔾ₘ`: the
-`p`-th power endomorphism of `Res_{K/k} 𝔾ₘ` factors through the norm to `𝔾ₘ`. The statements
-allow any exponential characteristic `p`; in characteristic zero they concern only `B = k`.
+and the points over $`R` are the tuples $`x` for which $`\sum_i a^i x_i^p` is a unit of $`R`.
+Moreover the $`p`-th power of every point is the image of its norm under the diagonal
+$`\mathbb{G}_m \to \operatorname{Res}_{K/k} \mathbb{G}_m`: the $`p`-th power endomorphism of
+$`\operatorname{Res}_{K/k} \mathbb{G}_m` factors through the norm to $`\mathbb{G}_m`. The statements
+allow any exponential characteristic $`p`; in characteristic zero they concern only $`B = k`.
 
 ## Main declarations
 
-In the namespace `TauCeti.Algebra.WeilRestriction`:
+In the namespace {name}`TauCeti.Algebra.WeilRestriction`:
 
-* `isUnit_sum_tmul_iff`: `∑ᵢ bᵢ ⊗ xᵢ` is a unit exactly when `N(x)` is.
-* `multiplicativeGroupUnitEquiv`: the coordinate algebra of the Weil restriction
-  is the unit-group localization at the generic norm.
-* `multiplicativeGroupPoints_comp_multiplicativeGroupUnitEquiv`: this isomorphism
-  preserves the unit classified by a point.
-* `multiplicativeGroupAlgEquiv`: **`Res_{B/A} 𝔾ₘ ≅ Spec A[X][1 / N]`**, for every localization of
-  `A[X]` away from the norm form `N`.
-* `multiplicativeGroupPoints_comp_multiplicativeGroupAlgEquiv`: the point attached to a
-  homomorphism `g` out of `A[X][1 / N]` is the unit `∑ᵢ bᵢ ⊗ g(Xᵢ)`.
-* `multiplicativeGroupAlgEquiv_universalCoefficient`: the `i`-th coefficient of the universal point
-  is sent to `Xᵢ`.
-* `multiplicativeGroupAlgEquiv_normHom`: the norm morphism `Res_{B/A} 𝔾ₘ → 𝔾ₘ` is the norm form in
+* {forward (full := TauCeti.Algebra.WeilRestriction.isUnit_sum_tmul_iff)}`isUnit_sum_tmul_iff`:
+  $`\sum_i b_i \otimes x_i` is a unit exactly when $`N(x)` is.
+* {forward (full := TauCeti.Algebra.WeilRestriction.multiplicativeGroupUnitEquiv)}`multiplicativeGroupUnitEquiv`:
+  the coordinate algebra of the Weil restriction is the unit-group localization at the generic norm.
+* {forward (full := TauCeti.Algebra.WeilRestriction.multiplicativeGroupPoints_comp_multiplicativeGroupUnitEquiv)}`multiplicativeGroupPoints_comp_multiplicativeGroupUnitEquiv`:
+  this isomorphism preserves the unit classified by a point.
+* {forward (full := TauCeti.Algebra.WeilRestriction.multiplicativeGroupAlgEquiv)}`multiplicativeGroupAlgEquiv`:
+  *$`\operatorname{Res}_{B/A} \mathbb{G}_m \cong \operatorname{Spec} A[X][1 / N]`*, for every
+  localization of $`A[X]` away from the norm form $`N`.
+* {forward (full := TauCeti.Algebra.WeilRestriction.multiplicativeGroupPoints_comp_multiplicativeGroupAlgEquiv)}`multiplicativeGroupPoints_comp_multiplicativeGroupAlgEquiv`:
+  the point attached to a homomorphism $`g` out of $`A[X][1 / N]` is the unit
+  $`\sum_i b_i \otimes g(X_i)`.
+* {forward (full := TauCeti.Algebra.WeilRestriction.multiplicativeGroupAlgEquiv_universalCoefficient)}`multiplicativeGroupAlgEquiv_universalCoefficient`:
+  the $`i`-th coefficient of the universal point is sent to $`X_i`.
+* {forward (full := TauCeti.Algebra.WeilRestriction.multiplicativeGroupAlgEquiv_normHom)}`multiplicativeGroupAlgEquiv_normHom`:
+  the norm morphism $`\operatorname{Res}_{B/A} \mathbb{G}_m \to \mathbb{G}_m` is the norm form in
   these coordinates.
-* `multiplicativeGroupAlgEquivOfPowerBasis`: **`Res_{K/k} 𝔾ₘ ≅ Spec k[X][1 / ∑ᵢ aⁱ Xᵢ ^ p]`**
-  for `K = k(a ^ (1 / p))`, characterized by
-  `multiplicativeGroupPoints_comp_multiplicativeGroupAlgEquivOfPowerBasis`,
-  `multiplicativeGroupAlgEquivOfPowerBasis_universalCoefficient` and
-  `multiplicativeGroupAlgEquivOfPowerBasis_symm_algebraMap_X`.
-* `multiplicativeGroupAlgEquivOfPowerBasis_normHom`: in these coordinates the norm morphism is
-  `∑ᵢ aⁱ Xᵢ ^ p`.
+* {forward (full := TauCeti.Algebra.WeilRestriction.multiplicativeGroupAlgEquivOfPowerBasis)}`multiplicativeGroupAlgEquivOfPowerBasis`:
+  *$`\operatorname{Res}_{K/k} \mathbb{G}_m \cong \operatorname{Spec} k[X][1 / \sum_i a^i X_i^p]`*
+  for $`K = k(a^{1 / p})`, characterized by
+  {forward (full := TauCeti.Algebra.WeilRestriction.multiplicativeGroupPoints_comp_multiplicativeGroupAlgEquivOfPowerBasis)}`multiplicativeGroupPoints_comp_multiplicativeGroupAlgEquivOfPowerBasis`,
+  {forward (full := TauCeti.Algebra.WeilRestriction.multiplicativeGroupAlgEquivOfPowerBasis_universalCoefficient)}`multiplicativeGroupAlgEquivOfPowerBasis_universalCoefficient`
+  and
+  {forward (full := TauCeti.Algebra.WeilRestriction.multiplicativeGroupAlgEquivOfPowerBasis_symm_algebraMap_X)}`multiplicativeGroupAlgEquivOfPowerBasis_symm_algebraMap_X`.
+* {forward (full := TauCeti.Algebra.WeilRestriction.multiplicativeGroupAlgEquivOfPowerBasis_normHom)}`multiplicativeGroupAlgEquivOfPowerBasis_normHom`:
+  in these coordinates the norm morphism is $`\sum_i a^i X_i^p`.
 
-In the namespace `PowerBasis`:
+In the namespace {name}`PowerBasis`:
 
-* `isUnit_sum_gen_pow_tmul_iff`: for `α ^ p = a` in characteristic `p`, `∑ᵢ αⁱ ⊗ xᵢ` is a unit
-  exactly when `∑ᵢ aⁱ xᵢ ^ p` is.
-* `pow_char_eq_unitsMap_norm`: in this situation the `p`-th power of a point is the diagonal
-  image of its norm.
+* {forward (full := PowerBasis.isUnit_sum_gen_pow_tmul_iff)}`isUnit_sum_gen_pow_tmul_iff`: for
+  $`\alpha^p = a` in characteristic $`p`, $`\sum_i \alpha^i \otimes x_i` is a unit exactly when
+  $`\sum_i a^i x_i^p` is.
+* {forward (full := PowerBasis.pow_char_eq_unitsMap_norm)}`pow_char_eq_unitsMap_norm`: in this
+  situation the $`p`-th power of a point is the diagonal image of its norm.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, 2nd ed. (2015), §1.1 and §A.5.
-* J. S. Milne, *Algebraic Groups* (2017), §2.i.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, 2nd ed. (2015), §1.1 and §A.5.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.i.
 -/
 
 public section
@@ -123,8 +136,9 @@ private noncomputable def coordinateInv :
     CoordinateRing b →ₐ[A] WeilRestriction A B B[T;T⁻¹] :=
   coordinatePoints b _ (AlgHom.id _ _)
 
-/-- The coordinate algebra of `Res_{B/A} 𝔾ₘ` is isomorphic as an `A`-algebra to the
-coordinate ring `A[X][1 / N]` of the unit group in the basis `b`, where `N` is its norm form. -/
+/-- The coordinate algebra of $`\operatorname{Res}_{B/A} \mathbb{G}_m` is isomorphic as an
+{lean}`A`-algebra to the coordinate ring $`A[X][1 / N]` of the unit group in the basis {lean}`b`,
+where $`N` is its norm form. -/
 noncomputable def multiplicativeGroupUnitEquiv :
     WeilRestriction A B B[T;T⁻¹] ≃ₐ[A] CoordinateRing b := by
   refine AlgEquiv.ofAlgHom (coordinateHom b) (coordinateInv b) ?_ ?_
@@ -156,9 +170,10 @@ variable (A B : Type*) [CommRing A] [CommRing B] [Algebra A B] [Module.Free A B]
 variable {A B}
 
 variable (A B) in
-/-- **The points of `Res_{B/A} 𝔾ₘ` in coordinates.** For a commutative `A`-algebra `R`, the element
-`∑ⱼ bⱼ ⊗ xⱼ` of `B ⊗[A] R` is a unit exactly when the norm form `N = Norm(∑ᵢ Xᵢ ⊗ bᵢ)` of `B` in the
-basis `b` takes a unit value `N(x)` of `R`. -/
+/-- *The points of $`\operatorname{Res}_{B/A} \mathbb{G}_m` in coordinates.* For a commutative
+{lean}`A`-algebra {lean}`R`, the element $`\sum_j b_j \otimes x_j` of $`B \otimes_{A} R` is a unit
+exactly when the norm form $`N = \operatorname{Norm}(\sum_i X_i \otimes b_i)` of {lean}`B` in the
+basis {lean}`b` takes a unit value $`N(x)` of {lean}`R`. -/
 theorem isUnit_sum_tmul_iff {R : Type*} [CommRing R] [Algebra A R] (x : ι → R) :
     IsUnit (∑ j, b j ⊗ₜ[A] x j) ↔ IsUnit (aeval x
       (Algebra.norm (MvPolynomial ι A) (∑ i, (X i : MvPolynomial ι A) ⊗ₜ[A] b i))) := by
@@ -178,11 +193,13 @@ private theorem normForm_isLocalizationAway : IsLocalization.Away b.normForm L :
 
 variable (A B)
 
-/-- **The Weil restriction of `𝔾ₘ` in coordinates.** For a commutative `A`-algebra `B` with a finite
-basis `b`, `Res_{B/A} 𝔾ₘ` is the open subscheme `Spec A[X][1 / N]` of the affine space of `B`, where
-`N = Norm(∑ᵢ Xᵢ ⊗ bᵢ)` is the norm form of `B` in the basis `b`. Here `L` is any localization of
-`A[X]` away from `N`. The isomorphism sends the `i`-th universal coefficient of the universal point
-to `Xᵢ` (`multiplicativeGroupAlgEquiv_universalCoefficient`). -/
+/-- *The Weil restriction of $`\mathbb{G}_m` in coordinates.* For a commutative {lean}`A`-algebra
+{lean}`B` with a finite basis {lean}`b`, $`\operatorname{Res}_{B/A} \mathbb{G}_m` is the open
+subscheme $`\operatorname{Spec} A[X][1 / N]` of the affine space of {lean}`B`, where
+$`N = \operatorname{Norm}(\sum_i X_i \otimes b_i)` is the norm form of {lean}`B` in the basis
+{lean}`b`. Here {lean}`L` is any localization of $`A[X]` away from $`N`. The isomorphism sends the
+$`i`-th universal coefficient of the universal point to $`X_i`
+({forward}`multiplicativeGroupAlgEquiv_universalCoefficient`). -/
 noncomputable def multiplicativeGroupAlgEquiv : WeilRestriction A B B[T;T⁻¹] ≃ₐ[A] L := by
   letI := normForm_isLocalizationAway b L
   exact (multiplicativeGroupUnitEquiv b).trans
@@ -200,8 +217,8 @@ private theorem multiplicativeGroupAlgEquiv_toAlgHom :
   intro x
   simp only [AlgEquiv.toAlgHom_apply, AlgEquiv.trans_apply, AlgHom.comp_apply]
 
-/-- The point of `Res_{B/A} 𝔾ₘ` over `A[X][1 / N]` classified by `multiplicativeGroupAlgEquiv` is
-the unit `∑ᵢ bᵢ ⊗ Xᵢ`. -/
+/-- The point of $`\operatorname{Res}_{B/A} \mathbb{G}_m` over $`A[X][1 / N]` classified by
+{name}`multiplicativeGroupAlgEquiv` is the unit $`\sum_i b_i \otimes X_i`. -/
 theorem multiplicativeGroupPoints_multiplicativeGroupAlgEquiv :
     (multiplicativeGroupPoints A B L (toConv (multiplicativeGroupAlgEquiv A B b L).toAlgHom) :
       B ⊗[A] L) = ∑ i, b i ⊗ₜ[A] algebraMap (MvPolynomial ι A) L (X i) := by
@@ -213,8 +230,8 @@ theorem multiplicativeGroupPoints_multiplicativeGroupAlgEquiv :
   simp only [UnitGroup.coe_pointsEquiv, AlgEquiv.toAlgHom_apply, AlgEquiv.restrictScalars_apply]
   exact Finset.sum_congr rfl fun i _ ↦ congrArg (fun x ↦ b i ⊗ₜ[A] x) (e.commutes (X i))
 
-/-- The point of `Res_{B/A} 𝔾ₘ` attached to an `A`-algebra map `g : A[X][1 / N] →ₐ[A] R` is the unit
-`∑ᵢ bᵢ ⊗ g(Xᵢ)` of `B ⊗[A] R`. -/
+/-- The point of $`\operatorname{Res}_{B/A} \mathbb{G}_m` attached to an {lean}`A`-algebra map
+$`g` from $`A[X][1 / N]` to $`R` is the unit $`\sum_i b_i \otimes g(X_i)` of $`B \otimes_{A} R`. -/
 theorem multiplicativeGroupPoints_comp_multiplicativeGroupAlgEquiv {R : Type*} [CommRing R]
     [Algebra A R] (g : L →ₐ[A] R) :
     (multiplicativeGroupPoints A B R
@@ -227,8 +244,8 @@ theorem multiplicativeGroupPoints_comp_multiplicativeGroupAlgEquiv {R : Type*} [
     multiplicativeGroupPoints_multiplicativeGroupAlgEquiv]
   simp
 
-/-- The inverse of `multiplicativeGroupAlgEquiv` sends the variable `Xᵢ` to the `i`-th universal
-coefficient of the universal point. -/
+/-- The inverse of {name}`multiplicativeGroupAlgEquiv` sends the variable $`X_i` to the {lean}`i`-th
+universal coefficient of the universal point. -/
 @[simp]
 theorem multiplicativeGroupAlgEquiv_symm_algebraMap_X (i : ι) :
     (multiplicativeGroupAlgEquiv A B b L).symm (algebraMap (MvPolynomial ι A) L (X i)) =
@@ -240,8 +257,8 @@ theorem multiplicativeGroupAlgEquiv_symm_algebraMap_X (i : ι) :
     multiplicativeGroupPoints_multiplicativeGroupAlgEquiv, map_sum]
   simpa only [TensorProduct.comm_tmul] using b.tensorComponent_coord_sum_tmul _ i
 
-/-- `multiplicativeGroupAlgEquiv` sends the `i`-th universal coefficient of the universal point to
-the variable `Xᵢ`. -/
+/-- {name}`multiplicativeGroupAlgEquiv` sends the {lean}`i`-th universal coefficient of the
+universal point to the variable $`X_i`. -/
 @[simp]
 theorem multiplicativeGroupAlgEquiv_universalCoefficient (i : ι) :
     multiplicativeGroupAlgEquiv A B b L
@@ -249,9 +266,9 @@ theorem multiplicativeGroupAlgEquiv_universalCoefficient (i : ι) :
       algebraMap (MvPolynomial ι A) L (X i) := by
   rw [← multiplicativeGroupAlgEquiv_symm_algebraMap_X A B b L, AlgEquiv.apply_symm_apply]
 
-/-- **The norm morphism in coordinates.** Under `multiplicativeGroupAlgEquiv`, the norm morphism
-`Res_{B/A} 𝔾ₘ → 𝔾ₘ` sends the coordinate `T` of `𝔾ₘ` to the norm form
-`N = Norm(∑ᵢ Xᵢ ⊗ bᵢ)`. -/
+/-- *The norm morphism in coordinates.* Under {name}`multiplicativeGroupAlgEquiv`, the norm morphism
+$`\operatorname{Res}_{B/A} \mathbb{G}_m \to \mathbb{G}_m` sends the coordinate $`T` of
+$`\mathbb{G}_m` to the norm form $`N = \operatorname{Norm}(\sum_i X_i \otimes b_i)`. -/
 theorem multiplicativeGroupAlgEquiv_normHom :
     multiplicativeGroupAlgEquiv A B b L (NormTorus.normHom A B (LaurentPolynomial.T 1)) =
       algebraMap (MvPolynomial ι A) L
@@ -276,7 +293,7 @@ section PowerBasis
 variable (k B : Type*) [Field k] [CommRing B] [Algebra k B] (pb : PowerBasis k B)
   {p : ℕ} [ExpChar k p] {a : k}
 
-/-- The localization away from `∑ᵢ aⁱ Xᵢ ^ p` is a localization away from the norm form. -/
+/-- The localization away from $`\sum_i a^i X_i^p` is a localization away from the norm form. -/
 private theorem isLocalizationAway_norm_of_powerBasis (hdim : pb.dim = p)
     (hgen : pb.gen ^ p = algebraMap k B a) (L : Type*) [CommRing L]
     [Algebra (MvPolynomial (Fin pb.dim) k) L]
@@ -287,11 +304,13 @@ private theorem isLocalizationAway_norm_of_powerBasis (hdim : pb.dim = p)
   simp only [pb.coe_basis]
   rwa [pb.norm_sum_X_tmul_gen_pow hdim hgen]
 
-/-- **`Res_{K/k} 𝔾ₘ` in coordinates for `K = k(a ^ (1 / p))`.** If `α ^ p = a` for the generator `α`
-of a power basis of rank `p` over a field `k` of exponential characteristic `p`, then
-`Res_{B/k} 𝔾ₘ ≅ Spec k[X₀, …, X_{p-1}][1 / ∑ᵢ aⁱ Xᵢ ^ p]`. Here `L` is any localization of the
-polynomial ring away from `∑ᵢ aⁱ Xᵢ ^ p`; the variable `Xᵢ` is the coordinate of `αⁱ`
-(`multiplicativeGroupAlgEquivOfPowerBasis_universalCoefficient`). -/
+/-- *$`\operatorname{Res}_{K/k} \mathbb{G}_m` in coordinates for $`K = k(a^{1 / p})`.* If
+$`\alpha^p = a` for the generator $`\alpha` of a power basis of rank {lean}`p` over a field
+{lean}`k` of exponential characteristic {lean}`p`, then
+$`\operatorname{Res}_{B/k} \mathbb{G}_m \cong \operatorname{Spec} k[X_0, \ldots, X_{p-1}][1 / \sum_i a^i X_i^p]`.
+Here {lean}`L` is any localization of the polynomial ring away from $`\sum_i a^i X_i^p`; the
+variable $`X_i` is the coordinate of $`\alpha^i`
+({forward}`multiplicativeGroupAlgEquivOfPowerBasis_universalCoefficient`). -/
 noncomputable def multiplicativeGroupAlgEquivOfPowerBasis [Module.Finite k B] (hdim : pb.dim = p)
     (hgen : pb.gen ^ p = algebraMap k B a)
     (L : Type*) [CommRing L] [Algebra k L] [Algebra (MvPolynomial (Fin pb.dim) k) L]
@@ -308,8 +327,9 @@ variable [Module.Finite k B] (hdim : pb.dim = p) (hgen : pb.gen ^ p = algebraMap
   [IsScalarTower k (MvPolynomial (Fin pb.dim) k) L]
   [IsLocalization.Away (∑ i : Fin pb.dim, a ^ (i : ℕ) • (X i : MvPolynomial (Fin pb.dim) k) ^ p) L]
 
-/-- The point of `Res_{B/k} 𝔾ₘ` attached to an algebra map `g : L →ₐ[k] R` out of
-`k[X][1 / ∑ᵢ aⁱ Xᵢ ^ p]` is the unit `∑ᵢ αⁱ ⊗ g(Xᵢ)` of `B ⊗[k] R`. -/
+/-- The point of $`\operatorname{Res}_{B/k} \mathbb{G}_m` attached to an algebra map
+{lean}`g : L →ₐ[k] R` out of $`k[X][1 / \sum_i a^i X_i^p]` is the unit
+$`\sum_i \alpha^i \otimes g(X_i)` of $`B \otimes_{k} R`. -/
 theorem multiplicativeGroupPoints_comp_multiplicativeGroupAlgEquivOfPowerBasis {R : Type*}
     [CommRing R] [Algebra k R] (g : L →ₐ[k] R) :
     (multiplicativeGroupPoints k B R
@@ -322,8 +342,8 @@ theorem multiplicativeGroupPoints_comp_multiplicativeGroupAlgEquivOfPowerBasis {
   simp only [pb.coe_basis] at h
   exact h
 
-/-- The inverse of `multiplicativeGroupAlgEquivOfPowerBasis` sends the variable `Xᵢ` to the
-coefficient of `αⁱ` in the universal point. -/
+/-- The inverse of {name}`multiplicativeGroupAlgEquivOfPowerBasis` sends the variable $`X_i` to the
+coefficient of $`\alpha^i` in the universal point. -/
 @[simp]
 theorem multiplicativeGroupAlgEquivOfPowerBasis_symm_algebraMap_X (i : Fin pb.dim) :
     (multiplicativeGroupAlgEquivOfPowerBasis k B pb hdim hgen L).symm
@@ -332,8 +352,8 @@ theorem multiplicativeGroupAlgEquivOfPowerBasis_symm_algebraMap_X (i : Fin pb.di
   have := isLocalizationAway_norm_of_powerBasis k B pb hdim hgen L
   multiplicativeGroupAlgEquiv_symm_algebraMap_X k B pb.basis L i
 
-/-- `multiplicativeGroupAlgEquivOfPowerBasis` sends the coefficient of `αⁱ` in the universal point
-to the variable `Xᵢ`. -/
+/-- {name}`multiplicativeGroupAlgEquivOfPowerBasis` sends the coefficient of $`\alpha^i` in the
+universal point to the variable $`X_i`. -/
 @[simp]
 theorem multiplicativeGroupAlgEquivOfPowerBasis_universalCoefficient (i : Fin pb.dim) :
     multiplicativeGroupAlgEquivOfPowerBasis k B pb hdim hgen L
@@ -342,9 +362,10 @@ theorem multiplicativeGroupAlgEquivOfPowerBasis_universalCoefficient (i : Fin pb
   have := isLocalizationAway_norm_of_powerBasis k B pb hdim hgen L
   multiplicativeGroupAlgEquiv_universalCoefficient k B pb.basis L i
 
-/-- **The norm morphism in coordinates for `K = k(a ^ (1 / p))`.** Under
-`multiplicativeGroupAlgEquivOfPowerBasis`, the norm morphism `Res_{B/k} 𝔾ₘ → 𝔾ₘ` sends the
-coordinate `T` of `𝔾ₘ` to `∑ᵢ aⁱ Xᵢ ^ p`. -/
+/-- *The norm morphism in coordinates for $`K = k(a^{1 / p})`.* Under
+{name}`multiplicativeGroupAlgEquivOfPowerBasis`, the norm morphism
+$`\operatorname{Res}_{B/k} \mathbb{G}_m \to \mathbb{G}_m` sends the coordinate $`T` of
+$`\mathbb{G}_m` to $`\sum_i a^i X_i^p`. -/
 theorem multiplicativeGroupAlgEquivOfPowerBasis_normHom :
     multiplicativeGroupAlgEquivOfPowerBasis k B pb hdim hgen L
         (NormTorus.normHom k B (LaurentPolynomial.T 1)) =
@@ -366,10 +387,11 @@ open TauCeti.Algebra.WeilRestriction
 variable {k B : Type*} [Field k] [CommRing B] [Algebra k B] (pb : PowerBasis k B)
   {p : ℕ} [ExpChar k p] {a : k}
 
-/-- **The points of `Res_{K/k} 𝔾ₘ` for `K = k(a ^ (1 / p))`.** If `α ^ p = a` for the generator `α`
-of a power basis of rank `p` over a field of exponential characteristic `p`, then over every
-commutative `k`-algebra `R` the element `∑ᵢ αⁱ ⊗ xᵢ` of `B ⊗[k] R` is a unit exactly when
-`∑ᵢ aⁱ xᵢ ^ p` is a unit of `R`. -/
+/-- *The points of $`\operatorname{Res}_{K/k} \mathbb{G}_m` for $`K = k(a^{1 / p})`.* If
+$`\alpha^p = a` for the generator $`\alpha` of a power basis of rank {lean}`p` over a field of
+exponential characteristic {lean}`p`, then over every commutative {lean}`k`-algebra {lean}`R` the
+element $`\sum_i \alpha^i \otimes x_i` of $`B \otimes_{k} R` is a unit exactly when
+$`\sum_i a^i x_i^p` is a unit of {lean}`R`. -/
 theorem isUnit_sum_gen_pow_tmul_iff (hdim : pb.dim = p) (hgen : pb.gen ^ p = algebraMap k B a)
     {R : Type*} [CommRing R] [Algebra k R] (x : Fin pb.dim → R) :
     IsUnit (∑ i : Fin pb.dim, (pb.gen ^ (i : ℕ)) ⊗ₜ[k] x i) ↔
@@ -381,10 +403,11 @@ theorem isUnit_sum_gen_pow_tmul_iff (hdim : pb.dim = p) (hgen : pb.gen ^ p = alg
   rw [h, pb.norm_sum_X_tmul_gen_pow hdim hgen]
   simp
 
-/-- **The `p`-th power factors through the norm.** If `α ^ p = a` for the generator `α` of a power
-basis of rank `p` over a field of exponential characteristic `p`, then the `p`-th power of every
-point `u` of `Res_{B/k} 𝔾ₘ` over a commutative `k`-algebra `R` is the image `1 ⊗ Nm(u)` of its
-norm under the diagonal `𝔾ₘ → Res_{B/k} 𝔾ₘ`. -/
+/-- *The {lean}`p`-th power factors through the norm.* If $`\alpha^p = a` for the generator
+$`\alpha` of a power basis of rank {lean}`p` over a field of exponential characteristic {lean}`p`,
+then the {lean}`p`-th power of every point {lean}`u` of $`\operatorname{Res}_{B/k} \mathbb{G}_m`
+over a commutative {lean}`k`-algebra {lean}`R` is the image $`1 \otimes \operatorname{Nm}(u)` of its
+norm under the diagonal $`\mathbb{G}_m \to \operatorname{Res}_{B/k} \mathbb{G}_m`. -/
 theorem pow_char_eq_unitsMap_norm (hdim : pb.dim = p) (hgen : pb.gen ^ p = algebraMap k B a)
     {R : Type*} [CommRing R] [Algebra k R] (u : (B ⊗[k] R)ˣ) :
     u ^ p = Units.map (Algebra.TensorProduct.includeRight : R →ₐ[k] B ⊗[k] R)

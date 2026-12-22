@@ -11,51 +11,51 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Smooth.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Descent
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separable base change and descent obstruction for pseudo-reductive groups
 
-Pseudo-reductivity of a finite-type affine group over a field `k` is reflected by every field
-extension `K / k` and preserved by every separable algebraic extension `K / k`
-(`TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange_iff`, in
-`TauCeti.Algebra.AlgebraicGroup.PseudoReductive.BaseChange`). In particular,
-pseudo-reductivity over `k` is equivalent to smoothness, geometric connectedness, and triviality of
-the unipotent radical after scalar extension to `SeparableClosure k`, matching the characterization
-of reductivity by smoothness, geometric connectedness, and triviality of the unipotent radical over
-`AlgebraicClosure k`
-(`reductiveCommHopfAlgProperty_iff_unipotentRadicalDefiningIdeal_baseChange_eq_augmentation`) — or
-equivalently, pseudo-reductivity of the geometric fibre over `AlgebraicClosure k`.
+Pseudo-reductivity of a finite-type affine group over a field $`k` is reflected by every field
+extension $`K / k` and preserved by every separable algebraic extension $`K / k`
+({name}`TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange_iff`, in
+{module}`TauCeti.Algebra.AlgebraicGroup.PseudoReductive.BaseChange`). In particular,
+pseudo-reductivity over $`k` is equivalent to smoothness, geometric connectedness, and triviality of
+the unipotent radical after scalar extension to {name}`SeparableClosure` of $`k`, matching the
+characterization of reductivity by smoothness, geometric connectedness, and triviality of the
+unipotent radical over {name}`AlgebraicClosure` of $`k`
+({name (full := TauCeti.reductiveCommHopfAlgProperty_iff_unipotentRadicalDefiningIdeal_baseChange_eq_augmentation)}`reductiveCommHopfAlgProperty_iff_unipotentRadicalDefiningIdeal_baseChange_eq_augmentation`)
+— or equivalently, pseudo-reductivity of the geometric fibre over {name}`AlgebraicClosure` of $`k`.
 
-Over an arbitrary field extension `K / k`, a pseudo-reductive group over `k` remains
-pseudo-reductive after scalar extension to `K` if and only if the `K`-unipotent radical of
-`K ⊗[k] H` descends to a Hopf ideal over `k`. Taking `K = AlgebraicClosure k`, a pseudo-reductive
-group over `k` is reductive if and only if its geometric unipotent radical descends to `k`: failure
-of descent of the geometric unipotent radical is the exact obstruction separating pseudo-reductive
-groups from reductive groups over imperfect fields.
+Over an arbitrary field extension $`K / k`, a pseudo-reductive group over $`k` remains
+pseudo-reductive after scalar extension to $`K` if and only if the $`K`-unipotent radical of
+$`K \otimes_{k} H` descends to a Hopf ideal over $`k`. Taking $`K` equal to {name}`AlgebraicClosure`
+of $`k`, a pseudo-reductive group over $`k` is reductive if and only if its geometric unipotent
+radical descends to $`k`: failure of descent of the geometric unipotent radical is the exact
+obstruction separating pseudo-reductive groups from reductive groups over imperfect fields.
 
 ## Main declarations
 
-* `TauCeti.pseudoReductiveCommHopfAlgProperty.
-    iff_unipotentRadicalDefiningIdeal_separableClosure_eq_augmentation`:
+* {forward}`TauCeti.pseudoReductiveCommHopfAlgProperty.iff_unipotentRadicalDefiningIdeal_separableClosure_eq_augmentation`:
   pseudo-reductivity is equivalent to smoothness, geometric connectedness, and triviality of the
-  unipotent radical over `SeparableClosure k`.
-* `TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange_algebraicClosure_iff_reductive`: a
-  finite-type affine group over `k` is reductive iff its geometric fibre over `AlgebraicClosure k`
-  is pseudo-reductive.
-* `TauCeti.pseudoReductiveCommHopfAlgProperty.
-    baseChange_iff_exists_baseChangeHopfIdeal_eq_unipotentRadicalDefiningIdeal`:
-  a pseudo-reductive group remains pseudo-reductive over `K / k` iff the `K`-unipotent radical
-  descends to `k`.
-* `TauCeti.pseudoReductiveCommHopfAlgProperty.
-    reductive_iff_exists_baseChangeHopfIdeal_eq_unipotentRadicalDefiningIdeal`:
-  a pseudo-reductive group over `k` is reductive iff its geometric unipotent radical descends to
-  `k`.
+  unipotent radical over {name}`SeparableClosure` of $`k`.
+* {forward}`TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange_algebraicClosure_iff_reductive`: a
+  finite-type affine group over $`k` is reductive iff its geometric fibre over
+  {name}`AlgebraicClosure` of $`k` is pseudo-reductive.
+* {forward}`TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange_iff_exists_baseChangeHopfIdeal_eq_unipotentRadicalDefiningIdeal`:
+  a pseudo-reductive group remains pseudo-reductive over $`K / k` iff the $`K`-unipotent radical
+  descends to $`k`.
+* {forward}`TauCeti.pseudoReductiveCommHopfAlgProperty.reductive_iff_exists_baseChangeHopfIdeal_eq_unipotentRadicalDefiningIdeal`:
+  a pseudo-reductive group over $`k` is reductive iff its geometric unipotent radical descends to
+  $`k`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, 2nd ed. (2015), §1.1 and
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, 2nd ed. (2015), §1.1 and
   Proposition 1.1.9.
-* J. S. Milne, *Algebraic Groups* (2017), §§6.46–6.48 and Propositions 19.9–19.11.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.46–6.48 and Propositions 19.9–19.11.
 -/
 
 public section
@@ -75,9 +75,9 @@ section ArbitraryExtension
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 variable {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- Along an arbitrary field extension `K / k`, a pseudo-reductive group over `k` remains
-pseudo-reductive over `K` if and only if the `K`-unipotent radical of `K ⊗[k] H` descends to a Hopf
-ideal over `k`. -/
+/-- Along an arbitrary field extension $`K / k`, a pseudo-reductive group over {lean}`k` remains
+pseudo-reductive over {lean}`K` if and only if the {lean}`K`-unipotent radical of $`K \otimes_{k} H`
+descends to a Hopf ideal over {lean}`k`. -/
 theorem baseChange_iff_exists_baseChangeHopfIdeal_eq_unipotentRadicalDefiningIdeal
     (hH : pseudoReductiveCommHopfAlgProperty k H) :
     pseudoReductiveCommHopfAlgProperty K
@@ -97,8 +97,8 @@ theorem baseChange_iff_exists_baseChangeHopfIdeal_eq_unipotentRadicalDefiningIde
 
 -- The defining simp lemma `pseudoReductiveCommHopfAlgProperty_iff` already expands the left-hand
 -- side, so adding this equivalence to the simp set would violate simpNF.
-/-- A finite-type affine group over `k` is reductive if and only if its geometric fibre over
-`AlgebraicClosure k` is pseudo-reductive. -/
+/-- A finite-type affine group over {lean}`k` is reductive if and only if its geometric fibre over
+{lean}`AlgebraicClosure k` is pseudo-reductive. -/
 theorem baseChange_algebraicClosure_iff_reductive
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     pseudoReductiveCommHopfAlgProperty (AlgebraicClosure k)
@@ -113,9 +113,9 @@ theorem baseChange_algebraicClosure_iff_reductive
     ⟨FiniteTypeCommHopfAlgCat.smooth_baseChange_iff.mpr hs,
       geometricallyConnectedCommHopfAlgProperty.baseChange k (AlgebraicClosure k) H.obj hc, hr⟩⟩
 
-/-- **Descent obstruction for pseudo-reductive groups.** A pseudo-reductive group over `k` is
-reductive if and only if its geometric unipotent radical over `AlgebraicClosure k` descends to
-`k`. -/
+/-- *Descent obstruction for pseudo-reductive groups.* A pseudo-reductive group over {lean}`k` is
+reductive if and only if its geometric unipotent radical over {lean}`AlgebraicClosure k` descends to
+{lean}`k`. -/
 theorem reductive_iff_exists_baseChangeHopfIdeal_eq_unipotentRadicalDefiningIdeal
     (hH : pseudoReductiveCommHopfAlgProperty k H) :
     reductiveCommHopfAlgProperty k H ↔
@@ -132,12 +132,14 @@ section Separable
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] [Algebra.IsSeparable k K]
 
-/-- **Separable-closure characterization of pseudo-reductivity.**
+/-- *Separable-closure characterization of pseudo-reductivity.*
 
-A finite-type affine group over a field `k` is pseudo-reductive if and only if it is smooth and
-geometrically connected and its unipotent radical after base change to `SeparableClosure k` is
-trivial. Replacing `SeparableClosure k` by `AlgebraicClosure k` recovers reductivity
-(`reductiveCommHopfAlgProperty_iff_unipotentRadicalDefiningIdeal_baseChange_eq_augmentation`). -/
+A finite-type affine group over a field {lean}`k` is pseudo-reductive if and only if it is smooth
+and geometrically connected and its unipotent radical after base change to
+{lean}`SeparableClosure k` is trivial. Replacing {lean}`SeparableClosure k` by
+{lean}`AlgebraicClosure k` recovers reductivity
+({name}`reductiveCommHopfAlgProperty_iff_unipotentRadicalDefiningIdeal_baseChange_eq_augmentation`).
+-/
 theorem iff_unipotentRadicalDefiningIdeal_separableClosure_eq_augmentation
     (k : Type u) [Field k] (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     pseudoReductiveCommHopfAlgProperty k H ↔

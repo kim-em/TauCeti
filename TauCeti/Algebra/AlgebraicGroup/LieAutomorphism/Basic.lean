@@ -14,25 +14,31 @@ public import TauCeti.Algebra.Category.LieAlgCat.Basic
 public import TauCeti.LinearAlgebra.Matrix.ToLin
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 import Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The automorphism group scheme of a finite free Lie algebra
 
-Let `b` be a finite basis of a Lie algebra `L` over a commutative ring `R`.
-The group scheme of invertible matrices preserving the bracket has coordinate Hopf algebra
-`TauCeti.LieAutomorphism.coordinateHopfAlgebra b`. For every commutative `R`-algebra `A`,
-its points are the `A`-linear Lie automorphisms of `A ⊗[R] L`. The representing Hopf algebra
-uses the existing equations for a group preserving a bilinear multiplication.
+Let $`b` be a finite basis of a Lie algebra $`L` over a commutative ring $`R`. The group scheme of
+invertible matrices preserving the bracket has coordinate Hopf algebra
+{forward}`TauCeti.LieAutomorphism.coordinateHopfAlgebra` applied to $`b`. For every commutative
+$`R`-algebra $`A`, its points are the $`A`-linear Lie automorphisms of $`A \otimes_{R} L`. The
+representing Hopf algebra uses the existing equations for a group preserving a bilinear
+multiplication.
 
-* `TauCeti.LieAutomorphism.preserves_toMatrix_iff` identifies the matrix equations with the
+* {forward}`TauCeti.LieAutomorphism.preserves_toMatrix_iff` identifies the matrix equations with the
   condition of preserving the bracket after extension of scalars.
-* `TauCeti.LieAutomorphism.pointsEquiv` gives the Lie equivalence attached to each point.
-  `TauCeti.LieAutomorphism.pointsEquiv_mapPoints` gives naturality under coefficient change.
-* `TauCeti.LieAutomorphism.pointsMulEquiv` packages this identification as a group isomorphism.
+* {forward}`TauCeti.LieAutomorphism.pointsEquiv` gives the Lie equivalence attached to each point.
+  {forward}`TauCeti.LieAutomorphism.pointsEquiv_mapPoints` gives naturality under coefficient
+  change.
+* {forward}`TauCeti.LieAutomorphism.pointsMulEquiv` packages this identification as a group
+  isomorphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24, on automorphism group schemes of algebras.
+* J. S. Milne, _Algebraic Groups_ (2017), §24, on automorphism group schemes of algebras.
 -/
 
 public section
@@ -53,7 +59,7 @@ variable {n : ℕ} (b : Module.Basis (Fin n) R L)
 def bracketMatrix (i : Fin n) : Matrix (Fin n) (Fin n) R :=
   LinearMap.toMatrix b b (LieAlgebra.ad R L (b i))
 
-/-- Entry in row `j` and column `k` of the matrix of left bracket by `b i`. -/
+/-- Entry in row {lean}`j` and column {lean}`k` of the matrix of left bracket by {lean}`b i`. -/
 @[simp] theorem bracketMatrix_apply (i j k : Fin n) :
     bracketMatrix b i j k = b.repr ⁅b i, b k⁆ j := by
   simp [bracketMatrix, LinearMap.toMatrix_apply]
