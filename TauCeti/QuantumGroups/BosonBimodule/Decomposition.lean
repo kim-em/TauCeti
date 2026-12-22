@@ -9,6 +9,15 @@ public import TauCeti.QuantumGroups.BosonBimodule.Lattice
 
 /-!
 # Decomposing the kernel of the left removal operator into strings
+
+For a two-sided boson action, let `κ_s` be the vectors `TauCeti.BosonBimodule.adString c s` built
+from a primitive vector `c`. If `r - l S` is locally nilpotent on the kernel of the left removal
+operator `L`, then every weight vector of this kernel that is killed by a power of `R` is a sum of
+vectors `κ_s (c s)`. In the half algebra the nilpotence comes from the quantum Serre relations.
+
+## Main results
+
+* `TauCeti.BosonBimodule.IsAdNilpotent.exists_eq_sum_adString`: the decomposition.
 -/
 
 public section
@@ -130,7 +139,8 @@ theorem IsAdNilpotent.adString_eq_zero (h : M.IsAdNilpotent) (hp : IsGenericQuan
   simp
 
 /-- **The kernel of `L` is the sum of the strings `κ_s`.** A vector of weight `w` in the kernel of
-`L`, killed by `Rʲ`, is `∑ κ_s (c s)` with `c s` primitive of weight `w + 2s ≥ s`. -/
+`L`, killed by `Rʲ`, is `∑ κ_s (c s)` with `c s` primitive of weight `w + 2s`, and zero if
+`w + 2s < s`. -/
 theorem IsAdNilpotent.exists_eq_sum_adString (h : M.IsAdNilpotent)
     (hp : IsGenericQuantumParameter p) (j : ℕ) {x : V} {w : ℤ} (hL : M.removeLeft x = 0)
     (hx : M.scale x = p ^ w • x) (hR : (M.removeRight ^ j) x = 0) :

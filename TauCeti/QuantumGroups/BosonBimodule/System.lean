@@ -12,14 +12,15 @@ public import Mathlib.Data.Finsupp.Weight
 # Boson operators for several indices, and the lattice spanned by words
 
 A `TauCeti.BosonSystem` consists of a graded vector space `V` with a `TauCeti.BosonBimodule` for
-every index `i`, raising and lowering operators `Fᵢ`, `Eᵢ` for the strings of the left action, `Fᵢ'`,
-`Eᵢ'` for those of the right action, and a vector `u` of degree zero. For `i ≠ j` it is assumed that
-`Fᵢ` commutes with `Fⱼ'`, `Eᵢ` with `Fⱼ'`, and `Eᵢ'` with `Fⱼ`.
+every index `i`, raising and lowering operators `Fᵢ`, `Eᵢ` for the strings of the left action,
+`Fᵢ'`, `Eᵢ'` for those of the right action, and a vector `u` of degree zero. For `i ≠ j` it is
+assumed that `Fᵢ` commutes with `Fⱼ'`, `Eᵢ` with `Fⱼ'`, and `Eᵢ'` with `Fⱼ`.
 
-For a local ring `A` with an algebra map to the field, the `A`-span of the words `F_(i₁) ⋯ F_(iₙ) u`
-of content `β` is `TauCeti.BosonSystem.lattice`, and the vectors congruent to such a word modulo the
-maximal ideal form `TauCeti.BosonSystem.classes`. For the half algebra, with `u = 1`, these are the
-homogeneous parts of Kashiwara's `L(∞)` and `B(∞)`.
+For a local ring `A` with an algebra map to the field, the `A`-span of the words `F_(i₁) ⋯ F_(iₙ)
+u` of content `β` is `TauCeti.BosonSystem.lattice`, and the vectors congruent to such a word modulo
+the maximal ideal form `TauCeti.BosonSystem.classes`. The intended example is Lusztig's half
+algebra with `u = 1`, where these are the homogeneous parts of Kashiwara's `L(∞)` and of the
+preimage of `B(∞)` in it.
 
 ## References
 
@@ -37,8 +38,8 @@ open Finset IsLocalRing Finsupp
 
 /-- A graded vector space with a two-sided boson action for every index `i`, together with raising
 and lowering operators for the strings of the two sides, such that `Fᵢ` and `Eᵢ` commute with
-`Fⱼ'`, and `Eᵢ'` with `Fⱼ`, for `i ≠ j`, and a vector `u` of degree zero. The example is
-Lusztig's half algebra with `u = 1`. -/
+`Fⱼ'`, and `Eᵢ'` with `Fⱼ`, for `i ≠ j`, and a vector `u` of degree zero. The intended
+example is Lusztig's half algebra with `u = 1`. -/
 structure BosonSystem (I K V : Type*) [Field K] [AddCommGroup V] [Module K V] where
   /-- The parameter of the index `i`. -/
   param : I → K

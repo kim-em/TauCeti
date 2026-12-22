@@ -10,6 +10,16 @@ public import Mathlib.LinearAlgebra.BilinearForm.Basic
 
 /-!
 # The classes of a two-sided boson system are orthonormal
+
+Let `φ` be a bilinear form on a two-sided boson system for which left removal is adjoint to left
+multiplication at every index, with `φ u u = 1`. Then `φ` takes values in the local ring on the
+crystal lattice, and two classes of the same degree pair to `1` modulo the maximal ideal if they
+are congruent and to `0` otherwise.
+
+## Main results
+
+* `TauCeti.BosonSystem.apply_mem_range`: the form is integral on the lattice.
+* `TauCeti.BosonSystem.apply_classes_sub_mem`: the classes are orthonormal modulo the maximal ideal.
 -/
 
 public section

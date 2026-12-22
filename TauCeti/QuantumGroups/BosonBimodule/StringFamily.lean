@@ -9,6 +9,16 @@ public import TauCeti.QuantumGroups.BosonBimodule.Decomposition
 
 /-!
 # Lattices stable under Kashiwara's operators on both sides
+
+Let `N 0, …, N J` be lattices in consecutive degrees of a string, stable under the raising and
+lowering operators of the two sides of a boson action. This file proves that every vector of such a
+lattice is a combination, with coefficients in the local ring, of string vectors of primitive
+vectors that lie in the lattices. It follows that modulo the maximal ideal the operators of the two
+sides satisfy the relations that hold for one string.
+
+## Main definitions
+
+* `TauCeti.BosonBimodule.IsStringFamily`: the stability hypothesis.
 -/
 
 public section

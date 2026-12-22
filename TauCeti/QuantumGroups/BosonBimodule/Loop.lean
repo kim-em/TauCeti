@@ -10,29 +10,32 @@ public import TauCeti.QuantumGroups.BosonBimodule.System
 /-!
 # The crystal lattice of a two-sided boson system
 
-Let `S` be a `TauCeti.BosonSystem` and let `A` be a local ring whose maximal ideal has the parameters
-of `S` in its image. This file proves, by one induction on the degree, that the lattices spanned by
-words in the raising operators and the classes of these words behave like Kashiwara's
-`(L(∞), B(∞))`. The induction hypothesis `TauCeti.BosonSystem.IsLoopStep` in degree `β` has four parts:
+Let `S` be a `TauCeti.BosonSystem` and let `A` be a local ring whose maximal ideal has the
+parameters of `S` in its image. This file proves, by one induction on the degree, that the lattices
+spanned by words in the raising operators and the classes of these words behave like Kashiwara's
+`(L(∞), B(∞))`. The induction hypothesis `TauCeti.BosonSystem.IsLoopStep` in degree `β` has four
+parts:
 
 1. the lattices and classes built from the left and from the right raising operators agree;
 2. the lowering operators of both sides preserve the lattices;
-3. a lowering operator sends a class to zero or to a class, from which the raising operator recovers
-   the first class;
-4. for every index `i`, each class is congruent to one string vector of a primitive vector of a
+3. modulo the maximal ideal, a lowering operator sends a class to zero or to a class, from which the
+   raising operator recovers the first class;
+4. for every index `i`, each class is congruent to a string vector of a primitive vector of a
    lattice.
 
 The first step writes a word `Fᵢ w` as `Fₖ' y` modulo the maximal ideal. For `k ≠ i` the operators
 commute; for `k = i` this is the comparison of left and right strings of a primitive vector.
 
-This is not Kashiwara's grand loop: it uses the two sides of the half algebra in place of the highest
-weight modules `V(λ)` and their tensor products.
+This is not Kashiwara's grand loop: it uses the two sides of the half algebra in place of the
+highest weight modules `V(λ)` and their tensor products.
 
 ## Main results
 
 * `TauCeti.BosonSystem.isLoopStep`: the four parts hold in every degree.
 * `TauCeti.BosonSystem.coeff_mem_of_sum_mem`: distinct classes are linearly independent modulo the
   maximal ideal.
+* `TauCeti.BosonSystem.lower_sub_mem_iff_raise_sub_mem`: `Eᵢ y ≡ x` if and only if `Fᵢ x ≡ y`.
+* `TauCeti.BosonSystem.eq_zero_of_forall_lower_mem`: only the class of `u` is killed by every `Eᵢ`.
 
 ## References
 
@@ -753,6 +756,38 @@ theorem notMem_smul_of_mem_classes (hu : S.u ≠ 0) {β : I →₀ ℕ} {x : V} 
   have := coeff_mem_of_sum_mem h0 hpA hu (Finset.univ : Finset Unit) (fun _ => x) (fun _ => 1)
     (fun _ _ => hx) (fun _ _ _ _ _ => rfl) (by simpa using h) (Finset.mem_univ ())
   exact (Ideal.ne_top_iff_one _).1 (maximalIdeal.isMaximal A).ne_top this
+
+/-- The raising and lowering operators are inverse to each other on the classes: `Eᵢ y ≡ x` if and
+only if `Fᵢ x ≡ y`. -/
+theorem lower_sub_mem_iff_raise_sub_mem (hu : S.u ≠ 0) {β : I →₀ ℕ} {i : I} {x y : V}
+    (hx : x ∈ S.classes A β) (hy : y ∈ S.classes A (β + single i 1)) :
+    S.E i y - x ∈ maximalIdeal A • S.lattice A β ↔
+      S.F i x - y ∈ maximalIdeal A • S.lattice A (β + single i 1) := by
+  have hst (γ : I →₀ ℕ) : IsStable S A γ := (isLoopStep h0 hpA γ).toIsStable
+  constructor
+  · intro h
+    rcases (isLoopStep h0 hpA _).lower_classes rfl hy with h1 | ⟨-, h1⟩
+    · exact absurd (by simpa using sub_mem h1 h) (notMem_smul_of_mem_classes h0 hpA hu hx)
+    · have h2 := raise_mem_smul_lattice i h
+      rw [map_sub] at h2
+      simpa using sub_mem h1 h2
+  · intro h
+    have h1 := Submodule.map_mem_smul_of_forall_mem (S.E i) (fun _ => (hst _).lower_mem rfl) h
+    rw [map_sub, lower_raise_of_mem_lattice h0 hpA (fun γ _ => hst γ) i
+      (mem_lattice_of_mem_classes hx)] at h1
+    simpa using neg_mem h1
+
+/-- The class of `u` is the only class killed by every lowering operator modulo the maximal
+ideal. -/
+theorem eq_zero_of_forall_lower_mem (hu : S.u ≠ 0) {β : I →₀ ℕ} {x : V} (hx : x ∈ S.classes A β)
+    (h : ∀ i γ, β = γ + single i 1 → S.E i x ∈ maximalIdeal A • S.lattice A γ) : β = 0 := by
+  have hst (γ : I →₀ ℕ) : IsStable S A γ := (isLoopStep h0 hpA γ).toIsStable
+  by_contra hβ
+  obtain ⟨i, γ, y, rfl, hy, h1⟩ := exists_raise_of_mem_classes hβ hx
+  have h2 := Submodule.map_mem_smul_of_forall_mem (S.E i) (fun _ => (hst _).lower_mem rfl) h1
+  rw [map_sub, lower_raise_of_mem_lattice h0 hpA (fun γ _ => hst γ) i hy.mem_lattice] at h2
+  exact notMem_smul_of_mem_classes h0 hpA hu hy.mem_classes
+    (by simpa using sub_mem (h i γ rfl) h2)
 
 end BosonSystem
 
