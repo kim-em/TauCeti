@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Algebra.Group.Idempotent
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotent elements of linearly ordered monoids
 
-In a linearly ordered monoid with monotone left multiplication, each element `a` satisfies
-`1 ≤ a` or `a ≤ 1`, so the powers of `a` form a monotone or an antitone sequence. Hence for
-`1 < n` the equation `a ^ n = a` already forces `a * a = a`.
+In a linearly ordered monoid with monotone left multiplication, each element $`a` satisfies
+$`1 \le a` or $`a \le 1`, so the powers of $`a` form a monotone or an antitone sequence. Hence for
+$`1 < n` the equation $`a^n = a` already forces $`a \cdot a = a`.
 
 ## Main statements
 
-* `TauCeti.isIdempotentElem_iff_pow_eq`: for `1 < n`, `a` is idempotent if and only if
-  `a ^ n = a`.
+* {forward}`TauCeti.isIdempotentElem_iff_pow_eq`: for $`1 < n`, $`a` is idempotent if and only if
+  $`a^n = a`.
 
 ## References
 
@@ -33,8 +36,8 @@ namespace TauCeti
 
 variable {M : Type*} [Monoid M] [LinearOrder M] [MulLeftMono M] {a : M} {n : ℕ}
 
-/-- In a linearly ordered monoid with monotone left multiplication, an element `a` is idempotent
-if and only if `a ^ n = a`, for each `n` with `1 < n`. -/
+/-- In a linearly ordered monoid with monotone left multiplication, an element {lean}`a` is
+idempotent if and only if $`a^n = a`, for each {lean}`n` with $`1 < n`. -/
 theorem isIdempotentElem_iff_pow_eq (hn : 1 < n) : IsIdempotentElem a ↔ a ^ n = a := by
   refine ⟨fun h ↦ h.pow_eq (by omega), fun h ↦ ?_⟩
   have h2 : 2 ≤ n := by omega

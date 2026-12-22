@@ -11,17 +11,22 @@ public import Mathlib.RingTheory.Nullstellensatz
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Algebraic.Basic
 import TauCeti.Algebra.Polynomial.Homogenize.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of the binary form of a polynomial without roots
 
-Let `p` be a polynomial of positive degree over a field `K` with no root in `K`. Its
-homogenization `p.homogenize p.natDegree` is a binary form whose only point in `K²` is the origin
-(`Polynomial.zeroLocus_span_homogenize_natDegree`). Its quotient is nevertheless large: the class
-of `X 1` modulo the binary form `p.homogenize n` is transcendental over `K` for every
-`n ≥ p.natDegree` (`Polynomial.transcendental_quotient_mk_X_one_span_homogenize`). For example
-`x ^ 2 + 1` over `ℝ` gives the form `x ^ 2 + y ^ 2`, whose only real zero is the origin and whose
-quotient contains the polynomial ring `ℝ[y]`.
+Let $`p` be a polynomial of positive degree over a field $`K` with no root in $`K`. Its
+homogenization {forward_lean (ns := Polynomial)}`fun (p : Polynomial ℚ) => p.homogenize p.natDegree`
+is a binary form whose only point in $`K^2` is the origin
+({forward}`Polynomial.zeroLocus_span_homogenize_natDegree`). Its quotient is nevertheless large: the
+class of {name}`MvPolynomial.X` $`1` modulo the binary form $`\operatorname{homogenize}(p, n)` is
+transcendental over $`K` for every $`n \ge \operatorname{natDegree}(p)`
+({forward}`Polynomial.transcendental_quotient_mk_X_one_span_homogenize`). For example $`x^2 + 1`
+over $`\mathbb{R}` gives the form $`x^2 + y^2`, whose only real zero is the origin and whose
+quotient contains the polynomial ring $`\mathbb{R}[y]`.
 -/
 
 public section
@@ -30,8 +35,8 @@ namespace Polynomial
 
 variable {K : Type*} [Field K]
 
-/-- If `p` has positive degree and no root in `K`, the origin is the only point in `K²` of the
-binary form `p.homogenize p.natDegree`. -/
+/-- If {lean}`p` has positive degree and no root in {lean}`K`, the origin is the only point in
+$`K^2` of the binary form {lean}`p.homogenize p.natDegree`. -/
 theorem zeroLocus_span_homogenize_natDegree {p : K[X]} (hp : 0 < p.natDegree)
     (hroot : ∀ a, ¬p.IsRoot a) :
     MvPolynomial.zeroLocus K (Ideal.span {p.homogenize p.natDegree}) = {0} := by
@@ -39,8 +44,9 @@ theorem zeroLocus_span_homogenize_natDegree {p : K[X]} (hp : 0 < p.natDegree)
   simp [MvPolynomial.zeroLocus_span, MvPolynomial.aeval_eq_eval,
     eval_homogenize_natDegree_eq_zero_iff hp hroot]
 
-/-- If `p` has positive degree and `p.natDegree ≤ n`, the class of `X 1` modulo the binary form
-`p.homogenize n` is transcendental over `K`. -/
+/-- If {lean}`p` has positive degree and {lean}`p.natDegree ≤ n`, the class of
+{name}`MvPolynomial.X` $`1` modulo the binary form {lean}`p.homogenize n` is transcendental over
+{lean}`K`. -/
 theorem transcendental_quotient_mk_X_one_span_homogenize {p : K[X]} (hp : 0 < p.natDegree)
     {n : ℕ} (hn : p.natDegree ≤ n) :
     Transcendental K (Ideal.Quotient.mk (Ideal.span {p.homogenize n}) (MvPolynomial.X 1)) := by

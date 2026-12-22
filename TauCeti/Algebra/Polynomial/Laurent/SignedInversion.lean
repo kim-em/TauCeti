@@ -9,16 +9,18 @@ public import TauCeti.Algebra.Polynomial.Laurent.Symmetric
 public import TauCeti.RingTheory.Polynomial.Dickson
 import TauCeti.Algebra.Polynomial.Laurent.Basic
 
+set_option doc.verso true
+
 /-!
 # Laurent polynomials fixed by signed inversion
 
-The fixed ring of `T ↦ -T⁻¹` is the polynomial ring in `T - T⁻¹`, over any
+The fixed ring of $`T \mapsto -T^{-1}` is the polynomial ring in $`T - T^{-1}`, over any
 commutative coefficient ring. No division by two is needed: Dickson polynomials
-express the pairs `Tⁿ + (-T⁻¹)ⁿ`. This gives polynomial descent for half-power
+express the pairs $`T^n + (-T^{-1})^n`. This gives polynomial descent for half-power
 Seifert determinants, including matrices of odd size.
 
 The decomposition into positive and negative powers follows the truncation argument
-for ordinary inversion in `LaurentPolynomial.toLaurent_trunc_add_invert`.
+for ordinary inversion in {name}`LaurentPolynomial.toLaurent_trunc_add_invert`.
 -/
 
 public section
@@ -32,7 +34,7 @@ namespace LaurentPolynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- The signed inversion homomorphism of Laurent polynomials, sending `T` to `-T⁻¹`
+/-- The signed inversion homomorphism of Laurent polynomials, sending {name}`T` to $`-T^{-1}`
 and fixing the coefficient ring. -/
 def signedInvert : R[T;T⁻¹] →+* R[T;T⁻¹] :=
   eval₂ C (-(isUnit_T (R := R) 1).unit⁻¹)
@@ -104,7 +106,7 @@ theorem toLaurent_trunc_add_signedInvert {p : R[T;T⁻¹]} (hp : signedInvert p 
   · simp [hn.le, (not_le.mpr hn), hn.ne']
 
 /-- A Laurent polynomial is fixed by signed inversion exactly when it is an ordinary
-polynomial in `T - T⁻¹`. The result includes rings of characteristic two. -/
+polynomial in $`T - T^{-1}`. The result includes rings of characteristic two. -/
 theorem signedInvert_eq_self_iff_exists_eval₂ (p : R[T;T⁻¹]) :
     signedInvert p = p ↔ ∃ q : R[X], Polynomial.eval₂ C (T 1 - T (-1)) q = p := by
   have hpair (n : ℕ) :
@@ -146,7 +148,7 @@ theorem signedInvert_eq_self_iff_exists_eval₂ (p : R[T;T⁻¹]) :
     | add p q hp hq => simp [Polynomial.eval₂_add, hp, hq]
     | monomial n r => simp [Polynomial.eval₂_monomial, sub_eq_add_neg, add_comm]
 
-/-- A signed-inversion invariant is also a polynomial in `T⁻¹ - T`, the Conway variable. -/
+/-- A signed-inversion invariant is also a polynomial in $`T^{-1} - T`, the Conway variable. -/
 theorem exists_eval₂_T_neg_sub_T {p : R[T;T⁻¹]} (hp : signedInvert p = p) :
     ∃ q : R[X], Polynomial.eval₂ C (T (-1) - T 1) q = p := by
   obtain ⟨q, hq⟩ := (signedInvert_eq_self_iff_exists_eval₂ p).mp hp

@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Algebra.Polynomial.Eval.Subring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra homomorphisms on polynomial rings
 
-An `R[X]`-algebra map is determined over `R` by the image of `X`. Conversely, an `R`-algebra map
-between `R[X]`-algebras (forming towers `R → R[X] → A`) that fixes the image of `X` is already an
-`R[X]`-algebra map (`AlgHom.toPolynomialAlgHom`).
+An $`R[X]`-algebra map is determined over $`R` by the image of $`X`. Conversely, an $`R`-algebra map
+between $`R[X]`-algebras (forming towers $`R \to R[X] \to A`) that fixes the image of $`X` is
+already an $`R[X]`-algebra map ({forward}`AlgHom.toPolynomialAlgHom`).
 
-An algebra map sending `x` to a scalar `c` sends every polynomial `P(x)` to the scalar `P(c)`
-(`AlgHom.map_aeval_eq_algebraMap_eval`).
+An algebra map sending $`x` to a scalar $`c` sends every polynomial $`P(x)` to the scalar $`P(c)`
+({forward}`AlgHom.map_aeval_eq_algebraMap_eval`).
 
-A polynomial belongs to the range of `Polynomial.mapAlgHom f` if and only if each of its
-coefficients lies in the range of `f` (`Polynomial.mem_mapAlgHom_range`).
+A polynomial belongs to the range of {name}`Polynomial.mapAlgHom` $`f` if and only if each of its
+coefficients lies in the range of $`f` ({forward}`Polynomial.mem_mapAlgHom_range`).
 -/
 
 public section
@@ -31,8 +34,8 @@ namespace AlgHom
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R[X] A]
   [Algebra R[X] B] [Algebra R A] [Algebra R B] [IsScalarTower R R[X] A] [IsScalarTower R R[X] B]
 
-/-- An `R`-algebra map between `R[X]`-algebras that fixes the image of `X` is an
-`R[X]`-algebra map. -/
+/-- An {lean}`R`-algebra map between $`R[X]`-algebras that fixes the image of {name}`X` is an
+$`R[X]`-algebra map. -/
 def toPolynomialAlgHom (φ : A →ₐ[R] B)
     (h : φ (algebraMap R[X] A X) = algebraMap R[X] B X) : A →ₐ[R[X]] B where
   toRingHom := φ.toRingHom
@@ -57,8 +60,8 @@ end AlgHom
 
 namespace AlgHom
 
-/-- An `S`-algebra map `f` sending `x` to the scalar `c : R` sends `P(x)` to the scalar `P(c)`, for
-every polynomial `P` over `R`. -/
+/-- An {lean}`S`-algebra map {lean}`f` sending {lean}`x` to the scalar $`c : R` sends $`P(x)` to the
+scalar $`P(c)`, for every polynomial {lean}`P` over {lean}`R`. -/
 theorem map_aeval_eq_algebraMap_eval {R S A B : Type*} [CommSemiring R] [CommSemiring S]
     [Semiring A] [Semiring B] [Algebra R S] [Algebra R A] [Algebra R B] [Algebra S A]
     [Algebra S B] [IsScalarTower R S A] [IsScalarTower R S B] (f : A →ₐ[S] B) {x : A} {c : R}
@@ -70,8 +73,8 @@ end AlgHom
 
 namespace Polynomial
 
-/-- A polynomial over `B` lies in the range of `Polynomial.mapAlgHom f` if and only if each of its
-coefficients lies in the range of `f`. -/
+/-- A polynomial over {lean}`B` lies in the range of {lean}`Polynomial.mapAlgHom f` if and only if
+each of its coefficients lies in the range of {lean}`f`. -/
 theorem mem_mapAlgHom_range {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B]
     [Algebra R A] [Algebra R B] {f : A →ₐ[R] B} (p : B[X]) :
     p ∈ (Polynomial.mapAlgHom f).range ↔ ∀ n, p.coeff n ∈ f.range := by

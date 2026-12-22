@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Basic.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-multiplicative functions
 
-Mathlib's `IsPowMul f` says that `f (a ^ n) = f a ^ n` for `n ≥ 1`. Every multiplicative map, such
-as the norm of a normed division ring (`normHom`) or an absolute value, is power-multiplicative
-(`MulHomClass.isPowMul`).
+Mathlib's {name}`IsPowMul` $`f` says that $`f (a^n) = f a^n` for $`n \ge 1`. Every multiplicative
+map, such as the norm of a normed division ring
+({name (scope := "Mathlib.Analysis.Normed.Ring.Basic")}`normHom`) or an absolute value, is
+power-multiplicative ({forward}`MulHomClass.isPowMul`).
 
-A power-multiplicative function `f` on a monoid with a distributive negation, such as a ring, that
+A power-multiplicative function $`f` on a monoid with a distributive negation, such as a ring, that
 is also nonnegative and submultiplicative, with values in a linearly ordered monoid with zero in
 which multiplication on the right by a positive element is strictly monotone, is invariant under
-negation: `f (-a) = f a` (`IsPowMul.map_neg_eq_map`). Neither negation invariance nor `f 1 ≤ 1` is
-assumed. This lets the root bound
-`Polynomial.Monic.exists_apply_pow_le_apply_coeff_of_eval_eq_zero` use the leading-term criterion
-`IsNonarchimedean.apply_eval_eq_leadingCoeff_mul_pow`, which assumes invariance under negation,
-without taking that invariance as a hypothesis.
+negation: $`f(-a) = f(a)` ({forward}`IsPowMul.map_neg_eq_map`). Neither negation invariance nor
+$`f 1 \le 1` is assumed. This lets the root bound
+{name (scope := "TauCeti.Algebra.Polynomial.Eval.Nonarchimedean")}`Polynomial.Monic.exists_apply_pow_le_apply_coeff_of_eval_eq_zero`
+use the leading-term criterion
+{name (scope := "TauCeti.Algebra.Polynomial.Eval.Nonarchimedean")}`IsNonarchimedean.apply_eval_eq_leadingCoeff_mul_pow`,
+which assumes invariance under negation, without taking that invariance as a hypothesis.
 
-Any power-multiplicative function sending `0` to `0` into a monoid with zero and no zero divisors
-vanishes on nilpotent elements (`IsPowMul.eq_zero_of_isNilpotent`).
+Any power-multiplicative function sending $`0` to $`0` into a monoid with zero and no zero divisors
+vanishes on nilpotent elements ({forward}`IsPowMul.eq_zero_of_isNilpotent`).
 -/
 
 public section
 
-/-- A multiplicative map between monoids is power-multiplicative. Unlike `map_pow`, this needs no
-`f 1 = 1`, as `IsPowMul` only concerns positive powers. -/
+/-- A multiplicative map between monoids is power-multiplicative. Unlike {name}`map_pow`, this needs
+no {lean}`f 1 = 1`, as {name}`IsPowMul` only concerns positive powers. -/
 theorem MulHomClass.isPowMul {F R S : Type*} [Monoid R] [Monoid S] [FunLike F R S]
     [MulHomClass F R S] (f : F) : IsPowMul f := by
   intro a n hn
@@ -41,9 +46,9 @@ theorem MulHomClass.isPowMul {F R S : Type*} [Monoid R] [Monoid S] [FunLike F R 
 variable {R Γ : Type*} [Monoid R] [HasDistribNeg R] [MonoidWithZero Γ] [LinearOrder Γ]
   [MulPosStrictMono Γ] {f : R → Γ}
 
-/-- A nonnegative, submultiplicative, power-multiplicative function `f`, on a monoid with a
+/-- A nonnegative, submultiplicative, power-multiplicative function {lean}`f`, on a monoid with a
 distributive negation, with values in a linearly ordered monoid with zero in which multiplication
-on the right by a positive element is strictly monotone, satisfies `f (-a) = f a`. -/
+on the right by a positive element is strictly monotone, satisfies {lean}`f (-a) = f a`. -/
 theorem IsPowMul.map_neg_eq_map (hf_pm : IsPowMul f) (hf_nn : ∀ a, 0 ≤ f a)
     (hf_mul : ∀ a b, f (a * b) ≤ f a * f b) (a : R) : f (-a) = f a := by
   -- Either `f` vanishes, or `f 1 ≤ 1` and `f (-1) ≤ 1`, as `f 1 = f 1 ^ 2 = f (-1) ^ 2`. In both
@@ -68,7 +73,7 @@ theorem IsPowMul.map_neg_eq_map (hf_pm : IsPowMul f) (hf_nn : ∀ a, 0 ≤ f a)
     _ ≤ 1 * f b := mul_le_mul_of_nonneg_right hm1 (hf_nn b)
     _ = f b := one_mul _
 
-/-- A power-multiplicative function sending `0` to `0` vanishes on nilpotent elements. -/
+/-- A power-multiplicative function sending $`0` to $`0` vanishes on nilpotent elements. -/
 theorem IsPowMul.eq_zero_of_isNilpotent {R S : Type*} [MonoidWithZero R] [MonoidWithZero S]
     [IsReduced S] {f : R → S} (hf : IsPowMul f) (h0 : f 0 = 0) {x : R}
     (hx : IsNilpotent x) : f x = 0 := by

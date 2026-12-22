@@ -13,34 +13,38 @@ public import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 import Mathlib.RingTheory.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting polynomials along ring maps
 
-Let `f : A →+* B` be a ring map and `S` a set of endomorphisms of `B` whose common fixed points
-lie in the image of `f`. A polynomial over `B` whose coefficients are fixed by every member of
-`S` then lifts along `f`. This is the coefficient step of Galois descent, stated without any
-algebraicity or Galois hypothesis on `B` over `A`.
+Let $`f` from $`A` to $`B` be a ring map and $`S` a set of endomorphisms of $`B` whose common fixed
+points lie in the image of $`f`. A polynomial over $`B` whose coefficients are fixed by every member
+of $`S` then lifts along $`f`. This is the coefficient step of Galois descent, stated without any
+algebraicity or Galois hypothesis on $`B` over $`A`.
 
-Lifts also exist modulo an ideal: if `φ : D →+* O` is surjective modulo an ideal `I`, every monic
-polynomial over `O` is congruent modulo `I` to the image of a monic polynomial over `D` of the same
-degree.
+Lifts also exist modulo an ideal: if a ring map $`\varphi` from $`D` to $`O` is surjective modulo an
+ideal $`I`, every monic polynomial over $`O` is congruent modulo $`I` to the image of a monic
+polynomial over $`D` of the same degree.
 
 Integral lifts also control denominators of divided derivatives: if the rescaled translate
-`P(x + L X)` of a rational polynomial lifts to `ℤ[X]`, then its coefficients
-`L ^ m (1 / m!) P⁽ᵐ⁾(x)` are integers. Such integrality of rational numbers transfers to every
+$`P(x + L X)` of a rational polynomial lifts to $`\mathbb{Z}[X]`, then its coefficients
+$`L^m (1 / m!) P^{(m)}(x)` are integers. Such integrality of rational numbers transfers to every
 subring of a field of characteristic zero.
 
 ## Main results
 
-* `Polynomial.mem_lifts_of_forall_map_eq`: a polynomial over `B` fixed by `Polynomial.map σ` for
-  every `σ ∈ S` lifts along `f`.
-* `Polynomial.Monic.exists_monic_map_sub_mem_map_C`: monic lifts of the same degree modulo an
-  ideal.
-* `Polynomial.pow_mul_eval_hasseDeriv_mem_range_intCast_of_comp_mem_lifts`: if `P(x + L X)` has
-  integral coefficients, then `L ^ m (1 / m!) P⁽ᵐ⁾(x)` is an integer.
-* `Subring.pow_mul_eval_hasseDeriv_map_mem`: transfer a rational Hasse-derivative denominator
-  bound to any subring of a characteristic-zero field, allowing a larger denominator exponent.
+* {forward}`Polynomial.mem_lifts_of_forall_map_eq`: a polynomial over $`B` fixed by
+  {name}`Polynomial.map` σ for every $`\sigma \in S` lifts along $`f`.
+* {forward}`Polynomial.Monic.exists_monic_map_sub_mem_map_C`: monic lifts of the same degree modulo
+  an ideal.
+* {forward}`Polynomial.pow_mul_eval_hasseDeriv_mem_range_intCast_of_comp_mem_lifts`: if
+  $`P(x + L X)` has integral coefficients, then $`L^m (1 / m!) P^{(m)}(x)` is an integer.
+* {forward}`Subring.pow_mul_eval_hasseDeriv_map_mem`: transfer a rational Hasse-derivative
+  denominator bound to any subring of a characteristic-zero field, allowing a larger denominator
+  exponent.
 -/
 
 public section
@@ -49,9 +53,9 @@ namespace Polynomial
 
 variable {A B : Type*} [Semiring A] [Semiring B] {f : A →+* B}
 
-/-- **Polynomials fixed by a set of endomorphisms lift.** Let `S` be a set of endomorphisms of
-`B` whose common fixed points lie in the image of `f`. A polynomial over `B` fixed by
-`Polynomial.map σ` for every `σ ∈ S` lifts along `f`. -/
+/-- *Polynomials fixed by a set of endomorphisms lift.* Let {lean}`S` be a set of endomorphisms of
+{lean}`B` whose common fixed points lie in the image of {lean}`f`. A polynomial over {lean}`B` fixed
+by {name}`Polynomial.map` σ for every $`\sigma \in S` lifts along {lean}`f`. -/
 theorem mem_lifts_of_forall_map_eq {S : Set (B →+* B)}
     (hS : ∀ c : B, (∀ σ ∈ S, σ c = c) → c ∈ Set.range f) {p : B[X]}
     (hp : ∀ σ ∈ S, p.map σ = p) : p ∈ lifts f :=
@@ -62,9 +66,9 @@ section Ideal
 
 variable {D O : Type*} [Semiring D] [CommRing O]
 
-/-- **Monic lifts modulo an ideal.** Let `φ : D →+* O` be surjective modulo an ideal `I`. Every
-monic polynomial over `O` is congruent modulo `I` to the image of a monic polynomial over `D` of
-the same degree. -/
+/-- *Monic lifts modulo an ideal.* Let {lean}`φ : D →+* O` be surjective modulo an ideal {lean}`I`.
+Every monic polynomial over {lean}`O` is congruent modulo {lean}`I` to the image of a monic
+polynomial over {lean}`D` of the same degree. -/
 theorem Monic.exists_monic_map_sub_mem_map_C {T : O[X]} (hT : T.Monic) (φ : D →+* O)
     {I : Ideal O} (hφ : ∀ o : O, ∃ d : D, o - φ d ∈ I) :
     ∃ ψ : D[X], ψ.Monic ∧ ψ.natDegree = T.natDegree ∧ ψ.map φ - T ∈ I.map C := by
@@ -89,10 +93,10 @@ theorem Monic.exists_monic_map_sub_mem_map_C {T : O[X]} (hT : T.Monic) (φ : D �
 
 end Ideal
 
-/-- **Denominators of divided derivatives from an integral rescaled translate.** If the
-polynomial `P(x + L X)` has integral coefficients, then for every `m` the number
-`L ^ m (1 / m!) (d / dX) ^ m P` at `x` is an integer: it is the coefficient of `X ^ m` in
-`P(x + L X)`. -/
+/-- *Denominators of divided derivatives from an integral rescaled translate.* If the polynomial
+$`P(x + L X)` has integral coefficients, then for every {lean}`m` the number
+$`L^m \frac{1}{m!} \left(\frac{d}{dX}\right)^m P` at {lean}`x` is an integer: it is the coefficient
+of $`X^m` in $`P(x + L X)`. -/
 theorem pow_mul_eval_hasseDeriv_mem_range_intCast_of_comp_mem_lifts {P : ℚ[X]} {x L : ℚ}
     (hP : P.comp (C x + C L * X) ∈ lifts (Int.castRingHom ℚ)) (m : ℕ) :
     L ^ m * (hasseDeriv m P).eval x ∈ Set.range (Int.cast : ℤ → ℚ) := by
@@ -109,9 +113,10 @@ namespace Subring
 
 variable {K : Type*} [Field K] [CharZero K] (A : Subring K)
 
-/-- Transfer a rational Hasse-derivative denominator bound to a subring of a field of
-characteristic zero. If `L ^ κ P^{[κ]}(t)` is an integer and `κ ≤ T`, then
-`L ^ T (P.map (algebraMap ℚ K))^{[κ]}(t)` belongs to every subring of `K`. -/
+/-- Transfer a rational Hasse-derivative denominator bound to a subring of a field of characteristic
+zero. If $`L^{\kappa} P^{[\kappa]}(t)` is an integer and $`\kappa \le T`, then
+{lean}`(L : K) ^ T * (Polynomial.hasseDeriv κ (P.map (algebraMap ℚ K))).eval (t : K)` belongs to
+every subring of {lean}`K`. -/
 theorem pow_mul_eval_hasseDeriv_map_mem {P : Polynomial ℚ} {L t : ℤ} {κ T : ℕ}
     (hP : (L : ℚ) ^ κ * (Polynomial.hasseDeriv κ P).eval (t : ℚ) ∈
       Set.range (Int.cast : ℤ → ℚ)) (hκ : κ ≤ T) :

@@ -7,26 +7,29 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Order.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity of a weighted sum of two squares
 
-In a linearly ordered ring, the weighted sum of squares `c₁² s₁ + c₂² s₂` is positive as soon as
-each weight `sᵢ` is positive unless its coefficient `cᵢ` vanishes, and not both `cᵢ` vanish. This
-is the scalar by which the external product of two elliptic symbols, with coefficients `cᵢ` and
-normalizations `sᵢ`, is inverted up to a scalar.
+In a linearly ordered ring, the weighted sum of squares $`c_1^2 s_1 + c_2^2 s_2` is positive as soon
+as each weight $`s_i` is positive unless its coefficient $`c_i` vanishes, and not both $`c_i`
+vanish. This is the scalar by which the external product of two elliptic symbols, with coefficients
+$`c_i` and normalizations $`s_i`, is inverted up to a scalar.
 
 ## Main results
 
-* `TauCeti.sq_mul_add_sq_mul_pos`: the positivity above.
+* {forward}`TauCeti.sq_mul_add_sq_mul_pos`: the positivity above.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If for each `i` either `cᵢ = 0` or `0 < sᵢ`, and one of the `cᵢ` is nonzero, then
-`0 < c₁² s₁ + c₂² s₂`. -/
+/-- If for each $`i` either $`c_i = 0` or $`0 < s_i`, and one of the $`c_i` is nonzero, then
+$`0 < c_1^2 s_1 + c_2^2 s_2`. -/
 theorem sq_mul_add_sq_mul_pos {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
     {c₁ c₂ s₁ s₂ : R} (h₁ : c₁ = 0 ∨ 0 < s₁) (h₂ : c₂ = 0 ∨ 0 < s₂) (hc : c₁ ≠ 0 ∨ c₂ ≠ 0) :
     0 < c₁ ^ 2 * s₁ + c₂ ^ 2 * s₂ := by

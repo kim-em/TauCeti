@@ -7,44 +7,49 @@ module
 
 public import TauCeti.Algebra.Polynomial.Homogenize.SignVariations
 public import TauCeti.Algebra.Polynomial.Reverse.SignVariations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descartes' rule of signs on an interval
 
-For a polynomial `f` of degree `n` over a linearly ordered commutative semiring and `a, b` in it,
-the *Descartes bound* `V_{a,b}(f)` is the number of sign variations of the coefficients of the
-homogeneous substitution `Polynomial.homogSubst` of degree `n` along `!![b, a; 1, 1]`, the
-polynomial `∑ᵢ fᵢ (b y + a) ^ i (y + 1) ^ (n - i)`. Over a field this is
-`(y + 1) ^ n f((b y + a) / (y + 1))` wherever `y + 1 ≠ 0`. Over an ordered field and for `a < b`,
-the Möbius map `y ↦ (b y + a) / (y + 1)` is an increasing bijection from `(0, ∞)` onto `(a, b)`,
-so Descartes' rule of signs for the transformed polynomial bounds the number of roots of `f` in
-`(a, b)`.
+For a polynomial $`f` of degree $`n` over a linearly ordered commutative semiring and $`a, b` in it,
+the _Descartes bound_ $`V_{a,b}(f)` is the number of sign variations of the coefficients of the
+homogeneous substitution {name}`Polynomial.homogSubst` of degree $`n` along
+{forward_lean}`!![b, a; 1, 1]`, the polynomial $`\sum_i f_i (b y + a)^i (y + 1)^{n - i}`. Over a
+field this is $`(y + 1)^n f((b y + a) / (y + 1))` wherever $`y + 1 \ne 0`. Over an ordered field and
+for $`a < b`, the Möbius map $`y \mapsto (b y + a) / (y + 1)` is an increasing bijection from
+$`(0, \infty)` onto $`(a, b)`, so Descartes' rule of signs for the transformed polynomial bounds the
+number of roots of $`f` in $`(a, b)`.
 
-Root counts are taken in the multiset `Polynomial.roots`, with multiplicity; it is empty for the
-zero polynomial, so every count below is zero there. The reading of `V_{a,b}(f)` through the
-Bernstein coefficients of `f` on `[a, b]` is
-`Polynomial.intervalSignVariations_eq_signVariations_of_eq_sum`, in
-`TauCeti.RingTheory.Polynomial.Bernstein.Interval`.
+Root counts are taken in the multiset {name}`Polynomial.roots`, with multiplicity; it is empty for
+the zero polynomial, so every count below is zero there. The reading of $`V_{a,b}(f)` through the
+Bernstein coefficients of $`f` on $`[a, b]` is
+{name (scope := "TauCeti.RingTheory.Polynomial.Bernstein.Interval")}`Polynomial.intervalSignVariations_eq_signVariations_of_eq_sum`,
+in {module -checked}`TauCeti.RingTheory.Polynomial.Bernstein.Interval`.
 
 ## Main definitions and results
 
-* `Polynomial.intervalSignVariations f a b`: the Descartes bound `V_{a,b}(f)`.
-* `Polynomial.countP_pos_roots_homogSubst`: for `a ≤ b`, the positive entries of the roots of the
-  transformed polynomial, counted with multiplicity, are as many as the roots of `f` in `(a, b)`.
-* `Polynomial.countP_roots_Ioo_le_intervalSignVariations`: **Descartes' rule of signs on an
-  interval**, the number of roots of `f` in `(a, b)`, counted with multiplicity, is at most
-  `V_{a,b}(f)`.
-* `Polynomial.intervalSignVariations_map`: a strictly monotone ring homomorphism keeps
-  `V_{a,b}(f)`.
-* `Polynomial.intervalSignVariations_comm`: `V_{a,b}(f) = V_{b,a}(f)`, so the order of the
-  endpoints does not matter; `Polynomial.intervalSignVariations_self`: `V_{a,a}(f) = 0`.
-* `Polynomial.intervalSignVariations_X_sub_C_mul_left`,
-  `Polynomial.intervalSignVariations_X_sub_C_mul_right`: a root at an endpoint is not seen by
-  `V_{a,b}`, so removing the factor `X - a` or `X - b` keeps it.
+* {forward}`Polynomial.intervalSignVariations` of $`f`, $`a` and $`b`: the Descartes bound
+  $`V_{a,b}(f)`.
+* {forward}`Polynomial.countP_pos_roots_homogSubst`: for $`a \le b`, the positive entries of the
+  roots of the transformed polynomial, counted with multiplicity, are as many as the roots of $`f`
+  in $`(a, b)`.
+* {forward}`Polynomial.countP_roots_Ioo_le_intervalSignVariations`: *Descartes' rule of signs on an
+  interval*, the number of roots of $`f` in $`(a, b)`, counted with multiplicity, is at most
+  $`V_{a,b}(f)`.
+* {forward}`Polynomial.intervalSignVariations_map`: a strictly monotone ring homomorphism keeps
+  $`V_{a,b}(f)`.
+* {forward}`Polynomial.intervalSignVariations_comm`: $`V_{a,b}(f) = V_{b,a}(f)`, so the order of the
+  endpoints does not matter; {forward}`Polynomial.intervalSignVariations_self`: $`V_{a,a}(f) = 0`.
+* {forward}`Polynomial.intervalSignVariations_X_sub_C_mul_left`,
+  {forward}`Polynomial.intervalSignVariations_X_sub_C_mul_right`: a root at an endpoint is not seen
+  by $`V_{a,b}`, so removing the factor $`X - a` or $`X - b` keeps it.
 
 ## References
 
-* [S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*][BPR2006],
+* {cite "BPR2006"}[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_],
   Proposition 10.27 and Proposition 10.32.
 -/
 
@@ -52,7 +57,8 @@ public section
 
 namespace Matrix
 
-/-- For `a ≠ b` the matrix `!![b, a; 1, 1]` of the transform has nonzero determinant `b - a`. -/
+/-- For $`a \ne b` the matrix {lean}`!![b, a; 1, 1]` of the transform has nonzero determinant
+$`b - a`. -/
 theorem det_fin_two_of_one_one_ne_zero {R : Type*} [CommRing R] {a b : R} (hab : a ≠ b) :
     (!![b, a; 1, 1] : Matrix (Fin 2) (Fin 2) R).det ≠ 0 := by
   simpa [Matrix.det_fin_two_of] using sub_ne_zero.mpr hab.symm
@@ -65,10 +71,11 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R] [LinearOrder R]
 
-/-- The *Descartes bound* `V_{a,b}(f)` of a polynomial `f` of degree `n` on the interval with
-endpoints `a` and `b`: the number of sign variations of the coefficients of the substitution of
-degree `n` along `!![b, a; 1, 1]`, the polynomial `∑ᵢ fᵢ (b y + a) ^ i (y + 1) ^ (n - i)`. Over a
-field it is `(y + 1) ^ n f((b y + a) / (y + 1))` wherever `y + 1 ≠ 0`. -/
+/-- The _Descartes bound_ $`V_{a,b}(f)` of a polynomial {lean}`f` of degree $`n` on the interval
+with endpoints {lean}`a` and {lean}`b`: the number of sign variations of the coefficients of the
+substitution of degree $`n` along {lean}`!![b, a; 1, 1]`, the polynomial
+$`\sum_i f_i (b y + a)^i (y + 1)^{n - i}`. Over a field it is $`(y + 1)^n f((b y + a) / (y + 1))`
+wherever $`y + 1 \ne 0`. -/
 noncomputable def intervalSignVariations (f : R[X]) (a b : R) : ℕ :=
   (f.homogSubst f.natDegree !![b, a; 1, 1]).signVariations
 
@@ -88,8 +95,8 @@ theorem intervalSignVariations_map {S : Type*} [CommSemiring S] [LinearOrder S] 
   rw [intervalSignVariations_def, intervalSignVariations_def,
     natDegree_map_eq_of_injective hφ.injective, ← hM, ← map_homogSubst, signVariations_map hφ]
 
-/-- The Descartes bound is symmetric in the endpoints: exchanging `a` and `b` reflects the
-transformed polynomial at its formal degree, which reverses its coefficients. -/
+/-- The Descartes bound is symmetric in the endpoints: exchanging {lean}`a` and {lean}`b` reflects
+the transformed polynomial at its formal degree, which reverses its coefficients. -/
 theorem intervalSignVariations_comm (f : R[X]) (a b : R) :
     intervalSignVariations f a b = intervalSignVariations f b a := by
   rw [intervalSignVariations_def, intervalSignVariations_def, ← reflect_homogSubst f _ a b 1 1,
@@ -97,8 +104,8 @@ theorem intervalSignVariations_comm (f : R[X]) (a b : R) :
 
 end CommSemiring
 
-/-- Removing a linear factor `X - r` removes the affine factor `(b - r) X + (a - r)` from the
-transform along `!![b, a; 1, 1]`. -/
+/-- Removing a linear factor $`X - r` removes the affine factor $`(b - r) X + (a - r)` from the
+transform along {lean}`!![b, a; 1, 1]`. -/
 private theorem X_sub_C_mul_homogSubst_interval {R : Type*} [CommRing R] (g : R[X]) (r a b : R) :
     ((X - C r) * g).homogSubst ((X - C r) * g).natDegree !![b, a; 1, 1] =
       (C (b - r) * X + C (a - r)) * g.homogSubst g.natDegree !![b, a; 1, 1] := by
@@ -110,13 +117,13 @@ section StrictOrderedCommRing
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- On the degenerate interval with equal endpoints the transformed polynomial is
-`f(a) (y + 1) ^ n`, so the Descartes bound `V_{a,a}(f)` is `0`. -/
+$`f(a) (y + 1)^n`, so the Descartes bound $`V_{a,a}(f)` is $`0`. -/
 @[simp]
 theorem intervalSignVariations_self (f : R[X]) (a : R) : intervalSignVariations f a a = 0 :=
   signVariations_homogSubst_const_columns_eq_zero f _ a 1
 
-/-- A root at the left endpoint is not seen by the Descartes bound: the factor `X - a` becomes the
-monomial `(b - a) y` of the transformed polynomial, so `V_{a,b}((X - a) g) = V_{a,b}(g)`. -/
+/-- A root at the left endpoint is not seen by the Descartes bound: the factor $`X - a` becomes the
+monomial $`(b - a) y` of the transformed polynomial, so $`V_{a,b}((X - a) g) = V_{a,b}(g)`. -/
 @[simp]
 theorem intervalSignVariations_X_sub_C_mul_left (g : R[X]) (a b : R) :
     intervalSignVariations ((X - C a) * g) a b = intervalSignVariations g a b := by
@@ -127,9 +134,9 @@ theorem intervalSignVariations_X_sub_C_mul_left (g : R[X]) (a b : R) :
   rw [intervalSignVariations_def, X_sub_C_mul_homogSubst_interval, sub_self, map_zero, add_zero,
     mul_assoc, signVariations_C_mul _ (sub_ne_zero.mpr hab.symm), hX, intervalSignVariations_def]
 
-/-- A root at the right endpoint is not seen by the Descartes bound: the factor `X - b` becomes
-the constant `a - b` of the transformed polynomial, nonzero when `a ≠ b`, so
-`V_{a,b}((X - b) g) = V_{a,b}(g)`. When `a = b` both bounds vanish. -/
+/-- A root at the right endpoint is not seen by the Descartes bound: the factor $`X - b` becomes
+the constant $`a - b` of the transformed polynomial, nonzero when $`a \ne b`, so
+$`V_{a,b}((X - b) g) = V_{a,b}(g)`. When $`a = b` both bounds vanish. -/
 @[simp]
 theorem intervalSignVariations_X_sub_C_mul_right (g : R[X]) (a b : R) :
     intervalSignVariations ((X - C b) * g) a b = intervalSignVariations g a b := by
@@ -142,8 +149,8 @@ section OrderedField
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- A positive root `y` of `(y + 1) ^ n f((b y + a) / (y + 1))`, `n = natDegree f`, gives the root
-`(b y + a) / (y + 1)` of `f`. -/
+/-- A positive root {lean}`y` of $`(y + 1)^n f((b y + a) / (y + 1))`,
+$`n = \operatorname{natDegree}(f)`, gives the root {lean}`(b * y + a) / (y + 1)` of {lean}`f`. -/
 private theorem isRoot_of_isRoot_homogSubst {f : K[X]} {a b y : K} (hy : 0 < y)
     (hroot : (f.homogSubst f.natDegree !![b, a; 1, 1]).IsRoot y) :
     f.IsRoot ((b * y + a) / (y + 1)) := by
@@ -154,8 +161,8 @@ private theorem isRoot_of_isRoot_homogSubst {f : K[X]} {a b y : K} (hy : 0 < y)
   rw [IsRoot, h] at hroot
   exact (mul_eq_zero.mp hroot).resolve_left (pow_ne_zero _ (by positivity))
 
-/-- For `a < b`, the affine factor `(b - r) X + (a - r)` has a positive root, namely
-`(r - a) / (b - r)`, exactly when `a < r < b`. -/
+/-- For $`a < b`, the affine factor $`(b - r) X + (a - r)` has a positive root, namely
+$`(r - a) / (b - r)`, exactly when $`a < r < b`. -/
 private theorem countP_pos_roots_affine {a b : K} (hab : a < b) (r : K) :
     (C (b - r) * X + C (a - r)).roots.countP (0 < ·) =
       ({r} : Multiset K).countP (fun x => a < x ∧ x < b) := by
@@ -176,7 +183,7 @@ private theorem countP_pos_roots_affine {a b : K} (hab : a < b) (r : K) :
     zero_add]
   exact if_congr key rfl rfl
 
-/-- For `a = b` the transform is `f(a) (y + 1) ^ n`, whose multiset of roots has no positive
+/-- For $`a = b` the transform is $`f(a) (y + 1)^n`, whose multiset of roots has no positive
 entries; it is empty when the transform is zero. -/
 private theorem countP_pos_roots_homogSubst_self (f : K[X]) (a : K) :
     (f.homogSubst f.natDegree !![a, a; 1, 1]).roots.countP (0 < ·) = 0 := by
@@ -187,9 +194,9 @@ private theorem countP_pos_roots_homogSubst_self (f : K[X]) (a : K) :
   obtain ⟨g, rfl⟩ := dvd_iff_isRoot.mpr hr
   exact hT.1 (by rw [X_sub_C_mul_homogSubst_interval]; simp)
 
-/-- For `a ≤ b`, the positive entries of the roots of `(y + 1) ^ n f((b y + a) / (y + 1))`,
-`n = natDegree f`, counted with multiplicity, are as many as the roots of `f` in `(a, b)`. Both
-counts are zero when `f = 0`, whose multiset of roots is empty. -/
+/-- For $`a \le b`, the positive entries of the roots of $`(y + 1)^n f((b y + a) / (y + 1))`,
+$`n = \operatorname{natDegree}(f)`, counted with multiplicity, are as many as the roots of {lean}`f`
+in $`(a, b)`. Both counts are zero when $`f = 0`, whose multiset of roots is empty. -/
 theorem countP_pos_roots_homogSubst (f : K[X]) {a b : K} (hab : a ≤ b) :
     (f.homogSubst f.natDegree !![b, a; 1, 1]).roots.countP (0 < ·) =
       f.roots.countP (fun x => a < x ∧ x < b) := by
@@ -227,9 +234,9 @@ theorem countP_pos_roots_homogSubst (f : K[X]) {a b : K} (hab : a ≤ b) :
     exact Multiset.countP_eq_zero.mpr fun y hy hy0 =>
       hroot _ (isRoot_of_isRoot_homogSubst hy0 (isRoot_of_mem_roots hy))
 
-/-- **Descartes' rule of signs on an interval.** Over an ordered field, the number of roots of `f`
-in `(a, b)`, counted with multiplicity in `Polynomial.roots`, is at most `V_{a,b}(f)`. For `b < a`
-the interval is empty and the bound is trivial. -/
+/-- *Descartes' rule of signs on an interval.* Over an ordered field, the number of roots of
+{lean}`f` in $`(a, b)`, counted with multiplicity in {name}`Polynomial.roots`, is at most
+$`V_{a,b}(f)`. For $`b < a` the interval is empty and the bound is trivial. -/
 theorem countP_roots_Ioo_le_intervalSignVariations (f : K[X]) (a b : K) :
     f.roots.countP (fun x => a < x ∧ x < b) ≤ intervalSignVariations f a b := by
   rcases le_or_gt a b with hab | hba

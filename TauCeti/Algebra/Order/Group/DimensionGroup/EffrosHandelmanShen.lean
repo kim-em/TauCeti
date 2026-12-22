@@ -20,28 +20,31 @@ set_option doc.verso true
 # The Effros–Handelman–Shen theorem for countable dimension groups
 
 A countable partially ordered abelian group is a dimension group if and only if it admits a
-sequential positive inductive presentation by simplicial groups `(ℤ^{rₙ}, ℕ^{rₙ})`.
+sequential positive inductive presentation by simplicial groups
+$`(\mathbb{Z}^{r_n}, \mathbb{N}^{r_n})`.
 
-The converse direction (`SimplicialPresentation.isDimensionGroup`, `.countable`) is established in
-`TauCeti.Algebra.Order.Group.DimensionGroup.SimplicialPresentation`. This file proves the forward
-direction and the equivalence `effros_handelman_shen`.
+The converse direction ({name}`TauCeti.SimplicialPresentation.isDimensionGroup`,
+{name}`TauCeti.SimplicialPresentation.countable`) is established in
+{module}`TauCeti.Algebra.Order.Group.DimensionGroup.SimplicialPresentation`. This file proves the
+forward direction and the equivalence {forward}`TauCeti.effros_handelman_shen`.
 
 The forward direction rests on *Shen's triangle lemma*
-(`TauCeti.exists_monotone_factorization_of_map_eq_zero`): given an unperforated partially ordered
-abelian group `G` with Riesz interpolation, a monotone homomorphism `f : (Fin r → ℤ) →+ G`, and
-`x : Fin r → ℤ` in `ker f`, `f` factors as `β ∘ α` through a simplicial group `Fin s → ℤ` with
-`α` and `β` monotone and `α x = 0`. Iterating over finite subsets of `ker f` while adjoining
-elements of a countable exhaustion of `G⁺` builds a `SimplicialPresentation G`.
+({forward}`TauCeti.exists_monotone_factorization_of_map_eq_zero`): given an unperforated partially
+ordered abelian group $`G` with Riesz interpolation, a monotone homomorphism
+$`f : \mathbb{Z}^r \to_{+} G`, and $`x \in \mathbb{Z}^r` in $`\ker f`, $`f` factors as
+$`\beta \circ \alpha` through a simplicial group $`\mathbb{Z}^s` with $`\alpha` and $`\beta`
+monotone and $`\alpha(x) = 0`. Iterating over finite subsets of $`\ker f` while adjoining elements
+of a countable exhaustion of $`G^+` builds a {name}`TauCeti.SimplicialPresentation` of $`G`.
 
 ## Main results
 
-* `TauCeti.exists_monotone_factorization_of_map_eq_zero` and
-  `TauCeti.exists_monotone_factorization_finset` : Shen's triangle lemma for single elements and
-  finite subsets of the kernel of a positive map from `Fin r → ℤ`.
-* `TauCeti.IsDimensionGroup.nonempty_simplicialPresentation` : Every countable dimension group
-  admits a `SimplicialPresentation`.
-* `TauCeti.effros_handelman_shen` : Countable characterization of dimension groups as sequential
-  positive inductive limits of simplicial groups.
+* {forward}`TauCeti.exists_monotone_factorization_of_map_eq_zero` and
+  {forward}`TauCeti.exists_monotone_factorization_finset` : Shen's triangle lemma for single
+  elements and finite subsets of the kernel of a positive map from $`\mathbb{Z}^r`.
+* {forward}`TauCeti.IsDimensionGroup.nonempty_simplicialPresentation` : Every countable dimension
+  group admits a {name}`TauCeti.SimplicialPresentation`.
+* {forward}`TauCeti.effros_handelman_shen` : Countable characterization of dimension groups as
+  sequential positive inductive limits of simplicial groups.
 
 ## References
 
@@ -342,8 +345,8 @@ private theorem shenReduceAll (hu : IsUnperforated G) (hr : HasRieszInterpolatio
 
 /-- *Shen's triangle lemma* (Effros–Handelman–Shen, Lemma 2.1; Goodearl–Wehrung, Lemma 3.2): if
 {lean}`G` is unperforated with Riesz interpolation, {lean}`f : (Fin r → ℤ) →+ G` is monotone, and
-{lean}`f x = 0`, then {lean}`f` factors as $`\beta \circ \alpha` through some
-{forward_lean}`Fin s → ℤ` with $`\alpha` and $`\beta` monotone and $`\alpha x = 0`. -/
+{lean}`f x = 0`, then {lean}`f` factors as $`\beta \circ \alpha` (via {name}`AddMonoidHom.comp`)
+through some {forward_lean}`Fin s → ℤ` with $`\alpha` and $`\beta` monotone and $`\alpha x = 0`. -/
 theorem exists_monotone_factorization_of_map_eq_zero
     (hu : IsUnperforated G) (hr : HasRieszInterpolation G)
     {r : ℕ} (f : (Fin r → ℤ) →+ G) (hf : Monotone f)

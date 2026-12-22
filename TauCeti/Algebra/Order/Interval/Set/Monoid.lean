@@ -13,8 +13,8 @@ set_option doc.verso true
 /-!
 # Translation of a closed interval in an ordered additive monoid
 
-Translating by $`v \ge 0` carries `Icc a c'` into `Icc a c` when $`c' + v \le c`
-({forward}`Set.mapsTo_add_const_Icc`).
+Translating by $`v \ge 0` carries $`\operatorname{Icc}(a, c')` into $`\operatorname{Icc}(a, c)` when
+$`c' + v \le c` ({forward}`Set.mapsTo_add_const_Icc`).
 -/
 
 public section

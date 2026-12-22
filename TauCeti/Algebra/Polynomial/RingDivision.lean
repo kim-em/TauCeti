@@ -9,22 +9,26 @@ public import Mathlib.Algebra.Polynomial.RingDivision
 -- Non-public: `IsCoprime.wronskian_eq_zero_iff` in the proof of
 -- `Polynomial.coeff_one_mul_coeff_zero_sub_ne_zero_of_isCoprime_of_max_natDegree_eq_one` only.
 import Mathlib.RingTheory.Polynomial.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coprime polynomials
 
-Mathlib's `Polynomial.isCoprime_X_sub_C_of_isUnit_sub` says that `X - C a` and `X - C b` are
-coprime when `a - b` is a unit. Substituting any polynomial `p` for `X` shows that `p - C a` and
-`p - C b` are coprime as well (`Polynomial.isCoprime_sub_C_of_isUnit_sub`), for example the
-binomials `X ^ n - C a` and `X ^ n - C b`. More generally, over any commutative ring, `X - C a`
-is coprime to a polynomial `p` exactly when `p.eval a` is a unit
-(`Polynomial.isCoprime_X_sub_C_iff_isUnit_eval`).
+Mathlib's {name}`Polynomial.isCoprime_X_sub_C_of_isUnit_sub` says that $`X - C(a)` and $`X - C(b)`
+are coprime when $`a - b` is a unit. Substituting any polynomial $`p` for $`X` shows that
+$`p - C(a)` and $`p - C(b)` are coprime as well
+({forward}`Polynomial.isCoprime_sub_C_of_isUnit_sub`), for example the binomials $`X^n - C a` and
+$`X^n - C b`. More generally, over any commutative ring, $`X - C(a)` is coprime to a polynomial $`p`
+exactly when $`p(a)` is a unit ({forward}`Polynomial.isCoprime_X_sub_C_iff_isUnit_eval`).
 
-Over a ring without zero divisors, if `p = a X + b` and `q = c X + d` are coprime polynomials with
-`max p.natDegree q.natDegree = 1`, then the determinant `a d - b c` of their coefficient matrix is
-nonzero (`Polynomial.coeff_one_mul_coeff_zero_sub_ne_zero_of_isCoprime_of_max_natDegree_eq_one`).
+Over a ring without zero divisors, if $`p = a X + b` and $`q = c X + d` are coprime polynomials with
+$`\max(\operatorname{natDegree}(p), \operatorname{natDegree}(q)) = 1`, then the determinant
+$`a d - b c` of their coefficient matrix is nonzero
+({forward}`Polynomial.coeff_one_mul_coeff_zero_sub_ne_zero_of_isCoprime_of_max_natDegree_eq_one`).
 Over a field, this means that the coefficient matrix of a reduced non-constant rational function
-`(a X + b) / (c X + d)` is invertible.
+$`(a X + b) / (c X + d)` is invertible.
 -/
 
 public section
@@ -33,12 +37,14 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- If `a - b` is a unit, the translates `p - C a` and `p - C b` of a polynomial are coprime. -/
+/-- If $`a - b` is a unit, the translates {lean}`p - C a` and {lean}`p - C b` of a polynomial are
+coprime. -/
 theorem isCoprime_sub_C_of_isUnit_sub (p : R[X]) {a b : R} (h : IsUnit (a - b)) :
     IsCoprime (p - C a) (p - C b) := by
   simpa using (isCoprime_X_sub_C_of_isUnit_sub h).map (aeval p).toRingHom
 
-/-- Over any commutative ring, `X - C a` is coprime to `p` exactly when `p.eval a` is a unit. -/
+/-- Over any commutative ring, {lean}`X - C a` is coprime to {lean}`p` exactly when {lean}`p.eval a`
+is a unit. -/
 @[simp]
 theorem isCoprime_X_sub_C_iff_isUnit_eval (p : R[X]) {a : R} :
     IsCoprime (X - C a) p ↔ IsUnit (p.eval a) := by
@@ -48,9 +54,10 @@ theorem isCoprime_X_sub_C_iff_isUnit_eval (p : R[X]) {a : R} :
       modByMonic_X_sub_C_eq_C_eval]
     exact isCoprime_one_right.of_isCoprime_of_dvd_right (isUnit_C.2 h).dvd
 
-/-- Over a ring without zero divisors, if `p` and `q` are coprime and
-`max p.natDegree q.natDegree = 1`, then `p.coeff 1 * q.coeff 0 - p.coeff 0 * q.coeff 1 ≠ 0`; for
-`p = a X + b` and `q = c X + d` this is `a d - b c ≠ 0`. -/
+/-- Over a ring without zero divisors, if {lean}`p` and {lean}`q` are coprime and
+{lean}`max p.natDegree q.natDegree = 1`, then
+{lean}`p.coeff 1 * q.coeff 0 - p.coeff 0 * q.coeff 1 ≠ 0`; for $`p = a X + b` and $`q = c X + d`
+this is $`a d - b c \ne 0`. -/
 theorem coeff_one_mul_coeff_zero_sub_ne_zero_of_isCoprime_of_max_natDegree_eq_one [NoZeroDivisors R]
     {p q : R[X]} (hpq : IsCoprime p q)
     (hmax : max p.natDegree q.natDegree = 1) :

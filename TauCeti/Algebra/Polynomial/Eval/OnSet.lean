@@ -8,22 +8,26 @@ module
 public import Mathlib.Algebra.Polynomial.Eval.SMul
 public import Mathlib.LinearAlgebra.Pi
 import Mathlib.Algebra.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of polynomials on a set
 
-Evaluating a polynomial at every point of a set `s` gives a linear map from polynomials to
-functions on `s`. Over a domain it is injective when `s` is infinite, since a nonzero polynomial
+Evaluating a polynomial at every point of a set $`s` gives a linear map from polynomials to
+functions on $`s`. Over a domain it is injective when $`s` is infinite, since a nonzero polynomial
 has only finitely many roots. This identifies a space of polynomials with the space of functions
-it defines on `s`.
+it defines on $`s`.
 
 ## Main definitions
 
-* `Polynomial.evalOn s`: evaluation at the points of `s`, as a linear map `R[X] →ₗ[R] (s → R)`.
+* {forward}`Polynomial.evalOn` applied to $`s`: evaluation at the points of $`s`, as a linear map
+  from $`R[X]` to $`s \to R`, over $`R`.
 
 ## Main results
 
-* `Polynomial.evalOn_injective`: over a domain, evaluation on an infinite set is injective.
+* {forward}`Polynomial.evalOn_injective`: over a domain, evaluation on an infinite set is injective.
 -/
 
 public section
@@ -36,7 +40,8 @@ section Semiring
 
 variable [Semiring R]
 
-/-- Evaluation of polynomials at the points of a set `s`, as a linear map to functions on `s`. -/
+/-- Evaluation of polynomials at the points of a set {lean}`s`, as a linear map to functions on
+{lean}`s`. -/
 noncomputable def evalOn (s : Set R) : R[X] →ₗ[R] (s → R) :=
   LinearMap.pi fun z : s => leval (z : R)
 

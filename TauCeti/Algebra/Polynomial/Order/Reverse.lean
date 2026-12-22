@@ -9,11 +9,13 @@ public import TauCeti.Algebra.Polynomial.Order
 public import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.Algebra.Polynomial.Reverse.Involution
 
+set_option doc.verso true
+
 /-!
 # The order of a reciprocal polynomial
 
 Over a ring without zero divisors, reversing a polynomial with nonzero constant term
-preserves its order (Lidl and Niederreiter, *Finite Fields*, Theorem 3.13).
+preserves its order (Lidl and Niederreiter, _Finite Fields_, Theorem 3.13).
 -/
 
 public section

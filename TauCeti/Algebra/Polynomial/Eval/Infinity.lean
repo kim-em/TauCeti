@@ -14,15 +14,17 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-! # Polynomial signs at infinity over an ordered field
 
-Over a linearly ordered field, a polynomial eventually has the sign of its leading coefficient
-to the right, and the sign of `leadingCoeff * (-1) ^ natDegree` to the left. The bounds are
-elements of the field itself, so no Archimedean or topological assumption is needed. In
-particular a polynomial that is nonnegative everywhere has nonnegative leading coefficient, and a
-polynomial of odd degree takes values of opposite signs at two points. The `List` versions
-give a single bound working for every polynomial in a list, as needed for sign variations of Sturm
-chains at infinity.
+Over a linearly ordered field, a polynomial eventually has the sign of its leading coefficient to
+the right, and the sign of $`\operatorname{leadingCoeff} \cdot (-1)^{\operatorname{natDegree}}` to
+the left. The bounds are elements of the field itself, so no Archimedean or topological assumption
+is needed. In particular a polynomial that is nonnegative everywhere has nonnegative leading
+coefficient, and a polynomial of odd degree takes values of opposite signs at two points. The
+{name}`List` versions give a single bound working for every polynomial in a list, as needed for sign
+variations of Sturm chains at infinity.
 -/
 
 public section
@@ -73,16 +75,16 @@ theorem leadingCoeff_nonneg_of_forall_eval_nonneg {p : R[X]} (hp : ∀ x, 0 ≤ 
   exact hp _
 
 /-- Below some bound in the field, a polynomial has the sign of
-`leadingCoeff * (-1) ^ natDegree`. -/
+$`\operatorname{leadingCoeff} \cdot (-1)^{\operatorname{natDegree}}`. -/
 theorem exists_sign_atBot (p : R[X]) : ∃ B : R, ∀ x, x < B →
     SignType.sign (p.eval x) = SignType.sign (p.leadingCoeff * (-1) ^ p.natDegree) := by
   obtain ⟨B, hB⟩ := exists_sign_atTop (p.comp (-X))
   refine ⟨-B, fun x hx => ?_⟩
   simpa [leadingCoeff_comp (by simp : (-X : R[X]).natDegree ≠ 0)] using hB (-x) (by linarith)
 
-/-- A polynomial of odd degree takes values of opposite signs at two points `a < b` of the
-field: far to the left it has the sign of `-leadingCoeff`, far to the right that of
-`leadingCoeff`. -/
+/-- A polynomial of odd degree takes values of opposite signs at two points $`a < b` of the
+field: far to the left it has the sign of {lean}`-p.leadingCoeff`, far to the right that of
+{name}`leadingCoeff`. -/
 theorem exists_lt_and_eval_mul_eval_neg_of_odd_natDegree {p : R[X]} (hp : Odd p.natDegree) :
     ∃ a b, a < b ∧ p.eval a * p.eval b < 0 := by
   have hlc : p.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.mpr fun h => by simp [h] at hp
@@ -116,8 +118,8 @@ theorem exists_signs_atTop (cs : List R[X]) : ∃ B : R,
     (eventually_gt_atTop _).mono (exists_sign_atTop p).choose_spec
   exact ⟨B, fun p hp x hx => hB x hx.le p hp⟩
 
-/-- A single bound below which every polynomial `p` in a list has the sign of
-`p.leadingCoeff * (-1) ^ p.natDegree`. -/
+/-- A single bound below which every polynomial $`p` in a list has the sign of
+$`\operatorname{leadingCoeff}(p) \cdot (-1)^{\operatorname{natDegree}(p)}`. -/
 theorem exists_signs_atBot (cs : List R[X]) : ∃ B : R,
     ∀ p ∈ cs, ∀ x, x < B →
       SignType.sign (p.eval x) = SignType.sign (p.leadingCoeff * (-1) ^ p.natDegree) := by

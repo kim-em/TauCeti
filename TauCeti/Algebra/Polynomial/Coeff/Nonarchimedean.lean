@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Algebra.Polynomial.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient bounds under nonarchimedean functions
 
-Let `f` be a nonarchimedean, nonnegative, submultiplicative function from a semiring to a
-linearly ordered monoid with zero `Γ` whose multiplication is monotone on nonnegative elements,
-such as a nonarchimedean ring seminorm (`Γ = ℝ`) or a valuation. Bounds
-`f (p.coeff i) ≤ M ^ (d - i)` on the coefficients of polynomials `p` of degree at most `d` pass to
-the product of two polynomials, since each coefficient of a product is a sum of products of
-coefficients (`Polynomial.apply_coeff_mul_le_pow`). If moreover `f 1 ≤ 1`, they pass to powers
-(`Polynomial.apply_coeff_pow_le_pow`), and if also `f 0 ≤ 1`, over a commutative semiring, to
-finite products (`Polynomial.apply_coeff_prod_le_pow`). The function `f` need not vanish at `0`.
+Let $`f` be a nonarchimedean, nonnegative, submultiplicative function from a semiring to a linearly
+ordered monoid with zero $`\Gamma` whose multiplication is monotone on nonnegative elements, such as
+a nonarchimedean ring seminorm ($`\Gamma = \mathbb{R}`) or a valuation. Bounds
+$`f(\operatorname{coeff}(p, i)) \le M^{d - i}` on the coefficients of polynomials $`p` of degree at
+most $`d` pass to the product of two polynomials, since each coefficient of a product is a sum of
+products of coefficients ({forward}`Polynomial.apply_coeff_mul_le_pow`). If moreover $`f 1 \le 1`,
+they pass to powers ({forward}`Polynomial.apply_coeff_pow_le_pow`), and if also $`f 0 \le 1`, over a
+commutative semiring, to finite products ({forward}`Polynomial.apply_coeff_prod_le_pow`). The
+function $`f` need not vanish at $`0`.
 -/
 
 public section
@@ -34,11 +38,13 @@ section Semiring
 
 variable [Semiring R]
 
-/-- **Coefficient bounds multiply.** Let `p` and `q` be polynomials of degree at most `d` and `e`
-with `f (p.coeff i) ≤ M ^ (d - i)` and `f (q.coeff i) ≤ M ^ (e - i)` for every `i`. Then
-`f ((p * q).coeff k) ≤ M ^ (d + e - k)` for every `k`, for every nonarchimedean, nonnegative,
-submultiplicative function `f` into a linearly ordered monoid with zero whose multiplication is
-monotone on nonnegative elements, such as a nonarchimedean ring seminorm or a valuation. -/
+/-- *Coefficient bounds multiply.* Let {lean}`p` and {lean}`q` be polynomials of degree at most
+{lean}`d` and {lean}`e` with $`f(\operatorname{coeff}(p, i)) \le M^{d - i}` and
+$`f(\operatorname{coeff}(q, i)) \le M^{e - i}` for every $`i`. Then
+{lean}`f ((p * q).coeff k) ≤ M ^ (d + e - k)` for every {lean}`k`, for every nonarchimedean,
+nonnegative, submultiplicative function {lean}`f` into a linearly ordered monoid with zero whose
+multiplication is monotone on nonnegative elements, such as a nonarchimedean ring seminorm or a
+valuation. -/
 theorem apply_coeff_mul_le_pow (hf_nn : ∀ a, 0 ≤ f a)
     (hf_mul : ∀ a b, f (a * b) ≤ f a * f b) (hf_na : IsNonarchimedean f) {p q : R[X]}
     {d e : ℕ} (hpd : p.natDegree ≤ d) (hqe : q.natDegree ≤ e)
@@ -66,9 +72,10 @@ theorem apply_coeff_mul_le_pow (hf_nn : ∀ a, 0 ≤ f a)
       ← mul_zero (p.coeff (k - e)), ← coeff_eq_zero_of_natDegree_lt (hqe.trans_lt e.lt_succ_self)]
     exact (key _ _).trans_eq (by congr 1; omega)
 
-/-- **Coefficient bounds pass to powers.** Let `p` be a polynomial of degree at most `d` with
-`f (p.coeff i) ≤ M ^ (d - i)` for every `i`. Then `f ((p ^ n).coeff k) ≤ M ^ (n * d - k)` for
-every `n` and `k`, for every `f` as in `Polynomial.apply_coeff_mul_le_pow` with `f 1 ≤ 1`. -/
+/-- *Coefficient bounds pass to powers.* Let {lean}`p` be a polynomial of degree at most {lean}`d`
+with $`f(\operatorname{coeff}(p, i)) \le M^{d - i}` for every $`i`. Then
+{lean}`f ((p ^ n).coeff k) ≤ M ^ (n * d - k)` for every {lean}`n` and {lean}`k`, for every {lean}`f`
+as in {name}`Polynomial.apply_coeff_mul_le_pow` with {lean}`f 1 ≤ 1`. -/
 theorem apply_coeff_pow_le_pow (hf_nn : ∀ a, 0 ≤ f a)
     (hf_mul : ∀ a b, f (a * b) ≤ f a * f b) (hf1 : f 1 ≤ 1) (hf_na : IsNonarchimedean f)
     {p : R[X]} {d : ℕ} (hpd : p.natDegree ≤ d) (hp : ∀ i, f (p.coeff i) ≤ M ^ (d - i))
@@ -89,11 +96,11 @@ end Semiring
 
 variable [CommSemiring R]
 
-/-- **Coefficient bounds pass to finite products.** Let `p a` be polynomials over a commutative
-semiring. Suppose that for each `a ∈ s`, the polynomial `p a` has degree at most `d a` and
-satisfies `f ((p a).coeff i) ≤ M ^ (d a - i)` for every `i`. Then
-`f ((∏ a ∈ s, p a).coeff k) ≤ M ^ (∑ a ∈ s, d a - k)` for every `k`, for every `f` as in
-`Polynomial.apply_coeff_mul_le_pow` with `f 0 ≤ 1` and `f 1 ≤ 1`. -/
+/-- *Coefficient bounds pass to finite products.* Let $`p(a)` be polynomials over a commutative
+semiring. Suppose that for each $`a \in s`, the polynomial $`p(a)` has degree at most $`d(a)` and
+satisfies $`f(\operatorname{coeff}(p(a), i)) \le M^{d(a) - i}` for every $`i`. Then
+{lean}`f ((∏ a ∈ s, p a).coeff k) ≤ M ^ (∑ a ∈ s, d a - k)` for every {lean}`k`, for every {lean}`f`
+as in {name}`Polynomial.apply_coeff_mul_le_pow` with {lean}`f 0 ≤ 1` and {lean}`f 1 ≤ 1`. -/
 theorem apply_coeff_prod_le_pow (hf_nn : ∀ a, 0 ≤ f a)
     (hf_mul : ∀ a b, f (a * b) ≤ f a * f b) (hf0 : f 0 ≤ 1) (hf1 : f 1 ≤ 1)
     (hf_na : IsNonarchimedean f)

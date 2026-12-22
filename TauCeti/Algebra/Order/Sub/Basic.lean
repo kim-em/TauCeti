@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Sub.Basic
 
+set_option doc.verso true
+
 /-!
 # Truncated subtraction and infima
 

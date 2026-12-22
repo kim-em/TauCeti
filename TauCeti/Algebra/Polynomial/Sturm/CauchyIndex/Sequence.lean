@@ -9,39 +9,42 @@ public import TauCeti.Algebra.Polynomial.Sturm.CauchyIndex.Inversion
 public import TauCeti.Algebra.Polynomial.Sturm.Infinity
 import TauCeti.Algebra.Polynomial.Sturm.Variation
 import TauCeti.Data.SignType.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Computing Cauchy indices by Sturm sequences
 
-The Cauchy index of an arbitrary quotient `q / p` is the difference of the
+The Cauchy index of an arbitrary quotient $`q / p` is the difference of the
 sign variations of `Polynomial.sturmSeq p q` at the two endpoints. On the
 whole line these variations depend only on leading coefficients and degree
 parities. The numerator need not be a multiple of the derivative of the
 denominator, and common factors and multiple roots are allowed.
 
-Write `V(a⁻)` and `V(a⁺)` for the left-hand and right-hand variations of the
-Sturm sequence at `a`, and `V(-∞)`, `V(+∞)` for its variations at infinity.
-The jump of `q / p` at `a` is the local contribution `V(a⁻) - V(a⁺)`
-(`Polynomial.cauchyJump_eq_sub_signVariations`). So every interval is handled
-by one rule, whether or not its endpoints are roots of `p` or `q`: an included
+Write $`V(a^-)` and $`V(a^+)` for the left-hand and right-hand variations of the
+Sturm sequence at $`a`, and $`V(-\infty)`, $`V(+\infty)` for its variations at infinity.
+The jump of $`q / p` at $`a` is the local contribution $`V(a^-) - V(a^+)`
+({forward}`Polynomial.cauchyJump_eq_sub_signVariations`). So every interval is handled
+by one rule, whether or not its endpoints are roots of $`p` or $`q`: an included
 endpoint contributes the variations just outside the interval, and an excluded
-endpoint the variations just inside it. For instance the index on `(a, b)` is
-`V(a⁺) - V(b⁻)`, on `[a, b]` it is `V(a⁻) - V(b⁺)`, and on `(a, ∞)` it is
-`V(a⁺) - V(+∞)`.
+endpoint the variations just inside it. For instance the index on $`(a, b)` is
+$`V(a^+) - V(b^-)`, on $`[a, b]` it is $`V(a^-) - V(b^+)`, and on $`(a, \infty)` it is
+$`V(a^+) - V(+\infty)`.
 
 This connects signed Euclidean remainder sequences to Cauchy indices, so
 coefficient formulas for the sequences can compute indices and Tarski queries.
-In particular, one Euclidean step changes the whole-line index of `q / p` only
-by the contribution of the leading coefficients of `p` and `q`
-(`Polynomial.cauchyIndex_univ_eq_add_cauchyIndex_neg_mod`), and the Tarski query
-`TaQ(q, p)` is the drop in variations at infinity of the Sturm sequence of `p` and
-`p' * q` (`Polynomial.tarskiQuery_eq_signVariationsAtBot_sub_signVariationsAtTop`).
+In particular, one Euclidean step changes the whole-line index of $`q / p` only
+by the contribution of the leading coefficients of $`p` and $`q`
+({forward}`Polynomial.cauchyIndex_univ_eq_add_cauchyIndex_neg_mod`), and the Tarski query
+`TaQ(q, p)` is the drop in variations at infinity of the Sturm sequence of $`p` and
+$`p' \cdot q` ({forward}`Polynomial.tarskiQuery_eq_signVariationsAtBot_sub_signVariationsAtTop`).
 
 ## References
 
 S. Basu, R. Pollack, and M.-F. Roy,
 [Algorithms in Real Algebraic Geometry](https://doi.org/10.1007/3-540-33099-2),
 second edition, §2.2.2 (the Cauchy index and signed remainder sequences).
-The sequence used here is Mathlib's `Polynomial.sturmSeq`, by Tomaz Mascarenhas,
+The sequence used here is Mathlib's {name}`Polynomial.sturmSeq`, by Tomaz Mascarenhas,
 Pedro Saccomani, and Sarah Pereira.
 -/
 
@@ -53,7 +56,7 @@ open Polynomial Set SignType Sturm
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
 
-/-- The Cauchy index of `q / p` between endpoints where every entry of its
+/-- The Cauchy index of $`q / p` between endpoints where every entry of its
 Sturm sequence is nonzero is the drop in evaluated sign variations. -/
 private theorem cauchyIndex_Ioo_aux (p q : R[X]) {a b : R} (hab : a < b)
     (ha : ∀ r ∈ sturmSeq p q, r.eval a ≠ 0)
@@ -141,9 +144,9 @@ theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Ioo (p q : R[X]) {a 
     signVariationsAt_eq_right (fun r hr => hu r hr a' ha'u),
     signVariationsAt_eq_left (fun r hr => hl r hr b' hb'l)]
 
-/-- **The jump as a local contribution.** The jump of `q / p` at `a` is the drop in the
-one-sided variations of its Sturm sequence across `a`. This holds at every point, including
-common roots of `p` and `q` and points that are not roots of `p`. -/
+/-- *The jump as a local contribution.* The jump of $`q / p` at {lean}`a` is the drop in the
+one-sided variations of its Sturm sequence across {lean}`a`. This holds at every point, including
+common roots of {lean}`p` and {lean}`q` and points that are not roots of {lean}`p`. -/
 theorem _root_.Polynomial.cauchyJump_eq_sub_signVariations (p q : R[X]) (a : R) :
     cauchyJump p q a =
       (signVariationsLeft (sturmSeq p q) a : ℤ) - signVariationsRight (sturmSeq p q) a := by
@@ -153,8 +156,8 @@ theorem _root_.Polynomial.cauchyJump_eq_sub_signVariations (p q : R[X]) (a : R) 
     cauchyIndex_eq_sub_signVariations_Ioo _ _ (lt_add_one a)] at h
   linarith only [h]
 
-/-- On `(a, b]` the Cauchy index is the drop in right-hand variations from `a` to `b`. The
-closed endpoint uses the variations on the far side of `b`. -/
+/-- On $`(a, b]` the Cauchy index is the drop in right-hand variations from {lean}`a` to {lean}`b`.
+The closed endpoint uses the variations on the far side of {lean}`b`. -/
 theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Ioc (p q : R[X]) {a b : R}
     (hab : a ≤ b) :
     cauchyIndex p q (Ioc a b) =
@@ -165,8 +168,8 @@ theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Ioc (p q : R[X]) {a 
     ring
   · simp
 
-/-- On `[a, b]` the Cauchy index is the left-hand variations at `a` minus the right-hand
-variations at `b`. For `a = b` this is the jump at `a`. -/
+/-- On $`[a, b]` the Cauchy index is the left-hand variations at {lean}`a` minus the right-hand
+variations at {lean}`b`. For $`a = b` this is the jump at {lean}`a`. -/
 theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Icc (p q : R[X]) {a b : R}
     (hab : a ≤ b) :
     cauchyIndex p q (Icc a b) =
@@ -175,7 +178,8 @@ theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Icc (p q : R[X]) {a 
     cauchyIndex_eq_sub_signVariations_Ioc _ _ hab, cauchyJump_eq_sub_signVariations]
   ring
 
-/-- On `[a, b)` the Cauchy index is the drop in left-hand variations from `a` to `b`. -/
+/-- On $`[a, b)` the Cauchy index is the drop in left-hand variations from {lean}`a` to {lean}`b`.
+-/
 theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Ico (p q : R[X]) {a b : R}
     (hab : a ≤ b) :
     cauchyIndex p q (Ico a b) =
@@ -185,8 +189,8 @@ theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Ico (p q : R[X]) {a 
     cauchyJump_eq_sub_signVariations] at h
   linarith only [h]
 
-/-- On `(a, ∞)` the Cauchy index is the right-hand variations at `a` minus the variations
-at `+∞`. -/
+/-- On $`(a, \infty)` the Cauchy index is the right-hand variations at {lean}`a` minus the
+variations at $`+\infty`. -/
 theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Ioi (p q : R[X]) (a : R) :
     cauchyIndex p q (Ioi a) =
       (signVariationsRight (sturmSeq p q) a : ℤ) - signVariationsAtTop (sturmSeq p q) := by
@@ -203,8 +207,8 @@ theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Ioi (p q : R[X]) (a 
   rw [hindex, cauchyIndex_eq_sub_signVariations_Ioo p q hab,
     signVariationsLeft_eq_signVariationsAt fun r hr hz => (hR r hr b hz).not_gt hBb, hB b hBb]
 
-/-- On `[a, ∞)` the Cauchy index is the left-hand variations at `a` minus the variations
-at `+∞`. -/
+/-- On $`[a, \infty)` the Cauchy index is the left-hand variations at {lean}`a` minus the variations
+at $`+\infty`. -/
 theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Ici (p q : R[X]) (a : R) :
     cauchyIndex p q (Ici a) =
       (signVariationsLeft (sturmSeq p q) a : ℤ) - signVariationsAtTop (sturmSeq p q) := by
@@ -212,8 +216,8 @@ theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Ici (p q : R[X]) (a 
     cauchyJump_eq_sub_signVariations]
   ring
 
-/-- On `(-∞, b)` the Cauchy index is the variations at `-∞` minus the left-hand variations
-at `b`. -/
+/-- On $`(-\infty, b)` the Cauchy index is the variations at $`-\infty` minus the left-hand
+variations at {lean}`b`. -/
 theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Iio (p q : R[X]) (b : R) :
     cauchyIndex p q (Iio b) =
       (signVariationsAtBot (sturmSeq p q) : ℤ) - signVariationsLeft (sturmSeq p q) b := by
@@ -230,8 +234,8 @@ theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Iio (p q : R[X]) (b 
   rw [hindex, cauchyIndex_eq_sub_signVariations_Ioo p q hab,
     signVariationsRight_eq_signVariationsAt fun r hr hz => (hR r hr a hz).not_gt haA, hA a haA]
 
-/-- On `(-∞, b]` the Cauchy index is the variations at `-∞` minus the right-hand variations
-at `b`. -/
+/-- On $`(-\infty, b]` the Cauchy index is the variations at $`-\infty` minus the right-hand
+variations at {lean}`b`. -/
 theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Iic (p q : R[X]) (b : R) :
     cauchyIndex p q (Iic b) =
       (signVariationsAtBot (sturmSeq p q) : ℤ) - signVariationsRight (sturmSeq p q) b := by
@@ -239,7 +243,7 @@ theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_Iic (p q : R[X]) (b 
     cauchyJump_eq_sub_signVariations]
   ring
 
-/-- The Cauchy index of `q / p` on the whole ordered real closed field is
+/-- The Cauchy index of $`q / p` on the whole ordered real closed field is
 computed by the degree-parity and leading-coefficient variations of its Sturm
 sequence. No squarefreeness or coprimality assumption is needed. For a zero
 denominator both sides are zero by convention. -/
@@ -250,9 +254,10 @@ theorem _root_.Polynomial.cauchyIndex_eq_sub_signVariations_univ (p q : R[X]) :
     cauchyIndex_eq_sub_signVariations_Iic, cauchyIndex_eq_sub_signVariations_Ioi]
   ring
 
-/-- **Sturm–Tarski on the whole line.** The Tarski query of `q` at the distinct roots of `p` is
-the drop in sign variations from `-∞` to `+∞` of the Sturm sequence of `p` and `p' * q`. No
-squarefreeness assumption is needed. For `p = 0` both sides are zero. -/
+/-- *Sturm–Tarski on the whole line.* The Tarski query of {lean}`q` at the distinct roots of
+{lean}`p` is the drop in sign variations from $`-\infty` to $`+\infty` of the Sturm sequence of
+{lean}`p` and $`p' \cdot q`. No squarefreeness assumption is needed. For $`p = 0` both sides are
+zero. -/
 theorem _root_.Polynomial.tarskiQuery_eq_signVariationsAtBot_sub_signVariationsAtTop
     (p q : R[X]) :
     tarskiQuery p q =
@@ -260,9 +265,9 @@ theorem _root_.Polynomial.tarskiQuery_eq_signVariationsAtBot_sub_signVariationsA
         signVariationsAtTop (sturmSeq p (derivative p * q)) := by
   rw [← cauchyIndex_derivative_mul_univ, cauchyIndex_eq_sub_signVariations_univ]
 
-/-- The Euclidean recurrence for the whole-line Cauchy index. Passing from `q / p` to
-`-(p % q) / q` changes the index by `sign p.leadingCoeff * sign q.leadingCoeff` when the degrees
-of `p` and `q` have opposite parities, and leaves it unchanged otherwise. -/
+/-- The Euclidean recurrence for the whole-line Cauchy index. Passing from $`q / p` to
+{lean}`-(p % q) / q` changes the index by {lean}`sign p.leadingCoeff * sign q.leadingCoeff` when the
+degrees of {lean}`p` and {lean}`q` have opposite parities, and leaves it unchanged otherwise. -/
 theorem _root_.Polynomial.cauchyIndex_univ_eq_add_cauchyIndex_neg_mod {p q : R[X]} (hp : p ≠ 0)
     (hq : q ≠ 0) :
     cauchyIndex p q univ =

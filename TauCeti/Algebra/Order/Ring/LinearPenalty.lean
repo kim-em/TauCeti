@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Order.Ring.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing two choices under two linear penalties
 
-Suppose that the choice `(a₀, d₀)` is at least as good as `(a₁, d₁)` for the objective
-`a + s * d`, and `(a₁, d₁)` is at least as good as `(a₀, d₀)` for the objective `a + t * d`, with
-a smaller penalty `0 ≤ t < s`. Then `d₀ ≤ d₁` and `a₁ ≤ a₀`: lowering the penalty on `d` can only
-increase `d` and decrease `a`. This is the exchange argument behind the monotonicity of minimizers
-of a linearly penalized objective in the penalty, for instance of resolvent steps in the time step.
+Suppose that the choice $`(a_0, d_0)` is at least as good as $`(a_1, d_1)` for the objective
+$`a + s \cdot d`, and $`(a_1, d_1)` is at least as good as $`(a_0, d_0)` for the objective
+$`a + t \cdot d`, with a smaller penalty $`0 \le t < s`. Then $`d_0 \le d_1` and $`a_1 \le a_0`:
+lowering the penalty on $`d` can only increase $`d` and decrease $`a`. This is the exchange argument
+behind the monotonicity of minimizers of a linearly penalized objective in the penalty, for instance
+of resolvent steps in the time step.
 
 ## Main results
 
-* `TauCeti.le_and_le_of_add_mul_le_add_mul`: the comparison above.
+* {forward}`TauCeti.le_and_le_of_add_mul_le_add_mul`: the comparison above.
 -/
 
 public section
@@ -27,8 +31,8 @@ namespace TauCeti
 
 variable {R : Type*} [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] [ExistsAddOfLE R]
 
-/-- **Exchange argument for two linear penalties.** If `a₀ + s d₀ ≤ a₁ + s d₁` and
-`a₁ + t d₁ ≤ a₀ + t d₀` with `0 ≤ t < s`, then `d₀ ≤ d₁` and `a₁ ≤ a₀`. -/
+/-- *Exchange argument for two linear penalties.* If $`a_0 + s d_0 \le a_1 + s d_1` and
+$`a_1 + t d_1 \le a_0 + t d_0` with $`0 \le t < s`, then $`d_0 \le d_1` and $`a_1 \le a_0`. -/
 theorem le_and_le_of_add_mul_le_add_mul {a₀ a₁ d₀ d₁ s t : R} (ht : 0 ≤ t) (hts : t < s)
     (h₀ : a₀ + s * d₀ ≤ a₁ + s * d₁) (h₁ : a₁ + t * d₁ ≤ a₀ + t * d₀) : d₀ ≤ d₁ ∧ a₁ ≤ a₀ := by
   have hd : d₀ ≤ d₁ := le_of_not_gt fun h ↦

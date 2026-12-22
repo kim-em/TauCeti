@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Connected.Clopen
 import TauCeti.Topology.Sets.Opens
 
+set_option doc.verso true
+
 /-!
 # Laurent units over connected rings
 

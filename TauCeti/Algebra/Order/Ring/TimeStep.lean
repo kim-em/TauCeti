@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Order.Ring.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Persistence of a time-step condition
 
-A local existence theorem typically runs for times `T` with `2 C T b ≤ 1`, where `C ≥ 0` is a
-constant and `b ≥ 0` a norm of the data. The condition persists when `C` and `b` are replaced by
-smaller nonnegative values, whatever the sign of `T`. This is what lets one time step serve
+A local existence theorem typically runs for times $`T` with $`2 C T b \le 1`, where $`C \ge 0` is a
+constant and $`b \ge 0` a norm of the data. The condition persists when $`C` and $`b` are replaced
+by smaller nonnegative values, whatever the sign of $`T`. This is what lets one time step serve
 smaller data and smaller constants.
 
 ## Main results
 
-* `TauCeti.two_mul_mul_mul_le_one_of_le`: `2 C' T b ≤ 1` implies `2 C T a ≤ 1` for
-  `0 ≤ C ≤ C'` and `0 ≤ a ≤ b`.
+* {forward}`TauCeti.two_mul_mul_mul_le_one_of_le`: $`2 C' T b \le 1` implies $`2 C T a \le 1` for
+  $`0 \le C \le C'` and $`0 \le a \le b`.
 -/
 
 public section
@@ -27,8 +30,8 @@ namespace TauCeti
 
 variable {R : Type*} [Semiring R] [LinearOrder R] [IsOrderedRing R]
 
-/-- **A time-step condition `2 C T b ≤ 1` persists for smaller `C ≥ 0` and `0 ≤ a ≤ b`**, for
-every sign of `T`. -/
+/-- *A time-step condition $`2 C T b \le 1` persists for smaller $`C \ge 0` and $`0 \le a \le b`*,
+for every sign of {lean}`T`. -/
 theorem two_mul_mul_mul_le_one_of_le {C C' T a b : R} (hC : 0 ≤ C) (hCC' : C ≤ C') (ha : 0 ≤ a)
     (hab : a ≤ b) (h : 2 * C' * T * b ≤ 1) : 2 * C * T * a ≤ 1 := by
   have h2 : (0 : R) ≤ 2 := zero_le_two

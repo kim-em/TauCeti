@@ -11,24 +11,27 @@ public import Mathlib.Order.Lattice.Nat
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Ring.GeomSum
 
+set_option doc.verso true
+
 /-!
 # The order of a polynomial
 
-The order of `f` is the least positive `e` for which `f ∣ X ^ e - 1`, or zero if none exists.
+The order of $`f` is the least positive $`e` for which $`f \mid X^e - 1`, or zero if none exists.
 The exponents with this divisibility property are exactly the multiples of the order, so
 orders commute with least common multiples.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., 1997, pp. 84–88. Here a factor of
-  `X` forces order zero over nontrivial rings, whereas their definition removes factors of `X`.
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., 1997, pp. 84–88. Here a factor of
+  $`X` forces order zero over nontrivial rings, whereas their definition removes factors of $`X`.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- The least positive `e` such that `f` divides `X ^ e - 1`, or zero if no such `e` exists. -/
+/-- The least positive $`e` such that {lean}`f` divides $`X^e - 1`, or zero if no such $`e` exists.
+-/
 noncomputable def order {R : Type*} [Ring R] (f : R[X]) : ℕ :=
   sInf {e : ℕ | 0 < e ∧ f ∣ X ^ e - 1}
 
@@ -36,7 +39,7 @@ noncomputable def order {R : Type*} [Ring R] (f : R[X]) : ℕ :=
 theorem order_def {R : Type*} [Ring R] (f : R[X]) :
     f.order = sInf {e : ℕ | 0 < e ∧ f ∣ X ^ e - 1} := by rw [order]
 
-/-- The exponents `n` for which `f` divides `X ^ n - 1` are the multiples of its order.
+/-- The exponents {lean}`n` for which {lean}`f` divides $`X^n - 1` are the multiples of its order.
 When the order is zero, only the exponent zero satisfies this divisibility. -/
 @[simp] theorem dvd_X_pow_sub_one_iff_order_dvd {R : Type*} [Ring R] (f : R[X]) (n : ℕ) :
     f ∣ X ^ n - 1 ↔ f.order ∣ n := by

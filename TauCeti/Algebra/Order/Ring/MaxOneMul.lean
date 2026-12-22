@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Order.Ring.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Absorbing a factor into `max 1 c`
+# Absorbing a factor into {forward_lean}`max 1 c`
 
-If one of two nonnegative summands is multiplied by a factor `c`, the sum grows by at most the
-factor `max 1 c`: `a + c * b ≤ max 1 c * (a + b)`. This is how a constant on one term of a norm
-or of an a priori bound is absorbed into a constant on the whole sum.
+If one of two nonnegative summands is multiplied by a factor $`c`, the sum grows by at most the
+factor {forward_lean}`max 1 c`: {forward_lean}`a + c * b ≤ max 1 c * (a + b)`. This is how a
+constant on one term of a norm or of an a priori bound is absorbed into a constant on the whole sum.
 
 ## Main results
 
-* `TauCeti.add_mul_le_max_one_mul_add`: the inequality above.
+* {forward}`TauCeti.add_mul_le_max_one_mul_add`: the inequality above.
 -/
 
 public section
@@ -25,8 +28,9 @@ namespace TauCeti
 
 variable {R : Type*} [Semiring R] [LinearOrder R] [IsOrderedRing R]
 
-/-- If the nonnegative summand `b` is multiplied by `c`, the sum `a + b` grows by at most the
-factor `max 1 c`: `a + c * b ≤ max 1 c * (a + b)` for `0 ≤ a` and `0 ≤ b`. -/
+/-- If the nonnegative summand {lean}`b` is multiplied by {lean}`c`, the sum $`a + b` grows by at
+most the factor {lean}`max 1 c`: {lean}`a + c * b ≤ max 1 c * (a + b)` for $`0 \le a` and
+$`0 \le b`. -/
 theorem add_mul_le_max_one_mul_add {a b c : R} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     a + c * b ≤ max 1 c * (a + b) := by
   rw [mul_add]

@@ -11,7 +11,8 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Ordered groups with a zero adjoined: {name}`OrderMonoidIso.withZero` and `unitsWithZero`
+# Ordered groups with a zero adjoined: {name}`OrderMonoidIso.withZero` and
+{name (full := OrderMonoidIso.unitsWithZero)}`unitsWithZero`
 
 Mathlib's {name}`OrderMonoidIso.withZero` identifies order isomorphisms of two ordered groups with
 order isomorphisms of those groups with a zero adjoined. This file records that its inverse is
@@ -26,8 +27,8 @@ rewritten to one about the plain unit coercion.
 
 * {forward}`OrderMonoidIso.withZero_symm_trans`: the inverse of {name}`OrderMonoidIso.withZero`
   sends a composite to the composite of the images.
-* {forward}`OrderMonoidIso.coe_unitsWithZero_apply`: `OrderMonoidIso.unitsWithZero u`, coerced into
-  {forward_lean}`WithZero α`, is the unit $`u` itself.
+* {forward}`OrderMonoidIso.coe_unitsWithZero_apply`: {name}`OrderMonoidIso.unitsWithZero` applied to
+  $`u`, coerced into {forward_lean}`WithZero α`, is the unit $`u` itself.
 -/
 
 public section

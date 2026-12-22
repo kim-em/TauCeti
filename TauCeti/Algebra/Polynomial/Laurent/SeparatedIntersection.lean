@@ -10,19 +10,21 @@ public import Mathlib.Algebra.Regular.Pow
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.Algebra.MonoidAlgebra.Degree
 
+set_option doc.verso true
+
 /-!
 # Intersections of separated Laurent principal ideals
 
-Unit highest coefficient is preserved under arbitrary coefficient maps, and implies regularity
-over every two-sided coefficient quotient, even for noncommutative rings. Over a commutative
-coefficient ring `S`, a Laurent factor with unit highest coefficient therefore has principal
-ideal intersecting that of any constant `C f` in their product. No domain, reducedness, or
-comaximality assumption is used.
+Unit highest coefficient is preserved under arbitrary coefficient maps, and implies regularity over
+every two-sided coefficient quotient, even for noncommutative rings. Over a commutative coefficient
+ring $`S`, a Laurent factor with unit highest coefficient therefore has principal ideal intersecting
+that of any constant {name (full := LaurentPolynomial.C)}`C` applied to $`f` in their product. No
+domain, reducedness, or comaximality assumption is used.
 
-Taking `S = LaurentPolynomial R` and the constant coefficient inclusion gives
-`(f(S)) ∩ (g(T)) = (f(S) g(T))` in the genuine two-variable Laurent ring. This also applies
-to powers and finite products, even when the coefficient quotient by `f(S)` is nonreduced.
-The product-lattice presentation is Mathlib's `AddMonoidAlgebra.curryAlgEquiv`.
+Taking $`S` equal to {name}`LaurentPolynomial` over $`R` and the constant coefficient inclusion
+gives $`(f(S)) \cap (g(T)) = (f(S) g(T))` in the genuine two-variable Laurent ring. This also
+applies to powers and finite products, even when the coefficient quotient by $`f(S)` is nonreduced.
+The product-lattice presentation is Mathlib's {name}`AddMonoidAlgebra.curryAlgEquiv`.
 -/
 
 public section
@@ -51,8 +53,8 @@ section CommRing
 
 variable {S : Type*} [CommRing S]
 
-/-- The coefficient quotient by `f` kills exactly the multiples of the constant Laurent
-polynomial `C f`. -/
+/-- The coefficient quotient by {lean}`f` kills exactly the multiples of the constant Laurent
+polynomial {lean}`C f`. -/
 theorem mapRingHom_quotientMk_span_singleton_eq_zero_iff {f : S} {p : LaurentPolynomial S} :
     mapRingHom ℤ (Ideal.Quotient.mk (Ideal.span {f})) p = 0 ↔ C f ∣ p := by
   rw [AddMonoidAlgebra.mapRingHom_eq_zero_iff, Ideal.mk_ker,
@@ -129,7 +131,8 @@ section MapRingHom
 variable {R S : Type*} [CommRing S] [Semiring R]
 
 /-- Coefficient images of unit-highest-coefficient factors satisfy the intrinsic intersection
-identity. For `S = R[S±]` and `φ = C`, the factors depend on separate Laurent variables. -/
+identity. For $`S = R[S\pm]` and $`\varphi = C`, the factors depend on separate Laurent variables.
+-/
 theorem span_C_inf_span_mapRingHom_eq_span_mul (φ : R →+* S) (f : S)
     {g : LaurentPolynomial R}
     (hg : IsUnit (g.leadingCoeff ((↑) : ℤ → WithBot ℤ))) :

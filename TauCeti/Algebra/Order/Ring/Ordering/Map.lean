@@ -11,16 +11,18 @@ public import Mathlib.Algebra.Order.Ring.Cone
 public import Mathlib.Algebra.Order.Hom.Monoid
 public import Mathlib.RingTheory.SimpleRing.Basic
 
+set_option doc.verso true
+
 /-! # Restriction and transport of ring preorderings
 
-Mathlib's `Subsemiring.comap` and `Subsemiring.map` restrict and transport the
+Mathlib's {name}`Subsemiring.comap` and {name}`Subsemiring.map` restrict and transport the
 underlying positive cones. This file proves that these operations preserve the
 preordering and ordering properties, under surjectivity and kernel containment for
 images. It also identifies the induced orders along field embeddings.
 
 ## References
 
-* T. Y. Lam, *An introduction to real algebra*, Rocky Mountain J. Math. 14 (1984), §1.
+* T. Y. Lam, _An introduction to real algebra_, Rocky Mountain J. Math. 14 (1984), §1.
 -/
 
 public section

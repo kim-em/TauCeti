@@ -9,39 +9,44 @@ public import Mathlib.Algebra.Polynomial.RuleOfSigns
 public import TauCeti.Algebra.Polynomial.Sturm.Infinity
 import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.Data.SignType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # The Fourier sequence of a polynomial
 
-The *Fourier sequence* of a polynomial `f` of degree `n` is the list of its successive formal
-derivatives `Der(f) = [f, f′, …, f⁽ⁿ⁾]`. Counting its sign variations at two points bounds the
-number of roots between them: this is the Budan–Fourier theorem, which generalizes Descartes'
-rule of signs.
+The _Fourier sequence_ of a polynomial $`f` of degree $`n` is the list of its successive formal
+derivatives $`\operatorname{Der}(f) = [f, f', \ldots, f^{(n)}]`. Counting its sign variations at two
+points bounds the number of roots between them: this is the Budan–Fourier theorem, which generalizes
+Descartes' rule of signs.
 
 This file develops the sign variations of the Fourier sequence that the Budan–Fourier theorem
 rests on, over a strictly ordered ring, commutative for the one-sided variations:
 
-* At `0` the value of `f⁽ⁱ⁾` is `i!` times the `i`-th coefficient of `f`, so the variations of
-  `Der(f)` at `0` are the variations `Var(f)` of the coefficients of `f`
-  (`Polynomial.signVariationsAt_fourierSequence_zero`).
-* All the leading coefficients of `Der(f)` have the sign of the leading coefficient of `f`, so
-  `Der(f)` has no variation at `+∞` (`Polynomial.signVariationsAtTop_fourierSequence`), while the
-  degrees drop by one along the list, so it has `deg f` variations at `−∞`
-  (`Polynomial.signVariationsAtBot_fourierSequence`).
-* Immediately to the right of a point `c` the variations of `Der(f)` are those at `c`
-  (`Polynomial.signVariationsRight_fourierSequence`), and immediately to the left of `c` they
-  exceed those at `c` by the multiplicity of `c` as a root of `f` plus a nonnegative even number
-  (`Polynomial.exists_signVariationsLeft_fourierSequence`).
+* At $`0` the value of $`f^{(i)}` is $`i!` times the $`i`-th coefficient of $`f`, so the variations
+  of $`\operatorname{Der}(f)` at $`0` are the variations $`\operatorname{Var}(f)` of the
+  coefficients of $`f` ({forward}`Polynomial.signVariationsAt_fourierSequence_zero`).
+* All the leading coefficients of $`\operatorname{Der}(f)` have the sign of the leading coefficient
+  of $`f`, so $`\operatorname{Der}(f)` has no variation at $`+\infty`
+  ({forward}`Polynomial.signVariationsAtTop_fourierSequence`), while the degrees drop by one along
+  the list, so it has $`\deg f` variations at $`-\infty`
+  ({forward}`Polynomial.signVariationsAtBot_fourierSequence`).
+* Immediately to the right of a point $`c` the variations of $`\operatorname{Der}(f)` are those at
+  $`c` ({forward}`Polynomial.signVariationsRight_fourierSequence`), and immediately to the left of
+  $`c` they exceed those at $`c` by the multiplicity of $`c` as a root of $`f` plus a nonnegative
+  even number ({forward}`Polynomial.exists_signVariationsLeft_fourierSequence`).
 
-The one-sided variations are those of Tau Ceti's one-sided signs `Polynomial.derivSignRight` and
-`Polynomial.derivSignLeft`. The key observation is that the first nonzero value of `Der(f)` at `c`
-has the sign of `f` immediately to the right of `c`
-(`Polynomial.firstSign_map_eval_fourierSequence`). For a nonconstant `f` the Fourier sequence
-decomposes as `Der(f) = f :: Der(f′)` (`Polynomial.fourierSequence_eq_cons`), and an injective
-ring homomorphism of coefficients commutes with it (`Polynomial.fourierSequence_map`).
+The one-sided variations are those of Tau Ceti's one-sided signs {name}`Polynomial.derivSignRight`
+and {name}`Polynomial.derivSignLeft`. The key observation is that the first nonzero value of
+$`\operatorname{Der}(f)` at $`c` has the sign of $`f` immediately to the right of $`c`
+({forward}`Polynomial.firstSign_map_eval_fourierSequence`). For a nonconstant $`f` the Fourier
+sequence decomposes as $`\operatorname{Der}(f) = f :: \operatorname{Der}(f')`
+({forward}`Polynomial.fourierSequence_eq_cons`), and an injective ring homomorphism of coefficients
+commutes with it ({forward}`Polynomial.fourierSequence_map`).
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Springer, 2006: Notation 2.34, the proof of Theorem 2.33, and Lemma 2.36.
 -/
 
@@ -55,9 +60,9 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- The *Fourier sequence* `Der(f) = [f, f′, …, f⁽ⁿ⁾]` of a polynomial `f` of degree `n`, the list
-of its successive formal derivatives up to the order of its degree (Basu–Pollack–Roy,
-Notation 2.34). The zero polynomial has the Fourier sequence `[0]`. -/
+/-- The _Fourier sequence_ $`\operatorname{Der}(f) = [f, f', \ldots, f^{(n)}]` of a polynomial
+{lean}`f` of degree $`n`, the list of its successive formal derivatives up to the order of its
+degree (Basu–Pollack–Roy, Notation 2.34). The zero polynomial has the Fourier sequence $`[0]`. -/
 noncomputable def fourierSequence (f : R[X]) : List R[X] :=
   List.iterate derivative f (f.natDegree + 1)
 
@@ -79,7 +84,7 @@ theorem mem_fourierSequence {f p : R[X]} :
   simp only [fourierSequence_def, List.mem_iterate, Nat.lt_add_one_iff]
 
 /-- The Fourier sequence starts with the polynomial itself, followed by its derivatives of orders
-`1` to `deg f`. -/
+$`1` to $`\deg f`. -/
 theorem fourierSequence_eq_cons_iterate (f : R[X]) :
     fourierSequence f = f :: List.iterate derivative (derivative f) f.natDegree := (rfl)
 
@@ -96,8 +101,8 @@ theorem fourierSequence_C (c : R) : fourierSequence (C c) = [C c] :=
 theorem fourierSequence_zero : fourierSequence (0 : R[X]) = [0] :=
   fourierSequence_of_natDegree_eq_zero natDegree_zero
 
-/-- For a nonconstant polynomial `f`, the Fourier sequence of `f` is `f` followed by the Fourier
-sequence of its derivative. -/
+/-- For a nonconstant polynomial {lean}`f`, the Fourier sequence of {lean}`f` is {lean}`f` followed
+by the Fourier sequence of its derivative. -/
 theorem fourierSequence_eq_cons [HasUniqueDiv R] {f : R[X]} (hf : f.natDegree ≠ 0) :
     fourierSequence f = f :: fourierSequence (derivative f) := by
   obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero hf
@@ -134,7 +139,7 @@ section OrderedRing
 
 variable {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The variations of the Fourier sequence at `0` are the variations of the coefficients
+/-- The variations of the Fourier sequence at $`0` are the variations of the coefficients
 (Basu–Pollack–Roy, proof of Theorem 2.33). -/
 theorem signVariationsAt_fourierSequence_zero (f : R[X]) :
     signVariationsAt (fourierSequence f) 0 = f.signVariations := by
@@ -148,8 +153,8 @@ theorem signVariationsAt_fourierSequence_zero (f : R[X]) :
   simp [← coeff_zero_eq_eval_zero, coeff_zero_iterate_derivative, nsmul_eq_mul, sign_mul,
     sign_pos (Nat.cast_pos.2 i.factorial_pos : (0 : R) < i.factorial)]
 
-/-- The Fourier sequence has no sign variation at `+∞`: all its leading coefficients have the sign
-of the leading coefficient of `f` (Basu–Pollack–Roy, proof of Theorem 2.33). -/
+/-- The Fourier sequence has no sign variation at $`+\infty`: all its leading coefficients have the
+sign of the leading coefficient of {lean}`f` (Basu–Pollack–Roy, proof of Theorem 2.33). -/
 @[simp]
 theorem signVariationsAtTop_fourierSequence (f : R[X]) :
     signVariationsAtTop (fourierSequence f) = 0 := by
@@ -162,8 +167,8 @@ theorem signVariationsAtTop_fourierSequence (f : R[X]) :
     generalize sign f.leadingCoeff = s
     cases s <;> decide
 
-/-- The Fourier sequence has exactly `deg f` sign variations at `−∞`: the degrees drop by one
-along the list while the leading coefficients keep their sign. -/
+/-- The Fourier sequence has exactly $`\deg f` sign variations at $`-\infty`: the degrees drop by
+one along the list while the leading coefficients keep their sign. -/
 @[simp]
 theorem signVariationsAtBot_fourierSequence (f : R[X]) :
     signVariationsAtBot (fourierSequence f) = f.natDegree := by
@@ -188,8 +193,8 @@ section OrderedCommRing
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The first nonzero value at `c` of the Fourier sequence of `f` has the sign of `f` immediately
-to the right of `c`. -/
+/-- The first nonzero value at {lean}`c` of the Fourier sequence of {lean}`f` has the sign of
+{lean}`f` immediately to the right of {lean}`c`. -/
 theorem firstSign_map_eval_fourierSequence (f : R[X]) (c : R) :
     List.firstSign ((fourierSequence f).map (eval c)) = f.derivSignRight c := by
   induction f using derivative_induction with
@@ -202,8 +207,8 @@ theorem firstSign_map_eval_fourierSequence (f : R[X]) (c : R) :
     · rw [hc, List.firstSign_zero_cons, ih, derivSignRight_derivative_of_isRoot hc]
     · rw [List.firstSign_cons_of_ne_zero _ hc, derivSignRight_eq_sign_eval _ hc]
 
-/-- Immediately to the right of any point `c` the Fourier sequence has as many sign variations as
-at `c` (Basu–Pollack–Roy, Lemma 2.36 b)). -/
+/-- Immediately to the right of any point {lean}`c` the Fourier sequence has as many sign variations
+as at {lean}`c` (Basu–Pollack–Roy, Lemma 2.36 b)). -/
 theorem signVariationsRight_fourierSequence (f : R[X]) (c : R) :
     signVariationsRight (fourierSequence f) c = signVariationsAt (fourierSequence f) c := by
   induction f using derivative_induction with
@@ -223,9 +228,9 @@ theorem signVariationsRight_fourierSequence (f : R[X]) (c : R) :
       cases s <;> decide
     · rw [derivSignRight_eq_sign_eval _ hc]
 
-/-- Immediately to the left of any point `c` the Fourier sequence has as many sign variations as
-at `c`, plus the multiplicity of `c` as a root of `f`, plus a nonnegative even number
-(Basu–Pollack–Roy, Lemma 2.36 a)). -/
+/-- Immediately to the left of any point {lean}`c` the Fourier sequence has as many sign variations
+as at {lean}`c`, plus the multiplicity of {lean}`c` as a root of {lean}`f`, plus a nonnegative even
+number (Basu–Pollack–Roy, Lemma 2.36 a)). -/
 theorem exists_signVariationsLeft_fourierSequence (f : R[X]) (c : R) :
     ∃ k : ℕ, signVariationsLeft (fourierSequence f) c =
       signVariationsAt (fourierSequence f) c + f.rootMultiplicity c + 2 * k := by

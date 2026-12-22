@@ -8,33 +8,37 @@ module
 public import Mathlib.Algebra.Polynomial.Expand
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 public import TauCeti.Algebra.Polynomial.Comp.NegX
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Even polynomials are polynomials in `X²`
+# Even polynomials are polynomials in $`X^2`
 
-A polynomial fixed by the substitution `X ↦ -X`, over a coefficient ring without additive torsion,
-is a polynomial in `X²`. This is the invariant theory of the group of order two acting on a line.
-Translating by `1` gives the same statement for the reflection `X ↦ -X - 2`, whose invariant is
-`X² + 2X`.
+A polynomial fixed by the substitution $`X \mapsto -X`, over a coefficient ring without additive
+torsion, is a polynomial in $`X^2`. This is the invariant theory of the group of order two acting on
+a line. Translating by $`1` gives the same statement for the reflection $`X \mapsto -X - 2`, whose
+invariant is $`X^2 + 2X`.
 
-The subalgebra `R[X²]` consists of the polynomials `r(X²)` (`Polynomial.mem_adjoin_X_sq_iff`).
-Over a nontrivial ring, `X` itself is not a polynomial in `X²` (`Polynomial.X_notMem_adjoin_X_sq`),
-and the substitution `X ↦ -X` is an involution (`Polynomial.algEquivAevalNegX_sq`).
-The polynomials `X² - μ`, and their products, are even (`Polynomial.X_sq_sub_C_comp_neg_X`,
-`Polynomial.prod_X_sq_sub_C_comp_neg_X`).
+The subalgebra $`R[X^2]` consists of the polynomials $`r(X^2)`
+({forward}`Polynomial.mem_adjoin_X_sq_iff`). Over a nontrivial ring, $`X` itself is not a polynomial
+in $`X^2` ({forward}`Polynomial.X_notMem_adjoin_X_sq`), and the substitution $`X \mapsto -X` is an
+involution ({forward}`Polynomial.algEquivAevalNegX_sq`). The polynomials $`X^2 - \mu`, and their
+products, are even ({forward}`Polynomial.X_sq_sub_C_comp_neg_X`,
+{forward}`Polynomial.prod_X_sq_sub_C_comp_neg_X`).
 -/
 
 public section
 
 namespace Polynomial
 
-/-- The subalgebra `R[X²]` consists of the polynomials of the form `r(X²)`. -/
+/-- The subalgebra $`R[X^2]` consists of the polynomials of the form $`r(X^2)`. -/
 theorem mem_adjoin_X_sq_iff {R : Type*} [CommSemiring R] {p : R[X]} :
     p ∈ Algebra.adjoin R {(X ^ 2 : R[X])} ↔ ∃ r : R[X], r.comp (X ^ 2) = p := by
   simp only [Algebra.adjoin_singleton_eq_range_aeval, AlgHom.mem_range, comp_eq_aeval]
 
-/-- **The natural map `R[X²] → R[X]` is not surjective** over a nontrivial ring: `X` is not a
-polynomial in `X²`. -/
+/-- *The natural map $`R[X^2] \to R[X]` is not surjective* over a nontrivial ring: {name}`X` is not
+a polynomial in $`X^2`. -/
 theorem X_notMem_adjoin_X_sq {R : Type*} [CommSemiring R] [Nontrivial R] :
     (X : R[X]) ∉ Algebra.adjoin R {(X ^ 2 : R[X])} := by
   rw [mem_adjoin_X_sq_iff]
@@ -49,24 +53,24 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The automorphism `p(X) ↦ p(-X)` is an involution. -/
+/-- The automorphism $`p(X) \mapsto p(-X)` is an involution. -/
 theorem algEquivAevalNegX_sq : (algEquivAevalNegX : R[X] ≃ₐ[R] R[X]) ^ 2 = 1 :=
   AlgEquiv.ext fun p ↦ by
     simp only [pow_two, AlgEquiv.mul_apply, algEquivAevalNegX_apply, ← comp_eq_aeval,
       comp_neg_X_comp_neg_X, AlgEquiv.one_apply]
 
-/-- The polynomial `X² - μ` is even. -/
+/-- The polynomial $`X^2 - \mu` is even. -/
 theorem X_sq_sub_C_comp_neg_X (μ : R) : (X ^ 2 - C μ : R[X]).comp (-X) = X ^ 2 - C μ := by
   simp [sub_comp]
 
-/-- A product of polynomials `X² - μᵢ` is even. -/
+/-- A product of polynomials $`X^2 - \mu_i` is even. -/
 theorem prod_X_sq_sub_C_comp_neg_X {ι : Type*} (s : Finset ι) (μ : ι → R) :
     (∏ i ∈ s, (X ^ 2 - C (μ i)) : R[X]).comp (-X) = ∏ i ∈ s, (X ^ 2 - C (μ i)) := by
   simp [prod_comp, sub_comp]
 
 variable [IsAddTorsionFree R]
 
-/-- **An even polynomial is a polynomial in `X²`.** -/
+/-- *An even polynomial is a polynomial in $`X^2`.* -/
 theorem exists_eq_comp_X_sq_of_comp_neg_X_eq {p : R[X]} (hp : p.comp (-X) = p) :
     ∃ r : R[X], p = r.comp (X ^ 2) := by
   refine ⟨contract 2 p, ?_⟩
@@ -80,7 +84,7 @@ theorem exists_eq_comp_X_sq_of_comp_neg_X_eq {p : R[X]} (hp : p.comp (-X) = p) :
     rw [(Nat.not_even_iff_odd.mp (by rwa [even_iff_two_dvd])).neg_one_pow, neg_one_mul] at hc
     exact neg_eq_self.mp hc
 
-/-- **A polynomial invariant under `X ↦ -X - 2` is a polynomial in `X² + 2X`.** -/
+/-- *A polynomial invariant under $`X \mapsto -X - 2` is a polynomial in $`X^2 + 2X`.* -/
 theorem exists_eq_comp_X_sq_add_two_mul_X_of_comp_neg_X_sub_two_eq {q : R[X]}
     (hq : q.comp (-X - 2) = q) : ∃ r : R[X], q = r.comp (X ^ 2 + 2 * X) := by
   have hq₁ : (q.comp (X - 1)).comp (-X) = q.comp (X - 1) := by

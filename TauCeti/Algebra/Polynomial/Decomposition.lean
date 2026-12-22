@@ -10,6 +10,9 @@ public import TauCeti.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of polynomial right components
@@ -26,9 +29,9 @@ characteristic zero prevents cancellation in the geometric sum of mixed powers.
 
 ## Main results
 
-* `Polynomial.eq_of_comp_eq_comp_of_monic`: uniqueness of normalized right components,
+* {forward}`Polynomial.eq_of_comp_eq_comp_of_monic`: uniqueness of normalized right components,
   over a characteristic-zero integral domain.
-* `Polynomial.eq_C_mul_add_C_of_comp_eq_comp`: the explicit affine relation between
+* {forward}`Polynomial.eq_C_mul_add_C_of_comp_eq_comp`: the explicit affine relation between
   arbitrary equal-degree right components over a characteristic-zero field.
 
 ## References

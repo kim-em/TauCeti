@@ -9,22 +9,24 @@ public import TauCeti.Algebra.Polynomial.Cubic.TripleRoot
 public import Mathlib.Algebra.CubicDiscriminant
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Repeated roots of monic cubics over perfect fields
 
 A monic cubic over a perfect field has zero discriminant exactly when it factors as
-`(X - ρ)² (X - σ)` with both roots in the ground field. This gives the three branches
+$`(X - \rho)^2 (X - \sigma)` with both roots in the ground field. This gives the three branches
 of the residue-cubic test in Tate's algorithm: nonzero discriminant, a double root
 and a distinct simple root, or a triple root.
 
-The covariant `b² - 3c` distinguishes the last two branches for
-`X³ + b X² + c X + d`: in the repeated-root factorization it is `(ρ - σ)²`.
-The characteristic `2` and `3` cases are included. Perfectness supplies square roots
-in characteristic `2` and cube roots in characteristic `3`.
+The covariant $`b^2 - 3c` distinguishes the last two branches for
+$`X^3 + b X^2 + c X + d`: in the repeated-root factorization it is $`(\rho - \sigma)^2`.
+The characteristic $`2` and $`3` cases are included. Perfectness supplies square roots
+in characteristic $`2` and cube roots in characteristic $`3`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151,
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151,
   IV.9, the residue cubic in Steps 6–8 of Tate's algorithm.
 -/
 
@@ -127,7 +129,7 @@ theorem cubic_discr_eq_zero_iff :
     ring
 
 /-- A monic cubic over a perfect field has a double root distinct from its simple
-root exactly when its discriminant vanishes and `b² - 3c` does not vanish. -/
+root exactly when its discriminant vanishes and $`b^2 - 3c` does not vanish. -/
 theorem exists_cubic_eq_X_sub_C_sq_mul_X_sub_C_iff :
     (∃ ρ σ : k, ρ ≠ σ ∧
       X ^ 3 + C b * X ^ 2 + C c * X + C d = (X - C ρ) ^ 2 * (X - C σ)) ↔

@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials that commute with doubling
 
-Substituting `2 X` for `X` multiplies the coefficient of `X ^ n` by `2 ^ n`
-(`Polynomial.comp_C_mul_X_coeff`). For `n ≠ 1` the integer `2 ^ n - 2` is nonzero, so over a ring
-without additive torsion (`HasUniqueDiv`), for instance a `ℚ`-algebra or `ℤ`, a polynomial `p`
-with `p (2 X) = 2 p (X)` has no coefficient outside degree one: it is `c X` with `c` its linear
-coefficient.
+Substituting $`2X` for $`X` multiplies the coefficient of $`X^n` by $`2^n`
+({name}`Polynomial.comp_C_mul_X_coeff`). For $`n \ne 1` the integer $`2^n - 2` is nonzero, so over a
+ring without additive torsion ({name}`HasUniqueDiv`), for instance a $`\mathbb{Q}`-algebra or
+$`\mathbb{Z}`, a polynomial $`p` with $`p(2X) = 2p(X)` has no coefficient outside degree one: it
+is $`cX` with $`c` its linear coefficient.
 
 This is the eigenvalue computation behind the linearity of additive maps in characteristic
-zero: a polynomial map `t ↦ p t` that is additive satisfies `p (2 t) = 2 p (t)`, and so is
-linear over a `ℚ`-algebra.
+zero: a polynomial map $`t \mapsto p t` that is additive satisfies $`p(2t) = 2p(t)`, and so is
+linear over a $`\mathbb{Q}`-algebra.
 
-The torsion-freeness hypothesis cannot be dropped: over `ZMod p` with `p` prime, `X ^ p` satisfies
-`(2 X) ^ p = 2 X ^ p`, since `2 ^ p = 2` there.
+The torsion-freeness hypothesis cannot be dropped: over $`\operatorname{ZMod}(p)` with $`p` prime,
+$`X^p` satisfies $`(2 X)^p = 2 X^p`, since $`2^p = 2` there.
 
 ## Main results
 
-* `Polynomial.comp_C_two_mul_X_eq_C_two_mul_iff`: over a ring without additive torsion,
-  `p (2 X) = 2 p (X)` exactly when `p = c X` for `c` the linear coefficient of `p`.
+* {forward}`Polynomial.comp_C_two_mul_X_eq_C_two_mul_iff`: over a ring without additive torsion,
+  $`p(2X) = 2p(X)` exactly when $`p = cX` for $`c` the linear coefficient of $`p`.
 -/
 
 public section
@@ -35,9 +38,9 @@ namespace Polynomial
 
 variable {A : Type*} [Ring A] [HasUniqueDiv A]
 
-/-- Over a ring without additive torsion, for instance a `ℚ`-algebra or `ℤ`, a polynomial commutes
-with doubling, `p (2 X) = 2 p (X)`, exactly when it is linear, `p = c X` for its linear
-coefficient `c`. -/
+/-- Over a ring without additive torsion, for instance a $`\mathbb{Q}`-algebra or $`\mathbb{Z}`, a
+polynomial commutes with doubling, $`p(2X) = 2p(X)`, exactly when it is linear, $`p = cX` for its
+linear coefficient $`c`. -/
 theorem comp_C_two_mul_X_eq_C_two_mul_iff {p : A[X]} :
     p.comp (C 2 * X) = C 2 * p ↔ p = C (p.coeff 1) * X := by
   constructor

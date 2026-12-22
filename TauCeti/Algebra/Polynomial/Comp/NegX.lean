@@ -8,16 +8,20 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Algebra.Polynomial.EraseLead
 public import Mathlib.Algebra.Polynomial.RingDivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coefficients of `p(-X)`
+# Coefficients of $`p(-X)`
 
-The coefficients of `p(-X)` are those of `p` with alternating signs
-(`Polynomial.coeff_comp_neg_X`), and erasing the leading term commutes with `X ↦ -X`
-(`Polynomial.eraseLead_comp_neg_X`). Comparing the lowest nonzero coefficients shows that if
-`p(-X) = c p` for a nonzero `p` over a domain, then `c = (-1) ^ m`, where `m` is the multiplicity
-of `0` as a root of `p` (`Polynomial.neg_one_pow_rootMultiplicity_zero_of_comp_neg_X_eq`): an even
-or odd polynomial vanishes at `0` to even or odd order.
+The coefficients of $`p(-X)` are those of $`p` with alternating signs
+({forward}`Polynomial.coeff_comp_neg_X`), and erasing the leading term commutes with $`X \mapsto -X`
+({forward}`Polynomial.eraseLead_comp_neg_X`). Comparing the lowest nonzero coefficients shows that
+if $`p(-X) = c p` for a nonzero $`p` over a domain, then $`c = (-1)^m`, where $`m` is the
+multiplicity of $`0` as a root of $`p`
+({forward}`Polynomial.neg_one_pow_rootMultiplicity_zero_of_comp_neg_X_eq`): an even or odd
+polynomial vanishes at $`0` to even or odd order.
 -/
 
 public section
@@ -26,22 +30,22 @@ namespace Polynomial
 
 variable {R : Type*} [Ring R]
 
-/-- The coefficients of `p(-X)` are those of `p` with alternating signs. -/
+/-- The coefficients of $`p(-X)` are those of {lean}`p` with alternating signs. -/
 @[simp]
 theorem coeff_comp_neg_X (p : R[X]) (n : ℕ) :
     (p.comp (-X)).coeff n = (-1) ^ n * p.coeff n := by
   have hX : (-X : R[X]) = C (-1) * X := by simp
   rw [hX, comp_C_mul_X_coeff, ((Commute.neg_one_left _).pow_left n).eq]
 
-/-- Erasing the leading term commutes with the substitution `X ↦ -X`. -/
+/-- Erasing the leading term commutes with the substitution $`X \mapsto -X`. -/
 @[simp]
 theorem eraseLead_comp_neg_X (p : R[X]) : (p.comp (-X)).eraseLead = p.eraseLead.comp (-X) := by
   ext n
   simp only [eraseLead_coeff, coeff_comp_neg_X, natDegree_comp_neg_X]
   split_ifs <;> simp
 
-/-- If `p(-X) = c p` for a nonzero polynomial `p` over a domain, then `c = (-1) ^ m`, where `m` is
-the multiplicity of `0` as a root of `p`. -/
+/-- If $`p(-X) = c p` for a nonzero polynomial {lean}`p` over a domain, then $`c = (-1)^m`, where
+$`m` is the multiplicity of $`0` as a root of {lean}`p`. -/
 theorem neg_one_pow_rootMultiplicity_zero_of_comp_neg_X_eq [IsDomain R] {p : R[X]} (hp : p ≠ 0)
     {c : R} (h : p.comp (-X) = C c * p) : (-1) ^ p.rootMultiplicity 0 = c := by
   have hk := congrArg (fun q : R[X] => q.coeff p.natTrailingDegree) h

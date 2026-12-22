@@ -7,24 +7,27 @@ module
 
 public import Mathlib.Algebra.CharP.Reduced
 public import Mathlib.Algebra.Polynomial.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering exponents from products of powers of polynomials
 
-Let `P i γ` be nonzero polynomials over a field `k`, indexed by a finite type `ι` and a parameter
-`γ`. Suppose the products `∏ i, P i γ ^ c i` for all `γ` determine an exponent vector
-`c : ι → ℕ` after casting into `k`. This file shows that they then determine `c` itself
-(`Polynomial.eq_of_forall_prod_pow_eq`). In characteristic `p` the cast forgets multiples of `p`;
-the missing information is recovered by extracting `p`-th roots, using that Frobenius is
-injective on `k[X]`.
+Let $`P i \gamma` be nonzero polynomials over a field $`k`, indexed by a finite type $`\iota` and a
+parameter $`\gamma`. Suppose the products $`\prod_i P(i, \gamma)^{c(i)}` for all $`\gamma` determine
+an exponent vector $`c : \iota \to \mathbb{N}` after casting into $`k`. This file shows that they
+then determine $`c` itself ({forward}`Polynomial.eq_of_forall_prod_pow_eq`). In characteristic $`p`
+the cast forgets multiples of $`p`; the missing information is recovered by extracting $`p`-th
+roots, using that Frobenius is injective on $`k[X]`.
 
 This is the step of the Brauer–Nesbitt theorem that passes from traces to characteristic
-polynomials, with `P i γ` the characteristic polynomials of the simple modules.
+polynomials, with $`P i \gamma` the characteristic polynomials of the simple modules.
 
 ## Main results
 
-* `Polynomial.eq_of_forall_prod_pow_eq`: exponent vectors giving the same products of powers of
-  nonzero polynomials agree, given that they agree after casting into `k`.
+* {forward}`Polynomial.eq_of_forall_prod_pow_eq`: exponent vectors giving the same products of
+  powers of nonzero polynomials agree, given that they agree after casting into $`k`.
 -/
 
 public section
@@ -35,11 +38,12 @@ variable {k ι Γ : Type*} [Field k] [Fintype ι] (P : ι → Γ → k[X]) (hP :
 variable (hsep : ∀ c d : ι → ℕ, (∀ γ, ∏ i, P i γ ^ c i = ∏ i, P i γ ^ d i) → ∀ i, (c i : k) = d i)
 include hsep
 
-/-- **Exponent vectors with disjoint supports.** Let `P i γ` be polynomials over a field `k` such
-that exponent vectors `c, d` giving the same products `∏ i, P i γ ^ c i` for every `γ` agree after
-casting into `k`. If such `c, d` have disjoint supports, they vanish. Their entries vanish in `k`,
-so in characteristic `p` they are divisible by `p`; since Frobenius is injective on `k[X]`, the
-quotients by `p` again give equal products, and induction on the total exponent applies. -/
+/-- *Exponent vectors with disjoint supports.* Let $`P i \gamma` be polynomials over a field
+{lean}`k` such that exponent vectors $`c, d` giving the same products $`\prod_i P(i, \gamma)^{c(i)}`
+for every $`\gamma` agree after casting into {lean}`k`. If such $`c, d` have disjoint supports, they
+vanish. Their entries vanish in {lean}`k`, so in characteristic $`p` they are divisible by $`p`;
+since Frobenius is injective on $`k[X]`, the quotients by $`p` again give equal products, and
+induction on the total exponent applies. -/
 private theorem eq_zero_of_forall_prod_pow_eq :
     ∀ c d : ι → ℕ, (∀ i, c i = 0 ∨ d i = 0) → (∀ γ, ∏ i, P i γ ^ c i = ∏ i, P i γ ^ d i) →
       c = 0 ∧ d = 0 := by
@@ -83,9 +87,10 @@ private theorem eq_zero_of_forall_prod_pow_eq :
   exact h0 ⟨funext fun i => by simp [hu i, hu0], funext fun i => by simp [hv i, hv0]⟩
 
 include hP in
-/-- **Cancelling exponents against a separating family.** Let `P i γ` be nonzero polynomials over
-a field `k` such that exponent vectors `c, d` giving the same products `∏ i, P i γ ^ c i` for every
-`γ` agree after casting into `k`. Then such exponent vectors agree. -/
+/-- *Cancelling exponents against a separating family.* Let $`P i \gamma` be nonzero polynomials
+over a field {lean}`k` such that exponent vectors $`c, d` giving the same products
+$`\prod_i P(i, \gamma)^{c(i)}` for every $`\gamma` agree after casting into {lean}`k`. Then such
+exponent vectors agree. -/
 theorem eq_of_forall_prod_pow_eq (c d : ι → ℕ)
     (h : ∀ γ, ∏ i, P i γ ^ c i = ∏ i, P i γ ^ d i) : c = d := by
   -- Cancelling the common part `min (c i) (d i)` leaves exponent vectors with disjoint supports,

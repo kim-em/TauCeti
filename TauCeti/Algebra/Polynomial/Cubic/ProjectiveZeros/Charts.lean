@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Polynomial.Cubic.ProjectiveZeros.Basic
 import TauCeti.Algebra.Polynomial.Cubic.BinaryForm
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 
+set_option doc.verso true
+
 /-!
 # Affine roots and the point at infinity of a binary cubic
 
@@ -19,12 +21,12 @@ finite fields and fields of characteristic two or three. The zero form is exclud
 finite-root description: it vanishes on the whole projective line.
 
 These are the rational points in the support of the zero divisor used to describe splitting
-types of binary cubics. Multiplicities are not counted by `Cubic.projectiveZeros`.
+types of binary cubics. Multiplicities are not counted by {name}`Cubic.projectiveZeros`.
 
 ## References
 
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second
-  order terms*, Invent. Math. **193** (2013), 439–499, §4.
+  order terms*, Invent. Math. *193* (2013), 439–499, §4.
 -/
 
 public section
@@ -41,14 +43,14 @@ variable [DecidableEq K]
 
 /-- A finite point of the projective line is a zero of the binary cubic exactly when its
 affine coordinate is a root of the dehomogenization. This includes the zero form.
-Use this lemma explicitly: `simp` first expands the projective-line equivalence. -/
+Use this lemma explicitly: {tactic}`simp` first expands the projective-line equivalence. -/
 theorem coe_mem_projectiveZeros_iff (t : K) :
     OnePoint.equivProjectivization K (t : OnePoint K) ∈ P.projectiveZeros ↔
       P.toPoly.eval t = 0 := by
   simp [toPoly]
 
 /-- The point at infinity is a zero precisely when the leading binary coefficient vanishes.
-Use this lemma explicitly: `simp` first expands the projective-line equivalence. -/
+Use this lemma explicitly: {tactic}`simp` first expands the projective-line equivalence. -/
 theorem infinity_mem_projectiveZeros_iff :
     OnePoint.equivProjectivization K ∞ ∈ P.projectiveZeros ↔ P.a = 0 := by
   simp [homogenize_toPoly]

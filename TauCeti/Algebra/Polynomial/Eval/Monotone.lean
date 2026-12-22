@@ -11,15 +11,20 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Polynomial.Eval.Degree
 
+set_option doc.verso true
+
 /-!
 # Monotonicity of evaluation over a canonically ordered semiring
 
-Over a canonically ordered semiring such as `ℕ`, every coefficient of a polynomial is
-nonnegative, so evaluation is monotone: `p.eval a ≤ p.eval b` for `a ≤ b`. Bounds of the form
-`p.eval n` with `p : Polynomial ℕ`, as for polynomial-time computations, are therefore monotone
-in `n`, and at `n ≥ 1` they are at most `p.eval 1 * n ^ p.natDegree`.
-For general ordered coefficients the first comparison needs no sign on the constant term,
-and the second needs no sign on the leading term.
+Over a canonically ordered semiring such as $`\mathbb{N}`, every coefficient of a polynomial is
+nonnegative, so evaluation is monotone:
+{forward_lean (ns := Polynomial)}`(p : Polynomial ℕ).eval a ≤ p.eval b` for $`a \le b`. Bounds of
+the form {forward_lean (ns := Polynomial)}`(p : Polynomial ℕ).eval n` with $`p` of type
+{lean}`Polynomial ℕ`, as for polynomial-time computations, are therefore monotone in $`n`, and at
+$`n \ge 1` they are at most
+{forward_lean (ns := Polynomial)}`(p : Polynomial ℕ).eval 1 * n ^ p.natDegree`. For general ordered
+coefficients the first comparison needs no sign on the constant term, and the second needs no sign
+on the leading term.
 -/
 
 public section
@@ -62,8 +67,8 @@ theorem eval_monotone (p : R[X]) : Monotone fun x ↦ p.eval x := by
   intro a b hab
   exact p.eval_le_eval_of_coeff_nonneg (fun _ _ ↦ zero_le) zero_le hab
 
-/-- Over a canonically ordered semiring, at a point `a ≥ 1` a polynomial is at most its value at
-`1` times `a ^ natDegree`. -/
+/-- Over a canonically ordered semiring, at a point $`a \ge 1` a polynomial is at most its value at
+$`1` times {lean}`a ^ p.natDegree`. -/
 theorem eval_le_eval_one_mul_pow_natDegree (p : R[X]) {a : R} (ha : 1 ≤ a) :
     p.eval a ≤ p.eval 1 * a ^ p.natDegree :=
   p.eval_le_eval_one_mul_pow_natDegree_of_coeff_nonneg (fun _ _ ↦ zero_le) ha

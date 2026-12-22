@@ -9,36 +9,48 @@ public import Mathlib.Algebra.Polynomial.EraseLead
 public import Mathlib.Algebra.Polynomial.Reverse
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subleading coefficient of products, powers and composites
 
-Over a ring without zero divisors, the subleading coefficient `nextCoeff` (the coefficient of
-`X ^ (natDegree p - 1)`) of a product, a power and a composite is determined by the leading and
-subleading coefficients of the factors. Mathlib has the monic cases
-`Polynomial.Monic.nextCoeff_mul` and `Polynomial.Monic.nextCoeff_pow`; here the factors are
-arbitrary.
+Over a ring without zero divisors, the subleading coefficient
+{name (full := Polynomial.nextCoeff)}`nextCoeff` (the coefficient of
+$`X^{\operatorname{natDegree}(p) - 1}`) of a product, a power and a composite is determined by the
+leading and subleading coefficients of the factors. Mathlib has the monic cases
+{name (scope := "Mathlib.Algebra.Polynomial.Monic")}`Polynomial.Monic.nextCoeff_mul` and
+{name (scope := "Mathlib.Algebra.Polynomial.Monic")}`Polynomial.Monic.nextCoeff_pow`; here the
+factors are arbitrary.
 
-For composites the formula needs the inner polynomial to have degree at least `2`: for
-`A = X ^ 2 + X` and `B = X + 1`, the subleading coefficient of `A.comp B = X ^ 2 + 3 X + 2` is `3`,
-while the formula below gives `2`. The formula is the computation behind centred decompositions
-`g ∘ h` of a polynomial, whose right component `h` may be normalized to have no subleading term.
+For composites the formula needs the inner polynomial to have degree at least $`2`: for
+$`A = X^2 + X` and $`B = X + 1`, the subleading coefficient of $`A \circ B = X^2 + 3X + 2` is $`3`,
+while the formula below gives $`2`. The formula is the computation behind centred decompositions
+$`g \circ h` of a polynomial, whose right component $`h` may be normalized to have no subleading
+term.
 
 ## Main results
 
-* `Polynomial.nextCoeff_mul`: `nextCoeff (p * q) = lc p · nextCoeff q + nextCoeff p · lc q`.
-* `Polynomial.nextCoeff_pow`: `nextCoeff (p ^ n) = n · lc p ^ (n - 1) · nextCoeff p`.
-* `Polynomial.nextCoeff_comp`: for `2 ≤ natDegree B`,
-  `nextCoeff (A.comp B) = lc A · deg A · lc B ^ (deg A - 1) · nextCoeff B`.
+* {forward}`Polynomial.nextCoeff_mul`:
+  $`\operatorname{nextCoeff}(p \cdot q) = lc(p) \cdot \operatorname{nextCoeff}(q) + \operatorname{nextCoeff}(p) \cdot lc(q)`.
+* {forward}`Polynomial.nextCoeff_pow`:
+  $`\operatorname{nextCoeff}(p^n) = n \cdot lc(p)^{n - 1} \cdot \operatorname{nextCoeff}(p)`.
+* {forward}`Polynomial.nextCoeff_comp`: for $`2 \le \operatorname{natDegree}(B)`,
+  $`\operatorname{nextCoeff}(A \circ B) = lc(A) \cdot \deg(A) \cdot lc(B)^{\deg(A) - 1} \cdot \operatorname{nextCoeff}(B)`.
 
 ## References
 
-A. Schinzel, *Polynomials with special regard to reducibility*, Encyclopedia of Mathematics and
+A. Schinzel, _Polynomials with special regard to reducibility_, Encyclopedia of Mathematics and
 its Applications 77, Cambridge University Press, 2000, §1.3.
 
-B. Braams, `lean-POLY` (<https://github.com/bjbraams/lean-POLY>, commit `41d413c`), file
-`POLY/Composition/CommutingCenter.lean`, is a prior formalization of the subleading coefficient
-of a composite and of centred decompositions, in other forms.
+B. Braams, lean-POLY ({url}`https://github.com/bjbraams/lean-POLY`, commit
+[41d413c][leanPOLY-41d413c]), file [POLY/Composition/CommutingCenter.lean][CommutingCenter], is a
+prior formalization of the subleading coefficient of a composite and of centred decompositions, in
+other forms.
+
+[leanPOLY-41d413c]: https://github.com/bjbraams/lean-POLY/tree/41d413c312861798e9fe4f7625a0bfef56fef81f
+[CommutingCenter]: https://github.com/bjbraams/lean-POLY/blob/41d413c312861798e9fe4f7625a0bfef56fef81f/POLY/Composition/CommutingCenter.lean
 -/
 
 public section
@@ -73,8 +85,8 @@ theorem nextCoeff_pow (p : R[X]) (n : ℕ) :
     | zero => simp
     | succ n => simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]; ring
 
-/-- The subleading coefficient of a composite `A.comp B` whose inner polynomial `B` has degree at
-least `2`. For constant `A` both sides vanish. -/
+/-- The subleading coefficient of a composite {lean}`A.comp B` whose inner polynomial {lean}`B` has
+degree at least $`2`. For constant {lean}`A` both sides vanish. -/
 theorem nextCoeff_comp (A : R[X]) {B : R[X]} (hB : 2 ≤ B.natDegree) :
     (A.comp B).nextCoeff =
       A.leadingCoeff * A.natDegree * B.leadingCoeff ^ (A.natDegree - 1) * B.nextCoeff := by

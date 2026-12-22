@@ -15,43 +15,54 @@ import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 import Mathlib.RingTheory.PiTensorProduct
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Descent of polynomial relations from positive powers `S * T ^ k`
+# Descent of polynomial relations from positive powers $`S \cdot T^k`
 
-Let `K` be a commutative ring, `Z` a (possibly noncommutative) `K`-algebra, `s : Finset ι`, and
-`α, a : ι → K` with every `a i` (`i ∈ s`) a unit in `K`. If `T : Z` is annihilated by
-`∏ i ∈ s, (X - C (a i))` and `S * T ^ k` is annihilated by `∏ i ∈ s, (X - C (α i * a i ^ k))` for
-all sufficiently large `k : ℕ`, then `S` is annihilated by `∏ i ∈ s, (X - C (α i))`
-(`Polynomial.aeval_prod_X_sub_C_eq_zero_of_mul_pow`).
+Let $`K` be a commutative ring, $`Z` a (possibly noncommutative) $`K`-algebra,
+{forward_lean}`(s : Finset ι)`, and $`\alpha, a : \iota \to K` with every $`a(i)` ($`i \in s`) a
+unit in $`K`. If $`T : Z` is annihilated by $`\prod_{i \in s} (X - C(a(i)))` and $`S \cdot T^k` is
+annihilated by $`\prod_{i \in s} (X - C(\alpha(i) \cdot a(i)^k))` for all sufficiently large
+$`k : \mathbb{N}`, then $`S` is annihilated by $`\prod_{i \in s} (X - C(\alpha(i)))`
+({forward}`Polynomial.aeval_prod_X_sub_C_eq_zero_of_mul_pow`).
 
-More generally, the same descent holds for `Polynomial.eval₂ g` along any ring homomorphism
-`g : K →+* A` whose image commutes with `S` and `T`
-(`Polynomial.eval₂_prod_X_sub_C_eq_zero_of_mul_pow`).
+More generally, the same descent holds for {name}`Polynomial.eval₂` along any ring homomorphism
+$`g` from $`K` to $`A` whose image commutes with $`S` and $`T`
+({forward}`Polynomial.eval₂_prod_X_sub_C_eq_zero_of_mul_pow`).
 
-The proof works in the `#s`-fold tensor power `M = ⨂_{j : Fin #s} AdjoinRoot q` where
-`q = ∏ i ∈ s, (X - C (a i))`. Because `q` is monic with unit constant term, `AdjoinRoot q` is a
-finite `K`-module in which `AdjoinRoot.root q` is a unit, so the diagonal tensor
-`y = root q ⊗ ⋯ ⊗ root q` is a unit in the finite `K`-module `M`. For `m ≥ 1` above the eventual
-threshold, `IsUnit.exists_coeff_zero_eq_one_and_aeval_eq_zero` yields a polynomial `p : K[X]`
-with `p.coeff 0 = 1` and `aeval (y ^ m) p = 0`; pushing `p(y ^ m) = 0` into `Z` via the
-multilinear evaluation map kills all positive-degree terms and leaves
-`aeval S (∏ i ∈ s, (X - C (α i))) = 0`.
+The proof works in the $`\#s`-fold tensor power
+$`M = \bigotimes_{j : \operatorname{Fin}(\#s)} \operatorname{AdjoinRoot}(q)` where
+$`q = \prod_{i \in s} (X - C(a(i)))`. Because $`q` is monic with unit constant term,
+{name}`AdjoinRoot` $`q` is a finite $`K`-module in which {name}`AdjoinRoot.root` $`q` is a unit, so
+the diagonal tensor $`y = \operatorname{root}(q) \otimes \cdots \otimes \operatorname{root}(q)` is a
+unit in the finite $`K`-module $`M`. For $`m \ge 1` above the eventual threshold,
+{name}`IsUnit.exists_coeff_zero_eq_one_and_aeval_eq_zero` yields a polynomial $`p : K[X]` with
+$`\operatorname{coeff}(p, 0) = 1` and $`\operatorname{aeval}(y^m, p) = 0`; pushing $`p(y^m) = 0`
+into $`Z` via the multilinear evaluation map kills all positive-degree terms and leaves
+$`\operatorname{aeval}(S, \prod_{i \in s} (X - C(\alpha(i)))) = 0`.
 
 ## Main results
 
-* `Polynomial.aeval_prod_X_sub_C_eq_zero_of_mul_pow`: descent of `∏ i ∈ s, (X - C (α i * a i ^ k))`
-  killing `S * T ^ k` eventually in `k` to `∏ i ∈ s, (X - C (α i))` killing `S`.
-* `Polynomial.eval₂_prod_X_sub_C_eq_zero_of_mul_pow`: the `Polynomial.eval₂` form for a ring
-  homomorphism `g : K →+* A` whose image commutes with `S` and `T`.
+* {forward}`Polynomial.aeval_prod_X_sub_C_eq_zero_of_mul_pow`: descent of
+  $`\prod_{i \in s} (X - C(\alpha(i) \cdot a(i)^k))` killing $`S \cdot T^k` eventually in $`k` to
+  $`\prod_{i \in s} (X - C(\alpha(i)))` killing $`S`.
+* {forward}`Polynomial.eval₂_prod_X_sub_C_eq_zero_of_mul_pow`: the {name}`Polynomial.eval₂` form for
+  a ring homomorphism $`g` from $`K` to $`A` whose image commutes with $`S` and $`T`.
 
 ## Provenance
 
-Adapted from `New.GaloisRep.aeval_prod_eq_zero_of_mul_pow` and
-`New.GaloisRep.eval₂_prod_eq_zero_of_mul_pow` in `src/Lib/General/Algebra/LevelModulus.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC), generalized from `[Field K]`, `Fin n`, `a i ≠ 0`, and `∀ k > 0` to `[CommRing K]`,
-arbitrary `s : Finset ι`, `IsUnit (a i)`, and `∀ᶠ k in Filter.atTop`.
+Adapted from the source's {name}`Polynomial.aeval` descent lemma and the source's
+{name}`Polynomial.eval₂` descent lemma in [src/Lib/General/Algebra/LevelModulus.lean][LevelModulus]
+of grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized from {forward_lean}`[Field K]`, {forward_lean}`Fin n`,
+$`a i \ne 0`, and $`\forall k > 0` to {forward_lean}`[CommRing K]`, arbitrary
+{forward_lean}`(s : Finset ι)`, {name}`IsUnit` $`a(i)`, and $`\forall^f k` in {name}`Filter.atTop`.
+
+[LevelModulus]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/LevelModulus.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -62,11 +73,12 @@ open Finset PiTensorProduct
 
 namespace Polynomial
 
-/-- **Descent of polynomial relations from positive powers.** Let `K` be a commutative ring, `Z` a
-(possibly noncommutative) `K`-algebra, `s : Finset ι`, and `α, a : ι → K` with `IsUnit (a i)` for
-every `i ∈ s`. If `aeval T (∏ i ∈ s, (X - C (a i))) = 0` and
-`aeval (S * T ^ k) (∏ i ∈ s, (X - C (α i * a i ^ k))) = 0` for all sufficiently large `k : ℕ`, then
-`aeval S (∏ i ∈ s, (X - C (α i))) = 0`. -/
+/-- *Descent of polynomial relations from positive powers.* Let {lean}`K` be a commutative ring,
+{lean}`Z` a (possibly noncommutative) {lean}`K`-algebra, {lean}`s : Finset ι`, and
+$`\alpha, a : \iota \to K` with {name}`IsUnit` $`a(i)` for every $`i \in s`. If
+{lean}`aeval T (∏ i ∈ s, (X - C (a i))) = 0` and
+$`\operatorname{aeval}(S \cdot T^k, \prod_{i \in s} (X - C(\alpha(i) \cdot a(i)^k))) = 0` for all
+sufficiently large $`k : \mathbb{N}`, then {lean}`aeval S (∏ i ∈ s, (X - C (α i))) = 0`. -/
 theorem aeval_prod_X_sub_C_eq_zero_of_mul_pow {K Z ι : Type*} [CommRing K] [Ring Z] [Algebra K Z]
     {s : Finset ι} {α a : ι → K} {S T : Z}
     (hT : aeval T (∏ i ∈ s, (X - C (a i))) = 0)
@@ -125,12 +137,12 @@ theorem aeval_prod_X_sub_C_eq_zero_of_mul_pow {K Z ι : Type*} [CommRing K] [Rin
     hN _ (hk _), smul_zero, sum_const_zero, zero_add, hp0, one_smul] at hzero
   simpa [h_image 0] using hzero
 
-/-- **Descent of polynomial relations from positive powers (`eval₂` form).** Let `g : K →+* A` be a
-ring homomorphism from a commutative ring `K` into a ring `A`, let `S, T : A` commute with the
-image of `g`, and let `α, a : ι → K` with `IsUnit (a i)` for every `i ∈ s`. If
-`(∏ i ∈ s, (X - C (a i))).eval₂ g T = 0` and
-`(∏ i ∈ s, (X - C (α i * a i ^ k))).eval₂ g (S * T ^ k) = 0` for all sufficiently large `k : ℕ`,
-then `(∏ i ∈ s, (X - C (α i))).eval₂ g S = 0`. -/
+/-- *Descent of polynomial relations from positive powers ({name}`eval₂` form).* Let
+{lean}`g : K →+* A` be a ring homomorphism from a commutative ring {lean}`K` into a ring {lean}`A`,
+let $`S, T : A` commute with the image of {lean}`g`, and let $`\alpha, a : \iota \to K` with
+{name}`IsUnit` $`a(i)` for every $`i \in s`. If {lean}`(∏ i ∈ s, (X - C (a i))).eval₂ g T = 0` and
+$`\operatorname{eval_2}(g, S \cdot T^k, \prod_{i \in s} (X - C(\alpha(i) \cdot a(i)^k))) = 0` for
+all sufficiently large $`k : \mathbb{N}`, then {lean}`(∏ i ∈ s, (X - C (α i))).eval₂ g S = 0`. -/
 theorem eval₂_prod_X_sub_C_eq_zero_of_mul_pow {K A ι : Type*} [CommRing K] [Ring A]
     {g : K →+* A} {s : Finset ι} {α a : ι → K} {S T : A}
     (hS_comm : ∀ c : K, Commute (g c) S) (hT_comm : ∀ c : K, Commute (g c) T)

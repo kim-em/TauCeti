@@ -13,17 +13,20 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Algebra.Polynomial.Div
 
+set_option doc.verso true
+
 /-!
 # Recovering a polynomial of bounded degree from its coefficient vector
 
-`Polynomial.ofFn n` and `Polynomial.toFn n` pass between vectors of length `n` and polynomials.
-Mathlib records that a polynomial of `natDegree` below `n` is recovered from its first `n`
-coefficients; this file states the same recovery in terms of `degree`, so that it also applies
-to the zero polynomial. This file also records evaluation of the coefficient vector, evaluation
-of `ofFn n c` as the sum `∑ j, c j * t ^ j`, the coefficients of products of such polynomials,
-also after substituting `X ^ s` into the second factor, and reconstruction of a coordinate vector
-as a power of `X`, and characterizes divisibility of `ofFn n f` by `(X - t) ^ r` through the Taylor
-coefficients of order `< r` at `t`. Finally, the polynomials whose coefficient vectors are the
+{name}`Polynomial.ofFn` $`n` and {name}`Polynomial.toFn` $`n` pass between vectors of length $`n`
+and polynomials. Mathlib records that a polynomial of {name}`Polynomial.natDegree` below $`n` is
+recovered from its first $`n` coefficients; this file states the same recovery in terms of
+{name}`Polynomial.degree`, so that it also applies to the zero polynomial. This file also records
+evaluation of the coefficient vector, evaluation of $`\operatorname{ofFn}(n, c)` as the sum
+$`\sum_j c(j) \cdot t^j`, the coefficients of products of such polynomials, also after substituting
+$`X^s` into the second factor, and reconstruction of a coordinate vector as a power of $`X`, and
+characterizes divisibility of $`\operatorname{ofFn}(n, f)` by $`(X - t)^r` through the Taylor
+coefficients of order $`< r` at $`t`. Finally, the polynomials whose coefficient vectors are the
 coordinates of finitely many vectors in a basis of their span are linearly independent.
 -/
 
@@ -41,14 +44,15 @@ omit [DecidableEq R] in
 theorem _root_.Polynomial.toFn_apply (n : ℕ) (p : R[X]) (i : Fin n) :
     toFn n p i = p.coeff i := (rfl)
 
-/-- Evaluating the polynomial with coefficient vector `c` under a ring map `f` is the sum of
-`f (c j) * t ^ j`. -/
+/-- Evaluating the polynomial with coefficient vector {lean}`c` under a ring map {lean}`f` is the
+sum of $`f(c(j)) \cdot t^j`. -/
 @[simp]
 theorem _root_.Polynomial.eval₂_ofFn {S : Type*} [Semiring S] (f : R →+* S) (t : S) {n : ℕ}
     (c : Fin n → R) : (ofFn n c).eval₂ f t = ∑ j, f (c j) * t ^ (j : ℕ) := by
   simp only [ofFn_eq_sum_monomial, eval₂_finsetSum, eval₂_monomial]
 
-/-- Evaluating the polynomial with coefficient vector `c` at `t` is the sum of `c j * t ^ j`. -/
+/-- Evaluating the polynomial with coefficient vector {lean}`c` at {lean}`t` is the sum of
+$`c(j) \cdot t^j`. -/
 @[simp]
 theorem _root_.Polynomial.eval_ofFn (t : R) {n : ℕ} (c : Fin n → R) :
     (ofFn n c).eval t = ∑ j, c j * t ^ (j : ℕ) := by
@@ -64,8 +68,8 @@ theorem _root_.Polynomial.coeff_ofFn_mul_ofFn {m n : ℕ} (a : Fin m → R) (b :
   simp only [finsetSum_coeff, monomial_mul_monomial, coeff_monomial_apply, @eq_comm ℕ j]
   rw [Finset.sum_filter, Fintype.sum_prod_type]
 
-/-- The coefficients of `v(X) · w(X ^ s)`: coefficient `q` collects the products `v i * w j` with
-`s * j + i = q`. -/
+/-- The coefficients of $`v(X) \cdot w(X^s)`: coefficient {lean}`q` collects the products
+$`v(i) \cdot w(j)` with $`s \cdot j + i = q`. -/
 theorem _root_.Polynomial.coeff_ofFn_mul_ofFn_comp_X_pow {k l : ℕ} (v : Fin k → R)
     (w : Fin l → R) (s q : ℕ) :
     (ofFn k v * (ofFn l w).comp (X ^ s)).coeff q =
@@ -78,23 +82,24 @@ theorem _root_.Polynomial.coeff_ofFn_mul_ofFn_comp_X_pow {k l : ℕ} (v : Fin k 
   rw [add_comm (i : ℕ)]
 
 -- Mathlib's `ofFn` takes `[DecidableEq R]`, so this instance occurs in the statement.
-/-- The coordinate vector with value one at `l` reconstructs the monomial `X ^ l.val`. -/
+/-- The coordinate vector with value one at {lean}`l` reconstructs the monomial
+{lean}`(X : R[X]) ^ l.val`. -/
 @[simp]
 theorem _root_.Polynomial.ofFn_single {n : ℕ} (l : Fin n) :
     ofFn n (fun i => if i = l then (1 : R) else 0) = X ^ l.val := by
   simp [ofFn_eq_sum_monomial, apply_ite (monomial _), monomial_one_right_eq_X_pow]
 
-/-- A polynomial of degree below `n` is recovered from its vector of first `n` coefficients.
-This is the `degree` form of `Polynomial.ofFn_comp_toFn_eq_id_of_natDegree_lt`, which also covers
-the zero polynomial. -/
+/-- A polynomial of degree below {lean}`n` is recovered from its vector of first {lean}`n`
+coefficients. This is the {name}`degree` form of
+{name}`Polynomial.ofFn_comp_toFn_eq_id_of_natDegree_lt`, which also covers the zero polynomial. -/
 theorem _root_.Polynomial.ofFn_comp_toFn_eq_id_of_degree_lt {n : ℕ} {p : R[X]} (h : p.degree < n) :
     ofFn n (toFn n p) = p := by
   rcases eq_or_ne p 0 with rfl | hp
   · simp
   · exact ofFn_comp_toFn_eq_id_of_natDegree_lt ((natDegree_lt_iff_degree_lt hp).mpr h)
 
-/-- `(X - t) ^ r` divides the polynomial with coefficient vector `f` if and only if its Taylor
-coefficients of order `< r` at `t` vanish. -/
+/-- $`(X - t)^r` divides the polynomial with coefficient vector {lean}`f` if and only if its Taylor
+coefficients of order $`< r` at {lean}`t` vanish. -/
 theorem _root_.Polynomial.X_sub_C_pow_dvd_ofFn_iff {R : Type*} [CommRing R] [DecidableEq R]
     (t : R) (r : ℕ) {n : ℕ} (f : Fin n → R) :
     (X - C t) ^ r ∣ ofFn n f ↔
@@ -103,8 +108,9 @@ theorem _root_.Polynomial.X_sub_C_pow_dvd_ofFn_iff {R : Type*} [CommRing R] [Dec
   refine forall₂_congr fun k _ ↦ ?_
   simp [← C_mul_X_pow_eq_monomial, coeff_X_add_C_pow]
 
-/-- If a basis `b` of the span of finitely many vectors `Qⱼ` is given, the polynomials
-`∑ⱼ (b.repr Qⱼ k) Tʲ`, one for each basis index `k`, are linearly independent. -/
+/-- If a basis {lean}`b` of the span of finitely many vectors $`Q_j` is given, the polynomials
+$`\sum_j \operatorname{repr}_b(Q_j)(k)\, T^j`, one for each basis index $`k`, are linearly
+independent. -/
 theorem linearIndependent_ofFn_repr {R : Type*} [CommSemiring R] [DecidableEq R] {M : Type*}
     [AddCommMonoid M] [Module R M] {ι : Type*} {N : ℕ}
     (Q : Fin N → M) (b : Module.Basis ι R (Submodule.span R (Set.range Q))) :

@@ -11,37 +11,43 @@ public import TauCeti.Algebra.Order.Ring.Ordering.QuadraticModule.Generated
 import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Analysis.Real.Sqrt
 import TauCeti.Algebra.Ring.Semireal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Archimedean criterion and compactness in polynomial rings
 
-For generators `g : Fin k → MvPolynomial ι ℝ`, `K(g)` (`TauCeti.basicClosedSet g`) is the basic
-closed semi-algebraic set `{x | g₁(x) ≥ 0, …, g_k(x) ≥ 0}`. Every element of the generated
-quadratic module `Q(g)` (`TauCeti.quadraticModuleOf g`) or of the generated preprime `P(g)`
-(`TauCeti.preprimeOf g`) is nonnegative on `K(g)` (`TauCeti.eval_nonneg_of_mem_quadraticModuleOf`
-and `TauCeti.eval_nonneg_of_mem_preprimeOf`).
+For generators $`g` of type {forward_lean}`Fin k → MvPolynomial ι ℝ`, $`K(g)`
+({forward_lean}`TauCeti.basicClosedSet g`) is the basic closed semi-algebraic set
+$`\{x \mid g_1(x) \ge 0, \ldots, g_k(x) \ge 0\}`. Every element of the generated quadratic module
+$`Q(g)` ({name}`TauCeti.quadraticModuleOf` of $`g`) or of the generated preprime $`P(g)`
+({name}`TauCeti.preprimeOf` of $`g`) is nonnegative on $`K(g)`
+({forward}`TauCeti.eval_nonneg_of_mem_quadraticModuleOf` and
+{forward}`TauCeti.eval_nonneg_of_mem_preprimeOf`).
 
-A quadratic module `Q` of `ℝ[x₁, …, x_d]` is Archimedean exactly when it contains `N - ∑ xᵢ²` for
-some `N`, and exactly when it contains some `Nᵢ - xᵢ²` for each `i`
-(`TauCeti.IsQuadraticModule.isArchimedeanCone_iff`), because the variables generate the polynomial
-ring. If `Q(g)` is Archimedean, `K(g)` is compact (`TauCeti.isCompact_basicClosedSet`), since
-each `Nᵢ - xᵢ² ≥ 0` on `K(g)`; this holds for any set of variables.
+A quadratic module $`Q` of $`\mathbb{R}[x_1, \ldots, x_d]` is Archimedean exactly when it contains
+$`N - \sum_i x_i^2` for some $`N`, and exactly when it contains some $`N_i - x_i^2` for each $`i`
+({forward}`TauCeti.IsQuadraticModule.isArchimedeanCone_iff`), because the variables generate the
+polynomial ring. If $`Q(g)` is Archimedean, $`K(g)` is compact
+({forward}`TauCeti.isCompact_basicClosedSet`), since each $`N_i - x_i^2 \ge 0` on $`K(g)`; this
+holds for any set of variables.
 
 ## Main definitions
 
-* `TauCeti.basicClosedSet g`: `K(g)`.
+* {forward_lean}`TauCeti.basicClosedSet g`: $`K(g)`.
 
 ## Main statements
 
-* `TauCeti.IsQuadraticModule.isArchimedeanCone_iff`: the Archimedean criterion.
-* `TauCeti.isCompact_basicClosedSet`: `K(g)` is compact when `Q(g)` is Archimedean.
+* {forward}`TauCeti.IsQuadraticModule.isArchimedeanCone_iff`: the Archimedean criterion.
+* {forward}`TauCeti.isCompact_basicClosedSet`: $`K(g)` is compact when $`Q(g)` is Archimedean.
 
-The compactness argument is adapted from B. Braams, `lean-POLY`,
-<https://github.com/bjbraams/lean-POLY>, file `POLY/Positivity/Archimedean.lean`.
+The compactness argument is adapted from B. Braams, lean-POLY,
+{url}`https://github.com/bjbraams/lean-POLY`, file POLY/Positivity/Archimedean.lean.
 
 ## References
 
-* K. Schmüdgen, *The Moment Problem*, Graduate Texts in Mathematics 277, Springer, 2017, (12.3),
+* K. Schmüdgen, _The Moment Problem_, Graduate Texts in Mathematics 277, Springer, 2017, (12.3),
   p. 284, Corollaries 12.8 and 12.9, pp. 287-288.
 -/
 
@@ -53,24 +59,24 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- The basic closed semi-algebraic set `K(g) = {x | g₁(x) ≥ 0, …, g_k(x) ≥ 0}`
+/-- The basic closed semi-algebraic set $`K(g) = \{x \mid g_1(x) \ge 0, \ldots, g_k(x) \ge 0\}`
 (Schmüdgen, (12.3)). -/
 def basicClosedSet {k : ℕ} (g : Fin k → MvPolynomial ι ℝ) : Set (ι → ℝ) :=
   {x | ∀ j, 0 ≤ eval x (g j)}
 
 variable {k : ℕ} {g : Fin k → MvPolynomial ι ℝ}
 
-/-- Membership in `K(g)`. -/
+/-- Membership in $`K(g)`. -/
 @[simp]
 theorem mem_basicClosedSet {x : ι → ℝ} : x ∈ basicClosedSet g ↔ ∀ j, 0 ≤ eval x (g j) :=
   Iff.rfl
 
-/-- With no generators, `K` is the whole space. -/
+/-- With no generators, $`K` is the whole space. -/
 @[simp]
 theorem basicClosedSet_fin_zero (g : Fin 0 → MvPolynomial ι ℝ) : basicClosedSet g = Set.univ :=
   Set.eq_univ_of_forall fun _ j => j.elim0
 
-/-- Every element of `Q(g)` is nonnegative on `K(g)`. -/
+/-- Every element of $`Q(g)` is nonnegative on $`K(g)`. -/
 theorem eval_nonneg_of_mem_quadraticModuleOf {x : ι → ℝ} (hx : x ∈ basicClosedSet g)
     {p : MvPolynomial ι ℝ} (hp : p ∈ quadraticModuleOf g) : 0 ≤ eval x p := by
   obtain ⟨s, hs, rfl⟩ := mem_quadraticModuleOf.1 hp
@@ -78,7 +84,7 @@ theorem eval_nonneg_of_mem_quadraticModuleOf {x : ι → ℝ} (hx : x ∈ basicC
   simp only [map_add, map_sum, map_mul]
   exact add_nonneg (h 0) (Finset.sum_nonneg fun j _ => mul_nonneg (h _) (hx j))
 
-/-- Every element of `P(g)` is nonnegative on `K(g)`. -/
+/-- Every element of $`P(g)` is nonnegative on $`K(g)`. -/
 theorem eval_nonneg_of_mem_preprimeOf {x : ι → ℝ} (hx : x ∈ basicClosedSet g)
     {p : MvPolynomial ι ℝ} (hp : p ∈ preprimeOf g) : 0 ≤ eval x p := by
   obtain ⟨c, hc, rfl⟩ := mem_preprimeOf.1 hp
@@ -86,14 +92,14 @@ theorem eval_nonneg_of_mem_preprimeOf {x : ι → ℝ} (hx : x ∈ basicClosedSe
   exact Finset.sum_nonneg fun n _ =>
     mul_nonneg (hc n) (Finset.prod_nonneg fun j _ => pow_nonneg (hx j) _)
 
-/-- `K(g)` is closed. -/
+/-- $`K(g)` is closed. -/
 theorem isClosed_basicClosedSet (g : Fin k → MvPolynomial ι ℝ) : IsClosed (basicClosedSet g) := by
   have : basicClosedSet g = ⋂ j, {x | 0 ≤ eval x (g j)} := by ext; simp
   rw [this]
   exact isClosed_iInter fun j => isClosed_le continuous_const (MvPolynomial.continuous_eval _)
 
-/-- **Compactness** (Schmüdgen, Corollary 12.9): if `Q(g)` is Archimedean, then `K(g)` is
-compact, since some `Nᵢ - xᵢ² ∈ Q(g)` is nonnegative on `K(g)` for each `i`, so `K(g)` lies in a
+/-- *Compactness* (Schmüdgen, Corollary 12.9): if $`Q(g)` is Archimedean, then $`K(g)` is compact,
+since some $`N_i - x_i^2 \in Q(g)` is nonnegative on $`K(g)` for each $`i`, so $`K(g)` lies in a
 closed box. The set of variables may be infinite (product topology). -/
 theorem isCompact_basicClosedSet (h : IsArchimedeanCone (quadraticModuleOf g)) :
     IsCompact (basicClosedSet g) := by
@@ -107,9 +113,9 @@ theorem isCompact_basicClosedSet (h : IsArchimedeanCone (quadraticModuleOf g)) :
 
 variable [Fintype ι]
 
-/-- **The Archimedean criterion** (Schmüdgen, Corollary 12.8): a quadratic module `Q` of
-`ℝ[x₁, …, x_d]` is Archimedean exactly when `N - ∑ xᵢ² ∈ Q` for some `N`, and exactly when for each
-`i` some `Nᵢ - xᵢ² ∈ Q`. -/
+/-- *The Archimedean criterion* (Schmüdgen, Corollary 12.8): a quadratic module {lean}`Q` of
+$`\mathbb{R}[x_1, \ldots, x_d]` is Archimedean exactly when $`N - \sum_i x_i^2 \in Q` for some $`N`,
+and exactly when for each $`i` some $`N_i - x_i^2 \in Q`. -/
 theorem IsQuadraticModule.isArchimedeanCone_iff {Q : Set (MvPolynomial ι ℝ)}
     (hQ : IsQuadraticModule Q) :
     (IsArchimedeanCone Q ↔ ∃ N : ℝ, C N - ∑ i, X i ^ 2 ∈ Q) ∧

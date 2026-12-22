@@ -9,40 +9,46 @@ public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.RingTheory.PowerSeries.Exp
 public import TauCeti.LinearAlgebra.End.PowerSeries
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series in the derivative of a polynomial ring
 
-The derivative `D = d / dX` of a polynomial ring `R[X]` is locally nilpotent: `Dⁿ p = 0` as soon
-as `n` exceeds the degree of `p`. Hence every formal power series `φ = ∑ aₖ uᵏ` over `R` acts on
-`R[X]` as the operator
+The derivative $`D = d / dX` of a polynomial ring $`R[X]` is locally nilpotent: $`D^n p = 0` as soon
+as $`n` exceeds the degree of $`p`. Hence every formal power series $`\varphi = \sum a_k u^k` over
+$`R` acts on $`R[X]` as the operator
 
-`φ (D) p = ∑ₖ aₖ Dᵏ p`,
+$`\varphi (D) p = \sum_k a_k D^k p`,
 
-a finite sum for each polynomial, and `Polynomial.aevalDerivative : R⟦X⟧ →ₐ[R] Module.End R R[X]`
-is an algebra homomorphism. On monomials,
+a finite sum for each polynomial, and {forward}`Polynomial.aevalDerivative`, the map
+$`\varphi \mapsto \varphi (D)` from $`R[[X]]` to the $`R`-linear endomorphisms of $`R[X]`, is an
+$`R`-algebra homomorphism. On monomials,
 
-`φ (D) Xᵐ = ∑_{k ≤ m} (m! / (m - k)!) aₖ X^(m - k)`.
+$`\varphi (D) X^m = \sum_{k \le m} (m! / (m - k)!) a_k X^{m - k}`.
 
-Over a `ℚ`-algebra this says that `φ (D)` acts on the exponential generating series
-`e^(X u) = ∑ₘ Xᵐ uᵐ / m!` by multiplication by `φ (u)`: `φ (D) e^(X u) = φ (u) e^(X u)`,
-coefficientwise in `u`.
+Over a $`\mathbb{Q}`-algebra this says that $`\varphi (D)` acts on the exponential generating series
+$`e^{X u} = \sum_m X^m u^m / m!` by multiplication by $`\varphi (u)`:
+$`\varphi (D) e^{X u} = \varphi (u) e^{X u}`, coefficientwise in $`u`.
 
 These operators appear in the regularization of multiple zeta values, where the comparison
-between the shuffle and the stuffle regularizations is the operator `A (D)` attached to the
-series `A (u) = exp (∑_{n ≥ 2} (-1)ⁿ ζ(n) uⁿ / n)`.
+between the shuffle and the stuffle regularizations is the operator $`A(D)` attached to the
+series $`A (u) = \exp (\sum_{n \ge 2} (-1)^n \zeta(n) u^n / n)`.
 
 ## Main definitions
 
-* `Polynomial.aevalDerivative`: the algebra homomorphism `φ ↦ φ (d / dX)`.
+* {forward}`Polynomial.aevalDerivative`: the algebra homomorphism
+  $`\varphi \mapsto \varphi (d / dX)`.
 
 ## Main results
 
-* `Polynomial.aevalDerivative_apply_eq_sum`: `φ (D) p` is the series `∑ aₖ Dᵏ p` truncated at any
-  length exceeding the degree of `p`.
-* `Polynomial.aevalDerivative_X`: the variable acts as the derivative.
-* `Polynomial.aevalDerivative_X_pow`: the action on monomials.
-* `Polynomial.mk_aevalDerivative_coeff_rescale_exp`: `φ (D) e^(X u) = φ (u) e^(X u)`.
+* {forward}`Polynomial.aevalDerivative_apply_eq_sum`: $`\varphi (D) p` is the series
+  $`\sum a_k D^k p` truncated at any length exceeding the degree of $`p`.
+* {forward}`Polynomial.aevalDerivative_X`: the variable acts as the derivative.
+* {forward}`Polynomial.aevalDerivative_X_pow`: the action on monomials.
+* {forward}`Polynomial.mk_aevalDerivative_coeff_rescale_exp`:
+  $`\varphi (D) e^{X u} = \varphi (u) e^{X u}`.
 
 ## References
 
@@ -60,15 +66,16 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- **Power series in the derivative.** A formal power series `φ = ∑ aₖ uᵏ` acts on `R[X]` as the
-operator `φ (D) p = ∑ₖ aₖ Dᵏ p`, where `D` is the derivative; the sum is finite for each `p`, and
-`φ ↦ φ (D)` is an algebra homomorphism. -/
+/-- *Power series in the derivative.* A formal power series $`\varphi = \sum a_k u^k` acts on
+$`R[X]` as the operator $`\varphi (D) p = \sum_k a_k D^k p`, where $`D` is the derivative; the sum
+is finite for each $`p`, and $`\varphi \mapsto \varphi (D)` is an algebra homomorphism. -/
 noncomputable def aevalDerivative : PowerSeries R →ₐ[R] Module.End R R[X] :=
   Module.End.locallyNilpotentAeval derivative fun p ↦
     ⟨p.natDegree + 1, by
       rw [_root_.pow_apply_eq_iterate]; exact iterate_derivative_eq_zero p.natDegree.lt_succ_self⟩
 
-/-- `φ (D) p` is the series `∑ aₖ Dᵏ p`, truncated at any length exceeding the degree of `p`. -/
+/-- $`\varphi (D) p` is the series $`\sum a_k D^k p`, truncated at any length exceeding the degree
+of {lean}`p`. -/
 theorem aevalDerivative_apply_eq_sum (φ : PowerSeries R) {p : R[X]} {N : ℕ}
     (hN : p.natDegree < N) :
     aevalDerivative φ p = ∑ k ∈ range N, PowerSeries.coeff k φ • derivative^[k] p := by
@@ -81,8 +88,8 @@ theorem aevalDerivative_apply_eq_sum (φ : PowerSeries R) {p : R[X]} {N : ℕ}
 theorem aevalDerivative_X : aevalDerivative (PowerSeries.X : PowerSeries R) = derivative := by
   rw [aevalDerivative, Module.End.locallyNilpotentAeval_X]
 
-/-- **The action on monomials.** `φ (D) Xᵐ = ∑_{k ≤ m} (m! / (m - k)!) aₖ X^(m - k)`, where
-`m! / (m - k)!` is the descending factorial `m.descFactorial k`. -/
+/-- *The action on monomials.* $`\varphi (D) X^m = \sum_{k \le m} (m! / (m - k)!) a_k X^{m - k}`,
+where $`m! / (m - k)!` is the descending factorial {name}`Nat.descFactorial` of $`m` and $`k`. -/
 theorem aevalDerivative_X_pow (φ : PowerSeries R) (m : ℕ) :
     aevalDerivative φ (X ^ m) =
       ∑ k ∈ range (m + 1), C ((m.descFactorial k : R) * PowerSeries.coeff k φ) * X ^ (m - k) := by
@@ -97,8 +104,8 @@ section Rat
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
-/-- **Power series in the derivative on the exponential generating series.** Coefficientwise in
-`u`, the operator `φ (D)` maps `e^(X u) = ∑ₘ Xᵐ uᵐ / m!` to `φ (u) e^(X u)`. -/
+/-- *Power series in the derivative on the exponential generating series.* Coefficientwise in $`u`,
+the operator $`\varphi (D)` maps $`e^{X u} = \sum_m X^m u^m / m!` to $`\varphi (u) e^{X u}`. -/
 theorem mk_aevalDerivative_coeff_rescale_exp (φ : PowerSeries R) :
     PowerSeries.mk (fun m ↦ aevalDerivative φ
         (PowerSeries.coeff m (PowerSeries.rescale X (PowerSeries.exp R[X])))) =

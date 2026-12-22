@@ -15,25 +15,29 @@ import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.FieldTheory.Separable
 
+set_option doc.verso true
+
 /-!
 # Order of a polynomial power in prime characteristic
 
-If `f` is a radical nonunit polynomial in characteristic `p`, raising it to a positive power
-`b` multiplies its order by the least power of `p` at least `b`. This includes irreducibles
+If $`f` is a radical nonunit polynomial in characteristic $`p`, raising it to a positive power
+$`b` multiplies its order by the least power of $`p` at least $`b`. This includes irreducibles
 over fields and allows zero order.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., 1997, Theorem 3.8, p. 86.
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., 1997, Theorem 3.8, p. 86.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- Raising a radical nonunit polynomial to the power `b > 0` multiplies its order by the
-smallest power of the prime characteristic at least `b`. For an irreducible polynomial over a
-field, the two polynomial hypotheses follow from `hf.prime.isRadical` and `hf.not_isUnit`. -/
+/-- Raising a radical nonunit polynomial to the power $`b > 0` multiplies its order by the smallest
+power of the prime characteristic at least {lean}`b`. For an irreducible polynomial over a field,
+the two polynomial hypotheses follow from {name}`Prime.isRadical` applied to
+{name}`Irreducible.prime` of an irreducibility hypothesis hf (that is, hf.prime.isRadical) and
+{name}`Irreducible.not_isUnit`. -/
 theorem order_pow {R : Type*} [CommRing R] {p : ℕ} [hp : Fact p.Prime] [CharP R p]
     {f : R[X]} (hf : IsRadical f) (hu : ¬IsUnit f) {b : ℕ} (hb : b ≠ 0) :
     (f ^ b).order = f.order * p ^ Nat.clog p b := by

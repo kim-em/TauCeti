@@ -13,7 +13,7 @@ set_option doc.verso true
 /-!
 # Reflection of a closed interval in an ordered additive group
 
-The reflection $`x \mapsto a + b - x` maps the closed interval `Icc a b` to itself
+The reflection $`x \mapsto a + b - x` maps the closed interval $`[a, b]` to itself
 ({forward}`Set.add_sub_mem_Icc`); in particular $`x \mapsto b - x` maps
 {forward_lean (ns := Set)}`Icc 0 b` to itself ({forward}`Set.mapsTo_const_sub_Icc_zero`).
 -/

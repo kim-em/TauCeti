@@ -7,23 +7,26 @@ module
 
 public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
 public import Mathlib.Algebra.Order.SuccPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Adding one in `WithBot α`
+# Adding one in {forward_lean}`WithBot α`
 
-Let `α` be a linear order in which the successor is `x ↦ x + 1` (`SuccAddOrder`), such as `ℤ`.
-Adjoining a bottom element `⊥` with `⊥ + 1 = ⊥`, the successor description survives in the form
-`c < a + 1 → c ≤ a`, and every finite element is still strictly below its successor. Neither
-`WithBot α` nor `WithBot ℤ` is a `SuccAddOrder`, so Mathlib's `Order.le_of_lt_add_one` does not
-apply directly.
+Let $`\alpha` be a linear order in which the successor is $`x \mapsto x + 1` ({name}`SuccAddOrder`),
+such as $`\mathbb{Z}`. Adjoining a bottom element $`\bot` with $`\bot + 1 = \bot`, the successor
+description survives in the form $`c < a + 1 \to c \le a`, and every finite element is still
+strictly below its successor. Neither {forward_lean}`WithBot α` nor {lean}`WithBot ℤ` is a
+{name}`SuccAddOrder`, so Mathlib's {name}`Order.le_of_lt_add_one` does not apply directly.
 
-These facts are used for string functions with values in `ℤ ∪ {−∞}`, such as those of Kashiwara
-crystals.
+These facts are used for string functions with values in $`\mathbb{Z} \cup \{-\infty\}`, such as
+those of Kashiwara crystals.
 
 ## Main results
 
-* `WithBot.le_of_lt_add_one`: `c < a + 1 → c ≤ a`.
-* `WithBot.lt_add_one`: `a < a + 1` for `a ≠ ⊥`.
+* {forward}`WithBot.le_of_lt_add_one`: $`c < a + 1 \to c \le a`.
+* {forward}`WithBot.lt_add_one`: $`a < a + 1` for $`a \ne \bot`.
 -/
 
 public section
@@ -32,7 +35,7 @@ namespace WithBot
 
 variable {α : Type*} [LinearOrder α] [Add α] [One α] [SuccAddOrder α]
 
-/-- In `WithBot α`, with `α` a `SuccAddOrder`, `c < a + 1` forces `c ≤ a`. -/
+/-- In {lean}`WithBot α`, with {lean}`α` a {name}`SuccAddOrder`, $`c < a + 1` forces $`c \le a`. -/
 theorem le_of_lt_add_one {a c : WithBot α} (h : c < a + 1) : c ≤ a := by
   induction a with
   | bot => exact absurd h (by simp)
@@ -41,8 +44,8 @@ theorem le_of_lt_add_one {a c : WithBot α} (h : c < a + 1) : c ≤ a := by
     | bot => exact bot_le
     | coe c => exact coe_le_coe.2 (Order.le_of_lt_add_one (by exact_mod_cast h))
 
-/-- In `WithBot α`, with `α` a `SuccAddOrder` without maximal elements, every finite element is
-strictly below its successor. -/
+/-- In {lean}`WithBot α`, with {lean}`α` a {name}`SuccAddOrder` without maximal elements, every
+finite element is strictly below its successor. -/
 theorem lt_add_one [NoMaxOrder α] {a : WithBot α} (ha : a ≠ ⊥) : a < a + 1 := by
   induction a with
   | bot => exact absurd rfl ha

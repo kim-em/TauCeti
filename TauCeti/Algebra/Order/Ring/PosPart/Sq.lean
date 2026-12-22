@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second-order remainder of the squared positive part
 
-In a linearly ordered commutative ring, the function `x ↦ (max x 0)²` is convex with derivative
-`2 max x 0`, and this derivative is `2`-Lipschitz. Its first-order Taylor remainder is therefore
-nonnegative and at most quadratic: for all `x` and `y`,
+In a linearly ordered commutative ring, the function $`x \mapsto (\max x 0)^2` is convex with
+derivative $`2 \max(x, 0)`, and this derivative is $`2`-Lipschitz. Its first-order Taylor remainder
+is therefore nonnegative and at most quadratic: for all $`x` and $`y`,
 
-`0 ≤ (max (x + y) 0)² - (max x 0)² - 2 (max x 0) y ≤ y²`
+$`0 \le (\max (x + y) 0)^2 - (\max x 0)^2 - 2 (\max x 0) y \le y^2`
 
-(`TauCeti.max_add_sq_sub_bounds`). On real `L²` this is the pointwise estimate behind the
-differentiability of `g ↦ ‖g⁺‖²` (`MeasureTheory.Lp.hasFDerivAt_norm_posPart_sq`).
+({forward}`TauCeti.max_add_sq_sub_bounds`). On real $`L^2` this is the pointwise estimate behind the
+differentiability of $`g \mapsto \|g^+\|^2`
+({name (scope := "TauCeti.MeasureTheory.Function.L2Space")}`MeasureTheory.Lp.hasFDerivAt_norm_posPart_sq`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The remainder `(x + y)⁺² - x⁺² - 2 x⁺ y` of the square of the positive part lies between `0`
-and `y²`. -/
+/-- The remainder $`(x + y)^{+2} - x^{+2} - 2 x^+ y` of the square of the positive part lies between
+$`0` and $`y^2`. -/
 theorem max_add_sq_sub_bounds {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (x y : R) :
     0 ≤ max (x + y) 0 ^ 2 - max x 0 ^ 2 - 2 * max x 0 * y ∧

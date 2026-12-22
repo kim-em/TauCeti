@@ -11,17 +11,20 @@ public import Mathlib.Algebra.Polynomial.Monic
 import TauCeti.Algebra.MonoidAlgebra.Degree
 import TauCeti.Algebra.MonoidAlgebra.Eigenvector
 import Mathlib.Algebra.Ring.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent polynomials with unit highest coefficient are regular
 
-Multiplication by a monomial shifts the highest exponent without changing its coefficient.
-Mathlib's polynomial theorem for a unit leading coefficient gives a non-zero-divisor, whose
-regularity extends to Laurent polynomials by clearing denominator monomials. The coefficient
-ring need not be commutative and can have zero divisors. The result survives any coefficient
-homomorphism, including a quotient map; in particular, the difference of any two distinct Laurent
-monomials is regular (`LaurentPolynomial.isRegular_T_sub_T`), and so is `u ^ n - 1` for the generic
-unit `u` and `n ≠ 0` (`LaurentPolynomial.isRegular_genericUnit_pow_sub_one`).
+Multiplication by a monomial shifts the highest exponent without changing its coefficient. Mathlib's
+polynomial theorem for a unit leading coefficient gives a non-zero-divisor, whose regularity extends
+to Laurent polynomials by clearing denominator monomials. The coefficient ring need not be
+commutative and can have zero divisors. The result survives any coefficient homomorphism, including
+a quotient map; in particular, the difference of any two distinct Laurent monomials is regular
+({forward}`LaurentPolynomial.isRegular_T_sub_T`), and so is $`u^n - 1` for the generic unit $`u` and
+$`n \ne 0` ({forward}`LaurentPolynomial.isRegular_genericUnit_pow_sub_one`).
 -/
 
 public section

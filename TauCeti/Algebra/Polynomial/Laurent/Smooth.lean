@@ -7,19 +7,22 @@ module
 
 public import Mathlib.RingTheory.Smooth.Basic
 public import TauCeti.Algebra.Polynomial.Laurent.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of Laurent polynomial algebras
 
-The Laurent polynomial algebra `R[T;T⁻¹]` is the localization of `R[X]` away from `X`, and
-`R[X]` is smooth over `R`. Hence `R[T;T⁻¹]` is smooth over `R`, in particular of finite
-presentation. This is the coordinate algebra of the multiplicative group `𝔾ₘ` over `R`, so the
-instance records that `𝔾ₘ` is a smooth affine group over every commutative ring.
+The Laurent polynomial algebra $`R[T;T^{-1}]` is the localization of $`R[X]` away from $`X`, and
+$`R[X]` is smooth over $`R`. Hence $`R[T;T^{-1}]` is smooth over $`R`, in particular of finite
+presentation. This is the coordinate algebra of the multiplicative group $`\mathbb{G}_m` over $`R`,
+so the instance records that $`\mathbb{G}_m` is a smooth affine group over every commutative ring.
 
 ## Main declarations
 
-* `LaurentPolynomial.instSmooth`: `R[T;T⁻¹]` is smooth over `R`, using the scalar tower
-  `LaurentPolynomial.isScalarTower_polynomial`.
+* {forward}`LaurentPolynomial.instSmooth`: $`R[T;T^{-1}]` is smooth over $`R`, using the scalar
+  tower {name}`LaurentPolynomial.isScalarTower_polynomial`.
 -/
 
 public section
@@ -30,8 +33,8 @@ namespace LaurentPolynomial
 
 variable (R : Type*)
 
-/-- The Laurent polynomial algebra `R[T;T⁻¹]`, the localization of `R[X]` away from `X`, is
-smooth over `R`. -/
+/-- The Laurent polynomial algebra {lean}`R[T;T⁻¹]`, the localization of $`R[X]` away from
+{name}`X`, is smooth over {lean}`R`. -/
 instance instSmooth [CommRing R] : Algebra.Smooth R R[T;T⁻¹] := by
   have : Algebra.Smooth R[X] R[T;T⁻¹] := .of_isLocalization_Away (X : R[X])
   have : Algebra.Smooth R R[X] := ⟨inferInstance, inferInstance⟩

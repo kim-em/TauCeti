@@ -23,7 +23,7 @@ addition and subtraction in interval arithmetic, see S. M. Rump, _Verification m
 Numerica 19 (2010), §5.2.
 
 Under the hypotheses with which Mathlib defines each operation, interval multiplication, addition
-and subtraction are monotone in both arguments for the inclusion order `≤` of intervals, and the
+and subtraction are monotone in both arguments for the inclusion order $`\le` of intervals, and the
 product, respectively sum, of an element of $`s` and an element of $`t` lies in $`s \cdot t`,
 respectively $`s + t`. Mathlib has the membership lemmas for subtraction and division,
 {name}`NonemptyInterval.sub_mem_sub` and {name}`NonemptyInterval.div_mem_div`.
@@ -50,7 +50,7 @@ arithmetic over $`\mathbb{R}`.
   and $`b \in t`, then $`a \cdot b \in s \cdot t`, respectively $`a + b \in s + t`.
 * {forward}`NonemptyInterval.mul_le_mul`, {forward}`NonemptyInterval.add_le_add`,
   {forward}`NonemptyInterval.sub_le_sub`: if $`s_1 \le t_1` and $`s_2 \le t_2`, then
-  $`s_1 \cdot s_2 \le t_1 \cdot t_2`, and the same for `+` and `-`.
+  $`s_1 \cdot s_2 \le t_1 \cdot t_2`, and the same for $`+` and $`-`.
 * {forward}`NonemptyInterval.fst_prod`, {forward}`NonemptyInterval.snd_prod`: the endpoints of a
   finite product of intervals are the products of the endpoints.
 * {forward}`NonemptyInterval.fst_sum`, {forward}`NonemptyInterval.snd_sum`: the endpoints of a

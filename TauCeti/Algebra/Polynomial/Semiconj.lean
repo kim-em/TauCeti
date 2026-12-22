@@ -8,38 +8,41 @@ module
 public import Mathlib.RingTheory.Binomial
 import Mathlib.Algebra.Ring.Semiconj
 import TauCeti.Algebra.Ring.Commutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial evaluation across a semiconjugacy relation
 
-If `a * x = x * (a + c)` and `c` commutes with `x`, then moving a polynomial in `a` past
-`x ^ n` shifts its argument by `n • c`:
+If $`a \cdot x = x \cdot (a + c)` and $`c` commutes with $`x`, then moving a polynomial in $`a` past
+$`x^n` shifts its argument by $`n \cdot c`:
 
-```text
+```
 p(a) xⁿ = xⁿ p(a + n c).
 ```
 
-The reverse reordering shifts by `-n c`.  The main application is to the generalized binomial
-coefficients `Ring.choose a m`: these are the Cartan generators of a Kostant integral form, while
-the powers are the numerators of its root-vector divided powers.
+The reverse reordering shifts by $`-n c`. The main application is to the generalized binomial
+coefficients {lean}`fun (a : ℤ) (m : ℕ) => Ring.choose a m`: these are the Cartan generators of a
+Kostant integral form, while the powers are the numerators of its root-vector divided powers.
 
-The first result, `SemiconjBy.smeval_right`, is the general mechanism.  It says that polynomial
-evaluation preserves both right-hand entries of `SemiconjBy`.  The remaining results specialize
-it to an additive shift and then to `Ring.choose`.
+The first result, {forward}`SemiconjBy.smeval_right`, is the general mechanism. It says that
+polynomial evaluation preserves both right-hand entries of {name}`SemiconjBy`. The remaining results
+specialize it to an additive shift and then to {name}`Ring.choose`.
 
 ## Main results
 
-* `SemiconjBy.smeval_right`: simultaneous polynomial evaluation preserves semiconjugacy.
-* `Polynomial.smeval_mul_pow_eq_pow_mul_smeval` and
-  `Polynomial.pow_mul_smeval_eq_smeval_mul_pow`: the corresponding polynomial
+* {forward}`SemiconjBy.smeval_right`: simultaneous polynomial evaluation preserves semiconjugacy.
+* {forward}`Polynomial.smeval_mul_pow_eq_pow_mul_smeval` and
+  {forward}`Polynomial.pow_mul_smeval_eq_smeval_mul_pow`: the corresponding polynomial
   reordering identities.
-* `TauCeti.ringChoose_mul_pow` and `TauCeti.pow_mul_ringChoose`: their two
+* {forward}`TauCeti.ringChoose_mul_pow` and {forward}`TauCeti.pow_mul_ringChoose`: their two
   binomial-coefficient forms.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -54,8 +57,8 @@ variable [IsScalarTower R A A] [SMulCommClass R A A]
 
 /-- Polynomial evaluation preserves the two right-hand entries of a semiconjugacy relation.
 
-This generalizes Mathlib's `Polynomial.smeval_commute_left` from `Commute` to `SemiconjBy`,
-following its proof. -/
+This generalizes Mathlib's {name}`Polynomial.smeval_commute_left` from {name}`Commute` to
+{name}`SemiconjBy`, following its proof. -/
 theorem smeval_right {a x y : A} (h : SemiconjBy a x y) (p : Polynomial R) :
     SemiconjBy a (Polynomial.smeval p x) (Polynomial.smeval p y) := by
   induction p using Polynomial.induction_on' with
@@ -76,8 +79,8 @@ section Semiring
 
 variable [Semiring A]
 
-/-- A polynomial in `a` can be moved to the right across `x ^ n` by shifting its argument by
-`n • c`. -/
+/-- A polynomial in {lean}`a` can be moved to the right across $`x^n` by shifting its argument by
+$`n \cdot c`. -/
 theorem _root_.Polynomial.smeval_mul_pow_eq_pow_mul_smeval
     {R : Type v} [Semiring R] [Module R A]
     [IsScalarTower R A A]
@@ -95,8 +98,8 @@ section Ring
 
 variable [Ring A]
 
-/-- A polynomial in `a` can be moved to the left across `x ^ n` by shifting its argument by
-`-n • c`. -/
+/-- A polynomial in {lean}`a` can be moved to the left across $`x^n` by shifting its argument by
+$`-n \cdot c`. -/
 theorem _root_.Polynomial.pow_mul_smeval_eq_smeval_mul_pow
     {R : Type v} [Semiring R] [Module R A]
     [IsScalarTower R A A]
@@ -112,8 +115,8 @@ theorem _root_.Polynomial.pow_mul_smeval_eq_smeval_mul_pow
 
 attribute [local instance] BinomialRing.toHasUniqueDiv
 
-/-- A generalized binomial coefficient in `a` can be moved to the right across `x ^ n` by
-shifting its argument by `n • c`. -/
+/-- A generalized binomial coefficient in {lean}`a` can be moved to the right across $`x^n` by
+shifting its argument by $`n \cdot c`. -/
 theorem ringChoose_mul_pow [BinomialRing A] (m : ℕ) {a x c : A}
     (h : a * x = x * (a + c)) (hc : Commute c x) (n : ℕ) :
     Ring.choose a m * x ^ n = x ^ n * Ring.choose (a + n • c) m := by
@@ -124,8 +127,8 @@ theorem ringChoose_mul_pow [BinomialRing A] (m : ℕ) {a x c : A}
     ← Ring.descPochhammer_eq_factorial_smul_choose]
   exact Polynomial.smeval_mul_pow_eq_pow_mul_smeval (descPochhammer ℤ m) h hc n
 
-/-- A generalized binomial coefficient in `a` can be moved to the left across `x ^ n` by
-shifting its argument by `-n • c`. -/
+/-- A generalized binomial coefficient in {lean}`a` can be moved to the left across $`x^n` by
+shifting its argument by $`-n \cdot c`. -/
 theorem pow_mul_ringChoose [BinomialRing A] (m : ℕ) {a x c : A}
     (h : a * x = x * (a + c)) (hc : Commute c x) (n : ℕ) :
     x ^ n * Ring.choose a m = Ring.choose (a - n • c) m * x ^ n := by

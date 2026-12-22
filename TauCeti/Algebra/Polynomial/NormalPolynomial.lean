@@ -15,36 +15,41 @@ import TauCeti.Algebra.Polynomial.Coeff.Basic
 import TauCeti.Algebra.Polynomial.Coeff.SignVariations
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
 import TauCeti.LinearAlgebra.Matrix.Minor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal polynomials over ordered rings
 
-A polynomial over an ordered semiring is *normal* (`Polynomial.IsNormal`, Basu–Pollack–Roy, p. 47)
-if its leading coefficient is positive, its coefficients `aᵢ` are nonnegative and log-concave,
-`aₖ aₖ₊₂ ≤ aₖ₊₁²`, and no zero coefficient lies between two nonzero ones. Over a linearly ordered
-commutative semiring this is equivalent (`Polynomial.isNormal_iff_mul_le`) to the conditions that
-`p ≠ 0`, the coefficients are nonnegative and `aᵢ aⱼ₊₁ ≤ aᵢ₊₁ aⱼ` for all `i ≤ j`. The nonzero
-coefficients of a normal polynomial are exactly those between its trailing degree and its degree
-(`Polynomial.IsNormal.coeff_pos_iff`).
+A polynomial over an ordered semiring is _normal_ ({forward}`Polynomial.IsNormal`, Basu–Pollack–Roy,
+p. 47) if its leading coefficient is positive, its coefficients $`a_i` are nonnegative and
+log-concave, $`a_k a_{k+2} \le a_{k+1}^2`, and no zero coefficient lies between two nonzero ones.
+Over a linearly ordered commutative semiring this is equivalent
+({forward}`Polynomial.isNormal_iff_mul_le`) to the conditions that $`p \ne 0`, the coefficients are
+nonnegative and $`a_i a_{j+1} \le a_{i+1} a_j` for all $`i \le j`. The nonzero coefficients of a
+normal polynomial are exactly those between its trailing degree and its degree
+({forward}`Polynomial.IsNormal.coeff_pos_iff`).
 
-Products of normal polynomials are normal (`Polynomial.IsNormal.mul`, Lemma 2.43).
-The linear and quadratic factors `X - r` for `r ≤ 0` and `X² - 2s X + (s² + t²)` for
-`s ≤ 0`, `t² ≤ 3 s²` are normal (`Polynomial.isNormal_X_sub_C` and
-`Polynomial.isNormal_X_sq_sub_C_mul_X_add_C`, Lemmas 2.41 and 2.42). More precisely, `X + c` is
-normal exactly when `c ≥ 0`, and the monic quadratic `X² + bX + c` exactly when `b ≥ 0` and
-`0 ≤ c ≤ b²` (`Polynomial.isNormal_X_add_C_iff`, `Polynomial.isNormal_X_sq_add_C_mul_X_add_C_iff`);
-powers and finite products of normal polynomials are normal (`Polynomial.IsNormal.pow`,
-`Polynomial.IsNormal.multiset_prod`, `Polynomial.IsNormal.prod`). For normal `A` and `x > 0`,
-`(X - x) A` has exactly one sign variation (`Polynomial.IsNormal.signVariations_X_sub_C_mul`,
-Proposition 2.44). These facts support sign-variation criteria obtained by factoring polynomials
-over real closed fields.
+Products of normal polynomials are normal ({forward}`Polynomial.IsNormal.mul`, Lemma 2.43). The
+linear and quadratic factors $`X - r` for $`r \le 0` and $`X^2 - 2s X + (s^2 + t^2)` for $`s \le 0`,
+$`t^2 \le 3 s^2` are normal ({forward}`Polynomial.isNormal_X_sub_C` and
+{forward}`Polynomial.isNormal_X_sq_sub_C_mul_X_add_C`, Lemmas 2.41 and 2.42). More precisely,
+$`X + c` is normal exactly when $`c \ge 0`, and the monic quadratic $`X^2 + bX + c` exactly when
+$`b \ge 0` and $`0 \le c \le b^2` ({forward}`Polynomial.isNormal_X_add_C_iff`,
+{forward}`Polynomial.isNormal_X_sq_add_C_mul_X_add_C_iff`); powers and finite products of normal
+polynomials are normal ({forward}`Polynomial.IsNormal.pow`,
+{forward}`Polynomial.IsNormal.multiset_prod`, {forward}`Polynomial.IsNormal.prod`). For normal $`A`
+and $`x > 0`, $`(X - x) A` has exactly one sign variation
+({forward}`Polynomial.IsNormal.signVariations_X_sub_C_mul`, Proposition 2.44). These facts support
+sign-variation criteria obtained by factoring polynomials over real closed fields.
 
-The file is adapted from B. Braams, `lean-POLY`, <https://github.com/bjbraams/lean-POLY>, file
-`POLY/RealRoots/Normal.lean`.
+The file is adapted from B. Braams, lean-POLY, {url}`https://github.com/bjbraams/lean-POLY`, file
+POLY/RealRoots/Normal.lean.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer,
   2006, Lemmas 2.41–2.43 and Proposition 2.44, pp. 47–49.
 -/
 
@@ -56,8 +61,9 @@ section PartialOrder
 
 variable {R : Type*} [Semiring R] [PartialOrder R]
 
-/-- A *normal* polynomial (Basu–Pollack–Roy, p. 47): positive leading coefficient, nonnegative
-coefficients `aᵢ` with `aₖ aₖ₊₂ ≤ aₖ₊₁²`, and no zero coefficient between two nonzero ones. -/
+/-- A _normal_ polynomial (Basu–Pollack–Roy, p. 47): positive leading coefficient, nonnegative
+coefficients $`a_i` with $`a_k a_{k+2} \le a_{k+1}^2`, and no zero coefficient between two nonzero
+ones. -/
 def IsNormal (p : R[X]) : Prop :=
   0 < p.leadingCoeff ∧ (∀ i, 0 ≤ p.coeff i) ∧
     (∀ k, p.coeff k * p.coeff (k + 2) ≤ p.coeff (k + 1) ^ 2) ∧
@@ -108,7 +114,7 @@ theorem IsNormal.coeff_pos_iff {p : R[X]} (hp : IsNormal p) {n : ℕ} :
 @[simp]
 theorem not_isNormal_zero : ¬ IsNormal (0 : R[X]) := fun h => h.ne_zero rfl
 
-/-- `1` is normal. -/
+/-- $`1` is normal. -/
 @[simp]
 theorem isNormal_one [ZeroLEOneClass R] [Nontrivial R] : IsNormal (1 : R[X]) := by
   refine ⟨by simp, fun i ↦ ?_, fun k ↦ ?_, fun i j h hij hjh _ hh ↦ ?_⟩
@@ -134,8 +140,9 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- **Normality by the inequalities `aᵢ aⱼ₊₁ ≤ aᵢ₊₁ aⱼ`**: `p` is normal exactly when `p ≠ 0`, its
-coefficients are nonnegative, and `aᵢ aⱼ₊₁ ≤ aᵢ₊₁ aⱼ` for all `i ≤ j`. -/
+/-- *Normality by the inequalities $`a_i a_{j+1} \le a_{i+1} a_j`*: {lean}`p` is normal exactly when
+$`p \ne 0`, its coefficients are nonnegative, and $`a_i a_{j+1} \le a_{i+1} a_j` for all $`i \le j`.
+-/
 theorem isNormal_iff_mul_le [LinearOrder R] [IsStrictOrderedRing R] {p : R[X]} :
     IsNormal p ↔ p ≠ 0 ∧ (∀ i, 0 ≤ p.coeff i) ∧
       ∀ i j, i ≤ j → p.coeff i * p.coeff (j + 1) ≤ p.coeff (i + 1) * p.coeff j := by
@@ -187,14 +194,15 @@ theorem isNormal_iff_mul_le [LinearOrder R] [IsStrictOrderedRing R] {p : R[X]} :
       have := ih (i + 1) (step i (by omega) hi) (by omega) (by omega)
       rwa [add_right_comm i 1 d] at this
 
-/-- The coefficients of a normal polynomial satisfy `aᵢ aⱼ₊₁ ≤ aᵢ₊₁ aⱼ` for `i ≤ j`. -/
+/-- The coefficients of a normal polynomial satisfy $`a_i a_{j+1} \le a_{i+1} a_j` for $`i \le j`.
+-/
 theorem IsNormal.coeff_mul_coeff_succ_le [LinearOrder R] [IsStrictOrderedRing R] {p : R[X]}
     (hp : IsNormal p) {i j : ℕ} (hij : i ≤ j) :
     p.coeff i * p.coeff (j + 1) ≤ p.coeff (i + 1) * p.coeff j :=
   (isNormal_iff_mul_le.1 hp).2.2 i j hij
 
-/-- The inequality `aᵢ aⱼ₊₁ ≤ aᵢ₊₁ aⱼ` for `i ≤ j`, for the coefficients of a normal polynomial
-extended by zero to negative exponents. -/
+/-- The inequality $`a_i a_{j+1} \le a_{i+1} a_j` for $`i \le j`, for the coefficients of a normal
+polynomial extended by zero to negative exponents. -/
 private theorem IsNormal.coeff_toLaurent_mul_succ_le [LinearOrder R] [IsStrictOrderedRing R]
     {p : R[X]} (hp : IsNormal p) {i j : ℤ} (hij : i ≤ j) :
     p.toLaurent.coeff i * p.toLaurent.coeff (j + 1) ≤
@@ -207,8 +215,9 @@ private theorem IsNormal.coeff_toLaurent_mul_succ_le [LinearOrder R] [IsStrictOr
     simp only [← Nat.cast_succ, LaurentPolynomial.coeff_toLaurent_natCast]
     exact hp.coeff_mul_coeff_succ_le (by exact_mod_cast hij)
 
-/-- For the coefficients `aₙ` of a normal polynomial, extended by zero to negative exponents,
-`a_α a_δ ≤ a_β a_γ` whenever `α ≤ β, γ` and `α + δ = β + γ`. -/
+/-- For the coefficients $`a_n` of a normal polynomial, extended by zero to negative exponents,
+$`a_{\alpha} a_{\delta} \le a_{\beta} a_{\gamma}` whenever $`\alpha \le \beta, \gamma` and
+$`\alpha + \delta = \beta + \gamma`. -/
 private theorem IsNormal.coeff_toLaurent_mul_le [LinearOrder R] [IsStrictOrderedRing R]
     {p : R[X]} (hp : IsNormal p) :
     ∀ (n : ℕ) {α β γ δ : ℤ}, β - α = n → α ≤ γ → α + δ = β + γ →
@@ -238,7 +247,7 @@ section Witnesses
 
 variable {R : Type*} [Semiring R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The linear polynomial `X + c` is normal exactly when `c ≥ 0`. -/
+/-- The linear polynomial $`X + c` is normal exactly when $`c \ge 0`. -/
 @[simp]
 theorem isNormal_X_add_C_iff {c : R} : IsNormal (X + C c) ↔ 0 ≤ c := by
   refine ⟨fun h ↦ by simpa using h.coeff_nonneg 0, fun hc ↦ ⟨by simp, fun k ↦ ?_, fun k ↦ ?_,
@@ -251,13 +260,13 @@ theorem isNormal_X_add_C_iff {c : R} : IsNormal (X + C c) ↔ 0 ≤ c := by
     omega
 
 variable (R) in
-/-- The polynomial `X` is normal. -/
+/-- The polynomial {name}`X` is normal. -/
 @[simp]
 theorem isNormal_X : IsNormal (X : R[X]) := by
   simpa using (isNormal_X_add_C_iff (c := (0 : R))).2 le_rfl
 
-/-- The monic quadratic polynomial `X² + bX + c` is normal exactly when `b ≥ 0` and
-`0 ≤ c ≤ b²`. -/
+/-- The monic quadratic polynomial $`X^2 + bX + c` is normal exactly when $`b \ge 0` and
+$`0 \le c \le b^2`. -/
 @[simp]
 theorem isNormal_X_sq_add_C_mul_X_add_C_iff {b c : R} :
     IsNormal (X ^ 2 + C b * X + C c) ↔ 0 ≤ b ∧ 0 ≤ c ∧ c ≤ b ^ 2 := by
@@ -295,7 +304,7 @@ section Factors
 
 variable {R : Type*} [Ring R] [Nontrivial R]
 
-/-- `X - r` is normal for `r ≤ 0` (Basu–Pollack–Roy, Lemma 2.41, p. 48). -/
+/-- $`X - r` is normal for $`r \le 0` (Basu–Pollack–Roy, Lemma 2.41, p. 48). -/
 theorem isNormal_X_sub_C [PartialOrder R] [IsOrderedRing R] {r : R} (hr : r ≤ 0) :
     IsNormal (X - C r) := by
   have hc (i : ℕ) (hi : 2 ≤ i) : (X - C r : R[X]).coeff i = 0 :=
@@ -311,8 +320,8 @@ theorem isNormal_X_sub_C [PartialOrder R] [IsOrderedRing R] {r : R} (hr : r ≤ 
     | 0 => rw [zero_add, h1, one_pow]; exact zero_le_one
     | k + 1 => rw [hc _ (by omega), zero_pow two_ne_zero]
 
-/-- A quadratic `X² - 2s X + (s² + t²)` with `s ≤ 0` and `t² ≤ 3 s²`, that is, with roots
-`s ± t i` in the sector `B`, is normal (Basu–Pollack–Roy, Lemma 2.42, p. 48). -/
+/-- A quadratic $`X^2 - 2s X + (s^2 + t^2)` with $`s \le 0` and $`t^2 \le 3 s^2`, that is, with
+roots $`s \pm t i` in the sector $`B`, is normal (Basu–Pollack–Roy, Lemma 2.42, p. 48). -/
 theorem isNormal_X_sq_sub_C_mul_X_add_C [LinearOrder R] [IsOrderedRing R] {s t : R} (hs : s ≤ 0)
     (ht : t ^ 2 ≤ 3 * s ^ 2) :
     IsNormal (X ^ 2 - C (2 * s) * X + C (s ^ 2 + t ^ 2) : R[X]) := by
@@ -351,9 +360,9 @@ section LinearOrder
 
 variable {R : Type*} [CommRing R] [LinearOrder R]
 
-/-- The inequality `cᵢ cⱼ₊₁ ≤ cᵢ₊₁ cⱼ` for `i ≤ j`, for the coefficients of a product of normal
-polynomials. It is a `2 × 2` minor of the product of the matrices `p_{r-u}` and `q_{u-t}`, whose
-minors on increasing pairs `u < w` are nonnegative. -/
+/-- The inequality $`c_i c_{j+1} \le c_{i+1} c_j` for $`i \le j`, for the coefficients of a product
+of normal polynomials. It is a $`2 \times 2` minor of the product of the matrices $`p_{r-u}` and
+$`q_{u-t}`, whose minors on increasing pairs $`u < w` are nonnegative. -/
 private theorem IsNormal.coeff_mul_mul_coeff_succ_le [IsStrictOrderedRing R] {p q : R[X]}
     (hp : IsNormal p) (hq : IsNormal q) {i j : ℕ} (hij : i ≤ j) :
     (p * q).coeff i * (p * q).coeff (j + 1) ≤ (p * q).coeff (i + 1) * (p * q).coeff j := by
@@ -385,7 +394,7 @@ private theorem IsNormal.coeff_mul_mul_coeff_succ_le [IsStrictOrderedRing R] {p 
   simpa only [← LaurentPolynomial.coeff_toLaurent_natCast, Nat.cast_succ, sub_zero,
     add_sub_cancel_right] using key
 
-/-- If `A` is normal, then `(X - y) A` has at most one sign variation. -/
+/-- If {lean}`A` is normal, then $`(X - y) A` has at most one sign variation. -/
 private theorem IsNormal.signVariations_X_sub_C_mul_le_one [IsStrictOrderedRing R] {A : R[X]}
     (hA : IsNormal A) (y : R) : ((X - C y) * A).signVariations ≤ 1 := by
   refine signVariations_le_one_of_coeff_pos_imp_nonneg fun k m hkm hk => ?_
@@ -401,7 +410,7 @@ private theorem IsNormal.signVariations_X_sub_C_mul_le_one [IsStrictOrderedRing 
   have h5 : 0 < A.toLaurent.coeff ((k : ℤ) - 1) := by nlinarith
   nlinarith
 
-/-- **The product of normal polynomials is normal** (Basu–Pollack–Roy, Lemma 2.43, p. 48). -/
+/-- *The product of normal polynomials is normal* (Basu–Pollack–Roy, Lemma 2.43, p. 48). -/
 theorem IsNormal.mul [IsStrictOrderedRing R] {p q : R[X]} (hp : IsNormal p) (hq : IsNormal q) :
     IsNormal (p * q) :=
   isNormal_iff_mul_le.2 ⟨mul_ne_zero hp.ne_zero hq.ne_zero,
@@ -431,8 +440,8 @@ theorem IsNormal.signVariations_eq_zero {R : Type*} [Semiring R] [LinearOrder R]
     p.signVariations = 0 :=
   signVariations_eq_zero_of_forall_coeff_nonneg hp.coeff_nonneg
 
-/-- **One sign variation.** If `A` is normal and `x > 0`, then `(X - x) A` has exactly one sign
-variation (Basu–Pollack–Roy, Proposition 2.44, p. 49). -/
+/-- *One sign variation.* If {lean}`A` is normal and $`x > 0`, then $`(X - x) A` has exactly one
+sign variation (Basu–Pollack–Roy, Proposition 2.44, p. 49). -/
 theorem IsNormal.signVariations_X_sub_C_mul [IsStrictOrderedRing R] {A : R[X]} (hA : IsNormal A)
     {x : R} (hx : 0 < x) : ((X - C x) * A).signVariations = 1 := by
   have hge := succ_signVariations_le_X_sub_C_mul hx hA.ne_zero

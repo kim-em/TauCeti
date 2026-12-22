@@ -8,31 +8,36 @@ module
 public import TauCeti.Algebra.Polynomial.Coeff.SignVariations
 public import TauCeti.Algebra.Polynomial.RuleOfSigns.Parity
 public import TauCeti.Algebra.Polynomial.RealClosed.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Descartes' rule of signs over a real closed field
 
-Over a real closed field `R`, Descartes' rule of signs is exact up to an even number: the number
-`Polynomial.signVariations f` of sign variations in the coefficients of `f` is the number of
-positive roots of `f`, counted with multiplicity, plus a nonnegative even number
-(`Polynomial.exists_signVariations_eq_countP_pos_add_two_mul`). Mathlib's
-`Polynomial.roots_countP_pos_le_signVariations` gives the inequality over every ordered ring;
+Over a real closed field $`R`, Descartes' rule of signs is exact up to an even number: the number
+`Polynomial.signVariations f` of sign variations in the coefficients of $`f` is the number of
+positive roots of $`f`, counted with multiplicity, plus a nonnegative even number
+({forward}`Polynomial.exists_signVariations_eq_countP_pos_add_two_mul`). Mathlib's
+{name}`Polynomial.roots_countP_pos_le_signVariations` gives the inequality over every ordered ring;
 over a real closed field the difference is even because both numbers have the parity read off
 the signs of the lowest nonzero and the leading coefficient
-(`Polynomial.even_countP_pos_roots_iff`).
+({forward}`Polynomial.even_countP_pos_roots_iff`).
 
-The parity of the positive roots comes from splitting off the linear factors: `f` is the product
-of the `X - a` over its roots `a` with a polynomial `q` without roots, which over a real closed
-field has the sign of its leading coefficient everywhere, in particular at `0`. So
-`sign (trailingCoeff f) * sign (leadingCoeff f) = (-1) ^ m`, with `m` the number of positive
-roots (`Polynomial.sign_trailingCoeff_mul_sign_leadingCoeff`).
+The parity of the positive roots comes from splitting off the linear factors: $`f` is the product of
+the $`X - a` over its roots $`a` with a polynomial $`q` without roots, which over a real closed
+field has the sign of its leading coefficient everywhere, in particular at $`0`. So
+$`\operatorname{sign}(\operatorname{trailingCoeff}(f)) \cdot \operatorname{sign}(\operatorname{leadingCoeff}(f)) = (-1)^m`,
+with $`m` the number of positive roots
+({forward}`Polynomial.sign_trailingCoeff_mul_sign_leadingCoeff`).
 
-Over `ℚ` the parity fails: `X ^ 2 - 2` has one sign variation and no positive rational root.
+Over $`\mathbb{Q}` the parity fails: $`X^2 - 2` has one sign variation and no positive rational
+root.
 
 ## References
 
-* S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Theorem 2.33.
-* M. Mignotte, *Mathematics for Computer Algebra*, Theorem 5.5.
+* M. Mignotte, _Mathematics for Computer Algebra_, Theorem 5.5.
 -/
 
 public section
@@ -41,8 +46,8 @@ namespace Polynomial
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
 
-/-- Over a real closed field, the lowest nonzero and the leading coefficient of `f ≠ 0` have
-signs whose product is `(-1) ^ m`, with `m` the number of positive roots of `f`, counted with
+/-- Over a real closed field, the lowest nonzero and the leading coefficient of $`f \ne 0` have
+signs whose product is $`(-1)^m`, with $`m` the number of positive roots of {lean}`f`, counted with
 multiplicity. -/
 theorem sign_trailingCoeff_mul_sign_leadingCoeff {f : R[X]} (hf : f ≠ 0) :
     SignType.sign f.trailingCoeff * SignType.sign f.leadingCoeff =
@@ -66,9 +71,9 @@ theorem sign_trailingCoeff_mul_sign_leadingCoeff {f : R[X]} (hf : f ≠ 0) :
   generalize SignType.sign q.leadingCoeff = s at hlc ⊢
   cases s <;> simp_all
 
-/-- Over a real closed field, the number of positive roots of `f ≠ 0`, counted with multiplicity,
-is even exactly when the lowest nonzero coefficient and the leading coefficient of `f` have the
-same sign. -/
+/-- Over a real closed field, the number of positive roots of $`f \ne 0`, counted with multiplicity,
+is even exactly when the lowest nonzero coefficient and the leading coefficient of {lean}`f` have
+the same sign. -/
 theorem even_countP_pos_roots_iff {f : R[X]} (hf : f ≠ 0) :
     Even (f.roots.countP (0 < ·)) ↔
       SignType.sign f.trailingCoeff = SignType.sign f.leadingCoeff := by
@@ -80,9 +85,9 @@ theorem even_countP_pos_roots_iff {f : R[X]} (hf : f ≠ 0) :
   generalize SignType.sign f.leadingCoeff = t at hl ⊢
   cases s <;> cases t <;> simp_all
 
-/-- **Descartes' rule of signs.** Over a real closed field, the number of sign variations in the
-coefficients of `f` is the number of positive roots of `f`, counted with multiplicity, plus a
-nonnegative even number. -/
+/-- *Descartes' rule of signs.* Over a real closed field, the number of sign variations in the
+coefficients of {lean}`f` is the number of positive roots of {lean}`f`, counted with multiplicity,
+plus a nonnegative even number. -/
 theorem exists_signVariations_eq_countP_pos_add_two_mul (f : R[X]) :
     ∃ k : ℕ, f.signVariations = f.roots.countP (0 < ·) + 2 * k := by
   rcases eq_or_ne f 0 with rfl | hf

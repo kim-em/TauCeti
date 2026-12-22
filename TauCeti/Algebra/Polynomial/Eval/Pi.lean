@@ -6,14 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial evaluation over products
 
-Polynomial evaluation commutes with projection to each coordinate of a product of
-semirings. This lets coordinatewise arguments use `Polynomial.eval_map_apply`
-without folding function application back into a ring homomorphism. For a finite product,
-`piEquiv_apply` and `coeff_piEquiv_symm` describe the polynomial/Pi equivalence in both directions.
+Polynomial evaluation commutes with projection to each coordinate of a product of semirings. This
+lets coordinatewise arguments use {name}`Polynomial.eval_map_apply` without folding function
+application back into a ring homomorphism. For a finite product,
+{forward (full := Polynomial.piEquiv_apply)}`piEquiv_apply` and
+{forward (full := Polynomial.coeff_piEquiv_symm)}`coeff_piEquiv_symm` describe the polynomial/Pi
+equivalence in both directions.
 -/
 
 public section

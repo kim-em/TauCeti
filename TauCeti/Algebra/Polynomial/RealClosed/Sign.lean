@@ -10,25 +10,28 @@ public import TauCeti.Algebra.Polynomial.Eval.OneSided
 import TauCeti.Algebra.Polynomial.Eval.Infinity
 public import Mathlib.Basic.Sign.Basic
 import TauCeti.Data.Finset.Jumps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Polynomial signs between roots in a real closed field
 
 Signs are constant on root-free intervals, so a polynomial without roots has the sign of its
-leading coefficient everywhere. A polynomial without roots in `Set.Ici b` has at `b` the sign
-of its leading coefficient, and one without roots in `Set.Iic b` has at `b` the sign of
-`leadingCoeff * (-1) ^ natDegree`. Up to the next root on either side of a point,
-a polynomial has the algebraic one-sided signs `derivSignLeft` and `derivSignRight` of that point.
+leading coefficient everywhere. A polynomial without roots in $`[b, \infty)` has at $`b` the sign
+of its leading coefficient, and one without roots in $`(-\infty, b]` has at $`b` the sign of
+{name (full := Polynomial.leadingCoeff)}`leadingCoeff` times $`(-1)` to the power {name (full := Polynomial.natDegree)}`natDegree`. Up to the next root on either side of a point,
+a polynomial has the algebraic one-sided signs {name (full := Polynomial.derivSignLeft)}`derivSignLeft` and {name (full := Polynomial.derivSignRight)}`derivSignRight` of that point.
 Consequently a polynomial changes sign across an isolated root exactly when the root has odd
 multiplicity, and at a simple root the signs on either side are determined by the sign of the
 derivative. Between two nonroots, the change of sign is the sum of the jumps
-`derivSignRight - derivSignLeft` of the one-sided signs at the roots in between. A polynomial has
+{name (full := Polynomial.derivSignRight)}`derivSignRight` minus {name (full := Polynomial.derivSignLeft)}`derivSignLeft` of the one-sided signs at the roots in between. A polynomial has
 constant sign on any set that none of its roots of odd multiplicity separates
-(`Polynomial.forall_eval_nonneg_or_forall_eval_nonpos_of_forall_odd_rootMultiplicity`).
+({forward}`Polynomial.forall_eval_nonneg_or_forall_eval_nonpos_of_forall_odd_rootMultiplicity`).
 
 ## References
 
 S. Basu, R. Pollack, and M.-F. Roy,
-*Algorithms in Real Algebraic Geometry*, second edition, Chapter 2.
+_Algorithms in Real Algebraic Geometry_, second edition, Chapter 2.
 -/
 
 public section
@@ -53,7 +56,8 @@ theorem sign_eval_eq_of_forall_mem_uIcc (p : R[X]) {a b : R}
   · exact p.sign_eval_const hab fun x hx => hz x (Set.Icc_subset_uIcc hx)
   · exact (p.sign_eval_const hba fun x hx => hz x (Set.Icc_subset_uIcc' hx)).symm
 
-/-- Up to its next root to the right of `r`, a polynomial has its right-hand sign at `r`. -/
+/-- Up to its next root to the right of {lean}`r`, a polynomial has its right-hand sign at
+{lean}`r`. -/
 theorem sign_eval_eq_derivSignRight (p : R[X]) {r b : R} (hrb : r < b)
     (hz : ∀ x ∈ Set.Ioc r b, p.eval x ≠ 0) :
     SignType.sign (p.eval b) = p.derivSignRight r := by
@@ -63,7 +67,8 @@ theorem sign_eval_eq_derivSignRight (p : R[X]) {r b : R} (hrb : r < b)
   exact (p.sign_eval_const (hy.trans_le (min_le_right _ _)).le
     fun x hx => hz x ⟨hry.trans_le hx.1, hx.2⟩).symm
 
-/-- Up to its next root to the left of `r`, a polynomial has its left-hand sign at `r`. -/
+/-- Up to its next root to the left of {lean}`r`, a polynomial has its left-hand sign at {lean}`r`.
+-/
 theorem sign_eval_eq_derivSignLeft (p : R[X]) {a r : R} (har : a < r)
     (hz : ∀ x ∈ Set.Ico a r, p.eval x ≠ 0) :
     SignType.sign (p.eval a) = p.derivSignLeft r := by
@@ -73,7 +78,8 @@ theorem sign_eval_eq_derivSignLeft (p : R[X]) {a r : R} (har : a < r)
   exact p.sign_eval_const ((le_max_right _ _).trans_lt hx).le
     fun y hy => hz y ⟨hy.1, hy.2.trans_lt hxr⟩
 
-/-- A polynomial without roots in `Set.Ici b` has at `b` the sign of its leading coefficient. -/
+/-- A polynomial without roots in {lean}`Set.Ici b` has at {lean}`b` the sign of its leading
+coefficient. -/
 theorem sign_eval_eq_sign_leadingCoeff_of_forall_mem_Ici (p : R[X]) {b : R}
     (hp : ∀ x ∈ Set.Ici b, p.eval x ≠ 0) :
     SignType.sign (p.eval b) = SignType.sign p.leadingCoeff := by
@@ -88,8 +94,8 @@ theorem sign_eval_eq_sign_leadingCoeff_of_forall_eval_ne_zero (p : R[X])
     SignType.sign (p.eval x) = SignType.sign p.leadingCoeff :=
   p.sign_eval_eq_sign_leadingCoeff_of_forall_mem_Ici fun y _ => hp y
 
-/-- A polynomial without roots in `Set.Iic b` has at `b` the sign of
-`p.leadingCoeff * (-1) ^ p.natDegree`. -/
+/-- A polynomial without roots in {lean}`Set.Iic b` has at {lean}`b` the sign of
+{lean}`p.leadingCoeff * (-1) ^ p.natDegree`. -/
 theorem sign_eval_eq_sign_leadingCoeff_mul_of_forall_mem_Iic (p : R[X]) {b : R}
     (hp : ∀ x ∈ Set.Iic b, p.eval x ≠ 0) :
     SignType.sign (p.eval b) = SignType.sign (p.leadingCoeff * (-1) ^ p.natDegree) := by
@@ -98,8 +104,8 @@ theorem sign_eval_eq_sign_leadingCoeff_mul_of_forall_mem_Iic (p : R[X]) {b : R}
       fun x hx => hp x (Set.mem_Iic.mpr hx.2),
     hB _ ((sub_one_lt _).trans_le (min_le_right b B))]
 
-/-- If a polynomial has no zeros in `[a, b]` except possibly at an interior point `r`, its
-endpoint signs are its one-sided signs at `r`. Multiple roots and nonroots are allowed. -/
+/-- If a polynomial has no zeros in $`[a, b]` except possibly at an interior point {lean}`r`, its
+endpoint signs are its one-sided signs at {lean}`r`. Multiple roots and nonroots are allowed. -/
 theorem signs_at_isolated_point (p : R[X]) {a r b : R} (har : a < r) (hrb : r < b)
     (hz : ∀ x ∈ Set.Icc a b, x ≠ r → p.eval x ≠ 0) :
     SignType.sign (p.eval a) = p.derivSignLeft r ∧
@@ -107,7 +113,7 @@ theorem signs_at_isolated_point (p : R[X]) {a r b : R} (har : a < r) (hrb : r < 
   ⟨p.sign_eval_eq_derivSignLeft har fun x hx => hz x ⟨hx.1, hx.2.le.trans hrb.le⟩ hx.2.ne,
     p.sign_eval_eq_derivSignRight hrb fun x hx => hz x ⟨har.le.trans hx.1.le, hx.2⟩ hx.1.ne'⟩
 
-/-- A polynomial keeps its sign across an isolated point of `[a, b]` exactly when its root
+/-- A polynomial keeps its sign across an isolated point of $`[a, b]` exactly when its root
 multiplicity there is even. This includes a nonroot, of multiplicity zero. -/
 theorem sign_eval_eq_sign_eval_iff_even_rootMultiplicity (p : R[X]) {a r b : R} (har : a < r)
     (hrb : r < b) (hz : ∀ x ∈ Set.Icc a b, x ≠ r → p.eval x ≠ 0) :
@@ -115,7 +121,7 @@ theorem sign_eval_eq_sign_eval_iff_even_rootMultiplicity (p : R[X]) {a r b : R} 
   obtain ⟨ha, hb⟩ := p.signs_at_isolated_point har hrb hz
   simp [ha, hb]
 
-/-- A polynomial changes sign across an isolated root in `[a, b]` exactly when the root has odd
+/-- A polynomial changes sign across an isolated root in $`[a, b]` exactly when the root has odd
 multiplicity. -/
 theorem sign_eval_eq_neg_sign_eval_iff_odd_rootMultiplicity (p : R[X]) {a r b : R} (har : a < r)
     (hrb : r < b) (hz : ∀ x ∈ Set.Icc a b, x ≠ r → p.eval x ≠ 0) :
@@ -174,13 +180,13 @@ theorem sign_eval_sub_sign_eval_eq_sum (p : R[X]) {a b : R} (hab : a < b) (ha : 
   ring
 
 
-/-- A polynomial has constant sign on a set `S` if each of its roots of odd multiplicity lies on
-one side of `S`: below every point of `S` or above every point of `S`. For `S = Set.univ` this
-says that a polynomial whose roots all have even multiplicity does not change sign, and for
-`S = Set.Icc a b` that the roots of odd multiplicity lie outside `Set.Ioo a b`.
+/-- A polynomial has constant sign on a set {lean}`S` if each of its roots of odd multiplicity lies
+on one side of {lean}`S`: below every point of {lean}`S` or above every point of {lean}`S`. For
+{lean}`S = Set.univ` this says that a polynomial whose roots all have even multiplicity does not
+change sign, and for $`S = [a, b]` that the roots of odd multiplicity lie outside {lean}`Set.Ioo a b`.
 
-Generalizes `eval_nonneg_or_nonpos` from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/OrthogonalPolynomials/General.lean`. -/
+Generalizes the source's lemma that a polynomial without roots of odd multiplicity has constant sign from B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), file [DLMF/OrthogonalPolynomials/General.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/OrthogonalPolynomials/General.lean). -/
 theorem forall_eval_nonneg_or_forall_eval_nonpos_of_forall_odd_rootMultiplicity
     {p : R[X]} {S : Set R}
     (hodd : ∀ r, Odd (p.rootMultiplicity r) → (∀ t ∈ S, r ≤ t) ∨ ∀ t ∈ S, t ≤ r) :

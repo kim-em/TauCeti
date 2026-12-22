@@ -7,32 +7,39 @@ module
 
 public import TauCeti.Algebra.Polynomial.Homogenize.Substitution
 import Mathlib.Algebra.Polynomial.FieldDivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of a homogeneous substitution
 
-For a matrix `M` with rows `(α, β)` and `(γ, δ)`, `Polynomial.homogSubst p n M` is the polynomial
-`(γ X + δ) ^ n p((α X + β)/(γ X + δ))`, the transform of `p` by the Möbius map
-`y ↦ (α y + β)/(γ y + δ)`. This file factors it when `p` splits, and reads off its roots:
+For a matrix $`M` with rows $`(\alpha, \beta)` and $`(\gamma, \delta)`,
+{name}`Polynomial.homogSubst` applied to $`p`, $`n` and $`M` is the polynomial
+$`(\gamma X + \delta)^n p((\alpha X + \beta)/(\gamma X + \delta))`, the transform of $`p` by the
+Möbius map $`y \mapsto (\alpha y + \beta)/(\gamma y + \delta)`. This file factors it when $`p`
+splits, and reads off its roots:
 
-* `Polynomial.homogSubst_eq_C_mul_pow_mul_prod`: if `p = c ∏ (X - x)` over a domain and
-  `natDegree p ≤ n`, the substitution is `c (γ X + δ) ^ (n - natDegree p)` times the product of
-  the affine forms `(α - x γ) X + (β - x δ)`, the substitutions of the factors `X - x`;
-* `Polynomial.roots_homogSubst_natDegree`: if moreover the coefficients are a field and
-  `α ≠ x γ` for every root `x` of `p`, the roots of the substitution in degree `natDegree p` are
-  the images `(x δ - β)/(α - x γ)` of the roots of `p` under the inverse Möbius map, with
-  multiplicity.
+* {forward}`Polynomial.homogSubst_eq_C_mul_pow_mul_prod`: if $`p = c \prod (X - x)` over a domain
+  and $`\operatorname{natDegree}(p) \le n`, the substitution is
+  $`c (\gamma X + \delta)^{n - \operatorname{natDegree}(p)}` times the product of the affine forms
+  $`(\alpha - x \gamma) X + (\beta - x \delta)`, the substitutions of the factors $`X - x`;
+* {forward}`Polynomial.roots_homogSubst_natDegree`: if moreover the coefficients are a field and
+  $`\alpha \ne x \gamma` for every root $`x` of $`p`, the roots of the substitution in degree
+  $`\operatorname{natDegree}(p)` are the images $`(x \delta - \beta)/(\alpha - x \gamma)` of the
+  roots of $`p` under the inverse Möbius map, with multiplicity.
 
-With the matrix `[[b, a], [1, 1]]` the substitution is the transform
-`(1 + y) ^ n p((a + b y)/(1 + y))` whose sign variations bound the roots of `p` between `a` and
-`b` (Basu–Pollack–Roy, Proposition 10.27). `Polynomial.roots_map_homogSubst_natDegree_eq_map_div`
-says that, when `b` is not a root, the roots of this transform in a field `L` over which `p`
-splits are the images of the roots of `p` in `L` under `z ↦ (z - a)/(b - z)`. This is how the
-theorem of three circles locates the roots of the transform.
+With the matrix $`[[b, a], [1, 1]]` the substitution is the transform
+$`(1 + y)^n p((a + b y)/(1 + y))` whose sign variations bound the roots of $`p` between $`a` and
+$`b` (Basu–Pollack–Roy, Proposition 10.27).
+{forward}`Polynomial.roots_map_homogSubst_natDegree_eq_map_div` says that, when $`b` is not a root,
+the roots of this transform in a field $`L` over which $`p` splits are the images of the roots of
+$`p` in $`L` under $`z \mapsto (z - a)/(b - z)`. This is how the theorem of three circles locates
+the roots of the transform.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer,
   2006, Proposition 10.27, p. 361, and the proof of Theorem 10.44, pp. 371–372.
 -/
 
@@ -44,9 +51,10 @@ section CommRing
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- If `p` has as many roots as its degree, `p = c ∏ (X - x)`, then its homogeneous substitution
-along `M` in degree `n ≥ natDegree p` is `c (M₁₀ X + M₁₁) ^ (n - natDegree p)` times the product
-over the roots `x` of `p` of the affine forms `(M₀₀ - x M₁₀) X + (M₀₁ - x M₁₁)`. -/
+/-- If {lean}`p` has as many roots as its degree, $`p = c \prod (X - x)`, then its homogeneous
+substitution along {lean}`M` in degree {lean}`n ≥ natDegree p` is
+$`c (M_{10} X + M_{11})^{n - \operatorname{natDegree}(p)}` times the product over the roots $`x` of
+{lean}`p` of the affine forms $`(M_{00} - x M_{10}) X + (M_{01} - x M_{11})`. -/
 theorem homogSubst_eq_C_mul_pow_mul_prod {p : R[X]} {n : ℕ} (hn : p.natDegree ≤ n)
     (hroots : p.roots.card = p.natDegree) (M : Matrix (Fin 2) (Fin 2) R) :
     p.homogSubst n M = C p.leadingCoeff * (C (M 1 0) * X + C (M 1 1)) ^ (n - p.natDegree) *
@@ -64,10 +72,11 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- **Roots of a homogeneous substitution.** If `p` has as many roots as its degree and
-`M₀₀ ≠ x M₁₀` at every root `x` of `p`, then the roots of the homogeneous substitution of `p`
-along `M` in degree `natDegree p` are the images `(x M₁₁ - M₀₁)/(M₀₀ - x M₁₀)` of the roots `x`
-of `p`, counted with multiplicity. -/
+/-- *Roots of a homogeneous substitution.* If {lean}`p` has as many roots as its degree and
+$`M_{00} \ne x M_{10}` at every root $`x` of {lean}`p`, then the roots of the homogeneous
+substitution of {lean}`p` along {lean}`M` in degree {lean}`natDegree p` are the images
+$`(x M_{11} - M_{01})/(M_{00} - x M_{10})` of the roots $`x` of {lean}`p`, counted with
+multiplicity. -/
 theorem roots_homogSubst_natDegree {p : K[X]} (hroots : p.roots.card = p.natDegree)
     {M : Matrix (Fin 2) (Fin 2) K} (hM : ∀ x ∈ p.roots, M 0 0 - x * M 1 0 ≠ 0) :
     (p.homogSubst p.natDegree M).roots =
@@ -86,10 +95,11 @@ theorem roots_homogSubst_natDegree {p : K[X]} (hroots : p.roots.card = p.natDegr
     rw [h, degree_zero] at h1
     exact WithBot.bot_ne_coe h1
 
-/-- **Roots of the interval transform.** Let `φ : K →+* L` be a homomorphism of fields such that
-`f` has as many roots in `L` as its degree. If `b` is not a root of `f` in `L`, the roots in `L` of
-the transform `(1 + y) ^ n f((a + b y)/(1 + y))`, `n = natDegree f`, are the images of the roots
-of `f` in `L` under the Möbius map `z ↦ (z - a)/(b - z)`, counted with multiplicity. -/
+/-- *Roots of the interval transform.* Let {lean}`φ : K →+* L` be a homomorphism of fields such that
+{lean}`f` has as many roots in {lean}`L` as its degree. If {lean}`b` is not a root of {lean}`f` in
+{lean}`L`, the roots in {lean}`L` of the transform $`(1 + y)^n f((a + b y)/(1 + y))`,
+$`n = \operatorname{natDegree}(f)`, are the images of the roots of {lean}`f` in {lean}`L` under the
+Möbius map $`z \mapsto (z - a)/(b - z)`, counted with multiplicity. -/
 theorem roots_map_homogSubst_natDegree_eq_map_div {L : Type*} [Field L] (φ : K →+* L)
     {f : K[X]} (hroots : (f.map φ).roots.card = f.natDegree) {a b : K}
     (hb : φ b ∉ (f.map φ).roots) :

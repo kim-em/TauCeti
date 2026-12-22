@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
+set_option doc.verso true
+
 /-! # Odd-degree irreducible factors
 
 An odd-degree polynomial has an irreducible factor of odd degree over any

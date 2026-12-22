@@ -23,16 +23,18 @@ and {name}`none` otherwise. For a rational interval this is an exact, finite tes
 
 ## Main definitions
 
-* `NonemptyInterval.uniqueInteger I`: the unique integer in the interval $`I`, if there is exactly
-  one.
+* {forward_lean (ns := NonemptyInterval)}`NonemptyInterval.uniqueInteger I`: the unique integer in
+  the interval $`I`, if there is exactly one.
 
 ## Main results
 
 * {forward}`NonemptyInterval.uniqueInteger_def`: the definition, restated.
-* {forward}`NonemptyInterval.uniqueInteger_eq_some_iff`: `I.uniqueInteger = some z` exactly when
+* {forward}`NonemptyInterval.uniqueInteger_eq_some_iff`:
+  {forward_lean (ns := NonemptyInterval)}`NonemptyInterval.uniqueInteger I = some z` exactly when
   $`z` is the only integer in $`I`.
-* {forward}`NonemptyInterval.uniqueInteger_eq_none_iff`: `I.uniqueInteger = none` exactly when $`I`
-  does not contain exactly one integer.
+* {forward}`NonemptyInterval.uniqueInteger_eq_none_iff`:
+  {forward_lean (ns := NonemptyInterval)}`NonemptyInterval.uniqueInteger I = none` exactly when
+  $`I` does not contain exactly one integer.
 * {forward}`NonemptyInterval.uniqueInteger_mem`: a returned integer lies in $`I`.
 * {forward}`NonemptyInterval.uniqueInteger_pure_intCast`: the singleton interval at an integer
   returns that integer.

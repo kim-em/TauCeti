@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Polynomial.Homogenize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating polynomial homogenizations at infinity
 
-`Polynomial.aeval_homogenize_eq_sum` expands evaluation into a sum over the degree-`n`
-monomials. `Polynomial.aeval_homogenize_of_eq_zero` isolates the term that survives when the
-second coordinate is zero. Its specialization `Polynomial.aeval_homogenize_one_zero` computes
-the value at infinity from the degree-`n` coefficient. In particular, a polynomial of degree
-less than `n` contributes zero there.
+{forward}`Polynomial.aeval_homogenize_eq_sum` expands evaluation into a sum over the degree-$`n`
+monomials. {forward}`Polynomial.aeval_homogenize_of_eq_zero` isolates the term that survives when
+the second coordinate is zero. Its specialization {forward}`Polynomial.aeval_homogenize_one_zero`
+computes the value at infinity from the degree-$`n` coefficient. In particular, a polynomial of
+degree less than $`n` contributes zero there.
 
-Over a semifield, a polynomial of positive degree without roots has a homogenization of degree
-its natural degree that vanishes only at the origin
-(`Polynomial.eval_homogenize_natDegree_eq_zero_iff`): away from the line `x 1 = 0` the value is
-`p (x 0 / x 1) * x 1 ^ n`, and on that line it is the leading coefficient times `x 0 ^ n`. For
-example `x ^ 2 + 1` gives the binary form `x ^ 2 + y ^ 2`, whose only real zero is the origin.
+Over a semifield, a polynomial of positive degree without roots has a homogenization of degree its
+natural degree that vanishes only at the origin
+({forward}`Polynomial.eval_homogenize_natDegree_eq_zero_iff`): away from the line $`x(1) = 0` the
+value is $`p(x(0) / x(1)) \cdot x(1)^n`, and on that line it is the leading coefficient times
+$`x 0^n`. For example $`x^2 + 1` gives the binary form $`x^2 + y^2`, whose only real zero is the
+origin.
 -/
 
 public section
@@ -29,16 +33,16 @@ namespace Polynomial
 
 variable {S : Type*} [CommSemiring S]
 
-/-- The value of the homogenization of degree `n` of `p` at `(a, b)` is the sum of the terms
-`p_k a ^ k b ^ l` over `k + l = n`. -/
+/-- The value of the homogenization of degree {lean}`n` of {lean}`p` at $`(a, b)` is the sum of the
+terms $`p_k a^k b^l` over $`k + l = n`. -/
 theorem aeval_homogenize_eq_sum {A : Type*} [CommSemiring A] [Algebra S A] (p : S[X]) (n : ℕ)
     (a b : A) :
     MvPolynomial.aeval ![a, b] (p.homogenize n) =
       ∑ kl ∈ Finset.antidiagonal n, algebraMap S A (p.coeff kl.1) * (a ^ kl.1 * b ^ kl.2) := by
   simp [homogenize, MvPolynomial.aeval_monomial, Finsupp.prod_fintype, Fin.prod_univ_two]
 
-/-- At a point whose second coordinate vanishes, the homogenization of degree `n` of `p` takes
-the value `p_n (x 0) ^ n`: only the monomial `X₀ ^ n` survives. -/
+/-- At a point whose second coordinate vanishes, the homogenization of degree {lean}`n` of {lean}`p`
+takes the value $`p_n (x 0)^n`: only the monomial $`X_0^n` survives. -/
 theorem aeval_homogenize_of_eq_zero {A : Type*} [CommSemiring A] [Algebra S A] (p : S[X])
     (n : ℕ) (x : Fin 2 → A) (hx : x 1 = 0) :
     MvPolynomial.aeval x (p.homogenize n) = algebraMap S A (p.coeff n) * x 0 ^ n := by
@@ -54,8 +58,8 @@ theorem aeval_homogenize_of_eq_zero {A : Type*} [CommSemiring A] [Algebra S A] (
     simp [hl]
   · simp
 
-/-- Evaluating the degree-`n` homogenization of `p` at `![1, 0]` gives the image of
-`p.coeff n` in the evaluation algebra. -/
+/-- Evaluating the degree-{lean}`n` homogenization of {lean}`p` at {lean}`![1, 0]` gives the image
+of {lean}`p.coeff n` in the evaluation algebra. -/
 @[simp]
 theorem aeval_homogenize_one_zero {A : Type*} [CommSemiring A] [Algebra S A] (p : S[X]) (n : ℕ) :
     MvPolynomial.aeval (![1, 0] : Fin 2 → A) (p.homogenize n) = algebraMap S A (p.coeff n) := by

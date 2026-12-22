@@ -9,37 +9,46 @@ public import Mathlib.Algebra.Polynomial.OfFn
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import TauCeti.LinearAlgebra.Complex.Conjugation
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate-reciprocal polynomials
 
-A complex polynomial of degree at most `k` is *conjugate-reciprocal* when its coefficients satisfy
-`aᵢ = conj aⱼ` whenever `i + j = k`. These polynomials form a real, not a complex, vector space,
-of dimension `k + 1` for `k ≥ -1` and `0` for `k < 0`. Their coefficient vectors are the real
-points of the conjugation `a ↦ conj ∘ a ∘ rev` of `Fin (k + 1) → ℂ`, so the dimension count is
-`TauCeti.finrank_realPoints`.
+A complex polynomial of degree at most $`k` is _conjugate-reciprocal_ when its coefficients satisfy
+$`a_i = \operatorname{conj}(a_j)` whenever $`i + j = k`. These polynomials form a real, not a
+complex, vector space, of dimension $`k + 1` for $`k \ge -1` and $`0` for $`k < 0`. Their
+coefficient vectors are the real points of the conjugation
+$`a \mapsto \operatorname{conj} \circ a \circ \operatorname{rev}` of
+{forward_lean}`Fin (k + 1) → ℂ`, so the dimension count is {name}`TauCeti.finrank_realPoints`.
 
-For odd `k = 2 * m + 1` the coefficients pair off without a middle term, so a conjugate-reciprocal
-polynomial is `∑_{j ≤ m} (aⱼ Xʲ + conj aⱼ X^(k-j))`, and its lower coefficients `a₀, …, aₘ`
-identify these polynomials with `ℂ^(m+1)`. For even `k` the middle coefficient is real instead.
+For odd $`k = 2 \cdot m + 1` the coefficients pair off without a middle term, so a
+conjugate-reciprocal polynomial is $`\sum_{j \le m} (a_j X^j + \operatorname{conj}(a_j) X^{k-j})`,
+and its lower coefficients $`a_0, \ldots, a_m` identify these polynomials with $`\mathbb{C}^{m+1}`.
+For even $`k` the middle coefficient is real instead.
 
 ## Main definitions
 
-* `TauCeti.conjReciprocalPolynomials k`: the real subspace of complex polynomials `p` with
-  `p.coeff n = 0` for `n > k` and `p.coeff i = conj (p.coeff j)` whenever `i + j = k`.
-* `TauCeti.conjReciprocalLowerCoeffEquiv m`: for `k = 2 * m + 1`, the real-linear isomorphism
-  `p ↦ (p.coeff 0, …, p.coeff m)` onto `Fin (m + 1) → ℂ`.
+* {forward_lean}`TauCeti.conjReciprocalPolynomials k`: the real subspace of complex polynomials $`p`
+  with {forward_lean (ns := TauCeti)}`(p : Polynomial ℂ).coeff n = 0` for $`n > k` and
+  $`\operatorname{coeff}(p, i) = \operatorname{conj}(\operatorname{coeff}(p, j))` whenever
+  $`i + j = k`.
+* {forward_lean}`TauCeti.conjReciprocalLowerCoeffEquiv m`: for $`k = 2 \cdot m + 1`, the real-linear
+  isomorphism $`p \mapsto (\operatorname{coeff}(p, 0), \ldots, \operatorname{coeff}(p, m))` onto
+  {forward_lean}`Fin (m + 1) → ℂ`.
 
 ## Main results
 
-* `TauCeti.conjReciprocalPolynomials_eq_bot`: for `k < 0` the only conjugate-reciprocal
+* {forward}`TauCeti.conjReciprocalPolynomials_eq_bot`: for $`k < 0` the only conjugate-reciprocal
   polynomial is zero.
-* `TauCeti.finiteDimensional_conjReciprocalPolynomials`: the conjugate-reciprocal polynomials of
-  degree at most `k` form a finite-dimensional real vector space.
-* `TauCeti.finrank_conjReciprocalPolynomials`: the conjugate-reciprocal polynomials of degree at
-  most `k` form a real vector space of dimension `(k + 1).toNat`.
-* `TauCeti.eq_sum_of_mem_conjReciprocalPolynomials`: for `k = 2 * m + 1`, the expansion
-  `p = ∑_{j ≤ m} (aⱼ Xʲ + conj aⱼ X^(k-j))`.
+* {forward}`TauCeti.finiteDimensional_conjReciprocalPolynomials`: the conjugate-reciprocal
+  polynomials of degree at most $`k` form a finite-dimensional real vector space.
+* {forward}`TauCeti.finrank_conjReciprocalPolynomials`: the conjugate-reciprocal polynomials of
+  degree at most $`k` form a real vector space of dimension
+  {forward_lean (ns := TauCeti)}`((k : ℤ) + 1).toNat`.
+* {forward}`TauCeti.eq_sum_of_mem_conjReciprocalPolynomials`: for $`k = 2 \cdot m + 1`, the
+  expansion $`p = \sum_{j \le m} (a_j X^j + \operatorname{conj}(a_j) X^{k-j})`.
 -/
 
 public section
@@ -49,9 +58,10 @@ namespace TauCeti
 open Complex Module Polynomial
 open scoped ComplexConjugate
 
-/-- The *conjugate-reciprocal* complex polynomials of degree at most `k`: those whose
-coefficients vanish above `k` and satisfy `aᵢ = conj aⱼ` whenever `i + j = k`. For `k < 0` only
-the zero polynomial qualifies. They form a real, not a complex, vector space. -/
+/-- The _conjugate-reciprocal_ complex polynomials of degree at most {lean}`k`: those whose
+coefficients vanish above {lean}`k` and satisfy $`a_i = \operatorname{conj}(a_j)` whenever
+$`i + j = k`. For $`k < 0` only the zero polynomial qualifies. They form a real, not a complex,
+vector space. -/
 def conjReciprocalPolynomials (k : ℤ) : Submodule ℝ ℂ[X] where
   carrier := {p | (∀ n : ℕ, k < n → p.coeff n = 0) ∧
     ∀ i j : ℕ, (i + j : ℤ) = k → p.coeff i = conj (p.coeff j)}
@@ -65,20 +75,21 @@ def conjReciprocalPolynomials (k : ℤ) : Submodule ℝ ℂ[X] where
 
 variable {k : ℤ} {p : ℂ[X]}
 
-/-- Membership in `conjReciprocalPolynomials k`, unfolded. -/
+/-- Membership in {lean}`conjReciprocalPolynomials k`, unfolded. -/
 @[simp]
 theorem mem_conjReciprocalPolynomials_iff :
     p ∈ conjReciprocalPolynomials k ↔ (∀ n : ℕ, k < n → p.coeff n = 0) ∧
       ∀ i j : ℕ, (i + j : ℤ) = k → p.coeff i = conj (p.coeff j) :=
   Iff.rfl
 
-/-- For `k < 0` the only conjugate-reciprocal polynomial of degree at most `k` is zero. -/
+/-- For $`k < 0` the only conjugate-reciprocal polynomial of degree at most {lean}`k` is zero. -/
 theorem conjReciprocalPolynomials_eq_bot (hk : k < 0) : conjReciprocalPolynomials k = ⊥ :=
   (Submodule.eq_bot_iff _).mpr fun p hp => AddMonoidAlgebra.ext <| Finsupp.ext fun n => by
     simpa using hp.1 n (by omega)
 
-/-- The conjugation `a ↦ conj ∘ a ∘ rev` of `Fin N → ℂ`, whose real points are the coefficient
-vectors of conjugate-reciprocal polynomials of degree less than `N`. -/
+/-- The conjugation $`a \mapsto \operatorname{conj} \circ a \circ \operatorname{rev}` of
+{lean}`Fin N → ℂ`, whose real points are the coefficient vectors of conjugate-reciprocal polynomials
+of degree less than {lean}`N`. -/
 private def revConj (N : ℕ) : (Fin N → ℂ) →ₛₗ[starRingEnd ℂ] (Fin N → ℂ) :=
   (starLinearEquiv ℂ).toLinearMap.comp (LinearMap.funLeft ℂ ℂ Fin.rev)
 
@@ -115,15 +126,15 @@ private theorem conjReciprocalPolynomials_eq_map :
     simp only [Fin.val_rev]
     omega
 
-/-- The conjugate-reciprocal polynomials of degree at most `k` form a finite-dimensional real
+/-- The conjugate-reciprocal polynomials of degree at most {lean}`k` form a finite-dimensional real
 vector space. -/
 instance finiteDimensional_conjReciprocalPolynomials (k : ℤ) :
     FiniteDimensional ℝ (conjReciprocalPolynomials k) := by
   rw [conjReciprocalPolynomials_eq_map]
   infer_instance
 
-/-- The conjugate-reciprocal polynomials of degree at most `k` form a real vector space of
-dimension `k + 1` when `k ≥ -1`, and `0` when `k < 0`. -/
+/-- The conjugate-reciprocal polynomials of degree at most {lean}`k` form a real vector space of
+dimension $`k + 1` when $`k \ge -1`, and $`0` when $`k < 0`. -/
 theorem finrank_conjReciprocalPolynomials (k : ℤ) :
     finrank ℝ (conjReciprocalPolynomials k) = (k + 1).toNat := by
   rw [conjReciprocalPolynomials_eq_map, ← (Submodule.equivMapOfInjective
@@ -134,8 +145,9 @@ theorem finrank_conjReciprocalPolynomials (k : ℤ) :
 
 variable {m : ℕ}
 
-/-- A conjugate-reciprocal polynomial of degree at most `2 * m + 1` is determined by its
-coefficients `a₀, …, aₘ`: it is `∑_{j ≤ m} (aⱼ Xʲ + conj aⱼ X^(2m+1-j))`. -/
+/-- A conjugate-reciprocal polynomial of degree at most $`2 \cdot m + 1` is determined by its
+coefficients $`a_0, \ldots, a_m`: it is
+$`\sum_{j \le m} (a_j X^j + \operatorname{conj}(a_j) X^{2m+1-j})`. -/
 theorem eq_sum_of_mem_conjReciprocalPolynomials (hp : p ∈ conjReciprocalPolynomials (2 * m + 1)) :
     p = ∑ j ∈ Finset.range (m + 1),
       (C (p.coeff j) * X ^ j + C (conj (p.coeff j)) * X ^ (2 * m + 1 - j)) := by
@@ -158,16 +170,16 @@ theorem eq_sum_of_mem_conjReciprocalPolynomials (hp : p ∈ conjReciprocalPolyno
       hp' n (2 * m + 1 - n) (by rw [Nat.cast_sub hn']; push_cast; ring)]
   · rw [hp n (by omega), hzero (2 * m + 1 - ·) _ fun j hj => by omega]
 
-/-- A conjugate-reciprocal polynomial of degree at most `2 * m + 1` whose coefficients of degree
-at most `m` vanish is zero. -/
+/-- A conjugate-reciprocal polynomial of degree at most $`2 \cdot m + 1` whose coefficients of
+degree at most {lean}`m` vanish is zero. -/
 theorem eq_zero_of_mem_conjReciprocalPolynomials_of_forall_coeff_eq_zero
     (hp : p ∈ conjReciprocalPolynomials (2 * m + 1)) (h : ∀ j ≤ m, p.coeff j = 0) : p = 0 := by
   rw [eq_sum_of_mem_conjReciprocalPolynomials hp]
   exact Finset.sum_eq_zero fun j hj => by
     simp [h j (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))]
 
-/-- The coefficients of degree at most `m`, as a real-linear map on the conjugate-reciprocal
-polynomials of degree at most `2 * m + 1`. -/
+/-- The coefficients of degree at most {lean}`m`, as a real-linear map on the conjugate-reciprocal
+polynomials of degree at most $`2 \cdot m + 1`. -/
 private noncomputable def lowerCoeff (m : ℕ) :
     conjReciprocalPolynomials (2 * m + 1) →ₗ[ℝ] (Fin (m + 1) → ℂ) :=
   ((toFn (m + 1)).restrictScalars ℝ).comp (Submodule.subtype _)
@@ -177,10 +189,11 @@ private theorem lowerCoeff_injective (m : ℕ) : Function.Injective (lowerCoeff 
   refine eq_zero_of_mem_conjReciprocalPolynomials_of_forall_coeff_eq_zero p.property fun j hj => ?_
   exact congrFun hp ⟨j, Nat.lt_succ_of_le hj⟩
 
-/-- **The lower coefficients of an odd-degree conjugate-reciprocal polynomial.** For
-`k = 2 * m + 1`, the coefficients `a₀, …, aₘ` identify the real vector space of
-conjugate-reciprocal polynomials of degree at most `k` with `ℂ^(m+1)`; the remaining coefficients
-are `a_{k-j} = conj aⱼ`. Both spaces have real dimension `2 * m + 2`. -/
+/-- *The lower coefficients of an odd-degree conjugate-reciprocal polynomial.* For
+$`k = 2 \cdot m + 1`, the coefficients $`a_0, \ldots, a_m` identify the real vector space of
+conjugate-reciprocal polynomials of degree at most $`k` with $`\mathbb{C}^{m+1}`; the remaining
+coefficients are $`a_{k-j} = \operatorname{conj}(a_j)`. Both spaces have real dimension
+$`2 \cdot m + 2`. -/
 noncomputable def conjReciprocalLowerCoeffEquiv (m : ℕ) :
     conjReciprocalPolynomials (2 * m + 1) ≃ₗ[ℝ] (Fin (m + 1) → ℂ) :=
   (lowerCoeff m).linearEquivOfInjective (lowerCoeff_injective m) <| by

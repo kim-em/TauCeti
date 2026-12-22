@@ -10,58 +10,69 @@ public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.Analysis.Normed.Ring.Basic
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import TauCeti.Algebra.Polynomial.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The operator `(D + c) ^ m` on polynomials
+# The operator $`(D + c)^m` on polynomials
 
-For an element `c` of a commutative semiring `R` and `m : ℕ`, `Polynomial.expDerivFactor c m` is
-the `R`-linear endomorphism `(D + c) ^ m` of `R[X]`, where `D` is the derivative. Its purpose is
-the derivatives of exponential polynomials: by the product rule,
-`d/dz (P (z) exp (c z)) = (P′ (z) + c P (z)) exp (c z)`, so the `m`-th derivative of
-`P (z) exp (c z)` is `expDerivFactor c m P (z) exp (c z)`. In the auxiliary functions of Baker's
-method the coefficients of these polynomials are the numbers whose sizes and norms are estimated.
+For an element $`c` of a commutative semiring $`R` and $`m : \mathbb{N}`,
+{forward_lean}`Polynomial.expDerivFactor c m` is the $`R`-linear endomorphism $`(D + c)^m` of
+$`R[X]`, where $`D`
+is the derivative. Its purpose is the derivatives of exponential polynomials: by the product rule,
+$`\frac{d}{dz}\left(P(z) \exp(c z)\right) = \left(P'(z) + c P(z)\right) \exp(c z)`, so the $`m`-th
+derivative of $`P(z) \exp(c z)` is $`\operatorname{expDerivFactor}(c, m, P)(z) \exp(c z)`. In the
+auxiliary functions of Baker's method the coefficients of these polynomials are the numbers whose
+sizes and norms are estimated.
 
-The operator is characterized by `expDerivFactor c 0 P = P` and the recursion
-`expDerivFactor c (m + 1) P = (expDerivFactor c m P)′ + c · expDerivFactor c m P`. Since `D`
-and multiplication by `c` commute, the binomial theorem gives the closed form
-`expDerivFactor c m P = ∑_{j ≤ m} (m choose j) c ^ (m - j) P⁽ʲ⁾`. The operator never raises the
-degree, commutes with coefficient maps, and, for an ultrametric norm, multiplies a bound for the
-coefficients by at most `max 1 ‖c‖` for each derivative, because multiplying by a natural number
-does not increase an ultrametric norm.
+The operator is characterized by $`\operatorname{expDerivFactor}(c, 0, P) = P` and the recursion
+$`\operatorname{expDerivFactor}(c, m + 1, P) = \operatorname{expDerivFactor}(c, m, P)' + c \cdot \operatorname{expDerivFactor}(c, m, P)`.
+Since $`D` and multiplication by $`c` commute, the binomial theorem gives the closed form
+$`\operatorname{expDerivFactor}(c, m, P) = \sum_{j \le m} \binom{m}{j} c^{m - j} P^{(j)}`. The
+operator never raises the degree, commutes with coefficient maps, and, for an ultrametric norm,
+multiplies a bound for the coefficients by at most $`\max 1 \|c\|` for each derivative, because
+multiplying by a natural number does not increase an ultrametric norm.
 
-The iterate of `q ↦ q′ + C δ * q` itself, over possibly noncommutative semirings, is studied in
-`TauCeti.Algebra.Polynomial.Derivative`, where for `δ ≠ 0` over a semiring without zero divisors
-it is shown to preserve the degree and to have trivial kernel;
-`Polynomial.expDerivFactor_eq_iterate` identifies the two, so `expDerivFactor c m` is injective
-for `c ≠ 0` (`Polynomial.expDerivFactor_injective`).
+The iterate of $`q \mapsto q' + C(\delta) \cdot q` itself, over possibly noncommutative semirings,
+is studied in {module}`TauCeti.Algebra.Polynomial.Derivative`, where for $`\delta \ne 0` over a
+semiring without zero divisors it is shown to preserve the degree and to have trivial kernel;
+{forward}`Polynomial.expDerivFactor_eq_iterate` identifies the two, so
+$`\operatorname{expDerivFactor}(c, m)` is injective for $`c \ne 0`
+({forward}`Polynomial.expDerivFactor_injective`).
 
 ## Main definitions
 
-* `Polynomial.expDerivFactor c m`: the linear map `(D + c) ^ m` on `R[X]`.
+* {forward}`Polynomial.expDerivFactor` applied to $`c` and $`m`: the linear map $`(D + c)^m` on
+  $`R[X]`.
 
 ## Main results
 
-* `Polynomial.expDerivFactor_zero`, `Polynomial.expDerivFactor_succ`: the recursion.
-* `Polynomial.expDerivFactor_add`: `(D + c) ^ (m + n) = (D + c) ^ m ∘ (D + c) ^ n`.
-* `Polynomial.expDerivFactor_eq_sum`: the binomial form
-  `∑_{j ≤ m} (m choose j) c ^ (m - j) P⁽ʲ⁾`.
-* `Polynomial.eval_expDerivFactor_X_pow`: closed form for `(expDerivFactor c m (X ^ d)).eval x`.
-* `Polynomial.natDegree_expDerivFactor_le`: the degree does not grow.
-* `Polynomial.expDerivFactor_injective`: over a commutative ring without zero divisors,
-  `(D + c) ^ m` is injective for `c ≠ 0`.
-* `Polynomial.map_expDerivFactor` and `Polynomial.eval_expDerivFactor_map`: compatibility with
-  ring homomorphisms of the coefficients.
-* `Polynomial.norm_coeff_expDerivFactor_mul_pow_le`, `Polynomial.norm_coeff_expDerivFactor_le`:
-  over an ultrametric seminormed commutative ring, for `r > 0`, `r`-weighted (and unweighted,
-  `r = 1`) coefficients bounded by `B` become coefficients bounded by `max r⁻¹ ‖c‖ ^ m * B` (resp.
-  `max 1 ‖c‖ ^ m * B`).
+* {forward}`Polynomial.expDerivFactor_zero`, {forward}`Polynomial.expDerivFactor_succ`: the
+  recursion.
+* {forward}`Polynomial.expDerivFactor_add`: $`(D + c)^{m + n} = (D + c)^m \circ (D + c)^n`.
+* {forward}`Polynomial.expDerivFactor_eq_sum`: the binomial form
+  $`\sum_{j \le m} \binom{m}{j} c^{m - j} P^{(j)}`.
+* {forward}`Polynomial.eval_expDerivFactor_X_pow`: closed form for
+  {forward_lean (ns := Polynomial)}`(expDerivFactor c m (X ^ d)).eval x`.
+* {forward}`Polynomial.natDegree_expDerivFactor_le`: the degree does not grow.
+* {forward}`Polynomial.expDerivFactor_injective`: over a commutative ring without zero divisors,
+  $`(D + c)^m` is injective for $`c \ne 0`.
+* {forward}`Polynomial.map_expDerivFactor` and {forward}`Polynomial.eval_expDerivFactor_map`:
+  compatibility with ring homomorphisms of the coefficients.
+* {forward}`Polynomial.norm_coeff_expDerivFactor_mul_pow_le`,
+  {forward}`Polynomial.norm_coeff_expDerivFactor_le`: over an ultrametric seminormed commutative
+  ring, for $`r > 0`, $`r`-weighted (and unweighted, $`r = 1`) coefficients bounded by $`B` become
+  coefficients bounded by $`\max(r^{-1}, \|c\|)^m \cdot B` (resp. $`\max(1, \|c\|)^m \cdot B`).
 
 ## References
 
-* A. Baker, *Transcendental Number Theory*, Cambridge University Press, 1975, Chapter 2.
-* M. Karatarakis, `Mathlib/NumberTheory/Transcendental/Baker/Padic/ExpSeries.lean` on the
-  `baker-padic` branch of `mkaratarakis/mathlib4` (commit `65cdef5722`), which formalizes this
-  operator as `derivAdd`.
+* A. Baker, _Transcendental Number Theory_, Cambridge University Press, 1975, Chapter 2.
+* M. Karatarakis,
+  [Mathlib/NumberTheory/Transcendental/Baker/Padic/ExpSeries.lean](https://github.com/mkaratarakis/mathlib4/blob/65cdef5722/Mathlib/NumberTheory/Transcendental/Baker/Padic/ExpSeries.lean)
+  on the [baker-padic](https://github.com/mkaratarakis/mathlib4/tree/baker-padic) branch of
+  [mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4) (commit 65cdef5722), which
+  formalizes this operator as derivAdd.
 -/
 
 public section
@@ -74,52 +85,52 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The linear map `(D + c) ^ m` on polynomials, where `D` is the derivative. The `m`-th
-derivative of `P (z) exp (c z)` is `expDerivFactor c m P (z) exp (c z)`. -/
+/-- The linear map $`(D + c)^m` on polynomials, where $`D` is the derivative. The {lean}`m`-th
+derivative of $`P(z) \exp(c z)` is $`\operatorname{expDerivFactor}(c, m, P)(z) \exp(c z)`. -/
 noncomputable def expDerivFactor (c : R) (m : ℕ) : R[X] →ₗ[R] R[X] :=
   (derivative + c • LinearMap.id) ^ m
 
-/-- `expDerivFactor c m` is the `m`-th power of `D + c` as a linear endomorphism. -/
+/-- {lean}`expDerivFactor c m` is the {lean}`m`-th power of $`D + c` as a linear endomorphism. -/
 theorem expDerivFactor_def (c : R) (m : ℕ) :
     expDerivFactor c m = (derivative + c • LinearMap.id) ^ m :=
   (rfl)
 
-/-- `(D + c) ^ 0` is the identity. -/
+/-- $`(D + c)^0` is the identity. -/
 @[simp]
 theorem expDerivFactor_zero (c : R) (P : R[X]) : expDerivFactor c 0 P = P := by
   simp [expDerivFactor]
 
-/-- The recursion `(D + c) ^ (m + 1) P = D ((D + c) ^ m P) + c (D + c) ^ m P`. -/
+/-- The recursion $`(D + c)^{m + 1} P = D ((D + c)^m P) + c (D + c)^m P`. -/
 theorem expDerivFactor_succ (c : R) (m : ℕ) (P : R[X]) :
     expDerivFactor c (m + 1) P =
       derivative (expDerivFactor c m P) + C c * expDerivFactor c m P := by
   simp [expDerivFactor, pow_succ', smul_eq_C_mul]
 
 /-- The recursion with the new factor applied first:
-`(D + c) ^ (m + 1) P = (D + c) ^ m (P′ + c P)`. -/
+$`(D + c)^{m + 1} P = (D + c)^m (P' + c P)`. -/
 theorem expDerivFactor_succ' (c : R) (m : ℕ) (P : R[X]) :
     expDerivFactor c (m + 1) P = expDerivFactor c m (derivative P + C c * P) := by
   simp [expDerivFactor, pow_succ, smul_eq_C_mul]
 
-/-- `(D + c) P = P′ + c P`. -/
+/-- $`(D + c) P = P' + c P`. -/
 @[simp]
 theorem expDerivFactor_one (c : R) (P : R[X]) :
     expDerivFactor c 1 P = derivative P + C c * P := by
   simp [expDerivFactor_succ]
 
-/-- `(D + c) ^ (m + n) = (D + c) ^ m ∘ (D + c) ^ n`. -/
+/-- $`(D + c)^{m + n} = (D + c)^m \circ (D + c)^n`. -/
 theorem expDerivFactor_add (c : R) (m n : ℕ) (P : R[X]) :
     expDerivFactor c (m + n) P = expDerivFactor c m (expDerivFactor c n P) := by
   simp [expDerivFactor, pow_add]
 
-/-- `expDerivFactor c m` is the `m`-th iterate of `q ↦ q′ + c q`. -/
+/-- {lean}`expDerivFactor c m` is the {lean}`m`-th iterate of $`q \mapsto q' + c q`. -/
 theorem expDerivFactor_eq_iterate (c : R) (m : ℕ) (P : R[X]) :
     expDerivFactor c m P = (fun q ↦ derivative q + C c * q)^[m] P := by
   induction m with
   | zero => simp
   | succ m ih => rw [expDerivFactor_succ, ih, Function.iterate_succ_apply']
 
-/-- For `c = 0` the operator is the iterated derivative. -/
+/-- For $`c = 0` the operator is the iterated derivative. -/
 @[simp]
 theorem expDerivFactor_zero_left (m : ℕ) (P : R[X]) :
     expDerivFactor (0 : R) m P = derivative^[m] P := by
@@ -127,7 +138,7 @@ theorem expDerivFactor_zero_left (m : ℕ) (P : R[X]) :
   | zero => simp
   | succ m ih => simp [expDerivFactor_succ, ih, Function.iterate_succ_apply']
 
-/-- On a constant the derivative contributes nothing: `(D + c) ^ m a = c ^ m a`. -/
+/-- On a constant the derivative contributes nothing: $`(D + c)^m a = c^m a`. -/
 @[simp]
 theorem expDerivFactor_C (c a : R) (m : ℕ) : expDerivFactor c m (C a) = C (c ^ m * a) := by
   induction m with
@@ -136,7 +147,7 @@ theorem expDerivFactor_C (c a : R) (m : ℕ) : expDerivFactor c m (C a) = C (c ^
     rw [expDerivFactor_succ, ih, derivative_C]
     simp [pow_succ', mul_assoc]
 
-/-- `(D + c) ^ m 1 = c ^ m`. -/
+/-- $`(D + c)^m 1 = c^m`. -/
 @[simp]
 theorem expDerivFactor_apply_one (c : R) (m : ℕ) : expDerivFactor c m 1 = C (c ^ m) := by
   simpa using expDerivFactor_C c 1 m
@@ -148,7 +159,7 @@ theorem derivative_expDerivFactor (c : R) (m : ℕ) (P : R[X]) :
   | zero => simp
   | succ m ih => simp [expDerivFactor_succ, ih]
 
-/-- **The binomial form** `(D + c) ^ m P = ∑_{j ≤ m} (m choose j) c ^ (m - j) P⁽ʲ⁾`. -/
+/-- *The binomial form* $`(D + c)^m P = \sum_{j \le m} \binom{m}{j} c^{m - j} P^{(j)}`. -/
 theorem expDerivFactor_eq_sum (c : R) (m : ℕ) (P : R[X]) :
     expDerivFactor c m P =
       ∑ j ∈ range (m + 1), C ((m.choose j : R) * c ^ (m - j)) * derivative^[j] P := by
@@ -160,7 +171,7 @@ theorem expDerivFactor_eq_sum (c : R) (m : ℕ) (P : R[X]) :
   simp [pow_apply_eq_iterate, smul_eq_C_mul, nsmul_eq_mul]
   ring
 
-/-- Closed form for evaluating `(D + c) ^ m (X ^ d)` at `x`. -/
+/-- Closed form for evaluating $`(D + c)^m (X^d)` at {lean}`x`. -/
 theorem eval_expDerivFactor_X_pow (c x : R) (m d : ℕ) :
     (expDerivFactor c m (X ^ d)).eval x =
       ∑ j ∈ range (m + 1),
@@ -171,7 +182,7 @@ theorem eval_expDerivFactor_X_pow (c x : R) (m d : ℕ) :
   simp only [coe_evalRingHom, eval_mul, eval_C, eval_pow, eval_X]
   ring
 
-/-- **The degree does not grow** under `(D + c) ^ m`. -/
+/-- *The degree does not grow* under $`(D + c)^m`. -/
 theorem natDegree_expDerivFactor_le (c : R) (m : ℕ) (P : R[X]) :
     (expDerivFactor c m P).natDegree ≤ P.natDegree := by
   induction m with
@@ -181,15 +192,16 @@ theorem natDegree_expDerivFactor_le (c : R) (m : ℕ) (P : R[X]) :
     exact natDegree_add_le_of_degree_le ((natDegree_derivative_le _).trans (by omega))
       ((natDegree_C_mul_le _ _).trans ih)
 
-/-- `(D + c) ^ m` commutes with a ring homomorphism `f` of the coefficients, which sends `c` to
-`f c`. -/
+/-- $`(D + c)^m` commutes with a ring homomorphism {lean}`f` of the coefficients, which sends
+{lean}`c` to {lean}`f c`. -/
 theorem map_expDerivFactor {S : Type*} [CommSemiring S] (f : R →+* S) (c : R) (m : ℕ)
     (P : R[X]) : (expDerivFactor c m P).map f = expDerivFactor (f c) m (P.map f) := by
   induction m with
   | zero => simp
   | succ m ih => simp [expDerivFactor_succ, ← ih, ← derivative_map]
 
-/-- Evaluating `(D + f c) ^ m (P.map f)` at `f x` commutes with the ring homomorphism `f`. -/
+/-- Evaluating $`(D + f(c))^m` applied to the image of $`P` under $`f` at {lean}`f x` commutes with
+the ring homomorphism {lean}`f`. -/
 theorem eval_expDerivFactor_map {S : Type*} [CommSemiring S] (f : R →+* S) (c x : R) (m : ℕ)
     (P : R[X]) :
     (expDerivFactor (f c) m (P.map f)).eval (f x) = f ((expDerivFactor c m P).eval x) := by
@@ -201,7 +213,7 @@ section CommRing
 
 variable {R : Type*} [CommRing R] [NoZeroDivisors R]
 
-/-- Over a commutative ring without zero divisors, `(D + c) ^ m` is injective for `c ≠ 0`. -/
+/-- Over a commutative ring without zero divisors, $`(D + c)^m` is injective for $`c \ne 0`. -/
 theorem expDerivFactor_injective {c : R} (hc : c ≠ 0) (m : ℕ) :
     Function.Injective (expDerivFactor c m) :=
   (injective_iff_map_eq_zero _).2 fun P hP ↦ by
@@ -213,9 +225,9 @@ section Ultrametric
 
 variable {K : Type*} [SeminormedCommRing K] [IsUltrametricDist K]
 
-/-- In an ultrametric seminormed commutative ring, if `‖P.coeff i‖ * r ^ i ≤ B` for `r > 0`, then
-each step of `expDerivFactor c m` multiplies the `r`-weighted coefficient bound by at most
-`max r⁻¹ ‖c‖`. -/
+/-- In an ultrametric seminormed commutative ring, if {lean}`‖P.coeff i‖ * r ^ i ≤ B` for $`r > 0`,
+then each step of {lean}`expDerivFactor c m` multiplies the {lean}`r`-weighted coefficient bound by
+at most {lean}`max r⁻¹ ‖c‖`. -/
 theorem norm_coeff_expDerivFactor_mul_pow_le (c : K) {P : K[X]} {r B : ℝ} (hr : 0 < r)
     (hP : ∀ i, ‖P.coeff i‖ * r ^ i ≤ B) (m i : ℕ) :
     ‖(expDerivFactor c m P).coeff i‖ * r ^ i ≤ max r⁻¹ ‖c‖ ^ m * B := by
@@ -256,10 +268,10 @@ theorem norm_coeff_expDerivFactor_mul_pow_le (c : K) {P : K[X]} {r B : ℝ} (hr 
         _ ≤ max r⁻¹ ‖c‖ * (max r⁻¹ ‖c‖ ^ m * B) :=
             mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
 
-/-- **The coefficients of `(D + c) ^ m P` at an ultrametric absolute value.** If every
-coefficient of `P` has norm at most `B`, then every coefficient of `(D + c) ^ m P` has norm at most
-`max 1 ‖c‖ ^ m * B`: each derivative multiplies coefficients by natural numbers, which does not
-increase their norms. -/
+/-- *The coefficients of $`(D + c)^m P` at an ultrametric absolute value.* If every coefficient of
+{lean}`P` has norm at most {lean}`B`, then every coefficient of $`(D + c)^m P` has norm at most
+{lean}`max 1 ‖c‖ ^ m * B`: each derivative multiplies coefficients by natural numbers, which does
+not increase their norms. -/
 theorem norm_coeff_expDerivFactor_le (c : K) {P : K[X]} {B : ℝ} (hP : ∀ i, ‖P.coeff i‖ ≤ B)
     (m i : ℕ) : ‖(expDerivFactor c m P).coeff i‖ ≤ max 1 ‖c‖ ^ m * B := by
   simpa using norm_coeff_expDerivFactor_mul_pow_le c one_pos (by simpa using hP) m i

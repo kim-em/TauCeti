@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Algebra.Polynomial.Sturm.Infinity
 public import TauCeti.Data.Finset.Jumps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Sign variations of a polynomial list change only at zeros
 
 Over a real closed field the sign variations `TauCeti.Sturm.signVariationsAt cs x` of a list of
-polynomials are constant on every interval on which no nonzero entry vanishes, so they change
-only at the finitely many zeros of the entries. At a point `r` the change splits into the
-jump `V(r⁻) - V(r)` from the left-hand variations `TauCeti.Sturm.signVariationsLeft cs r` to
-the variations at `r`, and the jump `V(r) - V(r⁺)` from those to the right-hand variations
-`TauCeti.Sturm.signVariationsRight cs r`. This file sums these jumps: for `a ≤ b` and every
-finite set `S` containing the roots in `[a, b]` of the entries (`Polynomial.roots`, so the zero
-polynomial has none), `V(a) - V(b)` is the sum of the right jumps `V(r) - V(r⁺)` over
-`r ∈ S ∩ [a, b)` plus the sum of the left jumps `V(r⁻) - V(r)` over `r ∈ S ∩ (a, b]`, and
-similarly on half-lines with the variations at `±∞`.
+polynomials are constant on every interval on which no nonzero entry vanishes, so they change only
+at the finitely many zeros of the entries. At a point $`r` the change splits into the jump
+$`V(r^-) - V(r)` from the left-hand variations `TauCeti.Sturm.signVariationsLeft cs r` to the
+variations at $`r`, and the jump $`V(r) - V(r^+)` from those to the right-hand variations
+`TauCeti.Sturm.signVariationsRight cs r`. This file sums these jumps: for $`a \le b` and every
+finite set $`S` containing the roots in $`[a, b]` of the entries ({name}`Polynomial.roots`, so the
+zero polynomial has none), $`V(a) - V(b)` is the sum of the right jumps $`V(r) - V(r^+)` over
+$`r \in S \cap [a, b)` plus the sum of the left jumps $`V(r^-) - V(r)` over $`r \in S \cap (a, b]`,
+and similarly on half-lines with the variations at $`\pm\infty`.
 
 Nothing is assumed of the list: it may contain zero polynomials, and its entries need not form
 a Sturm chain. The decomposition reduces a count of sign variations along an interval to the
@@ -28,9 +31,10 @@ theorem, where the list is the sequence of derivatives of a polynomial.
 
 ## Main declarations
 
-* `TauCeti.Sturm.signVariationsAt_sub_signVariationsAt_eq_sum`: the decomposition on `[a, b]`.
-* `TauCeti.Sturm.signVariationsAt_sub_signVariationsAtTop_eq_sum`: on `[a, +∞)`.
-* `TauCeti.Sturm.signVariationsAtBot_sub_signVariationsAt_eq_sum`: on `(-∞, b]`.
+* {forward}`TauCeti.Sturm.signVariationsAt_sub_signVariationsAt_eq_sum`: the decomposition on
+  $`[a, b]`.
+* {forward}`TauCeti.Sturm.signVariationsAt_sub_signVariationsAtTop_eq_sum`: on $`[a, +\infty)`.
+* {forward}`TauCeti.Sturm.signVariationsAtBot_sub_signVariationsAt_eq_sum`: on $`(-\infty, b]`.
 
 ## References
 
@@ -49,12 +53,12 @@ variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealCl
 
 section ForallMem
 
-/-! The decomposition when `S` contains the zeros in `[a, b]` of every entry. For `a < b` this
+/-! The decomposition when $`S` contains the zeros in $`[a, b]` of every entry. For $`a < b` this
 forces the entries to be nonzero; the general case follows by deleting the zero entries. -/
 
 variable {cs : List R[X]} {S : Finset R} {a b : R}
 
-/-- Between two points of `[a, b]`, with no point of `S` between them, the variations are
+/-- Between two points of $`[a, b]`, with no point of {lean}`S` between them, the variations are
 constant. -/
 private theorem eq_of_forall_notMem (hS : ∀ p ∈ cs, ∀ x ∈ Icc a b, p.eval x = 0 → x ∈ S)
     {c d : R} (hac : a ≤ c) (hcd : c ≤ d) (hdb : d ≤ b) (hno : ∀ x ∈ S, x ∉ Icc c d) :
@@ -62,7 +66,8 @@ private theorem eq_of_forall_notMem (hS : ∀ p ∈ cs, ∀ x ∈ Icc a b, p.eva
   signVariationsAt_const cs hcd fun q hq x hx hqx =>
     hno x (hS q hq x ⟨hac.trans hx.1, hx.2.trans hdb⟩ hqx) hx
 
-/-- If no point of `S` lies in `(r, d]`, the right-hand variations at `r` are those at `d`. -/
+/-- If no point of {lean}`S` lies in $`(r, d]`, the right-hand variations at {lean}`r` are those at
+{lean}`d`. -/
 private theorem signVariationsRight_eq_of_forall_notMem
     (hS : ∀ p ∈ cs, ∀ x ∈ Icc a b, p.eval x = 0 → x ∈ S) {r d : R} (har : a ≤ r) (hrd : r < d)
     (hdb : d ≤ b) (hno : ∀ x ∈ S, x ∉ Ioc r d) :
@@ -70,8 +75,8 @@ private theorem signVariationsRight_eq_of_forall_notMem
   (signVariationsAt_eq_right fun p hp => p.sign_eval_eq_derivSignRight hrd fun x hx hpx =>
     hno x (hS p hp x ⟨har.trans hx.1.le, hx.2.trans hdb⟩ hpx) hx).symm
 
-/-- If no point of `S` lies in `[c, r)`, the variations at `c` are the left-hand variations
-at `r`. -/
+/-- If no point of {lean}`S` lies in $`[c, r)`, the variations at {lean}`c` are the left-hand
+variations at {lean}`r`. -/
 private theorem signVariationsLeft_eq_of_forall_notMem
     (hS : ∀ p ∈ cs, ∀ x ∈ Icc a b, p.eval x = 0 → x ∈ S) {c r : R} (hac : a ≤ c) (hcr : c < r)
     (hrb : r ≤ b) (hno : ∀ x ∈ S, x ∉ Ico c r) :
@@ -79,8 +84,8 @@ private theorem signVariationsLeft_eq_of_forall_notMem
   signVariationsAt_eq_left fun p hp => p.sign_eval_eq_derivSignLeft hcr fun x hx hpx =>
     hno x (hS p hp x ⟨hac.trans hx.1, hx.2.le.trans hrb⟩ hpx) hx
 
-/-- On `(a, b)`, the right-hand variations at `a` minus the left-hand variations at `b` is the
-sum of the jumps `V(r⁻) - V(r⁺)` over the points `r` of `S` in `(a, b)`. -/
+/-- On $`(a, b)`, the right-hand variations at {lean}`a` minus the left-hand variations at {lean}`b`
+is the sum of the jumps $`V(r^-) - V(r^+)` over the points $`r` of {lean}`S` in $`(a, b)`. -/
 private theorem signVariationsRight_sub_signVariationsLeft_eq_sum
     (hS : ∀ p ∈ cs, ∀ x ∈ Icc a b, p.eval x = 0 → x ∈ S) (hab : a < b) :
     (signVariationsRight cs a : ℤ) - signVariationsLeft cs b =
@@ -107,7 +112,7 @@ private theorem signVariationsRight_sub_signVariationsLeft_eq_sum
         hrb (hb'.trans hdb.le) fun x hx hxI =>
           hxI.1.ne' (hsingle x hx ⟨har.le.trans hxI.1.le, hxI.2⟩)]
 
-/-- The decomposition on `[a, b]` when `S` contains the zeros in `[a, b]` of every entry. -/
+/-- The decomposition on $`[a, b]` when {lean}`S` contains the zeros in $`[a, b]` of every entry. -/
 private theorem sub_eq_sum_of_forall_mem (hab : a ≤ b)
     (hS : ∀ p ∈ cs, ∀ x ∈ Icc a b, p.eval x = 0 → x ∈ S) :
     (signVariationsAt cs a : ℤ) - signVariationsAt cs b =
@@ -150,11 +155,11 @@ end ForallMem
 
 variable {cs : List R[X]} {S : Finset R}
 
-/-- **Sign variations change only at zeros.** Let `S` be a finite set containing the roots in
-`[a, b]` of the entries of a polynomial list `cs` over a real closed field. Then the
-variations of `cs` drop from `a` to `b` by the sum of the right jumps `V(r) - V(r⁺)` over the
-points `r` of `S` in `[a, b)` and the left jumps `V(r⁻) - V(r)` over the points of `S` in
-`(a, b]`. -/
+/-- *Sign variations change only at zeros.* Let {lean}`S` be a finite set containing the roots in
+$`[a, b]` of the entries of a polynomial list {lean}`cs` over a real closed field. Then the
+variations of {lean}`cs` drop from {lean}`a` to {lean}`b` by the sum of the right jumps
+$`V(r) - V(r^+)` over the points $`r` of {lean}`S` in $`[a, b)` and the left jumps $`V(r^-) - V(r)`
+over the points of {lean}`S` in $`(a, b]`. -/
 theorem signVariationsAt_sub_signVariationsAt_eq_sum {a b : R} (hab : a ≤ b)
     (hS : ∀ p ∈ cs, ∀ x ∈ p.roots, x ∈ Icc a b → x ∈ S) :
     (signVariationsAt cs a : ℤ) - signVariationsAt cs b =
@@ -164,11 +169,11 @@ theorem signVariationsAt_sub_signVariationsAt_eq_sum {a b : R} (hab : a ≤ b)
     hab (by simpa using fun p hp hp0 x hx hpx => hS p hp x ((mem_roots hp0).mpr hpx) hx)
   simpa using h
 
-/-- **Sign variations change only at zeros, on `[a, +∞)`.** Let `S` be a finite set containing
-the roots in `[a, +∞)` of the entries of a polynomial list `cs` over a real closed field. Then
-the variations of `cs` drop from `a` to `+∞` by the sum of the right jumps `V(r) - V(r⁺)` over
-the points `r` of `S` in `[a, +∞)` and the left jumps `V(r⁻) - V(r)` over the points of `S` in
-`(a, +∞)`. -/
+/-- *Sign variations change only at zeros, on $`[a, +\infty)`.* Let {lean}`S` be a finite set
+containing the roots in $`[a, +\infty)` of the entries of a polynomial list {lean}`cs` over a real
+closed field. Then the variations of {lean}`cs` drop from {lean}`a` to $`+\infty` by the sum of the
+right jumps $`V(r) - V(r^+)` over the points $`r` of {lean}`S` in $`[a, +\infty)` and the left jumps
+$`V(r^-) - V(r)` over the points of {lean}`S` in $`(a, +\infty)`. -/
 theorem signVariationsAt_sub_signVariationsAtTop_eq_sum (a : R)
     (hS : ∀ p ∈ cs, ∀ x ∈ p.roots, a ≤ x → x ∈ S) :
     (signVariationsAt cs a : ℤ) - signVariationsAtTop cs =
@@ -188,11 +193,11 @@ theorem signVariationsAt_sub_signVariationsAtTop_eq_sum (a : R)
   · simp [hSb r hr]
   · simp [(hSb r hr).le]
 
-/-- **Sign variations change only at zeros, on `(-∞, b]`.** Let `S` be a finite set containing
-the roots in `(-∞, b]` of the entries of a polynomial list `cs` over a real closed field. Then
-the variations of `cs` drop from `-∞` to `b` by the sum of the right jumps `V(r) - V(r⁺)` over
-the points `r` of `S` in `(-∞, b)` and the left jumps `V(r⁻) - V(r)` over the points of `S` in
-`(-∞, b]`. -/
+/-- *Sign variations change only at zeros, on $`(-\infty, b]`.* Let {lean}`S` be a finite set
+containing the roots in $`(-\infty, b]` of the entries of a polynomial list {lean}`cs` over a real
+closed field. Then the variations of {lean}`cs` drop from $`-\infty` to {lean}`b` by the sum of the
+right jumps $`V(r) - V(r^+)` over the points $`r` of {lean}`S` in $`(-\infty, b)` and the left jumps
+$`V(r^-) - V(r)` over the points of {lean}`S` in $`(-\infty, b]`. -/
 theorem signVariationsAtBot_sub_signVariationsAt_eq_sum (b : R)
     (hS : ∀ p ∈ cs, ∀ x ∈ p.roots, x ≤ b → x ∈ S) :
     (signVariationsAtBot cs : ℤ) - signVariationsAt cs b =

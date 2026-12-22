@@ -10,91 +10,103 @@ public import Mathlib.LinearAlgebra.Lagrange
 public import TauCeti.Algebra.Polynomial.Bivariate.Basic
 public import TauCeti.RingTheory.PowerSeries.Additive
 import Mathlib.Data.Nat.Choose.Lucas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive polynomials
 
-A polynomial `f` over a commutative ring `R` is *additive* when `f(X + Y) = f(X) + f(Y)` in the
-bivariate polynomial ring `R[X][Y]`; it then satisfies `f(x + y) = f(x) + f(y)` in every commutative
-`R`-algebra. Comparing the coefficients of `X ^ a * Y ^ b`, which are `(a + b).choose a • f_{a+b}`
-on the left, `f` is additive exactly when its constant coefficient vanishes and
-`(a + b).choose a • f_{a+b} = 0` for all positive `a` and `b`. This is the coefficient criterion
-`PowerSeries.subst_add_eq_iff_constantCoeff_eq_zero_and_choose_mul_coeff_eq_zero` for `f` viewed
-as a power series. In prime characteristic `p` every middle binomial coefficient of `n` vanishes
-exactly when `n` is a power of `p` (Lucas, via `PowerSeries.subst_add_eq_iff_coeff_eq_zero`), so
-the additive polynomials are the *`p`-polynomials*, the `R`-linear combinations of the `X ^ p ^ i`
-(Goss, Chapter 1). These are the endomorphisms of the additive group in characteristic
-`p`. Over a cancellative semiring without additive torsion, such as `ℤ` or a `ℚ`-algebra, the
-coefficient `(n + 1).choose 1 = n + 1` can be cancelled, so the additive polynomials are the
-multiples `c X`. Over any nonzero ring, if `X ^ n` is additive with `n ≥ 2`,
-the binomial coefficients `n.choose a`, `0 < a < n`, vanish in the ring; their greatest common
-divisor is a prime `ℓ` when `n` is a power of `ℓ` and `1` otherwise (Lucas), so `n` is a power of
-a prime `ℓ` with `ℓ = 0` in the ring (Conrad, Exercise U.2).
+A polynomial $`f` over a commutative ring $`R` is _additive_ when $`f(X + Y) = f(X) + f(Y)` in the
+bivariate polynomial ring $`R[X][Y]`; it then satisfies $`f(x + y) = f(x) + f(y)` in every
+commutative $`R`-algebra. Comparing the coefficients of $`X^a \cdot Y^b`, which are
+$`\binom{a+b}{a} \cdot f_{a+b}` on the left, $`f` is additive exactly when its constant coefficient
+vanishes and $`\binom{a+b}{a} \cdot f_{a+b} = 0` for all positive $`a` and $`b`. This is the
+coefficient criterion
+{name}`PowerSeries.subst_add_eq_iff_constantCoeff_eq_zero_and_choose_mul_coeff_eq_zero` for $`f`
+viewed as a power series. In prime characteristic $`p` every middle binomial coefficient of $`n`
+vanishes exactly when $`n` is a power of $`p` (Lucas, via
+{name}`PowerSeries.subst_add_eq_iff_coeff_eq_zero`), so the additive polynomials are the
+_$`p`-polynomials_, the $`R`-linear combinations of the $`X^{p^i}` (Goss, Chapter 1). These are the
+endomorphisms of the additive group in characteristic $`p`. Over a cancellative semiring without
+additive torsion, such as $`\mathbb{Z}` or a $`\mathbb{Q}`-algebra, the coefficient
+{forward_lean}`(n + 1).choose 1 = n + 1` can be cancelled, so the additive polynomials are the
+multiples $`c X`. Over any nonzero ring, if $`X^n` is additive with $`n \ge 2`, the binomial
+coefficients $`\binom{n}{a}`, $`0 < a < n`, vanish in the ring; their greatest common divisor is a
+prime $`\mathcal{l}` when $`n` is a power of $`\mathcal{l}` and $`1` otherwise (Lucas), so $`n` is a
+power of a prime $`\mathcal{l}` with $`\mathcal{l} = 0` in the ring (Conrad, Exercise U.2).
 
 The rest of the file is about the additive polynomial of a finite additive subgroup.
 
-For a finite additive subgroup `V` of a commutative ring `R`, the monic polynomial
+For a finite additive subgroup $`V` of a commutative ring $`R`, the monic polynomial
 
-`a_V = ∏_{c ∈ V} (X - c)`
+$`a_V = \prod_{c \in V} (X - c)`
 
-is Lagrange's `nodal` polynomial at the nodes `V`; it has degree `|V|`. Since `V` is a subgroup,
-translating by an element of `V` permutes the factors, so `a_V (x + c) = a_V x` for `c ∈ V`.
+is Lagrange's {name (full := Lagrange.nodal)}`nodal` polynomial at the nodes $`V`; it has degree
+$`|V|`. Since $`V` is a subgroup, translating by an element of $`V` permutes the factors, so
+$`a_V (x + c) = a_V x` for $`c \in V`.
 
-Over a domain `R`, evaluation of `a_V` in any commutative `R`-algebra `A` is additive:
+Over a domain $`R`, evaluation of $`a_V` in any commutative $`R`-algebra $`A` is additive:
 
-`a_V (x + y) = a_V x + a_V y`.
+$`a_V (x + y) = a_V x + a_V y`.
 
-In a domain, the polynomial `a_V (X + y) - a_V X - a_V y` has degree less than `|V|`, since both
-`a_V (X + y)` and `a_V X` are monic of degree `|V|`, and it vanishes at the `|V|` distinct points
-of `V`. This gives an identity in a polynomial domain, which evaluates to the identity in any
-commutative `R`-algebra. The domain hypothesis cannot be dropped: for `V = {0, 2}` in `ℤ/4ℤ`,
-`a_V = X ^ 2 - 2 * X` and `a_V (x + y) - a_V x - a_V y = 2 * x * y`. No characteristic hypothesis
-is needed; in characteristic zero the only finite additive subgroup of a domain is `0`. In
-characteristic `p`, a monic separable additive polynomial all of whose roots lie in a field `K` is
-`a_V` for its group of roots `V`. Over a domain the derivative of `a_V` is the constant
-`∏_{c ∈ V, c ≠ 0} (-c)`, which is a unit over a field, so there `a_V - u` is separable.
+In a domain, the polynomial $`a_V (X + y) - a_V X - a_V y` has degree less than $`|V|`, since both
+$`a_V (X + y)` and $`a_V X` are monic of degree $`|V|`, and it vanishes at the $`|V|` distinct
+points of $`V`. This gives an identity in a polynomial domain, which evaluates to the identity in
+any commutative $`R`-algebra. The domain hypothesis cannot be dropped: for $`V = \{0, 2\}` in
+$`\mathbb{Z}/4\mathbb{Z}`, $`a_V = X^2 - 2 \cdot X` and
+$`a_V(x + y) - a_V(x) - a_V(y) = 2 \cdot x \cdot y`. No characteristic hypothesis is needed; in
+characteristic zero the only finite additive subgroup of a domain is $`0`. In characteristic $`p`, a
+monic separable additive polynomial all of whose roots lie in a field $`K` is $`a_V` for its group
+of roots $`V`. Over a domain the derivative of $`a_V` is the constant
+$`\prod_{c \in V, c \ne 0} (-c)`, which is a unit over a field, so there $`a_V - u` is separable.
 
-The equations `a_V (y) = u` define the elementary abelian Artin–Schreier extensions: an extension
-generated by such a `y` is Galois with group isomorphic to a subgroup of `V`, and to `V` itself
-when its degree is `|V|` (Stichtenoth, Proposition 3.7.10). For `V` the prime field of a field of
-characteristic `p`, `a_V = X ^ p - X`.
+The equations $`a_V (y) = u` define the elementary abelian Artin–Schreier extensions: an extension
+generated by such a $`y` is Galois with group isomorphic to a subgroup of $`V`, and to $`V` itself
+when its degree is $`|V|` (Stichtenoth, Proposition 3.7.10). For $`V` the prime field of a field of
+characteristic $`p`, $`a_V = X^p - X`.
 
 ## Main definitions
 
-* `AddSubgroup.additivePolynomial`: the polynomial `∏_{c ∈ V} (X - c)`.
+* {forward}`AddSubgroup.additivePolynomial`: the polynomial $`\prod_{c \in V} (X - c)`.
 
 ## Main results
 
-* `Polynomial.aeval_C_X_add_Y_eq_iff`: `f(X + Y) = f(X) + f(Y)` exactly when `f_0 = 0` and
-  `(a + b).choose a * f_{a+b} = 0` for all positive `a`, `b`.
-* `Polynomial.aeval_add_of_aeval_C_X_add_Y_eq`: an additive polynomial is additive in every
+* {forward}`Polynomial.aeval_C_X_add_Y_eq_iff`: $`f(X + Y) = f(X) + f(Y)` exactly when $`f_0 = 0`
+  and $`\binom{a+b}{a} \cdot f_{a+b} = 0` for all positive $`a`, $`b`.
+* {forward}`Polynomial.aeval_add_of_aeval_C_X_add_Y_eq`: an additive polynomial is additive in every
   commutative algebra.
-* `Polynomial.aeval_C_X_add_Y_eq_iff_mem_span`: in prime characteristic `p`, the additive
-  polynomials are the `R`-linear combinations of the `X ^ p ^ i`.
-* `Polynomial.aeval_C_X_add_Y_eq_iff_eq_C_mul_X`: over a cancellative semiring without additive
-  torsion, the additive polynomials are the multiples `c X`.
-* `Polynomial.isPrimePow_and_natCast_minFac_eq_zero_of_aeval_C_X_add_Y_X_pow`: if `X ^ n` is
-  additive over a nonzero ring and `n ≥ 2`, then `n` is a power of a prime vanishing in the ring.
-* `AddSubgroup.aeval_additivePolynomial_add_algebraMap`: `a_V (x + c) = a_V x` for `c ∈ V`.
-* `AddSubgroup.aeval_additivePolynomial_eq_zero_iff`: the roots of `a_V` in an `R`-algebra
-  without zero divisors are the images under `algebraMap R A` of the elements of `V`.
-* `AddSubgroup.aeval_additivePolynomial_add`: `a_V (x + y) = a_V x + a_V y`.
-* `AddSubgroup.map_additivePolynomial_sub_C_eq_prod`: `a_V - u = ∏_{c ∈ V} (X - (y + c))`.
-* `AddSubgroup.splits_additivePolynomial_sub_C`: `a_V - u` splits in any commutative `R`-algebra
-  containing one of its roots.
-* `AddSubgroup.derivative_additivePolynomial`: the derivative of `a_V` is the constant
-  `∏_{c ∈ V, c ≠ 0} (-c)`.
-* `AddSubgroup.isIntegral_of_aeval_additivePolynomial_eq`: a root of `a_V - u` is integral.
-* `AddSubgroup.separable_additivePolynomial`: over a field, `a_V` is separable.
-* `AddSubgroup.separable_additivePolynomial_sub_C`: over a field, `a_V - u` is separable.
+* {forward}`Polynomial.aeval_C_X_add_Y_eq_iff_mem_span`: in prime characteristic $`p`, the additive
+  polynomials are the $`R`-linear combinations of the $`X^{p^i}`.
+* {forward}`Polynomial.aeval_C_X_add_Y_eq_iff_eq_C_mul_X`: over a cancellative semiring without
+  additive torsion, the additive polynomials are the multiples $`c X`.
+* {forward}`Polynomial.isPrimePow_and_natCast_minFac_eq_zero_of_aeval_C_X_add_Y_X_pow`: if $`X^n` is
+  additive over a nonzero ring and $`n \ge 2`, then $`n` is a power of a prime vanishing in the
+  ring.
+* {forward}`AddSubgroup.aeval_additivePolynomial_add_algebraMap`: $`a_V (x + c) = a_V x` for
+  $`c \in V`.
+* {forward}`AddSubgroup.aeval_additivePolynomial_eq_zero_iff`: the roots of $`a_V` in an
+  $`R`-algebra without zero divisors are the images under {name}`algebraMap` from $`R` to $`A` of
+  the elements of $`V`.
+* {forward}`AddSubgroup.aeval_additivePolynomial_add`: $`a_V (x + y) = a_V x + a_V y`.
+* {forward}`AddSubgroup.map_additivePolynomial_sub_C_eq_prod`:
+  $`a_V - u = \prod_{c \in V} (X - (y + c))`.
+* {forward}`AddSubgroup.splits_additivePolynomial_sub_C`: $`a_V - u` splits in any commutative
+  $`R`-algebra containing one of its roots.
+* {forward}`AddSubgroup.derivative_additivePolynomial`: the derivative of $`a_V` is the constant
+  $`\prod_{c \in V, c \ne 0} (-c)`.
+* {forward}`AddSubgroup.isIntegral_of_aeval_additivePolynomial_eq`: a root of $`a_V - u` is
+  integral.
+* {forward}`AddSubgroup.separable_additivePolynomial`: over a field, $`a_V` is separable.
+* {forward}`AddSubgroup.separable_additivePolynomial_sub_C`: over a field, $`a_V - u` is separable.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.10.
-* D. Goss, *Basic Structures of Function Field Arithmetic*, Springer, 1996, Chapter 1
+* D. Goss, _Basic Structures of Function Field Arithmetic_, Springer, 1996, Chapter 1
   (additive polynomials).
-* B. Conrad, *The structure of solvable groups over general fields*, Autour des schémas en
+* B. Conrad, _The structure of solvable groups over general fields_, Autour des schémas en
   groupes II, Panoramas et Synthèses 46, Soc. Math. France (2015), 159–192, Exercise U.2.
 -/
 
@@ -110,7 +122,7 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- A polynomial satisfying `f(X + Y) = f(X) + f(Y)` is additive in every commutative algebra. -/
+/-- A polynomial satisfying $`f(X + Y) = f(X) + f(Y)` is additive in every commutative algebra. -/
 theorem aeval_add_of_aeval_C_X_add_Y_eq {A : Type*} [CommSemiring A] [Algebra R A] {f : R[X]}
     (hf : aeval (C X + Y : R[X][Y]) f = C f + f.map C) (x y : A) :
     aeval (x + y) f = aeval x f + aeval y f := by
@@ -119,8 +131,8 @@ theorem aeval_add_of_aeval_C_X_add_Y_eq {A : Type*} [CommSemiring A] [Algebra R 
   rwa [hmap, ← aeval_algHom_apply, map_add, aevalAeval_X, aevalAeval_Y, map_add, aevalAeval_C,
     ← aeval_algHom_apply, aevalAeval_Y] at h
 
-/-- A polynomial satisfies `f(X + Y) = f(X) + f(Y)` exactly when its constant coefficient vanishes
-and `(a + b).choose a * f_{a+b} = 0` for all positive `a` and `b`. -/
+/-- A polynomial satisfies $`f(X + Y) = f(X) + f(Y)` exactly when its constant coefficient vanishes
+and $`\binom{a+b}{a} \cdot f_{a+b} = 0` for all positive $`a` and $`b`. -/
 theorem aeval_C_X_add_Y_eq_iff [IsCancelAdd R] {f : R[X]} :
     aeval (C X + Y : R[X][Y]) f = C f + f.map C ↔
       f.coeff 0 = 0 ∧ ∀ a b, a ≠ 0 → b ≠ 0 → ((a + b).choose a : R) * f.coeff (a + b) = 0 := by
@@ -139,8 +151,8 @@ theorem aeval_C_X_add_Y_eq_iff [IsCancelAdd R] {f : R[X]} :
     · rw [← Nat.choose_symm_add]
       simpa [ha, hb] using h a b ha hb
 
-/-- If `(X + Y) ^ n = X ^ n + Y ^ n` over a nonzero ring and `n ≥ 2`, then `n` is a power of a
-prime `ℓ = n.minFac` and `ℓ = 0` in the ring. -/
+/-- If $`(X + Y)^n = X^n + Y^n` over a nonzero ring and $`n \ge 2`, then {lean}`n` is a power of a
+prime $`\mathcal{l}` = {lean}`n.minFac` and $`\mathcal{l} = 0` in the ring. -/
 theorem isPrimePow_and_natCast_minFac_eq_zero_of_aeval_C_X_add_Y_X_pow [IsCancelAdd R]
     [Nontrivial R] {n : ℕ} (hn : 2 ≤ n)
     (h : aeval (C X + Y : R[X][Y]) (X ^ n : R[X]) = C (X ^ n) + (X ^ n : R[X]).map C) :
@@ -161,9 +173,9 @@ theorem isPrimePow_and_natCast_minFac_eq_zero_of_aeval_C_X_add_Y_X_pow [IsCancel
   · rw [Choose.gcd_choose_eq_one_of_not_isPrimePow (by omega) hpn, Nat.dvd_one] at hdvd
     exact absurd hdvd CharP.ringChar_ne_one
 
-/-- Over a cancellative semiring without additive torsion, such as `ℤ` or a `ℚ`-algebra, a
-polynomial satisfies `f(X + Y) = f(X) + f(Y)` exactly when it is a multiple `c * X` of the
-variable. -/
+/-- Over a cancellative semiring without additive torsion, such as $`\mathbb{Z}` or a
+$`\mathbb{Q}`-algebra, a polynomial satisfies $`f(X + Y) = f(X) + f(Y)` exactly when it is a
+multiple $`c \cdot X` of the variable. -/
 theorem aeval_C_X_add_Y_eq_iff_eq_C_mul_X [IsCancelAdd R] [HasUniqueDiv R] {f : R[X]} :
     aeval (C X + Y : R[X][Y]) f = C f + f.map C ↔ f = C (f.coeff 1) * X := by
   rw [aeval_C_X_add_Y_eq_iff]
@@ -187,8 +199,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- Over a ring killed by a prime `p`, a polynomial satisfies `f(X + Y) = f(X) + f(Y)` exactly
-when it is a `p`-polynomial: an `R`-linear combination of the powers `X ^ p ^ i`. -/
+/-- Over a ring killed by a prime {lean}`p`, a polynomial satisfies $`f(X + Y) = f(X) + f(Y)`
+exactly when it is a {lean}`p`-polynomial: an {lean}`R`-linear combination of the powers $`X^{p^i}`.
+-/
 theorem aeval_C_X_add_Y_eq_iff_mem_span (p : ℕ) [Fact p.Prime] (hR : (p : R) = 0) {f : R[X]} :
     aeval (C X + Y : R[X][Y]) f = C f + f.map C ↔
       f ∈ Submodule.span R (Set.range fun i => (X : R[X]) ^ p ^ i) := by
@@ -215,9 +228,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (V : AddSubgroup R) [Fintype V]
 
-/-- The *additive polynomial* `∏_{c ∈ V} (X - c)` of a finite additive subgroup `V`: the monic
-polynomial whose roots are the elements of `V`, each with multiplicity one. It is Lagrange's
-`nodal` polynomial at the nodes `V`. -/
+/-- The _additive polynomial_ $`\prod_{c \in V} (X - c)` of a finite additive subgroup {lean}`V`:
+the monic polynomial whose roots are the elements of {lean}`V`, each with multiplicity one. It is
+Lagrange's {name (full := Lagrange.nodal)}`nodal` polynomial at the nodes {lean}`V`. -/
 noncomputable def additivePolynomial : R[X] :=
   Lagrange.nodal (Finset.univ : Finset V) (↑)
 
@@ -248,7 +261,7 @@ theorem natDegree_additivePolynomial_sub_C [Nontrivial R] (u : R) :
     (V.additivePolynomial - C u).natDegree = Fintype.card V := by
   rw [natDegree_sub_C, natDegree_additivePolynomial]
 
-/-- A root of `a_V - u` is integral over the base ring. -/
+/-- A root of $`a_V - u` is integral over the base ring. -/
 theorem isIntegral_of_aeval_additivePolynomial_eq {A : Type*} [Ring A] [Algebra R A]
     {u : R} {y : A}
     (hy : aeval y V.additivePolynomial = algebraMap R A u) : IsIntegral R y :=
@@ -268,7 +281,7 @@ section Semiring
 
 variable {A : Type*} [Semiring A] [Algebra R A]
 
-/-- Translation by an element of `V` permutes the factors of `a_V`. -/
+/-- Translation by an element of {lean}`V` permutes the factors of $`a_V`. -/
 theorem aeval_additivePolynomial_add_algebraMap (x : A) {c : R} (hc : c ∈ V) :
     aeval (x + algebraMap R A c) V.additivePolynomial = aeval x V.additivePolynomial := by
   -- The universal case `a_V (X + c) = a_V` in `R[X]`, evaluated at `x` below.
@@ -284,8 +297,9 @@ theorem aeval_additivePolynomial_algebraMap {c : R} (hc : c ∈ V) :
   rw [aeval_algebraMap_apply_eq_algebraMap_eval, additivePolynomial,
     Lagrange.eval_nodal_at_node (v := ((↑) : V → R)) (Finset.mem_univ ⟨c, hc⟩), map_zero]
 
-/-- The roots of `a_V` in an `R`-algebra `A` without zero divisors, such as a domain or a division
-ring, are exactly the images under `algebraMap R A` of the elements of `V`. -/
+/-- The roots of $`a_V` in an {lean}`R`-algebra {lean}`A` without zero divisors, such as a domain or
+a division ring, are exactly the images under {lean}`algebraMap R A` of the elements of {lean}`V`.
+-/
 theorem aeval_additivePolynomial_eq_zero_iff [NoZeroDivisors A] {x : A} :
     aeval x V.additivePolynomial = 0 ↔ ∃ c ∈ V, algebraMap R A c = x := by
   refine ⟨fun hx ↦ ?_, fun ⟨c, hc, hcx⟩ ↦ hcx ▸ V.aeval_additivePolynomial_algebraMap hc⟩
@@ -311,8 +325,9 @@ section IsDomain
 variable {R : Type*} [CommRing R] [IsDomain R] (V : AddSubgroup R) [Fintype V]
 variable {A : Type*} [CommRing A] [Algebra R A]
 
-/-- **Additivity of `a_V`.** For a finite additive subgroup `V` of a domain `R`, evaluation of
-`a_V` in any commutative `R`-algebra is additive: `a_V (x + y) = a_V x + a_V y`. -/
+/-- *Additivity of $`a_V`.* For a finite additive subgroup {lean}`V` of a domain {lean}`R`,
+evaluation of $`a_V` in any commutative {lean}`R`-algebra is additive:
+$`a_V (x + y) = a_V x + a_V y`. -/
 @[simp]
 theorem aeval_additivePolynomial_add (x y : A) :
     aeval (x + y) V.additivePolynomial =
@@ -356,7 +371,8 @@ theorem aeval_additivePolynomial_sub (x y : A) :
       aeval x V.additivePolynomial - aeval y V.additivePolynomial := by
   rw [eq_sub_iff_add_eq, ← aeval_additivePolynomial_add, sub_add_cancel]
 
-/-- If `y` is a root of `a_V - u`, then `a_V - u` is the product of `X - (y + c)` over `c ∈ V`. -/
+/-- If {lean}`y` is a root of $`a_V - u`, then $`a_V - u` is the product of $`X - (y + c)` over
+$`c \in V`. -/
 theorem map_additivePolynomial_sub_C_eq_prod {u : R} {y : A}
     (hy : aeval y V.additivePolynomial = algebraMap R A u) :
     (V.additivePolynomial - C u).map (algebraMap R A) =
@@ -371,15 +387,15 @@ theorem map_additivePolynomial_sub_C_eq_prod {u : R} {y : A}
   rw [IsScalarTower.algebraMap_apply R A A[X], algebraMap_eq, C_add]
   ring
 
-/-- `a_V - u` splits in any commutative `R`-algebra containing one of its roots. -/
+/-- $`a_V - u` splits in any commutative {lean}`R`-algebra containing one of its roots. -/
 theorem splits_additivePolynomial_sub_C {u : R} {y : A}
     (hy : aeval y V.additivePolynomial = algebraMap R A u) :
     ((V.additivePolynomial - C u).map (algebraMap R A)).Splits := by
   rw [V.map_additivePolynomial_sub_C_eq_prod hy]
   exact Splits.prod fun c _ ↦ Splits.X_sub_C _
 
-/-- **The derivative of `a_V` is constant**: `a_V' = ∏_{c ∈ V, c ≠ 0} (-c)`. Over a field this
-constant is nonzero, hence a unit, which makes `a_V - u` separable for every `u`. -/
+/-- *The derivative of $`a_V` is constant*: $`a_V' = \prod_{c \in V, c \ne 0} (-c)`. Over a field
+this constant is nonzero, hence a unit, which makes $`a_V - u` separable for every $`u`. -/
 @[simp]
 theorem derivative_additivePolynomial :
     derivative V.additivePolynomial = C (∏ᶠ c : {c : V // c ≠ 0}, -(c : R)) := by
@@ -407,14 +423,14 @@ section Field
 
 variable {K : Type*} [Field K] (V : AddSubgroup K) [Fintype V]
 
-/-- `a_V - u` is separable. -/
+/-- $`a_V - u` is separable. -/
 theorem separable_additivePolynomial_sub_C (u : K) : (V.additivePolynomial - C u).Separable := by
   rw [separable_def, derivative_sub, derivative_C, sub_zero, V.derivative_additivePolynomial]
   have hc : (∏ᶠ c : {c : V // c ≠ 0}, -(c : K)) ≠ 0 :=
     finprod_ne_zero fun c ↦ by simpa using c.property
   exact ⟨0, C (∏ᶠ c : {c : V // c ≠ 0}, -(c : K))⁻¹, by simp [← C_mul, hc]⟩
 
-/-- `a_V` is separable: its roots, the elements of `V`, are distinct. -/
+/-- $`a_V` is separable: its roots, the elements of {lean}`V`, are distinct. -/
 theorem separable_additivePolynomial : V.additivePolynomial.Separable := by
   simpa using V.separable_additivePolynomial_sub_C 0
 

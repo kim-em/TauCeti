@@ -8,18 +8,21 @@ module
 public import Mathlib.Algebra.Order.Monoid.WithTop
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Basic.NNReal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite bounds on natural multiples in `WithTop`
+# Finite bounds on natural multiples in {name}`WithTop`
 
 A positive natural multiple bounded by a finite field element can be divided by the
 multiplier; the bound excludes infinity. For nonnegative real inputs, finite multiple bounds
-can also be read in `ℝ≥0`.
+can also be read in $`\mathbb{R}\ge0`.
 
 ## Main results
 
-* `WithTop.nsmul_le_coe_iff`: divide a finite bound by a positive natural multiplier.
-* `WithTop.nsmul_coe_nnreal_le_iff`: express a multiple bound using nonnegative reals.
+* {forward}`WithTop.nsmul_le_coe_iff`: divide a finite bound by a positive natural multiplier.
+* {forward}`WithTop.nsmul_coe_nnreal_le_iff`: express a multiple bound using nonnegative reals.
 -/
 
 public section
@@ -41,8 +44,8 @@ theorem nsmul_le_coe_iff {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedR
     rw [← coe_nsmul, coe_le_coe, coe_le_coe, nsmul_eq_mul,
       le_div_iff₀ (Nat.cast_pos.2 hn), mul_comm]
 
-/-- A natural multiple of a nonnegative real, cast through `ℝ` to `WithTop ℝ`, satisfies
-exactly the corresponding finite product bound. -/
+/-- A natural multiple of a nonnegative real, cast through $`\mathbb{R}` to {lean}`WithTop ℝ`,
+satisfies exactly the corresponding finite product bound. -/
 theorem nsmul_coe_nnreal_le_iff (n : ℕ) (a b : ℝ≥0) :
     n • ((a : ℝ) : WithTop ℝ) ≤ (b : ℝ) ↔ (n * a : ℝ≥0) ≤ b := by
   rw [← coe_nsmul, coe_le_coe, nsmul_eq_mul, ← NNReal.coe_natCast, ← NNReal.coe_mul,

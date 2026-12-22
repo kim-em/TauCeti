@@ -12,6 +12,8 @@ import Mathlib.Algebra.Polynomial.SpecificDegree
 import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-! # Signs of irreducible quadratics over real closed fields
 
 An irreducible quadratic over an ordered real closed field has negative discriminant.
@@ -19,10 +21,10 @@ Its value is therefore everywhere nonzero and has the sign of its leading coeffi
 The discriminant criterion also gives the converse characterization of irreducibility.
 These facts supply the quadratic case of the algebraic polynomial intermediate value theorem.
 
-The general sign calculation in `TauCeti.Algebra.Polynomial.QuadraticDiscriminant` only
+The general sign calculation in {module}`TauCeti.Algebra.Polynomial.QuadraticDiscriminant` only
 requires an ordered ring; real closedness is used to turn a nonnegative discriminant into a
 square. The quadratic discriminant and root criteria are those of
-`Mathlib.Algebra.QuadraticDiscriminant`.
+{module}`Mathlib.Algebra.QuadraticDiscriminant`.
 -/
 
 public section
@@ -70,7 +72,7 @@ theorem irreducible_quadratic_eval_pos_iff {a b c : R} (ha : a ≠ 0)
     0 < (C a * X ^ 2 + C b * X + C c).eval x ↔ 0 < a := by
   exact quadratic_pos_iff_of_discrim_neg ((irreducible_quadratic_iff_discrim_neg ha).mp hi) x
 
-/-- The negative-sign counterpart of `irreducible_quadratic_eval_pos_iff`. -/
+/-- The negative-sign counterpart of {name}`irreducible_quadratic_eval_pos_iff`. -/
 theorem irreducible_quadratic_eval_neg_iff {a b c : R} (ha : a ≠ 0)
     (hi : Irreducible (C a * X ^ 2 + C b * X + C c)) (x : R) :
     (C a * X ^ 2 + C b * X + C c).eval x < 0 ↔ a < 0 := by

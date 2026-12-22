@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral power substitutions in Laurent polynomials
 
-For every positive natural number `n`, the substitution `T ↦ Tⁿ` is integral over any
+For every positive natural number $`n`, the substitution $`T \mapsto T^n` is integral over any
 commutative coefficient ring. Together with injectivity of the exponent map, lying over
 therefore makes the corresponding morphism of spectra surjective. This applies even when
-`n` vanishes in the coefficient ring, as in inseparable power maps of the multiplicative group.
+$`n` vanishes in the coefficient ring, as in inseparable power maps of the multiplicative group.
 
-By contrast, over a nonzero coefficient ring `R` no power `T n` with `n ≠ 0` is integral over `R`
-(`LaurentPolynomial.not_isIntegral_T`).
+By contrast, over a nonzero coefficient ring $`R` no power $`T(n)` with $`n \ne 0` is integral over
+$`R` ({forward}`LaurentPolynomial.not_isIntegral_T`).
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace LaurentPolynomial
 
 open scoped LaurentPolynomial Polynomial
 
-/-- Substituting `Tⁿ` for `T` is integral when `n > 0`, with no assumption on the
+/-- Substituting $`T^n` for {name}`T` is integral when $`n > 0`, with no assumption on the
 characteristic or reducedness of the coefficient ring. -/
 theorem isIntegral_mapDomain_mulRight (R : Type*) [CommRing R] {n : ℕ} (hn : 0 < n) :
     (AddMonoidAlgebra.mapDomainRingHom R (AddMonoidHom.mulRight (n : ℤ))).IsIntegral := by
@@ -48,7 +51,8 @@ theorem isIntegral_mapDomain_mulRight (R : Type*) [CommRing R] {n : ℕ} (hn : 0
   | add p q hp hq => exact IsIntegral.add hp hq
   | C_mul_T m a => exact (hC a).mul (hT m)
 
-/-- Over a nonzero ring `R`, the Laurent monomial `T n` with `n ≠ 0` is not integral over `R`. -/
+/-- Over a nonzero ring {lean}`R`, the Laurent monomial $`T(n)` with $`n \ne 0` is not integral over
+{lean}`R`. -/
 theorem not_isIntegral_T {R : Type*} [CommRing R] [Nontrivial R] {n : ℤ} (hn : n ≠ 0) :
     ¬ IsIntegral R (T n : R[T;T⁻¹]) := by
   have hX : ¬ IsIntegral R (Polynomial.X : R[X]) := fun ⟨p, hp, h⟩ ↦ hp.ne_zero (by simpa using h)

@@ -9,44 +9,48 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Polynomial.Radical
 import Mathlib.NumberTheory.FLT.Polynomial
 import TauCeti.RingTheory.Polynomial.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mason–Stothers theorem with distinct roots, and Davenport's inequality
 
-Let `F` be a field and `K` an algebraically closed field containing `F`. For `p ∈ F[X]` write
-`n₀(p)` for the number of distinct roots of `p` in `K`, the cardinality
-`(p.rootSet K).ncard` of its root set.
+Let $`F` be a field and $`K` an algebraically closed field containing $`F`. For $`p \in F[X]` write
+$`n_0(p)` for the number of distinct roots of $`p` in $`K`, the cardinality
+$`\#\operatorname{rootSet}(p, K)` of its root set.
 
-* **Mason–Stothers** (`TauCeti.Polynomial.mason_stothers`): if `a + b + c = 0`, `a` and `b` are
-  coprime and `a', b', c'` are not all `0`, then `max(deg a, deg b, deg c) + 1 ≤ n₀(abc)`.
-* **Fermat's equation for polynomials** (`TauCeti.Polynomial.fermat_le_two`): if `n` is nonzero
-  in `F`, `u` and `v` are coprime and `u, v, w` are not all constant, then `uⁿ + vⁿ = wⁿ` forces
-  `n ≤ 2`.
-* **Davenport's inequality** (`TauCeti.Polynomial.davenport`): if `2` and `3` are nonzero in `F`
-  and `f, g` are coprime and not both constant, then `deg f + 2 ≤ 2 deg(f³ - g²)`.
+* *Mason–Stothers* ({forward}`TauCeti.Polynomial.mason_stothers`): if $`a + b + c = 0`, $`a` and
+  $`b` are coprime and $`a', b', c'` are not all $`0`, then
+  $`\max(\deg a, \deg b, \deg c) + 1 \le n_0(abc)`.
+* *Fermat's equation for polynomials* ({forward}`TauCeti.Polynomial.fermat_le_two`): if $`n` is
+  nonzero in $`F`, $`u` and $`v` are coprime and $`u, v, w` are not all constant, then
+  $`u^n + v^n = w^n` forces $`n \le 2`.
+* *Davenport's inequality* ({forward}`TauCeti.Polynomial.davenport`): if $`2` and $`3` are nonzero
+  in $`F` and $`f, g` are coprime and not both constant, then $`\deg f + 2 \le 2 \deg(f^3 - g^2)`.
 
-Mathlib's `Polynomial.abc` is the bound with the degree of the radical in place of `n₀(abc)`;
-over an algebraically closed field the two agree
-(`Polynomial.Splits.natDegree_radical_eq_card_roots_toFinset`), and over an imperfect field the
-degree of the radical can exceed `n₀`, so the statement here is the sharper form. Mathlib's
-`Polynomial.flt` is Fermat's equation for nonzero entries. In Davenport's inequality the case
-`f' = g' = 0` of positive characteristic `p` is reduced to smaller degree by writing `f` and `g`
-as polynomials in `X^p`.
+Mathlib's {name}`Polynomial.abc` is the bound with the degree of the radical in place of
+$`n_0(abc)`; over an algebraically closed field the two agree
+({name}`Polynomial.Splits.natDegree_radical_eq_card_roots_toFinset`), and over an imperfect field
+the degree of the radical can exceed $`n_0`, so the statement here is the sharper form. Mathlib's
+{name}`Polynomial.flt` is Fermat's equation for nonzero entries. In Davenport's inequality the case
+$`f' = g' = 0` of positive characteristic $`p` is reduced to smaller degree by writing $`f` and $`g`
+as polynomials in $`X^p`.
 
-The file is adapted from B. Braams, `lean-POLY`, <https://github.com/bjbraams/lean-POLY>, file
-`POLY/Squarefree/MasonStothers.lean`.
+The file is adapted from B. Braams, _lean-POLY_, {url}`https://github.com/bjbraams/lean-POLY`, file
+POLY/Squarefree/MasonStothers.lean.
 
 ## Main statements
 
-* `TauCeti.Polynomial.mason_stothers`: the Mason–Stothers theorem with `n₀(abc)`.
-* `TauCeti.Polynomial.fermat_le_two`: Fermat's equation for polynomials.
-* `TauCeti.Polynomial.davenport`: Davenport's inequality.
+* {forward}`TauCeti.Polynomial.mason_stothers`: the Mason–Stothers theorem with $`n_0(abc)`.
+* {forward}`TauCeti.Polynomial.fermat_le_two`: Fermat's equation for polynomials.
+* {forward}`TauCeti.Polynomial.davenport`: Davenport's inequality.
 
 ## References
 
-* S. Lang, *Algebra*, revised 3rd ed., Springer, 2002, Chapter IV, §7, Theorem 7.1, p. 194, and
+* S. Lang, _Algebra_, revised 3rd ed., Springer, 2002, Chapter IV, §7, Theorem 7.1, p. 194, and
   p. 195.
-* V. V. Prasolov, *Polynomials*, Springer, 2004, Theorem 4.3.1, p. 154, Theorem 4.3.2, p. 155,
+* V. V. Prasolov, _Polynomials_, Springer, 2004, Theorem 4.3.1, p. 154, Theorem 4.3.2, p. 155,
   and Theorem 4.3.3, p. 156.
 -/
 
@@ -58,8 +62,8 @@ namespace TauCeti.Polynomial
 
 variable {F : Type*} [Field F]
 
-/-- If `x + y + z = 0` with `x` and `y` coprime, then whenever one of `x`, `y`, `z` is zero the
-other two are units. -/
+/-- If $`x + y + z = 0` with {lean}`x` and {lean}`y` coprime, then whenever one of {lean}`x`,
+{lean}`y`, {lean}`z` is zero the other two are units. -/
 private theorem isUnit_of_add_add_eq_zero {R : Type*} [CommRing R] {x y z : R}
     (hxy : IsCoprime x y) (h : x + y + z = 0) :
     (x = 0 → IsUnit y ∧ IsUnit z) ∧ (y = 0 → IsUnit x ∧ IsUnit z) ∧
@@ -78,11 +82,11 @@ private theorem isUnit_of_add_add_eq_zero {R : Type*} [CommRing R] {x y z : R}
     have hy := hxy.isUnit_of_dvd' (dvd_neg.mpr dvd_rfl) dvd_rfl
     exact ⟨by simpa using hy.neg, hy⟩
 
-/-- **Mason–Stothers theorem.** Let `a, b, c` be polynomials over a field `F` with
-`a + b + c = 0`, `a` and `b` coprime, and `a', b', c'` not all zero. Then
-`max(deg a, deg b, deg c) ≤ n₀(abc) - 1`, where `n₀(abc)` is the number of distinct roots of
-`abc` in an algebraically closed field `K ⊇ F`. (Lang, §IV.7, Theorem 7.1, p. 194, over an
-algebraically closed field of characteristic `0`; Prasolov, Theorem 4.3.1, p. 154.) -/
+/-- *Mason–Stothers theorem.* Let $`a, b, c` be polynomials over a field {lean}`F` with
+$`a + b + c = 0`, {lean}`a` and {lean}`b` coprime, and $`a', b', c'` not all zero. Then
+$`\max(\deg a, \deg b, \deg c) \le n_0(abc) - 1`, where $`n_0(abc)` is the number of distinct roots
+of $`abc` in an algebraically closed field $`K \supseteq F`. (Lang, §IV.7, Theorem 7.1, p. 194, over
+an algebraically closed field of characteristic $`0`; Prasolov, Theorem 4.3.1, p. 154.) -/
 theorem mason_stothers (K : Type*) [Field K] [IsAlgClosed K] [Algebra F K] {a b c : F[X]}
     (hab : IsCoprime a b) (habc : a + b + c = 0)
     (hder : derivative a ≠ 0 ∨ derivative b ≠ 0 ∨ derivative c ≠ 0) :
@@ -109,11 +113,12 @@ theorem mason_stothers (K : Type*) [Field K] [IsAlgClosed K] [Algebra F K] {a b 
   · omega
   · tauto
 
-/-- **Fermat's equation for polynomials.** If `n` is nonzero in `F` (for instance in
-characteristic `0`), `u` and `v` are coprime, `u, v, w` are not all constant and
-`uⁿ + vⁿ = wⁿ`, then `n ≤ 2`. The hypothesis on `n` cannot be dropped: in characteristic
-`ℓ > 0`, `Xⁿ + 1 = (X + 1)ⁿ` for `n = ℓ` if `ℓ ≥ 3` and for `n = 4` if `ℓ = 2`. (Lang, p. 195;
-Prasolov, Theorem 4.3.3, p. 156.) -/
+/-- *Fermat's equation for polynomials.* If {lean}`n` is nonzero in {lean}`F` (for instance in
+characteristic $`0`), {lean}`u` and {lean}`v` are coprime, $`u, v, w` are not all constant and
+$`u^n + v^n = w^n`, then $`n \le 2`. The hypothesis on {lean}`n` cannot be dropped: in
+characteristic $`\mathcal{l} > 0`, $`X^n + 1 = (X + 1)^n` for $`n = \mathcal{l}` if
+$`\mathcal{l} \ge 3` and for $`n = 4` if $`\mathcal{l} = 2`. (Lang, p. 195; Prasolov, Theorem 4.3.3,
+p. 156.) -/
 theorem fermat_le_two {u v w : F[X]} {n : ℕ} (chn : (n : F) ≠ 0) (huv : IsCoprime u v)
     (hconst : 0 < u.natDegree ∨ 0 < v.natDegree ∨ 0 < w.natDegree)
     (h : u ^ n + v ^ n = w ^ n) : n ≤ 2 := by
@@ -136,8 +141,8 @@ theorem fermat_le_two {u v w : F[X]} {n : ℕ} (chn : (n : F) ≠ 0) (huv : IsCo
   obtain ⟨h1, h2, h3⟩ := Polynomial.flt hn chn hu hv hw huv h
   omega
 
-/-- If `2` and `3` are nonzero in `F` and `f, g` are coprime, then
-`deg f + 2 ≤ 2 deg(f³ - g²)` or `f' = g' = 0`. -/
+/-- If $`2` and $`3` are nonzero in {lean}`F` and $`f, g` are coprime, then
+$`\deg f + 2 \le 2 \deg(f^3 - g^2)` or $`f' = g' = 0`. -/
 theorem davenport_or_derivative_eq_zero (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0)
     {f g : F[X]} (hfg : IsCoprime f g) :
     f.natDegree + 2 ≤ 2 * (f ^ 3 - g ^ 2).natDegree ∨
@@ -188,11 +193,11 @@ theorem davenport_or_derivative_eq_zero (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0
     exact ⟨(derivative_pow_eq_zero (n := 3) (by exact_mod_cast h3)).mp h1,
       (derivative_pow_eq_zero (n := 2) (by exact_mod_cast h2)).mp h2'⟩
 
-/-- **Davenport's inequality.** If `2` and `3` are nonzero in `F` (for instance in
-characteristic `0`) and `f` and `g` are coprime and not both constant, then
-`deg f + 2 ≤ 2 deg(f³ - g²)`. Both hypotheses on `F` are needed: in characteristic `2`,
-`(X²)³ - (X³ + 1)² = 1`, and in characteristic `3`, `(X² + 1)³ - (X³)² = 1`. (Lang, p. 195;
-Prasolov, Theorem 4.3.2, p. 155.) -/
+/-- *Davenport's inequality.* If $`2` and $`3` are nonzero in {lean}`F` (for instance in
+characteristic $`0`) and {lean}`f` and {lean}`g` are coprime and not both constant, then
+$`\deg f + 2 \le 2 \deg(f^3 - g^2)`. Both hypotheses on {lean}`F` are needed: in characteristic
+$`2`, $`(X^2)^3 - (X^3 + 1)^2 = 1`, and in characteristic $`3`, $`(X^2 + 1)^3 - (X^3)^2 = 1`. (Lang,
+p. 195; Prasolov, Theorem 4.3.2, p. 155.) -/
 theorem davenport (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0) {f g : F[X]} (hfg : IsCoprime f g)
     (hdeg : 0 < f.natDegree ∨ 0 < g.natDegree) :
     f.natDegree + 2 ≤ 2 * (f ^ 3 - g ^ 2).natDegree := by

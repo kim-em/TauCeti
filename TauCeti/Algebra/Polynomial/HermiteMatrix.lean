@@ -17,72 +17,84 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Antitriangular
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Vandermonde
 import TauCeti.RingTheory.AdjoinRoot.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite's matrix and the Horner matrix
 
-Let `f` be a polynomial of degree `n` over a field `K`. *Hermite's matrix* `Her(f, g)` of `f` and
-a second polynomial `g` is the `n × n` matrix whose `(j, k)` entry is the trace over `K` of
-multiplication by `g Xʲ⁺ᵏ` on `K[X]/(f)`. It is the Hankel matrix of the traces
-`Tr(g Xᵐ)`, `m < 2n - 1`. In an algebraically closed extension `L` of `K`, or in any domain over
-`K` in which `f` splits, its `(j, k)` entry is the power sum `∑ g(α) αʲ⁺ᵏ` over the roots `α` of
-`f` in `L`, counted with multiplicity. So over a field `L` in which `f` splits, `Her(f, g)` is
-`Vᵀ D V` with `V = (αʲ)` the Vandermonde matrix of the distinct roots `α` of `f` and `D` the
-diagonal matrix of the `μ(α) g(α)`, `μ(α)` the multiplicity, and its rank is the number of
-distinct roots `α` with `μ(α) g(α) ≠ 0` in `L` (Hermite's theorem). Over a real closed field its
-indices of inertia also count roots of `f`.
+Let $`f` be a polynomial of degree $`n` over a field $`K`. _Hermite's matrix_
+$`\operatorname{Her}(f, g)` of $`f` and a second polynomial $`g` is the $`n \times n` matrix whose
+$`(j, k)` entry is the trace over $`K` of multiplication by $`g X^{j+k}` on $`K[X]/(f)`. It is the
+Hankel matrix of the traces $`\operatorname{Tr}(g X^m)`, $`m < 2n - 1`. In an algebraically closed
+extension $`L` of $`K`, or in any domain over $`K` in which $`f` splits, its $`(j, k)` entry is the
+power sum $`\sum g(\alpha) \alpha^{j+k}` over the roots $`\alpha` of $`f` in $`L`, counted with
+multiplicity. So over a field $`L` in which $`f` splits, $`\operatorname{Her}(f, g)` is $`V^T D V`
+with $`V = (\alpha^j)` the Vandermonde matrix of the distinct roots $`\alpha` of $`f` and $`D` the
+diagonal matrix of the $`\mu(\alpha) g(\alpha)`, $`\mu(\alpha)` the multiplicity, and its rank is
+the number of distinct roots $`\alpha` with $`\mu(\alpha) g(\alpha) \ne 0` in $`L` (Hermite's
+theorem). Over a real closed field its indices of inertia also count roots of $`f`.
 
-The *Horner matrix* of a polynomial `f = ∑ fᵢ Xⁱ` of degree `n` over a commutative ring is the
-shifted Hankel matrix `(f_{i + a + 1})_{i, a < n}`. Its column `a` holds the coefficients of the
-Horner polynomial `Hor_{n-1-a}(f) = divX^[a + 1] f`. It vanishes below its antidiagonal, which
-carries the leading coefficient of `f`, so its determinant is `(-1)^(n(n-1)/2) lc(f)ⁿ`. It is the
-change of basis by which Hermite's matrix is congruent to a Bézout matrix.
+The _Horner matrix_ of a polynomial $`f = \sum f_i X^i` of degree $`n` over a commutative ring is
+the shifted Hankel matrix $`(f_{i + a + 1})_{i, a < n}`. Its column $`a` holds the coefficients of
+the Horner polynomial $`\operatorname{Hor}_{n-1-a}(f)` $`=`
+{forward_lean (ns := Polynomial)}`divX^[a + 1] f`. It vanishes below its antidiagonal, which carries
+the leading coefficient of $`f`, so its determinant is $`(-1)^{n(n-1)/2} lc(f)^n`. It is the change
+of basis by which Hermite's matrix is congruent to a Bézout matrix.
 
 ## Main definitions
 
-* `Polynomial.hermiteMatrix f g`: Hermite's matrix `Her(f, g)`.
-* `Polynomial.hornerMatrix f`: the Horner matrix `(f_{i + a + 1})_{i, a < deg f}`.
+* {forward}`Polynomial.hermiteMatrix` of $`f` and $`g`: Hermite's matrix
+  $`\operatorname{Her}(f, g)`.
+* {forward}`Polynomial.hornerMatrix` of $`f`: the Horner matrix $`(f_{i + a + 1})_{i, a < \deg f}`.
 
 ## Main results
 
-* `Polynomial.hermiteMatrix_eq_toMatrix_traceForm_compl₂_lmul`: for `f ≠ 0`, `Her(f, g)` is the
-  Gram matrix of the trace form of `K[X]/(f)` twisted by `g` in the basis of powers of the root.
-* `Polynomial.algebraMap_hermiteMatrix_apply`: the entries of `Her(f, g)` are the power sums
-  `∑ g(α) αʲ⁺ᵏ` over the roots of `f`, with multiplicity, in a domain in which `f` splits.
-* `Polynomial.det_hornerMatrix`: the determinant of the Horner matrix is
-  `(-1)^(n(n-1)/2) lc(f)ⁿ`.
-* `Polynomial.rank_hermiteMatrix`: **Hermite's theorem, rank.** If `char K = 0` or
-  `deg f < char K`, the rank of `Her(f, g)` is the number of distinct roots `α` of `f` with
-  `g(α) ≠ 0` in a field in which `f` splits.
-* `Polynomial.rank_hermiteMatrix_eq_card_filter`: in every characteristic, the rank of
-  `Her(f, g)` is the number of distinct roots `α` with `μ(α) g(α) ≠ 0`.
-* `Polynomial.bezout_derivative_mul_mod_eq`: the Bézout matrix of `f` and `f′ g % f` at size
-  `deg f` is `H Her(f, g) H`, with `H` the Horner matrix of `f`; hence
-  `Polynomial.rank_bezout_derivative_mul_mod`: the two matrices have the same rank.
+* {forward}`Polynomial.hermiteMatrix_eq_toMatrix_traceForm_compl₂_lmul`: for $`f \ne 0`,
+  $`\operatorname{Her}(f, g)` is the Gram matrix of the trace form of $`K[X]/(f)` twisted by $`g` in
+  the basis of powers of the root.
+* {forward}`Polynomial.algebraMap_hermiteMatrix_apply`: the entries of $`\operatorname{Her}(f, g)`
+  are the power sums $`\sum g(\alpha) \alpha^{j+k}` over the roots of $`f`, with multiplicity, in a
+  domain in which $`f` splits.
+* {forward}`Polynomial.det_hornerMatrix`: the determinant of the Horner matrix is
+  $`(-1)^{n(n-1)/2} lc(f)^n`.
+* {forward}`Polynomial.rank_hermiteMatrix`: *Hermite's theorem, rank.* If
+  $`\operatorname{char} K = 0` or $`\deg f < \operatorname{char} K`, the rank of
+  $`\operatorname{Her}(f, g)` is the number of distinct roots $`\alpha` of $`f` with
+  $`g(\alpha) \ne 0` in a field in which $`f` splits.
+* {forward}`Polynomial.rank_hermiteMatrix_eq_card_filter`: in every characteristic, the rank of
+  $`\operatorname{Her}(f, g)` is the number of distinct roots $`\alpha` with
+  $`\mu(\alpha) g(\alpha) \ne 0`.
+* {forward}`Polynomial.bezout_derivative_mul_mod_eq`: the Bézout matrix of $`f` and $`f' g \bmod f`
+  at size $`\deg f` is $`H \operatorname{Her}(f, g) H`, with $`H` the Horner matrix of $`f`; hence
+  {forward}`Polynomial.rank_bezout_derivative_mul_mod`: the two matrices have the same rank.
 
 ## Implementation notes
 
 The entry formula is read off the trace formula
-`AdjoinRoot.algebraMap_trace_mk_eq_sum_aroots_of_splits`, the spectral mapping theorem for the
-multiplication by the root of `f`. Basu–Pollack–Roy instead split `K[X]/(f)` by the Chinese
+{name}`AdjoinRoot.algebraMap_trace_mk_eq_sum_aroots_of_splits`, the spectral mapping theorem for the
+multiplication by the root of $`f`. Basu–Pollack–Roy instead split $`K[X]/(f)` by the Chinese
 remainder theorem.
 
-For the rank, the factorization `Vᵀ D V` is the Vandermonde factorization of a Hankel matrix of
-exponential sums, `TauCeti.trajectoryHankel_eq_rectVandermonde_mul_diagonal_mul`. The `r`
-distinct roots number at most `n = deg f`, so the `r × n` Vandermonde matrix `V` has full row
-rank `r` (`Matrix.rank_rectVandermonde_one`), and multiplying `D` by `Vᵀ` on the left and by `V`
-on the right does not change its rank. The rank of `Her(f, g)` over `K` is that of its image over
-`L` (`Matrix.rank_map`).
+For the rank, the factorization $`V^T D V` is the Vandermonde factorization of a Hankel matrix of
+exponential sums, {name}`TauCeti.trajectoryHankel_eq_rectVandermonde_mul_diagonal_mul`. The $`r`
+distinct roots number at most $`n = \deg f`, so the $`r \times n` Vandermonde matrix $`V` has full
+row rank $`r` ({name}`Matrix.rank_rectVandermonde_one`), and multiplying $`D` by $`V^T` on the left
+and by $`V` on the right does not change its rank. The rank of $`\operatorname{Her}(f, g)` over $`K`
+is that of its image over $`L` ({name}`Matrix.rank_map`).
 
-For the Bézout matrix, column `j` of `bezout f r (deg f)` holds the coefficients of
-`divX^[j + 1] f * r % f` (`Polynomial.bezout_apply_eq_coeff_mul_mod`), and column `b` of
-`H Her(f, g)` those of `f′ g Xᵇ % f` (`AdjoinRoot.coeff_derivative_mul_mod_eq_sum_trace`). Column
-`j` of `H` holds the coefficients of `divX^[j + 1] f`, and the remainder modulo `f` is linear.
-Basu–Pollack–Roy instead expand `r / f` at infinity and use the Horner polynomials as a basis.
+For the Bézout matrix, column $`j` of $`\operatorname{bezout}(f, r, \deg f)` holds the coefficients
+of $`\operatorname{divX}^{[j + 1]}(f) \cdot r \bmod f`
+({name}`Polynomial.bezout_apply_eq_coeff_mul_mod`), and column $`b` of $`H \operatorname{Her}(f, g)`
+those of $`f' g X^b \bmod f` ({name}`AdjoinRoot.coeff_derivative_mul_mod_eq_sum_trace`). Column $`j`
+of $`H` holds the coefficients of $`\operatorname{divX}^{[j + 1]}(f)`, and the remainder modulo $`f`
+is linear. Basu–Pollack–Roy instead expand $`r / f` at infinity and use the Horner polynomials as a
+basis.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer
   (2006), §4.3.2, Propositions 4.53–4.55 and Theorem 4.57 (pp. 127–130), §9.2.1 (p. 334), and
   Proposition 9.20 and Remark 9.21 (pp. 337–338).
 -/
@@ -99,14 +111,15 @@ section Semiring
 
 variable [Semiring R]
 
-/-- The *Horner matrix* of `f`, the Hankel matrix `(f_{i + a + 1})_{i, a < n}`, `n = natDegree f`,
-whose column `a` holds the coefficients of the Horner polynomial `Hor_{n-1-a}(f)`
-(Basu–Pollack–Roy, §9.2.1, p. 334); see `Polynomial.hornerMatrix_apply_eq_coeff_iterate_divX`.
-The constant coefficient of `f` does not enter. -/
+/-- The _Horner matrix_ of {lean}`f`, the Hankel matrix $`(f_{i + a + 1})_{i, a < n}`,
+$`n = \operatorname{natDegree}(f)`, whose column $`a` holds the coefficients of the Horner
+polynomial $`\operatorname{Hor}_{n-1-a}(f)` (Basu–Pollack–Roy, §9.2.1, p. 334); see
+{forward}`Polynomial.hornerMatrix_apply_eq_coeff_iterate_divX`. The constant coefficient of
+{lean}`f` does not enter. -/
 def hornerMatrix (f : R[X]) : Matrix (Fin f.natDegree) (Fin f.natDegree) R :=
   TauCeti.hankelMatrix (fun m ↦ f.coeff (m + 1)) f.natDegree
 
-/-- The Horner matrix is the Hankel matrix of the coefficients of `f` shifted by one. -/
+/-- The Horner matrix is the Hankel matrix of the coefficients of {lean}`f` shifted by one. -/
 theorem hornerMatrix_eq_hankelMatrix (f : R[X]) :
     hornerMatrix f = TauCeti.hankelMatrix (fun m ↦ f.coeff (m + 1)) f.natDegree :=
   (rfl)
@@ -116,8 +129,8 @@ theorem hornerMatrix_apply (f : R[X]) (i a : Fin f.natDegree) :
     hornerMatrix f i a = f.coeff (i + a + 1) := by
   rw [hornerMatrix_eq_hankelMatrix, TauCeti.hankelMatrix_apply]
 
-/-- Column `a` of the Horner matrix holds the coefficients of `divX^[a + 1] f`, the Horner
-polynomial `Hor_{n-1-a}(f)`. -/
+/-- Column {lean}`a` of the Horner matrix holds the coefficients of {lean}`divX^[a + 1] f`, the
+Horner polynomial $`\operatorname{Hor}_{n-1-a}(f)`. -/
 theorem hornerMatrix_apply_eq_coeff_iterate_divX (f : R[X]) (i a : Fin f.natDegree) :
     hornerMatrix f i a = (divX^[a + 1] f).coeff i := by
   rw [hornerMatrix_apply, coeff_iterate_divX, add_assoc]
@@ -133,7 +146,7 @@ section CommRing
 variable [CommRing R]
 
 /-- The Horner matrix vanishes below its antidiagonal, which carries the leading coefficient, so
-its determinant is `(-1)^(n(n-1)/2) lc(f)ⁿ`, `n = natDegree f`. -/
+its determinant is $`(-1)^{n(n-1)/2} lc(f)^n`, $`n = \operatorname{natDegree}(f)`. -/
 theorem det_hornerMatrix (f : R[X]) :
     (hornerMatrix f).det =
       (-1) ^ (f.natDegree * (f.natDegree - 1) / 2) * f.leadingCoeff ^ f.natDegree := by
@@ -147,8 +160,8 @@ theorem det_hornerMatrix (f : R[X]) :
     Finset.prod_congr rfl fun i _ ↦ hdiag i, Finset.prod_const, Finset.card_univ,
     Fintype.card_fin, Nat.choose_two_right]
 
-/-- Over a domain the determinant `(-1)^(n(n-1)/2) lc(f)ⁿ` of the Horner matrix is nonzero
-(so the matrix is invertible over the fraction field), including for `f = 0`, whose Horner matrix
+/-- Over a domain the determinant $`(-1)^{n(n-1)/2} lc(f)^n` of the Horner matrix is nonzero
+(so the matrix is invertible over the fraction field), including for $`f = 0`, whose Horner matrix
 is empty. -/
 theorem det_hornerMatrix_ne_zero [IsDomain R] (f : R[X]) : (hornerMatrix f).det ≠ 0 := by
   rw [det_hornerMatrix]
@@ -163,14 +176,16 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- *Hermite's matrix* `Her(f, g)`: the `n × n` matrix, `n = natDegree f`, whose `(j, k)` entry is
-the trace over `K` of multiplication by `g Xʲ⁺ᵏ` on `K[X]/(f)` (Basu–Pollack–Roy, §4.3.2, p. 127,
-and Proposition 4.53, p. 128). It is the Hankel matrix of the traces `Tr(g Xᵐ)`. -/
+/-- _Hermite's matrix_ $`\operatorname{Her}(f, g)`: the $`n \times n` matrix,
+$`n = \operatorname{natDegree}(f)`, whose $`(j, k)` entry is the trace over {lean}`K` of
+multiplication by $`g X^{j+k}` on $`K[X]/(f)` (Basu–Pollack–Roy, §4.3.2, p. 127, and Proposition
+4.53, p. 128). It is the Hankel matrix of the traces $`\operatorname{Tr}(g X^m)`. -/
 noncomputable def hermiteMatrix (f g : K[X]) : Matrix (Fin f.natDegree) (Fin f.natDegree) K :=
   TauCeti.hankelMatrix
     (fun m ↦ Algebra.trace K (AdjoinRoot f) (AdjoinRoot.mk f (g * X ^ m))) f.natDegree
 
-/-- Hermite's matrix is the Hankel matrix of the traces `Tr(g Xᵐ)` on `K[X]/(f)`. -/
+/-- Hermite's matrix is the Hankel matrix of the traces $`\operatorname{Tr}(g X^m)` on $`K[X]/(f)`.
+-/
 theorem hermiteMatrix_eq_hankelMatrix (f g : K[X]) :
     hermiteMatrix f g = TauCeti.hankelMatrix
       (fun m ↦ Algebra.trace K (AdjoinRoot f) (AdjoinRoot.mk f (g * X ^ m))) f.natDegree :=
@@ -186,10 +201,11 @@ theorem isSymm_hermiteMatrix (f g : K[X]) : (hermiteMatrix f g).IsSymm := by
   rw [hermiteMatrix_eq_hankelMatrix]
   exact TauCeti.isSymm_hankelMatrix _ _
 
-/-- **Hermite's matrix as a Gram matrix.** For `f ≠ 0`, `Her(f, g)` is the Gram matrix, in the
-basis `1, x, …, xⁿ⁻¹` of `K[X]/(f)`, of the trace form twisted by `g`, the bilinear form
-`(a, b) ↦ Tr(a g b)`. So the quadratic form of `Her(f, g)` is the form `a ↦ Tr(a² g)` on
-`K[X]/(f)`, written in coordinates. -/
+/-- *Hermite's matrix as a Gram matrix.* For $`f \ne 0`, $`\operatorname{Her}(f, g)` is the Gram
+matrix, in the basis $`1, x, \ldots, x^{n-1}` of $`K[X]/(f)`, of the trace form twisted by
+{lean}`g`, the bilinear form $`(a, b) \mapsto \operatorname{Tr}(a g b)`. So the quadratic form of
+$`\operatorname{Her}(f, g)` is the form $`a \mapsto \operatorname{Tr}(a^2 g)` on $`K[X]/(f)`,
+written in coordinates. -/
 theorem hermiteMatrix_eq_toMatrix_traceForm_compl₂_lmul {f : K[X]} (hf : f ≠ 0) (g : K[X]) :
     hermiteMatrix f g = LinearMap.BilinForm.toMatrix (AdjoinRoot.powerBasis hf).basis
       ((Algebra.traceForm K (AdjoinRoot f)).compl₂
@@ -209,11 +225,11 @@ theorem hermiteMatrix_eq_toMatrix_traceForm_compl₂_lmul {f : K[X]} (hf : f ≠
   congr 2
   ring
 
-/-- **Entries of Hermite's matrix as power sums.** In a domain `L` over `K` in which `f` splits,
-for instance an algebraically closed extension of `K`, the image of the `(j, k)` entry of
-`Her(f, g)` is `∑ g(α) αʲ⁺ᵏ`, the sum over the roots `α` of `f` in `L` counted with multiplicity
-(Basu–Pollack–Roy, Propositions 4.53–4.55, pp. 128–130, for monic `f` over a subfield of a real
-closed field). -/
+/-- *Entries of Hermite's matrix as power sums.* In a domain {lean}`L` over {lean}`K` in which
+{lean}`f` splits, for instance an algebraically closed extension of {lean}`K`, the image of the
+$`(j, k)` entry of $`\operatorname{Her}(f, g)` is $`\sum g(\alpha) \alpha^{j+k}`, the sum over the
+roots $`\alpha` of {lean}`f` in {lean}`L` counted with multiplicity (Basu–Pollack–Roy, Propositions
+4.53–4.55, pp. 128–130, for monic {lean}`f` over a subfield of a real closed field). -/
 theorem algebraMap_hermiteMatrix_apply {L : Type*} [CommRing L] [IsDomain L] [Algebra K L]
     {f : K[X]} (hf : (f.map (algebraMap K L)).Splits) (g : K[X]) (j k : Fin f.natDegree) :
     algebraMap K L (hermiteMatrix f g j k) =
@@ -228,10 +244,11 @@ open scoped Matrix
 
 variable {L : Type*} [Field L] [Algebra K L] [DecidableEq L]
 
-/-- **Hermite's matrix as a weighted Gram matrix.** Over a field `L` in which `f` splits, the image
-of `Her(f, g)` is `Vᵀ D V`, with `V = (αʲ)` the rectangular Vandermonde matrix of the distinct
-roots `α` of `f` in `L`, `j < deg f`, and `D` the diagonal matrix of the `μ(α) g(α)`, `μ(α)` the
-multiplicity of the root `α`. -/
+/-- *Hermite's matrix as a weighted Gram matrix.* Over a field {lean}`L` in which {lean}`f` splits,
+the image of $`\operatorname{Her}(f, g)` is $`V^T D V`, with $`V = (\alpha^j)` the rectangular
+Vandermonde matrix of the distinct roots $`\alpha` of {lean}`f` in {lean}`L`, $`j < \deg f`, and
+$`D` the diagonal matrix of the $`\mu(\alpha) g(\alpha)`, $`\mu(\alpha)` the multiplicity of the
+root $`\alpha`. -/
 theorem map_hermiteMatrix_eq_transpose_mul_diagonal_mul {f : K[X]}
     (hf : (f.map (algebraMap K L)).Splits) (g : K[X]) :
     (hermiteMatrix f g).map (algebraMap K L) =
@@ -248,9 +265,10 @@ theorem map_hermiteMatrix_eq_transpose_mul_diagonal_mul {f : K[X]}
   refine Finset.sum_congr rfl fun α _ ↦ ?_
   rw [count_roots, nsmul_eq_mul, mul_assoc]
 
-/-- **Hermite's theorem, rank, in every characteristic.** Over a field `L` in which `f` splits,
-the rank of `Her(f, g)` is the number of distinct roots `α` of `f` in `L` with `μ(α) g(α) ≠ 0`
-in `L`, `μ(α)` the multiplicity of `α`. -/
+/-- *Hermite's theorem, rank, in every characteristic.* Over a field {lean}`L` in which {lean}`f`
+splits, the rank of $`\operatorname{Her}(f, g)` is the number of distinct roots $`\alpha` of
+{lean}`f` in {lean}`L` with $`\mu(\alpha) g(\alpha) \ne 0` in {lean}`L`, $`\mu(\alpha)` the
+multiplicity of $`\alpha`. -/
 theorem rank_hermiteMatrix_eq_card_filter {f : K[X]} (hf : (f.map (algebraMap K L)).Splits)
     (g : K[X]) :
     (hermiteMatrix f g).rank =
@@ -274,10 +292,11 @@ theorem rank_hermiteMatrix_eq_card_filter {f : K[X]} (hf : (f.map (algebraMap K 
   ext α
   simp [s, and_assoc, and_left_comm]
 
-/-- **Hermite's theorem, rank** (Basu–Pollack–Roy, Theorem 4.57, p. 130, over a real closed
-field). If `char K = 0` or `deg f < char K`, then over a field `L` in which `f` splits, for
-instance an algebraically closed extension of `K`, the rank of `Her(f, g)` is the number of
-distinct roots `α` of `f` in `L` with `g(α) ≠ 0`. -/
+/-- *Hermite's theorem, rank* (Basu–Pollack–Roy, Theorem 4.57, p. 130, over a real closed field). If
+$`\operatorname{char} K = 0` or $`\deg f < \operatorname{char} K`, then over a field {lean}`L` in
+which {lean}`f` splits, for instance an algebraically closed extension of {lean}`K`, the rank of
+$`\operatorname{Her}(f, g)` is the number of distinct roots $`\alpha` of {lean}`f` in {lean}`L` with
+$`g(\alpha) \ne 0`. -/
 theorem rank_hermiteMatrix {f : K[X]} (hK : ringChar K = 0 ∨ f.natDegree < ringChar K)
     (hf : (f.map (algebraMap K L)).Splits) (g : K[X]) :
     (hermiteMatrix f g).rank =
@@ -299,8 +318,9 @@ theorem rank_hermiteMatrix {f : K[X]} (hK : ringChar K = 0 ∨ f.natDegree < rin
     · exact fun h ↦ (Nat.le_of_dvd hpos h).not_gt (hle.trans_lt hK)
   rw [ne_eq, mul_eq_zero, not_or, and_iff_right hμ]
 
-/-- **Sylvester–Hermite, rank.** If `char K = 0` or `deg f < char K`, the rank of `Her(f, 1)` is
-the number of distinct roots of `f` in a field `L` in which `f` splits. -/
+/-- *Sylvester–Hermite, rank.* If $`\operatorname{char} K = 0` or $`\deg f < \operatorname{char} K`,
+the rank of $`\operatorname{Her}(f, 1)` is the number of distinct roots of {lean}`f` in a field
+{lean}`L` in which {lean}`f` splits. -/
 theorem rank_hermiteMatrix_one {f : K[X]} (hK : ringChar K = 0 ∨ f.natDegree < ringChar K)
     (hf : (f.map (algebraMap K L)).Splits) :
     (hermiteMatrix f 1).rank = (f.map (algebraMap K L)).roots.toFinset.card := by
@@ -310,8 +330,8 @@ end Rank
 
 section Bezout
 
-/-- Column `b` of `H Her(f, g)`, `H` the Horner matrix of `f`, holds the coefficients of the
-remainder of `f′ g Xᵇ` modulo `f`. -/
+/-- Column {lean}`b` of $`H \operatorname{Her}(f, g)`, $`H` the Horner matrix of {lean}`f`, holds
+the coefficients of the remainder of $`f' g X^b` modulo {lean}`f`. -/
 theorem hornerMatrix_mul_hermiteMatrix_apply (f g : K[X]) (i b : Fin f.natDegree) :
     (hornerMatrix f * hermiteMatrix f g) i b =
       (derivative f * (g * X ^ (b : ℕ)) % f).coeff i := by
@@ -319,10 +339,11 @@ theorem hornerMatrix_mul_hermiteMatrix_apply (f g : K[X]) (i b : Fin f.natDegree
     ← Fin.sum_univ_eq_sum_range]
   simp only [hornerMatrix_apply, hermiteMatrix_apply, mul_assoc, ← pow_add, add_comm (b : ℕ)]
 
-/-- **Hermite's matrix and the Bézout matrix** (Basu–Pollack–Roy, Proposition 9.20, p. 337, and
-Remark 9.21, p. 338). The Bézout matrix of `f` and the remainder of `f′ g` modulo `f`, at size
-`deg f`, is `H Her(f, g) H`, with `H` the Horner matrix of `f`. As `H` is symmetric and
-invertible (`Polynomial.det_hornerMatrix_ne_zero`), the two matrices are congruent. -/
+/-- *Hermite's matrix and the Bézout matrix* (Basu–Pollack–Roy, Proposition 9.20, p. 337, and Remark
+9.21, p. 338). The Bézout matrix of {lean}`f` and the remainder of $`f' g` modulo {lean}`f`, at size
+$`\deg f`, is $`H \operatorname{Her}(f, g) H`, with $`H` the Horner matrix of {lean}`f`. As $`H` is
+symmetric and invertible ({name}`Polynomial.det_hornerMatrix_ne_zero`), the two matrices are
+congruent. -/
 theorem bezout_derivative_mul_mod_eq (f g : K[X]) :
     bezout f (derivative f * g % f) f.natDegree =
       hornerMatrix f * hermiteMatrix f g * hornerMatrix f := by
@@ -348,8 +369,8 @@ theorem bezout_derivative_mul_mod_eq (f g : K[X]) :
   rw [map_smul, smul_eq_C_mul, coeff_C_mul, modByMonicHom_apply, ← mod_def,
     hornerMatrix_mul_hermiteMatrix_apply, hornerMatrix_apply_eq_coeff_iterate_divX, mul_comm]
 
-/-- The Bézout matrix of `f` and the remainder of `f′ g` modulo `f`, at size `deg f`, has the rank
-of Hermite's matrix `Her(f, g)`. -/
+/-- The Bézout matrix of {lean}`f` and the remainder of $`f' g` modulo {lean}`f`, at size $`\deg f`,
+has the rank of Hermite's matrix $`\operatorname{Her}(f, g)`. -/
 theorem rank_bezout_derivative_mul_mod (f g : K[X]) :
     (bezout f (derivative f * g % f) f.natDegree).rank = (hermiteMatrix f g).rank := by
   have hH : IsUnit (hornerMatrix f).det := (det_hornerMatrix_ne_zero f).isUnit

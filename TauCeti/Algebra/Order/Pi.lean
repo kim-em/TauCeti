@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Algebra.Order.IsBotOne
 public import Mathlib.Algebra.Order.Pi
 public import Mathlib.Data.Set.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise order and single-coordinate functions
@@ -18,13 +21,14 @@ When zero is the bottom element in each coordinate, a single-coordinate function
 another function precisely when its value at the selected coordinate is below the other
 function's value there.
 
-`MonotoneOn.abs_apply_sub_le` bounds the distance between two outputs of a monotone
+{forward}`MonotoneOn.abs_apply_sub_le` bounds the distance between two outputs of a monotone
 operator on families using the images of their pointwise maximum and minimum. This is the
-order-theoretic step of the cell entropy argument of M. G. Crandall and A. Majda,
-*Monotone difference approximations for scalar conservation laws*, Mathematics of Computation
-34 (1980), 1–21, adapted from B. Braams, `lean-NASC`,
-`NASC/ConservationLaws/Basic.lean`, `monotoneUpdate_entropy_inequality`,
-<https://github.com/bjbraams/lean-NASC>.
+order-theoretic step of the cell entropy argument of M. G. Crandall and A. Majda, _Monotone
+difference approximations for scalar conservation laws_, Mathematics of Computation 34 (1980), 1–21,
+adapted from B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC), file
+NASC/ConservationLaws/Basic.lean,
+{name (scope := "TauCeti.NumericalAnalysis.ConservationLaws.MonotoneScheme")}`monotoneUpdate_entropy_inequality`,
+{url}`https://github.com/bjbraams/lean-NASC`.
 -/
 
 public section
@@ -44,7 +48,7 @@ end Pi
 
 variable {ι κ G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G]
 
-/-- For a monotone operator on families taking values in `I`, the images of the pointwise
+/-- For a monotone operator on families taking values in {lean}`I`, the images of the pointwise
 maximum and minimum bound the absolute difference of the outputs at each coordinate. -/
 theorem MonotoneOn.abs_apply_sub_le {S : (ι → G) → κ → G} {I : Set G}
     (hmono : MonotoneOn S (Set.univ.pi fun _ ↦ I)) {v w : ι → G}

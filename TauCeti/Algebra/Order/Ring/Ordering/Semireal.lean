@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.Order.Ring.Ordering.Extension
 public import Mathlib.Algebra.Ring.Semireal.Basic
 
+set_option doc.verso true
+
 /-! # Ordering formally real fields
 
 The sums of squares in a formally real field form a preordering
-(Mathlib's `Subsemiring.IsPreordering.sumSq`), which extends to an ordering. This supplies an
-order when deriving polynomial intermediate value from `IsRealClosed`.
+(Mathlib's {name}`Subsemiring.IsPreordering.sumSq`), which extends to an ordering. This supplies an
+order when deriving polynomial intermediate value from {forward}`IsRealClosed`.
 
 ## References
 

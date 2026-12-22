@@ -10,21 +10,24 @@ public import Mathlib.Data.Finset.Lattice.Fold
 
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-!
 # Degrees and leading coefficients of Ore polynomials
 
-The degree filtration of an Ore extension is preserved by multiplication. At the top degree,
-the skew derivation contributes nothing: the coefficient of degree `m + n` in a product with
-degree bounds `m` and `n` is `coeff p m * σ^[m] (coeff q n)`. Consequently an Ore extension
-over a semiring without zero divisors has no zero divisors when its coefficient endomorphism is
-injective; in particular an Ore extension of a division ring is a domain. This is the leading-term
-calculation used in iterated Ore presentations, and in division with remainder.
+The degree filtration of an Ore extension is preserved by multiplication. At the top degree, the
+skew derivation contributes nothing: the coefficient of degree $`m + n` in a product with degree
+bounds $`m` and $`n` is
+$`\operatorname{coeff}(p, m) \cdot \sigma^{[m]}(\operatorname{coeff}(q, n))`. Consequently an Ore
+extension over a semiring without zero divisors has no zero divisors when its coefficient
+endomorphism is injective; in particular an Ore extension of a division ring is a domain. This is
+the leading-term calculation used in iterated Ore presentations, and in division with remainder.
 
-The convention `natDegree 0 = 0` agrees with ordinary polynomials.
+The convention $`\operatorname{natDegree}(0) = 0` agrees with ordinary polynomials.
 
 ## References
 
-* P. M. Cohn, *Free Rings and Their Relations*, second edition, Chapter 2.
+* P. M. Cohn, _Free Rings and Their Relations_, second edition, Chapter 2.
 -/
 
 public noncomputable section
@@ -119,8 +122,8 @@ theorem leadingCoeff_eq_zero {p : OreExtension σ δ} : p.leadingCoeff = 0 ↔ p
 theorem leadingCoeff_zero : leadingCoeff (0 : OreExtension σ δ) = 0 :=
   leadingCoeff_eq_zero.mpr rfl
 
-/-- An Ore polynomial is zero or of degree less than `n` exactly when its coefficients vanish in
-degrees `n` and above. -/
+/-- An Ore polynomial is zero or of degree less than {lean}`n` exactly when its coefficients vanish
+in degrees {lean}`n` and above. -/
 theorem eq_zero_or_natDegree_lt_iff {p : OreExtension σ δ} {n : ℕ} :
     p = 0 ∨ p.natDegree < n ↔ ∀ i, n ≤ i → coeff p i = 0 := by
   refine ⟨?_, fun h ↦ or_iff_not_imp_left.mpr fun hp ↦ lt_of_not_ge fun hn ↦ hp ?_⟩
@@ -172,7 +175,7 @@ theorem natDegree_X_mul_le (p : OreExtension σ δ) :
     rw [coeff_X_mul_succ, coeff_eq_zero_of_natDegree_lt (by omega),
       coeff_eq_zero_of_natDegree_lt (by omega), map_zero, map_zero, add_zero]
 
-/-- Left multiplication by `Xᵐ` raises a degree bound by at most `m`. -/
+/-- Left multiplication by $`X^m` raises a degree bound by at most {lean}`m`. -/
 theorem natDegree_X_pow_mul_le (p : OreExtension σ δ) (m : ℕ) :
     (X ^ m * p).natDegree ≤ m + p.natDegree := by
   induction m with
@@ -192,13 +195,14 @@ theorem coeff_X_pow_mul_add (p : OreExtension σ δ) (m n : ℕ) (hp : p.natDegr
     rw [pow_succ', mul_assoc, Nat.add_right_comm m 1 n, coeff_X_mul_succ, ih,
       coeff_eq_zero_of_natDegree_lt h, map_zero, add_zero, Function.iterate_succ_apply']
 
-/-- The top coefficient of `Xⁿ * C b` is `σⁿ b`. -/
+/-- The top coefficient of $`X^n \cdot C(b)` is $`\sigma^n b`. -/
 @[simp]
 theorem coeff_X_pow_mul_C_self (n : ℕ) (b : R) :
     coeff (X ^ n * C (σ := σ) (δ := δ) b) n = (σ : R → R)^[n] b := by
   simpa using coeff_X_pow_mul_add (C (σ := σ) (δ := δ) b) n 0 (by simp)
 
-/-- The monomial `Xⁿ * C b` with its coefficient on the right has degree at most `n`. -/
+/-- The monomial $`X^n \cdot C(b)` with its coefficient on the right has degree at most {lean}`n`.
+-/
 theorem natDegree_X_pow_mul_C_le (n : ℕ) (b : R) :
     natDegree (X ^ n * C (σ := σ) (δ := δ) b) ≤ n := by
   simpa using natDegree_X_pow_mul_le (C (σ := σ) (δ := δ) b) n
@@ -242,8 +246,8 @@ theorem coeff_mul_degree_add_degree (p q : OreExtension σ δ) :
       p.leadingCoeff * (σ : R → R)^[p.natDegree] q.leadingCoeff :=
   coeff_mul_add_eq_of_natDegree_le le_rfl le_rfl
 
-/-- An Ore polynomial with no coefficients in degrees `n` and above is the sum of its monomials of
-degree less than `n`. -/
+/-- An Ore polynomial with no coefficients in degrees {lean}`n` and above is the sum of its
+monomials of degree less than {lean}`n`. -/
 theorem eq_sum_fin_monomial {B : OreExtension σ δ} {n : ℕ} (hB : ∀ i, n ≤ i → coeff B i = 0) :
     B = ∑ i : Fin n, monomial (i : ℕ) (coeff B i) := by
   ext j

@@ -9,28 +9,34 @@ public import Mathlib.Algebra.Polynomial.Eval.Coeff
 public import Mathlib.Algebra.Polynomial.Monic
 import TauCeti.Algebra.BigOperators.AlternatingSum
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiples of `1 + X` and alternating partial sums
+# Multiples of $`1 + X` and alternating partial sums
 
-For a finite sequence `d₀, …, d_N` in a ring, write
-`qₙ = dₙ - dₙ₋₁ + ⋯ ± d₀ = ∑ᵢ₌₀ⁿ (-1)ⁿ⁻ⁱ dᵢ` for its alternating partial sums. Telescoping gives
-the decomposition `∑ᵢ₌₀ᴺ dᵢ Xⁱ = (1 + X) ∑ₙ₌₀ᴺ⁻¹ qₙ Xⁿ + q_N X^N`
-(`Polynomial.sum_range_monomial_eq_one_add_X_mul_add_monomial`). So `1 + X` divides the polynomial
-exactly when `q_N = 0`, and then the quotient is `∑ₙ₌₀ᴺ⁻¹ qₙ Xⁿ`
-(`Polynomial.sum_range_monomial_eq_one_add_X_mul_iff`).
+For a finite sequence $`d_0, \ldots, d_N` in a ring, write
+$`q_n = d_n - d_{n-1} + \cdots \pm d_0 = \sum_{i=0}^{n} (-1)^{n-i} d_i` for its alternating partial
+sums. Telescoping gives the decomposition
+$`\sum_{i=0}^{N} d_i X^i = (1 + X) \sum_{n=0}^{N-1} q_n X^n + q_N X^N`
+({forward}`Polynomial.sum_range_monomial_eq_one_add_X_mul_add_monomial`). So $`1 + X` divides the
+polynomial exactly when $`q_N = 0`, and then the quotient is $`\sum_{n=0}^{N-1} q_n X^n`
+({forward}`Polynomial.sum_range_monomial_eq_one_add_X_mul_iff`).
 
-Over `ℕ` this characterizes the numerical shape of the Morse inequalities. For sequences
-`b, c : ℕ → ℕ`, there is a polynomial `Q` with natural coefficients such that
-`∑ᵢ₌₀ᴺ cᵢ Xⁱ = ∑ᵢ₌₀ᴺ bᵢ Xⁱ + (1 + X) Q` if and only if the alternating partial sums satisfy
-`bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ cₙ - cₙ₋₁ + ⋯ ± c₀` for `n < N`, with equality for `n = N`
-(`Polynomial.exists_sum_range_monomial_eq_add_one_add_X_mul_iff`). If moreover `bᵢ = cᵢ` for
-`i > N`, then the coefficient of `Xⁿ` in `Q` is the difference of the two alternating partial sums
-in degree `n`, for every `n` (`Polynomial.coeff_eq_sum_range_neg_one_pow_mul_sub`).
+Over $`\mathbb{N}` this characterizes the numerical shape of the Morse inequalities. For sequences
+$`b, c : \mathbb{N} \to \mathbb{N}`, there is a polynomial $`Q` with natural coefficients such that
+$`\sum_{i=0}^{N} c_i X^i = \sum_{i=0}^{N} b_i X^i + (1 + X) Q` if and only if the alternating
+partial sums satisfy $`b_n - b_{n-1} + \cdots \pm b_0 \le c_n - c_{n-1} + \cdots \pm c_0` for
+$`n < N`, with equality for $`n = N`
+({forward}`Polynomial.exists_sum_range_monomial_eq_add_one_add_X_mul_iff`). If moreover $`b_i = c_i`
+for $`i > N`, then the coefficient of $`X^n` in $`Q` is the difference of the two alternating
+partial sums in degree $`n`, for every $`n`
+({forward}`Polynomial.coeff_eq_sum_range_neg_one_pow_mul_sub`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
 -/
 
@@ -44,10 +50,11 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- **Telescoping against `1 + X`.** `∑ᵢ₌₀ᴺ dᵢ Xⁱ = (1 + X) ∑ₙ₌₀ᴺ⁻¹ qₙ Xⁿ + q_N X^N`, where
-`qₙ = ∑ᵢ₌₀ⁿ (-1)ⁿ⁻ⁱ dᵢ`. This is not division with remainder by the monic `1 + X` (whose
-remainder is the constant `(-1)ᴺ q_N`), but it shows that `1 + X` divides the left side when
-`q_N = 0`. -/
+/-- *Telescoping against $`1 + X`.*
+$`\sum_{i=0}^{N} d_i X^i = (1 + X) \sum_{n=0}^{N-1} q_n X^n + q_N X^N`, where
+$`q_n = \sum_{i=0}^{n} (-1)^{n-i} d_i`. This is not division with remainder by the monic $`1 + X`
+(whose remainder is the constant $`(-1)^N q_N`), but it shows that $`1 + X` divides the left side
+when $`q_N = 0`. -/
 theorem sum_range_monomial_eq_one_add_X_mul_add_monomial (d : ℕ → R) (N : ℕ) :
     ∑ i ∈ range (N + 1), monomial i (d i) =
       (1 + X) * ∑ n ∈ range N, monomial n (∑ i ∈ range (n + 1), (-1) ^ (n - i) * d i) +
@@ -61,8 +68,9 @@ theorem sum_range_monomial_eq_one_add_X_mul_add_monomial (d : ℕ → R) (N : �
     rw [mul_add, add_mul 1 X (monomial N _), one_mul, X_mul_monomial]
     abel
 
-/-- `1 + X` divides `∑ᵢ₌₀ᴺ dᵢ Xⁱ`, with quotient `Q`, exactly when the alternating sum
-`q_N = ∑ᵢ₌₀ᴺ (-1)ᴺ⁻ⁱ dᵢ` vanishes and `Q = ∑ₙ₌₀ᴺ⁻¹ qₙ Xⁿ`. -/
+/-- $`1 + X` divides $`\sum_{i=0}^{N} d_i X^i`, with quotient {lean}`Q`, exactly when the
+alternating sum $`q_N = \sum_{i=0}^{N} (-1)^{N-i} d_i` vanishes and $`Q = \sum_{n=0}^{N-1} q_n X^n`.
+-/
 theorem sum_range_monomial_eq_one_add_X_mul_iff (d : ℕ → R) (N : ℕ) {Q : R[X]} :
     ∑ i ∈ range (N + 1), monomial i (d i) = (1 + X) * Q ↔
       ∑ i ∈ range (N + 1), (-1) ^ (N - i) * d i = 0 ∧
@@ -92,8 +100,9 @@ section Nat
 
 variable (b c : ℕ → ℕ) (N : ℕ)
 
-/-- Mapping an identity `∑ᵢ₌₀ᴺ cᵢ Xⁱ = ∑ᵢ₌₀ᴺ bᵢ Xⁱ + (1 + X) Q` over `ℕ` to `ℤ` exhibits
-`∑ᵢ₌₀ᴺ (cᵢ - bᵢ) Xⁱ` as a multiple of `1 + X`. -/
+/-- Mapping an identity $`\sum_{i=0}^{N} c_i X^i = \sum_{i=0}^{N} b_i X^i + (1 + X) Q` over
+$`\mathbb{N}` to $`\mathbb{Z}` exhibits $`\sum_{i=0}^{N} (c_i - b_i) X^i` as a multiple of $`1 + X`.
+-/
 private theorem sum_range_monomial_sub_eq_one_add_X_mul {Q : ℕ[X]}
     (h : ∑ i ∈ range (N + 1), monomial i (c i) =
       ∑ i ∈ range (N + 1), monomial i (b i) + (1 + X) * Q) :
@@ -104,7 +113,8 @@ private theorem sum_range_monomial_sub_eq_one_add_X_mul {Q : ℕ[X]}
   simp only [monomial_sub, sum_sub_distrib, h']
   ring
 
-/-- The alternating partial sums of `c - b` are the differences of those of `c` and `b`. -/
+/-- The alternating partial sums of $`c - b` are the differences of those of {lean}`c` and
+{lean}`b`. -/
 private theorem sum_range_neg_one_pow_mul_natCast_sub (n : ℕ) :
     ∑ i ∈ range (n + 1), (-1 : ℤ) ^ (n - i) * ((c i : ℤ) - b i) =
       ∑ i ∈ range (n + 1), (-1 : ℤ) ^ (n - i) * c i -
@@ -112,8 +122,9 @@ private theorem sum_range_neg_one_pow_mul_natCast_sub (n : ℕ) :
   simp only [mul_sub, sum_sub_distrib]
 
 variable {b c} in
-/-- If `Q ∈ ℕ[X]` maps to `∑ₙ₌₀ᴹ⁻¹ qₙ Xⁿ` in `ℤ[X]`, where `qₙ` are the alternating partial sums of
-`c - b`, then for `n < M` the coefficient of `Xⁿ` in `Q` is `qₙ`. -/
+/-- If $`Q \in \mathbb{N}[X]` maps to $`\sum_{n=0}^{M-1} q_n X^n` in $`\mathbb{Z}[X]`, where $`q_n`
+are the alternating partial sums of $`c - b`, then for $`n < M` the coefficient of $`X^n` in
+{lean}`Q` is $`q_n`. -/
 private theorem coeff_eq_of_map_eq_sum_range_monomial {Q : ℕ[X]} {M : ℕ}
     (hQ : Q.map (Nat.castRingHom ℤ) =
       ∑ n ∈ range M, monomial n (∑ i ∈ range (n + 1), (-1 : ℤ) ^ (n - i) * ((c i : ℤ) - b i)))
@@ -123,9 +134,11 @@ private theorem coeff_eq_of_map_eq_sum_range_monomial {Q : ℕ[X]} {M : ℕ}
   simpa [coeff_map, finsetSum_coeff, coeff_monomial, Finsupp.single_apply, hn,
     sum_range_neg_one_pow_mul_natCast_sub] using congrArg (fun q : ℤ[X] ↦ q.coeff n) hQ
 
-/-- **Polynomial form of the Morse inequalities.** For `b, c : ℕ → ℕ`, there is a polynomial
-`Q ∈ ℕ[X]` with `∑ᵢ₌₀ᴺ cᵢ Xⁱ = ∑ᵢ₌₀ᴺ bᵢ Xⁱ + (1 + X) Q` if and only if
-`bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ cₙ - cₙ₋₁ + ⋯ ± c₀` for every `n < N`, with equality for `n = N`. -/
+/-- *Polynomial form of the Morse inequalities.* For $`b, c : \mathbb{N} \to \mathbb{N}`, there is a
+polynomial $`Q \in \mathbb{N}[X]` with
+$`\sum_{i=0}^{N} c_i X^i = \sum_{i=0}^{N} b_i X^i + (1 + X) Q` if and only if
+$`b_n - b_{n-1} + \cdots \pm b_0 \le c_n - c_{n-1} + \cdots \pm c_0` for every $`n < N`, with
+equality for $`n = N`. -/
 theorem exists_sum_range_monomial_eq_add_one_add_X_mul_iff :
     (∃ Q : ℕ[X], ∑ i ∈ range (N + 1), monomial i (c i) =
         ∑ i ∈ range (N + 1), monomial i (b i) + (1 + X) * Q) ↔
@@ -159,8 +172,9 @@ theorem exists_sum_range_monomial_eq_add_one_add_X_mul_iff :
     ring
 
 variable {b c N} in
-/-- If `∑ᵢ₌₀ᴺ cᵢ Xⁱ = ∑ᵢ₌₀ᴺ bᵢ Xⁱ + (1 + X) Q` in `ℕ[X]`, and `bᵢ = cᵢ` for `i > N`, then the
-coefficient of `Xⁿ` in `Q` is `(cₙ - cₙ₋₁ + ⋯ ± c₀) - (bₙ - bₙ₋₁ + ⋯ ± b₀)`, for every `n`. -/
+/-- If $`\sum_{i=0}^{N} c_i X^i = \sum_{i=0}^{N} b_i X^i + (1 + X) Q` in $`\mathbb{N}[X]`, and
+$`b_i = c_i` for $`i > N`, then the coefficient of $`X^n` in {lean}`Q` is
+$`(c_n - c_{n-1} + \cdots \pm c_0) - (b_n - b_{n-1} + \cdots \pm b_0)`, for every {lean}`n`. -/
 theorem coeff_eq_sum_range_neg_one_pow_mul_sub {Q : ℕ[X]}
     (h : ∑ i ∈ range (N + 1), monomial i (c i) =
       ∑ i ∈ range (N + 1), monomial i (b i) + (1 + X) * Q)

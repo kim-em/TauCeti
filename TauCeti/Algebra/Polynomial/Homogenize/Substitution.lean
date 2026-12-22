@@ -9,14 +9,17 @@ public import TauCeti.Algebra.Polynomial.Homogenize.Basic
 public import TauCeti.RingTheory.MvPolynomial.LinearSubst
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 
+set_option doc.verso true
+
 /-!
 # Homogeneous substitution on univariate polynomials
 
-View a polynomial of degree at most `n` as a binary form of degree `n`, with the second
-variable specialized to one. A matrix with rows `(a, b)` and `(c, d)` acts by substituting
-`a X + b` and `c X + d` into the two homogeneous variables. This works over any commutative
-semiring, including when the degree drops or the matrix is singular. The operation transports
-`MvPolynomial.linearSubstRep` to the univariate coordinates and composes in reverse matrix order.
+View a polynomial of degree at most $`n` as a binary form of degree $`n`, with the second variable
+specialized to one. A matrix with rows $`(a, b)` and $`(c, d)` acts by substituting $`a X + b` and
+$`c X + d` into the two homogeneous variables. This works over any commutative semiring, including
+when the degree drops or the matrix is singular. The operation transports
+{name}`MvPolynomial.linearSubstRep` to the univariate coordinates and composes in reverse matrix
+order.
 -/
 
 public section
@@ -27,8 +30,8 @@ namespace Polynomial
 
 variable {R : Type*} [CommSemiring R]
 
-/-- Substitute a matrix in the degree-`n` homogenization of `p` and dehomogenize at `(X, 1)`.
-Only coefficients of degree at most `n` enter the substitution. -/
+/-- Substitute a matrix in the degree-{lean}`n` homogenization of {lean}`p` and dehomogenize at
+$`(X, 1)`. Only coefficients of degree at most {lean}`n` enter the substitution. -/
 noncomputable def homogSubst (p : R[X]) (n : ℕ) (M : Matrix (Fin 2) (Fin 2) R) : R[X] :=
   MvPolynomial.aeval ![X, 1] (MvPolynomial.linearSubst M (p.homogenize n))
 
@@ -42,7 +45,7 @@ theorem homogSubst_eq_aeval (p : R[X]) (n : ℕ) (M : Matrix (Fin 2) (Fin 2) R) 
   fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
 /-- Homogeneous substitution is division-free, with one term for each pair of exponents
-adding to `n`. -/
+adding to {lean}`n`. -/
 theorem homogSubst_eq_sum (p : R[X]) (n : ℕ) (M : Matrix (Fin 2) (Fin 2) R) :
     p.homogSubst n M =
       ∑ k ∈ Finset.range (n + 1), C (p.coeff k) *
@@ -61,7 +64,7 @@ theorem homogSubst_congr {p q : R[X]} {n : ℕ}
   exact Finset.sum_congr rfl fun i hi ↦ by
     rw [h i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))]
 
-/-- The homogeneous substitution of degree `n` has degree at most `n`. -/
+/-- The homogeneous substitution of degree {lean}`n` has degree at most {lean}`n`. -/
 @[grind! .]
 theorem natDegree_homogSubst_le (p : R[X]) (n : ℕ) (M : Matrix (Fin 2) (Fin 2) R) :
     (p.homogSubst n M).natDegree ≤ n := by
@@ -77,7 +80,7 @@ theorem homogenize_homogSubst (p : R[X]) (n : ℕ) (M : Matrix (Fin 2) (Fin 2) R
   homogenize_eq_of_isHomogeneous ((isHomogeneous_homogenize p).linearSubst M) (by rw [homogSubst])
 
 /-- In univariate coordinates homogeneous substitution is the action of
-`MvPolynomial.linearSubstRep` on binary forms of degree `n`. -/
+{name}`MvPolynomial.linearSubstRep` on binary forms of degree {lean}`n`. -/
 theorem homogSubst_eq_aeval_linearSubstRep (p : R[X]) (n : ℕ) (M : Matrix (Fin 2) (Fin 2) R) :
     p.homogSubst n M = MvPolynomial.aeval ![X, 1]
       (MvPolynomial.linearSubstRep (Fin 2) R n (MulOpposite.op M)
@@ -90,7 +93,7 @@ theorem homogSubst_one (p : R[X]) {n : ℕ} (hp : p.natDegree ≤ n) :
     p.homogSubst n 1 = p := by
   simp [homogSubst, hp]
 
-/-- Substituting first along `M` and then along `N` substitutes along `M * N`. -/
+/-- Substituting first along {lean}`M` and then along {lean}`N` substitutes along $`M \cdot N`. -/
 theorem homogSubst_mul_matrix (p : R[X]) (n : ℕ) (M N : Matrix (Fin 2) (Fin 2) R) :
     p.homogSubst n (M * N) = (p.homogSubst n M).homogSubst n N := by
   conv_rhs => rw [homogSubst]
@@ -133,23 +136,23 @@ theorem homogSubst_smul_matrix (p : R[X]) (n : ℕ) (r : R) (M : Matrix (Fin 2) 
     p.homogSubst n (r • M) = r ^ n • p.homogSubst n M := by
   simp [homogSubst, (isHomogeneous_homogenize p).linearSubst_smul]
 
-/-- Substituting along the scalar matrix `r • 1` multiplies a polynomial of degree at most the
-formal degree `n` by `r ^ n`. -/
+/-- Substituting along the scalar matrix $`r \cdot 1` multiplies a polynomial of degree at most the
+formal degree {lean}`n` by $`r^n`. -/
 theorem homogSubst_scalar (p : R[X]) {n : ℕ} (hp : p.natDegree ≤ n) (r : R) :
     p.homogSubst n (Matrix.scalar (Fin 2) r) = C (r ^ n) * p := by
   rw [Matrix.scalar_apply, ← Matrix.smul_one_eq_diagonal, homogSubst_smul_matrix,
     homogSubst_one p hp, smul_eq_C_mul]
 
-/-- Substituting along an affine matrix `[[a, b], [0, 1]]` composes a polynomial of degree at most
-the formal degree `n` with `a X + b`: the second homogeneous variable is not rescaled. -/
+/-- Substituting along an affine matrix $`[[a, b], [0, 1]]` composes a polynomial of degree at most
+the formal degree {lean}`n` with $`a X + b`: the second homogeneous variable is not rescaled. -/
 theorem homogSubst_eq_comp (p : R[X]) {n : ℕ} (hp : p.natDegree ≤ n) (a b : R) :
     p.homogSubst n !![a, b; 0, 1] = p.comp (C a * X + C b) := by
   rw [homogSubst_eq_sum, comp, eval₂_eq_sum_range' C (Nat.lt_succ_of_le hp)]
   simp
 
-/-- Substituting along a diagonal matrix `[[c, 0], [0, d]]` multiplies the coefficient of `X ^ k`
-by `c ^ k * d ^ (n - k)` for `k` up to the formal degree `n`, and drops the coefficients of
-higher degree. -/
+/-- Substituting along a diagonal matrix $`[[c, 0], [0, d]]` multiplies the coefficient of $`X^k` by
+$`c^k \cdot d^{n - k}` for {lean}`k` up to the formal degree {lean}`n`, and drops the coefficients
+of higher degree. -/
 theorem coeff_homogSubst_diagonal (p : R[X]) (n : ℕ) (c d : R) (k : ℕ) :
     (p.homogSubst n !![c, 0; 0, d]).coeff k =
       if k ≤ n then c ^ k * d ^ (n - k) * p.coeff k else 0 := by
@@ -161,8 +164,8 @@ theorem coeff_homogSubst_diagonal (p : R[X]) (n : ℕ) (c d : R) (k : ℕ) :
   simp only [finsetSum_coeff, coeff_C_mul_X_pow, Finset.sum_ite_eq, Finset.mem_range,
     Nat.lt_succ_iff]
 
-/-- Substituting along a matrix `[[a, a], [b, b]]` with two equal columns gives `(X + 1) ^ n`
-times the value at `(a, b)` of the degree-`n` homogenization of `p`. -/
+/-- Substituting along a matrix $`[[a, a], [b, b]]` with two equal columns gives $`(X + 1)^n`
+times the value at $`(a, b)` of the degree-{lean}`n` homogenization of {lean}`p`. -/
 theorem homogSubst_eq_C_mul_X_add_one_pow (p : R[X]) (n : ℕ) (a b : R) :
     p.homogSubst n !![a, a; b, b] =
       C (MvPolynomial.aeval ![a, b] (p.homogenize n)) * (X + 1) ^ n := by
@@ -174,8 +177,8 @@ theorem homogSubst_eq_C_mul_X_add_one_pow (p : R[X]) (n : ℕ) (a b : R) :
   simp [← mul_add_one, mul_pow]
   ring
 
-/-- Substitution distributes over a product at formal degree `m + n` when the factors
-have degrees at most `m` and `n`, respectively. -/
+/-- Substitution distributes over a product at formal degree $`m + n` when the factors
+have degrees at most {lean}`m` and {lean}`n`, respectively. -/
 theorem mul_homogSubst (p q : R[X]) {m n : ℕ} (hp : p.natDegree ≤ m) (hq : q.natDegree ≤ n)
     (M : Matrix (Fin 2) (Fin 2) R) :
     (p * q).homogSubst (m + n) M = p.homogSubst m M * q.homogSubst n M := by
@@ -188,14 +191,15 @@ theorem prod_homogSubst {ι : Type*} (s : Finset ι) (p : ι → R[X]) (n : ι �
     (∏ i ∈ s, p i).homogSubst (∑ i ∈ s, n i) M = ∏ i ∈ s, (p i).homogSubst (n i) M := by
   simp only [homogSubst, homogenize_finsetProd h, map_prod]
 
-/-- Substitution at formal degree `2 * n` sends the square of a polynomial of degree at most `n`
-to the square of its substitution at formal degree `n`. -/
+/-- Substitution at formal degree $`2 \cdot n` sends the square of a polynomial of degree at most
+{lean}`n` to the square of its substitution at formal degree {lean}`n`. -/
 theorem sq_homogSubst (p : R[X]) {n : ℕ} (hp : p.natDegree ≤ n) (M : Matrix (Fin 2) (Fin 2) R) :
     (p ^ 2).homogSubst (2 * n) M = p.homogSubst n M ^ 2 := by
   rw [sq, sq, two_mul, mul_homogSubst p p hp hp]
 
-/-- Substitution at formal degree `k * n` sends the `k`-th power of a polynomial of degree at
-most `n` to the `k`-th power of its substitution at formal degree `n`. -/
+/-- Substitution at formal degree $`k \cdot n` sends the {lean}`k`-th power of a polynomial of
+degree at most {lean}`n` to the {lean}`k`-th power of its substitution at formal degree {lean}`n`.
+-/
 theorem pow_homogSubst (p : R[X]) {n : ℕ} (hp : p.natDegree ≤ n) (k : ℕ)
     (M : Matrix (Fin 2) (Fin 2) R) :
     (p ^ k).homogSubst (k * n) M = p.homogSubst n M ^ k := by
@@ -222,8 +226,8 @@ theorem map_homogSubst {S : Type*} [CommSemiring S] (φ : R →+* S)
   simp only [homogSubst, ← MvPolynomial.aeval_X_one_map, MvPolynomial.map_linearSubst,
     homogenize_map]
 
-/-- The anti-diagonal matrix acts on polynomials of degree at most the formal degree `n` as
-reflection at `n`: it exchanges the two homogeneous variables. -/
+/-- The anti-diagonal matrix acts on polynomials of degree at most the formal degree {lean}`n` as
+reflection at {lean}`n`: it exchanges the two homogeneous variables. -/
 theorem homogSubst_eq_reflect {p : R[X]} {n : ℕ} (hp : p.natDegree ≤ n) :
     p.homogSubst n !![0, 1; 1, 0] = p.reflect n := by
   conv_rhs => rw [← homogSubst_one _ (natDegree_reflect_le.trans (max_le le_rfl hp))]
@@ -231,7 +235,8 @@ theorem homogSubst_eq_reflect {p : R[X]} {n : ℕ} (hp : p.natDegree ≤ n) :
   simp
 
 /-- Exchanging the columns of the matrix reflects the output at the formal degree:
-`∑ pₖ (b X + a)ᵏ (d X + c)ⁿ⁻ᵏ` is `Xⁿ` times `∑ pₖ (a X + b)ᵏ (c X + d)ⁿ⁻ᵏ` at `1 / X`. -/
+$`\sum_k p_k (b X + a)^k (d X + c)^{n-k}` is $`X^n` times $`\sum_k p_k (a X + b)^k (c X + d)^{n-k}`
+at $`1 / X`. -/
 theorem reflect_homogSubst (p : R[X]) (n : ℕ) (a b c d : R) :
     (p.homogSubst n !![a, b; c, d]).reflect n = p.homogSubst n !![b, a; d, c] := by
   rw [← homogSubst_eq_reflect (natDegree_homogSubst_le p n _), ← homogSubst_mul_matrix]
@@ -255,9 +260,10 @@ theorem sub_homogSubst (p q : R[X]) (n : ℕ) (M : Matrix (Fin 2) (Fin 2) R) :
     (p - q).homogSubst n M = p.homogSubst n M - q.homogSubst n M := by
   simp [sub_eq_add_neg]
 
-/-- **Adjugate identity for homogenized linear substitution.** For `natDegree p ≤ n`, substituting
-`a X + b` and `c X + d` into `p.homogenize n`, homogenizing again in degree `n`, and substituting
-the adjugate forms `d X - b` and `-c X + a` scales `p` by `(a * d - b * c) ^ n`. -/
+/-- *Adjugate identity for homogenized linear substitution.* For {lean}`natDegree p ≤ n`,
+substituting $`a X + b` and $`c X + d` into {lean}`p.homogenize n`, homogenizing again in degree
+{lean}`n`, and substituting the adjugate forms $`d X - b` and $`-c X + a` scales {lean}`p` by
+$`(a \cdot d - b \cdot c)^n`. -/
 theorem aeval_adjugate_homogenize_aeval_linear {p : R[X]} {n : ℕ} (hn : p.natDegree ≤ n)
     (a b c d : R) :
     MvPolynomial.aeval ![C d * X - C b, C (-c) * X + C a]
@@ -269,9 +275,10 @@ theorem aeval_adjugate_homogenize_aeval_linear {p : R[X]} {n : ℕ} (hn : p.natD
   simpa [homogSubst_eq_aeval, Matrix.adjugate_fin_two_of, Matrix.det_fin_two_of,
     sub_eq_add_neg] using h
 
-/-- Substituting linear polynomials `a X + b` and `c X + d` of nonzero determinant `a * d - b * c`
-into the degree-`n` homogenization of a nonzero polynomial `p` of degree at most `n` over a
-commutative ring without zero divisors yields a nonzero polynomial. -/
+/-- Substituting linear polynomials $`a X + b` and $`c X + d` of nonzero determinant
+$`a \cdot d - b \cdot c` into the degree-{lean}`n` homogenization of a nonzero polynomial {lean}`p`
+of degree at most {lean}`n` over a commutative ring without zero divisors yields a nonzero
+polynomial. -/
 theorem aeval_linear_homogenize_ne_zero [NoZeroDivisors R] {p : R[X]} (hp : p ≠ 0) {n : ℕ}
     (hn : p.natDegree ≤ n) {a b c d : R} (hdet : a * d - b * c ≠ 0) :
     MvPolynomial.aeval ![C a * X + C b, C c * X + C d] (p.homogenize n) ≠ 0 := by
@@ -280,8 +287,8 @@ theorem aeval_linear_homogenize_ne_zero [NoZeroDivisors R] {p : R[X]} (hp : p �
   rw [h0, homogenize_zero, map_zero, smul_eq_C_mul] at h
   exact mul_ne_zero (C_ne_zero.mpr (pow_ne_zero n hdet)) hp h.symm
 
-/-- Substituting along `M` in degree one sends `X - r` to the affine form
-`(M₀₀ - r M₁₀) X + (M₀₁ - r M₁₁)`. -/
+/-- Substituting along {lean}`M` in degree one sends $`X - r` to the affine form
+$`(M_{00} - r M_{10}) X + (M_{01} - r M_{11})`. -/
 theorem X_sub_C_homogSubst (r : R) (M : Matrix (Fin 2) (Fin 2) R) :
     (X - C r).homogSubst 1 M = C (M 0 0 - r * M 1 0) * X + C (M 0 1 - r * M 1 1) := by
   rw [homogSubst_eq_sum]
@@ -299,8 +306,9 @@ theorem homogSubst_eq_zero_iff [NoZeroDivisors R] {p : R[X]} {n : ℕ} (hp : p.n
   rw [homogSubst_eq_aeval] at h
   exact aeval_linear_homogenize_ne_zero hp0 hp (by rwa [Matrix.det_fin_two] at hM) h
 
-/-- Substitution along `M` at the degree of `(X - r) g` sends `(X - r) g` to the affine form
-`(M₀₀ - r M₁₀) X + (M₀₁ - r M₁₁)` times the substitution of `g` at the degree of `g`. -/
+/-- Substitution along {lean}`M` at the degree of $`(X - r) g` sends $`(X - r) g` to the affine form
+$`(M_{00} - r M_{10}) X + (M_{01} - r M_{11})` times the substitution of {lean}`g` at the degree of
+{lean}`g`. -/
 theorem X_sub_C_mul_homogSubst (g : R[X]) (r : R) (M : Matrix (Fin 2) (Fin 2) R) :
     ((X - C r) * g).homogSubst ((X - C r) * g).natDegree M =
       (C (M 0 0 - r * M 1 0) * X + C (M 0 1 - r * M 1 1)) * g.homogSubst g.natDegree M := by
@@ -316,10 +324,11 @@ section Semifield
 
 variable {K : Type*} [Semifield K]
 
-/-- Evaluating the substitution of a polynomial `p` of degree at most `n` at a point `x` where
-`M₁₀ x + M₁₁` is nonzero gives `(M₁₀ x + M₁₁) ^ n p((M₀₀ x + M₀₁) / (M₁₀ x + M₁₁))`. When
-`M.det ≠ 0`, this says that on polynomials of degree at most `n` substitution is the action of the
-Möbius map of `M`. -/
+/-- Evaluating the substitution of a polynomial {lean}`p` of degree at most {lean}`n` at a point
+{lean}`x` where $`M_{10} x + M_{11}` is nonzero gives
+$`(M_{10} x + M_{11})^n p((M_{00} x + M_{01}) / (M_{10} x + M_{11}))`. When $`\det M \ne 0`, this
+says that on polynomials of degree at most {lean}`n` substitution is the action of the Möbius map of
+{lean}`M`. -/
 theorem eval_homogSubst {p : K[X]} {n : ℕ} (hp : p.natDegree ≤ n)
     (M : Matrix (Fin 2) (Fin 2) K) {x : K} (hx : M 1 0 * x + M 1 1 ≠ 0) :
     (p.homogSubst n M).eval x =

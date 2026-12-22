@@ -9,16 +9,19 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Basic.Sign.Defs
 public import Mathlib.RingTheory.Polynomial.ScaleRoots
 import Mathlib.Basic.Sign.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Polynomial evaluation signs under ordered embeddings
 
 Mapping coefficients and the evaluation point through a strictly monotone ring homomorphism
-preserves the sign of the value. This applies to embeddings into ordered real closures.
-For a ring homomorphism `f` from any semiring into a linearly ordered commutative ring, rescaling
-the roots by a factor `a` with `f a ≠ 0` and multiplying by `a ^ natDegree` preserves the sign of
-`eval₂ f` at the correspondingly rescaled point.
-Over an ordered semiring, polynomials with nonnegative coefficients evaluate to nonnegative values
-at nonnegative elements (`Polynomial.eval_nonneg_of_coeff_nonneg`).
+preserves the sign of the value. This applies to embeddings into ordered real closures. For a ring
+homomorphism $`f` from any semiring into a linearly ordered commutative ring, rescaling the roots by
+a factor $`a` with $`f a \ne 0` and multiplying by $`a^{\operatorname{natDegree}}` preserves the
+sign of {name}`Polynomial.eval₂` with $`f` at the correspondingly rescaled point. Over an ordered
+semiring, polynomials with nonnegative coefficients evaluate to nonnegative values at nonnegative
+elements ({forward}`Polynomial.eval_nonneg_of_coeff_nonneg`).
 -/
 
 public section
@@ -34,8 +37,9 @@ theorem sign_eval_map {R S : Type*} [Semiring R] [LinearOrder R]
   rw [eval_map_apply]
   exact hf.sign_comp _
 
-/-- **Rescaling preserves signs.** Evaluating `C (a ^ q.natDegree) * q.scaleRoots a` at `f a * z`
-multiplies the value of `q` at `z` by the positive square `(f a * f a) ^ q.natDegree`. -/
+/-- *Rescaling preserves signs.* Evaluating {lean}`C (a ^ q.natDegree) * q.scaleRoots a` at
+{lean}`f a * z` multiplies the value of {lean}`q` at {lean}`z` by the positive square
+{lean}`(f a * f a) ^ q.natDegree`. -/
 theorem sign_eval₂_C_pow_mul_scaleRoots {R S : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] [Semiring S] (f : S →+* R) (q : S[X]) {a : S} (ha : f a ≠ 0)
     (z : R) :

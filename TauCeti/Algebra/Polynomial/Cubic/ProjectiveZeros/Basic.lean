@@ -9,40 +9,48 @@ public import Mathlib.Algebra.CubicDiscriminant
 public import Mathlib.Algebra.Polynomial.Homogenize
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 import Mathlib.LinearAlgebra.Projectivization.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective zeros of a binary cubic form
 
-A cubic `P = ⟨a, b, c, d⟩ : Cubic K` over a field `K` is read as the binary cubic form
-`f(u, v) = a u³ + b u² v + c u v² + d v³`, the homogenization `P.toPoly.homogenize 3`
-(`Cubic.homogenize_toPoly`). Since `f` is homogeneous, whether it vanishes at a nonzero vector
-depends only on the line through that vector, so `f` has a well-defined set of zeros
-`Cubic.projectiveZeros P` on the projective line `ℙ¹(K)`, realised as Mathlib's
-`Projectivization K (Fin 2 → K)`.
+A cubic $`P = \langle a, b, c, d \rangle`, an element of {name}`Cubic` $`K` over a field $`K` is
+read as the binary cubic form $`f(u, v) = a u^3 + b u^2 v + c u v^2 + d v^3`, the homogenization
+{name}`Polynomial.homogenize` of {name}`Cubic.toPoly` $`P` in degree $`3`
+({name (scope := "TauCeti.Algebra.Polynomial.Cubic.BinaryForm")}`Cubic.homogenize_toPoly`). Since
+$`f` is homogeneous, whether it vanishes at a nonzero vector depends only on the line through that
+vector, so $`f` has a well-defined set of zeros {forward}`Cubic.projectiveZeros` $`P` on the
+projective line $`\mathbb{P}^1(K)`, realised as Mathlib's {name}`Projectivization` over $`K` of
+{name}`Fin` $`2 \to K`.
 
-The leading coefficient is allowed to vanish, in which case the point `(1 : 0)` is a zero. The zero
-form vanishes on the whole projective line (`Cubic.projectiveZeros_zero`); for a finite field
-`𝔽_q` it therefore has `q + 1` zeros (`Cubic.card_projectiveZeros_zero`). For `K = 𝔽_p` and an
-integral form reduced modulo `p`, the number of these zeros is the quantity `ω_p(f)` of Bhargava,
-Shankar and Tsimerman, which counts the subrings of index `p` of the cubic ring of `f`.
+The leading coefficient is allowed to vanish, in which case the point $`(1 : 0)` is a zero. The zero
+form vanishes on the whole projective line ({forward}`Cubic.projectiveZeros_zero`); for a finite
+field $`\mathbb{F}_q` it therefore has $`q + 1` zeros ({forward}`Cubic.card_projectiveZeros_zero`).
+For $`K = \mathbb{F}_p` and an integral form reduced modulo $`p`, the number of these zeros is the
+quantity $`\omega_p(f)` of Bhargava, Shankar and Tsimerman, which counts the subrings of index $`p`
+of the cubic ring of $`f`.
 
 ## Main definitions
 
-* `Cubic.projectiveZeros P`: the points of `ℙ¹(K)` at which the binary cubic form of `P` vanishes.
+* {forward}`Cubic.projectiveZeros` $`P`: the points of $`\mathbb{P}^1(K)` at which the binary cubic
+  form of $`P` vanishes.
 
 ## Main results
 
-* `Cubic.mk_mem_projectiveZeros_iff`: the class of a nonzero vector `v` is a zero exactly when the
-  form vanishes at `v`.
-* `Cubic.mem_projectiveZeros_iff_eval_rep`: membership can be tested on the chosen representative.
-* `Cubic.projectiveZeros_zero`: every point is a zero of the zero form.
-* `Cubic.card_projectiveZeros_zero`: over a finite field with `q` elements, the zero form has
-  `q + 1` projective zeros.
+* {forward}`Cubic.mk_mem_projectiveZeros_iff`: the class of a nonzero vector $`v` is a zero exactly
+  when the form vanishes at $`v`.
+* {forward}`Cubic.mem_projectiveZeros_iff_eval_rep`: membership can be tested on the chosen
+  representative.
+* {forward}`Cubic.projectiveZeros_zero`: every point is a zero of the zero form.
+* {forward}`Cubic.card_projectiveZeros_zero`: over a finite field with $`q` elements, the zero form
+  has $`q + 1` projective zeros.
 
 ## References
 
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second order
-  terms*, Invent. Math. **193** (2013), 439–499, §3.
+  terms*, Invent. Math. *193* (2013), 439–499, §3.
 -/
 
 public section
@@ -54,9 +62,10 @@ namespace Cubic
 
 variable {K : Type*} [Field K] (P : Cubic K)
 
-/-- The **projective zeros** of the binary cubic form `a u³ + b u² v + c u v² + d v³` of `P`: the
-points of the projective line `ℙ¹(K)` whose line in `K²` the form vanishes on. For homogeneous
-forms this is tested on one nonzero vector of the line (`Cubic.mk_mem_projectiveZeros_iff`). -/
+/-- The *projective zeros* of the binary cubic form $`a u^3 + b u^2 v + c u v^2 + d v^3` of
+{lean}`P`: the points of the projective line $`\mathbb{P}^1(K)` whose line in $`K^2` the form
+vanishes on. For homogeneous forms this is tested on one nonzero vector of the line
+({forward}`Cubic.mk_mem_projectiveZeros_iff`). -/
 def projectiveZeros : Set (ℙ K (Fin 2 → K)) :=
   {x | ∀ v ∈ x.submodule, eval v (P.toPoly.homogenize 3) = 0}
 
@@ -66,8 +75,8 @@ theorem mem_projectiveZeros {x : ℙ K (Fin 2 → K)} :
     x ∈ P.projectiveZeros ↔ ∀ v ∈ x.submodule, eval v (P.toPoly.homogenize 3) = 0 :=
   Iff.rfl
 
-/-- The class of a nonzero vector `v` is a projective zero of `P` exactly when the binary cubic
-form of `P` vanishes at `v`. -/
+/-- The class of a nonzero vector {lean}`v` is a projective zero of {lean}`P` exactly when the
+binary cubic form of {lean}`P` vanishes at {lean}`v`. -/
 @[simp]
 theorem mk_mem_projectiveZeros_iff (v : Fin 2 → K) (hv : v ≠ 0) :
     Projectivization.mk K v hv ∈ P.projectiveZeros ↔ eval v (P.toPoly.homogenize 3) = 0 := by
@@ -77,7 +86,7 @@ theorem mk_mem_projectiveZeros_iff (v : Fin 2 → K) (hv : v ≠ 0) :
     ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true]
   exact ⟨fun h ↦ (h 1).resolve_left one_ne_zero, fun h c ↦ .inr h⟩
 
-/-- Membership in the projective zeros can be tested on the chosen representative `x.rep`. -/
+/-- Membership in the projective zeros can be tested on the chosen representative {lean}`x.rep`. -/
 theorem mem_projectiveZeros_iff_eval_rep (x : ℙ K (Fin 2 → K)) :
     x ∈ P.projectiveZeros ↔ eval x.rep (P.toPoly.homogenize 3) = 0 := by
   conv_lhs => rw [← x.mk_rep]
@@ -88,8 +97,8 @@ theorem mem_projectiveZeros_iff_eval_rep (x : ℙ K (Fin 2 → K)) :
 theorem projectiveZeros_zero : (0 : Cubic K).projectiveZeros = Set.univ :=
   Set.eq_univ_of_forall fun _ _ _ ↦ by simp [Cubic.zero]
 
-/-- Over a finite field with `q` elements, the zero form has `q + 1` projective zeros, the points
-of `ℙ¹(𝔽_q)`. -/
+/-- Over a finite field with $`q` elements, the zero form has $`q + 1` projective zeros, the points
+of $`\mathbb{P}^1(\mathbb{F}_q)`. -/
 theorem card_projectiveZeros_zero [Finite K] :
     Nat.card (0 : Cubic K).projectiveZeros = Nat.card K + 1 := by
   rw [projectiveZeros_zero, Nat.card_univ]

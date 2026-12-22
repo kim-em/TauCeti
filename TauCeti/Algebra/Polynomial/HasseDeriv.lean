@@ -16,58 +16,65 @@ import Mathlib.Data.Nat.Factorial.NatCast
 import Mathlib.Data.Rat.Floor
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Univariate Hasse jets: ordinary jets and nonvanishing on finite sets
 
-The `k`-th ordinary derivative is `k!` times the `k`-th Hasse derivative
-(Mathlib `Polynomial.factorial_smul_hasseDeriv`), so evaluating `D^k f` multiplies `D^[k] f (a)`
-by `k!` (`Polynomial.eval_iterate_derivative_eq_factorial_mul`) and whenever `k!` is a unit an
-ordinary jet vanishes exactly when the corresponding Hasse jet does. In a ring of prime
-characteristic `p` this holds for `k < p` (Mathlib `IsUnit.natCast_factorial_iff_of_charP`) and
-fails at `k = p`, where `D^p` kills every polynomial while `D^[p] X^p = 1`.
+The $`k`-th ordinary derivative is $`k!` times the $`k`-th Hasse derivative (Mathlib
+{name}`Polynomial.factorial_smul_hasseDeriv`), so evaluating $`D^k f` multiplies $`D^k f (a)` by
+$`k!` ({forward}`Polynomial.eval_iterate_derivative_eq_factorial_mul`) and whenever $`k!` is a unit
+an ordinary jet vanishes exactly when the corresponding Hasse jet does. In a ring of prime
+characteristic $`p` this holds for $`k < p` (Mathlib {name}`IsUnit.natCast_factorial_iff_of_charP`)
+and fails at $`k = p`, where $`D^p` kills every polynomial while $`D^p X^p = 1`.
 
-Over an integral domain, the root multiplicity of a nonzero polynomial `P` at `a` is the order of
-its first nonvanishing Hasse derivative at `a`
-(`Polynomial.le_rootMultiplicity_iff_forall_eval_hasseDeriv_eq_zero`), and the sum of its root
-multiplicities over any finite set `S` is at most `P.natDegree`
-(`Polynomial.sum_rootMultiplicity_le_natDegree`). Therefore, whenever `P.natDegree < #S * (k + 1)`,
-some Hasse derivative of `P` of order at most `k` does not vanish at some point of `S`.
+Over an integral domain, the root multiplicity of a nonzero polynomial $`P` at $`a` is the order of
+its first nonvanishing Hasse derivative at $`a`
+({name}`Polynomial.le_rootMultiplicity_iff_forall_eval_hasseDeriv_eq_zero`), and the sum of its root
+multiplicities over any finite set $`S` is at most {name}`Polynomial.natDegree` of $`P`
+({name}`Polynomial.sum_rootMultiplicity_le_natDegree`). Therefore, whenever
+$`\operatorname{natDegree}(P) < \#S \cdot (k + 1)`, some Hasse derivative of $`P` of order at most
+$`k` does not vanish at some point of $`S`.
 
-In characteristic zero, applying this bound to the image in `R` of the integer interval
-`[-⌊B⌋₊, ⌊B⌋₊]` (of cardinality `2 * ⌊B⌋₊ + 1`) with `k = ⌊s / B⌋₊` yields the one-variable case
-of Evertse's integer-grid nonvanishing lemma: for every `B > 0` and every nonzero `P` with
-`P.natDegree ≤ s`, there exist `z : ℤ` with `|z| ≤ B` and `i : ℕ` with `i ≤ s / B` such that
-`(hasseDeriv i P).eval (z : R) ≠ 0`.
+In characteristic zero, applying this bound to the image in $`R` of the integer interval
+$`[-\lfloor B\rfloor_+, \lfloor B\rfloor_+]` (of cardinality $`2 \cdot \lfloor B\rfloor_+ + 1`) with
+$`k = \lfloor s / B\rfloor_+` yields the one-variable case of Evertse's integer-grid nonvanishing
+lemma: for every $`B > 0` and every nonzero $`P` with $`\operatorname{natDegree}(P) \le s`, there
+exist $`z : \mathbb{Z}` with $`|z| \le B` and $`i : \mathbb{N}` with $`i \le s / B` such that
+$`\operatorname{hasseDeriv}(i, P)(z) \ne 0` (with $`z` cast to $`R`).
 
 ## Main results
 
-* `Polynomial.eval_iterate_derivative_eq_factorial_mul`: `(derivative^[k] f).eval a` is `k!` times
-  `(hasseDeriv k f).eval a`.
-* `Polynomial.iterate_derivative_eq_zero_iff_hasseDeriv_eq_zero`,
-  `Polynomial.eval_iterate_derivative_eq_zero_iff_eval_hasseDeriv_eq_zero`: if `k!` is a unit, the
-  ordinary derivative (or jet at a point) of order `k` vanishes if and only if the Hasse one does;
-  `Polynomial.eval_iterate_derivative_eq_zero_iff_eval_hasseDeriv_eq_zero_of_lt` specialises this
-  to `k < p` in characteristic `p`.
-* `Polynomial.X_sub_C_pow_dvd_iff_forall_eval_iterate_derivative_eq_zero`: over a commutative ring
-  in which the factorials `i !` for `i < n` are left regular, `(X - C r) ^ n` divides `p` if and
-  only if the ordinary derivatives of `p` of order less than `n` vanish at `r`.
-* `Polynomial.eval_eq_sum_range_iterate_derivative_eval`: Taylor's formula
-  `p(x) = ∑_{k < N} p⁽ᵏ⁾(r) / k! (x - r) ^ k` over a field of characteristic zero.
-* `Polynomial.mul_card_le_natDegree_of_forall_eval_hasseDeriv_eq_zero`: over an integral domain,
-  if `P ≠ 0` and the Hasse derivatives of `P` of order less than `n` vanish at every point of a
-  finite set `S`, then `n * #S ≤ P.natDegree`.
-* `Polynomial.exists_eval_hasseDeriv_ne_zero_of_natDegree_lt`: over an integral domain, if `P ≠ 0`
-  and `P.natDegree < #S * (k + 1)`, some Hasse derivative of `P` of order `≤ k` is nonzero on `S`.
-* `Polynomial.exists_int_eval_hasseDeriv_ne_zero`: over a domain of characteristic zero, if `P ≠ 0`,
-  `P.natDegree ≤ s`, and `0 < B`, some Hasse derivative of `P` of order `≤ s / B` is nonzero at an
-  integer `z` with `z.natAbs ≤ B`.
+* {forward}`Polynomial.eval_iterate_derivative_eq_factorial_mul`:
+  $`(\operatorname{derivative}^{[k]} f)(a)` is $`k!` times $`\operatorname{hasseDeriv}(k, f)(a)`.
+* {forward}`Polynomial.iterate_derivative_eq_zero_iff_hasseDeriv_eq_zero`,
+  {forward}`Polynomial.eval_iterate_derivative_eq_zero_iff_eval_hasseDeriv_eq_zero`: if $`k!` is a
+  unit, the ordinary derivative (or jet at a point) of order $`k` vanishes if and only if the Hasse
+  one does; {forward}`Polynomial.eval_iterate_derivative_eq_zero_iff_eval_hasseDeriv_eq_zero_of_lt`
+  specialises this to $`k < p` in characteristic $`p`.
+* {forward}`Polynomial.X_sub_C_pow_dvd_iff_forall_eval_iterate_derivative_eq_zero`: over a
+  commutative ring in which the factorials $`i!` for $`i < n` are left regular, $`(X - C r)^n`
+  divides $`p` if and only if the ordinary derivatives of $`p` of order less than $`n` vanish at
+  $`r`.
+* {forward}`Polynomial.eval_eq_sum_range_iterate_derivative_eval`: Taylor's formula
+  $`p(x) = \sum_{k < N} p^{(k)}(r) / k! (x - r)^k` over a field of characteristic zero.
+* {forward}`Polynomial.mul_card_le_natDegree_of_forall_eval_hasseDeriv_eq_zero`: over an integral
+  domain, if $`P \ne 0` and the Hasse derivatives of $`P` of order less than $`n` vanish at every
+  point of a finite set $`S`, then $`n \cdot \#S \le \operatorname{natDegree}(P)`.
+* {forward}`Polynomial.exists_eval_hasseDeriv_ne_zero_of_natDegree_lt`: over an integral domain, if
+  $`P \ne 0` and $`\operatorname{natDegree}(P) < \#S \cdot (k + 1)`, some Hasse derivative of $`P`
+  of order $`\le k` is nonzero on $`S`.
+* {forward}`Polynomial.exists_int_eval_hasseDeriv_ne_zero`: over a domain of characteristic zero, if
+  $`P \ne 0`, $`\operatorname{natDegree}(P) \le s`, and $`0 < B`, some Hasse derivative of $`P` of
+  order $`\le s / B` is nonzero at an integer $`z` with $`\operatorname{natAbs}(z) \le B`.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53 (2004),
-  §11.6, pp. 282–283: ordinary and Hasse derivatives in characteristic `p`.
-* J.-H. Evertse, *An improvement of the quantitative subspace theorem*, Compositio Math. 101
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications 53 (2004),
+  §11.6, pp. 282–283: ordinary and Hasse derivatives in characteristic $`p`.
+* J.-H. Evertse, _An improvement of the quantitative subspace theorem_, Compositio Math. 101
   (1996), §7, Lemma 25.
 -/
 
@@ -83,26 +90,27 @@ open Nat
 
 variable {R : Type*} [Semiring R] {k : ℕ}
 
-/-- Evaluating `derivative^[k] f` at `a` gives `k!` times `(hasseDeriv k f).eval a`. -/
+/-- Evaluating {lean}`derivative^[k] f` at {lean}`a` gives $`k!` times
+{lean}`(hasseDeriv k f).eval a`. -/
 theorem eval_iterate_derivative_eq_factorial_mul (k : ℕ) (f : R[X]) (a : R) :
     (derivative^[k] f).eval a = (k ! : R) * (hasseDeriv k f).eval a := by
   rw [← factorial_smul_hasseDeriv, LinearMap.smul_apply, eval_smul, nsmul_eq_mul]
 
-/-- If `k!` is a unit, the `k`-th ordinary derivative of `f` vanishes exactly when the `k`-th
-Hasse derivative does. -/
+/-- If $`k!` is a unit, the {lean}`k`-th ordinary derivative of {lean}`f` vanishes exactly when the
+{lean}`k`-th Hasse derivative does. -/
 theorem iterate_derivative_eq_zero_iff_hasseDeriv_eq_zero (hk : IsUnit (k ! : R)) (f : R[X]) :
     derivative^[k] f = 0 ↔ hasseDeriv k f = 0 := by
   rw [← factorial_smul_hasseDeriv, LinearMap.smul_apply, ← Nat.cast_smul_eq_nsmul R,
     hk.smul_eq_zero]
 
-/-- If `k!` is a unit, the ordinary jet `D^k f (a)` vanishes exactly when the Hasse jet
-`D^[k] f (a)` does. -/
+/-- If $`k!` is a unit, the ordinary jet $`D^k f (a)` vanishes exactly when the Hasse jet
+$`D^k f (a)` does. -/
 theorem eval_iterate_derivative_eq_zero_iff_eval_hasseDeriv_eq_zero (hk : IsUnit (k ! : R))
     (f : R[X]) (a : R) : (derivative^[k] f).eval a = 0 ↔ (hasseDeriv k f).eval a = 0 := by
   rw [eval_iterate_derivative_eq_factorial_mul, hk.mul_right_eq_zero]
 
-/-- In characteristic `p`, for `k < p` the ordinary jet `D^k f (a)` vanishes exactly when the Hasse
-jet `D^[k] f (a)` does. -/
+/-- In characteristic {lean}`p`, for $`k < p` the ordinary jet $`D^k f (a)` vanishes exactly when
+the Hasse jet $`D^k f (a)` does. -/
 theorem eval_iterate_derivative_eq_zero_iff_eval_hasseDeriv_eq_zero_of_lt {R : Type*} [Ring R]
     (p : ℕ) [Fact p.Prime] [CharP R p] (hk : k < p) (f : R[X]) (a : R) :
     (derivative^[k] f).eval a = 0 ↔ (hasseDeriv k f).eval a = 0 :=
@@ -111,9 +119,9 @@ theorem eval_iterate_derivative_eq_zero_iff_eval_hasseDeriv_eq_zero_of_lt {R : T
 
 end Factorial
 
-/-- Over a commutative ring, if every factorial `(i ! : R)` for `i < n` is left regular, then
-`(X - C r) ^ n` divides `p` if and only if every ordinary derivative of `p` of order less than `n`
-vanishes at `r`. -/
+/-- Over a commutative ring, if every factorial $`(i! : R)` for $`i < n` is left regular, then
+{lean}`(X - C r) ^ n` divides {lean}`p` if and only if every ordinary derivative of {lean}`p` of
+order less than {lean}`n` vanishes at {lean}`r`. -/
 theorem X_sub_C_pow_dvd_iff_forall_eval_iterate_derivative_eq_zero {R : Type*} [CommRing R]
     {p : R[X]} {r : R} {n : ℕ} (hreg : ∀ i < n, IsLeftRegular (i.factorial : R)) :
     (X - C r) ^ n ∣ p ↔ ∀ i < n, (derivative^[i] p).eval r = 0 := by
@@ -121,8 +129,9 @@ theorem X_sub_C_pow_dvd_iff_forall_eval_iterate_derivative_eq_zero {R : Type*} [
   exact forall₂_congr fun i hi ↦ by
     rw [eval_iterate_derivative_eq_factorial_mul, (hreg i hi).mul_left_eq_zero_iff]
 
-/-- **Taylor's formula for polynomials.** Over a field of characteristic zero, a polynomial of
-degree less than `N` is `p(x) = ∑_{k < N} p⁽ᵏ⁾(r) / k! (x - r) ^ k` for all `r` and `x`. -/
+/-- *Taylor's formula for polynomials.* Over a field of characteristic zero, a polynomial of degree
+less than {lean}`N` is $`p(x) = \sum_{k < N} p^{(k)}(r) / k! (x - r)^k` for all {lean}`r` and
+{lean}`x`. -/
 theorem eval_eq_sum_range_iterate_derivative_eval {K : Type*} [Field K] [CharZero K] {p : K[X]}
     {N : ℕ} (hN : p.natDegree < N) (r x : K) :
     p.eval x =
@@ -135,17 +144,18 @@ theorem eval_eq_sum_range_iterate_derivative_eval {K : Type*} [Field K] [CharZer
   rw [taylor_coeff, eval_iterate_derivative_eq_factorial_mul k p r]
   field_simp
 
-/-- **The root-count inequality for Hasse derivatives.** Over an integral domain, if `P ≠ 0` and
-the Hasse derivatives of `P` of order less than `n` vanish at every point of a finite set `S`,
-then `n * #S ≤ P.natDegree`. -/
+/-- *The root-count inequality for Hasse derivatives.* Over an integral domain, if $`P \ne 0` and
+the Hasse derivatives of {lean}`P` of order less than {lean}`n` vanish at every point of a finite
+set {lean}`S`, then {lean}`n * #S ≤ P.natDegree`. -/
 theorem mul_card_le_natDegree_of_forall_eval_hasseDeriv_eq_zero {R : Type*} [CommRing R]
     [IsDomain R] {P : R[X]} (hP : P ≠ 0) {S : Finset R} {n : ℕ}
     (h : ∀ a ∈ S, ∀ i < n, (hasseDeriv i P).eval a = 0) : n * #S ≤ P.natDegree :=
   mul_card_le_natDegree_of_le_rootMultiplicity fun a ha ↦
     (le_rootMultiplicity_iff_forall_eval_hasseDeriv_eq_zero hP).2 (h a ha)
 
-/-- Over an integral domain, if `P ≠ 0` has degree strictly less than `#S * (k + 1)`, then some
-Hasse derivative of `P` of order at most `k` does not vanish at some point of `S`. -/
+/-- Over an integral domain, if $`P \ne 0` has degree strictly less than {lean}`#S * (k + 1)`, then
+some Hasse derivative of {lean}`P` of order at most {lean}`k` does not vanish at some point of
+{lean}`S`. -/
 theorem exists_eval_hasseDeriv_ne_zero_of_natDegree_lt {R : Type*} [CommRing R] [IsDomain R]
     {P : R[X]} (hP : P ≠ 0) {S : Finset R} {k : ℕ} (hdeg : P.natDegree < #S * (k + 1)) :
     ∃ a ∈ S, ∃ i ≤ k, (hasseDeriv i P).eval a ≠ 0 := by
@@ -154,10 +164,10 @@ theorem exists_eval_hasseDeriv_ne_zero_of_natDegree_lt {R : Type*} [CommRing R] 
     fun a ha i hi ↦ h a ha i (Nat.lt_succ_iff.1 hi)
   exact (mul_comm (k + 1) #S ▸ hle).not_gt hdeg
 
-/-- **Univariate Hasse-jet nonvanishing on a bounded integer interval** (the one-variable case of
-Evertse, Lemma 25). Over a domain of characteristic zero, any nonzero polynomial `P` of degree at
-most `s` has a nonzero Hasse derivative of order at most `s / B` at some integer `z` with
-`z.natAbs ≤ B`, for every `B > 0` (including `s = 0` and `B < 1`). -/
+/-- *Univariate Hasse-jet nonvanishing on a bounded integer interval* (the one-variable case of
+Evertse, Lemma 25). Over a domain of characteristic zero, any nonzero polynomial {lean}`P` of degree
+at most {lean}`s` has a nonzero Hasse derivative of order at most $`s / B` at some integer $`z` with
+$`\operatorname{natAbs}(z) \le B`, for every $`B > 0` (including $`s = 0` and $`B < 1`). -/
 theorem exists_int_eval_hasseDeriv_ne_zero {R K : Type*} [CommRing R] [IsDomain R] [CharZero R]
     [DivisionSemiring K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
     {P : R[X]} (hP : P ≠ 0) {s : ℕ} (hs : P.natDegree ≤ s) {B : K} (hB : 0 < B) :

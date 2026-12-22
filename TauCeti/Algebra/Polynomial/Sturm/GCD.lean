@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.Sturm.Sequence
 public import Mathlib.RingTheory.Polynomial.Content
 
+set_option doc.verso true
+
 /-!
 # The last polynomial in a Sturm sequence
 

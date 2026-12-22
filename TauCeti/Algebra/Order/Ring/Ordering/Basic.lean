@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Ring.Ordering.Basic
 
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-! # Basic constructions for ring preorderings
 
 We describe adjoining one element to a preordering and its least-extension property.
@@ -21,7 +23,7 @@ The one-element construction is part of the classical preordering extension
 argument; see Salma Kuhlmann,
 [Real Algebraic Geometry, Lecture 3](https://www.math.uni-konstanz.de/algebra/WS0910/Notes03.pdf),
 Lemma 2.1. The proper extension to an ordering is proved in
-`TauCeti.Algebra.Order.Ring.Ordering.Extension`.
+{module -checked}`TauCeti.Algebra.Order.Ring.Ordering.Extension`.
 -/
 
 public section
@@ -32,7 +34,7 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {P : Subsemiring R}
 
-/-- Adjoin an element to a preordering using expressions `u + a * v`.
+/-- Adjoin an element to a preordering using expressions $`u + a \cdot v`.
 The resulting subsemiring need not remain a proper preordering. -/
 def adjoin (hP : P.IsPreordering) (a : R) : Subsemiring R where
   carrier := {x | ∃ u ∈ P, ∃ v ∈ P, x = u + a * v}

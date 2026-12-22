@@ -10,42 +10,48 @@ public import Mathlib.RingTheory.Radical.Basic
 
 import Mathlib.RingTheory.Coprime.Lemmas
 import TauCeti.RingTheory.Polynomial.Factors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The squarefree decomposition of a polynomial over a field
 
-Let `F` be a field and `f ∈ F[X]`. The `i`-th squarefree factor `gᵢ` of `f` is the product of
-the distinct monic irreducible factors of `f` of multiplicity exactly `i` in Mathlib's normalized
-factorization. Grouping the normalized factorization by multiplicity gives the squarefree
-decomposition `f = lc(f) ∏_{1 ≤ i ≤ deg f} gᵢⁱ`, with `g₁, g₂, …` monic, squarefree and pairwise
-coprime, and `gᵢ = 1` for `i = 0` and for `i > deg f`. For `f ≠ 0` these properties determine the
-family: if `f = c ∏_{1 ≤ i ≤ m} hᵢⁱ` with `c ≠ 0` and `h₁, …, hₘ` monic, squarefree and pairwise
-coprime, then `gᵢ = hᵢ` for `1 ≤ i ≤ m` and `gᵢ = 1` for `i > m`. For `f = 0` every `gᵢ` is `1`
-by convention. The product `∏ gᵢ` is the radical of `f`. When `f ≠ 0` and either `F` has
-characteristic zero or `deg f` is less than the characteristic of `F`, the squarefree factors are
-the output of Yun's algorithm, which computes them from `f` by gcds with the derivative alone.
+Let $`F` be a field and $`f \in F[X]`. The $`i`-th squarefree factor $`g_i` of $`f` is the product
+of the distinct monic irreducible factors of $`f` of multiplicity exactly $`i` in Mathlib's
+normalized factorization. Grouping the normalized factorization by multiplicity gives the squarefree
+decomposition $`f = lc(f) \prod_{1 \le i \le \deg f} g_i^i`, with $`g_1, g_2, \ldots` monic,
+squarefree and pairwise coprime, and $`g_i = 1` for $`i = 0` and for $`i > \deg f`. For $`f \ne 0`
+these properties determine the family: if $`f = c \prod_{1 \le i \le m} h_i^i` with $`c \ne 0` and
+$`h_1, \ldots, h_m` monic, squarefree and pairwise coprime, then $`g_i = h_i` for $`1 \le i \le m`
+and $`g_i = 1` for $`i > m`. For $`f = 0` every $`g_i` is $`1` by convention. The product `∏ gᵢ` is
+the radical of $`f`. When $`f \ne 0` and either $`F` has characteristic zero or $`\deg f` is less
+than the characteristic of $`F`, the squarefree factors are the output of Yun's algorithm, which
+computes them from $`f` by gcds with the derivative alone.
 
 ## Main definitions
 
-* `Polynomial.squarefreeFactor f i`: the `i`-th squarefree factor of `f`.
+* `Polynomial.squarefreeFactor f i`: the $`i`-th squarefree factor of $`f`.
 
 ## Main results
 
-* `Polynomial.normalizedFactors_squarefreeFactor`: the normalized factors of `gᵢ` are the
-  normalized factors of `f` of multiplicity exactly `i`, each taken once.
-* `Polynomial.monic_squarefreeFactor`, `Polynomial.squarefree_squarefreeFactor`,
-  `Polynomial.isCoprime_squarefreeFactor`: each `gᵢ` is monic and squarefree, and `gᵢ`, `gⱼ` are
-  coprime for `i ≠ j`.
-* `Polynomial.squarefreeFactor_eq_one`: `gᵢ = 1` for `i = 0` and for `i > deg f`.
-* `Polynomial.prod_squarefreeFactor_eq_radical`: `∏_{1 ≤ i ≤ deg f} gᵢ` is the radical of `f`.
-* `Polynomial.C_leadingCoeff_mul_prod_squarefreeFactor_pow`: `f = lc(f) ∏_{1 ≤ i ≤ deg f} gᵢⁱ`.
-* `Polynomial.squarefreeFactor_eq_of_C_mul_prod_pow_eq`: if `f = c ∏_{1 ≤ i ≤ m} hᵢⁱ` with
-  `c ≠ 0` and `h₁, …, hₘ` monic, squarefree and pairwise coprime, then `gᵢ = hᵢ` for
-  `1 ≤ i ≤ m` and `gᵢ = 1` for `i > m`.
+* {forward}`Polynomial.normalizedFactors_squarefreeFactor`: the normalized factors of $`g_i` are the
+  normalized factors of $`f` of multiplicity exactly $`i`, each taken once.
+* {forward}`Polynomial.monic_squarefreeFactor`, {forward}`Polynomial.squarefree_squarefreeFactor`,
+  {forward}`Polynomial.isCoprime_squarefreeFactor`: each $`g_i` is monic and squarefree, and $`g_i`,
+  $`g_j` are coprime for $`i \ne j`.
+* {forward}`Polynomial.squarefreeFactor_eq_one`: $`g_i = 1` for $`i = 0` and for $`i > \deg f`.
+* {forward}`Polynomial.prod_squarefreeFactor_eq_radical`: $`\prod_{1 \le i \le \deg f} g_i` is the
+  radical of $`f`.
+* {forward}`Polynomial.C_leadingCoeff_mul_prod_squarefreeFactor_pow`:
+  $`f = lc(f) \prod_{1 \le i \le \deg f} g_i^i`.
+* {forward}`Polynomial.squarefreeFactor_eq_of_C_mul_prod_pow_eq`: if
+  $`f = c \prod_{1 \le i \le m} h_i^i` with $`c \ne 0` and $`h_1, \ldots, h_m` monic, squarefree and
+  pairwise coprime, then $`g_i = h_i` for $`1 \le i \le m` and $`g_i = 1` for $`i > m`.
 
 ## References
 
-* J. von zur Gathen, J. Gerhard, *Modern Computer Algebra*, 3rd ed., Cambridge University Press,
+* J. von zur Gathen, J. Gerhard, _Modern Computer Algebra_, 3rd ed., Cambridge University Press,
   2013, §14.6, p. 395.
 -/
 
@@ -57,20 +63,20 @@ namespace Polynomial
 
 variable {F : Type*} [Field F] [DecidableEq F]
 
-/-- The `i`-th squarefree factor of `f`: the product of the distinct monic irreducible factors of
-`f` whose multiplicity in the normalized factorization of `f` is exactly `i`. It is `1` for
-`i = 0`, for `i > deg f`, and for `f = 0`. -/
+/-- The {lean}`i`-th squarefree factor of {lean}`f`: the product of the distinct monic irreducible
+factors of {lean}`f` whose multiplicity in the normalized factorization of {lean}`f` is exactly
+{lean}`i`. It is $`1` for $`i = 0`, for $`i > \deg f`, and for $`f = 0`. -/
 noncomputable def squarefreeFactor (f : F[X]) (i : ℕ) : F[X] :=
   ∏ p ∈ primeFactors f with (normalizedFactors f).count p = i, p
 
-/-- The `i`-th squarefree factor of `f` as a product over the prime factors of `f`
-(`UniqueFactorizationMonoid.primeFactors`, the distinct normalized factors). -/
+/-- The {lean}`i`-th squarefree factor of {lean}`f` as a product over the prime factors of {lean}`f`
+({name}`UniqueFactorizationMonoid.primeFactors`, the distinct normalized factors). -/
 theorem squarefreeFactor_def (f : F[X]) (i : ℕ) :
     squarefreeFactor f i = ∏ p ∈ primeFactors f with (normalizedFactors f).count p = i, p :=
   (rfl)
 
-/-- The product of the distinct normalized factors of `f` of multiplicity `i` is monic and
-squarefree, and its normalized factors are exactly these factors. -/
+/-- The product of the distinct normalized factors of {lean}`f` of multiplicity {lean}`i` is monic
+and squarefree, and its normalized factors are exactly these factors. -/
 private theorem monic_squarefree_normalizedFactors_squarefreeFactor (f : F[X]) (i : ℕ) :
     (squarefreeFactor f i).Monic ∧ Squarefree (squarefreeFactor f i) ∧
       normalizedFactors (squarefreeFactor f i) =
@@ -83,15 +89,15 @@ private theorem monic_squarefree_normalizedFactors_squarefreeFactor (f : F[X]) (
   rw [← normalize_normalized_factor p (hmem p hp)]
   exact monic_normalize (irreducible_of_normalized_factor p (hmem p hp)).ne_zero
 
-/-- The normalized factors of the `i`-th squarefree factor of `f` are the normalized factors of
-`f` of multiplicity exactly `i`, each taken once. -/
+/-- The normalized factors of the {lean}`i`-th squarefree factor of {lean}`f` are the normalized
+factors of {lean}`f` of multiplicity exactly {lean}`i`, each taken once. -/
 theorem normalizedFactors_squarefreeFactor (f : F[X]) (i : ℕ) :
     normalizedFactors (squarefreeFactor f i) =
       ((primeFactors f).filter fun p ↦ (normalizedFactors f).count p = i).val :=
   (monic_squarefree_normalizedFactors_squarefreeFactor f i).2.2
 
-/-- A polynomial is a normalized factor of the `i`-th squarefree factor of `f` exactly when it is
-a normalized factor of `f` of multiplicity `i`. -/
+/-- A polynomial is a normalized factor of the {lean}`i`-th squarefree factor of {lean}`f` exactly
+when it is a normalized factor of {lean}`f` of multiplicity {lean}`i`. -/
 @[simp]
 theorem mem_normalizedFactors_squarefreeFactor {f p : F[X]} {i : ℕ} :
     p ∈ normalizedFactors (squarefreeFactor f i) ↔
@@ -121,14 +127,14 @@ theorem isCoprime_squarefreeFactor (f : F[X]) {i j : ℕ} (hij : i ≠ j) :
   rintro rfl
   exact hij (hp.2.symm.trans hq.2)
 
-/-- The multiplicity of a normalized factor of `f` lies between `1` and `deg f`. -/
+/-- The multiplicity of a normalized factor of {lean}`f` lies between $`1` and $`\deg f`. -/
 private theorem count_normalizedFactors_mem_Icc {f p : F[X]} (hp : p ∈ normalizedFactors f) :
     (normalizedFactors f).count p ∈ Finset.Icc 1 f.natDegree :=
   Finset.mem_Icc.mpr ⟨Multiset.count_pos.mpr hp,
     (Multiset.count_le_card p _).trans (card_normalizedFactors_le_natDegree f)⟩
 
-/-- The squarefree factors of index `0` or of index larger than `deg f` are `1`: a normalized
-factor has positive multiplicity, and at most `deg f`. -/
+/-- The squarefree factors of index $`0` or of index larger than $`\deg f` are $`1`: a normalized
+factor has positive multiplicity, and at most $`\deg f`. -/
 theorem squarefreeFactor_eq_one {f : F[X]} {i : ℕ} (hi : i = 0 ∨ f.natDegree < i) :
     squarefreeFactor f i = 1 := by
   refine Finset.prod_eq_one fun p hp ↦ ?_
@@ -136,18 +142,18 @@ theorem squarefreeFactor_eq_one {f : F[X]} {i : ℕ} (hi : i = 0 ∨ f.natDegree
   have := Finset.mem_Icc.mp (hp.2 ▸ count_normalizedFactors_mem_Icc hp.1)
   omega
 
-/-- The squarefree factor of index `0` is `1`. -/
+/-- The squarefree factor of index $`0` is $`1`. -/
 @[simp]
 theorem squarefreeFactor_zero_right (f : F[X]) : squarefreeFactor f 0 = 1 :=
   squarefreeFactor_eq_one (.inl rfl)
 
-/-- The squarefree factors of the zero polynomial are `1`: its normalized factorization is
+/-- The squarefree factors of the zero polynomial are $`1`: its normalized factorization is
 empty. -/
 @[simp]
 theorem squarefreeFactor_zero_left (i : ℕ) : squarefreeFactor (0 : F[X]) i = 1 := by
   simp [squarefreeFactor_def]
 
-/-- The product of the squarefree factors of `f` is the radical of `f`. -/
+/-- The product of the squarefree factors of {lean}`f` is the radical of {lean}`f`. -/
 theorem prod_squarefreeFactor_eq_radical (f : F[X]) :
     ∏ i ∈ Finset.Icc 1 f.natDegree, squarefreeFactor f i = radical f := by
   simp only [squarefreeFactor_def]
@@ -155,8 +161,8 @@ theorem prod_squarefreeFactor_eq_radical (f : F[X]) :
     fun p hp ↦ count_normalizedFactors_mem_Icc (mem_primeFactors.mp hp)]
   simp [radical]
 
-/-- The squarefree decomposition `f = lc(f) ∏_{1 ≤ i ≤ deg f} gᵢⁱ`. Both sides vanish for
-`f = 0`. -/
+/-- The squarefree decomposition $`f = lc(f) \prod_{1 \le i \le \deg f} g_i^i`. Both sides vanish
+for $`f = 0`. -/
 theorem C_leadingCoeff_mul_prod_squarefreeFactor_pow (f : F[X]) :
     C f.leadingCoeff * ∏ i ∈ Finset.Icc 1 f.natDegree, squarefreeFactor f i ^ i = f := by
   -- Regroup `∏_p p ^ (count p)` according to the multiplicity of `p`.
@@ -174,7 +180,8 @@ section Uniqueness
 
 variable {f : F[X]} {c : F} {m : ℕ} {g : ℕ → F[X]}
 
-/-- The normalized factorization of `c ∏_{1 ≤ i ≤ m} gᵢⁱ` for `c ≠ 0` and nonzero `gᵢ`. -/
+/-- The normalized factorization of $`c \prod_{1 \le i \le m} g_i^i` for $`c \ne 0` and nonzero
+$`g_i`. -/
 private theorem normalizedFactors_C_mul_prod_pow (hc : c ≠ 0)
     (hg : ∀ i ∈ Finset.Icc 1 m, g i ≠ 0) :
     normalizedFactors (C c * ∏ i ∈ Finset.Icc 1 m, g i ^ i) =
@@ -192,7 +199,7 @@ variable (hc : c ≠ 0) (hmonic : ∀ i ∈ Finset.Icc 1 m, (g i).Monic)
     (hf : C c * ∏ i ∈ Finset.Icc 1 m, g i ^ i = f)
 include hc hmonic hsq hcop hf
 
-/-- A normalized factor of `gⱼ` has multiplicity exactly `j` in `f = c ∏ gᵢⁱ`. -/
+/-- A normalized factor of $`g_j` has multiplicity exactly {lean}`j` in `f = c ∏ gᵢⁱ`. -/
 private theorem count_normalizedFactors_eq_of_mem {p : F[X]} {j : ℕ}
     (hj : j ∈ Finset.Icc 1 m) (hp : p ∈ normalizedFactors (g j)) :
     (normalizedFactors f).count p = j := by
@@ -209,7 +216,7 @@ private theorem count_normalizedFactors_eq_of_mem {p : F[X]} {j : ℕ}
   · exact fun hj' ↦ absurd hj hj'
 
 omit hsq hcop in
-/-- Every normalized factor of `f = c ∏ gᵢⁱ` is a normalized factor of some `gⱼ`. -/
+/-- Every normalized factor of `f = c ∏ gᵢⁱ` is a normalized factor of some $`g_j`. -/
 private theorem exists_mem_normalizedFactors_of_mem {p : F[X]} (hp : p ∈ normalizedFactors f) :
     ∃ j ∈ Finset.Icc 1 m, p ∈ normalizedFactors (g j) := by
   rw [← hf, normalizedFactors_C_mul_prod_pow hc fun i hi ↦ (hmonic i hi).ne_zero,
@@ -217,9 +224,10 @@ private theorem exists_mem_normalizedFactors_of_mem {p : F[X]} (hp : p ∈ norma
   obtain ⟨j, hj, hp⟩ := hp
   exact ⟨j, hj, Multiset.mem_of_mem_nsmul hp⟩
 
-/-- Uniqueness of the squarefree decomposition: if `f = c ∏_{1 ≤ i ≤ m} gᵢⁱ` with `c ≠ 0` and
-`g₁, …, gₘ` monic, squarefree and pairwise coprime, then `gᵢ` is the `i`-th squarefree factor of
-`f` for `1 ≤ i ≤ m`, and the squarefree factors of index `i > m` are `1`. -/
+/-- Uniqueness of the squarefree decomposition: if $`f = c \prod_{1 \le i \le m} g_i^i` with
+$`c \ne 0` and $`g_1, \ldots, g_m` monic, squarefree and pairwise coprime, then $`g_i` is the
+{lean}`i`-th squarefree factor of {lean}`f` for $`1 \le i \le m`, and the squarefree factors of
+index $`i > m` are $`1`. -/
 theorem squarefreeFactor_eq_of_C_mul_prod_pow_eq {i : ℕ} (hi : 1 ≤ i) :
     squarefreeFactor f i = if i ≤ m then g i else 1 := by
   -- Both sides are monic and squarefree, so it suffices to compare their normalized factors.

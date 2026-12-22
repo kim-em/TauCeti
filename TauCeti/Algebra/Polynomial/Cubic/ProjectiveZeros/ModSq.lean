@@ -11,40 +11,48 @@ public import TauCeti.Algebra.Polynomial.Cubic.ProjectiveZeros.Basic
 import TauCeti.Algebra.Polynomial.Cubic.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Coprime
 import TauCeti.LinearAlgebra.Projectivization.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Projective zeros of an integral binary cubic form modulo `p²`
+# Projective zeros of an integral binary cubic form modulo $`p^2`
 
-Let `f` be an integral binary cubic form and `p` a prime. A point `α` of the projective line
-`ℙ¹(𝔽_p)` is a *zero of `f` modulo `p²`* if `f(v) ≡ 0 (mod p²)` for every integral vector `v` whose
-reduction modulo `p` is a nonzero vector on the line `α` (`Cubic.projectiveZerosModSq`). These
-points count the overrings of index `p` of the cubic ring of `f` (Bhargava–Shankar–Tsimerman,
-Proposition 16).
+Let $`f` be an integral binary cubic form and $`p` a prime. A point $`\alpha` of the projective line
+$`\mathbb{P}^1(\mathbb{F}_p)` is a _zero of $`f` modulo $`p^2`_ if
+$`f(v) \equiv 0 (\operatorname{mod}(p^2))` for every integral vector $`v` whose reduction modulo
+$`p` is a nonzero vector on the line $`\alpha` ({forward}`Cubic.projectiveZerosModSq`). These points
+count the overrings of index $`p` of the cubic ring of $`f` (Bhargava–Shankar–Tsimerman, Proposition
+16).
 
-Moving `α` to `(1 : 0)` by some `g ∈ GL₂(ℤ)`, the condition says that `g • f` has `p² ∣ a` and
-`p ∣ b` (`Cubic.mem_projectiveZerosModSq_iff_exists`). In particular `g • f ≡ y² (c x + d y)`
-modulo `p`, so `α` is a double zero of `f` modulo `p` (every point is one when `f ≡ 0 (mod p)`).
-These are the double zeros "with `f(α') ≡ 0 (mod p²)` for every lift `α'`" of
-Bhargava–Shankar–Tsimerman. Being a double zero modulo `p` is not enough: `(1 : 0)` is a double
-zero of `p x³ + x y²` modulo `p`, but the lift `(1, 0)` gives the value `p`.
+Moving $`\alpha` to $`(1 : 0)` by some $`g \in \operatorname{GL}_2(\mathbb{Z})`, the condition says
+that $`g \cdot f` has $`p^2 \mid a` and $`p \mid b`
+({forward}`Cubic.mem_projectiveZerosModSq_iff_exists`). In particular
+$`g \cdot f \equiv y^2 (c x + d y)` modulo $`p`, so $`\alpha` is a double zero of $`f` modulo $`p`
+(every point is one when $`f \equiv 0 (\operatorname{mod}(p))`). These are the double zeros "with
+$`f(\alpha') \equiv 0 (\operatorname{mod}(p^2))` for every lift $`\alpha'`" of
+Bhargava–Shankar–Tsimerman. Being a double zero modulo $`p` is not enough: $`(1 : 0)` is a double
+zero of $`p x^3 + x y^2` modulo $`p`, but the lift $`(1, 0)` gives the value $`p`.
 
 ## Main definitions
 
-* `Cubic.projectiveZerosModSq P p`: the points of `ℙ¹(𝔽_p)` at which every integral lift is a zero
-  of `P` modulo `p²`.
+* {forward}`Cubic.projectiveZerosModSq` applied to $`P` and $`p`: the points of
+  $`\mathbb{P}^1(\mathbb{F}_p)` at which every integral lift is a zero of $`P` modulo $`p^2`.
 
 ## Main results
 
-* `Cubic.mk_row_mem_projectiveZerosModSq_iff`: the reduction of the first row of `g ∈ GL₂(ℤ)` is a
-  zero modulo `p²` exactly when `p² ∣ (g • P).a` and `p ∣ (g • P).b`.
-* `Cubic.mem_projectiveZerosModSq_iff_exists`: a point is a zero modulo `p²` exactly when some
-  `g ∈ GL₂(ℤ)` moving it to `(1 : 0)` gives `p² ∣ (g • P).a` and `p ∣ (g • P).b`.
-* `Cubic.projectiveZerosModSq_subset`: zeros modulo `p²` are zeros of `P` modulo `p`.
+* {forward}`Cubic.mk_row_mem_projectiveZerosModSq_iff`: the reduction of the first row of
+  $`g \in \operatorname{GL}_2(\mathbb{Z})` is a zero modulo $`p^2` exactly when $`p^2` divides the
+  coefficient $`a` of $`g \cdot P` and $`p` divides the coefficient $`b` of $`g \cdot P`.
+* {forward}`Cubic.mem_projectiveZerosModSq_iff_exists`: a point is a zero modulo $`p^2` exactly when
+  some $`g \in \operatorname{GL}_2(\mathbb{Z})` moving it to $`(1 : 0)` gives $`p^2` divides the
+  coefficient $`a` of $`g \cdot P` and $`p` divides the coefficient $`b` of $`g \cdot P`.
+* {forward}`Cubic.projectiveZerosModSq_subset`: zeros modulo $`p^2` are zeros of $`P` modulo $`p`.
 
 ## References
 
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second order
-  terms*, Invent. Math. **193** (2013), 439–499, §3, Proposition 16 and its proof.
+  terms*, Invent. Math. *193* (2013), 439–499, §3, Proposition 16 and its proof.
 -/
 
 public section
@@ -56,9 +64,9 @@ namespace Cubic
 
 variable (P : Cubic ℤ) (p : ℕ) [Fact p.Prime]
 
-/-- The **projective zeros modulo `p²`** of an integral binary cubic form `f`: the points `α` of
-`ℙ¹(𝔽_p)` such that `p² ∣ f(v)` for every integral vector `v` whose reduction modulo `p` is a
-nonzero vector on the line `α`. -/
+/-- The *projective zeros modulo $`p^2`* of an integral binary cubic form $`f`: the points $`\alpha`
+of $`\mathbb{P}^1(\mathbb{F}_p)` such that $`p^2 \mid f(v)` for every integral vector $`v` whose
+reduction modulo {lean}`p` is a nonzero vector on the line $`\alpha`. -/
 def projectiveZerosModSq : Set (ℙ (ZMod p) (Fin 2 → ZMod p)) :=
   {x | ∀ (v : Fin 2 → ℤ) (hv : (Int.cast ∘ v : Fin 2 → ZMod p) ≠ 0),
     Projectivization.mk (ZMod p) (Int.cast ∘ v) hv = x →
@@ -72,7 +80,7 @@ theorem mem_projectiveZerosModSq {x : ℙ (ZMod p) (Fin 2 → ZMod p)} :
         (p : ℤ) ^ 2 ∣ eval v (P.toPoly.homogenize 3) :=
   Iff.rfl
 
-/-- `f(x g₀ + y g₁) = det(g) (g • f)(x, y)` for the rows `g₀, g₁` of `g`. -/
+/-- $`f(x g_0 + y g_1) = \det(g) (g \cdot f)(x, y)` for the rows $`g_0, g_1` of {lean}`g`. -/
 private theorem eval_add_smul_row (g : GL (Fin 2) ℤ) (x y : ℤ) :
     eval (fun j ↦ x * (g : Matrix (Fin 2) (Fin 2) ℤ) 0 j + y * (g : Matrix (Fin 2) (Fin 2) ℤ) 1 j)
         (P.toPoly.homogenize 3) =
@@ -87,8 +95,9 @@ private theorem eval_add_smul_row (g : GL (Fin 2) ℤ) (x y : ℤ) :
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h
   rw [h, ← mul_assoc, Units.mul_inv, one_mul]
 
-/-- If `p² ∣ (g • f).a` and `p ∣ (g • f).b`, then `p² ∣ f(v)` for every lift `v` of the reduction
-of the first row of `g`: such a `v` is `(m + p s₀) g₀ + p s₁ g₁`. -/
+/-- If $`p^2` divides the coefficient $`a` of $`g \cdot f` and $`p` divides the coefficient $`b` of
+$`g \cdot f`, then $`p^2 \mid f(v)` for every lift {lean}`v` of the reduction of the first row of
+{lean}`g`: such a {lean}`v` is $`(m + p s_0) g_0 + p s_1 g_1`. -/
 private theorem sq_dvd_eval_of_mk_eq (g : GL (Fin 2) ℤ)
     (hg : (Int.cast ∘ (g : Matrix (Fin 2) (Fin 2) ℤ) 0 : Fin 2 → ZMod p) ≠ 0)
     (ha : (p : ℤ) ^ 2 ∣ (g • P).a) (hb : (p : ℤ) ∣ (g • P).b) (v : Fin 2 → ℤ)
@@ -115,9 +124,10 @@ private theorem sq_dvd_eval_of_mk_eq (g : GL (Fin 2) ℤ)
   exact ⟨a * (m + p * s 0) ^ 3 + b * (m + p * s 0) ^ 2 * s 1 +
     (g • P).c * (m + p * s 0) * s 1 ^ 2 + (g • P).d * p * s 1 ^ 3, by rw [ha, hb]; ring⟩
 
-/-- **Zeros modulo `p²` in a normal form.** The reduction of the first row of `g ∈ GL₂(ℤ)` is a
-projective zero of `f` modulo `p²` exactly when `g • f` has `p² ∣ a` and `p ∣ b`, that is when
-`(1 : 0)` is a zero of `g • f` modulo `p²`. -/
+/-- *Zeros modulo $`p^2` in a normal form.* The reduction of the first row of
+$`g \in \operatorname{GL}_2(\mathbb{Z})` is a projective zero of $`f` modulo $`p^2` exactly when
+$`g \cdot f` has $`p^2 \mid a` and $`p \mid b`, that is when $`(1 : 0)` is a zero of $`g \cdot f`
+modulo $`p^2`. -/
 theorem mk_row_mem_projectiveZerosModSq_iff (g : GL (Fin 2) ℤ)
     (hg : (Int.cast ∘ (g : Matrix (Fin 2) (Fin 2) ℤ) 0 : Fin 2 → ZMod p) ≠ 0) :
     Projectivization.mk (ZMod p) _ hg ∈ P.projectiveZerosModSq p ↔
@@ -150,9 +160,10 @@ theorem mk_row_mem_projectiveZerosModSq_iff (g : GL (Fin 2) ℤ)
       (by simpa [mul_comm] using this)
   · exact fun h v hv hmk ↦ sq_dvd_eval_of_mk_eq g hg h.1 h.2 v hv hmk
 
-/-- **Zeros modulo `p²` in coordinates.** A point of `ℙ¹(𝔽_p)` is a projective zero
-of `f` modulo `p²` exactly when some `g ∈ GL₂(ℤ)` moving it to `(1 : 0)` gives `p² ∣ a` and
-`p ∣ b` for `g • f`, so that `g • f ≡ y² (c x + d y) (mod p)`. -/
+/-- *Zeros modulo $`p^2` in coordinates.* A point of $`\mathbb{P}^1(\mathbb{F}_p)` is a projective
+zero of $`f` modulo $`p^2` exactly when some $`g \in \operatorname{GL}_2(\mathbb{Z})` moving it to
+$`(1 : 0)` gives $`p^2 \mid a` and $`p \mid b` for $`g \cdot f`, so that
+$`g \cdot f \equiv y^2(c(x) + d(y), \operatorname{mod}(p))`. -/
 theorem mem_projectiveZerosModSq_iff_exists {x : ℙ (ZMod p) (Fin 2 → ZMod p)} :
     x ∈ P.projectiveZerosModSq p ↔
       ∃ (g : GL (Fin 2) ℤ) (hg : (Int.cast ∘ (g : Matrix (Fin 2) (Fin 2) ℤ) 0 :
@@ -165,7 +176,7 @@ theorem mem_projectiveZerosModSq_iff_exists {x : ℙ (ZMod p) (Fin 2 → ZMod p)
   · rintro ⟨g, hg, rfl, h⟩
     exact (mk_row_mem_projectiveZerosModSq_iff g hg).2 h
 
-/-- A projective zero of `f` modulo `p²` is a projective zero of `f` modulo `p`. -/
+/-- A projective zero of $`f` modulo $`p^2` is a projective zero of $`f` modulo {lean}`p`. -/
 theorem projectiveZerosModSq_subset :
     P.projectiveZerosModSq p ⊆ (P.map (Int.castRingHom (ZMod p))).projectiveZeros := by
   intro x hx

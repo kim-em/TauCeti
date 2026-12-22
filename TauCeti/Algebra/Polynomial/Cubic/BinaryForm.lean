@@ -8,21 +8,24 @@ module
 public import Mathlib.Algebra.CubicDiscriminant
 public import Mathlib.Algebra.Polynomial.Homogenize
 public import TauCeti.RingTheory.MvPolynomial.LinearSubst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisted action of `GL₂` on binary cubic forms
+# The twisted action of $`\operatorname{GL}_2` on binary cubic forms
 
-A cubic `P = ⟨a, b, c, d⟩ : Cubic R` over a commutative ring `R`, with its leading coefficient
-allowed to vanish, is read as the binary cubic form
-`f(u, v) = a u³ + b u² v + c u v² + d v³`; as a polynomial in `MvPolynomial (Fin 2) R` this is
-Mathlib's homogenization `P.toPoly.homogenize 3`, with `u = X 0` and `v = X 1`. Invertible
-`2 × 2` matrices act on these forms on the left by the determinant-twisted substitution in row
-variables,
+A cubic $`P = \langle a, b, c, d \rangle` in {forward_lean (ns := Cubic)}`Cubic R` over a
+commutative ring $`R`, with its leading coefficient allowed to vanish, is read as the binary cubic
+form $`f(u, v) = a u^3 + b u^2 v + c u v^2 + d v^3`; as a polynomial in {lean}`MvPolynomial (Fin 2)`
+$`R` this is Mathlib's homogenization {name}`Polynomial.homogenize` of {name}`Cubic.toPoly` $`P` in
+degree $`3`, with $`u = X(0)` and $`v = X(1)`. Invertible $`2 \times 2` matrices act on these forms
+on the left by the determinant-twisted substitution in row variables,
 ```
 (g • f)(u, v) = det(g)⁻¹ f((u, v) g),
 ```
-so that `g • (h • f) = (g * h) • f`. For `g = !![p, q; r, s]` the coefficients of `g • P` are
-`det(g)⁻¹` times
+so that $`g \cdot (h \cdot f) = (g \cdot h) \cdot f`. For {forward_lean}`g = !![p, q; r, s]` the
+coefficients of $`g \cdot P` are $`\det(g)^{-1}` times
 ```
 a' = f(p, q) = a p³ + b p² q + c p q² + d q³
 b' = 3 a p² r + b (p² s + 2 p q r) + c (2 p q s + q² r) + 3 d q² s
@@ -30,53 +33,65 @@ c' = 3 a p r² + b (2 p r s + q r²) + c (p s² + 2 q r s) + 3 d q s²
 d' = f(r, s) = a r³ + b r² s + c r s² + d s³.
 ```
 This is the action under which integral binary cubic forms correspond to cubic rings: the twist
-makes the scalar matrix `λ • 1` act by multiplication by `λ`, and it makes Mathlib's
-discriminant `Cubic.discr`, the invariant `b²c² − 4ac³ − 4b³d − 27a²d² + 18abcd`, covariant of
-weight two:
+makes the scalar matrix $`\lambda \cdot 1` act by multiplication by $`\lambda`, and it makes
+Mathlib's discriminant {name}`Cubic.discr`, the invariant
+$`b^2c^2 - 4ac^3 - 4b^3d - 27a^2d^2 + 18abcd`, covariant of weight two:
 ```
 disc(g • f) = det(g)² disc(f).
 ```
 These are polynomial identities in the coefficients and the matrix entries, so they hold over
-every commutative ring, with no inversion of `2` or `3`. Mapping coefficients along a ring
+every commutative ring, with no inversion of $`2` or $`3`. Mapping coefficients along a ring
 homomorphism commutes with the action, which transports orbit data between a ring and its
 localizations and completions.
 
 ## Main definitions
 
-* `Cubic.polynomialAction M P`: the form `f((u, v) M)`, for an arbitrary `2 × 2` matrix `M`.
-* The instance `MulAction (GL (Fin 2) R) (Cubic R)`: the twisted action
-  `(g • f)(u, v) = det(g)⁻¹ f((u, v) g)`, that is `det(g)⁻¹ · Cubic.polynomialAction g P`
-  (`Cubic.smul_eq_polynomialAction`).
+* {forward}`Cubic.polynomialAction` $`M` $`P`: the form $`f((u, v) M)`, for an arbitrary
+  $`2 \times 2` matrix $`M`.
+* The instance {lean}`∀ (R : Type) [CommRing R], MulAction (GL (Fin 2) R) (Cubic R)`: the twisted
+  action $`(g \cdot f)(u, v) = \det(g)^{-1} f((u, v) g)`, that is $`\det(g)^{-1}` times
+  {forward}`Cubic.polynomialAction` applied to $`g` and $`P`
+  ({forward}`Cubic.smul_eq_polynomialAction`).
 
 ## Main results
 
-* `Cubic.smul_a`, `Cubic.smul_b`, `Cubic.smul_c`, `Cubic.smul_d`: the coefficients of `g • P`.
-* `Cubic.homogenize_toPoly_smul`: the action is the substitution `X ↦ gᵀ X` of
-  `MvPolynomial.linearSubst`, twisted by `det(g)⁻¹`; `Cubic.eval_homogenize_toPoly_smul` is its
-  pointwise form `(g • f)(x) = det(g)⁻¹ f(x ᵥ* g)`.
-* `Cubic.homogenize_toPoly_injective` and `Cubic.isHomogeneous_iff_exists_homogenize_toPoly`:
-  cubics are exactly the binary cubic forms, as homogeneous polynomials of degree three.
-* `Cubic.totalDegree_homogenize_toPoly`: the binary form of a nonzero cubic has total degree
-  three.
-* `Cubic.homogenize_toPoly_polynomialAction`: on binary forms `Cubic.polynomialAction` is
-  `TauCeti.polynomialAction`.
-* `Cubic.polynomialAction_mul`: substitution is a left action of the monoid of `2 × 2` matrices.
-* `Cubic.discr_polynomialAction`: `disc (f ∘ M) = (det M)⁶ disc f` for every `2 × 2` matrix.
-* `Cubic.discr_smul`: `(g • P).discr = det(g)² * P.discr`.
-* `Cubic.discr_smul_eq_zero_iff`: the action preserves vanishing of the discriminant.
-* `Cubic.scalar_smul`: the scalar matrix `u • 1` acts by multiplying every coefficient by `u`.
-* `Cubic.smul_map`: mapping coefficients along a ring homomorphism is equivariant for
-  `Matrix.GeneralLinearGroup.map`.
-* The instance `FaithfulSMul (GL (Fin 2) R) (Cubic R)`: only the identity fixes every form.
+* {forward}`Cubic.smul_a`, {forward}`Cubic.smul_b`, {forward}`Cubic.smul_c`,
+  {forward}`Cubic.smul_d`: the coefficients of $`g \cdot P`.
+* {forward}`Cubic.homogenize_toPoly_smul`: the action is the substitution $`X \mapsto g^T X` of
+  {name}`MvPolynomial.linearSubst`, twisted by $`\det(g)^{-1}`;
+  {forward}`Cubic.eval_homogenize_toPoly_smul` is its pointwise form
+  $`(g \cdot f)(x) = \det(g)^{-1} f(x g)`.
+* {forward}`Cubic.homogenize_toPoly_injective` and
+  {forward}`Cubic.isHomogeneous_iff_exists_homogenize_toPoly`: cubics are exactly the binary cubic
+  forms, as homogeneous polynomials of degree three.
+* {forward}`Cubic.totalDegree_homogenize_toPoly`: the binary form of a nonzero cubic has total
+  degree three.
+* {forward}`Cubic.homogenize_toPoly_polynomialAction`: on binary forms
+  {forward}`Cubic.polynomialAction` is {name}`TauCeti.polynomialAction`.
+* {forward}`Cubic.polynomialAction_mul`: substitution is a left action of the monoid of
+  $`2 \times 2` matrices.
+* {forward}`Cubic.discr_polynomialAction`:
+  $`\operatorname{disc}(f \circ M) = (\det M)^6 \operatorname{disc}(f)` for every $`2 \times 2`
+  matrix.
+* {forward}`Cubic.discr_smul`:
+  $`\operatorname{discr}(g \cdot P) = \det(g)^2 \operatorname{discr}(P)`.
+* {forward}`Cubic.discr_smul_eq_zero_iff`: the action preserves vanishing of the discriminant.
+* {forward}`Cubic.scalar_smul`: the scalar matrix $`u \cdot 1` acts by multiplying every coefficient
+  by $`u`.
+* {forward}`Cubic.smul_map`: mapping coefficients along a ring homomorphism is equivariant for
+  {name}`Matrix.GeneralLinearGroup.map`.
+* The instance
+  {forward_lean (ns := Cubic)}`∀ (R : Type) [CommRing R], FaithfulSMul (GL (Fin 2) R) (Cubic R)`:
+  only the identity fixes every form.
 
 ## References
 
 * M. Bhargava, A. Shankar, J. Tsimerman, *On the Davenport–Heilbronn theorems and second order
-  terms*, Invent. Math. **193** (2013), §2.
-* W. T. Gan, B. Gross and G. Savin, *Fourier coefficients of modular forms on `G₂`*, Duke Math.
-  J. **115** (2002), 105–169.
-* M. M. Wood, *Parametrizing quartic algebras over an arbitrary base*, Algebra Number Theory
-  **5** (2011), 1069–1094, §2.
+  terms*, Invent. Math. *193* (2013), §2.
+* W. T. Gan, B. Gross and G. Savin, _Fourier coefficients of modular forms on $`G_2`_, Duke Math.
+  J. *115* (2002), 105–169.
+* M. M. Wood, _Parametrizing quartic algebras over an arbitrary base_, Algebra Number Theory
+  *5* (2011), 1069–1094, §2.
 -/
 
 public section
@@ -89,14 +104,15 @@ section BinaryForm
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The binary cubic form of a cubic: homogenizing `P.toPoly` in degree three gives
-`a u³ + b u² v + c u v² + d v³`, with `u = X 0` and `v = X 1`. -/
+/-- The binary cubic form of a cubic: homogenizing {lean}`P.toPoly` in degree three gives
+$`a u^3 + b u^2 v + c u v^2 + d v^3`, with $`u = X(0)` and $`v = X(1)`. -/
 theorem homogenize_toPoly (P : Cubic R) :
     P.toPoly.homogenize 3 = C P.a * X 0 ^ 3 + C P.b * X 0 ^ 2 * X 1 +
       C P.c * X 0 * X 1 ^ 2 + C P.d * X 1 ^ 3 := by
   simp [toPoly, mul_assoc]
 
-/-- The binary cubic form of `P` at a point `x`: `a x₀³ + b x₀² x₁ + c x₀ x₁² + d x₁³`. -/
+/-- The binary cubic form of {lean}`P` at a point {lean}`x`:
+$`a x_0^3 + b x_0^2 x_1 + c x_0 x_1^2 + d x_1^3`. -/
 theorem eval_homogenize_toPoly (P : Cubic R) (x : Fin 2 → R) :
     eval x (P.toPoly.homogenize 3) =
       P.a * x 0 ^ 3 + P.b * x 0 ^ 2 * x 1 + P.c * x 0 * x 1 ^ 2 + P.d * x 1 ^ 3 := by
@@ -143,9 +159,10 @@ section MatrixSubstitution
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S]
 
-/-- The linear substitution `v ↦ P (v ᵥ* M)` of the binary cubic form `P` by the `2 × 2` matrix
-`M`, computed on coefficients: with `(x, y) M = (M₀₀ x + M₁₀ y, M₀₁ x + M₁₁ y)`, it expands
-`P (M₀₀ x + M₁₀ y, M₀₁ x + M₁₁ y)`. -/
+/-- The linear substitution $`v \mapsto P(v M)` of the binary cubic form {lean}`P` by the
+$`2 \times 2` matrix {lean}`M`, computed on coefficients: with
+$`(x, y) M = (M_{00} x + M_{10} y, M_{01} x + M_{11} y)`, it expands
+$`P(M_{00} x + M_{10} y, M_{01} x + M_{11} y)`. -/
 def polynomialAction (M : Matrix (Fin 2) (Fin 2) R) (P : Cubic R) : Cubic R where
   a := P.a * M 0 0 ^ 3 + P.b * M 0 0 ^ 2 * M 0 1 + P.c * M 0 0 * M 0 1 ^ 2 + P.d * M 0 1 ^ 3
   b := 3 * P.a * M 0 0 ^ 2 * M 1 0 + P.b * (M 0 0 ^ 2 * M 1 1 + 2 * M 0 0 * M 1 0 * M 0 1) +
@@ -180,8 +197,9 @@ theorem polynomialAction_d (M : Matrix (Fin 2) (Fin 2) R) (P : Cubic R) :
       P.a * M 1 0 ^ 3 + P.b * M 1 0 ^ 2 * M 1 1 + P.c * M 1 0 * M 1 1 ^ 2 + P.d * M 1 1 ^ 3 :=
   (rfl)
 
-/-- `Cubic.polynomialAction M` is the substitution `X₀ ↦ M₀₀ X₀ + M₁₀ X₁`, `X₁ ↦ M₀₁ X₀ + M₁₁ X₁`
-of the binary form, that is `TauCeti.polynomialAction M`. -/
+/-- {lean}`Cubic.polynomialAction M` is the substitution $`X_0 \mapsto M_{00} X_0 + M_{10} X_1`,
+$`X_1 \mapsto M_{01} X_0 + M_{11} X_1` of the binary form, that is
+{lean}`TauCeti.polynomialAction M`. -/
 theorem homogenize_toPoly_polynomialAction (M : Matrix (Fin 2) (Fin 2) R) (P : Cubic R) :
     (polynomialAction M P).toPoly.homogenize 3 =
       TauCeti.polynomialAction M (P.toPoly.homogenize 3) := by
@@ -194,8 +212,9 @@ theorem homogenize_toPoly_polynomialAction (M : Matrix (Fin 2) (Fin 2) R) (P : C
 theorem polynomialAction_one (P : Cubic R) : polynomialAction 1 P = P := by
   ext <;> simp
 
-/-- Substitution by `M * N` substitutes by `N` and then by `M`: `P ((v M) N) = P (v (M N))`, so
-linear substitution is a left action of the monoid of `2 × 2` matrices. -/
+/-- Substitution by $`M \cdot N` substitutes by {lean}`N` and then by {lean}`M`:
+$`P((v M) N) = P(v (M N))`, so linear substitution is a left action of the monoid of $`2 \times 2`
+matrices. -/
 theorem polynomialAction_mul (M N : Matrix (Fin 2) (Fin 2) R) (P : Cubic R) :
     polynomialAction (M * N) P = polynomialAction M (polynomialAction N P) := by
   ext <;> simp only [polynomialAction_a, polynomialAction_b, polynomialAction_c,
@@ -210,10 +229,11 @@ end MatrixSubstitution
 
 variable {R : Type*} [CommRing R]
 
-/-- The twisted action of `GL (Fin 2) R` on cubics read as binary cubic forms:
-`(g • f)(u, v) = det(g)⁻¹ f((u, v) g)` for `f(u, v) = a u³ + b u² v + c u v² + d v³`, the
-variables `(u, v)` forming a row vector. The coefficients are `Cubic.smul_a`, `Cubic.smul_b`,
-`Cubic.smul_c` and `Cubic.smul_d`; the substitution is `Cubic.homogenize_toPoly_smul`. -/
+/-- The twisted action of {lean}`GL (Fin 2) R` on cubics read as binary cubic forms:
+$`(g \cdot f)(u, v) = \det(g)^{-1} f((u, v) g)` for $`f(u, v) = a u^3 + b u^2 v + c u v^2 + d v^3`,
+the variables $`(u, v)` forming a row vector. The coefficients are {forward}`Cubic.smul_a`,
+{forward}`Cubic.smul_b`, {forward}`Cubic.smul_c` and {forward}`Cubic.smul_d`; the substitution is
+{forward}`Cubic.homogenize_toPoly_smul`. -/
 instance instSMulGeneralLinearGroup : SMul (GL (Fin 2) R) (Cubic R) where
   smul g P :=
     ⟨↑(GeneralLinearGroup.det g)⁻¹ *
@@ -231,27 +251,29 @@ section Coefficients
 
 variable (g : GL (Fin 2) R) (P : Cubic R)
 
-/-- The `u³` coefficient of `g • P` is `det(g)⁻¹ f(p, q)` for the first row `(p, q)` of `g`. -/
+/-- The $`u^3` coefficient of $`g \cdot P` is $`\det(g)^{-1} f(p, q)` for the first row $`(p, q)` of
+{lean}`g`. -/
 @[simp]
 theorem smul_a : (g • P).a = ↑(GeneralLinearGroup.det g)⁻¹ *
     (P.a * g 0 0 ^ 3 + P.b * g 0 0 ^ 2 * g 0 1 + P.c * g 0 0 * g 0 1 ^ 2 + P.d * g 0 1 ^ 3) :=
   rfl
 
-/-- The `u² v` coefficient of `g • P`. -/
+/-- The $`u^2 v` coefficient of $`g \cdot P`. -/
 @[simp]
 theorem smul_b : (g • P).b = ↑(GeneralLinearGroup.det g)⁻¹ *
     (3 * P.a * g 0 0 ^ 2 * g 1 0 + P.b * (g 0 0 ^ 2 * g 1 1 + 2 * g 0 0 * g 0 1 * g 1 0) +
       P.c * (2 * g 0 0 * g 0 1 * g 1 1 + g 0 1 ^ 2 * g 1 0) + 3 * P.d * g 0 1 ^ 2 * g 1 1) :=
   rfl
 
-/-- The `u v²` coefficient of `g • P`. -/
+/-- The $`u v^2` coefficient of $`g \cdot P`. -/
 @[simp]
 theorem smul_c : (g • P).c = ↑(GeneralLinearGroup.det g)⁻¹ *
     (3 * P.a * g 0 0 * g 1 0 ^ 2 + P.b * (2 * g 0 0 * g 1 0 * g 1 1 + g 0 1 * g 1 0 ^ 2) +
       P.c * (g 0 0 * g 1 1 ^ 2 + 2 * g 0 1 * g 1 0 * g 1 1) + 3 * P.d * g 0 1 * g 1 1 ^ 2) :=
   rfl
 
-/-- The `v³` coefficient of `g • P` is `det(g)⁻¹ f(r, s)` for the second row `(r, s)` of `g`. -/
+/-- The $`v^3` coefficient of $`g \cdot P` is $`\det(g)^{-1} f(r, s)` for the second row $`(r, s)`
+of {lean}`g`. -/
 @[simp]
 theorem smul_d : (g • P).d = ↑(GeneralLinearGroup.det g)⁻¹ *
     (P.a * g 1 0 ^ 3 + P.b * g 1 0 ^ 2 * g 1 1 + P.c * g 1 0 * g 1 1 ^ 2 + P.d * g 1 1 ^ 3) :=
@@ -277,8 +299,8 @@ theorem smul_a_b_of_coe_eq_diagonal {u : Rˣ}
 
 end Coefficients
 
-/-- The twisted substitution `(g • f)(u, v) = det(g)⁻¹ f((u, v) g)` is a left action:
-`g • (h • f) = (g * h) • f`. -/
+/-- The twisted substitution $`(g \cdot f)(u, v) = \det(g)^{-1} f((u, v) g)` is a left action:
+$`g \cdot (h \cdot f) = (g \cdot h) \cdot f`. -/
 instance instMulActionGeneralLinearGroup : MulAction (GL (Fin 2) R) (Cubic R) where
   one_smul P := by
     ext <;> simp
@@ -298,8 +320,8 @@ instance instMulActionGeneralLinearGroup : MulAction (GL (Fin 2) R) (Cubic R) wh
 
 section Substitution
 
-/-- The twisted action is `det(g)⁻¹` times the untwisted substitution `Cubic.polynomialAction g`
-on every coefficient. -/
+/-- The twisted action is $`\det(g)^{-1}` times the untwisted substitution
+{lean}`Cubic.polynomialAction (g : Matrix (Fin 2) (Fin 2) R)` on every coefficient. -/
 theorem smul_eq_polynomialAction (g : GL (Fin 2) R) (P : Cubic R) :
     g • P = ⟨↑(GeneralLinearGroup.det g)⁻¹ * (polynomialAction (g : Matrix (Fin 2) (Fin 2) R) P).a,
       ↑(GeneralLinearGroup.det g)⁻¹ * (polynomialAction (g : Matrix (Fin 2) (Fin 2) R) P).b,
@@ -308,8 +330,8 @@ theorem smul_eq_polynomialAction (g : GL (Fin 2) R) (P : Cubic R) :
   ext <;> simp only [smul_a, smul_b, smul_c, smul_d, polynomialAction_a, polynomialAction_b,
     polynomialAction_c, polynomialAction_d] <;> ring
 
-/-- The action of `g` is the substitution `X ↦ gᵀ X` of the variables, that is
-`(u, v) ↦ (u, v) g` in row variables, followed by multiplication by `det(g)⁻¹`. -/
+/-- The action of {lean}`g` is the substitution $`X \mapsto g^T X` of the variables, that is
+$`(u, v) \mapsto (u, v) g` in row variables, followed by multiplication by $`\det(g)^{-1}`. -/
 theorem homogenize_toPoly_smul (g : GL (Fin 2) R) (P : Cubic R) :
     (g • P).toPoly.homogenize 3 = C (↑(GeneralLinearGroup.det g)⁻¹ : R) *
       linearSubst (g : Matrix (Fin 2) (Fin 2) R)ᵀ (P.toPoly.homogenize 3) := by
@@ -317,8 +339,8 @@ theorem homogenize_toPoly_smul (g : GL (Fin 2) R) (P : Cubic R) :
     Fin.sum_univ_two, transpose_apply, smul_a, smul_b, smul_c, smul_d, map_ofNat]
   ring
 
-/-- Pointwise form of `Cubic.homogenize_toPoly_smul`:
-`(g • f)(x) = det(g)⁻¹ f(x ᵥ* g)` for every row vector `x`. -/
+/-- Pointwise form of {name}`Cubic.homogenize_toPoly_smul`:
+$`(g \cdot f)(x) = \det(g)^{-1} f(x g)` for every row vector {lean}`x`. -/
 theorem eval_homogenize_toPoly_smul (g : GL (Fin 2) R) (P : Cubic R) (x : Fin 2 → R) :
     eval x ((g • P).toPoly.homogenize 3) =
       ↑(GeneralLinearGroup.det g)⁻¹ * eval (x ᵥ* (g : Matrix (Fin 2) (Fin 2) R))
@@ -329,8 +351,9 @@ end Substitution
 
 section Discriminant
 
-/-- **Covariance of the discriminant.** The discriminant of a binary cubic form is a relative
-invariant of weight two for the twisted action: `disc(g • f) = det(g)² disc(f)`. -/
+/-- *Covariance of the discriminant.* The discriminant of a binary cubic form is a relative
+invariant of weight two for the twisted action:
+$`\operatorname{disc}(g \cdot f) = \det(g)^2 \operatorname{disc}(f)`. -/
 @[simp]
 theorem discr_smul (g : GL (Fin 2) R) (P : Cubic R) :
     (g • P).discr = ↑(GeneralLinearGroup.det g) ^ 2 * P.discr := by
@@ -348,9 +371,10 @@ theorem discr_smul_eq_zero_iff (g : GL (Fin 2) R) (P : Cubic R) :
     (g • P).discr = 0 ↔ P.discr = 0 := by
   rw [discr_smul, ((GeneralLinearGroup.det g).isUnit.pow 2).mul_right_eq_zero]
 
-/-- **Discriminant covariance of linear substitution.** For every `2 × 2` matrix `M`,
-`disc (P ∘ M) = (det M)⁶ disc P`. This is a polynomial identity in the coefficients of `P` and the
-entries of `M`, so it holds over every commutative ring. -/
+/-- *Discriminant covariance of linear substitution.* For every $`2 \times 2` matrix {lean}`M`,
+$`\operatorname{disc}(P \circ M) = (\det M)^6 \operatorname{disc}(P)`. This is a polynomial identity
+in the coefficients of {lean}`P` and the entries of {lean}`M`, so it holds over every commutative
+ring. -/
 @[simp]
 theorem discr_polynomialAction (M : Matrix (Fin 2) (Fin 2) R) (P : Cubic R) :
     (polynomialAction M P).discr = M.det ^ 6 * P.discr := by
@@ -360,8 +384,8 @@ theorem discr_polynomialAction (M : Matrix (Fin 2) (Fin 2) R) (P : Cubic R) :
 
 end Discriminant
 
-/-- The scalar matrix `u • 1` multiplies every coefficient by `u`: its substitution multiplies a
-cubic form by `u³` and its determinant is `u²`. -/
+/-- The scalar matrix $`u \cdot 1` multiplies every coefficient by {lean}`u`: its substitution
+multiplies a cubic form by $`u^3` and its determinant is $`u^2`. -/
 theorem scalar_smul (u : Rˣ) (P : Cubic R) :
     GeneralLinearGroup.scalar (Fin 2) u • P = ⟨↑u * P.a, ↑u * P.b, ↑u * P.c, ↑u * P.d⟩ := by
   have hu : (↑u⁻¹ : R) ^ 2 * ↑u ^ 3 = ↑u := by
@@ -374,7 +398,7 @@ theorem scalar_smul (u : Rˣ) (P : Cubic R) :
   · simp; linear_combination P.d * hu
 
 /-- Mapping coefficients along a ring homomorphism is equivariant for the action, through the
-entrywise map `GL (Fin 2) R →* GL (Fin 2) S`. -/
+entrywise map {lean}`GL (Fin 2) R →* GL (Fin 2) S`. -/
 @[simp]
 theorem smul_map {S : Type*} [CommRing S] (f : R →+* S) (g : GL (Fin 2) R) (P : Cubic R) :
     GeneralLinearGroup.map f g • P.map f = (g • P).map f := by
@@ -383,7 +407,7 @@ theorem smul_map {S : Type*} [CommRing S] (f : R →+* S) (g : GL (Fin 2) R) (P 
     simp [GeneralLinearGroup.map_det]
   ext <;> simp [map, hdet, map_ofNat]
 
-/-- An element of `GL₂(R)` fixing every binary cubic form is the identity. -/
+/-- An element of $`\operatorname{GL}_2(R)` fixing every binary cubic form is the identity. -/
 private theorem eq_one_of_forall_smul_eq (g : GL (Fin 2) R) (h : ∀ P : Cubic R, g • P = P) :
     g = 1 := by
   -- The forms `u³` and `v³` make the diagonal entries units; `u² v` and `u v²` then kill the

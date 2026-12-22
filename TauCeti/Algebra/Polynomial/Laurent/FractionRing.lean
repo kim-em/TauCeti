@@ -8,25 +8,29 @@ module
 public import Mathlib.RingTheory.Localization.FractionRing
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generic unit in the Laurent fraction field
 
-`LaurentPolynomial.fractionGenericUnit` is the image of the Laurent variable as a unit of the
-fraction field of `ℤ[v, v⁻¹]`. Its value is characterized by
-`LaurentPolynomial.val_fractionGenericUnit`.
+{forward}`LaurentPolynomial.fractionGenericUnit` is the image of the Laurent variable as a unit of
+the fraction field of $`\mathbb{Z}[v, v^{-1}]`. Its value is characterized by
+{forward}`LaurentPolynomial.val_fractionGenericUnit`.
 -/
 
 public section
 
 namespace LaurentPolynomial
 
-/-- The generic parameter `v` of `ℤ[v, v⁻¹]`, as a unit of the fraction field `ℚ(v)`. -/
+/-- The generic parameter $`v` of $`\mathbb{Z}[v, v^{-1}]`, as a unit of the fraction field
+$`\mathbb{Q}(v)`. -/
 noncomputable def fractionGenericUnit : (FractionRing (LaurentPolynomial ℤ))ˣ :=
   Units.map (algebraMap (LaurentPolynomial ℤ) (FractionRing (LaurentPolynomial ℤ)) :
     LaurentPolynomial ℤ →* FractionRing (LaurentPolynomial ℤ)) (LaurentPolynomial.genericUnit ℤ)
 
-/-- The value of `fractionGenericUnit` is the image of the generic unit `v`. -/
+/-- The value of {name}`fractionGenericUnit` is the image of the generic unit $`v`. -/
 @[simp]
 theorem val_fractionGenericUnit :
     (fractionGenericUnit : FractionRing (LaurentPolynomial ℤ)) =

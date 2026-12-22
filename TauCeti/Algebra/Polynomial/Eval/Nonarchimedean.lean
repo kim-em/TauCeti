@@ -9,55 +9,64 @@ public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Algebra.Polynomial.Monic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 public import TauCeti.Algebra.Order.Ring.IsPowMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of polynomials under nonarchimedean functions
 
-For a nonarchimedean function `f` on a ring, with values in a linearly ordered type, that is
+For a nonarchimedean function $`f` on a ring, with values in a linearly ordered type, that is
 invariant under negation, such as a valuation or a nonarchimedean absolute value or ring seminorm,
-the leading term of a polynomial `p` dominates its value at `t` as soon as it dominates each lower
-term: `f (p.eval t) = f (leadingCoeff p * t ^ natDegree p)`
-(`IsNonarchimedean.apply_eval_eq_leadingCoeff_mul_pow`). This is the polynomial evaluation form of
-Mathlib's `IsNonarchimedean.apply_sum_eq_of_lt`, applied to `p.eval t = ∑ i ≤ d, aᵢ tⁱ`.
+the leading term of a polynomial $`p` dominates its value at $`t` as soon as it dominates each lower
+term: $`f(p(t)) = f(\operatorname{leadingCoeff}(p) \cdot t^{\operatorname{natDegree}(p)})`
+({forward}`IsNonarchimedean.apply_eval_eq_leadingCoeff_mul_pow`). This is the polynomial evaluation
+form of Mathlib's {name}`IsNonarchimedean.apply_sum_eq_of_lt`, applied to
+$`p(t) = \sum_{i \le d} a_i t^i`.
 
-More generally, a term `aₖ tᵏ` of any index that dominates every other term of index at most
-`natDegree p` gives the value: `f (p.eval t) = f (p.coeff k * t ^ k)`
-(`IsNonarchimedean.apply_eval_eq_coeff_mul_pow`).
+More generally, a term $`a_k t^k` of any index that dominates every other term of index at most
+$`\operatorname{natDegree}(p)` gives the value: $`f(p(t)) = f(\operatorname{coeff}(p, k) \cdot t^k)`
+({forward}`IsNonarchimedean.apply_eval_eq_coeff_mul_pow`).
 
-Let `f` be a nonnegative, submultiplicative, power-multiplicative and nonarchimedean function on a
-nontrivial ring `R`, with values in a linearly ordered monoid with zero in which multiplication
-on the right by a positive element is strictly monotone, such as a nonarchimedean
-power-multiplicative ring seminorm or a valuation. If `x : R` is a root of a monic polynomial
-`p = X ^ d + ∑_{i < d} aᵢ X ^ i` over `R` itself, then some `i < d` satisfies
-`f x ^ (d - i) ≤ f aᵢ` (`Polynomial.Monic.exists_apply_pow_le_apply_coeff_of_eval_eq_zero`).
-Otherwise `f (aᵢ xⁱ) < f (xᵈ)` for every `i < d`. As `f (-a) = f a` (`IsPowMul.map_neg_eq_map`), the
-leading-term criterion then gives `f 0 = f (p.eval x) = f (xᵈ)`, contradicting
-`f 0 ≤ f a₀ < f (xᵈ)`, where the first inequality is the nonarchimedean inequality for `a₀ + -a₀`.
-If moreover `f aᵢ ≤ r` for every `i < d` and some `r ≤ 1`, then `f x ^ d ≤ r`
-(`Polynomial.Monic.apply_pow_natDegree_le_of_eval_eq_zero`): this bounds the roots of a monic
-polynomial congruent to `X ^ d` modulo an ideal of small elements.
+Let $`f` be a nonnegative, submultiplicative, power-multiplicative and nonarchimedean function on a
+nontrivial ring $`R`, with values in a linearly ordered monoid with zero in which multiplication on
+the right by a positive element is strictly monotone, such as a nonarchimedean power-multiplicative
+ring seminorm or a valuation. If $`x : R` is a root of a monic polynomial
+$`p = X^d + \sum_{i < d} a_i X^i` over $`R` itself, then some $`i < d` satisfies
+$`f x^{d - i} \le f a_i`
+({forward}`Polynomial.Monic.exists_apply_pow_le_apply_coeff_of_eval_eq_zero`). Otherwise
+$`f(a_i x^i) < f(x^d)` for every $`i < d`. As $`f(-a) = f(a)` ({name}`IsPowMul.map_neg_eq_map`), the
+leading-term criterion then gives $`f(0) = f(p(x)) = f(x^d)`, contradicting
+$`f 0 \le f a_0 < f (x^d)`, where the first inequality is the nonarchimedean inequality for
+$`a_0 + -a_0`. If moreover $`f a_i \le r` for every $`i < d` and some $`r \le 1`, then
+$`f x^d \le r` ({forward}`Polynomial.Monic.apply_pow_natDegree_le_of_eval_eq_zero`): this bounds the
+roots of a monic polynomial congruent to $`X^d` modulo an ideal of small elements.
 
-Applied to the equation of integrality mapped into an `R`-algebra, the root bound shows that such
-an `f` which is at most `1` on the image of `R` is at most `1` on every element integral over `R`
-(`IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul_of_mul_le`). This is the common argument
-behind the bounds for power-multiplicative ultrametric seminorms
-(`IsUltrametricDist.norm_le_one_of_isIntegral`). Mathlib's
-`IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul` is the case of bundled ring seminorms with
-values in a strictly ordered semiring, and Mathlib's `IsNonarchimedean.apply_le_one_of_isIntegral`
+Applied to the equation of integrality mapped into an $`R`-algebra, the root bound shows that such
+an $`f` which is at most $`1` on the image of $`R` is at most $`1` on every element integral over
+$`R` ({forward}`IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul_of_mul_le`). This is the
+common argument behind the bounds for power-multiplicative ultrametric seminorms
+({name (scope := "TauCeti.Analysis.Normed.Ring.Ultra")}`IsUltrametricDist.norm_le_one_of_isIntegral`).
+Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Unbundled.IsPowMulTrivial")}`IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul`
+is the case of bundled ring seminorms with values in a strictly ordered semiring, and Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Unbundled.IsPowMulTrivial")}`IsNonarchimedean.apply_le_one_of_isIntegral`
 the case of absolute values.
 
-For real-valued `f` with `f 0 = 0`, taking `(d - i)`-th roots gives the root bound
-`Polynomial.Monic.apply_le_iSup_apply_coeff_rpow_of_eval_eq_zero` over every ring, in
-`TauCeti.Analysis.Normed.Unbundled.RootBound`.
+For real-valued $`f` with $`f(0) = 0`, taking $`(d - i)`-th roots gives the root bound
+{name (scope := "TauCeti.Analysis.Normed.Unbundled.RootBound")}`Polynomial.Monic.apply_le_iSup_apply_coeff_rpow_of_eval_eq_zero`
+over every ring, in {module -checked}`TauCeti.Analysis.Normed.Unbundled.RootBound`.
 
 The root bound is the form, for a function on a ring and roots in that ring, of the bound of the
-norm of a root by the spectral value of a polynomial ([BGR] §3.1.2, Proposition 1(1)), which
-Mathlib has as `norm_root_le_spectralValue` for coefficients in a normed field and roots in a
-normed algebra over it. The argument, that otherwise the leading term would dominate, is the same.
+norm of a root by the spectral value of a polynomial (\[BGR\] §3.1.2, Proposition 1(1)), which
+Mathlib has as
+{name (scope := "Mathlib.Analysis.Normed.Unbundled.SpectralNorm")}`norm_root_le_spectralValue` for
+coefficients in a normed field and roots in a normed algebra over it. The argument, that otherwise
+the leading term would dominate, is the same.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §3.1.2
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §3.1.2
   (Proposition 1).
 -/
 
@@ -65,12 +74,13 @@ public section
 
 open Polynomial
 
-/-- **The leading term of a polynomial dominates its value when it dominates each lower term**:
-for a nonarchimedean function `f` on a ring, with values in a linearly ordered type, that is
+/-- *The leading term of a polynomial dominates its value when it dominates each lower term*: for a
+nonarchimedean function {lean}`f` on a ring, with values in a linearly ordered type, that is
 invariant under negation, if
-`f (p.coeff i * t ^ i) < f (leadingCoeff p * t ^ natDegree p)` for every `i < natDegree p`, then
-`f (p.eval t) = f (leadingCoeff p * t ^ natDegree p)`. This is the polynomial evaluation form of
-Mathlib's `IsNonarchimedean.apply_sum_eq_of_lt`. -/
+$`f(\operatorname{coeff}(p, i) \cdot t^i) < f(\operatorname{leadingCoeff}(p) \cdot t^{\operatorname{natDegree}(p)})`
+for every $`i < \operatorname{natDegree}(p)`, then
+{lean}`f (p.eval t) = f (leadingCoeff p * t ^ natDegree p)`. This is the polynomial evaluation form
+of Mathlib's {name}`IsNonarchimedean.apply_sum_eq_of_lt`. -/
 theorem IsNonarchimedean.apply_eval_eq_leadingCoeff_mul_pow {R Γ : Type*} [Ring R]
     [LinearOrder Γ] {f : R → Γ} (hf_na : IsNonarchimedean f) (hf_neg : ∀ a, f (-a) = f a)
     {p : R[X]} {t : R}
@@ -81,12 +91,13 @@ theorem IsNonarchimedean.apply_eval_eq_leadingCoeff_mul_pow {R Γ : Type*} [Ring
   exact hf_na.apply_sum_eq_of_lt _ hf_neg (Finset.self_mem_range_succ _) fun j hj hjd ↦
     hp j ((Finset.mem_range_succ_iff.mp hj).lt_of_ne hjd)
 
-/-- **A dominant term of a polynomial gives its value**: for a nonarchimedean function `f` on a
+/-- *A dominant term of a polynomial gives its value*: for a nonarchimedean function {lean}`f` on a
 ring, with values in a linearly ordered type, that is invariant under negation, if
-`f (p.coeff i * t ^ i) < f (p.coeff k * t ^ k)` for every `i ≤ natDegree p` with `i ≠ k`, then
-`f (p.eval t) = f (p.coeff k * t ^ k)`. The index `k` need not be the degree of `p` (it is at
-most the degree, as `f 0` is the least value of `f`); for `k = natDegree p` this is
-`IsNonarchimedean.apply_eval_eq_leadingCoeff_mul_pow`. -/
+$`f(\operatorname{coeff}(p, i) \cdot t^i) < f(\operatorname{coeff}(p, k) \cdot t^k)` for every
+$`i \le \operatorname{natDegree}(p)` with $`i \ne k`, then
+{lean}`f (p.eval t) = f (p.coeff k * t ^ k)`. The index {lean}`k` need not be the degree of
+{lean}`p` (it is at most the degree, as {lean}`f 0` is the least value of {lean}`f`); for
+{lean}`k = natDegree p` this is {name}`IsNonarchimedean.apply_eval_eq_leadingCoeff_mul_pow`. -/
 theorem IsNonarchimedean.apply_eval_eq_coeff_mul_pow {R Γ : Type*} [Ring R] [LinearOrder Γ]
     {f : R → Γ} (hf_na : IsNonarchimedean f) (hf_neg : ∀ a, f (-a) = f a) {p : R[X]} {t : R}
     {k : ℕ} (hp : ∀ i ≤ p.natDegree, i ≠ k → f (p.coeff i * t ^ i) < f (p.coeff k * t ^ k)) :
@@ -108,11 +119,11 @@ namespace Polynomial.Monic
 variable {R Γ : Type*} [Ring R] [MonoidWithZero Γ] [LinearOrder Γ] [MulPosStrictMono Γ]
   {f : R → Γ} {p : R[X]} {x : R}
 
-/-- A root `x` of a monic polynomial `p` of degree `d` over a nontrivial ring satisfies
-`f x ^ (d - i) ≤ f (p.coeff i)` for some `i < d`, for every nonarchimedean, power-multiplicative,
-nonnegative, submultiplicative function `f` into a linearly ordered monoid with zero in which
-multiplication on the right by a positive element is strictly monotone, such as a nonarchimedean
-power-multiplicative ring seminorm or a valuation. -/
+/-- A root {lean}`x` of a monic polynomial {lean}`p` of degree $`d` over a nontrivial ring satisfies
+$`f(x)^{d - i} \le f(\operatorname{coeff}(p, i))` for some $`i < d`, for every nonarchimedean,
+power-multiplicative, nonnegative, submultiplicative function {lean}`f` into a linearly ordered
+monoid with zero in which multiplication on the right by a positive element is strictly monotone,
+such as a nonarchimedean power-multiplicative ring seminorm or a valuation. -/
 theorem exists_apply_pow_le_apply_coeff_of_eval_eq_zero [Nontrivial R] (hp : p.Monic)
     (hf_nn : ∀ a, 0 ≤ f a) (hf_mul : ∀ a b, f (a * b) ≤ f a * f b) (hf_pm : IsPowMul f)
     (hf_na : IsNonarchimedean f) (hx : p.eval x = 0) :
@@ -143,11 +154,13 @@ theorem exists_apply_pow_le_apply_coeff_of_eval_eq_zero [Nontrivial R] (hp : p.M
   rw [add_neg_cancel, hf_neg, max_self] at h0
   exact (h0.trans_lt (hterm 0 hd)).ne heval
 
-/-- If every coefficient of a monic polynomial `p` of degree `d` below the leading one has
-`f (p.coeff i) ≤ r` for some `r ≤ 1`, then every root `x` of `p` satisfies `f x ^ d ≤ r`, for
-`f` as in `Polynomial.Monic.exists_apply_pow_le_apply_coeff_of_eval_eq_zero`. Over an absolutely
-unramified extension of `ℚ_ℓ`, a monic polynomial congruent to `X ^ d` modulo `ℓ` thus has all its
-roots `x` in an algebraic closure satisfying `|x| ^ d ≤ |ℓ|`. -/
+/-- If every coefficient of a monic polynomial {lean}`p` of degree $`d` below the leading one has
+$`f(\operatorname{coeff}(p, i)) \le r` for some $`r \le 1`, then every root {lean}`x` of {lean}`p`
+satisfies $`f x^d \le r`, for {lean}`f` as in
+{name}`Polynomial.Monic.exists_apply_pow_le_apply_coeff_of_eval_eq_zero`. Over an absolutely
+unramified extension of $`\mathbb{Q}_{\mathcal{l}}`, a monic polynomial congruent to $`X^d` modulo
+$`\mathcal{l}` thus has all its roots {lean}`x` in an algebraic closure satisfying
+$`|x|^d \le |\mathcal{l}|`. -/
 theorem apply_pow_natDegree_le_of_eval_eq_zero [Nontrivial R] [ZeroLEOneClass Γ] [PosMulMono Γ]
     (hp : p.Monic) (hf_nn : ∀ a, 0 ≤ f a) (hf_mul : ∀ a b, f (a * b) ≤ f a * f b)
     (hf_pm : IsPowMul f) (hf_na : IsNonarchimedean f) (hx : p.eval x = 0) {r : Γ} (hr : r ≤ 1)
@@ -168,17 +181,19 @@ variable {R F Γ : Type*} [CommRing R] [Ring F] [Algebra R F] [MonoidWithZero Γ
   [ZeroLEOneClass Γ] [PosMulMono Γ] [MulPosStrictMono Γ] {f : F → Γ}
 
 /-- A nonnegative, submultiplicative, power-multiplicative and nonarchimedean function on an
-`R`-algebra, such as a nonarchimedean absolute value or a power-multiplicative ultrametric
-seminorm, which is at most `1` on the image of `R` is at most `1` on every element integral
-over `R`.
+{lean}`R`-algebra, such as a nonarchimedean absolute value or a power-multiplicative ultrametric
+seminorm, which is at most $`1` on the image of {lean}`R` is at most $`1` on every element integral
+over {lean}`R`.
 
-Unlike Mathlib's `IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul`, `f` is an unbundled
-function into a linearly ordered monoid with zero, such as a valuation, with nonnegativity and
-submultiplicativity as hypotheses.
+Unlike Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Unbundled.IsPowMulTrivial")}`IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul`,
+{lean}`f` is an unbundled function into a linearly ordered monoid with zero, such as a valuation,
+with nonnegativity and submultiplicativity as hypotheses.
 
-This is the forward implication of Mathlib's `Valuation.Integers.isIntegral_iff_v_le_one` for
-such functions, and the proof follows it: a coefficient `aᵢ` of the equation of integrality has
-`f x ^ (d - i) ≤ f aᵢ ≤ 1`. -/
+This is the forward implication of Mathlib's
+{name (scope := "Mathlib.RingTheory.Valuation.Integral")}`Valuation.Integers.isIntegral_iff_v_le_one`
+for such functions, and the proof follows it: a coefficient $`a_i` of the equation of integrality
+has $`f x^{d - i} \le f a_i \le 1`. -/
 theorem apply_le_one_of_isIntegral_of_isPowMul_of_mul_le (hf_na : IsNonarchimedean f)
     (hf_nn : ∀ a, 0 ≤ f a) (hf_mul : ∀ a b, f (a * b) ≤ f a * f b) (hf_pm : IsPowMul f)
     (h : ∀ r : R, f (algebraMap R F r) ≤ 1) {x : F} (hx : IsIntegral R x) : f x ≤ 1 := by

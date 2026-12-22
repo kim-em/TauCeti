@@ -9,21 +9,27 @@ public import TauCeti.Algebra.OreExtension.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left ideals of Ore extensions and differential operator rings
 
-For a `(σ, δ)`-invariant left ideal `I` of `R`, the Ore polynomials in `R[X; σ, δ]` whose left
-coefficients lie in `I` form a left ideal `TauCeti.OreExtension.coeffLeftIdeal` preserved by right
-multiplication by `X`, with left `R`-linear quotient `(R[X; σ, δ] ⧸ coeffLeftIdeal I) ≃ₗ[R]
-(ℕ →₀ (R ⧸ I))` (`TauCeti.OreExtension.quotientCoeffLeftIdealEquiv`). In a differential operator
-ring `R[X; δ]` (`σ = id`), `C '' I` generates `coeffLeftIdeal I` as a left ideal
-(`TauCeti.OreExtension.span_image_C_eq_coeffLeftIdeal`), transferring the right-shift estimate from
-`R` to `R[X; δ]` (`TauCeti.OreExtension.exists_forall_mul_mem_coeffLeftIdeal`).
+For a $`(\sigma, \delta)`-invariant left ideal $`I` of $`R`, the Ore polynomials in
+$`R[X; \sigma, \delta]` whose left coefficients lie in $`I` form a left ideal
+{forward}`TauCeti.OreExtension.coeffLeftIdeal` preserved by right multiplication by $`X`, with left
+$`R`-linear quotient
+$`(R[X; \sigma, \delta] / \operatorname{coeffLeftIdeal}(I)) \simeq_{R} (\mathbb{N} \to_0 (R / I))`
+({forward}`TauCeti.OreExtension.quotientCoeffLeftIdealEquiv`). In a differential operator ring
+$`R[X; \delta]` ($`\sigma = id`), $`C '' I` generates $`\operatorname{coeffLeftIdeal}(I)` as a left
+ideal ({forward}`TauCeti.OreExtension.span_image_C_eq_coeffLeftIdeal`), transferring the right-shift
+estimate from $`R` to $`R[X; \delta]`
+({forward}`TauCeti.OreExtension.exists_forall_mul_mem_coeffLeftIdeal`).
 
 ## References
 
-* J. C. McConnell and J. C. Robson, *Noncommutative Noetherian Rings*, Chapter 1, §1.2.
+* J. C. McConnell and J. C. Robson, _Noncommutative Noetherian Rings_, Chapter 1, §1.2.
 -/
 
 public section
@@ -37,8 +43,9 @@ section Semiring
 variable {k R : Type*} [CommSemiring k] [Semiring R] [Algebra k R]
   {σ : R →ₐ[k] R} {δ : SigmaDerivation σ}
 
-/-- **The coefficientwise left ideal** `{p | ∀ n, coeff p n ∈ I}` of `R[X; σ, δ]` associated to a
-`(σ, δ)`-invariant left ideal `I` of `R`. -/
+/-- *The coefficientwise left ideal* {lean}`{p : OreExtension σ δ | ∀ n, coeff p n ∈ I}` of
+$`R[X; \sigma, \delta]` associated to a $`(\sigma, \delta)`-invariant left ideal {lean}`I` of
+{lean}`R`. -/
 def coeffLeftIdeal (I : Submodule R R) (hσ : Set.MapsTo σ I I) (hδ : Set.MapsTo δ I I) :
     Submodule (OreExtension σ δ) (OreExtension σ δ) where
   carrier := {p | ∀ n, coeff p n ∈ I}
@@ -69,14 +76,15 @@ theorem monomial_mem_coeffLeftIdeal {I : Submodule R R} {hσ : Set.MapsTo σ I I
     monomial n a ∈ coeffLeftIdeal I hσ hδ := fun m ↦ by
   by_cases h : n = m <;> simp [coeff_monomial, h, ha]
 
-/-- Right multiplication by `X` preserves `coeffLeftIdeal I` without any shift. -/
+/-- Right multiplication by {name}`X` preserves $`\operatorname{coeffLeftIdeal}(I)` without any
+shift. -/
 theorem mul_X_mem_coeffLeftIdeal {I : Submodule R R} {hσ : Set.MapsTo σ I I}
     {hδ : Set.MapsTo δ I I} {p : OreExtension σ δ} (hp : p ∈ coeffLeftIdeal I hσ hδ) :
     p * X ∈ coeffLeftIdeal I hσ hδ := by
   rintro (_ | n); · simp
   exact coeff_mul_X_succ p n ▸ hp n
 
-/-- Right multiplication by `Xᵐ` preserves `coeffLeftIdeal I`. -/
+/-- Right multiplication by $`X^m` preserves $`\operatorname{coeffLeftIdeal}(I)`. -/
 theorem mul_X_pow_mem_coeffLeftIdeal {I : Submodule R R} {hσ : Set.MapsTo σ I I}
     {hδ : Set.MapsTo δ I I} {p : OreExtension σ δ} (hp : p ∈ coeffLeftIdeal I hσ hδ) (m : ℕ) :
     p * X ^ m ∈ coeffLeftIdeal I hσ hδ := by
@@ -84,20 +92,20 @@ theorem mul_X_pow_mem_coeffLeftIdeal {I : Submodule R R} {hσ : Set.MapsTo σ I 
   | zero => simpa using hp
   | succ m ih => rw [pow_succ, ← mul_assoc]; exact mul_X_mem_coeffLeftIdeal ih
 
-/-- `coeffLeftIdeal` is monotone in the coefficient left ideal `I`. -/
+/-- {name}`coeffLeftIdeal` is monotone in the coefficient left ideal $`I`. -/
 theorem coeffLeftIdeal_mono {I₁ I₂ : Submodule R R} {hσ₁ : Set.MapsTo σ I₁ I₁}
     {hδ₁ : Set.MapsTo δ I₁ I₁} {hσ₂ : Set.MapsTo σ I₂ I₂} {hδ₂ : Set.MapsTo δ I₂ I₂}
     (h : I₁ ≤ I₂) : coeffLeftIdeal I₁ hσ₁ hδ₁ ≤ coeffLeftIdeal I₂ hσ₂ hδ₂ :=
   fun _ hp n ↦ h (hp n)
 
-/-- The zero left ideal of `R` induces the zero left ideal of `R[X; σ, δ]`. -/
+/-- The zero left ideal of {lean}`R` induces the zero left ideal of $`R[X; \sigma, \delta]`. -/
 @[simp]
 theorem coeffLeftIdeal_bot :
     coeffLeftIdeal (⊥ : Submodule R R) (by rintro _ rfl; simp) (by rintro _ rfl; simp) =
       (⊥ : Submodule (OreExtension σ δ) (OreExtension σ δ)) := by
   rw [eq_bot_iff]; intro p hp; ext n; simpa using mem_coeffLeftIdeal_iff.1 hp n
 
-/-- Intersecting a family of `coeffLeftIdeal`s intersects their coefficient ideals. -/
+/-- Intersecting a family of {name}`coeffLeftIdeal`s intersects their coefficient ideals. -/
 theorem iInf_coeffLeftIdeal {ι : Sort*} {I : ι → Submodule R R}
     (hσ : ∀ i, Set.MapsTo σ (I i) (I i)) (hδ : ∀ i, Set.MapsTo δ (I i) (I i)) :
     (⨅ i, coeffLeftIdeal (I i) (hσ i) (hδ i)) =
@@ -110,7 +118,8 @@ theorem iInf_coeffLeftIdeal {ι : Sort*} {I : ι → Submodule R R}
     fun hp ↦ (Submodule.mem_iInf _).2 fun i ↦
       mem_coeffLeftIdeal_iff.2 fun n ↦ (Submodule.mem_iInf _).1 (mem_coeffLeftIdeal_iff.1 hp n) i⟩
 
-/-- `C '' (Submodule.span R s)` and `C '' s` generate the same left ideal of `R[X; σ, δ]`. -/
+/-- {lean}`C (σ := σ) (δ := δ) '' (Submodule.span R s : Set R)` and $`C '' s` generate the same left
+ideal of $`R[X; \sigma, \delta]`. -/
 theorem span_image_C_span (σ : R →ₐ[k] R) (δ : SigmaDerivation σ) (s : Set R) :
     Submodule.span (OreExtension σ δ) ((C (σ := σ) (δ := δ)) '' (Submodule.span R s : Set R)) =
       Submodule.span (OreExtension σ δ) ((C (σ := σ) (δ := δ)) '' s) := by
@@ -133,7 +142,8 @@ section Quotient
 
 variable {σ : R →ₐ[k] R} {δ : SigmaDerivation σ}
 
-/-- The left `R`-linear map reading off left coefficients modulo a left ideal `I` of `R`. -/
+/-- The left {lean}`R`-linear map reading off left coefficients modulo a left ideal {lean}`I` of
+{lean}`R`. -/
 def toQuotientFinsupp (I : Submodule R R) : OreExtension σ δ →ₗ[R] (ℕ →₀ (R ⧸ I)) :=
   (Finsupp.mapRange.linearMap I.mkQ).comp leftCoeffLinearEquiv.toLinearMap
 
@@ -160,7 +170,9 @@ theorem ker_toQuotientFinsupp (I : Submodule R R) (hσ : Set.MapsTo σ I I)
   simp [LinearMap.mem_ker, Finsupp.ext_iff, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero,
     mem_coeffLeftIdeal_iff]
 
-/-- **Left-coefficient decomposition** `(R[X; σ, δ] ⧸ coeffLeftIdeal I) ≃ₗ[R] (ℕ →₀ (R ⧸ I))`. -/
+/-- *Left-coefficient decomposition*
+$`(R[X; \sigma, \delta] / \operatorname{coeffLeftIdeal}(I)) \simeq_{R} (\mathbb{N} \to_0 (R / I))`.
+-/
 def quotientCoeffLeftIdealEquiv (I : Submodule R R) (hσ : Set.MapsTo σ I I)
     (hδ : Set.MapsTo δ I I) :
     (OreExtension σ δ ⧸ coeffLeftIdeal I hσ hδ) ≃ₗ[R] (ℕ →₀ (R ⧸ I)) :=
@@ -197,12 +209,12 @@ section DifferentialOperator
 
 variable {δ : SigmaDerivation (AlgHom.id k R)}
 
-/-- Every submodule of `R` is invariant under `AlgHom.id k R`. -/
+/-- Every submodule of {lean}`R` is invariant under {lean}`AlgHom.id k R`. -/
 theorem mapsTo_id (I : Submodule R R) : Set.MapsTo (AlgHom.id k R) I I :=
   fun _ hx ↦ by rwa [AlgHom.id_apply]
 
-/-- **Generators of `coeffLeftIdeal` in `R[X; δ]`.** For a `δ`-invariant left ideal `I` of `R`,
-`C '' I` generates `coeffLeftIdeal I` as a left ideal. -/
+/-- *Generators of {name}`coeffLeftIdeal` in $`R[X; \delta]`.* For a {lean}`δ`-invariant left ideal
+{lean}`I` of {lean}`R`, $`C '' I` generates $`\operatorname{coeffLeftIdeal}(I)` as a left ideal. -/
 theorem span_image_C_eq_coeffLeftIdeal (I : Submodule R R) (hδ : Set.MapsTo δ I I) :
     Submodule.span (OreExtension (AlgHom.id k R) δ) (C '' (I : Set R)) =
       coeffLeftIdeal I (mapsTo_id I) hδ := by
@@ -220,8 +232,8 @@ theorem span_image_C_eq_coeffLeftIdeal (I : Submodule R R) (hδ : Set.MapsTo δ 
       exact hX ▸ sub_mem (Submodule.smul_mem _ X (ih ha)) (ih (hδ ha))
   exact sum_monomial_eq p ▸ Submodule.sum_mem _ fun n _ ↦ hmon n (hp n)
 
-/-- **Right-shift estimate in `R[X; δ]`.** A downward-directed family of `δ`-invariant left ideals
-satisfying the right-shift estimate in `R` induces one in `R[X; δ]`. -/
+/-- *Right-shift estimate in $`R[X; \delta]`.* A downward-directed family of {lean}`δ`-invariant
+left ideals satisfying the right-shift estimate in {lean}`R` induces one in $`R[X; \delta]`. -/
 theorem exists_forall_mul_mem_coeffLeftIdeal {ι : Type*} {I : ι → Submodule R R}
     (hI : Directed (· ≥ ·) I) (hδ : ∀ i, Set.MapsTo δ (I i) (I i))
     (hIr : ∀ (b : R) (i : ι), ∃ j, ∀ a ∈ I j, a * b ∈ I i)

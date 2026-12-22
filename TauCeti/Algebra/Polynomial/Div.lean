@@ -12,85 +12,95 @@ import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 import TauCeti.RingTheory.Polynomial.Opposites
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility of polynomials with invertible leading coefficient
 
-Over an arbitrary semiring `R`, if a polynomial `p` with invertible leading coefficient divides a
-polynomial `q` of degree at most `p.natDegree`, then `q` is a constant right multiple of `p`. In
-particular, if `p` and `q` also agree at an index where `p` has a left-regular coefficient, then
-`q = p` (`Polynomial.eq_of_dvd_of_natDegree_le_of_coeff_eq`).
+Over an arbitrary semiring $`R`, if a polynomial $`p` with invertible leading coefficient divides a
+polynomial $`q` of degree at most {name}`Polynomial.natDegree` of $`p`, then $`q` is a constant
+right multiple of $`p`. In particular, if $`p` and $`q` also agree at an index where $`p` has a
+left-regular coefficient, then $`q = p`
+({forward}`Polynomial.eq_of_dvd_of_natDegree_le_of_coeff_eq`).
 
-Over a ring, division by a monic `Φ` of degree `k` sends polynomials of degree less than `k + N`
-to quotients of degree less than `N`, and a polynomial that is a multiple of `Φ` modulo an element
-`t` has remainder divisible by `t`. If moreover that polynomial is monic, then `t` is a unit or `Φ`
-has degree at most its degree. The quotient of `p` by `X - a` has the coefficients
-`∑ₖ aᵏ p_{n + k + 1}` of synthetic division.
+Over a ring, division by a monic $`\Phi` of degree $`k` sends polynomials of degree less than
+$`k + N` to quotients of degree less than $`N`, and a polynomial that is a multiple of $`\Phi`
+modulo an element $`t` has remainder divisible by $`t`. If moreover that polynomial is monic, then
+$`t` is a unit or $`\Phi` has degree at most its degree. The quotient of $`p` by $`X - a` has the
+coefficients $`\sum_k a^k p_{n + k + 1}` of synthetic division.
 
-Over a commutative ring, a divisor `f` of a monic polynomial, for instance a monic `f`, can be
-cancelled against constants that are not zero divisors: if `f` divides `c p`, it divides `p`. So if
-the ideal `(f, g)` contains such a constant, `f` and `g` behave like coprime polynomials: `f * g`
-divides every common multiple of `f` and `g`.
+Over a commutative ring, a divisor $`f` of a monic polynomial, for instance a monic $`f`, can be
+cancelled against constants that are not zero divisors: if $`f` divides $`c p`, it divides $`p`. So
+if the ideal $`(f, g)` contains such a constant, $`f` and $`g` behave like coprime polynomials:
+$`f \cdot g` divides every common multiple of $`f` and $`g`.
 
-Over a ring, the remainder of `p` modulo `X ^ n` is its truncation below degree `n`: it keeps the
-coefficients of `p` in degrees `< n` and has no others. Over a commutative ring this reads the
-coefficients of an element of the truncated polynomial ring `R[X] ⧸ (X ^ n)` off any
-representative, in degrees `< n`.
+Over a ring, the remainder of $`p` modulo $`X^n` is its truncation below degree $`n`: it keeps the
+coefficients of $`p` in degrees $`< n` and has no others. Over a commutative ring this reads the
+coefficients of an element of the truncated polynomial ring $`R[X] / (X^n)` off any
+representative, in degrees $`< n`.
 
-Over a commutative ring, `a` divides `p(a)` exactly when it divides the constant coefficient of
-`p`, because `a` divides `p(a) - p(0)`.
+Over a commutative ring, $`a` divides $`p(a)` exactly when it divides the constant coefficient of
+$`p`, because $`a` divides $`p(a) - p(0)`.
 
-Over an arbitrary (possibly noncommutative) ring `R`, transporting Mathlib's `Polynomial.divByMonic`
-and `Polynomial.modByMonic` along the opposite-ring isomorphism
-`Polynomial.opRingEquiv : R[X]ᵐᵒᵖ ≃+* Rᵐᵒᵖ[X]` yields right Euclidean division
-`p = r + Q * q` by any monic polynomial `q`, with `r.degree < q.degree` when `[Nontrivial R]`.
-Specializing to `q = X - C b` gives the noncommutative right remainder theorem
-`Polynomial.modByMonicRight_X_sub_C_eq_C_eval`: `p.modByMonicRight (X - C b) = C (p.eval b)` for
-every `b : R`, with no centrality assumption on `b`.
+Over an arbitrary (possibly noncommutative) ring $`R`, transporting Mathlib's
+{name}`Polynomial.divByMonic` and {name}`Polynomial.modByMonic` along the opposite-ring isomorphism
+{name}`Polynomial.opRingEquiv`, a ring isomorphism
+$`R[X]^{\mathrm{mop}} \simeq_{+*} R^{\mathrm{mop}}[X]`, yields right Euclidean division
+$`p = r + Q \cdot q` by any monic polynomial $`q`, with $`\deg r < \deg q` when
+{forward_lean}`[Nontrivial R]`.
+Specializing to $`q = X - C(b)` gives the noncommutative right remainder theorem
+{forward}`Polynomial.modByMonicRight_X_sub_C_eq_C_eval`: {forward}`Polynomial.modByMonicRight` of
+$`p` by $`X - C(b)` equals $`C(p(b))`, where $`p(b)` is {name}`Polynomial.eval` of $`p` at $`b` for
+every $`b : R`, with no centrality assumption on $`b`.
 
 ## Main definitions
 
-* `Polynomial.divByMonicRight`: the right quotient `Q` in `p = r + Q * q`.
-* `Polynomial.modByMonicRight`: the right remainder `r` in `p = r + Q * q`.
+* {forward}`Polynomial.divByMonicRight`: the right quotient $`Q` in $`p = r + Q \cdot q`.
+* {forward}`Polynomial.modByMonicRight`: the right remainder $`r` in $`p = r + Q \cdot q`.
 
 ## Main results
 
-* `Polynomial.Monic.exists_leftInverse_mul`: multiplication by a monic polynomial commuting
+* {forward}`Polynomial.Monic.exists_leftInverse_mul`: multiplication by a monic polynomial commuting
   with constants has a coefficient-linear left inverse, also over noncommutative rings.
-* `Polynomial.eq_of_dvd_of_natDegree_le_of_coeff_eq`: a polynomial `q` divisible by `p` with
-  invertible leading coefficient, `q.natDegree ≤ p.natDegree`, and agreeing with `p` at a
-  left-regular coefficient equals `p`.
-* `Polynomial.degree_divByMonic_lt_of_degree_lt`: if `deg q < deg Φ + N` then `deg (q /ₘ Φ) < N`.
-* `Polynomial.coeff_divByMonic_X_sub_C_eq_sum_range`: synthetic division by `X - a`, the
-  coefficients of the quotient as sums over `k < deg p`.
-* `Polynomial.C_dvd_modByMonic_of_dvd_sub_mul`: if `q ≡ Φ a` modulo `t`, then `t` divides the
-  remainder of `q` modulo `Φ`.
-* `Polynomial.C_dvd_divByMonic_sub_of_dvd_sub_mul`: if `q ≡ Φ a` modulo `t`, then the quotient of
-  `q` by `Φ` is congruent to `a` modulo `t`.
-* `Polynomial.Monic.isUnit_or_natDegree_le_of_C_dvd_sub_mul`: if a monic `f` satisfies `f ≡ Φ a`
-  modulo `t` with `Φ` monic, then `t` is a unit or `deg Φ ≤ deg f`.
-* `Polynomial.coeff_modByMonic_X_pow`, `Polynomial.coeff_modByMonic_X_pow_of_le`: the
-  coefficients of the remainder of `p` modulo `X ^ n`.
-* `Polynomial.dvd_eval_self_iff`: `a ∣ p(a)` if and only if `a ∣ p(0)`.
-* `Polynomial.Monic.dvd_of_dvd_C_mul`: a divisor `f` of a monic polynomial dividing `c p`, for
-  `c` not a zero divisor, divides `p`.
-* `Polynomial.Monic.mul_dvd_of_C_mem_span_pair`: if `(f, g)` contains a constant that is not a
-  zero divisor and `f` divides a monic polynomial, then `f * g` divides every common multiple of
-  `f` and `g`.
-* `Polynomial.natDegree_modByMonic_X_pow_sub_X_lt`: the remainder of `f` modulo `X ^ n - X` has
-  degree below `n` for `1 < n`.
-* `Polynomial.modByMonicRight_add_div`: `p.modByMonicRight q + p.divByMonicRight q * q = p`.
-* `Polynomial.degree_modByMonicRight_lt`: assuming `[Nontrivial R]` and monic `q`,
-  `(p.modByMonicRight q).degree < q.degree`.
-* `Polynomial.div_modByMonicRight_unique`: uniqueness of the right quotient and remainder.
-* `Polynomial.coeff_divByMonicRight_X_sub_C`: explicit formula for the coefficients of
-  `p.divByMonicRight (X - C b)`.
-* `Polynomial.modByMonicRight_X_sub_C_eq_C_eval`: the right remainder of `p` modulo `X - C b` is
-  `C (p.eval b)`.
-* `Polynomial.divByMonicRight_mul_X_sub_C_eq`: if `p.eval b = 0`, then
-  `p.divByMonicRight (X - C b) * (X - C b) = p`.
-* `Polynomial.map_divByMonicRight`, `Polynomial.map_modByMonicRight`: coefficient maps commute with
-  right division and remainder for a monic divisor.
+* {forward}`Polynomial.eq_of_dvd_of_natDegree_le_of_coeff_eq`: a polynomial $`q` divisible by $`p`
+  with invertible leading coefficient,
+  $`\operatorname{natDegree}(q) \le \operatorname{natDegree}(p)`, and agreeing with $`p` at a
+  left-regular coefficient equals $`p`.
+* {forward}`Polynomial.degree_divByMonic_lt_of_degree_lt`: if $`\deg q < \deg \Phi + N` then
+  $`\deg(q /_m \Phi) < N`.
+* {forward}`Polynomial.coeff_divByMonic_X_sub_C_eq_sum_range`: synthetic division by $`X - a`, the
+  coefficients of the quotient as sums over $`k < \deg p`.
+* {forward}`Polynomial.C_dvd_modByMonic_of_dvd_sub_mul`: if $`q \equiv \Phi a` modulo $`t`, then
+  $`t` divides the remainder of $`q` modulo $`\Phi`.
+* {forward}`Polynomial.C_dvd_divByMonic_sub_of_dvd_sub_mul`: if $`q \equiv \Phi a` modulo $`t`, then
+  the quotient of $`q` by $`\Phi` is congruent to $`a` modulo $`t`.
+* {forward}`Polynomial.Monic.isUnit_or_natDegree_le_of_C_dvd_sub_mul`: if a monic $`f` satisfies
+  $`f \equiv \Phi a` modulo $`t` with $`\Phi` monic, then $`t` is a unit or $`\deg \Phi \le \deg f`.
+* {forward}`Polynomial.coeff_modByMonic_X_pow`, {forward}`Polynomial.coeff_modByMonic_X_pow_of_le`:
+  the coefficients of the remainder of $`p` modulo $`X^n`.
+* {forward}`Polynomial.dvd_eval_self_iff`: $`a \mid p(a)` if and only if $`a \mid p(0)`.
+* {forward}`Polynomial.Monic.dvd_of_dvd_C_mul`: a divisor $`f` of a monic polynomial dividing
+  $`c p`, for $`c` not a zero divisor, divides $`p`.
+* {forward}`Polynomial.Monic.mul_dvd_of_C_mem_span_pair`: if $`(f, g)` contains a constant that is
+  not a zero divisor and $`f` divides a monic polynomial, then $`f \cdot g` divides every common
+  multiple of $`f` and $`g`.
+* {forward}`Polynomial.natDegree_modByMonic_X_pow_sub_X_lt`: the remainder of $`f` modulo $`X^n - X`
+  has degree below $`n` for $`1 < n`.
+* {forward}`Polynomial.modByMonicRight_add_div`:
+  $`\operatorname{modByMonicRight}(p, q) + \operatorname{divByMonicRight}(p, q) \cdot q = p`.
+* {forward}`Polynomial.degree_modByMonicRight_lt`: assuming {forward_lean}`[Nontrivial R]` and monic
+  $`q`, $`\deg(\operatorname{modByMonicRight}(p, q)) < \deg q`.
+* {forward}`Polynomial.div_modByMonicRight_unique`: uniqueness of the right quotient and remainder.
+* {forward}`Polynomial.coeff_divByMonicRight_X_sub_C`: explicit formula for the coefficients of
+  $`\operatorname{divByMonicRight}(p, X - C(b))`.
+* {forward}`Polynomial.modByMonicRight_X_sub_C_eq_C_eval`: the right remainder of $`p` modulo
+  $`X - C(b)` is $`C(p(b))`.
+* {forward}`Polynomial.divByMonicRight_mul_X_sub_C_eq`: if $`p(b) = 0`, then
+  $`\operatorname{divByMonicRight}(p, X - C(b)) \cdot (X - C(b)) = p`.
+* {forward}`Polynomial.map_divByMonicRight`, {forward}`Polynomial.map_modByMonicRight`: coefficient
+  maps commute with right division and remainder for a monic divisor.
 -/
 
 public section
@@ -101,9 +111,9 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- If a polynomial `p` with invertible leading coefficient divides `q`,
-`q.natDegree ≤ p.natDegree`, and `p` and `q` share a left-regular coefficient
-`q.coeff k = p.coeff k`, then `q = p`. -/
+/-- If a polynomial {lean}`p` with invertible leading coefficient divides {lean}`q`,
+{lean}`q.natDegree ≤ p.natDegree`, and {lean}`p` and {lean}`q` share a left-regular coefficient
+{lean}`q.coeff k = p.coeff k`, then $`q = p`. -/
 theorem eq_of_dvd_of_natDegree_le_of_coeff_eq {p q : R[X]}
     (hp : IsUnit p.leadingCoeff) (hdvd : p ∣ q) (hdeg : q.natDegree ≤ p.natDegree)
     {k : ℕ} (hpk : IsLeftRegular (p.coeff k)) (hk : q.coeff k = p.coeff k) :
@@ -131,8 +141,8 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- Multiplication by a monic polynomial commuting with constants has an `R`-linear left
-inverse, even when `R` is noncommutative. -/
+/-- Multiplication by a monic polynomial commuting with constants has an {lean}`R`-linear left
+inverse, even when {lean}`R` is noncommutative. -/
 theorem Monic.exists_leftInverse_mul {p : R[X]} (hp : p.Monic)
     (hc : ∀ a : R, Commute p (C a)) :
     ∃ l : R[X] →ₗ[R] R[X], ∀ f : R[X], l (p * f) = f := by
@@ -150,8 +160,8 @@ theorem Monic.exists_leftInverse_mul {p : R[X]} (hp : p.Monic)
           (degree_smul_le _ _).trans_lt (degree_modByMonic_lt f hp)⟩).1 }
   exact ⟨l, fun f => mul_divByMonic_cancel_left f hp⟩
 
-/-- Dividing a polynomial of degree less than `deg Φ + N` by the monic `Φ` leaves a quotient of
-degree less than `N`. -/
+/-- Dividing a polynomial of degree less than $`\deg \Phi + N` by the monic {lean}`Φ` leaves a
+quotient of degree less than {lean}`N`. -/
 theorem degree_divByMonic_lt_of_degree_lt [Nontrivial R] {q Φ : R[X]} {N : ℕ} (hΦ : Φ.Monic)
     (hq : q.degree < (Φ.natDegree + N : ℕ)) : (q /ₘ Φ).degree < N := by
   by_cases h0 : q /ₘ Φ = 0
@@ -165,13 +175,14 @@ theorem degree_divByMonic_lt_of_degree_lt [Nontrivial R] {q Φ : R[X]} {N : ℕ}
   rw [natDegree_divByMonic _ hΦ]
   omega
 
-/-- **In degrees below `n`, the remainder of `p` modulo `X ^ n` has the coefficients of `p`.** -/
+/-- *In degrees below {lean}`n`, the remainder of {lean}`p` modulo $`X^n` has the coefficients of
+{lean}`p`.* -/
 theorem coeff_modByMonic_X_pow (p : R[X]) {n k : ℕ} (hk : k < n) :
     (p %ₘ X ^ n).coeff k = p.coeff k := by
   conv_rhs => rw [← modByMonic_add_div p (X ^ n)]
   simp [coeff_X_pow_mul', show ¬n ≤ k by omega]
 
-/-- **In degrees at least `n`, the remainder of `p` modulo `X ^ n` vanishes.** -/
+/-- *In degrees at least {lean}`n`, the remainder of {lean}`p` modulo $`X^n` vanishes.* -/
 theorem coeff_modByMonic_X_pow_of_le (p : R[X]) {n k : ℕ} (hk : n ≤ k) :
     (p %ₘ X ^ n).coeff k = 0 := by
   nontriviality R
@@ -179,10 +190,10 @@ theorem coeff_modByMonic_X_pow_of_le (p : R[X]) {n k : ℕ} (hk : n ≤ k) :
   rw [degree_X_pow]
   exact_mod_cast hk
 
-/-- **Synthetic division by `X - a`.** The coefficient of `Xⁿ` in the quotient of `p` by `X - a`
-is `∑ₖ aᵏ p_{n + k + 1}`, the sum over `k < deg p`. This is `Polynomial.coeff_divByMonic_X_sub_C`
-with the summation index shifted to start at `0` and a range of summation that does not depend
-on `n`. -/
+/-- *Synthetic division by $`X - a`.* The coefficient of $`X^n` in the quotient of {lean}`p` by
+$`X - a` is $`\sum_k a^k p_{n + k + 1}`, the sum over $`k < \deg p`. This is
+{name}`Polynomial.coeff_divByMonic_X_sub_C` with the summation index shifted to start at $`0` and a
+range of summation that does not depend on {lean}`n`. -/
 theorem coeff_divByMonic_X_sub_C_eq_sum_range (p : R[X]) (a : R) (n : ℕ) :
     (p /ₘ (X - C a)).coeff n = ∑ k ∈ Finset.range p.natDegree, a ^ k * p.coeff (n + k + 1) := by
   rw [coeff_divByMonic_X_sub_C, ← Finset.Ico_add_one_right_eq_Icc, Finset.sum_Ico_eq_sum_range,
@@ -194,7 +205,7 @@ theorem coeff_divByMonic_X_sub_C_eq_sum_range (p : R[X]) (a : R) (n : ℕ) :
   · rw [Finset.mem_range, not_lt] at hk
     rw [coeff_eq_zero_of_natDegree_lt (by omega), mul_zero]
 
-/-- For `1 < n`, the remainder of `f` modulo `X ^ n - X` has degree below `n`. -/
+/-- For $`1 < n`, the remainder of {lean}`f` modulo $`X^n - X` has degree below {lean}`n`. -/
 theorem natDegree_modByMonic_X_pow_sub_X_lt (f : R[X]) {n : ℕ} (hn : 1 < n) :
     (f %ₘ (X ^ n - X)).natDegree < n := by
   rcases subsingleton_or_nontrivial R with hR | hR
@@ -212,23 +223,24 @@ section RightDiv
 
 open MulOpposite
 
-/-- The right quotient of `p` by a monic polynomial `q`, satisfying
-`p.modByMonicRight q + p.divByMonicRight q * q = p`, and `0` when `q` is not monic. -/
+/-- The right quotient of {lean}`p` by a monic polynomial {lean}`q`, satisfying
+{lean}`p.modByMonicRight q + p.divByMonicRight q * q = p`, and $`0` when {lean}`q` is not monic. -/
 noncomputable def divByMonicRight (p q : R[X]) : R[X] :=
   unop ((opRingEquiv R).symm (opRingEquiv R (op p) /ₘ opRingEquiv R (op q)))
 
-/-- The right remainder of `p` by a monic polynomial `q`, satisfying
-`p.modByMonicRight q + p.divByMonicRight q * q = p`, and `p` when `q` is not monic. -/
+/-- The right remainder of {lean}`p` by a monic polynomial {lean}`q`, satisfying
+{lean}`p.modByMonicRight q + p.divByMonicRight q * q = p`, and {lean}`p` when {lean}`q` is not
+monic. -/
 noncomputable def modByMonicRight (p q : R[X]) : R[X] :=
   unop ((opRingEquiv R).symm (opRingEquiv R (op p) %ₘ opRingEquiv R (op q)))
 
-/-- Unfolding lemma for `Polynomial.divByMonicRight`. -/
+/-- Unfolding lemma for {name}`Polynomial.divByMonicRight`. -/
 theorem divByMonicRight_def (p q : R[X]) :
     p.divByMonicRight q =
       unop ((opRingEquiv R).symm (opRingEquiv R (op p) /ₘ opRingEquiv R (op q))) :=
   (rfl)
 
-/-- Unfolding lemma for `Polynomial.modByMonicRight`. -/
+/-- Unfolding lemma for {name}`Polynomial.modByMonicRight`. -/
 theorem modByMonicRight_def (p q : R[X]) :
     p.modByMonicRight q =
       unop ((opRingEquiv R).symm (opRingEquiv R (op p) %ₘ opRingEquiv R (op q))) :=
@@ -250,67 +262,67 @@ private theorem opRingEquiv_op_injective :
     Function.Injective (fun p : R[X] ↦ opRingEquiv R (op p)) :=
   (opRingEquiv R).injective.comp op_injective
 
-/-- Right division by a non-monic polynomial returns `0`. -/
+/-- Right division by a non-monic polynomial returns $`0`. -/
 theorem divByMonicRight_eq_of_not_monic (p : R[X]) {q : R[X]} (hq : ¬q.Monic) :
     p.divByMonicRight q = 0 := by
   apply opRingEquiv_op_injective
   simp [divByMonic_eq_of_not_monic _ (mt (monic_opRingEquiv_iff (op q)).mp hq)]
 
-/-- Right remainder modulo a non-monic polynomial returns `p`. -/
+/-- Right remainder modulo a non-monic polynomial returns {lean}`p`. -/
 theorem modByMonicRight_eq_of_not_monic (p : R[X]) {q : R[X]} (hq : ¬q.Monic) :
     p.modByMonicRight q = p := by
   apply opRingEquiv_op_injective
   simp [modByMonic_eq_of_not_monic _ (mt (monic_opRingEquiv_iff (op q)).mp hq)]
 
-/-- Right division of `0` yields `0`. -/
+/-- Right division of $`0` yields $`0`. -/
 @[simp]
 theorem zero_divByMonicRight (q : R[X]) : (0 : R[X]).divByMonicRight q = 0 := by
   apply opRingEquiv_op_injective
   simp
 
-/-- Right remainder of `0` yields `0`. -/
+/-- Right remainder of $`0` yields $`0`. -/
 @[simp]
 theorem zero_modByMonicRight (q : R[X]) : (0 : R[X]).modByMonicRight q = 0 := by
   apply opRingEquiv_op_injective
   simp
 
-/-- Right division by `0` yields `0`. -/
+/-- Right division by $`0` yields $`0`. -/
 @[simp]
 theorem divByMonicRight_zero (p : R[X]) : p.divByMonicRight 0 = 0 := by
   apply opRingEquiv_op_injective
   simp
 
-/-- Right remainder modulo `0` yields `p`. -/
+/-- Right remainder modulo $`0` yields {lean}`p`. -/
 @[simp]
 theorem modByMonicRight_zero (p : R[X]) : p.modByMonicRight 0 = p := by
   apply opRingEquiv_op_injective
   simp
 
-/-- Right division by `1` yields `p`. -/
+/-- Right division by $`1` yields {lean}`p`. -/
 @[simp]
 theorem divByMonicRight_one (p : R[X]) : p.divByMonicRight 1 = p := by
   apply opRingEquiv_op_injective
   simp
 
-/-- Right remainder modulo `1` yields `0`. -/
+/-- Right remainder modulo $`1` yields $`0`. -/
 @[simp]
 theorem modByMonicRight_one (p : R[X]) : p.modByMonicRight 1 = 0 := by
   apply opRingEquiv_op_injective
   simp
 
-/-- Right Euclidean division identity: `p.modByMonicRight q + p.divByMonicRight q * q = p`. -/
+/-- Right Euclidean division identity: {lean}`p.modByMonicRight q + p.divByMonicRight q * q = p`. -/
 theorem modByMonicRight_add_div (p q : R[X]) :
     p.modByMonicRight q + p.divByMonicRight q * q = p := by
   apply opRingEquiv_op_injective
   simp [modByMonic_add_div]
 
-/-- The right remainder equals `p - p.divByMonicRight q * q`. -/
+/-- The right remainder equals {lean}`p - p.divByMonicRight q * q`. -/
 theorem modByMonicRight_eq_sub_div_mul (p q : R[X]) :
     p.modByMonicRight q = p - p.divByMonicRight q * q :=
   eq_sub_of_add_eq (modByMonicRight_add_div p q)
 
-/-- Assuming `[Nontrivial R]`, the right remainder modulo a monic polynomial `q` has degree
-strictly less than `q.degree`. -/
+/-- Assuming {lean}`[Nontrivial R]`, the right remainder modulo a monic polynomial {lean}`q` has
+degree strictly less than {lean}`q.degree`. -/
 theorem degree_modByMonicRight_lt [Nontrivial R] (p : R[X]) {q : R[X]} (hq : q.Monic) :
     (p.modByMonicRight q).degree < q.degree := by
   simpa only [← opRingEquiv_op_modByMonicRight, degree_opRingEquiv, unop_op] using
@@ -345,7 +357,8 @@ theorem div_modByMonicRight_unique {p q : R[X]} (Q r : R[X]) (hq : q.Monic)
   · simpa using hu.1.symm
   · simpa using hu.2.symm
 
-/-- Right multiplication by a monic polynomial `q` cancels with `divByMonicRight · q`. -/
+/-- Right multiplication by a monic polynomial {lean}`q` cancels with {lean}`(divByMonicRight · q)`.
+-/
 @[simp]
 theorem mul_divByMonicRight_cancel_right (p : R[X]) {q : R[X]} (hq : q.Monic) :
     (p * q).divByMonicRight q = p := by
@@ -354,7 +367,7 @@ theorem mul_divByMonicRight_cancel_right (p : R[X]) {q : R[X]} (hq : q.Monic) :
   rw [opRingEquiv_op_divByMonicRight, op_mul, map_mul,
     mul_divByMonic_cancel_left _ ((monic_opRingEquiv_iff (op q)).mpr hq)]
 
-/-- `p * q` has zero right remainder modulo a monic `q`. -/
+/-- $`p \cdot q` has zero right remainder modulo a monic {lean}`q`. -/
 @[simp]
 theorem mul_self_modByMonicRight (p : R[X]) {q : R[X]} (hq : q.Monic) :
     (p * q).modByMonicRight q = 0 := by
@@ -363,17 +376,18 @@ theorem mul_self_modByMonicRight (p : R[X]) {q : R[X]} (hq : q.Monic) :
   rw [opRingEquiv_op_modByMonicRight, op_mul, map_mul,
     self_mul_modByMonic ((monic_opRingEquiv_iff (op q)).mpr hq), op_zero, map_zero]
 
-/-- Right division of a monic polynomial by itself yields `1`. -/
+/-- Right division of a monic polynomial by itself yields $`1`. -/
 @[simp]
 theorem divByMonicRight_self {q : R[X]} (hq : q.Monic) : q.divByMonicRight q = 1 := by
   simpa only [one_mul] using mul_divByMonicRight_cancel_right 1 hq
 
-/-- Right remainder of a monic polynomial modulo itself is `0`. -/
+/-- Right remainder of a monic polynomial modulo itself is $`0`. -/
 @[simp]
 theorem modByMonicRight_self {q : R[X]} (hq : q.Monic) : q.modByMonicRight q = 0 := by
   simpa only [one_mul] using mul_self_modByMonicRight 1 hq
 
-/-- For a monic `q`, `p.modByMonicRight q = 0` if and only if `p = Q * q` for some `Q`. -/
+/-- For a monic {lean}`q`, {lean}`p.modByMonicRight q = 0` if and only if $`p = Q \cdot q` for some
+$`Q`. -/
 theorem modByMonicRight_eq_zero_iff {p q : R[X]} (hq : q.Monic) :
     p.modByMonicRight q = 0 ↔ ∃ Q, p = Q * q := by
   refine ⟨fun h => ⟨p.divByMonicRight q, ?_⟩, fun ⟨Q, hQ⟩ => ?_⟩
@@ -395,12 +409,12 @@ private theorem add_divByMonicRight_modByMonicRight (p₁ p₂ q : R[X]) :
         Eq.symm Eq.symm
   · simp [divByMonicRight_eq_of_not_monic _ hq, modByMonicRight_eq_of_not_monic _ hq]
 
-/-- Right division by `q` is additive. -/
+/-- Right division by {lean}`q` is additive. -/
 theorem add_divByMonicRight (p₁ p₂ q : R[X]) :
     (p₁ + p₂).divByMonicRight q = p₁.divByMonicRight q + p₂.divByMonicRight q :=
   (add_divByMonicRight_modByMonicRight p₁ p₂ q).1
 
-/-- Right remainder modulo `q` is additive. -/
+/-- Right remainder modulo {lean}`q` is additive. -/
 theorem add_modByMonicRight (p₁ p₂ q : R[X]) :
     (p₁ + p₂).modByMonicRight q = p₁.modByMonicRight q + p₂.modByMonicRight q :=
   (add_divByMonicRight_modByMonicRight p₁ p₂ q).2
@@ -436,31 +450,34 @@ private theorem C_mul_divByMonicRight_modByMonicRight (c : R) (p q : R[X]) :
             (by rw [smul_eq_C_mul])⟩).imp Eq.symm Eq.symm
   · simp [divByMonicRight_eq_of_not_monic _ hq, modByMonicRight_eq_of_not_monic _ hq]
 
-/-- Left multiplication by a constant polynomial `C c` commutes with `divByMonicRight`. -/
+/-- Left multiplication by a constant polynomial {lean}`C c` commutes with {name}`divByMonicRight`.
+-/
 theorem C_mul_divByMonicRight (c : R) (p q : R[X]) :
     (C c * p).divByMonicRight q = C c * p.divByMonicRight q :=
   (C_mul_divByMonicRight_modByMonicRight c p q).1
 
-/-- Left multiplication by a constant polynomial `C c` commutes with `modByMonicRight`. -/
+/-- Left multiplication by a constant polynomial {lean}`C c` commutes with {name}`modByMonicRight`.
+-/
 theorem C_mul_modByMonicRight (c : R) (p q : R[X]) :
     (C c * p).modByMonicRight q = C c * p.modByMonicRight q :=
   (C_mul_divByMonicRight_modByMonicRight c p q).2
 
-/-- The natural degree of `p.divByMonicRight q` for monic `q` is `p.natDegree - q.natDegree`. -/
+/-- The natural degree of {lean}`p.divByMonicRight q` for monic {lean}`q` is
+{lean}`p.natDegree - q.natDegree`. -/
 theorem natDegree_divByMonicRight (p : R[X]) {q : R[X]} (hq : q.Monic) :
     (p.divByMonicRight q).natDegree = p.natDegree - q.natDegree := by
   simpa only [← opRingEquiv_op_divByMonicRight, natDegree_opRingEquiv, unop_op] using
     natDegree_divByMonic (opRingEquiv R (op p)) ((monic_opRingEquiv_iff (op q)).mpr hq)
 
-/-- For monic `q` with `q.degree ≤ p.degree`,
-`(p.divByMonicRight q).degree + q.degree = p.degree`. -/
+/-- For monic {lean}`q` with {lean}`q.degree ≤ p.degree`,
+{lean}`(p.divByMonicRight q).degree + q.degree = p.degree`. -/
 theorem degree_add_divByMonicRight {p q : R[X]} (hq : q.Monic) (h : q.degree ≤ p.degree) :
     (p.divByMonicRight q).degree + q.degree = p.degree := by
   simpa only [← opRingEquiv_op_divByMonicRight, degree_opRingEquiv, unop_op, add_comm] using
     degree_add_divByMonic (p := opRingEquiv R (op p))
       ((monic_opRingEquiv_iff (op q)).mpr hq) (by simpa [degree_opRingEquiv] using h)
 
-/-- Right division by a monic polynomial of degree at most `p.degree` preserves the leading
+/-- Right division by a monic polynomial of degree at most {lean}`p.degree` preserves the leading
 coefficient. -/
 theorem leadingCoeff_divByMonicRight_of_monic {p q : R[X]} (hq : q.Monic)
     (h : q.degree ≤ p.degree) : (p.divByMonicRight q).leadingCoeff = p.leadingCoeff := by
@@ -471,7 +488,8 @@ theorem leadingCoeff_divByMonicRight_of_monic {p q : R[X]} (hq : q.Monic)
   nth_rw 2 [← modByMonicRight_add_div p q]
   rw [leadingCoeff_add_of_degree_lt hmod, leadingCoeff_mul_monic hq]
 
-/-- Right division by `X - C b` preserves the leading coefficient when `p.degree ≠ 0`. -/
+/-- Right division by {lean}`X - C b` preserves the leading coefficient when {lean}`p.degree ≠ 0`.
+-/
 theorem leadingCoeff_divByMonicRight_X_sub_C (p : R[X]) (hp : p.degree ≠ 0) (b : R) :
     (p.divByMonicRight (X - C b)).leadingCoeff = p.leadingCoeff := by
   nontriviality R
@@ -480,7 +498,7 @@ theorem leadingCoeff_divByMonicRight_X_sub_C (p : R[X]) (hp : p.degree ≠ 0) (b
   refine leadingCoeff_divByMonicRight_of_monic (monic_X_sub_C b) ?_
   rwa [degree_X_sub_C, Nat.WithBot.one_le_iff_zero_lt]
 
-/-- Explicit coefficient formula for right division by `X - C b`. -/
+/-- Explicit coefficient formula for right division by {lean}`X - C b`. -/
 theorem coeff_divByMonicRight_X_sub_C (p : R[X]) (b : R) (n : ℕ) :
     (p.divByMonicRight (X - C b)).coeff n =
       ∑ i ∈ Finset.Icc (n + 1) p.natDegree, p.coeff i * b ^ (i - (n + 1)) := by
@@ -495,8 +513,8 @@ theorem coeff_divByMonicRight_X_sub_C (p : R[X]) (b : R) (n : ℕ) :
   rw [h]
   simp [← op_pow, ← op_mul]
 
-/-- **Right remainder theorem over an arbitrary ring.** The right remainder of `p` modulo
-`X - C b` is `C (p.eval b)`. -/
+/-- *Right remainder theorem over an arbitrary ring.* The right remainder of {lean}`p` modulo
+{lean}`X - C b` is {lean}`C (p.eval b)`. -/
 @[simp]
 theorem modByMonicRight_X_sub_C_eq_C_eval (p : R[X]) (b : R) :
     p.modByMonicRight (X - C b) = C (p.eval b) := by
@@ -510,14 +528,14 @@ theorem modByMonicRight_X_sub_C_eq_C_eval (p : R[X]) (b : R) :
   rw [eval_add, eval_C, eval_mul_X_sub_C, add_zero] at he
   rw [he]
 
-/-- If `p.eval b = 0`, then `p.divByMonicRight (X - C b) * (X - C b) = p`. -/
+/-- If {lean}`p.eval b = 0`, then {lean}`p.divByMonicRight (X - C b) * (X - C b) = p`. -/
 theorem divByMonicRight_mul_X_sub_C_eq {p : R[X]} {b : R} (h : p.eval b = 0) :
     p.divByMonicRight (X - C b) * (X - C b) = p := by
   have hdiv := modByMonicRight_add_div p (X - C b)
   rwa [modByMonicRight_X_sub_C_eq_C_eval, h, C_0, zero_add] at hdiv
 
-/-- Mapping coefficients along a ring homomorphism commutes with `divByMonicRight` for a monic
-divisor `q`. -/
+/-- Mapping coefficients along a ring homomorphism commutes with {name}`divByMonicRight` for a monic
+divisor {lean}`q`. -/
 theorem map_divByMonicRight {S : Type*} [Ring S] (f : R →+* S) (p : R[X]) {q : R[X]}
     (hq : q.Monic) :
     (p.divByMonicRight q).map f = (p.map f).divByMonicRight (q.map f) := by
@@ -527,8 +545,8 @@ theorem map_divByMonicRight {S : Type*} [Ring S] (f : R →+* S) (p : R[X]) {q :
     opRingEquiv_op_map, opRingEquiv_op_map]
   exact Polynomial.map_divByMonic f.op ((monic_opRingEquiv_iff (op q)).mpr hq)
 
-/-- Mapping coefficients along a ring homomorphism commutes with `modByMonicRight` for a monic
-divisor `q`. -/
+/-- Mapping coefficients along a ring homomorphism commutes with {name}`modByMonicRight` for a monic
+divisor {lean}`q`. -/
 theorem map_modByMonicRight {S : Type*} [Ring S] (f : R →+* S) (p : R[X]) {q : R[X]}
     (hq : q.Monic) :
     (p.modByMonicRight q).map f = (p.map f).modByMonicRight (q.map f) := by
@@ -546,14 +564,15 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **An element divides the value of `p` at itself exactly when it divides the constant
-coefficient of `p`**, since `a ∣ p(a) - p(0)`. -/
+/-- *An element divides the value of {lean}`p` at itself exactly when it divides the constant
+coefficient of {lean}`p`*, since $`a \mid p(a) - p(0)`. -/
 theorem dvd_eval_self_iff {a : R} {p : R[X]} : a ∣ p.eval a ↔ a ∣ p.coeff 0 := by
   have h := sub_dvd_eval_sub a 0 p
   rw [sub_zero, ← coeff_zero_eq_eval_zero] at h
   exact dvd_iff_dvd_of_dvd_sub h
 
-/-- If `q ≡ Φ a` modulo `t`, the remainder of `q` modulo the monic `Φ` is divisible by `t`. -/
+/-- If $`q \equiv \Phi a` modulo {lean}`t`, the remainder of {lean}`q` modulo the monic {lean}`Φ` is
+divisible by {lean}`t`. -/
 theorem C_dvd_modByMonic_of_dvd_sub_mul {q Φ a : R[X]} {t : R} (hΦ : Φ.Monic)
     (h : C t ∣ q - Φ * a) : C t ∣ q %ₘ Φ := by
   obtain ⟨s, hs⟩ := h
@@ -562,8 +581,8 @@ theorem C_dvd_modByMonic_of_dvd_sub_mul {q Φ a : R[X]} {t : R} (hΦ : Φ.Monic)
     add_zero, smul_eq_C_mul]
   exact dvd_mul_right _ _
 
-/-- If `q ≡ Φ a` modulo `t`, the quotient of `q` by the monic `Φ` is congruent to `a` modulo
-`t`. -/
+/-- If $`q \equiv \Phi a` modulo {lean}`t`, the quotient of {lean}`q` by the monic {lean}`Φ` is
+congruent to {lean}`a` modulo {lean}`t`. -/
 theorem C_dvd_divByMonic_sub_of_dvd_sub_mul {q Φ a : R[X]} {t : R} (hΦ : Φ.Monic)
     (h : C t ∣ q - Φ * a) : C t ∣ q /ₘ Φ - a := by
   obtain ⟨s, hs⟩ := h
@@ -572,8 +591,8 @@ theorem C_dvd_divByMonic_sub_of_dvd_sub_mul {q Φ a : R[X]} {t : R} (hΦ : Φ.Mo
     smul_eq_C_mul]
   exact dvd_mul_right _ _
 
-/-- If a monic `f` is a multiple of a monic `Φ` modulo `t`, then either `t` is a unit or `Φ` has
-degree at most that of `f`. -/
+/-- If a monic {lean}`f` is a multiple of a monic {lean}`Φ` modulo {lean}`t`, then either {lean}`t`
+is a unit or {lean}`Φ` has degree at most that of {lean}`f`. -/
 theorem Monic.isUnit_or_natDegree_le_of_C_dvd_sub_mul {f Φ a : R[X]} {t : R} (hf : f.Monic)
     (hΦ : Φ.Monic) (hfa : C t ∣ f - Φ * a) : IsUnit t ∨ Φ.natDegree ≤ f.natDegree := by
   by_cases ht : Ideal.span {t} = ⊤
@@ -591,8 +610,9 @@ theorem Monic.isUnit_or_natDegree_le_of_C_dvd_sub_mul {f Φ a : R[X]} {t : R} (h
   rw [hf.natDegree_map, (hΦ.map φ).natDegree_mul' ha, hΦ.natDegree_map] at this
   omega
 
-/-- A divisor `f` of a monic polynomial `F`, for instance `F` itself, cancels constants that are
-not zero divisors: if `f` divides `C c * p`, then `f` divides `p`. -/
+/-- A divisor {lean}`f` of a monic polynomial {lean}`F`, for instance {lean}`F` itself, cancels
+constants that are not zero divisors: if {lean}`f` divides {lean}`C c * p`, then {lean}`f` divides
+{lean}`p`. -/
 theorem Monic.dvd_of_dvd_C_mul {F f p : R[X]} (hF : F.Monic) (hf : f ∣ F) {c : R}
     (hc : IsLeftRegular c) (h : f ∣ C c * p) : f ∣ p := by
   -- Writing `F = f k`, the monic `F` divides `C c * (p * k)`, hence `p * k`, and the cofactor `k`
@@ -607,8 +627,9 @@ theorem Monic.dvd_of_dvd_C_mul {F f p : R[X]} (hF : F.Monic) (hf : f ∣ F) {c :
   rw [mul_comm f, mul_comm p] at this
   exact hF.isRegular.left.of_mul.dvd_cancel_left.1 this
 
-/-- If `f` divides a monic polynomial `F` and the ideal `(f, g)` contains a constant `c` that is
-not a zero divisor, then `f * g` divides every common multiple of `f` and `g`. -/
+/-- If {lean}`f` divides a monic polynomial {lean}`F` and the ideal $`(f, g)` contains a constant
+{lean}`c` that is not a zero divisor, then $`f \cdot g` divides every common multiple of {lean}`f`
+and {lean}`g`. -/
 theorem Monic.mul_dvd_of_C_mem_span_pair {F f g x : R[X]} (hF : F.Monic) (hf : f ∣ F) {c : R}
     (hc : IsLeftRegular c) (hfg : C c ∈ Ideal.span {f, g}) (hfx : f ∣ x) (hgx : g ∣ x) :
     f * g ∣ x := by

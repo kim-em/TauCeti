@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Data.Finset.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Nonnegative square roots of square elements
 
 A square in a linearly ordered ring has a nonnegative square root, by taking the absolute
 value of any square root. Only compatibility of the order with addition is needed.
 
-Since squares in a linearly ordered ring are nonnegative, `-1` is not a square there
-(`TauCeti.not_isSquare_neg_one`), and neither is the negative `-n` of a nonzero natural number
-(`TauCeti.instFactNotIsSquareNegNatCast`, recorded as a `Fact` instance). For the same reason a
-negated nonzero square `-c²` is never a nonzero square `d²`. So if the nonzero values `c k` have
-pairwise distinct squares on the indices in a set `s` and on those outside it, then `k ↦ -c k²` on
-`s` and `k ↦ c k²` off `s` is injective (`TauCeti.injective_ite_neg_sq`).
+Since squares in a linearly ordered ring are nonnegative, $`-1` is not a square there
+({forward}`TauCeti.not_isSquare_neg_one`), and neither is the negative $`-n` of a nonzero natural
+number ({forward}`TauCeti.instFactNotIsSquareNegNatCast`, recorded as a {name}`Fact` instance). For
+the same reason a negated nonzero square $`-c^2` is never a nonzero square $`d^2`. So if the nonzero
+values $`c(k)` have pairwise distinct squares on the indices in a set $`s` and on those outside it,
+then $`k \mapsto -c k^2` on $`s` and $`k \mapsto c k^2` off $`s` is injective
+({forward}`TauCeti.injective_ite_neg_sq`).
 -/
 
 public section
@@ -31,18 +35,19 @@ theorem IsSquare.exists_nonneg_sq {R : Type*} [Ring R] [LinearOrder R]
 
 namespace TauCeti
 
-/-- `-1` is not a square in a nontrivial linearly ordered ring. -/
+/-- $`-1` is not a square in a nontrivial linearly ordered ring. -/
 theorem not_isSquare_neg_one {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R] :
     ¬IsSquare (-1 : R) :=
   fun h ↦ neg_one_lt_zero.not_ge h.nonneg
 
-/-- The negative `-n` of a nonzero natural number is not a square in a linearly ordered ring. -/
+/-- The negative $`-n` of a nonzero natural number is not a square in a linearly ordered ring. -/
 instance instFactNotIsSquareNegNatCast {R : Type*} [Ring R] [LinearOrder R]
     [IsStrictOrderedRing R] (n : ℕ) [NeZero n] : Fact (¬ IsSquare (-(n : R))) :=
   ⟨not_isSquare_of_neg (neg_neg_of_pos (Nat.cast_pos.mpr (NeZero.pos n)))⟩
 
-/-- If the values `c k` are nonzero and two indices that both lie in `s` or both lie outside it
-have distinct squares `c k²`, then `k ↦ -c k²` on `s` and `k ↦ c k²` off `s` is injective. -/
+/-- If the values $`c(k)` are nonzero and two indices that both lie in {lean}`s` or both lie outside
+it have distinct squares $`c k^2`, then $`k \mapsto -c k^2` on {lean}`s` and $`k \mapsto c k^2` off
+{lean}`s` is injective. -/
 theorem injective_ite_neg_sq {R ι : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
     [DecidableEq ι] (s : Finset ι) {c : ι → R}
     (hc : Pairwise fun k l ↦ (k ∈ s ↔ l ∈ s) → c k ^ 2 ≠ c l ^ 2) (hc0 : ∀ k, c k ≠ 0) :

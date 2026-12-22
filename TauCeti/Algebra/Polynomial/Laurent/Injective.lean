@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Algebra.Polynomial.Laurent.Coeff
 
+set_option doc.verso true
+
 /-!
 # Injective polynomial substitutions into Laurent polynomials
 
-Substitution of `T + r T⁻¹ + s` into an ordinary polynomial is injective over any
-coefficient ring, without commutativity or restrictions on zero divisors. Its `n`-th power has
-coefficient one at exponent `n` and zero above it, so the leading coefficient of a polynomial
+Substitution of $`T + r T^{-1} + s` into an ordinary polynomial is injective over any
+coefficient ring, without commutativity or restrictions on zero divisors. Its $`n`-th power has
+coefficient one at exponent $`n` and zero above it, so the leading coefficient of a polynomial
 survives substitution. These coefficient formulas hold over arbitrary semirings.
 
-The cases `(r, s) = (1, -2)` and `(-1, 0)` give uniqueness of polynomial expressions in
-`T + T⁻¹ - 2` and, after the inversion `T ↦ T⁻¹`, in the Conway variable `T⁻¹ - T`.
+The cases $`(r, s) = (1, -2)` and $`(-1, 0)` give uniqueness of polynomial expressions in
+$`T + T^{-1} - 2` and, after the inversion $`T \mapsto T^{-1}`, in the Conway variable
+$`T^{-1} - T`.
 -/
 
 public section
@@ -29,7 +32,7 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- At and above exponent `n`, the `n`-th power of `T + r T⁻¹ + s` has only its
+/-- At and above exponent {lean}`n`, the {lean}`n`-th power of $`T + r T^{-1} + s` has only its
 leading coefficient, which is one. -/
 theorem coeff_pow_T_add_C_mul_T_neg_add_C_of_le (r s : R) (n : ℕ) (k : ℤ)
     (h : (n : ℤ) ≤ k) :
@@ -51,7 +54,7 @@ theorem coeff_pow_T_add_C_mul_T_neg_add_C_of_le (r s : R) (n : ℕ) (k : ℤ)
       have h₃ : k - 1 = (n : ℤ) ↔ k = n + 1 := by omega
       simp only [h₃]
 
-/-- Substitution of `T + r T⁻¹ + s` preserves the coefficient at the polynomial's
+/-- Substitution of $`T + r T^{-1} + s` preserves the coefficient at the polynomial's
 highest exponent. This holds over arbitrary semirings. -/
 theorem coeff_eval₂_T_add_C_mul_T_neg_add_C (p : R[X]) (r s : R) :
     (Polynomial.eval₂ C (T 1 + C r * T (-1) + C s) p).coeff p.natDegree =
@@ -75,7 +78,7 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- Substitution of `T + r T⁻¹ + s` is injective on ordinary polynomials over any
+/-- Substitution of $`T + r T^{-1} + s` is injective on ordinary polynomials over any
 coefficient ring. -/
 theorem eval₂_C_T_add_C_mul_T_neg_add_C_injective (r s : R) :
     Function.Injective
@@ -85,7 +88,7 @@ theorem eval₂_C_T_add_C_mul_T_neg_add_C_injective (r s : R) :
   rw [Polynomial.eval₂_sub, hpq, sub_self] at hc
   exact sub_eq_zero.mp (Polynomial.leadingCoeff_eq_zero.mp hc.symm)
 
-/-- Substitution of the Conway variable `T⁻¹ - T` is injective on ordinary polynomials. -/
+/-- Substitution of the Conway variable $`T^{-1} - T` is injective on ordinary polynomials. -/
 theorem eval₂_C_T_neg_sub_T_injective :
     Function.Injective (Polynomial.eval₂ C (T (-1) - T 1) : R[X] → R[T;T⁻¹]) := by
   intro p q hpq

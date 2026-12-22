@@ -12,29 +12,34 @@ import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
 import TauCeti.FieldTheory.RealClosure.AlgebraicClosed
 import TauCeti.FieldTheory.RealClosure.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Roots over a real closed field under embeddings into formally real domains
 
-A ring homomorphism `f : R →+* S` from a real closed field into a formally real domain
-creates no new roots: the roots of `p.map f` in `S` are exactly the images of the roots of `p`
-in `R`, with the same multiplicities. Indeed, every irreducible factor of `p` over `R` is
+A ring homomorphism $`f \colon R \to S` from a real closed field into a formally real domain
+creates no new roots: new roots: the roots of {name}`Polynomial.map` $`f` $`p` in $`S` are exactly the images of the roots
+of $`p` in $`R`, with the same multiplicities. Indeed, every irreducible factor of $`p` over $`R` is
 linear or a quadratic whose discriminant is minus a nonzero square, and such a quadratic stays
-root-free in `S`. The formal reality of `S` is needed: `X ^ 2 + 1` over `ℝ` acquires roots in `ℂ`.
+root-free in $`S`. The formal reality of $`S` is needed: $`X^2 + 1` over $`\mathbb{R}` acquires
+roots in $`\mathbb{C}`.
 
-When `R` and `S` are ordered, `f` is automatically strictly monotone
-(`RingHom.strictMono_of_isRealClosed`). Consequently the root-based invariants of univariate
+When $`R` and $`S` are ordered, $`f` is automatically strictly monotone
+({name}`RingHom.strictMono_of_isRealClosed`). Consequently the root-based invariants of univariate
 real algebra are independent of the ambient ring: Tarski queries, sign counts at the roots, the
-realized Thom encodings, and Cauchy indices on any subset of `S` are computed in `R`.
+realized Thom encodings, and Cauchy indices on any subset of $`S` are computed in $`R`.
 
 ## Main results
 
-* `Polynomial.roots_map_of_isRealClosed`: the roots of `p.map f` are the images of those of `p`.
-* `Polynomial.tarskiQuery_map_of_isRealClosed` and
-  `Polynomial.signCount_roots_map_of_isRealClosed`: transport of Tarski queries and of sign
+* {forward}`Polynomial.roots_map_of_isRealClosed`: the roots of {name}`Polynomial.map` $`f` $`p` are
+  the images of those of $`p`.
+* {forward}`Polynomial.tarskiQuery_map_of_isRealClosed` and
+  {forward}`Polynomial.signCount_roots_map_of_isRealClosed`: transport of Tarski queries and of sign
   counts at roots.
-* `Polynomial.thomEncodings_map_of_isRealClosed`: transport of the realized Thom encodings.
-* `Polynomial.cauchyIndex_map_of_isRealClosed`: the Cauchy index of the mapped quotient on a set
-  is the Cauchy index of the original quotient on its preimage.
+* {forward}`Polynomial.thomEncodings_map_of_isRealClosed`: transport of the realized Thom encodings.
+* {forward}`Polynomial.cauchyIndex_map_of_isRealClosed`: the Cauchy index of the mapped quotient on
+  a set is the Cauchy index of the original quotient on its preimage.
 
 ## References
 
@@ -96,9 +101,9 @@ theorem _root_.Irreducible.not_isRoot_map_of_natDegree_ne_one [Nontrivial S] {q 
 
 variable [IsDomain S]
 
-/-- **Roots over a real closed field.** A homomorphism from a real closed field into a formally
-real domain creates no new roots: the roots of `p.map f`, with multiplicity, are the images of the
-roots of `p`. -/
+/-- *Roots over a real closed field.* A homomorphism from a real closed field into a formally real
+domain creates no new roots: the roots of {lean}`p.map f`, with multiplicity, are the images of the
+roots of {lean}`p`. -/
 @[simp]
 theorem roots_map_of_isRealClosed (f : R →+* S) (p : R[X]) : (p.map f).roots = p.roots.map f := by
   induction p using WfDvdMonoid.induction_on_irreducible with
@@ -120,13 +125,13 @@ theorem roots_map_of_isRealClosed (f : R →+* S) (p : R[X]) : (p.map f).roots =
           hq.not_isRoot_of_natDegree_ne_one h1 (isRoot_of_mem_roots hx),
         Multiset.map_zero]
 
-/-- The distinct roots of `p.map f` are the images of the distinct roots of `p`. -/
+/-- The distinct roots of {lean}`p.map f` are the images of the distinct roots of {lean}`p`. -/
 theorem roots_toFinset_map_of_isRealClosed [DecidableEq R] [DecidableEq S] (f : R →+* S)
     (p : R[X]) :
     (p.map f).roots.toFinset = p.roots.toFinset.image f := by
   rw [roots_map_of_isRealClosed, Multiset.toFinset_map]
 
-/-- Every root of `p.map f` lies in the range of `f`. -/
+/-- Every root of {lean}`p.map f` lies in the range of {lean}`f`. -/
 theorem mem_range_of_isRoot_map_of_isRealClosed {f : R →+* S} {p : R[X]} (hp : p ≠ 0) {s : S}
     (hs : (p.map f).IsRoot s) : s ∈ Set.range f := by
   have hs' : s ∈ (p.map f).roots := (mem_roots (map_ne_zero hp)).mpr hs
@@ -141,7 +146,7 @@ section Ordered
 variable {R S : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
   [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
 
-/-- **Transport of Tarski queries.** Tarski queries over a real closed field are unchanged by
+/-- *Transport of Tarski queries.* Tarski queries over a real closed field are unchanged by
 passing to any ordered ring containing it. -/
 @[simp]
 theorem tarskiQuery_map_of_isRealClosed (f : R →+* S) (p q : R[X]) :
@@ -150,8 +155,9 @@ theorem tarskiQuery_map_of_isRealClosed (f : R →+* S) (p q : R[X]) :
   rw [tarskiQuery_eq_signSum, tarskiQuery_eq_signSum, roots_toFinset_map_of_isRealClosed,
     Finset.signSum_map_image f.strictMono_of_isRealClosed]
 
-/-- **Transport of sign counts at roots.** The number of roots of `p` realizing a sign condition
-on a family `Q` is unchanged by passing to any ordered ring containing the real closed field. -/
+/-- *Transport of sign counts at roots.* The number of roots of {lean}`p` realizing a sign condition
+on a family {lean}`Q` is unchanged by passing to any ordered ring containing the real closed field.
+-/
 theorem signCount_roots_map_of_isRealClosed {J : Type*} (f : R →+* S) (p : R[X])
     (Q : J → R[X]) (σ : J → SignType) :
     Finset.signCount (p.map f).roots.toFinset (fun j => (Q j).map f) σ =
@@ -159,9 +165,9 @@ theorem signCount_roots_map_of_isRealClosed {J : Type*} (f : R →+* S) (p : R[X
   classical
   rw [roots_toFinset_map_of_isRealClosed, Finset.signCount_map_image f.strictMono_of_isRealClosed]
 
-/-- **Transport of realized Thom encodings.** The Thom encodings realized by the roots of a
+/-- *Transport of realized Thom encodings.* The Thom encodings realized by the roots of a
 polynomial over a real closed field are unchanged by passing to any ordered ring containing it.
-The words have the same length, since `f` is injective and so preserves the degree. -/
+The words have the same length, since {lean}`f` is injective and so preserves the degree. -/
 theorem thomEncodings_map_of_isRealClosed (f : R →+* S) (p : R[X]) :
     (p.map f).thomEncodings =
       p.thomEncodings.image fun σ ↦ σ ∘ Fin.cast (natDegree_map_eq_of_injective f.injective p) := by
@@ -169,9 +175,9 @@ theorem thomEncodings_map_of_isRealClosed (f : R →+* S) (p : R[X]) :
     Finset.image_image]
   exact Finset.image_congr fun x _ ↦ thomEncoding_map p f f.strictMono_of_isRealClosed x
 
-/-- **Transport of Cauchy indices.** The Cauchy index of the mapped quotient on a set `s` in an
+/-- *Transport of Cauchy indices.* The Cauchy index of the mapped quotient on a set {lean}`s` in an
 ordered ring containing a real closed field is the Cauchy index of the original quotient on
-the preimage of `s`. -/
+the preimage of {lean}`s`. -/
 @[simp]
 theorem cauchyIndex_map_of_isRealClosed (f : R →+* S) (p q : R[X]) (s : Set S) :
     cauchyIndex (p.map f) (q.map f) s = cauchyIndex p q (f ⁻¹' s) := by

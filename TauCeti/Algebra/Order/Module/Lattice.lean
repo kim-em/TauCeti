@@ -20,10 +20,10 @@ set_option doc.verso true
 
 Absolute value commutes with scalar multiplication over an ordered field. This shows that principal
 order ideals are closed under scalar multiplication. Over an ordered ring, a finite combination
-`∑ i, b i • x i` moves by at most `δ • ∑ i, |x i|` when each coefficient moves by at most $`\delta`
-({forward}`Finset.sum_smul_le_sum_smul_add_smul_sum_abs`), which lets finitely many coefficient
-vectors approximate the suprema of combinations over a bounded coefficient set. A linear map between
-vector lattices that commutes with absolute values commutes with binary suprema
+$`\sum_i b(i) \cdot x(i)` moves by at most $`\delta \cdot \sum_i |x(i)|` when each coefficient moves
+by at most $`\delta` ({forward}`Finset.sum_smul_le_sum_smul_add_smul_sum_abs`), which lets finitely
+many coefficient vectors approximate the suprema of combinations over a bounded coefficient set. A
+linear map between vector lattices that commutes with absolute values commutes with binary suprema
 ({forward}`LinearMap.map_sup_of_map_abs`), since $`x \sqcup y = 2^{-1} \cdot (x + y + |y - x|)`.
 -/
 

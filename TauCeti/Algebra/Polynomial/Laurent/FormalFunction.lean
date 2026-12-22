@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.MonoidAlgebra.PointwiseSMul
 public import TauCeti.Algebra.Polynomial.Laurent.Derivative
 
+set_option doc.verso true
+
 /-!
 # Laurent-polynomial action on arbitrary coefficient families
 
@@ -21,7 +23,7 @@ Only the scalar polynomial has finite support. The family may have arbitrary sup
 and all integer indices are retained. The coefficient ring may be noncommutative and
 have arbitrary characteristic.
 
-The finite-scalar formal-action comparison adapts Fedor K. Popov's Lean_VOA
+The finite-scalar formal-action comparison adapts Fedor K. Popov's Lean\_VOA
 `VOA/Maintained/Foundations/Foundations/FormalCalculus.lean`, revision
 `72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1`, declarations `VOA.lpSMul`,
 `VOA.deriv_lpSMul` and `VOA.res_lpSMul_deriv`. The source uses complex formal distributions;
@@ -31,7 +33,7 @@ VOA mathematics. The source's Apache-2.0 copyright and author credit are retaine
 
 ## References
 
-* Fedor K. Popov, [Lean_VOA](https://github.com/Fedor-Popov/Lean_VOA),
+* Fedor K. Popov, [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA),
   fork `jcguu95/Lean_VOA`, revision `72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1`,
   `VOA/Maintained/Foundations/Foundations/FormalCalculus.lean`,
   `VOA.lpSMul`, `VOA.deriv_lpSMul`, `VOA.res_lpSMul_deriv` (Apache-2.0).
@@ -49,9 +51,10 @@ namespace LaurentPolynomial
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- Read `f` as the formal family `∑ᵢ f i z^i`, with derivative coefficient
-`(i + 1) • f (i + 1)`. This is `(g f)' = g' f + g f'` at coefficient `n`, where
-`(g • f) n = ∑ₖ g.coeff k • f (n - k)` is the scoped convolution action. -/
+/-- Read {lean}`f` as the formal family $`\sum_i f(i) z^i`, with derivative coefficient
+$`(i + 1) \cdot f (i + 1)`. This is $`(g f)' = g' f + g f'` at coefficient {lean}`n`, where
+$`(g \cdot f)(n) = \sum_k \operatorname{coeff}(g, k) \cdot f(n - k)` is the scoped convolution
+action. -/
 theorem add_one_smul_smul_apply_add_one (g : R[T;T⁻¹]) (f : ℤ → M) (n : ℤ) :
     (n + 1) • (g • f) (n + 1) =
       (derivative g • f) n + (g • (fun i : ℤ ↦ (i + 1) • f (i + 1))) n := by
@@ -70,9 +73,10 @@ theorem add_one_smul_smul_apply_add_one (g : R[T;T⁻¹]) (f : ℤ → M) (n : �
     have hweight : k + (n + 1 - k) = n + 1 := by omega
     rw [smul_comm (n + 1) a, ← smul_add, ← add_smul, hweight]
 
-/-- Formal residue integration by parts: `Res_z (g · f') = -Res_z (g' · f)`.
-The residue is coefficient `-1`, and `f'` has coefficient `(i + 1) • f (i + 1)`.
-The family `f` may have arbitrary support. -/
+/-- Formal residue integration by parts:
+$`\operatorname{Res}_z (g \cdot f') = -\operatorname{Res}_z (g' \cdot f)`. The residue is
+coefficient $`-1`, and $`f'` has coefficient $`(i + 1) \cdot f (i + 1)`. The family {lean}`f` may
+have arbitrary support. -/
 theorem apply_neg_one_smul_eq_neg_derivative_smul (g : R[T;T⁻¹]) (f : ℤ → M) :
     (g • (fun i : ℤ ↦ (i + 1) • f (i + 1))) (-1) = -(derivative g • f) (-1) := by
   have h := add_one_smul_smul_apply_add_one g f (-1)

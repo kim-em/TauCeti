@@ -8,40 +8,49 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specializing Laurent modules at a unit
 
-Let `R` be a commutative ring and `ε` a unit of `R`.  Evaluation at `q = ε` is the `R`-algebra map
-`TauCeti.laurentEval ε : R[q,q⁻¹] → R`.  For a module `N` over `R[q,q⁻¹]`, the **specialization**
-of `N` at `ε` is the quotient
+Let $`R` be a commutative ring and $`\varepsilon` a unit of $`R`. Evaluation at $`q = \varepsilon`
+is the $`R`-algebra map $`\operatorname{laurentEval}(\varepsilon) : R[q,q^{-1}] \to R`. For a module
+$`N` over $`R[q,q^{-1}]`, the *specialization* of $`N` at $`\varepsilon` is the quotient
 
-`N_ε = N ⧸ I_ε N`,  where `I_ε = ker (laurentEval ε)`.
+$`N_{\varepsilon} = N / I_{\varepsilon} N`, where
+$`I_{\varepsilon} = \ker(\operatorname{laurentEval}(\varepsilon))`.
 
-This is the base change `R ⊗_{R[q,q⁻¹]} N` along evaluation: evaluation is surjective, so
-`R[q,q⁻¹] ⧸ I_ε ≃ R` (`Ideal.quotientKerAlgEquivOfSurjective`), and
-`(R[q,q⁻¹] ⧸ I_ε) ⊗ N ≃ N ⧸ I_ε N` is `TensorProduct.quotTensorEquivQuotSMul`.  The quotient
-presentation is used because it needs no auxiliary algebra structure of `R` over `R[q,q⁻¹]`.
-On `N_ε` every Laurent scalar acts through its value at `ε`; in particular `q` acts as `ε`.  The
-universal property says that `R`-linear maps out of `N_ε` are the `R`-linear maps out of `N`
-turning multiplication by `q` into multiplication by `ε`.
+This is the base change $`R \otimes_{R[q,q^{-1}]} N` along evaluation: evaluation is surjective, so
+$`R[q,q^{-1}] / I_{\varepsilon} \simeq R`
+({name (scope := "Mathlib.RingTheory.Ideal.Quotient.Operations")}`Ideal.quotientKerAlgEquivOfSurjective`),
+and $`(R[q,q^{-1}] / I_{\varepsilon}) \otimes N \simeq N / I_{\varepsilon} N` is
+{name (scope := "Mathlib.LinearAlgebra.TensorProduct.Quotient")}`TensorProduct.quotTensorEquivQuotSMul`.
+The quotient presentation is used because it needs no auxiliary algebra structure of $`R` over
+$`R[q,q^{-1}]`. On $`N_{\varepsilon}` every Laurent scalar acts through its value at $`\varepsilon`;
+in particular $`q` acts as $`\varepsilon`. The universal property says that $`R`-linear maps out of
+$`N_{\varepsilon}` are the $`R`-linear maps out of $`N` turning multiplication by $`q` into
+multiplication by $`\varepsilon`.
 
 ## Main definitions
 
-* `TauCeti.LaurentSpecialization ε N`: the specialization of an `R[q,q⁻¹]`-module at `q = ε`.
-* `TauCeti.LaurentSpecialization.mk`: the specialization map `N → N_ε`.
-* `TauCeti.LaurentSpecialization.lift`: the universal property for `R`-linear maps.
-* `TauCeti.LaurentSpecialization.map`: specialize a Laurent-linear map.
-* `TauCeti.LaurentSpecialization.basis`: specialize a Laurent-module basis coefficientwise, as the
-  base-change basis `IsBaseChange.basis`.
+* {forward}`TauCeti.LaurentSpecialization` ε N: the specialization of an $`R[q,q^{-1}]`-module at
+  $`q = \varepsilon`.
+* {forward}`TauCeti.LaurentSpecialization.mk`: the specialization map $`N \to N_{\varepsilon}`.
+* {forward}`TauCeti.LaurentSpecialization.lift`: the universal property for $`R`-linear maps.
+* {forward}`TauCeti.LaurentSpecialization.map`: specialize a Laurent-linear map.
+* {forward}`TauCeti.LaurentSpecialization.basis`: specialize a Laurent-module basis coefficientwise,
+  as the base-change basis {name}`IsBaseChange.basis`.
 
 ## Main results
 
-* `TauCeti.LaurentSpecialization.mk_smul`: a Laurent scalar acts on `N_ε` by its value at `ε`.
-* `TauCeti.LaurentSpecialization.lift_mk` and `TauCeti.LaurentSpecialization.hom_ext`: the
-  universal property.
-* `TauCeti.LaurentSpecialization.isBaseChange`: the specialization is the base change along
-  evaluation at `ε`, for any algebra structure on `R` given by that evaluation.
+* {forward}`TauCeti.LaurentSpecialization.mk_smul`: a Laurent scalar acts on $`N_{\varepsilon}` by
+  its value at $`\varepsilon`.
+* {forward}`TauCeti.LaurentSpecialization.lift_mk` and
+  {forward}`TauCeti.LaurentSpecialization.hom_ext`: the universal property.
+* {forward}`TauCeti.LaurentSpecialization.isBaseChange`: the specialization is the base change along
+  evaluation at $`\varepsilon`, for any algebra structure on $`R` given by that evaluation.
 -/
 
 public section
@@ -52,9 +61,10 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] (ε : Rˣ)
 
-/-- **The specialization of an `R[q,q⁻¹]`-module at `q = ε`**: the quotient of `N` by the kernel of
-evaluation at `ε` acting on `N`.  It is the base change of `N` along
-`TauCeti.laurentEval ε : R[q,q⁻¹] → R`, and `q` acts on it as `ε`. -/
+/-- *The specialization of an $`R[q,q^{-1}]`-module at $`q = \varepsilon`*: the quotient of
+{lean}`N` by the kernel of evaluation at {lean}`ε` acting on {lean}`N`. It is the base change of
+{lean}`N` along $`\operatorname{laurentEval}(\varepsilon) : R[q,q^{-1}] \to R`, and $`q` acts on it
+as {lean}`ε`. -/
 abbrev LaurentSpecialization (N : Type*) [AddCommGroup N] [Module R[T;T⁻¹] N] :=
   N ⧸ (RingHom.ker (laurentEval (R := R) ε : R[T;T⁻¹] →+* R) • ⊤ : Submodule R[T;T⁻¹] N)
 
@@ -62,7 +72,7 @@ namespace LaurentSpecialization
 
 variable {N : Type*} [AddCommGroup N] [Module R[T;T⁻¹] N]
 
-/-- The specialization map `N → N_ε`. -/
+/-- The specialization map $`N \to N_{\varepsilon}`. -/
 noncomputable def mk : N →ₗ[R[T;T⁻¹]] LaurentSpecialization ε N :=
   Submodule.mkQ _
 
@@ -70,14 +80,14 @@ noncomputable def mk : N →ₗ[R[T;T⁻¹]] LaurentSpecialization ε N :=
 theorem mk_apply (x : N) : mk ε x = Submodule.Quotient.mk x :=
   (rfl)
 
-/-- Every element of the specialization is specialized from `N`. -/
+/-- Every element of the specialization is specialized from {lean}`N`. -/
 theorem mk_surjective : Function.Surjective (mk ε : N → LaurentSpecialization ε N) :=
   Submodule.mkQ_surjective _
 
 variable [Module R N] [IsScalarTower R R[T;T⁻¹] N]
 
-/-- **A Laurent scalar acts on the specialization at `ε` by its value at `ε`.**  In particular
-`q` acts as `ε`. -/
+/-- *A Laurent scalar acts on the specialization at {lean}`ε` by its value at {lean}`ε`.* In
+particular $`q` acts as {lean}`ε`. -/
 @[simp]
 theorem mk_smul (p : R[T;T⁻¹]) (x : N) : p • mk ε x = laurentEval ε p • mk ε x := by
   rw [← map_smul]
@@ -94,8 +104,9 @@ theorem mk_smul (p : R[T;T⁻¹]) (x : N) : p • mk ε x = laurentEval ε p •
 
 variable {A : Type*} [AddCommGroup A] [Module R A]
 
-/-- **The universal property of the specialization at `ε`**: an `R`-linear map out of `N` which
-turns multiplication by `q` into multiplication by `ε` factors through `N_ε`. -/
+/-- *The universal property of the specialization at {lean}`ε`*: an {lean}`R`-linear map out of
+{lean}`N` which turns multiplication by $`q` into multiplication by {lean}`ε` factors through
+$`N_{\varepsilon}`. -/
 noncomputable def lift (f : N →ₗ[R] A) (hf : ∀ x, f ((T 1 : R[T;T⁻¹]) • x) = (ε : R) • f x) :
     LaurentSpecialization ε N →ₗ[R] A :=
   (((RingHom.ker (laurentEval (R := R) ε : R[T;T⁻¹] →+* R) • ⊤ :
@@ -117,7 +128,8 @@ theorem lift_mk (f : N →ₗ[R] A) (hf : ∀ x, f ((T 1 : R[T;T⁻¹]) • x) =
 variable {M : Type*} [AddCommGroup M] [Module R[T;T⁻¹] M] [Module R M]
   [IsScalarTower R R[T;T⁻¹] M]
 
-/-- A Laurent-linear map induces an `R`-linear map between specializations at the same unit. -/
+/-- A Laurent-linear map induces an {lean}`R`-linear map between specializations at the same unit.
+-/
 noncomputable def map (f : N →ₗ[R[T;T⁻¹]] M) :
     LaurentSpecialization ε N →ₗ[R] LaurentSpecialization ε M :=
   ((RingHom.ker (laurentEval (R := R) ε : R[T;T⁻¹] →+* R) • ⊤ : Submodule R[T;T⁻¹] N).mapQ
@@ -130,7 +142,7 @@ theorem map_mk (f : N →ₗ[R[T;T⁻¹]] M) (x : N) :
     map ε f (mk ε x) = mk ε (f x) :=
   (Submodule.mapQ_apply _ _ f (h := Submodule.smul_top_le_comap_smul_top _ f) x)
 
-/-- An `R`-linear map out of the specialization is determined by its values on specialized
+/-- An {lean}`R`-linear map out of the specialization is determined by its values on specialized
 elements. -/
 @[ext]
 theorem hom_ext {f g : LaurentSpecialization ε N →ₗ[R] A} (h : ∀ x, f (mk ε x) = g (mk ε x)) :
@@ -175,8 +187,8 @@ section Basis
 
 open scoped TensorProduct
 
-/-- Under an `R[q,q⁻¹]`-algebra structure on `R` given by evaluation at `ε`, Laurent scalars and
-coefficients act compatibly on the specialization at `ε`. -/
+/-- Under an $`R[q,q^{-1}]`-algebra structure on {lean}`R` given by evaluation at {lean}`ε`, Laurent
+scalars and coefficients act compatibly on the specialization at {lean}`ε`. -/
 theorem isScalarTower [Algebra R[T;T⁻¹] R] (h : ∀ p, algebraMap R[T;T⁻¹] R p = laurentEval ε p) :
     IsScalarTower R[T;T⁻¹] R (LaurentSpecialization ε N) :=
   ⟨fun p r y => by
@@ -184,9 +196,10 @@ theorem isScalarTower [Algebra R[T;T⁻¹] R] (h : ∀ p, algebraMap R[T;T⁻¹]
     rw [Algebra.smul_def, mul_smul, h, mk_apply, ← Submodule.Quotient.mk_smul, ← mk_apply,
       mk_smul]⟩
 
-/-- **The specialization at `ε` is the base change along evaluation at `ε`.**  This is stated for
-any `R[q,q⁻¹]`-algebra structure on `R` whose algebra map is `TauCeti.laurentEval ε`, since that
-structure depends on `ε` and so is not an instance. -/
+/-- *The specialization at {lean}`ε` is the base change along evaluation at {lean}`ε`.* This is
+stated for any $`R[q,q^{-1}]`-algebra structure on {lean}`R` whose algebra map is
+{name}`TauCeti.laurentEval` {lean}`ε`, since that structure depends on {lean}`ε` and so is not an
+instance. -/
 theorem isBaseChange [Algebra R[T;T⁻¹] R] (h : ∀ p, algebraMap R[T;T⁻¹] R p = laurentEval ε p)
     [IsScalarTower R[T;T⁻¹] R (LaurentSpecialization ε N)] :
     IsBaseChange R (mk ε : N →ₗ[R[T;T⁻¹]] LaurentSpecialization ε N) := by
@@ -212,8 +225,9 @@ theorem isBaseChange [Algebra R[T;T⁻¹] R] (h : ∀ p, algebraMap R[T;T⁻¹] 
 variable {ι : Type*}
 
 /-- A Laurent-module basis specializes to a basis over the coefficient ring. It is the base-change
-basis `IsBaseChange.basis` along evaluation at `ε`: its vectors are the classes of the original
-basis vectors, and its coordinates are obtained by evaluating Laurent coordinates at `ε`. -/
+basis {name}`IsBaseChange.basis` along evaluation at {lean}`ε`: its vectors are the classes of the
+original basis vectors, and its coordinates are obtained by evaluating Laurent coordinates at
+{lean}`ε`. -/
 noncomputable def basis (b : Module.Basis ι R[T;T⁻¹] N) :
     Module.Basis ι R (LaurentSpecialization ε N) :=
   letI : Algebra R[T;T⁻¹] R := (laurentEval ε).toAlgebra

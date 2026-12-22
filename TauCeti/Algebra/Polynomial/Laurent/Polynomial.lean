@@ -14,48 +14,51 @@ public import Mathlib.LinearAlgebra.Quotient.Defs
 
 import TauCeti.Algebra.Polynomial.Laurent.Basic
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent polynomials coming from polynomials
 
 A Laurent polynomial comes from a polynomial exactly when all its negative coefficients
 vanish. The same criterion applies to an algebra homomorphism with Laurent-polynomial values:
-it factors through `Polynomial.toLaurent` exactly when all negative coefficients of its values
-vanish, and such a factorization is unique because `Polynomial.toLaurent` is injective.
+it factors through {name}`Polynomial.toLaurent` exactly when all negative coefficients of its values
+vanish, and such a factorization is unique because {name}`Polynomial.toLaurent` is injective.
 
-Multiplying by `T⁻¹` moves a polynomial `p` out of the image only by its constant coefficient:
-`p T⁻¹ = divX p + p(0) T⁻¹`. Correspondingly, `T f` is a polynomial exactly when `f` is a
-polynomial plus the multiple `f₋₁ T⁻¹` of `T⁻¹` by its coefficient of degree `-1`, and no nonzero
-multiple of a negative power of `T` is a polynomial. In the `R[X]`-module `R[T;T⁻¹] ⧸ R[X]` of
-principal parts, these say that multiplication by `X` is onto, with kernel spanned by the class
-of `T⁻¹`.
+Multiplying by $`T^{-1}` moves a polynomial $`p` out of the image only by its constant coefficient:
+$`p T^{-1} = \operatorname{divX}(p) + p(0) T^{-1}`. Correspondingly, $`T f` is a polynomial exactly
+when $`f` is a polynomial plus the multiple $`f_{-1} T^{-1}` of $`T^{-1}` by its coefficient of
+degree $`-1`, and no nonzero multiple of a negative power of $`T` is a polynomial. In the
+$`R[X]`-module $`R[T;T^{-1}] / R[X]` of principal parts, these say that multiplication by $`X` is
+onto, with kernel spanned by the class of $`T^{-1}`.
 
 ## Main results
 
-* `TauCeti.exists_toLaurent_eq_iff`: a Laurent polynomial lies in the image of
-  `Polynomial.toLaurent` iff its negative coefficients vanish.
-* `TauCeti.exists_algHom_toLaurent_comp_eq_iff`: the same criterion for a Laurent-valued
-  algebra homomorphism to factor through `Polynomial.toLaurentAlg`.
-* `LaurentPolynomial.isScalarTower_polynomial`: the scalar tower `R → R[X] → R[T;T⁻¹]` along
-  `Polynomial.toLaurent`.
-* `LaurentPolynomial.faithfulSMul_polynomial`: polynomials act faithfully on Laurent
+* {forward}`TauCeti.exists_toLaurent_eq_iff`: a Laurent polynomial lies in the image of
+  {name}`Polynomial.toLaurent` iff its negative coefficients vanish.
+* {forward}`TauCeti.exists_algHom_toLaurent_comp_eq_iff`: the same criterion for a Laurent-valued
+  algebra homomorphism to factor through {name}`Polynomial.toLaurentAlg`.
+* {forward}`LaurentPolynomial.isScalarTower_polynomial`: the scalar tower
+  $`R \to R[X] \to R[T;T^{-1}]` along {name}`Polynomial.toLaurent`.
+* {forward}`LaurentPolynomial.faithfulSMul_polynomial`: polynomials act faithfully on Laurent
   polynomials.
-* `LaurentPolynomial.smul_eq_toLaurent_mul`: polynomials act on Laurent polynomials by
+* {forward}`LaurentPolynomial.smul_eq_toLaurent_mul`: polynomials act on Laurent polynomials by
   multiplication.
-* `LaurentPolynomial.invert_toLaurent_expand`: inverting the variable in `p(T ^ k)` gives
-  `T ^ (-k N)` times the reflection of `p` at `T ^ k`.
-* `LaurentPolynomial.toLaurent_comp_mapRingHom`: the inclusion of polynomials commutes with maps
-  of coefficient rings.
-* `Polynomial.toLaurent_mul_T_neg_one`: `p T⁻¹ = divX p + p(0) T⁻¹`.
-* `LaurentPolynomial.C_mul_T_eq_toLaurent_iff`: `a Tⁿ` with `n < 0` is a polynomial only when
-  `a = 0`.
-* `LaurentPolynomial.T_notMem_range_toLaurent`: `Tⁿ` with `n < 0` is not a polynomial.
-* `LaurentPolynomial.T_one_mul_mem_range_toLaurent_iff`: `T f` is a polynomial exactly when
-  `f - f₋₁ T⁻¹` is.
-* `LaurentPolynomial.nontrivial_quotient_range_algebraLinearMap`: the quotient of the Laurent
-  polynomials by the polynomials is nontrivial.
-* `LaurentPolynomial.X_smul_eq_zero_iff_exists_eq_C_smul_mk_T_neg_one`: in this quotient, the
-  kernel of multiplication by `X` is spanned by the class of `T⁻¹`.
+* {forward}`LaurentPolynomial.invert_toLaurent_expand`: inverting the variable in $`p(T^k)` gives
+  $`T^{-k N}` times the reflection of $`p` at $`T^k`.
+* {forward}`LaurentPolynomial.toLaurent_comp_mapRingHom`: the inclusion of polynomials commutes with
+  maps of coefficient rings.
+* {forward}`Polynomial.toLaurent_mul_T_neg_one`: $`p T^{-1} = \operatorname{divX}(p) + p(0) T^{-1}`.
+* {forward}`LaurentPolynomial.C_mul_T_eq_toLaurent_iff`: $`a T^n` with $`n < 0` is a polynomial only
+  when $`a = 0`.
+* {forward}`LaurentPolynomial.T_notMem_range_toLaurent`: $`T^n` with $`n < 0` is not a polynomial.
+* {forward}`LaurentPolynomial.T_one_mul_mem_range_toLaurent_iff`: $`T f` is a polynomial exactly
+  when $`f - f_{-1} T^{-1}` is.
+* {forward}`LaurentPolynomial.nontrivial_quotient_range_algebraLinearMap`: the quotient of the
+  Laurent polynomials by the polynomials is nontrivial.
+* {forward}`LaurentPolynomial.X_smul_eq_zero_iff_exists_eq_C_smul_mk_T_neg_one`: in this quotient,
+  the kernel of multiplication by $`X` is spanned by the class of $`T^{-1}`.
 -/
 
 public section
@@ -103,12 +106,12 @@ namespace LaurentPolynomial
 
 open Polynomial
 
-/-- The scalar tower `R → R[X] → R[T;T⁻¹]`, along `Polynomial.toLaurent`. -/
+/-- The scalar tower {lean}`R → R[X] → R[T;T⁻¹]`, along {name}`Polynomial.toLaurent`. -/
 instance isScalarTower_polynomial (R : Type*) [CommSemiring R] :
     IsScalarTower R R[X] R[T;T⁻¹] :=
   .of_algebraMap_eq fun r ↦ by simp [← C_eq_algebraMap]
 
-/-- Polynomials act faithfully on Laurent polynomials: `Polynomial.toLaurent` is injective. -/
+/-- Polynomials act faithfully on Laurent polynomials: {name}`Polynomial.toLaurent` is injective. -/
 instance faithfulSMul_polynomial (R : Type*) [CommSemiring R] : FaithfulSMul R[X] R[T;T⁻¹] :=
   (faithfulSMul_iff_algebraMap_injective _ _).mpr fun _ _ h ↦
     toLaurent_injective (by simpa [algebraMap_eq_toLaurent] using h)
@@ -117,21 +120,22 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The linear map `Algebra.linearMap R[X] R[T;T⁻¹]` is `Polynomial.toLaurent`, as functions. -/
+/-- The linear map {lean}`Algebra.linearMap R[X] R[T;T⁻¹]` is {name}`Polynomial.toLaurent`, as
+functions. -/
 theorem coe_algebraLinearMap_eq_toLaurent :
     ⇑(Algebra.linearMap R[X] R[T;T⁻¹]) = toLaurent :=
   funext algebraMap_eq_toLaurent
 
-/-- The additive map underlying `Algebra.linearMap R[X] R[T;T⁻¹]` is that of
-`Polynomial.toLaurent`. -/
+/-- The additive map underlying {lean}`Algebra.linearMap R[X] R[T;T⁻¹]` is that of
+{name}`Polynomial.toLaurent`. -/
 theorem algebraLinearMap_toAddMonoidHom :
     (Algebra.linearMap R[X] R[T;T⁻¹]).toAddMonoidHom =
       (toLaurent : R[X] →+* R[T;T⁻¹]).toAddMonoidHom :=
   AddMonoidHom.ext algebraMap_eq_toLaurent
 
-/-- Inverting the variable in `p(T ^ k)` gives the reflection `T ^ N p(T ^ (-1))` at `T ^ k`,
-times `T ^ (-k N)`, for `N` at least the degree of `p`. This is the substitution form of
-`LaurentPolynomial.toLaurent_reverse`. -/
+/-- Inverting the variable in $`p(T^k)` gives the reflection $`T^N p(T^{-1})` at $`T^k`,
+times $`T^{-k N}`, for {lean}`N` at least the degree of {lean}`p`. This is the substitution form of
+{name}`LaurentPolynomial.toLaurent_reverse`. -/
 theorem invert_toLaurent_expand {p : R[X]} {N : ℕ} (hp : p.natDegree ≤ N) (k : ℕ) :
     invert (toLaurent (expand R k p)) = toLaurent (expand R k (reflect N p)) * T (-k) ^ N := by
   -- Both sides are evaluations of polynomials, at `T k` and at `T (-k)`.
@@ -153,22 +157,24 @@ theorem toLaurent_comp_mapRingHom {A B : Type*} [Semiring A] [Semiring B] (f : A
 
 variable {R : Type*} [Semiring R]
 
-/-- A polynomial acts on Laurent polynomials by multiplication through `Polynomial.toLaurent`. -/
+/-- A polynomial acts on Laurent polynomials by multiplication through {name}`Polynomial.toLaurent`.
+-/
 theorem smul_eq_toLaurent_mul (p : R[X]) (f : R[T;T⁻¹]) : p • f = toLaurent p * f :=
   (rfl)
 
-/-- The variable `X` acts on Laurent polynomials as multiplication by `T 1`. -/
+/-- The variable {name}`X` acts on Laurent polynomials as multiplication by
+{lean}`(T 1 : R[T;T⁻¹])`. -/
 theorem X_smul_eq_T_one_mul (f : R[T;T⁻¹]) : (X : R[X]) • f = T 1 * f := by
   rw [smul_eq_toLaurent_mul, toLaurent_X]
 
-/-- Multiplying a polynomial `p` by `T⁻¹` gives the polynomial `divX p` plus the multiple
-`p(0) T⁻¹` of `T⁻¹`. -/
+/-- Multiplying a polynomial {lean}`p` by $`T^{-1}` gives the polynomial {lean}`divX p` plus the
+multiple $`p(0) T^{-1}` of $`T^{-1}`. -/
 theorem _root_.Polynomial.toLaurent_mul_T_neg_one (p : R[X]) :
     toLaurent p * T (-1) = toLaurent p.divX + C (p.coeff 0) * T (-1) := by
   conv_lhs => rw [← X_mul_divX_add p]
   rw [map_add, map_mul, toLaurent_X, toLaurent_C, add_mul, T_mul_mul_T_neg]
 
-/-- A multiple `a Tⁿ` of a negative power of `T` is a polynomial only when it vanishes. -/
+/-- A multiple $`a T^n` of a negative power of {name}`T` is a polynomial only when it vanishes. -/
 theorem C_mul_T_eq_toLaurent_iff {n : ℤ} (hn : n < 0) {a : R} {p : R[X]} :
     C a * T n = toLaurent p ↔ a = 0 ∧ p = 0 := by
   refine ⟨fun h ↦ ?_, fun ⟨ha, hp⟩ ↦ by simp [ha, hp]⟩
@@ -178,15 +184,15 @@ theorem C_mul_T_eq_toLaurent_iff {n : ℤ} (hn : n < 0) {a : R} {p : R[X]} :
   subst ha
   exact ⟨rfl, by simpa using h.symm⟩
 
-/-- A negative power of `T` is not a polynomial. -/
+/-- A negative power of {name}`T` is not a polynomial. -/
 theorem T_notMem_range_toLaurent [Nontrivial R] {n : ℤ} (hn : n < 0) :
     T n ∉ Set.range (toLaurent : R[X] → R[T;T⁻¹]) := by
   rintro ⟨p, hp⟩
   exact one_ne_zero ((C_mul_T_eq_toLaurent_iff (a := (1 : R)) hn).mp
     (by rw [map_one, one_mul, hp])).1
 
-/-- `T f` is a polynomial exactly when `f` is a polynomial plus the multiple `f₋₁ T⁻¹` of `T⁻¹`
-by its coefficient of degree `-1`. -/
+/-- $`T f` is a polynomial exactly when {lean}`f` is a polynomial plus the multiple $`f_{-1} T^{-1}`
+of $`T^{-1}` by its coefficient of degree $`-1`. -/
 theorem T_one_mul_mem_range_toLaurent_iff {f : R[T;T⁻¹]} :
     T 1 * f ∈ Set.range (toLaurent : R[X] → R[T;T⁻¹]) ↔
       ∃ p : R[X], toLaurent p + C (f.coeff (-1)) * T (-1) = f := by
@@ -203,8 +209,8 @@ theorem T_one_mul_mem_range_toLaurent_iff {f : R[T;T⁻¹]} :
     rw [← hp, map_add, map_mul, toLaurent_X, toLaurent_C, mul_add, ← mul_assoc,
       T_mul_mul_T_neg]
 
-/-- The quotient `K[T;T⁻¹] ⧸ K[X]` of the Laurent polynomials by the polynomials is nontrivial, as
-the class of `T⁻¹` is nonzero. -/
+/-- The quotient $`K[T;T^{-1}] / K[X]` of the Laurent polynomials by the polynomials is nontrivial,
+as the class of $`T^{-1}` is nonzero. -/
 instance nontrivial_quotient_range_algebraLinearMap {K : Type*} [CommRing K] [Nontrivial K] :
     Nontrivial (K[T;T⁻¹] ⧸ LinearMap.range (Algebra.linearMap K[X] K[T;T⁻¹])) := by
   refine ⟨⟨Submodule.Quotient.mk (T (-1)), 0, fun h0 => ?_⟩⟩
@@ -212,9 +218,9 @@ instance nontrivial_quotient_range_algebraLinearMap {K : Type*} [CommRing K] [No
   exact T_notMem_range_toLaurent (n := -1) neg_one_lt_zero
     ⟨p, by simpa [algebraMap_eq_toLaurent] using hp⟩
 
-/-- **The kernel of `X` on the principal parts `K[T;T⁻¹] ⧸ K[X]` is spanned by the class of
-`T⁻¹`**: a class killed by `X` is the class of `a T⁻¹` for some `a : K`. If `T f` is a polynomial
-then `f` is a polynomial plus `f₋₁ T⁻¹`. -/
+/-- *The kernel of {name}`X` on the principal parts $`K[T;T^{-1}] / K[X]` is spanned by the class of
+$`T^{-1}`*: a class killed by {name}`X` is the class of $`a T^{-1}` for some $`a : K`. If $`T f` is
+a polynomial then $`f` is a polynomial plus $`f_{-1} T^{-1}`. -/
 theorem X_smul_eq_zero_iff_exists_eq_C_smul_mk_T_neg_one {K : Type*} [CommRing K]
     {t : K[T;T⁻¹] ⧸ LinearMap.range (Algebra.linearMap K[X] K[T;T⁻¹])} :
     (X : K[X]) • t = 0 ↔ ∃ a : K, t = (Polynomial.C a : K[X]) • Submodule.Quotient.mk (T (-1)) := by

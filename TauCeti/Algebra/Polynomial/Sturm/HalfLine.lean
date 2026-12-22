@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Algebra.Polynomial.Sturm.Infinity
 
+set_option doc.verso true
+
 /-! # Sturm–Tarski on closed half-lines
 
-The sign sum on `[a, ∞)` is `V(a⁺) - V(+∞)` plus the query sign at `a` if `a` is a root.
-Likewise the sign sum on `(-∞, b]` is `V(-∞) - V(b⁻)` plus the endpoint contribution.
-These formulas complement the open half-line formulas in `Sturm.Infinity`. They apply to
-positively scaled signed remainder chains, including singleton chains and chains with a
-nonconstant terminal common factor. Specializing to `Polynomial.sturmSeq` computes sign sums
+The sign sum on $`[a, \infty)` is $`V(a^+) - V(+\infty)` plus the query sign at $`a` if $`a` is a
+root. Likewise the sign sum on $`(-\infty, b]` is $`V(-\infty) - V(b^-)` plus the endpoint
+contribution. These formulas complement the open half-line formulas in `Sturm.Infinity`. They apply
+to positively scaled signed remainder chains, including singleton chains and chains with a
+nonconstant terminal common factor. Specializing to {name}`Polynomial.sturmSeq` computes sign sums
 and distinct root counts without requiring squarefreeness or excluding endpoint roots.
 
 A nonzero head polynomial is required. In particular, the empty root multiset of the zero
@@ -22,7 +24,7 @@ real closed field; no Archimedean or completeness assumption is used.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 §2.2.2 (Sturm–Tarski and endpoint contributions).
 -/
 
@@ -38,7 +40,8 @@ section Chain
 
 variable {p f : R[X]} {cs : List R[X]}
 
-/-- Sturm–Tarski on `[a, ∞)`, with the contribution of the closed endpoint added explicitly. -/
+/-- Sturm–Tarski on $`[a, \infty)`, with the contribution of the closed endpoint added explicitly.
+-/
 theorem sum_sign_Ici (h : IsSignedRemainderSeq (p :: cs))
     (hseed : IsTarskiSeed p f (cs.head?.getD 0)) (a : R) :
     (signVariationsRight (p :: cs) a : ℤ) - signVariationsAtTop (p :: cs) +
@@ -51,7 +54,8 @@ theorem sum_sign_Ici (h : IsSignedRemainderSeq (p :: cs))
     Finset.sum_filter_or_eq_of_not _ _ _ fun h => h.false, ← sum_sign_Ioi h hseed a]
   simp [mem_roots (h.nonzero p (by simp))]
 
-/-- Sturm–Tarski on `(-∞, b]`, with the contribution of the closed endpoint added explicitly. -/
+/-- Sturm–Tarski on $`(-\infty, b]`, with the contribution of the closed endpoint added explicitly.
+-/
 theorem sum_sign_Iic (h : IsSignedRemainderSeq (p :: cs))
     (hseed : IsTarskiSeed p f (cs.head?.getD 0)) (b : R) :
     (signVariationsAtBot (p :: cs) : ℤ) - signVariationsLeft (p :: cs) b +
@@ -66,7 +70,7 @@ end Chain
 
 section SturmSeq
 
-/-- Sturm–Tarski for Mathlib's signed remainder sequence on `[a, ∞)`. -/
+/-- Sturm–Tarski for Mathlib's signed remainder sequence on $`[a, \infty)`. -/
 theorem sum_sign_sturmSeq_Ici {p : R[X]} (hp : p ≠ 0) (f : R[X]) (a : R) :
     (signVariationsRight (sturmSeq p (f * p.derivative)) a : ℤ) -
         signVariationsAtTop (sturmSeq p (f * p.derivative)) +
@@ -77,7 +81,7 @@ theorem sum_sign_sturmSeq_Ici {p : R[X]} (hp : p ≠ 0) (f : R[X]) (a : R) :
   rw [sturmSeq_cons hp] at hsigned hseed ⊢
   exact sum_sign_Ici hsigned hseed a
 
-/-- Sturm–Tarski for Mathlib's signed remainder sequence on `(-∞, b]`. -/
+/-- Sturm–Tarski for Mathlib's signed remainder sequence on $`(-\infty, b]`. -/
 theorem sum_sign_sturmSeq_Iic {p : R[X]} (hp : p ≠ 0) (f : R[X]) (b : R) :
     (signVariationsAtBot (sturmSeq p (f * p.derivative)) : ℤ) -
         signVariationsLeft (sturmSeq p (f * p.derivative)) b +
@@ -88,7 +92,7 @@ theorem sum_sign_sturmSeq_Iic {p : R[X]} (hp : p ≠ 0) (f : R[X]) (b : R) :
   rw [sturmSeq_cons hp] at hsigned hseed ⊢
   exact sum_sign_Iic hsigned hseed b
 
-/-- Sturm counting of distinct roots in `[a, ∞)`, including a possible root at `a`. -/
+/-- Sturm counting of distinct roots in $`[a, \infty)`, including a possible root at {lean}`a`. -/
 theorem card_roots_toFinset_Ici {p : R[X]} (hp : p ≠ 0) (a : R) :
     (signVariationsRight (sturmSeq p p.derivative) a : ℤ) -
         signVariationsAtTop (sturmSeq p p.derivative) +
@@ -96,7 +100,7 @@ theorem card_roots_toFinset_Ici {p : R[X]} (hp : p ≠ 0) (a : R) :
       (p.roots.toFinset.filter (a ≤ ·)).card := by
   simpa using sum_sign_sturmSeq_Ici hp 1 a
 
-/-- Sturm counting of distinct roots in `(-∞, b]`, including a possible root at `b`. -/
+/-- Sturm counting of distinct roots in $`(-\infty, b]`, including a possible root at {lean}`b`. -/
 theorem card_roots_toFinset_Iic {p : R[X]} (hp : p ≠ 0) (b : R) :
     (signVariationsAtBot (sturmSeq p p.derivative) : ℤ) -
         signVariationsLeft (sturmSeq p p.derivative) b +

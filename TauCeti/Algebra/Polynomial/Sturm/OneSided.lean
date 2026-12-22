@@ -9,40 +9,45 @@ public import TauCeti.Algebra.BigOperators.Finset.Filter
 public import TauCeti.Algebra.Polynomial.Eval.OneSided
 public import TauCeti.Algebra.Polynomial.Sturm.Tarski
 import TauCeti.Data.SignType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Sturm–Tarski with one-sided endpoints
 
-`TauCeti.Sturm.signVariationsRight cs a` and `TauCeti.Sturm.signVariationsLeft cs a` count the
-sign variations of a polynomial list immediately to the right and to the left of `a`. They are
-computed algebraically from the one-sided signs `Polynomial.derivSignRight` and
-`Polynomial.derivSignLeft`, and are realized by evaluation at every point of a small enough interval
-on the corresponding side of `a`. They satisfy the append, negation and zero-deletion laws of
-`List.signVariations`, and multiplying every entry by a common nonzero polynomial does not change
-them, even at a root of that polynomial. So a common factor of the two inputs of
-`Polynomial.sturmSeq` does not change its one-sided variations anywhere.
+`TauCeti.Sturm.signVariationsRight cs a` and `TauCeti.Sturm.signVariationsLeft cs a` count the sign
+variations of a polynomial list immediately to the right and to the left of $`a`. They are computed
+algebraically from the one-sided signs {name}`Polynomial.derivSignRight` and
+{name}`Polynomial.derivSignLeft`, and are realized by evaluation at every point of a small enough
+interval on the corresponding side of $`a`. They satisfy the append, negation and zero-deletion laws
+of {name}`List.signVariations`, and multiplying every entry by a common nonzero polynomial does not
+change them, even at a root of that polynomial. So a common factor of the two inputs of
+{name}`Polynomial.sturmSeq` does not change its one-sided variations anywhere.
 
-With these, Sturm–Tarski holds on every bounded interval, with no condition on the endpoints.
-Write `V(a⁺)` and `V(b⁻)` for the right-hand variations at `a` and the left-hand variations at
-`b` of a signed remainder chain whose head is `p` and whose second entry is the seed of the
-query `f`. For `a < b`, the difference `V(a⁺) - V(b⁻)` is the sum of the signs of `f` at the
-distinct roots of `p` in `(a, b)`, even when `a` or `b` is a root of `p` or of another chain
-entry. A root `c` of `p` contributes the sign of `f` at `c` to a closed endpoint, and this
-contribution is the drop `V(c⁻) - V(c⁺)` in variations across `c`. The formulas for
-`(a, b]`, `[a, b)` and `[a, b]` add these endpoint contributions explicitly to `V(a⁺) - V(b⁻)`.
-Specializing to `Polynomial.sturmSeq` and to the query `1` counts distinct roots.
+With these, Sturm–Tarski holds on every bounded interval, with no condition on the endpoints. Write
+$`V(a^+)` and $`V(b^-)` for the right-hand variations at $`a` and the left-hand variations at $`b`
+of a signed remainder chain whose head is $`p` and whose second entry is the seed of the query $`f`.
+For $`a < b`, the difference $`V(a^+) - V(b^-)` is the sum of the signs of $`f` at the distinct
+roots of $`p` in $`(a, b)`, even when $`a` or $`b` is a root of $`p` or of another chain entry. A
+root $`c` of $`p` contributes the sign of $`f` at $`c` to a closed endpoint, and this contribution
+is the drop $`V(c^-) - V(c^+)` in variations across $`c`. The formulas for $`(a, b]`, $`[a, b)` and
+$`[a, b]` add these endpoint contributions explicitly to $`V(a^+) - V(b^-)`. Specializing to
+{name}`Polynomial.sturmSeq` and to the query $`1` counts distinct roots.
 
 ## Main declarations
 
-* `TauCeti.Sturm.signVariationsRight`, `TauCeti.Sturm.signVariationsLeft`: one-sided
-  variations.
-* `TauCeti.Sturm.signVariationsRight_append`, `TauCeti.Sturm.signVariationsRight_map_neg`,
-  `TauCeti.Sturm.signVariationsRight_map_mul`, `TauCeti.Sturm.signVariationsRight_filter_ne_zero`
-  and their left-hand analogues: the append, negation, scaling and zero-deletion laws.
-* `TauCeti.Sturm.sum_sign_Ioo`: Sturm–Tarski on `(a, b)` as `V(a⁺) - V(b⁻)`.
-* `TauCeti.Sturm.signVariationsLeft_sub_signVariationsRight`: the contribution of a point.
-* `TauCeti.Sturm.sum_sign_Ioc`, `TauCeti.Sturm.sum_sign_Ico`, `TauCeti.Sturm.sum_sign_Icc`:
-  Sturm–Tarski on half-open and closed intervals.
-* `TauCeti.Sturm.card_roots_toFinset_Ioo` and its half-open and closed analogues: Sturm's
+* {forward}`TauCeti.Sturm.signVariationsRight`, {forward}`TauCeti.Sturm.signVariationsLeft`:
+  one-sided variations.
+* {forward}`TauCeti.Sturm.signVariationsRight_append`,
+  {forward}`TauCeti.Sturm.signVariationsRight_map_neg`,
+  {forward}`TauCeti.Sturm.signVariationsRight_map_mul`,
+  {forward}`TauCeti.Sturm.signVariationsRight_filter_ne_zero` and their left-hand analogues: the
+  append, negation, scaling and zero-deletion laws.
+* {forward}`TauCeti.Sturm.sum_sign_Ioo`: Sturm–Tarski on $`(a, b)` as $`V(a^+) - V(b^-)`.
+* {forward}`TauCeti.Sturm.signVariationsLeft_sub_signVariationsRight`: the contribution of a point.
+* {forward}`TauCeti.Sturm.sum_sign_Ioc`, {forward}`TauCeti.Sturm.sum_sign_Ico`,
+  {forward}`TauCeti.Sturm.sum_sign_Icc`: Sturm–Tarski on half-open and closed intervals.
+* {forward}`TauCeti.Sturm.card_roots_toFinset_Ioo` and its half-open and closed analogues: Sturm's
   count of distinct roots.
 
 ## References
@@ -62,13 +67,13 @@ section Basic
 
 variable {R : Type*} [CommRing R] [LinearOrder R]
 
-/-- The sign variations of a polynomial list immediately to the right of `a`: the variations
-of the right-hand signs `Polynomial.derivSignRight` of its entries at `a`. -/
+/-- The sign variations of a polynomial list immediately to the right of {lean}`a`: the variations
+of the right-hand signs {name}`Polynomial.derivSignRight` of its entries at {lean}`a`. -/
 noncomputable def signVariationsRight (cs : List R[X]) (a : R) : ℕ :=
   List.signVariations (cs.map (·.derivSignRight a))
 
-/-- The sign variations of a polynomial list immediately to the left of `a`: the variations
-of the left-hand signs `Polynomial.derivSignLeft` of its entries at `a`. -/
+/-- The sign variations of a polynomial list immediately to the left of {lean}`a`: the variations
+of the left-hand signs {name}`Polynomial.derivSignLeft` of its entries at {lean}`a`. -/
 noncomputable def signVariationsLeft (cs : List R[X]) (a : R) : ℕ :=
   List.signVariations (cs.map (·.derivSignLeft a))
 
@@ -112,8 +117,8 @@ theorem signVariationsRight_singleton (p : R[X]) (a : R) : signVariationsRight [
 theorem signVariationsLeft_singleton (p : R[X]) (a : R) : signVariationsLeft [p] a = 0 := by
   simp [signVariationsLeft_def]
 
-/-- Evaluation at a point where every entry has its right-hand sign at `a` realizes the
-right-hand variations at `a`. -/
+/-- Evaluation at a point where every entry has its right-hand sign at {lean}`a` realizes the
+right-hand variations at {lean}`a`. -/
 theorem signVariationsAt_eq_right {cs : List R[X]} {a x : R}
     (h : ∀ p ∈ cs, sign (p.eval x) = p.derivSignRight a) :
     signVariationsAt cs x = signVariationsRight cs a := by
@@ -121,8 +126,8 @@ theorem signVariationsAt_eq_right {cs : List R[X]} {a x : R}
     ← List.signVariations_map_sign (cs.map (eval x)), List.map_map]
   exact congrArg _ (List.map_congr_left h)
 
-/-- Evaluation at a point where every entry has its left-hand sign at `a` realizes the
-left-hand variations at `a`. -/
+/-- Evaluation at a point where every entry has its left-hand sign at {lean}`a` realizes the
+left-hand variations at {lean}`a`. -/
 theorem signVariationsAt_eq_left {cs : List R[X]} {a x : R}
     (h : ∀ p ∈ cs, sign (p.eval x) = p.derivSignLeft a) :
     signVariationsAt cs x = signVariationsLeft cs a := by
@@ -130,12 +135,12 @@ theorem signVariationsAt_eq_left {cs : List R[X]} {a x : R}
     ← List.signVariations_map_sign (cs.map (eval x)), List.map_map]
   exact congrArg _ (List.map_congr_left h)
 
-/-- If no entry vanishes at `a`, the right-hand variations are the variations at `a`. -/
+/-- If no entry vanishes at {lean}`a`, the right-hand variations are the variations at {lean}`a`. -/
 theorem signVariationsRight_eq_signVariationsAt {cs : List R[X]} {a : R}
     (h : ∀ p ∈ cs, p.eval a ≠ 0) : signVariationsRight cs a = signVariationsAt cs a :=
   (signVariationsAt_eq_right fun p hp => (derivSignRight_eq_sign_eval p (h p hp)).symm).symm
 
-/-- If no entry vanishes at `a`, the left-hand variations are the variations at `a`. -/
+/-- If no entry vanishes at {lean}`a`, the left-hand variations are the variations at {lean}`a`. -/
 theorem signVariationsLeft_eq_signVariationsAt {cs : List R[X]} {a : R}
     (h : ∀ p ∈ cs, p.eval a ≠ 0) : signVariationsLeft cs a = signVariationsAt cs a :=
   (signVariationsAt_eq_left fun p hp => (derivSignLeft_eq_sign_eval p (h p hp)).symm).symm
@@ -154,7 +159,7 @@ theorem signVariationsLeft_map {S : Type*} [CommRing S] [LinearOrder S]
     signVariationsLeft (cs.map (Polynomial.map f)) (f x) = signVariationsLeft cs x := by
   simp only [signVariationsLeft_def, List.map_map, Function.comp_def, derivSignLeft_map _ f hf]
 
-/-- The right-hand variations at `a` of a concatenation are those of the two parts, plus one
+/-- The right-hand variations at {lean}`a` of a concatenation are those of the two parts, plus one
 exactly when the last nonzero right-hand sign of the first part is opposite to the first nonzero
 right-hand sign of the second part. -/
 theorem signVariationsRight_append (cs ds : List R[X]) (a : R) :
@@ -165,7 +170,7 @@ theorem signVariationsRight_append (cs ds : List R[X]) (a : R) :
         signVariationsRight ds a := by
   simp only [signVariationsRight_def, List.map_append, List.signVariations_append]
 
-/-- The left-hand variations at `a` of a concatenation are those of the two parts, plus one
+/-- The left-hand variations at {lean}`a` of a concatenation are those of the two parts, plus one
 exactly when the last nonzero left-hand sign of the first part is opposite to the first nonzero
 left-hand sign of the second part. -/
 theorem signVariationsLeft_append (cs ds : List R[X]) (a : R) :
@@ -196,7 +201,7 @@ section OrderedRing
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The right-hand variations at `a` split at any nonzero entry. -/
+/-- The right-hand variations at {lean}`a` split at any nonzero entry. -/
 theorem signVariationsRight_append_cons_of_ne_zero (cs ds : List R[X]) {p : R[X]} (hp : p ≠ 0)
     (a : R) :
     signVariationsRight (cs ++ p :: ds) a =
@@ -204,7 +209,7 @@ theorem signVariationsRight_append_cons_of_ne_zero (cs ds : List R[X]) {p : R[X]
   simpa [signVariationsRight_def] using
     List.signVariations_append_cons_of_ne_zero _ _ (signRight_eq_zero_iff.not.2 hp)
 
-/-- The left-hand variations at `a` split at any nonzero entry. -/
+/-- The left-hand variations at {lean}`a` split at any nonzero entry. -/
 theorem signVariationsLeft_append_cons_of_ne_zero (cs ds : List R[X]) {p : R[X]} (hp : p ≠ 0)
     (a : R) :
     signVariationsLeft (cs ++ p :: ds) a =
@@ -262,15 +267,15 @@ theorem signVariationsLeft_sturmSeq_mul_left {r : R[X]} (hr : r ≠ 0) (p q : R[
     signVariationsLeft (sturmSeq (r * p) (r * q)) a = signVariationsLeft (sturmSeq p q) a := by
   rw [sturmSeq_mul_left hr, signVariationsLeft_map_mul _ hr]
 
-/-- The right-hand variations at `a` are the variations at every point of a small enough
-interval to the right of `a`. -/
+/-- The right-hand variations at {lean}`a` are the variations at every point of a small enough
+interval to the right of {lean}`a`. -/
 theorem exists_signVariationsRight (cs : List R[X]) (a : R) :
     ∃ u, a < u ∧ ∀ x ∈ Ioo a u, signVariationsAt cs x = signVariationsRight cs a := by
   obtain ⟨u, hau, hu⟩ := cs.exists_signs_right a
   exact ⟨u, hau, fun x hx => signVariationsAt_eq_right fun p hp => hu p hp x hx⟩
 
-/-- The left-hand variations at `a` are the variations at every point of a small enough
-interval to the left of `a`. -/
+/-- The left-hand variations at {lean}`a` are the variations at every point of a small enough
+interval to the left of {lean}`a`. -/
 theorem exists_signVariationsLeft (cs : List R[X]) (a : R) :
     ∃ l, l < a ∧ ∀ x ∈ Ioo l a, signVariationsAt cs x = signVariationsLeft cs a := by
   obtain ⟨l, hla, hl⟩ := cs.exists_signs_left a
@@ -282,10 +287,10 @@ section Chain
 
 variable {p f : R[X]} {cs : List R[X]}
 
-/-- **Sturm–Tarski with one-sided endpoints.** For a signed remainder chain with head `p` and
-query seed `f`, and any `a < b`, the right-hand variations at `a` minus the left-hand
-variations at `b` is the sum of the signs of `f` at the distinct roots of `p` in `(a, b)`.
-The endpoints may be roots of any chain entry. -/
+/-- *Sturm–Tarski with one-sided endpoints.* For a signed remainder chain with head {lean}`p` and
+query seed {lean}`f`, and any $`a < b`, the right-hand variations at {lean}`a` minus the left-hand
+variations at {lean}`b` is the sum of the signs of {lean}`f` at the distinct roots of {lean}`p` in
+$`(a, b)`. The endpoints may be roots of any chain entry. -/
 theorem sum_sign_Ioo (h : IsSignedRemainderSeq (p :: cs))
     (hseed : IsTarskiSeed p f (cs.head?.getD 0)) {a b : R} (hab : a < b) :
     (signVariationsRight (p :: cs) a : ℤ) - signVariationsLeft (p :: cs) b =
@@ -314,9 +319,9 @@ theorem sum_sign_Ioo (h : IsSignedRemainderSeq (p :: cs))
     ← signVariationsAt_eq_left fun q hq => hl q hq b' hb'l]
   exact sum_sign h hseed ((le_max_right _ _).trans_lt hb') (hpu a' ha'u) (hpl b' hb'l)
 
-/-- **The contribution of a point.** For a signed remainder chain with head `p` and query seed
-`f`, the variations drop across `a` by the sign of `f` at `a` if `a` is a root of `p`, and do
-not change otherwise. -/
+/-- *The contribution of a point.* For a signed remainder chain with head {lean}`p` and query seed
+{lean}`f`, the variations drop across {lean}`a` by the sign of {lean}`f` at {lean}`a` if {lean}`a`
+is a root of {lean}`p`, and do not change otherwise. -/
 theorem signVariationsLeft_sub_signVariationsRight (h : IsSignedRemainderSeq (p :: cs))
     (hseed : IsTarskiSeed p f (cs.head?.getD 0)) (a : R) :
     (signVariationsLeft (p :: cs) a : ℤ) - signVariationsRight (p :: cs) a =
@@ -348,7 +353,7 @@ theorem signVariationsLeft_sub_signVariationsRight (h : IsSignedRemainderSeq (p 
     Finset.sum_filter_or_eq_of_not _ _ _ not_false] at hs
   simpa [mem_roots hp] using hs
 
-/-- **Sturm–Tarski on `(a, b]`.** The contribution of the closed endpoint `b` is added
+/-- *Sturm–Tarski on $`(a, b]`.* The contribution of the closed endpoint {lean}`b` is added
 explicitly to the open-interval formula. -/
 theorem sum_sign_Ioc (h : IsSignedRemainderSeq (p :: cs))
     (hseed : IsTarskiSeed p f (cs.head?.getD 0)) {a b : R} (hab : a ≤ b) :
@@ -366,7 +371,7 @@ theorem sum_sign_Ioc (h : IsSignedRemainderSeq (p :: cs))
       Finset.filter_false_of_mem fun r _ h => h.1.not_ge h.2]
     simp
 
-/-- **Sturm–Tarski on `[a, b)`.** The contribution of the closed endpoint `a` is added
+/-- *Sturm–Tarski on $`[a, b)`.* The contribution of the closed endpoint {lean}`a` is added
 explicitly to the open-interval formula. -/
 theorem sum_sign_Ico (h : IsSignedRemainderSeq (p :: cs))
     (hseed : IsTarskiSeed p f (cs.head?.getD 0)) {a b : R} (hab : a ≤ b) :
@@ -384,8 +389,8 @@ theorem sum_sign_Ico (h : IsSignedRemainderSeq (p :: cs))
       Finset.filter_false_of_mem fun r _ h => h.2.not_ge h.1]
     simp
 
-/-- **Sturm–Tarski on `[a, b]`.** The contributions of both closed endpoints are added
-explicitly to the open-interval formula. For `a = b` this is the contribution of a point. -/
+/-- *Sturm–Tarski on $`[a, b]`.* The contributions of both closed endpoints are added
+explicitly to the open-interval formula. For $`a = b` this is the contribution of a point. -/
 theorem sum_sign_Icc (h : IsSignedRemainderSeq (p :: cs))
     (hseed : IsTarskiSeed p f (cs.head?.getD 0)) {a b : R} (hab : a ≤ b) :
     (signVariationsRight (p :: cs) a : ℤ) - signVariationsLeft (p :: cs) b +
@@ -405,7 +410,7 @@ section SturmSeq
 
 variable {a b : R}
 
-/-- One-sided Sturm–Tarski on `(a, b)` for Mathlib's signed remainder sequence. -/
+/-- One-sided Sturm–Tarski on $`(a, b)` for Mathlib's signed remainder sequence. -/
 theorem sum_sign_sturmSeq_Ioo (p f : R[X]) (hab : a < b) :
     (signVariationsRight (sturmSeq p (f * p.derivative)) a : ℤ) -
         signVariationsLeft (sturmSeq p (f * p.derivative)) b =
@@ -417,7 +422,7 @@ theorem sum_sign_sturmSeq_Ioo (p f : R[X]) (hab : a < b) :
   rw [sturmSeq_cons hp] at hsigned hseed ⊢
   exact sum_sign_Ioo hsigned hseed hab
 
-/-- One-sided Sturm–Tarski on `(a, b]` for Mathlib's signed remainder sequence. -/
+/-- One-sided Sturm–Tarski on $`(a, b]` for Mathlib's signed remainder sequence. -/
 theorem sum_sign_sturmSeq_Ioc {p : R[X]} (hp : p ≠ 0) (f : R[X]) (hab : a ≤ b) :
     (signVariationsRight (sturmSeq p (f * p.derivative)) a : ℤ) -
         signVariationsLeft (sturmSeq p (f * p.derivative)) b +
@@ -428,7 +433,7 @@ theorem sum_sign_sturmSeq_Ioc {p : R[X]} (hp : p ≠ 0) (f : R[X]) (hab : a ≤ 
   rw [sturmSeq_cons hp] at hsigned hseed ⊢
   exact sum_sign_Ioc hsigned hseed hab
 
-/-- One-sided Sturm–Tarski on `[a, b)` for Mathlib's signed remainder sequence. -/
+/-- One-sided Sturm–Tarski on $`[a, b)` for Mathlib's signed remainder sequence. -/
 theorem sum_sign_sturmSeq_Ico {p : R[X]} (hp : p ≠ 0) (f : R[X]) (hab : a ≤ b) :
     (signVariationsRight (sturmSeq p (f * p.derivative)) a : ℤ) -
         signVariationsLeft (sturmSeq p (f * p.derivative)) b +
@@ -439,7 +444,7 @@ theorem sum_sign_sturmSeq_Ico {p : R[X]} (hp : p ≠ 0) (f : R[X]) (hab : a ≤ 
   rw [sturmSeq_cons hp] at hsigned hseed ⊢
   exact sum_sign_Ico hsigned hseed hab
 
-/-- One-sided Sturm–Tarski on `[a, b]` for Mathlib's signed remainder sequence. -/
+/-- One-sided Sturm–Tarski on $`[a, b]` for Mathlib's signed remainder sequence. -/
 theorem sum_sign_sturmSeq_Icc {p : R[X]} (hp : p ≠ 0) (f : R[X]) (hab : a ≤ b) :
     (signVariationsRight (sturmSeq p (f * p.derivative)) a : ℤ) -
         signVariationsLeft (sturmSeq p (f * p.derivative)) b +
@@ -451,14 +456,14 @@ theorem sum_sign_sturmSeq_Icc {p : R[X]} (hp : p ≠ 0) (f : R[X]) (hab : a ≤ 
   rw [sturmSeq_cons hp] at hsigned hseed ⊢
   exact sum_sign_Icc hsigned hseed hab
 
-/-- Sturm's count of the distinct roots in `(a, b)`, with no condition on the endpoints. -/
+/-- Sturm's count of the distinct roots in $`(a, b)`, with no condition on the endpoints. -/
 theorem card_roots_toFinset_Ioo (p : R[X]) (hab : a < b) :
     (signVariationsRight (sturmSeq p p.derivative) a : ℤ) -
         signVariationsLeft (sturmSeq p p.derivative) b =
       (p.roots.toFinset.filter fun r => a < r ∧ r < b).card := by
   simpa using sum_sign_sturmSeq_Ioo p 1 hab
 
-/-- Sturm's count of the distinct roots in `(a, b]`. -/
+/-- Sturm's count of the distinct roots in $`(a, b]`. -/
 theorem card_roots_toFinset_Ioc {p : R[X]} (hp : p ≠ 0) (hab : a ≤ b) :
     (signVariationsRight (sturmSeq p p.derivative) a : ℤ) -
         signVariationsLeft (sturmSeq p p.derivative) b +
@@ -466,7 +471,7 @@ theorem card_roots_toFinset_Ioc {p : R[X]} (hp : p ≠ 0) (hab : a ≤ b) :
       (p.roots.toFinset.filter fun r => a < r ∧ r ≤ b).card := by
   simpa using sum_sign_sturmSeq_Ioc hp 1 hab
 
-/-- Sturm's count of the distinct roots in `[a, b)`. -/
+/-- Sturm's count of the distinct roots in $`[a, b)`. -/
 theorem card_roots_toFinset_Ico {p : R[X]} (hp : p ≠ 0) (hab : a ≤ b) :
     (signVariationsRight (sturmSeq p p.derivative) a : ℤ) -
         signVariationsLeft (sturmSeq p p.derivative) b +
@@ -474,7 +479,7 @@ theorem card_roots_toFinset_Ico {p : R[X]} (hp : p ≠ 0) (hab : a ≤ b) :
       (p.roots.toFinset.filter fun r => a ≤ r ∧ r < b).card := by
   simpa using sum_sign_sturmSeq_Ico hp 1 hab
 
-/-- Sturm's count of the distinct roots in `[a, b]`. -/
+/-- Sturm's count of the distinct roots in $`[a, b]`. -/
 theorem card_roots_toFinset_Icc {p : R[X]} (hp : p ≠ 0) (hab : a ≤ b) :
     (signVariationsRight (sturmSeq p p.derivative) a : ℤ) -
         signVariationsLeft (sturmSeq p p.derivative) b +

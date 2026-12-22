@@ -7,16 +7,20 @@ module
 
 public import Mathlib.Algebra.Order.Monoid.Basic
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A sixth-power bound by a maximum
 
-For elements `x`, `y` of a linearly ordered commutative monoid (for instance the natural numbers),
-the product `(x * y) ^ 6` is at most `(max (x ^ 3) (y ^ 2)) ^ 5`
-(`TauCeti.mul_pow_six_le_max_pow_five`). Consequently a bound `g * R ≤ K * (x * y * N)` gives
-`(g * R) ^ 6 ≤ K ^ 6 * (max (x ^ 3) (y ^ 2)) ^ 5 * N ^ 6` (`TauCeti.pow_six_le_of_le_mul`), the
-sixth-power bookkeeping of the estimates of a Weierstrass invariant pair `(c₄, c₆)` against
-`max (|c₄| ^ 3, c₆ ^ 2)`.
+For elements $`x`, $`y` of a linearly ordered commutative monoid (for instance the natural numbers),
+the product $`(x \cdot y)^6` is at most $`(\max (x^3) (y^2))^5`
+({forward}`TauCeti.mul_pow_six_le_max_pow_five`). Consequently a bound
+$`g \cdot R \le K \cdot (x \cdot y \cdot N)` gives
+$`(g \cdot R)^6 \le K^6 \cdot (\max (x^3) (y^2))^5 \cdot N^6`
+({forward}`TauCeti.pow_six_le_of_le_mul`), the sixth-power bookkeeping of the estimates of a
+Weierstrass invariant pair $`(c_4, c_6)` against $`\max (|c_4|^3, c_6^2)`.
 -/
 
 public section
@@ -25,7 +29,7 @@ namespace TauCeti
 
 variable {α : Type*} [CommMonoid α] [LinearOrder α] [IsOrderedMonoid α]
 
-/-- In a linearly ordered commutative monoid, `(x * y) ^ 6 ≤ (max (x ^ 3) (y ^ 2)) ^ 5`. -/
+/-- In a linearly ordered commutative monoid, {lean}`(x * y) ^ 6 ≤ (max (x ^ 3) (y ^ 2)) ^ 5`. -/
 theorem mul_pow_six_le_max_pow_five (x y : α) :
     (x * y) ^ 6 ≤ (max (x ^ 3) (y ^ 2)) ^ 5 :=
   calc (x * y) ^ 6 = (x ^ 3) ^ 2 * (y ^ 2) ^ 3 := by rw [mul_pow, ← pow_mul, ← pow_mul]
@@ -33,8 +37,8 @@ theorem mul_pow_six_le_max_pow_five (x y : α) :
       mul_le_mul' (pow_le_pow_left (le_max_left _ _) 2) (pow_le_pow_left (le_max_right _ _) 3)
     _ = (max (x ^ 3) (y ^ 2)) ^ 5 := by rw [← pow_add]
 
-/-- A bound `g * R ≤ K * (x * y * N)` bounds `(g * R) ^ 6` by `K ^ 6 * M ^ 5 * N ^ 6`, where
-`M = max (x ^ 3) (y ^ 2)`. -/
+/-- A bound $`g \cdot R \le K \cdot (x \cdot y \cdot N)` bounds $`(g \cdot R)^6` by
+$`K^6 \cdot M^5 \cdot N^6`, where $`M = \max (x^3) (y^2)`. -/
 theorem pow_six_le_of_le_mul {x y N g R K : α} (h : g * R ≤ K * (x * y * N)) :
     (g * R) ^ 6 ≤ K ^ 6 * (max (x ^ 3) (y ^ 2)) ^ 5 * N ^ 6 :=
   calc (g * R) ^ 6 ≤ (K * (x * y * N)) ^ 6 := pow_le_pow_left h 6

@@ -10,24 +10,28 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Algebra.Order.Rearrangement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rearrangement inequalities
 
-The rearrangement inequality says that `o ⬝ᵥ b ≤ o ⬝ᵥ (b ∘ w)` for every permutation `w` when `o`
-is antivariant against `b`. For integer vectors with `o` strictly reversing the order of `b`, the
-gain is at least `|b i - b (w i)|` for every index `i`.
+The rearrangement inequality says that $`o \cdot b \le o \cdot (b \circ w)` for every permutation
+$`w` when $`o` is antivariant against $`b`. For integer vectors with $`o` strictly reversing the
+order of $`b`, the gain is at least $`|b(i) - b(w(i))|` for every index $`i`.
 
 ## Main results
 
-* `TauCeti.mul_add_mul_le_mul_add_mul_of_canonicallyOrderedAdd` gives binary rearrangement
+* {forward}`TauCeti.mul_add_mul_le_mul_add_mul_of_canonicallyOrderedAdd` gives binary rearrangement
   without additive cancellation, in particular for extended nonnegative reals.
-* `TauCeti.dotProduct_add_abs_sub_le_comp_perm`: rearrangement with a gain; if `o` strictly
-  reverses the order of `b`, then `o ⬝ᵥ b + |b i - b (w i)| ≤ o ⬝ᵥ (b ∘ w)`.
+* {forward}`TauCeti.dotProduct_add_abs_sub_le_comp_perm`: rearrangement with a gain; if $`o`
+  strictly reverses the order of $`b`, then $`o \cdot b + |b(i) - b(w(i))| \le o \cdot (b \circ w)`.
 
 ## References
 
-* grh-lean, `Lib/DiscreteSeries/Character/FormalDegree.lean` (`dotProduct_add_gain_le_comp_perm`),
+* grh-lean, the file Lib/DiscreteSeries/Character/FormalDegree.lean (the source's
+  rearrangement-with-gain lemma for dot products),
   https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Character/FormalDegree.lean
   (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
@@ -37,7 +41,7 @@ public section
 namespace TauCeti
 
 /-- Binary rearrangement for a canonically ordered semiring. Unlike Mathlib's
-`mul_add_mul_le_mul_add_mul`, this does not require addition to reflect order. -/
+{name}`mul_add_mul_le_mul_add_mul`, this does not require addition to reflect order. -/
 theorem mul_add_mul_le_mul_add_mul_of_canonicallyOrderedAdd {R : Type*}
     [NonUnitalNonAssocSemiring R] [LE R] [CanonicallyOrderedAdd R]
     {a b c d : R} (hab : a ≤ b) (hcd : c ≤ d) : a * d + b * c ≤ a * c + b * d := by
@@ -50,8 +54,9 @@ open Equiv Matrix
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Rearrangement with a gain**: if `o` strictly antivaries with `b`, then permuting `b` by `w`
-raises `o ⬝ᵥ b` by at least `|b i - b (w i)|`, for every `i`. -/
+/-- *Rearrangement with a gain*: if {lean}`o` strictly antivaries with {lean}`b`, then permuting
+{lean}`b` by {lean}`w` raises {lean}`o ⬝ᵥ b` by at least {lean}`|b i - b (w i)|`, for every
+{lean}`i`. -/
 theorem dotProduct_add_abs_sub_le_comp_perm (o b : ι → ℤ)
     (ho : ∀ i j : ι, b j < b i → o i < o j) (w : Perm ι) (i : ι) :
     o ⬝ᵥ b + |b i - b (w i)| ≤ o ⬝ᵥ (b ∘ w) := by

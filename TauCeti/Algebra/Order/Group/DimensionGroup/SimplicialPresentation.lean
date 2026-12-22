@@ -11,39 +11,51 @@ public import TauCeti.Algebra.Order.Group.DimensionGroup.Basic
 
 import Mathlib.Algebra.Order.Group.Basic
 import Mathlib.Basic.Countable.Basic
+import scripts.DocRoles
 
 set_option doc.verso true
 
 /-!
 # Sequential simplicial inductive presentations of dimension groups
 
-A sequential positive inductive presentation of a partially ordered abelian group `G` expresses `G`
-as the direct limit of a sequence of simplicial groups `(ℤ^{rₙ}, ℕ^{rₙ})` with monotone bonding
-homomorphisms.
+A sequential positive inductive presentation of a partially ordered abelian group $`G` expresses
+$`G` as the direct limit of a sequence of simplicial groups
+$`(\mathbb{Z}^{r_n}, \mathbb{N}^{r_n})` with monotone bonding homomorphisms.
 
-This file defines iterated bonding homomorphisms `bondIter` and the presentation structure
-`SimplicialPresentation G`, develops its elimination and universal-property API (`hom_ext`, `lift`,
-`existsUnique_lift`, `monotone_lift_iff`, and eventual kernel/order characterizations), and proves
-the converse direction of the Effros–Handelman–Shen theorem: every partially ordered abelian group
-admitting a `SimplicialPresentation` is a countable dimension group.
+This file defines iterated bonding homomorphisms {forward (full := TauCeti.bondIter)}`bondIter`
+and the presentation structure
+{forward (full := TauCeti.SimplicialPresentation)}`SimplicialPresentation` on $`G`, develops its
+elimination and universal-property API
+({forward (full := TauCeti.SimplicialPresentation.hom_ext)}`hom_ext`,
+{forward (full := TauCeti.SimplicialPresentation.lift)}`lift`,
+{forward (full := TauCeti.SimplicialPresentation.existsUnique_lift)}`existsUnique_lift`,
+{forward (full := TauCeti.SimplicialPresentation.monotone_lift_iff)}`monotone_lift_iff`, and
+eventual kernel/order characterizations), and proves the converse direction of the
+Effros–Handelman–Shen theorem: every partially ordered abelian group admitting a
+{forward (full := TauCeti.SimplicialPresentation)}`SimplicialPresentation` is a countable
+dimension group.
 
 ## Main definitions
 
-* `TauCeti.bondIter` : Composite bonding homomorphism from stage `n` to stage `n + k` in a
-  sequential system of simplicial groups.
-* `TauCeti.SimplicialPresentation G` : Presentation of a partially ordered abelian group `G` as a
-  sequential positive inductive limit of simplicial groups `Fin (rank n) → ℤ`.
-* `TauCeti.SimplicialPresentation.lift` : Homomorphism `G →+ H` induced by a compatible family of
-  stage homomorphisms `(Fin (P.rank n) → ℤ) →+ H`.
+* {forward}`TauCeti.bondIter` : Composite bonding homomorphism from stage $`n` to stage $`n + k`
+  in a sequential system of simplicial groups.
+* {forward}`TauCeti.SimplicialPresentation` : Presentation of a partially ordered abelian
+  group $`G` as a sequential positive inductive limit of simplicial groups
+  $`\mathrm{Fin}(\mathrm{rank}(n)) \to \mathbb{Z}`.
+* {forward}`TauCeti.SimplicialPresentation.lift` : Additive homomorphism $`G \to_{+} H` induced
+  by a compatible family of stage additive homomorphisms
+  $`(\mathrm{Fin}(P.\mathrm{rank}(n)) \to \mathbb{Z}) \to_{+} H`.
 
 ## Main results
 
-* `TauCeti.SimplicialPresentation.existsUnique_lift` and
-  `TauCeti.SimplicialPresentation.monotone_lift_iff` : Universal property of a
-  `SimplicialPresentation` as a sequential positive inductive limit.
-* `TauCeti.SimplicialPresentation.isDimensionGroup` and
-  `TauCeti.SimplicialPresentation.countable` : Any partially ordered abelian group admitting a
-  `SimplicialPresentation` is a countable dimension group.
+* {forward}`TauCeti.SimplicialPresentation.existsUnique_lift` and
+  {forward}`TauCeti.SimplicialPresentation.monotone_lift_iff` : Universal property of a
+  {forward (full := TauCeti.SimplicialPresentation)}`SimplicialPresentation` as a sequential
+  positive inductive limit.
+* {forward}`TauCeti.SimplicialPresentation.isDimensionGroup` and
+  {forward}`TauCeti.SimplicialPresentation.countable` : Any partially ordered abelian group
+  admitting a {forward (full := TauCeti.SimplicialPresentation)}`SimplicialPresentation` is a
+  countable dimension group.
 
 ## References
 
@@ -52,7 +64,7 @@ admitting a `SimplicialPresentation` is a countable dimension group.
 * K. R. Goodearl, F. Wehrung, *Representations of distributive semilattices in ideal lattices of
   various algebraic structures*, Algebra Universalis *45* (2001), 71–102 (arXiv:math/0011083),
   Theorem 3.3.
-* M. Rørdam, _Classification of Nuclear C_-Algebras*, Encyclopaedia Math. Sci. *126*,
+* M. Rørdam, _Classification of Nuclear $`C^*`-Algebras_, Encyclopaedia Math. Sci. *126*,
   Springer, 2002, §1.4.
 -/
 
@@ -245,7 +257,7 @@ theorem isUnperforated (P : SimplicialPresentation G) : IsUnperforated G := by
   simpa using P.toLimit_mono (N + k) hx0
 
 /-- Order lifting along a {name}`SimplicialPresentation`: if {lean}`P.toLimit n x ≤ P.toLimit n y`,
-then {lean}`∃ k : ℕ, bondIter P.bond n k x ≤ bondIter P.bond n k y` at some later stage $`n + k`. -/
+then {lean}`∃ k, bondIter P.bond n k x ≤ bondIter P.bond n k y` at some later stage $`n + k`. -/
 theorem exists_bondIter_le (P : SimplicialPresentation G) (n : ℕ) {x y : Fin (P.rank n) → ℤ}
     (hxy : P.toLimit n x ≤ P.toLimit n y) :
     ∃ k : ℕ, bondIter P.bond n k x ≤ bondIter P.bond n k y := by

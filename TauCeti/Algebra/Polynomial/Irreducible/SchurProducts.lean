@@ -11,55 +11,60 @@ import Mathlib.Analysis.Polynomial.Order
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.RingTheory.Polynomial.Basic
 import TauCeti.Algebra.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's products of linear factors plus or minus one
 
-Let `a₁, …, aₙ` be distinct integers, given as a finite set `s`. This file proves three theorems
-of Schur on irreducibility in `ℤ[X]`:
+Let $`a_1, \ldots, a_n` be distinct integers, given as a finite set $`s`. This file proves three
+theorems of Schur on irreducibility in $`\mathbb{Z}[X]`:
 
-* `(x - a₁) ⋯ (x - aₙ) - 1` is irreducible for `n ≥ 1` (for `n = 0` it is `0`);
-* `(x - a₁) ⋯ (x - aₙ) + 1` is irreducible exactly when `s` is neither `{c, c + 2}` nor
-  `{c, c + 1, c + 2, c + 3}`; for these exceptional sets it is a square. For `n = 0` it is the
-  prime `2`;
-* `(x - a₁)² ⋯ (x - aₙ)² + 1` is irreducible. For `n = 0` it is the prime `2`.
+* $`(x - a_1) \cdots (x - a_n) - 1` is irreducible for $`n \ge 1` (for $`n = 0` it is $`0`);
+* $`(x - a_1) \cdots (x - a_n) + 1` is irreducible exactly when $`s` is neither $`\{c, c + 2\}` nor
+  $`\{c, c + 1, c + 2, c + 3\}`; for these exceptional sets it is a square. For $`n = 0` it is the
+  prime $`2`;
+* $`(x - a_1)^2 \cdots (x - a_n)^2 + 1` is irreducible. For $`n = 0` it is the prime $`2`.
 
-For `n ≥ 1` the three polynomials are monic, so that irreducibility in `ℤ[X]` is the same as
-irreducibility over `ℚ`, and a factorization has monic factors `g` and `h` of positive degree. At
-each `aᵢ` the values of `g` and `h` are units with product `∓1`, which determines `h(aᵢ)` from
-`g(aᵢ)` and, by the degrees, `h` from `g`.
+For $`n \ge 1` the three polynomials are monic, so that irreducibility in $`\mathbb{Z}[X]` is the
+same as irreducibility over $`\mathbb{Q}`, and a factorization has monic factors $`g` and $`h` of
+positive degree. At each $`a_i` the values of $`g` and $`h` are units with product $`\mp1`, which
+determines $`h(a_i)` from $`g(a_i)` and, by the degrees, $`h` from $`g`.
 
-* For the minus sign `g = -h`, which is impossible for monic polynomials.
-* For the plus sign `g = h`, so that `∏ (x - aᵢ) = (g - 1)(g + 1)`. The set `s` is the disjoint
-  union of the zeros `A` of `g - 1` and `B` of `g + 1`, which have the same size, and
-  `∏_{b ∈ B} (a - b) = g(a) + 1 = 2` for each `a ∈ A`. The differences `a - b` are therefore
-  distinct divisors of `2`, which leaves only the exceptional sets.
-* For the squares, the factors have no real zero, hence are positive on `ℝ` and take the value `1`
-  at each `aᵢ`. So `g - 1` and `h - 1` are divisible by `P = ∏ (x - aᵢ)`, and by the degrees
-  `g = h = P + 1`, which contradicts `g h = P² + 1`.
+* For the minus sign $`g = -h`, which is impossible for monic polynomials.
+* For the plus sign $`g = h`, so that $`\prod (x - a_i) = (g - 1)(g + 1)`. The set $`s` is the
+  disjoint union of the zeros $`A` of $`g - 1` and $`B` of $`g + 1`, which have the same size, and
+  $`\prod_{b \in B} (a - b) = g(a) + 1 = 2` for each $`a \in A`. The differences $`a - b` are
+  therefore distinct divisors of $`2`, which leaves only the exceptional sets.
+* For the squares, the factors have no real zero, hence are positive on $`\mathbb{R}` and take the
+  value $`1` at each $`a_i`. So $`g - 1` and $`h - 1` are divisible by $`P = \prod (x - a_i)`, and
+  by the degrees $`g = h = P + 1`, which contradicts $`g h = P^2 + 1`.
 
 ## Main definitions
 
-* `TauCeti.IsSchurExceptional`: the finite sets of integers `{c, c + 2}` and
-  `{c, c + 1, c + 2, c + 3}`.
+* {forward}`TauCeti.IsSchurExceptional`: the finite sets of integers $`\{c, c + 2\}` and
+  $`\{c, c + 1, c + 2, c + 3\}`.
 
 ## Main results
 
-* `TauCeti.irreducible_prod_X_sub_C_sub_one`: the minus sign.
-* `TauCeti.irreducible_prod_X_sub_C_add_one_iff`: the plus sign.
-* `TauCeti.IsSchurExceptional.exists_prod_X_sub_C_add_one_eq_sq`: the product plus one is a square
-  for an exceptional set.
-* `TauCeti.irreducible_prod_X_sub_C_sq_add_one`: the squares plus one.
+* {forward}`TauCeti.irreducible_prod_X_sub_C_sub_one`: the minus sign.
+* {forward}`TauCeti.irreducible_prod_X_sub_C_add_one_iff`: the plus sign.
+* {forward}`TauCeti.IsSchurExceptional.exists_prod_X_sub_C_add_one_eq_sq`: the product plus one is a
+  square for an exceptional set.
+* {forward}`TauCeti.irreducible_prod_X_sub_C_sq_add_one`: the squares plus one.
 
 ## References
 
 * Adapted from B. Braams, [lean-POLY](https://github.com/bjbraams/lean-POLY),
-  `POLY/Irreducibility/SmallValues.lean`.
-* G. Pólya and G. Szegő, *Problems and Theorems in Analysis II*, Springer (1976), Part VIII,
+  [POLY/Irreducibility/SmallValues.lean][SmallValues].
+* G. Pólya and G. Szegő, _Problems and Theorems in Analysis II_, Springer (1976), Part VIII,
   Problems 121, 122 and 123, p. 133, with solutions on pp. 326–327.
-* V. V. Prasolov, *Polynomials*, Springer (2004), Problem 2.6, p. 74.
-* M. Mignotte and D. Stefanescu, *Polynomials: An Algorithmic Approach*, Springer (1999),
-  Propositions 1.8.6, p. 62 (for `n ≥ 2`), and 1.8.7, p. 63 (for `n ≥ 6`).
+* V. V. Prasolov, _Polynomials_, Springer (2004), Problem 2.6, p. 74.
+* M. Mignotte and D. Stefanescu, _Polynomials: An Algorithmic Approach_, Springer (1999),
+  Propositions 1.8.6, p. 62 (for $`n \ge 2`), and 1.8.7, p. 63 (for $`n \ge 6`).
+
+[SmallValues]: https://github.com/bjbraams/lean-POLY/blob/2c5d90cd8eca9fb1b02bc9cc373aa86d3b737e97/POLY/Irreducibility/SmallValues.lean
 -/
 
 public section
@@ -75,8 +80,8 @@ four consecutive integers. -/
 def IsSchurExceptional (s : Finset ℤ) : Prop :=
   (∃ c, s = {c, c + 2}) ∨ ∃ c, s = Finset.Icc c (c + 3)
 
-/-- A finite set of integers is exceptional if and only if it is `{c, c + 2}` or the interval
-`[c, c + 3]` for some integer `c`. -/
+/-- A finite set of integers is exceptional if and only if it is $`\{c, c + 2\}` or the interval
+$`[c, c + 3]` for some integer $`c`. -/
 theorem isSchurExceptional_iff {s : Finset ℤ} :
     IsSchurExceptional s ↔ (∃ c, s = {c, c + 2}) ∨ ∃ c, s = Finset.Icc c (c + 3) :=
   Iff.rfl
@@ -99,8 +104,8 @@ theorem not_isSchurExceptional_empty : ¬ IsSchurExceptional ∅ := by
   · exact (insert_nonempty c {c + 2}).ne_empty hc.symm
   · exact (nonempty_Icc.mpr (by omega : c ≤ c + 3)).ne_empty hc.symm
 
-/-- For an exceptional set, `(x - a₁) ⋯ (x - aₙ) + 1` is a square: `(x - c - 1)²` for
-`{c, c + 2}` and `((x - c)² - 3(x - c) + 1)²` for `{c, c + 1, c + 2, c + 3}`. -/
+/-- For an exceptional set, $`(x - a_1) \cdots (x - a_n) + 1` is a square: $`(x - c - 1)^2` for
+$`\{c, c + 2\}` and $`((x - c)^2 - 3(x - c) + 1)^2` for $`\{c, c + 1, c + 2, c + 3\}`. -/
 theorem IsSchurExceptional.exists_prod_X_sub_C_add_one_eq_sq {s : Finset ℤ}
     (hs : IsSchurExceptional s) : ∃ g : ℤ[X], ∏ a ∈ s, (X - C a) + 1 = g ^ 2 := by
   rcases isSchurExceptional_iff.mp hs with ⟨c, rfl⟩ | ⟨c, rfl⟩
@@ -117,9 +122,10 @@ theorem IsSchurExceptional.exists_prod_X_sub_C_add_one_eq_sq {s : Finset ℤ}
     simp only [C_add, C_1, C_ofNat]
     ring
 
-/-- A finite set `B` of integers with `∏_{b ∈ B} (a - b) = 2` is one of `{a - 2}`,
-`{a - 1, a - 2}`, `{a + 1, a + 2}` and `{a - 1, a + 1, a + 2}`: the differences `a - b` are distinct
-divisors of `2`. -/
+/-- A finite set {lean}`B` of integers with $`\prod_{b \in B} (a - b) = 2` is one of
+{lean}`({a - 2} : Finset ℤ)`, {lean}`({a - 1, a - 2} : Finset ℤ)`,
+{lean}`({a + 1, a + 2} : Finset ℤ)` and {lean}`({a - 1, a + 1, a + 2} : Finset ℤ)`: the differences
+$`a - b` are distinct divisors of $`2`. -/
 private theorem eq_of_prod_sub_eq_two {a : ℤ} {B : Finset ℤ} (h : ∏ b ∈ B, (a - b) = 2) :
     B = {a - 2} ∨ B = {a - 1, a - 2} ∨ B = {a + 1, a + 2} ∨ B = {a - 1, a + 1, a + 2} := by
   set D := B.image (a - ·)
@@ -136,8 +142,8 @@ private theorem eq_of_prod_sub_eq_two {a : ℤ} {B : Finset ℤ} (h : ∏ b ∈ 
       D = {2} ∨ D = {1, 2} ∨ D = {-1, -2} ∨ D = {1, -1, -2} := by decide
   rcases key D hsub hD with h' | h' | h' | h' <;> rw [hB, h'] <;> simp [image_insert]
 
-/-- If two finite sets `A` and `B` of integers have the same positive size and
-`∏_{b ∈ B} (a - b) = 2` for every `a ∈ A`, then `A ∪ B` is exceptional. -/
+/-- If two finite sets {lean}`A` and {lean}`B` of integers have the same positive size and
+$`\prod_{b \in B} (a - b) = 2` for every $`a \in A`, then $`A \cup B` is exceptional. -/
 private theorem isSchurExceptional_union {A B : Finset ℤ} (hA : A.Nonempty)
     (hcard : #A = #B) (h : ∀ a ∈ A, ∏ b ∈ B, (a - b) = 2) : IsSchurExceptional (A ∪ B) := by
   -- It suffices to list the elements of `A`, and a set of size two is determined by two elements.
@@ -171,8 +177,8 @@ private theorem isSchurExceptional_union {A B : Finset ℤ} (hA : A.Nonempty)
 
 /-! ### The irreducibility theorems -/
 
-/-- If a monic `g ∈ ℤ[X]` of positive degree `k` takes only the values `±1` on a set `s` of `2k`
-integers, then `s` is exceptional. -/
+/-- If a monic $`g \in \mathbb{Z}[X]` of positive degree $`k` takes only the values $`\pm1` on a set
+{lean}`s` of $`2k` integers, then {lean}`s` is exceptional. -/
 private theorem isSchurExceptional_of_eval {g : ℤ[X]} (hg : g.Monic) (hk : 0 < g.natDegree)
     {s : Finset ℤ} (hs : #s = 2 * g.natDegree) (hv : ∀ a ∈ s, g.eval a = 1 ∨ g.eval a = -1) :
     IsSchurExceptional s := by
@@ -194,8 +200,8 @@ private theorem isSchurExceptional_of_eval {g : ℤ[X]} (hg : g.Monic) (hk : 0 <
   simp only [eval_sub, eval_X, eval_C] at this
   omega
 
-/-- A polynomial `∏_{a ∈ s} (x - a) + c` for nonempty `s` and an integer `c` is monic of degree the
-number of elements of `s`. -/
+/-- A polynomial $`\prod_{a \in s} (x - a) + c` for nonempty {lean}`s` and an integer {lean}`c` is
+monic of degree the number of elements of {lean}`s`. -/
 private theorem monic_prod_add_C_and_natDegree {s : Finset ℤ} (hs : s.Nonempty) (c : ℤ) :
     (∏ a ∈ s, (X - C a) + C c : ℤ[X]).Monic ∧
       (∏ a ∈ s, (X - C a) + C c : ℤ[X]).natDegree = #s := by
@@ -205,8 +211,8 @@ private theorem monic_prod_add_C_and_natDegree {s : Finset ℤ} (hs : s.Nonempty
   · exact natDegree_pos_iff_degree_pos.mp (hdeg ▸ hs.card_pos)
   · rw [natDegree_add_C, hdeg]
 
-/-- A monic `f ∈ ℤ[X]` of positive degree is irreducible if it admits no factorization `f = g h`
-into monic factors `g` and `h` of positive degrees. -/
+/-- A monic $`f \in \mathbb{Z}[X]` of positive degree is irreducible if it admits no factorization
+$`f = g h` into monic factors $`g` and $`h` of positive degrees. -/
 private theorem irreducible_of_forall_monic_mul_eq {f : ℤ[X]} (hf : f.Monic)
     (hf0 : 0 < f.natDegree)
     (H : ∀ g h : ℤ[X], g.Monic → h.Monic → g * h = f → 0 < g.natDegree → 0 < h.natDegree →
@@ -218,14 +224,16 @@ private theorem irreducible_of_forall_monic_mul_eq {f : ℤ[X]} (hf : f.Monic)
   exact H g h hg hh hgh (Nat.pos_of_ne_zero hdeg.1) (Nat.pos_of_ne_zero hdeg.2)
     (by rw [← hgh, hg.natDegree_mul hh])
 
-/-- If `g h = (∏_{b ∈ s} (x - b)) ^ m + c` with `m ≠ 0`, then `g(a) h(a) = c` for every `a ∈ s`. -/
+/-- If $`g h = (\prod_{b \in s} (x - b))^m + c` with $`m \ne 0`, then $`g(a) h(a) = c` for every
+$`a \in s`. -/
 private theorem eval_mul_eval_eq_of_mul_eq_prod_pow_add_C {g h : ℤ[X]} {s : Finset ℤ} {m : ℕ}
     {a c : ℤ} (hm : m ≠ 0) (hgh : g * h = (∏ b ∈ s, (X - C b)) ^ m + C c) (ha : a ∈ s) :
     g.eval a * h.eval a = c := by
   simpa [eval_prod, prod_eq_zero ha, hm] using congrArg (eval a) hgh
 
-/-- **Schur's theorem, minus sign**: `(x - a₁) ⋯ (x - aₙ) - 1` is irreducible in `ℤ[X]` for
-distinct integers `a₁, …, aₙ` with `n ≥ 1`. For `n = 0` this polynomial is `0`. -/
+/-- *Schur's theorem, minus sign*: $`(x - a_1) \cdots (x - a_n) - 1` is irreducible in
+$`\mathbb{Z}[X]` for distinct integers $`a_1, \ldots, a_n` with $`n \ge 1`. For $`n = 0` this
+polynomial is $`0`. -/
 theorem irreducible_prod_X_sub_C_sub_one {s : Finset ℤ} (hs : s.Nonempty) :
     Irreducible (∏ a ∈ s, (X - C a) - 1 : ℤ[X]) := by
   obtain ⟨hf, hfdeg⟩ := monic_prod_add_C_and_natDegree hs (-1)
@@ -245,15 +253,15 @@ theorem irreducible_prod_X_sub_C_sub_one {s : Finset ℤ} (hs : s.Nonempty) :
   rw [heq, leadingCoeff_neg, hh.leadingCoeff] at this
   omega
 
-/-- The constant polynomial `2` is irreducible in `ℤ[X]`. -/
+/-- The constant polynomial $`2` is irreducible in $`\mathbb{Z}[X]`. -/
 private theorem irreducible_two : Irreducible (1 + 1 : ℤ[X]) := by
   rw [← C_1, ← C_add]
   exact (prime_C_iff.mpr Int.prime_two).irreducible
 
-/-- **Schur's theorem, plus sign**: for distinct integers `a₁, …, aₙ`, the polynomial
-`(x - a₁) ⋯ (x - aₙ) + 1` is irreducible in `ℤ[X]` if and only if the set of the `aᵢ` is neither
-`{c, c + 2}` nor `{c, c + 1, c + 2, c + 3}` for an integer `c`. For `n = 0` the polynomial is `2`,
-which is irreducible. -/
+/-- *Schur's theorem, plus sign*: for distinct integers $`a_1, \ldots, a_n`, the polynomial
+$`(x - a_1) \cdots (x - a_n) + 1` is irreducible in $`\mathbb{Z}[X]` if and only if the set of the
+$`a_i` is neither $`\{c, c + 2\}` nor $`\{c, c + 1, c + 2, c + 3\}` for an integer $`c`. For
+$`n = 0` the polynomial is $`2`, which is irreducible. -/
 theorem irreducible_prod_X_sub_C_add_one_iff (s : Finset ℤ) :
     Irreducible (∏ a ∈ s, (X - C a) + 1 : ℤ[X]) ↔ ¬ IsSchurExceptional s := by
   refine ⟨fun hirr hex ↦ ?_, fun hne ↦ ?_⟩
@@ -276,8 +284,8 @@ theorem irreducible_prod_X_sub_C_add_one_iff (s : Finset ℤ) :
   exact hne (isSchurExceptional_of_eval hg (by omega) (by omega)
     fun a ha ↦ (heval a ha).imp And.left And.left)
 
-/-- If the product of two integer polynomials `g` and `h` has positive values on `ℝ` and `g` is
-monic, then `g` has positive values at the integers. -/
+/-- If the product of two integer polynomials {lean}`g` and {lean}`h` has positive values on
+$`\mathbb{R}` and {lean}`g` is monic, then {lean}`g` has positive values at the integers. -/
 private theorem eval_pos_of_monic_of_mul_pos {g h : ℤ[X]} (hg : g.Monic)
     (hpos : ∀ x : ℝ, 0 < ((g * h).map (Int.castRingHom ℝ)).eval x) (a : ℤ) : 0 < g.eval a := by
   have := zero_lt_eval_of_roots_lt_of_leadingCoeff_nonneg (P := g.map (Int.castRingHom ℝ))
@@ -286,8 +294,8 @@ private theorem eval_pos_of_monic_of_mul_pos {g h : ℤ[X]} (hg : g.Monic)
   rw [eval_intCast_map] at this
   simpa using this
 
-/-- **Schur's theorem, squares plus one**: `(x - a₁)² ⋯ (x - aₙ)² + 1` is irreducible in `ℤ[X]` for
-distinct integers `a₁, …, aₙ`. For `n = 0` this polynomial is `2`. -/
+/-- *Schur's theorem, squares plus one*: $`(x - a_1)^2 \cdots (x - a_n)^2 + 1` is irreducible in
+$`\mathbb{Z}[X]` for distinct integers $`a_1, \ldots, a_n`. For $`n = 0` this polynomial is $`2`. -/
 theorem irreducible_prod_X_sub_C_sq_add_one (s : Finset ℤ) :
     Irreducible (∏ a ∈ s, (X - C a) ^ 2 + 1 : ℤ[X]) := by
   rcases s.eq_empty_or_nonempty with rfl | hs

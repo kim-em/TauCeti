@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Algebra.Polynomial.Module.Basic
 import Mathlib.Algebra.GroupWithZero.Action.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials acting injectively on polynomial modules
 
-For an `R`-module `M`, a polynomial `f : R[X]` acts injectively on the polynomial module
-`PolynomialModule R M` exactly when no nonzero element of `M` is killed by every coefficient of `f`
-(`PolynomialModule.isSMulRegular_iff`). This is the module version of McCoy's theorem, which
-Mathlib proves for the ring `R[X]` (`Polynomial.mem_nonZeroDivisors_iff`). In particular `f` acts
-injectively when its leading coefficient is `M`-regular, for instance a unit, without any
-torsion-freeness assumption on `M` (`PolynomialModule.isSMulRegular_of_isSMulRegular_leadingCoeff`).
+For an $`R`-module $`M`, a polynomial $`f : R[X]` acts injectively on the polynomial module
+{name}`PolynomialModule` over $`R` with values in $`M` exactly when no nonzero element of $`M` is
+killed by every coefficient of $`f` ({forward}`PolynomialModule.isSMulRegular_iff`). This is the
+module version of McCoy's theorem, which Mathlib proves for the ring $`R[X]`
+({name}`Polynomial.mem_nonZeroDivisors_iff`). In particular $`f` acts injectively when its leading
+coefficient is $`M`-regular, for instance a unit, without any torsion-freeness assumption on $`M`
+({forward}`PolynomialModule.isSMulRegular_of_isSMulRegular_leadingCoeff`).
 
 ## Main results
 
-* `PolynomialModule.isSMulRegular_iff`: McCoy's theorem for polynomial modules.
-* `PolynomialModule.isSMulRegular_of_isSMulRegular_leadingCoeff`: a polynomial whose leading
-  coefficient is `M`-regular acts injectively on `PolynomialModule R M`.
-* `PolynomialModule.isSMulRegular_of_monic`: a monic polynomial acts injectively on
-  `PolynomialModule R M`.
+* {forward}`PolynomialModule.isSMulRegular_iff`: McCoy's theorem for polynomial modules.
+* {forward}`PolynomialModule.isSMulRegular_of_isSMulRegular_leadingCoeff`: a polynomial whose
+  leading coefficient is $`M`-regular acts injectively on {name}`PolynomialModule` over $`R` with
+  values in $`M`.
+* {forward}`PolynomialModule.isSMulRegular_of_monic`: a monic polynomial acts injectively on
+  {name}`PolynomialModule` over $`R` with values in $`M`.
 
 ## Implementation notes
 
-Let `f • x = 0` with `x ≠ 0`, let `d` be the degree of `x`, and let `l` be the largest index with
-`f.coeff l • x ≠ 0`. The coefficient of `f • x` in degree `l + d` is `f.coeff l • x.coeff d`
-(`PolynomialModule.coeff_smul_add_of_forall_lt`), so `f.coeff l • x` is a nonzero element killed by
-`f` whose support misses `d`. Induction on the size
-of the support ends at an element `x` killed by every coefficient of `f`, and the top coefficient of
-that `x` is a nonzero element of `M` killed by every coefficient of `f`.
+Let $`f \cdot x = 0` with $`x \ne 0`, let $`d` be the degree of $`x`, and let $`l` be the largest
+index with $`\operatorname{coeff}(f, l) \cdot x \ne 0`. The coefficient of $`f \cdot x` in degree
+$`l + d` is $`\operatorname{coeff}(f, l) \cdot \operatorname{coeff}(x, d)`
+({name}`PolynomialModule.coeff_smul_add_of_forall_lt`), so $`\operatorname{coeff}(f, l) \cdot x` is
+a nonzero element killed by $`f` whose support misses $`d`. Induction on the size of the support
+ends at an element $`x` killed by every coefficient of $`f`, and the top coefficient of that $`x` is
+a nonzero element of $`M` killed by every coefficient of $`f`.
 
-The argument adapts the proof of Mathlib's `Polynomial.eq_zero_of_mul_eq_zero_of_smul` from
+The argument adapts the proof of Mathlib's {name}`Polynomial.eq_zero_of_mul_eq_zero_of_smul` from
 induction on the degree to induction on the size of the support.
 
 ## References
 
-* N. H. McCoy, *Remarks on divisors of zero*, Amer. Math. Monthly **49** (1942), 286–295.
+* N. H. McCoy, _Remarks on divisors of zero_, Amer. Math. Monthly *49* (1942), 286–295.
 -/
 
 public section
@@ -51,8 +57,8 @@ namespace PolynomialModule
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- If `f` kills a nonzero `x : PolynomialModule R M`, some nonzero element of `M` is killed by
-every coefficient of `f`. -/
+/-- If {lean}`f` kills a nonzero {lean}`x : PolynomialModule R M`, some nonzero element of {lean}`M`
+is killed by every coefficient of {lean}`f`. -/
 private theorem exists_ne_zero_forall_coeff_smul_eq_zero {f : R[X]} {x : PolynomialModule R M}
     (hx : x ≠ 0) (hfx : f • x = 0) : ∃ m : M, m ≠ 0 ∧ ∀ i, f.coeff i • m = 0 := by
   classical
@@ -83,9 +89,9 @@ private theorem exists_ne_zero_forall_coeff_smul_eq_zero {f : R[X]} {x : Polynom
   exact Finset.card_lt_card ((Finset.ssubset_iff_of_subset Finsupp.support_smul).2
     ⟨d, x.coeff.support.max'_mem hs, by simp [hld]⟩)
 
-/-- **McCoy's theorem** for polynomial modules: a polynomial `f` acts injectively on
-`PolynomialModule R M` if and only if no nonzero element of `M` is killed by every coefficient
-of `f`. -/
+/-- *McCoy's theorem* for polynomial modules: a polynomial {lean}`f` acts injectively on
+{lean}`PolynomialModule R M` if and only if no nonzero element of {lean}`M` is killed by every
+coefficient of {lean}`f`. -/
 theorem isSMulRegular_iff {f : R[X]} :
     IsSMulRegular (PolynomialModule R M) f ↔ ∀ m : M, (∀ i, f.coeff i • m = 0) → m = 0 := by
   refine ⟨fun hf m hm ↦ ?_, fun h ↦ IsSMulRegular.of_right_eq_zero_of_smul fun x hx ↦ ?_⟩
@@ -97,13 +103,13 @@ theorem isSMulRegular_iff {f : R[X]} :
     obtain ⟨m, hm, hfm⟩ := exists_ne_zero_forall_coeff_smul_eq_zero hx0 hx
     exact hm (h m hfm)
 
-/-- A polynomial whose leading coefficient is `M`-regular, for instance a unit, acts injectively on
-`PolynomialModule R M`. -/
+/-- A polynomial whose leading coefficient is {lean}`M`-regular, for instance a unit, acts
+injectively on {lean}`PolynomialModule R M`. -/
 theorem isSMulRegular_of_isSMulRegular_leadingCoeff {f : R[X]}
     (hf : IsSMulRegular M f.leadingCoeff) : IsSMulRegular (PolynomialModule R M) f :=
   isSMulRegular_iff.2 fun _ hm ↦ hf.right_eq_zero_of_smul (hm _)
 
-/-- A monic polynomial acts injectively on `PolynomialModule R M`. -/
+/-- A monic polynomial acts injectively on {lean}`PolynomialModule R M`. -/
 theorem isSMulRegular_of_monic {f : R[X]} (hf : f.Monic) :
     IsSMulRegular (PolynomialModule R M) f :=
   isSMulRegular_of_isSMulRegular_leadingCoeff <| by

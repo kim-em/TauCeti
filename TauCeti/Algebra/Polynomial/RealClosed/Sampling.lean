@@ -10,19 +10,21 @@ public import TauCeti.FieldTheory.RealClosure.AbstractRolle
 import Mathlib.Order.Interval.Set.UnorderedInterval
 import TauCeti.Algebra.Polynomial.Roots
 
+set_option doc.verso true
+
 /-! # Finite samples of the real line
 
-`Polynomial.signSamples p` consists of the distinct roots of `p` and its derivative,
-together with two points beyond all roots of `p`. For nonzero `p`, these points meet
+{forward}`Polynomial.signSamples` of $`p` consists of the distinct roots of $`p` and its derivative,
+together with two points beyond all roots of $`p`. For nonzero $`p`, these points meet
 every root and every complementary interval. More precisely, every point can be joined
 to a sample by a root-free closed interval, unless it is itself a root sample.
-This permits simultaneous sign sampling for any finite family of divisors of `p`,
+This permits simultaneous sign sampling for any finite family of divisors of $`p`,
 including over non-Archimedean real closed fields.
 
 ## References
 
 S. Basu, R. Pollack, and M.-F. Roy,
-[*Algorithms in Real Algebraic Geometry*, second edition](https://doi.org/10.1007/3-540-33099-2),
+[_Algorithms in Real Algebraic Geometry_, second edition](https://doi.org/10.1007/3-540-33099-2),
 Chapter 10, for univariate sign determination using roots and complementary intervals.
 -/
 

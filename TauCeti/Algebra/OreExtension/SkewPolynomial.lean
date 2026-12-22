@@ -7,42 +7,50 @@ module
 
 public import Mathlib.Algebra.SkewPolynomial.Basic
 public import TauCeti.Algebra.OreExtension.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ore extensions without derivation are skew polynomial rings
 
-Mathlib's `SkewPolynomial R` is the ring of left-coefficient polynomials `∑ aᵢ Xⁱ` with
-`X * a = φ a * X`, where the twist `φ` is not a parameter: it is read off from an instance
-`[MulSemiringAction (Multiplicative ℕ) R]` as the action of the generator `ofAdd 1`. The Ore
-extension `OreExtension σ 0` with zero skew derivation has the same normal form and the same
-commutation rule `X * C a = C (σ a) * X`, with `σ` an explicit parameter.
+Mathlib's {name}`SkewPolynomial` $`R` is the ring of left-coefficient polynomials $`\sum a_i X^i`
+with $`X \cdot a = \varphi(a) \cdot X`, where the twist $`\varphi` is not a parameter: it is read
+off from an instance of {name}`MulSemiringAction` for {lean}`Multiplicative ℕ` acting on $`R` as the
+action of the generator $`\operatorname{ofAdd}(1)`. The Ore extension
+$`\operatorname{OreExtension}(\sigma, 0)` with zero skew derivation has the same normal form and the
+same commutation rule $`X \cdot C(a) = C(\sigma(a)) \cdot X`, with $`\sigma` an explicit parameter.
 
-This file identifies the two, as rings and as `k`-algebras, for any action whose generator acts
-by `σ`. The identification is the identity on left coefficients. Since the twist of an Ore
-extension is a parameter, no instance depending on `σ` is declared globally. Instead,
-`RingHom.powersMulSemiringAction f` is the action of `Multiplicative ℕ` in which `ofAdd n` acts by
-the iterate `f^[n]`; installing it locally (for instance with `letI`) for `f = σ` puts
-`SkewPolynomial R` in the form required here.
+This file identifies the two, as rings and as $`k`-algebras, for any action whose generator acts by
+$`\sigma`. The identification is the identity on left coefficients. Since the twist of an Ore
+extension is a parameter, no instance depending on $`\sigma` is declared globally. Instead,
+{forward}`RingHom.powersMulSemiringAction` applied to $`f` is the action of {lean}`Multiplicative ℕ`
+in which $`\operatorname{ofAdd}(n)` acts by the iterate $`f^n`; installing it locally (for instance
+with {tactic}`letI`) for $`f = \sigma` puts {name}`SkewPolynomial` $`R` in the form required here.
 
 ## Main definitions
 
-* `RingHom.powersMulSemiringAction`: the action of `Multiplicative ℕ` through the powers of a ring
-  endomorphism; for an algebra endomorphism it commutes with the scalars, by
-  `AlgHom.smulCommClass_powersMulSemiringAction`.
-* `TauCeti.OreExtension.skewPolynomialEquiv`: the ring isomorphism
-  `OreExtension σ 0 ≃+* SkewPolynomial R`.
-* `TauCeti.OreExtension.skewPolynomialAlgEquiv`: the same isomorphism as `k`-algebras.
+* {forward}`RingHom.powersMulSemiringAction`: the action of {lean}`Multiplicative ℕ` through the
+  powers of a ring endomorphism; for an algebra endomorphism it commutes with the scalars, by
+  {forward}`AlgHom.smulCommClass_powersMulSemiringAction`.
+* {forward}`TauCeti.OreExtension.skewPolynomialEquiv`: the ring isomorphism from
+  {name (full := TauCeti.OreExtension)}`OreExtension` with parameters $`\sigma` and $`0` to
+  {name}`SkewPolynomial` $`R`.
+* {forward}`TauCeti.OreExtension.skewPolynomialAlgEquiv`: the same isomorphism as $`k`-algebras.
 
 ## Main statements
 
-* `TauCeti.OreExtension.coeff_skewPolynomialEquiv`: the isomorphism preserves left coefficients.
-* `TauCeti.OreExtension.skewPolynomialEquiv_C` and `skewPolynomialEquiv_X`: it sends constants
-  to constants and the Ore variable to the skew polynomial variable.
-* The instance `IsDomain (SkewPolynomial R)` over a division ring, whatever the twist.
+* {forward}`TauCeti.OreExtension.coeff_skewPolynomialEquiv`: the isomorphism preserves left
+  coefficients.
+* {forward}`TauCeti.OreExtension.skewPolynomialEquiv_C` and
+  {forward (full := TauCeti.OreExtension.skewPolynomialEquiv_X)}`skewPolynomialEquiv_X`: it sends
+  constants to constants and the Ore variable to the skew polynomial variable.
+* The instance {name}`IsDomain` for {name}`SkewPolynomial` $`R` over a division ring, whatever the
+  twist.
 
 ## References
 
-* P. M. Cohn, *Free Rings and Their Relations*, second edition, Chapter 2, where skew polynomial
+* P. M. Cohn, _Free Rings and Their Relations_, second edition, Chapter 2, where skew polynomial
   rings are the Ore extensions with zero derivation.
 -/
 
@@ -56,13 +64,14 @@ namespace RingHom
 
 variable {R : Type*} [Semiring R]
 
-/-- The action of `Multiplicative ℕ` on `R` in which `ofAdd n` acts by the `n`-th iterate of the
-ring endomorphism `f`. This is the action through which `SkewPolynomial R` takes `f` as its twist.
-It is not an instance, since it depends on `f`. -/
+/-- The action of {lean}`Multiplicative ℕ` on {lean}`R` in which {forward_lean}`ofAdd n` acts by the
+$`n`-th iterate of the ring endomorphism {lean}`f`. This is the action through which
+{lean}`SkewPolynomial R` takes {lean}`f` as its twist. It is not an instance, since it depends on
+{lean}`f`. -/
 abbrev powersMulSemiringAction (f : R →+* R) : MulSemiringAction (Multiplicative ℕ) R :=
   MulSemiringAction.compHom R (powersHom (R →+* R) f)
 
-/-- In `f.powersMulSemiringAction`, the element `ofAdd n` acts by the iterate `f^[n]`. -/
+/-- In {lean}`f.powersMulSemiringAction`, the element {lean}`ofAdd n` acts by the iterate $`f^n`. -/
 @[simp]
 theorem powersMulSemiringAction_smul (f : R →+* R) (n : ℕ) (a : R) :
     letI := f.powersMulSemiringAction
@@ -76,8 +85,9 @@ namespace AlgHom
 
 variable {k R : Type*} [CommSemiring k] [Semiring R] [Algebra k R]
 
-/-- The action of `Multiplicative ℕ` through the powers of an algebra endomorphism commutes with
-the scalars. This is the hypothesis under which `SkewPolynomial R` is a `k`-algebra. -/
+/-- The action of {lean}`Multiplicative ℕ` through the powers of an algebra endomorphism commutes
+with the scalars. This is the hypothesis under which {lean}`SkewPolynomial R` is a
+{lean}`k`-algebra. -/
 theorem smulCommClass_powersMulSemiringAction (σ : R →ₐ[k] R) :
     letI := (σ : R →+* R).powersMulSemiringAction
     SMulCommClass (Multiplicative ℕ) k R := by
@@ -94,8 +104,8 @@ namespace TauCeti.OreExtension
 variable {k R : Type*} [CommSemiring k] [Semiring R] [Algebra k R] {σ : R →ₐ[k] R}
   [MulSemiringAction (Multiplicative ℕ) R]
 
-/-- The skew polynomial variable satisfies the Ore relation of `OreExtension σ 0` when the
-generator of the action is `σ`. -/
+/-- The skew polynomial variable satisfies the Ore relation of {lean}`OreExtension σ 0` when the
+generator of the action is {lean}`σ`. -/
 private theorem skewPolynomial_X_mul_C (hσ : ∀ a : R, (ofAdd 1 : Multiplicative ℕ) • a = σ a)
     (a : R) :
     SkewPolynomial.X * SkewPolynomial.CRingHom a =
@@ -111,7 +121,7 @@ private theorem skewPolynomial_X_mul_C (hσ : ∀ a : R, (ofAdd 1 : Multiplicati
     _ = SkewPolynomial.C (σ a) * SkewPolynomial.X := by
       rw [hσ, SkewPolynomial.C_mul_X_eq_monomial]
 
-/-- The ring homomorphism `OreExtension σ 0 → SkewPolynomial R` fixing constants and the
+/-- The ring homomorphism {lean}`OreExtension σ 0 → SkewPolynomial R` fixing constants and the
 variable. -/
 private def toSkewPolynomial (hσ : ∀ a : R, (ofAdd 1 : Multiplicative ℕ) • a = σ a) :
     OreExtension σ 0 →+* SkewPolynomial R :=
@@ -144,9 +154,9 @@ private theorem toSkewPolynomial_bijective
       obtain ⟨p', rfl⟩ := ih
       exact ⟨monomial n a + p', by rw [map_add, toSkewPolynomial_monomial]⟩
 
-/-- An Ore extension with zero skew derivation is isomorphic to Mathlib's skew polynomial ring,
-for any action of `Multiplicative ℕ` on the coefficients whose generator acts by `σ`. The
-isomorphism preserves left coefficients; see `coeff_skewPolynomialEquiv`. -/
+/-- An Ore extension with zero skew derivation is isomorphic to Mathlib's skew polynomial ring, for
+any action of {lean}`Multiplicative ℕ` on the coefficients whose generator acts by {lean}`σ`. The
+isomorphism preserves left coefficients; see {forward}`coeff_skewPolynomialEquiv`. -/
 def skewPolynomialEquiv (hσ : ∀ a : R, (ofAdd 1 : Multiplicative ℕ) • a = σ a) :
     OreExtension σ 0 ≃+* SkewPolynomial R :=
   RingEquiv.ofBijective (toSkewPolynomial hσ) (toSkewPolynomial_bijective hσ)
@@ -165,13 +175,13 @@ theorem coeff_skewPolynomialEquiv_symm (p : SkewPolynomial R) (n : ℕ) :
     ((skewPolynomialEquiv hσ).symm p).coeff n = p.coeff n := by
   rw [← coeff_skewPolynomialEquiv hσ, RingEquiv.apply_symm_apply]
 
-/-- The isomorphism with skew polynomials sends the monomial `a Xⁿ` to the monomial `a Xⁿ`. -/
+/-- The isomorphism with skew polynomials sends the monomial $`a X^n` to the monomial $`a X^n`. -/
 @[simp]
 theorem skewPolynomialEquiv_monomial (n : ℕ) (a : R) :
     skewPolynomialEquiv hσ (monomial n a) = SkewPolynomial.monomial n a :=
   toSkewPolynomial_monomial hσ n a
 
-/-- The inverse isomorphism sends the skew monomial `a Xⁿ` to the Ore monomial `a Xⁿ`. -/
+/-- The inverse isomorphism sends the skew monomial $`a X^n` to the Ore monomial $`a X^n`. -/
 @[simp]
 theorem skewPolynomialEquiv_symm_monomial (n : ℕ) (a : R) :
     (skewPolynomialEquiv hσ).symm (SkewPolynomial.monomial n a) = monomial n a := by
@@ -199,9 +209,9 @@ theorem skewPolynomialEquiv_X : skewPolynomialEquiv hσ X = SkewPolynomial.X := 
 theorem skewPolynomialEquiv_symm_X : (skewPolynomialEquiv hσ).symm SkewPolynomial.X = X := by
   rw [RingEquiv.symm_apply_eq, skewPolynomialEquiv_X]
 
-/-- An Ore extension with zero skew derivation is isomorphic, as a `k`-algebra, to Mathlib's skew
-polynomial ring, for any action of `Multiplicative ℕ` commuting with the scalars `k` whose
-generator acts by `σ`. -/
+/-- An Ore extension with zero skew derivation is isomorphic, as a {lean}`k`-algebra, to Mathlib's
+skew polynomial ring, for any action of {lean}`Multiplicative ℕ` commuting with the scalars
+{lean}`k` whose generator acts by {lean}`σ`. -/
 def skewPolynomialAlgEquiv [SMulCommClass (Multiplicative ℕ) k R] :
     OreExtension σ 0 ≃ₐ[k] SkewPolynomial R :=
   .ofCommutes (skewPolynomialEquiv hσ) fun c ↦ by
@@ -209,12 +219,12 @@ def skewPolynomialAlgEquiv [SMulCommClass (Multiplicative ℕ) k R] :
       Function.comp_apply]
     rw [← SkewPolynomial.monomial_zero_left, SkewPolynomial.monomial_def, ofAdd_zero]
 
-/-- The algebra isomorphism agrees with the ring isomorphism `skewPolynomialEquiv`. -/
+/-- The algebra isomorphism agrees with the ring isomorphism {name}`skewPolynomialEquiv`. -/
 @[simp]
 theorem skewPolynomialAlgEquiv_apply [SMulCommClass (Multiplicative ℕ) k R]
     (p : OreExtension σ 0) : skewPolynomialAlgEquiv hσ p = skewPolynomialEquiv hσ p := (rfl)
 
-/-- The inverse algebra isomorphism agrees with the inverse of `skewPolynomialEquiv`. -/
+/-- The inverse algebra isomorphism agrees with the inverse of {name}`skewPolynomialEquiv`. -/
 @[simp]
 theorem skewPolynomialAlgEquiv_symm_apply [SMulCommClass (Multiplicative ℕ) k R]
     (p : SkewPolynomial R) :

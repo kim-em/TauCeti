@@ -10,16 +10,19 @@ public import Mathlib.Algebra.Polynomial.DenomsClearable
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Data.Rat.Cast.Order
 
+set_option doc.verso true
+
 /-!
 # Lower bounds for cross evaluations at rational points
 
-For integer polynomials `P, Q` of degree at most `N`, a nonzero value
-`P(x) - y Q(x)` at rational points cannot be smaller than
-`(den(x)^N den(y))⁻¹`. This is the arithmetic lower bound used when auxiliary
-polynomials give a small rational linear form in two approximants.
+For integer polynomials $`P, Q` of degree at most $`N`, a nonzero value $`P(x) - y Q(x)` at rational
+points cannot be smaller than $`(\operatorname{den}(x)^N \operatorname{den}(y))^{-1}`. This is the
+arithmetic lower bound used when auxiliary polynomials give a small rational linear form in two
+approximants.
 
-The proof applies Mathlib's `one_le_pow_mul_abs_eval_div` to
-`den(y) P - num(y) Q`; it does not require either polynomial to be nonzero.
+The proof applies Mathlib's {name}`one_le_pow_mul_abs_eval_div` to
+$`\operatorname{den}(y) P - \operatorname{num}(y) Q`; it does not require either polynomial to be
+nonzero.
 -/
 
 public section
@@ -28,8 +31,8 @@ namespace TauCeti
 
 open Polynomial
 
-/-- For a nonzero cross evaluation of integer polynomials of degree at most `N`,
-`1 ≤ den(x)^N den(y) |P(x) - y Q(x)|`. -/
+/-- For a nonzero cross evaluation of integer polynomials of degree at most {lean}`N`,
+$`1 \le \operatorname{den}(x)^N \operatorname{den}(y) |P(x) - y Q(x)|`. -/
 theorem one_le_den_pow_mul_abs_aeval_sub_mul {P Q : ℤ[X]} {N : ℕ}
     (hP : P.natDegree ≤ N) (hQ : Q.natDegree ≤ N) {x y : ℚ}
     (hne : aeval x P - y * aeval x Q ≠ 0) :

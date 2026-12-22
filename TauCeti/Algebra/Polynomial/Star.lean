@@ -8,23 +8,27 @@ module
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Star.Basic
 public import Mathlib.Algebra.Star.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The involution of a star algebra on polynomial values
 
-Let `R` be a commutative star ring and `A` a star `R`-algebra. The involution of `A` carries the
-value of a polynomial `p` at `a` to the value at `star a` of the polynomial with conjugated
-coefficients (`Polynomial.star_aeval`). In particular a polynomial with self-adjoint
-coefficients takes self-adjoint values at self-adjoint elements, for instance at a hermitian
-matrix; `IsSelfAdjoint.aeval` records this for a coefficient ring with trivial star, such as `ℝ`.
-When `γ * star γ = 1` and `aeval γ v * γ = 1`, `Polynomial.star_aeval_eq_aeval_comp`
-expresses `star (aeval γ f)` as `aeval γ ((f.map (starRingEnd R)).comp v)`.
+Let $`R` be a commutative star ring and $`A` a star $`R`-algebra. The involution of $`A` carries the
+value of a polynomial $`p` at $`a` to the value at $`\operatorname{star}(a)` of the polynomial with
+conjugated coefficients ({forward}`Polynomial.star_aeval`). In particular a polynomial with
+self-adjoint coefficients takes self-adjoint values at self-adjoint elements, for instance at a
+hermitian matrix; {forward}`IsSelfAdjoint.aeval` records this for a coefficient ring with trivial
+star, such as $`\mathbb{R}`. When {forward_lean}`γ * star γ = 1` and `aeval γ v * γ = 1`,
+{forward}`Polynomial.star_aeval_eq_aeval_comp` expresses `star (aeval γ f)` as
+`aeval γ ((f.map (starRingEnd R)).comp v)`.
 
 ## Provenance
 
-`Polynomial.star_aeval_eq_aeval_comp` is adapted from `New.U.conjTranspose_aeval` in
+{forward}`Polynomial.star_aeval_eq_aeval_comp` is adapted from `New.U.conjTranspose_aeval` in
 `src/Lib/GaloisRep/BaseChange/GlobalRoot.lean` of `grh-lean`
-(<https://github.com/lsernau/grh-lean>, commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
+({url}`https://github.com/lsernau/grh-lean`, commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
 Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from unitary matrices over a commutative
 star ring to arbitrary star algebras.
 -/
@@ -36,8 +40,8 @@ namespace Polynomial
 variable {R A : Type*} [CommSemiring R] [StarRing R] [Semiring A] [StarRing A] [Algebra R A]
   [StarModule R A]
 
-/-- The involution carries the value of `p` at `a` to the value at `star a` of `p` with its
-coefficients conjugated. -/
+/-- The involution carries the value of {lean}`p` at {lean}`a` to the value at {lean}`star a` of
+{lean}`p` with its coefficients conjugated. -/
 theorem star_aeval (p : R[X]) (a : A) :
     star (aeval a p) = aeval (star a) (p.map (starRingEnd R)) := by
   induction p using Polynomial.induction_on' with
@@ -45,8 +49,9 @@ theorem star_aeval (p : R[X]) (a : A) :
   | monomial k r =>
     simp [← algebraMap_star_comm, Algebra.commutes, starRingEnd_apply]
 
-/-- If `γ * star γ = 1` and `aeval γ v` is a left inverse of `γ`, then the adjoint of `aeval γ f`
-is obtained by conjugating the coefficients of `f` and composing with `v`. -/
+/-- If {lean}`γ * star γ = 1` and {lean}`aeval γ v` is a left inverse of {lean}`γ`, then the adjoint
+of {lean}`aeval γ f` is obtained by conjugating the coefficients of {lean}`f` and composing with
+{lean}`v`. -/
 theorem star_aeval_eq_aeval_comp {γ : A} {v : R[X]}
     (hγ : γ * star γ = 1) (hv : aeval γ v * γ = 1) (f : R[X]) :
     star (aeval γ f) = aeval γ ((f.map (starRingEnd R)).comp v) := by
@@ -60,7 +65,7 @@ namespace IsSelfAdjoint
 variable {R A : Type*} [CommSemiring R] [StarRing R] [TrivialStar R] [Semiring A] [StarRing A]
   [Algebra R A] [StarModule R A]
 
-/-- A polynomial over a coefficient ring with trivial star (such as `ℝ`), evaluated at a
+/-- A polynomial over a coefficient ring with trivial star (such as $`\mathbb{R}`), evaluated at a
 self-adjoint element, is self-adjoint. -/
 protected theorem aeval {x : A} (hx : IsSelfAdjoint x) (p : Polynomial R) :
     IsSelfAdjoint (Polynomial.aeval x p) := by

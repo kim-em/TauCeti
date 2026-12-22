@@ -6,12 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Order.Ring.Synonym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ring structure on the colexicographic type synonym
 
-Transfer the additive-with-one and ring instances from `R` to `Colex R`, as Mathlib does for
-`Rᵒᵈ` and `Lex R`, together with the `toColex`/`ofColex` lemmas for numerals and casts.
+Transfer the additive-with-one and ring instances from $`R` to {forward_lean}`Colex R`, as Mathlib
+does for $`R^{od}` and {forward_lean}`Lex R`, together with the {name}`toColex`/{name}`ofColex`
+lemmas for numerals and casts.
 -/
 
 public section

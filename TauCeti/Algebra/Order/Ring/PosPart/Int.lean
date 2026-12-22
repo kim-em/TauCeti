@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Ring.Int
 
 import Mathlib.Algebra.Ring.Divisibility.Basic
 
+set_option doc.verso true
+
 /-!
 # Positive and negative parts of exact integer quotients
 -/

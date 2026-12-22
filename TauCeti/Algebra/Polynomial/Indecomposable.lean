@@ -7,52 +7,61 @@ module
 
 public import TauCeti.Algebra.Polynomial.Degree.Comp
 import Mathlib.Data.Nat.Prime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indecomposable polynomials and complete decompositions
 
-A polynomial `f` is *indecomposable* if it has degree at least `2` and in every decomposition
-`f = g.comp h` one of `g`, `h` has degree at most `1`. A *complete decomposition* of `f` is a
-list `[g₁, …, gᵣ]` of indecomposable polynomials whose composite `g₁ ∘ ⋯ ∘ gᵣ` is `f`; the empty
-composite is `X`.
+A polynomial $`f` is _indecomposable_ if it has degree at least $`2` and in every decomposition
+$`f = g \circ h` one of $`g`, $`h` has degree at most $`1`. A _complete decomposition_ of $`f` is a
+list $`[g_1, \ldots, g_r]` of indecomposable polynomials whose composite
+$`g_1 \circ \cdots \circ g_r` is $`f`; the empty composite is $`X`.
 
-Over a domain every polynomial of degree at least `2` has a complete decomposition, by strong
+Over a domain every polynomial of degree at least $`2` has a complete decomposition, by strong
 induction on the degree, and a polynomial of prime degree is indecomposable. Over a field,
 indecomposability is invariant under composition with polynomials of degree one on either side.
 These are the objects compared by Ritt's first theorem, which says that in good characteristic
-any two complete decompositions of `f` have the same length and the same degrees up to order.
+any two complete decompositions of $`f` have the same length and the same degrees up to order.
 
 ## Main definitions
 
-* `Polynomial.rightComponents f`: the monic polynomials `h` with `h(0) = 0` such that `f = g ∘ h`
-  for some polynomial `g`.
-* `Polynomial.Indecomposable`: degree at least `2`, and every decomposition has a factor of
-  degree at most `1`.
-* `Polynomial.compList`: the composite `g₁ ∘ ⋯ ∘ gᵣ` of a list of polynomials.
-* `Polynomial.IsCompleteDecomposition f l`: the entries of `l` are indecomposable and their
-  composite is `f`.
+* {forward}`Polynomial.rightComponents` $`f`: the monic polynomials $`h` with $`h(0) = 0` such that
+  $`f = g \circ h` for some polynomial $`g`.
+* {forward}`Polynomial.Indecomposable`: degree at least $`2`, and every decomposition has a factor
+  of degree at most $`1`.
+* {forward}`Polynomial.compList`: the composite $`g_1 \circ \cdots \circ g_r` of a list of
+  polynomials.
+* {forward}`Polynomial.IsCompleteDecomposition` $`f` $`l`: the entries of $`l` are indecomposable
+  and their composite is $`f`.
 
 ## Main results
 
-* `Polynomial.natDegree_compList`: over a nontrivial ring without zero divisors, the degree of a
-  composite is the product of the degrees.
-* `Polynomial.indecomposable_of_natDegree_prime`: over a domain, a polynomial of prime degree is
-  indecomposable.
-* `Polynomial.exists_isCompleteDecomposition`: over a domain, every polynomial of degree at
-  least `2` has a complete decomposition.
-* `Polynomial.indecomposable_comp_iff_left`, `Polynomial.indecomposable_comp_iff_right`: over a
-  field, composing with a polynomial of degree one on either side preserves indecomposability.
+* {forward}`Polynomial.natDegree_compList`: over a nontrivial ring without zero divisors, the degree
+  of a composite is the product of the degrees.
+* {forward}`Polynomial.indecomposable_of_natDegree_prime`: over a domain, a polynomial of prime
+  degree is indecomposable.
+* {forward}`Polynomial.exists_isCompleteDecomposition`: over a domain, every polynomial of degree at
+  least $`2` has a complete decomposition.
+* {forward}`Polynomial.indecomposable_comp_iff_left`,
+  {forward}`Polynomial.indecomposable_comp_iff_right`: over a field, composing with a polynomial of
+  degree one on either side preserves indecomposability.
 
 ## References
 
-A. Schinzel, *Polynomials with special regard to reducibility*, Encyclopedia of Mathematics and
+A. Schinzel, _Polynomials with special regard to reducibility_, Encyclopedia of Mathematics and
 its Applications 77, Cambridge University Press, 2000, §1.3 (Definition 1 and Corollary 2).
 
-B. Braams, `lean-POLY` (<https://github.com/bjbraams/lean-POLY>, commit `41d413c`), file
-`POLY/Composition/Basic.lean`, is a prior formalization of indecomposability, composites of
-lists, complete decompositions and their existence, and invariance under linear composition, in
-other forms. The definition of normalized right components is adapted from the same project,
-file `POLY/Composition/Luroth.lean`.
+B. Braams, lean-POLY ({url}`https://github.com/bjbraams/lean-POLY`, commit
+[41d413c][leanPOLY-41d413c]), file [POLY/Composition/Basic.lean][Basic], is a prior formalization of
+indecomposability, composites of lists, complete decompositions and their existence, and invariance
+under linear composition, in other forms. The definition of normalized right components is adapted
+from the same project, file [POLY/Composition/Luroth.lean][Luroth].
+
+[leanPOLY-41d413c]: https://github.com/bjbraams/lean-POLY/tree/41d413c312861798e9fe4f7625a0bfef56fef81f
+[Basic]: https://github.com/bjbraams/lean-POLY/blob/41d413c312861798e9fe4f7625a0bfef56fef81f/POLY/Composition/Basic.lean
+[Luroth]: https://github.com/bjbraams/lean-POLY/blob/41d413c312861798e9fe4f7625a0bfef56fef81f/POLY/Composition/Luroth.lean
 -/
 
 public section
@@ -63,24 +72,24 @@ section Semiring
 
 variable {R : Type*} [Semiring R] {f h : R[X]}
 
-/-- The **normalized right components** of `f`: the monic polynomials `h` with `h(0) = 0` such
-that `f = g.comp h` for some polynomial `g`. -/
+/-- The *normalized right components* of {lean}`f`: the monic polynomials $`h` with $`h(0) = 0` such
+that $`f = g \circ h` for some polynomial $`g`. -/
 def rightComponents (f : R[X]) : Set R[X] :=
   {h | h.Monic ∧ h.coeff 0 = 0 ∧ ∃ g : R[X], f = g.comp h}
 
-/-- `h` is a normalized right component of `f` when it is monic, vanishes at `0`, and `f = g ∘ h`
-for some `g`. -/
+/-- {lean}`h` is a normalized right component of {lean}`f` when it is monic, vanishes at $`0`, and
+$`f = g \circ h` for some $`g`. -/
 theorem mem_rightComponents_iff :
     h ∈ rightComponents f ↔ h.Monic ∧ h.coeff 0 = 0 ∧ ∃ g : R[X], f = g.comp h :=
   Iff.rfl
 
-/-- `X` is a normalized right component of every polynomial. -/
+/-- {name}`X` is a normalized right component of every polynomial. -/
 @[simp]
 theorem X_mem_rightComponents (f : R[X]) : X ∈ rightComponents f :=
   ⟨monic_X, coeff_X_zero, f, comp_X.symm⟩
 
 /-- A polynomial is a normalized right component of itself exactly when it is monic and vanishes
-at `0`. -/
+at $`0`. -/
 @[simp]
 theorem self_mem_rightComponents_iff : f ∈ rightComponents f ↔ f.Monic ∧ f.coeff 0 = 0 :=
   ⟨fun hf ↦ ⟨hf.1, hf.2.1⟩, fun hf ↦ ⟨hf.1, hf.2, X, X_comp.symm⟩⟩
@@ -91,9 +100,10 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R] {f g h : R[X]}
 
-/-- A polynomial is **indecomposable** if it has degree at least `2` and in every decomposition
-`f = g.comp h` one of `g`, `h` has degree at most `1`. Over a field this is Schinzel's definition
-restricted to degree at least `2`; constant and linear polynomials are not indecomposable. -/
+/-- A polynomial is *indecomposable* if it has degree at least $`2` and in every decomposition
+$`f = g \circ h` one of $`g`, $`h` has degree at most $`1`. Over a field this is Schinzel's
+definition restricted to degree at least $`2`; constant and linear polynomials are not
+indecomposable. -/
 def Indecomposable (f : R[X]) : Prop :=
   2 ≤ f.natDegree ∧ ∀ g h : R[X], f = g.comp h → g.natDegree ≤ 1 ∨ h.natDegree ≤ 1
 
@@ -105,13 +115,13 @@ theorem indecomposable_iff :
 theorem Indecomposable.two_le_natDegree (hf : Indecomposable f) : 2 ≤ f.natDegree :=
   hf.1
 
-/-- In a decomposition of an indecomposable polynomial one factor has degree at most `1`. -/
+/-- In a decomposition of an indecomposable polynomial one factor has degree at most $`1`. -/
 theorem Indecomposable.natDegree_le_one_or_natDegree_le_one (hf : Indecomposable f)
     (hgh : f = g.comp h) : g.natDegree ≤ 1 ∨ h.natDegree ≤ 1 :=
   hf.2 g h hgh
 
-/-- A polynomial of degree at least `2` is decomposable exactly when it is a composite of two
-polynomials of degree at least `2`. -/
+/-- A polynomial of degree at least $`2` is decomposable exactly when it is a composite of two
+polynomials of degree at least $`2`. -/
 theorem not_indecomposable_iff (hf : 2 ≤ f.natDegree) :
     ¬Indecomposable f ↔ ∃ g h : R[X], f = g.comp h ∧ 2 ≤ g.natDegree ∧ 2 ≤ h.natDegree := by
   simp only [indecomposable_iff, hf, true_and, not_forall, not_or, not_le, exists_prop,
@@ -124,7 +134,8 @@ theorem indecomposable_of_natDegree_prime [NoZeroDivisors R] (hf : f.natDegree.P
   rw [hgh, natDegree_comp, Nat.prime_mul_iff] at hf
   omega
 
-/-- The composite `g₁ ∘ g₂ ∘ ⋯ ∘ gᵣ` of a list of polynomials; the empty composite is `X`. -/
+/-- The composite $`g_1 \circ g_2 \circ \cdots \circ g_r` of a list of polynomials; the empty
+composite is {name}`X`. -/
 noncomputable def compList (l : List R[X]) : R[X] :=
   l.foldr comp X
 
@@ -148,7 +159,7 @@ theorem compList_append (l₁ l₂ : List R[X]) :
   | cons g l ih => simp [ih, comp_assoc]
 
 /-- Over a nontrivial ring without zero divisors, the degree of a composite is the product of the
-degrees. Nontriviality is needed for the empty composite `X`. -/
+degrees. Nontriviality is needed for the empty composite {name}`X`. -/
 @[simp]
 theorem natDegree_compList [NoZeroDivisors R] [Nontrivial R] (l : List R[X]) :
     (compList l).natDegree = (l.map natDegree).prod := by
@@ -156,8 +167,8 @@ theorem natDegree_compList [NoZeroDivisors R] [Nontrivial R] (l : List R[X]) :
   | nil => simp
   | cons g l ih => simp [natDegree_comp, ih]
 
-/-- `l` is a **complete decomposition** of `f`: its entries are indecomposable and their
-composite is `f`. -/
+/-- {lean}`l` is a *complete decomposition* of {lean}`f`: its entries are indecomposable and their
+composite is {lean}`f`. -/
 def IsCompleteDecomposition (f : R[X]) (l : List R[X]) : Prop :=
   (∀ g ∈ l, Indecomposable g) ∧ compList l = f
 
@@ -173,25 +184,26 @@ theorem IsCompleteDecomposition.compList_eq {l : List R[X]} (hl : IsCompleteDeco
     compList l = f :=
   hl.2
 
-/-- The empty list is a complete decomposition exactly of `X`. -/
+/-- The empty list is a complete decomposition exactly of {name}`X`. -/
 @[simp]
 theorem isCompleteDecomposition_nil_iff : IsCompleteDecomposition f [] ↔ f = X := by
   simp [isCompleteDecomposition_iff, eq_comm]
 
-/-- A one-entry list `[g]` is a complete decomposition of `f` exactly when `g = f` is
+/-- A one-entry list $`[g]` is a complete decomposition of {lean}`f` exactly when $`g = f` is
 indecomposable. -/
 @[simp]
 theorem isCompleteDecomposition_singleton_iff :
     IsCompleteDecomposition f [g] ↔ Indecomposable g ∧ g = f := by
   simp [isCompleteDecomposition_iff]
 
-/-- Concatenating complete decompositions of `g` and `h` gives one of `g.comp h`. -/
+/-- Concatenating complete decompositions of {lean}`g` and {lean}`h` gives one of {lean}`g.comp h`.
+-/
 theorem IsCompleteDecomposition.append {l₁ l₂ : List R[X]} (h₁ : IsCompleteDecomposition g l₁)
     (h₂ : IsCompleteDecomposition h l₂) : IsCompleteDecomposition (g.comp h) (l₁ ++ l₂) :=
   ⟨fun p hp ↦ (List.mem_append.mp hp).elim (h₁.indecomposable) (h₂.indecomposable), by
     rw [compList_append, h₁.compList_eq, h₂.compList_eq]⟩
 
-/-- Over a domain, every polynomial of degree at least `2` has a complete decomposition. -/
+/-- Over a domain, every polynomial of degree at least $`2` has a complete decomposition. -/
 theorem exists_isCompleteDecomposition [NoZeroDivisors R] (hf : 2 ≤ f.natDegree) :
     ∃ l, IsCompleteDecomposition f l := by
   induction hn : f.natDegree using Nat.strong_induction_on generalizing f with
@@ -228,16 +240,16 @@ private theorem Indecomposable.comp_right (hf : Indecomposable f) (hl : l.natDeg
   have hf' : f = g.comp (h.comp l') := by rw [← comp_assoc, ← hgh, comp_assoc, hll', comp_X]
   simpa [natDegree_comp, hl'] using hf.natDegree_le_one_or_natDegree_le_one hf'
 
-/-- Over a field, `l.comp f` with `l` of degree one is indecomposable exactly when `f` is
-(Schinzel, §1.3, Corollary 2). -/
+/-- Over a field, {lean}`l.comp f` with {lean}`l` of degree one is indecomposable exactly when
+{lean}`f` is (Schinzel, §1.3, Corollary 2). -/
 theorem indecomposable_comp_iff_left (hl : l.natDegree = 1) :
     Indecomposable (l.comp f) ↔ Indecomposable f := by
   refine ⟨fun hf ↦ ?_, fun hf ↦ hf.comp_left hl⟩
   obtain ⟨l', hl', -, hl'l⟩ := exists_comp_eq_X_of_natDegree_eq_one hl
   simpa [← comp_assoc, hl'l] using hf.comp_left hl'
 
-/-- Over a field, `f.comp l` with `l` of degree one is indecomposable exactly when `f` is
-(Schinzel, §1.3, Corollary 2). -/
+/-- Over a field, {lean}`f.comp l` with {lean}`l` of degree one is indecomposable exactly when
+{lean}`f` is (Schinzel, §1.3, Corollary 2). -/
 theorem indecomposable_comp_iff_right (hl : l.natDegree = 1) :
     Indecomposable (f.comp l) ↔ Indecomposable f := by
   refine ⟨fun hf ↦ ?_, fun hf ↦ hf.comp_right hl⟩

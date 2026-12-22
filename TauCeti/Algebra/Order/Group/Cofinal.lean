@@ -22,10 +22,10 @@ $`r_I : \operatorname{Spv} A \to \operatorname{Spv}(A, I)` of §7.1.2.
 
 ## Main definitions
 
-* {forward_lean}`TauCeti.IsCofinalElement H γ` : Powers of $`\gamma` fall below every member
-  of $`H` (Wedhorn Definition 1.16). Unlike Mathlib's {name}`IsCofinal`, which describes a
-  _set_ that is cofinal for the ambient order with respect to $`\le`, this is a property of
-  an _element_ with respect to the strict order, following Wedhorn.
+* {forward}`TauCeti.IsCofinalElement` applied to H and γ : Powers of $`\gamma` fall below every
+  member of $`H` (Wedhorn Definition 1.16). Unlike Mathlib's {name}`IsCofinal`, which describes a
+  _set_ that is cofinal for the ambient order with respect to $`\le`, this is a property of an
+  _element_ with respect to the strict order, following Wedhorn.
 
 ## Main results
 

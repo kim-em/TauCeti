@@ -14,50 +14,56 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import TauCeti.Algebra.Polynomial.Degree.NextCoeff
 import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.Algebra.Polynomial.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gosper's equation
 
-Gosper's algorithm decides whether a hypergeometric term `t` has a hypergeometric antidifference.
-Writing the shift quotient of `t` in a Gosper form `(a / b) · c(X + 1) / c`, the question becomes
-whether *Gosper's equation*
+Gosper's algorithm decides whether a hypergeometric term $`t` has a hypergeometric antidifference.
+Writing the shift quotient of $`t` in a Gosper form $`(a / b) \cdot c(X + 1) / c`, the question
+becomes whether _Gosper's equation_
 
-`a(X) x(X + 1) - b(X - 1) x(X) = c(X)`
+$`a(X) x(X + 1) - b(X - 1) x(X) = c(X)`
 
-has a polynomial solution `x` (Petkovšek–Wilf–Zeilberger, (5.2.6)). This file studies the
+has a polynomial solution $`x` (Petkovšek–Wilf–Zeilberger, (5.2.6)). This file studies the
 equation on its own, as a linear equation in polynomials.
 
-* `Polynomial.gosperOp a b` is the linear operator `x ↦ a · x(X + 1) - b(X - 1) · x` over a
-  commutative ring, built from Mathlib's `Polynomial.taylor 1`, and `Polynomial.gosperOp_apply`
-  is its defining equation.
-* `Polynomial.natDegree_eq_zero_of_gosper_eq`: over a field of characteristic `0`, if `a` and
-  every shift `b(X + h)`, `h ∈ ℕ`, are coprime, a rational solution `x = f / g` in lowest terms
-  (stated with denominators cleared) has constant denominator `g`
+* {forward}`Polynomial.gosperOp` applied to $`a` and $`b` is the linear operator
+  $`x \mapsto a \cdot x(X + 1) - b(X - 1) \cdot x` over a commutative ring, built from Mathlib's
+  {lean}`Polynomial.taylor 1`, and {forward}`Polynomial.gosperOp_apply` is its defining equation.
+* {forward}`Polynomial.natDegree_eq_zero_of_gosper_eq`: over a field of characteristic $`0`, if $`a`
+  and every shift $`b(X + h)`, $`h \in \mathbb{N}`, are coprime, a rational solution $`x = f / g` in
+  lowest terms (stated with denominators cleared) has constant denominator $`g`
   (Petkovšek–Wilf–Zeilberger, Theorem 5.2.1).
-* `Polynomial.natDegree_add_max_of_gosperOp_eq` and `Polynomial.natDegree_cases_of_gosperOp_eq`
-  read the degree of a nonzero solution off the leading and subleading coefficients
-  (Petkovšek–Wilf–Zeilberger, Section 5.4, Cases 1 and 2). If the leading terms of `a` and
-  `b(X - 1)` do not cancel, then `deg x + max (deg a, deg b) = deg c`. Otherwise, with
-  `λ = lc a = lc b`, `A = nextCoeff a` and `B = nextCoeff (b(X - 1))`, either
-  `deg x + deg a = deg c + 1` or `deg x · λ = B - A`.
-* `Polynomial.gosperDegreeBound a b c` is `max (deg c + 1) d₀`, where `d₀` is the least natural
-  number with `d₀ · lc a = B - A` if there is one and `0` otherwise
-  (`Polynomial.gosperDegreeBound_eq_max`, `Polynomial.gosperDegreeBound_eq_natDegree_add_one`).
-  It is always at least `deg c + 1` (`Polynomial.natDegree_add_one_le_gosperDegreeBound`).
-  Over a domain of characteristic `0` and for `a ≠ 0`, every solution has degree at most this
-  bound (`Polynomial.natDegree_le_gosperDegreeBound`), so the existence of a polynomial solution
+* {forward}`Polynomial.natDegree_add_max_of_gosperOp_eq` and
+  {forward}`Polynomial.natDegree_cases_of_gosperOp_eq` read the degree of a nonzero solution off the
+  leading and subleading coefficients (Petkovšek–Wilf–Zeilberger, Section 5.4, Cases 1 and 2). If
+  the leading terms of $`a` and $`b(X - 1)` do not cancel, then
+  $`\deg x + \max(\deg a, \deg b) = \deg c`. Otherwise, with
+  $`\lambda = \operatorname{lc}(a) = \operatorname{lc}(b)`, $`A = \operatorname{nextCoeff}(a)` and
+  $`B = \operatorname{nextCoeff}(b(X - 1))`, either $`\deg x + \deg a = \deg c + 1` or
+  $`\deg x \cdot \lambda = B - A`.
+* {forward}`Polynomial.gosperDegreeBound` applied to $`a`, $`b` and $`c` is
+  $`\max(\deg c + 1, d_0)`, where $`d_0` is the least natural number with $`d_0 \cdot lc a = B - A`
+  if there is one and $`0` otherwise ({forward}`Polynomial.gosperDegreeBound_eq_max`,
+  {forward}`Polynomial.gosperDegreeBound_eq_natDegree_add_one`). It is always at least $`\deg c + 1`
+  ({forward}`Polynomial.natDegree_add_one_le_gosperDegreeBound`). Over a domain of characteristic
+  $`0` and for $`a \ne 0`, every solution has degree at most this bound
+  ({forward}`Polynomial.natDegree_le_gosperDegreeBound`), so the existence of a polynomial solution
   is a finite linear system.
-* `Polynomial.finrank_ker_gosperOp_le_one`: for `a ≠ 0` over a field of characteristic `0`, the
-  homogeneous equation has a solution space of dimension at most `1`, since all its nonzero
-  solutions have the degree `d₀`
-  (`Polynomial.natDegree_mul_leadingCoeff_of_gosperOp_eq_zero`).
+* {forward}`Polynomial.finrank_ker_gosperOp_le_one`: for $`a \ne 0` over a field of characteristic
+  $`0`, the homogeneous equation has a solution space of dimension at most $`1`, since all its
+  nonzero solutions have the degree $`d_0`
+  ({forward}`Polynomial.natDegree_mul_leadingCoeff_of_gosperOp_eq_zero`).
 
 The decision theorem of Gosper's algorithm combines the degree bound with Gosper's theorem, which
 also needs hypergeometric terms and Gosper forms.
 
 ## References
 
-* M. Petkovšek, H. S. Wilf, D. Zeilberger, *A = B*, A K Peters, 1996: (5.2.6) and Theorem 5.2.1,
+* M. Petkovšek, H. S. Wilf, D. Zeilberger, _A = B_, A K Peters, 1996: (5.2.6) and Theorem 5.2.1,
   p. 78; Section 5.4, pp. 86–88.
 -/
 
@@ -73,8 +79,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- Gosper's operator `x ↦ a · x(X + 1) - b(X - 1) · x`, whose equation `gosperOp a b x = c` is
-Gosper's equation (Petkovšek–Wilf–Zeilberger, (5.2.6)). -/
+/-- Gosper's operator $`x \mapsto a \cdot x(X + 1) - b(X - 1) \cdot x`, whose equation
+$`\operatorname{gosperOp}(a, b)(x) = c` is Gosper's equation (Petkovšek–Wilf–Zeilberger, (5.2.6)).
+-/
 def gosperOp (a b : R[X]) : R[X] →ₗ[R] R[X] :=
   LinearMap.mulLeft R a ∘ₗ taylor 1 - LinearMap.mulLeft R (b.comp (X - 1))
 
@@ -84,21 +91,21 @@ theorem gosperOp_apply (a b x : R[X]) :
     gosperOp a b x = a * x.comp (X + 1) - b.comp (X - 1) * x := by
   simp [gosperOp, taylor_apply]
 
-/-- The shift `b(X - 1)` is the Taylor expansion of `b` at `-1`. -/
+/-- The shift $`b(X - 1)` is the Taylor expansion of {lean}`b` at $`-1`. -/
 private theorem comp_X_sub_one (b : R[X]) : b.comp (X - 1) = taylor (-1) b := by
   simp [taylor_apply, sub_eq_add_neg]
 
-/-- `gosperOp` in terms of Taylor expansions. -/
+/-- {name}`gosperOp` in terms of Taylor expansions. -/
 private theorem gosperOp_eq_taylor (a b x : R[X]) :
     gosperOp a b x = a * taylor 1 x - taylor (-1) b * x := by
   simp [comp_X_sub_one, taylor_apply]
 
 variable [NoZeroDivisors R]
 
-/-- If the leading terms of `a` and `b(X - 1)` do not cancel, that is, `deg a ≠ deg b` or
-`lc a ≠ lc b`, a nonzero solution `x` of Gosper's equation `gosperOp a b x = c` has
-`deg x + max (deg a, deg b) = deg c`, and `c ≠ 0` (Petkovšek–Wilf–Zeilberger, Section 5.4,
-Case 1). -/
+/-- If the leading terms of {lean}`a` and $`b(X - 1)` do not cancel, that is, $`\deg a \ne \deg b`
+or $`lc a \ne lc b`, a nonzero solution {lean}`x` of Gosper's equation {lean}`gosperOp a b x = c`
+has $`\deg x + \max(\deg a, \deg b) = \deg c`, and $`c \ne 0` (Petkovšek–Wilf–Zeilberger, Section
+5.4, Case 1). -/
 theorem natDegree_add_max_of_gosperOp_eq {a b c x : R[X]} (hx₀ : x ≠ 0)
     (hab : a.natDegree ≠ b.natDegree ∨ a.leadingCoeff ≠ b.leadingCoeff)
     (hx : gosperOp a b x = c) :
@@ -139,10 +146,11 @@ theorem natDegree_add_max_of_gosperOp_eq {a b c x : R[X]} (hx₀ : x ≠ 0)
   have := le_natDegree_of_ne_zero hne
   omega
 
-/-- If the leading terms of `a` and `b(X - 1)` cancel, that is, `deg a = deg b` and
-`lc a = lc b`, a nonzero solution `x` of Gosper's equation `gosperOp a b x = c` has either
-`deg x + deg a = deg c + 1` and `c ≠ 0`, or `deg x · lc a = B - A`, where `A = nextCoeff a` and
-`B = nextCoeff (b(X - 1))` (Petkovšek–Wilf–Zeilberger, Section 5.4, Case 2). -/
+/-- If the leading terms of {lean}`a` and $`b(X - 1)` cancel, that is, $`\deg a = \deg b` and
+$`\operatorname{lc}(a) = \operatorname{lc}(b)`, a nonzero solution {lean}`x` of Gosper's equation
+{lean}`gosperOp a b x = c` has either $`\deg x + \deg a = \deg c + 1` and $`c \ne 0`, or
+$`\deg x \cdot lc a = B - A`, where $`A = \operatorname{nextCoeff}(a)` and
+$`B = \operatorname{nextCoeff}(b(X - 1))` (Petkovšek–Wilf–Zeilberger, Section 5.4, Case 2). -/
 theorem natDegree_cases_of_gosperOp_eq {a b c x : R[X]} (hx₀ : x ≠ 0)
     (hdeg : a.natDegree = b.natDegree) (hlc : a.leadingCoeff = b.leadingCoeff)
     (hx : gosperOp a b x = c) :
@@ -196,8 +204,9 @@ theorem natDegree_cases_of_gosperOp_eq {a b c x : R[X]} (hx₀ : x ≠ 0)
   have := le_natDegree_of_ne_zero hne
   exact ⟨by omega, hc⟩
 
-/-- A nonzero solution `x` of the homogeneous Gosper equation `gosperOp a b x = 0` has
-`deg x · lc a = B - A`, where `A = nextCoeff a` and `B = nextCoeff (b(X - 1))`. -/
+/-- A nonzero solution {lean}`x` of the homogeneous Gosper equation {lean}`gosperOp a b x = 0` has
+$`\deg x \cdot lc a = B - A`, where $`A = \operatorname{nextCoeff}(a)` and
+$`B = \operatorname{nextCoeff}(b(X - 1))`. -/
 theorem natDegree_mul_leadingCoeff_of_gosperOp_eq_zero {a b x : R[X]} (hx₀ : x ≠ 0)
     (hx : gosperOp a b x = 0) :
     (x.natDegree : R) * a.leadingCoeff = (b.comp (X - 1)).nextCoeff - a.nextCoeff := by
@@ -213,28 +222,29 @@ section DegreeBound
 variable {R : Type*} [CommRing R]
 
 open Classical in
-/-- The degree bound `max (deg c + 1) d₀` for the solutions of Gosper's equation
-`gosperOp a b x = c`, where `d₀` is the least natural number with `d₀ · lc a = B - A`,
-`A = nextCoeff a` and `B = nextCoeff (b(X - 1))`, if there is one, and `0` otherwise. It coarsens
-the candidate degrees of Gosper's algorithm (Petkovšek–Wilf–Zeilberger, Step 3.1, p. 88). -/
+/-- The degree bound $`\max(\deg c + 1, d_0)` for the solutions of Gosper's equation
+$`\operatorname{gosperOp}(a, b)(x) = c`, where $`d_0` is the least natural number with
+$`d_0 \cdot lc a = B - A`, $`A = \operatorname{nextCoeff}(a)` and
+$`B = \operatorname{nextCoeff}(b(X - 1))`, if there is one, and $`0` otherwise. It coarsens the
+candidate degrees of Gosper's algorithm (Petkovšek–Wilf–Zeilberger, Step 3.1, p. 88). -/
 def gosperDegreeBound (a b c : R[X]) : ℕ :=
   max (c.natDegree + 1)
     (if h : ∃ d : ℕ, (d : R) * a.leadingCoeff = (b.comp (X - 1)).nextCoeff - a.nextCoeff
       then Nat.find h else 0)
 
-/-- The degree bound is at least `deg c + 1`. -/
+/-- The degree bound is at least $`\deg c + 1`. -/
 theorem natDegree_add_one_le_gosperDegreeBound (a b c : R[X]) :
     c.natDegree + 1 ≤ gosperDegreeBound a b c :=
   le_max_left _ _
 
-/-- In characteristic `0` over a domain, for `a ≠ 0` at most one natural number `d` has
-`d · lc a = r`. -/
+/-- In characteristic $`0` over a domain, for $`a \ne 0` at most one natural number $`d` has
+$`d \cdot lc a = r`. -/
 private theorem eq_of_natCast_mul_leadingCoeff_eq [NoZeroDivisors R] [CharZero R] {a : R[X]}
     (ha : a ≠ 0) {r : R} {n m : ℕ} (hn : (n : R) * a.leadingCoeff = r)
     (hm : (m : R) * a.leadingCoeff = r) : n = m := by
   exact_mod_cast mul_right_cancel₀ (leadingCoeff_ne_zero.2 ha) (hn.trans hm.symm)
 
-/-- If no natural number `d` has `d · lc a = B - A`, the degree bound is `deg c + 1`. -/
+/-- If no natural number $`d` has $`d \cdot lc a = B - A`, the degree bound is $`\deg c + 1`. -/
 theorem gosperDegreeBound_eq_natDegree_add_one {a b : R[X]}
     (h : ∀ d : ℕ, (d : R) * a.leadingCoeff ≠ (b.comp (X - 1)).nextCoeff - a.nextCoeff)
     (c : R[X]) : gosperDegreeBound a b c = c.natDegree + 1 := by
@@ -244,8 +254,8 @@ theorem gosperDegreeBound_eq_natDegree_add_one {a b : R[X]}
     exact absurd hd (h d)
   · exact max_eq_left (Nat.zero_le _)
 
-/-- In characteristic `0` over a domain, for `a ≠ 0`, the natural number `d₀` with
-`d₀ · lc a = B - A` is unique, and the degree bound is `max (deg c + 1) d₀`. -/
+/-- In characteristic $`0` over a domain, for $`a \ne 0`, the natural number $`d_0` with
+$`d_0 \cdot lc a = B - A` is unique, and the degree bound is $`\max(\deg c + 1, d_0)`. -/
 theorem gosperDegreeBound_eq_max [NoZeroDivisors R] [CharZero R] {a b : R[X]}
     (ha : a ≠ 0) {d : ℕ}
     (hd : (d : R) * a.leadingCoeff = (b.comp (X - 1)).nextCoeff - a.nextCoeff) (c : R[X]) :
@@ -258,8 +268,8 @@ theorem gosperDegreeBound_eq_max [NoZeroDivisors R] [CharZero R] {a b : R[X]}
     exact ⟨hd, fun n hn hn' ↦ by have := eq_of_natCast_mul_leadingCoeff_eq ha hn' hd; omega⟩
   · exact absurd ⟨d, hd⟩ h
 
-/-- In characteristic `0` over a domain, every solution of Gosper's equation
-`gosperOp a b x = c` with `a ≠ 0` has degree at most `gosperDegreeBound a b c`
+/-- In characteristic $`0` over a domain, every solution of Gosper's equation
+{lean}`gosperOp a b x = c` with $`a \ne 0` has degree at most {lean}`gosperDegreeBound a b c`
 (Petkovšek–Wilf–Zeilberger, Section 5.4). Deciding whether the equation has a polynomial solution
 is therefore a finite linear system. -/
 theorem natDegree_le_gosperDegreeBound [NoZeroDivisors R] [CharZero R] {a b c x : R[X]}
@@ -282,11 +292,12 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- Over a field of characteristic `0`, let `a` be coprime to every shift `b(X + h)`, `h ∈ ℕ`.
-If `x = f / g` with `f` and `g` coprime solves Gosper's equation
-`a(X) x(X + 1) - b(X - 1) x(X) = c(X)`, in the cleared form
-`a f(X + 1) g - b(X - 1) f g(X + 1) = c g g(X + 1)`, then `g` is constant: rational solutions of
-Gosper's equation are polynomials (Petkovšek–Wilf–Zeilberger, Theorem 5.2.1). -/
+/-- Over a field of characteristic $`0`, let {lean}`a` be coprime to every shift $`b(X + h)`,
+$`h \in \mathbb{N}`. If $`x = f / g` with {lean}`f` and {lean}`g` coprime solves Gosper's equation
+$`a(X) x(X + 1) - b(X - 1) x(X) = c(X)`, in the cleared form
+$`a \cdot f(X + 1) \cdot g - b(X - 1) \cdot f \cdot g(X + 1) = c \cdot g \cdot g(X + 1)`, then
+{lean}`g` is constant: rational solutions of Gosper's equation are polynomials
+(Petkovšek–Wilf–Zeilberger, Theorem 5.2.1). -/
 theorem natDegree_eq_zero_of_gosper_eq [CharZero K] {a b c f g : K[X]}
     (hab : ∀ h : ℕ, IsCoprime a (b.comp (X + C (h : K)))) (hfg : IsCoprime f g)
     (h : a * f.comp (X + 1) * g - b.comp (X - 1) * f * g.comp (X + 1) =
@@ -322,8 +333,8 @@ theorem natDegree_eq_zero_of_gosper_eq [CharZero K] {a b c f g : K[X]}
   have := aeval_ne_zero_of_isCoprime (hab N) (β - 1)
   simp [aeval_comp, ha, hb] at this
 
-/-- Over a field of characteristic `0`, for `a ≠ 0` the polynomial solutions of the homogeneous
-Gosper equation `gosperOp a b x = 0` form a space of dimension at most `1`
+/-- Over a field of characteristic $`0`, for $`a \ne 0` the polynomial solutions of the homogeneous
+Gosper equation $`\operatorname{gosperOp}(a, b)(x) = 0` form a space of dimension at most $`1`
 (Petkovšek–Wilf–Zeilberger, Section 5.4). -/
 theorem finrank_ker_gosperOp_le_one [CharZero K] {a : K[X]} (ha : a ≠ 0) (b : K[X]) :
     FiniteDimensional K (LinearMap.ker (gosperOp a b)) ∧

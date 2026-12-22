@@ -9,36 +9,39 @@ public import TauCeti.RingTheory.Polynomial.Tschirnhaus
 import Mathlib.Algebra.CubicDiscriminant
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root squaring for monic cubics
 
-If the monic cubic `X³ + a X² + b X + c` has roots `x, y, z`, then the monic cubic with roots
-`x², y², z²` is
+If the monic cubic $`X^3 + a X^2 + b X + c` has roots $`x, y, z`, then the monic cubic with roots
+$`x^2, y^2, z^2` is
 
-  `X³ + (2b - a²) X² + (b² - 2ac) X - c²`.
+  $`X^3 + (2b - a^2) X^2 + (b^2 - 2ac) X - c^2`.
 
 This is one step of the Dandelin–Graeffe root-squaring method. Iterating it once more gives the
-cubic whose roots are the fourth powers `x⁴, y⁴, z⁴`.
+cubic whose roots are the fourth powers $`x^4, y^4, z^4`.
 
-The statements are made for the Tschirnhaus transform `tschirnhausPolynomial f (X ^ n)`, the
-coefficient-side construction of the polynomial whose roots are the `n`-th powers of the roots
-of `f`. They hold over every commutative ring: no roots of `f` need to exist in the ring itself.
-The proof computes over an algebraic closure for domains and reduces the general case to the
-universal monic cubic over `ℤ[a, b, c]`.
+The statements are made for the Tschirnhaus transform
+$`\operatorname{tschirnhausPolynomial}(f, X^n)`, the coefficient-side construction of the polynomial
+whose roots are the $`n`-th powers of the roots of $`f`. They hold over every commutative ring: no
+roots of $`f` need to exist in the ring itself. The proof computes over an algebraic closure for
+domains and reduces the general case to the universal monic cubic over $`\mathbb{Z}[a, b, c]`.
 
 ## Main results
 
-* `Polynomial.prod_X_sub_C_sq_eq`: the root-squaring identity for a cubic given as a product of
-  three linear factors.
-* `Polynomial.tschirnhausPolynomial_cubic_X_sq`: the Tschirnhaus transform of a monic cubic by
-  `X²`.
-* `Polynomial.tschirnhausPolynomial_cubic_X_pow_four`: the Tschirnhaus transform of a monic cubic
-  by `X⁴`, obtained by squaring the roots twice.
+* {forward}`Polynomial.prod_X_sub_C_sq_eq`: the root-squaring identity for a cubic given as a
+  product of three linear factors.
+* {forward}`Polynomial.tschirnhausPolynomial_cubic_X_sq`: the Tschirnhaus transform of a monic cubic
+  by $`X^2`.
+* {forward}`Polynomial.tschirnhausPolynomial_cubic_X_pow_four`: the Tschirnhaus transform of a monic
+  cubic by $`X^4`, obtained by squaring the roots twice.
 
 ## References
 
-* A. S. Householder, *Dandelin, Lobačevskii, or Graeffe?*, Amer. Math. Monthly 66 (1959),
+* A. S. Householder, _Dandelin, Lobačevskii, or Graeffe?_, Amer. Math. Monthly 66 (1959),
   464–466, for the history of the root-squaring method.
 -/
 
@@ -50,8 +53,8 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- **Root squaring for a split cubic.** If `(X - x)(X - y)(X - z) = X³ + a X² + b X + c`, then
-`(X - x²)(X - y²)(X - z²) = X³ + (2b - a²) X² + (b² - 2ac) X - c²`. -/
+/-- *Root squaring for a split cubic.* If $`(X - x)(X - y)(X - z) = X^3 + a X^2 + b X + c`, then
+$`(X - x^2)(X - y^2)(X - z^2) = X^3 + (2b - a^2) X^2 + (b^2 - 2ac) X - c^2`. -/
 theorem prod_X_sub_C_sq_eq {a b c x y z : R}
     (h : (X - C x) * (X - C y) * (X - C z) = X ^ 3 + C a * X ^ 2 + C b * X + C c) :
     (X - C (x ^ 2)) * (X - C (y ^ 2)) * (X - C (z ^ 2)) =
@@ -66,8 +69,8 @@ theorem prod_X_sub_C_sq_eq {a b c x y z : R}
   simp only [Cubic.mk.injEq, true_and]
   refine ⟨?_, ?_, ?_⟩ <;> ring
 
-/-- Over a domain `R`, a monic cubic splits into three linear factors in an algebraic closure of
-the fraction field of `R`, and its Tschirnhaus transforms are computed from those roots. -/
+/-- Over a domain {lean}`R`, a monic cubic splits into three linear factors in an algebraic closure
+of the fraction field of {lean}`R`, and its Tschirnhaus transforms are computed from those roots. -/
 private theorem exists_map_tschirnhausPolynomial_cubic [IsDomain R] (a b c : R) :
     ∃ (φ : R →+* AlgebraicClosure (FractionRing R)) (x y z : AlgebraicClosure (FractionRing R)),
       Function.Injective φ ∧
@@ -93,8 +96,8 @@ private theorem exists_map_tschirnhausPolynomial_cubic [IsDomain R] (a b c : R) 
       hroots]
     simp [mul_assoc]
 
-/-- The universal monic cubic `X³ + a X² + b X + c` over `ℤ[a, b, c]` specializes to any monic
-cubic over any commutative ring. -/
+/-- The universal monic cubic $`X^3 + a X^2 + b X + c` over $`\mathbb{Z}[a, b, c]` specializes to
+any monic cubic over any commutative ring. -/
 private theorem cubic_eq_map_universal (a b c : R) :
     X ^ 3 + C a * X ^ 2 + C b * X + C c =
       (X ^ 3 + C (MvPolynomial.X 0) * X ^ 2 + C (MvPolynomial.X 1) * X +
@@ -107,9 +110,9 @@ private theorem monic_universal_cubic :
       C (MvPolynomial.X 2) : (MvPolynomial (Fin 3) ℤ)[X]).Monic := by
   monicity!
 
-/-- **Root squaring for a monic cubic.** The Tschirnhaus transform of `X³ + a X² + b X + c` by
-`X²`, whose roots are the squares of the roots of the cubic, is
-`X³ + (2b - a²) X² + (b² - 2ac) X - c²`. -/
+/-- *Root squaring for a monic cubic.* The Tschirnhaus transform of $`X^3 + a X^2 + b X + c` by
+$`X^2`, whose roots are the squares of the roots of the cubic, is
+$`X^3 + (2b - a^2) X^2 + (b^2 - 2ac) X - c^2`. -/
 theorem tschirnhausPolynomial_cubic_X_sq (a b c : R) :
     tschirnhausPolynomial (X ^ 3 + C a * X ^ 2 + C b * X + C c) (X ^ 2) =
       X ^ 3 + C (2 * b - a ^ 2) * X ^ 2 + C (b ^ 2 - 2 * a * c) * X - C (c ^ 2) := by
@@ -128,10 +131,10 @@ theorem tschirnhausPolynomial_cubic_X_sq (a b c : R) :
   rw [hdom, ← cubic_eq_map_universal] at key
   simpa using key.symm
 
-/-- **Root squaring twice for a monic cubic.** The Tschirnhaus transform of `X³ + a X² + b X + c`
-by `X⁴`, whose roots are the fourth powers of the roots of the cubic, is
-`X³ + a' X² + b' X - c⁴` with `a' = 2(b² - 2ac) - (2b - a²)²` and
-`b' = (b² - 2ac)² + 2(2b - a²)c²`. -/
+/-- *Root squaring twice for a monic cubic.* The Tschirnhaus transform of $`X^3 + a X^2 + b X + c`
+by $`X^4`, whose roots are the fourth powers of the roots of the cubic, is
+$`X^3 + a' X^2 + b' X - c^4` with $`a' = 2(b^2 - 2ac) - (2b - a^2)^2` and
+$`b' = (b^2 - 2ac)^2 + 2(2b - a^2)c^2`. -/
 theorem tschirnhausPolynomial_cubic_X_pow_four (a b c : R) :
     tschirnhausPolynomial (X ^ 3 + C a * X ^ 2 + C b * X + C c) (X ^ 4) =
       X ^ 3 + C (2 * (b ^ 2 - 2 * a * c) - (2 * b - a ^ 2) ^ 2) * X ^ 2 +

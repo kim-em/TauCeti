@@ -12,6 +12,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-! # Extending field preorderings to orderings
 
 A proper preordering on a field extends to a total ordering. The proof adjoins
@@ -24,7 +26,7 @@ extension of an already ordered field.
 This is the classical preordering extension argument; see Salma Kuhlmann,
 [Real Algebraic Geometry, Lecture 3](https://www.math.uni-konstanz.de/algebra/WS0910/Notes03.pdf),
 Lemma 2.1 and Corollaries 3.2 and 3.4. The Lean construction uses Mathlib's
-`Subsemiring.IsPreordering` and `Subsemiring.IsOrdering` interfaces.
+{name}`Subsemiring.IsPreordering` and {name}`Subsemiring.IsOrdering` interfaces.
 -/
 
 public section
@@ -69,8 +71,8 @@ theorem exists_le_isOrdering_mem (hP : P.IsPreordering) {a : K} (ha : -a ∉ P) 
   obtain ⟨Q, hQ, horder⟩ := (hP.isPreordering_adjoin ha).exists_le_isOrdering
   exact ⟨Q, (hP.le_adjoin a).trans hQ, horder, hQ (hP.self_mem_adjoin a)⟩
 
-/-- A field with a preordering `P` admits a linear order making it a strictly ordered ring
-in which every element of `P` is nonnegative. -/
+/-- A field with a preordering {lean}`P` admits a linear order making it a strictly ordered ring
+in which every element of {lean}`P` is nonnegative. -/
 theorem exists_linearOrder (hP : P.IsPreordering) :
     ∃ o : LinearOrder K, letI := o
       IsStrictOrderedRing K ∧ ∀ x ∈ P, 0 ≤ x := by

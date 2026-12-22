@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 public import Mathlib.Data.ZMod.QuotientRing
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Monic polynomials with prescribed reductions
 
@@ -17,8 +19,8 @@ lifts simultaneously to a monic integer polynomial of that degree. In particular
 prescribe reductions modulo 2, 3, and 5 independently. This is the coefficient-gluing step in
 the three-prime construction of polynomials with symmetric Galois group.
 
-The Chinese remainder equivalence is Mathlib's `ZMod.prodEquivPi`. The lifted coefficients
-are assembled by `TauCeti.Polynomial.monicOfCoeff`, which fixes the leading term to be `X ^ n`.
+The Chinese remainder equivalence is Mathlib's {name}`ZMod.prodEquivPi`. The lifted coefficients
+are assembled by {name}`TauCeti.Polynomial.monicOfCoeff`, which fixes the leading term to be $`X^n`.
 No primality or nonzero-degree hypothesis is needed.
 -/
 
@@ -29,7 +31,7 @@ open Polynomial
 namespace TauCeti
 
 /-- Monic polynomials of a common degree over pairwise coprime residue rings have a simultaneous
-monic lift to `ℤ` of the same degree. The index type may be empty, and the moduli need not
+monic lift to $`\mathbb{Z}` of the same degree. The index type may be empty, and the moduli need not
 be prime. -/
 theorem exists_monic_int_polynomial_map_zmod_eq {ι : Type*} [Finite ι]
     (m : ι → ℕ) (hcop : Pairwise fun i j ↦ (m i).Coprime (m j)) (n : ℕ)

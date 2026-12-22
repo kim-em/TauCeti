@@ -10,16 +10,18 @@ public import Mathlib.Algebra.Polynomial.Degree.Defs
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Eval.Degree
 
+set_option doc.verso true
+
 /-!
 # Evaluation at a central scalar
 
-For an `R`-algebra `S`, possibly noncommutative, the element `algebraMap R S t` is central, so
-evaluating polynomials with coefficients in `S` at it is a ring homomorphism `S[X] →+* S`. Over a
-noncommutative ring evaluation at an arbitrary point is not multiplicative, so Mathlib's
-`Polynomial.evalRingHom` is only available over commutative rings.
+For an $`R`-algebra $`S`, possibly noncommutative, the element $`\operatorname{algebraMap}(R, S, t)`
+is central, so evaluating polynomials with coefficients in $`S` at it is a ring homomorphism from
+$`S[X]` to $`S`. Over a noncommutative ring evaluation at an arbitrary point is not multiplicative,
+so Mathlib's {name}`Polynomial.evalRingHom` is only available over commutative rings.
 
-The value at `algebraMap R S t` expands as a sum of the coefficients of `p` weighted by the powers
-of `t`.
+The value at $`\operatorname{algebraMap}(R, S, t)` expands as a sum of the coefficients of $`p`
+weighted by the powers of $`t`.
 -/
 
 public section
@@ -30,7 +32,7 @@ namespace Polynomial
 
 variable {R : Type*} (S : Type*) [CommSemiring R] [Semiring S] [Algebra R S]
 
-/-- Evaluation at the central element `algebraMap R S t`, as a ring homomorphism. -/
+/-- Evaluation at the central element {lean}`algebraMap R S t`, as a ring homomorphism. -/
 def evalAlgebraMapRingHom (t : R) : S[X] →+* S :=
   eval₂RingHom' (RingHom.id S) (algebraMap R S t) fun a ↦ Algebra.commute_algebraMap_right t a
 
@@ -40,13 +42,13 @@ theorem evalAlgebraMapRingHom_apply (t : R) (p : S[X]) :
   eval₂_id
 
 variable {S} in
-/-- Evaluation at `algebraMap R S t` sends the monomial `a X ^ n` to `t ^ n • a`. -/
+/-- Evaluation at {lean}`algebraMap R S t` sends the monomial $`a X^n` to $`t^n \cdot a`. -/
 theorem evalAlgebraMapRingHom_monomial (t : R) (n : ℕ) (a : S) :
     evalAlgebraMapRingHom S t (monomial n a) = t ^ n • a := by
   rw [evalAlgebraMapRingHom_apply, eval_monomial, ← map_pow, ← Algebra.commutes, ← Algebra.smul_def]
 
-/-- Evaluating a polynomial at the image of a scalar `t` combines its coefficients with the powers
-of `t`. -/
+/-- Evaluating a polynomial at the image of a scalar {lean}`t` combines its coefficients with the
+powers of {lean}`t`. -/
 theorem eval_algebraMap_eq_sum_range (p : S[X]) (t : R) :
     p.eval (algebraMap R S t) = ∑ i ∈ Finset.range (p.natDegree + 1), t ^ i • p.coeff i := by
   rw [eval_eq_sum_range]

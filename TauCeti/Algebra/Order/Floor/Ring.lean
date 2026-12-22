@@ -61,9 +61,9 @@ $`2 \cdot \lceil R / \delta\rceil_+ + 1` by {name}`Int.card_Icc_neg_natCast_natC
 * {forward}`TauCeti.exists_eq_natCast_add_of_mem_Ico`: a point of $`[0, n)` is an index in
   {forward_lean}`Fin n` plus a remainder in $`[0, 1)`.
 * {forward}`TauCeti.exists_fin_mem_Ioo_of_mem_Ico`: a point of $`[0, n)` that is not a natural
-  number lies strictly between $`j` and $`j + 1` for an index {lean}`∀ (n : ℕ) (j : Fin n), True`.
+  number lies strictly between $`j` and $`j + 1` for an index $`j : \operatorname{Fin}(n)`.
 * {forward}`Function.Periodic.apply_fract`: a $`1`-periodic function takes the same value at $`t`
-  and at its fractional part $`\operatorname{fract}(t)`.
+  and at its fractional part {name}`Int.fract` $`t`.
 * {forward}`TauCeti.apply_eq_apply_zero_of_forall_mem_Icc_intCast_sub_one`: a function constant on
   every interval $`[i - 1, i]` with $`i : \mathbb{Z}` is constant.
 * {forward}`Int.fract_sub_eq_sub_iff`, {forward}`Int.fract_sub_eq_sub_add_one_iff`: the fractional
@@ -81,8 +81,8 @@ $`2 \cdot \lceil R / \delta\rceil_+ + 1` by {name}`Int.card_Icc_neg_natCast_natC
   $`(n : R) < a \leftrightarrow (n : R) \le \lceil a\rceil_+ - 1` for natural $`n`.
 * {forward}`Nat.filter_Ioc_floor_cast_lt`: the $`n \in (0, \lfloor x\rfloor_+]` with $`n < x` are
   those of $`(0, \lceil x\rceil_+ - 1]`.
-* {forward}`TauCeti.abs_card_Ico_ceil_sub_le`:
-  $`\left|\#[a, \lceil y\rceil) - \max(y - a, 0)\right| \le 1` for an integer $`a`.
+* {forward}`TauCeti.abs_card_Ico_ceil_sub_le`: $`|\#[a, \lceil y\rceil) - \max(y - a, 0)| \le 1` for
+  an integer $`a`.
 * {forward}`TauCeti.card_Icc_ceil_floor_le`: $`\#[\lceil a\rceil, \lfloor b\rfloor] \le b - a + 1`
   for $`a \le b + 1`.
 * {forward}`TauCeti.finite_setOf_mem_Icc_natCast_mul_eq_intCast`: for $`N \ne 0`, the points $`q` of
@@ -100,8 +100,8 @@ $`2 \cdot \lceil R / \delta\rceil_+ + 1` by {name}`Int.card_Icc_neg_natCast_natC
 * {forward}`TauCeti.mem_Icc_ceil_floor_of_mem_Icc`: if $`x \in [\delta m, \delta (m + 1)]` and
   $`|x| \le R`, then $`m \in [\lceil-R / \delta\rceil - 1, \lfloor R / \delta\rfloor]`.
 * {forward}`TauCeti.exists_finset_forall_exists_le_lt_add`: at most
-  $`(2 \lceil R / \delta\rceil_+ + 1)^{|\kappa|}` families suffice to round up every family on
-  $`\kappa` with entries in $`[-R, R]`, by less than $`\delta` per entry.
+  $`(2 \lceil R / \delta\rceil_+ + 1)^{|\kappa|}` families suffice to round up every
+  family on $`\kappa` with entries in $`[-R, R]`, by less than $`\delta` per entry.
 * {forward}`TauCeti.floor_div_eq_of_forall_intCast_mul_notMem_uIcc`: if no multiple of $`\delta > 0`
   lies between $`a` and $`b`, then $`\lfloor a / \delta\rfloor = \lfloor b / \delta\rfloor`.
 * {forward}`TauCeti.encard_setOf_intCast_mul_mem_Ioo_le`: an open interval of length $`L` contains
@@ -161,7 +161,7 @@ theorem exists_eq_natCast_add_of_mem_Ico {R : Type*} [Ring R] [LinearOrder R]
       (sub_lt_iff_lt_add).2 (by simpa only [add_comm] using Nat.lt_floor_add_one t)⟩, by simp⟩
 
 /-- A point of $`[0, n)` that is not a natural number lies strictly between $`j` and $`j + 1` for an
-index {lean}`∀ (n : ℕ) (j : Fin n), True`. -/
+index $`j : \operatorname{Fin}(n)`. -/
 theorem exists_fin_mem_Ioo_of_mem_Ico {R : Type*} [Semiring R] [LinearOrder R] [FloorSemiring R]
     {n : ℕ} {t : R} (ht : t ∈ Set.Ico (0 : R) n) (ht' : ∀ m : ℕ, (m : R) ≠ t) :
     ∃ j : Fin n, t ∈ Set.Ioo ((j : ℕ) : R) (j + 1) :=

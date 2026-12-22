@@ -12,41 +12,52 @@ import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import TauCeti.Algebra.Polynomial.Semiconj
 import TauCeti.LinearAlgebra.PolynomialFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar action from polynomial annihilators along powers of a semiconjugate element
 
-Let `A` be a torsion-free algebra over an integral domain `R`, and let `F, T, S : A` satisfy
-`Commute F S` and `S * T = ζ • S` for some nonzero `ζ : R`. If a polynomial `q : R[X]` with
-`q.coeff 0 ≠ 0` has the property that `q * (X - C (α * ζ ^ b))` annihilates `F * T ^ b` for
-`0 ≤ b ≤ q.natDegree`, and the powers `ζ ^ b` (`0 ≤ b ≤ q.natDegree`) are pairwise distinct, then
-`F * S = α • S` (`TauCeti.mul_eq_smul_of_aeval_mul_pow_eq_zero`).
+Let $`A` be a torsion-free algebra over an integral domain $`R`, and let $`F, T, S : A` satisfy
+$`F S = S F` and $`S \cdot T = \zeta \cdot S` for some nonzero $`\zeta : R`. If a polynomial
+$`q : R[X]` with $`\operatorname{coeff}(q, 0) \ne 0` has the property that
+$`q \cdot (X - C(\alpha \cdot \zeta^b))` annihilates $`F \cdot T^b` for
+$`0 \le b \le \operatorname{natDegree}(q)`, and the powers $`\zeta^b`
+($`0 \le b \le \operatorname{natDegree}(q)`) are pairwise distinct, then
+$`F \cdot S = \alpha \cdot S` ({forward}`TauCeti.mul_eq_smul_of_aeval_mul_pow_eq_zero`).
 
-The proof moves `S` across the polynomial evaluation via `SemiconjBy.smeval_right`, cancels the
-nonzero factor `ζ ^ b`, and extracts the constant term using Cramer's rule for the Vandermonde
-matrix (`TauCeti.det_vandermonde_smul_eq_sum_adjugate_smul`).
+The proof moves $`S` across the polynomial evaluation via {name}`SemiconjBy.smeval_right`, cancels
+the nonzero factor $`\zeta^b`, and extracts the constant term using Cramer's rule for the
+Vandermonde matrix ({name}`TauCeti.det_vandermonde_smul_eq_sum_adjugate_smul`).
 
-Specializing to `S = T - 1` (so `(T - 1) * T = d 0 • (T - 1)`) and to a product of linear factors
-`∏ i : Fin N, (X - C (α i * d i ^ b))` with `d i = 1` and `α i ≠ 0` for `i ≠ 0` yields
-`F * (T - 1) = α 0 • (T - 1)` (`TauCeti.mul_sub_one_eq_smul_sub_one_of_aeval_prod_eq_zero`).
+Specializing to $`S = T - 1` (so $`(T - 1) \cdot T = d(0) \cdot (T - 1)`) and to a product of linear
+factors $`\prod_{i : \operatorname{Fin} N} (X - C(\alpha(i) \cdot d(i)^b))` with $`d(i) = 1` and
+$`\alpha i \ne 0` for $`i \ne 0` yields $`F \cdot (T - 1) = \alpha(0) \cdot (T - 1)`
+({forward}`TauCeti.mul_sub_one_eq_smul_sub_one_of_aeval_prod_eq_zero`).
 
 ## Main results
 
-* `TauCeti.mul_eq_smul_of_aeval_mul_pow_eq_zero`: if `Commute F S`, `S * T = ζ • S`,
-  `q.coeff 0 ≠ 0`, `ζ ≠ 0`, the powers `ζ ^ b` are distinct for `b ≤ q.natDegree`, and
-  `q * (X - C (α * ζ ^ b))` kills `F * T ^ b` for each such `b`, then `F * S = α • S`.
-* `TauCeti.mul_sub_one_eq_smul_sub_one_of_aeval_prod_eq_zero`: specialization to `S = T - 1` and
-  linear-factor products `∏ i, (X - C (α i * d i ^ b))`.
+* {forward}`TauCeti.mul_eq_smul_of_aeval_mul_pow_eq_zero`: if $`F S = S F`,
+  $`S \cdot T = \zeta \cdot S`, $`\operatorname{coeff}(q, 0) \ne 0`, $`\zeta \ne 0`, the powers
+  $`\zeta^b` are distinct for $`b \le \operatorname{natDegree}(q)`, and
+  $`q \cdot (X - C(\alpha \cdot \zeta^b))` kills $`F \cdot T^b` for each such $`b`, then
+  $`F \cdot S = \alpha \cdot S`.
+* {forward}`TauCeti.mul_sub_one_eq_smul_sub_one_of_aeval_prod_eq_zero`: specialization to
+  $`S = T - 1` and linear-factor products $`\prod_i (X - C(\alpha(i) \cdot d(i)^b))`.
 
 ## Provenance
 
-Adapted from `New.Patching.mul_sub_one_eq_smul_sub_one` in
-`src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from matrices over a field to any torsion-free algebra over an integral domain,
-replacing the product of linear factors with an arbitrary polynomial with nonzero constant term
-and dropping the unused assumption `α 0 ≠ 0`.
+Adapted from the source's auxiliary lemma in
+[src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) (commit
+[647eeedb4f0aad9f7b0068b7d46818b5e505f4fe][grh-lean-commit], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized
+from matrices over a field to any torsion-free algebra over an integral domain, replacing the
+product of linear factors with an arbitrary polynomial with nonzero constant term and dropping the
+unused assumption $`\alpha 0 \ne 0`.
+
+[grh-lean-commit]: https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe
 -/
 
 public section
@@ -55,10 +66,11 @@ open Polynomial
 
 namespace TauCeti
 
-/-- Let `A` be a torsion-free algebra over an integral domain `R`. Suppose `F, T, S : A` satisfy
-`Commute F S` and `S * T = ζ • S` with `ζ ≠ 0`, and `q : R[X]` satisfies `q.coeff 0 ≠ 0`. If the
-powers `ζ ^ b` for `b : Fin (q.natDegree + 1)` are pairwise distinct and
-`q * (X - C (α * ζ ^ b))` annihilates `F * T ^ b` for each such `b`, then `F * S = α • S`. -/
+/-- Let {lean}`A` be a torsion-free algebra over an integral domain {lean}`R`. Suppose
+$`F, T, S : A` satisfy {lean}`Commute F S` and $`S \cdot T = \zeta \cdot S` with $`\zeta \ne 0`, and
+$`q : R[X]` satisfies {lean}`q.coeff 0 ≠ 0`. If the powers $`\zeta^b` for $`b` in
+{lean}`Fin (q.natDegree + 1)` are pairwise distinct and $`q \cdot (X - C(\alpha \cdot \zeta^b))`
+annihilates $`F \cdot T^b` for each such $`b`, then $`F \cdot S = \alpha \cdot S`. -/
 theorem mul_eq_smul_of_aeval_mul_pow_eq_zero {R A : Type*} [CommRing R] [IsDomain R]
     [Ring A] [Algebra R A] [Module.IsTorsionFree R A] {F T S : A} {ζ α : R} {q : R[X]}
     (hFS : Commute F S) (hST : S * T = ζ • S) (hq : q.coeff 0 ≠ 0) (hζ_ne : ζ ≠ 0)
@@ -100,11 +112,12 @@ theorem mul_eq_smul_of_aeval_mul_pow_eq_zero {R A : Type*} [CommRing R] [IsDomai
     exact (smul_eq_zero_iff_right hq).mp h0
   simpa [sub_mul, smul_mul_assoc, one_mul, sub_eq_zero] using h_sub
 
-/-- Let `A` be a torsion-free algebra over an integral domain `R`, and let `F, T : A` commute
-with `(T - 1) * T = d 0 • (T - 1)`, where `d : Fin N → R` satisfies `d i = 1` for `i ≠ 0`,
-`d 0 ≠ 0`, and the powers `d 0 ^ b` (`b : Fin N`) are pairwise distinct. If `α : Fin N → R`
-satisfies `α i ≠ 0` for `i ≠ 0` and `∏ i, (X - C (α i * d i ^ b))` annihilates `F * T ^ b` for
-every `b : Fin N`, then `F * (T - 1) = α 0 • (T - 1)`. -/
+/-- Let {lean}`A` be a torsion-free algebra over an integral domain {lean}`R`, and let $`F, T : A`
+commute with {lean}`(T - 1) * T = d 0 • (T - 1)`, where {lean}`d : Fin N → R` satisfies $`d(i) = 1`
+for $`i \ne 0`, {lean}`d 0 ≠ 0`, and the powers $`d 0^b` ($`b` in {lean}`Fin N`) are pairwise
+distinct. If {lean}`α : Fin N → R` satisfies $`\alpha i \ne 0` for $`i \ne 0` and
+$`\prod_i (X - C(\alpha(i) \cdot d(i)^b))` annihilates $`F \cdot T^b` for every $`b` in
+{lean}`Fin N`, then {lean}`F * (T - 1) = α 0 • (T - 1)`. -/
 theorem mul_sub_one_eq_smul_sub_one_of_aeval_prod_eq_zero {R A : Type*} {N : ℕ}
     [CommRing R] [IsDomain R] [Ring A] [Algebra R A] [Module.IsTorsionFree R A] [NeZero N]
     {F T : A} {α d : Fin N → R} (hd : ∀ i : Fin N, i ≠ 0 → d i = 1) (hd_ne : d 0 ≠ 0)

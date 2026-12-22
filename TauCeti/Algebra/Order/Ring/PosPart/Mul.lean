@@ -11,27 +11,30 @@ public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Order.Defs.LinearOrder
 import Mathlib.Algebra.Order.GroupWithZero.Basic
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive-part product identities
 
 For a lattice-ordered additive group with ring multiplication,
-`b⁺ * c + (-b) * (c ⊓ 0) = b⁺ * c⁺ - b⁻ * c⁻`.
+$`b^+ \cdot c + (-b) \cdot (c \sqcap 0) = b^+ \cdot c^+ - b^- \cdot c^-`.
 Multiplication need not be commutative or compatible with the order. In the integer case this
 rewrites tropical coefficient mutation contributions as exchange-matrix corrections.
 
 In a linearly ordered non-unital non-associative ring with left monotone multiplication
-(`PosMulMono R`), multiplying on the left by a nonnegative element `0 ≤ a` commutes with taking
-positive and negative parts (`TauCeti.posPart_mul_of_nonneg_left` and
-`TauCeti.negPart_mul_of_nonneg_left`).
+({name}`PosMulMono` for $`R`), multiplying on the left by a nonnegative element $`0 \le a` commutes
+with taking positive and negative parts ({forward}`TauCeti.posPart_mul_of_nonneg_left` and
+{forward}`TauCeti.negPart_mul_of_nonneg_left`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Rewrites `b⁺ * c + (-b) * (c ⊓ 0)` as `b⁺ * c⁺ - b⁻ * c⁻` in terms of positive and
-negative parts. Here `c ⊓ 0` is the infimum with zero, namely `-c⁻`. -/
+/-- Rewrites $`b^+ \cdot c + (-b) \cdot (c \sqcap 0)` as $`b^+ \cdot c^+ - b^- \cdot c^-` in terms
+of positive and negative parts. Here $`c \sqcap 0` is the infimum with zero, namely $`-c^-`. -/
 theorem posPart_mul_add_neg_mul_inf_zero {R : Type*} [Ring R] [Lattice R]
     [AddLeftMono R] (b c : R) :
     b⁺ * c + (-b) * (c ⊓ 0) = b⁺ * c⁺ - b⁻ * c⁻ := by

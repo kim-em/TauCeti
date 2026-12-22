@@ -11,58 +11,68 @@ public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Data.Finsupp.Lex
 public import TauCeti.Algebra.Order.Ring.Synonym
 public import TauCeti.Algebra.Polynomial.Coeff.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The colexicographic order on polynomials
 
-For a semiring `R` with a partial order, two polynomials in `R[X]` are compared at the largest
+For a semiring $`R` with a partial order, two polynomials in $`R[X]` are compared at the largest
 degree at which their coefficients differ. This is the colexicographic order of their coefficient
-sequences, put on the type synonym `Colex R[X]`; it is linear when the order on `R` is. For
-`R = ℤ` it is the order on `ℤ[t]` with `t` infinitely large: `ℤ[t]` is the direct sum of the cyclic
-groups `ℤ tⁿ`, ordered by its right lexicographic order, so a polynomial is positive exactly when
-its leading coefficient is.
+sequences, put on the type synonym $`\operatorname{Colex}(R[X])`; it is linear when the order on
+$`R` is. For $`R = \mathbb{Z}` it is the order on $`\mathbb{Z}[t]` with $`t` infinitely large:
+$`\mathbb{Z}[t]` is the direct sum of the cyclic groups $`\mathbb{Z} t^n`, ordered by its right
+lexicographic order, so a polynomial is positive exactly when its leading coefficient is.
 
-This makes `Colex ℤ[X]` a discretely ordered abelian group with least positive element `1`, in
-which `t` exceeds every integer; it is not Archimedean. It is moreover an ordered ring.
+This makes $`\operatorname{Colex}(\mathbb{Z}[X])` a discretely ordered abelian group with least
+positive element $`1`, in which $`t` exceeds every integer; it is not Archimedean. It is moreover an
+ordered ring.
 
 ## Main declarations
 
-* `Polynomial.Colex.partialOrder`, `Polynomial.Colex.linearOrder`: the colexicographic order on
-  `Colex R[X]`.
-* `Polynomial.Colex.lt_iff`, `Polynomial.Colex.le_iff`: `x < y` exactly when `x` and `y` agree
-  above some degree `i` and the coefficient of `x` at `i` is smaller.
-* `Polynomial.Colex.pos_iff`, `Polynomial.Colex.nonneg_iff`, `Polynomial.Colex.neg_iff`,
-  `Polynomial.Colex.nonpos_iff`: a polynomial has the sign of its leading coefficient.
-* `Polynomial.Colex.lt_iff_of_degree_lt`, `Polynomial.Colex.lt_iff_of_degree_gt`,
-  `Polynomial.Colex.le_iff_of_degree_lt`, `Polynomial.Colex.le_iff_of_degree_gt`: between
-  polynomials of different degrees, the sign of the leading coefficient of the one of larger degree
-  decides the comparison.
-* `Polynomial.Colex.isOrderedCancelAddMonoid`: when `R` is an ordered cancellative additive
-  monoid, the order is compatible with addition.
-* `Polynomial.Colex.succAddOrder`, `Polynomial.Colex.predSubOrder`: if addition in `R` is
-  left-cancellative and `succ a = a + 1` in `R`, then `succ p = p + 1` in `Colex R[X]`; if `R` is a
-  ring and `pred a = a - 1` in `R`, then `pred p = p - 1` in `Colex R[X]`. In particular `1` is the
-  least positive element of `Colex ℤ[X]`.
-* `Polynomial.Colex.toColex_C_lt_toColex_X`: the variable is larger than every constant.
-* `Polynomial.Colex.not_archimedean`: the order is not Archimedean.
-* `Polynomial.Colex.posMulStrictMono`, `Polynomial.Colex.mulPosStrictMono`: multiplication by a
-  positive polynomial is strictly monotone when multiplication by a positive element of `R` is.
-* `Polynomial.Colex.isOrderedRing`, `Polynomial.Colex.isStrictOrderedRing`: the order is
-  compatible with multiplication.
-* `Polynomial.leadingCoeff_add_pos`, `Polynomial.leadingCoeff_sum_pos`: positive leading
-  coefficients do not cancel in sums, since they are the positive elements of `Colex R[X]`.
+* {forward}`Polynomial.Colex.partialOrder`, {forward}`Polynomial.Colex.linearOrder`: the
+  colexicographic order on $`\operatorname{Colex}(R[X])`.
+* {forward}`Polynomial.Colex.lt_iff`, {forward}`Polynomial.Colex.le_iff`: $`x < y` exactly when $`x`
+  and $`y` agree above some degree $`i` and the coefficient of $`x` at $`i` is smaller.
+* {forward}`Polynomial.Colex.pos_iff`, {forward}`Polynomial.Colex.nonneg_iff`,
+  {forward}`Polynomial.Colex.neg_iff`, {forward}`Polynomial.Colex.nonpos_iff`: a polynomial has the
+  sign of its leading coefficient.
+* {forward}`Polynomial.Colex.lt_iff_of_degree_lt`, {forward}`Polynomial.Colex.lt_iff_of_degree_gt`,
+  {forward}`Polynomial.Colex.le_iff_of_degree_lt`, {forward}`Polynomial.Colex.le_iff_of_degree_gt`:
+  between polynomials of different degrees, the sign of the leading coefficient of the one of larger
+  degree decides the comparison.
+* {forward}`Polynomial.Colex.isOrderedCancelAddMonoid`: when $`R` is an ordered cancellative
+  additive monoid, the order is compatible with addition.
+* {forward}`Polynomial.Colex.succAddOrder`, {forward}`Polynomial.Colex.predSubOrder`: if addition in
+  $`R` is left-cancellative and $`\operatorname{succ}(a) = a + 1` in $`R`, then
+  $`\operatorname{succ}(p) = p + 1` in $`\operatorname{Colex}(R[X])`; if $`R` is a ring and
+  $`\operatorname{pred}(a) = a - 1` in $`R`, then $`\operatorname{pred}(p) = p - 1` in
+  $`\operatorname{Colex}(R[X])`. In particular $`1` is the least positive element of
+  $`\operatorname{Colex}(\mathbb{Z}[X])`.
+* {forward}`Polynomial.Colex.toColex_C_lt_toColex_X`: the variable is larger than every constant.
+* {forward}`Polynomial.Colex.not_archimedean`: the order is not Archimedean.
+* {forward}`Polynomial.Colex.posMulStrictMono`, {forward}`Polynomial.Colex.mulPosStrictMono`:
+  multiplication by a positive polynomial is strictly monotone when multiplication by a positive
+  element of $`R` is.
+* {forward}`Polynomial.Colex.isOrderedRing`, {forward}`Polynomial.Colex.isStrictOrderedRing`: the
+  order is compatible with multiplication.
+* {forward}`Polynomial.leadingCoeff_add_pos`, {forward}`Polynomial.leadingCoeff_sum_pos`: positive
+  leading coefficients do not cancel in sums, since they are the positive elements of
+  $`\operatorname{Colex}(R[X])`.
 
 ## Implementation notes
 
-The order is pulled back from Mathlib's colexicographic order on `ℕ →₀ R` along the coefficient
-map. Mathlib's lexicographic order on Hahn series `Lex R⟦Γ⟧` with `Γ = ℕᵒᵈ` describes an
-isomorphic ordered ring on a different carrier; using `R[X]` itself keeps one type for `ℤ[t]` as
-a ring of exponents and as an ordered group.
+The order is pulled back from Mathlib's colexicographic order on finitely supported functions
+$`\mathbb{N} \to R` along the coefficient map. Mathlib's lexicographic order on Hahn series
+$`\operatorname{Lex}(R⟦\Gamma⟧)` with $`\Gamma = \mathbb{N}^{od}` describes an isomorphic ordered
+ring on a different carrier; using $`R[X]` itself keeps one type for $`\mathbb{Z}[t]` as a ring of
+exponents and as an ordered group.
 
 ## References
 
 * A. Myasnikov, V. Remeslennikov, D. Serbin, *Regular free length functions on Lyndon's free
-  `ℤ[t]`-group `F^{ℤ[t]}`*, Contemp. Math. 378 (2005), 37–77, §2.3.
+  $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, Contemp. Math. 378 (2005), 37–77, §2.3.
 -/
 
 public section
@@ -81,9 +91,9 @@ section PartialOrder
 
 variable [PartialOrder R]
 
-/-- The colexicographic order on `R[X]`: two polynomials are compared at the largest degree at
+/-- The colexicographic order on $`R[X]`: two polynomials are compared at the largest degree at
 which their coefficients differ. It is pulled back from the colexicographic order on the
-coefficient sequences `ℕ →₀ R`. -/
+coefficient sequences {lean}`ℕ →₀ R`. -/
 instance partialOrder : PartialOrder (Colex R[X]) :=
   PartialOrder.lift (fun p ↦ toColex (ofColex p).coeff)
     (toColex.injective.comp (AddMonoidAlgebra.coeff_injective.comp ofColex.injective))
@@ -95,8 +105,8 @@ theorem lt_iff {x y : Colex R[X]} :
   -- The order is defined as the colexicographic order of the coefficient sequences.
   Finsupp.Colex.lt_iff
 
-/-- `x ≤ y` exactly when `x = y` or they compare as their coefficients at the largest degree where
-they differ. -/
+/-- $`x \le y` exactly when $`x = y` or they compare as their coefficients at the largest degree
+where they differ. -/
 theorem le_iff {x y : Colex R[X]} :
     x ≤ y ↔ x = y ∨ ∃ i, (∀ j, i < j → (ofColex x).coeff j = (ofColex y).coeff j) ∧
       (ofColex x).coeff i < (ofColex y).coeff i := by
@@ -107,34 +117,34 @@ theorem toColex_lt_toColex {p q : R[X]} :
     toColex p < toColex q ↔ ∃ i, (∀ j, i < j → p.coeff j = q.coeff j) ∧ p.coeff i < q.coeff i := by
   simp only [lt_iff, ofColex_toColex]
 
-/-- `toColex p ≤ toColex q` exactly when `p = q` or they compare as their coefficients at the
+/-- {lean}`toColex p ≤ toColex q` exactly when $`p = q` or they compare as their coefficients at the
 largest degree where they differ. -/
 theorem toColex_le_toColex {p q : R[X]} :
     toColex p ≤ toColex q ↔
       p = q ∨ ∃ i, (∀ j, i < j → p.coeff j = q.coeff j) ∧ p.coeff i < q.coeff i := by
   simp only [le_iff, ofColex_toColex, toColex_inj]
 
-/-- If `x` has smaller degree than `y`, then `x < y` exactly when the leading coefficient of `y`
-is positive. -/
+/-- If {lean}`x` has smaller degree than {lean}`y`, then $`x < y` exactly when the leading
+coefficient of {lean}`y` is positive. -/
 theorem lt_iff_of_degree_lt {x y : Colex R[X]} (h : (ofColex x).degree < (ofColex y).degree) :
     x < y ↔ 0 < (ofColex y).leadingCoeff :=
   lt_iff.trans (exists_coeff_iff_of_degree_lt (fun a ↦ lt_irrefl a) h)
 
-/-- If `x` has larger degree than `y`, then `x < y` exactly when the leading coefficient of `x`
-is negative. -/
+/-- If {lean}`x` has larger degree than {lean}`y`, then $`x < y` exactly when the leading
+coefficient of {lean}`x` is negative. -/
 theorem lt_iff_of_degree_gt {x y : Colex R[X]} (h : (ofColex y).degree < (ofColex x).degree) :
     x < y ↔ (ofColex x).leadingCoeff < 0 :=
   lt_iff.trans <| (exists_congr fun _ ↦ and_congr_left' (forall₂_congr fun _ _ ↦ eq_comm)).trans
     (exists_coeff_iff_of_degree_lt (r := fun a b ↦ b < a) (fun a ↦ lt_irrefl a) h)
 
-/-- If `x` has smaller degree than `y`, then `x ≤ y` exactly when the leading coefficient of `y`
-is positive. -/
+/-- If {lean}`x` has smaller degree than {lean}`y`, then $`x \le y` exactly when the leading
+coefficient of {lean}`y` is positive. -/
 theorem le_iff_of_degree_lt {x y : Colex R[X]} (h : (ofColex x).degree < (ofColex y).degree) :
     x ≤ y ↔ 0 < (ofColex y).leadingCoeff := by
   rw [le_iff_eq_or_lt, lt_iff_of_degree_lt h, or_iff_right (by rintro rfl; exact h.false)]
 
-/-- If `x` has larger degree than `y`, then `x ≤ y` exactly when the leading coefficient of `x`
-is negative. -/
+/-- If {lean}`x` has larger degree than {lean}`y`, then $`x \le y` exactly when the leading
+coefficient of {lean}`x` is negative. -/
 theorem le_iff_of_degree_gt {x y : Colex R[X]} (h : (ofColex y).degree < (ofColex x).degree) :
     x ≤ y ↔ (ofColex x).leadingCoeff < 0 := by
   rw [le_iff_eq_or_lt, lt_iff_of_degree_gt h, or_iff_right (by rintro rfl; exact h.false)]
@@ -163,19 +173,19 @@ theorem nonneg_iff {x : Colex R[X]} : 0 ≤ x ↔ 0 ≤ (ofColex x).leadingCoeff
 theorem nonpos_iff {x : Colex R[X]} : x ≤ 0 ↔ (ofColex x).leadingCoeff ≤ 0 := by
   simp [le_iff_lt_or_eq]
 
-/-- The constant polynomials are ordered as `R`. -/
+/-- The constant polynomials are ordered as {lean}`R`. -/
 @[simp, grind =]
 theorem toColex_C_lt_toColex_C {a b : R} : toColex (C a) < toColex (C b) ↔ a < b := by
   rw [toColex_lt_toColex]
   refine ⟨?_, fun h ↦ ⟨0, fun j hj ↦ by simp [coeff_C, hj.ne'], by simpa using h⟩⟩
   rintro ⟨_ | i, -, h⟩ <;> simp_all
 
-/-- The constant polynomials are ordered as `R`. -/
+/-- The constant polynomials are ordered as {lean}`R`. -/
 @[simp, grind =]
 theorem toColex_C_le_toColex_C {a b : R} : toColex (C a) ≤ toColex (C b) ↔ a ≤ b := by
   simp [le_iff_eq_or_lt]
 
-/-- When `0 < 1` in `R`, the variable is larger than every constant polynomial. -/
+/-- When $`0 < 1` in {lean}`R`, the variable is larger than every constant polynomial. -/
 @[simp]
 theorem toColex_C_lt_toColex_X [ZeroLEOneClass R] [Nontrivial R] (a : R) :
     toColex (C a) < toColex (X : R[X]) :=
@@ -184,14 +194,14 @@ theorem toColex_C_lt_toColex_X [ZeroLEOneClass R] [Nontrivial R] (a : R) :
 
 grind_pattern toColex_C_lt_toColex_X => toColex (C a), toColex (X : R[X])
 
-/-- When `0 < 1` in `R`, the variable is larger than `1`. -/
+/-- When $`0 < 1` in {lean}`R`, the variable is larger than $`1`. -/
 @[simp]
 theorem one_lt_toColex_X [ZeroLEOneClass R] [Nontrivial R] : (1 : Colex R[X]) < toColex X := by
   simpa using toColex_C_lt_toColex_X (1 : R)
 
 grind_pattern one_lt_toColex_X => toColex (X : R[X])
 
-/-- When `0 < 1` in `R`, the variable is larger than every natural number. -/
+/-- When $`0 < 1` in {lean}`R`, the variable is larger than every natural number. -/
 @[simp]
 theorem natCast_lt_toColex_X [ZeroLEOneClass R] [Nontrivial R] (n : ℕ) :
     (n : Colex R[X]) < toColex X := by
@@ -199,7 +209,7 @@ theorem natCast_lt_toColex_X [ZeroLEOneClass R] [Nontrivial R] (n : ℕ) :
 
 grind_pattern natCast_lt_toColex_X => (n : Colex R[X]), toColex (X : R[X])
 
-/-- When `0 < 1` in `R`, the variable is larger than every numeral. -/
+/-- When $`0 < 1` in {lean}`R`, the variable is larger than every numeral. -/
 @[simp]
 theorem ofNat_lt_toColex_X [ZeroLEOneClass R] [Nontrivial R] (n : ℕ) [n.AtLeastTwo] :
     (ofNat(n) : Colex R[X]) < toColex X := by
@@ -209,12 +219,12 @@ theorem ofNat_lt_toColex_X [ZeroLEOneClass R] [Nontrivial R] (n : ℕ) [n.AtLeas
 grind_pattern ofNat_lt_toColex_X => (OfNat.ofNat n : Colex R[X]) < toColex (X : R[X])
 grind_pattern ofNat_lt_toColex_X => (OfNat.ofNat n : Colex R[X]) ≤ toColex (X : R[X])
 
-/-- When `0 ≤ 1` in `R`, also `0 ≤ 1` in `Colex R[X]`. -/
+/-- When $`0 \le 1` in {lean}`R`, also $`0 \le 1` in {lean}`Colex R[X]`. -/
 instance zeroLEOneClass [ZeroLEOneClass R] : ZeroLEOneClass (Colex R[X]) where
   zero_le_one := nonneg_iff.2 (by simp)
 
-/-- When `R` is an ordered cancellative additive monoid, the colexicographic order on `R[X]` is
-compatible with addition. -/
+/-- When {lean}`R` is an ordered cancellative additive monoid, the colexicographic order on $`R[X]`
+is compatible with addition. -/
 instance isOrderedCancelAddMonoid [IsOrderedCancelAddMonoid R] :
     IsOrderedCancelAddMonoid (Colex R[X]) :=
   -- The order on `Colex R[X]` is defined by pulling back along the coefficient map.
@@ -229,9 +239,9 @@ theorem le_of_coeff_zero_le {x y : Colex R[X]}
   · exact (lt_iff.2 ⟨0, h, h0⟩).le
   · exact (ofColex.injective (by ext j; rcases j with _ | j <;> grind)).le
 
-/-- Let `x < y`, and let `x'` and `y'` agree with `x` and `y` in every positive degree. Then
-`x' ≤ y'` provided the constant terms of `x'` and `y'` compare whenever those of `x` and `y`
-decide `x < y`. -/
+/-- Let $`x < y`, and let {lean}`x'` and {lean}`y'` agree with {lean}`x` and {lean}`y` in every
+positive degree. Then $`x' \le y'` provided the constant terms of {lean}`x'` and {lean}`y'` compare
+whenever those of {lean}`x` and {lean}`y` decide $`x < y`. -/
 theorem le_of_lt_of_coeff_pos_eq {x y x' y' : Colex R[X]} (h : x < y)
     (hx : ∀ j, 0 < j → (ofColex x').coeff j = (ofColex x).coeff j)
     (hy : ∀ j, 0 < j → (ofColex y').coeff j = (ofColex y).coeff j)
@@ -244,9 +254,10 @@ theorem le_of_lt_of_coeff_pos_eq {x y x' y' : Colex R[X]} (h : x < y)
     · rw [hx j (hi0.trans hj), hy j (hi0.trans hj), hi j hj]
     · rwa [hx i hi0, hy i hi0]
 
-/-- If `succ a = a + 1` in `R` and addition in `R` is left-cancellative, then `succ p = p + 1` in
-`Colex R[X]`: the polynomial `p + 1` is the least polynomial larger than `p`. Cancellation cannot
-be dropped: over `ℕ∞`, `C ⊤ + 1 = C ⊤` although `C ⊤ < X`. -/
+/-- If $`\operatorname{succ}(a) = a + 1` in {lean}`R` and addition in {lean}`R` is
+left-cancellative, then $`\operatorname{succ}(p) = p + 1` in {lean}`Colex R[X]`: the polynomial
+$`p + 1` is the least polynomial larger than $`p`. Cancellation cannot be dropped: over {lean}`ℕ∞`,
+$`C \top + 1 = C \top` although $`C \top < X`. -/
 noncomputable instance succAddOrder [SuccAddOrder R] [IsLeftCancelAdd R] :
     SuccAddOrder (Colex R[X]) :=
   -- Adding `1` changes only the constant coefficient.
@@ -268,16 +279,16 @@ noncomputable instance succAddOrder [SuccAddOrder R] [IsLeftCancelAdd R] :
       fun h0 ↦ by simpa using Order.add_one_le_of_lt h0
     succ_eq_add_one _ := rfl }
 
-/-- When `0 < 1` in `R`, the colexicographic order on `R[X]` is not Archimedean: no multiple of
-`1` reaches `X`. -/
+/-- When $`0 < 1` in {lean}`R`, the colexicographic order on $`R[X]` is not Archimedean: no multiple
+of $`1` reaches {name}`X`. -/
 theorem not_archimedean [ZeroLEOneClass R] [Nontrivial R] : ¬ Archimedean (Colex R[X]) := by
   intro h
   obtain ⟨n, hn⟩ := Archimedean.arch (toColex (X : R[X])) (zero_lt_one' (Colex R[X]))
   exact (natCast_lt_toColex_X n).not_ge (by simpa using hn)
 
-/-- Let the coefficients of `x` and `y` be the sums of `F` and `G` over the antidiagonals. If `F`
-and `G` agree at every pair other than `m` whose sum is at least that of `m`, and `F m < G m`,
-then `x < y`. -/
+/-- Let the coefficients of {lean}`x` and {lean}`y` be the sums of {lean}`F` and {lean}`G` over the
+antidiagonals. If {lean}`F` and {lean}`G` agree at every pair other than {lean}`m` whose sum is at
+least that of {lean}`m`, and {lean}`F m < G m`, then $`x < y`. -/
 private theorem lt_of_coeff_eq_sum [IsOrderedCancelAddMonoid R] {x y : Colex R[X]}
     {F G : ℕ × ℕ → R} {m : ℕ × ℕ}
     (hx : ∀ j, (ofColex x).coeff j = ∑ k ∈ Finset.antidiagonal j, F k)
@@ -291,8 +302,8 @@ private theorem lt_of_coeff_eq_sum [IsOrderedCancelAddMonoid R] {x y : Colex R[X
     · exact hm.le
     · exact (hFG k hk' (by grind [Finset.mem_antidiagonal])).le
 
-/-- When multiplication on the left by a positive element of `R` is strictly monotone, so is
-multiplication on the left by a positive polynomial in `Colex R[X]`. -/
+/-- When multiplication on the left by a positive element of {lean}`R` is strictly monotone, so is
+multiplication on the left by a positive polynomial in {lean}`Colex R[X]`. -/
 instance posMulStrictMono [IsOrderedCancelAddMonoid R] [PosMulStrictMono R] :
     PosMulStrictMono (Colex R[X]) where
   mul_lt_mul_of_pos_left a ha b c h := by
@@ -308,8 +319,8 @@ instance posMulStrictMono [IsOrderedCancelAddMonoid R] [PosMulStrictMono R] :
       · rw [hi _ hk]
     · exact mul_lt_mul_of_pos_left hlt (by simpa using pos_iff.1 ha)
 
-/-- When multiplication on the right by a positive element of `R` is strictly monotone, so is
-multiplication on the right by a positive polynomial in `Colex R[X]`. -/
+/-- When multiplication on the right by a positive element of {lean}`R` is strictly monotone, so is
+multiplication on the right by a positive polynomial in {lean}`Colex R[X]`. -/
 instance mulPosStrictMono [IsOrderedCancelAddMonoid R] [MulPosStrictMono R] :
     MulPosStrictMono (Colex R[X]) where
   mul_lt_mul_of_pos_right a ha b c h := by
@@ -323,14 +334,14 @@ instance mulPosStrictMono [IsOrderedCancelAddMonoid R] [MulPosStrictMono R] :
       · simp [coeff_eq_zero_of_natDegree_lt hk]
     · exact mul_lt_mul_of_pos_right hlt (by simpa using pos_iff.1 ha)
 
-/-- When `R` is a strictly ordered semiring, so is `Colex R[X]`. -/
+/-- When {lean}`R` is a strictly ordered semiring, so is {lean}`Colex R[X]`. -/
 instance isStrictOrderedRing [IsStrictOrderedRing R] : IsStrictOrderedRing (Colex R[X]) where
 
-/-- When `R` is an ordered semiring whose addition, and multiplication by nonzero elements, are
-cancellative, `Colex R[X]` is an ordered semiring. For a ring `R` the multiplicative condition says
-that `R` has no zero divisors, and it cannot be dropped: over `ℤ × ℤ`, `0 ≤ C (1, 0)` and
-`C (5, 0) < C (0, 1) * X`, but `C (1, 0) * C (5, 0) = C (5, 0)` is larger than
-`C (1, 0) * (C (0, 1) * X) = 0`. -/
+/-- When {lean}`R` is an ordered semiring whose addition, and multiplication by nonzero elements,
+are cancellative, {lean}`Colex R[X]` is an ordered semiring. For a ring {lean}`R` the multiplicative
+condition says that {lean}`R` has no zero divisors, and it cannot be dropped: over
+$`\mathbb{Z} \times \mathbb{Z}`, $`0 \le C (1, 0)` and $`C(5, 0) < C(0, 1) \cdot X`, but
+$`C(1, 0) \cdot C(5, 0) = C(5, 0)` is larger than $`C(1, 0) \cdot (C(0, 1) \cdot X) = 0`. -/
 instance isOrderedRing [IsOrderedRing R] [IsOrderedCancelAddMonoid R] [IsCancelMulZero R] :
     IsOrderedRing (Colex R[X]) :=
   haveI := PosMulMono.toPosMulStrictMono (α := R)
@@ -339,7 +350,7 @@ instance isOrderedRing [IsOrderedRing R] [IsOrderedCancelAddMonoid R] [IsCancelM
 
 end PartialOrder
 
-/-- The colexicographic order on `R[X]` is linear when the order on `R` is. -/
+/-- The colexicographic order on $`R[X]` is linear when the order on {lean}`R` is. -/
 noncomputable instance linearOrder [LinearOrder R] : LinearOrder (Colex R[X]) where
   -- The order on `Colex R[X]` is defined by pulling back along the coefficient map.
   le_total x y := le_total (toColex (ofColex x).coeff) (toColex (ofColex y).coeff)
@@ -351,7 +362,7 @@ section Ring
 
 variable [Ring R] [PartialOrder R]
 
-/-- When `0 < 1` in `R`, the variable is larger than every integer. -/
+/-- When $`0 < 1` in {lean}`R`, the variable is larger than every integer. -/
 @[simp]
 theorem intCast_lt_toColex_X [ZeroLEOneClass R] [Nontrivial R] (n : ℤ) :
     (n : Colex R[X]) < toColex X := by
@@ -359,8 +370,9 @@ theorem intCast_lt_toColex_X [ZeroLEOneClass R] [Nontrivial R] (n : ℤ) :
 
 grind_pattern intCast_lt_toColex_X => (n : Colex R[X]), toColex (X : R[X])
 
-/-- Over a ring `R` with `pred a = a - 1`, also `pred p = p - 1` in `Colex R[X]`: the polynomial
-`p - 1` is the greatest polynomial smaller than `p`. -/
+/-- Over a ring {lean}`R` with $`\operatorname{pred}(a) = a - 1`, also
+$`\operatorname{pred}(p) = p - 1` in {lean}`Colex R[X]`: the polynomial $`p - 1` is the greatest
+polynomial smaller than $`p`. -/
 noncomputable instance predSubOrder [PredSubOrder R] : PredSubOrder (Colex R[X]) :=
   -- Subtracting `1` changes only the constant coefficient.
   have hcoeff (x : Colex R[X]) (j : ℕ) (hj : 0 < j) :

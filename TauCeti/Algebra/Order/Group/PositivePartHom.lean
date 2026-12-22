@@ -20,20 +20,21 @@ set_option doc.verso true
 /-!
 # Positive parts of order-bounded additive functionals
 
-For a real-valued additive map bounded above on each interval $`\operatorname{Icc}(0, x)`, the interval supremum
-over a hereditary additive submonoid is additive on the positive cone by Riesz decomposition.
-The additive extension gives the common construction used for the Banach lattice dual and
-signed Riesz–Markov–Kakutani representation.
+For a real-valued additive map bounded above on each interval $`\operatorname{Icc}(0, x)`, the
+interval supremum over a hereditary additive submonoid is additive on the positive cone by Riesz
+decomposition. The additive extension gives the common construction used for the Banach lattice dual
+and signed Riesz–Markov–Kakutani representation.
 
 ## Main declarations
 
-* {forward}`AddMonoidHom.posPartSupOn`: the supremum of evaluations on $`I \cap \operatorname{Icc}(0, x)`.
+* {forward}`AddMonoidHom.posPartSupOn`: the supremum of evaluations on
+  $`I \cap \operatorname{Icc}(0, x)`.
 * {forward}`AddMonoidHom.posPartSupOn_add`: additivity on nonnegative vectors.
 * {forward}`AddMonoidHom.posPartAddOn`: the additive extension to the whole lattice.
 
 ## References
 
-* P. van den Bosch, _GrothendieckMarcinkiewicz_, the source's ideal-function definition (Apache-2.0).
+* P. van den Bosch, _GrothendieckMarcinkiewicz_, the source's definition GM.idealFun (Apache-2.0).
   {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/Theorem27.lean`
 * P. Meyer-Nieberg, _Banach Lattices_, §1.4.
 -/

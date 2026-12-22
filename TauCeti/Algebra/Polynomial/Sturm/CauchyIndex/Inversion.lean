@@ -7,10 +7,12 @@ module
 
 public import TauCeti.Algebra.Polynomial.Sturm.CauchyIndex.Basic
 
+set_option doc.verso true
+
 /-! # Inversion and Euclidean recurrence for Cauchy indices
 
-The indices of `q / p` and `p / q` on a bounded interval add up to half the
-change in the one-sided signs of `p * q`. This gives a Euclidean recurrence
+The indices of $`q / p` and $`p / q` on a bounded interval add up to half the
+change in the one-sided signs of $`p \cdot q`. This gives a Euclidean recurrence
 without excluding poles or common roots at either endpoint.
 
 An excluded endpoint uses the sign inside the interval; an included endpoint
@@ -50,7 +52,7 @@ private theorem inversion_of_eval_ne_zero {p q : R[X]} {a b : R} (hab : a < b)
   refine ⟨fun h => ⟨⟨by_contra fun hx => h.2 ?_, h.1⟩, h.2⟩, fun h => ⟨h.1.2, h.2⟩⟩
   rw [derivSignRight_eq_sign_eval _ hx, derivSignLeft_eq_sign_eval _ hx, sub_self]
 
-/-- **Inversion on an open interval.** The endpoint signs are taken inside the interval,
+/-- *Inversion on an open interval.* The endpoint signs are taken inside the interval,
 so poles and common roots at the endpoints need no special cases. -/
 theorem _root_.Polynomial.two_mul_cauchyIndex_add_cauchyIndex_Ioo (p q : R[X])
     {a b : R} (hab : a < b) :
@@ -146,7 +148,7 @@ theorem _root_.Polynomial.two_mul_cauchyIndex_add_cauchyIndex_Icc (p q : R[X])
   rw [hi, hi]
   linarith
 
-/-- **Euclidean recurrence on an open interval**, allowing arbitrary endpoint roots. -/
+/-- *Euclidean recurrence on an open interval*, allowing arbitrary endpoint roots. -/
 theorem _root_.Polynomial.two_mul_cauchyIndex_Ioo (p q : R[X]) {a b : R} (hab : a < b) :
     2 * cauchyIndex p q (Ioo a b) =
       ((p * q).derivSignLeft b : ℤ) - (p * q).derivSignRight a -

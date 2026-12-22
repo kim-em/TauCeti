@@ -10,26 +10,31 @@ public import Mathlib.Algebra.Order.Ring.GeomSum
 public import Mathlib.Data.Nat.Dist
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric sums in ordered rings and natural numbers
 
-For a ratio `a ≥ -1` and times `r` and `t`, the two-sided geometric sums satisfy
-`(1 - a) Σ_{s < t} a ^ |r - s| ≤ 2`. For `a > 1` the left side is negative. For `r < t` the sum
-splits at `s = r` into two one-sided geometric sums, and for `t ≤ r` it is
-`a ^ (r + 1 - t) Σ_{k < t} a ^ k`. This bounds the sums of the correlations of a reversible
-Markov chain along an eigenvector of its transition matrix.
+For a ratio $`a \ge -1` and times $`r` and $`t`, the two-sided geometric sums satisfy
+$`(1 - a) \Sigma_{s < t} a^{|r - s|} \le 2`. For $`a > 1` the left side is negative. For $`r < t`
+the sum splits at $`s = r` into two one-sided geometric sums, and for $`t \le r` it is
+$`a^{r + 1 - t} \Sigma_{k < t} a^k`. This bounds the sums of the correlations of a reversible Markov
+chain along an eigenvector of its transition matrix.
 
-For natural numbers, `sum_range_le_of_pow_mul_le` bounds a finite sum by `D` when its
-terms read from right to left are bounded by `D / p`, `D / p²`, and so on for `p ≥ 2`.
+For natural numbers,
+{forward (full := TauCeti.sum_range_le_of_pow_mul_le)}`sum_range_le_of_pow_mul_le` bounds a finite
+sum by $`D` when its terms read from right to left are bounded by $`D / p`, $`D / p^2`, and so on
+for $`p \ge 2`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The two-sided geometric sums `Σ_{s < t} a ^ |r - s|` of a ratio `a ≥ -1` satisfy
-`(1 - a) Σ_{s < t} a ^ |r - s| ≤ 2` for all `r` and `t`. -/
+/-- The two-sided geometric sums $`\Sigma_{s < t} a^{|r - s|}` of a ratio $`a \ge -1` satisfy
+$`(1 - a) \Sigma_{s < t} a^{|r - s|} \le 2` for all {lean}`r` and {lean}`t`. -/
 theorem one_sub_mul_sum_pow_dist_le_two {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] {a : R} (h₁ : -1 ≤ a) (r t : ℕ) :
     (1 - a) * ∑ s ∈ Finset.range t, a ^ Nat.dist r s ≤ 2 := by
@@ -67,8 +72,8 @@ theorem one_sub_mul_sum_pow_dist_le_two {R : Type*} [CommRing R] [LinearOrder R]
     nlinarith [pow_succ' a r, mul_nonneg (neg_nonneg.2 ha.le) (sub_nonneg.2 (hpow r).2),
       mul_nonneg (neg_nonneg.2 ha.le) (sub_nonneg.2 (hpow m).2)]
 
-/-- If `a j` is bounded by `D / p ^ (m - j)` for `j < m` and `2 ≤ p`,
-the sum of the first `m` terms is at most `D`. -/
+/-- If $`a(j)` is bounded by $`D / p^{m - j}` for $`j < m` and $`2 \le p`,
+the sum of the first {lean}`m` terms is at most {lean}`D`. -/
 theorem sum_range_le_of_pow_mul_le {p m D : ℕ} (hp : 2 ≤ p) (a : ℕ → ℕ)
     (h : ∀ j < m, p ^ (m - j) * a j ≤ D) :
     ∑ j ∈ Finset.range m, a j ≤ D := by

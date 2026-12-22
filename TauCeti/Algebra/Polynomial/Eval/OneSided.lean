@@ -14,6 +14,9 @@ public import Mathlib.Analysis.Polynomial.SignRight
 import Mathlib.Basic.Sign.Basic
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Topology.Algebra.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # One-sided polynomial signs
 
@@ -22,38 +25,42 @@ to the right of a point. To the left, the parity of its root multiplicity
 supplies the additional sign. These algebraic signs allow endpoint root-count
 formulas to include multiple roots without choosing nearby evaluation points.
 
-Both signs are zero for the zero polynomial. Over any ordered field they agree
-with evaluation on sufficiently small open intervals on the appropriate side.
-No completeness or Archimedean assumption is needed. The two signs agree exactly when the root
-multiplicity is even, so a nonzero polynomial changes sign at a point exactly when its root
-multiplicity there is odd. In particular, every root of a polynomial that is nonnegative on an
-ordered field has even multiplicity (`Polynomial.even_rootMultiplicity_of_forall_eval_nonneg`), and
-such a polynomial is divisible by `(X - C a) ^ 2` at each of its roots `a`
-(`Polynomial.sq_dvd_of_forall_eval_nonneg_of_isRoot`).
+Both signs are zero for the zero polynomial. Over any ordered field they agree with evaluation on
+sufficiently small open intervals on the appropriate side. No completeness or Archimedean assumption
+is needed. The two signs agree exactly when the root multiplicity is even, so a nonzero polynomial
+changes sign at a point exactly when its root multiplicity there is odd. In particular, every root
+of a polynomial that is nonnegative on an ordered field has even multiplicity
+({forward}`Polynomial.even_rootMultiplicity_of_forall_eval_nonneg`), and such a polynomial is
+divisible by $`(X - C a)^2` at each of its roots $`a`
+({forward}`Polynomial.sq_dvd_of_forall_eval_nonneg_of_isRoot`).
 
-Over a domain, the one-sided signs of the derivative at `a` are those of the increment
-`p - p(a)` on the right and their negatives on the left. In particular, at a root the
-derivative has the sign of `p` immediately to the right of the root and the opposite sign
+Over a domain, the one-sided signs of the derivative at $`a` are those of the increment
+$`p - p(a)` on the right and their negatives on the left. In particular, at a root the
+derivative has the sign of $`p` immediately to the right of the root and the opposite sign
 immediately to the left.
 
 ## Main definitions
 
-* `Polynomial.derivSignRight p a`: the sign of the first nonzero derivative of `p` at `a`.
-* `Polynomial.derivSignLeft p a`: the parity-corrected left-hand sign of `p` at `a`.
+* {forward}`Polynomial.derivSignRight` $`p` $`a`: the sign of the first nonzero derivative of $`p`
+  at $`a`.
+* {forward}`Polynomial.derivSignLeft` $`p` $`a`: the parity-corrected left-hand sign of $`p` at
+  $`a`.
 
 ## Implementation notes
 
-Mathlib defines `Polynomial.signRight x p` over `[CommRing R] [LinearOrder R]` as the sign of
-`(taylor x p).trailingCoeff`. The signs here use iterated formal derivatives at
-`p.rootMultiplicity a`, which can vanish for nonzero polynomials when factorials vanish in `R`,
-so `derivSignRight` remains separate in general. Over any strictly ordered commutative ring
-(`IsStrictOrderedRing R`), the two right-hand signs agree by
-`Polynomial.derivSignRight_eq_signRight`.
+Mathlib defines {name}`Polynomial.signRight` $`x` $`p` over {name}`CommRing` $`R` and
+{name}`LinearOrder` $`R` as the sign of the {name}`Polynomial.trailingCoeff` of
+{name}`Polynomial.taylor` $`x` $`p`. The signs here use iterated formal derivatives at
+{name}`Polynomial.rootMultiplicity` of $`a` in $`p`, which can vanish for nonzero polynomials when
+factorials vanish in $`R`, so
+{forward (full := Polynomial.derivSignRight)}`derivSignRight` remains separate in general. Over any
+strictly ordered commutative ring ({name}`IsStrictOrderedRing` $`R`), the two right-hand signs agree
+by {forward}`Polynomial.derivSignRight_eq_signRight`.
 
 ## References
 
 S. Basu, R. Pollack, and M.-F. Roy,
-*Algorithms in Real Algebraic Geometry*, second edition, Chapters 2 and 10.
+_Algorithms in Real Algebraic Geometry_, second edition, Chapters 2 and 10.
 -/
 
 public section
@@ -125,8 +132,8 @@ theorem derivSignLeft_eq_sign_eval (p : R[X]) {a : R} (ha : p.eval a ≠ 0) :
     p.derivSignLeft a = sign (p.eval a) := by
   simp [derivSignLeft_def, rootMultiplicity_eq_zero ha, derivSignRight_eq_sign_eval p ha]
 
-/-- Adding a multiple of a higher power of `X - C a` leaves the right-hand sign at `a` of a
-nonzero polynomial unchanged. -/
+/-- Adding a multiple of a higher power of {lean}`X - C a` leaves the right-hand sign at {lean}`a`
+of a nonzero polynomial unchanged. -/
 theorem derivSignRight_add_eq_left_of_dvd {p q : R[X]} {a : R} (hp : p ≠ 0)
     (hq : (X - C a) ^ (p.rootMultiplicity a + 1) ∣ q) :
     (p + q).derivSignRight a = p.derivSignRight a := by
@@ -138,8 +145,8 @@ theorem derivSignRight_add_eq_left_of_dvd {p q : R[X]} {a : R} (hp : p ≠ 0)
   rw [derivSignRight_def, derivSignRight_def, rootMultiplicity_add_eq_left_of_dvd hp hq,
     iterate_map_add derivative, eval_add, hq0, add_zero]
 
-/-- Adding a multiple of a higher power of `X - C a` leaves the left-hand sign at `a` of a
-nonzero polynomial unchanged. -/
+/-- Adding a multiple of a higher power of {lean}`X - C a` leaves the left-hand sign at {lean}`a` of
+a nonzero polynomial unchanged. -/
 theorem derivSignLeft_add_eq_left_of_dvd {p q : R[X]} {a : R} (hp : p ≠ 0)
     (hq : (X - C a) ^ (p.rootMultiplicity a + 1) ∣ q) :
     (p + q).derivSignLeft a = p.derivSignLeft a := by
@@ -196,9 +203,9 @@ section Derivative
 variable {R : Type*} [CommRing R] [LinearOrder R] [NoZeroDivisors R]
 
 omit [NoZeroDivisors R] in
-/-- If the factorial of the root multiplicity of `q` at `a` vanishes in `R`, the right-hand sign
-of `q` at `a` is zero: the derivative of that order evaluates at `a` to the factorial times the
-value of the residual factor, hence to zero. -/
+/-- If the factorial of the root multiplicity of {lean}`q` at {lean}`a` vanishes in {lean}`R`, the
+right-hand sign of {lean}`q` at {lean}`a` is zero: the derivative of that order evaluates at
+{lean}`a` to the factorial times the value of the residual factor, hence to zero. -/
 theorem derivSignRight_eq_zero_of_natCast_factorial_eq_zero {q : R[X]} {a : R}
     (h : ((q.rootMultiplicity a).factorial : R) = 0) : q.derivSignRight a = 0 := by
   rw [derivSignRight_def, eval_iterate_derivative_rootMultiplicity, nsmul_eq_mul, h, zero_mul,
@@ -245,17 +252,18 @@ theorem derivSignLeft_derivative_of_isRoot {p : R[X]} {a : R} (ha : p.IsRoot a) 
     (mem_nonZeroDivisors_of_ne_zero hmR), hk]
   simp [pow_succ]
 
-/-- At any point `a`, the right-hand sign of the derivative equals the right-hand sign of the
-increment `p - C (p.eval a)`. Over an ordered field this is the sign of `p(x) - p(a)` just to the
-right of `a`; see `exists_sign_eval_derivative`. -/
+/-- At any point {lean}`a`, the right-hand sign of the derivative equals the right-hand sign of the
+increment {lean}`p - C (p.eval a)`. Over an ordered field this is the sign of $`p(x) - p(a)` just to
+the right of {lean}`a`; see {forward}`exists_sign_eval_derivative`. -/
 theorem derivSignRight_derivative (p : R[X]) (a : R) :
     p.derivative.derivSignRight a = (p - C (p.eval a)).derivSignRight a := by
   have h := derivSignRight_derivative_of_isRoot (p := p - C (p.eval a)) (a := a) (by simp)
   rwa [derivative_sub, derivative_C, sub_zero] at h
 
-/-- At any point `a`, the left-hand sign of the derivative equals the negative of the left-hand
-sign of the increment `p - C (p.eval a)`. Over an ordered field this is the opposite of the sign
-of `p(x) - p(a)` just to the left of `a`; see `exists_sign_eval_derivative`. -/
+/-- At any point {lean}`a`, the left-hand sign of the derivative equals the negative of the
+left-hand sign of the increment {lean}`p - C (p.eval a)`. Over an ordered field this is the opposite
+of the sign of $`p(x) - p(a)` just to the left of {lean}`a`; see
+{forward}`exists_sign_eval_derivative`. -/
 theorem derivSignLeft_derivative (p : R[X]) (a : R) :
     p.derivative.derivSignLeft a = -(p - C (p.eval a)).derivSignLeft a := by
   have h := derivSignLeft_derivative_of_isRoot (p := p - C (p.eval a)) (a := a) (by simp)
@@ -274,7 +282,7 @@ theorem derivSignRight_eq_sign_eval_divByMonic (p : R[X]) (a : R) :
     sign_pos (Nat.cast_pos.mpr (Nat.factorial_pos _)), one_mul]
 
 /-- Over a strictly ordered commutative ring, the derivative-based right-hand sign agrees with
-Mathlib's `Polynomial.signRight`. -/
+Mathlib's {name}`Polynomial.signRight`. -/
 @[simp]
 theorem derivSignRight_eq_signRight (p : R[X]) (a : R) :
     p.derivSignRight a = signRight a p := by
@@ -286,13 +294,13 @@ theorem derivSignRight_eq_signRight (p : R[X]) (a : R) :
     signRight_of_eval_ne_zero (eval_divByMonic_pow_rootMultiplicity_ne_zero a hp)]
 
 omit [IsStrictOrderedRing R] in
-/-- The right-hand sign of `1` is `1`. -/
+/-- The right-hand sign of $`1` is $`1`. -/
 @[simp]
 theorem signRight_one [ZeroLEOneClass R] [NeZero (1 : R)] (a : R) :
     signRight a (1 : R[X]) = 1 := by
   rw [← C_1, signRight_C, sign_pos zero_lt_one]
 
-/-- Powers raise the right-hand sign to the same power, with the convention `0^0 = 1`. -/
+/-- Powers raise the right-hand sign to the same power, with the convention $`0^0 = 1`. -/
 @[simp]
 theorem signRight_pow (a : R) (p : R[X]) (n : ℕ) :
     signRight a (p ^ n) = signRight a p ^ n := by
@@ -363,7 +371,7 @@ theorem derivSignLeft_mul (p q : R[X]) (a : R) :
   simp [derivSignLeft_def, rootMultiplicity_mul (mul_ne_zero hp hq), pow_add, signRight_mul]
   ac_rfl
 
-/-- Powers raise the left-hand sign to the same power, with the convention `0^0 = 1`. -/
+/-- Powers raise the left-hand sign to the same power, with the convention $`0^0 = 1`. -/
 @[simp]
 theorem derivSignLeft_pow (p : R[X]) (a : R) (n : ℕ) :
     (p ^ n).derivSignLeft a = p.derivSignLeft a ^ n := by
@@ -410,8 +418,9 @@ theorem exists_derivSignLeft_derivSignRight (p : R[X]) (a : R) :
     rw [hf, sign_pos (sub_pos.mpr hx.1), one_pow, one_mul,
       hlu ⟨hla.trans hx.1, hx.2⟩, hs]
 
-/-- A nonzero polynomial changes sign at `a` exactly when its root multiplicity at `a` is odd:
-its signs immediately to the left of `a` are the negatives of those immediately to the right. -/
+/-- A nonzero polynomial changes sign at {lean}`a` exactly when its root multiplicity at {lean}`a`
+is odd: its signs immediately to the left of {lean}`a` are the negatives of those immediately to the
+right. -/
 theorem odd_rootMultiplicity_iff_exists_sign_eval_eq_neg {p : R[X]} (hp : p ≠ 0) (a : R) :
     Odd (p.rootMultiplicity a) ↔ ∃ l u, l < a ∧ a < u ∧
       ∀ x ∈ Ioo l a, ∀ y ∈ Ioo a u, sign (p.eval x) = -sign (p.eval y) := by
@@ -428,8 +437,8 @@ theorem odd_rootMultiplicity_iff_exists_sign_eval_eq_neg {p : R[X]} (hp : p ≠ 
       ← hR y ⟨hay, hy.trans_le (min_le_left _ _)⟩]
     exact h x ⟨(le_max_right _ _).trans_lt hx, hxa⟩ y ⟨hay, hy.trans_le (min_le_right _ _)⟩
 
-/-- Immediately to the right of a point `a`, the derivative has the sign of `p(x) - p(a)`, and
-immediately to the left it has the opposite sign. This includes points where `p - p(a)` has a
+/-- Immediately to the right of a point {lean}`a`, the derivative has the sign of $`p(x) - p(a)`,
+and immediately to the left it has the opposite sign. This includes points where $`p - p(a)` has a
 multiple root, and constant polynomials. -/
 theorem exists_sign_eval_derivative (p : R[X]) (a : R) :
     ∃ l u, l < a ∧ a < u ∧
@@ -463,7 +472,7 @@ theorem even_rootMultiplicity_of_forall_eval_nonneg {p : R[X]} (hp : ∀ x, 0 �
   cases sign (p.eval x) <;> cases sign (p.eval y) <;> decide
 
 /-- Over an ordered field, a polynomial that is nonnegative everywhere is divisible by
-`(X - C a) ^ 2` at each of its roots `a`. -/
+{lean}`(X - C a) ^ 2` at each of its roots {lean}`a`. -/
 theorem sq_dvd_of_forall_eval_nonneg_of_isRoot {p : R[X]} (hp : ∀ x, 0 ≤ p.eval x) {a : R}
     (ha : p.IsRoot a) : (X - C a) ^ 2 ∣ p := by
   rcases eq_or_ne p 0 with rfl | hp0
@@ -482,8 +491,8 @@ open Polynomial
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- A uniform interval immediately to the right of `a` on which every polynomial of a list
-has its right-hand sign at `a`. -/
+/-- A uniform interval immediately to the right of {lean}`a` on which every polynomial of a list
+has its right-hand sign at {lean}`a`. -/
 theorem exists_signs_right (cs : List R[X]) (a : R) :
     ∃ u, a < u ∧ ∀ p ∈ cs, ∀ x ∈ Ioo a u, sign (p.eval x) = p.derivSignRight a := by
   -- Use the order topology only to combine the finitely many right-hand intervals.
@@ -496,8 +505,8 @@ theorem exists_signs_right (cs : List R[X]) (a : R) :
   obtain ⟨u, hau, hu⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp he
   exact ⟨u, hau, fun p hp x hx => hu hx p hp⟩
 
-/-- A uniform interval immediately to the left of `a` on which every polynomial of a list
-has its left-hand sign at `a`. -/
+/-- A uniform interval immediately to the left of {lean}`a` on which every polynomial of a list
+has its left-hand sign at {lean}`a`. -/
 theorem exists_signs_left (cs : List R[X]) (a : R) :
     ∃ l, l < a ∧ ∀ p ∈ cs, ∀ x ∈ Ioo l a, sign (p.eval x) = p.derivSignLeft a := by
   -- Use the order topology only to combine the finitely many left-hand intervals.

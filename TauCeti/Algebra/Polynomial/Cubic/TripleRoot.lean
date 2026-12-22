@@ -9,34 +9,38 @@ public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.FieldTheory.Perfect
 import Mathlib.Algebra.CubicDiscriminant
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monic cubics with a triple root
 
-A monic cubic `X³ + b X² + c X + d` is the cube `(X - ρ)³` exactly when `b = -3ρ`, `c = 3ρ²` and
-`d = -ρ³`. Over a perfect field the existence of such a `ρ` can be read off the coefficients
-without naming it: it holds exactly when
+A monic cubic $`X^3 + b X^2 + c X + d` is the cube $`(X - \rho)^3` exactly when $`b = -3\rho`,
+$`c = 3\rho^2` and $`d = -\rho^3`. Over a perfect field the existence of such a $`\rho` can be read
+off the coefficients without naming it: it holds exactly when
 
-  `b² = 3 c`,  `c² = 3 b d`,  `b c = 9 d`,
+  $`b^2 = 3 c`,  $`c^2 = 3 b d`,  $`b c = 9 d`,
 
-that is, when the quadratic covariant `(b² - 3c) x² + (bc - 9d) x y + (c² - 3bd) y²` of the binary
-cubic form `x³ + b x² y + c x y² + d y³` vanishes; away from characteristic `2` this covariant is
-`-1/4` times the Hessian of the form. The criterion holds in every characteristic. Away from
-characteristic `3` the root is `ρ = -b / 3`. In characteristic `3` the conditions say `b = c = 0`,
-and the root is a cube root of `-d`, which exists because the field is perfect. Over the
-imperfect field `𝔽₃(s)` the cubic `X³ - s` satisfies the conditions but is not the cube of a
-linear polynomial.
+that is, when the quadratic covariant $`(b^2 - 3c) x^2 + (bc - 9d) x y + (c^2 - 3bd) y^2` of the
+binary cubic form $`x^3 + b x^2 y + c x y^2 + d y^3` vanishes; away from characteristic $`2` this
+covariant is $`-1/4` times the Hessian of the form. The criterion holds in every characteristic.
+Away from characteristic $`3` the root is $`\rho = -b / 3`. In characteristic $`3` the conditions
+say $`b = c = 0`, and the root is a cube root of $`-d`, which exists because the field is perfect.
+Over the imperfect field $`\mathbb{F}_3(s)` the cubic $`X^3 - s` satisfies the conditions but is not
+the cube of a linear polynomial.
 
 This is the triple-root test of Tate's algorithm (Steps 6 to 8), applied to the residue cubic of
 a Weierstrass equation over a discrete valuation ring.
 
 ## Main results
 
-* `TauCeti.Polynomial.cubic_eq_X_sub_C_pow_three_iff`: over a commutative ring,
-  `X³ + b X² + c X + d = (X - ρ)³` exactly when `b = -3ρ`, `c = 3ρ²` and `d = -ρ³`.
-* `TauCeti.Polynomial.exists_cubic_eq_X_sub_C_pow_three_iff`: over a perfect field,
-  `X³ + b X² + c X + d` is the cube of a monic linear polynomial exactly when `b² = 3c`,
-  `c² = 3bd` and `bc = 9d`.
+* {forward}`TauCeti.Polynomial.cubic_eq_X_sub_C_pow_three_iff`: over a commutative ring,
+  $`X^3 + b X^2 + c X + d = (X - \rho)^3` exactly when $`b = -3\rho`, $`c = 3\rho^2` and
+  $`d = -\rho^3`.
+* {forward}`TauCeti.Polynomial.exists_cubic_eq_X_sub_C_pow_three_iff`: over a perfect field,
+  $`X^3 + b X^2 + c X + d` is the cube of a monic linear polynomial exactly when $`b^2 = 3c`,
+  $`c^2 = 3bd` and $`bc = 9d`.
 -/
 
 public section
@@ -45,8 +49,8 @@ open Polynomial
 
 namespace TauCeti.Polynomial
 
-/-- A monic cubic `X³ + b X² + c X + d` over a commutative ring is the cube `(X - ρ)³` exactly
-when `b = -3ρ`, `c = 3ρ²` and `d = -ρ³`. -/
+/-- A monic cubic $`X^3 + b X^2 + c X + d` over a commutative ring is the cube $`(X - \rho)^3`
+exactly when $`b = -3\rho`, $`c = 3\rho^2` and $`d = -\rho^3`. -/
 theorem cubic_eq_X_sub_C_pow_three_iff {R : Type*} [CommRing R] {b c d ρ : R} :
     X ^ 3 + C b * X ^ 2 + C c * X + C d = (X - C ρ) ^ 3 ↔
       b = -3 * ρ ∧ c = 3 * ρ ^ 2 ∧ d = -ρ ^ 3 := by
@@ -58,10 +62,10 @@ theorem cubic_eq_X_sub_C_pow_three_iff {R : Type*} [CommRing R] {b c d ρ : R} :
   rw [hcube, hP, Cubic.toPoly_injective]
   simp
 
-/-- **The triple-root test for a monic cubic.** Over a perfect field `k`, the cubic
-`X³ + b X² + c X + d` is `(X - ρ)³` for some `ρ ∈ k` exactly when `b² = 3c`, `c² = 3bd` and
-`bc = 9d`. Perfectness is needed only in characteristic `3`, where the conditions reduce to
-`b = c = 0` and `ρ` is a cube root of `-d`. -/
+/-- *The triple-root test for a monic cubic.* Over a perfect field {lean}`k`, the cubic
+$`X^3 + b X^2 + c X + d` is $`(X - \rho)^3` for some $`\rho \in k` exactly when $`b^2 = 3c`,
+$`c^2 = 3bd` and $`bc = 9d`. Perfectness is needed only in characteristic $`3`, where the conditions
+reduce to $`b = c = 0` and $`\rho` is a cube root of $`-d`. -/
 theorem exists_cubic_eq_X_sub_C_pow_three_iff {k : Type*} [Field k] [PerfectField k]
     {b c d : k} :
     (∃ ρ, X ^ 3 + C b * X ^ 2 + C c * X + C d = (X - C ρ) ^ 3) ↔

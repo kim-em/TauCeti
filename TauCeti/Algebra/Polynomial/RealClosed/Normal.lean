@@ -16,44 +16,49 @@ import TauCeti.Algebra.Polynomial.Normalize
 import TauCeti.Algebra.QuadraticAlgebra.Basic
 import TauCeti.Algebra.QuadraticAlgebra.RealPolynomial
 import TauCeti.FieldTheory.RealClosure.AlgebraicClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign variations of polynomials with roots in a sector
 
-Let `R` be a real closed field and `R[i] = QuadraticAlgebra R (-1) 0`, and let `B` be the closed
-sector `{z : Re z ≤ 0, (Im z)² ≤ 3 (Re z)²}` (`Polynomial.sector`). Then:
+Let $`R` be a real closed field and $`R[i] = \operatorname{QuadraticAlgebra}(R, -1, 0)`, and let
+$`B` be the closed sector
+$`\{z : \operatorname{Re} z \le 0,\ (\operatorname{Im} z)^2 \le 3 (\operatorname{Re} z)^2\}`
+({forward}`Polynomial.sector`). Then:
 
-* if all roots of `T` in `R[i]` have nonpositive real part, `T` has no sign variation
-  (`Polynomial.signVariations_eq_zero_of_forall_re_nonpos`, Proposition 2.39);
-* a monic polynomial with all roots in `B` is normal (`Polynomial.isNormal_of_forall_mem_sector`,
-  Proposition 2.40);
-* if at most one root of `T`, counted with multiplicity, lies outside `B`, then the number of sign
-  variations of `T` is the number of roots outside `B`
-  (`Polynomial.signVariations_eq_countP_not_mem_sector`).
+* if all roots of $`T` in $`R[i]` have nonpositive real part, $`T` has no sign variation
+  ({forward}`Polynomial.signVariations_eq_zero_of_forall_re_nonpos`, Proposition 2.39);
+* a monic polynomial with all roots in $`B` is normal
+  ({forward}`Polynomial.isNormal_of_forall_mem_sector`, Proposition 2.40);
+* if at most one root of $`T`, counted with multiplicity, lies outside $`B`, then the number of sign
+  variations of $`T` is the number of roots outside $`B`
+  ({forward}`Polynomial.signVariations_eq_countP_not_mem_sector`).
 
 ## Main definitions
 
-* `Polynomial.sector`: the closed sector `B` of `R[i]`.
+* {forward}`Polynomial.sector`: the closed sector $`B` of $`R[i]`.
 
 ## Main statements
 
-* `Polynomial.monic_induction_on_roots`: induction over the linear and irreducible quadratic
-  factors of a monic polynomial over a real closed field with roots in a given set.
-* `Polynomial.signVariations_eq_zero_of_forall_re_nonpos`: Proposition 2.39.
-* `Polynomial.isNormal_of_forall_mem_sector`: Proposition 2.40.
-* `Polynomial.signVariations_eq_countP_not_mem_sector`: Propositions 2.40 and 2.44.
+* {forward}`Polynomial.monic_induction_on_roots`: induction over the linear and irreducible
+  quadratic factors of a monic polynomial over a real closed field with roots in a given set.
+* {forward}`Polynomial.signVariations_eq_zero_of_forall_re_nonpos`: Proposition 2.39.
+* {forward}`Polynomial.isNormal_of_forall_mem_sector`: Proposition 2.40.
+* {forward}`Polynomial.signVariations_eq_countP_not_mem_sector`: Propositions 2.40 and 2.44.
 
 ## Proofs
 
-The algebraic closedness of `R[i]` is
-`TauCeti.RealClosure.isAlgClosed_quadraticAlgebra`.
+The algebraic closedness of $`R[i]` is
+{name}`TauCeti.RealClosure.isAlgClosed_quadraticAlgebra`.
 
-The file is adapted from B. Braams, `lean-POLY`, <https://github.com/bjbraams/lean-POLY>, file
-`POLY/RealRoots/Normal.lean`.
+The file is adapted from B. Braams, lean-POLY, {url}`https://github.com/bjbraams/lean-POLY`, file
+POLY/RealRoots/Normal.lean.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer,
   2006, Propositions 2.39 and 2.40, Lemmas 2.41-2.43 and Proposition 2.44, pp. 47-49.
 -/
 
@@ -67,11 +72,12 @@ section Sector
 
 variable {R : Type*} [Ring R] [PartialOrder R]
 
-/-- The closed sector `B = {z ∈ R[i] : Re z ≤ 0, (Im z)² ≤ 3 (Re z)²}` of half-angle `π/3` about
-the negative real axis (Basu–Pollack–Roy, Proposition 2.40, p. 48). -/
+/-- The closed sector
+$`B = \{z \in R[i] : \operatorname{Re} z \le 0,\ (\operatorname{Im} z)^2 \le 3 (\operatorname{Re} z)^2\}`
+of half-angle $`\pi/3` about the negative real axis (Basu–Pollack–Roy, Proposition 2.40, p. 48). -/
 def sector : Set (QuadraticAlgebra R (-1) 0) := {z | z.re ≤ 0 ∧ z.im ^ 2 ≤ 3 * z.re ^ 2}
 
-/-- Membership in the sector `B`. -/
+/-- Membership in the sector $`B`. -/
 @[simp]
 theorem mem_sector {z : QuadraticAlgebra R (-1) 0} :
     z ∈ sector ↔ z.re ≤ 0 ∧ z.im ^ 2 ≤ 3 * z.re ^ 2 :=
@@ -85,10 +91,11 @@ variable {R : Type*} [Field R] [IsRealClosed R]
 
 open scoped TauCeti.RealClosure
 
-/-- **Induction on the roots in `R[i]`.** Let `S ⊆ R[i]` and let `P` be a property of
-polynomials over a real closed field `R` that holds for `1`, is closed under products, and holds
-for `X - r` with `r ∈ S` and for `X² - 2 Re(z) X + |z|²` with `z ∈ S \ R`. Then `P` holds for
-every monic polynomial all of whose roots in `R[i]` lie in `S`. -/
+/-- *Induction on the roots in $`R[i]`.* Let $`S \subseteq R[i]` and let {lean}`P` be a property of
+polynomials over a real closed field {lean}`R` that holds for $`1`, is closed under products, and
+holds for $`X - r` with $`r \in S` and for $`X^2 - 2 \operatorname{Re}(z) X + |z|^2` with
+$`z \in S \setminus R`. Then {lean}`P` holds for every monic polynomial all of whose roots in
+$`R[i]` lie in {lean}`S`. -/
 theorem monic_induction_on_roots {P : R[X] → Prop} {S : Set (QuadraticAlgebra R (-1) 0)}
     {T : R[X]} (hT : T.Monic)
     (h : ∀ z ∈ (T.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots, z ∈ S)
@@ -136,7 +143,7 @@ theorem monic_induction_on_roots {P : R[X] → Prop} {S : Set (QuadraticAlgebra 
 
 variable [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- A monic polynomial over a real closed field all of whose roots in `R[i]` have nonpositive
+/-- A monic polynomial over a real closed field all of whose roots in $`R[i]` have nonpositive
 real part has nonnegative coefficients. -/
 theorem coeff_nonneg_of_forall_re_nonpos {T : R[X]} (hT : T.Monic)
     (h : ∀ z ∈ (T.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots, z.re ≤ 0) (i : ℕ) :
@@ -150,8 +157,8 @@ theorem coeff_nonneg_of_forall_re_nonpos {T : R[X]} (hT : T.Monic)
     rw [coeff_X_sq_sub_C_mul_X_add_C]
     split_ifs <;> nlinarith
 
-/-- A monic polynomial over a real closed field all of whose roots in `R[i]` lie in the sector
-`B` is normal (Basu–Pollack–Roy, Proposition 2.40, p. 48). -/
+/-- A monic polynomial over a real closed field all of whose roots in $`R[i]` lie in the sector
+$`B` is normal (Basu–Pollack–Roy, Proposition 2.40, p. 48). -/
 theorem isNormal_of_forall_mem_sector {T : R[X]} (hT : T.Monic)
     (h : ∀ z ∈ (T.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots, z ∈ sector) :
     IsNormal T :=
@@ -161,8 +168,8 @@ theorem isNormal_of_forall_mem_sector {T : R[X]} (hT : T.Monic)
       obtain ⟨hre, him⟩ := mem_sector.mp hz
       exact isNormal_X_sq_sub_C_mul_X_add_C hre him)
 
-/-- **No sign variation** (Basu–Pollack–Roy, Proposition 2.39, p. 47). If all roots in `R[i]`
-of a polynomial `T` over a real closed field have nonpositive real part, then `T` has no sign
+/-- *No sign variation* (Basu–Pollack–Roy, Proposition 2.39, p. 47). If all roots in $`R[i]` of a
+polynomial {lean}`T` over a real closed field have nonpositive real part, then {lean}`T` has no sign
 variation. -/
 theorem signVariations_eq_zero_of_forall_re_nonpos {T : R[X]}
     (h : ∀ z ∈ (T.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots, z.re ≤ 0) :
@@ -175,7 +182,7 @@ theorem signVariations_eq_zero_of_forall_re_nonpos {T : R[X]}
   exact signVariations_eq_zero_of_forall_coeff_nonneg
     (coeff_nonneg_of_forall_re_nonpos hT' (hroots ▸ h))
 
-/-- A polynomial over a real closed field all of whose roots in `R[i]` lie in the sector `B` has
+/-- A polynomial over a real closed field all of whose roots in $`R[i]` lie in the sector $`B` has
 no sign variation. -/
 theorem signVariations_eq_zero_of_forall_mem_sector {T : R[X]}
     (h : ∀ z ∈ (T.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots, z ∈ sector) :
@@ -183,10 +190,10 @@ theorem signVariations_eq_zero_of_forall_mem_sector {T : R[X]}
   signVariations_eq_zero_of_forall_re_nonpos fun z hz => (mem_sector.mp (h z hz)).1
 
 open scoped Classical in
-/-- **One sign variation** (Basu–Pollack–Roy, Propositions 2.40 and 2.44, pp. 48–49). If all
-roots in `R[i]` of a polynomial `T` over a real closed field, except at most one counted with
-multiplicity, lie in the sector `B`, then the number of sign variations of `T` is the number of
-roots outside `B`. For `T = 0` both numbers are `0`. -/
+/-- *One sign variation* (Basu–Pollack–Roy, Propositions 2.40 and 2.44, pp. 48–49). If all roots in
+$`R[i]` of a polynomial {lean}`T` over a real closed field, except at most one counted with
+multiplicity, lie in the sector $`B`, then the number of sign variations of {lean}`T` is the number
+of roots outside $`B`. For $`T = 0` both numbers are $`0`. -/
 theorem signVariations_eq_countP_not_mem_sector {T : R[X]}
     (h : (T.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots.countP (· ∉ sector) ≤ 1) :
     T.signVariations =

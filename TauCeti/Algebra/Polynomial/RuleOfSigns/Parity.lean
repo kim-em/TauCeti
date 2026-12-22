@@ -8,16 +8,18 @@ module
 public import Mathlib.Basic.Sign.Basic
 public import TauCeti.Algebra.Polynomial.LinearFactor.Basic
 
+set_option doc.verso true
+
 /-! # Signs of trailing coefficients of products of linear factors
 
-For the product of linear factors `X - a` over a multiset of elements of an ordered ring, the
-lowest nonzero coefficient has the sign `(-1) ^ m`, with `m` the number of positive `a`.
+For the product of linear factors $`X - a` over a multiset of elements of an ordered ring, the
+lowest nonzero coefficient has the sign $`(-1)^m`, with $`m` the number of positive $`a`.
 This is the sign bookkeeping behind the parity part of Descartes' rule of signs over a
 real closed field.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Section 2.2.1.
 -/
 
@@ -27,9 +29,9 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The lowest nonzero coefficient of `∏ (X - a)` over a multiset of elements of an ordered ring
-has the sign `(-1) ^ m`, where `m` is the number of positive elements, counted with
-multiplicity. -/
+/-- The lowest nonzero coefficient of {lean}`(s.map fun a => X - C a).prod` over a multiset of
+elements of an ordered ring has the sign $`(-1)^m`, where $`m` is the number of positive elements,
+counted with multiplicity. -/
 theorem sign_trailingCoeff_multiset_prod_X_sub_C (s : Multiset R) :
     SignType.sign (s.map fun a => X - C a).prod.trailingCoeff = (-1) ^ s.countP (0 < ·) := by
   induction s using Multiset.induction_on with

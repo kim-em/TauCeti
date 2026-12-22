@@ -2817,3 +2817,5 @@
 2026-12-22 12:37:39 pause: avail 31 GB, load 517
 2026-12-22 12:37:45 pause: avail 32 GB, load 514
 2026-12-22 12:37:45 pause: avail 31 GB, load 514
+2026-12-22 21:55:47 start parallel=24 chunks=all
+2026-12-22 21:55:47 chunk 1: 500 files from TauCeti/Algebra/Order/BigOperators/Sum/MaxSubsetSum.lean to TauCeti/Algebra/Star/Jordan/Basic.lean

@@ -10,47 +10,51 @@ public import Mathlib.Algebra.Field.Subfield.Basic
 public import Mathlib.Topology.Homeomorph.Lemmas
 import TauCeti.Algebra.Order.Ring.Ordering.Basic
 import TauCeti.Topology.Compactness.InverseSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # The space of orderings of a directed union of subfields
 
-Let a field `F` be the directed union of subfields `S i`. An ordering of `F` restricts to an
-ordering of every `S i`, and these restrictions are compatible: restricting the ordering of `S j`
-to a smaller `S i` gives the ordering of `S i`. Conversely, a compatible family of orderings of the
-`S i` glues to a unique ordering of `F`, whose positive cone is the union of the positive cones of
-the family. So the restriction maps identify the space of orderings of `F` with the inverse limit
-of the spaces of orderings of the `S i`, and since both sides are compact Hausdorff this is a
-homeomorphism.
+Let a field $`F` be the directed union of subfields $`S(i)`. An ordering of $`F` restricts to an
+ordering of every $`S(i)`, and these restrictions are compatible: restricting the ordering of
+$`S(j)` to a smaller $`S(i)` gives the ordering of $`S(i)`. Conversely, a compatible family of
+orderings of the $`S(i)` glues to a unique ordering of $`F`, whose positive cone is the union of the
+positive cones of the family. So the restriction maps identify the space of orderings of $`F` with
+the inverse limit of the spaces of orderings of the $`S(i)`, and since both sides are compact
+Hausdorff this is a homeomorphism.
 
-The inverse limit of nonempty closed subsets of the spaces of orderings of the `S i`, compatible
-with restriction, is nonempty, by compactness of the spaces of orderings. Through
-the identification this produces an ordering of `F` whose restriction to each `S i` lies in the
-prescribed closed subset. Read contrapositively: if no ordering of `F` restricts into every `Z i`,
-then some `Z i` is empty. This is how a statement about the orderings of a field is reduced to
-the same statement for its finitely generated subfields.
+The inverse limit of nonempty closed subsets of the spaces of orderings of the $`S(i)`, compatible
+with restriction, is nonempty, by compactness of the spaces of orderings. Through the identification
+this produces an ordering of $`F` whose restriction to each $`S(i)` lies in the prescribed closed
+subset. Read contrapositively: if no ordering of $`F` restricts into every $`Z(i)`, then some
+$`Z(i)` is empty. This is how a statement about the orderings of a field is reduced to the same
+statement for its finitely generated subfields.
 
 ## Main definitions
 
-* `TauCeti.OrderingSpace.inverseLimit S`: the compatible families of orderings of the subfields
-  `S i`, the inverse limit of their spaces of orderings along restriction.
-* `TauCeti.OrderingSpace.inverseLimitHomeomorph`: for a directed family of subfields covering
-  `F`, the homeomorphism between the space of orderings of `F` and this inverse limit, given by
-  restriction.
+* {forward}`TauCeti.OrderingSpace.inverseLimit` $`S`: the compatible families of orderings of the
+  subfields $`S(i)`, the inverse limit of their spaces of orderings along restriction.
+* {forward}`TauCeti.OrderingSpace.inverseLimitHomeomorph`: for a directed family of subfields
+  covering $`F`, the homeomorphism between the space of orderings of $`F` and this inverse limit,
+  given by restriction.
 
 ## Main results
 
-* `TauCeti.OrderingSpace.eq_of_forall_comap_subtype_eq`: an ordering of `F` is determined by its
-  restrictions to a family of subfields covering `F`.
-* `TauCeti.OrderingSpace.exists_forall_comap_subtype_eq`: a compatible family of orderings of a
-  directed family of subfields covering `F` is the family of restrictions of an ordering of `F`.
-* `TauCeti.OrderingSpace.nonempty_inverseLimit_inter_pi`: the inverse limit of nonempty closed
-  subsets, compatible with restriction, is nonempty.
-* `TauCeti.OrderingSpace.exists_forall_comap_subtype_mem`: for such subsets, some ordering of `F`
-  restricts into each of them.
+* {forward}`TauCeti.OrderingSpace.eq_of_forall_comap_subtype_eq`: an ordering of $`F` is determined
+  by its restrictions to a family of subfields covering $`F`.
+* {forward}`TauCeti.OrderingSpace.exists_forall_comap_subtype_eq`: a compatible family of orderings
+  of a directed family of subfields covering $`F` is the family of restrictions of an ordering of
+  $`F`.
+* {forward}`TauCeti.OrderingSpace.nonempty_inverseLimit_inter_pi`: the inverse limit of nonempty
+  closed subsets, compatible with restriction, is nonempty.
+* {forward}`TauCeti.OrderingSpace.exists_forall_comap_subtype_mem`: for such subsets, some ordering
+  of $`F` restricts into each of them.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer (1998), §7.1.
-* O. Benoist, *The period-index problem for real surfaces*, Publ. Math. IHÉS 130 (2019), §6.4.
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer (1998), §7.1.
+* O. Benoist, _The period-index problem for real surfaces_, Publ. Math. IHÉS 130 (2019), §6.4.
 -/
 
 public section
@@ -63,9 +67,9 @@ variable {F : Type*} [Field F] {ι : Type*} {S : ι → Subfield F}
 
 /-! ### Restriction between subfields
 
-`Subfield.inclusion` is the identity on underlying elements of `F`, so after unfolding membership
-in a restricted cone with `TauCeti.OrderingSpace.mem_comap_cone`, both sides of each of these
-equalities test membership of the same element. -/
+{name}`Subfield.inclusion` is the identity on underlying elements of $`F`, so after unfolding
+membership in a restricted cone with {name}`TauCeti.OrderingSpace.mem_comap_cone`, both sides of
+each of these equalities test membership of the same element. -/
 
 section Inclusion
 
@@ -85,8 +89,8 @@ private theorem comap_inclusion_rfl {K : Subfield F} (P : OrderingSpace K) :
   simp only [mem_comap_cone]
   rfl
 
-/-- Restricting an ordering of `F` to a subfield and then to a smaller one is restricting it to
-the smaller one directly. -/
+/-- Restricting an ordering of {lean}`F` to a subfield and then to a smaller one is restricting it
+to the smaller one directly. -/
 private theorem comap_inclusion_comap_subtype {K₁ K₂ : Subfield F} (h : K₁ ≤ K₂)
     (P : OrderingSpace F) :
     comap (Subfield.inclusion h) (comap K₂.subtype P) = comap K₁.subtype P := by
@@ -99,13 +103,13 @@ end Inclusion
 /-! ### The inverse limit of the spaces of orderings of the subfields -/
 
 variable (S) in
-/-- The **inverse limit** of the spaces of orderings of a family of subfields `S i` of `F`: the
-families of orderings of the `S i` compatible with restriction, so that whenever `S i ≤ S j`, the
-ordering of `S j` restricts to the ordering of `S i`. -/
+/-- The *inverse limit* of the spaces of orderings of a family of subfields $`S(i)` of {lean}`F`:
+the families of orderings of the $`S(i)` compatible with restriction, so that whenever
+$`S i \le S j`, the ordering of $`S(j)` restricts to the ordering of $`S(i)`. -/
 def inverseLimit : Set (∀ i, OrderingSpace (S i)) :=
   {p | ∀ ⦃i j⦄ (h : S i ≤ S j), comap (Subfield.inclusion h) (p j) = p i}
 
-/-- Unfolds `TauCeti.OrderingSpace.inverseLimit`. -/
+/-- Unfolds {name}`TauCeti.OrderingSpace.inverseLimit`. -/
 @[simp]
 theorem mem_inverseLimit {p : ∀ i, OrderingSpace (S i)} :
     p ∈ inverseLimit S ↔
@@ -119,12 +123,14 @@ theorem isClosed_inverseLimit : IsClosed (inverseLimit S) := by
   exact isClosed_iInter fun i ↦ isClosed_iInter fun j ↦ isClosed_iInter fun h ↦ isClosed_eq
     ((comap (Subfield.inclusion h)).continuous.comp (continuous_apply j)) (continuous_apply i)
 
-/-- The restrictions of an ordering of `F` to the subfields `S i` form a compatible family. -/
+/-- The restrictions of an ordering of {lean}`F` to the subfields {lean}`S i` form a compatible
+family. -/
 theorem comap_subtype_mem_inverseLimit (P : OrderingSpace F) :
     (fun i ↦ comap (S i).subtype P) ∈ inverseLimit S :=
   fun _ _ h ↦ comap_inclusion_comap_subtype h P
 
-/-- An ordering of `F` is determined by its restrictions to a family of subfields covering `F`. -/
+/-- An ordering of {lean}`F` is determined by its restrictions to a family of subfields covering
+{lean}`F`. -/
 theorem eq_of_forall_comap_subtype_eq (hS : ∀ x, ∃ i, x ∈ S i) {P P' : OrderingSpace F}
     (h : ∀ i, comap (S i).subtype P = comap (S i).subtype P') : P = P' := by
   ext x
@@ -139,8 +145,8 @@ section Glue
 
 variable {p : ∀ i, OrderingSpace (S i)}
 
-/-- Along `S i ≤ S j`, the image in `F` of the cone of a compatible family at `i` lies in its
-image at `j`. -/
+/-- Along {lean}`S i ≤ S j`, the image in {lean}`F` of the cone of a compatible family at {lean}`i`
+lies in its image at {lean}`j`. -/
 private theorem map_cone_le_map_cone (hp : p ∈ inverseLimit S) {i j : ι} (h : S i ≤ S j) :
     (p i).cone.map (S i).subtype ≤ (p j).cone.map (S j).subtype := by
   rintro _ ⟨a, ha, rfl⟩
@@ -152,8 +158,8 @@ private theorem directed_map_cone (hd : Directed (· ≤ ·) S) (hp : p ∈ inve
   let ⟨k, hik, hjk⟩ := hd i j
   ⟨k, map_cone_le_map_cone hp hik, map_cone_le_map_cone hp hjk⟩
 
-/-- An element of `S i` lies in the union of the cones of a compatible family over a directed
-family of subfields exactly when it lies in the cone at `i`. -/
+/-- An element of {lean}`S i` lies in the union of the cones of a compatible family over a directed
+family of subfields exactly when it lies in the cone at {lean}`i`. -/
 private theorem mem_iSup_map_cone_iff (hd : Directed (· ≤ ·) S) (hp : p ∈ inverseLimit S)
     {i : ι} (a : S i) :
     (a : F) ∈ ⨆ j, (p j).cone.map (S j).subtype ↔ a ∈ (p i).cone := by
@@ -168,7 +174,7 @@ private theorem mem_iSup_map_cone_iff (hd : Directed (· ≤ ·) S) (hp : p ∈ 
   exact Subtype.ext hba.symm
 
 /-- The union of the cones of a compatible family of orderings of a directed family of subfields
-covering `F` is an ordering of `F`. -/
+covering {lean}`F` is an ordering of {lean}`F`. -/
 private theorem isOrdering_iSup_map_cone (hd : Directed (· ≤ ·) S) (hS : ∀ x, ∃ i, x ∈ S i)
     (hp : p ∈ inverseLimit S) :
     (⨆ j, (p j).cone.map (S j).subtype).IsOrdering := by
@@ -183,9 +189,9 @@ private theorem isOrdering_iSup_map_cone (hd : Directed (· ≤ ·) S) (hS : ∀
       h ▸ Subsemiring.mem_top _
   exact (Subsemiring.IsPreordering.of_isSpanning hs hne).isOrdering_of_isSpanning hs
 
-/-- **Gluing orderings.** A compatible family of orderings of a directed family of subfields
-covering `F` is the family of restrictions of an ordering of `F`. The ordering is unique by
-`TauCeti.OrderingSpace.eq_of_forall_comap_subtype_eq`. -/
+/-- *Gluing orderings.* A compatible family of orderings of a directed family of subfields covering
+{lean}`F` is the family of restrictions of an ordering of {lean}`F`. The ordering is unique by
+{name}`TauCeti.OrderingSpace.eq_of_forall_comap_subtype_eq`. -/
 theorem exists_forall_comap_subtype_eq (hd : Directed (· ≤ ·) S) (hS : ∀ x, ∃ i, x ∈ S i)
     (hp : p ∈ inverseLimit S) : ∃ P : OrderingSpace F, ∀ i, comap (S i).subtype P = p i :=
   ⟨⟨_, isOrdering_iSup_map_cone hd hS hp⟩, fun i ↦ by
@@ -197,9 +203,9 @@ end Glue
 
 /-! ### The homeomorphism with the inverse limit -/
 
-/-- **The space of orderings of a directed union is the inverse limit.** For a directed family of
-subfields `S i` covering `F`, restriction is a homeomorphism from the space of orderings of `F`
-onto the inverse limit of the spaces of orderings of the `S i`. -/
+/-- *The space of orderings of a directed union is the inverse limit.* For a directed family of
+subfields $`S(i)` covering {lean}`F`, restriction is a homeomorphism from the space of orderings of
+{lean}`F` onto the inverse limit of the spaces of orderings of the $`S(i)`. -/
 noncomputable def inverseLimitHomeomorph (hd : Directed (· ≤ ·) S) (hS : ∀ x, ∃ i, x ∈ S i) :
     OrderingSpace F ≃ₜ inverseLimit S :=
   Continuous.homeoOfEquivCompactToT2
@@ -216,7 +222,8 @@ theorem inverseLimitHomeomorph_apply (hd : Directed (· ≤ ·) S) (hS : ∀ x, 
     (inverseLimitHomeomorph hd hS P : ∀ i, OrderingSpace (S i)) i = comap (S i).subtype P :=
   (rfl)
 
-/-- The ordering of `F` glued from a compatible family restricts to each member of the family. -/
+/-- The ordering of {lean}`F` glued from a compatible family restricts to each member of the family.
+-/
 @[simp]
 theorem comap_subtype_inverseLimitHomeomorph_symm (hd : Directed (· ≤ ·) S)
     (hS : ∀ x, ∃ i, x ∈ S i) (p : inverseLimit S) (i : ι) :
@@ -226,11 +233,11 @@ theorem comap_subtype_inverseLimitHomeomorph_symm (hd : Directed (· ≤ ·) S)
 
 /-! ### Inverse limits of closed subsets -/
 
-/-- **Inverse limits of closed subsets are nonempty.** Let `Z i` be nonempty closed subsets of the
-spaces of orderings of a directed family of subfields `S i`, such that restriction from `S j` to
-a smaller `S i` maps `Z j` into `Z i`. Then some compatible family of orderings has its member at
-each `i` in `Z i`. Equivalently, if the inverse limit of the `Z i` is empty, then some `Z i` is
-empty. -/
+/-- *Inverse limits of closed subsets are nonempty.* Let $`Z(i)` be nonempty closed subsets of the
+spaces of orderings of a directed family of subfields $`S(i)`, such that restriction from $`S(j)` to
+a smaller $`S(i)` maps $`Z(j)` into $`Z(i)`. Then some compatible family of orderings has its member
+at each $`i` in $`Z(i)`. Equivalently, if the inverse limit of the $`Z(i)` is empty, then some
+$`Z(i)` is empty. -/
 theorem nonempty_inverseLimit_inter_pi (hd : Directed (· ≤ ·) S)
     (Z : ∀ i, Set (OrderingSpace (S i))) (hZc : ∀ i, IsClosed (Z i)) (hZn : ∀ i, (Z i).Nonempty)
     (hZ : ∀ ⦃i j⦄ (h : S i ≤ S j), MapsTo (comap (Subfield.inclusion h)) (Z j) (Z i)) :
@@ -249,11 +256,11 @@ theorem nonempty_inverseLimit_inter_pi (hd : Directed (· ≤ ·) S)
     ((comap (Subfield.inclusion h)).continuous.comp continuous_subtypeVal).subtype_mk _
   exact ⟨fun i ↦ x i, fun _ _ h ↦ congrArg Subtype.val (hx h), fun i _ ↦ (x i).property⟩
 
-/-- **Orderings with prescribed restrictions.** Let `F` be the directed union of subfields `S i`,
-and let `Z i` be nonempty closed subsets of the spaces of orderings of the `S i` such that
-restriction from `S j` to a smaller `S i` maps `Z j` into `Z i`. Then some ordering of `F`
-restricts into `Z i` for every `i`. Contrapositively, if no ordering of `F` does, then some `Z i`
-is empty. -/
+/-- *Orderings with prescribed restrictions.* Let {lean}`F` be the directed union of subfields
+$`S(i)`, and let $`Z(i)` be nonempty closed subsets of the spaces of orderings of the $`S(i)` such
+that restriction from $`S(j)` to a smaller $`S(i)` maps $`Z(j)` into $`Z(i)`. Then some ordering of
+{lean}`F` restricts into $`Z(i)` for every $`i`. Contrapositively, if no ordering of {lean}`F` does,
+then some $`Z(i)` is empty. -/
 theorem exists_forall_comap_subtype_mem (hd : Directed (· ≤ ·) S) (hS : ∀ x, ∃ i, x ∈ S i)
     (Z : ∀ i, Set (OrderingSpace (S i))) (hZc : ∀ i, IsClosed (Z i)) (hZn : ∀ i, (Z i).Nonempty)
     (hZ : ∀ ⦃i j⦄ (h : S i ≤ S j), MapsTo (comap (Subfield.inclusion h)) (Z j) (Z i)) :

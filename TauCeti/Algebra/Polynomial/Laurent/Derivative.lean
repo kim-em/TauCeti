@@ -7,40 +7,47 @@ module
 
 public import Mathlib.Algebra.Polynomial.Derivation
 public import Mathlib.Algebra.Polynomial.Laurent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of Laurent polynomials
 
-Over a ring `R`, the formal derivative `d/dT` of Laurent polynomials sends `a Tⁿ` to `n a Tⁿ⁻¹`
-for every integer `n`, so the coefficient of `Tⁿ` in `f'` is `n + 1` times the coefficient of
-`Tⁿ⁺¹` in `f`. It satisfies the product rule, extends `Polynomial.derivative` along
-`Polynomial.toLaurent`, and kills the constants; without additive torsion its kernel is exactly
-the constants. For commutative `R` it is bundled as a derivation `LaurentPolynomial.derivative'`,
-following `Polynomial.derivative'`.
+Over a ring $`R`, the formal derivative $`d/dT` of Laurent polynomials sends $`a T^n` to
+$`n a T^{n-1}` for every integer $`n`, so the coefficient of $`T^n` in $`f'` is $`n + 1` times the
+coefficient of $`T^{n+1}` in $`f`. It satisfies the product rule, extends
+{name}`Polynomial.derivative` along {name}`Polynomial.toLaurent`, and kills the constants; without
+additive torsion its kernel is exactly the constants. For commutative $`R` it is bundled as a
+derivation {forward}`LaurentPolynomial.derivative'`, following {name}`Polynomial.derivative'`.
 
-The residue of the form `f dT` is the coefficient of `T⁻¹` in `f`. Since `n Tⁿ⁻¹` has residue zero
-for every `n`, every derivative has residue zero, and the product rule gives integration by parts
-`Res(f dg) = -Res((df) g)`. These are the Laurent-polynomial counterparts of the derivative and
-residue of Laurent series: the embedding of Laurent polynomials into Laurent series commutes with
-the derivatives (`LaurentPolynomial.toLaurentSeries_derivative`) and carries the residue
-`Res(f dg)` of Laurent polynomials to the Laurent-series residue pairing
-(`LaurentSeries.residuePairing_toLaurentSeries`).
+The residue of the form $`f\,dT` is the coefficient of $`T^{-1}` in $`f`. Since $`n T^{n-1}` has
+residue zero for every $`n`, every derivative has residue zero, and the product rule gives
+integration by parts $`\operatorname{Res}(f\,dg) = -\operatorname{Res}((df)\,g)`. These are the
+Laurent-polynomial counterparts of the derivative and residue of Laurent series: the embedding of
+Laurent polynomials into Laurent series commutes with the derivatives
+({name (scope := "TauCeti.RingTheory.LaurentSeries.LaurentPolynomial")}`LaurentPolynomial.toLaurentSeries_derivative`)
+and carries the residue $`\operatorname{Res}(f\,dg)` of Laurent polynomials to the Laurent-series
+residue pairing
+({name (scope := "TauCeti.RingTheory.LaurentSeries.ResiduePairing")}`LaurentSeries.residuePairing_toLaurentSeries`).
 
 ## Main definitions
 
-* `LaurentPolynomial.derivative`: the formal derivative of Laurent polynomials.
-* `LaurentPolynomial.derivative'`: the formal derivative as a derivation, for commutative `R`.
+* {forward}`LaurentPolynomial.derivative`: the formal derivative of Laurent polynomials.
+* {forward}`LaurentPolynomial.derivative'`: the formal derivative as a derivation, for commutative
+  $`R`.
 
 ## Main results
 
-* `LaurentPolynomial.derivative_C_mul_T`: the derivative of `a Tⁿ` is `n a Tⁿ⁻¹`.
-* `LaurentPolynomial.coeff_derivative`: the coefficient formula for the derivative.
-* `LaurentPolynomial.derivative_mul`: the product rule.
-* `LaurentPolynomial.derivative_toLaurent`: compatibility with `Polynomial.derivative`.
-* `LaurentPolynomial.derivative_eq_zero_iff_exists_C`: without additive torsion, the kernel of the
-  derivative consists of the constants.
-* `LaurentPolynomial.coeff_neg_one_derivative`: a derivative has residue zero.
-* `LaurentPolynomial.coeff_neg_one_mul_derivative`: integration by parts for residues.
+* {forward}`LaurentPolynomial.derivative_C_mul_T`: the derivative of $`a T^n` is $`n a T^{n-1}`.
+* {forward}`LaurentPolynomial.coeff_derivative`: the coefficient formula for the derivative.
+* {forward}`LaurentPolynomial.derivative_mul`: the product rule.
+* {forward}`LaurentPolynomial.derivative_toLaurent`: compatibility with
+  {name}`Polynomial.derivative`.
+* {forward}`LaurentPolynomial.derivative_eq_zero_iff_exists_C`: without additive torsion, the kernel
+  of the derivative consists of the constants.
+* {forward}`LaurentPolynomial.coeff_neg_one_derivative`: a derivative has residue zero.
+* {forward}`LaurentPolynomial.coeff_neg_one_mul_derivative`: integration by parts for residues.
 -/
 
 public section
@@ -55,15 +62,15 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- The **formal derivative** `d/dT` of Laurent polynomials, sending `a Tⁿ` to `n a Tⁿ⁻¹` for every
-integer `n`. -/
+/-- The *formal derivative* $`d/dT` of Laurent polynomials, sending $`a T^n` to $`n a T^{n-1}` for
+every integer $`n`. -/
 noncomputable def derivative : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹] :=
   (Finsupp.lsum ℕ fun n : ℤ ↦ n • AddMonoidAlgebra.lsingle (R := R) (n - 1)).comp
     (AddMonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
-/-- The derivative of the monomial `a Tⁿ`, written with `AddMonoidAlgebra.single`. The `simp`
-normal form of a Laurent monomial is `C a * T n`, handled by
-`LaurentPolynomial.derivative_C_mul_T`. -/
+/-- The derivative of the monomial $`a T^n`, written with {name}`AddMonoidAlgebra.single`. The
+{tactic}`simp` normal form of a Laurent monomial is {lean}`C a * T n`, handled by
+{forward}`LaurentPolynomial.derivative_C_mul_T`. -/
 theorem derivative_single (n : ℤ) (a : R) :
     derivative (.single n a : R[T;T⁻¹]) = .single (n - 1) (a * n) := by
   rw [derivative, LinearMap.comp_apply]
@@ -72,13 +79,13 @@ theorem derivative_single (n : ℤ) (a : R) :
     AddMonoidAlgebra.lsingle_apply]
   rw [AddMonoidAlgebra.smul_single, zsmul_eq_mul']
 
-/-- The derivative of `a Tⁿ` is `n a Tⁿ⁻¹`, for every integer `n`. -/
+/-- The derivative of $`a T^n` is $`n a T^{n-1}`, for every integer {lean}`n`. -/
 @[simp]
 theorem derivative_C_mul_T (a : R) (n : ℤ) :
     derivative (C a * T n) = C (a * n) * T (n - 1) := by
   rw [← single_eq_C_mul_T, ← single_eq_C_mul_T, derivative_single]
 
-/-- The derivative of `Tⁿ` is `n Tⁿ⁻¹`, for every integer `n`. -/
+/-- The derivative of $`T^n` is $`n T^{n-1}`, for every integer {lean}`n`. -/
 @[simp]
 theorem derivative_T (n : ℤ) : derivative (T n : R[T;T⁻¹]) = (n : R[T;T⁻¹]) * T (n - 1) := by
   simpa using derivative_C_mul_T (1 : R) n
@@ -88,12 +95,13 @@ theorem derivative_T (n : ℤ) : derivative (T n : R[T;T⁻¹]) = (n : R[T;T⁻�
 theorem derivative_C (a : R) : derivative (C a : R[T;T⁻¹]) = 0 := by
   simpa using derivative_C_mul_T a 0
 
-/-- The derivative of `1` is zero. -/
+/-- The derivative of $`1` is zero. -/
 @[simp]
 theorem derivative_one : derivative (1 : R[T;T⁻¹]) = 0 := by
   simpa using derivative_C (1 : R)
 
-/-- The coefficient of `Tⁿ` in `f'` is `n + 1` times the coefficient of `Tⁿ⁺¹` in `f`. -/
+/-- The coefficient of $`T^n` in $`f'` is $`n + 1` times the coefficient of $`T^{n+1}` in {lean}`f`.
+-/
 @[simp]
 theorem coeff_derivative (f : R[T;T⁻¹]) (n : ℤ) :
     (derivative f).coeff n = f.coeff (n + 1) * (n + 1) := by
@@ -106,16 +114,17 @@ theorem coeff_derivative (f : R[T;T⁻¹]) (n : ℤ) :
     · rw [← h, Int.cast_add, Int.cast_one]
     · rw [zero_mul]
 
-/-- The coefficient of `Tⁿ⁻¹` in `f'` is `n` times the coefficient of `Tⁿ` in `f`. -/
+/-- The coefficient of $`T^{n-1}` in $`f'` is {lean}`n` times the coefficient of $`T^n` in
+{lean}`f`. -/
 theorem coeff_derivative_sub_one (f : R[T;T⁻¹]) (n : ℤ) :
     (derivative f).coeff (n - 1) = f.coeff n * n := by
   simp
 
-/-- **A derivative has residue zero**: the coefficient of `T⁻¹` in `f'` vanishes. -/
+/-- *A derivative has residue zero*: the coefficient of $`T^{-1}` in $`f'` vanishes. -/
 theorem coeff_neg_one_derivative (f : R[T;T⁻¹]) : (derivative f).coeff (-1) = 0 := by
   simp
 
-/-- **The product rule** for the derivative of Laurent polynomials. -/
+/-- *The product rule* for the derivative of Laurent polynomials. -/
 theorem derivative_mul (f g : R[T;T⁻¹]) :
     derivative (f * g) = derivative f * g + f * derivative g := by
   induction f using LaurentPolynomial.induction_on' with
@@ -133,7 +142,7 @@ theorem derivative_mul (f g : R[T;T⁻¹]) :
       simp only [Int.cast_add, mul_add, mul_assoc, (Int.cast_commute m b).eq]
 
 /-- The derivative of Laurent polynomials extends the derivative of polynomials along
-`Polynomial.toLaurent`. -/
+{name}`Polynomial.toLaurent`. -/
 @[simp]
 theorem derivative_toLaurent (p : R[X]) :
     derivative (toLaurent p) = toLaurent (Polynomial.derivative p) := by
@@ -143,7 +152,7 @@ theorem derivative_toLaurent (p : R[X]) :
     -- The exponent `n - 1` is truncated subtraction in `ℕ`, so `n = 0` is treated separately.
     rcases n with _ | n <;> simp
 
-/-- **The kernel of the derivative.** Without additive torsion in `R`, a Laurent
+/-- *The kernel of the derivative.* Without additive torsion in {lean}`R`, a Laurent
 polynomial has derivative zero exactly when it is a constant. -/
 theorem derivative_eq_zero_iff_exists_C [IsAddTorsionFree R] {f : R[T;T⁻¹]} :
     derivative f = 0 ↔ ∃ c : R, C c = f := by
@@ -158,9 +167,9 @@ theorem derivative_eq_zero_iff_exists_C [IsAddTorsionFree R] {f : R[T;T⁻¹]} :
   · rintro ⟨c, rfl⟩
     exact derivative_C c
 
-/-- **Integration by parts** for residues of Laurent polynomials: `Res(f dg) = -Res((df) g)`,
-where the residue is the coefficient of `T⁻¹`. The factor order is kept, since `R` need not be
-commutative. -/
+/-- *Integration by parts* for residues of Laurent polynomials:
+$`\operatorname{Res}(f\,dg) = -\operatorname{Res}((df)\,g)`, where the residue is the coefficient of
+$`T^{-1}`. The factor order is kept, since {lean}`R` need not be commutative. -/
 theorem coeff_neg_one_mul_derivative (f g : R[T;T⁻¹]) :
     (f * derivative g).coeff (-1) = -(derivative f * g).coeff (-1) := by
   have h := coeff_neg_one_derivative (f * g)
@@ -182,7 +191,7 @@ noncomputable def derivative' : Derivation R R[T;T⁻¹] R[T;T⁻¹] where
 
 variable {R}
 
-/-- The derivation `LaurentPolynomial.derivative' R` evaluates as the formal derivative. -/
+/-- The derivation {lean}`LaurentPolynomial.derivative' R` evaluates as the formal derivative. -/
 @[simp]
 theorem derivative'_apply (f : R[T;T⁻¹]) : derivative' R f = derivative f := (rfl)
 

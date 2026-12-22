@@ -9,19 +9,23 @@ public import Mathlib.Algebra.Polynomial.PartialFractions
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.RingDivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial fractions with two denominators in the polynomial ring
 
 Mathlib states the two-denominator partial fraction decomposition
-(`Polynomial.div_eq_quo_add_rem_div_add_rem_div`) in a field containing `R[X]`, which needs `R`
-to be a domain. Over an arbitrary commutative ring, the polynomial-level form
-`f = q g₁ g₂ + r₁ g₂ + r₂ g₁` with `deg rᵢ < deg gᵢ`, for monic coprime `g₁` and `g₂`, is the
-two-denominator case of `Polynomial.eq_quo_mul_prod_add_sum_rem_mul_prod`
-(`Polynomial.eq_quo_mul_mul_add_rem_mul_add_rem_mul`).
+({name}`Polynomial.div_eq_quo_add_rem_div_add_rem_div`) in a field containing $`R[X]`, which needs
+$`R` to be a domain. Over an arbitrary commutative ring, the polynomial-level form
+$`f = q g_1 g_2 + r_1 g_2 + r_2 g_1` with $`\deg r_i < \deg g_i`, for monic coprime $`g_1` and
+$`g_2`, is the two-denominator case of {name}`Polynomial.eq_quo_mul_prod_add_sum_rem_mul_prod`
+({forward}`Polynomial.eq_quo_mul_mul_add_rem_mul_add_rem_mul`).
 
-When `g` is monic and `g(a)` is a unit, `(X - a) ^ n` and `g` are coprime, so every `f` is
-`K (X - a) ^ n + ρ g` with `deg ρ < n` (`Polynomial.exists_eq_mul_X_sub_C_pow_add_mul`).
+When $`g` is monic and $`g(a)` is a unit, $`(X - a)^n` and $`g` are coprime, so every $`f` is
+$`K (X - a)^n + \rho g` with $`\deg \rho < n`
+({forward}`Polynomial.exists_eq_mul_X_sub_C_pow_add_mul`).
 -/
 
 public section
@@ -30,9 +34,9 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- Let `g₁` and `g₂` be monic and coprime. Then every `f` can be written as
-`q g₁ g₂ + r₁ g₂ + r₂ g₁` with `deg rᵢ < deg gᵢ`: the partial fraction decomposition of
-`f / (g₁ g₂)` with the denominator cleared. -/
+/-- Let {lean}`g₁` and {lean}`g₂` be monic and coprime. Then every {lean}`f` can be written as
+$`q g_1 g_2 + r_1 g_2 + r_2 g_1` with $`\deg r_i < \deg g_i`: the partial fraction decomposition of
+$`f / (g_1 g_2)` with the denominator cleared. -/
 theorem eq_quo_mul_mul_add_rem_mul_add_rem_mul [Nontrivial R] (f : R[X]) {g₁ g₂ : R[X]}
     (hg₁ : g₁.Monic) (hg₂ : g₂.Monic) (hcoprime : IsCoprime g₁ g₂) :
     ∃ q r₁ r₂ : R[X], r₁.degree < g₁.degree ∧ r₂.degree < g₂.degree ∧
@@ -46,8 +50,9 @@ theorem eq_quo_mul_mul_add_rem_mul_add_rem_mul [Nontrivial R] (f : R[X]) {g₁ g
     by simpa using hr 1 (Finset.mem_univ 1), ?_⟩
   simpa [Fin.prod_univ_two, Fin.sum_univ_two, e₀, e₁, add_assoc] using hf
 
-/-- If `g` is monic and `g(a)` is a unit, every `f` is `K (X - a) ^ n + ρ g` with `deg ρ < n`: the
-partial fraction decomposition of `f / ((X - a) ^ n g)` with the denominator cleared. -/
+/-- If {lean}`g` is monic and $`g(a)` is a unit, every {lean}`f` is $`K (X - a)^n + \rho g` with
+$`\deg \rho < n`: the partial fraction decomposition of $`f / ((X - a)^n g)` with the denominator
+cleared. -/
 theorem exists_eq_mul_X_sub_C_pow_add_mul (f : R[X]) {g : R[X]} (hg : g.Monic) {a : R}
     (hga : IsUnit (g.eval a)) (n : ℕ) :
     ∃ K ρ : R[X], f = K * (X - C a) ^ n + ρ * g ∧ ρ.degree < n := by

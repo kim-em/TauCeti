@@ -13,15 +13,16 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# $`\operatorname{negLog} : M^{m0} \to \operatorname{WithTop} M`
+# {forward}`WithZero.negLog` : $`M^{m0} \to \operatorname{WithTop}(M)`
 
-This file identifies {forward_lean (ns := WithZero)}`Mᵐ⁰ = WithZero (Multiplicative M)` with {forward_lean}`WithTop M`, in the form
-of the order-and-additive isomorphism
-`WithZero.orderAddIsoWithTop : (Additive Mᵐ⁰)ᵒᵈ ≃+o WithTop M`.
+This file identifies $`M^{m0} = \operatorname{WithZero}(\operatorname{Multiplicative}(M))` with
+{forward_lean}`WithTop M`, in the form of the order-and-additive isomorphism
+{forward}`WithZero.orderAddIsoWithTop` :
+$`(\operatorname{Additive}(M^{m0}))^{od} \simeq_{+o} \operatorname{WithTop}(M)`.
 
 The underlying map is {forward}`WithZero.negLog`, which is {name}`WithZero.log` in its "additive
-valuation" reading: instead of the junk value $`\log 0 = 0` we record $`0` as the genuine $`\top`, and
-we negate, so that the reversed order on $`M^{m0}` becomes the usual order on
+valuation" reading: instead of the junk value $`\log 0 = 0` we record $`0` as the genuine $`\top`,
+and we negate, so that the reversed order on $`M^{m0}` becomes the usual order on
 {forward_lean}`WithTop M`.
 
 Adapted from William Coram's [Mathlib PR
@@ -30,11 +31,14 @@ Adapted from William Coram's [Mathlib PR
 
 ## Main definitions
 
-* $`\operatorname{negLog} : M^{m0} \to \operatorname{WithTop} M`, sending $`0 \mapsto \top` and $`\exp m \mapsto -m`.
-* `WithZero.orderAddIsoWithTop : (Additive Mᵐ⁰)ᵒᵈ ≃+o WithTop M`, the order-and-additive
-  isomorphism underlying it. {forward_lean (ns := WithZero)}`(Additive Mᵐ⁰)ᵒᵈ` is the additive-with-$`\top` rendering of $`M^{m0}`
-  provided by {module}`Mathlib.Algebra.Order.GroupWithZero.Canonical`; this isomorphism turns it
-  into the familiar $`\operatorname{WithTop} M = M \cup \{\infty\}`.
+* {forward}`WithZero.negLog` : $`M^{m0} \to \operatorname{WithTop}(M)`, sending $`0 \mapsto \top`
+  and $`\exp m \mapsto -m`.
+* {forward}`WithZero.orderAddIsoWithTop` :
+  $`(\operatorname{Additive}(M^{m0}))^{od} \simeq_{+o} \operatorname{WithTop}(M)`, the
+  order-and-additive isomorphism underlying it. $`(\operatorname{Additive}(M^{m0}))^{od}` is the
+  additive-with-$`\top` rendering of $`M^{m0}` provided by
+  {module}`Mathlib.Algebra.Order.GroupWithZero.Canonical`; this isomorphism turns it into
+  the familiar $`\operatorname{WithTop}(M) = M \cup \{\infty\}`.
 * {forward}`WithZero.negLog_map`: naturality under additive maps, using {name}`WithZero.map'`
   on their multiplicative type tags.
 
@@ -110,8 +114,8 @@ variable (M) in
 /-- The order-and-additive isomorphism {lean}`(Additive Mᵐ⁰)ᵒᵈ ≃+o WithTop M` underlying
 {name}`negLog`.
 
-{lean}`(Additive Mᵐ⁰)ᵒᵈ` is the additive-with-$`\top` rendering of $`M^{m0}`; this isomorphism turns it
-into the familiar $`\operatorname{WithTop} M = M \cup \{\infty\}`. -/
+{lean}`(Additive Mᵐ⁰)ᵒᵈ` is the additive-with-$`\top` rendering of $`M^{m0}`; this isomorphism turns
+it into the familiar $`\operatorname{WithTop}(M) = M \cup \{\infty\}`. -/
 def orderAddIsoWithTop : (Additive Mᵐ⁰)ᵒᵈ ≃+o WithTop M where
   toFun x := negLog x
   invFun y := y.recTopCoe (0 : Mᵐ⁰) fun m ↦ exp (-m)

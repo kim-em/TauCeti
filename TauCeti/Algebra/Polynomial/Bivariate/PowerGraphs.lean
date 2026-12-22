@@ -7,18 +7,20 @@ module
 
 public import TauCeti.Algebra.Polynomial.Bivariate.Basic
 
+set_option doc.verso true
+
 /-!
 # The equations of two transposed power graphs
 
-Vanishing under the substitutions `(X, X ^ p)` and `(X ^ p, X)` determines a monic polynomial
-of degree at most `p + 1` when `p ≠ 1`. At exponent zero the second substitution alone
+Vanishing under the substitutions $`(X, X^p)` and $`(X^p, X)` determines a monic polynomial
+of degree at most $`p + 1` when $`p \neq 1`. At exponent zero the second substitution alone
 cannot annihilate a monic polynomial over a nontrivial ring.
 
 ## Provenance
 
-This lemma was developed for the two-graph proof of Kronecker's congruence in Tau Ceti.
-Xiangmiao Yin's cyclotomic proof computes the prime-level product explicitly in
-[formalCoxPolynomial_prime_one_factorization](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/KroneckerFrobenius.lean#L36-L60).
+This lemma was developed for the two-graph proof of Kronecker's congruence in Tau Ceti. Xiangmiao
+Yin's cyclotomic proof computes the prime-level product explicitly in
+[formalCoxPolynomial\_prime\_one\_factorization](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/KroneckerFrobenius.lean#L36-L60).
 -/
 
 public section
@@ -27,8 +29,8 @@ open scoped Polynomial.Bivariate
 
 namespace Polynomial
 
-/-- For `p ≠ 1`, a monic polynomial of degree at most `p + 1` that vanishes on the graph
-of the `p`th power map and its transpose equals the product of their equations. -/
+/-- For $`p \ne 1`, a monic polynomial of degree at most $`p + 1` that vanishes on the graph
+of the {lean}`p`th power map and its transpose equals the product of their equations. -/
 theorem eq_mul_of_aevalAeval_X_pow_eq_zero {R : Type*} [CommRing R] {P : R[X][Y]} {p : ℕ}
     (hp₁ : p ≠ 1) (hP : P.Monic) (hd : P.natDegree ≤ p + 1)
     (h₁ : aevalAeval (X : R[X]) (X ^ p) P = 0)

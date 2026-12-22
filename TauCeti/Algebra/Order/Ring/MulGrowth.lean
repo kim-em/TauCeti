@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequences with multiplicative growth
 
-A sequence `h` in an ordered semiring with `L ≤ h 0` for some `L > 0`, and
-`M h k ≤ h (k + 1)` for some `M ≥ 1`, is positive and monotone
-(`TauCeti.forall_pos_and_monotone_of_mul_le`). This is how a sequence of heights growing by a
-fixed factor is seen to be positive and monotone.
+A sequence $`h` in an ordered semiring with $`L \le h 0` for some $`L > 0`, and
+$`M h k \le h (k + 1)` for some $`M \ge 1`, is positive and monotone
+({forward}`TauCeti.forall_pos_and_monotone_of_mul_le`). This is how a sequence of heights growing by
+a fixed factor is seen to be positive and monotone.
 -/
 
 public section
@@ -23,8 +26,8 @@ namespace TauCeti
 
 variable {R : Type*} [Semiring R] [PartialOrder R] [IsOrderedRing R]
 
-/-- A sequence `h` with `L ≤ h 0` and `M h k ≤ h (k + 1)` for `M ≥ 1` and `L > 0` is positive and
-monotone. -/
+/-- A sequence {lean}`h` with {lean}`L ≤ h 0` and $`M h k \le h (k + 1)` for $`M \ge 1` and $`L > 0`
+is positive and monotone. -/
 theorem forall_pos_and_monotone_of_mul_le {h : ℕ → R} {M L : R} (hM : 1 ≤ M) (hL : 0 < L)
     (h₀ : L ≤ h 0) (hh : ∀ k, M * h k ≤ h (k + 1)) : (∀ k, 0 < h k) ∧ Monotone h := by
   have hpos : ∀ k, 0 < h k := by

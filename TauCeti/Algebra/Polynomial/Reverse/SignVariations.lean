@@ -11,19 +11,21 @@ import TauCeti.Algebra.Polynomial.Coeff.List
 import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.Data.List.SignVariations.Basic
 
+set_option doc.verso true
+
 /-!
 # Sign variations of reversed polynomials
 
-The number of sign variations `Polynomial.signVariations p` of the coefficients of `p` does not
-see the order in which the coefficients are read, nor zero coefficients at either end. So it is
-unchanged by multiplication by a power of `X`, by the reversal `Polynomial.reverse`, by the
-mirror `Polynomial.mirror`, and by the reflection `Polynomial.reflect N` at any bound `N` on the
-degree.
+The number of sign variations `Polynomial.signVariations p` of the coefficients of $`p` does not see
+the order in which the coefficients are read, nor zero coefficients at either end. So it is
+unchanged by multiplication by a power of $`X`, by the reversal {name}`Polynomial.reverse`, by the
+mirror {name}`Polynomial.mirror`, and by the reflection {name}`Polynomial.reflect` (with parameter
+$`N`) at any bound $`N` on the degree.
 
-Reflection is the substitution `x ↦ 1 / x` followed by clearing denominators, so these
-statements say that `x ↦ 1 / x` keeps the number of sign variations. In Descartes' method on an
-interval `[a, b]` it is what makes the count symmetric in `a` and `b` (Basu–Pollack–Roy,
-*Algorithms in Real Algebraic Geometry*, §10.2).
+Reflection is the substitution $`x \mapsto 1 / x` followed by clearing denominators, so these
+statements say that $`x \mapsto 1 / x` keeps the number of sign variations. In Descartes' method on
+an interval $`[a, b]` it is what makes the count symmetric in $`a` and $`b` (Basu–Pollack–Roy,
+_Algorithms in Real Algebraic Geometry_, §10.2).
 -/
 
 public section
@@ -36,7 +38,7 @@ section LinearOrder
 
 variable [LinearOrder R]
 
-/-- Multiplying by a power of `X` does not change the number of sign variations. -/
+/-- Multiplying by a power of {name}`X` does not change the number of sign variations. -/
 @[simp]
 theorem signVariations_mul_X_pow (p : R[X]) (k : ℕ) :
     (p * X ^ k).signVariations = p.signVariations := by
@@ -45,7 +47,8 @@ theorem signVariations_mul_X_pow (p : R[X]) (k : ℕ) :
   rw [signVariations, coeffList_mul_X_pow hp, List.signVariations_append_replicate_zero,
     signVariations]
 
-/-- Multiplying by a power of `X` on the left does not change the number of sign variations. -/
+/-- Multiplying by a power of {name}`X` on the left does not change the number of sign variations.
+-/
 @[simp]
 theorem signVariations_X_pow_mul (p : R[X]) (k : ℕ) :
     (X ^ k * p).signVariations = p.signVariations := by
@@ -66,7 +69,7 @@ theorem signVariations_mirror (p : R[X]) : p.mirror.signVariations = p.signVaria
   rw [mirror, signVariations_mul_X_pow, signVariations_reverse]
 
 /-- Reflection at a bound on the degree does not change the number of sign variations: the
-substitution `x ↦ 1 / x` keeps the sign variations of `xᴺ p(1 / x)`. -/
+substitution $`x \mapsto 1 / x` keeps the sign variations of $`x^N p(1 / x)`. -/
 theorem signVariations_reflect {p : R[X]} {N : ℕ} (hp : p.natDegree ≤ N) :
     (p.reflect N).signVariations = p.signVariations := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hp

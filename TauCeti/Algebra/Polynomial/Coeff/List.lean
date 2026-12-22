@@ -10,45 +10,56 @@ public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.Data.List.GetD
 public import Mathlib.Data.List.Induction
 public import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials from a list of coefficients, and division by a monic polynomial
 
-`Polynomial` is a `Finsupp`, so none of its arithmetic reduces in the kernel.  A polynomial
-presented instead by the list of its coefficients does compute, and this file sets up the
-translation, together with the one algorithm a computation on such lists needs: division by a
-monic polynomial.
-
-The algorithms use descending coefficient lists. Mathlib's `Polynomial.ofCoeffList` instead
-reads the constant coefficient first, so a descending list `l` represents
-`Polynomial.ofCoeffList l.reverse`. This inverts `Polynomial.coeffList` via
-`Polynomial.ofCoeffList_reverse_coeffList`; the converse for normalized lists is
-`TauCeti.Polynomial.coeffList_ofCoeffList_reverse`, and `TauCeti.Polynomial.getElem_coeffList`
-reads the coefficients off `Polynomial.coeffList`. Appending a coefficient to a descending list
-is Horner's recursion (`TauCeti.Polynomial.ofCoeffList_reverse_concat`). The polynomial is a
-`noncomputable` specification: the *lists* are what compute.
-
-`Polynomial.reverse_coeffList` describes the trailing end of the coefficient list: read from
-the constant term up, it consists of `natTrailingDegree` zeros followed by the coefficient list
-of the reversed polynomial, whose leading coefficient is `trailingCoeff`.
-
-`TauCeti.Polynomial.mulCoeffList` multiplies two such lists by convolving their coefficients, and
-`TauCeti.Polynomial.ofCoeffList_reverse_mulCoeffList` identifies the result with the product
+{name}`Polynomial` is a {name}`Finsupp`, so none of its arithmetic reduces in the kernel. A
+polynomial presented instead by the list of its coefficients does compute, and this file sets up the
+translation, together with the one algorithm a computation on such lists needs: division by a monic
 polynomial.
 
-`TauCeti.Polynomial.divModByMonicList t l` is long division of `Polynomial.ofCoeffList l.reverse`
-by the monic polynomial `X ^ t.length + Polynomial.ofCoeffList t.reverse`. Synthetic division
-carries a window of `t.length` remainder coefficients along the dividend. The coefficient shifted
-out of the window is the next quotient coefficient and is used to clear the window against
-the divisor.  Presenting the divisor by the list `t` of the coefficients *below* its leading one
-makes it monic by construction, so `TauCeti.Polynomial.ofCoeffList_reverse_divByMonicList` and
-`TauCeti.Polynomial.ofCoeffList_reverse_modByMonicList`, which identify the two outputs with
-Mathlib's `/ₘ` and `%ₘ`, need no hypotheses at all. Like Mathlib's `/ₘ` and `%ₘ`, division needs no
-commutativity: the window is cleared by `x - y * c`, with the quotient coefficient `c` on the
-right, which is what matches Mathlib's convention `f = g * q + r` with the divisor on the left.
+The algorithms use descending coefficient lists. Mathlib's {name}`Polynomial.ofCoeffList` instead
+reads the constant coefficient first, so a descending list $`l` represents
+$`\operatorname{ofCoeffList}(\operatorname{reverse}(l))`. This inverts {name}`Polynomial.coeffList`
+via {name}`Polynomial.ofCoeffList_reverse_coeffList`; the converse for normalized lists is
+{forward}`TauCeti.Polynomial.coeffList_ofCoeffList_reverse`, and
+{forward}`TauCeti.Polynomial.getElem_coeffList` reads the coefficients off
+{name}`Polynomial.coeffList`. Appending a coefficient to a descending list is Horner's recursion
+({forward}`TauCeti.Polynomial.ofCoeffList_reverse_concat`). The polynomial is a
+{name (full := Lean.Parser.Command.noncomputable)}`noncomputable` specification: the _lists_ are
+what compute.
 
-The division definitions are `@[expose]`d, since a consumer computing with them in another module
-reduces them in the kernel.
+{forward}`Polynomial.reverse_coeffList` describes the trailing end of the coefficient list: read
+from the constant term up, it consists of {name}`Polynomial.natTrailingDegree` zeros followed by the
+coefficient list of the reversed polynomial, whose leading coefficient is
+{name}`Polynomial.trailingCoeff`.
+
+{forward}`TauCeti.Polynomial.mulCoeffList` multiplies two such lists by convolving their
+coefficients, and {forward}`TauCeti.Polynomial.ofCoeffList_reverse_mulCoeffList` identifies the
+result with the product polynomial.
+
+{forward}`TauCeti.Polynomial.divModByMonicList` applied to $`t` and $`l` is long division of
+$`\operatorname{ofCoeffList}(\operatorname{reverse}(l))` by the monic polynomial
+$`X^{\operatorname{length}(t)} + \operatorname{ofCoeffList}(\operatorname{reverse}(t))`. Synthetic
+division carries a window of {forward_lean}`List.length t` remainder coefficients along the
+dividend. The coefficient shifted out of the window is the next quotient coefficient and is used to
+clear the window against the divisor. Presenting the divisor by the list $`t` of the coefficients
+_below_ its leading one makes it monic by construction, so
+{forward}`TauCeti.Polynomial.ofCoeffList_reverse_divByMonicList` and
+{forward}`TauCeti.Polynomial.ofCoeffList_reverse_modByMonicList`, which identify the two outputs
+with Mathlib's {kw (of := Polynomial.«term_/ₘ_»)}`/ₘ` and {kw (of := Polynomial.«term_%ₘ_»)}`%ₘ`,
+need no hypotheses at all. Like Mathlib's {kw (of := Polynomial.«term_/ₘ_»)}`/ₘ` and
+{kw (of := Polynomial.«term_%ₘ_»)}`%ₘ`, division
+needs no commutativity: the window is cleared by $`x - y \cdot c`, with the quotient coefficient
+$`c` on the right, which is what matches Mathlib's convention $`f = g \cdot q + r` with the divisor
+on the left.
+
+The division definitions are {attr}`@[expose]`d, since a consumer computing with them in another
+module reduces them in the kernel.
 -/
 
 public section
@@ -57,7 +68,7 @@ namespace Polynomial
 
 variable {R : Type*} [Semiring R]
 
-/-- Multiplying a nonzero polynomial by `X ^ k` appends `k` zeros to its list of coefficients,
+/-- Multiplying a nonzero polynomial by $`X^k` appends {lean}`k` zeros to its list of coefficients,
 which runs from the leading coefficient down to the constant term. -/
 theorem coeffList_mul_X_pow {p : R[X]} (hp : p ≠ 0) (k : ℕ) :
     (p * X ^ k).coeffList = p.coeffList ++ List.replicate k 0 := by
@@ -79,9 +90,9 @@ theorem coeffList_mul_X_pow {p : R[X]} (hp : p ≠ 0) (k : ℕ) :
   · omega
   · rfl
 
-/-- Read from the constant term upwards, the coefficients of a polynomial `p` are
-`natTrailingDegree p` zeros followed by the coefficients of `p.reverse` read from its leading
-term downwards. -/
+/-- Read from the constant term upwards, the coefficients of a polynomial {lean}`p` are
+{lean}`natTrailingDegree p` zeros followed by the coefficients of {lean}`p.reverse` read from its
+leading term downwards. -/
 theorem reverse_coeffList (p : R[X]) :
     p.coeffList.reverse = List.replicate p.natTrailingDegree 0 ++ p.reverse.coeffList := by
   rcases eq_or_ne p 0 with rfl | hp
@@ -112,8 +123,8 @@ section Semiring
 
 variable [Semiring R]
 
-/-- Concatenating constant-first coefficient lists shifts the second polynomial by the length
-of the first list. This also simplifies reversed descending lists after `List.reverse_cons`. -/
+/-- Concatenating constant-first coefficient lists shifts the second polynomial by the length of the
+first list. This also simplifies reversed descending lists after {name}`List.reverse_cons`. -/
 @[simp]
 theorem ofCoeffList_append (p q : List R) :
     ofCoeffList (p ++ q) = ofCoeffList p + X ^ p.length * ofCoeffList q := by
@@ -122,14 +133,14 @@ theorem ofCoeffList_append (p q : List R) :
   | cons a p ih =>
     simp [ofCoeffList_cons, ih, mul_add, pow_succ', mul_assoc, add_assoc]
 
-/-- Horner recursion for descending lists: appending the coefficient `a`
-at the bottom multiplies the polynomial so far by `X` and adds the constant `C a`. -/
+/-- Horner recursion for descending lists: appending the coefficient {lean}`a`
+at the bottom multiplies the polynomial so far by {name}`X` and adds the constant {lean}`C a`. -/
 theorem ofCoeffList_reverse_concat (l : List R) (a : R) :
     ofCoeffList (l ++ [a]).reverse = ofCoeffList l.reverse * X + C a := by
   rw [List.reverse_append, ofCoeffList_append]
   simp [ofCoeffList_cons, X_mul, add_comm]
 
-/-- Evaluating `ofCoeffList l.reverse` is Horner's rule run directly on the list. -/
+/-- Evaluating {lean}`ofCoeffList l.reverse` is Horner's rule run directly on the list. -/
 theorem eval₂_ofCoeffList_reverse {S : Type*} [Semiring S] (f : R →+* S) (r : S) (l : List R) :
     (ofCoeffList l.reverse).eval₂ f r = l.foldl (fun y a => y * r + f a) 0 := by
   induction l using List.reverseRecOn with
@@ -138,7 +149,7 @@ theorem eval₂_ofCoeffList_reverse {S : Type*} [Semiring S] (f : R →+* S) (r 
     rw [ofCoeffList_reverse_concat, eval₂_add, eval₂_mul_X, eval₂_C, List.foldl_append, ih]
     rfl
 
-/-- A list of `n` coefficients defines a polynomial of degree less than `n`. -/
+/-- A list of $`n` coefficients defines a polynomial of degree less than $`n`. -/
 theorem degree_ofCoeffList_reverse_lt (l : List R) : (ofCoeffList l.reverse).degree < l.length := by
   rw [degree_lt_iff_coeff_zero]
   intro m hm
@@ -181,7 +192,7 @@ theorem ofCoeffList_reverse_eq_headD_add_tail {l : List R} (hl : l ≠ []) :
   | nil => exact absurd rfl hl
   | cons a l => exact ofCoeffList_reverse_cons a l
 
-/-- The top coefficient of `ofCoeffList l.reverse` is the head of `l`. -/
+/-- The top coefficient of {lean}`ofCoeffList l.reverse` is the head of {lean}`l`. -/
 theorem coeff_ofCoeffList_reverse_length_sub_one (l : List R) :
     (ofCoeffList l.reverse).coeff (l.length - 1) = l.headD 0 := by
   cases l with
@@ -191,7 +202,7 @@ theorem coeff_ofCoeffList_reverse_length_sub_one (l : List R) :
       List.getD_append_right _ _ _ _ (by simp)]
     simp
 
-/-- A list of `n` coefficients defines a polynomial of natural degree at most `n - 1`. -/
+/-- A list of $`n` coefficients defines a polynomial of natural degree at most $`n - 1`. -/
 theorem natDegree_ofCoeffList_reverse_le (l : List R) :
     (ofCoeffList l.reverse).natDegree ≤ l.length - 1 := by
   by_cases hp : ofCoeffList l.reverse = 0
@@ -200,7 +211,7 @@ theorem natDegree_ofCoeffList_reverse_le (l : List R) :
   omega
 
 /-- A list with no leading zero has exactly one more entry than the degree of the polynomial it
-defines. The empty list is allowed: it defines `0`, of natural degree `0`. -/
+defines. The empty list is allowed: it defines $`0`, of natural degree $`0`. -/
 theorem natDegree_ofCoeffList_reverse {l : List R} (h : l = [] ∨ l.headD 0 ≠ 0) :
     (ofCoeffList l.reverse).natDegree = l.length - 1 := by
   rcases h with rfl | h
@@ -209,7 +220,7 @@ theorem natDegree_ofCoeffList_reverse {l : List R} (h : l = [] ∨ l.headD 0 ≠
     (by rwa [coeff_ofCoeffList_reverse_length_sub_one])
 
 /-- A list with no leading zero has its head as the leading coefficient of the polynomial it
-defines.  The empty list is allowed: it defines `0`, whose leading coefficient is `0`. -/
+defines.  The empty list is allowed: it defines $`0`, whose leading coefficient is $`0`. -/
 theorem leadingCoeff_ofCoeffList_reverse {l : List R} (h : l = [] ∨ l.headD 0 ≠ 0) :
     (ofCoeffList l.reverse).leadingCoeff = l.headD 0 := by
   rw [leadingCoeff, natDegree_ofCoeffList_reverse h, coeff_ofCoeffList_reverse_length_sub_one]
@@ -231,10 +242,11 @@ theorem ofCoeffList_reverse_inj {l l' : List R} (hlen : l.length = l'.length) :
     ofCoeffList l.reverse = ofCoeffList l'.reverse ↔ l = l' :=
   (ofCoeffList_inj (by simpa using hlen)).trans List.reverse_inj
 
-/-- Recovering a descending list with no leading zero from its polynomial.  The hypothesis
-`l.head? ≠ some 0` says that `l` is empty or has a nonzero head, as the hypothesis
-`l = [] ∨ l.headD 0 ≠ 0` of `TauCeti.Polynomial.natDegree_ofCoeffList_reverse` does; it is stated
-through `List.head?` because that form is in simp normal form, so `simp` can discharge it. -/
+/-- Recovering a descending list with no leading zero from its polynomial. The hypothesis
+{lean}`l.head? ≠ some 0` says that {lean}`l` is empty or has a nonzero head, as the hypothesis
+{lean}`l = [] ∨ l.headD 0 ≠ 0` of {name}`TauCeti.Polynomial.natDegree_ofCoeffList_reverse` does; it
+is stated through {name}`List.head?` because that form is in simp normal form, so {tactic}`simp` can
+discharge it. -/
 @[simp]
 theorem coeffList_ofCoeffList_reverse {l : List R} (h : l.head? ≠ some 0) :
     (ofCoeffList l.reverse).coeffList = l := by
@@ -250,8 +262,8 @@ theorem coeffList_ofCoeffList_reverse {l : List R} (h : l.head? ≠ some 0) :
   rw [length_coeffList_eq_ite, ite_eq_right hne, natDegree_ofCoeffList_reverse (.inr h),
     List.length_cons, Nat.add_sub_cancel]
 
-/-- The entry of `coeffList P` at position `k` is the coefficient of `X ^ (P.natDegree - k)`:
-the list descends from the leading coefficient. -/
+/-- The entry of {lean}`coeffList P` at position {lean}`k` is the coefficient of
+{lean}`(X ^ (P.natDegree - k) : R[X])`: the list descends from the leading coefficient. -/
 @[simp]
 theorem getElem_coeffList {P : R[X]} {k : ℕ} (hk : k < P.coeffList.length) :
     P.coeffList[k] = P.coeff (P.natDegree - k) := by
@@ -261,15 +273,15 @@ theorem getElem_coeffList {P : R[X]} {k : ℕ} (hk : k < P.coeffList.length) :
   simp [List.getElem_of_eq (coeffList_of_ne_zero hP)]
 
 /-- Multiplication of descending coefficient lists, by convolving them in ascending degree order.
-The output has the usual `l.length + m.length - 1` slots; if either input is empty, all of those
-slots are zero.  This is `@[expose]`d, since a consumer computing with it in another module
-reduces it in the kernel. -/
+The output has the usual {lean}`l.length + m.length - 1` slots; if either input is empty, all of
+those slots are zero. This is {attr}`@[expose]`d, since a consumer computing with it in another
+module reduces it in the kernel. -/
 @[expose] def mulCoeffList (l m : List R) : List R :=
   (List.ofFn fun i : Fin (l.length + m.length - 1) =>
     ∑ jk ∈ Finset.antidiagonal (i : ℕ),
       l.reverse.getD jk.1 0 * m.reverse.getD jk.2 0).reverse
 
-/-- `TauCeti.Polynomial.mulCoeffList` lists the coefficients of a product of polynomials. -/
+/-- {name}`TauCeti.Polynomial.mulCoeffList` lists the coefficients of a product of polynomials. -/
 theorem ofCoeffList_reverse_mulCoeffList (l m : List R) :
     ofCoeffList (mulCoeffList l m).reverse = ofCoeffList l.reverse * ofCoeffList m.reverse := by
   ext n
@@ -290,20 +302,21 @@ theorem ofCoeffList_reverse_mulCoeffList (l m : List R) :
     have := natDegree_ofCoeffList_reverse_le m
     exact (coeff_eq_zero_of_natDegree_lt (natDegree_mul_le.trans_lt (by omega))).symm
 
-/-- The divisor `X ^ t.length + ofCoeffList t.reverse` of `TauCeti.Polynomial.divModByMonicList` is
-monic. -/
+/-- The divisor {lean}`X ^ t.length + ofCoeffList t.reverse` of
+{forward}`TauCeti.Polynomial.divModByMonicList` is monic. -/
 theorem monic_X_pow_add_ofCoeffList_reverse (t : List R) :
     (X ^ t.length + ofCoeffList t.reverse).Monic :=
   monic_X_pow_add (degree_ofCoeffList_reverse_lt t)
 
-/-- The divisor `X ^ t.length + ofCoeffList t.reverse` has degree exactly `t.length`. -/
+/-- The divisor {lean}`X ^ t.length + ofCoeffList t.reverse` has degree exactly {lean}`t.length`. -/
 theorem degree_X_pow_add_ofCoeffList_reverse [Nontrivial R] (t : List R) :
     (X ^ t.length + ofCoeffList t.reverse).degree = (t.length : WithBot ℕ) := by
   rw [degree_add_eq_left_of_degree_lt (by simpa using degree_ofCoeffList_reverse_lt t),
     degree_X_pow]
 
-/-- A monic polynomial is `X ^ n` plus the polynomial of its remaining coefficients.  This is how
-a computed coefficient list is recognized as a divisor for `TauCeti.Polynomial.divByMonicList`. -/
+/-- A monic polynomial is $`X^n` plus the polynomial of its remaining coefficients. This is how a
+computed coefficient list is recognized as a divisor for
+{forward}`TauCeti.Polynomial.divByMonicList`. -/
 theorem X_pow_add_ofCoeffList_reverse_tail {l : List R} (hhead : l.headD 0 ≠ 0)
     (hmonic : (ofCoeffList l.reverse).Monic) :
     X ^ l.tail.length + ofCoeffList l.tail.reverse = ofCoeffList l.reverse := by
@@ -333,9 +346,10 @@ theorem ofCoeffList_reverse_zipWith_sub (c : R) {l l' : List R} (h : l.length = 
         hlen, min_self, C_sub, C_mul, sub_mul, add_mul, X_pow_mul_assoc_C]
       abel
 
-/-- One step of synthetic division by the monic polynomial `X ^ t.length + ofCoeffList t.reverse`.
-The pair `qr` holds the quotient coefficients found so far together with a window of `t.length`
-remainder coefficients, and `a` is the next coefficient of the dividend. -/
+/-- One step of synthetic division by the monic polynomial
+{lean}`X ^ t.length + ofCoeffList t.reverse`. The pair {lean}`qr` holds the quotient coefficients
+found so far together with a window of {lean}`t.length` remainder coefficients, and {lean}`a` is the
+next coefficient of the dividend. -/
 @[expose] def divModByMonicStep (t : List R) (qr : List R × List R) (a : R) :
     List R × List R :=
   let w := qr.2 ++ [a]
@@ -356,18 +370,18 @@ theorem divModByMonicStep_snd (t : List R) (qr : List R × List R) (a : R) :
       = List.zipWith (fun x y => x - y * (qr.2 ++ [a]).headD 0) (qr.2 ++ [a]).tail t :=
   rfl
 
-/-- Long division of the polynomial with coefficient list `l` by the monic polynomial
-`X ^ t.length + ofCoeffList t.reverse`, by synthetic division. The first component is the
+/-- Long division of the polynomial with coefficient list {lean}`l` by the monic polynomial
+{lean}`X ^ t.length + ofCoeffList t.reverse`, by synthetic division. The first component is the
 coefficient list of the quotient, the second that of the remainder. -/
 @[expose] def divModByMonicList (t l : List R) : List R × List R :=
   l.foldl (divModByMonicStep t) ([], List.replicate t.length 0)
 
-/-- The quotient of `ofCoeffList l.reverse` by the monic polynomial
-`X ^ t.length + ofCoeffList t.reverse`, as a descending coefficient list. -/
+/-- The quotient of {lean}`ofCoeffList l.reverse` by the monic polynomial
+{lean}`X ^ t.length + ofCoeffList t.reverse`, as a descending coefficient list. -/
 @[expose] def divByMonicList (t l : List R) : List R := (divModByMonicList t l).1
 
-/-- The remainder of `ofCoeffList l.reverse` on division by the monic polynomial
-`X ^ t.length + ofCoeffList t.reverse`, as a coefficient list. -/
+/-- The remainder of {lean}`ofCoeffList l.reverse` on division by the monic polynomial
+{lean}`X ^ t.length + ofCoeffList t.reverse`, as a coefficient list. -/
 @[expose] def modByMonicList (t l : List R) : List R := (divModByMonicList t l).2
 
 /-- Dividing the zero polynomial leaves the empty quotient and the zero remainder window. -/
@@ -393,7 +407,7 @@ theorem length_divModByMonicList_snd (t l : List R) :
 theorem length_modByMonicList (t l : List R) : (modByMonicList t l).length = t.length :=
   length_divModByMonicList_snd t l
 
-/-- **The division identity for synthetic division**: at every stage of the sweep, the part of the
+/-- *The division identity for synthetic division*: at every stage of the sweep, the part of the
 dividend read so far is the divisor times the quotient found so far, plus the remainder window. -/
 theorem ofCoeffList_reverse_divModByMonicList (t l : List R) :
     ofCoeffList l.reverse =
@@ -415,8 +429,9 @@ theorem ofCoeffList_reverse_divModByMonicList (t l : List R) :
       divModByMonicStep_snd, ofCoeffList_reverse_zipWith_sub _ hwlen, hw]
     noncomm_ring
 
-/-- **Synthetic division computes the quotient**: the first output of
-`TauCeti.Polynomial.divModByMonicList` is Mathlib's `/ₘ` by the monic divisor. -/
+/-- *Synthetic division computes the quotient*: the first output of
+{name}`TauCeti.Polynomial.divModByMonicList` is Mathlib's
+{kw (of := Polynomial.«term_/ₘ_»)}`/ₘ` by the monic divisor. -/
 @[simp]
 theorem ofCoeffList_reverse_divByMonicList (t l : List R) :
     ofCoeffList (divByMonicList t l).reverse =
@@ -429,8 +444,9 @@ theorem ofCoeffList_reverse_divByMonicList (t l : List R) :
   · rw [degree_X_pow_add_ofCoeffList_reverse]
     exact lt_of_lt_of_le (degree_ofCoeffList_reverse_lt _) (by rw [length_modByMonicList])
 
-/-- **Synthetic division computes the remainder**: the second output of
-`TauCeti.Polynomial.divModByMonicList` is Mathlib's `%ₘ` by the monic divisor. -/
+/-- *Synthetic division computes the remainder*: the second output of
+{name}`TauCeti.Polynomial.divModByMonicList` is Mathlib's
+{kw (of := Polynomial.«term_%ₘ_»)}`%ₘ` by the monic divisor. -/
 @[simp]
 theorem ofCoeffList_reverse_modByMonicList (t l : List R) :
     ofCoeffList (modByMonicList t l).reverse =
@@ -445,7 +461,7 @@ end TauCeti.Polynomial
 
 namespace Polynomial
 
-/-- Every entry of the coefficient list of `P` is a coefficient of `P`. -/
+/-- Every entry of the coefficient list of {lean}`P` is a coefficient of {lean}`P`. -/
 theorem exists_eq_coeff_of_mem_coeffList {R : Type*} [Semiring R] {P : R[X]} {x : R}
     (hx : x ∈ P.coeffList) :
     ∃ i, P.coeff i = x := by

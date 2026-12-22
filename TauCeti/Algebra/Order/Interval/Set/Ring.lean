@@ -15,8 +15,8 @@ set_option doc.verso true
 # The unordered interval as the sublevel set of a product of differences
 
 In a linearly ordered ring, $`(x - a)(x - b) \le 0` exactly when $`x` lies in the unordered closed
-interval `Set.uIcc a b` ({forward}`TauCeti.sub_mul_sub_nonpos_iff_mem_uIcc`). This is the form of
-Mathlib's {name}`sub_mul_sub_nonpos_iff` that needs no comparison between $`a` and $`b`.
+interval {name}`Set.uIcc` $`a` $`b` ({forward}`TauCeti.sub_mul_sub_nonpos_iff_mem_uIcc`). This is
+the form of Mathlib's {name}`sub_mul_sub_nonpos_iff` that needs no comparison between $`a` and $`b`.
 -/
 
 public section

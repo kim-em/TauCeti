@@ -18,53 +18,60 @@ import TauCeti.FieldTheory.RealClosure.AlgebraicClosed
 import TauCeti.LinearAlgebra.QuadraticForm.Signature
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.Trace.RealAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inertia and signature of Hermite's matrix over a real closed field
 
-Let `R` be a real closed field, `R[i] = QuadraticAlgebra R (-1) 0` its algebraic closure, and
-`f, g ∈ R[X]`. The quadratic form of Hermite's matrix `Her(f, g)` counts roots of `f`
-(Hermite's theorem):
+Let $`R` be a real closed field, $`R[i] = \operatorname{QuadraticAlgebra}(R, -1, 0)` its algebraic
+closure, and $`f, g \in R[X]`. The quadratic form of Hermite's matrix $`\operatorname{Her}(f, g)`
+counts roots of $`f` (Hermite's theorem):
 
-* its positive index of inertia is the number of distinct real roots of `f` at which `g` is
-  positive plus the number of distinct roots `β ∈ R[i]` of `f` with `Im β > 0` and `g(β) ≠ 0`;
-* its negative index of inertia is the same with `g` negative at the real roots;
-* its signature is the Tarski query `TaQ(g, f)`, the number of distinct real roots at which `g`
-  is positive minus the number at which it is negative.
+* its positive index of inertia is the number of distinct real roots of $`f` at which $`g` is
+  positive plus the number of distinct roots $`\beta \in R[i]` of $`f` with
+  $`\operatorname{Im} \beta > 0` and $`g(\beta) \ne 0`;
+* its negative index of inertia is the same with $`g` negative at the real roots;
+* its signature is the Tarski query $`\operatorname{TaQ}(g, f)`, the number of distinct real roots
+  at which $`g` is positive minus the number at which it is negative.
 
-For `g = 1` this decides real-rootedness: all roots of `f` in `R[i]` are real exactly when
-`Her(f, 1)` is positive semidefinite, and `f` has `deg f` distinct real roots exactly when
-`Her(f, 1)` is positive definite.
+For $`g = 1` this decides real-rootedness: all roots of $`f` in $`R[i]` are real exactly when
+$`\operatorname{Her}(f, 1)` is positive semidefinite, and $`f` has $`\deg f` distinct real roots
+exactly when $`\operatorname{Her}(f, 1)` is positive definite.
 
 ## Main results
 
-* `Polynomial.sigPos_sub_sigNeg_hermiteMatrix`: the signature of `Her(f, g)` is `TaQ(g, f)`.
-* `Polynomial.sigPos_sigNeg_hermiteMatrix`: **Hermite's theorem, inertia.**
-* `Polynomial.forall_nonneg_toQuadraticForm'_hermiteMatrix_one_iff`: `Her(f, 1)` is positive
-  semidefinite exactly when all roots of `f` in `R[i]` are real.
-* `Polynomial.forall_nonneg_toQuadraticForm'_hermiteMatrix_one_iff_card_roots`: equivalently,
-  exactly when `f` has `deg f` roots in `R`, counted with multiplicity.
-* `Polynomial.posDef_toQuadraticForm'_hermiteMatrix_one_iff`: `Her(f, 1)` is positive definite
-  exactly when `f` has `deg f` distinct real roots.
+* {forward}`Polynomial.sigPos_sub_sigNeg_hermiteMatrix`: the signature of
+  $`\operatorname{Her}(f, g)` is $`\operatorname{TaQ}(g, f)`.
+* {forward}`Polynomial.sigPos_sigNeg_hermiteMatrix`: *Hermite's theorem, inertia.*
+* {forward}`Polynomial.forall_nonneg_toQuadraticForm'_hermiteMatrix_one_iff`:
+  $`\operatorname{Her}(f, 1)` is positive semidefinite exactly when all roots of $`f` in $`R[i]` are
+  real.
+* {forward}`Polynomial.forall_nonneg_toQuadraticForm'_hermiteMatrix_one_iff_card_roots`:
+  equivalently, exactly when $`f` has $`\deg f` roots in $`R`, counted with multiplicity.
+* {forward}`Polynomial.posDef_toQuadraticForm'_hermiteMatrix_one_iff`: $`\operatorname{Her}(f, 1)`
+  is positive definite exactly when $`f` has $`\deg f` distinct real roots.
 
 ## Implementation notes
 
-For `f ≠ 0`, `Her(f, g)` is the Gram matrix of the trace form of `R[X]/(f)` twisted by `g`
-(`Polynomial.hermiteMatrix_eq_toMatrix_traceForm_compl₂_lmul`), whose signature counts the
-`R`-algebra maps `R[X]/(f) → R` by the sign of `g`
-(`TauCeti.sigPos_sub_sigNeg_traceForm_compl₂_lmul`), that is, the real roots of `f`. The sum
-of the two indices is the rank of the symmetric matrix `Her(f, g)`
-(`Matrix.sigPos_add_sigNeg_toQuadraticForm'`), which Hermite's rank theorem
-`Polynomial.rank_hermiteMatrix` computes in the algebraically closed field `R[i]`; the roots of
-`f` there are closed under conjugation, so the non-real ones come in pairs. The two indices are then
-determined by their sum and their difference. Basu–Pollack–Roy instead diagonalize the form by the
-linear forms `v ↦ ∑ vⱼ αʲ` attached to the roots `α`, and apply Sylvester's law of inertia.
+For $`f \ne 0`, $`\operatorname{Her}(f, g)` is the Gram matrix of the trace form of $`R[X]/(f)`
+twisted by $`g` ({name}`Polynomial.hermiteMatrix_eq_toMatrix_traceForm_compl₂_lmul`), whose
+signature counts the $`R`-algebra maps $`R[X]/(f) \to R` by the sign of $`g`
+({name}`TauCeti.sigPos_sub_sigNeg_traceForm_compl₂_lmul`), that is, the real roots of $`f`. The sum
+of the two indices is the rank of the symmetric matrix $`\operatorname{Her}(f, g)`
+({name}`Matrix.sigPos_add_sigNeg_toQuadraticForm'`), which Hermite's rank theorem
+{name}`Polynomial.rank_hermiteMatrix` computes in the algebraically closed field $`R[i]`; the roots
+of $`f` there are closed under conjugation, so the non-real ones come in pairs. The two indices are
+then determined by their sum and their difference. Basu–Pollack–Roy instead diagonalize the form by
+the linear forms $`v \mapsto \sum_j v_j \alpha^j` attached to the roots $`\alpha`, and apply
+Sylvester's law of inertia.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer
   (2006), Theorem 4.57 and its proof, pp. 130–131.
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer (1998), Corollary 6.2.7
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer (1998), Corollary 6.2.7
   and Remark 6.2.9, pp. 109–110.
 -/
 
@@ -80,10 +87,11 @@ variable [IsRealClosed R]
 
 open scoped TauCeti.RealClosure
 
-/-- **The signature of Hermite's matrix** over a real closed field is the Tarski query
-`TaQ(g, f)`: the number of distinct roots of `f` in `R` at which `g` is positive minus the number
-at which `g` is negative (Basu–Pollack–Roy, Theorem 4.57, p. 130). For `f = 0` both sides are `0`:
-the matrix is empty, and Mathlib's `roots 0` is empty. -/
+/-- *The signature of Hermite's matrix* over a real closed field is the Tarski query
+$`\operatorname{TaQ}(g, f)`: the number of distinct roots of {lean}`f` in {lean}`R` at which
+{lean}`g` is positive minus the number at which {lean}`g` is negative (Basu–Pollack–Roy, Theorem
+4.57, p. 130). For $`f = 0` both sides are $`0`: the matrix is empty, and Mathlib's
+$`\operatorname{roots}(0)` is empty. -/
 theorem sigPos_sub_sigNeg_hermiteMatrix (f g : R[X]) :
     (sigPos (hermiteMatrix f g).toQuadraticForm' : ℤ) -
         sigNeg (hermiteMatrix f g).toQuadraticForm' = f.tarskiQuery g := by
@@ -108,9 +116,10 @@ theorem sigPos_sub_sigNeg_hermiteMatrix (f g : R[X]) :
     AdjoinRoot.natCard_algHom_eq_card_filter hf g (0 < ·),
     AdjoinRoot.natCard_algHom_eq_card_filter hf g (· < 0)]
 
-/-- The two indices of inertia of `Her(f, g)` add up to the number of distinct real roots of `f`
-at which `g` does not vanish plus twice the number of distinct roots in the upper half plane of
-`R[i]` at which `g` does not vanish: this is the rank of `Her(f, g)`. -/
+/-- The two indices of inertia of $`\operatorname{Her}(f, g)` add up to the number of distinct real
+roots of {lean}`f` at which {lean}`g` does not vanish plus twice the number of distinct roots in the
+upper half plane of $`R[i]` at which {lean}`g` does not vanish: this is the rank of
+$`\operatorname{Her}(f, g)`. -/
 private theorem sigPos_add_sigNeg_hermiteMatrix (f g : R[X]) :
     sigPos (hermiteMatrix f g).toQuadraticForm' + sigNeg (hermiteMatrix f g).toQuadraticForm' =
       (f.roots.toFinset.filter fun a ↦ g.eval a ≠ 0).card +
@@ -121,13 +130,13 @@ private theorem sigPos_add_sigNeg_hermiteMatrix (f g : R[X]) :
       (f.map (algebraMap R (QuadraticAlgebra R (-1) 0)))) g,
     card_filter_roots_map_quadraticAlgebra]
 
-/-- **Hermite's theorem, inertia** (Basu–Pollack–Roy, Theorem 4.57, p. 130, and its proof,
-p. 131). Over a real closed field `R`, the positive index of inertia of Hermite's matrix
-`Her(f, g)` is the number of distinct roots `a ∈ R` of `f` with `g(a) > 0` plus the number of
-distinct roots `β ∈ R[i]` of `f` with `Im β > 0` and `g(β) ≠ 0`, and its negative index is the
-number of distinct roots `a ∈ R` with `g(a) < 0` plus the same number of roots in `R[i]`. For
-`f = 0` both indices and all the root counts are `0`: the matrix is empty, and Mathlib's `roots 0`
-is empty. -/
+/-- *Hermite's theorem, inertia* (Basu–Pollack–Roy, Theorem 4.57, p. 130, and its proof, p. 131).
+Over a real closed field {lean}`R`, the positive index of inertia of Hermite's matrix
+$`\operatorname{Her}(f, g)` is the number of distinct roots $`a \in R` of {lean}`f` with $`g(a) > 0`
+plus the number of distinct roots $`\beta \in R[i]` of {lean}`f` with $`\operatorname{Im} \beta > 0`
+and $`g(\beta) \ne 0`, and its negative index is the number of distinct roots $`a \in R` with
+$`g(a) < 0` plus the same number of roots in $`R[i]`. For $`f = 0` both indices and all the root
+counts are $`0`: the matrix is empty, and Mathlib's $`\operatorname{roots}(0)` is empty. -/
 theorem sigPos_sigNeg_hermiteMatrix (f g : R[X]) :
     sigPos (hermiteMatrix f g).toQuadraticForm' =
         (f.roots.toFinset.filter fun a ↦ 0 < g.eval a).card +
@@ -145,9 +154,10 @@ theorem sigPos_sigNeg_hermiteMatrix (f g : R[X]) :
     (fun a ↦ g.eval a) 0
   omega
 
-/-- Hermite's theorem for `g = 1`: the positive index of inertia of `Her(f, 1)` is the number of
-distinct roots of `f` in `R` plus the number of distinct roots `β ∈ R[i]` with `Im β > 0`, and its
-negative index is the latter number. -/
+/-- Hermite's theorem for $`g = 1`: the positive index of inertia of $`\operatorname{Her}(f, 1)` is
+the number of distinct roots of {lean}`f` in {lean}`R` plus the number of distinct roots
+$`\beta \in R[i]` with $`\operatorname{Im} \beta > 0`, and its negative index is the latter number.
+-/
 private theorem sigPos_sigNeg_hermiteMatrix_one (f : R[X]) :
     sigPos (hermiteMatrix f 1).toQuadraticForm' =
         f.roots.toFinset.card +
@@ -158,10 +168,10 @@ private theorem sigPos_sigNeg_hermiteMatrix_one (f : R[X]) :
           0 < β.im).card := by
   simpa [not_lt.2 (zero_le_one (α := R))] using sigPos_sigNeg_hermiteMatrix f 1
 
-/-- **Real-rootedness** (Bochnak–Coste–Roy, Corollary 6.2.7, p. 109). Over a real closed field
-`R`, Hermite's matrix `Her(f, 1)` is positive semidefinite exactly when all roots of `f` in
-`R[i]` are real. For `f = 0` both sides hold: the matrix is empty, and Mathlib's `roots 0` is
-empty. -/
+/-- *Real-rootedness* (Bochnak–Coste–Roy, Corollary 6.2.7, p. 109). Over a real closed field
+{lean}`R`, Hermite's matrix $`\operatorname{Her}(f, 1)` is positive semidefinite exactly when all
+roots of {lean}`f` in $`R[i]` are real. For $`f = 0` both sides hold: the matrix is empty, and
+Mathlib's $`\operatorname{roots}(0)` is empty. -/
 theorem forall_nonneg_toQuadraticForm'_hermiteMatrix_one_iff (f : R[X]) :
     (∀ x, 0 ≤ (hermiteMatrix f 1).toQuadraticForm' x) ↔
       ∀ β ∈ (f.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots, β.im = 0 := by
@@ -172,10 +182,10 @@ theorem forall_nonneg_toQuadraticForm'_hermiteMatrix_one_iff (f : R[X]) :
     fun h β hβ ↦ by simp [h β (Multiset.mem_toFinset.1 hβ)]⟩
   simpa using h (Multiset.mem_toFinset.2 (star_mem_aroots hβ))
 
-/-- **Real-rootedness, counted with multiplicity** (Bochnak–Coste–Roy, Corollary 6.2.7, p. 109).
-Over a real closed field `R`, Hermite's matrix `Her(f, 1)` is positive semidefinite exactly when
-`f` has `deg f` roots in `R`, counted with multiplicity. For `f = 0` both sides hold: the matrix
-is empty, and Mathlib's `roots 0` is empty. -/
+/-- *Real-rootedness, counted with multiplicity* (Bochnak–Coste–Roy, Corollary 6.2.7, p. 109). Over
+a real closed field {lean}`R`, Hermite's matrix $`\operatorname{Her}(f, 1)` is positive semidefinite
+exactly when {lean}`f` has $`\deg f` roots in {lean}`R`, counted with multiplicity. For $`f = 0`
+both sides hold: the matrix is empty, and Mathlib's $`\operatorname{roots}(0)` is empty. -/
 theorem forall_nonneg_toQuadraticForm'_hermiteMatrix_one_iff_card_roots (f : R[X]) :
     (∀ x, 0 ≤ (hermiteMatrix f 1).toQuadraticForm' x) ↔ Multiset.card f.roots = f.natDegree := by
   classical
@@ -197,9 +207,10 @@ theorem forall_nonneg_toQuadraticForm'_hermiteMatrix_one_iff_card_roots (f : R[X
     obtain ⟨a, -, rfl⟩ := Multiset.mem_map.1 hβ
     exact algebraMap_im a
 
-/-- **Distinct real roots** (Bochnak–Coste–Roy, Remark 6.2.9, p. 110). Over a real closed field,
-Hermite's matrix `Her(f, 1)` is positive definite exactly when `f` has `deg f` distinct roots in
-`R`. For `f = 0` and for constants both sides hold: the matrix is empty and there is no root. -/
+/-- *Distinct real roots* (Bochnak–Coste–Roy, Remark 6.2.9, p. 110). Over a real closed field,
+Hermite's matrix $`\operatorname{Her}(f, 1)` is positive definite exactly when {lean}`f` has
+$`\deg f` distinct roots in {lean}`R`. For $`f = 0` and for constants both sides hold: the matrix is
+empty and there is no root. -/
 theorem posDef_toQuadraticForm'_hermiteMatrix_one_iff (f : R[X]) :
     (hermiteMatrix f 1).toQuadraticForm'.PosDef ↔ f.roots.toFinset.card = f.natDegree := by
   obtain ⟨hpos, hneg⟩ := sigPos_sigNeg_hermiteMatrix_one f

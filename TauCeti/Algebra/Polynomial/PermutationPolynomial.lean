@@ -8,29 +8,33 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.Defs
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation polynomials
 
-A polynomial `f` over a semiring `R` is a *permutation polynomial* when the map `c ↦ f(c)` is a
-bijection of `R`. This file gives the definition and its basic properties over a general ring.
-The criteria over a finite field are in `TauCeti.FieldTheory.Finite.PermutationPolynomial`.
+A polynomial $`f` over a semiring $`R` is a _permutation polynomial_ when the map $`c \mapsto f(c)`
+is a bijection of $`R`. This file gives the definition and its basic properties over a general ring.
+The criteria over a finite field are in
+{module -checked}`TauCeti.FieldTheory.Finite.PermutationPolynomial`.
 
 ## Main definitions
 
-* `Polynomial.IsPermutationPolynomial`: `c ↦ f(c)` is a bijection of `R`.
+* {forward}`Polynomial.IsPermutationPolynomial`: $`c \mapsto f(c)` is a bijection of $`R`.
 
 ## Main statements
 
-* `Polynomial.IsPermutationPolynomial.comp`: a composition of permutation polynomials is a
+* {forward}`Polynomial.IsPermutationPolynomial.comp`: a composition of permutation polynomials is a
   permutation polynomial.
-* `Polynomial.isPermutationPolynomial_X`: `X` is a permutation polynomial.
-* `Polynomial.isPermutationPolynomial_of_natDegree_le_one`: over a ring, `a X + b` with `a` a unit
-  is a permutation polynomial.
+* {forward}`Polynomial.isPermutationPolynomial_X`: $`X` is a permutation polynomial.
+* {forward}`Polynomial.isPermutationPolynomial_of_natDegree_le_one`: over a ring, $`a X + b` with
+  $`a` a unit is a permutation polynomial.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Encyclopedia of Mathematics and its
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., Encyclopedia of Mathematics and its
   Applications 20, Cambridge University Press, 1997: Theorem 7.8(i), p. 351.
 -/
 
@@ -44,17 +48,17 @@ section Semiring
 
 variable [Semiring R]
 
-/-- A polynomial `f` over `R` is a *permutation polynomial* when `c ↦ f(c)` is a bijection of
-`R`. -/
+/-- A polynomial {lean}`f` over {lean}`R` is a _permutation polynomial_ when $`c \mapsto f(c)` is a
+bijection of {lean}`R`. -/
 def IsPermutationPolynomial (f : R[X]) : Prop :=
   Function.Bijective fun c : R ↦ f.eval c
 
-/-- Unfolding lemma for `Polynomial.IsPermutationPolynomial`. -/
+/-- Unfolding lemma for {name}`Polynomial.IsPermutationPolynomial`. -/
 theorem isPermutationPolynomial_iff {f : R[X]} :
     IsPermutationPolynomial f ↔ Function.Bijective fun c : R ↦ f.eval c :=
   Iff.rfl
 
-/-- `X` is a permutation polynomial. -/
+/-- {name}`X` is a permutation polynomial. -/
 @[simp]
 theorem isPermutationPolynomial_X : IsPermutationPolynomial (X : R[X]) := by
   simp only [isPermutationPolynomial_iff, eval_X]
@@ -72,8 +76,8 @@ theorem IsPermutationPolynomial.comp [CommSemiring R] {f g : R[X]}
   rw [isPermutationPolynomial_iff, h]
   exact (isPermutationPolynomial_iff.1 hf).comp (isPermutationPolynomial_iff.1 hg)
 
-/-- Over a ring, a polynomial `a X + b` of degree at most one whose coefficient `a` of `X` is a
-unit is a permutation polynomial. -/
+/-- Over a ring, a polynomial $`a X + b` of degree at most one whose coefficient $`a` of {name}`X`
+is a unit is a permutation polynomial. -/
 theorem isPermutationPolynomial_of_natDegree_le_one [Ring R] {f : R[X]} (hf : f.natDegree ≤ 1)
     (hu : IsUnit (f.coeff 1)) : IsPermutationPolynomial f := by
   have h : (fun c : R ↦ f.eval c) = fun c ↦ f.coeff 1 * c + f.coeff 0 := by

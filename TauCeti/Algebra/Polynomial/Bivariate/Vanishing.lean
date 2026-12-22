@@ -17,67 +17,76 @@ import TauCeti.Algebra.Polynomial.Taylor
 import TauCeti.RingTheory.Polynomial.IrreducibleBasis.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.RingTheory.Polynomial.Resultant.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bivariate polynomial vanishing estimates
 
-Throughout this file, a bivariate polynomial `P : K[X][X]` is evaluated at a point `(x, y) : K × K`
-via `P.evalEval y x = (P.map (evalRingHom y)).eval x`. Accordingly, the first coordinate `x` enters
-the outer polynomial variable (bounded by `P.natDegree`, denoted `dX` below) and the second
-coordinate `y` enters the inner coefficient polynomials (bounded by
-`∀ i, (P.coeff i).natDegree ≤ dY`).
-Note that this reverses the `R[X][Y]` variable naming convention used in
-`TauCeti.Algebra.Polynomial.Bivariate.Basic` and
-`TauCeti.Algebra.Polynomial.Bivariate.Specialization`.
+Throughout this file, a bivariate polynomial $`P : K[X][X]` is evaluated at a point
+$`(x, y) : K \times K` via
+$`\operatorname{evalEval}(y, x, P) = \operatorname{eval}(x, \operatorname{map}(\operatorname{evalRingHom}(y), P))`.
+Accordingly, the first coordinate $`x` enters the outer polynomial variable (bounded by
+{name}`Polynomial.natDegree` of $`P`, denoted $`dX` below) and the second coordinate $`y` enters the
+inner coefficient polynomials (bounded by
+$`\forall i, \operatorname{natDegree}(\operatorname{coeff}(P, i)) \le dY`). Note that this reverses
+the $`R[X][Y]` variable naming convention used in
+{module}`TauCeti.Algebra.Polynomial.Bivariate.Basic` and
+{module}`TauCeti.Algebra.Polynomial.Bivariate.Specialization`.
 
-For a squarefree `F : K[X][X]` over a GCD domain of characteristic zero, the resultant
-`F.resultant F.derivative` is nonzero by `Squarefree.resultant_derivative_ne_zero`, so
-`Polynomial.sum_rootMultiplicity_map_le` bounds the sum of
-`(F.map (evalRingHom p.2)).rootMultiplicity p.1` over a finite set `Ω` with distinct second
-coordinates by the zero count of `F` in `Ω` plus `(2 * F.natDegree - 1) * dY`
-(`Polynomial.sum_rootMultiplicity_le_of_squarefree`). By Mathlib's convention
-`(0 : K[X]).rootMultiplicity a = 0`, an identically zero fiber `F.map (evalRingHom p.2) = 0`
-contributes `0` to the sum, not an unbounded vanishing order (in contrast to divisibility by every
-power `(X - C p.1) ^ k`).
+For a squarefree $`F : K[X][X]` over a GCD domain of characteristic zero, the resultant
+{name}`Polynomial.resultant` of $`F` and {name}`Polynomial.derivative` of $`F` is nonzero by
+{name}`Squarefree.resultant_derivative_ne_zero`, so {name}`Polynomial.sum_rootMultiplicity_map_le`
+bounds the sum of
+$`\operatorname{rootMultiplicity}(p_1, \operatorname{map}(\operatorname{evalRingHom}(p_2), F))` over
+a finite set $`\Omega` with distinct second coordinates by the zero count of $`F` in $`\Omega` plus
+$`(2 \cdot \operatorname{natDegree}(F) - 1) \cdot dY`
+({forward}`Polynomial.sum_rootMultiplicity_le_of_squarefree`). By Mathlib's convention
+$`\operatorname{rootMultiplicity}(a, (0 : K[X])) = 0`, an identically zero fiber
+$`\operatorname{map}(\operatorname{evalRingHom}(p_2), F) = 0` contributes $`0` to the sum, not an
+unbounded vanishing order (in contrast to divisibility by every power $`(X - C(p_1))^k`).
 
-Factoring an arbitrary nonzero polynomial `P : K[X][X]` over a characteristic-zero GCD domain into
-a coefficient-ring factor in `K[X]` and a multiset of irreducible factors of positive outer natural
-degree (`Polynomial.exists_eq_C_mul_prod_irreducible`), and applying
-`Polynomial.sum_rootMultiplicity_le_of_squarefree` to each irreducible (hence squarefree) factor,
-yields a general bivariate vanishing estimate on any finite point set having both distinct second
-coordinates and the Schwartz–Zippel zero bound `M * (F.natDegree + (Bivariate.swap F).natDegree)`
-for every irreducible `F : K[X][X]` of positive outer natural degree
-(`Polynomial.mul_card_le_of_forall_X_sub_C_pow_dvd`).
+Factoring an arbitrary nonzero polynomial $`P : K[X][X]` over a characteristic-zero GCD domain into
+a coefficient-ring factor in $`K[X]` and a multiset of irreducible factors of positive outer natural
+degree ({name}`Polynomial.exists_eq_C_mul_prod_irreducible`), and applying
+{forward}`Polynomial.sum_rootMultiplicity_le_of_squarefree` to each irreducible (hence squarefree)
+factor, yields a general bivariate vanishing estimate on any finite point set having both distinct
+second coordinates and the Schwartz–Zippel zero bound
+$`M \cdot (\operatorname{natDegree}(F) + \operatorname{natDegree}(\operatorname{swap}(F)))`
+for every irreducible $`F : K[X][X]` of positive outer natural degree
+({forward}`Polynomial.mul_card_le_of_forall_X_sub_C_pow_dvd`).
 
-Specializing to the image of a Cartesian grid `S × S` under `Matrix.toLinProd M` for a
-`2 × 2` matrix `M` with nonzero determinant over `K`
-(`Polynomial.card_filter_evalEval_eq_zero_linearGrid_le_of_natDegree_le`) whose second linear form
-separates grid points yields a vanishing criterion on sheared grids
-(`Polynomial.eq_zero_of_forall_linearGrid_X_sub_C_pow_dvd`), and in characteristic zero fiber
-divisibility by `(X - C x) ^ k` is equivalent to vanishing of the first `k` outer iterated
+Specializing to the image of a Cartesian grid $`S \times S` under {name}`Matrix.toLinProd` of $`M`
+for a $`2 \times 2` matrix $`M` with nonzero determinant over $`K`
+({name}`Polynomial.card_filter_evalEval_eq_zero_linearGrid_le_of_natDegree_le`) whose second linear
+form separates grid points yields a vanishing criterion on sheared grids
+({forward}`Polynomial.eq_zero_of_forall_linearGrid_X_sub_C_pow_dvd`), and in characteristic zero
+fiber divisibility by $`(X - C x)^k` is equivalent to vanishing of the first $`k` outer iterated
 derivatives
-(`Polynomial.X_sub_C_pow_dvd_map_evalRingHom_iff_forall_evalEval_iterate_derivative_eq_zero`).
+({forward}`Polynomial.X_sub_C_pow_dvd_map_evalRingHom_iff_forall_evalEval_iterate_derivative_eq_zero`).
 
 ## Main results
 
-* `Polynomial.sum_rootMultiplicity_le_of_squarefree`: sum of fiberwise root multiplicities of a
-  squarefree bivariate polynomial over a set with distinct second coordinates in characteristic
+* {forward}`Polynomial.sum_rootMultiplicity_le_of_squarefree`: sum of fiberwise root multiplicities
+  of a squarefree bivariate polynomial over a set with distinct second coordinates in characteristic
   zero.
-* `Polynomial.mul_card_le_of_forall_X_sub_C_pow_dvd`: abstract bivariate multiplicity bound
+* {forward}`Polynomial.mul_card_le_of_forall_X_sub_C_pow_dvd`: abstract bivariate multiplicity bound
   requiring distinct second coordinates and the Schwartz–Zippel zero bound
-  `M * (F.natDegree + (Bivariate.swap F).natDegree)` for every irreducible `F : K[X][X]` of
-  positive outer natural degree.
-* `Polynomial.X_sub_C_pow_dvd_map_evalRingHom_iff_forall_evalEval_iterate_derivative_eq_zero`:
-  characterization of fiberwise divisibility `(X - C x) ^ k ∣ P.map (evalRingHom y)` in
-  characteristic zero via vanishing of the first `k` outer iterated derivatives at `(x, y)`.
-* `Polynomial.eq_zero_of_forall_linearGrid_X_sub_C_pow_dvd`: vanishing criterion on a sheared
-  grid `(S ×ˢ S).image (Matrix.toLinProd M)` for a `2 × 2` matrix `M` with nonzero
-  determinant.
+  $`M \cdot (\operatorname{natDegree}(F) + \operatorname{natDegree}(\operatorname{swap}(F)))`
+  for every irreducible $`F : K[X][X]` of positive outer natural degree.
+* {forward}`Polynomial.X_sub_C_pow_dvd_map_evalRingHom_iff_forall_evalEval_iterate_derivative_eq_zero`:
+  characterization of fiberwise divisibility
+  $`(X - C(x))^k \mid \operatorname{map}(\operatorname{evalRingHom}(y), P)` in characteristic zero
+  via vanishing of the first $`k` outer iterated derivatives at $`(x, y)`.
+* {forward}`Polynomial.eq_zero_of_forall_linearGrid_X_sub_C_pow_dvd`: vanishing criterion on a
+  sheared grid the image of $`S \times S` under {name}`Matrix.toLinProd` of $`M` for a $`2 \times 2`
+  matrix $`M` with nonzero determinant.
 
 ## References
 
-* B. Green, *On Landau–Siegel zeros*, Hexagon 2610.00311, 2026, Appendix A.
-* T. Tao, *A sketch of the proof of non-existence of Siegel zeroes*, blog post, 2026.
+* B. Green, _On Landau–Siegel zeros_, Hexagon 2610.00311, 2026, Appendix A.
+* T. Tao, _A sketch of the proof of non-existence of Siegel zeroes_, blog post, 2026.
 -/
 
 public section
@@ -88,12 +97,14 @@ namespace Polynomial
 
 section SquarefreeBound
 
-/-- **Sum of fiberwise root multiplicities of a squarefree bivariate polynomial.**
-Over a GCD domain of characteristic zero, if `F : K[X][X]` is squarefree and every coefficient
-`F.coeff i` has natural degree at most `dY`, then the sum of
-`(F.map (evalRingHom p.2)).rootMultiplicity p.1` over a finite set `Ω` of points with distinct
-second coordinates is bounded by the number of zeros of `F` in `Ω` (`F.evalEval p.2 p.1 = 0`) plus
-`(2 * F.natDegree - 1) * dY`. -/
+/-- *Sum of fiberwise root multiplicities of a squarefree bivariate polynomial.* Over a GCD domain
+of characteristic zero, if $`F : K[X][X]` is squarefree and every coefficient
+$`\operatorname{coeff}(F, i)` has natural degree at most {lean}`dY`, then the sum of
+$`\operatorname{rootMultiplicity}(p_1, \operatorname{map}(\operatorname{evalRingHom}(p_2), F))` over
+a finite set {lean}`Ω` of points with distinct second coordinates is bounded by the number of zeros
+of {lean}`F` in {lean}`Ω` ({lean}`fun p : K × K ↦ F.evalEval p.2 p.1 = 0`) plus
+{lean}`(2 * F.natDegree - 1) * dY`.
+-/
 theorem sum_rootMultiplicity_le_of_squarefree {K : Type*} [CommRing K] [IsDomain K]
     [IsGCDMonoid K] [CharZero K] [DecidableEq K]
     {F : K[X][X]} (hF : Squarefree F)
@@ -190,16 +201,17 @@ end VanishingHelpers
 
 section VanishingEstimates
 
-/-- **Abstract bivariate multiplicity bound.** Let `P : K[X][X]` be nonzero over a GCD domain of
-characteristic zero, where point evaluation at `(x, y)` is
-`P.evalEval y x = (P.map (evalRingHom y)).eval x`, `dX` bounds the first-coordinate (outer)
-natural degree `P.natDegree`, and `dY` bounds the second-coordinate (inner) coefficient natural
-degrees `(P.coeff i).natDegree`. If `Ω` is a finite set of points satisfying both distinct second
-coordinates and the Schwartz–Zippel zero bound
-`(Ω.filter fun p ↦ F.evalEval p.2 p.1 = 0).card ≤ M * (F.natDegree + (Bivariate.swap F).natDegree)`
-for every irreducible `F : K[X][X]` of positive outer natural degree, and `P.map (evalRingHom p.2)`
-vanishes to order at least `k` at `p.1` for every `p ∈ Ω`, then
-`k * Ω.card ≤ M * dX + max k M * dY + 2 * dX * dY`. -/
+/-- *Abstract bivariate multiplicity bound.* Let $`P : K[X][X]` be nonzero over a GCD domain of
+characteristic zero, where point evaluation at $`(x, y)` is
+$`\operatorname{evalEval}(y, x, P) = \operatorname{eval}(x, \operatorname{map}(\operatorname{evalRingHom}(y), P))`,
+{lean}`dX` bounds the first-coordinate (outer) natural degree {lean}`P.natDegree`, and {lean}`dY`
+bounds the second-coordinate (inner) coefficient natural degrees
+{lean}`fun i ↦ (P.coeff i).natDegree`. If {lean}`Ω` is a finite set of points satisfying both
+distinct second coordinates and the Schwartz–Zippel zero bound
+{lean}`∀ F : K[X][X], (Ω.filter fun p ↦ F.evalEval p.2 p.1 = 0).card ≤ M * (F.natDegree + (Bivariate.swap F).natDegree)`
+for every irreducible $`F : K[X][X]` of positive outer natural degree, and
+{lean}`fun p : K × K ↦ P.map (evalRingHom p.2)` vanishes to order at least {lean}`k` at $`p_1` for
+every $`p \in \Omega`, then {lean}`k * Ω.card ≤ M * dX + max k M * dY + 2 * dX * dY`. -/
 theorem mul_card_le_of_forall_X_sub_C_pow_dvd {K : Type*} [CommRing K] [IsDomain K]
     [IsGCDMonoid K] [CharZero K] [DecidableEq K]
     {P : K[X][X]} (hP : P ≠ 0) {dX dY : ℕ}
@@ -255,9 +267,9 @@ theorem mul_card_le_of_forall_X_sub_C_pow_dvd {K : Type*} [CommRing K] [IsDomain
   exact mul_card_add_le_of_split hΩ₀_le hΩ₁_bound (hdegX_sum.le.trans hdX)
     (hdegY_sum.le.trans ((natDegree_swap_le_iff P dY).mpr hdY))
 
-/-- Over a commutative ring of characteristic zero without zero divisors, `(X - C x) ^ k`
-divides the fiber `P.map (evalRingHom y)` if and only if the first `k` outer iterated
-derivatives of `P` vanish at `(x, y)` (including when the fiber vanishes identically). -/
+/-- Over a commutative ring of characteristic zero without zero divisors, {lean}`(X - C x) ^ k`
+divides the fiber {lean}`P.map (evalRingHom y)` if and only if the first {lean}`k` outer iterated
+derivatives of {lean}`P` vanish at $`(x, y)` (including when the fiber vanishes identically). -/
 theorem X_sub_C_pow_dvd_map_evalRingHom_iff_forall_evalEval_iterate_derivative_eq_zero
     {K : Type*} [CommRing K] [NoZeroDivisors K] [CharZero K]
     {P : K[X][X]} {x y : K} {k : ℕ} :
@@ -269,14 +281,16 @@ theorem X_sub_C_pow_dvd_map_evalRingHom_iff_forall_evalEval_iterate_derivative_e
   rw [← mul_eq_zero_iff_left hi, ← eval_iterate_derivative_eq_factorial_mul,
     iterate_derivative_map, map_evalRingHom_eval]
 
-/-- **Bivariate vanishing criterion on a sheared grid.** Let `P : K[X][X]` over a GCD domain of
-characteristic zero be evaluated at `(x, y)` via `P.evalEval y x = (P.map (evalRingHom y)).eval x`,
-with first-coordinate (outer) natural degree `P.natDegree ≤ dX` and second-coordinate (inner)
-coefficient natural degrees `(P.coeff i).natDegree ≤ dY`. Let `M` be a `2 × 2` matrix over `K` with
-nonzero determinant such that `Prod.snd ∘ Matrix.toLinProd M` is injective on `S × S`. If
-`P.map (evalRingHom (Matrix.toLinProd M q).2)` vanishes to order at least `k` at
-`(Matrix.toLinProd M q).1` for all `q ∈ S ×ˢ S`, and
-`S.card * dX + max k S.card * dY + 2 * dX * dY < k * S.card ^ 2`, then `P = 0`. -/
+/-- *Bivariate vanishing criterion on a sheared grid.* Let $`P : K[X][X]` over a GCD domain of
+characteristic zero be evaluated at $`(x, y)` via
+$`\operatorname{evalEval}(y, x, P) = \operatorname{eval}(x, \operatorname{map}(\operatorname{evalRingHom}(y), P))`,
+with first-coordinate (outer) natural degree {lean}`P.natDegree ≤ dX` and second-coordinate (inner)
+coefficient natural degrees {lean}`∀ i, (P.coeff i).natDegree ≤ dY`. Let {lean}`M` be a
+$`2 \times 2` matrix over {lean}`K` with nonzero determinant such that
+{lean}`Prod.snd ∘ Matrix.toLinProd M` is injective on $`S \times S`. If
+{lean}`fun q : K × K ↦ P.map (evalRingHom (Matrix.toLinProd M q).2)` vanishes to order at least
+{lean}`k` at {lean}`fun q : K × K ↦ (Matrix.toLinProd M q).1` for all {forward_lean}`q ∈ S ×ˢ S`,
+and {lean}`S.card * dX + max k S.card * dY + 2 * dX * dY < k * S.card ^ 2`, then $`P = 0`. -/
 theorem eq_zero_of_forall_linearGrid_X_sub_C_pow_dvd {K : Type*} [CommRing K] [IsDomain K]
     [IsGCDMonoid K] [CharZero K]
     {P : K[X][X]} {dX dY k : ℕ}

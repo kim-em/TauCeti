@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import TauCeti.Algebra.Group.Irreducible.Defs
 
+set_option doc.verso true
+
 /-!
 # Irreducible polynomials over a nontrivial ring
 
-If the polynomial ring `D[X]` has an irreducible element, then `D` is not the zero ring, since
+If the polynomial ring $`D[X]` has an irreducible element, then $`D` is not the zero ring, since
 over the zero ring every polynomial is a unit. Over a domain, an irreducible polynomial whose
-`natDegree` is not `1` has a nonzero constant coefficient.
+{name (full := Polynomial.natDegree)}`natDegree` is not $`1` has a nonzero constant coefficient.
 -/
 
 public section
@@ -22,13 +24,13 @@ open Polynomial
 
 namespace Irreducible
 
-/-- If `D[X]` has an irreducible element then `D` is not the zero ring. -/
+/-- If $`D[X]` has an irreducible element then {lean}`D` is not the zero ring. -/
 theorem nontrivial_coeff {D : Type*} [Semiring D] {q : D[X]} (hq : Irreducible q) :
     Nontrivial D :=
   Polynomial.nontrivial_iff.1 hq.nontrivial
 
-/-- Over a domain, an irreducible polynomial whose `natDegree` is not `1` has a nonzero constant
-coefficient. -/
+/-- Over a domain, an irreducible polynomial whose {name}`natDegree` is not $`1` has a nonzero
+constant coefficient. -/
 theorem coeff_zero_ne_zero {R : Type*} [CommRing R] [IsDomain R] {P : R[X]} (hP : Irreducible P)
     (hdeg : P.natDegree ≠ 1) : P.coeff 0 ≠ 0 := fun h0 ↦ hdeg <| by
   -- `X` divides `P`, so `P` is associated to `X`

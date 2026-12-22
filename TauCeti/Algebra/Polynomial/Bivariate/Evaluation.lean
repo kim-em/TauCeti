@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Polynomial.Bivariate.Basic
 public import TauCeti.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+
 /-!
 # Naturality of bivariate polynomial evaluation
 
@@ -18,7 +20,7 @@ correspond to algebra points of the quotient by its principal ideal.
 ## Provenance
 
 Xiangmiao Yin proved naturality for Laurent series in
-[Cox.bivariateLaurentEvalHom_map](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/LaurentPolynomialEvaluation.lean#L95-L102).
+[Cox.bivariateLaurentEvalHom\_map](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/LaurentPolynomialEvaluation.lean#L95-L102).
 Here the coefficient and evaluation maps may form any commuting square.
 -/
 

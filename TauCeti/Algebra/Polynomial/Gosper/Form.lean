@@ -11,61 +11,69 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.FieldDivision
 import TauCeti.Algebra.Polynomial.Taylor
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gosper forms and Gosper–Petkovšek forms
 
-For polynomials `p ≠ 0` and `q` over a field `K`, a *Gosper form* of the rational function `q / p`
-is a triple `(a, b, c)` of polynomials with `c ≠ 0`,
-`q / p = (a / b) · (c(X + 1) / c)`, and `gcd (a(X), b(X + h)) = 1` for every `h ∈ ℕ`
-(Petkovšek–Wilf–Zeilberger, (5.2.3)–(5.2.4), p. 77). It is a *Gosper–Petkovšek form* if moreover
-`b` and `c` are monic, `gcd (a, c) = 1` and `gcd (b, c(X + 1)) = 1` (Theorem 5.3.1, p. 84). These
-forms are the input of Gosper's algorithm for indefinite hypergeometric summation, with `q / p` the
-ratio `t(k + 1) / t(k)` of a hypergeometric term.
+For polynomials $`p \ne 0` and $`q` over a field $`K`, a _Gosper form_ of the rational function
+$`q / p` is a triple $`(a, b, c)` of polynomials with $`c \ne 0`,
+$`q / p = (a / b) \cdot (c(X + 1) / c)`, and $`\gcd (a(X), b(X + h)) = 1` for every
+$`h \in \mathbb{N}` (Petkovšek–Wilf–Zeilberger, (5.2.3)–(5.2.4), p. 77). It is a _Gosper–Petkovšek
+form_ if moreover $`b` and $`c` are monic, $`\gcd (a, c) = 1` and $`\gcd (b, c(X + 1)) = 1` (Theorem
+5.3.1, p. 84). These forms are the input of Gosper's algorithm for indefinite hypergeometric
+summation, with $`q / p` the ratio $`t(k + 1) / t(k)` of a hypergeometric term.
 
 The conditions involve no division, so the two definitions are stated for polynomials over any
-commutative semiring, with `IsCoprime` for the coprimality conditions. Over a field, this is
-`gcd = 1`; over `ℤ`, for instance, it is stronger. The existence theorem is proved over a field.
+commutative semiring, with {name}`IsCoprime` for the coprimality conditions. Over a field, this is
+$`\gcd = 1`; over $`\mathbb{Z}`, for instance, it is stronger. The existence theorem is proved over
+a field.
 
 ## Main definitions
 
-* `TauCeti.IsGosperForm p q a b c`: `(a, b, c)` is a Gosper form of `q / p`, with denominators
-  cleared: `q b c = p a c(X + 1)`.
-* `TauCeti.IsGosperPetkovsekForm p q a b c`: `(a, b, c)` is a Gosper–Petkovšek form of `q / p`.
+* {forward}`TauCeti.IsGosperForm` $`p, q, a, b, c`: $`(a, b, c)` is a Gosper form of $`q / p`, with
+  denominators cleared: $`q\,b\,c = p\,a\,c(X + 1)`.
+* {forward}`TauCeti.IsGosperPetkovsekForm` $`p, q, a, b, c`: $`(a, b, c)` is a Gosper–Petkovšek form
+  of $`q / p`.
 
 ## Main results
 
-* `TauCeti.exists_isGosperPetkovsekForm`: over every field, `q / p` has a Gosper–Petkovšek form
-  for every `p ≠ 0`.
-* `Polynomial.dvd_of_mul_comp_eq`: in characteristic zero, the `c` of a triple with
-  `gcd (a, c) = gcd (b, c(X + 1)) = 1` divides the `c₁` of every triple `(a₁, b₁, c₁)` with
-  shift-coprime `a₁`, `b₁` giving the same rational function.
-* `TauCeti.IsGosperPetkovsekForm.unique`, `TauCeti.IsGosperPetkovsekForm.dvd_of_isGosperForm`:
-  in characteristic zero the Gosper–Petkovšek form is unique, and its `c` divides the `c` of every
-  Gosper form, so it has the least degree.
+* {forward}`TauCeti.exists_isGosperPetkovsekForm`: over every field, $`q / p` has a Gosper–Petkovšek
+  form for every $`p \ne 0`.
+* {forward}`Polynomial.dvd_of_mul_comp_eq`: in characteristic zero, the $`c` of a triple with
+  $`\gcd (a, c) = \gcd (b, c(X + 1)) = 1` divides the $`c_1` of every triple $`(a_1, b_1, c_1)` with
+  shift-coprime $`a_1`, $`b_1` giving the same rational function.
+* {forward}`TauCeti.IsGosperPetkovsekForm.unique`,
+  {forward}`TauCeti.IsGosperPetkovsekForm.dvd_of_isGosperForm`: in characteristic zero the
+  Gosper–Petkovšek form is unique, and its $`c` divides the $`c` of every Gosper form, so it has the
+  least degree.
 
-The second coefficient of a shift, `(f(X + r)).nextCoeff = f.nextCoeff + (deg f) r lc(f)`, is
-`Polynomial.nextCoeff_taylor` (with `Polynomial.taylor_apply`).
+The second coefficient of a shift,
+$`\operatorname{nextCoeff}(f(X + r)) = \operatorname{nextCoeff}(f) + (\deg f)\, r \operatorname{lc}(f)`,
+is {name}`Polynomial.nextCoeff_taylor` (with {name}`Polynomial.taylor_apply`).
 
-The existence proof minimizes `deg a + deg b` and then `deg c` among the triples with
-`q b c = p a c(X + 1)` and `b`, `c` monic; a common factor that violates one of the coprimality
-conditions can be moved between `a`, `b` and `c` so as to lower one of these degrees. No step uses
-the characteristic, although Petkovšek–Wilf–Zeilberger state the theorem in characteristic zero.
+The existence proof minimizes $`\deg a + \deg b` and then $`\deg c` among the triples with
+$`q\,b\,c = p\,a\,c(X + 1)` and $`b`, $`c` monic; a common factor that violates one of the
+coprimality conditions can be moved between $`a`, $`b` and $`c` so as to lower one of these degrees.
+No step uses the characteristic, although Petkovšek–Wilf–Zeilberger state the theorem in
+characteristic zero.
 
-The divisibility `c ∣ c₁` also follows Petkovšek–Wilf–Zeilberger. Writing `c = g d` and
-`c₁ = g e` with `g = gcd (c, c₁)`, the coprimality hypotheses give `d ∣ d(X + 1) b₁` and
-`d(X + 1) ∣ a₁ d`. Iterating, `d` divides `b₁(X) ⋯ b₁(X + m - 1) d(X + m)` and
-`a₁(X - 1) ⋯ a₁(X - m) d(X - m)`; for large `m` the shifts `d(X ± m)` are coprime to `d`, which
-needs characteristic zero, and the two products are coprime, so `d` is a unit.
+The divisibility $`c \mid c_1` also follows Petkovšek–Wilf–Zeilberger. Writing $`c = g d` and
+$`c_1 = g e` with $`g = \gcd (c, c_1)`, the coprimality hypotheses give $`d \mid d(X + 1) b_1` and
+$`d(X + 1) \mid a_1 d`. Iterating, $`d` divides $`b_1(X) \cdots b_1(X + m - 1) d(X + m)` and
+$`a_1(X - 1) \cdots a_1(X - m) d(X - m)`; for large $`m` the shifts $`d(X \pm m)` are coprime to
+$`d`, which needs characteristic zero, and the two products are coprime, so $`d` is a unit.
 
 ## References
 
-* M. Petkovšek, H. S. Wilf, D. Zeilberger, *A = B*, A K Peters, 1996, (5.2.3)–(5.2.4), p. 77,
+* M. Petkovšek, H. S. Wilf, D. Zeilberger, _A = B_, A K Peters, 1996, (5.2.3)–(5.2.4), p. 77,
   Step 2.1 of Gosper's algorithm, p. 82, Theorem 5.3.1 and Lemma 5.3.1, p. 84, and Corollaries 5.3.1
   and 5.3.2, p. 85.
-* M. Kauers, P. Paule, *The Concrete Tetrahedron*, Springer, 2011, Section 5.4, p. 101.
-* The existence proof is adapted from B. Braams, `lean-COMB`,
-  `COMB/Hypergeometric/Gosper.lean` (https://github.com/bjbraams/lean-COMB).
+* M. Kauers, P. Paule, _The Concrete Tetrahedron_, Springer, 2011, Section 5.4, p. 101.
+* The existence proof is adapted from B. Braams, lean-COMB,
+  COMB/Hypergeometric/Gosper.lean (https://github.com/bjbraams/lean-COMB).
 -/
 
 public section
@@ -78,10 +86,11 @@ section Defs
 
 variable {R : Type*} [CommSemiring R]
 
-/-- `(a, b, c)` is a *Gosper form* of the rational function `q / p`:
-`q / p = (a / b) · (c(X + 1) / c)` with `c ≠ 0`, stated with denominators cleared, and
-`a(X)` and `b(X + h)` coprime, in the sense of `IsCoprime`, for all `h ∈ ℕ`. Over a field this says
-`gcd (a(X), b(X + h)) = 1` (Petkovšek–Wilf–Zeilberger, (5.2.3)–(5.2.4), p. 77). -/
+/-- $`(a, b, c)` is a _Gosper form_ of the rational function $`q / p`:
+$`q / p = (a / b) \cdot (c(X + 1) / c)` with $`c \ne 0`, stated with denominators cleared, and
+$`a(X)` and $`b(X + h)` coprime, in the sense of {name}`IsCoprime`, for all $`h \in \mathbb{N}`.
+Over a field this says $`\gcd (a(X), b(X + h)) = 1` (Petkovšek–Wilf–Zeilberger, (5.2.3)–(5.2.4), p.
+77). -/
 def IsGosperForm (p q a b c : R[X]) : Prop :=
   c ≠ 0 ∧ q * b * c = p * a * c.comp (X + 1) ∧ ∀ h : ℕ, IsCoprime a (b.comp (X + C (h : R)))
 
@@ -90,9 +99,9 @@ theorem isGosperForm_iff {p q a b c : R[X]} :
       ∀ h : ℕ, IsCoprime a (b.comp (X + C (h : R))) :=
   Iff.rfl
 
-/-- A *Gosper–Petkovšek form* of `q / p`: a Gosper form `(a, b, c)` with `b` and `c` monic
-such that `a`, `c` are coprime and `b`, `c(X + 1)` are coprime, in the sense of `IsCoprime`
-(Petkovšek–Wilf–Zeilberger, Theorem 5.3.1, p. 84, over a field). -/
+/-- A _Gosper–Petkovšek form_ of $`q / p`: a Gosper form $`(a, b, c)` with {lean}`b` and {lean}`c`
+monic such that {lean}`a`, {lean}`c` are coprime and {lean}`b`, $`c(X + 1)` are coprime, in the
+sense of {name}`IsCoprime` (Petkovšek–Wilf–Zeilberger, Theorem 5.3.1, p. 84, over a field). -/
 def IsGosperPetkovsekForm (p q a b c : R[X]) : Prop :=
   IsGosperForm p q a b c ∧ b.Monic ∧ c.Monic ∧ IsCoprime a c ∧ IsCoprime b (c.comp (X + 1))
 
@@ -106,8 +115,8 @@ theorem IsGosperPetkovsekForm.isGosperForm {p q a b c : R[X]}
     (h : IsGosperPetkovsekForm p q a b c) : IsGosperForm p q a b c :=
   h.1
 
-/-- Over a nontrivial commutative semiring, `0 / p` has the Gosper–Petkovšek form
-`(0, 1, 1)`. -/
+/-- Over a nontrivial commutative semiring, $`0 / p` has the Gosper–Petkovšek form
+$`(0, 1, 1)`. -/
 theorem isGosperPetkovsekForm_zero [Nontrivial R] (p : R[X]) : IsGosperPetkovsekForm p 0 0 1 1 := by
   simp [isGosperPetkovsekForm_iff, isGosperForm_iff, isCoprime_zero_left, isCoprime_one_left]
 
@@ -117,13 +126,13 @@ variable {K : Type*} [Field K]
 
 namespace GosperForm
 
-/-- The relation `q / p = (a / b) · (c(X + 1) / c)` with `b`, `c` monic, with denominators
-cleared: the triples among which the existence proof minimizes the degrees. Translates are
-written with `Polynomial.taylor` here and in the reductions below. -/
+/-- The relation $`q / p = (a / b) \cdot (c(X + 1) / c)` with {lean}`b`, {lean}`c` monic, with
+denominators cleared: the triples among which the existence proof minimizes the degrees. Translates
+are written with {name}`Polynomial.taylor` here and in the reductions below. -/
 private def IsRep (p q a b c : K[X]) : Prop :=
   b.Monic ∧ c.Monic ∧ q * b * c = p * a * taylor 1 c
 
-/-- In a representation of a nonzero `q / p`, the polynomial `a` is nonzero. -/
+/-- In a representation of a nonzero $`q / p`, the polynomial {lean}`a` is nonzero. -/
 private theorem IsRep.ne_zero {p q a b c : K[X]} (hq : q ≠ 0) (hR : IsRep p q a b c) :
     a ≠ 0 := by
   rintro rfl
@@ -131,8 +140,8 @@ private theorem IsRep.ne_zero {p q a b c : K[X]} (hq : q ≠ 0) (hR : IsRep p q 
   rw [mul_zero, zero_mul] at this
   exact mul_ne_zero (mul_ne_zero hq hR.1.ne_zero) hR.2.1.ne_zero this
 
-/-- A common factor of `a(X)` and `b(X + h)` can be moved into `c`, lowering
-`deg a + deg b`. -/
+/-- A common factor of $`a(X)` and $`b(X + h)` can be moved into {lean}`c`, lowering
+$`\deg a + \deg b`. -/
 private theorem IsRep.reduce_shift {p q a b c u : K[X]} (hR : IsRep p q a b c) (ha : a ≠ 0)
     (h : ℕ) (hu : Irreducible u) (hum : u.Monic) (hua : u ∣ a)
     (hub : u ∣ taylor (h : K) b) :
@@ -158,8 +167,8 @@ private theorem IsRep.reduce_shift {p q a b c u : K[X]} (hR : IsRep p q a b c) (
     have := hu.natDegree_pos
     omega
 
-/-- A common factor of `a` and `c` can be removed from `c`, keeping `deg a + deg b` and lowering
-`deg c`. -/
+/-- A common factor of {lean}`a` and {lean}`c` can be removed from {lean}`c`, keeping
+$`\deg a + \deg b` and lowering $`\deg c`. -/
 private theorem IsRep.reduce_left {p q a b c u : K[X]} (hR : IsRep p q a b c) (ha : a ≠ 0)
     (hu : Irreducible u) (hum : u.Monic) (hua : u ∣ a) (huc : u ∣ c) :
     ∃ a' c', IsRep p q a' b c' ∧ a'.natDegree = a.natDegree ∧ c'.natDegree < c.natDegree := by
@@ -178,8 +187,8 @@ private theorem IsRep.reduce_left {p q a b c u : K[X]} (hR : IsRep p q a b c) (h
     have := hu.natDegree_pos
     omega
 
-/-- A common factor of `b(X)` and `c(X + 1)` can be removed from `c`, keeping `deg a + deg b`
-and lowering `deg c`. -/
+/-- A common factor of $`b(X)` and $`c(X + 1)` can be removed from {lean}`c`, keeping
+$`\deg a + \deg b` and lowering $`\deg c`. -/
 private theorem IsRep.reduce_right {p q a b c u : K[X]} (hR : IsRep p q a b c)
     (hu : Irreducible u) (hum : u.Monic) (hub : u ∣ b) (huc : u ∣ taylor 1 c) :
     ∃ b' c', IsRep p q a b' c' ∧ b'.natDegree = b.natDegree ∧ c'.natDegree < c.natDegree := by
@@ -207,9 +216,9 @@ private theorem IsRep.reduce_right {p q a b c u : K[X]} (hR : IsRep p q a b c)
 end GosperForm
 
 open GosperForm in
-/-- **Existence of the Gosper–Petkovšek form** (Petkovšek–Wilf–Zeilberger, Theorem 5.3.1, p. 84,
-stated there in characteristic zero). Over every field, for `p ≠ 0` the rational function `q / p`
-has a Gosper–Petkovšek form. -/
+/-- *Existence of the Gosper–Petkovšek form* (Petkovšek–Wilf–Zeilberger, Theorem 5.3.1, p. 84,
+stated there in characteristic zero). Over every field, for $`p \ne 0` the rational function
+$`q / p` has a Gosper–Petkovšek form. -/
 theorem exists_isGosperPetkovsekForm {p : K[X]} (hp : p ≠ 0) (q : K[X]) :
     ∃ a b c : K[X], IsGosperPetkovsekForm p q a b c := by
   classical
@@ -241,14 +250,15 @@ theorem exists_isGosperPetkovsekForm {p : K[X]} (hp : p ≠ 0) (q : K[X]) :
 
 /-! ### Divisibility and uniqueness -/
 
-/-- In a Gosper form, `a` and `b` are coprime: this is the shift `h = 0`. -/
+/-- In a Gosper form, {lean}`a` and {lean}`b` are coprime: this is the shift $`h = 0`. -/
 theorem IsGosperForm.isCoprime {R : Type*} [CommSemiring R] {p q a b c : R[X]}
     (h : IsGosperForm p q a b c) : IsCoprime a b := by
   simpa using h.2.2 0
 
 namespace GosperForm
 
-/-- If `d ∣ d(X + 1) · B`, then `d ∣ B(X) B(X + 1) ⋯ B(X + m - 1) · d(X + m)`. -/
+/-- If $`d \mid d(X + 1) \cdot B`, then $`d \mid B(X) B(X + 1) \cdots B(X + m - 1) \cdot d(X + m)`.
+-/
 private theorem dvd_prod_taylor_mul_of_dvd {d B : K[X]} (h : d ∣ taylor 1 d * B) (m : ℕ) :
     d ∣ (∏ i ∈ Finset.range m, taylor (i : K) B) * taylor (m : K) d := by
   induction m with
@@ -261,7 +271,8 @@ private theorem dvd_prod_taylor_mul_of_dvd {d B : K[X]} (h : d ∣ taylor 1 d * 
     push_cast
     ring
 
-/-- If `d(X + 1) ∣ A · d`, then `d ∣ A(X - 1) A(X - 2) ⋯ A(X - m) · d(X - m)`. -/
+/-- If $`d(X + 1) \mid A \cdot d`, then $`d \mid A(X - 1) A(X - 2) \cdots A(X - m) \cdot d(X - m)`.
+-/
 private theorem dvd_prod_taylor_neg_mul_of_dvd {d A : K[X]} (h : taylor 1 d ∣ A * d) (m : ℕ) :
     d ∣ (∏ i ∈ Finset.range m, taylor (-((i : K) + 1)) A) * taylor (-(m : K)) d := by
   induction m with
@@ -278,9 +289,9 @@ end GosperForm
 
 open GosperForm in
 /-- Petkovšek–Wilf–Zeilberger, Lemma 5.3.1, p. 84: in characteristic zero, if
-`(a / b) · (c(X + 1) / c) = (a₁ / b₁) · (c₁(X + 1) / c₁)` with denominators cleared, where `c ≠ 0`,
-`gcd (a, c) = gcd (b, c(X + 1)) = 1` and `a₁` is coprime to every shift `b₁(X + h)`, `h ∈ ℕ`, then
-`c ∣ c₁`. -/
+$`(a / b) \cdot (c(X + 1) / c) = (a_1 / b_1) \cdot (c_1(X + 1) / c_1)` with denominators cleared,
+where $`c \ne 0`, $`\gcd (a, c) = \gcd (b, c(X + 1)) = 1` and {lean}`a₁` is coprime to every shift
+$`b_1(X + h)`, $`h \in \mathbb{N}`, then $`c \mid c_1`. -/
 theorem _root_.Polynomial.dvd_of_mul_comp_eq [CharZero K] {a b c a₁ b₁ c₁ : K[X]} (hc : c ≠ 0)
     (hac : IsCoprime a c) (hbc : IsCoprime b (c.comp (X + 1)))
     (hab₁ : ∀ h : ℕ, IsCoprime a₁ (b₁.comp (X + C (h : K))))
@@ -332,7 +343,7 @@ theorem _root_.Polynomial.dvd_of_mul_comp_eq [CharZero K] {a b c a₁ b₁ c₁ 
 
 namespace GosperForm
 
-/-- The identity of `Polynomial.dvd_of_mul_comp_eq` for two Gosper forms of the same rational
+/-- The identity of {name}`Polynomial.dvd_of_mul_comp_eq` for two Gosper forms of the same rational
 function. -/
 private theorem mul_comp_eq_of_isGosperForm {p q a b c a₁ b₁ c₁ : K[X]} (hp : p ≠ 0)
     (h : IsGosperForm p q a b c) (h₁ : IsGosperForm p q a₁ b₁ c₁) :
@@ -349,8 +360,8 @@ private theorem mul_comp_eq_of_isGosperForm {p q a b c a₁ b₁ c₁ : K[X]} (h
 end GosperForm
 
 open GosperForm in
-/-- The Gosper–Petkovšek form has the least denominator: its `c` divides the `c₁` of every Gosper
-form of the same rational function `q / p`, `p ≠ 0`, in characteristic zero
+/-- The Gosper–Petkovšek form has the least denominator: its {lean}`c` divides the {lean}`c₁` of
+every Gosper form of the same rational function $`q / p`, $`p \ne 0`, in characteristic zero
 (Petkovšek–Wilf–Zeilberger, Corollary 5.3.2, p. 85). -/
 theorem IsGosperPetkovsekForm.dvd_of_isGosperForm [CharZero K] {p q a b c a₁ b₁ c₁ : K[X]}
     (hp : p ≠ 0) (h : IsGosperPetkovsekForm p q a b c) (h' : IsGosperForm p q a₁ b₁ c₁) :
@@ -359,7 +370,7 @@ theorem IsGosperPetkovsekForm.dvd_of_isGosperForm [CharZero K] {p q a b c a₁ b
     (mul_comp_eq_of_isGosperForm hp h.isGosperForm h')
 
 open GosperForm in
-/-- In characteristic zero the Gosper–Petkovšek form of `q / p`, `p ≠ 0`, is unique
+/-- In characteristic zero the Gosper–Petkovšek form of $`q / p`, $`p \ne 0`, is unique
 (Petkovšek–Wilf–Zeilberger, Corollary 5.3.1, p. 85). -/
 theorem IsGosperPetkovsekForm.unique [CharZero K] {p q a b c a' b' c' : K[X]} (hp : p ≠ 0)
     (h : IsGosperPetkovsekForm p q a b c) (h' : IsGosperPetkovsekForm p q a' b' c') :

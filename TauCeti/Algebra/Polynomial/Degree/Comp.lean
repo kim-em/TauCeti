@@ -7,50 +7,54 @@ module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import TauCeti.Algebra.Polynomial.Degree.PrimeQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right cancellation and compositional inverses
 
 Over a domain, the degree of a composition is the product of the degrees
-(`Polynomial.natDegree_comp`), so two polynomials with `p.comp q = X` both have degree one. Over
-a reduced commutative ring the same conclusion holds for the degree bound: modulo every prime
-ideal the composition identity persists in a polynomial domain, so every coefficient of degree
-at least two of `p` or `q` lies in every prime ideal, hence is nilpotent
-(`Polynomial.isNilpotent_coeff_of_forall_natDegree_map_mk_le`) and thus zero.
+({name}`Polynomial.natDegree_comp`), so two polynomials with $`p \circ q = X` both have degree one.
+Over a reduced commutative ring the same conclusion holds for the degree bound: modulo every prime
+ideal the composition identity persists in a polynomial domain, so every coefficient of degree at
+least two of $`p` or $`q` lies in every prime ideal, hence is nilpotent
+({name}`Polynomial.isNilpotent_coeff_of_forall_natDegree_map_mk_le`) and thus zero.
 
-Reducedness cannot be dropped: over `ℤ[ε]/(ε²)` the polynomials `X + ε X²` and `X - ε X²` are
-inverse to each other under composition.
+Reducedness cannot be dropped: over $`\mathbb{Z}[\varepsilon]/(\varepsilon^2)` the polynomials
+$`X + \varepsilon X^2` and $`X - \varepsilon X^2` are inverse to each other under composition.
 
 Conversely, over a field every polynomial of degree one has a two-sided compositional inverse.
 Over a domain, composition on the right with a nonconstant polynomial is injective; both facts
-are used to move linear changes of variable across decompositions `f = g.comp h`.
+are used to move linear changes of variable across decompositions $`f = g \circ h`.
 
-An `R`-algebra endomorphism `φ` of `R[X]` is substitution of `φ X` (Mathlib's
-`Polynomial.eval_unique`), so composition of endomorphisms is composition of their values at `X`.
-Hence over a domain the degree of the value at `X` is multiplicative, and over a reduced ring every
-automorphism of `R[X]` sends `X` to `a X + b` with `a` a unit, since its value at `X` has a
-compositional inverse.
+An $`R`-algebra endomorphism $`\varphi` of $`R[X]` is substitution of $`\varphi X` (Mathlib's
+{name}`Polynomial.eval_unique`), so composition of endomorphisms is composition of their values at
+$`X`. Hence over a domain the degree of the value at $`X` is multiplicative, and over a reduced ring
+every automorphism of $`R[X]` sends $`X` to $`a X + b` with $`a` a unit, since its value at $`X` has
+a compositional inverse.
 
 ## Main results
 
-* `Polynomial.natDegree_map_mk_eq_one_of_comp_eq_X`: over any commutative ring, `p.comp q = X`
-  forces both `p` and `q` to have degree one modulo every prime ideal.
-* `Polynomial.isNilpotent_coeff_of_comp_eq_X`: over any commutative ring, the coefficients of
-  degree at least two of `p` and `q` are nilpotent.
-* `Polynomial.natDegree_le_one_of_comp_eq_X_left`: over a reduced ring, `p.comp q = X` forces
-  `p.natDegree ≤ 1`.
-* `Polynomial.natDegree_le_one_of_comp_eq_X_right`: under the same hypothesis, `q.natDegree ≤ 1`.
-* `AlgHom.natDegree_comp_apply_X`: over a domain, the values at `X` of endomorphisms of `R[X]`
-  multiply degrees under composition.
-* `AlgEquiv.exists_apply_X_eq_C_mul_X_add_C`: over a reduced ring every `R`-algebra automorphism
-  of `R[X]` is `X ↦ a X + b` with `a` a unit.
-* `Polynomial.exists_comp_eq_X_of_natDegree_eq_one`: over a field, a polynomial of degree one has
-  a two-sided compositional inverse of degree one.
-* `Polynomial.comp_right_cancel`: over a domain, `p.comp h = q.comp h` with `h` nonconstant
-  implies `p = q`.
-* `Polynomial.exists_natDegree_eq_one_monic_comp`: over a field, a nonconstant polynomial becomes
-  monic with value `0` at `0` after composition on the left with a polynomial of degree one;
-  `Polynomial.Monic.comp_eq_self_of_natDegree_le_one` is the uniqueness of the result.
+* {forward}`Polynomial.natDegree_map_mk_eq_one_of_comp_eq_X`: over any commutative ring,
+  $`p \circ q = X` forces both $`p` and $`q` to have degree one modulo every prime ideal.
+* {forward}`Polynomial.isNilpotent_coeff_of_comp_eq_X`: over any commutative ring, the coefficients
+  of degree at least two of $`p` and $`q` are nilpotent.
+* {forward}`Polynomial.natDegree_le_one_of_comp_eq_X_left`: over a reduced ring, $`p \circ q = X`
+  forces $`\operatorname{natDegree}(p) \le 1`.
+* {forward}`Polynomial.natDegree_le_one_of_comp_eq_X_right`: under the same hypothesis,
+  $`\operatorname{natDegree}(q) \le 1`.
+* {forward}`AlgHom.natDegree_comp_apply_X`: over a domain, the values at $`X` of endomorphisms of
+  $`R[X]` multiply degrees under composition.
+* {forward}`AlgEquiv.exists_apply_X_eq_C_mul_X_add_C`: over a reduced ring every $`R`-algebra
+  automorphism of $`R[X]` is $`X \mapsto a X + b` with $`a` a unit.
+* {forward}`Polynomial.exists_comp_eq_X_of_natDegree_eq_one`: over a field, a polynomial of degree
+  one has a two-sided compositional inverse of degree one.
+* {forward}`Polynomial.comp_right_cancel`: over a domain, $`p \circ h = q \circ h` with $`h`
+  nonconstant implies $`p = q`.
+* {forward}`Polynomial.exists_natDegree_eq_one_monic_comp`: over a field, a nonconstant polynomial
+  becomes monic with value $`0` at $`0` after composition on the left with a polynomial of degree
+  one; {forward}`Polynomial.Monic.comp_eq_self_of_natDegree_le_one` is the uniqueness of the result.
 -/
 
 public section
@@ -59,7 +63,7 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- Modulo a prime ideal, both factors of a compositional identity `p.comp q = X` have degree
+/-- Modulo a prime ideal, both factors of a compositional identity {lean}`p.comp q = X` have degree
 one. This holds over any commutative ring, reduced or not. -/
 theorem natDegree_map_mk_eq_one_of_comp_eq_X {p q : R[X]} (h : p.comp q = X)
     (P : Ideal R) [P.IsPrime] :
@@ -70,9 +74,9 @@ theorem natDegree_map_mk_eq_one_of_comp_eq_X {p q : R[X]} (h : p.comp q = X)
   rw [natDegree_comp, natDegree_X] at hdeg
   exact ⟨Nat.eq_one_of_mul_eq_one_right hdeg, Nat.eq_one_of_mul_eq_one_left hdeg⟩
 
-/-- Over any commutative ring, if `p.comp q = X` then the coefficients of degree at least two of
-both `p` and `q` are nilpotent. In particular a nonnilpotent coefficient of degree at least two
-rules out a compositional inverse on either side. -/
+/-- Over any commutative ring, if {lean}`p.comp q = X` then the coefficients of degree at least two
+of both {lean}`p` and {lean}`q` are nilpotent. In particular a nonnilpotent coefficient of degree at
+least two rules out a compositional inverse on either side. -/
 theorem isNilpotent_coeff_of_comp_eq_X {p q : R[X]} (h : p.comp q = X) {n : ℕ} (hn : 1 < n) :
     IsNilpotent (p.coeff n) ∧ IsNilpotent (q.coeff n) :=
   ⟨isNilpotent_coeff_of_forall_natDegree_map_mk_le
@@ -80,24 +84,26 @@ theorem isNilpotent_coeff_of_comp_eq_X {p q : R[X]} (h : p.comp q = X) {n : ℕ}
     isNilpotent_coeff_of_forall_natDegree_map_mk_le
       (fun P _ => (natDegree_map_mk_eq_one_of_comp_eq_X h P).2.le) hn⟩
 
-/-- Over a reduced commutative ring, a polynomial `p` with a right compositional inverse, that
-is `p.comp q = X`, has degree at most one. Without reducedness this fails: over `ℤ[ε]/(ε²)`,
-`(X + ε X²).comp (X - ε X²) = X`. -/
+/-- Over a reduced commutative ring, a polynomial {lean}`p` with a right compositional inverse, that
+is {lean}`p.comp q = X`, has degree at most one. Without reducedness this fails: over
+$`\mathbb{Z}[\varepsilon]/(\varepsilon^2)`,
+$`(X + \varepsilon X^2) \circ (X - \varepsilon X^2) = X`. -/
 theorem natDegree_le_one_of_comp_eq_X_left [IsReduced R] {p q : R[X]} (h : p.comp q = X) :
     p.natDegree ≤ 1 :=
   natDegree_le_iff_coeff_eq_zero.2 fun _ hn =>
     IsReduced.eq_zero _ (isNilpotent_coeff_of_comp_eq_X h (by exact_mod_cast hn)).1
 
-/-- Over a reduced commutative ring, a polynomial `q` with a left compositional inverse, that is
-`p.comp q = X`, has degree at most one. -/
+/-- Over a reduced commutative ring, a polynomial {lean}`q` with a left compositional inverse, that
+is {lean}`p.comp q = X`, has degree at most one. -/
 theorem natDegree_le_one_of_comp_eq_X_right [IsReduced R] {p q : R[X]} (h : p.comp q = X) :
     q.natDegree ≤ 1 :=
   natDegree_le_iff_coeff_eq_zero.2 fun _ hn =>
     IsReduced.eq_zero _ (isNilpotent_coeff_of_comp_eq_X h (by exact_mod_cast hn)).2
 
 /-- Over a domain, composition on the right with a nonconstant polynomial is injective. The
-hypotheses are needed: over `ZMod 4`, `(2 * X).comp (2 * X) = 0 = (0 : (ZMod 4)[X]).comp (2 * X)`,
-and `X.comp 3 = 3 = (3 : ℚ[X]).comp 3`. -/
+hypotheses are needed: over {lean}`ZMod 4`,
+$`(2X) \circ (2X) = 0 = 0 \circ (2X)`, and $`X \circ 3 = 3 = 3 \circ 3`.
+-/
 theorem comp_left_injective [NoZeroDivisors R] {h : R[X]} (hh : 0 < h.natDegree) :
     Function.Injective fun p : R[X] ↦ p.comp h := by
   intro p q hpq
@@ -107,8 +113,8 @@ theorem comp_left_injective [NoZeroDivisors R] {h : R[X]} (hh : 0 < h.natDegree)
   · rw [h0.2, natDegree_C] at hh
     exact absurd hh (lt_irrefl 0)
 
-/-- **Right cancellation**: over a domain, `p.comp h = q.comp h` with `h` nonconstant implies
-`p = q`. -/
+/-- *Right cancellation*: over a domain, {lean}`p.comp h = q.comp h` with {lean}`h` nonconstant
+implies $`p = q`. -/
 theorem comp_right_cancel [NoZeroDivisors R] {p q h : R[X]} (hpq : p.comp h = q.comp h)
     (hh : 0 < h.natDegree) : p = q :=
   comp_left_injective hh hpq
@@ -126,17 +132,18 @@ theorem exists_comp_eq_X_of_natDegree_eq_one {K : Type*} [Field K] {l : K[X]}
   have hdeg := congrArg natDegree h₂
   rwa [natDegree_comp, hl, mul_one, natDegree_X] at hdeg
 
-/-- Over a domain, the degree of the value at `X` is multiplicative under composition of
-`R`-algebra endomorphisms of `R[X]`. -/
+/-- Over a domain, the degree of the value at {name}`X` is multiplicative under composition of
+$`R`-algebra endomorphisms of $`R[X]`. -/
 theorem _root_.AlgHom.natDegree_comp_apply_X {S : Type*} [CommSemiring S] [NoZeroDivisors S]
     (φ ψ : S[X] →ₐ[S] S[X]) :
     ((φ.comp ψ) X).natDegree = (φ X).natDegree * (ψ X).natDegree := by
   rw [AlgHom.comp_apply, eval_unique φ, ← aeval_def, ← comp_eq_aeval, natDegree_comp, mul_comm]
 
-/-- **Automorphisms of the polynomial ring in one variable.** Over a reduced commutative ring,
-every `R`-algebra automorphism of `R[X]` sends `X` to `a X + b` with `a` a unit. Reducedness is
-needed: over `ℤ[ε]/(ε²)` the substitution `X ↦ X + ε X²` is an automorphism, with inverse
-`X ↦ X - ε X²`. -/
+/-- *Automorphisms of the polynomial ring in one variable.* Over a reduced commutative ring, every
+{lean}`R`-algebra automorphism of $`R[X]` sends {name}`X` to $`a X + b` with $`a` a unit.
+Reducedness is needed: over $`\mathbb{Z}[\varepsilon]/(\varepsilon^2)` the substitution
+$`X \mapsto X + \varepsilon X^2` is an automorphism, with inverse $`X \mapsto X - \varepsilon X^2`.
+-/
 theorem _root_.AlgEquiv.exists_apply_X_eq_C_mul_X_add_C [IsReduced R] (e : R[X] ≃ₐ[R] R[X]) :
     ∃ (a : Rˣ) (b : R), e X = C (a : R) * X + C b := by
   have h₁ : (e.symm X).comp (e X) = X := by
@@ -147,7 +154,7 @@ theorem _root_.AlgEquiv.exists_apply_X_eq_C_mul_X_add_C [IsReduced R] (e : R[X] 
     simpa [mul_add, coeff_C] using congrArg (fun q ↦ q.coeff 1) h₁
   exact ⟨(IsUnit.of_mul_eq_one_right _ hunit).unit, (e X).coeff 0, he⟩
 
-/-- Every nonconstant polynomial over a field becomes monic with value `0` at `0` after
+/-- Every nonconstant polynomial over a field becomes monic with value $`0` at $`0` after
 composition on the left with a suitable polynomial of degree one. -/
 theorem exists_natDegree_eq_one_monic_comp {F : Type*} [Field F] {h : F[X]}
     (hh : h.natDegree ≠ 0) :
@@ -159,8 +166,9 @@ theorem exists_natDegree_eq_one_monic_comp {F : Type*} [Field F] {h : F[X]}
   rw [Monic, leadingCoeff_comp hh, hl]
   simp [hlc]
 
-/-- If a monic polynomial `h` with `h(0) = 0` and its composite `l.comp h` with a polynomial `l` of
-degree at most one are both monic and vanish at `0`, then `l.comp h = h`. -/
+/-- If a monic polynomial {lean}`h` with $`h(0) = 0` and its composite {lean}`l.comp h` with a
+polynomial {lean}`l` of degree at most one are both monic and vanish at $`0`, then
+{lean}`l.comp h = h`. -/
 theorem Monic.comp_eq_self_of_natDegree_le_one {S : Type*} [Semiring S] {h l : S[X]}
     (hh : h.Monic) (hlh : (l.comp h).Monic) (h0 : h.coeff 0 = 0) (hlh0 : (l.comp h).coeff 0 = 0)
     (hl : l.natDegree ≤ 1) : l.comp h = h := by

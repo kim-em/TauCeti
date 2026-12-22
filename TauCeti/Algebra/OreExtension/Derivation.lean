@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Algebra.Lie.Derivation.Basic
 public import TauCeti.Algebra.OreExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential operator rings
 
-An ordinary derivation `δ` of an associative `R`-algebra `A`, that is an element of the
-derivation Lie algebra `TauCeti.derivationLieAlgebra R A`, is a skew derivation for the identity
-twist (`TauCeti.derivationLieAlgebra.toSigmaDerivation`). The Ore extension `A[X; δ]` it defines
-is the ring of differential operators with coefficients in `A`: its variable satisfies
+An ordinary derivation $`\delta` of an associative $`R`-algebra $`A`, that is an element of the
+derivation Lie algebra {name}`TauCeti.derivationLieAlgebra` of $`R` and $`A`, is a skew derivation
+for the identity twist ({forward}`TauCeti.derivationLieAlgebra.toSigmaDerivation`). The Ore
+extension $`A[X; \delta]` it defines is the ring of differential operators with coefficients in
+$`A`: its variable satisfies
 
-`X * C a - C a * X = C (δ a)`,
+$`X \cdot C(a) - C(a) \cdot X = C(\delta(a))`,
 
-so the inner derivation of `X` restricts to `δ` on the coefficients
-(`TauCeti.OreExtension.X_mul_C_sub_C_mul_X`). For instance, the enveloping algebra of a Lie algebra
-with an adjoined derivation is such a ring.
+so the inner derivation of $`X` restricts to $`\delta` on the coefficients
+({forward}`TauCeti.OreExtension.X_mul_C_sub_C_mul_X`). For instance, the enveloping algebra of a Lie
+algebra with an adjoined derivation is such a ring.
 
 ## References
 
-* J. C. McConnell and J. C. Robson, *Noncommutative Noetherian Rings*, §1.2, for differential
+* J. C. McConnell and J. C. Robson, _Noncommutative Noetherian Rings_, §1.2, for differential
   operator rings as Ore extensions with identity twist.
 -/
 
@@ -51,8 +55,8 @@ end derivationLieAlgebra
 
 namespace OreExtension
 
-/-- **The commutator of the variable with a coefficient** in the differential operator ring
-`A[X; δ]` is `X * C a - C a * X = C (δ a)`. -/
+/-- *The commutator of the variable with a coefficient* in the differential operator ring
+$`A[X; \delta]` is $`X \cdot C(a) - C(a) \cdot X = C(\delta(a))`. -/
 theorem X_mul_C_sub_C_mul_X (δ : derivationLieAlgebra R A) (a : A) :
     X (σ := AlgHom.id R A) (δ := derivationLieAlgebra.toSigmaDerivation δ) * C a - C a * X =
       C ((δ : Module.End R A) a) := by

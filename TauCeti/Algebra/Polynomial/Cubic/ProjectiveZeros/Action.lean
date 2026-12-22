@@ -8,21 +8,24 @@ module
 public import TauCeti.Algebra.Polynomial.Cubic.ProjectiveZeros.Basic
 public import TauCeti.Algebra.Polynomial.Cubic.BinaryForm
 public import Mathlib.LinearAlgebra.Projectivization.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of projective zeros under the twisted cubic action
 
-For the row-vector convention on binary cubics, a zero of `g • P` is carried to a zero of `P`
-by right multiplication by `g`. Mathlib acts on column vectors, so the corresponding projective
-map is the action of the transpose of `g`. Restricting this bijection gives
-`Cubic.projectiveZerosEquivSmul`, and in particular the number of rational projective zeros is
-constant on each twisted `GL₂`-orbit. The statements hold over every field and include the zero
-form and zeros at infinity.
+For the row-vector convention on binary cubics, a zero of $`g \cdot P` is carried to a zero of $`P`
+by right multiplication by $`g`. Mathlib acts on column vectors, so the corresponding projective map
+is the action of the transpose of $`g`. Restricting this bijection gives
+{forward}`Cubic.projectiveZerosEquivSmul`, and in particular the number of rational projective zeros
+is constant on each twisted $`\operatorname{GL}_2`-orbit. The statements hold over every field and
+include the zero form and zeros at infinity.
 
 ## References
 
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second
-  order terms*, Invent. Math. **193** (2013), 439–499, §4.
+  order terms*, Invent. Math. *193* (2013), 439–499, §4.
 -/
 
 public section

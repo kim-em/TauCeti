@@ -15,16 +15,16 @@ set_option doc.verso true
 # The endpoint rules of interval arithmetic
 
 The endpoint rules of interval arithmetic say that, in a linearly ordered field, the corner hull
-`TauCeti.cornerHull (· * ·) X Y` of multiplication, the interval between the least and the greatest
-of the four corner products, is exactly the set of products $`x \cdot y` with $`x \in X` and
-$`y \in Y`, for every sign pattern of the endpoints, and that the corner hull of division is exactly
-the set of quotients $`x / y` as soon as $`0 \notin Y`. So interval products and quotients computed
-from the endpoints lose nothing. Both rules are instances of the criterion
-{name}`TauCeti.coe_cornerHull_eq_image2`.
+{name}`TauCeti.cornerHull` applied to multiplication, $`X` and $`Y` of multiplication, the interval
+between the least and the greatest of the four corner products, is exactly the set of products
+$`x \cdot y` with $`x \in X` and $`y \in Y`, for every sign pattern of the endpoints, and that the
+corner hull of division is exactly the set of quotients $`x / y` as soon as $`0 \notin Y`. So
+interval products and quotients computed from the endpoints lose nothing. Both rules are instances
+of the criterion {name}`TauCeti.coe_cornerHull_eq_image2`.
 
 Without the hypothesis $`0 \notin Y` the quotient rule fails: for $`X = [1, 2]` and $`Y = [-1, 1]`
-the corner hull is $`[-2, 2]`, while the quotients form `(-∞, -1] ∪ {0} ∪ [1, ∞)`, the $`0` coming
-from the junk value $`x / 0 = 0`.
+the corner hull is $`[-2, 2]`, while the quotients form
+$`(-\infty, -1] \cup \{0\} \cup [1, \infty)`, the $`0` coming from the junk value $`x / 0 = 0`.
 
 The inclusion of products in the interval product holds much more generally: in every nonunital
 nonassociative ring with a linear order in which addition is ordered and multiplication on the left

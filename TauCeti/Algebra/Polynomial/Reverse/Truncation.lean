@@ -9,15 +9,17 @@ public import TauCeti.Algebra.Polynomial.Reverse
 public import TauCeti.Algebra.Polynomial.Div
 import Mathlib.Algebra.Group.Torsion
 
+set_option doc.verso true
+
 /-!
 # Solving a bounded reciprocal difference by truncation
 
-The equation `reflect d p - p = f`, with `p` supported strictly below `d / 2`,
-has at most one solution. Its candidate is the negative of the remainder of `f` modulo
-`X ^ ((d + 1) / 2)`. If `f` is anti-reciprocal, has degree at most `d`, and has zero
+The equation $`\operatorname{reflect}(d, p) - p = f`, with $`p` supported strictly below $`d / 2`,
+has at most one solution. Its candidate is the negative of the remainder of $`f` modulo
+$`X^{(d + 1) / 2}`. If $`f` is anti-reciprocal, has degree at most $`d`, and has zero
 middle coefficient, this candidate satisfies the equation in every degree, including
 those above the truncation bound. Over an additively torsion-free ring the middle
-coefficient and all coefficients above `d` vanish automatically.
+coefficient and all coefficients above $`d` vanish automatically.
 
 This is the polynomial step in the truncation construction of Kazhdan–Lusztig
 polynomials: after establishing anti-reciprocity of the triangular interval sum,
@@ -25,7 +27,7 @@ the full reciprocal identity follows, rather than only its lower coefficients.
 
 ## References
 
-A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
 Theorem 5.1.4, proof by truncation.
 -/
 
@@ -35,7 +37,7 @@ namespace Polynomial
 
 variable {R : Type*} [Ring R]
 
-/-- Truncation modulo `X ^ ((d + 1) / 2)` keeps exactly the coefficients strictly below
+/-- Truncation modulo $`X^{(d + 1) / 2}` keeps exactly the coefficients strictly below
 half the reflection bound. -/
 theorem coeff_modByMonic_X_pow_half (f : R[X]) (d k : ℕ) :
     (f %ₘ X ^ ((d + 1) / 2)).coeff k = if 2 * k < d then f.coeff k else 0 := by

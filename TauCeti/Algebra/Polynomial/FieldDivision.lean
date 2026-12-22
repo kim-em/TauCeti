@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear relations between polynomials over a field
 
-A relation `A * q + B * p = 0` between polynomials over a field says that `p` divides `A * q`;
-by the Bézout identity for the gcd, `p` then divides `A * gcd p q`.  So a nonzero `A` in such a
-relation has degree at least `deg p - deg (gcd p q)`: this is the degree bound behind the
-nonvanishing of the principal subresultant coefficient at the degree of the gcd.
+A relation $`A \cdot q + B \cdot p = 0` between polynomials over a field says that $`p` divides
+$`A \cdot q`; by the Bézout identity for the gcd, $`p` then divides $`A \cdot \gcd(p, q)`. So a
+nonzero $`A` in such a relation has degree at least $`\deg p - \deg(\gcd(p, q))`: this is the degree
+bound behind the nonvanishing of the principal subresultant coefficient at the degree of the gcd.
 
 Two polynomials over a field that are not coprime have a monic irreducible common factor
-(`Polynomial.exists_monic_irreducible_dvd_of_not_isCoprime`). Conversely, for coprime `p` and `q`
-whose larger degree is `d`, Bézout's identity holds with degree bounds: every polynomial of degree
-at most `2 d` is `a q - p b` with `deg a ≤ d` and `deg b ≤ d`
-(`Polynomial.exists_mul_sub_mul_eq_of_isCoprime`). In other words the linear map
-`(a, b) ↦ a q - p b` from pairs of polynomials of degree at most `d` onto the polynomials of degree
-at most `2 d` is surjective.
+({forward}`Polynomial.exists_monic_irreducible_dvd_of_not_isCoprime`). Conversely, for coprime $`p`
+and $`q` whose larger degree is $`d`, Bézout's identity holds with degree bounds: every polynomial
+of degree at most $`2 d` is $`a q - p b` with $`\deg a \le d` and $`\deg b \le d`
+({forward}`Polynomial.exists_mul_sub_mul_eq_of_isCoprime`). In other words the linear map
+$`(a, b) \mapsto a q - p b` from pairs of polynomials of degree at most $`d` onto the polynomials of
+degree at most $`2 d` is surjective.
 
-The file also records the degree of a Euclidean quotient: `natDegree (p / q) = deg p - deg q` for
-`q ≠ 0` (`Polynomial.natDegree_div`), and how the remainder `p % q` changes when `p` or `q` is
-multiplied by a constant (`Polynomial.C_mul_mod`, `Polynomial.mod_C_mul`): it scales with `p`, and
-it does not see a nonzero scalar on `q`, so it only depends on `q` up to associates
-(`Polynomial.mod_eq_of_associated`).
+The file also records the degree of a Euclidean quotient:
+$`\operatorname{natDegree}(p / q) = \deg p - \deg q` for $`q \ne 0`
+({forward}`Polynomial.natDegree_div`), and how the remainder $`p \% q` changes when $`p` or $`q` is
+multiplied by a constant ({forward}`Polynomial.C_mul_mod`, {forward}`Polynomial.mod_C_mul`): it
+scales with $`p`, and it does not see a nonzero scalar on $`q`, so it only depends on $`q` up to
+associates ({forward}`Polynomial.mod_eq_of_associated`).
 -/
 
 public section
@@ -42,8 +46,8 @@ variable {K : Type*} [Field K]
 /-- Two polynomials over a field that are not coprime have a monic irreducible common
 factor.
 
-Adapted from B. Braams, `lean-COMB`,
-`COMB/Hypergeometric/Gosper.lean` (https://github.com/bjbraams/lean-COMB). -/
+Adapted from B. Braams, lean-COMB,
+COMB/Hypergeometric/Gosper.lean (https://github.com/bjbraams/lean-COMB). -/
 theorem exists_monic_irreducible_dvd_of_not_isCoprime {x y : K[X]} (hxy : ¬IsCoprime x y) :
     ∃ u : K[X], Irreducible u ∧ u.Monic ∧ u ∣ x ∧ u ∣ y := by
   by_contra hcon
@@ -56,8 +60,8 @@ end
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
-/-- In a relation `A * q + B * p = 0`, if `A` has degree below `deg p - deg (gcd p q)`, then
-`A = 0`. -/
+/-- In a relation $`A \cdot q + B \cdot p = 0`, if {lean}`A` has degree below
+$`\deg p - \deg(\gcd(p, q))`, then $`A = 0`. -/
 theorem eq_zero_of_mul_add_mul_eq_zero_of_degree_lt {p q A B : K[X]}
     (hAB : A * q + B * p = 0)
     (hA : A.degree < ((p.natDegree - (EuclideanDomain.gcd p q).natDegree : ℕ) : WithBot ℕ)) :
@@ -77,8 +81,8 @@ theorem eq_zero_of_mul_add_mul_eq_zero_of_degree_lt {p q A B : K[X]}
   omega
 
 omit [DecidableEq K] in
-/-- For `q ≠ 0`, the Euclidean quotient `p / q` has degree `deg p - deg q` (truncated
-subtraction; both sides are `0` when `deg p < deg q`). -/
+/-- For $`q \ne 0`, the Euclidean quotient $`p / q` has degree $`\deg p - \deg q` (truncated
+subtraction; both sides are $`0` when $`\deg p < \deg q`). -/
 theorem natDegree_div (p : K[X]) {q : K[X]} (hq : q ≠ 0) :
     (p / q).natDegree = p.natDegree - q.natDegree := by
   rw [div_def, natDegree_C_mul (inv_ne_zero (leadingCoeff_ne_zero.mpr hq)),
@@ -87,21 +91,22 @@ theorem natDegree_div (p : K[X]) {q : K[X]} (hq : q ≠ 0) :
 
 omit [DecidableEq K] in
 /-- Scaling the dividend by a field element scales the Euclidean remainder by the same element:
-`(a p) % q = a (p % q)`. -/
+{lean}`C a * p % q = C a * (p % q)`. -/
 theorem C_mul_mod (a : K) (p q : K[X]) : C a * p % q = C a * (p % q) := by
   simpa only [mod_def, smul_eq_C_mul] using smul_modByMonic (q := q * C q.leadingCoeff⁻¹) a p
 
 omit [DecidableEq K] in
 /-- Multiplying the divisor by a nonzero constant does not change the Euclidean remainder:
-`p % (a q) = p % q` for `a ≠ 0`. -/
+{lean}`p % (C a * q) = p % q` for $`a \ne 0`. -/
 @[simp]
 theorem mod_C_mul {a : K} (ha : a ≠ 0) (p q : K[X]) : p % (C a * q) = p % q := by
   refine mul_left_cancel₀ (C_ne_zero.mpr ha) ?_
   rw [← C_mul_mod, mul_mod_mul_left]
 
 omit [DecidableEq K] in
-/-- The Euclidean remainder only depends on the divisor up to associates: `p % q = p % q'` when
-`q` and `q'` differ by a unit, for instance when `q'` is the normalization of `q`. -/
+/-- The Euclidean remainder only depends on the divisor up to associates: {lean}`p % q = p % q'`
+when {lean}`q` and {lean}`q'` differ by a unit, for instance when {lean}`q'` is the normalization of
+{lean}`q`. -/
 theorem mod_eq_of_associated (p : K[X]) {q q' : K[X]} (h : Associated q q') :
     p % q = p % q' := by
   obtain ⟨u, rfl⟩ := h
@@ -109,8 +114,8 @@ theorem mod_eq_of_associated (p : K[X]) {q q' : K[X]} (h : Associated q q') :
   rw [← hu, mul_comm, mod_C_mul ha.ne_zero]
 
 omit [DecidableEq K] in
-/-- The core of `Polynomial.exists_mul_sub_mul_eq_of_isCoprime`, when `p ≠ 0` has the larger
-degree `d`. -/
+/-- The core of {forward}`Polynomial.exists_mul_sub_mul_eq_of_isCoprime`, when $`p \ne 0` has the
+larger degree {lean}`d`. -/
 private theorem exists_mul_sub_mul_eq_of_isCoprime_of_natDegree_eq {p q N : K[X]}
     (hpq : IsCoprime p q) (hp : p ≠ 0) {d : ℕ} (hpd : p.natDegree = d) (hqd : q.natDegree ≤ d)
     (hN : N.natDegree ≤ 2 * d) :
@@ -134,9 +139,9 @@ private theorem exists_mul_sub_mul_eq_of_isCoprime_of_natDegree_eq {p q N : K[X]
   omega
 
 omit [DecidableEq K] in
-/-- **Bézout's identity with degree bounds.** If `p` and `q` are coprime and `d` is the larger of
-their degrees, every polynomial of degree at most `2 d` is `a q - p b` for polynomials `a` and `b`
-of degree at most `d`. -/
+/-- *Bézout's identity with degree bounds.* If {lean}`p` and {lean}`q` are coprime and $`d` is the
+larger of their degrees, every polynomial of degree at most $`2 d` is $`a q - p b` for polynomials
+$`a` and $`b` of degree at most $`d`. -/
 theorem exists_mul_sub_mul_eq_of_isCoprime {p q N : K[X]} (hpq : IsCoprime p q)
     (hN : N.natDegree ≤ 2 * max p.natDegree q.natDegree) :
     ∃ a b : K[X], a.natDegree ≤ max p.natDegree q.natDegree ∧

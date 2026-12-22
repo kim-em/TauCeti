@@ -8,13 +8,17 @@ module
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 public import TauCeti.Algebra.MonoidAlgebra.Grading
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parity grading of Laurent polynomials
 
-The Laurent polynomials whose exponents all have parity `q ∈ ZMod 2` form the graded piece
-`AddMonoidAlgebra.gradeBy R (Int.castAddHom (ZMod 2)) q` of `R[T;T⁻¹]`. A product of `n` factors
-`a T^d − b T^(−d)` has parity `n d` (`LaurentPolynomial.prod_range_mem_gradeBy_castAddHom`).
+The Laurent polynomials whose exponents all have parity $`q \in \operatorname{ZMod}(2)` form the
+degree-$`q` piece of the grading {name}`AddMonoidAlgebra.gradeBy` of $`R[T, T^{-1}]` along
+{lean}`Int.castAddHom (ZMod 2)`. A product of $`n` factors $`a T^d - b T^{-d}` has parity $`n d`
+({forward}`LaurentPolynomial.prod_range_mem_gradeBy_castAddHom`).
 -/
 
 public section
@@ -29,7 +33,7 @@ theorem T_mem_gradeBy_castAddHom (e : ℤ) :
     (T e : R[T;T⁻¹]) ∈ AddMonoidAlgebra.gradeBy R (Int.castAddHom (ZMod 2)) (e : ZMod 2) :=
   AddMonoidAlgebra.single_mem_gradeBy _ e 1
 
-/-- A product of `n` factors `a_s T^d − b_s T^(−d)` has exponents of parity `n d`. -/
+/-- A product of {lean}`n` factors $`a_s T^d - b_s T^{-d}` has exponents of parity $`n d`. -/
 theorem prod_range_mem_gradeBy_castAddHom (d : ℤ) (a b : ℕ → R) (n : ℕ) :
     ∏ s ∈ range n, (C (a s) * T d - C (b s) * T (-d)) ∈
       AddMonoidAlgebra.gradeBy R (Int.castAddHom (ZMod 2)) ((n : ZMod 2) * d) := by

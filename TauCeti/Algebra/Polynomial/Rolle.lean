@@ -10,31 +10,43 @@ import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Polynomial Rolle and mean value
 
-`TauCeti.PolynomialRolle R` states that equal polynomial values at distinct endpoints give
-an interior root of the formal derivative. From this explicit hypothesis,
-`PolynomialRolle.exists_eval_sub_eq_derivative_eval_mul` derives polynomial mean value; over an
-ordered field, `PolynomialRolle.monotoneOn`, `antitoneOn`, `strictMonoOn`, and `strictAntiOn`
-derive the corresponding order properties from derivative signs.
+{forward}`TauCeti.PolynomialRolle` for $`R` states that equal polynomial values at distinct endpoints give an
+interior root of the formal derivative. From this explicit hypothesis,
+{forward (full := TauCeti.PolynomialRolle.exists_eval_sub_eq_derivative_eval_mul)}`PolynomialRolle.exists_eval_sub_eq_derivative_eval_mul`
+derives polynomial mean value; over an ordered field,
+{forward (full := TauCeti.PolynomialRolle.monotoneOn)}`PolynomialRolle.monotoneOn`,
+{forward (full := TauCeti.PolynomialRolle.antitoneOn)}`antitoneOn`,
+{forward (full := TauCeti.PolynomialRolle.strictMonoOn)}`strictMonoOn`, and
+{forward (full := TauCeti.PolynomialRolle.strictAntiOn)}`strictAntiOn` derive the corresponding
+order properties from derivative signs.
 
 Roots of the derivative separate the roots of the polynomial. A field with polynomial Rolle has
-characteristic zero (`PolynomialRolle.charZero`), a polynomial is injective on every
-order-connected set free of derivative roots (`PolynomialRolle.injOn_eval`), and the number of
-roots of `p`, distinct or counted with multiplicity, is at most one more than the corresponding
-number for `p.derivative` (`PolynomialRolle.card_roots_toFinset_le_derivative`,
-`PolynomialRolle.card_roots_le_derivative`). These are the algebraic counterparts of the
-real-analytic root counts in `Mathlib.Analysis.Calculus.LocalExtr.Polynomial`, whose proofs
-(by Benjamin Davidson and Yury Kudryashov) they follow with polynomial Rolle in place of Rolle's
-theorem for differentiable functions. Consequently the derivatives of a split polynomial split
-(`PolynomialRolle.splits_derivative`, `PolynomialRolle.splits_iterate_derivative`).
+characteristic zero
+({forward (full := TauCeti.PolynomialRolle.charZero)}`PolynomialRolle.charZero`), a polynomial is
+injective on every order-connected set free of derivative roots
+({forward (full := TauCeti.PolynomialRolle.injOn_eval)}`PolynomialRolle.injOn_eval`), and the number
+of roots of $`p`, distinct or counted with multiplicity, is at most one more than the corresponding
+number for {name}`Polynomial.derivative` of $`p`
+({forward (full := TauCeti.PolynomialRolle.card_roots_toFinset_le_derivative)}`PolynomialRolle.card_roots_toFinset_le_derivative`,
+{forward (full := TauCeti.PolynomialRolle.card_roots_le_derivative)}`PolynomialRolle.card_roots_le_derivative`).
+These are the algebraic counterparts of the real-analytic root counts in
+{module -checked}`Mathlib.Analysis.Calculus.LocalExtr.Polynomial`, whose proofs (by Benjamin
+Davidson and Yury Kudryashov) they follow with polynomial Rolle in place of Rolle's theorem for
+differentiable functions. Consequently the derivatives of a split polynomial split
+({forward (full := TauCeti.PolynomialRolle.splits_derivative)}`PolynomialRolle.splits_derivative`,
+{forward (full := TauCeti.PolynomialRolle.splits_iterate_derivative)}`PolynomialRolle.splits_iterate_derivative`).
 
-`TauCeti.FieldTheory.RealClosure.AbstractRolle` supplies this hypothesis from `IsRealClosed`
-as `TauCeti.RealClosure.polynomialRolle_of_isRealClosed`, and exports direct `Polynomial`
-versions of the mean value and monotonicity results for real closed ordered fields. Over a
-real closed field, the root counts are applied as, for instance,
-`polynomialRolle_of_isRealClosed.card_roots_le_derivative`. The `IsRealClosed ℝ` instance
+{module -checked}`TauCeti.FieldTheory.RealClosure.AbstractRolle` supplies this hypothesis from
+real closedness as {name (scope := "TauCeti.FieldTheory.RealClosure.AbstractRolle")}`TauCeti.RealClosure.polynomialRolle_of_isRealClosed`, and exports direct
+{name}`Polynomial` versions of the mean value and monotonicity results for real closed ordered
+fields. Over a real closed field, the root counts are applied as, for instance,
+{forward}`TauCeti.PolynomialRolle.card_roots_le_derivative` applied to {name (scope := "TauCeti.FieldTheory.RealClosure.AbstractRolle")}`TauCeti.RealClosure.polynomialRolle_of_isRealClosed`. The `IsRealClosed ℝ` instance
 specializes those statements to the real numbers.
 -/
 
@@ -44,8 +56,8 @@ open Polynomial Set
 
 namespace TauCeti
 
-/-- Polynomial Rolle: whenever a polynomial takes equal values at `a < b`, its formal
-derivative has a root in `Ioo a b`. -/
+/-- Polynomial Rolle: whenever a polynomial takes equal values at $`a < b`, its formal
+derivative has a root in $`(a, b)`. -/
 def PolynomialRolle (R : Type*) [Field R] [LinearOrder R] : Prop :=
   ∀ (p : R[X]) (a b : R), a < b → p.eval a = p.eval b →
     ∃ c ∈ Ioo a b, p.derivative.eval c = 0
@@ -63,7 +75,7 @@ theorem PolynomialRolle.exists_derivative_root (h : PolynomialRolle R) (p : R[X]
     ∃ c ∈ Ioo a b, p.derivative.eval c = 0 := h p a b hab heq
 
 /-- Polynomial Rolle implies the mean value equality
-`p.eval b - p.eval a = p.derivative.eval c * (b - a)` at some point `c ∈ Ioo a b`. -/
+$`p(b) - p(a) = p'(c) \cdot (b - a)` at some point $`c \in (a, b)`. -/
 theorem PolynomialRolle.exists_eval_sub_eq_derivative_eval_mul
     (h : PolynomialRolle R) (p : R[X]) {a b : R} (hab : a < b) :
     ∃ c ∈ Ioo a b, p.eval b - p.eval a = p.derivative.eval c * (b - a) := by
@@ -83,10 +95,10 @@ private theorem PolynomialRolle.exists_sub_eq (h : PolynomialRolle R) (p : R[X])
   obtain ⟨c, hc, he⟩ := h.exists_eval_sub_eq_derivative_eval_mul p huv
   exact ⟨c, ⟨hu.1.trans_lt hc.1, hc.2.trans_le hv.2⟩, he⟩
 
-/-! ### Root separation by derivative roots -/
+/-! ## Root separation by derivative roots -/
 
-/-- A field with polynomial Rolle has characteristic zero: if `(n : R) = 0` for some `n ≥ 1`,
-then `X ^ n - X` vanishes at `0` and `1` while its derivative is the constant `-1`. -/
+/-- A field with polynomial Rolle has characteristic zero: if $`(n : R) = 0` for some $`n \ge 1`,
+then $`X^n - X` vanishes at $`0` and $`1` while its derivative is the constant $`-1`. -/
 theorem PolynomialRolle.charZero (h : PolynomialRolle R) : CharZero R := by
   refine charZero_of_inj_zero fun n hn ↦ by_contra fun hn0 ↦ ?_
   have key {a b : R} (hab : a < b) (ha : a ^ n = a) (hb : b ^ n = b) : False := by
@@ -110,9 +122,9 @@ theorem PolynomialRolle.injOn_eval (h : PolynomialRolle R) (p : R[X]) {s : Set R
   · exact key hx hy hlt he
   · exact key hy hx hlt he.symm
 
-/-- Between two consecutive distinct roots of a polynomial lies a root of its derivative that is
-not a root of the polynomial, so the number of distinct roots of `p` is at most one more than the
-number of distinct roots of `p.derivative` that are not roots of `p`. -/
+/-- Between two consecutive distinct roots of a polynomial lies a root of its derivative that is not
+a root of the polynomial, so the number of distinct roots of {lean}`p` is at most one more than the
+number of distinct roots of {lean}`p.derivative` that are not roots of {lean}`p`. -/
 theorem PolynomialRolle.card_roots_toFinset_le_card_roots_derivative_sdiff_roots_succ
     (h : PolynomialRolle R) (p : R[X]) :
     p.roots.toFinset.card ≤ (p.derivative.roots.toFinset \ p.roots.toFinset).card + 1 := by
@@ -147,8 +159,9 @@ theorem PolynomialRolle.card_roots_le_derivative (h : PolynomialRolle R) (p : R[
   have := h.card_roots_toFinset_le_card_roots_derivative_sdiff_roots_succ p
   omega
 
-/-- For a polynomial over a commutative ring `F` with an algebra map to `R`, the number of its
-roots in `R` is at most one more than the number of roots in `R` of its derivative. -/
+/-- For a polynomial over a commutative ring {lean}`F` with an algebra map to {lean}`R`, the number
+of its roots in {lean}`R` is at most one more than the number of roots in {lean}`R` of its
+derivative. -/
 theorem PolynomialRolle.card_rootSet_le_derivative (h : PolynomialRolle R) {F : Type*}
     [CommRing F] [Algebra F R] (p : F[X]) :
     Fintype.card (p.rootSet R) ≤ Fintype.card (p.derivative.rootSet R) + 1 := by
@@ -156,8 +169,8 @@ theorem PolynomialRolle.card_rootSet_le_derivative (h : PolynomialRolle R) {F : 
   simpa only [rootSet_def, Finset.coe_sort_coe, Fintype.card_coe, derivative_map] using
     h.card_roots_toFinset_le_derivative (p.map (algebraMap F R))
 
-/-- With polynomial Rolle, the derivative of a split polynomial splits: a polynomial of degree `d`
-with `d` roots counted with multiplicity has a derivative with at least `d - 1` roots. -/
+/-- With polynomial Rolle, the derivative of a split polynomial splits: a polynomial of degree $`d`
+with $`d` roots counted with multiplicity has a derivative with at least $`d - 1` roots. -/
 theorem PolynomialRolle.splits_derivative (h : PolynomialRolle R) {p : R[X]} (hp : p.Splits) :
     p.derivative.Splits := by
   rw [splits_iff_card_roots] at hp ⊢

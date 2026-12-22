@@ -9,21 +9,24 @@ public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.RingTheory.Nilpotent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting degree bounds modulo prime ideals
 
 The nilradical of a commutative ring is the intersection of its prime ideals
-(`nilpotent_iff_mem_prime`). Hence if a polynomial `p` has degree at most `n` modulo every prime
-ideal, then every coefficient of `p` of degree above `n` is nilpotent, and over a reduced ring
-`p` itself has degree at most `n`.
+({name}`nilpotent_iff_mem_prime`). Hence if a polynomial $`p` has degree at most $`n` modulo every
+prime ideal, then every coefficient of $`p` of degree above $`n` is nilpotent, and over a reduced
+ring $`p` itself has degree at most $`n`.
 
 ## Main results
 
-* `Polynomial.isNilpotent_coeff_of_forall_natDegree_map_mk_le`: a degree bound modulo every prime
-  ideal makes the higher coefficients nilpotent.
-* `Polynomial.natDegree_le_of_forall_natDegree_map_mk_le`: over a reduced ring, a degree bound
-  modulo every prime ideal is a degree bound.
+* {forward}`Polynomial.isNilpotent_coeff_of_forall_natDegree_map_mk_le`: a degree bound modulo every
+  prime ideal makes the higher coefficients nilpotent.
+* {forward}`Polynomial.natDegree_le_of_forall_natDegree_map_mk_le`: over a reduced ring, a degree
+  bound modulo every prime ideal is a degree bound.
 -/
 
 public section
@@ -32,8 +35,8 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R] {p : R[X]} {n : ℕ}
 
-/-- If `p` has degree at most `n` modulo every prime ideal, then every coefficient of `p` of
-degree above `n` lies in every prime ideal, hence is nilpotent. -/
+/-- If {lean}`p` has degree at most {lean}`n` modulo every prime ideal, then every coefficient of
+{lean}`p` of degree above {lean}`n` lies in every prime ideal, hence is nilpotent. -/
 theorem isNilpotent_coeff_of_forall_natDegree_map_mk_le
     (hp : ∀ (P : Ideal R) [P.IsPrime], (p.map (Ideal.Quotient.mk P)).natDegree ≤ n)
     {m : ℕ} (hm : n < m) : IsNilpotent (p.coeff m) :=
@@ -41,8 +44,8 @@ theorem isNilpotent_coeff_of_forall_natDegree_map_mk_le
     rw [← Ideal.Quotient.eq_zero_iff_mem, ← coeff_map]
     exact coeff_eq_zero_of_natDegree_lt ((hp P).trans_lt hm)
 
-/-- Over a reduced commutative ring, a degree bound can be checked modulo prime ideals: if `p` has
-degree at most `n` modulo every prime ideal, then `p.natDegree ≤ n`. -/
+/-- Over a reduced commutative ring, a degree bound can be checked modulo prime ideals: if {lean}`p`
+has degree at most {lean}`n` modulo every prime ideal, then {lean}`p.natDegree ≤ n`. -/
 theorem natDegree_le_of_forall_natDegree_map_mk_le [IsReduced R]
     (hp : ∀ (P : Ideal R) [P.IsPrime], (p.map (Ideal.Quotient.mk P)).natDegree ≤ n) :
     p.natDegree ≤ n :=

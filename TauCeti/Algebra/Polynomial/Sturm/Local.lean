@@ -6,13 +6,16 @@ Authors: Kim Morrison
 module
 
 public import TauCeti.Algebra.Polynomial.Sturm.Signs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Local variation jumps for alternating polynomial chains
 
-`IsAlternating` records the sign conditions of a chain whose last entry has no roots.
-Interior zeros preserve sign variations. Crossing a simple root of the first
-entry changes the variation by the sign of its derivative times the second entry.
-These local identities supply the signed root sum in `Sturm.Sum`.
+{forward (full := TauCeti.Sturm.IsAlternating)}`IsAlternating` records the sign conditions of a
+chain whose last entry has no roots. Interior zeros preserve sign variations. Crossing a simple root
+of the first entry changes the variation by the sign of its derivative times the second entry. These
+local identities supply the signed root sum in `Sturm.Sum`.
 -/
 
 public section

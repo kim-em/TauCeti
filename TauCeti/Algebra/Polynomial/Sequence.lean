@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Polynomial.Sequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence of polynomial sequences
 
-This file generalizes Mathlib's `Polynomial.Sequence.linearIndependent` from domains to additive
-cancellation semirings where the sequence elements have right-regular leading coefficients, and
-constructs a basis over rings when those coefficients are units.
+This file generalizes Mathlib's {name}`Polynomial.Sequence.linearIndependent` from domains to
+additive cancellation semirings where the sequence elements have right-regular leading coefficients,
+and constructs a basis over rings when those coefficients are units.
 
 ## Main statements
 
-* `Polynomial.Sequence.linearIndependent_of_isRightRegular_leadingCoeff`: a polynomial sequence
-  whose elements have right-regular leading coefficients is linearly independent over any additive
-  cancellation semiring.
-* `Polynomial.Sequence.basisOfIsUnitLeadingCoeff`: the corresponding basis of `R[X]`.
+* {forward}`Polynomial.Sequence.linearIndependent_of_isRightRegular_leadingCoeff`: a polynomial
+  sequence whose elements have right-regular leading coefficients is linearly independent over any
+  additive cancellation semiring.
+* {forward}`Polynomial.Sequence.basisOfIsUnitLeadingCoeff`: the corresponding basis of $`R[X]`.
 -/
 
 public section
@@ -70,7 +73,7 @@ section Ring
 
 variable [Ring R] (S : Polynomial.Sequence R)
 
-/-- Every polynomial sequence with unit leading coefficients is a basis of `R[X]`. -/
+/-- Every polynomial sequence with unit leading coefficients is a basis of $`R[X]`. -/
 noncomputable def basisOfIsUnitLeadingCoeff
     (hCoeff : ∀ i, IsUnit (S i).leadingCoeff) :
     Basis ℕ R R[X] :=
@@ -78,7 +81,7 @@ noncomputable def basisOfIsUnitLeadingCoeff
       (hCoeff i).isRegular.right)
     (eq_top_iff.mp (S.span hCoeff))
 
-/-- The `i`-th basis vector is the `i`-th polynomial in the sequence. -/
+/-- The {lean}`i`-th basis vector is the {lean}`i`-th polynomial in the sequence. -/
 @[simp]
 theorem basisOfIsUnitLeadingCoeff_apply
     (hCoeff : ∀ i, IsUnit (S i).leadingCoeff) (i : ℕ) :

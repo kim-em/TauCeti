@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Algebra.Polynomial.Coeff.SignVariations
 public import TauCeti.Algebra.Polynomial.Homogenize.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign variations of homogeneous substitutions
 
-For a matrix `M = [[α, β], [γ, δ]]`, the homogeneous substitution `p.homogSubst n M` is the
-Möbius transform `(γ X + δ) ^ n p ((α X + β) / (γ X + δ))`. Counting real roots on an interval
-reads them off the sign variations of the coefficients of such transforms. Building on the
-coefficient-sign lemmas of `TauCeti.Algebra.Polynomial.Coeff.SignVariations`, this file records
-when two transforms have the same number of sign variations:
+For a matrix $`M = [[\alpha, \beta], [\gamma, \delta]]`, the homogeneous substitution
+{name}`Polynomial.homogSubst` of $`p`, $`n` and $`M` is the Möbius transform
+$`(\gamma X + \delta)^n p ((\alpha X + \beta) / (\gamma X + \delta))`. Counting real roots on an
+interval reads them off the sign variations of the coefficients of such transforms. Building on the
+coefficient-sign lemmas of {module}`TauCeti.Algebra.Polynomial.Coeff.SignVariations`, this file
+records when two transforms have the same number of sign variations:
 
 * substituting along a diagonal matrix with positive entries, that is, rescaling both homogeneous
-  variables by positive factors, keeps them (`Polynomial.signVariations_homogSubst_diagonal`,
-  `Polynomial.signVariations_homogSubst_mul_diagonal`). Over an ordered field this turns the
-  transform along `[[a, b], [c, d]]` with `0 < c` and `0 < d` into the transform along
-  `[[a / c, b / d], [1, 1]]`, the transform of the interval with ends `b / d` and `a / c`
-  (`Polynomial.signVariations_homogSubst_div`). These are the transforms of the convergents of a
-  continued fraction in Vincent's theorem;
-* a matrix with two equal columns gives a constant multiple of `(X + 1) ^ n`, which has no sign
-  variation (`Polynomial.homogSubst_eq_C_mul_X_add_one_pow`,
-  `Polynomial.signVariations_homogSubst_const_columns_eq_zero`).
+  variables by positive factors, keeps them
+  ({forward}`Polynomial.signVariations_homogSubst_diagonal`,
+  {forward}`Polynomial.signVariations_homogSubst_mul_diagonal`). Over an ordered field this turns
+  the transform along $`[[a, b], [c, d]]` with $`0 < c` and $`0 < d` into the transform along
+  $`[[a / c, b / d], [1, 1]]`, the transform of the interval with ends $`b / d` and $`a / c`
+  ({forward}`Polynomial.signVariations_homogSubst_div`). These are the transforms of the convergents
+  of a continued fraction in Vincent's theorem;
+* a matrix with two equal columns gives a constant multiple of $`(X + 1)^n`, which has no sign
+  variation ({name}`Polynomial.homogSubst_eq_C_mul_X_add_one_pow`,
+  {forward}`Polynomial.signVariations_homogSubst_const_columns_eq_zero`).
 
 ## References
 
-* M. Mignotte, *Mathematics for Computer Algebra*, Springer, 1992, Theorem 5.6 (Vincent's
+* M. Mignotte, _Mathematics for Computer Algebra_, Springer, 1992, Theorem 5.6 (Vincent's
   theorem).
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer,
   2006, Notation 10.25 and Proposition 10.27 (Descartes' rule on an interval).
 -/
 
@@ -67,7 +72,7 @@ theorem signVariations_homogSubst_mul_diagonal (p : R[X]) (n : ℕ) (M : Matrix 
   exact signVariations_homogSubst_diagonal (natDegree_homogSubst_le p n M) hc hd
 
 /-- A homogeneous substitution along a matrix with two equal columns has no sign variation: it
-is a constant multiple of `(X + 1) ^ n`. -/
+is a constant multiple of $`(X + 1)^n`. -/
 theorem signVariations_homogSubst_const_columns_eq_zero (p : R[X]) (n : ℕ) (a b : R) :
     (p.homogSubst n !![a, a; b, b]).signVariations = 0 := by
   rw [homogSubst_eq_C_mul_X_add_one_pow]
@@ -84,11 +89,11 @@ section Field
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Over an ordered field, the substitution along `[[a, b], [c, d]]` with `0 < c` and `0 < d`
-has the sign variations of the substitution along `[[a / c, b / d], [1, 1]]`. The first is the
-transform `(c X + d) ^ n p ((a X + b) / (c X + d))`; the second is the transform
-`(X + 1) ^ n p (((a / c) X + b / d) / (X + 1))` of the interval with ends `b / d` and `a / c`,
-and the first is `d ^ n` times the second evaluated at `(c / d) X`. -/
+/-- Over an ordered field, the substitution along $`[[a, b], [c, d]]` with $`0 < c` and $`0 < d`
+has the sign variations of the substitution along $`[[a / c, b / d], [1, 1]]`. The first is the
+transform $`(c X + d)^n p ((a X + b) / (c X + d))`; the second is the transform
+$`(X + 1)^n p (((a / c) X + b / d) / (X + 1))` of the interval with ends $`b / d` and $`a / c`,
+and the first is $`d^n` times the second evaluated at $`(c / d) X`. -/
 theorem signVariations_homogSubst_div (p : K[X]) (n : ℕ) (a b : K) {c d : K} (hc : 0 < c)
     (hd : 0 < d) :
     (p.homogSubst n !![a / c, b / d; 1, 1]).signVariations =

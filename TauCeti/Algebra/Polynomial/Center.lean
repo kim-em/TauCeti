@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.Center
 
+set_option doc.verso true
+
 /-!
 # Central polynomials
 

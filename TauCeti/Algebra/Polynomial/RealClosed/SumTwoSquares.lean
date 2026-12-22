@@ -13,41 +13,45 @@ import TauCeti.Algebra.Polynomial.Degree.Operations
 import TauCeti.Algebra.Polynomial.Eval.Infinity
 import TauCeti.Algebra.Polynomial.Eval.OneSided
 import TauCeti.FieldTheory.RealClosure.AlgebraicClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonnegative polynomials in one variable over a real closed field
 
-Let `R` be an ordered real closed field. A polynomial `f ∈ R[X]` is nonnegative on `R` exactly when
-it is a sum of two squares of polynomials, and exactly when it is zero, or its leading coefficient
-is positive and each of its roots in `R` has even multiplicity. The two squares can be taken of
-polynomials of at most half the degree of `f`. For `R = ℝ` this is Hilbert's positive case of
-polynomials in one variable.
+Let $`R` be an ordered real closed field. A polynomial $`f \in R[X]` is nonnegative on $`R` exactly
+when it is a sum of two squares of polynomials, and exactly when it is zero, or its leading
+coefficient is positive and each of its roots in $`R` has even multiplicity. The two squares can be
+taken of polynomials of at most half the degree of $`f`. For $`R = \mathbb{R}` this is Hilbert's
+positive case of polynomials in one variable.
 
 A polynomial of positive degree whose roots all have even multiplicity has a factor
-`(X - C u) ^ 2 + C v ^ 2`: at a root `u` one can take `v = 0`, and a polynomial without roots has
-an irreducible factor, which is quadratic because `R` is real closed. Sums of two squares are
+$`(X - C u)^2 + C v^2`: at a root $`u` one can take $`v = 0`, and a polynomial without roots has
+an irreducible factor, which is quadratic because $`R` is real closed. Sums of two squares are
 closed under multiplication, so the decomposition follows by induction on the degree.
 
 ## Main results
 
-* `Polynomial.exists_sq_add_C_sq_dvd_of_forall_not_isRoot`: over a real closed field, a polynomial
-  of positive degree without roots is divisible by `(X - C u) ^ 2 + C v ^ 2` for some `v ≠ 0`.
-* `Polynomial.forall_nonneg_iff_even_rootMultiplicity`: nonnegativity in terms of the leading
-  coefficient and the multiplicities of the roots.
-* `Polynomial.forall_nonneg_iff_exists_eq_sq_add_sq`: a polynomial is nonnegative exactly when it
-  is a sum of two squares.
-* `Polynomial.exists_eq_sq_add_sq_of_nonneg`: the two squares with the degree bounds.
+* {forward}`Polynomial.exists_sq_add_C_sq_dvd_of_forall_not_isRoot`: over a real closed field, a
+  polynomial of positive degree without roots is divisible by $`(X - C u)^2 + C v^2` for some
+  $`v \ne 0`.
+* {forward}`Polynomial.forall_nonneg_iff_even_rootMultiplicity`: nonnegativity in terms of the
+  leading coefficient and the multiplicities of the roots.
+* {forward}`Polynomial.forall_nonneg_iff_exists_eq_sq_add_sq`: a polynomial is nonnegative exactly
+  when it is a sum of two squares.
+* {forward}`Polynomial.exists_eq_sq_add_sq_of_nonneg`: the two squares with the degree bounds.
 
 ## References
 
-* J. Bochnak, M. Coste and M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998, Example 6.4.2,
+* J. Bochnak, M. Coste and M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998, Example 6.4.2,
   p. 114.
-* M. Marshall, *Positive Polynomials and Sums of Squares*, AMS, 2008, Proposition 1.2.1, p. 4.
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* M. Marshall, _Positive Polynomials and Sums of Squares_, AMS, 2008, Proposition 1.2.1, p. 4.
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §3a.
 
-The equivalences are adapted from B. Braams, `lean-POLY`, <https://github.com/bjbraams/lean-POLY>,
-`POLY/Positivity/OneVariable.lean`.
+The equivalences are adapted from B. Braams, lean-POLY,
+{url}`https://github.com/bjbraams/lean-POLY`, file POLY/Positivity/OneVariable.lean.
 -/
 
 public section
@@ -57,7 +61,7 @@ namespace Polynomial
 variable {R : Type*} [Field R] [IsRealClosed R]
 
 /-- Over a real closed field, a polynomial of positive degree without roots is divisible by a
-quadratic `(X - C u) ^ 2 + C v ^ 2` with `v ≠ 0`. -/
+quadratic $`(X - C u)^2 + C v^2` with $`v \ne 0`. -/
 theorem exists_sq_add_C_sq_dvd_of_forall_not_isRoot {p : R[X]} (hp : ∀ x, ¬p.IsRoot x)
     (hdeg : 0 < p.natDegree) : ∃ u v : R, v ≠ 0 ∧ (X - C u) ^ 2 + C v ^ 2 ∣ p := by
   obtain ⟨q, hq, hqp⟩ := exists_irreducible_of_natDegree_pos hdeg
@@ -128,7 +132,7 @@ private theorem exists_eq_sq_add_sq_of_even_rootMultiplicity {f : R[X]} (hlc : 0
     (fun a ↦ (Nat.even_add.1 (rootMultiplicity_mul (x := a) hf0 ▸ hev a)).1 (hqev a)) rfl
   exact ⟨_, _, sq_add_sq_mul_sq_add_sq⟩
 
-/-- **Nonnegativity and roots.** A polynomial in one variable over an ordered real closed field is
+/-- *Nonnegativity and roots.* A polynomial in one variable over an ordered real closed field is
 nonnegative exactly when it is zero, or its leading coefficient is positive and each of its roots
 has even multiplicity. -/
 theorem forall_nonneg_iff_even_rootMultiplicity (f : R[X]) :
@@ -143,7 +147,7 @@ theorem forall_nonneg_iff_even_rootMultiplicity (f : R[X]) :
       rw [eval_add, eval_pow, eval_pow]
       positivity
 
-/-- **Nonnegative polynomials in one variable are sums of two squares.** A polynomial over an
+/-- *Nonnegative polynomials in one variable are sums of two squares.* A polynomial over an
 ordered real closed field is nonnegative exactly when it is a sum of two squares of polynomials
 (Bochnak–Coste–Roy, Example 6.4.2, p. 114). -/
 theorem forall_nonneg_iff_exists_eq_sq_add_sq (f : R[X]) :
@@ -156,8 +160,9 @@ theorem forall_nonneg_iff_exists_eq_sq_add_sq (f : R[X]) :
     rw [eval_add, eval_pow, eval_pow]
     positivity
 
-/-- A polynomial `p` that is nonnegative on an ordered real closed field is `a ^ 2 + b ^ 2` for
-polynomials `a` and `b` of at most half the degree of `p` (Reznick 2000, §3a, over `ℝ`). -/
+/-- A polynomial {lean}`p` that is nonnegative on an ordered real closed field is $`a^2 + b^2` for
+polynomials $`a` and $`b` of at most half the degree of {lean}`p` (Reznick 2000, §3a, over
+$`\mathbb{R}`). -/
 theorem exists_eq_sq_add_sq_of_nonneg {p : R[X]} (hp : ∀ x : R, 0 ≤ p.eval x) :
     ∃ a b : R[X], p = a ^ 2 + b ^ 2 ∧
       2 * a.natDegree ≤ p.natDegree ∧ 2 * b.natDegree ≤ p.natDegree := by

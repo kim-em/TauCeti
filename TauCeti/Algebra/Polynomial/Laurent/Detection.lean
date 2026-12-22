@@ -12,6 +12,9 @@ public import TauCeti.Algebra.Polynomial.Laurent.Basic
 import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 import TauCeti.Algebra.Polynomial.Laurent.FractionRing
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting Laurent polynomials by evaluations
@@ -23,18 +26,18 @@ successive powers of an indeterminate. Evaluation at a single transcendental uni
 Laurent polynomials over a commutative ring.
 
 As a consequence, an endomorphism of a field that fixes infinitely many elements and agrees with a
-Laurent polynomial at every unit is the identity (`RingHom.eq_id_of_forall_eval₂_eq`). For
-instance complex conjugation is not a Laurent polynomial function on `ℂˣ`.
+Laurent polynomial at every unit is the identity ({forward}`RingHom.eq_id_of_forall_eval₂_eq`). For
+instance complex conjugation is not a Laurent polynomial function on $`\mathbb{C}^x`.
 
-Evaluation at the generic point of the fraction field of `ℤ[v, v⁻¹]` is injective, so an
-identity in `ℤ[v, v⁻¹]` holds as soon as it holds at every unit `q` with `q - q⁻¹ ≠ 0` of every
-field (`TauCeti.eq_of_forall_laurentEval_eq`). This transports identities of field-valued
-quantum numbers to their Laurent forms.
+Evaluation at the generic point of the fraction field of $`\mathbb{Z}[v, v^{-1}]` is injective, so
+an identity in $`\mathbb{Z}[v, v^{-1}]` holds as soon as it holds at every unit $`q` with
+$`q - q^{-1} \ne 0` of every field ({forward}`TauCeti.eq_of_forall_laurentEval_eq`). This transports
+identities of field-valued quantum numbers to their Laurent forms.
 
-For a finite sum of monomials `∑ i ∈ s, cᵢ tᵏⁱ` over a field, in which several indices may share
-an exponent, detection says: if the sum takes a constant value `d` at infinitely many `t`, then
-the coefficients with any given exponent `m` sum to `d` when `m = 0` and to `0` otherwise
-(`TauCeti.sum_filter_eq_ite_of_forall_sum_mul_zpow_eq`).
+For a finite sum of monomials $`\sum_{i \in s} c_i t^{k_i}` over a field, in which several indices
+may share an exponent, detection says: if the sum takes a constant value $`d` at infinitely many
+$`t`, then the coefficients with any given exponent $`m` sum to $`d` when $`m = 0` and to $`0`
+otherwise ({forward}`TauCeti.sum_filter_eq_ite_of_forall_sum_mul_zpow_eq`).
 -/
 
 public section
@@ -70,8 +73,9 @@ theorem laurent_eval₂_family_injective {ι : Type*} (f : R →+* S)
   simpa only [← LaurentPolynomial.eval₂_eq_smeval,
     RingHom.algebraMap_toAlgebra] using congrFun hpq i
 
-/-- **A field endomorphism that is a Laurent polynomial on units is the identity**, provided it
-fixes infinitely many elements: if `σ u = p(u)` for every unit `u` of `K`, then `σ = id`. -/
+/-- *A field endomorphism that is a Laurent polynomial on units is the identity*, provided it fixes
+infinitely many elements: if $`\sigma u = p(u)` for every unit $`u` of {lean}`K`, then
+$`\sigma = id`. -/
 theorem eq_id_of_forall_eval₂_eq {K : Type*} [Field K] (σ : K →+* K)
     (hσ : {x : K | σ x = x}.Infinite) (p : LaurentPolynomial K)
     (h : ∀ u : Kˣ, eval₂ (RingHom.id K) u p = σ u) : σ = RingHom.id K := by
@@ -116,11 +120,11 @@ namespace TauCeti
 
 open LaurentPolynomial
 
-/-- **Identities of integral Laurent polynomials can be checked at generic parameters**: two
-elements of `ℤ[v, v⁻¹]` are equal as soon as their values agree at every unit `q` with
-`q - q⁻¹ ≠ 0` of every field. Indeed evaluation at the generic point `v` of the fraction field
-`ℚ(v)` of `ℤ[v, v⁻¹]` is injective, and `v - v⁻¹ ≠ 0` there. This transports identities between
-the field quantum integers to their Laurent forms. -/
+/-- *Identities of integral Laurent polynomials can be checked at generic parameters*: two elements
+of $`\mathbb{Z}[v, v^{-1}]` are equal as soon as their values agree at every unit $`q` with
+$`q - q^{-1} \ne 0` of every field. Indeed evaluation at the generic point $`v` of the fraction
+field $`\mathbb{Q}(v)` of $`\mathbb{Z}[v, v^{-1}]` is injective, and $`v - v^{-1} \ne 0` there. This
+transports identities between the field quantum integers to their Laurent forms. -/
 theorem eq_of_forall_laurentEval_eq {p p' : ℤ[T;T⁻¹]}
     (h : ∀ (K : Type) [Field K] (u : Kˣ), (u : K) - (u : K)⁻¹ ≠ 0 →
       laurentEval u p = laurentEval u p') :
@@ -137,10 +141,10 @@ theorem eq_of_forall_laurentEval_eq {p p' : ℤ[T;T⁻¹]}
   have hT := T_sub_T_ne_zero (R := ℤ) (by decide : (1 : ℤ) ≠ -1)
   simpa [Units.val_inv_eq_inv_val] using hinj.ne hT
 
-/-- **Monomial sums that are constant on an infinite set.** If `∑ i ∈ s, cᵢ tᵏⁱ = d` for
-infinitely many `t` in a field, then for every exponent `m` the coefficients `cᵢ` with `kᵢ = m`
-sum to `d` when `m = 0` and to `0` otherwise. Several indices may share an exponent, and `0`
-may belong to the set, where `0 ^ k` takes its junk values. -/
+/-- *Monomial sums that are constant on an infinite set.* If $`\sum_{i \in s} c_i t^{k_i} = d` for
+infinitely many $`t` in a field, then for every exponent {lean}`m` the coefficients $`c_i` with
+$`k_i = m` sum to {lean}`d` when $`m = 0` and to $`0` otherwise. Several indices may share an
+exponent, and $`0` may belong to the set, where $`0^k` takes its junk values. -/
 theorem sum_filter_eq_ite_of_forall_sum_mul_zpow_eq {K ι : Type*} [Field K] {s : Finset ι}
     {c : ι → K} {k : ι → ℤ} {d : K} {S : Set K} (hS : S.Infinite)
     (h : ∀ t ∈ S, ∑ i ∈ s, c i * t ^ k i = d) (m : ℤ) :

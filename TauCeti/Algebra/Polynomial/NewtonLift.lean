@@ -8,40 +8,46 @@ module
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.Ideal.Operations
 import TauCeti.Algebra.Polynomial.Identities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton iteration for lifting roots of separable polynomials
 
-Given a commutative `K`-algebra `R`, a polynomial `P : K[X]` with a root `x : R`, and a
-polynomial `g : K[X]` whose evaluation at `x` inverts `P'(x)`, the Newton map
-`y ↦ aeval y (X - g * P)` converges quadratically to `x`: each step squares the difference
-`y - x` up to a multiple in `R`, and after `n` steps `(y - x) ^ (2 ^ n)` divides the error.
+Given a commutative $`K`-algebra $`R`, a polynomial $`P : K[X]` with a root $`x : R`, and a
+polynomial $`g : K[X]` whose evaluation at $`x` inverts $`P'(x)`, the Newton map
+$`y \mapsto \operatorname{aeval}(y, X - g \cdot P)` converges quadratically to $`x`: each step
+squares the difference $`y - x` up to a multiple in $`R`, and after $`n` steps $`(y - x)^{2^n}`
+divides the error.
 
-When `P` is separable (`IsCoprime P (derivative P)`), a Bézout cofactor `g : K[X]` exists
-directly over `K`, so the Newton iterates of an approximate root `t : T` stay inside any
-`K`-algebra `T` mapping to `R` via `φ : T →ₐ[K] R`. Thus any approximation `φ t - x ∈ I`
-modulo an ideal `I` of `R` (in particular `π ∣ φ t - x`) lifts to arbitrarily high powers
-`I ^ m` (and `π ^ m`).
+When $`P` is separable ($`\operatorname{IsCoprime}(P, \operatorname{derivative}(P))`), a Bézout
+cofactor $`g : K[X]` exists directly over $`K`, so the Newton iterates of an approximate root
+$`t : T` stay inside any $`K`-algebra $`T` mapping to $`R` via $`\varphi`, a $`K`-algebra
+homomorphism from $`T` to $`R`,. Thus any approximation $`\varphi t - x \in I` modulo an ideal $`I`
+of $`R` (in particular $`\pi \mid \varphi t - x`) lifts to arbitrarily high powers $`I^m` (and
+$`\pi^m`).
 
 ## Main results
 
-* `TauCeti.Polynomial.sub_sq_dvd_aeval_sub`: single quadratic Newton step
-  `(y - x) ^ 2 ∣ aeval y (X - g * P) - x`.
-* `TauCeti.Polynomial.sub_pow_two_pow_dvd_iterate_aeval_sub`: `n`-fold Newton iteration
-  `(y - x) ^ (2 ^ n) ∣ (fun z ↦ aeval z (X - g * P))^[n] y - x`.
-* `TauCeti.Polynomial.iterate_aeval_sub_mem_ideal_pow_two_pow`: ideal-power convergence
+* {forward}`TauCeti.Polynomial.sub_sq_dvd_aeval_sub`: single quadratic Newton step
+  $`(y - x)^2 \mid \operatorname{aeval}(y, X - g \cdot P) - x`.
+* {forward}`TauCeti.Polynomial.sub_pow_two_pow_dvd_iterate_aeval_sub`: $`n`-fold Newton iteration
+  $`(y - x)^{2^n} \mid (z \mapsto \operatorname{aeval}(z, X - g \cdot P))^{[n]}(y) - x`.
+* {forward}`TauCeti.Polynomial.iterate_aeval_sub_mem_ideal_pow_two_pow`: ideal-power convergence
   of the explicit Newton iterates.
-* `AlgHom.exists_map_sub_mem_pow_of_separable`: lifting an approximate
-  root of a separable polynomial along `φ : T →ₐ[K] R` from `I` to `I ^ m`.
-* `AlgHom.exists_pow_dvd_map_sub_of_separable`: element-divisibility specialization
-  lifting `π ∣ φ t - x` to `π ^ m ∣ φ s - x`.
+* {forward}`AlgHom.exists_map_sub_mem_pow_of_separable`: lifting an approximate
+  root of a separable polynomial along a $`K`-algebra homomorphism $`\varphi : T \to R` from
+  $`I` to $`I^m`.
+* {forward}`AlgHom.exists_pow_dvd_map_sub_of_separable`: element-divisibility specialization
+  lifting $`\pi \mid \varphi t - x` to $`\pi^m \mid \varphi s - x`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC), file `src/Lib/PadicHodge/Crystalline/FixedRatios.lean`
-(`exists_pow_dvd_sub_of_separable`), generalized from fields and principal divisibility to
-commutative rings, ideals, and arbitrary algebra homomorphisms, with explicit Newton iterates.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+PBC), file src/Lib/PadicHodge/Crystalline/FixedRatios.lean (the source's lemma lifting approximate
+roots of separable polynomials), generalized from fields and principal divisibility to commutative
+rings, ideals, and arbitrary algebra homomorphisms, with explicit Newton iterates.
 -/
 
 public section
@@ -52,9 +58,9 @@ open _root_.Polynomial
 
 variable {K R : Type*} [CommRing K] [CommRing R] [Algebra K R]
 
-/-- **Single quadratic Newton step.** If `x` is a root of `P : K[X]` in `R` and
-`aeval x g * aeval x (derivative P) = 1`, then `(y - x) ^ 2` divides
-`aeval y (X - g * P) - x` for every `y : R`. -/
+/-- *Single quadratic Newton step.* If {lean}`x` is a root of $`P : K[X]` in {lean}`R` and
+{lean}`aeval x g * aeval x (derivative P) = 1`, then $`(y - x)^2` divides
+{lean}`aeval y (X - g * P) - x` for every $`y : R`. -/
 theorem sub_sq_dvd_aeval_sub {P g : K[X]} {x : R} (hx : aeval x P = 0)
     (hg : aeval x g * aeval x (derivative P) = 1) (y : R) :
     (y - x) ^ 2 ∣ aeval y (X - g * P) - x := by
@@ -69,8 +75,8 @@ theorem sub_sq_dvd_aeval_sub {P g : K[X]} {x : R} (hx : aeval x P = 0)
   rw [hF_x, hF'_x, zero_mul, sub_zero, ← sq, eval_map_algebraMap] at h_est
   exact h_est
 
-/-- **Iterated quadratic Newton step.** Under the hypotheses of `sub_sq_dvd_aeval_sub`,
-`(y - x) ^ (2 ^ n)` divides the `n`-th Newton iterate minus `x`. -/
+/-- *Iterated quadratic Newton step.* Under the hypotheses of {name}`sub_sq_dvd_aeval_sub`,
+$`(y - x)^{2^n}` divides the {lean}`n`-th Newton iterate minus {lean}`x`. -/
 theorem sub_pow_two_pow_dvd_iterate_aeval_sub {P g : K[X]} {x : R} (hx : aeval x P = 0)
     (hg : aeval x g * aeval x (derivative P) = 1) (y : R) (n : ℕ) :
     (y - x) ^ 2 ^ n ∣ (fun z ↦ aeval z (X - g * P))^[n] y - x := by
@@ -80,8 +86,8 @@ theorem sub_pow_two_pow_dvd_iterate_aeval_sub {P g : K[X]} {x : R} (hx : aeval x
     rw [Function.iterate_succ_apply', pow_succ, pow_mul]
     exact (pow_dvd_pow_of_dvd ih 2).trans (sub_sq_dvd_aeval_sub hx hg _)
 
-/-- **Ideal-power convergence of Newton iterates.** If `y - x ∈ I`, then the `n`-th Newton
-iterate lies within `I ^ (2 ^ n)` of `x`. -/
+/-- *Ideal-power convergence of Newton iterates.* If $`y - x \in I`, then the {lean}`n`-th Newton
+iterate lies within $`I^{2^n}` of {lean}`x`. -/
 theorem iterate_aeval_sub_mem_ideal_pow_two_pow {P g : K[X]} {x y : R} (hx : aeval x P = 0)
     (hg : aeval x g * aeval x (derivative P) = 1) {I : Ideal R} (hy : y - x ∈ I) (n : ℕ) :
     (fun z ↦ aeval z (X - g * P))^[n] y - x ∈ I ^ 2 ^ n := by
@@ -97,9 +103,9 @@ open Polynomial
 
 variable {K T R : Type*} [CommRing K] [CommRing T] [CommRing R] [Algebra K T] [Algebra K R]
 
-/-- **Arbitrary ideal-power Newton lifting for separable polynomials.** If `P : K[X]` is
-separable, `x : R` is a root of `P`, and `φ t - x ∈ I`, then for every `m : ℕ` there exists
-`s : T` with `φ s - x ∈ I ^ m`. -/
+/-- *Arbitrary ideal-power Newton lifting for separable polynomials.* If $`P : K[X]` is separable,
+$`x : R` is a root of {lean}`P`, and {lean}`φ t - x ∈ I`, then for every $`m : \mathbb{N}` there
+exists $`s : T` with $`\varphi s - x \in I^m`. -/
 theorem exists_map_sub_mem_pow_of_separable (φ : T →ₐ[K] R) {P : K[X]} (hP : P.Separable)
     {x : R} (hx : aeval x P = 0) {I : Ideal R} {t : T} (ht : φ t - x ∈ I) (m : ℕ) :
     ∃ s : T, φ s - x ∈ I ^ m := by
@@ -114,9 +120,9 @@ theorem exists_map_sub_mem_pow_of_separable (φ : T →ₐ[K] R) {P : K[X]} (hP 
   exact Ideal.pow_le_pow_right m.lt_two_pow_self.le
     (TauCeti.Polynomial.iterate_aeval_sub_mem_ideal_pow_two_pow hx hg ht m)
 
-/-- **Element-divisibility Newton lifting for separable polynomials.** If `P : K[X]` is
-separable, `x : R` is a root of `P`, and `π ∣ φ t - x`, then for every `m : ℕ` there exists
-`s : T` with `π ^ m ∣ φ s - x`. -/
+/-- *Element-divisibility Newton lifting for separable polynomials.* If $`P : K[X]` is separable,
+$`x : R` is a root of {lean}`P`, and {lean}`π ∣ φ t - x`, then for every $`m : \mathbb{N}` there
+exists $`s : T` with $`\pi^m \mid \varphi s - x`. -/
 theorem exists_pow_dvd_map_sub_of_separable (φ : T →ₐ[K] R) {P : K[X]} (hP : P.Separable)
     {x π : R} (hx : aeval x P = 0) {t : T} (ht : π ∣ φ t - x) (m : ℕ) :
     ∃ s : T, π ^ m ∣ φ s - x := by

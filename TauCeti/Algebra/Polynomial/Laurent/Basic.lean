@@ -8,82 +8,99 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.Data.Int.Cast.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent polynomial maps and evaluation
 
 Coefficient maps preserve the Laurent variable and map constant Laurent polynomials through the
-coefficient homomorphism. The lemmas `LaurentPolynomial.mapAlgHom_C` and
-`LaurentPolynomial.mapAlgHom_T` record these identities for algebra homomorphisms, and
-`LaurentPolynomial.mapRingHom_C` and `LaurentPolynomial.mapRingHom_T` for ring homomorphisms;
-ring homomorphisms also commute with the inversion `T ↦ T⁻¹`
-(`LaurentPolynomial.mapRingHom_invert`), and the inversion negates `T 1 - T (-1)`
-(`LaurentPolynomial.invert_T_one_sub_T_neg_one`).
+coefficient homomorphism. The lemmas {forward}`LaurentPolynomial.mapAlgHom_C` and
+{forward}`LaurentPolynomial.mapAlgHom_T` record these identities for algebra homomorphisms, and
+{forward}`LaurentPolynomial.mapRingHom_C` and {forward}`LaurentPolynomial.mapRingHom_T` for ring
+homomorphisms; ring homomorphisms also commute with the inversion $`T \mapsto T^{-1}`
+({forward}`LaurentPolynomial.mapRingHom_invert`), and the inversion negates
+{lean}`(LaurentPolynomial.T 1 - LaurentPolynomial.T (-1) : LaurentPolynomial ℤ)`
+({forward}`LaurentPolynomial.invert_T_one_sub_T_neg_one`).
 
-Mathlib's `LaurentPolynomial.eval₂` substitutes a unit of a *commutative* semiring into a Laurent
-polynomial.  The Laurent coefficient ring of graded `K`-theory has to act on abelian groups, so it
-has to be substituted into endomorphism rings, which are not commutative.  This file supplies that
-evaluation.
+Mathlib's {name}`LaurentPolynomial.eval₂` substitutes a unit of a _commutative_ semiring into a
+Laurent polynomial. The Laurent coefficient ring of graded $`K`-theory has to act on abelian groups,
+so it has to be substituted into endomorphism rings, which are not commutative. This file supplies
+that evaluation.
 
-For a unit `u` of an `R`-algebra `A`, `TauCeti.laurentEval u : R[T;T⁻¹] →ₐ[R] A` is the algebra map
-sending `T` to `u` and `T⁻¹` to `u⁻¹`.  It is the algebra map attached by
-`AddMonoidAlgebra.lift` to the monoid homomorphism `n ↦ uⁿ` out of `Multiplicative ℤ`, so it exists
-for an arbitrary semiring `A` and is the unique algebra map with the prescribed value at `T`.
-Consequently `TauCeti.laurentEvalEquiv` identifies the units of `A` with the `R`-algebra maps out of
-`R[T;T⁻¹]`: the Laurent polynomial ring is the free `R`-algebra on one invertible generator.
+For a unit $`u` of an $`R`-algebra $`A`, `TauCeti.laurentEval u : R[T;T⁻¹] →ₐ[R] A` is the algebra
+map sending $`T` to $`u` and $`T^{-1}` to $`u^{-1}`. It is the algebra map attached by
+{name}`AddMonoidAlgebra.lift` to the monoid homomorphism $`n \mapsto u^n` out of
+{lean}`Multiplicative ℤ`, so it exists for an arbitrary semiring $`A` and is the unique algebra map
+with the prescribed value at $`T`. Consequently {forward}`TauCeti.laurentEvalEquiv` identifies the
+units of $`A` with the $`R`-algebra maps out of $`R[T;T^{-1}]`: the Laurent polynomial ring is the
+free $`R`-algebra on one invertible generator.
 
-The module-theoretic use is `TauCeti.laurentTAut`: multiplication by `T` -- written `q` in the
-graded `K`-theory literature -- is an automorphism of the underlying additive monoid. This only
-requires a distributive action of the Laurent polynomial monoid, so it applies in particular to
-every `R[T;T⁻¹]`-module. That automorphism is what a shift-compatible invariant is compared against.
+The module-theoretic use is {forward}`TauCeti.laurentTAut`: multiplication by $`T` -- written $`q`
+in the graded $`K`-theory literature -- is an automorphism of the underlying additive monoid. This
+only requires a distributive action of the Laurent polynomial monoid, so it applies in particular to
+every $`R[T;T^{-1}]`-module. That automorphism is what a shift-compatible invariant is compared
+against.
 
 ## Main definitions
 
-* `TauCeti.laurentEval`: evaluation of a Laurent polynomial at a unit of an `R`-algebra.
-* `TauCeti.laurentEvalEquiv`: the units of `A` are the `R`-algebra maps `R[T;T⁻¹] →ₐ[R] A`.
-* `TauCeti.separatedLaurentEquiv`: the `R`-algebra equivalence identifying
-  `A[T;T⁻¹][T;T⁻¹]` with `MonoidAlgebra A (Multiplicative (ℤ × ℤ))`.
-* `LaurentPolynomial.genericUnit`: the Laurent variable as a unit, with its value, inverse,
+* {forward}`TauCeti.laurentEval`: evaluation of a Laurent polynomial at a unit of an $`R`-algebra.
+* {forward}`TauCeti.laurentEvalEquiv`: the units of $`A` are the $`R`-algebra maps
+  from $`R[T;T^{-1}]` to $`A`.
+* {forward}`TauCeti.separatedLaurentEquiv`: the $`R`-algebra equivalence identifying
+  $`A[T;T^{-1}][T;T^{-1}]` with `MonoidAlgebra A (Multiplicative (ℤ × ℤ))`.
+* {forward}`LaurentPolynomial.genericUnit`: the Laurent variable as a unit, with its value, inverse,
   integer powers, and behavior under Laurent algebra maps.
-* `TauCeti.laurentTAut`: the action of `T` as an additive automorphism under a
-  `DistribMulAction (LaurentPolynomial R) N`; Laurent modules are a specialization.
-* `LaurentPolynomial.rescale`: the rescaling `T ↦ c T` by a unit `c` of the coefficients; it
-  multiplies the coefficient of `Tⁿ` by `cⁿ` (`LaurentPolynomial.coeff_rescale`).
-* `LaurentPolynomial.comulRingHom`: the comultiplication `u(s) ↦ u(t s)` from `A[s;s⁻¹]` to
-  `A[t;t⁻¹][s;s⁻¹]`, the iterated-Laurent form of the bialgebra comultiplication.
+* {forward}`TauCeti.laurentTAut`: the action of $`T` as an additive automorphism under a
+  {name}`DistribMulAction` of {name}`LaurentPolynomial` $`R` on $`N`; Laurent modules are a
+  specialization.
+* {forward}`LaurentPolynomial.rescale`: the rescaling $`T \mapsto c T` by a unit $`c` of the
+  coefficients; it multiplies the coefficient of $`T^n` by $`c^n`
+  ({forward}`LaurentPolynomial.coeff_rescale`).
+* {forward}`LaurentPolynomial.comulRingHom`: the comultiplication $`u(s) \mapsto u(t s)` from
+  $`A[s;s^{-1}]` to $`A[t;t^{-1}][s;s^{-1}]`, the iterated-Laurent form of the bialgebra
+  comultiplication.
 
 ## Main results
 
-* `LaurentPolynomial.T_sum`: the monomial of a finite sum of exponents is the product of the
-  monomials.
-* `LaurentPolynomial.T_mul_mul_T_neg`: multiplying by `Tⁿ` and by `T⁻ⁿ` cancel.
-* `LaurentPolynomial.mapDomainAlgHom_mulRight_T` and
-  `LaurentPolynomial.mapDomainAlgHom_mulRight_comp_toAlgHom`: the substitution `T ↦ Tⁿ` sends
-  `Tᵐ` to `T^{mn}` and fixes constants.
-* `TauCeti.laurentEval_unique`: an algebra map out of `R[T;T⁻¹]` is determined by its value at `T`;
-  `LaurentPolynomial.algHom_ext` is the form comparing two algebra maps.
-* `TauCeti.laurentEval_toLaurent`: evaluation at `u` extends evaluation of polynomials at `u`.
-* `AlgHom.apply_laurentPolynomial_C` and `AlgHom.apply_laurentPolynomial_T_of_apply_T_one`: an
-  algebra map out of `R[T;T⁻¹]` sends a constant `C x` to `algebraMap R A x`, and, if it sends
-  `T 1` to a unit `u`, sends `T n` to `u ^ n` (`AlgHom.apply_laurentPolynomial_T_neg_one` is the
-  case `n = -1`); `AlgHom.apply_laurentPolynomial_C_self` is the form for a ring mapping to itself.
-* `TauCeti.laurentEval_comp_mapDomainAlgHom_mulRight`: evaluating after `T ↦ Tⁿ` is evaluating
-  at the `n`-th power.
-* `TauCeti.laurentEval_eq_eval₂`: over a commutative target, this evaluation is Mathlib's
-  `LaurentPolynomial.eval₂`.
-* `LaurentPolynomial.hom_eval₂`: a ring homomorphism commutes with `LaurentPolynomial.eval₂`.
-* `LaurentPolynomial.algebraMap_T_zpow`: into a division ring, `T n` maps to the `n`-th power of
-  the image of `T`.
-* `LaurentPolynomial.laurentEval_one_eq_sum`: evaluating a Laurent polynomial at `1` sums its
-  coefficients.
-* `LaurentPolynomial.eval₂_id_one_eq_sum_coeff`: so does `LaurentPolynomial.eval₂` at `T = 1`.
-* `TauCeti.eval₂_C_injective_of_val_eq_T`: the substitution `T ↦ Tᵏ` is injective for `k ≠ 0`.
-* `TauCeti.mul_laurentEval`: an element commuting with a unit `u` up to a scalar `c` moves past
-  evaluation at `u` by rescaling by `c`.
-* `TauCeti.eval₂_C_inv_pow_injective`: in particular `T ↦ T⁻ᵏ` is injective for `k ≠ 0`.
-* `TauCeti.laurentPolynomialC_smul`: a constant Laurent polynomial `C a` acts as the coefficient
-  `a`; over `ℤ`, by integer scalar multiplication.
-* `TauCeti.map_smul_eq_laurentEval_smul`: a linear map turning `T` into a unit turns every
+* {forward}`LaurentPolynomial.T_sum`: the monomial of a finite sum of exponents is the product of
+  the monomials.
+* {forward}`LaurentPolynomial.T_mul_mul_T_neg`: multiplying by $`T^n` and by $`T^{-n}` cancel.
+* {forward}`LaurentPolynomial.mapDomainAlgHom_mulRight_T` and
+  {forward}`LaurentPolynomial.mapDomainAlgHom_mulRight_comp_toAlgHom`: the substitution
+  $`T \mapsto T^n` sends $`T^m` to $`T^{mn}` and fixes constants.
+* {forward}`TauCeti.laurentEval_unique`: an algebra map out of $`R[T;T^{-1}]` is determined by its
+  value at $`T`; {forward}`LaurentPolynomial.algHom_ext` is the form comparing two algebra maps.
+* {forward}`TauCeti.laurentEval_toLaurent`: evaluation at $`u` extends evaluation of polynomials at
+  $`u`.
+* {forward}`AlgHom.apply_laurentPolynomial_C` and
+  {forward}`AlgHom.apply_laurentPolynomial_T_of_apply_T_one`: an algebra map out of $`R[T;T^{-1}]`
+  sends a constant $`C(x)` to $`\operatorname{algebraMap}(R, A, x)`, and, if it sends $`T(1)` to a
+  unit $`u`, sends $`T(n)` to $`u^n` ({forward}`AlgHom.apply_laurentPolynomial_T_neg_one` is the
+  case $`n = -1`); {forward}`AlgHom.apply_laurentPolynomial_C_self` is the form for a ring mapping
+  to itself.
+* {forward}`TauCeti.laurentEval_comp_mapDomainAlgHom_mulRight`: evaluating after $`T \mapsto T^n` is
+  evaluating at the $`n`-th power.
+* {forward}`TauCeti.laurentEval_eq_eval₂`: over a commutative target, this evaluation is Mathlib's
+  {name}`LaurentPolynomial.eval₂`.
+* {forward}`LaurentPolynomial.hom_eval₂`: a ring homomorphism commutes with
+  {name}`LaurentPolynomial.eval₂`.
+* {forward}`LaurentPolynomial.algebraMap_T_zpow`: into a division ring, $`T(n)` maps to the $`n`-th
+  power of the image of $`T`.
+* {forward}`LaurentPolynomial.laurentEval_one_eq_sum`: evaluating a Laurent polynomial at $`1` sums
+  its coefficients.
+* {forward}`LaurentPolynomial.eval₂_id_one_eq_sum_coeff`: so does {name}`LaurentPolynomial.eval₂` at
+  $`T = 1`.
+* {forward}`TauCeti.eval₂_C_injective_of_val_eq_T`: the substitution $`T \mapsto T^k` is injective
+  for $`k \ne 0`.
+* {forward}`TauCeti.mul_laurentEval`: an element commuting with a unit $`u` up to a scalar $`c`
+  moves past evaluation at $`u` by rescaling by $`c`.
+* {forward}`TauCeti.eval₂_C_inv_pow_injective`: in particular $`T \mapsto T^{-k}` is injective for
+  $`k \ne 0`.
+* {forward}`TauCeti.laurentPolynomialC_smul`: a constant Laurent polynomial $`C(a)` acts as the
+  coefficient $`a`; over $`\mathbb{Z}`, by integer scalar multiplication.
+* {forward}`TauCeti.map_smul_eq_laurentEval_smul`: a linear map turning $`T` into a unit turns every
   Laurent scalar into its value at that unit.
 -/
 
@@ -94,7 +111,7 @@ namespace LaurentPolynomial
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B]
 variable [Algebra R A] [Algebra R B]
 
-/-- The semilinear map of Laurent inversion acts by the substitution `T ↦ T⁻¹`. -/
+/-- The semilinear map of Laurent inversion acts by the substitution $`T \mapsto T^{-1}`. -/
 @[simp↓]
 theorem invert_toSemilinearMap_apply (p : R[T;T⁻¹]) :
     (invert (R := R)).toRingEquiv.toRingHom.toSemilinearMap p = invert p := by
@@ -130,14 +147,14 @@ theorem mapRingHom_T (f : A →+* B) (n : ℤ) :
     AddMonoidAlgebra.mapRingHom ℤ f (T n) = T n := by
   simp only [T, AddMonoidAlgebra.mapRingHom_single, map_one]
 
-/-- A map of Laurent coefficient rings commutes with the inversion `T ↦ T⁻¹`. -/
+/-- A map of Laurent coefficient rings commutes with the inversion $`T \mapsto T^{-1}`. -/
 @[simp]
 theorem mapRingHom_invert {A B : Type*} [CommSemiring A] [CommSemiring B] (f : A →+* B)
     (p : A[T;T⁻¹]) :
     AddMonoidAlgebra.mapRingHom ℤ f (invert p) = invert (AddMonoidAlgebra.mapRingHom ℤ f p) :=
   LaurentPolynomial.ext_iff.mpr fun n ↦ by simp [invert_apply, AddMonoidAlgebra.coeff_mapRingHom]
 
-/-- The inversion `T n ↦ T (-n)` negates the normalized Hecke parameter `v - v⁻¹`. -/
+/-- The inversion $`T n \mapsto T (-n)` negates the normalized Hecke parameter $`v - v^{-1}`. -/
 theorem invert_T_one_sub_T_neg_one {R : Type*} [CommRing R] :
     (invert (R := R) : R[T;T⁻¹] →+* R[T;T⁻¹]) (T 1 - T (-1)) = -(T 1 - T (-1)) := by
   simp
@@ -155,18 +172,18 @@ theorem T_sub_T_ne_zero {R : Type*} [Ring R] [Nontrivial R] {m n : ℤ} (h : m �
   have hc := congrArg (fun p : R[T;T⁻¹] => p.coeff m) hzero
   simp [AddMonoidAlgebra.coeff_sub, h] at hc
 
-/-- Multiplying by `Tⁿ` and by `T⁻ⁿ` cancel. -/
+/-- Multiplying by $`T^n` and by $`T^{-n}` cancel. -/
 theorem T_mul_mul_T_neg {R : Type*} [Semiring R] (n : ℤ) (f : R[T;T⁻¹]) :
     T n * f * T (-n) = f := by
   rw [T_mul, mul_T_assoc, add_neg_cancel, T_zero, mul_one]
 
-/-- The substitution `T ↦ Tⁿ` sends the Laurent monomial `Tᵐ` to `T^{mn}`. -/
+/-- The substitution $`T \mapsto T^n` sends the Laurent monomial $`T^m` to $`T^{mn}`. -/
 theorem mapDomainAlgHom_mulRight_T (n m : ℤ) :
     AddMonoidAlgebra.mapDomainAlgHom R A (AddMonoidHom.mulRight n) (T m) = T (m * n) := by
   simp only [AddMonoidAlgebra.mapDomainAlgHom_apply, AddMonoidHom.coe_mulRight, T,
     AddMonoidAlgebra.mapDomain_single]
 
-/-- The substitution `T ↦ Tⁿ` fixes the constant Laurent polynomials. -/
+/-- The substitution $`T \mapsto T^n` fixes the constant Laurent polynomials. -/
 @[simp]
 theorem mapDomainAlgHom_mulRight_comp_toAlgHom {S : Type*} [CommSemiring S] [Algebra R S]
     (n : ℤ) :
@@ -175,9 +192,9 @@ theorem mapDomainAlgHom_mulRight_comp_toAlgHom {S : Type*} [CommSemiring S] [Alg
       IsScalarTower.toAlgHom R S (LaurentPolynomial S) :=
   AlgHom.ext fun a ↦ (AddMonoidAlgebra.mapDomainAlgHom S S (AddMonoidHom.mulRight n)).commutes a
 
-/-- A ring homomorphism commutes with evaluation of Laurent polynomials: applying `g` after
-evaluating at the unit `x` along `f` is evaluating at the unit `g x` along `g ∘ f`. This is the
-Laurent analogue of `Polynomial.hom_eval₂`. -/
+/-- A ring homomorphism commutes with evaluation of Laurent polynomials: applying {lean}`g` after
+evaluating at the unit {lean}`x` along {lean}`f` is evaluating at the unit {lean}`g x` along
+$`g \circ f`. This is the Laurent analogue of {name}`Polynomial.hom_eval₂`. -/
 theorem hom_eval₂ {R S U : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring U] (p : R[T;T⁻¹])
     (f : R →+* S) (g : S →+* U) (x : Sˣ) :
     g (eval₂ f x p) = eval₂ (g.comp f) (Units.map (g : S →* U) x) p := by
@@ -185,8 +202,8 @@ theorem hom_eval₂ {R S U : Type*} [CommSemiring R] [CommSemiring S] [CommSemir
   | add p q hp hq => rw [map_add, map_add, map_add, hp, hq]
   | C_mul_T n a => simp [eval₂_C_mul_T, ← map_zpow]
 
-/-- In a division ring `B` that is an `R[T;T⁻¹]`-algebra, the Laurent monomial `T n` maps to the
-`n`-th integer power of the image of `T`. -/
+/-- In a division ring {lean}`B` that is an {lean}`R[T;T⁻¹]`-algebra, the Laurent monomial
+{lean}`(T n : R[T;T⁻¹])` maps to the {lean}`n`-th integer power of the image of {name}`T`. -/
 theorem algebraMap_T_zpow {R B : Type*} [CommSemiring R] [DivisionRing B] [Algebra R[T;T⁻¹] B]
     (n : ℤ) : algebraMap R[T;T⁻¹] B (T n) = algebraMap R[T;T⁻¹] B (T 1) ^ n := by
   have h₀ : algebraMap R[T;T⁻¹] B (T 1) ≠ 0 := ((isUnit_T 1).map _).ne_zero
@@ -197,7 +214,7 @@ theorem algebraMap_T_zpow {R B : Type*} [CommSemiring R] [DivisionRing B] [Algeb
   | succ n ih => rw [T_add, map_mul, ih, zpow_add_one₀ h₀]
   | pred n ih => rw [sub_eq_add_neg, T_add, map_mul, ih, h₁, zpow_add₀ h₀, zpow_neg_one]
 
-/-- `C (u^a) * C (u^(-a)) = 1` in `K[T;T⁻¹]` for `u ≠ 0`. -/
+/-- {lean}`C (u^a) * C (u^(-a)) = 1` in {lean}`K[T;T⁻¹]` for $`u \ne 0`. -/
 theorem C_zpow_mul_C_zpow_neg {K : Type*} [Field K] {u : K} (hu : u ≠ 0) (a : ℤ) :
     C (u ^ a) * C (u ^ (-a)) = (1 : K[T;T⁻¹]) := by
   rw [← map_mul, ← zpow_add₀ hu, add_neg_cancel, zpow_zero, map_one]
@@ -212,26 +229,29 @@ section Eval
 
 variable {R : Type*} [CommSemiring R] {A : Type*} [Semiring A] [Algebra R A]
 
-/-- **Evaluation of a Laurent polynomial at a unit** `u` of an `R`-algebra `A`: the `R`-algebra
-map `R[T;T⁻¹] →ₐ[R] A` sending `T` to `u`, hence `T⁻¹` to `u⁻¹`.
+/-- *Evaluation of a Laurent polynomial at a unit* {lean}`u` of an {lean}`R`-algebra {lean}`A`: the
+{lean}`R`-algebra map {lean}`R[T;T⁻¹] →ₐ[R] A` sending {name}`T` to {lean}`u`, hence $`T^{-1}` to
+$`u^{-1}`.
 
-Unlike `LaurentPolynomial.eval₂` this does not ask `A` to be commutative, because the intended
-targets are endomorphism rings.  The construction is the universal property of the group algebra
-`R[ℤ]`: an integer power of a unit is a monoid homomorphism out of `Multiplicative ℤ`. -/
+Unlike {name}`LaurentPolynomial.eval₂` this does not ask {lean}`A` to be commutative, because the
+intended targets are endomorphism rings. The construction is the universal property of the group
+algebra $`R[\mathbb{Z}]`: an integer power of a unit is a monoid homomorphism out of
+{lean}`Multiplicative ℤ`. -/
 noncomputable def laurentEval (u : Aˣ) : R[T;T⁻¹] →ₐ[R] A :=
   AddMonoidAlgebra.lift R A ℤ ((Units.coeHom A).comp (zpowersHom Aˣ u))
 
-/-- Evaluation at `u` sends the Laurent monomial `T n` to the integer power `u ^ n`. -/
+/-- Evaluation at {lean}`u` sends the Laurent monomial {lean}`(T n : R[T;T⁻¹])` to the integer power
+$`u^n`. -/
 @[simp]
 lemma laurentEval_T (u : Aˣ) (n : ℤ) : laurentEval (R := R) u (T n) = ((u ^ n : Aˣ) : A) := by
   simp only [laurentEval, T, AddMonoidAlgebra.lift_single, one_smul, MonoidHom.comp_apply,
     zpowersHom_apply, toAdd_ofAdd, Units.coeHom_apply]
 
-/-- The generator `T` evaluates to the chosen unit. -/
+/-- The generator {name}`T` evaluates to the chosen unit. -/
 lemma laurentEval_T_one (u : Aˣ) : laurentEval (R := R) u (T 1) = (u : A) := by
   simp
 
-/-- **An `R`-algebra map out of `R[T;T⁻¹]` is determined by its value at `T`.** -/
+/-- *An {lean}`R`-algebra map out of {lean}`R[T;T⁻¹]` is determined by its value at {name}`T`.* -/
 theorem laurentEval_unique (u : Aˣ) (f : R[T;T⁻¹] →ₐ[R] A) (hf : f (T 1) = (u : A)) :
     f = laurentEval u :=
   (AddMonoidAlgebra.lift R A ℤ).symm.injective <|
@@ -239,42 +259,45 @@ theorem laurentEval_unique (u : Aˣ) (f : R[T;T⁻¹] →ₐ[R] A) (hf : f (T 1)
       rw [AddMonoidAlgebra.lift_symm_apply, AddMonoidAlgebra.lift_symm_apply]
       exact hf.trans (laurentEval_T_one u).symm
 
-/-- Evaluation at `u` extends evaluation of polynomials at `u`. -/
+/-- Evaluation at {lean}`u` extends evaluation of polynomials at {lean}`u`. -/
 @[simp]
 theorem laurentEval_comp_toLaurentAlg (u : Aˣ) :
     (laurentEval u).comp Polynomial.toLaurentAlg = Polynomial.aeval (R := R) (u : A) :=
   Polynomial.algHom_ext <| by simp
 
-/-- Evaluation at `u` extends evaluation of polynomials at `u`. -/
+/-- Evaluation at {lean}`u` extends evaluation of polynomials at {lean}`u`. -/
 @[simp]
 theorem laurentEval_toLaurent (u : Aˣ) (p : Polynomial R) :
     laurentEval u p.toLaurent = Polynomial.aeval (u : A) p := by
   rw [← Polynomial.toLaurentAlg_apply, ← AlgHom.comp_apply, laurentEval_comp_toLaurentAlg]
 
-/-- An `R`-algebra map out of `R[T;T⁻¹]` sends a constant `C x` to `algebraMap R A x`. -/
+/-- An {lean}`R`-algebra map out of {lean}`R[T;T⁻¹]` sends a constant {lean}`C x` to
+{lean}`algebraMap R A x`. -/
 @[simp]
 theorem _root_.AlgHom.apply_laurentPolynomial_C (φ : R[T;T⁻¹] →ₐ[R] A) (x : R) :
     φ (C x) = algebraMap R A x := by
   rw [C_eq_algebraMap, AlgHom.commutes]
 
-/-- An `R`-algebra map out of `R[T;T⁻¹]` sending `T 1` to a unit `u` sends `T n` to `u ^ n`. -/
+/-- An {lean}`R`-algebra map out of {lean}`R[T;T⁻¹]` sending {lean}`(T 1 : R[T;T⁻¹])` to a unit
+{lean}`u` sends {lean}`(T n : R[T;T⁻¹])` to $`u^n`. -/
 theorem _root_.AlgHom.apply_laurentPolynomial_T_of_apply_T_one {φ : R[T;T⁻¹] →ₐ[R] A} {u : Aˣ}
     (h : φ (T 1) = u) (n : ℤ) : φ (T n) = ↑(u ^ n) := by
   rw [laurentEval_unique u φ h, laurentEval_T]
 
-/-- An `R`-algebra map from `R[T;T⁻¹]` to `R` fixes constants. -/
+/-- An $`R`-algebra map from $`R[T;T^{-1}]` to $`R` fixes constants. -/
 theorem _root_.AlgHom.apply_laurentPolynomial_C_self {K : Type*} [CommSemiring K]
     (φ : K[T;T⁻¹] →ₐ[K] K) (x : K) : φ (C x) = x := by
   rw [AlgHom.apply_laurentPolynomial_C, Algebra.algebraMap_self_apply]
 
-/-- An `R`-algebra map out of `R[T;T⁻¹]` sending `T 1` to a unit `u` sends `T (-1)` to the inverse
-unit `u⁻¹`. -/
+/-- An {lean}`R`-algebra map out of {lean}`R[T;T⁻¹]` sending {lean}`(T 1 : R[T;T⁻¹])` to a unit
+{lean}`u` sends $`T(-1)` to the inverse unit $`u^{-1}`. -/
 theorem _root_.AlgHom.apply_laurentPolynomial_T_neg_one {φ : R[T;T⁻¹] →ₐ[R] A} {u : Aˣ}
     (h : φ (T 1) = u) : φ (T (-1)) = ↑(u⁻¹) := by
   rw [AlgHom.apply_laurentPolynomial_T_of_apply_T_one h, zpow_neg_one]
 
-/-- **The Laurent polynomial ring is the free `R`-algebra on one invertible generator**: its
-`R`-algebra maps to `A` are exactly the units of `A`, through evaluation at `T`. -/
+/-- *The Laurent polynomial ring is the free {lean}`R`-algebra on one invertible generator*: its
+{lean}`R`-algebra maps to {lean}`A` are exactly the units of {lean}`A`, through evaluation at
+{name}`T`. -/
 noncomputable def laurentEvalEquiv : Aˣ ≃ (R[T;T⁻¹] →ₐ[R] A) where
   toFun := laurentEval
   invFun f :=
@@ -307,13 +330,13 @@ lemma laurentEvalEquiv_symm_apply (f : R[T;T⁻¹] →ₐ[R] A) :
     ((laurentEvalEquiv.symm f : Aˣ) : A) = f (T 1) :=
   (rfl)
 
-/-- The inverse of the unit represented by a Laurent evaluation map is its value at `T⁻¹`. -/
+/-- The inverse of the unit represented by a Laurent evaluation map is its value at $`T^{-1}`. -/
 @[simp]
 lemma laurentEvalEquiv_symm_apply_inv (f : R[T;T⁻¹] →ₐ[R] A) :
     (((laurentEvalEquiv.symm f : Aˣ)⁻¹ : Aˣ) : A) = f (T (-1)) :=
   (rfl)
 
-/-- `R`-algebra maps out of `R[T;T⁻¹]` that agree at `T` are equal. -/
+/-- {lean}`R`-algebra maps out of {lean}`R[T;T⁻¹]` that agree at {name}`T` are equal. -/
 @[ext high]
 theorem _root_.LaurentPolynomial.algHom_ext {f g : R[T;T⁻¹] →ₐ[R] A} (h : f (T 1) = g (T 1)) :
     f = g :=
@@ -334,14 +357,14 @@ theorem comp_laurentEval {B : Type*} [Semiring B] [Algebra R B] (g : A →ₐ[R]
     g.comp (laurentEval u) = laurentEval (Units.map (g : A →* B) u) :=
   laurentEval_unique _ _ <| by simp
 
-/-- **Evaluating after the involution `T ↦ T⁻¹` is evaluating at the inverse unit.** -/
+/-- *Evaluating after the involution $`T \mapsto T^{-1}` is evaluating at the inverse unit.* -/
 @[simp]
 theorem laurentEval_invert (u : Aˣ) (p : R[T;T⁻¹]) :
     laurentEval u (invert p) = laurentEval u⁻¹ p := by
   rw [← AlgEquiv.coe_toAlgHom, ← AlgHom.comp_apply,
     laurentEval_unique u⁻¹ ((laurentEval u).comp invert.toAlgHom) (by simp)]
 
-/-- **Evaluating after the substitution `T ↦ Tⁿ` is evaluating at the `n`-th power.** -/
+/-- *Evaluating after the substitution $`T \mapsto T^n` is evaluating at the {lean}`n`-th power.* -/
 @[simp]
 theorem laurentEval_comp_mapDomainAlgHom_mulRight (u : Aˣ) (n : ℤ) :
     (laurentEval (R := R) u).comp
@@ -350,29 +373,29 @@ theorem laurentEval_comp_mapDomainAlgHom_mulRight (u : Aˣ) (n : ℤ) :
   laurentEval_unique _ _ <| by
     rw [AlgHom.comp_apply, mapDomainAlgHom_mulRight_T, one_mul, laurentEval_T]
 
-/-- **Over a commutative target this is Mathlib's `LaurentPolynomial.eval₂`.**  The two
-constructions are separate only because `LaurentPolynomial.eval₂` is built by localization and so
-needs a commutative codomain. -/
+/-- *Over a commutative target this is Mathlib's {name}`LaurentPolynomial.eval₂`.* The two
+constructions are separate only because {name}`LaurentPolynomial.eval₂` is built by localization and
+so needs a commutative codomain. -/
 theorem laurentEval_eq_eval₂ {S : Type*} [CommSemiring S] [Algebra R S] (u : Sˣ)
     (p : R[T;T⁻¹]) : laurentEval u p = eval₂ (algebraMap R S) u p := by
   induction p using LaurentPolynomial.induction_on' with
   | add p q hp hq => simp [hp, hq]
   | C_mul_T n a => simp
 
-/-- Evaluating a Laurent polynomial at `1` sums its coefficients. -/
+/-- Evaluating a Laurent polynomial at $`1` sums its coefficients. -/
 theorem _root_.LaurentPolynomial.laurentEval_one_eq_sum (f : R[T;T⁻¹]) :
     laurentEval (1 : Rˣ) f = f.coeff.sum fun _ c ↦ c := by
   simp [laurentEval, AddMonoidAlgebra.lift_apply']
 
-/-- Evaluating a Laurent polynomial at `T = 1` sums its coefficients. -/
+/-- Evaluating a Laurent polynomial at $`T = 1` sums its coefficients. -/
 theorem _root_.LaurentPolynomial.eval₂_id_one_eq_sum_coeff (p : R[T;T⁻¹]) :
     eval₂ (RingHom.id R) 1 p = ∑ n ∈ p.coeff.support, p.coeff n := by
   rw [← Algebra.algebraMap_self, eval₂_eq_smeval, smeval_eq_sum, Finsupp.sum]
   simp
 
-/-- **Substituting a nonzero power of `T` is injective.**  Evaluating a Laurent polynomial at a
-unit of `R[T;T⁻¹]` whose value is `T k` substitutes `Tᵏ` for `T`; for `k ≠ 0` this sends distinct
-monomials to distinct monomials, so it loses no information. -/
+/-- *Substituting a nonzero power of {name}`T` is injective.* Evaluating a Laurent polynomial at a
+unit of {lean}`R[T;T⁻¹]` whose value is {lean}`(T k : R[T;T⁻¹])` substitutes $`T^k` for {name}`T`;
+for $`k \ne 0` this sends distinct monomials to distinct monomials, so it loses no information. -/
 theorem eval₂_C_injective_of_val_eq_T {u : R[T;T⁻¹]ˣ} {k : ℤ} (hu : (u : R[T;T⁻¹]) = T k)
     (hk : k ≠ 0) : Function.Injective (eval₂ C u) := by
   have h : ⇑(eval₂ C u) = ⇑(AddMonoidAlgebra.mapDomainAlgHom R R (AddMonoidHom.mulRight k)) := by
@@ -383,29 +406,30 @@ theorem eval₂_C_injective_of_val_eq_T {u : R[T;T⁻¹]ˣ} {k : ℤ} (hu : (u :
   rw [h]
   exact AddMonoidAlgebra.mapDomain_injective (mul_left_injective₀ hk)
 
-/-- The `k`-th power of the inverse of the unit `T n` is the monomial `T (-(n * k))`. -/
+/-- The {lean}`k`-th power of the inverse of the unit {lean}`(T n : R[T;T⁻¹])` is the monomial
+$`T(-(n \cdot k))`. -/
 theorem val_isUnit_T_unit_inv_pow {R : Type*} [Semiring R] (n : ℤ) (k : ℕ) :
     (((isUnit_T (R := R) n).unit⁻¹ ^ k : R[T;T⁻¹]ˣ) : R[T;T⁻¹]) = T (-(n * k)) := by
   rw [Units.val_pow_eq_pow_val, Units.inv_eq_of_mul_eq_one_right (a := T (-n))
     (by rw [IsUnit.unit_spec, ← T_add]; simp), T_pow]
   simp [mul_comm]
 
-/-- **Substituting `T⁻ᵏ` for `T` is injective** for `k ≠ 0`: a Laurent polynomial is determined by
-its evaluation at the `k`-th power of the inverse of the generator. -/
+/-- *Substituting $`T^{-k}` for {name}`T` is injective* for $`k \ne 0`: a Laurent polynomial is
+determined by its evaluation at the {lean}`k`-th power of the inverse of the generator. -/
 theorem eval₂_C_inv_pow_injective {k : ℕ} (hk : k ≠ 0) :
     Function.Injective (eval₂ C ((isUnit_T (R := R) 1).unit⁻¹ ^ k)) :=
   eval₂_C_injective_of_val_eq_T (val_isUnit_T_unit_inv_pow 1 k) (by simpa using hk)
 
 end Eval
 
-/-- **A constant Laurent polynomial acts through the coefficient action**: for an action of
-`R[T;T⁻¹]` compatible with an action of `R`, `C a` acts as `a`. For `R = ℤ` and a `ℤ[T;T⁻¹]`-module
-`N` the compatibility instance is automatic, and `C a` acts by the integer scalar multiplication
-of the abelian group `N`.
+/-- *A constant Laurent polynomial acts through the coefficient action*: for an action of
+{lean}`R[T;T⁻¹]` compatible with an action of {lean}`R`, {lean}`C a` acts as {lean}`a`. For
+$`R = \mathbb{Z}` and a {lean}`ℤ[T;T⁻¹]`-module {lean}`N` the compatibility instance is automatic,
+and {lean}`C a` acts by the integer scalar multiplication of the abelian group {lean}`N`.
 
-Not `@[simp]`: in that integer case `LaurentPolynomial.C a` is not in simp-normal form, because
-`eq_intCast` rewrites the ring homomorphism `C : ℤ →+* ℤ[T;T⁻¹]` to the integer cast; the normal
-form of the statement there is Mathlib's own `Int.cast_smul_eq_zsmul`. -/
+Not {attr}`@[simp]`: in that integer case {lean}`LaurentPolynomial.C a` is not in simp-normal form,
+because {name}`eq_intCast` rewrites the ring homomorphism {lean}`C : ℤ →+* ℤ[T;T⁻¹]` to the integer
+cast; the normal form of the statement there is Mathlib's own {name}`Int.cast_smul_eq_zsmul`. -/
 lemma laurentPolynomialC_smul {R : Type*} [Semiring R] {N : Type*} [MulAction R[T;T⁻¹] N]
     [SMul R N] [IsScalarTower R R[T;T⁻¹] N] (a : R) (x : N) :
     (C a : R[T;T⁻¹]) • x = a • x := by
@@ -418,9 +442,10 @@ variable {R : Type*} [CommSemiring R] {N : Type*} [AddCommMonoid N]
   {A : Type*} [AddCommMonoid A] [Module R A]
   {S : Type*} [Semiring S] [Algebra R S] [Module S A] [IsScalarTower R S A]
 
-/-- **Scalar compatibility with the specialization at `ε`.**  An `R`-linear map turning
-multiplication by `q` into multiplication by a unit `ε` of an `R`-algebra `S` turns every Laurent
-scalar into its value at `ε`. The target algebra need not be commutative. -/
+/-- *Scalar compatibility with the specialization at {lean}`ε`.* An {lean}`R`-linear map turning
+multiplication by $`q` into multiplication by a unit {lean}`ε` of an {lean}`R`-algebra {lean}`S`
+turns every Laurent scalar into its value at {lean}`ε`. The target algebra need not be commutative.
+-/
 theorem map_smul_eq_laurentEval_smul (ε : Sˣ) (f : N →ₗ[R] A)
     (hf : ∀ x, f ((T 1 : R[T;T⁻¹]) • x) = (ε : S) • f x) (p : R[T;T⁻¹]) (x : N) :
     f (p • x) = laurentEval ε p • f x := by
@@ -452,9 +477,9 @@ section TAut
 variable (R : Type*) [Semiring R] (N : Type*) [AddMonoid N]
   [DistribMulAction (LaurentPolynomial R) N]
 
-/-- **Action of the variable**, as an automorphism of an additive monoid with a distributive
-`R[T;T⁻¹]`-action. In the graded `K`-theory notation the variable is `q`, so this is the operator
-`x ↦ q • x` against which a shift-compatible invariant is compared. -/
+/-- *Action of the variable*, as an automorphism of an additive monoid with a distributive
+{lean}`R[T;T⁻¹]`-action. In the graded $`K`-theory notation the variable is $`q`, so this is the
+operator $`x \mapsto q \cdot x` against which a shift-compatible invariant is compared. -/
 noncomputable def laurentTAut : AddAut N :=
   DistribMulAction.toAddEquiv N (unitOfInvertible (T 1 : LaurentPolynomial R))
 
@@ -474,9 +499,9 @@ section SeparatedLaurent
 
 variable (R A : Type*) [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- **Two-variable Laurent polynomials as the group algebra of `ℤ × ℤ`.** Iterated Laurent
-polynomials `A[T;T⁻¹][T;T⁻¹]` are `R`-algebra isomorphic to
-`MonoidAlgebra A (Multiplicative (ℤ × ℤ))`, sending the outer variable to the first coordinate
+/-- *Two-variable Laurent polynomials as the group algebra of $`\mathbb{Z} \times \mathbb{Z}`.*
+Iterated Laurent polynomials {lean}`A[T;T⁻¹][T;T⁻¹]` are {lean}`R`-algebra isomorphic to
+{lean}`MonoidAlgebra A (Multiplicative (ℤ × ℤ))`, sending the outer variable to the first coordinate
 and the inner variable to the second. -/
 noncomputable def separatedLaurentEquiv :
     LaurentPolynomial (LaurentPolynomial A) ≃ₐ[R] MonoidAlgebra A (Multiplicative (ℤ × ℤ)) :=
@@ -488,16 +513,18 @@ variable {R A}
 /-- The two-variable Laurent equivalence sends nested singletons to the product-exponent
 monomial.
 
-Not `@[simp]`: Mathlib's `LaurentPolynomial.single_eq_C_mul_T` rewrites `AddMonoidAlgebra.single`
-on `LaurentPolynomial` to `C _ * T _`, so the `simp`-normal forms are `separatedLaurentEquiv_T`,
-`separatedLaurentEquiv_C_T`, and `separatedLaurentEquiv_C_C`. -/
+Not {attr}`@[simp]`: Mathlib's {name}`LaurentPolynomial.single_eq_C_mul_T` rewrites
+{name}`AddMonoidAlgebra.single` on {name}`LaurentPolynomial` to $`C(\_) \cdot T(\_)`, so the
+{tactic}`simp`-normal forms are {forward}`separatedLaurentEquiv_T`,
+{forward}`separatedLaurentEquiv_C_T`, and {forward}`separatedLaurentEquiv_C_C`. -/
 theorem separatedLaurentEquiv_single (m n : ℤ) (a : A) :
     separatedLaurentEquiv R A (AddMonoidAlgebra.single m (AddMonoidAlgebra.single n a)) =
       MonoidAlgebra.single (Multiplicative.ofAdd (m, n)) a := by
   simp only [separatedLaurentEquiv, AlgEquiv.trans_apply,
     AddMonoidAlgebra.curryAlgEquiv_symm_single, AddMonoidAlgebra.toMultiplicativeAlgEquiv_single]
 
-/-- The two-variable Laurent equivalence sends an outer Laurent monomial `T m` to `(m, 0)`. -/
+/-- The two-variable Laurent equivalence sends an outer Laurent monomial
+{lean}`(T m : A[T;T⁻¹][T;T⁻¹])` to $`(m, 0)`. -/
 @[simp]
 theorem separatedLaurentEquiv_T (m : ℤ) :
     separatedLaurentEquiv R A (T m) =
@@ -505,7 +532,8 @@ theorem separatedLaurentEquiv_T (m : ℤ) :
   simpa only [LaurentPolynomial.T, AddMonoidAlgebra.one_def] using
     separatedLaurentEquiv_single (R := R) m 0 (1 : A)
 
-/-- The two-variable Laurent equivalence sends an inner Laurent monomial `C (T n)` to `(0, n)`. -/
+/-- The two-variable Laurent equivalence sends an inner Laurent monomial
+{lean}`(C (T n) : A[T;T⁻¹][T;T⁻¹])` to $`(0, n)`. -/
 @[simp]
 theorem separatedLaurentEquiv_C_T (n : ℤ) :
     separatedLaurentEquiv R A (C (T n)) =
@@ -513,7 +541,7 @@ theorem separatedLaurentEquiv_C_T (n : ℤ) :
   simpa only [← LaurentPolynomial.single_eq_C, LaurentPolynomial.T] using
     separatedLaurentEquiv_single (R := R) 0 n (1 : A)
 
-/-- The two-variable Laurent equivalence sends a nested constant `C (C a)` to the identity
+/-- The two-variable Laurent equivalence sends a nested constant {lean}`C (C a)` to the identity
 monomial. -/
 @[simp]
 theorem separatedLaurentEquiv_C_C (a : A) :
@@ -544,11 +572,11 @@ section GenericUnit
 
 variable (A : Type*) [Semiring A]
 
-/-- The Laurent variable `T`, as a unit of `A[T;T⁻¹]`. -/
+/-- The Laurent variable {name}`T`, as a unit of {lean}`A[T;T⁻¹]`. -/
 noncomputable def genericUnit : (LaurentPolynomial A)ˣ :=
   unitOfInvertible (LaurentPolynomial.T 1)
 
-/-- The generic unit is the Laurent variable `T`. -/
+/-- The generic unit is the Laurent variable {name}`T`. -/
 @[simp]
 theorem genericUnit_val : (genericUnit A : LaurentPolynomial A) = LaurentPolynomial.T 1 := by
   simp [genericUnit]
@@ -584,7 +612,7 @@ theorem units_map_mapRingHom_genericUnit {B : Type*} [Semiring B] (f : A →+* B
 
 end GenericUnit
 
-/-- Evaluating at a unit `x` sends the generic unit to `x`. -/
+/-- Evaluating at a unit {lean}`x` sends the generic unit to {lean}`x`. -/
 @[simp]
 theorem units_map_eval₂_genericUnit {A B : Type*} [CommSemiring A] [CommSemiring B] (f : A →+* B)
     (x : Bˣ) : Units.map (eval₂ f x : A[T;T⁻¹] →* B) (genericUnit A) = x :=
@@ -601,14 +629,14 @@ theorem map_genericUnit {B : Type*} [Semiring B] [Algebra A B]
   apply Units.ext
   simp
 
-/-- Rescaling the Laurent variable by a unit `c` of the coefficients: the `A`-algebra map
-sending `T` to `c T`, hence `Tⁿ` to `cⁿ Tⁿ` for every integer `n`. -/
+/-- Rescaling the Laurent variable by a unit {lean}`c` of the coefficients: the {lean}`A`-algebra
+map sending {name}`T` to $`c T`, hence $`T^n` to $`c^n T^n` for every integer $`n`. -/
 noncomputable def rescale (c : Aˣ) : A[T;T⁻¹] →ₐ[A] A[T;T⁻¹] :=
   laurentEval (Units.map (C : A →+* A[T;T⁻¹]).toMonoidHom c * genericUnit A)
 
 variable {A}
 
-/-- Rescaling by `c` multiplies the monomial `Tⁿ` by `cⁿ`. -/
+/-- Rescaling by {lean}`c` multiplies the monomial $`T^n` by $`c^n`. -/
 @[simp]
 theorem rescale_T (c : Aˣ) (n : ℤ) : rescale A c (T n) = C ((c ^ n : Aˣ) : A) * T n := by
   simp [rescale, mul_zpow, ← map_zpow]
@@ -617,7 +645,7 @@ theorem rescale_T (c : Aˣ) (n : ℤ) : rescale A c (T n) = C ((c ^ n : Aˣ) : A
 theorem rescale_C (c : Aˣ) (a : A) : rescale A c (C a) = C a := by
   rw [C_eq_algebraMap, AlgHom.commutes]
 
-/-- Rescaling by `d` and then by `c` is rescaling by `c d`. -/
+/-- Rescaling by {lean}`d` and then by {lean}`c` is rescaling by {lean}`c * d`. -/
 @[simp]
 theorem rescale_rescale (c d : Aˣ) (p : A[T;T⁻¹]) :
     rescale A c (rescale A d p) = rescale A (c * d) p := by
@@ -634,7 +662,7 @@ theorem rescale_rescale (c d : Aˣ) (p : A[T;T⁻¹]) :
 theorem rescale_one : rescale A 1 = AlgHom.id A A[T;T⁻¹] :=
   (laurentEval_unique _ _ (by simp)).symm
 
-/-- Rescaling by `c` multiplies the coefficient of `Tⁿ` by `cⁿ`. -/
+/-- Rescaling by {lean}`c` multiplies the coefficient of $`T^n` by $`c^n`. -/
 @[simp]
 theorem coeff_rescale (c : Aˣ) (p : A[T;T⁻¹]) (n : ℤ) :
     (rescale A c p).coeff n = ((c ^ n : Aˣ) : A) * p.coeff n := by
@@ -647,9 +675,10 @@ theorem coeff_rescale (c : Aˣ) (p : A[T;T⁻¹]) (n : ℤ) :
     split_ifs with h <;> simp [h, mul_comm]
 
 variable (A) in
-/-- The comultiplication `u(s) ↦ u(t s)` of the Laurent ring, from `A[s;s⁻¹]` to
-`A[t;t⁻¹][s;s⁻¹]` with `t` the inner and `s` the outer variable: it sends `a Tⁿ` to
-`(a Tⁿ) Tⁿ` (`LaurentPolynomial.comulRingHom_C` and `LaurentPolynomial.comulRingHom_T`). -/
+/-- The comultiplication $`u(s) \mapsto u(t s)` of the Laurent ring, from $`A[s;s^{-1}]` to
+$`A[t;t^{-1}][s;s^{-1}]` with $`t` the inner and $`s` the outer variable: it sends $`a T^n` to
+$`(a T^n) T^n` ({forward}`LaurentPolynomial.comulRingHom_C` and
+{forward}`LaurentPolynomial.comulRingHom_T`). -/
 noncomputable def comulRingHom : A[T;T⁻¹] →+* A[T;T⁻¹][T;T⁻¹] :=
   (rescale A[T;T⁻¹] (genericUnit A)).toRingHom.comp (AddMonoidAlgebra.mapRingHom ℤ C)
 
@@ -659,25 +688,27 @@ theorem comulRingHom_apply (u : A[T;T⁻¹]) :
     comulRingHom A u = rescale A[T;T⁻¹] (genericUnit A) (AddMonoidAlgebra.mapRingHom ℤ C u) :=
   (rfl)
 
-/-- The comultiplication sends a constant `a` to the constant `C a` of the outer ring. -/
+/-- The comultiplication sends a constant {lean}`a` to the constant {lean}`C a` of the outer ring.
+-/
 @[simp]
 theorem comulRingHom_C (a : A) : comulRingHom A (C a) = C (C a) := by
   rw [comulRingHom_apply, mapRingHom_C, rescale_C]
 
-/-- The comultiplication sends `Tⁿ` to `Tⁿ Tⁿ`, inner variable first. -/
+/-- The comultiplication sends $`T^n` to $`T^n T^n`, inner variable first. -/
 @[simp]
 theorem comulRingHom_T (n : ℤ) : comulRingHom A (T n) = C (T n) * T n := by
   rw [comulRingHom_apply, mapRingHom_T, rescale_T, genericUnit_zpow_val]
 
-/-- The coefficient of `sᵉ` in `u(t s)` is `uₑ tᵉ`. -/
+/-- The coefficient of $`s^e` in $`u(t s)` is $`u_e t^e`. -/
 @[simp]
 theorem coeff_comulRingHom (u : A[T;T⁻¹]) (e : ℤ) :
     (comulRingHom A u).coeff e = C (u.coeff e) * T e := by
   rw [comulRingHom_apply, coeff_rescale, genericUnit_zpow_val, AddMonoidAlgebra.coeff_mapRingHom,
     mul_comm]
 
-/-- If `x` commutes with a unit `u` up to the scalar `c`, that is `x u = c u x`, then moving `x`
-past the evaluation of a Laurent polynomial `p` at `u` rescales `p` by `c`. -/
+/-- If {lean}`x` commutes with a unit {lean}`u` up to the scalar {lean}`c`, that is $`x u = c u x`,
+then moving {lean}`x` past the evaluation of a Laurent polynomial {lean}`p` at {lean}`u` rescales
+{lean}`p` by {lean}`c`. -/
 theorem _root_.TauCeti.mul_laurentEval {B : Type*} [Semiring B] [Algebra A B] {u : Bˣ} {x : B}
     {c : Aˣ} (h : x * u = (c : A) • (u * x)) (p : A[T;T⁻¹]) :
     x * laurentEval u p = laurentEval u (rescale A c p) * x := by

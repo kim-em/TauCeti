@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.MvPolynomial.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient vectors under variable embeddings
 
-The embedding `Polynomial.toMvPolynomial i` reindexes the native coefficient vector
-by sending an exponent `n` to the multivariate exponent `Finsupp.single i n`.
-This description lets coefficient constructions commute with placement in one coordinate.
-In particular, the partial degree of the placed polynomial in `Xᵢ` is its natural degree, and its
-exponents are the `Finsupp.single i n` with `n` an exponent of `p`
-(`Polynomial.mem_support_toMvPolynomial`). The rewrite `Polynomial.aeval_X_eq_toMvPolynomial`
-turns evaluation at a variable `Xᵢ` into this placement.
+The embedding {name}`Polynomial.toMvPolynomial` $`i` reindexes the native coefficient vector by
+sending an exponent $`n` to the multivariate exponent {name}`Finsupp.single` applied to $`i` and
+$`n`. This description lets coefficient constructions commute with placement in one coordinate. In
+particular, the partial degree of the placed polynomial in $`X_i` is its natural degree, and its
+exponents are the {name}`Finsupp.single` applied to $`i` and $`n` with $`n` an exponent of $`p`
+({forward}`Polynomial.mem_support_toMvPolynomial`). The rewrite
+{forward}`Polynomial.aeval_X_eq_toMvPolynomial` turns evaluation at a variable $`X_i` into this
+placement.
 -/
 
 public section
@@ -25,7 +29,7 @@ namespace Polynomial
 
 variable {R σ : Type*} [CommSemiring R]
 
-/-- Evaluating a polynomial at the variable `Xᵢ` places it in the coordinate `Xᵢ`. -/
+/-- Evaluating a polynomial at the variable $`X_i` places it in the coordinate $`X_i`. -/
 theorem aeval_X_eq_toMvPolynomial (p : Polynomial R) (i : σ) :
     aeval (MvPolynomial.X i) p = p.toMvPolynomial i :=
   rfl
@@ -44,7 +48,8 @@ theorem coeff_toMvPolynomial_eq_embDomain (p : Polynomial R) (i : σ) :
     simp [← Polynomial.C_mul_X_pow_eq_monomial, MvPolynomial.C_mul_X_pow_eq_monomial,
       ← MvPolynomial.single_eq_monomial, AddMonoidAlgebra.coeff_single]
 
-/-- Placement in the coordinate `Xᵢ` turns the natural degree into the partial degree in `Xᵢ`. -/
+/-- Placement in the coordinate $`X_i` turns the natural degree into the partial degree in $`X_i`.
+-/
 @[simp]
 theorem degreeOf_toMvPolynomial (p : Polynomial R) (i : σ) :
     (p.toMvPolynomial i).degreeOf i = p.natDegree := by
@@ -55,22 +60,24 @@ theorem degreeOf_toMvPolynomial (p : Polynomial R) (i : σ) :
   rw [← supDegree_eq_natDegree, AddMonoidAlgebra.supDegree]
   exact Finset.sup_congr rfl fun _ _ ↦ Finsupp.single_eq_same
 
-/-- The coefficient of `Xᵢ ^ n` in the placed polynomial is the `n`-th coefficient. -/
+/-- The coefficient of $`X_i^n` in the placed polynomial is the {lean}`n`-th coefficient. -/
 @[simp]
 theorem coeff_toMvPolynomial_single (p : Polynomial R) (i : σ) (n : ℕ) :
     (p.toMvPolynomial i).coeff (Finsupp.single i n) = p.coeff n := by
   rw [coeff_toMvPolynomial_eq_embDomain]
   exact Finsupp.embDomain_apply_self _ _ _
 
-/-- The exponents of the placed polynomial are the `Finsupp.single i n` with `n` an exponent of
-`p`. -/
+/-- The exponents of the placed polynomial are the {name}`Finsupp.single` applied to $`i` and $`n`
+with $`n` an exponent of {lean}`p`. -/
 theorem support_toMvPolynomial (p : Polynomial R) (i : σ) :
     (p.toMvPolynomial i).support =
       p.support.map ⟨Finsupp.single i, Finsupp.single_injective i⟩ := by
   rw [← MvPolynomial.finsupp_support_eq_support, coeff_toMvPolynomial_eq_embDomain,
     Finsupp.support_embDomain, Polynomial.support]
 
-/-- An exponent of the placed polynomial is `Finsupp.single i e` for an exponent `e` of `p`. -/
+/-- An exponent of the placed polynomial is {name}`Finsupp.single` applied to {lean}`i` and $`e` for
+an exponent $`e` of {lean}`p`.
+-/
 theorem mem_support_toMvPolynomial {p : Polynomial R} {i : σ} {c : σ →₀ ℕ} :
     c ∈ (p.toMvPolynomial i).support ↔ ∃ e ∈ p.support, Finsupp.single i e = c := by
   simp only [support_toMvPolynomial, Finset.mem_map, Function.Embedding.coeFn_mk]

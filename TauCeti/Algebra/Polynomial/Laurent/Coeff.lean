@@ -11,42 +11,52 @@ public import Mathlib.Algebra.Polynomial.Laurent
 public import TauCeti.Algebra.MonoidAlgebra.Basic
 
 import TauCeti.Algebra.MonoidAlgebra.Eigenvector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of Laurent polynomials
 
-Multiplying a Laurent polynomial by `T n` shifts its coefficients by `n`, and
-multiplying it by a constant scales every coefficient. The constant `1` has a single coefficient,
-at exponent `0`, and `LaurentPolynomial.trunc` retains every coefficient of nonnegative exponent.
-For leading coefficients taken with respect to the degree map `ℤ → WithBot ℤ`, a constant has
-its value as leading coefficient, every monomial `T n` has leading coefficient `1`, the inclusion
-of ordinary polynomials preserves leading coefficients, and so does multiplication by `T n`. All of
-this holds over an arbitrary semiring; only the statement about `invert`, which Mathlib defines
-over commutative semirings, needs commutativity.
+Multiplying a Laurent polynomial by $`T(n)` shifts its coefficients by $`n`, and multiplying it by a
+constant scales every coefficient. The constant $`1` has a single coefficient, at exponent $`0`, and
+{name}`LaurentPolynomial.trunc` retains every coefficient of nonnegative exponent. For leading
+coefficients taken with respect to the degree map {lean}`ℤ → WithBot ℤ`, a constant has its value as
+leading coefficient, every monomial $`T(n)` has leading coefficient $`1`, the inclusion of ordinary
+polynomials preserves leading coefficients, and so does multiplication by $`T(n)`. All of this holds
+over an arbitrary semiring; only the statement about {name}`LaurentPolynomial.invert`, which Mathlib
+defines over commutative semirings, needs commutativity.
 
 ## Main results
 
-* `LaurentPolynomial.coeff_mul_T`: `(f * T n).coeff d = f.coeff (d - n)`.
-* `LaurentPolynomial.T_mul_eq_self_iff`: a nonzero Laurent polynomial is fixed by multiplication
-  by `T n` only for `n = 0`.
-* `LaurentPolynomial.mul_T_eq_mul_T_iff`: cancelling a monomial from both sides of an equation.
-* `LaurentPolynomial.invert_T_mul_eq_self_iff`: if a nonzero Laurent polynomial `f` is fixed by
-  `invert`, then `T n * f` is fixed by `invert` only for `n = 0`.
-* `LaurentPolynomial.coeff_C_mul`: constants scale coefficients. For natural-number constants
-  this is Mathlib's `AddMonoidAlgebra.coeff_natCast_mul`, which
-  `TauCeti.Algebra.MonoidAlgebra.Basic` tags as a `simp` lemma.
-* `LaurentPolynomial.coeff_C_mul_T`: the coefficients of `a Tⁿ`.
-* `LaurentPolynomial.coeff_one`: the coefficients of `1`.
-* `LaurentPolynomial.coeff_trunc`: `(trunc f).coeff n = f.coeff (n : ℤ)`.
-* `LaurentPolynomial.coeff_toLaurent_natCast`: `p.toLaurent.coeff (n : ℤ) = p.coeff n`.
-* `LaurentPolynomial.coeff_toLaurent_eq_zero_of_neg`: `p.toLaurent.coeff n = 0` for `n < 0`.
-* `LaurentPolynomial.sum_coeff_sub_mul_coeff_sub`: the coefficients of a product as a convolution
-  over any finite set of integers containing the nonzero terms.
-* `LaurentPolynomial.coeff_toLaurent_X_sub_C_mul`: the coefficients of `(X - y) p`, with the
-  coefficients of `p` extended by zero to negative exponents.
-* `LaurentPolynomial.leadingCoeff_toLaurent` and `LaurentPolynomial.leadingCoeff_mul_T`: the
-  polynomial inclusion and multiplication by a Laurent monomial preserve leading coefficients;
-  `LaurentPolynomial.leadingCoeff_toLaurent_mul_T` combines them.
+* {forward}`LaurentPolynomial.coeff_mul_T`:
+  {lean}`∀ {R : Type} [Semiring R] (f : LaurentPolynomial R) (n d : ℤ), (f * LaurentPolynomial.T n).coeff d = f.coeff (d - n)`.
+* {forward}`LaurentPolynomial.T_mul_eq_self_iff`: a nonzero Laurent polynomial is fixed by
+  multiplication by $`T(n)` only for $`n = 0`.
+* {forward}`LaurentPolynomial.mul_T_eq_mul_T_iff`: cancelling a monomial from both sides of an
+  equation.
+* {forward}`LaurentPolynomial.invert_T_mul_eq_self_iff`: if a nonzero Laurent polynomial $`f` is
+  fixed by {name}`LaurentPolynomial.invert`, then $`T(n) \cdot f` is fixed by
+  {name}`LaurentPolynomial.invert` only for $`n = 0`.
+* {forward}`LaurentPolynomial.coeff_C_mul`: constants scale coefficients. For natural-number
+  constants this is Mathlib's {name}`AddMonoidAlgebra.coeff_natCast_mul`, which
+  {module}`TauCeti.Algebra.MonoidAlgebra.Basic` tags as a {tactic}`simp` lemma.
+* {forward}`LaurentPolynomial.coeff_C_mul_T`: the coefficients of $`a T^n`.
+* {forward}`LaurentPolynomial.coeff_one`: the coefficients of $`1`.
+* {forward}`LaurentPolynomial.coeff_trunc`:
+  {lean}`∀ {R : Type} [Semiring R] (f : LaurentPolynomial R) (n : ℕ), (LaurentPolynomial.trunc f).coeff n = f.coeff (n : ℤ)`.
+* {forward}`LaurentPolynomial.coeff_toLaurent_natCast`:
+  {lean}`∀ {R : Type} [Semiring R] (p : Polynomial R) (n : ℕ), p.toLaurent.coeff (n : ℤ) = p.coeff n`.
+* {forward}`LaurentPolynomial.coeff_toLaurent_eq_zero_of_neg`: $`\operatorname{toLaurent}(p)_n = 0`
+  for $`n < 0`.
+* {forward}`LaurentPolynomial.sum_coeff_sub_mul_coeff_sub`: the coefficients of a product as a
+  convolution over any finite set of integers containing the nonzero terms.
+* {forward}`LaurentPolynomial.coeff_toLaurent_X_sub_C_mul`: the coefficients of $`(X - y) p`, with
+  the coefficients of $`p` extended by zero to negative exponents.
+* {forward}`LaurentPolynomial.leadingCoeff_toLaurent` and
+  {forward}`LaurentPolynomial.leadingCoeff_mul_T`: the polynomial inclusion and multiplication by a
+  Laurent monomial preserve leading coefficients;
+  {forward}`LaurentPolynomial.leadingCoeff_toLaurent_mul_T` combines them.
 -/
 
 public section
@@ -57,17 +67,18 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- Multiplication by `T n` shifts coefficients by `n`. It is stated with `T n` on the right,
-where `simp` puts it with `LaurentPolynomial.T_mul`; rewrite a left factor with `T_mul` first.
-Low `simp` priority lets `coeff_C_mul` and `AddMonoidAlgebra.coeff_natCast_mul` act first on
-scalar multiples of `T n`, preserving the `T_apply` normal form. -/
+/-- Multiplication by $`T(n)` shifts coefficients by {lean}`n`. It is stated with $`T(n)` on the
+right, where {tactic}`simp` puts it with {name}`LaurentPolynomial.T_mul`; rewrite a left factor with
+{name}`T_mul` first. Low {tactic}`simp` priority lets {forward}`coeff_C_mul` and
+{name}`AddMonoidAlgebra.coeff_natCast_mul` act first on scalar multiples of $`T(n)`, preserving the
+{name}`T_apply` normal form. -/
 @[simp low]
 theorem coeff_mul_T (f : R[T;T⁻¹]) (n d : ℤ) : (f * T n).coeff d = f.coeff (d - n) := by
   simpa only [T, mul_one, sub_eq_add_neg] using
     AddMonoidAlgebra.coeff_mul_single_apply f (1 : R) n d
 
-/-- A Laurent polynomial is fixed by left multiplication by `T n` only when `n = 0` or it is
-zero: otherwise its coefficients repeat with period `n`, and its support would be infinite. -/
+/-- A Laurent polynomial is fixed by left multiplication by $`T(n)` only when $`n = 0` or it is
+zero: otherwise its coefficients repeat with period {lean}`n`, and its support would be infinite. -/
 theorem T_mul_eq_self_iff {n : ℤ} {f : R[T;T⁻¹]} : T n * f = f ↔ n = 0 ∨ f = 0 := by
   refine ⟨fun h => or_iff_not_imp_left.mpr fun hn => ?_, ?_⟩
   · -- `R[T;T⁻¹]` is `AddMonoidAlgebra R ℤ`, in which `T n` is the monomial `single n 1`.
@@ -76,7 +87,7 @@ theorem T_mul_eq_self_iff {n : ℤ} {f : R[T;T⁻¹]} : T n * f = f ↔ n = 0 �
       (mt (isOfFinAddOrder_iff_eq_zero n).mp hn) h
   · rintro (rfl | rfl) <;> simp [T_zero]
 
-/-- Cancelling a monomial: `p * T c' = q * T c` exactly when `p = q * T (c - c')`. -/
+/-- Cancelling a monomial: {lean}`p * T c' = q * T c` exactly when {lean}`p = q * T (c - c')`. -/
 theorem mul_T_eq_mul_T_iff {p q : R[T;T⁻¹]} {c c' : ℤ} :
     p * T c' = q * T c ↔ p = q * T (c - c') := by
   refine Iff.trans ?_ (isUnit_T c').mul_left_inj
@@ -88,12 +99,13 @@ theorem coeff_C_mul (t : R) (f : R[T;T⁻¹]) (d : ℤ) : (C t * f).coeff d = t 
   rw [← single_eq_C]
   exact AddMonoidAlgebra.coeff_single_zero_mul f t d
 
-/-- The coefficient of degree `m` of `a Tⁿ` is `a` if `n = m` and `0` otherwise. -/
+/-- The coefficient of degree {lean}`m` of $`a T^n` is {lean}`a` if $`n = m` and $`0` otherwise. -/
 theorem coeff_C_mul_T (a : R) (n m : ℤ) : (C a * T n).coeff m = if n = m then a else 0 := by
   rw [← single_eq_C_mul_T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
   exact if_congr eq_comm rfl rfl
 
-/-- The constant Laurent polynomial `1` has coefficient `1` at exponent `0` and `0` elsewhere. -/
+/-- The constant Laurent polynomial $`1` has coefficient $`1` at exponent $`0` and $`0` elsewhere.
+-/
 @[simp]
 theorem coeff_one (d : ℤ) : (1 : R[T;T⁻¹]).coeff d = if d = 0 then 1 else 0 := by
   rw [← map_one (C : R →+* R[T;T⁻¹]), C_apply]
@@ -114,9 +126,9 @@ theorem coeff_toLaurent_eq_zero_of_neg (p : Polynomial R) {n : ℤ} (hn : n < 0)
   exact Finsupp.mapDomain_of_notMem_range _ _ fun ⟨k, hk⟩ => by
     simp only [Nat.castEmbedding_apply] at hk; omega
 
-/-- The coefficients of a product as a shifted convolution: `∑_{u ∈ S} f_{r-u} g_{u-t}` is the
-coefficient of `f g` at `r - t`, for every finite set `S` of integers outside which the terms
-vanish. -/
+/-- The coefficients of a product as a shifted convolution: $`\sum_{u \in S} f_{r-u} g_{u-t}` is the
+coefficient of {lean}`f * g` at $`r - t`, for every finite set {lean}`S` of integers outside which
+the terms vanish. -/
 theorem sum_coeff_sub_mul_coeff_sub (f g : R[T;T⁻¹]) (r t : ℤ) {S : Finset ℤ}
     (hS : ∀ u ∉ S, f.coeff (r - u) * g.coeff (u - t) = 0) :
     ∑ u ∈ S, f.coeff (r - u) * g.coeff (u - t) = (f * g).coeff (r - t) := by
@@ -133,8 +145,8 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- The coefficients of the product of a polynomial `p` with `X - y`, where the coefficients of `p`
-are extended by zero to negative exponents. -/
+/-- The coefficients of the product of a polynomial {lean}`p` with $`X - y`, where the coefficients
+of {lean}`p` are extended by zero to negative exponents. -/
 theorem coeff_toLaurent_X_sub_C_mul (y : R) (p : Polynomial R) (n : ℤ) :
     ((Polynomial.X - Polynomial.C y) * p).toLaurent.coeff n =
       p.toLaurent.coeff (n - 1) - y * p.toLaurent.coeff n := by
@@ -147,8 +159,9 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- A Laurent polynomial fixed by `invert` stays fixed by `invert` after multiplication by `T n`
-only when `n = 0` or it is zero: `invert (T n * f) = T (-n) * f`, so `T (n + n)` fixes `f`. -/
+/-- A Laurent polynomial fixed by {name}`invert` stays fixed by {name}`invert` after multiplication
+by $`T(n)` only when $`n = 0` or it is zero: {lean}`invert (T n * f) = T (-n) * f`, so $`T(n + n)`
+fixes {lean}`f`. -/
 theorem invert_T_mul_eq_self_iff {n : ℤ} {f : R[T;T⁻¹]} (hf : invert f = f) :
     invert (T n * f) = T n * f ↔ n = 0 ∨ f = 0 := by
   rw [map_mul, invert_T, hf]

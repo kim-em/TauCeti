@@ -8,43 +8,47 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.Defs
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial evaluation at integer casts and finite differences
 
 This file records general facts about evaluating univariate polynomials at integer casts over an
-arbitrary (possibly noncommutative) ring `R`:
+arbitrary (possibly noncommutative) ring $`R`:
 
-* Because integer casts are central, evaluating a composition `p.comp q` at `(d : R)` equals
-  `p.eval (q.eval (d : R))` (`Polynomial.eval_comp_intCast`).
-* Over any semiring `R`, the `k`-th coefficient of the forward shift `p.comp (X + 1)` expands as
-  `∑ i < m, p.coeff i * (i.choose k : R)` whenever `p.natDegree < m`
-  (`Polynomial.coeff_comp_X_add_one`).
-* Over any ring `R` with unique additive division (`HasUniqueDiv R`), two polynomials agreeing at
-  all integers from some bound `N` onward are equal (`Polynomial.eq_of_forall_ge_intCast_eval_eq`).
-  The proof takes repeated forward differences `D(X + 1) - D(X)`, whose top coefficient is
-  `(n + 1) • D.coeff (n + 1)`. Consequently, if moreover `R` has characteristic zero, an identity
-  between integer-valued polynomial functions of an integer holds as soon as it holds at the
-  natural numbers (`Polynomial.eq_of_eval_intCast_of_forall_natCast`).
+* Because integer casts are central, evaluating a composition $`p \circ q` at $`(d : R)` equals
+  $`p(q(d))` ({forward}`Polynomial.eval_comp_intCast`).
+* Over any semiring $`R`, the $`k`-th coefficient of the forward shift $`p \circ (X + 1)` expands as
+  $`\sum_{i < m} \operatorname{coeff}(p, i) \cdot \binom{i}{k}` whenever
+  $`\operatorname{natDegree}(p) < m` ({forward}`Polynomial.coeff_comp_X_add_one`).
+* Over any ring $`R` with unique additive division ({name}`HasUniqueDiv` $`R`), two polynomials
+  agreeing at all integers from some bound $`N` onward are equal
+  ({forward}`Polynomial.eq_of_forall_ge_intCast_eval_eq`). The proof takes repeated forward
+  differences $`D(X + 1) - D(X)`, whose top coefficient is
+  $`(n + 1) \cdot \operatorname{coeff}(D, n + 1)`. Consequently, if moreover $`R` has characteristic
+  zero, an identity between integer-valued polynomial functions of an integer holds as soon as it
+  holds at the natural numbers ({forward}`Polynomial.eq_of_eval_intCast_of_forall_natCast`).
 
 ## Main results
 
-* `Polynomial.eval_comp_intCast`: `(p.comp q).eval (d : R) = p.eval (q.eval (d : R))` over any
-  ring `R`.
-* `Polynomial.coeff_comp_X_add_one`: coefficient formula for `p.comp (X + 1)` over any semiring
-  `R`.
-* `Polynomial.eq_of_forall_ge_intCast_eval_eq`: polynomials over a `HasUniqueDiv` ring agreeing on
-  all sufficiently large integers are equal.
-* `Polynomial.eq_of_eval_intCast_of_forall_natCast`: integer-valued polynomial functions of an
-  integer agreeing at the natural numbers agree everywhere.
+* {forward}`Polynomial.eval_comp_intCast`: $`(p \circ q)(d) = p(q(d))` over
+  any ring $`R`.
+* {forward}`Polynomial.coeff_comp_X_add_one`: coefficient formula for $`p \circ (X + 1)` over any
+  semiring $`R`.
+* {forward}`Polynomial.eq_of_forall_ge_intCast_eval_eq`: polynomials over a {name}`HasUniqueDiv`
+  ring agreeing on all sufficiently large integers are equal.
+* {forward}`Polynomial.eq_of_eval_intCast_of_forall_natCast`: integer-valued polynomial functions of
+  an integer agreeing at the natural numbers agree everywhere.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- Evaluating `p.comp q` at an integer cast `(d : R)` equals `p.eval (q.eval (d : R))` over any
-ring `R` (not necessarily commutative), because integer casts are central. -/
+/-- Evaluating {lean}`p.comp q` at an integer cast $`(d : R)` equals {lean}`p.eval (q.eval (d : R))`
+over any ring {lean}`R` (not necessarily commutative), because integer casts are central. -/
 theorem eval_comp_intCast {R : Type*} [Ring R] (p q : R[X]) (d : ℤ) :
     (p.comp q).eval (d : R) = p.eval (q.eval (d : R)) := by
   have hmul (u v : R[X]) : (u * v).eval (d : R) = u.eval (d : R) * v.eval (d : R) :=
@@ -57,7 +61,7 @@ theorem eval_comp_intCast {R : Type*} [Ring R] (p q : R[X]) (d : ℤ) :
   | add p₁ p₂ h₁ h₂ => simp [add_comp, h₁, h₂]
   | monomial k r => rw [monomial_comp, eval_C_mul, hpow, eval_monomial]
 
-/-- Coefficient formula for `p.comp (X + 1)` over any semiring `R`. -/
+/-- Coefficient formula for {lean}`p.comp (X + 1)` over any semiring {lean}`R`. -/
 theorem coeff_comp_X_add_one {R : Type*} [Semiring R] (p : R[X]) (m k : ℕ)
     (hm : p.natDegree < m) :
     (p.comp (X + 1)).coeff k = ∑ i ∈ Finset.range m, p.coeff i * (i.choose k : R) := by
@@ -66,8 +70,8 @@ theorem coeff_comp_X_add_one {R : Type*} [Semiring R] (p : R[X]) (m k : ℕ)
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [monomial_comp, coeff_C_mul, coeff_X_add_one_pow]
 
-/-- Two polynomials over a ring with unique additive division (`HasUniqueDiv`) that agree on every
-integer greater than or equal to some bound `N` are equal. -/
+/-- Two polynomials over a ring with unique additive division ({name}`HasUniqueDiv`) that agree on
+every integer greater than or equal to some bound {lean}`N` are equal. -/
 theorem eq_of_forall_ge_intCast_eval_eq {R : Type*} [Ring R] [HasUniqueDiv R]
     {P Q : R[X]} {N : ℤ} (h : ∀ d : ℤ, N ≤ d → P.eval (d : R) = Q.eval (d : R)) : P = Q := by
   suffices hzero : ∀ (n : ℕ) (D : R[X]), D.natDegree ≤ n →
@@ -119,9 +123,9 @@ theorem eq_of_forall_ge_intCast_eval_eq {R : Type*} [Ring R] [HasUniqueDiv R]
       · exact hlead
       · exact coeff_eq_zero_of_natDegree_lt (by omega)) hD
 
-/-- Integer-valued functions `f` and `g` of an integer that are polynomial functions with
-coefficients in a characteristic-zero ring with unique additive division agree everywhere as soon
-as they agree at the natural numbers. -/
+/-- Integer-valued functions {lean}`f` and {lean}`g` of an integer that are polynomial functions
+with coefficients in a characteristic-zero ring with unique additive division agree everywhere as
+soon as they agree at the natural numbers. -/
 theorem eq_of_eval_intCast_of_forall_natCast {R : Type*} [Ring R] [HasUniqueDiv R] [CharZero R]
     {f g : ℤ → ℤ} {F G : R[X]} (hF : ∀ z : ℤ, F.eval (z : R) = f z)
     (hG : ∀ z : ℤ, G.eval (z : R) = g z) (h : ∀ a : ℕ, f a = g a) (x : ℤ) : f x = g x := by

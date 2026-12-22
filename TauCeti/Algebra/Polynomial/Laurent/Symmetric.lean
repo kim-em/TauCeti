@@ -9,31 +9,34 @@ public import Mathlib.RingTheory.Polynomial.Chebyshev
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.Algebra.Polynomial.Laurent.Coeff
 import TauCeti.Algebra.Polynomial.Laurent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric Laurent polynomials
 
-A Laurent polynomial fixed by inversion is a polynomial in `T + T⁻¹`, over any
+A Laurent polynomial fixed by inversion is a polynomial in $`T + T^{-1}`, over any
 commutative ring. The proof uses Mathlib's rescaled Chebyshev polynomials, which
-express `Tⁿ + T⁻ⁿ` without dividing by two. Consequently the result applies to
+express $`T^n + T^{-n}` without dividing by two. Consequently the result applies to
 integer coefficients and to rings of characteristic two.
 
-The shifted generator `T + T⁻¹ - 2` is convenient for converting a symmetric
+The shifted generator $`T + T^{-1} - 2` is convenient for converting a symmetric
 Alexander polynomial to the square of the Conway variable.
 
 The rescaled Chebyshev polynomials of the second kind give the companion identity
-`(T - T⁻¹) Sₙ(T + T⁻¹) = Tⁿ⁺¹ - T⁻ⁿ⁻¹` for the antisymmetric Laurent polynomials.
-An antisymmetric Laurent polynomial with vanishing constant term is the difference of its
-polynomial part and the inversion of that part
-(`LaurentPolynomial.toLaurent_trunc_sub_invert_of_invert_eq_neg`); this is the splitting used to
-construct elements fixed by a bar involution.
+$`(T - T^{-1}) S_n(T + T^{-1}) = T^{n+1} - T^{-n-1}` for the antisymmetric Laurent polynomials. An
+antisymmetric Laurent polynomial with vanishing constant term is the difference of its polynomial
+part and the inversion of that part
+({forward}`LaurentPolynomial.toLaurent_trunc_sub_invert_of_invert_eq_neg`); this is the splitting
+used to construct elements fixed by a bar involution.
 
-Over a ring of characteristic two, a Laurent polynomial fixed by inversion evaluates at `T = 1` to
-its constant term (`LaurentPolynomial.eval₂_one_eq_coeff_zero_of_invert_eq_self`).
+Over a ring of characteristic two, a Laurent polynomial fixed by inversion evaluates at $`T = 1` to
+its constant term ({forward}`LaurentPolynomial.eval₂_one_eq_coeff_zero_of_invert_eq_self`).
 
 Finally, a family of symmetric Laurent polynomials whose coefficients are read off a nested power
 series that is symmetric in its two variables consists of constants
-(`LaurentPolynomial.eq_C_coeff_zero_of_coeff_swap`).
+({forward}`LaurentPolynomial.eq_C_coeff_zero_of_coeff_swap`).
 -/
 
 public section
@@ -65,7 +68,7 @@ variable {R : Type*} [CommRing R]
     ring_nf
 
 /-- The rescaled Chebyshev polynomial of the second kind expresses a difference of opposite
-Laurent powers, once multiplied by `T - T⁻¹`. -/
+Laurent powers, once multiplied by $`T - T^{-1}`. -/
 @[simp] theorem T_sub_T_neg_mul_eval₂_S_add_T_neg (n : ℤ) :
     (LaurentPolynomial.T 1 - LaurentPolynomial.T (-1) : R[T;T⁻¹]) *
         Polynomial.eval₂ LaurentPolynomial.C (LaurentPolynomial.T 1 + LaurentPolynomial.T (-1))
@@ -124,8 +127,8 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- Substitution of `s⁻¹ - s` in `q(X²)` agrees with evaluating the Laurent
-polynomial `q(T + T⁻¹ - 2)` at `T = s²`, under any coefficient homomorphism. -/
+/-- Substitution of $`s^{-1} - s` in $`q(X^2)` agrees with evaluating the Laurent
+polynomial $`q(T + T^{-1} - 2)` at $`T = s^2`, under any coefficient homomorphism. -/
 theorem eval₂_comp_X_sq_eq_laurent_eval₂ {S : Type*} [CommRing S]
     (q : R[X]) (f : R →+* S) (s : Sˣ) :
     Polynomial.eval₂ f ((s⁻¹ : Sˣ).val - s.val) (q.comp (Polynomial.X ^ 2)) =
@@ -141,7 +144,7 @@ theorem eval₂_comp_X_sq_eq_laurent_eval₂ {S : Type*} [CommRing S]
     linear_combination -2 * s.inv_mul
 
 /-- The positive and reflected negative parts of an ordinary polynomial, with the
-constant counted once, are a polynomial in `T + T⁻¹`. -/
+constant counted once, are a polynomial in $`T + T^{-1}`. -/
 theorem exists_eval₂_add_T_neg (p : R[X]) :
     ∃ q : R[X], Polynomial.eval₂ LaurentPolynomial.C
       (T 1 + T (-1)) q =
@@ -168,7 +171,7 @@ namespace LaurentPolynomial
 variable {R : Type*} [CommRing R]
 
 /-- A Laurent polynomial is fixed by inversion exactly when it is an ordinary
-polynomial in `T + T⁻¹`. This holds without inverting two. -/
+polynomial in $`T + T^{-1}`. This holds without inverting two. -/
 theorem invert_eq_self_iff_exists_eval₂ (p : R[T;T⁻¹]) :
     invert p = p ↔ ∃ q : R[X], Polynomial.eval₂ C (T 1 + T (-1)) q = p := by
   constructor
@@ -183,7 +186,7 @@ theorem invert_eq_self_iff_exists_eval₂ (p : R[T;T⁻¹]) :
     | monomial n r => simp [Polynomial.eval₂_monomial, add_comm]
 
 /-- A Laurent polynomial is fixed by inversion exactly when it is an ordinary polynomial in the
-shifted generator `T + T⁻¹ - 2`, the square of the Conway variable after doubling exponents. -/
+shifted generator $`T + T^{-1} - 2`, the square of the Conway variable after doubling exponents. -/
 theorem invert_eq_self_iff_exists_eval₂_sub_two (p : R[T;T⁻¹]) :
     invert p = p ↔ ∃ q : R[X], Polynomial.eval₂ C (T 1 + T (-1) - 2) q = p := by
   rw [invert_eq_self_iff_exists_eval₂]
@@ -193,7 +196,7 @@ theorem invert_eq_self_iff_exists_eval₂_sub_two (p : R[T;T⁻¹]) :
   · rintro ⟨q, rfl⟩
     exact ⟨q.comp (Polynomial.X - 2), by simp [Polynomial.eval₂_comp]⟩
 
-/-- Over a ring of characteristic two, a Laurent polynomial fixed by inversion evaluates at `T = 1`
+/-- Over a ring of characteristic two, a Laurent polynomial fixed by inversion evaluates at $`T = 1`
 to its constant term: its other coefficients come in equal pairs. -/
 theorem eval₂_one_eq_coeff_zero_of_invert_eq_self {S : Type*} [CommRing S] [CharP S 2]
     (f : R →+* S) {p : R[T;T⁻¹]} (hp : invert p = p) : eval₂ f 1 p = f (p.coeff 0) := by
@@ -208,9 +211,10 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- If the Laurent polynomials `L N` are symmetric, and the coefficient of `uᵏ` in `L N` is the
-coefficient of `vᵏ⁺ᴺ` read off a series `G` that is symmetric in its two variables, then each
-`L N` is constant. This is the induction in the formal Liouville theorem for the Tate curve. -/
+/-- If the Laurent polynomials {lean}`L N` are symmetric, and the coefficient of $`u^k` in
+{lean}`L N` is the coefficient of $`v^{k+N}` read off a series {lean}`G` that is symmetric in its
+two variables, then each {lean}`L N` is constant. This is the induction in the formal Liouville
+theorem for the Tate curve. -/
 theorem eq_C_coeff_zero_of_coeff_swap {G : PowerSeries (PowerSeries R)} {L : ℕ → R[T;T⁻¹]}
     (hcoe : ∀ (N : ℕ) (k : ℤ),
       (L N).coeff k = if k + N < 0 then 0 else

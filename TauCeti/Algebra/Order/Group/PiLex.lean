@@ -17,11 +17,12 @@ set_option doc.verso true
 # Coordinate inclusions into a lexicographic product
 
 For a family $`\alpha i` of partially ordered types with a $`1`, indexed by a linear order, two
-elements `Pi.mulSingle i a` and `Pi.mulSingle i b` of the lexicographic product `Lex (∀ i, α i)`
-differ at the coordinate $`i` only, so they compare as $`a` and $`b` do. In particular, for a family
-of partially ordered monoids, the inclusion $`a \mapsto \operatorname{mulSingle}_i(a)` (see
-{name}`Pi.mulSingle`) of the $`i`-th factor into the lexicographic product is an injective ordered
-monoid homomorphism.
+elements $`\operatorname{Pi.mulSingle}(i, a)` and
+$`\operatorname{Pi.mulSingle}(i, b)` of the lexicographic product
+$`\operatorname{Lex}(\forall i, \alpha(i))` differ at the coordinate $`i` only, so they compare as
+$`a` and $`b` do. In particular, for a family of partially ordered monoids, the inclusion
+$`a \mapsto \operatorname{Pi.mulSingle}(i, a)` of the $`i`-th factor into the lexicographic
+product is an injective ordered monoid homomorphism.
 
 ## Main definitions
 
@@ -85,11 +86,11 @@ namespace Lex
 variable [∀ i, MulOneClass (α i)] [∀ i, PartialOrder (α i)]
 
 variable (α) in
-/-- The inclusion $`a \mapsto \operatorname{mulSingle}_i(a)` (see {name}`Pi.mulSingle`) of the
-{lean}`i`-th factor into the lexicographic product, as an ordered monoid homomorphism. -/
-@[to_additive /-- The inclusion $`a \mapsto \operatorname{single}_i(a)` (see {name}`Pi.single`) of
-the {lean}`i`-th factor into the lexicographic product, as an ordered additive monoid homomorphism.
--/]
+/-- The inclusion {lean}`fun a : α i ↦ Pi.mulSingle i a` of the {lean}`i`-th factor into the
+lexicographic product, as an ordered monoid homomorphism. -/
+@[to_additive /-- The inclusion the map sending $`a` to {name}`Pi.single` applied to $`i` and $`a`
+of the {lean}`i`-th factor into the lexicographic product, as an ordered additive monoid
+homomorphism. -/]
 def mulSingleOrderMonoidHom (i : ι) : α i →*o Lex (∀ i, α i) where
   toFun a := toLex (mulSingle i a)
   map_one' := by simp

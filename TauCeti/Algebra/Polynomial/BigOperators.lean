@@ -12,60 +12,65 @@ public import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums and products of polynomials
 
-If each factor `f i` of a finite product has degree at most `n i`, then the product has degree at
-most `∑ i, n i`, and its coefficient in that degree is the product of the coefficients of the
-factors in the degrees `n i`. Mathlib proves this for a uniform bound `n`
-(`Polynomial.coeff_prod_of_natDegree_le`) and for two factors
-(`Polynomial.coeff_mul_add_eq_of_natDegree_le`); here the bounds may vary with the factor. This is
-what is needed to read off the top coefficient of a determinant whose columns have different
+If each factor $`f(i)` of a finite product has degree at most $`n(i)`, then the product has degree
+at most $`\sum_i n(i)`, and its coefficient in that degree is the product of the coefficients of the
+factors in the degrees $`n(i)`. Mathlib proves this for a uniform bound $`n`
+({name}`Polynomial.coeff_prod_of_natDegree_le`) and for two factors
+({name}`Polynomial.coeff_mul_add_eq_of_natDegree_le`); here the bounds may vary with the factor.
+This is what is needed to read off the top coefficient of a determinant whose columns have different
 degree bounds.
 
-Without degree bounds, the coefficient of `Xⁿ` in a finite product is the sum, over the ways of
-writing `n` as a sum of degrees `l i` indexed by the factors (`Finset.finsuppAntidiag`), of the
-products of the coefficients `(f i).coeff (l i)` (`Polynomial.coeff_prod`), as for power series
-(`PowerSeries.coeff_prod`).
+Without degree bounds, the coefficient of $`X^n` in a finite product is the sum, over the ways of
+writing $`n` as a sum of degrees $`l(i)` indexed by the factors ({name}`Finset.finsuppAntidiag`), of
+the products of the coefficients $`\operatorname{coeff}(f(i), l(i))`
+({forward}`Polynomial.coeff_prod`), as for power series ({name}`PowerSeries.coeff_prod`).
 
 A product of monomials over a list is the monomial of the summed degrees and the ordered product
 of the coefficients.
 
-The coefficient of `Xⁿ` in a sum `∑ e ∈ u, X ^ e` of pairwise distinct monomials is `1` if
-`n ∈ u` and `0` otherwise (`Polynomial.coeff_sum_X_pow`).
+The coefficient of $`X^n` in a sum $`\sum_{e \in u} X^e` of pairwise distinct monomials is $`1` if
+$`n \in u` and $`0` otherwise ({forward}`Polynomial.coeff_sum_X_pow`).
 
-This file also groups products of linear factors according to their constant terms, records
-that a sum `∑ j ∈ range N, C (c j) * X ^ (N - j)` has no constant term, reindexes
-`∑ i ∈ Icc 1 n, C (c i) * X ^ (n - i)` by the exponent (`Polynomial.sum_Icc_C_mul_X_pow_sub`),
-shows that `∑ j ∈ range n, C (d j) * X ^ j` has degree below `n`
-(`Polynomial.degree_sum_C_mul_X_pow_lt`), so that `Xⁿ` minus it is monic of degree `n`
-(`Polynomial.monic_X_pow_sub_sum`, `Polynomial.natDegree_X_pow_sub_sum`), bounds by `n` the degree
-of the polynomial `∑_{i ≤ n} fᵢ Xⁱ` with coefficient vector `f : Fin (n + 1) → R`
-(`Polynomial.natDegree_sum_fin_monomial_le`), and computes the degree
-of geometric sums of mixed powers of equal-degree monic polynomials.
+This file also groups products of linear factors according to their constant terms, records that a
+sum $`\sum_{j \in \operatorname{range}(N)} C(c(j)) \cdot X^{N - j}` has no constant term, reindexes
+$`\sum_{i \in \operatorname{Icc}(1, n)} C(c(i)) \cdot X^{n - i}` by the exponent
+({forward}`Polynomial.sum_Icc_C_mul_X_pow_sub`), shows that
+$`\sum_{j \in \operatorname{range}(n)} C(d(j)) \cdot X^j` has degree below $`n`
+({forward}`Polynomial.degree_sum_C_mul_X_pow_lt`), so that $`X^n` minus it is monic of degree $`n`
+({forward}`Polynomial.monic_X_pow_sub_sum`, {forward}`Polynomial.natDegree_X_pow_sub_sum`), bounds
+by $`n` the degree of the polynomial $`\sum_{i \le n} f_i X^i` with coefficient vector
+$`f : \operatorname{Fin}(n + 1) \to R` ({forward}`Polynomial.natDegree_sum_fin_monomial_le`), and
+computes the degree of geometric sums of mixed powers of equal-degree monic polynomials.
 
 The product of a list of monic polynomials is monic, of degree the sum of the degrees
-(`Polynomial.monic_prod_map`, `Polynomial.natDegree_prod_map`).
+({forward}`Polynomial.monic_prod_map`, {forward}`Polynomial.natDegree_prod_map`).
 
-A finite product of powers `(X - a i) ^ m i` of linear factors is monic of degree `∑ i, m i`, and
-a power of a linear factor splits off a product of linear factors over a multiset in which its
-root occurs often enough, and `∏_{a ∈ D} (X - a)` evaluates to `∏_{a ∈ D} (z - a)`. Moving the
-points of `D` by `-a` or multiplying them by `u` translates or scales this product
-(`Polynomial.multiset_prod_X_sub_C_map_sub`, `Polynomial.multiset_prod_X_sub_C_map_mul_comp`).
-Without zero divisors, a nonzero constant multiple of `∏_{i ∈ s} (X - r i)` has exactly the
-roots `r i` with `i ∈ s` (`TauCeti.isRoot_C_mul_prod_X_sub_C_iff`).
+A finite product of powers $`(X - a i)^m i` of linear factors is monic of degree $`\sum_i m(i)`, and
+a power of a linear factor splits off a product of linear factors over a multiset in which its root
+occurs often enough, and $`\prod_{a \in D} (X - a)` evaluates to $`\prod_{a \in D} (z - a)`. Moving
+the points of $`D` by $`-a` or multiplying them by $`u` translates or scales this product
+({forward}`Polynomial.multiset_prod_X_sub_C_map_sub`,
+{forward}`Polynomial.multiset_prod_X_sub_C_map_mul_comp`). Without zero divisors, a nonzero constant
+multiple of $`\prod_{i \in s} (X - r i)` has exactly the roots $`r(i)` with $`i \in s`
+({forward}`TauCeti.isRoot_C_mul_prod_X_sub_C_iff`).
 
 It also records that the image of a finite product of polynomials under a ring homomorphism into a
 ring without zero divisors has degree the sum of the factors' degrees when each factor's image is
 nonzero.
 
-Finally, `Polynomial.exists_eval_div_eq_sum_mul_div` clears common denominators in finite linear
-combinations of rational functions `p i / q i`, and
-`TauCeti.sum_range_monomial_add_monomial_eq_of_eq_add` turns coefficient relations
-`cᵢ = bᵢ + qᵢ + qᵢ₋₁` into the polynomial identity
-`∑ᵢ₌₀ⁿ cᵢ Xⁱ + qₙ Xⁿ⁺¹ = ∑ᵢ₌₀ⁿ bᵢ Xⁱ + (1 + X) ∑ᵢ₌₀ⁿ qᵢ Xⁱ`, the shape of the Morse polynomial
-identity.
+Finally, {forward}`Polynomial.exists_eval_div_eq_sum_mul_div` clears common denominators in finite
+linear combinations of rational functions $`p(i) / q(i)`, and
+{forward}`TauCeti.sum_range_monomial_add_monomial_eq_of_eq_add` turns coefficient relations
+$`c_i = b_i + q_i + q_{i-1}` into the polynomial identity
+$`\sum_{i=0}^{n} c_i X^i + q_n X^{n+1} = \sum_{i=0}^{n} b_i X^i + (1 + X) \sum_{i=0}^{n} q_i X^i`,
+the shape of the Morse polynomial identity.
 -/
 
 public section
@@ -78,7 +83,7 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- The polynomial `∑ j ∈ range N, C (c j) * X ^ (N - j)` has no constant term. -/
+/-- The polynomial {lean}`∑ j ∈ range N, C (c j) * X ^ (N - j)` has no constant term. -/
 theorem coeff_zero_sum_C_mul_X_pow_sub (c : ℕ → R) (N : ℕ) :
     (∑ j ∈ range N, C (c j) * X ^ (N - j)).coeff 0 = 0 := by
   rw [finsetSum_coeff]
@@ -95,19 +100,19 @@ theorem list_prod_map_monomial {α : Type*} (l : List α) (e : α → ℕ) (a : 
   | nil => simp
   | cons i l ih => simp [ih, monomial_mul_monomial]
 
-/-- The polynomial `∑_{i ≤ n} fᵢ Xⁱ` with coefficient vector `f : Fin (n + 1) → R` has degree at
-most `n`. -/
+/-- The polynomial $`\sum_{i \le n} f_i X^i` with coefficient vector {lean}`f : Fin (n + 1) → R` has
+degree at most {lean}`n`. -/
 theorem natDegree_sum_fin_monomial_le {n : ℕ} (f : Fin (n + 1) → R) :
     (∑ i : Fin (n + 1), monomial i (f i)).natDegree ≤ n :=
   natDegree_sum_le_of_forall_le _ _ fun i _ =>
     (natDegree_monomial_le _).trans (Nat.lt_succ_iff.mp i.isLt)
 
-/-- The polynomial `d₀ + d₁X + ⋯ + dₙ₋₁Xⁿ⁻¹` has degree less than `n`. -/
+/-- The polynomial $`d_0 + d_1X + \cdots + d_{n-1}X^{n-1}` has degree less than {lean}`n`. -/
 theorem degree_sum_C_mul_X_pow_lt (d : ℕ → R) (n : ℕ) :
     (∑ j ∈ range n, C (d j) * X ^ j).degree < (n : WithBot ℕ) := by
   simp_rw [← Fin.sum_univ_eq_sum_range (fun j ↦ C (d j) * X ^ j), degree_sum_fin_lt]
 
-/-- Reindexing `c₁Xⁿ⁻¹ + c₂Xⁿ⁻² + ⋯ + cₙ` by the exponent. -/
+/-- Reindexing $`c_1X^{n-1} + c_2X^{n-2} + \cdots + c_n` by the exponent. -/
 theorem sum_Icc_C_mul_X_pow_sub (c : ℕ → R) (n : ℕ) :
     ∑ i ∈ Icc 1 n, C (c i) * X ^ (n - i) = ∑ j ∈ range n, C (c (n - j)) * X ^ j := by
   refine sum_nbij' (n - ·) (n - ·) (fun i hi ↦ ?_) (fun j hj ↦ ?_) (fun i hi ↦ ?_)
@@ -119,7 +124,7 @@ theorem sum_Icc_C_mul_X_pow_sub (c : ℕ → R) (n : ℕ) :
   · omega
   · rw [Nat.sub_sub_self hi.2]
 
-/-- The coefficient of `X ^ n` in `∑ e ∈ u, X ^ e` is `1` if `n ∈ u` and `0` otherwise. -/
+/-- The coefficient of $`X^n` in $`\sum_{e \in u} X^e` is $`1` if $`n \in u` and $`0` otherwise. -/
 theorem coeff_sum_X_pow (u : Finset ℕ) (n : ℕ) :
     (∑ e ∈ u, (X : R[X]) ^ e).coeff n = if n ∈ u then 1 else 0 := by
   simp only [finsetSum_coeff, coeff_X_pow, sum_ite_eq]
@@ -143,21 +148,21 @@ section ProdXSubCPow
 
 variable {ι R : Type*} [CommRing R]
 
-/-- A finite product of powers `(X - a i) ^ m i` of linear factors is monic. -/
+/-- A finite product of powers $`(X - a i)^m i` of linear factors is monic. -/
 theorem monic_prod_X_sub_C_pow (s : Finset ι) (a : ι → R) (m : ι → ℕ) :
     (∏ i ∈ s, (X - C (a i)) ^ m i).Monic :=
   monic_prod_of_monic _ _ fun i _ ↦ (monic_X_sub_C (a i)).pow (m i)
 
-/-- A finite product of powers `(X - a i) ^ m i` of linear factors has degree `∑ i, m i`. -/
+/-- A finite product of powers $`(X - a i)^m i` of linear factors has degree $`\sum_i m(i)`. -/
 @[simp]
 theorem natDegree_prod_X_sub_C_pow [Nontrivial R] (s : Finset ι) (a : ι → R) (m : ι → ℕ) :
     (∏ i ∈ s, (X - C (a i)) ^ m i).natDegree = ∑ i ∈ s, m i := by
   rw [natDegree_prod_of_monic _ _ fun i _ ↦ (monic_X_sub_C (a i)).pow (m i)]
   simp [(monic_X_sub_C _).natDegree_pow]
 
-/-- If `a` occurs at least `n` times in the multiset `D`, then `n` copies of the linear factor
-`X - a` split off the product `∏_{b ∈ D} (X - b)`, leaving the product over `D` with `n` copies
-of `a` removed. -/
+/-- If {lean}`a` occurs at least {lean}`n` times in the multiset {lean}`D`, then {lean}`n` copies of
+the linear factor $`X - a` split off the product $`\prod_{b \in D} (X - b)`, leaving the product
+over {lean}`D` with {lean}`n` copies of {lean}`a` removed. -/
 theorem multiset_prod_X_sub_C_eq_pow_mul [DecidableEq R] {D : Multiset R} {a : R} {n : ℕ}
     (hn : n ≤ D.count a) :
     (D.map fun b ↦ X - C b).prod =
@@ -165,14 +170,14 @@ theorem multiset_prod_X_sub_C_eq_pow_mul [DecidableEq R] {D : Multiset R} {a : R
   conv_lhs => rw [← add_tsub_cancel_of_le (Multiset.le_count_iff_replicate_le.1 hn)]
   rw [Multiset.map_add, Multiset.prod_add, Multiset.map_replicate, Multiset.prod_replicate]
 
-/-- The product `∏_{a ∈ D} (X - a)` evaluates at `z` to `∏_{a ∈ D} (z - a)`. -/
+/-- The product $`\prod_{a \in D} (X - a)` evaluates at {lean}`z` to $`\prod_{a \in D} (z - a)`. -/
 @[simp]
 theorem eval_multiset_prod_X_sub_C (D : Multiset R) (z : R) :
     (D.map fun a ↦ X - C a).prod.eval z = (D.map fun a ↦ z - a).prod := by
   simp [eval_multiset_prod, Multiset.map_map]
 
-/-- Moving the points of `s` by `-a` translates the product `∏_{b ∈ s} (X - b)`: the product over
-the moved points is the Taylor shift `P(X + a)` of the original product `P`. -/
+/-- Moving the points of {lean}`s` by $`-a` translates the product $`\prod_{b \in s} (X - b)`: the
+product over the moved points is the Taylor shift $`P(X + a)` of the original product $`P`. -/
 theorem multiset_prod_X_sub_C_map_sub (s : Multiset R) (a : R) :
     ((s.map (· - a)).map fun b ↦ X - C b).prod = taylor a (s.map fun b ↦ X - C b).prod := by
   rw [taylor_apply, multiset_prod_comp, Multiset.map_map, Multiset.map_map]
@@ -180,8 +185,9 @@ theorem multiset_prod_X_sub_C_map_sub (s : Multiset R) (a : R) :
   simp only [Function.comp_apply, sub_comp, X_comp, C_comp, C_sub]
   ring
 
-/-- Multiplying the points of `s` by `u` scales the product `P = ∏_{b ∈ s} (X - b)`: the product
-`P_u` over the moved points satisfies `P_u(u X) = uᵐ P(X)`, where `m` is the cardinality of `s`. -/
+/-- Multiplying the points of {lean}`s` by {lean}`u` scales the product
+$`P = \prod_{b \in s} (X - b)`: the product $`P_u` over the moved points satisfies
+$`P_u(u X) = u^m P(X)`, where $`m` is the cardinality of {lean}`s`. -/
 theorem multiset_prod_X_sub_C_map_mul_comp (s : Multiset R) (u : R) :
     ((s.map (u * ·)).map fun b ↦ X - C b).prod.comp (C u * X) =
       C (u ^ Multiset.card s) * (s.map fun b ↦ X - C b).prod := by
@@ -198,12 +204,12 @@ section XPowSubSum
 
 variable {R : Type*} [Ring R]
 
-/-- The polynomial `Xⁿ - d₀ - d₁X - ⋯ - dₙ₋₁Xⁿ⁻¹` is monic. -/
+/-- The polynomial $`X^n - d_0 - d_1X - \cdots - d_{n-1}X^{n-1}` is monic. -/
 theorem monic_X_pow_sub_sum (d : ℕ → R) (n : ℕ) :
     (X ^ n - ∑ j ∈ range n, C (d j) * X ^ j).Monic :=
   monic_X_pow_sub (degree_sum_C_mul_X_pow_lt d n)
 
-/-- The polynomial `Xⁿ - d₀ - d₁X - ⋯ - dₙ₋₁Xⁿ⁻¹` has degree `n`. -/
+/-- The polynomial $`X^n - d_0 - d_1X - \cdots - d_{n-1}X^{n-1}` has degree {lean}`n`. -/
 theorem natDegree_X_pow_sub_sum [Nontrivial R] (d : ℕ → R) (n : ℕ) :
     (X ^ n - ∑ j ∈ range n, C (d j) * X ^ j).natDegree = n := by
   refine natDegree_eq_of_degree_eq_some ?_
@@ -217,7 +223,8 @@ section MonicListProd
 
 variable {ι R : Type*} [Semiring R] {F : ι → R[X]} {d : ι → ℕ}
 
-/-- The product of the image of a list under `F` is monic when every `F b`, `b ∈ L`, is. -/
+/-- The product of the image of a list under {lean}`F` is monic when every $`F(b)`, $`b \in L`, is.
+-/
 theorem monic_prod_map {L : List ι} (hF : ∀ b ∈ L, (F b).Monic) : (L.map F).prod.Monic := by
   induction L with
   | nil => simp
@@ -225,8 +232,8 @@ theorem monic_prod_map {L : List ι} (hF : ∀ b ∈ L, (F b).Monic) : (L.map F)
     rw [List.map_cons, List.prod_cons]
     exact (hF b (by simp)).mul (ih fun c hc ↦ hF c (by simp [hc]))
 
-/-- The product of the image of a list under `F` has degree the sum of the degrees `d b` when every
-`F b`, `b ∈ L`, is monic of degree `d b`. -/
+/-- The product of the image of a list under {lean}`F` has degree the sum of the degrees $`d(b)`
+when every $`F(b)`, $`b \in L`, is monic of degree $`d(b)`. -/
 theorem natDegree_prod_map {L : List ι} (hF : ∀ b ∈ L, (F b).Monic)
     (hd : ∀ b ∈ L, (F b).natDegree = d b) : (L.map F).prod.natDegree = (L.map d).sum := by
   induction L with
@@ -241,8 +248,8 @@ end MonicListProd
 
 variable {ι R : Type*} [CommSemiring R]
 
-/-- If each factor `f i` has degree at most `n i`, the coefficient of the product in degree
-`∑ i ∈ s, n i` is the product of the coefficients of the factors in the degrees `n i`. -/
+/-- If each factor $`f(i)` has degree at most $`n(i)`, the coefficient of the product in degree
+{lean}`∑ i ∈ s, n i` is the product of the coefficients of the factors in the degrees $`n(i)`. -/
 theorem coeff_prod_sum_eq_of_natDegree_le (s : Finset ι) (f : ι → R[X]) (n : ι → ℕ)
     (h : ∀ i ∈ s, (f i).natDegree ≤ n i) :
     (∏ i ∈ s, f i).coeff (∑ i ∈ s, n i) = ∏ i ∈ s, (f i).coeff (n i) := by
@@ -255,9 +262,9 @@ theorem coeff_prod_sum_eq_of_natDegree_le (s : Finset ι) (f : ι → R[X]) (n :
       coeff_mul_add_eq_of_natDegree_le (h a (mem_insert_self a s))
         ((natDegree_prod_le (s := s) (f := f)).trans (sum_le_sum hs)), ih hs]
 
-/-- The coefficient of `Xⁿ` in a finite product of polynomials is the sum, over the ways of
-writing `n` as a sum of degrees `l i` indexed by the factors, of the products of the coefficients
-`(f i).coeff (l i)`. -/
+/-- The coefficient of $`X^n` in a finite product of polynomials is the sum, over the ways of
+writing {lean}`n` as a sum of degrees $`l(i)` indexed by the factors, of the products of the
+coefficients $`\operatorname{coeff}(f(i), l(i))`. -/
 theorem coeff_prod [DecidableEq ι] (f : ι → R[X]) (n : ℕ) (s : Finset ι) :
     (∏ i ∈ s, f i).coeff n = ∑ l ∈ s.finsuppAntidiag n, ∏ i ∈ s, (f i).coeff (l i) := by
   -- Read the product as a power series, where `PowerSeries.coeff_prod` computes the coefficient.
@@ -268,14 +275,14 @@ section ProductGrouping
 
 variable [DecidableEq R] (s : Finset ι)
 
-/-- The product of the linear factors over `s` whose constant term equals `a` is the
-corresponding power of `X + C a`. -/
+/-- The product of the linear factors over {lean}`s` whose constant term equals {lean}`a` is the
+corresponding power of {lean}`X + C a`. -/
 theorem pow_card_filter_eq_prod_X_add_C (f : ι → R) (a : R) :
     (X + C a) ^ #{i ∈ s | f i = a} = ∏ i ∈ s with f i = a, (X + C (f i)) :=
   (prod_eq_pow_card fun i hi ↦ by rw [(mem_filter.1 hi).2]).symm
 
-/-- Group a product of linear factors over `s` according to whether their constant term equals
-`a`. -/
+/-- Group a product of linear factors over {lean}`s` according to whether their constant term equals
+{lean}`a`. -/
 theorem prod_X_add_C_eq_pow_card_filter_mul_prod_filter_ne (f : ι → R) (a : R) :
     ∏ i ∈ s, (X + C (f i)) =
       (X + C a) ^ #{i ∈ s | f i = a} * ∏ i ∈ s with f i ≠ a, (X + C (f i)) := by
@@ -312,11 +319,12 @@ theorem natDegree_geom_sum₂ {S : Type*} [Semiring S] [CharZero S]
     rw [hc]
     exact_mod_cast hn.ne'
 
-/-- **Common denominator for a finite linear combination of polynomial fractions.** Given finite
-families `a : ι → K` and `p q : ι → K[X]` over a semifield `K` with `q i ≠ 0` on `s : Finset ι`,
-there exist `P Q : K[X]` with `Q ≠ 0`, every root of `Q` a root of some `q i` (`i ∈ s`), and
-`P.eval z / Q.eval z = ∑ i ∈ s, a i * ((p i).eval z / (q i).eval z)` at every `z` where no
-`q i` (`i ∈ s`) vanishes. -/
+/-- *Common denominator for a finite linear combination of polynomial fractions.* Given finite
+families $`a : \iota \to K` and $`p q : \iota \to K[X]` over a semifield {lean}`K` with $`q i \ne 0`
+on {lean}`s : Finset ι`, there exist $`P, Q : K[X]` with $`Q \ne 0`, every root of $`Q` a root of
+some $`q(i)` ($`i \in s`), and
+$`\operatorname{eval}(z, P) / \operatorname{eval}(z, Q) = \sum_{i \in s} a(i) \cdot (\operatorname{eval}(z, p(i)) / \operatorname{eval}(z, q(i)))`
+at every $`z` where no $`q(i)` ($`i \in s`) vanishes. -/
 theorem exists_eval_div_eq_sum_mul_div {ι K : Type*} [Semifield K] (s : Finset ι)
     (a : ι → K) (p q : ι → K[X]) (hq : ∀ i ∈ s, q i ≠ 0) :
     ∃ P Q : K[X], Q ≠ 0 ∧ (∀ z, Q.eval z = 0 → ∃ i ∈ s, (q i).eval z = 0) ∧
@@ -341,7 +349,7 @@ namespace TauCeti
 open Polynomial
 
 /-- A nonzero constant multiple of a product of linear factors over a ring without zero divisors
-vanishes exactly at the `r i` with `i ∈ s`. -/
+vanishes exactly at the $`r(i)` with $`i \in s`. -/
 @[simp↓]
 theorem isRoot_C_mul_prod_X_sub_C_iff {R ι : Type*} [CommRing R] [NoZeroDivisors R] {l : R}
     (hl : l ≠ 0) (s : Finset ι) (r : ι → R) (z : R) :
@@ -351,9 +359,10 @@ theorem isRoot_C_mul_prod_X_sub_C_iff {R ι : Type*} [CommRing R] [NoZeroDivisor
   rw [root_mul, iff_false_intro (not_isRoot_C _ z hl), false_or, isRoot_prod]
   simp only [root_X_sub_C]
 
-/-- **The polynomial form of `cᵢ = bᵢ + qᵢ + qᵢ₋₁`.**  If `c₀ = b₀ + q₀` and
-`cᵢ₊₁ = bᵢ₊₁ + qᵢ₊₁ + qᵢ` for `i < n`, then
-`∑ᵢ₌₀ⁿ cᵢ Xⁱ + qₙ Xⁿ⁺¹ = ∑ᵢ₌₀ⁿ bᵢ Xⁱ + (1 + X) ∑ᵢ₌₀ⁿ qᵢ Xⁱ`. -/
+/-- *The polynomial form of $`c_i = b_i + q_i + q_{i-1}`.* If $`c_0 = b_0 + q_0` and
+$`c_{i+1} = b_{i+1} + q_{i+1} + q_i` for $`i < n`, then
+$`\sum_{i=0}^{n} c_i X^i + q_n X^{n+1} = \sum_{i=0}^{n} b_i X^i + (1 + X) \sum_{i=0}^{n} q_i X^i`.
+-/
 theorem sum_range_monomial_add_monomial_eq_of_eq_add {R : Type*} [Semiring R]
     {b c q : ℕ → R} {n : ℕ} (h₀ : c 0 = b 0 + q 0)
     (hsucc : ∀ i < n, c (i + 1) = b (i + 1) + q (i + 1) + q i) :

@@ -9,42 +9,51 @@ public import TauCeti.Algebra.Polynomial.Belyi
 public import TauCeti.Algebra.Polynomial.Lenstra.Basic
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 import TauCeti.Algebra.Polynomial.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lenstra's Belyi polynomials and faithfulness of the Galois action
 
-Let `K` be a field of characteristic zero and `α ∈ K` algebraic over `ℚ`. Lenstra's polynomial
-`p_α = TauCeti.lenstraPolynomial α` has critical points `0`, `1` and `α`, whose critical values
-are algebraic over `ℚ`. Polynomial Belyification of algebraic numbers gives a nonconstant
-`q ∈ ℚ[X]` carrying these values into `{0, 1}` with all its own critical values in `{0, 1}`, so
-`P_α = q ∘ p_α` is a Belyi polynomial: all its critical values, in every field extension of `K`,
-lie in `{0, 1}`.
+Let $`K` be a field of characteristic zero and $`\alpha \in K` algebraic over $`\mathbb{Q}`.
+Lenstra's polynomial $`p_{\alpha} =` {forward}`TauCeti.lenstraPolynomial` $`\alpha` has critical
+points $`0`, $`1` and $`\alpha`, whose critical values are algebraic over $`\mathbb{Q}`. Polynomial
+Belyification of algebraic numbers gives a nonconstant $`q \in \mathbb{Q}[X]` carrying these values
+into $`\{0, 1\}` with all its own critical values in $`\{0, 1\}`, so
+$`P_{\alpha} = q \circ p_{\alpha}` is a Belyi polynomial: all its critical values, in every field
+extension of $`K`, lie in $`\{0, 1\}`.
 
-Since `q` has rational coefficients, applying a field homomorphism `σ` to the coefficients of
-`P_α` gives `q ∘ p_{σ(α)}`. Conversely, `P_α` remembers `α` up to affine changes of variable: if
-`f ∘ p_α ∘ (a X + b) = g ∘ p_β` with `f` nonconstant and `α, β ∉ {0, 1}`, the decomposition lemma
-`Polynomial.eq_C_mul_add_C_of_comp_eq_comp` makes `p_α ∘ (a X + b)` an affine function of `p_β`,
-and the distinct multiplicities of the critical points of Lenstra's polynomial force `a = 1`,
-`b = 0` and `α = β`.
+Since $`q` has rational coefficients, applying a field homomorphism $`\sigma` to the coefficients of
+$`P_{\alpha}` gives $`q \circ p_{\sigma(\alpha)}`. Conversely, $`P_{\alpha}` remembers $`\alpha` up
+to affine changes of variable: if $`f \circ p_{\alpha} \circ (a X + b) = g \circ p_{\beta}` with
+$`f` nonconstant and $`\alpha, \beta \notin \{0, 1\}`, the decomposition lemma
+{name}`Polynomial.eq_C_mul_add_C_of_comp_eq_comp` makes $`p_{\alpha} \circ (a X + b)` an affine
+function of $`p_{\beta}`, and the distinct multiplicities of the critical points of Lenstra's
+polynomial force $`a = 1`, $`b = 0` and $`\alpha = \beta`.
 
-Together: for every field endomorphism `σ ≠ id` of a field `K` algebraic over `ℚ`, such as
-`AlgebraicClosure ℚ`, there is a Belyi polynomial `P` over `K` such that no affine change of
-variable carries `P` to its conjugate `P^σ`. Polynomial Belyi maps related by an affine change
-of variable are exactly the isomorphic ones, so this is the polynomial form of the faithfulness
-of the action of the absolute Galois group of `ℚ` on Belyi maps, and hence on dessins d'enfants
-(trees, here).
+Together: for every field endomorphism $`\sigma \ne id` of a field $`K` algebraic over
+$`\mathbb{Q}`, such as {lean}`AlgebraicClosure ℚ`, there is a Belyi polynomial $`P` over $`K` such
+that no affine change of variable carries $`P` to its conjugate $`P^{\sigma}`. Polynomial Belyi maps
+related by an affine change of variable are exactly the isomorphic ones, so this is the polynomial
+form of the faithfulness of the action of the absolute Galois group of $`\mathbb{Q}` on Belyi maps,
+and hence on dessins d'enfants (trees, here).
 
 ## Main results
 
-* `TauCeti.exists_criticalValues_comp_lenstraPolynomial_subset`: for `α` integral over `ℚ`,
-  some `q ∘ p_α` with `q ∈ ℚ[X]` nonconstant has all its critical values in `{0, 1}`.
-* `Polynomial.map_comp_lenstraPolynomial`: `(q ∘ p_α)^σ = q ∘ p_{σ(α)}` for `q ∈ ℚ[X]`.
-* `TauCeti.eq_of_comp_lenstraPolynomial_comp_eq`: `f ∘ p_α ∘ (a X + b) = g ∘ p_β` forces `a = 1`,
-  `b = 0` and `α = β`.
-* `TauCeti.comp_lenstraPolynomial_comp_ne_map`: if `σ(α) ≠ α`, then no affine change of variable
-  carries `q ∘ p_α` to its conjugate under `σ`.
-* `TauCeti.exists_polynomial_criticalValues_subset_comp_ne_map`: a field endomorphism `σ ≠ id` of
-  a field algebraic over `ℚ` moves some Belyi polynomial off its affine equivalence class.
+* {forward}`TauCeti.exists_criticalValues_comp_lenstraPolynomial_subset`: for $`\alpha` integral
+  over $`\mathbb{Q}`, some $`q \circ p_{\alpha}` with $`q \in \mathbb{Q}[X]` nonconstant has all its
+  critical values in $`\{0, 1\}`.
+* {forward}`Polynomial.map_comp_lenstraPolynomial`:
+  $`(q \circ p_{\alpha})^{\sigma} = q \circ p_{\sigma(\alpha)}` for $`q \in \mathbb{Q}[X]`.
+* {forward}`TauCeti.eq_of_comp_lenstraPolynomial_comp_eq`:
+  $`f \circ p_{\alpha} \circ (a X + b) = g \circ p_{\beta}` forces $`a = 1`, $`b = 0` and
+  $`\alpha = \beta`.
+* {forward}`TauCeti.comp_lenstraPolynomial_comp_ne_map`: if $`\sigma(\alpha) \ne \alpha`, then no
+  affine change of variable carries $`q \circ p_{\alpha}` to its conjugate under $`\sigma`.
+* {forward}`TauCeti.exists_polynomial_criticalValues_subset_comp_ne_map`: a field endomorphism
+  $`\sigma \ne id` of a field algebraic over $`\mathbb{Q}` moves some Belyi polynomial off its
+  affine equivalence class.
 
 ## References
 
@@ -63,9 +72,10 @@ universe v
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- **Lenstra's Belyi polynomial.** For `α` integral over `ℚ` there is a nonconstant `q ∈ ℚ[X]`
-such that `q ∘ p_α`, with `p_α = lenstraPolynomial α`, has all its critical values in `{0, 1}`,
-in every field extension of `K`. -/
+/-- *Lenstra's Belyi polynomial.* For {lean}`α` integral over $`\mathbb{Q}` there is a nonconstant
+$`q \in \mathbb{Q}[X]` such that $`q \circ p_{\alpha}`, with
+$`p_{\alpha} = \operatorname{lenstraPolynomial}(\alpha)`, has all its critical values in
+$`\{0, 1\}`, in every field extension of {lean}`K`. -/
 theorem exists_criticalValues_comp_lenstraPolynomial_subset {α : K} (hα : IsIntegral ℚ α) :
     ∃ q : ℚ[X], 0 < q.natDegree ∧ ∀ (L : Type v) [Field L] [Algebra K L],
       ((q.map (algebraMap ℚ K)).comp (lenstraPolynomial α)).criticalValues L ⊆ {0, 1} := by
@@ -106,17 +116,18 @@ theorem exists_criticalValues_comp_lenstraPolynomial_subset {α : K} (hα : IsIn
 
 variable {K' : Type*} [Field K'] [CharZero K']
 
-/-- Applying a field homomorphism `σ` to the coefficients of `q ∘ p_α`, for `q` with rational
-coefficients, gives `q ∘ p_{σ(α)}`. -/
+/-- Applying a field homomorphism {lean}`σ` to the coefficients of $`q \circ p_{\alpha}`, for
+{lean}`q` with rational coefficients, gives $`q \circ p_{\sigma(\alpha)}`. -/
 theorem _root_.Polynomial.map_comp_lenstraPolynomial (q : ℚ[X]) (σ : K →+* K') (α : K) :
     ((q.map (algebraMap ℚ K)).comp (lenstraPolynomial α)).map σ =
       (q.map (algebraMap ℚ K')).comp (lenstraPolynomial (σ α)) := by
   rw [map_comp, Polynomial.map_map, Subsingleton.elim (σ.comp (algebraMap ℚ K)),
     RingHom.map_lenstraPolynomial]
 
-/-- **Rigidity of composites with Lenstra's polynomial.** If `f ∘ p_α ∘ (a X + b) = g ∘ p_β`
-with `f` nonconstant, `a ≠ 0` and `α, β ∉ {0, 1}`, then the affine change of variable is the
-identity and `α = β`. -/
+/-- *Rigidity of composites with Lenstra's polynomial.* If
+$`f \circ p_{\alpha} \circ (a X + b) = g \circ p_{\beta}` with {lean}`f` nonconstant, $`a \ne 0` and
+$`\alpha, \beta \notin \{0, 1\}`, then the affine change of variable is the identity and
+$`\alpha = \beta`. -/
 theorem eq_of_comp_lenstraPolynomial_comp_eq {f g : K[X]} {α β a b : K} (hf : 0 < f.natDegree)
     (hα0 : α ≠ 0) (hα1 : α ≠ 1) (hβ0 : β ≠ 0) (hβ1 : β ≠ 1) (ha : a ≠ 0)
     (h : (f.comp (lenstraPolynomial α)).comp (C a * X + C b) = g.comp (lenstraPolynomial β)) :
@@ -139,8 +150,9 @@ theorem eq_of_comp_lenstraPolynomial_comp_eq {f g : K[X]} {α β a b : K} (hf : 
     (lenstraPolynomial_comp_affine_eq_iff hα0 hα1 hβ0 hβ1 (inv_ne_zero hc)).mp hpβ
   exact ⟨ha1, hb, hαβ⟩
 
-/-- If a field endomorphism `σ` moves `α`, then no affine change of variable carries `q ∘ p_α`,
-for a nonconstant `q` with rational coefficients, to its conjugate under `σ`. -/
+/-- If a field endomorphism {lean}`σ` moves {lean}`α`, then no affine change of variable carries
+$`q \circ p_{\alpha}`, for a nonconstant {lean}`q` with rational coefficients, to its conjugate
+under {lean}`σ`. -/
 theorem comp_lenstraPolynomial_comp_ne_map {q : ℚ[X]} (hq : 0 < q.natDegree) {σ : K →+* K}
     {α : K} (hα : σ α ≠ α) {a : K} (ha : a ≠ 0) (b : K) :
     ((q.map (algebraMap ℚ K)).comp (lenstraPolynomial α)).comp (C a * X + C b) ≠
@@ -153,10 +165,11 @@ theorem comp_lenstraPolynomial_comp_ne_map {q : ℚ[X]} (hq : 0 < q.natDegree) {
   exact hα (eq_of_comp_lenstraPolynomial_comp_eq (by rwa [natDegree_map]) h0 h1
     ((map_ne_zero σ).mpr h0) (fun h' ↦ h1 (σ.injective (h'.trans (map_one σ).symm))) ha h).2.2.symm
 
-/-- **Faithfulness of the Galois action on Belyi polynomials.** Let `K` be a field algebraic over
-`ℚ`, such as `AlgebraicClosure ℚ`. For every field endomorphism `σ ≠ id` of `K` there is a
-nonconstant polynomial `P` over `K` with all its critical values in `{0, 1}`, in every field
-extension of `K`, such that no affine change of variable carries `P` to its conjugate `P^σ`. -/
+/-- *Faithfulness of the Galois action on Belyi polynomials.* Let {lean}`K` be a field algebraic
+over $`\mathbb{Q}`, such as {lean}`AlgebraicClosure ℚ`. For every field endomorphism
+$`\sigma \ne id` of {lean}`K` there is a nonconstant polynomial $`P` over {lean}`K` with all its
+critical values in $`\{0, 1\}`, in every field extension of {lean}`K`, such that no affine change of
+variable carries $`P` to its conjugate $`P^{\sigma}`. -/
 theorem exists_polynomial_criticalValues_subset_comp_ne_map [Algebra.IsAlgebraic ℚ K]
     {σ : K →+* K} (hσ : σ ≠ RingHom.id K) :
     ∃ P : K[X], 0 < P.natDegree ∧

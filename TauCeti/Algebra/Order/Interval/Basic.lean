@@ -24,8 +24,9 @@ It also shows that nested rational intervals span nested intervals of every orde
 
 Finally, for coefficients $`c` in a nonunital nonassociative ring with a linear order, not
 necessarily compatible with the ring operations, and a finite family of intervals $`X`, there are
-two points with coordinates in the intervals `X j` at which the values of the linear form
-`x ↦ ∑ j, c j * x j` differ by exactly `∑ j, |c j| * ((X j).snd - (X j).fst)`.
+two points with coordinates in the intervals $`X(j)` at which the values of the linear form
+$`x \mapsto \sum_j c(j) \cdot x(j)` differ by exactly
+$`\sum_j |c(j)| \cdot (\operatorname{snd}(X(j)) - \operatorname{fst}(X(j)))`.
 
 ## Main definitions
 
@@ -43,9 +44,9 @@ two points with coordinates in the intervals `X j` at which the values of the li
 * {forward}`NonemptyInterval.Icc_ratCast_subset_Icc_ratCast`: nested rational intervals span nested
   intervals of every ordered field.
 * {forward}`TauCeti.exists_forall_mem_sum_abs_mul_eq_sub`: over a nonunital nonassociative ring with
-  a linear order and a finite index type, two points with coordinates in the intervals `X j` make
-  the difference of the values of `x ↦ ∑ j, c j * x j` equal to
-  `∑ j, |c j| * ((X j).snd - (X j).fst)`.
+  a linear order and a finite index type, two points with coordinates in the intervals $`X(j)` make
+  the difference of the values of $`x \mapsto \sum_j c(j) \cdot x(j)` equal to
+  $`\sum_j |c(j)| \cdot (\operatorname{snd}(X(j)) - \operatorname{fst}(X(j)))`.
 -/
 
 public section
@@ -120,9 +121,9 @@ namespace TauCeti
 
 /-- For coefficients {lean}`c` in a nonunital nonassociative ring with a linear order and a finite
 family of intervals {lean}`X`, there are $`x` and $`y` with $`x j \in X j` and $`y j \in X j` for
-every $`j` such that the difference of the linear-form values `∑ j, c j * x j` and `∑ j, c j * y j`
-is {lean}`∑ j, |c j| * ((X j).snd - (X j).fst)`. No compatibility of the order with the ring
-operations is needed, since `|c j|` is `c j` or `-c j`. -/
+every $`j` such that the difference of the linear-form values $`\sum_j c(j) \cdot x(j)` and
+$`\sum_j c(j) \cdot y(j)` is {lean}`∑ j, |c j| * ((X j).snd - (X j).fst)`. No compatibility of the
+order with the ring operations is needed, since $`|c(j)|` is $`c(j)` or $`-c(j)`. -/
 theorem exists_forall_mem_sum_abs_mul_eq_sub {ι α : Type*} [Fintype ι] [NonUnitalNonAssocRing α]
     [LinearOrder α] (c : ι → α) (X : ι → NonemptyInterval α) :
     ∃ x : ι → α, (∀ j, x j ∈ X j) ∧ ∃ y : ι → α, (∀ j, y j ∈ X j) ∧

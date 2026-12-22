@@ -31,17 +31,17 @@ This file develops the basic theory following Wedhorn, _Adic Spaces_ (arXiv:1910
 
 ## Main definitions
 
-* `TauCeti.ConvexSubgroup Γ` : The type of order-convex subgroups of $`\Gamma`.
-* {forward}`TauCeti.ConvexSubgroup.quotientLinearOrder` : The linear order on `Γ ⧸ H.toSubgroup`
+* {forward}`TauCeti.ConvexSubgroup` Γ : The type of order-convex subgroups of $`\Gamma`.
+* {forward}`TauCeti.ConvexSubgroup.quotientLinearOrder` : The linear order on $`\Gamma / H`
   induced by a convex subgroup $`H`.
 * {forward}`TauCeti.ConvexSubgroup.quotientIsOrderedMonoid` : That order is compatible with the
   quotient group structure.
-* `TauCeti.ConvexSubgroup.closure S` : The smallest convex subgroup containing a set.
-* `TauCeti.ConvexSubgroup.maxAvoid hγ` : The largest convex subgroup avoiding $`\gamma \ne 1`.
+* {forward}`TauCeti.ConvexSubgroup.closure` S : The smallest convex subgroup containing a set.
+* {name}`TauCeti.ConvexSubgroup.maxAvoid` hγ : The largest convex subgroup avoiding $`\gamma \ne 1`.
 * {forward}`TauCeti.ConvexSubgroup.comap` : The preimage of a convex subgroup under a monotone
   monoid homomorphism.
-* `TauCeti.ConvexSubgroup.ofSubmonoid S hS` : The elements of an order-connected submonoid $`S`
-  whose inverses are also in $`S`.
+* {name}`TauCeti.ConvexSubgroup.ofSubmonoid` S hS : The elements of an order-connected submonoid
+  $`S` whose inverses are also in $`S`.
 
 ## Main results
 
@@ -59,26 +59,26 @@ This file develops the basic theory following Wedhorn, _Adic Spaces_ (arXiv:1910
 * {forward}`TauCeti.ConvexSubgroup.lt_closure_singleton` : An element outside a convex subgroup
   generates a strictly larger one.
 * {forward}`TauCeti.ConvexSubgroup.mulArchimedean_iff_forall_eq_bot_or_eq_top` : A linearly ordered
-  commutative group is {name}`MulArchimedean` exactly when its only convex subgroups are `⊥`
-  and `⊤`.
+  commutative group is {name}`MulArchimedean` exactly when its only convex subgroups are $`\bot`
+  and $`\top`.
 * {forward}`TauCeti.ConvexSubgroup.nontrivial_quotient_maxAvoid` and
   {forward}`TauCeti.ConvexSubgroup.mulArchimedean_quotient_maxAvoid` : quotienting by the largest
   convex subgroup avoiding a convex-generating element gives a nontrivial archimedean group.
-* {forward}`TauCeti.ConvexSubgroup.quotientBotOrderIso` : The quotient by `⊥` is the group itself,
-  as an order isomorphism, so order-theoretic properties transfer across it.
+* {forward}`TauCeti.ConvexSubgroup.quotientBotOrderIso` : The quotient by $`\bot` is the group
+  itself, as an order isomorphism, so order-theoretic properties transfer across it.
 
 ## References
 
 * T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §1.4, §7.1
 
-Ported from the AINTLIB development `projects/AdicSpaces/Adic spaces/OrderedGroupConvex.lean`,
+Ported from the AINTLIB development projects/AdicSpaces/Adic spaces/OrderedGroupConvex.lean,
 adapted to the pinned Mathlib: the quotient order is obtained from Mathlib's condensation
 API ({name}`Quotient.instLinearOrder` over order-connected fibers) rather than constructed by hand.
 
 {forward (full := TauCeti.ConvexSubgroup.quotientMk_monotone)}`quotientMk_monotone` and
 {forward (full := TauCeti.ConvexSubgroup.quotientMk_lt_one_of_notMem)}`quotientMk_lt_one_of_notMem`
-come from a different AINTLIB file: `projects/AdicSpaces/Adic spaces/ValuationCoarsening.lean` at
-commit `37bbdaeb`, where they are the order facts the coarsening construction consumes.
+come from a different AINTLIB file: projects/AdicSpaces/Adic spaces/ValuationCoarsening.lean at
+commit 37bbdaeb, where they are the order facts the coarsening construction consumes.
 -/
 
 public section
@@ -133,7 +133,7 @@ theorem mem_of_le_le_one {H : ConvexSubgroup Γ} {x h : Γ}
     (hh : h ∈ H) (hx : h ≤ x) (h1 : x ≤ 1) : x ∈ H :=
   H.convex hh (one_mem H) hx h1
 
-/-- The trivial subgroup `{1}` is convex. -/
+/-- The trivial subgroup $`\{1\}` is convex. -/
 instance : Bot (ConvexSubgroup Γ) where
   bot :=
     { toSubgroup := ⊥
@@ -179,7 +179,7 @@ instance : BoundedOrder (ConvexSubgroup Γ) where
 
 Membership, the underlying set, the order and the two lattice ends all agree with their
 {name}`Subgroup` counterparts definitionally. Naming them lets proofs move between a convex
-subgroup and `H.toSubgroup` by rewriting. -/
+subgroup and the underlying subgroup of $`H` by rewriting. -/
 
 /-- Membership in the underlying subgroup is membership in the convex subgroup. -/
 @[simp]
@@ -241,8 +241,8 @@ theorem notMem_of_notMem_of_le_le_one (H : ConvexSubgroup Γ)
 /-! ### The smallest convex subgroup containing a set -/
 
 /-- The smallest convex subgroup containing a set {lean}`S`, as the intersection of all convex
-subgroups containing {lean}`S`. The characteristic subgroup `cΓ_v` of a valuation, from Wedhorn
-4.13, is an instance of this construction. -/
+subgroups containing {lean}`S`. The characteristic subgroup $`c\Gamma_v` of a valuation, from
+Wedhorn 4.13, is an instance of this construction. -/
 def closure (S : Set Γ) : ConvexSubgroup Γ where
   toSubgroup :=
     { carrier := {x | ∀ H : ConvexSubgroup Γ, S ⊆ H → x ∈ H}
@@ -347,7 +347,7 @@ variable {Γ : Type*} [CommGroup Γ] [PartialOrder Γ] [IsOrderedMonoid Γ]
 closure is boundedness by a single member.*
 
 This is what one needs whenever a convex subgroup is generated by the values a multiplicative
-map attains — for instance the characteristic subgroup `cΓ_v` of a valuation, generated by the
+map attains — for instance the characteristic subgroup $`c\Gamma_v` of a valuation, generated by the
 attained values $`\ge 1`, where it says that a single attained value already bounds. -/
 @[simp]
 theorem mem_closure_of_nonempty_of_mul_mem_of_one_le {S : Set Γ} (hne : S.Nonempty)
@@ -435,10 +435,10 @@ noncomputable instance : LinearOrder (ConvexSubgroup Γ) :=
     toDecidableEq := Classical.decEq _
     toDecidableLT := Classical.decRel _ }
 
-/-- An element outside a convex subgroup generates a strictly larger convex subgroup.
-Wedhorn needs this in the proof of Lemma 7.2 to know `cΓ_v ⊊ H` before Lemma 7.1 may be
-applied to the subgroup $`H` generated by the largest value of a generating set. No side
-condition on {lean}`h` is needed. -/
+/-- An element outside a convex subgroup generates a strictly larger convex subgroup. Wedhorn needs
+this in the proof of Lemma 7.2 to know $`c\Gamma_v \subsetneq H` before Lemma 7.1 may be applied to
+the subgroup $`H` generated by the largest value of a generating set. No side condition on {lean}`h`
+is needed. -/
 theorem lt_closure_singleton {C : ConvexSubgroup Γ} {h : Γ} (hC : h ∉ C) :
     C < closure {h} :=
   lt_of_not_ge fun hle ↦ hC (hle (subset_closure _ rfl))
@@ -561,7 +561,7 @@ theorem mem_closure_singleton {y x : Γ} :
     exact (closure {y}).convex (inv_mem (pow_mem habs n)) (pow_mem habs n) hlo hhi
 
 /-- *An element and its nonzero natural powers generate the same convex subgroup.* No
-nontriviality is required — at $`\gamma = 1` both sides are `⊥`.
+nontriviality is required — at $`\gamma = 1` both sides are $`\bot`.
 
 Wedhorn needs this in Lemma 7.2: the largest value is attained on a finitely generated ideal $`J`
 with $`\sqrt{I} = \sqrt{J}`, so it is only some _power_ of it that is attained on $`I` itself. -/
@@ -584,7 +584,7 @@ theorem closure_singleton_pow {γ : Γ} {n : ℕ} (hn : n ≠ 0) :
 
 /-! ### The Archimedean characterization -/
 
-/-- In a {name}`MulArchimedean` group every convex subgroup is `⊥` or `⊤`. -/
+/-- In a {name}`MulArchimedean` group every convex subgroup is $`\bot` or $`\top`. -/
 theorem eq_bot_or_eq_top_of_mulArchimedean [MulArchimedean Γ] (H : ConvexSubgroup Γ) :
     H = ⊥ ∨ H = ⊤ := by
   by_contra hH
@@ -598,7 +598,7 @@ theorem eq_bot_or_eq_top_of_mulArchimedean [MulArchimedean Γ] (H : ConvexSubgro
   obtain ⟨n, hn⟩ := MulArchimedean.arch x hy1
   exact hx (H.convex (one_mem H) (pow_mem hy n) hx1.le hn)
 
-/-- If every convex subgroup is `⊥` or `⊤`, the group is {name}`MulArchimedean`. -/
+/-- If every convex subgroup is $`\bot` or $`\top`, the group is {name}`MulArchimedean`. -/
 theorem mulArchimedean_of_forall_eq_bot_or_eq_top
     (h : ∀ H : ConvexSubgroup Γ, H = ⊥ ∨ H = ⊤) : MulArchimedean Γ where
   arch x {y} hy := by
@@ -614,7 +614,7 @@ theorem mulArchimedean_of_forall_eq_bot_or_eq_top
     · exact hx_nmem (heq ▸ mem_top)
 
 /-- *The Archimedean characterization.* A linearly ordered commutative group is
-{name}`MulArchimedean` iff its only convex subgroups are `⊥` and `⊤`. -/
+{name}`MulArchimedean` iff its only convex subgroups are $`\bot` and $`\top`. -/
 theorem mulArchimedean_iff_forall_eq_bot_or_eq_top :
     MulArchimedean Γ ↔ ∀ H : ConvexSubgroup Γ, H = ⊥ ∨ H = ⊤ :=
   ⟨fun _ ↦ eq_bot_or_eq_top_of_mulArchimedean, mulArchimedean_of_forall_eq_bot_or_eq_top⟩
@@ -652,7 +652,7 @@ noncomputable instance quotientLinearOrder : LinearOrder (Γ ⧸ H.toSubgroup) :
   @Quotient.instLinearOrder Γ (QuotientGroup.leftRel H.toSubgroup) _
     (ordConnected_leftRel_fiber H) (fun _ _ ↦ Classical.dec _)
 
-/-- The defining unfolding of `≤` on the quotient by a convex subgroup:
+/-- The defining unfolding of $`\le` on the quotient by a convex subgroup:
 $`[a] \le [b]` iff $`b^{-1} \cdot a \le 1` or $`b^{-1} \cdot a \in H`. -/
 @[simp]
 theorem quotient_le_iff (a b : Γ) :
@@ -751,8 +751,8 @@ theorem mulArchimedean_quotient_maxAvoid {γ : Γ} (hγ : γ ≠ 1)
     simp only [L, mem_comap] at hxL
     exact hxL
 
-/-- *The quotient by `⊥` is the group itself.* {name}`QuotientGroup.quotientBot` identifies the two
-groups once {name}`bot_toSubgroup` has rewritten which subgroup is being quotiented by.
+/-- *The quotient by $`\bot` is the group itself.* {name}`QuotientGroup.quotientBot` identifies the
+two groups once {name}`bot_toSubgroup` has rewritten which subgroup is being quotiented by.
 
 Private implementation detail: this is only the underlying multiplicative equivalence of
 {forward}`quotientBotOrderIso`, which is the reusable object. It is named at all so that the order
@@ -766,13 +766,13 @@ see {forward}`quotientBotOrderIso_mk` for why none of these application lemmas c
 private theorem quotientBotMulEquiv_mk (a : Γ) :
     quotientBotMulEquiv ((a : Γ ⧸ (⊥ : ConvexSubgroup Γ).toSubgroup)) = a := rfl
 
-/-- *{name}`quotientBotMulEquiv` is an order equivalence.* Quotienting by `⊥` leaves the order
+/-- *{name}`quotientBotMulEquiv` is an order equivalence.* Quotienting by $`\bot` leaves the order
 alone: $`a \le b` in the quotient unfolds to $`b^{-1} \cdot a \le 1` or $`b^{-1} \cdot a = 1`, and
 both give $`a \le b`.
 
-This exists to supply the `map_le_map_iff'` field of {forward}`quotientBotOrderIso`, so it is stated
-before that isomorphism is available. Downstream, prefer {name}`map_le_map_iff` on
-{forward}`quotientBotOrderIso`. -/
+This exists to supply the {name}`OrderMonoidIso.map_le_map_iff'` field of
+{forward}`quotientBotOrderIso`, so it is stated before that isomorphism is available. Downstream,
+prefer {name}`map_le_map_iff` on {forward}`quotientBotOrderIso`. -/
 private theorem quotientBotMulEquiv_le_quotientBotMulEquiv_iff
     {a b : Γ ⧸ (⊥ : ConvexSubgroup Γ).toSubgroup} :
     quotientBotMulEquiv a ≤ quotientBotMulEquiv b ↔ a ≤ b := by
@@ -789,8 +789,8 @@ private theorem quotientBotMulEquiv_le_quotientBotMulEquiv_iff
     · exact key.mp h
     · exact le_of_eq (inv_mul_eq_one.mp h).symm
 
-/-- *The quotient by `⊥` is the group itself, as an ordered group.* This is the reusable object of
-this section: it carries order-theoretic properties such as {name}`Nontrivial` and
+/-- *The quotient by $`\bot` is the group itself, as an ordered group.* This is the reusable object
+of this section: it carries order-theoretic properties such as {name}`Nontrivial` and
 {name}`MulArchimedean` across the identification.
 
 Its body is sealed. Consumers work through {forward}`quotientBotOrderIso_mk` and
@@ -816,10 +816,10 @@ side spelled this way could never match afterwards. Marking these {attr}`@[simp]
 that can never fire.
 
 The normal form is not reachable either: {name}`quotientLinearOrder` has head
-`LinearOrder (Γ ⧸ ?H.toSubgroup)`, so synthesis cannot invert the projection and
-{lean}`LinearOrder (Γ ⧸ (⊥ : Subgroup Γ))` does not exist — there is no ordered quotient to state
-the simp-normal form over. These therefore stay explicit rewrites, which is what lets consumers
-avoid unfolding the sealed construction. -/
+{lean}`LinearOrder (Γ ⧸ (?H : ConvexSubgroup Γ).toSubgroup)`, so synthesis cannot invert the
+projection and {lean}`LinearOrder (Γ ⧸ (⊥ : Subgroup Γ))` does not exist — there is no ordered
+quotient to state the simp-normal form over. These therefore stay explicit rewrites, which is what
+lets consumers avoid unfolding the sealed construction. -/
 theorem quotientBotOrderIso_mk (a : Γ) :
     quotientBotOrderIso ((a : Γ ⧸ (⊥ : ConvexSubgroup Γ).toSubgroup)) = a :=
   quotientBotOrderIso_mk_aux a
@@ -829,8 +829,8 @@ as {name}`quotientBotOrderIso_mk_aux`. -/
 private theorem quotientBotOrderIso_symm_apply_aux (a : Γ) :
     quotientBotOrderIso.symm a = (a : Γ ⧸ (⊥ : ConvexSubgroup Γ).toSubgroup) := rfl
 
-/-- *`quotientBotOrderIso.symm` sends {lean}`a` to its class.* Not {attr}`@[simp]`; see
-{name}`quotientBotOrderIso_mk`. -/
+/-- *{lean}`(quotientBotOrderIso (Γ := Γ)).symm` sends {lean}`a` to its class.* Not {attr}`@[simp]`;
+see {name}`quotientBotOrderIso_mk`. -/
 theorem quotientBotOrderIso_symm_apply (a : Γ) :
     quotientBotOrderIso.symm a = (a : Γ ⧸ (⊥ : ConvexSubgroup Γ).toSubgroup) :=
   quotientBotOrderIso_symm_apply_aux a

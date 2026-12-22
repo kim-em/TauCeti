@@ -8,19 +8,22 @@ module
 public import Mathlib.Algebra.Order.Star.Basic
 import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import Mathlib.Algebra.Order.Ring.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inequalities in star-ordered rings
 
-`StarOrderedRing.nonneg_of_mul_eq_one` shows that in a star-ordered ring a left inverse of a
-nonnegative element is nonnegative, and `StarOrderedRing.posMulReflectLT` shows that
+{forward}`StarOrderedRing.nonneg_of_mul_eq_one` shows that in a star-ordered ring a left inverse of
+a nonnegative element is nonnegative, and {forward}`StarOrderedRing.posMulReflectLT` shows that
 multiplication by a positive element reflects strict inequalities in a star-ordered field.
 -/
 
 public section
 
-/-- In a star-ordered ring, a left inverse `b` of a nonnegative element `a`, `b * a = 1`, is
-nonnegative: `b * a * star b = star b` is nonnegative. -/
+/-- In a star-ordered ring, a left inverse {lean}`b` of a nonnegative element {lean}`a`,
+$`b \cdot a = 1`, is nonnegative: {lean}`b * a * star b = star b` is nonnegative. -/
 theorem StarOrderedRing.nonneg_of_mul_eq_one {R : Type*} [Semiring R] [PartialOrder R]
     [StarRing R] [StarOrderedRing R] {a b : R} (ha : 0 ≤ a) (h : b * a = 1) : 0 ≤ b := by
   have := star_right_conjugate_nonneg ha b

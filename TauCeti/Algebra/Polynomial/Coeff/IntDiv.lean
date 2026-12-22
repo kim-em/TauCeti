@@ -6,17 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Polynomial.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficientwise quotient of an integer polynomial by an integer
 
-For `a ∈ ℤ[X]` and `c ∈ ℤ`, the sum `∑ i ∈ a.support, monomial i (a.coeff i / c)` divides each
-coefficient of `a` by `c` (integer division, so `a.coeff n / 0 = 0`).
+For $`a \in \mathbb{Z}[X]` and $`c \in \mathbb{Z}`, the sum
+{forward_lean (ns := Polynomial)}`∑ i ∈ (a : Polynomial ℤ).support, monomial i (a.coeff i / (c : ℤ))`
+divides each coefficient of $`a` by $`c` (integer division, so
+{forward_lean (ns := Polynomial)}`(a : Polynomial ℤ).coeff n / 0 = 0`).
 
 ## Main statements
 
-* `Polynomial.coeff_sum_monomial_coeff_div`: the `n`-th coefficient of this sum is
-  `a.coeff n / c`.
+* {forward}`Polynomial.coeff_sum_monomial_coeff_div`: the $`n`-th coefficient of this sum is
+  {forward_lean (ns := Polynomial)}`(a : Polynomial ℤ).coeff n / (c : ℤ)`.
 -/
 
 public section
@@ -25,8 +30,9 @@ open Finset
 
 namespace Polynomial
 
-/-- The `n`-th coefficient of the coefficientwise quotient `∑ i ∈ a.support, monomial i
-(a.coeff i / c)` of `a ∈ ℤ[X]` by `c` is `a.coeff n / c`. -/
+/-- The {lean}`n`-th coefficient of the coefficientwise quotient
+{lean}`∑ i ∈ a.support, monomial i (a.coeff i / c)` of $`a \in \mathbb{Z}[X]` by {lean}`c` is
+{lean}`a.coeff n / c`. -/
 theorem coeff_sum_monomial_coeff_div (a : ℤ[X]) (c : ℤ) (n : ℕ) :
     (∑ i ∈ a.support, monomial i (a.coeff i / c)).coeff n = a.coeff n / c := by
   rw [finsetSum_coeff]

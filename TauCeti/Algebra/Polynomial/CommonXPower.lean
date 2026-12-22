@@ -7,33 +7,36 @@ module
 
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Clearing a common power of `X` from a family of polynomials
+# Clearing a common power of $`X` from a family of polynomials
 
 Given a family of polynomials that is not identically zero, the least exponent occurring
-with a nonzero coefficient across the family is the largest power of `X` dividing every member.
+with a nonzero coefficient across the family is the largest power of $`X` dividing every member.
 Dividing by that power leaves at least one polynomial with nonzero constant term. The family
 may be infinite: the least exponent exists by well-ordering of the natural numbers.
 
 This elementary polynomial result is used, through
-`TauCeti.Polynomial.exists_polynomial_relation_of_sum_smul_eq_zero`, in three function-field
-linear-independence arguments:
-the valuation criterion of Stichtenoth, Lemma 1.1.7 (`Place.OfValuationSubring`), the place-degree
-bound of Proposition 1.1.15 (`Place.Degree`), and the bound on zeros counted with multiplicity
-and degree of Proposition 1.3.3 (`Place.Zeros`).
+{forward}`TauCeti.Polynomial.exists_polynomial_relation_of_sum_smul_eq_zero`, in three
+function-field linear-independence arguments: the valuation criterion of Stichtenoth, Lemma 1.1.7
+({module -checked}`TauCeti.FieldTheory.FunctionField.Place.OfValuationSubring`), the place-degree
+bound of Proposition 1.1.15 (the place-degree file), and the bound on zeros counted with
+multiplicity and degree of Proposition 1.3.3 (the file on zeros of places).
 
 ## Main results
 
-* `TauCeti.Polynomial.exists_common_X_pow_factor`: a family of polynomials, not all zero, is
-  `X ^ m` times a family in which some member has nonzero constant term.
-* `TauCeti.Polynomial.exists_polynomial_relation_of_sum_smul_eq_zero`: a nontrivial relation over
-  `R[x]` between elements of a domain yields one with polynomial coefficients over `R`, one of which
-  has nonzero constant term.
+* {forward}`TauCeti.Polynomial.exists_common_X_pow_factor`: a family of polynomials, not all zero,
+  is $`X^m` times a family in which some member has nonzero constant term.
+* {forward}`TauCeti.Polynomial.exists_polynomial_relation_of_sum_smul_eq_zero`: a nontrivial
+  relation over $`R[x]` between elements of a domain yields one with polynomial coefficients over
+  $`R`, one of which has nonzero constant term.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Lemma 1.1.7 and Propositions 1.1.15 and 1.3.3.
 -/
 
@@ -47,7 +50,7 @@ variable {k : Type*} [Semiring k]
 
 namespace Polynomial
 
-/-- Dividing a family of polynomials, not all zero, by the largest common power of `X`
+/-- Dividing a family of polynomials, not all zero, by the largest common power of {name}`X`
 leaves at least one quotient with nonzero constant term. The exponent is the least index carrying
 a nonzero coefficient across the family. -/
 theorem exists_common_X_pow_factor {ι : Type*} (s : Set ι) (p : ι → k[X])
@@ -70,11 +73,11 @@ theorem exists_common_X_pow_factor {ι : Type*} (s : Set ι) (p : ι → k[X])
   obtain ⟨j, hjs, hjm⟩ := Nat.find_spec hex
   exact ⟨_, q, hq, j, hjs, by simpa [hq j hjs, coeff_X_pow_mul'] using hjm⟩
 
-/-- **Removing a common power of `x` from a nontrivial relation over `R[x]`.** Let `x ≠ 0` in a
-domain `A` over `R`. If elements `v i` of `A` satisfy a relation `∑ i ∈ s, g i • v i = 0` with
-coefficients `g i` in `R[x]`, not all zero, then they satisfy
-`∑ i ∈ s, q_i(x) * v i = 0` for polynomials `q i` over `R`, one of which, for an index in `s`, has
-nonzero constant term. -/
+/-- *Removing a common power of {lean}`x` from a nontrivial relation over $`R[x]`.* Let $`x \ne 0`
+in a domain {lean}`A` over {lean}`R`. If elements $`v(i)` of {lean}`A` satisfy a relation
+{lean}`∑ i ∈ s, g i • v i = 0` with coefficients $`g(i)` in $`R[x]`, not all zero, then they satisfy
+$`\sum_{i \in s} q_i(x) \cdot v(i) = 0` for polynomials $`q_i` over {lean}`R`, one of which, for an
+index in {lean}`s`, has nonzero constant term. -/
 theorem exists_polynomial_relation_of_sum_smul_eq_zero {R A : Type*} [CommSemiring R]
     [CommSemiring A] [IsDomain A] [Algebra R A] {x : A} (hx0 : x ≠ 0) {ι : Type*} (s : Finset ι)
     (v : ι → A) (g : ι → Algebra.adjoin R ({x} : Set A)) (hsum : ∑ i ∈ s, g i • v i = 0)

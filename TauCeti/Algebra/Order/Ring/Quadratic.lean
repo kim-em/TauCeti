@@ -8,19 +8,21 @@ module
 public import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.GCongr
 
+set_option doc.verso true
+
 /-!
 # A Cauchy bound for roots of monic quadratics
 
-In a linearly ordered ring, a root `y` of `Y² + bY - c` satisfies `|y| < max |b| |c| + 1`: the
-Cauchy bound for this quadratic. Over `ℤ` this bounds `|y|` by `max |b| |c|`, which makes searches
-for integer solutions of equations quadratic in one coordinate finite.
+In a linearly ordered ring, a root $`y` of $`Y^2 + bY - c` satisfies $`|y| < \max |b| |c| + 1`: the
+Cauchy bound for this quadratic. Over $`\mathbb{Z}` this bounds $`|y|` by $`\max |b| |c|`, which
+makes searches for integer solutions of equations quadratic in one coordinate finite.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The Cauchy bound for a root of `Y² + bY = c`: `|y| < max |b| |c| + 1`. -/
+/-- The Cauchy bound for a root of $`Y^2 + bY = c`: $`|y| < \max |b| |c| + 1`. -/
 theorem abs_lt_max_add_one_of_sq_add_mul_eq {R : Type*} [Ring R] [LinearOrder R]
     [IsStrictOrderedRing R] {y b c : R} (h : y ^ 2 + b * y = c) :
     |y| < max |b| |c| + 1 := by

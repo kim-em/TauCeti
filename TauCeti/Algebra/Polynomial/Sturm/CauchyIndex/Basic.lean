@@ -9,54 +9,60 @@ public import TauCeti.Algebra.Polynomial.RealClosed.Sign
 public import TauCeti.Geometry.RealAlgebraic.SignDetermination.Defs
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Analysis.Polynomial.CauchyIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # The Cauchy index of a quotient of polynomials
 
-`Polynomial.cauchyJump p q a` is the jump of the rational function `q / p` at `a`. It is zero
-unless `a` is a pole of `q / p` of odd order. At such a pole it is `+1` for a jump from `-∞` to
-`+∞` and `-1` for a jump from `+∞` to `-∞`. The sign of `q / p` immediately to the right of `a`
-is the right-hand sign of `p * q`, so the jump is defined algebraically from root multiplicities
-and `Polynomial.derivSignRight`. It needs no topology and makes sense over any ordered field.
-The jump is `1` exactly at a pole across which the sign of `p * q` changes from negative to
-positive, and `-1` exactly at a pole where it changes from positive to negative. Over an ordered
-field with its order topology, these are the poles at which `q / p` jumps from `-∞` to `+∞`, and
-from `+∞` to `-∞` (`TauCeti.Analysis.Polynomial.CauchyJump`).
+`Polynomial.cauchyJump p q a` is the jump of the rational function $`q / p` at $`a`. It is zero
+unless $`a` is a pole of $`q / p` of odd order. At such a pole it is $`+1` for a jump from
+$`-\infty` to $`+\infty` and $`-1` for a jump from $`+\infty` to $`-\infty`. The sign of $`q / p`
+immediately to the right of $`a` is the right-hand sign of $`p \cdot q`, so the jump is defined
+algebraically from root multiplicities and {name}`Polynomial.derivSignRight`. It needs no topology
+and makes sense over any ordered field. The jump is $`1` exactly at a pole across which the sign of
+$`p \cdot q` changes from negative to positive, and $`-1` exactly at a pole where it changes from
+positive to negative. Over an ordered field with its order topology, these are the poles at which
+$`q / p` jumps from $`-\infty` to $`+\infty`, and from $`+\infty` to $`-\infty`
+({module -checked}`TauCeti.Analysis.Polynomial.CauchyJump`).
 
-`Polynomial.cauchyIndex p q s` sums these jumps over a set `s`. Only roots of `p` contribute, so
+`Polynomial.cauchyIndex p q s` sums these jumps over a set $`s`. Only roots of $`p` contribute, so
 the sum is finite. As for `Polynomial.tarskiQuery p q`, the first argument supplies the
-denominator, and hence the roots. With this convention the index of `p' / p` counts distinct
-roots, and the index of `p' * q / p` on the whole line is the Tarski query `TaQ(q, p)`.
+denominator, and hence the roots. With this convention the index of $`p' / p` counts distinct
+roots, and the index of $`p' \cdot q / p` on the whole line is the Tarski query `TaQ(q, p)`.
 
-The index depends only on the rational function `q / p`: cancelling a common factor does not
-change it, and neither does reducing `q` modulo `p`. Negating the numerator or the denominator
+The index depends only on the rational function $`q / p`: cancelling a common factor does not
+change it, and neither does reducing $`q` modulo $`p`. Negating the numerator or the denominator
 reverses it, and scaling either by a constant multiplies it by the sign of the constant.
 Jumps and indices are unchanged when the polynomials and the points are mapped through a strictly
 monotone ring homomorphism. The inversion formula and Euclidean recurrence, including endpoint
-roots, are in `TauCeti.Algebra.Polynomial.Sturm.CauchyIndex.Inversion`.
+roots, are in {module -checked}`TauCeti.Algebra.Polynomial.Sturm.CauchyIndex.Inversion`.
 
-Over an ordered field, the jump is Mathlib's `RatFunc.jump` of `q / p` and the index on an open
-interval `Ioo a b` is Mathlib's `RatFunc.cauchyIndex (q / p) a b`
-(`Polynomial.cauchyJump_eq_jump_div`, `Polynomial.cauchyIndex_Ioo_eq_cauchyIndex_div`). The
-definitions here keep the pair `(p, q)` rather than the rational function, so that they apply over
-commutative rings that need not be fields, and on arbitrary sets, including the whole line and
-intervals containing their endpoints.
+Over an ordered field, the jump is Mathlib's {name}`RatFunc.jump` of $`q / p` and the index on an
+open interval `Ioo a b` is Mathlib's `RatFunc.cauchyIndex (q / p) a b`
+({forward}`Polynomial.cauchyJump_eq_jump_div`,
+{forward}`Polynomial.cauchyIndex_Ioo_eq_cauchyIndex_div`). The definitions here keep the pair
+$`(p, q)` rather than the rational function, so that they apply over commutative rings that need not
+be fields, and on arbitrary sets, including the whole line and intervals containing their endpoints.
 
 ## Main declarations
 
-* `Polynomial.cauchyJump`: the jump of `q / p` at a point.
-* `Polynomial.cauchyIndex`: the sum of the jumps of `q / p` over a set.
-* `Polynomial.cauchyJump_eq_one_iff`, `Polynomial.cauchyJump_eq_neg_one_iff`: the sign
-  convention, by the one-sided signs of `p * q` at a pole.
-* `Polynomial.cauchyIndex_neg_left`, `Polynomial.cauchyIndex_C_mul_left`,
-  `Polynomial.cauchyIndex_C_mul_right`: negating and scaling the denominator or numerator.
-* `Polynomial.cauchyIndex_mul_right`: cancellation of a common factor.
-* `Polynomial.cauchyIndex_mod`: reduction of the numerator modulo the denominator.
-* `Polynomial.cauchyIndex_map_image`: transport along a strictly monotone ring homomorphism.
-* `Polynomial.cauchyIndex_derivative`: the index of `p' / p` counts distinct roots.
-* `Polynomial.cauchyIndex_derivative_mul_univ`: the whole-line index of `p' * q / p` is
-  `tarskiQuery p q`.
-* `Polynomial.cauchyJump_eq_jump_div`, `Polynomial.cauchyIndex_Ioo_eq_cauchyIndex_div`: over an
-  ordered field, agreement with Mathlib's `RatFunc.jump` and `RatFunc.cauchyIndex`.
+* {forward}`Polynomial.cauchyJump`: the jump of $`q / p` at a point.
+* {forward}`Polynomial.cauchyIndex`: the sum of the jumps of $`q / p` over a set.
+* {forward}`Polynomial.cauchyJump_eq_one_iff`, {forward}`Polynomial.cauchyJump_eq_neg_one_iff`: the
+  sign convention, by the one-sided signs of $`p \cdot q` at a pole.
+* {forward}`Polynomial.cauchyIndex_neg_left`, {forward}`Polynomial.cauchyIndex_C_mul_left`,
+  {forward}`Polynomial.cauchyIndex_C_mul_right`: negating and scaling the denominator or numerator.
+* {forward}`Polynomial.cauchyIndex_mul_right`: cancellation of a common factor.
+* {forward}`Polynomial.cauchyIndex_mod`: reduction of the numerator modulo the denominator.
+* {forward}`Polynomial.cauchyIndex_map_image`: transport along a strictly monotone ring
+  homomorphism.
+* {forward}`Polynomial.cauchyIndex_derivative`: the index of $`p' / p` counts distinct roots.
+* {forward}`Polynomial.cauchyIndex_derivative_mul_univ`: the whole-line index of $`p' \cdot q / p`
+  is $`\operatorname{tarskiQuery}(p, q)`.
+* {forward}`Polynomial.cauchyJump_eq_jump_div`,
+  {forward}`Polynomial.cauchyIndex_Ioo_eq_cauchyIndex_div`: over an ordered field, agreement with
+  Mathlib's {name}`RatFunc.jump` and {name}`RatFunc.cauchyIndex`.
 
 ## References
 
@@ -75,9 +81,10 @@ section Definitions
 
 variable {R : Type*} [CommRing R] [LinearOrder R]
 
-/-- The jump of `q / p` at `a`. It is the right-hand sign of `p * q` at `a` when `a` is a pole
-of `q / p` of odd order, and zero otherwise. The order of the pole is the truncated difference of
-root multiplicities, which vanishes where `q / p` has no pole, as in `RatFunc.jump_div`. -/
+/-- The jump of $`q / p` at {lean}`a`. It is the right-hand sign of $`p \cdot q` at {lean}`a` when
+{lean}`a` is a pole of $`q / p` of odd order, and zero otherwise. The order of the pole is the
+truncated difference of root multiplicities, which vanishes where $`q / p` has no pole, as in
+{name}`RatFunc.jump_div`. -/
 noncomputable def cauchyJump (p q : R[X]) (a : R) : ℤ :=
   if Odd (p.rootMultiplicity a - q.rootMultiplicity a) then ((p * q).derivSignRight a : ℤ)
   else 0
@@ -87,12 +94,12 @@ theorem cauchyJump_def (p q : R[X]) (a : R) :
       if Odd (p.rootMultiplicity a - q.rootMultiplicity a) then ((p * q).derivSignRight a : ℤ)
       else 0 := (rfl)
 
-/-- The jump vanishes where `q / p` has no pole. -/
+/-- The jump vanishes where $`q / p` has no pole. -/
 theorem cauchyJump_of_rootMultiplicity_le {p q : R[X]} {a : R}
     (h : p.rootMultiplicity a ≤ q.rootMultiplicity a) : cauchyJump p q a = 0 := by
   simp [cauchyJump_def, Nat.sub_eq_zero_of_le h]
 
-/-- The jump vanishes away from the roots of `p`. -/
+/-- The jump vanishes away from the roots of {lean}`p`. -/
 theorem cauchyJump_of_eval_ne_zero {p : R[X]} (q : R[X]) {a : R} (ha : p.eval a ≠ 0) :
     cauchyJump p q a = 0 :=
   cauchyJump_of_rootMultiplicity_le (by simp [rootMultiplicity_eq_zero ha])
@@ -112,7 +119,8 @@ theorem cauchyJump_C (c : R) (q : R[X]) (a : R) : cauchyJump (C c) q a = 0 := by
   · simp
   · exact cauchyJump_of_eval_ne_zero q (by simpa using hc)
 
-/-- The Cauchy index of `q / p` on `s`: the sum of the jumps of `q / p` at the points of `s`. -/
+/-- The Cauchy index of $`q / p` on {lean}`s`: the sum of the jumps of $`q / p` at the points of
+{lean}`s`. -/
 noncomputable def cauchyIndex (p q : R[X]) (s : Set R) : ℤ :=
   ∑ᶠ x ∈ s, cauchyJump p q x
 
@@ -167,7 +175,7 @@ section OrderedRing
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Only roots of `p` carry a jump of `q / p`. -/
+/-- Only roots of {lean}`p` carry a jump of $`q / p`. -/
 theorem support_cauchyJump_subset (p q : R[X]) :
     Function.support (cauchyJump p q) ⊆ p.roots.toFinset := by
   intro x hx
@@ -176,7 +184,7 @@ theorem support_cauchyJump_subset (p q : R[X]) :
   by_contra hr
   exact hx (cauchyJump_of_eval_ne_zero q (by simpa [mem_roots hp] using hr))
 
-/-- Only finitely many points carry a jump of `q / p`. -/
+/-- Only finitely many points carry a jump of $`q / p`. -/
 theorem finite_support_cauchyJump (p q : R[X]) : (Function.support (cauchyJump p q)).Finite :=
   p.roots.toFinset.finite_toSet.subset (support_cauchyJump_subset p q)
 
@@ -206,8 +214,8 @@ theorem cauchyIndex_neg_left (p q : R[X]) (s : Set R) :
     cauchyIndex (-p) q s = -cauchyIndex p q s := by
   simp_rw [cauchyIndex_def, cauchyJump_neg_left, finsum_neg_distrib]
 
-/-- Scaling the denominator by a constant `c` multiplies every Cauchy jump by the sign
-of `c`. -/
+/-- Scaling the denominator by a constant {lean}`c` multiplies every Cauchy jump by the sign
+of {lean}`c`. -/
 theorem cauchyJump_C_mul_left (c : R) (p q : R[X]) (a : R) :
     cauchyJump (C c * p) q a = sign c * cauchyJump p q a := by
   by_cases hc : c = 0
@@ -218,14 +226,14 @@ theorem cauchyJump_C_mul_left (c : R) (p q : R[X]) (a : R) :
     rootMultiplicity_C, zero_add, mul_assoc]
   split_ifs <;> simp [signRight_C_mul]
 
-/-- Scaling the denominator by a constant `c` multiplies the Cauchy index on any set by
-the sign of `c`. -/
+/-- Scaling the denominator by a constant {lean}`c` multiplies the Cauchy index on any set by
+the sign of {lean}`c`. -/
 theorem cauchyIndex_C_mul_left (c : R) (p q : R[X]) (s : Set R) :
     cauchyIndex (C c * p) q s = sign c * cauchyIndex p q s := by
   simp_rw [cauchyIndex_def, cauchyJump_C_mul_left, mul_finsum_mem]
 
-/-- Scaling the numerator by a constant `c` multiplies every Cauchy jump by the sign
-of `c`. -/
+/-- Scaling the numerator by a constant {lean}`c` multiplies every Cauchy jump by the sign
+of {lean}`c`. -/
 theorem cauchyJump_C_mul_right (c : R) (p q : R[X]) (a : R) :
     cauchyJump p (C c * q) a = sign c * cauchyJump p q a := by
   by_cases hc : c = 0
@@ -236,15 +244,15 @@ theorem cauchyJump_C_mul_right (c : R) (p q : R[X]) (a : R) :
     rootMultiplicity_C, zero_add, mul_left_comm]
   split_ifs <;> simp [signRight_C_mul]
 
-/-- Scaling the numerator by a constant `c` multiplies the Cauchy index on any set by
-the sign of `c`. -/
+/-- Scaling the numerator by a constant {lean}`c` multiplies the Cauchy index on any set by
+the sign of {lean}`c`. -/
 theorem cauchyIndex_C_mul_right (c : R) (p q : R[X]) (s : Set R) :
     cauchyIndex p (C c * q) s = sign c * cauchyIndex p q s := by
   simp_rw [cauchyIndex_def, cauchyJump_C_mul_right, mul_finsum_mem]
 
-/-- **The sign convention of the Cauchy jump.** The jump of `q / p` at `a` is `1` exactly when
-`a` is a pole of `q / p` across which its sign, which is the sign of `p * q`, changes from
-negative on the left to positive on the right. -/
+/-- *The sign convention of the Cauchy jump.* The jump of $`q / p` at {lean}`a` is $`1` exactly when
+{lean}`a` is a pole of $`q / p` across which its sign, which is the sign of $`p \cdot q`, changes
+from negative on the left to positive on the right. -/
 theorem cauchyJump_eq_one_iff {p q : R[X]} {a : R} :
     cauchyJump p q a = 1 ↔ q.rootMultiplicity a < p.rootMultiplicity a ∧
       (p * q).derivSignLeft a = -1 ∧ (p * q).derivSignRight a = 1 := by
@@ -267,9 +275,9 @@ theorem cauchyJump_eq_one_iff {p q : R[X]} {a : R} :
       cases s <;> decide
   · simp [hnm, Nat.sub_eq_zero_of_le (not_lt.mp hnm)]
 
-/-- The jump of `q / p` at `a` is `-1` exactly when `a` is a pole of `q / p` across which its
-sign, which is the sign of `p * q`, changes from positive on the left to negative on the
-right. -/
+/-- The jump of $`q / p` at {lean}`a` is $`-1` exactly when {lean}`a` is a pole of $`q / p` across
+which its sign, which is the sign of $`p \cdot q`, changes from positive on the left to negative on
+the right. -/
 theorem cauchyJump_eq_neg_one_iff {p q : R[X]} {a : R} :
     cauchyJump p q a = -1 ↔ q.rootMultiplicity a < p.rootMultiplicity a ∧
       (p * q).derivSignLeft a = 1 ∧ (p * q).derivSignRight a = -1 := by
@@ -277,7 +285,7 @@ theorem cauchyJump_eq_neg_one_iff {p q : R[X]} {a : R} :
     mul_neg,
     derivSignLeft_neg, derivSignRight_neg, neg_inj, neg_eq_iff_eq_neg]
 
-/-- The Cauchy index as a finite sum over the distinct roots of `p` in `s`. -/
+/-- The Cauchy index as a finite sum over the distinct roots of {lean}`p` in {lean}`s`. -/
 theorem cauchyIndex_eq_sum (p q : R[X]) (s : Set R) [DecidablePred (· ∈ s)] :
     cauchyIndex p q s = ∑ x ∈ p.roots.toFinset with x ∈ s, cauchyJump p q x := by
   rw [cauchyIndex_def]
@@ -288,7 +296,7 @@ theorem cauchyIndex_eq_sum (p q : R[X]) (s : Set R) [DecidablePred (· ∈ s)] :
     fun h => ⟨h.1.2, h.2⟩⟩
 
 omit [IsStrictOrderedRing R] in
-/-- The Cauchy index on a set depends only on which roots of `p` the set contains. -/
+/-- The Cauchy index on a set depends only on which roots of {lean}`p` the set contains. -/
 theorem cauchyIndex_congr_of_isRoot {p : R[X]} (q : R[X]) {s t : Set R}
     (h : ∀ r, p.IsRoot r → (r ∈ s ↔ r ∈ t)) : cauchyIndex p q s = cauchyIndex p q t := by
   rw [cauchyIndex_def, cauchyIndex_def]
@@ -317,7 +325,8 @@ theorem cauchyIndex_Ioo_eq_add {p q : R[X]} {a b c : R} (hab : a < b) (hbc : b <
     ← insert_right_Ioo hab, cauchyIndex_insert _ _ (by simp)]
   ring
 
-/-- Cancelling a common nonzero factor of `p` and `q` does not change the jumps of `q / p`. -/
+/-- Cancelling a common nonzero factor of {lean}`p` and {lean}`q` does not change the jumps of
+$`q / p`. -/
 theorem cauchyJump_mul_right (p q : R[X]) {r : R[X]} (hr : r ≠ 0) (a : R) :
     cauchyJump (p * r) (q * r) a = cauchyJump p q a := by
   by_cases hp : p = 0
@@ -329,13 +338,14 @@ theorem cauchyJump_mul_right (p q : R[X]) {r : R[X]} (hr : r ≠ 0) (a : R) :
   simp [cauchyJump_def, rootMultiplicity_mul (mul_ne_zero hp hr),
     rootMultiplicity_mul (mul_ne_zero hq hr), Nat.add_sub_add_right, hs]
 
-/-- Cancelling a common nonzero factor of `p` and `q` does not change the index of `q / p`. -/
+/-- Cancelling a common nonzero factor of {lean}`p` and {lean}`q` does not change the index of
+$`q / p`. -/
 theorem cauchyIndex_mul_right (p q : R[X]) {r : R[X]} (hr : r ≠ 0) (s : Set R) :
     cauchyIndex (p * r) (q * r) s = cauchyIndex p q s := by
   simp only [cauchyIndex_def, cauchyJump_mul_right p q hr]
 
 omit [IsStrictOrderedRing R] in
-/-- Adding a multiple of `p` to `q` does not change the jumps of `q / p`. -/
+/-- Adding a multiple of {lean}`p` to {lean}`q` does not change the jumps of $`q / p`. -/
 theorem cauchyJump_add_mul [IsDomain R] (p q r : R[X]) (a : R) :
     cauchyJump p (q + p * r) a = cauchyJump p q a := by
   by_cases hp : p = 0
@@ -365,13 +375,13 @@ theorem cauchyJump_add_mul [IsDomain R] (p q r : R[X]) (a : R) :
     omega
 
 omit [IsStrictOrderedRing R] in
-/-- Adding a multiple of `p` to `q` does not change the index of `q / p`. -/
+/-- Adding a multiple of {lean}`p` to {lean}`q` does not change the index of $`q / p`. -/
 theorem cauchyIndex_add_mul [IsDomain R] (p q r : R[X]) (s : Set R) :
     cauchyIndex p (q + p * r) s = cauchyIndex p q s := by
   simp only [cauchyIndex_def, cauchyJump_add_mul]
 
-/-- The jumps of `q / p` and of `p / q` at a point add up to half the jump of the one-sided
-signs of `p * q` there. -/
+/-- The jumps of $`q / p` and of $`p / q` at a point add up to half the jump of the one-sided
+signs of $`p \cdot q` there. -/
 theorem two_mul_cauchyJump_add_cauchyJump (p q : R[X]) (a : R) :
     2 * (cauchyJump p q a + cauchyJump q p a) =
       ((p * q).derivSignRight a : ℤ) - (p * q).derivSignLeft a := by
@@ -399,7 +409,7 @@ theorem two_mul_cauchyJump_add_cauchyJump (p q : R[X]) (a : R) :
   · simpa [Nat.sub_eq_zero_of_le h] using key _ ((Nat.odd_sub h).trans Nat.odd_add.symm)
   · simpa [Nat.sub_eq_zero_of_le h] using key _ ((Nat.odd_sub h).trans Nat.odd_add'.symm)
 
-/-- At a root of a nonzero `p`, the jump of `p' * q / p` is the sign of `q`. -/
+/-- At a root of a nonzero {lean}`p`, the jump of $`p' \cdot q / p` is the sign of {lean}`q`. -/
 theorem cauchyJump_derivative_mul {p : R[X]} (hp : p ≠ 0) (q : R[X]) {a : R}
     (ha : p.eval a = 0) : cauchyJump p (derivative p * q) a = sign (q.eval a) := by
   have hm : 0 < p.rootMultiplicity a := (rootMultiplicity_pos hp).mpr ha
@@ -426,8 +436,8 @@ theorem cauchyJump_derivative_mul {p : R[X]} (hp : p ≠ 0) (q : R[X]) {a : R}
   rw [derivSignRight_eq_signRight, ← mul_assoc, mul_comm p (derivative p), signRight_mul,
     signRight_derivative_mul hp ha, one_mul, signRight_of_eval_ne_zero hq]
 
-/-- The index of `p' * q / p` on `s` is the sum of the signs of `q` at the distinct roots of
-`p` in `s`. -/
+/-- The index of $`p' \cdot q / p` on {lean}`s` is the sum of the signs of {lean}`q` at the distinct
+roots of {lean}`p` in {lean}`s`. -/
 theorem cauchyIndex_derivative_mul (p q : R[X]) (s : Set R) [DecidablePred (· ∈ s)] :
     cauchyIndex p (derivative p * q) s =
       ∑ x ∈ p.roots.toFinset with x ∈ s, (sign (q.eval x) : ℤ) := by
@@ -438,14 +448,16 @@ theorem cauchyIndex_derivative_mul (p q : R[X]) (s : Set R) [DecidablePred (· �
   have hx : p.eval x = 0 := (mem_roots hp).mp (Multiset.mem_toFinset.mp (Finset.mem_filter.mp hx).1)
   exact cauchyJump_derivative_mul hp q hx
 
-/-- The whole-line index of `p' * q / p` is the Tarski query of `q` at the roots of `p`. -/
+/-- The whole-line index of $`p' \cdot q / p` is the Tarski query of {lean}`q` at the roots of
+{lean}`p`. -/
 theorem cauchyIndex_derivative_mul_univ (p q : R[X]) :
     cauchyIndex p (derivative p * q) univ = tarskiQuery p q := by
   classical
   rw [cauchyIndex_derivative_mul, tarskiQuery_eq_sum]
   simp
 
-/-- The index of `p' / p` on `s` is the number of distinct roots of `p` in `s`. -/
+/-- The index of $`p' / p` on {lean}`s` is the number of distinct roots of {lean}`p` in {lean}`s`.
+-/
 theorem cauchyIndex_derivative (p : R[X]) (s : Set R) [DecidablePred (· ∈ s)] :
     cauchyIndex p (derivative p) s = (p.roots.toFinset.filter (· ∈ s)).card := by
   simpa using cauchyIndex_derivative_mul p 1 s
@@ -456,11 +468,11 @@ section Field
 
 variable {R : Type*} [Field R] [LinearOrder R]
 
-/-- Reducing `q` modulo `p` does not change the jumps of `q / p`. -/
+/-- Reducing {lean}`q` modulo {lean}`p` does not change the jumps of $`q / p`. -/
 theorem cauchyJump_mod (p q : R[X]) (a : R) : cauchyJump p (q % p) a = cauchyJump p q a := by
   rw [EuclideanDomain.mod_eq_sub_mul_div, sub_eq_add_neg, ← mul_neg, cauchyJump_add_mul]
 
-/-- Reducing `q` modulo `p` does not change the index of `q / p`. -/
+/-- Reducing {lean}`q` modulo {lean}`p` does not change the index of $`q / p`. -/
 theorem cauchyIndex_mod (p q : R[X]) (s : Set R) : cauchyIndex p (q % p) s = cauchyIndex p q s := by
   simp only [cauchyIndex_def, cauchyJump_mod]
 
@@ -470,14 +482,14 @@ section RatFunc
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Over an ordered field, the jump of `q / p` is Mathlib's jump `RatFunc.jump` of the rational
-function `q / p`. -/
+/-- Over an ordered field, the jump of $`q / p` is Mathlib's jump {name}`RatFunc.jump` of the
+rational function $`q / p`. -/
 theorem cauchyJump_eq_jump_div (p q : K[X]) (a : K) :
     cauchyJump p q a = RatFunc.jump (q.toRatFunc / p.toRatFunc) a := by
   rw [cauchyJump_def, RatFunc.jump_div, derivSignRight_eq_signRight]
 
-/-- Over an ordered field, the index of `q / p` on an open interval is Mathlib's Cauchy index
-`RatFunc.cauchyIndex` of the rational function `q / p`. -/
+/-- Over an ordered field, the index of $`q / p` on an open interval is Mathlib's Cauchy index
+{name}`RatFunc.cauchyIndex` of the rational function $`q / p`. -/
 theorem cauchyIndex_Ioo_eq_cauchyIndex_div (p q : K[X]) (a b : K) :
     cauchyIndex p q (Ioo a b) = RatFunc.cauchyIndex (q.toRatFunc / p.toRatFunc) a b := by
   rw [cauchyIndex_eq_sum, RatFunc.cauchyIndex_div]

@@ -7,41 +7,44 @@ module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical values of polynomials
 
-The critical values of a polynomial `p` with coefficients in `R`, computed in an `R`-algebra
-`S` that is a domain, are the values `p(x)` at the roots `x ∈ S` of the derivative `p′`. Over
-an algebraically closed field of characteristic zero they are the finite branch values of the
-map `x ↦ p(x)` of the projective line; the point at infinity, over which a polynomial of degree
+The critical values of a polynomial $`p` with coefficients in $`R`, computed in an $`R`-algebra $`S`
+that is a domain, are the values $`p(x)` at the roots $`x \in S` of the derivative $`p'`. Over an
+algebraically closed field of characteristic zero they are the finite branch values of the map
+$`x \mapsto p(x)` of the projective line; the point at infinity, over which a polynomial of degree
 at least two is always ramified, is not part of this set.
 
-Following Mathlib's `Polynomial.rootSet`, the roots of the zero polynomial form the empty set,
+Following Mathlib's {name}`Polynomial.rootSet`, the roots of the zero polynomial form the empty set,
 so a polynomial with vanishing derivative has no critical values.
 
-The chain rule `(p ∘ q)′ = (p′ ∘ q) · q′` gives the bookkeeping for composites used in Belyi's
-construction: the critical values of `p ∘ q` lie in the image under `p` of the critical values
-of `q` together with the critical values of `p`, with equality over an algebraically closed
-field of characteristic zero when `p` and `q` are nonconstant.
+The chain rule $`(p \circ q)' = (p' \circ q) \cdot q'` gives the bookkeeping for composites used in
+Belyi's construction: the critical values of $`p \circ q` lie in the image under $`p` of the
+critical values of $`q` together with the critical values of $`p`, with equality over an
+algebraically closed field of characteristic zero when $`p` and $`q` are nonconstant.
 
 ## Main declarations
 
-* `Polynomial.criticalValues`: the critical values of `p` in `S`.
-* `Polynomial.mem_criticalValues_self_iff`: membership in the critical values of a polynomial
-  over a domain, computed in the domain itself, via roots of `p′`.
-* `Polynomial.criticalValues_comp_subset`: the critical values of a composite.
-* `Polynomial.criticalValues_comp`: equality for nonconstant polynomials over a field of
+* {forward}`Polynomial.criticalValues`: the critical values of $`p` in $`S`.
+* {forward}`Polynomial.mem_criticalValues_self_iff`: membership in the critical values of a
+  polynomial over a domain, computed in the domain itself, via roots of $`p'`.
+* {forward}`Polynomial.criticalValues_comp_subset`: the critical values of a composite.
+* {forward}`Polynomial.criticalValues_comp`: equality for nonconstant polynomials over a field of
   characteristic zero, computed in an algebraically closed field.
-* `Polynomial.algebraMap_mem_criticalValues_of_isAlgClosed`: a critical value lying in the
+* {forward}`Polynomial.algebraMap_mem_criticalValues_of_isAlgClosed`: a critical value lying in the
   coefficient field, attained in some field extension, is attained in every algebraically closed
   one.
 
 ## References
 
-* Joseph H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in
+* Joseph H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in
   Mathematics 106, Springer, 2009, Exercise 1.12 and its hint.
-* Bernhard Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004),
+* Bernhard Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004),
   253–265, §3.
 -/
 
@@ -54,14 +57,14 @@ namespace Polynomial
 variable {R S : Type*} [CommRing R] [CommRing S] [IsDomain S] [Algebra R S]
 
 variable (S) in
-/-- The critical values of `p` in `S`: the values of `p` at the roots of its derivative in `S`.
-When `S` is an algebraically closed field of characteristic zero, these are the finite branch
-values of `p` regarded as a self-map of the projective line. -/
+/-- The critical values of {lean}`p` in {lean}`S`: the values of {lean}`p` at the roots of its
+derivative in {lean}`S`. When {lean}`S` is an algebraically closed field of characteristic zero,
+these are the finite branch values of {lean}`p` regarded as a self-map of the projective line. -/
 noncomputable def criticalValues (p : R[X]) : Set S :=
   (fun x ↦ aeval x p) '' (derivative p).rootSet S
 
 variable (S) in
-/-- The critical values of `p` are the image of the roots of `p′` under `x ↦ p(x)`. -/
+/-- The critical values of {lean}`p` are the image of the roots of $`p'` under $`x \mapsto p(x)`. -/
 theorem criticalValues_def (p : R[X]) :
     p.criticalValues S = (fun x ↦ aeval x p) '' (derivative p).rootSet S :=
   (rfl)
@@ -72,7 +75,7 @@ theorem mem_criticalValues {p : R[X]} {y : S} :
   Iff.rfl
 
 /-- For a polynomial over a domain with nonzero derivative, its critical values in the domain
-itself are the values `p(x)` at the roots `x` of `p′`. -/
+itself are the values $`p(x)` at the roots $`x` of $`p'`. -/
 theorem mem_criticalValues_self_iff {p : S[X]} (hp : derivative p ≠ 0) {y : S} :
     y ∈ p.criticalValues S ↔ ∃ x, (derivative p).IsRoot x ∧ p.eval x = y := by
   simp [mem_rootSet_of_ne hp]
@@ -106,8 +109,8 @@ theorem criticalValues_map {T : Type*} [CommRing T] [Algebra R T] [Algebra T S]
     (p.map (algebraMap R T)).criticalValues S = p.criticalValues S := by
   simp [criticalValues, derivative_map, aeval_map_algebraMap]
 
-/-- The critical values of `p ∘ q` lie in the image under `p` of the critical values of `q`,
-together with the critical values of `p`. -/
+/-- The critical values of $`p \circ q` lie in the image under {lean}`p` of the critical values of
+{lean}`q`, together with the critical values of {lean}`p`. -/
 theorem criticalValues_comp_subset (p q : R[X]) :
     (p.comp q).criticalValues S ⊆ (fun y ↦ aeval y p) '' q.criticalValues S ∪
       p.criticalValues S := by
@@ -122,8 +125,8 @@ theorem criticalValues_comp_subset (p q : R[X]) :
     exact right_ne_zero_of_mul hne (by rw [map_comp, h', zero_comp])
 
 /-- Over a field of characteristic zero, computed in an algebraically closed field, the critical
-values of a composite of nonconstant polynomials are the image under `p` of the critical values
-of `q`, together with the critical values of `p`. -/
+values of a composite of nonconstant polynomials are the image under {lean}`p` of the critical
+values of {lean}`q`, together with the critical values of {lean}`p`. -/
 theorem criticalValues_comp {K L : Type*} [Field K] [CharZero K] [Field L] [IsAlgClosed L]
     [Algebra K L] {p q : K[X]} (hp : 0 < p.natDegree) (hq : 0 < q.natDegree) :
     (p.comp q).criticalValues L = (fun y ↦ aeval y p) '' q.criticalValues L ∪
@@ -153,9 +156,9 @@ theorem criticalValues_comp {K L : Type*} [Field K] [CharZero K] [Field L] [IsAl
     rw [← hxy]
     exact key x (by rw [hxy, aeval_eq_zero_of_mem_rootSet hy, mul_zero])
 
-/-- A critical value of `p ∈ K[X]` that lies in `K` and is attained at a critical point in some
-field extension `L` of `K` is also a critical value of `p` in every algebraically closed field
-extension `Ω` of `K`. -/
+/-- A critical value of $`p \in K[X]` that lies in {lean}`K` and is attained at a critical point in
+some field extension {lean}`L` of {lean}`K` is also a critical value of {lean}`p` in every
+algebraically closed field extension {lean}`Ω` of {lean}`K`. -/
 theorem algebraMap_mem_criticalValues_of_isAlgClosed {K L Ω : Type*} [Field K] [Field L]
     [Field Ω] [IsAlgClosed Ω] [Algebra K L] [Algebra K Ω] {p : K[X]} {c : K}
     (h : algebraMap K L c ∈ p.criticalValues L) : algebraMap K Ω c ∈ p.criticalValues Ω := by

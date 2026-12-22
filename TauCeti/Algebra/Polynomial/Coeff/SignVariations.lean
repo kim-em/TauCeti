@@ -8,30 +8,35 @@ module
 public import Mathlib.Algebra.Polynomial.RuleOfSigns
 public import TauCeti.Algebra.Polynomial.Coeff.List
 public import TauCeti.Data.List.SignVariations.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign variations of a polynomial and the signs of its coefficients
 
-Mathlib's `Polynomial.signVariations p` counts the sign changes in `Polynomial.coeffList p`, the
-coefficients from the leading one down. The number of sign variations depends only on the signs
-of the coefficients (`Polynomial.signVariations_congr`), so a strictly monotone ring homomorphism
-keeps it (`Polynomial.signVariations_map`), and a polynomial with nonnegative coefficients has
-none (`Polynomial.signVariations_eq_zero_of_forall_coeff_nonneg`). There is at most one sign
+Mathlib's {name}`Polynomial.signVariations` of $`p` counts the sign changes in
+{name}`Polynomial.coeffList` of $`p`, the coefficients from the leading one down. The number of sign
+variations depends only on the signs of the coefficients
+({forward}`Polynomial.signVariations_congr`), so a strictly monotone ring homomorphism keeps it
+({forward}`Polynomial.signVariations_map`), and a polynomial with nonnegative coefficients has none
+({forward}`Polynomial.signVariations_eq_zero_of_forall_coeff_nonneg`). There is at most one sign
 variation if every coefficient of higher degree than a positive coefficient is nonnegative
-(`Polynomial.signVariations_le_one_of_coeff_pos_imp_nonneg`). The sign variations can also be
-read off any list of coefficients of degree at most `N ≥ natDegree p` in increasing degree
-(`Polynomial.signVariations_eq_signVariations_map_coeff_range`), which is how they are computed
-from a coefficient formula. Over an ordered ring, coefficients that are nonpositive below some
-degree and nonnegative from it on give at most one sign variation
-(`Polynomial.signVariations_le_one_of_coeff_nonpos_of_coeff_nonneg`).
+({forward}`Polynomial.signVariations_le_one_of_coeff_pos_imp_nonneg`). The sign variations can also
+be read off any list of coefficients of degree at most $`N \ge \operatorname{natDegree}(p)` in
+increasing degree ({forward}`Polynomial.signVariations_eq_signVariations_map_coeff_range`), which is
+how they are computed from a coefficient formula. Over an ordered ring, coefficients that are
+nonpositive below some degree and nonnegative from it on give at most one sign variation
+({forward}`Polynomial.signVariations_le_one_of_coeff_nonpos_of_coeff_nonneg`).
 
-`Polynomial.signVariations_le_one_of_coeff_pos_imp_nonneg` is adapted from B. Braams, `lean-POLY`,
-<https://github.com/bjbraams/lean-POLY>, file `POLY/RealRoots/Normal.lean`.
+{forward}`Polynomial.signVariations_le_one_of_coeff_pos_imp_nonneg` is adapted from B. Braams,
+_lean-POLY_, {url}`https://github.com/bjbraams/lean-POLY`, file POLY/RealRoots/Normal.lean.
 
-The first and last nonzero entries of `Polynomial.coeffList` have the signs of the leading
-and trailing coefficients (`Polynomial.firstSign_coeffList`, `Polynomial.lastSign_coeffList`).
-Thus the number of sign variations is even exactly when those coefficient signs agree
-(`Polynomial.even_signVariations_iff_sign_trailingCoeff_eq_sign_leadingCoeff`).
+The first and last nonzero entries of {name}`Polynomial.coeffList` have the signs of the leading and
+trailing coefficients ({forward}`Polynomial.firstSign_coeffList`,
+{forward}`Polynomial.lastSign_coeffList`). Thus the number of sign variations is even exactly when
+those coefficient signs agree
+({forward}`Polynomial.even_signVariations_iff_sign_trailingCoeff_eq_sign_leadingCoeff`).
 -/
 
 public section
@@ -79,8 +84,8 @@ theorem signVariations_eq_zero_of_forall_coeff_nonneg {p : R[X]} (h : ∀ k, 0 �
     obtain ⟨k, -, rfl⟩ := List.mem_map.mp hx
     exact h k
 
-/-- The sign variations of a polynomial of degree at most `N` are those of its coefficients of
-degree at most `N`, listed in increasing degree. -/
+/-- The sign variations of a polynomial of degree at most {lean}`N` are those of its coefficients of
+degree at most {lean}`N`, listed in increasing degree. -/
 theorem signVariations_eq_signVariations_map_coeff_range {p : R[X]} {N : ℕ}
     (hp : p.natDegree ≤ N) :
     p.signVariations = ((List.range (N + 1)).map p.coeff).signVariations := by
@@ -103,8 +108,8 @@ theorem signVariations_eq_signVariations_map_coeff_range {p : R[X]} {N : ℕ}
     List.map_reverse, List.signVariations_reverse]
   simp
 
-/-- If each positive coefficient of `P` has only nonnegative coefficients at higher degrees,
-then `P` has at most one sign variation. -/
+/-- If each positive coefficient of {lean}`P` has only nonnegative coefficients at higher degrees,
+then {lean}`P` has at most one sign variation. -/
 theorem signVariations_le_one_of_coeff_pos_imp_nonneg {P : R[X]}
     (h : ∀ k m, k ≤ m → 0 < P.coeff k → 0 ≤ P.coeff m) : P.signVariations ≤ 1 := by
   classical
@@ -142,7 +147,7 @@ theorem signVariations_le_one_of_coeff_pos_imp_nonneg {P : R[X]}
     exact hpos i
 
 /-- The first nonzero entry of the coefficient list of a polynomial, read from the top, is its
-leading coefficient, so the list has the leading sign of `leadingCoeff`. -/
+leading coefficient, so the list has the leading sign of {name}`leadingCoeff`. -/
 @[simp]
 theorem firstSign_coeffList (f : R[X]) :
     f.coeffList.firstSign = SignType.sign f.leadingCoeff := by
@@ -152,7 +157,7 @@ theorem firstSign_coeffList (f : R[X]) :
   rw [hl, List.firstSign_cons_of_ne_zero _ (leadingCoeff_ne_zero.mpr hf)]
 
 /-- The last nonzero entry of the coefficient list of a polynomial, read from the top, is its
-lowest nonzero coefficient, so the list has the trailing sign of `trailingCoeff`. -/
+lowest nonzero coefficient, so the list has the trailing sign of {name}`trailingCoeff`. -/
 @[simp]
 theorem lastSign_coeffList (f : R[X]) :
     f.coeffList.lastSign = SignType.sign f.trailingCoeff := by
@@ -160,7 +165,7 @@ theorem lastSign_coeffList (f : R[X]) :
   simp [List.firstSign_append, List.firstSign_eq_zero_iff, firstSign_coeffList,
     reverse_leadingCoeff]
 
-/-- **Parity of the sign variations.** A polynomial has an even number of sign variations in its
+/-- *Parity of the sign variations.* A polynomial has an even number of sign variations in its
 coefficients exactly when its lowest nonzero and its leading coefficient have the same sign. -/
 theorem even_signVariations_iff_sign_trailingCoeff_eq_sign_leadingCoeff (f : R[X]) :
     Even f.signVariations ↔ SignType.sign f.trailingCoeff = SignType.sign f.leadingCoeff := by
@@ -173,8 +178,8 @@ section Ring
 
 variable {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- A polynomial whose coefficients are nonpositive below some degree `m` and nonnegative from
-degree `m` on has at most one sign variation. -/
+/-- A polynomial whose coefficients are nonpositive below some degree {lean}`m` and nonnegative from
+degree {lean}`m` on has at most one sign variation. -/
 theorem signVariations_le_one_of_coeff_nonpos_of_coeff_nonneg {p : R[X]} {m : ℕ}
     (hlt : ∀ i < m, p.coeff i ≤ 0) (hge : ∀ i, m ≤ i → 0 ≤ p.coeff i) :
     p.signVariations ≤ 1 := by

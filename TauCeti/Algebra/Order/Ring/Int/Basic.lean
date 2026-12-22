@@ -8,26 +8,29 @@ module
 public import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute values of integers one step apart
 
-For an integer `k`, the absolute values of its neighbours `k + 1` and `k - 1` average to `|k|`,
-except at `k = 0`, where they average to `1`: `|k + 1| + |k - 1| = 2|k| + 2[k = 0]`. This is
-the one-step identity of the simple random walk: adding a fair sign to a walk at `k` raises the
-average of its absolute value by `1` exactly when `k = 0`.
+For an integer $`k`, the absolute values of its neighbours $`k + 1` and $`k - 1` average to $`|k|`,
+except at $`k = 0`, where they average to $`1`: $`|k + 1| + |k - 1| = 2|k| + 2[k = 0]`. This is
+the one-step identity of the simple random walk: adding a fair sign to a walk at $`k` raises the
+average of its absolute value by $`1` exactly when $`k = 0`.
 
 ## Main statements
 
-* `Int.abs_add_one_add_abs_sub_one`: `|k + 1| + |k - 1| = 2|k| + 2[k = 0]`.
-* `Int.mul_abs_le_abs_add_mul_two_mul`: if `|k| ≤ N`, then `N |l| ≤ |k + l (2N)|`.
+* {forward}`Int.abs_add_one_add_abs_sub_one`: $`|k + 1| + |k - 1| = 2|k| + 2[k = 0]`.
+* {forward}`Int.mul_abs_le_abs_add_mul_two_mul`: if $`|k| \le N`, then $`N |l| \le |k + l (2N)|`.
 -/
 
 public section
 
 namespace Int
 
-/-- For an integer `k`, `|k + 1| + |k - 1| = 2|k| + 2[k = 0]`. -/
+/-- For an integer {lean}`k`, $`|k + 1| + |k - 1| = 2|k| + 2[k = 0]`. -/
 theorem abs_add_one_add_abs_sub_one (k : ℤ) :
     |k + 1| + |k - 1| = 2 * |k| + 2 * if k = 0 then 1 else 0 := by
   split_ifs with hk
@@ -38,8 +41,8 @@ theorem abs_add_one_add_abs_sub_one (k : ℤ) :
     · rw [abs_of_pos (by omega), abs_of_nonneg (by omega), abs_of_pos h]
       ring
 
-/-- If `|k| ≤ N`, the distance from zero of the residue-class element `k + l * (2N)`
-is at least `N * |l|`. -/
+/-- If $`|k| \le N`, the distance from zero of the residue-class element $`k + l \cdot (2N)`
+is at least $`N \cdot |l|`. -/
 theorem mul_abs_le_abs_add_mul_two_mul {N k : ℤ} (hk : |k| ≤ N) (l : ℤ) :
     N * |l| ≤ |k + l * (2 * N)| := by
   have hN := (abs_nonneg k).trans hk

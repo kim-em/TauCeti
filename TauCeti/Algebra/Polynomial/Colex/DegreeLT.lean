@@ -9,34 +9,39 @@ public import Mathlib.Order.PiLex
 public import Mathlib.Algebra.Order.Hom.Monoid
 public import Mathlib.RingTheory.Polynomial.Basic
 public import TauCeti.Algebra.Polynomial.Colex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials of bounded degree as lexicographic tuples
 
-For a ring `R` with a partial order, the polynomials of degree `< n` form an additive subgroup of
-`R[X]` with its colexicographic order, and listing their coefficients from degree `n - 1` down to
-degree `0` identifies this ordered group with `Rⁿ` ordered lexicographically. For `R = ℤ`, the
-polynomials of degree at most `d` in `ℤ[t]`, ordered with `t` infinitely large, form the ordered
-group `ℤ^{d+1}` with the lexicographic order.
+For a ring $`R` with a partial order, the polynomials of degree $`< n` form an additive subgroup of
+$`R[X]` with its colexicographic order, and listing their coefficients from degree $`n - 1` down to
+degree $`0` identifies this ordered group with $`R^n` ordered lexicographically. For
+$`R = \mathbb{Z}`, the polynomials of degree at most $`d` in $`\mathbb{Z}[t]`, ordered with $`t`
+infinitely large, form the ordered group $`\mathbb{Z}^{d+1}` with the lexicographic order.
 
 ## Main declarations
 
-* `Polynomial.Colex.degreeLT R n`: the polynomials of degree `< n`, as an additive subgroup of
-  `Colex R[X]`.
-* `Polynomial.Colex.degreeLTEquiv R n`: its isomorphism of ordered additive groups with
-  `Lex (Fin n → R)`, sending `p` to `(p_{n-1}, …, p_1, p_0)`; its inverse is described by
-  `Polynomial.Colex.degreeLTEquiv_symm_apply_coeff`.
+* {forward}`Polynomial.Colex.degreeLT` applied to $`R` and $`n`: the polynomials of degree $`< n`,
+  as an additive subgroup of $`\operatorname{Colex}(R[X])`.
+* {forward}`Polynomial.Colex.degreeLTEquiv` applied to $`R` and $`n`: its isomorphism of ordered
+  additive groups with {forward_lean}`Lex (Fin n → R)`, sending $`p` to
+  $`(p_{n-1}, \ldots, p_1, p_0)`; its inverse is described by
+  {forward}`Polynomial.Colex.degreeLTEquiv_symm_apply_coeff`.
 
 ## Main results
 
-* `Polynomial.Colex.ordConnected_degreeLT`: the polynomials of degree `< n` form an order-convex
-  subset of `Colex R[X]`, so `degreeLT R n` is a convex subgroup.
-* `Polynomial.Colex.degreeLT_mono`: these subgroups increase with `n`.
+* {forward}`Polynomial.Colex.ordConnected_degreeLT`: the polynomials of degree $`< n` form an
+  order-convex subset of $`\operatorname{Colex}(R[X])`, so {forward}`Polynomial.Colex.degreeLT`
+  applied to $`R` and $`n` is a convex subgroup.
+* {forward}`Polynomial.Colex.degreeLT_mono`: these subgroups increase with $`n`.
 
 ## References
 
 * A. Myasnikov, V. Remeslennikov, D. Serbin, *Regular free length functions on Lyndon's free
-  `ℤ[t]`-group `F^{ℤ[t]}`*, Contemp. Math. 378 (2005), 37–77, §2.3.
+  $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, Contemp. Math. 378 (2005), 37–77, §2.3.
 -/
 
 public section
@@ -47,7 +52,7 @@ namespace Colex
 
 variable (R : Type*) [Ring R]
 
-/-- The polynomials of degree `< n`, as an additive subgroup of `Colex R[X]`. -/
+/-- The polynomials of degree $`< n`, as an additive subgroup of {lean}`Colex R[X]`. -/
 def degreeLT (n : ℕ) : AddSubgroup (Colex R[X]) where
   carrier := {p | ofColex p ∈ Polynomial.degreeLT R n}
   add_mem' {x y} hx hy := by
@@ -64,19 +69,20 @@ def degreeLT (n : ℕ) : AddSubgroup (Colex R[X]) where
 
 variable {R}
 
-/-- An element of `Colex R[X]` lies in `degreeLT R n` exactly when its degree is `< n`. -/
+/-- An element of {lean}`Colex R[X]` lies in {lean}`degreeLT R n` exactly when its degree is $`< n`.
+-/
 @[simp, grind =]
 theorem mem_degreeLT {n : ℕ} {x : Colex R[X]} : x ∈ degreeLT R n ↔ (ofColex x).degree < n :=
   Polynomial.mem_degreeLT
 
 variable (R) in
-/-- Only `0` has degree `< 0`. -/
+/-- Only $`0` has degree $`< 0`. -/
 @[simp]
 theorem degreeLT_zero : degreeLT R 0 = ⊥ := by
   ext x
   simp
 
-/-- The polynomials of degree `< m` have degree `< n` for `m ≤ n`. -/
+/-- The polynomials of degree $`< m` have degree $`< n` for $`m \le n`. -/
 @[gcongr, mono]
 theorem degreeLT_mono {m n : ℕ} (h : m ≤ n) : degreeLT R m ≤ degreeLT R n :=
   fun _ hx ↦ mem_degreeLT.2 ((mem_degreeLT.1 hx).trans_le (by exact_mod_cast h))
@@ -93,8 +99,8 @@ private theorem degreeLTEquivAux_apply {n : ℕ} (p : degreeLT R n) (i : Fin n) 
 
 variable [PartialOrder R]
 
-/-- The polynomials of degree `< n` form an order-convex subset of `Colex R[X]`: a polynomial lying
-between two of them has degree `< n` as well. -/
+/-- The polynomials of degree $`< n` form an order-convex subset of {lean}`Colex R[X]`: a polynomial
+lying between two of them has degree $`< n` as well. -/
 instance ordConnected_degreeLT (n : ℕ) : (degreeLT R n : Set (Colex R[X])).OrdConnected := by
   refine ⟨fun a ha b hb x hx ↦ ?_⟩
   simp only [SetLike.mem_coe, mem_degreeLT] at ha hb ⊢
@@ -132,8 +138,8 @@ private theorem degreeLTEquivAux_lt_iff {n : ℕ} {p q : degreeLT R n} :
     exact hi _ (by simpa [Fin.lt_def] using Fin.lt_rev_iff.1 hj)
 
 variable (R) in
-/-- Listing the coefficients from degree `n - 1` down to degree `0` identifies the polynomials of
-degree `< n`, ordered colexicographically, with `Rⁿ` ordered lexicographically. -/
+/-- Listing the coefficients from degree $`n - 1` down to degree $`0` identifies the polynomials of
+degree $`< n`, ordered colexicographically, with $`R^n` ordered lexicographically. -/
 noncomputable def degreeLTEquiv (n : ℕ) : degreeLT R n ≃+o Lex (Fin n → R) where
   toEquiv := degreeLTEquivAux n
   map_add' p q := ofLex.injective <| funext fun i ↦ by
@@ -148,8 +154,8 @@ theorem degreeLTEquiv_apply {n : ℕ} (p : degreeLT R n) (i : Fin n) :
     degreeLTEquiv R n p i = (ofColex (p : Colex R[X])).coeff i.rev :=
   degreeLTEquivAux_apply p i
 
-/-- The polynomial corresponding to `v : Lex (Fin n → R)` has coefficient `v (n - 1 - i)` in each
-degree `i < n` and coefficient `0` in each degree `≥ n`. -/
+/-- The polynomial corresponding to {lean}`v : Lex (Fin n → R)` has coefficient $`v(n - 1 - i)` in
+each degree $`i < n` and coefficient $`0` in each degree $`\ge n`. -/
 @[simp, grind =]
 theorem degreeLTEquiv_symm_apply_coeff {n : ℕ} (v : Lex (Fin n → R)) (i : ℕ) :
     (ofColex ((degreeLTEquiv R n).symm v : Colex R[X])).coeff i =

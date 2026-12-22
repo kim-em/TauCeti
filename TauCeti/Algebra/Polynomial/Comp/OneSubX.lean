@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 
-/-!
-# The substitution `X ↦ 1 - X`
+set_option doc.verso true
 
-The substitution `X ↦ 1 - X` is an involution of `R[X]`, so it sends only `0` to `0`, and it
-preserves the degree. These are the analogues for the reflection about `1/2` of Mathlib's
-`Polynomial.comp_neg_X_comp_neg_X` and `Polynomial.natDegree_comp_neg_X` for the reflection about
-`0`. They are used to rewrite polynomial differential operators in the variable `1 - X`, which
-exchanges the singular points `0` and `1`.
+/-!
+# The substitution $`X \mapsto 1 - X`
+
+The substitution $`X \mapsto 1 - X` is an involution of $`R[X]`, so it sends only $`0` to $`0`, and
+it preserves the degree. These are the analogues for the reflection about $`1/2` of Mathlib's
+{name (scope := "Mathlib.Algebra.Polynomial.AlgebraMap")}`Polynomial.comp_neg_X_comp_neg_X` and
+{name}`Polynomial.natDegree_comp_neg_X` for the reflection about $`0`. They are used to rewrite
+polynomial differential operators in the variable $`1 - X`, which exchanges the singular points $`0`
+and $`1`.
 -/
 
 public section
@@ -23,19 +26,19 @@ namespace Polynomial
 
 variable {R : Type*}
 
-/-- The substitution `X ↦ 1 - X` is an involution. -/
+/-- The substitution $`X \mapsto 1 - X` is an involution. -/
 @[simp]
 theorem comp_one_sub_X_comp_one_sub_X [CommRing R] (p : R[X]) :
     (p.comp (1 - X)).comp (1 - X) = p := by
   rw [comp_assoc, sub_comp, one_comp, X_comp, sub_sub_cancel, comp_X]
 
-/-- The substitution `X ↦ 1 - X` sends only the zero polynomial to zero. -/
+/-- The substitution $`X \mapsto 1 - X` sends only the zero polynomial to zero. -/
 @[simp]
 theorem comp_one_sub_X_eq_zero_iff [CommRing R] {p : R[X]} : p.comp (1 - X) = 0 ↔ p = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, zero_comp]⟩
   rw [← comp_one_sub_X_comp_one_sub_X p, h, zero_comp]
 
-/-- The substitution `X ↦ 1 - X` preserves the degree. -/
+/-- The substitution $`X \mapsto 1 - X` preserves the degree. -/
 @[simp]
 theorem natDegree_comp_one_sub_X [Ring R] {p : R[X]} :
     (p.comp (1 - X)).natDegree = p.natDegree := by

@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
 public import TauCeti.Algebra.Polynomial.QuadraticDiscriminant
 public import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.Algebra.Group.Even
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials of small degree
@@ -23,37 +26,37 @@ coefficients.
   Normalization by the leading coefficient reduces the statement to the monic case.
 * A cubic with two distinct roots in its coefficient field splits there, and conversely a
   separable split polynomial of degree at least two has two distinct roots.
-* An irreducible quartic is separable away from characteristic `2`, by Mathlib's
-  `Irreducible.separable_of_natCast_natDegree_ne_zero`: its degree `4` is then nonzero.
-* A monic quadratic `X² + aX + b` divides a depressed quartic `X⁴ + pX² + qX + r` exactly when
-  the two coefficients of the remainder of the division vanish. Over `ℤ` this reduces the search
-  for a quadratic factor of an explicit quartic to two Diophantine equations, which a reduction
-  modulo a small prime can rule out. The analogous criterion for `X⁵ + cX + d` supports
-  finite-field irreducibility tests for quintics: in degree at most five a polynomial with no
-  root and no monic quadratic factor is irreducible.
+* An irreducible quartic is separable away from characteristic $`2`, by Mathlib's
+  {name}`Irreducible.separable_of_natCast_natDegree_ne_zero`: its degree $`4` is then nonzero.
+* A monic quadratic $`X^2 + aX + b` divides a depressed quartic $`X^4 + pX^2 + qX + r` exactly when the
+  two coefficients of the remainder of the division vanish. Over $`\mathbb{Z}` this reduces the
+  search for a quadratic factor of an explicit quartic to two Diophantine equations, which a
+  reduction modulo a small prime can rule out. The analogous criterion for $`X^5 + cX + d` supports
+  finite-field irreducibility tests for quintics: in degree at most five a polynomial with no root
+  and no monic quadratic factor is irreducible.
 
-Together these turn the single test "the resolvent cubic of a quartic has a root in the base
-field" into the classical resolvent conditions — irreducible, splits completely, exactly one root
-— used by the quartic label table of `TauCeti.FieldTheory.GaloisGroups.Quartic.Basic`.
+Together these turn the single test "the resolvent cubic of a quartic has a root in the base field"
+into the classical resolvent conditions — irreducible, splits completely, exactly one root — used by
+the quartic label table of {module -checked}`TauCeti.FieldTheory.GaloisGroups.Quartic.Basic`.
 
 ## Main results
 
-* `Polynomial.separable_of_irreducible_of_natDegree_eq_four`
-* `Polynomial.exists_natDegree_eq_two_of_natDegree_eq_three_of_isRoot`
-* `Polynomial.splits_iff_isSquare_discr_of_natDegree_eq_two` and
-  `Polynomial.splits_iff_isSquare_discr_of_natDegree_eq_three_of_isRoot`
-* `Polynomial.isSquare_discr_iff_exists_isRoot_of_degree_eq_two`: **the quadratic formula**; away
-  from characteristic `2`, a quadratic has a root in the base field exactly when its discriminant
-  is a square.
-* `Polynomial.Splits.of_natDegree_eq_three_of_isRoot_of_isRoot_of_ne` and
-  `Polynomial.Splits.exists_isRoot_ne`
-* `Polynomial.X_sq_add_C_mul_X_add_C_dvd_X_pow_four_add_iff`: when a monic quadratic divides a
-  depressed quartic, by explicit division with remainder
-* `Polynomial.X_sq_add_C_mul_X_add_C_dvd_X_pow_five_add_iff`: when a monic quadratic divides
-  `X⁵ + cX + d`
-* `Polynomial.Monic.irreducible_of_degree_le_five_of_not_isRoot_of_not_quadratic_dvd` and
-  `Polynomial.irreducible_X_pow_five_add_C_mul_X_add_C`: irreducibility in degree at most five
-  from the absence of linear and monic quadratic factors
+* {forward}`Polynomial.separable_of_irreducible_of_natDegree_eq_four`
+* {forward}`Polynomial.exists_natDegree_eq_two_of_natDegree_eq_three_of_isRoot`
+* {forward}`Polynomial.splits_iff_isSquare_discr_of_natDegree_eq_two` and
+  {forward}`Polynomial.splits_iff_isSquare_discr_of_natDegree_eq_three_of_isRoot`
+* {forward}`Polynomial.isSquare_discr_iff_exists_isRoot_of_degree_eq_two`: *the quadratic formula*;
+  away from characteristic $`2`, a quadratic has a root in the base field exactly when its
+  discriminant is a square.
+* {forward}`Polynomial.Splits.of_natDegree_eq_three_of_isRoot_of_isRoot_of_ne` and
+  {forward}`Polynomial.Splits.exists_isRoot_ne`
+* {forward}`Polynomial.X_sq_add_C_mul_X_add_C_dvd_X_pow_four_add_iff`: when a monic quadratic
+  divides a depressed quartic, by explicit division with remainder
+* {forward}`Polynomial.X_sq_add_C_mul_X_add_C_dvd_X_pow_five_add_iff`: when a monic quadratic
+  divides $`X^5 + cX + d`
+* {forward}`Polynomial.Monic.irreducible_of_degree_le_five_of_not_isRoot_of_not_quadratic_dvd` and
+  {forward}`Polynomial.irreducible_X_pow_five_add_C_mul_X_add_C`: irreducibility in degree at most
+  five from the absence of linear and monic quadratic factors
 -/
 
 public section
@@ -66,7 +69,7 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- A cubic with a root `a` over a commutative ring is `(X - a)` times a quadratic. -/
+/-- A cubic with a root {lean}`a` over a commutative ring is $`(X - a)` times a quadratic. -/
 theorem exists_natDegree_eq_two_of_natDegree_eq_three_of_isRoot {g : R[X]}
     (hdeg : g.natDegree = 3) {a : R} (ha : g.IsRoot a) :
     ∃ q : R[X], q.natDegree = 2 ∧ g = (X - C a) * q := by
@@ -94,8 +97,8 @@ theorem separable_of_irreducible_of_natDegree_eq_four {f : F[X]} (hchar : ringCh
   exact mul_ne_zero htwo htwo
 
 /-- Away from characteristic two, a quadratic splits over its coefficient field exactly when its
-discriminant is a square. This is `Polynomial.splits_quadratic_iff_isSquare` read on `discr`
-rather than on a coefficient triple. -/
+discriminant is a square. This is {name}`Polynomial.splits_quadratic_iff_isSquare` read on
+{name}`discr` rather than on a coefficient triple. -/
 theorem splits_iff_isSquare_discr_of_natDegree_eq_two {q : F[X]} (hchar : ringChar F ≠ 2)
     (hdeg : q.natDegree = 2) : q.Splits ↔ IsSquare q.discr := by
   have : NeZero (2 : F) := ⟨Ring.two_ne_zero hchar⟩
@@ -106,7 +109,7 @@ theorem splits_iff_isSquare_discr_of_natDegree_eq_two {q : F[X]} (hchar : ringCh
   conv_lhs => rw [eq_quadratic_of_degree_le_two hdeg2.le]
   exact splits_quadratic_iff_isSquare
 
-/-- **The quadratic formula.** Away from characteristic `2`, a quadratic polynomial over a field
+/-- *The quadratic formula.* Away from characteristic $`2`, a quadratic polynomial over a field
 has a root in that field exactly when its discriminant is a square there. -/
 theorem isSquare_discr_iff_exists_isRoot_of_degree_eq_two [NeZero (2 : F)]
     {f : F[X]} (hf : f.degree = 2) : IsSquare f.discr ↔ ∃ x, f.IsRoot x := by
@@ -117,8 +120,8 @@ theorem isSquare_discr_iff_exists_isRoot_of_degree_eq_two [NeZero (2 : F)]
   exact ⟨fun h => h.exists_eval_eq_zero (by rw [hf]; decide),
     fun ⟨x, hx⟩ => Splits.of_natDegree_eq_two hn hx⟩
 
-/-- **Away from characteristic two, a monic cubic with a root in its coefficient field splits
-there exactly when its discriminant is a square.** The root splits off a quadratic factor whose
+/-- *Away from characteristic two, a monic cubic with a root in its coefficient field splits
+there exactly when its discriminant is a square.* The root splits off a quadratic factor whose
 discriminant differs from that of the cubic by the square of the value of the factor at the
 root. -/
 private theorem Monic.splits_iff_isSquare_discr_of_natDegree_eq_three_of_isRoot {g : F[X]}
@@ -143,8 +146,8 @@ private theorem Monic.splits_iff_isSquare_discr_of_natDegree_eq_three_of_isRoot 
   · exact Splits.of_natDegree_eq_two hqdeg hr
   · exact hquad.2 ((Ne.isUnit hr).isSquare_mul_sq_iff.mp h)
 
-/-- **Away from characteristic two, a cubic with a root in its coefficient field splits there
-exactly when its discriminant is a square.** Multiplication by the inverse leading coefficient
+/-- *Away from characteristic two, a cubic with a root in its coefficient field splits there
+exactly when its discriminant is a square.* Multiplication by the inverse leading coefficient
 reduces to the monic criterion, and changes the discriminant by a nonzero fourth power. -/
 theorem splits_iff_isSquare_discr_of_natDegree_eq_three_of_isRoot {g : F[X]}
     (hdeg : g.natDegree = 3) (hchar : ringChar F ≠ 2) {a : F} (ha : g.IsRoot a) :
@@ -192,10 +195,10 @@ theorem Splits.of_natDegree_eq_three_of_isRoot_of_isRoot_of_ne {g : F[X]} (hdeg 
   rw [hfactor, splits_mul (X_sub_C_ne_zero a) hq0]
   exact ⟨Splits.X_sub_C a, Splits.of_natDegree_eq_two hqdeg hqx⟩
 
-/-- **A separable split polynomial of degree at least two has a root away from any given
-element.** This is the converse of
-`Polynomial.Splits.of_natDegree_eq_three_of_isRoot_of_isRoot_of_ne` in the form the uniqueness of
-a root is used: a split separable polynomial has as many roots as its degree. -/
+/-- *A separable split polynomial of degree at least two has a root away from any given element.*
+This is the converse of {name}`Polynomial.Splits.of_natDegree_eq_three_of_isRoot_of_isRoot_of_ne` in
+the form the uniqueness of a root is used: a split separable polynomial has as many roots as its
+degree. -/
 theorem Splits.exists_isRoot_ne {g : F[X]} (hsplit : g.Splits) (hsep : g.Separable)
     (hdeg : 2 ≤ g.natDegree) (a : F) : ∃ x, g.IsRoot x ∧ x ≠ a := by
   have hg0 : g ≠ 0 := fun h0 => by simp [h0] at hdeg
@@ -215,10 +218,10 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **Division of a depressed quartic by a monic quadratic.** The monic quadratic `X² + aX + b`
-divides the depressed quartic `X⁴ + pX² + qX + r` exactly when the linear remainder of the
-division vanishes, that is when `q = a³ - 2ab + ap` and `r = a²b - b² + bp`. The quotient is
-`X² - aX + (a² - b + p)`. Over the zero ring both sides hold trivially. -/
+/-- *Division of a depressed quartic by a monic quadratic.* The monic quadratic $`X^2 + aX + b`
+divides the depressed quartic $`X^4 + pX^2 + qX + r` exactly when the linear remainder of the
+division vanishes, that is when $`q = a^3 - 2ab + ap` and $`r = a^2b - b^2 + bp`. The quotient is
+$`X^2 - aX + (a^2 - b + p)`. Over the zero ring both sides hold trivially. -/
 theorem X_sq_add_C_mul_X_add_C_dvd_X_pow_four_add_iff (a b p q r : R) :
     X ^ 2 + C a * X + C b ∣ X ^ 4 + C p * X ^ 2 + C q * X + C r ↔
       q = a ^ 3 - 2 * a * b + a * p ∧ r = a ^ 2 * b - b ^ 2 + b * p := by
@@ -256,8 +259,8 @@ theorem X_sq_add_C_mul_X_add_C_dvd_X_pow_four_add_iff (a b p q r : R) :
     have hc0 : r - a ^ 2 * b + b ^ 2 - b * p = 0 := by rw [hr]; ring
     rw [hdiv, hc1, hc0, C_0, zero_mul, zero_add, add_zero]
 
-/-- A monic quadratic `X² + aX + b` divides `X⁵ + cX + d` exactly when
-`a⁴ - 3a²b + b² + c = 0` and `a³b - 2ab² + d = 0`. This holds over any commutative ring. -/
+/-- A monic quadratic $`X^2 + aX + b` divides $`X^5 + cX + d` exactly when
+$`a^4 - 3a^2b + b^2 + c = 0` and $`a^3b - 2ab^2 + d = 0`. This holds over any commutative ring. -/
 theorem X_sq_add_C_mul_X_add_C_dvd_X_pow_five_add_iff (a b c d : R) :
     X ^ 2 + C a * X + C b ∣ X ^ 5 + C c * X + C d ↔
       a ^ 4 - 3 * a ^ 2 * b + b ^ 2 + c = 0 ∧ a ^ 3 * b - 2 * a * b ^ 2 + d = 0 := by
@@ -297,11 +300,11 @@ section NoZeroDivisors
 
 variable {R : Type*} [CommRing R] [NoZeroDivisors R]
 
-/-- A monic polynomial of degree between one and five over a commutative ring without zero
-divisors is irreducible as soon as it has no root and no monic quadratic factor: a proper monic
-factor of least degree has degree at most half the degree, so it is linear or quadratic.
-This extends `Polynomial.Monic.irreducible_iff_roots_eq_zero_of_degree_le_three` to degrees four
-and five. -/
+/-- A monic polynomial of degree between one and five over a commutative ring without zero divisors
+is irreducible as soon as it has no root and no monic quadratic factor: a proper monic factor of
+least degree has degree at most half the degree, so it is linear or quadratic. This extends
+{name}`Polynomial.Monic.irreducible_iff_roots_eq_zero_of_degree_le_three` to degrees four and five.
+-/
 theorem Monic.irreducible_of_degree_le_five_of_not_isRoot_of_not_quadratic_dvd {p : R[X]}
     (hp : p.Monic) (hdeg : p.natDegree ∈ Finset.Icc 1 5) (hroot : ∀ x, ¬ p.IsRoot x)
     (hquad : ∀ a b : R, ¬ X ^ 2 + C a * X + C b ∣ p) : Irreducible p := by
@@ -320,10 +323,10 @@ theorem Monic.irreducible_of_degree_le_five_of_not_isRoot_of_not_quadratic_dvd {
       rwa [hc, C_1, one_mul] at h
     rwa [← hqeq]
 
-/-- The quintic `X⁵ + cX + d` over a commutative ring without zero divisors is irreducible when
-it has no root and no pair `(a, b)` solves the two equations of
-`Polynomial.X_sq_add_C_mul_X_add_C_dvd_X_pow_five_add_iff`, that is, when it has neither a linear
-nor a monic quadratic factor. Over a finite field both conditions are finite checks. -/
+/-- The quintic $`X^5 + cX + d` over a commutative ring without zero divisors is irreducible when it
+has no root and no pair $`(a, b)` solves the two equations of
+{name}`Polynomial.X_sq_add_C_mul_X_add_C_dvd_X_pow_five_add_iff`, that is, when it has neither a
+linear nor a monic quadratic factor. Over a finite field both conditions are finite checks. -/
 theorem irreducible_X_pow_five_add_C_mul_X_add_C {c d : R}
     (hroot : ∀ x : R, x ^ 5 + c * x + d ≠ 0)
     (hquad : ∀ a b : R,

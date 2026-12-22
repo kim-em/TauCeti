@@ -9,30 +9,39 @@ public import Mathlib.Algebra.Polynomial.Module.AEval
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import TauCeti.GroupTheory.GroupAction.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial evaluation modules
 
-`Module.AEval.conj_aeval_eq_lsmul` transports the action of a polynomial evaluation to
-scalar multiplication on the associated polynomial module using `Module.AEval.of_aeval_smul`.
+{forward}`Module.AEval.conj_aeval_eq_lsmul` transports the action of a polynomial evaluation to
+scalar multiplication on the associated polynomial module using {name}`Module.AEval.of_aeval_smul`.
 
-An endomorphism `f` of an `R`-module `M` makes `M` an `R[X]`-module `Module.AEval' f`, on which
-`X` acts by `f`. The `R[X]`-linear isomorphisms `AEval' f ≃ AEval' g` are exactly the `R`-linear
-isomorphisms `e : M ≃ N` intertwining `f` and `g`, that is with `e ∘ f = g ∘ e`
-(`Module.AEval'.linearEquivEquivIntertwining`). In particular `AEval' f` and `AEval' g` are
-isomorphic exactly when some isomorphism intertwines `f` and `g`
-(`Module.AEval'.nonempty_linearEquiv_iff`), and the automorphisms of `AEval' f` are the
-automorphisms of `M` commuting with `f`. In terms of the conjugation action of the units of
-`Module.End R M`, the automorphism group of `AEval' f` is the stabilizer of `f`
-(`Module.AEval'.stabilizerMulEquiv`), and `f` and `g` are conjugate exactly when `AEval' f` and
-`AEval' g` are isomorphic (`Module.AEval'.orbitRel_iff_nonempty_linearEquiv`). So the isomorphism
-classes of the modules `AEval' f` and their automorphism groups are the orbits and stabilizers of
-this action. For a finite-dimensional vector space `M` and a nilpotent
-`f`, `AEval' f` is a module of finite length over `R[X]` killed by a power of `X`; this is how
-torsion modules over a power series ring `κ⟦t⟧` are described by nilpotent endomorphisms.
+An endomorphism $`f` of an $`R`-module $`M` makes $`M` an $`R[X]`-module {name}`Module.AEval'` of
+$`f`, on which $`X` acts by $`f`. The $`R[X]`-linear isomorphisms
+$`\operatorname{AEval}'(f) \simeq \operatorname{AEval}'(g)` are exactly the $`R`-linear isomorphisms
+$`e : M \simeq N` intertwining $`f` and $`g`, that is with $`e \circ f = g \circ e`
+({forward}`Module.AEval'.linearEquivEquivIntertwining`). In particular
+{name (full := Module.AEval')}`AEval'` of $`f` and {name (full := Module.AEval')}`AEval'` of $`g`
+are isomorphic exactly when some isomorphism intertwines $`f` and $`g`
+({forward}`Module.AEval'.nonempty_linearEquiv_iff`), and the automorphisms of
+$`\operatorname{AEval}'(f)` are the automorphisms of $`M` commuting with $`f`. In terms of the
+conjugation action of the units of $`\operatorname{End}_R(M)`, the automorphism group of
+$`\operatorname{AEval}'(f)` is the stabilizer of $`f` ({forward}`Module.AEval'.stabilizerMulEquiv`),
+and $`f` and $`g` are conjugate exactly when {name (full := Module.AEval')}`AEval'` of $`f` and
+{name (full := Module.AEval')}`AEval'` of $`g` are isomorphic
+({forward}`Module.AEval'.orbitRel_iff_nonempty_linearEquiv`). So the isomorphism classes of the
+modules {name (full := Module.AEval')}`AEval'` of $`f` and their automorphism groups are the orbits
+and stabilizers of this action. For a finite-dimensional vector space $`M` and a nilpotent $`f`,
+{name (full := Module.AEval')}`AEval'` of $`f` is a module of finite length over $`R[X]` killed by a
+power of $`X`; this is how torsion modules over a power series ring $`\kappa[[t]]` are described by
+nilpotent endomorphisms.
 
-An `R`-linear map from an `R[X]`-module into `M` turning multiplication by `X` into `f` is
-`R[X]`-linear as a map into `AEval' f` (`LinearMap.toAEval'`).
+An $`R`-linear map from an $`R[X]`-module into $`M` turning multiplication by $`X` into $`f` is
+$`R[X]`-linear as a map into {name (full := Module.AEval')}`AEval'` of $`f`
+({forward}`LinearMap.toAEval'`).
 -/
 
 public section
@@ -41,8 +50,8 @@ open Module Polynomial
 
 namespace Module.AEval
 
-/-- Transporting the action of `aeval a p` along `AEval.of R M a` gives scalar multiplication
-by `p` on `AEval R M a`. -/
+/-- Transporting the action of {lean}`aeval a p` along {lean}`AEval.of R M a` gives scalar
+multiplication by {lean}`p` on {lean}`AEval R M a`. -/
 @[simp]
 theorem conj_aeval_eq_lsmul {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [AddCommMonoid M] [Module A M] [Module R M] [IsScalarTower R A M]
@@ -62,9 +71,10 @@ section ToAEval'
 variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N] [Module R[X] N] [IsScalarTower R R[X] N]
 
-/-- **Maps into a polynomial evaluation module.** An `R`-linear map `g` from an `R[X]`-module `N`
-to `M` which turns multiplication by `X` into `f` is `R[X]`-linear as a map into `AEval' f`. This
-is the counterpart of Mathlib's `LinearMap.ofAEval` for maps into `AEval' f`. -/
+/-- *Maps into a polynomial evaluation module.* An {lean}`R`-linear map {lean}`g` from an
+$`R[X]`-module {lean}`N` to {lean}`M` which turns multiplication by {name}`X` into {lean}`f` is
+$`R[X]`-linear as a map into {lean}`AEval' f`. This is the counterpart of Mathlib's
+{name}`LinearMap.ofAEval` for maps into {lean}`AEval' f`. -/
 def _root_.LinearMap.toAEval' (g : N →ₗ[R] M) {f : Module.End R M}
     (hg : ∀ n, g ((X : R[X]) • n) = f (g n)) : N →ₗ[R[X]] AEval' f where
   toFun n := AEval'.of f (g n)
@@ -77,7 +87,7 @@ def _root_.LinearMap.toAEval' (g : N →ₗ[R] M) {f : Module.End R M}
     | monomial i a h =>
       rw [pow_succ, ← mul_assoc, mul_smul _ X, mul_smul _ X, h, AEval'.X_smul_of, hg]
 
-/-- `LinearMap.toAEval'` applies `g` and reads the result in `AEval' f`. -/
+/-- {name}`LinearMap.toAEval'` applies {lean}`g` and reads the result in {lean}`AEval' f`. -/
 @[simp]
 theorem _root_.LinearMap.toAEval'_apply (g : N →ₗ[R] M) {f : Module.End R M}
     (hg : ∀ n, g ((X : R[X]) • n) = f (g n)) (n : N) : g.toAEval' hg n = AEval'.of f (g n) :=
@@ -88,10 +98,10 @@ end ToAEval'
 variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N] (f : Module.End R M) (g : Module.End R N)
 
-/-- **Isomorphisms of polynomial evaluation modules are intertwining isomorphisms.** The
-`R[X]`-linear isomorphisms `AEval' f ≃ AEval' g` correspond to the `R`-linear isomorphisms
-`e : M ≃ N` with `e (f m) = g (e m)` for all `m`, by reading an isomorphism through
-`AEval'.of f` and `AEval'.of g`. -/
+/-- *Isomorphisms of polynomial evaluation modules are intertwining isomorphisms.* The
+$`R[X]`-linear isomorphisms {lean}`AEval' f ≃ AEval' g` correspond to the {lean}`R`-linear
+isomorphisms $`e : M \simeq N` with $`e(f(m)) = g(e(m))` for all $`m`, by reading an isomorphism
+through {lean}`AEval'.of f` and {lean}`AEval'.of g`. -/
 noncomputable def linearEquivEquivIntertwining :
     (AEval' f ≃ₗ[R[X]] AEval' g) ≃ {e : M ≃ₗ[R] N // ∀ m, e (f m) = g (e m)} where
   toFun Φ := ⟨(AEval'.of f).trans ((Φ.restrictScalars R).trans (AEval'.of g).symm), fun m ↦ by
@@ -114,16 +124,18 @@ theorem linearEquivEquivIntertwining_symm_apply_of
   simp [linearEquivEquivIntertwining, LinearEquiv.ofAEval, LinearMap.ofAEval]
 
 variable {f g} in
-/-- **Isomorphic polynomial evaluation modules.** `AEval' f` and `AEval' g` are isomorphic as
-`R[X]`-modules exactly when some `R`-linear isomorphism `e : M ≃ N` intertwines `f` and `g`. -/
+/-- *Isomorphic polynomial evaluation modules.* {lean}`AEval' f` and {lean}`AEval' g` are isomorphic
+as $`R[X]`-modules exactly when some {lean}`R`-linear isomorphism $`e : M \simeq N` intertwines
+{lean}`f` and {lean}`g`. -/
 theorem nonempty_linearEquiv_iff :
     Nonempty (AEval' f ≃ₗ[R[X]] AEval' g) ↔ ∃ e : M ≃ₗ[R] N, ∀ m, e (f m) = g (e m) :=
   (linearEquivEquivIntertwining f g).nonempty_congr.trans nonempty_subtype
 
 open MulAction ConjAct LinearMap.GeneralLinearGroup in
-/-- **The automorphism group of a polynomial evaluation module** is the centralizer of `f` among
-the units of `Module.End R M`: the stabilizer of `f` under conjugation is isomorphic to the group
-of `R[X]`-linear automorphisms of `AEval' f`, a unit `u` acting by `u` on `M`. -/
+/-- *The automorphism group of a polynomial evaluation module* is the centralizer of {lean}`f` among
+the units of {lean}`Module.End R M`: the stabilizer of {lean}`f` under conjugation is isomorphic to
+the group of $`R[X]`-linear automorphisms of {lean}`AEval' f`, a unit $`u` acting by $`u` on
+{lean}`M`. -/
 noncomputable def stabilizerMulEquiv :
     stabilizer (ConjAct (Module.End R M)ˣ) f ≃* (AEval' f ≃ₗ[R[X]] AEval' f) where
   toFun u := (linearEquivEquivIntertwining f f).symm ⟨toLinearEquiv (ofConjAct u.val), fun m ↦
@@ -150,9 +162,9 @@ theorem stabilizerMulEquiv_apply_of (u : stabilizer (ConjAct (Module.End R M)ˣ)
   simp [stabilizerMulEquiv, LinearMap.GeneralLinearGroup.toLinearEquiv]
 
 open MulAction ConjAct LinearMap.GeneralLinearGroup in
-/-- **Conjugate endomorphisms give isomorphic polynomial evaluation modules.** Two endomorphisms
-`f` and `g` of `M` are conjugate under the units of `Module.End R M` exactly when `AEval' f` and
-`AEval' g` are isomorphic `R[X]`-modules. -/
+/-- *Conjugate endomorphisms give isomorphic polynomial evaluation modules.* Two endomorphisms
+{lean}`f` and {lean}`g` of {lean}`M` are conjugate under the units of {lean}`Module.End R M` exactly
+when {lean}`AEval' f` and {lean}`AEval' g` are isomorphic $`R[X]`-modules. -/
 theorem orbitRel_iff_nonempty_linearEquiv {f g : Module.End R M} :
     orbitRel (ConjAct (Module.End R M)ˣ) (Module.End R M) f g ↔
       Nonempty (AEval' f ≃ₗ[R[X]] AEval' g) := by

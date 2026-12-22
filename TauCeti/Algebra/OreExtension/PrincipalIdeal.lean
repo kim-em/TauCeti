@@ -10,50 +10,55 @@ public import TauCeti.Algebra.OreExtension.SkewPolynomial
 public import Mathlib.RingTheory.Ideal.Span
 
 import Mathlib.RingTheory.PrincipalIdealDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left ideals of Ore extensions of division rings are principal
 
-Let `R` be a division ring and `R[X; σ, δ]` an Ore extension, with
-`X * C a = C (σ a) * X + C (δ a)`. Every nonzero Ore polynomial has a unit leading coefficient,
-so right division with remainder
-(`TauCeti.OreExtension.existsUnique_eq_mul_left_add_of_isUnit_leadingCoeff`) applies to it, and
-the usual Euclidean argument shows that every left ideal `I` is `R[X; σ, δ] * g` for any nonzero
-`g ∈ I` of least degree. In Mathlib's convention `Ideal A` is the type of left ideals of a
-noncommutative ring `A`, so this says that `R[X; σ, δ]` is an `IsPrincipalIdealRing`.
+Let $`R` be a division ring and $`R[X; \sigma, \delta]` an Ore extension, with
+$`X \cdot C(a) = C(\sigma(a)) \cdot X + C(\delta(a))`. Every nonzero Ore polynomial has a unit
+leading coefficient, so right division with remainder
+({name}`TauCeti.OreExtension.existsUnique_eq_mul_left_add_of_isUnit_leadingCoeff`) applies to it,
+and the usual Euclidean argument shows that every left ideal $`I` is $`R[X; \sigma, \delta] \cdot g`
+for any nonzero $`g \in I` of least degree. In Mathlib's convention {name}`Ideal` $`A` is the type
+of left ideals of a noncommutative ring $`A`, so this says that $`R[X; \sigma, \delta]` is an
+{name}`IsPrincipalIdealRing`.
 
-Normalizing the leading coefficient, every nonzero left ideal has exactly one generator with
-leading coefficient `1`. Through `TauCeti.OreExtension.skewPolynomialEquiv` the instance holds for
-Mathlib's `SkewPolynomial R` over a division ring, whatever the twist; for a field `k` of
-characteristic `p` this covers the ring `k{F}` of twisted polynomials, with `F * a = aᵖ * F`, and
-its analogue `L{τ}` with `τ * a = a ^ q * τ`. Combined with
-`Submodule.free_of_isPrincipalIdealRing`, every submodule of a free left module over these rings is
-free.
+Normalizing the leading coefficient, every nonzero left ideal has exactly one generator with leading
+coefficient $`1`. Through {name}`TauCeti.OreExtension.skewPolynomialEquiv` the instance holds for
+Mathlib's {name}`SkewPolynomial` $`R` over a division ring, whatever the twist; for a field $`k` of
+characteristic $`p` this covers the ring $`k\{F\}` of twisted polynomials, with
+$`F \cdot a = a^p \cdot F`, and its analogue $`L\{\tau\}` with $`\tau \cdot a = a^q \cdot \tau`.
+Combined with
+{name (scope := "TauCeti.LinearAlgebra.FreeModule.PID")}`Submodule.free_of_isPrincipalIdealRing`,
+every submodule of a free left module over these rings is free.
 
-Only left ideals are treated. The same argument for right ideals would rest on left division,
-which needs a surjective twist (`TauCeti.OreExtension.surjective_of_forall_exists_eq_X_mul_add`)
-and so is not available in `k{F}` over an imperfect field `k`.
+Only left ideals are treated. The same argument for right ideals would rest on left division, which
+needs a surjective twist ({name}`TauCeti.OreExtension.surjective_of_forall_exists_eq_X_mul_add`) and
+so is not available in $`k\{F\}` over an imperfect field $`k`.
 
 ## Main statements
 
-* `TauCeti.OreExtension.span_singleton_eq_of_isUnit_leadingCoeff`: over any ring, an element of a
-  left ideal with unit leading coefficient and least degree among the nonzero elements generates
-  the ideal.
-* `TauCeti.OreExtension.span_singleton_eq_iff_forall_natDegree_le`: over a division ring, a
-  nonzero `g` generates `I` exactly when `g ∈ I` has least degree among the nonzero elements of
-  `I`.
-* The instance `IsPrincipalIdealRing (OreExtension σ δ)` over a division ring, and the same for
-  `SkewPolynomial R`.
-* `TauCeti.OreExtension.existsUnique_leadingCoeff_eq_one_and_span_singleton_eq`: a nonzero left
-  ideal has a unique generator with leading coefficient `1`.
+* {forward}`TauCeti.OreExtension.span_singleton_eq_of_isUnit_leadingCoeff`: over any ring, an
+  element of a left ideal with unit leading coefficient and least degree among the nonzero elements
+  generates the ideal.
+* {forward}`TauCeti.OreExtension.span_singleton_eq_iff_forall_natDegree_le`: over a division ring, a
+  nonzero $`g` generates $`I` exactly when $`g \in I` has least degree among the nonzero elements of
+  $`I`.
+* The instance $`\operatorname{IsPrincipalIdealRing}(\operatorname{OreExtension}(\sigma, \delta))`
+  over a division ring, and the same for {name}`SkewPolynomial` $`R`.
+* {forward}`TauCeti.OreExtension.existsUnique_leadingCoeff_eq_one_and_span_singleton_eq`: a nonzero
+  left ideal has a unique generator with leading coefficient $`1`.
 
 ## References
 
-* O. Ore, *Theory of non-commutative polynomials*, Ann. of Math. 34 (1933), 480–508.
-* J. S. Milne, *Algebraic Groups*, Cambridge University Press, 2017, Proposition 15.48.
-* P. M. Cohn, *Free Rings and Their Relations*, second edition, Chapter 2.
-* C. Armana, E. Berardini, X. Caruso, A. Leudière, J. Nardi, F. Pazuki, *A computational approach
-  to Drinfeld modules*, arXiv:2601.02162, §3.1 (unique monic generator of left ideals of `L{τ}`).
+* O. Ore, _Theory of non-commutative polynomials_, Ann. of Math. 34 (1933), 480–508.
+* J. S. Milne, _Algebraic Groups_, Cambridge University Press, 2017, Proposition 15.48.
+* P. M. Cohn, _Free Rings and Their Relations_, second edition, Chapter 2.
+* C. Armana, E. Berardini, X. Caruso, A. Leudière, J. Nardi, F. Pazuki, *A computational approach to
+  Drinfeld modules*, arXiv:2601.02162, §3.1 (unique monic generator of left ideals of $`L\{\tau\}`).
 -/
 
 public noncomputable section
@@ -66,8 +71,8 @@ section Ring
 
 variable [Ring R] [Algebra k R] {σ : R →ₐ[k] R} {δ : SigmaDerivation σ}
 
-/-- A left ideal of `R[X; σ, δ]` is generated by any of its elements `g` with unit leading
-coefficient whose degree is at most the degree of every nonzero element of the ideal. -/
+/-- A left ideal of $`R[X; \sigma, \delta]` is generated by any of its elements {lean}`g` with unit
+leading coefficient whose degree is at most the degree of every nonzero element of the ideal. -/
 theorem span_singleton_eq_of_isUnit_leadingCoeff {I : Ideal (OreExtension σ δ)}
     {g : OreExtension σ δ} (hgI : g ∈ I) (hg : IsUnit g.leadingCoeff)
     (hmin : ∀ f ∈ I, f ≠ 0 → g.natDegree ≤ f.natDegree) : Ideal.span {g} = I := by
@@ -84,8 +89,8 @@ section DivisionRing
 
 variable [DivisionRing R] [Algebra k R] {σ : R →ₐ[k] R} {δ : SigmaDerivation σ}
 
-/-- Over a division ring, a nonzero Ore polynomial `g` generates the left ideal `I` exactly when
-`g ∈ I` and no nonzero element of `I` has smaller degree. -/
+/-- Over a division ring, a nonzero Ore polynomial {lean}`g` generates the left ideal {lean}`I`
+exactly when $`g \in I` and no nonzero element of {lean}`I` has smaller degree. -/
 theorem span_singleton_eq_iff_forall_natDegree_le {I : Ideal (OreExtension σ δ)}
     {g : OreExtension σ δ} (hg : g ≠ 0) :
     Ideal.span {g} = I ↔ g ∈ I ∧ ∀ f ∈ I, f ≠ 0 → g.natDegree ≤ f.natDegree := by
@@ -97,7 +102,7 @@ theorem span_singleton_eq_iff_forall_natDegree_le {I : Ideal (OreExtension σ δ
   rw [natDegree_mul σ.toRingHom.injective (left_ne_zero_of_mul hf0) hg]
   exact Nat.le_add_left _ _
 
-/-- **Left ideals of an Ore extension of a division ring are principal.** A left ideal is
+/-- *Left ideals of an Ore extension of a division ring are principal.* A left ideal is
 generated by any of its nonzero elements of least degree. -/
 instance : IsPrincipalIdealRing (OreExtension σ δ) where
   principal I := by
@@ -112,8 +117,8 @@ instance : IsPrincipalIdealRing (OreExtension σ δ) where
     exact ⟨g, ((span_singleton_eq_iff_forall_natDegree_le hg0).mpr
       ⟨hgI, fun f hf hf0 ↦ hgn ▸ Nat.find_min' hex ⟨f, hf, hf0, rfl⟩⟩).symm⟩
 
-/-- Over a division ring, every nonzero left ideal of `R[X; σ, δ]` has exactly one generator with
-leading coefficient `1`. -/
+/-- Over a division ring, every nonzero left ideal of $`R[X; \sigma, \delta]` has exactly one
+generator with leading coefficient $`1`. -/
 theorem existsUnique_leadingCoeff_eq_one_and_span_singleton_eq {I : Ideal (OreExtension σ δ)}
     (hI : I ≠ ⊥) : ∃! g : OreExtension σ δ, g.leadingCoeff = 1 ∧ Ideal.span {g} = I := by
   obtain ⟨g₀, hg₀⟩ := (IsPrincipalIdealRing.principal I).principal
@@ -152,8 +157,8 @@ open Multiplicative TauCeti.OreExtension
 
 variable {R : Type*} [DivisionRing R] [MulSemiringAction (Multiplicative ℕ) R]
 
-/-- **Left ideals of a skew polynomial ring over a division ring are principal.** For a field `k`
-of characteristic `p`, this applies to the ring `k{F}` of twisted polynomials. -/
+/-- *Left ideals of a skew polynomial ring over a division ring are principal.* For a field $`k`
+of characteristic $`p`, this applies to the ring $`k\{F\}` of twisted polynomials. -/
 instance : IsPrincipalIdealRing (SkewPolynomial R) :=
   let e := skewPolynomialEquiv
     (σ := (MulSemiringAction.toRingHom (Multiplicative ℕ) R (ofAdd 1)).toIntAlgHom)

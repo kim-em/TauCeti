@@ -11,31 +11,36 @@ public import Mathlib.RingTheory.Polynomial.Content
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.RingTheory.Polynomial.ContentIdeal
 import TauCeti.Algebra.Polynomial.Bivariate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bivariate specialization
 
-In the bivariate polynomial ring `R[X][Y]`, a coefficient homomorphism `evalRingHom b : R[X] →+* R`
-evaluates the inner variable `X` at `b`, yielding the univariate fiber `P(b, Y)`. Over a
+In the bivariate polynomial ring $`R[X][Y]`, the coefficient ring homomorphism
+{name (full := Polynomial.evalRingHom)}`evalRingHom` $`b : R[X] \to R` evaluates the inner variable
+$`X` at $`b`, yielding the univariate fiber $`P(b, Y)`. Over a
 nontrivial commutative ring, this inner-variable specialization of any primitive bivariate
-polynomial `F : R[X][Y]` is nonzero for every `b : R`
-(`Polynomial.IsPrimitive.map_evalRingHom_ne_zero`).
+polynomial $`F : R[X][Y]` is nonzero for every $`b : R`
+({forward}`Polynomial.IsPrimitive.map_evalRingHom_ne_zero`).
 
 ## Main results
 
-* `Polynomial.IsPrimitive.map_evalRingHom_ne_zero`: over a nontrivial commutative ring,
-  specializing the inner variable `X` of a primitive bivariate polynomial `F : R[X][Y]` at any
-  `b : R` yields a nonzero polynomial `F(b, Y)`.
-* `Polynomial.IsPrimitive.isAlgebraic_of_aevalAeval_eq_zero`: in a primitive bivariate relation,
-  algebraicity of the inner value implies algebraicity of the outer value.
-* `Polynomial.ker_aevalAeval_eq_span_of_map_eq_minpoly`: a polynomial that specializes to a
+* {forward}`Polynomial.IsPrimitive.map_evalRingHom_ne_zero`: over a nontrivial commutative ring,
+  specializing the inner variable $`X` of a primitive bivariate polynomial $`F : R[X][Y]` at any
+  $`b : R` yields a nonzero polynomial $`F(b, Y)`.
+* {forward}`Polynomial.IsPrimitive.isAlgebraic_of_aevalAeval_eq_zero`: in a primitive bivariate
+  relation, algebraicity of the inner value implies algebraicity of the outer value.
+* {forward}`Polynomial.ker_aevalAeval_eq_span_of_map_eq_minpoly`: a polynomial that specializes to a
   minimal polynomial generates the kernel of bivariate evaluation when specialization on the
   coefficients is injective.
 
 ## Provenance
 
 The kernel criterion generalizes Xiangmiao Yin's modular-polynomial argument in
-[`evalJLevel_eq_zero_iff` and `definingIdeal_eq_ker`](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Test/ModularPolynomialCurve/PlaneModel.lean#L33-L47).
+[the source's lemmas characterizing when its level evaluation vanishes and identifying its
+defining ideal with a kernel](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Test/ModularPolynomialCurve/PlaneModel.lean#L33-L47).
 -/
 
 public section
@@ -44,10 +49,10 @@ open scoped IntermediateField Polynomial.Bivariate
 
 namespace Polynomial
 
-/-- Over a nontrivial commutative ring, specializing the inner variable `X` (i.e. evaluating the
-coefficient polynomials in `R[X]`) of a primitive bivariate polynomial `F : R[X][Y]` at any scalar
-`b : R` yields a nonzero univariate polynomial `F(b, Y)` (unlike specializing the outer variable
-`Y`, which can vanish). -/
+/-- Over a nontrivial commutative ring, specializing the inner variable {name}`X` (i.e. evaluating
+the coefficient polynomials in $`R[X]`) of a primitive bivariate polynomial $`F : R[X][Y]` at any
+scalar $`b : R` yields a nonzero univariate polynomial $`F(b, Y)` (unlike specializing the outer
+variable $`Y`, which can vanish). -/
 theorem IsPrimitive.map_evalRingHom_ne_zero {R : Type*} [CommRing R] [Nontrivial R]
     {F : R[X][Y]} (hF : F.IsPrimitive) (b : R) :
     F.map (evalRingHom b) ≠ 0 := by
@@ -81,8 +86,9 @@ theorem IsPrimitive.isAlgebraic_of_aevalAeval_eq_zero
   have hz : IsAlgebraic k⟮w⟯ z := ⟨Q, hQ, hroot⟩
   exact hz.restrictScalars k
 
-/-- If specialization at `x` embeds the coefficient ring and takes `P` to the minimal
-polynomial of `y`, then `P` generates all bivariate relations between `x` and `y`. -/
+/-- If specialization at {lean}`x` embeds the coefficient ring and takes {lean}`P` to the minimal
+polynomial of {lean}`y`, then {lean}`P` generates all bivariate relations between {lean}`x` and
+{lean}`y`. -/
 theorem ker_aevalAeval_eq_span_of_map_eq_minpoly {R A B : Type*}
     [CommRing R] [Field A] [CommRing B] [Algebra R A] [Algebra R B] [Algebra A B]
     [IsScalarTower R A B] (x : A) (y : B) {P : R[X][Y]}

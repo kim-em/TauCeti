@@ -13,44 +13,50 @@ import Mathlib.Algebra.Polynomial.Degree.Domain
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.Polynomial.Monic
 import TauCeti.Algebra.Ring.IsFormallyReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of polynomial sums and products
 
-Mathlib's `Polynomial.degree_mul_le` bounds the degree of a product by the sum of the degrees.
-This file records the strict form with one factor of degree below a natural number `a` and the
-other of `natDegree` at most `n`: the product has degree below `a + n`.  Stating the bound with
-`degree` on the strict side lets the zero polynomial through on either side, which is what a
-coefficient window of prescribed length needs when it is read off polynomials that may vanish.
+Mathlib's {name}`Polynomial.degree_mul_le` bounds the degree of a product by the sum of the degrees.
+This file records the strict form with one factor of degree below a natural number $`a` and the
+other of {name}`Polynomial.natDegree` at most $`n`: the product has degree below $`a + n`. Stating
+the bound with {name}`Polynomial.degree` on the strict side lets the zero polynomial through on
+either side, which is what a coefficient window of prescribed length needs when it is read off
+polynomials that may vanish.
 
-`TauCeti.degree_mul_add_mul_lt_of_degree_lt_of_natDegree_le` combines two such product bounds
-into the coefficient window used for polynomial relations with formal degree bounds `m` and `n`;
-`Polynomial.mul_add_mul_eq_zero_of_coeff_window` uses it to show that a relation `A * q + B * p = 0`
-is forced by the vanishing of a window of coefficients.
-`Polynomial.Monic.degree_lt_of_mul_lt` cancels a monic factor `e` from such a strict bound,
-lowering it by the degree of `e`.
-`Polynomial.natDegree_multiset_prod_X_sub_C_le` bounds the degree of a product of `card s` monic
-linear factors by `card s` over any commutative ring, without the nontriviality that Mathlib's
-`Polynomial.natDegree_multiset_prod_X_sub_C_eq_card` needs.
-The monicity and degree lemmas for `X ^ n + C a * X ^ k + C b` with `k < n` are adapted from
-B. Braams, `lean-POLY`, `POLY/Resultant/Trinomial.lean` (<https://github.com/bjbraams/lean-POLY>).
-`Polynomial.natDegree_X_pow_add_C_mul_X_add_C` reads off the degree of the trinomial
-`X ^ n + C a * X + C b` for `2 ≤ n`, and `Polynomial.natDegree_comp_C_mul_X_add_C` shows
-that an affine substitution `X ↦ a X + b` with `a ≠ 0` keeps the degree, while
-`Polynomial.natDegree_comp_C_mul_X_le` shows that a rescaling `X ↦ a X` never increases it.
-`Polynomial.natDegree_comp_C_sub_C_mul_X_le` shows the same for the affine substitution
-`X ↦ a - b X` over a ring. Both follow from `Polynomial.natDegree_comp_le_of_natDegree_le_one`:
-composition with a polynomial of degree at most one does not raise the degree.
-Over a formally real semiring, the degree of `a ^ 2 + b ^ 2` is twice the larger of the degrees of
-`a` and `b` (`Polynomial.natDegree_sq_add_sq`).
-`Polynomial.sub_C_ne_zero` records that a nonconstant polynomial differs from every constant
-polynomial, and `Polynomial.natDegree_one_sub_C_mul_le` bounds the degree of `1 - C a * p` by that
-of `p`; in particular `Polynomial.natDegree_one_sub_C_mul_X_le` shows that `1 - t X` has degree at
-most one, and `Polynomial.coeff_zero_prod_one_sub_C_mul_X` that a product of such factors has
-constant term one and so is nonzero over a nontrivial ring
-(`Polynomial.prod_one_sub_C_mul_X_ne_zero`).
-`Polynomial.natDegree_sub_smul_le` lowers the degree of `q` below `n + 1` by subtracting the
-multiple of a polynomial `f` of degree `n + 1` that matches the coefficient of `X ^ (n + 1)`.
+{forward}`TauCeti.degree_mul_add_mul_lt_of_degree_lt_of_natDegree_le` combines two such product
+bounds into the coefficient window used for polynomial relations with formal degree bounds $`m` and
+$`n`; {forward}`Polynomial.mul_add_mul_eq_zero_of_coeff_window` uses it to show that a relation
+$`A \cdot q + B \cdot p = 0` is forced by the vanishing of a window of coefficients.
+{forward}`Polynomial.Monic.degree_lt_of_mul_lt` cancels a monic factor $`e` from such a strict
+bound, lowering it by the degree of $`e`. {forward}`Polynomial.natDegree_multiset_prod_X_sub_C_le`
+bounds the degree of a product of $`\operatorname{card} s` monic linear factors by
+$`\operatorname{card} s` over any commutative ring, without the nontriviality that Mathlib's
+{name (scope := "Mathlib.Algebra.Polynomial.BigOperators")}`Polynomial.natDegree_multiset_prod_X_sub_C_eq_card`
+needs. The monicity and degree lemmas for $`X^n + C(a) \cdot X^k + C(b)` with $`k < n` are adapted
+from B. Braams, lean-POLY, the file POLY/Resultant/Trinomial.lean
+({url}`https://github.com/bjbraams/lean-POLY`).
+{forward}`Polynomial.natDegree_X_pow_add_C_mul_X_add_C` reads off the degree of the trinomial
+$`X^n + C(a) \cdot X + C(b)` for $`2 \le n`, and {forward}`Polynomial.natDegree_comp_C_mul_X_add_C`
+shows that an affine substitution $`X \mapsto a X + b` with $`a \ne 0` keeps the degree, while
+{forward}`Polynomial.natDegree_comp_C_mul_X_le` shows that a rescaling $`X \mapsto a X` never
+increases it. {forward}`Polynomial.natDegree_comp_C_sub_C_mul_X_le` shows the same for the affine
+substitution $`X \mapsto a - b X` over a ring. Both follow from
+{forward}`Polynomial.natDegree_comp_le_of_natDegree_le_one`: composition with a polynomial of degree
+at most one does not raise the degree. Over a formally real semiring, the degree of $`a^2 + b^2` is
+twice the larger of the degrees of $`a` and $`b` ({forward}`Polynomial.natDegree_sq_add_sq`).
+{forward}`Polynomial.sub_C_ne_zero` records that a nonconstant polynomial differs from every
+constant polynomial, and {forward}`Polynomial.natDegree_one_sub_C_mul_le` bounds the degree of
+$`1 - C(a) \cdot p` by that of $`p`; in particular
+{forward}`Polynomial.natDegree_one_sub_C_mul_X_le` shows that $`1 - t X` has degree at most one, and
+{forward}`Polynomial.coeff_zero_prod_one_sub_C_mul_X` that a product of such factors has constant
+term one and so is nonzero over a nontrivial ring
+({forward}`Polynomial.prod_one_sub_C_mul_X_ne_zero`). {forward}`Polynomial.natDegree_sub_smul_le`
+lowers the degree of $`q` below $`n + 1` by subtracting the multiple of a polynomial $`f` of degree
+$`n + 1` that matches the coefficient of $`X^{n + 1}`.
 -/
 
 public section
@@ -61,8 +67,8 @@ open Polynomial
 
 variable {R : Type*} [Semiring R]
 
-/-- The product of a polynomial of degree below `a` with one of degree at most `n` has degree
-below `a + n`; the zero polynomial is allowed on either side. -/
+/-- The product of a polynomial of degree below {lean}`a` with one of degree at most {lean}`n` has
+degree below $`a + n`; the zero polynomial is allowed on either side. -/
 theorem _root_.Polynomial.degree_mul_lt_of_degree_lt_of_natDegree_le {A q : R[X]} {a n : ℕ}
     (hA : A.degree < a) (hq : q.natDegree ≤ n) :
     (A * q).degree < ((a + n : ℕ) : WithBot ℕ) := by
@@ -73,8 +79,8 @@ theorem _root_.Polynomial.degree_mul_lt_of_degree_lt_of_natDegree_le {A q : R[X]
         WithBot.add_lt_add_of_lt_of_le (degree_ne_bot.mpr hq0) hA (degree_le_of_natDegree_le hq)
       _ = ((a + n : ℕ) : WithBot ℕ) := by push_cast; rfl
 
-/-- Cancelling a monic factor `e` from a product of degree below `n` lowers the bound by the
-degree of `e`; the cofactor `q` may be zero. -/
+/-- Cancelling a monic factor {lean}`e` from a product of degree below {lean}`n` lowers the bound by
+the degree of {lean}`e`; the cofactor {lean}`q` may be zero. -/
 theorem _root_.Polynomial.Monic.degree_lt_of_mul_lt {e q : R[X]} {n : ℕ} (he : e.Monic)
     (h : (e * q).degree < n) : q.degree < ((n - e.natDegree : ℕ) : WithBot ℕ) := by
   nontriviality R
@@ -85,9 +91,9 @@ theorem _root_.Polynomial.Monic.degree_lt_of_mul_lt {e q : R[X]} {n : ℕ} (he :
   rw [degree_eq_natDegree hq, Nat.cast_lt]
   omega
 
-/-- A relation with multipliers of degrees below `m - j` and `n - j` has degree below
-`(m - j) + (n - j) + j`, provided the input degrees are bounded by `m` and `n`. Either input or
-multiplier may be zero. -/
+/-- A relation with multipliers of degrees below $`m - j` and $`n - j` has degree below
+$`(m - j) + (n - j) + j`, provided the input degrees are bounded by {lean}`m` and {lean}`n`. Either
+input or multiplier may be zero. -/
 theorem degree_mul_add_mul_lt_of_degree_lt_of_natDegree_le {p q A B : R[X]} {m n j : ℕ}
     (hm : p.natDegree ≤ m) (hn : q.natDegree ≤ n)
     (hA : A.degree < (m - j : ℕ)) (hB : B.degree < (n - j : ℕ)) :
@@ -99,11 +105,12 @@ theorem degree_mul_add_mul_lt_of_degree_lt_of_natDegree_le {p q A B : R[X]} {m n
   · exact (degree_mul_lt_of_degree_lt_of_natDegree_le hB hm).trans_le
       (WithBot.coe_le_coe.mpr (by omega : n - j + m ≤ (m - j) + (n - j) + j))
 
-/-- A relation `A * q + B * p = 0` is forced by the vanishing of a window of coefficients. Let `d`
-be the degree of a common divisor `g` of `p` and `q`, and let `A`, `B` have degrees below `m - d`
-and `n - d`. If the `(m - d) + (n - d)` coefficients of `A * q + B * p` in degrees
-`d, …, (m - d) + (n - d) + d - 1` vanish, the combination has degree below `d`, so the divisor `g`
-forces it to vanish; if `g = 0`, then `p = q = 0` directly. -/
+/-- A relation $`A \cdot q + B \cdot p = 0` is forced by the vanishing of a window of coefficients.
+Let $`d` be the degree of a common divisor {lean}`g` of {lean}`p` and {lean}`q`, and let {lean}`A`,
+{lean}`B` have degrees below $`m - d` and $`n - d`. If the $`(m - d) + (n - d)` coefficients of
+$`A \cdot q + B \cdot p` in degrees $`d, \ldots, (m - d) + (n - d) + d - 1` vanish, the combination
+has degree below $`d`, so the divisor {lean}`g` forces it to vanish; if $`g = 0`, then $`p = q = 0`
+directly. -/
 theorem _root_.Polynomial.mul_add_mul_eq_zero_of_coeff_window {S : Type*} [CommSemiring S]
     [NoZeroDivisors S] {p q A B g : S[X]} {m n : ℕ}
     (hm : p.natDegree ≤ m) (hn : q.natDegree ≤ n) (hgp : g ∣ p) (hgq : g ∣ q)
@@ -130,8 +137,10 @@ theorem _root_.Polynomial.mul_add_mul_eq_zero_of_coeff_window {S : Type*} [CommS
     (dvd_add (dvd_mul_of_dvd_right hgq _) (dvd_mul_of_dvd_right hgp _))
     (by rw [degree_eq_natDegree hg0]; exact hdeg)
 
-/-- A product of `card s` monic linear factors has degree at most `card s`; unlike
-`natDegree_multiset_prod_X_sub_C_eq_card`, this needs no nontriviality. -/
+/-- A product of $`\operatorname{card} s` monic linear factors has degree at most
+$`\operatorname{card} s`; unlike
+{name (scope := "Mathlib.Algebra.Polynomial.BigOperators")}`Polynomial.natDegree_multiset_prod_X_sub_C_eq_card`,
+this needs no nontriviality. -/
 theorem _root_.Polynomial.natDegree_multiset_prod_X_sub_C_le {S : Type*} [CommRing S]
     (s : Multiset S) : (s.map fun a ↦ X - C a).prod.natDegree ≤ Multiset.card s := by
   induction s using Multiset.induction_on with
@@ -145,19 +154,19 @@ theorem _root_.Polynomial.sub_C_ne_zero {S : Type*} [Ring S] {p : S[X]} (hp : 0 
     (a : S) : p - C a ≠ 0 :=
   ne_zero_of_natDegree_gt (n := 0) (by rwa [natDegree_sub_C])
 
-/-- Subtracting a constant multiple of `p` from one gives degree at most that of `p`. -/
+/-- Subtracting a constant multiple of {lean}`p` from one gives degree at most that of {lean}`p`. -/
 theorem _root_.Polynomial.natDegree_one_sub_C_mul_le {S : Type*} [Ring S] (a : S) (p : S[X]) :
     (1 - C a * p).natDegree ≤ p.natDegree :=
   (natDegree_sub_le _ _).trans (max_le (by simp) (natDegree_C_mul_le _ _))
 
-/-- The linear polynomial `1 - t X` has degree at most one. -/
+/-- The linear polynomial $`1 - t X` has degree at most one. -/
 theorem _root_.Polynomial.natDegree_one_sub_C_mul_X_le {S : Type*} [Ring S] (t : S) :
     (1 - C t * X).natDegree ≤ 1 :=
   (natDegree_one_sub_C_mul_le t X).trans natDegree_X_le
 
-/-- Over a division ring, subtracting from a polynomial `q` of degree at most `n + 1` the multiple
-of a polynomial `f` of degree `n + 1` with the same coefficient of `X ^ (n + 1)` leaves degree at
-most `n`. -/
+/-- Over a division ring, subtracting from a polynomial {lean}`q` of degree at most $`n + 1` the
+multiple of a polynomial {lean}`f` of degree $`n + 1` with the same coefficient of $`X^{n + 1}`
+leaves degree at most {lean}`n`. -/
 theorem _root_.Polynomial.natDegree_sub_smul_le {K : Type*} [DivisionRing K] {q f : K[X]} {n : ℕ}
     (hq : q.natDegree ≤ n + 1) (hf : f.natDegree = n + 1) :
     (q - (q.coeff (n + 1) / f.leadingCoeff) • f).natDegree ≤ n := by
@@ -170,18 +179,18 @@ theorem _root_.Polynomial.natDegree_sub_smul_le {K : Type*} [DivisionRing K] {q 
   · rw [coeff_eq_zero_of_natDegree_lt (p := q) (by omega),
       coeff_eq_zero_of_natDegree_lt (p := f) (by omega), mul_zero, sub_zero]
 
-/-- A finite product `∏ i ∈ s, (1 - a i X)` has constant term one. -/
+/-- A finite product $`\prod_{i \in s} (1 - a(i) X)` has constant term one. -/
 theorem _root_.Polynomial.coeff_zero_prod_one_sub_C_mul_X {ι S : Type*} [CommRing S]
     (s : Finset ι) (a : ι → S) : (∏ i ∈ s, (1 - C (a i) * X)).coeff 0 = 1 := by
   simp [coeff_zero_eq_eval_zero, eval_prod]
 
-/-- Over a nontrivial ring, a finite product `∏ i ∈ s, (1 - a i X)` is nonzero. -/
+/-- Over a nontrivial ring, a finite product $`\prod_{i \in s} (1 - a(i) X)` is nonzero. -/
 theorem _root_.Polynomial.prod_one_sub_C_mul_X_ne_zero {ι S : Type*} [CommRing S] [Nontrivial S]
     (s : Finset ι) (a : ι → S) : ∏ i ∈ s, (1 - C (a i) * X) ≠ 0 := fun h ↦ by
   simpa [h] using coeff_zero_prod_one_sub_C_mul_X s a
 
-/-- For `k < n`, the lower-order part `a Xᵏ + b` of the trinomial `Xⁿ + a Xᵏ + b` has degree
-below `n`. -/
+/-- For $`k < n`, the lower-order part $`a X^k + b` of the trinomial $`X^n + a X^k + b` has degree
+below {lean}`n`. -/
 private theorem degree_C_mul_X_pow_add_C_lt {n k : ℕ} (hkn : k < n) (a b : R) :
     (C a * X ^ k + C b).degree < (n : WithBot ℕ) :=
   lt_of_le_of_lt (b := (k : WithBot ℕ))
@@ -189,24 +198,25 @@ private theorem degree_C_mul_X_pow_add_C_lt {n k : ℕ} (hkn : k < n) (a b : R) 
       (degree_C_le.trans (by exact_mod_cast Nat.zero_le k)))
     (by exact_mod_cast hkn)
 
-/-- For `k < n`, the trinomial `Xⁿ + a Xᵏ + b` over a nontrivial semiring has degree `n`. -/
+/-- For $`k < n`, the trinomial $`X^n + a X^k + b` over a nontrivial semiring has degree {lean}`n`.
+-/
 theorem _root_.Polynomial.natDegree_X_pow_add_C_mul_X_pow_add_C [Nontrivial R] {n k : ℕ}
     (hkn : k < n) (a b : R) : (X ^ n + C a * X ^ k + C b).natDegree = n := by
   rw [add_assoc, natDegree_add_eq_left_of_degree_lt (by
     rw [degree_X_pow]; exact degree_C_mul_X_pow_add_C_lt hkn a b), natDegree_X_pow]
 
-/-- For `k < n`, the trinomial `Xⁿ + a Xᵏ + b` is monic. -/
+/-- For $`k < n`, the trinomial $`X^n + a X^k + b` is monic. -/
 theorem _root_.Polynomial.monic_X_pow_add_C_mul_X_pow_add_C {n k : ℕ} (hkn : k < n)
     (a b : R) : (X ^ n + C a * X ^ k + C b).Monic := by
   rw [add_assoc]
   exact monic_X_pow_add (degree_C_mul_X_pow_add_C_lt hkn a b)
 
-/-- For `2 ≤ n`, the trinomial `X ^ n + C a * X + C b` has degree `n`. -/
+/-- For $`2 \le n`, the trinomial {lean}`X ^ n + C a * X + C b` has degree {lean}`n`. -/
 theorem _root_.Polynomial.natDegree_X_pow_add_C_mul_X_add_C [Nontrivial R] (a b : R) {n : ℕ}
     (hn : 2 ≤ n) : (X ^ n + C a * X + C b).natDegree = n := by
   simpa only [pow_one] using natDegree_X_pow_add_C_mul_X_pow_add_C (k := 1) hn a b
 
-/-- An affine substitution `X ↦ a X + b` with `a ≠ 0` keeps the degree. -/
+/-- An affine substitution $`X \mapsto a X + b` with $`a \ne 0` keeps the degree. -/
 @[simp]
 theorem _root_.Polynomial.natDegree_comp_C_mul_X_add_C [NoZeroDivisors R] {a : R} (ha : a ≠ 0)
     (b : R) (p : R[X]) : (p.comp (C a * X + C b)).natDegree = p.natDegree := by
@@ -217,12 +227,12 @@ theorem _root_.Polynomial.natDegree_comp_le_of_natDegree_le_one {p q : R[X]}
     (hq : q.natDegree ≤ 1) : (p.comp q).natDegree ≤ p.natDegree :=
   natDegree_comp_le.trans ((Nat.mul_le_mul_left _ hq).trans_eq (mul_one _))
 
-/-- A rescaling `X ↦ a X` does not increase the degree. -/
+/-- A rescaling $`X \mapsto a X` does not increase the degree. -/
 theorem _root_.Polynomial.natDegree_comp_C_mul_X_le (a : R) (p : R[X]) :
     (p.comp (C a * X)).natDegree ≤ p.natDegree :=
   natDegree_comp_le_of_natDegree_le_one ((natDegree_C_mul_le a X).trans natDegree_X_le)
 
-/-- Composition with the affine polynomial `C a - C b * X` does not raise the degree. -/
+/-- Composition with the affine polynomial {lean}`C a - C b * X` does not raise the degree. -/
 theorem _root_.Polynomial.natDegree_comp_C_sub_C_mul_X_le {S : Type*} [Ring S] (p : S[X])
     (a b : S) : (p.comp (C a - C b * X)).natDegree ≤ p.natDegree :=
   natDegree_comp_le_of_natDegree_le_one

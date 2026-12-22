@@ -28,11 +28,12 @@ $`\mathbb{Z}`, a theorem not proved in this file. They are the value groups of t
 fields, as $`\mathbb{Z}` is that of $`\mathbb{Q}_p`.
 
 The name {forward (full := TauCeti.IsPresburgerGroup)}`IsPresburgerGroup` keeps these apart from
-Mathlib's `IsZGroup`, a group whose Sylow subgroups are cyclic.
+Mathlib's {name (scope := "Mathlib.GroupTheory.SpecificGroups.ZGroup")}`IsZGroup`, a group whose
+Sylow subgroups are cyclic.
 
 ## Main definitions
 
-* `TauCeti.IsPresburgerGroup Γ`: $`\Gamma` is a $`\mathbb{Z}`-group.
+* {forward}`TauCeti.IsPresburgerGroup` $`\Gamma`: $`\Gamma` is a $`\mathbb{Z}`-group.
 
 ## Main results
 

@@ -9,14 +9,17 @@ public import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Lenstra's rigid critical-point polynomial
 
-Over a field of characteristic zero, `TauCeti.lenstraPolynomial α` is the antiderivative of
-`X (X - 1)² (X - α)³` whose constant coefficient is zero. For `α ≠ 0, 1`, its three critical
-points have distinct derivative-root multiplicities `1, 2, 3`. Thus an affine change of variable
-identifying two such polynomials, even up to scaling and addition of a constant, must fix `0`,
-`1`, and the parameter.
+Over a field of characteristic zero, {forward_lean}`TauCeti.lenstraPolynomial α` is the
+antiderivative of $`X (X - 1)^2 (X - \alpha)^3` whose constant coefficient is zero.
+For $`\alpha \ne 0, 1`, its three
+critical points have distinct derivative-root multiplicities $`1, 2, 3`. Thus an affine change of
+variable identifying two such polynomials, even up to scaling and addition of a constant, must fix
+$`0`, $`1`, and the parameter.
 
 This is the critical-point encoding used to distinguish conjugate polynomial covers of the
 projective line in Lenstra's proof of faithfulness of the Galois action on dessins.
@@ -36,7 +39,7 @@ namespace TauCeti
 variable {K : Type*} [Field K]
 
 /-- The explicit formula for Lenstra's polynomial. In characteristic zero it has derivative
-`X (X - 1)² (X - α)³` and value zero at zero. -/
+$`X (X - 1)^2 (X - \alpha)^3` and value zero at zero. -/
 def lenstraPolynomial (α : K) : K[X] :=
   C (1 / 7) * X ^ 7 - C ((3 * α + 2) / 6) * X ^ 6 +
     C ((3 * α ^ 2 + 6 * α + 1) / 5) * X ^ 5 -
@@ -90,7 +93,7 @@ theorem _root_.Polynomial.eq_lenstraPolynomial_iff (p : K[X]) (α : K) :
   have hc := eq_C_of_derivative_eq_zero h
   exact sub_eq_zero.mp (by simpa [coeff_zero_eq_eval_zero, h0] using hc)
 
-/-- The critical points are exactly `0`, `1`, and `α`. -/
+/-- The critical points are exactly $`0`, $`1`, and {lean}`α`. -/
 theorem isRoot_derivative_lenstraPolynomial_iff (α x : K) :
     (lenstraPolynomial α).derivative.IsRoot x ↔ x = 0 ∨ x = 1 ∨ x = α := by
   simp [Polynomial.IsRoot, sub_eq_zero, or_assoc]

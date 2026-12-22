@@ -21,23 +21,22 @@ set_option doc.verso true
 /-!
 # The pointwise monoid of lower sets of an ordered group
 
-For an ordered commutative group $`\alpha`, Mathlib makes $`\operatorname{LowerSet}(\alpha)` a
-commutative monoid under the pointwise product $`s * t = \{a * b \mid a \in s, b \in t\}`, with unit
-{lean}`Set.Iic 1`. A lower set of $`\alpha` is the initial segment of a cut of $`\alpha`, and this
-product is the left sum of cuts. For a set $`M`, the cut $`M^+` has the initial segment
-$`\operatorname{lowerClosure}(M)` and the cut $`M^-` has the initial segment {name}`LowerSet.compl`
-of {name}`upperClosure` $`M`, the largest lower set disjoint from $`M`.
+For an ordered commutative group $`\alpha`, Mathlib makes {name}`LowerSet` $`\alpha` a commutative
+monoid under the pointwise product $`s * t = \{a * b \mid a \in s,\ b \in t\}`,
+with unit {lean}`Set.Iic 1`. A lower set of $`\alpha` is the initial segment of a cut of $`\alpha`,
+and this product is the left sum of cuts. For a set $`M`, the cut $`M^+` has the initial segment
+$`\operatorname{lowerClosure}(M)` and the cut $`M^-` has the initial segment {name}`UpperSet.compl`
+of $`\operatorname{upperClosure}(M)`, the largest lower set disjoint from $`M`.
 
 This file shows that the product is monotone, gives the idempotent lower sets that come from a
-submonoid, and extends lower sets along a monotone monoid homomorphism $`f`, an
-{name}`OrderMonoidHom` from $`\alpha` to $`\beta` by $`s \mapsto \operatorname{lowerClosure}(f(s))`.
-That extension preserves products, and for an injective $`f` on a linearly ordered $`\alpha` it also
-preserves and reflects the order.
+submonoid, and extends lower sets along a monotone monoid homomorphism $`f` from $`\alpha` to
+$`\beta` by $`s \mapsto \operatorname{lowerClosure}(f(s))`. That extension preserves products, and
+for an injective $`f` on a linearly ordered $`\alpha` it also preserves and reflects the order.
 
 ## Main definitions
 
-* {forward}`OrderMonoidHom.mapLowerSet` $`f`: the monoid homomorphism from {name}`LowerSet`
-  $`\alpha` to {name}`LowerSet` $`\beta`, $`s \mapsto \operatorname{lowerClosure}(f(s))`.
+* {forward}`OrderMonoidHom.mapLowerSet` $`f`: the monoid homomorphism from {name}`LowerSet` of
+  $`\alpha` to {name}`LowerSet` of $`\beta`, $`s \mapsto \operatorname{lowerClosure}(f(s))`.
 
 ## Main statements
 
@@ -210,10 +209,10 @@ theorem mapLowerSet_lowerClosure (f : α →*o β) (M : Set α) :
   obtain ⟨m, hm, ham⟩ := mem_lowerClosure.1 ha
   exact mem_lowerClosure.2 ⟨f m, ⟨m, hm, rfl⟩, f.monotone' ham⟩
 
-/-- The extension of the principal cut $`a^+ =` {lean}`LowerSet.Iic a` along {lean}`f` is the
+/-- The extension of the principal cut $`a^+` = {lean}`LowerSet.Iic a` along {lean}`f` is the
 principal cut $`(f a)^+`.
 -/
-@[to_additive (attr := simp) /-- The extension of the principal cut $`a^+ =` {lean}`LowerSet.Iic a`
+@[to_additive (attr := simp) /-- The extension of the principal cut $`a^+` = {lean}`LowerSet.Iic a`
 along {lean}`f` is the principal cut $`(f a)^+`. -/]
 theorem mapLowerSet_Iic (f : α →*o β) (a : α) :
     f.mapLowerSet (LowerSet.Iic a) = LowerSet.Iic (f a) := by

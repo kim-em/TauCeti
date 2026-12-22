@@ -9,11 +9,13 @@ public import Mathlib.Algebra.Order.Hom.Monoid
 public import Mathlib.Algebra.Order.Nonneg.Basic
 public import Mathlib.Algebra.Ring.Int.Defs
 
+set_option doc.verso true
+
 /-!
 # Nonnegative integers
 
 This file identifies nonnegative integers with natural numbers as ordered additive monoids.
-The forward map is `Int.toNat`, and the inverse map is the natural-number coercion into the
+The forward map is {name}`Int.toNat`, and the inverse map is the natural-number coercion into the
 nonnegative subtype.
 -/
 
@@ -21,7 +23,8 @@ public section
 
 namespace TauCeti
 
-/-- Nonnegative integers are order-additively equivalent to natural numbers via `Int.toNat`. -/
+/-- Nonnegative integers are order-additively equivalent to natural numbers via {name}`Int.toNat`.
+-/
 def nonnegIntOrderAddMonoidIsoNat : Nonneg ℤ ≃+o ℕ :=
   let e : ℕ ≃+o Nonneg ℤ :=
     {

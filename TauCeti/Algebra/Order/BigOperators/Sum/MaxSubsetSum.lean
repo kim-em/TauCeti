@@ -20,26 +20,25 @@ set_option doc.verso true
 # Largest subset sums
 
 For a vector $`a : \iota \to M` on a finite index type with values in a linearly ordered additive
-commutative monoid, {forward}`TauCeti.maxSubsetSum` applied to $`i` and $`a` is the largest sum of
-$`a` over a subset of $`\iota` of size $`i`, for
-$`i : \operatorname{Fin}(\operatorname{card}(\iota))`. It needs no order on the index type, and no
-compatibility of the order with addition. When addition preserves the order
+commutative monoid, {forward}`TauCeti.maxSubsetSum` of $`i` and $`a` is the largest sum of $`a` over
+a subset of $`\iota` of size $`i`, for $`i < \operatorname{card}(\iota)`. It needs no order on
+the index type, and no compatibility of the order with addition. When addition preserves the order
 ({name}`IsOrderedAddMonoid` for $`M`), it is monotone and subadditive in the vector, and on
-{forward_lean}`Fin n` it is the prefix sum of length $`i` of the decreasing rearrangement $`x`
-composed with the permutation {name}`Tuple.sortDesc` of $`x`. In an ordered additive group it is the
-least value over the levels $`c` of $`\sum_j \max(a(j) - c, 0) + i \cdot c`, so the convex functions
-$`t \mapsto \max (t - c) 0` detect it.
+{forward_lean}`Fin n` it is the prefix sum of length $`i` of the decreasing rearrangement of $`x`,
+the composition of $`x` with the permutation {name}`Tuple.sortDesc` of $`x`. In an ordered
+additive group it is the least value over the levels $`c` of
+$`\sum_{j} \max(a(j) - c, 0) + i \cdot c`, so the convex functions $`t \mapsto \max (t - c) 0`
+detect it.
 
 ## Main definitions
 
-* {forward}`TauCeti.maxSubsetSum` applied to $`i` and $`a`: the largest sum of $`i` coordinates of
-  $`a`.
+* {forward}`TauCeti.maxSubsetSum` of $`i` and $`a`: the largest sum of $`i` coordinates of $`a`.
 
 ## Main results
 
 * {forward}`TauCeti.maxSubsetSum_le_iff`, {forward}`TauCeti.sum_le_maxSubsetSum`,
-  {forward}`TauCeti.exists_sum_eq_maxSubsetSum`: $`\operatorname{maxSubsetSum}(i, a)` is the maximum
-  of the sums of $`a` over the subsets of size $`i`.
+  {forward}`TauCeti.exists_sum_eq_maxSubsetSum`: {forward}`TauCeti.maxSubsetSum` of $`i` and $`a` is
+  the maximum of the sums of $`a` over the subsets of size $`i`.
 * {forward}`TauCeti.maxSubsetSum_of_val_eq_zero`, {forward}`TauCeti.maxSubsetSum_of_val_eq_one`,
   {forward}`TauCeti.maxSubsetSum_const`, {forward}`TauCeti.maxSubsetSum_zero`: the values at sizes
   $`0` and $`1`, and on constant vectors.
@@ -49,18 +48,18 @@ $`t \mapsto \max (t - c) 0` detect it.
 * {forward}`TauCeti.le_of_sum_eq_maxSubsetSum`,
   {forward}`TauCeti.sum_eq_maxSubsetSum_of_forall_notMem_le`,
   {forward}`TauCeti.sum_eq_maxSubsetSum_iff`: in an ordered cancellative additive monoid, a set of
-  size $`i` attains $`\operatorname{maxSubsetSum}(i, a)` exactly when it carries the largest
-  coordinates of $`a`; the converse direction only needs an ordered additive monoid.
+  size $`i` attains {forward}`TauCeti.maxSubsetSum` of $`i` and $`a` exactly when it carries the
+  largest coordinates of $`a`; the converse direction only needs an ordered additive monoid.
 * {forward}`TauCeti.maxSubsetSum_mono`, {forward}`TauCeti.maxSubsetSum_add_le`: in an ordered
   additive monoid, $`\operatorname{maxSubsetSum}(i)` is monotone and subadditive.
 * {forward}`TauCeti.nsmul_sum_le_card_nsmul_maxSubsetSum`: in an ordered additive monoid,
-  $`i \cdot \sum_j a(j) \le \operatorname{card}(\iota) \cdot \operatorname{maxSubsetSum}(i, a)`.
+  $`i \cdot \sum_{j} a(j) \le \operatorname{card}(\iota) \cdot \operatorname{maxSubsetSum}(i, a)`.
 * {forward}`TauCeti.sum_max_sub_eq_of_le`: at a level $`c` below every summand, the stop-loss sum
   $`\sum \max(v(i) - c, 0)` is the linear sum $`\sum (v(i) - c)`.
 * {forward}`TauCeti.maxSubsetSum_le_sum_max_sub_add`,
   {forward}`TauCeti.exists_sum_max_sub_add_eq_maxSubsetSum`: in an ordered additive group,
-  $`\operatorname{maxSubsetSum}(i, a)` is the least value of $`\sum_j \max(a(j) - c, 0) + i \cdot c`
-  over the levels $`c`.
+  {forward}`TauCeti.maxSubsetSum` of $`i` and $`a` is the least value of
+  $`\sum_{j} \max(a(j) - c, 0) + i \cdot c` over the levels $`c`.
 * {forward}`TauCeti.prefixSum_le_maxSubsetSum`,
   {forward}`TauCeti.prefixSum_add_apply_le_maxSubsetSum`: on {forward_lean}`Fin n`, the sum of the
   first $`j` coordinates, and the sum of the first $`j - 1` coordinates and one later coordinate,
@@ -75,10 +74,9 @@ $`t \mapsto \max (t - c) 0` detect it.
 The definition follows the shape of Mathlib pull request #41898. The comparison of subset sums with
 the prefix sums of the decreasing rearrangement
 ({forward}`TauCeti.maxSubsetSum_eq_prefixSum_sortDesc`, and {name}`Antitone.sum_le_prefixSum` in
-{module}`TauCeti.Algebra.BigOperators.Finset.PartialSum`) is adapted from the source's lemma
-bounding sums of an antitone vector by its initial sums and the source's lemma bounding subset sums
-by the sum of the largest entries in `CKMA/Analysis/Convex/Majorization.lean` of the lean-CKMA
-project.
+{module}`TauCeti.Algebra.BigOperators.Finset.PartialSum`) is adapted from its lemma on sums bounded
+by the initial sums of an antitone sequence and its lemma bounding sums by the sum of the largest
+entries in the majorization file (under Analysis, Convex) of the lean-CKMA project.
 -/
 
 public section
@@ -241,7 +239,7 @@ theorem maxSubsetSum_add_le (i : Fin (Fintype.card ι)) (a b : ι → M) :
 
 /-- The largest sum of {lean}`i` coordinates is at least $`i / \operatorname{card} \iota` times the
 total:
-$`i \cdot \sum_j a(j) \le \operatorname{card}(\iota) \cdot \operatorname{maxSubsetSum}(i, a)`. -/
+$`i \cdot \sum_{j} a(j) \le \operatorname{card}(\iota) \cdot \operatorname{maxSubsetSum}(i, a)`. -/
 theorem nsmul_sum_le_card_nsmul_maxSubsetSum (i : Fin (Fintype.card ι)) (a : ι → M) :
     (i : ℕ) • ∑ j, a j ≤ Fintype.card ι • maxSubsetSum i a := by
   classical
@@ -284,7 +282,7 @@ theorem sum_max_sub_eq_of_le {α : Type*} {s : Finset α} {v : α → M} {c : M}
   sum_congr rfl fun i hi ↦ max_eq_left (sub_nonneg.2 (h i hi))
 
 /-- At every level {lean}`c`, the largest sum of {lean}`i` coordinates of {lean}`a` is at most
-$`\sum_j \max(a(j) - c, 0) + i \cdot c`. -/
+$`\sum_{j} \max(a(j) - c, 0) + i \cdot c`. -/
 theorem maxSubsetSum_le_sum_max_sub_add (i : Fin (Fintype.card ι)) (a : ι → M) (c : M) :
     maxSubsetSum i a ≤ ∑ j, max (a j - c) 0 + (i : ℕ) • c := by
   refine maxSubsetSum_le_iff.mpr fun s hs ↦ ?_
@@ -299,7 +297,8 @@ theorem maxSubsetSum_le_sum_max_sub_add (i : Fin (Fintype.card ι)) (a : ι → 
 
 /-- The bound {name}`TauCeti.maxSubsetSum_le_sum_max_sub_add` is attained: at a level $`c`
 separating {lean}`i` largest coordinates of {lean}`a` from the others,
-$`\sum_j \max(a(j) - c, 0) + i \cdot c` is the largest sum of {lean}`i` coordinates of {lean}`a`. -/
+$`\sum_{j} \max(a(j) - c, 0) + i \cdot c` is the largest sum of {lean}`i` coordinates of {lean}`a`.
+-/
 theorem exists_sum_max_sub_add_eq_maxSubsetSum (i : Fin (Fintype.card ι)) (a : ι → M) :
     ∃ c, ∑ j, max (a j - c) 0 + (i : ℕ) • c = maxSubsetSum i a := by
   classical

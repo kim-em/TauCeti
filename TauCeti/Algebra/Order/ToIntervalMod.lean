@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Algebra.Order.ToIntervalMod
 import Mathlib.GroupTheory.QuotientGroup.ModEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic functions on fundamental intervals
 
-Two `c`-periodic functions on an Archimedean linearly ordered additive group that agree on one
-interval `[a, a + c)` are equal (`Function.Periodic.eq_of_eqOn_Ico`): every point reduces modulo
-`c` to a point of `[a, a + c)`, where both functions take the value they take at the point.
+Two $`c`-periodic functions on an Archimedean linearly ordered additive group that agree on one
+interval $`[a, a + c)` are equal ({forward}`Function.Periodic.eq_of_eqOn_Ico`): every point reduces
+modulo $`c` to a point of $`[a, a + c)`, where both functions take the value they take at the point.
 
-A `c`-periodic function on an Archimedean linearly ordered additive group that is injective on
-`[0, c)` is injective on every half-open interval `[s, s + c)` of length `c`
-(`Function.Periodic.injOn_Ico`): two points of `[s, s + c)` with the same value reduce modulo `c`
-to the same point of `[0, c)`, hence to the same point of `[s, s + c)`. Such a function descends to
-an injective function on the quotient `α ⧸ zmultiples c` (`Function.Periodic.lift_injective`).
+A $`c`-periodic function on an Archimedean linearly ordered additive group that is injective on
+$`[0, c)` is injective on every half-open interval $`[s, s + c)` of length $`c`
+({forward}`Function.Periodic.injOn_Ico`): two points of $`[s, s + c)` with the same value reduce
+modulo $`c` to the same point of $`[0, c)`, hence to the same point of $`[s, s + c)`. Such a
+function descends to an injective function on the quotient $`\alpha / \operatorname{zmultiples}(c)`
+({forward}`Function.Periodic.lift_injective`).
 
-On a densely ordered Archimedean group, a function having every period in an interval `(0, ε)` is
-constant (`Function.apply_eq_of_forall_periodic_Ioo`): each point differs from `0` by a multiple of
-such a period `c` plus its remainder modulo `c`, which lies in `[0, c)` and so is either `0` or
-another such period.
+On a densely ordered Archimedean group, a function having every period in an interval
+$`(0, \varepsilon)` is constant ({forward}`Function.apply_eq_of_forall_periodic_Ioo`): each point
+differs from $`0` by a multiple of such a period $`c` plus its remainder modulo $`c`, which lies in
+$`[0, c)` and so is either $`0` or another such period.
 
-On the circle `α ⧸ zmultiples p`, with its circular order, a point `b` lies strictly between `a`
-and `a + δ`, for `0 < δ < p`, exactly when its representative in `[a, a + p)` lies in
-`(a, a + δ)` (`QuotientAddGroup.sbtw_coe_add_iff`).
+On the circle $`\alpha / \operatorname{zmultiples}(p)`, with its circular order, a point $`b` lies
+strictly between $`a` and $`a + \delta`, for $`0 < \delta < p`, exactly when its representative in
+$`[a, a + p)` lies in $`(a, a + \delta)` ({forward}`QuotientAddGroup.sbtw_coe_add_iff`).
 -/
 
 public section
@@ -38,8 +42,8 @@ namespace Function
 variable {α β : Type*} [AddCommGroup α] [LinearOrder α] [IsOrderedAddMonoid α] [Archimedean α]
   {f : α → β} {c : α}
 
-/-- A `c`-periodic function that is injective on `[0, c)` is injective on every interval
-`[s, s + c)`. -/
+/-- A {lean}`c`-periodic function that is injective on $`[0, c)` is injective on every interval
+$`[s, s + c)`. -/
 theorem Periodic.injOn_Ico (hf : Periodic f c) (hc : 0 < c) (h : Set.InjOn f (Set.Ico 0 c))
     (s : α) : Set.InjOn f (Set.Ico s (s + c)) := by
   have hred : ∀ t, f (toIcoMod hc 0 t) = f t := fun t ↦ by
@@ -51,7 +55,7 @@ theorem Periodic.injOn_Ico (hf : Periodic f c) (hc : 0 < c) (h : Set.InjOn f (Se
     (toIcoMod_eq_toIcoMod hc).2 ((toIcoMod_eq_toIcoMod hc).1 h₀)
   rwa [(toIcoMod_eq_self hc).2 ht₁, (toIcoMod_eq_self hc).2 ht₂] at hs
 
-/-- Two `c`-periodic functions that agree on an interval `[a, a + c)` are equal. -/
+/-- Two {lean}`c`-periodic functions that agree on an interval $`[a, a + c)` are equal. -/
 theorem Periodic.eq_of_eqOn_Ico {g : α → β} (hf : Periodic f c) (hg : Periodic g c) (hc : 0 < c)
     (a : α) (h : Set.EqOn f g (Set.Ico a (a + c))) : f = g :=
   funext fun t ↦ calc
@@ -59,8 +63,9 @@ theorem Periodic.eq_of_eqOn_Ico {g : α → β} (hf : Periodic f c) (hg : Period
     _ = g (toIcoMod hc a t) := h (toIcoMod_mem_Ico hc a t)
     _ = g t := by rw [toIcoMod, hg.sub_zsmul_eq]
 
-/-- A `c`-periodic function that is injective on `[0, c)` descends to an injective function on
-`α ⧸ zmultiples c`: it takes equal values exactly at points that agree modulo `c`. -/
+/-- A {lean}`c`-periodic function that is injective on $`[0, c)` descends to an injective function
+on $`\alpha / \operatorname{zmultiples}(c)`: it takes equal values exactly at points that agree
+modulo {lean}`c`. -/
 theorem Periodic.lift_injective (hf : Periodic f c) (hc : 0 < c) (h : Set.InjOn f (Set.Ico 0 c)) :
     Injective hf.lift := by
   intro x y hxy
@@ -73,8 +78,9 @@ theorem Periodic.lift_injective (hf : Periodic f c) (hc : 0 < c) (h : Set.InjOn 
       (by rw [toIcoMod, hf.sub_zsmul_eq]; exact hxy.symm)
   exact (AddCommGroup.modEq_iff_eq_mod_zmultiples.1 ((toIcoMod_inj hc).1 hst)).symm
 
-/-- **A function with all small periods is constant.** On a densely ordered Archimedean group, a
-function having every period in an interval `(0, ε)` takes the same value at every point. -/
+/-- *A function with all small periods is constant.* On a densely ordered Archimedean group, a
+function having every period in an interval $`(0, \varepsilon)` takes the same value at every point.
+-/
 theorem apply_eq_of_forall_periodic_Ioo [DenselyOrdered α] {ε : α} (hε : 0 < ε)
     (h : ∀ c ∈ Set.Ioo 0 ε, Periodic f c) (x y : α) : f x = f y := by
   -- Reduce every point modulo one small period `c`; the remainder is `0` or a smaller period.
@@ -94,9 +100,10 @@ namespace QuotientAddGroup
 variable {α : Type*} [AddCommGroup α] [LinearOrder α] [IsOrderedAddMonoid α] [Archimedean α]
   {p : α} [hp : Fact (0 < p)]
 
-/-- **Strict betweenness on a circle.** For `0 < δ < p`, a point `b` of the circle
-`α ⧸ zmultiples p` lies strictly between `a` and `a + δ` in its circular order exactly when the
-representative of `b` in `[a, a + p)` lies in the open interval `(a, a + δ)`. -/
+/-- *Strict betweenness on a circle.* For $`0 < \delta < p`, a point {lean}`b` of the circle
+$`\alpha / \operatorname{zmultiples}(p)` lies strictly between {lean}`a` and $`a + \delta` in its
+circular order exactly when the representative of {lean}`b` in $`[a, a + p)` lies in the open
+interval $`(a, a + \delta)`. -/
 theorem sbtw_coe_add_iff {a b δ : α} (hδ₀ : 0 < δ) (hδ : δ < p) :
     sbtw (a : α ⧸ AddSubgroup.zmultiples p) b ↑(a + δ) ↔
       a < toIcoMod hp.out a b ∧ toIcoMod hp.out a b < a + δ := by

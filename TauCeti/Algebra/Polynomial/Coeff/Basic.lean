@@ -8,77 +8,83 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.Operations
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Nat.Factorial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of polynomials with a degree bound
 
-Multiplication by `X ^ l` shifts a polynomial's coefficients by `l`. When its degree is
-bounded by `n`, the shifted coefficients vanish outside the window from `l` to `l + n`.
+Multiplication by $`X^l` shifts a polynomial's coefficients by $`l`. When its degree is
+bounded by $`n`, the shifted coefficients vanish outside the window from $`l` to $`l + n`.
 This identity identifies bounded coefficient rows with coefficients of shifted polynomials.
-Such a polynomial is determined by its coefficients indexed by `Fin (n + 1)`:
-`Polynomial.eq_of_natDegree_le_of_coeff_fin_eq`.
+Such a polynomial is determined by its coefficients indexed by {forward_lean}`Fin (n + 1)`:
+{forward}`Polynomial.eq_of_natDegree_le_of_coeff_fin_eq`.
 
-If `p` has smaller degree than `q`, then the largest degree at which the coefficients of `p` and
-`q` differ is the degree of `q`, where `p` has coefficient `0`.
-`Polynomial.exists_coeff_iff_of_degree_lt` records this in the form in which it decides a
+If $`p` has smaller degree than $`q`, then the largest degree at which the coefficients of $`p` and
+$`q` differ is the degree of $`q`, where $`p` has coefficient $`0`.
+{forward}`Polynomial.exists_coeff_iff_of_degree_lt` records this in the form in which it decides a
 lexicographic comparison of coefficient sequences, starting from the top degree.
 
-For `p > 0`, multiplying `(B * X ^ (p * m)).coeff j` or `(B * (X ^ p + C p * A) ^ h).coeff j` by
-`j!` produces a multiple of `p ^ m` or `p ^ h` (`Polynomial.pow_dvd_factorial_mul_coeff_mul_X_pow`
-and `Polynomial.pow_dvd_factorial_mul_coeff_mul_X_pow_add_C_mul`).
+For $`p > 0`, multiplying $`\operatorname{coeff}(B X^{p m}, j)` or
+{forward_lean (ns := Polynomial)}`(B * (X ^ p + C p * A) ^ h).coeff j` by $`j!` produces a multiple
+of $`p^m` or $`p^h` ({forward}`Polynomial.pow_dvd_factorial_mul_coeff_mul_X_pow` and
+{forward}`Polynomial.pow_dvd_factorial_mul_coeff_mul_X_pow_add_C_mul`).
 
 Over an ordered semiring, products of polynomials with nonnegative coefficients retain
-nonnegative coefficients (`Polynomial.coeff_mul_nonneg`), and multiplying on the right by a
-polynomial with nonnegative coefficients and constant term at least `1` does not decrease any
-coefficient (`Polynomial.coeff_le_coeff_mul`).
+nonnegative coefficients ({forward}`Polynomial.coeff_mul_nonneg`), and multiplying on the right by a
+polynomial with nonnegative coefficients and constant term at least $`1` does not decrease any
+coefficient ({forward}`Polynomial.coeff_le_coeff_mul`).
 
-For a bivariate polynomial `P : R[X][X]`, every coefficient `(P.coeff j).coeff i` is either zero
-or lies in the finite union `P.support.biUnion fun j ↦ (P.coeff j).coeffs`
-(`Polynomial.coeff_eq_zero_or_mem_biUnion_coeffs`).
+For a bivariate polynomial $`P : R[X][X]`, every coefficient
+$`\operatorname{coeff}(\operatorname{coeff}(P, j), i)` is either zero or lies in the finite union
+$`\bigcup_{j \in \operatorname{support}(P)} \operatorname{coeffs}(\operatorname{coeff}(P, j))`
+({forward}`Polynomial.coeff_eq_zero_or_mem_biUnion_coeffs`).
 
 We also record basic nonvanishing facts for coefficients: a polynomial with a nonzero coefficient is
-nonzero (`Polynomial.ne_zero_of_coeff_ne_zero`), and any divisor of a polynomial with nonzero
-constant term has nonzero constant term (`Polynomial.coeff_zero_ne_zero_of_dvd`).
+nonzero ({forward}`Polynomial.ne_zero_of_coeff_ne_zero`), and any divisor of a polynomial with
+nonzero constant term has nonzero constant term ({forward}`Polynomial.coeff_zero_ne_zero_of_dvd`).
 
-A nonzero coefficient of a bilinear sum `∑ x, ∑ y, c x * d y * coef x y`, over the supports of
-polynomial-valued finitely supported functions `c` and `d`, comes from nonzero coefficients of
-`c x`, `d y` and `coef x y` whose degrees add up
-(`Polynomial.exists_coeff_ne_zero_of_coeff_finsuppSum_finsuppSum_mul_ne_zero`).
+A nonzero coefficient of a bilinear sum $`\sum_x \sum_y c(x)\, d(y)\, \operatorname{coef}(x, y)`,
+over the supports of polynomial-valued finitely supported functions $`c` and $`d`, comes from
+nonzero coefficients of $`c(x)`, $`d(y)` and $`\operatorname{coef}(x, y)` whose degrees add up
+({forward}`Polynomial.exists_coeff_ne_zero_of_coeff_finsuppSum_finsuppSum_mul_ne_zero`).
 
-Comparing the coefficients of `X³` and `X²` shows that the polynomials
-`X⁴ + a X³ + b X² - a X + 1` are distinct for distinct `(a, b)`
-(`TauCeti.injective_X_pow_four_add_C_mul_X_pow_three_add_C_mul_X_sq_sub_C_mul_X_add_one`).
+Comparing the coefficients of $`X^3` and $`X^2` shows that the polynomials
+$`X^4 + a X^3 + b X^2 - a X + 1` are distinct for distinct $`(a, b)`
+({forward}`TauCeti.injective_X_pow_four_add_C_mul_X_pow_three_add_C_mul_X_sq_sub_C_mul_X_add_one`).
 -/
 
 public section
 
 namespace Polynomial
 
-/-- The coefficients of the quadratic `X² - b X + c`. -/
+/-- The coefficients of the quadratic $`X^2 - b X + c`. -/
 theorem coeff_X_sq_sub_C_mul_X_add_C {R : Type*} [Ring R] (b c : R) (i : ℕ) :
     (X ^ 2 - C b * X + C c : R[X]).coeff i =
       if i = 0 then c else if i = 1 then -b else if i = 2 then 1 else 0 := by
   rw [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul_X, coeff_C]
   rcases i with _ | _ | _ | i <;> simp
 
-/-- The coefficients of `X ^ l * p` vanish outside the window from `l` to `l + n`
-when `p.natDegree ≤ n`. -/
+/-- The coefficients of $`X^l \cdot p` vanish outside the window from {lean}`l` to $`l + n`
+when {lean}`p.natDegree ≤ n`. -/
 theorem coeff_X_pow_mul_of_natDegree_le {R : Type*} [Semiring R]
     {p : R[X]} {n : ℕ} (hp : p.natDegree ≤ n) (l d : ℕ) :
     (X ^ l * p).coeff d = if l ≤ d ∧ d ≤ l + n then p.coeff (d - l) else 0 := by
   grind [coeff_X_pow_mul', coeff_eq_zero_of_natDegree_lt]
 
-/-- Two polynomials of degree at most `n` are equal once their coefficients agree at every
-index `i : Fin (n + 1)`. -/
+/-- Two polynomials of degree at most {lean}`n` are equal once their coefficients agree at every
+index $`i` in {lean}`Fin (n + 1)`. -/
 theorem eq_of_natDegree_le_of_coeff_fin_eq {R : Type*} [Semiring R] {p q : R[X]} {n : ℕ}
     (hp : p.natDegree ≤ n) (hq : q.natDegree ≤ n) (h : ∀ i : Fin (n + 1), p.coeff i = q.coeff i) :
     p = q :=
   (ext_iff_natDegree_le hp hq).2 fun k hk => h ⟨k, Nat.lt_succ_of_le hk⟩
 
-/-- If `p` has smaller degree than `q`, then the largest degree at which `p` and `q` differ is the
-degree of `q`, where `p` has coefficient `0`. So for an irreflexive relation `r`, there is a
-degree `i` above which `p` and `q` agree and with `r (p.coeff i) (q.coeff i)` exactly when
-`r 0 q.leadingCoeff`. -/
+/-- If {lean}`p` has smaller degree than {lean}`q`, then the largest degree at which {lean}`p` and
+{lean}`q` differ is the degree of {lean}`q`, where {lean}`p` has coefficient $`0`. So for an
+irreflexive relation {lean}`r`, there is a degree $`i` above which {lean}`p` and {lean}`q` agree and
+with $`r(\operatorname{coeff}(p, i), \operatorname{coeff}(q, i))` exactly when
+{lean}`r 0 q.leadingCoeff`. -/
 theorem exists_coeff_iff_of_degree_lt {R : Type*} [Semiring R] {r : R → R → Prop}
     (hr : ∀ a, ¬ r a a) {p q : R[X]} (h : p.degree < q.degree) :
     (∃ i, (∀ j, i < j → p.coeff j = q.coeff j) ∧ r (p.coeff i) (q.coeff i)) ↔
@@ -96,8 +102,8 @@ theorem exists_coeff_iff_of_degree_lt {R : Type*} [Semiring R] {r : R → R → 
   · rw [hpq i hgt] at hpqi
     exact absurd hpqi (hr _)
 
-/-- If `0 < p`, then `(p : R) ^ m` divides `(j.factorial : R) * (B * X ^ (p * m)).coeff j`
-over any semiring `R`. -/
+/-- If $`0 < p`, then $`(p : R)^m` divides {lean}`(j.factorial : R) * (B * X ^ (p * m)).coeff j`
+over any semiring {lean}`R`. -/
 theorem pow_dvd_factorial_mul_coeff_mul_X_pow {R : Type*} [Semiring R]
     {p : ℕ} (hp : 0 < p) (m j : ℕ) (B : R[X]) :
     (p : R) ^ m ∣ (j.factorial : R) * (B * X ^ (p * m)).coeff j := by
@@ -109,9 +115,9 @@ theorem pow_dvd_factorial_mul_coeff_mul_X_pow {R : Type*} [Semiring R]
     rw [hcast, mul_assoc]
     exact dvd_mul_right _ _
 
-/-- If `0 < p`, then `(p : R) ^ h` divides
-`(j.factorial : R) * (B * (X ^ p + C (p : R) * A) ^ h).coeff j` over any commutative semiring
-`R`. -/
+/-- If $`0 < p`, then $`(p : R)^h` divides
+{lean}`(j.factorial : R) * (B * (X ^ p + C (p : R) * A) ^ h).coeff j` over any commutative semiring
+{lean}`R`. -/
 theorem pow_dvd_factorial_mul_coeff_mul_X_pow_add_C_mul {R : Type*} [CommSemiring R]
     {p : ℕ} (hp : 0 < p) (h j : ℕ) (B A : R[X]) :
     (p : R) ^ h ∣ (j.factorial : R) * (B * (X ^ p + C (p : R) * A) ^ h).coeff j := by
@@ -137,7 +143,7 @@ theorem coeff_mul_nonneg {R : Type*} [Semiring R] [PartialOrder R] [IsOrderedRin
   exact Finset.sum_nonneg fun _ _ ↦ mul_nonneg (hp _) (hq _)
 
 /-- Multiplying a polynomial with nonnegative coefficients on the right by a polynomial with
-nonnegative coefficients and constant term at least `1` does not decrease any coefficient. -/
+nonnegative coefficients and constant term at least $`1` does not decrease any coefficient. -/
 theorem coeff_le_coeff_mul {R : Type*} [Semiring R] [PartialOrder R] [IsOrderedRing R]
     {p q : R[X]} (hp : ∀ d, 0 ≤ p.coeff d) (hq : ∀ d, 0 ≤ q.coeff d) (hq0 : 1 ≤ q.coeff 0)
     (d : ℕ) : p.coeff d ≤ (p * q).coeff d := by
@@ -148,8 +154,8 @@ theorem coeff_le_coeff_mul {R : Type*} [Semiring R] [PartialOrder R] [IsOrderedR
         (a := (d, 0)) (fun x _ ↦ mul_nonneg (hp x.1) (hq x.2))
         (Finset.mem_antidiagonal.mpr (add_zero d))
 
-/-- Every coefficient `(P.coeff j).coeff i` of a bivariate polynomial `P : R[X][X]` is either `0`
-or belongs to the finite set `P.support.biUnion fun j ↦ (P.coeff j).coeffs`. -/
+/-- Every coefficient {lean}`(P.coeff j).coeff i` of a bivariate polynomial $`P : R[X][X]` is either
+$`0` or belongs to the finite set {lean}`P.support.biUnion fun j ↦ (P.coeff j).coeffs`. -/
 theorem coeff_eq_zero_or_mem_biUnion_coeffs {R : Type*} [Semiring R] [DecidableEq R]
     (P : R[X][X]) (j i : ℕ) :
     (P.coeff j).coeff i = 0 ∨
@@ -171,10 +177,11 @@ theorem coeff_zero_ne_zero_of_dvd {R : Type*} [Semiring R] {p q : R[X]}
   obtain ⟨r, rfl⟩ := hdvd
   exact left_ne_zero_of_mul (by rwa [← mul_coeff_zero])
 
-/-- A nonzero coefficient of `X ^ m` in the bilinear sum `∑ x, ∑ y, c x * d y * coef x y`, over the
-supports of polynomial-valued finitely supported functions `c` and `d`, with matrix coefficients
-`coef x y` comes from nonzero coefficients of `X ^ i` in `c x`, `X ^ j` in `d y` and `X ^ l` in
-`coef x y` with `i + j + l = m`. -/
+/-- A nonzero coefficient of $`X^m` in the bilinear sum
+$`\sum_x \sum_y c(x)\, d(y)\, \operatorname{coef}(x, y)`, over the supports of polynomial-valued
+finitely supported functions {lean}`c` and {lean}`d`, with matrix coefficients
+$`\operatorname{coef}(x, y)` comes from nonzero coefficients of $`X^i` in $`c(x)`, $`X^j` in $`d(y)`
+and $`X^l` in $`\operatorname{coef}(x, y)` with $`i + j + l = m`. -/
 theorem exists_coeff_ne_zero_of_coeff_finsuppSum_finsuppSum_mul_ne_zero {R α β : Type*}
     [Semiring R] {coef : α → β → R[X]} {c : α →₀ R[X]} {d : β →₀ R[X]} {m : ℕ}
     (h : (c.sum fun x a => d.sum fun y b => a * b * coef x y).coeff m ≠ 0) :
@@ -198,8 +205,8 @@ namespace TauCeti
 
 open Polynomial
 
-/-- The polynomials `X⁴ + a X³ + b X² - a X + 1` over a ring `R` are distinct for distinct
-`(a, b)`: the polynomial determines `a` and `b` as its coefficients of `X³` and `X²`. -/
+/-- The polynomials $`X^4 + a X^3 + b X^2 - a X + 1` over a ring {lean}`R` are distinct for distinct
+$`(a, b)`: the polynomial determines $`a` and $`b` as its coefficients of $`X^3` and $`X^2`. -/
 theorem injective_X_pow_four_add_C_mul_X_pow_three_add_C_mul_X_sq_sub_C_mul_X_add_one
     {R : Type*} [Ring R] :
     Function.Injective fun ab : R × R ↦

@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.Polynomial.Sturm.OneSided
 public import TauCeti.Algebra.Polynomial.Eval.Infinity
 
+set_option doc.verso true
+
 /-! # Sturm–Tarski with infinite endpoints
 
 Leading coefficients and degree parity compute the sign variations at both
 infinities. These satisfy the append, negation and zero-deletion laws of
-`List.signVariations`, and are unchanged by multiplying every entry by a common
+{name}`List.signVariations`, and are unchanged by multiplying every entry by a common
 nonzero polynomial. Together with one-sided signs at finite endpoints, they give
 half-line and whole-field Sturm–Tarski identities for signed remainder chains
-and for `Polynomial.sturmSeq`, including root counts. Finite endpoints may be
+and for {name}`Polynomial.sturmSeq`, including root counts. Finite endpoints may be
 roots of any chain entry.
 -/
 
@@ -285,7 +287,7 @@ theorem exists_atBot (cs : List (Polynomial R)) (hne : ∀ p ∈ cs, p ≠ 0) :
 
 variable [IsRealClosed R]
 
-/-- Sturm–Tarski on `(a, ∞)`, using right-hand variations at any finite endpoint. -/
+/-- Sturm–Tarski on $`(a, \infty)`, using right-hand variations at any finite endpoint. -/
 theorem sum_sign_Ioi {p f : Polynomial R} {cs : List (Polynomial R)}
     (h : IsSignedRemainderSeq (p :: cs)) (hseed : IsTarskiSeed p f (cs.head?.getD 0))
     (a : R) :
@@ -307,7 +309,7 @@ theorem sum_sign_Ioi {p f : Polynomial R} {cs : List (Polynomial R)}
   have ht := sum_sign_Ioo h hseed hab
   rwa [signVariationsLeft_eq_signVariationsAt hne, hB b hBb, hf] at ht
 
-/-- Sturm–Tarski on `(-∞, b)`, using left-hand variations at any finite endpoint. -/
+/-- Sturm–Tarski on $`(-\infty, b)`, using left-hand variations at any finite endpoint. -/
 theorem sum_sign_Iio {p f : Polynomial R} {cs : List (Polynomial R)}
     (h : IsSignedRemainderSeq (p :: cs)) (hseed : IsTarskiSeed p f (cs.head?.getD 0))
     (b : R) :
@@ -347,7 +349,7 @@ theorem sum_sign_univ {p f : Polynomial R} {cs : List (Polynomial R)}
   rwa [signVariationsRight_eq_signVariationsAt hne, hB a haB, hf] at ht
 
 
-/-- Sturm–Tarski for Mathlib's sequence on `(a, ∞)`, even when `a` is a root. -/
+/-- Sturm–Tarski for Mathlib's sequence on $`(a, \infty)`, even when {lean}`a` is a root. -/
 theorem sum_sign_sturmSeq_Ioi (p f : R[X]) (a : R) :
     (signVariationsRight (sturmSeq p (f * p.derivative)) a : ℤ) -
         signVariationsAtTop (sturmSeq p (f * p.derivative)) =
@@ -360,7 +362,7 @@ theorem sum_sign_sturmSeq_Ioi (p f : R[X]) (a : R) :
   rw [sturmSeq_cons hp] at hsigned hseed ⊢
   exact sum_sign_Ioi hsigned hseed a
 
-/-- Sturm–Tarski for Mathlib's sequence on `(-∞, b)`, even when `b` is a root. -/
+/-- Sturm–Tarski for Mathlib's sequence on $`(-\infty, b)`, even when {lean}`b` is a root. -/
 theorem sum_sign_sturmSeq_Iio (p f : R[X]) (b : R) :
     (signVariationsAtBot (sturmSeq p (f * p.derivative)) : ℤ) -
         signVariationsLeft (sturmSeq p (f * p.derivative)) b =
@@ -386,7 +388,7 @@ theorem sum_sign_sturmSeq_univ (p f : R[X]) :
   rw [sturmSeq_cons hp] at hsigned hseed ⊢
   exact sum_sign_univ hsigned hseed
 
-/-- Sturm counting of distinct roots in `(a, ∞)`, with no restriction on the endpoint. -/
+/-- Sturm counting of distinct roots in $`(a, \infty)`, with no restriction on the endpoint. -/
 theorem card_roots_toFinset_Ioi (p : R[X]) (a : R) :
     (signVariationsRight (sturmSeq p p.derivative) a : ℤ) -
         signVariationsAtTop (sturmSeq p p.derivative) =
@@ -394,7 +396,7 @@ theorem card_roots_toFinset_Ioi (p : R[X]) (a : R) :
   classical
   simpa using sum_sign_sturmSeq_Ioi p 1 a
 
-/-- Sturm counting of distinct roots in `(-∞, b)`, with no restriction on the endpoint. -/
+/-- Sturm counting of distinct roots in $`(-\infty, b)`, with no restriction on the endpoint. -/
 theorem card_roots_toFinset_Iio (p : R[X]) (b : R) :
     (signVariationsAtBot (sturmSeq p p.derivative) : ℤ) -
         signVariationsLeft (sturmSeq p p.derivative) b =
@@ -402,7 +404,7 @@ theorem card_roots_toFinset_Iio (p : R[X]) (b : R) :
   classical
   simpa using sum_sign_sturmSeq_Iio p 1 b
 
-/-- Classical Sturm counting of all distinct roots of a nonzero polynomial. For `p = 0` both
+/-- Classical Sturm counting of all distinct roots of a nonzero polynomial. For $`p = 0` both
 sides are zero: `sturmSeq 0 _ = []` and `Polynomial.roots 0 = 0` by convention. -/
 theorem card_roots_toFinset_univ (p : R[X]) :
     (signVariationsAtBot (sturmSeq p p.derivative) : ℤ) -

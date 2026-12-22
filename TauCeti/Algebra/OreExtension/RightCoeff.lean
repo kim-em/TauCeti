@@ -6,48 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.OreExtension.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right coefficients of Ore polynomials
 
-An Ore extension `R[X; σ, δ]` is built on left coefficients `∑ aᵢ Xⁱ`, and these form a basis
-for every `σ`. This file treats expansions with coefficients on the right, `∑ Xⁱ * C bᵢ`.
+An Ore extension $`R[X; \sigma, \delta]` is built on left coefficients $`\sum a_i X^i`, and these
+form a basis for every $`\sigma`. This file treats expansions with coefficients on the right,
+$`\sum X^i \cdot C(b_i)`.
 
-The top coefficient of `Xⁿ * C b` is `σⁿ b`, so right expansions are unique as soon as `σ` is
-injective. If `σ` is also surjective, the rewriting rule `C (σ a) * X = X * C a - C (δ a)`
-moves every coefficient to the right, so every Ore polynomial has a right expansion. Hence for
-bijective `σ` the monomials `Xⁿ` are a basis of `R[X; σ, δ]` as a right `R`-module.
+The top coefficient of $`X^n \cdot C(b)` is $`\sigma^n b`, so right expansions are unique as soon as
+$`\sigma` is injective. If $`\sigma` is also surjective, the rewriting rule
+$`C(\sigma(a)) \cdot X = X \cdot C(a) - C(\delta(a))` moves every coefficient to the right, so every
+Ore polynomial has a right expansion. Hence for bijective $`\sigma` the monomials $`X^n` are a basis
+of $`R[X; \sigma, \delta]` as a right $`R`-module.
 
 This right-module structure is right multiplication by constants. It differs from the
-coefficientwise action of `Rᵐᵒᵖ` given by the generic `OreExtension.module` instance, so no
-`Rᵐᵒᵖ`-module instance is used. Instead the basis is recorded as the `k`-linear equivalence
-`rightCoeffLinearEquiv` with sequences of right coefficients, together with
-`rightCoeffLinearEquiv_mul_C`, which says that it turns right multiplication by `C r` into
-right multiplication of every coefficient by `r`.
+coefficientwise action of $`R^{mop}` given by the generic
+{name (full := TauCeti.OreExtension.module)}`OreExtension.module` instance, so no $`R^{mop}`-module
+instance is used. Instead the basis is recorded as the $`k`-linear equivalence
+{forward (full := TauCeti.OreExtension.rightCoeffLinearEquiv)}`rightCoeffLinearEquiv` with sequences
+of right coefficients, together with
+{forward (full := TauCeti.OreExtension.rightCoeffLinearEquiv_mul_C)}`rightCoeffLinearEquiv_mul_C`,
+which says that it turns right multiplication by $`C(r)` into right multiplication of every
+coefficient by $`r`.
 
 ## Main definitions
 
-* `TauCeti.OreExtension.ofRightCoeff`: the `k`-linear map `b ↦ ∑ n, Xⁿ * C (b n)`.
-* `TauCeti.OreExtension.rightCoeffLinearEquiv`: for bijective `σ`, the right coefficients of an
-  Ore polynomial, as a `k`-linear equivalence with `ℕ →₀ R`.
+* {forward}`TauCeti.OreExtension.ofRightCoeff`: the $`k`-linear map
+  $`b \mapsto \sum_n X^n \cdot C(b(n))`.
+* {forward}`TauCeti.OreExtension.rightCoeffLinearEquiv`: for bijective $`\sigma`, the right
+  coefficients of an Ore polynomial, as a $`k`-linear equivalence with finitely supported functions
+  $`\mathbb{N} \to R`.
 
 ## Main statements
 
-* `TauCeti.OreExtension.coeff_ofRightCoeff_of_forall_le`: the coefficient of a right expansion
-  at an upper bound of its support.
-* `TauCeti.OreExtension.natDegree_ofRightCoeff` and `leadingCoeff_ofRightCoeff`: for injective
-  `σ`, the degree and leading coefficient of a right expansion.
-* `TauCeti.OreExtension.ofRightCoeff_injective`: right expansions are unique when `σ` is
-  injective.
-* `TauCeti.OreExtension.ofRightCoeff_surjective`: right expansions exist when `σ` is
+* {forward}`TauCeti.OreExtension.coeff_ofRightCoeff_of_forall_le`: the coefficient of a right
+  expansion at an upper bound of its support.
+* {forward}`TauCeti.OreExtension.natDegree_ofRightCoeff` and
+  {forward (full := TauCeti.OreExtension.leadingCoeff_ofRightCoeff)}`leadingCoeff_ofRightCoeff`: for
+  injective $`\sigma`, the degree and leading coefficient of a right expansion.
+* {forward}`TauCeti.OreExtension.ofRightCoeff_injective`: right expansions are unique when $`\sigma`
+  is injective.
+* {forward}`TauCeti.OreExtension.ofRightCoeff_surjective`: right expansions exist when $`\sigma` is
   surjective.
-* `TauCeti.OreExtension.rightCoeffLinearEquiv_mul_C`: right coefficients are right `R`-linear.
+* {forward}`TauCeti.OreExtension.rightCoeffLinearEquiv_mul_C`: right coefficients are right
+  $`R`-linear.
 
 ## References
 
-* K. R. Goodearl and R. B. Warfield, Jr., *An Introduction to Noncommutative Noetherian Rings*,
-  second edition, Chapter 2, for skew polynomial rings `R[X; σ, δ]` and their right monomial
-  basis when `σ` is an automorphism.
+* K. R. Goodearl and R. B. Warfield, Jr., _An Introduction to Noncommutative Noetherian Rings_,
+  second edition, Chapter 2, for skew polynomial rings $`R[X; \sigma, \delta]` and their right
+  monomial basis when $`\sigma` is an automorphism.
 -/
 
 public noncomputable section
@@ -61,7 +73,7 @@ section Semiring
 variable {k R : Type*} [CommSemiring k] [Semiring R] [Algebra k R]
   {σ : R →ₐ[k] R} {δ : SigmaDerivation σ}
 
-/-- The Ore polynomial `∑ n, Xⁿ * C (b n)` with right coefficients `b`. -/
+/-- The Ore polynomial $`\sum_n X^n \cdot C(b(n))` with right coefficients $`b`. -/
 def ofRightCoeff : (ℕ →₀ R) →ₗ[k] OreExtension σ δ :=
   Finsupp.lsum k fun n => LinearMap.mulLeft k (X ^ n) ∘ₗ C
 
@@ -91,8 +103,8 @@ theorem X_mul_ofRightCoeff (b : ℕ →₀ R) :
   | add f g hf hg => rw [map_add, mul_add, hf, hg, Finsupp.mapDomain_add, map_add]
   | single n a => simp [pow_succ', mul_assoc]
 
-/-- At an upper bound `N` of the support of `b`, only the right coefficient `b N` contributes
-to the coefficient of `Xᴺ`, twisted by `σᴺ`. -/
+/-- At an upper bound {lean}`N` of the support of {lean}`b`, only the right coefficient {lean}`b N`
+contributes to the coefficient of $`X^N`, twisted by $`\sigma^N`. -/
 theorem coeff_ofRightCoeff_of_forall_le {b : ℕ →₀ R} {N : ℕ} (h : ∀ n ∈ b.support, n ≤ N) :
     coeff (ofRightCoeff (σ := σ) (δ := δ) b) N = (σ : R → R)^[N] (b N) := by
   rw [ofRightCoeff_apply, Finsupp.sum, finsetSum_coeff]
@@ -102,7 +114,7 @@ theorem coeff_ofRightCoeff_of_forall_le {b : ℕ →₀ R} {N : ℕ} (h : ∀ n 
       ((natDegree_X_pow_mul_C_le n (b n)).trans_lt (lt_of_le_of_ne (h n hn) hnN))
   · simp [Finsupp.notMem_support_iff.mp hN]
 
-/-- For injective `σ`, the degree of a right expansion is the largest index of a nonzero right
+/-- For injective {lean}`σ`, the degree of a right expansion is the largest index of a nonzero right
 coefficient. -/
 theorem natDegree_ofRightCoeff (hσ : Function.Injective σ) (b : ℕ →₀ R) :
     natDegree (ofRightCoeff (σ := σ) (δ := δ) b) = b.support.sup id := by
@@ -117,8 +129,8 @@ theorem natDegree_ofRightCoeff (hσ : Function.Injective σ) (b : ℕ →₀ R) 
     exact fun h => Finsupp.mem_support_iff.mp hN
       ((hσ.iterate _).eq_iff.mp (h.trans (iterate_map_zero σ _).symm))
 
-/-- For injective `σ`, the leading coefficient of a right expansion is the top right coefficient,
-twisted by `σ` to the power of the degree. -/
+/-- For injective {lean}`σ`, the leading coefficient of a right expansion is the top right
+coefficient, twisted by {lean}`σ` to the power of the degree. -/
 theorem leadingCoeff_ofRightCoeff (hσ : Function.Injective σ) (b : ℕ →₀ R) :
     leadingCoeff (ofRightCoeff (σ := σ) (δ := δ) b) =
       (σ : R → R)^[b.support.sup id] (b (b.support.sup id)) := by
@@ -132,7 +144,7 @@ section Ring
 variable {k R : Type*} [CommSemiring k] [Ring R] [Algebra k R]
   {σ : R →ₐ[k] R} {δ : SigmaDerivation σ}
 
-/-- Right expansions of Ore polynomials are unique when `σ` is injective. -/
+/-- Right expansions of Ore polynomials are unique when {lean}`σ` is injective. -/
 theorem ofRightCoeff_injective (hσ : Function.Injective σ) :
     Function.Injective (ofRightCoeff (σ := σ) (δ := δ)) := by
   refine (injective_iff_map_eq_zero _).mpr fun b hb => ?_
@@ -144,8 +156,9 @@ theorem ofRightCoeff_injective (hσ : Function.Injective σ) :
   exact Finsupp.mem_support_iff.mp (b.support.max'_mem hs)
     ((hσ.iterate _).eq_iff.mp (htop.symm.trans (iterate_map_zero σ _).symm))
 
-/-- If `σ` is surjective, then `C a * Xⁿ * C b` has a right expansion, by moving `C a` past
-the powers of `X` with `C (σ a') * X = X * C a' - C (δ a')`. -/
+/-- If {lean}`σ` is surjective, then $`C(a) \cdot X^n \cdot C(b)` has a right expansion, by moving
+$`C(a)` past the powers of {name}`X` with $`C(\sigma(a')) \cdot X = X \cdot C(a') - C(\delta(a'))`.
+-/
 private theorem C_mul_X_pow_mul_C_mem_range (hσ : Function.Surjective σ) (n : ℕ) (a b : R) :
     C a * (X ^ n * C b) ∈ LinearMap.range (ofRightCoeff (σ := σ) (δ := δ)) := by
   induction n generalizing a with
@@ -159,7 +172,7 @@ private theorem C_mul_X_pow_mul_C_mem_range (hσ : Function.Surjective σ) (n : 
     obtain ⟨d, hd⟩ := ih (δ a')
     exact ⟨c.mapDomain Nat.succ - d, by rw [map_sub, ← X_mul_ofRightCoeff, hc, hd]⟩
 
-/-- Every Ore polynomial has a right expansion when `σ` is surjective. -/
+/-- Every Ore polynomial has a right expansion when {lean}`σ` is surjective. -/
 theorem ofRightCoeff_surjective (hσ : Function.Surjective σ) :
     Function.Surjective (ofRightCoeff (σ := σ) (δ := δ)) := by
   intro p
@@ -167,9 +180,10 @@ theorem ofRightCoeff_surjective (hσ : Function.Surjective σ) :
   refine Submodule.sum_mem _ fun n _ => ?_
   simpa [mul_assoc] using C_mul_X_pow_mul_C_mem_range hσ n (coeff p n) 1
 
-/-- For bijective `σ`, the right coefficients of an Ore polynomial: the unique `b` with
-`p = ∑ n, Xⁿ * C (b n)`. This is the right monomial basis of `R[X; σ, δ]` as a right `R`-module;
-see `rightCoeffLinearEquiv_mul_C` for its right `R`-linearity. -/
+/-- For bijective {lean}`σ`, the right coefficients of an Ore polynomial: the unique $`b` with
+$`p = \sum_n X^n \cdot C(b(n))`. This is the right monomial basis of $`R[X; \sigma, \delta]` as a
+right {lean}`R`-module; see {forward}`rightCoeffLinearEquiv_mul_C` for its right
+{lean}`R`-linearity. -/
 def rightCoeffLinearEquiv (hσ : Function.Bijective σ) : OreExtension σ δ ≃ₗ[k] (ℕ →₀ R) :=
   (LinearEquiv.ofBijective ofRightCoeff
     ⟨ofRightCoeff_injective hσ.injective, ofRightCoeff_surjective hσ.surjective⟩).symm
@@ -208,8 +222,8 @@ theorem rightCoeffLinearEquiv_X :
     rightCoeffLinearEquiv (δ := δ) hσ X = Finsupp.single 1 1 := by
   simpa using rightCoeffLinearEquiv_X_pow (δ := δ) hσ 1
 
-/-- Right coefficients turn right multiplication by `C r` into right multiplication of every
-coefficient by `r`. -/
+/-- Right coefficients turn right multiplication by $`C(r)` into right multiplication of every
+coefficient by {lean}`r`. -/
 @[simp]
 theorem rightCoeffLinearEquiv_mul_C (p : OreExtension σ δ) (r : R) :
     rightCoeffLinearEquiv hσ (p * C r) = op r • rightCoeffLinearEquiv hσ p := by

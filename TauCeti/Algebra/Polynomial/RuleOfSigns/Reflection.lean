@@ -10,30 +10,38 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import TauCeti.Algebra.Polynomial.Comp.NegX
 public import TauCeti.Data.Multiset.Filter
 public import TauCeti.Data.SignType.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sign variations of `f(x)` and `f(-x)`
+# Sign variations of $`f(x)` and $`f(-x)`
 
-For a polynomial `f` over an ordered ring, the sign variations `Var(f)` of its coefficients and
-the sign variations `Var(f(-x))` of the coefficients of `f(-x)` together with the multiplicity
-`ord₀ f` of the root `0` never exceed the degree:
-`Var(f(x)) + Var(f(-x)) + ord₀ f ≤ deg f`
-(`Polynomial.signVariations_add_signVariations_comp_neg_X_add_natTrailingDegree_le`).
-Two consecutive nonzero coefficients `aᵢ`, `aⱼ` with `i < j` carry a variation in exactly one of
-`f(x)`, `f(-x)` when `j - i` is odd, and in both or neither when `j - i` is even, so they
-contribute at most `j - i`; the gaps sum to `deg f - ord₀ f`.
+For a polynomial $`f` over an ordered ring, the sign variations $`\operatorname{Var}(f)` of its
+coefficients and the sign variations $`\operatorname{Var}(f(-x))` of the coefficients of $`f(-x)`
+together with the multiplicity $`\operatorname{ord}_0 f` of the root $`0` never exceed the degree:
+$`\operatorname{Var}(f(x)) + \operatorname{Var}(f(-x)) + \operatorname{ord}_0 f \le \deg f`
+({forward}`Polynomial.signVariations_add_signVariations_comp_neg_X_add_natTrailingDegree_le`). Two
+consecutive nonzero coefficients $`a_i`, $`a_j` with $`i < j` carry a variation in exactly one of
+$`f(x)`, $`f(-x)` when $`j - i` is odd, and in both or neither when $`j - i` is even, so they
+contribute at most $`j - i`; the gaps sum to $`\deg f - \operatorname{ord}_0 f`.
 
-Over an ordered domain, Descartes' inequality (`Polynomial.roots_countP_pos_le_signVariations`)
-applied to `f(x)` and `f(-x)` meets this bound when `f` has `deg f` roots counted with
-multiplicity, so for such `f` the sign variations count the positive roots exactly
-(`Polynomial.signVariations_eq_countP_pos_of_card_roots_eq_natDegree`).
+Over an ordered domain, Descartes' inequality
+({name}`Polynomial.roots_countP_pos_le_signVariations`) applied to $`f(x)` and $`f(-x)` meets this
+bound when $`f` has $`\deg f` roots counted with multiplicity, so for such $`f` the sign variations
+count the positive roots exactly
+({forward}`Polynomial.signVariations_eq_countP_pos_of_card_roots_eq_natDegree`).
 
 ## References
 
-* M. Mignotte, *Mathematics for Computer Algebra*, Springer, 1992, Chapter 5, §4,
+* M. Mignotte, _Mathematics for Computer Algebra_, Springer, 1992, Chapter 5, §4,
   pp. 198–199, and Proposition 5.7.
-* Prior formalization: B. J. Braams, [lean-POLY](https://github.com/bjbraams/lean-POLY),
-  commit `41d413c`, `POLY/RealRoots/Descartes.lean` (the reflection bound and its equality case).
+* Prior formalization: B. J. Braams, [lean-POLY](https://github.com/bjbraams/lean-POLY), commit
+  [41d413c][leanPOLY-41d413c], [POLY/RealRoots/Descartes.lean][Descartes] (the reflection bound and
+  its equality case).
+
+[leanPOLY-41d413c]: https://github.com/bjbraams/lean-POLY/tree/41d413c312861798e9fe4f7625a0bfef56fef81f
+[Descartes]: https://github.com/bjbraams/lean-POLY/blob/41d413c312861798e9fe4f7625a0bfef56fef81f/POLY/RealRoots/Descartes.lean
 -/
 
 public section
@@ -44,8 +52,8 @@ section OrderedRing
 
 variable {R : Type*} [Ring R] [LinearOrder R] [IsOrderedRing R]
 
-/-- Two nonzero coefficients in degrees `m < n` carry at most `n - m` sign variations in `f(x)` and
-`f(-x)` together. -/
+/-- Two nonzero coefficients in degrees $`m < n` carry at most $`n - m` sign variations in $`f(x)`
+and $`f(-x)` together. -/
 private lemma ite_add_ite_le_sub {a b : R} (ha : a ≠ 0) (hb : b ≠ 0) {m n : ℕ} (hmn : m < n) :
     ((if SignType.sign a = -SignType.sign b then 1 else 0) +
       if SignType.sign ((-1) ^ n * a) = -SignType.sign ((-1) ^ m * b) then 1 else 0) ≤ n - m := by
@@ -59,11 +67,12 @@ private lemma ite_add_ite_le_sub {a b : R} (ha : a ≠ 0) (hb : b ≠ 0) {m n : 
     simp only [Nat.even_iff, Nat.odd_iff] at hn hm <;>
     cases s <;> cases t <;> simp_all <;> omega
 
-/-- **Reflection bound** for sign variations: `Var(f(x)) + Var(f(-x)) + ord₀ f ≤ deg f`, where the
-multiplicity `ord₀ f` of the root `0` is `f.natTrailingDegree`.
+/-- *Reflection bound* for sign variations:
+$`\operatorname{Var}(f(x)) + \operatorname{Var}(f(-x)) + \operatorname{ord}_0 f \le \deg f`, where
+the multiplicity $`\operatorname{ord}_0 f` of the root $`0` is {lean}`f.natTrailingDegree`.
 
-This is Mignotte, *Mathematics for Computer Algebra*, Chapter 5, §4, pp. 198–199, there for
-`f(0) ≠ 0`. -/
+This is Mignotte, _Mathematics for Computer Algebra_, Chapter 5, §4, pp. 198–199, there for
+$`f(0) \ne 0`. -/
 theorem signVariations_add_signVariations_comp_neg_X_add_natTrailingDegree_le (f : R[X]) :
     f.signVariations + (f.comp (-X)).signVariations + f.natTrailingDegree ≤ f.natDegree := by
   induction hn : f.natDegree using Nat.strong_induction_on generalizing f with
@@ -95,10 +104,10 @@ section StrictOrderedCommRing
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Descartes' rule is exact for split polynomials**: if `f` has `deg f` roots counted with
+/-- *Descartes' rule is exact for split polynomials*: if {lean}`f` has $`\deg f` roots counted with
 multiplicity, then its sign variations count its positive roots.
 
-This is Mignotte, *Mathematics for Computer Algebra*, Proposition 5.7, there for real polynomials
+This is Mignotte, _Mathematics for Computer Algebra_, Proposition 5.7, there for real polynomials
 all of whose roots are real and nonzero. -/
 theorem signVariations_eq_countP_pos_of_card_roots_eq_natDegree {f : R[X]}
     (h : f.roots.card = f.natDegree) : f.signVariations = f.roots.countP (0 < ·) := by

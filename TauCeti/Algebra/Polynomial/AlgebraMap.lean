@@ -18,6 +18,9 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Ring.SpectralIdempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility under algebra isomorphisms, evaluation modulo an ideal and faithfulness
@@ -25,53 +28,61 @@ import TauCeti.Algebra.Ring.SpectralIdempotent
 Irreducibility of a polynomial after extending its coefficients is invariant under an
 isomorphism of algebras over the coefficient ring.
 
-Since `x - c` divides `p(x) - p(c)`, a congruence `(x - c) e ≡ 0` modulo an ideal gives
-`(p(x) - p(c)) e ≡ 0` for every polynomial `p` (`Polynomial.aeval_sub_algebraMap_eval_mul_mem`).
-For an idempotent `e` commuting with `u`, evaluating a polynomial `P` at `u e` or `u (1 - e)`
-splits as `P(u) e + P(0) • (1 - e)` or `P(u) (1 - e) + P(0) • e`
-(`Polynomial.aeval_mul_of_isIdempotentElem`, `Polynomial.aeval_mul_one_sub_of_isIdempotentElem`),
-and when `P(0)` is a unit and `P(u)` is invertible modulo `e`, `P(u (1 - e))` is a unit
-(`Polynomial.isUnit_aeval_mul_one_sub_of_isIdempotentElem`). Polynomials congruent modulo a
-polynomial vanishing at `x` take the same value at `x` (`Polynomial.aeval_eq_aeval_of_dvd_sub`).
+Since $`x - c` divides $`p(x) - p(c)`, a congruence $`(x - c) e \equiv 0` modulo an ideal gives
+$`(p(x) - p(c)) e \equiv 0` for every polynomial $`p`
+({forward}`Polynomial.aeval_sub_algebraMap_eval_mul_mem`). For an idempotent $`e` commuting with
+$`u`, evaluating a polynomial $`P` at $`u e` or $`u(1 - e)` splits as $`P(u) e + P(0) \cdot (1 - e)`
+or $`P(u) (1 - e) + P(0) \cdot e` ({forward}`Polynomial.aeval_mul_of_isIdempotentElem`,
+{forward}`Polynomial.aeval_mul_one_sub_of_isIdempotentElem`), and when $`P(0)` is a unit and $`P(u)`
+is invertible modulo $`e`, $`P(u(1 - e))` is a unit
+({forward}`Polynomial.isUnit_aeval_mul_one_sub_of_isIdempotentElem`). Polynomials congruent modulo a
+polynomial vanishing at $`x` take the same value at $`x`
+({forward}`Polynomial.aeval_eq_aeval_of_dvd_sub`).
 
-For an `R[X]`-algebra `S` compatible with its `R`-algebra structure, the algebra map `R[X] → S` is
-evaluation at the image of `X` (`Polynomial.algebraMap_eq_aeval`). Evaluating `f : R[X]` at a
-polynomial `g` over an `R`-algebra `A` is composing the image of `f` in `A[X]` with `g`
-(`Polynomial.aeval_eq_map_algebraMap_comp`). Evaluating a polynomial `F : R[X]` at the image of an
-integer `m` in an `R`-algebra is the image of its value at `m`
-(`Polynomial.aeval_intCast_eq_algebraMap_eval`); for an integer polynomial this is the integer cast
-of its value (`Polynomial.aeval_intCast_eq_intCast_eval`).
+For an $`R[X]`-algebra $`S` compatible with its $`R`-algebra structure, the algebra map
+$`R[X] \to S` is evaluation at the image of $`X` ({forward}`Polynomial.algebraMap_eq_aeval`).
+Evaluating $`f : R[X]` at a polynomial $`g` over an $`R`-algebra $`A` is composing the image of $`f`
+in $`A[X]` with $`g` ({forward}`Polynomial.aeval_eq_map_algebraMap_comp`). Evaluating a polynomial
+$`F : R[X]` at the image of an integer $`m` in an $`R`-algebra is the image of its value at $`m`
+({forward}`Polynomial.aeval_intCast_eq_algebraMap_eval`); for an integer polynomial this is the
+integer cast of its value ({forward}`Polynomial.aeval_intCast_eq_intCast_eval`).
 
-A monic polynomial of positive degree dividing every polynomial that vanishes at `f : B` forces
-`A` to act faithfully on `B` (`Polynomial.Monic.faithfulSMul_of_dvd`), evaluating `1 - C c * P`
-at `u` recovers `c • P(u)` via `1 - (1 - C c * P)(u)` (`Polynomial.one_sub_aeval_one_sub_C_mul`),
-evaluating `(1 - C a * X) ^ n` at `w` gives `(1 - a • w) ^ n`
-(`Polynomial.aeval_one_sub_C_mul_X_pow`), and evaluating `r` read in the coordinate `v • (X - 1)`
-at `B` gives `r(v • (B - 1))` (`Polynomial.aeval_map_comp_C_mul_X_sub_one`).
+A monic polynomial of positive degree dividing every polynomial that vanishes at $`f : B` forces
+$`A` to act faithfully on $`B` ({forward}`Polynomial.Monic.faithfulSMul_of_dvd`), evaluating
+$`1 - C(c) \cdot P` at $`u` recovers $`c \cdot P(u)` via $`1 - (1 - C(c) \cdot P)(u)`
+({forward}`Polynomial.one_sub_aeval_one_sub_C_mul`), evaluating $`(1 - C(a) \cdot X)^n` at $`w`
+gives $`(1 - a \cdot w)^n` ({forward}`Polynomial.aeval_one_sub_C_mul_X_pow`), and evaluating $`r`
+read in the coordinate $`v \cdot (X - 1)` at $`B` gives $`r(v \cdot (B - 1))`
+({forward}`Polynomial.aeval_map_comp_C_mul_X_sub_one`).
 
-If `q(x) = 0` and `q` is coprime to `p`, a Bézout relation `a * q + b * p = 1` evaluated at `x`
-shows that `p(x)` is a unit (`Polynomial.isUnit_aeval_of_isCoprime`), and a product evaluation
-`aeval x (p * q)` is a unit if and only if both factor evaluations are units
-(`Polynomial.isUnit_aeval_mul_iff`). If `(A * B)(x) = 0` and
-`u * A + v * B = 1`, then `(v * B)(x)` is idempotent
-(`Polynomial.isIdempotentElem_aeval_mul_of_add_eq_one`): for an endomorphism `x`, it is the
-projection onto the kernel of `A(x)` along the kernel of `B(x)`.
+If $`q(x) = 0` and $`q` is coprime to $`p`, a Bézout relation $`a \cdot q + b \cdot p = 1` evaluated
+at $`x` shows that $`p(x)` is a unit ({forward}`Polynomial.isUnit_aeval_of_isCoprime`), and a
+product evaluation {name}`Polynomial.aeval` at $`x` of $`p \cdot q` is a unit if and only if both
+factor evaluations are units ({forward}`Polynomial.isUnit_aeval_mul_iff`). If $`(A \cdot B)(x) = 0`
+and $`u \cdot A + v \cdot B = 1`, then $`(v \cdot B)(x)` is idempotent
+({forward}`Polynomial.isIdempotentElem_aeval_mul_of_add_eq_one`): for an endomorphism $`x`, it is
+the projection onto the kernel of $`A(x)` along the kernel of $`B(x)`.
 
-Evaluation at `a : R` yields scalar towers `R → R[X] → C`
-(`Polynomial.isScalarTower_evalRingHom_left`) and `R[X] → R → C`
-(`Polynomial.isScalarTower_evalRingHom_right`).
+Evaluation at $`a : R` yields scalar towers $`R \to R[X] \to C`
+({forward}`Polynomial.isScalarTower_evalRingHom_left`) and $`R[X] \to R \to C`
+({forward}`Polynomial.isScalarTower_evalRingHom_right`).
 
-For commuting elements `a` and `b` of an algebra, `a - b` divides `p(a) - p(b)`
-(`Commute.sub_dvd_aeval_sub_aeval`). Evaluating a polynomial at left or right multiplication by
-`y` is left or right multiplication by its value at `y` (`LinearMap.aeval_mulLeft`,
-`LinearMap.aeval_mulRight`).
+For commuting elements $`a` and $`b` of an algebra, $`a - b` divides $`p(a) - p(b)`
+({forward}`Commute.sub_dvd_aeval_sub_aeval`). Evaluating a polynomial at left or right
+multiplication by $`y` is left or right multiplication by its value at $`y`
+({forward}`LinearMap.aeval_mulLeft`, {forward}`LinearMap.aeval_mulRight`).
 
 ## Attribution
 
-`Polynomial.aeval_map_comp_C_mul_X_sub_one` is ported from a step of
-`New.exists_isNormRoot_and_mem_of_mem` in
-`src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean` of the Riemann Hypothesis repository
-(<https://github.com/leanprover-community/riemann-hypothesis>, commit `bc0e48a9c6`, Apache 2.0).
+{forward}`Polynomial.aeval_map_comp_C_mul_X_sub_one` is ported from a step of
+[New.exists\_isNormRoot\_and\_mem\_of\_mem][CongruenceLevelMatching-247] in
+[src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean][CongruenceLevelMatching] of the Riemann
+Hypothesis repository ({url}`https://github.com/leanprover-community/riemann-hypothesis`, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0).
+
+[CongruenceLevelMatching]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean
+[CongruenceLevelMatching-247]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean#L247
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -93,35 +104,35 @@ end TauCeti
 
 namespace Polynomial
 
-/-- For an `R[X]`-algebra `S` whose `R`-algebra structure factors through `R[X]`, the algebra map
-`R[X] → S` is evaluation at the image of `X`. -/
+/-- For an $`R[X]`-algebra {lean}`S` whose {lean}`R`-algebra structure factors through $`R[X]`, the
+algebra map $`R[X] \to S` is evaluation at the image of {name}`X`. -/
 theorem algebraMap_eq_aeval {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
     [Algebra R[X] S] [IsScalarTower R R[X] S] (f : R[X]) :
     algebraMap R[X] S f = aeval (algebraMap R[X] S X) f := by
   rw [← IsScalarTower.coe_toAlgHom' R, aeval_algHom_apply, aeval_X_left_apply]
 
-/-- Evaluating `f : R[X]` at a polynomial `g : A[X]` over an `R`-algebra `A` is composing the
-image of `f` in `A[X]` with `g`. -/
+/-- Evaluating $`f : R[X]` at a polynomial $`g : A[X]` over an {lean}`R`-algebra {lean}`A` is
+composing the image of {lean}`f` in $`A[X]` with {lean}`g`. -/
 theorem aeval_eq_map_algebraMap_comp {R A : Type*} [CommSemiring R] [CommSemiring A]
     [Algebra R A] (f : R[X]) (g : A[X]) :
     aeval g f = (f.map (algebraMap R A)).comp g := by
   rw [comp_eq_aeval, aeval_def, aeval_def, eval₂_map, IsScalarTower.algebraMap_eq R A A[X]]
 
-/-- Evaluating a polynomial `F : R[X]` at the image of an integer `m` in an `R`-algebra `A` is the
-image of `F(m)`. -/
+/-- Evaluating a polynomial $`F : R[X]` at the image of an integer {lean}`m` in an {lean}`R`-algebra
+{lean}`A` is the image of $`F(m)`. -/
 theorem aeval_intCast_eq_algebraMap_eval {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
     (F : R[X]) (m : ℤ) :
     aeval (m : A) F = algebraMap R A (F.eval (m : R)) := by
   rw [← eval_map_algebraMap, eval_intCast_map]
 
-/-- Evaluating an integer polynomial `F` at the image of an integer `m` in a ring `A` is the image
-of the integer `F(m)`. -/
+/-- Evaluating an integer polynomial {lean}`F` at the image of an integer {lean}`m` in a ring
+{lean}`A` is the image of the integer $`F(m)`. -/
 theorem aeval_intCast_eq_intCast_eval {A : Type*} [Ring A] (F : ℤ[X]) (m : ℤ) :
     aeval (m : A) F = ((F.eval m : ℤ) : A) := by
   rw [aeval_intCast_eq_algebraMap_eval, eq_intCast, Int.cast_id]
 
-/-- If `(x - c) e` lies in an ideal `K`, then so does `(p(x) - p(c)) e` for every polynomial `p`,
-since `x - c` divides `p(x) - p(c)`. -/
+/-- If $`(x - c) e` lies in an ideal {lean}`K`, then so does $`(p(x) - p(c)) e` for every polynomial
+{lean}`p`, since $`x - c` divides $`p(x) - p(c)`. -/
 theorem aeval_sub_algebraMap_eval_mul_mem {R S : Type*} [CommSemiring R] [CommRing S]
     [Algebra R S] {K : Ideal S} {x e : S} {c : R} (he : (x - algebraMap R S c) * e ∈ K)
     (p : R[X]) : (aeval x p - algebraMap R S (p.eval c)) * e ∈ K := by
@@ -130,8 +141,8 @@ theorem aeval_sub_algebraMap_eval_mul_mem {R S : Type*} [CommSemiring R] [CommRi
   rw [hw, mul_right_comm]
   exact K.mul_mem_right w he
 
-/-- Evaluating a polynomial `P` at `u * e` for a commuting idempotent `e` splits along `e` and
-`1 - e` as `P(u) * e + P.coeff 0 • (1 - e)`. -/
+/-- Evaluating a polynomial {lean}`P` at $`u \cdot e` for a commuting idempotent {lean}`e` splits
+along {lean}`e` and $`1 - e` as {lean}`aeval u P * e + P.coeff 0 • (1 - e)`. -/
 theorem aeval_mul_of_isIdempotentElem {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A]
     {u e : A} (he : IsIdempotentElem e) (hue : Commute u e) (P : R[X]) :
     aeval (u * e) P = aeval u P * e + P.coeff 0 • (1 - e) := by
@@ -148,16 +159,16 @@ theorem aeval_mul_of_isIdempotentElem {R A : Type*} [CommSemiring R] [Ring A] [A
       simp only [aeval_monomial, coeff_monomial_succ, zero_smul, add_zero, hue.mul_pow,
         he.pow_succ_eq, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
 
-/-- Evaluating a polynomial `P` at `u * (1 - e)` for a commuting idempotent `e` splits along
-`1 - e` and `e` as `P(u) * (1 - e) + P.coeff 0 • e`. -/
+/-- Evaluating a polynomial {lean}`P` at $`u \cdot (1 - e)` for a commuting idempotent {lean}`e`
+splits along $`1 - e` and {lean}`e` as {lean}`aeval u P * (1 - e) + P.coeff 0 • e`. -/
 theorem aeval_mul_one_sub_of_isIdempotentElem {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A]
     {u e : A} (he : IsIdempotentElem e) (hue : Commute u e) (P : R[X]) :
     aeval (u * (1 - e)) P = aeval u P * (1 - e) + P.coeff 0 • e := by
   simpa only [sub_sub_cancel] using
     aeval_mul_of_isIdempotentElem he.one_sub ((Commute.one_right u).sub_right hue) P
 
-/-- If `e` is a commuting idempotent for `u`, `P(0)` is a unit, and `P(u)` is invertible modulo
-`e`, then `P(u * (1 - e))` is invertible. -/
+/-- If {lean}`e` is a commuting idempotent for {lean}`u`, $`P(0)` is a unit, and $`P(u)` is
+invertible modulo {lean}`e`, then $`P(u \cdot (1 - e))` is invertible. -/
 theorem isUnit_aeval_mul_one_sub_of_isIdempotentElem {R A : Type*} [CommRing R] [Ring A]
     [Algebra R A] {u e w : A} {P : R[X]} (he : IsIdempotentElem e) (hue : Commute u e)
     (hP0 : IsUnit (P.coeff 0)) (hw₁ : aeval u P * w = 1 - e) (hw₂ : w * aeval u P = 1 - e) :
@@ -174,9 +185,9 @@ theorem isUnit_aeval_mul_one_sub_of_isIdempotentElem {R A : Type*} [CommRing R] 
     module
   exact heq ▸ hscale.mul hunit
 
-/-- If a monic polynomial `p` over `A` of positive degree divides every polynomial over `A`
-that vanishes at `f : B`, then `A` acts faithfully on `B`: a nonzero constant is not divisible
-by `p`. -/
+/-- If a monic polynomial {lean}`p` over {lean}`A` of positive degree divides every polynomial over
+{lean}`A` that vanishes at $`f : B`, then {lean}`A` acts faithfully on {lean}`B`: a nonzero constant
+is not divisible by {lean}`p`. -/
 theorem Monic.faithfulSMul_of_dvd {A B : Type*} [CommRing A] [Ring B] [Algebra A B] {p : A[X]}
     (hp : p.Monic) (hpos : 0 < p.natDegree) {f : B} (hdvd : ∀ q : A[X], aeval f q = 0 → p ∣ q) :
     FaithfulSMul A B := by
@@ -186,34 +197,36 @@ theorem Monic.faithfulSMul_of_dvd {A B : Type*} [CommRing A] [Ring B] [Algebra A
   exact hp.not_dvd_of_natDegree_lt (C_ne_zero.mpr ha0) (by rwa [natDegree_C])
     (hdvd _ (by rwa [aeval_C]))
 
-/-- Two polynomials congruent modulo a polynomial `r` vanishing at `x` take the same value at `x`:
-if `r(x) = 0` and `r ∣ p - q`, then `p(x) = q(x)`. -/
+/-- Two polynomials congruent modulo a polynomial {lean}`r` vanishing at {lean}`x` take the same
+value at {lean}`x`: if $`r(x) = 0` and $`r \mid p - q`, then $`p(x) = q(x)`. -/
 theorem aeval_eq_aeval_of_dvd_sub {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {x : A}
     {r p q : R[X]} (hr : aeval x r = 0) (h : r ∣ p - q) : aeval x p = aeval x q := by
   rw [← sub_eq_zero, ← map_sub]
   exact aeval_eq_zero_of_dvd_aeval_eq_zero h hr
 
-/-- Evaluating `1 - C c * P` at `u` satisfies `1 - aeval u (1 - C c * P) = c • aeval u P`. -/
+/-- Evaluating {lean}`1 - C c * P` at {lean}`u` satisfies
+{lean}`1 - aeval u (1 - C c * P) = c • aeval u P`. -/
 theorem one_sub_aeval_one_sub_C_mul {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
     (u : A) (c : R) (P : R[X]) :
     1 - aeval u (1 - C c * P) = c • aeval u P := by
   simp [Algebra.algebraMap_eq_smul_one]
 
-/-- Evaluating `(1 - C a * X) ^ n` at `w` gives `(1 - a • w) ^ n`. -/
+/-- Evaluating {lean}`(1 - C a * X) ^ n` at {lean}`w` gives $`(1 - a \cdot w)^n`. -/
 theorem aeval_one_sub_C_mul_X_pow {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
     (w : A) (a : R) (n : ℕ) :
     aeval w ((1 - C a * X) ^ n) = (1 - a • w) ^ n := by
   simp [Algebra.algebraMap_eq_smul_one]
 
-/-- Reading a polynomial `r` over `O` in the coordinate `v • (X - 1)`: the value at `B` of `r` with
-coefficients in `R`, composed with `C v * (X - 1)`, is the value of `r` at `v • (B - 1)`. -/
+/-- Reading a polynomial {lean}`r` over {lean}`O` in the coordinate $`v \cdot (X - 1)`: the value at
+{lean}`B` of {lean}`r` with coefficients in {lean}`R`, composed with {lean}`C v * (X - 1)`, is the
+value of {lean}`r` at $`v \cdot (B - 1)`. -/
 theorem aeval_map_comp_C_mul_X_sub_one {O R A : Type*} [CommSemiring O] [CommRing R] [Ring A]
     [Algebra O R] [Algebra R A] [Algebra O A] [IsScalarTower O R A] (r : O[X]) (v : R) (B : A) :
     aeval B ((r.map (algebraMap O R)).comp (C v * (X - 1))) = aeval (v • (B - 1)) r := by
   rw [aeval_comp, aeval_def, eval₂_map, ← IsScalarTower.algebraMap_eq, ← aeval_def]
   simp [Algebra.smul_def]
 
-/-- Evaluation at `a : R` yields a scalar tower `R → R[X] → C`. -/
+/-- Evaluation at $`a : R` yields a scalar tower $`R \to R[X] \to C`. -/
 theorem isScalarTower_evalRingHom_left (R C : Type*) [CommSemiring R] [Semiring C]
     [Algebra R C] (a : R) :
     letI := Algebra.compHom C (evalRingHom a)
@@ -221,7 +234,7 @@ theorem isScalarTower_evalRingHom_left (R C : Type*) [CommSemiring R] [Semiring 
   letI := Algebra.compHom C (evalRingHom a)
   IsScalarTower.of_algebraMap_eq fun r ↦ by simp [Algebra.compHom_algebraMap_apply]
 
-/-- Evaluation at `a : R` yields a scalar tower `R[X] → R → C`. -/
+/-- Evaluation at $`a : R` yields a scalar tower $`R[X] \to R \to C`. -/
 theorem isScalarTower_evalRingHom_right (R C : Type*) [CommSemiring R] [Semiring C]
     [Algebra R C] (a : R) :
     letI := Algebra.compHom R (evalRingHom a)
@@ -235,13 +248,13 @@ section Bezout
 
 variable {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S] {x : S}
 
-/-- The evaluation of a product of polynomials at `x` is a unit if and only if both factor
+/-- The evaluation of a product of polynomials at {lean}`x` is a unit if and only if both factor
 evaluations are units. -/
 theorem isUnit_aeval_mul_iff {p q : R[X]} :
     IsUnit (aeval x (p * q)) ↔ IsUnit (aeval x p) ∧ IsUnit (aeval x q) := by
   rw [map_mul, ((Commute.all p q).map (aeval x)).isUnit_mul_iff]
 
-/-- If `q(x) = 0` and `q` is coprime to `p`, then `p(x)` is a unit. -/
+/-- If $`q(x) = 0` and {lean}`q` is coprime to {lean}`p`, then $`p(x)` is a unit. -/
 theorem isUnit_aeval_of_isCoprime {p q : R[X]} (hq : aeval x q = 0) (h : IsCoprime q p) :
     IsUnit (aeval x p) := by
   obtain ⟨a, b, hab⟩ := h
@@ -249,7 +262,8 @@ theorem isUnit_aeval_of_isCoprime {p q : R[X]} (hq : aeval x q = 0) (h : IsCopri
   have h2 : aeval x p * aeval x b = 1 := by rw [← map_mul, mul_comm, map_mul, h1]
   exact isUnit_iff_exists.2 ⟨_, h2, h1⟩
 
-/-- If `(A * B)(x) = 0` and `u * A + v * B = 1`, then `(v * B)(x)` is idempotent. -/
+/-- If $`(A \cdot B)(x) = 0` and $`u \cdot A + v \cdot B = 1`, then $`(v \cdot B)(x)` is idempotent.
+-/
 theorem isIdempotentElem_aeval_mul_of_add_eq_one {A B u v : R[X]} (huv : u * A + v * B = 1)
     (hx : aeval x (A * B) = 0) : IsIdempotentElem (aeval x (v * B)) := by
   have hvBuA : v * B * (u * A) = u * v * (A * B) := by ring
@@ -265,7 +279,8 @@ namespace Commute
 
 open Polynomial
 
-/-- For commuting elements `a` and `b` of an algebra, `a - b` divides `p(a) - p(b)`. -/
+/-- For commuting elements {lean}`a` and {lean}`b` of an algebra, $`a - b` divides $`p(a) - p(b)`.
+-/
 theorem sub_dvd_aeval_sub_aeval {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A] {a b : A}
     (h : Commute a b) (p : R[X]) : a - b ∣ aeval a p - aeval b p := by
   rw [aeval_eq_sum_range, aeval_eq_sum_range, ← Finset.sum_sub_distrib]
@@ -281,14 +296,14 @@ open Polynomial
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- Evaluating a polynomial at left multiplication by `y` is left multiplication by its value
-at `y`. -/
+/-- Evaluating a polynomial at left multiplication by {lean}`y` is left multiplication by its value
+at {lean}`y`. -/
 @[simp]
 theorem aeval_mulLeft (y : A) (p : R[X]) : aeval (mulLeft R y) p = mulLeft R (aeval y p) :=
   aeval_algHom_apply (Algebra.lmul R A) y p
 
-/-- Evaluating a polynomial at right multiplication by `x` is right multiplication by its value
-at `x`. -/
+/-- Evaluating a polynomial at right multiplication by {lean}`x` is right multiplication by its
+value at {lean}`x`. -/
 @[simp]
 theorem aeval_mulRight (x : A) (p : R[X]) : aeval (mulRight R x) p = mulRight R (aeval x p) := by
   ext a

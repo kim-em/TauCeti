@@ -9,6 +9,8 @@ public import Mathlib.FieldTheory.Perfect
 public import TauCeti.Algebra.Polynomial.Homogenize.Basic
 import TauCeti.Algebra.MvPolynomial.Division
 
+set_option doc.verso true
+
 /-!
 # Squarefree binary forms under field extension
 
@@ -16,7 +18,7 @@ Dehomogenizing a squarefree binary form preserves squarefreeness. Over a perfect
 resulting polynomial is separable, so its roots stay simple in every extension. The only linear
 factor invisible in this chart is the second variable, whose multiplicity can be read off
 directly from the support. This supplies the simplicity hypothesis of
-`MvPolynomial.IsHomogeneous.exists_linear_factors` over a splitting field.
+{name}`MvPolynomial.IsHomogeneous.exists_linear_factors` over a splitting field.
 -/
 
 public section

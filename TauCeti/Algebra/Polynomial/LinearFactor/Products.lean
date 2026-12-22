@@ -12,21 +12,25 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Polynomial.Eval.Coeff
 import Mathlib.Algebra.Polynomial.FieldDivision
 import TauCeti.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence of products of linear factors
 
-Over an integral domain, take left roots `a 0, …, a (k - 1)` and right roots `b 0, …, b (k - 1)`,
-with `a p ≠ b m` whenever `m ≤ p < k`. Then the `k + 1` products
-`(X - a r) ⋯ (X - a (k - 1)) (X - b 0) ⋯ (X - b (r - 1))`, `r ≤ k`, are linearly independent:
-evaluating a vanishing combination at `b 0` kills every product but the first, and dividing by
-`X - b 0` reduces `k`. With the roots taken from a nondecreasing knot sequence, these products are
-the polynomials `(X - t (j + 1)) ⋯ (X - t (j + k))` of Marsden's identity for B-splines.
+Over an integral domain, take left roots $`a 0, \ldots, a (k - 1)` and right roots
+$`b 0, \ldots, b (k - 1)`, with $`a p \ne b m` whenever $`m \le p < k`. Then the $`k + 1` products
+$`(X - a r) \cdots (X - a (k - 1)) (X - b 0) \cdots (X - b (r - 1))`, $`r \le k`, are linearly
+independent: evaluating a vanishing combination at $`b 0` kills every product but the first, and
+dividing by $`X - b 0` reduces $`k`. With the roots taken from a nondecreasing knot sequence, these
+products are the polynomials $`(X - t (j + 1)) \cdots (X - t (j + k))` of Marsden's identity for
+B-splines.
 
 ## Main results
 
-* `Polynomial.eq_zero_of_sum_C_mul_prod_eq_zero`: the linear independence above.
-* `Polynomial.eq_zero_of_sum_C_mul_prod_Icc_eq_zero`: consecutive products across a strict
+* {forward}`Polynomial.eq_zero_of_sum_C_mul_prod_eq_zero`: the linear independence above.
+* {forward}`Polynomial.eq_zero_of_sum_C_mul_prod_Icc_eq_zero`: consecutive products across a strict
   increase in a monotone sequence.
 -/
 
@@ -38,9 +42,9 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- Products of linear factors with left roots `a r, …, a (k - 1)` and right roots
-`b 0, …, b (r - 1)`, for `r ≤ k`, are linearly independent when `a p ≠ b m` for all
-`m ≤ p < k`. -/
+/-- Products of linear factors with left roots $`a r, \ldots, a (k - 1)` and right roots
+$`b 0, \ldots, b (r - 1)`, for $`r \le k`, are linearly independent when $`a p \ne b m` for all
+$`m \le p < k`. -/
 theorem eq_zero_of_sum_C_mul_prod_eq_zero (k : ℕ) (a b : ℕ → R)
     (hab : ∀ p < k, ∀ m ≤ p, a p ≠ b m) (c : ℕ → R)
     (h : ∑ r ∈ range (k + 1), C (c r) *
@@ -72,8 +76,8 @@ theorem eq_zero_of_sum_C_mul_prod_eq_zero (k : ℕ) (a b : ℕ → R)
     · exact h0
     · exact hrest r (by omega)
 
-/-- For a monotone sequence `t`, the products `(X - t (j + 1)) ⋯ (X - t (j + k))` with
-`l - k ≤ j ≤ l` are linearly independent when `t l < t (l + 1)`. -/
+/-- For a monotone sequence {lean}`t`, the products $`(X - t (j + 1)) \cdots (X - t (j + k))` with
+$`l - k \le j \le l` are linearly independent when {lean}`t l < t (l + 1)`. -/
 theorem eq_zero_of_sum_C_mul_prod_Icc_eq_zero [Preorder R] {t : ℕ → R} (ht : Monotone t)
     {k l : ℕ} (hkl : k ≤ l) (hl : t l < t (l + 1)) (c : ℕ → R)
     (h : ∑ r ∈ Finset.range (k + 1),
