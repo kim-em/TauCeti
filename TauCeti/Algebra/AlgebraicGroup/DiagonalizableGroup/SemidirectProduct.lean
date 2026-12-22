@@ -10,31 +10,36 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.OneCocycle
 public import TauCeti.GroupTheory.CrossedCocycle.Splitting
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import TauCeti.Algebra.Coalgebra.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of vector-group semidirect products by a diagonalizable group
 
-Let `D = D(G)` be the diagonalizable group with coordinate Hopf algebra `R[G]` and let `V` be a
-comodule over `R[G]`, so that `D` acts linearly on the vector group of `V`. On `A`-points the
-semidirect product `V_a ⋊ D` is the ordinary semidirect product of the additive group
-`A ⊗[R] V` by `D(A)`, acting through `TauCeti.Comodule.pointsRepresentation`.
+Let $`D = D(G)` be the diagonalizable group with coordinate Hopf algebra $`R[G]` and let $`V` be a
+comodule over $`R[G]`, so that $`D` acts linearly on the vector group of $`V`. On $`A`-points the
+semidirect product $`V_a \rtimes D` is the ordinary semidirect product of the additive group
+$`A \otimes_{R} V` by $`D(A)`, acting through {name}`TauCeti.Comodule.pointsRepresentation`.
 
-A regular one-cocycle `b : V ⊗[R] R[G]` (`TauCeti.Comodule.IsRegularCocycle₁`) defines a section
-`g ↦ (b(g), g)` of the projection `V_a ⋊ D → D` on the points over every commutative `R`-algebra
-`A`, and this section is a group homomorphism. Since `b` is the coboundary of a vector `v : V`
-(`TauCeti.Comodule.eq_regularCoboundary_tensorComponent_monoidCoeff_one`), that splitting is the
-conjugate of the standard splitting `g ↦ (0, g)` by the element `1 ⊗ v` of the normal factor.
-The conjugating vector is a single vector of `V`, independent of `A`. Conversely, when `R` is a
-ring and `G` is commutative, a regular cochain satisfying the cocycle identity on all points is
-a regular cocycle; when moreover `G` is a group, this says that the sections are multiplicative
-on all points. Both follow from the universal pair of points of `R[G] ⊗[R] R[G]`.
+A regular one-cocycle $`b : V \otimes_{R} R[G]` ({name}`TauCeti.Comodule.IsRegularCocycle₁`) defines
+a section $`g \mapsto (b(g), g)` of the projection $`V_a \rtimes D \to D` on the points over every
+commutative $`R`-algebra $`A`, and this section is a group homomorphism. Since $`b` is the
+coboundary of a vector $`v : V`
+({name}`TauCeti.Comodule.eq_regularCoboundary_tensorComponent_monoidCoeff_one`), that splitting is
+the conjugate of the standard splitting $`g \mapsto (0, g)` by the element $`1 \otimes v` of the
+normal factor. The conjugating vector is a single vector of $`V`, independent of $`A`. Conversely,
+when $`R` is a ring and $`G` is commutative, a regular cochain satisfying the cocycle identity on
+all points is a regular cocycle; when moreover $`G` is a group, this says that the sections are
+multiplicative on all points. Both follow from the universal pair of points of
+$`R[G] \otimes_{R} R[G]`.
 
 Combined with the Yoneda description of natural sections
-(`TauCeti.Comodule.eq_pointSection_of_naturality`), this classifies all splittings of `V_a ⋊ D`
-defined on the functor of points: for a commutative group `G`, every family of splittings natural
-in the value algebra is the splitting of a regular cocycle, hence the conjugate of the standard
-splitting by a single vector of `V`. Conversely, the splitting of a regular cocycle is natural in
-the value algebra.
+({name}`TauCeti.Comodule.eq_pointSection_of_naturality`), this classifies all splittings of
+$`V_a \rtimes D` defined on the functor of points: for a commutative group $`G`, every family of
+splittings natural in the value algebra is the splitting of a regular cocycle, hence the conjugate
+of the standard splitting by a single vector of $`V`. Conversely, the splitting of a regular cocycle
+is natural in the value algebra.
 
 This is the vector-group step in the conjugacy of maximal tori in a connected solvable group:
 two tori complementary to a normal vector subgroup on which they act linearly are images of two
@@ -42,29 +47,29 @@ splittings, which are then conjugate by a rational point of the vector subgroup.
 
 ## Main declarations
 
-* `TauCeti.Comodule.IsRegularCocycle₁.pointCochain_eq`: on every point, a regular cocycle is the
-  coboundary of its identity-character coefficient.
-* `TauCeti.Comodule.IsRegularCocycle₁.pointCochain_mul`: a regular cocycle satisfies the cocycle
-  identity on points.
-* `TauCeti.Comodule.isRegularCocycle₁_iff_forall_pointCochain_mul`: conversely, the cocycle
+* {forward}`TauCeti.Comodule.IsRegularCocycle₁.pointCochain_eq`: on every point, a regular cocycle
+  is the coboundary of its identity-character coefficient.
+* {forward}`TauCeti.Comodule.IsRegularCocycle₁.pointCochain_mul`: a regular cocycle satisfies the
+  cocycle identity on points.
+* {forward}`TauCeti.Comodule.isRegularCocycle₁_iff_forall_pointCochain_mul`: conversely, the cocycle
   identity on points characterizes regular cocycles.
-* `TauCeti.Comodule.IsRegularCocycle₁.pointSplitting`: the splitting of the points semidirect
-  product defined by a regular cocycle.
-* `TauCeti.Comodule.IsRegularCocycle₁.pointSplitting_apply`: this splitting is the conjugate of
-  the standard splitting by a vector independent of the value algebra.
-* `TauCeti.Comodule.IsRegularCocycle₁.isConj_pointSplitting`: it is conjugate to the standard
-  splitting by an element of the normal factor.
-* `TauCeti.Comodule.IsRegularCocycle₁.pointSemidirectMap_pointSplitting`: the splitting of a
-  regular cocycle is natural in the value algebra.
-* `TauCeti.Comodule.isRegularCocycle₁_of_naturality`: a family of splittings natural in the value
-  algebra is the splitting of a regular cocycle.
-* `TauCeti.Comodule.exists_splitting_eq_conj_of_naturality`: such a family is the conjugate of the
-  standard splitting by a single vector, independent of the value algebra.
+* {forward}`TauCeti.Comodule.IsRegularCocycle₁.pointSplitting`: the splitting of the points
+  semidirect product defined by a regular cocycle.
+* {forward}`TauCeti.Comodule.IsRegularCocycle₁.pointSplitting_apply`: this splitting is the
+  conjugate of the standard splitting by a vector independent of the value algebra.
+* {forward}`TauCeti.Comodule.IsRegularCocycle₁.isConj_pointSplitting`: it is conjugate to the
+  standard splitting by an element of the normal factor.
+* {forward}`TauCeti.Comodule.IsRegularCocycle₁.pointSemidirectMap_pointSplitting`: the splitting of
+  a regular cocycle is natural in the value algebra.
+* {forward}`TauCeti.Comodule.isRegularCocycle₁_of_naturality`: a family of splittings natural in the
+  value algebra is the splitting of a regular cocycle.
+* {forward}`TauCeti.Comodule.exists_splitting_eq_conj_of_naturality`: such a family is the conjugate
+  of the standard splitting by a single vector, independent of the value algebra.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §10.6.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, Chapter 4.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §10.6.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, Chapter 4.
 -/
 
 public section
@@ -82,7 +87,8 @@ variable {R : Type u} [CommSemiring R] {G : Type v} [Monoid G]
   {V : Type w} [AddCommGroup V] [Module R V] [Comodule R (MonoidAlgebra R G) V]
   {A : Type x} [CommRing A] [Algebra R A]
 
-/-- The value of a regular coboundary at a point `g` is `1 ⊗ v - g • (1 ⊗ v)`. -/
+/-- The value of a regular coboundary at a point {lean}`g` is
+$`1 \otimes v - g \cdot (1 \otimes v)`. -/
 @[simp]
 theorem pointCochain_regularCoboundary (g : MonoidAlgebra R G →ₐ[R] A) (v : V) :
     pointCochain V g (regularCoboundary (R := R) (G := G) v) =
@@ -94,8 +100,8 @@ namespace IsRegularCocycle₁
 
 variable {b : V ⊗[R] MonoidAlgebra R G}
 
-/-- On the points over every commutative `R`-algebra, a regular cocycle is the coboundary
-`g ↦ 1 ⊗ v - g • (1 ⊗ v)` of its identity-character coefficient `v`. -/
+/-- On the points over every commutative {lean}`R`-algebra, a regular cocycle is the coboundary
+$`g \mapsto 1 \otimes v - g \cdot (1 \otimes v)` of its identity-character coefficient $`v`. -/
 theorem pointCochain_eq (hb : IsRegularCocycle₁ b) (g : MonoidAlgebra R G →ₐ[R] A) :
     pointCochain V g b =
       1 ⊗ₜ[R] LinearMap.tensorComponent (monoidCoeff R G 1) b -
@@ -103,8 +109,8 @@ theorem pointCochain_eq (hb : IsRegularCocycle₁ b) (g : MonoidAlgebra R G →�
   conv_lhs => rw [eq_regularCoboundary_tensorComponent_monoidCoeff_one hb]
   exact pointCochain_regularCoboundary g _
 
-/-- A regular cocycle satisfies the cocycle identity `b(gh) = b(g) + g • b(h)` on the points
-over every commutative `R`-algebra. -/
+/-- A regular cocycle satisfies the cocycle identity $`b(gh) = b(g) + g \cdot b(h)` on the points
+over every commutative {lean}`R`-algebra. -/
 theorem pointCochain_mul (hb : IsRegularCocycle₁ b)
     (g h : WithConv (MonoidAlgebra R G →ₐ[R] A)) :
     pointCochain V (g * h).ofConv b =
@@ -127,9 +133,9 @@ namespace IsRegularCocycle₁
 variable {b : V ⊗[R] MonoidAlgebra R G}
 
 variable (A) in
-/-- The splitting of the points semidirect product `(A ⊗[R] V) ⋊ D(A)` defined by a regular
-cocycle: the section `g ↦ (b(g), g)` as a group homomorphism, which is
-`TauCeti.CrossedCocycle.toSplitting` of the crossed cocycle `g ↦ b(g)`. -/
+/-- The splitting of the points semidirect product $`(A \otimes_{R} V) \rtimes D(A)` defined by a
+regular cocycle: the section $`g \mapsto (b(g), g)` as a group homomorphism, which is
+{name}`TauCeti.CrossedCocycle.toSplitting` of the crossed cocycle $`g \mapsto b(g)`. -/
 noncomputable def pointSplitting (hb : IsRegularCocycle₁ b) :
     (toGroupExtension
       (pointsRepresentation (R := R) (H := MonoidAlgebra R G) (A := A) V).toMulAut).Splitting :=
@@ -144,10 +150,10 @@ theorem coe_pointSplitting (hb : IsRegularCocycle₁ b) :
   funext fun g ↦ SemidirectProduct.ext
     (Multiplicative.toAdd.injective (by simp [pointSplitting])) (by simp)
 
-/-- **Splittings by regular cocycles are conjugate to the standard splitting.** On the points
-over every commutative `R`-algebra `A`, the splitting defined by a regular cocycle `b` is the
-conjugate of the standard splitting `g ↦ (0, g)` by `1 ⊗ v`, where `v` is the
-identity-character coefficient of `b`. The vector `v` does not depend on `A`. -/
+/-- *Splittings by regular cocycles are conjugate to the standard splitting.* On the points over
+every commutative {lean}`R`-algebra {lean}`A`, the splitting defined by a regular cocycle {lean}`b`
+is the conjugate of the standard splitting $`g \mapsto (0, g)` by $`1 \otimes v`, where $`v` is the
+identity-character coefficient of {lean}`b`. The vector $`v` does not depend on {lean}`A`. -/
 theorem pointSplitting_apply (hb : IsRegularCocycle₁ b)
     (g : WithConv (MonoidAlgebra R G →ₐ[R] A)) :
     hb.pointSplitting A g =
@@ -158,8 +164,8 @@ theorem pointSplitting_apply (hb : IsRegularCocycle₁ b)
     (pointSection_eq_conj_iff b _ g).2 (hb.pointCochain_eq g.ofConv)
 
 variable (A) in
-/-- On the points over every commutative `R`-algebra, the splitting defined by a regular cocycle
-is conjugate to the standard splitting by an element of the normal factor. -/
+/-- On the points over every commutative {lean}`R`-algebra, the splitting defined by a regular
+cocycle is conjugate to the standard splitting by an element of the normal factor. -/
 theorem isConj_pointSplitting (hb : IsRegularCocycle₁ b) :
     (toGroupExtension
       (pointsRepresentation (R := R) (H := MonoidAlgebra R G) (A := A) V).toMulAut).IsConj
@@ -183,10 +189,10 @@ section CommMonoid
 variable {R : Type u} [CommRing R] {G : Type v} [CommMonoid G]
   {V : Type w} [AddCommGroup V] [Module R V] [Comodule R (MonoidAlgebra R G) V]
 
-/-- **The cocycle identity on points characterizes regular cocycles.** A regular cochain
-satisfies the regular cocycle identity exactly when it satisfies `b(gh) = b(g) + g • b(h)` on the
-points over every commutative `R`-algebra. It suffices to test the universal pair of points of
-`R[G] ⊗[R] R[G]`. -/
+/-- *The cocycle identity on points characterizes regular cocycles.* A regular cochain satisfies the
+regular cocycle identity exactly when it satisfies $`b(gh) = b(g) + g \cdot b(h)` on the points over
+every commutative {lean}`R`-algebra. It suffices to test the universal pair of points of
+$`R[G] \otimes_{R} R[G]`. -/
 theorem isRegularCocycle₁_iff_forall_pointCochain_mul (b : V ⊗[R] MonoidAlgebra R G) :
     IsRegularCocycle₁ b ↔
       ∀ (A : Type (max u v)) [CommRing A] [Algebra R A]
@@ -216,7 +222,8 @@ variable {R : Type u} [CommRing R] {G : Type v} [CommGroup G]
   {V : Type w} [AddCommGroup V] [Module R V] [Comodule R (MonoidAlgebra R G) V]
 
 /-- A regular cochain is a regular cocycle exactly when its sections of the points semidirect
-products `(A ⊗[R] V) ⋊ D(A)` are multiplicative for every commutative `R`-algebra `A`. -/
+products $`(A \otimes_{R} V) \rtimes D(A)` are multiplicative for every commutative
+{lean}`R`-algebra $`A`. -/
 theorem isRegularCocycle₁_iff_forall_pointSection_mul (b : V ⊗[R] MonoidAlgebra R G) :
     IsRegularCocycle₁ b ↔
       ∀ (A : Type (max u v)) [CommRing A] [Algebra R A]
@@ -225,11 +232,12 @@ theorem isRegularCocycle₁_iff_forall_pointSection_mul (b : V ⊗[R] MonoidAlge
   simp only [pointSection_mul_eq_iff]
   exact isRegularCocycle₁_iff_forall_pointCochain_mul b
 
-/-- **Natural splittings come from regular cocycles.** Let `s` be a family of splittings of the
-points semidirect products `(A ⊗[R] V) ⋊ D(A) → D(A)`, natural in the commutative `R`-algebra
-`A`. The regular cochain read off from `s` at the universal point `id : R[G] →ₐ[R] R[G]` is a
-regular cocycle. By `TauCeti.Comodule.eq_pointSection_of_naturality`, `s` is the splitting
-`g ↦ (b(g), g)` of this cocycle `b`. -/
+/-- *Natural splittings come from regular cocycles.* Let {lean}`s` be a family of splittings of the
+points semidirect products $`(A \otimes_{R} V) \rtimes D(A) \to D(A)`, natural in the commutative
+{lean}`R`-algebra $`A`. The regular cochain read off from {lean}`s` at the universal point
+{lean}`(AlgHom.id R (MonoidAlgebra R G) : MonoidAlgebra R G →ₐ[R] MonoidAlgebra R G)` is a regular
+cocycle. By {name}`TauCeti.Comodule.eq_pointSection_of_naturality`, {lean}`s` is the splitting
+$`g \mapsto (b(g), g)` of this cocycle $`b`. -/
 theorem isRegularCocycle₁_of_naturality
     (s : ∀ (A : Type (max u v)) [CommRing A] [Algebra R A],
       (toGroupExtension
@@ -247,10 +255,11 @@ theorem isRegularCocycle₁_of_naturality
   rw [← h (g * g'), ← h g, ← h g']
   exact map_mul (s A) g g'
 
-/-- **Natural splittings of `V_a ⋊ D` are conjugate to the standard splitting.** Let `s` be a
-family of splittings of the points semidirect products `(A ⊗[R] V) ⋊ D(A) → D(A)`, natural in the
-commutative `R`-algebra `A`. Then a single vector `y : V` conjugates the standard splitting
-`g ↦ (0, g)` to `s` on the points over every `A`: the splitting is conjugation by `1 ⊗ y`. -/
+/-- *Natural splittings of $`V_a \rtimes D` are conjugate to the standard splitting.* Let {lean}`s`
+be a family of splittings of the points semidirect products
+$`(A \otimes_{R} V) \rtimes D(A) \to D(A)`, natural in the commutative {lean}`R`-algebra $`A`. Then
+a single vector $`y : V` conjugates the standard splitting $`g \mapsto (0, g)` to {lean}`s` on the
+points over every $`A`: the splitting is conjugation by $`1 \otimes y`. -/
 theorem exists_splitting_eq_conj_of_naturality
     (s : ∀ (A : Type (max u v)) [CommRing A] [Algebra R A],
       (toGroupExtension
@@ -271,9 +280,9 @@ theorem exists_splitting_eq_conj_of_naturality
   rw [h, ← IsRegularCocycle₁.coe_pointSplitting A hb]
   exact hb.pointSplitting_apply g
 
-/-- On the points over every commutative `R`-algebra, a family of splittings of `V_a ⋊ D → D`
-natural in the value algebra is conjugate to the standard splitting by an element of the normal
-factor. -/
+/-- On the points over every commutative {lean}`R`-algebra, a family of splittings of
+$`V_a \rtimes D \to D` natural in the value algebra is conjugate to the standard splitting by an
+element of the normal factor. -/
 theorem isConj_inr_splitting_of_naturality
     (s : ∀ (A : Type (max u v)) [CommRing A] [Algebra R A],
       (toGroupExtension

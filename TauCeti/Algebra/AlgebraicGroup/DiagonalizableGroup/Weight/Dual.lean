@@ -9,61 +9,67 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
 public import TauCeti.Algebra.Coalgebra.Comodule.ContravariantDual
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight spaces of duals
 
-Let `π : C → R[X]` be a bialgebra morphism out of a Hopf algebra, so that corestriction along `π`
-restricts a representation of the group with coordinate Hopf algebra `C` to the diagonalizable
-group `D(X)`. This file shows that the dual representation has the inverse weights: when `X` is a
-group, the `x`-weight space of the dual of a finite projective comodule `V` is the dual of the
-`x⁻¹`-weight space of `V`. For a torus, whose characters are written additively, the weights of
-the dual are the negatives of the weights of `V`, with the same multiplicities.
+Let $`\pi : C \to R[X]` be a bialgebra morphism out of a Hopf algebra, so that corestriction along
+$`\pi` restricts a representation of the group with coordinate Hopf algebra $`C` to the
+diagonalizable group $`D(X)`. This file shows that the dual representation has the inverse weights:
+when $`X` is a group, the $`x`-weight space of the dual of a finite projective comodule $`V` is the
+dual of the $`x^{-1}`-weight space of $`V`. For a torus, whose characters are written additively,
+the weights of the dual are the negatives of the weights of $`V`, with the same multiplicities.
 
-The first section is linear algebra of the weight decomposition and involves no dual comodule.
-For a comodule `V` over a coalgebra and a coalgebra morphism `π` to `R[X]`, a functional `φ` on
-`V` vanishes on the weight spaces of all weights other than `x` exactly when `π` maps each matrix
-coefficient `c(φ, v)` to `φ v • x`, and restriction identifies the module of these functionals
-with the dual of the `x`-weight space. The weight spaces of the dual comodule, and those of the
-contravariant dual (`TauCeti.DiagonalizableGroup.weightSpaceContravariantDualEquiv`), are modules
-of functionals of this kind.
+The first section is linear algebra of the weight decomposition and involves no dual comodule. For a
+comodule $`V` over a coalgebra and a coalgebra morphism $`\pi` to $`R[X]`, a functional $`\varphi`
+on $`V` vanishes on the weight spaces of all weights other than $`x` exactly when $`\pi` maps each
+matrix coefficient $`c(\varphi, v)` to $`\varphi v \cdot x`, and restriction identifies the module
+of these functionals with the dual of the $`x`-weight space. The weight spaces of the dual comodule,
+and those of the contravariant dual
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight.ContravariantDual")}`TauCeti.DiagonalizableGroup.weightSpaceContravariantDualEquiv`),
+are modules of functionals of this kind.
 
-For comodules over `R[X]` itself, that is, for representations of `D(X)`, the weights of the dual
-are described by `TauCeti.Comodule.mem_weightSpace_dual_iff`. Restriction of representations
-along a group homomorphism commutes with duals (`TauCeti.Comodule.corestrict_dual`), which
-carries that description over to the weight spaces defined by `π`.
+For comodules over $`R[X]` itself, that is, for representations of $`D(X)`, the weights of the dual
+are described by {name}`TauCeti.Comodule.mem_weightSpace_dual_iff`. Restriction of representations
+along a group homomorphism commutes with duals ({name}`TauCeti.Comodule.corestrict_dual`), which
+carries that description over to the weight spaces defined by $`\pi`.
 
 ## Main results
 
-* `TauCeti.DiagonalizableGroup.forall_map_matrixCoefficient_eq_smul_single_iff`: a functional
-  vanishes on all weight spaces other than the `x`-weight space if and only if `π` maps its
-  matrix coefficients to multiples of `x`.
-* `TauCeti.DiagonalizableGroup.bijective_domRestrict_dualMap_subtype_weightSpace`: restriction to
-  the `x`-weight space is bijective on the functionals that vanish on the other weight spaces.
-* `TauCeti.DiagonalizableGroup.eq_bot_iff_weightSpace_eq_bot`: on a projective module, there is
-  a nonzero such functional if and only if the `x`-weight space is nonzero.
-* `TauCeti.DiagonalizableGroup.eq_top_of_weightSpace_eq_top`: if every vector has weight `x`, then
-  every functional is such a functional.
-* `TauCeti.DiagonalizableGroup.apply_eq_zero_of_mem_weightSpace_dual`: on a finite projective
-  comodule over a Hopf algebra, a functional of weight `x` for the dual coaction vanishes on every
-  vector of weight `y` with `x * y ≠ 1`. Here `X` is only a commutative monoid.
-* `TauCeti.DiagonalizableGroup.mem_weightSpace_dual_iff`: when `X` is a group, a functional has
-  weight `x` in the dual if and only if it vanishes on the weight spaces of all weights other
-  than `x⁻¹`.
-* `TauCeti.DiagonalizableGroup.weightSpaceDualEquiv`: restriction of functionals identifies the
-  `x`-weight space of the dual with the dual of the `x⁻¹`-weight space.
-* `TauCeti.DiagonalizableGroup.weightSpace_dual_eq_bot_iff`: the weights of the dual are the
-  inverses of the weights.
-* `TauCeti.DiagonalizableGroup.finrank_weightSpace_dual`: over a field, the multiplicity of `x`
-  in the dual is the multiplicity of `x⁻¹`.
-* `TauCeti.DiagonalizableGroup.formalCharacter_dual`: over a field, the formal character of the
-  dual is the formal character with every weight inverted.
-* `TauCeti.DiagonalizableGroup.weightSpace_dual_inv_eq_top`: the dual of a comodule on which
-  `D(X)` acts through the character `x` is acted on through `x⁻¹`.
+* {forward}`TauCeti.DiagonalizableGroup.forall_map_matrixCoefficient_eq_smul_single_iff`: a
+  functional vanishes on all weight spaces other than the $`x`-weight space if and only if $`\pi`
+  maps its matrix coefficients to multiples of $`x`.
+* {forward}`TauCeti.DiagonalizableGroup.bijective_domRestrict_dualMap_subtype_weightSpace`:
+  restriction to the $`x`-weight space is bijective on the functionals that vanish on the other
+  weight spaces.
+* {forward}`TauCeti.DiagonalizableGroup.eq_bot_iff_weightSpace_eq_bot`: on a projective module,
+  there is a nonzero such functional if and only if the $`x`-weight space is nonzero.
+* {forward}`TauCeti.DiagonalizableGroup.eq_top_of_weightSpace_eq_top`: if every vector has weight
+  $`x`, then every functional is such a functional.
+* {forward}`TauCeti.DiagonalizableGroup.apply_eq_zero_of_mem_weightSpace_dual`: on a finite
+  projective comodule over a Hopf algebra, a functional of weight $`x` for the dual coaction
+  vanishes on every vector of weight $`y` with $`x \cdot y \ne 1`. Here $`X` is only a commutative
+  monoid.
+* {forward}`TauCeti.DiagonalizableGroup.mem_weightSpace_dual_iff`: when $`X` is a group, a
+  functional has weight $`x` in the dual if and only if it vanishes on the weight spaces of all
+  weights other than $`x^{-1}`.
+* {forward}`TauCeti.DiagonalizableGroup.weightSpaceDualEquiv`: restriction of functionals identifies
+  the $`x`-weight space of the dual with the dual of the $`x^{-1}`-weight space.
+* {forward}`TauCeti.DiagonalizableGroup.weightSpace_dual_eq_bot_iff`: the weights of the dual are
+  the inverses of the weights.
+* {forward}`TauCeti.DiagonalizableGroup.finrank_weightSpace_dual`: over a field, the multiplicity of
+  $`x` in the dual is the multiplicity of $`x^{-1}`.
+* {forward}`TauCeti.DiagonalizableGroup.formalCharacter_dual`: over a field, the formal character of
+  the dual is the formal character with every weight inverted.
+* {forward}`TauCeti.DiagonalizableGroup.weightSpace_dual_inv_eq_top`: the dual of a comodule on
+  which $`D(X)` acts through the character $`x` is acted on through $`x^{-1}`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part I, §2.11.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part I, §2.11.
 -/
 
 public section
@@ -82,8 +88,8 @@ variable {C : Type*} [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable {V : Type*} [AddCommMonoid V] [Module R V] [Comodule R C V]
 variable (π : C →ₗc[R] MonoidAlgebra R X)
 
-/-- A functional `φ` vanishes on every vector whose weight is different from `x` if and only if
-`π` maps each matrix coefficient `c(φ, v)` to `φ v • x`. -/
+/-- A functional {lean}`φ` vanishes on every vector whose weight is different from {lean}`x` if and
+only if {lean}`π` maps each matrix coefficient $`c(\varphi, v)` to $`\varphi v \cdot x`. -/
 theorem forall_map_matrixCoefficient_eq_smul_single_iff {x : X} {φ : Module.Dual R V} :
     (∀ v, π (Comodule.matrixCoefficient (R := R) (C := C) φ v) =
         φ v • MonoidAlgebra.single x 1) ↔
@@ -107,8 +113,8 @@ theorem forall_map_matrixCoefficient_eq_smul_single_iff {x : X} {φ : Module.Dua
       · rw [h y hy v hv, zero_smul, zero_smul]
     · rw [Comodule.matrixCoefficient_add, map_add, map_add, add_smul, hv, hw]
 
-/-- A functional `φ` whose matrix coefficients `π` maps to multiples of `x` factors through the
-projection onto the `x`-weight space. -/
+/-- A functional {lean}`φ` whose matrix coefficients {lean}`π` maps to multiples of {lean}`x`
+factors through the projection onto the {lean}`x`-weight space. -/
 theorem apply_weightProj_of_forall_map_matrixCoefficient_eq {x : X} {φ : Module.Dual R V}
     (h : ∀ v, π (Comodule.matrixCoefficient (R := R) (C := C) φ v) =
       φ v • MonoidAlgebra.single x 1) (v : V) :
@@ -118,9 +124,10 @@ theorem apply_weightProj_of_forall_map_matrixCoefficient_eq {x : X} {φ : Module
     LinearMap.comp_apply, CoalgHom.coe_toLinearMap, h v]
   simp
 
-/-- **Restriction to a weight space.** Let `N` be the module of the functionals that vanish on
-every vector whose weight is different from `x`. Restricting the functionals in `N` to the
-`x`-weight space is a bijection from `N` onto the dual of the `x`-weight space. -/
+/-- *Restriction to a weight space.* Let {lean}`N` be the module of the functionals that vanish on
+every vector whose weight is different from {lean}`x`. Restricting the functionals in {lean}`N` to
+the {lean}`x`-weight space is a bijection from {lean}`N` onto the dual of the {lean}`x`-weight
+space. -/
 theorem bijective_domRestrict_dualMap_subtype_weightSpace {x : X}
     {N : Submodule R (Module.Dual R V)}
     (hN : ∀ φ, φ ∈ N ↔ ∀ y, y ≠ x → ∀ v ∈ weightSpace V π y, φ v = 0) :
@@ -145,8 +152,9 @@ theorem bijective_domRestrict_dualMap_subtype_weightSpace {x : X}
     · exact congrArg χ (Subtype.ext
         (Comodule.weightProj_of_mem (hcomodule x ▸ v.property)))
 
-/-- Let `N` be the module of the functionals that vanish on every vector whose weight is different
-from `x`. On a projective module, `N` is zero if and only if the `x`-weight space is zero. -/
+/-- Let {lean}`N` be the module of the functionals that vanish on every vector whose weight is
+different from {lean}`x`. On a projective module, {lean}`N` is zero if and only if the
+{lean}`x`-weight space is zero. -/
 theorem eq_bot_iff_weightSpace_eq_bot [Module.Projective R V] {x : X}
     {N : Submodule R (Module.Dual R V)}
     (hN : ∀ φ, φ ∈ N ↔ ∀ y, y ≠ x → ∀ v ∈ weightSpace V π y, φ v = 0) :
@@ -165,8 +173,9 @@ theorem eq_bot_iff_weightSpace_eq_bot [Module.Projective R V] {x : X}
     rw [LinearMap.domRestrict_apply, LinearMap.dualMap_apply, map_zero, Submodule.subtype_apply,
       hv, map_zero, LinearMap.zero_apply]
 
-/-- Let `N` be the module of the functionals that vanish on every vector whose weight is different
-from `x`. If every vector has weight `x`, then `N` contains every functional. -/
+/-- Let {lean}`N` be the module of the functionals that vanish on every vector whose weight is
+different from {lean}`x`. If every vector has weight {lean}`x`, then {lean}`N` contains every
+functional. -/
 theorem eq_top_of_weightSpace_eq_top {x : X} {N : Submodule R (Module.Dual R V)}
     (hN : ∀ φ, φ ∈ N ↔ ∀ y, y ≠ x → ∀ v ∈ weightSpace V π y, φ v = 0)
     (h : weightSpace V π x = ⊤) : N = ⊤ := by
@@ -188,9 +197,10 @@ variable {C : Type*} [Semiring C] [HopfAlgebra R C]
 variable {V : Type*} [AddCommMonoid V] [Module R V] [Comodule R C V] [Module.Finite R V]
   [Module.Projective R V]
 
-/-- **Weights negate in the dual.** For a bialgebra morphism `π : C → R[X]` out of a Hopf
-algebra, a functional `φ` of weight `x` for the dual coaction on a finite projective comodule `V`
-vanishes on every vector `v` of weight `y` with `x * y ≠ 1`. -/
+/-- *Weights negate in the dual.* For a bialgebra morphism $`\pi : C \to R[X]` out of a Hopf
+algebra, a functional {lean}`φ` of weight {lean}`x` for the dual coaction on a finite projective
+comodule {lean}`V` vanishes on every vector {lean}`v` of weight {lean}`y` with $`x \cdot y \ne 1`.
+-/
 theorem apply_eq_zero_of_mem_weightSpace_dual (π : C →ₐc[R] MonoidAlgebra R X) {x y : X}
     {φ : Module.Dual R V} {v : V}
     (hφ : φ ∈ weightSpace (Module.Dual R V) π.toCoalgHom x)
@@ -218,8 +228,8 @@ variable {V : Type*} [AddCommMonoid V] [Module R V] [Comodule R C V] [Module.Fin
   [Module.Projective R V]
 variable (π : C →ₐc[R] MonoidAlgebra R X)
 
-/-- **The dual has the inverse weights.** A functional has weight `x` in the dual of `V` if and
-only if it vanishes on every vector of `V` whose weight is different from `x⁻¹`. -/
+/-- *The dual has the inverse weights.* A functional has weight {lean}`x` in the dual of {lean}`V`
+if and only if it vanishes on every vector of {lean}`V` whose weight is different from $`x^{-1}`. -/
 theorem mem_weightSpace_dual_iff {x : X} {φ : Module.Dual R V} :
     φ ∈ weightSpace (Module.Dual R V) π.toCoalgHom x ↔
       ∀ y, y ≠ x⁻¹ → ∀ v ∈ weightSpace V π.toCoalgHom y, φ v = 0 := by
@@ -230,9 +240,9 @@ theorem mem_weightSpace_dual_iff {x : X} {φ : Module.Dual R V} :
   rw [Comodule.corestrict_dual]
   exact Comodule.mem_weightSpace_dual_iff
 
-/-- **The dual has the inverse weight spaces.** Restricting functionals to the `x⁻¹`-weight space
-of `V` identifies the `x`-weight space of the dual of `V` with the dual of the `x⁻¹`-weight space
-of `V`. -/
+/-- *The dual has the inverse weight spaces.* Restricting functionals to the $`x^{-1}`-weight space
+of {lean}`V` identifies the {lean}`x`-weight space of the dual of {lean}`V` with the dual of the
+$`x^{-1}`-weight space of {lean}`V`. -/
 noncomputable def weightSpaceDualEquiv (x : X) :
     weightSpace (Module.Dual R V) π.toCoalgHom x ≃ₗ[R]
       Module.Dual R (weightSpace V π.toCoalgHom x⁻¹) :=
@@ -242,17 +252,17 @@ noncomputable def weightSpaceDualEquiv (x : X) :
     (bijective_domRestrict_dualMap_subtype_weightSpace π.toCoalgHom
       fun _ ↦ mem_weightSpace_dual_iff π)
 
-/-- Under `TauCeti.DiagonalizableGroup.weightSpaceDualEquiv`, a functional of weight `x` in the
-dual corresponds to its restriction to the `x⁻¹`-weight space. -/
+/-- Under {name}`TauCeti.DiagonalizableGroup.weightSpaceDualEquiv`, a functional of weight {lean}`x`
+in the dual corresponds to its restriction to the $`x^{-1}`-weight space. -/
 @[simp]
 theorem weightSpaceDualEquiv_apply (x : X)
     (φ : weightSpace (Module.Dual R V) π.toCoalgHom x) (v : weightSpace V π.toCoalgHom x⁻¹) :
     weightSpaceDualEquiv π x φ v = (φ : Module.Dual R V) (v : V) :=
   (rfl)
 
-/-- The inverse of `TauCeti.DiagonalizableGroup.weightSpaceDualEquiv` extends a functional on the
-`x⁻¹`-weight space of `V` to `V` by composing it with the projection onto the `x⁻¹`-weight
-space. -/
+/-- The inverse of {name}`TauCeti.DiagonalizableGroup.weightSpaceDualEquiv` extends a functional on
+the $`x^{-1}`-weight space of {lean}`V` to {lean}`V` by composing it with the projection onto the
+$`x^{-1}`-weight space. -/
 @[simp]
 theorem coe_weightSpaceDualEquiv_symm_apply (x : X)
     (χ : Module.Dual R (weightSpace V π.toCoalgHom x⁻¹)) (v : V) :
@@ -266,14 +276,14 @@ theorem coe_weightSpaceDualEquiv_symm_apply (x : X)
       ((mem_weightSpace_dual_iff π).mp ((weightSpaceDualEquiv π x).symm χ).property)) v]
   exact LinearMap.congr_fun ((weightSpaceDualEquiv π x).apply_symm_apply χ) ⟨_, _⟩
 
-/-- **The weights of the dual are the inverses of the weights.** The `x`-weight space of the dual
-of `V` is zero if and only if the `x⁻¹`-weight space of `V` is zero. -/
+/-- *The weights of the dual are the inverses of the weights.* The {lean}`x`-weight space of the
+dual of {lean}`V` is zero if and only if the $`x^{-1}`-weight space of {lean}`V` is zero. -/
 theorem weightSpace_dual_eq_bot_iff {x : X} :
     weightSpace (Module.Dual R V) π.toCoalgHom x = ⊥ ↔ weightSpace V π.toCoalgHom x⁻¹ = ⊥ :=
   eq_bot_iff_weightSpace_eq_bot π.toCoalgHom fun _ ↦ mem_weightSpace_dual_iff π
 
-/-- **The dual of a character is the inverse character.** If every vector of `V` has weight `x`,
-then every functional in the dual of `V` has weight `x⁻¹`. -/
+/-- *The dual of a character is the inverse character.* If every vector of {lean}`V` has weight
+{lean}`x`, then every functional in the dual of {lean}`V` has weight $`x^{-1}`. -/
 theorem weightSpace_dual_inv_eq_top {x : X} (h : weightSpace V π.toCoalgHom x = ⊤) :
     weightSpace (Module.Dual R V) π.toCoalgHom x⁻¹ = ⊤ :=
   eq_top_of_weightSpace_eq_top π.toCoalgHom
@@ -287,17 +297,18 @@ variable {k : Type*} [Field k] {X : Type*} [Group X]
 variable {C : Type*} [Semiring C] [HopfAlgebra k C]
 variable {V : Type*} [AddCommGroup V] [Module k V] [Comodule k C V] [FiniteDimensional k V]
 
-/-- **Duality inverts weight multiplicities.** Over a field, the `x`-weight space of the dual of a
-finite-dimensional comodule `V` has the dimension of the `x⁻¹`-weight space of `V`. -/
+/-- *Duality inverts weight multiplicities.* Over a field, the {lean}`x`-weight space of the dual of
+a finite-dimensional comodule {lean}`V` has the dimension of the $`x^{-1}`-weight space of
+{lean}`V`. -/
 theorem finrank_weightSpace_dual (π : C →ₐc[k] MonoidAlgebra k X) (x : X) :
     Module.finrank k (weightSpace (Module.Dual k V) π.toCoalgHom x) =
       Module.finrank k (weightSpace V π.toCoalgHom x⁻¹) :=
   (weightSpaceDualEquiv π x).finrank_eq.trans Subspace.dual_finrank_eq
 
-/-- **Duality inverts the formal character.** Over a field, let `V` be a finite-dimensional
-comodule over a Hopf algebra `C` and `π : C → k[X]` a bialgebra morphism. The formal character of
-the dual of `V`, restricted along `π`, is the formal character of `V`, restricted along `π`, with
-every weight replaced by its inverse. -/
+/-- *Duality inverts the formal character.* Over a field, let {lean}`V` be a finite-dimensional
+comodule over a Hopf algebra {lean}`C` and $`\pi : C \to k[X]` a bialgebra morphism. The formal
+character of the dual of {lean}`V`, restricted along {lean}`π`, is the formal character of
+{lean}`V`, restricted along {lean}`π`, with every weight replaced by its inverse. -/
 theorem formalCharacter_dual (π : C →ₐc[k] MonoidAlgebra k X) :
     letI : Comodule k (MonoidAlgebra k X) V := Comodule.Corestrict π.toCoalgHom
     letI : Comodule k (MonoidAlgebra k X) (Module.Dual k V) :=

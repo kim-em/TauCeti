@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Elementary
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Comparison
 public import Mathlib.GroupTheory.Subgroup.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus equivariance of elementary Chevalley comparisons
@@ -19,21 +22,25 @@ characters. This is the equivariance needed to extend an elementary comparison b
 It does not assume that the comparison already extends to the ambient group, or that every torus
 point belongs to the elementary subgroup.
 
-`rootGeneratedTorusAction` restricts conjugation to the root-generated subgroup, using the pinning
-equation. `comp_rootGeneratedTorusAction` proves equivariance for an arbitrary root-preserving
-homomorphism to another datum's points, and `map_mk_torusPoints_mul_mul_inv` reads it pointwise
-for a homomorphism on `ChevalleyDatum.elementarySubgroup`. Both constructions work over every
-commutative ring, including when the character lattices are proper and their restriction map is
-not surjective.
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.rootGeneratedTorusAction)}`rootGeneratedTorusAction`
+restricts conjugation to the root-generated subgroup, using the pinning equation.
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.comp_rootGeneratedTorusAction)}`comp_rootGeneratedTorusAction`
+proves equivariance for an arbitrary root-preserving homomorphism to another datum's points, and
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.map_mk_torusPoints_mul_mul_inv)}`map_mk_torusPoints_mul_mul_inv`
+reads it pointwise for a homomorphism on
+{name (full := TauCeti.DynkinType.ChevalleyDatum.elementarySubgroup)}`ChevalleyDatum.elementarySubgroup`.
+Both constructions work over every commutative ring, including when the character lattices are
+proper and their restriction map is not surjective.
 
-The proof uses the native pinning equation and `torusRestriction`, together with Mathlib's
-`Subgroup.normalizerMonoidHom` and homomorphism extensionality on a generated subgroup.
+The proof uses the native pinning equation and
+{forward_lean (ns := TauCeti.DynkinType.ChevalleyDatum)}`torusRestriction`, together with Mathlib's
+{name}`Subgroup.normalizerMonoidHom` and homomorphism extensionality on a generated subgroup.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28(c) and Corollary 5 to
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28(c) and Corollary 5 to
   Theorem 4′.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -114,9 +121,9 @@ theorem map_rootGeneratedTorusAction (h : E.weightLattice ≤ D.weightLattice)
   simpa only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulAut.conj_apply] using
     DFunLike.congr_fun (D.comp_rootGeneratedTorusAction E A h f hf s) g
 
-/-- Conjugation by an actual torus point of `D` corresponds under a root-preserving
-homomorphism on the elementary subgroup to conjugation by the restricted torus point of `E`.
-This is `map_rootGeneratedTorusAction`, read on `ChevalleyDatum.elementarySubgroup`. -/
+/-- Conjugation by an actual torus point of {name}`D` corresponds under a root-preserving
+homomorphism on the elementary subgroup to conjugation by the restricted torus point of {lean}`E`.
+This is {name}`map_rootGeneratedTorusAction`, read on {name}`ChevalleyDatum.elementarySubgroup`. -/
 theorem map_mk_torusPoints_mul_mul_inv (h : E.weightLattice ≤ D.weightLattice)
     (f : D.elementarySubgroup A →* E.points A)
     (hf : ∀ (γ : Fin t.numRoots) (u : Multiplicative A),

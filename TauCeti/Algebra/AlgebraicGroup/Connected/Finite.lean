@@ -10,24 +10,26 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
 import Mathlib.RingTheory.KrullDimension.Zero
 import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Finite connected reduced affine groups are trivial
 
-Let `H` be a finite-dimensional reduced commutative Hopf algebra over a field whose prime
+Let $`H` be a finite-dimensional reduced commutative Hopf algebra over a field whose prime
 spectrum is connected. Then its augmentation ideal is zero, so the affine group it represents is
 trivial.
 
 A finite-dimensional algebra over a field is Artinian, so its prime spectrum is discrete. A
-connected discrete space has at most one point, so the reduced ring `H` is a field
-(`PrimeSpectrum.subsingleton_iff_isField_of_isReduced`). The counit is then an injective ring
+connected discrete space has at most one point, so the reduced ring $`H` is a field
+({name}`PrimeSpectrum.subsingleton_iff_isField_of_isReduced`). The counit is then an injective ring
 homomorphism out of a field, so its kernel, the augmentation ideal, is zero.
 
 Neither smoothness nor an algebraically closed base field is needed. Reducedness is essential:
-the Frobenius kernel `αₚ` is finite and connected but not trivial.
+the Frobenius kernel $`\alpha_p` is finite and connected but not trivial.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.d and 2.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.d and 2.a.
 -/
 
 public section
@@ -38,7 +40,7 @@ universe u v
 
 variable {k : Type u} {H : Type v} [Field k] [CommRing H] [HopfAlgebra k H]
 
-/-- **A finite connected reduced affine group is trivial**: a finite-dimensional reduced
+/-- *A finite connected reduced affine group is trivial*: a finite-dimensional reduced
 commutative Hopf algebra over a field with connected prime spectrum has zero augmentation
 ideal. -/
 theorem augmentation_eq_bot_of_moduleFinite [Module.Finite k H] [IsReduced H]

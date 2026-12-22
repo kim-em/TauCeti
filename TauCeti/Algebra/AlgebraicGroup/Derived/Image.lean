@@ -10,29 +10,31 @@ import TauCeti.Algebra.AlgebraicGroup.Derived.Smooth
 import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.FaithfullyFlat
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.DominantPoints
 
+set_option doc.verso true
+
 /-!
 # Derived subgroups under dominant homomorphisms
 
 A schematically dominant homomorphism of affine group schemes over a field restricts to a
-schematically dominant homomorphism of their derived subgroups. In coordinates, an injective
-Hopf algebra morphism `f : H ⟶ K` induces an injective morphism `derivedMap f` between the
-quotient coordinate algebras. Equivalently, the inverse image of the derived defining ideal
-of `K` is the derived defining ideal of `H`.
+schematically dominant homomorphism of their derived subgroups. In coordinates, an injective Hopf
+algebra morphism $`f : H \longrightarrow K` induces an injective morphism
+$`\operatorname{derivedMap}(f)` between the quotient coordinate algebras. Equivalently, the inverse
+image of the derived defining ideal of $`K` is the derived defining ideal of $`H`.
 
 The ideal equality uses the universal property of the derived subgroup and injectivity of the
-tensor square of `f`. It requires neither finite type nor smoothness, and preserves the full
+tensor square of $`f`. It requires neither finite type nor smoothness, and preserves the full
 scheme structure. For finite-type groups over any field, the induced morphism is surjective
 on points valued in any algebraically closed extension field. Over an algebraically closed
 base field, it is also faithfully flat when the target group is reduced. These results let
 derived-subgroup constructions pass through quotient homomorphisms.
 
 The construction uses the existing restriction map in
-`TauCeti.Algebra.AlgebraicGroup.Derived.Functoriality` and the smoothness theorem in
-`TauCeti.Algebra.AlgebraicGroup.Derived.Smooth`.
+{module}`TauCeti.Algebra.AlgebraicGroup.Derived.Functoriality` and the smoothness theorem in
+{module}`TauCeti.Algebra.AlgebraicGroup.Derived.Smooth`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
 -/
 
 public section
@@ -95,11 +97,13 @@ theorem mapPointsFunctor_derivedMap_app_surjective
       k L)) :=
   mapPointsFunctor_app_surjective_of_injective L (derivedMap f) (derivedMap_injective f hf)
 
-/-- **The image of the derived subgroup of a closed subgroup is the derived subgroup of the
-image.** Let `f` be the coordinate morphism of a homomorphism `Spec K → Spec H` and let `J` cut
-out a closed subgroup `S` of `Spec K`, so that the scheme-theoretic image `f(S)` is cut out by
-`J.comap f`. The left side cuts out the scheme-theoretic image of the derived subgroup `D(S)`, and
-the right side cuts out `D(f(S))` inside `Spec H`. No injectivity of `f` is needed. -/
+/-- *The image of the derived subgroup of a closed subgroup is the derived subgroup of the image.*
+Let {lean}`f` be the coordinate morphism of a homomorphism
+$`\operatorname{Spec} K \to \operatorname{Spec} H` and let {lean}`J` cut out a closed subgroup $`S`
+of $`\operatorname{Spec} K`, so that the scheme-theoretic image $`f(S)` is cut out by
+{lean}`J.comap f.hom`. The left side cuts out the scheme-theoretic image of the derived subgroup
+$`D(S)`, and the right side cuts out $`D(f(S))` inside $`\operatorname{Spec} H`. No injectivity of
+{lean}`f` is needed. -/
 theorem comap_comap_mkQuotient_derivedDefiningIdeal (f : H ⟶ K) (J : HopfIdeal k K) :
     ((derivedDefiningIdeal (R := k) (quotient K J)).comap (mkQuotient K J).hom).comap f.hom =
       (derivedDefiningIdeal (R := k) (quotient H (J.comap f.hom))).comap

@@ -13,13 +13,15 @@ public import TauCeti.Algebra.MonoidAlgebra.MapDomain
 public import TauCeti.Algebra.Bialgebra.MonoidAlgebra.Augmentation
 import TauCeti.Algebra.MonoidAlgebra.Exactness
 
+set_option doc.verso true
+
 /-!
 # Kernels of homomorphisms of diagonalizable groups
 
-For a homomorphism `p : M →* N` of commutative groups, the kernel of
-`D(N) → D(M)` has coordinate Hopf algebra `R[N / range p]`. The comparison respects
-the quotient coordinate maps, so it identifies the kernel as a closed subgroup, rather
-than merely identifying its abstract coordinate algebra.
+For a homomorphism $`p` from $`M` to $`N` of commutative groups, the kernel of $`D(N) \to D(M)` has
+coordinate Hopf algebra $`R[N / \operatorname{range}(p)]`. The comparison respects the quotient
+coordinate maps, so it identifies the kernel as a closed subgroup, rather than merely identifying
+its abstract coordinate algebra.
 
 The construction works over any commutative ring and does not require finite generation
 of either character group. Over a nonzero base the kernel is finite exactly when the
@@ -28,9 +30,10 @@ diagonalizable groups, including inseparable isogenies.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9(b).
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9(b).
 
-The ideal calculation uses `TauCeti.MonoidAlgebra.map_ker_augmentation_eq_ker_mapDomainRingHom`.
+The ideal calculation uses
+{name}`TauCeti.MonoidAlgebra.map_ker_augmentation_eq_ker_mapDomainRingHom`.
 -/
 
 public section
@@ -44,8 +47,9 @@ universe u v
 variable (R : Type u) [CommRing R]
 variable {M N : Type v} [CommGroup M] [CommGroup N] (p : M →* N)
 
-/-- If `range p = ker q` for `q : N →* Q`, the ideal defining the kernel of `D(N) → D(M)` is
-the kernel of the coordinate map `R[N] → R[Q]` induced by `q`. -/
+/-- If {lean}`MonoidHom.range p = MonoidHom.ker q` for {lean}`q : N →* Q`, the ideal defining the
+kernel of $`D(N) \to D(M)` is the kernel of the coordinate map $`R[N] \to R[Q]` induced by
+{lean}`q`. -/
 theorem kernelHopfIdeal_mapDomainBialgHom_toIdeal_of_range_eq_ker {Q : Type*} [Monoid Q]
     (q : N →* Q) (hpq : p.range = q.ker) :
     (CommHopfAlgCat.kernelHopfIdeal
@@ -59,8 +63,8 @@ theorem kernelHopfIdeal_mapDomainBialgHom_toIdeal_of_range_eq_ker {Q : Type*} [M
   exact MonoidAlgebra.map_ker_augmentation_eq_ker_mapDomainRingHom R p q
     (congrArg Subgroup.toSubmonoid hpq)
 
-/-- The ideal defining the kernel of `D(N) → D(M)` is the kernel of the coordinate
-map from `R[N]` to the group algebra of the character cokernel. -/
+/-- The ideal defining the kernel of $`D(N) \to D(M)` is the kernel of the coordinate
+map from $`R[N]` to the group algebra of the character cokernel. -/
 theorem kernelHopfIdeal_mapDomainBialgHom_toIdeal :
     (CommHopfAlgCat.kernelHopfIdeal
       (CommHopfAlgCat.ofHom (MonoidAlgebra.mapDomainBialgHom R p))).toIdeal =
@@ -68,8 +72,9 @@ theorem kernelHopfIdeal_mapDomainBialgHom_toIdeal :
   kernelHopfIdeal_mapDomainBialgHom_toIdeal_of_range_eq_ker R p _
     (QuotientGroup.ker_mk' p.range).symm
 
-/-- If `q : N →* Q` is surjective with `range p = ker q`, the Hopf ideal defining the kernel of
-`D(N) → D(M)` is the Hopf kernel of the surjective coordinate map `R[N] → R[Q]` induced by `q`. -/
+/-- If {lean}`q : N →* Q` is surjective with {lean}`MonoidHom.range p = MonoidHom.ker q`, the Hopf
+ideal defining the kernel of $`D(N) \to D(M)` is the Hopf kernel of the surjective coordinate map
+$`R[N] \to R[Q]` induced by {lean}`q`. -/
 theorem kernelHopfIdeal_mapDomainBialgHom_of_range_eq_ker {Q : Type*} [Group Q]
     (q : N →* Q) (hq : Function.Surjective q) (hpq : p.range = q.ker) :
     CommHopfAlgCat.kernelHopfIdeal
@@ -82,8 +87,8 @@ theorem kernelHopfIdeal_mapDomainBialgHom_of_range_eq_ker {Q : Type*} [Group Q]
   exact (HopfIdeal.mem_kerOfSurjective (MonoidAlgebra.mapDomainBialgHom R q)
     (MonoidAlgebra.mapDomainBialgHom_surjective_of_surjective R hq)).symm
 
-/-- The coordinate Hopf algebra of the kernel of `D(N) → D(M)` is the group algebra
-of the cokernel of `M → N`. -/
+/-- The coordinate Hopf algebra of the kernel of $`D(N) \to D(M)` is the group algebra
+of the cokernel of $`M \to N`. -/
 noncomputable def kernelCoordinateIso :
     CommHopfAlgCat.quotient (CommHopfAlgCat.of R (MonoidAlgebra R N))
         (CommHopfAlgCat.kernelHopfIdeal

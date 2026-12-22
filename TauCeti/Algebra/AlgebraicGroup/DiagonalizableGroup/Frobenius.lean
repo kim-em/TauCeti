@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Points
 public import TauCeti.Algebra.AlgebraicGroup.Frobenius.Points
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius on diagonalizable groups
 
-Let `A` be a commutative ring of exponential characteristic `p`. For any finitely generated
-commutative group `G`, applying the `n`-fold Frobenius of `A` to an `A`-valued point of the
-diagonalizable group `D(G)` agrees, under the coordinate-algebra comparison, with the existing
+Let $`A` be a commutative ring of exponential characteristic $`p`. For any finitely generated
+commutative group $`G`, applying the $`n`-fold Frobenius of $`A` to an $`A`-valued point of the
+diagonalizable group $`D(G)` agrees, under the coordinate-algebra comparison, with the existing
 Frobenius endomorphism on convolution points.
 
 ## Main result
 
-* `TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv_mapValue_iterateFrobenius`: the
+* {forward}`TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv_mapValue_iterateFrobenius`: the
   scheme-point and convolution-point descriptions of iterated Frobenius agree.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 12 and 13.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 12 and 13.
 -/
 
 public section

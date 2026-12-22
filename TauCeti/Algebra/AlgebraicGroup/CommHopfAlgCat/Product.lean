@@ -11,33 +11,45 @@ public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 public import TauCeti.Algebra.Bialgebra.TensorProduct
 
 import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of commutative Hopf algebras
 
-For commutative Hopf algebras `H` and `K` over `R`, the tensor product `H ⊗[R] K` is the coordinate
-Hopf algebra of the direct product `Spec H × Spec K` of affine group schemes. This file collects
-constructions on these tensor products in `CommHopfAlgCat R`.
+For commutative Hopf algebras $`H` and $`K` over $`R`, the tensor product $`H \otimes_{R} K` is the
+coordinate Hopf algebra of the direct product $`\operatorname{Spec} H \times \operatorname{Spec} K`
+of affine group schemes. This file collects constructions on these tensor products in
+{name}`CommHopfAlgCat` over $`R`.
 
-For `H : CommHopfAlgCat R`, `CommHopfAlgCat.swapEnd H` swaps the two factors of `H ⊗[R] H`,
-representing `(g₁, g₂) ↦ (g₂, g₁)` on `Spec H × Spec H`. For isomorphisms `e : H ≅ H'` and
-`f : K ≅ K'`, `CommHopfAlgCat.tensorProductCongr e f` is the isomorphism `H ⊗[R] K ≅ H' ⊗[R] K'`
-given by the tensor product of the two maps, representing the product `e × f` of the induced
-isomorphisms of group schemes.
+For $`H` in {name}`CommHopfAlgCat` over $`R`, {forward}`CommHopfAlgCat.swapEnd` applied to $`H`
+swaps the two factors of $`H \otimes_{R} H`, representing $`(g_1, g_2) \mapsto (g_2, g_1)` on
+$`\operatorname{Spec} H \times \operatorname{Spec} H`. For isomorphisms $`e : H \cong H'` and
+$`f : K \cong K'`, {forward_lean}`CommHopfAlgCat.tensorProductCongr e f` is the isomorphism
+$`H \otimes_{R} K \cong H' \otimes_{R} K'` given by the tensor product of the two maps, representing
+the product $`e \times f` of the induced isomorphisms of group schemes.
 
 ## Main declarations
 
-* `CommHopfAlgCat.tensorProductDesc` and `CommHopfAlgCat.tensorProduct_hom_ext`: a map out of
-  the tensor product is uniquely determined by the maps on its two factors.
+* {forward}`CommHopfAlgCat.tensorProductDesc` and {forward}`CommHopfAlgCat.tensorProduct_hom_ext`: a
+  map out of the tensor product is uniquely determined by the maps on its two factors.
 
-* `CommHopfAlgCat.swapEnd`, `swapEnd_comp_swapEnd`, `swapEnd_comp_mulBialgHom`: the factor-swap
-  endomorphism, its involutivity, and its invariance on multiplication `H ⊗[R] H ⟶ H`.
-* `CommHopfAlgCat.tensorProductCongr`: the tensor product of two isomorphisms, with
-  `tensorProductCongr_refl`, `tensorProductCongr_symm` and `tensorProductCongr_trans`, and
-  `tensorProductCongr_hom_comp_self_eq_id_iff`: `e ⊗ f` is an involution exactly when `e` and `f`
-  are. The construction and its basic API generalize those of
-  `TauCeti.FiniteTypeCommHopfAlgCat.tensorProductCongr` to all of `CommHopfAlgCat R`; the
-  finite-type isomorphism is defined as the lift of this one.
+* {forward}`CommHopfAlgCat.swapEnd`,
+  {forward (full := CommHopfAlgCat.swapEnd_comp_swapEnd)}`swapEnd_comp_swapEnd`,
+  {forward (full := CommHopfAlgCat.swapEnd_comp_mulBialgHom)}`swapEnd_comp_mulBialgHom`: the
+  factor-swap endomorphism, its involutivity, and its invariance on multiplication
+  $`H \otimes_{R} H \longrightarrow H`.
+* {forward}`CommHopfAlgCat.tensorProductCongr`: the tensor product of two isomorphisms, with
+  {forward (full := CommHopfAlgCat.tensorProductCongr_refl)}`tensorProductCongr_refl`,
+  {forward (full := CommHopfAlgCat.tensorProductCongr_symm)}`tensorProductCongr_symm` and
+  {forward (full := CommHopfAlgCat.tensorProductCongr_trans)}`tensorProductCongr_trans`, and
+  {forward (full := CommHopfAlgCat.tensorProductCongr_hom_comp_self_eq_id_iff)}`tensorProductCongr_hom_comp_self_eq_id_iff`:
+  $`e \otimes f` is an involution exactly when $`e` and $`f` are. The construction and its basic API
+  generalize those of
+  {name (scope := "TauCeti.Algebra.AlgebraicGroup.FiniteType.Product")}`TauCeti.FiniteTypeCommHopfAlgCat.tensorProductCongr`
+  to all of {name}`CommHopfAlgCat` over $`R`; the finite-type isomorphism is defined as the lift of
+  this one.
 -/
 
 public section
@@ -50,11 +62,11 @@ namespace CommHopfAlgCat
 
 variable {R : Type u} [CommRing R] (H : CommHopfAlgCat.{v} R)
 
-/-- The factor-swapping endomorphism `x ⊗ₜ y ↦ y ⊗ₜ x` of `H ⊗[R] H`. -/
+/-- The factor-swapping endomorphism $`x \otimes y \mapsto y \otimes x` of $`H \otimes_{R} H`. -/
 noncomputable def swapEnd : CommHopfAlgCat.of R (H ⊗[R] H) ⟶ CommHopfAlgCat.of R (H ⊗[R] H) :=
   CommHopfAlgCat.ofHom (Bialgebra.TensorProduct.comm R H H).toBialgHom
 
-/-- Underlying bialgebra morphism of `swapEnd H`. -/
+/-- Underlying bialgebra morphism of {lean}`swapEnd H`. -/
 @[simp]
 theorem swapEnd_hom : (swapEnd H).hom = (Bialgebra.TensorProduct.comm R H H).toBialgHom :=
   CommHopfAlgCat.hom_ofHom _
@@ -65,7 +77,7 @@ theorem swapEnd_comp_swapEnd : swapEnd H ≫ swapEnd H = 𝟙 (CommHopfAlgCat.of
   CommHopfAlgCat.hom_ext <| BialgHom.coe_toAlgHom_injective <|
     Algebra.TensorProduct.ext' fun _ _ ↦ rfl
 
-/-- Multiplication `H ⊗[R] H →ₐc[R] H` is invariant under `swapEnd H`. -/
+/-- Multiplication {lean}`H ⊗[R] H →ₐc[R] H` is invariant under {lean}`swapEnd H`. -/
 @[reassoc (attr := simp)]
 theorem swapEnd_comp_mulBialgHom :
     swapEnd H ≫ CommHopfAlgCat.ofHom (Bialgebra.mulBialgHom R H) =
@@ -152,19 +164,20 @@ section TensorProductCongr
 
 variable {H H' H'' K K' K'' : CommHopfAlgCat.{v} R}
 
-/-- The tensor product of the inverses of `e` and `f` is a left inverse of the tensor product of
-`e` and `f`. Applied to `e` and `f` and to their inverses, this gives both inverse laws of
-`tensorProductCongr`. -/
+/-- The tensor product of the inverses of {lean}`e` and {lean}`f` is a left inverse of the tensor
+product of {lean}`e` and {lean}`f`. Applied to {lean}`e` and {lean}`f` and to their inverses, this
+gives both inverse laws of {forward}`tensorProductCongr`. -/
 private theorem map_inv_comp_map_hom (e : H ≅ H') (f : K ≅ K') :
     (Bialgebra.TensorProduct.map e.inv.hom f.inv.hom).comp
         (Bialgebra.TensorProduct.map e.hom.hom f.hom.hom) = BialgHom.id R (H ⊗[R] K) := by
   simp only [TauCeti.Bialgebra.TensorProduct.map_comp_map_eq_id_iff, ← CommHopfAlgCat.hom_comp,
     Iso.hom_inv_id, TauCeti.CommHopfAlgCat.hom_id_eq_bialgHom_id, and_self]
 
-/-- **The tensor product of two isomorphisms of commutative Hopf algebras**: for `e : H ≅ H'`
-and `f : K ≅ K'`, the isomorphism `H ⊗[R] K ≅ H' ⊗[R] K'` sending `x ⊗ₜ y` to `e x ⊗ₜ f y`. Its
-inverse is the tensor product of the inverses. On affine group schemes it is the product of the
-two isomorphisms. The finite-type isomorphism `TauCeti.FiniteTypeCommHopfAlgCat.tensorProductCongr`
+/-- *The tensor product of two isomorphisms of commutative Hopf algebras*: for $`e : H \cong H'` and
+$`f : K \cong K'`, the isomorphism $`H \otimes_{R} K \cong H' \otimes_{R} K'` sending $`x \otimes y`
+to $`e(x) \otimes f(y)`. Its inverse is the tensor product of the inverses. On affine group schemes
+it is the product of the two isomorphisms. The finite-type isomorphism
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.FiniteType.Product")}`TauCeti.FiniteTypeCommHopfAlgCat.tensorProductCongr`
 is lifted from this construction. -/
 noncomputable def tensorProductCongr (e : H ≅ H') (f : K ≅ K') :
     CommHopfAlgCat.of R (H ⊗[R] K) ≅ CommHopfAlgCat.of R (H' ⊗[R] K') where
@@ -177,15 +190,15 @@ noncomputable def tensorProductCongr (e : H ≅ H') (f : K ≅ K') :
     simpa only [Iso.symm_hom, Iso.symm_inv, CommHopfAlgCat.ofHom_comp, CommHopfAlgCat.ofHom_id]
       using congrArg CommHopfAlgCat.ofHom (map_inv_comp_map_hom e.symm f.symm)
 
-/-- The bialgebra map underlying `tensorProductCongr e f` is the tensor product of the bialgebra
-maps underlying `e` and `f`. -/
+/-- The bialgebra map underlying {lean}`tensorProductCongr e f` is the tensor product of the
+bialgebra maps underlying {lean}`e` and {lean}`f`. -/
 @[simp]
 theorem tensorProductCongr_hom_hom (e : H ≅ H') (f : K ≅ K') :
     (tensorProductCongr e f).hom.hom = Bialgebra.TensorProduct.map e.hom.hom f.hom.hom :=
   CommHopfAlgCat.hom_ofHom _
 
-/-- The bialgebra map underlying the inverse of `tensorProductCongr e f` is the tensor product of
-the bialgebra maps underlying the inverses of `e` and `f`. -/
+/-- The bialgebra map underlying the inverse of {lean}`tensorProductCongr e f` is the tensor product
+of the bialgebra maps underlying the inverses of {lean}`e` and {lean}`f`. -/
 @[simp]
 theorem tensorProductCongr_inv_hom (e : H ≅ H') (f : K ≅ K') :
     (tensorProductCongr e f).inv.hom = Bialgebra.TensorProduct.map e.inv.hom f.inv.hom :=
@@ -216,8 +229,8 @@ theorem tensorProductCongr_trans (e : H ≅ H') (e' : H' ≅ H'') (f : K ≅ K')
   simp only [Iso.trans_hom, CommHopfAlgCat.hom_comp, tensorProductCongr_hom_hom,
     BialgHom.comp_toAlgHom, Bialgebra.TensorProduct.map_toAlgHom, Algebra.TensorProduct.map_comp]
 
-/-- **Products of involutions.** The tensor product `e ⊗ f` of two automorphisms squares to the
-identity if and only if both `e` and `f` do. -/
+/-- *Products of involutions.* The tensor product $`e \otimes f` of two automorphisms squares to the
+identity if and only if both {lean}`e` and {lean}`f` do. -/
 @[simp]
 theorem tensorProductCongr_hom_comp_self_eq_id_iff (e : H ≅ H) (f : K ≅ K) :
     (tensorProductCongr e f).hom ≫ (tensorProductCongr e f).hom =

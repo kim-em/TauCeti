@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.InnerConjugation
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Hodge
 
+set_option doc.verso true
+
 /-!
 # Adjoint Hodge components for the Deligne torus
 
@@ -28,9 +30,9 @@ variable {H : CommHopfAlgCat ℝ} [Module.Finite ℝ (Bialgebra.CotangentSpace �
 
 local notation "𝔤" => Module.Dual ℝ (Bialgebra.CotangentSpace ℝ H)
 
-/-- The `(p,q)` component of the complexified Lie algebra of the group with coordinate algebra
-`H`, for the adjoint representation restricted along the Deligne torus homomorphism
-represented by `h`. -/
+/-- The $`(p,q)` component of the complexified Lie algebra of the group with coordinate algebra
+{lean}`H`, for the adjoint representation restricted along the Deligne torus homomorphism
+represented by {lean}`h`. -/
 noncomputable def adjointHodgeComponent (h : H ⟶ CommHopfAlgCat.of ℝ S) (p q : ℤ) :
     Submodule ℂ (ℂ ⊗[ℝ] 𝔤) :=
   letI := Derivation.adjointComodule (R := ℝ) (H := H)
@@ -77,7 +79,7 @@ theorem mem_adjointHodgeComponent_iff (h : H ⟶ CommHopfAlgCat.of ℝ S)
   rw [Derivation.adjointComodule_endOfPoint_corestrict_eq_adjointActionHom h.hom A]
 
 /-- A Deligne torus point acts on an adjoint Hodge vector by the split character
-`(-p,-q)`, after extending scalars to the point's value algebra. -/
+$`(-p,-q)`, after extending scalars to the point's value algebra. -/
 theorem adjointActionHom_of_mem_adjointHodgeComponent
     (h : H ⟶ CommHopfAlgCat.of ℝ S) {R : Type*} [CommRing R] [Algebra ℂ R]
     (s : WithConv (S →ₐ[ℝ] R)) {p q : ℤ} {v : ℂ ⊗[ℝ] 𝔤}
@@ -144,7 +146,7 @@ theorem isInternal_adjointHodgeComponent (h : H ⟶ CommHopfAlgCat.of ℝ S) :
   unfold adjointHodgeComponent
   exact isInternal_hodgeComponent 𝔤
 
-/-- For a commutative target group, the entire complexified Lie algebra has type `(0,0)`. -/
+/-- For a commutative target group, the entire complexified Lie algebra has type $`(0,0)`. -/
 @[simp]
 theorem adjointHodgeComponent_zero_zero_eq_top_of_isCocomm
     [_root_.Coalgebra.IsCocomm ℝ H] (h : H ⟶ CommHopfAlgCat.of ℝ S) :

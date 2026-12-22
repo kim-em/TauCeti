@@ -14,72 +14,79 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.FaithfullyFlat
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Nilpotent
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful flatness of injective morphisms of commutative Hopf algebras
 
-An injective morphism `f : H ⟶ K` of commutative Hopf algebras over a field is faithfully flat.
-Equivalently, a commutative Hopf algebra over a field is faithfully flat over each of its Hopf
-subalgebras, and a homomorphism of affine groups whose coordinate map is injective is a faithfully
-flat quotient map. No reducedness or finiteness hypothesis is needed: the statement covers
-nonreduced `H` in characteristic `p`, such as the inclusion of `k[x ^ p] ⧸ (x ^ p ^ 2)` in
-`k[x] ⧸ (x ^ p ^ 2)`. This is the coordinate map of the quotient map from `α_{p²}` onto the image
-of its relative Frobenius `α_{p²} → α_{p²}⁽ᵖ⁾`, `x ↦ x ^ p`. Since `α_{p²}` is defined over `𝔽_p`,
-its Frobenius twist is `α_{p²}` again, and the image is the subgroup `α_p`.
+An injective morphism $`f : H \longrightarrow K` of commutative Hopf algebras over a field is
+faithfully flat. Equivalently, a commutative Hopf algebra over a field is faithfully flat over each
+of its Hopf subalgebras, and a homomorphism of affine groups whose coordinate map is injective is a
+faithfully flat quotient map. No reducedness or finiteness hypothesis is needed: the statement
+covers nonreduced $`H` in characteristic $`p`, such as the inclusion of $`k[x^p] / (x^{p^2})` in
+$`k[x] / (x^{p^2})`. This is the coordinate map of the quotient map from $`\alpha_{p^2}` onto the
+image of its relative Frobenius $`\alpha_{p^2} \to \alpha_{p^2}^{(p)}`, $`x \mapsto x^p`. Since
+$`\alpha_{p^2}` is defined over $`\mathbb{F}_p`, its Frobenius twist is $`\alpha_{p^2}` again, and
+the image is the subgroup $`\alpha_p`.
 
 The proof has four steps.
 
-* Every finite subset of a commutative Hopf algebra lies in a finitely generated Hopf subalgebra,
-  so `f` is approximated by morphisms between finitely generated Hopf subalgebras of `H` and `K`.
-  Faithful flatness of all these finite-type approximations implies faithful flatness of `f`
-  (`TauCeti.CommHopfAlgCat.faithfullyFlat_of_forall_finiteType`): a relation in `K` with
-  coefficients from `H`, or an equation `1 = ∑ bᵢ f(mᵢ)` with `mᵢ` in a maximal ideal of `H`,
-  involves only finitely many elements.
+* Every finite subset of a commutative Hopf algebra lies in a finitely generated Hopf subalgebra, so
+  $`f` is approximated by morphisms between finitely generated Hopf subalgebras of $`H` and $`K`.
+  Faithful flatness of all these finite-type approximations implies faithful flatness of $`f`
+  ({forward}`TauCeti.CommHopfAlgCat.faithfullyFlat_of_forall_finiteType`): a relation in $`K` with
+  coefficients from $`H`, or an equation $`1 = \sum b_i f(m_i)` with $`m_i` in a maximal ideal of
+  $`H`, involves only finitely many elements.
 * Faithful flatness descends from an algebraic closure
-  (`CommHopfAlgCat.Hom.faithfullyFlat_of_faithfullyFlat_baseChangeMap`), so the base field may be
-  taken algebraically closed.
-* If `H` is reduced and of finite type over an algebraically closed field, then `f` is faithfully
-  flat by generic freeness and translation (`TauCeti.CommHopfAlgCat.faithfullyFlat_of_dominant`).
-  In characteristic zero `H` is always reduced, by Cartier's theorem.
-* In characteristic `p`, let `H₀` be the Hopf subalgebra of `p ^ n`-th powers of `H`
-  (`TauCeti.iterateFrobeniusRange`), which is reduced for large `n`. The composite `H₀ → H → K`
-  is faithfully flat by the previous step. The quotient `H ⧸ H₀⁺H` has nilpotent augmentation
-  ideal, so `K ⧸ H₀⁺K` is free over it
-  (`CommHopfAlgCat.Hom.free_of_injective_of_isNilpotent_augmentation`). These two facts give
-  faithful flatness of `f` (`CommHopfAlgCat.Hom.faithfullyFlat_of_comp_of_kernelCompositeMap`).
+  ({name}`CommHopfAlgCat.Hom.faithfullyFlat_of_faithfullyFlat_baseChangeMap`), so the base field may
+  be taken algebraically closed.
+* If $`H` is reduced and of finite type over an algebraically closed field, then $`f` is faithfully
+  flat by generic freeness and translation
+  ({name}`TauCeti.CommHopfAlgCat.faithfullyFlat_of_dominant`). In characteristic zero $`H` is always
+  reduced, by Cartier's theorem.
+* In characteristic $`p`, let $`H_0` be the Hopf subalgebra of $`p^n`-th powers of $`H`
+  ({name}`TauCeti.iterateFrobeniusRange`), which is reduced for large $`n`. The composite
+  $`H_0 \to H \to K` is faithfully flat by the previous step. The quotient $`H / H_0^+H` has
+  nilpotent augmentation ideal, so $`K / H_0^+K` is free over it
+  ({name}`CommHopfAlgCat.Hom.free_of_injective_of_isNilpotent_augmentation`). These two facts give
+  faithful flatness of $`f`
+  ({name}`CommHopfAlgCat.Hom.faithfullyFlat_of_comp_of_kernelCompositeMap`).
 
-Faithful flatness has a finiteness consequence. If `K` is Noetherian, a finite-type Hopf
-subalgebra `L` of `H` already generates the kernel Hopf ideal of `f`
-(`CommHopfAlgCat.exists_finiteType_injective_kernelHopfIdeal_eq`), and faithfully flat descent
-along `L → K` identifies `L` with the coinvariants of that ideal, which contain `H`. Hence `H` is
-of finite type: a Hopf subalgebra of a finitely generated commutative Hopf algebra is finitely
+Faithful flatness has a finiteness consequence. If $`K` is Noetherian, a finite-type Hopf subalgebra
+$`L` of $`H` already generates the kernel Hopf ideal of $`f`
+({name}`CommHopfAlgCat.exists_finiteType_injective_kernelHopfIdeal_eq`), and faithfully flat descent
+along $`L \to K` identifies $`L` with the coinvariants of that ideal, which contain $`H`. Hence $`H`
+is of finite type: a Hopf subalgebra of a finitely generated commutative Hopf algebra is finitely
 generated, and the ambient algebra is finitely presented over it. Geometrically, every quotient of
 an affine group of finite type over a field is of finite type, and the quotient map is faithfully
 flat and finitely presented.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.faithfullyFlat_of_forall_finiteType`: faithful flatness is detected on
-  finite-type approximations.
-* `CommHopfAlgCat.Hom.faithfullyFlat_of_injective`: an injective morphism of commutative Hopf
-  algebras over a field is faithfully flat.
-* `CommHopfAlgCat.Hom.faithfullyFlat_iff_injective`: a morphism of commutative Hopf algebras over
-  a field is faithfully flat exactly when it is injective.
-* `CommHopfAlgCat.finiteType_of_injective_of_isNoetherianRing` and
-  `CommHopfAlgCat.finiteType_of_injective`: a commutative Hopf algebra that embeds in a
+* {forward}`TauCeti.CommHopfAlgCat.faithfullyFlat_of_forall_finiteType`: faithful flatness is
+  detected on finite-type approximations.
+* {forward}`CommHopfAlgCat.Hom.faithfullyFlat_of_injective`: an injective morphism of commutative
+  Hopf algebras over a field is faithfully flat.
+* {forward}`CommHopfAlgCat.Hom.faithfullyFlat_iff_injective`: a morphism of commutative Hopf
+  algebras over a field is faithfully flat exactly when it is injective.
+* {forward}`CommHopfAlgCat.finiteType_of_injective_of_isNoetherianRing` and
+  {forward}`CommHopfAlgCat.finiteType_of_injective`: a commutative Hopf algebra that embeds in a
   Noetherian, in particular in a finite-type, commutative Hopf algebra over a field is of finite
   type.
-* `Subalgebra.IsHopfSubalgebra.faithfullyFlat_val`, `Subalgebra.IsHopfSubalgebra.fg` and
-  `Subalgebra.IsHopfSubalgebra.finitePresentation_val`: a commutative Hopf algebra over a field is
-  faithfully flat over each Hopf subalgebra; if it is finitely generated, so is the Hopf
+* {forward}`Subalgebra.IsHopfSubalgebra.faithfullyFlat_val`,
+  {forward}`Subalgebra.IsHopfSubalgebra.fg` and
+  {forward}`Subalgebra.IsHopfSubalgebra.finitePresentation_val`: a commutative Hopf algebra over a
+  field is faithfully flat over each Hopf subalgebra; if it is finitely generated, so is the Hopf
   subalgebra, and it is finitely presented over it.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§3.3 and 14.1–14.2.
-* M. Takeuchi, *A correspondence between Hopf ideals and sub-Hopf algebras*, Manuscripta Math.
-  **7** (1972), 251–270, Theorem 3.1 and Corollary 3.11.
-* J. S. Milne, *Algebraic Groups, Lie Groups, and their Arithmetic Subgroups* (version 3.00,
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§3.3 and 14.1–14.2.
+* M. Takeuchi, _A correspondence between Hopf ideals and sub-Hopf algebras_, Manuscripta Math.
+  *7* (1972), 251–270, Theorem 3.1 and Corollary 3.11.
+* J. S. Milne, _Algebraic Groups, Lie Groups, and their Arithmetic Subgroups_ (version 3.00,
   2011), Theorem 6.43 and Corollary 8.25.
 -/
 
@@ -93,10 +100,11 @@ universe u
 
 variable {k : Type u} [Field k] {H K : _root_.CommHopfAlgCat.{u} k}
 
-/-- **Faithful flatness is detected on finite-type approximations.** A morphism `f : H ⟶ K` of
-commutative Hopf algebras over a field is faithfully flat if, for every commutative square
-`g ≫ j = i ≫ f` in which `i : P ⟶ H` and `j : Q ⟶ K` are injective and `P`, `Q` are of finite
-type, the morphism `g : P ⟶ Q` is faithfully flat. -/
+/-- *Faithful flatness is detected on finite-type approximations.* A morphism
+$`f : H \longrightarrow K` of commutative Hopf algebras over a field is faithfully flat if, for
+every commutative square $`g \gg j = i \gg f` in which $`i : P \longrightarrow H` and
+$`j : Q \longrightarrow K` are injective and $`P`, $`Q` are of finite type, the morphism
+$`g : P \longrightarrow Q` is faithfully flat. -/
 theorem faithfullyFlat_of_forall_finiteType (f : H ⟶ K)
     (h : ∀ (P Q : _root_.CommHopfAlgCat.{u} k) [Algebra.FiniteType k P]
       [Algebra.FiniteType k Q] (i : P ⟶ H) (j : Q ⟶ K) (g : P ⟶ Q),
@@ -118,11 +126,11 @@ theorem faithfullyFlat_of_forall_finiteType (f : H ⟶ K)
   exact hg ▸ h _ _ (hopfSubalgebraι hA) (hopfSubalgebraι hB) g (hopfSubalgebraι_injective hA)
     (hopfSubalgebraι_injective hB) (liftHopfSubalgebra_comp_hopfSubalgebraι _ _ _)
 
-/-- Over an algebraically closed field, an injective morphism `f : H ⟶ K` of finite-type
-commutative Hopf algebras is faithfully flat as soon as the Hopf subalgebra of `p ^ n`-th powers
-of `H` is reduced. The composite of `f` with the inclusion of that subalgebra is faithfully flat
-because its source is reduced, and the restriction of `f` to the kernels of the two quotient maps
-is faithfully flat because its source is infinitesimal. -/
+/-- Over an algebraically closed field, an injective morphism $`f : H \longrightarrow K` of
+finite-type commutative Hopf algebras is faithfully flat as soon as the Hopf subalgebra of $`p^n`-th
+powers of {lean}`H` is reduced. The composite of {lean}`f` with the inclusion of that subalgebra is
+faithfully flat because its source is reduced, and the restriction of {lean}`f` to the kernels of
+the two quotient maps is faithfully flat because its source is infinitesimal. -/
 private theorem faithfullyFlat_of_injective_of_isReduced_iterateFrobeniusRange [IsAlgClosed k]
     [Algebra.FiniteType k H] [Algebra.FiniteType k K] (p n : ℕ) [ExpChar k p] [PerfectRing k p]
     [ExpChar H p] [IsReduced (iterateFrobeniusRange k H p n)] (f : H ⟶ K)
@@ -144,8 +152,8 @@ private theorem faithfullyFlat_of_injective_of_isReduced_iterateFrobeniusRange [
 
 /-- An injective morphism of finite-type commutative Hopf algebras over an algebraically closed
 field is faithfully flat. In characteristic zero the source is reduced by Cartier's theorem; in
-characteristic `p` the Hopf subalgebra of `p ^ n`-th powers of the source is reduced for large
-`n`. -/
+characteristic $`p` the Hopf subalgebra of $`p^n`-th powers of the source is reduced for large
+$`n`. -/
 private theorem faithfullyFlat_of_injective_of_isAlgClosed [IsAlgClosed k]
     [Algebra.FiniteType k H] [Algebra.FiniteType k K] (f : H ⟶ K)
     (hf : Function.Injective f.hom) : f.hom.toAlgHom.toRingHom.FaithfullyFlat := by
@@ -169,7 +177,7 @@ private theorem faithfullyFlat_of_injective_of_finiteType [Algebra.FiniteType k 
     faithfullyFlat_of_injective_of_isAlgClosed (baseChangeMap (K := AlgebraicClosure k) f)
       (baseChangeMap_injective f hf)
 
-/-- **An injective morphism of commutative Hopf algebras over a field is faithfully flat.** In
+/-- *An injective morphism of commutative Hopf algebras over a field is faithfully flat.* In
 particular a commutative Hopf algebra over a field is faithfully flat over each of its Hopf
 subalgebras. Neither algebra needs to be reduced or of finite type. Geometrically, a homomorphism
 of affine groups over a field whose coordinate map is injective is faithfully flat. -/
@@ -188,7 +196,7 @@ theorem _root_.CommHopfAlgCat.Hom.faithfullyFlat_iff_injective (f : H ⟶ K) :
 is of finite type; neither algebra needs to be reduced. In particular a Noetherian commutative
 Hopf algebra over a field is finitely generated, so that the Noetherian hypothesis amounts to
 finite generation of the larger algebra, the form stated in
-`CommHopfAlgCat.finiteType_of_injective`. -/
+{forward}`CommHopfAlgCat.finiteType_of_injective`. -/
 theorem _root_.CommHopfAlgCat.finiteType_of_injective_of_isNoetherianRing [IsNoetherianRing K]
     (f : H ⟶ K) (hf : Function.Injective f.hom) : Algebra.FiniteType k H := by
   -- A finite-type Hopf subalgebra `L` of `H` already generates the kernel Hopf ideal of `f`.
@@ -204,7 +212,7 @@ theorem _root_.CommHopfAlgCat.finiteType_of_injective_of_isNoetherianRing [IsNoe
   obtain ⟨y, hy⟩ := hx
   exact ⟨y, hf hy⟩
 
-/-- **Hopf subalgebras of a finitely generated commutative Hopf algebra are finitely generated**
+/-- *Hopf subalgebras of a finitely generated commutative Hopf algebra are finitely generated*
 (Takeuchi 1972, Corollary 3.11). A commutative Hopf algebra that embeds in a finite-type
 commutative Hopf algebra over a field is itself of finite type; neither algebra needs to be
 reduced. Geometrically, the target of a faithfully flat homomorphism from an affine group of
@@ -224,8 +232,8 @@ universe u
 
 variable {k : Type u} [Field k] {H : Type u} [CommRing H] [HopfAlgebra k H] {A : Subalgebra k H}
 
-/-- **A commutative Hopf algebra over a field is faithfully flat over each of its Hopf
-subalgebras** (Takeuchi 1972, Theorem 3.1). Neither algebra needs to be reduced or of finite
+/-- *A commutative Hopf algebra over a field is faithfully flat over each of its Hopf
+subalgebras* (Takeuchi 1972, Theorem 3.1). Neither algebra needs to be reduced or of finite
 type. -/
 theorem faithfullyFlat_val (hA : A.IsHopfSubalgebra) : A.val.toRingHom.FaithfullyFlat := by
   rw [← toRingHom_hopfSubalgebraι (H := .of k H) hA]

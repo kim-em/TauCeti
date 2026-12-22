@@ -11,98 +11,114 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import TauCeti.LinearAlgebra.Matrix.IdealEntries
 import TauCeti.LinearAlgebra.Matrix.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The subgroup scheme of `GLₙ` preserving a constant matrix
+# The subgroup scheme of $`\operatorname{GL}_n` preserving a constant matrix
 
-For a commutative ring `R`, a natural number `n`, and a **constant** matrix
-`C : Matrix (Fin n) (Fin n) R`, the entries of the matrix relation
+For a commutative ring $`R`, a natural number $`n`, and a *constant* matrix
+$`C \in \operatorname{Matrix}(\operatorname{Fin}(n), \operatorname{Fin}(n), R)`, the entries of the
+matrix relation
 
-```text
+```
 X C Xᵀ - C
 ```
 
-— `X` the localized generic matrix of `GL n`, `C` read in the coordinate Hopf algebra through
-the structure morphism — generate a Hopf ideal in the coordinate Hopf algebra of `GL n`. Its
-quotient represents the closed subgroup scheme of `GL n` preserving `C`. On every commutative
-`R`-algebra `A`, its points are the invertible matrices `M` with `M C Mᵀ = C`. This is the row
-convention of Mathlib's `Matrix.symplecticGroup`; the column convention `Mᵀ C M = C` defines the
-same group for `C = 1` and `C = Jₘ`, but not for a general `C`.
+— $`X` the localized generic matrix of $`\operatorname{GL} n`, $`C` read in the coordinate Hopf
+algebra through the structure morphism — generate a Hopf ideal in the coordinate Hopf algebra of
+$`\operatorname{GL} n`. Its quotient represents the closed subgroup scheme of $`\operatorname{GL} n`
+preserving $`C`. On every commutative $`R`-algebra $`A`, its points are the invertible matrices $`M`
+with $`M C M^T = C`. This is the row convention of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.symplecticGroup`; the column
+convention $`M^T C M = C` defines the same group for $`C = 1` and $`C = J_m`, but not for a general
+$`C`.
 
-Nothing is assumed of `C`: it is an arbitrary square matrix over the base, not required to be
-invertible, symmetric, alternating, or nondegenerate, and the construction includes `n = 0` and
-the zero ring. The classical families are the specializations at a constant form:
-`TauCeti.Orthogonal` takes `C = 1` and `TauCeti.Symplectic` takes `C = Jₘ`, each adding its own
-identification of the points with the corresponding matrix group. This file supplies everything
-those specializations share: the relation matrix, the Hopf ideal with its three closure
-conditions, the quotient, the group scheme with its closed immersion into `GLₙ`, and the
-ambient membership criterion `M C Mᵀ = C`; local finite type comes from the generic
-`CommHopfAlgCat.locallyOfFiniteType_quotientSpec` instance, which applies to the
-reducible `groupScheme` directly.
+Nothing is assumed of $`C`: it is an arbitrary square matrix over the base, not required to be
+invertible, symmetric, alternating, or nondegenerate, and the construction includes $`n = 0` and the
+zero ring. The classical families are the specializations at a constant form: the TauCeti.Orthogonal
+development takes $`C = 1` and the TauCeti.Symplectic development takes $`C = J_m`, each adding its
+own identification of the points with the corresponding matrix group. This file supplies everything
+those specializations share: the relation matrix, the Hopf ideal with its three closure conditions,
+the quotient, the group scheme with its closed immersion into $`\operatorname{GL}_n`, and the
+ambient membership criterion $`M C M^T = C`; local finite type comes from the generic
+{name}`CommHopfAlgCat.locallyOfFiniteType_quotientSpec` instance, which applies to the reducible
+{forward (full := TauCeti.ConstantForm.groupScheme)}`groupScheme` directly.
 
 The three Hopf-ideal closure conditions are proved by matrix algebra rather than coordinate by
-coordinate. Writing `f := X C Xᵀ - C` for the matrix of generators and mapping it entrywise
-through the relevant algebra morphisms — each of which fixes `C`, being an `R`-algebra
+coordinate. Writing $`f := X C X^T - C` for the matrix of generators and mapping it entrywise
+through the relevant algebra morphisms — each of which fixes $`C`, being an $`R`-algebra
 morphism:
 
-* the counit sends `X` to the identity matrix, so it sends `f` to `1 C 1ᵀ - C = 0`;
-* the comultiplication sends `X` to `Y Z`, where `Y` and `Z` are the two tensor inclusions of
-  `X`, and
+* the counit sends $`X` to the identity matrix, so it sends $`f` to $`1 C 1^T - C = 0`;
+* the comultiplication sends $`X` to $`Y Z`, where $`Y` and $`Z` are the two tensor inclusions of
+  $`X`, and
 
-  ```text
+  ```
   (Y Z) C (Y Z)ᵀ - C = Y (Z C Zᵀ - C) Yᵀ + (Y C Yᵀ - C),
   ```
 
-  whose two summands are the right and left tensor inclusions of `f` framed by matrices, so
+  whose two summands are the right and left tensor inclusions of $`f` framed by matrices, so
   every entry lies in the right or left tensor ideal;
-* the antipode sends `X` to its inverse matrix, and
+* the antipode sends $`X` to its inverse matrix, and
 
-  ```text
+  ```
   X⁻¹ C (X⁻¹)ᵀ - C = -(X⁻¹ (X C Xᵀ - C) (X⁻¹)ᵀ),
   ```
 
   so every entry of the antipode image is a combination of the generators.
 
-That each identity holds for an arbitrary constant `C` is what makes the classical examples
-specializations rather than separate constructions: no step inverts `C`, transposes it, or uses
-a relation between `C` and `Cᵀ`.
+That each identity holds for an arbitrary constant $`C` is what makes the classical examples
+specializations rather than separate constructions: no step inverts $`C`, transposes it, or uses
+a relation between $`C` and $`C^T`.
 
 ## Main declarations
 
-* `TauCeti.ConstantForm.formRelation`: the form relation `X C Xᵀ - C` of a matrix `X` over any
-  `R`-algebra, with `span_formRelation_le_ker_iff` saying when an algebra morphism kills it,
-  and `mul_mul_transpose_mul_inv_eq_one`: if `x C xᵀ = C` and `C` has unit determinant, then
-  `C xᵀ C⁻¹` is a right inverse of `x`.
-* `TauCeti.ConstantForm.relationMatrix`: the matrix of defining relations `X C Xᵀ - C`.
-* `TauCeti.ConstantForm.definingHopfIdeal_toIdeal_le_ker_iff`: a coordinate morphism kills the
-  defining ideal exactly when its generic matrix `X` satisfies `X C Xᵀ = C`.
-* `TauCeti.ConstantForm.definingHopfIdeal`: the Hopf ideal its entries generate, finitely
-  generated as an ideal by `definingHopfIdeal_toIdeal_fg`.
-* `TauCeti.ConstantForm.coordinateHopfAlgebra` and `TauCeti.ConstantForm.coordinateMap`: the
-  quotient coordinate Hopf algebra and the quotient morphism onto it.
-* `TauCeti.ConstantForm.groupScheme` and `TauCeti.ConstantForm.inclusion`: the subgroup scheme
-  preserving `C` and its closed immersion into the general linear group scheme — the generic
-  `GeneralLinear.hopfIdealInclusion` at the defining Hopf ideal — with `groupScheme_def` and
-  `inclusion_def` exposing the quotient-spectrum presentations.
-* `TauCeti.ConstantForm.mem_definingPointsSubgroup_iff`: an ambient point is cut out exactly
-  when its matrix `M` satisfies `M C Mᵀ = C`.
-* `TauCeti.ConstantForm.hopfIdealPointsSubgroup_definingHopfIdeal`: the matrix subgroup cut out
-  by the defining Hopf ideal is `TauCeti.ConstantForm.pointsSubgroup` of `C` read in `A`.
-* `TauCeti.ConstantForm.mul_mul_transpose_of_mem_hopfIdealPointsSubgroup`: every matrix point of
-  a subgroup cut out by a Hopf ideal containing the form relations satisfies `M C Mᵀ = C`.
+* {forward}`TauCeti.ConstantForm.formRelation`: the form relation $`X C X^T - C` of a matrix $`X`
+  over any $`R`-algebra, with
+  {forward (full := TauCeti.ConstantForm.span_formRelation_le_ker_iff)}`span_formRelation_le_ker_iff`
+  saying when an algebra morphism kills it, and
+  {forward (full := TauCeti.ConstantForm.mul_mul_transpose_mul_inv_eq_one)}`mul_mul_transpose_mul_inv_eq_one`:
+  if $`x C x^T = C` and $`C` has unit determinant, then $`C x^T C^{-1}` is a right inverse of $`x`.
+* {forward}`TauCeti.ConstantForm.relationMatrix`: the matrix of defining relations $`X C X^T - C`.
+* {forward}`TauCeti.ConstantForm.definingHopfIdeal_toIdeal_le_ker_iff`: a coordinate morphism kills
+  the defining ideal exactly when its generic matrix $`X` satisfies $`X C X^T = C`.
+* {forward}`TauCeti.ConstantForm.definingHopfIdeal`: the Hopf ideal its entries generate, finitely
+  generated as an ideal by
+  {forward (full := TauCeti.ConstantForm.definingHopfIdeal_toIdeal_fg)}`definingHopfIdeal_toIdeal_fg`.
+* {forward}`TauCeti.ConstantForm.coordinateHopfAlgebra` and
+  {forward}`TauCeti.ConstantForm.coordinateMap`: the quotient coordinate Hopf algebra and the
+  quotient morphism onto it.
+* {forward}`TauCeti.ConstantForm.groupScheme` and {forward}`TauCeti.ConstantForm.inclusion`: the
+  subgroup scheme preserving $`C` and its closed immersion into the general linear group scheme —
+  the generic
+  {name (full := TauCeti.GeneralLinear.hopfIdealInclusion)}`GeneralLinear.hopfIdealInclusion` at the
+  defining Hopf ideal — with
+  {forward (full := TauCeti.ConstantForm.groupScheme_def)}`groupScheme_def` and
+  {forward (full := TauCeti.ConstantForm.inclusion_def)}`inclusion_def` exposing the
+  quotient-spectrum presentations.
+* {forward}`TauCeti.ConstantForm.mem_definingPointsSubgroup_iff`: an ambient point is cut out
+  exactly when its matrix $`M` satisfies $`M C M^T = C`.
+* {forward}`TauCeti.ConstantForm.hopfIdealPointsSubgroup_definingHopfIdeal`: the matrix subgroup cut
+  out by the defining Hopf ideal is {name}`TauCeti.ConstantForm.pointsSubgroup` of $`C` read in
+  $`A`.
+* {forward}`TauCeti.ConstantForm.mul_mul_transpose_of_mem_hopfIdealPointsSubgroup`: every matrix
+  point of a subgroup cut out by a Hopf ideal containing the form relations satisfies
+  $`M C M^T = C`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), 2.10, the group-valued functor
-  `R ↦ {A ∈ GLₙ(R) | AᵗCA = C}` (in the column convention).
-* W. C. Waterhouse, *Introduction to Affine Group Schemes* (1979), Chapter 1, for such groups
+* J. S. Milne, _Algebraic Groups_ (2017), 2.10, the group-valued functor
+  $`R \mapsto \{A \in \operatorname{GL}_n(R) \mid A^t C A = C\}` (in the column convention).
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_ (1979), Chapter 1, for such groups
   as representable functors on commutative rings.
 * The Stacks Project, [Tag 022W](https://stacks.math.columbia.edu/tag/022W), for the ambient
   general linear group scheme.
 
-The matrix form of the closure computations is standard, and the framing identities above are
-not adapted from either reference. The proofs generalize those for `TauCeti.Symplectic`
-(`C = Jₘ`) and `TauCeti.Orthogonal` (`C = 1`), which specialize this file.
+The matrix form of the closure computations is standard, and the framing identities above are not
+adapted from either reference. The proofs generalize those for the TauCeti.Symplectic development
+($`C = J_m`) and the TauCeti.Orthogonal development ($`C = 1`), which specialize this file.
 -/
 
 public section
@@ -123,13 +139,13 @@ section FormRelation
 
 variable {R n} {A : Type*} [Ring A] [Algebra R A]
 
-/-- **The form relation** `X C Xᵀ - C` of a square matrix `X` over an `R`-algebra, with the
-constant matrix `C` read through the structure map. Its entries vanish exactly when `X`
-preserves `C`. -/
+/-- *The form relation* $`X C X^T - C` of a square matrix {lean}`X` over an {lean}`R`-algebra, with
+the constant matrix {lean}`C` read through the structure map. Its entries vanish exactly when
+{lean}`X` preserves {lean}`C`. -/
 noncomputable def formRelation (X : Matrix (Fin n) (Fin n) A) : Matrix (Fin n) (Fin n) A :=
   X * C.map (algebraMap R A) * Xᵀ - C.map (algebraMap R A)
 
-/-- The form relation of `X` is `X C Xᵀ - C`. -/
+/-- The form relation of {lean}`X` is $`X C X^T - C`. -/
 theorem formRelation_def (X : Matrix (Fin n) (Fin n) A) :
     formRelation C X = X * C.map (algebraMap R A) * Xᵀ - C.map (algebraMap R A) := by
   rw [formRelation]
@@ -143,8 +159,8 @@ the matrix maps entrywise, and the constant form maps to the constant form. -/
     Matrix.map_map_algebraMap, Matrix.transpose_map]
   exact fun a b => map_sub phi a b
 
-/-- An algebra morphism kills the entries of the form relation of `X` exactly when the image of
-`X` preserves `C`. -/
+/-- An algebra morphism kills the entries of the form relation of {lean}`X` exactly when the image
+of {lean}`X` preserves {lean}`C`. -/
 theorem span_formRelation_le_ker_iff {T : Type*} [Ring T] [Algebra R T]
     (X : Matrix (Fin n) (Fin n) A) (phi : A →ₐ[R] T) :
     Ideal.span (Set.range fun ij : Fin n × Fin n => formRelation C X ij.1 ij.2) ≤
@@ -156,8 +172,8 @@ theorem span_formRelation_le_ker_iff {T : Type*} [Ring T] [Algebra R T]
   exact congrFun (congrFun h ij.1) ij.2
 
 variable {C} in
-/-- If `x C xᵀ = C` for a matrix `C` with unit determinant, then `C xᵀ C⁻¹` is a right inverse
-of `x`. -/
+/-- If $`x C x^T = C` for a matrix {lean}`C` with unit determinant, then $`C x^T C^{-1}` is a right
+inverse of {lean}`x`. -/
 theorem mul_mul_transpose_mul_inv_eq_one (hC : IsUnit C.det) {x : Matrix (Fin n) (Fin n) A}
     (hx : x * C.map (algebraMap R A) * xᵀ = C.map (algebraMap R A)) :
     x * (C.map (algebraMap R A) * xᵀ * C⁻¹.map (algebraMap R A)) = 1 := by
@@ -166,14 +182,14 @@ theorem mul_mul_transpose_mul_inv_eq_one (hC : IsUnit C.det) {x : Matrix (Fin n)
 
 end FormRelation
 
-/-- **The matrix of defining relations** of the subgroup scheme preserving `C`:
-`X C Xᵀ - C` over the coordinate Hopf algebra of `GL n`. -/
+/-- *The matrix of defining relations* of the subgroup scheme preserving {lean}`C`:
+$`X C X^T - C` over the coordinate Hopf algebra of $`\operatorname{GL} n`. -/
 noncomputable def relationMatrix :
     Matrix (Fin n) (Fin n) (GeneralLinear.coordinateHopfAlgebra R n) :=
   formRelation C (GeneralLinear.genericMatrix R n)
 
 /-- The relation matrix is the constant form transported by the generic matrix, minus the
-form: `X C Xᵀ - C`. -/
+form: $`X C X^T - C`. -/
 theorem relationMatrix_def :
     relationMatrix R n C =
       GeneralLinear.genericMatrix R n *
@@ -259,7 +275,7 @@ private theorem comul_relationMatrix_mem (i j : Fin n) :
       (Ideal.subset_span (relationMatrix_mem_relationSet R n C i j))
 
 /-- The antipode image of the relation matrix is the negative of the relation matrix framed by
-the inverse matrix: `X⁻¹ C (X⁻¹)ᵀ - C = -(X⁻¹ (X C Xᵀ - C) (X⁻¹)ᵀ)`. -/
+the inverse matrix: $`X^{-1} C (X^{-1})^T - C = -(X^{-1} (X C X^T - C) (X^{-1})^T)`. -/
 private theorem relationMatrix_map_antipode :
     (relationMatrix R n C).map
         (HopfAlgebra.antipodeAlgHom (R := R)
@@ -289,9 +305,9 @@ private theorem antipode_relationMatrix_mem (i j : Fin n) :
 
 /-! ### The defining Hopf ideal and quotient -/
 
-/-- **The Hopf ideal preserving `C`**: the ideal of the coordinate Hopf algebra of `GL n`
-generated by the entries of `X C Xᵀ - C`, with the three closure conditions extended from the
-generators across the span. -/
+/-- *The Hopf ideal preserving {lean}`C`*: the ideal of the coordinate Hopf algebra of
+$`\operatorname{GL} n` generated by the entries of $`X C X^T - C`, with the three closure conditions
+extended from the generators across the span. -/
 noncomputable def definingHopfIdeal :
     HopfIdeal R (GeneralLinear.coordinateHopfAlgebra R n) :=
   HopfIdeal.ofSpan (relationSet R n C)
@@ -317,10 +333,10 @@ theorem definingHopfIdeal_toIdeal_fg : (definingHopfIdeal R n C).toIdeal.FG := b
   rw [definingHopfIdeal_toIdeal]
   exact Submodule.fg_span (Set.finite_range _)
 
-/-- **A coordinate morphism kills the defining ideal exactly when its generic matrix `X`
-satisfies `X C Xᵀ = C`.** This is the criterion by which a subgroup of `GL n` given by generating
-morphisms is shown to lie in the subgroup scheme preserving `C`: it suffices to evaluate the form
-relation on the generic matrix of each generator. -/
+/-- *A coordinate morphism kills the defining ideal exactly when its generic matrix $`X` satisfies
+$`X C X^T = C`.* This is the criterion by which a subgroup of $`\operatorname{GL} n` given by
+generating morphisms is shown to lie in the subgroup scheme preserving {lean}`C`: it suffices to
+evaluate the form relation on the generic matrix of each generator. -/
 @[simp↓]
 theorem definingHopfIdeal_toIdeal_le_ker_iff {T : Type*} [Ring T] [Algebra R T]
     (phi : GeneralLinear.coordinateHopfAlgebra R n →ₐ[R] T) :
@@ -330,13 +346,14 @@ theorem definingHopfIdeal_toIdeal_le_ker_iff {T : Type*} [Ring T] [Algebra R T]
   rw [definingHopfIdeal_toIdeal, relationSet, relationMatrix]
   exact span_formRelation_le_ker_iff C _ phi
 
-/-- The coordinate Hopf algebra of the subgroup scheme of `GL n` preserving `C`. -/
+/-- The coordinate Hopf algebra of the subgroup scheme of $`\operatorname{GL} n` preserving
+{lean}`C`. -/
 noncomputable abbrev coordinateHopfAlgebra : _root_.CommHopfAlgCat.{u} R :=
   CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra R n)
     (definingHopfIdeal R n C)
 
-/-- The quotient coordinate morphism from `O(GL n)` to the coordinate Hopf algebra of the
-subgroup scheme preserving `C`. -/
+/-- The quotient coordinate morphism from $`O(\operatorname{GL} n)` to the coordinate Hopf algebra
+of the subgroup scheme preserving {lean}`C`. -/
 noncomputable def coordinateMap :
     GeneralLinear.coordinateHopfAlgebra R n ⟶ coordinateHopfAlgebra R n C :=
   CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra R n)
@@ -370,8 +387,8 @@ theorem coordinateMap_relationMatrix (i j : Fin n) :
     (HopfIdeal.mem_toIdeal.mp (definingHopfIdeal_toIdeal R n C ▸
       Ideal.subset_span (relationMatrix_mem_relationSet R n C i j)))
 
-/-- The generic matrix of the subgroup scheme, the image of the generic matrix of `GLₙ`,
-preserves `C`. -/
+/-- The generic matrix of the subgroup scheme, the image of the generic matrix of
+$`\operatorname{GL}_n`, preserves {lean}`C`. -/
 theorem map_genericMatrix_coordinateMap_mul_mul_transpose :
     (GeneralLinear.genericMatrix R n).map (coordinateMap R n C).hom *
         C.map (algebraMap R (coordinateHopfAlgebra R n C)) *
@@ -385,12 +402,12 @@ theorem map_genericMatrix_coordinateMap_mul_mul_transpose :
 
 /-! ### The group scheme and its closed immersion -/
 
-/-- The subgroup scheme of `GL n` preserving `C`. -/
+/-- The subgroup scheme of $`\operatorname{GL} n` preserving {lean}`C`. -/
 noncomputable abbrev groupScheme :=
   CommHopfAlgCat.quotientSpec (GeneralLinear.coordinateHopfAlgebra R n)
     (definingHopfIdeal R n C)
 
-/-- The subgroup scheme preserving `C` is the quotient spectrum of its coordinate Hopf
+/-- The subgroup scheme preserving {lean}`C` is the quotient spectrum of its coordinate Hopf
 algebra. -/
 theorem groupScheme_def :
     groupScheme R n C =
@@ -399,7 +416,7 @@ theorem groupScheme_def :
   rfl
 
 /-- The closed-subgroup inclusion into the named general linear group scheme: the generic
-Hopf-ideal closed immersion `GeneralLinear.hopfIdealInclusion` at the defining Hopf ideal. -/
+Hopf-ideal closed immersion {name}`GeneralLinear.hopfIdealInclusion` at the defining Hopf ideal. -/
 noncomputable def inclusion : groupScheme R n C ⟶ GeneralLinear.groupScheme R n :=
   GeneralLinear.hopfIdealInclusion R n (definingHopfIdeal R n C)
 
@@ -452,8 +469,8 @@ section Points
 variable {A : Type w} [CommRing A] [Algebra R A]
 
 /-- Mapping a point along the quotient coordinate morphism gives its ambient general-linear
-point. `CommHopfAlgCat.quotientPointsHom` is by definition the points map induced by the
-quotient morphism, so this is `coordinateMap_def` read on points; it is stated here to glue
+point. {name}`CommHopfAlgCat.quotientPointsHom` is by definition the points map induced by the
+quotient morphism, so this is {name}`coordinateMap_def` read on points; it is stated here to glue
 the two applied forms at a value algebra. -/
 -- Not `@[simp]`: `CommHopfAlgCat.Hom.mapPointsFunctor_app_apply` already rewrites the left-hand
 -- side to its composition form before this lemma could apply.
@@ -467,14 +484,15 @@ theorem mapPointsFunctor_coordinateMap_app
   apply WithConv.ext
   rfl
 
-/-- **The ambient membership criterion**: an ambient point belongs to the subgroup cut out by
-the defining Hopf ideal exactly when its matrix `M` satisfies `M C Mᵀ = C`.
+/-- *The ambient membership criterion*: an ambient point belongs to the subgroup cut out by
+the defining Hopf ideal exactly when its matrix $`M` satisfies $`M C M^T = C`.
 
-This is the criterion the classical specializations consume: `TauCeti.Orthogonal` restates it
-as membership in `Matrix.orthogonalGroup` (the `simp` normal form there), while
-`TauCeti.Symplectic` uses it internally to build its points identification. It is deliberately
-not a `simp` lemma — the orthogonal restatement is the normal form a user wants on that side,
-and the symplectic side rewrites with it explicitly. -/
+This is the criterion the classical specializations consume: the TauCeti.Orthogonal development
+restates it as membership in
+{name (scope := "Mathlib.LinearAlgebra.UnitaryGroup")}`Matrix.orthogonalGroup` (the {tactic}`simp`
+normal form there), while the TauCeti.Symplectic development uses it internally to build its points
+identification. It is deliberately not a {tactic}`simp` lemma — the orthogonal restatement is the
+normal form a user wants on that side, and the symplectic side rewrites with it explicitly. -/
 theorem mem_definingPointsSubgroup_iff
     (g : HopfAlgebra.points (R := R)
       (H := GeneralLinear.coordinateHopfAlgebra R n) (CommAlgCat.of R A)) :
@@ -492,9 +510,9 @@ theorem mem_definingPointsSubgroup_iff
   exact definingHopfIdeal_toIdeal_le_ker_iff R n C g.ofConv
 
 variable (A) in
-/-- **The matrix points of the constant-form group scheme**: the subgroup of `GLₙ(A)` cut out by
-the defining Hopf ideal is the group `ConstantForm.pointsSubgroup` of matrices preserving `C`
-read in `A`. -/
+/-- *The matrix points of the constant-form group scheme*: the subgroup of $`\operatorname{GL}_n(A)`
+cut out by the defining Hopf ideal is the group {name}`ConstantForm.pointsSubgroup` of matrices
+preserving {lean}`C` read in {lean}`A`. -/
 theorem hopfIdealPointsSubgroup_definingHopfIdeal :
     GeneralLinear.hopfIdealPointsSubgroup n (definingHopfIdeal R n C) A =
       pointsSubgroup (C.map (algebraMap R A)) := by
@@ -504,9 +522,9 @@ theorem hopfIdealPointsSubgroup_definingHopfIdeal :
   rw [GeneralLinear.mem_hopfIdealPointsSubgroup_iff, h, mem_pointsSubgroup_iff]
 
 variable {R n C} in
-/-- **Every matrix point of a subgroup cut out by a Hopf ideal containing the form relations
-preserves the form**: `g C gᵀ = C`. This is the criterion through which a carrier whose defining
-Hopf ideal contains `definingHopfIdeal R n C` shows that all its points preserve `C`. -/
+/-- *Every matrix point of a subgroup cut out by a Hopf ideal containing the form relations
+preserves the form*: $`g C g^T = C`. This is the criterion through which a carrier whose defining
+Hopf ideal contains {lean}`definingHopfIdeal R n C` shows that all its points preserve {lean}`C`. -/
 theorem mul_mul_transpose_of_mem_hopfIdealPointsSubgroup
     {I : HopfIdeal R (GeneralLinear.coordinateHopfAlgebra R n)} (hI : definingHopfIdeal R n C ≤ I)
     {g : Matrix.GeneralLinearGroup (Fin n) A}

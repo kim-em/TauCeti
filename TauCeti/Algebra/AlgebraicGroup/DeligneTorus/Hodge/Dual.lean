@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Hodge
 public import TauCeti.Algebra.Coalgebra.Comodule.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge components of the dual of a representation of the Deligne torus
 
-For a finite-dimensional real representation `V` of the Deligne torus `S`, the linear dual
-`Module.Dual ℝ V` is a representation through the dual coaction (`TauCeti.Comodule.dual`). Under
-the canonical pairing of `ℂ ⊗[ℝ] Module.Dual ℝ V` with `ℂ ⊗[ℝ] V`
-(`TauCeti.Module.Dual.baseChangeEvaluation`), Hodge types negate: `(V^∨)^{p,q}` pairs trivially
-with `V^{p',q'}` unless `(p', q') = (-p, -q)`, and it consists exactly of the vectors with this
-property.
+For a finite-dimensional real representation $`V` of the Deligne torus $`S`, the linear dual
+$`V^\vee = \operatorname{Hom}_{\mathbb{R}}(V, \mathbb{R})` ({name}`Module.Dual`) is a representation
+through the dual coaction ({name}`TauCeti.Comodule.dual`). Under the canonical pairing of
+$`\mathbb{C} \otimes_{\mathbb{R}} V^\vee` with $`\mathbb{C} \otimes_{\mathbb{R}} V`
+({name}`TauCeti.Module.Dual.baseChangeEvaluation`), Hodge types negate: $`(V^\vee)^{p,q}` pairs
+trivially with $`V^{p',q'}` unless $`(p', q') = (-p, -q)`, and it consists exactly of the vectors
+with this property.
 
-The orthogonality is a computation with the universal point of `𝔾ₘ × 𝔾ₘ`: acting by the same
-point on both arguments preserves the pairing
-(`TauCeti.Comodule.baseChangeEvaluation_dual_endOfPoint_invariant`), and the point acts on the
-two arguments by `X^{(-p,-q)}` and `X^{(-p',-q')}`. The converse uses the Hodge decompositions of
-`ℂ ⊗[ℝ] Module.Dual ℝ V` and `ℂ ⊗[ℝ] V` and the nondegeneracy of the pairing.
+The orthogonality is a computation with the universal point of $`\mathbb{G}_m \times \mathbb{G}_m`:
+acting by the same point on both arguments preserves the pairing
+({name}`TauCeti.Comodule.baseChangeEvaluation_dual_endOfPoint_invariant`), and the point acts on the
+two arguments by $`X^{(-p,-q)}` and $`X^{(-p',-q')}`. The converse uses the Hodge decompositions of
+$`\mathbb{C} \otimes_{\mathbb{R}} V^\vee` and $`\mathbb{C} \otimes_{\mathbb{R}} V` and the
+nondegeneracy of the pairing.
 
 ## Main results
 
-* `TauCeti.DeligneTorus.baseChangeEvaluation_eq_zero_of_mem_hodgeComponent`: a vector of
-  `(V^∨)^{p,q}` pairs trivially with `V^{p',q'}` unless `(p', q') = (-p, -q)`.
-* `TauCeti.DeligneTorus.mem_hodgeComponent_dual_iff`: `(V^∨)^{p,q}` consists of the vectors
-  pairing trivially with every `V^{p',q'}` for `(p', q') ≠ (-p, -q)`.
+* {forward}`TauCeti.DeligneTorus.baseChangeEvaluation_eq_zero_of_mem_hodgeComponent`: a vector of
+  $`(V^\vee)^{p,q}` pairs trivially with $`V^{p',q'}` unless $`(p', q') = (-p, -q)`.
+* {forward}`TauCeti.DeligneTorus.mem_hodgeComponent_dual_iff`: $`(V^\vee)^{p,q}` consists of the
+  vectors pairing trivially with every $`V^{p',q'}` for $`(p', q') \ne (-p, -q)`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, *Hodge structures as representations of
-  `S`*, pp. 26–27.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, *Hodge structures as representations of
+  $`S`*, pp. 26–27.
 -/
 
 public section
@@ -48,8 +53,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [Comodule ℝ S V] [Module.
 
 attribute [local instance] Comodule.dual
 
-/-- **Hodge types negate in the dual.** A vector of `(V^∨)^{p,q}` pairs trivially with every
-vector of `V^{p',q'}` unless `(p', q') = (-p, -q)`. -/
+/-- *Hodge types negate in the dual.* A vector of $`(V^\vee)^{p,q}` pairs trivially with every
+vector of $`V^{p',q'}` unless $`(p', q') = (-p, -q)`. -/
 theorem baseChangeEvaluation_eq_zero_of_mem_hodgeComponent {p q p' q' : ℤ}
     {ξ : ℂ ⊗[ℝ] Module.Dual ℝ V} {v : ℂ ⊗[ℝ] V}
     (hξ : ξ ∈ hodgeComponent (Module.Dual ℝ V) p q) (hv : v ∈ hodgeComponent V p' q')
@@ -73,8 +78,9 @@ theorem baseChangeEvaluation_eq_zero_of_mem_hodgeComponent {p q p' q' : ℤ}
   by_contra h₀
   exact hne ((MonoidAlgebra.single_left_inj h₀).mp h)
 
-/-- **The Hodge components of the dual.** `(V^∨)^{p,q}` consists of the vectors of
-`ℂ ⊗[ℝ] Module.Dual ℝ V` pairing trivially with `V^{p',q'}` for every `(p', q') ≠ (-p, -q)`. -/
+/-- *The Hodge components of the dual.* $`(V^\vee)^{p,q}` consists of the vectors of
+{lean}`ℂ ⊗[ℝ] Module.Dual ℝ V` pairing trivially with $`V^{p',q'}` for every
+$`(p', q') \ne (-p, -q)`. -/
 theorem mem_hodgeComponent_dual_iff {p q : ℤ} {ξ : ℂ ⊗[ℝ] Module.Dual ℝ V} :
     ξ ∈ hodgeComponent (Module.Dual ℝ V) p q ↔
       ∀ p' q' : ℤ, (p', q') ≠ (-p, -q) → ∀ v ∈ hodgeComponent V p' q',

@@ -10,53 +10,58 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace
 import TauCeti.Algebra.DualNumber.Convolution
 import TauCeti.Algebra.TensorProduct.MapLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of the centralizer of a diagonalizable subgroup
 
-Let `G = Spec H` be an affine group scheme over a commutative ring `R` and `D(X) → G` a closed
-diagonalizable subgroup with coordinate map `π : H →ₐc[R] R[X]`. The centralizer `Z_G(D(X))` is
-the closed subgroup scheme cut out by `BialgHom.centralizerHopfIdeal π`. This file identifies its
-Lie algebra inside the Lie algebra of `G`: it is the subspace fixed by the adjoint action of
-`D(X)`, that is, the weight space of the trivial character in the weight decomposition of `Lie G`
-under `D(X)`.
+Let $`G = \operatorname{Spec} H` be an affine group scheme over a commutative ring $`R` and
+$`D(X) \to G` a closed diagonalizable subgroup with coordinate map $`\pi`, an $`R`-bialgebra
+homomorphism from $`H` to $`R[X]`. The centralizer $`Z_G(D(X))` is the closed subgroup scheme cut
+out by {name}`BialgHom.centralizerHopfIdeal` applied to $`\pi`. This file identifies its Lie
+algebra inside the Lie algebra of $`G`: it is the subspace fixed by the adjoint action of
+$`D(X)`, that is, the weight space of the trivial character in the weight decomposition of
+$`\operatorname{Lie} G` under $`D(X)`.
 
-More generally, for a homomorphism `q : X →* Y` the composite `D(Y) → D(X) → G` has coordinate map
-`R[q] ∘ π`, and the Lie algebra of its centralizer is the sum of the weight spaces of `D(X)` over
-the characters killed by `q`. For the quotient map `X → X ⧸ S` this describes the Lie algebra of
-the centralizer of the common kernel of the characters in `S`.
+More generally, for a homomorphism $`q : X \to Y` the composite $`D(Y) \to D(X) \to G` has
+coordinate map $`R[q] \circ \pi`, and the Lie algebra of its centralizer is the sum of the weight
+spaces of $`D(X)` over the characters killed by $`q`. For the quotient map $`X \to X / S` this
+describes the Lie algebra of the centralizer of the common kernel of the characters in $`S`.
 
-Both sides are conditions on a tangent vector `d` at the identity of `G`, viewed as a counit-valued
-derivation of `H`. The tangent vector lies in the Lie algebra of the centralizer when it kills the
-coefficients of the conjugation defects; evaluating a derivation on the conjugation defect is
-differentiating the conjugating variable, and this yields the convolution commutator of `d` with
-the universal point of `D(X)`. The adjoint action of the universal point of `D(X)` on `d`, which
-differentiates the conjugated variable, is the convolution conjugate `π ⋆ d ⋆ π⁻¹`. Both
-conditions therefore say that `d` and `π` commute in the convolution algebra. The convolution
-commutator is computed on dual-number points, as the infinitesimal coefficient of the conjugate of
-`π` by the tangent point of `d`.
+Both sides are conditions on a tangent vector $`d` at the identity of $`G`, viewed as a
+counit-valued derivation of $`H`. The tangent vector lies in the Lie algebra of the centralizer when
+it kills the coefficients of the conjugation defects; evaluating a derivation on the conjugation
+defect is differentiating the conjugating variable, and this yields the convolution commutator of
+$`d` with the universal point of $`D(X)`. The adjoint action of the universal point of $`D(X)` on
+$`d`, which differentiates the conjugated variable, is the convolution conjugate
+$`\pi \star d \star \pi^{-1}`. Both conditions therefore say that $`d` and $`\pi` commute in the
+convolution algebra. The convolution commutator is computed on dual-number points, as the
+infinitesimal coefficient of the conjugate of $`\pi` by the tangent point of $`d`.
 
 The hypotheses are those needed to speak of the adjoint representation on the single module
-`Lie G = Module.Dual R (Bialgebra.CotangentSpace R H)`: the augmentation cotangent space of `H`
-is finite projective. No smoothness, reducedness or field hypothesis enters. The base ring, the
-Hopf algebra and the character group are taken in a common universe because the universal-point
-criterion `Derivation.mem_adjointWeightSpace_iff_universalPointAction` is stated that way.
+$`\operatorname{Lie} G = \operatorname{Dual}_R(\operatorname{CotangentSpace}_R(H))`: the
+augmentation cotangent space of $`H` is finite projective. No smoothness, reducedness or field
+hypothesis enters. The base ring, the Hopf algebra and the character group are taken in a common
+universe because the universal-point criterion
+{name}`Derivation.mem_adjointWeightSpace_iff_universalPointAction` is stated that way.
 
 ## Main declarations
 
-* `BialgHom.cotangentLinearEquiv_mem_lieSubalgebra_centralizerHopfIdeal_iff`: **a tangent vector
-  lies in the Lie algebra of the centralizer of `D(X)` exactly when it has trivial weight under
-  `D(X)`.**
-* `BialgHom.lieSubalgebra_centralizerHopfIdeal_toSubmodule`: the Lie algebra of the centralizer
-  is the trivial weight space, transported along cotangent duality.
-* `BialgHom.cotangentLinearEquiv_mem_lieSubalgebra_centralizerHopfIdeal_mapDomainBialgHom_comp_iff`
-  and `BialgHom.lieSubalgebra_centralizerHopfIdeal_mapDomainBialgHom_comp_toSubmodule`: for
-  `q : X →* Y`, the Lie algebra of the centralizer of `D(Y) → D(X) → G` is the sum of the weight
-  spaces of `D(X)` over the kernel of `q`.
+* {forward}`BialgHom.cotangentLinearEquiv_mem_lieSubalgebra_centralizerHopfIdeal_iff`: *a tangent
+  vector lies in the Lie algebra of the centralizer of $`D(X)` exactly when it has trivial weight
+  under $`D(X)`.*
+* {forward}`BialgHom.lieSubalgebra_centralizerHopfIdeal_toSubmodule`: the Lie algebra of the
+  centralizer is the trivial weight space, transported along cotangent duality.
+* {forward}`BialgHom.cotangentLinearEquiv_mem_lieSubalgebra_centralizerHopfIdeal_mapDomainBialgHom_comp_iff`
+  and {forward}`BialgHom.lieSubalgebra_centralizerHopfIdeal_mapDomainBialgHom_comp_toSubmodule`: for
+  $`q` (a monoid homomorphism from $`X` to $`Y`), the Lie algebra of the centralizer of
+  $`D(Y) \to D(X) \to G` is the sum of the weight spaces of $`D(X)` over the kernel of $`q`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a (the Lie algebra of a closed subgroup) and §13
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a (the Lie algebra of a closed subgroup) and §13
   (tori acting on schemes).
 * SGA 3, Exposé XI, Corollaire 5.3.
 -/
@@ -75,8 +80,8 @@ variable {R H X : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H] [CommGroup
 
 /-- Conjugating a point by the dual-number tangent point of a tangent vector: the infinitesimal
 coefficient of the conjugate is the convolution commutator of the tangent vector with the point.
-This mirrors `Derivation.snd_conjugate_tangentPoint`, which conjugates the tangent point by the
-point instead. -/
+This mirrors {name}`Derivation.snd_conjugate_tangentPoint`, which conjugates the tangent point by
+the point instead. -/
 private theorem snd_tangentPoint_conjugate {B : Type*} [CommRing B] [Algebra R B]
     (d : Derivation R H (Bialgebra.CounitAlgebra R H B))
     (g : WithConv (H →ₐ[R] Bialgebra.CounitAlgebra R H B)) (a : H) :
@@ -175,8 +180,8 @@ private theorem algEquivSelf_mapValue_ofId_apply {B : Type*} [CommRing B] [Algeb
 
 variable (π : H →ₐc[R] MonoidAlgebra R X)
 
-/-- Evaluating a tangent vector of `G` on the conjugation of a coordinate, in the conjugating
-variable, with the universal point of `D(X)` in the conjugated variable, computes the convolution
+/-- Evaluating a tangent vector of $`G` on the conjugation of a coordinate, in the conjugating
+variable, with the universal point of $`D(X)` in the conjugated variable, computes the convolution
 commutator of the tangent vector with that point. -/
 private theorem lid_map_conjugationAlgHom (d : Derivation R H (Bialgebra.CounitAlgebra R H R))
     (h : H) :
@@ -225,9 +230,9 @@ private theorem lid_map_conjugationAlgHom (d : Derivation R H (Bialgebra.CounitA
     rfl
   exact LinearMap.congr_fun hmaps _
 
-/-- A derivation kills the coefficients of the conjugation defect of `h` exactly when the
-convolution commutator of its scalar extension with the universal point of `D(X)` vanishes at
-`h`. -/
+/-- A derivation kills the coefficients of the conjugation defect of {lean}`h` exactly when the
+convolution commutator of its scalar extension with the universal point of $`D(X)` vanishes at
+{lean}`h`. -/
 private theorem forall_map_centralizerCoefficient_eq_zero_iff
     (d : Derivation R H (Bialgebra.CounitAlgebra R H R)) (h : H) :
     (∀ χ, d (centralizerCoefficient π h χ) = 0) ↔
@@ -258,10 +263,10 @@ private theorem forall_map_centralizerCoefficient_eq_zero_iff
 variable [Module.Finite R (Bialgebra.CotangentSpace R H)]
 variable [Module.Projective R (Bialgebra.CotangentSpace R H)]
 
-/-- **The Lie algebra of the centralizer of a diagonalizable subgroup is the fixed part of the
-adjoint action of that subgroup.** A tangent vector of `G` at the identity, viewed as a
-counit-valued derivation through `Derivation.cotangentLinearEquiv`, lies in the Lie algebra of
-`Z_G(D(X))` exactly when it has trivial weight under `D(X)`. -/
+/-- *The Lie algebra of the centralizer of a diagonalizable subgroup is the fixed part of the
+adjoint action of that subgroup.* A tangent vector of $`G` at the identity, viewed as a
+counit-valued derivation through {name}`Derivation.cotangentLinearEquiv`, lies in the Lie algebra of
+$`Z_G(D(X))` exactly when it has trivial weight under $`D(X)`. -/
 theorem cotangentLinearEquiv_mem_lieSubalgebra_centralizerHopfIdeal_iff
     (x : Module.Dual R (Bialgebra.CotangentSpace R H)) :
     Derivation.cotangentLinearEquiv (B := R) x ∈
@@ -337,11 +342,11 @@ section Smaller
 
 variable {Y : Type u} [CommGroup Y] (q : X →* Y)
 
-/-- **The Lie algebra of the centralizer of a smaller diagonalizable subgroup.** For
-`q : X →* Y`, a tangent vector of `G` lies in the Lie algebra of the centralizer of
-`D(Y) → D(X) → G` exactly when it lies in the sum of the weight spaces of `D(X)` over the
-characters in the kernel of `q`. For the quotient map `X → X ⧸ S`, this is the Lie algebra of the
-centralizer of the common kernel of the characters in `S`. -/
+/-- *The Lie algebra of the centralizer of a smaller diagonalizable subgroup.* For
+{lean}`q : X →* Y`, a tangent vector of $`G` lies in the Lie algebra of the centralizer of
+$`D(Y) \to D(X) \to G` exactly when it lies in the sum of the weight spaces of $`D(X)` over the
+characters in the kernel of {lean}`q`. For the quotient map $`X \to X / S`, this is the Lie algebra
+of the centralizer of the common kernel of the characters in $`S`. -/
 theorem cotangentLinearEquiv_mem_lieSubalgebra_centralizerHopfIdeal_mapDomainBialgHom_comp_iff
     (x : Module.Dual R (Bialgebra.CotangentSpace R H)) :
     Derivation.cotangentLinearEquiv (B := R) x ∈
@@ -352,8 +357,9 @@ theorem cotangentLinearEquiv_mem_lieSubalgebra_centralizerHopfIdeal_mapDomainBia
     Derivation.adjointWeightSpace_mapDomainBialgHom_comp]
   simp only [Set.mem_preimage, Set.mem_singleton_iff, MonoidHom.mem_ker]
 
-/-- The Lie algebra of the centralizer of `D(Y) → D(X) → G`, for `q : X →* Y`, is the sum of the
-weight spaces of `D(X)` over the kernel of `q`, transported along cotangent duality. -/
+/-- The Lie algebra of the centralizer of $`D(Y) \to D(X) \to G`, for {lean}`q : X →* Y`, is the sum
+of the weight spaces of $`D(X)` over the kernel of {lean}`q`, transported along cotangent duality.
+-/
 theorem lieSubalgebra_centralizerHopfIdeal_mapDomainBialgHom_comp_toSubmodule :
     ((centralizerHopfIdeal ((MonoidAlgebra.mapDomainBialgHom R q).comp π)).lieSubalgebra
         (B := R)).toSubmodule =

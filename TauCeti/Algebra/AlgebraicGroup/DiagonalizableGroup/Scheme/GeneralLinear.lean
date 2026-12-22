@@ -11,45 +11,51 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Embedding
 public import TauCeti.Algebra.Coalgebra.Comodule.GroupLike
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal representations of a diagonalizable group
 
-A weight function `wt : Fin n → G` on a basis of a free module `M` makes `M` a comodule over the
-group algebra `R[G]`, that is, a representation of the diagonalizable group `D(G)` which is
-diagonal in that basis. This file records the resulting morphism of affine group schemes
+A weight function $`\operatorname{wt} : \operatorname{Fin}(n) \to G` on a basis of a free module
+$`M` makes $`M` a comodule over the group algebra $`R[G]`, that is, a representation of the
+diagonalizable group $`D(G)` which is diagonal in that basis. This file records the resulting
+morphism of affine group schemes
 
-```text
+```
 D(G) ⟶ GLₙ
 ```
 
-and a sufficient condition for it to be a closed immersion: the weights generate the character
-group `G`. Indeed, their group-algebra generators then lie in the range of the coordinate morphism
-`O(GLₙ) ⟶ R[G]`, making that morphism surjective and the representation faithful.
+and a sufficient condition for it to be a closed immersion: the weights generate the character group
+$`G`. Indeed, their group-algebra generators then lie in the range of the coordinate morphism
+$`O(\operatorname{GL}_n) \longrightarrow R[G]`, making that morphism surjective and the
+representation faithful.
 
-For `G = ℤ^κ` this is the split torus `𝔾ₘ^κ` presented as a closed subgroup of `GLₙ` by the
-weights of a representation, which is how the split maximal torus of a Chevalley group is written
-down.
+For $`G = \mathbb{Z}^{\kappa}` this is the split torus $`\mathbb{G}_m^{\kappa}` presented as a
+closed subgroup of $`\operatorname{GL}_n` by the weights of a representation, which is how the split
+maximal torus of a Chevalley group is written down.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.diagonalCoordinateMap`: the coordinate morphism
-  `O(GLₙ) ⟶ R[G]` of a diagonal representation.
-* `TauCeti.DiagonalizableGroup.diagonalGroupSchemeHom`: the group-scheme morphism `D(G) ⟶ GLₙ`.
+* {forward}`TauCeti.DiagonalizableGroup.diagonalCoordinateMap`: the coordinate morphism
+  $`O(\operatorname{GL}_n) \longrightarrow R[G]` of a diagonal representation.
+* {forward}`TauCeti.DiagonalizableGroup.diagonalGroupSchemeHom`: the group-scheme morphism
+  $`D(G) \longrightarrow \operatorname{GL}_n`.
 
 ## Main results
 
-* `TauCeti.DiagonalizableGroup.pointToGeneralLinear_comp_diagonalCoordinateMap`: on points, the
-  morphism is the diagonal matrix of the values of the weights at the point.
-* `TauCeti.DiagonalizableGroup.surjective_diagonalCoordinateMap`: if the weights generate `G`,
-  the coordinate morphism is surjective.
-* `TauCeti.DiagonalizableGroup.isClosedImmersion_diagonalGroupSchemeHom`: if the weights generate
-  `G`, the morphism `D(G) ⟶ GLₙ` is a closed immersion.
+* {forward}`TauCeti.DiagonalizableGroup.pointToGeneralLinear_comp_diagonalCoordinateMap`: on points,
+  the morphism is the diagonal matrix of the values of the weights at the point.
+* {forward}`TauCeti.DiagonalizableGroup.surjective_diagonalCoordinateMap`: if the weights generate
+  $`G`, the coordinate morphism is surjective.
+* {forward}`TauCeti.DiagonalizableGroup.isClosedImmersion_diagonalGroupSchemeHom`: if the weights
+  generate $`G`, the morphism $`D(G) \longrightarrow \operatorname{GL}_n` is a closed immersion.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§2.2 and 3.2.
-* J. S. Milne, *Algebraic Groups* (2017), §§4.a and 12.c.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§2.2 and 3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §§4.a and 12.c.
 -/
 
 public section
@@ -69,8 +75,8 @@ section Coordinate
 variable {R : Type u} {G : Type v} {M : Type w} {n : ℕ}
 variable [CommRing R] [CommGroup G] [AddCommMonoid M] [Module R M]
 
-/-- The coordinate Hopf-algebra morphism `O(GLₙ) ⟶ R[G]` of the representation of `D(G)` which is
-diagonal in the basis `b` with weights `wt`. -/
+/-- The coordinate Hopf-algebra morphism $`O(\operatorname{GL}_n) \longrightarrow R[G]` of the
+representation of $`D(G)` which is diagonal in the basis {lean}`b` with weights {lean}`wt`. -/
 noncomputable def diagonalCoordinateMap (b : Module.Basis (Fin n) R M) (wt : Fin n → G) :
     GeneralLinear.coordinateHopfAlgebra R n →ₐc[R] MonoidAlgebra R G :=
   letI : Comodule R (MonoidAlgebra R G) M := Comodule.ofWeights b wt
@@ -91,7 +97,7 @@ theorem diagonalCoordinateMap_X (b : Module.Basis (Fin n) R M) (wt : Fin n → G
   exact (Comodule.coordinateBialgHom_X (H := MonoidAlgebra R G) b i j).trans
     (congrFun (congrFun hdiag i) j)
 
-/-- The antipode generators of `O(GLₙ)` are sent to the inverse characters. -/
+/-- The antipode generators of $`O(\operatorname{GL}_n)` are sent to the inverse characters. -/
 theorem diagonalCoordinateMap_antipode_X (b : Module.Basis (Fin n) R M) (wt : Fin n → G)
     (i j : Fin n) :
     diagonalCoordinateMap b wt
@@ -114,8 +120,9 @@ section Points
 
 variable {A : Type*} [CommRing A] [Algebra R A]
 
-/-- **On points, a diagonal representation is the diagonal matrix of the values of its weights.**
-A point of `D(G)` is a character `χ` of `G`, and it acts on the `x`-th basis vector by `χ (wt x)`.
+/-- *On points, a diagonal representation is the diagonal matrix of the values of its weights.* A
+point of $`D(G)` is a character $`\chi` of {lean}`G`, and it acts on the $`x`-th basis vector by
+$`\chi(\operatorname{wt}(x))`.
 -/
 theorem pointToGeneralLinear_comp_diagonalCoordinateMap (b : Module.Basis (Fin n) R M)
     (wt : Fin n → G) (q : WithConv (MonoidAlgebra R G →ₐ[R] A)) :
@@ -180,8 +187,8 @@ theorem single_mem_range_diagonalCoordinateMap (b : Module.Basis (Fin n) R M) (w
     subst x
     exact hinv i
 
-/-- **A diagonal representation whose weights generate the character group is faithful**: its
-coordinate morphism `O(GLₙ) ⟶ R[G]` is surjective. -/
+/-- *A diagonal representation whose weights generate the character group is faithful*: its
+coordinate morphism $`O(\operatorname{GL}_n) \longrightarrow R[G]` is surjective. -/
 theorem surjective_diagonalCoordinateMap (b : Module.Basis (Fin n) R M) (wt : Fin n → G)
     (hwt : Subgroup.closure (Set.range wt) = ⊤) :
     Function.Surjective (diagonalCoordinateMap b wt) := by
@@ -207,15 +214,15 @@ variable {R : Type u} {M : Type u} {n : ℕ}
 variable [CommRing R] [AddCommMonoid M] [Module R M]
 variable (G : FGCommGrpCat.{u})
 
-/-- The morphism of affine group schemes `D(G) ⟶ GLₙ` attached to the representation of `D(G)`
-which is diagonal in the basis `b` with weights `wt`. -/
+/-- The morphism of affine group schemes $`D(G) \longrightarrow \operatorname{GL}_n` attached to the
+representation of $`D(G)` which is diagonal in the basis {lean}`b` with weights {lean}`wt`. -/
 noncomputable def diagonalGroupSchemeHom (b : Module.Basis (Fin n) R M) (wt : Fin n → G) :
     groupScheme R G ⟶ GeneralLinear.groupScheme R n :=
   letI : Comodule R (MonoidAlgebra R G) M := Comodule.ofWeights b wt
   eqToHom (groupScheme_def R G) ≫ Comodule.coordinateGroupSchemeHom b
 
 /-- The diagonal group-scheme morphism is relative spectrum applied contravariantly to its
-coordinate morphism, transported across the named presentation of `D(G)`. -/
+coordinate morphism, transported across the named presentation of $`D(G)`. -/
 theorem diagonalGroupSchemeHom_def (b : Module.Basis (Fin n) R M) (wt : Fin n → G) :
     diagonalGroupSchemeHom G b wt =
       eqToHom (groupScheme_def R G) ≫
@@ -226,8 +233,8 @@ theorem diagonalGroupSchemeHom_def (b : Module.Basis (Fin n) R M) (wt : Fin n �
   rw [diagonalGroupSchemeHom, Comodule.coordinateGroupSchemeHom_def]
   rfl
 
-/-- **A diagonal representation whose weights generate the character group presents `D(G)` as a
-closed subgroup of `GLₙ`.** -/
+/-- *A diagonal representation whose weights generate the character group presents $`D(G)` as a
+closed subgroup of $`\operatorname{GL}_n`.* -/
 theorem isClosedImmersion_diagonalGroupSchemeHom (b : Module.Basis (Fin n) R M)
     (wt : Fin n → G) (hwt : Subgroup.closure (Set.range wt) = ⊤) :
     IsClosedImmersion (diagonalGroupSchemeHom G b wt).hom.hom.left := by

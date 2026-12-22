@@ -6,25 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal and elementary matrices preserving a constant multiplication
 
-Fix constant structure matrices `C : Fin n → Matrix (Fin n) (Fin n) R`, so that
-`eₖ * eⱼ = ∑ᵢ (Cₖ)ᵢⱼ eᵢ`. This file gives entrywise criteria for the two kinds of matrices that
-generate a Chevalley-type group in a weight basis to preserve that multiplication.
+Fix constant structure matrices
+$`C \colon \operatorname{Fin}(n) \to \operatorname{Matrix}(\operatorname{Fin}(n), \operatorname{Fin}(n), R)`,
+so that $`e_k e_j = \sum_i (C_k)_{ij} e_i`. This file gives entrywise criteria for the two kinds of
+matrices that generate a Chevalley-type group in a weight basis to preserve that multiplication.
 
-* A diagonal matrix with entries `dᵢ` preserves it exactly when `dᵢ (Cₖ)ᵢⱼ = dₖ (Cₖ)ᵢⱼ dⱼ` for
-  all `i`, `j`, `k`: every nonzero structure constant relates three diagonal entries.
-* If a constant matrix `X` is a derivation of the multiplication,
-  `X Cₖ = ∑ₐ Xₐₖ Cₐ + Cₖ X`, and the second-order terms vanish, `(∑ₐ Xₐₖ Cₐ) X = 0`, then
-  `1 + u X` preserves the multiplication for every scalar `u` of every commutative algebra. This
-  is the form taken by a root subgroup `u ↦ 1 + u X` of a minuscule representation, where `X`
-  squares to zero.
+* A diagonal matrix with entries $`d_i` preserves it exactly when
+  $`d_i (C_k)_{ij} = d_k (C_k)_{ij} d_j` for all $`i`, $`j`, $`k`: every nonzero structure constant
+  relates three diagonal entries.
+* If a constant matrix $`X` is a derivation of the multiplication,
+  $`X C_k = \sum_a X_{ak} C_a + C_k X`, and the second-order terms vanish,
+  $`\left(\sum_a X_{ak} C_a\right) X = 0`, then $`1 + u X` preserves the multiplication for every
+  scalar $`u` of every commutative algebra. This is the form taken by a root subgroup
+  $`u \mapsto 1 + u X` of a minuscule representation, where $`X` squares to zero.
 
 The derivation equation is the tangent equation of the subgroup scheme preserving the
-multiplication, `TauCeti.ConstantMultiplication.mem_lieSubalgebra_definingHopfIdeal_iff`; the
-second criterion integrates it along a square-zero direction.
+multiplication,
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Tangent")}`TauCeti.ConstantMultiplication.mem_lieSubalgebra_definingHopfIdeal_iff`;
+the second criterion integrates it along a square-zero direction.
 
 The diagonal criterion makes the diagonal entries multiplicative along every unit structure
 constant. A function multiplicative along the nonzero structure constants is then controlled by
@@ -33,17 +39,17 @@ in a nonzero structure constant together with two of them.
 
 ## Main results
 
-* `TauCeti.ConstantMultiplication.preserves_diagonal_iff`: the diagonal criterion.
-* `TauCeti.ConstantMultiplication.eq_mul_of_preserves_diagonal`: the diagonal entries are
+* {forward}`TauCeti.ConstantMultiplication.preserves_diagonal_iff`: the diagonal criterion.
+* {forward}`TauCeti.ConstantMultiplication.eq_mul_of_preserves_diagonal`: the diagonal entries are
   multiplicative along every unit structure constant.
-* `TauCeti.ConstantMultiplication.eq_one_of_eq_mul_of_ne_zero`: one round of propagation of
+* {forward}`TauCeti.ConstantMultiplication.eq_one_of_eq_mul_of_ne_zero`: one round of propagation of
   triviality for a function multiplicative along the nonzero structure constants.
-* `TauCeti.ConstantMultiplication.preserves_one_add_smul`: the elementary-matrix criterion.
+* {forward}`TauCeti.ConstantMultiplication.preserves_one_add_smul`: the elementary-matrix criterion.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.3 and §10.a.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.3 and §10.a.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
 -/
 
 public section
@@ -57,8 +63,8 @@ universe u v
 variable {R : Type u} [CommRing R] {n : ℕ} (C : Fin n → Matrix (Fin n) (Fin n) R)
 variable {S : Type v} [CommRing S] [Algebra R S]
 
-/-- **A diagonal matrix preserves a constant multiplication exactly when every structure constant
-relates its diagonal entries**: `dᵢ (Cₖ)ᵢⱼ = dₖ (Cₖ)ᵢⱼ dⱼ` for all `i`, `j`, `k`. -/
+/-- *A diagonal matrix preserves a constant multiplication exactly when every structure constant
+relates its diagonal entries*: $`d_i (C_k)_{ij} = d_k (C_k)_{ij} d_j` for all $`i`, $`j`, $`k`. -/
 theorem preserves_diagonal_iff (d : Fin n → S) :
     Preserves R n C (diagonal d) ↔
       ∀ k i j, d i * algebraMap R S (C k i j) = d k * algebraMap R S (C k i j) * d j := by
@@ -70,15 +76,17 @@ theorem preserves_diagonal_iff (d : Fin n → S) :
   simp only [preserves_def, himage, ← Matrix.ext_iff, diagonal_mul, mul_diagonal,
     Matrix.smul_apply, map_apply, smul_eq_mul]
 
-/-- **The diagonal entries of a diagonal matrix preserving a constant multiplication are
-multiplicative along every unit structure constant**: `dᵢ = dₖ dⱼ` whenever `(Cₖ)ᵢⱼ` is a unit. -/
+/-- *The diagonal entries of a diagonal matrix preserving a constant multiplication are
+multiplicative along every unit structure constant*: $`d_i = d_k d_j` whenever $`(C_k)_{ij}` is a
+unit. -/
 theorem eq_mul_of_preserves_diagonal {d : Fin n → S} (hd : Preserves R n C (diagonal d))
     {k i j : Fin n} (hc : IsUnit (algebraMap R S (C k i j))) : d i = d k * d j :=
   hc.mul_right_cancel (by rw [(preserves_diagonal_iff C d).mp hd k i j, mul_right_comm])
 
-/-- **An elementary matrix `1 + u X` preserves a constant multiplication** when `X` is a derivation
-of it whose second-order terms vanish: `X Cₖ = ∑ₐ Xₐₖ Cₐ + Cₖ X` and `(∑ₐ Xₐₖ Cₐ) X = 0` for every
-`k`. The scalar `u` may lie in any commutative `R`-algebra. -/
+/-- *An elementary matrix $`1 + u X` preserves a constant multiplication* when {lean}`X` is a
+derivation of it whose second-order terms vanish: $`X C_k = \sum_a X_{ak} C_a + C_k X` and
+$`\left(\sum_a X_{ak} C_a\right) X = 0` for every {lean}`k`. The scalar $`u` may lie in any
+commutative {lean}`R`-algebra. -/
 theorem preserves_one_add_smul {X : Matrix (Fin n) (Fin n) R}
     (hder : ∀ k, X * C k = ∑ a, X a k • C a + C k * X)
     (hsq : ∀ k, (∑ a, X a k • C a) * X = 0) (t : S) :
@@ -109,10 +117,11 @@ theorem preserves_one_add_smul {X : Matrix (Fin n) (Fin n) R}
     smul_add]
   abel
 
-/-- **One round of propagation along a multiplication.** Let `f` take values in a type with a
-multiplication and a two-sided unit `1`, and satisfy `fᵢ = fₖ fⱼ` whenever the structure constant
-`c k i j` is nonzero. If `f` is trivial on a set `T` of indices, it is trivial at every index
-occurring in a nonzero structure constant together with two indices of `T`. -/
+/-- *One round of propagation along a multiplication.* Let {lean}`f` take values in a type with a
+multiplication and a two-sided unit $`1`, and satisfy $`f_i = f_k f_j` whenever the structure
+constant $`c(k, i, j)` is nonzero. If {lean}`f` is trivial on a set {lean}`T` of indices, it is
+trivial at every index occurring in a nonzero structure constant together with two indices of
+{lean}`T`. -/
 theorem eq_one_of_eq_mul_of_ne_zero {ι M G : Type*} [Zero M] [MulOneClass G] {c : ι → ι → ι → M}
     {f : ι → G} (hf : ∀ k i j, c k i j ≠ 0 → f i = f k * f j) {T : Set ι}
     (hT : ∀ a ∈ T, f a = 1) {x : ι}

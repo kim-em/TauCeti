@@ -7,41 +7,43 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Derived.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the derived subgroup
 
-Let `H` be a commutative Hopf algebra over a commutative ring `k`, and let `K` be a
-commutative `k`-algebra.
+Let $`H` be a commutative Hopf algebra over a commutative ring $`k`, and let $`K` be a
+commutative $`k`-algebra.
 This file proves the canonical containment
 
-```text
-  baseChangeHopfIdeal (derivedDefiningIdeal H) ≤
-    derivedDefiningIdeal (baseChange H).
-```
+$$`\operatorname{baseChangeHopfIdeal}(\operatorname{derivedDefiningIdeal}(H))
+  \le \operatorname{derivedDefiningIdeal}(\operatorname{baseChange}(H)).`
 
 Since closed subgroups and their defining ideals are ordered oppositely, this says that the
-derived subgroup formed after base change to `K` is a closed subgroup of the base change of the
-derived subgroup formed over `k`.
+derived subgroup formed after base change to $`K` is a closed subgroup of the base change of the
+derived subgroup formed over $`k`.
 
 The proof uses the universal property of the derived subgroup. Restriction of scalars identifies
 the points of the base-changed group with the original group's points and carries the base-changed
 derived subgroup to the original one. Hence every commutator lies in the base-changed subgroup;
 that subgroup is normal and its pointwise quotients are commutative, so it contains the derived
-subgroup formed over `K`.
+subgroup formed over $`K`.
 
 Equality for free base change is proved in
-`TauCeti.Algebra.AlgebraicGroup.Derived.FreeBaseChange`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Derived.FreeBaseChange`.
 
 ## Main result
 
-* `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_derivedDefiningIdeal_le`: the derived subgroup
-  formed after base change factors through the base change of the original derived subgroup.
+* {forward}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_derivedDefiningIdeal_le`: the derived
+  subgroup formed after base change factors through the base change of the original derived
+  subgroup.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d, especially Propositions 6.17 and 6.18.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapters 10 and 16.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d, especially Propositions 6.17 and 6.18.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapters 10 and 16.
 -/
 
 public section

@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Bialgebra.GroupLike.Evaluation
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 
+set_option doc.verso true
+
 /-!
 # The common kernel of algebraic characters
 
@@ -20,13 +22,13 @@ value one. The construction retains scheme-theoretic information over arbitrary 
 When the characters span the coordinate algebra, as for a diagonalizable group, the common kernel
 is the trivial subgroup.
 
-The formal construction uses `MonoidAlgebra.liftGroupLikeBialgHom` and
-`TauCeti.CommHopfAlgCat.kernelHopfIdeal`.
+The formal construction uses {name}`MonoidAlgebra.liftGroupLikeBialgHom` and
+{name}`TauCeti.CommHopfAlgCat.kernelHopfIdeal`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §10.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12 and 16.
+* A. Borel, _Linear Algebraic Groups_, §10.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12 and 16.
 -/
 
 public section
@@ -95,7 +97,7 @@ theorem characterKernelIdeal_le_iff (I : HopfIdeal R H) :
   simpa only [map_sub, map_one, sub_eq_zero, BialgHom.coe_toAlgHom] using
     (mkQuotient_eq_zero_iff H I ((x : H) - 1))
 
-/-- **Characters of a diagonalizable group separate its points**, scheme-theoretically and over
+/-- *Characters of a diagonalizable group separate its points*, scheme-theoretically and over
 any base ring: if the group-like elements span the coordinate algebra, the common kernel of
 characters is the trivial subgroup. This covers split tori and the geometric fibre of every
 group of multiplicative type, in particular of every torus. -/

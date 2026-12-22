@@ -13,46 +13,55 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Dimension
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.Image
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Center.Finite
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Derived
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived subgroups through central quotients
 
-Let `f : G → Q` be a surjective homomorphism of connected reductive groups over a field of
-characteristic zero whose kernel is central. This file shows that the derived subgroups `G_der`
-and `Q_der` have the same dimension, and that containment of the derived subgroup lifts along
-`f`: a closed subgroup `J ⊆ G` whose image `f(J)` contains `Q_der` itself contains `G_der`.
-Over an algebraically closed field, applied to the identity component `J°`, which is again a
-closed subgroup, this says that `f(J°) ⊇ Q_der` implies `J° ⊇ G_der`.
+Let $`f : G \to Q` be a surjective homomorphism of connected reductive groups over a field of
+characteristic zero whose kernel is central. This file shows that the derived subgroups
+$`G_{\mathrm{der}}` and $`Q_{\mathrm{der}}` have the same dimension, and that containment of the
+derived subgroup lifts along $`f`: a closed subgroup $`J \subseteq G` whose image $`f(J)` contains
+$`Q_{\mathrm{der}}` itself contains $`G_{\mathrm{der}}`. Over an algebraically closed field, applied
+to the identity component $`J^{\circ}`, which is again a closed subgroup, this says that
+$`f(J^{\circ}) \supseteq Q_{\mathrm{der}}` implies $`J^{\circ} \supseteq G_{\mathrm{der}}`.
 
-For the dimension statement, `f` restricts to a homomorphism `G_der → Q_der` whose kernel
-`ker f ∩ G_der` is central in the semisimple group `G_der`, so lies in its finite centre. For
-the lifting statement, let `D(J)` be the derived subgroup of `J`. Its image is the derived
-subgroup of the image, `f(D(J)) = D(f(J))`, which contains `D(Q_der) = Q_der` because semisimple
-groups are perfect in characteristic zero. Hence `D(J)` is a closed subgroup of `G_der` of
-dimension at least `dim Q_der = dim G_der`, and it is all of `G_der` because a proper closed
-subgroup of a connected smooth group has smaller dimension.
+For the dimension statement, $`f` restricts to a homomorphism
+$`G_{\mathrm{der}} \to Q_{\mathrm{der}}` whose kernel $`\ker f \cap G_{\mathrm{der}}` is central in
+the semisimple group $`G_{\mathrm{der}}`, so lies in its finite centre. For the lifting statement,
+let $`D(J)` be the derived subgroup of $`J`. Its image is the derived subgroup of the image,
+$`f(D(J)) = D(f(J))`, which contains $`D(Q_{\mathrm{der}}) = Q_{\mathrm{der}}` because semisimple
+groups are perfect in characteristic zero. Hence $`D(J)` is a closed subgroup of $`G_{\mathrm{der}}`
+of dimension at least $`\dim Q_{\mathrm{der}} = \dim G_{\mathrm{der}}`, and it is all of
+$`G_{\mathrm{der}}` because a proper closed subgroup of a connected smooth group has smaller
+dimension.
 
-The centrality of the kernel is needed: for `det : GL₂ → 𝔾ₘ` and the diagonal torus `J`, the
-image of `J` contains the trivial derived subgroup of `𝔾ₘ`, but `J` does not contain `SL₂`.
+The centrality of the kernel is needed: for $`\det : \operatorname{GL}_2 \to \mathbb{G}_m` and the
+diagonal torus $`J`, the image of $`J` contains the trivial derived subgroup of $`\mathbb{G}_m`, but
+$`J` does not contain $`\operatorname{SL}_2`.
 
 Everything is stated in coordinate Hopf algebras, where arrows reverse: the coordinate morphism
-`f : Q ⟶ G` of `Spec G → Spec Q` is injective exactly when the homomorphism is schematically
-dominant, a closed subgroup is a Hopf ideal, larger Hopf ideals cut out smaller subgroups, and
-the image of the closed subgroup cut out by `J` is cut out by `J.comap f`.
+$`f : Q \longrightarrow G` of $`\operatorname{Spec} G \to \operatorname{Spec} Q` is injective
+exactly when the homomorphism is schematically dominant, a closed subgroup is a Hopf ideal, larger
+Hopf ideals cut out smaller subgroups, and the image of the closed subgroup cut out by $`J` is cut
+out by {name}`TauCeti.HopfIdeal.comap` of $`J` along $`f`.
 
 ## Main declarations
 
-* `TauCeti.reductiveCommHopfAlgProperty.ringKrullDim_derived_eq_of_isCentral`: a central
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.ringKrullDim_derived_eq_of_isCentral`: a central
   quotient of reductive groups preserves the dimension of the derived subgroup.
-* `TauCeti.reductiveCommHopfAlgProperty.comap_mkQuotient_derivedDefiningIdeal_of_le`: a closed
-  subgroup of a reductive group containing its derived subgroup has the same derived subgroup.
-* `TauCeti.reductiveCommHopfAlgProperty.le_derivedDefiningIdeal_of_comap_le`: a closed
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.comap_mkQuotient_derivedDefiningIdeal_of_le`: a
+  closed subgroup of a reductive group containing its derived subgroup has the same derived
+  subgroup.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.le_derivedDefiningIdeal_of_comap_le`: a closed
   subgroup whose image under a central quotient contains the derived subgroup of the target
   contains the derived subgroup of the source.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 8.20, Corollaries 8.21 and 8.23
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 8.20, Corollaries 8.21 and 8.23
   (derived subgroups of connected groups).
 * I. Gleason, D. G. Lim and Y. Xu, *The connected components of affine Deligne–Lusztig
   varieties*, arXiv:2208.07195, Proposition 6.7, whose crystalline step uses this lifting.
@@ -68,10 +77,11 @@ universe u
 
 variable {k : Type u} [Field k] [CharZero k] {Q G : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **A central quotient preserves the dimension of the derived subgroup.** Let the injective
-coordinate morphism `f : Q ⟶ G` represent a surjective homomorphism `Spec G → Spec Q` from a
-reductive group, in characteristic zero, with central kernel. Then the derived subgroups of
-`Spec G` and `Spec Q` have the same dimension. -/
+/-- *A central quotient preserves the dimension of the derived subgroup.* Let the injective
+coordinate morphism $`f : Q \longrightarrow G` represent a surjective homomorphism
+$`\operatorname{Spec} G \to \operatorname{Spec} Q` from a reductive group, in characteristic zero,
+with central kernel. Then the derived subgroups of $`\operatorname{Spec} G` and
+$`\operatorname{Spec} Q` have the same dimension. -/
 theorem ringKrullDim_derived_eq_of_isCentral (hG : reductiveCommHopfAlgProperty k G)
     (f : Q.obj ⟶ G.obj) (hf : Function.Injective f.hom)
     (hcent : (kernelHopfIdeal f).IsCentral) :
@@ -101,10 +111,11 @@ theorem ringKrullDim_derived_eq_of_isCentral (hG : reductiveCommHopfAlgProperty 
   rw [ringKrullDimZero_iff_ringKrullDim_eq_zero.mp inferInstance, zero_add] at hdim
   exact hdim
 
-/-- **A closed subgroup containing the derived subgroup has the same derived subgroup.** In
-characteristic zero, if `I` cuts out a closed subgroup `S` of a reductive group `Spec G` that
-contains the derived subgroup `G_der`, then the derived subgroup of `S`, pulled back to a Hopf
-ideal of `G`, is the derived defining ideal of `G`: `D(S) = G_der`. -/
+/-- *A closed subgroup containing the derived subgroup has the same derived subgroup.* In
+characteristic zero, if {lean}`I` cuts out a closed subgroup $`S` of a reductive group
+$`\operatorname{Spec} G` that contains the derived subgroup $`G_{\mathrm{der}}`, then the derived
+subgroup of $`S`, pulled back to a Hopf ideal of {lean}`G`, is the derived defining ideal of
+{lean}`G`: $`D(S) = G_{\mathrm{der}}`. -/
 theorem comap_mkQuotient_derivedDefiningIdeal_of_le (hG : reductiveCommHopfAlgProperty k G)
     {I : HopfIdeal k G} (hI : I ≤ derivedDefiningIdeal (R := k) G.obj) :
     (derivedDefiningIdeal (R := k) (quotient G.obj I)).comap (mkQuotient G.obj I).hom =
@@ -117,14 +128,16 @@ theorem comap_mkQuotient_derivedDefiningIdeal_of_le (hG : reductiveCommHopfAlgPr
     quotientMapOfLe_mk] at h
   exact (mkQuotient_eq_zero_iff _ _ x).mp h
 
-/-- **Containment of the derived subgroup lifts through central quotients.** Let the injective
-coordinate morphism `f : Q ⟶ G` represent a surjective homomorphism `Spec G → Spec Q` from a
-reductive group, in characteristic zero, with central kernel, and let `J` cut out a closed
-subgroup of `Spec G`. If the image of that subgroup, cut out by `J.comap f`, contains the
-derived subgroup of `Spec Q`, then the subgroup contains the derived subgroup of `Spec G`.
+/-- *Containment of the derived subgroup lifts through central quotients.* Let the injective
+coordinate morphism $`f : Q \longrightarrow G` represent a surjective homomorphism
+$`\operatorname{Spec} G \to \operatorname{Spec} Q` from a reductive group, in characteristic zero,
+with central kernel, and let {lean}`J` cut out a closed subgroup of $`\operatorname{Spec} G`. If the
+image of that subgroup, cut out by {name}`TauCeti.HopfIdeal.comap` of $`J` along $`f`, contains the
+derived subgroup of $`\operatorname{Spec} Q`, then the subgroup contains the derived subgroup of
+$`\operatorname{Spec} G`.
 
 The subgroup need not be connected. Over an algebraically closed field, applied to
-`J.identityComponent` it gives the statement for identity components. -/
+{lean}`J.identityComponent` it gives the statement for identity components. -/
 theorem le_derivedDefiningIdeal_of_comap_le (hG : reductiveCommHopfAlgProperty k G)
     (f : Q.obj ⟶ G.obj) (hf : Function.Injective f.hom)
     (hcent : (kernelHopfIdeal f).IsCentral) (J : HopfIdeal k G)

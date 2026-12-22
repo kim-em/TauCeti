@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed immersions of diagonalizable group schemes
@@ -17,7 +20,7 @@ morphism of diagonalizable group schemes is a closed immersion.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.isClosedImmersion_groupSchemeMap_of_surjective`: the
+* {forward}`TauCeti.DiagonalizableGroup.isClosedImmersion_groupSchemeMap_of_surjective`: the
   contravariant diagonalizable-group image of a surjective character-group homomorphism is a
   closed immersion.
 -/

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Product.Basic
 public import Mathlib.Algebra.MvPolynomial.Eval
 import TauCeti.AlgebraicGeometry.Scheme.AffinePoints
 
+set_option doc.verso true
+
 /-!
 # Polynomial coordinates on root-product parameters
 
@@ -73,7 +75,7 @@ theorem rootProductParametersPoint_map_coordinate
     rootProductParametersPoint_coordinate, toAdd_ofAdd]
 
 /-- The universal polynomial point identifies the root-product parameter scheme with an
-affine space over `ℤ`. -/
+affine space over $`\mathbb{Z}`. -/
 instance isIso_rootProductParametersPoint_left : IsIso (t.rootProductParametersPoint l).left := by
   apply Scheme.isIso_of_forall_spec_bijective
   intro A
@@ -120,7 +122,7 @@ instance isIso_rootProductParametersPoint_left : IsIso (t.rootProductParametersP
       simp only [φ, MvPolynomial.aeval_X, v, ofAdd_toAdd]
     exact congrArg (fun z ↦ z.left) hp
 
-/-- The universal polynomial point is an isomorphism over `Spec ℤ`. -/
+/-- The universal polynomial point is an isomorphism over $`\operatorname{Spec} \mathbb{Z}`. -/
 instance isIso_rootProductParametersPoint : IsIso (t.rootProductParametersPoint l) := by
   have : IsIso ((Over.forget (Spec (CommRingCat.of ℤ))).map
       (t.rootProductParametersPoint l)) := t.isIso_rootProductParametersPoint_left l
@@ -134,7 +136,7 @@ instance isAffine_rootProductParameters : IsAffine (t.rootProductParameters l).l
   exact .of_isIso (inv (t.rootProductParametersPoint l).left)
 
 /-- The coordinate ring of the root-product parameter scheme is the polynomial ring over
-`ℤ`, indexed by the roots occurring in the list. -/
+$`\mathbb{Z}`, indexed by the roots occurring in the list. -/
 def rootProductParametersCoordinateRingIso :
     Γ((t.rootProductParameters l).left, ⊤) ≅
       CommRingCat.of (MvPolynomial {γ // γ ∈ l} ℤ) :=

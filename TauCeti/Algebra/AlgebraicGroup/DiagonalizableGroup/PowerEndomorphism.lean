@@ -7,51 +7,73 @@ module
 
 public import Mathlib.Algebra.Group.TypeTags.Hom
 public import TauCeti.Algebra.AlgebraicGroup.Cocharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Power endomorphisms of `𝔾ₘ` and the ring map `ℤ → End(𝔾ₘ)`
+# Power endomorphisms of $`\mathbb{G}_m` and the ring map
+$`\mathbb{Z} \to \operatorname{End}(\mathbb{G}_m)`
 
-`TauCeti.Algebra.AlgebraicGroup.Cocharacter` introduces, for the multiplicative group
-`𝔾ₘ = D(Multiplicative ℤ)`, the `n`th power endomorphism `DiagonalizableGroup.powEnd n`, defined
-through the diagonalizable-group functoriality as the character of `𝔾ₘ` at the generator power
-`Multiplicative.ofAdd n`. It records that these power endomorphisms compose by multiplying
-exponents (`powEnd_comp`) with `powEnd 1 = id` (`powEnd_one`) — the multiplicative half of the
-ring `End(𝔾ₘ) ≅ ℤ` "on the level of power maps".
+{module}`TauCeti.Algebra.AlgebraicGroup.Cocharacter` introduces, for the multiplicative group
+$`\mathbb{G}_m = D(\operatorname{Multiplicative}(\mathbb{Z}))`, the $`n`th power endomorphism
+{name (full := TauCeti.DiagonalizableGroup.powEnd)}`DiagonalizableGroup.powEnd` $`n`, defined
+through the diagonalizable-group functoriality as the character of $`\mathbb{G}_m` at the generator
+power {forward_lean}`Multiplicative.ofAdd n`. It records that these power endomorphisms compose by
+multiplying exponents ({name (full := TauCeti.DiagonalizableGroup.powEnd_comp)}`powEnd_comp`) with
+$`\operatorname{powEnd}(1) = \operatorname{id}`
+({name (full := TauCeti.DiagonalizableGroup.powEnd_one)}`powEnd_one`) — the multiplicative half of
+the ring $`\operatorname{End}(\mathbb{G}_m) \cong \mathbb{Z}` "on the level of power maps".
 
 This file completes that picture. The key bridge is that the abstractly-defined endomorphism
-`powEnd z` acts on the convolution group of points as the genuine `z`th power map:
-`powEnd z f = f ^ z` (`DiagonalizableGroup.powEnd_apply`). From this the remaining ring structure
-follows: `powEnd 0` is the trivial homomorphism (`powEnd_zero`), the exponent-additive law
-`powEnd (a + b) = powEnd a * powEnd b` holds for the pointwise product of endomorphisms
-(`powEnd_add`), and `powEnd (-a)` inverts pointwise (`powEnd_neg`). Passing to additive notation
-on the abelian group of `𝔾ₘ`-points, the family realizes the canonical integer action
-(`toAdditive_powEnd_eq_intCast`), i.e. the power endomorphisms are the power-map realization of
-Mathlib's canonical ring homomorphism `Int.castRingHom` into `End(𝔾ₘ(A))`. On
-the group of points of a *fixed* algebra `A` this map need not be injective (for instance when
-`Aˣ` has finite exponent), so it is honestly only a ring homomorphism, not an isomorphism.
+$`\operatorname{powEnd}(z)` acts on the convolution group of points as the genuine $`z`th power map:
+$`\operatorname{powEnd}(z, f) = f^z`
+({forward (full := TauCeti.DiagonalizableGroup.powEnd_apply)}`DiagonalizableGroup.powEnd_apply`).
+From this the remaining ring structure follows: $`\operatorname{powEnd}(0)` is the trivial
+homomorphism ({forward (full := TauCeti.DiagonalizableGroup.powEnd_zero)}`powEnd_zero`), the
+exponent-additive law
+$`\operatorname{powEnd}(a + b) = \operatorname{powEnd}(a) \cdot \operatorname{powEnd}(b)` holds for
+the pointwise product of endomorphisms
+({forward (full := TauCeti.DiagonalizableGroup.powEnd_add)}`powEnd_add`), and
+$`\operatorname{powEnd}(-a)` inverts pointwise
+({forward (full := TauCeti.DiagonalizableGroup.powEnd_neg)}`powEnd_neg`). Passing to additive
+notation on the abelian group of $`\mathbb{G}_m`-points, the family realizes the canonical integer
+action
+({forward (full := TauCeti.DiagonalizableGroup.toAdditive_powEnd_eq_intCast)}`toAdditive_powEnd_eq_intCast`),
+i.e. the power endomorphisms are the power-map realization of Mathlib's canonical ring homomorphism
+{name}`Int.castRingHom` into $`\operatorname{End}(\mathbb{G}_m(A))`. On the group of points of a
+_fixed_ algebra $`A` this map need not be injective (for instance when $`A^x` has finite exponent),
+so it is honestly only a ring homomorphism, not an isomorphism.
 
-The power-map description also reads off the character–cocharacter pairing directly: composing
-a character `m` after a cocharacter `ψ` of `D(M)` raises a `𝔾ₘ`-point to the `⟨m, ψ⟩` power
-(`DiagonalizableGroup.charPoints_cocharPoints_apply`).
+The power-map description also reads off the character–cocharacter pairing directly: composing a
+character $`m` after a cocharacter $`\psi` of $`D(M)` raises a $`\mathbb{G}_m`-point to the
+$`\langle m, \psi\rangle` power
+({forward (full := TauCeti.DiagonalizableGroup.charPoints_cocharPoints_apply)}`DiagonalizableGroup.charPoints_cocharPoints_apply`).
 
 ## Main results
 
-* `TauCeti.DiagonalizableGroup.powEnd_apply`: `powEnd z f = f ^ z`, the power endomorphism as the
-  genuine power map on the convolution group of points.
-* `TauCeti.DiagonalizableGroup.powEnd_zero`, `TauCeti.DiagonalizableGroup.powEnd_add`,
-  `TauCeti.DiagonalizableGroup.powEnd_neg`: the additive-in-the-exponent structure of the power
-  endomorphisms, complementing the existing multiplicative `powEnd_comp` / `powEnd_one`.
-* `TauCeti.DiagonalizableGroup.toAdditive_powEnd_eq_intCast`: the additive form of `powEnd z`
-  is the value of Mathlib's canonical integer ring homomorphism.
-* `TauCeti.DiagonalizableGroup.charPoints_cocharPoints_apply`: the character–cocharacter pairing
-  is the exponent of the power map obtained by composing a character after a cocharacter.
+* {forward}`TauCeti.DiagonalizableGroup.powEnd_apply`: $`\operatorname{powEnd}(z, f) = f^z`, the
+  power endomorphism as the genuine power map on the convolution group of points.
+* {forward}`TauCeti.DiagonalizableGroup.powEnd_zero`,
+  {forward}`TauCeti.DiagonalizableGroup.powEnd_add`,
+  {forward}`TauCeti.DiagonalizableGroup.powEnd_neg`: the additive-in-the-exponent structure of the
+  power endomorphisms, complementing the existing multiplicative
+  {name (full := TauCeti.DiagonalizableGroup.powEnd_comp)}`powEnd_comp` /
+  {name (full := TauCeti.DiagonalizableGroup.powEnd_one)}`powEnd_one`.
+* {forward}`TauCeti.DiagonalizableGroup.toAdditive_powEnd_eq_intCast`: the additive form of
+  $`\operatorname{powEnd}(z)` is the value of Mathlib's canonical integer ring homomorphism.
+* {forward}`TauCeti.DiagonalizableGroup.charPoints_cocharPoints_apply`: the character–cocharacter
+  pairing is the exponent of the power map obtained by composing a character after a cocharacter.
 
 ## References
 
-The power endomorphism `DiagonalizableGroup.powEnd`, the `𝔾ₘ`-points extensionality
-`DiagonalizableGroup.pointsMulEquiv_ext`, and the character–cocharacter pairing are Tau Ceti's
-`TauCeti.Algebra.AlgebraicGroup.Cocharacter`. The additive reinterpretation
-`MonoidHom.toAdditive` and `ofMul_zpow` are Mathlib's.
+The power endomorphism
+{name (full := TauCeti.DiagonalizableGroup.powEnd)}`DiagonalizableGroup.powEnd`, the
+$`\mathbb{G}_m`-points extensionality
+{name (full := TauCeti.DiagonalizableGroup.pointsMulEquiv_ext)}`DiagonalizableGroup.pointsMulEquiv_ext`,
+and the character–cocharacter pairing are Tau Ceti's
+{module}`TauCeti.Algebra.AlgebraicGroup.Cocharacter`. The additive reinterpretation
+{name}`MonoidHom.toAdditive` and {name}`ofMul_zpow` are Mathlib's.
 -/
 
 public section
@@ -66,14 +88,15 @@ namespace DiagonalizableGroup
 
 variable {R : Type u} {A : Type v} [CommSemiring R] [CommSemiring A] [Algebra R A]
 
-/-- The convolution group structure on the points of `𝔾ₘ`. -/
+/-- The convolution group structure on the points of $`\mathbb{G}_m`. -/
 noncomputable local instance multiplicativeGroupPointsCommGroup :
     CommGroup (WithConv (MonoidAlgebra R (Multiplicative ℤ) →ₐ[R] A)) :=
   AlgHom.convCommGroupOfSemiring
 
-/-- **The power endomorphism is the power map.** The `z`th power endomorphism of
-`𝔾ₘ = D(Multiplicative ℤ)`, defined through the diagonalizable-group functoriality, acts on the
-convolution group of points as the genuine `z`th power `f ↦ f ^ z`. -/
+/-- *The power endomorphism is the power map.* The {lean}`z`th power endomorphism of
+$`\mathbb{G}_m = D(\operatorname{Multiplicative}(\mathbb{Z}))`, defined through the
+diagonalizable-group functoriality, acts on the convolution group of points as the genuine
+{lean}`z`th power $`f \mapsto f^z`. -/
 @[simp]
 theorem powEnd_apply (z : ℤ) (f : WithConv (MonoidAlgebra R (Multiplicative ℤ) →ₐ[R] A)) :
     powEnd z f = f ^ z := by
@@ -81,17 +104,19 @@ theorem powEnd_apply (z : ℤ) (f : WithConv (MonoidAlgebra R (Multiplicative �
   rw [pointsMulEquiv_powEnd, map_zpow, MonoidHom.zpow_apply]
 
 /-- The zeroth power endomorphism is the trivial homomorphism. This is the additive unit of the
-endomorphism ring, complementing `powEnd_one` (its multiplicative unit). -/
+endomorphism ring, complementing {name}`powEnd_one` (its multiplicative unit). -/
 @[simp]
 theorem powEnd_zero :
     powEnd (R := R) (A := A) 0 = 1 := by
   ext f
   rw [powEnd_apply, zpow_zero, MonoidHom.one_apply]
 
-/-- **Power endomorphisms add exponents under the pointwise product.** In the abelian group of
-endomorphisms of `𝔾ₘ` (pointwise multiplication of homomorphisms into the commutative group of
-points), `powEnd (a + b) = powEnd a * powEnd b`. This is the addition of the endomorphism ring
-`End(𝔾ₘ) ≅ ℤ`, complementing the multiplication `powEnd_comp`. -/
+/-- *Power endomorphisms add exponents under the pointwise product.* In the abelian group of
+endomorphisms of $`\mathbb{G}_m` (pointwise multiplication of homomorphisms into the commutative
+group of points),
+$`\operatorname{powEnd}(a + b) = \operatorname{powEnd}(a) \cdot \operatorname{powEnd}(b)`. This is
+the addition of the endomorphism ring $`\operatorname{End}(\mathbb{G}_m) \cong \mathbb{Z}`,
+complementing the multiplication {name}`powEnd_comp`. -/
 @[simp]
 theorem powEnd_add (a b : ℤ) :
     powEnd (R := R) (A := A) (a + b) = powEnd a * powEnd b := by
@@ -99,19 +124,21 @@ theorem powEnd_add (a b : ℤ) :
   rw [MonoidHom.mul_apply, powEnd_apply, powEnd_apply, powEnd_apply, zpow_add]
 
 /-- The power endomorphism of a negated exponent is the pointwise inverse endomorphism:
-`powEnd (-a)` sends a point to the inverse of its image under `powEnd a`. -/
+$`\operatorname{powEnd}(-a)` sends a point to the inverse of its image under
+$`\operatorname{powEnd}(a)`. -/
 @[simp]
 theorem powEnd_neg (a : ℤ) :
     powEnd (R := R) (A := A) (-a) = (powEnd (R := R) (A := A) a)⁻¹ := by
   ext f
   simp [powEnd_apply]
 
-/-- **The power endomorphism is the canonical integer action.** The additive form of `powEnd z`
-is the canonical integer endomorphism. Together with `powEnd_zero`, `powEnd_one`, `powEnd_add`,
-and `powEnd_comp`, this
-exhibits `z ↦ powEnd z` as the power-endomorphism realization of the canonical ring homomorphism
-`Int.castRingHom` into `End(𝔾ₘ(A))`; on a fixed algebra `A` this map need not be injective, for
-example when `Aˣ` has finite exponent. -/
+/-- *The power endomorphism is the canonical integer action.* The additive form of
+$`\operatorname{powEnd}(z)` is the canonical integer endomorphism. Together with
+{name}`powEnd_zero`, {name}`powEnd_one`, {name}`powEnd_add`, and {name}`powEnd_comp`, this exhibits
+{lean}`fun z : ℤ ↦ powEnd (R := R) (A := A) z` as the power-endomorphism realization of the
+canonical ring homomorphism {name}`Int.castRingHom` into $`\operatorname{End}(\mathbb{G}_m(A))`; on
+a fixed algebra {lean}`A` this map need not be injective, for example when $`A^x` has finite
+exponent. -/
 @[simp]
 theorem toAdditive_powEnd_eq_intCast (z : ℤ) :
     MonoidHom.toAdditive (powEnd (R := R) (A := A) z) =
@@ -124,11 +151,12 @@ theorem toAdditive_powEnd_eq_intCast (z : ℤ) :
 
 variable {M : Type w} [CommGroup M]
 
-/-- **The character–cocharacter pairing is the exponent of a power map.** For a character `m : M`
-and a cocharacter `ψ : M →* Multiplicative ℤ` of the diagonalizable group `D(M)`, composing the
-character after the cocharacter raises a `𝔾ₘ`-point to the `⟨m, ψ⟩` power, where
-`⟨m, ψ⟩ = pairing m ψ`. This is the pointwise form of `charPoints_comp_cocharPoints`, reading the
-pairing off as the power to which the composite endomorphism raises a point. -/
+/-- *The character–cocharacter pairing is the exponent of a power map.* For a character $`m : M` and
+a cocharacter {lean}`ψ : M →* Multiplicative ℤ` of the diagonalizable group $`D(M)`, composing the
+character after the cocharacter raises a $`\mathbb{G}_m`-point to the $`\langle m, \psi\rangle`
+power, where $`\langle m, \psi\rangle = \operatorname{pairing}(m, \psi)`. This is the pointwise form
+of {name}`charPoints_comp_cocharPoints`, reading the pairing off as the power to which the composite
+endomorphism raises a point. -/
 @[simp]
 theorem charPoints_cocharPoints_apply (m : M) (ψ : M →* Multiplicative ℤ)
     (f : WithConv (MonoidAlgebra R (Multiplicative ℤ) →ₐ[R] A)) :

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Basic
 
+set_option doc.verso true
+
 /-!
 # Centralizers under closed immersions
 
@@ -28,8 +30,8 @@ variable {R : Type u} {H : Type v} {K : Type w} {X : Type x}
 variable [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable [CommRing K] [HopfAlgebra R K] [CommGroup X]
 
-/-- A closed immersion detects membership in the schematic centralizer of a diagonalizable
-subgroup, over every value algebra. Here `ρ` is the surjective coordinate map of the immersion. -/
+/-- A closed immersion detects membership in the schematic centralizer of a diagonalizable subgroup,
+over every value algebra. Here {lean}`ρ` is the surjective coordinate map of the immersion. -/
 theorem centralizerHopfIdeal_comp_le_ker_iff
     (ρ : H →ₐc[R] K) (hρ : Function.Surjective ρ)
     (π : K →ₐc[R] MonoidAlgebra R X)

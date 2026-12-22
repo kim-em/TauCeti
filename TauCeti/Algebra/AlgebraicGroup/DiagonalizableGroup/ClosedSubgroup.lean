@@ -12,6 +12,9 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Comap
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
 import TauCeti.Algebra.Bialgebra.GroupLike.Evaluation
 import TauCeti.Algebra.Coalgebra.Comodule.Weight.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subgroups of diagonalizable affine groups
@@ -27,19 +30,20 @@ diagonalizable affine group is diagonalizable.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.of_surjective`: a surjective morphism of
-  finite-type commutative Hopf algebras preserves the diagonalizable coordinate property.
-* `TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.quotient`: every Hopf quotient of a
+* {forward}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.of_surjective`: a surjective
+  morphism of finite-type commutative Hopf algebras preserves the diagonalizable coordinate
+  property.
+* {forward}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.quotient`: every Hopf quotient of a
   diagonalizable coordinate algebra is again diagonalizable.
-* `TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.quotient_comap`: the image of a
+* {forward}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.quotient_comap`: the image of a
   diagonalizable closed subgroup under a homomorphism is diagonalizable.
-* `TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.exists_kerOfSurjective_eq`: a closed
-  subgroup with diagonalizable coordinate algebra is cut out by the kernel of a surjective
+* {forward}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.exists_kerOfSurjective_eq`: a
+  closed subgroup with diagonalizable coordinate algebra is cut out by the kernel of a surjective
   coordinate map onto a group algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9.
 -/
 
 public section
@@ -77,9 +81,10 @@ theorem quotient (H : FiniteTypeCommHopfAlgCat.{u, u} k) (I : HopfIdeal k H)
   exact CommHopfAlgCat.mkQuotient_surjective H.obj I
 
 /-- The image of a diagonalizable closed subgroup under a homomorphism is diagonalizable: its
-coordinate algebra embeds into that of the subgroup. The homomorphism `Spec G → Spec Q` is given in
-coordinates by `π`, the subgroup of `Spec G` is cut out by `J`, and its image in `Spec Q` is cut out
-by `J.comap π.hom`. -/
+coordinate algebra embeds into that of the subgroup. The homomorphism
+$`\operatorname{Spec} G \to \operatorname{Spec} Q` is given in coordinates by {lean}`π`, the
+subgroup of $`\operatorname{Spec} G` is cut out by {lean}`J`, and its image in
+$`\operatorname{Spec} Q` is cut out by {lean}`J.comap π.hom`. -/
 theorem quotient_comap {Q G : FiniteTypeCommHopfAlgCat.{u, u} k} (π : Q.obj ⟶ G.obj)
     {J : HopfIdeal k G}
     (hJ : DiagonalizableGroup.groupLikeSpannedProperty k (FiniteTypeCommHopfAlgCat.quotient G J)) :
@@ -91,10 +96,11 @@ theorem quotient_comap {Q G : FiniteTypeCommHopfAlgCat.{u, u} k} (π : Q.obj ⟶
     (CommHopfAlgCat.quotientMap_injective_of_comap_le _ J π _
       (HopfIdeal.comap_toIdeal J π.hom).ge) hJ
 
-/-- **A diagonalizable closed subgroup is the diagonalizable group of a commutative group.** If
-the Hopf ideal `J` cuts out a closed subgroup whose coordinate algebra is spanned by its
-group-like elements, then `J` is the kernel of a surjective coordinate map onto the group algebra
-`k[X]` of a commutative group `X`, namely the group of group-like elements of the quotient. -/
+/-- *A diagonalizable closed subgroup is the diagonalizable group of a commutative group.* If the
+Hopf ideal {lean}`J` cuts out a closed subgroup whose coordinate algebra is spanned by its
+group-like elements, then {lean}`J` is the kernel of a surjective coordinate map onto the group
+algebra $`k[X]` of a commutative group $`X`, namely the group of group-like elements of the
+quotient. -/
 theorem exists_kerOfSurjective_eq {H : FiniteTypeCommHopfAlgCat.{u, u} k} {J : HopfIdeal k H}
     (hJ : DiagonalizableGroup.groupLikeSpannedProperty k (FiniteTypeCommHopfAlgCat.quotient H J)) :
     ∃ (X : Type u) (_ : CommGroup X) (π : H →ₐc[k] MonoidAlgebra k X)

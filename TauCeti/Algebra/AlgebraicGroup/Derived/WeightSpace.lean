@@ -8,27 +8,33 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Derived.Character
 public import TauCeti.Algebra.AlgebraicGroup.Derived.FreeBaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.SubgroupWeights.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived subgroup fixes weight vectors
 
-Let `G = Spec H` be an affine group and `V` a representation of `G`. A weight vector of `V`, a
-vector `v` with coaction `v ↦ v ⊗ c` for a group-like element `c` of `H`, spans a line on which
-`G` acts through the character `c`. Every character is trivial on the derived subgroup `G_der`
-(`GroupLike.mapGroupLike_derivedDefiningIdeal_eq_one`), so `G_der` fixes every weight vector, and
-hence every vector in the span of the weight vectors. In particular the derived subgroup acts
-trivially on a one-dimensional representation.
+Let $`G = \operatorname{Spec} H` be an affine group and $`V` a representation of $`G`. A weight
+vector of $`V`, a vector $`v` with coaction $`v \mapsto v \otimes c` for a group-like element $`c`
+of $`H`, spans a line on which $`G` acts through the character $`c`. Every character is trivial on
+the derived subgroup $`G_{\mathrm{der}}`
+({name}`GroupLike.mapGroupLike_derivedDefiningIdeal_eq_one`), so $`G_{\mathrm{der}}` fixes every
+weight vector, and hence every vector in the span of the weight vectors. In particular the derived
+subgroup acts trivially on a one-dimensional representation.
 
-The vectors fixed by `G_der` are the weight space of the trivial character of `G_der`, in the
-sense of `TauCeti.HopfIdeal.weightSpace`. This notion is scheme-theoretic: it is tested on the
-restriction of the coaction to `G_der`, not on rational points.
+The vectors fixed by $`G_{\mathrm{der}}` are the weight space of the trivial character of
+$`G_{\mathrm{der}}`, in the sense of {name}`TauCeti.HopfIdeal.weightSpace`. This notion is
+scheme-theoretic: it is tested on the restriction of the coaction to $`G_{\mathrm{der}}`, not on
+rational points.
 
-Characters often exist only after extending scalars to a splitting field `K`, while the vector of
-interest is defined over `k`. Formation of the derived subgroup commutes with free base change
-(`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_derivedDefiningIdeal`), and a closed subgroup fixes
-`v` exactly when its base change fixes `1 ⊗ v`
-(`TauCeti.HopfIdeal.one_tmul_mem_baseChangeHopfIdeal_weightSpace_one_iff`). So if `1 ⊗ v` lies
-in the span of the weight vectors of `K ⊗[k] V`, then `G_der` fixes `v` over `k`.
+Characters often exist only after extending scalars to a splitting field $`K`, while the vector of
+interest is defined over $`k`. Formation of the derived subgroup commutes with free base change
+({name}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_derivedDefiningIdeal`), and a closed subgroup
+fixes $`v` exactly when its base change fixes $`1 \otimes v`
+({name}`TauCeti.HopfIdeal.one_tmul_mem_baseChangeHopfIdeal_weightSpace_one_iff`). So if
+$`1 \otimes v` lies in the span of the weight vectors of $`K \otimes_{k} V`, then
+$`G_{\mathrm{der}}` fixes $`v` over $`k`.
 
 This is the step that turns a highest-weight computation into derived monodromy: when every
 highest weight occurring in a vector is orthogonal to every coroot, the simple modules involved
@@ -37,22 +43,22 @@ and Xu, end of the proof of Theorem 5.8(2)).
 
 ## Main declarations
 
-* `GroupLike.weightSpace_le_derivedDefiningIdeal_weightSpace_one`: the derived subgroup fixes
-  every weight vector.
-* `TauCeti.CommHopfAlgCat.iSup_weightSpace_le_derivedDefiningIdeal_weightSpace_one`: the derived
-  subgroup fixes the span of the weight vectors.
-* `TauCeti.CommHopfAlgCat.derivedDefiningIdeal_weightSpace_one_eq_top_of_finrank_eq_one`: the
-  derived subgroup acts trivially on a one-dimensional representation.
-* `TauCeti.CommHopfAlgCat.one_tmul_mem_derivedDefiningIdeal_weightSpace_one_iff`: the derived
-  subgroup fixes `v` exactly when the derived subgroup of a free nonzero base change fixes
-  `1 ⊗ v`.
-* `TauCeti.CommHopfAlgCat.mem_derivedDefiningIdeal_weightSpace_one_of_one_tmul_mem_iSup`: if
-  `1 ⊗ v` lies in the span of the weight vectors after free base change, the derived subgroup
-  fixes `v`.
+* {forward}`GroupLike.weightSpace_le_derivedDefiningIdeal_weightSpace_one`: the derived subgroup
+  fixes every weight vector.
+* {forward}`TauCeti.CommHopfAlgCat.iSup_weightSpace_le_derivedDefiningIdeal_weightSpace_one`: the
+  derived subgroup fixes the span of the weight vectors.
+* {forward}`TauCeti.CommHopfAlgCat.derivedDefiningIdeal_weightSpace_one_eq_top_of_finrank_eq_one`:
+  the derived subgroup acts trivially on a one-dimensional representation.
+* {forward}`TauCeti.CommHopfAlgCat.one_tmul_mem_derivedDefiningIdeal_weightSpace_one_iff`: the
+  derived subgroup fixes $`v` exactly when the derived subgroup of a free nonzero base change fixes
+  $`1 \otimes v`.
+* {forward}`TauCeti.CommHopfAlgCat.mem_derivedDefiningIdeal_weightSpace_one_of_one_tmul_mem_iSup`:
+  if $`1 \otimes v` lies in the span of the weight vectors after free base change, the derived
+  subgroup fixes $`v`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
 * I. Gleason, D. G. Lim and Y. Xu, *The connected components of affine Deligne–Lusztig
   varieties*, arXiv:2208.07195v3, proof of Theorem 5.8(2).
 -/
@@ -71,7 +77,7 @@ open TauCeti.CommHopfAlgCat
 variable {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H]
 variable {V : Type w} [AddCommMonoid V] [Module R V] [Comodule R H V]
 
-/-- **The derived subgroup fixes every weight vector.** -/
+/-- *The derived subgroup fixes every weight vector.* -/
 theorem weightSpace_le_derivedDefiningIdeal_weightSpace_one (c : GroupLike R H) :
     c.weightSpace (M := V) ≤ (derivedDefiningIdeal (R := R) H).weightSpace V 1 := by
   simpa using (derivedDefiningIdeal (R := R) H).weightSpace_le_weightSpace_mapGroupLike
@@ -86,7 +92,7 @@ section WeightVectors
 variable {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H]
 variable (V : Type w) [AddCommMonoid V] [Module R V] [Comodule R H V]
 
-/-- **The derived subgroup fixes the span of the weight vectors.** -/
+/-- *The derived subgroup fixes the span of the weight vectors.* -/
 theorem iSup_weightSpace_le_derivedDefiningIdeal_weightSpace_one :
     ⨆ c : GroupLike R H, c.weightSpace (M := V) ≤
       (derivedDefiningIdeal (R := R) H).weightSpace V 1 :=
@@ -107,7 +113,7 @@ theorem _root_.TauCeti.Subcomodule.toSubmodule_le_derivedDefiningIdeal_weightSpa
   hc.trans (GroupLike.weightSpace_le_derivedDefiningIdeal_weightSpace_one c)
 
 variable (V) in
-/-- **The derived subgroup acts trivially on a one-dimensional representation.** -/
+/-- *The derived subgroup acts trivially on a one-dimensional representation.* -/
 theorem derivedDefiningIdeal_weightSpace_one_eq_top_of_finrank_eq_one
     (hV : Module.finrank k V = 1) :
     (derivedDefiningIdeal (R := k) H).weightSpace V 1 = ⊤ := by
@@ -125,9 +131,9 @@ variable {V : Type x} [AddCommGroup V] [Module k V] [Comodule k H V]
 
 attribute [local instance] Comodule.baseChange
 
-/-- **Descent of vectors fixed by the derived subgroup.** For a free nonzero `K / k`, such as a
-field extension, the derived subgroup fixes `v` exactly when the derived subgroup of the base
-change fixes `1 ⊗ v`. -/
+/-- *Descent of vectors fixed by the derived subgroup.* For a free nonzero $`K / k`, such as a
+field extension, the derived subgroup fixes {lean}`v` exactly when the derived subgroup of the base
+change fixes $`1 \otimes v`. -/
 @[simp↓ high]
 theorem one_tmul_mem_derivedDefiningIdeal_weightSpace_one_iff [Module.Free k K] [Nontrivial K]
     (v : V) :
@@ -137,9 +143,9 @@ theorem one_tmul_mem_derivedDefiningIdeal_weightSpace_one_iff [Module.Free k K] 
   rw [← baseChangeHopfIdeal_derivedDefiningIdeal,
     HopfIdeal.one_tmul_mem_baseChangeHopfIdeal_weightSpace_one_iff]
 
-/-- **The derived subgroup fixes vectors spanned by weight vectors after base change.** If, over a
-free nonzero `K / k` such as a splitting field, `1 ⊗ v` lies in the span of the weight vectors of
-`K ⊗[k] V`, then the derived subgroup fixes `v`. -/
+/-- *The derived subgroup fixes vectors spanned by weight vectors after base change.* If, over a
+free nonzero $`K / k` such as a splitting field, $`1 \otimes v` lies in the span of the weight
+vectors of $`K \otimes_{k} V`, then the derived subgroup fixes {lean}`v`. -/
 theorem mem_derivedDefiningIdeal_weightSpace_one_of_one_tmul_mem_iSup [Module.Free k K]
     [Nontrivial K] {v : V}
     (hv : (1 : K) ⊗ₜ[k] v ∈

@@ -8,10 +8,12 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Normalizer.Connected
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Components
 
+set_option doc.verso true
+
 /-!
 # The normalizer modulo the centralizer is finite étale
 
-Let `D(X)` be a closed diagonalizable subgroup of a finite-type affine group over an
+Let $`D(X)` be a closed diagonalizable subgroup of a finite-type affine group over an
 algebraically closed field. If its scheme normalizer is reduced, the represented quotient
 of the normalizer by the scheme centralizer is finite étale. In characteristic zero the
 reducedness hypothesis follows from Cartier's theorem.
@@ -25,8 +27,8 @@ turns this quotient into the Weyl group scheme. That identification is a separat
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§4.a and 21.1.
-* T. A. Springer, *Linear Algebraic Groups*, §7.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§4.a and 21.1.
+* T. A. Springer, _Linear Algebraic Groups_, §7.1.
 -/
 
 public section
@@ -71,7 +73,7 @@ theorem moduleFinite_coinvariants_centralizer_normalizer :
     (map_centralizerHopfIdeal_le_identityComponentHopfIdeal π hπ)
 
 /-- The represented quotient of the scheme normalizer by the scheme centralizer
-is étale, retaining the full subgroup schemes even when `D(X)` is nonreduced. -/
+is étale, retaining the full subgroup schemes even when $`D(X)` is nonreduced. -/
 theorem algebraEtale_coinvariants_centralizer_normalizer :
     Algebra.Etale k
       ((centralizerHopfIdeal π).map

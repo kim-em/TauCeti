@@ -11,20 +11,24 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
 import TauCeti.Algebra.AlgebraicGroup.Hopf.CentralPoint
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived subgroup of an affine group scheme
 
-Let `H` be a commutative Hopf algebra, representing an affine group scheme `G`. The commutator
-morphism `G × G ⟶ G` need not be a group homomorphism, so its image is not directly represented by
-a quotient Hopf algebra. Instead, this file defines `derivedDefiningIdeal H` to be the largest
-Hopf ideal contained in the kernel of the commutator coordinate morphism
+Let $`H` be a commutative Hopf algebra, representing an affine group scheme $`G`. The commutator
+morphism $`G \times G \longrightarrow G` need not be a group homomorphism, so its image is not
+directly represented by a quotient Hopf algebra. Instead, this file defines the Hopf ideal
+{forward}`TauCeti.CommHopfAlgCat.derivedDefiningIdeal` of $`H` to be the largest Hopf ideal
+contained in the kernel of the commutator coordinate morphism
 
-```text
+```
 H ⟶ H ⊗[R] H.
 ```
 
-The quotient by this ideal represents the smallest closed subgroup scheme of `G` containing the
+The quotient by this ideal represents the smallest closed subgroup scheme of $`G` containing the
 commutator image. Every algebra-valued commutator belongs to its subgroup of points. Consequently,
 a normal closed subgroup contains the derived subgroup exactly when all of its algebra-valued
 point-group quotients are commutative. If the coordinate Hopf algebra is cocommutative, the
@@ -32,20 +36,22 @@ derived subgroup is trivial.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.derivedDefiningIdeal`: the ideal cutting out the derived subgroup.
-* `TauCeti.CommHopfAlgCat.derivedGroupScheme`: the derived affine group scheme.
-* `TauCeti.CommHopfAlgCat.commutator_mem_derivedPointsSubgroup`: every pointwise commutator lies
-  in the derived subgroup.
-* `TauCeti.CommHopfAlgCat.isNormal_derivedDefiningIdeal`: the derived subgroup is normal.
-* `TauCeti.CommHopfAlgCat.le_derivedDefiningIdeal_iff_isNormal_and_isMulCommutative_pointQuotient`:
+* {forward}`TauCeti.CommHopfAlgCat.derivedDefiningIdeal`: the ideal cutting out the derived
+  subgroup.
+* {forward}`TauCeti.CommHopfAlgCat.derivedGroupScheme`: the derived affine group scheme.
+* {forward}`TauCeti.CommHopfAlgCat.commutator_mem_derivedPointsSubgroup`: every pointwise commutator
+  lies in the derived subgroup.
+* {forward}`TauCeti.CommHopfAlgCat.isNormal_derivedDefiningIdeal`: the derived subgroup is normal.
+* {forward}`TauCeti.CommHopfAlgCat.le_derivedDefiningIdeal_iff_isNormal_and_isMulCommutative_pointQuotient`:
   the universal property of the derived closed subgroup.
-* `TauCeti.CommHopfAlgCat.derivedDefiningIdeal_eq_augmentation_iff_isCocomm`: a commutative affine
-  group has trivial derived subgroup exactly when its coordinate Hopf algebra is cocommutative.
+* {forward}`TauCeti.CommHopfAlgCat.derivedDefiningIdeal_eq_augmentation_iff_isCocomm`: a commutative
+  affine group has trivial derived subgroup exactly when its coordinate Hopf algebra is
+  cocommutative.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d, especially Propositions 6.17 and 6.18.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 10.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d, especially Propositions 6.17 and 6.18.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 10.
 -/
 
 public section

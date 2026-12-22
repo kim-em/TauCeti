@@ -11,23 +11,26 @@ public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 public import TauCeti.Algebra.Category.CommGrpCat.FiniteGeneration
 public import TauCeti.Algebra.Bialgebra.MonoidAlgebra.GroupLike
 import TauCeti.Algebra.MonoidAlgebra.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-type diagonalizable groups
 
-The diagonalizable group attached to a commutative group `G` has coordinate Hopf algebra
-`R[G]`. It is of finite type over `R` precisely when `G` is finitely generated (over a
-nontrivial base). This file packages the forward direction categorically: finitely generated
-commutative groups form `FGCommGrpCat`, and the group-algebra construction gives a functor
-from this category to finite-type commutative Hopf algebras.
+The diagonalizable group attached to a commutative group $`G` has coordinate Hopf algebra $`R[G]`.
+It is of finite type over $`R` precisely when $`G` is finitely generated (over a nontrivial base).
+This file packages the forward direction categorically: finitely generated commutative groups form
+{forward_lean (ns := TauCeti.DiagonalizableGroup)}`FGCommGrpCat`, and the group-algebra construction
+gives a functor from this category to finite-type commutative Hopf algebras.
 
-On affine schemes the variance reverses once more under `Spec`, so this covariant coordinate
-ring functor is the algebraic side of the contravariant assignment `G ↦ D(G)`. Its morphism
-part is `MonoidAlgebra.mapDomainBialgHom`; the `DiagonalizableGroup.Functoriality` module
-separately shows that the resulting map of represented groups acts by precomposition on
-characters. When the base ring has connected prime spectrum, every coordinate Hopf-algebra
-morphism arises uniquely from a character-group homomorphism, so the coordinate-ring functor
-is fully faithful.
+On affine schemes the variance reverses once more under $`\operatorname{Spec}`, so this covariant
+coordinate ring functor is the algebraic side of the contravariant assignment $`G \mapsto D(G)`. Its
+morphism part is {name}`MonoidAlgebra.mapDomainBialgHom`; the
+{module}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Functoriality` module separately shows
+that the resulting map of represented groups acts by precomposition on characters. When the base
+ring has connected prime spectrum, every coordinate Hopf-algebra morphism arises uniquely from a
+character-group homomorphism, so the coordinate-ring functor is fully faithful.
 
 This file supplies the finite-type source and the coordinate-algebra functor, which is full and
 faithful over a base with connected prime spectrum. It does not prove essential surjectivity,
@@ -36,36 +39,37 @@ anti-equivalence.
 
 ## Main declarations
 
-* `TauCeti.FGCommGrpCat`: the category of finitely generated commutative groups.
-* `TauCeti.DiagonalizableGroup.coordinateRing`: `R[G]` as a finite-type commutative Hopf
+* {name}`TauCeti.FGCommGrpCat`: the category of finitely generated commutative groups.
+* {forward}`TauCeti.DiagonalizableGroup.coordinateRing`: $`R[G]` as a finite-type commutative Hopf
   algebra.
-* `TauCeti.DiagonalizableGroup.coordinateMap`: the coordinate morphism induced by a group
+* {forward}`TauCeti.DiagonalizableGroup.coordinateMap`: the coordinate morphism induced by a group
   homomorphism.
-* `TauCeti.DiagonalizableGroup.mapPointsFunctor_coordinateMap_app`: the induced map on points is
-  precomposition of characters.
-* `TauCeti.DiagonalizableGroup.coordinateMap_surjective_of_surjective`: a surjective
+* {forward}`TauCeti.DiagonalizableGroup.mapPointsFunctor_coordinateMap_app`: the induced map on
+  points is precomposition of characters.
+* {forward}`TauCeti.DiagonalizableGroup.coordinateMap_surjective_of_surjective`: a surjective
   character-group homomorphism induces a surjective coordinate morphism.
-* `TauCeti.DiagonalizableGroup.coordinateRingFunctor`: the group-algebra functor from
+* {forward}`TauCeti.DiagonalizableGroup.coordinateRingFunctor`: the group-algebra functor from
   finitely generated commutative groups to finite-type commutative Hopf algebras.
-* `TauCeti.DiagonalizableGroup.coordinateMap_injective`: coordinate maps remember their
+* {forward}`TauCeti.DiagonalizableGroup.coordinateMap_injective`: coordinate maps remember their
   underlying group homomorphisms over a nontrivial base.
-* `TauCeti.DiagonalizableGroup.coordinateMapPreimage`: recover the character-group homomorphism
-  inducing a coordinate Hopf-algebra morphism over a base with connected prime spectrum.
-* `TauCeti.DiagonalizableGroup.coordinateMapPreimage_apply_eq_iff`: characterize the recovered
-  homomorphism without exposing its choice-based construction.
-* `TauCeti.DiagonalizableGroup.coordinateMap_surjective`: every coordinate Hopf-algebra
+* {forward}`TauCeti.DiagonalizableGroup.coordinateMapPreimage`: recover the character-group
+  homomorphism inducing a coordinate Hopf-algebra morphism over a base with connected prime
+  spectrum.
+* {forward}`TauCeti.DiagonalizableGroup.coordinateMapPreimage_apply_eq_iff`: characterize the
+  recovered homomorphism without exposing its choice-based construction.
+* {forward}`TauCeti.DiagonalizableGroup.coordinateMap_surjective`: every coordinate Hopf-algebra
   morphism over a base with connected prime spectrum comes from a character-group homomorphism.
-* `TauCeti.DiagonalizableGroup.coordinateRingFunctor_faithful`: the coordinate-ring
+* {forward}`TauCeti.DiagonalizableGroup.coordinateRingFunctor_faithful`: the coordinate-ring
   functor is faithful over a nontrivial base.
-* `TauCeti.DiagonalizableGroup.coordinateRingFunctor_full`: the coordinate-ring functor is
+* {forward}`TauCeti.DiagonalizableGroup.coordinateRingFunctor_full`: the coordinate-ring functor is
   full over a base with connected prime spectrum.
 
 ## References
 
 The mathematical construction is the diagonalizable-group correspondence in Waterhouse,
-*Introduction to Affine Group Schemes*, Chapter 2. The finite-type input is Mathlib's
-`MonoidAlgebra.finiteType_of_fg`, and the Hopf morphism is Mathlib's
-`MonoidAlgebra.mapDomainBialgHom`.
+_Introduction to Affine Group Schemes_, Chapter 2. The finite-type input is Mathlib's
+{name}`MonoidAlgebra.finiteType_of_fg`, and the Hopf morphism is Mathlib's
+{name}`MonoidAlgebra.mapDomainBialgHom`.
 -/
 
 public section
@@ -80,20 +84,20 @@ namespace DiagonalizableGroup
 
 variable (R : Type u) [CommRing R]
 
-/-- The coordinate Hopf algebra `R[G]` of the diagonalizable group `D(G)`, bundled as a
-finite-type commutative Hopf algebra when `G` is finitely generated. -/
+/-- The coordinate Hopf algebra $`R[G]` of the diagonalizable group $`D(G)`, bundled as a
+finite-type commutative Hopf algebra when {lean}`G` is finitely generated. -/
 noncomputable abbrev coordinateRing (G : FGCommGrpCat.{v}) :
     FiniteTypeCommHopfAlgCat.{u, max u v} R :=
   FiniteTypeCommHopfAlgCat.of R (MonoidAlgebra R G)
 
-/-- A homomorphism `G → G'` induces the coordinate Hopf-algebra morphism
-`R[G] → R[G']` between the corresponding finite-type diagonalizable groups. -/
+/-- A homomorphism $`G \to G'` induces the coordinate Hopf-algebra morphism
+$`R[G] \to R[G']` between the corresponding finite-type diagonalizable groups. -/
 noncomputable abbrev coordinateMap {G H : FGCommGrpCat.{v}} (φ : G ⟶ H) :
     coordinateRing R G ⟶ coordinateRing R H :=
   FiniteTypeCommHopfAlgCat.ofHom
     (MonoidAlgebra.mapDomainBialgHom R φ.hom.hom)
 
-/-- The bialgebra morphism underlying `coordinateMap φ` is the group-algebra map induced
+/-- The bialgebra morphism underlying {lean}`coordinateMap R φ` is the group-algebra map induced
 by the underlying group homomorphism. -/
 @[simp]
 theorem toBialgHom_coordinateMap {G H : FGCommGrpCat.{v}} (φ : G ⟶ H) :
@@ -116,9 +120,9 @@ theorem mapPointsFunctor_coordinateMap_app {G H : FGCommGrpCat.{v}} (φ : G ⟶ 
 /-- The coordinate map sends a group-algebra basis element to the basis element indexed
 by its image under the underlying group homomorphism.
 
-This is deliberately not a `simp` lemma: `FiniteTypeCommHopfAlgCat.toBialgHom_ofHom`
-already rewrites the left-hand side to `MonoidAlgebra.mapDomainBialgHom`, so `simp` would
-never see this form. -/
+This is deliberately not a {tactic}`simp` lemma: {name}`FiniteTypeCommHopfAlgCat.toBialgHom_ofHom`
+already rewrites the left-hand side to {name}`MonoidAlgebra.mapDomainBialgHom`, so {tactic}`simp`
+would never see this form. -/
 theorem coordinateMap_single {G H : FGCommGrpCat.{v}} (φ : G ⟶ H) (g : G) (r : R) :
     FiniteTypeCommHopfAlgCat.toBialgHom (coordinateMap R φ) (MonoidAlgebra.single g r) =
       MonoidAlgebra.single (φ.hom.hom g) r := by
@@ -144,9 +148,9 @@ noncomputable def coordinateMapPreimage [ConnectedSpace (PrimeSpectrum R)]
     TauCeti.MonoidAlgebra.mapDomainBialgHomPreimage R
       (FiniteTypeCommHopfAlgCat.toBialgHom F)
 
-/-- The recovered character-group homomorphism takes `g` to `h` exactly when the
+/-- The recovered character-group homomorphism takes {lean}`g` to {lean}`h` exactly when the
 coordinate Hopf-algebra morphism takes the corresponding standard basis element to
-the standard basis element indexed by `h`. -/
+the standard basis element indexed by {lean}`h`. -/
 theorem coordinateMapPreimage_apply_eq_iff [ConnectedSpace (PrimeSpectrum R)]
     {G H : FGCommGrpCat.{v}} (F : coordinateRing R G ⟶ coordinateRing R H)
     (g : G) (h : H) :
@@ -218,7 +222,7 @@ theorem coordinateMapPreimage_coordinateMap [ConnectedSpace (PrimeSpectrum R)]
 /-- The coordinate-ring construction for finite-type diagonalizable groups.
 
 It is covariant on coordinate Hopf algebras. After applying the contravariant spectrum
-functor, it becomes the usual contravariant assignment `G ↦ D(G)`. -/
+functor, it becomes the usual contravariant assignment $`G \mapsto D(G)`. -/
 @[expose] noncomputable def coordinateRingFunctor :
     FGCommGrpCat.{v} ⥤ FiniteTypeCommHopfAlgCat.{u, max u v} R where
   obj := coordinateRing R

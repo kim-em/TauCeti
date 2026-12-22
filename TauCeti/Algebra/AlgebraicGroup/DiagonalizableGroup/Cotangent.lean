@@ -7,43 +7,51 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.CharacterDifferential
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent.MonoidAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conormal module of a diagonalizable group
 
-For a commutative group `M` and a commutative ring `R`, the diagonalizable group `D(M)` over
-`Spec R` has coordinate algebra the group algebra `R[M]`, with counit the coefficient sum. Its
-conormal module `ω_{D(M)}`, the augmentation ideal `I` of `R[M]` modulo `I²`, is the base change
-`R ⊗[ℤ] M` of the character group: the class of `[g] - 1` corresponds to `1 ⊗ g`. The inverse
-is induced by the logarithmic derivative `[g] ↦ 1 ⊗ g`, which satisfies the Leibniz rule for the
-action of `R[M]` through the counit and therefore kills `I²`.
+For a commutative group $`M` and a commutative ring $`R`, the diagonalizable group $`D(M)` over
+$`\operatorname{Spec} R` has coordinate algebra the group algebra $`R[M]`, with counit the
+coefficient sum. Its conormal module $`\omega_{D(M)}`, the augmentation ideal $`I` of $`R[M]` modulo
+$`I^2`, is the base change $`R \otimes_{\mathbb{Z}} M` of the character group: the class of
+$`[g] - 1` corresponds to $`1 \otimes g`. The inverse is induced by the logarithmic derivative
+$`[g] \mapsto 1 \otimes g`, which satisfies the Leibniz rule for the action of $`R[M]` through the
+counit and therefore kills $`I^2`.
 
-For finite `M`, the Cartier dual of `D(M)` is the constant group `M`, and the character
-differential of the constant point `g` is the class of `[g] - 1`
-(`TauCeti.Bialgebra.characterDifferential_toPoints`). So the linearised Hodge–Tate map
-`R ⊗[ℤ] M → ω_{D(M)}` of the constant points of the dual is an isomorphism: for a split group of
-multiplicative type, the Hodge–Tate map identifies its character group tensored with `R` with its
-module of invariant differentials. For `M = ℤ/p^n` this is the generator `dt/t` of
-`ω_{μ_{p^n}} = R ⧸ p^n`. The source is `R ⊗[ℤ] M`, built from the constant points only; the full
-group of points of the dual is larger when `Spec R` is disconnected.
+For finite $`M`, the Cartier dual of $`D(M)` is the constant group $`M`, and the character
+differential of the constant point $`g` is the class of $`[g] - 1`
+({name}`TauCeti.Bialgebra.characterDifferential_toPoints`). So the linearised Hodge–Tate map
+$`R \otimes_{\mathbb{Z}} M \to \omega_{D(M)}` of the constant points of the dual is an isomorphism:
+for a split group of multiplicative type, the Hodge–Tate map identifies its character group tensored
+with $`R` with its module of invariant differentials. For $`M = \mathbb{Z}/p^n` this is the
+generator $`dt/t` of $`\omega_{\mu_{p^n}} = R / p^n`. The source is $`R \otimes_{\mathbb{Z}} M`,
+built from the constant points only; the full group of points of the dual is larger when
+$`\operatorname{Spec} R` is disconnected.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.cotangentSpaceEquiv`: the `R`-linear equivalence
-  `R ⊗[ℤ] Additive M ≃ₗ[R] CotangentSpace R R[M]`, sending `r ⊗ g` to `r • [[g] - 1]`.
-* `TauCeti.DiagonalizableGroup.cotangentSpaceMap_mapDomainBialgHom_cotangentSpaceEquiv`:
+* {forward}`TauCeti.DiagonalizableGroup.cotangentSpaceEquiv`: the $`R`-linear equivalence
+  $`R \otimes_{\mathbb{Z}} \operatorname{Additive}(M) \simeq_{R} \operatorname{CotangentSpace}(R, R[M])`,
+  sending $`r \otimes g` to $`r \cdot [[g] - 1]`.
+* {forward}`TauCeti.DiagonalizableGroup.cotangentSpaceMap_mapDomainBialgHom_cotangentSpaceEquiv`:
   naturality in the character group.
-* `TauCeti.DiagonalizableGroup.bijective_liftBaseChange_characterDifferential_toPoints`: the
-  linearised character differential of the constant points of the dual of `D(M)` is bijective.
-* `TauCeti.DiagonalizableGroup.characterDifferentialEquiv`: the resulting Hodge–Tate isomorphism
-  `R ⊗[ℤ] Additive M ≃ₗ[R] ω_{D(M)}`, which is `cotangentSpaceEquiv` followed by the double-dual
-  identification (`TauCeti.DiagonalizableGroup.characterDifferentialEquiv_eq`).
+* {forward}`TauCeti.DiagonalizableGroup.bijective_liftBaseChange_characterDifferential_toPoints`:
+  the linearised character differential of the constant points of the dual of $`D(M)` is bijective.
+* {forward}`TauCeti.DiagonalizableGroup.characterDifferentialEquiv`: the resulting Hodge–Tate
+  isomorphism $`R \otimes_{\mathbb{Z}} \operatorname{Additive}(M) \simeq_{R} \omega_{D(M)}`, which
+  is {forward (full := TauCeti.DiagonalizableGroup.cotangentSpaceEquiv)}`cotangentSpaceEquiv`
+  followed by the double-dual identification
+  ({forward}`TauCeti.DiagonalizableGroup.characterDifferentialEquiv_eq`).
 
 ## References
 
-* V. Pilloni, *Higher coherent cohomology and p-adic modular forms of singular weights*,
+* V. Pilloni, _Higher coherent cohomology and p-adic modular forms of singular weights_,
   §9.4 (the Hodge–Tate map of a group of multiplicative type).
-* L. Fargues, *La filtration de Harder–Narasimhan des schémas en groupes finis et plats*,
+* L. Fargues, _La filtration de Harder–Narasimhan des schémas en groupes finis et plats_,
   J. reine angew. Math. 645 (2010), §9.2.
 -/
 
@@ -55,7 +63,8 @@ namespace TauCeti.DiagonalizableGroup
 
 variable (R : Type*) [CommRing R] (M : Type*) [CommGroup M]
 
-/-- The logarithmic derivative `R[M] → R ⊗[ℤ] M` at the identity, sending `[g]` to `1 ⊗ g`. -/
+/-- The logarithmic derivative $`R[M] \to R \otimes_{\mathbb{Z}} M` at the identity, sending $`[g]`
+to $`1 \otimes g`. -/
 private noncomputable def logDerivative : MonoidAlgebra R M →ₗ[R] R ⊗[ℤ] Additive M :=
   (Finsupp.linearCombination R fun g : M ↦ (1 : R) ⊗ₜ[ℤ] Additive.ofMul g) ∘ₗ
     (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
@@ -64,8 +73,8 @@ private lemma logDerivative_single (g : M) (r : R) :
     logDerivative R M (MonoidAlgebra.single g r) = r ⊗ₜ Additive.ofMul g := by
   simp [logDerivative, smul_tmul']
 
-/-- The logarithmic derivative satisfies the Leibniz rule for the action of `R[M]` on
-`R ⊗[ℤ] M` through the counit. -/
+/-- The logarithmic derivative satisfies the Leibniz rule for the action of $`R[M]` on
+$`R \otimes_{\mathbb{Z}} M` through the counit. -/
 private lemma logDerivative_mul (a b : MonoidAlgebra R M) :
     logDerivative R M (a * b) =
       counit (R := R) a • logDerivative R M b + counit (R := R) b • logDerivative R M a := by
@@ -84,7 +93,7 @@ private lemma logDerivative_mul (a b : MonoidAlgebra R M) :
         logDerivative_single, MonoidAlgebra.counit_single, CommSemiring.counit_apply, one_smul,
         ofMul_mul, tmul_add, add_comm]
 
-/-- The inverse of `cotangentSpaceEquiv`: the logarithmic derivative, restricted to the
+/-- The inverse of {forward}`cotangentSpaceEquiv`: the logarithmic derivative, restricted to the
 augmentation ideal, kills products and so descends to the cotangent space. -/
 private noncomputable def cotangentSpaceToTensor :
     CotangentSpace R (MonoidAlgebra R M) →ₗ[R] R ⊗[ℤ] Additive M :=
@@ -103,10 +112,10 @@ private lemma cotangentSpaceToTensor_cotangentMap (a : MonoidAlgebra R M) :
   rw [cotangentMap_apply, cotangentSpaceToTensor, Ideal.Cotangent.lift_toCotangent]
   simp [MonoidAlgebra.one_def, Algebra.algebraMap_eq_smul_one, logDerivative_single]
 
-/-- **The conormal module of a diagonalizable group.** For a commutative group `M`, the cotangent
-space at the identity of the group algebra `R[M]`, the conormal module `ω_{D(M)}` of the
-diagonalizable group `D(M)`, is `R ⊗[ℤ] M`: the pure tensor `r ⊗ g` corresponds to the class of
-`r • ([g] - 1)`. -/
+/-- *The conormal module of a diagonalizable group.* For a commutative group {lean}`M`, the
+cotangent space at the identity of the group algebra $`R[M]`, the conormal module $`\omega_{D(M)}`
+of the diagonalizable group $`D(M)`, is $`R \otimes_{\mathbb{Z}} M`: the pure tensor $`r \otimes g`
+corresponds to the class of $`r \cdot ([g] - 1)`. -/
 noncomputable def cotangentSpaceEquiv :
     R ⊗[ℤ] Additive M ≃ₗ[R] CotangentSpace R (MonoidAlgebra R M) :=
   LinearEquiv.ofLinearMap ((monoidAlgebraCotangentHom R M).toIntLinearMap.liftBaseChange R)
@@ -117,24 +126,24 @@ noncomputable def cotangentSpaceEquiv :
       ext g
       simp [cotangentSpaceToTensor_cotangentMap, logDerivative_single])
 
-/-- The equivalence sends `r ⊗ g` to `r • [[g] - 1]`. -/
+/-- The equivalence sends $`r \otimes g` to $`r \cdot [[g] - 1]`. -/
 @[simp]
 theorem cotangentSpaceEquiv_tmul (r : R) (g : M) :
     cotangentSpaceEquiv R M (r ⊗ₜ Additive.ofMul g) =
       r • cotangentMap R (MonoidAlgebra R M) (.single g 1) := by
   simp [cotangentSpaceEquiv]
 
-/-- The inverse equivalence sends the class of `r • ([g] - 1)` to `r ⊗ g`. This characterizes it,
-since these classes span the cotangent space. -/
+/-- The inverse equivalence sends the class of $`r \cdot ([g] - 1)` to $`r \otimes g`. This
+characterizes it, since these classes span the cotangent space. -/
 @[simp]
 theorem cotangentSpaceEquiv_symm_cotangentMap_single (g : M) (r : R) :
     (cotangentSpaceEquiv R M).symm (cotangentMap R (MonoidAlgebra R M) (.single g r)) =
       r ⊗ₜ Additive.ofMul g :=
   (cotangentSpaceToTensor_cotangentMap R M _).trans (logDerivative_single R M g r)
 
-/-- **Naturality in the character group.** A homomorphism `f : M →* N` of character groups,
-which gives the homomorphism `D(N) → D(M)` of diagonalizable groups, acts on conormal modules by
-`r ⊗ g ↦ r ⊗ f g`. -/
+/-- *Naturality in the character group.* A homomorphism {lean}`f : M →* N` of character groups,
+which gives the homomorphism $`D(N) \to D(M)` of diagonalizable groups, acts on conormal modules by
+$`r \otimes g \mapsto r \otimes f g`. -/
 theorem cotangentSpaceMap_mapDomainBialgHom_cotangentSpaceEquiv {N : Type*} [CommGroup N]
     (f : M →* N) (x : R ⊗[ℤ] Additive M) :
     cotangentSpaceMap (MonoidAlgebra.mapDomainBialgHom R f) (cotangentSpaceEquiv R M x) =
@@ -149,7 +158,7 @@ section HodgeTate
 
 variable [Finite M]
 
-/-- The linearised character differential of the constant points is `cotangentSpaceEquiv`
+/-- The linearised character differential of the constant points is {name}`cotangentSpaceEquiv`
 followed by the double-dual identification of conormal modules. -/
 private lemma liftBaseChange_characterDifferential_toPoints_eq :
     ((characterDifferential R (ConstantGroup.coordinateRing R M)).comp
@@ -160,27 +169,28 @@ private lemma liftBaseChange_characterDifferential_toPoints_eq :
   obtain ⟨g, rfl⟩ := Additive.ofMul.surjective g
   simp [characterDifferential_toPoints, -characterDifferential_ofMul]
 
-/-- **The Hodge–Tate map of a split group of multiplicative type is an isomorphism.** For a finite
-commutative group `M`, the Cartier dual of the diagonalizable group `D(M)` is the constant group
-`M`. The linearised character differential `R ⊗[ℤ] M → ω_{D(M)}` of its constant points,
-`r ⊗ g ↦ r • α(g)`, is bijective. -/
+/-- *The Hodge–Tate map of a split group of multiplicative type is an isomorphism.* For a finite
+commutative group {lean}`M`, the Cartier dual of the diagonalizable group $`D(M)` is the constant
+group {lean}`M`. The linearised character differential $`R \otimes_{\mathbb{Z}} M \to \omega_{D(M)}`
+of its constant points, $`r \otimes g \mapsto r \cdot \alpha(g)`, is bijective. -/
 theorem bijective_liftBaseChange_characterDifferential_toPoints :
     Function.Bijective (((characterDifferential R (ConstantGroup.coordinateRing R M)).comp
       (ConstantGroup.toPoints R M).toAdditive).toIntLinearMap.liftBaseChange R) := by
   rw [liftBaseChange_characterDifferential_toPoints_eq, LinearMap.coe_comp]
   exact (LinearEquiv.bijective _).comp (LinearEquiv.bijective _)
 
-/-- **The Hodge–Tate isomorphism of a split group of multiplicative type**, `R ⊗[ℤ] M ≅ ω_{D(M)}`
-for a finite commutative group `M`: the linearised character differential of the constant points of
-the constant group `M`. Its target is the conormal module of the Cartier dual of the constant group,
-whose coordinate algebra is the double dual of `R[M]`, the coordinate algebra of `D(M)`. -/
+/-- *The Hodge–Tate isomorphism of a split group of multiplicative type*,
+$`R \otimes_{\mathbb{Z}} M \cong \omega_{D(M)}` for a finite commutative group {lean}`M`: the
+linearised character differential of the constant points of the constant group {lean}`M`. Its target
+is the conormal module of the Cartier dual of the constant group, whose coordinate algebra is the
+double dual of $`R[M]`, the coordinate algebra of $`D(M)`. -/
 noncomputable def characterDifferentialEquiv :
     R ⊗[ℤ] Additive M ≃ₗ[R]
       CotangentSpace R (ConvolutionDual R (ConstantGroup.coordinateRing R M)) :=
   LinearEquiv.ofBijective _ (bijective_liftBaseChange_characterDifferential_toPoints R M)
 
-/-- The Hodge–Tate isomorphism sends `r ⊗ g` to `r` times the character differential of the
-constant point `g`. -/
+/-- The Hodge–Tate isomorphism sends $`r \otimes g` to {lean}`r` times the character differential of
+the constant point {lean}`g`. -/
 @[simp]
 theorem characterDifferentialEquiv_tmul (r : R) (g : M) :
     characterDifferentialEquiv R M (r ⊗ₜ Additive.ofMul g) =
@@ -188,9 +198,9 @@ theorem characterDifferentialEquiv_tmul (r : R) (g : M) :
         (Additive.ofMul (ConstantGroup.toPoints R M g)) := by
   simp [characterDifferentialEquiv]
 
-/-- The Hodge–Tate isomorphism is `cotangentSpaceEquiv` followed by the identification of the
-conormal module of `R[M]` with that of its double dual. Its inverse and its naturality in `M` are
-therefore those of `cotangentSpaceEquiv`. -/
+/-- The Hodge–Tate isomorphism is {name}`cotangentSpaceEquiv` followed by the identification of the
+conormal module of $`R[M]` with that of its double dual. Its inverse and its naturality in {lean}`M`
+are therefore those of {name}`cotangentSpaceEquiv`. -/
 theorem characterDifferentialEquiv_eq :
     characterDifferentialEquiv R M = (cotangentSpaceEquiv R M).trans
       (ConvolutionDual.evalBialgEquiv R (MonoidAlgebra R M)).cotangentSpaceEquiv :=

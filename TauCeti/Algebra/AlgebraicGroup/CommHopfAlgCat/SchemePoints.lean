@@ -8,66 +8,73 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.Points
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme-valued points of affine Hopf-algebra spectra
 
-For a commutative ring `R` and a same-universe commutative bialgebra `H`, this file identifies
-the convolution monoid of `H`-points with morphisms over `Spec R` into `Spec H`. It treats both
-affine test schemes `Spec A` and arbitrary schemes `T`, whose points are valued in the relative
-global sections of `T` through the relative `Γ-Spec` adjunction.
+For a commutative ring $`R` and a same-universe commutative bialgebra $`H`, this file identifies the
+convolution monoid of $`H`-points with morphisms over $`\operatorname{Spec} R` into
+$`\operatorname{Spec} H`. It treats both affine test schemes $`\operatorname{Spec} A` and arbitrary
+schemes $`T`, whose points are valued in the relative global sections of $`T` through the relative
+$`\Gamma-\operatorname{Spec}` adjunction.
 
-The monoid law on the scheme side is the pointwise law induced by the monoid object represented
-by `H`; the source `Spec A` need not itself be a monoid object. No cocommutativity assumption is
-made, so the resulting monoid of points need not be commutative. The target
-`(Spec H).asOver (Spec R)` below is definitionally the underlying object of
-`(AlgebraicGeometry.bialgSpec R).obj (Opposite.op (CommBialgCat.of R H))`.
+The monoid law on the scheme side is the pointwise law induced by the monoid object represented by
+$`H`; the source $`\operatorname{Spec} A` need not itself be a monoid object. No cocommutativity
+assumption is made, so the resulting monoid of points need not be commutative. The target
+$`\operatorname{Spec} H`, viewed as an object over $`\operatorname{Spec} R` below is definitionally
+the underlying object of the image under {name}`AlgebraicGeometry.bialgSpec` of $`H`, viewed as
+an object of {name}`CommBialgCat` over $`R` and sent to the opposite category by
+{name}`Opposite.op`.
 
 The affine equivalence and its multiplicativity are Mathlib's
-`AlgebraicGeometry.Spec.mapMulEquiv`. The comparison for arbitrary test schemes upgrades
-Mathlib's `AlgebraicGeometry.algΓAlgSpecAdjunction` to a multiplicative equivalence. This file
+{name}`AlgebraicGeometry.Spec.mapMulEquiv`. The comparison for arbitrary test schemes upgrades
+Mathlib's {name}`AlgebraicGeometry.algΓAlgSpecAdjunction` to a multiplicative equivalence. This file
 proves this comparison at bialgebra/monoid generality. It additionally records the Hopf-algebra
-case: transport across named `Grp`-presentations and the points-presheaf isomorphism for
-`CommHopfAlgCat`, together with covariance in the value algebra and contravariance in the
-coordinate algebra. The group-valued natural comparison on commutative value algebras
-retains multiplication as well as naturality, using `CategoryTheory.yonedaGrp` restricted
-along relative spectrum.
+case: transport across named {name}`CategoryTheory.Grp`-presentations and the points-presheaf
+isomorphism for {name}`CommHopfAlgCat`, together with covariance in the value algebra and
+contravariance in the coordinate algebra. The group-valued natural comparison on commutative value
+algebras retains multiplication as well as naturality, using {name}`CategoryTheory.yonedaGrp`
+restricted along relative spectrum.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv`: maps from an arbitrary relative scheme to
-  an affine bialgebra spectrum are convolution points valued in its relative global sections.
-* `TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv_apply`: the forward comparison applies
+* {forward}`TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv`: maps from an arbitrary relative scheme
+  to an affine bialgebra spectrum are convolution points valued in its relative global sections.
+* {forward}`TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv_apply`: the forward comparison applies
   relative global sections and then the adjunction counit.
-* `TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv_symm_apply`: the inverse comparison is the
-  adjunction unit followed by the spectrum map of the convolution point.
-* `TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv_precomp`: the comparison is natural in the
-  test scheme.
-* `TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv_mapDomain`: the comparison is
+* {forward}`TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv_symm_apply`: the inverse comparison is
+  the adjunction unit followed by the spectrum map of the convolution point.
+* {forward}`TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv_precomp`: the comparison is natural in
+  the test scheme.
+* {forward}`TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv_mapDomain`: the comparison is
   contravariantly natural in the coordinate bialgebra.
-* `TauCeti.CommHopfAlgCat.mapMulEquivOfPresentation`: Mathlib's spectrum-points equivalence with
-  its target transported across a named presentation.
-* `TauCeti.CommHopfAlgCat.mapMulEquiv_eq_algSpec_map`: the spectrum-points equivalence
+* {forward}`TauCeti.CommHopfAlgCat.mapMulEquivOfPresentation`: Mathlib's spectrum-points equivalence
+  with its target transported across a named presentation.
+* {forward}`TauCeti.CommHopfAlgCat.mapMulEquiv_eq_algSpec_map`: the spectrum-points equivalence
   expressed as a map of the relative spectrum functor.
-* `TauCeti.CommHopfAlgCat.mapMulEquivOfPresentation_apply_left`: the underlying spectrum map of
-  the transported equivalence.
-* `TauCeti.CommHopfAlgCat.mapMulEquiv_mapValue`: a value-algebra map becomes
+* {forward}`TauCeti.CommHopfAlgCat.mapMulEquivOfPresentation_apply_left`: the underlying spectrum
+  map of the transported equivalence.
+* {forward}`TauCeti.CommHopfAlgCat.mapMulEquiv_mapValue`: a value-algebra map becomes
   precomposition by the corresponding spectrum morphism.
-* `TauCeti.CommHopfAlgCat.mapMulEquiv_extendPoint`: extending a ground-ring point to `A` becomes
-  restriction along `Spec A ⟶ Spec R`.
-* `TauCeti.CommHopfAlgCat.mapMulEquivOfPresentation_mapValue`: the same covariance after
+* {forward}`TauCeti.CommHopfAlgCat.mapMulEquiv_extendPoint`: extending a ground-ring point to $`A`
+  becomes restriction along $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R`.
+* {forward}`TauCeti.CommHopfAlgCat.mapMulEquivOfPresentation_mapValue`: the same covariance after
   transport across a named presentation.
-* `TauCeti.CommHopfAlgCat.mapMulEquivOfPresentation_symm_trans_mapValue`: covariance in the
+* {forward}`TauCeti.CommHopfAlgCat.mapMulEquivOfPresentation_symm_trans_mapValue`: covariance in the
   value algebra of a points equivalence read through a named presentation, from its covariance
   on algebra points.
-* `TauCeti.CommHopfAlgCat.mapMulEquiv_mapDomain`: a coordinate bialgebra morphism
-  becomes postcomposition by the induced relative spectrum morphism `Spec K ⟶ Spec H`.
-* `TauCeti.CommHopfAlgCat.pointMulEquivOfPresentation_mapDomain`: contravariance for arbitrary
-  named point equivalences characterized by their underlying spectrum maps.
-* `CommHopfAlgCat.pointsFunctorIsoAlgebraPointsFunctor`: the group-valued natural comparison
+* {forward}`TauCeti.CommHopfAlgCat.mapMulEquiv_mapDomain`: a coordinate bialgebra morphism becomes
+  postcomposition by the induced relative spectrum morphism
+  $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H`.
+* {forward}`TauCeti.CommHopfAlgCat.pointMulEquivOfPresentation_mapDomain`: contravariance for
+  arbitrary named point equivalences characterized by their underlying spectrum maps.
+* {forward}`CommHopfAlgCat.pointsFunctorIsoAlgebraPointsFunctor`: the group-valued natural
+  comparison between convolution points and relative-spectrum points.
+* {forward}`TauCeti.CommHopfAlgCat.pointsPresheafIsoSchemePointsPresheaf`: the natural comparison
   between convolution points and relative-spectrum points.
-* `TauCeti.CommHopfAlgCat.pointsPresheafIsoSchemePointsPresheaf`: the natural comparison between
-  convolution points and relative-spectrum points.
 -/
 
 public section
@@ -97,9 +104,9 @@ lemma mapMulEquiv_left
   -- step was named.
   rfl
 
-/-- Mathlib's spectrum-points equivalence is contravariantly natural in the coordinate
-bialgebra. Precomposing a `K`-point by `f : H →ₐc[R] K` corresponds on spectra to
-postcomposing by the induced morphism `Spec K ⟶ Spec H`. -/
+/-- Mathlib's spectrum-points equivalence is contravariantly natural in the coordinate bialgebra.
+Precomposing a {lean}`K`-point by {lean}`f : H →ₐc[R] K` corresponds on spectra to postcomposing by
+the induced morphism $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H`. -/
 theorem mapMulEquiv_mapDomain
     {H K : Type u} [CommRing H] [CommRing K] [Bialgebra R H] [Bialgebra R K]
     (A : CommAlgCat.{u} R) (f : H →ₐc[R] K)
@@ -122,8 +129,8 @@ private theorem algSpec_obj_eq_spec
       (Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of R)) :=
   rfl
 
-/-- The relative `Γ-Spec` adjunction as an equivalence between scheme-valued points and
-convolution points, before recording multiplicativity. -/
+/-- The relative $`\Gamma-\operatorname{Spec}` adjunction as an equivalence between scheme-valued
+points and convolution points, before recording multiplicativity. -/
 private noncomputable def schemePointsAlgΓEquiv
     (H : Type u) [CommRing H] [Bialgebra R H]
     (T : Over (Spec (CommRingCat.of R))) :
@@ -138,14 +145,15 @@ private noncomputable def schemePointsAlgΓEquiv
 
 /-- A private elaboration bridge between the adjunction's composite-functor target and the
 definitionally equal relative-spectrum presentation. Keeping this bridge opaque prevents
-category-rewriting tactics from losing the latter presentation at `implicit` transparency. -/
+category-rewriting tactics from losing the latter presentation at
+{name (full := Lean.Meta.TransparencyMode.implicit)}`implicit` transparency. -/
 private noncomputable def algΓUnitToSpec (T : Over (Spec (CommRingCat.of R))) :
     T ⟶ (Spec (CommRingCat.of ((algΓ (CommRingCat.of R)).obj T).unop)).asOver
       (Spec (CommRingCat.of R)) :=
   (algΓAlgSpecAdjunction (CommRingCat.of R)).unit.app T
 
-/-- A convolution point over the global sections of `T`, regarded as a `T`-valued point through
-the relative spectrum presentation. -/
+/-- A convolution point over the global sections of {lean}`T`, regarded as a {lean}`T`-valued point
+through the relative spectrum presentation. -/
 private noncomputable def algΓPointSchemePoint
     (H : Type u) [CommRing H] [Bialgebra R H]
     (T : Over (Spec (CommRingCat.of R)))
@@ -201,11 +209,13 @@ private theorem algΓPointSchemePoint_mul
   unfold algΓPointSchemePoint
   rw [map_mul, MonObj.comp_mul]
 
-/-- Maps from an arbitrary scheme `T` over `Spec R` to the affine monoid scheme represented by
-`H` are the convolution monoid of `H`-points valued in the relative global sections of `T`.
+/-- Maps from an arbitrary scheme {lean}`T` over $`\operatorname{Spec} R` to the affine monoid
+scheme represented by {lean}`H` are the convolution monoid of {lean}`H`-points valued in the
+relative global sections of {lean}`T`.
 
-Unlike `AlgebraicGeometry.Spec.mapMulEquiv`, the test scheme here need not be affine. The
-equivalence is the relative `Γ-Spec` adjunction, with its target given the convolution product.
+Unlike {name}`AlgebraicGeometry.Spec.mapMulEquiv`, the test scheme here need not be affine. The
+equivalence is the relative $`\Gamma-\operatorname{Spec}` adjunction, with its target given the
+convolution product.
 -/
 noncomputable def schemePointsAlgΓMulEquiv
     (H : Type u) [CommRing H] [Bialgebra R H]
@@ -229,9 +239,9 @@ noncomputable def schemePointsAlgΓMulEquiv
             (schemePointsAlgΓEquiv H T g * schemePointsAlgΓEquiv H T h) :=
           algΓPointSchemePoint_eq_symm H T _ }
 
-/-- The forward relative `Γ-Spec` comparison applies relative global sections to the scheme
-point and composes with the adjunction counit, then regards the resulting algebra morphism as a
-convolution point. -/
+/-- The forward relative $`\Gamma-\operatorname{Spec}` comparison applies relative global sections
+to the scheme point and composes with the adjunction counit, then regards the resulting algebra
+morphism as a convolution point. -/
 @[simp]
 theorem schemePointsAlgΓMulEquiv_apply
     (H : Type u) [CommRing H] [Bialgebra R H]
@@ -256,8 +266,8 @@ private theorem schemePointsAlgΓMulEquiv_symm_apply_spec
     (schemePointsAlgΓMulEquiv H T).symm p = algΓPointSchemePoint H T p :=
   (algΓPointSchemePoint_eq_symm H T p).symm
 
-/-- The inverse relative `Γ-Spec` comparison is the adjunction unit followed by the affine
-spectrum point represented by `p`. -/
+/-- The inverse relative $`\Gamma-\operatorname{Spec}` comparison is the adjunction unit followed by
+the affine spectrum point represented by {lean}`p`. -/
 @[simp]
 theorem schemePointsAlgΓMulEquiv_symm_apply
     (H : Type u) [CommRing H] [Bialgebra R H]
@@ -270,8 +280,9 @@ theorem schemePointsAlgΓMulEquiv_symm_apply
         AlgebraicGeometry.Spec.mapMulEquiv p :=
   schemePointsAlgΓMulEquiv_symm_apply_spec H T p
 
-/-- The global-sections comparison is natural in the test scheme. Precomposing a `T`-valued
-point by `φ : S ⟶ T` postcomposes its algebra point with the induced map `Γ(T) ⟶ Γ(S)`. -/
+/-- The global-sections comparison is natural in the test scheme. Precomposing a {lean}`T`-valued
+point by $`\varphi : S \longrightarrow T` postcomposes its algebra point with the induced map
+$`\Gamma(T) \longrightarrow \Gamma(S)`. -/
 theorem schemePointsAlgΓMulEquiv_precomp
     (H : Type u) [CommRing H] [Bialgebra R H]
     {S T : Over (Spec (CommRingCat.of R))} (φ : S ⟶ T)
@@ -284,7 +295,8 @@ theorem schemePointsAlgΓMulEquiv_precomp
   congr 1
 
 /-- The global-sections comparison is contravariantly natural in the coordinate bialgebra.
-Postcomposing a scheme-valued point with `Spec f` is precomposition of its algebra point by `f`.
+Postcomposing a scheme-valued point with $`\operatorname{Spec} f` is precomposition of its algebra
+point by {lean}`f`.
 -/
 theorem schemePointsAlgΓMulEquiv_mapDomain
     {H K : Type u} [CommRing H] [CommRing K] [Bialgebra R H] [Bialgebra R K]
@@ -315,10 +327,10 @@ theorem schemePointsAlgΓMulEquiv_mapDomain
 /-! ### Points on affine test schemes -/
 
 /-- Mathlib's spectrum-points equivalence with its target transported to an equal named scheme
-over `Spec R`.
+over $`\operatorname{Spec} R`.
 
-The equality records the complete presentation as a group object over `Spec R`, so both the
-structural morphism and the pointwise group law are preserved by the transport. -/
+The equality records the complete presentation as a group object over $`\operatorname{Spec} R`, so
+both the structural morphism and the pointwise group law are preserved by the transport. -/
 noncomputable def mapMulEquivOfPresentation
     (H : _root_.CommHopfAlgCat.{u} R) (A : Type u) [CommRing A] [Algebra R A]
     {G : Grp (Over (Spec (CommRingCat.of R)))}
@@ -343,8 +355,8 @@ private theorem mapMulEquivOfPresentation_apply_left_comp
 
 /-- The underlying scheme map of the spectrum point transported across a named presentation.
 
-The second equality names the presentation of the wrapped group's underlying scheme as `Spec H`;
-it determines the `eqToHom` appearing in the formula. -/
+The second equality names the presentation of the wrapped group's underlying scheme as
+$`\operatorname{Spec} H`; it determines the {name}`eqToHom` appearing in the formula. -/
 theorem mapMulEquivOfPresentation_apply_left
     (H : _root_.CommHopfAlgCat.{u} R) (A : Type u) [CommRing A] [Algebra R A]
     {G : Grp (Over (Spec (CommRingCat.of R)))}
@@ -359,9 +371,9 @@ theorem mapMulEquivOfPresentation_apply_left
   rw [← AlgHom.toRingHom_eq_coe]
   rfl
 
-/-- Mathlib's spectrum-points equivalence is natural in the value algebra. Postcomposing
-an `A`-valued algebra point by `φ : A ⟶ B` corresponds on spectra to precomposing by
-`Spec B ⟶ Spec A`. -/
+/-- Mathlib's spectrum-points equivalence is natural in the value algebra. Postcomposing an
+{lean}`A`-valued algebra point by $`\varphi : A \longrightarrow B` corresponds on spectra to
+precomposing by $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A`. -/
 theorem mapMulEquiv_mapValue
     (H : _root_.CommHopfAlgCat.{u} R) {A B : CommAlgCat.{u} R}
     (φ : A ⟶ B) (p : HopfAlgebra.points (R := R) (H := H) A) :
@@ -376,8 +388,9 @@ theorem mapMulEquiv_mapValue
   erw [← Spec.map_comp]
   rfl
 
-/-- The spectrum point of a ground-ring point `g` extended to `A` is the restriction of the
-spectrum point of `g` along `Spec A ⟶ Spec R`. -/
+/-- The spectrum point of a ground-ring point {lean}`g` extended to {lean}`A` is the restriction of
+the spectrum point of {lean}`g` along
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R`. -/
 theorem mapMulEquiv_extendPoint
     (H : _root_.CommHopfAlgCat.{u} R) (A : CommAlgCat.{u} R)
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) :
@@ -427,10 +440,11 @@ theorem mapMulEquivOfPresentation_mapValue
     exact hmapLeft
   simpa only [q] using hq
 
-/-- Naturality in the value algebra of a points equivalence read through a named presentation.
-If `eA` and `eB` identify the convolution points of `H` over `A` and `B` with `M` and `N` and
-intertwine `AlgHom.mapValue φ` with `m : M → N`, then the composites with the transported
-spectrum-points equivalence intertwine precomposition by `Spec B ⟶ Spec A` with `m`. -/
+/-- Naturality in the value algebra of a points equivalence read through a named presentation. If
+{lean}`eA` and {lean}`eB` identify the convolution points of {lean}`H` over {lean}`A` and {lean}`B`
+with {lean}`M` and {lean}`N` and intertwine {name}`AlgHom.mapValue` applied to {lean}`φ` with
+$`m : M \to N`, then the composites with the transported spectrum-points equivalence intertwine
+precomposition by $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` with {lean}`m`. -/
 theorem mapMulEquivOfPresentation_symm_trans_mapValue
     (H : _root_.CommHopfAlgCat.{u} R)
     {A B : Type u} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
@@ -466,8 +480,8 @@ private lemma transportedHopfSpecMap_left
 
 /-- Contravariant naturality in the coordinate Hopf algebra for named point equivalences.
 
-The two equivalences may be public wrappers around `mapMulEquivOfPresentation`; it is enough to
-characterize their underlying scheme maps. This lets named affine group schemes reuse the
+The two equivalences may be public wrappers around {name}`mapMulEquivOfPresentation`; it is enough
+to characterize their underlying scheme maps. This lets named affine group schemes reuse the
 presentation compatibility without unfolding their definitions. -/
 theorem pointMulEquivOfPresentation_mapDomain
     {H K : _root_.CommHopfAlgCat.{u} R} (A : Type u) [CommRing A] [Algebra R A]
@@ -558,7 +572,7 @@ open AlgebraicGeometry
 
 variable {R : Type u} [CommRing R]
 
-/-- Scheme-valued affine-group points, restricted along relative `Spec` and regarded as a
+/-- Scheme-valued affine-group points, restricted along relative {name}`Spec` and regarded as a
 type-valued presheaf on opposite commutative algebras. -/
 noncomputable abbrev schemePointsPresheaf (H : _root_.CommHopfAlgCat.{u} R) :
     ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ ⥤ Type u :=
@@ -566,8 +580,8 @@ noncomputable abbrev schemePointsPresheaf (H : _root_.CommHopfAlgCat.{u} R) :
     yoneda.obj
       ((AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj (Opposite.op H)).X
 
-/-- The scheme-points presheaf at `A` is the set of morphisms over `Spec R` from `Spec A` to
-`Spec H`. -/
+/-- The scheme-points presheaf at {lean}`A` is the set of morphisms over $`\operatorname{Spec} R`
+from $`\operatorname{Spec} A` to $`\operatorname{Spec} H`. -/
 theorem schemePointsPresheaf_obj (H : _root_.CommHopfAlgCat.{u} R)
     (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ) :
     (schemePointsPresheaf H).obj A =
@@ -575,8 +589,8 @@ theorem schemePointsPresheaf_obj (H : _root_.CommHopfAlgCat.{u} R)
         ((AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj (Opposite.op H)).X) :=
   rfl
 
-/-- **Convolution points agree naturally with scheme-valued points.** This is Mathlib's
-`Spec.mapMulEquiv`, assembled over all value algebras by forgetting the group-valued
+/-- *Convolution points agree naturally with scheme-valued points.* This is Mathlib's
+{name}`Spec.mapMulEquiv`, assembled over all value algebras by forgetting the group-valued
 comparison. -/
 noncomputable def pointsPresheafIsoSchemePointsPresheaf
     (H : _root_.CommHopfAlgCat.{u} R) :

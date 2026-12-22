@@ -14,14 +14,18 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Components
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.LinearAlgebra.TensorProduct.Finiteness
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectedness and finite Hopf subalgebras
 
-A Hopf subalgebra `A` of a commutative Hopf algebra `H` over a field is the coordinate ring of a
-quotient `Spec H → Spec A` of affine groups. When `A` is finite-dimensional this quotient is a
-finite group scheme. This file relates connectedness of `Spec H` to the absence of nontrivial
-finite quotients, that is, of finite-dimensional Hopf subalgebras other than `⊥`.
+A Hopf subalgebra $`A` of a commutative Hopf algebra $`H` over a field is the coordinate ring of a
+quotient $`\operatorname{Spec} H \to \operatorname{Spec} A` of affine groups. When $`A` is
+finite-dimensional this quotient is a finite group scheme. This file relates connectedness of
+$`\operatorname{Spec} H` to the absence of nontrivial finite quotients, that is, of
+finite-dimensional Hopf subalgebras other than $`\bot`.
 
 * In characteristic zero, a connected affine group has no nontrivial finite quotient. A
   finite-dimensional Hopf algebra in characteristic zero is reduced (Cartier), and a finite,
@@ -35,36 +39,37 @@ finite quotients, that is, of finite-dimensional Hopf subalgebras other than `�
 
 Together they characterize connectedness over any field of characteristic zero, and geometric
 connectedness over such a field by base change to an algebraically closed extension.
-Characteristic zero is needed for the first statement: in characteristic `p` the Frobenius kernel
-`αₚ` is connected and is its own nontrivial finite quotient.
+Characteristic zero is needed for the first statement: in characteristic $`p` the Frobenius kernel
+$`\alpha_p` is connected and is its own nontrivial finite quotient.
 
-On the representation side, a finite quotient of `Spec H` corresponds to a finite tensor
-subcategory of the finite comodules of `H`, so these statements are the Hopf-algebraic content of
-the connectedness criterion for neutral Tannakian categories (Deligne–Milne, Corollary 2.22).
+On the representation side, a finite quotient of $`\operatorname{Spec} H` corresponds to a finite
+tensor subcategory of the finite comodules of $`H`, so these statements are the Hopf-algebraic
+content of the connectedness criterion for neutral Tannakian categories (Deligne–Milne, Corollary
+2.22).
 
 The statements without nontrivial finite quotients reduce to finite type through
-`CommHopfAlgCat.exists_finiteType_injective_range_contains`, and so take the coordinate algebra in
-the universe of the base field.
+{name}`CommHopfAlgCat.exists_finiteType_injective_range_contains`, and so take the coordinate
+algebra in the universe of the base field.
 
 ## Main declarations
 
-* `Subalgebra.IsHopfSubalgebra.eq_bot_of_connectedSpace`: in characteristic zero, a
-  finite-dimensional Hopf subalgebra of a Hopf algebra with connected spectrum is `⊥`.
-* `IsIdempotentElem.exists_isHopfSubalgebra_finiteDimensional_mem`: over every field, every
+* {forward}`Subalgebra.IsHopfSubalgebra.eq_bot_of_connectedSpace`: in characteristic zero, a
+  finite-dimensional Hopf subalgebra of a Hopf algebra with connected spectrum is $`\bot`.
+* {forward}`IsIdempotentElem.exists_isHopfSubalgebra_finiteDimensional_mem`: over every field, every
   idempotent lies in a finite-dimensional Hopf subalgebra.
-* `TauCeti.HopfAlgebra.connectedSpace_primeSpectrum_of_forall_isHopfSubalgebra_eq_bot`: a Hopf
-  algebra whose only finite-dimensional Hopf subalgebra is `⊥` has connected spectrum.
-* `TauCeti.HopfAlgebra.connectedSpace_primeSpectrum_iff_forall_isHopfSubalgebra_eq_bot`: the
-  resulting characterization over a field of characteristic zero.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty_iff_forall_isHopfSubalgebra_eq_bot`: in
-  characteristic zero, geometric connectedness means that the scalar extension to an
-  algebraically closed field has no finite-dimensional Hopf subalgebra other than `⊥`.
+* {forward}`TauCeti.HopfAlgebra.connectedSpace_primeSpectrum_of_forall_isHopfSubalgebra_eq_bot`: a
+  Hopf algebra whose only finite-dimensional Hopf subalgebra is $`\bot` has connected spectrum.
+* {forward}`TauCeti.HopfAlgebra.connectedSpace_primeSpectrum_iff_forall_isHopfSubalgebra_eq_bot`:
+  the resulting characterization over a field of characteristic zero.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty_iff_forall_isHopfSubalgebra_eq_bot`:
+  in characteristic zero, geometric connectedness means that the scalar extension to an
+  algebraically closed field has no finite-dimensional Hopf subalgebra other than $`\bot`.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, Corollary 2.22.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§6.7, 11.4 and 16.3.
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37 and Chapter 3 (Cartier's theorem).
+* P. Deligne and J. S. Milne, _Tannakian categories_, Corollary 2.22.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§6.7, 11.4 and 16.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37 and Chapter 3 (Cartier's theorem).
 -/
 
 public section
@@ -77,9 +82,9 @@ namespace Subalgebra.IsHopfSubalgebra
 
 variable {k : Type u} {H : Type v} [Field k] [CommRing H] [HopfAlgebra k H] {A : Subalgebra k H}
 
-/-- **A connected affine group in characteristic zero has no nontrivial finite quotient.** Over a
+/-- *A connected affine group in characteristic zero has no nontrivial finite quotient.* Over a
 field of characteristic zero, a finite-dimensional Hopf subalgebra of a commutative Hopf algebra
-with connected prime spectrum is `⊥`. -/
+with connected prime spectrum is $`\bot`. -/
 theorem eq_bot_of_connectedSpace [CharZero k] [ConnectedSpace (PrimeSpectrum H)]
     (hA : A.IsHopfSubalgebra) [FiniteDimensional k A] : A = ⊥ := by
   let : HopfAlgebra k A := hA.hopfAlgebra
@@ -104,9 +109,10 @@ namespace TauCeti.HopfAlgebra
 variable {k : Type u} [Field k]
 
 variable (k) in
-/-- Over an algebraically closed field `k`, every idempotent of a commutative Hopf algebra `H` lies
-in a finite-dimensional Hopf subalgebra. For `H` of finite type, this is the algebra of functions
-invariant under the identity component, that is, of functions on the finite component group. -/
+/-- Over an algebraically closed field {lean}`k`, every idempotent of a commutative Hopf algebra
+{lean}`H` lies in a finite-dimensional Hopf subalgebra. For {lean}`H` of finite type, this is the
+algebra of functions invariant under the identity component, that is, of functions on the finite
+component group. -/
 private theorem exists_isHopfSubalgebra_finiteDimensional_mem_of_isAlgClosed [IsAlgClosed k]
     {H : Type u} [CommRing H] [_root_.HopfAlgebra k H] {e : H} (he : IsIdempotentElem e) :
     ∃ A : Subalgebra k H, A.IsHopfSubalgebra ∧ FiniteDimensional k A ∧ e ∈ A := by
@@ -133,7 +139,7 @@ private theorem exists_isHopfSubalgebra_finiteDimensional_mem_of_isAlgClosed [Is
     ((i.hom : L →ₐ[k] H).subalgebraMap_surjective _)
 
 variable (k) in
-/-- **Idempotents factor through finite quotients over every field.** Every idempotent of a
+/-- *Idempotents factor through finite quotients over every field.* Every idempotent of a
 commutative Hopf algebra belongs to a finite-dimensional Hopf subalgebra. -/
 theorem _root_.IsIdempotentElem.exists_isHopfSubalgebra_finiteDimensional_mem
     {H : Type u} [CommRing H] [_root_.HopfAlgebra k H] {e : H} (he : IsIdempotentElem e) :
@@ -152,9 +158,9 @@ theorem _root_.IsIdempotentElem.exists_isHopfSubalgebra_finiteDimensional_mem
     exact D.toSubmodule.finite_comap_mk_one
   exact Module.Finite.equiv (Subalgebra.toSubmoduleEquiv _)
 
-/-- **An affine group without nontrivial finite quotients is connected.** Over any field `k`, a
-commutative Hopf algebra whose only finite-dimensional Hopf subalgebra is `⊥` has connected prime
-spectrum. No finite-type hypothesis is needed. -/
+/-- *An affine group without nontrivial finite quotients is connected.* Over any field {lean}`k`, a
+commutative Hopf algebra whose only finite-dimensional Hopf subalgebra is $`\bot` has connected
+prime spectrum. No finite-type hypothesis is needed. -/
 theorem connectedSpace_primeSpectrum_of_forall_isHopfSubalgebra_eq_bot
     {H : Type u} [CommRing H] [_root_.HopfAlgebra k H]
     (h : ∀ A : Subalgebra k H, A.IsHopfSubalgebra → FiniteDimensional k A → A = ⊥) :
@@ -169,9 +175,9 @@ theorem connectedSpace_primeSpectrum_of_forall_isHopfSubalgebra_eq_bot
   · exact .inl (map_zero _)
   · exact .inr (map_one _)
 
-/-- **Connectedness by finite quotients.** Over a field of characteristic zero, a commutative Hopf
+/-- *Connectedness by finite quotients.* Over a field of characteristic zero, a commutative Hopf
 algebra has connected prime spectrum exactly when its only finite-dimensional Hopf subalgebra is
-`⊥`. -/
+$`\bot`. -/
 theorem connectedSpace_primeSpectrum_iff_forall_isHopfSubalgebra_eq_bot [CharZero k]
     {H : Type u} [CommRing H] [_root_.HopfAlgebra k H] :
     ConnectedSpace (PrimeSpectrum H) ↔
@@ -183,10 +189,10 @@ end TauCeti.HopfAlgebra
 
 namespace TauCeti
 
-/-- **Geometric connectedness by finite quotients.** Over a field `k` of characteristic zero, a
-commutative Hopf algebra `H` is geometrically connected exactly when, after scalar extension to
-an algebraically closed field `K`, the only finite-dimensional Hopf subalgebra of `K ⊗[k] H` is
-`⊥`. -/
+/-- *Geometric connectedness by finite quotients.* Over a field {lean}`k` of characteristic zero, a
+commutative Hopf algebra {lean}`H` is geometrically connected exactly when, after scalar extension
+to an algebraically closed field {lean}`K`, the only finite-dimensional Hopf subalgebra of
+$`K \otimes_{k} H` is $`\bot`. -/
 theorem geometricallyConnectedCommHopfAlgProperty_iff_forall_isHopfSubalgebra_eq_bot
     (k : Type u) [Field k] [CharZero k] (K : Type u) [Field K] [Algebra k K] [IsAlgClosed K]
     (H : CommHopfAlgCat.{u} k) :

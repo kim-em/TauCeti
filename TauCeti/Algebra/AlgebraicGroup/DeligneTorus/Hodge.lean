@@ -10,67 +10,78 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Stabilizer.BaseChange
 public import TauCeti.Geometry.Hodge.Decomposition
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge decomposition of a representation of the Deligne torus
 
-A representation of the Deligne torus `S = Res_{ℂ/ℝ} 𝔾ₘ` on a real vector space `V` is a right
-comodule over the coordinate Hopf algebra `S`. Its complexification `ℂ ⊗[ℝ] V` splits into the
-subspaces
+A representation of the Deligne torus $`S = \operatorname{Res}_{\mathbb{C}/\mathbb{R}} \mathbb{G}_m`
+on a real vector space $`V` is a right comodule over the coordinate Hopf algebra $`S`. Its
+complexification $`\mathbb{C} \otimes_{\mathbb{R}} V` splits into the subspaces
 
-```text
+```
 V^{p,q} = { v | h(z₁, z₂) v = z₁ ^ (-p) * z₂ ^ (-q) • v },
 ```
 
-where `(z₁, z₂)` are the coordinates of a point of `S_ℂ ≅ 𝔾ₘ × 𝔾ₘ`
-(`TauCeti.DeligneTorus.complexSplitting`). This is the homology sign convention: a real point
-`z ∈ S(ℝ) = ℂˣ` has coordinates `(z, conj z)` and acts on `V^{p,q}` by `z ^ (-p) * conj z ^ (-q)`,
-and the weight `w(r)` acts on `V^{p,q}` by `r ^ (p + q)`.
+where $`(z_1, z_2)` are the coordinates of a point of
+$`S_{\mathbb{C}} \cong \mathbb{G}_m \times \mathbb{G}_m`
+({name}`TauCeti.DeligneTorus.complexSplitting`). This is the homology sign convention: a real point
+$`z \in S(\mathbb{R}) = \mathbb{C}^x` has coordinates $`(z, \operatorname{conj}(z))` and acts on
+$`V^{p,q}` by $`z^{-p} \cdot \operatorname{conj}(z)^{-q}`, and the weight $`w(r)` acts on $`V^{p,q}`
+by $`r^{p + q}`.
 
-The subspace `V^{p,q}` is defined as a weight space of the comodule `ℂ ⊗[ℝ] V` over
-`ℂ ⊗[ℝ] S ≅ ℂ[ℤ²]` (`TauCeti.DeligneTorus.splittingBialgEquiv`). The general weight
-decomposition of comodules over a group algebra then makes `ℂ ⊗[ℝ] V` the direct sum of the
-`V^{p,q}`. Complex conjugation of `ℂ ⊗[ℝ] V` exchanges `V^{p,q}` and `V^{q,p}`, because on
-coordinate rings it is the automorphism `TauCeti.DeligneTorus.conjSwap` of `ℂ[ℤ²]`, which fixes the
-splitting. Consequently, when `V` is finite-dimensional and every nonzero `V^{p,q}` has `p + q = n`,
-the family `p ↦ V^{p, n - p}` is a Hodge decomposition of weight `n`. Then
-`TauCeti.Hodge.HodgeStructureOn.ofDecomposition` turns `V` into a real Hodge structure of
-weight `n`.
+The subspace $`V^{p,q}` is defined as a weight space of the comodule
+$`\mathbb{C} \otimes_{\mathbb{R}} V` over
+$`\mathbb{C} \otimes_{\mathbb{R}} S \cong \mathbb{C}[\mathbb{Z}^2]`
+({name}`TauCeti.DeligneTorus.splittingBialgEquiv`). The general weight decomposition of comodules
+over a group algebra then makes $`\mathbb{C} \otimes_{\mathbb{R}} V` the direct sum of the
+$`V^{p,q}`. Complex conjugation of $`\mathbb{C} \otimes_{\mathbb{R}} V` exchanges $`V^{p,q}` and
+$`V^{q,p}`, because on coordinate rings it is the automorphism {name}`TauCeti.DeligneTorus.conjSwap`
+of $`\mathbb{C}[\mathbb{Z}^2]`, which fixes the splitting. Consequently, when $`V` is
+finite-dimensional and every nonzero $`V^{p,q}` has $`p + q = n`, the family
+$`p \mapsto V^{p, n - p}` is a Hodge decomposition of weight $`n`. Then
+{name}`TauCeti.Hodge.HodgeStructureOn.ofDecomposition` turns $`V` into a real Hodge structure of
+weight $`n`.
 
 ## Main definitions
 
-* `TauCeti.DeligneTorus.hodgeComponent V p q`: the subspace `V^{p,q}` of `ℂ ⊗[ℝ] V`.
+* {forward}`TauCeti.DeligneTorus.hodgeComponent` applied to $`V`, $`p` and $`q`: the subspace
+  $`V^{p,q}` of $`\mathbb{C} \otimes_{\mathbb{R}} V`.
 
 ## Main results
 
-* `TauCeti.DeligneTorus.endOfPoint_rTensor_of_mem_hodgeComponent`: a point `g` of `S` with
-  values in a complex algebra acts on `V^{p,q}` by the character `(-p, -q)` of `g`. For complex
-  points this is `TauCeti.DeligneTorus.endOfPoint_of_mem_hodgeComponent`, for real points
-  `TauCeti.DeligneTorus.endOfPoint_real_of_mem_hodgeComponent`, and for the weight
-  `TauCeti.DeligneTorus.endOfPoint_weight_of_mem_hodgeComponent`.
-* `TauCeti.DeligneTorus.mem_hodgeComponent_iff`: `V^{p,q}` is cut out by the action of the
-  universal point of `𝔾ₘ × 𝔾ₘ`.
-* `TauCeti.DeligneTorus.isInternal_hodgeComponent`: `ℂ ⊗[ℝ] V` is the internal direct sum of the
-  `V^{p,q}`.
-* `TauCeti.DeligneTorus.finite_setOf_hodgeComponent_ne_bot`: a finite-dimensional
-  representation has finitely many nonzero `V^{p,q}`.
-* `TauCeti.DeligneTorus.conj_mem_hodgeComponent`, `TauCeti.DeligneTorus.map_conj_hodgeComponent`:
-  complex conjugation carries `V^{p,q}` onto `V^{q,p}`.
-* `TauCeti.DeligneTorus.isInternal_hodgeComponent_of_pure`: for a representation pure of weight
-  `n`, `ℂ ⊗[ℝ] V` is the internal direct sum of the `V^{p, n - p}`.
-* `TauCeti.DeligneTorus.isHodgeDecomposition_hodgeComponent`: for a finite-dimensional
-  representation pure of weight `n`, the family `p ↦ V^{p, n - p}` is a Hodge decomposition of
-  weight `n`.
-* `Submodule.stabilizerHopfIdeal_eq_bot_iff_eq_iSup_inf_hodgeComponent`: a real subspace
-  `N` is a subrepresentation exactly when `ℂ ⊗[ℝ] N` is the sum of its intersections with the
-  `V^{p,q}`.
+* {forward}`TauCeti.DeligneTorus.endOfPoint_rTensor_of_mem_hodgeComponent`: a point $`g` of $`S`
+  with values in a complex algebra acts on $`V^{p,q}` by the character $`(-p, -q)` of $`g`. For
+  complex points this is {forward}`TauCeti.DeligneTorus.endOfPoint_of_mem_hodgeComponent`, for real
+  points {forward}`TauCeti.DeligneTorus.endOfPoint_real_of_mem_hodgeComponent`, and for the weight
+  {forward}`TauCeti.DeligneTorus.endOfPoint_weight_of_mem_hodgeComponent`.
+* {forward}`TauCeti.DeligneTorus.mem_hodgeComponent_iff`: $`V^{p,q}` is cut out by the action of the
+  universal point of $`\mathbb{G}_m \times \mathbb{G}_m`.
+* {forward}`TauCeti.DeligneTorus.isInternal_hodgeComponent`: $`\mathbb{C} \otimes_{\mathbb{R}} V` is
+  the internal direct sum of the $`V^{p,q}`.
+* {forward}`TauCeti.DeligneTorus.finite_setOf_hodgeComponent_ne_bot`: a finite-dimensional
+  representation has finitely many nonzero $`V^{p,q}`.
+* {forward}`TauCeti.DeligneTorus.conj_mem_hodgeComponent`,
+  {forward}`TauCeti.DeligneTorus.map_conj_hodgeComponent`: complex conjugation carries $`V^{p,q}`
+  onto $`V^{q,p}`.
+* {forward}`TauCeti.DeligneTorus.isInternal_hodgeComponent_of_pure`: for a representation pure of
+  weight $`n`, $`\mathbb{C} \otimes_{\mathbb{R}} V` is the internal direct sum of the
+  $`V^{p, n - p}`.
+* {forward}`TauCeti.DeligneTorus.isHodgeDecomposition_hodgeComponent`: for a finite-dimensional
+  representation pure of weight $`n`, the family $`p \mapsto V^{p, n - p}` is a Hodge decomposition
+  of weight $`n`.
+* {forward}`Submodule.stabilizerHopfIdeal_eq_bot_iff_eq_iSup_inf_hodgeComponent`: a real subspace
+  $`N` is a subrepresentation exactly when $`\mathbb{C} \otimes_{\mathbb{R}} N` is the sum of its
+  intersections with the $`V^{p,q}`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, *Hodge structures as representations of
-  `S`*, pp. 26–27.
-* P. Deligne, *Travaux de Shimura*, Séminaire Bourbaki, exposé 389 (1971), §1.
-* P. Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), §1.2.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, *Hodge structures as representations of
+  $`S`*, pp. 26–27.
+* P. Deligne, _Travaux de Shimura_, Séminaire Bourbaki, exposé 389 (1971), §1.
+* P. Deligne, _Théorie de Hodge II_, Publ. Math. IHÉS 40 (1971), §1.2.
 -/
 
 public section
@@ -82,18 +93,20 @@ namespace TauCeti.DeligneTorus
 
 variable (V : Type*) [AddCommGroup V] [Module ℝ V] [Comodule ℝ S V]
 
-/-- **The Hodge component `V^{p,q}`** of a real representation `V` of the Deligne torus: the
-subspace of `ℂ ⊗[ℝ] V` on which a point of `S_ℂ ≅ 𝔾ₘ × 𝔾ₘ` with coordinates `(z₁, z₂)` acts by
-`z₁ ^ (-p) * z₂ ^ (-q)` (`endOfPoint_rTensor_of_mem_hodgeComponent`). It is the weight space of
-the character `(-p, -q)` of the complexified comodule. -/
+/-- *The Hodge component $`V^{p,q}`* of a real representation {lean}`V` of the Deligne torus: the
+subspace of $`\mathbb{C} \otimes_{\mathbb{R}} V` on which a point of
+$`S_{\mathbb{C}} \cong \mathbb{G}_m \times \mathbb{G}_m` with coordinates $`(z_1, z_2)` acts by
+$`z_1^{-p} \cdot z_2^{-q}` ({forward}`endOfPoint_rTensor_of_mem_hodgeComponent`). It is the weight
+space of the character $`(-p, -q)` of the complexified comodule. -/
 noncomputable def hodgeComponent (p q : ℤ) : Submodule ℂ (ℂ ⊗[ℝ] V) :=
   letI := Comodule.baseChange (R := ℝ) (H := S) (M := V) ℂ
   DiagonalizableGroup.weightSpace (R := ℂ) (C := ℂ ⊗[ℝ] S) (ℂ ⊗[ℝ] V)
     splittingBialgEquiv.toBialgHom.toCoalgHom
     (Multiplicative.ofAdd (-p, -q))
 
-/-- `V^{p,q}` is the weight space of the character `(-p, -q)` of the comodule `ℂ ⊗[ℝ] V` over
-`ℂ ⊗[ℝ] S ≅ ℂ[ℤ²]`. -/
+/-- $`V^{p,q}` is the weight space of the character $`(-p, -q)` of the comodule
+$`\mathbb{C} \otimes_{\mathbb{R}} V` over
+$`\mathbb{C} \otimes_{\mathbb{R}} S \cong \mathbb{C}[\mathbb{Z}^2]`. -/
 theorem hodgeComponent_def (p q : ℤ) :
     letI := Comodule.baseChange (R := ℝ) (H := S) (M := V) ℂ
     hodgeComponent V p q =
@@ -112,8 +125,10 @@ section Points
 -- real module structure on `R`.
 variable {R : Type*} [CommRing R] [Algebra ℂ R]
 
-/-- The action of the `ℂ`-linear extension of a point `f` of `S` on `1 ⊗ v` in `R ⊗[ℂ] (ℂ ⊗[ℝ] V)`
-is multiplication by `c` exactly when `f` acts by `c` on the image of `v` in `R ⊗[ℝ] V`. -/
+/-- The action of the $`\mathbb{C}`-linear extension of a point {lean}`f` of {name}`S` on
+$`1 \otimes v` in $`R \otimes_{\mathbb{C}} (\mathbb{C} \otimes_{\mathbb{R}} V)` is multiplication by
+{lean}`c` exactly when {lean}`f` acts by {lean}`c` on the image of {lean}`v` in
+$`R \otimes_{\mathbb{R}} V`. -/
 private theorem endOfPoint_liftEquiv_one_tmul_eq_tmul_iff (f : S →ₐ[ℝ] R) (c : R)
     (v : ℂ ⊗[ℝ] V) :
     letI := Comodule.baseChange (R := ℝ) (H := S) (M := V) ℂ
@@ -126,10 +141,10 @@ private theorem endOfPoint_liftEquiv_one_tmul_eq_tmul_iff (f : S →ₐ[ℝ] R) 
     TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul_eq_smul_rTensor,
     TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul_eq_smul_rTensor, one_smul]
 
-/-- **A point of `S` acts on `V^{p,q}` by the character `(-p, -q)`.** For a point `g` of `S`
-with values in a complex algebra `R`, with coordinates `(z₁, z₂)` in `S(R) ≃ Rˣ × Rˣ`, and for
-`v ∈ V^{p,q}`, the action of `g` on the image of `v` in `R ⊗[ℝ] V` is multiplication by
-`z₁ ^ (-p) * z₂ ^ (-q)`. -/
+/-- *A point of {name}`S` acts on $`V^{p,q}` by the character $`(-p, -q)`.* For a point {lean}`g` of
+{name}`S` with values in a complex algebra {lean}`R`, with coordinates $`(z_1, z_2)` in
+$`S(R) \simeq R^x \times R^x`, and for $`v \in V^{p,q}`, the action of {lean}`g` on the image of
+{lean}`v` in $`R \otimes_{\mathbb{R}} V` is multiplication by $`z_1^{-p} \cdot z_2^{-q}`. -/
 theorem endOfPoint_rTensor_of_mem_hodgeComponent (g : WithConv (S →ₐ[ℝ] R)) {p q : ℤ}
     {v : ℂ ⊗[ℝ] V} (hv : v ∈ hodgeComponent V p q) :
     Comodule.endOfPoint V g.ofConv
@@ -153,8 +168,9 @@ theorem endOfPoint_rTensor_of_mem_hodgeComponent (g : WithConv (S →ₐ[ℝ] R)
   rw [hχ, one_mul, hχ'] at h
   exact (endOfPoint_liftEquiv_one_tmul_eq_tmul_iff _ _ v).mp h
 
-/-- **A complex point of `S` acts on `V^{p,q}` by the character `(-p, -q)`**: a point `g` of
-`S(ℂ) ≃ ℂˣ × ℂˣ` with coordinates `(z₁, z₂)` acts on `V^{p,q}` by `z₁ ^ (-p) * z₂ ^ (-q)`. -/
+/-- *A complex point of {name}`S` acts on $`V^{p,q}` by the character $`(-p, -q)`*: a point
+{lean}`g` of $`S(\mathbb{C}) \simeq \mathbb{C}^x \times \mathbb{C}^x` with coordinates $`(z_1, z_2)`
+acts on $`V^{p,q}` by $`z_1^{-p} \cdot z_2^{-q}`. -/
 theorem endOfPoint_of_mem_hodgeComponent (g : WithConv (S →ₐ[ℝ] ℂ)) {p q : ℤ}
     {v : ℂ ⊗[ℝ] V} (hv : v ∈ hodgeComponent V p q) :
     Comodule.endOfPoint V g.ofConv v = (characterGroup ℂ (.ofAdd (-p, -q)) g : ℂ) • v := by
@@ -163,8 +179,9 @@ theorem endOfPoint_of_mem_hodgeComponent (g : WithConv (S →ₐ[ℝ] ℂ)) {p q
     LinearMap.ext fun _ ↦ by simp
   rwa [hid, LinearMap.rTensor_id, LinearMap.id_apply] at h
 
-/-- **A real point `z ∈ S(ℝ) = ℂˣ` acts on `V^{p,q}` by `z ^ (-p) * conj z ^ (-q)`.** This is the
-homology sign convention for the Hodge types of a representation of the Deligne torus. -/
+/-- *A real point $`z \in S(\mathbb{R}) = \mathbb{C}^x` acts on $`V^{p,q}` by
+$`z^{-p} \cdot \operatorname{conj}(z)^{-q}`.* This is the homology sign convention for the Hodge
+types of a representation of the Deligne torus. -/
 theorem endOfPoint_real_of_mem_hodgeComponent (f : WithConv (S →ₐ[ℝ] ℝ)) {p q : ℤ}
     {v : ℂ ⊗[ℝ] V} (hv : v ∈ hodgeComponent V p q) :
     Comodule.endOfPoint V ((Algebra.ofId ℝ ℂ).comp f.ofConv) v =
@@ -172,7 +189,7 @@ theorem endOfPoint_real_of_mem_hodgeComponent (f : WithConv (S →ₐ[ℝ] ℝ))
   have h := endOfPoint_of_mem_hodgeComponent (AlgHom.mapValue (Algebra.ofId ℝ ℂ) f) hv
   rwa [characterGroup_apply, complexSplitting_real, AlgHom.mapValue_apply, ofConv_toConv] at h
 
-/-- **The weight `w(r)` acts on `V^{p,q}` by `r ^ (p + q)`.** -/
+/-- *The weight $`w(r)` acts on $`V^{p,q}` by $`r^{p + q}`.* -/
 theorem endOfPoint_weight_of_mem_hodgeComponent (r : Rˣ) {p q : ℤ} {v : ℂ ⊗[ℝ] V}
     (hv : v ∈ hodgeComponent V p q) :
     Comodule.endOfPoint V (weight R r).ofConv
@@ -182,9 +199,10 @@ theorem endOfPoint_weight_of_mem_hodgeComponent (r : Rˣ) {p q : ℤ} {v : ℂ �
   rw [endOfPoint_rTensor_of_mem_hodgeComponent _ hv, characterGroup_weight, neg_add, neg_neg,
     neg_neg]
 
-/-- **`V^{p,q}` is cut out by the universal point of `𝔾ₘ × 𝔾ₘ`**: `v` lies in `V^{p,q}` exactly
-when the coordinate point `splittingPoint` of `S` with values in `ℂ[ℤ²]` acts on the image of `v`
-in `ℂ[ℤ²] ⊗[ℝ] V` by multiplication by `X^{(-p,-q)}`. -/
+/-- *$`V^{p,q}` is cut out by the universal point of $`\mathbb{G}_m \times \mathbb{G}_m`*: {lean}`v`
+lies in $`V^{p,q}` exactly when the coordinate point {name}`splittingPoint` of {name}`S` with values
+in $`\mathbb{C}[\mathbb{Z}^2]` acts on the image of {lean}`v` in
+$`\mathbb{C}[\mathbb{Z}^2] \otimes_{\mathbb{R}} V` by multiplication by $`X^{(-p,-q)}`. -/
 theorem mem_hodgeComponent_iff {p q : ℤ} {v : ℂ ⊗[ℝ] V} :
     v ∈ hodgeComponent V p q ↔
       Comodule.endOfPoint V splittingPoint.ofConv
@@ -211,8 +229,8 @@ end Points
 
 /-! ### The Hodge decomposition -/
 
-/-- The indexing of the Hodge components by the characters of `𝔾ₘ × 𝔾ₘ`: `V^{p,q}` is the weight
-space of the character `(-p, -q)`. -/
+/-- The indexing of the Hodge components by the characters of $`\mathbb{G}_m \times \mathbb{G}_m`:
+$`V^{p,q}` is the weight space of the character $`(-p, -q)`. -/
 private def hodgeIndexEquiv : ℤ × ℤ ≃ Multiplicative (ℤ × ℤ) :=
   (Equiv.neg (ℤ × ℤ)).trans Multiplicative.ofAdd
 
@@ -224,8 +242,8 @@ private theorem hodgeComponent_eq_comp :
   funext fun pq ↦ hodgeComponent_def V pq.1 pq.2
 
 variable (V) in
-/-- **The Hodge decomposition of a representation of `S`**: `ℂ ⊗[ℝ] V` is the internal direct sum
-of the Hodge components `V^{p,q}`. -/
+/-- *The Hodge decomposition of a representation of {name}`S`*: $`\mathbb{C} \otimes_{\mathbb{R}} V`
+is the internal direct sum of the Hodge components $`V^{p,q}`. -/
 theorem isInternal_hodgeComponent :
     DirectSum.IsInternal fun pq : ℤ × ℤ ↦ hodgeComponent V pq.1 pq.2 := by
   let _ := Comodule.baseChange (R := ℝ) (H := S) (M := V) ℂ
@@ -239,8 +257,8 @@ theorem isInternal_hodgeComponent :
     ((hodgeIndexEquiv.surjective.iSup_comp _).trans h.submodule_iSup_eq_top)
 
 variable (V) in
-/-- **A finite-dimensional representation of `S` has only finitely many nonzero Hodge
-components.** -/
+/-- *A finite-dimensional representation of {name}`S` has only finitely many nonzero Hodge
+components.* -/
 theorem finite_setOf_hodgeComponent_ne_bot [Module.Finite ℝ V] :
     {pq : ℤ × ℤ | hodgeComponent V pq.1 pq.2 ≠ ⊥}.Finite := by
   let _ := Comodule.baseChange (R := ℝ) (H := S) (M := V) ℂ
@@ -252,7 +270,7 @@ theorem finite_setOf_hodgeComponent_ne_bot [Module.Finite ℝ V] :
 
 /-! ### Complex conjugation -/
 
-/-- **Complex conjugation maps `V^{p,q}` into `V^{q,p}`.** -/
+/-- *Complex conjugation maps $`V^{p,q}` into $`V^{q,p}`.* -/
 theorem conj_mem_hodgeComponent {p q : ℤ} {v : ℂ ⊗[ℝ] V} (hv : v ∈ hodgeComponent V p q) :
     (Hodge.complexificationConjugation V).toEquiv v ∈ hodgeComponent V q p := by
   let τ : MonoidAlgebra ℂ (Multiplicative (ℤ × ℤ)) →ₐ[ℝ] MonoidAlgebra ℂ (Multiplicative (ℤ × ℤ)) :=
@@ -276,7 +294,7 @@ theorem conj_mem_hodgeComponent {p q : ℤ} {v : ℂ ⊗[ℝ] V} (hv : v ∈ hod
   rw [hι, hτ, hv, AlgHom.rTensor_toLinearMap_apply_smul]
   simp [τ, ι]
 
-/-- **Complex conjugation carries `V^{p,q}` onto `V^{q,p}`.** -/
+/-- *Complex conjugation carries $`V^{p,q}` onto $`V^{q,p}`.* -/
 @[simp]
 theorem map_conj_hodgeComponent (p q : ℤ) :
     (hodgeComponent V p q).map (Hodge.complexificationConjugation V).toEquiv.toLinearMap =
@@ -288,9 +306,9 @@ theorem map_conj_hodgeComponent (p q : ℤ) :
 
 /-! ### Representations pure of one weight -/
 
-/-- **The Hodge components of a pure representation form a direct sum.** If every nonzero Hodge
-component `V^{p,q}` has `p + q = n`, then `ℂ ⊗[ℝ] V` is the internal direct sum of the components
-`p ↦ V^{p, n - p}`. No finiteness of `V` is needed. -/
+/-- *The Hodge components of a pure representation form a direct sum.* If every nonzero Hodge
+component $`V^{p,q}` has $`p + q = n`, then $`\mathbb{C} \otimes_{\mathbb{R}} V` is the internal
+direct sum of the components $`p \mapsto V^{p, n - p}`. No finiteness of {lean}`V` is needed. -/
 theorem isInternal_hodgeComponent_of_pure {n : ℤ}
     (hV : ∀ p q, p + q ≠ n → hodgeComponent V p q = ⊥) :
     DirectSum.IsInternal fun p ↦ hodgeComponent V p (n - p) := by
@@ -303,10 +321,11 @@ theorem isInternal_hodgeComponent_of_pure {n : ℤ}
   · rw [hV _ _ hpq]
     exact bot_le
 
-/-- **A pure representation of `S` is a real Hodge structure.** If `V` is finite-dimensional and
-every nonzero Hodge component `V^{p,q}` has `p + q = n`, then the components `p ↦ V^{p, n - p}`
-form a Hodge decomposition of weight `n` of `ℂ ⊗[ℝ] V`. The corresponding pure Hodge structure is
-`TauCeti.Hodge.HodgeStructureOn.ofDecomposition`. -/
+/-- *A pure representation of {name}`S` is a real Hodge structure.* If {lean}`V` is
+finite-dimensional and every nonzero Hodge component $`V^{p,q}` has $`p + q = n`, then the
+components $`p \mapsto V^{p, n - p}` form a Hodge decomposition of weight {lean}`n` of
+$`\mathbb{C} \otimes_{\mathbb{R}} V`. The corresponding pure Hodge structure is
+{name}`TauCeti.Hodge.HodgeStructureOn.ofDecomposition`. -/
 theorem isHodgeDecomposition_hodgeComponent [Module.Finite ℝ V] {n : ℤ}
     (hV : ∀ p q, p + q ≠ n → hodgeComponent V p q = ⊥) :
     Hodge.IsHodgeDecomposition (Hodge.complexificationConjugation V) n
@@ -319,10 +338,11 @@ theorem isHodgeDecomposition_hodgeComponent [Module.Finite ℝ V] {n : ℤ}
 
 /-! ### Subrepresentations -/
 
-/-- **The subrepresentations of `S` are the subspaces compatible with the Hodge decomposition.**
-A real subspace `N` of a representation `V` of the Deligne torus is a subrepresentation, its
-stabilizer being all of `S`, exactly when its complexification is the sum of its intersections
-with the Hodge components: `ℂ ⊗[ℝ] N = ⊕ (ℂ ⊗[ℝ] N ∩ V^{p,q})`. -/
+/-- *The subrepresentations of {name}`S` are the subspaces compatible with the Hodge decomposition.*
+A real subspace {lean}`N` of a representation {lean}`V` of the Deligne torus is a subrepresentation,
+its stabilizer being all of {name}`S`, exactly when its complexification is the sum of its
+intersections with the Hodge components:
+$`\mathbb{C} \otimes_{\mathbb{R}} N = \oplus (\mathbb{C} \otimes_{\mathbb{R}} N \cap V^{p,q})`. -/
 theorem _root_.Submodule.stabilizerHopfIdeal_eq_bot_iff_eq_iSup_inf_hodgeComponent
     (N : Submodule ℝ V) :
     N.stabilizerHopfIdeal S = ⊥ ↔

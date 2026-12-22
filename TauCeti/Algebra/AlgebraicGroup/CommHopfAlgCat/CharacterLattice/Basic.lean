@@ -11,53 +11,58 @@ public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 public import TauCeti.Algebra.Bialgebra.GroupLike.BaseChange
 public import TauCeti.Algebra.Bialgebra.GroupLike.ScalarAut
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.AlgEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric character groups and their Galois action
 
-For a commutative Hopf algebra `H` over a field `k`, its geometric characters are the group-like
+For a commutative Hopf algebra $`H` over a field $`k`, its geometric characters are the group-like
 elements of its coordinate algebra after extension to an algebraic closure:
 
-```text
+```
 X*(H) = GroupLike k̄ (k̄ ⊗[k] H).
 ```
 
-The generic scalar action from `TauCeti.Algebra.Bialgebra.GroupLike.ScalarAut` specializes to the
-absolute Galois group and acts by `σ • (a ⊗ h) = σ(a) ⊗ h`. Its actions on the scalar
-extension, the group-like elements, and their additive form are available through the instances
-`ScalarAut.instMulSemiringAction`, `ScalarAut.instGroupLikeDistribMulAction`, and
-`Additive.distribMulAction`; this module supplies the instance bridges needed for
-the opaque `Field.absoluteGaloisGroup` definition.
-It also describes the actions of absolute Galois automorphisms, viewed as `k`-algebra
-automorphisms of `AlgebraicClosure k` through `Field.absoluteGaloisGroup.toAlgEquiv`, on scalars
-and pure tensors.
+The generic scalar action from {module}`TauCeti.Algebra.Bialgebra.GroupLike.ScalarAut` specializes
+to the absolute Galois group and acts by $`\sigma \cdot (a \otimes h) = \sigma(a) \otimes h`. Its
+actions on the scalar extension, the group-like elements, and their additive form are available
+through the instances
+{name (full := TauCeti.ScalarAut.instMulSemiringAction)}`ScalarAut.instMulSemiringAction`,
+{name (full := TauCeti.ScalarAut.instGroupLikeDistribMulAction)}`ScalarAut.instGroupLikeDistribMulAction`,
+and {name}`Additive.distribMulAction`; this module supplies the instance bridges needed for the
+opaque {name}`Field.absoluteGaloisGroup` definition. It also describes the actions of absolute
+Galois automorphisms, viewed as $`k`-algebra automorphisms of $`\operatorname{AlgebraicClosure}(k)`
+through {name}`Field.absoluteGaloisGroup.toAlgEquiv`, on scalars and pure tensors.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.geometricCharacterGroup`: the geometric character group.
-* `TauCeti.CommHopfAlgCat.additiveCharacterGroup`: its additive form.
-* `TauCeti.CommHopfAlgCat.instMulSemiringActionAlgebraicClosure`: an instance bridge for the
-  absolute-Galois action on the algebraic closure.
-* `TauCeti.CommHopfAlgCat.instGaloisScalarMulSemiringAction`: an instance bridge for the
+* {forward}`TauCeti.CommHopfAlgCat.geometricCharacterGroup`: the geometric character group.
+* {forward}`TauCeti.CommHopfAlgCat.additiveCharacterGroup`: its additive form.
+* {forward}`TauCeti.CommHopfAlgCat.instMulSemiringActionAlgebraicClosure`: an instance bridge for
+  the absolute-Galois action on the algebraic closure.
+* {forward}`TauCeti.CommHopfAlgCat.instGaloisScalarMulSemiringAction`: an instance bridge for the
   absolute-Galois action on the scalar extension.
-* `TauCeti.CommHopfAlgCat.instGeometricCharacterGroupGaloisAction`: an instance bridge for the
-  induced action on geometric characters.
-* `TauCeti.CommHopfAlgCat.instAdditiveCharacterGroupGaloisAction`: an instance bridge for the
-  transported additive action.
-* `TauCeti.CommHopfAlgCat.smul_groupLikeBaseChange`: characters defined over `k` are fixed by the
-  absolute Galois group.
-* `Field.absoluteGaloisGroup.smul_def`: the action on the algebraic closure is evaluation.
-* `Field.absoluteGaloisGroup.smul_tmul`: the action on a pure tensor acts on its scalar factor.
-* `AlgEquiv.absoluteGaloisGroup_toAlgEquiv_symm_smul_groupLike`: the action on group-like
+* {forward}`TauCeti.CommHopfAlgCat.instGeometricCharacterGroupGaloisAction`: an instance bridge for
+  the induced action on geometric characters.
+* {forward}`TauCeti.CommHopfAlgCat.instAdditiveCharacterGroupGaloisAction`: an instance bridge for
+  the transported additive action.
+* {forward}`TauCeti.CommHopfAlgCat.smul_groupLikeBaseChange`: characters defined over $`k` are fixed
+  by the absolute Galois group.
+* {forward}`Field.absoluteGaloisGroup.smul_def`: the action on the algebraic closure is evaluation.
+* {forward}`Field.absoluteGaloisGroup.smul_tmul`: the action on a pure tensor acts on its scalar
+  factor.
+* {forward}`AlgEquiv.absoluteGaloisGroup_toAlgEquiv_symm_smul_groupLike`: the action on group-like
   elements of an algebra automorphism viewed as an absolute Galois automorphism.
-* `TauCeti.CommHopfAlgCat.forall_absoluteGaloisGroup_smul_eq_iff`: a geometric character is fixed
-  by the absolute Galois group exactly when it is fixed by every `k`-automorphism of the algebraic
-  closure.
+* {forward}`TauCeti.CommHopfAlgCat.forall_absoluteGaloisGroup_smul_eq_iff`: a geometric character is
+  fixed by the absolute Galois group exactly when it is fixed by every $`k`-automorphism of the
+  algebraic closure.
 
 ## References
 
 For the torus character-module viewpoint motivating this construction, see J. S. Milne,
-*Algebraic Groups* (2017), §§12.14--12.17. The scalar-action lemmas themselves are generic
+_Algebraic Groups_ (2017), §§12.14--12.17. The scalar-action lemmas themselves are generic
 bialgebra facts.
 -/
 
@@ -77,11 +82,12 @@ variable (H : _root_.CommHopfAlgCat.{u} k)
 
 /-- The geometric character group of a commutative Hopf algebra: the group-like elements of
 its coordinate algebra after extension to an algebraic closure. For a represented affine group,
-these are exactly its morphisms over `k̄` to the multiplicative group. -/
+these are exactly its morphisms over $`\bar{k}` to the multiplicative group. -/
 abbrev geometricCharacterGroup :=
   GroupLike (AlgebraicClosure k) (AlgebraicClosure k ⊗[k] H)
 
-/-- Bridge the tautological action across the opaque `Field.absoluteGaloisGroup` definition. -/
+/-- Bridge the tautological action across the opaque {name}`Field.absoluteGaloisGroup` definition.
+-/
 noncomputable abbrev instMulSemiringActionAlgebraicClosure :
     MulSemiringAction (Field.absoluteGaloisGroup k) (AlgebraicClosure k) := by
   unfold Field.absoluteGaloisGroup
@@ -89,7 +95,8 @@ noncomputable abbrev instMulSemiringActionAlgebraicClosure :
 
 attribute [instance] instMulSemiringActionAlgebraicClosure
 
-/-- Bridge the generic scalar action across the opaque `Field.absoluteGaloisGroup` definition. -/
+/-- Bridge the generic scalar action across the opaque {name}`Field.absoluteGaloisGroup` definition.
+-/
 noncomputable abbrev instGaloisScalarMulSemiringAction {A : Type v} [Semiring A] [Algebra k A] :
     MulSemiringAction (Field.absoluteGaloisGroup k) (AlgebraicClosure k ⊗[k] A) := by
   unfold Field.absoluteGaloisGroup
@@ -201,7 +208,7 @@ namespace TauCeti.CommHopfAlgCat
 variable {k : Type u} [Field k]
 
 /-- Being fixed by the absolute Galois group is being fixed by every automorphism of the
-algebraic closure, `Field.absoluteGaloisGroup k` being these automorphisms. -/
+algebraic closure, {lean}`Field.absoluteGaloisGroup k` being these automorphisms. -/
 theorem forall_absoluteGaloisGroup_smul_eq_iff {A : Type*} [Semiring A] [Bialgebra k A]
     (χ : GroupLike (AlgebraicClosure k) (AlgebraicClosure k ⊗[k] A)) :
     (∀ σ : Field.absoluteGaloisGroup k, σ • χ = χ) ↔

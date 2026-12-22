@@ -6,32 +6,35 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Representable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The component group is finite etale
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over an algebraically
-closed field. The existing group-object representation of the fppf quotient by the identity
-component uses the constant group scheme on the finite group of connected components of `Spec H`.
-Here that scheme is named and its affineness, finiteness, and etaleness are recorded explicitly.
-The underlying sheaf of the quotient is also compared with the sheafification of the scheme's
-Yoneda functor of points on affine schemes.
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over an algebraically closed
+field. The existing group-object representation of the fppf quotient by the identity component uses
+the constant group scheme on the finite group of connected components of $`\operatorname{Spec} H`.
+Here that scheme is named and its affineness, finiteness, and etaleness are recorded explicitly. The
+underlying sheaf of the quotient is also compared with the sheafification of the scheme's Yoneda
+functor of points on affine schemes.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentGroupScheme`: the constant group scheme on the
-  connected components of `Spec H`.
-* `TauCeti.FiniteTypeCommHopfAlgCat.isFinite_componentGroupScheme`: the component group scheme
-  is finite.
-* `TauCeti.FiniteTypeCommHopfAlgCat.etale_componentGroupScheme`: the component group scheme is
-  etale.
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentGroupFppfSheafIsoSheafifiedSchemePoints`: the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentGroupScheme`: the constant group scheme on the
+  connected components of $`\operatorname{Spec} H`.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.isFinite_componentGroupScheme`: the component group
+  scheme is finite.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.etale_componentGroupScheme`: the component group scheme
+  is etale.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentGroupFppfSheafIsoSheafifiedSchemePoints`: the
   underlying component quotient sheaf is isomorphic to the sheafified functor of points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37 and Section 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 6.7 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37 and Section 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 6.7 and 14.
 -/
 
 public section

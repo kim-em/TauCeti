@@ -8,14 +8,18 @@ module
 public import Mathlib.Algebra.Category.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.AlgebraicGroup.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutative Hopf algebras and their functor of points
 
 This file packages the group object represented by a commutative coordinate Hopf algebra and the
-contravariant functor that sends it to its group-valued functor of points `A ↦ Hom_R(H, A)`.
+contravariant functor that sends it to its group-valued functor of points
+$`A \mapsto \operatorname{Hom}_R(H, A)`.
 
-The category of commutative Hopf algebras is Mathlib's bundled `CommHopfAlgCat`; this file
+The category of commutative Hopf algebras is Mathlib's bundled {name}`CommHopfAlgCat`; this file
 adds the functor-of-points stack on top of it.
 
 For a commutative Hopf algebra representing an affine group scheme, the functor of points
@@ -24,40 +28,42 @@ by pre-composition.
 
 ## Main declarations
 
-* `CommHopfAlgCat.Hom.mapPointsFunctor`: a coordinate morphism `H ⟶ K` induces a natural
-  transformation from the points functor of `K` to the points functor of `H`.
-* `CommHopfAlgCat.Hom.mapPointsFunctor_comp_app_apply`: pointwise contravariance under composition
-  of coordinate morphisms.
-* `BialgHom.mapDomain_extendPoint`: a morphism of groups commutes with extending ground-ring-valued
-  points.
-* `TauCeti.CommHopfAlgCat.pointsFunctor`: the contravariant functor
-  `(CommHopfAlgCat R)ᵒᵖ ⥤ CommAlgCat R ⥤ GrpCat`.
-* `CommHopfAlgCat.grpObj`: the underlying object of the represented group object.
-* `CommHopfAlgCat.Hom.grpObjMap`: the contravariant morphism of represented group objects
+* {forward}`CommHopfAlgCat.Hom.mapPointsFunctor`: a coordinate morphism $`H \longrightarrow K`
+  induces a natural transformation from the points functor of $`K` to the points functor of $`H`.
+* {forward}`CommHopfAlgCat.Hom.mapPointsFunctor_comp_app_apply`: pointwise contravariance under
+  composition of coordinate morphisms.
+* {forward}`BialgHom.mapDomain_extendPoint`: a morphism of groups commutes with extending
+  ground-ring-valued points.
+* {forward}`TauCeti.CommHopfAlgCat.pointsFunctor`: the contravariant functor
+  $`(\operatorname{CommHopfAlgCat}(R))^{\mathrm{op}} \longrightarrow \operatorname{CommAlgCat}(R) \longrightarrow \operatorname{GrpCat}`.
+* {forward}`CommHopfAlgCat.grpObj`: the underlying object of the represented group object.
+* {forward}`CommHopfAlgCat.Hom.grpObjMap`: the contravariant morphism of represented group objects
   induced by a coordinate Hopf-algebra morphism.
-* `CommHopfAlgCat.Hom.whiskerLeft_grpObjMap_unop_hom`: the coordinate description of left whiskering
-  a represented group-object map.
-* `CommHopfAlgCat.Hom.grpObjMap_injective`: represented group-object maps determine their coordinate
-  Hopf-algebra morphisms.
-* `CommHopfAlgCat.coe_ofIso`: the bialgebra equivalence of an isomorphism has the forward
-  morphism as its underlying bialgebra morphism.
-* `TauCeti.CommHopfAlgCat.hom_id_eq_bialgHom_id`: the underlying bialgebra morphism of the identity
-  in `CommHopfAlgCat` is `BialgHom.id`.
-* `TauCeti.CommHopfAlgCat.injective_hom_of_comp_eq`: in a commutative square `g ≫ j = i ≫ f`
-  with `f` and `i` injective, `g` is injective.
-* `CommHopfAlgCat.Hom.isScalarTower_toAlgebra_comp`: the algebra structures defined by `f`, `g`
-  and `f ≫ g` form a scalar tower.
-* `TauCeti.CommHopfAlgCat.toAlgHom_comp_eq_id_of_comp_eq_id`: a retraction `f ≫ g = 𝟙 H` gives a
-  retraction of the underlying algebra morphisms.
-* `CommHopfAlgCat.autToAlgEquiv`: the group homomorphism `Aut H →* (H ≃ₐ[R] H)`.
+* {forward}`CommHopfAlgCat.Hom.whiskerLeft_grpObjMap_unop_hom`: the coordinate description of left
+  whiskering a represented group-object map.
+* {forward}`CommHopfAlgCat.Hom.grpObjMap_injective`: represented group-object maps determine their
+  coordinate Hopf-algebra morphisms.
+* {forward (full := TauCeti.CommHopfAlgCat.coe_ofIso)}`CommHopfAlgCat.coe_ofIso`: the bialgebra
+  equivalence of an isomorphism has the forward morphism as its underlying bialgebra morphism.
+* {forward}`TauCeti.CommHopfAlgCat.hom_id_eq_bialgHom_id`: the underlying bialgebra morphism of the
+  identity in {name}`CommHopfAlgCat` is {name}`BialgHom.id`.
+* {forward}`TauCeti.CommHopfAlgCat.injective_hom_of_comp_eq`: in a commutative square
+  $`g \gg j = i \gg f` with $`f` and $`i` injective, $`g` is injective.
+* {forward}`CommHopfAlgCat.Hom.isScalarTower_toAlgebra_comp`: the algebra structures defined by
+  $`f`, $`g` and $`f \gg g` form a scalar tower.
+* {forward}`TauCeti.CommHopfAlgCat.toAlgHom_comp_eq_id_of_comp_eq_id`: a retraction $`f \gg g = 𝟙 H`
+  gives a retraction of the underlying algebra morphisms.
+* {forward}`CommHopfAlgCat.autToAlgEquiv`: the group homomorphism from $`\operatorname{Aut}(H)` to
+  the group of $`R`-algebra equivalences from $`H` to $`H`.
 
 ## See also
 
-* `Mathlib.Algebra.Category.CommHopfAlgCat`: the bundled category `CommHopfAlgCat`, its forgetful
-  functor to `CommBialgCat`, and the equivalence `commHopfAlgCatEquivCogrpCommAlgCat`.
-* `Mathlib.RingTheory.Bialgebra.Convolution`: convolution monoid and bialgebra morphism API,
-  in particular `AlgHom.convMul_comp_bialgHom_distrib`.
-* `TauCeti.Algebra.AlgebraicGroup.Hopf.Map`: the `BialgHom.mapDomain` wrapper.
+* {module}`Mathlib.Algebra.Category.CommHopfAlgCat`: the bundled category {name}`CommHopfAlgCat`,
+  its forgetful functor to {name}`CommBialgCat`, and the equivalence
+  {name}`commHopfAlgCatEquivCogrpCommAlgCat`.
+* {module}`Mathlib.RingTheory.Bialgebra.Convolution`: convolution monoid and bialgebra morphism API,
+  in particular {name}`AlgHom.convMul_comp_bialgHom_distrib`.
+* {module}`TauCeti.Algebra.AlgebraicGroup.Hopf.Map`: the {name}`BialgHom.mapDomain` wrapper.
 -/
 
 public section
@@ -74,8 +80,8 @@ open _root_.CommHopfAlgCat _root_.CommHopfAlgCat.Hom
 
 variable {R : Type u} [CommRing R]
 
-/-- The underlying object `op (CommAlgCat.of R H)` of the group object represented by the
-commutative Hopf algebra `H`, carrying the induced `GrpObj` structure. -/
+/-- The underlying object {lean}`op (CommAlgCat.of R H)` of the group object represented by the
+commutative Hopf algebra {lean}`H`, carrying the induced {name}`GrpObj` structure. -/
 noncomputable abbrev _root_.CommHopfAlgCat.grpObj (H : _root_.CommHopfAlgCat.{u} R) :
     (CommAlgCat.{u} R)ᵒᵖ :=
   op (CommAlgCat.of R H)
@@ -87,13 +93,13 @@ noncomputable def _root_.CommHopfAlgCat.Hom.grpObjMap
     grpObj K ⟶ grpObj H :=
   (CommAlgCat.ofHom f.hom).op
 
-/-- Unopping `grpObjMap f` gives the underlying commutative-algebra morphism of `f`. -/
+/-- Unopping {lean}`grpObjMap f` gives the underlying commutative-algebra morphism of {lean}`f`. -/
 @[simp]
 theorem _root_.CommHopfAlgCat.Hom.grpObjMap_unop {H K : _root_.CommHopfAlgCat.{u} R} (f : H ⟶ K) :
     (grpObjMap f).unop = CommAlgCat.ofHom f.hom := (rfl)
 
-/-- The underlying algebra homomorphism obtained by unopping `grpObjMap f` is the underlying
-algebra homomorphism of `f`. -/
+/-- The underlying algebra homomorphism obtained by unopping {lean}`grpObjMap f` is the underlying
+algebra homomorphism of {lean}`f`. -/
 theorem _root_.CommHopfAlgCat.Hom.grpObjMap_unop_hom
     {H K : _root_.CommHopfAlgCat.{u} R} (f : H ⟶ K) :
     (grpObjMap f).unop.hom = f.hom.toAlgHom :=
@@ -136,21 +142,22 @@ theorem coe_ofIso {H K : _root_.CommHopfAlgCat.{u} R} (e : H ≅ K) :
     (_root_.CommHopfAlgCat.ofIso e : H ≃ₐc[R] K).toBialgHom = e.hom.hom :=
   (rfl)
 
-/-- The underlying bialgebra morphism of the identity in `CommHopfAlgCat R` is `BialgHom.id`.
-This complements Mathlib's `CommHopfAlgCat.hom_id`, which states the `AlgHom` equality. -/
+/-- The underlying bialgebra morphism of the identity in {lean}`CommHopfAlgCat R` is
+{name}`BialgHom.id`. This complements Mathlib's {name}`CommHopfAlgCat.hom_id`, which states the
+{name}`AlgHom` equality. -/
 @[simp]
 theorem hom_id_eq_bialgHom_id {H : _root_.CommHopfAlgCat.{v} R} :
     (𝟙 H : H ⟶ H).hom = BialgHom.id R H :=
   rfl
 
-/-- A morphism `q` with a section `p`, that is `p ≫ q = 𝟙`, is surjective. -/
+/-- A morphism {lean}`q` with a section {lean}`p`, that is $`p \gg q = 𝟙`, is surjective. -/
 lemma _root_.CommHopfAlgCat.Hom.surjective_of_comp_eq_id
     {H K : _root_.CommHopfAlgCat.{v} R} {p : K ⟶ H} {q : H ⟶ K} (hq : p ≫ q = 𝟙 K) :
     Function.Surjective q.hom :=
   fun x ↦ ⟨p.hom x, by simpa using congr($(hq).hom x)⟩
 
-/-- In a commutative square `g ≫ j = i ≫ f` of commutative Hopf algebras with `f` and `i`
-injective, the morphism `g` is injective. -/
+/-- In a commutative square $`g \gg j = i \gg f` of commutative Hopf algebras with {lean}`f` and
+{lean}`i` injective, the morphism {lean}`g` is injective. -/
 theorem injective_hom_of_comp_eq {H K P Q : _root_.CommHopfAlgCat.{v} R} {f : H ⟶ K}
     {i : P ⟶ H} {j : Q ⟶ K} {g : P ⟶ Q} (hg : g ≫ j = i ≫ f)
     (hf : Function.Injective f.hom) (hi : Function.Injective i.hom) :
@@ -161,8 +168,9 @@ theorem injective_hom_of_comp_eq {H K P Q : _root_.CommHopfAlgCat.{v} R} {f : H 
   rw [BialgHom.coe_comp] at hcomp
   exact hcomp.of_comp
 
-/-- For morphisms `f : H ⟶ K` and `g : K ⟶ L` of commutative Hopf algebras, the algebra structures
-defined by `f`, `g` and `f ≫ g` form a scalar tower `H → K → L`. -/
+/-- For morphisms $`f : H \longrightarrow K` and $`g : K \longrightarrow L` of commutative Hopf
+algebras, the algebra structures defined by {lean}`f`, {lean}`g` and $`f \gg g` form a scalar tower
+$`H \to K \to L`. -/
 theorem _root_.CommHopfAlgCat.Hom.isScalarTower_toAlgebra_comp
     {H K L : _root_.CommHopfAlgCat.{v} R} (f : H ⟶ K) (g : K ⟶ L) :
     letI := f.hom.toAlgHom.toAlgebra
@@ -174,21 +182,21 @@ theorem _root_.CommHopfAlgCat.Hom.isScalarTower_toAlgebra_comp
   letI := (f ≫ g).hom.toAlgHom.toAlgebra
   .of_algebraMap_eq fun x ↦ by simp [RingHom.algebraMap_toAlgebra]
 
-/-- If `f ≫ g = 𝟙 H` in `CommHopfAlgCat R`, then the underlying algebra morphism of `g` is a
-retraction of that of `f`. -/
+/-- If $`f \gg g = 𝟙 H` in {lean}`CommHopfAlgCat R`, then the underlying algebra morphism of
+{lean}`g` is a retraction of that of {lean}`f`. -/
 theorem toAlgHom_comp_eq_id_of_comp_eq_id {H K : _root_.CommHopfAlgCat.{v} R} {f : H ⟶ K}
     {g : K ⟶ H} (h : f ≫ g = 𝟙 H) : g.hom.toAlgHom.comp f.hom.toAlgHom = AlgHom.id R H :=
   AlgHom.ext fun x ↦ congrArg (fun φ : H ⟶ H ↦ φ.hom x) h
 
-/-- Viewing a Hopf-algebra automorphism `e : Aut H` as an `R`-algebra equivalence `H ≃ₐ[R] H` is a
-group homomorphism. -/
+/-- Viewing a Hopf-algebra automorphism $`e : \operatorname{Aut} H` as an {lean}`R`-algebra
+equivalence {lean}`H ≃ₐ[R] H` is a group homomorphism. -/
 noncomputable def _root_.CommHopfAlgCat.autToAlgEquiv (H : _root_.CommHopfAlgCat.{v} R) :
     Aut H →* (H ≃ₐ[R] H) where
   toFun e := (_root_.CommHopfAlgCat.ofIso e.asIso).toAlgEquiv
   map_one' := by ext x; simp [_root_.CommHopfAlgCat.ofIso_apply]
   map_mul' _ _ := by ext x; simp [_root_.CommHopfAlgCat.ofIso_apply]
 
-/-- `autToAlgEquiv H e` acts on elements by `e.asIso.hom.hom`. -/
+/-- {lean}`autToAlgEquiv H e` acts on elements by {lean}`e.asIso.hom.hom`. -/
 @[simp]
 theorem _root_.CommHopfAlgCat.autToAlgEquiv_apply (H : _root_.CommHopfAlgCat.{v} R) (e : Aut H)
     (x : H) : _root_.CommHopfAlgCat.autToAlgEquiv H e x = e.asIso.hom.hom x := by
@@ -207,8 +215,9 @@ noncomputable instance _root_.CommHopfAlgCat.Hom.grpObjMap_isMonHom
 /-- A morphism of coordinate commutative Hopf algebras induces a natural transformation
 between their group-valued points functors, contravariantly in the coordinate algebra.
 
-At a commutative `R`-algebra `A`, this sends an `A`-valued point `f : K →ₐ[R] A` to
-`f ∘ φ : H →ₐ[R] A`. -/
+At a commutative {lean}`R`-algebra $`A`, this sends an $`A`-valued point, an
+{lean}`R`-algebra morphism $`f \colon K \to A`, to the {lean}`R`-algebra morphism
+$`f \circ \varphi \colon H \to A`. -/
 @[expose] noncomputable def _root_.CommHopfAlgCat.Hom.mapPointsFunctor
     {H K : CommHopfAlgCat.{v} R} (φ : H ⟶ K) :
     HopfAlgebra.pointsFunctor (R := R) (H := K) ⟶
@@ -219,7 +228,7 @@ At a commutative `R`-algebra `A`, this sends an `A`-valued point `f : K →ₐ[R
     simp only [HopfAlgebra.pointsFunctor_map, HopfAlgebra.mapPoints]
     exact GrpCat.hom_ext (BialgHom.mapValue_mapDomain φ.hom ψ.hom)
 
-/-- On points, `mapPointsFunctor φ` is pre-composition with `φ`. -/
+/-- On points, {lean}`mapPointsFunctor φ` is pre-composition with {lean}`φ`. -/
 @[simp]
 lemma _root_.CommHopfAlgCat.Hom.mapPointsFunctor_app_apply {H K : CommHopfAlgCat.{v} R} (φ : H ⟶ K)
     (A : CommAlgCat.{w} R) (f : HopfAlgebra.points (R := R) (H := K) A) :
@@ -227,7 +236,7 @@ lemma _root_.CommHopfAlgCat.Hom.mapPointsFunctor_app_apply {H K : CommHopfAlgCat
       toConv (f.ofConv.comp (φ.hom : H →ₐ[R] K)) := by
   exact BialgHom.mapDomain_apply (A := A) φ.hom f
 
-/-- Pointwise form of `mapPointsFunctor_app_apply`. -/
+/-- Pointwise form of {name}`mapPointsFunctor_app_apply`. -/
 lemma _root_.CommHopfAlgCat.Hom.mapPointsFunctor_app_apply_apply
     {H K : CommHopfAlgCat.{v} R} (φ : H ⟶ K)
     (A : CommAlgCat.{w} R) (f : HopfAlgebra.points (R := R) (H := K) A) (h : H) :
@@ -243,8 +252,9 @@ lemma _root_.CommHopfAlgCat.Hom.mapPointsFunctor_naturality_apply
       (mapPointsFunctor φ).app B (HopfAlgebra.mapPoints (H := K) χ f) := by
   exact DFunLike.congr_fun (BialgHom.mapValue_mapDomain φ.hom χ.hom).symm f
 
-/-- A morphism `φ : G ⟶ G'` of affine groups with coordinate map `φ` commutes with extending
-ground-ring-valued points: `φ(g_A) = φ(g)_A` for an `R`-point `g` of `G`. -/
+/-- A morphism $`\varphi : G \longrightarrow G'` of affine groups with coordinate map {lean}`φ`
+commutes with extending ground-ring-valued points: $`\varphi(g_A) = \varphi(g)_A` for an
+{lean}`R`-point {lean}`g` of $`G`. -/
 -- Not `@[simp]`: `simp` never matches its left-hand side (the carrier `points A` is reduced first);
 -- use it by name.
 theorem _root_.BialgHom.mapDomain_extendPoint {H H' : Type*} [Semiring H]
@@ -264,7 +274,7 @@ lemma _root_.CommHopfAlgCat.Hom.mapPointsFunctor_app_injective_of_surjective
     Function.Injective ((mapPointsFunctor φ).app A) :=
   BialgHom.mapDomain_injective_of_surjective (A := A) φ.hom hφ
 
-/-- `mapPointsFunctor` sends the identity coordinate morphism to the identity natural
+/-- {name}`mapPointsFunctor` sends the identity coordinate morphism to the identity natural
 transformation. -/
 @[simp]
 lemma _root_.CommHopfAlgCat.Hom.mapPointsFunctor_id (H : CommHopfAlgCat.{v} R) :
@@ -279,7 +289,7 @@ lemma _root_.CommHopfAlgCat.Hom.mapPointsFunctor_id (H : CommHopfAlgCat.{v} R) :
   rw [BialgHom.mapDomain_id]
   rfl
 
-/-- `mapPointsFunctor` sends coordinate-algebra composition to reverse composition of natural
+/-- {name}`mapPointsFunctor` sends coordinate-algebra composition to reverse composition of natural
 transformations. -/
 lemma _root_.CommHopfAlgCat.Hom.mapPointsFunctor_comp
     {H K L : CommHopfAlgCat.{v} R} (φ : H ⟶ K) (ψ : K ⟶ L) :
@@ -293,7 +303,7 @@ lemma _root_.CommHopfAlgCat.Hom.mapPointsFunctor_comp
     BialgHom.mapDomain φ.hom (BialgHom.mapDomain ψ.hom f)
   rw [BialgHom.mapDomain_comp, MonoidHom.comp_apply]
 
-/-- Pointwise form of contravariance of `mapPointsFunctor` under composition. -/
+/-- Pointwise form of contravariance of {name}`mapPointsFunctor` under composition. -/
 lemma _root_.CommHopfAlgCat.Hom.mapPointsFunctor_comp_app_apply {H K L : CommHopfAlgCat.{v} R}
     (φ : H ⟶ K) (ψ : K ⟶ L) (A : CommAlgCat.{w} R)
     (f : HopfAlgebra.points (R := R) (H := L) A) :
@@ -305,9 +315,9 @@ lemma _root_.CommHopfAlgCat.Hom.mapPointsFunctor_comp_app_apply {H K L : CommHop
 /-- The contravariant functor assigning to a commutative Hopf algebra its group-valued
 functor of points.
 
-A coordinate Hopf algebra `H` is sent to the functor `A ↦ WithConv (H →ₐ[R] A)`. A morphism
-`φ : H ⟶ K` is sent contravariantly to the natural transformation that pre-composes
-`K`-points by `φ`. -/
+A coordinate Hopf algebra $`H` is sent to the functor sending $`A` to {name}`WithConv` of the
+$`R`-algebra morphisms from $`H` to $`A`. A morphism $`\varphi : H \longrightarrow K` is sent
+contravariantly to the natural transformation that pre-composes $`K`-points by $`\varphi`. -/
 @[expose] noncomputable def pointsFunctor :
     (CommHopfAlgCat.{v} R)ᵒᵖ ⥤ CommAlgCat.{w} R ⥤ GrpCat.{max v w} where
   obj H := HopfAlgebra.pointsFunctor (R := R) (H := H.unop)
@@ -315,21 +325,21 @@ A coordinate Hopf algebra `H` is sent to the functor `A ↦ WithConv (H →ₐ[R
   map_id H := CommHopfAlgCat.Hom.mapPointsFunctor_id (R := R) H.unop
   map_comp φ ψ := CommHopfAlgCat.Hom.mapPointsFunctor_comp (R := R) ψ.unop φ.unop
 
-/-- The object part of `pointsFunctor` is the points functor of the underlying commutative
+/-- The object part of {name}`pointsFunctor` is the points functor of the underlying commutative
 Hopf algebra. -/
 lemma pointsFunctor_obj (H : (CommHopfAlgCat.{v} R)ᵒᵖ) :
     (pointsFunctor (R := R)).obj H =
       HopfAlgebra.pointsFunctor (R := R) (H := H.unop) :=
   rfl
 
-/-- The morphism part of `pointsFunctor` is pre-composition in the coordinate commutative
+/-- The morphism part of {name}`pointsFunctor` is pre-composition in the coordinate commutative
 Hopf algebra. -/
 lemma pointsFunctor_map {H K : (CommHopfAlgCat.{v} R)ᵒᵖ} (φ : H ⟶ K) :
     (pointsFunctor (R := R)).map φ =
       CommHopfAlgCat.Hom.mapPointsFunctor φ.unop :=
   rfl
 
-/-- Pointwise form of the morphism part of `pointsFunctor`. -/
+/-- Pointwise form of the morphism part of {name}`pointsFunctor`. -/
 @[simp]
 lemma pointsFunctor_map_app_apply_apply {H K : (CommHopfAlgCat.{v} R)ᵒᵖ}
     (φ : H ⟶ K) (A : CommAlgCat.{w} R)

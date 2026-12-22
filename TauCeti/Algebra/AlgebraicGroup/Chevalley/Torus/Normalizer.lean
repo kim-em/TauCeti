@@ -8,30 +8,36 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Bruhat.Decomposition
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Centralizer
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus centralizer and normalizer in the extended elementary Chevalley group
 
-Over any infinite field `K`, inside `D.extendedElementarySubgroup K`, the normalizer of the
-actual character-lattice torus `T(K)` is precisely the Weyl subgroup `D.weylSubgroup K`, and
-its centralizer is `T(K)` itself.
+Over any infinite field $`K`, inside
+{name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup` of $`D` at $`K`, the normalizer
+of the actual character-lattice torus $`T(K)` is precisely the Weyl subgroup
+{name}`TauCeti.DynkinType.ChevalleyDatum.weylSubgroup` of $`D` at $`K`, and its centralizer is
+$`T(K)` itself.
 
-The `[Infinite K]` hypothesis ensures that torus characters separate distinct roots from `0` (in
-contrast to the field-independent Borel normalizer and centre computations). These `@[simp]`
-intersection theorems provide direct normalizer and centralizer reductions for `T(K)` in
-subgroup, Weyl-quotient, and structure arguments over infinite fields.
+The {forward_lean}`[Infinite K]` hypothesis ensures that torus characters separate distinct roots
+from $`0` (in contrast to the field-independent Borel normalizer and centre computations). These
+{attr}`@[simp]` intersection theorems provide direct normalizer and centralizer reductions for
+$`T(K)` in subgroup, Weyl-quotient, and structure arguments over infinite fields.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup_inf_normalizer_range_torusPoints`:
-  over an infinite field, `D.extendedElementarySubgroup K ∩ N(T(K)) = D.weylSubgroup K`.
-* `TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup_inf_centralizer_range_torusPoints`:
-  over an infinite field, `D.extendedElementarySubgroup K ∩ C(T(K)) = T(K)`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup_inf_normalizer_range_torusPoints`:
+  over an infinite field,
+  $`\operatorname{extendedElementarySubgroup}(D, K) \cap N(T(K)) = \operatorname{weylSubgroup}(D, K)`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup_inf_centralizer_range_torusPoints`:
+  over an infinite field, $`\operatorname{extendedElementarySubgroup}(D, K) \cap C(T(K)) = T(K)`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28.
-* R. W. Carter, *Simple Groups of Lie Type*, §§7.1–7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28.
+* R. W. Carter, _Simple Groups of Lie Type_, §§7.1–7.2.
 -/
 
 public section
@@ -99,9 +105,9 @@ private theorem torus_conj_bruhat_eq_of_mem_normalizer (n : D.weylSubgroup K)
 
 -- Combine the sharp Bruhat normal form (`u * n * b`) with torus invariance of `U_w(K)` and
 -- self-normalization of `T(K)` in `B(K)` (`borelSubgroup_inf_normalizer_range_torusPoints`).
-/-- **Torus normalizer in the extended elementary Chevalley group.** Over an infinite field,
-the normalizer of the actual character-lattice torus inside `D.extendedElementarySubgroup K`
-is precisely the Weyl subgroup `D.weylSubgroup K`. -/
+/-- *Torus normalizer in the extended elementary Chevalley group.* Over an infinite field,
+the normalizer of the actual character-lattice torus inside {lean}`D.extendedElementarySubgroup K`
+is precisely the Weyl subgroup {lean}`D.weylSubgroup K`. -/
 @[simp]
 theorem extendedElementarySubgroup_inf_normalizer_range_torusPoints :
     D.extendedElementarySubgroup K ⊓ Subgroup.normalizer (Set.range (D.torusPoints K)) =
@@ -128,9 +134,9 @@ theorem extendedElementarySubgroup_inf_normalizer_range_torusPoints :
     exact (D.weylSubgroup K).mul_mem n.property (D.torusPoints_mem_weylSubgroup K s)
   · exact le_inf (D.weylSubgroup_le_extendedElementarySubgroup K) hW
 
-/-- **Torus centralizer in the extended elementary Chevalley group.** Over an infinite field,
+/-- *Torus centralizer in the extended elementary Chevalley group.* Over an infinite field,
 the actual character-lattice torus is self-centralizing inside
-`D.extendedElementarySubgroup K`. -/
+{lean}`D.extendedElementarySubgroup K`. -/
 @[simp]
 theorem extendedElementarySubgroup_inf_centralizer_range_torusPoints :
     D.extendedElementarySubgroup K ⊓ Subgroup.centralizer (Set.range (D.torusPoints K)) =

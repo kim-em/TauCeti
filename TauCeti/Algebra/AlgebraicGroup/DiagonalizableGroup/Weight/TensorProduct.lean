@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight spaces of tensor products
 
-Let `π : C → R[X]` be a bialgebra morphism, so that corestriction along `π` restricts a
-representation of the group with coordinate bialgebra `C` to the diagonalizable group `D(X)`. This
-file shows that the weight spaces of `TauCeti.DiagonalizableGroup.weightSpace` are compatible with
-tensor products: weights add on tensor products.
+Let $`\pi : C \to R[X]` be a bialgebra morphism, so that corestriction along $`\pi` restricts a
+representation of the group with coordinate bialgebra $`C` to the diagonalizable group $`D(X)`. This
+file shows that the weight spaces of {name}`TauCeti.DiagonalizableGroup.weightSpace` are compatible
+with tensor products: weights add on tensor products.
 
 ## Main results
 
-* `TauCeti.DiagonalizableGroup.tmul_mem_weightSpace_tensor`: the tensor product of an `x`-weight
-  vector and a `y`-weight vector is an `x * y`-weight vector of the tensor-product comodule.
+* {forward}`TauCeti.DiagonalizableGroup.tmul_mem_weightSpace_tensor`: the tensor product of an
+  $`x`-weight vector and a $`y`-weight vector is an $`x \cdot y`-weight vector of the tensor-product
+  comodule.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part I, §2.11.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part I, §2.11.
 -/
 
 public section
@@ -43,9 +47,9 @@ variable {W : Type*} [AddCommMonoid W] [Module R W] [Comodule R C W]
 
 attribute [local instance] Comodule.tensor
 
-/-- **Weights add on tensor products.** For a bialgebra morphism `π : C → R[X]`, the tensor
-product of an `x`-weight vector `v` and a `y`-weight vector `w` is an `x * y`-weight vector of the
-diagonal tensor-product comodule. -/
+/-- *Weights add on tensor products.* For a bialgebra morphism $`\pi : C \to R[X]`, the tensor
+product of an {lean}`x`-weight vector {lean}`v` and a {lean}`y`-weight vector {lean}`w` is an
+$`x \cdot y`-weight vector of the diagonal tensor-product comodule. -/
 theorem tmul_mem_weightSpace_tensor (π : C →ₐc[R] MonoidAlgebra R X) {x y : X} {v : V} {w : W}
     (hv : v ∈ weightSpace V π.toCoalgHom x)
     (hw : w ∈ weightSpace W π.toCoalgHom y) :

@@ -8,43 +8,48 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CongruenceSubgroup.Topology
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
 import TauCeti.Algebra.Coalgebra.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The first congruence subgroup is pro-`p`
+# The first congruence subgroup is pro-$`p`
 
-Let `H` be a Hopf algebra over `k` and `R` a commutative `k`-algebra with an ideal `I` containing
-the image of a natural number `p`. For `n ≥ 1`, the `p`-th power of a point of the congruence
-subgroup `G(R)_{I ^ n}` lies in `G(R)_{I ^ (n + 1)}`. Indeed a point `x ≡ 1 mod I ^ n` is
-`1 + D` in the convolution algebra of linear maps `H → R`, with `D` taking values in `I ^ n`, and
-in the binomial expansion of `(1 + D) ^ p` the linear term `p • D` takes values in `I ^ (n + 1)`
-because `p ∈ I`, while the higher terms take values in `I ^ (2 * n) ≤ I ^ (n + 1)`.
+Let $`H` be a Hopf algebra over $`k` and $`R` a commutative $`k`-algebra with an ideal $`I`
+containing the image of a natural number $`p`. For $`n \ge 1`, the $`p`-th power of a point of the
+congruence subgroup $`G(R)_{I^n}` lies in $`G(R)_{I^{n + 1}}`. Indeed a point
+$`x \equiv 1 \bmod I^n` is $`1 + D` in the convolution algebra of linear maps $`H \to R`, with $`D`
+taking values in $`I^n`, and in the binomial expansion of $`(1 + D)^p` the linear term $`p \cdot D`
+takes values in $`I^{n + 1}` because $`p \in I`, while the higher terms take values in
+$`I^{2 \cdot n} \le I^{n + 1}`.
 
-Hence the successive quotients `G(R)_{I ^ n} / G(R)_{I ^ (n + 1)}`, `n ≥ 1`, are killed by `p`.
-When the topology of `R` is `I`-adic and `H` is of finite type, the congruence subgroups of the
-levels `I ^ n` form a basis of neighbourhoods of the identity, so every open normal subgroup of
-`G(R)_I` contains some `G(R)_{I ^ n}`, and `G(R)_I` is pro-`p`. For `𝒢` an affine group of finite
-type over the valuation ring `O` of a nonarchimedean local field with residue characteristic `p`,
-this says that the first congruence subgroup `𝒢(O)₁` is pro-`p`. The level must be a proper
-ideal: `𝒢(O)` itself need not be pro-`p`, since for `GL₂` its quotient by `𝒢(O)₁` is `GL₂` of the
-residue field, whose order is not a power of `p`.
+Hence the successive quotients $`G(R)_{I^n} / G(R)_{I^{n + 1}}`, $`n \ge 1`, are killed by $`p`.
+When the topology of $`R` is $`I`-adic and $`H` is of finite type, the congruence subgroups of the
+levels $`I^n` form a basis of neighbourhoods of the identity, so every open normal subgroup of
+$`G(R)_I` contains some $`G(R)_{I^n}`, and $`G(R)_I` is pro-$`p`. For $`\mathcal{G}` an affine group
+of finite type over the valuation ring $`O` of a nonarchimedean local field with residue
+characteristic $`p`, this says that the first congruence subgroup $`\mathcal{G}(O)_1` is pro-$`p`.
+The level must be a proper ideal: $`\mathcal{G}(O)` itself need not be pro-$`p`, since for
+$`\operatorname{GL}_2` its quotient by $`\mathcal{G}(O)_1` is $`\operatorname{GL}_2` of the residue
+field, whose order is not a power of $`p`.
 
 ## Main results
 
-* `TauCeti.HopfAlgebra.pow_mem_congruenceSubgroup_pow_succ`: for `n ≠ 0` and `(p : R) ∈ I`,
-  `x ∈ G(R)_{I ^ n}` implies `x ^ p ∈ G(R)_{I ^ (n + 1)}`.
-* `TauCeti.HopfAlgebra.pow_pow_mem_congruenceSubgroup_pow_succ`: iterating, `x ∈ G(R)_I` implies
-  `x ^ (p ^ n) ∈ G(R)_{I ^ (n + 1)}`.
-* `TauCeti.HopfAlgebra.isProP_congruenceSubgroup`: for an `I`-adic topology and `H` of finite
-  type, `G(R)_I` is pro-`p`.
-* `TauCeti.HopfAlgebra.isProP_congruenceSubgroup_maximalIdeal`: over a compact Hausdorff
-  noetherian local ring whose residue field has characteristic `p`, the first congruence subgroup
-  is pro-`p`.
+* {forward}`TauCeti.HopfAlgebra.pow_mem_congruenceSubgroup_pow_succ`: for $`n \ne 0` and
+  $`(p : R) \in I`, $`x \in G(R)_{I^n}` implies $`x^p \in G(R)_{I^{n + 1}}`.
+* {forward}`TauCeti.HopfAlgebra.pow_pow_mem_congruenceSubgroup_pow_succ`: iterating, $`x \in G(R)_I`
+  implies $`x^{p^n} \in G(R)_{I^{n + 1}}`.
+* {forward}`TauCeti.HopfAlgebra.isProP_congruenceSubgroup`: for an $`I`-adic topology and $`H` of
+  finite type, $`G(R)_I` is pro-$`p`.
+* {forward}`TauCeti.HopfAlgebra.isProP_congruenceSubgroup_maximalIdeal`: over a compact Hausdorff
+  noetherian local ring whose residue field has characteristic $`p`, the first congruence subgroup
+  is pro-$`p`.
 
 ## References
 
-* V. Platonov, A. Rapinchuk, I. Rapinchuk, *Algebraic groups and number theory*, vol. 1,
+* V. Platonov, A. Rapinchuk, I. Rapinchuk, _Algebraic groups and number theory_, vol. 1,
   2nd ed. (2023), §3.1, p. 126, and Lemma 3.38, p. 160.
-* J. S. Milne, *Algebraic Groups*, Cambridge Stud. Adv. Math. 170 (2017), 12.5, pp. 184–185.
+* J. S. Milne, _Algebraic Groups_, Cambridge Stud. Adv. Math. 170 (2017), 12.5, pp. 184–185.
 -/
 
 public section
@@ -58,9 +63,9 @@ namespace HopfAlgebra
 variable {k H R : Type*} [CommSemiring k] [Semiring H] [_root_.HopfAlgebra k H]
   [CommRing R] [Algebra k R]
 
-/-- **Congruence quotients are killed by `p`.** If `(p : R) ∈ I` and `n ≠ 0`, the `p`-th power of
-a point of the congruence subgroup of level `I ^ n` lies in the congruence subgroup of level
-`I ^ (n + 1)`. -/
+/-- *Congruence quotients are killed by {lean}`p`.* If $`(p : R) \in I` and $`n \ne 0`, the
+{lean}`p`-th power of a point of the congruence subgroup of level $`I^n` lies in the congruence
+subgroup of level $`I^{n + 1}`. -/
 theorem pow_mem_congruenceSubgroup_pow_succ {I : Ideal R} {p n : ℕ} (hp : (p : R) ∈ I)
     (hn : n ≠ 0) {x : WithConv (H →ₐ[k] R)} (hx : x ∈ congruenceSubgroup k H (I ^ n)) :
     x ^ p ∈ congruenceSubgroup k H (I ^ (n + 1)) := by
@@ -95,9 +100,9 @@ theorem pow_mem_congruenceSubgroup_pow_succ {I : Ideal R} {p n : ℕ} (hp : (p :
   rw [hval]
   exact Ideal.sum_mem _ fun m _ ↦ hterm m h
 
-/-- Iterating `pow_mem_congruenceSubgroup_pow_succ`: if `(p : R) ∈ I`, the `p ^ n`-th power of a
-point of the congruence subgroup of level `I` lies in the congruence subgroup of level
-`I ^ (n + 1)`. -/
+/-- Iterating {name}`pow_mem_congruenceSubgroup_pow_succ`: if $`(p : R) \in I`, the $`p^n`-th power
+of a point of the congruence subgroup of level {lean}`I` lies in the congruence subgroup of level
+$`I^{n + 1}`. -/
 theorem pow_pow_mem_congruenceSubgroup_pow_succ {I : Ideal R} {p : ℕ} (hp : (p : R) ∈ I)
     {x : WithConv (H →ₐ[k] R)} (hx : x ∈ congruenceSubgroup k H I) (n : ℕ) :
     x ^ p ^ n ∈ congruenceSubgroup k H (I ^ (n + 1)) := by
@@ -106,9 +111,10 @@ theorem pow_pow_mem_congruenceSubgroup_pow_succ {I : Ideal R} {p : ℕ} (hp : (p
   | succ n ih =>
     simpa [pow_succ, pow_mul] using pow_mem_congruenceSubgroup_pow_succ hp n.succ_ne_zero ih
 
-/-- **The first congruence subgroup is pro-`p`.** If the topology of `R` is `I`-adic, `(p : R) ∈ I`
-and `H` is of finite type over `k`, then the congruence subgroup of level `I`, with its subspace
-topology, is pro-`p`: each of its quotients by an open normal subgroup is a `p`-group. -/
+/-- *The first congruence subgroup is pro-{lean}`p`.* If the topology of {lean}`R` is
+{lean}`I`-adic, $`(p : R) \in I` and {lean}`H` is of finite type over {lean}`k`, then the congruence
+subgroup of level {lean}`I`, with its subspace topology, is pro-{lean}`p`: each of its quotients by
+an open normal subgroup is a {lean}`p`-group. -/
 theorem isProP_congruenceSubgroup [TopologicalSpace R]
     [Algebra.FiniteType k H] {I : Ideal R} (hI : IsAdic I) {p : ℕ} (hp : (p : R) ∈ I) :
     IsProP p (congruenceSubgroup k H I) := by
@@ -123,9 +129,10 @@ theorem isProP_congruenceSubgroup [TopologicalSpace R]
     (pow_pow_mem_congruenceSubgroup_pow_succ hp x.property n)
 
 variable (k H R) in
-/-- Over a compact Hausdorff noetherian local ring `R` whose residue field has characteristic `p`,
-for instance the valuation ring `O` of a nonarchimedean local field with residue characteristic
-`p`, the first congruence subgroup `𝒢(O)₁` of an affine group of finite type is pro-`p`. -/
+/-- Over a compact Hausdorff noetherian local ring {lean}`R` whose residue field has characteristic
+{lean}`p`, for instance the valuation ring $`O` of a nonarchimedean local field with residue
+characteristic {lean}`p`, the first congruence subgroup $`\mathcal{G}(O)_1` of an affine group of
+finite type is pro-{lean}`p`. -/
 theorem isProP_congruenceSubgroup_maximalIdeal [TopologicalSpace R] [IsTopologicalRing R]
     [CompactSpace R] [T2Space R] [IsNoetherianRing R] [IsLocalRing R] [Algebra.FiniteType k H]
     (p : ℕ) [CharP (IsLocalRing.ResidueField R) p] :

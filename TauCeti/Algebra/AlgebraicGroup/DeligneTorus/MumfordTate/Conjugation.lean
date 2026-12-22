@@ -8,34 +8,39 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.MumfordTate.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mumford–Tate group under automorphisms and change of basis
 
-Let `h : S → G_ℝ` be a homomorphism from the Deligne torus to the real extension of an affine
-group `G` over `ℚ` with coordinate Hopf algebra `H`. Twisting `h` by an automorphism of `G`
-defined over `ℚ` moves its Mumford–Tate group by that automorphism. For an inner automorphism,
-conjugation by a rational point `g` of `G`, the Mumford–Tate group of the conjugate homomorphism
-`g h g⁻¹` (that is, `s ↦ g h(s) g⁻¹`) is the conjugate subgroup `g MT(h) g⁻¹`. In coordinates,
-twisting `h` means precomposing it with the real extension of a Hopf automorphism of `H`, and the
-Mumford–Tate ideal moves by the inverse image under that automorphism.
+Let $`h : S \to G_{\mathbb{R}}` be a homomorphism from the Deligne torus to the real extension of an
+affine group $`G` over $`\mathbb{Q}` with coordinate Hopf algebra $`H`. Twisting $`h` by an
+automorphism of $`G` defined over $`\mathbb{Q}` moves its Mumford–Tate group by that automorphism.
+For an inner automorphism, conjugation by a rational point $`g` of $`G`, the Mumford–Tate group of
+the conjugate homomorphism $`g h g^{-1}` (that is, $`s \mapsto g h(s) g^{-1}`) is the conjugate
+subgroup $`g \operatorname{MT}(h) g^{-1}`. In coordinates, twisting $`h` means precomposing it with
+the real extension of a Hopf automorphism of $`H`, and the Mumford–Tate ideal moves by the inverse
+image under that automorphism.
 
-For `G = GL_d`, twisting `h` by the coordinate automorphism of conjugation by an invertible
-rational matrix `P` conjugates its Mumford–Tate group by the rational point `P`. This is the
-coordinate input for showing that the Mumford–Tate group of a rational Hodge structure, computed
-in a basis, is well defined up to conjugation.
+For $`G = \operatorname{GL}_d`, twisting $`h` by the coordinate automorphism of conjugation by an
+invertible rational matrix $`P` conjugates its Mumford–Tate group by the rational point $`P`. This
+is the coordinate input for showing that the Mumford–Tate group of a rational Hodge structure,
+computed in a basis, is well defined up to conjugation.
 
 ## Main declarations
 
-* `TauCeti.DeligneTorus.mumfordTateHopfIdeal_innerConjugationIso`: twisting `h` by conjugation by
-  a rational point conjugates its Mumford–Tate group by that point.
-* `TauCeti.DeligneTorus.mumfordTateHopfIdeal_conjCoordinateIso`: for `G = GL_d`, twisting `h`
-  by conjugation by an invertible rational matrix `P` conjugates the Mumford–Tate group by `P`.
+* {forward}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_innerConjugationIso`: twisting $`h` by
+  conjugation by a rational point conjugates its Mumford–Tate group by that point.
+* {forward}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_conjCoordinateIso`: for
+  $`G = \operatorname{GL}_d`, twisting $`h` by conjugation by an invertible rational matrix $`P`
+  conjugates the Mumford–Tate group by $`P`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, p. 31 (the aside after Definition 2.16).
-* J. S. Milne, *Algebraic Groups* (2017), §§3.5 and 10.20.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, p. 31 (the aside after Definition 2.16).
+* J. S. Milne, _Algebraic Groups_ (2017), §§3.5 and 10.20.
 -/
 
 public section
@@ -46,9 +51,9 @@ namespace TauCeti.DeligneTorus
 
 variable {H : _root_.CommHopfAlgCat.{0} ℚ}
 
-/-- **Conjugating `h` by a rational point conjugates its Mumford–Tate group.** Twisting `h` by
-the coordinate automorphism of conjugation by a rational point `g` of `G` replaces its
-Mumford–Tate ideal by the conjugate ideal, which cuts out the conjugate subgroup. -/
+/-- *Conjugating {lean}`h` by a rational point conjugates its Mumford–Tate group.* Twisting
+{lean}`h` by the coordinate automorphism of conjugation by a rational point {lean}`g` of $`G`
+replaces its Mumford–Tate ideal by the conjugate ideal, which cuts out the conjugate subgroup. -/
 theorem mumfordTateHopfIdeal_innerConjugationIso
     (g : HopfAlgebra.points (R := ℚ) (H := H) (CommAlgCat.of ℚ ℚ))
     (h : baseChange (K := ℝ) H ⟶ _root_.CommHopfAlgCat.of ℝ S) :
@@ -59,10 +64,11 @@ theorem mumfordTateHopfIdeal_innerConjugationIso
   rw [HopfIdeal.mem_conjugate, HopfIdeal.mem_comapOfSurjective,
     ← innerConjugationIso_hom_toAlgHom, BialgHom.coe_toAlgHom]
 
-/-- **Conjugating by a rational matrix conjugates the Mumford–Tate group.** For `G = GL_d`,
-twisting `h : S → GL_{d,ℝ}` by the coordinate automorphism of conjugation by an invertible
-rational matrix `P` replaces its Mumford–Tate ideal by its conjugate by the rational point `P`.
-This is the coordinate input for the change-of-basis behaviour of Mumford–Tate groups. -/
+/-- *Conjugating by a rational matrix conjugates the Mumford–Tate group.* For
+$`G = \operatorname{GL}_d`, twisting $`h : S \to \operatorname{GL}_{d,\mathbb{R}}` by the coordinate
+automorphism of conjugation by an invertible rational matrix {lean}`P` replaces its Mumford–Tate
+ideal by its conjugate by the rational point {lean}`P`. This is the coordinate input for the
+change-of-basis behaviour of Mumford–Tate groups. -/
 theorem mumfordTateHopfIdeal_conjCoordinateIso {d : ℕ}
     (P : Matrix.GeneralLinearGroup (Fin d) ℚ)
     (h : baseChange (K := ℝ) (GeneralLinear.coordinateHopfAlgebra ℚ d) ⟶

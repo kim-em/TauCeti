@@ -13,19 +13,22 @@ public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Connected
 public import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.RingTheory.Localization.Away.Lemmas
 import Mathlib.RingTheory.LocalProperties.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity-component affine group scheme
 
-Let `H` be a finite-type commutative Hopf algebra over a field.  The ideal
+Let $`H` be a finite-type commutative Hopf algebra over a field.  The ideal
 cutting out the connected component of the counit point is a Hopf ideal.  This file takes its
 quotient Hopf algebra and packages the corresponding Hopf spectrum as the identity-component
-affine group scheme `G⁰`.
+affine group scheme $`G^0`.
 
 The underlying prime spectrum is canonically homeomorphic to the connected component of the
-augmentation point in `Spec H`.  The morphism `G⁰ ⟶ G` is the closed immersion induced by the
-quotient coordinate map.  On rational points its image consists exactly of the points whose
-kernel belongs to the augmentation point's connected component.
+augmentation point in $`\operatorname{Spec} H`. The morphism $`G^0 \longrightarrow G` is the closed
+immersion induced by the quotient coordinate map. On rational points its image consists exactly of
+the points whose kernel belongs to the augmentation point's connected component.
 
 The identity component is geometrically connected: its spectrum is connected and the counit is
 a rational point. This provides the connectedness hypothesis used when testing identity components
@@ -33,29 +36,29 @@ of closed subgroups against a geometric radical.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.identityComponent`: the quotient coordinate Hopf algebra of
-  the identity component.
-* `TauCeti.FiniteTypeCommHopfAlgCat.geometricallyConnected_identityComponent`: geometric
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.identityComponent`: the quotient coordinate Hopf
+  algebra of the identity component.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.geometricallyConnected_identityComponent`: geometric
   connectedness of the identity component.
-* `TauCeti.FiniteTypeCommHopfAlgCat.isLocalization_away_identityComponent`: its coordinate algebra
-  is a localization of `H` at an idempotent.
-* `TauCeti.FiniteTypeCommHopfAlgCat.isReduced_identityComponent`: the identity component of a
-  reduced group is reduced.
-* `TauCeti.FiniteTypeCommHopfAlgCat.identityComponentSpec`: its affine group scheme.
-* `TauCeti.FiniteTypeCommHopfAlgCat.geometricallyConnected_identityComponentSpec`: geometric
-  connectedness of its structural morphism.
-* `TauCeti.FiniteTypeCommHopfAlgCat.identityComponentSpecι`: the canonical closed immersion into
-  the ambient affine group scheme.
-* `TauCeti.FiniteTypeCommHopfAlgCat.identityComponentPrimeSpectrumHomeomorph`: the identification
-  of its spectrum with the augmentation point's connected component.
-* `TauCeti.FiniteTypeCommHopfAlgCat.identityComponentPointsHom`: the inclusion on points.
-* `TauCeti.FiniteTypeCommHopfAlgCat.mem_range_identityComponentPointsHom_iff`: the corresponding
-  characterization on rational points.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.isLocalization_away_identityComponent`: its coordinate
+  algebra is a localization of $`H` at an idempotent.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.isReduced_identityComponent`: the identity component of
+  a reduced group is reduced.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.identityComponentSpec`: its affine group scheme.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.geometricallyConnected_identityComponentSpec`:
+  geometric connectedness of its structural morphism.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.identityComponentSpecι`: the canonical closed immersion
+  into the ambient affine group scheme.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.identityComponentPrimeSpectrumHomeomorph`: the
+  identification of its spectrum with the augmentation point's connected component.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.identityComponentPointsHom`: the inclusion on points.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.mem_range_identityComponentPointsHom_iff`: the
+  corresponding characterization on rational points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 6.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 6.7.
 
 -/
 
@@ -136,8 +139,8 @@ noncomputable instance connectedSpace_identityComponent
   exact PrimeSpectrum.connectedSpace_quotient_connectedComponentIdeal
     (Bialgebra.augmentationPoint k H)
 
-/-- The coordinate algebra of the identity component is the localization of `H` at the idempotent
-selecting the connected component of the augmentation point. -/
+/-- The coordinate algebra of the identity component is the localization of {lean}`H` at the
+idempotent selecting the connected component of the augmentation point. -/
 theorem isLocalization_away_identityComponent (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     IsLocalization.Away
       (PrimeSpectrum.connectedComponentIdempotent (R := H) (Bialgebra.augmentationPoint k H))
@@ -151,7 +154,7 @@ theorem isLocalization_away_identityComponent (H : FiniteTypeCommHopfAlgCat.{u, 
     (PrimeSpectrum.isIdempotentElem_connectedComponentIdempotent (R := H) _)
 
 /-- The identity component of a reduced finite-type affine group is reduced, its coordinate
-algebra being a localization of `H` (`isLocalization_away_identityComponent`). -/
+algebra being a localization of {lean}`H` ({name}`isLocalization_away_identityComponent`). -/
 instance isReduced_identityComponent (H : FiniteTypeCommHopfAlgCat.{u, u} k) [IsReduced H] :
     IsReduced (identityComponent H) :=
   have := isLocalization_away_identityComponent H
@@ -166,7 +169,7 @@ theorem geometricallyConnected_identityComponent
     geometricallyConnectedCommHopfAlgProperty k (identityComponent H).obj :=
   geometricallyConnectedCommHopfAlgProperty.of_connectedSpace k (identityComponent H).obj
 
-/-- The identity-component affine group scheme represented by `identityComponent H`. -/
+/-- The identity-component affine group scheme represented by {lean}`identityComponent H`. -/
 noncomputable def identityComponentSpec
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     Grp (Over (Spec (CommRingCat.of k))) :=
@@ -260,7 +263,7 @@ theorem range_identityComponentSpecι
       ← identityComponentPrimeSpectrumHomeomorph_apply_coe]
     exact congrArg Subtype.val hx
 
-/-- The canonical inclusion from the identity component to the ambient group on `A`-points. -/
+/-- The canonical inclusion from the identity component to the ambient group on {lean}`A`-points. -/
 noncomputable def identityComponentPointsHom
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) (A : CommAlgCat.{u} k) :
     HopfAlgebra.points (R := k) (H := identityComponent H) A ⟶

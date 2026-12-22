@@ -10,42 +10,47 @@ public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.Functoriality
 import TauCeti.Algebra.Algebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant finite groups
 
-Let `G` be a finite group and `R` a commutative ring. The coordinate ring of the constant
-`R`-group associated to `G` is the function algebra `G → R`. We construct it intrinsically as
-the finite Hopf dual of the group algebra `R[G]`. This supplies its Hopf structure without making
-choices and proves that its underlying algebra is finite étale over `R`.
+Let $`G` be a finite group and $`R` a commutative ring. The coordinate ring of the constant
+$`R`-group associated to $`G` is the function algebra $`G \to R`. We construct it intrinsically as
+the finite Hopf dual of the group algebra $`R[G]`. This supplies its Hopf structure without making
+choices and proves that its underlying algebra is finite étale over $`R`.
 
 The formulas below identify multiplication, comultiplication, counit, and antipode with the usual
 pointwise product, group multiplication, identity, and inversion. Evaluation at a group element is
-then an algebra point, and these evaluations multiply exactly as the elements of `G` do. Apart from
-the antipode and the functoriality, these results only use the monoid structure of `G`, and are
+then an algebra point, and these evaluations multiply exactly as the elements of $`G` do. Apart from
+the antipode and the functoriality, these results only use the monoid structure of $`G`, and are
 stated for a finite monoid.
 
 ## Main declarations
 
-* `TauCeti.ConstantGroup.coordinateRing`: the Hopf algebra of functions on a finite group.
-* `TauCeti.ConstantGroup.finiteTypeCoordinateHopfAlgebra`: the same Hopf algebra, bundled as a
-  finite-type Hopf algebra.
-* `TauCeti.ConstantGroup.functionAlgEquiv`: its canonical equivalence with `G → R`.
-* `TauCeti.ConstantGroup.eval`: evaluation at a group element as an algebra homomorphism.
-* `TauCeti.ConstantGroup.delta`: the indicator function of a group element, an idempotent
-  (`TauCeti.ConstantGroup.isIdempotentElem_delta`).
-* `TauCeti.ConstantGroup.eq_sum_smul_delta`: the expansion in indicator functions.
-* `TauCeti.ConstantGroup.completeOrthogonalIdempotents_map_delta`: the values of a ring
+* {forward}`TauCeti.ConstantGroup.coordinateRing`: the Hopf algebra of functions on a finite group.
+* {forward}`TauCeti.ConstantGroup.finiteTypeCoordinateHopfAlgebra`: the same Hopf algebra, bundled
+  as a finite-type Hopf algebra.
+* {forward}`TauCeti.ConstantGroup.functionAlgEquiv`: its canonical equivalence with $`G \to R`.
+* {forward}`TauCeti.ConstantGroup.eval`: evaluation at a group element as an algebra homomorphism.
+* {forward}`TauCeti.ConstantGroup.delta`: the indicator function of a group element, an idempotent
+  ({forward}`TauCeti.ConstantGroup.isIdempotentElem_delta`).
+* {forward}`TauCeti.ConstantGroup.eq_sum_smul_delta`: the expansion in indicator functions.
+* {forward}`TauCeti.ConstantGroup.completeOrthogonalIdempotents_map_delta`: the values of a ring
   homomorphism at the indicator functions.
-* `TauCeti.ConstantGroup.comul_delta`, `TauCeti.ConstantGroup.ofConv_delta_one`: the coalgebra
-  structure on indicator functions, with the counit in its simp-normal form.
-* `TauCeti.ConstantGroup.toPoints`: the monoid homomorphism from `G` to its algebra points.
-* `TauCeti.ConstantGroup.coordinateBialgHom`: contravariant pullback along a group homomorphism.
+* {forward}`TauCeti.ConstantGroup.comul_delta`, {forward}`TauCeti.ConstantGroup.ofConv_delta_one`:
+  the coalgebra structure on indicator functions, with the counit in its simp-normal form.
+* {forward}`TauCeti.ConstantGroup.toPoints`: the monoid homomorphism from $`G` to its algebra
+  points.
+* {forward}`TauCeti.ConstantGroup.coordinateBialgHom`: contravariant pullback along a group
+  homomorphism.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
-* J. S. Milne, *Algebraic Groups* (2017), Section 2.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 2.a.
 -/
 
 public section
@@ -58,13 +63,13 @@ universe u v w
 
 variable (R : Type u) [CommRing R] (G : Type v) [Finite G]
 
-/-- The coordinate ring of the constant group attached to a finite group `G` over `R`.
+/-- The coordinate ring of the constant group attached to a finite group {lean}`G` over {lean}`R`.
 
 It is defined as the finite Hopf dual of the group algebra. -/
 abbrev coordinateRing := ConvolutionDual R (MonoidAlgebra R G)
 
 /-- The underlying linear equivalence between the coordinate ring and the algebra of functions
-on `G`. -/
+on {lean}`G`. -/
 noncomputable def functionLinearEquiv : coordinateRing R G ≃ₗ[R] (G → R) := by
   classical
   exact (WithConv.linearEquiv R _).trans (MonoidAlgebra.basis G R).dualBasis.equivFun
@@ -86,7 +91,7 @@ private theorem functionLinearEquiv_map_mul (f h : coordinateRing R G) :
   rw [Pi.mul_apply]
   simp [functionLinearEquiv_apply, LinearMap.convMul_apply]
 
-/-- The coordinate ring of a finite constant group is canonically the function algebra `G → R`.
+/-- The coordinate ring of a finite constant group is canonically the function algebra $`G \to R`.
 -/
 noncomputable def functionAlgEquiv : coordinateRing R G ≃ₐ[R] (G → R) :=
   AlgEquiv.ofLinearEquiv (functionLinearEquiv R G) (functionLinearEquiv_map_mul R G)
@@ -96,8 +101,8 @@ theorem functionAlgEquiv_apply (f : coordinateRing R G) (g : G) :
     functionAlgEquiv R G f g = f.ofConv (MonoidAlgebra.single g 1) := by
   simp [functionAlgEquiv, functionLinearEquiv_apply]
 
-/-- The coordinate ring of the constant group of a finite group `G` has rank the order of `G`
-over `R`. -/
+/-- The coordinate ring of the constant group of a finite group {lean}`G` has rank the order of
+{lean}`G` over {lean}`R`. -/
 @[simp]
 theorem finrank_coordinateRing [Nontrivial R] :
     Module.finrank R (coordinateRing R G) = Nat.card G := by
@@ -118,34 +123,34 @@ theorem eval_apply (g : G) (f : coordinateRing R G) :
     eval R G g f = functionAlgEquiv R G f g := by
   simp [eval]
 
-/-- The indicator function of `g`, as an element of the coordinate ring of the constant group:
-the coordinate functional of `g` on the group algebra. -/
+/-- The indicator function of {lean}`g`, as an element of the coordinate ring of the constant group:
+the coordinate functional of {lean}`g` on the group algebra. -/
 noncomputable def delta (g : G) : coordinateRing R G :=
   WithConv.toConv ((MonoidAlgebra.basis G R).coord g)
 
-/-- Under the identification of the coordinate ring with `G → R`, the element `delta R G g` is the
-indicator function of `g`. -/
+/-- Under the identification of the coordinate ring with $`G \to R`, the element {lean}`delta R G g`
+is the indicator function of {lean}`g`. -/
 @[simp]
 theorem functionAlgEquiv_delta [DecidableEq G] (g : G) :
     functionAlgEquiv R G (delta R G g) = Pi.single g 1 := by
   ext h
   simp [delta, ← MonoidAlgebra.basis_apply, Finsupp.single_apply, Pi.single_apply, eq_comm]
 
-/-- The indicator function of `g` is idempotent. -/
+/-- The indicator function of {lean}`g` is idempotent. -/
 theorem isIdempotentElem_delta (g : G) : IsIdempotentElem (delta R G g) := by
   classical
   refine isIdempotentElem_iff.mpr ((functionAlgEquiv R G).injective ?_)
   rw [map_mul, functionAlgEquiv_delta, ← Pi.single_mul, mul_one]
 
 omit [Finite G] in
-/-- The indicator function of `g` takes the value `1` at `g` and `0` elsewhere. This is the
-simp-normal form of its values. -/
+/-- The indicator function of {lean}`g` takes the value $`1` at {lean}`g` and $`0` elsewhere. This
+is the simp-normal form of its values. -/
 @[simp]
 theorem ofConv_delta_single [DecidableEq G] (g h : G) :
     (delta R G g).ofConv (MonoidAlgebra.single h 1) = if h = g then 1 else 0 := by
   simp [delta, ← MonoidAlgebra.basis_apply, Finsupp.single_apply, eq_comm]
 
-/-- A function on `G` is the sum of its values times the indicator functions. -/
+/-- A function on {lean}`G` is the sum of its values times the indicator functions. -/
 theorem eq_sum_smul_delta [Fintype G] (x : coordinateRing R G) :
     x = ∑ g, functionAlgEquiv R G x g • delta R G g := by
   classical
@@ -168,7 +173,7 @@ section Monoid
 
 variable [Monoid G]
 
-/-- Comultiplication on the coordinate ring is dual to multiplication in `G`. -/
+/-- Comultiplication on the coordinate ring is dual to multiplication in {lean}`G`. -/
 theorem comul_apply (f : coordinateRing R G) (g h : G) :
     ConvolutionDual.dualDistribEquiv R (MonoidAlgebra R G) (Coalgebra.comul f)
         (MonoidAlgebra.single g 1 ⊗ₜ[R] MonoidAlgebra.single h 1) =
@@ -176,15 +181,15 @@ theorem comul_apply (f : coordinateRing R G) (g h : G) :
   rw [ConvolutionDual.dualDistribEquiv_comul_apply, functionAlgEquiv_apply]
   simp
 
-/-- The counit of the coordinate ring is evaluation at the identity of `G`. -/
+/-- The counit of the coordinate ring is evaluation at the identity of {lean}`G`. -/
 theorem counit_apply (f : coordinateRing R G) :
     Coalgebra.counit (R := R) f = functionAlgEquiv R G f 1 := by
   rw [ConvolutionDual.counit_apply, functionAlgEquiv_apply]
   rw [MonoidAlgebra.one_def]
 
 omit [Finite G] in
-/-- The indicator function of `g` takes the value `1` at the identity exactly when `g = 1`. This is
-the simp-normal form of its counit. -/
+/-- The indicator function of {lean}`g` takes the value $`1` at the identity exactly when $`g = 1`.
+This is the simp-normal form of its counit. -/
 @[simp]
 theorem ofConv_delta_one [DecidableEq G] (g : G) :
     (delta R G g).ofConv 1 = if g = 1 then 1 else 0 := by
@@ -204,7 +209,7 @@ private theorem dualDistribEquiv_apply_single
       rw [ConvolutionDual.dualDistribEquiv_tmul_apply]
       simp [eval_apply]
 
-/-- Evaluation points multiply according to multiplication in `G`. -/
+/-- Evaluation points multiply according to multiplication in {lean}`G`. -/
 theorem eval_mul (g h : G) :
     WithConv.toConv (eval R G (g * h)) =
       WithConv.toConv (eval R G g) * WithConv.toConv (eval R G h) := by
@@ -255,20 +260,20 @@ section Group
 
 variable [Group G]
 
-/-- The coordinate Hopf algebra of the constant group `G` over `R`, as a finite-type Hopf
-algebra. -/
+/-- The coordinate Hopf algebra of the constant group {lean}`G` over {lean}`R`, as a finite-type
+Hopf algebra. -/
 noncomputable abbrev finiteTypeCoordinateHopfAlgebra : FiniteTypeCommHopfAlgCat.{u, max u v} R :=
   FiniteTypeCommHopfAlgCat.of R (coordinateRing R G)
 
-/-- The antipode of the coordinate ring sends a function `f` to `g ↦ f (g⁻¹)`. -/
+/-- The antipode of the coordinate ring sends a function {lean}`f` to $`g \mapsto f (g^{-1})`. -/
 theorem antipode_apply (f : coordinateRing R G) (g : G) :
     functionAlgEquiv R G (HopfAlgebra.antipode R f) g = functionAlgEquiv R G f g⁻¹ := by
   rw [functionAlgEquiv_apply, ConvolutionDual.antipode_apply,
     MonoidAlgebra.antipode_single, functionAlgEquiv_apply]
   simp
 
-/-- The comultiplication of the indicator function of `g` splits `g` into all products
-`h * (h⁻¹ * g)`. -/
+/-- The comultiplication of the indicator function of {lean}`g` splits {lean}`g` into all products
+$`h \cdot (h^{-1} \cdot g)`. -/
 theorem comul_delta [Fintype G] (g : G) :
     Coalgebra.comul (R := R) (delta R G g) =
       ∑ h, delta R G h ⊗ₜ[R] delta R G (h⁻¹ * g) := by
@@ -291,25 +296,26 @@ noncomputable def coordinateBialgHom (f : G →* H) :
     coordinateRing R H →ₐc[R] coordinateRing R G :=
   ConvolutionDual.map R (MonoidAlgebra.mapDomainBialgHom R f)
 
-/-- The underlying algebra homomorphism of `coordinateBialgHom`. -/
+/-- The underlying algebra homomorphism of {name}`coordinateBialgHom`. -/
 noncomputable def coordinateMap (f : G →* H) : coordinateRing R H →ₐ[R] coordinateRing R G :=
   (coordinateBialgHom R G H f).toAlgHom
 
-/-- The algebra homomorphism underlying `coordinateBialgHom` is `coordinateMap`. -/
+/-- The algebra homomorphism underlying {name}`coordinateBialgHom` is {name}`coordinateMap`. -/
 @[simp]
 theorem coordinateBialgHom_toAlgHom (f : G →* H) :
     (coordinateBialgHom R G H f).toAlgHom = coordinateMap R G H f := by
   unfold coordinateMap
   rfl
 
-/-- The bialgebra morphism `coordinateBialgHom` acts on elements as its underlying algebra
-homomorphism `coordinateMap`. -/
+/-- The bialgebra morphism {name}`coordinateBialgHom` acts on elements as its underlying algebra
+homomorphism {name}`coordinateMap`. -/
 @[simp]
 theorem coordinateBialgHom_apply (f : G →* H) (a : coordinateRing R H) :
     coordinateBialgHom R G H f a = coordinateMap R G H f a :=
   (rfl)
 
-/-- Under `functionAlgEquiv`, the coordinate map is precomposition by the group homomorphism. -/
+/-- Under {name}`functionAlgEquiv`, the coordinate map is precomposition by the group homomorphism.
+-/
 theorem functionAlgEquiv_coordinateMap_apply (f : G →* H) (a : coordinateRing R H) (g : G) :
     functionAlgEquiv R G (coordinateMap R G H f a) g = functionAlgEquiv R H a (f g) := by
   simp [coordinateMap, coordinateBialgHom, functionAlgEquiv_apply]

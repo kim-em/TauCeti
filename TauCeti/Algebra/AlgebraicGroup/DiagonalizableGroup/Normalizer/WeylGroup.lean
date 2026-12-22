@@ -10,77 +10,85 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Normalizer.Finite
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group of a closed diagonalizable subgroup
 
-Let `G = Spec H` be an affine group scheme over a commutative ring `R` with connected prime
-spectrum, and let `D(X) → G` be a closed diagonalizable subgroup, given by a surjective morphism
-`π : H →ₐc[R] R[X]` of coordinate Hopf algebras. The rational points of its scheme normalizer act
-on the character group `X` through `BialgHom.normalizerCharacterHom`. This file names the image of
-this action, `BialgHom.weylGroup π hπ`, a subgroup of `MulAut X`, and records how it acts on the
-data from which a root datum is read off.
+Let $`G = \operatorname{Spec} H` be an affine group scheme over a commutative ring $`R` with
+connected prime spectrum, and let $`D(X) \to G` be a closed diagonalizable subgroup, given by a
+surjective morphism $`\pi` from $`H` to $`R[X]` of coordinate Hopf algebras. The rational points of
+its scheme normalizer act on the character group $`X` through
+{name}`BialgHom.normalizerCharacterHom`. This file names the image of this action,
+{forward}`BialgHom.weylGroup` of π and hπ, a subgroup of {name}`MulAut` $`X`, and records how it
+acts on the data from which a root datum is read off.
 
-* The kernel of the action is the group of rational points of the scheme centralizer
-  `Z_G(D(X))`, so the Weyl group is the quotient `N_G(D(X))(R) / Z_G(D(X))(R)` of rational points
-  (`BialgHom.normalizerQuotientCentralizerEquiv`). It acts faithfully on `X` by construction.
-  Over a field, and for a finite-type group, it is finite. Its elements are exactly the
-  automorphisms `w` of `X` realized by a normalization equation for some rational point
-  (`BialgHom.mem_weylGroup_iff`).
-* In every representation of `G`, it permutes the weights of the restriction to `D(X)` and
-  preserves their multiplicities (`BialgHom.finrank_weightSpace_apply_of_mem_weylGroup`).
-* It permutes the nontrivial adjoint weights, which are the roots when `D(X)` is a split maximal
-  torus of a reductive group (`BialgHom.weylGroupRootPerm`). The adjoint action of a normalizing
-  point identifies the weight space `𝔤_α` with `𝔤_{wα}`
-  (`BialgHom.normalizerAdjointWeightSpaceEquiv`), so weight multiplicities are invariant under the
-  Weyl group.
-* Conjugating the cocharacter `𝔾ₘ → D(X) → G` attached to `ψ : X →* Multiplicative ℤ` by a
-  normalizing point `g` gives the cocharacter attached to `ψ ∘ w⁻¹`, where `w` is the image of `g`
-  (`BialgHom.conjCocharacter_cocharacter`). Hence the normalizer carries the dynamic subgroups
-  `P(λ)`, `U(λ)` and `Z(λ)` of a cocharacter of `D(X)` to those of its Weyl translate.
+* The kernel of the action is the group of rational points of the scheme centralizer $`Z_G(D(X))`,
+  so the Weyl group is the quotient $`N_G(D(X))(R) / Z_G(D(X))(R)` of rational points
+  ({forward}`BialgHom.normalizerQuotientCentralizerEquiv`). It acts faithfully on $`X` by
+  construction. Over a field, and for a finite-type group, it is finite. Its elements are exactly
+  the automorphisms $`w` of $`X` realized by a normalization equation for some rational point
+  ({forward}`BialgHom.mem_weylGroup_iff`).
+* In every representation of $`G`, it permutes the weights of the restriction to $`D(X)` and
+  preserves their multiplicities ({forward}`BialgHom.finrank_weightSpace_apply_of_mem_weylGroup`).
+* It permutes the nontrivial adjoint weights, which are the roots when $`D(X)` is a split maximal
+  torus of a reductive group ({forward}`BialgHom.weylGroupRootPerm`). The adjoint action of a
+  normalizing point identifies the weight space $`\mathfrak{g}_{\alpha}` with
+  $`\mathfrak{g}_{w\alpha}` ({name}`BialgHom.normalizerAdjointWeightSpaceEquiv`), so weight
+  multiplicities are invariant under the Weyl group.
+* Conjugating the cocharacter $`\mathbb{G}_m \to D(X) \to G` attached to `ψ : X →* Multiplicative ℤ`
+  by a normalizing point $`g` gives the cocharacter attached to $`\psi \circ w^{-1}`, where $`w` is
+  the image of $`g` ({forward}`BialgHom.conjCocharacter_cocharacter`). Hence the normalizer carries
+  the dynamic subgroups $`P(\lambda)`, $`U(\lambda)` and $`Z(\lambda)` of a cocharacter of $`D(X)`
+  to those of its Weyl translate.
 
 Normalization and centralization are scheme-theoretic, through the Hopf ideals
-`HopfIdeal.kerOfSurjective π hπ` and `BialgHom.centralizerHopfIdeal π`, so `G` and `D(X)` may be
-nonreduced. Only rational points enter: over a field that is not algebraically closed, the
-group `N_G(D(X))(k) / Z_G(D(X))(k)` can be smaller than the rational points of the finite étale
-quotient scheme `N_G(D(X)) / Z_G(D(X))`. Nothing here asserts that `D(X)` is a maximal torus, that
-its centralizer is `D(X)` itself, or that the Weyl group is generated by reflections.
+`HopfIdeal.kerOfSurjective π hπ` and {name}`BialgHom.centralizerHopfIdeal` of π, so $`G` and $`D(X)`
+may be nonreduced. Only rational points enter: over a field that is not algebraically closed, the
+group $`N_G(D(X))(k) / Z_G(D(X))(k)` can be smaller than the rational points of the finite étale
+quotient scheme $`N_G(D(X)) / Z_G(D(X))`. Nothing here asserts that $`D(X)` is a maximal torus, that
+its centralizer is $`D(X)` itself, or that the Weyl group is generated by reflections.
 
 ## Main definitions
 
-* `BialgHom.weylGroup`: the image of the rational normalizer in `MulAut X`.
-* `BialgHom.weylInvariants`: the subalgebra of functions on `D(X)` fixed by the Weyl group, with
-  `BialgHom.mem_weylInvariants_iff`.
-* `BialgHom.normalizerQuotientCentralizerEquiv`: the rational normalizer modulo the rational
-  centralizer is isomorphic to the Weyl group.
-* `BialgHom.weylGroupRootPerm`: the action of the Weyl group on the nontrivial adjoint weights.
+* {forward}`BialgHom.weylGroup`: the image of the rational normalizer in {name}`MulAut` $`X`.
+* {forward}`BialgHom.weylInvariants`: the subalgebra of functions on $`D(X)` fixed by the Weyl
+  group, with {forward}`BialgHom.mem_weylInvariants_iff`.
+* {forward}`BialgHom.normalizerQuotientCentralizerEquiv`: the rational normalizer modulo the
+  rational centralizer is isomorphic to the Weyl group.
+* {forward}`BialgHom.weylGroupRootPerm`: the action of the Weyl group on the nontrivial adjoint
+  weights.
 
 ## Main results
 
-* `BialgHom.finite_weylGroup`: over a field, the Weyl group of a closed diagonalizable subgroup of
-  a finite-type affine group is finite.
-* `BialgHom.mem_weylGroup_iff`: membership in the Weyl group through a normalization equation.
-* `BialgHom.weylGroup_eq_bot_of_isCocomm`: the Weyl group is trivial in a commutative group.
-* `BialgHom.weylInvariants_eq_top_of_isCocomm`: on a commutative group, such as `𝔾ₘ`, every
-  function on `D(X)` is Weyl invariant.
-* `BialgHom.finrank_weightSpace_apply_of_mem_weylGroup` and
-  `BialgHom.weightSpace_apply_eq_bot_iff_of_mem_weylGroup`: the Weyl group preserves the weights
-  and weight multiplicities of every representation.
-* `BialgHom.mem_nontrivialAdjointWeights_apply_iff_of_mem_weylGroup`: the Weyl group preserves
-  the nontrivial adjoint weights.
-* `BialgHom.finrank_adjointWeightSpace_apply_of_mem_weylGroup`: weight multiplicities are Weyl
-  invariant.
-* `BialgHom.conjCocharacter_cocharacter`: the normalizer acts on cocharacters of `D(X)` through
-  the contragredient of its action on characters.
-* `BialgHom.conjugate_parabolicDefiningHopfIdeal_cocharacter`,
-  `BialgHom.conjugate_leviDefiningHopfIdeal_cocharacter` and
-  `BialgHom.conjugate_unipotentDefiningHopfIdeal_cocharacter`: the normalizer carries the dynamic
-  subgroups of a cocharacter of `D(X)` to those of its Weyl translate.
+* {forward}`BialgHom.finite_weylGroup`: over a field, the Weyl group of a closed diagonalizable
+  subgroup of a finite-type affine group is finite.
+* {forward}`BialgHom.mem_weylGroup_iff`: membership in the Weyl group through a normalization
+  equation.
+* {forward}`BialgHom.weylGroup_eq_bot_of_isCocomm`: the Weyl group is trivial in a commutative
+  group.
+* {forward}`BialgHom.weylInvariants_eq_top_of_isCocomm`: on a commutative group, such as
+  $`\mathbb{G}_m`, every function on $`D(X)` is Weyl invariant.
+* {forward}`BialgHom.finrank_weightSpace_apply_of_mem_weylGroup` and
+  {forward}`BialgHom.weightSpace_apply_eq_bot_iff_of_mem_weylGroup`: the Weyl group preserves the
+  weights and weight multiplicities of every representation.
+* {forward}`BialgHom.mem_nontrivialAdjointWeights_apply_iff_of_mem_weylGroup`: the Weyl group
+  preserves the nontrivial adjoint weights.
+* {forward}`BialgHom.finrank_adjointWeightSpace_apply_of_mem_weylGroup`: weight multiplicities are
+  Weyl invariant.
+* {forward}`BialgHom.conjCocharacter_cocharacter`: the normalizer acts on cocharacters of $`D(X)`
+  through the contragredient of its action on characters.
+* {forward}`BialgHom.conjugate_parabolicDefiningHopfIdeal_cocharacter`,
+  {forward}`BialgHom.conjugate_leviDefiningHopfIdeal_cocharacter` and
+  {forward}`BialgHom.conjugate_unipotentDefiningHopfIdeal_cocharacter`: the normalizer carries the
+  dynamic subgroups of a cocharacter of $`D(X)` to those of its Weyl translate.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 21.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., §§8.10 and 11.19.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 21.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., §§8.10 and 11.19.
 -/
 
 public section
@@ -99,10 +107,10 @@ variable (π : H →ₐc[R] MonoidAlgebra R X) (hπ : Function.Surjective π)
 
 /-! ### The Weyl group and the centralizer -/
 
-/-- The **Weyl group** of the closed diagonalizable subgroup `D(X) → G`: the automorphisms of the
-character group `X` induced by inverse conjugation by rational points of the scheme normalizer.
-It is the quotient of the rational normalizer by the rational centralizer
-(`BialgHom.normalizerQuotientCentralizerEquiv`), realized inside `MulAut X`. -/
+/-- The *Weyl group* of the closed diagonalizable subgroup $`D(X) \to G`: the automorphisms of the
+character group {lean}`X` induced by inverse conjugation by rational points of the scheme
+normalizer. It is the quotient of the rational normalizer by the rational centralizer
+({forward}`BialgHom.normalizerQuotientCentralizerEquiv`), realized inside {lean}`MulAut X`. -/
 def weylGroup : Subgroup (MulAut X) :=
   (normalizerCharacterHom π hπ).range
 
@@ -119,8 +127,8 @@ theorem coe_normalizerQuotientCentralizerEquiv_mk (g : normalizerPoints π hπ) 
     (normalizerQuotientCentralizerEquiv π hπ g : MulAut X) = normalizerCharacterHom π hπ g :=
   (rfl)
 
-/-- **Membership in the Weyl group** means being realized by a normalization equation: some
-rational point `g` whose inverse conjugation restricts to `D(X)` as the coordinate map of `w`. -/
+/-- *Membership in the Weyl group* means being realized by a normalization equation: some rational
+point $`g` whose inverse conjugation restricts to $`D(X)` as the coordinate map of {lean}`w`. -/
 theorem mem_weylGroup_iff {w : MulAut X} :
     w ∈ weylGroup π hπ ↔ ∃ g : WithConv (H →ₐ[R] R),
       π.toAlgHom.comp (HopfAlgebra.pointConjugationAlgHom g⁻¹) =
@@ -131,8 +139,8 @@ theorem mem_weylGroup_iff {w : MulAut X} :
   · rintro ⟨g, hg⟩
     exact ⟨_, normalizerCharacterHom_of_comp_eq π hπ g w hg⟩
 
-/-- On a commutative affine group, that is for cocommutative `H`, **the Weyl group of every closed
-diagonalizable subgroup is trivial**: conjugation by a rational point is the identity. -/
+/-- On a commutative affine group, that is for cocommutative {lean}`H`, *the Weyl group of every
+closed diagonalizable subgroup is trivial*: conjugation by a rational point is the identity. -/
 theorem weylGroup_eq_bot_of_isCocomm [Coalgebra.IsCocomm R H] : weylGroup π hπ = ⊥ :=
   MonoidHom.range_eq_bot_iff.mpr <| MonoidHom.ext fun g ↦
     (normalizerCharacterHom_eq_one_iff π hπ g).mpr <| by
@@ -142,16 +150,16 @@ theorem weylGroup_eq_bot_of_isCocomm [Coalgebra.IsCocomm R H] : weylGroup π hπ
       simp only [id_toAlgHom, mapDomain_id, MonoidHom.id_apply, AlgHom.id_comp] at h
       rw [h, AlgHom.comp_id]
 
-/-- The **Weyl-invariant functions** on the closed diagonalizable subgroup `D(X) → G`: the functions
-in `R[X]` fixed by every element of the Weyl group `BialgHom.weylGroup π hπ`, acting
-through its action on the character group `X`. It is the coordinate algebra `O(D(X))^W` of the
-quotient of `D(X)` by the Weyl group. -/
+/-- The *Weyl-invariant functions* on the closed diagonalizable subgroup $`D(X) \to G`: the
+functions in $`R[X]` fixed by every element of the Weyl group {lean}`BialgHom.weylGroup π hπ`,
+acting through its action on the character group {lean}`X`. It is the coordinate algebra
+$`O(D(X))^W` of the quotient of $`D(X)` by the Weyl group. -/
 def weylInvariants : Subalgebra R (MonoidAlgebra R X) :=
   ⨅ w : weylGroup π hπ,
     AlgHom.equalizer (MonoidAlgebra.domCongr R R (w : MulAut X)).toAlgHom (AlgHom.id R _)
 
 variable {π hπ} in
-/-- A function on `D(X)` is Weyl invariant exactly when every element of the Weyl group fixes
+/-- A function on $`D(X)` is Weyl invariant exactly when every element of the Weyl group fixes
 it. -/
 @[simp]
 theorem mem_weylInvariants_iff {p : MonoidAlgebra R X} :
@@ -159,7 +167,8 @@ theorem mem_weylInvariants_iff {p : MonoidAlgebra R X} :
   simp [weylInvariants, Algebra.mem_iInf, AlgHom.mem_equalizer]
 
 /-- On a commutative group scheme every function on a closed diagonalizable subgroup is Weyl
-invariant; for instance `O(𝔾ₘ)^W` is the whole Laurent polynomial ring `R[t, t⁻¹]`. -/
+invariant; for instance $`O(\mathbb{G}_m)^W` is the whole Laurent polynomial ring $`R[t, t^{-1}]`.
+-/
 @[simp]
 theorem weylInvariants_eq_top_of_isCocomm [Coalgebra.IsCocomm R H] : weylInvariants π hπ = ⊤ :=
   eq_top_iff.mpr fun p _ ↦ mem_weylInvariants_iff.mpr fun w hw ↦ by
@@ -171,7 +180,7 @@ section Field
 variable {k : Type u} {L : Type v} [Field k] [CommRing L] [HopfAlgebra k L]
   [Algebra.FiniteType k L]
 
-/-- **The Weyl group is finite** for a closed diagonalizable subgroup of a finite-type affine
+/-- *The Weyl group is finite* for a closed diagonalizable subgroup of a finite-type affine
 group over a field. -/
 instance finite_weylGroup (ρ : L →ₐc[k] MonoidAlgebra k X) (hρ : Function.Surjective ρ) :
     Finite (weylGroup ρ hρ) :=
@@ -185,8 +194,9 @@ section Representation
 
 variable {V : Type*} [AddCommGroup V] [Module R V] [Comodule R H V]
 
-/-- **The Weyl group preserves weight multiplicities** in every representation `V` of `G`: the
-weight spaces of `x` and `w x` for the restriction of `V` to `D(X)` have the same dimension. -/
+/-- *The Weyl group preserves weight multiplicities* in every representation {lean}`V` of $`G`: the
+weight spaces of {lean}`x` and {lean}`w x` for the restriction of {lean}`V` to $`D(X)` have the same
+dimension. -/
 theorem finrank_weightSpace_apply_of_mem_weylGroup {w : MulAut X} (hw : w ∈ weylGroup π hπ)
     (x : X) :
     Module.finrank R (DiagonalizableGroup.weightSpace V π.toCoalgHom (w x)) =
@@ -194,8 +204,8 @@ theorem finrank_weightSpace_apply_of_mem_weylGroup {w : MulAut X} (hw : w ∈ we
   obtain ⟨g, hg⟩ := (mem_weylGroup_iff π hπ).mp hw
   exact (DiagonalizableGroup.weightSpaceEquivOfNormalizes π g w hg x).finrank_eq.symm
 
-/-- **The Weyl group permutes the weights** of every representation `V` of `G`: `w x` is a weight
-of the restriction of `V` to `D(X)` exactly when `x` is. -/
+/-- *The Weyl group permutes the weights* of every representation {lean}`V` of $`G`: {lean}`w x` is
+a weight of the restriction of {lean}`V` to $`D(X)` exactly when {lean}`x` is. -/
 theorem weightSpace_apply_eq_bot_iff_of_mem_weylGroup {w : MulAut X}
     (hw : w ∈ weylGroup π hπ) (x : X) :
     DiagonalizableGroup.weightSpace V π.toCoalgHom (w x) = ⊥ ↔
@@ -214,7 +224,7 @@ attribute [local instance] Derivation.adjointComodule
 variable [Module.Finite R (Bialgebra.CotangentSpace R H)]
 variable [Module.Projective R (Bialgebra.CotangentSpace R H)]
 
-/-- **The Weyl group preserves the nontrivial adjoint weights**, the roots when `D(X)` is a split
+/-- *The Weyl group preserves the nontrivial adjoint weights*, the roots when $`D(X)` is a split
 maximal torus of a reductive group. -/
 theorem mem_nontrivialAdjointWeights_apply_iff_of_mem_weylGroup {w : MulAut X}
     (hw : w ∈ weylGroup π hπ) (α : X) :
@@ -223,7 +233,7 @@ theorem mem_nontrivialAdjointWeights_apply_iff_of_mem_weylGroup {w : MulAut X}
   exact Derivation.mem_nontrivialAdjointWeights_apply_iff π g _ (normalizerCharacterHom_comp π hπ g)
     α
 
-/-- The permutation action of the Weyl group on the nontrivial adjoint weights. When `D(X)` is a
+/-- The permutation action of the Weyl group on the nontrivial adjoint weights. When $`D(X)` is a
 split maximal torus of a reductive group, this is the action of the Weyl group on the roots. -/
 def weylGroupRootPerm : weylGroup π hπ →* Equiv.Perm (Derivation.nontrivialAdjointWeights π) where
   toFun w := Equiv.Perm.subtypePerm (w : MulAut X).toEquiv fun α ↦
@@ -237,8 +247,8 @@ theorem coe_weylGroupRootPerm_apply (w : weylGroup π hπ)
     (weylGroupRootPerm π hπ w α : X) = (w : MulAut X) α :=
   (rfl)
 
-/-- **Weight multiplicities are invariant under the Weyl group.** For a split maximal torus of a
-reductive group, `w α` is a root of the same multiplicity as `α`. -/
+/-- *Weight multiplicities are invariant under the Weyl group.* For a split maximal torus of a
+reductive group, {lean}`w α` is a root of the same multiplicity as {lean}`α`. -/
 theorem finrank_adjointWeightSpace_apply_of_mem_weylGroup {w : MulAut X}
     (hw : w ∈ weylGroup π hπ) (α : X) :
     Module.finrank R (Derivation.adjointWeightSpace π (w α)) =
@@ -250,10 +260,11 @@ end RootSpace
 
 /-! ### The action on cocharacters -/
 
-/-- **Conjugating a cocharacter of `D(X)` by a normalizing point.** The cocharacter
-`t ↦ g λ_ψ(t) g⁻¹` is the cocharacter of `D(X)` attached to `ψ ∘ w⁻¹`, where `w` is the
-automorphism of the character group induced by `g`. Thus the normalizer acts on the cocharacters
-of `D(X)` through the contragredient `ψ ↦ ψ ∘ w⁻¹` of its action on characters. -/
+/-- *Conjugating a cocharacter of $`D(X)` by a normalizing point.* The cocharacter
+$`t \mapsto g\,\lambda_\psi(t)\,g^{-1}` is the cocharacter of $`D(X)` attached to
+$`\psi \circ w^{-1}`, where $`w` is the automorphism of the character group induced by {lean}`g`.
+Thus the normalizer acts on the cocharacters of $`D(X)` through the contragredient
+$`\psi \mapsto \psi \circ w^{-1}` of its action on characters. -/
 theorem conjCocharacter_cocharacter (g : normalizerPoints π hπ) (ψ : X →* Multiplicative ℤ) :
     (π.cocharacter ψ).conjCocharacter g =
       π.cocharacter (ψ.comp (normalizerCharacterHom π hπ g⁻¹).toMonoidHom) := by
@@ -273,8 +284,8 @@ theorem conjCocharacter_cocharacter (g : normalizerPoints π hπ) (ψ : X →* M
     ((MonoidAlgebra.mapDomainBialgHom_mapDomainBialgHom ψ
       (normalizerCharacterHom π hπ g⁻¹).toMonoidHom (π x)).trans h₂.symm))
 
-/-- The normalizer carries the parabolic subgroup `P(λ)` of a cocharacter `λ` of `D(X)` to the
-parabolic subgroup of its Weyl translate. -/
+/-- The normalizer carries the parabolic subgroup $`P(\lambda)` of a cocharacter $`\lambda` of
+$`D(X)` to the parabolic subgroup of its Weyl translate. -/
 theorem conjugate_parabolicDefiningHopfIdeal_cocharacter (g : normalizerPoints π hπ)
     (ψ : X →* Multiplicative ℤ) :
     (parabolicDefiningHopfIdeal (π.cocharacter ψ)).conjugate (g : WithConv (H →ₐ[R] R)) =
@@ -282,8 +293,8 @@ theorem conjugate_parabolicDefiningHopfIdeal_cocharacter (g : normalizerPoints �
         (π.cocharacter (ψ.comp (normalizerCharacterHom π hπ g⁻¹).toMonoidHom)) := by
   rw [← conjCocharacter_cocharacter, parabolicDefiningHopfIdeal_conjCocharacter]
 
-/-- The normalizer carries the Levi subgroup `Z(λ)` of a cocharacter `λ` of `D(X)` to the Levi
-subgroup of its Weyl translate. -/
+/-- The normalizer carries the Levi subgroup $`Z(\lambda)` of a cocharacter $`\lambda` of $`D(X)` to
+the Levi subgroup of its Weyl translate. -/
 theorem conjugate_leviDefiningHopfIdeal_cocharacter (g : normalizerPoints π hπ)
     (ψ : X →* Multiplicative ℤ) :
     (leviDefiningHopfIdeal (π.cocharacter ψ)).conjugate (g : WithConv (H →ₐ[R] R)) =
@@ -291,8 +302,8 @@ theorem conjugate_leviDefiningHopfIdeal_cocharacter (g : normalizerPoints π hπ
         (π.cocharacter (ψ.comp (normalizerCharacterHom π hπ g⁻¹).toMonoidHom)) := by
   rw [← conjCocharacter_cocharacter, leviDefiningHopfIdeal_conjCocharacter]
 
-/-- The normalizer carries the unipotent subgroup `U(λ)` of a cocharacter `λ` of `D(X)` to the
-unipotent subgroup of its Weyl translate. -/
+/-- The normalizer carries the unipotent subgroup $`U(\lambda)` of a cocharacter $`\lambda` of
+$`D(X)` to the unipotent subgroup of its Weyl translate. -/
 theorem conjugate_unipotentDefiningHopfIdeal_cocharacter (g : normalizerPoints π hπ)
     (ψ : X →* Multiplicative ℤ) :
     (π.cocharacter ψ).unipotentDefiningHopfIdeal.conjugate (g : WithConv (H →ₐ[R] R)) =

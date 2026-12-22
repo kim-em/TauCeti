@@ -12,13 +12,16 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Characterization
 import TauCeti.Algebra.Coalgebra.Cocommutative
 import TauCeti.Algebra.Coalgebra.Comodule.Weight.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutative groups of semisimple elements are diagonalizable
 
-Let `H` be the coordinate Hopf algebra of a reduced commutative affine group of finite type over
-an algebraically closed field `k`. If every `k`-point of the group is semisimple, then the group
-is diagonalizable: the group-like elements span `H`. If the group is moreover connected, it is a
+Let $`H` be the coordinate Hopf algebra of a reduced commutative affine group of finite type over
+an algebraically closed field $`k`. If every $`k`-point of the group is semisimple, then the group
+is diagonalizable: the group-like elements span $`H`. If the group is moreover connected, it is a
 torus.
 
 On a finite-dimensional representation the points act by pairwise-commuting semisimple
@@ -26,32 +29,32 @@ operators, so the representation is the sum of the joint eigenspaces of these op
 nonzero joint eigenvector spans a line stable under every point, and point separation on the
 reduced coordinate ring makes that line a subcomodule; hence the vector is a weight vector.
 Applying this to the finite-dimensional subcomodules of the regular representation shows that
-group-like elements span `H`.
+group-like elements span $`H`.
 
-Conversely, every point of a diagonalizable group is semisimple, and its coordinate Hopf algebra
-is cocommutative. Combined with the reconstruction theorem
-`TauCeti.DiagonalizableGroup.essImage_coordinateRingFunctor`, this characterizes diagonalizable
-groups among reduced affine groups of finite type. Connectedness is not required for this
-characterization, so it also applies to smooth finite diagonalizable groups.
+Conversely, every point of a diagonalizable group is semisimple, and its coordinate Hopf algebra is
+cocommutative. Combined with the reconstruction theorem
+{name}`TauCeti.DiagonalizableGroup.essImage_coordinateRingFunctor`, this characterizes
+diagonalizable groups among reduced affine groups of finite type. Connectedness is not required for
+this characterization, so it also applies to smooth finite diagonalizable groups.
 
-Reducedness cannot be dropped: in characteristic `p`, the group `αₚ` has only the identity point,
-which is semisimple, but it is not diagonalizable.
+Reducedness cannot be dropped: in characteristic $`p`, the group $`\alpha_p` has only the identity
+point, which is semisimple, but it is not diagonalizable.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.groupLikeSetSpan_eq_top_of_isSemisimplePoint`: a reduced commutative
+* {forward}`TauCeti.HopfAlgebra.groupLikeSetSpan_eq_top_of_isSemisimplePoint`: a reduced commutative
   affine group whose points are semisimple is diagonalizable.
-* `TauCeti.torusCommHopfAlgProperty_of_isSemisimplePoint`: if it is moreover connected, it is a
-  torus.
-* `TauCeti.DiagonalizableGroup.groupLikeSpannedProperty_iff_isCocomm_and_forall_isSemisimplePoint`:
+* {forward}`TauCeti.torusCommHopfAlgProperty_of_isSemisimplePoint`: if it is moreover connected, it
+  is a torus.
+* {forward}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty_iff_isCocomm_and_forall_isSemisimplePoint`:
   a reduced affine group is diagonalizable exactly when it is commutative and its points are
   semisimple.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.4 and 3.2.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.4 and 3.2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
 -/
 
 public section
@@ -68,7 +71,7 @@ namespace HopfAlgebra
 variable (k : Type u) (H : Type u) [Field k] [CommRing H] [HopfAlgebra k H]
 variable [IsAlgClosed k] [Algebra.FiniteType k H] [IsReduced H] [Coalgebra.IsCocomm k H]
 
-/-- **A reduced commutative affine group whose points are all semisimple is diagonalizable.**
+/-- *A reduced commutative affine group whose points are all semisimple is diagonalizable.*
 Over an algebraically closed field, the coordinate Hopf algebra of such a group of finite type is
 spanned by its group-like elements. -/
 theorem groupLikeSetSpan_eq_top_of_isSemisimplePoint
@@ -90,7 +93,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 variable (H : FiniteTypeCommHopfAlgCat.{u, u} k)
 variable [IsReduced H] [Coalgebra.IsCocomm k H] [ConnectedSpace (PrimeSpectrum H)]
 
-/-- **A reduced connected commutative affine group whose points are all semisimple is a torus.**
+/-- *A reduced connected commutative affine group whose points are all semisimple is a torus.*
 This holds over an algebraically closed field, for a group of finite type. -/
 theorem torusCommHopfAlgProperty_of_isSemisimplePoint
     (hss : ∀ g : WithConv (H →ₐ[k] k), HopfAlgebra.IsSemisimplePoint g) :

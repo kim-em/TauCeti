@@ -28,7 +28,9 @@ nonreduced rings and rings of bad characteristic, and across all isogeny types.
 * {forward}`TauCeti.DynkinType.ChevalleyDatum.chevalleyRootSubgroupToralCoordinateMap_surjective`:
   every factored root coordinate map of $`D` is unconditionally surjective over $`\mathbb{Z}`.
 * {forward}`TauCeti.DynkinType.ChevalleyDatum.isClosedImmersion_rootSubgroup`: every root morphism
-  `D.rootSubgroup γ : 𝔾ₐ ⟶ D.groupScheme` is unconditionally a closed immersion over $`\mathbb{Z}`.
+  {name}`TauCeti.DynkinType.ChevalleyDatum.rootSubgroup` of $`D` at a root $`\gamma`, from
+  $`\mathbb{G}_a` to the group scheme of $`D`, is unconditionally a closed immersion
+  over $`\mathbb{Z}`.
 * {forward}`TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints_injective`: every root subgroup of
   $`D` is injective on $`A`-points over every commutative ring.
 

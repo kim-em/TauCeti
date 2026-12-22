@@ -10,14 +10,16 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 
+set_option doc.verso true
+
 /-!
 # Connected finite diagonalizable groups and kernels
 
-Over a field of characteristic `p`, a finite diagonalizable group is geometrically
-connected exactly when its character group is a `p`-group. In particular, the finite
-kernel of `D(N) → D(M)` is geometrically connected exactly when the character cokernel
-`N / range f` is a `p`-group. Ordinary connectedness gives the same criterion over
-any connected commutative base ring of prime characteristic `p`.
+Over a field of characteristic $`p`, a finite diagonalizable group is geometrically
+connected exactly when its character group is a $`p`-group. In particular, the finite
+kernel of $`D(N) \to D(M)` is geometrically connected exactly when the character cokernel
+$`N / \operatorname{range}(f)` is a $`p`-group. Ordinary connectedness gives the same criterion over
+any connected commutative base ring of prime characteristic $`p`.
 
 These statements detect infinitesimal finite kernels without assuming smoothness
 of either ambient group. They complement the prime-to-characteristic criterion for
@@ -25,8 +27,8 @@ of either ambient group. They complement the prime-to-characteristic criterion f
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -39,8 +41,8 @@ universe u v
 
 variable (k : Type u) [Field k] (p : ℕ)
 
-/-- The diagonalizable group of an abelian `p`-group is geometrically connected
-in exponential characteristic `p`, even when the character group is infinite. -/
+/-- The diagonalizable group of an abelian {lean}`p`-group is geometrically connected
+in exponential characteristic {lean}`p`, even when the character group is infinite. -/
 theorem geometricallyConnected_of_isPGroup [ExpChar k p] {G : Type v} [CommGroup G]
     (hG : IsPGroup p G) :
     geometricallyConnectedCommHopfAlgProperty k (CommHopfAlgCat.of k (MonoidAlgebra k G)) := by
@@ -54,10 +56,10 @@ theorem geometricallyConnected_of_isPGroup [ExpChar k p] {G : Type v} [CommGroup
 
 variable [Fact p.Prime] [CharP k p]
 
-/-- A finite diagonalizable group in characteristic `p` is geometrically connected
-if and only if its character group is a `p`-group.
+/-- A finite diagonalizable group in characteristic {lean}`p` is geometrically connected
+if and only if its character group is a {lean}`p`-group.
 
-Use `rw [geometricallyConnected_iff_isPGroup k p G]` to supply the characteristic
+Use {tactic}`rw [geometricallyConnected_iff_isPGroup k p G]` to supply the characteristic
 explicitly when rewriting a geometric connectedness goal. -/
 theorem geometricallyConnected_iff_isPGroup (G : Type v) [CommGroup G] [Finite G] :
     geometricallyConnectedCommHopfAlgProperty k (CommHopfAlgCat.of k (MonoidAlgebra k G)) ↔
@@ -70,9 +72,9 @@ variable {M N : Type v} [CommGroup M] [CommGroup N] (f : M →* N)
 variable [Finite (N ⧸ f.range)]
 
 /-- A finite diagonalizable-group kernel over a connected commutative ring of prime
-characteristic `p` is connected if and only if the character cokernel is a `p`-group.
+characteristic {lean}`p` is connected if and only if the character cokernel is a {lean}`p`-group.
 
-Use `rw [connectedSpace_kernelCoordinate_iff_isPGroup R p f]` to supply the
+Use {tactic}`rw [connectedSpace_kernelCoordinate_iff_isPGroup R p f]` to supply the
 characteristic explicitly when rewriting a connectedness goal. -/
 theorem connectedSpace_kernelCoordinate_iff_isPGroup
     (R : Type u) [CommRing R] [ConnectedSpace (PrimeSpectrum R)]
@@ -86,10 +88,10 @@ theorem connectedSpace_kernelCoordinate_iff_isPGroup
   exact (PrimeSpectrum.homeomorphOfRingEquiv e).connectedSpace_iff.trans
     (connectedSpace_primeSpectrum_monoidAlgebra_iff_isPGroup R (N ⧸ f.range) p)
 
-/-- A finite diagonalizable-group kernel in characteristic `p` is geometrically
-connected if and only if the character cokernel is a `p`-group.
+/-- A finite diagonalizable-group kernel in characteristic {lean}`p` is geometrically
+connected if and only if the character cokernel is a {lean}`p`-group.
 
-Use `rw [geometricallyConnected_kernelCoordinate_iff_isPGroup k p f]` to supply the
+Use {tactic}`rw [geometricallyConnected_kernelCoordinate_iff_isPGroup k p f]` to supply the
 characteristic explicitly when rewriting a geometric connectedness goal. -/
 theorem geometricallyConnected_kernelCoordinate_iff_isPGroup :
     geometricallyConnectedCommHopfAlgProperty k

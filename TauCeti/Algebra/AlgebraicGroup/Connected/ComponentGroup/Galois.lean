@@ -12,11 +12,13 @@ public import TauCeti.RingTheory.Spectrum.Prime.Action
 public import TauCeti.Topology.ConnectedComponents
 import Mathlib.Topology.Algebra.OpenSubgroup
 
+set_option doc.verso true
+
 /-!
 # Galois action on geometric component groups
 
-For a finite-type affine group over a field `k`, take the connected components after
-extension to an algebraic closure of `k`. The absolute Galois group acts through the scalar
+For a finite-type affine group over a field $`k`, take the connected components after
+extension to an algebraic closure of $`k`. The absolute Galois group acts through the scalar
 factor of its coordinate ring. This action preserves the component-group multiplication, and
 the surjection from geometric points to components is equivariant for postcomposition on points.
 
@@ -29,11 +31,14 @@ required.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5 (the group of connected components).
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§6.7 and 16.
+* J. S. Milne, _Algebraic Groups_ (2017), §5 (the group of connected components).
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§6.7 and 16.
 
-The construction uses `ScalarAut.instMulSemiringAction`, the action of automorphisms on
-`PrimeSpectrum`, and `rationalComponentMap` over the algebraic closure.
+The construction uses
+{name (full := TauCeti.ScalarAut.instMulSemiringAction)}`ScalarAut.instMulSemiringAction`, the
+action of automorphisms on {name}`PrimeSpectrum`, and
+{name (full := TauCeti.FiniteTypeCommHopfAlgCat.rationalComponentMap)}`rationalComponentMap` over
+the algebraic closure.
 -/
 
 public section
@@ -68,8 +73,8 @@ noncomputable def geometricComponentMap (H : FiniteTypeCommHopfAlgCat.{u, u} k) 
   (rationalComponentMap (baseChange (K := AlgebraicClosure k) H)).comp
     (AlgHom.baseChangePointsMulEquiv (K := AlgebraicClosure k)).toMonoidHom
 
-/-- On geometric points the component map is the rational component map after the usual
-base-change adjunction. Use with `rw` to retain the geometric-point API under `simp`. -/
+/-- On geometric points the component map is the rational component map after the usual base-change
+adjunction. Use with {tactic}`rw` to retain the geometric-point API under {tactic}`simp`. -/
 theorem geometricComponentMap_apply (H : FiniteTypeCommHopfAlgCat.{u, u} k)
     (g : WithConv (H →ₐ[k] AlgebraicClosure k)) :
     geometricComponentMap H g =

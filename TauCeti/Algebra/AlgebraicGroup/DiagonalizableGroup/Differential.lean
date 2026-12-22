@@ -9,27 +9,30 @@ public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Differential
 public import TauCeti.LinearAlgebra.Eigenspace.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiated actions of diagonalizable groups
 
-Let `π : H →ₐc[R] R[X]` be the coordinate morphism of a homomorphism `D(X) → G`, and let
-`V` be a representation of `G`. A tangent vector `d` of `D(X)` acts on the `x`-weight space
-of `V` by the scalar `d(x)`. Thus, over a field, every tangent vector coming from `D(X)`
-acts diagonally, and in particular semisimply, on `V`.
+Let $`\pi`, an $`R`-bialgebra morphism from $`H` to $`R[X]`, be the coordinate morphism of a
+homomorphism $`D(X) \to G`, and let $`V` be a representation of $`G`. A tangent vector $`d` of
+$`D(X)` acts on the $`x`-weight space of $`V` by the scalar $`d(x)`. Thus, over a field, every
+tangent vector coming from $`D(X)` acts diagonally, and in particular semisimply, on $`V`.
 
 These results apply to the differentiated action of a split central torus on a rational
-representation. They require neither finite dimension nor characteristic zero. The weight
-formula works over any commutative ring and even for a commutative monoid `X`, without an
-antipode. In positive characteristic distinct characters can have the same differential;
-the weight-space inclusion in an eigenspace need not be an equality. On a torsion-free comodule
-over a domain, equality holds whenever the tangent vector separates characters
-(`weightSpace_eq_eigenspace_differential_of_injective`).
+representation. They require neither finite dimension nor characteristic zero. The weight formula
+works over any commutative ring and even for a commutative monoid $`X`, without an antipode. In
+positive characteristic distinct characters can have the same differential; the weight-space
+inclusion in an eigenspace need not be an equality. On a torsion-free comodule over a domain,
+equality holds whenever the tangent vector separates characters
+({forward (full := TauCeti.DiagonalizableGroup.weightSpace_eq_eigenspace_differential_of_injective)}`weightSpace_eq_eigenspace_differential_of_injective`).
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and I.7.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12 and 22.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and I.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12 and 22.
 -/
 
 public section
@@ -83,8 +86,9 @@ theorem iSup_eigenspace_differential_eq_top (π : H →ₐc[R] MonoidAlgebra R X
   refine iSup_le fun x ↦ (weightSpace_le_eigenspace_differential V π d x).trans ?_
   exact le_iSup _ _
 
-/-- When a tangent vector of `D(X)` separates characters in a domain `R` and `V` is torsion-free,
-each character space equals the corresponding eigenspace of the differentiated action. -/
+/-- When a tangent vector of $`D(X)` separates characters in a domain {lean}`R` and {lean}`V` is
+torsion-free, each character space equals the corresponding eigenspace of the differentiated action.
+-/
 theorem weightSpace_eq_eigenspace_differential_of_injective [IsDomain R] [Module.IsTorsionFree R V]
     (π : H →ₐc[R] MonoidAlgebra R X)
     (d : Derivation R (MonoidAlgebra R X) (Bialgebra.CounitAlgebra R (MonoidAlgebra R X) R))

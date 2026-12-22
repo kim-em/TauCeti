@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Exact
 public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 public import TauCeti.Algebra.Bialgebra.GroupLike.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness in intrinsic character coordinates
@@ -17,21 +20,21 @@ character sequence is short exact in the opposite direction. The characters are 
 group-like elements of the coordinate Hopf algebras.
 
 The statement requires no choice of presentations, finite generation, or smoothness.
-In particular, it retains infinitesimal kernels such as `μ_p` in characteristic `p`.
+In particular, it retains infinitesimal kernels such as $`\mu_p` in characteristic $`p`.
 The general form requires group-like elements to span all three coordinate algebras
 and to be linearly independent in the middle and last ones. Over a domain, linear
 independence holds for torsion-free modules and hence automatically over a field.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.isShortExact_iff_mapGroupLike_of_linearIndependent`: the
+* {forward}`TauCeti.DiagonalizableGroup.isShortExact_iff_mapGroupLike_of_linearIndependent`: the
   criterion over a commutative ring.
-* `TauCeti.DiagonalizableGroup.isShortExact_iff_mapGroupLike`: the specialization to
+* {forward}`TauCeti.DiagonalizableGroup.isShortExact_iff_mapGroupLike`: the specialization to
   torsion-free middle and last coordinate algebras over a ring without zero divisors.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9.
 -/
 
 public section
@@ -54,10 +57,10 @@ variable (p : Q ⟶ G) (i : G ⟶ N)
 include hQ hG hN
 
 include hGl hNl in
-/-- Over a commutative ring, let `p : Q ⟶ G` and `i : G ⟶ N` be morphisms of commutative Hopf
-algebras spanned by their group-like elements, which are linearly independent in `G` and
-`N`. The sequence of affine groups is short exact if and only if the induced sequence of
-group-like elements is short exact in the opposite direction. -/
+/-- Over a commutative ring, let $`p : Q \longrightarrow G` and $`i : G \longrightarrow N` be
+morphisms of commutative Hopf algebras spanned by their group-like elements, which are linearly
+independent in {lean}`G` and {lean}`N`. The sequence of affine groups is short exact if and only if
+the induced sequence of group-like elements is short exact in the opposite direction. -/
 theorem isShortExact_iff_mapGroupLike_of_linearIndependent :
     CommHopfAlgCat.IsShortExact p i ↔
       Function.Injective p.hom.mapGroupLike ∧
@@ -90,10 +93,10 @@ theorem isShortExact_iff_mapGroupLike_of_linearIndependent :
     · exact iff_of_false (fun h ↦ hp (BialgHom.mapGroupLike_injective h.faithfullyFlat.injective))
         (fun h ↦ hp h.1)
 
-/-- Over a ring without zero divisors, let `p : Q ⟶ G` and `i : G ⟶ N` be morphisms of
-commutative Hopf algebras spanned by their group-like elements, with `G` and `N` torsion-free.
-They form a short exact sequence of affine groups exactly when the induced sequence of
-group-like elements is short exact in the opposite direction. -/
+/-- Over a ring without zero divisors, let $`p : Q \longrightarrow G` and $`i : G \longrightarrow N`
+be morphisms of commutative Hopf algebras spanned by their group-like elements, with {lean}`G` and
+{lean}`N` torsion-free. They form a short exact sequence of affine groups exactly when the induced
+sequence of group-like elements is short exact in the opposite direction. -/
 theorem isShortExact_iff_mapGroupLike [NoZeroDivisors R]
     [Module.IsTorsionFree R G] [Module.IsTorsionFree R N] :
     CommHopfAlgCat.IsShortExact p i ↔

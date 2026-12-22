@@ -10,35 +10,43 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Points
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import TauCeti.Algebra.Bialgebra.MonoidAlgebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocharacters through a diagonalizable subgroup
 
-Let `π : H →ₐc[R] R[X]` present a group morphism `D(X) → G = Spec H` from the diagonalizable
-group of a commutative group `X`, for instance a chosen split maximal torus. A cocharacter
-`ψ : X →* Multiplicative ℤ` of `D(X)` gives the cocharacter `λ = π.cocharacter ψ` of `G`, the
-composite `𝔾ₘ → D(X) → G`. On points it sends a unit `u` to the image in `G` of the point of
-`D(X)` whose character is `χ ↦ u ^ ⟨χ, ψ⟩`.
+Let $`\pi`, a bialgebra homomorphism from $`H` to $`R[X]`, present a group morphism
+$`D(X) \to G = \operatorname{Spec} H` from the diagonalizable group of a commutative group $`X`, for
+instance a chosen split maximal torus. A cocharacter $`\psi`, a monoid homomorphism from $`X` to
+{lean}`Multiplicative ℤ`, of $`D(X)` gives the cocharacter
+$`\lambda = \operatorname{cocharacter}_\pi(\psi)` of $`G`, the composite
+$`\mathbb{G}_m \to D(X) \to G`. On points it sends a unit $`u` to the image in $`G` of the point of
+$`D(X)` whose character is $`\chi \mapsto u^{\langle \chi, \psi \rangle}`.
 
 ## Main declarations
 
-* `BialgHom.cocharacter`: the cocharacter `𝔾ₘ → D(X) → G` of a cocharacter of `D(X)`, with
-  point formula `BialgHom.pointsHom_cocharacter`.
-* `BialgHom.cocharacter_id_single`: evaluation of a cocharacter on a group-algebra monomial.
-* `BialgHom.cocharacter_id_comp`: composition with a diagonalizable-group cocharacter.
-* `BialgHom.ker_le_ker_cocharacter`: the cocharacter kills the functions vanishing on `D(X)`.
-* `BialgHom.pointsHom_cocharacter_mul` and `BialgHom.cocharacter_pow`: products and powers of
-  cocharacters of `D(X)`.
-* `BialgHom.weightSpace_cocharacter`: the weight spaces of a representation for the cocharacter
-  of `ψ` are the sums of its `D(X)`-weight spaces over the characters with a given pairing
-  with `ψ`. In particular a vector of weight `χ` for `D(X)` has weight `⟨χ, ψ⟩` for the
-  cocharacter (`BialgHom.weightSpace_le_weightSpace_cocharacter`).
-* `BialgHom.basePointsRepresentation_pointsHom_of_mem_weightSpace`: a point `l(s)` of a
-  cocharacter `l` acts on an `m`-weight vector of `l` by multiplication by `s ^ m`.
+* {forward}`BialgHom.cocharacter`: the cocharacter $`\mathbb{G}_m \to D(X) \to G` of a cocharacter
+  of $`D(X)`, with point formula {forward}`BialgHom.pointsHom_cocharacter`.
+* {forward}`BialgHom.cocharacter_id_single`: evaluation of a cocharacter on a group-algebra
+  monomial.
+* {forward}`BialgHom.cocharacter_id_comp`: composition with a diagonalizable-group cocharacter.
+* {forward}`BialgHom.ker_le_ker_cocharacter`: the cocharacter kills the functions vanishing on
+  $`D(X)`.
+* {forward}`BialgHom.pointsHom_cocharacter_mul` and {forward}`BialgHom.cocharacter_pow`: products
+  and powers of cocharacters of $`D(X)`.
+* {forward}`BialgHom.weightSpace_cocharacter`: the weight spaces of a representation for the
+  cocharacter of $`\psi` are the sums of its $`D(X)`-weight spaces over the characters with a given
+  pairing with $`\psi`. In particular a vector of weight $`\chi` for $`D(X)` has weight
+  $`\langle\chi, \psi\rangle` for the cocharacter
+  ({forward}`BialgHom.weightSpace_le_weightSpace_cocharacter`).
+* {forward}`BialgHom.basePointsRepresentation_pointsHom_of_mem_weightSpace`: a point $`l(s)` of a
+  cocharacter $`l` acts on an $`m`-weight vector of $`l` by multiplication by $`s^m`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
 -/
 
 public section
@@ -54,14 +62,14 @@ universe u v w x
 variable {R : Type u} {H : Type v} {X : Type w} [CommRing R] [CommRing H] [Bialgebra R H]
   [CommGroup X] (π : H →ₐc[R] MonoidAlgebra R X)
 
-/-- The cocharacter `𝔾ₘ → D(X) → G` given by a cocharacter `ψ` of the diagonalizable group
-`D(X)`, where `π` presents the group morphism `D(X) → G`. -/
+/-- The cocharacter $`\mathbb{G}_m \to D(X) \to G` given by a cocharacter {lean}`ψ` of the
+diagonalizable group $`D(X)`, where {lean}`π` presents the group morphism $`D(X) \to G`. -/
 noncomputable def cocharacter (ψ : X →* Multiplicative ℤ) : H →ₐc[R] LaurentPolynomial R :=
   (AddMonoidAlgebra.toMultiplicativeBialgEquiv R R ℤ).symm.toBialgHom.comp
     ((MonoidAlgebra.mapDomainBialgHom R ψ).comp π)
 
-/-- In the group-algebra presentation of `𝔾ₘ`, the cocharacter of `ψ` is `π` followed by the map
-of group algebras induced by `ψ`. -/
+/-- In the group-algebra presentation of $`\mathbb{G}_m`, the cocharacter of {lean}`ψ` is {lean}`π`
+followed by the map of group algebras induced by {lean}`ψ`. -/
 @[simp]
 theorem toMultiplicativeBialgEquiv_comp_cocharacter (ψ : X →* Multiplicative ℤ) :
     (AddMonoidAlgebra.toMultiplicativeBialgEquiv R R ℤ).toBialgHom.comp (π.cocharacter ψ) =
@@ -79,15 +87,16 @@ theorem cocharacter_id_single (ψ : X →* Multiplicative ℤ) (χ : X) (r : R) 
     MonoidAlgebra.mapDomainBialgHom_single, BialgEquiv.toBialgHom_eq_ofClass,
     BialgHom.coe_ofClass, AddMonoidAlgebra.toMultiplicativeBialgEquiv_symm_single]
 
-/-- Composing a diagonalizable-group cocharacter with `π` gives the cocharacter through `π`. -/
+/-- Composing a diagonalizable-group cocharacter with {lean}`π` gives the cocharacter through
+{lean}`π`. -/
 @[simp]
 theorem cocharacter_id_comp (ψ : X →* Multiplicative ℤ) :
     ((BialgHom.id R (MonoidAlgebra R X)).cocharacter ψ).comp π = π.cocharacter ψ := by
   ext h : 1
   simp only [cocharacter, BialgHom.comp_apply, BialgHom.id_apply]
 
-/-- The cocharacter of `ψ` factors through `D(X)`, so it kills every function vanishing on
-`D(X)`. -/
+/-- The cocharacter of {lean}`ψ` factors through $`D(X)`, so it kills every function vanishing on
+$`D(X)`. -/
 theorem ker_le_ker_cocharacter (ψ : X →* Multiplicative ℤ) :
     RingHom.ker π.toAlgHom.toRingHom ≤ RingHom.ker (π.cocharacter ψ).toAlgHom.toRingHom := by
   intro h hh
@@ -100,8 +109,10 @@ section Points
 
 variable {A : Type x} [CommRing A] [Algebra R A]
 
-/-- The cocharacter of `ψ` sends a unit `u` to the image in `G` of the point
-`DiagonalizableGroup.cocharPoints ψ` of `D(X)` at `u`, whose character is `χ ↦ u ^ ⟨χ, ψ⟩`. -/
+/-- The cocharacter of {lean}`ψ` sends a unit {lean}`u` to the image in $`G` of the point
+{name}`DiagonalizableGroup.cocharPoints` applied to {lean}`ψ` of $`D(X)` at {lean}`u`, whose
+character is $`\chi \mapsto u^{\langle \chi, \psi \rangle}`.
+-/
 theorem pointsHom_cocharacter (ψ : X →* Multiplicative ℤ) (u : Aˣ) :
     Cocharacter.pointsHom A (π.cocharacter ψ) u =
       BialgHom.mapDomain π
@@ -127,7 +138,7 @@ theorem pointsHom_cocharacter (ψ : X →* Multiplicative ℤ) (u : Aˣ) :
   rw [Cocharacter.pointsHom_apply, cocharacter, BialgHom.mapDomain_comp, BialgHom.mapDomain_comp,
     MonoidHom.comp_apply, MonoidHom.comp_apply, hG, hP]
 
-/-- The product of two cocharacters of `D(X)` acts on points as the product of their actions. -/
+/-- The product of two cocharacters of $`D(X)` acts on points as the product of their actions. -/
 theorem pointsHom_cocharacter_mul (ψ ψ' : X →* Multiplicative ℤ) (u : Aˣ) :
     Cocharacter.pointsHom A (π.cocharacter (ψ * ψ')) u =
       Cocharacter.pointsHom A (π.cocharacter ψ) u *
@@ -139,7 +150,7 @@ theorem pointsHom_cocharacter_mul (ψ ψ' : X →* Multiplicative ℤ) (u : Aˣ)
   simp only [map_mul, MonoidHom.mul_apply, DiagonalizableGroup.pointsMulEquiv_cocharPoints,
     toAdd_mul, zpow_add]
 
-/-- The trivial cocharacter of `D(X)` sends every unit to the identity point. -/
+/-- The trivial cocharacter of $`D(X)` sends every unit to the identity point. -/
 @[simp]
 theorem pointsHom_cocharacter_one (u : Aˣ) :
     Cocharacter.pointsHom A (π.cocharacter (1 : X →* Multiplicative ℤ)) u = 1 := by
@@ -152,8 +163,8 @@ theorem pointsHom_cocharacter_one (u : Aˣ) :
 
 end Points
 
-/-- The `n`-th power of a cocharacter of `D(X)` gives the `n`-th power `t ↦ λ(tⁿ)` of its
-cocharacter. -/
+/-- The {lean}`n`-th power of a cocharacter of $`D(X)` gives the {lean}`n`-th power
+$`t \mapsto \lambda(t^n)` of its cocharacter. -/
 theorem cocharacter_pow (ψ : X →* Multiplicative ℤ) (n : ℤ) :
     π.cocharacter (ψ ^ n) = (π.cocharacter ψ).powCocharacter n := by
   ext h : 1
@@ -169,8 +180,8 @@ theorem cocharacter_pow (ψ : X →* Multiplicative ℤ) (n : ℤ) :
       toAdd_zpow, smul_eq_mul]
     rw [mul_comm]
 
-/-- The weight-`n` space of a representation for the cocharacter of `ψ` is the sum of the
-`D(X)`-weight spaces of the characters `χ` with `⟨χ, ψ⟩ = n`. -/
+/-- The weight-{lean}`n` space of a representation for the cocharacter of {lean}`ψ` is the sum of
+the $`D(X)`-weight spaces of the characters $`\chi` with $`\langle\chi, \psi\rangle = n`. -/
 theorem weightSpace_cocharacter (V : Type*) [AddCommMonoid V] [Module R V] [Comodule R H V]
     (ψ : X →* Multiplicative ℤ) (n : ℤ) :
     DiagonalizableGroup.weightSpace V
@@ -184,7 +195,8 @@ theorem weightSpace_cocharacter (V : Type*) [AddCommMonoid V] [Module R V] [Como
   rw [Set.mem_preimage, Set.mem_singleton_iff, DiagonalizableGroup.pairing_def]
   exact ⟨fun h ↦ by rw [h, toAdd_ofAdd], fun h ↦ by rw [← h, ofAdd_toAdd]⟩
 
-/-- A vector of weight `χ` for `D(X)` has weight `⟨χ, ψ⟩` for the cocharacter of `ψ`. -/
+/-- A vector of weight {lean}`χ` for $`D(X)` has weight $`\langle\chi, \psi\rangle` for the
+cocharacter of {lean}`ψ`. -/
 theorem weightSpace_le_weightSpace_cocharacter (V : Type*) [AddCommMonoid V] [Module R V]
     [Comodule R H V] (ψ : X →* Multiplicative ℤ) (χ : X) :
     DiagonalizableGroup.weightSpace V π.toCoalgHom χ ≤
@@ -196,8 +208,8 @@ theorem weightSpace_le_weightSpace_cocharacter (V : Type*) [AddCommMonoid V] [Mo
   exact le_iSup₂ (f := fun χ' (_ : DiagonalizableGroup.pairing χ' ψ =
     DiagonalizableGroup.pairing χ ψ) ↦ DiagonalizableGroup.weightSpace V π.toCoalgHom χ') χ rfl
 
-/-- A point `l(s)` of a cocharacter `l : H →ₐc[R] R[T;T⁻¹]` acts on the `m`-weight space of
-`l` by multiplication by `s ^ m`. -/
+/-- A point $`l(s)` of a cocharacter $`l`, a bialgebra homomorphism from $`H` to $`R[T;T^{-1}]`,
+acts on the {lean}`m`-weight space of {lean}`l` by multiplication by $`s^m`. -/
 theorem basePointsRepresentation_pointsHom_of_mem_weightSpace
     {R H V : Type*} [CommRing R] [CommRing H] [HopfAlgebra R H]
     [AddCommMonoid V] [Module R V] [Comodule R H V]

@@ -9,12 +9,14 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.Product
 import TauCeti.Algebra.Bialgebra.MonoidAlgebra.Product
 
+set_option doc.verso true
+
 /-!
 # Products of diagonalizable groups
 
-The coordinate Hopf algebra of `D(G × H)` is the tensor product of the coordinate Hopf
-algebras of `D(G)` and `D(H)`. This bundles the group-algebra product equivalence
-`TauCeti.MonoidAlgebra.prodTensorBialgEquiv` in the finite-type category. Over a field, it
+The coordinate Hopf algebra of $`D(G \times H)` is the tensor product of the coordinate Hopf
+algebras of $`D(G)` and $`D(H)`. This bundles the group-algebra product equivalence
+{name}`TauCeti.MonoidAlgebra.prodTensorBialgEquiv` in the finite-type category. Over a field, it
 follows that a product of diagonalizable groups is diagonalizable.
 -/
 

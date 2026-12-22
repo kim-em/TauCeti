@@ -10,57 +10,69 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Points
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Descent
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 public import TauCeti.Algebra.HopfAlgebra.WeilRestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight decomposition of a representation of the Deligne torus
 
-The diagonal `d : 𝔾ₘ → S`, `r ↦ 1 ⊗ r`, and the weight `w = d ∘ inv : 𝔾ₘ → S` of the Deligne
-torus `S = Res_{ℂ/ℝ} 𝔾ₘ` are homomorphisms of real algebraic groups. This file constructs them on
-coordinate rings, as the cocharacters `TauCeti.DeligneTorus.diagonalCocharacter` and
-`TauCeti.DeligneTorus.weightCocharacter` of `S`: the diagonal is the unit `𝔾ₘ → Res_{ℂ/ℝ} 𝔾_{m,ℂ}`
-of the adjunction between base change and Weil restriction. On points they are the maps
-`TauCeti.DeligneTorus.diagonal` and `TauCeti.DeligneTorus.weight`.
+The diagonal $`d : \mathbb{G}_m \to S`, $`r \mapsto 1 \otimes r`, and the weight
+$`w = d \circ \operatorname{inv} : \mathbb{G}_m \to S` of the Deligne torus
+$`S = \operatorname{Res}_{\mathbb{C}/\mathbb{R}} \mathbb{G}_m` are homomorphisms of real algebraic
+groups. This file constructs them on coordinate rings, as the cocharacters
+{forward}`TauCeti.DeligneTorus.diagonalCocharacter` and
+{forward}`TauCeti.DeligneTorus.weightCocharacter` of $`S`: the diagonal is the unit
+$`\mathbb{G}_m \to \operatorname{Res}_{\mathbb{C}/\mathbb{R}} \mathbb{G}_{m,\mathbb{C}}` of the
+adjunction between base change and Weil restriction. On points they are the maps
+{name}`TauCeti.DeligneTorus.diagonal` and {name}`TauCeti.DeligneTorus.weight`.
 
-Restricting a representation `h : S → GL(M)` of the Deligne torus along `w` gives the
-representation `w_h = h ∘ w` of `𝔾ₘ` on `M` (`TauCeti.DeligneTorus.weightComodule`), whose
-weight decomposition `M = ⊕ₙ Mₙ` is the **weight decomposition** of `M`: the point `w(r)` acts
-on `Mₙ` by `rⁿ`. For a rational Hodge structure, `Mₙ` is the part of weight `n`.
+Restricting a representation $`h : S \to \operatorname{GL}(M)` of the Deligne torus along $`w` gives
+the representation $`w_h = h \circ w` of $`\mathbb{G}_m` on $`M`
+({forward}`TauCeti.DeligneTorus.weightComodule`), whose weight decomposition $`M = \bigoplus_n M_n`
+is the *weight decomposition* of $`M`: the point $`w(r)` acts on $`M_n` by $`r^n`. For a rational
+Hodge structure, $`M_n` is the part of weight $`n`.
 
-Now let `V` be a `ℚ`-vector space and `h` a representation of `S` on `ℝ ⊗[ℚ] V`. A
-representation of `𝔾ₘ` on `V` over `ℚ` is a cocharacter of `GL(V)` defined over `ℚ`, so the
-weight `w_h` *descends to `ℚ`* when it is the scalar extension of a `ℚ[T;T⁻¹]`-comodule on `V`.
-The **rational weight criterion** says that this happens exactly when the real weight
-decomposition is the scalar extension of an internal `ℚ`-grading of `V`
-(`TauCeti.DeligneTorus.exists_weightComodule_eq_iff`). The homomorphism `h` itself need not be
-defined over `ℚ`.
+Now let $`V` be a $`\mathbb{Q}`-vector space and $`h` a representation of $`S` on
+$`\mathbb{R} \otimes_{\mathbb{Q}} V`. A representation of $`\mathbb{G}_m` on $`V` over $`\mathbb{Q}`
+is a cocharacter of $`\operatorname{GL}(V)` defined over $`\mathbb{Q}`, so the weight $`w_h`
+_descends to $`\mathbb{Q}`_ when it is the scalar extension of a $`\mathbb{Q}[T;T^{-1}]`-comodule on
+$`V`. The *rational weight criterion* says that this happens exactly when the real weight
+decomposition is the scalar extension of an internal $`\mathbb{Q}`-grading of $`V`
+({forward}`TauCeti.DeligneTorus.exists_weightComodule_eq_iff`). The homomorphism $`h` itself need
+not be defined over $`\mathbb{Q}`.
 
 ## Main definitions
 
-* `TauCeti.DeligneTorus.diagonalCocharacter`, `TauCeti.DeligneTorus.weightCocharacter`: the
-  diagonal and weight cocharacters `𝔾ₘ → S`, on coordinate rings.
-* `TauCeti.DeligneTorus.weightComodule`: the representation `h ∘ w` of `𝔾ₘ`.
-* `TauCeti.DeligneTorus.weightComponent`: the part `Mₙ` of weight `n` of a representation of `S`.
+* {forward}`TauCeti.DeligneTorus.diagonalCocharacter`,
+  {forward}`TauCeti.DeligneTorus.weightCocharacter`: the diagonal and weight cocharacters
+  $`\mathbb{G}_m \to S`, on coordinate rings.
+* {forward}`TauCeti.DeligneTorus.weightComodule`: the representation $`h \circ w` of
+  $`\mathbb{G}_m`.
+* {forward}`TauCeti.DeligneTorus.weightComponent`: the part $`M_n` of weight $`n` of a
+  representation of $`S`.
 
 ## Main results
 
-* `TauCeti.DeligneTorus.pointsHom_diagonalCocharacter`,
-  `TauCeti.DeligneTorus.pointsHom_weightCocharacter`: on points the cocharacters are `d` and `w`.
-* `TauCeti.DeligneTorus.ofConv_weight`: the point `w(r)` is the weight cocharacter followed by
-  evaluation at `r`.
-* `TauCeti.DeligneTorus.endOfPoint_weight_tmul_of_mem_weightComponent`: `w(r)` acts on the part
-  of weight `n` by `rⁿ`.
-* `TauCeti.DeligneTorus.isInternal_weightComponent`: a representation of `S` is the direct sum of
-  its parts of each weight.
-* `TauCeti.DeligneTorus.exists_weightComodule_eq_iff`: **the rational weight criterion**.
-* `TauCeti.DeligneTorus.exists_weightComodule_eq_iff_forall`: the weight descends to `ℚ` exactly
-  when each real weight component is spanned by rational vectors, that is, is the scalar
-  extension of a `ℚ`-subspace.
+* {forward}`TauCeti.DeligneTorus.pointsHom_diagonalCocharacter`,
+  {forward}`TauCeti.DeligneTorus.pointsHom_weightCocharacter`: on points the cocharacters are $`d`
+  and $`w`.
+* {forward}`TauCeti.DeligneTorus.ofConv_weight`: the point $`w(r)` is the weight cocharacter
+  followed by evaluation at $`r`.
+* {forward}`TauCeti.DeligneTorus.endOfPoint_weight_tmul_of_mem_weightComponent`: $`w(r)` acts on the
+  part of weight $`n` by $`r^n`.
+* {forward}`TauCeti.DeligneTorus.isInternal_weightComponent`: a representation of $`S` is the direct
+  sum of its parts of each weight.
+* {forward}`TauCeti.DeligneTorus.exists_weightComodule_eq_iff`: *the rational weight criterion*.
+* {forward}`TauCeti.DeligneTorus.exists_weightComodule_eq_iff_forall`: the weight descends to
+  $`\mathbb{Q}` exactly when each real weight component is spanned by rational vectors, that is, is
+  the scalar extension of a $`\mathbb{Q}`-subspace.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, *Homomorphisms `S → GL(V)`*, p. 26, and
-  the definition of rational Hodge structures, p. 27.
-* P. Deligne, *Travaux de Shimura*, Séminaire Bourbaki, exposé 389 (1971), §1.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, _Homomorphisms
+  $`S \to \operatorname{GL}(V)`_, p. 26, and the definition of rational Hodge structures, p. 27.
+* P. Deligne, _Travaux de Shimura_, Séminaire Bourbaki, exposé 389 (1971), §1.
 -/
 
 public section
@@ -72,22 +84,24 @@ namespace TauCeti.DeligneTorus
 
 /-! ### The diagonal and weight cocharacters -/
 
-/-- **The diagonal cocharacter** `d : 𝔾ₘ → S`, on coordinate rings: the unit
-`𝔾ₘ → Res_{ℂ/ℝ} 𝔾_{m,ℂ}` of the adjunction between base change and Weil restriction
-(`WeilRestriction.diagonal`), read through `ℂ ⊗[ℝ] ℝ[T;T⁻¹] ≃ ℂ[T;T⁻¹]`. On points it is
-`TauCeti.DeligneTorus.diagonal`, `r ↦ 1 ⊗ r` (`pointsHom_diagonalCocharacter`). -/
+/-- *The diagonal cocharacter* $`d : \mathbb{G}_m \to S`, on coordinate rings: the unit
+$`\mathbb{G}_m \to \operatorname{Res}_{\mathbb{C}/\mathbb{R}} \mathbb{G}_{m,\mathbb{C}}` of the
+adjunction between base change and Weil restriction ({name}`WeilRestriction.diagonal`), read through
+{lean}`ℂ ⊗[ℝ] ℝ[T;T⁻¹] ≃ ℂ[T;T⁻¹]`. On points it is {name}`TauCeti.DeligneTorus.diagonal`,
+$`r \mapsto 1 \otimes r` ({forward}`pointsHom_diagonalCocharacter`). -/
 noncomputable def diagonalCocharacter : S →ₐc[ℝ] ℝ[T;T⁻¹] :=
   (WeilRestriction.diagonal ℝ ℂ ℝ[T;T⁻¹]).comp
     (WeilRestriction.mapBialgHom ℝ ℂ
       (AddMonoidAlgebra.scalarTensorBialgEquiv ℝ ℂ (G := ℤ)).symm.toBialgHom)
 
-/-- **The weight cocharacter** `w = d ∘ inv : 𝔾ₘ → S`, on coordinate rings. On points it is
-`TauCeti.DeligneTorus.weight`, `r ↦ 1 ⊗ r⁻¹` (`pointsHom_weightCocharacter`). -/
+/-- *The weight cocharacter* $`w = d \circ \operatorname{inv} : \mathbb{G}_m \to S`, on coordinate
+rings. On points it is {name}`TauCeti.DeligneTorus.weight`, $`r \mapsto 1 \otimes r^{-1}`
+({forward}`pointsHom_weightCocharacter`). -/
 noncomputable def weightCocharacter : S →ₐc[ℝ] ℝ[T;T⁻¹] :=
   diagonalCocharacter.oppositeCocharacter
 
-/-- The inverse of `ℂ ⊗[ℝ] ℝ[T;T⁻¹] ≃ ℂ[T;T⁻¹]` sends `Tⁿ` to `1 ⊗ Tⁿ`; here `Tⁿ` is by
-definition `single n 1`. -/
+/-- The inverse of {lean}`ℂ ⊗[ℝ] ℝ[T;T⁻¹] ≃ ℂ[T;T⁻¹]` sends $`T^n` to $`1 \otimes T^n`; here $`T^n`
+is by definition {lean}`(AddMonoidAlgebra.single n 1 : ℂ[T;T⁻¹])`. -/
 private theorem scalarTensorBialgEquiv_symm_T (n : ℤ) :
     (AddMonoidAlgebra.scalarTensorBialgEquiv ℝ ℂ (G := ℤ)).symm (LaurentPolynomial.T n) =
       (1 : ℂ) ⊗ₜ[ℝ] LaurentPolynomial.T n :=
@@ -95,7 +109,7 @@ private theorem scalarTensorBialgEquiv_symm_T (n : ℤ) :
 
 variable {R : Type*} [CommRing R] [Algebra ℝ R]
 
-/-- **The diagonal cocharacter on points** is the diagonal `r ↦ 1 ⊗ r`. -/
+/-- *The diagonal cocharacter on points* is the diagonal $`r \mapsto 1 \otimes r`. -/
 @[simp]
 theorem pointsHom_diagonalCocharacter (r : Rˣ) :
     Cocharacter.pointsHom R diagonalCocharacter r = diagonal R r := by
@@ -108,22 +122,22 @@ theorem pointsHom_diagonalCocharacter (r : Rˣ) :
     WeilRestriction.homEquiv_comp_diagonal]
   simp [scalarTensorBialgEquiv_symm_T, laurentEval_T]
 
-/-- **The weight cocharacter on points** is the weight `r ↦ 1 ⊗ r⁻¹`. -/
+/-- *The weight cocharacter on points* is the weight $`r \mapsto 1 \otimes r^{-1}`. -/
 @[simp]
 theorem pointsHom_weightCocharacter (r : Rˣ) :
     Cocharacter.pointsHom R weightCocharacter r = weight R r := by
   rw [weightCocharacter, Cocharacter.pointsHom_oppositeCocharacter,
     pointsHom_diagonalCocharacter, weight_eq_inv_diagonal, map_inv]
 
-/-- The weight `w(r)`, as an algebra map on `S`, is the weight cocharacter followed by evaluation
-of Laurent polynomials at `r`. -/
+/-- The weight $`w(r)`, as an algebra map on {name}`S`, is the weight cocharacter followed by
+evaluation of Laurent polynomials at {lean}`r`. -/
 theorem ofConv_weight (r : Rˣ) :
     (weight R r).ofConv = (laurentEval r).comp (weightCocharacter : S →ₐ[ℝ] ℝ[T;T⁻¹]) := by
   rw [← pointsHom_weightCocharacter, Cocharacter.pointsHom_apply, BialgHom.mapDomain_apply,
     ofConv_toConv]
 
-/-- **The weight of the norm character**: `Nm ∘ w` is `t ↦ t⁻²`, so the weight cocharacter sends
-the character `Nm ^ m` to `T ^ (-2m)`. -/
+/-- *The weight of the norm character*: $`\operatorname{Nm} \circ w` is $`t \mapsto t^{-2}`, so the
+weight cocharacter sends the character $`\operatorname{Nm}^m` to $`T^{-2m}`. -/
 @[simp]
 theorem weightCocharacter_normGroupLike_zpow (m : ℤ) :
     weightCocharacter ((normGroupLike ^ m : GroupLike ℝ S) : S) = LaurentPolynomial.T (-2 * m) := by
@@ -138,19 +152,20 @@ theorem weightCocharacter_normGroupLike_zpow (m : ℤ) :
   simp only [inv_zpow', ← zpow_natCast, ← zpow_mul]
   ring_nf
 
-/-! ### The weight decomposition of a representation of `S` -/
+/-! ### The weight decomposition of a representation of {name}`S` -/
 
 section WeightDecomposition
 
 variable (M : Type*) [AddCommGroup M] [Module ℝ M] [Comodule ℝ S M]
 
-/-- **The weight of a representation of the Deligne torus**: a representation `h` of `S` on `M`,
-restricted along the weight cocharacter, is the representation `w_h = h ∘ w` of `𝔾ₘ` on `M`. -/
+/-- *The weight of a representation of the Deligne torus*: a representation $`h` of {name}`S` on
+{lean}`M`, restricted along the weight cocharacter, is the representation $`w_h = h \circ w` of
+$`\mathbb{G}_m` on {lean}`M`. -/
 @[instance_reducible]
 noncomputable def weightComodule : Comodule ℝ ℝ[T;T⁻¹] M :=
   Comodule.Corestrict weightCocharacter.toCoalgHom
 
-/-- The coaction of the weight is the coaction of `S` pushed along the weight cocharacter. -/
+/-- The coaction of the weight is the coaction of {name}`S` pushed along the weight cocharacter. -/
 theorem weightComodule_coact_apply (v : M) :
     letI := weightComodule M
     Comodule.coact (R := ℝ) (C := ℝ[T;T⁻¹]) (M := M) v =
@@ -158,16 +173,16 @@ theorem weightComodule_coact_apply (v : M) :
         ((‹Comodule ℝ S M›).coact v) :=
   Comodule.corestrict_coact_apply weightCocharacter.toCoalgHom v
 
-/-- **The part of weight `n`** of a representation `M` of the Deligne torus: the `n`-weight
-submodule of `w_h = h ∘ w`, on which `w(r)` acts by `rⁿ`
-(`TauCeti.DeligneTorus.endOfPoint_weight_tmul_of_mem_weightComponent`). -/
+/-- *The part of weight {lean}`n`* of a representation {lean}`M` of the Deligne torus: the
+{lean}`n`-weight submodule of $`w_h = h \circ w`, on which $`w(r)` acts by $`r^n`
+({forward}`TauCeti.DeligneTorus.endOfPoint_weight_tmul_of_mem_weightComponent`). -/
 noncomputable def weightComponent (n : ℤ) : Submodule ℝ M :=
   letI := weightComodule M
   Comodule.addWeightSpace ℝ ℤ M n
 
 variable {M} in
-/-- A vector has weight `n` exactly when pushing its coaction along the weight cocharacter gives
-`v ⊗ Tⁿ`. -/
+/-- A vector has weight {lean}`n` exactly when pushing its coaction along the weight cocharacter
+gives $`v \otimes T^n`. -/
 theorem mem_weightComponent_iff {n : ℤ} {v : M} :
     v ∈ weightComponent M n ↔
       TensorProduct.map LinearMap.id weightCocharacter.toCoalgHom.toLinearMap
@@ -176,13 +191,13 @@ theorem mem_weightComponent_iff {n : ℤ} {v : M} :
   rw [weightComponent, Comodule.mem_addWeightSpace, weightComodule_coact_apply,
     LaurentPolynomial.single_eq_C_mul_T, map_one, one_mul]
 
-/-- **A representation of `S` is the direct sum of its parts of each weight.** -/
+/-- *A representation of {name}`S` is the direct sum of its parts of each weight.* -/
 theorem isInternal_weightComponent : DirectSum.IsInternal (weightComponent M) :=
   letI := weightComodule M
   Comodule.isInternal_addWeightSpace ℝ ℤ M
 
 variable {M} in
-/-- **The weight `w(r)` acts on the part of weight `n` by `rⁿ`.** -/
+/-- *The weight $`w(r)` acts on the part of weight {lean}`n` by $`r^n`.* -/
 theorem endOfPoint_weight_tmul_of_mem_weightComponent (r : Rˣ) (a : R) {n : ℤ} {v : M}
     (hv : v ∈ weightComponent M n) :
     Comodule.endOfPoint M (weight R r).ofConv (a ⊗ₜ[ℝ] v) = (a * ↑(r ^ n)) ⊗ₜ[ℝ] v := by
@@ -199,8 +214,8 @@ theorem endOfPoint_weight_tmul_of_mem_weightComponent (r : Rˣ) (a : R) {n : ℤ
   simp [laurentEval_T, TensorProduct.smul_tmul']
 
 omit [Comodule ℝ S M] in
-/-- **The Tate representation `ℝ(m)` is pure of weight `-2m`**: its part of weight `-2m` is
-everything. -/
+/-- *The Tate representation $`\mathbb{R}(m)` is pure of weight $`-2m`*: its part of weight $`-2m`
+is everything. -/
 theorem weightComponent_tateComodule (m : ℤ) :
     letI := tateComodule M m
     weightComponent M (-2 * m) = ⊤ := by
@@ -217,12 +232,13 @@ section Rational
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] [Comodule ℝ S (ℝ ⊗[ℚ] V)]
 
-/-- **The rational weight criterion.** Let `V` be a `ℚ`-vector space and `h` a representation of
-the Deligne torus on `ℝ ⊗[ℚ] V`. Its weight `w_h = h ∘ w` descends to `ℚ`, that is, is the scalar
-extension of a representation of `𝔾ₘ` on `V` over `ℚ` (a `ℚ`-cocharacter of `GL(V)`), exactly
-when the real weight decomposition is the scalar extension of an internal `ℚ`-grading of `V`,
-that is, when there are `ℚ`-subspaces `Uₙ` of `V` forming an internal direct sum whose scalar
-extensions are the parts of weight `n`. -/
+/-- *The rational weight criterion.* Let {lean}`V` be a $`\mathbb{Q}`-vector space and $`h` a
+representation of the Deligne torus on $`\mathbb{R} \otimes_{\mathbb{Q}} V`. Its weight
+$`w_h = h \circ w` descends to $`\mathbb{Q}`, that is, is the scalar extension of a representation
+of $`\mathbb{G}_m` on {lean}`V` over $`\mathbb{Q}` (a $`\mathbb{Q}`-cocharacter of
+$`\operatorname{GL}(V)`), exactly when the real weight decomposition is the scalar extension of an
+internal $`\mathbb{Q}`-grading of {lean}`V`, that is, when there are $`\mathbb{Q}`-subspaces $`U_n`
+of {lean}`V` forming an internal direct sum whose scalar extensions are the parts of weight $`n`. -/
 theorem exists_weightComodule_eq_iff :
     (∃ c : Comodule ℚ ℚ[T;T⁻¹] V,
         weightComodule (ℝ ⊗[ℚ] V) = Comodule.addMonoidAlgebraBaseChange ℝ c) ↔
@@ -230,9 +246,9 @@ theorem exists_weightComodule_eq_iff :
         ∀ n, (U n).baseChange ℝ = weightComponent (ℝ ⊗[ℚ] V) n :=
   Comodule.exists_eq_addMonoidAlgebraBaseChange_iff _
 
-/-- **The rational weight criterion, one weight at a time.** The weight of a representation of the
-Deligne torus on `ℝ ⊗[ℚ] V` descends to `ℚ` exactly when each part of weight `n` is the scalar
-extension of a `ℚ`-subspace of `V`. -/
+/-- *The rational weight criterion, one weight at a time.* The weight of a representation of the
+Deligne torus on $`\mathbb{R} \otimes_{\mathbb{Q}} V` descends to $`\mathbb{Q}` exactly when each
+part of weight $`n` is the scalar extension of a $`\mathbb{Q}`-subspace of {lean}`V`. -/
 theorem exists_weightComodule_eq_iff_forall :
     (∃ c : Comodule ℚ ℚ[T;T⁻¹] V,
         weightComodule (ℝ ⊗[ℚ] V) = Comodule.addMonoidAlgebraBaseChange ℝ c) ↔
@@ -241,10 +257,11 @@ theorem exists_weightComodule_eq_iff_forall :
 
 end Rational
 
-/-- **The weight of a Tate representation descends to `ℚ`.** For a `ℚ`-vector space `V`, the
-weight of the Tate representation `ℝ(m)` on `ℝ ⊗[ℚ] V` is the scalar extension of some
-representation of `𝔾ₘ` on `V` over `ℚ`. For `m = 1` this is `ℚ(1)`, pure of weight `-2`
-(`TauCeti.DeligneTorus.weightComponent_tateComodule`). -/
+/-- *The weight of a Tate representation descends to $`\mathbb{Q}`.* For a $`\mathbb{Q}`-vector
+space {lean}`V`, the weight of the Tate representation $`\mathbb{R}(m)` on
+$`\mathbb{R} \otimes_{\mathbb{Q}} V` is the scalar extension of some representation of
+$`\mathbb{G}_m` on {lean}`V` over $`\mathbb{Q}`. For $`m = 1` this is $`\mathbb{Q}(1)`, pure of
+weight $`-2` ({name}`TauCeti.DeligneTorus.weightComponent_tateComodule`). -/
 theorem exists_weightComodule_tateComodule_eq {V : Type*} [AddCommGroup V] [Module ℚ V] (m : ℤ) :
     letI := tateComodule (ℝ ⊗[ℚ] V) m
     ∃ c : Comodule ℚ ℚ[T;T⁻¹] V,

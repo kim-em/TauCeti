@@ -9,48 +9,58 @@ public import Mathlib.Algebra.Category.Grp.Basic
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Formal.Basic
 public import TauCeti.RingTheory.Deformation.Completion
 import Mathlib.RingTheory.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal diagonalizable group and its representing algebra
 
-Let `Λ` be a commutative ring with a residue field `k`, so that `Λ → k` is surjective, and let `G`
-be a commutative group. The special fibre of the diagonalizable group `D(G) = Spec Λ[G]` has the
-identity point `Λ[G] → k`, sending every group-like element `g` to `1`
-(`TauCeti.DiagonalizableGroup.identityPoint`). The *formal diagonalizable group* `D̂(G)` is the
-completion of `D(G)` at this point. As a functor on the complete local coefficient category
-`\hat{C}_Λ` it sends `A` to the group `Hom(G, 1 + 𝔪_A)` of characters of `G` with values in the
-principal units of `A` (`TauCeti.DiagonalizableGroup.formalPointsFunctor`).
+Let $`\Lambda` be a commutative ring with a residue field $`k`, so that $`\Lambda \to k` is
+surjective, and let $`G` be a commutative group. The special fibre of the diagonalizable group
+$`D(G) = \operatorname{Spec} \Lambda[G]` has the identity point $`\Lambda[G] \to k`, sending every
+group-like element $`g` to $`1` ({forward}`TauCeti.DiagonalizableGroup.identityPoint`). The _formal
+diagonalizable group_ $`\hat{D}(G)` is the completion of $`D(G)` at this point. As a functor on the
+complete local coefficient category $`\hat{C}_\Lambda` it sends $`A` to the group
+$`\operatorname{Hom}(G, 1 + \mathfrak{m}_A)` of characters of $`G` with values in the principal
+units of $`A` ({forward}`TauCeti.DiagonalizableGroup.formalPointsFunctor`).
 
-A point `Λ[G] → A` of `D(G)` reduces to the identity, that is, lies in `formalPoints Λ G 𝔪_A`,
-exactly when it is compatible with the augmentations `Λ[G] → k` and `A → k`
-(`TauCeti.DiagonalizableGroup.mem_formalPoints_maximalIdeal_iff`). So `D̂(G)` is the functor of
-maps of augmented algebras out of `Λ[G]`. When `Λ` is Noetherian and `G` is finitely generated,
-`Λ[G]` is Noetherian, and its completion at the kernel of the identity point is an object of
-`\hat{C}_Λ` (`TauCeti.DiagonalizableGroup.formalCoordinateAlg`) that corepresents `D̂(G)`
-(`TauCeti.DiagonalizableGroup.formalCoordinateAlgCorepresentableBy`). For `G = ℤ ^ t` this is the
-formal torus `D̂(ℤ ^ t)`, and for `G = (ℤ / p ^ m) ^ t` its `p ^ m`-torsion.
+A point $`\Lambda[G] \to A` of $`D(G)` reduces to the identity, that is, lies in
+$`\operatorname{formalPoints}(\Lambda, G, \mathfrak{m}_A)`, exactly when it is compatible with the
+augmentations $`\Lambda[G] \to k` and $`A \to k`
+({forward}`TauCeti.DiagonalizableGroup.mem_formalPoints_maximalIdeal_iff`). So $`\hat{D}(G)` is the
+functor of maps of augmented algebras out of $`\Lambda[G]`. When $`\Lambda` is Noetherian and $`G`
+is finitely generated, $`\Lambda[G]` is Noetherian, and its completion at the kernel of the identity
+point is an object of $`\hat{C}_\Lambda`
+({forward}`TauCeti.DiagonalizableGroup.formalCoordinateAlg`) that corepresents $`\hat{D}(G)`
+({forward}`TauCeti.DiagonalizableGroup.formalCoordinateAlgCorepresentableBy`). For
+$`G = \mathbb{Z}^t` this is the formal torus $`\hat{D}(\mathbb{Z}^t)`, and for
+$`G = (\mathbb{Z} / p^m)^t` its $`p^m`-torsion.
 
 ## Main definitions
 
-* `TauCeti.DiagonalizableGroup.identityPoint`: the identity point `Λ[G] → k` of the special fibre.
-* `TauCeti.DiagonalizableGroup.formalPointsFunctor`: `D̂(G)` as a functor from `\hat{C}_Λ` to
-  commutative groups, `A ↦ Hom(G, 1 + 𝔪_A)`.
-* `TauCeti.DiagonalizableGroup.augmentedGroupAlgebra`: `Λ[G]` augmented by the identity point.
-* `TauCeti.DiagonalizableGroup.augmentedGroupAlgebraHomEquiv`: maps of augmented algebras
-  `Λ[G] → A` are characters `G →* 1 + 𝔪_A`.
-* `TauCeti.DiagonalizableGroup.formalCoordinateAlg`: the completion of `Λ[G]` at the identity of
-  the special fibre, an object of `\hat{C}_Λ`.
-* `TauCeti.DiagonalizableGroup.formalCoordinateAlgCorepresentableBy`: `formalCoordinateAlg`
-  corepresents `D̂(G)`.
+* {forward}`TauCeti.DiagonalizableGroup.identityPoint`: the identity point $`\Lambda[G] \to k` of
+  the special fibre.
+* {forward}`TauCeti.DiagonalizableGroup.formalPointsFunctor`: $`\hat{D}(G)` as a functor from
+  $`\hat{C}_\Lambda` to commutative groups, $`A \mapsto \operatorname{Hom}(G, 1 + \mathfrak{m}_A)`.
+* {forward}`TauCeti.DiagonalizableGroup.augmentedGroupAlgebra`: $`\Lambda[G]` augmented by the
+  identity point.
+* {forward}`TauCeti.DiagonalizableGroup.augmentedGroupAlgebraHomEquiv`: maps of augmented algebras
+  $`\Lambda[G] \to A` are characters $`G \to 1 + \mathfrak{m}_A`.
+* {forward}`TauCeti.DiagonalizableGroup.formalCoordinateAlg`: the completion of $`\Lambda[G]` at the
+  identity of the special fibre, an object of $`\hat{C}_\Lambda`.
+* {forward}`TauCeti.DiagonalizableGroup.formalCoordinateAlgCorepresentableBy`:
+  {forward (full := TauCeti.DiagonalizableGroup.formalCoordinateAlg)}`formalCoordinateAlg`
+  corepresents $`\hat{D}(G)`.
 
 ## Main results
 
-* `TauCeti.DiagonalizableGroup.mem_formalPoints_maximalIdeal_iff`: the points of `D(G)` in `A`
-  reducing to the identity are those compatible with the augmentations.
+* {forward}`TauCeti.DiagonalizableGroup.mem_formalPoints_maximalIdeal_iff`: the points of $`D(G)` in
+  $`A` reducing to the identity are those compatible with the augmentations.
 
 ## References
 
-* C. Khare, J.-P. Wintenberger, *Serre's modularity conjecture (II)*, Invent. Math. 178 (2009),
+* C. Khare, J.-P. Wintenberger, _Serre's modularity conjecture (II)_, Invent. Math. 178 (2009),
   §2.5 (formal diagonalizable groups).
 -/
 
@@ -69,23 +79,23 @@ section IdentityPoint
 variable (Λ : Type u) [CommRing Λ] (k : Type v) [Field k] [Algebra Λ k] (G : Type w)
   [CommGroup G]
 
-/-- The identity point of the special fibre of `D(G)`: the `Λ`-algebra map `Λ[G] → k` sending
-every group-like element `single g 1` to `1`. -/
+/-- The identity point of the special fibre of $`D(G)`: the {lean}`Λ`-algebra map
+$`\Lambda[G] \to k` sending every group-like element $`\operatorname{single}(g, 1)` to $`1`. -/
 noncomputable def identityPoint : MonoidAlgebra Λ G →ₐ[Λ] k :=
   point 1
 
-/-- The identity point is the point `point 1` of the special fibre attached to the trivial
-character. -/
+/-- The identity point is the point $`\operatorname{point}(1)` of the special fibre attached to the
+trivial character. -/
 theorem identityPoint_def : identityPoint Λ k G = point 1 :=
   (rfl)
 
-/-- The identity point sends `single g r` to the residue of `r`. -/
+/-- The identity point sends {lean}`MonoidAlgebra.single g r` to the residue of {lean}`r`. -/
 @[simp]
 theorem identityPoint_single (g : G) (r : Λ) :
     identityPoint Λ k G (MonoidAlgebra.single g r) = algebraMap Λ k r := by
   simp [identityPoint, Algebra.smul_def]
 
-/-- The identity point is surjective when `Λ → k` is. -/
+/-- The identity point is surjective when $`\Lambda \to k` is. -/
 theorem identityPoint_surjective (hk : Function.Surjective (algebraMap Λ k)) :
     Function.Surjective (identityPoint Λ k G) := fun c ↦ by
   obtain ⟨r, rfl⟩ := hk c
@@ -98,9 +108,9 @@ section FormalPointsFunctor
 variable {Λ : Type u} [CommRing Λ] {k : Type v} [Field k] [Algebra Λ k] {G : Type w}
   [CommGroup G]
 
-/-- **Formal points are the points compatible with the augmentations.** A point of `D(G)` with
-values in an object `A` of `\hat{C}_Λ` reduces to the identity modulo `𝔪_A` exactly when its
-composite with the augmentation `A → k` is the identity point. -/
+/-- *Formal points are the points compatible with the augmentations.* A point of $`D(G)` with values
+in an object {lean}`A` of $`\hat{C}_\Lambda` reduces to the identity modulo $`\mathfrak{m}_A`
+exactly when its composite with the augmentation $`A \to k` is the identity point. -/
 theorem mem_formalPoints_maximalIdeal_iff {A : CompleteLocalAlg Λ k}
     {f : WithConv (MonoidAlgebra Λ G →ₐ[Λ] A.obj.left)} :
     f ∈ formalPoints Λ G (maximalIdeal A.obj.left) ↔
@@ -116,9 +126,10 @@ theorem mem_formalPoints_maximalIdeal_iff {A : CompleteLocalAlg Λ k}
 
 variable (Λ k G)
 
-/-- **The formal diagonalizable group** `D̂(G)` as a functor from `\hat{C}_Λ` to commutative
-groups: it sends `A` to the characters `G →* 1 + 𝔪_A` with values in the principal units of `A`,
-and a morphism `A ⟶ B` to postcomposition with the induced map `1 + 𝔪_A → 1 + 𝔪_B`. -/
+/-- *The formal diagonalizable group* $`\hat{D}(G)` as a functor from $`\hat{C}_\Lambda` to
+commutative groups: it sends $`A` to the characters $`G \to 1 + \mathfrak{m}_A` with values in the
+principal units of $`A`, and a morphism $`A \longrightarrow B` to postcomposition with the induced
+map $`1 + \mathfrak{m}_A \to 1 + \mathfrak{m}_B`. -/
 -- Exposed because the value of `formalPointsFunctor Λ k G` on `A` is the group of characters
 -- `G →* 1 + 𝔪_A` by definitional unfolding, which `formalCoordinateAlgCorepresentableBy` needs.
 @[expose] noncomputable def formalPointsFunctor :
@@ -135,15 +146,16 @@ and a morphism `A ⟶ B` to postcomposition with the induced map `1 + 𝔪_A →
 
 variable {Λ k G}
 
-/-- The value of `D̂(G)` on `A` is the group of characters `G →* 1 + 𝔪_A`. -/
+/-- The value of $`\hat{D}(G)` on {lean}`A` is the group of characters $`G \to 1 + \mathfrak{m}_A`.
+-/
 @[simp]
 theorem formalPointsFunctor_obj (A : CompleteLocalAlg Λ k) :
     (formalPointsFunctor Λ k G).obj A =
       CommGrpCat.of (G →* (maximalIdeal A.obj.left).principalUnitGroup) :=
   (rfl)
 
-/-- `D̂(G)` acts on a morphism `f : A ⟶ B` of `\hat{C}_Λ` by applying `f` to the values of a
-character. -/
+/-- $`\hat{D}(G)` acts on a morphism $`f : A \longrightarrow B` of $`\hat{C}_\Lambda` by applying
+{lean}`f` to the values of a character. -/
 @[simp]
 theorem formalPointsFunctor_map_hom_apply {A B : CompleteLocalAlg Λ k} (f : A ⟶ B)
     (χ : G →* (maximalIdeal A.obj.left).principalUnitGroup) :
@@ -159,17 +171,17 @@ section Representability
 variable (Λ : Type u) [CommRing Λ] (k : Type u) [Field k] [Algebra Λ k] (G : Type u)
   [CommGroup G]
 
-/-- The group algebra `Λ[G]`, augmented by the identity point of the special fibre. It is an object
-of `Over (CommAlgCat.of Λ k)`, whose objects live in the universe of `k`, so here `Λ`, `k` and `G`
-share a universe. -/
+/-- The group algebra $`\Lambda[G]`, augmented by the identity point of the special fibre. It is an
+object of {lean}`Over (CommAlgCat.of Λ k)`, whose objects live in the universe of {lean}`k`, so here
+{lean}`Λ`, {lean}`k` and {lean}`G` share a universe. -/
 noncomputable abbrev augmentedGroupAlgebra : Over (CommAlgCat.of Λ k) :=
   Over.mk (CommAlgCat.ofHom (identityPoint Λ k G))
 
 variable {Λ k G}
 
-/-- **Points of `D̂(G)` as maps of augmented algebras.** Maps `Λ[G] → A` of augmented algebras into
-an object `A` of `\hat{C}_Λ` are the characters `G →* 1 + 𝔪_A`, by evaluation at the group-like
-elements. -/
+/-- *Points of $`\hat{D}(G)` as maps of augmented algebras.* Maps $`\Lambda[G] \to A` of augmented
+algebras into an object {lean}`A` of $`\hat{C}_\Lambda` are the characters
+$`G \to 1 + \mathfrak{m}_A`, by evaluation at the group-like elements. -/
 noncomputable def augmentedGroupAlgebraHomEquiv (A : CompleteLocalAlg Λ k) :
     (augmentedGroupAlgebra Λ k G ⟶ A.obj) ≃
       (G →* (maximalIdeal A.obj.left).principalUnitGroup) :=
@@ -186,8 +198,8 @@ noncomputable def augmentedGroupAlgebraHomEquiv (A : CompleteLocalAlg Λ k) :
       right_inv _ := rfl }
     (formalPointsMulEquiv Λ G _).toEquiv
 
-/-- The character attached to a map of augmented algebras `x : Λ[G] → A` sends `g` to the value
-of `x` on the group-like element `single g 1`. -/
+/-- The character attached to a map of augmented algebras $`x : \Lambda[G] \to A` sends {lean}`g` to
+the value of {lean}`x` on the group-like element $`\operatorname{single}(g, 1)`. -/
 @[simp]
 theorem coe_augmentedGroupAlgebraHomEquiv_apply (A : CompleteLocalAlg Λ k)
     (x : augmentedGroupAlgebra Λ k G ⟶ A.obj) (g : G) :
@@ -195,8 +207,8 @@ theorem coe_augmentedGroupAlgebraHomEquiv_apply (A : CompleteLocalAlg Λ k)
       x.left.hom (MonoidAlgebra.single g 1) :=
   coe_formalPointsMulEquiv_apply _ _ g
 
-/-- The map of augmented algebras attached to a character `χ : G →* 1 + 𝔪_A` sends the group-like
-element `single g 1` to `χ g`. -/
+/-- The map of augmented algebras attached to a character $`\chi : G \to 1 + \mathfrak{m}_A` sends
+the group-like element $`\operatorname{single}(g, 1)` to {lean}`χ g`. -/
 -- Not `@[simp]`: `Over.mk_left` rewrites the domain `(augmentedGroupAlgebra Λ k G).left` in the
 -- type of the left-hand side, so it is not in simp-normal form and the `simpNF` linter rejects the
 -- attribute.
@@ -206,8 +218,8 @@ theorem augmentedGroupAlgebraHomEquiv_symm_apply_left_hom_single (A : CompleteLo
       ((χ g : A.obj.leftˣ) : A.obj.left) := by
   rw [← coe_augmentedGroupAlgebraHomEquiv_apply, Equiv.apply_symm_apply]
 
-/-- `augmentedGroupAlgebraHomEquiv` is natural: postcomposing a map of augmented algebras with a
-morphism `g : A ⟶ B` of `\hat{C}_Λ` applies `D̂(G)` to `g`. -/
+/-- {name}`augmentedGroupAlgebraHomEquiv` is natural: postcomposing a map of augmented algebras with
+a morphism $`g : A \longrightarrow B` of $`\hat{C}_\Lambda` applies $`\hat{D}(G)` to {lean}`g`. -/
 theorem augmentedGroupAlgebraHomEquiv_comp {A B : CompleteLocalAlg Λ k}
     (x : augmentedGroupAlgebra Λ k G ⟶ A.obj) (g : A ⟶ B) :
     augmentedGroupAlgebraHomEquiv B (x ≫ g.hom) =
@@ -224,20 +236,20 @@ instance : IsNoetherianRing (augmentedGroupAlgebra Λ k G).left :=
   Algebra.FiniteType.isNoetherianRing Λ (MonoidAlgebra Λ G)
 
 variable (Λ k G) in
-/-- **The coordinate algebra of the formal diagonalizable group.** For a Noetherian ring `Λ` with
-residue field `k` and a finitely generated commutative group `G`, the completion of the group
-algebra `Λ[G]` at the kernel of the identity point of the special fibre, an object of
-`\hat{C}_Λ`. -/
+/-- *The coordinate algebra of the formal diagonalizable group.* For a Noetherian ring {lean}`Λ`
+with residue field {lean}`k` and a finitely generated commutative group {lean}`G`, the completion of
+the group algebra $`\Lambda[G]` at the kernel of the identity point of the special fibre, an object
+of $`\hat{C}_\Lambda`. -/
 -- Exposed because `formalCoordinateAlg Λ k G hk` is the completion of the augmented group algebra
 -- by definitional unfolding, which the completion API needs.
 @[expose] noncomputable def formalCoordinateAlg (hk : Function.Surjective (algebraMap Λ k)) :
     CompleteLocalAlg Λ k :=
   CompleteLocalAlg.completion (augmentedGroupAlgebra Λ k G) (identityPoint_surjective Λ k G hk)
 
-/-- **`D̂(G)` is corepresented by its coordinate algebra.** Morphisms `formalCoordinateAlg ⟶ A` of
-`\hat{C}_Λ` correspond, naturally in `A`, to the characters `G →* 1 + 𝔪_A`: such a morphism
-restricts to a map of augmented algebras `Λ[G] → A`, which is determined by its values on the
-group-like elements. -/
+/-- *$`\hat{D}(G)` is corepresented by its coordinate algebra.* Morphisms from
+{name}`formalCoordinateAlg` to $`A` of $`\hat{C}_\Lambda` correspond, naturally in $`A`, to the
+characters $`G \to 1 + \mathfrak{m}_A`: such a morphism restricts to a map of augmented algebras
+$`\Lambda[G] \to A`, which is determined by its values on the group-like elements. -/
 noncomputable def formalCoordinateAlgCorepresentableBy
     (hk : Function.Surjective (algebraMap Λ k)) :
     (formalPointsFunctor Λ k G ⋙ forget CommGrpCat).CorepresentableBy
@@ -249,8 +261,8 @@ noncomputable def formalCoordinateAlgCorepresentableBy
       (CompleteLocalAlg.completionHomEquiv_comp _ f g)).trans
       (augmentedGroupAlgebraHomEquiv_comp _ g)
 
-/-- The character attached to a morphism `φ : formalCoordinateAlg ⟶ A` is the one attached to its
-restriction `Λ[G] → A` along the completion map. -/
+/-- The character attached to a morphism {lean}`(φ : formalCoordinateAlg Λ k G hk ⟶ A)` is the one
+attached to its restriction $`\Lambda[G] \to A` along the completion map. -/
 -- Not `@[simp]`, and neither is the next lemma: `Functor.comp_obj` rewrites the codomain
 -- `(formalPointsFunctor Λ k G ⋙ forget CommGrpCat).obj A` in the type of `homEquiv`, so the
 -- left-hand side is not in simp-normal form and the `simpNF` linter rejects the attribute.
@@ -261,8 +273,9 @@ theorem formalCoordinateAlgCorepresentableBy_homEquiv
       augmentedGroupAlgebraHomEquiv A (CompleteLocalAlg.toCompletion _ _ ≫ φ.hom) :=
   congrArg (augmentedGroupAlgebraHomEquiv A) (CompleteLocalAlg.completionHomEquiv_apply _ φ)
 
-/-- The morphism `formalCoordinateAlg ⟶ A` attached to a character `χ : G →* 1 + 𝔪_A` is the
-extension to the completion of the map of augmented algebras `Λ[G] → A` attached to `χ`. -/
+/-- The morphism from {name}`formalCoordinateAlg` to $`A` attached to a character
+$`\chi : G \to 1 + \mathfrak{m}_A` is the extension to the completion of the map of augmented
+algebras $`\Lambda[G] \to A` attached to {lean}`χ`. -/
 theorem formalCoordinateAlgCorepresentableBy_homEquiv_symm
     (hk : Function.Surjective (algebraMap Λ k)) {A : CompleteLocalAlg Λ k}
     (χ : G →* (maximalIdeal A.obj.left).principalUnitGroup) :

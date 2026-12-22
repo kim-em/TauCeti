@@ -8,35 +8,40 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Basic
 import Mathlib.Topology.Algebra.OpenSubgroup
 import TauCeti.Algebra.TensorProduct.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the absolute-Galois action on geometric characters
 
-For a commutative Hopf algebra `H` over a field `k`, the geometric character group
-`X*(H)` carries the discrete topology. Its absolute-Galois action is continuous for the Krull
-topology. Indeed, every element of the scalar extension `k̄ ⊗[k] H` has open stabilizer by
-`ScalarAut.stabilizer_isOpen_of_isIntegral`. The stabilizer of a group-like element inherits
-openness from the stabilizer of its underlying tensor.
+For a commutative Hopf algebra $`H` over a field $`k`, the geometric character group $`X\cdot(H)`
+carries the discrete topology. Its absolute-Galois action is continuous for the Krull topology.
+Indeed, every element of the scalar extension $`\bar{k} \otimes_{k} H` has open stabilizer by
+{name (full := TauCeti.ScalarAut.stabilizer_isOpen_of_isIntegral)}`ScalarAut.stabilizer_isOpen_of_isIntegral`.
+The stabilizer of a group-like element inherits openness from the stabilizer of its underlying
+tensor.
 
 For tori, this makes the finite free character lattice constructed in
-`TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.Basic` a continuous discrete Galois module.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.Basic` a continuous discrete
+Galois module.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.instTopologicalSpaceGeometricCharacterGroup`: the discrete topology on
-  geometric characters.
-* `TauCeti.CommHopfAlgCat.stabilizer_groupLike_isOpen`: every scalar-extended group-like
+* {forward}`TauCeti.CommHopfAlgCat.instTopologicalSpaceGeometricCharacterGroup`: the discrete
+  topology on geometric characters.
+* {forward}`TauCeti.CommHopfAlgCat.stabilizer_groupLike_isOpen`: every scalar-extended group-like
   stabilizer is open.
-* `TauCeti.CommHopfAlgCat.instContinuousSMulGeometricCharacterGroup`: continuity of the
+* {forward}`TauCeti.CommHopfAlgCat.instContinuousSMulGeometricCharacterGroup`: continuity of the
   absolute-Galois action.
-* `TauCeti.CommHopfAlgCat.stabilizer_additiveGroupLike_isOpen`: every additive group-like
+* {forward}`TauCeti.CommHopfAlgCat.stabilizer_additiveGroupLike_isOpen`: every additive group-like
   stabilizer is open.
-* `TauCeti.CommHopfAlgCat.instContinuousSMulAdditiveCharacterGroup`: continuity of the additive
-  character-lattice action.
+* {forward}`TauCeti.CommHopfAlgCat.instContinuousSMulAdditiveCharacterGroup`: continuity of the
+  additive character-lattice action.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17, for the character
+See J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17, for the character
 lattice of a torus as a continuous Galois module.
 -/
 

@@ -9,28 +9,32 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Weyl
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LiftedWord
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.RankOne
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Weyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weyl words in the Chevalley group spelling `1` lie in the torus
+# Weyl words in the Chevalley group spelling $`1` lie in the torus
 
-For a Chevalley datum `D` over an arbitrary commutative ring `A`, conjugating Steinberg's Weyl
-element `n_γ(s)` by `n_{αᵢ}(1)` produces `n_{sᵢ γ}(ε s)`
-(`ChevalleyDatum.weylElement_conj_weylElement`), so the pinned simple Weyl representatives, the
-elements `n_γ(s)` and the actual character-lattice torus `T_D(A)` satisfy the hypotheses of the
-strong-exchange shortening of lifted words
-(`TauCeti.DynkinType.list_prod_mem_of_simplyConnectedWeylWordProd_eq_one`, in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LiftedWord`).
+For a Chevalley datum $`D` over an arbitrary commutative ring $`A`, conjugating Steinberg's Weyl
+element $`n_{\gamma}(s)` by $`n_{\alpha_i}(1)` produces $`n_{s_i \gamma}(\varepsilon s)`
+({name (full := TauCeti.DynkinType.ChevalleyDatum.weylElement_conj_weylElement)}`ChevalleyDatum.weylElement_conj_weylElement`),
+so the pinned simple Weyl representatives, the elements $`n_{\gamma}(s)` and the actual
+character-lattice torus $`T_D(A)` satisfy the hypotheses of the strong-exchange shortening of lifted
+words ({name}`TauCeti.DynkinType.list_prod_mem_of_simplyConnectedWeylWordProd_eq_one`, in
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LiftedWord`).
 
 ## Main results
 
-* `ChevalleyDatum.weylWord_mem_range_torusPoints_of_simplyConnectedWeylWordProd_eq_one`: any
-  word of pinned simple Weyl representatives spelling `1` in the Weyl group lies in
-  `(D.torusPoints A).range`, over every commutative ring `A` and for every valid Dynkin type.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.weylWord_mem_range_torusPoints_of_simplyConnectedWeylWordProd_eq_one)}`ChevalleyDatum.weylWord_mem_range_torusPoints_of_simplyConnectedWeylWordProd_eq_one`:
+  any word of pinned simple Weyl representatives spelling $`1` in the Weyl group lies in the range
+  of {name}`TauCeti.DynkinType.ChevalleyDatum.torusPoints` of $`D` at $`A`, over every commutative
+  ring $`A` and for every valid Dynkin type.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19–22.
-* R. W. Carter, *Simple Groups of Lie Type*, §7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19–22.
+* R. W. Carter, _Simple Groups of Lie Type_, §7.2.
 -/
 
 public section
@@ -41,8 +45,8 @@ universe v
 
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 
-/-- **Any word of simple Weyl representatives spelling `1` in the Weyl group lies in the actual
-torus `T_D(A)`**, over an arbitrary commutative ring `A` and for every valid Dynkin type. -/
+/-- *Any word of simple Weyl representatives spelling $`1` in the Weyl group lies in the actual
+torus $`T_D(A)`*, over an arbitrary commutative ring {name}`A` and for every valid Dynkin type. -/
 theorem weylWord_mem_range_torusPoints_of_simplyConnectedWeylWordProd_eq_one (A : Type v)
     [CommRing A] (l : List (Fin t.rank)) (hl : t.simplyConnectedWeylWordProd ht l = 1) :
     (l.map fun i => D.weylElement (t.simpleIndex ht i) A 1).prod ∈ (D.torusPoints A).range := by

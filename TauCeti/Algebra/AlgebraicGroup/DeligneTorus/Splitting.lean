@@ -8,65 +8,82 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Basic
 public import TauCeti.RingTheory.TensorProduct.Complex
 import TauCeti.RingTheory.NormTrace.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The splitting of the Deligne torus over `ℂ`
+# The splitting of the Deligne torus over $`\mathbb{C}`
 
-Over `ℂ` the Deligne torus `S = Res_{ℂ/ℝ} 𝔾ₘ` splits: `S_ℂ ≅ 𝔾ₘ × 𝔾ₘ`. On points, for a complex
-algebra `R` the points `S(R) = (ℂ ⊗[ℝ] R)ˣ` are identified with `Rˣ × Rˣ` through the splitting
-`ℂ ⊗[ℝ] R ≃ R × R`, `a ⊗ x ↦ (a • x, conj a • x)` (`TauCeti.complexTensorProductEquivProd`). With
-this normalization:
+Over $`\mathbb{C}` the Deligne torus $`S = \operatorname{Res}_{\mathbb{C}/\mathbb{R}} \mathbb{G}_m`
+splits: $`S_{\mathbb{C}} \cong \mathbb{G}_m \times \mathbb{G}_m`. On points, for a complex algebra
+$`R` the points $`S(R) = (\mathbb{C} \otimes_{\mathbb{R}} R)^x` are identified with
+$`R^x \times R^x` through the splitting $`\mathbb{C} \otimes_{\mathbb{R}} R \simeq R \times R`,
+$`a \otimes x \mapsto (a \bullet x, \operatorname{conj}(a) \bullet x)`
+({name}`TauCeti.complexTensorProductEquivProd`). With this normalization:
 
-* a real point `z ∈ S(ℝ) = ℂˣ` goes to `(z, conj z)` in `S(ℂ)`, so the real point `i` goes to
-  `(i, -i)`, which fixes the order of the two factors;
-* complex conjugation of `S(ℂ)` acts by `(z₁, z₂) ↦ (conj z₂, conj z₁)`;
-* the diagonal `d(r)` and the weight `w(r)` are `(r, r)` and `(r⁻¹, r⁻¹)`.
+* a real point $`z \in S(\mathbb{R}) = \mathbb{C}^x` goes to $`(z, \operatorname{conj}(z))` in
+  $`S(\mathbb{C})`, so the real point $`i` goes to $`(i, -i)`, which fixes the order of the two
+  factors;
+* complex conjugation of $`S(\mathbb{C})` acts by
+  $`(z_1, z_2) \mapsto (\operatorname{conj}(z_2), \operatorname{conj}(z_1))`;
+* the diagonal $`d(r)` and the weight $`w(r)` are $`(r, r)` and $`(r^{-1}, r^{-1})`.
 
-The cocharacter `μ : 𝔾_{m,ℂ} → S_ℂ` is `z ↦ (z, 1)`. It is not defined over `ℝ`: `μ(-1) = (-1, 1)`
-is not of the form `(z, conj z)`. The characters of `S` are `z₁ ^ p * z₂ ^ q` for `(p, q) ∈ ℤ²`,
-and complex conjugation exchanges `(p, q)` and `(q, p)`. These are the conventions in which a real
-Hodge structure of type `(p, q)` is a representation of `S` on which `z ∈ S(ℝ)` acts on the
-`(p, q)`-summand by `z^{-p} conj(z)^{-q}`, and through which a cocharacter `μ` of a Shimura datum
-is defined.
+The cocharacter $`\mu : \mathbb{G}_{m,\mathbb{C}} \to S_{\mathbb{C}}` is $`z \mapsto (z, 1)`. It is
+not defined over $`\mathbb{R}`: $`\mu(-1) = (-1, 1)` is not of the form
+$`(z, \operatorname{conj}(z))`. The characters of $`S` are $`z_1^p \cdot z_2^q` for
+$`(p, q) \in \mathbb{Z}^2`, and complex conjugation exchanges $`(p, q)` and $`(q, p)`. These are the
+conventions in which a real Hodge structure of type $`(p, q)` is a representation of $`S` on which
+$`z \in S(\mathbb{R})` acts on the $`(p, q)`-summand by $`z^{-p} \operatorname{conj}(z)^{-q}`, and
+through which a cocharacter $`\mu` of a Shimura datum is defined.
 
 ## Main definitions
 
-* `TauCeti.DeligneTorus.complexSplitting R`: `S(R) ≃* Rˣ × Rˣ` for a complex algebra `R`.
-* `TauCeti.DeligneTorus.mu R`: the cocharacter `μ : z ↦ (z, 1)` on points over a complex algebra.
-* `TauCeti.DeligneTorus.characterGroup R`: the characters `(z₁, z₂) ↦ z₁ ^ p * z₂ ^ q`, as a
-  homomorphism from `ℤ²` (written multiplicatively) to the characters of `S(R)`.
+* {forward}`TauCeti.DeligneTorus.complexSplitting` $`R`: $`S(R) \simeq_{*} R^x \times R^x` for a
+  complex algebra $`R`.
+* {forward}`TauCeti.DeligneTorus.mu` $`R`: the cocharacter $`\mu : z \mapsto (z, 1)` on points over
+  a complex algebra.
+* {forward}`TauCeti.DeligneTorus.characterGroup` $`R`: the characters
+  $`(z_1, z_2) \mapsto z_1^p \cdot z_2^q`, as a homomorphism from $`\mathbb{Z}^2` (written
+  multiplicatively) to the characters of $`S(R)`.
 
 ## Main results
 
-* `TauCeti.DeligneTorus.complexSplitting_mapValue`, `TauCeti.DeligneTorus.mapValue_mu`,
-  `TauCeti.DeligneTorus.characterGroup_mapValue`: the splitting, `μ` and the characters are natural
-  in `R`.
-* `TauCeti.DeligneTorus.complexSplitting_real`: the image of a real point `z` is `(z, conj z)`.
-* `TauCeti.DeligneTorus.complexSplitting_imaginaryUnitPoint`: the image of
-  `imaginaryUnitPoint` is `(i, -i)`.
-* `TauCeti.DeligneTorus.complexSplitting_conj`: complex conjugation on `S(ℂ)` is
-  `(z₁, z₂) ↦ (conj z₂, conj z₁)`.
-* `TauCeti.DeligneTorus.complexSplitting_diagonal`, `TauCeti.DeligneTorus.complexSplitting_weight`:
-  `d(r) = (r, r)` and `w(r) = (r⁻¹, r⁻¹)`.
-* `TauCeti.DeligneTorus.mu_neg_one_notMem_range_mapValue`: `μ` is not defined over `ℝ`.
-* `TauCeti.DeligneTorus.weight_eq_mu_mul_conj`: over `ℂ`, `w(r) = μ(r⁻¹) · μ'(r⁻¹)`, where `μ'` is
-  the complex conjugate of `μ`.
-* `TauCeti.DeligneTorus.characterGroup_injective`: distinct pairs `(p, q)` give distinct
-  characters of `S(ℂ)`.
-* `TauCeti.DeligneTorus.characterGroup_conj`: conjugation exchanges the characters `(p, q)` and
-  `(q, p)`.
-* `TauCeti.DeligneTorus.characterGroup_mu`, `TauCeti.DeligneTorus.characterGroup_weight`,
-  `TauCeti.DeligneTorus.characterGroup_norm`: the character `(p, q)` is `z ↦ z ^ p` on `μ(z)` and
-  `r ↦ r ^ (-(p + q))` on the weight, and `(1, 1)` is the norm on real points.
-* `TauCeti.DeligneTorus.coe_norm_eq_mul`, `TauCeti.DeligneTorus.norm_eq_characterGroup`: over a
-  complex algebra the norm of a point with coordinates `(z₁, z₂)` is `z₁ * z₂`, the character
-  `(1, 1)`.
+* {forward}`TauCeti.DeligneTorus.complexSplitting_mapValue`,
+  {forward}`TauCeti.DeligneTorus.mapValue_mu`,
+  {forward}`TauCeti.DeligneTorus.characterGroup_mapValue`: the splitting, $`\mu` and the characters
+  are natural in $`R`.
+* {forward}`TauCeti.DeligneTorus.complexSplitting_real`: the image of a real point $`z` is
+  $`(z, \operatorname{conj}(z))`.
+* {forward}`TauCeti.DeligneTorus.complexSplitting_imaginaryUnitPoint`: the image of
+  {forward_lean (ns := TauCeti.DeligneTorus)}`imaginaryUnitPoint` is $`(i, -i)`.
+* {forward}`TauCeti.DeligneTorus.complexSplitting_conj`: complex conjugation on $`S(\mathbb{C})` is
+  $`(z_1, z_2) \mapsto (\operatorname{conj}(z_2), \operatorname{conj}(z_1))`.
+* {forward}`TauCeti.DeligneTorus.complexSplitting_diagonal`,
+  {forward}`TauCeti.DeligneTorus.complexSplitting_weight`: $`d(r) = (r, r)` and
+  $`w(r) = (r^{-1}, r^{-1})`.
+* {forward}`TauCeti.DeligneTorus.mu_neg_one_notMem_range_mapValue`: $`\mu` is not defined over
+  $`\mathbb{R}`.
+* {forward}`TauCeti.DeligneTorus.weight_eq_mu_mul_conj`: over $`\mathbb{C}`,
+  $`w(r) = \mu(r^{-1}) \cdot \mu'(r^{-1})`, where $`\mu'` is the complex conjugate of $`\mu`.
+* {forward}`TauCeti.DeligneTorus.characterGroup_injective`: distinct pairs $`(p, q)` give distinct
+  characters of $`S(\mathbb{C})`.
+* {forward}`TauCeti.DeligneTorus.characterGroup_conj`: conjugation exchanges the characters
+  $`(p, q)` and $`(q, p)`.
+* {forward}`TauCeti.DeligneTorus.characterGroup_mu`,
+  {forward}`TauCeti.DeligneTorus.characterGroup_weight`,
+  {forward}`TauCeti.DeligneTorus.characterGroup_norm`: the character $`(p, q)` is $`z \mapsto z^p`
+  on $`\mu(z)` and $`r \mapsto r^{-(p + q)}` on the weight, and $`(1, 1)` is the norm on real
+  points.
+* {forward}`TauCeti.DeligneTorus.coe_norm_eq_mul`,
+  {forward}`TauCeti.DeligneTorus.norm_eq_characterGroup`: over a complex algebra the norm of a point
+  with coordinates $`(z_1, z_2)` is $`z_1 \cdot z_2`, the character $`(1, 1)`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, *Hodge structures as representations of
-  `S`*, p. 26, displays (20)–(23).
-* P. Deligne, *Travaux de Shimura*, Séminaire Bourbaki, exposé 389 (1971), §1.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, *Hodge structures as representations of
+  $`S`*, p. 26, displays (20)–(23).
+* P. Deligne, _Travaux de Shimura_, Séminaire Bourbaki, exposé 389 (1971), §1.
 -/
 
 public section
@@ -76,36 +93,39 @@ open scoped TensorProduct
 
 namespace TauCeti.DeligneTorus
 
-/-! ### The splitting `S_ℂ ≅ 𝔾ₘ × 𝔾ₘ` -/
+/-! ### The splitting $`S_{\mathbb{C}} \cong \mathbb{G}_m \times \mathbb{G}_m` -/
 
 section Splitting
 
 variable (R : Type*) [CommRing R] [Algebra ℝ R] [Algebra ℂ R] [IsScalarTower ℝ ℂ R]
 
-/-- **The splitting of the Deligne torus over `ℂ`.** For a complex algebra `R`, the points
-`S(R) = (ℂ ⊗[ℝ] R)ˣ` are identified with `Rˣ × Rˣ` through `a ⊗ x ↦ (a • x, conj a • x)`. -/
+/-- *The splitting of the Deligne torus over $`\mathbb{C}`.* For a complex algebra {lean}`R`, the
+points $`S(R) = (\mathbb{C} \otimes_{\mathbb{R}} R)^x` are identified with $`R^x \times R^x` through
+$`a \otimes x \mapsto (a \bullet x, \operatorname{conj}(a) \bullet x)`. -/
 noncomputable def complexSplitting : WithConv (S →ₐ[ℝ] R) ≃* Rˣ × Rˣ :=
   (pointsMulEquiv R).trans
     ((Units.mapEquiv (complexTensorProductEquivProd R).toMulEquiv).trans MulEquiv.prodUnits)
 
 variable {R}
 
-/-- The first component of the splitting is the first component of `ℂ ⊗[ℝ] R ≃ R × R`, which
-sends `a ⊗ x` to `a • x`. -/
+/-- The first component of the splitting is the first component of
+$`\mathbb{C} \otimes_{\mathbb{R}} R \simeq R \times R`, which sends $`a \otimes x` to $`a \cdot x`.
+-/
 @[simp]
 theorem coe_complexSplitting_fst (f : WithConv (S →ₐ[ℝ] R)) :
     ((complexSplitting R f).1 : R) = (complexTensorProductEquivProd R (pointsMulEquiv R f)).1 :=
   (rfl)
 
-/-- The second component of the splitting is the second component of `ℂ ⊗[ℝ] R ≃ R × R`, which
-sends `a ⊗ x` to `conj a • x`. -/
+/-- The second component of the splitting is the second component of
+$`\mathbb{C} \otimes_{\mathbb{R}} R \simeq R \times R`, which sends $`a \otimes x` to
+$`\operatorname{conj}(a) \cdot x`. -/
 @[simp]
 theorem coe_complexSplitting_snd (f : WithConv (S →ₐ[ℝ] R)) :
     ((complexSplitting R f).2 : R) = (complexTensorProductEquivProd R (pointsMulEquiv R f)).2 :=
   (rfl)
 
-/-- **Naturality of the splitting in `R`**: post-composing a point with a complex algebra map
-`h : R → R'` applies `h` to both components. -/
+/-- *Naturality of the splitting in {lean}`R`*: post-composing a point with a complex algebra map
+$`h : R \to R'` applies {lean}`h` to both components. -/
 theorem complexSplitting_mapValue {R' : Type*} [CommRing R'] [Algebra ℝ R'] [Algebra ℂ R']
     [IsScalarTower ℝ ℂ R'] (h : R →ₐ[ℂ] R') (f : WithConv (S →ₐ[ℝ] R)) :
     complexSplitting R' (AlgHom.mapValue (h.restrictScalars ℝ) f) =
@@ -114,20 +134,20 @@ theorem complexSplitting_mapValue {R' : Type*} [CommRing R'] [Algebra ℝ R'] [A
   ext <;> simp only [coe_complexSplitting_fst, coe_complexSplitting_snd, pointsMulEquiv_mapValue,
     Units.coe_map, MonoidHom.coe_ofClass, complexTensorProductEquivProd_lTensor]
 
-/-- **The diagonal over a complex algebra** is `d(r) = (r, r)`. -/
+/-- *The diagonal over a complex algebra* is $`d(r) = (r, r)`. -/
 @[simp]
 theorem complexSplitting_diagonal (r : Rˣ) : complexSplitting R (diagonal R r) = (r, r) := by
   ext <;> simp
 
-/-- **The weight over a complex algebra** is `w(r) = (r⁻¹, r⁻¹)`. -/
+/-- *The weight over a complex algebra* is $`w(r) = (r^{-1}, r^{-1})`. -/
 @[simp]
 theorem complexSplitting_weight (r : Rˣ) : complexSplitting R (weight R r) = (r⁻¹, r⁻¹) := by
   rw [weight_eq_inv_diagonal, map_inv (complexSplitting R), complexSplitting_diagonal, Prod.inv_mk]
 
 end Splitting
 
-/-- **Real points in the splitting**: the image in `S(ℂ)` of the real point `z ∈ S(ℝ) = ℂˣ` is
-`(z, conj z)`. -/
+/-- *Real points in the splitting*: the image in $`S(\mathbb{C})` of the real point
+$`z \in S(\mathbb{R}) = \mathbb{C}^x` is $`(z, \operatorname{conj}(z))`. -/
 theorem complexSplitting_real (f : WithConv (S →ₐ[ℝ] ℝ)) :
     complexSplitting ℂ (AlgHom.mapValue (Algebra.ofId ℝ ℂ) f) =
       (realPointsMulEquiv f, star (realPointsMulEquiv f)) := by
@@ -136,7 +156,8 @@ theorem complexSplitting_real (f : WithConv (S →ₐ[ℝ] ℝ)) :
     pointsMulEquiv_realPointsMulEquiv_symm, Units.coe_map, MonoidHom.coe_ofClass] <;>
     simp
 
-/-- **Complex conjugation on `S(ℂ)`** acts by `(z₁, z₂) ↦ (conj z₂, conj z₁)`. -/
+/-- *Complex conjugation on $`S(\mathbb{C})`* acts by
+$`(z_1, z_2) \mapsto (\operatorname{conj}(z_2), \operatorname{conj}(z_1))`. -/
 theorem complexSplitting_conj (f : WithConv (S →ₐ[ℝ] ℂ)) :
     complexSplitting ℂ (AlgHom.mapValue Complex.conjAe.toAlgHom f) =
       (star (complexSplitting ℂ f).2, star (complexSplitting ℂ f).1) := by
@@ -144,8 +165,9 @@ theorem complexSplitting_conj (f : WithConv (S →ₐ[ℝ] ℂ)) :
     Units.coe_map, MonoidHom.coe_ofClass, complexTensorProductEquivProd_lTensor_conjAe,
     Units.coe_star, Complex.star_def]
 
-/-- The real point `i` goes to `(i, -i)` in `S(ℂ) ≃ ℂˣ × ℂˣ`, which pins the order of the two
-factors. -/
+/-- The real point $`i` goes to $`(i, -i)` in
+$`S(\mathbb{C}) \simeq \mathbb{C}^x \times \mathbb{C}^x`, which pins the order of the two factors.
+-/
 @[simp]
 theorem complexSplitting_imaginaryUnitPoint :
     complexSplitting ℂ (WithConv.toConv ((Algebra.ofId ℝ ℂ).comp imaginaryUnitPoint.ofConv)) =
@@ -159,14 +181,14 @@ example : complexSplitting ℂ (diagonal ℂ (Units.mk0 _ Complex.I_ne_zero)) =
     (Units.mk0 _ Complex.I_ne_zero, Units.mk0 _ Complex.I_ne_zero) :=
   complexSplitting_diagonal _
 
-/-! ### The cocharacter `μ` -/
+/-! ### The cocharacter $`\mu` -/
 
 section Mu
 
 variable (R : Type*) [CommRing R] [Algebra ℝ R] [Algebra ℂ R] [IsScalarTower ℝ ℂ R]
 
-/-- **The cocharacter `μ : 𝔾_{m,ℂ} → S_ℂ`** on points over a complex algebra, `z ↦ (z, 1)` in the
-splitting `S(R) ≃ Rˣ × Rˣ`. -/
+/-- *The cocharacter $`\mu : \mathbb{G}_{m,\mathbb{C}} \to S_{\mathbb{C}}`* on points over a complex
+algebra, $`z \mapsto (z, 1)` in the splitting $`S(R) \simeq R^x \times R^x`. -/
 noncomputable def mu : Rˣ →* WithConv (S →ₐ[ℝ] R) :=
   (complexSplitting R).symm.toMonoidHom.comp (MonoidHom.inl Rˣ Rˣ)
 
@@ -176,8 +198,8 @@ variable {R}
 theorem complexSplitting_mu (z : Rˣ) : complexSplitting R (mu R z) = (z, 1) := by
   simp [mu]
 
-/-- **Naturality of `μ` in `R`**: post-composing `μ(z)` with a complex algebra map `h : R → R'` is
-`μ(h z)`. -/
+/-- *Naturality of $`\mu` in {lean}`R`*: post-composing $`\mu(z)` with a complex algebra map
+$`h : R \to R'` is $`\mu(h z)`. -/
 theorem mapValue_mu {R' : Type*} [CommRing R'] [Algebra ℝ R'] [Algebra ℂ R']
     [IsScalarTower ℝ ℂ R'] (h : R →ₐ[ℂ] R') (z : Rˣ) :
     AlgHom.mapValue (h.restrictScalars ℝ) (mu R z) = mu R' (Units.map (h : R →* R') z) := by
@@ -186,8 +208,8 @@ theorem mapValue_mu {R' : Type*} [CommRing R'] [Algebra ℝ R'] [Algebra ℂ R']
 
 end Mu
 
-/-- **`μ` is not defined over `ℝ`**: `μ(-1) = (-1, 1)` is not of the form `(z, conj z)`, so it is
-not the image of a real point. -/
+/-- *$`\mu` is not defined over $`\mathbb{R}`*: $`\mu(-1) = (-1, 1)` is not of the form
+$`(z, \operatorname{conj}(z))`, so it is not the image of a real point. -/
 theorem mu_neg_one_notMem_range_mapValue :
     mu ℂ (-1) ∉ Set.range (AlgHom.mapValue (Algebra.ofId ℝ ℂ) (H := S)) := by
   rintro ⟨f, hf⟩
@@ -196,8 +218,10 @@ theorem mu_neg_one_notMem_range_mapValue :
   have h2 := congrArg (fun u : ℂˣ ↦ (u : ℂ)) h.2
   norm_num [h.1] at h2
 
-/-- **The weight is `μ` times its conjugate**: over `ℂ`, `w(r) = μ(r⁻¹) · μ'(r⁻¹)`, where
-`μ'(z) = conj (μ (conj z)) = (1, z)` is the complex conjugate of `μ`. -/
+/-- *The weight is $`\mu` times its conjugate*: over $`\mathbb{C}`,
+$`w(r) = \mu(r^{-1}) \cdot \mu'(r^{-1})`, where
+$`\mu'(z) = \operatorname{conj}(\mu(\operatorname{conj}(z))) = (1, z)` is the complex conjugate of
+$`\mu`. -/
 theorem weight_eq_mu_mul_conj (r : ℂˣ) :
     weight ℂ r = mu ℂ r⁻¹ * AlgHom.mapValue Complex.conjAe.toAlgHom (mu ℂ (star r⁻¹)) := by
   apply (complexSplitting ℂ).injective
@@ -211,10 +235,10 @@ section Character
 
 variable (R : Type*) [CommRing R] [Algebra ℝ R] [Algebra ℂ R] [IsScalarTower ℝ ℂ R]
 
-/-- **The characters of the Deligne torus** on points over a complex algebra: the pair `(p, q)`
-gives the character `(z₁, z₂) ↦ z₁ ^ p * z₂ ^ q` of `S(R) ≃ Rˣ × Rˣ`. Over `ℂ` distinct pairs give
-distinct characters (`characterGroup_injective`), so this embeds `ℤ²` as a group of characters of
-`S(ℂ)`. -/
+/-- *The characters of the Deligne torus* on points over a complex algebra: the pair $`(p, q)` gives
+the character $`(z_1, z_2) \mapsto z_1^p \cdot z_2^q` of $`S(R) \simeq R^x \times R^x`. Over
+$`\mathbb{C}` distinct pairs give distinct characters ({forward}`characterGroup_injective`), so this
+embeds $`\mathbb{Z}^2` as a group of characters of $`S(\mathbb{C})`. -/
 noncomputable def characterGroup : Multiplicative (ℤ × ℤ) →* (WithConv (S →ₐ[ℝ] R) →* Rˣ) where
   toFun pq :=
     { toFun f := (complexSplitting R f).1 ^ pq.toAdd.1 * (complexSplitting R f).2 ^ pq.toAdd.2
@@ -247,24 +271,25 @@ theorem characterGroup_neg_apply (a : ℤ × ℤ) (f : WithConv (S →ₐ[ℝ] R
     characterGroup R (.ofAdd (-a)) f = (characterGroup R (.ofAdd a) f)⁻¹ := by
   rw [ofAdd_neg, map_inv, MonoidHom.inv_apply]
 
-/-- The character `(p, q)` takes the value `z ^ p` on `μ(z)`; in particular `(1, 0)` takes the
-value `z` and `(0, 1)` the value `1`. -/
+/-- The character $`(p, q)` takes the value $`z^p` on $`\mu(z)`; in particular $`(1, 0)` takes the
+value {lean}`z` and $`(0, 1)` the value $`1`. -/
 theorem characterGroup_mu (p q : ℤ) (z : Rˣ) :
     characterGroup R (.ofAdd (p, q)) (mu R z) = z ^ p := by
   simp
 
-/-- The character `(p, q)` takes the value `r ^ (p + q)` on the diagonal `d(r)`. -/
+/-- The character $`(p, q)` takes the value $`r^{p + q}` on the diagonal $`d(r)`. -/
 theorem characterGroup_diagonal (p q : ℤ) (r : Rˣ) :
     characterGroup R (.ofAdd (p, q)) (diagonal R r) = r ^ (p + q) := by
   simp [zpow_add]
 
-/-- The character `(p, q)` takes the value `r ^ (-(p + q))` on the weight `w(r)`. -/
+/-- The character $`(p, q)` takes the value $`r^{-(p + q)}` on the weight $`w(r)`. -/
 theorem characterGroup_weight (p q : ℤ) (r : Rˣ) :
     characterGroup R (.ofAdd (p, q)) (weight R r) = r ^ (-(p + q)) := by
   simp [zpow_neg, zpow_add, mul_comm]
 
-/-- **Naturality of the characters in `R`**: the character `(p, q)` of a point post-composed with a
-complex algebra map `h : R → R'` is `h` applied to the character `(p, q)` of the point. -/
+/-- *Naturality of the characters in {lean}`R`*: the character $`(p, q)` of a point post-composed
+with a complex algebra map $`h : R \to R'` is {lean}`h` applied to the character $`(p, q)` of the
+point. -/
 theorem characterGroup_mapValue {R' : Type*} [CommRing R'] [Algebra ℝ R'] [Algebra ℂ R']
     [IsScalarTower ℝ ℂ R'] (h : R →ₐ[ℂ] R') (pq : Multiplicative (ℤ × ℤ))
     (f : WithConv (S →ₐ[ℝ] R)) :
@@ -274,8 +299,8 @@ theorem characterGroup_mapValue {R' : Type*} [CommRing R'] [Algebra ℝ R'] [Alg
   rw [characterGroup_apply, characterGroup_apply, complexSplitting_mapValue]
   simp
 
-/-- **The norm over a complex algebra**: a point of `S` with coordinates `(z₁, z₂)` in
-`S(R) ≃ Rˣ × Rˣ` has norm `z₁ * z₂`. -/
+/-- *The norm over a complex algebra*: a point of {name}`S` with coordinates $`(z_1, z_2)` in
+$`S(R) \simeq R^x \times R^x` has norm $`z_1 \cdot z_2`. -/
 theorem coe_norm_eq_mul (f : WithConv (S →ₐ[ℝ] R)) :
     (norm R f : R) = (complexSplitting R f).1 * (complexSplitting R f).2 := by
   -- `R ⊗[ℝ] ℂ ≃ₐ[R] R × R`, `x ⊗ a ↦ (a • x, conj a • x)`; the type is not written out, since
@@ -290,12 +315,13 @@ theorem coe_norm_eq_mul (f : WithConv (S →ₐ[ℝ] R)) :
   rw [norm_apply, NormTorus.coe_norm, ← Algebra.norm_eq_of_algEquiv e, Algebra.norm_prod]
   simp [he, coe_complexSplitting_fst, coe_complexSplitting_snd]
 
-/-- **The norm is the character `(1, 1)`** of `S(R) ≃ Rˣ × Rˣ`, `(z₁, z₂) ↦ z₁ * z₂`. -/
+/-- *The norm is the character $`(1, 1)`* of $`S(R) \simeq R^x \times R^x`,
+$`(z_1, z_2) \mapsto z_1 \cdot z_2`. -/
 theorem norm_eq_characterGroup (f : WithConv (S →ₐ[ℝ] R)) :
     norm R f = characterGroup R (.ofAdd (1, 1)) f :=
   Units.ext <| by rw [coe_norm_eq_mul, characterGroup_apply, zpow_one, zpow_one, Units.val_mul]
 
-/-- The `m`-th power of the norm is the character `(m, m)`. -/
+/-- The {lean}`m`-th power of the norm is the character $`(m, m)`. -/
 theorem norm_zpow_eq_characterGroup (f : WithConv (S →ₐ[ℝ] R)) (m : ℤ) :
     norm R f ^ m = characterGroup R (.ofAdd (m, m)) f := by
   rw [norm_eq_characterGroup, characterGroup_apply, characterGroup_apply, zpow_one, zpow_one,
@@ -303,24 +329,25 @@ theorem norm_zpow_eq_characterGroup (f : WithConv (S →ₐ[ℝ] R)) (m : ℤ) :
 
 end Character
 
-/-- **Complex conjugation exchanges the characters `(p, q)` and `(q, p)`**: the character `(p, q)`
-of the conjugate of a point is the conjugate of the character `(q, p)` of the point. -/
+/-- *Complex conjugation exchanges the characters $`(p, q)` and $`(q, p)`*: the character $`(p, q)`
+of the conjugate of a point is the conjugate of the character $`(q, p)` of the point. -/
 theorem characterGroup_conj (p q : ℤ) (f : WithConv (S →ₐ[ℝ] ℂ)) :
     characterGroup ℂ (.ofAdd (p, q)) (AlgHom.mapValue Complex.conjAe.toAlgHom f) =
       star (characterGroup ℂ (.ofAdd (q, p)) f) := by
   rw [characterGroup_apply, characterGroup_apply, complexSplitting_conj]
   simp [mul_comm]
 
-/-- **The character `(1, 1)` is the norm on real points**: on the image of a real point `z` it is
-`z * conj z = |z|²`, the norm `Nm(z)`. -/
+/-- *The character $`(1, 1)` is the norm on real points*: on the image of a real point $`z` it is
+$`z \cdot \operatorname{conj}(z) = |z|^2`, the norm $`\operatorname{Nm}(z)`. -/
 theorem characterGroup_norm (f : WithConv (S →ₐ[ℝ] ℝ)) :
     (characterGroup ℂ (.ofAdd (1, 1)) (AlgHom.mapValue (Algebra.ofId ℝ ℂ) f) : ℂ) =
       (norm ℝ f : ℝ) := by
   rw [characterGroup_apply, complexSplitting_real, coe_norm_real]
   simp [Complex.mul_conj]
 
-/-- **Distinct pairs give distinct characters of `S(ℂ)`**: `(p, q) ↦ ((z₁, z₂) ↦ z₁ ^ p * z₂ ^ q)`
-is injective, so the characters `characterGroup ℂ` form a copy of `ℤ²`. -/
+/-- *Distinct pairs give distinct characters of $`S(\mathbb{C})`*:
+$`(p, q) \mapsto ((z_1, z_2) \mapsto z_1^p \cdot z_2^q)` is injective, so the characters
+{lean}`characterGroup ℂ` form a copy of $`\mathbb{Z}^2`. -/
 theorem characterGroup_injective : Function.Injective (characterGroup ℂ) := by
   rw [injective_iff_map_eq_one]
   intro pq h

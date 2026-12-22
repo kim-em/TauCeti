@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # All-root morphisms into pinned Kostant toral group schemes
@@ -18,22 +21,23 @@ theorem puts its exponential in the elementary group, so it annihilates the defi
 In particular this works over nonreduced value rings and does not infer an integral identity
 from points over fields.
 
-`TauCeti.DynkinType.chevalleyRootSubgroupToToral` needs only Kostant stability, nilpotence of the
-simple generators, a lattice basis and torus characters. Its specialization
-`TauCeti.DynkinType.ChevalleyDatum.rootSubgroup` is the morphism `𝔾ₐ → G_D`, distinct from
-`TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints`, the homomorphism on matrix points. Their
-composites into `GLₙ` are the polynomial exponentials, agreeing at positive and negative simple
-roots with the original Kostant root subgroups. Their action on scheme-valued points is the lattice
-action in the chosen basis. This file does not assert that these morphisms are closed immersions.
+{forward}`TauCeti.DynkinType.chevalleyRootSubgroupToToral` needs only Kostant stability, nilpotence
+of the simple generators, a lattice basis and torus characters. Its specialization
+{forward}`TauCeti.DynkinType.ChevalleyDatum.rootSubgroup` is the morphism $`\mathbb{G}_a \to G_D`,
+distinct from {name}`TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints`, the homomorphism on
+matrix points. Their composites into $`\operatorname{GL}_n` are the polynomial exponentials,
+agreeing at positive and negative simple roots with the original Kostant root subgroups. Their
+action on scheme-valued points is the lattice action in the chosen basis. This file does not assert
+that these morphisms are closed immersions.
 
 The construction uses the all-root exponential and Weyl conjugation of
-`TauCeti.DynkinType.chevalleyRootSubgroup`, and the polynomial reconstruction
-`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroup`.
+{name}`TauCeti.DynkinType.chevalleyRootSubgroup`, and the polynomial reconstruction
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroup`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -152,7 +156,8 @@ theorem chevalleyRootSubgroupToToral_def (γ : Fin t.numRoots) :
           (chevalleyRootSubgroupToralCoordinateMap ρ M hM hnil b χ γ).op :=
   (rfl)
 
-/-- Including the all-root morphism into `GLₙ` recovers the polynomial exponential. -/
+/-- Including the all-root morphism into $`\operatorname{GL}_n` recovers the polynomial exponential.
+-/
 @[simp]
 theorem chevalleyRootSubgroupToToral_comp_ι (γ : Fin t.numRoots) :
     chevalleyRootSubgroupToToral ρ M hM hnil b χ γ ≫
@@ -191,7 +196,7 @@ theorem schemePointsMulEquiv_chevalleyRootSubgroupToToral (γ : Fin t.numRoots)
   rw [h]
   exact schemePointsMulEquiv_kostantRootSubgroup _ _ _ _ _ _ _ _ A p
 
-/-- At a positive simple root, including the all-root morphism into `GLₙ` gives the
+/-- At a positive simple root, including the all-root morphism into $`\operatorname{GL}_n` gives the
 original simple-root Kostant subgroup. -/
 theorem chevalleyRootSubgroupToToral_simpleIndex_comp_ι (i : Fin t.rank) :
     chevalleyRootSubgroupToToral ρ M hM hnil b χ (t.simpleIndex ht i) ≫
@@ -202,7 +207,7 @@ theorem chevalleyRootSubgroupToToral_simpleIndex_comp_ι (i : Fin t.rank) :
   rw [chevalleyRootSubgroupToToral_comp_ι]
   exact kostantRootSubgroup_eq_of_operator_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ (by simp)
 
-/-- At a negative simple root, including the all-root morphism into `GLₙ` gives the
+/-- At a negative simple root, including the all-root morphism into $`\operatorname{GL}_n` gives the
 original negative-simple-root Kostant subgroup. -/
 theorem chevalleyRootSubgroupToToral_reflectionPerm_simpleIndex_comp_ι (i : Fin t.rank) :
     chevalleyRootSubgroupToToral ρ M hM hnil b χ
@@ -220,8 +225,9 @@ namespace ChevalleyDatum
 
 variable (D : ChevalleyDatum t ht)
 
-/-- The integral root-subgroup morphism `𝔾ₐ → G_D` for every numbered root. Its composite
-into the general linear group is the divided-power exponential of the named root vector. -/
+/-- The integral root-subgroup morphism $`\mathbb{G}_a \to G_D` for every numbered root. Its
+composite into the general linear group is the divided-power exponential of the named root vector.
+-/
 def rootSubgroup (γ : Fin t.numRoots) : AdditiveGroup.groupScheme ℤ ⟶ D.groupScheme :=
   chevalleyRootSubgroupToToral D.representation D.lattice D.representation_mem_lattice
     D.isNilpotent_representation_rootGenerator D.basis D.coordinateWeight γ
@@ -233,7 +239,8 @@ theorem rootSubgroup_def (γ : Fin t.numRoots) :
         D.isNilpotent_representation_rootGenerator D.basis D.coordinateWeight γ :=
   (rfl)
 
-/-- Including the root morphism into `GLₙ` recovers the original polynomial exponential. -/
+/-- Including the root morphism into $`\operatorname{GL}_n` recovers the original polynomial
+exponential. -/
 @[simp]
 theorem rootSubgroup_comp_groupSchemeι (γ : Fin t.numRoots) :
     D.rootSubgroup γ ≫ D.groupSchemeι =
@@ -247,7 +254,7 @@ theorem rootSubgroup_comp_groupSchemeι (γ : Fin t.numRoots) :
     D.representation_mem_lattice D.isNilpotent_representation_rootGenerator
     D.basis D.coordinateWeight γ
 
-/-- At a positive simple root the composite into `GLₙ` is the original simple-root
+/-- At a positive simple root the composite into $`\operatorname{GL}_n` is the original simple-root
 Kostant subgroup. -/
 theorem rootSubgroup_simpleIndex_comp_groupSchemeι (i : Fin t.rank) :
     D.rootSubgroup (t.simpleIndex ht i) ≫ D.groupSchemeι =
@@ -259,8 +266,8 @@ theorem rootSubgroup_simpleIndex_comp_groupSchemeι (i : Fin t.rank) :
     D.representation_mem_lattice D.isNilpotent_representation_rootGenerator
     D.basis D.coordinateWeight i
 
-/-- At a negative simple root the composite into `GLₙ` is the original negative-simple-root
-Kostant subgroup. -/
+/-- At a negative simple root the composite into $`\operatorname{GL}_n` is the original
+negative-simple-root Kostant subgroup. -/
 theorem rootSubgroup_reflectionPerm_simpleIndex_comp_groupSchemeι (i : Fin t.rank) :
     D.rootSubgroup
         ((t.simplyConnectedRootDatum ht).reflectionPerm (t.simpleIndex ht i) (t.simpleIndex ht i)) ≫

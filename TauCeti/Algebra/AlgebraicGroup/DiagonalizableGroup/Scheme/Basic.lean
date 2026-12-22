@@ -7,62 +7,71 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.FiniteType
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalizable group schemes
 
-For a commutative ring `R` and a finitely generated commutative group `G`, the group algebra
-`R[G]` is a finite-type commutative Hopf algebra. Applying relative spectrum gives the affine
+For a commutative ring $`R` and a finitely generated commutative group $`G`, the group algebra
+$`R[G]` is a finite-type commutative Hopf algebra. Applying relative spectrum gives the affine
 group scheme
 
-`D(G) = Spec R[G]`
+$`D(G) = \operatorname{Spec} R[G]`
 
-over `Spec R`. A homomorphism `G ⟶ H` induces the coordinate morphism `R[G] ⟶ R[H]`,
-so relative spectrum reverses its direction and gives `D(H) ⟶ D(G)`. This file packages
-that assignment as a functor from the opposite of `FGCommGrpCat` to group objects in schemes
-over `Spec R`.
+over $`\operatorname{Spec} R`. A homomorphism $`G \longrightarrow H` induces the coordinate morphism
+$`R[G] \longrightarrow R[H]`, so relative spectrum reverses its direction and gives
+$`D(H) \longrightarrow D(G)`. This file packages that assignment as a functor from the opposite of
+{forward_lean (ns := TauCeti.DiagonalizableGroup)}`FGCommGrpCat` to group objects in schemes over
+$`\operatorname{Spec} R`.
 
-Every resulting group scheme is affine and locally of finite type over the base. The functor
-is faithful over a nontrivial base and full when the prime spectrum of the base is connected;
-these facts are transported from the corresponding coordinate-ring results through the full
-subcategory inclusion and Mathlib's fully faithful `hopfSpec` functor. In particular, it is
-fully faithful over a base with connected prime spectrum.
+Every resulting group scheme is affine and locally of finite type over the base. The functor is
+faithful over a nontrivial base and full when the prime spectrum of the base is connected; these
+facts are transported from the corresponding coordinate-ring results through the full subcategory
+inclusion and Mathlib's fully faithful {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec`
+functor. In particular, it is fully faithful over a base with connected prime spectrum.
 
-The pinned `hopfSpec` construction requires its base ring and Hopf-algebra carrier to lie in
-the same universe, so the scheme-level construction here uses `FGCommGrpCat.{u}` over a base
-ring in `Type u`.
+The pinned {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` construction requires its base ring
+and Hopf-algebra carrier to lie in the same universe, so the scheme-level construction here uses
+{forward_lean (ns := TauCeti.DiagonalizableGroup)}`FGCommGrpCat.{u}` over a base ring in
+{forward_lean}`Type u`.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.groupScheme`: the affine group scheme `D(G) = Spec R[G]`.
-* `TauCeti.DiagonalizableGroup.groupSchemeMap`: the contravariant group-scheme morphism
+* {forward}`TauCeti.DiagonalizableGroup.groupScheme`: the affine group scheme
+  $`D(G) = \operatorname{Spec} R[G]`.
+* {forward}`TauCeti.DiagonalizableGroup.groupSchemeMap`: the contravariant group-scheme morphism
   induced by a homomorphism of finitely generated commutative groups.
-* `TauCeti.DiagonalizableGroup.schemeFunctor`: the functor `FGCommGrpCatᵒᵖ ⟶
-  Grp (Over (Spec R))`.
-* `TauCeti.DiagonalizableGroup.schemeFunctorIsoHopfSpec`: its factorization through the
+* {forward}`TauCeti.DiagonalizableGroup.schemeFunctor`: the functor
+  $`\mathrm{FGCommGrpCat}^{\mathrm{op}} \longrightarrow \operatorname{Grp}(\operatorname{Over}(\operatorname{Spec} R))`.
+* {forward}`TauCeti.DiagonalizableGroup.schemeFunctorIsoHopfSpec`: its factorization through the
   coordinate-ring functor and relative spectrum.
-* `TauCeti.DiagonalizableGroup.isAffine_groupScheme`: `D(G)` is affine.
-* `TauCeti.DiagonalizableGroup.locallyOfFiniteType_groupScheme`: `D(G) ⟶ Spec R` is
-  locally of finite type.
-* `TauCeti.DiagonalizableGroup.isCommMonObj_groupScheme`: `D(G)` is a commutative group scheme, as
-  are the objects of `schemeFunctor` and the finite-type bundle `finiteTypeGroupScheme`.
-* `TauCeti.DiagonalizableGroup.finiteTypeGroupScheme`: `D(G)` bundled as a finite-type affine
-  group scheme.
-* `TauCeti.DiagonalizableGroup.finiteTypeGroupSchemeIso`: its comparison with the object produced
-  by the finite-type Hopf/group-scheme anti-equivalence.
-* `TauCeti.DiagonalizableGroup.schemeFunctor_faithful` and
-  `TauCeti.DiagonalizableGroup.schemeFunctor_full`: faithfulness over a nontrivial base and
+* {forward}`TauCeti.DiagonalizableGroup.isAffine_groupScheme`: $`D(G)` is affine.
+* {forward}`TauCeti.DiagonalizableGroup.locallyOfFiniteType_groupScheme`:
+  $`D(G) \longrightarrow \operatorname{Spec} R` is locally of finite type.
+* {forward}`TauCeti.DiagonalizableGroup.isCommMonObj_groupScheme`: $`D(G)` is a commutative group
+  scheme, as are the objects of
+  {forward (full := TauCeti.DiagonalizableGroup.schemeFunctor)}`schemeFunctor` and the finite-type
+  bundle
+  {forward (full := TauCeti.DiagonalizableGroup.finiteTypeGroupScheme)}`finiteTypeGroupScheme`.
+* {forward}`TauCeti.DiagonalizableGroup.finiteTypeGroupScheme`: $`D(G)` bundled as a finite-type
+  affine group scheme.
+* {forward}`TauCeti.DiagonalizableGroup.finiteTypeGroupSchemeIso`: its comparison with the object
+  produced by the finite-type Hopf/group-scheme anti-equivalence.
+* {forward}`TauCeti.DiagonalizableGroup.schemeFunctor_faithful` and
+  {forward}`TauCeti.DiagonalizableGroup.schemeFunctor_full`: faithfulness over a nontrivial base and
   fullness over a base with connected prime spectrum.
-* `TauCeti.DiagonalizableGroup.fullyFaithfulSchemeFunctor`: the resulting fully faithful
+* {forward}`TauCeti.DiagonalizableGroup.fullyFaithfulSchemeFunctor`: the resulting fully faithful
   embedding over a base with connected prime spectrum.
 
 ## References
 
-Milne, *Algebraic Groups*, Definition 12.7 and Theorems 12.8--12.9, describes diagonalizable
+Milne, _Algebraic Groups_, Definition 12.7 and Theorems 12.8--12.9, describes diagonalizable
 groups and their character groups. The affine group-scheme construction and its full
-faithfulness use Mathlib's `AlgebraicGeometry.hopfSpec`; finite generation and the
+faithfulness use Mathlib's {name}`AlgebraicGeometry.hopfSpec`; finite generation and the
 coordinate-ring fullness and faithfulness are supplied by
-`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.FiniteType`.
+{module}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.FiniteType`.
 -/
 
 public section
@@ -79,10 +88,11 @@ open AlgebraicGeometry MonObj MonoidalCategory
 
 variable (R : Type u) [CommRing R]
 
-/-- The affine group scheme `D(G) = Spec R[G]` represented by the group algebra of a finitely
-generated commutative group `G`.
+/-- The affine group scheme $`D(G) = \operatorname{Spec} R[G]` represented by the group algebra of a
+finitely generated commutative group {lean}`G`.
 
-The same-universe restriction is imposed by Mathlib's current `hopfSpec` construction. -/
+The same-universe restriction is imposed by Mathlib's current
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` construction. -/
 noncomputable def groupScheme (G : FGCommGrpCat.{u}) :
     Grp (Over (Spec (CommRingCat.of R))) :=
   (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj
@@ -96,15 +106,15 @@ theorem groupScheme_def (G : FGCommGrpCat.{u}) :
         (Opposite.op (coordinateRing R G).obj) := by
   rfl
 
-/-- The scheme underlying `D(G)` is the spectrum of the group algebra `R[G]`. -/
+/-- The scheme underlying $`D(G)` is the spectrum of the group algebra $`R[G]`. -/
 @[simp]
 lemma groupScheme_X_left (G : FGCommGrpCat.{u}) :
     (groupScheme R G).X.left = Spec (CommRingCat.of (MonoidAlgebra R G)) := by
   simpa only [groupScheme] using
     hopfSpec_obj_X_left R (coordinateRing R G).obj
 
-/-- A homomorphism `G ⟶ H` induces the contravariant group-scheme morphism
-`D(H) ⟶ D(G)`. -/
+/-- A homomorphism $`G \longrightarrow H` induces the contravariant group-scheme morphism
+$`D(H) \longrightarrow D(G)`. -/
 noncomputable def groupSchemeMap {G H : FGCommGrpCat.{u}} (f : G ⟶ H) :
     groupScheme R H ⟶ groupScheme R G :=
   (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).map (coordinateMap R f).hom.op
@@ -132,8 +142,8 @@ noncomputable def schemeFunctor :
 
 /-- The diagonalizable group-scheme functor is the composite of the opposite coordinate-ring
 functor, the inclusion from finite-type to unrestricted commutative Hopf algebras, and relative
-spectrum. This is the categorical interface for factoring `schemeFunctor` without unfolding its
-implementation. -/
+spectrum. This is the categorical interface for factoring {name}`schemeFunctor` without unfolding
+its implementation. -/
 noncomputable def schemeFunctorIsoHopfSpec :
     schemeFunctor R ≅
       (coordinateRingFunctor R).op ⋙
@@ -142,7 +152,7 @@ noncomputable def schemeFunctorIsoHopfSpec :
         AlgebraicGeometry.hopfSpec (CommRingCat.of R) :=
   Iso.refl _
 
-/-- On objects, the diagonalizable group-scheme functor is `G ↦ Spec R[G]`. -/
+/-- On objects, the diagonalizable group-scheme functor is $`G \mapsto \operatorname{Spec} R[G]`. -/
 @[simp]
 theorem schemeFunctor_obj (G : (FGCommGrpCat.{u})ᵒᵖ) :
     (schemeFunctor R).obj G = groupScheme R G.unop := by
@@ -183,40 +193,41 @@ theorem groupSchemeMap_comp {G H K : FGCommGrpCat.{u}} (f : G ⟶ H) (g : H ⟶ 
     Quiver.Hom.unop_op, eqToHom_comp_iff, comp_eqToHom_iff] at h
   simpa using h
 
-/-- Every diagonalizable group scheme `D(G)` constructed here is affine. -/
+/-- Every diagonalizable group scheme $`D(G)` constructed here is affine. -/
 instance isAffine_groupScheme (G : FGCommGrpCat.{u}) :
     IsAffine (groupScheme R G).X.left := by
   rw [groupScheme_X_left]
   exact AlgebraicGeometry.isAffine_Spec _
 
-/-- The structural morphism `D(G) ⟶ Spec R` is locally of finite type. -/
+/-- The structural morphism $`D(G) \longrightarrow \operatorname{Spec} R` is locally of finite type.
+-/
 instance locallyOfFiniteType_groupScheme (G : FGCommGrpCat.{u}) :
     LocallyOfFiniteType (groupScheme R G).X.hom :=
   (algebraFiniteType_iff_locallyOfFiniteType_hopfSpec R (coordinateRing R G).obj).mp
     (coordinateRing R G).property
 
-/-- Every diagonalizable group scheme `D(G)` is commutative, since the group algebra `R[G]` of a
+/-- Every diagonalizable group scheme $`D(G)` is commutative, since the group algebra $`R[G]` of a
 commutative group is cocommutative. -/
 instance isCommMonObj_groupScheme (G : FGCommGrpCat.{u}) :
     IsCommMonObj (groupScheme R G).X := by
   unfold groupScheme
   infer_instance
 
-/-- The diagonalizable group scheme `D(G)` bundled as a finite-type affine group scheme. -/
+/-- The diagonalizable group scheme $`D(G)` bundled as a finite-type affine group scheme. -/
 noncomputable def finiteTypeGroupScheme (G : FGCommGrpCat.{u}) :
     FiniteTypeAffineGroupSchemeCat (CommRingCat.of R) :=
   ⟨⟨groupScheme R G, (affineGroupSchemeProperty_iff _).2 inferInstance⟩,
     (finiteTypeAffineGroupSchemeProperty_iff _ _).2
       (locallyOfFiniteType_groupScheme R G)⟩
 
-/-- The underlying group scheme of the bundled finite-type `D(G)` is `groupScheme R G`. -/
+/-- The underlying group scheme of the bundled finite-type $`D(G)` is {lean}`groupScheme R G`. -/
 @[simp]
 theorem finiteTypeGroupScheme_obj_obj (G : FGCommGrpCat.{u}) :
     (finiteTypeGroupScheme R G).obj.obj = groupScheme R G := by
   rfl
 
-/-- The finite-type Hopf/group-scheme anti-equivalence sends the coordinate ring `R[G]` to the
-bundled diagonalizable group scheme `D(G)`. -/
+/-- The finite-type Hopf/group-scheme anti-equivalence sends the coordinate ring $`R[G]` to the
+bundled diagonalizable group scheme $`D(G)`. -/
 noncomputable def finiteTypeGroupSchemeIso (G : FGCommGrpCat.{u}) :
     (finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat R).functor.obj
         (Opposite.op (coordinateRing R G)) ≅
@@ -246,7 +257,7 @@ instance isCommMonObj_schemeFunctor_obj (G : (FGCommGrpCat.{u})ᵒᵖ) :
   rw [schemeFunctor_obj]
   infer_instance
 
-/-- The finite-type bundle of `D(G)` is a commutative group scheme. -/
+/-- The finite-type bundle of $`D(G)` is a commutative group scheme. -/
 instance isCommMonObj_finiteTypeGroupScheme (G : FGCommGrpCat.{u}) :
     IsCommMonObj (finiteTypeGroupScheme R G).obj.obj.X := by
   rw [finiteTypeGroupScheme_obj_obj]
@@ -270,7 +281,7 @@ theorem groupSchemeMap_injective [Nontrivial R] {G H : FGCommGrpCat.{u}} :
   apply (schemeFunctor R).map_injective
   rw [schemeFunctor_map, schemeFunctor_map, Quiver.Hom.unop_op, Quiver.Hom.unop_op, h]
 
-/-- Over a nontrivial base ring, `groupSchemeMap` is injective, stated as an `iff`. -/
+/-- Over a nontrivial base ring, {name}`groupSchemeMap` is injective, stated as an iff. -/
 @[simp]
 theorem groupSchemeMap_inj [Nontrivial R] {G H : FGCommGrpCat.{u}} {f g : G ⟶ H} :
     groupSchemeMap R f = groupSchemeMap R g ↔ f = g :=

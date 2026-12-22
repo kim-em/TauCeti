@@ -9,41 +9,53 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Basic
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Quotient
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The toral part of the centre of a Chevalley group
 
-For every Chevalley datum `D`, every root parametrization is injective over every commutative
-ring (`ChevalleyDatum.rootSubgroupPoints_injective`), so a torus point centralizes the
-root-and-torus-generated subgroup exactly when every root character is one. The converse to
-the pinning equation can be tested at parameter one, so this assertion holds over arbitrary
-commutative rings, including nonreduced rings and rings of bad characteristic.
+For every Chevalley datum $`D`, every root parametrization is injective over every commutative ring
+({name (full := TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints_injective)}`ChevalleyDatum.rootSubgroupPoints_injective`),
+so a torus point centralizes the root-and-torus-generated subgroup exactly when every root character
+is one. The converse to the pinning equation can be tested at parameter one, so this assertion holds
+over arbitrary commutative rings, including nonreduced rings and rings of bad characteristic.
 
-For every datum `D`, its toral centralizer is the group of unit-valued characters of
-`Λ(D) / Q`, expressed in the chosen basis `D.weightLatticeBasis`: the denominator is the span
-of `D.coordinateRoot`, not the roots read in the full weight lattice. For the simply connected
-datum, `TauCeti.DynkinType.span_range_scChevalleyDatum_coordinateRoot_eq_rootSpan` (in
-`TauCeti.Algebra.AlgebraicGroup.Chevalley.SimplyConnected`) identifies that denominator with
-`rootSpan`, so `ChevalleyDatum.torusInfCentralizerRootTorusSubgroupEquiv` identifies the toral
-centralizer with characters of `P / Q` in fundamental-weight coordinates. The equivalence lands in
-actual datum points, not merely in torus parameters, and retains its evaluation equations.
+For every datum $`D`, its toral centralizer is the group of unit-valued characters of
+$`\Lambda(D) / Q`, expressed in the chosen basis
+{name}`TauCeti.DynkinType.ChevalleyDatum.weightLatticeBasis` of $`D`: the denominator is the span of
+{name (full := TauCeti.DynkinType.ChevalleyDatum.coordinateRoot)}`ChevalleyDatum.coordinateRoot`
+for $`D`, not the roots read in the full weight lattice. For the simply connected datum,
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.SimplyConnected")}`TauCeti.DynkinType.span_range_scChevalleyDatum_coordinateRoot_eq_rootSpan`
+(in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Chevalley.SimplyConnected`) identifies that
+denominator with
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.SimplyConnected")}`TauCeti.DynkinType.rootSpan`,
+so
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.torusInfCentralizerRootTorusSubgroupEquiv)}`ChevalleyDatum.torusInfCentralizerRootTorusSubgroupEquiv`
+identifies the toral centralizer with characters of $`P / Q` in fundamental-weight coordinates. The
+equivalence lands in actual datum points, not merely in torus parameters, and retains its evaluation
+equations.
 
 This identifies only the intersection of the torus with the centralizer of the generated
 subgroup. It does not assert that all central elements lie in the torus or that the generated
 subgroup contains every point of the group scheme.
 
-The construction uses `ChevalleyDatum.torusPoints_conj_rootSubgroupPoints`,
-`ChevalleyDatum.rootSubgroupPoints_injective`, and the lattice-duality equivalence
-`TauCeti.torusAnnihilatorEquiv`. The converse argument and equivalence construction adapt
-`TauCeti.UniversalEnvelopingAlgebra.torusCharacter_eq_one_of_commute_kostantRootSubgroupParam`
-from `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Basic` and
-`TauCeti.UniversalEnvelopingAlgebra.kostantCentralTorusEquiv` from
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Center` to actual datum points.
+The construction uses
+{name (full := TauCeti.DynkinType.ChevalleyDatum.torusPoints_conj_rootSubgroupPoints)}`ChevalleyDatum.torusPoints_conj_rootSubgroupPoints`,
+{name (full := TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints_injective)}`ChevalleyDatum.rootSubgroupPoints_injective`,
+and the lattice-duality equivalence {name}`TauCeti.torusAnnihilatorEquiv`. The converse argument and
+equivalence construction adapt
+{name}`TauCeti.UniversalEnvelopingAlgebra.torusCharacter_eq_one_of_commute_kostantRootSubgroupParam`
+from {module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Basic` and
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Center")}`TauCeti.UniversalEnvelopingAlgebra.kostantCentralTorusEquiv`
+from {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Center` to
+actual datum points.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28(d).
-* R. W. Carter, *Simple Groups of Lie Type*, §7.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28(d).
+* R. W. Carter, _Simple Groups of Lie Type_, §7.1.
 -/
 
 public section

@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Basic
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.BaseChange
 public import TauCeti.Algebra.Bialgebra.MonoidAlgebra.GroupLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character groups of diagonalizable groups
@@ -17,16 +20,16 @@ finitely generated commutative group used to construct it. Its absolute-Galois a
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.geometricCharacterGroupEquivOfIso`: identify a geometric character
-  group whenever its base change is a monoid algebra.
-* `TauCeti.DiagonalizableGroup.geometricCharacterGroupEquiv`: the geometric character group of
-  a diagonalizable coordinate ring is its defining finitely generated commutative group.
-* `TauCeti.DiagonalizableGroup.smul_geometricCharacterGroup_eq_self`: the absolute-Galois action
-  on this character group is trivial.
+* {forward}`TauCeti.CommHopfAlgCat.geometricCharacterGroupEquivOfIso`: identify a geometric
+  character group whenever its base change is a monoid algebra.
+* {forward}`TauCeti.DiagonalizableGroup.geometricCharacterGroupEquiv`: the geometric character group
+  of a diagonalizable coordinate ring is its defining finitely generated commutative group.
+* {forward}`TauCeti.DiagonalizableGroup.smul_geometricCharacterGroup_eq_self`: the absolute-Galois
+  action on this character group is trivial.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definition 12.7 and Theorems 12.8--12.9.
+See J. S. Milne, _Algebraic Groups_ (2017), Definition 12.7 and Theorems 12.8--12.9.
 -/
 
 public section
@@ -94,7 +97,7 @@ noncomputable def geometricCharacterGroupEquivOfIso
     (TauCeti.MonoidAlgebra.groupLikeEquiv (R := AlgebraicClosure k) (H := G))
 
 /-- Characterization of the character corresponding to an index under
-`geometricCharacterGroupEquivOfIso`. -/
+{name}`geometricCharacterGroupEquivOfIso`. -/
 @[simp]
 theorem geometricCharacterGroupEquivOfIso_apply_eq_iff
     (k : Type u) [Field k] (H : FiniteTypeCommHopfAlgCat.{u, u} k)
@@ -129,8 +132,8 @@ private theorem coordinateRing_baseChangeIso_inv_apply
     CategoryTheory.ObjectProperty.homMk_hom, _root_.CommHopfAlgCat.isoMk_hom,
     _root_.CommHopfAlgCat.hom_ofHom, BialgEquiv.coe_toBialgHom]
 
-/-- A geometric character corresponds to `g` exactly when base change identifies its underlying
-group-like element with the standard monomial indexed by `g`. -/
+/-- A geometric character corresponds to {lean}`g` exactly when base change identifies its
+underlying group-like element with the standard monomial indexed by {lean}`g`. -/
 @[simp]
 theorem geometricCharacterGroupEquiv_apply_eq_iff
     (k : Type u) [Field k] (G : FGCommGrpCat.{u})
@@ -142,8 +145,8 @@ theorem geometricCharacterGroupEquiv_apply_eq_iff
     CommHopfAlgCat.geometricCharacterGroupEquivOfIso_apply_eq_iff,
     coordinateRing_baseChangeIso_inv_apply]
 
-/-- The inverse character corresponding to `g` is the standard monomial indexed by `g`, viewed
-in the scalar-extended coordinate ring. -/
+/-- The inverse character corresponding to {lean}`g` is the standard monomial indexed by {lean}`g`,
+viewed in the scalar-extended coordinate ring. -/
 @[simp]
 theorem geometricCharacterGroupEquiv_symm_apply_val
     (k : Type u) [Field k] (G : FGCommGrpCat.{u}) (g : G) :

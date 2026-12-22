@@ -15,46 +15,62 @@ public import TauCeti.Algebra.AlgebraicGroup.BaseChange.Naturality
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic
 public import TauCeti.Algebra.Bialgebra.BaseChange
 public import TauCeti.Algebra.Category.CommAlgCat.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of commutative Hopf algebras
 
-This file packages the scalar extension `K ⊗[k] H` of a commutative Hopf `k`-algebra as a
-commutative Hopf `K`-algebra, functorially in the bundled commutative Hopf algebra. It also
+This file packages the scalar extension $`K \otimes_{k} H` of a commutative Hopf $`k`-algebra as a
+commutative Hopf $`K`-algebra, functorially in the bundled commutative Hopf algebra. It also
 records the corresponding base-change equivalence on functors of points.
 
-Geometric notions are studied after replacing the coordinate Hopf algebra `H` by `K ⊗[k] H`,
-and the functor of points of this base-changed object is identified with the original points
-evaluated on `K`-algebras.
+Geometric notions are studied after replacing the coordinate Hopf algebra $`H` by
+$`K \otimes_{k} H`, and the functor of points of this base-changed object is identified with the
+original points evaluated on $`K`-algebras.
 
 ## Main declarations
 
-* `CommHopfAlgCat.baseChange`: the bundled Hopf `K`-algebra `K ⊗[k] H`.
-* `CommHopfAlgCat.baseChangeAlgEquiv`: the underlying algebra of base change, available as
-  `H.baseChangeAlgEquiv`.
-* `CommHopfAlgCat.baseChangeMap`: scalar extension of a coordinate morphism.
-* `CommHopfAlgCat.baseChangeMap_injective_hom`: scalar extension along an injective algebra map
-  distinguishes coordinate morphisms whose target is flat over the ground ring.
-* `CommHopfAlgCat.baseChangeMap_unit_comp_counit`: base change preserves the trivial morphism.
-* `CommHopfAlgCat.baseChangeMap_surjective`: base change preserves surjectivity.
-* `CommHopfAlgCat.baseChangeMap_surjective_of_iso`: surjectivity in isomorphic presentations.
-* `CommHopfAlgCat.baseChangeMap_injective`: flat base change preserves injectivity.
-* `CommHopfAlgCat.Hom.faithfullyFlat_of_faithfullyFlat_baseChangeMap`: faithful flatness of a
-  morphism descends along a faithfully flat extension of the base ring.
-* `CommHopfAlgCat.baseChangeFunctor`: functorial base change on commutative Hopf algebras.
-* `CommHopfAlgCat.baseChangeTowerIso` and `CommHopfAlgCat.baseChangeSelfIso`: base change
-  composes in stages and is trivial along the identity.
-* `CommHopfAlgCat.baseChangePointsMulEquiv`: the inherited point equivalence
-  `(K ⊗[k] H →ₐ[K] A) ≃* (H →ₐ[k] A)`.
-* `CommHopfAlgCat.baseChangeIsoPointsMulEquiv`: the same equivalence for a Hopf `K`-algebra
-  presented as a scalar extension by an isomorphism `L ≅ K ⊗[k] H`.
-* `CommHopfAlgCat.baseChangeIsoPointsMulEquiv_mapPointsFunctor`: point transport through such a
-  presentation commutes with a compatible square of coordinate morphisms.
+* {forward (full := TauCeti.CommHopfAlgCat.baseChange)}`CommHopfAlgCat.baseChange`: the bundled Hopf
+  $`K`-algebra $`K \otimes_{k} H`.
+* {forward}`CommHopfAlgCat.baseChangeAlgEquiv`: the underlying algebra of base change, available as
+  {forward}`CommHopfAlgCat.baseChangeAlgEquiv` applied to $`H`.
+* {forward (full := TauCeti.CommHopfAlgCat.baseChangeMap)}`CommHopfAlgCat.baseChangeMap`: scalar
+  extension of a coordinate morphism.
+* {forward (full := TauCeti.CommHopfAlgCat.baseChangeMap_injective_hom)}`CommHopfAlgCat.baseChangeMap_injective_hom`:
+  scalar extension along an injective algebra map distinguishes coordinate morphisms whose target is
+  flat over the ground ring.
+* {forward (full := TauCeti.CommHopfAlgCat.baseChangeMap_unit_comp_counit)}`CommHopfAlgCat.baseChangeMap_unit_comp_counit`:
+  base change preserves the trivial morphism.
+* {forward (full := TauCeti.CommHopfAlgCat.baseChangeMap_surjective)}`CommHopfAlgCat.baseChangeMap_surjective`:
+  base change preserves surjectivity.
+* {forward}`CommHopfAlgCat.baseChangeMap_surjective_of_iso`: surjectivity in isomorphic
+  presentations.
+* {forward (full := TauCeti.CommHopfAlgCat.baseChangeMap_injective)}`CommHopfAlgCat.baseChangeMap_injective`:
+  flat base change preserves injectivity.
+* {forward}`CommHopfAlgCat.Hom.faithfullyFlat_of_faithfullyFlat_baseChangeMap`: faithful flatness of
+  a morphism descends along a faithfully flat extension of the base ring.
+* {forward (full := TauCeti.CommHopfAlgCat.baseChangeFunctor)}`CommHopfAlgCat.baseChangeFunctor`:
+  functorial base change on commutative Hopf algebras.
+* {forward (full := TauCeti.CommHopfAlgCat.baseChangeTowerIso)}`CommHopfAlgCat.baseChangeTowerIso`
+  and {forward}`CommHopfAlgCat.baseChangeSelfIso`: base change composes in stages and is trivial
+  along the identity.
+* {forward (full := TauCeti.CommHopfAlgCat.baseChangePointsMulEquiv)}`CommHopfAlgCat.baseChangePointsMulEquiv`:
+  the inherited multiplicative point equivalence
+  $`(K \otimes_{k} H \to_{K\text{-alg}} A) \simeq_{*} (H \to_{k\text{-alg}} A)`.
+* {forward (full := TauCeti.CommHopfAlgCat.baseChangeIsoPointsMulEquiv)}`CommHopfAlgCat.baseChangeIsoPointsMulEquiv`:
+  the same equivalence for a Hopf $`K`-algebra presented as a scalar extension by an isomorphism
+  $`L \cong K \otimes_{k} H`.
+* {forward (full := TauCeti.CommHopfAlgCat.baseChangeIsoPointsMulEquiv_mapPointsFunctor)}`CommHopfAlgCat.baseChangeIsoPointsMulEquiv_mapPointsFunctor`:
+  point transport through such a presentation commutes with a compatible square of coordinate
+  morphisms.
 
 ## See also
 
-* `AlgHom.baseChangePointsMulEquiv`: unbundled base-change equivalence and naturality lemmas.
-* `Bialgebra.TensorProduct.map`: tensor product map on bialgebras.
+* {name (full := TauCeti.AlgHom.baseChangePointsMulEquiv)}`AlgHom.baseChangePointsMulEquiv`:
+  unbundled base-change equivalence and naturality lemmas.
+* {name}`Bialgebra.TensorProduct.map`: tensor product map on bialgebras.
 -/
 
 public section
@@ -69,15 +85,16 @@ namespace CommHopfAlgCat
 
 variable {k : Type u} {K : Type w} [CommRing k] [CommRing K] [Algebra k K]
 
-/-- Base change of a commutative Hopf algebra along `k → K`.
+/-- Base change of a commutative Hopf algebra along $`k \to K`.
 
-The underlying coordinate Hopf algebra is `K ⊗[k] H`, with the tensor-product Hopf algebra
-structure over `K`. -/
+The underlying coordinate Hopf algebra is $`K \otimes_{k} H`, with the tensor-product Hopf algebra
+structure over {lean}`K`. -/
 noncomputable abbrev baseChange (H : _root_.CommHopfAlgCat.{v} k) :
     _root_.CommHopfAlgCat.{max w v} K :=
   _root_.CommHopfAlgCat.of K (K ⊗[k] H)
 
-/-- The underlying algebra of `TauCeti.CommHopfAlgCat.baseChange H` is `K ⊗[k] H`.
+/-- The underlying algebra of {lean}`TauCeti.CommHopfAlgCat.baseChange (K := K) H` is
+$`K \otimes_{k} H`.
 
 The constructor bundles this tensor product directly, so this equivalence is the identity.
 Using this interface keeps the choice of bundled carrier local to the constructor. -/
@@ -92,7 +109,7 @@ noncomputable abbrev baseChangeMap {H L : _root_.CommHopfAlgCat.{v} k}
   _root_.CommHopfAlgCat.ofHom
     (_root_.Bialgebra.TensorProduct.map (_root_.BialgHom.id K K) φ.hom)
 
-/-- The underlying bialgebra hom of `baseChangeMap` is tensoring the morphism with
+/-- The underlying bialgebra hom of {name}`baseChangeMap` is tensoring the morphism with
 the identity on the new base. -/
 @[simp]
 lemma hom_baseChangeMap {H L : _root_.CommHopfAlgCat.{v} k}
@@ -101,7 +118,7 @@ lemma hom_baseChangeMap {H L : _root_.CommHopfAlgCat.{v} k}
       _root_.Bialgebra.TensorProduct.map (_root_.BialgHom.id K K) φ.hom :=
   rfl
 
-/-- On pure tensors, `baseChangeMap` applies the original morphism to the second factor. -/
+/-- On pure tensors, {name}`baseChangeMap` applies the original morphism to the second factor. -/
 lemma baseChangeMap_apply_tmul {H L : _root_.CommHopfAlgCat.{v} k}
     (φ : H ⟶ L) (s : K) (h : H) :
     (baseChangeMap (K := K) φ).hom (s ⊗ₜ[k] h) = s ⊗ₜ[k] φ.hom h := by
@@ -136,7 +153,7 @@ theorem baseChangeMap_unit_comp_counit {H L : _root_.CommHopfAlgCat.{v} k} :
   simp [Bialgebra.unitBialgHom, Algebra.algebraMap_eq_smul_one,
     Algebra.TensorProduct.one_def, TensorProduct.smul_tmul']
 
-/-- Base change along `k → K` preserves surjectivity of a morphism of commutative Hopf
+/-- Base change along $`k \to K` preserves surjectivity of a morphism of commutative Hopf
 algebras. -/
 theorem baseChangeMap_surjective {H L : _root_.CommHopfAlgCat.{v} k}
     (φ : H ⟶ L) (hφ : Function.Surjective φ.hom) :
@@ -152,8 +169,8 @@ theorem baseChangeMap_injective [Module.Flat k K] {H L : _root_.CommHopfAlgCat.{
   Module.Flat.lTensor_preserves_injective_linearMap φ.hom.toLinearMap hφ
 
 /-- Faithful flatness of a morphism of commutative Hopf algebras descends along a faithfully flat
-extension `K` of the base ring: if the scalar extension of `φ` is faithfully flat, then so is `φ`.
-The extension `K` may lie in a different universe from the Hopf algebras. -/
+extension {lean}`K` of the base ring: if the scalar extension of {lean}`φ` is faithfully flat, then
+so is {lean}`φ`. The extension {lean}`K` may lie in a different universe from the Hopf algebras. -/
 theorem _root_.CommHopfAlgCat.Hom.faithfullyFlat_of_faithfullyFlat_baseChangeMap
     [Module.FaithfullyFlat k K] {H L : _root_.CommHopfAlgCat.{v} k}
     (φ : H ⟶ L) (h : (baseChangeMap (K := K) φ).hom.toAlgHom.toRingHom.FaithfullyFlat) :
@@ -191,13 +208,13 @@ noncomputable abbrev baseChangeFunctor :
       simp
     exact AlgHom.congr_fun hAlg x
 
-/-- The object part of `baseChangeFunctor` is the bundled base-change object. -/
+/-- The object part of {name}`baseChangeFunctor` is the bundled base-change object. -/
 @[simp]
 lemma baseChangeFunctor_obj (H : _root_.CommHopfAlgCat.{v} k) :
     (baseChangeFunctor (K := K)).obj H = baseChange (K := K) H :=
   (rfl)
 
-/-- The morphism part of `baseChangeFunctor` is scalar extension of coordinate morphisms. -/
+/-- The morphism part of {name}`baseChangeFunctor` is scalar extension of coordinate morphisms. -/
 @[simp]
 lemma baseChangeFunctor_map {H L : _root_.CommHopfAlgCat.{v} k} (φ : H ⟶ L) :
     (baseChangeFunctor (K := K)).map φ = baseChangeMap (K := K) φ :=
@@ -228,11 +245,11 @@ section Tower
 
 variable (k K) {E : Type v} [CommRing E] [Algebra k E] [Algebra E K] [IsScalarTower k E K]
 
-/-- **Base change of commutative Hopf algebras composes in stages.** For a tower `k → E → K`,
-extending a coordinate Hopf algebra to `E` and then to `K` agrees with extending it to `K` in one
-step.
+/-- *Base change of commutative Hopf algebras composes in stages.* For a tower $`k \to E \to K`,
+extending a coordinate Hopf algebra to {lean}`E` and then to {lean}`K` agrees with extending it to
+{lean}`K` in one step.
 
-Contravariantly this says that the fibre of an affine group scheme over `K` may be computed
+Contravariantly this says that the fibre of an affine group scheme over {lean}`K` may be computed
 through an intermediate ring, which is how a group split by a finite extension is recognised
 over an algebraic closure. -/
 noncomputable def baseChangeTowerIso (H : _root_.CommHopfAlgCat.{v} k) :
@@ -253,13 +270,14 @@ lemma baseChangeTowerIso_inv_apply (H : _root_.CommHopfAlgCat.{v} k) (s : K) (h 
   TauCeti.Bialgebra.TensorProduct.baseChangeTowerBialgEquiv_symm_tmul k E H K s h
 
 /-- The tower comparison of coordinate Hopf algebras is the bialgebra equivalence
-`Bialgebra.TensorProduct.baseChangeTowerBialgEquiv`. -/
+{name}`Bialgebra.TensorProduct.baseChangeTowerBialgEquiv`. -/
 lemma hom_baseChangeTowerIso_hom (H : _root_.CommHopfAlgCat.{v} k) :
     (baseChangeTowerIso (E := E) k K H).hom.hom =
       (TauCeti.Bialgebra.TensorProduct.baseChangeTowerBialgEquiv k E H K).toBialgHom :=
   (rfl)
 
-/-- The tower comparison sends `1 ⊗ x` to the base change of `x ∈ E ⊗[k] H` along `E → K`. -/
+/-- The tower comparison sends $`1 \otimes x` to the base change of $`x \in E \otimes_{k} H` along
+$`E \to K`. -/
 lemma baseChangeTowerIso_hom_one_tmul (H : _root_.CommHopfAlgCat.{v} k) (x : E ⊗[k] H) :
     (baseChangeTowerIso k K H).hom.hom ((1 : K) ⊗ₜ[E] x) =
       Algebra.TensorProduct.map (IsScalarTower.toAlgHom k E K) (AlgHom.id k H) x :=
@@ -269,25 +287,25 @@ end Tower
 
 section Self
 
-/-- **Base change along the identity is trivial**: `k ⊗[k] H ≅ H`. -/
+/-- *Base change along the identity is trivial*: $`k \otimes_{k} H \cong H`. -/
 noncomputable def _root_.CommHopfAlgCat.baseChangeSelfIso (H : _root_.CommHopfAlgCat.{u} k) :
     TauCeti.CommHopfAlgCat.baseChange (K := k) H ≅ H :=
   _root_.CommHopfAlgCat.isoMk (_root_.Bialgebra.TensorProduct.lid k H)
 
-/-- The identification `k ⊗[k] H ≅ H` multiplies the two factors. -/
+/-- The identification $`k \otimes_{k} H \cong H` multiplies the two factors. -/
 @[simp]
 lemma _root_.CommHopfAlgCat.baseChangeSelfIso_hom_apply (H : _root_.CommHopfAlgCat.{u} k) (c : k)
     (h : H) : H.baseChangeSelfIso.hom.hom (c ⊗ₜ[k] h) = c • h :=
   _root_.Bialgebra.TensorProduct.lid_tmul c h
 
-/-- The inverse of the identification `k ⊗[k] H ≅ H` is `h ↦ 1 ⊗ h`. -/
+/-- The inverse of the identification $`k \otimes_{k} H \cong H` is $`h \mapsto 1 \otimes h`. -/
 @[simp]
 lemma _root_.CommHopfAlgCat.baseChangeSelfIso_inv_apply (H : _root_.CommHopfAlgCat.{u} k)
     (h : H) : H.baseChangeSelfIso.inv.hom h = (1 : k) ⊗ₜ[k] h :=
   _root_.Bialgebra.TensorProduct.lid_symm_apply h
 
-/-- The inverse of the identification `k ⊗[k] H ≅ H` is the inverse of the bialgebra equivalence
-`Bialgebra.TensorProduct.lid`. -/
+/-- The inverse of the identification $`k \otimes_{k} H \cong H` is the inverse of the bialgebra
+equivalence {name}`Bialgebra.TensorProduct.lid`. -/
 lemma _root_.CommHopfAlgCat.hom_baseChangeSelfIso_inv (H : _root_.CommHopfAlgCat.{u} k) :
     H.baseChangeSelfIso.inv.hom =
       ((_root_.Bialgebra.TensorProduct.lid k H).symm).toBialgHom :=
@@ -298,7 +316,7 @@ end Self
 variable (A : CommAlgCat.{x} K)
 
 /-- The points of the base-changed Hopf algebra are the original points evaluated
-on the same algebra, with scalars restricted from `K` to `k`. -/
+on the same algebra, with scalars restricted from {lean}`K` to {lean}`k`. -/
 noncomputable def baseChangePointsMulEquiv (H : _root_.CommHopfAlgCat.{v} k) :
     HopfAlgebra.points (R := K) (H := baseChange (K := K) H) A ≃*
       HopfAlgebra.points (R := k) (H := H)
@@ -307,7 +325,8 @@ noncomputable def baseChangePointsMulEquiv (H : _root_.CommHopfAlgCat.{v} k) :
   letI : IsScalarTower k K A := IsScalarTower.of_algebraMap_eq' rfl
   (AlgHom.baseChangePointsMulEquiv (k := k) (K := K) (A := H) (R := A)).symm
 
-/-- Applying the base-change points equivalence restricts a `K`-point along `h ↦ 1 ⊗ h`. -/
+/-- Applying the base-change points equivalence restricts a {lean}`K`-point along
+$`h \mapsto 1 \otimes h`. -/
 @[simp]
 lemma baseChangePointsMulEquiv_apply_apply (H : _root_.CommHopfAlgCat.{v} k)
     (f : HopfAlgebra.points (R := K) (H := baseChange (K := K) H) A) (h : H) :
@@ -317,7 +336,7 @@ lemma baseChangePointsMulEquiv_apply_apply (H : _root_.CommHopfAlgCat.{v} k)
   AlgHom.baseChangePointsMulEquiv_symm_apply f h
 
 /-- The inverse base-change points equivalence sends a restricted point to
-`s ⊗ h ↦ s • f h`. -/
+$`s \otimes h \mapsto s \cdot f h`. -/
 @[simp]
 lemma baseChangePointsMulEquiv_symm_apply_tmul
     (H : _root_.CommHopfAlgCat.{v} k)
@@ -373,10 +392,11 @@ lemma baseChangePointsMulEquiv_mapDomain {H L : _root_.CommHopfAlgCat.{v} k}
 
 variable {H : _root_.CommHopfAlgCat.{v} k} {L : _root_.CommHopfAlgCat.{max w v} K}
 
-/-- **The points of a commutative Hopf `K`-algebra presented as a scalar extension.** An
-isomorphism `e : L ≅ K ⊗[k] H` identifies the points of `L` on a value algebra `A` with the
-points of `H` on `A` with its scalars restricted to `k`; the carrier `L` need not be the tensor
-product itself. This is `baseChangePointsMulEquiv` preceded by transport along `e`. -/
+/-- *The points of a commutative Hopf {lean}`K`-algebra presented as a scalar extension.* An
+isomorphism $`e : L \cong K \otimes_{k} H` identifies the points of {lean}`L` on a value algebra
+{lean}`A` with the points of {lean}`H` on {lean}`A` with its scalars restricted to {lean}`k`; the
+carrier {lean}`L` need not be the tensor product itself. This is {name}`baseChangePointsMulEquiv`
+preceded by transport along {lean}`e`. -/
 noncomputable def baseChangeIsoPointsMulEquiv (e : L ≅ baseChange (K := K) H)
     (A : CommAlgCat.{x} K) :
     HopfAlgebra.points (R := K) (H := L) A ≃*
@@ -385,8 +405,8 @@ noncomputable def baseChangeIsoPointsMulEquiv (e : L ≅ baseChange (K := K) H)
   (BialgEquiv.mapDomainMulEquiv (A := A) (_root_.CommHopfAlgCat.ofIso e.symm)).trans
     (baseChangePointsMulEquiv (K := K) A H)
 
-/-- The presented point equivalence evaluates a point of `L` at the image of `1 ⊗ h` under the
-presenting isomorphism. -/
+/-- The presented point equivalence evaluates a point of {lean}`L` at the image of $`1 \otimes h`
+under the presenting isomorphism. -/
 @[simp]
 lemma baseChangeIsoPointsMulEquiv_apply_apply (e : L ≅ baseChange (K := K) H)
     (A : CommAlgCat.{x} K) (f : HopfAlgebra.points (R := K) (H := L) A) (h : H) :

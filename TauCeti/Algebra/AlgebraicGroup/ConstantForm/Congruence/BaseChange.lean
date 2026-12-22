@@ -9,26 +9,30 @@ public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Congruence.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.BaseChange
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Coordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of congruence isomorphisms of constant-form subgroup schemes
 
-If `P C₁ Pᵀ = C₂`, conjugation by `P` identifies the coordinate Hopf algebras of the subgroup
-schemes of `GLₙ` preserving `C₁` and `C₂` (`TauCeti.ConstantForm.coordinateHopfAlgebraCongr`).
-This coordinate isomorphism is natural in the base ring: along the base-change isomorphisms
-`TauCeti.ConstantForm.coordinateHopfAlgebraBaseChangeIso`, the scalar extension of the coordinate
-isomorphism for `P` is the coordinate isomorphism for the image of `P` over `K`
-(`TauCeti.ConstantForm.baseChangeMap_coordinateHopfAlgebraCongr_hom_comp`). The same holds for
-the group-scheme isomorphism `TauCeti.ConstantForm.groupSchemeCongr` along the base-change
-isomorphisms `TauCeti.ConstantForm.groupSchemeBaseChangeIso`
-(`TauCeti.ConstantForm.map_groupSchemeCongr_hom_comp_groupSchemeBaseChangeIso_hom`), obtained
-from the coordinate form by
-`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso_trans_hom_naturality_inv`.
+If $`P C_1 P^T = C_2`, conjugation by $`P` identifies the coordinate Hopf algebras of the subgroup
+schemes of $`\operatorname{GL}_n` preserving $`C_1` and $`C_2`
+({name}`TauCeti.ConstantForm.coordinateHopfAlgebraCongr`). This coordinate isomorphism is natural in
+the base ring: along the base-change isomorphisms
+{name}`TauCeti.ConstantForm.coordinateHopfAlgebraBaseChangeIso`, the scalar extension of the
+coordinate isomorphism for $`P` is the coordinate isomorphism for the image of $`P` over $`K`
+({forward}`TauCeti.ConstantForm.baseChangeMap_coordinateHopfAlgebraCongr_hom_comp`). The same holds
+for the group-scheme isomorphism {name}`TauCeti.ConstantForm.groupSchemeCongr` along the base-change
+isomorphisms {name}`TauCeti.ConstantForm.groupSchemeBaseChangeIso`
+({forward}`TauCeti.ConstantForm.map_groupSchemeCongr_hom_comp_groupSchemeBaseChangeIso_hom`),
+obtained from the coordinate form by
+{name}`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso_trans_hom_naturality_inv`.
 
 The proof specializes the naturality of quotient isomorphisms under base change
-(`TauCeti.CommHopfAlgCat.baseChangeMap_quotientIsoOfComapEq_hom_comp`)
-to the naturality of conjugation on `GLₙ`
-(`TauCeti.GeneralLinear.baseChangeMap_conjCoordinateIso_hom_comp`).
+({name}`TauCeti.CommHopfAlgCat.baseChangeMap_quotientIsoOfComapEq_hom_comp`)
+to the naturality of conjugation on $`\operatorname{GL}_n`
+({name}`TauCeti.GeneralLinear.baseChangeMap_conjCoordinateIso_hom_comp`).
 -/
 
 public section
@@ -43,10 +47,10 @@ section Coordinate
 
 variable {R : Type u} [CommRing R] (K : Type max u v) [CommRing K] [Algebra R K] {n : ℕ}
 
-/-- **Congruence isomorphisms are natural in the base ring.** If `P C₁ Pᵀ = C₂` over `R`, and
-`C₁`, `C₂` map to `C₁'`, `C₂'` over `K`, then along the base-change isomorphisms the scalar
-extension of the coordinate isomorphism of conjugation by `P` is the coordinate isomorphism of
-conjugation by the image of `P`. -/
+/-- *Congruence isomorphisms are natural in the base ring.* If $`P C_1 P^T = C_2` over {lean}`R`,
+and {lean}`C₁`, {lean}`C₂` map to {lean}`C₁'`, {lean}`C₂'` over {lean}`K`, then along the
+base-change isomorphisms the scalar extension of the coordinate isomorphism of conjugation by
+{lean}`P` is the coordinate isomorphism of conjugation by the image of {lean}`P`. -/
 @[reassoc]
 theorem baseChangeMap_coordinateHopfAlgebraCongr_hom_comp (P : GL (Fin n) R)
     {C₁ C₂ : Matrix (Fin n) (Fin n) R}
@@ -73,10 +77,10 @@ section GroupScheme
 
 variable {R K : Type u} [CommRing R] [CommRing K] [Algebra R K] {n : ℕ}
 
-/-- **Congruence isomorphisms of subgroup schemes are natural in the base ring.** If
-`P C₁ Pᵀ = C₂` over `R`, and `C₁`, `C₂` map to `C₁'`, `C₂'` over `K`, then along the base-change
-isomorphisms the base change of the isomorphism of conjugation by `P` is the isomorphism of
-conjugation by the image of `P`. -/
+/-- *Congruence isomorphisms of subgroup schemes are natural in the base ring.* If
+$`P C_1 P^T = C_2` over {lean}`R`, and {lean}`C₁`, {lean}`C₂` map to {lean}`C₁'`, {lean}`C₂'` over
+{lean}`K`, then along the base-change isomorphisms the base change of the isomorphism of conjugation
+by {lean}`P` is the isomorphism of conjugation by the image of {lean}`P`. -/
 @[reassoc]
 theorem map_groupSchemeCongr_hom_comp_groupSchemeBaseChangeIso_hom (P : GL (Fin n) R)
     {C₁ C₂ : Matrix (Fin n) (Fin n) R}

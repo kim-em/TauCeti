@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
 public import TauCeti.Algebra.Coalgebra.Comodule.PointSeparation
 
+set_option doc.verso true
+
 /-!
 # Weights of a coefficient-generating representation separate points
 
-For a homomorphism `D(X) → G`, two points of `D(X)` act identically on a representation of
-`G` when they agree on its occurring weights. If the representation's matrix coefficients
-generate the coordinate algebra of `G` and `D(X) → G` is a closed immersion, these weights
-separate all algebra-valued points of `D(X)`. In particular, automorphisms of the character
+For a homomorphism $`D(X) \to G`, two points of $`D(X)` act identically on a representation of
+$`G` when they agree on its occurring weights. If the representation's matrix coefficients
+generate the coordinate algebra of $`G` and $`D(X) \to G` is a closed immersion, these weights
+separate all algebra-valued points of $`D(X)`. In particular, automorphisms of the character
 group are determined by their values on the weights of such a representation. This gives a
 finite set on which to detect the normalizer action when the representation is finite.
 
@@ -23,8 +25,8 @@ algebras. No finite-generation hypothesis on the representation is needed here.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§4.a and 21.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §§4.a and 21.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 -/
 
 public section

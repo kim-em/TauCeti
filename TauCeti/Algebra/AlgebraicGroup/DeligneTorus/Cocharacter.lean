@@ -8,16 +8,20 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.HomConjugation
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Coordinate
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Cocharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first cocharacter of the Deligne torus
 
-The inclusion `z ↦ (z, 1)` into the complex Deligne torus pulls the character `(p, q)` back
-to the Laurent monomial `z ^ p`. Its evaluation recovers the existing points map `mu` over
-every complex algebra. Composing it with the complexification of a real homomorphism `h`
-gives the cocharacter `μ_h` used in the Hodge filtration.
+The inclusion $`z \mapsto (z, 1)` into the complex Deligne torus pulls the character $`(p, q)` back
+to the Laurent monomial $`z^p`. Its evaluation recovers the existing points map
+{forward_lean (ns := TauCeti.DeligneTorus)}`mu` over every complex algebra. Composing it with the
+complexification of a real homomorphism $`h` gives the cocharacter $`\mu_h` used in the Hodge
+filtration.
 
-See J. S. Milne, *Introduction to Shimura Varieties*, §2, equation (23).
+See J. S. Milne, _Introduction to Shimura Varieties_, §2, equation (23).
 -/
 
 public section
@@ -30,15 +34,16 @@ open TauCeti.CommHopfAlgCat
 
 variable {H K : CommHopfAlgCat ℝ}
 
-/-- The cocharacter `μ_h(z) = h_ℂ(z, 1)` of an algebraic Deligne torus homomorphism. -/
+/-- The cocharacter $`\mu_h(z) = h_{\mathbb{C}}(z, 1)` of an algebraic Deligne torus homomorphism.
+-/
 noncomputable def cocharacter (h : H ⟶ CommHopfAlgCat.of ℝ S) :
     baseChange (K := ℂ) H ⟶ CommHopfAlgCat.of ℂ (LaurentPolynomial ℂ) :=
   baseChangeMap (K := ℂ) h ≫ CommHopfAlgCat.ofHom
     (BialgHom.cocharacter (R := ℂ) (H := ℂ ⊗[ℝ] S) splittingBialgEquiv.toBialgHom
       (AddMonoidHom.fst ℤ ℤ).toMultiplicative)
 
-/-- Evaluation of `μ_h` on the image of a real coordinate function recovers the points map
-`z ↦ h(z, 1)` over every complex algebra. -/
+/-- Evaluation of $`\mu_h` on the image of a real coordinate function recovers the points map
+$`z \mapsto h(z, 1)` over every complex algebra. -/
 @[simp]
 theorem laurentEval_cocharacter_one_tmul (h : H ⟶ CommHopfAlgCat.of ℝ S)
     {A : Type*} [CommRing A] [Algebra ℝ A] [Algebra ℂ A] [IsScalarTower ℝ ℂ A]

@@ -6,45 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Distribution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributions of order at most one
 
-Let `A` be a commutative bialgebra over `R`, the coordinate ring of an affine monoid scheme `G`,
-with counit `ε` and augmentation ideal `I`. A linear functional `μ` on `A` is a distribution of
-order at most one, that is, vanishes on `I ^ 2`, exactly when it satisfies the Leibniz rule at
-the identity
+Let $`A` be a commutative bialgebra over $`R`, the coordinate ring of an affine monoid scheme $`G`,
+with counit $`\varepsilon` and augmentation ideal $`I`. A linear functional $`\mu` on $`A` is a
+distribution of order at most one, that is, vanishes on $`I^2`, exactly when it satisfies the
+Leibniz rule at the identity
 
-  `μ (a * b) = ε a * μ b + μ a * ε b - ε a * ε b * μ 1`.
+  $`\mu(a \cdot b) = \varepsilon(a) \cdot \mu(b) + \mu(a) \cdot \varepsilon(b) - \varepsilon(a) \cdot \varepsilon(b) \cdot \mu(1)`.
 
-When `μ 1 = 0` this says that `μ` is a point derivation at the identity, a tangent vector. In
-general `μ` is the sum of the multiple `μ 1 • ε` of the counit and a tangent vector: writing `da`
-for the class of `a - ε a` in the cotangent space `I ⧸ I ^ 2`, every distribution of order at
-most one is `a ↦ r * ε a + f (da)` for a unique scalar `r` and a unique functional `f` on the
-cotangent space. So
+When $`\mu 1 = 0` this says that $`\mu` is a point derivation at the identity, a tangent vector. In
+general $`\mu` is the sum of the multiple $`\mu 1 \cdot \varepsilon` of the counit and a tangent
+vector: writing $`da` for the class of $`a - \varepsilon a` in the cotangent space $`I / I^2`, every
+distribution of order at most one is $`a \mapsto r \cdot \varepsilon(a) + f(da)` for a unique scalar $`r` and a unique
+functional $`f` on the cotangent space. So
 
-  `Dist_1(G) ≃ R × (I ⧸ I ^ 2)*`,
+  $`\operatorname{Dist}_1(G) \simeq R \times (I / I^2)^*`,
 
-and the distributions of order at most one vanishing at `1` are the tangent space at the
-identity, the Lie algebra of `G` when `G` is a group
-(compare `Derivation.cotangentLinearEquiv`).
+and the distributions of order at most one vanishing at $`1` are the tangent space at the
+identity, the Lie algebra of $`G` when $`G` is a group
+(compare {name}`Derivation.cotangentLinearEquiv`).
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.mem_distributions_one_iff`: the Leibniz rule characterizes the
+* {forward}`TauCeti.Bialgebra.mem_distributions_one_iff`: the Leibniz rule characterizes the
   distributions of order at most one.
-* `TauCeti.Bialgebra.firstOrderDistribution`: the distribution `a ↦ r * ε a + f (da)`.
-* `TauCeti.Bialgebra.distributionsOneEquiv`: the distributions of order at most one are the sum
-  of the scalars and the dual of the cotangent space, with
-  `TauCeti.Bialgebra.fst_distributionsOneEquiv` and
-  `TauCeti.Bialgebra.snd_distributionsOneEquiv_cotangentMap`; it is inverse to
-  `TauCeti.Bialgebra.firstOrderDistribution`
-  (`TauCeti.Bialgebra.firstOrderDistribution_distributionsOneEquiv`,
-  `TauCeti.Bialgebra.distributionsOneEquiv_firstOrderDistribution`).
+* {forward}`TauCeti.Bialgebra.firstOrderDistribution`: the distribution $`a \mapsto r \cdot \varepsilon(a) + f(da)`.
+* {forward}`TauCeti.Bialgebra.distributionsOneEquiv`: the distributions of order at most one are the
+  sum of the scalars and the dual of the cotangent space, with
+  {forward}`TauCeti.Bialgebra.fst_distributionsOneEquiv` and
+  {forward}`TauCeti.Bialgebra.snd_distributionsOneEquiv_cotangentMap`; it is inverse to
+  {forward}`TauCeti.Bialgebra.firstOrderDistribution`
+  ({forward}`TauCeti.Bialgebra.firstOrderDistribution_distributionsOneEquiv`,
+  {forward}`TauCeti.Bialgebra.distributionsOneEquiv_firstOrderDistribution`).
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition, Part I, §7.1, §7.7.
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition, Part I, §7.1, §7.7.
 -/
 
 public section
@@ -57,9 +60,9 @@ namespace Bialgebra
 
 variable (R A : Type*) [CommRing R] [CommRing A] [Bialgebra R A]
 
-/-- A tangent vector at the identity, a functional `f` on the cotangent space, defines the
-distribution `a ↦ f (da)` of order at most one, where `da` is the first-order displacement of
-`a` from the identity. -/
+/-- A tangent vector at the identity, a functional {lean}`f` on the cotangent space, defines the
+distribution $`a \mapsto f (da)` of order at most one, where $`da` is the first-order displacement of
+$`a` from the identity. -/
 @[simp]
 theorem toConv_comp_cotangentMap_mem_distributions_one (f : Module.Dual R (CotangentSpace R A)) :
     toConv (f ∘ₗ cotangentMap R A) ∈ distributions R A 1 :=
@@ -68,9 +71,9 @@ theorem toConv_comp_cotangentMap_mem_distributions_one (f : Module.Dual R (Cotan
     rw [ofConv_toConv, LinearMap.comp_apply, ← Subtype.coe_mk x hx', cotangentMap_augmentation,
       (Ideal.toCotangent_eq_zero _ _).2 hx, map_zero]
 
-/-- The distribution of order at most one with value `r` at `1` and tangent vector `f`: the
-functional `a ↦ r * ε a + f (da)`, where `ε` is the counit and `da` is the first-order
-displacement of `a` from the identity. -/
+/-- The distribution of order at most one with value $`r` at $`1` and tangent vector $`f`: the
+functional $`a \mapsto r \cdot \varepsilon(a) + f(da)`, where $`\varepsilon` is the counit and $`da` is the first-order
+displacement of $`a` from the identity. -/
 noncomputable def firstOrderDistribution :
     R × Module.Dual R (CotangentSpace R A) →ₗ[R] distributions R A 1 where
   toFun p := ⟨p.fst • 1 + toConv (p.snd ∘ₗ cotangentMap R A),
@@ -85,7 +88,7 @@ noncomputable def firstOrderDistribution :
 
 variable {R A}
 
-/-- The value of a first-order distribution: `a ↦ r * ε a + f (da)`. -/
+/-- The value of a first-order distribution: $`a \mapsto r \cdot \varepsilon(a) + f(da)`. -/
 @[simp]
 theorem ofConv_firstOrderDistribution_apply (p : R × Module.Dual R (CotangentSpace R A))
     (a : A) :
@@ -95,7 +98,7 @@ theorem ofConv_firstOrderDistribution_apply (p : R × Module.Dual R (CotangentSp
 
 variable (R A)
 
-/-- A first-order distribution determines its value at `1` and its tangent vector. -/
+/-- A first-order distribution determines its value at $`1` and its tangent vector. -/
 theorem firstOrderDistribution_injective : Function.Injective (firstOrderDistribution R A) := by
   refine (injective_iff_map_eq_zero (firstOrderDistribution R A)).2 fun p hp ↦ ?_
   have h (a : A) : p.fst * counit (R := R) a + p.snd (cotangentMap R A a) = 0 := by
@@ -124,8 +127,8 @@ theorem firstOrderDistribution_surjective :
   ring
 
 /-- The distributions of order at most one are the sum of the scalars and the tangent space at
-the identity: a distribution `μ` corresponds to its value `μ 1` and its tangent vector, the
-functional induced by `μ` on the cotangent space. -/
+the identity: a distribution $`\mu` corresponds to its value $`\mu 1` and its tangent vector, the
+functional induced by $`\mu` on the cotangent space. -/
 noncomputable def distributionsOneEquiv :
     distributions R A 1 ≃ₗ[R] R × Module.Dual R (CotangentSpace R A) :=
   (LinearEquiv.ofBijective (firstOrderDistribution R A)
@@ -133,7 +136,7 @@ noncomputable def distributionsOneEquiv :
 
 variable {R A}
 
-/-- The inverse of `distributionsOneEquiv` is `firstOrderDistribution`. -/
+/-- The inverse of {name}`distributionsOneEquiv` is {name}`firstOrderDistribution`. -/
 @[simp]
 theorem distributionsOneEquiv_symm_apply (p : R × Module.Dual R (CotangentSpace R A)) :
     (distributionsOneEquiv R A).symm p = firstOrderDistribution R A p := by
@@ -147,15 +150,15 @@ theorem firstOrderDistribution_distributionsOneEquiv (μ : distributions R A 1) 
     firstOrderDistribution R A (distributionsOneEquiv R A μ) = μ := by
   rw [← distributionsOneEquiv_symm_apply, LinearEquiv.symm_apply_apply]
 
-/-- The scalar and tangent parts of the first-order distribution of `p` are the components of
-`p`. -/
+/-- The scalar and tangent parts of the first-order distribution of {lean}`p` are the components of
+{lean}`p`. -/
 @[simp]
 theorem distributionsOneEquiv_firstOrderDistribution
     (p : R × Module.Dual R (CotangentSpace R A)) :
     distributionsOneEquiv R A (firstOrderDistribution R A p) = p := by
   rw [← distributionsOneEquiv_symm_apply, LinearEquiv.apply_symm_apply]
 
-/-- The scalar part of a distribution of order at most one is its value at `1`. -/
+/-- The scalar part of a distribution of order at most one is its value at $`1`. -/
 @[simp]
 theorem fst_distributionsOneEquiv (μ : distributions R A 1) :
     (distributionsOneEquiv R A μ).fst = (μ : ConvolutionDual R A).ofConv 1 := by
@@ -163,8 +166,8 @@ theorem fst_distributionsOneEquiv (μ : distributions R A 1) :
   rw [ofConv_firstOrderDistribution_apply, _root_.Bialgebra.counit_one, mul_one, cotangentMap_one,
     map_zero, add_zero]
 
-/-- The tangent vector of a distribution `μ` of order at most one takes the first-order
-displacement of `a` to `μ a - ε a * μ 1`. -/
+/-- The tangent vector of a distribution {lean}`μ` of order at most one takes the first-order
+displacement of {lean}`a` to $`\mu(a) - \varepsilon(a) \cdot \mu(1)`. -/
 @[simp]
 theorem snd_distributionsOneEquiv_cotangentMap (μ : distributions R A 1) (a : A) :
     (distributionsOneEquiv R A μ).snd (cotangentMap R A a) =
@@ -175,10 +178,11 @@ theorem snd_distributionsOneEquiv_cotangentMap (μ : distributions R A 1) (a : A
     _root_.Bialgebra.counit_one, add_zero, mul_one]
   ring
 
-/-- A functional `μ` is a distribution of order at most one exactly when it satisfies the
+/-- A functional {lean}`μ` is a distribution of order at most one exactly when it satisfies the
 Leibniz rule at the identity,
-`μ (a * b) = ε a * μ b + μ a * ε b - ε a * ε b * μ 1`, where `ε` is the counit. For `μ 1 = 0`
-this says that `μ` is a point derivation at the identity. -/
+$`\mu(a \cdot b) = \varepsilon(a) \cdot \mu(b) + \mu(a) \cdot \varepsilon(b) - \varepsilon(a) \cdot \varepsilon(b) \cdot \mu(1)`,
+where $`\varepsilon` is the counit. For {lean}`μ 1 = 0` this says that {lean}`μ` is a point
+derivation at the identity. -/
 theorem mem_distributions_one_iff {μ : ConvolutionDual R A} :
     μ ∈ distributions R A 1 ↔ ∀ a b : A, μ.ofConv (a * b) =
       counit (R := R) a * μ.ofConv b + μ.ofConv a * counit (R := R) b -

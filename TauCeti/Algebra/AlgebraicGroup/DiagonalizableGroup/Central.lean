@@ -11,44 +11,49 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Bas
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.FiniteType
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central diagonalizable subgroups and the derived subgroup
 
-Let `D(X) → G` be a closed diagonalizable subgroup of an affine group `G = Spec H`, given by a
-surjective coordinate map `π : H → R[X]`. When `D(X)` is central, `G` preserves the weight
-decomposition of every representation under `D(X)`: each weight space is a subrepresentation.
+Let $`D(X) \to G` be a closed diagonalizable subgroup of an affine group
+$`G = \operatorname{Spec} H`, given by a surjective coordinate map $`\pi : H \to R[X]`. When $`D(X)`
+is central, $`G` preserves the weight decomposition of every representation under $`D(X)`: each
+weight space is a subrepresentation.
 
-Over a field, this gives the standard determinant argument for the intersection of `D(X)` with
-the derived subgroup `[G, G]`. The determinant of the `x`-weight space of a representation is a
-character of `G`, so it is trivial on `[G, G]`, while on `D(X)` it is `x ^ d`, where `d` is the
+Over a field, this gives the standard determinant argument for the intersection of $`D(X)` with
+the derived subgroup $`[G, G]`. The determinant of the $`x`-weight space of a representation is a
+character of $`G`, so it is trivial on $`[G, G]`, while on $`D(X)` it is $`x^d`, where $`d` is the
 dimension of that weight space. Hence every weight occurring in a coefficient-generating
-representation has finite order on `D(X) ∩ [G, G]`. These weights generate the coordinate
+representation has finite order on $`D(X) \cap [G, G]`. These weights generate the coordinate
 algebra of the intersection, which is therefore finite-dimensional. Applied over an
-algebraically closed field to the central torus `Z(G)°` of a reductive group, this is the
-finiteness of `Z(G)° ∩ [G, G]`.
+algebraically closed field to the central torus $`Z(G)^\circ` of a reductive group, this is the
+finiteness of $`Z(G)^\circ \cap [G, G]`.
 
-The hypothesis of the weight-space statement is that `π` restricts the comultiplication
+The hypothesis of the weight-space statement is that $`\pi` restricts the comultiplication
 symmetrically, which is the coordinate form of centrality: it follows from triviality of the
-centralizer ideal `BialgHom.centralizerHopfIdeal π`.
+centralizer ideal
+{name}`BialgHom.centralizerHopfIdeal` of $`\pi`.
 
 ## Main declarations
 
-* `BialgHom.map_comul_eq_comm_map_comul_of_centralizerHopfIdeal_eq_bot`: a central
+* {forward}`BialgHom.map_comul_eq_comm_map_comul_of_centralizerHopfIdeal_eq_bot`: a central
   diagonalizable subgroup restricts the comultiplication symmetrically.
-* `TauCeti.DiagonalizableGroup.weightSubcomodule`: the weight spaces of a central diagonalizable
-  subgroup are subcomodules.
-* `BialgHom.exists_groupLike_map_eq_single_pow_of_weightSpace_ne_bot`: a positive power of each
-  occurring weight of a central diagonalizable subgroup extends to a character of the ambient
+* {forward}`TauCeti.DiagonalizableGroup.weightSubcomodule`: the weight spaces of a central
+  diagonalizable subgroup are subcomodules.
+* {forward}`BialgHom.exists_groupLike_map_eq_single_pow_of_weightSpace_ne_bot`: a positive power of
+  each occurring weight of a central diagonalizable subgroup extends to a character of the ambient
   group.
-* `BialgHom.moduleFinite_quotient_sup_derivedDefiningIdeal`: **a central diagonalizable subgroup
-  of an affine group of finite type over a field meets the derived subgroup in a finite
-  subgroup.**
+* {forward}`BialgHom.moduleFinite_quotient_sup_derivedDefiningIdeal`: *a central diagonalizable
+  subgroup of an affine group of finite type over a field meets the derived subgroup in a finite
+  subgroup.*
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §14.2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12 and 19.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §14.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12 and 19.
 -/
 
 public section
@@ -61,11 +66,11 @@ namespace BialgHom
 
 variable {R H X : Type*} [CommRing R] [CommRing H] [HopfAlgebra R H] [CommGroup X]
 
-/-- **A central diagonalizable subgroup restricts the comultiplication symmetrically.** If the
-centralizer of `D(X) → G` is all of `G`, then restricting the comultiplication of `H` to `D(X)`
-in the right factor agrees with restricting it in the left factor, up to exchanging the two
-factors. This is the coordinate form of `g t = t g` for the universal points `g` of `G` and `t`
-of `D(X)`. -/
+/-- *A central diagonalizable subgroup restricts the comultiplication symmetrically.* If the
+centralizer of $`D(X) \to G` is all of $`G`, then restricting the comultiplication of {lean}`H` to
+$`D(X)` in the right factor agrees with restricting it in the left factor, up to exchanging the two
+factors. This is the coordinate form of $`g t = t g` for the universal points $`g` of $`G` and $`t`
+of $`D(X)`. -/
 theorem map_comul_eq_comm_map_comul_of_centralizerHopfIdeal_eq_bot
     (π : H →ₐc[R] MonoidAlgebra R X) (hπ : centralizerHopfIdeal π = ⊥) (h : H) :
     TensorProduct.map LinearMap.id π.toLinearMap (Coalgebra.comul h) =
@@ -89,8 +94,8 @@ namespace TauCeti.DiagonalizableGroup
 variable {R C X : Type*} [CommRing R] [AddCommGroup C] [Module R C] [Coalgebra R C]
 variable (V : Type*) [AddCommGroup V] [Module R V] [Comodule R C V]
 
-/-- If `π` restricts the comultiplication symmetrically, the coaction of an `x`-weight vector
-satisfies the `x`-weight equation in its first tensor factor. -/
+/-- If {lean}`π` restricts the comultiplication symmetrically, the coaction of an {lean}`x`-weight
+vector satisfies the {lean}`x`-weight equation in its first tensor factor. -/
 private theorem rTensor_comp_coact_of_mem_weightSpace (π : C →ₗc[R] MonoidAlgebra R X)
     (hπ : ∀ c : C, TensorProduct.map LinearMap.id π.toLinearMap (Coalgebra.comul c) =
       TensorProduct.comm R (MonoidAlgebra R X) C
@@ -146,13 +151,13 @@ private theorem rTensor_comp_coact_of_mem_weightSpace (π : C →ₗc[R] MonoidA
 
 variable [Module.Flat R C]
 
-/-- **The weight spaces of a central diagonalizable subgroup are subrepresentations.** If a
-coalgebra morphism `π : C → R[X]` restricts the comultiplication of a flat coalgebra `C`
-symmetrically, then each weight space of a right `C`-comodule `V` is a subcomodule. For a closed
-diagonalizable subgroup `D(X)` of an affine group `G`, the hypothesis says that `D(X)` is
-central (`BialgHom.map_comul_eq_comm_map_comul_of_centralizerHopfIdeal_eq_bot`), and the
-conclusion that `G` preserves the decomposition of every representation into `D(X)`-weight
-spaces. -/
+/-- *The weight spaces of a central diagonalizable subgroup are subrepresentations.* If a coalgebra
+morphism $`\pi : C \to R[X]` restricts the comultiplication of a flat coalgebra {lean}`C`
+symmetrically, then each weight space of a right {lean}`C`-comodule {lean}`V` is a subcomodule. For
+a closed diagonalizable subgroup $`D(X)` of an affine group $`G`, the hypothesis says that $`D(X)`
+is central ({name}`BialgHom.map_comul_eq_comm_map_comul_of_centralizerHopfIdeal_eq_bot`), and the
+conclusion that $`G` preserves the decomposition of every representation into $`D(X)`-weight spaces.
+-/
 noncomputable def weightSubcomodule (π : C →ₗc[R] MonoidAlgebra R X)
     (hπ : ∀ c : C, TensorProduct.map LinearMap.id π.toLinearMap (Coalgebra.comul c) =
       TensorProduct.comm R (MonoidAlgebra R X) C
@@ -195,9 +200,9 @@ open TauCeti.DiagonalizableGroup
 
 variable {k H X : Type*} [Field k] [CommRing H] [HopfAlgebra k H] [CommGroup X]
 
-/-- **A weight of a central diagonalizable subgroup has a power extending to a character.** If
-`D(X)` is central in `G` and `x` occurs as a weight of a representation `V`, then some positive
-power `x ^ n` is the restriction to `D(X)` of a character of `G`. -/
+/-- *A weight of a central diagonalizable subgroup has a power extending to a character.* If $`D(X)`
+is central in $`G` and {lean}`x` occurs as a weight of a representation {lean}`V`, then some
+positive power $`x^n` is the restriction to $`D(X)` of a character of $`G`. -/
 theorem exists_groupLike_map_eq_single_pow_of_weightSpace_ne_bot
     (π : H →ₐc[k] MonoidAlgebra k X) (hπ : centralizerHopfIdeal π = ⊥)
     {V : Type*} [AddCommMonoid V] [Module k V] [Comodule k H V] {x : X}
@@ -219,10 +224,10 @@ theorem exists_groupLike_map_eq_single_pow_of_weightSpace_ne_bot
   simpa using map_det_coefficientMatrix_of_forall_mem_weightSpace π
     (fun n ↦ by simpa using hNQ n.property) b
 
-/-- **A central diagonalizable subgroup meets the derived subgroup in a finite subgroup**, given
+/-- *A central diagonalizable subgroup meets the derived subgroup in a finite subgroup*, given
 a finite-dimensional representation whose matrix coefficients generate the coordinate algebra.
-Assuming such a representation in place of `Algebra.FiniteType k H`, the coordinate algebra of
-`D(X) ∩ [G, G]` is finite-dimensional. -/
+Assuming such a representation in place of {lean}`Algebra.FiniteType k H`, the coordinate algebra of
+$`D(X) \cap [G, G]` is finite-dimensional. -/
 theorem moduleFinite_quotient_sup_derivedDefiningIdeal_of_matrixCoefficientSubalgebra_eq_top
     (π : H →ₐc[k] MonoidAlgebra k X) (hπ : Function.Surjective π)
     (hcentral : (HopfIdeal.kerOfSurjective π hπ).IsCentral)
@@ -273,10 +278,10 @@ theorem moduleFinite_quotient_sup_derivedDefiningIdeal_of_matrixCoefficientSubal
   rw [Module.finite_def, ← Algebra.top_toSubmodule, ← htop]
   exact fg_adjoin_of_finite ((finite_setOf_weightSpace_ne_bot V π.toCoalgHom).image _) hint
 
-/-- **A central diagonalizable subgroup of an affine group of finite type over a field meets
-the derived subgroup in a finite subgroup.** In coordinates: if `π : H → k[X]` cuts out a central
-closed diagonalizable subgroup `D(X)` of `G = Spec H`, then the coordinate algebra of
-`D(X) ∩ [G, G]` is finite-dimensional. -/
+/-- *A central diagonalizable subgroup of an affine group of finite type over a field meets the
+derived subgroup in a finite subgroup.* In coordinates: if $`\pi : H \to k[X]` cuts out a central
+closed diagonalizable subgroup $`D(X)` of $`G = \operatorname{Spec} H`, then the coordinate algebra
+of $`D(X) \cap [G, G]` is finite-dimensional. -/
 theorem moduleFinite_quotient_sup_derivedDefiningIdeal [Algebra.FiniteType k H]
     (π : H →ₐc[k] MonoidAlgebra k X) (hπ : Function.Surjective π)
     (hcentral : (HopfIdeal.kerOfSurjective π hπ).IsCentral) :

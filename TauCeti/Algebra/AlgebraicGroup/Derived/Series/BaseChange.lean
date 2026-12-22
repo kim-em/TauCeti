@@ -7,39 +7,42 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Derived.FreeBaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Derived.Series.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived series commutes with free base change
 
-Let `H` be a commutative Hopf algebra over a commutative ring `k`, and let `K` be a commutative
-`k`-algebra that is free as a `k`-module, for instance a field extension of a field `k`. Then
-every term of the scheme-theoretic derived series of the affine group of `H` base-changes to the
+Let $`H` be a commutative Hopf algebra over a commutative ring $`k`, and let $`K` be a commutative
+$`k`-algebra that is free as a $`k`-module, for instance a field extension of a field $`k`. Then
+every term of the scheme-theoretic derived series of the affine group of $`H` base-changes to the
 corresponding term of the derived series of the base change:
 
-```text
-  baseChangeHopfIdeal (derivedSeriesDefiningIdeal H n) =
-    derivedSeriesDefiningIdeal (baseChange H) n.
-```
+$$`\operatorname{baseChangeHopfIdeal}(\operatorname{derivedSeriesDefiningIdeal}(H, n))
+  = \operatorname{derivedSeriesDefiningIdeal}(\operatorname{baseChange}(H), n).`
 
 No smoothness, connectedness, reducedness or finite-type hypothesis is needed. In particular the
 derived series of an affine group over a field reaches the identity at the same index as the
 derived series of its base change to any extension field, which reduces questions about
 termination of the derived series to an algebraically closed field.
 
-This extends `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_derivedDefiningIdeal`, the case of the
-first term, to the whole series. The solvability criterion for geometrically reduced groups over
-an arbitrary field in `TauCeti.Algebra.AlgebraicGroup.Solvable.Derived.Series` rests on it.
+This extends {name}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_derivedDefiningIdeal`, the case of
+the first term, to the whole series. The solvability criterion for geometrically reduced groups over
+an arbitrary field in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Solvable.Derived.Series`
+rests on it.
 
 ## Main results
 
-* `CommHopfAlgCat.baseChangeHopfIdeal_derivedSeriesDefiningIdeal`: the derived series commutes
-  with free base change.
-* `CommHopfAlgCat.derivedSeriesDefiningIdeal_baseChange_eq_augmentation_iff`: along a nonzero
-  free base change, the derived series reaches the identity at the same index before and after.
+* {forward}`CommHopfAlgCat.baseChangeHopfIdeal_derivedSeriesDefiningIdeal`: the derived series
+  commutes with free base change.
+* {forward}`CommHopfAlgCat.derivedSeriesDefiningIdeal_baseChange_eq_augmentation_iff`: along a
+  nonzero free base change, the derived series reaches the identity at the same index before and
+  after.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
 -/
 
 public section
@@ -54,7 +57,7 @@ universe u v w
 
 variable {k : Type u} {K : Type w} [CommRing k] [CommRing K] [Algebra k K]
 
-/-- **The derived series commutes with free base change.** Each term of the scheme-theoretic
+/-- *The derived series commutes with free base change.* Each term of the scheme-theoretic
 derived series of the base change is the base change of the corresponding term. In particular,
 this holds for every field extension. -/
 @[simp]
@@ -76,7 +79,7 @@ theorem baseChangeHopfIdeal_derivedSeriesDefiningIdeal [Module.Free k K]
       (mkQuotient_comp_quotientBaseChangeIso_hom (K := K) (derivedSeriesDefiningIdeal H n)).symm
 
 /-- Along a nonzero free base change, in particular along every field extension, the derived
-series of the base change reaches the identity at index `n` exactly when the original derived
+series of the base change reaches the identity at index {lean}`n` exactly when the original derived
 series does. -/
 theorem derivedSeriesDefiningIdeal_baseChange_eq_augmentation_iff [Module.Free k K]
     [Nontrivial K] (H : _root_.CommHopfAlgCat.{v} k) (n : ℕ) :

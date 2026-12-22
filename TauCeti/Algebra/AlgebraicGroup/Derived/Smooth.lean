@@ -11,6 +11,8 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Comap
 import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Reduction
 import TauCeti.RingTheory.TensorProduct.Reduced
 
+set_option doc.verso true
+
 /-!
 # Smoothness of the derived subgroup
 
@@ -24,9 +26,9 @@ reduced. Neither connectedness nor solvability is required for these results.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d, for derived algebraic groups, and §1.f,
+* J. S. Milne, _Algebraic Groups_ (2017), §6d, for derived algebraic groups, and §1.f,
   for reduction of group schemes.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §11.4.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §11.4.
 -/
 
 public section

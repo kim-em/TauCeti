@@ -9,19 +9,22 @@ public import TauCeti.Algebra.AlgebraicGroup.CartanInvolution
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.InnerConjugation
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan condition for a Deligne torus homomorphism
 
-`TauCeti.DeligneTorus.IsCartanInvolutionAtI.innerConjugationIso_iff` shows that the condition
-that conjugation by `h(i)` be a Cartan involution depends only on the real conjugacy
-class of the algebraic homomorphism `h`. It follows from
-`TauCeti.DeligneTorus.IsCartanInvolutionAtI.iso_hom_comp_iff`, which transports the condition across
-isomorphic target groups using naturality of inner conjugation and
-`TauCeti.isCartanInvolution_conj_iff`. Applied to the adjoint-group homomorphism,
-this is the conjugacy invariance of the Shimura axiom SV2.
+{forward}`TauCeti.DeligneTorus.IsCartanInvolutionAtI.innerConjugationIso_iff` shows that the
+condition that conjugation by $`h(i)` be a Cartan involution depends only on the real conjugacy
+class of the algebraic homomorphism $`h`. It follows from
+{forward}`TauCeti.DeligneTorus.IsCartanInvolutionAtI.iso_hom_comp_iff`, which transports the
+condition across isomorphic target groups using naturality of inner conjugation and
+{name}`TauCeti.isCartanInvolution_conj_iff`. Applied to the adjoint-group homomorphism, this is the
+conjugacy invariance of the Shimura axiom SV2.
 
-See J. S. Milne, *Introduction to Shimura varieties*, Definition 5.5.
+See J. S. Milne, _Introduction to Shimura varieties_, Definition 5.5.
 -/
 
 public section
@@ -33,15 +36,15 @@ namespace TauCeti.DeligneTorus
 
 variable {H K : CommHopfAlgCat ℝ}
 
-/-- The Cartan condition at `i` for a homomorphism from the Deligne torus, contravariantly
-represented by `h`. For the homomorphism to the adjoint group this is SV2
-(Milne, *Introduction to Shimura varieties*, Definition 5.5). The defining formula is
-`IsCartanInvolutionAtI.iff_innerConjugationIso`. -/
+/-- The Cartan condition at $`i` for a homomorphism from the Deligne torus, contravariantly
+represented by {lean}`h`. For the homomorphism to the adjoint group this is SV2
+(Milne, _Introduction to Shimura varieties_, Definition 5.5). The defining formula is
+{forward}`IsCartanInvolutionAtI.iff_innerConjugationIso`. -/
 def IsCartanInvolutionAtI (h : H ⟶ CommHopfAlgCat.of ℝ S) : Prop :=
   IsCartanInvolution (H.innerConjugationIso
     (h.mapPointsFunctor.app (CommAlgCat.of ℝ ℝ) imaginaryUnitPoint))
 
-/-- The Cartan condition at `i` tests the inner automorphism by the image of the imaginary
+/-- The Cartan condition at $`i` tests the inner automorphism by the image of the imaginary
 unit under the Deligne torus homomorphism. This is not a simp lemma: simplification keeps the
 condition folded and removes conjugation directly. -/
 theorem IsCartanInvolutionAtI.iff_innerConjugationIso {h : H ⟶ CommHopfAlgCat.of ℝ S} :
@@ -50,7 +53,7 @@ theorem IsCartanInvolutionAtI.iff_innerConjugationIso {h : H ⟶ CommHopfAlgCat.
         (h.mapPointsFunctor.app (CommAlgCat.of ℝ ℝ) imaginaryUnitPoint)) :=
   (Iff.rfl)
 
-/-- The Cartan condition at `i` is invariant under isomorphisms of the target group. -/
+/-- The Cartan condition at $`i` is invariant under isomorphisms of the target group. -/
 @[simp]
 theorem IsCartanInvolutionAtI.iso_hom_comp_iff
     {e : K ≅ H} {h : H ⟶ CommHopfAlgCat.of ℝ S} :
@@ -67,10 +70,10 @@ theorem IsCartanInvolutionAtI.iso_hom_comp_iff
   rw [hconj]
   exact isCartanInvolution_conj_iff e.symm
 
-/-- The Cartan condition at `i` is invariant under conjugating the Deligne torus homomorphism
+/-- The Cartan condition at $`i` is invariant under conjugating the Deligne torus homomorphism
 by a real point of the target group. This specialization states SV2 invariance in the
 real-conjugacy formulation of a Shimura datum. Simplification uses
-`IsCartanInvolutionAtI.iso_hom_comp_iff`. -/
+{name}`IsCartanInvolutionAtI.iso_hom_comp_iff`. -/
 theorem IsCartanInvolutionAtI.innerConjugationIso_iff
     {g : WithConv (H →ₐ[ℝ] ℝ)} {h : H ⟶ CommHopfAlgCat.of ℝ S} :
     IsCartanInvolutionAtI ((H.innerConjugationIso g).hom ≫ h) ↔ IsCartanInvolutionAtI h :=

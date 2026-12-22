@@ -12,38 +12,41 @@ public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
 public import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 import Mathlib.Algebra.BigOperators.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representability of the component group
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over an algebraically closed
-field. This file identifies the fppf quotient `H / H⁰` with the fppf points sheaf of the finite
-constant group of connected components of `Spec H`.
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over an algebraically closed
+field. This file identifies the fppf quotient $`H / H^0` with the fppf points sheaf of the finite
+constant group of connected components of $`\operatorname{Spec} H`.
 
-The key point is stronger than local surjectivity. Every point of the constant component group
-over a test algebra lifts to a point of `H`: its orthogonal idempotents split the test algebra into
+The key point is stronger than local surjectivity. Every point of the constant component group over
+a test algebra lifts to a point of $`H`: its orthogonal idempotents split the test algebra into
 components, and on each component one uses a chosen rational point of the corresponding connected
-component of `Spec H`. The kernel calculation for the component coordinate morphism then identifies
-the pointwise quotient with the constant-group points. Sheafifying this natural isomorphism gives
-the desired representability.
+component of $`\operatorname{Spec} H`. The kernel calculation for the component coordinate morphism
+then identifies the pointwise quotient with the constant-group points. Sheafifying this natural
+isomorphism gives the desired representability.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentPointsHom_surjective`: the component morphism is
-  surjective on points over every test algebra.
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentPointwiseQuotientMulEquiv`: the pointwise quotient by
-  the identity component is the constant component group.
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentGroupFppfGroupObjectIso`: the fppf component-group
-  quotient is represented by the finite constant group scheme, compatibly with its group
-  structure.
-* `componentGroupFppfProjection_comp_componentGroupFppfGroupObjectIso_hom`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentPointsHom_surjective`: the component morphism
+  is surjective on points over every test algebra.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentPointwiseQuotientMulEquiv`: the pointwise
+  quotient by the identity component is the constant component group.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentGroupFppfGroupObjectIso`: the fppf
+  component-group quotient is represented by the finite constant group scheme, compatibly with its
+  group structure.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.componentGroupFppfProjection_comp_componentGroupFppfGroupObjectIso_hom)}`componentGroupFppfProjection_comp_componentGroupFppfGroupObjectIso_hom`:
   the representability isomorphism identifies the quotient projection with the sheafified
   component-coordinate morphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37 and Section 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 6.7 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37 and Section 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 6.7 and 14.
 -/
 
 public section
@@ -618,7 +621,7 @@ private theorem pointwiseQuotientPresheafGrpProjection_comp_componentIso_hom
           (ConnectedComponents (PrimeSpectrum H))))).symm) hcore
 
 /-- The component-coordinate morphism on fppf points, obtained by sheafifying precomposition with
-`componentCoordinateHom`. -/
+{name}`componentCoordinateHom`. -/
 noncomputable def componentCoordinateFppfGroupObjectHom
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     CommHopfAlgCat.pointsFppfGroupObject H.obj ⟶

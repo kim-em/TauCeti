@@ -15,23 +15,26 @@ import TauCeti.AlgebraicGeometry.IrreducibleOfConnectedDomainStalk
 import TauCeti.AlgebraicGeometry.Scheme.Regular.LocalRing
 import TauCeti.RingTheory.Smooth.Regular
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected affine groups are irreducible
 
-Let `H` be a finite-type commutative Hopf algebra over a perfect field `k`. If the prime spectrum
-of `H` is connected, it is irreducible.
+Let $`H` be a finite-type commutative Hopf algebra over a perfect field $`k`. If the prime spectrum
+of $`H` is connected, it is irreducible.
 
-Over a perfect field the reduced quotient `H ⧸ nilradical H` is again a Hopf algebra
-(`TauCeti.HopfIdeal.reduction`): its tensor square is reduced. It is geometrically reduced, hence
-smooth over `k` (`TauCeti.smoothCommHopfAlgProperty_of_geometricallyReduced`), so it is a regular
-ring and the local rings of its spectrum are regular local rings, in particular domains. A
-connected Noetherian scheme whose local rings are domains is irreducible
-(`TauCeti.AlgebraicGeometry.irreducibleSpace_of_connected_of_isDomain_stalk`). Finally, the
+Over a perfect field the reduced quotient $`H / \operatorname{nilradical}(H)` is again a Hopf
+algebra ({name}`TauCeti.HopfIdeal.reduction`): its tensor square is reduced. It is geometrically
+reduced, hence smooth over $`k` ({name}`TauCeti.smoothCommHopfAlgProperty_of_geometricallyReduced`),
+so it is a regular ring and the local rings of its spectrum are regular local rings, in particular
+domains. A connected Noetherian scheme whose local rings are domains is irreducible
+({name}`TauCeti.AlgebraicGeometry.irreducibleSpace_of_connected_of_isDomain_stalk`). Finally, the
 quotient map by the nilradical induces a homeomorphism of prime spectra, which carries both
 connectedness and irreducibility across.
 
-Perfectness of `k` is used twice: to make the nilradical a Hopf ideal and to make the reduced
+Perfectness of $`k` is used twice: to make the nilradical a Hopf ideal and to make the reduced
 quotient geometrically reduced. It holds in particular over an algebraically closed field.
 
 Over an arbitrary field, geometric connectedness suffices: a geometrically connected
@@ -40,14 +43,15 @@ hypothesis.
 
 ## Main declarations
 
-* `CommHopfAlgCat.irreducibleSpace_primeSpectrum_of_connectedSpace`: a finite-type commutative
-  Hopf algebra over a perfect field with connected prime spectrum has irreducible prime spectrum.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty.irreducibleSpace`: a geometrically connected
-  finite-type commutative Hopf algebra over any field has irreducible prime spectrum.
+* {forward}`CommHopfAlgCat.irreducibleSpace_primeSpectrum_of_connectedSpace`: a finite-type
+  commutative Hopf algebra over a perfect field with connected prime spectrum has irreducible prime
+  spectrum.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty.irreducibleSpace`: a geometrically
+  connected finite-type commutative Hopf algebra over any field has irreducible prime spectrum.
 
 ## References
 
-* M. Brion, *Some structure theorems for algebraic groups*, Proc. Sympos. Pure Math. 94 (2017),
+* M. Brion, _Some structure theorems for algebraic groups_, Proc. Sympos. Pure Math. 94 (2017),
   Theorem 2.4.1(3) and Proposition 2.1.12.
 -/
 

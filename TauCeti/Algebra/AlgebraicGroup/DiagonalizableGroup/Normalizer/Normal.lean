@@ -8,39 +8,45 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Basic
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Normalizer.Scheme
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centralizer and the diagonalizable subgroup are normal in the normalizer
 
-Let `G = Spec H` be an affine group scheme over a commutative ring `R` and `D(X) → G` a closed
-diagonalizable subgroup with surjective coordinate map `π : H →ₐc[R] R[X]`. The normalizer
-`N_G(D(X))` is cut out by `BialgHom.normalizerHopfIdeal π hπ`, and the centralizer `Z_G(D(X))`
-by `BialgHom.centralizerHopfIdeal π`. This file shows that `Z_G(D(X))` is a closed subgroup of
-`N_G(D(X))`, that both `D(X)` and `Z_G(D(X))` are normal in `N_G(D(X))`, and that the normalizer
-is the whole group exactly when `D(X)` is normal in `G`.
+Let $`G = \operatorname{Spec} H` be an affine group scheme over a commutative ring $`R` and
+$`D(X) \to G` a closed diagonalizable subgroup with surjective coordinate map
+$`\pi \colon H \to R[X]`, an $`R`-bialgebra homomorphism. The normalizer $`N_G(D(X))` is cut out
+by {name (full := BialgHom.normalizerHopfIdeal)}`normalizerHopfIdeal` applied to $`\pi` and its
+surjectivity, and the centralizer $`Z_G(D(X))` by the centralizer Hopf ideal of $`\pi`. This file
+shows that $`Z_G(D(X))` is a closed subgroup of $`N_G(D(X))`, that both $`D(X)` and $`Z_G(D(X))`
+are normal in $`N_G(D(X))`, and that the normalizer is the whole group exactly when $`D(X)` is
+normal in $`G`.
 
-A closed subgroup of `N_G(D(X))` is cut out by the image, in the quotient Hopf algebra
-`H ⧸ normalizerHopfIdeal π hπ`, of the Hopf ideal of `H` cutting it out in `G`. It is normal as
-soon as the points of the normalizer, which are the points normalizing `D(X)` after every
-extension of the value algebra, normalize its points in `G`. For `D(X)` this is the definition
-of the normalizer. For `Z_G(D(X))`, conjugating a point commuting with every point of `D(X)` by
-a point normalizing `D(X)` yields another such point.
+A closed subgroup of $`N_G(D(X))` is cut out by the image, in the quotient Hopf algebra $`H` modulo
+{name (full := BialgHom.normalizerHopfIdeal)}`normalizerHopfIdeal` applied to $`\pi` and hπ, of the
+Hopf ideal of $`H` cutting it out in $`G`. It is normal as soon as the points of the normalizer,
+which are the points normalizing $`D(X)` after every extension of the value algebra, normalize its
+points in $`G`. For $`D(X)` this is the definition of the normalizer. For $`Z_G(D(X))`, conjugating
+a point commuting with every point of $`D(X)` by a point normalizing $`D(X)` yields another such
+point.
 
 ## Main declarations
 
-* `BialgHom.normalizerHopfIdeal_le_centralizerHopfIdeal`: the centralizer of the diagonalizable
-  subgroup is contained in its normalizer.
-* `BialgHom.isNormal_map_kerOfSurjective_mkBialgHom_normalizerHopfIdeal`: the diagonalizable
-  subgroup is normal in its normalizer.
-* `BialgHom.isNormal_map_centralizerHopfIdeal_mkBialgHom_normalizerHopfIdeal`: the centralizer
-  of the diagonalizable subgroup is normal in the normalizer.
-* `BialgHom.normalizerHopfIdeal_eq_bot_iff_isNormal`: the normalizer is the whole group exactly
-  when the diagonalizable subgroup is normal.
+* {forward}`BialgHom.normalizerHopfIdeal_le_centralizerHopfIdeal`: the centralizer of the
+  diagonalizable subgroup is contained in its normalizer.
+* {forward}`BialgHom.isNormal_map_kerOfSurjective_mkBialgHom_normalizerHopfIdeal`: the
+  diagonalizable subgroup is normal in its normalizer.
+* {forward}`BialgHom.isNormal_map_centralizerHopfIdeal_mkBialgHom_normalizerHopfIdeal`: the
+  centralizer of the diagonalizable subgroup is normal in the normalizer.
+* {forward}`BialgHom.normalizerHopfIdeal_eq_bot_iff_isNormal`: the normalizer is the whole group
+  exactly when the diagonalizable subgroup is normal.
 
 ## References
 
 * SGA 3, Exposé XI, Proposition 5.9.
-* J. S. Milne, *Algebraic Groups* (2017), §12 and §13.b.
+* J. S. Milne, _Algebraic Groups_ (2017), §12 and §13.b.
 -/
 
 public section
@@ -56,7 +62,7 @@ universe u
 variable {R H X : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H] [CommGroup X]
 variable (π : H →ₐc[R] MonoidAlgebra R X) (hπ : Function.Surjective π)
 
-/-- **The centralizer of a diagonalizable subgroup is contained in its normalizer.** The order on
+/-- *The centralizer of a diagonalizable subgroup is contained in its normalizer.* The order on
 defining ideals reverses the inclusion of closed subgroup schemes. -/
 theorem normalizerHopfIdeal_le_centralizerHopfIdeal :
     normalizerHopfIdeal π hπ ≤ centralizerHopfIdeal π := by
@@ -73,7 +79,7 @@ theorem normalizerHopfIdeal_le_centralizerHopfIdeal :
     exact ((mem_centralizerPointsSubgroup_iff π A q).mp hq φ t).symm
   exact fun x hx ↦ Ideal.Quotient.eq_zero_iff_mem.mp (hle (HopfIdeal.mem_toIdeal.mpr hx))
 
-/-- The image in the normalizer of a closed subgroup of `G` is normal as soon as the points of
+/-- The image in the normalizer of a closed subgroup of $`G` is normal as soon as the points of
 the normalizer normalize the points of the subgroup over every value algebra. -/
 private theorem isNormal_map_mkBialgHom_normalizerHopfIdeal_of_le_normalizer (I : HopfIdeal R H)
     (h : ∀ A : CommAlgCat.{u} R, universalNormalizerPoints π A ≤
@@ -99,7 +105,7 @@ private theorem isNormal_map_mkBialgHom_normalizerHopfIdeal_of_le_normalizer (I 
     exact (Subgroup.mem_normalizer_iff.mp (h A hg) _).mp hn
   exact key
 
-/-- **The diagonalizable subgroup is normal in its normalizer.** -/
+/-- *The diagonalizable subgroup is normal in its normalizer.* -/
 theorem isNormal_map_kerOfSurjective_mkBialgHom_normalizerHopfIdeal :
     ((HopfIdeal.kerOfSurjective π hπ).map
       (Bialgebra.Quotient.mkBialgHom (normalizerHopfIdeal π hπ).toIdeal)).IsNormal := by
@@ -108,7 +114,7 @@ theorem isNormal_map_kerOfSurjective_mkBialgHom_normalizerHopfIdeal :
   simpa only [AlgHom.mapValue_id, MonoidHom.id_apply] using
     (mem_universalNormalizerPoints π A g).mp hg A (AlgHom.id R A)
 
-/-- **The centralizer of a diagonalizable subgroup is normal in the normalizer.** -/
+/-- *The centralizer of a diagonalizable subgroup is normal in the normalizer.* -/
 theorem isNormal_map_centralizerHopfIdeal_mkBialgHom_normalizerHopfIdeal :
     ((centralizerHopfIdeal π).map
       (Bialgebra.Quotient.mkBialgHom (normalizerHopfIdeal π hπ).toIdeal)).IsNormal := by
@@ -125,7 +131,7 @@ theorem isNormal_map_centralizerHopfIdeal_mkBialgHom_normalizerHopfIdeal :
   rw [map_mul, map_mul, map_inv, ht]
   exact (hn φ t').conj _
 
-/-- **The normalizer is the whole group exactly when the diagonalizable subgroup is normal.** -/
+/-- *The normalizer is the whole group exactly when the diagonalizable subgroup is normal.* -/
 theorem normalizerHopfIdeal_eq_bot_iff_isNormal :
     normalizerHopfIdeal π hπ = ⊥ ↔ (HopfIdeal.kerOfSurjective π hπ).IsNormal := by
   constructor

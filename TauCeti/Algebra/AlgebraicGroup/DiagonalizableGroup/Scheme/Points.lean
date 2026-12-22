@@ -10,71 +10,80 @@ public import TauCeti.Algebra.AlgebraicGroup.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Basic
 public import TauCeti.GroupTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme-valued points and morphisms of diagonalizable group schemes
 
-For a commutative ring `R` and a finitely generated commutative group `G`, the
-diagonalizable group scheme `D(G)` is represented by the group algebra `R[G]`. This file
-synchronizes its group-scheme and functor-of-points presentations. A scheme-valued point
-`Spec A ⟶ D(G)` over `Spec R` is identified multiplicatively with a character `G →* Aˣ`.
-Under this identification, the group-scheme morphism induced contravariantly by `G ⟶ H`
-acts by precomposition on characters, and the equivalence is natural in `A`. Through the
-relative `Γ-Spec` adjunction the same description holds on arbitrary test schemes `T` over
-`Spec R`, with values in the global sections `Γ(T, 𝒪_T)`.
+For a commutative ring $`R` and a finitely generated commutative group $`G`, the diagonalizable
+group scheme $`D(G)` is represented by the group algebra $`R[G]`. This file synchronizes its
+group-scheme and functor-of-points presentations. A scheme-valued point
+$`\operatorname{Spec} A \longrightarrow D(G)` over $`\operatorname{Spec} R` is identified
+multiplicatively with a character $`G \to A^{\times}`. Under this identification, the group-scheme
+morphism induced contravariantly by $`G \longrightarrow H` acts by precomposition on characters, and
+the equivalence is natural in $`A`. Through the relative $`\Gamma-\operatorname{Spec}` adjunction
+the same description holds on arbitrary test schemes $`T` over $`\operatorname{Spec} R`, with values
+in the global sections $`\Gamma(T, \mathcal{O}_T)`.
 
 The same bridge realizes characters, cocharacters, and integer power maps as actual
 group-scheme morphisms. Their composite is the power map whose exponent is the established
 character--cocharacter pairing. No classification of arbitrary group-scheme morphisms is
 asserted; such a classification requires additional hypotheses on the base.
 
-The scheme-facing constructions are same-universe because Mathlib's current `hopfSpec` and
-`Spec.mapMulEquiv` interfaces are same-universe. Consequently the character group used for
-`𝔾ₘ` over `R : Type u` is the canonical same-universe copy
-`ULift.{u} (Multiplicative ℤ)`. The local character equivalence combines Mathlib's
-`zpowersMulHom` with `MulEquiv.ulift`; public exponents and cocharacters remain expressed
-using ordinary integers.
+The scheme-facing constructions are same-universe because Mathlib's current
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` and
+{name (full := AlgebraicGeometry.Spec.mapMulEquiv)}`Spec.mapMulEquiv` interfaces are same-universe.
+Consequently the character group used for $`\mathbb{G}_m` over $`R` in universe $`u` is the
+canonical same-universe copy {forward_lean}`ULift.{u} (Multiplicative ℤ)`. The local character
+equivalence combines Mathlib's {name}`zpowersMulHom` with {name}`MulEquiv.ulift`; public exponents
+and cocharacters remain expressed using ordinary integers.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv`: the typed comparison between
-  scheme-valued points of `D(G)` and algebra points of `R[G]`.
-* `TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv_symm_apply_left`: the underlying
+* {forward}`TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv`: the typed comparison between
+  scheme-valued points of $`D(G)` and algebra points of $`R[G]`.
+* {forward}`TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv_symm_apply_left`: the underlying
   spectrum map of the inverse comparison.
-* `TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv_mapValue` and
-  `TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv_groupSchemeMap`: its naturality in
+* {forward}`TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv_mapValue` and
+  {forward}`TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv_groupSchemeMap`: its naturality in
   the value algebra and the character group.
-* `TauCeti.DiagonalizableGroup.schemePointsMulEquiv`: scheme-valued points of `D(G)` are
-  characters `G →* Aˣ`.
-* `TauCeti.DiagonalizableGroup.schemePointsMulEquiv_eq_pointsMulEquiv_groupSchemePointsMulEquiv`:
+* {forward}`TauCeti.DiagonalizableGroup.schemePointsMulEquiv`: scheme-valued points of $`D(G)` are
+  characters $`G \to A^{\times}`.
+* {forward}`TauCeti.DiagonalizableGroup.schemePointsMulEquiv_eq_pointsMulEquiv_groupSchemePointsMulEquiv`:
   this character comparison factors through the convolution-point comparison.
-* `TauCeti.DiagonalizableGroup.schemePointsMulEquiv_mapValue`: this identification is natural
-  in the value algebra.
-* `TauCeti.DiagonalizableGroup.schemePointsMulEquiv_groupSchemeMap`: a diagonalizable
+* {forward}`TauCeti.DiagonalizableGroup.schemePointsMulEquiv_mapValue`: this identification is
+  natural in the value algebra.
+* {forward}`TauCeti.DiagonalizableGroup.schemePointsMulEquiv_groupSchemeMap`: a diagonalizable
   group-scheme morphism acts on points by precomposition on characters.
-* `TauCeti.DiagonalizableGroup.groupSchemePointsAlgΓMulEquiv` and
-  `TauCeti.DiagonalizableGroup.schemePointsAlgΓMulEquiv`: points of `D(G)` on an arbitrary,
-  not necessarily affine, scheme `T` over `Spec R` are algebra points of `R[G]` valued in
-  `Γ(T, 𝒪_T)`, equivalently characters `G →* Γ(T, 𝒪_T)ˣ`; both are natural in `T`.
-* `TauCeti.DiagonalizableGroup.multiplicativeGroupScheme`: the same-universe presentation of
-  `𝔾ₘ`.
-* `TauCeti.DiagonalizableGroup.multiplicativeGroupSchemePointsAlgΓMulEquiv`: points of `𝔾ₘ` on
-  an arbitrary scheme `T` over `Spec R` are the units of `Γ(T, 𝒪_T)`, naturally in `T`.
-* `TauCeti.DiagonalizableGroup.characterGroupSchemeMap` and
-  `TauCeti.DiagonalizableGroup.cocharacterGroupSchemeMap`: scheme-level characters and
+* {forward}`TauCeti.DiagonalizableGroup.groupSchemePointsAlgΓMulEquiv` and
+  {forward}`TauCeti.DiagonalizableGroup.schemePointsAlgΓMulEquiv`: points of $`D(G)` on an
+  arbitrary, not necessarily affine, scheme $`T` over $`\operatorname{Spec} R` are algebra points of
+  $`R[G]` valued in $`\Gamma(T, \mathcal{O}_T)`, equivalently characters
+  $`G \to \Gamma(T, \mathcal{O}_T)^{\times}`; both are natural in $`T`.
+* {forward}`TauCeti.DiagonalizableGroup.multiplicativeGroupScheme`: the same-universe presentation
+  of $`\mathbb{G}_m`.
+* {forward}`TauCeti.DiagonalizableGroup.multiplicativeGroupSchemePointsAlgΓMulEquiv`: points of
+  $`\mathbb{G}_m` on an arbitrary scheme $`T` over $`\operatorname{Spec} R` are the units of
+  $`\Gamma(T, \mathcal{O}_T)`, naturally in $`T`.
+* {forward}`TauCeti.DiagonalizableGroup.characterGroupSchemeMap` and
+  {forward}`TauCeti.DiagonalizableGroup.cocharacterGroupSchemeMap`: scheme-level characters and
   cocharacters.
-* `TauCeti.DiagonalizableGroup.powEndGroupSchemeMap`: the scheme-level integer power map of
-  `𝔾ₘ`.
-* `TauCeti.DiagonalizableGroup.cocharacterGroupSchemeMap_comp_characterGroupSchemeMap`: the
+* {forward}`TauCeti.DiagonalizableGroup.powEndGroupSchemeMap`: the scheme-level integer power map of
+  $`\mathbb{G}_m`.
+* {forward}`TauCeti.DiagonalizableGroup.cocharacterGroupSchemeMap_comp_characterGroupSchemeMap`: the
   character--cocharacter pairing as an equality of group-scheme morphisms.
 
 ## References
 
-Milne, *Algebraic Groups*, Definition 12.7 and Theorems 12.8--12.9, describes the
-contravariant diagonalizable-group construction. The scheme-points bridge combines Mathlib's
-`AlgebraicGeometry.Spec.mapMulEquiv` with Tau Ceti's
-`DiagonalizableGroup.pointsMulEquiv`, `CommHopfAlgCat.mapMulEquiv_mapValue`, and
-`CommHopfAlgCat.mapMulEquiv_mapDomain`.
+Milne, _Algebraic Groups_, Definition 12.7 and Theorems 12.8--12.9, describes the contravariant
+diagonalizable-group construction. The scheme-points bridge combines Mathlib's
+{name}`AlgebraicGeometry.Spec.mapMulEquiv` with Tau Ceti's
+{name (full := TauCeti.DiagonalizableGroup.pointsMulEquiv)}`DiagonalizableGroup.pointsMulEquiv`,
+{name (full := TauCeti.CommHopfAlgCat.mapMulEquiv_mapValue)}`CommHopfAlgCat.mapMulEquiv_mapValue`,
+and
+{name (full := TauCeti.CommHopfAlgCat.mapMulEquiv_mapDomain)}`CommHopfAlgCat.mapMulEquiv_mapDomain`.
 -/
 
 public section
@@ -129,9 +138,9 @@ private instance groupSchemeIsoSpec_isMonHom (G : FGCommGrpCat.{u}) :
     (groupSchemeIsoHopfSpec (R := R) G).hom
     (hopfSpecIsoSpec (R := R) G).hom h₁ h₂
 
-/-- Scheme-valued points of `D(G)` are the convolution group of algebra maps out of its
-coordinate ring. This typed wrapper keeps the defining identification of `groupScheme`
-with `Spec R[G]` local to this module. -/
+/-- Scheme-valued points of $`D(G)` are the convolution group of algebra maps out of its
+coordinate ring. This typed wrapper keeps the defining identification of {name}`groupScheme`
+with $`\operatorname{Spec} R[G]` local to this module. -/
 noncomputable def groupSchemePointsMulEquiv (G : FGCommGrpCat.{u}) :
     ((Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R G).X) ≃* WithConv (MonoidAlgebra R G →ₐ[R] A) :=
@@ -140,7 +149,7 @@ noncomputable def groupSchemePointsMulEquiv (G : FGCommGrpCat.{u}) :
       AlgebraicGeometry.Spec.mapMulEquiv.symm
 
 /-- The underlying scheme morphism of an equality transport between group objects over
-`Spec R` is the equality transport between their underlying schemes. -/
+$`\operatorname{Spec} R` is the equality transport between their underlying schemes. -/
 lemma eqToHom_hom_hom_left {G₁ G₂ : Grp (Over (Spec (CommRingCat.of R)))}
     (h : G₁ = G₂) :
     (eqToHom h).hom.hom.left =
@@ -265,8 +274,8 @@ private theorem groupSchemeIsoSpec_naturality {G H : FGCommGrpCat.{u}} (f : G �
     groupSchemeIsoHopfSpec_naturality, Category.assoc, Category.assoc,
     Iso.hom_inv_id_assoc]
 
-/-- The typed scheme-point comparison sends postcomposition by `groupSchemeMap f` to the
-existing contravariant algebra-point map induced by the underlying homomorphism `f`. -/
+/-- The typed scheme-point comparison sends postcomposition by $`\operatorname{groupSchemeMap}(f)`
+to the existing contravariant algebra-point map induced by the underlying homomorphism {lean}`f`. -/
 theorem groupSchemePointsMulEquiv_groupSchemeMap {G H : FGCommGrpCat.{u}} (f : G ⟶ H)
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R H).X) :
@@ -298,10 +307,11 @@ theorem groupSchemePointsMulEquiv_groupSchemeMap {G H : FGCommGrpCat.{u}} (f : G
       (p ≫ (groupSchemeIsoSpec (R := R) H).hom))).symm
   exact hcomp.trans (hpcomp.trans hnat)
 
-/-- Scheme-valued points of `D(G)` over `Spec R` are multiplicative characters `G →* Aˣ`.
+/-- Scheme-valued points of $`D(G)` over $`\operatorname{Spec} R` are multiplicative characters
+{lean}`G →* Aˣ`.
 
 The equivalence reverses the spectrum morphism into an algebra point through
-`groupSchemePointsMulEquiv`, then applies the diagonalizable-group points equivalence. -/
+{name}`groupSchemePointsMulEquiv`, then applies the diagonalizable-group points equivalence. -/
 noncomputable def schemePointsMulEquiv (G : FGCommGrpCat.{u}) :
     ((Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R G).X) ≃* (G →* Aˣ) :=
@@ -339,8 +349,8 @@ theorem schemePointsMulEquiv_symm_apply
         ((pointsMulEquiv (R := R) (A := A) (G := G)).symm chi) := by
   rw [schemePointsMulEquiv, MulEquiv.symm_trans_apply]
 
-/-- The scheme-points equivalence intertwines `groupSchemeMap f` with precomposition by the
-underlying homomorphism `f` on characters. -/
+/-- The scheme-points equivalence intertwines $`\operatorname{groupSchemeMap}(f)` with
+precomposition by the underlying homomorphism {lean}`f` on characters. -/
 theorem schemePointsMulEquiv_groupSchemeMap
     {G H : FGCommGrpCat.{u}} (f : G ⟶ H)
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
@@ -353,9 +363,9 @@ theorem schemePointsMulEquiv_groupSchemeMap
     groupSchemePointsMulEquiv_groupSchemeMap, pointsMulEquiv_pointsMap,
     schemePointsMulEquiv, MulEquiv.trans_apply]
 
-/-- The scheme-points equivalence is natural in the value algebra. For `phi : A →ₐ[R] B`,
-precomposing by `Spec B ⟶ Spec A` applies `phi` to the values of the corresponding
-character. -/
+/-- The scheme-points equivalence is natural in the value algebra. For {lean}`phi : A →ₐ[R] B`,
+precomposing by $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` applies {lean}`phi`
+to the values of the corresponding character. -/
 theorem schemePointsMulEquiv_mapValue (G : FGCommGrpCat.{u}) (phi : A →ₐ[R] B)
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R G).X) :
@@ -370,10 +380,11 @@ theorem schemePointsMulEquiv_mapValue (G : FGCommGrpCat.{u}) (phi : A →ₐ[R] 
 
 /-! ### Points on arbitrary test schemes -/
 
-/-- Scheme-valued points of `D(G)` on an arbitrary scheme `T` over `Spec R`, not necessarily
-affine, are the convolution group of `R`-algebra maps from `R[G]` to the global sections of `T`.
-This is the relative `Γ-Spec` comparison `CommHopfAlgCat.schemePointsAlgΓMulEquiv`, read through
-the presentation of `D(G)` as the relative spectrum of `R[G]`. -/
+/-- Scheme-valued points of $`D(G)` on an arbitrary scheme {lean}`T` over $`\operatorname{Spec} R`,
+not necessarily affine, are the convolution group of {lean}`R`-algebra maps from $`R[G]` to the
+global sections of {lean}`T`. This is the relative $`\Gamma-\operatorname{Spec}` comparison
+{name}`CommHopfAlgCat.schemePointsAlgΓMulEquiv`, read through the presentation of $`D(G)` as the
+relative spectrum of $`R[G]`. -/
 noncomputable def groupSchemePointsAlgΓMulEquiv (G : FGCommGrpCat.{u})
     (T : Over (Spec (CommRingCat.of R))) :
     (T ⟶ (groupScheme R G).X) ≃*
@@ -382,7 +393,8 @@ noncomputable def groupSchemePointsAlgΓMulEquiv (G : FGCommGrpCat.{u})
     (CommHopfAlgCat.schemePointsAlgΓMulEquiv (MonoidAlgebra R G) T)
 
 /-- The comparison of points on arbitrary test schemes is natural in the test scheme: precomposing
-by `φ : T ⟶ T'` postcomposes the algebra point with the induced map on global sections. -/
+by $`\varphi : T \longrightarrow T'` postcomposes the algebra point with the induced map on global
+sections. -/
 theorem groupSchemePointsAlgΓMulEquiv_precomp (G : FGCommGrpCat.{u})
     {T T' : Over (Spec (CommRingCat.of R))} (φ : T ⟶ T') (p : T' ⟶ (groupScheme R G).X) :
     groupSchemePointsAlgΓMulEquiv G T (φ ≫ p) =
@@ -395,8 +407,9 @@ theorem groupSchemePointsAlgΓMulEquiv_precomp (G : FGCommGrpCat.{u})
   -- the `yonedaMon` presentation of the hom-monoid and does not match here.
   exact h
 
-/-- The underlying map of a point on an arbitrary test scheme, transported to `Spec R[G]`, is
-the relative spectrum point of its algebra point under the relative `Γ-Spec` comparison. -/
+/-- The underlying map of a point on an arbitrary test scheme, transported to
+$`\operatorname{Spec} R[G]`, is the relative spectrum point of its algebra point under the relative
+$`\Gamma-\operatorname{Spec}` comparison. -/
 lemma groupSchemePointsAlgΓMulEquiv_apply_left_comp (G : FGCommGrpCat.{u})
     {T : Over (Spec (CommRingCat.of R))} (p : T ⟶ (groupScheme R G).X) :
     p.left ≫ eqToHom (groupScheme_X_left R G) =
@@ -408,9 +421,9 @@ lemma groupSchemePointsAlgΓMulEquiv_apply_left_comp (G : FGCommGrpCat.{u})
   rw [Over.comp_left, groupSchemeIsoSpec_hom_left] at hleft
   exact hleft
 
-/-- The inverse comparison of points on arbitrary test schemes is the relative `Γ-Spec` unit
-followed by the spectrum morphism of the algebra point, transported to the named diagonalizable
-group scheme. -/
+/-- The inverse comparison of points on arbitrary test schemes is the relative
+$`\Gamma-\operatorname{Spec}` unit followed by the spectrum morphism of the algebra point,
+transported to the named diagonalizable group scheme. -/
 lemma groupSchemePointsAlgΓMulEquiv_symm_apply_left (G : FGCommGrpCat.{u})
     {T : Over (Spec (CommRingCat.of R))}
     (f : WithConv (MonoidAlgebra R G →ₐ[R] ((algΓ (CommRingCat.of R)).obj T).unop)) :
@@ -426,15 +439,16 @@ lemma groupSchemePointsAlgΓMulEquiv_symm_apply_left (G : FGCommGrpCat.{u})
   exact congrArg (((algΓAlgSpecAdjunction (CommRingCat.of R)).unit.app T).left ≫ ·)
     (CommHopfAlgCat.mapMulEquiv_left f)
 
-/-- Scheme-valued points of `D(G)` on an arbitrary scheme `T` over `Spec R` are the characters
-`G →* Γ(T, 𝒪_T)ˣ`. -/
+/-- Scheme-valued points of $`D(G)` on an arbitrary scheme {lean}`T` over $`\operatorname{Spec} R`
+are the characters $`G \to \Gamma(T, \mathcal{O}_T)^{\times}`. -/
 noncomputable def schemePointsAlgΓMulEquiv (G : FGCommGrpCat.{u})
     (T : Over (Spec (CommRingCat.of R))) :
     (T ⟶ (groupScheme R G).X) ≃* (G →* Γ(T.left, ⊤)ˣ) :=
   (groupSchemePointsAlgΓMulEquiv G T).trans pointsMulEquiv
 
 /-- The character attached to a point on an arbitrary test scheme is natural in the test scheme:
-precomposing by `φ : T ⟶ T'` applies the induced map `Γ(T', 𝒪) ⟶ Γ(T, 𝒪)` to its values. -/
+precomposing by $`\varphi : T \longrightarrow T'` applies the induced map
+$`\Gamma(T', \mathcal{O}) \longrightarrow \Gamma(T, \mathcal{O})` to its values. -/
 theorem schemePointsAlgΓMulEquiv_precomp (G : FGCommGrpCat.{u})
     {T T' : Over (Spec (CommRingCat.of R))} (φ : T ⟶ T') (p : T' ⟶ (groupScheme R G).X) :
     schemePointsAlgΓMulEquiv G T (φ ≫ p) =
@@ -470,23 +484,23 @@ theorem schemePointsAlgΓMulEquiv_symm_apply (G : FGCommGrpCat.{u})
 /-! ### The multiplicative group and scheme-level characters -/
 
 /-- The character group of the multiplicative group scheme, in the universe of the base.
-It is the canonical universe lift of `Multiplicative ℤ`. -/
+It is the canonical universe lift of {lean}`Multiplicative ℤ`. -/
 noncomputable abbrev multiplicativeCharacterGroup : FGCommGrpCat.{u} :=
   FGCommGrpCat.of (ULift.{u} (Multiplicative ℤ))
 
 /-- The multiplicative group scheme, presented in the base universe as
-`D(ULift (Multiplicative ℤ))`. -/
+$`D(\operatorname{ULift}(\operatorname{Multiplicative}(\mathbb{Z})))`. -/
 noncomputable abbrev multiplicativeGroupScheme (R : Type u) [CommRing R] :
     Grp (Over (Spec (CommRingCat.of R))) :=
   groupScheme R multiplicativeCharacterGroup
 
 /-- Evaluation at the lifted standard generator identifies characters of
-`ULift (Multiplicative ℤ)` with elements of a commutative group. -/
+{lean}`ULift (Multiplicative ℤ)` with elements of a commutative group. -/
 noncomputable def uliftZPowersMulEquiv (M : Type u) [CommGroup M] :
     M ≃* (ULift.{u} (Multiplicative ℤ) →* M) :=
   (zpowersMulHom M).trans MulEquiv.ulift.symm.monoidHomCongrLeft
 
-/-- The character corresponding to `m` evaluates on a lifted integer `n` as `m ^ n`. -/
+/-- The character corresponding to {lean}`m` evaluates on a lifted integer {lean}`n` as $`m^n`. -/
 @[simp]
 theorem uliftZPowersMulEquiv_apply (M : Type u) [CommGroup M]
     (m : M) (n : Multiplicative ℤ) :
@@ -510,8 +524,8 @@ noncomputable def multiplicativeGroupSchemePointsMulEquiv :
   (schemePointsMulEquiv (R := R) (A := A) multiplicativeCharacterGroup).trans
     (uliftZPowersMulEquiv Aˣ).symm
 
-/-- The scheme-points equivalence for `𝔾ₘ` evaluates the corresponding character on
-the lifted generator `Multiplicative.ofAdd 1`. -/
+/-- The scheme-points equivalence for $`\mathbb{G}_m` evaluates the corresponding character on
+the lifted generator {lean}`Multiplicative.ofAdd 1`. -/
 @[simp]
 theorem multiplicativeGroupSchemePointsMulEquiv_apply
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
@@ -535,8 +549,8 @@ theorem multiplicativeGroupSchemePointsMulEquiv_mapValue (phi : A →ₐ[R] B)
     multiplicativeGroupSchemePointsMulEquiv_apply,
     schemePointsMulEquiv_mapValue, MonoidHom.comp_apply]
 
-/-- A character of the lifted integer group evaluates at `ULift.up n` as the corresponding
-unit raised to the ordinary integer exponent `n.toAdd`. -/
+/-- A character of the lifted integer group evaluates at {lean}`ULift.up n` as the corresponding
+unit raised to the ordinary integer exponent {lean}`n.toAdd`. -/
 theorem schemePointsMulEquiv_multiplicativeCharacterGroup_apply
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (multiplicativeGroupScheme R).X) (n : Multiplicative ℤ) :
@@ -555,17 +569,17 @@ theorem schemePointsMulEquiv_multiplicativeCharacterGroup_apply
     _ = _ := by
       rw [multiplicativeGroupSchemePointsMulEquiv_apply]
 
-/-- Scheme-valued points of the multiplicative group scheme on an arbitrary scheme `T` over
-`Spec R` are the units of the global sections of `T`, read off on the lifted standard
-generator. -/
+/-- Scheme-valued points of the multiplicative group scheme on an arbitrary scheme {lean}`T` over
+$`\operatorname{Spec} R` are the units of the global sections of {lean}`T`, read off on the lifted
+standard generator. -/
 noncomputable def multiplicativeGroupSchemePointsAlgΓMulEquiv
     (T : Over (Spec (CommRingCat.of R))) :
     (T ⟶ (multiplicativeGroupScheme R).X) ≃* Γ(T.left, ⊤)ˣ :=
   (schemePointsAlgΓMulEquiv multiplicativeCharacterGroup T).trans
     (uliftZPowersMulEquiv Γ(T.left, ⊤)ˣ).symm
 
-/-- The unit attached to a point of `𝔾ₘ` on an arbitrary test scheme is the value of its
-character at the lifted generator `Multiplicative.ofAdd 1`. -/
+/-- The unit attached to a point of $`\mathbb{G}_m` on an arbitrary test scheme is the value of its
+character at the lifted generator {lean}`Multiplicative.ofAdd 1`. -/
 @[simp]
 theorem multiplicativeGroupSchemePointsAlgΓMulEquiv_apply
     {T : Over (Spec (CommRingCat.of R))} (p : T ⟶ (multiplicativeGroupScheme R).X) :
@@ -575,8 +589,9 @@ theorem multiplicativeGroupSchemePointsAlgΓMulEquiv_apply
   rw [multiplicativeGroupSchemePointsAlgΓMulEquiv, MulEquiv.trans_apply,
     uliftZPowersMulEquiv_symm_apply]
 
-/-- The points of `𝔾ₘ` on arbitrary test schemes are natural in the test scheme: precomposing by
-`φ : T ⟶ T'` maps the unit along `Γ(T', 𝒪) ⟶ Γ(T, 𝒪)`. -/
+/-- The points of $`\mathbb{G}_m` on arbitrary test schemes are natural in the test scheme:
+precomposing by $`\varphi : T \longrightarrow T'` maps the unit along
+$`\Gamma(T', \mathcal{O}) \longrightarrow \Gamma(T, \mathcal{O})`. -/
 theorem multiplicativeGroupSchemePointsAlgΓMulEquiv_precomp
     {T T' : Over (Spec (CommRingCat.of R))} (φ : T ⟶ T')
     (p : T' ⟶ (multiplicativeGroupScheme R).X) :
@@ -589,9 +604,9 @@ theorem multiplicativeGroupSchemePointsAlgΓMulEquiv_precomp
 
 /-! ### Scheme-level characters, cocharacters, and power maps -/
 
-/-- A group element `g : G`, viewed as a character of `D(G)`, gives the group-scheme
-morphism `D(G) ⟶ 𝔾ₘ` induced contravariantly by the homomorphism from the lifted
-integer group that sends its standard generator to `g`. -/
+/-- A group element $`g : G`, viewed as a character of $`D(G)`, gives the group-scheme morphism
+$`D(G) \longrightarrow \mathbb{G}_m` induced contravariantly by the homomorphism from the lifted
+integer group that sends its standard generator to {lean}`g`. -/
 noncomputable def characterGroupSchemeMap (G : FGCommGrpCat.{u}) (g : G) :
     groupScheme R G ⟶ multiplicativeGroupScheme R :=
   groupSchemeMap R (FGCommGrpCat.ofHom (uliftZPowersMulEquiv G g))
@@ -612,14 +627,15 @@ theorem characterGroupSchemeMap_injective [Nontrivial R] (G : FGCommGrpCat.{u}) 
   simpa only [FGCommGrpCat.hom_ext_iff, FGCommGrpCat.hom_hom_ofHom,
     EmbeddingLike.apply_eq_iff_eq] using h'
 
-/-- Over a nontrivial base ring, `characterGroupSchemeMap` is injective, stated as an `iff`. -/
+/-- Over a nontrivial base ring, {name}`characterGroupSchemeMap` is injective, stated as an iff.
+-/
 @[simp]
 theorem characterGroupSchemeMap_inj [Nontrivial R] {G : FGCommGrpCat.{u}} {g g' : G} :
     characterGroupSchemeMap (R := R) G g = characterGroupSchemeMap (R := R) G g' ↔ g = g' :=
   (characterGroupSchemeMap_injective G).eq_iff
 
-/-- On scheme-valued points, the group-scheme character associated to `g` evaluates the
-corresponding `G`-character at `g`. -/
+/-- On scheme-valued points, the group-scheme character associated to {lean}`g` evaluates the
+corresponding {lean}`G`-character at {lean}`g`. -/
 @[simp high]
 theorem multiplicativeGroupSchemePointsMulEquiv_characterGroupSchemeMap
     (G : FGCommGrpCat.{u}) (g : G)
@@ -632,9 +648,9 @@ theorem multiplicativeGroupSchemePointsMulEquiv_characterGroupSchemeMap
     schemePointsMulEquiv_groupSchemeMap, MonoidHom.comp_apply,
     FGCommGrpCat.hom_hom_ofHom, uliftZPowersMulEquiv_apply, toAdd_ofAdd, zpow_one]
 
-/-- A cocharacter `psi : G →* Multiplicative ℤ` gives a group-scheme morphism
-`𝔾ₘ ⟶ D(G)`. The target character lattice is universe-lifted only at this scheme
-boundary. -/
+/-- A cocharacter {lean}`psi : G →* Multiplicative ℤ` gives a group-scheme morphism
+$`\mathbb{G}_m \longrightarrow D(G)`. The target character lattice is universe-lifted only at this
+scheme boundary. -/
 noncomputable def cocharacterGroupSchemeMap (G : FGCommGrpCat.{u})
     (psi : G →* Multiplicative ℤ) :
     multiplicativeGroupScheme R ⟶ groupScheme R G :=
@@ -662,7 +678,8 @@ theorem cocharacterGroupSchemeMap_injective [Nontrivial R] (G : FGCommGrpCat.{u}
   ext g
   simpa using congrArg (fun f ↦ f g) h'
 
-/-- Over a nontrivial base ring, `cocharacterGroupSchemeMap` is injective, stated as an `iff`. -/
+/-- Over a nontrivial base ring, {name}`cocharacterGroupSchemeMap` is injective, stated as an iff.
+-/
 @[simp]
 theorem cocharacterGroupSchemeMap_inj [Nontrivial R] {G : FGCommGrpCat.{u}}
     {psi psi' : G →* Multiplicative ℤ} :
@@ -684,8 +701,8 @@ theorem schemePointsMulEquiv_cocharacterGroupSchemeMap
     MonoidHom.comp_apply, FGCommGrpCat.hom_hom_ofHom]
   exact schemePointsMulEquiv_multiplicativeCharacterGroup_apply p (psi g)
 
-/-- The `n`-th power endomorphism of the multiplicative group scheme. Its character-lattice
-map sends the lifted standard generator to the lift of `Multiplicative.ofAdd n`. -/
+/-- The {lean}`n`-th power endomorphism of the multiplicative group scheme. Its character-lattice
+map sends the lifted standard generator to the lift of {lean}`Multiplicative.ofAdd n`. -/
 noncomputable def powEndGroupSchemeMap (n : ℤ) :
     multiplicativeGroupScheme R ⟶ multiplicativeGroupScheme R :=
   characterGroupSchemeMap (R := R) multiplicativeCharacterGroup
@@ -707,14 +724,14 @@ theorem powEndGroupSchemeMap_injective [Nontrivial R] :
   Multiplicative.ofAdd.injective <| ULift.up_injective <|
     characterGroupSchemeMap_injective _ (by simpa only [powEndGroupSchemeMap_def] using h)
 
-/-- Over a nontrivial base ring, `powEndGroupSchemeMap` is injective, stated as an `iff`. -/
+/-- Over a nontrivial base ring, {name}`powEndGroupSchemeMap` is injective, stated as an iff. -/
 @[simp]
 theorem powEndGroupSchemeMap_inj [Nontrivial R] {m n : ℤ} :
     powEndGroupSchemeMap (R := R) m = powEndGroupSchemeMap (R := R) n ↔ m = n :=
   powEndGroupSchemeMap_injective.eq_iff
 
-/-- The scheme-level `n`-th power endomorphism raises every scheme-valued point to the
-ordinary integer power `n`. -/
+/-- The scheme-level {lean}`n`-th power endomorphism raises every scheme-valued point to the
+ordinary integer power {lean}`n`. -/
 @[simp high]
 theorem multiplicativeGroupSchemePointsMulEquiv_powEndGroupSchemeMap (n : ℤ)
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶

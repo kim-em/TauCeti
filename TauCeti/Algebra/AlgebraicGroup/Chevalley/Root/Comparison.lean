@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
 
+set_option doc.verso true
+
 /-!
 # Extending pinned comparison equations to every root
 
@@ -17,14 +19,15 @@ may differ: parameters are transported by a specified ring homomorphism. In part
 a comparison on the pinning suffices for its all-root equations and its Weyl-element equations.
 
 The proof uses simple-reflection induction and the signed conjugation formula
-`ChevalleyDatum.weylElement_conj_rootSubgroupPoints`. The sign depends only on the pinned Lie
-algebra, not on the representation or admissible lattice, and ring homomorphisms preserve it.
-No generation assertion about the entire point group is needed or asserted.
+{name (full := TauCeti.DynkinType.ChevalleyDatum.weylElement_conj_rootSubgroupPoints)}`ChevalleyDatum.weylElement_conj_rootSubgroupPoints`.
+The sign depends only on the pinned Lie algebra, not on the representation or admissible lattice,
+and ring homomorphisms preserve it. No generation assertion about the entire point group is needed
+or asserted.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19 and Corollary 5 to Theorem 4′.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19 and Corollary 5 to Theorem 4′.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
 -/
 
 public section

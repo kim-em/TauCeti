@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Group
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.DominantPoints
 import Mathlib.Topology.Connected.TotallyDisconnected
 
+set_option doc.verso true
+
 /-!
 # Functoriality of the component group
 
@@ -25,12 +27,13 @@ it does not assert exactness at the middle term or injectivity at the left term.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37 and Section 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 6.7 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37 and Section 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 6.7 and 14.
 
-The construction uses `Continuous.connectedComponentsMap`, the component-group structure
-from `componentGroupPointsMulEquivConnectedComponents`, and the rational point-lifting theorem
-`CommHopfAlgCat.mapPointsFunctor_app_surjective_of_injective`.
+The construction uses {name}`Continuous.connectedComponentsMap`, the component-group structure from
+{forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentGroupPointsMulEquivConnectedComponents`, and the
+rational point-lifting theorem
+{name (full := TauCeti.CommHopfAlgCat.mapPointsFunctor_app_surjective_of_injective)}`CommHopfAlgCat.mapPointsFunctor_app_surjective_of_injective`.
 -/
 
 public section
@@ -45,8 +48,9 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 variable {H K L : FiniteTypeCommHopfAlgCat.{u, u} k}
 
 omit [IsAlgClosed k] in
-/-- Precomposition of a rational point induces contraction of its prime-spectrum point.
-Use with `rw`: simplification already expands `mapDomain` before this formula applies. -/
+/-- Precomposition of a rational point induces contraction of its prime-spectrum point. Use with
+{tactic}`rw`: simplification already expands {name (full := BialgHom.mapDomain)}`mapDomain` before
+this formula applies. -/
 theorem rationalKernelPoint_mapDomain (f : H ⟶ K)
     (g : HopfAlgebra.points (R := k) (H := K) (CommAlgCat.of k k)) :
     rationalKernelPoint H (BialgHom.mapDomain (A := k) f.hom.hom g) =
@@ -55,8 +59,8 @@ theorem rationalKernelPoint_mapDomain (f : H ⟶ K)
   exact (AlgHom.comap_kernelPoint g.ofConv f.hom.hom.toAlgHom).symm
 
 /-- The map on connected components induced by an affine group homomorphism is multiplicative.
-Coordinate arrows reverse, so `f : H ⟶ K` induces a map from the components of `Spec K` to those
-of `Spec H`. -/
+Coordinate arrows reverse, so $`f : H \longrightarrow K` induces a map from the components of
+$`\operatorname{Spec} K` to those of $`\operatorname{Spec} H`. -/
 noncomputable def mapComponentGroup (f : H ⟶ K) :
     ConnectedComponents (PrimeSpectrum K) →* ConnectedComponents (PrimeSpectrum H) where
   toFun := (PrimeSpectrum.continuous_comap
@@ -172,21 +176,23 @@ theorem mapComponentGroup_surjective_of_injective (f : H ⟶ K)
   rw [mapComponentGroup_rationalComponentMap]
   exact congrArg (rationalComponentMap H) hq'
 
-/-- An isomorphism of finite-type affine groups induces an isomorphism of their component
-groups. Coordinate arrows reverse, so `e : H ≅ K` gives `π₀(Spec K) ≃* π₀(Spec H)`. -/
+/-- An isomorphism of finite-type affine groups induces an isomorphism of their component groups.
+Coordinate arrows reverse, so $`e : H \cong K` gives
+$`\pi_0(\operatorname{Spec} K) \simeq_{*} \pi_0(\operatorname{Spec} H)`. -/
 noncomputable def mapComponentGroupMulEquiv (e : H ≅ K) :
     ConnectedComponents (PrimeSpectrum K) ≃* ConnectedComponents (PrimeSpectrum H) :=
   MonoidHom.toMulEquiv (mapComponentGroup e.hom) (mapComponentGroup e.inv)
     (by rw [← mapComponentGroup_comp, e.inv_hom_id, mapComponentGroup_id])
     (by rw [← mapComponentGroup_comp, e.hom_inv_id, mapComponentGroup_id])
 
-/-- The component-group isomorphism of `e` is the component-group map of `e.hom`. -/
+/-- The component-group isomorphism of {lean}`e` is the component-group map of {lean}`e.hom`. -/
 @[simp]
 theorem mapComponentGroupMulEquiv_apply (e : H ≅ K) (c : ConnectedComponents (PrimeSpectrum K)) :
     mapComponentGroupMulEquiv e c = mapComponentGroup e.hom c :=
   (rfl)
 
-/-- The inverse component-group isomorphism of `e` is the component-group map of `e.inv`. -/
+/-- The inverse component-group isomorphism of {lean}`e` is the component-group map of
+{lean}`e.inv`. -/
 @[simp]
 theorem mapComponentGroupMulEquiv_symm_apply (e : H ≅ K)
     (c : ConnectedComponents (PrimeSpectrum H)) :

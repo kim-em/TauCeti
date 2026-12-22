@@ -10,18 +10,22 @@ public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
 import TauCeti.Algebra.Algebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational points of finite constant groups
 
-Let `G` be a finite group and `k` a field. The `k`-valued points of the constant group attached
-to `G` are canonically `G` itself. Indeed, every `k`-algebra homomorphism from the function
-algebra `k^G` to `k` is evaluation at a unique element of `G`. Moreover, since `k^G` is a finite
-product of copies of `k`, every point of its spectrum is the kernel of such an evaluation.
+Let $`G` be a finite group and $`k` a field. The $`k`-valued points of the constant group attached
+to $`G` are canonically $`G` itself. Indeed, every $`k`-algebra homomorphism from the function
+algebra $`k^G` to $`k` is evaluation at a unique element of $`G`. Moreover, since $`k^G` is a finite
+product of copies of $`k`, every point of its spectrum is the kernel of such an evaluation.
 
-This identification turns a coordinate bialgebra morphism `k^G \to H` into a group homomorphism
-from the `k`-valued points of `Spec H` to `G`. If `Spec H` is connected, that homomorphism is
-trivial by `ConstantGroup.point_comp_eq_one_of_connected`.
+This identification turns a coordinate bialgebra morphism $`k^G \to H` into a group homomorphism
+from the $`k`-valued points of $`\operatorname{Spec} H` to $`G`. If $`\operatorname{Spec} H` is
+connected, that homomorphism is trivial by
+{name (full := TauCeti.ConstantGroup.point_comp_eq_one_of_connected)}`ConstantGroup.point_comp_eq_one_of_connected`.
 
 The point-level formulation is the interface needed by the Lie--Kolchin argument. Its finite
 permutation action is naturally stated as a homomorphism to a finite symmetric group, whereas
@@ -29,19 +33,19 @@ connectedness applies to the corresponding morphism of affine group schemes.
 
 ## Main declarations
 
-* `TauCeti.ConstantGroup.pointsMulEquiv`: the canonical multiplicative equivalence between a
-  finite group and the base-valued points of its constant group.
-* `TauCeti.ConstantGroup.exists_eq_kernelPoint_eval`: every point of the spectrum of the constant
-  group is the kernel point of evaluation at a group element.
-* `TauCeti.ConstantGroup.pointHom`: the homomorphism on base-valued points induced by a coordinate
-  bialgebra morphism to a finite constant group.
-* `TauCeti.ConstantGroup.pointHom_eq_one_of_connected`: connected affine groups have no nontrivial
-  algebraic homomorphism to a finite constant group.
+* {forward}`TauCeti.ConstantGroup.pointsMulEquiv`: the canonical multiplicative equivalence between
+  a finite group and the base-valued points of its constant group.
+* {forward}`TauCeti.ConstantGroup.exists_eq_kernelPoint_eval`: every point of the spectrum of the
+  constant group is the kernel point of evaluation at a group element.
+* {forward}`TauCeti.ConstantGroup.pointHom`: the homomorphism on base-valued points induced by a
+  coordinate bialgebra morphism to a finite constant group.
+* {forward}`TauCeti.ConstantGroup.pointHom_eq_one_of_connected`: connected affine groups have no
+  nontrivial algebraic homomorphism to a finite constant group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.34.
-* T. A. Springer, *Linear Algebraic Groups*, Theorem 6.3.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.34.
+* T. A. Springer, _Linear Algebraic Groups_, Theorem 6.3.1.
 -/
 
 public section
@@ -70,8 +74,8 @@ private theorem toPoints_surjective (G : Type v) [Group G] [Finite G] :
   rw [Pi.evalAlgHomEquiv_apply, Pi.evalAlgHom_apply, AlgHom.comp_apply] at ha
   exact ha.trans (congrArg p.ofConv ((functionAlgEquiv k G).symm_apply_apply a))
 
-/-- The base-valued points of the constant group attached to a finite group `G` are canonically
-`G` itself. -/
+/-- The base-valued points of the constant group attached to a finite group {lean}`G` are
+canonically {lean}`G` itself. -/
 noncomputable def pointsMulEquiv (k : Type u) [Field k]
     (G : Type v) [Group G] [Finite G] :
     G ≃* WithConv (coordinateRing k G →ₐ[k] k) :=
@@ -102,22 +106,23 @@ theorem exists_eq_kernelPoint_eval (G : Type v) [Finite G]
 
 variable {H : Type w} [CommRing H] [Bialgebra k H]
 
-/-- A coordinate bialgebra morphism from the function algebra of a finite group to `H` induces
-a homomorphism from the base-valued points of `Spec H` to that finite group. -/
+/-- A coordinate bialgebra morphism from the function algebra of a finite group to {lean}`H` induces
+a homomorphism from the base-valued points of $`\operatorname{Spec} H` to that finite group. -/
 noncomputable def pointHom {G : Type v} [Group G] [Finite G]
     (f : coordinateRing k G →ₐc[k] H) :
     WithConv (H →ₐ[k] k) →* G :=
   (pointsMulEquiv k G).symm.toMonoidHom.comp (BialgHom.mapDomain f)
 
-/-- The point homomorphism induced by `f` is characterized by evaluation after precomposition
-with `f`. -/
+/-- The point homomorphism induced by {lean}`f` is characterized by evaluation after precomposition
+with {lean}`f`. -/
 theorem pointsMulEquiv_pointHom {G : Type v} [Group G] [Finite G]
     (f : coordinateRing k G →ₐc[k] H)
     (p : WithConv (H →ₐ[k] k)) :
     pointsMulEquiv k G (pointHom f p) = BialgHom.mapDomain f p := by
   exact (pointsMulEquiv k G).apply_symm_apply (BialgHom.mapDomain f p)
 
-/-- Pointwise, the coordinate map induced by `pointHom f p` is precomposition with `f`. -/
+/-- Pointwise, the coordinate map induced by {lean}`pointHom f p` is precomposition with {lean}`f`.
+-/
 @[simp]
 theorem eval_pointHom {G : Type v} [Group G] [Finite G]
     (f : coordinateRing k G →ₐc[k] H)

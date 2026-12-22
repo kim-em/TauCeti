@@ -11,6 +11,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Unipotent.Representability
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 
+set_option doc.verso true
+
 /-!
 # Base change of the defining ideals of dynamic subgroups
 
@@ -18,16 +20,17 @@ The defining Hopf ideals of the dynamic parabolic, Levi, and unipotent subgroup 
 with arbitrary extension of the base ring. Thus formation of these closed subgroup
 schemes commutes with base change, including passage to geometric fibres.
 
-The proof compares points over every commutative value algebra using
-`Dynamic.BaseChange.Points`, then recovers the defining ideals by their universal quotient
-points. No reducedness or flatness assumption is needed; in particular the result retains
-infinitesimal subgroup structure. The existing `CommHopfAlgCat.quotientBaseChangeIso`
+The proof compares points over every commutative value algebra using `Dynamic.BaseChange.Points`,
+then recovers the defining ideals by their universal quotient points. No reducedness or flatness
+assumption is needed; in particular the result retains infinitesimal subgroup structure. The
+existing
+{name (full := TauCeti.CommHopfAlgCat.quotientBaseChangeIso)}`CommHopfAlgCat.quotientBaseChangeIso`
 turns these ideal identities into the corresponding coordinate-algebra isomorphisms.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section

@@ -15,6 +15,8 @@ import Mathlib.RingTheory.FiniteStability
 import TauCeti.RingTheory.FiniteType.AlgHom
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+
 /-!
 # Dominant affine group morphisms on algebraically closed points
 
@@ -31,7 +33,7 @@ each target point as a quotient of two image points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, homomorphism theorems.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, homomorphism theorems.
 -/
 
 public section

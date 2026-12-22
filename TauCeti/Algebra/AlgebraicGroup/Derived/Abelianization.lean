@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Derived.Functoriality
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Quotient
 
+set_option doc.verso true
+
 /-!
 # The affine abelianization
 
@@ -21,17 +23,17 @@ subgroup of the source group. In defining ideals, this containment reverses dire
 criterion does not replace the scheme-theoretic kernel by the kernel on rational points, and
 requires neither smoothness nor finite type.
 
-The construction uses `TauCeti.CommHopfAlgCat.coinvariants` and its universal property
-`TauCeti.CommHopfAlgCat.liftCoinvariants`, together with
-`CommHopfAlgCat.Hom.kernelHopfIdeal_le_derivedDefiningIdeal`.
+The construction uses {name}`TauCeti.CommHopfAlgCat.coinvariants` and its universal property
+{name}`TauCeti.CommHopfAlgCat.liftCoinvariants`, together with
+{name}`CommHopfAlgCat.Hom.kernelHopfIdeal_le_derivedDefiningIdeal`.
 Over a field all required flatness assumptions
 are automatic. Over a general base the coinvariant construction needs the explicitly stated
 flatness assumptions below.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 10 and §16.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 10 and §16.3.
 -/
 
 public section

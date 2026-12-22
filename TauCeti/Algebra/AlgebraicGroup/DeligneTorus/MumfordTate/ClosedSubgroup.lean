@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.MumfordTate.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mumford–Tate group as a closed subgroup scheme
 
-Let `G` be an affine group over `ℚ` with coordinate Hopf algebra `H`, and let `h : S → G_ℝ` be a
-homomorphism from the Deligne torus. The Mumford–Tate ideal of `h` cuts out a closed subgroup
-scheme `MT(h)` of `G = Spec H` (`TauCeti.DeligneTorus.mumfordTateClosedSubgroup`). Closed
-subgroup schemes of `Spec H` correspond to Hopf ideals of `H`, reversing inclusions
-(`TauCeti.CommHopfAlgCat.hopfIdealOrderIsoClosedSubgroup`), so the minimality of the Mumford–Tate
-ideal becomes minimality of `MT(h)`: it is contained in a closed subgroup scheme `P` of `G`
-exactly when the Hopf ideal of `P` consists of rational functions vanishing on `h(S)`, that is,
-exactly when `h` factors through the real extension of `P`.
+Let $`G` be an affine group over $`\mathbb{Q}` with coordinate Hopf algebra $`H`, and let
+$`h : S \to G_{\mathbb{R}}` be a homomorphism from the Deligne torus. The Mumford–Tate ideal of $`h`
+cuts out a closed subgroup scheme $`\operatorname{MT}(h)` of $`G = \operatorname{Spec} H`
+({forward}`TauCeti.DeligneTorus.mumfordTateClosedSubgroup`). Closed subgroup schemes of
+$`\operatorname{Spec} H` correspond to Hopf ideals of $`H`, reversing inclusions
+({name}`TauCeti.CommHopfAlgCat.hopfIdealOrderIsoClosedSubgroup`), so the minimality of the
+Mumford–Tate ideal becomes minimality of $`\operatorname{MT}(h)`: it is contained in a closed
+subgroup scheme $`P` of $`G` exactly when the Hopf ideal of $`P` consists of rational functions
+vanishing on $`h(S)`, that is, exactly when $`h` factors through the real extension of $`P`.
 
 ## Main declarations
 
-* `TauCeti.DeligneTorus.mumfordTateClosedSubgroup h`: the Mumford–Tate group as a closed subgroup
-  scheme of `Spec H`.
-* `TauCeti.DeligneTorus.mumfordTateClosedSubgroup_le_quotientClosedSubgroup_iff`: `MT(h)` lies in
-  the closed subgroup cut out by a Hopf ideal `I` exactly when `I` lies in the rational coordinate
-  kernel `K_h`.
-* `TauCeti.DeligneTorus.mumfordTateClosedSubgroup_le_iff`: **minimality**; `MT(h)` lies in a
-  closed subgroup scheme `P` exactly when `h` factors through the real extension of `P`.
+* {forward_lean}`TauCeti.DeligneTorus.mumfordTateClosedSubgroup h`: the Mumford–Tate group as a
+  closed subgroup scheme of $`\operatorname{Spec} H`.
+* {forward}`TauCeti.DeligneTorus.mumfordTateClosedSubgroup_le_quotientClosedSubgroup_iff`:
+  $`\operatorname{MT}(h)` lies in the closed subgroup cut out by a Hopf ideal $`I` exactly when $`I`
+  lies in the rational coordinate kernel $`K_h`.
+* {forward}`TauCeti.DeligneTorus.mumfordTateClosedSubgroup_le_iff`: *minimality*;
+  $`\operatorname{MT}(h)` lies in a closed subgroup scheme $`P` exactly when $`h` factors through
+  the real extension of $`P`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, Theorem 2.14, proof of (a), p. 30, and
+* J. S. Milne, _Introduction to Shimura varieties_, §2, Theorem 2.14, proof of (a), p. 30, and
   the aside after Definition 2.16, p. 31.
 -/
 
@@ -44,9 +49,10 @@ namespace TauCeti.DeligneTorus
 
 variable {H : _root_.CommHopfAlgCat.{0} ℚ}
 
-/-- **The Mumford–Tate group as a closed subgroup scheme** of `G = Spec H`: the closed subgroup
-scheme cut out by the Mumford–Tate ideal of `h`. It is the smallest closed subgroup scheme of `G`
-through whose real extension `h` factors (`TauCeti.DeligneTorus.mumfordTateClosedSubgroup_le_iff`).
+/-- *The Mumford–Tate group as a closed subgroup scheme* of $`G = \operatorname{Spec} H`: the closed
+subgroup scheme cut out by the Mumford–Tate ideal of {lean}`h`. It is the smallest closed subgroup
+scheme of $`G` through whose real extension {lean}`h` factors
+({forward}`TauCeti.DeligneTorus.mumfordTateClosedSubgroup_le_iff`).
 -/
 noncomputable def mumfordTateClosedSubgroup
     (h : baseChange (K := ℝ) H ⟶ _root_.CommHopfAlgCat.of ℝ S) :
@@ -54,14 +60,14 @@ noncomputable def mumfordTateClosedSubgroup
       ((AlgebraicGeometry.hopfSpec (CommRingCat.of ℚ)).obj (Opposite.op H)) :=
   quotientClosedSubgroup H (mumfordTateHopfIdeal h)
 
-/-- `MT(h)` is the closed subgroup scheme cut out by the Mumford–Tate ideal. -/
+/-- $`\operatorname{MT}(h)` is the closed subgroup scheme cut out by the Mumford–Tate ideal. -/
 theorem mumfordTateClosedSubgroup_def
     (h : baseChange (K := ℝ) H ⟶ _root_.CommHopfAlgCat.of ℝ S) :
     mumfordTateClosedSubgroup h = quotientClosedSubgroup H (mumfordTateHopfIdeal h) :=
   (rfl)
 
-/-- The Hopf ideal recovered from `MT(h)` by the classification of closed subgroup schemes is the
-Mumford–Tate ideal. -/
+/-- The Hopf ideal recovered from $`\operatorname{MT}(h)` by the classification of closed subgroup
+schemes is the Mumford–Tate ideal. -/
 @[simp↓]
 theorem hopfIdealOrderIsoClosedSubgroup_symm_apply_mumfordTateClosedSubgroup
     (h : baseChange (K := ℝ) H ⟶ _root_.CommHopfAlgCat.of ℝ S) :
@@ -70,8 +76,8 @@ theorem hopfIdealOrderIsoClosedSubgroup_symm_apply_mumfordTateClosedSubgroup
   rw [mumfordTateClosedSubgroup_def,
     hopfIdealOrderIsoClosedSubgroup_symm_apply_quotientClosedSubgroup]
 
-/-- `MT(h)` lies in the closed subgroup scheme cut out by a Hopf ideal `I` exactly when every
-function in `I` vanishes on `h(S)`. -/
+/-- $`\operatorname{MT}(h)` lies in the closed subgroup scheme cut out by a Hopf ideal {lean}`I`
+exactly when every function in {lean}`I` vanishes on $`h(S)`. -/
 @[simp]
 theorem mumfordTateClosedSubgroup_le_quotientClosedSubgroup_iff
     {h : baseChange (K := ℝ) H ⟶ _root_.CommHopfAlgCat.of ℝ S} {I : HopfIdeal ℚ H} :
@@ -80,9 +86,9 @@ theorem mumfordTateClosedSubgroup_le_quotientClosedSubgroup_iff
   rw [mumfordTateClosedSubgroup_def, quotientClosedSubgroup_le_iff,
     le_mumfordTateHopfIdeal_iff_toIdeal_le_rationalCoordinateKernel]
 
-/-- **Minimality of the Mumford–Tate group scheme.** `MT(h)` is contained in a closed subgroup
-scheme `P` of `G` exactly when `h` factors through the real extension of `P`: when `h` kills the
-real extension of the Hopf ideal of `P`. -/
+/-- *Minimality of the Mumford–Tate group scheme.* $`\operatorname{MT}(h)` is contained in a closed
+subgroup scheme {lean}`P` of $`G` exactly when {lean}`h` factors through the real extension of
+{lean}`P`: when {lean}`h` kills the real extension of the Hopf ideal of {lean}`P`. -/
 theorem mumfordTateClosedSubgroup_le_iff
     {h : baseChange (K := ℝ) H ⟶ _root_.CommHopfAlgCat.of ℝ S}
     {P : ClosedSubgroupScheme
@@ -94,9 +100,9 @@ theorem mumfordTateClosedSubgroup_le_iff
   conv_lhs => rw [← hopfIdealOrderIsoClosedSubgroup_apply_symm_apply H P]
   rw [mumfordTateClosedSubgroup_def, quotientClosedSubgroup_le_iff, le_mumfordTateHopfIdeal_iff]
 
-/-- **Minimality of the Mumford–Tate group scheme, rational form.** `MT(h)` is contained in a
-closed subgroup scheme `P` of `G` exactly when the Hopf ideal of `P` lies in the rational
-coordinate kernel `K_h`. -/
+/-- *Minimality of the Mumford–Tate group scheme, rational form.* $`\operatorname{MT}(h)` is
+contained in a closed subgroup scheme {lean}`P` of $`G` exactly when the Hopf ideal of {lean}`P`
+lies in the rational coordinate kernel $`K_h`. -/
 theorem mumfordTateClosedSubgroup_le_iff_le_rationalCoordinateKernel
     {h : baseChange (K := ℝ) H ⟶ _root_.CommHopfAlgCat.of ℝ S}
     {P : ClosedSubgroupScheme

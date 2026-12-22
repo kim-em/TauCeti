@@ -10,34 +10,39 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic
 public import TauCeti.RingTheory.Idempotents.Connected.Spectrum
 import Mathlib.RingTheory.Flat.Basic
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness of commutative Hopf algebras
 
-For a commutative Hopf algebra `H` over a field `k`, geometric connectedness means that after
-every extension `K / k` of the base field, the base-changed coordinate ring `H ⊗[k] K` has
+For a commutative Hopf algebra $`H` over a field $`k`, geometric connectedness means that after
+every extension $`K / k` of the base field, the base-changed coordinate ring $`H \otimes_{k} K` has
 connected prime spectrum. This is equivalent to saying that every such base change has no
 idempotents other than zero and one.
 
-The condition is exposed as an `ObjectProperty` on the ambient Hopf-algebra category; consumers
-can impose it without introducing a separate bundled category of connected objects.
+The condition is exposed as an {name}`CategoryTheory.ObjectProperty` on the ambient Hopf-algebra
+category; consumers can impose it without introducing a separate bundled category of connected
+objects.
 
 ## Main declarations
 
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty`: the coordinate-ring predicate.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty_iff`: its connected-spectrum form.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty_iff_idempotent_eq_zero_or_one`: its
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty`: the coordinate-ring predicate.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty_iff`: its connected-spectrum form.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty_iff_idempotent_eq_zero_or_one`: its
   idempotent form.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty.of_injective`: it descends along injective
-  algebra homomorphisms of coordinate rings.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace`: the coordinate ring itself
-  has connected prime spectrum.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace_algebraicClosureBaseChange`:
-  the geometric fibre `AlgebraicClosure k ⊗[k] H` has connected prime spectrum.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty.of_injective`: it descends along
+  injective algebra homomorphisms of coordinate rings.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace`: the coordinate ring
+  itself has connected prime spectrum.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace_algebraicClosureBaseChange`:
+  the geometric fibre $`\operatorname{AlgebraicClosure}(k) \otimes_k H` has connected prime
+  spectrum.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.a.
 -/
 
 public section
@@ -103,8 +108,8 @@ instance (k : Type u) [Field k] :
       (CommHopfAlgCat.ofIso e).toAlgEquiv (AlgEquiv.refl : K ≃ₐ[k] K)
     exact (PrimeSpectrum.homeomorphOfRingEquiv eK.toRingEquiv).connectedSpace_iff.mp (hH K)
 
-/-- **A commutative Hopf algebra is geometrically connected exactly when, after every extension
-`K / k` of the base field, every idempotent of `H ⊗[k] K` is zero or one.** -/
+/-- *A commutative Hopf algebra is geometrically connected exactly when, after every extension
+$`K / k` of the base field, every idempotent of $`H \otimes_{k} K` is zero or one.* -/
 theorem geometricallyConnectedCommHopfAlgProperty_iff_idempotent_eq_zero_or_one
     (k : Type u) [Field k] (H : CommHopfAlgCat.{v} k) :
     geometricallyConnectedCommHopfAlgProperty k H ↔
@@ -119,11 +124,11 @@ theorem geometricallyConnectedCommHopfAlgProperty_iff_idempotent_eq_zero_or_one
     let := nontrivial_tensorProduct k H K
     exact connectedSpace_primeSpectrum_iff_idempotent_eq_zero_or_one.mpr (h K)
 
-/-- **Geometric connectedness descends along injective algebra homomorphisms.** If the coordinate
-ring of `H` embeds, as a `k`-algebra, into that of a geometrically connected `H'`, then `H` is
-geometrically connected. The embedding need not respect the Hopf structures: geometrically, the
-connected spectrum of `H'` maps dominantly onto that of `H` after every extension of the base
-field. -/
+/-- *Geometric connectedness descends along injective algebra homomorphisms.* If the coordinate ring
+of {lean}`H` embeds, as a {lean}`k`-algebra, into that of a geometrically connected {lean}`H'`, then
+{lean}`H` is geometrically connected. The embedding need not respect the Hopf structures:
+geometrically, the connected spectrum of {lean}`H'` maps dominantly onto that of {lean}`H` after
+every extension of the base field. -/
 theorem geometricallyConnectedCommHopfAlgProperty.of_injective
     {k : Type u} [Field k] {H : CommHopfAlgCat.{v} k} {H' : CommHopfAlgCat.{w} k}
     (f : (H : Type v) →ₐ[k] (H' : Type w)) (hf : Function.Injective f)

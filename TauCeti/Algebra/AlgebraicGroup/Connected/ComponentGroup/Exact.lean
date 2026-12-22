@@ -12,27 +12,31 @@ import TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Coordinate
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Idempotent
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Coinvariants
 
+set_option doc.verso true
+
 /-!
 # Exactness of the component-group sequence
 
-For a faithfully flat homomorphism `G → Q` of finite-type affine groups over an algebraically
-closed field, with scheme-theoretic kernel `N`, the sequence
-`π₀(N) → π₀(G) → π₀(Q) → 1` is exact. No smoothness or reducedness is required.
+For a faithfully flat homomorphism $`G \to Q` of finite-type affine groups over an algebraically
+closed field, with scheme-theoretic kernel $`N`, the sequence
+$`\pi_0(N) \to \pi_0(G) \to \pi_0(Q) \to 1` is exact. No smoothness or reducedness is required.
 There is no claim of injectivity at the left: a disconnected subgroup can lie in a connected
 group.
 
 The main step identifies the kernel of the component homomorphism. The union of components
-of `G` meeting `N` is cut out by an idempotent function invariant under `N`. Faithfully flat
-descent puts this function in `O(Q)`. Its value at the identity is one, so it is one on the
-entire identity component of `Q`.
+of $`G` meeting $`N` is cut out by an idempotent function invariant under $`N`. Faithfully flat
+descent puts this function in $`O(Q)`. Its value at the identity is one, so it is one on the
+entire identity component of $`Q`.
 
-The proof uses `componentFunctionAlgHom`, rational detection of invariant idempotents, and
-`CommHopfAlgCat.coinvariants_kernelHopfIdeal_eq_range`.
+The proof uses
+{name (full := TauCeti.FiniteTypeCommHopfAlgCat.componentFunctionAlgHom)}`componentFunctionAlgHom`,
+rational detection of invariant idempotents, and
+{name (full := TauCeti.CommHopfAlgCat.coinvariants_kernelHopfIdeal_eq_range)}`CommHopfAlgCat.coinvariants_kernelHopfIdeal_eq_range`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, identity components and quotients.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§6.7 and 16.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, identity components and quotients.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§6.7 and 16.3.
 -/
 
 public section
@@ -117,9 +121,9 @@ theorem ker_mapComponentGroup (f : Q ⟶ G)
     rw [← BialgHom.mapDomain_apply] at hn'
     rw [hn', map_one]
 
-/-- **Exactness on component groups.** For a faithfully flat homomorphism `G → Q` with
-scheme-theoretic kernel `N`, the sequence `π₀(N) → π₀(G) → π₀(Q)` is exact.
-The final map is also surjective by `mapComponentGroup_surjective_of_injective`. -/
+/-- *Exactness on component groups.* For a faithfully flat homomorphism $`G \to Q` with
+scheme-theoretic kernel $`N`, the sequence $`\pi_0(N) \to \pi_0(G) \to \pi_0(Q)` is exact.
+The final map is also surjective by {name}`mapComponentGroup_surjective_of_injective`. -/
 theorem mulExact_mapComponentGroup_kernel (f : Q ⟶ G)
     (hf : f.hom.hom.toAlgHom.toRingHom.FaithfullyFlat) :
     Function.MulExact

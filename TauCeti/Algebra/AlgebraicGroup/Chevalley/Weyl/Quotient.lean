@@ -9,35 +9,42 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Borel
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Lift
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Root
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Word
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl quotient of Chevalley data
 
-For every Chevalley datum of any valid Dynkin type (including `G₂`) over a nontrivial
-commutative ring, the quotient of `weylSubgroup` by its actual character-lattice torus is
-canonically isomorphic to the Weyl group of the pinned root datum. The equivalence sends the class
-of every Steinberg Weyl representative `n_γ(s)` to the reflection `s_γ`, and evaluates the
-word-times-torus normal form of any Weyl-subgroup element as the corresponding Weyl-group word
-product. Its inverse is the Coxeter lift `ChevalleyDatum.weylQuotientLift`
-(`ChevalleyDatum.weylSubgroupQuotientMulEquiv_symm_apply`), which is therefore injective, and the
-equivalence is compatible with scalar extension
-(`ChevalleyDatum.weylSubgroupQuotientMulEquiv_mk_weylSubgroupMap`). Over a field, the kernel of
-the native Weyl projection is exactly that torus, and the quotient equivalence agrees with the
-descended Weyl projection, which is therefore unchanged by scalar extension
-(`ChevalleyDatum.weylProjection_weylSubgroupMap`).
+For every Chevalley datum of any valid Dynkin type (including $`G_2`) over a nontrivial commutative
+ring, the quotient of {forward_lean (ns := TauCeti.DynkinType.ChevalleyDatum)}`weylSubgroup` by its
+actual character-lattice torus is canonically isomorphic to the Weyl group of the pinned root datum.
+The equivalence sends the class of every Steinberg Weyl representative $`n_{\gamma}(s)` to the
+reflection $`s_{\gamma}`, and evaluates the word-times-torus normal form of any Weyl-subgroup
+element as the corresponding Weyl-group word product. Its inverse is the Coxeter lift
+{name (full := TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift)}`ChevalleyDatum.weylQuotientLift`
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.weylSubgroupQuotientMulEquiv_symm_apply)}`ChevalleyDatum.weylSubgroupQuotientMulEquiv_symm_apply`),
+which is therefore injective, and the equivalence is compatible with scalar extension
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.weylSubgroupQuotientMulEquiv_mk_weylSubgroupMap)}`ChevalleyDatum.weylSubgroupQuotientMulEquiv_mk_weylSubgroupMap`).
+Over a field, the kernel of the native Weyl projection is exactly that torus, and the quotient
+equivalence agrees with the descended Weyl projection, which is therefore unchanged by scalar
+extension
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.weylProjection_weylSubgroupMap)}`ChevalleyDatum.weylProjection_weylSubgroupMap`).
 
-The argument reduces to a residue field to construct the homomorphism on `weylSubgroup`, proves
-surjectivity on words in the pinned simple Weyl representatives, and identifies the kernel with the
-actual torus via strong-exchange word shortening (`Chevalley/Weyl/Word.lean`) after
-decomposing any element of `weylSubgroup` as a positive Weyl word times a torus point
-(`Chevalley/Weyl/Borel.lean`). Neither Coxeter braid presentations nor point-generation or
-infinitude assumptions are needed; in particular, the result holds for all Dynkin types including
-`G₂`, adjoint data, and finite fields.
+The argument reduces to a residue field to construct the homomorphism on
+{forward_lean (ns := TauCeti.DynkinType.ChevalleyDatum)}`weylSubgroup`, proves surjectivity on words
+in the pinned simple Weyl representatives, and identifies the kernel with the actual torus via
+strong-exchange word shortening ({module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Word`) after
+decomposing any element of {forward_lean (ns := TauCeti.DynkinType.ChevalleyDatum)}`weylSubgroup` as
+a positive Weyl word times a torus point
+({module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Borel`). Neither Coxeter braid presentations
+nor point-generation or infinitude assumptions are needed; in particular, the result holds for all
+Dynkin types including $`G_2`, adjoint data, and finite fields.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19 and 22, and Chapter 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19 and 22, and Chapter 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
 -/
 
 public section
@@ -112,8 +119,8 @@ private theorem ker_residueHom [Nontrivial A] : (D.residueHom A).ker = H := by
     have hg : g = ⟨D.torusPoints A s, D.torusPoints_mem_weylSubgroup A s⟩ := Subtype.ext hs.symm
     rw [hg, D.residueHom_torusPoints]
 
-/-- Over any nontrivial commutative ring, the quotient of `D.weylSubgroup A` by the actual
-torus `T_D(A)` is canonically isomorphic to the Weyl group of the pinned root datum. -/
+/-- Over any nontrivial commutative ring, the quotient of {lean}`D.weylSubgroup A` by the actual
+torus $`T_D(A)` is canonically isomorphic to the Weyl group of the pinned root datum. -/
 def weylSubgroupQuotientMulEquiv [Nontrivial A] :
     Q ≃* (t.simplyConnectedRootDatum ht).weylGroup :=
   QuotientGroup.liftEquiv H (D.residueHom_surjective A) (D.ker_residueHom A).symm
@@ -130,8 +137,8 @@ theorem weylSubgroupQuotientMulEquiv_mk_simpleWeylLift [Nontrivial A] (i : Fin t
       RootPairing.weylGroup.ofIdx (t.simplyConnectedRootDatum ht) (t.simpleIndex ht i) := by
   rw [D.weylSubgroupQuotientMulEquiv_mk_apply A, D.residueHom_simpleWeylLift A i]
 
-/-- The Weyl quotient equivalence sends the class of Steinberg's Weyl element `n_γ(s)`
-to the reflection `s_γ`. -/
+/-- The Weyl quotient equivalence sends the class of Steinberg's Weyl element $`n_{\gamma}(s)`
+to the reflection $`s_{\gamma}`. -/
 @[simp↓]
 theorem weylSubgroupQuotientMulEquiv_mk_weylElement [Nontrivial A]
     (γ : Fin t.numRoots) (s : Aˣ) :
@@ -152,8 +159,8 @@ theorem weylSubgroupQuotientMulEquiv_mk_list_prod_simpleWeylLift_mul_torusPoints
     D.map_list_prod_simpleWeylLift A (D.residueHom A) (D.residueHom_simpleWeylLift A) l,
     D.residueHom_torusPoints A s, mul_one]
 
-/-- The inverse Weyl quotient equivalence sends a root reflection `s_γ` to the class of
-Steinberg's Weyl element `n_γ(1)`. -/
+/-- The inverse Weyl quotient equivalence sends a root reflection $`s_{\gamma}` to the class of
+Steinberg's Weyl element $`n_{\gamma}(1)`. -/
 @[simp↓]
 theorem weylSubgroupQuotientMulEquiv_symm_ofIdx [Nontrivial A] (γ : Fin t.numRoots) :
     (D.weylSubgroupQuotientMulEquiv A).symm
@@ -161,7 +168,7 @@ theorem weylSubgroupQuotientMulEquiv_symm_ofIdx [Nontrivial A] (γ : Fin t.numRo
       QuotientGroup.mk ⟨D.weylElement γ A 1, D.weylElement_mem_weylSubgroup γ A 1⟩ := by
   rw [MulEquiv.symm_apply_eq, D.weylSubgroupQuotientMulEquiv_mk_weylElement]
 
-/-- The Weyl quotient equivalence is a left inverse of the Coxeter lift `weylQuotientLift`. -/
+/-- The Weyl quotient equivalence is a left inverse of the Coxeter lift {name}`weylQuotientLift`. -/
 @[simp]
 theorem weylSubgroupQuotientMulEquiv_weylQuotientLift [Nontrivial A]
     (w : (t.simplyConnectedRootDatum ht).weylGroup) :
@@ -172,18 +179,19 @@ theorem weylSubgroupQuotientMulEquiv_weylQuotientLift [Nontrivial A]
     D.map_list_prod_simpleWeylLift A (D.residueHom A) (D.residueHom_simpleWeylLift A) l]
 
 /-- Over a nontrivial commutative ring, the inverse of the Weyl quotient equivalence is the
-Coxeter lift `weylQuotientLift`. -/
+Coxeter lift {name}`weylQuotientLift`. -/
 theorem weylSubgroupQuotientMulEquiv_symm_apply [Nontrivial A]
     (w : (t.simplyConnectedRootDatum ht).weylGroup) :
     (D.weylSubgroupQuotientMulEquiv A).symm w = D.weylQuotientLift A w := by
   rw [MulEquiv.symm_apply_eq, D.weylSubgroupQuotientMulEquiv_weylQuotientLift]
 
-/-- Over any nontrivial commutative ring `A`, the Coxeter lift `weylQuotientLift` is injective. -/
+/-- Over any nontrivial commutative ring {name}`A`, the Coxeter lift {name}`weylQuotientLift` is
+injective. -/
 theorem weylQuotientLift_injective [Nontrivial A] : Function.Injective (D.weylQuotientLift A) :=
   Function.LeftInverse.injective (D.weylSubgroupQuotientMulEquiv_weylQuotientLift A)
 
 /-- Scalar extension along a ring homomorphism between nontrivial commutative rings commutes with
-`weylSubgroupQuotientMulEquiv`. -/
+{name}`weylSubgroupQuotientMulEquiv`. -/
 @[simp]
 theorem weylSubgroupQuotientMulEquiv_mk_weylSubgroupMap [Nontrivial A] {B : Type*} [CommRing B]
     [Nontrivial B] (f : A →+* B) (g : N) :
@@ -224,18 +232,20 @@ private theorem residueHom_eq_weylProjection : D.residueHom K = D.weylProjection
     rw [hsub]
     exact (D.residueHom_simpleWeylLift K i).trans (D.weylProjection_simpleWeylLift K i).symm
 
-/-- Over every field, the kernel of `D.weylProjection K` is precisely the actual torus inside
-`D.weylSubgroup K`. -/
+/-- Over every field, the kernel of {lean}`D.weylProjection K` is precisely the actual torus inside
+{lean}`D.weylSubgroup K`. -/
 @[simp]
 theorem ker_weylProjection : (D.weylProjection K).ker = Hₖ := by
   rw [← D.residueHom_eq_weylProjection K, D.ker_residueHom K]
 
-/-- A point of `N` has trivial Weyl projection exactly when it is a torus point. -/
+/-- A point of $`N` has trivial Weyl projection exactly when it is a torus point. -/
 theorem weylProjection_eq_one_iff_mem_range_torusPoints (g : Nₖ) :
     D.weylProjection K g = 1 ↔ (g : D.points K) ∈ (D.torusPoints K).range := by
   rw [← MonoidHom.mem_ker, ker_weylProjection, Subgroup.mem_subgroupOf]
 
-/-- `weylSubgroupQuotientMulEquiv` evaluates on the class of `n` as `D.weylProjection K n`. -/
+/-- {name}`weylSubgroupQuotientMulEquiv` evaluates on the class of $`n` as
+{lean}`D.weylProjection K` applied to $`n`.
+-/
 @[simp]
 theorem weylSubgroupQuotientMulEquiv_mk (g : Nₖ) :
     D.weylSubgroupQuotientMulEquiv K (QuotientGroup.mk g) = D.weylProjection K g := by
@@ -248,8 +258,8 @@ theorem weylSubgroupQuotientMulEquiv_symm_weylProjection (g : Nₖ) :
       QuotientGroup.mk g := by
   rw [MulEquiv.symm_apply_eq, D.weylSubgroupQuotientMulEquiv_mk]
 
-/-- On a product of a Weyl word and an actual torus point, `D.weylProjection K` evaluates to the
-Weyl-group element spelled by the word. -/
+/-- On a product of a Weyl word and an actual torus point, {lean}`D.weylProjection K` evaluates to
+the Weyl-group element spelled by the word. -/
 theorem weylProjection_list_prod_mul_torusPoints (l : List (Fin t.rank))
     (s : Fin t.rank → Kˣ) :
     D.weylProjection K

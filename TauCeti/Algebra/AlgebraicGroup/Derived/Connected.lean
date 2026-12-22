@@ -14,6 +14,8 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Comap
 import TauCeti.AlgebraicGeometry.AugmentationPoint.ConnectedComponent
 import TauCeti.RingTheory.FiniteType.PointSeparation
 
+set_option doc.verso true
+
 /-!
 # Connectedness of the derived subgroup
 
@@ -28,9 +30,9 @@ identity component to be the whole subgroup.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d, for derived subgroups, and §2.a, for components.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d, for derived subgroups, and §2.a, for components.
 * The identity-component construction used here is
-  `TauCeti.HopfAlgebra.identityComponentHopfIdeal`.
+  {name}`TauCeti.HopfAlgebra.identityComponentHopfIdeal`.
 -/
 
 public section
@@ -47,7 +49,7 @@ universe u v
 variable {k : Type u} [Field k]
 variable (H : Type v) [CommRing H] [HopfAlgebra k H]
 
-/-- The coordinate map of the commutator morphism `G × G → D(G)`. -/
+/-- The coordinate map of the commutator morphism $`G \times G \to D(G)`. -/
 private noncomputable def commutatorToDerivedAlgHom :
     (H ⧸ (derivedDefiningIdeal (R := k) H).toIdeal) →ₐ[k] H ⊗[k] H :=
   Ideal.Quotient.liftₐ _ HopfAlgebra.commutatorAlgHom

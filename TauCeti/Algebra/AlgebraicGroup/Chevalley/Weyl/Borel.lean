@@ -11,30 +11,46 @@ import TauCeti.Algebra.AlgebraicGroup.Chevalley.BigCell.Positive
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.RankOne
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Word
 import TauCeti.GroupTheory.Subgroup.NormalizingClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Word factorization of the Weyl subgroup and its intersection with the Borel subgroup
 
-For a Chevalley datum `D` over any commutative ring `A`, the pinned simple Weyl representatives
-satisfy `nᵢ(1)² = αᵢ∨(-1) ∈ T_D(A)` and normalize the actual torus `T_D(A)`. Consequently every
-element of `D.weylSubgroup A` decomposes as a positive word in the pinned simple Weyl
-representatives followed by an actual torus point.
+For a Chevalley datum $`D` over any commutative ring $`A`, the pinned simple Weyl representatives
+satisfy $`n_i(1)^2 = \alpha_i\lor(-1) \in T_D(A)` and normalize the actual torus $`T_D(A)`.
+Consequently every element of
+{name (full := TauCeti.DynkinType.ChevalleyDatum.weylSubgroup)}`weylSubgroup` of $`D` over $`A`
+decomposes as a positive word in the pinned simple Weyl representatives followed by an actual
+torus point.
 
-Over every nontrivial commutative ring `A`, combining this word decomposition with the Weyl-word
-separation criterion `simplyConnectedWeylWordProd_eq_one_of_mem_borelSubgroup` shows that any Weyl
-word in `D.weylSubgroup A` lying in `D.borelSubgroup A` spells `1` in the Weyl group, hence lies in
-`T_D(A)` by `weylWord_mem_range_torusPoints_of_simplyConnectedWeylWordProd_eq_one`; so such a
-word lies in `D.borelSubgroup A` exactly when it spells `1`
-(`ChevalleyDatum.weylWord_mem_borelSubgroup_iff`). Together
-with `positivePoints_inf_range_torusPoints_eq_bot`, this yields the exact
-intersections `D.positivePoints A ⊓ D.weylSubgroup A = ⊥` and
-`D.borelSubgroup A ⊓ D.weylSubgroup A = (D.torusPoints A).range` over every commutative ring `A`.
+Over every nontrivial commutative ring $`A`, combining this word decomposition with the Weyl-word
+separation criterion
+{name (full := TauCeti.DynkinType.ChevalleyDatum.simplyConnectedWeylWordProd_eq_one_of_mem_borelSubgroup)}`simplyConnectedWeylWordProd_eq_one_of_mem_borelSubgroup`
+shows that any Weyl word in
+{name (full := TauCeti.DynkinType.ChevalleyDatum.weylSubgroup)}`weylSubgroup` of $`D` over $`A`
+lying in
+{name (full := TauCeti.DynkinType.ChevalleyDatum.borelSubgroup)}`borelSubgroup` of $`D` over $`A`
+spells $`1` in the Weyl group, hence lies in $`T_D(A)` by
+{name (full := TauCeti.DynkinType.ChevalleyDatum.weylWord_mem_range_torusPoints_of_simplyConnectedWeylWordProd_eq_one)}`weylWord_mem_range_torusPoints_of_simplyConnectedWeylWordProd_eq_one`;
+so such a word lies in
+{name (full := TauCeti.DynkinType.ChevalleyDatum.borelSubgroup)}`borelSubgroup` exactly when it
+spells $`1`
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.weylWord_mem_borelSubgroup_iff)}`ChevalleyDatum.weylWord_mem_borelSubgroup_iff`).
+Together with
+{name (full := TauCeti.DynkinType.ChevalleyDatum.positivePoints_inf_range_torusPoints_eq_bot)}`positivePoints_inf_range_torusPoints_eq_bot`,
+this yields the exact intersections
+{lean}`∀ {t ht} (D : TauCeti.DynkinType.ChevalleyDatum t ht) (A : Type*) [CommRing A], D.positivePoints A ⊓ D.weylSubgroup A = ⊥`
+and
+{lean}`∀ {t ht} (D : TauCeti.DynkinType.ChevalleyDatum t ht) (A : Type*) [CommRing A], D.borelSubgroup A ⊓ D.weylSubgroup A = (D.torusPoints A).range`
+over every commutative ring $`A`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 22 and 27, and Chapter 5,
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 22 and 27, and Chapter 5,
   Theorem 7.
-* R. W. Carter, *Simple Groups of Lie Type*, §§7.2 and 8.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §§7.2 and 8.2.
 -/
 
 public section
@@ -52,7 +68,7 @@ section CommRing
 
 variable (A : Type v) [CommRing A]
 
-/-- Every element of `D.weylSubgroup A` is a positive word in the pinned simple Weyl
+/-- Every element of {lean}`D.weylSubgroup A` is a positive word in the pinned simple Weyl
 representatives followed by a point of the actual torus, over every commutative ring. -/
 theorem mem_weylSubgroup_iff_exists_list_prod_mul_torusPoints {g : D.points A} :
     g ∈ D.weylSubgroup A ↔
@@ -66,9 +82,9 @@ theorem mem_weylSubgroup_iff_exists_list_prod_mul_torusPoints {g : D.points A} :
         exact ⟨_, rfl⟩]
   simp only [MonoidHom.mem_range, exists_exists_eq_and]
 
-/-- **A Weyl word lies in the positive Borel subgroup if and only if it spells `1`.** Over any
-nontrivial commutative ring `A`, a product of pinned simple Weyl representatives belongs to
-`D.borelSubgroup A` precisely when its image in the Weyl group is the identity. -/
+/-- *A Weyl word lies in the positive Borel subgroup if and only if it spells $`1`.* Over any
+nontrivial commutative ring {name}`A`, a product of pinned simple Weyl representatives belongs to
+{lean}`D.borelSubgroup A` precisely when its image in the Weyl group is the identity. -/
 theorem weylWord_mem_borelSubgroup_iff [Nontrivial A] (l : List (Fin t.rank)) :
     (l.map fun i => D.weylElement (t.simpleIndex ht i) A 1).prod ∈ D.borelSubgroup A ↔
       t.simplyConnectedWeylWordProd ht l = 1 :=
@@ -121,8 +137,8 @@ theorem borelSubgroup_inf_weylSubgroup_eq_range_torusPoints :
     exact ⟨s, rfl⟩
   · exact le_inf (D.range_torusPoints_le_borelSubgroup A) (D.range_torusPoints_le_weylSubgroup A)
 
-/-- Read inside `D.weylSubgroup A`, the Borel subgroup cuts out the actual weight-lattice torus,
-over every commutative ring. -/
+/-- Read inside {lean}`D.weylSubgroup A`, the Borel subgroup cuts out the actual weight-lattice
+torus, over every commutative ring. -/
 @[simp]
 theorem borelSubgroup_subgroupOf_weylSubgroup :
     (D.borelSubgroup A).subgroupOf (D.weylSubgroup A) =
@@ -130,15 +146,15 @@ theorem borelSubgroup_subgroupOf_weylSubgroup :
   rw [Subgroup.subgroupOf_inj, D.borelSubgroup_inf_weylSubgroup_eq_range_torusPoints,
     inf_eq_left.mpr (D.range_torusPoints_le_weylSubgroup A)]
 
-/-- `B ∩ N` is normal in `N`: it is the actual torus, which `N` normalizes. This is the normality
-axiom of a Tits system with these subgroups. -/
+/-- $`B \cap N` is normal in $`N`: it is the actual torus, which $`N` normalizes. This is the
+normality axiom of a Tits system with these subgroups. -/
 instance normal_borelSubgroup_subgroupOf_weylSubgroup :
     ((D.borelSubgroup A).subgroupOf (D.weylSubgroup A)).Normal := by
   rw [D.borelSubgroup_subgroupOf_weylSubgroup A]
   infer_instance
 
-/-- Over every commutative ring, an element of `D.weylSubgroup A` belongs to `D.borelSubgroup A`
-if and only if it lies in the image of the actual torus. -/
+/-- Over every commutative ring, an element of {lean}`D.weylSubgroup A` belongs to
+{lean}`D.borelSubgroup A` if and only if it lies in the image of the actual torus. -/
 theorem mem_borelSubgroup_iff_mem_range_torusPoints_of_mem_weylSubgroup
     {n : D.points A} (hn : n ∈ D.weylSubgroup A) :
     n ∈ D.borelSubgroup A ↔ n ∈ (D.torusPoints A).range := by

@@ -8,24 +8,30 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Scheme
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Primitive
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed simple-root subgroups of a Chevalley group scheme
 
-For **any** Chevalley datum `D`, the numbered positive and negative simple-root morphisms into
-`D.groupScheme` over `ℤ` are closed immersions. This is an integral scheme-theoretic statement,
-not merely injectivity on points over fields; it remains valid after arbitrary base change,
-including to nonreduced rings and rings of small characteristic, and across all isogeny types.
+For *any* Chevalley datum $`D`, the numbered positive and negative simple-root morphisms into
+{name}`TauCeti.DynkinType.ChevalleyDatum.groupScheme` of $`D` over $`\mathbb{Z}` are closed
+immersions. This is an integral scheme-theoretic statement, not merely injectivity on points over
+fields; it remains valid after arbitrary base change, including to nonreduced rings and rings of
+small characteristic, and across all isogeny types.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.isClosedImmersion_kostantRootSubgroupToToral`: every numbered
-  positive or negative simple-root morphism into `D.groupScheme` is a closed immersion over `ℤ`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.isClosedImmersion_kostantRootSubgroupToToral`: every
+  numbered positive or negative simple-root morphism into
+  {name}`TauCeti.DynkinType.ChevalleyDatum.groupScheme` of $`D` is a closed immersion over
+  $`\mathbb{Z}`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2–3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2–3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -40,7 +46,7 @@ noncomputable section
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 
 /-- Every numbered positive or negative simple-root morphism into the group scheme of a Chevalley
-datum is a closed immersion over `ℤ`. -/
+datum is a closed immersion over $`\mathbb{Z}`. -/
 instance isClosedImmersion_kostantRootSubgroupToToral (i : Fin t.rank ⊕ Fin t.rank) :
     IsClosedImmersion
       (kostantRootSubgroupToToral (t.lieBasis ht).rootGenerator (t.lieBasis ht).h

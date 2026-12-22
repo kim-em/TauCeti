@@ -7,48 +7,53 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Generation
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character maps read off the simple root subgroups
 
-Let `F` be a homomorphism between the points of two Chevalley data of the same type over a
-commutative ring `A`. Suppose that on the numbered positive and negative simple root subgroups
+Let $`F` be a homomorphism between the points of two Chevalley data of the same type over a
+commutative ring $`A`. Suppose that on the numbered positive and negative simple root subgroups
 
-```text
+```
 F (x_{αᵢ}(u)) = x_{α_{σ i}}(cᵢ u ^ eᵢ),    F (x_{-αᵢ}(u)) = x_{-α_{σ i}}(cᵢ⁻¹ u ^ eᵢ)
 ```
 
-for a node map `σ`, units `cᵢ` and exponents `eᵢ` with `(-1) ^ eᵢ = -1` in `A`. Then `F` carries
-Steinberg's element `nᵢ(s) = x_{αᵢ}(s) x_{-αᵢ}(-s⁻¹) x_{αᵢ}(s)` to `n_{σ i}(cᵢ sᵉⁱ)`, hence the
-simple coroot value `hᵢ(s) = nᵢ(s) nᵢ(1)⁻¹` to `h_{σ i}(sᵉⁱ)`. Since the full-weight torus
-parameter `s` is the product of the `hᵢ(sᵢ)`, its image is the full-weight parameter whose
-coordinate at `j` is `∏_{σ i = j} sᵢ ^ eᵢ`. Equivalently, `F` pulls characters back by any
-endomorphism `φ` of the weight lattice `Fin t.rank → ℤ` with `(φ χ) i = eᵢ χ (σ i)`.
+for a node map $`\sigma`, units $`c_i` and exponents $`e_i` with $`(-1)^e_i = -1` in $`A`. Then $`F`
+carries Steinberg's element $`n_i(s) = x_{\alpha_i}(s) x_{-\alpha_i}(-s^{-1}) x_{\alpha_i}(s)` to
+$`n_{\sigma i}(c_i s^{ei})`, hence the simple coroot value $`h_i(s) = n_i(s) n_i(1)^{-1}` to
+$`h_{\sigma i}(s^{ei})`. Since the full-weight torus parameter $`s` is the product of the
+$`h_i(s_i)`, its image is the full-weight parameter whose coordinate at $`j` is
+$`\prod_{\sigma(i) = j} s_i^{e_i}`. Equivalently, $`F` pulls characters back by any endomorphism
+$`\varphi` of the weight lattice $`\operatorname{Fin}(\operatorname{rank}(t)) \to \mathbb{Z}` with
+$`(\varphi(\chi))_i = e_i \chi(\sigma(i))`.
 
 These are the computations by which the character map of a graph automorphism, a Frobenius map
 or an exceptional isogeny is read from its values on the simple root subgroups. The condition on
-`(-1) ^ eᵢ` holds for `eᵢ = 1` and for every power of the exponential characteristic of `A`. No
+$`(-1)^e_i` holds for $`e_i = 1` and for every power of the exponential characteristic of $`A`. No
 generation of the points by root subgroups is used: the statements concern the image of the
 full-weight parametrization only, which is the whole actual torus for the full-weight datum.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.map_weylElement_eq_weylElement_mul_pow`: Steinberg's elements
-  at the simple roots are carried to Steinberg's elements.
-* `TauCeti.DynkinType.ChevalleyDatum.map_simpleCorootPoints_eq_simpleCorootPoints_pow`: the simple
-  coroots are carried to simple coroots, with the parameter raised to the exponent.
-* `ChevalleyDatum.map_torusPoints_fullWeightTorusRestriction_torusPointMap_of_rootSubgroupPoints`:
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.map_weylElement_eq_weylElement_mul_pow`: Steinberg's
+  elements at the simple roots are carried to Steinberg's elements.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.map_simpleCorootPoints_eq_simpleCorootPoints_pow`: the
+  simple coroots are carried to simple coroots, with the parameter raised to the exponent.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.map_torusPoints_fullWeightTorusRestriction_torusPointMap_of_rootSubgroupPoints)}`ChevalleyDatum.map_torusPoints_fullWeightTorusRestriction_torusPointMap_of_rootSubgroupPoints`:
   the resulting equation on the full-weight torus parameters.
-* `TauCeti.DynkinType.ChevalleyDatum.isCharacterMap_of_rootSubgroupPoints`: the character map of
-  an endomorphism, on the full-weight parametrization of the torus.
-* `TauCeti.DynkinType.isCharacterMap_scChevalleyDatum_of_rootSubgroupPoints`: the character map on
-  the whole torus of the full-weight datum.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.isCharacterMap_of_rootSubgroupPoints`: the character
+  map of an endomorphism, on the full-weight parametrization of the torus.
+* {forward}`TauCeti.DynkinType.isCharacterMap_scChevalleyDatum_of_rootSubgroupPoints`: the character
+  map on the whole torus of the full-weight datum.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19, and Chapter 10,
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19, and Chapter 10,
   Theorems 28 and 29.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 -/
 
 public section
@@ -61,9 +66,9 @@ noncomputable section
 
 variable {t : DynkinType} {ht : t.Valid} (D E : ChevalleyDatum t ht) {A : Type v} [CommRing A]
 
-/-- **Steinberg's element at a simple root is carried to Steinberg's element.** If a homomorphism
-sends `x_{αᵢ}(u)` to `x_{αⱼ}(c u ^ e)` and `x_{-αᵢ}(u)` to `x_{-αⱼ}(c⁻¹ u ^ e)`, with
-`(-1) ^ e = -1`, then it sends `nᵢ(s)` to `nⱼ(c sᵉ)`. -/
+/-- *Steinberg's element at a simple root is carried to Steinberg's element.* If a homomorphism
+sends $`x_{\alpha_i}(u)` to $`x_{\alpha_j}(c u^e)` and $`x_{-\alpha_i}(u)` to
+$`x_{-\alpha_j}(c^{-1} u^e)`, with $`(-1)^e = -1`, then it sends $`n_i(s)` to $`n_j(c s^e)`. -/
 theorem map_weylElement_eq_weylElement_mul_pow (f : D.points A →* E.points A) {i j : Fin t.rank}
     (c : Aˣ) {e : ℕ} (he : (-1 : A) ^ e = -1)
     (hpos : ∀ u : A, f (D.rootSubgroupPoints (t.simpleIndex ht i) A (Multiplicative.ofAdd u)) =
@@ -82,9 +87,9 @@ theorem map_weylElement_eq_weylElement_mul_pow (f : D.points A →* E.points A) 
   rw [weylElement_def, weylElement_def, map_mul, map_mul, hpos, hneg, hmid, Units.val_mul,
     Units.val_pow_eq_pow_val]
 
-/-- **The simple coroots are carried to simple coroots.** Under the hypotheses of
-`TauCeti.DynkinType.ChevalleyDatum.map_weylElement_eq_weylElement_mul_pow`, the homomorphism sends
-`hᵢ(s)` to `hⱼ(sᵉ)`; the unit `c` cancels. -/
+/-- *The simple coroots are carried to simple coroots.* Under the hypotheses of
+{name}`TauCeti.DynkinType.ChevalleyDatum.map_weylElement_eq_weylElement_mul_pow`, the homomorphism
+sends $`h_i(s)` to $`h_j(s^e)`; the unit {lean}`c` cancels. -/
 theorem map_simpleCorootPoints_eq_simpleCorootPoints_pow (f : D.points A →* E.points A)
     {i j : Fin t.rank} (c : Aˣ) {e : ℕ} (he : (-1 : A) ^ e = -1)
     (hpos : ∀ u : A, f (D.rootSubgroupPoints (t.simpleIndex ht i) A (Multiplicative.ofAdd u)) =
@@ -108,10 +113,11 @@ theorem map_simpleCorootPoints_eq_simpleCorootPoints_pow (f : D.points A →* E.
 
 variable {D E}
 
-/-- **The full-weight torus equation of a homomorphism given on the simple root subgroups.** If a
-homomorphism sends `x_{±αᵢ}(u)` to `x_{±α_{σ i}}(cᵢ^{±1} u ^ eᵢ)`, with `(-1) ^ eᵢ = -1`, then on
-full-weight torus parameters it acts through any `φ` with `(φ χ) i = eᵢ χ (σ i)`; that is, the
-coordinate of the image at `j` is `∏_{σ i = j} sᵢ ^ eᵢ`. -/
+/-- *The full-weight torus equation of a homomorphism given on the simple root subgroups.* If a
+homomorphism sends $`x_{\pm\alpha_i}(u)` to $`x_{\pm\alpha_{\sigma(i)}}(c_i^{\pm 1} u^{e_i})`, with
+$`(-1)^e_i = -1`, then on full-weight torus parameters it acts through any {lean}`φ` with
+$`(\varphi(\chi))_i = e_i \chi(\sigma(i))`; that is, the coordinate of the image at $`j` is
+$`\prod_{\sigma(i) = j} s_i^{e_i}`. -/
 theorem map_torusPoints_fullWeightTorusRestriction_torusPointMap_of_rootSubgroupPoints
     (f : D.points A →* E.points A)
     (σ : Fin t.rank → Fin t.rank) (c : Fin t.rank → Aˣ) (e : Fin t.rank → ℕ)
@@ -145,10 +151,10 @@ theorem map_torusPoints_fullWeightTorusRestriction_torusPointMap_of_rootSubgroup
     D.map_simpleCorootPoints_eq_simpleCorootPoints_pow E f (c i) (he i) (hpos i) (hneg i),
     simpleCorootPoints_eq_torusPoints, simpleCorootParameter_eq_fullWeightTorusRestriction]
 
-/-- **The character map of an endomorphism given on the simple root subgroups.** If an
-endomorphism of the points sends `x_{±αᵢ}(u)` to `x_{±α_{σ i}}(cᵢ^{±1} u ^ eᵢ)`, with
-`(-1) ^ eᵢ = -1`, then on the full-weight parametrization of the torus it pulls characters back by
-any `φ` with `(φ χ) i = eᵢ χ (σ i)`. -/
+/-- *The character map of an endomorphism given on the simple root subgroups.* If an endomorphism of
+the points sends $`x_{\pm\alpha_i}(u)` to $`x_{\pm\alpha_{\sigma(i)}}(c_i^{\pm 1} u^{e_i})`, with
+$`(-1)^e_i = -1`, then on the full-weight parametrization of the torus it pulls characters back by
+any {lean}`φ` with $`(\varphi(\chi))_i = e_i \chi(\sigma(i))`. -/
 theorem isCharacterMap_of_rootSubgroupPoints (F : D.points A →* D.points A)
     (σ : Fin t.rank → Fin t.rank) (c : Fin t.rank → Aˣ) (e : Fin t.rank → ℕ)
     (he : ∀ i, (-1 : A) ^ e i = -1)
@@ -177,10 +183,10 @@ universe v
 
 variable {t : DynkinType} {ht : t.Valid} {A : Type v} [CommRing A]
 
-/-- **The character map on `G_sc(t)` of an endomorphism given on the simple root subgroups.** If
-an endomorphism of the points of `G_sc(t)` sends `x_{±αᵢ}(u)` to `x_{±α_{σ i}}(cᵢ^{±1} u ^ eᵢ)`,
-with `(-1) ^ eᵢ = -1`, then it pulls characters of the whole torus back by any `φ` with
-`(φ χ) i = eᵢ χ (σ i)`. -/
+/-- *The character map on $`G_{sc}(t)` of an endomorphism given on the simple root subgroups.* If an
+endomorphism of the points of $`G_{sc}(t)` sends $`x_{\pm\alpha_i}(u)` to
+$`x_{\pm\alpha_{\sigma(i)}}(c_i^{\pm 1} u^{e_i})`, with $`(-1)^e_i = -1`, then it pulls characters
+of the whole torus back by any {lean}`φ` with $`(\varphi(\chi))_i = e_i \chi(\sigma(i))`. -/
 theorem isCharacterMap_scChevalleyDatum_of_rootSubgroupPoints
     (F : (t.scChevalleyDatum ht).points A →* (t.scChevalleyDatum ht).points A)
     (σ : Fin t.rank → Fin t.rank) (c : Fin t.rank → Aˣ) (e : Fin t.rank → ℕ)

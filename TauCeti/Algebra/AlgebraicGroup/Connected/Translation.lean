@@ -9,29 +9,32 @@ public import TauCeti.Algebra.AlgebraicGroup.Connected.IdentityComponent
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Translation
 public import TauCeti.Topology.ConnectedComponents
 import TauCeti.AlgebraicGeometry.AugmentationPoint.ConnectedComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations of the identity component
 
-Right translation by a `k`-point induces a homeomorphism of the prime spectrum. This file
+Right translation by a $`k`-point induces a homeomorphism of the prime spectrum. This file
 proves that a point in the connected component of the counit translates that component onto itself
 and preserves its defining idempotent and ideal.
 
 ## Main declarations
 
-* `rightTranslationHomeomorph_image_connectedComponent_augmentationPoint_eq_self`: a point in the
-  identity component translates that component to itself.
-* `rightTranslationHomeomorph_kernelPoint`: right translation sends the kernel point of `g` to
-  the kernel point of the convolution product.
-* `map_connectedComponentIdempotent_augmentationPoint_eq_one_of_mem`: a point in the identity
-  component evaluates its component idempotent to one.
-* `map_rightTranslationAlgAut_connectedComponentIdeal_eq_self`: translation by an
-  identity-component point fixes its defining ideal.
+* {forward (full := TauCeti.HopfAlgebra.rightTranslationHomeomorph_image_connectedComponent_augmentationPoint_eq_self)}`rightTranslationHomeomorph_image_connectedComponent_augmentationPoint_eq_self`:
+  a point in the identity component translates that component to itself.
+* {forward (full := TauCeti.HopfAlgebra.rightTranslationHomeomorph_kernelPoint)}`rightTranslationHomeomorph_kernelPoint`:
+  right translation sends the kernel point of $`g` to the kernel point of the convolution product.
+* {forward (full := TauCeti.HopfAlgebra.map_connectedComponentIdempotent_augmentationPoint_eq_one_of_mem)}`map_connectedComponentIdempotent_augmentationPoint_eq_one_of_mem`:
+  a point in the identity component evaluates its component idempotent to one.
+* {forward (full := TauCeti.HopfAlgebra.map_rightTranslationAlgAut_connectedComponentIdeal_eq_self)}`map_rightTranslationAlgAut_connectedComponentIdeal_eq_self`:
+  translation by an identity-component point fixes its defining ideal.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 6.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 6.7.
 -/
 
 public section
@@ -46,8 +49,8 @@ universe u v
 variable {k : Type u} [CommRing k] [IsDomain k]
 variable {H : Type v} [CommRing H] [_root_.HopfAlgebra k H]
 
-/-- Right translation sends the kernel point of `g` to the kernel point of the convolution
-product `g * h`. -/
+/-- Right translation sends the kernel point of {lean}`g` to the kernel point of the convolution
+product $`g \cdot h`. -/
 theorem rightTranslationHomeomorph_kernelPoint
     (g h : WithConv (H →ₐ[k] k)) :
     rightTranslationHomeomorph h (AlgHom.kernelPoint g.ofConv) =
@@ -108,7 +111,7 @@ theorem connectedComponentIdempotent_kernelPoint_eq_augmentationPoint
   rw [PrimeSpectrum.basicOpen_connectedComponentIdempotent]
   exact (connectedComponent_eq hg).symm
 
-/-- A `k`-point in the identity component evaluates the idempotent selecting that component
+/-- A {lean}`k`-point in the identity component evaluates the idempotent selecting that component
 to one. -/
 theorem map_connectedComponentIdempotent_augmentationPoint_eq_one_of_mem
     (g : WithConv (H →ₐ[k] k))

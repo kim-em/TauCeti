@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Connected.GroupScheme
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity component is characteristic
@@ -21,9 +24,11 @@ of conjugate closed subgroups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37.
-* The isomorphism form `HopfAlgebra.apply_mem_identityComponentHopfIdeal_iff` is adapted
-  from the closed Tau Ceti pull request https://github.com/TauCetiProject/TauCeti/pull/24762.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37.
+* The isomorphism form
+  {forward (full := TauCeti.HopfAlgebra.apply_mem_identityComponentHopfIdeal_iff)}`HopfAlgebra.apply_mem_identityComponentHopfIdeal_iff`
+  is adapted from the closed Tau Ceti pull request
+  https://github.com/TauCetiProject/TauCeti/pull/24762.
 -/
 
 public section

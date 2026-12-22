@@ -9,22 +9,24 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Product.Parameters
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.OrderedProduct
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.WeightDegree
 
+set_option doc.verso true
+
 /-!
 # Closed immersions from ordered root products
 
 For any Chevalley datum and any duplicate-free list of roots positive for a common rational
-degree, ordered multiplication of the root morphisms is a closed immersion over `ℤ`.
+degree, ordered multiplication of the root morphisms is a closed immersion over $`\mathbb{Z}`.
 The order is arbitrary. In particular this applies to lists of positive roots and lists
 of negative roots.
 
 The polynomial parameter presentation identifies the pullbacks of ambient matrix entries
 with the entries of the universal ordered product. Integral coordinate recovery shows that
-these entries generate the parameter ring, so the pullback from `GL` is surjective.
+these entries generate the parameter ring, so the pullback from $`\operatorname{GL}` is surjective.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 17.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 17.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -55,7 +57,7 @@ theorem universalRootProduct_def (l : List (Fin t.numRoots)) :
   (rfl)
 
 /-- The entries of the universal ordered root product generate the entire polynomial
-parameter ring over `ℤ`. There is one variable for each root occurring in the list. -/
+parameter ring over $`\mathbb{Z}`. There is one variable for each root occurring in the list. -/
 theorem adjoin_universalRootProduct_eq_top
     {l : List (Fin t.numRoots)} (hl : l.Nodup)
     (degree : (Fin t.rank → ℤ) →+ ℚ)
@@ -75,7 +77,7 @@ theorem adjoin_universalRootProduct_eq_top
   rw [← t.universalRootParameter_of_mem l hγ]
   exact hmem γ hγ
 
-/-- The pullback of functions on `GL` along the universal ordered root product. -/
+/-- The pullback of functions on $`\operatorname{GL}` along the universal ordered root product. -/
 def rootProductCoordinateMap (l : List (Fin t.numRoots)) :
     GeneralLinear.coordinateHopfAlgebra ℤ D.dim →ₐ[ℤ] MvPolynomial {γ // γ ∈ l} ℤ :=
   ((GeneralLinear.groupSchemePointMulEquiv D.dim _).symm
@@ -125,7 +127,7 @@ theorem rootProductCoordinateMap_surjective
     D.rootProductCoordinateMap_genericMatrix l r s⟩
 
 /-- The spectrum map of the matrix-coordinate pullback is the universal parameter point
-followed by ordered multiplication and the embedding into `GL`. -/
+followed by ordered multiplication and the embedding into $`\operatorname{GL}`. -/
 theorem spec_map_rootProductCoordinateMap (l : List (Fin t.numRoots)) :
     Spec.map (CommRingCat.ofHom (D.rootProductCoordinateMap l).toRingHom) ≫
       eqToHom (GeneralLinear.groupScheme_X_left ℤ D.dim).symm =
@@ -161,7 +163,7 @@ theorem isClosedImmersion_rootProduct_of_degree
   exact IsClosedImmersion.of_comp_isClosedImmersion
     (D.rootProduct l).left D.groupSchemeι.hom.hom.left
 
-/-- Ordered multiplication of distinct positive roots is a closed immersion over `ℤ`. -/
+/-- Ordered multiplication of distinct positive roots is a closed immersion over $`\mathbb{Z}`. -/
 theorem isClosedImmersion_rootProduct_of_posRoots
     {l : List (Fin t.numRoots)} (hl : l.Nodup)
     (hpos : ∀ γ ∈ l, γ ∈ posRoots (t.rationalRootSystem ht) (t.rationalBase ht)) :
@@ -169,7 +171,7 @@ theorem isClosedImmersion_rootProduct_of_posRoots
   D.isClosedImmersion_rootProduct_of_degree hl (t.weightDegree ht)
     fun γ hγ ↦ t.weightDegree_root_pos ht (hpos γ hγ)
 
-/-- Ordered multiplication of distinct negative roots is a closed immersion over `ℤ`. -/
+/-- Ordered multiplication of distinct negative roots is a closed immersion over $`\mathbb{Z}`. -/
 theorem isClosedImmersion_rootProduct_of_negRoots
     {l : List (Fin t.numRoots)} (hl : l.Nodup)
     (hneg : ∀ γ ∈ l, γ ∈ negRoots (t.rationalRootSystem ht) (t.rationalBase ht)) :

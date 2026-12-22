@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Elementary
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.CharacterMap
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus compatibility from simple-root compatibility
 
 A homomorphism between the point groups of two Chevalley data that matches their positive
 and negative simple root maps also matches their simple coroots: each coroot value is the
-root word `n_i(s) n_i(1)⁻¹`. Taking products gives compatibility with restriction from the
+root word $`n_i(s) n_i(1)^{-1}`. Taking products gives compatibility with restriction from the
 full weight lattice over every commutative ring.
 
 This determines the map on the actual torus whenever the source datum has full weight
@@ -29,23 +32,29 @@ only concerns the image of the full-weight parametrization: root compatibility a
 not determine the map on the entire actual torus.
 
 The coroot and full-weight statements are the case of identity node map, unit coefficients and
-exponent one of `ChevalleyDatum.map_simpleCorootPoints_eq_simpleCorootPoints_pow` and
-`ChevalleyDatum.map_torusPoints_fullWeightTorusRestriction_torusPointMap_of_rootSubgroupPoints`.
+exponent one of
+{name (full := TauCeti.DynkinType.ChevalleyDatum.map_simpleCorootPoints_eq_simpleCorootPoints_pow)}`ChevalleyDatum.map_simpleCorootPoints_eq_simpleCorootPoints_pow`
+and
+{name (full := TauCeti.DynkinType.ChevalleyDatum.map_torusPoints_fullWeightTorusRestriction_torusPointMap_of_rootSubgroupPoints)}`ChevalleyDatum.map_torusPoints_fullWeightTorusRestriction_torusPointMap_of_rootSubgroupPoints`.
 
-The same coroot and full-weight statements hold for a homomorphism defined only on the
-elementary subgroup of the source (`ChevalleyDatum.map_mk_simpleCorootPoints` and
-`ChevalleyDatum.map_mk_torusPoints_fullWeightTorusRestriction`). In particular such a map agrees
-with restriction of characters at every elementary torus point whose parameter extends to the full
-weight lattice (`ChevalleyDatum.map_mk_torusPoints_of_mem_range`); over a field every elementary
-torus point has this form, as a consequence of the uniqueness in the Bruhat decomposition
-(`TauCeti.DynkinType.ChevalleyDatum.torusPoints_mem_elementarySubgroup_iff`, in the module on
-Steinberg's presentation of the elementary subgroup).
+The same coroot and full-weight statements hold for a homomorphism defined only on the elementary
+subgroup of the source
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.map_mk_simpleCorootPoints)}`ChevalleyDatum.map_mk_simpleCorootPoints`
+and
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.map_mk_torusPoints_fullWeightTorusRestriction)}`ChevalleyDatum.map_mk_torusPoints_fullWeightTorusRestriction`).
+In particular such a map agrees with restriction of characters at every elementary torus point whose
+parameter extends to the full weight lattice
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.map_mk_torusPoints_of_mem_range)}`ChevalleyDatum.map_mk_torusPoints_of_mem_range`);
+over a field every elementary torus point has this form, as a consequence of the uniqueness in the
+Bruhat decomposition
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.Presentation.Elementary")}`TauCeti.DynkinType.ChevalleyDatum.torusPoints_mem_elementarySubgroup_iff`,
+in the module on Steinberg's presentation of the elementary subgroup).
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19 and 28(c), and
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19 and 28(c), and
   Corollary 5 to Theorem 4′.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -75,8 +84,8 @@ section Elementary
 
 variable {D E} (f : D.elementarySubgroup A →* E.points A)
 
-/-- A homomorphism on the elementary subgroup matching both signs of the `i`-th simple root
-sends the simple coroot value `h_i(s) = n_i(s) n_i(1)⁻¹` to the corresponding simple coroot
+/-- A homomorphism on the elementary subgroup matching both signs of the {lean}`i`-th simple root
+sends the simple coroot value $`h_i(s) = n_i(s) n_i(1)^{-1}` to the corresponding simple coroot
 value of the target. -/
 theorem map_mk_simpleCorootPoints (i : Fin t.rank)
     (hpos : ∀ u, f ⟨D.rootSubgroupPoints (t.simpleIndex ht i) A u,

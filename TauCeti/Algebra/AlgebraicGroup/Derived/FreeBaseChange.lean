@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Derived.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
 
+set_option doc.verso true
+
 /-!
 # The derived subgroup commutes with free base change
 
-If a commutative base algebra `K` is free over `k`, formation of the scheme-theoretic derived
-subgroup commutes with extension of scalars from `k` to `K`. In particular this applies to every
+If a commutative base algebra $`K` is free over $`k`, formation of the scheme-theoretic derived
+subgroup commutes with extension of scalars from $`k` to $`K`. In particular this applies to every
 field extension. No smoothness, connectedness, reducedness, or finite-type hypothesis is needed.
 
 The coefficient Hopf ideal descends the base-changed derived ideal. Its coefficients are killed
@@ -21,12 +23,12 @@ and take coefficients. The largest-Hopf-ideal characterization of the derived su
 provides the reverse of the usual base-change containment.
 
 The coefficient construction and its proof follow the existing common-kernel base-change
-argument in `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free`.
+argument in {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapters 10 and 16.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapters 10 and 16.
 -/
 
 public section
@@ -83,7 +85,7 @@ private theorem map_commutatorAlgHom_eq_zero_of_mem_derivedDefiningIdeal
   rw [← map_commutatorAlgHom_eq_commutator H] at hmem
   exact (mem_quotientPointsSubgroup_iff _ _ _ _).mp hmem z hz
 
-/-- **The derived subgroup commutes with free base change.** The equality of defining Hopf
+/-- *The derived subgroup commutes with free base change.* The equality of defining Hopf
 ideals identifies the scalar extension of the derived subgroup with the derived subgroup of the
 scalar extension. In particular, this holds for every field extension. -/
 @[simp]

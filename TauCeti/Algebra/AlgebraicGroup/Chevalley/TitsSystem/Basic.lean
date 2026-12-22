@@ -14,47 +14,64 @@ import TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Word
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.GroupTheory.DoubleCoset.Map
 import TauCeti.LinearAlgebra.RootSystem.SimpleReflections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tits system of a Chevalley datum
 
-Over any field `K`, a Chevalley datum `D` of valid Dynkin type `t` carries a canonical Tits system
-on its extended elementary subgroup `D.extendedElementarySubgroup K` with Borel subgroup
-`B(K) = D.borelSubgroup K` and Weyl subgroup `N(K) = D.weylSubgroup K`. Pulling back along the
-decomposition `D.extendedElementarySubgroup K = D.elementarySubgroup K · T_D(K)` also equips the
-elementary Chevalley group `D.elementarySubgroup K` with its canonical Tits system.
+Over any field $`K`, a Chevalley datum $`D` of valid Dynkin type $`t` carries a canonical Tits
+system on its extended elementary subgroup
+{name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup` of $`D` over $`K` with Borel
+subgroup $`B(K)` = {name}`TauCeti.DynkinType.ChevalleyDatum.borelSubgroup` of $`D` over $`K` and
+Weyl subgroup $`N(K)` = {name}`TauCeti.DynkinType.ChevalleyDatum.weylSubgroup` of $`D` over $`K`.
+Pulling back along the decomposition
+{name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup` of $`D` over $`K` =
+{name}`TauCeti.DynkinType.ChevalleyDatum.elementarySubgroup` of $`D` over $`K` times $`T_D(K)` also
+equips the elementary Chevalley group {name}`TauCeti.DynkinType.ChevalleyDatum.elementarySubgroup`
+of $`D` over $`K` with its canonical Tits system.
 
 The key geometric input is the ambient rank-one double-coset reduction in
-`Chevalley.Bruhat.Multiplication` (`ChevalleyDatum.doubleCoset_weylElement_mul_subset_union`),
-together with `B(K) ∩ N(K) = T_D(K)` from `Chevalley.Weyl.Borel`. Transporting the canonical
-Weyl quotient `D.weylSubgroupQuotientMulEquiv K` from `Chevalley.Weyl.Quotient` along
-`D.titsSubgroupNMulEquiv K` gives the isomorphism
-`D.titsWeylGroupMulEquiv K : (D.titsSystem K).WeylGroup ≃* W`.
+{module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Bruhat.Multiplication`
+({name (full := TauCeti.DynkinType.ChevalleyDatum.doubleCoset_weylElement_mul_subset_union)}`ChevalleyDatum.doubleCoset_weylElement_mul_subset_union`),
+together with $`B(K) \cap N(K) = T_D(K)` from
+{module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Borel`. Transporting the canonical Weyl
+quotient {name}`TauCeti.DynkinType.ChevalleyDatum.weylSubgroupQuotientMulEquiv` of $`D` over $`K`
+from {module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Quotient` along
+{forward}`TauCeti.DynkinType.ChevalleyDatum.titsSubgroupNMulEquiv` of $`D` over $`K` gives the
+isomorphism
+$`\operatorname{titsWeylGroupMulEquiv}(D, K) : \operatorname{WeylGroup}(\operatorname{titsSystem}(D, K)) \simeq_{*} W`.
 
 ## Main definitions and results
 
-* `ChevalleyDatum.titsSystem` and `ChevalleyDatum.mem_titsSystem_intersection_iff`: the Tits system
-  on `D.extendedElementarySubgroup K`, whose `B ∩ N` intersection consists of the points of the
-  actual torus `T_D(K)`.
-* `ChevalleyDatum.extendedElementaryMap_mem_subgroupB`,
-  `ChevalleyDatum.extendedElementaryMap_mem_subgroupN` and
-  `ChevalleyDatum.extendedElementaryMap_titsSimpleRep`: a homomorphism of fields maps `B`, `N`
-  and the pinned representatives of the simple reflections of `D.titsSystem K` to those of
-  `D.titsSystem L`.
-* `ChevalleyDatum.titsWeylGroupMulEquiv` and `ChevalleyDatum.titsSimpleReflection_injective`:
-  the isomorphism `(D.titsSystem K).WeylGroup ≃* W` and injectivity of the numbered simple
-  reflections.
-* `ChevalleyDatum.elementaryTitsSystem`,
-  `ChevalleyDatum.mem_elementaryTitsSystem_intersection_iff`, and
-  `ChevalleyDatum.elementaryTitsWeylGroupMulEquiv`: the induced Tits system on
-  `D.elementarySubgroup K`, its intersection with the actual torus, and identification of its Weyl
-  group with `W`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.titsSystem)}`ChevalleyDatum.titsSystem` and
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.mem_titsSystem_intersection_iff)}`ChevalleyDatum.mem_titsSystem_intersection_iff`:
+  the Tits system on {name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup` of $`D`
+  over $`K`, whose $`B \cap N` intersection consists of the points of the actual torus $`T_D(K)`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.extendedElementaryMap_mem_subgroupB)}`ChevalleyDatum.extendedElementaryMap_mem_subgroupB`,
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.extendedElementaryMap_mem_subgroupN)}`ChevalleyDatum.extendedElementaryMap_mem_subgroupN`
+  and
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.extendedElementaryMap_titsSimpleRep)}`ChevalleyDatum.extendedElementaryMap_titsSimpleRep`:
+  a homomorphism of fields maps $`B`, $`N` and the pinned representatives of the simple reflections
+  of $`\operatorname{titsSystem}(D, K)` to those of $`\operatorname{titsSystem}(D, L)`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.titsWeylGroupMulEquiv)}`ChevalleyDatum.titsWeylGroupMulEquiv`
+  and
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.titsSimpleReflection_injective)}`ChevalleyDatum.titsSimpleReflection_injective`:
+  the isomorphism $`\operatorname{WeylGroup}(\operatorname{titsSystem}(D, K)) \simeq_{*} W` and
+  injectivity of the numbered simple reflections.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.elementaryTitsSystem)}`ChevalleyDatum.elementaryTitsSystem`,
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.mem_elementaryTitsSystem_intersection_iff)}`ChevalleyDatum.mem_elementaryTitsSystem_intersection_iff`,
+  and
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.elementaryTitsWeylGroupMulEquiv)}`ChevalleyDatum.elementaryTitsWeylGroupMulEquiv`:
+  the induced Tits system on {name}`TauCeti.DynkinType.ChevalleyDatum.elementarySubgroup` of $`D`
+  over $`K`, its intersection with the actual torus, and identification of its Weyl group with $`W`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Theorem 4 and Corollary 2.
-* R. W. Carter, *Simple Groups of Lie Type*, §§8.2–8.4.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Chapter IV, §2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Theorem 4 and Corollary 2.
+* R. W. Carter, _Simple Groups of Lie Type_, §§8.2–8.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Chapter IV, §2.
 -/
 
 public section
@@ -69,7 +86,8 @@ universe v
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 variable (K : Type v) [Field K]
 
-/-! ### The Tits system on `D.extendedElementarySubgroup K` -/
+/-! ### The Tits system on {name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup` of
+$`D` over $`K` -/
 
 private theorem mem_doubleCoset_borelSubgroupOf_iff
     (a x : D.extendedElementarySubgroup K) :
@@ -117,8 +135,8 @@ private theorem coe_titsSimpleRepAux (i : Fin t.rank) :
     (D.weylSubgroup_le_extendedElementarySubgroup K), MulEquiv.apply_symm_apply,
     D.coe_simpleWeylLift]
 
-/-- Coercing a word in `titsSimpleRepAux` through the nested restricted Weyl subgroup to
-`D.points K` recovers the corresponding product of pinned simple Weyl representatives. -/
+/-- Coercing a word in {name}`titsSimpleRepAux` through the nested restricted Weyl subgroup to
+{lean}`D.points K` recovers the corresponding product of pinned simple Weyl representatives. -/
 private theorem coe_list_prod_map_titsSimpleRepAux (l : List (Fin t.rank)) :
     ((((l.map (D.titsSimpleRepAux K)).prod :
       (D.weylSubgroup K).subgroupOf (D.extendedElementarySubgroup K)) :
@@ -177,7 +195,7 @@ private theorem closure_titsSimpleAux_eq_top :
   exact hword l
 
 /-- The canonical Tits system on the extended elementary subgroup of a Chevalley datum over a
-field, with Borel subgroup `D.borelSubgroup K` and Weyl subgroup `D.weylSubgroup K`. -/
+field, with Borel subgroup {lean}`D.borelSubgroup K` and Weyl subgroup {lean}`D.weylSubgroup K`. -/
 noncomputable def titsSystem : TitsSystem (D.extendedElementarySubgroup K) where
   subgroupB := (D.borelSubgroup K).subgroupOf (D.extendedElementarySubgroup K)
   subgroupN := (D.weylSubgroup K).subgroupOf (D.extendedElementarySubgroup K)
@@ -235,84 +253,89 @@ noncomputable def titsSystem : TitsSystem (D.extendedElementarySubgroup K) where
       D.coe_titsSimpleRepAux K, hbE]
     exact hb
 
-/-- The Borel subgroup of `D.titsSystem K` is `D.borelSubgroup K` restricted to
-`D.extendedElementarySubgroup K`. -/
+/-- The Borel subgroup of {lean}`D.titsSystem K` is {lean}`D.borelSubgroup K` restricted to
+{lean}`D.extendedElementarySubgroup K`. -/
 @[simp]
 theorem titsSystem_subgroupB :
     (D.titsSystem K).subgroupB =
       (D.borelSubgroup K).subgroupOf (D.extendedElementarySubgroup K) :=
   (rfl)
 
-/-- The Weyl subgroup of `D.titsSystem K` is `D.weylSubgroup K` restricted to
-`D.extendedElementarySubgroup K`. -/
+/-- The Weyl subgroup of {lean}`D.titsSystem K` is {lean}`D.weylSubgroup K` restricted to
+{lean}`D.extendedElementarySubgroup K`. -/
 @[simp]
 theorem titsSystem_subgroupN :
     (D.titsSystem K).subgroupN =
       (D.weylSubgroup K).subgroupOf (D.extendedElementarySubgroup K) :=
   (rfl)
 
-/-- An element of `(D.titsSystem K).subgroupN` belongs to `(D.titsSystem K).intersection` if and
-only if its underlying point in `D.points K` lies in the actual torus `(D.torusPoints K).range`. -/
+/-- An element of {lean}`(D.titsSystem K).subgroupN` belongs to
+{lean}`(D.titsSystem K).intersection` if and only if its underlying point in {lean}`D.points K` lies
+in the actual torus {lean}`(D.torusPoints K).range`. -/
 theorem mem_titsSystem_intersection_iff (n : (D.titsSystem K).subgroupN) :
     n ∈ (D.titsSystem K).intersection ↔
       ((n : D.extendedElementarySubgroup K) : D.points K) ∈ (D.torusPoints K).range := by
   rw [TitsSystem.mem_intersection, titsSystem_subgroupB, Subgroup.mem_subgroupOf]
   exact D.mem_borelSubgroup_iff_mem_range_torusPoints_of_mem_weylSubgroup K n.property
 
-/-- The canonical isomorphism `(D.titsSystem K).subgroupN ≃* D.weylSubgroup K` induced by the
-inclusion `D.weylSubgroup K ≤ D.extendedElementarySubgroup K`. -/
+/-- The canonical isomorphism {lean}`(D.titsSystem K).subgroupN ≃* D.weylSubgroup K` induced by the
+inclusion {lean}`D.weylSubgroup K ≤ D.extendedElementarySubgroup K`. -/
 noncomputable def titsSubgroupNMulEquiv :
     (D.titsSystem K).subgroupN ≃* D.weylSubgroup K :=
   Subgroup.subgroupOfEquivOfLe (D.weylSubgroup_le_extendedElementarySubgroup K)
 
-/-- `titsSubgroupNMulEquiv` preserves the underlying point in `D.points K`. -/
+/-- {name}`titsSubgroupNMulEquiv` preserves the underlying point in {lean}`D.points K`. -/
 @[simp]
 theorem coe_titsSubgroupNMulEquiv (n : (D.titsSystem K).subgroupN) :
     ((D.titsSubgroupNMulEquiv K n : D.weylSubgroup K) : D.points K) =
       ((n : D.extendedElementarySubgroup K) : D.points K) :=
   Subgroup.subgroupOfEquivOfLe_apply_coe (D.weylSubgroup_le_extendedElementarySubgroup K) n
 
-/-- The inverse of `titsSubgroupNMulEquiv` preserves the underlying point in `D.points K`. -/
+/-- The inverse of {name}`titsSubgroupNMulEquiv` preserves the underlying point in
+{lean}`D.points K`. -/
 @[simp]
 theorem coe_titsSubgroupNMulEquiv_symm (m : D.weylSubgroup K) :
     ((((D.titsSubgroupNMulEquiv K).symm m : (D.titsSystem K).subgroupN) :
       D.extendedElementarySubgroup K) : D.points K) = (m : D.points K) := by
   rw [← D.coe_titsSubgroupNMulEquiv K, MulEquiv.apply_symm_apply]
 
-/-- The `i`-th pinned simple Weyl representative inside `(D.titsSystem K).subgroupN`. -/
+/-- The {lean}`i`-th pinned simple Weyl representative inside {lean}`(D.titsSystem K).subgroupN`. -/
 noncomputable def titsSimpleRep (i : Fin t.rank) : (D.titsSystem K).subgroupN :=
   D.titsSimpleRepAux K i
 
-/-- Coercing `titsSimpleRep` to `D.points K` recovers `D.weylElement (t.simpleIndex ht i) K 1`. -/
+/-- Coercing {name}`titsSimpleRep` to {lean}`D.points K` recovers
+{lean}`D.weylElement (t.simpleIndex ht i) K 1`. -/
 @[simp]
 theorem coe_titsSimpleRep (i : Fin t.rank) :
     (((D.titsSimpleRep K i : D.extendedElementarySubgroup K) : D.points K)) =
       D.weylElement (t.simpleIndex ht i) K 1 :=
   D.coe_titsSimpleRepAux K i
 
-/-- `titsSubgroupNMulEquiv` maps `titsSimpleRep` to `D.simpleWeylLift K i`. -/
+/-- {name}`titsSubgroupNMulEquiv` maps {name}`titsSimpleRep` to {lean}`D.simpleWeylLift K i`. -/
 @[simp]
 theorem titsSubgroupNMulEquiv_titsSimpleRep (i : Fin t.rank) :
     D.titsSubgroupNMulEquiv K (D.titsSimpleRep K i) = D.simpleWeylLift K i :=
   MulEquiv.apply_symm_apply (D.titsSubgroupNMulEquiv K) _
 
-/-- The `i`-th simple reflection in `(D.titsSystem K).WeylGroup`. -/
+/-- The {lean}`i`-th simple reflection in {lean}`(D.titsSystem K).WeylGroup`. -/
 noncomputable def titsSimpleReflection (i : Fin t.rank) : (D.titsSystem K).WeylGroup :=
   QuotientGroup.mk (D.titsSimpleRep K i)
 
-/-- The `i`-th simple reflection is the class of the pinned representative
-`D.titsSimpleRep K i`. -/
+/-- The {lean}`i`-th simple reflection is the class of the pinned representative
+{lean}`D.titsSimpleRep K i`. -/
 theorem titsSimpleReflection_def (i : Fin t.rank) :
     D.titsSimpleReflection K i = QuotientGroup.mk (D.titsSimpleRep K i) :=
   (rfl)
 
-/-- The simple reflections of `D.titsSystem K` are the classes `D.titsSimpleReflection K i`. -/
+/-- The simple reflections of {lean}`D.titsSystem K` are the classes
+{lean}`D.titsSimpleReflection K` $`i`.
+-/
 @[simp]
 theorem titsSystem_simple :
     (D.titsSystem K).simple = Set.range (D.titsSimpleReflection K) :=
   (rfl)
 
-/-- Every `D.titsSimpleReflection K i` belongs to `(D.titsSystem K).simple`. -/
+/-- Every {lean}`D.titsSimpleReflection K i` belongs to {lean}`(D.titsSystem K).simple`. -/
 theorem titsSimpleReflection_mem_simple (i : Fin t.rank) :
     D.titsSimpleReflection K i ∈ (D.titsSystem K).simple :=
   ⟨i, rfl⟩
@@ -332,7 +355,7 @@ theorem extendedElementaryMap_mem_subgroupB {b : D.extendedElementarySubgroup K}
   rw [coe_extendedElementaryMap]
   exact D.map_borelSubgroup_le K f (Subgroup.mem_map_of_mem _ hb)
 
-/-- A homomorphism of fields maps the subgroup `N` of the Tits system into the subgroup `N`. -/
+/-- A homomorphism of fields maps the subgroup $`N` of the Tits system into the subgroup $`N`. -/
 theorem extendedElementaryMap_mem_subgroupN {n : D.extendedElementarySubgroup K}
     (hn : n ∈ (D.titsSystem K).subgroupN) :
     D.extendedElementaryMap f n ∈ (D.titsSystem L).subgroupN := by
@@ -362,8 +385,8 @@ private theorem titsSystem_intersection_eq_comap :
     (D.titsSystem_subgroupB K) (D.titsSystem_subgroupN K)
     (D.titsSubgroupNMulEquiv K) (D.coe_titsSubgroupNMulEquiv K)
 
-/-- The canonical isomorphism between the Weyl group of `D.titsSystem K` and the Weyl group of the
-root datum. -/
+/-- The canonical isomorphism between the Weyl group of {lean}`D.titsSystem K` and the Weyl group of
+the root datum. -/
 noncomputable def titsWeylGroupMulEquiv :
     (D.titsSystem K).WeylGroup ≃* (t.simplyConnectedRootDatum ht).weylGroup :=
   (QuotientGroup.congr (D.titsSystem K).intersection
@@ -374,8 +397,8 @@ noncomputable def titsWeylGroupMulEquiv :
           (D.titsSubgroupNMulEquiv K).surjective _)).trans
     (D.weylSubgroupQuotientMulEquiv K)
 
-/-- `titsWeylGroupMulEquiv` sends the class of `n` to `D.weylProjection K` of its image in
-`D.weylSubgroup K`. -/
+/-- {name}`titsWeylGroupMulEquiv` sends the class of {lean}`n` to {lean}`D.weylProjection K` of its
+image in {lean}`D.weylSubgroup K`. -/
 @[simp]
 theorem titsWeylGroupMulEquiv_mk (n : (D.titsSystem K).subgroupN) :
     D.titsWeylGroupMulEquiv K (QuotientGroup.mk n) =
@@ -383,8 +406,8 @@ theorem titsWeylGroupMulEquiv_mk (n : (D.titsSystem K).subgroupN) :
   rw [titsWeylGroupMulEquiv, MulEquiv.trans_apply, QuotientGroup.congr_mk,
     D.weylSubgroupQuotientMulEquiv_mk]
 
-/-- `titsWeylGroupMulEquiv` sends the `i`-th Tits simple reflection to the `i`-th simple
-reflection of the root datum's Weyl group. -/
+/-- {name}`titsWeylGroupMulEquiv` sends the {lean}`i`-th Tits simple reflection to the {lean}`i`-th
+simple reflection of the root datum's Weyl group. -/
 @[simp]
 theorem titsWeylGroupMulEquiv_titsSimpleReflection (i : Fin t.rank) :
     D.titsWeylGroupMulEquiv K (D.titsSimpleReflection K i) =
@@ -392,16 +415,16 @@ theorem titsWeylGroupMulEquiv_titsSimpleReflection (i : Fin t.rank) :
   rw [titsSimpleReflection, titsWeylGroupMulEquiv_mk, titsSubgroupNMulEquiv_titsSimpleRep,
     D.weylProjection_simpleWeylLift K i]
 
-/-- The inverse of `titsWeylGroupMulEquiv` sends `D.weylProjection K n` to the class of `n` inside
-`(D.titsSystem K).subgroupN`. -/
+/-- The inverse of {name}`titsWeylGroupMulEquiv` sends {lean}`D.weylProjection K n` to the class of
+{lean}`n` inside {lean}`(D.titsSystem K).subgroupN`. -/
 @[simp]
 theorem titsWeylGroupMulEquiv_symm_weylProjection (n : D.weylSubgroup K) :
     (D.titsWeylGroupMulEquiv K).symm (D.weylProjection K n) =
       QuotientGroup.mk ((D.titsSubgroupNMulEquiv K).symm n) := by
   rw [MulEquiv.symm_apply_eq, titsWeylGroupMulEquiv_mk, MulEquiv.apply_symm_apply]
 
-/-- The inverse of `titsWeylGroupMulEquiv` sends the `i`-th simple reflection of the root datum's
-Weyl group to `D.titsSimpleReflection K i`. -/
+/-- The inverse of {name}`titsWeylGroupMulEquiv` sends the {lean}`i`-th simple reflection of the
+root datum's Weyl group to {lean}`D.titsSimpleReflection K i`. -/
 @[simp]
 theorem titsWeylGroupMulEquiv_symm_ofIdx_simpleIndex (i : Fin t.rank) :
     (D.titsWeylGroupMulEquiv K).symm
@@ -409,8 +432,8 @@ theorem titsWeylGroupMulEquiv_symm_ofIdx_simpleIndex (i : Fin t.rank) :
       D.titsSimpleReflection K i := by
   rw [MulEquiv.symm_apply_eq, titsWeylGroupMulEquiv_titsSimpleReflection]
 
-/-- Under `titsWeylGroupMulEquiv`, the simple reflections of `D.titsSystem K` are the preimage of
-the root datum's simple reflections. -/
+/-- Under {name}`titsWeylGroupMulEquiv`, the simple reflections of {lean}`D.titsSystem K` are the
+preimage of the root datum's simple reflections. -/
 theorem titsSystem_simple_eq_preimage :
     (D.titsSystem K).simple =
       D.titsWeylGroupMulEquiv K ⁻¹'
@@ -425,8 +448,8 @@ theorem titsSystem_simple_eq_preimage :
     refine ⟨i, (D.titsWeylGroupMulEquiv K).injective ?_⟩
     rw [D.titsWeylGroupMulEquiv_titsSimpleReflection K i, hi]
 
-/-- Distinct Bourbaki nodes determine distinct simple reflections in `(D.titsSystem K).WeylGroup`
-over every field `K`. -/
+/-- Distinct Bourbaki nodes determine distinct simple reflections in
+{lean}`(D.titsSystem K).WeylGroup` over every field {lean}`K`. -/
 theorem titsSimpleReflection_injective : Function.Injective (D.titsSimpleReflection K) := by
   intro i j hij
   by_contra hne
@@ -459,16 +482,17 @@ private theorem exists_inclusion_elementarySubgroup_mul_mem_inf
   rw [Subgroup.coe_mul, Subgroup.coe_inclusion]
   exact hes
 
-/-- The canonical Tits system on the elementary Chevalley group `D.elementarySubgroup K`, obtained
-by pulling `D.titsSystem K` back along `D.extendedElementarySubgroup K = D.elementarySubgroup K ·
-T_D(K)`. -/
+/-- The canonical Tits system on the elementary Chevalley group {lean}`D.elementarySubgroup K`,
+obtained by pulling {lean}`D.titsSystem K` back along
+{name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup` of $`D` over $`K` =
+{name}`TauCeti.DynkinType.ChevalleyDatum.elementarySubgroup` of $`D` over $`K` times $`T_D(K)`. -/
 noncomputable def elementaryTitsSystem : TitsSystem (D.elementarySubgroup K) :=
   (D.titsSystem K).comap
     (Subgroup.inclusion (D.elementarySubgroup_le_extendedElementarySubgroup K))
     (D.exists_inclusion_elementarySubgroup_mul_mem_inf K)
 
-/-- The Borel subgroup of `D.elementaryTitsSystem K` is `D.borelSubgroup K` restricted to
-`D.elementarySubgroup K`. -/
+/-- The Borel subgroup of {lean}`D.elementaryTitsSystem K` is {lean}`D.borelSubgroup K` restricted
+to {lean}`D.elementarySubgroup K`. -/
 @[simp]
 theorem elementaryTitsSystem_subgroupB :
     (D.elementaryTitsSystem K).subgroupB =
@@ -476,8 +500,8 @@ theorem elementaryTitsSystem_subgroupB :
   rw [elementaryTitsSystem, TitsSystem.comap_subgroupB, titsSystem_subgroupB,
     Subgroup.comap_inclusion_subgroupOf]
 
-/-- The Weyl subgroup of `D.elementaryTitsSystem K` is `D.weylSubgroup K` restricted to
-`D.elementarySubgroup K`. -/
+/-- The Weyl subgroup of {lean}`D.elementaryTitsSystem K` is {lean}`D.weylSubgroup K` restricted to
+{lean}`D.elementarySubgroup K`. -/
 @[simp]
 theorem elementaryTitsSystem_subgroupN :
     (D.elementaryTitsSystem K).subgroupN =
@@ -485,8 +509,8 @@ theorem elementaryTitsSystem_subgroupN :
   rw [elementaryTitsSystem, TitsSystem.comap_subgroupN, titsSystem_subgroupN,
     Subgroup.comap_inclusion_subgroupOf]
 
-/-- Coercing an element of `(D.elementaryTitsSystem K).subgroupN` to `D.points K` lands in
-`D.weylSubgroup K`. -/
+/-- Coercing an element of {lean}`(D.elementaryTitsSystem K).subgroupN` to {lean}`D.points K` lands
+in {lean}`D.weylSubgroup K`. -/
 theorem coe_mem_weylSubgroup_of_mem_elementaryTitsSystem_subgroupN
     (n : (D.elementaryTitsSystem K).subgroupN) :
     ((n : D.elementarySubgroup K) : D.points K) ∈ D.weylSubgroup K :=
@@ -494,9 +518,9 @@ theorem coe_mem_weylSubgroup_of_mem_elementaryTitsSystem_subgroupN
     ((SetLike.ext_iff.mp (D.elementaryTitsSystem_subgroupN K) (n : D.elementarySubgroup K)).mp
       n.property)
 
-/-- An element of `(D.elementaryTitsSystem K).subgroupN` belongs to
-`(D.elementaryTitsSystem K).intersection` if and only if its underlying point in `D.points K`
-lies in the actual torus `(D.torusPoints K).range`. -/
+/-- An element of {lean}`(D.elementaryTitsSystem K).subgroupN` belongs to
+{lean}`(D.elementaryTitsSystem K).intersection` if and only if its underlying point in
+{lean}`D.points K` lies in the actual torus {lean}`(D.torusPoints K).range`. -/
 theorem mem_elementaryTitsSystem_intersection_iff
     (n : (D.elementaryTitsSystem K).subgroupN) :
     n ∈ (D.elementaryTitsSystem K).intersection ↔
@@ -505,8 +529,8 @@ theorem mem_elementaryTitsSystem_intersection_iff
   exact D.mem_borelSubgroup_iff_mem_range_torusPoints_of_mem_weylSubgroup K
     (D.coe_mem_weylSubgroup_of_mem_elementaryTitsSystem_subgroupN K n)
 
-/-- The Weyl group of `D.elementaryTitsSystem K` is canonically isomorphic to the Weyl group of
-the root datum. -/
+/-- The Weyl group of {lean}`D.elementaryTitsSystem K` is canonically isomorphic to the Weyl group
+of the root datum. -/
 noncomputable def elementaryTitsWeylGroupMulEquiv :
     (D.elementaryTitsSystem K).WeylGroup ≃* (t.simplyConnectedRootDatum ht).weylGroup :=
   ((D.titsSystem K).comapWeylGroupMulEquiv
@@ -514,8 +538,8 @@ noncomputable def elementaryTitsWeylGroupMulEquiv :
     (D.exists_inclusion_elementarySubgroup_mul_mem_inf K)).trans
     (D.titsWeylGroupMulEquiv K)
 
-/-- `elementaryTitsWeylGroupMulEquiv` sends the class of `n` to `D.weylProjection K` of its
-underlying point. -/
+/-- {name}`elementaryTitsWeylGroupMulEquiv` sends the class of {lean}`n` to
+{lean}`D.weylProjection K` of its underlying point. -/
 @[simp]
 theorem elementaryTitsWeylGroupMulEquiv_mk (n : (D.elementaryTitsSystem K).subgroupN) :
     D.elementaryTitsWeylGroupMulEquiv K (QuotientGroup.mk n) =
@@ -528,8 +552,8 @@ theorem elementaryTitsWeylGroupMulEquiv_mk (n : (D.elementaryTitsSystem K).subgr
     ((D.titsWeylGroupMulEquiv_mk K _).trans (congrArg (D.weylProjection K)
       (Subtype.ext (by rw [coe_titsSubgroupNMulEquiv, Subgroup.coe_inclusion]))))
 
-/-- Under `elementaryTitsWeylGroupMulEquiv`, the simple reflections of `D.elementaryTitsSystem K`
-are the preimage of the root datum's simple reflections. -/
+/-- Under {name}`elementaryTitsWeylGroupMulEquiv`, the simple reflections of
+{lean}`D.elementaryTitsSystem K` are the preimage of the root datum's simple reflections. -/
 @[simp]
 theorem elementaryTitsSystem_simple_eq_preimage :
     (D.elementaryTitsSystem K).simple =

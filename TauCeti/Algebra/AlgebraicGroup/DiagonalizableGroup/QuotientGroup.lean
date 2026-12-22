@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Quotient
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.Weight.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient groups of diagonalizable affine groups
@@ -18,31 +21,31 @@ diagonalizable group exactly when its group-like elements span it. This conditio
 by injective morphisms: a Hopf algebra that embeds in a group algebra is a subcoalgebra of it,
 hence is spanned by the group-like elements it contains.
 
-Contravariantly, an injective coordinate morphism `O(Q) → O(G)` presents `Q` as a quotient group
-of `G`, so the main result is the coordinate-algebra form of the fact that every quotient group
-of a diagonalizable affine group is diagonalizable. It applies in particular to the quotient
-`G ⧸ N` by a closed subgroup, whose coordinate algebra is the Hopf subalgebra of coinvariants.
-Every closed subgroup `N` is normal, since `G` is commutative
-(`TauCeti.HopfIdeal.isNormal_of_groupLikeSetSpan_eq_top`), and the functions on `G` invariant
-under `N` are spanned by the characters of `G` that are trivial on `N`
-(`TauCeti.HopfIdeal.toSubmodule_coinvariants_eq_span_groupLike`).
+Contravariantly, an injective coordinate morphism $`O(Q) \to O(G)` presents $`Q` as a quotient group
+of $`G`, so the main result is the coordinate-algebra form of the fact that every quotient group of
+a diagonalizable affine group is diagonalizable. It applies in particular to the quotient $`G / N`
+by a closed subgroup, whose coordinate algebra is the Hopf subalgebra of coinvariants. Every closed
+subgroup $`N` is normal, since $`G` is commutative
+({name}`TauCeti.HopfIdeal.isNormal_of_groupLikeSetSpan_eq_top`), and the functions on $`G` invariant
+under $`N` are spanned by the characters of $`G` that are trivial on $`N`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.GroupLike")}`TauCeti.HopfIdeal.toSubmodule_coinvariants_eq_span_groupLike`).
 
-The group `G` need not be reduced, so the finite generation of the coinvariants is part of the
+The group $`G` need not be reduced, so the finite generation of the coinvariants is part of the
 statement: it comes from the group-like elements, not from the general quotient theory of
 geometrically reduced groups.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.of_injective`: an injective morphism of
-  finite-type commutative Hopf algebras reflects the diagonalizable coordinate property.
-* `TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.finiteType_coinvariants`: the
+* {forward}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.of_injective`: an injective
+  morphism of finite-type commutative Hopf algebras reflects the diagonalizable coordinate property.
+* {forward}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.finiteType_coinvariants`: the
   coinvariants of a Hopf ideal in a diagonalizable coordinate algebra are of finite type.
-* `TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.coinvariants`: the quotient of a
+* {forward}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.coinvariants`: the quotient of a
   diagonalizable group by a closed subgroup is diagonalizable.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9(c).
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9(c).
 -/
 
 public section
@@ -80,12 +83,12 @@ theorem finiteType_coinvariants (hH : DiagonalizableGroup.groupLikeSpannedProper
   (CommHopfAlgCat.coinvariantsι hI).hom.finiteType_of_injective_of_groupLikeSetSpan_eq_top
     (CommHopfAlgCat.hopfSubalgebraι_injective hI.isHopfSubalgebra_coinvariants) hH'
 
-/-- **Quotient groups of diagonalizable groups are diagonalizable.** The coinvariants of a Hopf
-ideal in a finite-type commutative Hopf algebra spanned by its group-like elements are again
-spanned by their group-like elements. Contravariantly, the quotient `G ⧸ N` of a diagonalizable
-affine group by a closed subgroup is diagonalizable. Every Hopf ideal `I` is normal here, by
-`TauCeti.HopfIdeal.isNormal_of_groupLikeSetSpan_eq_top`; the statement holds for any proof `hI`
-of that fact. -/
+/-- *Quotient groups of diagonalizable groups are diagonalizable.* The coinvariants of a Hopf ideal
+in a finite-type commutative Hopf algebra spanned by its group-like elements are again spanned by
+their group-like elements. Contravariantly, the quotient $`G / N` of a diagonalizable affine group
+by a closed subgroup is diagonalizable. Every Hopf ideal {lean}`I` is normal here, by
+{name}`TauCeti.HopfIdeal.isNormal_of_groupLikeSetSpan_eq_top`; the statement holds for any proof
+{lean}`hI` of that fact. -/
 theorem coinvariants (hH : DiagonalizableGroup.groupLikeSpannedProperty k H)
     {I : HopfIdeal k H} (hI : I.IsNormal) :
     DiagonalizableGroup.groupLikeSpannedProperty k

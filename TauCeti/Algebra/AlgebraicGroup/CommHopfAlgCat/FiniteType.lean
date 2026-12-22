@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Embedding
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Basic
 public import TauCeti.Algebra.HopfAlgebra.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation of commutative Hopf algebras by finite-type Hopf subalgebras
@@ -21,21 +24,24 @@ Equivalently, every finite subset lies in a finitely generated Hopf subalgebra, 
 of commutative Hopf algebras is approximated by morphisms between finitely generated Hopf
 subalgebras of its source and target.
 
-If a coordinate morphism lands in a Noetherian algebra, a finite-type part of its source
-already detects its entire scheme-theoretic kernel
-(`CommHopfAlgCat.exists_finiteType_injective_kernelHopfIdeal_eq`). Together with the faithful
-flatness of injective morphisms, this shows that every Hopf subalgebra of a finite-type
+If a coordinate morphism lands in a Noetherian algebra, a finite-type part of its source already
+detects its entire scheme-theoretic kernel
+({forward}`CommHopfAlgCat.exists_finiteType_injective_kernelHopfIdeal_eq`). Together with the
+faithful flatness of injective morphisms, this shows that every Hopf subalgebra of a finite-type
 commutative Hopf algebra is finite type. That consequence is not proved in this file: it is
-`CommHopfAlgCat.finiteType_of_injective` in
-`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Injective`, after the faithful flatness theorem.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Injective")}`CommHopfAlgCat.finiteType_of_injective`
+in {module -checked}`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Injective`, after the faithful
+flatness theorem.
 
-The construction reuses `Comodule.coordinateBialgHom` and the finite-dimensional subcoalgebra
-argument in `Comodule.exists_coordinateBialgHom_surjective`.
+The construction reuses
+{name (full := TauCeti.Comodule.coordinateBialgHom)}`Comodule.coordinateBialgHom` and the
+finite-dimensional subcoalgebra argument in
+{name (full := TauCeti.Comodule.exists_coordinateBialgHom_surjective)}`Comodule.exists_coordinateBialgHom_surjective`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§3.3 and 16.3.
-* J. S. Milne, *Algebraic Groups* (2017), §4.a and §5.c.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§3.3 and 16.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §4.a and §5.c.
 -/
 
 public section
@@ -86,8 +92,8 @@ theorem exists_isHopfSubalgebra_fg_subset (H : _root_.CommHopfAlgCat.{u} k) {s :
   exact hL.out.map _
 
 /-- Finitely generated Hopf subalgebras approximate a morphism of commutative Hopf algebras:
-finite subsets `s` of the source and `t` of the target lie in finitely generated Hopf
-subalgebras `A ⊇ s` and `B ⊇ t` with `f(A) ⊆ B`. -/
+finite subsets {lean}`s` of the source and {lean}`t` of the target lie in finitely generated Hopf
+subalgebras $`A \supseteq s` and $`B \supseteq t` with $`f(A) \subseteq B`. -/
 theorem exists_isHopfSubalgebra_fg_map_le {H K : _root_.CommHopfAlgCat.{u} k} (f : H ⟶ K)
     {s : Set H} (hs : s.Finite) {t : Set K} (ht : t.Finite) :
     ∃ (A : Subalgebra k H) (B : Subalgebra k K), A.IsHopfSubalgebra ∧ B.IsHopfSubalgebra ∧
@@ -125,7 +131,7 @@ theorem exists_finiteType_factor_range_contains
 
 /-- A finite-type part of the target of a homomorphism from an affine group with Noetherian
 coordinate ring detects the entire scheme-theoretic kernel. In coordinates, precomposing with
-an injective morphism from a finite-type Hopf algebra leaves `kernelHopfIdeal` unchanged. -/
+an injective morphism from a finite-type Hopf algebra leaves {name}`kernelHopfIdeal` unchanged. -/
 theorem exists_finiteType_injective_kernelHopfIdeal_eq
     {H K : _root_.CommHopfAlgCat.{u} k} [IsNoetherianRing K] (f : H ⟶ K) :
     ∃ (L : _root_.CommHopfAlgCat.{u} k) (_ : Algebra.FiniteType k L)

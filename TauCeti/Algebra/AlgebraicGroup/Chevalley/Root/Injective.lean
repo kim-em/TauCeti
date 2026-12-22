@@ -8,23 +8,31 @@ module
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.ClosedImmersion
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Borel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinctness and trivial intersection of root subgroups of a Chevalley datum
 
-For any `TauCeti.DynkinType.ChevalleyDatum`, we prove pointwise root-subgroup separation:
-`inf_range_rootSubgroupPoints_reflectionPerm_self_eq_bot` over every commutative ring, and
-`rootSubgroupPoints_ofAdd_one_mem_range_iff`, `exists_rootSubgroupPoints_eq_ofAdd_one_iff`,
-`range_rootSubgroupPoints_le_iff`, `range_rootSubgroupPoints_injective`, and
-`range_rootSubgroupPoints_inj` over every nontrivial commutative ring. Injectivity of individual
-root subgroups `D.rootSubgroupPoints γ A` over every commutative ring is proved in
-`TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.ClosedImmersion`
-(`ChevalleyDatum.rootSubgroupPoints_injective`).
+For any {name}`TauCeti.DynkinType.ChevalleyDatum`, we prove pointwise root-subgroup separation:
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.inf_range_rootSubgroupPoints_reflectionPerm_self_eq_bot)}`inf_range_rootSubgroupPoints_reflectionPerm_self_eq_bot`
+over every commutative ring, and
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints_ofAdd_one_mem_range_iff)}`rootSubgroupPoints_ofAdd_one_mem_range_iff`,
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.exists_rootSubgroupPoints_eq_ofAdd_one_iff)}`exists_rootSubgroupPoints_eq_ofAdd_one_iff`,
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.range_rootSubgroupPoints_le_iff)}`range_rootSubgroupPoints_le_iff`,
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.range_rootSubgroupPoints_injective)}`range_rootSubgroupPoints_injective`,
+and
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.range_rootSubgroupPoints_inj)}`range_rootSubgroupPoints_inj`
+over every nontrivial commutative ring. Injectivity of individual root subgroups
+$`\operatorname{rootSubgroupPoints}_D(\gamma, A)` over every commutative ring is proved in
+{module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.ClosedImmersion`
+({name (full := TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints_injective)}`ChevalleyDatum.rootSubgroupPoints_injective`).
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Ch. 3, Lemmas 17–19; *Endomorphisms of linear
-  algebraic groups*, Mem. Amer. Math. Soc. **80** (1968), §§10–11.
+* R. Steinberg, _Lectures on Chevalley Groups_, Ch. 3, Lemmas 17–19; *Endomorphisms of linear
+  algebraic groups*, Mem. Amer. Math. Soc. *80* (1968), §§10–11.
 -/
 
 public section
@@ -36,7 +44,7 @@ variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 
 /-! ## Trivial intersection of opposite root subgroups and distinctness -/
 
-/-- **Opposite root subgroups intersect trivially over every commutative ring.** -/
+/-- *Opposite root subgroups intersect trivially over every commutative ring.* -/
 @[simp] theorem inf_range_rootSubgroupPoints_reflectionPerm_self_eq_bot (A : Type v) [CommRing A]
     (γ : Fin t.numRoots) : (D.rootSubgroupPoints γ A).range ⊓
       (D.rootSubgroupPoints ((t.simplyConnectedRootDatum ht).reflectionPerm γ γ) A).range = ⊥ := by
@@ -76,8 +84,8 @@ private theorem eq_of_rootSubgroupPoints_ofAdd_one_mem_range (K : Type v) [Field
       ((D.inf_range_rootSubgroupPoints_reflectionPerm_self_eq_bot K α).symm ▸
         ⟨⟨ofAdd 1, rfl⟩, ⟨b, hb⟩⟩))).elim
 
-/-- **Over any nontrivial commutative ring, `x_α(1)` belongs to the `β`-root subgroup iff
-`α = β`.** -/
+/-- *Over any nontrivial commutative ring, $`x_{\alpha}(1)` belongs to the {lean}`β`-root subgroup
+iff $`\alpha = \beta`.* -/
 -- Not @[simp]: the LHS simplifies via `MonoidHom.mem_range` and `Multiplicative.exists`.
 theorem rootSubgroupPoints_ofAdd_one_mem_range_iff (A : Type v) [CommRing A] [Nontrivial A]
     {α β : Fin t.numRoots} :
@@ -91,8 +99,8 @@ theorem rootSubgroupPoints_ofAdd_one_mem_range_iff (A : Type v) [CommRing A] [No
     exact D.eq_of_rootSubgroupPoints_ofAdd_one_mem_range K ⟨_, hmap⟩,
    fun h => h ▸ ⟨ofAdd 1, rfl⟩⟩
 
-/-- **Over any nontrivial commutative ring, `x_α(1)` lies in the image of `x_β` iff `α = β`
-(normal form after `simp` expands `MonoidHom.mem_range`).** -/
+/-- *Over any nontrivial commutative ring, $`x_{\alpha}(1)` lies in the image of $`x_{\beta}` iff
+$`\alpha = \beta` (normal form after {tactic}`simp` expands {name}`MonoidHom.mem_range`).* -/
 @[simp] theorem exists_rootSubgroupPoints_eq_ofAdd_one_iff (A : Type v) [CommRing A] [Nontrivial A]
     {α β : Fin t.numRoots} :
     (∃ a : A, D.rootSubgroupPoints β A (ofAdd a) = D.rootSubgroupPoints α A (ofAdd 1)) ↔
@@ -100,15 +108,15 @@ theorem rootSubgroupPoints_ofAdd_one_mem_range_iff (A : Type v) [CommRing A] [No
   simpa only [MonoidHom.mem_range, Multiplicative.exists] using
     D.rootSubgroupPoints_ofAdd_one_mem_range_iff A (α := α) (β := β)
 
-/-- **Over any nontrivial commutative ring, one root subgroup is contained in another only at the
-same root.** -/
+/-- *Over any nontrivial commutative ring, one root subgroup is contained in another only at the
+same root.* -/
 @[simp] theorem range_rootSubgroupPoints_le_iff (A : Type v) [CommRing A] [Nontrivial A]
     {α β : Fin t.numRoots} :
     (D.rootSubgroupPoints α A).range ≤ (D.rootSubgroupPoints β A).range ↔ α = β :=
   ⟨fun hle => (D.rootSubgroupPoints_ofAdd_one_mem_range_iff A).mp (hle ⟨ofAdd 1, rfl⟩),
    fun h => h ▸ le_rfl⟩
 
-/-- **Over any nontrivial commutative ring, distinct root indices give distinct root subgroups.** -/
+/-- *Over any nontrivial commutative ring, distinct root indices give distinct root subgroups.* -/
 theorem range_rootSubgroupPoints_injective (A : Type v) [CommRing A] [Nontrivial A] :
     Function.Injective fun α : Fin t.numRoots => (D.rootSubgroupPoints α A).range :=
   fun _ _ h => (D.range_rootSubgroupPoints_le_iff A).mp h.le

@@ -11,35 +11,40 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Basic
 import TauCeti.Algebra.Group.Subgroup.ModularLaw
 import TauCeti.GroupTheory.Commutator.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus centralizer and normalizer inside the Chevalley Borel subgroup
 
 Over any commutative ring, any positive point normalizing the actual torus centralizes it
-(`ChevalleyDatum.positivePoints_inf_normalizer_range_torusPoints_le_centralizer`). Over an infinite
-field, the actual character-lattice torus of a Chevalley datum is self-centralizing and
-self-normalizing inside its Borel-type subgroup, and both its centralizer and its normalizer in
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.positivePoints_inf_normalizer_range_torusPoints_le_centralizer)}`ChevalleyDatum.positivePoints_inf_normalizer_range_torusPoints_le_centralizer`).
+Over an infinite field, the actual character-lattice torus of a Chevalley datum is self-centralizing
+and self-normalizing inside its Borel-type subgroup, and both its centralizer and its normalizer in
 the positive subgroup are trivial. These are local inputs to the torus centralizer and normalizer
 calculations in the whole generated group.
-`ChevalleyDatum.mem_centralizer_range_torusPoints_iff` characterizes centralizing elements of the
-whole point group by weight-space preservation, but containment of that centralizer in the Borel
-subgroup or torus is not proved here.
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.mem_centralizer_range_torusPoints_iff)}`ChevalleyDatum.mem_centralizer_range_torusPoints_iff`
+characterizes centralizing elements of the whole point group by weight-space preservation, but
+containment of that centralizer in the Borel subgroup or torus is not proved here.
 
-Commuting with every torus point forces a matrix to preserve each weight space. Positive
-points have identity diagonal blocks on these spaces, by
-`ChevalleyDatum.coe_apply_eq_one_apply_of_mem_positivePoints_of_weight_eq`, so a positive
-point that also preserves every weight space equals `1`. This proves the trivial intersection
-without root coordinates. The Borel calculation then uses its existing positive-times-torus
-factorization and `Subgroup.inf_sup_assoc_of_le`. The diagonal-family criterion
-`mem_centralizer_range_iff_apply_eq_zero_of_coe_eq_diagGL` supplies the matrix argument.
-The infinite-field hypothesis lets `exists_torusCharacter_ne` separate arbitrary distinct
-weights without root coordinates. Some hypothesis on the field is needed: over the field
+Commuting with every torus point forces a matrix to preserve each weight space. Positive points have
+identity diagonal blocks on these spaces, by
+{name (full := TauCeti.DynkinType.ChevalleyDatum.coe_apply_eq_one_apply_of_mem_positivePoints_of_weight_eq)}`ChevalleyDatum.coe_apply_eq_one_apply_of_mem_positivePoints_of_weight_eq`,
+so a positive point that also preserves every weight space equals $`1`. This proves the trivial
+intersection without root coordinates. The Borel calculation then uses its existing
+positive-times-torus factorization and {name}`Subgroup.inf_sup_assoc_of_le`. The diagonal-family
+criterion
+{name (full := TauCeti.mem_centralizer_range_iff_apply_eq_zero_of_coe_eq_diagGL)}`mem_centralizer_range_iff_apply_eq_zero_of_coe_eq_diagGL`
+supplies the matrix argument. The infinite-field hypothesis lets
+{name (full := TauCeti.exists_torusCharacter_ne)}`exists_torusCharacter_ne` separate arbitrary
+distinct weights without root coordinates. Some hypothesis on the field is needed: over the field
 with two elements the torus has only one point.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28.
-* R. W. Carter, *Simple Groups of Lie Type*, §7.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28.
+* R. W. Carter, _Simple Groups of Lie Type_, §7.1.
 -/
 
 public section
@@ -52,7 +57,7 @@ universe v
 
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 
-/-- Over any commutative ring, any positive point normalizing the actual torus `T_D(A)`
+/-- Over any commutative ring, any positive point normalizing the actual torus $`T_D(A)`
 centralizes it. -/
 theorem positivePoints_inf_normalizer_range_torusPoints_le_centralizer
     (A : Type v) [CommRing A] :

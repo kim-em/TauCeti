@@ -8,39 +8,42 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Derived.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the derived subgroup
 
-A homomorphism of affine group schemes carries commutators to commutators, and therefore
-restricts to a homomorphism of their derived closed subgroup schemes. In coordinate Hopf
-algebras, a morphism `f : H ⟶ K` sends the ideal defining the derived subgroup of `Spec H`
-into the ideal defining the derived subgroup of `Spec K`. It consequently induces a morphism
+A homomorphism of affine group schemes carries commutators to commutators, and therefore restricts
+to a homomorphism of their derived closed subgroup schemes. In coordinate Hopf algebras, a morphism
+$`f : H \longrightarrow K` sends the ideal defining the derived subgroup of $`\operatorname{Spec} H`
+into the ideal defining the derived subgroup of $`\operatorname{Spec} K`. It consequently induces a
+morphism
 
-```text
-H / derivedDefiningIdeal H ⟶ K / derivedDefiningIdeal K.
-```
+$$`H / \operatorname{derivedDefiningIdeal}(H) \longrightarrow K / \operatorname{derivedDefiningIdeal}(K).`
 
 Using the naturality of the commutator coordinate morphism, this file constructs the induced
 quotient morphism and packages its identity and composition laws as an endofunctor on commutative
-Hopf algebras. Applying `Spec` reverses this map to the expected restriction between derived
-subgroup schemes.
+Hopf algebras. Applying $`\operatorname{Spec}` reverses this map to the expected restriction between
+derived subgroup schemes.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.derivedDefiningIdeal_map_le`: the derived defining ideals are
+* {forward}`TauCeti.CommHopfAlgCat.derivedDefiningIdeal_map_le`: the derived defining ideals are
   functorial.
-* `CommHopfAlgCat.Hom.kernelHopfIdeal_le_derivedDefiningIdeal`: a morphism from a
+* {forward}`CommHopfAlgCat.Hom.kernelHopfIdeal_le_derivedDefiningIdeal`: a morphism from a
   cocommutative Hopf algebra has kernel contained in the derived defining ideal.
-* `TauCeti.CommHopfAlgCat.derivedMap`: the induced morphism on derived coordinate algebras.
-* `TauCeti.CommHopfAlgCat.derivedFunctor`: the derived coordinate algebra as an endofunctor.
-* `TauCeti.CommHopfAlgCat.derivedQuotientNatTrans`: the ambient quotient maps as a natural
+* {forward}`TauCeti.CommHopfAlgCat.derivedMap`: the induced morphism on derived coordinate algebras.
+* {forward}`TauCeti.CommHopfAlgCat.derivedFunctor`: the derived coordinate algebra as an
+  endofunctor.
+* {forward}`TauCeti.CommHopfAlgCat.derivedQuotientNatTrans`: the ambient quotient maps as a natural
   transformation to the derived-coordinate functor.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d, especially Proposition 6.17.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 10.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d, especially Proposition 6.17.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 10.
 -/
 
 public section
@@ -116,8 +119,8 @@ theorem comapOfSurjective_derivedDefiningIdeal (e : H ≅ K) :
         (derivedDefiningIdeal_map_le e.hom.hom)
 
 /-- The coordinate morphism induced by a homomorphism on the coordinate algebras of the derived
-subgroups. After applying `Spec`, this is the restriction of the original group-scheme
-homomorphism to the derived subgroup schemes. -/
+subgroups. After applying $`\operatorname{Spec}`, this is the restriction of the original
+group-scheme homomorphism to the derived subgroup schemes. -/
 noncomputable def derivedMap (f : H ⟶ K) :
     quotient H (derivedDefiningIdeal (R := R) H) ⟶
       quotient K (derivedDefiningIdeal (R := R) K) :=
@@ -147,9 +150,10 @@ theorem mkQuotient_comp_derivedMap (f : H ⟶ K) :
       f ≫ mkQuotient K (derivedDefiningIdeal (R := R) K) :=
   mkQuotient_comp_liftQuotient _ _ _
 
-/-- The kernel of the restriction of a homomorphism to the derived subgroups is the intersection
-of its kernel with the derived subgroup of its source. In coordinates, the kernel Hopf ideal of
-`derivedMap f` is the image of the kernel Hopf ideal of `f` in the derived coordinate algebra. -/
+/-- The kernel of the restriction of a homomorphism to the derived subgroups is the intersection of
+its kernel with the derived subgroup of its source. In coordinates, the kernel Hopf ideal of
+{lean}`derivedMap f` is the image of the kernel Hopf ideal of {lean}`f` in the derived coordinate
+algebra. -/
 theorem kernelHopfIdeal_derivedMap (f : H ⟶ K) :
     kernelHopfIdeal (derivedMap f) =
       (kernelHopfIdeal f).map (mkQuotient K (derivedDefiningIdeal (R := R) K)).hom := by

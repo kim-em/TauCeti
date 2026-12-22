@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Scheme
 import TauCeti.AlgebraicGeometry.Scheme.AffinePoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered multiplication of Chevalley root morphisms
 
-For any Chevalley datum and any ordered list of roots, multiply the integral root morphisms
-with one additive-group coordinate for each root occurring in the list. The construction
-applies to positive, negative, or mixed root lists. Its ring-valued points are the ordered
-products of `ChevalleyDatum.rootSubgroupPoints`, by
-`ChevalleyDatum.schemePointsMulEquiv_rootSubgroup`.
+For any Chevalley datum and any ordered list of roots, multiply the integral root morphisms with one
+additive-group coordinate for each root occurring in the list. The construction applies to positive,
+negative, or mixed root lists. Its ring-valued points are the ordered products of
+{name (full := TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints)}`ChevalleyDatum.rootSubgroupPoints`,
+by
+{name (full := TauCeti.DynkinType.ChevalleyDatum.schemePointsMulEquiv_rootSubgroup)}`ChevalleyDatum.schemePointsMulEquiv_rootSubgroup`.
 
-`ChevalleyDatum.mono_rootProduct_of_injective` turns uniqueness of those point coordinates
-over arbitrary commutative rings into a scheme monomorphism. This provides the uniqueness
-step for scheme-theoretic root coordinates; it asserts neither a closed immersion nor an
-identification of the product image.
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.mono_rootProduct_of_injective)}`ChevalleyDatum.mono_rootProduct_of_injective`
+turns uniqueness of those point coordinates over arbitrary commutative rings into a scheme
+monomorphism. This provides the uniqueness step for scheme-theoretic root coordinates; it asserts
+neither a closed immersion nor an identification of the product image.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 17.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 17.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -47,8 +51,8 @@ namespace ChevalleyDatum
 
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 
-/-- Ordered multiplication of the integral root morphisms. This is a morphism of schemes
-over `ℤ`, not a homomorphism of group schemes. Repeated roots reuse the same coordinate. -/
+/-- Ordered multiplication of the integral root morphisms. This is a morphism of schemes over
+$`\mathbb{Z}`, not a homomorphism of group schemes. Repeated roots reuse the same coordinate. -/
 def rootProduct (l : List (Fin t.numRoots)) : t.rootProductParameters l ⟶ D.groupScheme.X :=
   (l.attach.map fun γ =>
     Pi.π (fun _ : {γ // γ ∈ l} => (AdditiveGroup.groupScheme ℤ).X) γ ≫

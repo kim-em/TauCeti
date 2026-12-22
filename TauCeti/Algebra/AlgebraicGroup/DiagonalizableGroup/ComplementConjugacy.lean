@@ -10,55 +10,60 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 import TauCeti.GroupTheory.SemidirectProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements of a vector group with linear action are conjugate
 
-Let `G = Spec H` be an affine group over a commutative ring `R` and let `N ⊆ G` be the closed
-subgroup cut out by a Hopf ideal `I`. Let `T ⊆ G` be a closed diagonalizable subgroup `D(X)`,
-given by a surjective coordinate map `π : H →ₐc[R] R[X]` onto the group algebra of a commutative
-group `X`, and suppose that `T` acts linearly on `N`: there is a comodule `V` over `R[X]` and
-identifications `A ⊗[R] V ≃ N(A)` of groups, natural in the commutative `R`-algebra `A`, which
-carry the points action of `D(A)` on `A ⊗[R] V` to conjugation by `T(A)`. Thus `N` is the vector
-group of `V` and `T` acts on it through the representation `V`.
+Let $`G = \operatorname{Spec} H` be an affine group over a commutative ring $`R` and let
+$`N \subseteq G` be the closed subgroup cut out by a Hopf ideal $`I`. Let $`T \subseteq G` be a
+closed diagonalizable subgroup $`D(X)`, given by a surjective coordinate map $`\pi`, an
+$`R`-bialgebra homomorphism from $`H` to $`R[X]`, onto the group algebra of a commutative group
+$`X`, and suppose that $`T` acts linearly on $`N`: there is a comodule $`V` over $`R[X]` and
+identifications $`A \otimes_{R} V \simeq N(A)` of groups, natural in the commutative $`R`-algebra
+$`A`, which carry the points action of $`D(A)` on $`A \otimes_{R} V` to conjugation by $`T(A)`. Thus
+$`N` is the vector group of $`V` and $`T` acts on it through the representation $`V`.
 
 This file proves the vector-group step in the conjugacy of maximal tori in a connected solvable
-group (Milne, the proof of Theorem 16.33(d)): if a closed subgroup `T'` meets `N` trivially and
-has the same image as `T` modulo `N`, in the sense that `N(A) ⊔ T(A) = N(A) ⊔ T'(A)` for every
-`A`, then `T'` is the conjugate of `T` by a rational point of `N`. In the language of Hopf ideals,
-the Hopf ideal of `T'` is the conjugate of the kernel of `π` by an `R`-point of `N`. No
-hypothesis that `T` meets `N` trivially is needed: it follows from the conclusion.
+group (Milne, the proof of Theorem 16.33(d)): if a closed subgroup $`T'` meets $`N` trivially and
+has the same image as $`T` modulo $`N`, in the sense that $`N(A) \sqcup T(A) = N(A) \sqcup T'(A)`
+for every $`A`, then $`T'` is the conjugate of $`T` by a rational point of $`N`. In the language of
+Hopf ideals, the Hopf ideal of $`T'` is the conjugate of the kernel of $`\pi` by an $`R`-point of
+$`N`. No hypothesis that $`T` meets $`N` trivially is needed: it follows from the conclusion.
 
-The proof reads `T'` as a family of splittings of the points semidirect products
-`(A ⊗[R] V) ⋊ D(A)`, natural in `A`: the identifications assemble into homomorphisms from these
-semidirect products onto `N(A) ⊔ T(A)`, and the preimage of `T'(A)` is a complement of the normal
-factor. By `TauCeti.Comodule.exists_splitting_eq_conj_of_naturality` such a
-family is the conjugate of the standard splitting by a single vector `y : V`, so `T'(A)` is the
-conjugate of `T(A)` by the image of `1 ⊗ y` for every `A`; the ideal of `T'` is then recognized
-by its points (`TauCeti.HopfIdeal.eq_conjugate_of_forall_mem_iff`).
+The proof reads $`T'` as a family of splittings of the points semidirect products
+$`(A \otimes_{R} V) \rtimes D(A)`, natural in $`A`: the identifications assemble into homomorphisms
+from these semidirect products onto $`N(A) \sqcup T(A)`, and the preimage of $`T'(A)` is a
+complement of the normal factor. By {name}`TauCeti.Comodule.exists_splitting_eq_conj_of_naturality`
+such a family is the conjugate of the standard splitting by a single vector $`y : V`, so $`T'(A)` is
+the conjugate of $`T(A)` by the image of $`1 \otimes y` for every $`A`; the ideal of $`T'` is then
+recognized by its points ({name}`TauCeti.HopfIdeal.eq_conjugate_of_forall_mem_iff`).
 
-No hypothesis on the base ring is needed beyond commutativity, and the Hopf ideal `I` need not
-be assumed normal: conjugation by `T(A)` preserves `N(A)` by the linearity hypothesis, and this is
-all the proof uses. Over a commutative `ℚ`-algebra `R`, an action of an affine group on a vector
-group `V(M)` by group automorphisms acts on the points `M →ₗ[R] A` by `A`-linear automorphisms
-(`TauCeti.AdditiveGroup.linearAutOfNaturality`). That result provides no comodule `V` and no
-identifications `ν`; it is the starting point for constructing them. Over an
-algebraically closed field of arbitrary characteristic, a diagonalizable subgroup such as a torus
-meets a smooth unipotent subgroup trivially
-(`TauCeti.FiniteTypeCommHopfAlgCat.sup_eq_augmentation_of_groupLikeSpanned_of_smoothUnipotent`),
-which supplies the trivial-intersection hypothesis on `T'`.
+No hypothesis on the base ring is needed beyond commutativity, and the Hopf ideal $`I` need not be
+assumed normal: conjugation by $`T(A)` preserves $`N(A)` by the linearity hypothesis, and this is
+all the proof uses. Over a commutative $`\mathbb{Q}`-algebra $`R`, an action of an affine group on a
+vector group $`V(M)` by group automorphisms acts on the points (the $`R`-linear maps from $`M` to
+$`A`) by $`A`-linear automorphisms
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Linearity")}`TauCeti.AdditiveGroup.linearAutOfNaturality`).
+That result provides no comodule $`V` and no identifications $`\nu`; it is the starting point for
+constructing them. Over an algebraically closed field of arbitrary characteristic, a diagonalizable
+subgroup such as a torus meets a smooth unipotent subgroup trivially
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Unipotent.Diagonalizable")}`TauCeti.FiniteTypeCommHopfAlgCat.sup_eq_augmentation_of_groupLikeSpanned_of_smoothUnipotent`),
+which supplies the trivial-intersection hypothesis on $`T'`.
 
 ## Main results
 
-* `TauCeti.HopfIdeal.exists_eq_conjugate_kerOfSurjective_of_vectorGroup`: a closed subgroup
-  complementary to a vector group with linear action of a diagonalizable subgroup `T`, with the
-  same image as `T` modulo the vector group, is the conjugate of `T` by a rational point of the
+* {forward}`TauCeti.HopfIdeal.exists_eq_conjugate_kerOfSurjective_of_vectorGroup`: a closed subgroup
+  complementary to a vector group with linear action of a diagonalizable subgroup $`T`, with the
+  same image as $`T` modulo the vector group, is the conjugate of $`T` by a rational point of the
   vector group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), the proof of Theorem 16.33(d), p. 336.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §10.6.
+* J. S. Milne, _Algebraic Groups_ (2017), the proof of Theorem 16.33(d), p. 336.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §10.6.
 -/
 
 public section
@@ -81,15 +86,15 @@ variable {I J' : HopfIdeal R H} {π : H →ₐc[R] MonoidAlgebra R X} {hπ : Fun
     Multiplicative (A ⊗[R] V) ≃*
       CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of R H) I (CommAlgCat.of R A)}
 
-/-- The semidirect product `(A ⊗[R] V) ⋊ D(A)` of the points of the vector group by the points of
-the diagonalizable group. -/
+/-- The semidirect product $`(A \otimes_{R} V) \rtimes D(A)` of the points of the vector group by
+the points of the diagonalizable group. -/
 private abbrev PointSemidirect (A : Type u) [CommRing A] [Algebra R A] :=
   Multiplicative (A ⊗[R] V) ⋊[(Comodule.pointsRepresentation (R := R)
     (H := MonoidAlgebra R X) (A := A) V).toMulAut] WithConv (MonoidAlgebra R X →ₐ[R] A)
 
 variable (ν) in
-/-- The identification of `A ⊗[R] V` with the points of `N`, as a homomorphism to the points of
-the ambient group. -/
+/-- The identification of $`A \otimes_{R} V` with the points of $`N`, as a homomorphism to the
+points of the ambient group. -/
 private noncomputable def vectorHom (A : Type u) [CommRing A] [Algebra R A] :
     Multiplicative (A ⊗[R] V) →* WithConv (H →ₐ[R] A) :=
   (Subgroup.subtype _).comp (ν A).toMonoidHom
@@ -122,21 +127,23 @@ variable (hlin : ∀ (A : Type u) [CommRing A] [Algebra R A]
       BialgHom.mapDomain π t * ν A (.ofAdd v) * (BialgHom.mapDomain π t)⁻¹)
 
 variable (π) in
-/-- The homomorphism `(v, t) ↦ ν(v) π^*(t)` from the points semidirect product to the points of
-the ambient group. -/
+/-- The homomorphism $`(v, t) \mapsto \nu(v) \pi^*(t)` from the points semidirect product to the
+points of the ambient group. -/
 private noncomputable def semidirectHom (A : Type u) [CommRing A] [Algebra R A] :
     PointSemidirect (R := R) (X := X) (V := V) A →* WithConv (H →ₐ[R] A) :=
   SemidirectProduct.lift (vectorHom ν A) (BialgHom.mapDomain π) fun t ↦
     MonoidHom.ext fun v ↦ by
       simpa [Representation.toMulAut_apply, vectorHom_apply] using hlin A t v.toAdd
 
-/-- The points cut out by a Hopf ideal of `H` over a commutative `R`-algebra `A`. -/
+/-- The points cut out by a Hopf ideal of {lean}`H` over a commutative {lean}`R`-algebra {lean}`A`.
+-/
 private noncomputable abbrev pts (K : HopfIdeal R H) (A : Type u) [CommRing A] [Algebra R A] :
     Subgroup (WithConv (H →ₐ[R] A)) :=
   CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of R H) K (CommAlgCat.of R A)
 
 include hlin in
-/-- `N(A) ⊔ T(A)` normalizes `N(A)`: the diagonalizable subgroup acts on `N` through `V`. -/
+/-- $`N(A) \sqcup T(A)` normalizes $`N(A)`: the diagonalizable subgroup acts on $`N` through
+{lean}`V`. -/
 private theorem sup_le_normalizer (A : Type u) [CommRing A] [Algebra R A] :
     pts I A ⊔ pts (kerOfSurjective π hπ) A ≤ Subgroup.normalizer (pts I A : Set _) := by
   refine sup_le Subgroup.le_normalizer (Subgroup.le_normalizer_iff.mpr fun x hx n hn ↦ ?_)
@@ -148,7 +155,7 @@ private theorem sup_le_normalizer (A : Type u) [CommRing A] [Algebra R A] :
   exact (ν A _).property
 
 include hlin in
-/-- Every point of `N(A) ⊔ T(A)` is `ν(v) π^*(t)`, the image of an element of the points
+/-- Every point of $`N(A) \sqcup T(A)` is $`\nu(v) \pi^*(t)`, the image of an element of the points
 semidirect product. -/
 private theorem exists_semidirectHom_eq (A : Type u) [CommRing A] [Algebra R A]
     {x : WithConv (H →ₐ[R] A)} (hx : x ∈ pts I A ⊔ pts (kerOfSurjective π hπ) A) :
@@ -162,7 +169,7 @@ private theorem exists_semidirectHom_eq (A : Type u) [CommRing A] [Algebra R A]
   exact ⟨⟨v, t⟩, by simp only [semidirectHom, lift_apply]⟩
 
 variable (J') in
-/-- The preimage of `T'(A)` in the points semidirect product. -/
+/-- The preimage of $`T'(A)` in the points semidirect product. -/
 private noncomputable def complement (A : Type u) [CommRing A] [Algebra R A] :
     Subgroup (PointSemidirect (R := R) (X := X) (V := V) A) :=
   (pts J' A).comap (semidirectHom π hlin A)
@@ -170,7 +177,7 @@ private noncomputable def complement (A : Type u) [CommRing A] [Algebra R A] :
 variable (hT' : I ⊔ J' = augmentation R H)
 
 include hT' in
-/-- An element of the complement is determined by its component in `D(A)`, since `N ∩ T'` is
+/-- An element of the complement is determined by its component in $`D(A)`, since $`N \cap T'` is
 trivial. -/
 private theorem eq_of_mem_complement (A : Type u) [CommRing A] [Algebra R A]
     {k k' : PointSemidirect (R := R) (X := X) (V := V) A} (hk : k ∈ complement J' hlin A)
@@ -197,8 +204,8 @@ variable (himage : ∀ (A : Type u) [CommRing A] [Algebra R A],
       CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of R H) J' (CommAlgCat.of R A))
 
 include himage in
-/-- Every point of `D(A)` is the component of an element of the complement, since
-`T(A) ≤ N(A) ⊔ T'(A)`. -/
+/-- Every point of $`D(A)` is the component of an element of the complement, since
+$`T(A) \le N(A) \sqcup T'(A)`. -/
 private theorem exists_mem_complement_right_eq (A : Type u) [CommRing A] [Algebra R A]
     (t : WithConv (MonoidAlgebra R X →ₐ[R] A)) :
     ∃ k ∈ complement J' hlin A, k.right = t := by
@@ -225,8 +232,8 @@ private theorem bijective_rightHom_comp_subtype (A : Type u) [CommRing A] [Algeb
       exact ⟨⟨k, hk⟩, by simp only [MonoidHom.comp_apply, Subgroup.coe_subtype,
         rightHom_eq_right]⟩⟩
 
-/-- The splitting of the points semidirect product whose image is the complement: it sends `t`
-to the unique element of the complement with component `t` in `D(A)`. -/
+/-- The splitting of the points semidirect product whose image is the complement: it sends $`t`
+to the unique element of the complement with component $`t` in $`D(A)`. -/
 private noncomputable abbrev complementSplitting (A : Type u) [CommRing A] [Algebra R A] :
     (toGroupExtension (Comodule.pointsRepresentation (R := R) (H := MonoidAlgebra R X)
       (A := A) V).toMulAut).Splitting :=
@@ -268,15 +275,16 @@ private theorem pointSemidirectMap_complementSplitting (A B : Type u) [CommRing 
 
 end Complement
 
-/-- **Complements of a vector group with linear action are conjugate.** Let `N` and `T'` be the
-closed subgroups of `Spec H` cut out by the Hopf ideals `I` and `J'`, and let `T` be the closed
-diagonalizable subgroup `D(X)` with surjective coordinate map `π : H →ₐc[R] R[X]`. Suppose that
-`T` acts linearly on `N`: the groups `A ⊗[R] V` of a comodule `V` over `R[X]` are identified with
-the points `N(A)` by isomorphisms `ν A`, natural in the commutative `R`-algebra `A` (`hν`), which
-carry the points action of `D(A)` to conjugation by the points of `T` (`hlin`). If `N ∩ T'` is
-trivial (`hT'`) and `T'` has the same image as `T` modulo `N`, that is
-`N(A) ⊔ T(A) = N(A) ⊔ T'(A)` for every `A` (`himage`), then `T'` is the conjugate of `T` by a
-rational point `y` of `N`.
+/-- *Complements of a vector group with linear action are conjugate.* Let $`N` and $`T'` be the
+closed subgroups of $`\operatorname{Spec} H` cut out by the Hopf ideals {lean}`I` and {lean}`J'`,
+and let $`T` be the closed diagonalizable subgroup $`D(X)` with surjective coordinate map $`\pi`, an
+$`R`-bialgebra homomorphism from $`H` to $`R[X]`,. Suppose that $`T` acts linearly on $`N`: the
+groups $`A \otimes_{R} V` of a comodule {lean}`V` over $`R[X]` are identified with the points
+$`N(A)` by isomorphisms $`\nu A`, natural in the commutative {lean}`R`-algebra $`A` ({lean}`hν`),
+which carry the points action of $`D(A)` to conjugation by the points of $`T` ({lean}`hlin`). If
+$`N \cap T'` is trivial ({lean}`hT'`) and $`T'` has the same image as $`T` modulo $`N`, that is
+$`N(A) \sqcup T(A) = N(A) \sqcup T'(A)` for every $`A` ({lean}`himage`), then $`T'` is the conjugate
+of $`T` by a rational point $`y` of $`N`.
 
 This is the vector-group step in the conjugacy of maximal tori in a connected solvable group
 (Milne, the proof of Theorem 16.33(d)). -/

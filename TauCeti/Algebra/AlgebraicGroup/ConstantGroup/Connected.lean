@@ -7,26 +7,27 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Basic
 public import TauCeti.RingTheory.Idempotents.Connected.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms from connected affine groups to finite constant groups
 
-Let `H` be the coordinate Hopf algebra of a connected affine group over a commutative ring
-`k`, and let `G` be a finite group. Every group-scheme morphism from `Spec H` to the constant
-group scheme attached to `G` is trivial. Contravariantly, every bialgebra morphism
+Let $`H` be the coordinate Hopf algebra of a connected affine group over a commutative ring $`k`,
+and let $`G` be a finite group. Every group-scheme morphism from $`\operatorname{Spec} H` to the
+constant group scheme attached to $`G` is trivial. Contravariantly, every bialgebra morphism
 
-```text
-  k^G ⟶ H
-```
+$$`k^G \longrightarrow H`
 
-is the composite of the counit of `k^G` and the unit of `H`.
+is the composite of the counit of $`k^G` and the unit of $`H`.
 The bialgebra statements also apply to finite monoids and affine monoid schemes.
 
-The proof uses the characteristic functions of the elements of `G`. Their images are
-idempotents in `H`, hence are zero or one because `Spec H` is connected. Compatibility with the
-counit determines which alternative occurs: the characteristic function of the identity maps to
-one, and all the others map to zero. The same computation shows that the induced map on points
-has constant value the identity.
+The proof uses the characteristic functions of the elements of $`G`. Their images are idempotents in
+$`H`, hence are zero or one because $`\operatorname{Spec} H` is connected. Compatibility with the
+counit determines which alternative occurs: the characteristic function of the identity maps to one,
+and all the others map to zero. The same computation shows that the induced map on points has
+constant value the identity.
 
 This is the connectedness input in the Lie--Kolchin induction. The derived subgroup first
 produces finitely many weight spaces permuted by the ambient group; the result here makes the
@@ -36,15 +37,15 @@ closure.
 
 ## Main declarations
 
-* `TauCeti.ConstantGroup.bialgHom_eq_unit_comp_counit_of_connected`: a morphism from
+* {forward}`TauCeti.ConstantGroup.bialgHom_eq_unit_comp_counit_of_connected`: a morphism from
   a connected affine group to a finite constant group is trivial in Hopf coordinates.
-* `TauCeti.ConstantGroup.point_comp_eq_one_of_connected`: the induced map on
+* {forward}`TauCeti.ConstantGroup.point_comp_eq_one_of_connected`: the induced map on
   algebra-valued points is constantly the identity.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.34 and Chapter 2.
-* T. A. Springer, *Linear Algebraic Groups*, Theorem 6.3.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.34 and Chapter 2.
+* T. A. Springer, _Linear Algebraic Groups_, Theorem 6.3.1.
 -/
 
 public section
@@ -61,11 +62,11 @@ variable {k : Type u} [CommRing k]
 variable {H : Type v} [CommRing H] [Bialgebra k H]
 variable (G : Type w) [Monoid G] [Finite G]
 
-/-- **Every morphism from a connected affine group to a finite constant group is
-trivial.**
+/-- *Every morphism from a connected affine group to a finite constant group is
+trivial.*
 
-In coordinate Hopf algebras, a morphism to the constant group attached to `G` is a bialgebra
-homomorphism from its function algebra to `H`. It is necessarily the counit followed by the
+In coordinate Hopf algebras, a morphism to the constant group attached to {lean}`G` is a bialgebra
+homomorphism from its function algebra to {lean}`H`. It is necessarily the counit followed by the
 unit. -/
 theorem bialgHom_eq_unit_comp_counit_of_connected
     (hconnected : ConnectedSpace (PrimeSpectrum H))

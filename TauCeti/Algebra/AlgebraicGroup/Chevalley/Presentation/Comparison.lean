@@ -27,7 +27,8 @@ elements $`T(s)` of $`\operatorname{St}` whose parameter $`s`, a character of th
 $`P`, is trivial on $`\Lambda(D)` ({name}`TauCeti.DynkinType.ChevalleyDatum.ker_steinbergLift`). A
 character trivial on $`\Lambda(D)` is trivial on $`\Lambda(E)`, so $`\ker \psi_D \le \ker \psi_E`,
 and $`\psi_E` factors through $`E'_D(K)`. The result is
-`elementaryComparison : E'_D(K) → E.points K`, the homomorphism with
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.elementaryComparison)}`elementaryComparison`
+$`: E'_D(K) \to E(K)`, the homomorphism with
 $`x_{\gamma}(u) \mapsto x_{\gamma}(u)` for every root $`\gamma`. Its image is $`E'_E(K)`, and its
 kernel is central, consisting of torus points on which every root is trivial; it is injective when
 the two lattices are equal.
@@ -473,9 +474,9 @@ theorem range_extendedElementaryComparison_of_surjective_torusRestriction
 
 variable (K) in
 /-- *Chevalley's comparison is an isomorphism for equal character lattices*: Chevalley data of the
-same type with $`\Lambda(E) = \Lambda(D)` have isomorphic groups `E_D(K) ≃* E_E(K)` over every field
-{lean}`K`, by the isomorphism matching every root subgroup and restricting characters on the actual
-torus. -/
+same type with $`\Lambda(E) = \Lambda(D)` have isomorphic groups $`E_D(K) \simeq_{*} E_E(K)` over
+every field {lean}`K`, by the isomorphism matching every root subgroup and restricting characters
+on the actual torus. -/
 noncomputable def extendedElementaryComparisonEquiv (heq : E.weightLattice = D.weightLattice) :
     D.extendedElementarySubgroup K ≃* E.extendedElementarySubgroup K :=
   (MonoidHom.ofInjective (extendedElementaryComparison_injective E heq)).trans

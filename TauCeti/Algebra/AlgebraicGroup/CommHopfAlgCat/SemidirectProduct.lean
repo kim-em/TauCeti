@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.Product
 public import TauCeti.CategoryTheory.Monoidal.SemidirectProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate Hopf algebras of semidirect products
@@ -20,20 +23,23 @@ algebra-valued points.
 
 ## Main declarations
 
-* `TauCeti.GrpObj.Action.coordinateHopfAlgebra`: the coordinate Hopf algebra of an internal
+* {forward}`TauCeti.GrpObj.Action.coordinateHopfAlgebra`: the coordinate Hopf algebra of an internal
   semidirect product.
-* `TauCeti.GrpObj.Action.coordinateAlgEquiv`: its underlying tensor-product coordinate algebra.
-* `TauCeti.GrpObj.Action.coordinateInl` and `coordinateInr`: the coordinate morphisms representing
-  the two factor inclusions.
-* `TauCeti.GrpObj.Action.pointMulEquiv_mapDomain_coordinateInl` and
-  `pointMulEquiv_mapDomain_coordinateInr`: their formulas under the semidirect-product point
-  equivalence.
+* {forward}`TauCeti.GrpObj.Action.coordinateAlgEquiv`: its underlying tensor-product coordinate
+  algebra.
+* {forward}`TauCeti.GrpObj.Action.coordinateInl` and
+  {forward (full := TauCeti.GrpObj.Action.coordinateInr)}`coordinateInr`: the coordinate morphisms
+  representing the two factor inclusions.
+* {forward}`TauCeti.GrpObj.Action.pointMulEquiv_mapDomain_coordinateInl` and
+  {forward (full := TauCeti.GrpObj.Action.pointMulEquiv_mapDomain_coordinateInr)}`pointMulEquiv_mapDomain_coordinateInr`:
+  their formulas under the semidirect-product point equivalence.
 
 ## See also
 
-* `Mathlib.Algebra.Category.CommHopfAlgCat`: the equivalence
-  `commHopfAlgCatEquivCogrpCommAlgCat`.
-* `TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda`: the group-object Yoneda equivalence.
+* {module}`Mathlib.Algebra.Category.CommHopfAlgCat`: the equivalence
+  {name}`commHopfAlgCatEquivCogrpCommAlgCat`.
+* {module}`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda`: the group-object Yoneda
+  equivalence.
 -/
 
 public section
@@ -85,7 +91,7 @@ noncomputable def coordinateInr
     A.coordinateHopfAlgebra ⟶ K :=
   (commHopfAlgCatEquivCogrpCommAlgCat k).inverse.map (op A.inr)
 
-/-- The represented group-object morphism associated to `coordinateInl` is the canonical
+/-- The represented group-object morphism associated to {name}`coordinateInl` is the canonical
 inclusion of the normal factor. -/
 @[simp]
 theorem grpObjMap_coordinateInl
@@ -97,7 +103,7 @@ theorem grpObjMap_coordinateInl
   rw [CommHopfAlgCat.Hom.grpObjMap_unop]
   rfl
 
-/-- The represented group-object morphism associated to `coordinateInr` is the canonical
+/-- The represented group-object morphism associated to {name}`coordinateInr` is the canonical
 inclusion of the acting factor. -/
 @[simp]
 theorem grpObjMap_coordinateInr
@@ -120,7 +126,7 @@ private theorem grpObjPointsMulEquiv_symm_mapDomain {B C : _root_.CommHopfAlgCat
   simpa only [CommHopfAlgCat.Hom.mapPointsFunctor_app_apply, BialgHom.mapDomain_apply,
     MulEquiv.apply_symm_apply] using hnat.symm
 
-/-- Under the point equivalence for a semidirect product, precomposition with `coordinateInl`
+/-- Under the point equivalence for a semidirect product, precomposition with {name}`coordinateInl`
 is the ordinary inclusion of the normal factor. -/
 theorem pointMulEquiv_mapDomain_coordinateInl
     (A : GrpObj.Action (CommHopfAlgCat.grpObj K) (CommHopfAlgCat.grpObj H))
@@ -145,7 +151,7 @@ theorem pointMulEquiv_mapDomain_coordinateInl
     rw [A.grpObjMap_coordinateInl]
   rw [hcat, A.pointMulEquiv_comp_inl]
 
-/-- Under the point equivalence for a semidirect product, precomposition with `coordinateInr`
+/-- Under the point equivalence for a semidirect product, precomposition with {name}`coordinateInr`
 is the ordinary inclusion of the acting factor. -/
 theorem pointMulEquiv_mapDomain_coordinateInr
     (A : GrpObj.Action (CommHopfAlgCat.grpObj K) (CommHopfAlgCat.grpObj H))

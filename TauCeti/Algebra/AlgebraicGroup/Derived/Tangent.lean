@@ -18,29 +18,32 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Smooth
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Tangent
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.FormallySmooth
 
+set_option doc.verso true
+
 /-!
 # Tangent spaces of the affine abelianization
 
-For a geometrically reduced affine group of finite type over a field, the kernel of the
-differential of the affine abelianization is the Lie algebra of the scheme-theoretic derived
-subgroup. Consequently every bracket of ambient tangent vectors lies in that Lie algebra:
-`[Lie G, Lie G] ⊆ Lie([G,G])`. If the ambient group is smooth, the abelianization projection
-is smooth and its differential is surjective. Thus differentiating the abelianization gives
-an exact sequence of Lie algebras, in every characteristic.
+For a geometrically reduced affine group of finite type over a field, the kernel of the differential
+of the affine abelianization is the Lie algebra of the scheme-theoretic derived subgroup.
+Consequently every bracket of ambient tangent vectors lies in that Lie algebra:
+$`[\operatorname{Lie} G, \operatorname{Lie} G] \subseteq \operatorname{Lie}([G,G])`. If the ambient
+group is smooth, the abelianization projection is smooth and its differential is surjective. Thus
+differentiating the abelianization gives an exact sequence of Lie algebras, in every characteristic.
 
 The containment does not assert equality with the derived Lie ideal. In positive
 characteristic such an equality requires additional care. All tangent results allow values
 in any commutative coefficient algebra, including nonreduced algebras.
 
-The construction combines the affine abelianization of `Derived.Abelianization`, the exact
-coinvariant-kernel theorem, and the tangent-kernel comparison. Smoothness uses the geometric
-derived-subgroup theorem and the smooth-kernel criterion for faithfully flat homomorphisms.
+The construction combines the affine abelianization of
+{module}`TauCeti.Algebra.AlgebraicGroup.Derived.Abelianization`, the exact coinvariant-kernel
+theorem, and the tangent-kernel comparison. Smoothness uses the geometric derived-subgroup theorem
+and the smooth-kernel criterion for faithfully flat homomorphisms.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d and Chapter 10.
-* A. Borel, *Linear Algebraic Groups*, §§2 and 3.
-* `LieHom.quotKerEquivOfSurjective` from `TauCeti.Algebra.Lie.Quotient`.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d and Chapter 10.
+* A. Borel, _Linear Algebraic Groups_, §§2 and 3.
+* {name}`LieHom.quotKerEquivOfSurjective` from {module}`TauCeti.Algebra.Lie.Quotient`.
 -/
 
 public section
@@ -124,9 +127,9 @@ theorem surjective_derivationCompLieHom_coinvariantsι_derivedDefiningIdeal
   exact derivationCompLieHom_surjective_of_formallySmooth _
     (smooth_coinvariantsι_derivedDefiningIdeal H).formallySmooth
 
-/-- The Lie algebra of the affine abelianization is the ambient Lie algebra modulo the
-Lie algebra of the group-theoretic derived subgroup. This quotient is by `Lie([G,G])`,
-without identifying it with the abstract derived ideal `[Lie G, Lie G]`. -/
+/-- The Lie algebra of the affine abelianization is the ambient Lie algebra modulo the Lie algebra
+of the group-theoretic derived subgroup. This quotient is by $`\operatorname{Lie}([G,G])`, without
+identifying it with the abstract derived ideal $`[\operatorname{Lie} G, \operatorname{Lie} G]`. -/
 noncomputable def abelianizationLieEquiv [Algebra.Smooth k H] :
     letI := (coinvariants (isNormal_derivedDefiningIdeal H)).hopfAlgebra
     (Derivation k H (Bialgebra.CounitAlgebra k H B) ⧸

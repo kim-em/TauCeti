@@ -8,20 +8,22 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Kernel
 public import TauCeti.Algebra.MonoidAlgebra.Etale
 
+set_option doc.verso true
+
 /-!
 # Étale kernels of diagonalizable-group morphisms
 
-The kernel of `D(N) → D(M)` associated to a character homomorphism `p : M →* N`
-is `D(N / range p)`. This kernel is étale if the order of the character cokernel is invertible in
-the base ring; over a field the converse holds as well, and forces the cokernel to be finite.
-Thus the criterion detects separable versus infinitesimal kernels of isogenies,
-without assuming either ambient diagonalizable group is smooth.
+The kernel of $`D(N) \to D(M)` associated to a character homomorphism $`p \colon M \to N` is
+$`D(N / \operatorname{range}(p))`. This kernel is étale if the order of the character cokernel is
+invertible in the base ring; over a field the converse holds as well, and forces the cokernel to be
+finite. Thus the criterion detects separable versus infinitesimal kernels of isogenies, without
+assuming either ambient diagonalizable group is smooth.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12, diagonalizable groups.
+* J. S. Milne, _Algebraic Groups_ (2017), §12, diagonalizable groups.
 
-The comparison uses `TauCeti.DiagonalizableGroup.kernelCoordinateIso`.
+The comparison uses {name}`TauCeti.DiagonalizableGroup.kernelCoordinateIso`.
 -/
 
 public section

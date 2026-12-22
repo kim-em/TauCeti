@@ -9,29 +9,32 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 public import TauCeti.Algebra.Bialgebra.MonoidAlgebra.GroupLike
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 
+set_option doc.verso true
+
 /-!
 # The normalizer action on characters
 
-For a closed diagonalizable subgroup `D(X) → G`, a rational point normalizing the subgroup
-induces an automorphism of `X` by pullback along inverse conjugation. These automorphisms form
+For a closed diagonalizable subgroup $`D(X) \to G`, a rational point normalizing the subgroup
+induces an automorphism of $`X` by pullback along inverse conjugation. These automorphisms form
 a group homomorphism, with the variance suited to the action on weight spaces. Points of the
 diagonalizable subgroup act trivially on characters. The kernel consists exactly of normalizing
 points whose conjugation restricts to the identity on the subgroup scheme.
 
 Normalization means stabilization of the defining Hopf ideal, not normalization of rational
 points alone. Thus the construction detects the subgroup scheme, including nonreduced ones.
-The coordinate map is assumed surjective, expressing that `D(X) → G` is a closed immersion.
+The coordinate map is assumed surjective, expressing that $`D(X) \to G` is a closed immersion.
 The base has connected prime spectrum, as required to recover characters from group-like
 elements. Neither smoothness nor finite generation is required.
 
-The construction transports the restricted conjugation `HopfIdeal.quotientPointConjugation`
-along `HopfIdeal.kerLiftBialgEquiv` and uses `TauCeti.MonoidAlgebra.groupLikeEquiv` to recover the
-character automorphism.
+The construction transports the restricted conjugation
+{name (full := TauCeti.HopfIdeal.quotientPointConjugation)}`HopfIdeal.quotientPointConjugation`
+along {name (full := TauCeti.HopfIdeal.kerLiftBialgEquiv)}`HopfIdeal.kerLiftBialgEquiv` and uses
+{name}`TauCeti.MonoidAlgebra.groupLikeEquiv` to recover the character automorphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
 -/
 
 public section
@@ -59,9 +62,9 @@ theorem mem_normalizerPoints (g : WithConv (H →ₐ[R] R)) :
       (HopfIdeal.kerOfSurjective π hπ).conjugate g = HopfIdeal.kerOfSurjective π hπ := by
   rw [normalizerPoints, MulAction.mem_stabilizer_iff, HopfIdeal.smul_eq_conjugate]
 
-/-- **A point satisfying a normalization equation normalizes the subgroup scheme.** If inverse
-conjugation by `g` restricts to the closed diagonalizable subgroup as the coordinate map of an
-automorphism `w` of its character group, then `g` stabilizes the defining Hopf ideal. -/
+/-- *A point satisfying a normalization equation normalizes the subgroup scheme.* If inverse
+conjugation by {lean}`g` restricts to the closed diagonalizable subgroup as the coordinate map of an
+automorphism {lean}`w` of its character group, then {lean}`g` stabilizes the defining Hopf ideal. -/
 theorem mem_normalizerPoints_of_comp_eq (g : WithConv (H →ₐ[R] R)) (w : X ≃* X)
     (hg : π.toAlgHom.comp (HopfAlgebra.pointConjugationAlgHom g⁻¹) =
       (MonoidAlgebra.domCongr R R w).toAlgHom.comp π.toAlgHom) :
@@ -214,7 +217,7 @@ theorem normalizerCharacterHom_unique (g : normalizerPoints π hπ) (w : X ≃* 
   apply MonoidAlgebra.single_left_injective (R := R) (M := X) one_ne_zero
   simpa using AlgHom.congr_fun he (MonoidAlgebra.single x 1)
 
-/-- A point satisfying the normalization equation for `w` acts on characters by `w`. -/
+/-- A point satisfying the normalization equation for {lean}`w` acts on characters by {lean}`w`. -/
 theorem normalizerCharacterHom_of_comp_eq (g : WithConv (H →ₐ[R] R)) (w : X ≃* X)
     (hg : π.toAlgHom.comp (HopfAlgebra.pointConjugationAlgHom g⁻¹) =
       (MonoidAlgebra.domCongr R R w).toAlgHom.comp π.toAlgHom) :

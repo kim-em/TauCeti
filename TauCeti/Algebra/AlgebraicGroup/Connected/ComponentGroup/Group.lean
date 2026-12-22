@@ -6,43 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group structure on connected components of an affine group
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over an algebraically closed
-field. Every connected component of `Spec H` contains a rational point, and two rational points
-lie in the same component exactly when they differ by a point of the identity component. Thus the
-canonical equivalence
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over an algebraically closed
+field. Every connected component of $`\operatorname{Spec} H` contains a rational point, and two
+rational points lie in the same component exactly when they differ by a point of the identity
+component. Thus the canonical equivalence
 
-```text
+```
 H(k) / H⁰(k) ≃ ConnectedComponents (Spec H)
 ```
 
 transports the quotient-group structure to the connected components. This file records that
 structure and its characteristic API: the component of a product is the product of the
 components, and the component map from rational points is a surjective group homomorphism whose
-kernel is exactly `H⁰(k)`.
+kernel is exactly $`H^0(k)`.
 
-This is the group-theoretic input for representing `π₀(H)` by the finite constant group scheme
+This is the group-theoretic input for representing $`\pi_0(H)` by the finite constant group scheme
 on the connected components. The coordinate-algebra comparison additionally needs the orthogonal
 component-idempotent decomposition.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.instGroupConnectedComponents`: the component-group structure
-  on `ConnectedComponents (PrimeSpectrum H)`.
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentGroupPointsMulEquivConnectedComponents`: the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.instGroupConnectedComponents`: the component-group
+  structure on {name}`ConnectedComponents` of {name}`PrimeSpectrum` $`H`.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentGroupPointsMulEquivConnectedComponents`: the
   multiplicative equivalence from the rational pointwise quotient to connected components.
-* `TauCeti.FiniteTypeCommHopfAlgCat.rationalComponentMap`: the surjective homomorphism sending a
-  rational point to its connected component.
-* `TauCeti.FiniteTypeCommHopfAlgCat.rationalComponentMap_ker`: its kernel is the rational points
-  of the identity component.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.rationalComponentMap`: the surjective homomorphism
+  sending a rational point to its connected component.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.rationalComponentMap_ker`: its kernel is the rational
+  points of the identity component.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37 and Section 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 6.7 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37 and Section 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 6.7 and 14.
 -/
 
 public section
@@ -59,14 +62,14 @@ attribute [local instance] componentGroupPointsGroup
 
 /-- The group structure on the connected components of the spectrum of a finite-type affine
 group. It is characterized by the requirement that the canonical bijection from
-`H(k) / H⁰(k)` be multiplicative. -/
+$`H(k) / H^0(k)` be multiplicative. -/
 noncomputable instance instGroupConnectedComponents
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     Group (ConnectedComponents (PrimeSpectrum H)) :=
   (componentGroupPointsEquivConnectedComponents H).symm.group
 
-/-- The component group of the closed subgroup cut out by a Hopf ideal `I`. This is
-`instGroupConnectedComponents` for the quotient: `FiniteTypeCommHopfAlgCat.quotient` is
+/-- The component group of the closed subgroup cut out by a Hopf ideal {lean}`I`. This is
+{name}`instGroupConnectedComponents` for the quotient: {name}`FiniteTypeCommHopfAlgCat.quotient` is
 reducible, so instance search sees the quotient ring rather than a bundled finite-type Hopf
 algebra and does not find the general instance by itself. -/
 noncomputable instance instGroupConnectedComponentsQuotient
@@ -202,7 +205,7 @@ theorem rationalComponentMap_surjective (H : FiniteTypeCommHopfAlgCat.{u, u} k) 
     componentGroupPointsMk_surjective H
 
 /-- A rational point maps to the identity component exactly when it belongs to the rational
-points of `H⁰`. -/
+points of $`H^0`. -/
 @[simp]
 theorem rationalComponentMap_eq_one_iff (H : FiniteTypeCommHopfAlgCat.{u, u} k)
     (g : HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k)) :

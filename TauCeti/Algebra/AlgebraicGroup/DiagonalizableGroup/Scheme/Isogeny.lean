@@ -8,22 +8,25 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Isogeny
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Basic
 import TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character criterion for diagonalizable group-scheme isogenies
 
-For finitely generated commutative character groups, `groupSchemeMap` is a central
-isogeny exactly when the character homomorphism is injective with finite cokernel.
-This transports the coordinate-algebra criterion to the existing diagonalizable
-group-scheme functor. In particular, the surjectivity assertion is scheme-theoretic,
-and the kernel is central on points valued in every test scheme.
+For finitely generated commutative character groups,
+{forward_lean (ns := TauCeti.DiagonalizableGroup)}`groupSchemeMap` is a central isogeny exactly when
+the character homomorphism is injective with finite cokernel. This transports the coordinate-algebra
+criterion to the existing diagonalizable group-scheme functor. In particular, the surjectivity
+assertion is scheme-theoretic, and the kernel is central on points valued in every test scheme.
 
 The sufficient direction holds over any commutative base ring; the converse needs a
 nonzero base. No smoothness assumption or restriction on the characteristic is imposed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12, especially Theorem 12.9.
+* J. S. Milne, _Algebraic Groups_ (2017), §12, especially Theorem 12.9.
 -/
 
 public section

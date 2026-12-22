@@ -14,6 +14,8 @@ public import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.Algebra.TensorProduct.Galois
 import Mathlib.Topology.Algebra.OpenSubgroup
 
+set_option doc.verso true
+
 /-!
 # Galois action and fields of definition of cocharacter conjugacy classes
 
@@ -26,7 +28,7 @@ an integral extension, the stabilizer is open in the Krull topology. Over a Galo
 field of definition then has finite degree over the base, and its fixing subgroup is the class
 stabilizer. A group homomorphism over the base can only shrink the field of definition.
 
-See J. S. Milne, *Introduction to Shimura varieties*, §12.
+See J. S. Milne, _Introduction to Shimura varieties_, §12.
 -/
 
 public section

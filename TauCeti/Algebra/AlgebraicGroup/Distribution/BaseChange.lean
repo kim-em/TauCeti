@@ -10,23 +10,26 @@ public import TauCeti.LinearAlgebra.Dual.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.BaseChange
 import Mathlib.RingTheory.TensorProduct.Quotient
 
+set_option doc.verso true
+
 /-!
 # Base change of jets and distributions
 
-For a commutative bialgebra `A` over a commutative ring `R`, the jets at the identity are
-`A ⧸ I ^ (n + 1)`, where `I` is the augmentation ideal. Their formation commutes with every
-scalar extension `R → S`, without a flatness hypothesis on either algebra. This follows from
+For a commutative bialgebra $`A` over a commutative ring $`R`, the jets at the identity are
+$`A / I^{n + 1}`, where $`I` is the augmentation ideal. Their formation commutes with every
+scalar extension $`R \to S`, without a flatness hypothesis on either algebra. This follows from
 right exactness of tensor products and the fact that the counit is split by the unit.
 
-When the jets are finite projective over `R`, their duals commute with scalar extension too.
-Thus distributions of each order commute with arbitrary base change under this hypothesis.
-The comparison sends `s ⊗ μ` to the distribution whose value at `t ⊗ a` is
-`s * t * algebraMap R S (μ a)`. No smoothness or finite type is needed for the jet comparison;
-finite projectivity is an explicit hypothesis only for the comparison of duals.
+When the jets are finite projective over $`R`, their duals commute with scalar extension too. Thus
+distributions of each order commute with arbitrary base change under this hypothesis. The comparison
+sends $`s \otimes \mu` to the distribution whose value at $`t \otimes a` is
+$`s \cdot t \cdot \operatorname{algebraMap}_{R,S}(\mu(a))`. No smoothness or finite type is needed
+for the jet comparison; finite projectivity is an explicit hypothesis only for the comparison of
+duals.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition, Part I, §7.1–7.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition, Part I, §7.1–7.4.
 -/
 
 public section
@@ -49,7 +52,7 @@ noncomputable def jetBaseChangeEquiv (n : ℕ) :
 
 variable {R S A}
 
-/-- The jet comparison sends the tensor of a scalar and the class of `a` to the class of
+/-- The jet comparison sends the tensor of a scalar and the class of {lean}`a` to the class of
 their tensor. -/
 @[simp]
 theorem jetBaseChangeEquiv_tmul_mk (n : ℕ) (s : S) (a : A) :
@@ -66,8 +69,8 @@ theorem jetBaseChangeEquiv_symm_mk_tmul (n : ℕ) (s : S) (a : A) :
 
 variable (R S A)
 
-/-- Scalar extension of distributions of order at most `n`. It is an equivalence when the
-order-`n` jet module is finite projective. -/
+/-- Scalar extension of distributions of order at most {lean}`n`. It is an equivalence when the
+order-{lean}`n` jet module is finite projective. -/
 noncomputable def distributionsBaseChange (n : ℕ) :
     S ⊗[R] distributions R A n →ₗ[S] distributions S (S ⊗[R] A) n :=
   (distributionsEquivDual S (S ⊗[R] A) n).symm.toLinearMap ∘ₗ
@@ -113,8 +116,8 @@ theorem coe_distributionsBaseChange_tmul_one (n : ℕ) (s : S) :
 
 variable (R S A)
 
-/-- Distributions of order at most `n` commute with every scalar extension when the jets of
-order `n` are finite projective. -/
+/-- Distributions of order at most {lean}`n` commute with every scalar extension when the jets of
+order {lean}`n` are finite projective. -/
 noncomputable def distributionsBaseChangeEquiv (n : ℕ)
     [Module.Finite R (A ⧸ AugmentationIdeal R A ^ (n + 1))]
     [Module.Projective R (A ⧸ AugmentationIdeal R A ^ (n + 1))] :

@@ -10,77 +10,87 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation.Basic
 import TauCeti.CategoryTheory.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Yoneda theory for the functor of points
 
-The underlying type-valued functor of points of a commutative Hopf algebra `H` is
-corepresented by `H` as a commutative algebra. Concretely, a morphism
-`CommAlgCat.of R H ⟶ A` is the same data as an `A`-valued point
-`WithConv (H →ₐ[R] A)`.
+The underlying type-valued functor of points of a commutative Hopf algebra $`H` is
+corepresented by $`H` as a commutative algebra. Concretely, a morphism in
+{name}`CommAlgCat` from $`H` (as the object {name}`CommAlgCat.of`$`\ R\ H`) to $`A` is the same
+data as an $`A`-valued point the convolution wrapper {name}`WithConv` of
+the $`R`-algebra homomorphisms from $`H` to $`A`.
 
-This file packages that tautological equivalence as a `Functor.CorepresentableBy`, exposes
-the resulting coyoneda isomorphism, and proves that the contravariant
-`CommHopfAlgCat.pointsFunctor` is fully faithful. The group-valued result identifies the
-points functor with group-object Yoneda, after transporting commutative Hopf algebras to
-cogroup commutative algebras and removing a double opposite. Its essential image consists
-exactly of the group-valued functors whose underlying type-valued functor is corepresentable.
+This file packages that tautological equivalence as a
+{name (full := CategoryTheory.Functor.CorepresentableBy)}`Functor.CorepresentableBy`, exposes the
+resulting coyoneda isomorphism, and proves that the contravariant
+{name (full := TauCeti.CommHopfAlgCat.pointsFunctor)}`CommHopfAlgCat.pointsFunctor` is fully
+faithful. The group-valued result identifies the points functor with group-object Yoneda, after
+transporting commutative Hopf algebras to cogroup commutative algebras and removing a double
+opposite. Its essential image consists exactly of the group-valued functors whose underlying
+type-valued functor is corepresentable.
 
-The corepresenting object and value algebras live in the same universe as `H`. Universe
-transport for a points functor valued in a different universe is deliberately left to the
-later universe-lifting bridge; `shrinkYonedaGrp` supplies only the group-valued hom-set
+The corepresenting object and value algebras live in the same universe as $`H`. Universe transport
+for a points functor valued in a different universe is deliberately left to the later
+universe-lifting bridge; {forward}`TauCeti.shrinkYonedaGrp` supplies only the group-valued hom-set
 shrinking part.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.pointsHomEquiv`: a morphism out of the coordinate algebra is the same
-  data as a point, with the computation rules in both directions.
-* `TauCeti.HopfAlgebra.pointsCorepresentableBy`: the underlying type-valued points functor is
-  corepresented by the coordinate algebra.
-* `TauCeti.HopfAlgebra.coyonedaObjIsoPointsFunctorForget`: the corresponding coyoneda
+* {forward}`TauCeti.HopfAlgebra.pointsHomEquiv`: a morphism out of the coordinate algebra is the
+  same data as a point, with the computation rules in both directions.
+* {forward}`TauCeti.HopfAlgebra.pointsCorepresentableBy`: the underlying type-valued points functor
+  is corepresented by the coordinate algebra.
+* {forward}`TauCeti.HopfAlgebra.coyonedaObjIsoPointsFunctorForget`: the corresponding coyoneda
   isomorphism.
-* `TauCeti.HopfAlgebra.pointsFunctorForget_isCorepresentable`: the discoverable
+* {forward}`TauCeti.HopfAlgebra.pointsFunctorForget_isCorepresentable`: the discoverable
   corepresentability instance.
-* `TauCeti.HopfAlgebra.pointsGroupPresheaf` and `TauCeti.HopfAlgebra.pointsPresheaf`: the
-  group- and type-valued points functors as presheaves on opposite commutative algebras.
-* `TauCeti.HopfAlgebra.pointsPresheaf_map_apply`: restriction in the points presheaf
+* {forward}`TauCeti.HopfAlgebra.pointsGroupPresheaf` and
+  {forward}`TauCeti.HopfAlgebra.pointsPresheaf`: the group- and type-valued points functors as
+  presheaves on opposite commutative algebras.
+* {forward}`TauCeti.HopfAlgebra.pointsPresheaf_map_apply`: restriction in the points presheaf
   post-composes with the morphism of value algebras.
-* `CommHopfAlgCat.pointsRightMul`: right multiplication by an `R`-point, as a natural
+* {forward}`CommHopfAlgCat.pointsRightMul`: right multiplication by an $`R`-point, as a natural
   endomorphism of the universe-lifted points presheaf.
-* `TauCeti.CommHopfAlgCat.groupYonedaPointsFunctor`: the group-object Yoneda model of the
+* {forward}`TauCeti.CommHopfAlgCat.groupYonedaPointsFunctor`: the group-object Yoneda model of the
   functor of points.
-* `TauCeti.CommHopfAlgCat.groupYonedaPointsHomEquiv`: the carrier equivalence from the opaque
-  group-Yoneda model to algebra morphisms.
-* `TauCeti.CommHopfAlgCat.grpObjPointsMulEquiv`: generalized points of the represented group
-  object are its convolution points.
-* `TauCeti.CommHopfAlgCat.grpObj_conj_unop_hom`: categorical conjugation unops to the coordinate
-  conjugation algebra map.
-* `TauCeti.CommHopfAlgCat.groupYonedaPointsFunctorIso`: the group-valued Yoneda model is
+* {forward}`TauCeti.CommHopfAlgCat.groupYonedaPointsHomEquiv`: the carrier equivalence from the
+  opaque group-Yoneda model to algebra morphisms.
+* {forward}`TauCeti.CommHopfAlgCat.grpObjPointsMulEquiv`: generalized points of the represented
+  group object are its convolution points.
+* {forward}`TauCeti.CommHopfAlgCat.grpObj_conj_unop_hom`: categorical conjugation unops to the
+  coordinate conjugation algebra map.
+* {forward}`TauCeti.CommHopfAlgCat.groupYonedaPointsFunctorIso`: the group-valued Yoneda model is
   naturally isomorphic to the existing points functor.
-* `TauCeti.CommHopfAlgCat.pointsFunctor_faithful` and
-  `TauCeti.CommHopfAlgCat.pointsFunctor_full`: points recover coordinate Hopf algebra
+* {forward}`TauCeti.CommHopfAlgCat.pointsFunctor_faithful` and
+  {forward}`TauCeti.CommHopfAlgCat.pointsFunctor_full`: points recover coordinate Hopf algebra
   morphisms.
-* `TauCeti.CommHopfAlgCat.isIso_of_isIso_mapPointsFunctor`: a coordinate morphism is an
+* {forward}`TauCeti.CommHopfAlgCat.isIso_of_isIso_mapPointsFunctor`: a coordinate morphism is an
   isomorphism when its induced natural map on points is an isomorphism.
-* `TauCeti.CommHopfAlgCat.mapPointsFunctor_app_bijective_of_isIso`: conversely, an isomorphism
-  of coordinate Hopf algebras is bijective on points.
-* `TauCeti.CommHopfAlgCat.homOfPointsMap`: the coordinate morphism a natural map of points
-  functors comes from, with `TauCeti.CommHopfAlgCat.mapPointsFunctor_homOfPointsMap` its
-  defining property, `TauCeti.CommHopfAlgCat.homOfPointsMap_mapPointsFunctor` the converse
-  recovery law, and `TauCeti.CommHopfAlgCat.homOfPointsMap_id` and
-  `TauCeti.CommHopfAlgCat.homOfPointsMap_comp` its functoriality. This is the form in which
+* {forward}`TauCeti.CommHopfAlgCat.mapPointsFunctor_app_bijective_of_isIso`: conversely, an
+  isomorphism of coordinate Hopf algebras is bijective on points.
+* {forward}`TauCeti.CommHopfAlgCat.homOfPointsMap`: the coordinate morphism a natural map of points
+  functors comes from, with {forward}`TauCeti.CommHopfAlgCat.mapPointsFunctor_homOfPointsMap` its
+  defining property, {forward}`TauCeti.CommHopfAlgCat.homOfPointsMap_mapPointsFunctor` the converse
+  recovery law, and {forward}`TauCeti.CommHopfAlgCat.homOfPointsMap_id` and
+  {forward}`TauCeti.CommHopfAlgCat.homOfPointsMap_comp` its functoriality. This is the form in which
   fullness is used downstream, where a group-scheme morphism is built from its natural action
   on points.
-* `TauCeti.CommHopfAlgCat.essImage_pointsFunctor`: the essential image consists exactly of
+* {forward}`TauCeti.CommHopfAlgCat.essImage_pointsFunctor`: the essential image consists exactly of
   group functors with corepresentable underlying functor.
 
 ## References
 
-This file reuses Mathlib's `Functor.CorepresentableBy`, `ConcreteCategory.homEquiv`, and
-`WithConv.equiv`. Stating the corepresenting equivalence separately, at the type of points, follows
-Mathlib's `CategoryTheory.Functor.RepresentableBy.homEquiv'`, which plays the same role for a
-representable functor of the form `F ⋙ forget D`. The group-valued result uses Mathlib's
-Hopf-algebra/cogroup equivalence, `CategoryTheory.yonedaGrp`, and its essential-image theorem.
+This file reuses Mathlib's
+{name (full := CategoryTheory.Functor.CorepresentableBy)}`Functor.CorepresentableBy`,
+{name (full := CategoryTheory.ConcreteCategory.homEquiv)}`ConcreteCategory.homEquiv`, and
+{name}`WithConv.equiv`. Stating the corepresenting equivalence separately, at the type of points,
+follows Mathlib's {name}`CategoryTheory.Functor.RepresentableBy.homEquiv'`, which plays the same
+role for a representable functor of the form $`F \ggg \operatorname{forget}(D)`. The group-valued
+result uses Mathlib's Hopf-algebra/cogroup equivalence, {name}`CategoryTheory.yonedaGrp`, and its
+essential-image theorem.
 -/
 
 public section
@@ -98,17 +108,18 @@ universe u' v'
 
 variable {C : Type u'} [Category.{v'} C] {F : C ⥤ Type v'} {X : C}
 
-/-- Mathlib's `Functor.CorepresentableBy.toIso` is `Functor.corepresentableByEquiv`, whose
-components are the isomorphisms `Equiv.toIso` attached to `homEquiv`. This local lemma is the
-one place that unfolds that implementation, so the component lemmas below reduce to the
+/-- Mathlib's {name}`Functor.CorepresentableBy.toIso` is {name}`Functor.corepresentableByEquiv`,
+whose components are the isomorphisms {name}`Equiv.toIso` attached to
+{name (full := CategoryTheory.Functor.CorepresentableBy.homEquiv)}`homEquiv`. This local lemma is
+the one place that unfolds that implementation, so the component lemmas below reduce to the
 corepresenting equivalence. -/
 private theorem corepresentableBy_toIso_hom_app (e : F.CorepresentableBy X) (Y : C)
     (f : X ⟶ Y) : e.toIso.hom.app Y f = e.homEquiv f := by
   simp only [Functor.CorepresentableBy.toIso, Functor.corepresentableByEquiv, Equiv.coe_fn_mk,
     NatIso.ofComponents_hom_app, Equiv.toIso_hom_hom_apply]
 
-/-- The inverse form of `corepresentableBy_toIso_hom_app`, obtained from it by applying the
-injective map `homEquiv`. -/
+/-- The inverse form of {name}`corepresentableBy_toIso_hom_app`, obtained from it by applying the
+injective map {name (full := CategoryTheory.Functor.CorepresentableBy.homEquiv)}`homEquiv`. -/
 private theorem corepresentableBy_toIso_inv_app (e : F.CorepresentableBy X) (Y : C)
     (y : F.obj Y) : e.toIso.inv.app Y y = e.homEquiv.symm y :=
   e.homEquiv.injective <| by
@@ -120,25 +131,28 @@ namespace HopfAlgebra
 
 variable {R : Type u} [CommRing R]
 
-/-- The tautological equivalence between morphisms of commutative `R`-algebras
-`CommAlgCat.of R H ⟶ A` and `A`-valued points of `H`: both are the algebra homomorphism
-`H →ₐ[R] A` underlying the morphism.
+/-- The tautological equivalence between morphisms of commutative {lean}`R`-algebras
+{lean}`CommAlgCat.of R H ⟶ A` and {lean}`A`-valued points of {lean}`H`: both are the algebra
+homomorphism {lean}`H →ₐ[R] A` underlying the morphism.
 
-This is the equivalence corepresenting the points functor, stated on its own rather than
-only as a field of `pointsCorepresentableBy`, in the same way as Mathlib's
-`Functor.RepresentableBy.homEquiv'`. It is what carries the computation rules: a left-hand
-side mentioning the value `(pointsFunctor ⋙ forget GrpCat).obj A` of the corepresented
-functor is not in `simp` normal form, since `Functor.comp_obj` rewrites that type. The
-codomain is spelled as `WithConv (H →ₐ[R] A)`, the underlying type of `points A`, so that
-the two sides of the rules below have the same type; `simp` does not use a rule whose sides
-agree only definitionally. Only the commutative `R`-algebra structure of `H` is used here;
-the Hopf structure enters when the codomain carries its convolution group structure. -/
+This is the equivalence corepresenting the points functor, stated on its own rather than only as a
+field of {forward}`pointsCorepresentableBy`, in the same way as Mathlib's
+{name}`Functor.RepresentableBy.homEquiv'`. It is what carries the computation rules: a left-hand
+side mentioning the value
+$`(\operatorname{pointsFunctor} \ggg \operatorname{forget}(\mathrm{GrpCat}))(A)` of the
+corepresented functor is not in {tactic}`simp` normal form, since {name}`Functor.comp_obj` rewrites
+that type. The codomain is spelled as {lean}`WithConv (H →ₐ[R] A)`, the underlying type of
+$`\operatorname{points}(A)`, so that the two sides of the rules below have the same type;
+{tactic}`simp` does not use a rule whose sides agree only definitionally. Only the commutative
+{lean}`R`-algebra structure of {lean}`H` is used here; the Hopf structure enters when the codomain
+carries its convolution group structure. -/
 noncomputable def pointsHomEquiv (H : Type v) [CommRing H] [Algebra R H]
     (A : CommAlgCat.{v} R) :
     (CommAlgCat.of R H ⟶ A) ≃ WithConv (H →ₐ[R] A) :=
   ConcreteCategory.homEquiv.trans (WithConv.equiv _).symm
 
-/-- `pointsHomEquiv` regards a morphism of commutative `R`-algebras as an `A`-valued point. -/
+/-- {name}`pointsHomEquiv` regards a morphism of commutative {lean}`R`-algebras as an
+{lean}`A`-valued point. -/
 @[simp]
 theorem pointsHomEquiv_apply (H : Type v) [CommRing H] [Algebra R H]
     {A : CommAlgCat.{v} R} (f : CommAlgCat.of R H ⟶ A) :
@@ -150,8 +164,8 @@ theorem pointsHomEquiv_apply (H : Type v) [CommRing H] [Algebra R H]
   rw [pointsHomEquiv, Equiv.trans_apply, WithConv.symm_equiv_apply, ConcreteCategory.homEquiv,
     Equiv.coe_fn_mk]
 
-/-- The inverse of `pointsHomEquiv` forgets the convolution wrapper and bundles the resulting
-algebra homomorphism as a morphism in `CommAlgCat`. -/
+/-- The inverse of {name}`pointsHomEquiv` forgets the convolution wrapper and bundles the resulting
+algebra homomorphism as a morphism in {name}`CommAlgCat`. -/
 @[simp]
 theorem pointsHomEquiv_symm_apply (H : Type v) [CommRing H] [Algebra R H]
     {A : CommAlgCat.{v} R} (p : WithConv (H →ₐ[R] A)) :
@@ -159,9 +173,9 @@ theorem pointsHomEquiv_symm_apply (H : Type v) [CommRing H] [Algebra R H]
   apply (pointsHomEquiv H A).injective
   rw [Equiv.apply_symm_apply, pointsHomEquiv_apply, CommAlgCat.hom_ofHom, WithConv.toConv_ofConv]
 
-/-- Regarding a morphism as a point is natural in the value algebra: composing `f` with
-`g : A ⟶ B` and taking the resulting `B`-valued point is the `A`-valued point of `f` pushed
-forward along `g`. -/
+/-- Regarding a morphism as a point is natural in the value algebra: composing {lean}`f` with
+$`g : A \longrightarrow B` and taking the resulting {lean}`B`-valued point is the {lean}`A`-valued
+point of {lean}`f` pushed forward along {lean}`g`. -/
 private theorem toConv_hom_comp {H : Type v} [CommRing H] [_root_.HopfAlgebra R H]
     {A B : CommAlgCat.{v} R} (g : A ⟶ B) (f : CommAlgCat.of R H ⟶ A) :
     toConv (f ≫ g).hom =
@@ -175,8 +189,8 @@ private theorem toConv_hom_comp {H : Type v} [CommRing H] [_root_.HopfAlgebra R 
   rw [pointsFunctor_map_apply_apply, WithConv.ofConv_toConv, WithConv.ofConv_toConv,
     CommAlgCat.hom_comp, AlgHom.comp_apply]
 
-/-- The underlying type-valued functor of points of a commutative Hopf algebra `H` is
-corepresented by `H` as a commutative `R`-algebra. -/
+/-- The underlying type-valued functor of points of a commutative Hopf algebra {lean}`H` is
+corepresented by {lean}`H` as a commutative {lean}`R`-algebra. -/
 noncomputable def pointsCorepresentableBy
     (H : Type v) [CommRing H] [_root_.HopfAlgebra R H] :
     (pointsFunctor (R := R) (H := H) ⋙ forget GrpCat.{v}).CorepresentableBy
@@ -191,7 +205,7 @@ noncomputable def pointsCorepresentableBy
     -- through them. The step is definitional, so `exact` performs it in one place.
     exact toConv_hom_comp g f
 
-/-- The bijection of the Hopf point corepresentation is `pointsHomEquiv`.
+/-- The bijection of the Hopf point corepresentation is {name}`pointsHomEquiv`.
 This lets clients use its forward and inverse computation rules without unfolding
 the corepresentation across a module boundary. -/
 theorem pointsCorepresentableBy_homEquiv
@@ -200,8 +214,8 @@ theorem pointsCorepresentableBy_homEquiv
   -- This is the defining homEquiv field of the corepresentation.
   rfl
 
-/-- The coyoneda functor corepresented by `H` is isomorphic to the underlying type-valued
-functor of points of `H`. -/
+/-- The coyoneda functor corepresented by {lean}`H` is isomorphic to the underlying type-valued
+functor of points of {lean}`H`. -/
 noncomputable def coyonedaObjIsoPointsFunctorForget
     (H : Type v) [CommRing H] [_root_.HopfAlgebra R H] :
     coyoneda.obj (op (CommAlgCat.of R H)) ≅
@@ -217,8 +231,8 @@ instance pointsFunctorForget_isCorepresentable
 
 /-- The group-valued presheaf of convolution points of a commutative Hopf algebra.
 
-The double-opposite equivalence presents the covariant functor on `CommAlgCat R` as a presheaf on
-the opposite category. -/
+The double-opposite equivalence presents the covariant functor on {lean}`CommAlgCat R` as a presheaf
+on the opposite category. -/
 noncomputable abbrev pointsGroupPresheaf (H : _root_.CommHopfAlgCat.{v} R) :
     ((CommAlgCat.{v} R)ᵒᵖ)ᵒᵖ ⥤ GrpCat.{v} :=
   unopUnop (CommAlgCat.{v} R) ⋙
@@ -229,7 +243,7 @@ noncomputable abbrev pointsPresheaf (H : _root_.CommHopfAlgCat.{v} R) :
     ((CommAlgCat.{v} R)ᵒᵖ)ᵒᵖ ⥤ Type v :=
   pointsGroupPresheaf H ⋙ forget GrpCat
 
-/-- Evaluating the points presheaf at an affine `R`-scheme gives its convolution group of
+/-- Evaluating the points presheaf at an affine {lean}`R`-scheme gives its convolution group of
 algebra-valued points, with the group structure forgotten. -/
 theorem pointsPresheaf_obj (H : _root_.CommHopfAlgCat.{v} R)
     (A : ((CommAlgCat.{v} R)ᵒᵖ)ᵒᵖ) :
@@ -254,7 +268,7 @@ theorem pointsPresheaf_map_op_apply (H : _root_.CommHopfAlgCat.{v} R)
 -- `Functor.comp_obj` rewrites, so they are not in `simp` normal form. `pointsHomEquiv_apply`
 -- and `pointsHomEquiv_symm_apply` are the corresponding simp rules.
 
-/-- The forward map of `coyonedaObjIsoPointsFunctorForget` regards an algebra morphism as a
+/-- The forward map of {name}`coyonedaObjIsoPointsFunctorForget` regards an algebra morphism as a
 point. -/
 theorem coyonedaObjIsoPointsFunctorForget_hom_app_apply
     (H : Type v) [CommRing H] [_root_.HopfAlgebra R H]
@@ -263,8 +277,8 @@ theorem coyonedaObjIsoPointsFunctorForget_hom_app_apply
   rw [coyonedaObjIsoPointsFunctorForget, corepresentableBy_toIso_hom_app]
   exact pointsHomEquiv_apply H f
 
-/-- The inverse map of `coyonedaObjIsoPointsFunctorForget` bundles a point as a morphism in
-`CommAlgCat`. -/
+/-- The inverse map of {name}`coyonedaObjIsoPointsFunctorForget` bundles a point as a morphism in
+{name}`CommAlgCat`. -/
 theorem coyonedaObjIsoPointsFunctorForget_inv_app_apply
     (H : Type v) [CommRing H] [_root_.HopfAlgebra R H]
     (A : CommAlgCat.{v} R) (p : points (R := R) (H := H) A) :
@@ -301,19 +315,19 @@ instance pointsFunctor_faithful :
 
 /-- The group-object Yoneda model of the same-universe functor of points.
 
-The Hopf-algebra/cogroup equivalence sends an opposite commutative Hopf algebra to a group
-object in opposite commutative algebras. Group-valued Yoneda then produces a functor on the
-double opposite of `CommAlgCat`, and the final equivalence precomposes it with `opOp` to give
-a covariant functor on commutative algebras. -/
+The Hopf-algebra/cogroup equivalence sends an opposite commutative Hopf algebra to a group object in
+opposite commutative algebras. Group-valued Yoneda then produces a functor on the double opposite of
+{name}`CommAlgCat`, and the final equivalence precomposes it with {name}`opOp` to give a covariant
+functor on commutative algebras. -/
 noncomputable def groupYonedaPointsFunctor :
     (_root_.CommHopfAlgCat.{u} R)ᵒᵖ ⥤ CommAlgCat.{u} R ⥤ GrpCat.{u} :=
   (commHopfAlgCatEquivCogrpCommAlgCat R).leftOp.functor ⋙
     yonedaGrp (C := (CommAlgCat.{u} R)ᵒᵖ) ⋙
       (opOpEquivalence (CommAlgCat.{u} R)).congrLeft.functor
 
-/-- The carrier of the group-Yoneda model at a Hopf algebra `H` and value algebra `A` is
-canonically the type of algebra morphisms `H ⟶ A`. This equivalence is the narrow carrier API
-for the otherwise opaque composite `groupYonedaPointsFunctor`. -/
+/-- The carrier of the group-Yoneda model at a Hopf algebra {lean}`H` and value algebra {lean}`A` is
+canonically the type of algebra morphisms $`H \longrightarrow A`. This equivalence is the narrow
+carrier API for the otherwise opaque composite {name}`groupYonedaPointsFunctor`. -/
 noncomputable def groupYonedaPointsHomEquiv
     (H : (_root_.CommHopfAlgCat.{u} R)ᵒᵖ) (A : CommAlgCat.{u} R) :
     ((groupYonedaPointsFunctor (R := R)).obj H).obj A ≃
@@ -346,9 +360,10 @@ theorem groupYonedaPointsHomEquiv_map_app
   unfold groupYonedaPointsHomEquiv groupYonedaPointsFunctor
   rfl
 
-/-- Generalized points of the group object represented by `H` are the convolution group of
-algebra-valued points of `H`. It sends the categorical multiplication `lift f g ≫ μ` to
-the convolution product of the underlying algebra morphisms. -/
+/-- Generalized points of the group object represented by {lean}`H` are the convolution group of
+algebra-valued points of {lean}`H`. It sends the categorical multiplication
+$`\operatorname{lift}(f, g) \gg \mu` to the convolution product of the underlying algebra morphisms.
+-/
 noncomputable def grpObjPointsMulEquiv (H : _root_.CommHopfAlgCat.{u} R)
     (X : (CommAlgCat.{u} R)ᵒᵖ) :
     (X ⟶ CommHopfAlgCat.grpObj H) ≃* HopfAlgebra.points (R := R) (H := H) X.unop where
@@ -413,8 +428,8 @@ theorem grpObjPointsMulEquiv_symm_apply (H : _root_.CommHopfAlgCat.{u} R)
     p) = _
   rw [HopfAlgebra.pointsHomEquiv_symm_apply]
 
-/-- Under the group-object point equivalences, composition with the morphism represented by `f`
-is precomposition of algebra-valued points with `f`. -/
+/-- Under the group-object point equivalences, composition with the morphism represented by
+{lean}`f` is precomposition of algebra-valued points with {lean}`f`. -/
 @[simp]
 theorem grpObjPointsMulEquiv_comp_grpObjMap {H K : _root_.CommHopfAlgCat.{u} R} (f : H ⟶ K)
     (X : (CommAlgCat.{u} R)ᵒᵖ) (q : X ⟶ CommHopfAlgCat.grpObj K) :
@@ -430,7 +445,8 @@ theorem grpObjPointsMulEquiv_comp_grpObjMap {H K : _root_.CommHopfAlgCat.{u} R} 
   rfl
 
 /-- The tautological carrier equivalence respects group-Yoneda multiplication: unopping
-`lift f g ≫ μ` gives comultiplication followed by `f` and `g`, which is convolution. -/
+$`\operatorname{lift}(f, g) \gg \mu` gives comultiplication followed by $`f` and $`g`, which is
+convolution. -/
 private noncomputable def groupYonedaPointsMulEquiv
     (H : (_root_.CommHopfAlgCat.{u} R)ᵒᵖ) (A : CommAlgCat.{u} R) :
     ((groupYonedaPointsFunctor (R := R)).obj H).obj A ≃*
@@ -495,7 +511,7 @@ noncomputable def groupYonedaPointsFunctorIso :
         WithConv.ofConv_toConv, CommAlgCat.hom_comp, CommAlgCat.hom_ofHom,
         AlgHom.comp_apply, BialgHom.coe_toAlgHom])
 
-/-- The forward map of `groupYonedaPointsFunctorIso` unops a Yoneda morphism and regards
+/-- The forward map of {name}`groupYonedaPointsFunctorIso` unops a Yoneda morphism and regards
 its underlying algebra homomorphism as a convolution point. -/
 @[simp]
 theorem groupYonedaPointsFunctorIso_hom_app_app_apply
@@ -505,7 +521,7 @@ theorem groupYonedaPointsFunctorIso_hom_app_app_apply
       toConv ((groupYonedaPointsHomEquiv H A) f).hom := by
   exact groupYonedaPointsObjIso_hom_app_apply H A f
 
-/-- The inverse map of `groupYonedaPointsFunctorIso` bundles a convolution point as a
+/-- The inverse map of {name}`groupYonedaPointsFunctorIso` bundles a convolution point as a
 commutative-algebra morphism and takes its opposite. -/
 @[simp]
 theorem groupYonedaPointsFunctorIso_inv_app_app_apply
@@ -553,7 +569,7 @@ theorem isIso_of_isIso_mapPointsFunctor {H K : _root_.CommHopfAlgCat.{u} R} (f :
   exact isIso_of_op f
 
 /-- An isomorphism of coordinate commutative Hopf algebras is bijective on points; this is the
-converse of `isIso_of_isIso_mapPointsFunctor`. -/
+converse of {name}`isIso_of_isIso_mapPointsFunctor`. -/
 theorem mapPointsFunctor_app_bijective_of_isIso {H K : _root_.CommHopfAlgCat.{v} R} (f : H ⟶ K)
     [IsIso f] (A : CommAlgCat.{w} R) :
     Function.Bijective ((CommHopfAlgCat.Hom.mapPointsFunctor f).app A) := by
@@ -563,8 +579,9 @@ theorem mapPointsFunctor_app_bijective_of_isIso {H K : _root_.CommHopfAlgCat.{v}
 /-- The coordinate Hopf-algebra morphism that a natural transformation of group-valued points
 functors comes from, recovered by fullness of the functor of points.
 
-Its direction is `K ⟶ H`, opposite to that of the natural map
-`pointsFunctor H ⟶ pointsFunctor K` it is recovered from. -/
+Its direction is $`K \longrightarrow H`, opposite to that of the natural map
+$`\operatorname{pointsFunctor}(H) \longrightarrow \operatorname{pointsFunctor}(K)` it is recovered
+from. -/
 noncomputable def homOfPointsMap {H K : _root_.CommHopfAlgCat.{u} R}
     (α : HopfAlgebra.pointsFunctor (R := R) (H := H) ⟶
       HopfAlgebra.pointsFunctor (R := R) (H := K)) :
@@ -574,7 +591,7 @@ noncomputable def homOfPointsMap {H K : _root_.CommHopfAlgCat.{u} R}
     (X := op H) (Y := op K) α).unop
 
 /-- Pre-composition by the recovered coordinate morphism is the natural points map it was
-recovered from. This is the defining property of `TauCeti.CommHopfAlgCat.homOfPointsMap`, and
+recovered from. This is the defining property of {name}`TauCeti.CommHopfAlgCat.homOfPointsMap`, and
 the only thing its users need. -/
 @[simp]
 theorem mapPointsFunctor_homOfPointsMap {H K : _root_.CommHopfAlgCat.{u} R}
@@ -589,10 +606,10 @@ theorem mapPointsFunctor_homOfPointsMap {H K : _root_.CommHopfAlgCat.{u} R}
     (pointsFunctor.{u, u, u} (R := R) :
       (_root_.CommHopfAlgCat.{u} R)ᵒᵖ ⥤ CommAlgCat.{u} R ⥤ GrpCat.{u}) _
 
-/-- **Universe lifting for `TauCeti.CommHopfAlgCat.homOfPointsMap`**: over value algebras of any
-universe, the recovered coordinate morphism sends a point `q` to the image under `q` of the
-generic point `α (𝟙 H)`. A points map defined at every universe and natural in the value algebra
-is thus determined by its value on the generic point. -/
+/-- *Universe lifting for {name}`TauCeti.CommHopfAlgCat.homOfPointsMap`*: over value algebras of any
+universe, the recovered coordinate morphism sends a point {lean}`q` to the image under {lean}`q` of
+the generic point $`\alpha (𝟙 H)`. A points map defined at every universe and natural in the value
+algebra is thus determined by its value on the generic point. -/
 theorem mapPointsFunctor_homOfPointsMap_app {H K : _root_.CommHopfAlgCat.{u} R}
     (α : HopfAlgebra.pointsFunctor (R := R) (H := H) ⟶
       HopfAlgebra.pointsFunctor (R := R) (H := K))
@@ -607,9 +624,9 @@ theorem mapPointsFunctor_homOfPointsMap_app {H K : _root_.CommHopfAlgCat.{u} R}
     AlgHom.id_comp, ofConv_toConv]
 
 /-- Recovering a coordinate morphism from the points map it induces returns that morphism.
-With `TauCeti.CommHopfAlgCat.mapPointsFunctor_homOfPointsMap` this makes
-`TauCeti.CommHopfAlgCat.homOfPointsMap` a two-sided inverse of
-`CommHopfAlgCat.Hom.mapPointsFunctor`, and it is where faithfulness of the functor of
+With {name}`TauCeti.CommHopfAlgCat.mapPointsFunctor_homOfPointsMap` this makes
+{name}`TauCeti.CommHopfAlgCat.homOfPointsMap` a two-sided inverse of
+{name}`CommHopfAlgCat.Hom.mapPointsFunctor`, and it is where faithfulness of the functor of
 points is used rather than only its fullness. -/
 @[simp]
 theorem homOfPointsMap_mapPointsFunctor {H K : _root_.CommHopfAlgCat.{u} R} (φ : K ⟶ H) :
@@ -635,8 +652,8 @@ theorem homOfPointsMap_id (H : _root_.CommHopfAlgCat.{u} R) :
   rw [← CommHopfAlgCat.Hom.mapPointsFunctor_id (R := R) H, homOfPointsMap_mapPointsFunctor]
 
 /-- The recovered coordinate morphism of a composite points map is the composite of the
-recovered morphisms, in the opposite order: `TauCeti.CommHopfAlgCat.homOfPointsMap` is
-contravariant, like `CommHopfAlgCat.Hom.mapPointsFunctor`. -/
+recovered morphisms, in the opposite order: {name}`TauCeti.CommHopfAlgCat.homOfPointsMap` is
+contravariant, like {name}`CommHopfAlgCat.Hom.mapPointsFunctor`. -/
 @[simp]
 theorem homOfPointsMap_comp {H K L : _root_.CommHopfAlgCat.{u} R}
     (α : HopfAlgebra.pointsFunctor (R := R) (H := H) ⟶
@@ -657,7 +674,7 @@ theorem homOfPointsMap_comp {H K L : _root_.CommHopfAlgCat.{u} R}
     simp only [CommHopfAlgCat.Hom.mapPointsFunctor_comp, mapPointsFunctor_homOfPointsMap]
   exact Quiver.Hom.op_inj (Functor.map_injective _ h)
 
-/-- Precomposition by `unopUnop` turns representability on a double opposite into
+/-- Precomposition by {name}`unopUnop` turns representability on a double opposite into
 corepresentability. This is the type-valued variance correction underlying the essential-image
 calculation below. -/
 private theorem isRepresentable_unopUnop_comp_iff_isCorepresentable
@@ -679,7 +696,7 @@ private theorem isRepresentable_unopUnop_comp_iff_isCorepresentable
     exact e.unopUnop.isRepresentable
 
 /-- Presenting the corepresentable underlying points functor on the double opposite of
-`CommAlgCat R` produces a representable presheaf on `(CommAlgCat R)ᵒᵖ`. -/
+{lean}`CommAlgCat R` produces a representable presheaf on {lean}`(CommAlgCat R)ᵒᵖ`. -/
 instance pointsFunctorForget_unopUnop_isRepresentable
     (H : Type u) [CommRing H] [_root_.HopfAlgebra R H] :
     (unopUnop (CommAlgCat.{u} R) ⋙
@@ -713,7 +730,7 @@ private theorem essImage_yonedaGrp_doubleOp :
     obtain ⟨G, ⟨i⟩⟩ := hmem
     exact ⟨G, ⟨D.functor.mapIso i ≪≫ D.counitIso.app F⟩⟩
 
-/-- A same-universe group-valued functor on commutative `R`-algebras lies in the essential
+/-- A same-universe group-valued functor on commutative {lean}`R`-algebras lies in the essential
 image of the functor of points exactly when its underlying type-valued functor is
 corepresentable. -/
 theorem essImage_pointsFunctor :
@@ -752,8 +769,8 @@ universe u v
 
 variable {R : Type u} [CommRing R] (H : _root_.CommHopfAlgCat.{v} R)
 
-/-- Right multiplication by the extension of a ground-ring point `g`, as a natural endomorphism
-of the universe-lifted points presheaf of `H`. -/
+/-- Right multiplication by the extension of a ground-ring point {lean}`g`, as a natural
+endomorphism of the universe-lifted points presheaf of {lean}`H`. -/
 noncomputable def pointsRightMul
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) :
     HopfAlgebra.pointsPresheaf H ⋙ uliftFunctor.{v + 1, v} ⟶
@@ -772,7 +789,8 @@ noncomputable def pointsRightMul
         (x * HopfAlgebra.extendPoint H A.unop.unop g))
     rw [map_mul, HopfAlgebra.mapPoints_extendPoint]
 
-/-- Right multiplication by `g` multiplies each point on the right by the extension of `g`. -/
+/-- Right multiplication by {lean}`g` multiplies each point on the right by the extension of
+{lean}`g`. -/
 @[simp]
 theorem pointsRightMul_app_apply
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R))
@@ -787,8 +805,8 @@ theorem pointsRightMul_one : pointsRightMul H 1 = 𝟙 _ := by
   ext A ⟨(x : HopfAlgebra.points (R := R) (H := H) A.unop.unop)⟩
   exact (pointsRightMul_app_apply H 1 A x).trans (congrArg ULift.up (by rw [map_one, mul_one]))
 
-/-- Right multiplication by `g` followed by right multiplication by `g'` is right multiplication
-by `g * g'`. -/
+/-- Right multiplication by {lean}`g` followed by right multiplication by {lean}`g'` is right
+multiplication by $`g \cdot g'`. -/
 @[reassoc (attr := simp)]
 theorem pointsRightMul_comp_pointsRightMul
     (g g' : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) :

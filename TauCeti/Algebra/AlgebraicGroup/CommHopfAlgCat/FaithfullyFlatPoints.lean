@@ -7,31 +7,33 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic
 public import TauCeti.RingTheory.FiniteType.FaithfullyFlatPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of faithfully flat affine group morphisms
 
-Let `f : H ⟶ K` be a morphism of commutative Hopf algebras over a commutative ring `R`.
-Contravariantly, it represents an affine group morphism from `Spec K` to `Spec H`. If the
-underlying algebra map is faithfully flat and of finite type, this morphism is surjective on
-points valued in every algebraically closed field over `R`.
+Let $`f : H \longrightarrow K` be a morphism of commutative Hopf algebras over a commutative ring
+$`R`. Contravariantly, it represents an affine group morphism from $`\operatorname{Spec} K` to
+$`\operatorname{Spec} H`. If the underlying algebra map is faithfully flat and of finite type, this
+morphism is surjective on points valued in every algebraically closed field over $`R`.
 
-The algebraic point-lifting theorem is
-`AlgHom.surjective_comp_right_of_faithfullyFlat`. The result here records it in the group-valued
-functor-of-points API, where precomposition is the component of
-`CommHopfAlgCat.Hom.mapPointsFunctor f`. Applied to the faithfully flat morphism from an affine
-group onto its scheme-theoretic image, it lets properties of source points descend to all
-image points.
+The algebraic point-lifting theorem is {name}`AlgHom.surjective_comp_right_of_faithfullyFlat`. The
+result here records it in the group-valued functor-of-points API, where precomposition is the
+component of {name}`CommHopfAlgCat.Hom.mapPointsFunctor` applied to $`f`. Applied to the faithfully
+flat morphism from an affine group onto its scheme-theoretic image, it lets properties of source
+points descend to all image points.
 
 ## Main declaration
 
-* `TauCeti.CommHopfAlgCat.mapPointsFunctor_app_surjective_of_faithfullyFlat`: a faithfully flat
-  finite-type coordinate morphism induces a surjection on algebraically closed points.
+* {forward}`TauCeti.CommHopfAlgCat.mapPointsFunctor_app_surjective_of_faithfullyFlat`: a faithfully
+  flat finite-type coordinate morphism induces a surjection on algebraically closed points.
 
 ## References
 
 * The Stacks Project, Tag 00HQ, Lemma 10.39.16.
-* The Stacks Project, Tag 00FV, *Hilbert Nullstellensatz*.
+* The Stacks Project, Tag 00FV, _Hilbert Nullstellensatz_.
 -/
 
 public section

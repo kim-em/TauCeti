@@ -12,46 +12,50 @@ public import Mathlib.RingTheory.FiniteStability
 import TauCeti.Algebra.AlgebraicGroup.Connected.BaseChange
 import TauCeti.Algebra.Coalgebra.GroupLike.ScalarAut
 import TauCeti.AlgebraicGeometry.AugmentationPoint.ConnectedComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity component under field extension, automorphisms and connected groups
 
-For an affine group `G` of finite type over a field `k`, the identity component is cut out by the
-Hopf ideal `TauCeti.HopfAlgebra.identityComponentHopfIdeal`. This file proves that the formation
-of the identity component commutes with every extension `K / k` of the base field, with no
-smoothness or perfectness hypothesis: the counit is a rational point of the connected spectrum of
-`G°`, so `G°` is geometrically connected
-(`TauCeti.geometricallyConnectedCommHopfAlgProperty.of_connectedSpace`), and `(G°)_K` is then the
-connected component of the identity of `G_K`.
+For an affine group $`G` of finite type over a field $`k`, the identity component is cut out by the
+Hopf ideal {name}`TauCeti.HopfAlgebra.identityComponentHopfIdeal`. This file proves that the
+formation of the identity component commutes with every extension $`K / k` of the base field, with
+no smoothness or perfectness hypothesis: the counit is a rational point of the connected spectrum of
+$`G^\circ`, so $`G^\circ` is geometrically connected
+({name}`TauCeti.geometricallyConnectedCommHopfAlgProperty.of_connectedSpace`), and $`(G^\circ)_K` is
+then the connected component of the identity of $`G_K`.
 
 It also proves two facts about the identity component of a base change:
 
-* over a base ring `k` and a field `L` over `k`, the action of `Aut(L / k)` on the scalar factor
-  of `L ⊗[k] O(G)` preserves the ideal of the identity component of `G_L`;
-* a homomorphism `M → G_K` from a geometrically connected affine group over an extension `K / k`
-  kills every function on `G` vanishing on the identity component.
+* over a base ring $`k` and a field $`L` over $`k`, the action of $`\operatorname{Aut}(L / k)` on
+  the scalar factor of $`L \otimes_{k} O(G)` preserves the ideal of the identity component of
+  $`G_L`;
+* a homomorphism $`M \to G_K` from a geometrically connected affine group over an extension $`K / k`
+  kills every function on $`G` vanishing on the identity component.
 
-As an application, the smallest closed `k`-subgroup of `G` through whose base change to `K` a
+As an application, the smallest closed $`k`-subgroup of $`G` through whose base change to $`K` a
 family of homomorphisms from geometrically connected groups factors is geometrically connected,
 provided this subgroup is of finite type.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_identityComponentHopfIdeal`: the identity component
-  commutes with extension of the base field.
-* `TauCeti.CommHopfAlgCat.map_mem_identityComponentHopfIdeal_baseChange_iff`: the identity
-  component of a base-changed affine group is stable under `Aut(L / k)` acting on the scalar
-  factor.
-* `TauCeti.CommHopfAlgCat.apply_one_tmul_eq_zero_of_mem_identityComponentHopfIdeal`: a
+* {forward}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_identityComponentHopfIdeal`: the identity
+  component commutes with extension of the base field.
+* {forward}`TauCeti.CommHopfAlgCat.map_mem_identityComponentHopfIdeal_baseChange_iff`: the identity
+  component of a base-changed affine group is stable under $`\operatorname{Aut}(L / k)` acting on
+  the scalar factor.
+* {forward}`TauCeti.CommHopfAlgCat.apply_one_tmul_eq_zero_of_mem_identityComponentHopfIdeal`: a
   homomorphism from a geometrically connected group over an extension field kills the functions
   vanishing on the identity component.
-* `geometricallyConnectedCommHopfAlgProperty_quotient_contractHopfIdeal_commonKernelHopfIdeal`:
+* {forward (full := TauCeti.CommHopfAlgCat.geometricallyConnectedCommHopfAlgProperty_quotient_contractHopfIdeal_commonKernelHopfIdeal)}`geometricallyConnectedCommHopfAlgProperty_quotient_contractHopfIdeal_commonKernelHopfIdeal`:
   the smallest closed subgroup through whose base change a family of homomorphisms from
   geometrically connected groups factors is geometrically connected, when it is of finite type.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.34 (the identity component and its
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.34 (the identity component and its
   compatibility with field extension) and Proposition 2.37.
 -/
 
@@ -69,10 +73,10 @@ section GaloisStable
 variable {k : Type u} {L : Type w} [CommRing k] [Field L] [Algebra k L]
 variable {A : _root_.CommHopfAlgCat.{v} k} [Algebra.FiniteType k A]
 
-/-- **The identity component of a base change is Galois stable.** Let `A` be the coordinate Hopf
-algebra of an affine group of finite type over `k`, and `L` a field over `k`. An
-automorphism `σ` of `L / k`, acting on the scalar factor of `L ⊗[k] A`, preserves the Hopf ideal
-cutting out the identity component of the base change, and so does its inverse. -/
+/-- *The identity component of a base change is Galois stable.* Let {lean}`A` be the coordinate Hopf
+algebra of an affine group of finite type over {lean}`k`, and {lean}`L` a field over {lean}`k`. An
+automorphism {lean}`σ` of $`L / k`, acting on the scalar factor of $`L \otimes_{k} A`, preserves the
+Hopf ideal cutting out the identity component of the base change, and so does its inverse. -/
 theorem map_mem_identityComponentHopfIdeal_baseChange_iff (σ : L ≃ₐ[k] L) {x : L ⊗[k] A} :
     TensorProduct.map σ.toLinearMap LinearMap.id x ∈
         HopfAlgebra.identityComponentHopfIdeal (k := L) (H := baseChange (K := L) A) ↔
@@ -99,11 +103,11 @@ section FieldExtension
 variable {k : Type u} {K : Type u'} [Field k] [Field K] [Algebra k K]
 variable {A : _root_.CommHopfAlgCat.{v} k} [Algebra.FiniteType k A]
 
-/-- **The identity component commutes with extension of the base field.** Let `A` be the
-coordinate Hopf algebra of an affine group `G` of finite type over a field `k`, and `K / k` a
-field extension. The base change to `K` of the Hopf ideal of the identity component of `G` is the
-Hopf ideal of the identity component of `G_K`: that is, `(G°)_K = (G_K)°`. No smoothness or
-perfectness hypothesis is needed, and `K / k` may be inseparable. -/
+/-- *The identity component commutes with extension of the base field.* Let {lean}`A` be the
+coordinate Hopf algebra of an affine group $`G` of finite type over a field {lean}`k`, and $`K / k`
+a field extension. The base change to {lean}`K` of the Hopf ideal of the identity component of $`G`
+is the Hopf ideal of the identity component of $`G_K`: that is, $`(G^\circ)_K = (G_K)^\circ`. No
+smoothness or perfectness hypothesis is needed, and $`K / k` may be inseparable. -/
 theorem baseChangeHopfIdeal_identityComponentHopfIdeal :
     baseChangeHopfIdeal (K := K) (HopfAlgebra.identityComponentHopfIdeal (k := k) (H := A)) =
       HopfAlgebra.identityComponentHopfIdeal (k := K) (H := baseChange (K := K) A) := by
@@ -149,11 +153,11 @@ theorem baseChangeHopfIdeal_identityComponentHopfIdeal :
       (identityComponentHopfIdeal_toIdeal_le_ker_of_connected
         (baseChangeMap (K := K) (mkQuotient A I)) (HopfIdeal.mem_toIdeal.mpr hx)))
 
-/-- **A connected group maps into the identity component.** Let `A` be the coordinate Hopf algebra
-of an affine group `G` of finite type over a field `k`, and `K / k` a field extension. Let
-`g : M → G_K` be a homomorphism from a geometrically connected affine group `M` over `K` with
-coordinate Hopf algebra `T`. A function `x` on `G` vanishing on the identity component of `G` is
-killed by `g`. -/
+/-- *A connected group maps into the identity component.* Let {lean}`A` be the coordinate Hopf
+algebra of an affine group $`G` of finite type over a field {lean}`k`, and $`K / k` a field
+extension. Let $`g : M \to G_K` be a homomorphism from a geometrically connected affine group $`M`
+over {lean}`K` with coordinate Hopf algebra {lean}`T`. A function {lean}`x` on $`G` vanishing on the
+identity component of $`G` is killed by {lean}`g`. -/
 theorem apply_one_tmul_eq_zero_of_mem_identityComponentHopfIdeal
     {T : _root_.CommHopfAlgCat.{max u' v} K} (hT : geometricallyConnectedCommHopfAlgProperty K T)
     (g : baseChange (K := K) A ⟶ T) {x : A}
@@ -169,12 +173,12 @@ theorem apply_one_tmul_eq_zero_of_mem_identityComponentHopfIdeal
 
 end FieldExtension
 
-/-- **Groups generated by connected groups are connected.** Let `K / k` be a field extension,
-`G` an affine group over `k` with coordinate Hopf algebra `H`, and `f i : M_i → G_K` a family of
-homomorphisms from geometrically connected affine groups over `K`. The smallest closed
-`k`-subgroup of `G` through whose base change to `K` every `f i` factors, cut out by
-`contractHopfIdeal (commonKernelHopfIdeal f)`, is geometrically connected when it is of finite
-type. -/
+/-- *Groups generated by connected groups are connected.* Let $`K / k` be a field extension, $`G` an
+affine group over {lean}`k` with coordinate Hopf algebra {lean}`H`, and $`f i : M_i \to G_K` a
+family of homomorphisms from geometrically connected affine groups over {lean}`K`. The smallest
+closed {lean}`k`-subgroup of $`G` through whose base change to {lean}`K` every $`f(i)` factors, cut
+out by {lean}`contractHopfIdeal (commonKernelHopfIdeal f)`, is geometrically connected when it is of
+finite type. -/
 theorem geometricallyConnectedCommHopfAlgProperty_quotient_contractHopfIdeal_commonKernelHopfIdeal
     {k : Type u} {K : Type u'} [Field k] [Field K] [Algebra k K]
     {H : _root_.CommHopfAlgCat.{v} k} {ι : Type*} {T : ι → _root_.CommHopfAlgCat.{max u' v} K}

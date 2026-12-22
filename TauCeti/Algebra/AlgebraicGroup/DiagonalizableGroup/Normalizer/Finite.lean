@@ -11,13 +11,15 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.PointSeparation
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.FiniteType
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Finiteness of the normalizer action on characters
 
 The rational scheme normalizer of a closed diagonalizable subgroup of a finite-type affine
 group over a field has finite image in the automorphisms of its character group. Consequently,
 the quotient of the normalizer's rational points by the kernel of this action is finite.
-By `BialgHom.normalizerCharacterHom_eq_one_iff`, this kernel is exactly the points whose
+By {name}`BialgHom.normalizerCharacterHom_eq_one_iff`, this kernel is exactly the points whose
 conjugation restricts to the identity on the subgroup scheme, its rational centralizer.
 This is the finiteness step for the Weyl group of a maximal torus; identifying its centralizer
 with the torus and identifying the resulting finite group with the reflection group require
@@ -33,8 +35,8 @@ rational points of the scheme normalizer, not the normalizer of the rational-poi
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§4.a and 21.1.
-* T. A. Springer, *Linear Algebraic Groups*, §7.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§4.a and 21.1.
+* T. A. Springer, _Linear Algebraic Groups_, §7.1.
 -/
 
 public section
@@ -94,7 +96,7 @@ theorem finite_range_normalizerCharacterHom
 
 /-- The rational normalizer modulo the kernel of its character action is finite. The kernel
 is the rational centralizer of the diagonalizable subgroup scheme, as characterized by
-`normalizerCharacterHom_eq_one_iff`. -/
+{name}`normalizerCharacterHom_eq_one_iff`. -/
 instance finite_normalizerPoints_quotient_ker_normalizerCharacterHom
     (π : H →ₐc[k] MonoidAlgebra k X) (hπ : Function.Surjective π) :
     Finite (normalizerPoints π hπ ⧸ (normalizerCharacterHom π hπ).ker) := by

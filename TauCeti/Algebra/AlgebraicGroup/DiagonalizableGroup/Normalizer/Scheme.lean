@@ -10,12 +10,14 @@ import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Representability
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # The closed normalizer of a diagonalizable subgroup
 
-For a closed diagonalizable subgroup `D(X) → G`, the normalizer is a closed subgroup scheme.
+For a closed diagonalizable subgroup $`D(X) \to G`, the normalizer is a closed subgroup scheme.
 Its equations are the coefficients of universal conjugation applied to the defining ideal
-of `D(X)`, together with their antipodes. These two sets of equations require conjugation
+of $`D(X)`, together with their antipodes. These two sets of equations require conjugation
 by a point and its inverse to preserve the subgroup.
 
 The point criterion tests normalization after every extension of the value algebra. Thus it
@@ -24,14 +26,15 @@ rational points. The construction works over any commutative ring; smoothness an
 are not required. It supplies a represented normalizer for the character action and for
 normalizer quotients of split tori.
 
-The coefficient argument follows `TauCeti.Algebra.AlgebraicGroup.Center.Basic`, using the
-canonical basis of the group algebra in place of a chosen vector-space basis. The Hopf-ideal
-structure comes from `HopfIdeal.ofIdealOfPointsSubgroup`.
+The coefficient argument follows {module -checked}`TauCeti.Algebra.AlgebraicGroup.Center.Basic`,
+using the canonical basis of the group algebra in place of a chosen vector-space basis. The
+Hopf-ideal structure comes from
+{name (full := TauCeti.HopfIdeal.ofIdealOfPointsSubgroup)}`HopfIdeal.ofIdealOfPointsSubgroup`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.j, Proposition 1.83.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.j, Proposition 1.83.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -50,7 +53,7 @@ variable {R H X : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H] [CommGroup
 variable (π : H →ₐc[R] MonoidAlgebra R X) (hπ : Function.Surjective π)
 
 /-- Points normalizing the diagonalizable subgroup after every extension of their value algebra.
-The subgroup at each extension is the image of the points of `D(X)`. -/
+The subgroup at each extension is the image of the points of $`D(X)`. -/
 def universalNormalizerPoints (A : CommAlgCat.{u} R) : Subgroup (WithConv (H →ₐ[R] A)) :=
   ⨅ (B : CommAlgCat.{u} R) (φ : A →ₐ[R] B),
     (Subgroup.normalizer (BialgHom.mapDomain (A := B) π).range).comap (AlgHom.mapValue φ)
@@ -119,8 +122,8 @@ theorem universalNormalizerPoints_base_eq_normalizerPoints :
     simpa only [hg] using (CommHopfAlgCat.pointConjugation_mem_conjugate_iff
       (HopfIdeal.kerOfSurjective π hπ) g B t).symm
 
-/-- A coefficient of the universal conjugation restricted to `D(X)`, in its character basis.
-Only coefficients at elements in `ker π` enter the normalizer equations. -/
+/-- A coefficient of the universal conjugation restricted to $`D(X)`, in its character basis.
+Only coefficients at elements in $`\ker \pi` enter the normalizer equations. -/
 def normalizerCoefficient (x : H) (i : X) : H := by
   classical
   exact equivFinsuppOfBasisLeft (MonoidAlgebra.basis X R)
@@ -281,7 +284,7 @@ private theorem normalizerIdeal_le_ker_iff
   rw [hker]
   exact normalizer_equations_iff π hπ A g
 
-/-- The Hopf ideal cutting out the closed normalizer of `D(X) → G`.
+/-- The Hopf ideal cutting out the closed normalizer of $`D(X) \to G`.
 Its quotient represents normalization of the subgroup after every value-algebra extension. -/
 def normalizerHopfIdeal : HopfIdeal R H :=
   HopfIdeal.ofIdealOfPointsSubgroup (normalizerIdeal π)

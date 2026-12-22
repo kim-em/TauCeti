@@ -7,34 +7,41 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Datum
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The actual torus and the full-weight parametrization of a Chevalley datum
 
-A Chevalley datum `D` has character lattice `Λ(D)`, the integral span of its weights inside
-`P = Fin t.rank → ℤ`. Its chosen basis identifies `Hom(Λ(D), Aˣ)` with `Fin t.rank → Aˣ`.
-Reading the weights in `P` instead parametrizes only the image of restriction
-`Hom(P, Aˣ) → Hom(Λ(D), Aˣ)`.
+A Chevalley datum $`D` has character lattice $`\Lambda(D)`, the integral span of its weights inside
+$`P = \operatorname{Fin}(\operatorname{rank}(t)) \to \mathbb{Z}`. Its chosen basis identifies
+$`\operatorname{Hom}(\Lambda(D), A^x)` with $`\operatorname{Fin}(\operatorname{rank}(t)) \to A^x`.
+Reading the weights in $`P` instead parametrizes only the image of restriction
+$`\operatorname{Hom}(P, A^x) \to \operatorname{Hom}(\Lambda(D), A^x)`.
 
-`ChevalleyDatum.fullWeightTorusRestriction` is this restriction map in the chosen coordinates.
-The factorization `ChevalleyDatum.kostantTorusMatrix_weight` and the range criterion
-`ChevalleyDatum.kostantTorusMatrix_mem_fullWeight_range_iff` compare the two matrix tori without
-identifying them over an arbitrary ring. The kernel consists precisely of the characters of `P`
-that annihilate `Λ(D)`. If the units are divisible, restriction is surjective and the two images
-agree. This applies in particular over an algebraically closed field, but not in general over
-`ℚ`.
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.fullWeightTorusRestriction)}`ChevalleyDatum.fullWeightTorusRestriction`
+is this restriction map in the chosen coordinates. The factorization
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.kostantTorusMatrix_weight)}`ChevalleyDatum.kostantTorusMatrix_weight`
+and the range criterion
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.kostantTorusMatrix_mem_fullWeight_range_iff)}`ChevalleyDatum.kostantTorusMatrix_mem_fullWeight_range_iff`
+compare the two matrix tori without identifying them over an arbitrary ring. The kernel consists
+precisely of the characters of $`P` that annihilate $`\Lambda(D)`. If the units are divisible,
+restriction is surjective and the two images agree. This applies in particular over an algebraically
+closed field, but not in general over $`\mathbb{Q}`.
 
 Over every commutative ring the actual torus is injective on points
-(`ChevalleyDatum.torusPoints_injective`), because the coordinate weights span the character
-lattice.
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.torusPoints_injective)}`ChevalleyDatum.torusPoints_injective`),
+because the coordinate weights span the character lattice.
 
 The character evaluation and extension arguments use the general lattice-duality API
-`TauCeti.torusCharacter_torusPointMap` and `TauCeti.torusPointMap_surjective_of_injective`.
+{name}`TauCeti.torusCharacter_torusPointMap` and
+{name}`TauCeti.torusPointMap_surjective_of_injective`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28(c).
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28(c).
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -47,7 +54,8 @@ noncomputable section
 
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 
-/-- The inclusion `Λ(D) ↪ P`, with the source written in the chosen basis of `Λ(D)`. -/
+/-- The inclusion $`\Lambda(D) \hookrightarrow P`, with the source written in the chosen basis of
+$`\Lambda(D)`. -/
 def weightLatticeEmbedding : Module.End ℤ (Fin t.rank → ℤ) :=
   D.weightLattice.subtype ∘ₗ D.weightLatticeBasis.equivFun.symm.toLinearMap
 
@@ -64,7 +72,7 @@ theorem range_weightLatticeEmbedding :
     LinearEquiv.range, Submodule.map_top, Submodule.range_subtype]
 
 /-- The coordinate lattice inclusion sends a standard basis vector to the corresponding chosen
-basis vector of `Λ(D)`, read in the full weight lattice. -/
+basis vector of $`\Lambda(D)`, read in the full weight lattice. -/
 @[simp]
 theorem weightLatticeEmbedding_single (i : Fin t.rank) :
     D.weightLatticeEmbedding (Pi.single i 1) = (D.weightLatticeBasis i : Fin t.rank → ℤ) := by
@@ -80,8 +88,8 @@ theorem weightLatticeEmbedding_coordinateWeight (j : Fin D.dim) :
   simpa only [Module.Basis.equivFun_symm_apply, Submodule.coe_sum, Submodule.coe_smul] using
     D.sum_coordinateWeight_smul j
 
-/-- Embedding `D.coordinateRoot γ` from the chosen basis of `Λ(D)` into the full weight lattice
-recovers the root of `t.simplyConnectedRootDatum ht`. -/
+/-- Embedding {lean}`D.coordinateRoot γ` from the chosen basis of $`\Lambda(D)` into the full weight
+lattice recovers the root of {lean}`t.simplyConnectedRootDatum ht`. -/
 @[simp]
 theorem weightLatticeEmbedding_coordinateRoot (γ : Fin t.numRoots) :
     D.weightLatticeEmbedding (D.coordinateRoot γ) = (t.simplyConnectedRootDatum ht).root γ := by
@@ -92,7 +100,7 @@ theorem weightLatticeEmbedding_injective : Function.Injective D.weightLatticeEmb
   Subtype.val_injective.comp D.weightLatticeBasis.equivFun.symm.injective
 
 /-- The coordinate roots of the simple roots are linearly independent in the chosen coordinates of
-`Λ(D)`, because the lattice inclusion carries them to the simple roots. -/
+$`\Lambda(D)`, because the lattice inclusion carries them to the simple roots. -/
 theorem linearIndependent_coordinateRoot_simpleIndex :
     LinearIndependent ℤ fun i => D.coordinateRoot (t.simpleIndex ht i) :=
   LinearIndependent.of_comp D.weightLatticeEmbedding (by
@@ -104,8 +112,9 @@ theorem linearIndependent_coordinateRoot_simpleIndex :
 
 variable (A : Type*) [CommRing A]
 
-/-- Restriction `Hom(P, Aˣ) → Hom(Λ(D), Aˣ)` in the chosen coordinates of the character lattice.
-Its range need not be the whole torus over an arbitrary ring. -/
+/-- Restriction $`\operatorname{Hom}(P, A^x) \to \operatorname{Hom}(\Lambda(D), A^x)` in the chosen
+coordinates of the character lattice. Its range need not be the whole torus over an arbitrary ring.
+-/
 def fullWeightTorusRestriction : (Fin t.rank → Aˣ) →* (Fin t.rank → Aˣ) :=
   torusPointMap D.weightLatticeEmbedding
 
@@ -142,8 +151,8 @@ theorem torusCharacter_fullWeightTorusRestriction_coordinateRoot (s : Fin t.rank
       torusCharacter s ((t.simplyConnectedRootDatum ht).root γ) := by
   rw [coordinateRoot_def, torusCharacter_fullWeightTorusRestriction]
 
-/-- The kernel of full-weight restriction is the group of characters that are trivial on `Λ(D)`;
-these are exactly the characters that factor through `P / Λ(D)`. -/
+/-- The kernel of full-weight restriction is the group of characters that are trivial on
+$`\Lambda(D)`; these are exactly the characters that factor through $`P / \Lambda(D)`. -/
 theorem mem_ker_fullWeightTorusRestriction_iff (s : Fin t.rank → Aˣ) :
     s ∈ (D.fullWeightTorusRestriction A).ker ↔
       ∀ μ : D.weightLattice, torusCharacter s (μ : Fin t.rank → ℤ) = 1 := by
@@ -151,8 +160,8 @@ theorem mem_ker_fullWeightTorusRestriction_iff (s : Fin t.rank → Aˣ) :
     Subtype.forall, ← D.range_weightLatticeEmbedding]
   simp only [LinearMap.mem_range, forall_exists_index, forall_apply_eq_imp_iff]
 
-/-- **The full-weight parametrization factors through the actual torus.** Its weights are the
-original weights, whereas the actual torus acts through their coordinates in `Λ(D)`. -/
+/-- *The full-weight parametrization factors through the actual torus.* Its weights are the
+original weights, whereas the actual torus acts through their coordinates in $`\Lambda(D)`. -/
 theorem kostantTorusMatrix_weight (s : Fin t.rank → Aˣ) :
     kostantTorusMatrix D.lattice D.basis D.weight s =
       kostantTorusMatrix D.lattice D.basis D.coordinateWeight
@@ -171,8 +180,8 @@ theorem kostantTorusMatrix_mem_fullWeight_range_iff (s : Fin t.rank → Aˣ) :
     kostantTorusMatrix_mem_range_iff D.lattice D.basis D.coordinateWeight
       D.span_range_coordinateWeight_eq_top D.weightLatticeEmbedding s
 
-/-- Divisible units let every character of `Λ(D)` extend to `P`, so full-weight restriction is
-surjective. In particular this applies to algebraically closed fields. -/
+/-- Divisible units let every character of $`\Lambda(D)` extend to $`P`, so full-weight restriction
+is surjective. In particular this applies to algebraically closed fields. -/
 theorem fullWeightTorusRestriction_surjective [IsRootableBy Aˣ ℕ] :
     Function.Surjective (D.fullWeightTorusRestriction A) :=
   torusPointMap_surjective_of_injective D.weightLatticeEmbedding_injective
@@ -196,7 +205,7 @@ theorem range_kostantTorusMatrix_weight_eq [IsRootableBy Aˣ ℕ] :
     range_kostantTorusMatrix_eq_of_injective D.lattice D.basis D.coordinateWeight
       (A := A) D.weightLatticeEmbedding_injective
 
-/-- **The actual torus is injective on points.** Its coordinate weights span the character
+/-- *The actual torus is injective on points.* Its coordinate weights span the character
 lattice, so distinct parameters act differently on the weight basis, over every commutative
 ring. -/
 theorem torusPoints_injective : Function.Injective (D.torusPoints A) := by

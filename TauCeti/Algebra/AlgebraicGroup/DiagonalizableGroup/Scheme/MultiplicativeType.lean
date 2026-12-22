@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Equivalence
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.MultiplicativeType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative type of diagonalizable group schemes
 
-Every finite-type diagonalizable group scheme over a field is of multiplicative type. The result
-is first stated for an arbitrary finite-type affine group scheme satisfying the scheme-side
-diagonalizable property, and then specialized to the canonical object `D(G) = Spec k[G]`.
+Every finite-type diagonalizable group scheme over a field is of multiplicative type. The result is
+first stated for an arbitrary finite-type affine group scheme satisfying the scheme-side
+diagonalizable property, and then specialized to the canonical object
+$`D(G) = \operatorname{Spec} k[G]`.
 
 ## Main declarations
 
-* `multiplicativeTypeAffineGroupSchemeProperty_of_diagonalizableGroupSchemeProperty`:
-  every finite-type affine group scheme satisfying the diagonalizable property is of
-  multiplicative type.
-* `TauCeti.DiagonalizableGroup.multiplicativeTypeAffineGroupSchemeProperty_groupScheme`: the
-  canonical finite-type diagonalizable group scheme `D(G)` is of multiplicative type.
+* {forward (full := TauCeti.DiagonalizableGroup.multiplicativeTypeAffineGroupSchemeProperty_of_diagonalizableGroupSchemeProperty)}`multiplicativeTypeAffineGroupSchemeProperty_of_diagonalizableGroupSchemeProperty`:
+  every finite-type affine group scheme satisfying the diagonalizable property is of multiplicative
+  type.
+* {forward}`TauCeti.DiagonalizableGroup.multiplicativeTypeAffineGroupSchemeProperty_groupScheme`:
+  the canonical finite-type diagonalizable group scheme $`D(G)` is of multiplicative type.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definitions 12.7 and 12.14.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.7 and 12.14.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 
 The proof structure follows
-`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.LinearlyReductive`, replacing linear
-reductivity by the coordinate-side multiplicative-type property.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.LinearlyReductive`,
+replacing linear reductivity by the coordinate-side multiplicative-type property.
 -/
 
 public section
@@ -73,7 +77,7 @@ theorem multiplicativeTypeAffineGroupSchemeProperty_of_diagonalizableGroupScheme
           eqToIso (schemeFunctor_obj k M).symm ≪≫ e))
   exact (multiplicativeTypeAffineGroupSchemeProperty k).prop_of_iso e' hD
 
-/-- The canonical finite-type diagonalizable group scheme `D(G)` is of multiplicative type. -/
+/-- The canonical finite-type diagonalizable group scheme $`D(G)` is of multiplicative type. -/
 theorem multiplicativeTypeAffineGroupSchemeProperty_groupScheme
     (k : Type u) [Field k] (G : FGCommGrpCat.{u}) :
     multiplicativeTypeAffineGroupSchemeProperty k (finiteTypeGroupScheme k G) := by

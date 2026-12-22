@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizers transport weight spaces
 
-Suppose a rational point `g` normalizes a homomorphism `D(X) → G`, with inverse conjugation
-inducing the automorphism `w` of the character group `X`. In every rational representation of
-`G`, the action of `g` carries the weight space of `x` onto that of `w x`, giving a linear
-equivalence between them (`TauCeti.DiagonalizableGroup.weightSpaceEquivOfNormalizes`).
+Suppose a rational point $`g` normalizes a homomorphism $`D(X) \to G`, with inverse conjugation
+inducing the automorphism $`w` of the character group $`X`. In every rational representation of
+$`G`, the action of $`g` carries the weight space of $`x` onto that of $`w(x)`, giving a linear
+equivalence between them ({forward}`TauCeti.DiagonalizableGroup.weightSpaceEquivOfNormalizes`).
 
 Normalization is expressed by an equality of coordinate morphisms valid over every value
 algebra, including nonreduced ones. No smoothness, reducedness, finite type, or field
@@ -24,8 +27,8 @@ The same transport statement holds for commutative monoid algebras.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 -/
 
 public section
@@ -75,8 +78,8 @@ theorem map_weightSpace_basePointsRepresentation
       exact hv'
     · exact Representation.self_inv_apply _ g v
 
-/-- **A normalizing point identifies the weight space of `x` with that of `w x`**, by its action
-on the representation. -/
+/-- *A normalizing point identifies the weight space of {lean}`x` with that of {lean}`w x`*, by its
+action on the representation. -/
 noncomputable def weightSpaceEquivOfNormalizes
     (π : H →ₐc[R] MonoidAlgebra R X) (g : WithConv (H →ₐ[R] R)) (w : X ≃* X)
     (hg : π.toAlgHom.comp (HopfAlgebra.pointConjugationAlgHom g⁻¹) =

@@ -19,59 +19,69 @@ import Mathlib.Algebra.Algebra.Hom.Rat
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Complex
 import TauCeti.FieldTheory.IsAlgClosed.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mumford–Tate groups of representations of the Deligne torus
 
-A representation of the Deligne torus `S` on a finite-dimensional real vector space `M`, that is,
-an `S`-comodule, together with a basis `b` of `M` indexed by `Fin d`, gives a homomorphism
-`h_b : S → GL_{d,ℝ}` (`TauCeti.DeligneTorus.comoduleDeligneHom`). Its target is the real extension
-of `GL_{d,ℚ}`, the general linear group of the rational structure spanned by `b`, so it has a
-Mumford–Tate group (`TauCeti.DeligneTorus.mumfordTateHopfIdeal`).
+A representation of the Deligne torus $`S` on a finite-dimensional real vector space $`M`, that is,
+an $`S`-comodule, together with a basis $`b` of $`M` indexed by {forward_lean}`Fin d`, gives a
+homomorphism $`h_b : S \to \operatorname{GL}_{d,\mathbb{R}}`
+({forward}`TauCeti.DeligneTorus.comoduleDeligneHom`). Its target is the real extension of
+$`\operatorname{GL}_{d,\mathbb{Q}}`, the general linear group of the rational structure spanned by
+$`b`, so it has a Mumford–Tate group ({name}`TauCeti.DeligneTorus.mumfordTateHopfIdeal`).
 
 This file computes the Mumford–Tate group in the basic examples.
 
-* For a trivial representation, and in particular for the Tate comodule `ℝ(0)`, the Mumford–Tate
-  group is trivial; so is the Mumford–Tate group of any `h` into `GL₀`.
-* For the Tate comodule `ℝ(m)` with `m ≠ 0`, on which a real point `z ∈ ℂˣ` acts by `|z| ^ (2m)`,
-  the Mumford–Tate ideal is zero: `MT = 𝔾ₘ = GL₁`. For `m = 1` this is `ℚ(1)`.
+* For a trivial representation, and in particular for the Tate comodule $`\mathbb{R}(0)`, the
+  Mumford–Tate group is trivial; so is the Mumford–Tate group of any $`h` into
+  $`\operatorname{GL}_0`.
+* For the Tate comodule $`\mathbb{R}(m)` with $`m \ne 0`, on which a real point
+  $`z \in \mathbb{C}^x` acts by $`|z|^{2m}`, the Mumford–Tate ideal is zero:
+  $`\operatorname{MT} = \mathbb{G}_m = \operatorname{GL}_1`. For $`m = 1` this is $`\mathbb{Q}(1)`.
 * An endomorphism of the representation whose matrix in the basis is rational puts the
   Mumford–Tate group inside the centralizer of that matrix; likewise a fixed vector whose
   coordinates in the basis are rational puts it inside the stabilizer of that vector.
-* For the tautological representation of `S` on `ℂ`, in the basis `(1, i)`, a real point
-  `a + b i` acts by the matrix `[[a, -b], [b, a]]`. This is `H₁(ℂ/ℤ[i], ℚ)`. The
-  multiplication by `i` is an endomorphism of the representation, so the Mumford–Tate group lies
-  in the centralizer of `J = [[0, -1], [1, 0]]`: every entry of `YJ - JY`, for `Y` the generic
-  matrix, lies in the Mumford–Tate ideal; in particular so do `X₁₁ - X₂₂` and `X₁₂ + X₂₁`, and the
-  Mumford–Tate group is not all of `GL₂`.
+* For the tautological representation of $`S` on $`\mathbb{C}`, in the basis $`(1, i)`, a real point
+  $`a + b i` acts by the matrix $`[[a, -b], [b, a]]`. This is
+  $`H_1(\mathbb{C}/\mathbb{Z}[i], \mathbb{Q})`. The multiplication by $`i` is an endomorphism of the
+  representation, so the Mumford–Tate group lies in the centralizer of $`J = [[0, -1], [1, 0]]`:
+  every entry of $`YJ - JY`, for $`Y` the generic matrix, lies in the Mumford–Tate ideal; in
+  particular so do $`X_{11} - X_{22}` and $`X_{12} + X_{21}`, and the Mumford–Tate group is not all
+  of $`\operatorname{GL}_2`.
 
 ## Main declarations
 
-* `TauCeti.DeligneTorus.comoduleDeligneHom`: the homomorphism `S → GL_{d,ℝ}` of an `S`-comodule
-  with a basis.
-* `TauCeti.DeligneTorus.rationalCoordinateMap_comoduleDeligneHom_genericMatrix` and
-  `TauCeti.DeligneTorus.map_genericMatrix_rationalCoordinateMap_comoduleDeligneHom`: its rational
-  coordinate map sends the generic matrix to the coefficient matrix of the basis.
-* `mumfordTateHopfIdeal_comoduleDeligneHom_eq_augmentation_of_coact_eq_tmul_one`
-  and `TauCeti.DeligneTorus.mumfordTateHopfIdeal_tateComodule_zero_eq_augmentation`: trivial
-  representations, such as `ℝ(0)`, have trivial Mumford–Tate group.
-* `TauCeti.DeligneTorus.centralizerHopfIdeal_le_mumfordTateHopfIdeal_comoduleDeligneHom`: the
-  Mumford–Tate group lies in the centralizer of the matrix of an endomorphism defined over `ℚ`.
-* `TauCeti.DeligneTorus.stabilizerHopfIdeal_le_mumfordTateHopfIdeal_comoduleDeligneHom`: the
-  Mumford–Tate group lies in the stabilizer of a fixed vector defined over `ℚ`.
-* `TauCeti.DeligneTorus.mumfordTateHopfIdeal_eq_augmentation_of_zero`: the Mumford–Tate group of
-  any homomorphism into `GL₀` is trivial.
-* `TauCeti.DeligneTorus.mumfordTateHopfIdeal_tateComodule_eq_bot`: `MT(ℚ(m)) = GL₁` for `m ≠ 0`.
-* `TauCeti.DeligneTorus.centralizerHopfIdeal_le_mumfordTateHopfIdeal_tautologicalComodule`,
-  `TauCeti.DeligneTorus.commutator_entry_mem_mumfordTateHopfIdeal_tautologicalComodule`,
-  `TauCeti.DeligneTorus.genericMatrix_sub_mem_mumfordTateHopfIdeal_tautologicalComodule`,
-  `TauCeti.DeligneTorus.genericMatrix_add_mem_mumfordTateHopfIdeal_tautologicalComodule` and
-  `TauCeti.DeligneTorus.mumfordTateHopfIdeal_tautologicalComodule_ne_bot`: the Mumford–Tate
-  group of `H₁(ℂ/ℤ[i], ℚ)` lies in the centralizer of `J`, a proper subgroup of `GL₂`.
+* {forward}`TauCeti.DeligneTorus.comoduleDeligneHom`: the homomorphism
+  $`S \to \operatorname{GL}_{d,\mathbb{R}}` of an $`S`-comodule with a basis.
+* {forward}`TauCeti.DeligneTorus.rationalCoordinateMap_comoduleDeligneHom_genericMatrix` and
+  {forward}`TauCeti.DeligneTorus.map_genericMatrix_rationalCoordinateMap_comoduleDeligneHom`: its
+  rational coordinate map sends the generic matrix to the coefficient matrix of the basis.
+* {forward (full := TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_augmentation_of_coact_eq_tmul_one)}`mumfordTateHopfIdeal_comoduleDeligneHom_eq_augmentation_of_coact_eq_tmul_one`
+  and {forward}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_tateComodule_zero_eq_augmentation`:
+  trivial representations, such as $`\mathbb{R}(0)`, have trivial Mumford–Tate group.
+* {forward}`TauCeti.DeligneTorus.centralizerHopfIdeal_le_mumfordTateHopfIdeal_comoduleDeligneHom`:
+  the Mumford–Tate group lies in the centralizer of the matrix of an endomorphism defined over
+  $`\mathbb{Q}`.
+* {forward}`TauCeti.DeligneTorus.stabilizerHopfIdeal_le_mumfordTateHopfIdeal_comoduleDeligneHom`:
+  the Mumford–Tate group lies in the stabilizer of a fixed vector defined over $`\mathbb{Q}`.
+* {forward}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_eq_augmentation_of_zero`: the Mumford–Tate
+  group of any homomorphism into $`\operatorname{GL}_0` is trivial.
+* {forward}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_tateComodule_eq_bot`:
+  $`\operatorname{MT}(\mathbb{Q}(m)) = \operatorname{GL}_1` for $`m \ne 0`.
+* {forward}`TauCeti.DeligneTorus.centralizerHopfIdeal_le_mumfordTateHopfIdeal_tautologicalComodule`,
+  {forward}`TauCeti.DeligneTorus.commutator_entry_mem_mumfordTateHopfIdeal_tautologicalComodule`,
+  {forward}`TauCeti.DeligneTorus.genericMatrix_sub_mem_mumfordTateHopfIdeal_tautologicalComodule`,
+  {forward}`TauCeti.DeligneTorus.genericMatrix_add_mem_mumfordTateHopfIdeal_tautologicalComodule`
+  and {forward}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_tautologicalComodule_ne_bot`: the
+  Mumford–Tate group of $`H_1(\mathbb{C}/\mathbb{Z}[i], \mathbb{Q})` lies in the centralizer of
+  $`J`, a proper subgroup of $`\operatorname{GL}_2`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, pp. 26–27, and the aside after
+* J. S. Milne, _Introduction to Shimura varieties_, §2, pp. 26–27, and the aside after
   Definition 2.16, p. 31.
 -/
 
@@ -82,7 +92,8 @@ open scoped TensorProduct
 
 namespace TauCeti.DeligneTorus
 
-/-- `O(S)` as a `ℚ`-algebra through `ℝ`, the target of the rational coordinate maps. -/
+/-- $`O(S)` as a $`\mathbb{Q}`-algebra through $`\mathbb{R}`, the target of the rational coordinate
+maps. -/
 private noncomputable local instance : Algebra ℚ S := Algebra.compHom S (algebraMap ℚ ℝ)
 
 private local instance : IsScalarTower ℚ ℝ S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
@@ -97,24 +108,28 @@ section Instance
 
 variable [Comodule ℝ S M]
 
-/-- **The homomorphism `S → GL_{d,ℝ}` of a representation of the Deligne torus with a basis**:
-for an `S`-comodule `M` with a basis `b` indexed by `Fin d`, the morphism
-`ℝ ⊗[ℚ] O(GL_d) ⟶ O(S)` of commutative Hopf `ℝ`-algebras sending the generic matrix to the
-coefficient matrix of `b` (`TauCeti.DeligneTorus.comoduleDeligneHom_one_tmul_X`). Its target is
-the real extension of the general linear group of the rational span of `b`. -/
+/-- *The homomorphism $`S \to \operatorname{GL}_{d,\mathbb{R}}` of a representation of the Deligne
+torus with a basis*: for an {name}`S`-comodule {lean}`M` with a basis {lean}`b` indexed by
+{lean}`Fin d`, the morphism
+$`\mathbb{R} \otimes_{\mathbb{Q}} O(\operatorname{GL}_d) \longrightarrow O(S)` of commutative Hopf
+$`\mathbb{R}`-algebras sending the generic matrix to the coefficient matrix of {lean}`b`
+({forward}`TauCeti.DeligneTorus.comoduleDeligneHom_one_tmul_X`). Its target is the real extension of
+the general linear group of the rational span of {lean}`b`. -/
 noncomputable def comoduleDeligneHom (b : Module.Basis (Fin d) ℝ M) :
     baseChange (K := ℝ) (coordinateHopfAlgebra ℚ d) ⟶ _root_.CommHopfAlgCat.of ℝ S :=
   (coordinateHopfAlgebraBaseChangeIso ℚ ℝ d).hom ≫
     _root_.CommHopfAlgCat.ofHom (Comodule.coordinateBialgHom (H := S) b)
 
-/-- The comorphism of `comoduleDeligneHom b` is the coordinate bialgebra map of `b` after the
-identification `ℝ ⊗[ℚ] O(GL_{d,ℚ}) ≅ O(GL_{d,ℝ})`. -/
+/-- The comorphism of {lean}`comoduleDeligneHom b` is the coordinate bialgebra map of {lean}`b`
+after the identification
+$`\mathbb{R} \otimes_{\mathbb{Q}} O(\operatorname{GL}_{d,\mathbb{Q}}) \cong O(\operatorname{GL}_{d,\mathbb{R}})`.
+-/
 theorem comoduleDeligneHom_hom (b : Module.Basis (Fin d) ℝ M) :
     (comoduleDeligneHom b).hom = (Comodule.coordinateBialgHom (H := S) b).comp
       (coordinateHopfAlgebraBaseChangeIso ℚ ℝ d).hom.hom := by
   rw [comoduleDeligneHom, _root_.CommHopfAlgCat.hom_comp, _root_.CommHopfAlgCat.hom_ofHom]
 
-/-- `comoduleDeligneHom` sends the generic entry `Xᵢⱼ` to the corresponding entry of the
+/-- {name}`comoduleDeligneHom` sends the generic entry $`X_{ij}` to the corresponding entry of the
 coefficient matrix of the basis. -/
 @[simp]
 theorem comoduleDeligneHom_one_tmul_X (b : Module.Basis (Fin d) ℝ M) (i j : Fin d) :
@@ -124,7 +139,7 @@ theorem comoduleDeligneHom_one_tmul_X (b : Module.Basis (Fin d) ℝ M) (i j : Fi
   rw [comoduleDeligneHom_hom, BialgHom.comp_apply,
     coordinateHopfAlgebraBaseChangeIso_hom_one_tmul_X, Comodule.coordinateBialgHom_X]
 
-/-- The rational coordinate map of `comoduleDeligneHom b` sends the generic matrix to the
+/-- The rational coordinate map of {lean}`comoduleDeligneHom b` sends the generic matrix to the
 coefficient matrix of the basis. -/
 theorem rationalCoordinateMap_comoduleDeligneHom_genericMatrix (b : Module.Basis (Fin d) ℝ M)
     (i j : Fin d) :
@@ -132,7 +147,7 @@ theorem rationalCoordinateMap_comoduleDeligneHom_genericMatrix (b : Module.Basis
       Comodule.coefficientMatrix (C := S) b i j := by
   rw [rationalCoordinateMap_apply, genericMatrix_apply, comoduleDeligneHom_one_tmul_X]
 
-/-- The rational coordinate map of `comoduleDeligneHom b` sends the generic matrix to the
+/-- The rational coordinate map of {lean}`comoduleDeligneHom b` sends the generic matrix to the
 coefficient matrix of the basis, as an equality of matrices. -/
 theorem map_genericMatrix_rationalCoordinateMap_comoduleDeligneHom
     (b : Module.Basis (Fin d) ℝ M) :
@@ -141,8 +156,8 @@ theorem map_genericMatrix_rationalCoordinateMap_comoduleDeligneHom
   ext i j
   exact rationalCoordinateMap_comoduleDeligneHom_genericMatrix b i j
 
-/-- **Trivial representations have trivial Mumford–Tate group**: if `S` acts trivially on `M`,
-the Mumford–Tate ideal of `comoduleDeligneHom b` is the augmentation ideal. -/
+/-- *Trivial representations have trivial Mumford–Tate group*: if {name}`S` acts trivially on
+{lean}`M`, the Mumford–Tate ideal of {lean}`comoduleDeligneHom b` is the augmentation ideal. -/
 theorem mumfordTateHopfIdeal_comoduleDeligneHom_eq_augmentation_of_coact_eq_tmul_one
     (b : Module.Basis (Fin d) ℝ M)
     (htriv : ∀ m : M, (‹Comodule ℝ S M›).coact m = m ⊗ₜ[ℝ] (1 : S)) :
@@ -153,9 +168,10 @@ theorem mumfordTateHopfIdeal_comoduleDeligneHom_eq_augmentation_of_coact_eq_tmul
   simp [comoduleDeligneHom_hom,
     Comodule.coordinateBialgHom_eq_unit_comp_counit_of_coact_eq_tmul_one b htriv]
 
-/-- **Endomorphisms defined over `ℚ` bound the Mumford–Tate group**: if a linear endomorphism
-`f` of `M` commutes with the coaction, and its matrix in the basis `b` is a rational matrix `A`,
-then the Mumford–Tate group of `comoduleDeligneHom b` lies in the centralizer of `A` in `GL_d`. -/
+/-- *Endomorphisms defined over $`\mathbb{Q}` bound the Mumford–Tate group*: if a linear
+endomorphism {lean}`f` of {lean}`M` commutes with the coaction, and its matrix in the basis
+{lean}`b` is a rational matrix {lean}`A`, then the Mumford–Tate group of
+{lean}`comoduleDeligneHom b` lies in the centralizer of {lean}`A` in $`\operatorname{GL}_d`. -/
 theorem centralizerHopfIdeal_le_mumfordTateHopfIdeal_comoduleDeligneHom
     (b : Module.Basis (Fin d) ℝ M) (f : M →ₗ[ℝ] M)
     (hf : TensorProduct.map f LinearMap.id ∘ₗ (‹Comodule ℝ S M›).coact =
@@ -188,10 +204,10 @@ theorem centralizerHopfIdeal_le_mumfordTateHopfIdeal_comoduleDeligneHom
   rw [hX, hA', commute_iff_eq]
   exact (Module.Basis.map_coact_iff_coefficientMatrix _ _ _).mp hf
 
-/-- **Fixed vectors defined over `ℚ` bound the Mumford–Tate group**: if the coaction fixes the
-vector of `M` whose coordinates in the basis `b` are a rational vector `v`, then the Mumford–Tate
-group of `comoduleDeligneHom b` lies in the stabilizer of `v` in the standard representation of
-`GL_d`. -/
+/-- *Fixed vectors defined over $`\mathbb{Q}` bound the Mumford–Tate group*: if the coaction fixes
+the vector of {lean}`M` whose coordinates in the basis {lean}`b` are a rational vector {lean}`v`,
+then the Mumford–Tate group of {lean}`comoduleDeligneHom b` lies in the stabilizer of {lean}`v` in
+the standard representation of $`\operatorname{GL}_d`. -/
 theorem stabilizerHopfIdeal_le_mumfordTateHopfIdeal_comoduleDeligneHom
     (b : Module.Basis (Fin d) ℝ M) (v : Fin d → ℚ)
     (hv : (‹Comodule ℝ S M›).coact (b.equivFun.symm (algebraMap ℚ ℝ ∘ v)) =
@@ -226,7 +242,7 @@ theorem stabilizerHopfIdeal_le_mumfordTateHopfIdeal_comoduleDeligneHom
 
 end Instance
 
-/-- **The Tate comodule `ℝ(0)` has trivial Mumford–Tate group.** -/
+/-- *The Tate comodule $`\mathbb{R}(0)` has trivial Mumford–Tate group.* -/
 theorem mumfordTateHopfIdeal_tateComodule_zero_eq_augmentation (b : Module.Basis (Fin d) ℝ M) :
     letI := tateComodule M 0
     mumfordTateHopfIdeal (comoduleDeligneHom b) =
@@ -235,9 +251,10 @@ theorem mumfordTateHopfIdeal_tateComodule_zero_eq_augmentation (b : Module.Basis
   exact mumfordTateHopfIdeal_comoduleDeligneHom_eq_augmentation_of_coact_eq_tmul_one b fun m ↦ by
     rw [tateComodule_coact_apply, zpow_zero, GroupLike.val_one]
 
-/-- **`MT(ℚ(m)) = GL₁` for `m ≠ 0`.** The Tate comodule `ℝ(m)`, on which a point of `S` acts by
-the `m`-th power of its norm, has zero Mumford–Tate ideal in every basis. For `m = 1` this is the
-Hodge structure `ℚ(1)` of type `(-1, -1)`. -/
+/-- *$`\operatorname{MT}(\mathbb{Q}(m)) = \operatorname{GL}_1` for $`m \ne 0`.* The Tate comodule
+$`\mathbb{R}(m)`, on which a point of {name}`S` acts by the {lean}`m`-th power of its norm, has zero
+Mumford–Tate ideal in every basis. For $`m = 1` this is the Hodge structure $`\mathbb{Q}(1)` of type
+$`(-1, -1)`. -/
 theorem mumfordTateHopfIdeal_tateComodule_eq_bot {m : ℤ} (hm : m ≠ 0)
     (b : Module.Basis (Fin 1) ℝ M) :
     letI := tateComodule M m
@@ -279,8 +296,9 @@ theorem mumfordTateHopfIdeal_tateComodule_eq_bot {m : ℤ} (hm : m ≠ 0)
 
 end Comodule
 
-/-- **The Mumford–Tate group of a homomorphism into `GL₀` is trivial**: `O(GL₀) = ℚ`, so every
-homomorphism `S → GL_{0,ℝ}` is trivial. -/
+/-- *The Mumford–Tate group of a homomorphism into $`\operatorname{GL}_0` is trivial*:
+$`O(\operatorname{GL}_0) = \mathbb{Q}`, so every homomorphism
+$`S \to \operatorname{GL}_{0,\mathbb{R}}` is trivial. -/
 theorem mumfordTateHopfIdeal_eq_augmentation_of_zero
     (h : baseChange (K := ℝ) (coordinateHopfAlgebra ℚ 0) ⟶ _root_.CommHopfAlgCat.of ℝ S) :
     mumfordTateHopfIdeal h = HopfIdeal.augmentation ℚ (coordinateHopfAlgebra ℚ 0) := by
@@ -291,12 +309,13 @@ theorem mumfordTateHopfIdeal_eq_augmentation_of_zero
   intro x
   simpa using DFunLike.congr_fun key x
 
-/-! ### The tautological representation on `ℂ` -/
+/-! ### The tautological representation on $`\mathbb{C}` -/
 
-/-- **The Mumford–Tate group of `H₁(ℂ/ℤ[i], ℚ)` lies in the centralizer of `J`.** In the basis
-`(1, i)` of the tautological representation of `S` on `ℂ`, through which a real point `a + b i`
-acts by `[[a, -b], [b, a]]`, the Mumford–Tate group is contained in the centralizer of
-`J = [[0, -1], [1, 0]]` in `GL₂`, the torus `Res_{ℚ(i)/ℚ} 𝔾ₘ`: multiplication by `i` is an
+/-- *The Mumford–Tate group of $`H_1(\mathbb{C}/\mathbb{Z}[i], \mathbb{Q})` lies in the centralizer
+of $`J`.* In the basis $`(1, i)` of the tautological representation of {name}`S` on $`\mathbb{C}`,
+through which a real point $`a + b i` acts by $`[[a, -b], [b, a]]`, the Mumford–Tate group is
+contained in the centralizer of $`J = [[0, -1], [1, 0]]` in $`\operatorname{GL}_2`, the torus
+$`\operatorname{Res}_{\mathbb{Q}(i)/\mathbb{Q}} \mathbb{G}_m`: multiplication by $`i` is an
 endomorphism of the representation. -/
 theorem centralizerHopfIdeal_le_mumfordTateHopfIdeal_tautologicalComodule :
     letI := tautologicalComodule
@@ -310,8 +329,9 @@ theorem centralizerHopfIdeal_le_mumfordTateHopfIdeal_tautologicalComodule :
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- **The entries of `YJ - JY` lie in the Mumford–Tate ideal of `H₁(ℂ/ℤ[i], ℚ)`**, where `Y` is
-the generic matrix of `GL₂` and `J = [[0, -1], [1, 0]]` is the matrix of multiplication by `i`. -/
+/-- *The entries of $`YJ - JY` lie in the Mumford–Tate ideal of
+$`H_1(\mathbb{C}/\mathbb{Z}[i], \mathbb{Q})`*, where $`Y` is the generic matrix of
+$`\operatorname{GL}_2` and $`J = [[0, -1], [1, 0]]` is the matrix of multiplication by {lean}`i`. -/
 theorem commutator_entry_mem_mumfordTateHopfIdeal_tautologicalComodule (i j : Fin 2) :
     letI := tautologicalComodule
     (genericMatrix ℚ 2 * (!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) ℚ).map (algebraMap ℚ _) -
@@ -322,7 +342,8 @@ theorem commutator_entry_mem_mumfordTateHopfIdeal_tautologicalComodule (i j : Fi
   exact centralizerHopfIdeal_le_mumfordTateHopfIdeal_tautologicalComodule
     (commutator_entry_mem_centralizerHopfIdeal _ i j)
 
-/-- **`X₁₁ - X₂₂` lies in the Mumford–Tate ideal of `H₁(ℂ/ℤ[i], ℚ)`.** -/
+/-- *$`X_{11} - X_{22}` lies in the Mumford–Tate ideal of
+$`H_1(\mathbb{C}/\mathbb{Z}[i], \mathbb{Q})`.* -/
 theorem genericMatrix_sub_mem_mumfordTateHopfIdeal_tautologicalComodule :
     letI := tautologicalComodule
     genericMatrix ℚ 2 0 0 - genericMatrix ℚ 2 1 1 ∈
@@ -334,7 +355,8 @@ theorem genericMatrix_sub_mem_mumfordTateHopfIdeal_tautologicalComodule :
   simp [Matrix.mul_apply]
   abel
 
-/-- **`X₁₂ + X₂₁` lies in the Mumford–Tate ideal of `H₁(ℂ/ℤ[i], ℚ)`.** -/
+/-- *$`X_{12} + X_{21}` lies in the Mumford–Tate ideal of
+$`H_1(\mathbb{C}/\mathbb{Z}[i], \mathbb{Q})`.* -/
 theorem genericMatrix_add_mem_mumfordTateHopfIdeal_tautologicalComodule :
     letI := tautologicalComodule
     genericMatrix ℚ 2 0 1 + genericMatrix ℚ 2 1 0 ∈
@@ -343,8 +365,8 @@ theorem genericMatrix_add_mem_mumfordTateHopfIdeal_tautologicalComodule :
   convert commutator_entry_mem_mumfordTateHopfIdeal_tautologicalComodule 0 0 using 1
   simp [Matrix.mul_apply]
 
-/-- **The Mumford–Tate group of `H₁(ℂ/ℤ[i], ℚ)` is not all of `GL₂`**: its ideal contains the
-nonzero function `X₁₁ - X₂₂`. -/
+/-- *The Mumford–Tate group of $`H_1(\mathbb{C}/\mathbb{Z}[i], \mathbb{Q})` is not all of
+$`\operatorname{GL}_2`*: its ideal contains the nonzero function $`X_{11} - X_{22}`. -/
 theorem mumfordTateHopfIdeal_tautologicalComodule_ne_bot :
     letI := tautologicalComodule
     mumfordTateHopfIdeal (comoduleDeligneHom Complex.basisOneI) ≠ ⊥ := by

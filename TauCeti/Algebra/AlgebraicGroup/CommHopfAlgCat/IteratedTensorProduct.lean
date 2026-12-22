@@ -13,18 +13,25 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Product
 public import TauCeti.Algebra.AlgebraicGroup.Product
 public import TauCeti.Algebra.Group.Equiv.Pi
 import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite tensor coproducts of commutative Hopf algebras
 
-For a finite family of affine group schemes, `iteratedTensorProduct` is the coordinate Hopf
-algebra of their product. A morphism from this algebra is uniquely determined by its restrictions
-to the factors. Over every coefficient algebra, product points are tuples of factor points.
-Restriction along `includeFactor` reads the corresponding coordinate in either direction of
-`iteratedTensorProductPointsMulEquiv`. The empty family represents the trivial group, with
-`iteratedTensorProductEmptyAlgEquiv` identifying its coordinate algebra with the ground ring.
-The structural theorem `iteratedTensorProduct_induction` transfers properties preserved by
-binary tensor products to a family indexed by any finite type.
+For a finite family of affine group schemes,
+{forward (full := CommHopfAlgCat.iteratedTensorProduct)}`iteratedTensorProduct` is the coordinate
+Hopf algebra of their product. A morphism from this algebra is uniquely determined by its
+restrictions to the factors. Over every coefficient algebra, product points are tuples of factor
+points. Restriction along {forward_lean (ns := CommHopfAlgCat)}`includeFactor` reads the
+corresponding coordinate in either direction of
+{forward (full := CommHopfAlgCat.iteratedTensorProductPointsMulEquiv)}`iteratedTensorProductPointsMulEquiv`.
+The empty family represents the trivial group, with
+{forward (full := CommHopfAlgCat.iteratedTensorProductEmptyAlgEquiv)}`iteratedTensorProductEmptyAlgEquiv`
+identifying its coordinate algebra with the ground ring. The structural theorem
+{forward (full := CommHopfAlgCat.iteratedTensorProduct_induction)}`iteratedTensorProduct_induction`
+transfers properties preserved by binary tensor products to a family indexed by any finite type.
 -/
 
 public section
@@ -296,7 +303,7 @@ theorem includeFactor_iteratedTensorProductDesc (H : ι → CommHopfAlgCat.{max 
   rwa [includeFactor_equivFin] at hj
 
 /-- For any finite family, the maps from its factors form a coproduct cocone.
-For an empty family this exhibits the group algebra of `PUnit` as an initial object. -/
+For an empty family this exhibits the group algebra of {name}`PUnit` as an initial object. -/
 noncomputable def iteratedTensorProductIsColimit
     (H : ι → CommHopfAlgCat.{max u w} R) :
     Limits.IsColimit (Limits.Cofan.mk (iteratedTensorProduct R H) (includeFactor R H)) :=

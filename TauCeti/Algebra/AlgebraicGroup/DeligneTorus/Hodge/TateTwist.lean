@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Hodge.TensorProduct
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Tate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge components of Tate twists
 
-For a real representation `V` of the Deligne torus `S` and `m : ℤ`, the Tate twist is
-`V(m) = V ⊗[ℝ] ℝ(m)`, where `ℝ(m)` is the Tate comodule `TauCeti.DeligneTorus.tateComodule`, of
-the single Hodge type `(-m, -m)`. Since Hodge types add on tensor products
-(`TauCeti.DeligneTorus.hodgeComponent_tensor`), twisting shifts Hodge types by `(-m, -m)`:
+For a real representation $`V` of the Deligne torus $`S` and $`m : \mathbb{Z}`, the Tate twist is
+$`V(m) = V \otimes_{\mathbb{R}} \mathbb{R}(m)`, where $`\mathbb{R}(m)` is the Tate comodule
+{name}`TauCeti.DeligneTorus.tateComodule`, of the single Hodge type $`(-m, -m)`. Since Hodge types
+add on tensor products ({name}`TauCeti.DeligneTorus.hodgeComponent_tensor`), twisting shifts Hodge
+types by $`(-m, -m)`:
 
-```text
+```
 V(m)^{p,q} = V^{p+m,q+m} ⊗ ℝ(m).
 ```
 
-The statement is proved for the Tate coaction on any real vector space `M` in place of `ℝ`.
+The statement is proved for the Tate coaction on any real vector space $`M` in place of
+$`\mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.DeligneTorus.hodgeComponent_tensor_tateComodule`: `(V ⊗ M(m))^{p,q}` is the image of
-  `V^{p+m,q+m} ⊗ (ℂ ⊗ M)`.
+* {forward}`TauCeti.DeligneTorus.hodgeComponent_tensor_tateComodule`: $`(V \otimes M(m))^{p,q}` is
+  the image of $`V^{p+m,q+m} \otimes (\mathbb{C} \otimes M)`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, *Hodge structures as representations of
-  `S`*, pp. 26–27.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, *Hodge structures as representations of
+  $`S`*, pp. 26–27.
 -/
 
 public section
@@ -45,9 +50,11 @@ variable {V M : Type*} [AddCommGroup V] [Module ℝ V] [Comodule ℝ S V]
 
 attribute [local instance] Comodule.tensor
 
-/-- **The Hodge components of a Tate twist.** For the Tate coaction `M(m)` on a real vector
-space `M`, the Hodge component `(V ⊗ M(m))^{p,q}` is the image of `V^{p+m,q+m} ⊗ (ℂ ⊗ M)` in
-`ℂ ⊗[ℝ] (V ⊗[ℝ] M)`: twisting by `ℝ(m)` shifts Hodge types by `(-m, -m)`. -/
+/-- *The Hodge components of a Tate twist.* For the Tate coaction $`M(m)` on a real vector space
+{lean}`M`, the Hodge component $`(V \otimes M(m))^{p,q}` is the image of
+$`V^{p+m,q+m} \otimes (\mathbb{C} \otimes M)` in
+$`\mathbb{C} \otimes_{\mathbb{R}} (V \otimes_{\mathbb{R}} M)`: twisting by $`\mathbb{R}(m)` shifts
+Hodge types by $`(-m, -m)`. -/
 theorem hodgeComponent_tensor_tateComodule (m p q : ℤ) :
     letI := tateComodule M m
     hodgeComponent (V ⊗[ℝ] M) p q =

@@ -15,40 +15,44 @@ import TauCeti.Algebra.AlgebraicGroup.Connected.Translation
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Descent
 import TauCeti.AlgebraicGeometry.AugmentationPoint.ConnectedComponent
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normality of the identity component
 
-Let `H` be a commutative Hopf algebra of finite type over a field. The connected component of the
+Let $`H` be a commutative Hopf algebra of finite type over a field. The connected component of the
 counit point is preserved by conjugation, so its defining Hopf ideal is normal. No smoothness or
 perfectness hypothesis is needed.
 
-Over an algebraically closed field, the proof first constructs the homeomorphism of `Spec H`
-induced by conjugation by a rational point, using inversion and right translation. It then tests
-the universal conjugate of the component idempotent on algebraically closed points of
+Over an algebraically closed field, the proof first constructs the homeomorphism of
+$`\operatorname{Spec} H` induced by conjugation by a rational point, using inversion and right
+translation. It then tests the universal conjugate of the component idempotent on algebraically
+closed points of
 
-```text
+```
 H ⊗[k] (H / I),
 ```
 
-where `I` cuts out the identity component. Conjugation preserves that component, so every such
+where $`I` cuts out the identity component. Conjugation preserves that component, so every such
 evaluation is one. The affine Nullstellensatz and idempotence promote this pointwise calculation
-to membership in `H ⊗ I`.
+to membership in $`H \otimes I`.
 
-Over a general field `k`, the formation of the identity component commutes with extension to an
-algebraic closure (`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_identityComponentHopfIdeal`), and
-normality of a closed subgroup descends along field extensions
-(`TauCeti.CommHopfAlgCat.isNormal_of_baseChangeHopfIdeal`).
+Over a general field $`k`, the formation of the identity component commutes with extension to an
+algebraic closure ({name}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_identityComponentHopfIdeal`),
+and normality of a closed subgroup descends along field extensions
+({name}`TauCeti.CommHopfAlgCat.isNormal_of_baseChangeHopfIdeal`).
 
 ## Main declaration
 
-* `TauCeti.HopfAlgebra.isNormal_identityComponentHopfIdeal`: the Hopf ideal defining the identity
-  component is stable under conjugation.
+* {forward}`TauCeti.HopfAlgebra.isNormal_identityComponentHopfIdeal`: the Hopf ideal defining the
+  identity component is stable under conjugation.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 6.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 6.7.
 -/
 
 public section
@@ -233,7 +237,7 @@ private theorem isNormal_identityComponentHopfIdeal_of_isAlgClosed :
   exact hmem
 
 omit [IsAlgClosed k] in
-/-- **The identity component is a normal subgroup.** For an affine group of finite type over a
+/-- *The identity component is a normal subgroup.* For an affine group of finite type over a
 field, the Hopf ideal cutting out the identity component is normal: its coordinate ideal is stable
 under conjugation. Consequently it may be used in the normal fppf quotient construction. No
 smoothness or perfectness hypothesis is needed. -/

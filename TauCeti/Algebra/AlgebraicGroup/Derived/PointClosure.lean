@@ -9,12 +9,15 @@ public import Mathlib.GroupTheory.Solvable
 public import TauCeti.Algebra.AlgebraicGroup.Derived.Functoriality
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Vanishing
 import TauCeti.RingTheory.TensorProduct.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived subgroups of closures of point subgroups
 
-The derived closed subgroup of the reduced closure of a rational-point subgroup `S` is the
-reduced closure of `⁅S, S⁆`. This holds over any field: the points of `S` separate functions
+The derived closed subgroup of the reduced closure of a rational-point subgroup $`S` is the
+reduced closure of $`[S, S]`. This holds over any field: the points of $`S` separate functions
 on their own closure, and their pairs therefore separate its tensor square. In particular,
 this comparison can be iterated along the abstract derived series.
 
@@ -24,33 +27,33 @@ abstract commutator subgroup. Thus the all-points comparison is a specialization
 subgroup-closure comparison.
 
 Commutators of closures lie in the closure of the commutator
-(`TauCeti.HopfIdeal.commutator_quotientPointsSubgroup_vanishingIdeal_le`). Whenever the rational
-points are schematically dense, so that the derived subgroup is the closure of the commutator
-subgroup, it follows that if the rational points have derived length at most `n + 1`, then those
-of the derived subgroup have derived length at most `n`; this holds in particular for a reduced
-finite-type affine group over an algebraically closed field. This bound is the measure the
+({name}`TauCeti.HopfIdeal.commutator_quotientPointsSubgroup_vanishingIdeal_le`). Whenever the
+rational points are schematically dense, so that the derived subgroup is the closure of the
+commutator subgroup, it follows that if the rational points have derived length at most $`n + 1`,
+then those of the derived subgroup have derived length at most $`n`; this holds in particular for a
+reduced finite-type affine group over an algebraically closed field. This bound is the measure the
 Lie--Kolchin induction decreases.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.comapOfSurjective_derivedDefiningIdeal_eq_vanishingIdeal_commutator`:
-  over any field, the derived subgroup of the reduced closure of a rational-point subgroup `S` is
-  the reduced closure of `⁅S, S⁆`.
-* `TauCeti.CommHopfAlgCat.derivedDefiningIdeal_eq_vanishingIdeal_commutator_of_dense_points`: if
-  the rational points are schematically dense, the derived subgroup is the closure of their
+* {forward}`TauCeti.CommHopfAlgCat.comapOfSurjective_derivedDefiningIdeal_eq_vanishingIdeal_commutator`:
+  over any field, the derived subgroup of the reduced closure of a rational-point subgroup $`S` is
+  the reduced closure of $`[S, S]`.
+* {forward}`TauCeti.CommHopfAlgCat.derivedDefiningIdeal_eq_vanishingIdeal_commutator_of_dense_points`:
+  if the rational points are schematically dense, the derived subgroup is the closure of their
   abstract commutator subgroup.
-* `TauCeti.CommHopfAlgCat.derivedDefiningIdeal_eq_vanishingIdeal_commutator`: the derived
+* {forward}`TauCeti.CommHopfAlgCat.derivedDefiningIdeal_eq_vanishingIdeal_commutator`: the derived
   subgroup is the closure of the abstract commutator subgroup of rational points.
-* `TauCeti.CommHopfAlgCat.derivedSeries_points_derived_eq_bot_of_dense_points`: if the rational
-  points are schematically dense and have derived length at most `n + 1`, those of the derived
-  subgroup have derived length at most `n`.
-* `TauCeti.CommHopfAlgCat.derivedSeries_points_derived_eq_bot`: the same bound for a reduced
-  finite-type affine group over an algebraically closed field.
+* {forward}`TauCeti.CommHopfAlgCat.derivedSeries_points_derived_eq_bot_of_dense_points`: if the
+  rational points are schematically dense and have derived length at most $`n + 1`, those of the
+  derived subgroup have derived length at most $`n`.
+* {forward}`TauCeti.CommHopfAlgCat.derivedSeries_points_derived_eq_bot`: the same bound for a
+  reduced finite-type affine group over an algebraically closed field.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §2.3 and §10.5.
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
+* A. Borel, _Linear Algebraic Groups_, §2.3 and §10.5.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
 -/
 
 public section
@@ -142,10 +145,10 @@ theorem derivedDefiningIdeal_eq_vanishingIdeal_commutator_of_dense_points
   rw [hbot] at h
   simpa only [← commutator_def] using h
 
-/-- **Passing to the derived subgroup lowers a derived-length bound by one.** If the rational
+/-- *Passing to the derived subgroup lowers a derived-length bound by one.* If the rational
 points of an affine group over a field are schematically dense and have derived length at most
-`n + 1`, then the rational points of its scheme-theoretic derived subgroup have derived length at
-most `n`. -/
+$`n + 1`, then the rational points of its scheme-theoretic derived subgroup have derived length at
+most {lean}`n`. -/
 theorem derivedSeries_points_derived_eq_bot_of_dense_points {n : ℕ}
     (hdense : HopfIdeal.vanishingIdeal (⊤ : Subgroup (WithConv (H →ₐ[k] k))) = ⊥)
     (hn : Subgroup.derivedSeries (WithConv (H →ₐ[k] k)) (n + 1) = ⊥) :
@@ -194,10 +197,10 @@ element of the abstract commutator subgroup of rational points. -/
       ∀ g : commutator (WithConv (H →ₐ[k] k)), g.val.ofConv x = 0 := by
   rw [derivedDefiningIdeal_eq_vanishingIdeal_commutator, HopfIdeal.mem_vanishingIdeal]
 
-/-- The derived-length bound `derivedSeries_points_derived_eq_bot_of_dense_points` for a reduced
-finite-type affine group over an algebraically closed field, whose rational points are dense: if
-they have derived length at most `n + 1`, then the rational points of its scheme-theoretic derived
-subgroup have derived length at most `n`. -/
+/-- The derived-length bound {name}`derivedSeries_points_derived_eq_bot_of_dense_points` for a
+reduced finite-type affine group over an algebraically closed field, whose rational points are
+dense: if they have derived length at most $`n + 1`, then the rational points of its
+scheme-theoretic derived subgroup have derived length at most {lean}`n`. -/
 theorem derivedSeries_points_derived_eq_bot {n : ℕ}
     (hn : Subgroup.derivedSeries (WithConv (H →ₐ[k] k)) (n + 1) = ⊥) :
     Subgroup.derivedSeries (WithConv (quotient (_root_.CommHopfAlgCat.of k H)

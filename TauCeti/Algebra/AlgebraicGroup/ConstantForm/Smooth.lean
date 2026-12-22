@@ -11,17 +11,19 @@ import TauCeti.Algebra.AlgebraicGroup.ConstantForm.PolynomialPresentation
 import TauCeti.LinearAlgebra.Matrix.Congruence
 import TauCeti.LinearAlgebra.Matrix.IsometryMatrices.Basic
 
+set_option doc.verso true
+
 /-!
 # Smoothness of the orthogonal group of a symmetric form
 
-When `2` and the determinant of a symmetric matrix `C` are units, the group scheme given by
-`M C Mᵀ = C` is smooth over the ground ring. Over fields of characteristic different from two,
+When $`2` and the determinant of a symmetric matrix $`C` are units, the group scheme given by
+$`M C M^T = C` is smooth over the ground ring. Over fields of characteristic different from two,
 this covers every nonsingular symmetric form.
 
-`ConstantForm.polynomialPresentation` gives a finitely presented coordinate algebra. Its
-generic matrix lifts across the square of the relation ideal by transposing and applying
-`Matrix.exists_map_eq_of_mem_isometryMatrices_map`. This provides the section required by
-Mathlib's `Algebra.FormallySmooth.of_split`.
+{name (full := TauCeti.ConstantForm.polynomialPresentation)}`ConstantForm.polynomialPresentation`
+gives a finitely presented coordinate algebra. Its generic matrix lifts across the square of the
+relation ideal by transposing and applying {name}`Matrix.exists_map_eq_of_mem_isometryMatrices_map`.
+This provides the section required by Mathlib's {name}`Algebra.FormallySmooth.of_split`.
 -/
 
 public section
@@ -33,7 +35,7 @@ namespace TauCeti.ConstantForm
 variable {R : Type*} [CommRing R] {n : ℕ} {C : Matrix (Fin n) (Fin n) R}
 
 /-- The coordinate algebra of the full orthogonal group of a symmetric form of unit
-determinant is smooth when `2` is a unit. -/
+determinant is smooth when $`2` is a unit. -/
 theorem smooth_coordinateHopfAlgebra (h2 : IsUnit (2 : R)) (hC : C.IsSymm)
     (hdet : IsUnit C.det) : Algebra.Smooth R (coordinateHopfAlgebra R n C) := by
   let J := polynomialRelationIdeal R n C
@@ -86,7 +88,7 @@ theorem smooth_coordinateHopfAlgebra (h2 : IsUnit (2 : R)) (hC : C.IsSymm)
   exact Algebra.Smooth.of_equiv (A := _ ⧸ J) (polynomialPresentation R n C hdet).symm
 
 /-- The finite-type Hopf algebra representing the full orthogonal group of a symmetric form of
-unit determinant is smooth when `2` is a unit. -/
+unit determinant is smooth when $`2` is a unit. -/
 theorem smoothCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra (h2 : IsUnit (2 : R))
     (hC : C.IsSymm) (hdet : IsUnit C.det) :
     smoothCommHopfAlgProperty R (finiteTypeCoordinateHopfAlgebra R n C).obj := by

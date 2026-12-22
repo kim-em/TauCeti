@@ -14,19 +14,22 @@ import Mathlib.RingTheory.Flat.Basic
 import TauCeti.RingTheory.FiniteType.PointSeparation
 import TauCeti.RingTheory.Idempotents.Connected.ScalarExtension
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing geometric connectedness over algebraically closed fields
 
-For a commutative Hopf algebra `H` over a field `k`, geometric connectedness may be tested only
-after algebraically closed extensions of `k`. For an arbitrary extension `K / k`, its algebraic
-closure `Ω` is again a `k`-algebra. The map
+For a commutative Hopf algebra $`H` over a field $`k`, geometric connectedness may be tested only
+after algebraically closed extensions of $`k`. For an arbitrary extension $`K / k`, its algebraic
+closure $`\Omega` is again a $`k`-algebra. The map
 
-```text
+```
 H ⊗[k] K → H ⊗[k] Ω
 ```
 
-is injective because `H` is flat over the field `k`. Connectedness of the target therefore
+is injective because $`H` is flat over the field $`k`. Connectedness of the target therefore
 descends to the source by the idempotent characterization of connected affine spectra.
 
 Over an algebraically closed ground field, ordinary connectedness is already geometric
@@ -34,19 +37,19 @@ connectedness; no finite-type hypothesis is required.
 
 ## Main declarations
 
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty_iff_connectedSpace`: over an algebraically
-  closed field, geometric connectedness is equivalent to ordinary connectedness.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty_iff_connectedSpace_of_isAlgClosed`:
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty_iff_connectedSpace`: over an
+  algebraically closed field, geometric connectedness is equivalent to ordinary connectedness.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty_iff_connectedSpace_of_isAlgClosed`:
   geometric connectedness is equivalent to connectedness after every algebraically closed field
   extension.
-* `TauCeti.HopfAlgebra.rightTranslationAlgHom_eq_self_of_path`: a domain-valued path from the
-  identity to a point makes that point's translation fix every idempotent.
-* `TauCeti.HopfAlgebra.connectedSpace_primeSpectrum_of_forall_rightTranslationAlgHom_eq_self`:
+* {forward}`TauCeti.HopfAlgebra.rightTranslationAlgHom_eq_self_of_path`: a domain-valued path from
+  the identity to a point makes that point's translation fix every idempotent.
+* {forward}`TauCeti.HopfAlgebra.connectedSpace_primeSpectrum_of_forall_rightTranslationAlgHom_eq_self`:
   if every point translation fixes every idempotent, the spectrum is connected.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.a.
 
 -/
 
@@ -59,8 +62,8 @@ namespace TauCeti
 
 universe u v w
 
-/-- **Geometric connectedness of a commutative Hopf algebra can be tested after algebraically
-closed field extensions.** -/
+/-- *Geometric connectedness of a commutative Hopf algebra can be tested after algebraically
+closed field extensions.* -/
 theorem geometricallyConnectedCommHopfAlgProperty_iff_connectedSpace_of_isAlgClosed
     (k : Type u) [Field k] (H : CommHopfAlgCat.{v} k) :
     geometricallyConnectedCommHopfAlgProperty k H ↔

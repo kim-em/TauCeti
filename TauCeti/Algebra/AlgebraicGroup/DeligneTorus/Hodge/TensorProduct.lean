@@ -8,37 +8,43 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Hodge
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge components of a tensor product of representations of the Deligne torus
 
-For real representations `V` and `W` of the Deligne torus `S`, the tensor product `V ⊗[ℝ] W` is a
-representation through the diagonal coaction (`TauCeti.Comodule.tensor`). Under the canonical
-identification `ℂ ⊗[ℝ] (V ⊗[ℝ] W) ≃ (ℂ ⊗[ℝ] V) ⊗[ℂ] (ℂ ⊗[ℝ] W)`, Hodge types add:
+For real representations $`V` and $`W` of the Deligne torus $`S`, the tensor product
+$`V \otimes_{\mathbb{R}} W` is a representation through the diagonal coaction
+({name}`TauCeti.Comodule.tensor`). Under the canonical identification
+$`\mathbb{C} \otimes_{\mathbb{R}} (V \otimes_{\mathbb{R}} W) \simeq (\mathbb{C} \otimes_{\mathbb{R}} V) \otimes_{\mathbb{C}} (\mathbb{C} \otimes_{\mathbb{R}} W)`,
+Hodge types add:
 
-```text
+```
 (V ⊗ W)^{p,q} = ⨆_{a + c = p, b + d = q} V^{a,b} ⊗ W^{c,d},
 ```
 
-where `V^{a,b} ⊗ W^{c,d}` denotes the image of the tensor product of the two subspaces.
+where $`V^{a,b} \otimes W^{c,d}` denotes the image of the tensor product of the two subspaces.
 
-The inclusion of each summand is a computation with the universal point of `𝔾ₘ × 𝔾ₘ`, which acts
-on the tensor product through its actions on the factors (`TauCeti.Comodule.endOfPoint_tensor`).
-Equality follows because the right-hand sides are the pieces of the tensor product of the Hodge
-gradings of `ℂ ⊗[ℝ] V` and `ℂ ⊗[ℝ] W` (`TauCeti.InternalGrading.tensorProduct`), which span the
-whole space, while the Hodge components of `V ⊗ W` are independent.
+The inclusion of each summand is a computation with the universal point of
+$`\mathbb{G}_m \times \mathbb{G}_m`, which acts on the tensor product through its actions on the
+factors ({name}`TauCeti.Comodule.endOfPoint_tensor`). Equality follows because the right-hand sides
+are the pieces of the tensor product of the Hodge gradings of $`\mathbb{C} \otimes_{\mathbb{R}} V`
+and $`\mathbb{C} \otimes_{\mathbb{R}} W` ({name}`TauCeti.InternalGrading.tensorProduct`), which span
+the whole space, while the Hodge components of $`V \otimes W` are independent.
 
 ## Main results
 
-* `TauCeti.DeligneTorus.distribBaseChange_symm_tmul_mem_hodgeComponent`: the tensor product of a
-  vector of type `(p, q)` and a vector of type `(p', q')` has type `(p + p', q + q')`.
-* `TauCeti.DeligneTorus.hodgeComponent_tensor`: `(V ⊗ W)^{p,q}` is the sum of the images of the
-  `V^{a,b} ⊗ W^{p-a,q-b}`.
+* {forward}`TauCeti.DeligneTorus.distribBaseChange_symm_tmul_mem_hodgeComponent`: the tensor product
+  of a vector of type $`(p, q)` and a vector of type $`(p', q')` has type $`(p + p', q + q')`.
+* {forward}`TauCeti.DeligneTorus.hodgeComponent_tensor`: $`(V \otimes W)^{p,q}` is the sum of the
+  images of the $`V^{a,b} \otimes W^{p-a,q-b}`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, *Hodge structures as representations of
-  `S`*, pp. 26–27.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, *Hodge structures as representations of
+  $`S`*, pp. 26–27.
 -/
 
 public section
@@ -53,8 +59,9 @@ variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [Comodule ℝ S V]
 
 attribute [local instance] Comodule.tensor
 
-/-- **Hodge types add on tensor products.** If `v ∈ V^{p,q}` and `w ∈ W^{p',q'}`, then the image
-of `v ⊗ w` in `ℂ ⊗[ℝ] (V ⊗[ℝ] W)` lies in `(V ⊗ W)^{p + p', q + q'}`. -/
+/-- *Hodge types add on tensor products.* If $`v \in V^{p,q}` and $`w \in W^{p',q'}`, then the image
+of $`v \otimes w` in $`\mathbb{C} \otimes_{\mathbb{R}} (V \otimes_{\mathbb{R}} W)` lies in
+$`(V \otimes W)^{p + p', q + q'}`. -/
 theorem distribBaseChange_symm_tmul_mem_hodgeComponent {p q p' q' : ℤ} {v : ℂ ⊗[ℝ] V}
     {w : ℂ ⊗[ℝ] W} (hv : v ∈ hodgeComponent V p q) (hw : w ∈ hodgeComponent W p' q') :
     (TensorProduct.AlgebraTensorModule.distribBaseChange ℝ ℂ V W).symm (v ⊗ₜ[ℂ] w) ∈
@@ -70,8 +77,9 @@ theorem distribBaseChange_symm_tmul_mem_hodgeComponent {p q p' q' : ℤ} {v : �
   rw [← h, hv, hw, TensorProduct.smul_tmul_smul, map_smul]
   simp [← ofAdd_add, add_comm]
 
-/-- **The Hodge components of a tensor product.** `(V ⊗ W)^{p,q}` is the sum over `(a, b)` of
-the images of `V^{a,b} ⊗ W^{p-a,q-b}` in `ℂ ⊗[ℝ] (V ⊗[ℝ] W)`. -/
+/-- *The Hodge components of a tensor product.* $`(V \otimes W)^{p,q}` is the sum over $`(a, b)` of
+the images of $`V^{a,b} \otimes W^{p-a,q-b}` in
+$`\mathbb{C} \otimes_{\mathbb{R}} (V \otimes_{\mathbb{R}} W)`. -/
 theorem hodgeComponent_tensor (p q : ℤ) :
     hodgeComponent (V ⊗[ℝ] W) p q =
       ⨆ ab : ℤ × ℤ,

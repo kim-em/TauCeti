@@ -10,47 +10,50 @@ public import TauCeti.Algebra.AlgebraicGroup.Connected.AlgebraicallyClosed
 import TauCeti.Algebra.TensorProduct.CommonOverfield
 import TauCeti.RingTheory.Idempotents.Connected.Geometric
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness under base change
 
 Geometric connectedness of a commutative Hopf algebra is preserved by and descends along extension
-of the base field. In particular, `H` is geometrically connected over `k` if and only if the scalar
-extension `K ⊗[k] H` is geometrically connected over any field extension `K / k`.
+of the base field. In particular, $`H` is geometrically connected over $`k` if and only if the
+scalar extension $`K \otimes_{k} H` is geometrically connected over any field extension $`K / k`.
 The base field, extension field, and coordinate algebra may lie in independent universes.
 
-If `K` is algebraically closed, ordinary connectedness of `K ⊗[k] H` suffices. Thus geometric
-connectedness can be checked over a single algebraically closed extension, such as the algebraic
-closure of `k`, without a finite-type assumption.
+If $`K` is algebraically closed, ordinary connectedness of $`K \otimes_{k} H` suffices. Thus
+geometric connectedness can be checked over a single algebraically closed extension, such as the
+algebraic closure of $`k`, without a finite-type assumption.
 
-Preservation compares an arbitrary further extension `L / K` with the original geometric
+Preservation compares an arbitrary further extension $`L / K` with the original geometric
 connectedness condition using the canonical algebra equivalence
 
-```text
+```
 L ⊗[K] (K ⊗[k] H) ≃ L ⊗[k] H.
 ```
 
-For descent, a common overfield of `K` and an arbitrary extension of `k` compares the
+For descent, a common overfield of $`K` and an arbitrary extension of $`k` compares the
 two scalar extensions, after which connectedness descends along an injective map.
 
 ## Main declarations
 
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace_tensorProduct`: geometric
-  connectedness gives connectedness after a field extension in any universe.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty.of_connectedSpace`: an affine group with
-  connected spectrum is geometrically connected.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty.baseChange`: geometric connectedness is
-  preserved by extension of the base field.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty.of_baseChange`: geometric connectedness
-  descends from an extension of the base field.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty.baseChange_iff`: geometric connectedness is
-  equivalent before and after extension of the base field.
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty_iff_connectedSpace_baseChange`: geometric
-  connectedness can be tested over any single algebraically closed extension.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace_tensorProduct`:
+  geometric connectedness gives connectedness after a field extension in any universe.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty.of_connectedSpace`: an affine group
+  with connected spectrum is geometrically connected.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty.baseChange`: geometric connectedness
+  is preserved by extension of the base field.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty.of_baseChange`: geometric
+  connectedness descends from an extension of the base field.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty.baseChange_iff`: geometric
+  connectedness is equivalent before and after extension of the base field.
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty_iff_connectedSpace_baseChange`:
+  geometric connectedness can be tested over any single algebraically closed extension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.a.
 -/
 
 public section
@@ -76,7 +79,7 @@ theorem geometricallyConnectedCommHopfAlgProperty.connectedSpace_tensorProduct
   exact connectedSpace_primeSpectrum_tensorProduct_of_isAlgClosed_tensorProduct k H
     (AlgebraicClosure k) K
 
-/-- **An affine group with connected spectrum is geometrically connected** over its base field.
+/-- *An affine group with connected spectrum is geometrically connected* over its base field.
 The counit supplies the rational point of the spectrum. No finite-type assumption is needed, and
 the base field and the coordinate algebra may lie in independent universes. -/
 theorem geometricallyConnectedCommHopfAlgProperty.of_connectedSpace (k : Type u) [Field k]
@@ -85,11 +88,11 @@ theorem geometricallyConnectedCommHopfAlgProperty.of_connectedSpace (k : Type u)
   (geometricallyConnectedCommHopfAlgProperty_iff k H).mpr fun K _ _ ↦
     connectedSpace_primeSpectrum_tensorProduct_of_algHom (Bialgebra.counitAlgHom k H) K
 
-/-- **Geometric connectedness is preserved by extension of the base field.**
+/-- *Geometric connectedness is preserved by extension of the base field.*
 
-For fields `k → K`, if the spectrum of `H ⊗[k] L` is connected for every field extension
-`L / k`, then the spectrum of `(K ⊗[k] H) ⊗[K] L` is connected for every field extension
-`L / K`. The two rings are identified by cancellation of successive scalar extensions. -/
+For fields $`k \to K`, if the spectrum of $`H \otimes_{k} L` is connected for every field extension
+$`L / k`, then the spectrum of $`(K \otimes_{k} H) \otimes_{K} L` is connected for every field
+extension $`L / K`. The two rings are identified by cancellation of successive scalar extensions. -/
 theorem geometricallyConnectedCommHopfAlgProperty.baseChange
     (k : Type u) (K : Type w) [Field k] [Field K] [Algebra k K]
     (H : CommHopfAlgCat.{v} k)
@@ -104,10 +107,10 @@ theorem geometricallyConnectedCommHopfAlgProperty.baseChange
     (Algebra.TensorProduct.baseChangeTowerRightAlgEquiv k K H L).toRingEquiv).connectedSpace_iff.mpr
       (hH.connectedSpace_tensorProduct k L H)
 
-/-- **Geometric connectedness descends from an extension of the base field.**
+/-- *Geometric connectedness descends from an extension of the base field.*
 
-If `K ⊗[k] H` is geometrically connected over a field extension `K / k`, then `H` is
-geometrically connected over `k`. -/
+If $`K \otimes_{k} H` is geometrically connected over a field extension $`K / k`, then {lean}`H` is
+geometrically connected over {lean}`k`. -/
 theorem geometricallyConnectedCommHopfAlgProperty.of_baseChange
     (k : Type u) (K : Type w) [Field k] [Field K] [Algebra k K]
     (H : CommHopfAlgCat.{v} k)

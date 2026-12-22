@@ -9,40 +9,45 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
 public import TauCeti.Algebra.TensorProduct.Ideal
 import TauCeti.Algebra.Algebra.Operations
 import TauCeti.Algebra.Bialgebra.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of the augmentation ideal under comultiplication
 
-Let `A` be a commutative bialgebra over `R`, the coordinate ring of an affine monoid scheme `G`,
-and let `I` be its augmentation ideal, the ideal of functions vanishing at the identity. The
-quotient `A ⧸ I ^ (n + 1)` is the algebra of jets of order `n` at the identity: the coordinate
-ring of the `n`-th infinitesimal neighbourhood of the identity in `G`.
+Let $`A` be a commutative bialgebra over $`R`, the coordinate ring of an affine monoid scheme $`G`,
+and let $`I` be its augmentation ideal, the ideal of functions vanishing at the identity. The
+quotient $`A / I^{n + 1}` is the algebra of jets of order $`n` at the identity: the coordinate
+ring of the $`n`-th infinitesimal neighbourhood of the identity in $`G`.
 
-The multiplication of `G` maps the product of the `n`-th and the `m`-th infinitesimal
-neighbourhoods into the `(n + m)`-th. Algebraically, `I` is a coideal,
-`Δ(I) ⊆ I ⊗ A + A ⊗ I`, because it is the kernel of the counit, a surjective morphism of
-bialgebras. Take a product of `n + m + 1` elements of `I ⊗ A + A ⊗ I` and expand each factor as
-the sum of an element of `I ⊗ A` and an element of `A ⊗ I`: every resulting product has at least
-`n + 1` factors from `I ⊗ A` or at least `m + 1` factors from `A ⊗ I`, so
+The multiplication of $`G` maps the product of the $`n`-th and the $`m`-th infinitesimal
+neighbourhoods into the $`(n + m)`-th. Algebraically, $`I` is a coideal,
+$`\Delta(I) \subseteq I \otimes A + A \otimes I`, because it is the kernel of the counit, a
+surjective morphism of bialgebras. Take a product of $`n + m + 1` elements of
+$`I \otimes A + A \otimes I` and expand each factor as the sum of an element of $`I \otimes A` and
+an element of $`A \otimes I`: every resulting product has at least $`n + 1` factors from
+$`I \otimes A` or at least $`m + 1` factors from $`A \otimes I`, so
 
-  `Δ(I ^ (n + m + 1)) ⊆ I ^ (n + 1) ⊗ A + A ⊗ I ^ (m + 1)`.
+  $`\Delta(I^{n + m + 1}) \subseteq I^{n + 1} \otimes A + A \otimes I^{m + 1}`.
 
 This is the estimate behind the order filtration of the algebra of distributions: it makes the
-convolution of a distribution of order `n` with one of order `m` a distribution of order
-`n + m`.
+convolution of a distribution of order $`n` with one of order $`m` a distribution of order
+$`n + m`.
 
 ## Main results
 
-* `TauCeti.Bialgebra.map_comulAlgHom_augmentationIdeal_le`: the augmentation ideal is a coideal.
-* `TauCeti.Bialgebra.map_comulAlgHom_augmentationIdeal_pow_le` and
-  `TauCeti.Bialgebra.comul_mem_of_mem_augmentationIdeal_pow`: the estimate for powers.
-* `TauCeti.Bialgebra.map_mkₐ_comul_eq_zero_of_mem_augmentationIdeal_pow`: the same estimate in
-  quotient form: the comultiplication of an element of `I ^ (n + m + 1)` vanishes in
-  `A ⧸ I ^ (n + 1) ⊗ A ⧸ I ^ (m + 1)`.
+* {forward}`TauCeti.Bialgebra.map_comulAlgHom_augmentationIdeal_le`: the augmentation ideal is a
+  coideal.
+* {forward}`TauCeti.Bialgebra.map_comulAlgHom_augmentationIdeal_pow_le` and
+  {forward}`TauCeti.Bialgebra.comul_mem_of_mem_augmentationIdeal_pow`: the estimate for powers.
+* {forward}`TauCeti.Bialgebra.map_mkₐ_comul_eq_zero_of_mem_augmentationIdeal_pow`: the same estimate
+  in quotient form: the comultiplication of an element of $`I^{n + m + 1}` vanishes in
+  $`A / I^{n + 1} \otimes A / I^{m + 1}`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition, Part I, §7.1–7.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition, Part I, §7.1–7.4.
 -/
 
 public section
@@ -55,8 +60,8 @@ namespace Bialgebra
 
 variable (R A : Type*) [CommRing R] [CommRing A] [Bialgebra R A]
 
-/-- The augmentation ideal `I` of a bialgebra is a coideal: its image under the comultiplication
-lies in `I ⊗ A + A ⊗ I`. -/
+/-- The augmentation ideal $`I` of a bialgebra is a coideal: its image under the comultiplication
+lies in $`I \otimes A + A \otimes I`. -/
 theorem map_comulAlgHom_augmentationIdeal_le :
     (AugmentationIdeal R A).map (_root_.Bialgebra.comulAlgHom R A) ≤
       Ideal.leftTensorIdeal R A (AugmentationIdeal R A) ⊔
@@ -65,8 +70,8 @@ theorem map_comulAlgHom_augmentationIdeal_le :
     BialgHom.comul_mem_leftTensorIdeal_sup_rightTensorIdeal_of_surjective
       (_root_.Bialgebra.counitBialgHom R A) _root_.Bialgebra.counit_surjective hx
 
-/-- The comultiplication maps `I ^ (n + m + 1)` into `I ^ (n + 1) ⊗ A + A ⊗ I ^ (m + 1)`, where
-`I` is the augmentation ideal. -/
+/-- The comultiplication maps $`I^{n + m + 1}` into $`I^{n + 1} \otimes A + A \otimes I^{m + 1}`,
+where $`I` is the augmentation ideal. -/
 theorem map_comulAlgHom_augmentationIdeal_pow_le (n m : ℕ) :
     (AugmentationIdeal R A ^ (n + m + 1)).map (_root_.Bialgebra.comulAlgHom R A) ≤
       Ideal.leftTensorIdeal R A (AugmentationIdeal R A ^ (n + 1)) ⊔
@@ -78,8 +83,8 @@ theorem map_comulAlgHom_augmentationIdeal_pow_le (n m : ℕ) :
 
 variable {R A}
 
-/-- The comultiplication of an element of `I ^ (n + m + 1)` lies in
-`I ^ (n + 1) ⊗ A + A ⊗ I ^ (m + 1)`, where `I` is the augmentation ideal. -/
+/-- The comultiplication of an element of $`I^{n + m + 1}` lies in
+$`I^{n + 1} \otimes A + A \otimes I^{m + 1}`, where $`I` is the augmentation ideal. -/
 theorem comul_mem_of_mem_augmentationIdeal_pow {n m : ℕ} {x : A}
     (hx : x ∈ AugmentationIdeal R A ^ (n + m + 1)) :
     Coalgebra.comul (R := R) x ∈
@@ -88,10 +93,10 @@ theorem comul_mem_of_mem_augmentationIdeal_pow {n m : ℕ} {x : A}
   rw [← _root_.Bialgebra.comulAlgHom_apply]
   exact map_comulAlgHom_augmentationIdeal_pow_le R A n m (Ideal.mem_map_of_mem _ hx)
 
-/-- The comultiplication of an element of `I ^ (n + m + 1)` vanishes in the tensor product of
-the jet algebras `A ⧸ I ^ (n + 1)` and `A ⧸ I ^ (m + 1)`, where `I` is the augmentation ideal. So
-the comultiplication descends to a map from the jets of order `n + m` to the tensor product of
-the jets of orders `n` and `m`. -/
+/-- The comultiplication of an element of $`I^{n + m + 1}` vanishes in the tensor product of
+the jet algebras $`A / I^{n + 1}` and $`A / I^{m + 1}`, where $`I` is the augmentation ideal. So
+the comultiplication descends to a map from the jets of order $`n + m` to the tensor product of
+the jets of orders {lean}`n` and {lean}`m`. -/
 theorem map_mkₐ_comul_eq_zero_of_mem_augmentationIdeal_pow {n m : ℕ} {x : A}
     (hx : x ∈ AugmentationIdeal R A ^ (n + m + 1)) :
     Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R (AugmentationIdeal R A ^ (n + 1)))

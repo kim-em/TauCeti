@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Derived.Series.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Derived.PointClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points and the scheme-theoretic derived series
 
-Over every commutative ring and value algebra, the `n`th abstract derived subgroup of the group
-of points lies in the points of the `n`th scheme-theoretic derived subgroup
-(`CommHopfAlgCat.derivedSeries_points_le_quotientPointsSubgroup_derivedSeriesDefiningIdeal`).
+Over every commutative ring and value algebra, the $`n`th abstract derived subgroup of the group of
+points lies in the points of the $`n`th scheme-theoretic derived subgroup
+({forward}`CommHopfAlgCat.derivedSeries_points_le_quotientPointsSubgroup_derivedSeriesDefiningIdeal`).
 
-When rational points are schematically dense, the `n`th derived defining ideal is the
-vanishing ideal of the `n`th abstract derived subgroup of rational points. In particular,
+When rational points are schematically dense, the $`n`th derived defining ideal is the
+vanishing ideal of the $`n`th abstract derived subgroup of rational points. In particular,
 this holds for reduced finite-type affine groups over algebraically closed fields.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §10.5.
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
+* A. Borel, _Linear Algebraic Groups_, §10.5.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
 -/
 
 public section
@@ -31,10 +34,10 @@ namespace CommHopfAlgCat
 
 open TauCeti TauCeti.CommHopfAlgCat WithConv
 
-/-- The `n`th derived subgroup of a group of points lies in the points of the `n`th
+/-- The {lean}`n`th derived subgroup of a group of points lies in the points of the {lean}`n`th
 scheme-theoretic derived subgroup, over every commutative value algebra. The inclusion can be
-strict: the group `SL₂` over `𝔽₂` equals its scheme-theoretic derived subgroup, while its group
-of `𝔽₂`-points is solvable. -/
+strict: the group $`\operatorname{SL}_2` over $`\mathbb{F}_2` equals its scheme-theoretic derived
+subgroup, while its group of $`\mathbb{F}_2`-points is solvable. -/
 theorem derivedSeries_points_le_quotientPointsSubgroup_derivedSeriesDefiningIdeal
     {R : Type*} [CommRing R] (H : CommHopfAlgCat R) (A : CommAlgCat R) (n : ℕ) :
     Subgroup.derivedSeries (HopfAlgebra.points (R := R) (H := H) A) n ≤

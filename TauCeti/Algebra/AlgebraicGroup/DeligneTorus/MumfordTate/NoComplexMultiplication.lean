@@ -17,57 +17,71 @@ import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.PointAction
 import TauCeti.Geometry.Hodge.WeightOne.EllipticEndomorphisms
 import TauCeti.LinearAlgebra.Complex.MulLeft
 import TauCeti.LinearAlgebra.Matrix.LieSubalgebraFinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mumford–Tate group of an elliptic curve without complex multiplication
 
-Let `E = ℂ/Λ` be a complex elliptic curve, and choose an `ℝ`-basis `b` of `ℂ` spanning the
-rational structure `Λ ⊗ ℚ` of `H₁(E, ℚ)`. The Deligne torus acts on `H₁(E, ℝ) = ℂ` through the
-tautological representation, and in the basis `b` this is the homomorphism `h_b : S → GL_{2,ℝ}`
-(`TauCeti.DeligneTorus.comoduleDeligneHom`). This file proves that if `E` has no complex
-multiplication, that is, if multiplication by a non-real complex number never has a rational
-matrix in the basis `b`, then the Mumford–Tate group of `h_b` is all of `GL₂`
-(`TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_bot`). For `ℂ/(ℤ + ℤτ)` this
-holds exactly when `τ` satisfies no rational quadratic relation
-(`TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_bot_iff`). Together with
-`TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_centralizerHopfIdeal`, the
+Let $`E = \mathbb{C}/\Lambda` be a complex elliptic curve, and choose an $`\mathbb{R}`-basis $`b` of
+$`\mathbb{C}` spanning the rational structure $`\Lambda \otimes \mathbb{Q}` of
+$`H_1(E, \mathbb{Q})`. The Deligne torus acts on $`H_1(E, \mathbb{R}) = \mathbb{C}` through the
+tautological representation, and in the basis $`b` this is the homomorphism
+$`h_b : S \to \operatorname{GL}_{2,\mathbb{R}}` ({name}`TauCeti.DeligneTorus.comoduleDeligneHom`).
+This file proves that if $`E` has no complex multiplication, that is, if multiplication by a
+non-real complex number never has a rational matrix in the basis $`b`, then the Mumford–Tate group
+of $`h_b` is all of $`\operatorname{GL}_2`
+({forward}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_bot`). For
+$`\mathbb{C}/(\mathbb{Z} + \mathbb{Z}\tau)` this holds exactly when $`\tau` satisfies no rational
+quadratic relation
+({forward}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_bot_iff`). Together with
+{name}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_centralizerHopfIdeal`, the
 complex multiplication case, this classifies the Mumford–Tate groups of elliptic curves.
 
 ## The argument
 
 The argument runs through Lie algebras. In characteristic zero a closed subgroup of the
-geometrically connected group `GL₂` with the whole Lie algebra `𝔤𝔩₂` is `GL₂` itself
-(`TauCeti.HopfIdeal.eq_bot_of_lieSubalgebra_eq_top_of_charZero`), so it suffices to show that the
-rational Lie algebra `L ⊆ 𝔤𝔩₂(ℚ)` of the Mumford–Tate group is everything.
+geometrically connected group $`\operatorname{GL}_2` with the whole Lie algebra $`\mathfrak{gl}_2`
+is $`\operatorname{GL}_2` itself
+({name}`TauCeti.HopfIdeal.eq_bot_of_lieSubalgebra_eq_top_of_charZero`), so it suffices to show that
+the rational Lie algebra $`L \subseteq \mathfrak{gl}_2(\mathbb{Q})` of the Mumford–Tate group is
+everything.
 
-The tangent vector `w ∈ ℂ = Lie(S)` is the dual-number point `1 + ε w` of `S`, which acts on
-`ℝ[ε] ⊗ ℂ` by `1 + ε w`. Its image in `GL₂(ℝ[ε])` is `1 + ε M_w`, for `M_w` the matrix of
-multiplication by `w` in the basis `b`, and it kills the Mumford–Tate ideal. So `M_w` is a real
-tangent vector of the Mumford–Tate group
-(`TauCeti.DeligneTorus.tangentLinearEquivMatrix_symm_mem_lieSubalgebra_mumfordTateHopfIdeal`).
-Composing with a `ℚ`-linear form `π : ℝ → ℚ` gives a rational tangent vector
-(`TauCeti.HopfIdeal.mapValueLinear_mem_lieSubalgebra`): `M_w.map π ∈ L`.
+The tangent vector $`w \in \mathbb{C} = \operatorname{Lie}(S)` is the dual-number point
+$`1 + \varepsilon w` of $`S`, which acts on $`\mathbb{R}[\varepsilon] \otimes \mathbb{C}` by
+$`1 + \varepsilon w`. Its image in $`\operatorname{GL}_2(\mathbb{R}[\varepsilon])` is
+$`1 + \varepsilon M_w`, for $`M_w` the matrix of multiplication by $`w` in the basis $`b`, and it
+kills the Mumford–Tate ideal. So $`M_w` is a real tangent vector of the Mumford–Tate group
+({forward}`TauCeti.DeligneTorus.tangentLinearEquivMatrix_symm_mem_lieSubalgebra_mumfordTateHopfIdeal`).
+Composing with a $`\mathbb{Q}`-linear form $`\pi : \mathbb{R} \to \mathbb{Q}` gives a rational
+tangent vector ({name}`TauCeti.HopfIdeal.mapValueLinear_mem_lieSubalgebra`): $`\pi(M_w) \in L`, with
+$`\pi` applied entrywise to $`M_w`.
 
-Taking `w = 1` shows `1 ∈ L`, and `J = M_i` is a complex structure, `J * J = -1`. A rational
-matrix commuting with `J` is the matrix of a `ℂ`-linear map, multiplication by some `α`, which
-is real by hypothesis; so it is scalar (`Complex.mem_range_scalar_of_commute`). The computation
-in `𝔤𝔩₂` of `Matrix.eq_top_of_forall_map_mem_of_mul_self_eq_neg_one` then shows `L = 𝔤𝔩₂(ℚ)`.
+Taking $`w = 1` shows $`1 \in L`, and $`J = M_i` is a complex structure, $`J \cdot J = -1`. A
+rational matrix commuting with $`J` is the matrix of a $`\mathbb{C}`-linear map, multiplication by
+some $`\alpha`, which is real by hypothesis; so it is scalar
+({name}`Complex.mem_range_scalar_of_commute`). The computation in $`\mathfrak{gl}_2` of
+{name}`Matrix.eq_top_of_forall_map_mem_of_mul_self_eq_neg_one` then shows
+$`L = \mathfrak{gl}_2(\mathbb{Q})`.
 
 ## Main declarations
 
-* `TauCeti.DeligneTorus.tangentLinearEquivMatrix_symm_mem_lieSubalgebra_mumfordTateHopfIdeal`:
-  the matrix of multiplication by `w ∈ ℂ` is a real tangent vector of the Mumford–Tate group.
-* `TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_bot`: without complex
-  multiplication the Mumford–Tate group is `GL₂`.
-* `TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_bot_iff`: for `ℂ/(ℤ + ℤτ)`, the
-  Mumford–Tate group is `GL₂` exactly when `τ` satisfies no rational quadratic relation.
+* {forward}`TauCeti.DeligneTorus.tangentLinearEquivMatrix_symm_mem_lieSubalgebra_mumfordTateHopfIdeal`:
+  the matrix of multiplication by $`w \in \mathbb{C}` is a real tangent vector of the Mumford–Tate
+  group.
+* {forward}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_bot`: without complex
+  multiplication the Mumford–Tate group is $`\operatorname{GL}_2`.
+* {forward}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_bot_iff`: for
+  $`\mathbb{C}/(\mathbb{Z} + \mathbb{Z}\tau)`, the Mumford–Tate group is $`\operatorname{GL}_2`
+  exactly when $`\tau` satisfies no rational quadratic relation.
 
 ## References
 
-* J. S. Milne, *Shimura varieties and moduli*, §6, Propositions 6.3–6.4 and Corollary 6.5,
+* J. S. Milne, _Shimura varieties and moduli_, §6, Propositions 6.3–6.4 and Corollary 6.5,
   pp. 494–495.
-* J. S. Milne, *Introduction to Shimura varieties*, §2, the aside after Definition 2.16, p. 31.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10 (Lie algebras and smoothness).
+* J. S. Milne, _Introduction to Shimura varieties_, §2, the aside after Definition 2.16, p. 31.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10 (Lie algebras and smoothness).
 -/
 
 public section
@@ -80,25 +94,30 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 namespace TauCeti.DeligneTorus
 
-/-- `O(S)` as a `ℚ`-algebra through `ℝ`, the target of the rational coordinate maps. -/
+/-- $`O(S)` as a $`\mathbb{Q}`-algebra through $`\mathbb{R}`, the target of the rational coordinate
+maps. -/
 private noncomputable local instance : Algebra ℚ S := Algebra.compHom S (algebraMap ℚ ℝ)
 
 private local instance : IsScalarTower ℚ ℝ S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
 
 /-! ### Tangent vectors of the Deligne torus -/
 
-/-- The element `w ⊗ ε` of `ℂ ⊗ ℝ[ε]` squares to zero. -/
+/-- The element $`w \otimes \varepsilon` of $`\mathbb{C} \otimes \mathbb{R}[\varepsilon]` squares to
+zero. -/
 private theorem tmul_eps_mul_self (w : ℂ) : (w ⊗ₜ[ℝ] (ε : ℝ[ε])) * (w ⊗ₜ ε) = 0 := by
   rw [Algebra.TensorProduct.tmul_mul_tmul, DualNumber.eps_mul_eps, TensorProduct.tmul_zero]
 
-/-- The unit `1 + w ⊗ ε` of `ℂ ⊗ ℝ[ε]`, the dual-number point of `S` with tangent vector `w`. -/
+/-- The unit $`1 + w \otimes \varepsilon` of $`\mathbb{C} \otimes \mathbb{R}[\varepsilon]`, the
+dual-number point of {name}`S` with tangent vector {lean}`w`. -/
 private noncomputable def dualNumberUnit (w : ℂ) : (ℂ ⊗[ℝ] ℝ[ε])ˣ where
   val := 1 + w ⊗ₜ ε
   inv := 1 - w ⊗ₜ ε
   val_inv := by linear_combination -tmul_eps_mul_self w
   inv_val := by linear_combination -tmul_eps_mul_self w
 
-/-- The dual-number point `1 + ε w` of `S` acts on `ℝ[ε] ⊗ ℂ` by `1 ⊗ v ↦ 1 ⊗ v + ε ⊗ w v`. -/
+/-- The dual-number point $`1 + \varepsilon w` of {name}`S` acts on
+$`\mathbb{R}[\varepsilon] \otimes \mathbb{C}` by
+$`1 \otimes v \mapsto 1 \otimes v + \varepsilon \otimes w v`. -/
 private theorem endOfPoint_dualNumberUnit (w v : ℂ) :
     letI := tautologicalComodule
     Comodule.endOfPoint ℂ ((pointsMulEquiv ℝ[ε]).symm (dualNumberUnit w)).ofConv
@@ -109,8 +128,9 @@ private theorem endOfPoint_dualNumberUnit (w v : ℂ) :
   rw [comm_endOfPoint_tautologicalComodule, MulEquiv.apply_symm_apply]
   simp [dualNumberUnit, add_mul, Algebra.TensorProduct.tmul_mul_tmul]
 
-/-- The dual-number point `1 + ε w` of `S` sends the coefficient matrix of the tautological
-representation in the basis `b` to `1 + ε M_w`, for `M_w` the matrix of multiplication by `w`. -/
+/-- The dual-number point $`1 + \varepsilon w` of {name}`S` sends the coefficient matrix of the
+tautological representation in the basis {lean}`b` to $`1 + \varepsilon M_w`, for $`M_w` the matrix
+of multiplication by {lean}`w`. -/
 private theorem dualNumberUnit_coefficientMatrix (b : Module.Basis (Fin 2) ℝ ℂ) (w : ℂ)
     (i j : Fin 2) :
     letI := tautologicalComodule
@@ -131,8 +151,9 @@ section Tautological
 
 variable (b : Module.Basis (Fin 2) ℝ ℂ)
 
-/-- **The real Lie algebra of the Mumford–Tate group contains the image of `Lie(S) = ℂ`.** For an
-`ℝ`-basis `b` of `ℂ` and `w ∈ ℂ`, the matrix of multiplication by `w` in the basis `b` is a real
+/-- *The real Lie algebra of the Mumford–Tate group contains the image of
+$`\operatorname{Lie}(S) = \mathbb{C}`.* For an $`\mathbb{R}`-basis {lean}`b` of $`\mathbb{C}` and
+$`w \in \mathbb{C}`, the matrix of multiplication by {lean}`w` in the basis {lean}`b` is a real
 tangent vector of the Mumford–Tate group of the tautological representation in that basis. -/
 theorem tangentLinearEquivMatrix_symm_mem_lieSubalgebra_mumfordTateHopfIdeal (w : ℂ) :
     letI := tautologicalComodule
@@ -168,8 +189,9 @@ theorem tangentLinearEquivMatrix_symm_mem_lieSubalgebra_mumfordTateHopfIdeal (w 
     RingHom.toRatAlgHom_apply, RingHom.comp_apply, hx0, map_zero, snd_zero] at h
   exact (Bialgebra.CounitAlgebra.algEquivSelf ℚ _ ℝ).injective (h.trans (map_zero _).symm)
 
-/-- For a `ℚ`-linear form `π : ℝ → ℚ`, the rational matrix `M_w.map π` lies in the rational Lie
-algebra of the Mumford–Tate group, read as matrices. -/
+/-- For a $`\mathbb{Q}`-linear form $`\pi : \mathbb{R} \to \mathbb{Q}`, the rational matrix
+$`\pi(M_w)` ($`\pi` applied entrywise to $`M_w`) lies in the rational Lie algebra of the
+Mumford–Tate group, read as matrices. -/
 private theorem map_toMatrix_mulLeft_mem (w : ℂ) (π : ℝ →ₗ[ℚ] ℚ) :
     letI := tautologicalComodule
     (LinearMap.toMatrix b b (LinearMap.mulLeft ℝ w)).map π ∈
@@ -185,10 +207,11 @@ private theorem map_toMatrix_mulLeft_mem (w : ℂ) (π : ℝ →ₗ[ℚ] ℚ) :
   rw [tangentMatrix_apply, Derivation.algEquivSelf_mapValueLinear_apply, ← tangentMatrix_apply,
     ← tangentLinearEquivMatrix_apply, LinearEquiv.apply_symm_apply, Matrix.map_apply]
 
-/-- **Without complex multiplication, the Mumford–Tate group of an elliptic curve is `GL₂`.** Let
-`b` be an `ℝ`-basis of `ℂ` such that multiplication by a non-real complex number never has a
-rational matrix in the basis `b`: the lattice spanned by `b` has no complex multiplication. Then the
-Mumford–Tate group of the tautological representation of `S` in the basis `b` is all of `GL₂`. -/
+/-- *Without complex multiplication, the Mumford–Tate group of an elliptic curve is
+$`\operatorname{GL}_2`.* Let {lean}`b` be an $`\mathbb{R}`-basis of $`\mathbb{C}` such that
+multiplication by a non-real complex number never has a rational matrix in the basis {lean}`b`: the
+lattice spanned by {lean}`b` has no complex multiplication. Then the Mumford–Tate group of the
+tautological representation of {name}`S` in the basis {lean}`b` is all of $`\operatorname{GL}_2`. -/
 theorem mumfordTateHopfIdeal_comoduleDeligneHom_eq_bot
     (h : ∀ (α : ℂ) (A : Matrix (Fin 2) (Fin 2) ℚ),
       A.map (algebraMap ℚ ℝ) = LinearMap.toMatrix b b (LinearMap.mulLeft ℝ α) → α.im = 0) :
@@ -221,13 +244,15 @@ theorem mumfordTateHopfIdeal_comoduleDeligneHom_eq_bot
     rwa [tangentLinearEquivMatrix_apply, tangentLinearEquivMatrix_apply])
   rwa [← hdd]
 
-/-- **The Mumford–Tate group of `ℂ/(ℤ + ℤτ)` is `GL₂` exactly without complex multiplication.** Let
-`b` be the `ℝ`-basis `(1, τ)` of `ℂ`, spanning `H₁(ℂ/(ℤ + ℤτ), ℚ)`. The Mumford–Tate group of the
-tautological representation of `S` in this basis is all of `GL₂` if and only if `τ` satisfies no
-rational quadratic relation. Otherwise `τ ^ 2 = p + q τ` and the Mumford–Tate group is the torus
-`Res_{ℚ(τ)/ℚ} 𝔾ₘ`
-(`TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_centralizerHopfIdeal_of_sq_eq`),
-which does not contain `diag(1, 2)`. -/
+/-- *The Mumford–Tate group of $`\mathbb{C}/(\mathbb{Z} + \mathbb{Z}\tau)` is $`\operatorname{GL}_2`
+exactly without complex multiplication.* Let {lean}`b` be the $`\mathbb{R}`-basis $`(1, \tau)` of
+$`\mathbb{C}`, spanning $`H_1(\mathbb{C}/(\mathbb{Z} + \mathbb{Z}\tau), \mathbb{Q})`. The
+Mumford–Tate group of the tautological representation of {name}`S` in this basis is all of
+$`\operatorname{GL}_2` if and only if {lean}`τ` satisfies no rational quadratic relation. Otherwise
+$`\tau^2 = p + q \tau` and the Mumford–Tate group is the torus
+$`\operatorname{Res}_{\mathbb{Q}(\tau)/\mathbb{Q}} \mathbb{G}_m`
+({name}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_comoduleDeligneHom_eq_centralizerHopfIdeal_of_sq_eq`),
+which does not contain $`\operatorname{diag}(1, 2)`. -/
 theorem mumfordTateHopfIdeal_comoduleDeligneHom_eq_bot_iff {τ : ℂ} (hb0 : b 0 = 1)
     (hb1 : b 1 = τ) :
     letI := tautologicalComodule

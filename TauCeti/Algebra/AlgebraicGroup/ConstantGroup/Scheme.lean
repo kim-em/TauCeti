@@ -9,13 +9,16 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints
 public import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant finite group schemes
 
-For a finite group `G` and a commutative ring `R`, this file applies relative spectrum to the
-Hopf algebra of functions `G → R`.  The result is the constant affine group scheme associated
-to `G`.  A group homomorphism induces a morphism of these group schemes in the same direction,
+For a finite group $`G` and a commutative ring $`R`, this file applies relative spectrum to the
+Hopf algebra of functions $`G \to R`.  The result is the constant affine group scheme associated
+to $`G`.  A group homomorphism induces a morphism of these group schemes in the same direction,
 contravariantly to pullback of coordinate functions.
 
 The structural morphism of a constant finite group scheme is finite and étale.  Finiteness
@@ -23,30 +26,33 @@ comes from the finite free function algebra, while étaleness is the scheme-side
 finite-product étaleness proved for the coordinate ring.
 
 This is the scheme-side representer for the component group; it is used in
-`TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Representable`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Representable`.
 
 ## Main declarations
 
-* `TauCeti.ConstantGroup.groupScheme`: the constant affine group scheme attached to `G`.
-* `TauCeti.ConstantGroup.groupSchemeMap`: the group-scheme morphism induced by a group
+* {forward}`TauCeti.ConstantGroup.groupScheme`: the constant affine group scheme attached to $`G`.
+* {forward}`TauCeti.ConstantGroup.groupSchemeMap`: the group-scheme morphism induced by a group
   homomorphism.
-* `TauCeti.ConstantGroup.groupSchemePointMulEquiv`: the canonical comparison between algebra-valued
-  coordinate points and scheme-valued points.
-* `TauCeti.ConstantGroup.isFinite_groupScheme`: the structural morphism is finite.
-* `TauCeti.ConstantGroup.etale_groupScheme`: the structural morphism is étale.
-* `TauCeti.ConstantGroup.isCommMonObj_groupScheme`: the constant group scheme of a commutative
-  group is commutative.
+* {forward}`TauCeti.ConstantGroup.groupSchemePointMulEquiv`: the canonical comparison between
+  algebra-valued coordinate points and scheme-valued points.
+* {forward}`TauCeti.ConstantGroup.isFinite_groupScheme`: the structural morphism is finite.
+* {forward}`TauCeti.ConstantGroup.etale_groupScheme`: the structural morphism is étale.
+* {forward}`TauCeti.ConstantGroup.isCommMonObj_groupScheme`: the constant group scheme of a
+  commutative group is commutative.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
-* J. S. Milne, *Algebraic Groups* (2017), Section 2.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 2.a.
 
-The `groupScheme` and `groupSchemeMap` constructions follow the scheme-level pattern in
-`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Basic`. The scheme-points
-presentation follows `TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Points` and
-`TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Scheme`, using the generic
-`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints` interface.
+The {forward (full := TauCeti.ConstantGroup.groupScheme)}`groupScheme` and
+{forward (full := TauCeti.ConstantGroup.groupSchemeMap)}`groupSchemeMap` constructions follow the
+scheme-level pattern in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Basic`. The
+scheme-points presentation follows
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Points` and
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Scheme`, using the generic
+{module}`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints` interface.
 -/
 
 public section
@@ -62,7 +68,7 @@ universe u
 
 variable (R : Type u) [CommRing R] (G : Type u) [Group G] [Finite G]
 
-/-- The constant affine group scheme attached to a finite group `G` over `R`. -/
+/-- The constant affine group scheme attached to a finite group {lean}`G` over {lean}`R`. -/
 noncomputable def groupScheme : Grp (Over (Spec (CommRingCat.of R))) :=
   (hopfSpec (CommRingCat.of R)).obj
     (op (CommHopfAlgCat.of R (coordinateRing R G)))
@@ -111,8 +117,8 @@ theorem groupSchemeMap_def {H : Type u} [Group H] [Finite H] (f : G →* H) :
   unfold groupSchemeMap
   rfl
 
-/-- The underlying scheme map of `groupSchemeMap f` is spectrum applied to pullback of
-coordinate functions along `f`. -/
+/-- The underlying scheme map of {lean}`groupSchemeMap R f` is spectrum applied to pullback of
+coordinate functions along {lean}`f`. -/
 @[simp]
 theorem groupSchemeMap_hom_left {H : Type u} [Group H] [Finite H] (f : G →* H) :
     (groupSchemeMap R f).hom.hom.left =
@@ -185,7 +191,7 @@ noncomputable def groupSchemePointMulEquiv (A : Type u) [CommRing A] [Algebra R 
   CommHopfAlgCat.mapMulEquivOfPresentation
     (CommHopfAlgCat.of R (coordinateRing R G)) A (groupScheme_def R G)
 
-/-- Under `groupSchemePointMulEquiv`, an algebra point is represented by its spectrum map. -/
+/-- Under {name}`groupSchemePointMulEquiv`, an algebra point is represented by its spectrum map. -/
 -- Not `@[simp]`: `simp` rewrites with it but then cannot close its own statement, since the two
 -- `eqToHom` endpoints come out in different forms; use it by name.
 theorem groupSchemePointMulEquiv_apply_left (A : Type u) [CommRing A] [Algebra R A]
@@ -198,7 +204,7 @@ theorem groupSchemePointMulEquiv_apply_left (A : Type u) [CommRing A] [Algebra R
       (groupScheme_X_left R G) p
 
 /-- The scheme-valued point comparison is natural in the finite group: applying the
-group-scheme map induced by `f` is precomposition by pullback of coordinate functions. -/
+group-scheme map induced by {lean}`f` is precomposition by pullback of coordinate functions. -/
 @[simp]
 theorem groupSchemePointMulEquiv_groupSchemeMap {H : Type u} [Group H] [Finite H]
     (A : Type u) [CommRing A] [Algebra R A] (f : G →* H)

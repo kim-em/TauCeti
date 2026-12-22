@@ -11,50 +11,58 @@ public import TauCeti.NumberTheory.LocalField.Henselian
 import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.RingTheory.Smooth.AdicCompletion
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive quotients of congruence subgroups
 
-Let `H` be a commutative Hopf algebra over `k`, `R` a commutative `k`-algebra and `J ≤ I` ideals of
-`R` with `I * I ≤ J`. A point `x` of the congruence subgroup `G(R)_I` is `ε + D` with `D` valued in
-`I`; on the augmentation ideal `ker ε` it is just `D`, and modulo `J` it vanishes on products of
-two elements of `ker ε`. So `x` defines a `k`-linear map from the cotangent space
-`ker ε / (ker ε)²` at the identity to `I / J`, viewed as the ideal `I.map (R → R ⧸ J)` of `R ⧸ J`.
-Because `I * I ≤ J`, convolution of points adds these linear maps, and a point gives zero exactly
-when it lies in `G(R)_J`. Conversely every such linear map `f` comes from the point `ε + f`
-of `G(R ⧸ J)`, which lifts to `G(R)` whenever points lift along `R → R ⧸ J`, for instance when `H`
-is formally smooth and `R` is `J`-adically complete. Hence
+Let $`H` be a commutative Hopf algebra over $`k`, $`R` a commutative $`k`-algebra and $`J \le I`
+ideals of $`R` with $`I \cdot I \le J`. A point $`x` of the congruence subgroup $`G(R)_I` is
+$`\varepsilon + D` with $`D` valued in $`I`; on the augmentation ideal $`\ker \varepsilon` it is
+just $`D`, and modulo $`J` it vanishes on products of two elements of $`\ker \varepsilon`. So $`x`
+defines a $`k`-linear map from the cotangent space $`\ker \varepsilon / (\ker \varepsilon)^2` at the
+identity to $`I / J`, viewed as the ideal $`\operatorname{map}_{R \to R / J}(I)` of $`R / J`.
+Because $`I \cdot I \le J`, convolution of points adds these linear maps, and a point gives zero
+exactly when it lies in $`G(R)_J`. Conversely every such linear map $`f` comes from the point
+$`\varepsilon + f` of $`G(R / J)`, which lifts to $`G(R)` whenever points lift along $`R \to R / J`,
+for instance when $`H` is formally smooth and $`R` is $`J`-adically complete. Hence
 
-  `G(R)_I / G(R)_J ≅ Hom_k(ker ε / (ker ε)², I / J)`.
+  $`G(R)_I / G(R)_J \cong \operatorname{Hom}_k(\ker \varepsilon / (\ker \varepsilon)^2, I / J)`.
 
-For a smooth affine group `𝒢 = Spec H` over a complete discrete valuation ring `O` with maximal
-ideal `m` and residue field `κ`, the cotangent space is free of some rank `d` (the dimension of the
-Lie algebra of `𝒢`) and `m ^ n / m ^ (n + 1) ≅ κ`, so for `n ≥ 1`
+For a smooth affine group $`\mathcal{G} = \operatorname{Spec} H` over a complete discrete valuation
+ring $`O` with maximal ideal $`m` and residue field $`\kappa`, the cotangent space is free of some
+rank $`d` (the dimension of the Lie algebra of $`\mathcal{G}`) and $`m^n / m^{n + 1} \cong \kappa`,
+so for $`n \ge 1`
 
-  `|𝒢(O)_n / 𝒢(O)_{n+1}| = |κ| ^ d`.
+  $`|\mathcal{G}(O)_n / \mathcal{G}(O)_{n+1}| = |\kappa|^d`.
 
-Over the valuation ring of a nonarchimedean local field with residue field of order `q`, this is
-`q ^ d`. These indices compute the volumes of congruence subgroups for Haar measure on `𝒢(O)`.
+Over the valuation ring of a nonarchimedean local field with residue field of order $`q`, this is
+$`q^d`. These indices compute the volumes of congruence subgroups for Haar measure on
+$`\mathcal{G}(O)`.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.congruenceCotangentHom`: the homomorphism
-  `G(R)_I → Hom_k(ker ε / (ker ε)², I / J)` for `I * I ≤ J`.
-* `TauCeti.HopfAlgebra.ker_congruenceCotangentHom`: its kernel is `G(R)_J`.
-* `TauCeti.HopfAlgebra.congruenceCotangentHom_surjective`: it is onto when `J ≤ I` and points lift
-  along `R → R ⧸ J`; `congruenceCotangentHom_surjective_of_formallySmooth` supplies the lifting
-  for formally smooth `H` and `J`-adically complete `R`.
-* `TauCeti.HopfAlgebra.congruenceQuotientEquiv`: the resulting isomorphism
-  `G(R)_I / G(R)_J ≃* Hom_k(ker ε / (ker ε)², I / J)`.
-* `TauCeti.HopfAlgebra.natCard_quotient_congruenceSubgroup_pow_succ`: over a complete discrete
-  valuation ring, `|𝒢(O)_n / 𝒢(O)_{n+1}| = |κ| ^ d` for `n ≥ 1`.
-* `TauCeti.HopfAlgebra.natCard_quotient_congruenceSubgroup_pow_succ_integer`: the same over the
-  valuation ring of a nonarchimedean local field.
+* {forward}`TauCeti.HopfAlgebra.congruenceCotangentHom`: the homomorphism
+  $`G(R)_I \to \operatorname{Hom}_k(\ker \varepsilon / (\ker \varepsilon)^2, I / J)` for
+  $`I \cdot I \le J`.
+* {forward}`TauCeti.HopfAlgebra.ker_congruenceCotangentHom`: its kernel is $`G(R)_J`.
+* {forward}`TauCeti.HopfAlgebra.congruenceCotangentHom_surjective`: it is onto when $`J \le I` and
+  points lift along $`R \to R / J`;
+  {forward (full := TauCeti.HopfAlgebra.congruenceCotangentHom_surjective_of_formallySmooth)}`congruenceCotangentHom_surjective_of_formallySmooth`
+  supplies the lifting for formally smooth $`H` and $`J`-adically complete $`R`.
+* {forward}`TauCeti.HopfAlgebra.congruenceQuotientEquiv`: the resulting isomorphism
+  $`G(R)_I / G(R)_J \simeq_{*} \operatorname{Hom}_k(\ker \varepsilon / (\ker \varepsilon)^2, I / J)`.
+* {forward}`TauCeti.HopfAlgebra.natCard_quotient_congruenceSubgroup_pow_succ`: over a complete
+  discrete valuation ring, $`|\mathcal{G}(O)_n / \mathcal{G}(O)_{n+1}| = |\kappa|^d` for $`n \ge 1`.
+* {forward}`TauCeti.HopfAlgebra.natCard_quotient_congruenceSubgroup_pow_succ_integer`: the same over
+  the valuation ring of a nonarchimedean local field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, Cambridge Stud. Adv. Math. 170 (2017), 12.5, pp. 184–185.
-* V. Platonov, A. Rapinchuk, I. Rapinchuk, *Algebraic groups and number theory*, vol. 1,
+* J. S. Milne, _Algebraic Groups_, Cambridge Stud. Adv. Math. 170 (2017), 12.5, pp. 184–185.
+* V. Platonov, A. Rapinchuk, I. Rapinchuk, _Algebraic groups and number theory_, vol. 1,
   2nd ed. (2023), §3.1, p. 126, and Lemma 3.38, p. 160.
 -/
 
@@ -69,8 +77,8 @@ namespace HopfAlgebra
 variable {k H R : Type*} [CommRing k] [CommRing H] [_root_.HopfAlgebra k H]
   [CommRing R] [Algebra k R] {I J : Ideal R}
 
-/-- Convolving two points of `G(R)_I` adds their displacements from the identity, up to an error
-in `I * I`. -/
+/-- Convolving two points of $`G(R)_I` adds their displacements from the identity, up to an error
+in $`I \cdot I`. -/
 private theorem mul_apply_sub_mem {x y : WithConv (H →ₐ[k] R)}
     (hx : x ∈ congruenceSubgroup k H I) (hy : y ∈ congruenceSubgroup k H I) (h : H) :
     (x * y).ofConv h - (x.ofConv h + y.ofConv h - algebraMap k R (counit h)) ∈ I * I := by
@@ -97,15 +105,15 @@ private theorem mul_apply_sub_mem {x y : WithConv (H →ₐ[k] R)}
   rw [hval, hDh, hD'h]
   ring
 
-/-- A point of `G(R)_I` takes values in `I` on the augmentation ideal. -/
+/-- A point of $`G(R)_I` takes values in {lean}`I` on the augmentation ideal. -/
 private theorem apply_mem_of_mem_augmentationIdeal {x : WithConv (H →ₐ[k] R)}
     (hx : x ∈ congruenceSubgroup k H I) (a : AugmentationIdeal k H) : x.ofConv a ∈ I := by
   have ha : counit (R := k) (a : H) = 0 := a.prop
   simpa [ha] using mem_congruenceSubgroup_iff.1 hx a
 
 variable (k H) in
-/-- The value modulo `J` of a point of `G(R)_I` on the augmentation ideal, as a `k`-linear map to
-`I / J`. -/
+/-- The value modulo {lean}`J` of a point of $`G(R)_I` on the augmentation ideal, as a
+{lean}`k`-linear map to $`I / J`. -/
 private noncomputable def augmentationValue (x : congruenceSubgroup k H I) :
     AugmentationIdeal k H →ₗ[k] I.map (Ideal.Quotient.mk J) where
   toFun a := ⟨Ideal.Quotient.mk J (x.val.ofConv a),
@@ -114,7 +122,8 @@ private noncomputable def augmentationValue (x : congruenceSubgroup k H I) :
   map_smul' c a := by ext; simp [Algebra.smul_def]
 
 variable (k H) in
-/-- The linear map `ker ε / (ker ε)² → I / J` of a point of `G(R)_I`, for `I * I ≤ J`. -/
+/-- The linear map $`\ker \varepsilon / (\ker \varepsilon)^2 \to I / J` of a point of $`G(R)_I`, for
+$`I \cdot I \le J`. -/
 private noncomputable def cotangentValue (hIJ : I * I ≤ J) (x : congruenceSubgroup k H I) :
     CotangentSpace k H →ₗ[k] I.map (Ideal.Quotient.mk J) :=
   Ideal.Cotangent.lift (augmentationValue k H x) fun a b ↦ by
@@ -131,10 +140,11 @@ private theorem coe_cotangentValue_cotangentMap (hIJ : I * I ≤ J) (x : congrue
   simp [augmentationValue]
 
 variable (k H) in
-/-- **The graded pieces of the congruence filtration.** For ideals with `I * I ≤ J`, a point
-`x ∈ G(R)_I` gives the `k`-linear map `ker ε / (ker ε)² → I / J` sending the class of `h - ε(h)`
-to `x(h) - ε(h)` modulo `J`; convolution of points adds these maps. Here `I / J` is the ideal
-`I.map (R → R ⧸ J)` of `R ⧸ J`. -/
+/-- *The graded pieces of the congruence filtration.* For ideals with $`I \cdot I \le J`, a point
+$`x \in G(R)_I` gives the {lean}`k`-linear map $`\ker \varepsilon / (\ker \varepsilon)^2 \to I / J`
+sending the class of $`h - \varepsilon(h)` to $`x(h) - \varepsilon(h)` modulo {lean}`J`; convolution
+of points adds these maps. Here $`I / J` is the ideal $`\operatorname{map}_{R \to R / J}(I)` of
+$`R / J`. -/
 noncomputable def congruenceCotangentHom (hIJ : I * I ≤ J) :
     congruenceSubgroup k H I →*
       Multiplicative (CotangentSpace k H →ₗ[k] I.map (Ideal.Quotient.mk J)) where
@@ -154,8 +164,8 @@ noncomputable def congruenceCotangentHom (hIJ : I * I ≤ J) :
     convert hIJ (mul_apply_sub_mem x.property y.property h) using 1
     ring
 
-/-- The linear map of a point `x ∈ G(R)_I` sends the cotangent class of `h` to `x(h) - ε(h)`
-modulo `J`. -/
+/-- The linear map of a point $`x \in G(R)_I` sends the cotangent class of {lean}`h` to
+$`x(h) - \varepsilon(h)` modulo {lean}`J`. -/
 @[simp]
 theorem coe_congruenceCotangentHom_apply_cotangentMap (hIJ : I * I ≤ J)
     (x : congruenceSubgroup k H I) (h : H) :
@@ -163,7 +173,7 @@ theorem coe_congruenceCotangentHom_apply_cotangentMap (hIJ : I * I ≤ J)
       Ideal.Quotient.mk J (x.val.ofConv h - algebraMap k R (counit h)) :=
   coe_cotangentValue_cotangentMap hIJ x h
 
-/-- A point of `G(R)_I` gives the zero linear map exactly when it lies in `G(R)_J`. -/
+/-- A point of $`G(R)_I` gives the zero linear map exactly when it lies in $`G(R)_J`. -/
 theorem ker_congruenceCotangentHom (hIJ : I * I ≤ J) :
     (congruenceCotangentHom k H hIJ).ker =
       (congruenceSubgroup k H J).subgroupOf (congruenceSubgroup k H I) := by
@@ -176,8 +186,8 @@ theorem ker_congruenceCotangentHom (hIJ : I * I ≤ J) :
     ZeroMemClass.coe_zero, Ideal.Quotient.eq_zero_iff_mem]
 
 variable (k H) in
-/-- The derivation `h ↦ f (cotangentMap h)` of `H` into `I / J`, where `H` acts on `R ⧸ J`
-through the counit (`Bialgebra.CounitAlgebra`). -/
+/-- The derivation {lean}`fun h ↦ f (cotangentMap k H h)` of {lean}`H` into $`I / J`, where
+{lean}`H` acts on $`R / J` through the counit ({name}`Bialgebra.CounitAlgebra`). -/
 private noncomputable def cotangentDerivation
     (f : CotangentSpace k H →ₗ[k] I.map (Ideal.Quotient.mk J)) :
     Derivation k H
@@ -204,9 +214,11 @@ private theorem algEquivSelf_cotangentDerivation_apply
   AlgEquiv.apply_symm_apply _ _
 
 variable (k H) in
-/-- The point `ε + f` of `G(R ⧸ J)` attached to a linear map `f : ker ε / (ker ε)² → I / J`: the
-square-zero lift of `cotangentDerivation f`, since products of two elements of `I / J` vanish when
-`I * I ≤ J`. -/
+/-- The point $`\varepsilon + f` of $`G(R / J)` attached to a linear map
+$`f : \ker \varepsilon / (\ker \varepsilon)^2 \to I / J`: the square-zero lift of
+{lean}`cotangentDerivation k H f`, since products of two elements of $`I / J` vanish when
+$`I \cdot I \le J`.
+-/
 private noncomputable def cotangentPoint (hIJ : I * I ≤ J)
     (f : CotangentSpace k H →ₗ[k] I.map (Ideal.Quotient.mk J)) : H →ₐ[k] R ⧸ J :=
   (CounitAlgebra.algEquivSelf k H (R ⧸ J)).toAlgHom.comp <|
@@ -226,9 +238,10 @@ private theorem cotangentPoint_apply (hIJ : I * I ≤ J)
     map_add, add_comm, algEquivSelf_cotangentDerivation_apply, CounitAlgebra.algebraMap_apply]
   exact congrArg (· + _) (CounitAlgebra.algEquivSelf_apply k H (R ⧸ J) _)
 
-/-- **Every graded piece is attained.** If `J ≤ I`, `I * I ≤ J` and every point of `G(R ⧸ J)` lifts
-to `G(R)`, then every linear map `ker ε / (ker ε)² → I / J` comes from a point of `G(R)_I`: lift
-the point `ε + f` of `G(R ⧸ J)`. -/
+/-- *Every graded piece is attained.* If $`J \le I`, $`I \cdot I \le J` and every point of
+$`G(R / J)` lifts to $`G(R)`, then every linear map
+$`\ker \varepsilon / (\ker \varepsilon)^2 \to I / J` comes from a point of $`G(R)_I`: lift the point
+$`\varepsilon + f` of $`G(R / J)`. -/
 theorem congruenceCotangentHom_surjective (hIJ : I * I ≤ J) (hJI : J ≤ I)
     (hlift : Function.Surjective
       ((Ideal.Quotient.mkₐ k J).comp : (H →ₐ[k] R) → H →ₐ[k] R ⧸ J)) :
@@ -250,8 +263,9 @@ theorem congruenceCotangentHom_surjective (hIJ : I * I ≤ J) (hJI : J ≤ I)
   rw [coe_congruenceCotangentHom_apply_cotangentMap]
   exact hval h
 
-/-- For formally smooth `H` and `J`-adically complete `R`, every linear map
-`ker ε / (ker ε)² → I / J` comes from a point of `G(R)_I`, when `J ≤ I` and `I * I ≤ J`. -/
+/-- For formally smooth {lean}`H` and {lean}`J`-adically complete {lean}`R`, every linear map
+$`\ker \varepsilon / (\ker \varepsilon)^2 \to I / J` comes from a point of $`G(R)_I`, when
+$`J \le I` and $`I \cdot I \le J`. -/
 theorem congruenceCotangentHom_surjective_of_formallySmooth [Algebra.FormallySmooth k H]
     [IsAdicComplete J R] (hIJ : I * I ≤ J) (hJI : J ≤ I) :
     Function.Surjective (congruenceCotangentHom k H hIJ) :=
@@ -259,9 +273,10 @@ theorem congruenceCotangentHom_surjective_of_formallySmooth [Algebra.FormallySmo
     Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete
 
 variable (k H) in
-/-- **The successive quotients of the congruence filtration.** If `J ≤ I`, `I * I ≤ J` and points
-lift along `R → R ⧸ J`, then `G(R)_I / G(R)_J` is isomorphic to the additive group of `k`-linear
-maps from the cotangent space `ker ε / (ker ε)²` at the identity to `I / J`. -/
+/-- *The successive quotients of the congruence filtration.* If $`J \le I`, $`I \cdot I \le J` and
+points lift along $`R \to R / J`, then $`G(R)_I / G(R)_J` is isomorphic to the additive group of
+{lean}`k`-linear maps from the cotangent space $`\ker \varepsilon / (\ker \varepsilon)^2` at the
+identity to $`I / J`. -/
 noncomputable def congruenceQuotientEquiv (hIJ : I * I ≤ J) (hJI : J ≤ I)
     (hlift : Function.Surjective
       ((Ideal.Quotient.mkₐ k J).comp : (H →ₐ[k] R) → H →ₐ[k] R ⧸ J)) :
@@ -271,8 +286,8 @@ noncomputable def congruenceQuotientEquiv (hIJ : I * I ≤ J) (hJI : J ≤ I)
     (QuotientGroup.quotientKerEquivOfSurjective _
       (congruenceCotangentHom_surjective hIJ hJI hlift))
 
-/-- The isomorphism `congruenceQuotientEquiv` sends the class of `x` to the linear map
-`congruenceCotangentHom x`. -/
+/-- The isomorphism {name}`congruenceQuotientEquiv` sends the class of {lean}`x` to the linear map
+{forward_lean}`congruenceCotangentHom x`. -/
 @[simp]
 theorem congruenceQuotientEquiv_mk (hIJ : I * I ≤ J) (hJI : J ≤ I)
     (hlift : Function.Surjective
@@ -287,11 +302,13 @@ section DiscreteValuationRing
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   {H : Type*} [CommRing H] [_root_.HopfAlgebra O H]
 
-/-- **Indices of the congruence filtration of a smooth group.** Let `𝒢 = Spec H` be an affine group
-over a complete discrete valuation ring `O` with maximal ideal `m` and residue field `κ`, with `H`
-formally smooth and of finite type over `O`, and let `d` be the rank of the free `O`-module
-`ker ε / (ker ε)²`. For `n ≥ 1`, the quotient `𝒢(O)_n / 𝒢(O)_{n+1}` of successive congruence
-subgroups has `|κ| ^ d` elements. When `κ` is infinite and `d ≠ 0`, both sides are `0`. -/
+/-- *Indices of the congruence filtration of a smooth group.* Let
+$`\mathcal{G} = \operatorname{Spec} H` be an affine group over a complete discrete valuation ring
+{lean}`O` with maximal ideal $`m` and residue field $`\kappa`, with {lean}`H` formally smooth and of
+finite type over {lean}`O`, and let $`d` be the rank of the free {lean}`O`-module
+$`\ker \varepsilon / (\ker \varepsilon)^2`. For $`n \ge 1`, the quotient
+$`\mathcal{G}(O)_n / \mathcal{G}(O)_{n+1}` of successive congruence subgroups has $`|\kappa|^d`
+elements. When $`\kappa` is infinite and $`d \ne 0`, both sides are $`0`. -/
 theorem natCard_quotient_congruenceSubgroup_pow_succ [IsAdicComplete (maximalIdeal O) O]
     [Algebra.FormallySmooth O H] [Algebra.FiniteType O H] {n : ℕ} (hn : n ≠ 0) :
     Nat.card (congruenceSubgroup O H (maximalIdeal O ^ n) ⧸
@@ -321,10 +338,12 @@ open ValuativeRel
 variable (E : Type*) [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarchimedeanLocalField E]
   {H : Type*} [CommRing H] [_root_.HopfAlgebra 𝒪[E] H]
 
-/-- **Indices of the congruence filtration over a local field.** Let `𝒢 = Spec H` be a smooth affine
-group over the valuation ring `O = 𝒪[E]` of a nonarchimedean local field whose residue field has `q`
-elements, and let `d` be the rank of the free `O`-module `ker ε / (ker ε)²`, the dimension of the
-Lie algebra of `𝒢`. For `n ≥ 1`, `𝒢(O)_n / 𝒢(O)_{n+1}` has `q ^ d` elements. -/
+/-- *Indices of the congruence filtration over a local field.* Let
+$`\mathcal{G} = \operatorname{Spec} H` be a smooth affine group over the valuation ring
+$`O = \mathcal{O}[E]` of a nonarchimedean local field whose residue field has $`q` elements, and let
+$`d` be the rank of the free $`O`-module $`\ker \varepsilon / (\ker \varepsilon)^2`, the dimension
+of the Lie algebra of $`\mathcal{G}`. For $`n \ge 1`, $`\mathcal{G}(O)_n / \mathcal{G}(O)_{n+1}` has
+$`q^d` elements. -/
 theorem natCard_quotient_congruenceSubgroup_pow_succ_integer [Algebra.FormallySmooth 𝒪[E] H]
     [Algebra.FiniteType 𝒪[E] H] {n : ℕ} (hn : n ≠ 0) :
     Nat.card (congruenceSubgroup 𝒪[E] H (𝓂[E] ^ n) ⧸

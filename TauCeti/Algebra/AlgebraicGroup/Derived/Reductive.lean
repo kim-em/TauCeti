@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Derived.Geometric
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.NormalSubgroup
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Normal
 
+set_option doc.verso true
+
 /-!
 # Derived subgroups of reductive and semisimple groups
 
@@ -17,19 +19,20 @@ semisimple group is semisimple. These statements use the scheme-theoretic derive
 formed from the universal commutator morphism, rather than just commutators of rational points.
 
 The normal-subgroup theorems apply because the derived subgroup is smooth and geometrically
-connected by `Derived.Geometric`. No perfectness or characteristic hypothesis is needed.
-Reductivity of the derived subgroup is a step toward its semisimplicity; the reductive result
-here does not assert triviality of its radical or equality with the ambient group.
-Semisimplicity is `TauCeti.reductiveCommHopfAlgProperty.semisimple_derived` in
-`TauCeti.Algebra.AlgebraicGroup.Derived.Semisimple`.
+connected by {module}`TauCeti.Algebra.AlgebraicGroup.Derived.Geometric`. No perfectness or
+characteristic hypothesis is needed. Reductivity of the derived subgroup is a step toward its
+semisimplicity; the reductive result here does not assert triviality of its radical or equality with
+the ambient group. Semisimplicity is
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Derived.Semisimple")}`TauCeti.reductiveCommHopfAlgProperty.semisimple_derived`
+in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Derived.Semisimple`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 19 and 21.
-* A. Borel, *Linear Algebraic Groups*, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 19 and 21.
+* A. Borel, _Linear Algebraic Groups_, §14.
 
-The structural inputs are `TauCeti.reductiveCommHopfAlgProperty.quotient_of_isNormal` and
-`TauCeti.semisimpleCommHopfAlgProperty.quotient_of_isNormal`.
+The structural inputs are {name}`TauCeti.reductiveCommHopfAlgProperty.quotient_of_isNormal` and
+{name}`TauCeti.semisimpleCommHopfAlgProperty.quotient_of_isNormal`.
 -/
 
 public section

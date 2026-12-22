@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Generation
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Scheme
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Generation
 
+set_option doc.verso true
+
 /-!
 # Simple root morphisms generate every Chevalley datum
 
@@ -25,17 +27,20 @@ these facts gives equality of the integral defining Hopf ideals. This does not a
 all field-valued points are elementary, or that a non-flat specialization is generated anew
 by the specialized roots.
 
-We use `ChevalleyDatum.kostantTorusSubgroup_weight_le_kostantElementarySubgroup`, the universal
-point criterion in `Kostant.RootSubgroup.Scheme.ToralClosure.Generation`, and the invariance
-under injective character maps in `Kostant.RootSubgroup.Scheme.ToralClosure.LinearMap`.
-The ideal-to-rigidity argument follows the full-weight construction in
-`SimplyConnectedRootDatum.LieAlgebra.SimplyConnectedModule.Generation`.
+We use
+{name (full := TauCeti.DynkinType.ChevalleyDatum.kostantTorusSubgroup_weight_le_kostantElementarySubgroup)}`ChevalleyDatum.kostantTorusSubgroup_weight_le_kostantElementarySubgroup`,
+the universal point criterion in the module Kostant.RootSubgroup.Scheme.ToralClosure.Generation, and
+the invariance under injective character maps in the module
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.LinearMap`.
+The ideal-to-rigidity argument follows the
+full-weight construction in the module
+SimplyConnectedRootDatum.LieAlgebra.SimplyConnectedModule.Generation.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19 and 28(c), and
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19 and 28(c), and
   Corollary 5 to Theorem 4′.
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, Chapter 1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, Chapter 1.
 -/
 
 public section

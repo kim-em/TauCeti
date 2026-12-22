@@ -11,6 +11,8 @@ import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 public import TauCeti.Algebra.Bialgebra.GroupLike.Map
 
+set_option doc.verso true
+
 /-!
 # Characters are trivial on the derived subgroup
 
@@ -25,7 +27,7 @@ functoriality of the derived subgroup.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
 -/
 
 public section

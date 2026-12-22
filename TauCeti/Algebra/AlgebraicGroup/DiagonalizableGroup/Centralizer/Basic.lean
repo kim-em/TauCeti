@@ -12,6 +12,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 import TauCeti.Algebra.TensorProduct.MapLinear
 
+set_option doc.verso true
+
 /-!
 # The centralizer of a diagonalizable subgroup
 
@@ -21,7 +23,7 @@ coordinate Hopf algebras for a commutative group `X` of characters. This file co
 centralizer `Z_G(D(X))` as a closed subgroup scheme of `G`, that is, as a Hopf ideal of `H`.
 
 The defining equations are the coefficients, in the basis of `R[X]` indexed by characters, of
-the **conjugation defect** of a coordinate `x`: the difference between the universal conjugate of
+the *conjugation defect* of a coordinate `x`: the difference between the universal conjugate of
 the universal point of `D(X)` by the universal point of `G` and that point itself, written in the
 coordinates `H ⊗[R] R[X]`. A point of `G` with values in an algebra `A` kills these coefficients
 exactly when it commutes with every point of `D(X)` after every extension of `A`; since such
@@ -77,9 +79,9 @@ and contains `D(X)` itself. The main instance is the common kernel `D(X ⧸ S) �
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 1 (normalizers and centralizers), §12
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 1 (normalizers and centralizers), §12
   (diagonalizable groups) and §13 (tori acting on schemes).
-* SGA 3, Exposé VI_B, Corollaire 6.2.5 (i), and Exposé XI, Corollaire 5.3.
+* SGA 3, Exposé VI\_B, Corollaire 6.2.5 (i), and Exposé XI, Corollaire 5.3.
 -/
 
 public section
@@ -96,12 +98,12 @@ variable {R : Type u} {H : Type v} {X : Type w}
 variable [CommRing R] [CommRing H] [HopfAlgebra R H] [CommGroup X]
 variable (π : H →ₐc[R] MonoidAlgebra R X)
 
-/-! ## The conjugation defect and its coefficients -/
+/-! # The conjugation defect and its coefficients -/
 
-/-- The conjugation defect of a coordinate `x`: in the coordinates `H ⊗[R] R[X]` of `G × D(X)`,
-the difference between the conjugate of the universal point of `D(X)` by the universal point of
-`G` and the universal point of `D(X)` itself. The first tensor factor is the conjugating variable
-of `G`, the second the conjugated variable of `D(X)`. -/
+/-- The conjugation defect of a coordinate {lean}`x`: in the coordinates $`H \otimes_{R} R[X]` of
+$`G \times D(X)`, the difference between the conjugate of the universal point of $`D(X)` by the
+universal point of $`G` and the universal point of $`D(X)` itself. The first tensor factor is the
+conjugating variable of $`G`, the second the conjugated variable of $`D(X)`. -/
 noncomputable def centralizerDefect (x : H) : H ⊗[R] MonoidAlgebra R X :=
   Algebra.TensorProduct.map (AlgHom.id R H) π.toAlgHom
       (HopfAlgebra.conjugationAlgHom (R := R) (H := H) x) -
@@ -116,8 +118,8 @@ theorem centralizerDefect_def (x : H) :
         1 ⊗ₜ[R] π x := by
   rfl
 
-/-- The coefficient of the conjugation defect of `x` at the character `χ`, in the canonical basis
-of `R[X]`. These coefficients generate the centralizer ideal. -/
+/-- The coefficient of the conjugation defect of {lean}`x` at the character {lean}`χ`, in the
+canonical basis of $`R[X]`. These coefficients generate the centralizer ideal. -/
 noncomputable def centralizerCoefficient (x : H) (χ : X) : H :=
   LinearMap.tensorComponent (Comodule.monoidCoeff R X χ) (centralizerDefect π x)
 
@@ -128,8 +130,8 @@ theorem centralizerCoefficient_def (x : H) (χ : X) :
       LinearMap.tensorComponent (Comodule.monoidCoeff R X χ) (centralizerDefect π x) := by
   rfl
 
-/-- A linear map out of `H` kills every coefficient of a conjugation defect exactly when it kills
-the defect itself, after tensoring with the identity of `R[X]`. -/
+/-- A linear map out of {lean}`H` kills every coefficient of a conjugation defect exactly when it
+kills the defect itself, after tensoring with the identity of $`R[X]`. -/
 theorem map_centralizerDefect_eq_zero_iff {A : Type x} [AddCommMonoid A] [Module R A]
     (f : H →ₗ[R] A) (x : H) :
     TensorProduct.map f LinearMap.id (centralizerDefect π x) = 0 ↔
@@ -163,9 +165,9 @@ private theorem centralizerIdeal_le_ker_iff {A : Type x} [CommRing A] [Algebra R
     map_centralizerDefect_eq_zero_iff]
   simp only [AlgHom.toLinearMap_apply]
 
-/-- Evaluating the conjugation defect at a point `g` of `G` and then along an algebra map `ψ` out
-of the tensor square computes `g' t g'⁻¹ - t`, where `g'` is `g` pushed along `ψ` and `t` is the
-point of `D(X)` carried by `ψ`. -/
+/-- Evaluating the conjugation defect at a point {lean}`g` of $`G` and then along an algebra map
+{lean}`ψ` out of the tensor square computes $`g' t g'^{-1} - t`, where $`g'` is {lean}`g` pushed
+along {lean}`ψ` and $`t` is the point of $`D(X)` carried by {lean}`ψ`. -/
 theorem apply_map_centralizerDefect {A : Type x} {B : Type y} [CommRing A] [Algebra R A]
     [CommRing B] [Algebra R B] (g : WithConv (H →ₐ[R] A))
     (ψ : A ⊗[R] MonoidAlgebra R X →ₐ[R] B) (x : H) :
@@ -187,10 +189,10 @@ theorem apply_map_centralizerDefect {A : Type x} {B : Type y} [CommRing A] [Alge
   congr 1
   simp [BialgHom.mapDomain_apply]
 
-/-! ## The centralizer as a closed subgroup scheme -/
+/-! # The centralizer as a closed subgroup scheme -/
 
-/-- The points of `G` killing the centralizer ideal are detected by commutation with the point of
-`D(X)` carried by any injective algebra map `ψ` out of `A ⊗[R] R[X]`. -/
+/-- The points of $`G` killing the centralizer ideal are detected by commutation with the point of
+$`D(X)` carried by any injective algebra map {lean}`ψ` out of $`A \otimes_{R} R[X]`. -/
 private theorem centralizerIdeal_le_ker_iff_commute_of_injective {A : Type x} {B : Type y}
     [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (g : WithConv (H →ₐ[R] A))
     (ψ : A ⊗[R] MonoidAlgebra R X →ₐ[R] B) (hψ : Function.Injective ψ) :
@@ -201,8 +203,8 @@ private theorem centralizerIdeal_le_ker_iff_commute_of_injective {A : Type x} {B
   simp_rw [← map_eq_zero_iff ψ hψ, apply_map_centralizerDefect, sub_eq_zero]
   exact ⟨fun h ↦ ofConv_injective (AlgHom.ext h), fun h x ↦ by rw [h]⟩
 
-/-- **The centralizer of a diagonalizable subgroup, as a Hopf ideal.** Its quotient represents
-the points of `G` commuting with every point of `D(X)`. The ideal is generated by the coefficients
+/-- *The centralizer of a diagonalizable subgroup, as a Hopf ideal.* Its quotient represents
+the points of $`G` commuting with every point of $`D(X)`. The ideal is generated by the coefficients
 of the conjugation defects; it is a Hopf ideal because the points killing it form a subgroup
 over every value algebra. -/
 noncomputable def centralizerHopfIdeal : HopfIdeal R H :=
@@ -223,8 +225,8 @@ theorem centralizerHopfIdeal_toIdeal :
       Ideal.span (Set.range fun p : H × X ↦ centralizerCoefficient π p.1 p.2) :=
   HopfIdeal.ofIdealOfPointsSubgroup_toIdeal _ _ _
 
-/-- **The centralizer ideal is finitely generated when `H` is of finite type**, over any base
-ring: the coefficients of the conjugation defects of finitely many algebra generators of `H`
+/-- *The centralizer ideal is finitely generated when {lean}`H` is of finite type*, over any base
+ring: the coefficients of the conjugation defects of finitely many algebra generators of {lean}`H`
 already generate it. -/
 theorem centralizerHopfIdeal_toIdeal_fg [Algebra.FiniteType R H] :
     (centralizerHopfIdeal π).toIdeal.FG := by
@@ -262,10 +264,10 @@ theorem centralizerHopfIdeal_toIdeal_fg [Algebra.FiniteType R H] :
     rintro _ ⟨⟨x, χ⟩, rfl⟩
     exact (key x).mp (by rw [hdef, hFG, sub_self]) χ
 
-/-- A point of `G` kills the centralizer ideal exactly when it commutes with the point of `D(X)`
-carried by any injective algebra map `ψ` out of `A ⊗[R] R[X]`. The identity of `A ⊗[R] R[X]`
-carries the universal point of `D(X)`; the left unitor `R ⊗[R] R[X] ≃ R[X]` is used for rational
-points. -/
+/-- A point of $`G` kills the centralizer ideal exactly when it commutes with the point of $`D(X)`
+carried by any injective algebra map {lean}`ψ` out of $`A \otimes_{R} R[X]`. The identity of
+$`A \otimes_{R} R[X]` carries the universal point of $`D(X)`; the left unitor
+$`R \otimes_{R} R[X] \simeq R[X]` is used for rational points. -/
 theorem centralizerHopfIdeal_le_ker_iff_commute_of_injective {A : Type x} {B : Type y}
     [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (g : WithConv (H →ₐ[R] A))
     (ψ : A ⊗[R] MonoidAlgebra R X →ₐ[R] B) (hψ : Function.Injective ψ) :
@@ -275,7 +277,7 @@ theorem centralizerHopfIdeal_le_ker_iff_commute_of_injective {A : Type x} {B : T
   rw [centralizerHopfIdeal_toIdeal]
   exact centralizerIdeal_le_ker_iff_commute_of_injective π g ψ hψ
 
-/-- A point of `G` killing the centralizer ideal commutes with every point of `D(X)` over every
+/-- A point of $`G` killing the centralizer ideal commutes with every point of $`D(X)` over every
 extension of its value algebra. -/
 theorem commute_mapValue_mapDomain_of_centralizerHopfIdeal_le_ker {A : Type x} {B : Type y}
     [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] {g : WithConv (H →ₐ[R] A)}
@@ -299,10 +301,10 @@ theorem commute_mapValue_mapDomain_of_centralizerHopfIdeal_le_ker {A : Type x} {
     simp [AlgHom.mapValue_apply, BialgHom.mapDomain_apply]
   rwa [hleft, hright] at h
 
-/-- **A point of `G` kills the centralizer ideal exactly when it commutes with every point of
-`D(X)` over every extension of its value algebra.** Quantifying over extensions is what makes
-the condition functorial: the universal extension `A ⊗[R] R[X]` carries the universal point of
-`D(X)`. -/
+/-- *A point of $`G` kills the centralizer ideal exactly when it commutes with every point of
+$`D(X)` over every extension of its value algebra.* Quantifying over extensions is what makes the
+condition functorial: the universal extension $`A \otimes_{R} R[X]` carries the universal point of
+$`D(X)`. -/
 theorem centralizerHopfIdeal_le_ker_iff {A : Type x} [CommRing A] [Algebra R A]
     (g : WithConv (H →ₐ[R] A)) :
     (centralizerHopfIdeal π).toIdeal ≤ RingHom.ker (g.ofConv : H →+* A) ↔
@@ -320,12 +322,12 @@ theorem centralizerHopfIdeal_le_ker_iff {A : Type x} [CommRing A] [Algebra R A]
       Function.injective_id, AlgHom.id_comp, AlgHom.id_comp]
     exact hu
 
-/-- The subgroup of `A`-valued points of `G` cut out by the centralizer ideal. -/
+/-- The subgroup of {lean}`A`-valued points of $`G` cut out by the centralizer ideal. -/
 noncomputable abbrev centralizerPointsSubgroup (A : CommAlgCat.{x} R) :
     Subgroup (WithConv (H →ₐ[R] A)) :=
   CommHopfAlgCat.quotientPointsSubgroup (CommHopfAlgCat.of R H) (centralizerHopfIdeal π) A
 
-/-- The points of the centralizer are the points of `G` commuting with every point of `D(X)`
+/-- The points of the centralizer are the points of $`G` commuting with every point of $`D(X)`
 over every extension of the value algebra. -/
 theorem mem_centralizerPointsSubgroup_iff (A : CommAlgCat.{x} R) (g : WithConv (H →ₐ[R] A)) :
     g ∈ centralizerPointsSubgroup π A ↔
@@ -336,10 +338,10 @@ theorem mem_centralizerPointsSubgroup_iff (A : CommAlgCat.{x} R) (g : WithConv (
   exact ⟨fun h x hx ↦ RingHom.mem_ker.mpr (h x (HopfIdeal.mem_toIdeal.mp hx)),
     fun h x hx ↦ RingHom.mem_ker.mp (h (HopfIdeal.mem_toIdeal.mpr hx))⟩
 
-/-! ## Rational points -/
+/-! # Rational points -/
 
-/-- **A rational point lies in the centralizer exactly when conjugation by it fixes the
-coordinate map of the diagonalizable subgroup.** -/
+/-- *A rational point lies in the centralizer exactly when conjugation by it fixes the
+coordinate map of the diagonalizable subgroup.* -/
 theorem centralizerHopfIdeal_le_ker_iff_comp_pointConjugationAlgHom_eq
     (g : WithConv (H →ₐ[R] R)) :
     (centralizerHopfIdeal π).toIdeal ≤ RingHom.ker (g.ofConv : H →+* R) ↔
@@ -393,8 +395,8 @@ theorem mem_normalizerPoints_of_centralizerHopfIdeal_le_ker (hπ : Function.Surj
   simp only [AlgHom.comp_apply, BialgHom.coe_toAlgHom] at h
   rw [h]
 
-/-- **The rational points of the centralizer are the normalizing points acting trivially on the
-character group**: the kernel of `BialgHom.normalizerCharacterHom`. -/
+/-- *The rational points of the centralizer are the normalizing points acting trivially on the
+character group*: the kernel of {name}`BialgHom.normalizerCharacterHom`. -/
 theorem normalizerCharacterHom_eq_one_iff_centralizerHopfIdeal_le_ker
     [ConnectedSpace (PrimeSpectrum R)] (hπ : Function.Surjective π)
     (g : normalizerPoints π hπ) :
@@ -406,7 +408,7 @@ theorem normalizerCharacterHom_eq_one_iff_centralizerHopfIdeal_le_ker
   refine ⟨fun h ↦ ?_, comp_pointConjugationAlgHom_inv_eq_of_comp_eq π⟩
   simpa only [inv_inv] using comp_pointConjugationAlgHom_inv_eq_of_comp_eq π h
 
-/-- **The kernel of the normalizer action on characters is the rational centralizer** of the
+/-- *The kernel of the normalizer action on characters is the rational centralizer* of the
 diagonalizable subgroup scheme. -/
 theorem ker_normalizerCharacterHom [ConnectedSpace (PrimeSpectrum R)]
     (hπ : Function.Surjective π) :
@@ -426,9 +428,9 @@ instance normal_centralizerPointsSubgroup_subgroupOf_normalizerPoints
     ((centralizerPointsSubgroup π (CommAlgCat.of R R)).subgroupOf (normalizerPoints π hπ)).Normal :=
   ker_normalizerCharacterHom π hπ ▸ (normalizerCharacterHom π hπ).normal_ker
 
-/-! ## Comparison with the diagonalizable subgroup -/
+/-! # Comparison with the diagonalizable subgroup -/
 
-/-- **A diagonalizable subgroup lies in its own centralizer**, being commutative. -/
+/-- *A diagonalizable subgroup lies in its own centralizer*, being commutative. -/
 theorem centralizerHopfIdeal_le_kerOfSurjective (hπ : Function.Surjective π) :
     centralizerHopfIdeal π ≤ HopfIdeal.kerOfSurjective π hπ := by
   intro x hx
@@ -443,7 +445,7 @@ theorem centralizerHopfIdeal_le_kerOfSurjective (hπ : Function.Surjective π) :
   rw [HopfIdeal.mem_kerOfSurjective]
   exact RingHom.mem_ker.mp (hle (HopfIdeal.mem_toIdeal.mpr hx))
 
-/-- **The centralizer is the whole group exactly when the diagonalizable subgroup is central.**
+/-- *The centralizer is the whole group exactly when the diagonalizable subgroup is central.*
 -/
 theorem centralizerHopfIdeal_eq_bot_iff_isCentral (hπ : Function.Surjective π) :
     centralizerHopfIdeal π = ⊥ ↔ (HopfIdeal.kerOfSurjective π hπ).IsCentral := by
@@ -484,15 +486,15 @@ theorem centralizerHopfIdeal_eq_bot_iff_isCentral (hπ : Function.Surjective π)
     rw [HopfIdeal.mem_bot]
     exact RingHom.mem_ker.mp (hid (HopfIdeal.mem_toIdeal.mpr hx))
 
-/-! ## Composites `D(Y) → D(X) → G` -/
+/-! # Composites $`D(Y) \to D(X) \to G` -/
 
 section Smaller
 
 variable {Y : Type*} [CommGroup Y]
 
-/-- **A smaller diagonalizable subgroup has a larger centralizer.** If `D(Y) → G` factors through
-`D(X) → G` along the homomorphism `D(Y) → D(X)` with coordinate map `ψ`, then every point of `G`
-centralizing `D(X)` centralizes `D(Y)`. -/
+/-- *A smaller diagonalizable subgroup has a larger centralizer.* If $`D(Y) \to G` factors through
+$`D(X) \to G` along the homomorphism $`D(Y) \to D(X)` with coordinate map {lean}`ψ`, then every
+point of $`G` centralizing $`D(X)` centralizes $`D(Y)`. -/
 theorem centralizerHopfIdeal_comp_le (ψ : MonoidAlgebra R X →ₐc[R] MonoidAlgebra R Y) :
     centralizerHopfIdeal (ψ.comp π) ≤ centralizerHopfIdeal π := by
   -- Test on the quotient point of `H` by the centralizer ideal of `D(X)`.
@@ -530,15 +532,15 @@ theorem centralizerHopfIdeal_mapDomainBialgHom_comp_eq_of_leftInverse
       congrArg BialgHom.centralizerHopfIdeal hπ.symm
     _ ≤ _ := BialgHom.centralizerHopfIdeal_comp_le _ _
 
-/-- **The diagonalizable subgroup `D(X)` lies in the centralizer of any composite
-`D(Y) → D(X) → G`**, being commutative. -/
+/-- *The diagonalizable subgroup $`D(X)` lies in the centralizer of any composite
+$`D(Y) \to D(X) \to G`*, being commutative. -/
 theorem centralizerHopfIdeal_comp_le_kerOfSurjective (hπ : Function.Surjective π)
     (ψ : MonoidAlgebra R X →ₐc[R] MonoidAlgebra R Y) :
     centralizerHopfIdeal (ψ.comp π) ≤ HopfIdeal.kerOfSurjective π hπ :=
   (centralizerHopfIdeal_comp_le π ψ).trans (centralizerHopfIdeal_le_kerOfSurjective π hπ)
 
-/-- The centralizer of the diagonalizable subgroup `D(X ⧸ S)` of `D(X)`, the common kernel of the
-characters in `S`, grows with `S`. -/
+/-- The centralizer of the diagonalizable subgroup $`D(X / S)` of $`D(X)`, the common kernel of the
+characters in {lean}`S`, grows with {lean}`S`. -/
 theorem centralizerHopfIdeal_mapDomainBialgHom_mk'_comp_anti {S S' : Subgroup X} (h : S ≤ S') :
     centralizerHopfIdeal ((MonoidAlgebra.mapDomainBialgHom R (QuotientGroup.mk' S')).comp π) ≤
       centralizerHopfIdeal ((MonoidAlgebra.mapDomainBialgHom R (QuotientGroup.mk' S)).comp π) := by

@@ -9,6 +9,9 @@ public import Mathlib.RepresentationTheory.Rep.Basic
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Basic
 public import TauCeti.Algebra.Bialgebra.GroupLike.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of geometric character groups
@@ -24,18 +27,18 @@ this functor to coordinate rings of tori is the character-lattice functor used i
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.geometricCharacterMap`: the map on geometric characters induced by a
-  Hopf-algebra morphism.
-* `TauCeti.CommHopfAlgCat.geometricCharacterMap_groupLikeBaseChange`: that map extends the map on
-  characters defined over the ground field.
-* `TauCeti.CommHopfAlgCat.additiveCharacterMap`: its integral-linear additive form.
-* `TauCeti.CommHopfAlgCat.geometricCharacterRepresentation`: the absolute-Galois representation
-  on geometric characters.
-* `TauCeti.CommHopfAlgCat.geometricCharacterFunctor`: functoriality of that representation.
+* {forward}`TauCeti.CommHopfAlgCat.geometricCharacterMap`: the map on geometric characters induced
+  by a Hopf-algebra morphism.
+* {forward}`TauCeti.CommHopfAlgCat.geometricCharacterMap_groupLikeBaseChange`: that map extends the
+  map on characters defined over the ground field.
+* {forward}`TauCeti.CommHopfAlgCat.additiveCharacterMap`: its integral-linear additive form.
+* {forward}`TauCeti.CommHopfAlgCat.geometricCharacterRepresentation`: the absolute-Galois
+  representation on geometric characters.
+* {forward}`TauCeti.CommHopfAlgCat.geometricCharacterFunctor`: functoriality of that representation.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
+See J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
 -/
 
 public section
@@ -56,7 +59,7 @@ noncomputable def geometricCharacterMap {H K : _root_.CommHopfAlgCat.{u} k} (f :
     geometricCharacterGroup H →* geometricCharacterGroup K :=
   (baseChangeMap (K := AlgebraicClosure k) f).hom.mapGroupLike
 
-/-- The geometric character map is `BialgHom.mapGroupLike` of the base-changed morphism. -/
+/-- The geometric character map is {name}`BialgHom.mapGroupLike` of the base-changed morphism. -/
 theorem geometricCharacterMap_eq_mapGroupLike {H K : _root_.CommHopfAlgCat.{u} k}
     (f : H ⟶ K) :
     geometricCharacterMap f =
@@ -127,8 +130,8 @@ noncomputable def additiveCharacterMap {H K : _root_.CommHopfAlgCat.{u} k} (f : 
     additiveCharacterGroup H →ₗ[ℤ] additiveCharacterGroup K :=
   (geometricCharacterMap f).toAdditive.toIntLinearMap
 
-/-- Passing to the underlying multiplicative character identifies `additiveCharacterMap` with
-`geometricCharacterMap`. -/
+/-- Passing to the underlying multiplicative character identifies {name}`additiveCharacterMap` with
+{name}`geometricCharacterMap`. -/
 @[simp]
 theorem toMul_additiveCharacterMap {H K : _root_.CommHopfAlgCat.{u} k} (f : H ⟶ K)
     (x : additiveCharacterGroup H) :
@@ -279,13 +282,15 @@ noncomputable def geometricCharacterFunctor :
     simp only [geometricCharacterRepresentationMap]
     exact Representation.IntertwiningMap.ext (additiveCharacterMap_comp f g)
 
-/-- The object part of `geometricCharacterFunctor` is the geometric-character representation. -/
+/-- The object part of {name}`geometricCharacterFunctor` is the geometric-character representation.
+-/
 @[simp]
 theorem geometricCharacterFunctor_obj (H : _root_.CommHopfAlgCat.{u} k) :
     (geometricCharacterFunctor (k := k)).obj H = geometricCharacterRepresentation H := by
   rw [geometricCharacterFunctor]
 
-/-- The morphism part of `geometricCharacterFunctor` is the induced equivariant character map. -/
+/-- The morphism part of {name}`geometricCharacterFunctor` is the induced equivariant character map.
+-/
 @[simp]
 theorem geometricCharacterFunctor_map {H K : _root_.CommHopfAlgCat.{u} k} (f : H ⟶ K) :
     (geometricCharacterFunctor (k := k)).map f =

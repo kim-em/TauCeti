@@ -12,38 +12,43 @@ import TauCeti.Algebra.Bialgebra.MonoidAlgebra.Augmentation
 import TauCeti.Algebra.MonoidAlgebra.Exactness
 import TauCeti.Algebra.MonoidAlgebra.FaithfullyFlat
 import TauCeti.Algebra.MonoidAlgebra.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of the diagonalizable-group functor
 
-A short exact sequence `1 → L → M → N → 1` of commutative groups induces, contravariantly, a
-short exact sequence of diagonalizable groups
+A short exact sequence $`1 \to L \to M \to N \to 1` of commutative groups induces, contravariantly,
+a short exact sequence of diagonalizable groups
 
-```text
+```
 1 → D(N) → D(M) → D(L) → 1,
 ```
 
-whose coordinate maps are the group-algebra maps `R[L] → R[M] → R[N]`. Over a nonzero
-commutative base ring the converse holds as well, so `D` reflects exactness
-(`TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom_iff`). Neither group needs to be
-finitely generated, and there is no hypothesis on the characteristic: for instance, for `n ≥ 1`
-the sequence `1 → μₙ → 𝔾ₘ → 𝔾ₘ → 1` given by the `n`-th power map is the image of
-`0 → ℤ → ℤ → ℤ/n → 0`, so it is short exact also when `n` is divisible by the characteristic.
+whose coordinate maps are the group-algebra maps $`R[L] \to R[M] \to R[N]`. Over a nonzero
+commutative base ring the converse holds as well, so $`D` reflects exactness
+({forward}`TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom_iff`). Neither group needs to
+be finitely generated, and there is no hypothesis on the characteristic: for instance, for
+$`n \ge 1` the sequence $`1 \to \mu_n \to \mathbb{G}_m \to \mathbb{G}_m \to 1` given by the $`n`-th
+power map is the image of $`0 \to \mathbb{Z} \to \mathbb{Z} \to \mathbb{Z}/n \to 0`, so it is short
+exact also when $`n` is divisible by the characteristic.
 
-The inputs are the faithful flatness of `R[L] → R[M]` for injective `L → M`
-(`TauCeti.MonoidAlgebra.faithfullyFlat_mapDomainRingHom_iff`) and the ideal-theoretic exactness of
-group algebras (`TauCeti.MonoidAlgebra.map_ker_augmentation_eq_ker_mapDomainRingHom`).
+The inputs are the faithful flatness of $`R[L] \to R[M]` for injective $`L \to M`
+({name}`TauCeti.MonoidAlgebra.faithfullyFlat_mapDomainRingHom_iff`) and the ideal-theoretic
+exactness of group algebras
+({name}`TauCeti.MonoidAlgebra.map_ker_augmentation_eq_ker_mapDomainRingHom`).
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom`: exact character sequences give
-  short exact sequences of diagonalizable groups.
-* `TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom_iff`: the converse over a nonzero
-  base ring.
+* {forward}`TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom`: exact character sequences
+  give short exact sequences of diagonalizable groups.
+* {forward}`TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom_iff`: the converse over a
+  nonzero base ring.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9.
 -/
 
 public section
@@ -55,8 +60,8 @@ universe u v
 variable (R : Type u) [CommRing R]
 variable {L M N : Type v} [CommGroup L] [CommGroup M] [CommGroup N] (p : L →* M) (q : M →* N)
 
-/-- The coordinate ring map of the diagonalizable-group morphism induced by `f` is
-`MonoidAlgebra.mapDomainRingHom R f`. -/
+/-- The coordinate ring map of the diagonalizable-group morphism induced by {lean}`f` is
+{lean}`MonoidAlgebra.mapDomainRingHom R f`. -/
 private theorem ofHom_mapDomainBialgHom_toRingHom {A B : Type v} [CommGroup A] [CommGroup B]
     (f : A →* B) :
     (CommHopfAlgCat.ofHom (MonoidAlgebra.mapDomainBialgHom R f)).hom.toAlgHom.toRingHom =
@@ -64,8 +69,9 @@ private theorem ofHom_mapDomainBialgHom_toRingHom {A B : Type v} [CommGroup A] [
   rw [_root_.CommHopfAlgCat.hom_ofHom, AlgHom.toRingHom_eq_coe,
     MonoidAlgebra.mapDomainBialgHom_toRingHom]
 
-/-- A short exact sequence `1 → L → M → N → 1` of commutative groups induces a short exact
-sequence `1 → D(N) → D(M) → D(L) → 1` of diagonalizable groups over every commutative ring. -/
+/-- A short exact sequence $`1 \to L \to M \to N \to 1` of commutative groups induces a short exact
+sequence $`1 \to D(N) \to D(M) \to D(L) \to 1` of diagonalizable groups over every commutative ring.
+-/
 theorem isShortExact_mapDomainBialgHom (hp : Function.Injective p)
     (hq : Function.Surjective q) (hpq : p.range = q.ker) :
     CommHopfAlgCat.IsShortExact (CommHopfAlgCat.ofHom (MonoidAlgebra.mapDomainBialgHom R p))
@@ -80,9 +86,9 @@ theorem isShortExact_mapDomainBialgHom (hp : Function.Injective p)
     rw [kernelHopfIdeal_mapDomainBialgHom_toIdeal_of_range_eq_ker R p q hpq,
       ofHom_mapDomainBialgHom_toRingHom]
 
-/-- Over a nonzero commutative ring, the diagonalizable groups `D(N) → D(M) → D(L)` form a short
-exact sequence exactly when `1 → L → M → N → 1` is a short exact sequence of commutative
-groups. -/
+/-- Over a nonzero commutative ring, the diagonalizable groups $`D(N) \to D(M) \to D(L)` form a
+short exact sequence exactly when $`1 \to L \to M \to N \to 1` is a short exact sequence of
+commutative groups. -/
 @[simp]
 theorem isShortExact_mapDomainBialgHom_iff [Nontrivial R] :
     CommHopfAlgCat.IsShortExact (CommHopfAlgCat.ofHom (MonoidAlgebra.mapDomainBialgHom R p))

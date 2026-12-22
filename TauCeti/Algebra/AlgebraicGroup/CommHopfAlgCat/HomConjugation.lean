@@ -10,6 +10,8 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.InnerConjugation
 
+set_option doc.verso true
+
 /-!
 # Conjugation on affine group homomorphisms
 
@@ -129,8 +131,8 @@ open WithConv
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
   {H L : _root_.CommHopfAlgCat.{u} R}
 
-/-- Extending the scalars of a homomorphism conjugated by an `R`-point gives the conjugate
-of its scalar extension by the corresponding `S`-point. -/
+/-- Extending the scalars of a homomorphism conjugated by an {lean}`R`-point gives the conjugate
+of its scalar extension by the corresponding {lean}`S`-point. -/
 theorem baseChangeMap_smul
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) (f : H ⟶ L) :
     baseChangeMap (K := S) (g • f) =

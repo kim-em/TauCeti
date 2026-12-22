@@ -15,6 +15,9 @@ import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
 import TauCeti.Algebra.MonoidAlgebra.Reduced
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness, reducedness and smoothness of diagonalizable groups
@@ -24,34 +27,34 @@ the unique-product property, this group algebra is a domain over every field, so
 has connected prime spectrum. In particular, this applies to the finite-rank free character group
 of every split torus.
 
-Geometric reducedness has an exact criterion: over a field of exponential characteristic `p`, the
+Geometric reducedness has an exact criterion: over a field of exponential characteristic $`p`, the
 group algebra of a commutative group is geometrically reduced precisely when the group has no
-`p`-torsion. When the group is finitely generated, the coordinate ring of the diagonalizable
+$`p`-torsion. When the group is finitely generated, the coordinate ring of the diagonalizable
 group is of finite type, so the same condition characterizes its smoothness.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.connectedSpace_primeSpectrum_coordinateRing`: a diagonalizable
-  coordinate ring that is a domain has connected prime spectrum.
-* `TauCeti.DiagonalizableGroup.connectedSpace_primeSpectrum_baseChange_coordinateRing`:
-  the base-changed coordinate ring has connected prime spectrum when `K[G]` is a domain.
-* `TauCeti.DiagonalizableGroup.geometricallyConnected_coordinateRing`: the coordinate ring of a
-  unique-product diagonalizable group is geometrically connected.
-* `TauCeti.DiagonalizableGroup.geometricallyReduced_coordinateRing`: the coordinate ring of a
-  unique-product diagonalizable group is geometrically reduced.
-* `TauCeti.DiagonalizableGroup.geometricallyReduced_monoidAlgebra_iff`: the group algebra of a
-  commutative group is geometrically reduced exactly when the group has no `p`-torsion, for `p`
-  the exponential characteristic of the base field.
-* `TauCeti.DiagonalizableGroup.geometricallyReduced_coordinateRing_iff`: the coordinate ring of a
-  diagonalizable group is geometrically reduced exactly when its character group has no
-  `p`-torsion.
-* `TauCeti.DiagonalizableGroup.smooth_coordinateRing_iff`: the coordinate ring of a
-  diagonalizable group is smooth exactly when its character group has no `p`-torsion.
+* {forward}`TauCeti.DiagonalizableGroup.connectedSpace_primeSpectrum_coordinateRing`: a
+  diagonalizable coordinate ring that is a domain has connected prime spectrum.
+* {forward}`TauCeti.DiagonalizableGroup.connectedSpace_primeSpectrum_baseChange_coordinateRing`:
+  the base-changed coordinate ring has connected prime spectrum when $`K[G]` is a domain.
+* {forward}`TauCeti.DiagonalizableGroup.geometricallyConnected_coordinateRing`: the coordinate ring
+  of a unique-product diagonalizable group is geometrically connected.
+* {forward}`TauCeti.DiagonalizableGroup.geometricallyReduced_coordinateRing`: the coordinate ring of
+  a unique-product diagonalizable group is geometrically reduced.
+* {forward}`TauCeti.DiagonalizableGroup.geometricallyReduced_monoidAlgebra_iff`: the group algebra
+  of a commutative group is geometrically reduced exactly when the group has no $`p`-torsion, for
+  $`p` the exponential characteristic of the base field.
+* {forward}`TauCeti.DiagonalizableGroup.geometricallyReduced_coordinateRing_iff`: the coordinate
+  ring of a diagonalizable group is geometrically reduced exactly when its character group has no
+  $`p`-torsion.
+* {forward}`TauCeti.DiagonalizableGroup.smooth_coordinateRing_iff`: the coordinate ring of a
+  diagonalizable group is smooth exactly when its character group has no $`p`-torsion.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Remark 12.5 and Definitions 12.14 and 12.17.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Remark 12.5 and Definitions 12.14 and 12.17.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -92,8 +95,8 @@ private noncomputable def coordinateRingBaseChangeEquiv
   (Algebra.TensorProduct.comm k _ K).toRingEquiv.trans
     (MonoidAlgebra.scalarTensorBialgEquiv k K (G := G)).toAlgEquiv.toRingEquiv
 
-/-- **The coordinate Hopf algebra of a unique-product diagonalizable group is geometrically
-connected.** -/
+/-- *The coordinate Hopf algebra of a unique-product diagonalizable group is geometrically
+connected.* -/
 theorem geometricallyConnected_coordinateRing
     (k : Type u) [Field k] (G : FGCommGrpCat.{w}) [UniqueProds G] :
     geometricallyConnectedCommHopfAlgProperty k
@@ -103,8 +106,8 @@ theorem geometricallyConnected_coordinateRing
   exact (PrimeSpectrum.homeomorphOfRingEquiv
     (coordinateRingBaseChangeEquiv k G K)).connectedSpace_iff.mpr inferInstance
 
-/-- **The coordinate Hopf algebra of a unique-product diagonalizable group is geometrically
-reduced.** -/
+/-- *The coordinate Hopf algebra of a unique-product diagonalizable group is geometrically
+reduced.* -/
 theorem geometricallyReduced_coordinateRing
     (k : Type u) [Field k] (G : FGCommGrpCat.{w}) [UniqueProds G] :
     geometricallyReducedCommHopfAlgProperty k
@@ -114,9 +117,9 @@ theorem geometricallyReduced_coordinateRing
   let φ := coordinateRingBaseChangeEquiv k G K
   exact isReduced_of_injective φ.toRingHom φ.injective
 
-/-- **The group algebra of a commutative group over a field of exponential characteristic `p`
-is geometrically reduced exactly when the group has no `p`-torsion.** In characteristic zero,
-where `p = 1`, the condition is empty. The group need not be finitely generated. -/
+/-- *The group algebra of a commutative group over a field of exponential characteristic {lean}`p`
+is geometrically reduced exactly when the group has no {lean}`p`-torsion.* In characteristic zero,
+where $`p = 1`, the condition is empty. The group need not be finitely generated. -/
 theorem geometricallyReduced_monoidAlgebra_iff
     (k : Type u) [Field k] (p : ℕ) [ExpChar k p] (G : Type w) [CommGroup G] :
     geometricallyReducedCommHopfAlgProperty k (CommHopfAlgCat.of k (MonoidAlgebra k G)) ↔
@@ -132,9 +135,9 @@ theorem geometricallyReduced_monoidAlgebra_iff
     let φ := coordinateRingBaseChangeEquiv k G K
     exact isReduced_of_injective φ.toRingHom φ.injective
 
-/-- **The coordinate Hopf algebra of a diagonalizable group over a field of exponential
-characteristic `p` is geometrically reduced exactly when its character group has no
-`p`-torsion.** In characteristic zero, where `p = 1`, the condition is empty. -/
+/-- *The coordinate Hopf algebra of a diagonalizable group over a field of exponential
+characteristic {lean}`p` is geometrically reduced exactly when its character group has no
+{lean}`p`-torsion.* In characteristic zero, where $`p = 1`, the condition is empty. -/
 theorem geometricallyReduced_coordinateRing_iff
     (k : Type u) [Field k] (p : ℕ) [ExpChar k p] (G : FGCommGrpCat.{w}) :
     geometricallyReducedCommHopfAlgProperty k (DiagonalizableGroup.coordinateRing k G).obj ↔
@@ -142,9 +145,9 @@ theorem geometricallyReduced_coordinateRing_iff
   -- The coordinate ring of `D(G)` over `k` is, by definition, the group algebra `k[G]`.
   geometricallyReduced_monoidAlgebra_iff k p G
 
-/-- **The coordinate Hopf algebra of a diagonalizable group over a field of exponential
-characteristic `p` is smooth exactly when its character group has no `p`-torsion.** In
-characteristic zero, where `p = 1`, the condition is empty. -/
+/-- *The coordinate Hopf algebra of a diagonalizable group over a field of exponential
+characteristic {lean}`p` is smooth exactly when its character group has no {lean}`p`-torsion.* In
+characteristic zero, where $`p = 1`, the condition is empty. -/
 theorem smooth_coordinateRing_iff
     (k : Type u) [Field k] (p : ℕ) [ExpChar k p] (G : FGCommGrpCat.{w}) :
     smoothCommHopfAlgProperty k (coordinateRing k G).obj ↔ ∀ g : G, g ^ p = 1 → g = 1 :=

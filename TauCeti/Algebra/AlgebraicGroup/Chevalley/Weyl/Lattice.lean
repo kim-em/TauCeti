@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Action
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.Torus
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral lattice Weyl representatives
@@ -20,22 +23,23 @@ matrices are the products of the datum's Weyl points over any commutative ring.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.ChevalleyDatum.simpleWeylLatticeEquiv`: a simple Weyl representative
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.simpleWeylLatticeEquiv`: a simple Weyl representative
   restricted to the integral lattice.
-* `TauCeti.DynkinType.ChevalleyDatum.weylWordLatticeEquiv`: the lattice action of a Weyl word.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.weylWordLatticeEquiv`: the lattice action of a Weyl
+  word.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.map_toMatrix_weylWordLatticeEquiv`: scalar extension of an
-  integral Weyl word gives the corresponding product of Weyl points.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.map_toMatrix_weylWordLatticeEquiv`: scalar extension
+  of an integral Weyl word gives the corresponding product of Weyl points.
 
 The transport argument is used by the big-cell weight-minor test.
 It uses the Kostant lattice restriction rather than a signed permutation weight basis.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19 and Chapter 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19 and Chapter 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section

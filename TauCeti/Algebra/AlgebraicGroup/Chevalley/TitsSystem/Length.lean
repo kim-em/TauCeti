@@ -8,25 +8,35 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.TitsSystem.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Inversions.Basic
 import TauCeti.LinearAlgebra.RootSystem.Coxeter.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tits word length and root inversions for a Chevalley datum
 
-Over any field `K`, the isomorphism `D.titsWeylGroupMulEquiv K : (D.titsSystem K).WeylGroup ≃* W`
-identifies the Tits simple reflections `D.titsSimpleReflection K i` with the simple reflections of
-the root datum's Weyl group. Transporting the Coxeter structure of `D.titsSystem K` along this
-isomorphism shows that Tits word length agrees with the root-inversion count, yielding a direct
-proof of the root-positivity criterion for simple-reflection length increase.
+Over any field $`K`, the isomorphism
+$`\operatorname{titsWeylGroupMulEquiv}(D, K) : \operatorname{WeylGroup}(\operatorname{titsSystem}(D, K)) \simeq_{*} W`
+identifies the Tits simple reflections
+{name}`TauCeti.DynkinType.ChevalleyDatum.titsSimpleReflection` of $`D`, $`K` and $`i` with the
+simple reflections of the root datum's Weyl group. Transporting the Coxeter structure of
+$`\operatorname{titsSystem}(D, K)` along this isomorphism shows that Tits word length agrees with
+the root-inversion count, yielding a direct proof of the root-positivity criterion for
+simple-reflection length increase.
 
 ## Main results
 
-* `ChevalleyDatum.wordLength_eq_ncard_inversions`: the Tits word length of
-  `q : (D.titsSystem K).WeylGroup` equals the inversion count of `D.titsWeylGroupMulEquiv K q`.
-* `ChevalleyDatum.wordLength_titsWeylGroupMulEquiv_symm`: transporting `w : W` to
-  `(D.titsSystem K).WeylGroup` turns its inversion count into its Tits word length.
-* `ChevalleyDatum.wordLength_titsSimpleReflection_mul_gt_iff_mem_posRoots`: left multiplication by
-  the `i`-th simple reflection increases Tits word length precisely when
-  `(D.titsWeylGroupMulEquiv K q)⁻¹(αᵢ)` is a positive root.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.wordLength_eq_ncard_inversions)}`ChevalleyDatum.wordLength_eq_ncard_inversions`:
+  the Tits word length of $`q : \operatorname{WeylGroup}(\operatorname{titsSystem}(D, K))` equals
+  the inversion count of $`\operatorname{titsWeylGroupMulEquiv}(D, K, q)`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.wordLength_titsWeylGroupMulEquiv_symm)}`ChevalleyDatum.wordLength_titsWeylGroupMulEquiv_symm`:
+  transporting $`w : W` to the Weyl group of {name}`TauCeti.DynkinType.ChevalleyDatum.titsSystem` of
+  $`D` and $`K` turns its inversion count into its Tits word length.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.wordLength_titsSimpleReflection_mul_gt_iff_mem_posRoots)}`ChevalleyDatum.wordLength_titsSimpleReflection_mul_gt_iff_mem_posRoots`:
+  left multiplication by the $`i`-th simple reflection increases Tits word length precisely when the
+  image of $`\alpha_i` under the inverse of
+  {name}`TauCeti.DynkinType.ChevalleyDatum.titsWeylGroupMulEquiv` of $`D` and $`K` applied to $`q`
+  is a positive root.
 -/
 
 public section
@@ -38,8 +48,8 @@ universe v
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 variable (K : Type v) [Field K]
 
-/-- The Tits word length of `q : (D.titsSystem K).WeylGroup` equals the inversion count of
-`D.titsWeylGroupMulEquiv K q`. -/
+/-- The Tits word length of {lean}`q : (D.titsSystem K).WeylGroup` equals the inversion count of
+{lean}`D.titsWeylGroupMulEquiv K q`. -/
 theorem wordLength_eq_ncard_inversions (q : (D.titsSystem K).WeylGroup) :
     (D.titsSystem K).simpleGenerators.wordLength q =
       (inversions (t.simplyConnectedRootDatum ht) (t.simplyConnectedBase ht)
@@ -69,7 +79,7 @@ theorem wordLength_eq_ncard_inversions (q : (D.titsSystem K).WeylGroup) :
     RootPairing.length_eq_ncard_inversions_of_simple_eq P b cs hcs
       (D.titsWeylGroupMulEquiv K q)
 
-/-- Transporting a root-datum Weyl element to `(D.titsSystem K).WeylGroup` turns its inversion
+/-- Transporting a root-datum Weyl element to {lean}`(D.titsSystem K).WeylGroup` turns its inversion
 count into its Tits word length. -/
 @[simp]
 theorem wordLength_titsWeylGroupMulEquiv_symm
@@ -79,8 +89,9 @@ theorem wordLength_titsWeylGroupMulEquiv_symm
       (inversions (t.simplyConnectedRootDatum ht) (t.simplyConnectedBase ht) w).ncard := by
   rw [D.wordLength_eq_ncard_inversions K, MulEquiv.apply_symm_apply]
 
-/-- Left multiplication by the `i`-th simple reflection increases the Tits word length of `q`
-precisely when `(titsWeylGroupMulEquiv q)⁻¹(αᵢ)` is a positive root. -/
+/-- Left multiplication by the {lean}`i`-th simple reflection increases the Tits word length of
+{lean}`q` precisely when the image of $`\alpha_i` under {lean}`(D.titsWeylGroupMulEquiv K q)⁻¹` is a
+positive root. -/
 theorem wordLength_titsSimpleReflection_mul_gt_iff_mem_posRoots
     (i : Fin t.rank) (q : (D.titsSystem K).WeylGroup) :
     (D.titsSystem K).simpleGenerators.wordLength q <

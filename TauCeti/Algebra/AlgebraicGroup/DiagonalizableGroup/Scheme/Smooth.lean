@@ -8,27 +8,31 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Smooth
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.SmoothConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of diagonalizable groups
 
-Let `k` be a field of exponential characteristic `p` and `G` a finitely generated commutative
-group. The diagonalizable group `D(G) = Spec k[G]` is smooth exactly when `G` has no `p`-torsion.
-In characteristic zero, where `p = 1`, the condition is empty and every diagonalizable group is
-smooth; in characteristic `p` the group `μ_p = D(ℤ/p)` is the basic non-smooth example.
+Let $`k` be a field of exponential characteristic $`p` and $`G` a finitely generated commutative
+group. The diagonalizable group $`D(G) = \operatorname{Spec} k[G]` is smooth exactly when $`G` has
+no $`p`-torsion. In characteristic zero, where $`p = 1`, the condition is empty and every
+diagonalizable group is smooth; in characteristic $`p` the group $`\mu_p = D(\mathbb{Z}/p)` is the
+basic non-smooth example.
 
 A finite-type affine group over a field is smooth exactly when it is geometrically reduced, so the
-criterion is the one for geometric reducedness of the group algebra `k[G]`, in the form
-`TauCeti.DiagonalizableGroup.smooth_coordinateRing_iff` for the coordinate Hopf algebra.
+criterion is the one for geometric reducedness of the group algebra $`k[G]`, in the form
+{name}`TauCeti.DiagonalizableGroup.smooth_coordinateRing_iff` for the coordinate Hopf algebra.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.smooth_groupScheme_iff`: the structural morphism of the
-  diagonalizable group scheme is smooth exactly when the character group has no `p`-torsion.
+* {forward}`TauCeti.DiagonalizableGroup.smooth_groupScheme_iff`: the structural morphism of the
+  diagonalizable group scheme is smooth exactly when the character group has no $`p`-torsion.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Remark 12.5.
+* J. S. Milne, _Algebraic Groups_ (2017), Remark 12.5.
 -/
 
 public section
@@ -39,9 +43,9 @@ namespace TauCeti.DiagonalizableGroup
 
 universe u
 
-/-- **The diagonalizable group scheme `D(G)` over a field of exponential characteristic `p` is
-smooth exactly when `G` has no `p`-torsion.** In characteristic zero, where `p = 1`, the condition
-is empty. -/
+/-- *The diagonalizable group scheme $`D(G)` over a field of exponential characteristic {lean}`p` is
+smooth exactly when {lean}`G` has no {lean}`p`-torsion.* In characteristic zero, where $`p = 1`, the
+condition is empty. -/
 theorem smooth_groupScheme_iff
     (k : Type u) [Field k] (p : ℕ) [ExpChar k p] (G : FGCommGrpCat.{u}) :
     Smooth (groupScheme k G).X.hom ↔ ∀ g : G, g ^ p = 1 → g = 1 := by

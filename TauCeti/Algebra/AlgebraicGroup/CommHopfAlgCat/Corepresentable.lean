@@ -8,60 +8,67 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Grp.RepresentableBy
 public import TauCeti.CategoryTheory.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf algebra of a corepresentable group functor
 
-An affine group over a commutative ring `R` is often given by its functor of points: a functor
-`F` from commutative `R`-algebras to groups, together with a commutative `R`-algebra `T` and a
-natural bijection between `F(A)` and the algebra homomorphisms `T →ₐ[R] A`. The group laws of the
-`F(A)` then make `T` a Hopf algebra, by the Yoneda lemma. This file performs that transport once:
-from a corepresentation `e` of the underlying set-valued functor of `F` by `T` it builds the
-commutative Hopf algebra `F.commHopfAlgCatOfCorepresentableBy e`, with
+An affine group over a commutative ring $`R` is often given by its functor of points: a functor $`F`
+from commutative $`R`-algebras to groups, together with a commutative $`R`-algebra $`T` and a
+natural bijection between $`F(A)` and the $`R`-algebra homomorphisms $`T \to A`. The group laws of
+the $`F(A)` then make $`T` a Hopf algebra, by the Yoneda lemma. This file performs that transport
+once: from a corepresentation $`e` of the underlying set-valued functor of $`F` by $`T` it builds
+the commutative Hopf algebra {forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableBy` of
+$`F` and $`e` (written F.commHopfAlgCatOfCorepresentableBy e), with
 
-* underlying algebra `T` (`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByAlgEquiv`);
-* group of `A`-points `F(A)`, for the convolution product of algebra homomorphisms, through the
-  given bijection (`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv`),
-  naturally in `A` (`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsIso`).
+* underlying algebra $`T`
+  ({forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByAlgEquiv`);
+* group of $`A`-points $`F(A)`, for the convolution product of algebra homomorphisms, through the
+  given bijection
+  ({forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv`), naturally in
+  $`A` ({forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsIso`).
 
-Morphisms of Hopf algebras into and out of `F.commHopfAlgCatOfCorepresentableBy e` are then
-constructed on points: a natural transformation between `F` and the functor of points of a
-commutative Hopf algebra `K` is induced by a morphism between `K` and
-`F.commHopfAlgCatOfCorepresentableBy e`
-(`CategoryTheory.NatTrans.homToCommHopfAlgCatOfCorepresentableBy`,
-`CategoryTheory.NatTrans.homFromCommHopfAlgCatOfCorepresentableBy`).
+Morphisms of Hopf algebras into and out of
+{forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableBy` of $`F` and $`e` are then
+constructed on points: a natural transformation between $`F` and the functor of points of a
+commutative Hopf algebra $`K` is induced by a morphism between $`K` and
+{forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableBy` of $`F` and $`e`
+({forward}`CategoryTheory.NatTrans.homToCommHopfAlgCatOfCorepresentableBy`,
+{forward}`CategoryTheory.NatTrans.homFromCommHopfAlgCatOfCorepresentableBy`).
 
-The comultiplication, counit and antipode are never written down: the structure is the group
-object `CategoryTheory.Functor.grpObjOfCorepresentableBy` on the object `op T` of the cartesian
-monoidal category `(CommAlgCat R)ᵒᵖ`, an instance of Mathlib's
-`CategoryTheory.GrpObj.ofRepresentableBy`, carried across the equivalence
-`commHopfAlgCatEquivCogrpCommAlgCat` between commutative Hopf algebras and cogroup objects.
+The comultiplication, counit and antipode are never written down: the structure is the group object
+{name}`CategoryTheory.Functor.grpObjOfCorepresentableBy` on the object $`\operatorname{op} T` of the
+cartesian monoidal category $`\operatorname{CommAlgCat}(R)^{\mathrm{op}}`, an instance of Mathlib's
+{name}`CategoryTheory.GrpObj.ofRepresentableBy`, carried across the equivalence
+{name}`commHopfAlgCatEquivCogrpCommAlgCat` between commutative Hopf algebras and cogroup objects.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.commHopfAlgCatOfCorepresentableBy`: the commutative Hopf algebra of a
-  corepresentable group functor.
-* `CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByAlgEquiv`: its underlying algebra is
-  the corepresenting algebra.
-* `CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv`: its groups of points
-  are the values of the functor.
-* `CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsIso`: its functor of points is
-  the functor.
-* `CategoryTheory.NatTrans.homToCommHopfAlgCatOfCorepresentableBy` and
-  `CategoryTheory.NatTrans.homFromCommHopfAlgCatOfCorepresentableBy`: morphisms of Hopf algebras
-  from natural transformations of functors of points, with their formulas on points.
+* {forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableBy`: the commutative Hopf algebra
+  of a corepresentable group functor.
+* {forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByAlgEquiv`: its underlying
+  algebra is the corepresenting algebra.
+* {forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv`: its groups of
+  points are the values of the functor.
+* {forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsIso`: its functor of
+  points is the functor.
+* {forward}`CategoryTheory.NatTrans.homToCommHopfAlgCatOfCorepresentableBy` and
+  {forward}`CategoryTheory.NatTrans.homFromCommHopfAlgCatOfCorepresentableBy`: morphisms of Hopf
+  algebras from natural transformations of functors of points, with their formulas on points.
 
 ## See also
 
-* `Mathlib.Algebra.Category.CommHopfAlgCat`: the equivalence
-  `commHopfAlgCatEquivCogrpCommAlgCat`.
-* `TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda`: the group-object Yoneda equivalence,
-  and `TauCeti.CommHopfAlgCat.essImage_pointsFunctor`, which says that a group functor with
-  corepresentable underlying functor is isomorphic to the functor of points of some commutative
-  Hopf algebra. The construction of this file keeps the corepresenting algebra as the underlying
-  algebra and the given bijections as the points isomorphisms.
-* `TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SemidirectProduct`: the same transport for the
-  semidirect product of an internal action.
+* {module}`Mathlib.Algebra.Category.CommHopfAlgCat`: the equivalence
+  {name}`commHopfAlgCatEquivCogrpCommAlgCat`.
+* {module}`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda`: the group-object Yoneda
+  equivalence, and {name}`TauCeti.CommHopfAlgCat.essImage_pointsFunctor`, which says that a group
+  functor with corepresentable underlying functor is isomorphic to the functor of points of some
+  commutative Hopf algebra. The construction of this file keeps the corepresenting algebra as the
+  underlying algebra and the given bijections as the points isomorphisms.
+* {module -checked}`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SemidirectProduct`: the same
+  transport for the semidirect product of an internal action.
 -/
 
 public section
@@ -76,10 +83,10 @@ universe u
 variable {R : Type u} [CommRing R] (F : CommAlgCat.{u} R ⥤ GrpCat.{u}) {T : CommAlgCat.{u} R}
   (e : (F ⋙ forget GrpCat.{u}).CorepresentableBy T)
 
-/-- The commutative Hopf algebra of a group functor `F` on commutative `R`-algebras whose
-underlying set-valued functor is corepresented by `T`: the algebra `T`, with the Hopf algebra
-structure for which the corepresenting bijections are isomorphisms of groups
-(`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv`). -/
+/-- The commutative Hopf algebra of a group functor {lean}`F` on commutative {lean}`R`-algebras
+whose underlying set-valued functor is corepresented by {lean}`T`: the algebra {lean}`T`, with the
+Hopf algebra structure for which the corepresenting bijections are isomorphisms of groups
+({forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv`). -/
 noncomputable def Functor.commHopfAlgCatOfCorepresentableBy : _root_.CommHopfAlgCat.{u} R :=
   (commHopfAlgCatEquivCogrpCommAlgCat R).inverse.obj
     (op { X := op T, grp := F.grpObjOfCorepresentableBy e })
@@ -90,12 +97,13 @@ noncomputable def Functor.commHopfAlgCatOfCorepresentableByAlgEquiv :
     F.commHopfAlgCatOfCorepresentableBy e ≃ₐ[R] T :=
   AlgEquiv.refl
 
-/-- The group of `A`-points of the Hopf algebra of a corepresentable group functor `F` is
-`F(A)`: an algebra homomorphism to `A` corresponds to its classifying element
-(`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv_apply`). It is the
-composite of the points isomorphism `TauCeti.CommHopfAlgCat.grpObjPointsMulEquiv` of the group
+/-- The group of {lean}`A`-points of the Hopf algebra of a corepresentable group functor {lean}`F`
+is $`F(A)`: an algebra homomorphism to {lean}`A` corresponds to its classifying element
+({forward}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv_apply`). It is the
+composite of the points isomorphism {name}`TauCeti.CommHopfAlgCat.grpObjPointsMulEquiv` of the group
 object of the Hopf algebra with the isomorphism
-`CategoryTheory.Functor.RepresentableBy.homMulEquiv` of the representing presheaf of groups. -/
+{name}`CategoryTheory.Functor.RepresentableBy.homMulEquiv` of the representing presheaf of groups.
+-/
 noncomputable def Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv
     (A : CommAlgCat.{u} R) :
     WithConv (F.commHopfAlgCatOfCorepresentableBy e →ₐ[R] A) ≃* F.obj A :=
@@ -117,7 +125,7 @@ theorem Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv_apply (A : CommA
   exact (Functor.RepresentableBy.homMulEquiv_apply
     (F := unopUnop (CommAlgCat.{u} R) ⋙ F) e.unopUnop _).trans (e.unopUnop_homEquiv_apply _)
 
-/-- The inverse of the points isomorphism sends an element of `F(A)` to the algebra
+/-- The inverse of the points isomorphism sends an element of $`F(A)` to the algebra
 homomorphism it classifies. -/
 @[simp]
 theorem Functor.ofConv_commHopfAlgCatOfCorepresentableByPointsMulEquiv_symm_apply
@@ -142,7 +150,7 @@ theorem Functor.map_commHopfAlgCatOfCorepresentableByPointsMulEquiv {A B : CommA
 
 /-- The functor of points of the Hopf algebra of a corepresentable group functor is that
 functor, through the points isomorphisms
-`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv`. -/
+{name}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv`. -/
 noncomputable def Functor.commHopfAlgCatOfCorepresentableByPointsIso :
     TauCeti.HopfAlgebra.pointsFunctor (R := R) (H := F.commHopfAlgCatOfCorepresentableBy e) ≅ F :=
   NatIso.ofComponents
@@ -172,15 +180,17 @@ theorem Functor.commHopfAlgCatOfCorepresentableByPointsIso_inv_app_apply (A : Co
 
 variable {F e} {K : _root_.CommHopfAlgCat.{u} R}
 
-/-- The morphism of Hopf algebras from `K` induced by a natural transformation `β` of group
-functors from a corepresentable group functor `F` to the functor of points of `K`. On points it
-is `β` (`CategoryTheory.NatTrans.mapDomain_homToCommHopfAlgCatOfCorepresentableBy`). -/
+/-- The morphism of Hopf algebras from {lean}`K` induced by a natural transformation {lean}`β` of
+group functors from a corepresentable group functor {lean}`F` to the functor of points of {lean}`K`.
+On points it is {lean}`β`
+({forward}`CategoryTheory.NatTrans.mapDomain_homToCommHopfAlgCatOfCorepresentableBy`). -/
 noncomputable def NatTrans.homToCommHopfAlgCatOfCorepresentableBy
     (β : F ⟶ TauCeti.HopfAlgebra.pointsFunctor (R := R) (H := K)) :
     K ⟶ F.commHopfAlgCatOfCorepresentableBy e :=
   homOfPointsMap ((F.commHopfAlgCatOfCorepresentableByPointsIso e).hom ≫ β)
 
-/-- On points, `CategoryTheory.NatTrans.homToCommHopfAlgCatOfCorepresentableBy β` is `β`. -/
+/-- On points, {lean}`CategoryTheory.NatTrans.homToCommHopfAlgCatOfCorepresentableBy β` is
+{lean}`β`. -/
 theorem NatTrans.mapDomain_homToCommHopfAlgCatOfCorepresentableBy
     (β : F ⟶ TauCeti.HopfAlgebra.pointsFunctor (R := R) (H := K)) (A : CommAlgCat.{u} R)
     (x : WithConv (F.commHopfAlgCatOfCorepresentableBy e →ₐ[R] A)) :
@@ -189,16 +199,17 @@ theorem NatTrans.mapDomain_homToCommHopfAlgCatOfCorepresentableBy
   congrArg (fun τ ↦ τ.app A x) (mapPointsFunctor_homOfPointsMap
     ((F.commHopfAlgCatOfCorepresentableByPointsIso e).hom ≫ β))
 
-/-- The morphism of Hopf algebras to `K` induced by a natural transformation `α` of group
-functors from the functor of points of `K` to a corepresentable group functor `F`. On points it
-is `α` (`CategoryTheory.NatTrans.mapDomain_homFromCommHopfAlgCatOfCorepresentableBy`). -/
+/-- The morphism of Hopf algebras to {lean}`K` induced by a natural transformation {lean}`α` of
+group functors from the functor of points of {lean}`K` to a corepresentable group functor {lean}`F`.
+On points it is {lean}`α`
+({forward}`CategoryTheory.NatTrans.mapDomain_homFromCommHopfAlgCatOfCorepresentableBy`). -/
 noncomputable def NatTrans.homFromCommHopfAlgCatOfCorepresentableBy
     (α : TauCeti.HopfAlgebra.pointsFunctor (R := R) (H := K) ⟶ F) :
     F.commHopfAlgCatOfCorepresentableBy e ⟶ K :=
   homOfPointsMap (α ≫ (F.commHopfAlgCatOfCorepresentableByPointsIso e).inv)
 
-/-- On points, `CategoryTheory.NatTrans.homFromCommHopfAlgCatOfCorepresentableBy α` is `α`,
-read through the points isomorphism. -/
+/-- On points, {lean}`CategoryTheory.NatTrans.homFromCommHopfAlgCatOfCorepresentableBy α` is
+{lean}`α`, read through the points isomorphism. -/
 theorem NatTrans.mapDomain_homFromCommHopfAlgCatOfCorepresentableBy
     (α : TauCeti.HopfAlgebra.pointsFunctor (R := R) (H := K) ⟶ F) (A : CommAlgCat.{u} R)
     (x : WithConv (K →ₐ[R] A)) :

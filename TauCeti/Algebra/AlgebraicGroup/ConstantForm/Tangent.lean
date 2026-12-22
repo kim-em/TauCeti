@@ -9,21 +9,24 @@ public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 
+set_option doc.verso true
+
 /-!
 # Tangent equations for a constant-form subgroup
 
-For the subgroup of `GLₙ` defined by `g C gᵀ = C`, the tangent equation at the identity
-is `X C + C Xᵀ = 0`. This identifies the image of the closed-subgroup differential
-without assuming that the form is nondegenerate or that the base is a field.
-The coefficients may lie in any commutative algebra over the base ring.
+For the subgroup of $`\operatorname{GL}_n` defined by $`g C g^T = C`, the tangent equation at the
+identity is $`X C + C X^T = 0`. This identifies the image of the closed-subgroup differential
+without assuming that the form is nondegenerate or that the base is a field. The coefficients may
+lie in any commutative algebra over the base ring.
 
 The computation uses the counit-valued Leibniz rule and
-`HopfIdeal.mem_lieSubalgebra_iff_of_toIdeal_eq_span`, following the same quotient
-method as `SpecialLinear.mem_lieSubalgebra_definingHopfIdeal_iff`.
+{name (full := TauCeti.HopfIdeal.mem_lieSubalgebra_iff_of_toIdeal_eq_span)}`HopfIdeal.mem_lieSubalgebra_iff_of_toIdeal_eq_span`,
+following the same quotient method as
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.Basic")}`TauCeti.SpecialLinear.mem_lieSubalgebra_definingHopfIdeal_iff`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a (tangent spaces of closed subgroups).
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a (tangent spaces of closed subgroups).
 -/
 
 public section
@@ -37,7 +40,7 @@ universe u v
 variable {R : Type u} [CommRing R] {B : Type v} [CommRing B] [Algebra R B]
   {n : ℕ}
 
-/-- Differentiating the constant-form relation gives `X C + C Xᵀ` entrywise. -/
+/-- Differentiating the constant-form relation gives $`X C + C X^T` entrywise. -/
 theorem derivation_relationMatrix
     (C : Matrix (Fin n) (Fin n) R)
     (d : Derivation R (GeneralLinear.coordinateHopfAlgebra R n)

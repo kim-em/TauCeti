@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Derived.Functoriality
 
+set_option doc.verso true
+
 /-!
 # The scheme-theoretic derived series
 
@@ -15,14 +17,16 @@ defining ideals in the original coordinate algebra, pulling back from each quoti
 successor step. These ideals increase, since the closed subgroups decrease.
 
 The comparison with the abstract derived series of groups of points is in
-`TauCeti.Algebra.AlgebraicGroup.Derived.Series.PointClosure`, and compatibility with extension of
-scalars is in `TauCeti.Algebra.AlgebraicGroup.Derived.Series.BaseChange`. The resulting
-solvability characterization is in `TauCeti.Algebra.AlgebraicGroup.Solvable.Derived.Series`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Derived.Series.PointClosure`, and compatibility
+with extension of scalars is in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Derived.Series.BaseChange`. The resulting
+solvability characterization is in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Solvable.Derived.Series`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §10.5.
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
+* A. Borel, _Linear Algebraic Groups_, §10.5.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
 -/
 
 public section
@@ -37,14 +41,14 @@ open CategoryTheory TauCeti TauCeti.CommHopfAlgCat WithConv
 
 variable {R : Type*} [CommRing R] (H : _root_.CommHopfAlgCat R)
 
-/-- The defining ideal of the `n`th scheme-theoretic derived subgroup, viewed as a closed
+/-- The defining ideal of the $`n`th scheme-theoretic derived subgroup, viewed as a closed
 subgroup of the original affine group. -/
 def derivedSeriesDefiningIdeal : ℕ → HopfIdeal R H
   | 0 => ⊥
   | n + 1 => (derivedDefiningIdeal (quotient H (derivedSeriesDefiningIdeal n))).comapOfSurjective
       (mkQuotient H (derivedSeriesDefiningIdeal n)).hom (mkQuotient_surjective _ _)
 
-/-- The series starts at the ambient group itself, whose defining ideal is `⊥`. -/
+/-- The series starts at the ambient group itself, whose defining ideal is {lean}`(⊥ : Ideal H)`. -/
 @[simp] theorem derivedSeriesDefiningIdeal_zero : derivedSeriesDefiningIdeal H 0 = ⊥ := (rfl)
 
 /-- The next term is the derived subgroup of the current closed subgroup, included back

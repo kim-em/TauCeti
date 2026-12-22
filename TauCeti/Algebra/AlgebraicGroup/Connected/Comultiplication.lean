@@ -15,37 +15,41 @@ import TauCeti.RingTheory.Idempotents.Connected.Spectrum
 public import TauCeti.Topology.NoetherianSpace.ConnectedComponents
 import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity component as a Hopf ideal
 
-Let `H` be a commutative Hopf algebra of finite type over a field `k`.  The connected component of
+Let $`H` be a commutative Hopf algebra of finite type over a field $`k`. The connected component of
 the counit point is stable under multiplication: equivalently, the comultiplication of the ideal
-`I` cutting out that component lies in `I ⊗ H + H ⊗ I`.  Together with the counit and antipode
-results already available for this ideal, this packages the identity component as a `HopfIdeal`.
-No hypothesis on the field is needed.
+$`I` cutting out that component lies in $`I \otimes H + H \otimes I`. Together with the counit and
+antipode results already available for this ideal, this packages the identity component as a
+{forward_lean (ns := TauCeti.HopfAlgebra)}`HopfIdeal`. No hypothesis on the field is needed.
 
-The counit descends to a `k`-rational point of the component `Spec (H ⧸ I)`.  A connected algebra
-with a rational point is geometrically connected, so the tensor square of `H ⧸ I` has connected
-spectrum.  The image there of the comultiplication of the component idempotent is an idempotent
-taking the value one at the identity point, hence it is one; tensor-product right exactness
-identifies the kernel of `H ⊗ H → (H ⧸ I) ⊗ (H ⧸ I)` with `I ⊗ H + H ⊗ I`.
+The counit descends to a $`k`-rational point of the component $`\operatorname{Spec} (H / I)`. A
+connected algebra with a rational point is geometrically connected, so the tensor square of $`H / I`
+has connected spectrum. The image there of the comultiplication of the component idempotent is an
+idempotent taking the value one at the identity point, hence it is one; tensor-product right
+exactness identifies the kernel of $`H \otimes H \to (H / I) \otimes (H / I)` with
+$`I \otimes H + H \otimes I`.
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.connectedSpace_tensorProduct_quotient_connectedComponentIdeal`: the product
-  of the connected components of the augmentation points of two bialgebras is connected.
-* `TauCeti.HopfAlgebra.comul_mem_connectedComponentIdeal_augmentationPoint`: the component ideal
-  is stable under comultiplication.
-* `TauCeti.HopfAlgebra.identityComponentHopfIdeal`: the Hopf ideal cutting out the identity
+* {forward}`TauCeti.Bialgebra.connectedSpace_tensorProduct_quotient_connectedComponentIdeal`: the
+  product of the connected components of the augmentation points of two bialgebras is connected.
+* {forward}`TauCeti.HopfAlgebra.comul_mem_connectedComponentIdeal_augmentationPoint`: the component
+  ideal is stable under comultiplication.
+* {forward}`TauCeti.HopfAlgebra.identityComponentHopfIdeal`: the Hopf ideal cutting out the identity
   component.
-* `TauCeti.HopfAlgebra.map_identityComponentHopfIdeal_le`: a homomorphism of affine groups maps
-  the identity component into the identity component.
+* {forward}`TauCeti.HopfAlgebra.map_identityComponentHopfIdeal_le`: a homomorphism of affine groups
+  maps the identity component into the identity component.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Propositions 1.34 and 2.37.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 6.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Propositions 1.34 and 2.37.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 6.7.
 -/
 
 public section
@@ -61,12 +65,12 @@ variable (k : Type u) [Field k]
 variable (H : Type v) [CommRing H] [_root_.Bialgebra k H] [LocallyConnectedSpace (PrimeSpectrum H)]
 variable (K : Type w) [CommRing K] [_root_.Bialgebra k K] [LocallyConnectedSpace (PrimeSpectrum K)]
 
-/-- **The product of the connected components of the augmentation points is connected.** For
-commutative bialgebras `H` and `K` over a field `k` with locally connected spectra, the tensor
-product of the quotients cutting out the connected components of the two augmentation points has
-connected spectrum: the component of `K` is connected and the counit is a rational point of it,
-so it is geometrically connected. For Hopf algebras, the product of the identity components of two
-affine groups is connected. -/
+/-- *The product of the connected components of the augmentation points is connected.* For
+commutative bialgebras {lean}`H` and {lean}`K` over a field {lean}`k` with locally connected
+spectra, the tensor product of the quotients cutting out the connected components of the two
+augmentation points has connected spectrum: the component of {lean}`K` is connected and the counit
+is a rational point of it, so it is geometrically connected. For Hopf algebras, the product of the
+identity components of two affine groups is connected. -/
 theorem connectedSpace_tensorProduct_quotient_connectedComponentIdeal :
     ConnectedSpace (PrimeSpectrum
       ((H ⧸ PrimeSpectrum.connectedComponentIdeal (augmentationPoint k H)) ⊗[k]
@@ -244,7 +248,7 @@ theorem identityComponentHopfIdeal_toIdeal
   dsimp only
   rfl
 
-/-- The underlying ideal of the identity-component Hopf ideal is generated by `1 - e`, for `e` the
+/-- The underlying ideal of the identity-component Hopf ideal is generated by $`1 - e`, for $`e` the
 idempotent selecting the connected component of the augmentation point. -/
 theorem identityComponentHopfIdeal_toIdeal_eq_span
     : letI : IsNoetherianRing H := Algebra.FiniteType.isNoetherianRing k H
@@ -293,10 +297,10 @@ theorem identityComponentHopfIdeal_eq_bot_iff_connectedSpace :
       exists_const]
     exact ⟨Eq.symm, Eq.symm⟩
 
-/-- **The identity component is functorial.** A morphism `f : H → K` of commutative Hopf algebras
-of finite type over a field maps the Hopf ideal of the identity component of `H` into that of
-`K`. Contravariantly, a homomorphism of affine groups maps the identity component of its source
-into the identity component of its target. -/
+/-- *The identity component is functorial.* A morphism $`f : H \to K` of commutative Hopf algebras
+of finite type over a field maps the Hopf ideal of the identity component of {lean}`H` into that of
+{lean}`K`. Contravariantly, a homomorphism of affine groups maps the identity component of its
+source into the identity component of its target. -/
 theorem apply_mem_identityComponentHopfIdeal {K : Type*} [CommRing K] [_root_.HopfAlgebra k K]
     [Algebra.FiniteType k K] (f : H →ₐc[k] K) {x : H}
     (hx : x ∈ identityComponentHopfIdeal (k := k) (H := H)) :

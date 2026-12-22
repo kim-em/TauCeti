@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Representable
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite groups with trivial identity component
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over an algebraically
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over an algebraically
 closed field. If its identity component is the trivial subgroup scheme, then the canonical
 component morphism identifies the group with the finite constant group of connected components.
-In particular, `H` is finite-dimensional over the ground field.
+In particular, $`H` is finite-dimensional over the ground field.
 
 The proof uses the existing description of the component morphism. It is surjective on points
 over every commutative test algebra, and its scheme-theoretic kernel is the identity component.
@@ -24,17 +27,18 @@ points then promotes the pointwise isomorphism to an isomorphism of coordinate H
 
 ## Main declarations
 
-* `componentCoordinateIsoOfIdentityComponentHopfIdealEqAugmentation`: a finite-type affine group
-  with trivial identity component is the constant group on its connected components.
-* `moduleFinite_of_identityComponentHopfIdeal_eq_augmentation`: its coordinate algebra is
-  finite-dimensional.
-* `algebraEtale_of_identityComponentHopfIdeal_eq_augmentation`: its coordinate algebra is
-  etale.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.componentCoordinateIsoOfIdentityComponentHopfIdealEqAugmentation)}`componentCoordinateIsoOfIdentityComponentHopfIdealEqAugmentation`:
+  a finite-type affine group with trivial identity component is the constant group on its connected
+  components.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.moduleFinite_of_identityComponentHopfIdeal_eq_augmentation)}`moduleFinite_of_identityComponentHopfIdeal_eq_augmentation`:
+  its coordinate algebra is finite-dimensional.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.algebraEtale_of_identityComponentHopfIdeal_eq_augmentation)}`algebraEtale_of_identityComponentHopfIdeal_eq_augmentation`:
+  its coordinate algebra is etale.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 6.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 6.7.
 -/
 
 public section

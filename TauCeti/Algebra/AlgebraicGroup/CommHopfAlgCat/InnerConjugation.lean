@@ -7,39 +7,46 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.InnerConjugation
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner conjugation in Hopf coordinates
 
-An `R`-valued point `g` of an affine group acts on all algebra-valued points by inner
-conjugation. This file packages `HopfAlgebra.pointConjugationBialgEquiv` as an isomorphism
-in the category of commutative Hopf algebras and identifies its action on the functor of points.
+An $`R`-valued point $`g` of an affine group acts on all algebra-valued points by inner conjugation.
+This file packages
+{name (full := TauCeti.HopfAlgebra.pointConjugationBialgEquiv)}`HopfAlgebra.pointConjugationBialgEquiv`
+as an isomorphism in the category of commutative Hopf algebras and identifies its action on the
+functor of points.
 
 The coordinate morphism is characterized both on arbitrary algebra-valued points and as an
-algebra map. The latter is evaluation of the universal conjugation morphism at `g` in its first
+algebra map. The latter is evaluation of the universal conjugation morphism at $`g` in its first
 factor:
 
-```text
+```
 H --conj#--> H ⊗ H --(g ⊗ id)--> H.
 ```
 
 ## Main declarations
 
-* `CommHopfAlgCat.innerConjugationIso`: the corresponding coordinate Hopf-algebra
+* {forward}`CommHopfAlgCat.innerConjugationIso`: the corresponding coordinate Hopf-algebra
   automorphism.
-* `CommHopfAlgCat.innerConjugationIso_hom_toAlgHom`: its explicit coordinate formula.
-* `CommHopfAlgCat.Hom.innerConjugationIso_hom_comp`: naturality in the coordinate algebra,
-  from `BialgHom.comp_pointConjugationAlgHom_mapDomain`.
-* `CommHopfAlgCat.mapPointsFunctor_innerConjugationIso_hom`: its natural action on
+* {forward}`CommHopfAlgCat.innerConjugationIso_hom_toAlgHom`: its explicit coordinate formula.
+* {forward}`CommHopfAlgCat.Hom.innerConjugationIso_hom_comp`: naturality in the coordinate algebra,
+  from {name}`BialgHom.comp_pointConjugationAlgHom_mapDomain`.
+* {forward}`CommHopfAlgCat.mapPointsFunctor_innerConjugationIso_hom`: its natural action on
   algebra-valued points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§3.5 and 10.20.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §8.
+* J. S. Milne, _Algebraic Groups_ (2017), §§3.5 and 10.20.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §8.
 * The Tau Ceti contributors, prior formalization of inner conjugation,
   [TauCeti#5490](https://github.com/TauCetiProject/TauCeti/pull/5490),
-  commit `8419e7ceed8e87e7a14be030b7a0dda52aea2d41`.
+  commit [8419e7ceed8e87e7a14be030b7a0dda52aea2d41][TauCeti-8419e7c].
+
+[TauCeti-8419e7c]: https://github.com/TauCetiProject/TauCeti/tree/8419e7ceed8e87e7a14be030b7a0dda52aea2d41
 -/
 
 public section
@@ -54,7 +61,7 @@ namespace CommHopfAlgCat
 
 variable (H : _root_.CommHopfAlgCat.{u} R)
 
-/-- The coordinate Hopf-algebra automorphism representing conjugation by an `R`-valued point.
+/-- The coordinate Hopf-algebra automorphism representing conjugation by an {lean}`R`-valued point.
 
 Contravariance means that its underlying coordinate map is the pullback of the pointwise inner
 automorphism. -/
@@ -84,7 +91,7 @@ theorem innerConjugationIso_one :
     Iso.refl_hom, _root_.CommHopfAlgCat.hom_id]
 
 /-- Coordinate pullback reverses the pointwise composition order: the coordinate automorphism for
-conjugation by `g * h` is the composite for `g` followed by the one for `h`. -/
+conjugation by $`g \cdot h` is the composite for {lean}`g` followed by the one for {lean}`h`. -/
 @[simp]
 theorem innerConjugationIso_mul
     (g h : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) :

@@ -6,20 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Category.CommHopfAlgCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoid actions on commutative Hopf algebras from categorical endomorphisms
 
-For `H : CommHopfAlgCat R` and `ρ : Θ →* CategoryTheory.End H`, multiplication in
-`CategoryTheory.End H` agrees with function composition (`(f * g) h = f (g h)` rather than diagram
-order `f ≫ g`), so `θ • h = (ρ θ).asHom.hom h` defines a left `MulSemiringAction Θ H` commuting
-with the base `R`-action. Declarations live in root `CommHopfAlgCat` for dot notation on `H`.
+For $`H`, an object of {name}`CommHopfAlgCat` over $`R` and $`\rho`, a monoid homomorphism from
+$`\Theta` to {name}`CategoryTheory.End` of $`H`, multiplication in {name}`CategoryTheory.End` of
+$`H` agrees with function composition ($`(f \cdot g)(h) = f(g(h))` rather than diagram order
+$`f \gg g`), so $`\theta \cdot h` is the underlying ring map of $`\rho(\theta)` applied to $`h`
+defines a left $`\Theta`-{name}`MulSemiringAction` on $`H` commuting with the base $`R`-action.
+Declarations live in root {name}`CommHopfAlgCat` for dot notation on $`H`.
 
 ## Main declarations
 
-* `CommHopfAlgCat.mulSemiringActionOfEnd`: the left `MulSemiringAction Θ H` from `ρ`.
-* `CommHopfAlgCat.smul_mulSemiringActionOfEnd` and
-  `CommHopfAlgCat.smulCommClass_mulSemiringActionOfEnd`: evaluation and `R`-linearity.
+* {forward}`CommHopfAlgCat.mulSemiringActionOfEnd`: the left $`\Theta`-{name}`MulSemiringAction` on
+  $`H` from $`\rho`.
+* {forward}`CommHopfAlgCat.smul_mulSemiringActionOfEnd` and
+  {forward}`CommHopfAlgCat.smulCommClass_mulSemiringActionOfEnd`: evaluation and $`R`-linearity.
 -/
 
 public section
@@ -30,9 +36,11 @@ universe u v w
 
 variable {R : Type u} [CommRing R] (H : CommHopfAlgCat.{v} R)
 
-/-- A monoid homomorphism `ρ : Θ →* CategoryTheory.End H` induces a left action of `Θ` on `H` by
-ring endomorphisms (`θ • h = (ρ θ).asHom.hom h`), since multiplication in `CategoryTheory.End H`
-agrees with function composition rather than categorical diagram order. -/
+/-- A monoid homomorphism {lean}`ρ : Θ →* CategoryTheory.End H` induces a left action of {lean}`Θ`
+on {lean}`H` by ring endomorphisms ($`\theta \cdot h` is the underlying ring map of $`\rho(\theta)`
+applied to $`h`), since multiplication in {lean}`CategoryTheory.End H` agrees with function
+composition rather than categorical diagram order.
+-/
 @[instance_reducible]
 def mulSemiringActionOfEnd {Θ : Type w} [Monoid Θ] (ρ : Θ →* CategoryTheory.End H) :
     MulSemiringAction Θ H where
@@ -44,13 +52,14 @@ def mulSemiringActionOfEnd {Θ : Type w} [Monoid Θ] (ρ : Θ →* CategoryTheor
   smul_one θ := map_one (ρ θ).asHom.hom
   smul_mul θ := map_mul (ρ θ).asHom.hom
 
-/-- Under `H.mulSemiringActionOfEnd ρ`, `θ • h` is `(ρ θ).asHom.hom h`. -/
+/-- Under {lean}`H.mulSemiringActionOfEnd ρ`, $`\theta \cdot h` is {lean}`(ρ θ).asHom.hom h`. -/
 @[simp]
 theorem smul_mulSemiringActionOfEnd {Θ : Type w} [Monoid Θ] (ρ : Θ →* CategoryTheory.End H)
     (θ : Θ) (h : H) : letI := H.mulSemiringActionOfEnd ρ; θ • h = (ρ θ).asHom.hom h :=
   (rfl)
 
-/-- The `Θ`-action `H.mulSemiringActionOfEnd ρ` commutes with the base `R`-action on `H`. -/
+/-- The {lean}`Θ`-action {lean}`H.mulSemiringActionOfEnd ρ` commutes with the base {lean}`R`-action
+on {lean}`H`. -/
 theorem smulCommClass_mulSemiringActionOfEnd {Θ : Type w} [Monoid Θ]
     (ρ : Θ →* CategoryTheory.End H) :
     letI := H.mulSemiringActionOfEnd ρ; SMulCommClass Θ R H := by

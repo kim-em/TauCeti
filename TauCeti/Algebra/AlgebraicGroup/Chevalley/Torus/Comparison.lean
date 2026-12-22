@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction between the tori of Chevalley data
 
-For Chevalley data `D` and `E` with `Λ(E) ≤ Λ(D)`, restriction of characters gives a map
-`Hom(Λ(D), Aˣ) → Hom(Λ(E), Aˣ)`. Here `torusRestriction` writes this map in the two chosen
-weight-lattice bases. Its character equation and its compatibility with integral cocharacters
-are the torus input for comparing the groups constructed from different admissible lattices.
-In particular, a simple-coroot functional has the same value after restriction.
+For Chevalley data $`D` and $`E` with $`\Lambda(E) \le \Lambda(D)`, restriction of characters gives
+a map $`\operatorname{Hom}(\Lambda(D), A^x) \to \operatorname{Hom}(\Lambda(E), A^x)`. Here
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.torusRestriction)}`torusRestriction` writes this
+map in the two chosen weight-lattice bases. Its character equation and its compatibility with
+integral cocharacters are the torus input for comparing the groups constructed from different
+admissible lattices. In particular, a simple-coroot functional has the same value after restriction.
 
 Restriction composes, commutes with scalar extension, and is an equivalence when the lattices
 are equal. It is surjective when the units of the value ring are divisible, but no surjectivity
 is asserted over an arbitrary field. The tori here have their actual character lattices, not
 necessarily the full weight lattice. No comparison of the ambient point groups is assumed.
 
-The construction uses `TauCeti.torusPointMap` and its contravariant composition law.
+The construction uses {name}`TauCeti.torusPointMap` and its contravariant composition law.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28(c) and Corollary 5 to
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28(c) and Corollary 5 to
   Theorem 4′.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -85,8 +89,8 @@ theorem weightLatticeInclusion_trans (h : E.weightLattice ≤ D.weightLattice)
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
-/-- Restriction from the actual torus of `D` to that of `E`, on parameters in their respective
-weight-lattice bases. -/
+/-- Restriction from the actual torus of {name}`D` to that of {lean}`E`, on parameters in their
+respective weight-lattice bases. -/
 noncomputable def torusRestriction (h : E.weightLattice ≤ D.weightLattice) :
     (Fin t.rank → Aˣ) →* (Fin t.rank → Aˣ) :=
   torusPointMap (D.weightLatticeInclusion E h)

@@ -10,40 +10,43 @@ public import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Basic
 public import TauCeti.RingTheory.Spectrum.Prime.LocallyConstant.Basic
 import TauCeti.RingTheory.Idempotents.Combination
 import TauCeti.Topology.LocallyConstant.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of a finite constant group in an arbitrary algebra
 
-Let `G` be a finite monoid and let `S` be an algebra over a commutative ring `R`. This file proves
-that the `S`-points of the constant monoid `G_R` are the locally constant maps from `Spec S` to `G`.
-The value of a point `f` at a prime ideal `p` is the unique `g` such that `f` sends the indicator
-function of `g` to an element outside `p`.
+Let $`G` be a finite monoid and let $`S` be an algebra over a commutative ring $`R`. This file
+proves that the $`S`-points of the constant monoid $`G_R` are the locally constant maps from
+$`\operatorname{Spec} S` to $`G`. The value of a point $`f` at a prime ideal $`p` is the unique $`g`
+such that $`f` sends the indicator function of $`g` to an element outside $`p`.
 
-If the spectrum of `S` is connected, then each point is the evaluation at one element of `G`. For a
-general algebra `S`, the element can change from one connected component to another. This occurs in
-the group scheme `\hat G ⋊ Γ` of an L-group: the component in the finite group `Γ` of an
-`S`-point is a locally constant map on `Spec S`.
+If the spectrum of $`S` is connected, then each point is the evaluation at one element of $`G`. For
+a general algebra $`S`, the element can change from one connected component to another. This occurs
+in the group scheme $`\hat G \rtimes \Gamma` of an L-group: the component in the finite group
+$`\Gamma` of an $`S`-point is a locally constant map on $`\operatorname{Spec} S`.
 
 ## Main definitions
 
-* `TauCeti.ConstantGroup.pointsEquivLocallyConstant`: the isomorphism of monoids between `G_R(S)`
-  and the locally constant maps from `Spec S` to `G`.
+* {forward}`TauCeti.ConstantGroup.pointsEquivLocallyConstant`: the isomorphism of monoids between
+  $`G_R(S)` and the locally constant maps from $`\operatorname{Spec} S` to $`G`.
 
 ## Main results
 
-* `WithConv.pointsEquivLocallyConstant_apply_eq_iff`: the value at a prime ideal.
-* `AlgHom.pointsEquivLocallyConstant_comp`: the isomorphism is natural in `S`.
-* `TauCeti.ConstantGroup.pointsEquivLocallyConstant_const`: the evaluation at `g` corresponds to
-  the constant map with value `g`.
-* `LocallyConstant.ofConv_pointsEquivLocallyConstant_symm_delta`: the point of a locally
+* {forward}`WithConv.pointsEquivLocallyConstant_apply_eq_iff`: the value at a prime ideal.
+* {forward}`AlgHom.pointsEquivLocallyConstant_comp`: the isomorphism is natural in $`S`.
+* {forward}`TauCeti.ConstantGroup.pointsEquivLocallyConstant_const`: the evaluation at $`g`
+  corresponds to the constant map with value $`g`.
+* {forward}`LocallyConstant.ofConv_pointsEquivLocallyConstant_symm_delta`: the point of a locally
   constant map.
-* `TauCeti.ConstantGroup.ofId_comp_eval_bijective`: the points in an algebra with connected
-  spectrum are the elements of `G`.
+* {forward}`TauCeti.ConstantGroup.ofId_comp_eval_bijective`: the points in an algebra with connected
+  spectrum are the elements of $`G`.
 
 ## References
 
 * [Stacks Project, Tag 03YW](https://stacks.math.columbia.edu/tag/03YW)
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §2.3.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §2.3.
 -/
 
 public section
@@ -116,8 +119,8 @@ private theorem toLocallyConstant_ofId_comp_eval (g : G) :
   rw [toLocallyConstant_eq_iff, AlgHom.comp_apply, eval_apply, functionAlgEquiv_delta]
   simpa using p.isPrime.one_notMem
 
-/-- If the spectrum of `S` is connected, then each algebra homomorphism from the coordinate ring to
-`S` is the evaluation at exactly one element of `G`. -/
+/-- If the spectrum of {lean}`S` is connected, then each algebra homomorphism from the coordinate
+ring to {lean}`S` is the evaluation at exactly one element of {lean}`G`. -/
 theorem ofId_comp_eval_bijective [ConnectedSpace (PrimeSpectrum S)] :
     Function.Bijective fun g : G ↦ (Algebra.ofId R S).comp (eval R G g) := by
   refine (Function.Bijective.of_comp_iff' (f := toLocallyConstant (R := R) (G := G) (S := S))
@@ -145,16 +148,16 @@ private theorem toLocallyConstant_mul (f f' : WithConv (coordinateRing R G →�
   refine (ofId_comp_eval_bijective (R := R) (G := G) (S := p.asIdeal.ResidueField)).1 ?_
   simpa only [AlgHom.mapValue_apply, ofConv_toConv, toPoints_apply] using congrArg ofConv h.symm
 
-/-- **Points of a finite constant monoid.** The points of `G_R` in an `R`-algebra `S` are the
-locally constant maps from the spectrum of `S` to `G`. -/
+/-- *Points of a finite constant monoid.* The points of $`G_R` in an {lean}`R`-algebra {lean}`S` are
+the locally constant maps from the spectrum of {lean}`S` to {lean}`G`. -/
 noncomputable def pointsEquivLocallyConstant :
     WithConv (coordinateRing R G →ₐ[R] S) ≃* LocallyConstant (PrimeSpectrum S) G :=
   MulEquiv.ofBijective (⟨fun f ↦ toLocallyConstant f.ofConv, toLocallyConstant_mul⟩ : _ →ₙ* _)
     (Function.Bijective.comp (g := toLocallyConstant) (f := ofConv)
       ⟨toLocallyConstant_injective, toLocallyConstant_surjective⟩ ofConv_bijective)
 
-/-- The value of a point at a prime ideal `p` is the element `g` whose indicator function has a
-value outside `p`. -/
+/-- The value of a point at a prime ideal {lean}`p` is the element {lean}`g` whose indicator
+function has a value outside {lean}`p`. -/
 theorem _root_.WithConv.pointsEquivLocallyConstant_apply_eq_iff
     (f : WithConv (coordinateRing R G →ₐ[R] S))
     (p : PrimeSpectrum S) (g : G) :
@@ -165,8 +168,8 @@ private theorem toLocallyConstant_ofConv_symm (φ : LocallyConstant (PrimeSpectr
     toLocallyConstant ((pointsEquivLocallyConstant (R := R)).symm φ).ofConv = φ :=
   pointsEquivLocallyConstant.apply_symm_apply φ
 
-/-- The point of a locally constant map `φ` sends the indicator function of `g` to the idempotent of
-the fibre of `φ` over `g`. -/
+/-- The point of a locally constant map {lean}`φ` sends the indicator function of {lean}`g` to the
+idempotent of the fibre of {lean}`φ` over {lean}`g`. -/
 @[simp]
 theorem _root_.LocallyConstant.ofConv_pointsEquivLocallyConstant_symm_delta
     (φ : LocallyConstant (PrimeSpectrum S) G)
@@ -184,7 +187,7 @@ theorem _root_.LocallyConstant.ofConv_pointsEquivLocallyConstant_symm_apply
   rw [apply_eq_sum_fiberIdempotent]
   simp only [toLocallyConstant_ofConv_symm]
 
-/-- The evaluation at `g` corresponds to the constant map with value `g`. -/
+/-- The evaluation at {lean}`g` corresponds to the constant map with value {lean}`g`. -/
 @[simp]
 theorem pointsEquivLocallyConstant_const (g : G) :
     pointsEquivLocallyConstant (toConv ((Algebra.ofId R S).comp (eval R G g))) =

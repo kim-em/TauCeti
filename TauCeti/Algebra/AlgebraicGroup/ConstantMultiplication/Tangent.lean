@@ -8,41 +8,47 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent equations for a constant-multiplication subgroup
 
-For the subgroup of `GLₙ` preserving the bilinear multiplication with constant structure matrices
-`Cₖ`, defined by `g Cₖ = (∑ₐ gₐₖ Cₐ) g`, the tangent equation at the identity is
+For the subgroup of $`\operatorname{GL}_n` preserving the bilinear multiplication with constant
+structure matrices $`C_k`, defined by $`g C_k = \left(\sum_a g_{ak} C_a\right) g`, the tangent
+equation at the identity is
 
-```text
+```
 X Cₖ = ∑ₐ Xₐₖ Cₐ + Cₖ X,
 ```
 
-that is, `X (eₖ * v) = (X eₖ) * v + eₖ * (X v)`: the Lie algebra of the subgroup consists of the
-derivations of the multiplication. This identifies the image of the closed-subgroup differential
-without assuming anything about the multiplication or the base ring. The coefficients may lie in
-any commutative algebra over the base ring.
+that is, $`X(e_k \cdot v) = (X(e_k)) \cdot v + e_k \cdot (X(v))`: the Lie algebra of the subgroup
+consists of the derivations of the multiplication. This identifies the image of the closed-subgroup
+differential without assuming anything about the multiplication or the base ring. The coefficients
+may lie in any commutative algebra over the base ring.
 
 The computation uses the counit-valued Leibniz rule and
-`HopfIdeal.mem_lieSubalgebra_iff_of_toIdeal_eq_span`, following
-`TauCeti.ConstantForm.mem_lieSubalgebra_definingHopfIdeal_iff` for the subgroup fixing a constant
-form.
+{name (full := TauCeti.HopfIdeal.mem_lieSubalgebra_iff_of_toIdeal_eq_span)}`HopfIdeal.mem_lieSubalgebra_iff_of_toIdeal_eq_span`,
+following
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.ConstantForm.Tangent")}`TauCeti.ConstantForm.mem_lieSubalgebra_definingHopfIdeal_iff`
+for the subgroup fixing a constant form.
 
 ## Main results
 
-* `TauCeti.ConstantMultiplication.derivation_relationMatrix`: a tangent vector of `GLₙ` sends
-  each defining relation to the corresponding entry of `X Cₖ − ∑ₐ Xₐₖ Cₐ − Cₖ X`.
-* `TauCeti.ConstantMultiplication.mem_lieSubalgebra_definingHopfIdeal_iff`: an ambient tangent
-  vector lies in the Lie algebra of the subgroup exactly when its matrix is a derivation of the
-  multiplication.
-* `TauCeti.ConstantMultiplication.toMatrix_leibniz_iff`: the structure-matrix equations for
+* {forward}`TauCeti.ConstantMultiplication.derivation_relationMatrix`: a tangent vector of
+  $`\operatorname{GL}_n` sends each defining relation to the corresponding entry of
+  $`X C_k - \sum_a X_{ak} C_a - C_k X`.
+* {forward}`TauCeti.ConstantMultiplication.mem_lieSubalgebra_definingHopfIdeal_iff`: an ambient
+  tangent vector lies in the Lie algebra of the subgroup exactly when its matrix is a derivation of
+  the multiplication.
+* {forward}`TauCeti.ConstantMultiplication.toMatrix_leibniz_iff`: the structure-matrix equations for
   a linear endomorphism are equivalent to its Leibniz rule.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a (tangent spaces of closed subgroups).
-* J. C. Jantzen, *Representations of Algebraic Groups* (2003), I.7.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a (tangent spaces of closed subgroups).
+* J. C. Jantzen, _Representations of Algebraic Groups_ (2003), I.7.
 -/
 
 public section
@@ -57,7 +63,7 @@ variable {R : Type u} [CommRing R] {B : Type v} [CommRing B] [Algebra R B]
   {n : ℕ} (C : Fin n → Matrix (Fin n) (Fin n) R)
 
 /-- Differentiating a defining relation of the constant-multiplication subgroup gives the entry
-of `X Cₖ − ∑ₐ Xₐₖ Cₐ − Cₖ X`, where `X` is the tangent matrix. -/
+of $`X C_k - \sum_a X_{ak} C_a - C_k X`, where $`X` is the tangent matrix. -/
 theorem derivation_relationMatrix
     (d : Derivation R (GeneralLinear.coordinateHopfAlgebra R n)
       (Bialgebra.CounitAlgebra R (GeneralLinear.coordinateHopfAlgebra R n) B))
@@ -82,8 +88,8 @@ theorem derivation_relationMatrix
   abel
 
 /-- An ambient tangent vector belongs to the Lie algebra of the constant-multiplication subgroup
-exactly when its matrix `X` is a derivation of the multiplication:
-`X Cₖ = ∑ₐ Xₐₖ Cₐ + Cₖ X` for every `k`. -/
+exactly when its matrix $`X` is a derivation of the multiplication:
+$`X C_k = \sum_a X_{ak} C_a + C_k X` for every $`k`. -/
 theorem mem_lieSubalgebra_definingHopfIdeal_iff
     (d : Derivation R (GeneralLinear.coordinateHopfAlgebra R n)
       (Bialgebra.CounitAlgebra R (GeneralLinear.coordinateHopfAlgebra R n) B)) :

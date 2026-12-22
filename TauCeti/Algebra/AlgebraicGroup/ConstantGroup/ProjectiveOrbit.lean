@@ -11,48 +11,52 @@ public import TauCeti.Algebra.MonoidAlgebra.Basis
 public import TauCeti.LinearAlgebra.Unimodular
 import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Points
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.ClosedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective orbits of finite constant groups
 
-Let `G` be a finite group, `k` a field and `ρ` a representation of `G` on a finite-dimensional
-`k`-vector space `V`, regarded as a representation of the constant group scheme attached to `G`.
-Every point of the spectrum of the coordinate ring `G → k` is the rational point given by an
-element of `G`, by `TauCeti.ConstantGroup.exists_eq_kernelPoint_eval`. Hence the orbit of a line
-`[m]` in the projective space of lines of `V`, defined as the full image of the projective orbit
-morphism, is the finite set of closed points `[ρ g m]`. In particular it is closed.
+Let $`G` be a finite group, $`k` a field and $`\rho` a representation of $`G` on a
+finite-dimensional $`k`-vector space $`V`, regarded as a representation of the constant group scheme
+attached to $`G`. Every point of the spectrum of the coordinate ring $`G \to k` is the rational
+point given by an element of $`G`, by {name}`TauCeti.ConstantGroup.exists_eq_kernelPoint_eval`.
+Hence the orbit of a line $`[m]` in the projective space of lines of $`V`, defined as the full image
+of the projective orbit morphism, is the finite set of closed points $`[\rho g m]`. In particular it
+is closed.
 
-For a permutation representation, attached to an action of `G` on a finite set `ι`, the orbit of
-the line through the basis vector `e_i` is the set of lines `[e_j]` for `j` in the orbit of `i`,
-and these lines are distinct. So the orbit is connected only when `i` is a fixed point.
+For a permutation representation, attached to an action of $`G` on a finite set $`\iota`, the orbit
+of the line through the basis vector $`e_i` is the set of lines $`[e_j]` for $`j` in the orbit of
+$`i`, and these lines are distinct. So the orbit is connected only when $`i` is a fixed point.
 
-The basic example is the group `C₂ = Perm (Fin 2)` swapping the two coordinates of `k²`: the
-orbit of `[1 : 0]` is the closed, disconnected two-point set `{[1 : 0], [0 : 1]}`, that is,
-`{0, ∞}` in the projective line. Closed orbits of disconnected groups therefore need not be
-connected.
+The basic example is the group $`C_2 =` {lean}`Equiv.Perm (Fin 2)` swapping the two coordinates of
+$`k^2`: the orbit of $`[1 : 0]` is the closed, disconnected two-point set $`\{[1 : 0], [0 : 1]\}`,
+that is, $`\{0, \infty\}` in the projective line. Closed orbits of disconnected groups therefore
+need not be connected.
 
 ## Main declarations
 
-* `TauCeti.ConstantGroup.range_projectiveOrbitMap`: the orbit of a line consists of the images of
-  the rational points.
-* `TauCeti.ConstantGroup.projectiveOrbitMap_kernelPoint_eval_eq_iff_span_eq`: two such images agree
-  exactly when the translated vectors span the same line.
-* `TauCeti.ConstantGroup.isClosed_range_projectiveOrbitMap`: orbits of finite constant groups are
-  closed.
-* `TauCeti.ConstantGroup.isPreconnected_range_projectiveOrbitMap_iff`: the orbit of `[m]` is
-  preconnected exactly when every `ρ g m` spans the line of `m`.
-* `TauCeti.ConstantGroup.range_projectiveOrbitMap_single`: the orbit of a basis line under a
-  permutation representation.
-* `TauCeti.ConstantGroup.isPreconnected_range_projectiveOrbitMap_single_iff`: that orbit is
+* {forward}`TauCeti.ConstantGroup.range_projectiveOrbitMap`: the orbit of a line consists of the
+  images of the rational points.
+* {forward}`TauCeti.ConstantGroup.projectiveOrbitMap_kernelPoint_eval_eq_iff_span_eq`: two such
+  images agree exactly when the translated vectors span the same line.
+* {forward}`TauCeti.ConstantGroup.isClosed_range_projectiveOrbitMap`: orbits of finite constant
+  groups are closed.
+* {forward}`TauCeti.ConstantGroup.isPreconnected_range_projectiveOrbitMap_iff`: the orbit of $`[m]`
+  is preconnected exactly when every $`\rho g m` spans the line of $`m`.
+* {forward}`TauCeti.ConstantGroup.range_projectiveOrbitMap_single`: the orbit of a basis line under
+  a permutation representation.
+* {forward}`TauCeti.ConstantGroup.isPreconnected_range_projectiveOrbitMap_single_iff`: that orbit is
   preconnected exactly when the basis index is fixed.
-* `TauCeti.ConstantGroup.range_projectiveOrbitMap_swap` and
-  `TauCeti.ConstantGroup.not_isPreconnected_range_projectiveOrbitMap_swap`: the coordinate swap
-  of `k²` has the disconnected closed orbit `{[1 : 0], [0 : 1]}`.
+* {forward}`TauCeti.ConstantGroup.range_projectiveOrbitMap_swap` and
+  {forward}`TauCeti.ConstantGroup.not_isPreconnected_range_projectiveOrbitMap_swap`: the coordinate
+  swap of $`k^2` has the disconnected closed orbit $`\{[1 : 0], [0 : 1]\}`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., GTM 126, Springer (1991), §1.8.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., GTM 126, Springer (1991), §1.8.
 -/
 
 public section
@@ -83,8 +87,8 @@ theorem range_projectiveOrbitMap (m : V) (hm : Module.IsUnimodular k m) :
   obtain ⟨g, rfl⟩ := exists_eq_kernelPoint_eval G x
   exact ⟨g, rfl⟩
 
-/-- The images of the rational points `g` and `h` under the orbit morphisms of `[m]` and `[p]`
-agree exactly when `ρ g m` and `ρ h p` span the same line. -/
+/-- The images of the rational points {lean}`g` and {lean}`h` under the orbit morphisms of $`[m]`
+and $`[p]` agree exactly when {lean}`ρ g m` and {lean}`ρ h p` span the same line. -/
 theorem projectiveOrbitMap_kernelPoint_eval_eq_iff_span_eq (m : V) (hm : Module.IsUnimodular k m)
     (p : V) (hp : Module.IsUnimodular k p) (g h : G) :
     letI := representationComodule k ρ
@@ -123,9 +127,9 @@ theorem isClosed_range_projectiveOrbitMap (m : V) (hm : Module.IsUnimodular k m)
   rw [range_projectiveOrbitMap, ← Set.image_univ]
   exact isClosed_image_projectiveOrbitMap_kernelPoint_eval ρ m hm _
 
-/-- The orbit of a line `[m]` under a finite constant group is preconnected exactly when every
-`ρ g m` spans the same line as `m`. Otherwise it splits into the closed point `[m]` and the closed
-set of the other points. -/
+/-- The orbit of a line $`[m]` under a finite constant group is preconnected exactly when every
+$`\rho g m` spans the same line as {lean}`m`. Otherwise it splits into the closed point $`[m]` and
+the closed set of the other points. -/
 theorem isPreconnected_range_projectiveOrbitMap_iff (m : V) (hm : Module.IsUnimodular k m) :
     letI := representationComodule k ρ
     IsPreconnected (Set.range (Comodule.projectiveOrbitMap (H := coordinateRing k G) m hm)) ↔
@@ -169,8 +173,9 @@ section Permutation
 variable (k : Type u) [Field k] {G : Type u} [Group G] [Fintype G]
 variable {ι : Type u} [Finite ι] [MulAction G ι]
 
-/-- Under the permutation representation of `G` on `k[ι]`, the image of the rational point `g`
-under the orbit morphism of the basis line `[e_i]` is the basis line `[e_{g • i}]`. -/
+/-- Under the permutation representation of {lean}`G` on $`k[\iota]`, the image of the rational
+point {lean}`g` under the orbit morphism of the basis line $`[e_i]` is the basis line
+$`[e_{g \cdot i}]`. -/
 theorem projectiveOrbitMap_single_kernelPoint_eval (g : G) (i : ι) :
     letI := representationComodule k (Representation.ofMulAction k G ι)
     Comodule.projectiveOrbitMap (H := coordinateRing k G) (MonoidAlgebra.single i (1 : k))
@@ -183,7 +188,7 @@ theorem projectiveOrbitMap_single_kernelPoint_eval (g : G) (i : ι) :
     _ _ _ _ g 1).mpr ?_
   simp
 
-/-- Distinct basis lines `[e_i]` are distinct points of projective space. -/
+/-- Distinct basis lines $`[e_i]` are distinct points of projective space. -/
 theorem projectiveOrbitMap_single_kernelPoint_one_injective :
     letI := representationComodule k (Representation.ofMulAction k G ι)
     Function.Injective fun i : ι ↦
@@ -196,8 +201,8 @@ theorem projectiveOrbitMap_single_kernelPoint_one_injective :
     (projectiveOrbitMap_kernelPoint_eval_eq_iff_span_eq (Representation.ofMulAction k G ι)
       _ _ _ _ 1 1).mp hij
 
-/-- Under a permutation representation, the orbit of the basis line `[e_i]` is the set of basis
-lines `[e_j]` for `j` in the orbit of `i`. -/
+/-- Under a permutation representation, the orbit of the basis line $`[e_i]` is the set of basis
+lines $`[e_j]` for $`j` in the orbit of {lean}`i`. -/
 theorem range_projectiveOrbitMap_single (i : ι) :
     letI := representationComodule k (Representation.ofMulAction k G ι)
     Set.range (Comodule.projectiveOrbitMap (H := coordinateRing k G)
@@ -214,8 +219,8 @@ theorem range_projectiveOrbitMap_single (i : ι) :
   · rintro ⟨_, ⟨g, rfl⟩, rfl⟩
     exact ⟨g, projectiveOrbitMap_single_kernelPoint_eval k g i⟩
 
-/-- Under a permutation representation, the orbit of the basis line `[e_i]` is preconnected
-exactly when `i` is fixed by `G`. Otherwise it consists of at least two closed points. -/
+/-- Under a permutation representation, the orbit of the basis line $`[e_i]` is preconnected exactly
+when {lean}`i` is fixed by {lean}`G`. Otherwise it consists of at least two closed points. -/
 theorem isPreconnected_range_projectiveOrbitMap_single_iff (i : ι) :
     letI := representationComodule k (Representation.ofMulAction k G ι)
     IsPreconnected (Set.range (Comodule.projectiveOrbitMap (H := coordinateRing k G)
@@ -230,8 +235,8 @@ section Swap
 
 variable (k : Type) [Field k]
 
-/-- The orbit of `[1 : 0]` under the constant group `C₂ = Perm (Fin 2)` swapping the two
-coordinates of `k²` is the two-point set `{[1 : 0], [0 : 1]}`. -/
+/-- The orbit of $`[1 : 0]` under the constant group $`C_2 =` {lean}`Equiv.Perm (Fin 2)` swapping
+the two coordinates of $`k^2` is the two-point set $`\{[1 : 0], [0 : 1]\}`. -/
 theorem range_projectiveOrbitMap_swap :
     letI := representationComodule k (Representation.ofMulAction k (Equiv.Perm (Fin 2)) (Fin 2))
     Set.range (Comodule.projectiveOrbitMap (H := coordinateRing k (Equiv.Perm (Fin 2)))
@@ -249,7 +254,7 @@ theorem range_projectiveOrbitMap_swap :
     fin_cases j <;> simp
   rw [horbit, Set.image_pair]
 
-/-- The orbit of `[1 : 0]` under the coordinate swap of `k²` is closed. -/
+/-- The orbit of $`[1 : 0]` under the coordinate swap of $`k^2` is closed. -/
 theorem isClosed_range_projectiveOrbitMap_swap :
     letI := representationComodule k (Representation.ofMulAction k (Equiv.Perm (Fin 2)) (Fin 2))
     IsClosed (Set.range (Comodule.projectiveOrbitMap
@@ -257,7 +262,7 @@ theorem isClosed_range_projectiveOrbitMap_swap :
       (MonoidAlgebra.single (0 : Fin 2) (1 : k)) (MonoidAlgebra.isUnimodular_single 0))) :=
   isClosed_range_projectiveOrbitMap _ _ _
 
-/-- The closed orbit of `[1 : 0]` under the coordinate swap of `k²` is disconnected. -/
+/-- The closed orbit of $`[1 : 0]` under the coordinate swap of $`k^2` is disconnected. -/
 theorem not_isPreconnected_range_projectiveOrbitMap_swap :
     letI := representationComodule k (Representation.ofMulAction k (Equiv.Perm (Fin 2)) (Fin 2))
     ¬ IsPreconnected (Set.range (Comodule.projectiveOrbitMap

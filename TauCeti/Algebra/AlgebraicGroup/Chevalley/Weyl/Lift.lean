@@ -11,49 +11,66 @@ import TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.Coxeter
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.RankOne
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Weyl
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Coxeter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Coxeter lift to the Weyl-subgroup quotient of a Chevalley datum
 
-For a Chevalley datum `D` of valid Dynkin type `t` over any commutative ring `A`, the pinned
-simple Weyl representatives `nᵢ(1) = D.weylElement (t.simpleIndex ht i) A 1` satisfy
-`nᵢ(1)² = αᵢ∨(-1) ∈ T_D(A)` (`ChevalleyDatum.weylElement_mul_self`), normalize the actual
-torus `T_D(A) = (D.torusPoints A).range`
-(`ChevalleyDatum.weylSubgroup_le_normalizer_range_torusPoints`), and satisfy the Artin--Tits
-braid relations in `D.points A` (`ChevalleyDatum.weylWord_braidWord_eq`). Together with the
-word factorization `ChevalleyDatum.mem_weylSubgroup_iff_exists_list_prod_mul_torusPoints`, this
-gives a Coxeter-presentation description of the Weyl-subgroup quotient over every commutative ring.
+For a Chevalley datum $`D` of valid Dynkin type $`t` over any commutative ring $`A`, the pinned
+simple Weyl representatives $`n_i(1)`, the value of
+{name}`TauCeti.DynkinType.ChevalleyDatum.weylElement` for $`D` at the root
+$`\operatorname{simpleIndex}(t, ht, i)`, the ring $`A` and the unit $`1` satisfy
+$`n_i(1)^2 = \alpha_i\lor(-1) \in T_D(A)`
+({name (full := TauCeti.DynkinType.ChevalleyDatum.weylElement_mul_self)}`ChevalleyDatum.weylElement_mul_self`),
+normalize the actual torus $`T_D(A)`, the range of
+{name}`TauCeti.DynkinType.ChevalleyDatum.torusPoints` for $`D` and $`A`
+({name (full := TauCeti.DynkinType.ChevalleyDatum.weylSubgroup_le_normalizer_range_torusPoints)}`ChevalleyDatum.weylSubgroup_le_normalizer_range_torusPoints`),
+and satisfy the Artin--Tits braid relations in {name}`TauCeti.DynkinType.ChevalleyDatum.points` of
+$`D` at $`A`
+({name (full := TauCeti.DynkinType.ChevalleyDatum.weylWord_braidWord_eq)}`ChevalleyDatum.weylWord_braidWord_eq`).
+Together with the word factorization
+{name (full := TauCeti.DynkinType.ChevalleyDatum.mem_weylSubgroup_iff_exists_list_prod_mul_torusPoints)}`ChevalleyDatum.mem_weylSubgroup_iff_exists_list_prod_mul_torusPoints`,
+this gives a Coxeter-presentation description of the Weyl-subgroup quotient over every commutative
+ring.
 
-Consequently, the assignment `sᵢ ↦ [nᵢ(1)]` extends via Tits' Coxeter presentation
-(`DynkinType.simplyConnectedWeylCoxeterSystem`) to a surjective group homomorphism
-`ChevalleyDatum.weylQuotientLift A : W →* D.weylSubgroup A ⧸ T_D(A)`, sending each reflection
-`s_γ` to the coset `[n_γ(1)]` (and `[n_γ(s)]` for every unit `s : Aˣ`). Over a nontrivial
-ring it is inverse to `ChevalleyDatum.weylSubgroupQuotientMulEquiv`
-(`Chevalley.Weyl.Quotient`).
+Consequently, the assignment $`s_i \mapsto [n_i(1)]` extends via Tits' Coxeter presentation
+({name (full := TauCeti.DynkinType.simplyConnectedWeylCoxeterSystem)}`DynkinType.simplyConnectedWeylCoxeterSystem`)
+to a surjective group homomorphism
+{forward}`TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift` (at $`A`) from $`W` to
+$`\operatorname{weylSubgroup}_D(A) / T_D(A)`, sending each reflection
+$`s_{\gamma}` to the coset $`[n_{\gamma}(1)]` (and $`[n_{\gamma}(s)]` for every unit $`s : A^x`).
+Over a nontrivial ring it is inverse to
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Quotient")}`TauCeti.DynkinType.ChevalleyDatum.weylSubgroupQuotientMulEquiv`
+(see the module TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Quotient).
 
 ## Main definitions
 
-* `TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift`: the surjective homomorphism
-  `W →* D.weylSubgroup A ⧸ ((D.torusPoints A).range).subgroupOf (D.weylSubgroup A)` over any
-  commutative ring `A`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift`: the surjective homomorphism from
+  $`W` to the quotient of {name}`TauCeti.DynkinType.ChevalleyDatum.weylSubgroup` of $`D` at $`A` by
+  the range of {name}`TauCeti.DynkinType.ChevalleyDatum.torusPoints` (taken as a subgroup of it via
+  {name}`Subgroup.subgroupOf`) over any commutative ring $`A`.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.mk_eq_one_iff_mem_range_torusPoints`: characterization of
-  trivial cosets in `D.weylSubgroup A ⧸ T_D(A)`.
-* `TauCeti.DynkinType.ChevalleyDatum.mk_weylElement_eq_mk_weylElement_one`: `[n_γ(s)] = [n_γ(1)]`
-  in `D.weylSubgroup A ⧸ T_D(A)` for every root `γ` and unit `s`.
-* `TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift_ofIdx_simpleIndex`,
-  `TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift_ofIdx`, and
-  `TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift_simplyConnectedWeylWordProd`: values on
-  simple reflections, root reflections, and Bourbaki-numbered Weyl words.
-* `TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift_surjective`: surjectivity of
-  `weylQuotientLift` over any commutative ring `A`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.mk_eq_one_iff_mem_range_torusPoints`: characterization
+  of trivial cosets in $`\operatorname{weylSubgroup}_D(A) / T_D(A)`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.mk_weylElement_eq_mk_weylElement_one`:
+  $`[n_{\gamma}(s)] = [n_{\gamma}(1)]` in $`\operatorname{weylSubgroup}_D(A) / T_D(A)` for every
+  root $`\gamma` and unit $`s`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift_ofIdx_simpleIndex`,
+  {forward}`TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift_ofIdx`, and
+  {forward}`TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift_simplyConnectedWeylWordProd`: values
+  on simple reflections, root reflections, and Bourbaki-numbered Weyl words.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift_surjective`: surjectivity of
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.weylQuotientLift)}`weylQuotientLift` over any
+  commutative ring $`A`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 22.
-* R. W. Carter, *Simple Groups of Lie Type*, §7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 22.
+* R. W. Carter, _Simple Groups of Lie Type_, §7.2.
 -/
 
 public noncomputable section
@@ -64,8 +81,8 @@ universe v
 
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 
-/-- A coset in `D.weylSubgroup A ⧸ T_D(A)` is trivial if and only if its representative lies in
-the actual torus `(D.torusPoints A).range`. -/
+/-- A coset in $`\operatorname{weylSubgroup}_D(A) / T_D(A)` is trivial if and only if its
+representative lies in the actual torus {lean}`(D.torusPoints A).range`. -/
 theorem mk_eq_one_iff_mem_range_torusPoints (A : Type v) [CommRing A] (n : D.weylSubgroup A) :
     (QuotientGroup.mk n :
         D.weylSubgroup A ⧸ (((D.torusPoints A).range).subgroupOf (D.weylSubgroup A))) = 1 ↔
@@ -89,11 +106,11 @@ private theorem isLiftable_weylQuotient (A : Type v) [CommRing A] :
       exact Subtype.ext (D.weylWord_braidWord_eq i j A)
     simpa only [map_list_prod, List.map_map, Function.comp_def] using congrArg q hsub
 
-/-- **The Coxeter lift from the Weyl group to the Weyl-subgroup quotient.** Over every
-commutative ring `A`, sending the `i`-th simple reflection to the coset of the pinned simple
-Weyl representative `n_i(1)` extends uniquely to a group homomorphism from
-`(t.simplyConnectedRootDatum ht).weylGroup` to the quotient of `D.weylSubgroup A` by the
-actual torus `(D.torusPoints A).range`. -/
+/-- *The Coxeter lift from the Weyl group to the Weyl-subgroup quotient.* Over every
+commutative ring {name}`A`, sending the $`i`-th simple reflection to the coset of the pinned simple
+Weyl representative $`n_i(1)` extends uniquely to a group homomorphism from
+{lean}`(t.simplyConnectedRootDatum ht).weylGroup` to the quotient of {lean}`D.weylSubgroup A` by the
+actual torus {lean}`(D.torusPoints A).range`. -/
 def weylQuotientLift (A : Type v) [CommRing A] :
     (t.simplyConnectedRootDatum ht).weylGroup →*
       D.weylSubgroup A ⧸ (((D.torusPoints A).range).subgroupOf (D.weylSubgroup A)) :=
@@ -106,15 +123,15 @@ theorem mk_torusPoints_eq_one (A : Type v) [CommRing A] (s : Fin t.rank → Aˣ)
         D.weylSubgroup A ⧸ (((D.torusPoints A).range).subgroupOf (D.weylSubgroup A))) = 1 :=
   (D.mk_eq_one_iff_mem_range_torusPoints A _).mpr ⟨s, rfl⟩
 
-/-- Modulo the actual torus, every coroot point `h_γ(s)` has trivial coset. -/
+/-- Modulo the actual torus, every coroot point $`h_{\gamma}(s)` has trivial coset. -/
 @[simp]
 theorem mk_corootPoints_eq_one (A : Type v) [CommRing A] (γ : Fin t.numRoots) (s : Aˣ) :
     (QuotientGroup.mk ⟨D.corootPoints γ A s, D.corootPoints_mem_weylSubgroup A γ s⟩ :
         D.weylSubgroup A ⧸ (((D.torusPoints A).range).subgroupOf (D.weylSubgroup A))) = 1 :=
   (D.mk_eq_one_iff_mem_range_torusPoints A _).mpr ⟨_, (D.corootPoints_apply γ A s).symm⟩
 
-/-- Modulo the actual torus, every Steinberg Weyl representative `n_γ(s)` lies in the same coset
-as `n_γ(1)`. -/
+/-- Modulo the actual torus, every Steinberg Weyl representative $`n_{\gamma}(s)` lies in the same
+coset as $`n_{\gamma}(1)`. -/
 theorem mk_weylElement_eq_mk_weylElement_one (A : Type v) [CommRing A] (γ : Fin t.numRoots)
     (s : Aˣ) :
     (QuotientGroup.mk ⟨D.weylElement γ A s, D.weylElement_mem_weylSubgroup γ A s⟩ :
@@ -128,8 +145,8 @@ theorem mk_weylElement_eq_mk_weylElement_one (A : Type v) [CommRing A] (γ : Fin
     Subtype.ext (D.weylElement_eq_corootPoints_mul γ A s)
   rw [hfac, QuotientGroup.mk_mul, D.mk_corootPoints_eq_one, one_mul]
 
-/-- Modulo the actual torus, conjugating the coset of `n_γ(s)` by the coset of a pinned simple
-Weyl representative `n_i(1)` produces the coset of `n_{s_i γ}(1)`. -/
+/-- Modulo the actual torus, conjugating the coset of $`n_{\gamma}(s)` by the coset of a pinned
+simple Weyl representative $`n_i(1)` produces the coset of $`n_{s_i \gamma}(1)`. -/
 theorem mk_weylElement_simpleIndex_conj (A : Type v) [CommRing A]
     (i : Fin t.rank) (γ : Fin t.numRoots) (s : Aˣ) :
     (QuotientGroup.mk (D.simpleWeylLift A i) :
@@ -151,7 +168,8 @@ theorem mk_weylElement_simpleIndex_conj (A : Type v) [CommRing A]
         D.weylElement_conj_weylElement i γ A s)
   rw [hweyl, D.mk_weylElement_eq_mk_weylElement_one]
 
-/-- `weylQuotientLift` sends each simple reflection `s_i` to the coset of `D.simpleWeylLift A i`.
+/-- {name}`weylQuotientLift` sends each simple reflection $`s_i` to the coset of
+{lean}`D.simpleWeylLift A i`.
 -/
 @[simp high]
 theorem weylQuotientLift_ofIdx_simpleIndex (A : Type v) [CommRing A] (i : Fin t.rank) :
@@ -161,8 +179,8 @@ theorem weylQuotientLift_ofIdx_simpleIndex (A : Type v) [CommRing A] (i : Fin t.
   rw [weylQuotientLift, ← t.simplyConnectedWeylCoxeterSystem_simple ht i,
     CoxeterSystem.lift_apply_simple]
 
-/-- `weylQuotientLift` sends each root reflection `s_γ` to the coset of the Steinberg Weyl
-representative `n_γ(1)`. -/
+/-- {name}`weylQuotientLift` sends each root reflection $`s_{\gamma}` to the coset of the Steinberg
+Weyl representative $`n_{\gamma}(1)`. -/
 @[simp]
 theorem weylQuotientLift_ofIdx (A : Type v) [CommRing A] (γ : Fin t.numRoots) :
     D.weylQuotientLift A
@@ -189,8 +207,8 @@ theorem weylQuotientLift_ofIdx (A : Type v) [CommRing A] (γ : Fin t.numRoots) :
     rw [hconj_w, map_mul, map_mul, map_inv, D.weylQuotientLift_ofIdx_simpleIndex A i, ih,
       D.mk_weylElement_simpleIndex_conj]
 
-/-- `weylQuotientLift` sends the Weyl element spelled by a node word `l` to the coset of the
-corresponding product of pinned simple Weyl representatives. -/
+/-- {name}`weylQuotientLift` sends the Weyl element spelled by a node word {lean}`l` to the coset of
+the corresponding product of pinned simple Weyl representatives. -/
 @[simp]
 theorem weylQuotientLift_simplyConnectedWeylWordProd (A : Type v) [CommRing A]
     (l : List (Fin t.rank)) :
@@ -209,7 +227,7 @@ theorem weylQuotientLift_simplyConnectedWeylWordProd (A : Type v) [CommRing A]
     D.weylQuotientLift_ofIdx_simpleIndex A]
   rw [hqprod, D.list_prod_map_simpleWeylLift]
 
-/-- `weylQuotientLift` is surjective over every commutative ring `A`. -/
+/-- {name}`weylQuotientLift` is surjective over every commutative ring {name}`A`. -/
 theorem weylQuotientLift_surjective (A : Type v) [CommRing A] :
     Function.Surjective (D.weylQuotientLift A) := by
   intro x

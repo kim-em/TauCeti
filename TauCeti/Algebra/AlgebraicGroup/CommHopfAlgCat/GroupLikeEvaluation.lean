@@ -10,12 +10,14 @@ public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 public import TauCeti.Algebra.Bialgebra.GroupLike.Lift
 
+set_option doc.verso true
+
 /-!
 # Group-like evaluation in commutative Hopf algebras
 
 When the group-like elements of a commutative Hopf algebra form a basis over the base ring,
 evaluation identifies their group algebra with the original Hopf algebra. This isomorphism
-is natural in morphisms between such algebras. Over a domain, `linearIndep_groupLikeVal`
+is natural in morphisms between such algebras. Over a domain, {name}`linearIndep_groupLikeVal`
 supplies the independence hypothesis for torsion-free algebras.
 -/
 

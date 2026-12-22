@@ -10,11 +10,13 @@ import TauCeti.Algebra.MonoidAlgebra.FaithfullyFlat
 import TauCeti.Algebra.MonoidAlgebra.Finite
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 
+set_option doc.verso true
+
 /-!
 # Central isogenies of diagonalizable groups
 
-The morphism `D(N) → D(M)` induced by a homomorphism `p : M →* N` is a central
-isogeny exactly when `p` is injective with finite cokernel, over a nonzero commutative
+The morphism $`D(N) \to D(M)` induced by a homomorphism $`p` from $`M` to $`N` is a central
+isogeny exactly when $`p` is injective with finite cokernel, over a nonzero commutative
 base ring. The sufficient direction also holds over the zero ring. Neither character
 group needs to be finitely generated, and there is no smoothness or characteristic
 restriction: this criterion includes inseparable isogenies.
@@ -24,7 +26,7 @@ conditions. Cocommutativity of the target coordinate algebra makes its kernel ce
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12, especially Theorem 12.9.
+* J. S. Milne, _Algebraic Groups_ (2017), §12, especially Theorem 12.9.
 -/
 
 public section

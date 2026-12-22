@@ -15,6 +15,8 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 import TauCeti.Algebra.AlgebraicGroup.Smooth.PerfectField
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Connected subgroups of a diagonalizable subgroup's normalizer
 
@@ -24,19 +26,19 @@ over an algebraically closed field, but the ambient group and the diagonalizable
 may be nonreduced. The conclusion is scheme-theoretic and controls every value algebra.
 
 This is the connectedness step in comparing normalizer quotients with Weyl groups.
-The finite character action from `BialgHom.finite_range_normalizerCharacterHom` makes
+The finite character action from {name}`BialgHom.finite_range_normalizerCharacterHom` makes
 conjugation coefficients constant on the connected source. Their values at the identity
 then force the restricted conjugation to be trivial.
 
 The coefficient argument also gives centrality of normal diagonalizable subgroups,
-as recorded in `TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Normal`.
+as recorded in {module -checked}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Normal`.
 The final results identify the normalizer and centralizer tangent Lie algebras when
 the normalizer is reduced; no reducedness of the diagonalizable subgroup is required.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12 and §21.1.
-* T. A. Springer, *Linear Algebraic Groups*, §7.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §12 and §21.1.
+* T. A. Springer, _Linear Algebraic Groups_, §7.1.
 -/
 
 public section

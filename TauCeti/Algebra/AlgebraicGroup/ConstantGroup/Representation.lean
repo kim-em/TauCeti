@@ -8,31 +8,35 @@ module
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations of finite constant groups as comodules
 
-Let `G` be a finite group and `R` a commutative ring. A representation `ρ` of the abstract group
-`G` on an `R`-module `V` is the same thing as a representation of the constant group scheme
-attached to `G`: the coaction is
+Let $`G` be a finite group and $`R` a commutative ring. A representation $`\rho` of the abstract
+group $`G` on an $`R`-module $`V` is the same thing as a representation of the constant group scheme
+attached to $`G`: the coaction is
 
-`v ↦ ∑ g, ρ g v ⊗ δ_g`,
+$`v \mapsto \sum_g \rho(g)(v) \otimes \delta_g`,
 
-where `δ_g = TauCeti.ConstantGroup.delta R G g` is the indicator function of `g` in the
-coordinate ring `G → R`. This file constructs this comodule and shows that the rational point `g`
-of the constant group acts on `V` through `ρ g`. No finiteness or freeness is required of `V`.
+where $`\delta_g` $`=` {name}`TauCeti.ConstantGroup.delta` applied to $`R`, $`G` and $`g` is the
+indicator function of $`g` in the coordinate ring $`G \to R`. This file constructs this comodule and
+shows that the rational point $`g` of the constant group acts on $`V` through $`\rho g`. No
+finiteness or freeness is required of $`V`.
 
 ## Main declarations
 
-* `TauCeti.ConstantGroup.representationComodule`: the comodule over the coordinate ring attached
-  to a representation of `G`.
-* `TauCeti.ConstantGroup.basePointsRepresentation_toPoints`: the rational point `g` acts through
-  `ρ g`.
+* {forward}`TauCeti.ConstantGroup.representationComodule`: the comodule over the coordinate ring
+  attached to a representation of $`G`.
+* {forward}`TauCeti.ConstantGroup.basePointsRepresentation_toPoints`: the rational point $`g` acts
+  through $`\rho g`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 3.3.
-* J. S. Milne, *Algebraic Groups* (2017), Section 4.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 3.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 4.a.
 -/
 
 public section
@@ -48,7 +52,8 @@ section Comodule
 variable (R : Type u) [CommRing R] {G : Type v} [Group G] [Fintype G]
 variable {V : Type w} [AddCommMonoid V] [Module R V]
 
-/-- The coaction `v ↦ ∑ g, ρ g v ⊗ δ_g` of the constant group attached to a representation. -/
+/-- The coaction $`v \mapsto \sum_g \rho(g)(v) \otimes \delta_g` of the constant group attached to a
+representation. -/
 private noncomputable def representationCoact (ρ : Representation R G V) :
     V →ₗ[R] V ⊗[R] coordinateRing R G :=
   ∑ g, (TensorProduct.mk R V (coordinateRing R G)).flip (delta R G g) ∘ₗ ρ g
@@ -57,8 +62,8 @@ private theorem representationCoact_apply (ρ : Representation R G V) (v : V) :
     representationCoact R ρ v = ∑ g, ρ g v ⊗ₜ[R] delta R G g := by
   simp [representationCoact]
 
-/-- **A representation of a finite group is a representation of its constant group scheme.**
-The coaction is `v ↦ ∑ g, ρ g v ⊗ δ_g`. -/
+/-- *A representation of a finite group is a representation of its constant group scheme.*
+The coaction is $`v \mapsto \sum_g \rho(g)(v) \otimes \delta_g`. -/
 @[instance_reducible]
 noncomputable def representationComodule (ρ : Representation R G V) :
     Comodule R (coordinateRing R G) V where
@@ -85,14 +90,15 @@ noncomputable def representationComodule (ρ : Representation R G V) :
     rw [Finset.sum_eq_single 1 (fun g _ hg ↦ by simp [hg]) (by simp)]
     simp
 
-/-- The coaction of `representationComodule` is `v ↦ ∑ g, ρ g v ⊗ δ_g`. -/
+/-- The coaction of {name}`representationComodule` is
+$`v \mapsto \sum_g \rho(g)(v) \otimes \delta_g`. -/
 @[simp]
 theorem representationComodule_coact_apply (ρ : Representation R G V) (v : V) :
     letI := representationComodule R ρ
     Comodule.coact (R := R) (C := coordinateRing R G) v = ∑ g, ρ g v ⊗ₜ[R] delta R G g :=
   representationCoact_apply R ρ v
 
-/-- The rational point of the constant group given by `g` acts through `ρ g`. -/
+/-- The rational point of the constant group given by {lean}`g` acts through {lean}`ρ g`. -/
 @[simp]
 theorem basePointsRepresentation_toPoints (ρ : Representation R G V) (g : G) (v : V) :
     letI := representationComodule R ρ

@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Functor
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Basic
 import TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Coordinate
 import TauCeti.AlgebraicGeometry.AugmentationPoint.ConnectedComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Component groups of quotients with connected kernel
@@ -20,15 +23,15 @@ normal subgroup preserves the component group, including for infinitesimal kerne
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.mapComponentGroup_injective_of_connected_kernel`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.mapComponentGroup_injective_of_connected_kernel`:
   injectivity of the component homomorphism for a faithfully flat map with connected kernel.
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentGroupMulEquivOfConnectedKernel`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentGroupMulEquivOfConnectedKernel`:
   the induced multiplicative equivalence on component groups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, identity components and quotients.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §6.7.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, identity components and quotients.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §6.7.
 
 -/
 
@@ -94,8 +97,8 @@ noncomputable def componentGroupMulEquivOfConnectedKernel (f : Q ⟶ G)
     ⟨mapComponentGroup_injective_of_connected_kernel f hf,
       mapComponentGroup_surjective_of_injective f hf.injective⟩
 
-/-- The equivalence for a connected kernel is the canonical component homomorphism.
-Use with `rw`: keeping equivalence applications intact lets `simp` cancel inverse pairs. -/
+/-- The equivalence for a connected kernel is the canonical component homomorphism. Use with
+{tactic}`rw`: keeping equivalence applications intact lets {tactic}`simp` cancel inverse pairs. -/
 theorem componentGroupMulEquivOfConnectedKernel_apply (f : Q ⟶ G)
     (hf : f.hom.hom.toAlgHom.toRingHom.FaithfullyFlat)
     [ConnectedSpace (PrimeSpectrum

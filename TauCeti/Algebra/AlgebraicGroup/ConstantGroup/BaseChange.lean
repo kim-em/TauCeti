@@ -8,36 +8,39 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Basic
 public import Mathlib.RingTheory.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the coordinate ring of a finite constant group
 
-For a finite group `G`, the coordinate ring of the constant group over `k` is the algebra of
-functions `G → k`, realised as the finite dual of the group algebra `k[G]`
-(`TauCeti.ConstantGroup.coordinateRing`). Its formation commutes with extension of scalars along
-any map of commutative rings `k → K`:
+For a finite group $`G`, the coordinate ring of the constant group over $`k` is the algebra of
+functions $`G \to k`, realised as the finite dual of the group algebra $`k[G]`
+({name}`TauCeti.ConstantGroup.coordinateRing`). Its formation commutes with extension of scalars
+along any map of commutative rings $`k \to K`:
 
-```text
+```
 K ⊗[k] (G → k) ≅ (G → K),   a ⊗ f ↦ (g ↦ a * f g),
 ```
 
-as Hopf algebras over `K`. The underlying algebra isomorphism is Mathlib's
-`Algebra.TensorProduct.piScalarRight`, read through the identifications
-`TauCeti.ConstantGroup.functionAlgEquiv` of the coordinate rings with function algebras; it
-respects the counit and comultiplication for any finite monoid `G`. It is the coordinate form of
-the statement that the constant group scheme over `Spec K` is the base change of the constant
-group scheme over `Spec k`.
+as Hopf algebras over $`K`. The underlying algebra isomorphism is Mathlib's
+{name}`Algebra.TensorProduct.piScalarRight`, read through the identifications
+{name}`TauCeti.ConstantGroup.functionAlgEquiv` of the coordinate rings with function algebras; it
+respects the counit and comultiplication for any finite monoid $`G`. It is the coordinate form of
+the statement that the constant group scheme over $`\operatorname{Spec} K` is the base change of the
+constant group scheme over $`\operatorname{Spec} k`.
 
 ## Main declarations
 
-* `TauCeti.ConstantGroup.baseChangeCoordinateBialgEquiv`: the bialgebra equivalence
-  `K ⊗[k] (G → k) ≃ (G → K)`.
-* `TauCeti.ConstantGroup.functionAlgEquiv_baseChangeCoordinateBialgEquiv_tmul`: it sends `a ⊗ f`
-  to the function `g ↦ a * f g`.
-* `TauCeti.ConstantGroup.baseChangeCoordinateHopfAlgebraIso`: the same equivalence as an
-  isomorphism of commutative Hopf algebras over `K`.
-* `TauCeti.ConstantGroup.baseChangeCoordinateHopfAlgebraIso_hom_naturality`: it is natural in
-  the group.
+* {forward}`TauCeti.ConstantGroup.baseChangeCoordinateBialgEquiv`: the bialgebra equivalence
+  $`K \otimes_{k} (G \to k) \simeq (G \to K)`.
+* {forward}`TauCeti.ConstantGroup.functionAlgEquiv_baseChangeCoordinateBialgEquiv_tmul`: it sends
+  $`a \otimes f` to the function $`g \mapsto a \cdot f(g)`.
+* {forward}`TauCeti.ConstantGroup.baseChangeCoordinateHopfAlgebraIso`: the same equivalence as an
+  isomorphism of commutative Hopf algebras over $`K`.
+* {forward}`TauCeti.ConstantGroup.baseChangeCoordinateHopfAlgebraIso_hom_naturality`: it is natural
+  in the group.
 -/
 public section
 
@@ -52,9 +55,10 @@ section BialgEquiv
 
 variable (k : Type u) (K : Type v) [CommRing k] [CommRing K] [Algebra k K] (G : Type w) [Finite G]
 
-/-- The algebra equivalence `K ⊗[k] (G → k) ≃ (G → K)` underlying
-`baseChangeCoordinateBialgEquiv`: Mathlib's `Algebra.TensorProduct.piScalarRight`, read through
-the identifications `functionAlgEquiv` of the coordinate rings with function algebras. -/
+/-- The algebra equivalence $`K \otimes_{k} (G \to k) \simeq (G \to K)` underlying
+{forward}`baseChangeCoordinateBialgEquiv`: Mathlib's {name}`Algebra.TensorProduct.piScalarRight`,
+read through the identifications {name}`functionAlgEquiv` of the coordinate rings with function
+algebras. -/
 private noncomputable def baseChangeCoordinateAlgEquiv :
     K ⊗[k] coordinateRing k G ≃ₐ[K] coordinateRing K G := by
   classical
@@ -116,8 +120,8 @@ private theorem baseChangeCoordinateAlgEquiv_map_comp_comul :
       simp [ofConv_baseChangeCoordinateAlgEquiv_tmul_single]
       ring
 
-/-- **The coordinate ring of a finite constant monoid commutes with base change**:
-`K ⊗[k] (G → k) ≃ (G → K)` as bialgebras over `K`. -/
+/-- *The coordinate ring of a finite constant monoid commutes with base change*:
+$`K \otimes_{k} (G \to k) \simeq (G \to K)` as bialgebras over {lean}`K`. -/
 noncomputable def baseChangeCoordinateBialgEquiv :
     K ⊗[k] coordinateRing k G ≃ₐc[K] coordinateRing K G :=
   BialgEquiv.ofAlgEquiv (R := K) (A := K ⊗[k] coordinateRing k G) (B := coordinateRing K G)
@@ -125,7 +129,8 @@ noncomputable def baseChangeCoordinateBialgEquiv :
     (baseChangeCoordinateAlgEquiv_counit_comp k K G)
     (baseChangeCoordinateAlgEquiv_map_comp_comul k K G)
 
-/-- `baseChangeCoordinateBialgEquiv` sends `a ⊗ f` to the function `g ↦ a * f g`. -/
+/-- {name}`baseChangeCoordinateBialgEquiv` sends $`a \otimes f` to the function
+$`g \mapsto a \cdot f(g)`. -/
 -- Not `@[simp]`: the left-hand side is not in simp normal form, since `functionAlgEquiv_apply`
 -- rewrites it to an evaluation at `MonoidAlgebra.single g 1`; use it by name.
 theorem functionAlgEquiv_baseChangeCoordinateBialgEquiv_tmul (a : K) (f : coordinateRing k G)
@@ -142,23 +147,24 @@ section HopfAlgebra
 variable (k : Type u) (K : Type v) [CommRing k] [CommRing K] [Algebra k K]
   (G H : Type u) [Group G] [Finite G] [Group H] [Finite H]
 
-/-- The base-change equivalence `K ⊗[k] (G → k) ≅ (G → K)` as an isomorphism of commutative Hopf
-algebras over `K`. It is an abbreviation so that the lemmas about
-`baseChangeCoordinateBialgEquiv` apply to its forward map. -/
+/-- The base-change equivalence $`K \otimes_{k} (G \to k) \cong (G \to K)` as an isomorphism of
+commutative Hopf algebras over {lean}`K`. It is an abbreviation so that the lemmas about
+{name}`baseChangeCoordinateBialgEquiv` apply to its forward map. -/
 noncomputable abbrev baseChangeCoordinateHopfAlgebraIso :
     CommHopfAlgCat.baseChange (K := K) (_root_.CommHopfAlgCat.of k (coordinateRing k G)) ≅
       _root_.CommHopfAlgCat.of K (coordinateRing K G) :=
   _root_.CommHopfAlgCat.isoMk (baseChangeCoordinateBialgEquiv k K G)
 
-/-- The forward map of `baseChangeCoordinateHopfAlgebraIso` is `baseChangeCoordinateBialgEquiv`. -/
+/-- The forward map of {name}`baseChangeCoordinateHopfAlgebraIso` is
+{name}`baseChangeCoordinateBialgEquiv`. -/
 theorem baseChangeCoordinateHopfAlgebraIso_hom_apply (x : K ⊗[k] coordinateRing k G) :
     (baseChangeCoordinateHopfAlgebraIso k K G).hom.hom x = baseChangeCoordinateBialgEquiv k K G x :=
   (rfl)
 
 variable {G H} in
-/-- The isomorphism `K ⊗[k] (G → k) ≅ (G → K)` is natural in `G`: it intertwines the scalar
-extension of the pullback of functions along `f : G →* H` with the pullback of functions over
-`K`. -/
+/-- The isomorphism $`K \otimes_{k} (G \to k) \cong (G \to K)` is natural in {lean}`G`: it
+intertwines the scalar extension of the pullback of functions along {lean}`f : G →* H` with the
+pullback of functions over {lean}`K`. -/
 @[reassoc]
 theorem baseChangeCoordinateHopfAlgebraIso_hom_naturality (f : G →* H) :
     CommHopfAlgCat.baseChangeMap (K := K)

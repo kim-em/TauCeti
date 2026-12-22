@@ -12,6 +12,8 @@ import TauCeti.Algebra.AlgebraicGroup.Connected.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.BaseChange
 import Mathlib.Algebra.Field.ULift
 
+set_option doc.verso true
+
 /-!
 # Geometric properties of the derived subgroup
 
@@ -23,13 +25,14 @@ over an imperfect field.
 
 These results supply the geometric hypotheses needed to apply normal-subgroup theorems to the
 derived subgroup. Formation of the derived subgroup commutes with field extension by
-`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_derivedDefiningIdeal`. Thus the algebraically closed
-results of `Derived.Connected` and `Derived.Smooth` descend to the ground field.
+{name}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_derivedDefiningIdeal`. Thus the algebraically
+closed results of {module}`TauCeti.Algebra.AlgebraicGroup.Derived.Connected` and
+{module}`TauCeti.Algebra.AlgebraicGroup.Derived.Smooth` descend to the ground field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
-* A. Borel, *Linear Algebraic Groups*, §2, derived subgroups.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
+* A. Borel, _Linear Algebraic Groups_, §2, derived subgroups.
 -/
 
 public section

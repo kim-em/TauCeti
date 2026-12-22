@@ -8,43 +8,47 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.GeometricSemisimplePoint
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of diagonalizable groups are semisimple
 
-A representation of a diagonalizable group `D(G) = Spec R[G]` decomposes into weight submodules
-(the internal direct sum of character spaces). Consequently, every point of `D(G)` acts on each
-representation by scalar multiplication on each weight space, making the underlying linear
+A representation of a diagonalizable group $`D(G) = \operatorname{Spec} R[G]` decomposes into weight
+submodules (the internal direct sum of character spaces). Consequently, every point of $`D(G)` acts
+on each representation by scalar multiplication on each weight space, making the underlying linear
 endomorphism diagonalizable and therefore semisimple.
 
-This file proves that **every point of a diagonalizable group is semisimple**: for any commutative
-semiring `R`, any commutative group `G`, and any field `K` equipped with an `R`-algebra structure,
-every point `g : WithConv (R[G] →ₐ[R] K)` acts on every finitely generated comodule by a semisimple
-linear automorphism.
+This file proves that *every point of a diagonalizable group is semisimple*: for any commutative
+semiring $`R`, any commutative group $`G`, and any field $`K` equipped with an $`R`-algebra
+structure, every point `{lean}`(g : WithConv (R[G] →ₐ[R] K))`` acts on every finitely generated comodule by a
+semisimple linear automorphism.
 
-As a consequence, over a perfect field `K`, the multiplicative Jordan decomposition of every point
-`g` of a diagonalizable group is trivial: `g_s = g` and `g_u = 1`.
+As a consequence, over a perfect field $`K`, the multiplicative Jordan decomposition of every point
+$`g` of a diagonalizable group is trivial: $`g_s = g` and $`g_u = 1`.
 
-The result applies immediately to split tori and the roots-of-unity groups `μ_n`. Using the generic
-object property
-`geometricallySemisimplePointsCommHopfAlgProperty`, this file also packages the geometric statement
-for diagonalizable groups, which likewise applies directly to split tori.
+The result applies immediately to split tori and the roots-of-unity groups $`\mu_n`. Using the
+generic object property
+{forward (full := TauCeti.DiagonalizableGroup.geometricallySemisimplePointsCommHopfAlgProperty)}`geometricallySemisimplePointsCommHopfAlgProperty`,
+this file also packages the geometric statement for diagonalizable groups, which likewise applies
+directly to split tori.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.isSemisimplePoint`: every point of a diagonalizable group is a
-  semisimple point.
-* `TauCeti.DiagonalizableGroup.semisimplePart_eq_self` and
-  `TauCeti.DiagonalizableGroup.unipotentPart_eq_one`: the Jordan factors of a point of a
+* {forward}`TauCeti.DiagonalizableGroup.isSemisimplePoint`: every point of a diagonalizable group is
+  a semisimple point.
+* {forward}`TauCeti.DiagonalizableGroup.semisimplePart_eq_self` and
+  {forward}`TauCeti.DiagonalizableGroup.unipotentPart_eq_one`: the Jordan factors of a point of a
   diagonalizable group are the point itself and the identity.
-* `TauCeti.DiagonalizableGroup.geometricallySemisimplePointsCommHopfAlgProperty`: diagonalizable
-  groups have only semisimple geometric points.
+* {forward}`TauCeti.DiagonalizableGroup.geometricallySemisimplePointsCommHopfAlgProperty`:
+  diagonalizable groups have only semisimple geometric points.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
-* J. S. Milne, *Algebraic Groups* (2017), §12.c.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.c.
 -/
 
 public section
@@ -60,7 +64,7 @@ namespace DiagonalizableGroup
 variable {R : Type u} {G : Type v} {K : Type x}
 variable [CommSemiring R] [CommGroup G] [Field K] [Algebra R K]
 
-/-- **Every point of the diagonalizable group `D(G)` is semisimple.** -/
+/-- *Every point of the diagonalizable group $`D(G)` is semisimple.* -/
 theorem isSemisimplePoint (g : WithConv (MonoidAlgebra R G →ₐ[R] K)) :
     HopfAlgebra.IsSemisimplePoint g := by
   rw [HopfAlgebra.isSemisimplePoint_iff_forall_isSemisimple_endOfPoint]
@@ -72,7 +76,7 @@ section JordanDecomposition
 variable {k : Type u} {G : Type u} {K : Type u}
 variable [Field k] [CommGroup G] [Field K] [Algebra k K] [PerfectField K]
 
-/-- **The semisimple part of a point of a diagonalizable group is the point itself.** -/
+/-- *The semisimple part of a point of a diagonalizable group is the point itself.* -/
 @[simp]
 theorem semisimplePart_eq_self (g : WithConv (MonoidAlgebra k G →ₐ[k] K)) :
     HopfAlgebra.Point.semisimplePart k (MonoidAlgebra k G) K g = g :=
@@ -80,7 +84,7 @@ theorem semisimplePart_eq_self (g : WithConv (MonoidAlgebra k G →ₐ[k] K)) :
     have h := isSemisimplePoint (R := k) (G := G) (K := K) g
     exact (HopfAlgebra.isSemisimplePoint_def g).mp h M)
 
-/-- **The unipotent part of a point of a diagonalizable group is trivial.** -/
+/-- *The unipotent part of a point of a diagonalizable group is trivial.* -/
 @[simp]
 theorem unipotentPart_eq_one (g : WithConv (MonoidAlgebra k G →ₐ[k] K)) :
     HopfAlgebra.Point.unipotentPart k (MonoidAlgebra k G) K g = 1 :=
@@ -98,7 +102,7 @@ variable (k : Type u) [Field k]
 
 namespace DiagonalizableGroup
 
-/-- **Every diagonalizable group has only semisimple geometric points.** -/
+/-- *Every diagonalizable group has only semisimple geometric points.* -/
 theorem geometricallySemisimplePointsCommHopfAlgProperty (G : Type v) [CommGroup G] :
     TauCeti.geometricallySemisimplePointsCommHopfAlgProperty k
       (CommHopfAlgCat.of k (MonoidAlgebra k G)) := by

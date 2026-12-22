@@ -15,21 +15,25 @@ import Mathlib.Algebra.BigOperators.Pi
 import TauCeti.RingTheory.Idempotents.Combination
 import TauCeti.RingTheory.Idempotents.LinearIndependent
 import TauCeti.AlgebraicGeometry.AugmentationPoint.ConnectedComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate map to the component group
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over an algebraically closed
-field. The connected components of `Spec H` form a finite group. This file constructs the
-algebra map from the functions on that finite group to `H`: a function `f` is sent to
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over an algebraically closed
+field. The connected components of $`\operatorname{Spec} H` form a finite group. This file
+constructs the algebra map from the functions on that finite group to $`H`: a function $`f` is sent
+to
 
-```text
+```
   ∑ C, f(C) e_C,
 ```
 
-where `e_C` is the canonical idempotent selecting the component `C`. Evaluation at a rational
-point `g` recovers `f` on the component of `g`. In particular, the map is injective and represents
-the surjective rational component homomorphism.
+where $`e_C` is the canonical idempotent selecting the component $`C`. Evaluation at a rational
+point $`g` recovers $`f` on the component of $`g`. In particular, the map is injective and
+represents the surjective rational component homomorphism.
 
 The compatibility of this algebra map with comultiplication and counit, and hence its upgrade to
 the coordinate bialgebra morphism of the component group, is developed in the remainder of this
@@ -37,25 +41,25 @@ file.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentFunctionAlgHom`: the algebra map from component-indexed
-  functions to the coordinate ring.
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentCoordinateMap`: the same map on the canonical
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentFunctionAlgHom`: the algebra map from
+  component-indexed functions to the coordinate ring.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentCoordinateMap`: the same map on the canonical
   constant-group coordinate ring.
-* `TauCeti.FiniteTypeCommHopfAlgCat.mem_range_componentCoordinateMap_of_isIdempotentElem`: every
-  idempotent lies in its image.
-* `TauCeti.FiniteTypeCommHopfAlgCat.eval_componentCoordinateMap`: evaluation of the coordinate map
-  at a rational point is evaluation at its connected component.
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentCoordinateBialgHom`: the coordinate bialgebra
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.mem_range_componentCoordinateMap_of_isIdempotentElem`:
+  every idempotent lies in its image.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.eval_componentCoordinateMap`: evaluation of the
+  coordinate map at a rational point is evaluation at its connected component.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentCoordinateBialgHom`: the coordinate bialgebra
   morphism of the component map.
-* `TauCeti.FiniteTypeCommHopfAlgCat.kernelHopfIdeal_componentCoordinateHom`: its scheme-theoretic
-  kernel is the identity component.
-* `CommHopfAlgCat.Hom.exists_map_eq_identityComponentIdempotent`: descent of the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.kernelHopfIdeal_componentCoordinateHom`: its
+  scheme-theoretic kernel is the identity component.
+* {forward}`CommHopfAlgCat.Hom.exists_map_eq_identityComponentIdempotent`: descent of the
   identity-component idempotent along a faithfully flat homomorphism with connected kernel.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37 and Section 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 6.7 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37 and Section 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 6.7 and 14.
 -/
 
 public section
@@ -80,8 +84,8 @@ noncomputable local instance (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
 
 /-- The algebra map from functions on the connected-component group to the coordinate ring.
 
-A function `f` is sent to the sum `∑ C, f(C) e_C`, where `e_C` is the canonical idempotent
-selecting the connected component `C`. -/
+A function $`f` is sent to the sum $`\sum_C f(C) e_C`, where $`e_C` is the canonical idempotent
+selecting the connected component $`C`. -/
 noncomputable def componentFunctionAlgHom (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     (ConnectedComponents (PrimeSpectrum H) → k) →ₐ[k] H :=
   PrimeSpectrum.completeOrthogonalIdempotents_connectedComponentsIdempotent.linearCombinationAlgHom
@@ -271,8 +275,8 @@ private theorem counitAlgHom_comp_componentCoordinateMap
       rw [Bialgebra.counitAlgHom_apply, ConstantGroup.counit_apply,
         ConstantGroup.eval_apply]
 
-/-- At every `k`-point of the tensor square of `H`, both composites in the coalgebra law evaluate as
-the convolution of the two restricted points, so they agree. -/
+/-- At every {lean}`k`-point of the tensor square of {lean}`H`, both composites in the coalgebra law
+evaluate as the convolution of the two restricted points, so they agree. -/
 private theorem algHom_comp_map_comp_comulAlgHom_componentCoordinateMap
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) (f : TensorProduct k H H →ₐ[k] k) :
     (f.comp (Algebra.TensorProduct.map (componentCoordinateMap H) (componentCoordinateMap H))).comp
@@ -385,8 +389,8 @@ theorem componentCoordinateHom_injective (H : FiniteTypeCommHopfAlgCat.{u, u} k)
 instance (H : FiniteTypeCommHopfAlgCat.{u, u} k) : Mono (componentCoordinateHom H) :=
   ConcreteCategory.mono_of_injective _ (componentCoordinateHom_injective H)
 
-/-- The idempotent of the identity component of `Spec H` is the idempotent of the connected
-component of the augmentation point. -/
+/-- The idempotent of the identity component of $`\operatorname{Spec} H` is the idempotent of the
+connected component of the augmentation point. -/
 private theorem connectedComponentsIdempotent_one (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     PrimeSpectrum.connectedComponentsIdempotent (1 : ConnectedComponents (PrimeSpectrum H)) =
       PrimeSpectrum.connectedComponentIdempotent
@@ -487,7 +491,7 @@ universe u
 
 /-- Over an algebraically closed field, the identity-component idempotent descends along a
 faithfully flat homomorphism with connected scheme-theoretic kernel. Only the source group
-`Spec G` needs to be of finite type; the descended element is again idempotent. -/
+$`\operatorname{Spec} G` needs to be of finite type; the descended element is again idempotent. -/
 theorem exists_map_eq_identityComponentIdempotent
     {k : Type u} [Field k] [IsAlgClosed k]
     {Q G : CommHopfAlgCat.{u} k} [Algebra.FiniteType k G] (f : Q ⟶ G)

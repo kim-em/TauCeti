@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Equivalence
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.LinearlyReductive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear reductivity of diagonalizable group schemes
 
-Every finite-type diagonalizable group scheme over a field is linearly reductive. On the
-canonical object `D(G) = Spec k[G]`, this follows from complete reducibility of comodules over a
-monoid-algebra coalgebra. Isomorphism invariance then extends the result to the full
+Every finite-type diagonalizable group scheme over a field is linearly reductive. On the canonical
+object $`D(G) = \operatorname{Spec} k[G]`, this follows from complete reducibility of comodules over
+a monoid-algebra coalgebra. Isomorphism invariance then extends the result to the full
 diagonalizable-group-scheme property.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.linearlyReductiveAffineGroupSchemeProperty_groupScheme`: the
-  canonical diagonalizable group scheme `D(G)` is linearly reductive.
-* `linearlyReductiveAffineGroupSchemeProperty_of_diagonalizableGroupSchemeProperty`: every
-  affine group scheme satisfying the diagonalizable property is linearly reductive.
+* {forward}`TauCeti.DiagonalizableGroup.linearlyReductiveAffineGroupSchemeProperty_groupScheme`: the
+  canonical diagonalizable group scheme $`D(G)` is linearly reductive.
+* {forward (full := TauCeti.DiagonalizableGroup.linearlyReductiveAffineGroupSchemeProperty_of_diagonalizableGroupSchemeProperty)}`linearlyReductiveAffineGroupSchemeProperty_of_diagonalizableGroupSchemeProperty`:
+  every affine group scheme satisfying the diagonalizable property is linearly reductive.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 3.2.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12.
 -/
 
 public section
@@ -39,7 +42,7 @@ universe u
 
 namespace DiagonalizableGroup
 
-/-- The canonical finite-type diagonalizable group scheme `D(G)` is linearly reductive. -/
+/-- The canonical finite-type diagonalizable group scheme $`D(G)` is linearly reductive. -/
 theorem linearlyReductiveAffineGroupSchemeProperty_groupScheme
     (k : Type u) [Field k] (G : FGCommGrpCat.{u}) :
     linearlyReductiveAffineGroupSchemeProperty k

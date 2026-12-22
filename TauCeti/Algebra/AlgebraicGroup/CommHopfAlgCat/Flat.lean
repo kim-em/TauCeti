@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Hopf.Translation
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Surjective
 import TauCeti.RingTheory.Spectrum.Prime.GenericFreeness
 import TauCeti.RingTheory.RingHom.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of affine group morphisms
@@ -20,7 +23,7 @@ smoothness, reducedness, or finite-type hypothesis on the target is needed.
 
 The criterion is stated using the map to the localization of the source coordinate ring.
 Equivalently, one can also localize the target coordinate ring at the image point, by
-`Module.flat_iff_of_isLocalization`. This is the propagation step in proving flatness of
+{name}`Module.flat_iff_of_isLocalization`. This is the propagation step in proving flatness of
 quotient morphisms: it leaves only flatness at the identity to establish.
 
 Combined with generic freeness, it shows that a dominant homomorphism of finite-type affine
@@ -32,17 +35,17 @@ the morphism need not be finite.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.flat_iff_flat_localization_augmentation`: flatness can be checked at
-  the identity.
-* `TauCeti.CommHopfAlgCat.faithfullyFlat_of_dominant`: a dominant homomorphism onto a reduced
-  finite-type affine group over an algebraically closed field is faithfully flat.
+* {forward}`TauCeti.CommHopfAlgCat.flat_iff_flat_localization_augmentation`: flatness can be checked
+  at the identity.
+* {forward}`TauCeti.CommHopfAlgCat.faithfullyFlat_of_dominant`: a dominant homomorphism onto a
+  reduced finite-type affine group over an algebraically closed field is faithfully flat.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, for flatness of group homomorphisms
+* J. S. Milne, _Algebraic Groups_ (2017), §5, for flatness of group homomorphisms
   and the translation argument, and Propositions 1.65(a) and 1.70.
-* H. Matsumura, *Commutative Ring Theory*, Theorem 24.1, for generic freeness.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §14, for faithful flatness of
+* H. Matsumura, _Commutative Ring Theory_, Theorem 24.1, for generic freeness.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §14, for faithful flatness of
   dominant homomorphisms via generic flatness and translation.
 -/
 

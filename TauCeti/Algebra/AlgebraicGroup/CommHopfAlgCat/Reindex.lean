@@ -8,36 +8,38 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.IteratedTensorProduct
 import TauCeti.Logic.Function.Extend
 
+set_option doc.verso true
+
 /-!
 # Reindexing finite products of affine groups
 
-Let `G k`, for `k : κ`, be a finite family of affine groups with coordinate Hopf algebras `H k`. A
-map of finite sets `f : ι → κ` gives a homomorphism `∏ k, G k ⟶ ∏ i, G (f i)` that sends a tuple
-`(g k)` to the tuple `(g (f i))`. This file constructs this homomorphism on the coordinate Hopf
-algebras. For a constant family, it is the homomorphism `G ^ κ ⟶ G ^ ι`. It is the diagonal
-if `κ` has one element.
+Let $`G_k`, for $`k \in \kappa`, be a finite family of affine groups with coordinate Hopf
+algebras $`H_k`. A map of finite sets $`f \colon \iota \to \kappa` gives a homomorphism
+$`\prod_k G_k \to \prod_i G_{f(i)}` that sends a tuple $`(g_k)` to the tuple $`(g_{f(i)})`. This
+file constructs this homomorphism on the coordinate Hopf algebras. For a constant family, it is the
+homomorphism $`G^\kappa \to G^\iota`. It is the diagonal if $`\kappa` has one element.
 
 Restriction along these homomorphisms relates the representations of the powers of the dual group
 for different sets of legs. Fargues and Scholze use it for the fusion of excursion operators.
 
 ## Main definitions
 
-* `CommHopfAlgCat.iteratedTensorProductReindex`: the morphism of coordinate Hopf algebras.
+* {forward}`CommHopfAlgCat.iteratedTensorProductReindex`: the morphism of coordinate Hopf algebras.
 
 ## Main results
 
-* `CommHopfAlgCat.iteratedTensorProductPointsMulEquiv_reindex`: on points it sends `(g k)` to
-  `(g (f i))`.
-* `CommHopfAlgCat.iteratedTensorProductReindex_id`,
-  `CommHopfAlgCat.iteratedTensorProductReindex_comp`: the functoriality in `f`.
-* `CommHopfAlgCat.surjective_iteratedTensorProductReindex`: if `f` is surjective, the morphism is
-  surjective. So the diagonal of an affine group is a closed subgroup.
-* `CommHopfAlgCat.injective_iteratedTensorProductReindex`: if `f` is injective, the morphism is
-  injective.
+* {forward}`CommHopfAlgCat.iteratedTensorProductPointsMulEquiv_reindex`: on points it sends
+  $`(g_k)` to $`(g_{f(i)})`.
+* {forward}`CommHopfAlgCat.iteratedTensorProductReindex_id`,
+  {forward}`CommHopfAlgCat.iteratedTensorProductReindex_comp`: the functoriality in $`f`.
+* {forward}`CommHopfAlgCat.surjective_iteratedTensorProductReindex`: if $`f` is surjective, the
+  morphism is surjective. So the diagonal of an affine group is a closed subgroup.
+* {forward}`CommHopfAlgCat.injective_iteratedTensorProductReindex`: if $`f` is injective, the
+  morphism is injective.
 
 ## References
 
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   Definition VIII.4.2](https://arxiv.org/abs/2102.13459)
 -/
 
@@ -51,15 +53,15 @@ universe u w v
 
 variable (R : Type u) [CommRing R] {ι κ μ : Type*} [Finite ι] [Finite κ] [Finite μ]
 
-/-- For a map `f : ι → κ` of finite sets, the morphism of coordinate Hopf algebras of the
-homomorphism `∏ k, G k ⟶ ∏ i, G (f i)` that sends `(g k)` to `(g (f i))`. It sends the factor `i` to
-the factor `f i`. -/
+/-- For a map $`f : \iota \to \kappa` of finite sets, the morphism of coordinate Hopf algebras of
+the homomorphism $`\prod_k G(k) \to \prod_i G(f(i))` that sends $`(g(k))` to $`(g(f(i)))`. It sends
+the factor $`i` to the factor $`f(i)`. -/
 noncomputable def iteratedTensorProductReindex (H : κ → CommHopfAlgCat.{max u w} R) (f : ι → κ) :
     iteratedTensorProduct R (fun i ↦ H (f i)) ⟶ iteratedTensorProduct R H :=
   iteratedTensorProductDesc R _ fun i ↦ includeFactor R H (f i)
 
-/-- The restriction of the reindexing morphism to the factor `i` is the inclusion of the factor
-`f i`. -/
+/-- The restriction of the reindexing morphism to the factor {lean}`i` is the inclusion of the
+factor {lean}`f i`. -/
 @[reassoc (attr := simp)]
 theorem includeFactor_iteratedTensorProductReindex (H : κ → CommHopfAlgCat.{max u w} R)
     (f : ι → κ) (i : ι) :
@@ -74,7 +76,7 @@ theorem iteratedTensorProductReindex_id (H : κ → CommHopfAlgCat.{max u w} R) 
   iteratedTensorProduct_hom_ext R H fun i ↦
     (includeFactor_iteratedTensorProductReindex R H id i).trans (Category.comp_id _).symm
 
-/-- Reindexing, followed by the morphism that a family `φ` gives, is the morphism that the
+/-- Reindexing, followed by the morphism that a family {lean}`φ` gives, is the morphism that the
 reindexed family gives. -/
 @[reassoc (attr := simp)]
 theorem iteratedTensorProductReindex_desc (H : κ → CommHopfAlgCat.{max u w} R) (f : ι → κ)
@@ -83,7 +85,8 @@ theorem iteratedTensorProductReindex_desc (H : κ → CommHopfAlgCat.{max u w} R
       iteratedTensorProductDesc R _ fun i ↦ φ (f i) :=
   iteratedTensorProduct_hom_ext R _ fun i ↦ by simp
 
-/-- Reindexing along `f : ι → κ` and then along `g : κ → μ` is reindexing along `g ∘ f`. -/
+/-- Reindexing along $`f : \iota \to \kappa` and then along $`g : \kappa \to \mu` is reindexing
+along $`g \circ f`. -/
 @[reassoc]
 theorem iteratedTensorProductReindex_comp (H : μ → CommHopfAlgCat.{max u w} R) (f : ι → κ)
     (g : κ → μ) :
@@ -91,8 +94,9 @@ theorem iteratedTensorProductReindex_comp (H : μ → CommHopfAlgCat.{max u w} R
       iteratedTensorProductReindex R H (g ∘ f) :=
   iteratedTensorProductReindex_desc R (fun k ↦ H (g k)) f fun k ↦ includeFactor R H (g k)
 
-/-- **Reindexing on points.** The homomorphism `∏ k, G k ⟶ ∏ i, G (f i)` sends a tuple `(g k)` of
-points to the tuple `(g (f i))`. The rule fires before the evaluation of the tuple at `i`. -/
+/-- *Reindexing on points.* The homomorphism $`\prod_k G(k) \to \prod_i G(f(i))` sends a tuple
+$`(g(k))` of points to the tuple $`(g(f(i)))`. The rule fires before the evaluation of the tuple at
+{lean}`i`. -/
 @[simp↓]
 theorem iteratedTensorProductPointsMulEquiv_reindex (A : CommAlgCat.{v} R)
     (H : κ → CommHopfAlgCat.{max u w} R) (f : ι → κ)
@@ -106,8 +110,9 @@ theorem iteratedTensorProductPointsMulEquiv_reindex (A : CommAlgCat.{v} R)
   rw [includeFactor_iteratedTensorProductReindex]
   exact (iteratedTensorProductPointsMulEquiv_apply R A H p (f i)).symm
 
-/-- **Diagonals are closed.** If `f : ι → κ` is surjective, then the morphism of coordinate Hopf
-algebras is surjective. So `∏ k, G k ⟶ ∏ i, G (f i)` is a closed immersion. -/
+/-- *Diagonals are closed.* If $`f : \iota \to \kappa` is surjective, then the morphism of
+coordinate Hopf algebras is surjective. So $`\prod_k G(k) \to \prod_i G(f(i))` is a closed
+immersion. -/
 theorem surjective_iteratedTensorProductReindex (H : κ → CommHopfAlgCat.{max u w} R) {f : ι → κ}
     (hf : Function.Surjective f) :
     Function.Surjective (iteratedTensorProductReindex R H f).hom := by
@@ -119,7 +124,8 @@ theorem surjective_iteratedTensorProductReindex (H : κ → CommHopfAlgCat.{max 
   refine Hom.surjective_of_comp_eq_id (p := iteratedTensorProductDesc R H g) ?_
   exact iteratedTensorProduct_hom_ext R H fun k ↦ by simp [hg]
 
-/-- If `f : ι → κ` is injective, then the morphism of coordinate Hopf algebras is injective. -/
+/-- If $`f : \iota \to \kappa` is injective, then the morphism of coordinate Hopf algebras is
+injective. -/
 theorem injective_iteratedTensorProductReindex (H : κ → CommHopfAlgCat.{max u w} R) {f : ι → κ}
     (hf : Function.Injective f) :
     Function.Injective (iteratedTensorProductReindex R H f).hom := by

@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Exactness
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 
+set_option doc.verso true
+
 /-!
 # Perfect affine groups and commutative images
 
@@ -30,8 +32,8 @@ abstract groups of geometric points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
 -/
 
 public section

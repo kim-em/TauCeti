@@ -10,41 +10,46 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.FiniteType
 public import TauCeti.Algebra.HopfAlgebra.GroupLike.FiniteGeneration
 
 import TauCeti.Algebra.Bialgebra.GroupLike.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The essential image of diagonalizable coordinate Hopf algebras
 
-Over a field `k`, a finite-type commutative Hopf algebra is the coordinate algebra of a
+Over a field $`k`, a finite-type commutative Hopf algebra is the coordinate algebra of a
 diagonalizable group exactly when its group-like elements span the whole carrier. This file
 identifies that intrinsic object property with the essential image of
-`DiagonalizableGroup.coordinateRingFunctor` and packages the resulting equivalence of categories.
+{name (full := TauCeti.DiagonalizableGroup.coordinateRingFunctor)}`DiagonalizableGroup.coordinateRingFunctor`
+and packages the resulting equivalence of categories.
 
-The proof reconstructs a group-like-spanned Hopf algebra `H` from its group of group-like elements.
-The canonical evaluation map `k[GroupLike k H] → H` is a bialgebra equivalence: spanning gives
-surjectivity, while linear independence of group-like elements over a field gives injectivity.
-Finite type then implies that `GroupLike k H` is finitely generated. Conversely, the standard
-basis elements of every group algebra are group-like and span, and this property is invariant
-under coalgebra equivalence.
+The proof reconstructs a group-like-spanned Hopf algebra $`H` from its group of group-like elements.
+The canonical evaluation map $`k[\operatorname{GroupLike}(k, H)] \to H` is a bialgebra equivalence:
+spanning gives surjectivity, while linear independence of group-like elements over a field gives
+injectivity. Finite type then implies that the group {name}`GroupLike` of $`H` over $`k` is finitely
+generated. Conversely, the standard basis elements of every group algebra are group-like and span,
+and this property is invariant under coalgebra equivalence.
 
-All categories and carriers in the equivalence lie in the universe of `k`. Applying `Spec`, and
-the resulting scheme-side anti-equivalence, are outside the scope of this file.
+All categories and carriers in the equivalence lie in the universe of $`k`. Applying
+$`\operatorname{Spec}`, and the resulting scheme-side anti-equivalence, are outside the scope of
+this file.
 
 ## Main declarations
 
-* `TauCeti.DiagonalizableGroup.groupLikeSpannedProperty`: the intrinsic object property on
+* {forward}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty`: the intrinsic object property on
   finite-type commutative Hopf algebras.
-* `TauCeti.DiagonalizableGroup.essImage_coordinateRingFunctor`: the essential image of the
+* {forward}`TauCeti.DiagonalizableGroup.essImage_coordinateRingFunctor`: the essential image of the
   coordinate-ring functor is the group-like-spanned property.
-* `TauCeti.DiagonalizableGroup.GroupLikeSpannedCommHopfAlgCat`: the corresponding full
+* {forward}`TauCeti.DiagonalizableGroup.GroupLikeSpannedCommHopfAlgCat`: the corresponding full
   subcategory.
-* `TauCeti.DiagonalizableGroup.coordinateRingEquivalence`: the equivalence from finitely generated
-  commutative groups to group-like-spanned finite-type commutative Hopf algebras.
-* `TauCeti.DiagonalizableGroup.coordinateRingEquivalence.functorCompιIso`: the forward functor of
-  the equivalence recovers the coordinate-ring functor after inclusion.
+* {forward}`TauCeti.DiagonalizableGroup.coordinateRingEquivalence`: the equivalence from finitely
+  generated commutative groups to group-like-spanned finite-type commutative Hopf algebras.
+* {forward}`TauCeti.DiagonalizableGroup.coordinateRingEquivalence.functorCompιIso`: the forward
+  functor of the equivalence recovers the coordinate-ring functor after inclusion.
 
 ## References
 
-See Milne, *Algebraic Groups*, Proposition 4.23 and Definition 12.7 with Theorems 12.8--12.9.
+See Milne, _Algebraic Groups_, Proposition 4.23 and Definition 12.7 with Theorems 12.8--12.9.
 -/
 
 public section
@@ -121,7 +126,7 @@ noncomputable def coordinateRingEquivalence :
   (coordinateRingFunctor k).toEssImage.asEquivalence.trans
     (ObjectProperty.fullSubcategoryCongr (essImage_coordinateRingFunctor k))
 
-/-- The forward functor of `coordinateRingEquivalence` is definitionally the composite of the
+/-- The forward functor of {name}`coordinateRingEquivalence` is definitionally the composite of the
 lift to the essential image and the property-change functor. This private isomorphism isolates
 that representation boundary from the public compatibility proof. -/
 private noncomputable def coordinateRingEquivalenceFunctorIso :
@@ -130,7 +135,7 @@ private noncomputable def coordinateRingEquivalenceFunctorIso :
         ObjectProperty.ιOfLE (essImage_coordinateRingFunctor k).le :=
   Iso.refl _
 
-/-- The forward functor of `coordinateRingEquivalence`, followed by the inclusion into all
+/-- The forward functor of {name}`coordinateRingEquivalence`, followed by the inclusion into all
 finite-type commutative Hopf algebras, is the coordinate-ring functor. -/
 noncomputable def coordinateRingEquivalence.functorCompιIso :
     (coordinateRingEquivalence k).functor ⋙ (groupLikeSpannedProperty k).ι ≅

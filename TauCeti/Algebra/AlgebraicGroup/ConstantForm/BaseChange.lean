@@ -9,46 +9,54 @@ public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of constant-form subgroup schemes
 
-For a morphism of commutative rings `R → K` and constant forms `C` over `R` and `C'` over `K`
-with `C.map (algebraMap R K) = C'`, the general-linear base-change isomorphism
-`K ⊗[R] O(GLₙ, R) ≅ O(GLₙ, K)` carries each scalar-extended entry of `X C Xᵀ - C` to the
-corresponding entry of `X C' Xᵀ - C'`. Hence it carries the scalar-extended relation set onto
-the relation set over `K`, and the base-changed defining Hopf ideal of `C` onto the defining
-Hopf ideal of `C'`.
+For a morphism of commutative rings $`R \to K` and constant forms $`C` over $`R` and $`C'` over $`K`
+with $`C` mapped entrywise along {name}`algebraMap` from $`R` to $`K` equals $`C'` (that is,
+{name}`Matrix.map`), the general-linear base-change isomorphism
+$`K \otimes_{R} O(\operatorname{GL}_n, R) \cong O(\operatorname{GL}_n, K)` carries each
+scalar-extended entry of $`X C X^T - C` to the corresponding entry of $`X C' X^T - C'`. Hence it
+carries the scalar-extended relation set onto the relation set over $`K`, and the base-changed
+defining Hopf ideal of $`C` onto the defining Hopf ideal of $`C'`.
 
-From this transport of the defining Hopf ideal, the file builds the base-change isomorphism
-from the scalar extension of the coordinate Hopf algebra of the subgroup scheme preserving `C` to
-that of the subgroup scheme preserving `C'`, compatibly with the quotient maps from `O(GLₙ)`.
-Its scheme-side form, the instance of `TauCeti.GeneralLinear.hopfIdealBaseChangeIso` at the
-defining Hopf ideals, identifies the base change of the subgroup scheme preserving `C` with the
-subgroup scheme preserving `C'`, compatibly with the inclusions into `GLₙ`.
+From this transport of the defining Hopf ideal, the file builds the base-change isomorphism from the
+scalar extension of the coordinate Hopf algebra of the subgroup scheme preserving $`C` to that of
+the subgroup scheme preserving $`C'`, compatibly with the quotient maps from
+$`O(\operatorname{GL}_n)`. Its scheme-side form, the instance of
+{name}`TauCeti.GeneralLinear.hopfIdealBaseChangeIso` at the defining Hopf ideals, identifies the
+base change of the subgroup scheme preserving $`C` with the subgroup scheme preserving $`C'`,
+compatibly with the inclusions into $`\operatorname{GL}_n`.
 
 ## Main declarations
 
-* `TauCeti.ConstantForm.coordinateHopfAlgebraBaseChangeIso_hom_relationMatrix`: transport of a
-  single relation.
-* `TauCeti.ConstantForm.image_relationSet_baseChange`: transport of the relation set.
-* `TauCeti.ConstantForm.map_baseChangeHopfIdeal_definingHopfIdeal`: transport of the defining
-  Hopf ideal.
-* `TauCeti.ConstantForm.coordinateHopfAlgebraBaseChangeIso`: base change of the coordinate Hopf
-  algebra of the subgroup scheme preserving `C`, compatibly with the quotient maps from `O(GLₙ)`.
-* `TauCeti.ConstantForm.groupSchemeBaseChangeIso`: base change of the subgroup scheme preserving
-  `C`.
-* `TauCeti.ConstantForm.map_inclusion_comp_groupSchemeBaseChangeIso_hom`: compatibility with the
-  inclusions into `GLₙ` and `TauCeti.GeneralLinear.groupSchemeBaseChangeIso`.
+* {forward}`TauCeti.ConstantForm.coordinateHopfAlgebraBaseChangeIso_hom_relationMatrix`: transport
+  of a single relation.
+* {forward}`TauCeti.ConstantForm.image_relationSet_baseChange`: transport of the relation set.
+* {forward}`TauCeti.ConstantForm.map_baseChangeHopfIdeal_definingHopfIdeal`: transport of the
+  defining Hopf ideal.
+* {forward}`TauCeti.ConstantForm.coordinateHopfAlgebraBaseChangeIso`: base change of the coordinate
+  Hopf algebra of the subgroup scheme preserving $`C`, compatibly with the quotient maps from
+  $`O(\operatorname{GL}_n)`.
+* {forward}`TauCeti.ConstantForm.groupSchemeBaseChangeIso`: base change of the subgroup scheme
+  preserving $`C`.
+* {forward}`TauCeti.ConstantForm.map_inclusion_comp_groupSchemeBaseChangeIso_hom`: compatibility
+  with the inclusions into $`\operatorname{GL}_n` and
+  {name}`TauCeti.GeneralLinear.groupSchemeBaseChangeIso`.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter IV, §1.8.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter IV, §1.8.
 * The Stacks Project, Tags [01JO](https://stacks.math.columbia.edu/tag/01JO) and
   [022W](https://stacks.math.columbia.edu/tag/022W).
 
-The symplectic base-change isomorphism `TauCeti.Symplectic.coordinateHopfAlgebraBaseChangeIso`
-is the specialization of this one to `Jₘ`.
+The symplectic base-change isomorphism
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Symplectic.BaseChange")}`TauCeti.Symplectic.coordinateHopfAlgebraBaseChangeIso`
+is the specialization of this one to $`J_m`.
 -/
 
 public section
@@ -65,11 +73,12 @@ section Coordinate
 variable (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K]
 variable (n : ℕ)
 
-/-- The `R`-algebra structure obtained by restricting the coordinate algebra over `K`. -/
+/-- The {lean}`R`-algebra structure obtained by restricting the coordinate algebra over {lean}`K`.
+-/
 noncomputable local instance : Algebra R (GeneralLinear.coordinateHopfAlgebra K n) :=
   Algebra.compHom _ (algebraMap R K)
 
-/-- The coordinate algebra over `K` is a scalar tower over `R → K`. -/
+/-- The coordinate algebra over {lean}`K` is a scalar tower over $`R \to K`. -/
 local instance : IsScalarTower R K (GeneralLinear.coordinateHopfAlgebra K n) :=
   IsScalarTower.of_algebraMap_eq' rfl
 
@@ -94,7 +103,7 @@ variable {R K n}
 variable {C : Matrix (Fin n) (Fin n) R} {C' : Matrix (Fin n) (Fin n) K}
 
 /-- The general-linear base-change isomorphism carries each scalar-extended entry of
-`X C Xᵀ - C` to the corresponding entry of `X C' Xᵀ - C'`, when `C` maps to `C'`. -/
+$`X C X^T - C` to the corresponding entry of $`X C' X^T - C'`, when {lean}`C` maps to {lean}`C'`. -/
 theorem coordinateHopfAlgebraBaseChangeIso_hom_relationMatrix
     (hC : C.map (algebraMap R K) = C') (i j : Fin n) :
     (GeneralLinear.coordinateHopfAlgebraBaseChangeIso R K n).hom.hom
@@ -113,8 +122,8 @@ theorem coordinateHopfAlgebraBaseChangeIso_hom_relationMatrix
   rw [← relationMatrix_def K n C'] at hmatrix
   exact congrFun (congrFun hmatrix i) j
 
-/-- The general-linear base-change isomorphism carries the scalar-extended relation set of `C`
-onto the relation set of `C'`, when `C` maps to `C'`. -/
+/-- The general-linear base-change isomorphism carries the scalar-extended relation set of {lean}`C`
+onto the relation set of {lean}`C'`, when {lean}`C` maps to {lean}`C'`. -/
 theorem image_relationSet_baseChange (hC : C.map (algebraMap R K) = C') :
     (fun x : GeneralLinear.coordinateHopfAlgebra R n ↦
         (GeneralLinear.coordinateHopfAlgebraBaseChangeIso R K n).hom.hom (1 ⊗ₜ[R] x)) ''
@@ -133,7 +142,7 @@ theorem image_relationSet_baseChange (hC : C.map (algebraMap R K) = C') :
       coordinateHopfAlgebraBaseChangeIso_hom_relationMatrix hC i j⟩
 
 /-- The general-linear base-change isomorphism carries the base-changed defining Hopf ideal of
-`C` onto the defining Hopf ideal of `C'`, when `C` maps to `C'`. -/
+{lean}`C` onto the defining Hopf ideal of {lean}`C'`, when {lean}`C` maps to {lean}`C'`. -/
 theorem map_baseChangeHopfIdeal_definingHopfIdeal (hC : C.map (algebraMap R K) = C') :
     (CommHopfAlgCat.baseChangeHopfIdeal (K := K) (definingHopfIdeal R n C)).map
         (GeneralLinear.coordinateHopfAlgebraBaseChangeIso R K n).hom.hom =
@@ -144,9 +153,9 @@ theorem map_baseChangeHopfIdeal_definingHopfIdeal (hC : C.map (algebraMap R K) =
     (definingHopfIdeal_toIdeal R n C) (definingHopfIdeal_toIdeal K n C')
     (image_relationSet_baseChange hC)
 
-/-- **Base change of the coordinate Hopf algebra of a constant-form subgroup scheme.** If `C` maps
-to `C'` over `K`, scalar extension of the coordinate Hopf algebra of the subgroup scheme preserving
-`C` is that of the subgroup scheme preserving `C'`. -/
+/-- *Base change of the coordinate Hopf algebra of a constant-form subgroup scheme.* If {lean}`C`
+maps to {lean}`C'` over {lean}`K`, scalar extension of the coordinate Hopf algebra of the subgroup
+scheme preserving {lean}`C` is that of the subgroup scheme preserving {lean}`C'`. -/
 noncomputable def coordinateHopfAlgebraBaseChangeIso (hC : C.map (algebraMap R K) = C') :
     CommHopfAlgCat.baseChange (K := K) (coordinateHopfAlgebra R n C) ≅
       coordinateHopfAlgebra K n C' :=
@@ -154,7 +163,8 @@ noncomputable def coordinateHopfAlgebraBaseChangeIso (hC : C.map (algebraMap R K
     (GeneralLinear.coordinateHopfAlgebraBaseChangeIso R K n)
     (map_baseChangeHopfIdeal_definingHopfIdeal hC)
 
-/-- The base-change isomorphism is compatible with the quotient maps from `O(GLₙ)`. -/
+/-- The base-change isomorphism is compatible with the quotient maps from $`O(\operatorname{GL}_n)`.
+-/
 @[reassoc (attr := simp)]
 theorem baseChangeMap_coordinateMap_comp_coordinateHopfAlgebraBaseChangeIso_hom
     (hC : C.map (algebraMap R K) = C') :
@@ -164,7 +174,8 @@ theorem baseChangeMap_coordinateMap_comp_coordinateHopfAlgebraBaseChangeIso_hom
   rw [coordinateMap_def, coordinateMap_def, coordinateHopfAlgebraBaseChangeIso]
   exact CommHopfAlgCat.baseChangeMap_mkQuotient_comp_quotientBaseChangeIsoOfMapEq_hom _ _ _ _
 
-/-- The inverse base-change isomorphism is compatible with the quotient maps from `O(GLₙ)`. -/
+/-- The inverse base-change isomorphism is compatible with the quotient maps from
+$`O(\operatorname{GL}_n)`. -/
 @[reassoc]
 theorem coordinateMap_comp_coordinateHopfAlgebraBaseChangeIso_inv
     (hC : C.map (algebraMap R K) = C') :
@@ -183,26 +194,28 @@ section GroupScheme
 variable {R K : Type u} [CommRing R] [CommRing K] [Algebra R K] {n : ℕ}
 variable {C : Matrix (Fin n) (Fin n) R} {C' : Matrix (Fin n) (Fin n) K}
 
-/-- **Base change of a constant-form subgroup scheme.** If `C` maps to `C'` over `K`, the base
-change to `K` of the subgroup scheme of `GLₙ` preserving `C` is the subgroup scheme preserving
-`C'`: the Hopf-ideal base-change comparison of `GLₙ` at the defining Hopf ideals. -/
+/-- *Base change of a constant-form subgroup scheme.* If {lean}`C` maps to {lean}`C'` over
+{lean}`K`, the base change to {lean}`K` of the subgroup scheme of $`\operatorname{GL}_n` preserving
+{lean}`C` is the subgroup scheme preserving {lean}`C'`: the Hopf-ideal base-change comparison of
+$`\operatorname{GL}_n` at the defining Hopf ideals. -/
 noncomputable def groupSchemeBaseChangeIso (hC : C.map (algebraMap R K) = C') :
     (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R K)))).mapGrp.obj
         (groupScheme R n C) ≅ groupScheme K n C' :=
   GeneralLinear.hopfIdealBaseChangeIso R K n (definingHopfIdeal R n C) (definingHopfIdeal K n C')
     (coordinateHopfAlgebraBaseChangeIso hC).symm
 
-/-- The base-change isomorphism is the Hopf-ideal base-change comparison of `GLₙ` for the inverse
-base-change isomorphism of coordinate Hopf algebras. -/
+/-- The base-change isomorphism is the Hopf-ideal base-change comparison of $`\operatorname{GL}_n`
+for the inverse base-change isomorphism of coordinate Hopf algebras. -/
 theorem groupSchemeBaseChangeIso_def (hC : C.map (algebraMap R K) = C') :
     groupSchemeBaseChangeIso hC =
       GeneralLinear.hopfIdealBaseChangeIso R K n (definingHopfIdeal R n C)
         (definingHopfIdeal K n C') (coordinateHopfAlgebraBaseChangeIso hC).symm :=
   (rfl)
 
-/-- **Base change of a constant-form subgroup scheme is compatible with the inclusions.** Along
-the base-change isomorphisms, the base change of the inclusion of the subgroup scheme preserving
-`C` into `GLₙ` is the inclusion of the subgroup scheme preserving `C'`. -/
+/-- *Base change of a constant-form subgroup scheme is compatible with the inclusions.* Along the
+base-change isomorphisms, the base change of the inclusion of the subgroup scheme preserving
+{lean}`C` into $`\operatorname{GL}_n` is the inclusion of the subgroup scheme preserving {lean}`C'`.
+-/
 @[reassoc]
 theorem map_inclusion_comp_groupSchemeBaseChangeIso_hom (hC : C.map (algebraMap R K) = C') :
     (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R K)))).mapGrp.map

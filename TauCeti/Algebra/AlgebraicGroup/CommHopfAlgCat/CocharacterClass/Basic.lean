@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.HomConjugation
 
+set_option doc.verso true
+
 /-!
 # Cocharacter conjugacy classes
 
@@ -25,7 +27,7 @@ namespace TauCeti
 universe u
 
 /-- Conjugacy classes of algebraic cocharacters under the ground-ring points of an
-affine group with coordinate Hopf algebra `G`. -/
+affine group with coordinate Hopf algebra {lean}`G`. -/
 abbrev CocharacterClass {R : Type u} [CommRing R] (G : CommHopfAlgCat.{u} R) :=
   MulAction.orbitRel.Quotient (HopfAlgebra.points (R := R) (H := G) (CommAlgCat.of R R))
     (G ⟶ CommHopfAlgCat.of R (LaurentPolynomial R))
@@ -98,7 +100,7 @@ theorem ofHom_inj_of_isCocomm [Coalgebra.IsCocomm R G]
   · exact congrArg ofHom
 
 /-- A homomorphism of target groups sends a cocharacter class to the class of the composite.
-The coordinate map `f` acts by precomposition on the coordinate maps of the cocharacters. -/
+The coordinate map {lean}`f` acts by precomposition on the coordinate maps of the cocharacters. -/
 noncomputable def map (f : H ⟶ G) (C : CocharacterClass G) : CocharacterClass H :=
   Quotient.lift (fun μ ↦ ofHom (f ≫ μ)) (by
     intro μ ν h

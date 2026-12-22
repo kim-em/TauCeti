@@ -10,30 +10,34 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mon
 public import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Connected
 public import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Scheme
 public import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectedness and commutativity of constant group schemes
 
-Let `G` be a finite group. The constant group scheme attached to `G` over a field `K` is finite
+Let $`G` be a finite group. The constant group scheme attached to $`G` over a field $`K` is finite
 and étale, hence proper and smooth. This file records the two properties that separate it from an
-abelian scheme as soon as `G` is nontrivial or noncommutative:
+abelian scheme as soon as $`G` is nontrivial or noncommutative:
 
-* over a nontrivial ring it is disconnected when `G` is nontrivial, and so over a field it is not
-  geometrically connected: a connected group maps to a finite constant group only trivially, so
-  if `Spec R^G` were connected, evaluation at every element of `G` would be the identity point;
-* over a nontrivial ring it is not commutative when `G` is not: its group of points over the base
-  contains `G`.
+* over a nontrivial ring it is disconnected when $`G` is nontrivial, and so over a field it is not
+  geometrically connected: a connected group maps to a finite constant group only trivially, so if
+  $`\operatorname{Spec} R^G` were connected, evaluation at every element of $`G` would be the
+  identity point;
+* over a nontrivial ring it is not commutative when $`G` is not: its group of points over the base
+  contains $`G`.
 
 ## Main results
 
-* `TauCeti.ConstantGroup.not_connectedSpace_groupScheme`: a nontrivial constant group scheme
-  over a nontrivial ring is disconnected.
-* `TauCeti.ConstantGroup.not_geometricallyConnected_groupScheme`: a nontrivial constant group
-  scheme over a field is not geometrically connected.
-* `TauCeti.ConstantGroup.not_geometricallyConnected_finiteTypeCoordinateHopfAlgebra`: the
-  coordinate Hopf algebra `TauCeti.ConstantGroup.finiteTypeCoordinateHopfAlgebra` of a nontrivial
-  constant group over a field is not geometrically connected either.
-* `TauCeti.ConstantGroup.not_isCommMonObj_groupScheme`: the constant group scheme of a
+* {forward}`TauCeti.ConstantGroup.not_connectedSpace_groupScheme`: a nontrivial constant group
+  scheme over a nontrivial ring is disconnected.
+* {forward}`TauCeti.ConstantGroup.not_geometricallyConnected_groupScheme`: a nontrivial constant
+  group scheme over a field is not geometrically connected.
+* {forward}`TauCeti.ConstantGroup.not_geometricallyConnected_finiteTypeCoordinateHopfAlgebra`: the
+  coordinate Hopf algebra {name}`TauCeti.ConstantGroup.finiteTypeCoordinateHopfAlgebra` of a
+  nontrivial constant group over a field is not geometrically connected either.
+* {forward}`TauCeti.ConstantGroup.not_isCommMonObj_groupScheme`: the constant group scheme of a
   noncommutative finite group over a nontrivial ring is not a commutative group object.
 -/
 
@@ -48,8 +52,8 @@ universe u
 
 variable (G : Type u) [Group G] [Finite G]
 
-/-- **A nontrivial constant group scheme over a nontrivial ring is disconnected**: otherwise its
-identity map to the constant group would be trivial on points, while evaluation at `g ≠ 1` is a
+/-- *A nontrivial constant group scheme over a nontrivial ring is disconnected*: otherwise its
+identity map to the constant group would be trivial on points, while evaluation at $`g \ne 1` is a
 nonidentity point. -/
 theorem not_connectedSpace_groupScheme (R : Type u) [CommRing R] [Nontrivial R] [Nontrivial G] :
     ¬ ConnectedSpace (groupScheme R G).X.left := by
@@ -66,7 +70,7 @@ theorem not_connectedSpace_groupScheme (R : Type u) [CommRing R] [Nontrivial R] 
   ext
   simp
 
-/-- **A nontrivial constant group scheme over a field is not geometrically connected**: already
+/-- *A nontrivial constant group scheme over a field is not geometrically connected*: already
 the scheme itself is disconnected. -/
 theorem not_geometricallyConnected_groupScheme (K : Type u) [Field K] [Nontrivial G] :
     ¬ GeometricallyConnected (groupScheme K G).X.hom := fun h ↦
@@ -85,8 +89,8 @@ theorem not_geometricallyConnected_finiteTypeCoordinateHopfAlgebra (K : Type u) 
   -- The underlying space of `Spec R` is `PrimeSpectrum R` by definition.
   exact hX
 
-/-- **The constant group scheme of a noncommutative finite group is not commutative**: its group
-of points over the base ring contains `G` itself. -/
+/-- *The constant group scheme of a noncommutative finite group is not commutative*: its group
+of points over the base ring contains {lean}`G` itself. -/
 theorem not_isCommMonObj_groupScheme (R : Type u) [CommRing R] [Nontrivial R]
     (h : ¬ IsMulCommutative G) : ¬ IsCommMonObj (groupScheme R G).X := by
   rw [isCommMonObj_iff_isMulCommutative]

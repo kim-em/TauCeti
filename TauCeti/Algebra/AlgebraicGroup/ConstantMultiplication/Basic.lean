@@ -8,92 +8,100 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme
 public import TauCeti.LinearAlgebra.Matrix.IdealEntries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The subgroup scheme of `GLₙ` preserving a constant bilinear multiplication
+# The subgroup scheme of $`\operatorname{GL}_n` preserving a constant bilinear multiplication
 
-For a commutative ring `R`, a natural number `n`, and a family of **constant** structure
-matrices `C : Fin n → Matrix (Fin n) (Fin n) R`, read `Cₖ` as the matrix of left multiplication
-by the `k`th basis vector of `Rⁿ`, so that the bilinear multiplication is the one with structure
-constants `eₖ * eⱼ = ∑ᵢ (Cₖ)ᵢⱼ eᵢ`. A matrix `M` is multiplicative for that product exactly when
+For a commutative ring $`R`, a natural number $`n`, and a family of *constant* structure matrices
+$`C : \operatorname{Fin} n \to \operatorname{Matrix}(\operatorname{Fin} n, \operatorname{Fin} n, R)`,
+read $`C_k` as the matrix of left multiplication by the $`k`th basis vector of $`R^n`, so that the
+bilinear multiplication is the one with structure constants
+$`e_k \cdot e_j = \sum_i (C_k)_{ij} e_i`. A matrix $`M` is multiplicative for that product exactly
+when
 
-```text
+```
 M Cₖ = (∑ₐ Mₐₖ Cₐ) M
 ```
 
-for every `k`: the left-hand side sends `x` to `M (eₖ * x)`, the right-hand side sends `x` to
-`(M eₖ) * (M x)`, and linearity in the first argument reduces multiplicativity to the basis
-vectors. The entries of the relation matrices `X Cₖ − (∑ₐ Xₐₖ Cₐ) X` — `X` the localized generic
-matrix of `GL n`, the `Cₐ` read in the coordinate Hopf algebra through the structure morphism —
-generate a Hopf ideal in the coordinate Hopf algebra of `GL n`. Its quotient represents the
-closed subgroup scheme of `GL n` preserving the multiplication, whose points over a commutative
-`R`-algebra `A` are the invertible matrices multiplicative for the transported product.
+for every $`k`: the left-hand side sends $`x` to $`M(e_k \cdot x)`, the right-hand side sends $`x`
+to $`(M(e_k)) \cdot (M(x))`, and linearity in the first argument reduces multiplicativity to the
+basis vectors. The entries of the relation matrices $`X C_k - \left(\sum_a X_{ak} C_a\right) X` —
+$`X` the localized generic matrix of $`\operatorname{GL} n`, the $`C_a` read in the coordinate Hopf
+algebra through the structure morphism — generate a Hopf ideal in the coordinate Hopf algebra of
+$`\operatorname{GL} n`. Its quotient represents the closed subgroup scheme of $`\operatorname{GL} n`
+preserving the multiplication, whose points over a commutative $`R`-algebra $`A` are the invertible
+matrices multiplicative for the transported product.
 
-Nothing is assumed of `C`: the multiplication is an arbitrary bilinear map `Rⁿ × Rⁿ → Rⁿ`, not
-required to be associative, commutative, alternating, or unital, and the construction includes
-`n = 0` and the zero ring. Multiplication by a fixed constant matrix, composition algebras, and
-Lie brackets are all instances.
+Nothing is assumed of $`C`: the multiplication is an arbitrary bilinear map
+$`R^n \times R^n \to R^n`, not required to be associative, commutative, alternating, or unital, and
+the construction includes $`n = 0` and the zero ring. Multiplication by a fixed constant matrix,
+composition algebras, and Lie brackets are all instances.
 
 The three Hopf-ideal closure conditions are proved by matrix algebra rather than coordinate by
-coordinate, from three identities satisfied by the relation matrices `f_k(M) := M Cₖ − (∑ₐ Mₐₖ
-Cₐ) M` of an arbitrary matrix `M` over an arbitrary commutative `R`-algebra:
+coordinate, from three identities satisfied by the relation matrices
+$`f_k(M) := M C_k - \left(\sum_a M_{ak} C_a\right) M` of an arbitrary matrix $`M` over an arbitrary
+commutative $`R`-algebra:
 
-* `f_k(1) = 0`, so the counit, which sends `X` to the identity matrix, kills every generator;
-* `f_k(M N) = M f_k(N) + (∑ₐ Nₐₖ f_a(M)) N`, so the comultiplication, which sends `X` to `Y Z`
-  for `Y` and `Z` the two tensor inclusions of `X`, sends a generator into the sum of the right
-  and left tensor ideals of the generators;
-* `f_k(N) = −N (∑ₐ Nₐₖ f_a(M)) N` whenever `M N = N M = 1`, so the antipode, which sends `X` to
-  its inverse matrix, sends a generator into the span of the generators.
+* $`f_k(1) = 0`, so the counit, which sends $`X` to the identity matrix, kills every generator;
+* $`f_k(M N) = M f_k(N) + \left(\sum_a N_{ak} f_a(M)\right) N`, so the comultiplication, which sends
+  $`X` to $`Y Z` for $`Y` and $`Z` the two tensor inclusions of $`X`, sends a generator into the sum
+  of the right and left tensor ideals of the generators;
+* $`f_k(N) = -N \left(\sum_a N_{ak} f_a(M)\right) N` whenever $`M N = N M = 1`, so the antipode,
+  which sends $`X` to its inverse matrix, sends a generator into the span of the generators.
 
 The middle identity also says that the matrices preserving the multiplication are closed under
 multiplication, and the last that they are closed under inversion.
 
 ## Main declarations
 
-* `TauCeti.ConstantMultiplication.imageStructureMatrix` and
-  `TauCeti.ConstantMultiplication.relationMatrix`: the matrix `∑ₐ Mₐₖ Cₐ` of left multiplication
-  by `M eₖ`, and the matrix of defining relations `M Cₖ − (∑ₐ Mₐₖ Cₐ) M`, with
-  `TauCeti.ConstantMultiplication.imageStructureMatrix_map` and
-  `TauCeti.ConstantMultiplication.relationMatrix_map` transporting both along an algebra
+* {forward}`TauCeti.ConstantMultiplication.imageStructureMatrix` and
+  {forward}`TauCeti.ConstantMultiplication.relationMatrix`: the matrix $`\sum_a M_{ak} C_a` of left
+  multiplication by $`M e_k`, and the matrix of defining relations
+  $`M C_k - \left(\sum_a M_{ak} C_a\right) M`, with
+  {forward}`TauCeti.ConstantMultiplication.imageStructureMatrix_map` and
+  {forward}`TauCeti.ConstantMultiplication.relationMatrix_map` transporting both along an algebra
   morphism of value rings.
-* `TauCeti.ConstantMultiplication.Preserves`: multiplicativity of a matrix for the product, with
-  `TauCeti.ConstantMultiplication.preserves_one`,
-  `TauCeti.ConstantMultiplication.Preserves.mul`,
-  `TauCeti.ConstantMultiplication.Preserves.of_mul_eq_one`, and
-  `TauCeti.ConstantMultiplication.Preserves.map`.
-* `TauCeti.ConstantMultiplication.preserves_toMatrix_iff`: when `C` consists of the structure
-  matrices of an algebra in a basis, a matrix preserves the multiplication exactly when the
-  linear endomorphism it represents is multiplicative.
-* `TauCeti.ConstantMultiplication.definingHopfIdeal`: the Hopf ideal generated by the entries of
-  the relation matrices of the generic matrix.
-* `TauCeti.ConstantMultiplication.definingHopfIdeal_toIdeal_le_ker_of_preserves_map_genericMatrix`:
-  a coordinate morphism whose generic matrix preserves the multiplication kills the defining
-  ideal.
-* `TauCeti.ConstantMultiplication.coordinateHopfAlgebra` and
-  `TauCeti.ConstantMultiplication.coordinateMap`: the quotient coordinate Hopf algebra and the
-  quotient morphism onto it, with
-  `TauCeti.ConstantMultiplication.preserves_map_genericMatrix_coordinateMap` saying that the
-  transported generic matrix preserves the multiplication.
-* `TauCeti.ConstantMultiplication.groupScheme` and
-  `TauCeti.ConstantMultiplication.inclusion`: the subgroup scheme preserving the multiplication
-  and its closed immersion into the general linear group scheme.
-* `TauCeti.ConstantMultiplication.mem_definingPointsSubgroup_iff`: an ambient point is cut out
-  exactly when its matrix preserves the multiplication. Its matrix subgroup version is
-  `TauCeti.ConstantMultiplication.mem_hopfIdealPointsSubgroup_iff`.
+* {forward}`TauCeti.ConstantMultiplication.Preserves`: multiplicativity of a matrix for the product,
+  with {forward}`TauCeti.ConstantMultiplication.preserves_one`,
+  {forward}`TauCeti.ConstantMultiplication.Preserves.mul`,
+  {forward}`TauCeti.ConstantMultiplication.Preserves.of_mul_eq_one`, and
+  {forward}`TauCeti.ConstantMultiplication.Preserves.map`.
+* {forward}`TauCeti.ConstantMultiplication.preserves_toMatrix_iff`: when $`C` consists of the
+  structure matrices of an algebra in a basis, a matrix preserves the multiplication exactly when
+  the linear endomorphism it represents is multiplicative.
+* {forward}`TauCeti.ConstantMultiplication.definingHopfIdeal`: the Hopf ideal generated by the
+  entries of the relation matrices of the generic matrix.
+* {forward}`TauCeti.ConstantMultiplication.definingHopfIdeal_toIdeal_le_ker_of_preserves_map_genericMatrix`:
+  a coordinate morphism whose generic matrix preserves the multiplication kills the defining ideal.
+* {forward}`TauCeti.ConstantMultiplication.coordinateHopfAlgebra` and
+  {forward}`TauCeti.ConstantMultiplication.coordinateMap`: the quotient coordinate Hopf algebra and
+  the quotient morphism onto it, with
+  {forward}`TauCeti.ConstantMultiplication.preserves_map_genericMatrix_coordinateMap` saying that
+  the transported generic matrix preserves the multiplication.
+* {forward}`TauCeti.ConstantMultiplication.groupScheme` and
+  {forward}`TauCeti.ConstantMultiplication.inclusion`: the subgroup scheme preserving the
+  multiplication and its closed immersion into the general linear group scheme.
+* {forward}`TauCeti.ConstantMultiplication.mem_definingPointsSubgroup_iff`: an ambient point is cut
+  out exactly when its matrix preserves the multiplication. Its matrix subgroup version is
+  {forward}`TauCeti.ConstantMultiplication.mem_hopfIdealPointsSubgroup_iff`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.3, where subgroups of `GLₙ` are cut out by the
-  entries of a matrix relation, and §24, where automorphism group schemes of algebras appear.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes* (1979), Chapter 1, for such groups as
+* J. S. Milne, _Algebraic Groups_ (2017), §2.3, where subgroups of $`\operatorname{GL}_n` are cut
+  out by the entries of a matrix relation, and §24, where automorphism group schemes of algebras
+  appear.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_ (1979), Chapter 1, for such groups as
   representable functors on commutative rings.
 * The Stacks Project, [Tag 022W](https://stacks.math.columbia.edu/tag/022W), for the ambient
   general linear group scheme.
 
-The declaration order and the shape of the closure proofs follow
-`TauCeti.ConstantForm`, which carries out the same programme for the relation `X C Xᵀ − C` of a
-single constant matrix; the three identities above and the reduction of the closure conditions
-to them are specific to this file.
+The declaration order and the shape of the closure proofs follow the constant-form development,
+which carries out the same programme for the relation $`X C X^T - C` of a single constant matrix;
+the three identities above and the reduction of the closure conditions to them are specific to this
+file.
 -/
 
 public section
@@ -110,32 +118,34 @@ section Matrices
 
 variable {S : Type v} [CommRing S] [Algebra R S]
 
-/-- The structure matrix of the image of the `k`th basis vector under `M`: the combination
-`∑ₐ Mₐₖ Cₐ`, which is the matrix of left multiplication by `M eₖ`. -/
+/-- The structure matrix of the image of the {lean}`k`th basis vector under {lean}`M`: the
+combination $`\sum_a M_{ak} C_a`, which is the matrix of left multiplication by $`M e_k`. -/
 def imageStructureMatrix (M : Matrix (Fin n) (Fin n) S) (k : Fin n) :
     Matrix (Fin n) (Fin n) S :=
   ∑ a, M a k • (C a).map (algebraMap R S)
 
 /-- The image structure matrix is the combination of the structure matrices weighted by the
-`k`th column of `M`. -/
+{lean}`k`th column of {lean}`M`. -/
 theorem imageStructureMatrix_def (M : Matrix (Fin n) (Fin n) S) (k : Fin n) :
     imageStructureMatrix R n C M k = ∑ a, M a k • (C a).map (algebraMap R S) := by
   rw [imageStructureMatrix]
 
-/-- **The matrix of defining relations** of `M` at the index `k`: `M Cₖ − (∑ₐ Mₐₖ Cₐ) M`. -/
+/-- *The matrix of defining relations* of {lean}`M` at the index {lean}`k`:
+$`M C_k - \left(\sum_a M_{ak} C_a\right) M`.
+-/
 def relationMatrix (M : Matrix (Fin n) (Fin n) S) (k : Fin n) : Matrix (Fin n) (Fin n) S :=
   M * (C k).map (algebraMap R S) - imageStructureMatrix R n C M k * M
 
-/-- The relation matrix compares left multiplication by `eₖ` transported by `M` with left
-multiplication by the image of `eₖ`. -/
+/-- The relation matrix compares left multiplication by $`e_k` transported by {lean}`M` with left
+multiplication by the image of $`e_k`. -/
 theorem relationMatrix_def (M : Matrix (Fin n) (Fin n) S) (k : Fin n) :
     relationMatrix R n C M k =
       M * (C k).map (algebraMap R S) - imageStructureMatrix R n C M k * M := by
   rw [relationMatrix]
 
-/-- A matrix **preserves the multiplication** given by the structure matrices `C` when it is
-multiplicative for it, `M (x * y) = (M x) * (M y)`, written as one matrix identity for each
-basis vector of the first argument. -/
+/-- A matrix *preserves the multiplication* given by the structure matrices {lean}`C` when it is
+multiplicative for it, $`M(x \cdot y) = (M(x)) \cdot (M(y))`, written as one matrix identity for
+each basis vector of the first argument. -/
 def Preserves (M : Matrix (Fin n) (Fin n) S) : Prop :=
   ∀ k, M * (C k).map (algebraMap R S) = imageStructureMatrix R n C M k * M
 
@@ -175,17 +185,17 @@ theorem sum_smul_imageStructureMatrix (M N : Matrix (Fin n) (Fin n) S) (k : Fin 
   rw [← Finset.sum_smul, Matrix.mul_apply]
   exact congrArg (· • (C bb).map (algebraMap R S)) (Finset.sum_congr rfl fun a _ => mul_comm _ _)
 
-/-- **Left multiplication distributes across the image structure matrix**: framing
-`imageStructureMatrix N k` on the left by `M` frames each structure matrix separately,
-`M * imageStructureMatrix N k = ∑ₐ Nₐₖ • (M Cₐ)`, the structure matrices read in the value ring
-through its structure morphism. -/
+/-- *Left multiplication distributes across the image structure matrix*: framing
+{lean}`imageStructureMatrix R n C N k` on the left by {lean}`M` frames each structure matrix
+separately, $`M \cdot \operatorname{imageStructureMatrix}(N, k) = \sum_a N_{ak} \cdot (M C_a)`, the
+structure matrices read in the value ring through its structure morphism. -/
 theorem mul_imageStructureMatrix (M N : Matrix (Fin n) (Fin n) S) (k : Fin n) :
     M * imageStructureMatrix R n C N k = ∑ a, N a k • (M * (C a).map (algebraMap R S)) := by
   rw [imageStructureMatrix_def, Finset.mul_sum]
   exact Finset.sum_congr rfl fun a _ => Matrix.mul_smul _ _ _
 
-/-- **The relation matrices of a product** decompose into the relations of the two factors:
-`f_k(M N) = M f_k(N) + (∑ₐ Nₐₖ f_a(M)) N`. -/
+/-- *The relation matrices of a product* decompose into the relations of the two factors:
+$`f_k(M N) = M f_k(N) + \left(\sum_a N_{ak} f_a(M)\right) N`. -/
 theorem relationMatrix_mul (M N : Matrix (Fin n) (Fin n) S) (k : Fin n) :
     relationMatrix R n C (M * N) k =
       M * relationMatrix R n C N k + (∑ a, N a k • relationMatrix R n C M a) * N := by
@@ -200,9 +210,9 @@ theorem relationMatrix_mul (M N : Matrix (Fin n) (Fin n) S) (k : Fin n) :
   simp only [Matrix.mul_assoc]
   abel
 
-/-- **The relation matrices of an inverse**: `f_k(N) = −N (∑ₐ Nₐₖ f_a(M)) N` whenever `M N = 1`.
-For square matrices over a commutative ring that identity already makes `N` a two-sided
-inverse. -/
+/-- *The relation matrices of an inverse*: $`f_k(N) = -N \left(\sum_a N_{ak} f_a(M)\right) N`
+whenever {lean}`M * N = 1`. For square matrices over a commutative ring that identity already makes
+{lean}`N` a two-sided inverse. -/
 theorem relationMatrix_of_mul_eq_one {M N : Matrix (Fin n) (Fin n) S} (h₁ : M * N = 1)
     (k : Fin n) :
     relationMatrix R n C N k = -(N * (∑ a, N a k • relationMatrix R n C M a) * N) := by
@@ -230,7 +240,7 @@ private theorem map_structureMatrix {T : Type w} [CommRing T] [Algebra R T] (φ 
   rw [Matrix.map_apply]
   exact map_structureMatrix_apply R n C φ a i j
 
-/-- **Mapping an image structure matrix through an algebra morphism** gives the image structure
+/-- *Mapping an image structure matrix through an algebra morphism* gives the image structure
 matrix of the image matrix: the combination is taken with the entries of the matrix, which map
 along, and the structure matrices are constant. -/
 @[simp] theorem imageStructureMatrix_map {T : Type w} [CommRing T] [Algebra R T] (φ : S →ₐ[R] T)
@@ -314,10 +324,10 @@ end Matrices
 
 /-! ### Structure matrices of an algebra with a basis
 
-When the structure matrices `C k` are those of an actual algebra `B` over `S` with a basis `b`,
-that is, when `C k` read in `S` is the matrix in `b` of left multiplication by `b k`, preserving
-the multiplication is exactly multiplicativity of the linear endomorphism of `B` that the matrix
-represents in `b`. -/
+When the structure matrices $`C(k)` are those of an actual algebra $`B` over $`S` with a basis $`b`,
+that is, when $`C(k)` read in $`S` is the matrix in $`b` of left multiplication by $`b(k)`,
+preserving the multiplication is exactly multiplicativity of the linear endomorphism of $`B` that
+the matrix represents in $`b`. -/
 
 section Basis
 
@@ -325,9 +335,9 @@ variable {S : Type v} [CommRing S] [Algebra R S]
 variable {B : Type w} [NonUnitalNonAssocSemiring B] [Module S B] [tower : IsScalarTower S B B]
   [comm : SMulCommClass S B B]
 
-/-- If the structure matrices of a basis `b` are the `C k`, then the image structure matrix at
-`k` of the matrix of a linear endomorphism `f` is the matrix of left multiplication by
-`f (b k)`. -/
+/-- If the structure matrices of a basis {lean}`b` are the {lean}`C k`, then the image structure
+matrix at {lean}`k` of the matrix of a linear endomorphism {lean}`f` is the matrix of left
+multiplication by {lean}`f (b k)`. -/
 theorem imageStructureMatrix_toMatrix (b : Module.Basis (Fin n) S B)
     (hC : ∀ k, LinearMap.toMatrix b b (LinearMap.mulLeft S (b k)) = (C k).map (algebraMap R S))
     (f : B →ₗ[S] B) (k : Fin n) :
@@ -343,10 +353,10 @@ theorem imageStructureMatrix_toMatrix (b : Module.Basis (Fin n) S B)
   rw [imageStructureMatrix_def, hsum, map_sum]
   simp [← hC, LinearMap.toMatrix_apply]
 
-/-- **Preserving the multiplication is multiplicativity.** If the structure matrices of a basis
-`b` of a non-unital, non-associative `S`-algebra `B` are the `C k`, then the matrix in `b` of a
-linear endomorphism `f` of `B` preserves the multiplication exactly when `f` is
-multiplicative. -/
+/-- *Preserving the multiplication is multiplicativity.* If the structure matrices of a basis
+{lean}`b` of a non-unital, non-associative {lean}`S`-algebra {lean}`B` are the $`C(k)`, then the
+matrix in {lean}`b` of a linear endomorphism {lean}`f` of {lean}`B` preserves the multiplication
+exactly when {lean}`f` is multiplicative. -/
 theorem preserves_toMatrix_iff (b : Module.Basis (Fin n) S B)
     (hC : ∀ k, LinearMap.toMatrix b b (LinearMap.mulLeft S (b k)) = (C k).map (algebraMap R S))
     (f : B →ₗ[S] B) :
@@ -365,7 +375,7 @@ theorem preserves_toMatrix_iff (b : Module.Basis (Fin n) S B)
 
 end Basis
 
-/-! ### The defining relations over the coordinate Hopf algebra of `GLₙ` -/
+/-! ### The defining relations over the coordinate Hopf algebra of $`\operatorname{GL}_n` -/
 
 /-- The set of defining relations: the entries of the relation matrices of the generic
 matrix. -/
@@ -494,9 +504,10 @@ private theorem antipode_relationMatrix_mem (k i j : Fin n) :
 
 /-! ### The defining Hopf ideal and quotient -/
 
-/-- **The Hopf ideal preserving the multiplication**: the ideal of the coordinate Hopf algebra
-of `GL n` generated by the entries of the relation matrices `X Cₖ − (∑ₐ Xₐₖ Cₐ) X`, with the
-three closure conditions extended from the generators across the span. -/
+/-- *The Hopf ideal preserving the multiplication*: the ideal of the coordinate Hopf algebra of
+$`\operatorname{GL} n` generated by the entries of the relation matrices
+$`X C_k - \left(\sum_a X_{ak} C_a\right) X`, with the three closure conditions extended from the
+generators across the span. -/
 noncomputable def definingHopfIdeal :
     HopfIdeal R (GeneralLinear.coordinateHopfAlgebra R n) :=
   HopfIdeal.ofSpan (relationSet R n C)
@@ -516,10 +527,10 @@ theorem definingHopfIdeal_toIdeal :
     (definingHopfIdeal R n C).toIdeal = Ideal.span (relationSet R n C) := by
   rw [definingHopfIdeal, HopfIdeal.ofSpan_toIdeal]
 
-/-- **A coordinate morphism whose generic matrix preserves the multiplication kills the defining
-ideal.** This is the criterion by which a subgroup of `GL n` given by generating morphisms is
-shown to lie in the subgroup scheme preserving the multiplication: it suffices to evaluate the
-relations on the generic matrix of each generator. -/
+/-- *A coordinate morphism whose generic matrix preserves the multiplication kills the defining
+ideal.* This is the criterion by which a subgroup of $`\operatorname{GL} n` given by generating
+morphisms is shown to lie in the subgroup scheme preserving the multiplication: it suffices to
+evaluate the relations on the generic matrix of each generator. -/
 theorem definingHopfIdeal_toIdeal_le_ker_of_preserves_map_genericMatrix
     {T : Type w} [CommRing T] [Algebra R T]
     (φ : GeneralLinear.coordinateHopfAlgebra R n →ₐ[R] T)
@@ -535,14 +546,14 @@ theorem definingHopfIdeal_toIdeal_le_ker_of_preserves_map_genericMatrix
   simp only [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe]
   rw [h, hφ k, Matrix.zero_apply]
 
-/-- The coordinate Hopf algebra of the subgroup scheme of `GL n` preserving the
+/-- The coordinate Hopf algebra of the subgroup scheme of $`\operatorname{GL} n` preserving the
 multiplication. -/
 noncomputable abbrev coordinateHopfAlgebra : _root_.CommHopfAlgCat.{u} R :=
   CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra R n)
     (definingHopfIdeal R n C)
 
-/-- The quotient coordinate morphism from `O(GL n)` to the coordinate Hopf algebra of the
-subgroup scheme preserving the multiplication. -/
+/-- The quotient coordinate morphism from $`O(\operatorname{GL} n)` to the coordinate Hopf algebra
+of the subgroup scheme preserving the multiplication. -/
 noncomputable def coordinateMap :
     GeneralLinear.coordinateHopfAlgebra R n ⟶ coordinateHopfAlgebra R n C :=
   CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra R n)
@@ -566,10 +577,10 @@ theorem coordinateMap_relationMatrix (k i j : Fin n) :
     (HopfIdeal.mem_toIdeal.mp (definingHopfIdeal_toIdeal R n C ▸
       Ideal.subset_span (relationMatrix_genericMatrix_mem_relationSet R n C k i j)))
 
-/-- **The generic matrix of the quotient preserves the multiplication**: transporting the generic
-matrix of `GL n` along the quotient coordinate morphism gives a matrix over the quotient
-coordinate Hopf algebra that is multiplicative for the product, since exactly the entries of its
-relation matrices were divided out. -/
+/-- *The generic matrix of the quotient preserves the multiplication*: transporting the generic
+matrix of $`\operatorname{GL} n` along the quotient coordinate morphism gives a matrix over the
+quotient coordinate Hopf algebra that is multiplicative for the product, since exactly the entries
+of its relation matrices were divided out. -/
 @[simp]
 theorem preserves_map_genericMatrix_coordinateMap :
     Preserves R n C
@@ -584,7 +595,7 @@ theorem preserves_map_genericMatrix_coordinateMap :
 
 /-! ### The group scheme and its closed immersion -/
 
-/-- The subgroup scheme of `GL n` preserving the multiplication. -/
+/-- The subgroup scheme of $`\operatorname{GL} n` preserving the multiplication. -/
 noncomputable abbrev groupScheme :=
   CommHopfAlgCat.quotientSpec (GeneralLinear.coordinateHopfAlgebra R n)
     (definingHopfIdeal R n C)
@@ -598,7 +609,7 @@ theorem groupScheme_def :
   rfl
 
 /-- The closed-subgroup inclusion into the named general linear group scheme: the generic
-Hopf-ideal closed immersion `GeneralLinear.hopfIdealInclusion` at the defining Hopf ideal. -/
+Hopf-ideal closed immersion {name}`GeneralLinear.hopfIdealInclusion` at the defining Hopf ideal. -/
 noncomputable def inclusion : groupScheme R n C ⟶ GeneralLinear.groupScheme R n :=
   GeneralLinear.hopfIdealInclusion R n (definingHopfIdeal R n C)
 
@@ -632,7 +643,7 @@ private theorem ofConv_relationMatrix
     rw [GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear, WithConv.toConv_ofConv]
   rw [relationMatrix_map R n C g.ofConv, hg]
 
-/-- **The ambient membership criterion**: an ambient point belongs to the subgroup cut out by
+/-- *The ambient membership criterion*: an ambient point belongs to the subgroup cut out by
 the defining Hopf ideal exactly when its matrix preserves the multiplication. -/
 theorem mem_definingPointsSubgroup_iff
     (g : HopfAlgebra.points (R := R)

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Isogeny
 import TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Isomorphism
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.GroupLikeEvaluation
 
+set_option doc.verso true
+
 /-!
 # Central isogenies between diagonalizable coordinate algebras
 
@@ -21,7 +23,7 @@ type, where the defining character group is available only after scalar extensio
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9.
 -/
 
 public section
@@ -34,8 +36,9 @@ universe u
 
 variable {k : Type u} [CommRing k] {H K : CommHopfAlgCat.{u} k}
 
-/-- If group-like elements span `H` and form a basis of `K`, a morphism `H ⟶ K` is a
-central isogeny exactly when its intrinsic character map is injective with finite cokernel. -/
+/-- If group-like elements span {lean}`H` and form a basis of {lean}`K`, a morphism
+$`H \longrightarrow K` is a central isogeny exactly when its intrinsic character map is injective
+with finite cokernel. -/
 @[simp] theorem isCentralIsogeny_iff_mapGroupLike_injective_and_finite_quotient
     (hH : Submodule.span k (Set.range (GroupLike.val (R := k) (A := H))) = ⊤)
     (hKl : LinearIndependent k (GroupLike.val (R := k) (A := K)))

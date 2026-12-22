@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
+set_option doc.verso true
+
 /-!
 # Surjectivity of affine group morphisms
 
@@ -24,7 +26,7 @@ faithful flatness of quotient morphisms from the remaining flatness argument.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, homomorphism theorems.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, homomorphism theorems.
 -/
 
 public section

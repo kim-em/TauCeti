@@ -14,32 +14,34 @@ set_option doc.verso true
 /-!
 # The torus of Steinberg's presented group
 
-For a valid Dynkin type $`t` and a commutative ring $`A`, let $`\mathrm{St}` be the group presented by
-Steinberg's relations, {name}`TauCeti.DynkinType.steinbergRelators`. Its *coroot words*
-$`H_{\gamma}(s) = W_{\gamma}(s) W_{\gamma}(1)^{-1}` form a homomorphism from $`A^\times` to $`\mathrm{St}` for every root
-$`\gamma`, by the multiplicativity relators. This file shows that the coroot words at the simple
-roots behave in $`\mathrm{St}` exactly as the simple coroots of the simply connected Chevalley group
-$`G_{\mathrm{sc}}(t)`:
+For a valid Dynkin type $`t` and a commutative ring $`A`, let $`\mathrm{St}` be the group presented
+by Steinberg's relations, {name}`TauCeti.DynkinType.steinbergRelators`. Its *coroot words*
+$`H_{\gamma}(s) = W_{\gamma}(s) W_{\gamma}(1)^{-1}` form a homomorphism from $`A^\times` to
+$`\mathrm{St}` for every root $`\gamma`, by the multiplicativity relators. This file shows that the
+coroot words at the simple roots behave in $`\mathrm{St}` exactly as the simple coroots of the
+simply connected Chevalley group $`G_{\mathrm{sc}}(t)`:
 
 * $`H_{\alpha_i}(s)` acts on every root generator through the Cartan integer,
   $`H_{\alpha_i}(s) X_{\gamma}(u) H_{\alpha_i}(s)^{-1} = X_{\gamma}(s^{\langle \gamma, \alpha_i^\vee \rangle} u)`;
 * consequently $`H_{\alpha_i}(s)` commutes with every coroot word $`H_{\gamma}(s')`;
-* so the coroot words at the simple roots assemble into a homomorphism
-  $`T` from $`\operatorname{Fin}(\operatorname{rank}(t)) \to A^\times` to $`\mathrm{St}`, $`s \mapsto \prod_i H_{\alpha_i}(s_i)`, the torus of $`\mathrm{St}`, which acts on each root
+* so the coroot words at the simple roots assemble into a homomorphism $`T` from
+  $`\operatorname{Fin}(\operatorname{rank}(t)) \to A^\times` to $`\mathrm{St}`,
+  $`s \mapsto \prod_i H_{\alpha_i}(s_i)`, the torus of $`\mathrm{St}`, which acts on each root
   generator through its root, $`T(s) X_{\gamma}(u) T(s)^{-1} = X_{\gamma}(\gamma(s) u)`;
 * Steinberg's homomorphism $`X_{\gamma}(u) \mapsto x_{\gamma}(u)` carries $`T` to the torus of
-  $`G_{\mathrm{sc}}(t)` in fundamental-weight coordinates, so $`T` is injective and Steinberg's homomorphism is
-  injective on its range.
+  $`G_{\mathrm{sc}}(t)` in fundamental-weight coordinates, so $`T` is injective and Steinberg's
+  homomorphism is injective on its range.
 
-The conjugation formula at a root $`\gamma \ne \pm\alpha_i` is transported from $`G_{\mathrm{sc}}(t)` through
-the injectivity of Steinberg's homomorphism on the positive and negative subgroups, using that
-$`W_{\alpha_i}(s)` normalizes the punctured positive and negative subgroups; at
-$`\gamma = \pm\alpha_i` it follows from the rank-one relations alone. Everything holds over every
-commutative ring.
+The conjugation formula at a root $`\gamma \ne \pm\alpha_i` is transported from
+$`G_{\mathrm{sc}}(t)` through the injectivity of Steinberg's homomorphism on the positive and
+negative subgroups, using that $`W_{\alpha_i}(s)` normalizes the punctured positive and negative
+subgroups; at $`\gamma = \pm\alpha_i` it follows from the rank-one relations alone. Everything holds
+over every commutative ring.
 
-In Steinberg's proof that his relations present $`G_{\mathrm{sc}}(t)` over a field, the isomorphism of the
-torus of $`\mathrm{St}` with that of $`G_{\mathrm{sc}}(t)`, together with the isomorphisms $`\hat{U} \cong U` and $`\hat{U}^- \cong U^-` of the
-positive and negative subgroups, makes his homomorphism injective on the Borel subgroup of $`\mathrm{St}`.
+In Steinberg's proof that his relations present $`G_{\mathrm{sc}}(t)` over a field, the isomorphism
+of the torus of $`\mathrm{St}` with that of $`G_{\mathrm{sc}}(t)`, together with the isomorphisms
+$`\hat{U} \cong U` and $`\hat{U}^- \cong U^-` of the positive and negative subgroups, makes his
+homomorphism injective on the Borel subgroup of $`\mathrm{St}`.
 
 ## Main definitions
 
@@ -47,8 +49,9 @@ All declarations are in the namespace {name}`TauCeti.DynkinType`.
 
 * {forward (full := TauCeti.DynkinType.steinbergCoroot)}`steinbergCoroot`: the coroot words
   $`H_{\gamma}`, a homomorphism from $`A^\times` to $`\mathrm{St}`.
-* {forward (full := TauCeti.DynkinType.steinbergTorus)}`steinbergTorus`: the torus
-  $`T` from $`\operatorname{Fin}(\operatorname{rank}(t)) \to A^\times` to $`\mathrm{St}`, $`s \mapsto \prod_i H_{\alpha_i}(s_i)`.
+* {forward (full := TauCeti.DynkinType.steinbergTorus)}`steinbergTorus`: the torus $`T` from
+  $`\operatorname{Fin}(\operatorname{rank}(t)) \to A^\times` to $`\mathrm{St}`,
+  $`s \mapsto \prod_i H_{\alpha_i}(s_i)`.
 
 ## Main results
 
@@ -96,8 +99,8 @@ section Coroot
 variable (t : DynkinType) (ht : t.Valid) (A : Type u) [CommRing A]
 
 /-- *The coroot words of Steinberg's presented group*:
-$`H_{\gamma}(s) = W_{\gamma}(s) W_{\gamma}(1)^{-1}`, a homomorphism from $`A^\times` to $`\mathrm{St}` by the
-multiplicativity relators. -/
+$`H_{\gamma}(s) = W_{\gamma}(s) W_{\gamma}(1)^{-1}`, a homomorphism from $`A^\times` to
+$`\mathrm{St}` by the multiplicativity relators. -/
 noncomputable def steinbergCoroot (γ : Fin t.numRoots) :
     Aˣ →* PresentedGroup (t.steinbergRelators ht A) where
   toFun s := t.steinbergWeylElement ht A γ s * (t.steinbergWeylElement ht A γ 1)⁻¹
@@ -187,7 +190,8 @@ theorem steinbergCoroot_conj_steinbergRootSubgroup_reflectionPerm_self (γ : Fin
 
 /-- *The action of a simple coroot word on the root generators.* For a simple root $`\alpha_i`, a
 unit {lean}`s`, every root {lean}`γ` and every {lean}`u`,
-$`H_{\alpha_i}(s) X_{\gamma}(u) H_{\alpha_i}(s)^{-1} = X_{\gamma}(s^{\langle \gamma, \alpha_i^\vee \rangle} u)`, over every commutative ring. -/
+$`H_{\alpha_i}(s) X_{\gamma}(u) H_{\alpha_i}(s)^{-1} = X_{\gamma}(s^{\langle \gamma, \alpha_i^\vee \rangle} u)`,
+over every commutative ring. -/
 theorem steinbergCoroot_simpleIndex_conj_steinbergRootSubgroup (i : Fin t.rank)
     (γ : Fin t.numRoots) (s : Aˣ) (u : A) :
     t.steinbergCoroot ht A (t.simpleIndex ht i) s * t.steinbergRootSubgroup ht A γ (ofAdd u) *
@@ -279,22 +283,23 @@ theorem commute_steinbergCoroot_simpleIndex (i : Fin t.rank) (γ : Fin t.numRoot
 
 variable (t ht A) in
 /-- *The torus of Steinberg's presented group*: $`T(s) = \prod_i H_{\alpha_i}(s_i)`, a homomorphism
-from {lean}`Fin t.rank → Aˣ` to $`\mathrm{St}` because the simple coroot words commute. Its parameter is read in
-fundamental-weight coordinates, like that of the torus of $`G_{\mathrm{sc}}(t)`. -/
+from {lean}`Fin t.rank → Aˣ` to $`\mathrm{St}` because the simple coroot words commute. Its
+parameter is read in fundamental-weight coordinates, like that of the torus of
+$`G_{\mathrm{sc}}(t)`. -/
 noncomputable def steinbergTorus :
     (Fin t.rank → Aˣ) →* PresentedGroup (t.steinbergRelators ht A) :=
   MonoidHom.noncommPiCoprod (fun i => t.steinbergCoroot ht A (t.simpleIndex ht i))
     fun _ j _ s s' => commute_steinbergCoroot_simpleIndex _ (t.simpleIndex ht j) s s'
 
 /-- The torus at the {lean}`i`-th coordinate is the simple coroot word:
-$`T` at {lean}`Pi.mulSingle i s` equals $`H_{\alpha_i}(s)`. -/
+$`T(\operatorname{Pi.mulSingle}(i, s)) = H_{\alpha_i}(s)`. -/
 @[simp]
 theorem steinbergTorus_mulSingle (i : Fin t.rank) (s : Aˣ) :
     t.steinbergTorus ht A (Pi.mulSingle i s) = t.steinbergCoroot ht A (t.simpleIndex ht i) s :=
   MonoidHom.noncommPiCoprod_mulSingle (fun i => t.steinbergCoroot ht A (t.simpleIndex ht i)) i s
 
 /-- A simple Weyl element is a torus point times the simple Weyl element at $`1`:
-`W_{αᵢ}(s) = T(Pi.mulSingle i s) W_{αᵢ}(1)`. -/
+$`W_{\alpha_i}(s) = T(\operatorname{Pi.mulSingle}(i, s))\, W_{\alpha_i}(1)`. -/
 theorem steinbergWeylElement_simpleIndex_eq_steinbergTorus_mul (i : Fin t.rank) (s : Aˣ) :
     t.steinbergWeylElement ht A (t.simpleIndex ht i) s =
       t.steinbergTorus ht A (Pi.mulSingle i s) *
@@ -308,8 +313,9 @@ theorem range_steinbergTorus :
   MonoidHom.noncommPiCoprod_range _
 
 /-- *The action of the torus on the root generators*:
-$`T(s) X_{\gamma}(u) T(s)^{-1} = X_{\gamma}(\gamma(s) u)`, where $`\gamma(s) = \prod_i s_i^{\gamma_i}` is the root
-{lean}`γ` in fundamental-weight coordinates, evaluated at {lean}`s`. -/
+$`T(s) X_{\gamma}(u) T(s)^{-1} = X_{\gamma}(\gamma(s) u)`, where
+$`\gamma(s) = \prod_i s_i^{\gamma_i}` is the root {lean}`γ` in fundamental-weight coordinates,
+evaluated at {lean}`s`. -/
 theorem steinbergTorus_conj_steinbergRootSubgroup (γ : Fin t.numRoots) (s : Fin t.rank → Aˣ)
     (u : A) :
     t.steinbergTorus ht A s * t.steinbergRootSubgroup ht A γ (ofAdd u) *
@@ -342,10 +348,11 @@ theorem range_steinbergTorus_le_normalizer_steinbergSubsystemSubgroup (S : Set (
   rw [← ofAdd_toAdd a, steinbergTorus_conj_steinbergRootSubgroup]
   exact Subgroup.subset_closure (Set.mem_iUnion₂.mpr ⟨γ, hγ, _, rfl⟩)
 
-/-- *Steinberg's homomorphism carries the torus of $`\mathrm{St}` into the torus of every Chevalley datum*:
-the point with parameter {lean}`s`, a character of the full weight lattice $`P`, goes to the torus
-point of {name}`D` at the restriction of {lean}`s` to $`\Lambda(D)`. For $`G_{\mathrm{sc}}(t)` the restriction
-is the identity ({name}`TauCeti.DynkinType.scChevalleyDatum_fullWeightTorusRestriction`). -/
+/-- *Steinberg's homomorphism carries the torus of $`\mathrm{St}` into the torus of every Chevalley
+datum*: the point with parameter {lean}`s`, a character of the full weight lattice $`P`, goes to the
+torus point of {name}`D` at the restriction of {lean}`s` to $`\Lambda(D)`. For $`G_{\mathrm{sc}}(t)`
+the restriction is the identity
+({name}`TauCeti.DynkinType.scChevalleyDatum_fullWeightTorusRestriction`). -/
 @[simp]
 theorem ChevalleyDatum.steinbergLift_steinbergTorus (D : ChevalleyDatum t ht)
     (s : Fin t.rank → Aˣ) :

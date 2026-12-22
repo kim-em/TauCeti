@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Normalizer.Connected
 
+set_option doc.verso true
+
 /-!
 # Normal diagonalizable subgroups are central
 
@@ -21,10 +23,10 @@ reduced ambient coordinate ring, never on the diagonalizable subgroup.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 12.38.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 12.38.
 
 The central input is
-`BialgHom.centralizerHopfIdeal_le_ker_of_forall_mapDomain_mem_normalizerPoints`:
+{name}`BialgHom.centralizerHopfIdeal_le_ker_of_forall_mapDomain_mem_normalizerPoints`:
 the identity morphism factors through the normalizer when the diagonalizable subgroup is normal.
 -/
 

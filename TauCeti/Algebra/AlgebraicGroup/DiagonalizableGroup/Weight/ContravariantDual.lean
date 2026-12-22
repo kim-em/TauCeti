@@ -8,68 +8,73 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight.Dual
 public import TauCeti.Algebra.Coalgebra.Comodule.ContravariantDual
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight spaces of contravariant duals
 
-Let `H` be a Hopf algebra with antipode `S`, let `π : H → R[X]` be a coalgebra morphism to the
-monoid algebra of a type `X`, and let `θ` be a coalgebra endomorphism of `H`. Corestriction along
-`π` makes a comodule `M` over `H` into a comodule over `R[X]`, that is, an `X`-graded module,
-whose graded pieces are the weight spaces of `M`. The contravariant dual
-`TauCeti.Comodule.contravariantDual M θ` of a finite projective comodule `M` is its dual comodule
-corestricted along `θ`.
+Let $`H` be a Hopf algebra with antipode $`S`, let $`\pi : H \to R[X]` be a coalgebra morphism to
+the monoid algebra of a type $`X`, and let $`\theta` be a coalgebra endomorphism of $`H`.
+Corestriction along $`\pi` makes a comodule $`M` over $`H` into a comodule over $`R[X]`, that is, an
+$`X`-graded module, whose graded pieces are the weight spaces of $`M`. The contravariant dual
+`TauCeti.Comodule.contravariantDual M θ` of a finite projective comodule $`M` is its dual comodule
+corestricted along $`\theta`.
 
-This file shows that if `π ∘ θ ∘ S = π`, then contravariant duality preserves weights: the
-`x`-weight space of the contravariant dual of `M` is the dual of the `x`-weight space of `M`. The
-ordinary dual, by contrast, inverts weights, see
-`TauCeti.DiagonalizableGroup.weightSpaceDualEquiv`.
+This file shows that if $`\pi \circ \theta \circ S = \pi`, then contravariant duality preserves
+weights: the $`x`-weight space of the contravariant dual of $`M` is the dual of the $`x`-weight
+space of $`M`. The ordinary dual, by contrast, inverts weights, see
+{name}`TauCeti.DiagonalizableGroup.weightSpaceDualEquiv`.
 
 ## Group interpretation
 
-Suppose that `H` is the coordinate Hopf algebra of an affine group scheme `G`, that `X` is a
-commutative group, so that `R[X]` is the coordinate Hopf algebra of the diagonalizable group
-`D(X)` with character group `X`, that `π` is a Hopf algebra morphism and that `θ` is a Hopf
-algebra automorphism. Then `π` is the coordinate map of a group homomorphism `D(X) → G`,
-corestriction along `π` is restriction of representations of `G` to `D(X)`, and `θ` is the
-coordinate map of a group automorphism `σ` of `G`. The contravariant dual of a representation `M`
-is the dual space with the action `(g · φ)(m) = φ(τ(g) m)`, where the anti-automorphism
-`τ(g) = σ(g)⁻¹` has coordinate map `θ ∘ S`, and the hypothesis `π ∘ θ ∘ S = π` says that `τ`
-fixes the image of `D(X)` pointwise. None of these extra assumptions is used by the results of
-this file.
+Suppose that $`H` is the coordinate Hopf algebra of an affine group scheme $`G`, that $`X` is a
+commutative group, so that $`R[X]` is the coordinate Hopf algebra of the diagonalizable group
+$`D(X)` with character group $`X`, that $`\pi` is a Hopf algebra morphism and that $`\theta` is a
+Hopf algebra automorphism. Then $`\pi` is the coordinate map of a group homomorphism $`D(X) \to G`,
+corestriction along $`\pi` is restriction of representations of $`G` to $`D(X)`, and $`\theta` is
+the coordinate map of a group automorphism $`\sigma` of $`G`. The contravariant dual of a
+representation $`M` is the dual space with the action $`(g \cdot \varphi)(m) = \varphi(\tau(g) m)`,
+where the anti-automorphism $`\tau(g) = \sigma(g)^{-1}` has coordinate map $`\theta \circ S`, and
+the hypothesis $`\pi \circ \theta \circ S = \pi` says that $`\tau` fixes the image of $`D(X)`
+pointwise. None of these extra assumptions is used by the results of this file.
 
 ## Main results
 
-* `TauCeti.DiagonalizableGroup.mem_weightSpace_contravariantDual_iff_map_antipode_matrixCoefficient`
-  assumes no relation between `π`, `θ` and `S`: a functional `φ` has weight `x` in the
-  contravariant dual if and only if `π ∘ θ ∘ S` maps each matrix coefficient `c(φ, m)` to
-  `φ m • x`.
-* `TauCeti.DiagonalizableGroup.mem_weightSpace_contravariantDual_iff`: a functional has weight
-  `x` in the contravariant dual if and only if it vanishes on the weight spaces of `M` of all
-  other weights.
-* `TauCeti.DiagonalizableGroup.weightSpace_contravariantDual_eq_bot_iff`: `M` and its
+* {forward}`TauCeti.DiagonalizableGroup.mem_weightSpace_contravariantDual_iff_map_antipode_matrixCoefficient`
+  assumes no relation between $`\pi`, $`\theta` and $`S`: a functional $`\varphi` has weight $`x` in
+  the contravariant dual if and only if $`\pi \circ \theta \circ S` maps each matrix coefficient
+  $`c(\varphi, m)` to $`\varphi m \cdot x`.
+* {forward}`TauCeti.DiagonalizableGroup.mem_weightSpace_contravariantDual_iff`: a functional has
+  weight $`x` in the contravariant dual if and only if it vanishes on the weight spaces of $`M` of
+  all other weights.
+* {forward}`TauCeti.DiagonalizableGroup.weightSpace_contravariantDual_eq_bot_iff`: $`M` and its
   contravariant dual have the same weights.
-* `TauCeti.DiagonalizableGroup.weightSpaceContravariantDualEquiv`: restriction of functionals
-  identifies the `x`-weight space of the contravariant dual with the dual of the `x`-weight space
-  of `M`.
-* `TauCeti.DiagonalizableGroup.finrank_weightSpace_contravariantDual`: over a field, `M` and its
-  contravariant dual have the same weight multiplicities.
-* `TauCeti.DiagonalizableGroup.apply_ne_zero_of_mem_weightSpace_contravariantDual`: over a field,
-  a nonzero functional of weight `x` does not vanish on a one-dimensional `x`-weight space of
-  `M`.
-* `TauCeti.DiagonalizableGroup.weightSpace_contravariantDual_eq_top`: if every vector of `M` has
-  weight `x`, so does every functional in the contravariant dual.
-* `TauCeti.DiagonalizableGroup.weightSpace_contravariantDual_antipodeBialgHom_eq_top`: the case
-  of a commutative and cocommutative Hopf algebra with `θ` the antipode, which for the coordinate
-  Hopf algebra of a commutative group is `τ` the identity, for instance a character of a torus.
-* `TauCeti.DiagonalizableGroup.exists_hom_contravariantDual_eq_smul_of_finrank_weightSpace_eq_one`
-  and `TauCeti.DiagonalizableGroup.isSymm_hom_contravariantDual_of_finrank_weightSpace_eq_one`:
+* {forward}`TauCeti.DiagonalizableGroup.weightSpaceContravariantDualEquiv`: restriction of
+  functionals identifies the $`x`-weight space of the contravariant dual with the dual of the
+  $`x`-weight space of $`M`.
+* {forward}`TauCeti.DiagonalizableGroup.finrank_weightSpace_contravariantDual`: over a field, $`M`
+  and its contravariant dual have the same weight multiplicities.
+* {forward}`TauCeti.DiagonalizableGroup.apply_ne_zero_of_mem_weightSpace_contravariantDual`: over a
+  field, a nonzero functional of weight $`x` does not vanish on a one-dimensional $`x`-weight space
+  of $`M`.
+* {forward}`TauCeti.DiagonalizableGroup.weightSpace_contravariantDual_eq_top`: if every vector of
+  $`M` has weight $`x`, so does every functional in the contravariant dual.
+* {forward}`TauCeti.DiagonalizableGroup.weightSpace_contravariantDual_antipodeBialgHom_eq_top`: the
+  case of a commutative and cocommutative Hopf algebra with $`\theta` the antipode, which for the
+  coordinate Hopf algebra of a commutative group is $`\tau` the identity, for instance a character
+  of a torus.
+* {forward}`TauCeti.DiagonalizableGroup.exists_hom_contravariantDual_eq_smul_of_finrank_weightSpace_eq_one`
+  and
+  {forward}`TauCeti.DiagonalizableGroup.isSymm_hom_contravariantDual_of_finrank_weightSpace_eq_one`:
   over a field, the morphisms from a simple comodule with a one-dimensional weight space to its
   contravariant dual, that is, the contravariant forms on it, are proportional, and they are
-  symmetric when `θ ∘ S` is an involution.
+  symmetric when $`\theta \circ S` is an involution.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, §§1.16 and
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, §§1.16 and
   2.12-2.13.
 -/
 
@@ -88,9 +93,9 @@ variable {M : Type*} [AddCommMonoid M] [Module R M] [Comodule R H M] [Module.Fin
   [Module.Projective R M]
 variable (π : H →ₗc[R] MonoidAlgebra R X) (θ : H →ₗc[R] H)
 
-/-- A functional `φ` has weight `x` in the contravariant dual of `M` if and only if `π ∘ θ ∘ S`
-maps each matrix coefficient `c(φ, m)` to `φ m • x`. No relation between `π`, `θ` and the antipode
-`S` is assumed. -/
+/-- A functional {lean}`φ` has weight {lean}`x` in the contravariant dual of {lean}`M` if and only
+if $`\pi \circ \theta \circ S` maps each matrix coefficient $`c(\varphi, m)` to
+$`\varphi m \cdot x`. No relation between {lean}`π`, {lean}`θ` and the antipode $`S` is assumed. -/
 theorem mem_weightSpace_contravariantDual_iff_map_antipode_matrixCoefficient {x : X}
     {φ : Module.Dual R M} :
     (letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
@@ -105,8 +110,9 @@ theorem mem_weightSpace_contravariantDual_iff_map_antipode_matrixCoefficient {x 
   rw [dualTensorHom_apply]
   exact Eq.congr_left (dualTensorHom_lTensor_contravariantDual_coact_apply π.toLinearMap θ φ m)
 
-/-- If `π ∘ θ ∘ S = π`, a functional `φ` has weight `x` in the contravariant dual of `M` if and
-only if `π` maps each matrix coefficient `c(φ, m)` to `φ m • x`. -/
+/-- If $`\pi \circ \theta \circ S = \pi`, a functional {lean}`φ` has weight {lean}`x` in the
+contravariant dual of {lean}`M` if and only if {lean}`π` maps each matrix coefficient
+$`c(\varphi, m)` to $`\varphi m \cdot x`. -/
 theorem mem_weightSpace_contravariantDual_iff_map_matrixCoefficient
     (hθ : ∀ a, π (θ (HopfAlgebra.antipode R a)) = π a) {x : X} {φ : Module.Dual R M} :
     (letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
@@ -115,9 +121,9 @@ theorem mem_weightSpace_contravariantDual_iff_map_matrixCoefficient
   (mem_weightSpace_contravariantDual_iff_map_antipode_matrixCoefficient π θ).trans
     (forall_congr' fun _ ↦ Eq.congr_left (hθ _))
 
-/-- **Contravariant duality preserves weights.** If `π ∘ θ ∘ S = π`, a functional has weight `x`
-in the contravariant dual of `M` if and only if it vanishes on every vector of `M` whose weight is
-different from `x`. -/
+/-- *Contravariant duality preserves weights.* If $`\pi \circ \theta \circ S = \pi`, a functional
+has weight {lean}`x` in the contravariant dual of {lean}`M` if and only if it vanishes on every
+vector of {lean}`M` whose weight is different from {lean}`x`. -/
 theorem mem_weightSpace_contravariantDual_iff
     (hθ : ∀ a, π (θ (HopfAlgebra.antipode R a)) = π a) {x : X} {φ : Module.Dual R M} :
     (letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
@@ -126,8 +132,8 @@ theorem mem_weightSpace_contravariantDual_iff
   (mem_weightSpace_contravariantDual_iff_map_matrixCoefficient π θ hθ).trans
     (forall_map_matrixCoefficient_eq_smul_single_iff π)
 
-/-- If `π ∘ θ ∘ S = π`, a functional of weight `x` in the contravariant dual of `M` vanishes on
-every vector of `M` of weight `y ≠ x`. -/
+/-- If $`\pi \circ \theta \circ S = \pi`, a functional of weight {lean}`x` in the contravariant dual
+of {lean}`M` vanishes on every vector of {lean}`M` of weight $`y \ne x`. -/
 theorem apply_eq_zero_of_mem_weightSpace_contravariantDual
     (hθ : ∀ a, π (θ (HopfAlgebra.antipode R a)) = π a) {x y : X} {φ : Module.Dual R M} {v : M}
     (hφ : letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
@@ -135,8 +141,8 @@ theorem apply_eq_zero_of_mem_weightSpace_contravariantDual
     (hv : v ∈ weightSpace M π y) (hxy : y ≠ x) : φ v = 0 :=
   (mem_weightSpace_contravariantDual_iff π θ hθ).mp hφ y hxy v hv
 
-/-- If `π ∘ θ ∘ S = π`, a functional of weight `x` in the contravariant dual of `M` factors
-through the projection of `M` onto its `x`-weight space. -/
+/-- If $`\pi \circ \theta \circ S = \pi`, a functional of weight {lean}`x` in the contravariant dual
+of {lean}`M` factors through the projection of {lean}`M` onto its {lean}`x`-weight space. -/
 theorem apply_weightProj_of_mem_weightSpace_contravariantDual
     (hθ : ∀ a, π (θ (HopfAlgebra.antipode R a)) = π a) {x : X} {φ : Module.Dual R M}
     (hφ : letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
@@ -146,9 +152,9 @@ theorem apply_weightProj_of_mem_weightSpace_contravariantDual
   apply_weightProj_of_forall_map_matrixCoefficient_eq π
     ((mem_weightSpace_contravariantDual_iff_map_matrixCoefficient π θ hθ).mp hφ) m
 
-/-- **A comodule and its contravariant dual have the same weights.** If `π ∘ θ ∘ S = π`, the
-`x`-weight space of the contravariant dual of `M` is zero if and only if the `x`-weight space of
-`M` is zero. -/
+/-- *A comodule and its contravariant dual have the same weights.* If
+$`\pi \circ \theta \circ S = \pi`, the {lean}`x`-weight space of the contravariant dual of {lean}`M`
+is zero if and only if the {lean}`x`-weight space of {lean}`M` is zero. -/
 theorem weightSpace_contravariantDual_eq_bot_iff
     (hθ : ∀ a, π (θ (HopfAlgebra.antipode R a)) = π a) {x : X} :
     (letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
@@ -156,9 +162,9 @@ theorem weightSpace_contravariantDual_eq_bot_iff
   letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
   eq_bot_iff_weightSpace_eq_bot π fun _ ↦ mem_weightSpace_contravariantDual_iff π θ hθ
 
-/-- **A character and its contravariant dual have the same weight.** If `π ∘ θ ∘ S = π` and every
-vector of `M` has weight `x`, then every functional in the contravariant dual of `M` has weight
-`x`. -/
+/-- *A character and its contravariant dual have the same weight.* If
+$`\pi \circ \theta \circ S = \pi` and every vector of {lean}`M` has weight {lean}`x`, then every
+functional in the contravariant dual of {lean}`M` has weight {lean}`x`. -/
 theorem weightSpace_contravariantDual_eq_top
     (hθ : ∀ a, π (θ (HopfAlgebra.antipode R a)) = π a) {x : X} (h : weightSpace M π x = ⊤) :
     (letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
@@ -166,9 +172,10 @@ theorem weightSpace_contravariantDual_eq_top
   letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
   eq_top_of_weightSpace_eq_top π (fun _ ↦ mem_weightSpace_contravariantDual_iff π θ hθ) h
 
-/-- **Contravariant duality preserves weight spaces.** If `π ∘ θ ∘ S = π`, restricting
-functionals to the `x`-weight space of `M` identifies the `x`-weight space of the contravariant
-dual of `M` with the dual of the `x`-weight space of `M`. -/
+/-- *Contravariant duality preserves weight spaces.* If $`\pi \circ \theta \circ S = \pi`,
+restricting functionals to the {lean}`x`-weight space of {lean}`M` identifies the {lean}`x`-weight
+space of the contravariant dual of {lean}`M` with the dual of the {lean}`x`-weight space of
+{lean}`M`. -/
 noncomputable def weightSpaceContravariantDualEquiv
     (hθ : ∀ a, π (θ (HopfAlgebra.antipode R a)) = π a) (x : X) :
     (letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
@@ -179,8 +186,9 @@ noncomputable def weightSpaceContravariantDualEquiv
     (bijective_domRestrict_dualMap_subtype_weightSpace π
       fun _ ↦ mem_weightSpace_contravariantDual_iff π θ hθ)
 
-/-- Under `TauCeti.DiagonalizableGroup.weightSpaceContravariantDualEquiv`, a functional of weight
-`x` in the contravariant dual corresponds to its restriction to the `x`-weight space. -/
+/-- Under {name}`TauCeti.DiagonalizableGroup.weightSpaceContravariantDualEquiv`, a functional of
+weight {lean}`x` in the contravariant dual corresponds to its restriction to the {lean}`x`-weight
+space. -/
 @[simp]
 theorem weightSpaceContravariantDualEquiv_apply
     (hθ : ∀ a, π (θ (HopfAlgebra.antipode R a)) = π a) (x : X)
@@ -189,9 +197,9 @@ theorem weightSpaceContravariantDualEquiv_apply
     weightSpaceContravariantDualEquiv π θ hθ x φ v = (φ : Module.Dual R M) (v : M) :=
   (rfl)
 
-/-- The inverse of `TauCeti.DiagonalizableGroup.weightSpaceContravariantDualEquiv` extends a
-functional on the `x`-weight space of `M` to `M` by composing it with the projection onto the
-`x`-weight space. -/
+/-- The inverse of {name}`TauCeti.DiagonalizableGroup.weightSpaceContravariantDualEquiv` extends a
+functional on the {lean}`x`-weight space of {lean}`M` to {lean}`M` by composing it with the
+projection onto the {lean}`x`-weight space. -/
 @[simp]
 theorem coe_weightSpaceContravariantDualEquiv_symm_apply
     (hθ : ∀ a, π (θ (HopfAlgebra.antipode R a)) = π a) (x : X)
@@ -214,9 +222,9 @@ variable {k : Type*} [Field k] {X : Type*}
 variable {H : Type*} [Semiring H] [HopfAlgebra k H]
 variable {M : Type*} [AddCommGroup M] [Module k M] [Comodule k H M] [FiniteDimensional k M]
 
-/-- **Contravariant duality preserves weight multiplicities.** Over a field, if `π ∘ θ ∘ S = π`,
-the `x`-weight spaces of a finite-dimensional comodule `M` and of its contravariant dual have the
-same dimension. -/
+/-- *Contravariant duality preserves weight multiplicities.* Over a field, if
+$`\pi \circ \theta \circ S = \pi`, the {lean}`x`-weight spaces of a finite-dimensional comodule
+{lean}`M` and of its contravariant dual have the same dimension. -/
 theorem finrank_weightSpace_contravariantDual (π : H →ₗc[k] MonoidAlgebra k X)
     (θ : H →ₗc[k] H) (hθ : ∀ a, π (θ (HopfAlgebra.antipode k a)) = π a) (x : X) :
     (letI : Comodule k H (Module.Dual k M) := contravariantDual M θ
@@ -224,10 +232,10 @@ theorem finrank_weightSpace_contravariantDual (π : H →ₗc[k] MonoidAlgebra k
       Module.finrank k (weightSpace M π x) :=
   (weightSpaceContravariantDualEquiv π θ hθ x).finrank_eq.trans Subspace.dual_finrank_eq
 
-/-- **A nonzero functional of weight `x` does not vanish on a one-dimensional `x`-weight space.**
-Over a field, if `π ∘ θ ∘ S = π` and the `x`-weight space of a finite-dimensional comodule `M` is
-the line through `u`, a nonzero functional of weight `x` in the contravariant dual of `M` does
-not vanish at `u`. -/
+/-- *A nonzero functional of weight {lean}`x` does not vanish on a one-dimensional {lean}`x`-weight
+space.* Over a field, if $`\pi \circ \theta \circ S = \pi` and the {lean}`x`-weight space of a
+finite-dimensional comodule {lean}`M` is the line through {lean}`u`, a nonzero functional of weight
+{lean}`x` in the contravariant dual of {lean}`M` does not vanish at {lean}`u`. -/
 theorem apply_ne_zero_of_mem_weightSpace_contravariantDual (π : H →ₗc[k] MonoidAlgebra k X)
     (θ : H →ₗc[k] H) (hθ : ∀ a, π (θ (HopfAlgebra.antipode k a)) = π a) {x : X}
     (hx : Module.finrank k (weightSpace M π x) = 1) {φ : Module.Dual k M}
@@ -253,13 +261,14 @@ variable {A : Type*} [CommSemiring A] [HopfAlgebra R A] [Coalgebra.IsCocomm R A]
 variable {M : Type*} [AddCommMonoid M] [Module R M] [Comodule R A M] [Module.Finite R M]
   [Module.Projective R M]
 
-/-- **A character of a commutative group and its contravariant dual have the same weight.** Let
-`A` be a commutative and cocommutative Hopf algebra, so that its antipode is a bialgebra morphism,
-and take `θ` to be the antipode, so that `θ ∘ S` is the identity. When `A` is the coordinate Hopf
-algebra of a commutative affine group scheme, this is the contravariant dual for the identity,
-which is an anti-automorphism `τ` of a commutative group. For this contravariant dual, if every
-vector of `M` has weight `x`, then so does every functional; when `X` is a group, in the ordinary
-dual they have weight `x⁻¹` (`TauCeti.DiagonalizableGroup.weightSpace_dual_inv_eq_top`). -/
+/-- *A character of a commutative group and its contravariant dual have the same weight.* Let
+{lean}`A` be a commutative and cocommutative Hopf algebra, so that its antipode is a bialgebra
+morphism, and take $`\theta` to be the antipode, so that $`\theta \circ S` is the identity. When
+{lean}`A` is the coordinate Hopf algebra of a commutative affine group scheme, this is the
+contravariant dual for the identity, which is an anti-automorphism $`\tau` of a commutative group.
+For this contravariant dual, if every vector of {lean}`M` has weight {lean}`x`, then so does every
+functional; when {lean}`X` is a group, in the ordinary dual they have weight $`x^{-1}`
+({name}`TauCeti.DiagonalizableGroup.weightSpace_dual_inv_eq_top`). -/
 theorem weightSpace_contravariantDual_antipodeBialgHom_eq_top (π : A →ₗc[R] MonoidAlgebra R X)
     {x : X} (h : weightSpace M π x = ⊤) :
     (letI : Comodule R A (Module.Dual R M) :=
@@ -279,10 +288,10 @@ variable {L : Type*} [AddCommGroup L] [Module k L] [Comodule k H L] [FiniteDimen
   [IsSimpleOrder (Subcomodule k H L)]
 variable (π : H →ₗc[k] MonoidAlgebra k X) (θ : H →ₗc[k] H)
 
-/-- **Contravariant forms on a simple comodule with a one-dimensional weight space are
-proportional.** Let `L` be a simple comodule over a field whose `x`-weight space is a line, and
-suppose that `π ∘ θ ∘ S = π`. Then every morphism from `L` to its contravariant dual is a
-multiple of any nonzero one. The field need not be algebraically closed. -/
+/-- *Contravariant forms on a simple comodule with a one-dimensional weight space are proportional.*
+Let {lean}`L` be a simple comodule over a field whose {lean}`x`-weight space is a line, and suppose
+that $`\pi \circ \theta \circ S = \pi`. Then every morphism from {lean}`L` to its contravariant dual
+is a multiple of any nonzero one. The field need not be algebraically closed. -/
 theorem exists_hom_contravariantDual_eq_smul_of_finrank_weightSpace_eq_one
     (hπ : ∀ a, π (θ (HopfAlgebra.antipode k a)) = π a) {x : X}
     (hx : Module.finrank k (weightSpace L π x) = 1)
@@ -296,10 +305,11 @@ theorem exists_hom_contravariantDual_eq_smul_of_finrank_weightSpace_eq_one
     (fun h ↦ zero_ne_one ((Submodule.finrank_eq_zero.mpr h).symm.trans hx))
     ((finrank_weightSpace_contravariantDual π θ hπ x).trans hx) hφ ψ
 
-/-- **Contravariant forms on a simple comodule with a one-dimensional weight space are
-symmetric.** Let `L` be a simple comodule over a field whose `x`-weight space is a line, and
-suppose that `π ∘ θ ∘ S = π` and that `θ ∘ S` is an involution. Then every morphism `φ` from `L`
-to its contravariant dual satisfies `φ v w = φ w v`. -/
+/-- *Contravariant forms on a simple comodule with a one-dimensional weight space are symmetric.*
+Let {lean}`L` be a simple comodule over a field whose {lean}`x`-weight space is a line, and suppose
+that $`\pi \circ \theta \circ S = \pi` and that $`\theta \circ S` is an involution. Then every
+morphism {lean}`φ` from {lean}`L` to its contravariant dual satisfies $`\varphi v w = \varphi w v`.
+-/
 theorem isSymm_hom_contravariantDual_of_finrank_weightSpace_eq_one
     (hπ : ∀ a, π (θ (HopfAlgebra.antipode k a)) = π a)
     (hθ : ∀ a, θ (HopfAlgebra.antipode k (θ (HopfAlgebra.antipode k a))) = a) {x : X}

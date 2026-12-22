@@ -8,24 +8,26 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.GroupLikeEvaluation
 
+set_option doc.verso true
+
 /-!
 # Kernels in intrinsic character coordinates
 
 For diagonalizable coordinate Hopf algebras, the coordinate algebra of the kernel of a
 homomorphism is the group algebra of its character cokernel. Here the characters are the
-intrinsic group-like elements, so no presentation of either group as `D(M)` is chosen.
+intrinsic group-like elements, so no presentation of either group as $`D(M)` is chosen.
 The source coordinate algebra only needs to be spanned by group-like elements, while the
 target needs a group-like basis.
 The comparison commutes with the ambient quotient maps. It therefore retains the closed
 subgroup structure, including infinitesimal kernels in positive characteristic.
 
 This extends the group-algebra calculation in
-`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Kernel` using the natural evaluation
-isomorphisms of `TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.GroupLikeEvaluation`.
+{module}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Kernel` using the natural evaluation
+isomorphisms of {module}`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.GroupLikeEvaluation`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9(b).
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9(b).
 -/
 
 public section

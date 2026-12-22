@@ -12,6 +12,8 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChange
 public import TauCeti.RingTheory.RingHom.FaithfullyFlat
 import TauCeti.AlgebraicGeometry.AugmentationPoint.ConnectedComponent
 
+set_option doc.verso true
+
 /-!
 # Connected extensions of affine groups
 
@@ -25,16 +27,17 @@ which are exactly the functions pulled back from the target. The idempotent sele
 identity component therefore comes from the connected target and must equal one.
 Scalar extension gives the geometric statement over an arbitrary field.
 
-This extension criterion is used when studying preimages of connected normal subgroups,
-in particular in the reduction of a connected affine group by its solvable radical.
-The proof uses the component coordinate map from `Connected.ComponentGroup.Coordinate`
-and faithfully flat descent of kernel coinvariants from
-`HopfIdeal.Quotient.Kernel.Coinvariants`.
+This extension criterion is used when studying preimages of connected normal subgroups, in
+particular in the reduction of a connected affine group by its solvable radical. The proof uses the
+component coordinate map from
+{module}`TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Coordinate` and faithfully flat
+descent of kernel coinvariants from
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Coinvariants`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, extensions of algebraic groups.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §6.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, extensions of algebraic groups.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §6.
 -/
 
 public section
@@ -55,7 +58,7 @@ variable {Q G : _root_.CommHopfAlgCat.{u} k} [Algebra.FiniteType k G]
 
 /-- Over an algebraically closed field, a faithfully flat homomorphism of affine groups
 with connected kernel and target has connected source. Only the source needs to be of
-finite type. Coordinate arrows run from the target `Q` to the source `G`. -/
+finite type. Coordinate arrows run from the target {lean}`Q` to the source {lean}`G`. -/
 theorem connectedSpace_of_connected_kernel (f : Q ⟶ G)
     (hf : f.hom.toAlgHom.toRingHom.FaithfullyFlat)
     [ConnectedSpace (PrimeSpectrum Q)]

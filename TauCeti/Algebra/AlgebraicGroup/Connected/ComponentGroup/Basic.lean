@@ -12,18 +12,21 @@ public import TauCeti.Algebra.AlgebraicGroup.Connected.Translation
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.ConnectedComponents
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Projection
 public import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The component group of an affine group
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field. Its identity
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field. Its identity
 component is a normal closed subgroup, so the fppf quotient construction defines the component
-group sheaf `π₀(H) = H / H⁰`.
+group sheaf $`\pi_0(H) = H / H^0`.
 
 Over an algebraically closed field, the corresponding pointwise quotient on rational points is
-canonically equivalent to the connected components of `Spec H`. The proof uses translation to
-identify two rational points modulo `H⁰` exactly when their kernel points lie in the same
-connected component, which holds over every field. Over an algebraically closed field every
+canonically equivalent to the connected components of $`\operatorname{Spec} H`. The proof uses
+translation to identify two rational points modulo $`H^0` exactly when their kernel points lie in
+the same connected component, which holds over every field. Over an algebraically closed field every
 connected component contains a rational point: its component idempotent is non-nilpotent, so the
 affine Nullstellensatz detects it at an algebraically closed point. Consequently the rational
 component group is then finite.
@@ -33,21 +36,22 @@ No representability is asserted here. Showing that the fppf quotient is represen
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentGroupFppfSheaf`: the fppf quotient by the identity
-  component.
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentGroupFppfProjection`: its locally surjective quotient
-  projection.
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentGroupPoints`: its pointwise precursor on rational
-  points.
-* `TauCeti.FiniteTypeCommHopfAlgCat.componentGroupPointsEquivConnectedComponents`: the canonical
-  equivalence between that quotient and the connected components of `Spec H`.
-* `TauCeti.FiniteTypeCommHopfAlgCat.instFiniteComponentGroupPoints`: finiteness of the rational
-  component group.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentGroupFppfSheaf`: the fppf quotient by the
+  identity component.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentGroupFppfProjection`: its locally surjective
+  quotient projection.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentGroupPoints`: its pointwise precursor on
+  rational points.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentGroupPointsEquivConnectedComponents`: the
+  canonical equivalence between that quotient and the connected components of
+  $`\operatorname{Spec} H`.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.instFiniteComponentGroupPoints`: finiteness of the
+  rational component group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37 and Section 5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 6.7 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37 and Section 5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 6.7 and 14.
 -/
 
 public section
@@ -62,8 +66,8 @@ variable {k : Type u} [Field k]
 
 /-- The prime-spectrum point underlying a rational point of a finite-type affine group.
 
-The explicit `PrimeSpectrum` return type bridges the scheme-point spelling of `AlgHom.kernelPoint`
-to the connected-component API. -/
+The explicit {name}`PrimeSpectrum` return type bridges the scheme-point spelling of
+{name}`AlgHom.kernelPoint` to the connected-component API. -/
 abbrev rationalKernelPoint (H : FiniteTypeCommHopfAlgCat.{u, u} k)
     (g : HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k)) : PrimeSpectrum H :=
   AlgHom.kernelPoint g.ofConv
@@ -81,14 +85,15 @@ theorem isNormal_identityComponentHopfIdeal (H : FiniteTypeCommHopfAlgCat.{u, u}
     (HopfAlgebra.identityComponentHopfIdeal (k := k) (H := H)).IsNormal :=
   HopfAlgebra.isNormal_identityComponentHopfIdeal (k := k) (H := H)
 
-/-- The component group fppf sheaf `H / H⁰` of a finite-type affine group over a field. Its
+/-- The component group fppf sheaf $`H / H^0` of a finite-type affine group over a field. Its
 representability by a finite étale group scheme is not asserted here. -/
 noncomputable abbrev componentGroupFppfSheaf (H : FiniteTypeCommHopfAlgCat.{u, u} k) :=
   CommHopfAlgCat.fppfQuotientSheaf H.obj
     (HopfAlgebra.identityComponentHopfIdeal (k := k) (H := H))
     (isNormal_identityComponentHopfIdeal H)
 
-/-- The canonical morphism from the fppf sheaf of points of `H` to its component group sheaf. -/
+/-- The canonical morphism from the fppf sheaf of points of {lean}`H` to its component group sheaf.
+-/
 noncomputable def componentGroupFppfProjection
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     CommHopfAlgCat.pointsFppfGroupObject H.obj ⟶ componentGroupFppfSheaf H :=
@@ -119,10 +124,10 @@ theorem isLocallySurjective_componentGroupFppfProjection
     (HopfAlgebra.identityComponentHopfIdeal (k := k) (H := H))
     (isNormal_identityComponentHopfIdeal H)
 
-/-- The rational pointwise component group `H(k) / H⁰(k)`.
+/-- The rational pointwise component group $`H(k) / H^0(k)`.
 
-This is the value at `k` of the pointwise quotient presheaf whose sheafification is
-`componentGroupFppfSheaf`. -/
+This is the value at {lean}`k` of the pointwise quotient presheaf whose sheafification is
+{name}`componentGroupFppfSheaf`. -/
 noncomputable abbrev componentGroupPoints (H : FiniteTypeCommHopfAlgCat.{u, u} k) : GrpCat.{u} :=
   CommHopfAlgCat.pointwiseQuotientGroup H.obj
     (HopfAlgebra.identityComponentHopfIdeal (k := k) (H := H))
@@ -163,8 +168,8 @@ theorem componentGroupPointsMk_eq_one_iff (H : FiniteTypeCommHopfAlgCat.{u, u} k
     (HopfAlgebra.identityComponentHopfIdeal (k := k) (H := H))
     (isNormal_identityComponentHopfIdeal H) (CommAlgCat.of k k) g
 
-/-- A rational point belongs to `H⁰(k)` exactly when its kernel point belongs to the identity
-component of `Spec H`. -/
+/-- A rational point belongs to $`H^0(k)` exactly when its kernel point belongs to the identity
+component of $`\operatorname{Spec} H`. -/
 theorem mem_identityComponentPointsSubgroup_iff
     (H : FiniteTypeCommHopfAlgCat.{u, u} k)
     (g : HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k)) :
@@ -177,8 +182,8 @@ theorem mem_identityComponentPointsSubgroup_iff
   rw [rationalKernelPoint_one]
   exact mem_range_identityComponentPointsHom_iff H g
 
-/-- The kernel point of `h` lies in the connected component of the kernel point of `g` exactly
-when the right quotient `h * g⁻¹` belongs to the identity-component subgroup. -/
+/-- The kernel point of {lean}`h` lies in the connected component of the kernel point of {lean}`g`
+exactly when the right quotient $`h \cdot g^{-1}` belongs to the identity-component subgroup. -/
 private theorem mem_connectedComponent_rationalKernelPoint_iff
     (H : FiniteTypeCommHopfAlgCat.{u, u} k)
     (g h : HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k)) :
@@ -232,7 +237,7 @@ theorem connectedComponents_rationalKernelPoint_eq_iff
   exact hN.mem_comm_iff
 
 /-- Send a rational point to the connected component containing its kernel point. This descends
-to the quotient by `H⁰(k)`. -/
+to the quotient by $`H^0(k)`. -/
 noncomputable def componentGroupPointsToConnectedComponents
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     componentGroupPoints H → ConnectedComponents (PrimeSpectrum H) :=
